@@ -43,10 +43,8 @@ opaque «자료제출» : World → Entity → Prop
 opaque «자료제출요청/1» : World → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정원» : World → Entity → Prop
-opaque «제1항대의원» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
 opaque «즉시» : World → Entity → Prop
-opaque «지체없이기한60일» : World → Entity → Entity → Prop
 opaque «직무정지해제» : World → Entity → Entity → Prop
 opaque «청문/1» : World → Entity → Prop
 opaque «총회소집/1» : World → Entity → Prop
@@ -54,6 +52,11 @@ opaque «필요» : World → Entity → Prop
 opaque «해당수익사업» : World → Entity → Entity → Prop
 opaque «해임요구/1» : World → Entity → Prop
 opaque «회계연도종료» : World → Entity → Prop
+
+opaque «□대의원» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «공개기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «지체없이기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -102,8 +105,6 @@ opaque «정치활동» : World → Entity → Prop
 opaque «재향군인회임원» : World → Entity → Prop
 
 opaque «정당대표자간부회계책임자» : World → Entity → Entity → Prop
-
-opaque «제2항위반» : World → Entity → Prop
 
 opaque «해임» : World → Entity → Prop
 
@@ -673,7 +674,7 @@ def A3.N3 : NormB (Entity) :=
     --| 주체: 재향군인회임원 (x 는 재향군인회 각급 회의 임원)
     subject := fun w x => («재향군인회임원» w x)
     --| 조건: 제2항위반 (x 가 제3조제2항을 위반함)
-    cond := fun w x => («제2항위반» w x)
+    cond := fun w x => («□위반» (.ref "L000906.A3.P2") w x)
     --| 행위: 해임 (x 가 해임됨)
     act := fun w x => («해임» w x) }
 
@@ -898,7 +899,7 @@ def A7.N2 : NormB (Entity × Entity) :=
     --| 주체: 회원
     subject := fun w (x, y) => («회원» w x)
     --| 조건: 대의원 (x 는 대의원이다)
-    cond := fun w (x, y) => ((«대의원» w y) ∧ («제1항대의원» w y))
+    cond := fun w (x, y) => ((«대의원» w y) ∧ («□대의원» (.ref "L000906.A7.P1") w y))
     --| 행위: 선임 (사건 e 에서 행위자가 개체 y 를 대의원으로 선임한다)
     act := fun w (x, y) => (∃ e : Entity, ((«선임/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e x)) }
 
@@ -946,7 +947,7 @@ def A8.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 대의원 (x 는 대의원이다), 회의소집요청 (사건 e 로 대의원 d 가 회의 소집을 요청한다), 요청받음 (회장 x 가 사건 a 의 소집 요청을 받았다)
     cond := fun w (x, d, a, e) => ((«대의원» w d) ∧ («회의소집요청» w d a) ∧ («요청받음» w x a))
     --| 행위: 회의 (x 는 회의 (총회 회의)), 소집 (사건 e 로 개체 x 가 총회를 소집한다), 15일내 (사건 a 에서 사건 e 까지 15일 이내)
-    act := fun w (x, d, a, e) => (∃ e : Entity, ((«회의» w e) ∧ («소집/1» w e) ∧ Sym.«행위자» w e x ∧ (Sym.timely "15일 내에" "L000906.A8.P3" w a e))) }
+    act := fun w (x, d, a, e) => (∃ e : Entity, ((«회의» w e) ∧ («소집/1» w e) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 15 }) w a e))) }
 
 --| 대한민국재향군인회법 · L000906.A9 · 규범 N1 (power)
 --| 재적·출석·찬성 수의 과반 정족수는 원문 '과반수'를 기호로 단순화하여 표현; 단서(정관 변경, 출석 3분의 2 이상)는 별도 정족수 규칙이므로 exempt 로 표현
@@ -1574,7 +1575,7 @@ def A16_11.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 수익사업승인재향군인회 (x 는 제16조의4제1항에 따라 수익사업의 승인을 받은 재향군인회)
     cond := fun w (x, i, k) => ((«수익사업승인재향군인회» w i) ∧ («회계연도종료» w k))
     --| 행위: 공개 (사건 e 로 개체 c 의 정보·자료를 공개한다), 공개대상정보 (x 는 수익사업 승인 재향군인회의 공개 대상 정보 또는 자료), 공개기한180일 (매 회계연도 종료일 이후 180일 이내)
-    act := fun w (x, i, k) => (∃ e c : Entity, ((«공개/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («공개대상정보» w c) ∧ (Sym.timely "매 회계연도 종료일 이후 180일 이내" "L000906.A16_11.P1" w k e))) }
+    act := fun w (x, i, k) => (∃ e c : Entity, ((«공개/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («공개대상정보» w c) ∧ («공개기한□» (.period { days := 180 }) w k e))) }
 
 --| 대한민국재향군인회법 · L000906.A16_11.P2 · 규범 N2 (power)
 --| 관계 기관의 장에게 요청, 공개를 위하여 필요한 경우에 한함
@@ -1722,7 +1723,7 @@ def A19.N2 : NormB (Entity × Entity) :=
     --| 조건: 재향군인회 (x 는 대한민국재향군인회(이 법의 재향군인회)), 해임요구 (사건 e 로 x 가 임원 y 의 해임을 요구함)
     cond := fun w (r, e0) => ((«재향군인회» w r) ∧ (∃ x y : Entity, ((«해임요구/1» w e0) ∧ Sym.«대상» w e0 y ∧ Sym.«행위자» w e0 x)))
     --| 행위: 총회소집 (사건 e 로 재향군인회 r 이 총회를 소집함)
-    act := fun w (r, e0) => (∃ e : Entity, ((«총회소집/1» w e) ∧ Sym.«행위자» w e r ∧ («지체없이기한60일» w e0 e))) }
+    act := fun w (r, e0) => (∃ e : Entity, ((«총회소집/1» w e) ∧ Sym.«행위자» w e r ∧ («지체없이기한□» (.period { days := 60 }) w e0 e))) }
 
 --| 대한민국재향군인회법 · L000906.A19.P2 · 규범 N3 (permission)
 --| 시정요구 없이 해임요구 가능한 단서는 exempt 로 처리, 세부 기준은 해임기준 위임

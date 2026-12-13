@@ -1,0 +1,376 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "typed": 19,
+  "typed_denotes": 5,
+  "typed_generic": 14
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A33",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L009322.A33",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "투표일10일이내",
+   "owner": "A5.N4",
+   "src": "L009322.A5.P2",
+   "status": "typed",
+   "stem": "투표일□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기4년",
+   "owner": "A8.N3",
+   "src": "L009322.A8.P2",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 4
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "남은임기1년미만",
+   "owner": "A9.N1",
+   "src": "L009322.A9.P1",
+   "status": "typed",
+   "stem": "남은임기□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기2년",
+   "owner": "A11.N3",
+   "src": "L009322.A11.P2",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기2년",
+   "owner": "A11.N7",
+   "src": "L009322.A11.P4",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "10분의2이하변경",
+   "owner": "A13.N4",
+   "src": "L009322.A13.I4",
+   "status": "typed",
+   "stem": "□변경",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "den": 10,
+      "num": 2,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "17명이상",
+   "owner": "A15.N1",
+   "src": "L009322.A15.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 17,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "25명이하",
+   "owner": "A15.N1",
+   "src": "L009322.A15.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 25,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "위원장1명",
+   "owner": "A15.N4",
+   "src": "L009322.A15.P2",
+   "status": "typed",
+   "stem": "위원장□",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "명"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "부위원장2명",
+   "owner": "A15.N4",
+   "src": "L009322.A15.P2",
+   "status": "typed",
+   "stem": "부위원장□",
+   "values": [
+    {
+     "n": 2,
+     "t": "count",
+     "unit": "명"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A15.N6",
+   "src": "L009322.A15.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A15.N8",
+   "src": "L009322.A15.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "4년",
+   "owner": "A15.N9",
+   "src": "L009322.A15.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 4
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "날부터30일이내",
+   "owner": "A18.N1",
+   "src": "L009322.A18.P1",
+   "status": "typed",
+   "stem": "날부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "날부터30일이내",
+   "owner": "A18.N1",
+   "src": "L009322.A18.P1",
+   "status": "typed",
+   "stem": "날부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기2년",
+   "owner": "A27.N5",
+   "src": "L009322.A27.P3",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기4년",
+   "owner": "A27.N6",
+   "src": "L009322.A27.P4",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 4
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "재적위원3분의2출석",
+   "owner": "A27.N8",
+   "src": "L009322.A27.P5",
+   "status": "typed",
+   "stem": "재적위원□출석",
+   "values": [
+    {
+     "den": 3,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "출석위원3분의2찬성",
+   "owner": "A27.N8",
+   "src": "L009322.A27.P5",
+   "status": "typed",
+   "stem": "출석위원□찬성",
+   "values": [
+    {
+     "den": 3,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  }
+ ]
+}

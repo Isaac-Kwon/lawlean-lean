@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000928
 open Lawlean Lawlean.Sym
 
-opaque «1년이상» : World → Entity → Prop
-opaque «2천만원이하» : World → Entity → Prop
 opaque «가중처벌» : World → Entity → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «관련» : World → Entity → Entity → Prop
@@ -24,8 +22,10 @@ opaque «인지» : World → Entity → Prop
 opaque «자격정지병과/1» : World → Entity → Prop
 opaque «죄» : World → Entity → Prop
 opaque «지정» : World → Entity → Prop
-opaque «징역2년이하» : World → Entity → Prop
 opaque «탐지수집/1» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
 
 opaque «보호» : World → Entity → Entity → Prop
 
@@ -155,8 +155,6 @@ opaque «공개요청상대» : World → Entity → Entity → Prop
 
 opaque «문서요청» : World → Entity → Prop
 
-opaque «제7조준용» : World → Entity → Entity → Prop
-
 opaque «공개사건» : World → Entity → Prop
 
 opaque «절차규정사항» : World → Entity → Prop
@@ -188,8 +186,6 @@ opaque «비인가점유» : World → Entity → Entity → Prop
 opaque «업무취급자» : World → Entity → Prop
 
 opaque «업무상알게됨» : World → Entity → Entity → Prop
-
-opaque «제1항해당» : World → Entity → Prop
 
 opaque «업무외군사기밀취득» : World → Entity → Entity → Prop
 
@@ -478,7 +474,7 @@ def A13.N2 : NormB (Entity × Entity) :=
   { src := "L000928.A13.P2"
     kind := .obligation
     --| 주체: 제1항해당 (x 는 제13조 제1항에 따른 사람), 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
-    subject := fun w (x, i) => (¬ («제1항해당» w x) ∧ («사람» w x))
+    subject := fun w (x, i) => (¬ («□해당» (.ref "L000928.A13.P1") w x) ∧ («사람» w x))
     --| 조건: 군사기밀 (x 는 군사기밀 (정의된 대상)), 업무상알게됨 (x 가 업무상 군사기밀 i 를 알게 되었거나 점유함)
     cond := fun w (x, i) => ((«군사기밀» w i) ∧ («업무상알게됨» w x i))
     --| 행위: -
@@ -592,7 +588,8 @@ def A10.P1 : SanctionB :=
     --| 부과 요건: 취급자 (x 는 군사기밀을 취급하는 사람), 정당사유부존재 (정당한 사유 없이), 보호조치불이행 (x 가 정보 i 에 대하여 제5조제1항에 따른 표시·고지 또는 그 밖의 보호에 필요한 조치를 하지 아니함)
     trigger := fun w x => (∃ i : Entity, (∃ b : Entity, ((«취급자» w b) ∧ (OT.evaluative "정당한 사유 없이" "L000928.A10.P1" w b) ∧ («보호조치불이행» w b i))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 군사기밀 보호법 · L000928.A10.P2 · 형벌 (필수, 법원)
 def A10.P2 : SanctionB :=
@@ -602,7 +599,8 @@ def A10.P2 : SanctionB :=
     --| 부과 요건: 취급자 (x 는 군사기밀을 취급하는 사람), 정당사유부존재 (정당한 사유 없이), 손괴은닉 (x 가 군사기밀 i 를 손괴하거나 은닉함), 효용훼손 (x 가 군사기밀 i 의 효용을 그 밖의 방법으로 해침)
     trigger := fun w x => (∃ i : Entity, (∃ b : Entity, ((«취급자» w b) ∧ (OT.evaluative "정당한 사유 없이" "L000928.A10.P1" w b) ∧ ((«손괴은닉» w b i) ∨ («효용훼손» w b i)))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 })))] }
 
 --| 군사기밀 보호법 · L000928 · 형벌 (필수, 법원)
 def A11.N1 : SanctionB :=
@@ -632,7 +630,8 @@ def A13.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A13.N1 w (x, i, k, a)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 군사기밀 보호법 · L000928.A13.P2 · 형벌 (필수, 법원)
 def A13.P2 : SanctionB :=
@@ -642,7 +641,8 @@ def A13.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A13.N2 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 군사기밀 보호법 · L000928.A16.P1 · 형벌 (필수, 법원)
 def A16.P1 : SanctionB :=
@@ -652,7 +652,8 @@ def A16.P1 : SanctionB :=
     --| 부과 요건: 보관자 (x 는 군사기밀을 보관하는 사람)
     trigger := fun w x => (∀ x i k a : Entity, ((«보관자» w x) → False))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 군사기밀 보호법 · L000928.A16.P2 · 형벌 (필수, 법원)
 def A16.P2 : SanctionB :=
@@ -662,7 +663,8 @@ def A16.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => False
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 군사기밀 보호법 · L000928.A16.P3 · 형벌 (필수, 법원)
 def A16.P3 : SanctionB :=
@@ -672,7 +674,8 @@ def A16.P3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => False
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 군사기밀 보호법 · L000928 · 형벌 (필수, 법원)
 def A17.P1 : SanctionB :=
@@ -681,7 +684,7 @@ def A17.P1 : SanctionB :=
     subject := fun w x => («사람» w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A17.N1 w (x, e)))
-    capOk := fun w x m => ((∃ auto1 : Entity, ((«징역2년이하» w auto1) ∧ («징역» w auto1))) → m ≤ 0) ∧ ((∃ auto2 : Entity, ((«2천만원이하» w auto2) ∧ («벌금» w auto2))) → m ≤ 20000000)
+    capOk := fun w x m => ((∃ auto1 : Entity, ((«징역□» (.bound .le (.period { years := 2 })) w auto1) ∧ («징역» w auto1))) → m ≤ 0) ∧ ((∃ auto2 : Entity, ((Quantity.denotes w auto2 (.bound .le (.money 20000000))) ∧ («벌금» w auto2))) → m ≤ 20000000)
     violates := [] }
 
 --| 군사기밀 보호법 · L000928.A17.P2 · 형벌 (필수, 법원)
@@ -691,7 +694,8 @@ def A17.P2 : SanctionB :=
     subject := fun w x => («사람» w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A17.N2 w (x, e, i)))
-    capOk := fun w x m => ((∃ auto3 : Entity, ((«1년이상» w auto3) ∧ («유기징역» w auto3))) → m ≤ 0)
-    violates := [] }
+    capOk := fun w x m => ((∃ auto3 : Entity, ((Quantity.denotes w auto3 (.bound .ge (.period { years := 1 }))) ∧ («유기징역» w auto3))) → m ≤ 0)
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 })))] }
 
 end Lawlean.Sym.L000928

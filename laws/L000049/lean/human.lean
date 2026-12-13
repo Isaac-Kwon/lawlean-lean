@@ -83,6 +83,11 @@ opaque «현황변경/2» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의요청/1» : World → Entity → Prop
 
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «요청받은날□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
+opaque «통보기한□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «부령» : World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
@@ -144,8 +149,6 @@ def «시행세칙위임».delegated : Delegated Unit :=
   { src := "L000049.A6.P4", instrument := "대통령령", what := "항로표지 기본계획의 수립ㆍ시행에 필요한 사항" }
 
 opaque «관계기관협의» : World → Entity → Entity → Prop
-
-opaque «주기5년» : World → Entity → Prop
 
 opaque «계획변경» : World → Entity → Entity → Prop
 
@@ -519,8 +522,6 @@ opaque «사용중지명령» : World → Entity → Entity → Prop
 
 opaque «오인방지조치명령» : World → Entity → Entity → Prop
 
-opaque «제1항행위» : World → Entity → Entity → Prop
-
 opaque «기능장애우려» : World → Entity → Entity → Prop
 
 opaque «공사작업» : World → Entity → Prop
@@ -631,8 +632,6 @@ opaque «관계인» : World → Entity → Prop
 
 opaque «사전서면통보» : World → Entity → Entity → Entity → Entity → Prop
 
-opaque «통보기한7일» : World → Entity → Entity → Prop
-
 opaque «지도감독사항» : World → Entity → Prop
 def «지도감독사항».delegated : Delegated Unit :=
   { src := "L000049.A39.P7", instrument := "해양수산부령", what := "검사대행기관에 대한 지도·감독에 필요한 사항" }
@@ -642,8 +641,6 @@ opaque «지정» : World → Entity → Entity → Prop
 opaque «정지명령» : World → Entity → Entity → Prop
 
 opaque «사유해당» : World → Entity → Entity → Prop
-
-opaque «제1호사유» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
 
@@ -879,8 +876,6 @@ opaque «이행» : World → Entity → Entity → Prop
 
 opaque «처벌대상» : World → Entity → Prop
 
-opaque «제43조의4제2항위반» : World → Entity → Entity → Prop
-
 opaque «허가없는설치» : World → Entity → Entity → Prop
 
 opaque «공사시행설치위반» : World → Entity → Entity → Prop
@@ -995,7 +990,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 조건: 효율적해상교통환경 (안전하고 효율적인 해상교통 환경)
     cond := fun w (x, k) => (∃ g : Entity, ((«해상교통환경» w g) ∧ (OT.evaluative "안전하고 효율적인 해상교통 환경" "L000049.A6.P1" w g)))
     --| 행위: 수립시행 (사건 e 는 x 가 시행계획 c 를 수립ㆍ시행하는 행위이다), 항로표지기본계획 (x 는 항로표지 기본계획이다), 주기5년 (계획 c 의 수립 주기가 5년 단위임)
-    act := fun w (x, k) => (∃ e c : Entity, ((«수립시행» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («항로표지기본계획» w c) ∧ («주기5년» w c))) }
+    act := fun w (x, k) => (∃ e c : Entity, ((«수립시행» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («항로표지기본계획» w c) ∧ («주기□» (.period { years := 5 }) w c))) }
 
 --| 항로표지법 · L000049.A6.P2.I1 · 규범 N2 (obligation)
 def A6.N2 : NormB (Entity × Entity) :=
@@ -1368,7 +1363,7 @@ def A15.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 협의요청 (사건 e 로 협의를 요청받음)
     cond := fun w (x, e, a) => (∃ e0 : Entity, ((«협의요청/1» w e0) ∧ Sym.«상대방» w e0 x ∧ («협의요청/1» w e0)))
     --| 행위: 의견제출 (사건 e 에서 x 가 협의 요청에 대한 의견을 제출함), 10일이내 (사건 a 로부터 e 까지 10일 이내)
-    act := fun w (x, e, a) => (∃ e2 c : Entity, ((«의견제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ (Sym.timely "10일 이내" "L000049.A15.P4" w a e2))) }
+    act := fun w (x, e, a) => (∃ e2 c : Entity, ((«의견제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ (Quantity.span .le ({ days := 10 }) w a e2))) }
 
 --| 항로표지법 · L000049.A16 · 규범 N1 (obligation)
 --| '해양수산부령으로 정하는 현황' 의 구체 항목은 하위 위임 사항이므로 현황변경(i) 은 위임된 목록에 의존함; 'i' 는 항로표지 설치·폐지 또는 현황 변경 사건으로 해석
@@ -1478,7 +1473,7 @@ def A22.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 시정조치요청받음 (z 가 사건 k 에서 제1항에 따른 시정조치 요청을 받음)
     cond := fun w (z, e, k, a) => ((«시정조치요청받음» w z k) ∧ Sym.«행위자» w a z ∧ Sym.«대상» w a k)
     --| 행위: 조치통지 (사건 e 는 조치 내용을 해양수산부장관에게 알리는 행위), 해양수산부장관 (x 는 해양수산부장관), 요청받은날15일이내 (요청받은 날부터 15일 이내)
-    act := fun w (z, e, k, a) => (∃ x : Entity, (∃ e2 c : Entity, ((«조치통지/1» w e2) ∧ Sym.«행위자» w e2 z ∧ Sym.«상대방» w e2 x ∧ Sym.«내용» w e2 c ∧ («해양수산부장관» w x) ∧ (Sym.timely "요청받은 날부터 15일 이내" "L000049.A22.P2" w a e2)))) }
+    act := fun w (z, e, k, a) => (∃ x : Entity, (∃ e2 c : Entity, ((«조치통지/1» w e2) ∧ Sym.«행위자» w e2 z ∧ Sym.«상대방» w e2 x ∧ Sym.«내용» w e2 c ∧ («해양수산부장관» w x) ∧ («요청받은날□» (.bound .le (.period { days := 15 })) w a e2)))) }
 
 --| 항로표지법 · L000049.A23_2.P1 · 규범 N1 (obligation)
 --| 대통령령 위임 부분은 vocab 의 보험공제방법으로 분리
@@ -1715,7 +1710,7 @@ def A31.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, y, e) => («해양수산부장관» w x)
     --| 조건: 제1항행위 (상대 y 가 제31조제1항에 따른 행위를 하거나 하려는 것)
-    cond := fun w (x, y, e) => (∃ e0 : Entity, ((«제1항행위» w e0 y) ∧ Sym.«상대방» w e0 y))
+    cond := fun w (x, y, e) => (∃ e0 : Entity, ((«□행위» (.ref "L000049.A31.P1") w e0 y) ∧ Sym.«상대방» w e0 y))
     --| 행위: 사용중지명령 (명령 사건 e 로 상대 y 에게 사용 중지를 명함), 오인방지조치명령 (명령 사건 e 로 상대 y 에게 항로표지 오인 방지 조치를 명함)
     act := fun w (x, y, e) => (∃ e : Entity, ((«사용중지명령» w e y) ∨ ((«오인방지조치명령» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))) }
 
@@ -1956,7 +1951,7 @@ def A39.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 출입조사검사 (사건 e 에서 공무원 x 가 검사대행기관 y 의 사무실·검사장소에 출입하여 관리실태를 조사·검사함), 긴급또는증거인멸우려 (긴급한 경우 또는 사전 통지하면 증거인멸 등으로 목적을 달성할 수 없다고 인정되는 경우)
     cond := fun w (x, y, e) => ((«출입조사검사» w e x y) ∧ ¬ (OT.evaluative "긴급한 경우 또는 사전 통지하면 증거인멸 등으로 목적을 달성할 수 없다고 인정되는 경우" "L000049.A39.P6" w e))
     --| 행위: 사전서면통보 (사건 e 로 해양수산부장관 x 가 출입 목적·날짜·기간을 서면으로 검사대행기관 y 에 통보함 (c 는 조사·검사)), 통보기한7일 (사건 a 로부터 e 까지 7일 전)
-    act := fun w (x, y, e) => (∃ e2 : Entity, ((«사전서면통보» w e2 x y e) ∧ («통보기한7일» w e2 e)))
+    act := fun w (x, y, e) => (∃ e2 : Entity, ((«사전서면통보» w e2 x y e) ∧ («통보기한□» (.period { days := 7 }) w e2 e)))
     --| 면제: 긴급또는증거인멸우려 (긴급한 경우 또는 사전 통지하면 증거인멸 등으로 목적을 달성할 수 없다고 인정되는 경우)
     exempt := fun w (x, y, e) => (OT.evaluative "긴급한 경우 또는 사전 통지하면 증거인멸 등으로 목적을 달성할 수 없다고 인정되는 경우" "L000049.A39.P6" w e) }
 
@@ -2506,7 +2501,8 @@ def A53.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A43_4.N2 w (x, i)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 항로표지법 · L000049.A53.P2.I1 · 형벌 (필수, 법원)
 def A53.P2.I1 : SanctionB :=
@@ -2516,7 +2512,8 @@ def A53.P2.I1 : SanctionB :=
     --| 부과 요건: 허가없는설치 (x 가 허가 없이 항로표지 i 를 설치한 사실)
     trigger := fun w x => (∃ i : Entity, («허가없는설치» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 항로표지법 · L000049.A53.P2.I2 · 형벌 (필수, 법원)
 def A53.P2.I2 : SanctionB :=
@@ -2526,7 +2523,8 @@ def A53.P2.I2 : SanctionB :=
     --| 부과 요건: 공사시행설치위반 (x 가 공사 또는 인공구조물 설치 중 항로표지를 설치하지 않거나 허가 없이 설치한 사실)
     trigger := fun w x => (∃ i : Entity, («공사시행설치위반» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 항로표지법 · L000049.A53.P2.I3 · 형벌 (필수, 법원)
 def A53.P2.I3 : SanctionB :=
@@ -2536,7 +2534,8 @@ def A53.P2.I3 : SanctionB :=
     --| 부과 요건: 침선표지불이행 (x 가 침선표지 설치 의무를 이행하지 않은 사실)
     trigger := fun w x => (∃ i : Entity, («침선표지불이행» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 항로표지법 · L000049.A53.P2.I4 · 형벌 (필수, 법원)
 def A53.P2.I4 : SanctionB :=
@@ -2546,7 +2545,8 @@ def A53.P2.I4 : SanctionB :=
     --| 부과 요건: 무등록위탁관리 (x 가 등록 없이 위탁관리업을 한 사실)
     trigger := fun w x => (∃ i : Entity, («무등록위탁관리» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 항로표지법 · L000049.A53.P2.I5 · 형벌 (필수, 법원)
 def A53.P2.I5 : SanctionB :=
@@ -2556,7 +2556,8 @@ def A53.P2.I5 : SanctionB :=
     --| 부과 요건: 훼손미신고 (x 가 항로표지를 훼손하고 신고하지 않은 사실)
     trigger := fun w x => (∃ i : Entity, («훼손미신고» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 항로표지법 · L000049.A53.P2.I6 · 형벌 (필수, 법원)
 def A53.P2.I6 : SanctionB :=
@@ -2566,7 +2567,8 @@ def A53.P2.I6 : SanctionB :=
     --| 부과 요건: 명의대여 (x 가 타인에게 명의 사용 또는 자격증·등록증 대여를 한 사실)
     trigger := fun w x => (∃ i : Entity, («명의대여» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 항로표지법 · L000049.A53.P2.I7 · 형벌 (필수, 법원)
 def A53.P2.I7 : SanctionB :=
@@ -2576,7 +2578,8 @@ def A53.P2.I7 : SanctionB :=
     --| 부과 요건: 명의차용알선 (x 가 명의 사용·자격증 대여를 받거나 알선한 사실)
     trigger := fun w x => (∃ i : Entity, («명의차용알선» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 항로표지법 · L000049.A15.P1 · 간주 «허가ㆍ승인을 받거나 신고를 한 것»
 def A15.P1 : Deeming :=

@@ -11,6 +11,8 @@ opaque Bosanggeumjigeup1 : World → Entity → Prop
 opaque Sijeom : World → Entity → Entity → Prop
 opaque Teukbyeolchaeyong1 : World → Entity → Prop
 
+opaque GonggoilihuQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Gukga : World → Entity → Prop
 
 opaque Gongmuwon : World → Entity → Prop
@@ -192,7 +194,7 @@ def A3.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, a, e, b, c) => (Haejikgongmuwon w x)
     cond := fun w (x, a, e, b, c) => ((Gonggo w a) ∧ (Toejikdangsisosokgigwan w x b))
-    act := fun w (x, a, e, b, c) => (∃ e c : Entity, ((Sincheong w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e b ∧ Sym.Content w e c ∧ (Bosanggeumjigeup1 w c) ∧ (Sym.evaluative2 "공고일로부터 2월이내" "L001348.A3" w e a) ∧ (Sincheongbangbeop w e))) }
+    act := fun w (x, a, e, b, c) => (∃ e c : Entity, ((Sincheong w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e b ∧ Sym.Content w e c ∧ (Bosanggeumjigeup1 w c) ∧ (GonggoilihuQ (.bound .le (.period { months := 2 })) w e a) ∧ (Sincheongbangbeop w e))) }
 
 def A4.N1 : NormB (Entity × Entity) :=
   { src := "L001348.A4"

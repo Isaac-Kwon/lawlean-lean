@@ -71,6 +71,10 @@ opaque «해임» : World → Entity → Entity → Prop
 opaque «휴직» : World → Entity → Entity → Prop
 opaque «휴직자» : World → Entity → Entity → Prop
 
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+
 opaque «목적규정» : World → Entity → Prop
 
 opaque «근무기관변경» : World → Entity → Entity → Prop
@@ -204,10 +208,6 @@ opaque «경합범» : World → Entity → Prop
 opaque «분리선고» : World → Entity → Entity → Prop
 
 opaque «벌금형선고» : World → Entity → Entity → Prop
-
-opaque «제8조2항7호죄» : World → Entity → Prop
-
-opaque «제8조2항8호죄» : World → Entity → Prop
 
 opaque «응시요건» : World → Entity → Prop
 
@@ -573,10 +573,6 @@ opaque «직권» : World → Entity → Prop
 
 opaque «국가공무원법제70조1항3호5호사유» : World → Entity → Prop
 
-opaque «국가공무원법제70조1항4호사유» : World → Entity → Prop
-
-opaque «국가공무원법제70조1항5호사유» : World → Entity → Prop
-
 opaque «대통령령사유직무수행» : World → Entity → Prop
 def «대통령령사유직무수행».delegated : Delegated Unit :=
   { src := "L001643.A28.P1.I2", instrument := "대통령령", what := "직무 수행능력·성실성 결여에 해당하는 사유" }
@@ -763,24 +759,6 @@ opaque «전시사변비상» : World → Entity → Prop
 
 opaque «집단살상위급» : World → Entity → Prop
 
-opaque «제24조2항위반» : World → Entity → Entity → Prop
-
-opaque «제25조위반» : World → Entity → Entity → Prop
-
-opaque «국가공무원법58조1항위반» : World → Entity → Entity → Prop
-
-opaque «제24조1항위반» : World → Entity → Entity → Prop
-
-opaque «국가공무원법57조위반» : World → Entity → Entity → Prop
-
-opaque «제23조위반» : World → Entity → Entity → Prop
-
-opaque «공소시효10년특례» : World → Entity → Prop
-
-opaque «국가공무원법44조45조위반» : World → Entity → Entity → Prop
-
-opaque «국가공무원법66조위반» : World → Entity → Entity → Prop
-
 opaque «징역금고» : World → Entity → Prop
 
 opaque «자격정지형» : World → Entity → Prop
@@ -952,7 +930,7 @@ def A9.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, y, z) => («법원» w x)
     --| 조건: 경합범 (x 는 경합범), 제8조2항7호죄 (x 는 제8조제2항제7호에 규정된 죄), 제8조2항8호죄 (x 는 제8조제2항제8호 각 목에 규정된 죄), 벌금형선고 (사건 e 에서 법원이 개체 y 에 대해 벌금형을 선고한다)
-    cond := fun w (x, e, y, z) => ((«경합범» w y) ∧ ((«제8조2항7호죄» w z) ∨ («제8조2항8호죄» w z)) ∧ («벌금형선고» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)
+    cond := fun w (x, e, y, z) => ((«경합범» w y) ∧ ((«□죄» (.ref "L001643.A8.P2.I7") w z) ∨ («□죄» (.ref "L001643.A8.P2.I8") w z)) ∧ («벌금형선고» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)
     --| 행위: 분리선고 (x 가 사건 e 에서 벌금형을 분리하여 선고한다)
     act := fun w (x, e, y, z) => («분리선고» w e y) }
 
@@ -1437,7 +1415,7 @@ def A28.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 임용권자 (x 는 경찰공무원 y 의 임용권자)
     subject := fun w (x, y, e0) => («임용권자/1» w x)
     --| 조건: 경찰공무원 (x 는 경찰공무원), 직무수행능력성실성결여 (직무 수행능력이나 성실성이 현저하게 결여된), 성격도덕결함위험 (직무를 수행하는 데에 위험을 일으킬 우려가 있을 정도의 성격적 또는 도덕적 결함), 국가공무원법제70조1항5호사유 (y 가 「국가공무원법」 제70조제1항제5호 사유에 해당한다)
-    cond := fun w (x, y, e0) => ((«경찰공무원» w y) ∧ ((OT.evaluative "직무 수행능력이나 성실성이 현저하게 결여된" "L001643.A28.P1.I2" w y) ∨ (OT.evaluative "직무를 수행하는 데에 위험을 일으킬 우려가 있을 정도의 성격적 또는 도덕적 결함" "L001643.A28.P1.I3" w y) ∨ («국가공무원법제70조1항5호사유» w y)))
+    cond := fun w (x, y, e0) => ((«경찰공무원» w y) ∧ ((OT.evaluative "직무 수행능력이나 성실성이 현저하게 결여된" "L001643.A28.P1.I2" w y) ∨ (OT.evaluative "직무를 수행하는 데에 위험을 일으킬 우려가 있을 정도의 성격적 또는 도덕적 결함" "L001643.A28.P1.I3" w y) ∨ («□사유» (.ref "L001719.A70.P1.I5") w y)))
     --| 행위: 징계위원회동의 (사건 e 에서 x 가 징계위원회의 동의를 받는다), 징계위원회 (x 는 징계위원회)
     act := fun w (x, y, e0) => (∃ e : Entity, ((«징계위원회동의/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«징계위원회» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ Sym.«대상» w e y)) }
 
@@ -1695,11 +1673,12 @@ def A36.N3 : NormB (Entity) :=
 def A37.P1.S1 : SanctionB :=
   { src := "L001643.A37.P1", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 경찰공무원 (x 는 경찰공무원), 전시사변비상 (x 는 전시·사변 그 밖에 이에 준하는 비상사태이거나 작전 수행 중인 상황), 제24조2항위반 (e 는 x 가 직무를 게을리하거나 유기한 행위)
-    subject := fun w x => (∃ e : Entity, (∀ x : Entity, (((«경찰공무원» w x) ∧ («전시사변비상» w x) ∧ («제24조2항위반» w x e)) → True)))
+    subject := fun w x => (∃ e : Entity, (∀ x : Entity, (((«경찰공무원» w x) ∧ («전시사변비상» w x) ∧ («□위반» (.ref "L001643.A24.P2") w x e)) → True)))
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 경찰공무원법 · L001643.A37.P2 · 형벌 (필수, 법원)
 def A37.P2.S1 : SanctionB :=
@@ -1709,7 +1688,8 @@ def A37.P2.S1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 경찰공무원법 · L001643 · 간주 «승진후보자»
 def A15_2 : Deeming :=

@@ -1,0 +1,75 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_denotes": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항정의",
+   "owner": "A2.N4",
+   "src": "L014819.A2.P2",
+   "status": "typed",
+   "stem": "□정의",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014819.A2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A8.N1",
+   "src": "L014819.A8.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제14조사업추진",
+   "owner": "A18.N1",
+   "src": "L014819.A18.P1",
+   "status": "typed",
+   "stem": "□사업추진",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014819.A14"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A21.N3",
+   "src": "L014819.A21.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  }
+ ]
+}

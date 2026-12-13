@@ -1,0 +1,153 @@
+{
+ "counts": {
+  "ceilings_agree": 6
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 2000000
+      }
+     }
+    ]
+   ],
+   "id": "A21.P1",
+   "model_won": [
+    2000000
+   ],
+   "rule_won": [
+    2000000
+   ],
+   "src": "L009625.A21.P1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 1000000
+      }
+     }
+    ]
+   ],
+   "id": "A21.P2.I1",
+   "model_won": [
+    1000000
+   ],
+   "rule_won": [
+    1000000
+   ],
+   "src": "L009625.A21.P2.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 1000000
+      }
+     }
+    ]
+   ],
+   "id": "A21.P2.I2",
+   "model_won": [
+    1000000
+   ],
+   "rule_won": [
+    1000000
+   ],
+   "src": "L009625.A21.P2.I2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 1000000
+      }
+     }
+    ]
+   ],
+   "id": "A21.P2.I3",
+   "model_won": [
+    1000000
+   ],
+   "rule_won": [
+    1000000
+   ],
+   "src": "L009625.A21.P2.I3",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 1000000
+      }
+     }
+    ]
+   ],
+   "id": "A21.P2.I4",
+   "model_won": [
+    1000000
+   ],
+   "rule_won": [
+    1000000
+   ],
+   "src": "L009625.A21.P2.I4",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 500000
+      }
+     }
+    ]
+   ],
+   "id": "A21.P3",
+   "model_won": [
+    500000
+   ],
+   "rule_won": [
+    500000
+   ],
+   "src": "L009625.A21.P3",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": []
+}

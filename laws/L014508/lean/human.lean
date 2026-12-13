@@ -36,6 +36,8 @@ opaque «포함» : World → Entity → Prop
 opaque «표준화/1» : World → Entity → Prop
 opaque «필요조치» : World → Entity → Prop
 
+opaque «수립후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «목적내용» : World → Entity → Entity → Prop
@@ -530,7 +532,7 @@ def A6.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, p, a) => («기후에너지환경부장관» w x)
     --| 조건: 기본계획 (x 는 특정도시하천 침수피해 방지 기본계획), 수립후5년 (사건 a 가 기본계획 수립 후 5년 주기 도래), 필요한경우 (계획 변경이 필요한 상황)
-    cond := fun w (x, p, a) => ((«기본계획» w p) ∧ (Sym.timely "5년마다" "L014508.A6.P2" w a p) ∧ (OT.evaluative "필요한 경우" "L014508.A6.P2" w a))
+    cond := fun w (x, p, a) => ((«기본계획» w p) ∧ («수립후□» (.period { years := 5 }) w a p) ∧ (OT.evaluative "필요한 경우" "L014508.A6.P2" w a))
     --| 행위: 계획변경 (사건 e 는 기본계획을 변경하는 행위)
     act := fun w (x, p, a) => (∃ e : Entity, ((«계획변경» w e p) ∧ Sym.«행위자» w e x))
     --| 면제: 필요한경우 (계획 변경이 필요한 상황)

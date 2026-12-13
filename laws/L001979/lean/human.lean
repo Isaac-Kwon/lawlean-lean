@@ -80,7 +80,6 @@ opaque «정책수립시행/2» : World → Entity → Entity → Prop
 opaque «정책수립시행/3» : World → Entity → Entity → Entity → Prop
 opaque «정책시행/1» : World → Entity → Prop
 opaque «정책심의회» : World → Entity → Prop
-opaque «제2항» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출/3» : World → Entity → Entity → Entity → Prop
 opaque «주된사무소소재» : World → Entity → Prop
@@ -101,6 +100,9 @@ opaque «행정청» : World → Entity → Prop
 opaque «향토산업보호/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «확대» : World → Entity → Prop
+
+opaque «□정책» : Quantity.Value → World → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
 
 opaque «지속가능발전» : World → Entity → Prop
 
@@ -568,8 +570,6 @@ opaque «식품접근성제고» : World → Entity → Prop
 
 opaque «실시» : World → Entity → Entity → Prop
 
-opaque «주기5년» : World → Entity → Prop
-
 opaque «대통령령위임사항» : World → Entity → Prop
 def «대통령령위임사항».delegated : Delegated Unit :=
   { src := "L001979.A23_8.P3", instrument := "대통령령", what := "제1항 실태조사 및 공표의 범위ㆍ방법과 제2항 지원사업의 대상ㆍ방식 등에 필요한 사항" }
@@ -895,8 +895,6 @@ opaque «농촌활력증진» : World → Entity → Prop
 opaque «도시농촌교류» : World → Entity → Prop
 
 opaque «지역문화지원» : World → Entity → Prop
-
-opaque «제1항정책» : World → Entity → Prop
 
 opaque «정보화촉진정책» : World → Entity → Prop
 
@@ -2000,7 +1998,7 @@ def A23_4.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, y, e, a) => («농림축산식품부장관» w x)
     --| 조건: 지정취소 (사건 e 는 전담기관 y 의 지정을 취소하는 행위)
-    cond := fun w (x, y, e, a) => (∃ e0 : Entity, ((«지정취소/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 y ∧ (∃ auto12 : Entity, ((«제2항» w auto12) ∧ («근거» w e0 auto12)))))
+    cond := fun w (x, y, e, a) => (∃ e0 : Entity, ((«지정취소/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 y ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.ref "L001979.A23_4.P2")) ∧ («근거» w e0 auto12)))))
     --| 행위: 청문 (사건 e 는 전담기관 y 에 대하여 지정취소 전 청문을 실시하는 행위)
     act := fun w (x, y, e, a) => (∃ e : Entity, ((«청문/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 
@@ -2128,7 +2126,7 @@ def A23_8.N1 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, i) => («농림축산식품부장관» w x)
     --| 조건: 주기5년 (사건 e 가 5년마다 반복됨을 나타내는 기한 조건)
-    cond := fun w (x, i) => («주기5년» w i)
+    cond := fun w (x, i) => («주기□» (.period { years := 5 }) w i)
     --| 행위: 실시 (사건 e 에서 행위자가 실태조사 또는 지원사업을 실시함), 실태조사 (사건 e 는 실태조사를 실시하는 행위 (목적 개체 c))
     act := fun w (x, i) => (∃ e : Entity, ((«실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («실태조사/1» w i))) }
 
@@ -2895,7 +2893,7 @@ def A51.N2 : NormB (Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w x => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 제1항정책 (x 는 제51조 제1항에 따른 정책)
-    cond := fun w x => («제1항정책» w x)
+    cond := fun w x => («□정책» (.ref "L001979.A51.P1") w x)
     --| 행위: 지역문화지원 (x 는 지역문화시설 설치ㆍ운영 및 지역 문화행사 개최 등에 필요한 지원)
     act := fun w x => (∃ s : Entity, («지역문화지원» w s)) }
 

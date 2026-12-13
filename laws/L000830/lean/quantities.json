@@ -1,0 +1,97 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ref_unresolved": 1,
+  "typed": 2,
+  "typed_generic": 1,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A55.P2",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L000830.A55.P2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년주기",
+   "owner": "A14.N1",
+   "src": "L000830.A14.P1",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "사유1호",
+   "owner": "A38.N2",
+   "reason": "digits not understood: '1'",
+   "src": "L000830.A38.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "기부금품법5조2항",
+   "owner": "A47.N2",
+   "ref": {
+    "art": 5,
+    "law_unresolved": true,
+    "para": 2
+   },
+   "src": "L000830.A47.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "7일이내",
+   "owner": "A49.N2",
+   "src": "L000830.A49.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 7,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

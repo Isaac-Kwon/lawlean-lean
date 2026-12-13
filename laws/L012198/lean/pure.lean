@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012198
 open Lawlean Lawlean.Sym
 
-opaque T90il : World → Entity → Prop
 opaque Gaip : World → Entity → Entity → Prop
 opaque Gaiphuimang : World → Entity → Entity → Prop
 opaque Gamjeongjindan1 : World → Entity → Prop
@@ -1358,7 +1357,7 @@ def A28.N2 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, c, a, e) => (∃ b : Entity, ((Gyeoljeongdeung w b) ∧ (Bulbok w x b)))
     cond := fun w (x, c, a, e) => (∃ b : Entity, ((Gyeoljeongdeung w b) ∧ (Jaesimsacheonggudaesanggyeoljeong w c b) ∧ (Bulbok w x c) ∧ (Annal w x a)))
-    act := fun w (x, c, a, e) => (∃ e : Entity, ((Jaesimsacheonggu w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (∃ auto10 : Entity, ((T90il w auto10) ∧ (Gigannae w e a auto10)))))
+    act := fun w (x, c, a, e) => (∃ e : Entity, ((Jaesimsacheonggu w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { days := 90 })) ∧ (Gigannae w e a auto10)))))
     exempt := fun w (x, c, a, e) => (∃ e : Entity, (Jaesimsacheonggugiganoe w e)) }
 
 def A30.N1 : NormB (Entity × Entity × Entity) :=
@@ -1643,7 +1642,8 @@ def A47.P1 : SanctionB :=
     subject := fun w x => (∃ e i : Entity, ((Gujegeupyeobateum w x i) ∧ (Bujeongbangbeop w e i)))
     trigger := fun w x => (∃ e : Entity, (∃ i : Entity, ((Gujegeupyeobateum w x i) ∧ (Bujeongbangbeop w e i))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A46 : Deeming :=
   { src := "L012198.A46"

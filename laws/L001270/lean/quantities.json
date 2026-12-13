@@ -1,0 +1,52 @@
+{
+ "counts": {
+  "index": 3,
+  "typed": 1,
+  "typed_denotes": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A13.N4",
+   "src": "L001270.A13.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수3",
+   "owner": "A13.N4",
+   "src": "L001270.A13.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A13.N5",
+   "src": "L001270.A13.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "4월말",
+   "owner": "A29.N4",
+   "src": "L001270.A29.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "day": 0,
+     "month": 4,
+     "t": "day"
+    }
+   ]
+  }
+ ]
+}

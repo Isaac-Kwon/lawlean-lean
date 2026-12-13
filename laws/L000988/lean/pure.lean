@@ -25,6 +25,8 @@ opaque Jeonghoewon : World → Entity → Prop
 opaque Chonghoeseonchul : World → Entity → Prop
 opaque Hoewon : World → Entity → Prop
 
+opaque ChulseokQChanseong : Quantity.Value → World → Entity → Prop
+
 opaque Seolrip : World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
@@ -419,7 +421,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     kind := .power
     subject := fun w (x, y) => (Chonghoe w x)
     cond := fun w (x, y) => (Uigyeolsahang w y)
-    act := fun w (x, y) => (∃ b : Entity, ((OT.evaluative "재적 대의원 과반수의 출석" "L000988.A9" w b) ∧ (OT.evaluative "출석 대의원 3분의 2 이상의 찬성" "L000988.A9" w b) ∧ (Uigyeol w x y))) }
+    act := fun w (x, y) => (∃ b : Entity, ((OT.evaluative "재적 대의원 과반수의 출석" "L000988.A9" w b) ∧ (ChulseokQChanseong (.ratio (mkRat 2 3)) w b) ∧ (Uigyeol w x y))) }
 
 def A10.N1 : NormB (Entity × Entity) :=
   { src := "L000988.A10.P1"

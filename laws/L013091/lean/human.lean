@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013091
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «가해자/2» : World → Entity → Entity → Prop
 opaque «각하» : World → Entity → Entity → Prop
 opaque «감사결과통보/1» : World → Entity → Prop
@@ -73,8 +72,6 @@ opaque «임명/1» : World → Entity → Prop
 opaque «자격» : World → Entity → Entity → Prop
 opaque «자격증명서제출/1» : World → Entity → Prop
 opaque «자문기구둠/2» : World → Entity → Entity → Prop
-opaque «재적3분의2찬성의결/1» : World → Entity → Prop
-opaque «제1항신청» : World → Entity → Prop
 opaque «조사개시결정/2» : World → Entity → Entity → Prop
 opaque «조사대상선정/1» : World → Entity → Prop
 opaque «조사완료» : World → Entity → Prop
@@ -102,6 +99,11 @@ opaque «필요범위» : World → Entity → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «회피/1» : World → Entity → Prop
 opaque «희생자유해매장» : World → Entity → Prop
+
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□신청» : Quantity.Value → World → Entity → Prop
+opaque «□해당근거» : Quantity.Value → World → Entity → Prop
+opaque «재적□찬성의결» : Quantity.Value → World → Entity → Prop
 
 opaque «규명» : World → Entity → Entity → Prop
 
@@ -257,11 +259,7 @@ opaque «직무수행곤란» : World → Entity → Entity → Prop
 
 opaque «금고이상형선고확정» : World → Entity → Entity → Prop
 
-opaque «재적3분의2찬성의결» : World → Entity → Entity → Prop
-
 opaque «퇴직» : World → Entity → Entity → Prop
-
-opaque «제2항제1호경우» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -1307,7 +1305,7 @@ def A8.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기 e (기간 e 동안 재직)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w x => (∃ e : Entity, ((«임기» w e x) ∧ (∃ auto2 : Entity, ((«2년» w auto2) ∧ («기간/2» w e auto2)))))
+    act := fun w x => (∃ e : Entity, ((«임기» w e x) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 2 })) ∧ («기간/2» w e auto2)))))
     --| 면제: 활동기간연장 (위원회의 활동기간이 연장된 경우)
     exempt := fun w x => (∃ e : Entity, («활동기간연장» w e)) }
 
@@ -1452,9 +1450,9 @@ def A11.N3 : NormB (Entity × Entity) :=
     --| 주체: 재적위원 (x 는 위원회의 재적위원이다)
     subject := fun w (x, e) => («재적위원» w x)
     --| 조건: 제2항제1호경우 (x 에 대해 제2항제1호(신체·정신상 장애로 직무수행 곤란)의 경우가 성립함)
-    cond := fun w (x, e) => («제2항제1호경우» w x)
+    cond := fun w (x, e) => («□경우» (.ref "L013091.A11.P2.I1") w x)
     --| 행위: 재적3분의2찬성의결 (사건 e 는 재적위원 3분의 2 이상의 찬성에 의한 의결), 퇴직 (사건 e 로 위원 x 를 퇴직하게 함)
-    act := fun w (x, e) => (∃ e : Entity, ((«재적3분의2찬성의결/1» w e) ∧ («퇴직» w e x))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«재적□찬성의결» (.ratio (mkRat 2 3)) w e) ∧ («퇴직» w e x))) }
 
 --| 5ㆍ18민주화운동 진상규명을 위한 특별법 · L013091.A12.P1 · 규범 N1 (prohibition)
 --| 각 호는 조건 나열이며 호 간 OR
@@ -1734,7 +1732,7 @@ def A22.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원회 (5ㆍ18민주화운동 진상규명조사위원회)
     subject := fun w (x, i, e) => («위원회» w x)
     --| 조건: 제3조해당근거 (x 가 제3조 각 호의 어느 하나에 해당한다고 인정할 만한 상당한 근거가 있다), 진상규명중대 (진상규명이 중대하다고 판단되는 경우)
-    cond := fun w (x, i, e) => ((OT.evaluative "상당한 근거" "L013091.A22.P1" w i) ∧ (OT.evaluative "중대하다고 판단될 경우" "L013091.A22.P1" w i))
+    cond := fun w (x, i, e) => ((«□해당근거» (.ref "L013091.A3") w i) ∧ (OT.evaluative "중대하다고 판단될 경우" "L013091.A22.P1" w i))
     --| 행위: 직권조사 (e 는 위원회 x 가 사건 i 에 대해 직권으로 조사하는 행위)
     act := fun w (x, i, e) => (∃ e : Entity, («직권조사/3» w e x i)) }
 
@@ -2501,7 +2499,7 @@ def A54.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공익신고자등 (x 는 공익신고자등 (공익신고자 보호법 정의어 차용))
     subject := fun w (x, c, e) => («공익신고자등» w x)
     --| 조건: 신청등 (x 는 진상규명 관련 신청)
-    cond := fun w (x, c, e) => (∃ p : Entity, ((«신청등/2» w p x) ∧ («제1항신청» w p)))
+    cond := fun w (x, c, e) => (∃ p : Entity, ((«신청등/2» w p x) ∧ («□신청» (.ref "L013091.A54.P1") w p)))
     --| 행위: 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 구제 (c 는 불이익조치에 대한 행정적 구제(救濟)), 다른법령신청 (e 는 다른 법령에 따른 신청등 (제1항 신청 제외 맥락))
     act := fun w (x, c, e) => (∃ e : Entity, ((«청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («구제» w c) ∧ («다른법령신청» w c x))) }
 

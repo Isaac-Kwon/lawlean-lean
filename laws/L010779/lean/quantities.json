@@ -1,0 +1,165 @@
+{
+ "counts": {
+  "ref_unresolved": 2,
+  "typed": 8,
+  "typed_generic": 8
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조사항",
+   "owner": "A6.N3",
+   "src": "L010779.A6.P3.I1",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010779.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조사항",
+   "owner": "A6.N4",
+   "src": "L010779.A6.P3.I2",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010779.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조사항",
+   "owner": "A6.N5",
+   "src": "L010779.A6.P3.I3",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010779.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조사항",
+   "owner": "A6.N6",
+   "src": "L010779.A6.P3.I4",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010779.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조사항",
+   "owner": "A6.N7",
+   "src": "L010779.A6.P3.I5",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010779.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조사항",
+   "owner": "A6.N8",
+   "src": "L010779.A6.P3.I6",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010779.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조사항",
+   "owner": "A6.N9",
+   "src": "L010779.A6.P3.I7",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010779.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "개인정보9조1항6호불구",
+   "owner": "A24.N3",
+   "ref": {
+    "art": 9,
+    "item": 6,
+    "para": 1
+   },
+   "src": "L010779.A24.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "개인정보9조1항5호불구",
+   "owner": "A24.N4",
+   "ref": {
+    "art": 9,
+    "item": 5,
+    "para": 1
+   },
+   "src": "L010779.A24.P4",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기한120일",
+   "owner": "A28.N3",
+   "src": "L010779.A28.P3",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "days": 120,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

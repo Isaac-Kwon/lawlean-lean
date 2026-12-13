@@ -51,6 +51,8 @@ opaque Hyeopryeokyocheong1 : World → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
 opaque Hyeopjoyocheong : World → Entity → Prop
 
+opaque QDanwi : Quantity.Value → World → Entity → Prop
+
 opaque Yeongugaebalchokjin : World → Entity → Entity → Prop
 
 opaque Jinheungsaeopjiwon : World → Entity → Entity → Prop
@@ -78,8 +80,6 @@ opaque Gonggo : World → Entity → Entity → Prop
 opaque Byeongyeong : World → Entity → Entity → Prop
 
 opaque Gyehoekpohamsahang : World → Entity → Entity → Prop
-
-opaque T5nyeondanwi : World → Entity → Prop
 
 opaque Jinheungsaeop : World → Entity → Prop
 
@@ -359,8 +359,6 @@ opaque Wiban : World → Entity → Prop
 
 opaque Myeongchingsayong : World → Entity → Entity → Prop
 
-opaque Je11joje7hanggyujeong : World → Entity → Prop
-
 opaque Gwataeryobugwa : World → Entity → Entity → Prop
 
 opaque Gwataeryoaek : World → Entity → Entity → Nat
@@ -391,7 +389,7 @@ def A3.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L000328.A3.P1"
     kind := .obligation
     subject := fun w (x, p, e, y) => (Saneoptongsangbujanggwan w x)
-    cond := fun w (x, p, e, y) => ((Jonghapgyehoek w p) ∧ (T5nyeondanwi w p))
+    cond := fun w (x, p, e, y) => ((Jonghapgyehoek w p) ∧ (QDanwi (.period { years := 5 }) w p))
     act := fun w (x, p, e, y) => (∃ y e2 : Entity, ((Surip w e x) ∧ Sym.Object w e p ∧ (Gonggo w e2 x) ∧ Sym.Object w e2 p)) }
 
 def A3.N2 : NormB (Entity × Entity × Entity) :=

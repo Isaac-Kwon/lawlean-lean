@@ -1,6 +1,18 @@
 {
  "entries": [
   {
+   "ident": "QButeoQSahang",
+   "term": "<<□부터□사항>>"
+  },
+  {
+   "ident": "QJeonmungigwan",
+   "term": "<<□전문기관>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
    "ident": "Gakdangyejongryo",
    "term": "<<각단계종료>>"
   },
@@ -437,14 +449,6 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan20ilinae",
-   "term": "<<기간20일이내>>"
-  },
-  {
-   "ident": "Gigan30ilinae",
-   "term": "<<기간30일이내>>"
-  },
-  {
    "ident": "Giganjehan",
    "term": "<<기간제한>>"
   },
@@ -709,8 +713,8 @@
    "term": "<<벌금>>"
   },
   {
-   "ident": "Beolgeum2cheonmanwoniha",
-   "term": "<<벌금2천만원이하>>"
+   "ident": "BeolgeumQ",
+   "term": "<<벌금□>>"
   },
   {
    "ident": "Beomjoe",
@@ -1577,6 +1581,10 @@
    "term": "<<이의신청결과통지>>"
   },
   {
+   "ident": "IuisincheongsurihuQ",
+   "term": "<<이의신청수리후□>>"
+  },
+  {
    "ident": "Iuisincheongin",
    "term": "<<이의신청인>>"
   },
@@ -1799,22 +1807,6 @@
   {
    "ident": "Jeonghaejinyocheongjeolcha",
    "term": "<<정해진요청절차>>"
-  },
-  {
-   "ident": "Je11johyeopyak",
-   "term": "<<제11조협약>>"
-  },
-  {
-   "ident": "Je2hangje1hojeonmungigwan",
-   "term": "<<제2항제1호전문기관>>"
-  },
-  {
-   "ident": "Je39johaedang",
-   "term": "<<제39조해당>>"
-  },
-  {
-   "ident": "Je3hobuteoje5hosahang",
-   "term": "<<제3호부터제5호사항>>"
   },
   {
    "ident": "Jean",
@@ -2065,8 +2057,8 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok2nyeoniha",
-   "term": "<<징역2년이하>>"
+   "ident": "JingyeokQ",
+   "term": "<<징역□>>"
   },
   {
    "ident": "Chamgo",
@@ -2211,6 +2203,10 @@
   {
    "ident": "Tongbogihan1",
    "term": "<<통보기한/1>>"
+  },
+  {
+   "ident": "TongbobateunnalbuteoQ",
+   "term": "<<통보받은날부터□>>"
   },
   {
    "ident": "Tongbobateum",

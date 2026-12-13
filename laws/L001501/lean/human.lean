@@ -113,6 +113,15 @@ opaque «효력정지처분받음» : World → Entity → Prop
 opaque «휴업/1» : World → Entity → Prop
 opaque «휴업/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□ㆍ□준용» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□결격» : Quantity.Value → World → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Prop
+opaque «부득이사유종료후□등록» : Quantity.Value → World → Entity → Entity → Prop
+opaque «신고주기□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «위반□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «위반□_4» : Quantity.Value → World → Entity → Entity → Prop
+opaque «휴업기간□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
@@ -251,8 +260,6 @@ def «관리방법».delegated : Delegated Unit :=
 
 opaque «응시자격» : World → Entity → Prop
 
-opaque «제5조결격» : World → Entity → Prop
-
 opaque «수의학과졸업» : World → Entity → Entity → Prop
 
 opaque «졸업예정» : World → Entity → Entity → Prop
@@ -328,8 +335,6 @@ opaque «처방전» : World → Entity → Prop
 opaque «처방대상의약품투약필요» : World → Entity → Entity → Prop
 
 opaque «수의사처방관리시스템통해발급» : World → Entity → Entity → Prop
-
-opaque «부득이사유종료후3일내등록» : World → Entity → Entity → Prop
 
 opaque «농림축산식품부령방법발급» : World → Entity → Entity → Prop
 def «농림축산식품부령방법발급».delegated : Delegated Unit :=
@@ -422,8 +427,6 @@ opaque «후유증부작용» : World → Entity → Entity → Prop
 opaque «준수사항» : World → Entity → Entity → Prop
 
 opaque «실태취업보고» : World → Entity → Entity → Prop
-
-opaque «신고주기3년» : World → Entity → Entity → Prop
 
 opaque «부령에따름» : World → Entity → Prop
 def «부령에따름».delegated : Delegated Unit :=
@@ -520,22 +523,6 @@ def «업무범위한계».delegated : Delegated Unit :=
   { src := "L001501.A16_5.P2", instrument := "농림축산식품부령", what := "제1항에 따른 구체적인 업무의 범위와 한계 등에 관한 사항" }
 
 opaque «준용됨» : World → Entity → Entity → Prop
-
-opaque «제5조준용» : World → Entity → Prop
-
-opaque «제6조준용» : World → Entity → Prop
-
-opaque «제9조의2준용» : World → Entity → Prop
-
-opaque «제14조준용» : World → Entity → Prop
-
-opaque «제32조제1항제1호ㆍ제3호준용» : World → Entity → Prop
-
-opaque «제32조제3항준용» : World → Entity → Prop
-
-opaque «제34조준용» : World → Entity → Prop
-
-opaque «제36조제3호준용» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -747,10 +734,6 @@ opaque «조례정함» : World → Entity → Prop
 def «조례정함».delegated : Delegated Unit :=
   { src := "L001501.A21.P3.I5", instrument := "조례", what := "해촉 사유" }
 
-opaque «제3호» : World → Entity → Prop
-
-opaque «제6호» : World → Entity → Prop
-
 opaque «공수의» : World → Entity → Prop
 
 opaque «수당여비지급» : World → Entity → Entity → Entity → Prop
@@ -877,10 +860,6 @@ opaque «시설장비필요» : World → Entity → Prop
 opaque «사용제한명령» : World → Entity → Entity → Prop
 
 opaque «시정명령» : World → Entity → Entity → Prop
-
-opaque «위반제17조의3_4» : World → Entity → Entity → Prop
-
-opaque «위반제20조» : World → Entity → Entity → Prop
 
 opaque «협조요청» : World → Entity → Entity → Prop
 
@@ -1354,7 +1333,7 @@ def A9.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 제5조결격 (x 는 제5조 각 호의 결격사유에 해당함)
-    cond := fun w x => ¬ («제5조결격» w x)
+    cond := fun w x => ¬ («□결격» (.ref "L001501.A5") w x)
     --| 행위: 응시자격 (x 는 수의사 국가시험에 응시할 수 있는 사람), 수의학과졸업 (x 는 수의학과가 설치된 대학을 졸업하고 수의학사 학위를 받음 (정확히는 학위 취득 대상)), 졸업예정 (x 는 기간 p 이내에 졸업하여 수의학사 학위를 받을 사람), 외국수의사면허 (x 는 외국의 인정학교를 졸업하고 그 국가의 수의사 면허를 받은 사람), 인정학교
     act := fun w x => ((«응시자격» w x) ↔ (∃ c : Entity, ((«수의학과졸업» w x c) ∨ (∃ p : Entity, ((«졸업예정» w x p) ∨ (∃ s : Entity, ((«외국수의사면허» w x s) ∧ («인정학교» w s)))))))) }
 
@@ -1500,7 +1479,7 @@ def A12_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 수의사처방관리시스템통해발급 (사건 e 의 처방전 발급이 수의사처방관리시스템을 통해 이루어짐)
     act := fun w (x, e, p) => («수의사처방관리시스템통해발급» w e p)
     --| 면제: 부득이사유 (x 가 동물병원 b 를 관리할 수 없는 부득이한 사유가 있다), 농림축산식품부령방법발급, 부득이사유종료후3일내등록 (사건 e 로 처방전을 수의사처방관리시스템에 등록함, 부득이 사유 종료 후 3일 이내)
-    exempt := fun w (x, e, p) => ((OT.evaluative "부득이한 사유" "L001501.A17_2" w e) ∧ («농림축산식품부령방법발급» w e p) ∧ (∃ f : Entity, ((«부득이사유종료후3일내등록» w f p) ∧ Sym.«행위자» w f x))) }
+    exempt := fun w (x, e, p) => ((OT.evaluative "부득이한 사유" "L001501.A17_2" w e) ∧ («농림축산식품부령방법발급» w e p) ∧ (∃ f : Entity, ((«부득이사유종료후□등록» (.bound .le (.period { days := 3 })) w f p) ∧ Sym.«행위자» w f x))) }
 
 --| 수의사법 · L001501.A12_2.P3 · 규범 N3 (permission)
 --| 제1항에도 불구하고 — 제1항 의무의 배제(overrides N1)
@@ -1612,7 +1591,7 @@ def A14.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 면허 (x 는 수의사 면허), 면허받음 (x 는 농림축산식품부장관의 면허를 받은 사람)
     cond := fun w (x, y, e, c) => ((«면허» w x) ∧ («면허받음» w x))
     --| 행위: 신고 (x 가 y 에게 신고하다), 실태취업보고 (c 는 사건 e 에서 신고된 수의사의 실태와 취업상황), 신고주기3년 (사건 e 가 최초 면허 취득 후 3년마다 이루어짐), 부령에따름, 대한수의사회 (x 는 수의사회 (대한수의사회))
-    act := fun w (x, y, e, c) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («실태취업보고» w c x) ∧ («신고주기3년» w e x) ∧ («부령에따름» w e) ∧ («대한수의사회» w y))) }
+    act := fun w (x, y, e, c) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («실태취업보고» w c x) ∧ («신고주기□» (.period { years := 3 }) w e x) ∧ («부령에따름» w e) ∧ («대한수의사회» w y))) }
 
 --| 수의사법 · L001501.A15 · 규범 N1 (prohibition)
 --| 수범자 x 는 누구든지(제한 없음). 예외 '이 법 또는 다른 법령에 규정된 것' 은 허용근거로 표현
@@ -1738,7 +1717,7 @@ def A16_6.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제5조준용 (제5조 결격사유 규정이 준용됨), 제6조준용 (제6조 면허의 등록 규정이 준용됨), 제9조의2준용 (제9조의2 수험자의 부정행위 규정이 준용됨), 제14조준용 (제14조 신고 규정이 준용됨), 제32조제1항제1호ㆍ제3호준용 (제32조제1항제1호 및 제3호 면허취소 사유 규정이 준용됨), 제32조제3항준용 (제32조제3항 면허 재부여 규정이 준용됨), 제34조준용 (제34조 연수교육 규정이 준용됨), 제36조제3호준용 (제36조제3호 처분 규정이 준용됨)
-    act := fun w x => ((«제5조준용» w x) ∧ («제6조준용» w x) ∧ («제9조의2준용» w x) ∧ («제14조준용» w x) ∧ («제32조제1항제1호ㆍ제3호준용» w x) ∧ («제32조제3항준용» w x) ∧ («제34조준용» w x) ∧ («제36조제3호준용» w x)) }
+    act := fun w x => ((«□준용» (.ref "L001501.A5") w x) ∧ («□준용» (.ref "L001501.A6") w x) ∧ («□준용» (.ref "L001501.A9_2") w x) ∧ («□준용» (.ref "L001501.A14") w x) ∧ («□ㆍ□준용» (.ref "L001501.A32.P1.I1") (.ref "L001501.A32.P1.I3") w x) ∧ («□준용» (.ref "L001501.A32.P3") w x) ∧ («□준용» (.ref "L001501.A34") w x) ∧ («□준용» (.ref "L001501.A36.I3") w x)) }
 
 --| 수의사법 · L001501.A17.P1 · 규범 N1 (prohibition)
 --| 동물병원을 개설하지 아니하고는 동물진료업 불가
@@ -1990,7 +1969,7 @@ def A18.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 신고 (x 가 y 에게 신고하다), 시장군수 (특별자치도지사·특별자치시장·시장·군수·자치구의 구청장), 지체없이 (사건 a 로부터 사건 e 까지 지체 없이 이루어짐)
     act := fun w (x, i, e, a) => (∃ e2 s : Entity, ((«신고/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 s ∧ Sym.«대상» w e2 i ∧ («시장군수» w s) ∧ (Sym.timely "지체 없이" "L001501.A17_3.P2.I2" w a e2)))
     --| 면제: 휴업 (x 가 사건 e 의 대상인 동물진료업을 휴업한다), 휴업기간30일이내 (휴업 기간이 30일 이내인 휴업)
-    exempt := fun w (x, i, e, a) => ((«휴업/1» w e) ∧ (OT.evaluative "30일 이내의 휴업인 경우에는" "L001501.A18" w e)) }
+    exempt := fun w (x, i, e, a) => ((«휴업/1» w e) ∧ («휴업기간□» (.bound .le (.period { days := 30 })) w e)) }
 
 --| 수의사법 · L001501.A19.P1 · 규범 N1 (obligation)
 --| 단서는 수술 후 고지 또는 변경고지를 허용하는 예외로, 고지의무 자체를 면제하는 것이 아니라 시점을 바꾸는 예외이나 exempt 로 근사함
@@ -2146,7 +2125,7 @@ def A21.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 시도지사시장군수 (x 는 시ㆍ도지사 또는 시장ㆍ군수)
     subject := fun w (x, y, z, e) => («시도지사시장군수» w x)
     --| 조건: 공수의 (x 는 공수의이다), 제3호 (x 는 제1항 제3호 업무(동물 전염병의 예찰 및 예방)), 축산비영리법인근무 (x 는 y 법인에서 근무하는 수의사)
-    cond := fun w (x, y, z, e) => (∃ w' : Entity, ((«공수의» w y) ∧ («제3호» w z) ∧ («축산비영리법인근무» w y w')))
+    cond := fun w (x, y, z, e) => (∃ w' : Entity, ((«공수의» w y) ∧ (Quantity.denotes w z (.ref "L001501.A21.P1.I3")) ∧ («축산비영리법인근무» w y w')))
     --| 행위: 위촉 (e 는 위촉자 x 가 상대 y 에게 업무 z 를 위촉하는 사건)
     act := fun w (x, y, z, e) => (∃ e : Entity, ((«위촉/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e z)) }
 
@@ -2158,7 +2137,7 @@ def A21.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 시도지사시장군수 (x 는 시ㆍ도지사 또는 시장ㆍ군수)
     subject := fun w (x, y, z, e) => («시도지사시장군수» w x)
     --| 조건: 공수의 (x 는 공수의이다), 제6호 (x 는 제1항 제6호 업무(시ㆍ도지사 또는 시장ㆍ군수가 지시하는 사항)), 축산비영리법인근무 (x 는 y 법인에서 근무하는 수의사)
-    cond := fun w (x, y, z, e) => (∃ w' : Entity, ((«공수의» w y) ∧ («제6호» w z) ∧ («축산비영리법인근무» w y w')))
+    cond := fun w (x, y, z, e) => (∃ w' : Entity, ((«공수의» w y) ∧ (Quantity.denotes w z (.ref "L001501.A21.P1.I6")) ∧ («축산비영리법인근무» w y w')))
     --| 행위: 위촉 (e 는 위촉자 x 가 상대 y 에게 업무 z 를 위촉하는 사건)
     act := fun w (x, y, z, e) => (∃ e : Entity, ((«위촉/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e z)) }
 
@@ -2417,7 +2396,7 @@ def A30.N3 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관), 시장군수 (특별자치도지사·특별자치시장·시장·군수·자치구의 구청장)
     subject := fun w (x, y) => ((«농림축산식품부장관» w x) ∨ («시장군수» w x))
     --| 조건: 위반제17조의3_4 (동물병원 y 가 제17조의3제1항부터 제3항까지 및 제17조의4제1항부터 제3항까지를 위반함)
-    cond := fun w (x, y) => («위반제17조의3_4» w x y)
+    cond := fun w (x, y) => («위반□_4» (.ref "L001501.A17_3") w x y)
     --| 행위: 사용제한명령 (x 가 동물병원 y 의 시설ㆍ장비 등 사용을 제한 또는 금지하도록 명함), 시정명령 (x 가 동물병원 y 에게 위반 사항을 시정하도록 명함)
     act := fun w (x, y) => (∃ e : Entity, (((«사용제한명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y) ∨ (∃ e : Entity, ((«시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)))) }
 
@@ -2429,7 +2408,7 @@ def A30.N4 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관), 시장군수 (특별자치도지사·특별자치시장·시장·군수·자치구의 구청장)
     subject := fun w (x, y) => ((«농림축산식품부장관» w x) ∨ («시장군수» w x))
     --| 조건: 위반제20조 (동물병원 y 가 제20조제1항 또는 제2항을 위반함), 정당한사유없음 (정당한 사유 없이)
-    cond := fun w (x, y) => ((«위반제20조» w x y) ∧ ¬ (OT.evaluative "정당한 사유 없이" "L001501.A30.P3" w y))
+    cond := fun w (x, y) => ((«위반□» (.ref "L001501.A20") w x y) ∧ ¬ (OT.evaluative "정당한 사유 없이" "L001501.A30.P3" w y))
     --| 행위: 시정명령 (x 가 동물병원 y 에게 위반 사항을 시정하도록 명함)
     act := fun w (x, y) => (∃ e : Entity, ((«시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 

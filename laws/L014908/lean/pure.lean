@@ -76,6 +76,8 @@ opaque Hompeijigejae1 : World → Entity → Prop
 opaque Hoesujochi1 : World → Entity → Prop
 opaque Hoeuirokjakseongbojon1 : World → Entity → Prop
 
+opaque QJeokyong : Quantity.Value → World → Entity → Prop
+
 opaque So : World → Entity → Prop
 
 opaque Gujogaeseongwanri : World → Entity → Prop
@@ -397,8 +399,6 @@ opaque Gyoyuksaeopilbuyangdo : World → Entity → Entity → Prop
 opaque Imsiisaseonimjikjeonisa : World → Entity → Entity → Prop
 
 opaque Jaesancheobungyeoljeong : World → Entity → Entity → Prop
-
-opaque Je2hangjeokyong : World → Entity → Prop
 
 opaque Gujogijun : World → Entity → Prop
 def Gujogijun.delegated : Delegated Unit :=
@@ -1067,7 +1067,7 @@ def A16.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L014908.A16.P3"
     kind := .obligation
     subject := fun w (x, y, z) => (Imsiisa w x)
-    cond := fun w (x, y, z) => (∃ c : Entity, ((Jaesancheobungyeoljeong w c y) ∧ (Je2hangjeokyong w y)))
+    cond := fun w (x, y, z) => (∃ c : Entity, ((Jaesancheobungyeoljeong w c y) ∧ (QJeokyong (.ref "L014908.A16.P2") w y)))
     act := fun w (x, y, z) => (∀ z : Entity, ((Imsiisaseonimjikjeonisa w z y) → (∃ e : Entity, ((Cheongchwi w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e z)))) }
 
 def A17.N1 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1228,13 +1228,15 @@ def A25.P1 : SanctionB :=
     subject := fun w x => (∀ x : Entity, ((Gujogaeseonmyeongryeongettareujianiham w x) → (Cheobeol w x)))
     trigger := fun w x => True
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A25.P2 : SanctionB :=
   { src := "L014908.A25.P2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∀ x i : Entity, ((Bimilnuseol w x i) → (Cheobeol w x)))
     trigger := fun w x => (∃ i : Entity, ((Sym.NormB.violatedBy A6.N5 w (x, i)) ∨ (Sym.NormB.violatedBy A7.N3 w (x, i))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L014908

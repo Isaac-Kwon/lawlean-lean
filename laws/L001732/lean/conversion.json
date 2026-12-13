@@ -1,28 +1,36 @@
 {
  "entries": [
   {
-   "ident": "T10nyeoninae",
-   "term": "<<10년이내>>"
-  },
-  {
-   "ident": "T12wol31il",
-   "term": "<<12월31일>>"
-  },
-  {
    "ident": "T3geupisanggongmuwon",
    "term": "<<3급이상공무원>>"
   },
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
+   "ident": "QMada",
+   "term": "<<□마다>>"
   },
   {
-   "ident": "T3wol31il",
-   "term": "<<3월31일>>"
+   "ident": "QMuseonguk",
+   "term": "<<□무선국>>"
   },
   {
-   "ident": "T5nyeonmada",
-   "term": "<<5년마다>>"
+   "ident": "QBonmunwiban",
+   "term": "<<□본문위반>>"
+  },
+  {
+   "ident": "QButeoQTongsin",
+   "term": "<<□부터□통신>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHaengwi",
+   "term": "<<□행위>>"
+  },
+  {
+   "ident": "QHwaldong",
+   "term": "<<□활동>>"
   },
   {
    "ident": "Gagyeokgyeongjaeng",
@@ -407,10 +415,6 @@
   {
    "ident": "Gwajinggeumbugwa1",
    "term": "<<과징금부과/1>>"
-  },
-  {
-   "ident": "Gwataeryo300manwon",
-   "term": "<<과태료300만원>>"
   },
   {
    "ident": "Gwataeryobugwa",
@@ -2449,8 +2453,8 @@
    "term": "<<실험국>>"
   },
   {
-   "ident": "Silhyeonghwakjeonghu3nyeonmigyeonggwa",
-   "term": "<<실형확정후3년미경과>>"
+   "ident": "SilhyeonghwakjeonghuQMigyeonggwa",
+   "term": "<<실형확정후□미경과>>"
   },
   {
    "ident": "Simsa",
@@ -2621,8 +2625,8 @@
    "term": "<<역기능방지>>"
   },
   {
-   "ident": "Yeon1wol31il",
-   "term": "<<연1월31일>>"
+   "ident": "YeonQ",
+   "term": "<<연□>>"
   },
   {
    "ident": "Yeongugukjehyeopryeok",
@@ -3509,8 +3513,8 @@
    "term": "<<적합성평가필요/1>>"
   },
   {
-   "ident": "Jeon1nyeon",
-   "term": "<<전1년>>"
+   "ident": "JeonQ",
+   "term": "<<전□>>"
   },
   {
    "ident": "Jeongijeoksiseol",
@@ -3829,32 +3833,8 @@
    "term": "<<정하여고시>>"
   },
   {
-   "ident": "Je19jomuseonguk",
-   "term": "<<제19조무선국>>"
-  },
-  {
-   "ident": "Je19joui2museonguk",
-   "term": "<<제19조의2무선국>>"
-  },
-  {
    "ident": "Je1sunwieopmu",
    "term": "<<제1순위업무>>"
-  },
-  {
-   "ident": "Je1hohaedang",
-   "term": "<<제1호해당>>"
-  },
-  {
-   "ident": "Je25joje2hangje1hobuteoje4hotongsin",
-   "term": "<<제25조제2항제1호부터제4호통신>>"
-  },
-  {
-   "ident": "Je25joje3hangjunyong",
-   "term": "<<제25조제3항준용>>"
-  },
-  {
-   "ident": "Je29joje2hangbonmunwiban",
-   "term": "<<제29조제2항본문위반>>"
   },
   {
    "ident": "Je2sunwieopmu",
@@ -3865,20 +3845,8 @@
    "term": "<<제2순위업무주파수>>"
   },
   {
-   "ident": "Je2hanghaengwi",
-   "term": "<<제2항행위>>"
-  },
-  {
    "ident": "Je3jatongsin",
    "term": "<<제3자통신>>"
-  },
-  {
-   "ident": "Je3hanghwaldong",
-   "term": "<<제3항활동>>"
-  },
-  {
-   "ident": "Je72joje4hangjunyong",
-   "term": "<<제72조제4항준용>>"
   },
   {
    "ident": "Jeoeyeongu",
@@ -3913,8 +3881,8 @@
    "term": "<<제출/1>>"
   },
   {
-   "ident": "Jechulgihan6gaewol",
-   "term": "<<제출기한6개월>>"
+   "ident": "JechulgihanQ",
+   "term": "<<제출기한□>>"
   },
   {
    "ident": "Jechuldaesang",

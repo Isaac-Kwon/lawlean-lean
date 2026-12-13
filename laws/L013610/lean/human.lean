@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013610
 open Lawlean Lawlean.Sym
 
-opaque «12개월이내» : World → Entity → Prop
-opaque «6개월전/1» : World → Entity → Prop
 opaque «검사/2» : World → Entity → Entity → Prop
 opaque «계속요청/1» : World → Entity → Prop
 opaque «계약유지/1» : World → Entity → Prop
@@ -42,13 +40,6 @@ opaque «적정성검토/1» : World → Entity → Prop
 opaque «절차생략/1» : World → Entity → Prop
 opaque «점검결과공시/1» : World → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
-opaque «제12조» : World → Entity → Prop
-opaque «제18조제2항» : World → Entity → Prop
-opaque «제19조» : World → Entity → Prop
-opaque «제5조제2항제4호다목» : World → Entity → Prop
-opaque «제6조» : World → Entity → Prop
-opaque «제7조» : World → Entity → Prop
-opaque «제8조» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «주의경고/3» : World → Entity → Entity → Entity → Prop
 opaque «준수점검/1» : World → Entity → Prop
@@ -60,6 +51,12 @@ opaque «체결» : World → Entity → Entity → Prop
 opaque «통보» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «확보/1» : World → Entity → Prop
+
+opaque «□각호해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «□전/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□지정요건» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -112,8 +109,6 @@ opaque «호가자료» : World → Entity → Prop
 opaque «평가자료» : World → Entity → Prop
 
 opaque «추정자료» : World → Entity → Prop
-
-opaque «제4조지정요건» : World → Entity → Prop
 
 opaque «산정확정» : World → Entity → Prop
 
@@ -311,8 +306,6 @@ opaque «저해행위» : World → Entity → Entity → Prop
 
 opaque «금융거래지표» : World → Entity → Prop
 
-opaque «제4조제1항각호해당» : World → Entity → Entity → Prop
-
 opaque «금융위원회지정» : World → Entity → Prop
 
 opaque «금융위원회산출업무지정» : World → Entity → Prop
@@ -393,8 +386,6 @@ opaque «중단예정일» : World → Entity → Entity → Prop
 
 opaque «협의» : World → Entity → Entity → Prop
 
-opaque «6개월전» : World → Entity → Entity → Prop
-
 opaque «계속요청» : World → Entity → Entity → Prop
 
 opaque «요청기간» : World → Entity → Entity → Prop
@@ -414,8 +405,6 @@ opaque «신고요건충족» : World → Entity → Entity → Prop
 opaque «지정간주» : World → Entity → Entity → Prop
 
 opaque «본국감독당국취소» : World → Entity → Entity → Prop
-
-opaque «제5조제3항해당» : World → Entity → Entity → Prop
 
 opaque «지정취소» : World → Entity → Entity → Prop
 
@@ -487,7 +476,7 @@ def «제출업무» : World → Entity → Prop :=
 
 --| 금융거래지표의 관리에 관한 법률 · L013610.A2.I3 · 정의 «중요지표»
 def «중요지표» : World → Entity → Prop :=
-  fun w x => ((«금융거래지표» w x) ∧ (∃ r : Entity, ((«제4조제1항각호해당» w x r) ∧ («금융위원회지정» w x))))
+  fun w x => ((«금융거래지표» w x) ∧ (∃ r : Entity, ((«□각호해당» (.ref "L013610.A4.P1") w x r) ∧ («금융위원회지정» w x))))
 
 --| 금융거래지표의 관리에 관한 법률 · L013610.A11 · 정의 «기초자료제출기관등»
 def «기초자료제출기관등» : World → Entity → Prop :=
@@ -543,7 +532,7 @@ def A2.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 중요지표 (x 는 중요지표), 금융거래지표 (x 는 금융거래지표), 지정 (x 는 금융거래지표를 중요지표로 지정하는 행위 (외국환중개회사 산출 지표 대상)), 금융위원회 (x 는 금융위원회), 제4조지정요건 (x 는 제4조제1항 각 호 중 하나에 해당하는 경우이다)
-    act := fun w x => ((«중요지표» w x) ↔ ((«금융거래지표» w x) ∧ (∃ e : Entity, ((«지정» w e) ∧ Sym.«대상» w e x ∧ (∃ auto6 : Entity, ((«금융위원회» w auto6) ∧ Sym.«행위자» w e auto6)) ∧ («제4조지정요건» w x))))) }
+    act := fun w x => ((«중요지표» w x) ↔ ((«금융거래지표» w x) ∧ (∃ e : Entity, ((«지정» w e) ∧ Sym.«대상» w e x ∧ (∃ auto6 : Entity, ((«금융위원회» w auto6) ∧ Sym.«행위자» w e auto6)) ∧ («□지정요건» (.ref "L013610.A4") w x))))) }
 
 --| 금융거래지표의 관리에 관한 법률 · L013610.A2.I4 · 규범 N4 (declaration)
 --| 정의 슬롯
@@ -756,7 +745,7 @@ def A6.N3 : NormB (Entity × Entity) :=
     --| 조건: 계약 (x 는 계약)
     cond := fun w (x, c) => («계약» w c)
     --| 행위: 계약포함사항 (계약 c 에 제5조제2항제4호다목의 사항이 포함된다)
-    act := fun w (x, c) => (∃ auto12 : Entity, ((«제5조제2항제4호다목» w auto12) ∧ («계약포함사항» w c auto12))) }
+    act := fun w (x, c) => (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.ref "L013610.A5.P2.I4.S3")) ∧ («계약포함사항» w c auto12))) }
 
 --| 금융거래지표의 관리에 관한 법률 · L013610.A6.P3 · 규범 N4 (obligation)
 def A6.N4 : NormB (Entity × Entity) :=
@@ -856,7 +845,7 @@ def A7.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 중단하려는경우 (x 가 개체 i(중요지표 산출업무)를 금융시장 변화 등으로 중단하려는 상태), 중요지표 (x 는 중요지표)
     cond := fun w (x, e, c, a) => ((«중단하려는경우» w x c) ∧ («중요지표» w c))
     --| 행위: 중단신고 (사건 e 가 개체 c(중단하려는 산출업무 또는 사유)에 관한 금융위원회 신고), 6개월전 (사건 e 가 중단 예정일 6개월 전까지 이루어짐)
-    act := fun w (x, e, c, a) => (∃ e : Entity, ((«중단신고» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto13 : Entity, ((«6개월전/1» w auto13) ∧ («기한내» w e auto13))))) }
+    act := fun w (x, e, c, a) => (∃ e : Entity, ((«중단신고» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto13 : Entity, ((«□전» (.period { months := 6 }) w auto13) ∧ («기한내» w e auto13))))) }
 
 --| 금융거래지표의 관리에 관한 법률 · L013610.A7.P1 · 규범 N2 (declaration)
 --| 20일 이상 공시, 신고 전 수행
@@ -1124,7 +1113,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 산출업무중단 (사건 e 는 기관 x 가 산출업무를 중단하는 것), 중단예정일 (사건 e 의 중단 예정 시점), 중앙행정기관 (x 는 중앙행정기관), 지방자치단체기관 (x 는 지방자치단체), 한국은행 (x 는 한국은행), 행정권한보유 (x 는 다른 법령에 따라 행정권한을 가진 기관), 공공기관단체 (x 는 공공기관 또는 공공단체)
     cond := fun w (x, e, t) => ((«산출업무중단» w e x) ∧ Sym.«대상» w e t ∧ («중단예정일» w e t) ∧ ((«중앙행정기관» w x) ∨ («지방자치단체기관» w x) ∨ («한국은행» w x) ∨ (¬ ((«중앙행정기관» w x) ∨ («지방자치단체기관» w x) ∨ («한국은행» w x)) ∧ («행정권한보유» w x) ∧ («공공기관단체» w x))))
     --| 행위: 협의 (사건 e 는 금융위원회와 협의하는 것), 6개월전 (사건 e 가 중단 예정일 6개월 전까지 이루어짐), 금융위원회 (x 는 금융위원회)
-    act := fun w (x, e, t) => (∃ y : Entity, (∃ e2 : Entity, ((«협의/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ («6개월전» w e2 e) ∧ («금융위원회» w y) ∧ Sym.«내용» w e2 t))) }
+    act := fun w (x, e, t) => (∃ y : Entity, (∃ e2 : Entity, ((«협의/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ («□전/1.2» (.period { months := 6 }) w e2 e) ∧ («금융위원회» w y) ∧ Sym.«내용» w e2 t))) }
 
 --| 금융거래지표의 관리에 관한 법률 · L013610.A14.P2 · 규범 N3 (power)
 --| 12개월 이내 한정은 요청기간 술어에 포함, 임의 재량 요청
@@ -1136,7 +1125,7 @@ def A14.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 시장안정목적 (금융시장 안정 등을 위하여), 중요지표산출업무 (x 는 금융거래지표를 산정·확정하여 사용자에게 제공하는 업무 및 이에 딸린 업무), 제외기관 (x 는 이 법 적용에서 제외되는 기관 (제1항 각 호))
     cond := fun w (y, x, t, e) => ((OT.evaluative "금융시장 안정 등을 위하여" "L013610.A14.P2" w e) ∧ («중요지표산출업무» w t) ∧ Sym.«대상» w e t ∧ («제외기관» w x) ∧ Sym.«상대방» w e x)
     --| 행위: 계속요청 (사건 e 는 금융위원회가 기관 x 에 산출업무 계속을 요청하는 것), 요청기간 (요청 e 의 기간이 12개월을 넘지 않음)
-    act := fun w (y, x, t, e) => (∃ e2 : Entity, ((«계속요청/1» w e2) ∧ Sym.«행위자» w e2 y ∧ Sym.«상대방» w e2 x ∧ Sym.«내용» w e2 t ∧ (∃ auto14 : Entity, ((«12개월이내» w auto14) ∧ («요청기간» w e2 auto14))))) }
+    act := fun w (y, x, t, e) => (∃ e2 : Entity, ((«계속요청/1» w e2) ∧ Sym.«행위자» w e2 y ∧ Sym.«상대방» w e2 x ∧ Sym.«내용» w e2 t ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.bound .le (.period { months := 12 }))) ∧ («요청기간» w e2 auto14))))) }
 
 --| 금융거래지표의 관리에 관한 법률 · L013610.A15.P2 · 규범 N2 (constitutive)
 --| 적용 배제 규정; 제7조는 원문상 제6조부터 제8조까지 범위에 포함
@@ -1148,7 +1137,7 @@ def A15.N2 : NormB (Entity × Entity) :=
     --| 조건: 지정간주 (x 가 제5조제1항에 따른 중요지표산출기관으로 지정된 것으로 본다)
     cond := fun w («금융위'», x) => («지정간주» w x x)
     --| 행위: 적용 (x 는 이 법의 적용 대상이 되는 것)
-    act := fun w («금융위'», x) => (¬ (∃ auto15 : Entity, ((«제6조» w auto15) ∧ («적용/2» w «금융위'» auto15))) ∧ ¬ (∃ auto16 : Entity, ((«제7조» w auto16) ∧ («적용/2» w «금융위'» auto16))) ∧ ¬ (∃ auto17 : Entity, ((«제8조» w auto17) ∧ («적용/2» w «금융위'» auto17))) ∧ ¬ (∃ auto18 : Entity, ((«제12조» w auto18) ∧ («적용/2» w «금융위'» auto18))) ∧ ¬ (∃ auto19 : Entity, ((«제18조제2항» w auto19) ∧ («적용/2» w «금융위'» auto19))) ∧ ¬ (∃ auto20 : Entity, ((«제19조» w auto20) ∧ («적용/2» w «금융위'» auto20)))) }
+    act := fun w («금융위'», x) => (¬ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.ref "L013610.A6")) ∧ («적용/2» w «금융위'» auto15))) ∧ ¬ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.ref "L013610.A7")) ∧ («적용/2» w «금융위'» auto16))) ∧ ¬ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.ref "L013610.A8")) ∧ («적용/2» w «금융위'» auto17))) ∧ ¬ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.ref "L013610.A12")) ∧ («적용/2» w «금융위'» auto18))) ∧ ¬ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.ref "L013610.A18.P2")) ∧ («적용/2» w «금융위'» auto19))) ∧ ¬ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.ref "L013610.A19")) ∧ («적용/2» w «금융위'» auto20)))) }
 
 --| 금융거래지표의 관리에 관한 법률 · L013610.A15.P3 · 규범 N3 (permission)
 --| 주체 x 는 금융위원회; 허용 규범
@@ -1158,7 +1147,7 @@ def A15.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => True
     --| 조건: 지정간주 (x 가 제5조제1항에 따른 중요지표산출기관으로 지정된 것으로 본다), 제5조제3항해당 (x 가 제5조제3항 각 호의 어느 하나에 해당한다), 본국감독당국취소 (본국 감독당국이 외국 법령 위반 등으로 x 의 산출기관 지정 등을 취소했다)
-    cond := fun w (x, y) => (((«지정간주» w y y) ∧ («제5조제3항해당» w y x)) ∨ (∃ e : Entity, («본국감독당국취소» w e y)))
+    cond := fun w (x, y) => (((«지정간주» w y y) ∧ («□해당» (.ref "L013610.A5.P3") w y x)) ∨ (∃ e : Entity, («본국감독당국취소» w e y)))
     --| 행위: 지정취소 (금융위원회 x 가 기관 y 의 중요지표산출기관 지정을 취소한다)
     act := fun w (x, y) => (∃ e : Entity, («지정취소» w e y)) }
 

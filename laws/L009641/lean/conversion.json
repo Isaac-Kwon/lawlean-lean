@@ -1,20 +1,32 @@
 {
  "entries": [
   {
-   "ident": "T14ilisang",
-   "term": "<<14일이상>>"
+   "ident": "QGakhosaeop",
+   "term": "<<□각호사업>>"
   },
   {
-   "ident": "T30ilinae",
-   "term": "<<30일이내>>"
+   "ident": "QGaeseol",
+   "term": "<<□개설>>"
   },
   {
-   "ident": "T5nyeongan",
-   "term": "<<5년간>>"
+   "ident": "QGijun",
+   "term": "<<□기준>>"
   },
   {
-   "ident": "T5nyeoninae",
-   "term": "<<5년이내>>"
+   "ident": "QBeopjeongsahang",
+   "term": "<<□법정사항>>"
+  },
+  {
+   "ident": "QSahang",
+   "term": "<<□사항>>"
+  },
+  {
+   "ident": "QWitak",
+   "term": "<<□위탁>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
   },
   {
    "ident": "Gaseolgeonchukmul",
@@ -67,14 +79,6 @@
   {
    "ident": "Geonchukmyeonjeoksanjeonggijun",
    "term": "<<건축면적산정기준>>"
-  },
-  {
-   "ident": "Geonchukbeopje69joje1hangje2hojeokyongbaeje",
-   "term": "<<건축법제69조제1항제2호적용배제>>"
-  },
-  {
-   "ident": "Geonchukbeopje84jojeokyongbaeje",
-   "term": "<<건축법제84조적용배제>>"
   },
   {
    "ident": "Geonchukheoga",
@@ -191,6 +195,10 @@
   {
    "ident": "Gosibangbeop",
    "term": "<<고시방법>>"
+  },
+  {
+   "ident": "GosihuQ",
+   "term": "<<고시후□>>"
   },
   {
    "ident": "Goapgaseupumjilgeomsagigwan",
@@ -873,8 +881,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihanisang2gaewol",
-   "term": "<<기한이상2개월>>"
+   "ident": "GihanisangQ",
+   "term": "<<기한이상□>>"
   },
   {
    "ident": "Gihoekyesancheojanggwan",
@@ -1085,10 +1093,6 @@
    "term": "<<도로굴착수반>>"
   },
   {
-   "ident": "Dorobeopje61jo3hangdalrijeongham",
-   "term": "<<도로법제61조3항달리정함>>"
-  },
-  {
    "ident": "Dorojeomyongheoga",
    "term": "<<도로점용허가>>"
   },
@@ -1279,10 +1283,6 @@
   {
    "ident": "Bakodeupyosi",
    "term": "<<바코드표시>>"
-  },
-  {
-   "ident": "Bakmulgwanjinheungbeop16joteukrye",
-   "term": "<<박물관진흥법16조특례>>"
   },
   {
    "ident": "Banryeo",
@@ -1687,10 +1687,6 @@
   {
    "ident": "Sanipjeoe",
    "term": "<<산입제외>>"
-  },
-  {
-   "ident": "Sanjigwanribeopje18jo",
-   "term": "<<산지관리법제18조>>"
   },
   {
    "ident": "Sanjijeonyongheogagijun",
@@ -2269,10 +2265,6 @@
    "term": "<<야외전시및촬영시설>>"
   },
   {
-   "ident": "Yaksabeopje45jo5hangjeokyong",
-   "term": "<<약사법제45조5항적용>>"
-  },
-  {
    "ident": "Yangdoganeung",
    "term": "<<양도가능>>"
   },
@@ -2287,18 +2279,6 @@
   {
    "ident": "Eopmuilbu",
    "term": "<<업무일부>>"
-  },
-  {
-   "ident": "Yeon1hoeisang",
-   "term": "<<연1회이상>>"
-  },
-  {
-   "ident": "Yeon1hoeisang1",
-   "term": "<<연1회이상/1>>"
-  },
-  {
-   "ident": "Yeon2hoeiha",
-   "term": "<<연2회이하>>"
   },
   {
    "ident": "Yeongyegyotongchegyeguchukdaechaek",
@@ -2981,20 +2961,8 @@
    "term": "<<정함제외>>"
   },
   {
-   "ident": "Je1hanggaeseol",
-   "term": "<<제1항개설>>"
-  },
-  {
-   "ident": "Je1hanggaeseol1",
-   "term": "<<제1항개설/1>>"
-  },
-  {
    "ident": "Je2jangje2jeolgyujeteukrye",
    "term": "<<제2장제2절규제특례>>"
-  },
-  {
-   "ident": "Je2hangwitak",
-   "term": "<<제2항위탁>>"
   },
   {
    "ident": "Je38joje1hanguimu",
@@ -3003,22 +2971,6 @@
   {
    "ident": "Je38joje1hangjeokyongdaesang",
    "term": "<<제38조제1항적용대상>>"
-  },
-  {
-   "ident": "Je74joje1hangsahang",
-   "term": "<<제74조제1항사항>>"
-  },
-  {
-   "ident": "Je8hobeopjeongsahang",
-   "term": "<<제8호법정사항>>"
-  },
-  {
-   "ident": "Je98joje1hanggakhosaeop",
-   "term": "<<제98조제1항각호사업>>"
-  },
-  {
-   "ident": "Je9joje1hangsahang",
-   "term": "<<제9조제1항사항>>"
   },
   {
    "ident": "Jean",
@@ -3141,14 +3093,6 @@
    "term": "<<종자기술연구단지조성재산>>"
   },
   {
-   "ident": "Jongjasaneopbeopje37jo1hang",
-   "term": "<<종자산업법제37조1항>>"
-  },
-  {
-   "ident": "Jongjasaneopbeopje37jo2hang",
-   "term": "<<종자산업법제37조2항>>"
-  },
-  {
    "ident": "Jongjaeopja",
    "term": "<<종자업자>>"
   },
@@ -3197,20 +3141,12 @@
    "term": "<<주택>>"
   },
   {
-   "ident": "Jutaekbeopje54jogijun",
-   "term": "<<주택법제54조기준>>"
-  },
-  {
    "ident": "Jungonggeomsawanryo",
    "term": "<<준공검사완료>>"
   },
   {
    "ident": "Junyong",
    "term": "<<준용>>"
-  },
-  {
-   "ident": "Junyong11jo",
-   "term": "<<준용11조>>"
   },
   {
    "ident": "Junyongdaesang",
@@ -3773,12 +3709,8 @@
    "term": "<<통보기간>>"
   },
   {
-   "ident": "Tongbogihan30il",
-   "term": "<<통보기한30일>>"
-  },
-  {
-   "ident": "Tongbogihan45il",
-   "term": "<<통보기한45일>>"
+   "ident": "TongbogihanQ",
+   "term": "<<통보기한□>>"
   },
   {
    "ident": "Tongbobateum",
@@ -4587,14 +4519,6 @@
   {
    "ident": "Hoseon",
    "term": "<<호선>>"
-  },
-  {
-   "ident": "Hwajangpumbeopje10jo",
-   "term": "<<화장품법제10조>>"
-  },
-  {
-   "ident": "Hwajangpumbeopje5joje4hang",
-   "term": "<<화장품법제5조제4항>>"
   },
   {
    "ident": "Hwajangpumchaekimpanmaeeopja",

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013988
 open Lawlean Lawlean.Sym
 
-opaque «3월31일» : World → Entity → Prop
 opaque «가산금징수/1» : World → Entity → Prop
 opaque «감사관련보고서제출» : World → Entity → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -67,9 +66,6 @@ opaque «임직원» : World → Entity → Prop
 opaque «장» : World → Entity → Prop
 opaque «장/2» : World → Entity → Entity → Prop
 opaque «정보» : World → Entity → Prop
-opaque «제1항의신청» : World → Entity → Prop
-opaque «제1항제2호사유» : World → Entity → Prop
-opaque «제1호조건» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공요청/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «제시» : World → Entity → Prop
@@ -98,6 +94,12 @@ opaque «통지/1» : World → Entity → Prop
 opaque «파기/1» : World → Entity → Prop
 opaque «폐지/1» : World → Entity → Prop
 opaque «확정/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□의신청» : Quantity.Value → World → Entity → Prop
+opaque «□정보» : Quantity.Value → World → Entity → Prop
+opaque «□조건» : Quantity.Value → World → Entity → Prop
+opaque «이내□» : Quantity.Value → World → Entity → Prop
 
 opaque «출자금» : World → Entity → Prop
 
@@ -423,8 +425,6 @@ opaque «집행비용내역» : World → Entity → Entity → Prop
 
 opaque «집행실적» : World → Entity → Entity → Prop
 
-opaque «제1항회계» : World → Entity → Entity → Prop
-
 opaque «구분처리» : World → Entity → Entity → Prop
 
 opaque «지방자치단체의장» : World → Entity → Prop
@@ -594,8 +594,6 @@ def «대통령령자료».delegated : Delegated Unit :=
   { src := "L013988.A28_5.P1", instrument := "대통령령", what := "5년을 초과하여 보유할 수 있는 자료 또는 정보의 범위" }
 
 opaque «보유목적달성» : World → Entity → Prop
-
-opaque «제28조정보» : World → Entity → Prop
 
 opaque «타법보존의무» : World → Entity → Prop
 
@@ -806,8 +804,6 @@ opaque «이의신청» : World → Entity → Entity → Prop
 opaque «처분» : World → Entity → Prop
 
 opaque «통지또는처분수령» : World → Entity → Entity → Entity → Prop
-
-opaque «이내20일» : World → Entity → Prop
 
 opaque «조치» : World → Entity → Entity → Prop
 
@@ -1098,7 +1094,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지방자치단체장 (x 는 지방자치단체의 장)
     subject := fun w (x, k, p) => («지방자치단체장» w x)
     --| 조건: -
-    cond := fun w (x, k, p) => (∃ c : Entity, ((«지방보조금교부신청서» w c) ∧ («제1항의신청» w c)))
+    cond := fun w (x, k, p) => (∃ c : Entity, ((«지방보조금교부신청서» w c) ∧ («□의신청» (.ref "L013988.A7.P1") w c)))
     --| 행위: 제출받기 (사건 e 는 교부신청서를 제출받는 행위), 공모절차 (사건 k 는 공모(公募)절차를 통한 교부신청서 제출받기)
     act := fun w (x, k, p) => (∃ c : Entity, (∃ e : Entity, ((«제출받기» w e x) ∧ Sym.«대상» w e c ∧ («공모절차» w k e))))
     --| 면제: 공모예외 (x 는 공모절차 적용 제외 사유에 해당)
@@ -1844,7 +1840,7 @@ def A28_4.N4 : NormB (Entity × Entity × Entity) :=
     --| 행위: 제공 (사건 e 에서 x 가 정보 i 를 제공함)
     act := fun w (x, y, i) => (∃ e : Entity, ((«제공/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i))
     --| 면제: -
-    exempt := fun w (x, y, i) => (¬ («목적외사용승인» w x i) ∧ («제1호조건» w i)) }
+    exempt := fun w (x, y, i) => (¬ («목적외사용승인» w x i) ∧ («□조건» (.ref "L013988.A28_4.P3.I1") w i)) }
 
 --| 지방자치단체 보조금 관리에 관한 법률 · L013988.A28_5.P1 · 규범 N1 (obligation)
 --| exempt 는 대통령령으로 정한 자료·정보에 한하며, 그 경우 필요성이 인정되는 기한까지 보유 가능
@@ -1868,7 +1864,7 @@ def A28_5.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 행정안전부장관 (x 는 행정안전부장관), 지방자치단체의장 (x 는 지방자치단체의 장)
     subject := fun w (x, i, a, e) => ((«행정안전부장관» w x) ∨ («지방자치단체의장» w x))
     --| 조건: 제28조정보 (제28조제4항·제28조의2제1항·제28조의3제1항에 따른 자료·정보), 보유 (x 가 자료·정보 i 를 보유한다), 보유목적달성 (정보 i 의 보유 목적이 달성됨)
-    cond := fun w (x, i, a, e) => ((«제28조정보» w i) ∧ («보유» w x i) ∧ («보유목적달성» w i))
+    cond := fun w (x, i, a, e) => ((«□정보» (.ref "L013988.A28") w i) ∧ («보유» w x i) ∧ («보유목적달성» w i))
     --| 행위: 파기 (x 가 정보 i 를 파기한다), 즉시 (사건 a 의 시점에서 사건 e 까지 즉시 (시간 불확정))
     act := fun w (x, i, a, e) => (∃ e : Entity, ((«파기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.evaluative2 "즉시" "L013988.A6_2.P1" w a e)))
     --| 면제: 타법보존의무 (다른 법령에 따라 정보 i 를 보존하여야 함), 대통령령자료, 증거자료필요 (정보 i 가 소송·수사·감사 등의 증거자료로 필요함)
@@ -1907,7 +1903,7 @@ def A30.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 명단공표대상 (x 는 제30조제1항 각 호의 공표 대상자), 공표사항
     cond := fun w (x, t, s) => ((«명단공표대상» w t) ∧ («공표사항» w s))
     --| 행위: 공표 (x 는 명단 등을 인터넷 홈페이지에 공표하는 행위), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, t, s) => (∃ e : Entity, ((«공표» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (∃ auto10 : Entity, ((«3월31일» w auto10) ∧ («기한» w e auto10))))) }
+    act := fun w (x, t, s) => (∃ e : Entity, ((«공표» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.dayOfYear 3 31)) ∧ («기한» w e auto10))))) }
 
 --| 지방자치단체 보조금 관리에 관한 법률 · L013988.A30.P2 · 규범 N2 (permission)
 --| 제1항에도 불구하고 공표를 하지 아니할 수 있음 (면제 허용)
@@ -2135,7 +2131,7 @@ def A35.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지방자치단체의장 (x 는 지방자치단체의 장)
     subject := fun w (x, k, e) => («지방자치단체의장» w x)
     --| 조건: 반환명령 (x 가 y 에게 기한을 정하여 금액의 반환을 명하였다)
-    cond := fun w (x, k, e) => ((«제1항제2호사유» w k) ∧ («반환명령/1» w e) ∧ Sym.«행위자» w e k)
+    cond := fun w (x, k, e) => ((«□사유» (.ref "L013988.A35.P1.I2") w k) ∧ («반환명령/1» w e) ∧ Sym.«행위자» w e k)
     --| 행위: 반환명령적정성조사 (사건 e 는 반환명령 적정성 조사ㆍ확인)
     act := fun w (x, k, e) => (∃ f : Entity, ((«반환명령적정성조사/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f e ∧ («선행» w f e))) }
 
@@ -2181,7 +2177,7 @@ def A36_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 지방보조사업자 (x 는 지방보조사업을 수행하는 자)
     subject := fun w (x, p, d, e) => («지방보조사업자» w x)
     --| 조건: 처분 (x 는 지방자치단체의 장이 지방보조금 교부에 관하여 한 처분 (교부 결정, 교부 조건, 취소, 반환명령, 삭감, 수행 배제, 수급 제한, 제재부가금 부과 등)), 통지또는처분수령 (x 가 처분 p 에 관한 통지 또는 처분을 날짜 d 에 받음), 이내20일 (기간 d 는 통지 또는 처분을 받은 날부터 20일 이내)
-    cond := fun w (x, p, d, e) => ((«처분» w p) ∧ («통지또는처분수령» w x p d) ∧ («이내20일» w d))
+    cond := fun w (x, p, d, e) => ((«처분» w p) ∧ («통지또는처분수령» w x p d) ∧ («이내□» (.period { days := 20 }) w d))
     --| 행위: 이의신청 (사건 e 에서 x 가 처분 p 에 대해 지방자치단체의 장에게 서면으로 이의를 신청함), 지방자치단체의장 (x 는 지방자치단체의 장)
     act := fun w (x, p, d, e) => (∃ b : Entity, (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ (∃ b : Entity, ((«지방자치단체의장» w b) ∧ Sym.«대상» w e p))))) }
 
@@ -2193,7 +2189,7 @@ def A36_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 지방보조금수령자 (x 는 지방자치단체 및 지방보조사업자로부터 지방보조금을 지급받은 자)
     subject := fun w (x, p, d, e) => («지방보조금수령자» w x)
     --| 조건: 처분 (x 는 지방자치단체의 장이 지방보조금 교부에 관하여 한 처분 (교부 결정, 교부 조건, 취소, 반환명령, 삭감, 수행 배제, 수급 제한, 제재부가금 부과 등)), 통지또는처분수령 (x 가 처분 p 에 관한 통지 또는 처분을 날짜 d 에 받음), 이내20일 (기간 d 는 통지 또는 처분을 받은 날부터 20일 이내)
-    cond := fun w (x, p, d, e) => ((«처분» w p) ∧ («통지또는처분수령» w x p d) ∧ («이내20일» w d))
+    cond := fun w (x, p, d, e) => ((«처분» w p) ∧ («통지또는처분수령» w x p d) ∧ («이내□» (.period { days := 20 }) w d))
     --| 행위: 이의신청 (사건 e 에서 x 가 처분 p 에 대해 지방자치단체의 장에게 서면으로 이의를 신청함), 지방자치단체의장 (x 는 지방자치단체의 장)
     act := fun w (x, p, d, e) => (∃ b : Entity, (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ (∃ b : Entity, ((«지방자치단체의장» w b) ∧ Sym.«대상» w e p))))) }
 

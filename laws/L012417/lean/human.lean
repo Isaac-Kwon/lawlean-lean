@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012417
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «거래» : World → Entity → Prop
 opaque «계약서/1» : World → Entity → Prop
 opaque «고의또는과실없음» : World → Entity → Prop
@@ -67,7 +65,6 @@ opaque «위탁» : World → Entity → Prop
 opaque «의견청취/1» : World → Entity → Prop
 opaque «이해관계인» : World → Entity → Prop
 opaque «이행강제금/1» : World → Entity → Prop
-opaque «일당200만원이하» : World → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «자료범위» : World → Entity → Entity → Prop
 opaque «자료요구/1» : World → Entity → Prop
@@ -99,6 +96,13 @@ opaque «해촉/1» : World → Entity → Prop
 opaque «협약체결/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «확립» : World → Entity → Entity → Prop
 opaque «회피/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□□외방법» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «손해□한도» : Quantity.Value → World → Entity → Entity → Prop
+opaque «일당□» : Quantity.Value → World → Entity → Prop
+
+opaque «독점규제법제45조1항6호» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -157,8 +161,6 @@ def «제외거래».delegated : Delegated Unit :=
 opaque «우선적용» : World → Entity → Entity → Prop
 
 opaque «대리점거래적용» : World → Entity → Entity → Prop
-
-opaque «독점규제법제45조1항6호» : World → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -698,10 +700,6 @@ opaque «개시여부결정» : World → Entity → Entity → Prop
 
 opaque «준용조항» : World → Entity → Entity → Prop
 
-opaque «독점규제법제90조» : World → Entity → Prop
-
-opaque «독점규제법제91조» : World → Entity → Prop
-
 opaque «동의의결절차» : World → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
@@ -890,8 +888,6 @@ opaque «감사원장» : World → Entity → Prop
 
 opaque «중소벤처기업부장관» : World → Entity → Prop
 
-opaque «제30조1항죄» : World → Entity → Prop
-
 opaque «고발요청있음» : World → Entity → Prop
 
 opaque «손해» : World → Entity → Prop
@@ -913,8 +909,6 @@ opaque «배상책임» : World → Entity → Entity → Prop
 opaque «입증» : World → Entity → Entity → Prop
 
 opaque «위반제6_7_12조» : World → Entity → Entity → Prop
-
-opaque «손해3배한도» : World → Entity → Entity → Prop
 
 opaque «고려사항» : World → Entity → Prop
 
@@ -1032,7 +1026,7 @@ def A5.N4 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 계약서 (c 는 계약 k 를 적은 대리점거래 계약서이다), 대리점거래 (공급업자와 대리점 사이 재판매·위탁판매를 위한 계속적 거래), 대리점거래종료 (계약 k 의 대리점거래가 시점 t 에 종료된다)
     cond := fun w (x, c, k, t, d) => ((«계약서» w c k) ∧ («대리점거래» w k) ∧ («대리점거래종료» w k t))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 보관 (x 가 계약서 c 를 기간 d 동안 보존한다)
-    act := fun w (x, c, k, t, d) => (∀ d : Entity, (((«기간» w d) ∧ («시작» w d t) ∧ (∃ auto18 : Entity, ((«3년» w auto18) ∧ («길이» w d auto18)))) → («보관» w d x c))) }
+    act := fun w (x, c, k, t, d) => (∀ d : Entity, (((«기간» w d) ∧ («시작» w d t) ∧ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.period { years := 3 })) ∧ («길이» w d auto18)))) → («보관» w d x c))) }
 
 --| 대리점거래의 공정화에 관한 법률 · L012417.A5_2.P1 · 규범 N1 (declaration)
 --| 병렬 1/2: 목적 조건(질서 확립·대등 계약)은 선언적 목적으로 취급
@@ -1139,7 +1133,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공급업자 (공급업자의 정의어)
     subject := fun w (x, y, e) => («공급업자» w x)
     --| 조건: 대리점 (대리점의 정의어), 부당이용사건 (자기의 거래상의 지위를 부당하게 이용하여), 제6조8조외방법 (제6조부터 제8조까지에 해당하는 행위 외의 방법으로)
-    cond := fun w (x, y, e) => ((«대리점» w y) ∧ (OT.evaluative "자기의 거래상의 지위를 부당하게 이용하여" "L012417.A9.P1" w e) ∧ (OT.evaluative "제6조부터 제8조까지에 해당하는 행위 외의 방법으로" "L012417.A9.P1" w e))
+    cond := fun w (x, y, e) => ((«대리점» w y) ∧ (OT.evaluative "자기의 거래상의 지위를 부당하게 이용하여" "L012417.A9.P1" w e) ∧ («□□외방법» (.ref "L012417.A6") (.ref "L012417.A8") w e))
     --| 행위: 거래조건설정변경 (c 는 사건 e 에서 공급업자 x 가 대리점 y 에 대한 거래조건을 설정 또는 변경함), 불이익거래조건 (사건 e 로 설정·변경된 거래조건이 대리점 y 에게 불이익이 됨), 불이익행위 (e 는 공급업자 x 가 대리점 y 에게 이행과정에서 불이익을 주는 행위 사건)
     act := fun w (x, y, e) => (∃ c : Entity, (((«거래조건설정변경» w c x y) ∧ («불이익거래조건» w c y)) ∨ (∃ f : Entity, («불이익행위» w f x y)))) }
 
@@ -1908,7 +1902,7 @@ def A24_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정당한이유 (정당한 이유), 이행기한경과 (사건 y 의 동의의결 이행기한이 지난 날 x)
     cond := fun w (x, y, d) => ((«자» w y) ∧ («동의의결» w d) ∧ Sym.«대상» w d y ∧ ¬ (OT.evaluative "정당한 이유" "L012417.A24_3.P1" w y) ∧ («동의의결미이행» w y d) ∧ («이행기한경과» w y d))
     --| 행위: 이행강제금 (x 에게 부과된 이행강제금 y)
-    act := fun w (x, y, d) => (∃ e : Entity, ((«부과» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto28 : Entity, ((«이행강제금/1» w auto28) ∧ Sym.«대상» w e auto28)) ∧ (∃ auto29 : Entity, ((«일당200만원이하» w auto29) ∧ Sym.«내용» w e auto29)))) }
+    act := fun w (x, y, d) => (∃ e : Entity, ((«부과» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto28 : Entity, ((«이행강제금/1» w auto28) ∧ Sym.«대상» w e auto28)) ∧ (∃ auto29 : Entity, ((«일당□» (.bound .le (.money 2000000)) w auto29) ∧ Sym.«내용» w e auto29)))) }
 
 --| 대리점거래의 공정화에 관한 법률 · L012417.A25.P1 · 규범 N1 (permission)
 --| 법 위반 금액 상한은 대통령령 위임. 금액 산정 곤란 시 5억원 상한 단서.
@@ -1968,7 +1962,7 @@ def A26_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (z, i, a) => («포상금수령자» w z)
     --| 조건: 포상금 (x 는 포상금), 통지받음 (개체 x 가 사건 a 의 통지를 받음), 반환통지 (사건 e 에서 행위자가 상대방에게 반환할 금액을 통지), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    cond := fun w (z, i, a) => ((«포상금» w i) ∧ («지급받음» w z i) ∧ («통지받음» w z a) ∧ («반환통지/1» w a) ∧ (∃ auto30 : Entity, ((«30일» w auto30) ∧ («기한» w a auto30))))
+    cond := fun w (z, i, a) => ((«포상금» w i) ∧ («지급받음» w z i) ∧ («통지받음» w z a) ∧ («반환통지/1» w a) ∧ (∃ auto30 : Entity, ((Quantity.denotes w auto30 (.period { days := 30 })) ∧ («기한» w a auto30))))
     --| 행위: 납부 (사건 e 에서 행위자가 금액을 납부), 반환금 (x 는 반환할 금액)
     act := fun w (z, i, a) => (∃ e c : Entity, ((«납부/1» w e) ∧ Sym.«행위자» w e z ∧ Sym.«대상» w e c ∧ («반환금» w c))) }
 
@@ -2079,7 +2073,7 @@ def A33.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공정거래위원회 (x 는 공정거래위원회)
     subject := fun w (x, c, e) => («공정거래위원회» w x)
     --| 조건: 제30조1항죄 (x 는 제30조제1항의 죄), 고발있음 (x 에 대하여 공정거래위원회의 고발이 있었다)
-    cond := fun w (x, c, e) => ((«제30조1항죄» w c) ∧ («고발있음» w c))
+    cond := fun w (x, c, e) => ((«□죄» (.ref "L012417.A30.P1") w c) ∧ («고발있음» w c))
     --| 행위: 공소제기 (e 는 죄 c 에 대한 공소 제기 사건)
     act := fun w (x, c, e) => (∃ e : Entity, ((«공소제기» w e c) ∧ Sym.«행위자» w e x)) }
 
@@ -2090,7 +2084,7 @@ def A33.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공정거래위원회 (x 는 공정거래위원회)
     subject := fun w (x, i, k) => («공정거래위원회» w x)
     --| 조건: 제30조1항죄 (x 는 제30조제1항의 죄), 중대명백 (x 는 제30조제1항의 죄 중 위반 정도가 명백하고 중대한 것)
-    cond := fun w (x, i, k) => ((«제30조1항죄» w i) ∧ (OT.evaluative "위반의 정도가 객관적으로 명백하고 중대하다고 인정하는" "L012417.A33.P2" w i))
+    cond := fun w (x, i, k) => ((«□죄» (.ref "L012417.A30.P1") w i) ∧ (OT.evaluative "위반의 정도가 객관적으로 명백하고 중대하다고 인정하는" "L012417.A33.P2" w i))
     --| 행위: 고발요청 (e 는 사건 k 에 관한 고발 요청 사건), 중대범죄수사청장 (x 는 중대범죄수사청장)
     act := fun w (x, i, k) => (∃ e : Entity, ((«고발요청» w e k) ∧ Sym.«행위자» w e x ∧ (∃ auto31 : Entity, ((«중대범죄수사청장» w auto31) ∧ Sym.«상대방» w e auto31)))) }
 
@@ -2161,7 +2155,7 @@ def A34.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 위반제6_7_12조 (x 가 행위 i 로 제6조·제7조 또는 제12조를 위반함), 손해발생 (행위 i 로 대리점 y 에게 손해 k 가 발생함)
     cond := fun w (x, i, y, k) => ((«위반제6_7_12조» w x i) ∧ («손해발생» w i y k))
     --| 행위: 배상책임 (x 가 손해 k 에 대하여 배상책임을 짐), 손해3배한도 (배상액은 손해 k 의 3배를 넘지 아니함)
-    act := fun w (x, i, y, k) => ((«배상책임» w x k) ∧ («손해3배한도» w x k))
+    act := fun w (x, i, y, k) => ((«배상책임» w x k) ∧ («손해□한도» (.times (mkRat 3 1)) w x k))
     --| 면제: 입증 (x 가 사실 c 를 입증함)
     exempt := fun w (x, i, y, k) => (∃ auto37 : Entity, ((«고의또는과실없음» w auto37) ∧ («입증» w x auto37))) }
 
@@ -2260,7 +2254,8 @@ def A30.P2 : SanctionB :=
     --| 부과 요건: 구입강제행위자 (x 는 제6조 위반 구입강제행위를 한 자)
     trigger := fun w x => («구입강제행위자» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 대리점거래의 공정화에 관한 법률 · L012417 · 과태료 (필수, 공정거래위원회)
 def A32.P1 : SanctionB :=

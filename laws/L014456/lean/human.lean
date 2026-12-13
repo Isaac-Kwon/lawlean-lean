@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014456
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «7일전» : World → Entity → Prop
 opaque «감면/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «개발사업시행자지정» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -55,7 +53,6 @@ opaque «자료요청/1» : World → Entity → Prop
 opaque «자료정보제공요청/1» : World → Entity → Prop
 opaque «재결» : World → Entity → Prop
 opaque «적용우선» : World → Entity → Entity → Prop
-opaque «제1항검사» : World → Entity → Prop
 opaque «제공요청에따름/1» : World → Entity → Prop
 opaque «조세» : World → Entity → Prop
 opaque «준공검사받다/1» : World → Entity → Prop
@@ -83,6 +80,16 @@ opaque «평화경제특구위원회심의의결/1» : World → Entity → Prop
 opaque «행정재정지원/1» : World → Entity → Prop
 opaque «허가등» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□검사» : Quantity.Value → World → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «□지원» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «사유지면적□매입» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제1호설치» : World → Entity → Entity → Prop
+
+opaque «체육시설법제11조특례» : World → Entity → Entity → Prop
 
 opaque «상호» : World → Entity → Entity → Prop
 
@@ -454,8 +461,6 @@ opaque «송부» : World → Entity → Entity → Prop
 
 opaque «열람가능» : World → Entity → Entity → Prop
 
-opaque «기간14일이상» : World → Entity → Prop
-
 opaque «면제» : World → Entity → Prop
 
 opaque «개발사업승인» : World → Entity → Prop
@@ -497,8 +502,6 @@ opaque «공공필요개발사업» : World → Entity → Prop
 opaque «수용» : World → Entity → Entity → Prop
 
 opaque «사유지» : World → Entity → Prop
-
-opaque «사유지면적3분의2매입» : World → Entity → Entity → Prop
 
 opaque «토지소유자총수» : World → Entity → Prop
 
@@ -550,8 +553,6 @@ opaque «대행요청» : World → Entity → Entity → Prop
 
 opaque «도로상하수도» : World → Entity → Prop
 
-opaque «제1호설치» : World → Entity → Entity → Prop
-
 opaque «조세감면» : World → Entity → Entity → Prop
 
 opaque «부담금감면또는부과면제» : World → Entity → Entity → Prop
@@ -561,8 +562,6 @@ opaque «지방세특례법정바» : World → Entity → Prop
 opaque «실시계획» : World → Entity → Prop
 
 opaque «시설물설치부지면적» : World → Entity → Entity → Prop
-
-opaque «체육시설법제11조특례» : World → Entity → Entity → Prop
 
 opaque «입주가능» : World → Entity → Prop
 
@@ -599,8 +598,6 @@ opaque «부지조성» : World → Entity → Prop
 opaque «임대료감면» : World → Entity → Prop
 
 opaque «기업투자유치시설» : World → Entity → Prop
-
-opaque «제2항지원» : World → Entity → Entity → Prop
 
 opaque «국가지원» : World → Entity → Entity → Entity → Prop
 def «국가지원».delegated : Delegated Unit :=
@@ -1485,7 +1482,7 @@ def A19.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 개발사업시행자 (x 는 개발사업시행자), 연장요청 (e 는 사건 c 에 대한 승인기한 연장 요청), 사유불가피 (불가피한 사유)
     cond := fun w (x, i, k) => ((«개발사업시행자» w k) ∧ (∃ e : Entity, ((«연장요청» w e i) ∧ Sym.«행위자» w e k ∧ (Sym.evaluative2 "불가피한 사유" "L014456.A19.P3" w e k))))
     --| 행위: 연장 (e 는 승인기한 c 의 연장 행위), 기간내 (따로 정하는 때)
-    act := fun w (x, i, k) => (∃ e c : Entity, ((«연장» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ (∃ auto10 : Entity, ((«1년» w auto10) ∧ (Sym.evaluative2 "따로 정하는 때" "L014456.A19.P1" w c auto10))))) }
+    act := fun w (x, i, k) => (∃ e c : Entity, ((«연장» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 1 })) ∧ (Sym.evaluative2 "따로 정하는 때" "L014456.A19.P1" w c auto10))))) }
 
 --| 평화경제특별구역의 지정 및 운영에 관한 법률 · L014456.A19.P4 · 규범 N5 (obligation)
 --| 지구단위계획 내용은 국토의 계획 및 이용에 관한 법률 제52조 참조
@@ -1531,7 +1528,7 @@ def A20.N3 : NormB (Entity × Entity) :=
     --| 조건: 실시계획 (x 는 개발사업의 실시계획), 승인 (사건 e 로 개체 y 의 실시계획이 승인된다)
     cond := fun w (x, p) => ((«실시계획» w p) ∧ («승인/1» w p))
     --| 행위: 열람가능 (사건 e 에서 대상 c 를 일반인이 열람할 수 있게 함), 기간14일이상 (기간이 14일 이상이다)
-    act := fun w (x, p) => (∃ e : Entity, ((«열람가능» w e p) ∧ Sym.«행위자» w e x ∧ («기간14일이상» w p))) }
+    act := fun w (x, p) => (∃ e : Entity, ((«열람가능» w e p) ∧ Sym.«행위자» w e x ∧ («기간□» (.bound .ge (.period { days := 14 })) w p))) }
 
 --| 평화경제특별구역의 지정 및 운영에 관한 법률 · L014456.A21.P1 · 규범 N1 (declaration)
 --| 병렬 1/2: 관계 행정기관장과 미리 협의한 사항에 한함, 협의 조건은 cond 에 포함하지 않음
@@ -1641,7 +1638,7 @@ def A23.N1 : NormB (Entity × Entity) :=
     --| 행위: 수용 (x 가 토지등 y 를 수용(사용 포함)하는 행위의 주체-객체 관계)
     act := fun w (x, i) => («수용» w x i)
     --| 면제: 토지등 (「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제3조의 토지·물건·권리), 사유지 (x 는 사유지), 사유지면적3분의2매입 (x 가 사업대상 사유지 y 의 3분의 2 이상을 매입한 상태), 동의 (x 가 토지소유자 y 의 동의를 받은 상태(총수 2분의 1 이상))
-    exempt := fun w (x, i) => (¬ (∃ j : Entity, ((«토지등» w j) ∧ («사유지» w j))) ∨ ((«사유지면적3분의2매입» w x i) ∧ («동의» w x i))) }
+    exempt := fun w (x, i) => (¬ (∃ j : Entity, ((«토지등» w j) ∧ («사유지» w j))) ∨ ((«사유지면적□매입» (.ratio (mkRat 2 3)) w x i) ∧ («동의» w x i))) }
 
 --| 평화경제특별구역의 지정 및 운영에 관한 법률 · L014456.A23.P2 · 규범 N2 (declaration)
 --| 의제 효과 선언; 병렬 1/2
@@ -1863,7 +1860,7 @@ def A29.N3 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, c) => («국가» w x)
     --| 조건: 제2항지원 (지방자치단체 x 가 제2항에 따라 자금 c 를 지원함)
-    cond := fun w (x, c) => («제2항지원» w x c)
+    cond := fun w (x, c) => («□지원» (.ref "L014456.A29.P2") w x c)
     --| 행위: 국가지원
     act := fun w (x, c) => (∃ e : Entity, («국가지원» w e x c)) }
 
@@ -2147,9 +2144,9 @@ def A36.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 통일부장관 (x 는 통일부장관)
     subject := fun w (x, i, y, e) => («통일부장관» w x)
     --| 조건: 개발사업시행자 (x 는 개발사업시행자)
-    cond := fun w (x, i, y, e) => ((«제1항검사» w i) ∧ («검사를하는경우» w i) ∧ («개발사업시행자» w y))
+    cond := fun w (x, i, y, e) => ((«□검사» (.ref "L014456.A36.P1") w i) ∧ («검사를하는경우» w i) ∧ («개발사업시행자» w y))
     --| 행위: 검사계획알림 (x 가 개발사업시행자 y 에게 검사계획을 알림), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, y, e) => (∃ e c : Entity, ((«검사계획알림/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (∃ auto14 : Entity, ((«7일전» w auto14) ∧ («기한» w e auto14)))))
+    act := fun w (x, i, y, e) => (∃ e c : Entity, ((«검사계획알림/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (∃ auto14 : Entity, ((«□전» (.period { days := 7 }) w auto14) ∧ («기한» w e auto14)))))
     --| 면제: 긴급한경우 (긴급한 상황), 증거인멸등우려 (검사계획을 미리 알리면 검사목적 달성이 불가능하다고 인정되는 사정)
     exempt := fun w (x, i, y, e) => ((OT.evaluative "긴급한 경우" "L014456.A36.P2" w i) ∨ (OT.evaluative "증거인멸 등으로 검사목적을 달성할 수 없다고 인정하는 경우" "L014456.A36.P2" w i)) }
 
@@ -2260,7 +2257,8 @@ def A42.P1.I1 : SanctionB :=
     --| 부과 요건: 부정방법지정 (x 가 거짓이나 그 밖의 부정한 방법으로 개발사업시행자로 지정받았다)
     trigger := fun w x => (∀ x : Entity, ((«부정방법지정» w x) → True))
     capOk := fun w x m => (True → m ≤ 7)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 평화경제특별구역의 지정 및 운영에 관한 법률 · L014456.A42.P1.I1 · 과태료 (필수, 법원)
 def A42.P1.I1.«벌금» : SanctionB :=
@@ -2270,7 +2268,8 @@ def A42.P1.I1.«벌금» : SanctionB :=
     --| 부과 요건: 부정방법지정 (x 가 거짓이나 그 밖의 부정한 방법으로 개발사업시행자로 지정받았다)
     trigger := fun w x => (∀ x : Entity, ((«부정방법지정» w x) → True))
     capOk := fun w x m => (True → m ≤ 70000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 평화경제특별구역의 지정 및 운영에 관한 법률 · L014456.A42.P1.I2 · 징역 (필수, 법원)
 def A42.P1.I2 : SanctionB :=
@@ -2280,7 +2279,8 @@ def A42.P1.I2 : SanctionB :=
     --| 부과 요건: 부정방법승인 (x 가 거짓이나 그 밖의 부정한 방법으로 평화경제특구개발계획의 변경확정 또는 실시계획의 승인을 받았다)
     trigger := fun w x => (∀ x : Entity, ((«부정방법승인» w x) → True))
     capOk := fun w x m => (True → m ≤ 7)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 평화경제특별구역의 지정 및 운영에 관한 법률 · L014456.A42.P1.I2 · 과태료 (필수, 법원)
 def A42.P1.I2.«벌금» : SanctionB :=
@@ -2290,7 +2290,8 @@ def A42.P1.I2.«벌금» : SanctionB :=
     --| 부과 요건: 부정방법승인 (x 가 거짓이나 그 밖의 부정한 방법으로 평화경제특구개발계획의 변경확정 또는 실시계획의 승인을 받았다)
     trigger := fun w x => (∀ x : Entity, ((«부정방법승인» w x) → True))
     capOk := fun w x m => (True → m ≤ 70000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 평화경제특별구역의 지정 및 운영에 관한 법률 · L014456.A42.P2 · 징역 (필수, 법원)
 def A42.P2 : SanctionB :=
@@ -2300,7 +2301,8 @@ def A42.P2 : SanctionB :=
     --| 부과 요건: 승인없이시행 (x 가 실시계획의 승인을 받지 아니하고 개발사업을 시행하였다)
     trigger := fun w x => (∀ x : Entity, ((«승인없이시행» w x) → True))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 평화경제특별구역의 지정 및 운영에 관한 법률 · L014456.A42.P2 · 과태료 (필수, 법원)
 def A42.P2.«벌금» : SanctionB :=
@@ -2310,7 +2312,8 @@ def A42.P2.«벌금» : SanctionB :=
     --| 부과 요건: 승인없이시행 (x 가 실시계획의 승인을 받지 아니하고 개발사업을 시행하였다)
     trigger := fun w x => (∀ x : Entity, ((«승인없이시행» w x) → True))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 평화경제특별구역의 지정 및 운영에 관한 법률 · L014456.A42.P3 · 징역 (필수, 법원)
 def A42.P3 : SanctionB :=
@@ -2320,7 +2323,8 @@ def A42.P3 : SanctionB :=
     --| 부과 요건: 허가없이행위 (x 가 i 에 관하여 허가 또는 변경허가를 받지 아니하고 개발사업구역에서 대통령령으로 정하는 행위를 하였다)
     trigger := fun w x => (∀ x : Entity, (∀ i : Entity, ((«허가없이행위» w x i) → True)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 평화경제특별구역의 지정 및 운영에 관한 법률 · L014456.A42.P3 · 과태료 (필수, 법원)
 def A42.P3.«벌금» : SanctionB :=
@@ -2330,7 +2334,8 @@ def A42.P3.«벌금» : SanctionB :=
     --| 부과 요건: 허가없이행위 (x 가 i 에 관하여 허가 또는 변경허가를 받지 아니하고 개발사업구역에서 대통령령으로 정하는 행위를 하였다)
     trigger := fun w x => (∀ x : Entity, (∀ i : Entity, ((«허가없이행위» w x i) → True)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 평화경제특별구역의 지정 및 운영에 관한 법률 · L014456 · 간주 «처분 있은 것»
 def A12 : Deeming :=

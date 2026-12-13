@@ -1,0 +1,34 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_denotes": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "연1회이상",
+   "owner": "A17_2.N1",
+   "src": "L010583.A17_2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  }
+ ]
+}

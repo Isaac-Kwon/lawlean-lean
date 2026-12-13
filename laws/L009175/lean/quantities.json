@@ -1,0 +1,355 @@
+{
+ "counts": {
+  "index": 4,
+  "typed": 17,
+  "typed_denotes": 3,
+  "typed_generic": 14,
+  "unparsed": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "지원규모2001",
+   "owner": "A4.N1",
+   "src": "L009175.A4.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "기준시점2001",
+   "owner": "A4.N2",
+   "src": "L009175.A4.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "이율3퍼센트",
+   "owner": "A4.N3",
+   "src": "L009175.A4.P3",
+   "status": "typed",
+   "stem": "이율□",
+   "values": [
+    {
+     "den": 100,
+     "num": 3,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "상환기한5년이내",
+   "owner": "A4.N3",
+   "src": "L009175.A4.P3",
+   "status": "typed",
+   "stem": "상환기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조자금지원받음",
+   "owner": "A4.N4",
+   "src": "L009175.A4.P4",
+   "status": "typed",
+   "stem": "□자금지원받음",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009175.A5"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "상환기한5년",
+   "owner": "A4_2.N3",
+   "src": "L009175.A4_2.P2",
+   "status": "typed",
+   "stem": "상환기한□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "이율5퍼센트",
+   "owner": "A4_2.N4",
+   "src": "L009175.A4_2.P3",
+   "status": "typed",
+   "stem": "이율□",
+   "values": [
+    {
+     "den": 100,
+     "num": 5,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "분할상환10퍼센트",
+   "owner": "A4_2.N4",
+   "src": "L009175.A4_2.P3",
+   "status": "typed",
+   "stem": "분할상환□",
+   "values": [
+    {
+     "den": 100,
+     "num": 10,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "상환기간3년",
+   "owner": "A4_3.N1",
+   "src": "L009175.A4_3.P1",
+   "status": "typed",
+   "stem": "상환기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "상환비율10이상",
+   "owner": "A4_3.N2",
+   "reason": "digits not understood: '10'",
+   "src": "L009175.A4_3.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "상환기간5년",
+   "owner": "A4_3.N2",
+   "src": "L009175.A4_3.P2",
+   "status": "typed",
+   "stem": "상환기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "상환기간3년",
+   "owner": "A4_3.N3",
+   "src": "L009175.A4_3.P3",
+   "status": "typed",
+   "stem": "상환기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "이율5퍼센트",
+   "owner": "A4_3.N3",
+   "src": "L009175.A4_3.P3",
+   "status": "typed",
+   "stem": "이율□",
+   "values": [
+    {
+     "den": 100,
+     "num": 5,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "상환기간5년",
+   "owner": "A4_3.N3",
+   "src": "L009175.A4_3.P3",
+   "status": "typed",
+   "stem": "상환기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "이율3퍼센트",
+   "owner": "A4_3.N3",
+   "src": "L009175.A4_3.P3",
+   "status": "typed",
+   "stem": "이율□",
+   "values": [
+    {
+     "den": 100,
+     "num": 3,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "상환기간5년",
+   "owner": "A4_4.N1",
+   "src": "L009175.A4_4.P1",
+   "status": "typed",
+   "stem": "상환기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연100분의5",
+   "owner": "A4_4.N2",
+   "src": "L009175.A4_4.P2",
+   "status": "typed",
+   "stem": "연□",
+   "values": [
+    {
+     "den": 100,
+     "num": 5,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "100분의3",
+   "owner": "A5.N2",
+   "src": "L009175.A5.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "den": 100,
+     "num": 3,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "2001년까지",
+   "owner": "A5.N3",
+   "reason": "digits not understood: '2001'",
+   "src": "L009175.A5.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A5.N4",
+   "src": "L009175.A5.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A5.N4",
+   "src": "L009175.A5.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "특별자금지원2001",
+   "owner": "A6.N3",
+   "src": "L009175.A6.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "거치3년17년분할",
+   "owner": "A6.N4",
+   "reason": "digits not understood: '17'",
+   "src": "L009175.A6.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "기준일2003",
+   "owner": "L009175.A7.P3",
+   "src": "L009175.A7.P3",
+   "status": "index"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2조제1항경우",
+   "owner": "A3.N1",
+   "src": "L000698.A3.P1",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000698.A2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간경과1년",
+   "owner": "A3.N3",
+   "src": "L000698.A3.P3",
+   "status": "typed",
+   "stem": "기간경과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  }
+ ]
+}

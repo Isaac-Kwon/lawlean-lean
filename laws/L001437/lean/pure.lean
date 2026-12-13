@@ -13,8 +13,6 @@ opaque Daeryukbyeongye : World → Entity → Prop
 opaque Daehanminguk : World → Entity → Prop
 opaque Bulguhagojeokyongdoem : World → Entity → Entity → Prop
 opaque Oegukoegukin : World → Entity → Prop
-opaque Je1hang : World → Entity → Prop
-opaque Je2hang : World → Entity → Prop
 opaque Hyeopyak : World → Entity → Prop
 opaque Hyeopyakettarajeongham : World → Entity → Prop
 
@@ -112,7 +110,7 @@ def A2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     subject := fun w (x, y, e, c) => (Gukga w x)
     cond := fun w (x, y, e, c) => (∃ z : Entity, ((Gwangyeguk w z) ∧ (Majubogeonainjeop w x z)))
     act := fun w (x, y, e, c) => (∃ e c : Entity, ((Hoekjeong w c) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ Sym.Content w e c))
-    exempt := fun w (x, y, e, c) => (∃ b : Entity, ((Je1hang w b) ∧ (∃ d : Entity, ((Je2hang w d) ∧ (Bulguhagojeokyongdoem w b d))))) }
+    exempt := fun w (x, y, e, c) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L001437.A2.P1")) ∧ (∃ d : Entity, ((Quantity.denotes w d (.ref "L001437.A2.P2")) ∧ (Bulguhagojeokyongdoem w b d))))) }
 
 def A3.N1 : NormB (Entity × Entity) :=
   { src := "L001437.A3.P1"

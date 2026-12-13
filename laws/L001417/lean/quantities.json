@@ -1,0 +1,61 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_denotes": 2,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "3개월경과",
+   "owner": "A2.N3",
+   "src": "L001417.A2.P3",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1998년12월31일",
+   "owner": "A3.N1",
+   "src": "L001417.A3.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "day": 31,
+     "month": 12,
+     "t": "date",
+     "year": 1998
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3개월",
+   "owner": "A5.N3",
+   "src": "L001417.A5.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

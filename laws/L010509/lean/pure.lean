@@ -8,7 +8,6 @@ namespace Lawlean.Sym.L010509
 open Lawlean Lawlean.Sym
 
 opaque T10wol : World → Entity → Prop
-opaque T5nyeon : World → Entity → Prop
 opaque Gwangyejunganghaengjeonggigwan : World → Entity → Prop
 opaque Balpyo : World → Entity → Prop
 opaque Bojo1 : World → Entity → Prop
@@ -204,7 +203,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e) => (Bogeonbokjibujanggwan w x)
     cond := fun w (x, e) => (∃ y : Entity, ((Gwangyejunganghaengjeonggigwan w y) ∧ (Hyeopui w e x) ∧ Sym.Recipient w e y))
-    act := fun w (x, e) => (∃ p : Entity, ((Hyohaenggibongyehoek w p) ∧ (Surip w p x) ∧ (∃ auto3 : Entity, ((T5nyeon w auto3) ∧ (Jugi w p auto3))))) }
+    act := fun w (x, e) => (∃ p : Entity, ((Hyohaenggibongyehoek w p) ∧ (Surip w p x) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 5 })) ∧ (Jugi w p auto3))))) }
 
 def A4.N2 : NormB (Entity × Entity) :=
   { src := "L010509.A4.P2"

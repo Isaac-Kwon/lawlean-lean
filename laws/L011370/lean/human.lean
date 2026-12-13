@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011370
 open Lawlean Lawlean.Sym
 
-opaque «6개월이내» : World → Entity → Prop
 opaque «결과공표/1» : World → Entity → Prop
 opaque «경비지원/1» : World → Entity → Prop
 opaque «권한소유» : World → Entity → Entity → Prop
@@ -46,6 +45,8 @@ opaque «추진» : World → Entity → Prop
 opaque «현장출입서류검사/1» : World → Entity → Prop
 opaque «협력기반/1» : World → Entity → Prop
 
+opaque «□□사항» : Quantity.Value → Quantity.Value → World → Entity → Prop
+
 opaque «창의성전문성» : World → Entity → Prop
 
 opaque «창조기업설립» : World → Entity → Entity → Prop
@@ -73,8 +74,6 @@ opaque «영업소» : World → Entity → Entity → Prop
 opaque «소» : World → Entity → Prop
 
 opaque «창의성과전문성있음» : World → Entity → Prop
-
-opaque «1인» : World → Entity → Prop
 
 opaque «공동사업자» : World → Entity → Prop
 
@@ -105,8 +104,6 @@ opaque «규모확대사유» : World → Entity → Prop
 opaque «대통령령사유» : World → Entity → Prop
 def «대통령령사유».delegated : Delegated Unit :=
   { src := "L011370.A3", instrument := "대통령령", what := "1인 창조기업 인정 특례에서 제외되는 사유" }
-
-opaque «3년간특례» : World → Entity → Entity → Prop
 
 opaque «육성계획» : World → Entity → Prop
 
@@ -296,8 +293,6 @@ opaque «신용보증재단» : World → Entity → Prop
 
 opaque «우대» : World → Entity → Entity → Prop
 
-opaque «제9조15조사항» : World → Entity → Prop
-
 opaque «지방자치단체» : World → Entity → Prop
 
 opaque «조세» : World → Entity → Prop
@@ -380,7 +375,7 @@ opaque «부과징수» : World → Entity → Prop
 
 --| 1인 창조기업 육성에 관한 법률 · L011370.A2.I1 · 정의 «1인창조기업»
 def «1인창조기업» : World → Entity → Prop :=
-  fun w x => ((«창의성과전문성있음» w x) ∧ ((«1인» w x) ∨ («공동사업자» w x)) ∧ ¬ («상시근로자있음» w x) ∧ («사업영위» w x) ∧ ¬ («대통령령업종» w x))
+  fun w x => ((«창의성과전문성있음» w x) ∧ ((Quantity.denotes w x (.count 1 "인")) ∨ («공동사업자» w x)) ∧ ¬ («상시근로자있음» w x) ∧ («사업영위» w x) ∧ ¬ («대통령령업종» w x))
 
 --| 1인 창조기업 육성에 관한 법률 · L011370.A2.I2 · 정의 «청년1인창조기업»
 def «청년1인창조기업» : World → Entity → Prop :=
@@ -703,7 +698,7 @@ def A10.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 교육기관 (대통령령으로 정하는 인력 및 시설 등을 갖춘 법인으로서 정부가 지정하는 기관 또는 단체), 업무불충실 (충실히 수행하지 못하거나), 지정기준미달 (x 가 제5항의 지정기준에 미치지 못함)
     cond := fun w (x, y, a) => ((«교육기관» w y) ∧ ((OT.evaluative "충실히 수행하지 못하거나" "L011370.A10.P4" w y) ∨ («지정기준미달» w y)))
     --| 행위: 지정취소 (x 가 y 의 지정을 취소함), 업무정지 (x 가 y 의 업무의 전부 또는 일부를 정지함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, a) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e g : Entity, ((«업무정지/3» w e y g) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간» w g) ∧ («6개월이내» w g)))) }
+    act := fun w (x, y, a) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e g : Entity, ((«업무정지/3» w e y g) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간» w g) ∧ (Quantity.denotes w g (.bound .le (.period { months := 6 })))))) }
 
 --| 1인 창조기업 육성에 관한 법률 · L011370.A11.P1 · 규범 N1 (permission)
 --| 각 호는 선택지이므로 act 는 호들의 선언 (OR)
@@ -799,7 +794,7 @@ def A15_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, y, c) => («정부» w x)
     --| 조건: 제9조15조사항 (c 는 제9조부터 제15조까지에서 규정한 사항)
-    cond := fun w (x, y, c) => («제9조15조사항» w c)
+    cond := fun w (x, y, c) => («□□사항» (.ref "L011370.A9") (.ref "L011370.A15") w c)
     --| 행위: 청년1인창조기업 (x 는 청년 1인 창조기업), 인구감소지역1인창조기업 (x 는 인구감소지역 1인 창조기업), 우대 (x 가 y 에 대하여 우대를 한다)
     act := fun w (x, y, c) => (∃ y : Entity, (((«청년1인창조기업» w y) ∨ («인구감소지역1인창조기업» w y)) ∧ («우대» w x y))) }
 

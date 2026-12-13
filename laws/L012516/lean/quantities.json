@@ -1,0 +1,105 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A20",
+   "model_won": [
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L012516.A20",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A21.P1",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L012516.A21.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "다음연도2월말",
+   "owner": "A12.N4",
+   "src": "L012516.A12.P2",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "다음연도3월말",
+   "owner": "A12.N4",
+   "src": "L012516.A12.P2",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "day": 0,
+     "month": 3,
+     "t": "day"
+    }
+   ]
+  }
+ ]
+}

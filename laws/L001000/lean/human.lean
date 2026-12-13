@@ -25,6 +25,8 @@ opaque «출연가능/1» : World → Entity → Prop
 opaque «해외협력비용» : World → Entity → Prop
 opaque «해외협력사업» : World → Entity → Prop
 
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «지원육성» : World → Entity → Entity → Prop
 
 opaque «도모» : World → Entity → Entity → Prop
@@ -142,8 +144,6 @@ opaque «결산보고서» : World → Entity → Entity → Prop
 opaque «사업실적» : World → Entity → Entity → Prop
 
 opaque «첨부» : World → Entity → Entity → Entity → Prop
-
-opaque «3월말까지» : World → Entity → Entity → Prop
 
 --| 새마을운동조직 육성법 · L001000.A1 · 규범 N1 (declaration)
 --| 목적 선언 조문으로 의무가 아니라 목적 진술. '이 법' 은 ∃ b 로 특정
@@ -337,6 +337,6 @@ def A10.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 회계연도 (사건 a 는 연도 y 의 회계연도 시작 시점이다), 결산보고서 (c 는 연도 y 의 세입ㆍ세출결산보고서이다), 사업실적 (c 는 연도 y 의 사업 실적이다)
     cond := fun w (x, y, e, d, c) => ((«회계연도» w y y) ∧ («결산보고서» w d y) ∧ («사업실적» w c y))
     --| 행위: 첨부 (사건 e 에서 문서 d 에 실적 c 가 첨부된다), 제출 (사건 e 는 문서 d 의 제출 행위이다), 주무부장관 (x 는 주무부장관이다), 3월말까지 (사건 e 가 다음 연도 3월 말 이전에 일어난다)
-    act := fun w (x, y, e, d, c) => (∃ e2 : Entity, ((«첨부» w e2 d c) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 d ∧ (∃ e : Entity, ((«제출» w e d) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«주무부장관» w auto7) ∧ Sym.«상대방» w e auto7)) ∧ («3월말까지» w y e))))) }
+    act := fun w (x, y, e, d, c) => (∃ e2 : Entity, ((«첨부» w e2 d c) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 d ∧ (∃ e : Entity, ((«제출» w e d) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«주무부장관» w auto7) ∧ Sym.«상대방» w e auto7)) ∧ («□» (.bound .le (.dayOfYear 3 0)) w y e))))) }
 
 end Lawlean.Sym.L001000

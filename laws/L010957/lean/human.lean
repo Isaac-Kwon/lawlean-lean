@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010957
 open Lawlean Lawlean.Sym
 
-opaque «5년주기/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «거짓부정인증/1» : World → Entity → Prop
 opaque «공동참여/1» : World → Entity → Prop
@@ -53,6 +52,8 @@ opaque «포상/1» : World → Entity → Prop
 opaque «향상시책/1» : World → Entity → Prop
 opaque «협력사업/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□주기» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -497,8 +498,6 @@ opaque «농촌진흥청장» : World → Entity → Prop
 
 opaque «산림청장» : World → Entity → Prop
 
-opaque «제12조3항권한» : World → Entity → Prop
-
 opaque «농림식품기관단체장» : World → Entity → Prop
 
 opaque «대통령령정함» : World → Entity → Prop
@@ -641,7 +640,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, k, a) => («농림축산식품부장관» w x)
     --| 조건: 농림식품과학기술, 5년주기 (사건 e 가 5년마다 반복됨)
-    cond := fun w (x, k, a) => ((«농림식품과학기술» w k) ∧ («육성목적» w a) ∧ («주기» w a) ∧ («5년주기/1» w a))
+    cond := fun w (x, k, a) => ((«농림식품과학기술» w k) ∧ («육성목적» w a) ∧ («주기» w a) ∧ («□주기» (.period { years := 5 }) w a))
     --| 행위: 수립 (사건 e 로 개체 y 를 세움), 종합계획 (x 는 농림식품과학기술 육성 종합계획), 협의 (사건 e 로 개체 y 와 협의함), 심의 (사건 e 로 개체 y 를 심의함)
     act := fun w (x, k, a) => (∃ e c : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («종합계획» w c) ∧ (∃ e2 : Entity, ((«협의/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ e3 : Entity, ((«심의/1» w e3) ∧ Sym.«행위자» w e3 x ∧ Sym.«대상» w e3 c)))))) }
 
@@ -1303,7 +1302,8 @@ def A22.P1 : SanctionB :=
     --| 부과 요건: 거짓부정신기술인증 (x 는 거짓이나 그 밖의 부정한 방법으로 신기술 인증을 받은 자)
     trigger := fun w x => («거짓부정신기술인증» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 농림식품과학기술 육성법 · L010957.A22.P2 · 형벌 (필수, 법원)
 def A22.P2 : SanctionB :=
@@ -1313,7 +1313,8 @@ def A22.P2 : SanctionB :=
     --| 부과 요건: 신기술인증표시위반 (x 는 제12조의3제2항을 위반하여 신기술 인증 표시 또는 이와 유사한 표시를 하거나 홍보를 한 자)
     trigger := fun w x => («신기술인증표시위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 농림식품과학기술 육성법 · L010957.A21 · 간주 «공무원»
 def A21 : Deeming :=

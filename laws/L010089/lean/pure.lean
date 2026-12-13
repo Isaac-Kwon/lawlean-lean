@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010089
 open Lawlean Lawlean.Sym
 
-opaque T2nyeon : World → Entity → Prop
 opaque T2ui2 : World → Entity → Prop
 opaque Gaeseonyocheong1 : World → Entity → Prop
 opaque Geomsasilsi1 : World → Entity → Prop
@@ -70,6 +69,8 @@ opaque Pumjilgwanrieopmu : World → Entity → Prop
 opaque Hyeongsikseungin1 : World → Entity → Prop
 opaque Hyeongsikseunginsuryeongja : World → Entity → Prop
 opaque Hwakjeong1 : World → Entity → Prop
+
+opaque QHaedang : Quantity.Value → World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -330,8 +331,6 @@ opaque Jungyosahangbyeongyeong : World → Entity → Entity → Prop
 opaque Pyosibujeonghwak : World → Entity → Entity → Prop
 
 opaque Seunginnaeyongbulilchijejak : World → Entity → Entity → Prop
-
-opaque Je1hohaedang : World → Entity → Prop
 
 opaque Sebugijun : World → Entity → Prop
 def Sebugijun.delegated : Delegated Unit :=
@@ -1058,7 +1057,7 @@ def A12_3.N1 : NormB (Entity × Entity × Entity) :=
     subject := fun w (x, y, i) => (Gisangcheongjang w x)
     cond := fun w (x, y, i) => (((Hyeongsikseungin1 w y) ∨ (Byeongyeongseungin1 w y) ∨ (Jejaksuipja w y)) ∧ (Gisangcheukgi w i) ∧ ((Geojitbujeongseungin w y y) ∨ (Jungyosahangbyeongyeong w y y) ∨ (Pyosibujeonghwak w y y) ∨ (Seunginnaeyongbulilchijejak w y y)))
     act := fun w (x, y, i) => (∃ e : Entity, ((Jungjimyeongryeong w e i) ∧ Sym.Actor w e x))
-    exempt := fun w (x, y, i) => ¬ (Je1hohaedang w y) }
+    exempt := fun w (x, y, i) => ¬ (QHaedang (.ref "L010089.A12_3.P1.I1") w y) }
 
 def A12_4.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L010089.A12_4.P1"
@@ -1392,7 +1391,7 @@ def A21.N5 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w c => (Wichokwiwon w c)
     cond := fun w c => True
-    act := fun w c => (∃ auto21 : Entity, ((T2nyeon w auto21) ∧ (Imgi w c auto21))) }
+    act := fun w c => (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.period { years := 2 })) ∧ (Imgi w c auto21))) }
 
 def A21.N6 : NormB (Entity) :=
   { src := "L010089.A21.P5"

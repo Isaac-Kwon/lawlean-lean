@@ -1,0 +1,248 @@
+{
+ "counts": {
+  "index": 1,
+  "ref_unresolved": 2,
+  "typed": 12,
+  "typed_denotes": 7,
+  "typed_generic": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "1천원미만",
+   "owner": "A2.N2",
+   "src": "L001195.A2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 1000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1000",
+   "owner": "A2.N2",
+   "src": "L001195.A2.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "1천원미만",
+   "owner": "A2.N3",
+   "src": "L001195.A2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 1000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "100원미만절사",
+   "owner": "A2.N3",
+   "src": "L001195.A2.P2",
+   "status": "typed",
+   "stem": "□절사",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 100
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조금액",
+   "owner": "A3.N1",
+   "src": "L001195.A3",
+   "status": "typed",
+   "stem": "□금액",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001195.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1만원",
+   "owner": "A9.N2",
+   "src": "L001195.A9.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 10000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "50만원",
+   "owner": "A9.N3",
+   "src": "L001195.A9.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 500000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5천원",
+   "owner": "A9.N4",
+   "src": "L001195.A9.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 5000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2천원",
+   "owner": "A9.N5",
+   "src": "L001195.A9.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 2000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1천원",
+   "owner": "A9.N6",
+   "src": "L001195.A9.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 1000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2조해당",
+   "owner": "A10.N1",
+   "src": "L001195.A10",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001195.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9제10조신청재판",
+   "owner": "A11.N1",
+   "src": "L001195.A11.P1",
+   "status": "typed",
+   "stem": "제9□신청재판",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001195.A10"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항항고장외",
+   "owner": "A11.N2",
+   "src": "L001195.A11.P2",
+   "status": "typed",
+   "stem": "□항고장외",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001195.A11.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "민소402조의3각하",
+   "owner": "A14.N1",
+   "ref": {
+    "art": 402,
+    "branch": 3
+   },
+   "src": "L001195.A14.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "민소429조기각",
+   "owner": "A14.N1",
+   "ref": {
+    "art": 429
+   },
+   "src": "L001195.A14.P1",
+   "status": "ref_unresolved"
+  }
+ ]
+}

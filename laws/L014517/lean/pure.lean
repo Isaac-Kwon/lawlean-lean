@@ -29,6 +29,8 @@ opaque Jindan1 : World → Entity → Prop
 opaque Pihaebalsaengganeung1 : World → Entity → Prop
 opaque Hyogwauigyeon1 : World → Entity → Prop
 
+opaque QButeoQKkajibuhap : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+
 opaque So : World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
@@ -84,8 +86,6 @@ opaque Jeongchaekbanyeong : World → Entity → Entity → Prop
 opaque Seongsilihaeng : World → Entity → Entity → Prop
 
 opaque Haengjeonggyehoekjeongchaek : World → Entity → Prop
-
-opaque Je1hangbuteoje5hangkkajibuhap : World → Entity → Entity → Prop
 
 opaque Gukga : World → Entity → Prop
 
@@ -410,7 +410,7 @@ def A3.N6 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y) => ((Gukga w x) ∨ (Jibangjachidanche w x))
     cond := fun w (x, y) => (Haengjeonggyehoekjeongchaek w y)
-    act := fun w (x, y) => (Je1hangbuteoje5hangkkajibuhap w y x) }
+    act := fun w (x, y) => (QButeoQKkajibuhap (.ref "L014517.A3.P1") (.ref "L014517.A3.P5") w y x) }
 
 def A4.N1 : NormB (Entity) :=
   { src := "L014517.A4.P1"

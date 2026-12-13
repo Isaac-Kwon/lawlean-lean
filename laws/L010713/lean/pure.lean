@@ -46,6 +46,8 @@ opaque Heogadeungmitgeomsadeunggwangyehaengjeonggigwanjang : World → Entity �
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hyeopuijeolchageochim1 : World → Entity → Prop
 
+opaque QImdae : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Gyeongjaengryeok : World → Entity → Prop
@@ -366,8 +368,6 @@ opaque Gukyugongyujaesan : World → Entity → Prop
 
 opaque Imdaegiganyeonjangheoyong : World → Entity → Entity → Prop
 
-opaque T20nyeoninaeimdae : World → Entity → Entity → Prop
-
 opaque Yeonggusiseolchukjoheoyong : World → Entity → Entity → Entity → Prop
 
 opaque Tojiimdaejogeonbu : World → Entity → Entity → Entity → Prop
@@ -401,17 +401,17 @@ opaque Pilyogyeongbibojoganeung : World → Entity → Entity → Prop
 def Jeonsisaneop : World → Entity → Prop :=
   fun w x => (∃ e : Entity, ((Jeonsisiseolgeonripunyeong w e) ∧ Sym.Actor w e x))
 
-def Jeonsijuchoesaeopja : World → Entity → Prop :=
-  fun w x => (∃ e : Entity, ((Jeonsihoegihoekgaechoeunyeong w e) ∧ Sym.Actor w e x))
-
-def Jeonsisiseolsaeopja : World → Entity → Prop :=
-  fun w x => (∃ e : Entity, ((Jeonsisiseolgeonripunyeong w e) ∧ Sym.Actor w e x))
+def Jeonsiseobiseusaeopja : World → Entity → Prop :=
+  fun w x => (∃ e : Entity, ((Jeonsihoegwanryeonyongyeokjegong w e) ∧ Sym.Actor w e x))
 
 def Jeonsidijainseolchisaeopja : World → Entity → Prop :=
   fun w x => (∃ e : Entity, (((Jeonsihoegwanryeonmulpumjejakseolchi w e) ∨ (Jeonsigongganseolgyedijain w e)) ∧ Sym.Actor w e x))
 
-def Jeonsiseobiseusaeopja : World → Entity → Prop :=
-  fun w x => (∃ e : Entity, ((Jeonsihoegwanryeonyongyeokjegong w e) ∧ Sym.Actor w e x))
+def Jeonsisiseolsaeopja : World → Entity → Prop :=
+  fun w x => (∃ e : Entity, ((Jeonsisiseolgeonripunyeong w e) ∧ Sym.Actor w e x))
+
+def Jeonsijuchoesaeopja : World → Entity → Prop :=
+  fun w x => (∃ e : Entity, ((Jeonsihoegihoekgaechoeunyeong w e) ∧ Sym.Actor w e x))
 
 def Jeonsisaeopja : World → Entity → Prop :=
   fun w x => ((Jeonsisaneopgwanryeongyeongjehwaldongyeongwi w x) ∧ ((Jeonsisiseolsaeopja w x) ∨ (Jeonsijuchoesaeopja w x) ∨ (Jeonsidijainseolchisaeopja w x) ∨ (Jeonsiseobiseusaeopja w x)))
@@ -774,7 +774,7 @@ def A26.N2 : NormB (Entity × Entity) :=
     kind := .permission
     subject := fun w (x, c) => (Gukgattoneunjibangjachidanche w x)
     cond := fun w (x, c) => (Gukyugongyutojittoneungeonmulimdae w x c)
-    act := fun w (x, c) => (∃ e : Entity, (T20nyeoninaeimdae w c e)) }
+    act := fun w (x, c) => (∃ e : Entity, (QImdae (.bound .le (.period { years := 20 })) w c e)) }
 
 def A26.N3 : NormB (Entity × Entity) :=
   { src := "L010713.A26.P2"

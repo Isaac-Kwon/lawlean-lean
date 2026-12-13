@@ -1,0 +1,228 @@
+{
+ "counts": {
+  "ordinal": 8,
+  "ref_unresolved": 5,
+  "typed": 5,
+  "typed_denotes": 1,
+  "typed_generic": 3,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "민사소송251소",
+   "owner": "A3.N1",
+   "reason": "digits not understood: '251'",
+   "src": "L001215.A3.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1심",
+   "owner": "A21.N1",
+   "src": "L001215.A21",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "제450조경우",
+   "owner": "A22.N1",
+   "ref": {
+    "art": 450
+   },
+   "src": "L001215.A22",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "14일이내",
+   "owner": "A22.N1",
+   "src": "L001215.A22",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1심공판절차",
+   "owner": "A23.N1",
+   "src": "L001215.A23.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1심공판절차",
+   "owner": "A23.N2",
+   "src": "L001215.A23.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1심공판절차",
+   "owner": "A23.N5",
+   "src": "L001215.A23.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1심공판절차",
+   "owner": "A23.N6",
+   "src": "L001215.A23.P5",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항규정",
+   "owner": "A23.N7",
+   "src": "L001215.A23.P6",
+   "status": "typed",
+   "stem": "□규정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001215.A23.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제5항규정",
+   "owner": "A23.N7",
+   "src": "L001215.A23.P6",
+   "status": "typed",
+   "stem": "□규정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001215.A23.P5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1심법원",
+   "owner": "A23_2.N1",
+   "src": "L001215.A23_2.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제213조제3항",
+   "owner": "A31.N5",
+   "ref": {
+    "art": 213,
+    "para": 3
+   },
+   "src": "L001215.A31.P4",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제215조",
+   "owner": "A31.N5",
+   "ref": {
+    "art": 215
+   },
+   "src": "L001215.A31.P4",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제500조",
+   "owner": "A31.N5",
+   "ref": {
+    "art": 500
+   },
+   "src": "L001215.A31.P4",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제501조",
+   "owner": "A31.N5",
+   "ref": {
+    "art": 501
+   },
+   "src": "L001215.A31.P4",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제25조제2항배상명령",
+   "owner": "A33.N4",
+   "src": "L001215.A33.P3",
+   "status": "typed",
+   "stem": "□배상명령",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001215.A25.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제2항",
+   "owner": "A33.N4",
+   "src": "L001215.A33.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001215.A33.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제1심법원",
+   "owner": "A37.N6",
+   "src": "L001215.A37.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제1심관할",
+   "owner": "A39.N1",
+   "src": "L001215.A39",
+   "status": "ordinal"
+  }
+ ]
+}

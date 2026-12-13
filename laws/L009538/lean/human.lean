@@ -40,6 +40,8 @@ opaque «출자/1» : World → Entity → Prop
 opaque «허가받음» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «설립됨» : World → Entity → Prop
@@ -435,8 +437,6 @@ opaque «준용» : World → Entity → Entity → Prop
 opaque «재단법인규정» : World → Entity → Prop
 
 opaque «예외규정» : World → Entity → Prop
-
-opaque «제36조위반» : World → Entity → Prop
 
 opaque «위반자» : World → Entity → Prop
 
@@ -999,11 +999,12 @@ def A37.N1 : NormB (Entity × Entity) :=
 def A39.P1 : SanctionB :=
   { src := "L009538.A39", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 제36조위반 (x 는 제36조(비밀 누설의 금지 등)를 위반한 사람)
-    subject := fun w x => («제36조위반» w x)
+    subject := fun w x => («□위반» (.ref "L009538.A36") w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A36.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 국가철도공단법 · L009538.A40.P1 · 과태료 (필수, 국토교통부장관)
 def A40.P1 : SanctionB :=
@@ -1013,6 +1014,7 @@ def A40.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A36_2.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L009538

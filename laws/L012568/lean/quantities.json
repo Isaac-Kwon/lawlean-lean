@@ -1,0 +1,75 @@
+{
+ "counts": {
+  "ceilings_no_model_cap": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A29.I2",
+   "model_won": [],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L012568.A29.I2",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A29.I4",
+   "model_won": [],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L012568.A29.I4",
+   "status": "no_model_cap"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": []
+}

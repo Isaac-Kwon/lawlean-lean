@@ -42,6 +42,9 @@ opaque «출연금» : World → Entity → Prop
 opaque «핵융합에너지법» : World → Entity → Prop
 opaque «협약» : World → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «핵융합기반» : World → Entity → Prop
@@ -111,8 +114,6 @@ opaque «국가핵융합위원회심의» : World → Entity → Entity → Prop
 opaque «확정» : World → Entity → Entity → Prop
 
 opaque «연구개발» : World → Entity → Prop
-
-opaque «5년주기» : World → Entity → Prop
 
 opaque «시행계획» : World → Entity → Prop
 
@@ -282,8 +283,6 @@ opaque «위원회위원» : World → Entity → Prop
 
 opaque «위원회실무위원» : World → Entity → Prop
 
-opaque «제15조위반» : World → Entity → Prop
-
 --| 핵융합에너지 개발진흥법 · L010357.A2.I1 · 정의 «핵융합»
 def «핵융합» : World → Entity → Prop :=
   fun w x => (∃ e : Entity, (∃ a b c : Entity, ((«가벼운원자핵» w a) ∧ («가벼운원자핵» w b) ∧ («융합반응» w e a b) ∧ («무거운원자핵» w c) ∧ («생성» w e c) ∧ («반응전보다무거움» w c a b))))
@@ -370,7 +369,7 @@ def A4.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
     subject := fun w (x, e1, c) => («과학기술정보통신부장관» w x)
     --| 조건: 5년주기 (x 는 5년마다의 주기), 기본계획 (x 는 핵융합에너지개발진흥기본계획(이하 기본계획))
-    cond := fun w (x, e1, c) => ((«5년주기» w e1) ∧ («기본계획» w c))
+    cond := fun w (x, e1, c) => ((«□주기» (.period { years := 5 }) w e1) ∧ («기본계획» w c))
     --| 행위: 협의 (사건 e 는 관계중앙행정기관의 장과 협의하는 행위), 기본계획 (x 는 핵융합에너지개발진흥기본계획(이하 기본계획)), 수립 (사건 e 는 양성계획 또는 인력수급전망을 세우는 행위)
     act := fun w (x, e1, c) => (∃ e2 c2 : Entity, ((«협의» w e2 x) ∧ («기본계획» w c2) ∧ («수립» w e2 c2))) }
 
@@ -749,11 +748,12 @@ def A15.N1 : NormB (Entity × Entity × Entity) :=
 def A16.P1 : SanctionB :=
   { src := "L010357.A16", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 제15조위반 (x 는 제15조(비밀유지의무)를 위반한 자)
-    subject := fun w x => («제15조위반» w x)
+    subject := fun w x => («□위반» (.ref "L010357.A15") w x)
     --| 부과 요건: 직무상취득 (개체 i 를 x 가 직무상 알게 되었다), 비밀 (c 는 핵융합에너지에 관한 비밀), 비밀누설 (사건 e 로 비밀 c 를 누설)
     trigger := fun w x => (∃ i k a : Entity, ((«직무상취득» w x i) ∧ («비밀» w i) ∧ («비밀누설» w a i) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 핵융합에너지 개발진흥법 · L010357 · 간주 «공무원»
 def A15_2 : Deeming :=

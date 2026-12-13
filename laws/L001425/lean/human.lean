@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001425
 open Lawlean Lawlean.Sym
 
-opaque «5일» : World → Entity → Prop
 opaque «국가장결정/1» : World → Entity → Prop
 opaque «기간내» : World → Entity → Entity → Prop
 opaque «두다» : World → Entity → Prop
@@ -169,7 +168,7 @@ def A4.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (k, a) => True
     --| 행위: -
-    act := fun w (k, a) => ((«장례기간» w k) ∧ (∃ auto1 : Entity, ((«5일» w auto1) ∧ («기간내» w k auto1))))
+    act := fun w (k, a) => ((«장례기간» w k) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { days := 5 })) ∧ («기간내» w k auto1))))
     --| 면제: 불가피사유 (천재지변 등 불가피한 사유가 있는 상황), 국무회의 (x 는 국무회의), 심의 (사건 e 에서 국무회의가 제청에 대해 심의함)
     exempt := fun w (k, a) => ((OT.evaluative "천재지변 등 불가피한 사유" "L001425.A4.P3" w a) ∧ (∃ c : Entity, ((«국무회의» w c) ∧ («심의» w c k))))
     --| 대체 이행: 장례기간연장 (x 가 사건 e 에서 장례기간을 연장하는 행위)

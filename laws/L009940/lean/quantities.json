@@ -1,0 +1,84 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_generic": 4,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제13조제5항경우",
+   "owner": "A8_2.N1",
+   "src": "L009940.A8_2",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009940.A13.P5"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11조처리",
+   "owner": "A10.N5",
+   "src": "L009940.A10.P3",
+   "status": "typed",
+   "stem": "□처리",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009940.A11"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항위반",
+   "owner": "A10_2.N2",
+   "src": "L009940.A10_2.P2",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009940.A10_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ot",
+   "name": "면적660미만",
+   "owner": "A13_2.N3",
+   "reason": "digits not understood: '660'",
+   "src": "L009940.A13_2.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제17조위반",
+   "owner": "A18.N1",
+   "src": "L009940.A18",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009940.A17"
+    }
+   ]
+  }
+ ]
+}

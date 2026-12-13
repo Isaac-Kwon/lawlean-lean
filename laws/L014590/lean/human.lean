@@ -80,6 +80,8 @@ opaque «협력/3» : World → Entity → Entity → Entity → Prop
 opaque «협력업무» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «□자» : Quantity.Value → World → Entity → Prop
+
 opaque «목적선언» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
@@ -173,8 +175,6 @@ opaque «인가받다» : World → Entity → Entity → Prop
 opaque «설치운영» : World → Entity → Entity → Prop
 
 opaque «위탁운영» : World → Entity → Entity → Prop
-
-opaque «평생교육법32조1항자» : World → Entity → Prop
 
 opaque «첨단산업인재양성» : World → Entity → Prop
 
@@ -780,8 +780,6 @@ opaque «위탁업무종사» : World → Entity → Prop
 
 opaque «징역» : World → Entity → Prop
 
-opaque «제19조위반» : World → Entity → Prop
-
 opaque «부정신고» : World → Entity → Prop
 
 opaque «부정지정기업인재개발기관» : World → Entity → Prop
@@ -890,7 +888,7 @@ def A4.N1 : NormB (Entity × Entity) :=
   { src := "L014590.A4.P1"
     kind := .permission
     --| 주체: 평생교육법32조1항자 (x 는 「평생교육법」 제32조제1항 각 호에 해당하는 자)
-    subject := fun w (x, i) => («평생교육법32조1항자» w x)
+    subject := fun w (x, i) => («□자» (.ref "L000851.A32.P1") w x)
     --| 조건: 사내대학원형태평생교육시설 (x 는 「평생교육법」 제32조에 따른 사내대학·대학원형태의 평생교육시설)
     cond := fun w (x, i) => («사내대학원형태평생교육시설» w i)
     --| 행위: 인가받다 (x 가 사건 e 에서 교육부장관의 인가를 받는다), 첨단산업인재양성 (사건 e 가 첨단산업인재 양성을 위한 것이다), 설치운영 (x 가 개체 i(사내대학원형태의 평생교육시설)를 설치ㆍ운영한다)
@@ -2208,7 +2206,8 @@ def A38.P1.I1 : SanctionB :=
     --| 부과 요건: 부정신고 (x 가 제4조제2항·제5조제3항에 따른 신고를 하지 않았거나 거짓·부정한 방법으로 신고함)
     trigger := fun w x => («부정신고» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 첨단산업 인재혁신 특별법 · L014590.A38.P1.I2 · 과태료 (필수, 산업통상부장관)
 def A38.P1.I2 : SanctionB :=
@@ -2218,7 +2217,8 @@ def A38.P1.I2 : SanctionB :=
     --| 부과 요건: 부정지정기업인재개발기관 (x 가 거짓·부정한 방법으로 기업인재개발기관등의 지정을 받음)
     trigger := fun w x => («부정지정기업인재개발기관» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 첨단산업 인재혁신 특별법 · L014590.A38.P1.I3 · 과태료 (필수, 산업통상부장관)
 def A38.P1.I3 : SanctionB :=
@@ -2228,7 +2228,8 @@ def A38.P1.I3 : SanctionB :=
     --| 부과 요건: 부정지정아카데미 (x 가 거짓·부정한 방법으로 첨단산업아카데미의 지정을 받음)
     trigger := fun w x => («부정지정아카데미» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 첨단산업 인재혁신 특별법 · L014590.A38.P1.I4 · 과태료 (필수, 산업통상부장관)
 def A38.P1.I4 : SanctionB :=
@@ -2238,7 +2239,8 @@ def A38.P1.I4 : SanctionB :=
     --| 부과 요건: 부정등록전문기업 (x 가 거짓·부정한 방법으로 인재혁신전문기업으로 등록함)
     trigger := fun w x => («부정등록전문기업» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 첨단산업 인재혁신 특별법 · L014590.A38.P1.I5 · 과태료 (필수, 산업통상부장관)
 def A38.P1.I5 : SanctionB :=
@@ -2248,7 +2250,8 @@ def A38.P1.I5 : SanctionB :=
     --| 부과 요건: 부정등록전문양성인 (x 가 거짓·부정한 방법으로 전문양성인으로 등록함)
     trigger := fun w x => («부정등록전문양성인» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 첨단산업 인재혁신 특별법 · L014590.A38.P1.I6 · 과태료 (필수, 산업통상부장관)
 def A38.P1.I6 : SanctionB :=
@@ -2258,7 +2261,8 @@ def A38.P1.I6 : SanctionB :=
     --| 부과 요건: 부정지원수령 (x 가 거짓·부정한 방법으로 제16조제1항부터 제3항까지에 따른 지원을 받음)
     trigger := fun w x => («부정지원수령» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 첨단산업 인재혁신 특별법 · L014590.A4.P2 · 간주 «사내대학형태 평생교육시설 치환»
 def A4.P2.as : Deeming :=

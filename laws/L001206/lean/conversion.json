@@ -1,8 +1,24 @@
 {
  "entries": [
   {
-   "ident": "T4choninae",
-   "term": "<<4촌이내>>"
+   "ident": "Q",
+   "term": "<<□>>"
+  },
+  {
+   "ident": "QGyeoljeong",
+   "term": "<<□결정>>"
+  },
+  {
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
+  },
+  {
+   "ident": "QDambouimu",
+   "term": "<<□담보의무>>"
+  },
+  {
+   "ident": "QCheonggubaecheokhwakjeong",
+   "term": "<<□청구배척확정>>"
   },
   {
    "ident": "Garyunaryusageon",
@@ -109,16 +125,16 @@
    "term": "<<감치>>"
   },
   {
-   "ident": "Gamchi30ilbeomwi",
-   "term": "<<감치30일범위>>"
+   "ident": "GamchiQBeomwi",
+   "term": "<<감치□범위>>"
   },
   {
    "ident": "Gamchigigan",
    "term": "<<감치기간>>"
   },
   {
-   "ident": "Gamchigigan30ilbeomwi",
-   "term": "<<감치기간30일범위>>"
+   "ident": "GamchigiganQBeomwi",
+   "term": "<<감치기간□범위>>"
   },
   {
    "ident": "Gamchimyeongryeong",
@@ -241,12 +257,12 @@
    "term": "<<과태료>>"
   },
   {
-   "ident": "Gwataeryo200manwoniha",
-   "term": "<<과태료200만원이하>>"
-  },
-  {
    "ident": "Gwataeryo50manwoniha",
    "term": "<<과태료50만원이하>>"
+  },
+  {
+   "ident": "GwataeryoQ",
+   "term": "<<과태료□>>"
   },
   {
    "ident": "Gwataeryobugwa",
@@ -601,10 +617,6 @@
    "term": "<<미성년자녀/1>>"
   },
   {
-   "ident": "Minbeop870jobumodonguipilyo",
-   "term": "<<민법870조부모동의필요>>"
-  },
-  {
    "ident": "Minbeopjunyong",
    "term": "<<민법준용>>"
   },
@@ -639,14 +651,6 @@
   {
    "ident": "Minsajojeongbeop",
    "term": "<<민사조정법>>"
-  },
-  {
-   "ident": "Minsajojeongbeop18jo",
-   "term": "<<민사조정법18조>>"
-  },
-  {
-   "ident": "Minsajojeongbeop23jo",
-   "term": "<<민사조정법23조>>"
   },
   {
    "ident": "Minsajojeongbeopjunyong",
@@ -1273,8 +1277,8 @@
    "term": "<<양자>>"
   },
   {
-   "ident": "Yangja13seisang",
-   "term": "<<양자13세이상>>"
+   "ident": "YangjaQ",
+   "term": "<<양자□>>"
   },
   {
    "ident": "Yangjadoelja",
@@ -1689,10 +1693,6 @@
    "term": "<<정신상태판단자료충분>>"
   },
   {
-   "ident": "Je13joje3hanggyujeong",
-   "term": "<<제13조제3항규정>>"
-  },
-  {
    "ident": "Je1simsosongjeolchagyujeong",
    "term": "<<제1심소송절차규정>>"
   },
@@ -1701,36 +1701,12 @@
    "term": "<<제1심종국재판>>"
   },
   {
-   "ident": "Je1hangdambouimu",
-   "term": "<<제1항담보의무>>"
-  },
-  {
-   "ident": "Je1hangcheonggubaecheokhwakjeong",
-   "term": "<<제1항청구배척확정>>"
-  },
-  {
-   "ident": "Je2hanggyeoljeong",
-   "term": "<<제2항결정>>"
-  },
-  {
-   "ident": "Je2hangdambouimu",
-   "term": "<<제2항담보의무>>"
-  },
-  {
    "ident": "Je3ja",
    "term": "<<제3자>>"
   },
   {
    "ident": "Je3jahyoryeok",
    "term": "<<제3자효력>>"
-  },
-  {
-   "ident": "Je4hanggyeongu",
-   "term": "<<제4항경우>>"
-  },
-  {
-   "ident": "Je64jo2hangmyeongryeong",
-   "term": "<<제64조2항명령>>"
   },
   {
    "ident": "Jegi",
@@ -1901,16 +1877,8 @@
    "term": "<<준용>>"
   },
   {
-   "ident": "JunyongJe23jo",
-   "term": "<<준용_제23조>>"
-  },
-  {
-   "ident": "JunyongJe24jo",
-   "term": "<<준용_제24조>>"
-  },
-  {
-   "ident": "JunyongJe25joje1hang",
-   "term": "<<준용_제25조제1항>>"
+   "ident": "JunyongQ",
+   "term": "<<준용_□>>"
   },
   {
    "ident": "Junyongdaesang",

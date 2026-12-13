@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013779
 open Lawlean Lawlean.Sym
 
-opaque «10일범위» : World → Entity → Prop
-opaque «20일» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
 opaque «과태료징수/1» : World → Entity → Prop
 opaque «관할시도지사경유» : World → Entity → Prop
@@ -74,6 +72,8 @@ opaque «해제사유포함» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의기간/1» : World → Entity → Prop
 opaque «환경보전계획오염방지계획» : World → Entity → Prop
+
+opaque «□범위» : Quantity.Value → World → Entity → Prop
 
 opaque «문화유산» : World → Entity → Prop
 
@@ -1538,9 +1538,9 @@ def A17.N18 : NormB (Entity × Entity) :=
     --| 주체: 국가유산청장 (x 는 국가유산청장)
     subject := fun w (y, e) => («국가유산청장» w y)
     --| 조건: 협의기간 (사건 a 의 협의기간 기간 t), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (y, e) => ((«협의기간/1» w e) ∧ (∃ auto15 : Entity, ((«20일» w auto15) ∧ («기간/2» w e auto15))))
+    cond := fun w (y, e) => ((«협의기간/1» w e) ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { days := 20 })) ∧ («기간/2» w e auto15))))
     --| 행위: 협의기간연장 (협의기간을 10일 범위에서 한 차례 연장)
-    act := fun w (y, e) => (∃ auto16 : Entity, ((«10일범위» w auto16) ∧ («협의기간연장» w e auto16))) }
+    act := fun w (y, e) => (∃ auto16 : Entity, ((«□범위» (.period { days := 10 }) w auto16) ∧ («협의기간연장» w e auto16))) }
 
 --| 역사문화권 정비 등에 관한 특별법 · L013779.A17.P4 · 규범 N20 (declaration)
 --| 대통령령에 따른 고시 방법 위임
@@ -2045,7 +2045,8 @@ def A35.P1.I1 : SanctionB :=
     --| 부과 요건: 처분명령이행안함 (x 가 제22조제1항에 따른 처분 또는 명령을 이행하지 아니함 (사건 a))
     trigger := fun w x => (∃ a : Entity, («처분명령이행안함» w a x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 역사문화권 정비 등에 관한 특별법 · L013779.A35.P1.I2 · 과태료 (필수, 국가유산청장 또는 시도지사 또는 시장군수구청장)
 def A35.P1.I2 : SanctionB :=
@@ -2055,7 +2056,8 @@ def A35.P1.I2 : SanctionB :=
     --| 부과 요건: 보고검사거부 (x 가 제29조에 따른 보고 또는 검사를 거부·방해·기피함 (사건 a))
     trigger := fun w x => (∃ a : Entity, («보고검사거부» w a x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 역사문화권 정비 등에 관한 특별법 · L013779.A6.P5 · 간주 «위원회의 심의를 받은 것»
 def A6.P5 : Deeming :=

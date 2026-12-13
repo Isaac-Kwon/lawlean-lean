@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011374
 open Lawlean Lawlean.Sym
 
-opaque «15일» : World → Entity → Prop
-opaque «1년» : World → Entity → Prop
-opaque «7일» : World → Entity → Prop
-opaque «90일이내» : World → Entity → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «감정부구성/1» : World → Entity → Prop
 opaque «감정부소속» : World → Entity → Prop
@@ -86,7 +82,6 @@ opaque «재감정신청/1» : World → Entity → Prop
 opaque «재감정요구/1» : World → Entity → Prop
 opaque «재원/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제3항제4호위원» : World → Entity → Prop
 opaque «제기» : World → Entity → Entity → Prop
 opaque «제청/3» : World → Entity → Entity → Entity → Prop
 opaque «조정결정/2» : World → Entity → Entity → Prop
@@ -127,7 +122,12 @@ opaque «합의/1» : World → Entity → Prop
 opaque «해임/1» : World → Entity → Prop
 opaque «해촉/1» : World → Entity → Prop
 opaque «환자/1» : World → Entity → Prop
-opaque «횟수제한1회» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□위원» : Quantity.Value → World → Entity → Prop
+opaque «□중재신청» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «횟수제한□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -194,8 +194,6 @@ opaque «체내잔존» : World → Entity → Entity → Prop
 opaque «지시후감독미실시» : World → Entity → Entity → Prop
 
 opaque «단독가능의료행위» : World → Entity → Prop
-
-opaque «1회용기구재사용» : World → Entity → Entity → Prop
 
 opaque «만료변질의약품사용» : World → Entity → Entity → Prop
 
@@ -361,8 +359,6 @@ opaque «공무원» : World → Entity → Prop
 
 opaque «결격사유» : World → Entity → Prop
 
-opaque «국가공무원법33조사유» : World → Entity → Prop
-
 opaque «중요사항» : World → Entity → Prop
 
 opaque «이사구성원» : World → Entity → Entity → Prop
@@ -419,8 +415,6 @@ opaque «영업» : World → Entity → Entity → Prop
 
 opaque «의료분쟁정신피해» : World → Entity → Entity → Prop
 
-opaque «제27조제2항제1호해당» : World → Entity → Prop
-
 opaque «의료사고트라우마센터» : World → Entity → Prop
 
 opaque «운영» : World → Entity → Entity → Prop
@@ -440,8 +434,6 @@ opaque «추천위원회» : World → Entity → Prop
 opaque «추천위원» : World → Entity → Prop
 
 opaque «추천받음» : World → Entity → Entity → Prop
-
-opaque «3년» : World → Entity → Prop
 
 opaque «직무수행평가» : World → Entity → Entity → Prop
 
@@ -474,8 +466,6 @@ opaque «해임» : World → Entity → Entity → Prop
 opaque «해촉» : World → Entity → Entity → Prop
 
 opaque «의사반대» : World → Entity → Entity → Prop
-
-opaque «제21조사유» : World → Entity → Prop
 
 opaque «직무불능» : World → Entity → Prop
 
@@ -602,8 +592,6 @@ opaque «과실» : World → Entity → Entity → Prop
 opaque «간이조정» : World → Entity → Entity → Prop
 
 opaque «감정생략» : World → Entity → Entity → Prop
-
-opaque «감정위원1명» : World → Entity → Entity → Prop
 
 opaque «간이절차» : World → Entity → Prop
 def «간이절차».delegated : Delegated Unit :=
@@ -800,8 +788,6 @@ opaque «준용» : World → Entity → Entity → Prop
 opaque «분쟁» : World → Entity → Prop
 
 opaque «종국결정» : World → Entity → Prop
-
-opaque «제1항중재신청» : World → Entity → Prop
 
 opaque «중재절차» : World → Entity → Prop
 
@@ -1143,7 +1129,7 @@ def «형법적용대상» : World → Entity → Prop :=
 
 --| 의료사고 피해구제 및 의료분쟁 조정 등에 관한 법률 · L011374.A18_2.P1 · 정의 «심리지원대상»
 def «심리지원대상» : World → Entity → Prop :=
-  fun w x => ((«당사자/1» w x) ∨ («제27조제2항제1호해당» w x))
+  fun w x => ((«당사자/1» w x) ∨ («□해당» (.ref "L011374.A27.P2.I1") w x))
 
 --| 의료사고 피해구제 및 의료분쟁 조정 등에 관한 법률 · L011374.A46.P1 · 정의 «옴부즈만»
 def «옴부즈만» : World → Entity → Prop :=
@@ -1695,7 +1681,7 @@ def A10.N8 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 기간 y 임), 3년 (x 는 3년 기간)
-    act := fun w x => (∃ auto4 : Entity, ((«3년» w auto4) ∧ («임기» w x auto4))) }
+    act := fun w x => (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 3 })) ∧ («임기» w x auto4))) }
 
 --| 의료사고 피해구제 및 의료분쟁 조정 등에 관한 법률 · L011374.A10.P6 · 규범 N9 (permission)
 --| 1년 단위로 연임 가능
@@ -1707,7 +1693,7 @@ def A10.N9 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 연임 (x 를 y 단위로 연임할 수 있음)
-    act := fun w x => (∃ auto5 : Entity, ((«1년» w auto5) ∧ («연임» w x auto5))) }
+    act := fun w x => (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 1 })) ∧ («연임» w x auto5))) }
 
 --| 의료사고 피해구제 및 의료분쟁 조정 등에 관한 법률 · L011374.A11.P1 · 규범 N1 (power)
 def A11.N1 : NormB (Entity) :=
@@ -1795,7 +1781,7 @@ def A12.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 결격사유 (x 는 임원이 될 수 없는 결격사유에 해당하는 사람), 외국인 (x 는 대한민국 국민이 아닌 사람), 국가공무원법33조사유 (x 는 「국가공무원법」 제33조 각 호의 어느 하나에 해당하는 사람)
-    cond := fun w x => ((«결격사유» w x) ∨ («외국인» w x) ∨ («국가공무원법33조사유» w x))
+    cond := fun w x => ((«결격사유» w x) ∨ («외국인» w x) ∨ («□사유» (.ref "L001719.A33") w x))
     --| 행위: 임원 (x 는 조정중재원의 임원)
     act := fun w x => ¬ («임원» w x) }
 
@@ -1960,7 +1946,7 @@ def A20.N6 : NormB (Entity × Entity) :=
     --| 주체: 조정위원 (x 는 의료분쟁조정위원회의 조정위원)
     subject := fun w (n, t) => («조정위원» w n)
     --| 조건: 3년 (x 는 3년 기간)
-    cond := fun w (n, t) => («3년» w t)
+    cond := fun w (n, t) => (Quantity.denotes w t (.period { years := 3 }))
     --| 행위: 임기 (x 의 임기가 기간 y 임)
     act := fun w (n, t) => («임기» w t n) }
 
@@ -2021,11 +2007,11 @@ def A22.N2 : NormB (Entity × Entity) :=
     --| 주체: 조정위원 (x 는 의료분쟁조정위원회의 조정위원)
     subject := fun w (x, e) => («조정위원» w x)
     --| 조건: 제21조사유 (x 가 조정위원의 결격사유에 해당한다), 직무불능 (x 가 신체상 또는 정신상의 장애로 직무를 수행할 수 없게 되었다)
-    cond := fun w (x, e) => ¬ ((«제21조사유» w x) ∨ («직무불능» w x))
+    cond := fun w (x, e) => ¬ ((«□사유» (.ref "L011374.A21") w x) ∨ («직무불능» w x))
     --| 행위: 해임 (사건 e 에서 x 가 해임된다 (처분자는 행위자)), 해촉 (사건 e 에서 x 가 해촉된다 (처분자는 행위자)), 의사반대 (x 의 의사에 반하는 처분 e (대상))
     act := fun w (x, e) => (∃ e : Entity, (((«해임/1» w e) ∨ («해촉/1» w e)) ∧ Sym.«상대방» w e x ∧ («의사반대/1» w e)))
     --| 면제: 제21조사유 (x 가 조정위원의 결격사유에 해당한다), 직무불능 (x 가 신체상 또는 정신상의 장애로 직무를 수행할 수 없게 되었다)
-    exempt := fun w (x, e) => ((«제21조사유» w x) ∨ («직무불능» w x)) }
+    exempt := fun w (x, e) => ((«□사유» (.ref "L011374.A21") w x) ∨ («직무불능» w x)) }
 
 --| 의료사고 피해구제 및 의료분쟁 조정 등에 관한 법률 · L011374.A25.P1 · 규범 N1 (constitutive)
 def A25.N1 : NormB (Entity) :=
@@ -2312,7 +2298,7 @@ def A33.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사건 (x 는 소송·수사 사건), 조정절차개시 (e 는 사건 a 에서 조정절차가 개시된 날)
     cond := fun w (x, k, a) => ((«사건» w k) ∧ («조정절차개시» w a k))
     --| 행위: 조정결정 (x 는 조정부의 조정결정)
-    act := fun w (x, k, a) => (∃ e c : Entity, ((«조정결정/2» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ («90일이내» w a e))) }
+    act := fun w (x, k, a) => (∃ e c : Entity, ((«조정결정/2» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 90 }) w a e))) }
 
 --| 의료사고 피해구제 및 의료분쟁 조정 등에 관한 법률 · L011374.A33.P2 · 규범 N2 (permission)
 --| 1회 및 30일 한도
@@ -2324,7 +2310,7 @@ def A33.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사건 (x 는 소송·수사 사건), 필요인정 (필요하다고 인정하는 경우), 기간 (x 는 기간 (시점에서 시점까지))
     cond := fun w (x, k, e0) => ((«사건» w k) ∧ (OT.evaluative "필요하다고 인정하는 경우" "L011374.A25.P4" w x) ∧ («기간» w k))
     --| 행위: 연장 (x 가 기간 y 를 연장한다), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, k, e0) => (∃ e : Entity, ((«연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e e0 ∧ («기한/1» w e0) ∧ («횟수제한1회» w e))) }
+    act := fun w (x, k, e0) => (∃ e : Entity, ((«연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e e0 ∧ («기한/1» w e0) ∧ («횟수제한□» (.count 1 "회") w e))) }
 
 --| 의료사고 피해구제 및 의료분쟁 조정 등에 관한 법률 · L011374.A33.P2 · 규범 N3 (obligation)
 --| 신청인에게 통지하는 의무, 주어 '그 사유와 기한을 명시하여' 는 암묵 주체 조정부로 해석
@@ -2476,7 +2462,7 @@ def A36.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 조정결정 (x 는 조정부의 조정결정), 조정미결정 (x 는 조정을 하지 아니하는 결정)
     cond := fun w (x, k, e, y) => ((«조정결정» w k) ∨ («조정미결정» w k))
     --| 행위: 정본송달 (e 는 개체 x 가 사건 k 의 조정결정서 정본을 송달하는 행위), 기한내 (7일 이내 / 15일 이내), 신청인 (x 는 신청인 (법 제27조제4항 정의)), 피신청인 (x 는 피신청인)
-    act := fun w (x, k, e, y) => (∃ e : Entity, ((«정본송달» w e k) ∧ Sym.«행위자» w e x ∧ (∃ auto20 : Entity, ((«7일» w auto20) ∧ (Sym.evaluative2 "7일 이내 / 15일 이내" "L011374.A36.P1" w e auto20))) ∧ (∀ y : Entity, (((«신청인» w y) ∨ («피신청인» w y)) → Sym.«상대방» w e y)))) }
+    act := fun w (x, k, e, y) => (∃ e : Entity, ((«정본송달» w e k) ∧ Sym.«행위자» w e x ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.period { days := 7 })) ∧ (Sym.evaluative2 "7일 이내 / 15일 이내" "L011374.A36.P1" w e auto20))) ∧ (∀ y : Entity, (((«신청인» w y) ∨ («피신청인» w y)) → Sym.«상대방» w e y)))) }
 
 --| 의료사고 피해구제 및 의료분쟁 조정 등에 관한 법률 · L011374.A36.P2 · 규범 N2 (obligation)
 --| 송달받은날 기산 15일 이내
@@ -2488,7 +2474,7 @@ def A36.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 송달받은날 (a 는 개체 x 가 사건 k 의 송달을 받은 날), 조정결정 (x 는 조정부의 조정결정)
     cond := fun w (x, k, e, a, c) => ((«송달받은날» w a k) ∧ («조정결정» w k))
     --| 행위: 동의여부통보 (e 는 개체 x 가 사건 k 에 대한 동의 여부 c 를 조정중재원에 통보하는 행위), 동의여부 (c 는 사건 k 에 대한 동의 여부), 기한내 (7일 이내 / 15일 이내)
-    act := fun w (x, k, e, a, c) => (∃ e c : Entity, ((«동의여부통보» w e x k) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («동의여부» w c k) ∧ (∃ auto21 : Entity, ((«15일» w auto21) ∧ (Sym.evaluative2 "7일 이내 / 15일 이내" "L011374.A36.P1" w e auto21))))) }
+    act := fun w (x, k, e, a, c) => (∃ e c : Entity, ((«동의여부통보» w e x k) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («동의여부» w c k) ∧ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.period { days := 15 })) ∧ (Sym.evaluative2 "7일 이내 / 15일 이내" "L011374.A36.P1" w e auto21))))) }
 
 --| 의료사고 피해구제 및 의료분쟁 조정 등에 관한 법률 · L011374.A36.P3 · 규범 N4 (constitutive)
 def A36.N4 : NormB (Entity) :=
@@ -2651,7 +2637,7 @@ def A43.N2 : NormB (Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, e) => («당사자/1» w x)
     --| 조건: 제1항중재신청 (제43조제1항의 중재신청), 조정절차계속 (사건 k 의 조정절차가 계속 중인 시점 a)
-    cond := fun w (x, e) => ((«제1항중재신청» w e) ∧ («조정절차계속/1» w e))
+    cond := fun w (x, e) => ((«□중재신청» (.ref "L011374.A43.P1") w e) ∧ («조정절차계속/1» w e))
     --| 행위: 중재신청 (x 가 사건 e 로 분쟁 중재를 신청)
     act := fun w (x, e) => (∃ e2 : Entity, («중재신청» w e2 x)) }
 
@@ -2894,7 +2880,7 @@ def A51.N6 : NormB (Entity) :=
     --| 주체: 심의위원회위원 (x 는 심의위원회 위원)
     subject := fun w x => («심의위원회위원» w x)
     --| 조건: -
-    cond := fun w x => ¬ («제3항제4호위원» w x)
+    cond := fun w x => ¬ («□위원» (.ref "L011374.A51.P3.I4") w x)
     --| 행위: 임기 (x 의 임기가 기간 y 임)
     act := fun w x => (∃ auto24 : Entity, ((«수3» w auto24) ∧ («임기» w x auto24))) }
 
@@ -3111,7 +3097,8 @@ def A60.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c k : Entity, (Sym.NormB.violatedBy A41.N1 w (x, c, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 의료사고 피해구제 및 의료분쟁 조정 등에 관한 법률 · L011374 · 과태료 (필수, 부과징수권자)
 def A61.P1 : SanctionB :=

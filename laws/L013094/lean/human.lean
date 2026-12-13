@@ -61,6 +61,9 @@ opaque «표시필요/1» : World → Entity → Prop
 opaque «행정적지원/1» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «각호최소□포함» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «권리» : World → Entity → Prop
 
 opaque «소비자보호» : World → Entity → Prop
@@ -304,8 +307,6 @@ opaque «학식경험자» : World → Entity → Prop
 
 opaque «위원수비율» : World → Entity → Entity → Prop
 
-opaque «각호최소1명포함» : World → Entity → Entity → Prop
-
 opaque «식품등표시광고자문위원회» : World → Entity → Prop
 
 opaque «자문» : World → Entity → Entity → Prop
@@ -512,8 +513,6 @@ opaque «취득이익규모» : World → Entity → Prop
 opaque «과징금미납» : World → Entity → Prop
 
 opaque «체납처분징수» : World → Entity → Entity → Prop
-
-opaque «제19조제3항해당» : World → Entity → Prop
 
 opaque «처분확정» : World → Entity → Prop
 
@@ -869,7 +868,7 @@ def A10.N5 : NormB (Entity × Entity) :=
     --| 행위: 심의결과따름 (x 가 심의 결과에 따라 표시ㆍ광고 y 를 함)
     act := fun w (x, i) => (∃ e : Entity, ((«심의결과따름/3» w e x i) ∧ Sym.«행위자» w e x))
     --| 면제: 이의신청 (x 가 심의 결과 c 에 대해 이의신청함), 기간30일이내 (통지받은 날부터 30일 이내)
-    exempt := fun w (x, i) => (∃ e1 : Entity, ((«이의신청/3» w e1 x i) ∧ (Sym.timely "통지받은 날부터 30일 이내" "L013094.A10.P4" w e1 e1))) }
+    exempt := fun w (x, i) => (∃ e1 : Entity, ((«이의신청/3» w e1 x i) ∧ (Quantity.span .le ({ days := 30 }) w e1 e1))) }
 
 --| 식품 등의 표시ㆍ광고에 관한 법률 · L013094.A10.P5 · 규범 N6 (obligation)
 def A10.N6 : NormB (Entity) :=
@@ -938,7 +937,7 @@ def A11.N3 : NormB (Entity × Entity) :=
     --| 조건: 위원구성 (심의위원회 y 가 위원 수 범위(10명 이상 25명 이하)의 위원으로 구성됨)
     cond := fun w (x, c) => (∃ c : Entity, ((«심의위원회» w c) ∧ («위원구성» w c x)))
     --| 행위: 위원수비율 (제1호 해당 위원 수 c 가 전체 위원 수 y 의 3분의 1 미만임), 각호최소1명포함 (심의위원회 y 에 제1호~제5호 각 해당자가 x 명 이상 포함됨)
-    act := fun w (x, c) => ((«위원수비율» w c x) ∧ («각호최소1명포함» w c x)) }
+    act := fun w (x, c) => ((«위원수비율» w c x) ∧ («각호최소□포함» (.count 1 "명") w c x)) }
 
 --| 식품 등의 표시ㆍ광고에 관한 법률 · L013094.A12.P1 · 규범 N1 (power)
 --| 자문에 응하여 조사·심의하기 위한 설치 권한, 식품의약품안전처 소속
@@ -1268,7 +1267,7 @@ def A20.N5 : NormB (Entity × Entity) :=
     --| 주체: 식품의약품안전처장 (x 는 식품의약품안전처장)
     subject := fun w (x, a) => ((«식품의약품안전처장» w x) ∨ («시ㆍ도지사» w x) ∨ («시장ㆍ군수ㆍ구청장» w x))
     --| 조건: 과징금미납 (과징금을 기한 내에 납부하지 아니함), 제19조제3항해당 (제19조제3항 각 호의 어느 하나에 해당함)
-    cond := fun w (x, a) => ((«과징금미납» w a) ∨ («제19조제3항해당» w a))
+    cond := fun w (x, a) => ((«과징금미납» w a) ∨ («□해당» (.ref "L013094.A19.P3") w a))
     --| 행위: 체납처분징수 (과징금을 국세 체납처분 또는 지방행정제재ㆍ부과금 징수법에 따라 징수함)
     act := fun w (x, a) => (∃ e : Entity, ((«체납처분징수» w e a) ∧ Sym.«행위자» w e x)) }
 

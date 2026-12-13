@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010998
 open Lawlean Lawlean.Sym
 
-opaque «15일이내» : World → Entity → Prop
-opaque «1개월» : World → Entity → Prop
 opaque «개선» : World → Entity → Prop
 opaque «경비지원/1» : World → Entity → Prop
 opaque «경쟁력강화필요» : World → Entity → Prop
@@ -142,6 +140,10 @@ opaque «확인/1» : World → Entity → Prop
 opaque «확인결과» : World → Entity → Prop
 opaque «확인기준정함/1» : World → Entity → Prop
 opaque «활용» : World → Entity → Prop
+
+opaque «□기관단체» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «기간□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
 
 opaque «판로지원» : World → Entity → Prop
 
@@ -310,8 +312,6 @@ def «대통령령기준위배».delegated : Delegated Unit :=
   { src := "L010998.A8_3.P1", instrument := "대통령령", what := "중견기업 참여 규모·횟수 등 기준" }
 
 opaque «부정방법확인» : World → Entity → Entity → Prop
-
-opaque «제8조3항해당» : World → Entity → Prop
 
 opaque «결정» : World → Entity → Prop
 
@@ -718,8 +718,6 @@ opaque «수행포기» : World → Entity → Prop
 
 opaque «중대위반행위» : World → Entity → Prop
 
-opaque «5년» : World → Entity → Prop
-
 opaque «선정기준절차» : World → Prop
 def «선정기준절차».delegated : Delegated Unit :=
   { src := "L010998.A20_2.P4", instrument := "대통령령", what := "상생협력 지원제도 지원 대상의 선정 기준 및 절차, 수행 평가에 필요한 사항" }
@@ -813,8 +811,6 @@ def «대통령령정함».delegated : Delegated Unit :=
   { src := "L010998.A21.P1", instrument := "대통령령", what := "공공구매지원관리자의 임무 및 요건" }
 
 opaque «연간기간일» : World → Entity → Prop
-
-opaque «1개월기간» : World → Entity → Prop
 
 opaque «평가반영» : World → Entity → Entity → Prop
 
@@ -1013,8 +1009,6 @@ opaque «국외판로확대» : World → Entity → Prop
 opaque «주관기관단체» : World → Entity → Prop
 
 opaque «국외시장공동개척» : World → Entity → Prop
-
-opaque «제26조기관단체» : World → Entity → Prop
 
 opaque «지정된중소기업자또는품목» : World → Entity → Prop
 
@@ -1571,7 +1565,7 @@ def A8_3.N5 : NormB (Entity × Entity) :=
     --| 행위: 참여자격취소 (사건 e 로 x 가 y 의 참여자격을 취소함), 참여자격 (x 가 y 의 참여자격)
     act := fun w (x, i) => (∃ e : Entity, ((«참여자격취소/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto13 : Entity, ((«참여자격/1» w auto13) ∧ Sym.«대상» w e auto13))))
     --| 대체 이행: 제8조3항해당 (x 가 제8조제3항 각 호 중 하나에 해당함)
-    alt := fun w (x, i) => («제8조3항해당» w i) }
+    alt := fun w (x, i) => («□해당» (.ref "L010998.A8.P3") w i) }
 
 --| 중소기업제품 구매촉진 및 판로지원에 관한 법률 · L010998.A10.P1 · 규범 N1 (obligation)
 --| 상대방 y 는 이의신청인(신청인)
@@ -1583,7 +1577,7 @@ def A10.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 직접생산확인이의신청 (x 는 제9조제4항에 따른 직접생산 여부 확인 통보에 대한 이의신청)
     cond := fun w (x, i, e, a) => ((«직접생산확인이의신청» w i) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i)
     --| 행위: 심사결과 (x 는 이의신청에 대한 심사결과), 통지 (e 는 신청인에게 심사결과를 알리는 통지 행위), 기한10일내 (사건 a 로부터 사건 e 까지 10일 이내)
-    act := fun w (x, i, e, a) => (∃ y : Entity, (∃ c : Entity, ((«심사결과» w c) ∧ («통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Sym.timely "10일 이내" "L010998.A10.P1" w a e)))) }
+    act := fun w (x, i, e, a) => (∃ y : Entity, (∃ c : Entity, ((«심사결과» w c) ∧ («통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 10 }) w a e)))) }
 
 --| 중소기업제품 구매촉진 및 판로지원에 관한 법률 · L010998.A11_2.P1 · 규범 N1 (permission)
 --| 과징금 상한(매출액의 100분의 30)은 sanctions 에 기술
@@ -1922,7 +1916,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 성능인증신청 (x 가 사건 e 로 성능인증을 신청함), 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     act := fun w (x, i, a) => (∃ e : Entity, ((«성능인증신청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto18 : Entity, ((«중소벤처기업부장관» w auto18) ∧ Sym.«상대방» w e auto18)) ∧ Sym.«대상» w e i))
     --| 면제: 성능인증취소 (x 는 제17조제1항제1호에 따라 성능인증이 취소된 자), 취소일 (사건 a 는 x 의 성능인증 취소일), 1년이내 (취소된 날부터 1년간)
-    exempt := fun w (x, i, a) => (∃ e : Entity, ((«성능인증취소» w x) ∧ (∃ a : Entity, ((«취소일» w a x) ∧ (Sym.timely "취소된 날부터 1년간" "L010998.A15.P2" w a e))))) }
+    exempt := fun w (x, i, a) => (∃ e : Entity, ((«성능인증취소» w x) ∧ (∃ a : Entity, ((«취소일» w a x) ∧ (Quantity.span .le ({ years := 1 }) w a e))))) }
 
 --| 중소기업제품 구매촉진 및 판로지원에 관한 법률 · L010998.A15.P3 · 규범 N4 (obligation)
 def A15.N4 : NormB (Entity × Entity × Entity) :=
@@ -2185,7 +2179,7 @@ def A20_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 상생협력위반사유 (x 는 제3항 각 호의 취소·금지 사유 중 하나에 해당하는 대상)
     cond := fun w (x, y) => («상생협력위반사유» w y)
     --| 행위: 지원대상선정취소 (e 는 중소벤처기업부장관 x 가 지원 대상 y 의 선정을 취소하는 사건), 상생협력참여금지 (e 는 x 가 y 의 상생협력 지원제도 참여를 기간 d 동안 금지하는 사건), 5년 (d 는 5년의 기간)
-    act := fun w (x, y) => ((∃ e : Entity, («지원대상선정취소/3» w e x y)) ∧ (∃ e2 d : Entity, ((«상생협력참여금지» w e2 x y d) ∧ («5년» w d)))) }
+    act := fun w (x, y) => ((∃ e : Entity, («지원대상선정취소/3» w e x y)) ∧ (∃ e2 d : Entity, ((«상생협력참여금지» w e2 x y d) ∧ (Quantity.denotes w d (.period { years := 5 }))))) }
 
 --| 중소기업제품 구매촉진 및 판로지원에 관한 법률 · L010998.A20_2.P3 · 규범 N4 (obligation)
 def A20_2.N4 : NormB (Entity × Entity) :=
@@ -2196,7 +2190,7 @@ def A20_2.N4 : NormB (Entity × Entity) :=
     --| 조건: 상생협력위반사유 (x 는 제3항 각 호의 취소·금지 사유 중 하나에 해당하는 대상)
     cond := fun w (x, y) => («상생협력위반사유» w y)
     --| 행위: 상생협력참여금지 (e 는 x 가 y 의 상생협력 지원제도 참여를 기간 d 동안 금지하는 사건), 5년 (d 는 5년의 기간)
-    act := fun w (x, y) => (∃ e d : Entity, ((«상생협력참여금지» w e x y d) ∧ («5년» w d))) }
+    act := fun w (x, y) => (∃ e d : Entity, ((«상생협력참여금지» w e x y d) ∧ (Quantity.denotes w d (.period { years := 5 })))) }
 
 --| 중소기업제품 구매촉진 및 판로지원에 관한 법률 · L010998.A20_3.P1 · 규범 N1 (permission)
 def A20_3.N1 : NormB (Entity × Entity) :=
@@ -2325,7 +2319,7 @@ def A21.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 권고이행 (x 가 사건 a 의 권고를 이행함), 지체없이 (지체 없이)
     cond := fun w (x, e, r) => (∃ a : Entity, ((«권고이행» w a x) ∧ (Sym.timely "지체 없이" "L010998.A21.P3" w a e)))
     --| 행위: 통보 (e 는 위반 사실을 관계 행정기관에 통보하는 행위), 중소벤처기업부장관 (x 는 중소벤처기업부장관), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e, r) => (∃ e r : Entity, ((«통보» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto33 : Entity, ((«중소벤처기업부장관» w auto33) ∧ Sym.«상대방» w e auto33)) ∧ Sym.«내용» w e r ∧ (∃ auto34 : Entity, ((«15일이내» w auto34) ∧ («기한» w e auto34))))) }
+    act := fun w (x, e, r) => (∃ e r : Entity, ((«통보» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto33 : Entity, ((«중소벤처기업부장관» w auto33) ∧ Sym.«상대방» w e auto33)) ∧ Sym.«내용» w e r ∧ (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.bound .le (.period { days := 15 }))) ∧ («기한» w e auto34))))) }
 
 --| 중소기업제품 구매촉진 및 판로지원에 관한 법률 · L010998.A21.P4 · 규범 N7 (power)
 --| 단서: 권고 이행 시 중지 해제 의무(N8 외 별도 슬롯 없음)
@@ -2337,7 +2331,7 @@ def A21.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 권고 (사건 e 는 x 가 y 에게 개선을 권고하는 행위), 실효성확보필요 (필요한 경우), 입찰절차 (x 는 해당 공공기관의 입찰절차)
     cond := fun w (x, y, e) => ((«권고» w e x) ∧ (OT.evaluative "필요한 경우" "L010998.A21.P4" w e) ∧ («입찰절차» w y))
     --| 행위: 중지명령 (사건 e 는 x 가 y 의 입찰절차 중지를 명하는 행위), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, e) => (∃ e : Entity, ((«중지명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto35 : Entity, ((«1개월» w auto35) ∧ («기간/2» w e auto35)))))
+    act := fun w (x, y, e) => (∃ e : Entity, ((«중지명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto35 : Entity, ((Quantity.denotes w auto35 (.period { months := 1 })) ∧ («기간/2» w e auto35)))))
     --| 면제: 권고이행 (x 가 사건 a 의 권고를 이행함), 공공기관의장 (x 는 공공기관의 장), 중지해제 (x 는 입찰절차 중지를 해제하는 행위의 대상)
     exempt := fun w (x, y, e) => (∃ a : Entity, ¬ ((∃ auto36 : Entity, ((«공공기관의장» w auto36) ∧ («권고이행» w a auto36))) ∧ («중지해제» w y))) }
 
@@ -2428,7 +2422,7 @@ def A23.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공공기관 (공공기관 정의)
     subject := fun w (y, x, d) => («공공기관» w y)
     --| 조건: 경쟁제품 (x 는 경쟁제품), 품질의무위반 (x 가 제1항의 품질보장 의무를 위반한다), 계약미이행 (x 가 계약 c 를 이행하지 아니한다), 제시조건미달 (x 가 공공기관이 제시한 조건에 미치지 못한다), 기간1개월2년 (기간 d 가 1개월 이상 2년 이하이다)
-    cond := fun w (y, x, d) => (∃ c i : Entity, (((«경쟁제품» w i) ∧ («품질의무위반» w x i)) ∨ («계약미이행» w x c) ∨ ((«제시조건미달» w x y) ∧ (OT.evaluative "1개월 이상 2년 이하의 기간" "L010998.A23.P2" w d))))
+    cond := fun w (y, x, d) => (∃ c i : Entity, (((«경쟁제품» w i) ∧ («품질의무위반» w x i)) ∨ («계약미이행» w x c) ∨ ((«제시조건미달» w x y) ∧ («기간□□» (.period { months := 1 }) (.period { years := 2 }) w d))))
     --| 행위: 계약체결제한 (기관 y 가 기간 d 동안 x 와의 계약체결을 제한한다)
     act := fun w (y, x, d) => («계약체결제한» w y x d) }
 
@@ -2815,7 +2809,7 @@ def A30.N3 : NormB (Entity × Entity) :=
   { src := "L010998.A30.P3"
     kind := .obligation
     --| 주체: 제26조기관단체 (x 는 제26조제2항에 따른 기관이나 단체)
-    subject := fun w (x, y) => («제26조기관단체» w x)
+    subject := fun w (x, y) => («□기관단체» (.ref "L010998.A26") w x)
     --| 조건: 지정된중소기업자또는품목 (x 는 제1항에 따라 지정된 중소기업자나 품목)
     cond := fun w (x, y) => («지정된중소기업자또는품목» w y)
     --| 행위: 우선지원 (x 가 y 를 우선적으로 지원한다)

@@ -19,5 +19,32 @@
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "내용": {
+   "uses": [
+    "A0.N1 act 19 24"
+   ]
+  },
+  "대상": {
+   "uses": [
+    "A0.N1 act 19 24"
+   ]
+  },
+  "폐지": {
+   "decl": "12 12",
+   "uses": []
+  },
+  "폐지/1": {
+   "decl": "10 10",
+   "uses": [
+    "A0.N1 act 19 24"
+   ]
+  },
+  "행위자": {
+   "uses": [
+    "A0.N1 act 19 24"
+   ]
+  }
+ }
 }

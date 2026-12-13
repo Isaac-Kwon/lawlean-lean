@@ -1,0 +1,91 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_generic": 2,
+  "typed_span": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "기간50년이내",
+   "owner": "A11.N4",
+   "src": "L014855.A11.P2",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 50
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "기간50년이내",
+   "owner": "A11.N5",
+   "src": "L014855.A11.P3",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 50
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "갱신기간50년초과",
+   "owner": "A11.N5",
+   "src": "L014855.A11.P3",
+   "status": "typed",
+   "stem": "갱신기간□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 50
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "갱신기간50년초과",
+   "owner": "A11.N6",
+   "src": "L014855.A11.P3",
+   "status": "typed",
+   "stem": "갱신기간□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 50
+     }
+    }
+   ]
+  }
+ ]
+}

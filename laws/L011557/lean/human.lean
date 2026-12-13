@@ -20,7 +20,6 @@ opaque «구분지정/1» : World → Entity → Prop
 opaque «국가및지방자치단체» : World → Entity → Prop
 opaque «국토교통부» : World → Entity → Prop
 opaque «그린리모델링사업자등록희망자» : World → Entity → Prop
-opaque «기간5년» : World → Entity → Prop
 opaque «기재» : World → Entity → Prop
 opaque «기준정함/1» : World → Entity → Prop
 opaque «녹색건축물조성관련사항» : World → Entity → Prop
@@ -72,7 +71,6 @@ opaque «재정지원/1» : World → Entity → Prop
 opaque «적용제외» : World → Entity → Entity → Prop
 opaque «절차» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제1항사업» : World → Entity → Prop
 opaque «제정» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제한/1» : World → Entity → Prop
@@ -91,6 +89,10 @@ opaque «타인명의사용/2» : World → Entity → Entity → Prop
 opaque «통보/2» : World → Entity → Entity → Prop
 opaque «허용기준/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «자격취득□» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «건축물온실가스배출량감축» : World → Entity → Prop
@@ -105,13 +107,9 @@ opaque «녹색건축물조성사항» : World → Entity → Prop
 def «녹색건축물조성사항».delegated : Delegated Unit :=
   { src := "L011557", instrument := "법률", what := "녹색건축물의 조성에 필요한 사항" }
 
-opaque «기후위기대응법정31조건축물» : World → Entity → Prop
-
 opaque «건축활동» : World → Entity → Prop
 
 opaque «전환활동» : World → Entity → Prop
-
-opaque «자격취득31조» : World → Entity → Prop
 
 opaque «기본원칙» : World → Entity → Prop
 
@@ -909,7 +907,7 @@ def «녹색건축물조성» : World → Entity → Prop :=
 
 --| 녹색건축물 조성 지원법 · L011557.A2.I3 · 정의 «건축물에너지평가사»
 def «건축물에너지평가사» : World → Entity → Prop :=
-  fun w x => ((«사람» w x) ∧ («자격취득31조» w x) ∧ (OT.evaluative "건축물의 건축·기계·전기·신재생 분야의 효율적인 에너지 관리를 위한 업무를 하는" "L011557.A2.I3" w x))
+  fun w x => ((«사람» w x) ∧ («자격취득□» (.ref "L011557.A31") w x) ∧ (OT.evaluative "건축물의 건축·기계·전기·신재생 분야의 효율적인 에너지 관리를 위한 업무를 하는" "L011557.A2.I3" w x))
 
 --| 녹색건축물 조성 지원법 · L011557.A2.I4 · 정의 «제로에너지건축물»
 def «제로에너지건축물» : World → Entity → Prop :=
@@ -1155,7 +1153,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 조건: 기본계획에따른 (계획 x 는 기본계획에 따라 수립된 것이다)
     cond := fun w (x, c) => («기본계획에따른» w c x)
     --| 행위: 조성계획 (x 는 시ㆍ도의 녹색건축물 조성에 관한 계획), 수립 (행위자 x 가 계획 c 를 수립한다)
-    act := fun w (x, c) => (∃ c : Entity, ((«조성계획» w c) ∧ («수립» w x c) ∧ («기간5년» w c))) }
+    act := fun w (x, c) => (∃ c : Entity, ((«조성계획» w c) ∧ («수립» w x c) ∧ («기간□» (.period { years := 5 }) w c))) }
 
 --| 녹색건축물 조성 지원법 · L011557.A7.P2 · 규범 N2 (obligation)
 def A7.N2 : NormB (Entity × Entity × Entity) :=
@@ -2439,7 +2437,7 @@ def A36.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, e, y) => («국토교통부장관» w x)
     --| 조건: 효율적지원 (효율적으로 지원하기 위하여)
-    cond := fun w (x, e, y) => ((OT.evaluative "효율적으로 지원하기 위하여" "" w e) ∧ («제1항사업» w e))
+    cond := fun w (x, e, y) => ((OT.evaluative "효율적으로 지원하기 위하여" "" w e) ∧ («□사업» (.ref "L011557.A36.P1") w e))
     --| 행위: 위탁 (사건 e 는 정보체계 운영을 위탁하는 행위), 관련기관단체, 사업
     act := fun w (x, e, y) => (∃ e y : Entity, ((«위탁» w e y) ∧ Sym.«행위자» w e x ∧ («관련기관단체» w y) ∧ (∃ auto26 : Entity, ((«사업» w auto26) ∧ Sym.«대상» w e auto26)))) }
 

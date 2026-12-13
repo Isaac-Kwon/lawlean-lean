@@ -1,0 +1,324 @@
+{
+ "counts": {
+  "ordinal": 5,
+  "ref_unresolved": 1,
+  "typed": 15,
+  "typed_denotes": 5,
+  "typed_generic": 7,
+  "typed_span": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "2차가해",
+   "owner": "A3_2.N1",
+   "src": "L014656.A3_2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제15조",
+   "owner": "A18.N5",
+   "src": "L014656.A18.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014656.A15"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "3개월이내",
+   "owner": "A31.N2",
+   "src": "L014656.A31.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1심",
+   "owner": "A31.N3",
+   "src": "L014656.A31.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "6개월이내",
+   "owner": "A31.N3",
+   "src": "L014656.A31.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항경우",
+   "owner": "A31.N4",
+   "src": "L014656.A31.P2",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014656.A31.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "7일기간",
+   "owner": "A31.N4",
+   "src": "L014656.A31.P2",
+   "status": "typed",
+   "stem": "□기간",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "3개월이내",
+   "owner": "A32.N2",
+   "src": "L014656.A32.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "3일전",
+   "owner": "A39.N3",
+   "src": "L014656.A39.P2",
+   "status": "typed",
+   "stem": "□전",
+   "values": [
+    {
+     "days": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "10·29이태원참사자료",
+   "owner": "A48.N1",
+   "src": "L014656.A48.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "10·29이태원참사자료",
+   "owner": "A48.N2",
+   "src": "L014656.A48.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "10·29이태원참사자료",
+   "owner": "A48.N3",
+   "src": "L014656.A48.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "위원9명",
+   "owner": "A51.N1",
+   "src": "L014656.A51.P1",
+   "status": "typed",
+   "stem": "위원□",
+   "values": [
+    {
+     "n": 9,
+     "t": "count",
+     "unit": "명"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "위원정수3분의1초과",
+   "owner": "A51.N3",
+   "src": "L014656.A51.P1",
+   "status": "typed",
+   "stem": "위원정수□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "den": 3,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A53.N1",
+   "src": "L014656.A53.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2개월",
+   "owner": "A53.N2",
+   "src": "L014656.A53.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 2,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "30일범위",
+   "owner": "A53.N2",
+   "src": "L014656.A53.P2",
+   "status": "typed",
+   "stem": "□범위",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "국민기초생활보장제3조2항본문",
+   "owner": "A57.N3",
+   "ref": {
+    "art": 3,
+    "para": 2
+   },
+   "src": "L014656.A57.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년",
+   "owner": "A60.N1",
+   "src": "L014656.A60.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6개월",
+   "owner": "A60.N2",
+   "src": "L014656.A60.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간5년",
+   "owner": "A78_2.N1",
+   "src": "L014656.A78_2",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  }
+ ]
+}

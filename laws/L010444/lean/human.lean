@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010444
 open Lawlean Lawlean.Sym
 
-opaque «1개월» : World → Entity → Prop
 opaque «가정법원지원장» : World → Entity → Prop
 opaque «가족관계등록부» : World → Entity → Prop
 opaque «갈음» : World → Entity → Entity → Prop
@@ -135,11 +134,6 @@ opaque «재판확정/1» : World → Entity → Prop
 opaque «재판확정일/1» : World → Entity → Prop
 opaque «전산정보처리지원» : World → Entity → Prop
 opaque «정정신청/1» : World → Entity → Prop
-opaque «제121조과태료» : World → Entity → Prop
-opaque «제122조과태료» : World → Entity → Prop
-opaque «제1항발급/1» : World → Entity → Prop
-opaque «제1항본문신고» : World → Entity → Entity → Prop
-opaque «제1항적용» : World → Entity → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제출/2» : World → Entity → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
@@ -175,6 +169,25 @@ opaque «협의이혼신고서» : World → Entity → Prop
 opaque «확인필요» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 opaque «후임자/1» : World → Entity → Prop
+
+opaque «□□처리» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «□과태료» : Quantity.Value → World → Entity → Prop
+opaque «□발급» : Quantity.Value → World → Entity → Prop
+opaque «□본문신고» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사람» : Quantity.Value → World → Entity → Prop
+opaque «□서류» : Quantity.Value → World → Entity → Prop
+opaque «□의경우» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Prop
+opaque «준용□» : Quantity.Value → World → Entity → Prop
+opaque «출생후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «통지기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «판결확정일이후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «확정후□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제4호제5호경우» : World → Entity → Prop
+
+opaque «민법781조6항허가» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -351,8 +364,6 @@ opaque «교부제한대상자» : World → Entity → Prop
 
 opaque «가정폭력피해자본인» : World → Entity → Entity → Prop
 
-opaque «제1항발급» : World → Entity → Entity → Prop
-
 opaque «신청사건» : World → Entity → Entity → Prop
 
 opaque «가족관계» : World → Entity → Entity → Prop
@@ -483,8 +494,6 @@ opaque «등록기준지장» : World → Entity → Entity → Prop
 
 opaque «통지받음» : World → Entity → Entity → Prop
 
-opaque «제1항제2항처리» : World → Entity → Entity → Prop
-
 opaque «토지» : World → Entity → Prop
 
 opaque «행정구역변경» : World → Entity → Prop
@@ -520,8 +529,6 @@ opaque «관할동» : World → Entity → Entity → Prop
 opaque «신고서수리» : World → Entity → Entity → Prop
 
 opaque «신고서송부» : World → Entity → Entity → Prop
-
-opaque «제1항의경우» : World → Entity → Prop
 
 opaque «시에서출생사망신고» : World → Entity → Prop
 
@@ -991,8 +998,6 @@ opaque «송부방식» : World → Entity → Prop
 def «송부방식».delegated : Delegated Unit :=
   { src := "L010444.A49.P4", instrument := "대법원규칙", what := "서류 송부의 방법(전산정보처리조직 이용 방식)" }
 
-opaque «제3항서류» : World → Entity → Prop
-
 opaque «시설» : World → Entity → Prop
 
 opaque «시설장» : World → Entity → Entity → Prop
@@ -1019,11 +1024,7 @@ opaque «친권자정함» : World → Entity → Entity → Prop
 
 opaque «증명서면첨부» : World → Entity → Entity → Prop
 
-opaque «제4호제5호경우» : World → Entity → Prop
-
 opaque «성본계속사용허가확정» : World → Entity → Prop
-
-opaque «준용제58조» : World → Entity → Prop
 
 opaque «태내자녀인지» : World → Entity → Prop
 
@@ -1103,8 +1104,6 @@ opaque «양자성별» : World → Entity → Entity → Prop
 
 opaque «친생부모정보» : World → Entity → Entity → Prop
 
-opaque «13세미만» : World → Entity → Prop
-
 opaque «입양승낙» : World → Entity → Entity → Prop
 
 opaque «입양허가» : World → Entity → Entity → Prop
@@ -1139,13 +1138,9 @@ opaque «재판확정신고기재» : World → Entity → Prop
 
 opaque «파양재판확정» : World → Entity → Prop
 
-opaque «제58조준용» : World → Entity → Prop
-
 opaque «친양자입양재판확정» : World → Entity → Entity → Prop
 
 opaque «재판확정일기재» : World → Entity → Entity → Prop
-
-opaque «확정후1개월이내» : World → Entity → Entity → Prop
 
 opaque «친양자» : World → Entity → Entity → Prop
 
@@ -1166,8 +1161,6 @@ opaque «부모양부모정보» : World → Entity → Prop
 opaque «협의있음» : World → Entity → Prop
 
 opaque «근친혼아님» : World → Entity → Prop
-
-opaque «제3호경우» : World → Entity → Prop
 
 opaque «사실상혼인관계존재확인재판» : World → Entity → Prop
 
@@ -1214,8 +1207,6 @@ opaque «증인연서있음» : World → Entity → Entity → Prop
 opaque «이혼의사확인서첨부» : World → Entity → Prop
 
 opaque «혼인취소신고» : World → Entity → Prop
-
-opaque «제74조준용» : World → Entity → Prop
 
 opaque «이혼재판확정» : World → Entity → Prop
 
@@ -1403,8 +1394,6 @@ opaque «사망신고기한» : World → Entity → Entity → Prop
 
 opaque «경찰공무원» : World → Entity → Prop
 
-opaque «제85조사람» : World → Entity → Prop
-
 opaque «기간» : World → Entity → Prop
 
 opaque «실종선고» : World → Entity → Prop
@@ -1430,8 +1419,6 @@ opaque «청구인» : World → Entity → Entity → Prop
 opaque «실종자정보» : World → Entity → Entity → Prop
 
 opaque «실종기간만료일» : World → Entity → Entity → Prop
-
-opaque «민법제27조» : World → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Prop
 
@@ -1529,8 +1516,6 @@ opaque «변경전성본» : World → Entity → Prop
 
 opaque «변경후성본» : World → Entity → Prop
 
-opaque «민법781조6항허가» : World → Entity → Entity → Prop
-
 opaque «등록되다» : World → Entity → Prop
 
 opaque «등록창설허가» : World → Entity → Entity → Prop
@@ -1562,8 +1547,6 @@ opaque «판결확정일» : World → Entity → Prop
 opaque «판결등본» : World → Entity → Prop
 
 opaque «신고대상등록» : World → Entity → Entity → Prop
-
-opaque «제9조제2항사항외» : World → Entity → Prop
 
 opaque «등록부기록» : World → Entity → Prop
 
@@ -1984,7 +1967,7 @@ def A14_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 가족관계 (y 는 x 의 본인 또는 배우자, 부모, 자녀이다)
     cond := fun w (x, y, e) => («가족관계» w x y)
     --| 행위: 제1항발급 (사건 e 는 제1항에 따른 발급이다), 신청사건 (사건 e 는 x 가 발급을 신청한 사건이다)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«제1항발급/1» w e) ∧ («신청사건» w e x) ∧ Sym.«대상» w e y)) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«□발급» (.ref "L010444.A14_2.P1") w e) ∧ («신청사건» w e x) ∧ Sym.«대상» w e y)) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A14_2.P3 · 규범 N3 (prohibition)
 --| 제1항 및 제2항에도 불구하고 — 앞 규범을 배제하는 특칙으로 처리
@@ -2173,7 +2156,7 @@ def A18.N4 : NormB (Entity × Entity) :=
     --| 조건: 통지받음 (시ㆍ읍ㆍ면의 장 y 가 사건 e 로 통지를 받았다)
     cond := fun w (x, e) => («통지받음» w x e)
     --| 행위: 제1항제2항처리 (사건 e 는 제1항 및 제2항에 따른 처리이다)
-    act := fun w (x, e) => («제1항제2항처리» w e x) }
+    act := fun w (x, e) => («□□처리» (.ref "L010444.A18.P1") (.ref "L010444.A18.P2") w e x) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A19.P1 · 규범 N2 (obligation)
 def A19.N2 : NormB (Entity × Entity × Entity) :=
@@ -2242,7 +2225,7 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 동장 (x 는 동장)
     subject := fun w (x, e, c) => («동장» w x)
     --| 조건: 제1항의경우 (사건 e 는 제1항에 해당하는 경우이다)
-    cond := fun w (x, e, c) => («제1항의경우» w e)
+    cond := fun w (x, e, c) => («□의경우» (.ref "L010444.A21.P1") w e)
     --| 행위: 시장 (x 는 시장), 신고서수리 (사건 e 에서 신고서 c 를 수리한다)
     act := fun w (x, e, c) => (∃ b : Entity, ((«시장» w b) ∧ («대행» w x b) ∧ («신고서수리» w e c))) }
 
@@ -2253,7 +2236,7 @@ def A21.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 동장 (x 는 동장)
     subject := fun w (x, e, c) => («동장» w x)
     --| 조건: 제1항의경우 (사건 e 는 제1항에 해당하는 경우이다)
-    cond := fun w (x, e, c) => («제1항의경우» w e)
+    cond := fun w (x, e, c) => («□의경우» (.ref "L010444.A21.P1") w e)
     --| 행위: 시장 (x 는 시장), 신고서송부 (사건 e 에서 신고서 c 를 송부한다)
     act := fun w (x, e, c) => (∃ b : Entity, ((«시장» w b) ∧ («신고서송부» w e c) ∧ Sym.«상대방» w e b ∧ («동이속하는시의장» w b x))) }
 
@@ -2264,7 +2247,7 @@ def A21.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 동장 (x 는 동장)
     subject := fun w (x, e, c) => («동장» w x)
     --| 조건: 제1항의경우 (사건 e 는 제1항에 해당하는 경우이다)
-    cond := fun w (x, e, c) => («제1항의경우» w e)
+    cond := fun w (x, e, c) => («□의경우» (.ref "L010444.A21.P1") w e)
     --| 행위: 등록사무처리 (x 는 가족관계 등록 사무), 대법원규칙등록사무
     act := fun w (x, e, c) => ((«등록사무처리/2» w e c) ∧ («대법원규칙등록사무» w c)) }
 
@@ -2278,7 +2261,7 @@ def A22.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 등록되어있음 (x 는 등록부에 등록되어 있다), 등록가능 (x 는 등록할 수 있게 된 사람), 사실 (c 는 등록되어 있음이 판명되었다는 사실), 인지 (a 는 x 가 등록 사실을 안 사건), 신고사건 (k 는 신고 사건)
     cond := fun w (x, i, a, c) => ((«사람» w i) ∧ ((«등록되어있음» w i) ∨ («등록가능» w i)) ∧ («사실» w c) ∧ («인지» w a x) ∧ («신고사건/1» w c))
     --| 행위: 신고사실 (e 는 사건 c 를 신고하는 사건), 처음수리장 (y 는 그 신고를 처음 수리한 시·읍·면의 장), 1개월이내 (사건 a 로부터 사건 e 까지 1개월 이내)
-    act := fun w (x, i, a, c) => (∃ y : Entity, (∃ e : Entity, ((«신고사실/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («처음수리장» w y c) ∧ (Sym.timely "1개월 이내에" "L010444.A53.P1" w a e)))) }
+    act := fun w (x, i, a, c) => (∃ y : Entity, (∃ e : Entity, ((«신고사실/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («처음수리장» w y c) ∧ (Quantity.span .le ({ months := 1 }) w a e)))) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A23.P1 · 규범 N1 (permission)
 def A23.N1 : NormB (Entity × Entity) :=
@@ -2437,7 +2420,7 @@ def A26.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 신고인 (y 는 기록 i 의 신고인 또는 신고사건의 본인)
     subject := fun w (x, c, y) => («신고인/1» w x)
     --| 조건: 신고인 (y 는 기록 i 의 신고인 또는 신고사건의 본인)
-    cond := fun w (x, c, y) => ((«신고인/1» w x) ∧ («제1항본문신고» w x y))
+    cond := fun w (x, c, y) => ((«신고인/1» w x) ∧ («□본문신고» (.ref "L010444.A26.P1") w x y))
     --| 행위: 신고서 (x 는 개명 신고서이다), 신고사항 (c 는 신고서에 적어야 하는 사항 목록의 한 항목)
     act := fun w (x, c, y) => (∃ e : Entity, ((«신고서» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («신고사항» w c y))) }
 
@@ -2449,7 +2432,7 @@ def A26.N3 : NormB (Entity × Entity) :=
     --| 주체: 신고인 (y 는 기록 i 의 신고인 또는 신고사건의 본인)
     subject := fun w (x, e) => («신고인/1» w x)
     --| 조건: 신고인 (y 는 기록 i 의 신고인 또는 신고사건의 본인)
-    cond := fun w (x, e) => ((«신고인/1» w x) ∧ («제1항본문신고» w x e))
+    cond := fun w (x, e) => ((«신고인/1» w x) ∧ («□본문신고» (.ref "L010444.A26.P1") w x e))
     --| 행위: 신고서 (x 는 개명 신고서이다), 미성년피후견신고 (사건 e 의 신고 사실이 미성년자 또는 피성년후견인이라는 사실을 포함한다)
     act := fun w (x, e) => (∃ c : Entity, ((«신고서» w e) ∧ Sym.«내용» w e c ∧ («미성년피후견신고» w c))) }
 
@@ -2461,7 +2444,7 @@ def A26.N4 : NormB (Entity × Entity) :=
     --| 주체: 신고인 (y 는 기록 i 의 신고인 또는 신고사건의 본인)
     subject := fun w (x, e) => («신고인/1» w x)
     --| 조건: 신고인 (y 는 기록 i 의 신고인 또는 신고사건의 본인)
-    cond := fun w (x, e) => ((«신고인/1» w x) ∧ («제1항본문신고» w x e))
+    cond := fun w (x, e) => ((«신고인/1» w x) ∧ («□본문신고» (.ref "L010444.A26.P1") w x e))
     --| 행위: 신고서 (x 는 개명 신고서이다), 신고인지위 (x 가 사건 e 에서 친권자, 미성년후견인 또는 성년후견인이라는 사실을 신고한다)
     act := fun w (x, e) => (∃ c : Entity, ((«신고서» w e) ∧ Sym.«내용» w e c ∧ («신고인지위» w c x))) }
 
@@ -2607,7 +2590,7 @@ def A35.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 신고사건증서작성 (x 가 그 나라의 방식에 따라 신고사건에 관한 증서를 작성함), 재외공관관할지역 (재외공관 b 가 지역 i 를 관할함), 등본 (x 는 증서 또는 항해일지의 등본)
     cond := fun w (x, b, i, c, a) => ((«신고사건증서작성» w x) ∧ («재외공관관할지역» w b i) ∧ («등본» w c))
     --| 행위: 제출 (e 는 출생정보의 제출 사건), 3개월이내 (3개월 이내에)
-    act := fun w (x, b, i, c, a) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e c ∧ (Sym.evaluative2 "3개월 이내에" "L010444.A35.P1" w a e))) }
+    act := fun w (x, b, i, c, a) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ months := 3 }) w a e))) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A35.P2 · 규범 N2 (obligation)
 --| 등록기준지 시·읍·면의 장 선택지는 원문상 상대방 대안이나 가족관계등록관만 식에 반영
@@ -2619,7 +2602,7 @@ def A35.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 재외국민지역 (지역 i 에 대한민국 국민이 있음), 지역관할재외공관 (지역 i 가 재외공관의 관할에 속함), 등본 (x 는 증서 또는 항해일지의 등본)
     cond := fun w (x, i, c, r, a) => ((«재외국민지역» w i) ∧ ¬ («지역관할재외공관» w i) ∧ («등본» w c))
     --| 행위: 발송 (e 는 서류를 발송하는 사건), 재외국민가족관계등록관 (x 는 재외국민 가족관계등록사무소의 가족관계등록관임), 3개월이내 (3개월 이내에)
-    act := fun w (x, i, c, r, a) => (∃ e : Entity, ((«발송» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e r ∧ Sym.«대상» w e c ∧ («재외국민가족관계등록관» w r i) ∧ (Sym.evaluative2 "3개월 이내에" "L010444.A35.P1" w a e))) }
+    act := fun w (x, i, c, r, a) => (∃ e : Entity, ((«발송» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e r ∧ Sym.«대상» w e c ∧ («재외국민가족관계등록관» w r i) ∧ (Quantity.span .le ({ months := 3 }) w a e))) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A36.P1 · 규범 N1 (obligation)
 --| 1개월이내 는 시간 불확정이 아닌 기한; 제34조·제35조 참조
@@ -2631,7 +2614,7 @@ def A36.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 서류 (x 는 서류), 수리 (사건 e 에서 신고서를 수리함)
     cond := fun w (x, i, k, a) => ((«서류» w i) ∧ («수리» w k i) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k)
     --| 행위: 송부 (사건 e 가 서류 송부 행위), 경유 (e 는 외교부장관을 경유하는 사건), 외교부장관 (x 는 외교부장관), 재외국민가족관계등록관 (x 는 재외국민 가족관계등록사무소의 가족관계등록관임), 1개월이내 (사건 a 로부터 사건 e 까지 1개월 이내)
-    act := fun w (x, i, k, a) => (∃ e : Entity, ((«송부» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto12 : Entity, ((«외교부장관» w auto12) ∧ («경유/2» w e auto12))) ∧ (∃ auto13 : Entity, ((«재외국민가족관계등록관/1» w auto13) ∧ Sym.«상대방» w e auto13)) ∧ Sym.«대상» w e i ∧ (Sym.timely "1개월 이내에" "L010444.A53.P1" w a e))) }
+    act := fun w (x, i, k, a) => (∃ e : Entity, ((«송부» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto12 : Entity, ((«외교부장관» w auto12) ∧ («경유/2» w e auto12))) ∧ (∃ auto13 : Entity, ((«재외국민가족관계등록관/1» w auto13) ∧ Sym.«상대방» w e auto13)) ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ months := 1 }) w a e))) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A36.P2 · 규범 N2 (permission)
 --| 대법원규칙으로 정하는 바에 따라 전산정보처리조직을 이용할 수 있음
@@ -2793,7 +2776,7 @@ def A44.N1 : NormB (Entity × Entity) :=
     --| 조건: 출생 (e 는 출생 사건)
     cond := fun w (x, e) => («출생» w e)
     --| 행위: 출생신고 (x 는 출생의 신고), 출생후1개월이내 (출생 후 1개월 이내에)
-    act := fun w (x, e) => (∃ a : Entity, ((«출생신고» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a e ∧ (Sym.timely "출생 후 1개월 이내에" "L010444.A44.P1" w a e))) }
+    act := fun w (x, e) => (∃ a : Entity, ((«출생신고» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a e ∧ («출생후□» (.bound .le (.period { months := 1 })) w a e))) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A44.P2 · 규범 N2 (obligation)
 --| 기재사항 6개 호는 기재사항(c,s)으로 열거
@@ -2842,7 +2825,7 @@ def A44_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 확인서 (c 는 가정법원이 발급한 출생확인서, a 는 그 수령 사건), 출생증명서첨부불능 (x 가 사람 i 의 출생증명서 또는 제44조제4항 서면을 첨부할 수 없다)
     cond := fun w (x, i, e, a) => (∃ c : Entity, ((«출생확인받다» w x i) ∧ («확인서» w c a) ∧ («출생증명서첨부불능» w x i)))
     --| 행위: 출생신고 (x 는 출생의 신고), 기간내신고 (x 의 신고가 제44조제1항의 기간 내에 이루어짐), 1개월이내 (사건 a 로부터 사건 e 까지 1개월 이내)
-    act := fun w (x, i, e, a) => (∃ e : Entity, ((«출생신고/2» w e i) ∧ Sym.«행위자» w e x ∧ («기간내신고» w e a) ∧ (Sym.timely "1개월 이내에" "L010444.A53.P1" w a e))) }
+    act := fun w (x, i, e, a) => (∃ e : Entity, ((«출생신고/2» w e i) ∧ Sym.«행위자» w e x ∧ («기간내신고» w e a) ∧ (Quantity.span .le ({ months := 1 }) w a e))) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A44_2.P2 · 규범 N2 (power)
 def A44_2.N2 : NormB (Entity × Entity × Entity) :=
@@ -3105,7 +3088,7 @@ def A49.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 항해중출생 (x 는 항해 중에 출생이 있었던 사건(출생 사실)), 선박 (x 는 선박 (상법상: 상행위나 그 밖의 영리를 목적으로 항해에 사용하는 선박))
     cond := fun w (x, i, k, a) => ((«항해중출생» w k) ∧ («선박» w x) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k)
     --| 행위: 기재 (x 가 사항 y 를 신고서에 기재함), 출생사항 (c 는 제44조제2항에서 정한 출생 신고 사항 (사건 k 에 관한 것)), 통지기한24시간 (사건 a 에서 사건 e 까지 24시간 이내), 기명날인 (e 는 서명 또는 기명날인하는 사건)
-    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«기재/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ («출생사항» w c k) ∧ (Sym.timely "24시간 이내에" "L010444.A49.P1" w a e) ∧ (∃ f : Entity, ((«기명날인» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f e)))) }
+    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«기재/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ («출생사항» w c k) ∧ («통지기한□» (.period { hours := 24 }) w a e) ∧ (∃ f : Entity, ((«기명날인» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f e)))) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A49.P2 · 규범 N2 (obligation)
 --| '항해일지기재완료' 는 N1 이행을 가리키는 암묵 결속
@@ -3139,7 +3122,7 @@ def A49.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 선장 (x 는 선박 y 의 선장)
     subject := fun w (x, i, k, a) => («선장/1» w x)
     --| 조건: 제3항서류 (x 는 제3항에 따른 서류), 송부방식
-    cond := fun w (x, i, k, a) => ((«제3항서류» w i) ∧ («송부방식» w i))
+    cond := fun w (x, i, k, a) => ((«□서류» (.ref "L010444.A49.P3") w i) ∧ («송부방식» w i))
     --| 행위: 전산처리이용 (e 는 대법원규칙에 따라 전산정보처리조직을 이용하는 사건)
     act := fun w (x, i, k, a) => (∃ e : Entity, ((«전산처리이용» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -3177,7 +3160,7 @@ def A53.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 기아발견 (x 가 아동 i 를 기아로 찾았다), 기아 (x 는 기아(棄兒)인 사람/아동이다)
     cond := fun w (x, i, e, a) => ((«기아발견» w x i) ∧ (OT.evaluative "기아" "L010444.A53.P1" w i))
     --| 행위: 출생신고 (x 는 출생의 신고), 1개월이내 (사건 a 로부터 사건 e 까지 1개월 이내)
-    act := fun w (x, i, e, a) => (∃ e : Entity, ((«출생신고/2» w e i) ∧ Sym.«행위자» w e x ∧ (Sym.timely "1개월 이내에" "L010444.A53.P1" w a e))) }
+    act := fun w (x, i, e, a) => (∃ e : Entity, ((«출생신고/2» w e i) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ months := 1 }) w a e))) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A53.P2 · 규범 N2 (obligation)
 --| '제1항의 경우' 는 L010444.A53.P1 의 조건(기아발견)을 가리킴; 제1항적용 술어는 참조 해소 결과에 따른 것
@@ -3187,7 +3170,7 @@ def A53.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시읍면장 (x 는 시ㆍ읍ㆍ면의 장)
     subject := fun w (x, i, c) => («시읍면장» w x)
     --| 조건: -
-    cond := fun w (x, i, c) => (∃ p : Entity, («제1항적용» w p i))
+    cond := fun w (x, i, c) => (∃ p : Entity, («□적용» (.ref "L010444.A53.P1") w p i))
     --| 행위: 확인 (e 는 제1항 사건을 확인하는 행위이다)
     act := fun w (x, i, c) => (∃ e : Entity, ((«확인» w e x) ∧ Sym.«대상» w e c)) }
 
@@ -3227,7 +3210,7 @@ def A55.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 증명서면첨부 (신고서 y 에 내용 c 를 증명하는 서면이 첨부되어 있다)
     act := fun w (x, e, c) => (∃ d : Entity, ((«증명서면첨부» w e d) ∧ («내용증명» w d c)))
     --| 면제: 성본계속사용허가확정 (가정법원의 성ㆍ본 계속사용허가심판 또는 친권자 지정 재판이 확정되었다), 준용제58조 (제58조가 이 경우에 준용된다)
-    exempt := fun w (x, e, c) => ((«성본계속사용허가확정» w e) ∨ («준용제58조» w e)) }
+    exempt := fun w (x, e, c) => ((«성본계속사용허가확정» w e) ∨ («준용□» (.ref "L010444.A58") w e)) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A56 · 규범 N1 (obligation)
 --| 취지·모의 성명·등록기준지의 기재 내용은 원문 그대로 두고 신고서기재의 인자로만 묶었다
@@ -3301,7 +3284,7 @@ def A57.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 출생신고의무자 (x 는 태아 i 의 출생 신고의무자), 출생자친생자추정 (출생자 x 가 제3자로부터 「민법」 제844조의 친생자 추정을 받고 있음이 밝혀졌다), 규칙사유
     cond := fun w (x, i, e) => ((«출생신고의무자» w x i) ∧ ((«출생자친생자추정» w i) ∨ («규칙사유» w i)))
     --| 행위: 출생신고 (x 는 출생의 신고), 정정신청 (x 가 y 를 정정하도록 신청하는 행위 e), 1개월이내 (사건 a 로부터 사건 e 까지 1개월 이내)
-    act := fun w (x, i, e) => (∃ a : Entity, (∃ e f : Entity, ((«출생신고/2» w e i) ∧ Sym.«행위자» w e x ∧ («정정신청» w f i) ∧ Sym.«행위자» w f x ∧ (Sym.timely "1개월 이내에" "L010444.A53.P1" w a e)))) }
+    act := fun w (x, i, e) => (∃ a : Entity, (∃ e f : Entity, ((«출생신고/2» w e i) ∧ Sym.«행위자» w e x ∧ («정정신청» w f i) ∧ Sym.«행위자» w f x ∧ (Quantity.span .le ({ months := 1 }) w a e)))) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A57.P4 · 규범 N6 (obligation)
 --| 이 경우 시ㆍ읍ㆍ면의 장이 확인하여야 한다
@@ -3360,7 +3343,7 @@ def A59.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 인지유언 (x 는 인지에 관한 유언서등본 또는 유언녹음이 있는 유언)
     cond := fun w (x, k, a, e) => ((«인지유언» w k) ∧ Sym.«행위자» w a x)
     --| 행위: 인지신고 (사건 e 는 인지신고 (제55조·제56조에 따른 신고)), 첨부서면 (사건 e 의 신고서에 유언서등본 또는 유언녹음을 기재한 서면이 첨부됨), 1개월이내 (사건 a 로부터 사건 e 까지 1개월 이내)
-    act := fun w (x, k, a, e) => (∃ e : Entity, ((«인지신고/1» w e) ∧ Sym.«행위자» w e x ∧ («첨부서면» w e k) ∧ (Sym.timely "1개월 이내에" "L010444.A53.P1" w a e))) }
+    act := fun w (x, k, a, e) => (∃ e : Entity, ((«인지신고/1» w e) ∧ Sym.«행위자» w e x ∧ («첨부서면» w e k) ∧ (Quantity.span .le ({ months := 1 }) w a e))) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A60 · 규범 N1 (obligation)
 --| 단서: 유언집행자가 제59조 신고를 한 경우 유언집행자가 신고 의무를 짐 (별도 규범 N2 로 다루지 않음)
@@ -3396,7 +3379,7 @@ def A62.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법정대리인 (x 는 y 의 법정대리인 (친권자·후견인 등 법률이 정한 대리인))
     subject := fun w (x, y, e) => («법정대리인» w x y)
     --| 조건: 13세미만 (x 는 13세 미만인 양자), 입양승낙 (y 가 입양을 승낙한 사건 e 의 행위자 x 는 법정대리인 (민법 제869조제2항))
-    cond := fun w (x, y, e) => ((«13세미만» w y) ∧ («입양승낙» w x y))
+    cond := fun w (x, y, e) => ((Quantity.ageIs .lt 13 w y) ∧ («입양승낙» w x y))
     --| 행위: 신고서 (x 는 개명 신고서이다)
     act := fun w (x, y, e) => (∃ f : Entity, ((«신고서» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y)) }
 
@@ -3468,7 +3451,7 @@ def A67.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, a, e, f) => («친양자입양자» w x)
     --| 조건: 친양자입양재판확정 (사건 a 로 친양자 입양재판이 확정되었다 (x 에 대해)), 재판서등본 (x 는 재판서의 등본), 확정증명서 (x 는 확정증명서), 확정후1개월이내 (사건 a 로부터 사건 e 까지 1개월 이내)
-    cond := fun w (x, a, e, f) => (∃ g : Entity, ((«친양자입양재판확정» w a x) ∧ («재판서등본» w f) ∧ («확정증명서» w g) ∧ («확정후1개월이내» w a e)))
+    cond := fun w (x, a, e, f) => (∃ g : Entity, ((«친양자입양재판확정» w a x) ∧ («재판서등본» w f) ∧ («확정증명서» w g) ∧ («확정후□» (.bound .le (.period { months := 1 })) w a e)))
     --| 행위: 친양자입양신고 (x 는 친양자의 입양신고(사건)), 첨부 (신고서 y 에 허가서 등본 x 가 첨부되어 있다)
     act := fun w (x, a, e, f) => (∃ g : Entity, (∃ e2 b : Entity, ((«친양자입양신고» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 b ∧ («첨부» w e2 f) ∧ («첨부» w e2 g)))) }
 
@@ -3493,7 +3476,7 @@ def A69.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 파양재판확정 (x 는 파양의 재판이 확정된 경우), 확정증명서 (x 는 확정증명서), 재판확정일 (사건 a 의 재판확정일 시점 e)
     cond := fun w (x, k, d, e) => (∃ f : Entity, ((«파양재판확정» w k) ∧ («확정증명서» w d) ∧ («재판확정일/1» w f)))
     --| 행위: 신고 (사건 e 는 등록기준지 관련 신고 행위), 신고서기재 (신고서 y 에 사항 c 가 기재되어 있다), 1개월이내 (사건 a 로부터 사건 e 까지 1개월 이내)
-    act := fun w (x, k, d, e) => (∃ f : Entity, (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («신고서기재» w c f) ∧ (Sym.timely "1개월 이내에" "L010444.A53.P1" w f e)))) }
+    act := fun w (x, k, d, e) => (∃ f : Entity, (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («신고서기재» w c f) ∧ (Quantity.span .le ({ months := 1 }) w f e)))) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A69.P2 · 규범 N2 (obligation)
 def A69.N2 : NormB (Entity × Entity) :=
@@ -3542,7 +3525,7 @@ def A72.N1 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 사실상혼인관계존재확인재판 (x 는 사실상 혼인관계 존재확인의 재판), 확정 (재판 r 이 시점 t 에 확정됨), 확정증명서 (x 는 확정증명서), 재판서등본 (x 는 재판서의 등본)
     cond := fun w (x, r, e, f, c, d) => ((«사실상혼인관계존재확인재판» w r) ∧ («확정/1» w r) ∧ («확정증명서» w c) ∧ («재판서등본» w d))
     --| 행위: 신고 (사건 e 는 등록기준지 관련 신고 행위), 1개월이내 (사건 a 로부터 사건 e 까지 1개월 이내), 첨부 (신고서 y 에 허가서 등본 x 가 첨부되어 있다), 혼인신고 (x 는 제71조의 혼인 신고)
-    act := fun w (x, r, e, f, c, d) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ (Sym.timely "1개월 이내에" "L010444.A53.P1" w e r) ∧ («첨부» w e d) ∧ («첨부» w e c) ∧ («혼인신고» w f) ∧ Sym.«내용» w e f)) }
+    act := fun w (x, r, e, f, c, d) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ (Quantity.span .le ({ months := 1 }) w e r) ∧ («첨부» w e d) ∧ («첨부» w e c) ∧ («혼인신고» w f) ∧ Sym.«내용» w e f)) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A74 · 규범 N1 (obligation)
 --| N1 은 신고서 기재 의무를 조문 전체로 둔 상위 슬롯. 호별 내용은 vocab 의 호 술어로 표현
@@ -3604,7 +3587,7 @@ def A77.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제74조준용 (x 에 제74조(이혼신고의 기재사항)를 준용)
-    act := fun w x => («제74조준용» w x) }
+    act := fun w x => («□준용» (.ref "L010444.A74") w x) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A79.P1 · 규범 N1 (obligation)
 --| 기한 1개월 이내: 친권자정함 사건 a 로부터 사건 e 까지 1개월 이내 (불확정 시간 미표현)
@@ -3652,7 +3635,7 @@ def A80.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 취임일 (d 는 미성년후견인 x 의 취임일), 미성년후견개시신고 (x 는 미성년후견 개시의 신고 사건 e 의 주체 (신고 대상 사건))
     cond := fun w (x, e, d) => ((«취임일» w d x) ∧ («미성년후견개시신고» w e))
     --| 행위: 미성년후견개시신고 (x 는 미성년후견 개시의 신고 사건 e 의 주체 (신고 대상 사건)), 1개월이내 (사건 a 로부터 사건 e 까지 1개월 이내)
-    act := fun w (x, e, d) => (∃ a : Entity, ((«미성년후견개시신고» w a) ∧ Sym.«행위자» w a x ∧ (Sym.timely "1개월 이내에" "L010444.A53.P1" w a d))) }
+    act := fun w (x, e, d) => (∃ a : Entity, ((«미성년후견개시신고» w a) ∧ Sym.«행위자» w a x ∧ (Quantity.span .le ({ months := 1 }) w a d))) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A80.P2.I1 · 규범 N2 (obligation)
 --| 당사자가 외국인인 때 성명·출생연월일·국적·외국인등록번호 기재로 대체
@@ -3772,7 +3755,7 @@ def A83_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 미성년후견감독인 (x 는 미성년후견감독인), 취임 (x 가 취임한 사건 e (취임일))
     cond := fun w (x, a, e) => ((«미성년후견감독인» w x) ∧ («취임» w a x))
     --| 행위: 미성년후견감독개시신고 (사건 e 는 미성년후견감독 개시의 신고, c 는 그 대상 개체), 1개월이내 (사건 a 로부터 사건 e 까지 1개월 이내)
-    act := fun w (x, a, e) => (∃ e : Entity, ((«미성년후견감독개시신고/1» w e) ∧ Sym.«행위자» w e x ∧ (Sym.timely "1개월 이내에" "L010444.A53.P1" w a e))) }
+    act := fun w (x, a, e) => (∃ e : Entity, ((«미성년후견감독개시신고/1» w e) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ months := 1 }) w a e))) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A83_2.P2.I1 · 규범 N2 (obligation)
 def A83_2.N2 : NormB (Entity × Entity × Entity) :=
@@ -4046,7 +4029,7 @@ def A90.N3 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L010444.A90.P3"
     kind := .obligation
     --| 주체: 제85조사람 (x 는 제85조 사망신고의무자 (동거 친족, 친족ㆍ동거자 등))
-    subject := fun w (x, i, a, e) => («제85조사람» w x)
+    subject := fun w (x, i, a, e) => («□사람» (.ref "L010444.A85") w x)
     --| 조건: 통보 (e 는 출생사실의 통보 사건), 신원확인 (a 는 제85조 사람이 사망자 x 의 신원을 안 사건)
     cond := fun w (x, i, a, e) => (∃ e0 : Entity, ((«통보» w e0) ∧ («신원확인» w i a) ∧ Sym.«행위자» w a x))
     --| 행위: 사망신고 (사건 e 가 사망 사실을 신고하는 행위), 사망신고기한 (신고 e 가 신원확인 a 후 10일 이내에 이루어짐)
@@ -4061,7 +4044,7 @@ def A92.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 실종선고 (x 는 실종선고), 재판확정일 (사건 a 의 재판확정일 시점 e)
     cond := fun w (x, a, d) => ((«실종선고» w a) ∧ («재판확정일» w d a))
     --| 행위: 첨부 (신고서 y 에 허가서 등본 x 가 첨부되어 있다), 재판서등본 (x 는 재판서의 등본), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, a, d) => (∃ e : Entity, ((∃ auto18 : Entity, ((«재판서등본» w auto18) ∧ («첨부» w e auto18))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (∃ auto19 : Entity, ((«1개월» w auto19) ∧ («기한/3» w e d auto19))))) }
+    act := fun w (x, a, d) => (∃ e : Entity, ((∃ auto18 : Entity, ((«재판서등본» w auto18) ∧ («첨부» w e auto18))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.period { months := 1 })) ∧ («기한/3» w e d auto19))))) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A92.P2 · 규범 N2 (obligation)
 def A92.N2 : NormB (Entity × Entity) :=
@@ -4431,7 +4414,7 @@ def A103.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 확정판결 (x 는 확정된 판결)
     cond := fun w (x, i, e) => ((«확정판결» w i) ∧ («등록창설신고요건» w i x))
     --| 행위: 등록창설신고 (e 는 x 가 등록창설을 위해 낸 신고이다), 판결확정일이후1개월이내 (사건 a 가 판결확정일 이후 1개월 이내에 있음)
-    act := fun w (x, i, e) => (∃ e c : Entity, ((«등록창설신고» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Sym.timely "판결확정일부터 1개월 이내에" "L010444.A103.P1" w i e))) }
+    act := fun w (x, i, e) => (∃ e c : Entity, ((«등록창설신고» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («판결확정일이후□» (.bound .le (.period { months := 1 })) w i e))) }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A103.P2 · 규범 N2 (obligation)
 --| 제9조제2항 사항 외 추가 기재 — 제9조제2항 사항은 ext 로 처리
@@ -4684,7 +4667,7 @@ def A124.N1 : NormB (Entity × Entity) :=
     --| 주체: 시장 (x 는 시장)
     subject := fun w (x, k) => («시장» w x)
     --| 조건: 과태료 (x 는 이 법에 따라 부과되는 과태료)
-    cond := fun w (x, k) => (((«과태료» w k) ∧ («제121조과태료» w k)) ∨ («제122조과태료» w k))
+    cond := fun w (x, k) => (((«과태료» w k) ∧ («□과태료» (.ref "L010444.A121") w k)) ∨ («□과태료» (.ref "L010444.A122") w k))
     --| 행위: 과태료부과 (기관 x 가 행위자 y 에게 과태료를 부과한다)
     act := fun w (x, k) => (∃ e : Entity, ((«과태료부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k))
     --| 면제: -
@@ -4756,7 +4739,8 @@ def A118.P1 : SanctionB :=
     --| 부과 요건: 거짓신고 (c 는 사건 e 에서 사람 x 가 한 거짓 신고(등록부 기록을 요하지 않는 사항 또는 외국인 사항)), 등록부기록불요 (c 는 등록부 기록을 요하지 아니하는 사항), 거짓보증 (c 는 사건 e 에서 사람 x 가 한 거짓 보증(등록 신고 관련 사항))
     trigger := fun w x => (∃ e c : Entity, (((«거짓신고» w e c) ∧ Sym.«행위자» w e x ∧ («등록부기록불요» w c)) ∨ ((«거짓보증» w e c) ∧ Sym.«행위자» w e x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A118.P2 · 형벌 (필수, 법원)
 def A118.P2 : SanctionB :=
@@ -4786,7 +4770,8 @@ def A121 : SanctionB :=
     --| 부과 요건: 신고최고 (x 는 제38조 또는 제108조에 따라 기간을 정하여 신고 또는 신청을 최고한 행위), 신고 (사건 e 는 등록기준지 관련 신고 행위), 최고기간내 (사건 e 가 최고에서 정한 기간 안에 있음), 정당한사유 (정당한 사유)
     trigger := fun w x => (∃ a e : Entity, ((«신고최고» w a) ∧ Sym.«행위자» w a x ∧ ¬ (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ («최고기간내» w e a))) ∧ ¬ (OT.evaluative "정당한 사유" "L010444.A121" w x)))
     capOk := fun w x m => (True → m ≤ 100000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 100000)))] }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A122 · 과태료 (필수, 행정청)
 def A122.P1 : SanctionB :=
@@ -4796,7 +4781,8 @@ def A122.P1 : SanctionB :=
     --| 부과 요건: 신고신청불이행 (x 가 기간 내에 신고 또는 신청을 하지 아니하였다), 정당한사유 (정당한 사유)
     trigger := fun w x => ((«신고신청불이행» w x) ∧ ¬ (OT.evaluative "정당한 사유" "L010444.A121" w x))
     capOk := fun w x m => (True → m ≤ 50000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 50000)))] }
 
 --| 가족관계의 등록 등에 관한 법률 · L010444.A23_2.P5 · 간주 «접수된 것»
 def A23_2.P5 : Deeming :=

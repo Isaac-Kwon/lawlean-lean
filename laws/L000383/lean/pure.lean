@@ -130,6 +130,7 @@ def A3.P1 : SanctionB :=
     subject := fun w x => (∃ a k : Entity, (∀ x : Entity, (Sym.NormB.violatedBy A2.N1 w (x, k, a))))
     trigger := fun w x => (∃ a k : Entity, (Sym.NormB.violatedBy A2.N1 w (x, k, a)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 end Lawlean.Sym.L000383

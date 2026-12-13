@@ -1,0 +1,591 @@
+{
+ "counts": {
+  "ceilings_agree": 10,
+  "index": 2,
+  "kept_kind": 1,
+  "typed": 11,
+  "typed_denotes": 3,
+  "typed_generic": 8,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A53.I1",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L010602.A53.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A53.I2",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L010602.A53.I2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A53.I3",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L010602.A53.I3",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A53.I4",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L010602.A53.I4",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A53.I5",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L010602.A53.I5",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A53.I6",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L010602.A53.I6",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A53.I7",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L010602.A53.I7",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A53.I8",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L010602.A53.I8",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A53.I9",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L010602.A53.I9",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A53.I10",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L010602.A53.I10",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "죄54_7",
+   "owner": "def:범칙행위",
+   "reason": "digits not understood: '54_7'",
+   "src": "L010602.A58.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "동일위반1년이내",
+   "owner": "def:범칙자",
+   "src": "L010602.A58.P2",
+   "status": "typed",
+   "stem": "동일위반□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "제59조납입대상",
+   "owner": "def:범칙금",
+   "src": "L010602.A58.P3",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항요건",
+   "owner": "A14.N2",
+   "src": "L010602.A14.P2",
+   "status": "typed",
+   "stem": "□요건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010602.A14.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항요건",
+   "owner": "A28.N2",
+   "src": "L010602.A28.P2",
+   "status": "typed",
+   "stem": "□요건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010602.A28.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "수입검역제27조2항검역",
+   "owner": "A30.N1",
+   "src": "L010602.A30",
+   "status": "typed",
+   "stem": "수입검역□검역",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010602.A27.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항·제2항수출검역",
+   "owner": "A31.N3",
+   "src": "L010602.A31.P3",
+   "status": "typed",
+   "stem": "□·□수출검역",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010602.A31.P1"
+    },
+    {
+     "t": "ref",
+     "uid": "L010602.A31.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제2항",
+   "owner": "A33.N5",
+   "src": "L010602.A33.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010602.A33.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제7항",
+   "owner": "A33.N5",
+   "src": "L010602.A33.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010602.A33.P7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제6항",
+   "owner": "A33.N6",
+   "src": "L010602.A33.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010602.A33.P6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "30일이내휴업",
+   "owner": "A37_14.N1",
+   "src": "L010602.A37_14",
+   "status": "typed",
+   "stem": "□휴업",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제45조의2검사자",
+   "owner": "A47.N1",
+   "src": "L010602.A47",
+   "status": "typed",
+   "stem": "□검사자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010602.A45_2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "위반행위56",
+   "owner": "A56.N1",
+   "src": "L010602.A56",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "사유소멸후5일내",
+   "owner": "A60.N1",
+   "src": "L010602.A60.P1",
+   "status": "typed",
+   "stem": "사유소멸후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 5,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "반송소각명령위반2",
+   "owner": "A53.I8",
+   "src": "L010602.A53.I8",
+   "status": "index"
+  }
+ ]
+}

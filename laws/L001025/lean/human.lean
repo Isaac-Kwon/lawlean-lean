@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001025
 open Lawlean Lawlean.Sym
 
-opaque «10년» : World → Entity → Prop
-opaque «2명이상행정사» : World → Entity → Prop
 opaque «거부가능/1» : World → Entity → Prop
 opaque «고의과실행위/1» : World → Entity → Prop
 opaque «공동지정/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -96,6 +94,11 @@ opaque «행정처분» : World → Entity → Prop
 opaque «행정처분가능» : World → Entity → Entity → Prop
 opaque «행정처분주체» : World → Entity → Prop
 opaque «회의사항» : World → Entity → Prop
+
+opaque «□업무» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□행정사» : Quantity.Value → World → Entity → Prop
+opaque «기간경과□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «신고기한□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -502,8 +505,6 @@ opaque «배상책임» : World → Entity → Prop
 opaque «공무원직퇴직» : World → Entity → Prop
 
 opaque «근무행정기관» : World → Entity → Entity → Prop
-
-opaque «제2조업무» : World → Entity → Entity → Prop
 
 opaque «퇴직일» : World → Entity → Entity → Prop
 
@@ -1076,7 +1077,7 @@ def A6.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 피성년후견인 (x 는 성년후견개시의 심판을 받은 사람), 피한정후견인 (x 는 한정후견개시의 심판을 받은 사람), 파산선고 (x 는 파산선고를 받은 사람), 복권 (x 는 복권된 사람 (형법 제82조)), 실형선고 (x 는 금고 이상의 실형을 선고받은 사람), 집행종료 (x 는 형의 집행이 끝나거나 집행이 끝난 것으로 보는 사람), 집행면제 (x 는 형의 집행이 면제된 사람), 기간경과3년 (사건 a 로부터 3년이 지나지 아니한 상태의 사람 x), 집행유예선고 (x 는 금고 이상의 형의 집행유예를 선고받은 사람), 기간경과2년 (집행유예 기간이 끝난 날부터 2년이 지나지 아니한 사람 x), 선고유예중 (x 는 금고 이상의 형의 선고유예를 받고 그 유예기간에 있는 사람), 파면 (x 는 징계처분에 따라 파면된 공무원), 해임 (x 는 징계처분에 따라 해임된 공무원), 자격취소 (x 는 제30조에 따라 행정사 자격이 취소된 사람)
-    cond := fun w x => ((«피성년후견인» w x) ∨ («피한정후견인» w x) ∨ (∃ f : Entity, ((«파산선고» w f) ∧ Sym.«대상» w f x ∧ ¬ («복권» w x))) ∨ (∃ s : Entity, ((«실형선고» w s) ∧ Sym.«대상» w s x ∧ ((«집행종료» w x) ∨ («집행면제» w x)) ∧ (Sym.timely "3년이 지나지 아니한" "L001025.A6" w x s))) ∨ (∃ u : Entity, ((«집행유예선고» w u) ∧ Sym.«대상» w u x ∧ (Sym.timely "2년이 지나지 아니한" "L001025.A6.I4" w x u))) ∨ (∃ o : Entity, ((«선고유예중» w o) ∧ Sym.«대상» w o x)) ∨ (∃ d : Entity, ((«파면» w d) ∧ Sym.«대상» w d x ∧ (Sym.timely "3년이 지나지 아니한" "L001025.A6" w x d))) ∨ (∃ h : Entity, ((«해임» w h) ∧ Sym.«대상» w h x ∧ (Sym.timely "3년이 지나지 아니한" "L001025.A6" w x h))) ∨ (∃ c : Entity, ((«자격취소» w c) ∧ Sym.«대상» w c x ∧ (Sym.timely "3년이 지나지 아니한" "L001025.A6" w x c))))
+    cond := fun w x => ((«피성년후견인» w x) ∨ («피한정후견인» w x) ∨ (∃ f : Entity, ((«파산선고» w f) ∧ Sym.«대상» w f x ∧ ¬ («복권» w x))) ∨ (∃ s : Entity, ((«실형선고» w s) ∧ Sym.«대상» w s x ∧ ((«집행종료» w x) ∨ («집행면제» w x)) ∧ («기간경과□» (.period { years := 3 }) w x s))) ∨ (∃ u : Entity, ((«집행유예선고» w u) ∧ Sym.«대상» w u x ∧ («기간경과□» (.period { years := 2 }) w x u))) ∨ (∃ o : Entity, ((«선고유예중» w o) ∧ Sym.«대상» w o x)) ∨ (∃ d : Entity, ((«파면» w d) ∧ Sym.«대상» w d x ∧ («기간경과□» (.period { years := 3 }) w x d))) ∨ (∃ h : Entity, ((«해임» w h) ∧ Sym.«대상» w h x ∧ («기간경과□» (.period { years := 3 }) w x h))) ∨ (∃ c : Entity, ((«자격취소» w c) ∧ Sym.«대상» w c x ∧ («기간경과□» (.period { years := 3 }) w x c))))
     --| 행위: 행정사자격 (x 는 행정사 자격)
     act := fun w x => ¬ («행정사자격» w x) }
 
@@ -1171,7 +1172,7 @@ def A9.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 공무원재직 (x 는 공무원으로 재직한 사람), 근무기간 (x 가 등급 g 이상의 직에 기간 t 이상 근무한 사실), 공무원 (x 는 공무원), 경력직공무원 (x 는 경력직공무원), 행정사자격보유 (x 는 행정사 자격이 있는 사람), 다른종류행정사시험응시 (x 는 다른 종류의 행정사 자격시험에 응시하는 사람), 외국어번역경력 (x 가 학위 d 를 받은 후 외국어 번역 업무에 종사한 경력이 있음), 외국어학사학위 (x 는 「고등교육법」 대학의 외국어 전공 학사학위), 외국어석박사학위 (x 는 「고등교육법」 대학원의 외국어 전공 석사 또는 박사학위)
-    cond := fun w x => (((«공무원재직» w x) ∧ (∃ auto2 : Entity, ((«공무원» w auto2) ∧ (∃ auto3 : Entity, ((«10년» w auto3) ∧ («근무기간» w x auto2 auto3))))) ∧ («경력직공무원» w x)) ∨ («행정사자격보유» w x) ∨ («다른종류행정사시험응시» w x) ∨ (∃ auto4 : Entity, ((«외국어학사학위» w auto4) ∧ («외국어번역경력» w x auto4))) ∨ (∃ auto5 : Entity, ((«외국어석박사학위» w auto5) ∧ («외국어번역경력» w x auto5))))
+    cond := fun w x => (((«공무원재직» w x) ∧ (∃ auto2 : Entity, ((«공무원» w auto2) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 10 })) ∧ («근무기간» w x auto2 auto3))))) ∧ («경력직공무원» w x)) ∨ («행정사자격보유» w x) ∨ («다른종류행정사시험응시» w x) ∨ (∃ auto4 : Entity, ((«외국어학사학위» w auto4) ∧ («외국어번역경력» w x auto4))) ∨ (∃ auto5 : Entity, ((«외국어석박사학위» w auto5) ∧ («외국어번역경력» w x auto5))))
     --| 행위: 제1차시험면제 (x 는 제1차시험을 면제받는 사람)
     act := fun w x => («제1차시험면제» w x) }
 
@@ -1382,7 +1383,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 행정사 (x 는 행정사 자격을 가진 사람)
     subject := fun w (x, h, n) => («행정사» w x)
     --| 조건: 공신력고양 (사건 e 로 공신력을 높이다)
-    cond := fun w (x, h, n) => (∃ e0 : Entity, ((«업무효율화» w x) ∧ («공신력고양» w e0 x) ∧ («2명이상행정사» w h) ∧ («행정사구성» w h x)))
+    cond := fun w (x, h, n) => (∃ e0 : Entity, ((«업무효율화» w x) ∧ («공신력고양» w e0 x) ∧ («□행정사» (.bound .ge (.count 2 "명")) w h) ∧ («행정사구성» w h x)))
     --| 행위: 설치 (e 는 사무소 또는 합동사무소를 설치하는 사건)
     act := fun w (x, h, n) => (∃ e : Entity, ((«설치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e h)) }
 
@@ -1419,7 +1420,7 @@ def A14.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, s, c) => («사무소이전» w x s)
     --| 행위: 이전신고 (사건 e 로 x 가 사무소 이전 사실을 신고함), 신고기한10일 (10일 이내에)
-    act := fun w (x, s, c) => (∃ e c : Entity, ((«이전신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (OT.evaluative "10일 이내에" "L001025.A14.P3" w e) ∧ Sym.«상대방» w e c)) }
+    act := fun w (x, s, c) => (∃ e c : Entity, ((«이전신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («신고기한□» (.period { days := 10 }) w e) ∧ Sym.«상대방» w e c)) }
 
 --| 행정사법 · L001025.A14.P4 · 규범 N6 (obligation)
 def A14.N6 : NormB (Entity × Entity × Entity) :=
@@ -1613,7 +1614,7 @@ def A21_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공무원직퇴직 (x 는 공무원직에 있다가 퇴직한 행정사)
     subject := fun w (x, c, y, d) => («공무원직퇴직» w x)
     --| 조건: 근무행정기관 (x 가 퇴직 전 1년부터 퇴직할 때까지 근무한 행정기관 y), 제2조업무 (c 는 제2조제1항제5호의 업무(행정기관에 하는 신청·청구·신고 등의 대리)), 퇴직일 (x 의 퇴직한 날 d)
-    cond := fun w (x, c, y, d) => ((«근무행정기관» w x y) ∧ («제2조업무» w c y) ∧ («퇴직일» w x d))
+    cond := fun w (x, c, y, d) => ((«근무행정기관» w x y) ∧ («□업무» (.ref "L001025.A2") w c y) ∧ («퇴직일» w x d))
     --| 행위: 수임 (x 가 업무 c 를 수임하는 사건)
     act := fun w (x, c, y, d) => (∀ e : Entity, ((«수임/1» w e) → ¬ (Sym.«행위자» w e x ∧ Sym.«대상» w e c))) }
 
@@ -2582,7 +2583,8 @@ def A38.P1.I2_2 : SanctionB :=
     --| 부과 요건: 조치미이행 (x 가 제25조의12에 따른 조치를 취하지 아니한다)
     trigger := fun w x => («조치미이행» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 행정사법 · L001025.A38.P1.I3 · 과태료 (필수, 행정안전부장관|시도지사|시장등)
 def A38.P1.I3 : SanctionB :=
@@ -2592,7 +2594,8 @@ def A38.P1.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 행정사법 · L001025 · 간주 «행정사의 행위»
 def A18.P2 : Deeming :=

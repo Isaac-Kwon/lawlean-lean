@@ -1,0 +1,176 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ceilings_no_model_cap": 1,
+  "index": 2,
+  "typed": 5,
+  "typed_generic": 5
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A28.N1",
+   "model_won": [],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L012072.A28",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A29.P1",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L012072.A29.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "국가공무원법33조해당",
+   "owner": "def:결격사유",
+   "src": "L012072.A8",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001719.A33"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A7.N7",
+   "src": "L012072.A7.P6",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A7.N8",
+   "src": "L012072.A7.P6",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "준용배제_국가공무원법64조",
+   "owner": "A12.N2",
+   "src": "L012072.A12.P2",
+   "status": "typed",
+   "stem": "준용배제_□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001719.A64"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "다음해2월말",
+   "owner": "A18.N1",
+   "src": "L012072.A18",
+   "status": "typed",
+   "stem": "다음해□",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역2년이하",
+   "owner": "A28.N1",
+   "src": "L012072.A28",
+   "status": "typed",
+   "stem": "징역□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "벌금2천만원이하",
+   "owner": "A28.N1",
+   "src": "L012072.A28",
+   "status": "typed",
+   "stem": "벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 20000000
+     }
+    }
+   ]
+  }
+ ]
+}

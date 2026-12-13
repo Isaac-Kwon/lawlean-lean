@@ -1,36 +1,28 @@
 {
  "entries": [
   {
-   "ident": "T10nyeoninae",
-   "term": "<<10년이내>>"
-  },
-  {
-   "ident": "T1nyeongyeonggwa",
-   "term": "<<1년경과>>"
-  },
-  {
-   "ident": "T1nyeoninae",
-   "term": "<<1년이내>>"
-  },
-  {
-   "ident": "T1hoehanjeong",
-   "term": "<<1회한정>>"
-  },
-  {
    "ident": "T3gaewolinae",
    "term": "<<3개월이내>>"
   },
   {
-   "ident": "T3gaewolisang",
-   "term": "<<3개월이상>>"
-  },
-  {
-   "ident": "T6gaewol",
-   "term": "<<6개월>>"
-  },
-  {
    "ident": "T6gaewolinae",
    "term": "<<6개월이내>>"
+  },
+  {
+   "ident": "QBogoseo",
+   "term": "<<□보고서>>"
+  },
+  {
+   "ident": "QEttareunmyeonheosincheongja",
+   "term": "<<□에따른면허신청자>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QHanjeong",
+   "term": "<<□한정>>"
   },
   {
    "ident": "Gamdokeopmu",
@@ -331,14 +323,6 @@
   {
    "ident": "Guksegangjejingsu1",
    "term": "<<국세강제징수/1>>"
-  },
-  {
-   "ident": "Gukyujaesanbeop30jo2hangjeokyong",
-   "term": "<<국유재산법30조2항적용>>"
-  },
-  {
-   "ident": "Gukyujaesanbeop35jojeokyong",
-   "term": "<<국유재산법35조적용>>"
   },
   {
    "ident": "Gukjeunsong",
@@ -1105,8 +1089,8 @@
    "term": "<<시정명령/1>>"
   },
   {
-   "ident": "Sihaengjeon1ju",
-   "term": "<<시행전1주>>"
+   "ident": "SihaengjeonQ",
+   "term": "<<시행전□>>"
   },
   {
    "ident": "Singo",
@@ -1203,10 +1187,6 @@
   {
    "ident": "Siljijosa",
    "term": "<<실지조사>>"
-  },
-  {
-   "ident": "Silhyeongmyeonjejongryohu2nyeonmigyeonggwa",
-   "term": "<<실형면제종료후2년미경과>>"
   },
   {
    "ident": "Silhyeongjiphaengjongryo",
@@ -1789,22 +1769,6 @@
    "term": "<<정하거나변경>>"
   },
   {
-   "ident": "Je1hangbogoseo",
-   "term": "<<제1항보고서>>"
-  },
-  {
-   "ident": "Je1hangettareunmyeonheosincheongja",
-   "term": "<<제1항에따른면허신청자>>"
-  },
-  {
-   "ident": "Je1hogamoknamokhaedangchwiso",
-   "term": "<<제1호가목나목해당취소>>"
-  },
-  {
-   "ident": "Je7jogyeolgyeok",
-   "term": "<<제7조결격>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -2267,10 +2231,6 @@
   {
    "ident": "Chwisoil",
    "term": "<<취소일>>"
-  },
-  {
-   "ident": "Chwisoilrobuteo2nyeonmigyeonggwa",
-   "term": "<<취소일로부터2년미경과>>"
   },
   {
    "ident": "Tadangseonggeomto",

@@ -27,7 +27,6 @@ opaque «군수» : World → Entity → Prop
 opaque «기대효과» : World → Entity → Prop
 opaque «기본계획지정» : World → Entity → Prop
 opaque «기본구상» : World → Entity → Prop
-opaque «기한20일이내» : World → Entity → Entity → Prop
 opaque «난개발등대응» : World → Entity → Prop
 opaque «농촌특화지구계획수립/1» : World → Entity → Prop
 opaque «농촌협약을체결한» : World → Entity → Entity → Prop
@@ -83,7 +82,6 @@ opaque «자료제출명령/1» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «재구조화/1» : World → Entity → Prop
 opaque «재생/1» : World → Entity → Prop
-opaque «제4항국유재산» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출요구/1» : World → Entity → Prop
 opaque «주민협정에서» : World → Entity → Prop
@@ -116,6 +114,10 @@ opaque «협의요청수신» : World → Entity → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
 opaque «활성화지원» : World → Entity → Prop
 opaque «회복/1» : World → Entity → Prop
+
+opaque «□국유재산» : Quantity.Value → World → Entity → Prop
+opaque «사용대부기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «통지후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «농촌공간재구조화» : World → Entity → Prop
 
@@ -787,8 +789,6 @@ opaque «대통령령부분» : World → Entity → Prop
 def «대통령령부분».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "사업시행자 부득이 사용의 경우 (제4항 조건)" }
 
-opaque «사용대부기간20년이내» : World → Entity → Entity → Prop
-
 opaque «사용료감면» : World → Entity → Prop
 
 opaque «재정경제부협의» : World → Entity → Prop
@@ -1008,7 +1008,7 @@ def A8.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k, i) => ((«계획통지» w k) ∧ («통지받음» w x k))
     --| 행위: 의견제시 (사건 e 는 지방의회가 계획에 대해 의견을 제시하는 행위), 통지후30일내 (30일 이내)
-    act := fun w (x, k, i) => (∃ e : Entity, ((«의견제시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Sym.timely "30일 이내" "L014414.A8.P2" w k e))) }
+    act := fun w (x, k, i) => (∃ e : Entity, ((«의견제시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («통지후□» (.bound .le (.period { days := 30 })) w k e))) }
 
 --| 농촌공간 재구조화 및 재생지원에 관한 법률 · L014414.A9.P1 · 규범 N1 (obligation)
 --| 제1항 본문 수범자는 특별자치시장을 제외한 계획수립권자
@@ -2043,7 +2043,7 @@ def A28.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 협의요청 (사건 e 로 y 에 대한 협의 요청이 있음), 승인대상 (x 가 승인하려는 사업계획 y)
     cond := fun w (x, e0, k) => ((«협의요청» w e0 x) ∧ («승인대상» w x k))
     --| 행위: 의견제시 (사건 e 는 지방의회가 계획에 대해 의견을 제시하는 행위), 20일내 (사건 a 로부터 사건 e 까지 20일 이내)
-    act := fun w (x, e0, k) => (∃ e : Entity, ((«의견제시» w e x) ∧ Sym.«행위자» w e x ∧ (Sym.timely "20일 이내" "L014414.A28.P2" w e0 e))) }
+    act := fun w (x, e0, k) => (∃ e : Entity, ((«의견제시» w e x) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 20 }) w e0 e))) }
 
 --| 농촌공간 재구조화 및 재생지원에 관한 법률 · L014414.A28.P3 · 규범 N5 (obligation)
 --| 보고 의무(통합특별시장·광역시장·도지사·특별자치도지사에게 보고)는 별도 의무로 보아 생략 가능; 필요시 별도 norm 으로 추가
@@ -2782,7 +2782,7 @@ def A41.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 협의요청 (사건 e 로 y 에 대한 협의 요청이 있음)
     cond := fun w (x, e0, a) => (∃ e0 : Entity, ((«협의요청/1» w e0) ∧ Sym.«상대방» w e0 x))
     --| 행위: 의견제시 (사건 e 는 지방의회가 계획에 대해 의견을 제시하는 행위)
-    act := fun w (x, e0, a) => (∃ e : Entity, ((«의견제시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e e0 ∧ («기한20일이내» w e0 e))) }
+    act := fun w (x, e0, a) => (∃ e : Entity, ((«의견제시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e e0 ∧ (Quantity.span .le ({ days := 20 }) w e0 e))) }
 
 --| 농촌공간 재구조화 및 재생지원에 관한 법률 · L014414.A41.P3 · 규범 N3 (prohibition)
 --| 주체를 사업시행자로 둔 것은 원문에 명시 없음; 원문은 주체 없는 금지 — 주체는 암묵적
@@ -2821,7 +2821,7 @@ def A41.N5 : NormB (Entity × Entity) :=
     --| 조건: 부득이사용 (사건 e 는 사업시행자가 국유·공유재산을 부득이하게 사업 목적으로 사용하려는 경우)
     cond := fun w (x, e) => (∃ y : Entity, («부득이사용» w e y))
     --| 행위: 사용대부기간20년이내 (사건 e 의 사용허가·대부 기간이 20년 이내로 정해짐)
-    act := fun w (x, e) => (∃ e2 : Entity, («사용대부기간20년이내» w e2 x)) }
+    act := fun w (x, e) => (∃ e2 : Entity, («사용대부기간□» (.bound .le (.period { years := 20 })) w e2 x)) }
 
 --| 농촌공간 재구조화 및 재생지원에 관한 법률 · L014414.A41.P4 · 규범 N6 (power)
 def A41.N6 : NormB (Entity × Entity) :=
@@ -2842,7 +2842,7 @@ def A41.N7 : NormB (Entity) :=
     --| 주체: -
     subject := fun w i => True
     --| 조건: -
-    cond := fun w i => («제4항국유재산» w i)
+    cond := fun w i => («□국유재산» (.ref "L014414.A41.P4") w i)
     --| 행위: 재정경제부협의 (x 는 재정경제부장관과 협의를 거친 국유재산)
     act := fun w i => («재정경제부협의» w i) }
 
@@ -3037,7 +3037,8 @@ def A45.P1.I1 : SanctionB :=
     --| 부과 요건: 사업시행자지정 (x 가 사업 i 에 대해 제26조제1항에 따른 사업시행자로 지정됨), 부정지정 (x 는 거짓이나 부정한 방법으로 지정을 받은 지원기관)
     trigger := fun w x => (∃ i : Entity, ((«사업시행자지정» w x i) ∧ («부정지정/2» w x i)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 농촌공간 재구조화 및 재생지원에 관한 법률 · L014414.A45.P1.I2 · 형벌 (필수, 법원)
 def A45.P1.I2 : SanctionB :=
@@ -3047,7 +3048,8 @@ def A45.P1.I2 : SanctionB :=
     --| 부과 요건: 농촌사업 (i 는 농촌공간 재구조화 및 재생 사업), 시행 (x 가 사업 i 를 시행함), 사업시행자지정 (x 가 사업 i 에 대해 제26조제1항에 따른 사업시행자로 지정됨)
     trigger := fun w x => (∃ i : Entity, ((«농촌사업» w i) ∧ («시행» w x i) ∧ ¬ («사업시행자지정» w x i)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 농촌공간 재구조화 및 재생지원에 관한 법률 · L014414.A47.P1 · 과태료 (필수, 지방자치단체의 장)
 def A47.P1 : SanctionB :=

@@ -1,0 +1,163 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ceilings_differ": 1,
+  "ordinal": 1,
+  "ref_unresolved": 1,
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A19",
+   "model_won": [
+    0,
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L001855.A19",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 2000000
+      }
+     }
+    ]
+   ],
+   "id": "A20.P1",
+   "model_won": [
+    2000000
+   ],
+   "rule_won": [
+    2000000
+   ],
+   "src": "L001855.A20.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제3자",
+   "owner": "A6.N3",
+   "src": "L001855.A6.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "사업연도전2개월",
+   "owner": "A12.N5",
+   "src": "L001855.A12.P4",
+   "status": "typed",
+   "stem": "사업연도전□",
+   "values": [
+    {
+     "months": 2,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4항계획변경",
+   "owner": "A12.N6",
+   "src": "L001855.A12.P5",
+   "status": "typed",
+   "stem": "□계획변경",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001855.A12.P4"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "변경후1개월이내",
+   "owner": "A12.N6",
+   "src": "L001855.A12.P5",
+   "status": "typed",
+   "stem": "변경후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항승인",
+   "owner": "A16_2.N3",
+   "src": "L001855.A16_2.P2",
+   "status": "typed",
+   "stem": "□승인",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001855.A16_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "상법제292조",
+   "owner": "A18.N3",
+   "ref": {
+    "art": 292,
+    "law_unresolved": true
+   },
+   "src": "L001855.A18.P3",
+   "status": "ref_unresolved"
+  }
+ ]
+}

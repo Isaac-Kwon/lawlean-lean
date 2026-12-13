@@ -1,0 +1,63 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조적용",
+   "owner": "A10.N1",
+   "src": "L000934.A10",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000934.A8"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조적용",
+   "owner": "A10.N1",
+   "src": "L000934.A10",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000934.A9"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "매년5월31일까지",
+   "owner": "A12.N3",
+   "src": "L000934.A12.P3",
+   "status": "typed",
+   "stem": "매년□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 31,
+      "month": 5,
+      "t": "day"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -31,7 +31,6 @@ opaque «요청» : World → Entity → Prop
 opaque «요청방법» : World → Entity → Prop
 opaque «자치구구청장» : World → Entity → Prop
 opaque «전자서명/1» : World → Entity → Prop
-opaque «전자서명법제2조제2호해당» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출/3» : World → Entity → Entity → Entity → Prop
 opaque «지도감독/1» : World → Entity → Prop
@@ -40,6 +39,8 @@ opaque «진위확인필요/1» : World → Entity → Prop
 opaque «추가확인/1» : World → Entity → Prop
 opaque «한정후견인동의필요» : World → Entity → Entity → Prop
 opaque «확인서발급» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «인감증명» : World → Entity → Prop
 
@@ -383,7 +384,7 @@ def A2.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 전자서명 (x 가 y 에 전자서명함), 실지명의확인가능 (x 가 서명자의 실지명의를 확인할 수 있는 전자서명 주체임)
-    act := fun w x => ((«전자서명/1» w x) ↔ ((«전자서명법제2조제2호해당» w x) ∧ («실지명의확인가능» w x x))) }
+    act := fun w x => ((«전자서명/1» w x) ↔ ((«□해당» (.ref "L009413.A2.I2") w x) ∧ («실지명의확인가능» w x x))) }
 
 --| 본인서명사실 확인 등에 관한 법률 · L011541.A2.I3 · 규범 N3 (declaration)
 --| 정의 슬롯, 발급기관은 제5조 참조

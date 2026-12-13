@@ -1,30 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T10nyeoninaejongryo",
-   "term": "<<10년이내종료>>"
-  },
-  {
-   "ident": "T10manwonchogwa",
-   "term": "<<10만원초과>>"
-  },
-  {
-   "ident": "T11wol1ilgwa12wol31ilsaigyeoljeong",
-   "term": "<<11월1일과12월31일사이결정>>"
-  },
-  {
-   "ident": "T11peosenteugasan",
-   "term": "<<11퍼센트가산>>"
-  },
-  {
-   "ident": "T12wol31iljigeupganju",
-   "term": "<<12월31일지급간주>>"
-  },
-  {
-   "ident": "T12wol31iljigeupganju1",
-   "term": "<<12월31일지급간주/1>>"
-  },
-  {
    "ident": "T12wolbunmijigeup",
    "term": "<<12월분미지급>>"
   },
@@ -41,16 +17,8 @@
    "term": "<<12월퇴직/1>>"
   },
   {
-   "ident": "T1gaewolmimanganju",
-   "term": "<<1개월미만간주>>"
-  },
-  {
    "ident": "T1saeopja",
    "term": "<<1사업자>>"
-  },
-  {
-   "ident": "T1sedae",
-   "term": "<<1세대>>"
   },
   {
    "ident": "T1sedae1jutaekyogeon",
@@ -73,36 +41,8 @@
    "term": "<<1월5월사이>>"
   },
   {
-   "ident": "T2002nyeon1wol1ilihu",
-   "term": "<<2002년1월1일이후>>"
-  },
-  {
-   "ident": "T200manwon",
-   "term": "<<200만원>>"
-  },
-  {
-   "ident": "T2024nyeon12wol31ilijeon",
-   "term": "<<2024년12월31일이전>>"
-  },
-  {
-   "ident": "T2027nyeon12wol31ilijeon",
-   "term": "<<2027년12월31일이전>>"
-  },
-  {
-   "ident": "T20ilisang",
-   "term": "<<20일이상>>"
-  },
-  {
-   "ident": "T250manwon",
-   "term": "<<250만원>>"
-  },
-  {
    "ident": "T2jutaeksoyu",
    "term": "<<2주택소유>>"
-  },
-  {
-   "ident": "T2hoeisang",
-   "term": "<<2회이상>>"
   },
   {
    "ident": "T3nyeonnaeyangdosayu",
@@ -111,22 +51,6 @@
   {
    "ident": "T3jutaekisangsoyu",
    "term": "<<3주택이상소유>>"
-  },
-  {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
-  },
-  {
-   "ident": "T5nyeonnaesangsok",
-   "term": "<<5년내상속>>"
-  },
-  {
-   "ident": "T5nyeonnaejeungyeo",
-   "term": "<<5년내증여>>"
-  },
-  {
-   "ident": "T6gaewolchogwajonsok",
-   "term": "<<6개월초과존속>>"
   },
   {
    "ident": "N1jeokyong",
@@ -143,6 +67,118 @@
   {
    "ident": "Max",
    "term": "<<max>>"
+  },
+  {
+   "ident": "QQJeokyong",
+   "term": "<<□□적용>>"
+  },
+  {
+   "ident": "QGasan",
+   "term": "<<□가산>>"
+  },
+  {
+   "ident": "QGakhosodeuk",
+   "term": "<<□각호소득>>"
+  },
+  {
+   "ident": "QGakhohaedang",
+   "term": "<<□각호해당>>"
+  },
+  {
+   "ident": "QGanju",
+   "term": "<<□간주>>"
+  },
+  {
+   "ident": "QGwaQSaigyeoljeong",
+   "term": "<<□과□사이결정>>"
+  },
+  {
+   "ident": "QGeumaek",
+   "term": "<<□금액>>"
+  },
+  {
+   "ident": "QDanseojeokyong",
+   "term": "<<□단서적용>>"
+  },
+  {
+   "ident": "QButeoQ",
+   "term": "<<□부터□>>"
+  },
+  {
+   "ident": "QButeoQ21",
+   "term": "<<□부터□/2.1>>"
+  },
+  {
+   "ident": "QSeaek",
+   "term": "<<□세액>>"
+  },
+  {
+   "ident": "QSeaek12",
+   "term": "<<□세액/1.2>>"
+  },
+  {
+   "ident": "QSeyuljasan",
+   "term": "<<□세율자산>>"
+  },
+  {
+   "ident": "QSodeukgeumaek",
+   "term": "<<□소득금액>>"
+  },
+  {
+   "ident": "QSingoanham",
+   "term": "<<□신고안함>>"
+  },
+  {
+   "ident": "QYeoesintak",
+   "term": "<<□예외신탁>>"
+  },
+  {
+   "ident": "QWaQHaedang",
+   "term": "<<□와□해당>>"
+  },
+  {
+   "ident": "QEul",
+   "term": "<<□을>>"
+  },
+  {
+   "ident": "QIjeon",
+   "term": "<<□이전>>"
+  },
+  {
+   "ident": "QIhu",
+   "term": "<<□이후>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJongryo",
+   "term": "<<□종료>>"
+  },
+  {
+   "ident": "QJeungmyeongseoryugasansejeokyong",
+   "term": "<<□증명서류가산세적용>>"
+  },
+  {
+   "ident": "QJigeupganju",
+   "term": "<<□지급간주>>"
+  },
+  {
+   "ident": "QJigeupganju11",
+   "term": "<<□지급간주/1.1>>"
+  },
+  {
+   "ident": "QJingsu",
+   "term": "<<□징수>>"
+  },
+  {
+   "ident": "QCheobunbaedang",
+   "term": "<<□처분배당>>"
+  },
+  {
+   "ident": "QToejiksodeuk",
+   "term": "<<□퇴직소득>>"
   },
   {
    "ident": "Gagongjangso",
@@ -205,12 +241,8 @@
    "term": "<<가산세액>>"
   },
   {
-   "ident": "Gasanseyul2peosenteu",
-   "term": "<<가산세율2퍼센트>>"
-  },
-  {
-   "ident": "Gasanseyul2peosenteu1",
-   "term": "<<가산세율2퍼센트/1>>"
+   "ident": "GasanseyulQ",
+   "term": "<<가산세율□>>"
   },
   {
    "ident": "Gasansejeokyong",
@@ -493,8 +525,8 @@
    "term": "<<개별환급금>>"
   },
   {
-   "ident": "Gaesiil5nyeonjeongyeolson",
-   "term": "<<개시일5년전결손>>"
+   "ident": "GaesiilQJeongyeolson",
+   "term": "<<개시일□전결손>>"
   },
   {
    "ident": "Gaein",
@@ -885,8 +917,8 @@
    "term": "<<고시국가소재비거주자소득>>"
   },
   {
-   "ident": "Gosiilrobuteo30ilinae",
-   "term": "<<고시일로부터30일이내>>"
+   "ident": "GosiilrobuteoQ",
+   "term": "<<고시일로부터□>>"
   },
   {
    "ident": "Gosijeongeonmulchwideuk",
@@ -1233,12 +1265,8 @@
    "term": "<<과세기간>>"
   },
   {
-   "ident": "Gwasegigan12wol31ilmijigeup",
-   "term": "<<과세기간12월31일미지급>>"
-  },
-  {
-   "ident": "Gwasegigan12wol31ilmijigeup2",
-   "term": "<<과세기간12월31일미지급/2>>"
+   "ident": "GwasegiganQMijigeup",
+   "term": "<<과세기간□미지급>>"
   },
   {
    "ident": "Gwasegigannapseuimu",
@@ -1249,20 +1277,12 @@
    "term": "<<과세기간다음연도1월분>>"
   },
   {
-   "ident": "Gwasegigandaeumyeondo2wolmal",
-   "term": "<<과세기간다음연도2월말>>"
+   "ident": "GwasegigandaeumyeondoQ",
+   "term": "<<과세기간다음연도□>>"
   },
   {
-   "ident": "Gwasegigandaeumyeondo2wolmalil",
-   "term": "<<과세기간다음연도2월말일>>"
-  },
-  {
-   "ident": "Gwasegiganmaldaeumyeondo2wol10ilinae",
-   "term": "<<과세기간말다음연도2월10일이내>>"
-  },
-  {
-   "ident": "Gwasegiganmaldaeumyeondo2wol10ilinae1",
-   "term": "<<과세기간말다음연도2월10일이내/1>>"
+   "ident": "GwasegiganmaldaeumyeondoQ",
+   "term": "<<과세기간말다음연도□>>"
   },
   {
    "ident": "Gwasegiganmijigeup",
@@ -2121,10 +2141,6 @@
    "term": "<<기타소득금액>>"
   },
   {
-   "ident": "Gitasodeukgeumaek300manwonihawoncheonjingsu",
-   "term": "<<기타소득금액300만원이하원천징수>>"
-  },
-  {
    "ident": "Gitasodeukgeumaekgyesan",
    "term": "<<기타소득금액계산>>"
   },
@@ -2143,10 +2159,6 @@
   {
    "ident": "Gitasodeukjeongbojegong",
    "term": "<<기타소득정보제공>>"
-  },
-  {
-   "ident": "Gitasodeukje21jo",
-   "term": "<<기타소득제21조>>"
   },
   {
    "ident": "Gitasodeukjigeup",
@@ -2177,12 +2189,8 @@
    "term": "<<기한/1>>"
   },
   {
-   "ident": "Gihan30ilinae",
-   "term": "<<기한30일이내>>"
-  },
-  {
-   "ident": "Gihannae60il",
-   "term": "<<기한내60일>>"
+   "ident": "GihannaeQ",
+   "term": "<<기한내□>>"
   },
   {
    "ident": "Gihansijeom",
@@ -2417,8 +2425,8 @@
    "term": "<<누진세율자산>>"
   },
   {
-   "ident": "Nujinseyuljasanyejeongsingo2hoeisang",
-   "term": "<<누진세율자산예정신고2회이상>>"
+   "ident": "NujinseyuljasanyejeongsingoQ",
+   "term": "<<누진세율자산예정신고□>>"
   },
   {
    "ident": "Dareunbeopgammyeon",
@@ -2461,44 +2469,32 @@
    "term": "<<다음달지급>>"
   },
   {
-   "ident": "Daeumyeondo1wol10il",
-   "term": "<<다음연도1월10일>>"
-  },
-  {
    "ident": "Daeumyeondo1wolbun",
    "term": "<<다음연도1월분>>"
-  },
-  {
-   "ident": "Daeumyeondo2wolmalilmijigeup",
-   "term": "<<다음연도2월말일미지급>>"
-  },
-  {
-   "ident": "Daeumyeondo2wolmalilmijigeup2",
-   "term": "<<다음연도2월말일미지급/2>>"
-  },
-  {
-   "ident": "Daeumyeondo2wolmaliljigeupganju",
-   "term": "<<다음연도2월말일지급간주>>"
-  },
-  {
-   "ident": "Daeumyeondo2wolmaliljigeupganju1",
-   "term": "<<다음연도2월말일지급간주/1>>"
-  },
-  {
-   "ident": "Daeumyeondo2wolmaljigeupgihan",
-   "term": "<<다음연도2월말지급기한>>"
   },
   {
    "ident": "Daeumyeondo2wolbungeunrosodeuk",
    "term": "<<다음연도2월분근로소득>>"
   },
   {
-   "ident": "Daeumyeondo5wol1il",
-   "term": "<<다음연도5월1일>>"
+   "ident": "DaeumyeondoQ",
+   "term": "<<다음연도□>>"
   },
   {
-   "ident": "Daeumyeondo6wol30il",
-   "term": "<<다음연도6월30일>>"
+   "ident": "DaeumyeondoQMijigeup",
+   "term": "<<다음연도□미지급>>"
+  },
+  {
+   "ident": "DaeumyeondoQJigeupganju",
+   "term": "<<다음연도□지급간주>>"
+  },
+  {
+   "ident": "DaeumyeondoQJigeupganju11",
+   "term": "<<다음연도□지급간주/1.1>>"
+  },
+  {
+   "ident": "DaeumyeondoQJigeupgihan",
+   "term": "<<다음연도□지급기한>>"
   },
   {
    "ident": "Dainjigeup",
@@ -3405,14 +3401,6 @@
    "term": "<<법인세>>"
   },
   {
-   "ident": "Beopinsebeop67jocheobunbaedang",
-   "term": "<<법인세법67조처분배당>>"
-  },
-  {
-   "ident": "Beopinsebeop67jocheobunsangyeo",
-   "term": "<<법인세법67조처분상여>>"
-  },
-  {
    "ident": "Beopinsebeopgijunnaegukbeopin",
    "term": "<<법인세법기준내국법인>>"
   },
@@ -3485,20 +3473,16 @@
    "term": "<<보유기간>>"
   },
   {
-   "ident": "Boyugigan2nyeonmiman",
-   "term": "<<보유기간2년미만>>"
-  },
-  {
-   "ident": "Boyugigan3nyeonisang",
-   "term": "<<보유기간3년이상>>"
+   "ident": "BoyugiganQ",
+   "term": "<<보유기간□>>"
   },
   {
    "ident": "Boyugigangisanil",
    "term": "<<보유기간기산일>>"
   },
   {
-   "ident": "Boyugiganmiman2nyeon",
-   "term": "<<보유기간미만2년>>"
+   "ident": "BoyugiganmimanQ",
+   "term": "<<보유기간미만□>>"
   },
   {
    "ident": "Boyugigansanjeong",
@@ -3981,8 +3965,8 @@
    "term": "<<사업과관련>>"
   },
   {
-   "ident": "Saeopgwasegigan2hoeyangdo",
-   "term": "<<사업과세기간2회양도>>"
+   "ident": "SaeopgwasegiganQYangdo",
+   "term": "<<사업과세기간□양도>>"
   },
   {
    "ident": "Saeopgwanryeongeorae",
@@ -5289,8 +5273,12 @@
    "term": "<<신청/2>>"
   },
   {
-   "ident": "Sincheonggiganmanryohu30ilinae",
-   "term": "<<신청기간만료후30일이내>>"
+   "ident": "SincheonggiganmanryohuQ",
+   "term": "<<신청기간만료후□>>"
+  },
+  {
+   "ident": "SincheonggihanQ",
+   "term": "<<신청기한□>>"
   },
   {
    "ident": "Sincheongsayubalsaeng",
@@ -5629,6 +5617,10 @@
    "term": "<<양도일>>"
   },
   {
+   "ident": "YangdoilsaeopyeondojongryoQ",
+   "term": "<<양도일사업연도종료□>>"
+  },
+  {
    "ident": "Yangdojaryo",
    "term": "<<양도자료>>"
   },
@@ -5733,12 +5725,8 @@
    "term": "<<여성세대주>>"
   },
   {
-   "ident": "Yeon150manwon",
-   "term": "<<연150만원>>"
-  },
-  {
-   "ident": "Yeon150manwon1",
-   "term": "<<연150만원/1>>"
+   "ident": "YeonQ",
+   "term": "<<연□>>"
   },
   {
    "ident": "Yeongugaebaleop",
@@ -5785,10 +5773,6 @@
    "term": "<<연금소득>>"
   },
   {
-   "ident": "Yeongeumsodeuk1500manwoniha",
-   "term": "<<연금소득1500만원이하>>"
-  },
-  {
    "ident": "Yeongeumsodeukganiseaekpyo",
    "term": "<<연금소득간이세액표>>"
   },
@@ -5831,10 +5815,6 @@
   {
    "ident": "Yeongeumsodeukseaekhapsan",
    "term": "<<연금소득세액합산>>"
-  },
-  {
-   "ident": "Yeongeumsodeukseyul15peosenteu",
-   "term": "<<연금소득세율15퍼센트>>"
   },
   {
    "ident": "Yeongeumsodeuksingoseojechul",
@@ -7149,60 +7129,16 @@
    "term": "<<제104조1항11호가목2세율자산>>"
   },
   {
-   "ident": "Je104jo1hang14hoseyuljasan",
-   "term": "<<제104조1항14호세율자산>>"
-  },
-  {
    "ident": "Je104jo1hang89hoseyuljasan",
    "term": "<<제104조1항8_9호세율자산>>"
-  },
-  {
-   "ident": "Je104jo1hangseyuljasan",
-   "term": "<<제104조1항세율자산>>"
-  },
-  {
-   "ident": "Je107joje2hangjunyong",
-   "term": "<<제107조제2항준용>>"
-  },
-  {
-   "ident": "Je114joui2junyong",
-   "term": "<<제114조의2준용>>"
-  },
-  {
-   "ident": "Je114jojunyong",
-   "term": "<<제114조준용>>"
-  },
-  {
-   "ident": "Je127jo",
-   "term": "<<제127조>>"
-  },
-  {
-   "ident": "Je127jo1hangsodeukgeumaek",
-   "term": "<<제127조1항소득금액>>"
-  },
-  {
-   "ident": "Je127jowoncheonjingsusodeuk",
-   "term": "<<제127조원천징수소득>>"
-  },
-  {
-   "ident": "Je131joje2hang",
-   "term": "<<제131조제2항>>"
   },
   {
    "ident": "Je137jodeungwoncheonjingsu",
    "term": "<<제137조등원천징수>>"
   },
   {
-   "ident": "Je144joui3singoanham",
-   "term": "<<제144조의3신고안함>>"
-  },
-  {
    "ident": "Je147jo1hang2hangjeokyong",
    "term": "<<제147조1항2항적용>>"
-  },
-  {
-   "ident": "Je156jo1hangjeokyong",
-   "term": "<<제156조1항적용>>"
   },
   {
    "ident": "Je156jo4je1hanghaedang",
@@ -7213,68 +7149,8 @@
    "term": "<<제156조4제3항적용>>"
   },
   {
-   "ident": "Je156jowoncheonjingsuuimuja",
-   "term": "<<제156조원천징수의무자>>"
-  },
-  {
-   "ident": "Je156joje1hanggeumaek",
-   "term": "<<제156조제1항금액>>"
-  },
-  {
-   "ident": "Je156joje1hanggeumaek1",
-   "term": "<<제156조제1항금액/1>>"
-  },
-  {
-   "ident": "Je16joijasodeukganju",
-   "term": "<<제16조이자소득간주>>"
-  },
-  {
-   "ident": "Je1hangbuteoje3hang",
-   "term": "<<제1항부터제3항>>"
-  },
-  {
-   "ident": "Je1hangsingodaesang",
-   "term": "<<제1항신고대상>>"
-  },
-  {
-   "ident": "Je1hangeul",
-   "term": "<<제1항을>>"
-  },
-  {
-   "ident": "Je1hangjeokyong",
-   "term": "<<제1항적용>>"
-  },
-  {
-   "ident": "Je1hangje1hodamok",
-   "term": "<<제1항제1호다목>>"
-  },
-  {
-   "ident": "Je1hangje2hangjeokyong",
-   "term": "<<제1항제2항적용>>"
-  },
-  {
-   "ident": "Je1hangjunyong",
-   "term": "<<제1항준용>>"
-  },
-  {
    "ident": "Je1hogongjeaek",
    "term": "<<제1호공제액>>"
-  },
-  {
-   "ident": "Je1hoseaek",
-   "term": "<<제1호세액>>"
-  },
-  {
-   "ident": "Je1hoseaek1",
-   "term": "<<제1호세액/1>>"
-  },
-  {
-   "ident": "Je21jo1hanggakhosodeuk",
-   "term": "<<제21조1항각호소득>>"
-  },
-  {
-   "ident": "Je22jo1hang1hotoejiksodeuk",
-   "term": "<<제22조1항1호퇴직소득>>"
   },
   {
    "ident": "Je2hangbaejegeumaek",
@@ -7285,36 +7161,12 @@
    "term": "<<제2호공제액>>"
   },
   {
-   "ident": "Je2hoseaek",
-   "term": "<<제2호세액>>"
-  },
-  {
-   "ident": "Je2hoseaek1",
-   "term": "<<제2호세액/1>>"
-  },
-  {
    "ident": "Je2hoeihuyejeongsingo",
    "term": "<<제2회이후예정신고>>"
   },
   {
-   "ident": "Je3hangdanseojeokyong",
-   "term": "<<제3항단서적용>>"
-  },
-  {
    "ident": "Je3ho",
    "term": "<<제3호>>"
-  },
-  {
-   "ident": "Je3howaje6hohaedang",
-   "term": "<<제3호와제6호해당>>"
-  },
-  {
-   "ident": "Je4joje2hangyeoesintak",
-   "term": "<<제4조제2항예외신탁>>"
-  },
-  {
-   "ident": "Je4hanggakhohaedang",
-   "term": "<<제4항각호해당>>"
   },
   {
    "ident": "Je4ho",
@@ -7323,18 +7175,6 @@
   {
    "ident": "Je4houseonjeokyong",
    "term": "<<제4호우선적용>>"
-  },
-  {
-   "ident": "Je73jojunyong",
-   "term": "<<제73조준용>>"
-  },
-  {
-   "ident": "Je80jojingsu",
-   "term": "<<제80조징수>>"
-  },
-  {
-   "ident": "Je81joui6jeungmyeongseoryugasansejeokyong",
-   "term": "<<제81조의6증명서류가산세적용>>"
   },
   {
    "ident": "Jeoe",
@@ -7557,14 +7397,6 @@
    "term": "<<조합원소득>>"
   },
   {
-   "ident": "Johapwonipjugwon3nyeonnaeyangdo",
-   "term": "<<조합원입주권3년내양도>>"
-  },
-  {
-   "ident": "Johapwonipjugwonboyu1sedae",
-   "term": "<<조합원입주권보유1세대>>"
-  },
-  {
    "ident": "Johapwonipjugwonbigwasejeoe",
    "term": "<<조합원입주권비과세제외>>"
   },
@@ -7731,10 +7563,6 @@
   {
    "ident": "Jonghapsodeukgeumaek",
    "term": "<<종합소득금액>>"
-  },
-  {
-   "ident": "Jonghapsodeukgeumaek3cheonmaniha",
-   "term": "<<종합소득금액3천만이하>>"
   },
   {
    "ident": "Jonghapsodeukgeumaekhapsangukoewoncheon",
@@ -8081,10 +7909,6 @@
    "term": "<<증여특례기산>>"
   },
   {
-   "ident": "Jeungyeohu10nyeonnaeyangdo",
-   "term": "<<증여후10년내양도>>"
-  },
-  {
    "ident": "Jeungchuk",
    "term": "<<증축>>"
   },
@@ -8117,8 +7941,8 @@
    "term": "<<지급금액확인>>"
   },
   {
-   "ident": "Jigeupgihan3gaewol",
-   "term": "<<지급기한3개월>>"
+   "ident": "JigeupgihanQ",
+   "term": "<<지급기한□>>"
   },
   {
    "ident": "Jigeupdaega",
@@ -8195,6 +8019,10 @@
   {
    "ident": "Jigeupil",
    "term": "<<지급일>>"
+  },
+  {
+   "ident": "JigeupilyeondodaeumyeondoQ",
+   "term": "<<지급일연도다음연도□>>"
   },
   {
    "ident": "Jigeupilisokhaneundal",
@@ -8461,8 +8289,8 @@
    "term": "<<처분결정>>"
   },
   {
-   "ident": "Cheobungyeoljeongilrobuteo3gaewol",
-   "term": "<<처분결정일로부터3개월>>"
+   "ident": "CheobungyeoljeongilrobuteoQ",
+   "term": "<<처분결정일로부터□>>"
   },
   {
    "ident": "Cheobungwon",
@@ -8673,8 +8501,8 @@
    "term": "<<출국일양도간주>>"
   },
   {
-   "ident": "Chulgukhu5nyeoninae",
-   "term": "<<출국후5년이내>>"
+   "ident": "ChulgukhuQ",
+   "term": "<<출국후□>>"
   },
   {
    "ident": "Chulgukhuyangdo",
@@ -8973,12 +8801,8 @@
    "term": "<<퇴직자/1>>"
   },
   {
-   "ident": "Toejikhu60ilinaeipgeum",
-   "term": "<<퇴직후60일이내입금>>"
-  },
-  {
-   "ident": "Toejikhu60ilinaeipgeum1",
-   "term": "<<퇴직후60일이내입금/1>>"
+   "ident": "ToejikhuQIpgeum",
+   "term": "<<퇴직후□입금>>"
   },
   {
    "ident": "Tujagyeyakjeunggwon",

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001327
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개의/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -126,7 +125,6 @@ opaque «재확인장애판정/1» : World → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정관규정/1» : World → Entity → Prop
 opaque «정관변경/1» : World → Entity → Prop
-opaque «제1항재산처분허용» : World → Entity → Entity → Prop
 opaque «제6조의3» : World → Entity → Prop
 opaque «제6조의3제4항제1호» : World → Entity → Prop
 opaque «제6조의3제5항» : World → Entity → Prop
@@ -176,6 +174,9 @@ opaque «회원권리의무» : World → Entity → Prop
 opaque «회원복지사업» : World → Entity → Prop
 opaque «회칙운영» : World → Entity → Prop
 
+opaque «□재산처분허용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «고엽제후유증□환자» : Quantity.Value → World → Entity → Prop
+
 opaque «목적규정» : World → Entity → Prop
 
 opaque «제초제» : World → Entity → Prop
@@ -194,15 +195,9 @@ opaque «남방한계선인접지역복무전역자» : World → Entity → Pro
 
 opaque «질병얻음» : World → Entity → Entity → Prop
 
-opaque «제5조제1항질병» : World → Entity → Prop
-
-opaque «제5조제2항질병» : World → Entity → Prop
-
 opaque «자녀» : World → Entity → Entity → Prop
 
 opaque «사망인정» : World → Entity → Prop
-
-opaque «제5조제3항질병» : World → Entity → Prop
 
 opaque «적용됨» : World → Entity → Entity → Prop
 
@@ -644,8 +639,6 @@ opaque «양로시설» : World → Entity → Prop
 
 opaque «양로시설외시설» : World → Entity → Prop
 
-opaque «65세이상» : World → Entity → Prop
-
 opaque «부양의무자없음» : World → Entity → Prop
 
 opaque «고엽제후유증환자등록» : World → Entity → Prop
@@ -697,8 +690,6 @@ opaque «지원신청» : World → Entity → Entity → Prop
 opaque «선정기준» : World → Entity → Prop
 def «선정기준».delegated : Delegated Unit :=
   { src := "L001327.A8_5.P3", instrument := "국가보훈부장관 고시(추정)", what := "제1항 서비스 및 지원 대상의 구체적인 선정기준" }
-
-opaque «고엽제후유증2세환자» : World → Entity → Prop
 
 opaque «심리적안정» : World → Entity → Entity → Prop
 
@@ -1454,7 +1445,7 @@ def A4.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 신청인 (x 는 등록을 신청한 자)
     subject := fun w (x, i, e) => («신청인» w x)
     --| 조건: 30일이내 (사건 a 에서 사건 e 까지 30일 이내)
-    cond := fun w (x, i, e) => (∃ a : Entity, ((«통지받음» w x i) ∧ (Sym.timely "통보받은 날부터 30일 이내에" "" w a e)))
+    cond := fun w (x, i, e) => (∃ a : Entity, ((«통지받음» w x i) ∧ (Quantity.span .le ({ days := 30 }) w a e)))
     --| 행위: 이의신청 (사건 e 는 신청인이 국가보훈부장관에게 하는 이의신청), 국가보훈부장관 (국가보훈부장관), 소명자료첨부 (사건 e 는 신청인이 소명자료를 첨부하는 행위)
     act := fun w (x, i, e) => (∃ e2 : Entity, (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«국가보훈부장관» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ («소명자료첨부» w e2 x)))) }
 
@@ -1689,7 +1680,7 @@ def A6_2.N2 : NormB (Entity × Entity) :=
   { src := "L001327.A6_2.P2"
     kind := .permission
     --| 주체: 고엽제후유의증환자 (x 는 고엽제후유의증환자), 고엽제후유증2세환자 (x 는 고엽제후유증 2세환자)
-    subject := fun w (x, e) => ((«고엽제후유의증환자» w x) ∨ («고엽제후유증2세환자» w x))
+    subject := fun w (x, e) => ((«고엽제후유의증환자» w x) ∨ («고엽제후유증□환자» (.age 2) w x))
     --| 조건: 장애등급판정 (사건 e 는 x 의 장애등급 판정에 관한 절차), 신체검사종류효력 (사건 e 는 신체검사의 종류와 장애등급 판정의 효력에 관한 사항)
     cond := fun w (x, e) => ((«장애등급판정» w e x) ∧ («신체검사종류효력» w e x))
     --| 행위: -
@@ -1705,7 +1696,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 주체: 국가보훈부장관 (국가보훈부장관)
     subject := fun w (x, y) => («국가보훈부장관» w x)
     --| 조건: 결정등록 (c 는 사람 x 를 고엽제관련 환자로 결정·등록한 것), 고엽제후유의증환자 (x 는 고엽제후유의증환자), 고엽제후유증2세환자 (x 는 고엽제후유증 2세환자), 장애등급해당 (x 는 제7조의3제1항 장애등급에 해당하는 것으로 판정된 자)
-    cond := fun w (x, y) => ((«결정등록» w x y) ∧ ((«고엽제후유의증환자» w y) ∨ («고엽제후유증2세환자» w y)) ∧ («장애등급해당» w y))
+    cond := fun w (x, y) => ((«결정등록» w x y) ∧ ((«고엽제후유의증환자» w y) ∨ («고엽제후유증□환자» (.age 2) w y)) ∧ («장애등급해당» w y))
     --| 행위: 진료 (e 는 사람 y 의 질병 c 에 대한 진료 사건)
     act := fun w (x, y) => (∃ e : Entity, ((«진료/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e y)) }
 
@@ -2216,7 +2207,7 @@ def A8_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, y) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 65세이상 (x 는 65세 이상의 사람), 부양의무자없음 (x 는 부양의무자가 없는 사람 (부양능력이 없는 경우 포함, 대통령령으로 정함)), 부양능력없음, 고엽제후유증환자등록 (x 는 제4조 및 제7조제5항에 따라 등록된 고엽제후유증환자 또는 고엽제후유의증환자), 상이등급비해당 (x 는 국가보훈부장관의 신체검사에서 상이등급에 해당하지 아니하는 것으로 판정된 사람)
-    cond := fun w (x, y) => ((«사람» w y) ∧ («65세이상» w y) ∧ ((«부양의무자없음» w y) ∨ («부양능력없음» w y)) ∧ (((«고엽제후유증환자등록» w y) ∧ («상이등급비해당» w y)) ∨ («고엽제후유의증환자등록» w y)))
+    cond := fun w (x, y) => ((«사람» w y) ∧ (Quantity.ageIs .ge 65 w y) ∧ ((«부양의무자없음» w y) ∨ («부양능력없음» w y)) ∧ (((«고엽제후유증환자등록» w y) ∧ («상이등급비해당» w y)) ∨ («고엽제후유의증환자등록» w y)))
     --| 행위: 양로지원 (x 는 양로지원 (양로시설에서의 지원))
     act := fun w (x, y) => (∃ e : Entity, ((«양로지원» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 
@@ -2323,7 +2314,7 @@ def A8_6.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가보훈부장관 (국가보훈부장관)
     subject := fun w (x, e, y) => («국가보훈부장관» w x)
     --| 조건: 고엽제후유증환자 (x 는 고엽제후유증환자로 결정·등록된 자), 고엽제후유의증환자 (x 는 고엽제후유의증환자), 고엽제후유증2세환자 (x 는 고엽제후유증 2세환자)
-    cond := fun w (x, e, y) => ((«고엽제후유증환자» w y) ∨ («고엽제후유의증환자» w y) ∨ («고엽제후유증2세환자» w y))
+    cond := fun w (x, e, y) => ((«고엽제후유증환자» w y) ∨ («고엽제후유의증환자» w y) ∨ («고엽제후유증□환자» (.age 2) w y))
     --| 행위: 마련 (사건 e 에서 x 가 y 를 마련함), 심리재활서비스시책 (x 는 심리상담 등 심리재활서비스에 관한 시책), 심리적안정 (사건/개체 x 의 심리적 안정 목적에 관련된 대상 c), 사회적응 (사건/개체 x 의 사회 적응 목적에 관련된 대상 c)
     act := fun w (x, e, y) => (∃ c : Entity, ((«마련» w e c) ∧ Sym.«행위자» w e x ∧ («심리재활서비스시책» w c) ∧ («심리적안정» w e y) ∧ («사회적응» w e y))) }
 
@@ -3341,7 +3332,7 @@ def A20_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가보훈부장관 (국가보훈부장관)
     subject := fun w (x, z, y) => («국가보훈부장관» w x)
     --| 조건: 중앙행정기관장 (x 는 관계 중앙행정기관의 장 또는 지방자치단체의 장), 재산 (x 는 국유재산 또는 공유재산)
-    cond := fun w (x, z, y) => ((«중앙행정기관장» w z) ∨ ((«지방자치단체장» w z) ∧ («재산» w y) ∧ («제1항재산처분허용» w z y)))
+    cond := fun w (x, z, y) => ((«중앙행정기관장» w z) ∨ ((«지방자치단체장» w z) ∧ («재산» w y) ∧ («□재산처분허용» (.ref "L001327.A20_2.P1") w z y)))
     --| 행위: 자료요청가능 (국가보훈부장관 x 가 기관 y 에 자료 제출을 요청할 수 있다)
     act := fun w (x, z, y) => (∃ e c : Entity, ((«자료요청가능/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«내용» w e c)) }
 
@@ -3464,7 +3455,7 @@ def A27.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가보훈부장관 (국가보훈부장관)
     subject := fun w (x, i, e) => («국가보훈부장관» w x)
     --| 조건: 고엽제후유의증환자 (x 는 고엽제후유의증환자), 고엽제후유증2세환자 (x 는 고엽제후유증 2세환자), 지원 (x 는 이 법 및 다른 법률에 따라 받을 수 있는 지원), 신분이용강요 (x 가 행위 e 에서 자신의 신분을 이용하여 부당한 혜택을 강요하거나 알선함), 공무집행방해 (x 가 행위 e 에서 폭행·협박·기물파손 등으로 부당하게 공무집행을 방해함), 법령위반 (x 가 행위 e 에서 이 법 또는 이 법에 따른 명령을 위반함)
-    cond := fun w (x, i, e) => (∃ p : Entity, (((«고엽제후유의증환자» w p) ∨ («고엽제후유증2세환자» w p)) ∧ Sym.«대상» w e p ∧ («지원» w i) ∧ ((«신분이용강요» w e p) ∨ («공무집행방해» w e p) ∨ («법령위반» w e p))))
+    cond := fun w (x, i, e) => (∃ p : Entity, (((«고엽제후유의증환자» w p) ∨ («고엽제후유증□환자» (.age 2) w p)) ∧ Sym.«대상» w e p ∧ («지원» w i) ∧ ((«신분이용강요» w e p) ∨ («공무집행방해» w e p) ∨ («법령위반» w e p))))
     --| 행위: 보훈심사위원회의결 (사건 c 가 보훈심사위원회의 의결이다), 지원정지 (사건 e 로 대상자 x 의 지원 i 를 정지함), 정지기간 (정지 사건 e 의 기간 t)
     act := fun w (x, i, e) => (∃ c t : Entity, ((«보훈심사위원회의결» w c) ∧ («지원정지» w c i) ∧ Sym.«행위자» w c x ∧ («정지기간» w c t))) }
 
@@ -3476,7 +3467,7 @@ def A27.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국가보훈부장관 (국가보훈부장관)
     subject := fun w (x, i, a, t) => («국가보훈부장관» w x)
     --| 조건: 고엽제후유의증환자 (x 는 고엽제후유의증환자), 고엽제후유증2세환자 (x 는 고엽제후유증 2세환자), 실형확정 (x 가 형법상 죄로 금고 이상 실형을 선고받아 그 형이 확정됨 (확정일 a)), 과실범 (x 의 범죄가 과실범임), 수당 (x 가 제7조의3제1항에 따라 받을 수당)
-    cond := fun w (x, i, a, t) => (∃ p : Entity, (((«고엽제후유의증환자» w p) ∨ («고엽제후유증2세환자» w p)) ∧ («실형확정» w p a) ∧ ¬ («과실범» w p) ∧ («수당» w i p)))
+    cond := fun w (x, i, a, t) => (∃ p : Entity, (((«고엽제후유의증환자» w p) ∨ («고엽제후유증□환자» (.age 2) w p)) ∧ («실형확정» w p a) ∧ ¬ («과실범» w p) ∧ («수당» w i p)))
     --| 행위: 수당지급 (사건 e 로 수당 y 를 지급함), 정지기간 (정지 사건 e 의 기간 t)
     act := fun w (x, i, a, t) => ¬ (∃ e : Entity, ((«수당지급» w e i) ∧ Sym.«행위자» w e x ∧ («정지기간» w e t)))
     --| 면제: 과실범 (x 의 범죄가 과실범임)
@@ -3646,7 +3637,7 @@ def A33.P1 : SanctionB :=
     subject := fun w x => (∀ x : Entity, ((«사람» w x) → (∃ i : Entity, («지원받음» w x i))))
     --| 부과 요건: 지원받음 (사람 x 가 이 법에 따른 지원 i 를 받음), 부정수단 (행위 e 가 거짓이나 그 밖의 부정한 방법으로 이루어짐)
     trigger := fun w x => (∃ x i e : Entity, ((«지원받음» w x i) ∧ («부정수단» w e x)))
-    capOk := fun w x m => ((∃ b : Entity, ((«징역» w b) ∧ (∃ auto47 : Entity, ((«5년» w auto47) ∧ («기간/2» w b auto47))))) → m ≤ 0) ∧ ((∃ f : Entity, ((«벌금» w f) ∧ (∃ auto48 : Entity, ((«수50000000» w auto48) ∧ («금액» w f auto48))))) → m ≤ 50000000)
+    capOk := fun w x m => ((∃ b : Entity, ((«징역» w b) ∧ (∃ auto47 : Entity, ((Quantity.denotes w auto47 (.period { years := 5 })) ∧ («기간/2» w b auto47))))) → m ≤ 0) ∧ ((∃ f : Entity, ((«벌금» w f) ∧ (∃ auto48 : Entity, ((«수50000000» w auto48) ∧ («금액» w f auto48))))) → m ≤ 50000000)
     violates := [] }
 
 --| 고엽제후유의증 등 환자지원 및 단체설립에 관한 법률 · L001327.A33_2.I1 · 형벌 (필수, 법원)
@@ -3657,7 +3648,8 @@ def A33_2.I1 : SanctionB :=
     --| 부과 요건: 거짓부정승인 (x 가 거짓이나 그 밖의 부정한 방법으로 수익사업 승인·변경승인을 받거나 받게 한다)
     trigger := fun w x => (∃ b : Entity, («거짓부정승인» w x b))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 고엽제후유의증 등 환자지원 및 단체설립에 관한 법률 · L001327.A33_2.I2 · 형벌 (필수, 법원)
 def A33_2.I2 : SanctionB :=
@@ -3667,7 +3659,8 @@ def A33_2.I2 : SanctionB :=
     --| 부과 요건: 명의대여위반 (x 가 고엽제전우회 명의를 다른 자에게 대여하여 수익사업을 하게 한다)
     trigger := fun w x => (∃ c : Entity, («명의대여위반» w x c))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 고엽제후유의증 등 환자지원 및 단체설립에 관한 법률 · L001327.A7_10.P3 · 간주 «생계지원금»
 def A7_10.P3.deem : Deeming :=

@@ -32,6 +32,8 @@ opaque «학생맞춤통합지원대상» : World → Entity → Prop
 opaque «해당시도» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 
+opaque «□정보» : Quantity.Value → World → Entity → Prop
+
 opaque «권리» : World → Entity → Prop
 
 opaque «어려움» : World → Entity → Prop
@@ -289,8 +291,6 @@ opaque «지원대상학생등» : World → Entity → Prop
 opaque «정보» : World → Entity → Prop
 
 opaque «요청받은자» : World → Entity → Prop
-
-opaque «제17조정보» : World → Entity → Prop
 
 opaque «관할구역교육장학교장보유» : World → Entity → Prop
 
@@ -918,7 +918,7 @@ def A18.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 교육감 (x 는 교육감)
     subject := fun w (x, i, c) => («교육감» w x)
     --| 조건: 제17조정보 (i 는 제17조에 따라 제공받은 정보), 관할구역교육장학교장보유 (i 는 관할 구역의 교육장 및 학교의 장이 보유ㆍ관리하는 정보)
-    cond := fun w (x, i, c) => ((«제17조정보» w i) ∧ («관할구역교육장학교장보유» w c))
+    cond := fun w (x, i, c) => ((«□정보» (.ref "L014818.A17") w i) ∧ («관할구역교육장학교장보유» w c))
     --| 행위: 연계가공 (e 는 정보 c 를 연계ㆍ가공하는 행위)
     act := fun w (x, i, c) => (∃ e : Entity, ((«연계가공» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -929,7 +929,7 @@ def A18.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 교육감 (x 는 교육감)
     subject := fun w (x, y, i) => («교육감» w x)
     --| 조건: 제17조정보 (i 는 제17조에 따라 제공받은 정보)
-    cond := fun w (x, y, i) => («제17조정보» w i)
+    cond := fun w (x, y, i) => («□정보» (.ref "L014818.A17") w i)
     --| 행위: 교육장학교장 (x 는 교육장 또는 학교의 장)
     act := fun w (x, y, i) => (∃ e : Entity, ((«제공» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e i ∧ («교육장학교장» w y))) }
 

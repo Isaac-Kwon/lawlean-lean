@@ -1,0 +1,357 @@
+{
+ "counts": {
+  "ordinal": 1,
+  "ref_unresolved": 1,
+  "typed": 18,
+  "typed_denotes": 8,
+  "typed_generic": 10,
+  "unparsed": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제14조업무",
+   "owner": "A4.N1",
+   "src": "L012514.A4",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012514.A14"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따라전자등록업허가를받으려는자",
+   "owner": "A5.N2",
+   "src": "L012514.A5.P2",
+   "status": "typed",
+   "stem": "□에따라전자등록업허가를받으려는자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012514.A5.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제7조적용",
+   "owner": "A9.N2",
+   "src": "L012514.A9",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012514.A7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제19조해당",
+   "owner": "A19_2.N1",
+   "src": "L012514.A19_2.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012514.A19"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제7호요건",
+   "owner": "A19_4.N1",
+   "ref": {
+    "item": 7
+   },
+   "src": "L012514.A19_4",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제22조제2항사항",
+   "owner": "A23.N3",
+   "src": "L012514.A23.P2.I2",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012514.A22.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항관리대상",
+   "owner": "A23_3.N2",
+   "src": "L012514.A23_3.P2",
+   "status": "typed",
+   "stem": "□관리대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012514.A23_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제29조해당",
+   "owner": "A30.N1",
+   "src": "L012514.A30.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012514.A29"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자대항",
+   "owner": "A35.N5",
+   "src": "L012514.A35.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항통지수령",
+   "owner": "A46.N4",
+   "src": "L012514.A46.P3",
+   "status": "typed",
+   "stem": "□통지수령",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012514.A46.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "별표2해당",
+   "owner": "A58.N3",
+   "reason": "digits not understood: '2'",
+   "src": "L012514.A58.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "별표2해당",
+   "owner": "A58.N4",
+   "reason": "digits not understood: '2'",
+   "src": "L012514.A58.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "별표2해당",
+   "owner": "A58.N5",
+   "reason": "digits not understood: '2'",
+   "src": "L012514.A58.P4",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "2주전",
+   "owner": "A65.N1",
+   "src": "L012514.A65.P1",
+   "status": "typed",
+   "stem": "□전",
+   "values": [
+    {
+     "t": "period",
+     "weeks": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제20조1항3호",
+   "owner": "A67.N1",
+   "src": "L012514.A67.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012514.A20.P1.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제37조",
+   "owner": "A67.N1",
+   "src": "L012514.A67.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012514.A37"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제39조",
+   "owner": "A67.N1",
+   "src": "L012514.A67.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012514.A39"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제40조",
+   "owner": "A67.N1",
+   "src": "L012514.A67.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012514.A40"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제41조1항",
+   "owner": "A67.N1",
+   "src": "L012514.A67.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012514.A41.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제42조",
+   "owner": "A67.N1",
+   "src": "L012514.A67.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012514.A42"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제43조3항4항",
+   "owner": "A67.N1",
+   "reason": "digits not understood: '4'",
+   "src": "L012514.A67.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제48조",
+   "owner": "A67.N1",
+   "src": "L012514.A67.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012514.A48"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제63조",
+   "owner": "A67.N1",
+   "src": "L012514.A67.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012514.A63"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제36조1항대상",
+   "owner": "A67.N2",
+   "src": "L012514.A67.P2",
+   "status": "typed",
+   "stem": "□대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012514.A36.P1"
+    }
+   ]
+  }
+ ]
+}

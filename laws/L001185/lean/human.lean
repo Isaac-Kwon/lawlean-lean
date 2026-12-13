@@ -25,6 +25,8 @@ opaque «제출/3» : World → Entity → Entity → Entity → Prop
 opaque «종업원» : World → Entity → Prop
 opaque «체결» : World → Entity → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «권리» : World → Entity → Prop
 
 opaque «부합» : World → Entity → Prop
@@ -139,8 +141,6 @@ opaque «검인필요사항» : World → Entity → Prop
 def «검인필요사항».delegated : Delegated Unit :=
   { src := "L001185.A3.P4", instrument := "대법원규칙", what := "계약서등의 검인에 관하여 필요한 사항" }
 
-opaque «제3조검인» : World → Entity → Entity → Prop
-
 opaque «검인사본2통» : World → Entity → Prop
 
 opaque «검인계약» : World → Entity → Prop
@@ -180,10 +180,6 @@ opaque «회피» : World → Entity → Entity → Prop
 opaque «조세회피목적» : World → Entity → Entity → Prop
 
 opaque «권리변동회피목적» : World → Entity → Entity → Prop
-
-opaque «제2조위반» : World → Entity → Entity → Prop
-
-opaque «제6조위반» : World → Entity → Entity → Prop
 
 opaque «위반» : World → Entity → Prop
 
@@ -419,7 +415,7 @@ def A8.N1 : SanctionB :=
     --| 주체: 부동산등기위반자 (x 는 부동산등기 관련 의무를 위반한 자)
     subject := fun w x => («부동산등기위반자» w x)
     --| 부과 요건: 위반 (e 는 어떤 규정에 위반하는 행위), 조세회피목적 (행위 e 가 조세부과를 면하거나 가격변동 이득을 얻으려는 목적을 가짐), 권리변동회피목적 (행위 e 가 소유권등 권리변동을 규제하는 법령의 제한을 회피하려는 목적을 가짐), 제2조위반 (x 가 제2조제2항 또는 제3항의 규정에 위반한 행위 e), 제6조위반 (x 가 제6조(등기원인 허위기재등의 금지)의 규정에 위반한 행위 e)
-    trigger := fun w x => (∃ e : Entity, (((«위반» w e) ∧ Sym.«행위자» w e x ∧ ((«조세회피목적» w e x) ∨ ((«권리변동회피목적» w e x) ∧ («제2조위반» w e x)))) ∨ («제6조위반» w e x)))
+    trigger := fun w x => (∃ e : Entity, (((«위반» w e) ∧ Sym.«행위자» w e x ∧ ((«조세회피목적» w e x) ∨ ((«권리변동회피목적» w e x) ∧ («□위반» (.ref "L001185.A2") w e x)))) ∨ («□위반» (.ref "L001185.A6") w e x)))
     capOk := fun w x m => (True → m ≤ 100000000)
     violates := [] }
 

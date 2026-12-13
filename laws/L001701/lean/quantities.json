@@ -1,0 +1,384 @@
+{
+ "counts": {
+  "ceilings_differ": 1,
+  "index": 2,
+  "kept_kind": 1,
+  "ordinal": 1,
+  "typed": 17,
+  "typed_denotes": 3,
+  "typed_generic": 14
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A43",
+   "model_won": [
+    0
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L001701.A43",
+   "status": "differ"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "사업보고서공시후14일",
+   "owner": "A6.N3",
+   "src": "L001701.A6.P3",
+   "status": "typed",
+   "stem": "사업보고서공시후□",
+   "values": [
+    {
+     "days": 14,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "연속사업연도6",
+   "owner": "A9.N6",
+   "src": "L001701.A9.P5",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "연속사업연도3",
+   "owner": "A9.N6",
+   "src": "L001701.A9.P5",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "다음3개사업연도전체",
+   "owner": "A9.N6",
+   "src": "L001701.A9.P5",
+   "status": "typed",
+   "stem": "다음□업연도전체",
+   "values": [
+    {
+     "n": 3,
+     "t": "count",
+     "unit": "개사"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연속6년선임",
+   "owner": "A11.N2",
+   "src": "L001701.A11.P2",
+   "status": "typed",
+   "stem": "연속□선임",
+   "values": [
+    {
+     "t": "period",
+     "years": 6
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "대통령령위임연속6년기준",
+   "owner": "A11.N2",
+   "src": "L001701.A11.P2",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "사업연도종료후2개월내",
+   "owner": "A13.N2",
+   "src": "L001701.A13.P1",
+   "status": "typed",
+   "stem": "사업연도종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 2,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "사업연도종료후3개월내",
+   "owner": "A13.N3",
+   "src": "L001701.A13.P2",
+   "status": "typed",
+   "stem": "사업연도종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "사업연도종료후2개월내",
+   "owner": "A13.N4",
+   "src": "L001701.A13.P2",
+   "status": "typed",
+   "stem": "사업연도종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 2,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사업연도말후3개월이내",
+   "owner": "A15.N2",
+   "src": "L001701.A15.P2",
+   "status": "typed",
+   "stem": "사업연도말후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "3년마다",
+   "owner": "A16_2.N5",
+   "src": "L001701.A16_2.P2",
+   "status": "typed",
+   "stem": "□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "8년",
+   "owner": "A19.N2",
+   "src": "L001701.A19.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 8
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "사업연도종료후3개월이내",
+   "owner": "A25.N1",
+   "src": "L001701.A25.P1",
+   "status": "typed",
+   "stem": "사업연도종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자신뢰이용",
+   "owner": "A31.N2",
+   "src": "L001701.A31.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "8년경과",
+   "owner": "A35.N4",
+   "src": "L001701.A35.P3",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 8
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제26조제1항업무",
+   "owner": "A38.N2",
+   "src": "L001701.A38.P2",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001701.A26.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제27조제1항업무",
+   "owner": "A38.N2",
+   "src": "L001701.A38.P2",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001701.A27.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제29조제3항업무",
+   "owner": "A38.N2",
+   "src": "L001701.A38.P2",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001701.A29.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제29조제4항업무",
+   "owner": "A38.N2",
+   "src": "L001701.A38.P2",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001701.A29.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년이하",
+   "owner": "A43",
+   "src": "L001701.A43",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2000만원이하",
+   "owner": "A43",
+   "src": "L001701.A43",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 20000000
+     }
+    }
+   ]
+  }
+ ]
+}

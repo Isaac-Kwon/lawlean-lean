@@ -84,6 +84,9 @@ opaque Hyeopjo : World → Entity → Prop
 opaque Hwangyeongbojeongyehoek : World → Entity → Prop
 opaque Hwanmae3 : World → Entity → Entity → Entity → Prop
 
+opaque GongramgiganQ : Quantity.Value → World → Entity → Prop
+opaque JijeonghuQ : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeok : World → Entity → Entity → Prop
 
 opaque Salgijoteunnongeochonmaeul : World → Entity → Prop
@@ -214,11 +217,7 @@ opaque Jeongbiguyeokhaejeyocheong : World → Entity → Entity → Prop
 
 opaque Saeopmigaesi : World → Entity → Entity → Prop
 
-opaque Jijeonghu3nyeon : World → Entity → Prop
-
 opaque Donguihaejeyocheong : World → Entity → Entity → Prop
-
-opaque Gongramgigan30ilisang : World → Entity → Prop
 
 opaque Sajeon : World → Entity → Entity → Prop
 
@@ -984,7 +983,7 @@ def A9.N1 : NormB (Entity × Entity) :=
   { src := "L011872.A9.P1"
     kind := .obligation
     subject := fun w (x, k) => (Sijanggunsugucheongjang w x)
-    cond := fun w (x, k) => ((Jeongbiguyeok w k) ∧ ((∃ t : Entity, ((Jijeonghu3nyeon w t) ∧ (Saeopmigaesi w k t))) ∨ (∃ y : Entity, ((Tojideungsoyuja w y) ∧ (Donguihaejeyocheong w y k)))))
+    cond := fun w (x, k) => ((Jeongbiguyeok w k) ∧ ((∃ t : Entity, ((JijeonghuQ (.period { years := 3 }) w t) ∧ (Saeopmigaesi w k t))) ∨ (∃ y : Entity, ((Tojideungsoyuja w y) ∧ (Donguihaejeyocheong w y k)))))
     act := fun w (x, k) => (∃ e : Entity, ((Jeongbiguyeokhaejeyocheong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e k ∧ (∃ b : Entity, ((Sidojisa w b) ∧ Sym.Recipient w e b)))) }
 
 def A9.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -992,7 +991,7 @@ def A9.N2 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, k, e0, c) => (Sijanggunsugucheongjang w x)
     cond := fun w (x, k, e0, c) => ((Jeongbiguyeok w k) ∧ (Jeongbiguyeokhaejeyocheong1 w e0) ∧ Sym.Actor w e0 x ∧ Sym.Object w e0 k)
-    act := fun w (x, k, e0, c) => (∃ e : Entity, ((Gongram1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (Sajeon w e e0) ∧ (Gongramgigan30ilisang w e) ∧ Sym.Content w e c ∧ (∃ y : Entity, ((Jumin w y) ∧ Sym.Recipient w e y)))) }
+    act := fun w (x, k, e0, c) => (∃ e : Entity, ((Gongram1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (Sajeon w e e0) ∧ (GongramgiganQ (.bound .ge (.period { days := 30 })) w e) ∧ Sym.Content w e c ∧ (∃ y : Entity, ((Jumin w y) ∧ Sym.Recipient w e y)))) }
 
 def A11.N1 : NormB (Entity × Entity) :=
   { src := "L011872.A11.P1"

@@ -1,0 +1,100 @@
+{
+ "counts": {
+  "index": 2,
+  "kept_kind": 1,
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항해당",
+   "owner": "A9_2.N2",
+   "src": "L011150.A9_2.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011150.A9_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항해당",
+   "owner": "A9_2.N3",
+   "src": "L011150.A9_2.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011150.A9_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A9_3.N5",
+   "src": "L011150.A9_3.P4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A9_3.N5",
+   "src": "L011150.A9_3.P4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조의3제4항해당",
+   "owner": "A9_4.N5",
+   "src": "L011150.A9_4.P4",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011150.A9_3.P4"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "지체없이이내7일",
+   "owner": "A13_3.N2",
+   "src": "L011150.A13_3.P2",
+   "status": "typed",
+   "stem": "지체없이이내□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제23조1항비밀수범",
+   "owner": "A25",
+   "src": "L011150.A25",
+   "status": "kept_kind"
+  }
+ ]
+}

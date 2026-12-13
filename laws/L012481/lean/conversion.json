@@ -1,16 +1,40 @@
 {
  "entries": [
   {
-   "ident": "T20ilbeomwi",
-   "term": "<<20일범위>>"
+   "ident": "QGyeolgyeok",
+   "term": "<<□결격>>"
   },
   {
-   "ident": "T20ilinae",
-   "term": "<<20일이내>>"
+   "ident": "QGyeoljeongiui",
+   "term": "<<□결정이의>>"
   },
   {
-   "ident": "T3nyeonisang",
-   "term": "<<3년이상>>"
+   "ident": "QGijun",
+   "term": "<<□기준>>"
+  },
+  {
+   "ident": "QNaejiQEopmu",
+   "term": "<<□내지□업무>>"
+  },
+  {
+   "ident": "QBeomwi",
+   "term": "<<□범위>>"
+  },
+  {
+   "ident": "QEopmu",
+   "term": "<<□업무>>"
+  },
+  {
+   "ident": "QEopmusuhaeng",
+   "term": "<<□업무수행>>"
+  },
+  {
+   "ident": "QEopmusuhaengja",
+   "term": "<<□업무수행자>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gasangeum",
@@ -309,8 +333,8 @@
    "term": "<<고의중대과실업무잘못>>"
   },
   {
-   "ident": "Gonggaegigan3gaewolisang",
-   "term": "<<공개기간3개월이상>>"
+   "ident": "GonggaegiganQ",
+   "term": "<<공개기간□>>"
   },
   {
    "ident": "Gonggaebeomwi",
@@ -513,8 +537,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan3gaewol",
-   "term": "<<기한3개월>>"
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
   },
   {
    "ident": "Napbu",
@@ -681,8 +705,8 @@
    "term": "<<등록증>>"
   },
   {
-   "ident": "Deungrokchwisohu3nyeonmigyeonggwa",
-   "term": "<<등록취소후3년미경과>>"
+   "ident": "DeungrokchwisohuQMigyeonggwa",
+   "term": "<<등록취소후□미경과>>"
   },
   {
    "ident": "Maemae",
@@ -925,8 +949,8 @@
    "term": "<<사람>>"
   },
   {
-   "ident": "Samuso1gae",
-   "term": "<<사무소1개>>"
+   "ident": "SamusoQ",
+   "term": "<<사무소□>>"
   },
   {
    "ident": "Samusogamjeongpyeonggasasu",
@@ -1617,10 +1641,6 @@
    "term": "<<자격취소처분>>"
   },
   {
-   "ident": "Jagyeokchwisohu1nyeonmigyeonggwa",
-   "term": "<<자격취소후1년미경과>>"
-  },
-  {
    "ident": "Jagyeokpyosi",
    "term": "<<자격표시>>"
   },
@@ -1801,34 +1821,6 @@
    "term": "<<정하다>>"
   },
   {
-   "ident": "Je10joeopmu",
-   "term": "<<제10조업무>>"
-  },
-  {
-   "ident": "Je10joeopmusuhaeng",
-   "term": "<<제10조업무수행>>"
-  },
-  {
-   "ident": "Je10joeopmusuhaengja",
-   "term": "<<제10조업무수행자>>"
-  },
-  {
-   "ident": "Je18jogyeolgyeok",
-   "term": "<<제18조결격>>"
-  },
-  {
-   "ident": "Je18joje1hangje1ho",
-   "term": "<<제18조제1항제1호>>"
-  },
-  {
-   "ident": "Je18joje1hangje5ho",
-   "term": "<<제18조제1항제5호>>"
-  },
-  {
-   "ident": "Je18joje1hanghaedang",
-   "term": "<<제18조제1항해당>>"
-  },
-  {
    "ident": "Je1chasiheom",
    "term": "<<제1차시험>>"
   },
@@ -1837,28 +1829,8 @@
    "term": "<<제1차시험합격>>"
   },
   {
-   "ident": "Je1honaejije8hoeopmu",
-   "term": "<<제1호내지제8호업무>>"
-  },
-  {
-   "ident": "Je21joje2hangje2hohaedang",
-   "term": "<<제21조제2항제2호해당>>"
-  },
-  {
    "ident": "Je2chasiheom",
    "term": "<<제2차시험>>"
-  },
-  {
-   "ident": "Je2hanggyeoljeongiui",
-   "term": "<<제2항결정이의>>"
-  },
-  {
-   "ident": "Je2hanggijun",
-   "term": "<<제2항기준>>"
-  },
-  {
-   "ident": "Je39jochwisosayu",
-   "term": "<<제39조취소사유>>"
   },
   {
    "ident": "Jegong",
@@ -1955,10 +1927,6 @@
   {
    "ident": "Jiphaengyuye",
    "term": "<<집행유예>>"
-  },
-  {
-   "ident": "Jiphaengyuyegigangyeonggwa1nyeonmigyeonggwa",
-   "term": "<<집행유예기간경과1년미경과>>"
   },
   {
    "ident": "Jiphaengyuyeseongo",
@@ -2243,10 +2211,6 @@
   {
    "ident": "Hyeong",
    "term": "<<형>>"
-  },
-  {
-   "ident": "Hyeonghwakjeonghu3nyeonmigyeonggwa",
-   "term": "<<형확정후3년미경과>>"
   },
   {
    "ident": "Hwakinjaryo",

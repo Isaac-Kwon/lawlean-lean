@@ -13,10 +13,9 @@ opaque Beop : World → Entity → Entity → Prop
 opaque Sanggoin : World → Entity → Prop
 opaque I : World → Entity → Prop
 opaque Ibeop : World → Entity → Prop
-opaque Je4jo : World → Entity → Prop
-opaque Je4jopangyeol : World → Entity → Prop
-opaque Je5jo : World → Entity → Prop
 opaque Jujang : World → Entity → Prop
+
+opaque QPangyeol : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Entity → Prop
 
@@ -182,7 +181,7 @@ def A4.N3 : NormB (Entity) :=
 def A5.N1 : NormB (Entity × Entity) :=
   { src := "L001217.A5.P1"
     kind := .permission
-    subject := fun w (x, j) => ((Jaepan w x) ∧ (Je4jopangyeol w x))
+    subject := fun w (x, j) => ((Jaepan w x) ∧ (QPangyeol (.ref "L001217.A4") w x))
     cond := fun w (x, j) => ((Pangyeol w j) ∧ Sym.Object w j x)
     act := fun w (x, j) => (Iyugijaesaengryak w j) }
 
@@ -226,7 +225,7 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
     kind := .constitutive
     subject := fun w (x, k, a) => (Beopwon w x)
     cond := fun w (x, k, a) => ((Sanggogiroksuryeong w a k) ∧ Sym.Actor w a x ∧ (Sym.timely "4개월 이내" "L001217.A6.P2" w a k) ∧ ¬ (∃ c : Entity, (Pangyeolwonbongyobu w c k)))
-    act := fun w (x, k, a) => (¬ (∃ auto2 : Entity, ((Je4jo w auto2) ∧ (Jeokyong w auto2 k))) ∧ ¬ (∃ auto3 : Entity, ((Je5jo w auto3) ∧ (Jeokyong w auto3 k)))) }
+    act := fun w (x, k, a) => (¬ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ref "L001217.A4")) ∧ (Jeokyong w auto2 k))) ∧ ¬ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L001217.A5")) ∧ (Jeokyong w auto3 k)))) }
 
 def A7.N1 : NormB (Entity × Entity) :=
   { src := "L001217.A7"

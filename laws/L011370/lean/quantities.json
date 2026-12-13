@@ -1,0 +1,159 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_denotes": 2,
+  "typed_generic": 1,
+  "unparsed": 10
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "1인",
+   "owner": "def:1인창조기업",
+   "src": "L011370.A2.I1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "인"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "1인창조기업",
+   "owner": "def:청년1인창조기업",
+   "reason": "digits not understood: '1'",
+   "src": "L011370.A2.I2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "1인창조기업",
+   "owner": "def:인구감소지역1인창조기업",
+   "reason": "digits not understood: '1'",
+   "src": "L011370.A2.I3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "1인창조기업",
+   "owner": "A2.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L011370.A2.I1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "1인창조기업",
+   "owner": "A5.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L011370.A5.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "1인창조기업",
+   "owner": "A7.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L011370.A7",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6개월이내",
+   "owner": "A10.N4",
+   "src": "L011370.A10.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "1인창조기업",
+   "owner": "A13.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L011370.A13",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조15조사항",
+   "owner": "A15_2.N1",
+   "src": "L011370.A15_2",
+   "status": "typed",
+   "stem": "□□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011370.A9"
+    },
+    {
+     "t": "ref",
+     "uid": "L011370.A15"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "청년1인창조기업",
+   "owner": "A15_2.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L011370.A15_2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "인구감소지역1인창조기업",
+   "owner": "A15_2.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L011370.A15_2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "1인창조기업",
+   "owner": "A17.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L011370.A17",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "1인창조기업",
+   "owner": "A18.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L011370.A18",
+   "status": "unparsed"
+  }
+ ]
+}

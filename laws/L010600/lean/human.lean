@@ -26,6 +26,8 @@ opaque «조세감면/1» : World → Entity → Prop
 opaque «출연기부재산/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «배양» : World → Entity → Entity → Prop
 
 opaque «육성» : World → Entity → Entity → Prop
@@ -116,8 +118,6 @@ opaque «무상사용» : World → Entity → Entity → Prop
 
 opaque «사용기간한도» : World → Entity → Entity → Prop
 
-opaque «10년이내» : World → Entity → Prop
-
 opaque «갱신» : World → Entity → Entity → Prop
 
 opaque «조세감면» : World → Entity → Entity → Prop
@@ -177,8 +177,6 @@ opaque «보고또는검사거부» : World → Entity → Prop
 opaque «오인명칭사용» : World → Entity → Entity → Prop
 
 opaque «무단제작사용» : World → Entity → Entity → Prop
-
-opaque «제10조위반자» : World → Entity → Prop
 
 --| 한국4에이치활동 지원법 · L010600 · 정의 «4에이치»
 def «4에이치» : World → Entity → Prop :=
@@ -282,7 +280,7 @@ def A5_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, t) => («국가또는지방자치단체» w x)
     --| 조건: 무상사용 (사건 e 는 개체 y 를 무상으로 사용하게 하는 행위), 사용기간한도 (기간 t 는 제2항에 따라 10년 이내로 정할 수 있는 사용기간), 10년이내 (기간 x 는 10년 이내)
-    cond := fun w (x, i, t) => (∃ e0 : Entity, ((«무상사용/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 i ∧ («사용기간한도» w t i) ∧ («10년이내» w t)))
+    cond := fun w (x, i, t) => (∃ e0 : Entity, ((«무상사용/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 i ∧ («사용기간한도» w t i) ∧ (Quantity.denotes w t (.bound .le (.period { years := 10 })))))
     --| 행위: 사용기간한도 (기간 t 는 제2항에 따라 10년 이내로 정할 수 있는 사용기간)
     act := fun w (x, i, t) => («사용기간한도» w t i)
     --| 면제: -
@@ -296,7 +294,7 @@ def A5_2.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, t) => («국가또는지방자치단체» w x)
     --| 조건: 사용기간한도 (기간 t 는 제2항에 따라 10년 이내로 정할 수 있는 사용기간), 10년이내 (기간 x 는 10년 이내)
-    cond := fun w (x, t) => (∃ i : Entity, ((«사용기간한도» w t i) ∧ («10년이내» w t)))
+    cond := fun w (x, t) => (∃ i : Entity, ((«사용기간한도» w t i) ∧ (Quantity.denotes w t (.bound .le (.period { years := 10 })))))
     --| 행위: 갱신 (사건 e 는 기간 t 의 갱신)
     act := fun w (x, t) => (∃ e : Entity, ((«갱신/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e t)) }
 
@@ -346,7 +344,7 @@ def A7.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 결산서 (x 는 매 회계연도의 수입ㆍ지출 결산서), 작성 (사건 e 는 x 가 대상 y 를 작성하는 행위이다)
     cond := fun w (x, d, r, a) => (∃ d : Entity, ((«결산서» w d) ∧ («작성» w a d) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a d))
     --| 행위: 검사받다 (e 는 개체 y 에 대해 공인회계사의 검사를 받는 사건), 공인회계사 (x 는 공인회계사), 회계연도종료후3개월이내 (사건 a 로부터 사건 e 까지 3개월 이내), 보고 (e 는 개체 y 를 농촌진흥청장에게 보고하는 사건), 농촌진흥청장 (x 는 농촌진흥청장)
-    act := fun w (x, d, r, a) => (∃ e r : Entity, ((«검사받다» w e d) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («공인회계사» w r) ∧ Sym.«상대방» w e r ∧ (Sym.timely "회계연도 종료 후 3개월 이내에" "L010600.A7" w a e) ∧ (∃ f : Entity, ((«보고» w f d) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f d ∧ (∃ g : Entity, ((«농촌진흥청장» w g) ∧ Sym.«상대방» w f g)))))) }
+    act := fun w (x, d, r, a) => (∃ e r : Entity, ((«검사받다» w e d) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («공인회계사» w r) ∧ Sym.«상대방» w e r ∧ («회계연도종료후□» (.bound .le (.period { months := 3 })) w a e) ∧ (∃ f : Entity, ((«보고» w f d) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f d ∧ (∃ g : Entity, ((«농촌진흥청장» w g) ∧ Sym.«상대방» w f g)))))) }
 
 --| 한국4에이치활동 지원법 · L010600.A8 · 규범 N1 (permission)
 --| N1 은 보고 요구와 공무원 검사를 함께 담은 권한 조문으로, 검사 행위의 세부는 두 번째 절에 있다
@@ -391,7 +389,8 @@ def A10.P1.I1 : SanctionB :=
     --| 부과 요건: 보고또는검사거부 (x 는 제8조에 따른 보고 또는 검사를 거부·방해·기피한 자)
     trigger := fun w x => («보고또는검사거부» w x)
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 한국4에이치활동 지원법 · L010600.A10.I2 · 과태료 (필수, 농촌진흥청장)
 def A10.P1.I2 : SanctionB :=
@@ -401,6 +400,7 @@ def A10.P1.I2 : SanctionB :=
     --| 부과 요건: 오인명칭사용 (x 는 주관단체로 오인할 수 있는 명칭을 사용한 자 (y 는 그 명칭)), 무단제작사용 (x 는 주관단체의 동의 없이 수용품 또는 표지를 제작·사용한 자 (y 는 그 수용품·표지))
     trigger := fun w x => (∃ y : Entity, ((«오인명칭사용» w x y) ∨ (∃ y : Entity, («무단제작사용» w x y))))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 end Lawlean.Sym.L010600

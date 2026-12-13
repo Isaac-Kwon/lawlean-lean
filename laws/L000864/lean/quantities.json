@@ -1,0 +1,35 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 1,
+  "typed_denotes": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수15",
+   "owner": "A19.N1",
+   "src": "L000864.A19.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A19.N4",
+   "src": "L000864.A19.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  }
+ ]
+}

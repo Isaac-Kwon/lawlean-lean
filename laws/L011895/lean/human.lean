@@ -63,8 +63,6 @@ opaque «작성/1» : World → Entity → Prop
 opaque «장» : World → Entity → Prop
 opaque «정책제도개선» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제17조정보포함/2» : World → Entity → Entity → Prop
-opaque «제1항사항» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공결정/1» : World → Entity → Prop
 opaque «제공대상목록의결공표» : World → Entity → Prop
@@ -104,6 +102,11 @@ opaque «현장조사협조요청/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «확정» : World → Entity → Prop
+
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□정보포함» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□호경우» : Quantity.Value → World → Entity → Prop
+opaque «권고날부터□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -159,8 +162,6 @@ opaque «조건» : World → Entity → Entity → Prop
 opaque «정보통신망공개» : World → Entity → Prop
 
 opaque «이용저해행위» : World → Entity → Entity → Prop
-
-opaque «제28조제1항호경우» : World → Entity → Prop
 
 opaque «영리이용» : World → Entity → Prop
 
@@ -600,8 +601,6 @@ opaque «이첩» : World → Entity → Entity → Prop
 
 opaque «제공요청» : World → Entity → Entity → Prop
 
-opaque «제17조정보포함» : World → Entity → Prop
-
 opaque «제공결정» : World → Entity → Entity → Prop
 
 opaque «결정기간연장» : World → Entity → Entity → Prop
@@ -681,10 +680,6 @@ opaque «처리기간» : World → Entity → Prop
 opaque «의결» : World → Entity → Prop
 
 opaque «신청인» : World → Entity → Entity → Prop
-
-opaque «60일이내» : World → Entity → Entity → Prop
-
-opaque «30일이내» : World → Entity → Entity → Prop
 
 opaque «손해배상» : World → Entity → Entity → Prop
 
@@ -936,11 +931,11 @@ def A3.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공공기관 (x 는 국가기관, 지방자치단체 및 지능정보화 기본법 제2조제16호의 공공기관)
     subject := fun w (x, i, e) => («공공기관» w x)
     --| 조건: 정보통신망공개 (i 는 정보통신망을 통하여 일반에 공개된 공공데이터), 이용저해행위 (사건 e 는 이용자의 접근제한·차단 등 이용저해행위), 제28조제1항호경우 (경우 c 는 제28조제1항 각 호의 어느 하나에 해당)
-    cond := fun w (x, i, e) => (∃ c : Entity, ((«정보통신망공개» w i) ∧ («이용저해행위» w e i) ∧ ¬ («제28조제1항호경우» w c)))
+    cond := fun w (x, i, e) => (∃ c : Entity, ((«정보통신망공개» w i) ∧ («이용저해행위» w e i) ∧ ¬ («□호경우» (.ref "L011895.A28.P1") w c)))
     --| 행위: 이용저해행위 (사건 e 는 이용자의 접근제한·차단 등 이용저해행위)
     act := fun w (x, i, e) => ¬ (∃ e : Entity, ((«이용저해행위» w e i) ∧ Sym.«행위자» w e x))
     --| 면제: 제28조제1항호경우 (경우 c 는 제28조제1항 각 호의 어느 하나에 해당)
-    exempt := fun w (x, i, e) => (∃ c : Entity, («제28조제1항호경우» w c)) }
+    exempt := fun w (x, i, e) => (∃ c : Entity, («□호경우» (.ref "L011895.A28.P1") w c)) }
 
 --| 공공데이터의 제공 및 이용 활성화에 관한 법률 · L011895.A3.P4 · 규범 N5 (prohibition)
 def A3.N5 : NormB (Entity × Entity × Entity) :=
@@ -949,7 +944,7 @@ def A3.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공공기관 (x 는 국가기관, 지방자치단체 및 지능정보화 기본법 제2조제16호의 공공기관)
     subject := fun w (x, i, e) => («공공기관» w x)
     --| 조건: 공공데이터 (x 는 공공기관이 법령 등에서 정하는 목적을 위하여 생성 또는 취득하여 관리하는 광 또는 전자적으로 처리된 자료 또는 정보로서 각 목 중 하나에 해당하는 것), 영리이용 (i 의 이용이 영리적 이용인 경우), 특별규정 (다른 법률에 특별한 규정이 있는 경우 c), 제28조제1항호경우 (경우 c 는 제28조제1항 각 호의 어느 하나에 해당)
-    cond := fun w (x, i, e) => (∃ c : Entity, ((«공공데이터» w i) ∧ («영리이용» w i) ∧ ¬ («특별규정» w c) ∧ ¬ («제28조제1항호경우» w c)))
+    cond := fun w (x, i, e) => (∃ c : Entity, ((«공공데이터» w i) ∧ («영리이용» w i) ∧ ¬ («특별규정» w c) ∧ ¬ («□호경우» (.ref "L011895.A28.P1") w c)))
     --| 행위: 금지 (사건 e 는 공공데이터 영리적 이용의 금지), 제한 (사건 e 는 공공데이터 영리적 이용의 제한)
     act := fun w (x, i, e) => (¬ (∃ e : Entity, ((«금지» w e i) ∧ Sym.«행위자» w e x)) ∧ ¬ (∃ e : Entity, ((«제한» w e i) ∧ Sym.«행위자» w e x))) }
 
@@ -1198,7 +1193,7 @@ def A6.N11 : NormB (Entity × Entity × Entity) :=
     --| 주체: 전략위원회 (x 는 공공데이터전략위원회(전략위원회))
     subject := fun w (x, e, y) => («전략위원회» w x)
     --| 조건: -
-    cond := fun w (x, e, y) => (∃ c : Entity, ((«심의필요» w x) ∧ («제1항사항» w c)))
+    cond := fun w (x, e, y) => (∃ c : Entity, ((«심의필요» w x) ∧ («□사항» (.ref "L011895.A6.P1") w c)))
     --| 행위: 의견청취 (사건 e 는 x 가 사람 y 로부터 의견을 듣는 행위)
     act := fun w (x, e, y) => (∃ e : Entity, ((«의견청취/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))
     --| 면제: -
@@ -1211,7 +1206,7 @@ def A6.N12 : NormB (Entity × Entity × Entity) :=
     --| 주체: 전략위원회 (x 는 공공데이터전략위원회(전략위원회))
     subject := fun w (x, e, y) => («전략위원회» w x)
     --| 조건: -
-    cond := fun w (x, e, y) => (∃ c : Entity, ((«심의필요» w x) ∧ («제1항사항» w c)))
+    cond := fun w (x, e, y) => (∃ c : Entity, ((«심의필요» w x) ∧ («□사항» (.ref "L011895.A6.P1") w c)))
     --| 행위: 자료제출요구 (사건 e 는 x 가 기관 y 에게 자료 제출을 요구하는 행위)
     act := fun w (x, e, y) => (∃ e : Entity, ((«자료제출요구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 
@@ -1995,7 +1990,7 @@ def A15_3.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 권고받은공공기관 (x 는 권고 e 를 받은 공공기관의 장)
     subject := fun w (y, e, r, t) => («권고받은공공기관» w y e)
     --| 조건: 권고 (e 는 개선 또는 시정을 권고하는 사건), 권고사항 (x 는 권고된 사항), 권고날부터90일이내 (사건 a(권고 수령)에서 사건 e(통보) 까지 90일 이내)
-    cond := fun w (y, e, r, t) => ((«권고» w e) ∧ («권고사항» w r) ∧ (Sym.timely "권고를 받은 날부터 90일 이내에" "L011895.A15_3.P3" w e t))
+    cond := fun w (y, e, r, t) => ((«권고» w e) ∧ («권고사항» w r) ∧ («권고날부터□» (.bound .le (.period { days := 90 })) w e t))
     --| 행위: 이행계획 (x 는 권고사항에 관한 이행계획), 통보 (x 가 사건 e 로 임명·변경 사실을 y 에게 통보함)
     act := fun w (y, e, r, t) => (∃ x : Entity, (∃ p t2 : Entity, ((«이행계획» w p) ∧ («통보/1» w t2) ∧ Sym.«행위자» w t2 y ∧ Sym.«상대방» w t2 x ∧ Sym.«내용» w t2 p))) }
 
@@ -2171,7 +2166,7 @@ def A20.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공공기관의장 (x 는 공공기관의 장)
     subject := fun w (x, y, z) => («공공기관의장/2» w x z)
     --| 조건: 공공데이터 (x 는 공공기관이 법령 등에서 정하는 목적을 위하여 생성 또는 취득하여 관리하는 광 또는 전자적으로 처리된 자료 또는 정보로서 각 목 중 하나에 해당하는 것), 행정안전부장관 (x 는 행정안전부장관), 폐지 (x 는 폐지된 정보시스템 또는 업무), 생성관리시스템 (x 는 공공데이터 y 를 생성·관리하는 정보시스템 또는 업무), 제17조정보포함 (x 는 제17조제1항 각 호의 정보를 포함함), 필요판단 (x 가 공공데이터 y 를 목록에서 제외하는 것이 필요하다고 판단)
-    cond := fun w (x, y, z) => (∃ w' : Entity, ((«공공데이터» w y) ∧ («행정안전부장관» w w') ∧ ((«폐지» w y) ∨ («생성관리시스템» w y y) ∨ («제17조정보포함/2» w y y) ∨ («필요판단» w x y))))
+    cond := fun w (x, y, z) => (∃ w' : Entity, ((«공공데이터» w y) ∧ («행정안전부장관» w w') ∧ ((«폐지» w y) ∨ («생성관리시스템» w y y) ∨ («□정보포함» (.ref "L011895.A17") w y y) ∨ («필요판단» w x y))))
     --| 행위: 제외요청 (사건 e 는 공공데이터 y 의 목록 제외 요청)
     act := fun w (x, y, z) => (∃ w' : Entity, (∃ e : Entity, ((«제외요청» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e w' ∧ Sym.«대상» w e y))) }
 
@@ -2472,7 +2467,7 @@ def A27.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제공요청 (사건 e 는 공공기관 장이 제공요청을 받음)
     cond := fun w (x, d, e) => ((«제공요청/1» w d) ∧ Sym.«행위자» w d x)
     --| 행위: 제공결정 (사건 e 는 제공 여부 결정), 10일이내 (요청을 받은 날부터 10일 이내)
-    act := fun w (x, d, e) => (∃ e2 : Entity, ((«제공결정/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 d ∧ (Sym.timely "요청을 받은 날부터 10일 이내" "L011895.A27.P3" w d e2))) }
+    act := fun w (x, d, e) => (∃ e2 : Entity, ((«제공결정/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 d ∧ (Quantity.span .le ({ days := 10 }) w d e2))) }
 
 --| 공공데이터의 제공 및 이용 활성화에 관한 법률 · L011895.A27.P4 · 규범 N4 (permission)
 def A27.N4 : NormB (Entity × Entity) :=
@@ -2574,7 +2569,7 @@ def A31.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 처분 (x 는 공공데이터의 제공거부 또는 제공중단 처분), 처분일 (시점 d 는 처분 c 가 있은 날), 제공거부처분 (c 는 개체 x 에 대한 공공데이터 제공거부 처분)
     cond := fun w (x, c, d, a) => ((«처분» w c) ∧ («처분일» w d c) ∧ («제공거부처분» w c x))
     --| 행위: 분쟁조정신청 (x 는 분쟁조정위원회에 대한 분쟁조정 신청), 60일이내 (사건 a 가 시점 d 로부터 60일 이내)
-    act := fun w (x, c, d, a) => (∃ a : Entity, ((«분쟁조정신청» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a c ∧ («60일이내» w a d))) }
+    act := fun w (x, c, d, a) => (∃ a : Entity, ((«분쟁조정신청» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a c ∧ (Quantity.span .le ({ days := 60 }) w a d))) }
 
 --| 공공데이터의 제공 및 이용 활성화에 관한 법률 · L011895.A31.P2 · 규범 N2 (obligation)
 def A31.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2597,7 +2592,7 @@ def A31.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 분쟁조정신청 (x 는 분쟁조정위원회에 대한 분쟁조정 신청), 신청일 (시점 d 는 분쟁조정 신청 c 를 받은 날)
     cond := fun w (x, c, d, a) => ((«분쟁조정신청» w c) ∧ («신청일» w d c))
     --| 행위: 심사 (사건 e 는 위원회가 신청 c 를 심사한 것), 30일이내 (사건 a 가 시점 d 로부터 30일 이내), 작성 (사건 e 는 위원회가 조정안 c 를 작성한 것)
-    act := fun w (x, c, d, a) => (∃ a2 : Entity, ((«심사/1» w a2) ∧ Sym.«행위자» w a2 x ∧ Sym.«대상» w a2 c ∧ («30일이내» w a2 d) ∧ (∃ e : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))))
+    act := fun w (x, c, d, a) => (∃ a2 : Entity, ((«심사/1» w a2) ∧ Sym.«행위자» w a2 x ∧ Sym.«대상» w a2 c ∧ (Quantity.span .le ({ days := 30 }) w a2 d) ∧ (∃ e : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))))
     --| 면제: 처리기간연장 (사건 e 는 위원회가 처리기간 c 를 의결로 연장한 것), 의결 (x 는 분쟁조정위원회의 의결), 부득이 (부득이한 사정이 있는 경우)
     exempt := fun w (x, c, d, a) => (∃ e : Entity, ((«처리기간연장/1» w e) ∧ Sym.«행위자» w e x ∧ («의결» w e) ∧ (OT.evaluative "부득이한 사정" "L011895.A31.P3" w c))) }
 

@@ -1,0 +1,154 @@
+{
+ "counts": {
+  "typed": 9,
+  "typed_generic": 9
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "형사소송법310조적용",
+   "owner": "A10.N1",
+   "src": "L001669.A10",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001671.A310"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "형사소송법312조3항적용",
+   "owner": "A10.N1",
+   "src": "L001669.A10",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001671.A312.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "형사소송법313조적용",
+   "owner": "A10.N1",
+   "src": "L001669.A10",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001671.A313"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제7조제3항적용",
+   "owner": "A11.N4",
+   "src": "L001669.A11.P4",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001669.A7.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제8조의2적용",
+   "owner": "A11.N4",
+   "src": "L001669.A11.P4",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001669.A8_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제8조의2제2항적용",
+   "owner": "A11.N4",
+   "src": "L001669.A11.P4",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001669.A8_2.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11조5항경우",
+   "owner": "A14.N3",
+   "src": "L001669.A14.P2",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001669.A11.P5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11조5항경우",
+   "owner": "A14.N4",
+   "src": "L001669.A14.P2",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001669.A11.P5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "형사소송법477조집행",
+   "owner": "A18.N4",
+   "src": "L001669.A18.P3",
+   "status": "typed",
+   "stem": "□집행",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001671.A477"
+    }
+   ]
+  }
+ ]
+}

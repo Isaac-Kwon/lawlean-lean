@@ -1,0 +1,128 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 6,
+  "typed_denotes": 1,
+  "typed_generic": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항사항",
+   "owner": "A14.N6",
+   "src": "L014455.A14.P2",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014455.A14.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "60일",
+   "owner": "A47.N1",
+   "src": "L014455.A47.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 60,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "30일내의결실패",
+   "owner": "A47.N4",
+   "src": "L014455.A47.P3",
+   "status": "typed",
+   "stem": "□의결실패",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A55.N1",
+   "src": "L014455.A55.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수1",
+   "owner": "A55.N2",
+   "src": "L014455.A55.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "시행일부터5년",
+   "owner": "A62.N2",
+   "src": "L014455.A62.P2",
+   "status": "typed",
+   "stem": "시행일부터□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제84조2항사업",
+   "owner": "A87.N1",
+   "src": "L014455.A87",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014455.A84.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제77조3항권한",
+   "owner": "A92.N1",
+   "src": "L014455.A92",
+   "status": "typed",
+   "stem": "□권한",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014455.A77.P3"
+    }
+   ]
+  }
+ ]
+}

@@ -7,10 +7,7 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009175
 open Lawlean Lawlean.Sym
 
-opaque «100분의3» : World → Entity → Prop
 opaque «2001년까지» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «개산액지급/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «금리인하손실/1» : World → Entity → Prop
 opaque «금융기관손실» : World → Entity → Prop
@@ -39,6 +36,14 @@ opaque «지원자금/2» : World → Entity → Entity → Prop
 opaque «참여/1» : World → Entity → Prop
 opaque «특별자금/1» : World → Entity → Prop
 opaque «해양수산부장관» : World → Entity → Prop
+
+opaque «□자금지원받음» : Quantity.Value → World → Entity → Entity → Prop
+opaque «분할상환□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «상환기간□» : Quantity.Value → World → Entity → Prop
+opaque «상환기한□» : Quantity.Value → World → Entity → Prop
+opaque «상환기한□/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «연□» : Quantity.Value → World → Entity → Prop
+opaque «이율□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -94,11 +99,7 @@ opaque «기준시점1999» : World → Entity → Prop
 
 opaque «대출잔액증가» : World → Entity → Entity → Prop
 
-opaque «상환기한5년이내» : World → Entity → Prop
-
 opaque «차액범위지원» : World → Entity → Entity → Prop
-
-opaque «제5조자금지원받음» : World → Entity → Entity → Prop
 
 opaque «산정금액미달» : World → Entity → Entity → Prop
 
@@ -120,10 +121,6 @@ opaque «대출잔액기준» : World → Entity → Entity → Prop
 
 opaque «대출시점» : World → Entity → Entity → Prop
 
-opaque «상환기한5년» : World → Entity → Entity → Prop
-
-opaque «분할상환10퍼센트» : World → Entity → Entity → Prop
-
 opaque «기관» : World → Entity → Prop
 
 opaque «분할상환» : World → Entity → Entity → Prop
@@ -136,19 +133,9 @@ opaque «약정» : World → Entity → Entity → Entity → Prop
 
 opaque «상환비율10이상» : World → Entity → Entity → Prop
 
-opaque «상환기간3년» : World → Entity → Prop
-
-opaque «상환기간5년» : World → Entity → Prop
-
-opaque «이율5퍼센트» : World → Entity → Prop
-
-opaque «이율3퍼센트» : World → Entity → Prop
-
 opaque «지원받은자금» : World → Entity → Entity → Prop
 
 opaque «자금이율» : World → Entity → Entity → Prop
-
-opaque «연100분의5» : World → Entity → Prop
 
 opaque «정부» : World → Entity → Prop
 
@@ -188,8 +175,6 @@ opaque «연대보증상환액» : World → Entity → Entity → Prop
 
 opaque «특별자금지원2001» : World → Entity → Entity → Prop
 
-opaque «특별자금이율3퍼센트» : World → Entity → Prop
-
 opaque «거치3년17년분할» : World → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
@@ -219,8 +204,6 @@ opaque «대출시기이후» : World → Entity → Prop
 opaque «보증책임» : World → Entity → Entity → Prop
 
 opaque «연대보증인» : World → Entity → Entity → Prop
-
-opaque «준용_제4조의2제2항» : World → Entity → Prop
 
 opaque «산정기준» : World → Entity → Entity → Prop
 
@@ -339,7 +322,7 @@ def A4.N3 : NormB (Entity × Entity) :=
     --| 조건: 지원 (e 는 정부 x 가 농어업인에게 자금 i 를 지원하는 사건)
     cond := fun w (x, c) => («지원» w x c)
     --| 행위: 이율3퍼센트 (연 100분의 3 이율), 상환기한5년이내 (자금 c 의 상환기한은 지원받은 날부터 5년 이내이다)
-    act := fun w (x, c) => ((«이율3퍼센트» w c) ∧ («상환기한5년이내» w c)) }
+    act := fun w (x, c) => ((«이율□» (.ratio (mkRat 3 100)) w c) ∧ («상환기한□» (.bound .le (.period { years := 5 })) w c)) }
 
 --| 농어업인 부채경감에 관한 특별조치법 · L009175.A4.P4 · 규범 N4 (permission)
 --| 제5조 농수산업경영개선자금 수령을 조건으로 하고, 제2항 산정금액과 비교
@@ -349,7 +332,7 @@ def A4.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농어업인 (농어업인 정의어)
     subject := fun w (y, c, e) => («농어업인» w y)
     --| 조건: 제5조자금지원받음 (농어업인 y 가 제5조에 따라 농수산업경영개선자금을 지원받았다), 산정금액미달 (자금 c 의 금액이 제2항에 따라 산정된 금액보다 적다)
-    cond := fun w (y, c, e) => ((«제5조자금지원받음» w y c) ∧ («산정금액미달» w c y))
+    cond := fun w (y, c, e) => ((«□자금지원받음» (.ref "L009175.A5") w y c) ∧ («산정금액미달» w c y))
     --| 행위: 차액범위지원 (농어업인 y 가 차액 범위 내에서 지원받을 수 있다)
     act := fun w (y, c, e) => (∃ e : Entity, («차액범위지원» w e y)) }
 
@@ -386,7 +369,7 @@ def A4_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 자금 (i 는 지원 대상 자금)
     cond := fun w (x, i) => («자금» w i)
     --| 행위: 상환기한5년 (c 는 자금 i 의 상환기한을 지원받은 날부터 5년으로 함)
-    act := fun w (x, i) => («상환기한5년» w i i) }
+    act := fun w (x, i) => («상환기한□/1.2» (.period { years := 5 }) w i i) }
 
 --| 농어업인 부채경감에 관한 특별조치법 · L009175.A4_2.P3 · 규범 N4 (declaration)
 --| 대출잔액 100분의 10 이상 상환 농어업인에 한정
@@ -398,9 +381,9 @@ def A4_2.N4 : NormB (Entity × Entity) :=
     --| 조건: 자금 (i 는 지원 대상 자금), 자금지원 (c 는 제1항에 따른 자금지원)
     cond := fun w (x, i) => ((«자금» w i) ∧ («자금지원» w i))
     --| 행위: 이율5퍼센트 (연 100분의 5 이율)
-    act := fun w (x, i) => («이율5퍼센트» w i)
+    act := fun w (x, i) => («이율□» (.ratio (mkRat 5 100)) w i)
     --| 면제: 분할상환10퍼센트 (x 가 매년 이자납입일까지 대출잔액의 100분의 10 이상을 상환함)
-    exempt := fun w (x, i) => ¬ (∃ y : Entity, («분할상환10퍼센트» w x y)) }
+    exempt := fun w (x, i) => ¬ (∃ y : Entity, («분할상환□» (.ratio (mkRat 10 100)) w x y)) }
 
 --| 농어업인 부채경감에 관한 특별조치법 · L009175.A4_3.P1 · 규범 N1 (permission)
 --| 제4조에 따라 지원받은 자금에 대해 3년간 분할상환을 허용
@@ -412,7 +395,7 @@ def A4_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지원자금 (i 는 제4조에 따라 지원받은 자금), 지원받음 (x 가 i 를 제4조에 따라 지원받음), 금융기관 (x 는 금융기관)
     cond := fun w (x, i, y) => ((«지원자금» w i) ∧ («지원받음» w x i) ∧ («금융기관» w y))
     --| 행위: 약정 (x 와 금융기관 y 가 자금 i 에 대해 약정함), 분할상환 (c 는 농어업인 x 가 자금 i 를 약정에 따라 분할하여 상환하는 행위), 상환기간3년 (분할상환 기간 3년)
-    act := fun w (x, i, y) => ((«약정» w x y i) ∧ («분할상환» w x i) ∧ («상환기간3년» w i)) }
+    act := fun w (x, i, y) => ((«약정» w x y i) ∧ («분할상환» w x i) ∧ («상환기간□» (.period { years := 3 }) w i)) }
 
 --| 농어업인 부채경감에 관한 특별조치법 · L009175.A4_3.P2 · 규범 N2 (permission)
 --| 제1항에도 불구하고 100분의 10 이상 상환 시 5년간 분할상환 허용
@@ -424,7 +407,7 @@ def A4_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지원자금 (i 는 제4조에 따라 지원받은 자금), 지원받음 (x 가 i 를 제4조에 따라 지원받음), 금융기관 (x 는 금융기관), 상환비율10이상 (x 가 자금 i 의 100분의 10 이상을 상환함)
     cond := fun w (x, i, y) => ((«지원자금» w i) ∧ («지원받음» w x i) ∧ («금융기관» w y) ∧ («상환비율10이상» w x i))
     --| 행위: 약정 (x 와 금융기관 y 가 자금 i 에 대해 약정함), 분할상환 (c 는 농어업인 x 가 자금 i 를 약정에 따라 분할하여 상환하는 행위), 상환기간5년 (분할상환 기간 5년)
-    act := fun w (x, i, y) => ((«약정» w x y i) ∧ («분할상환» w x i) ∧ («상환기간5년» w i)) }
+    act := fun w (x, i, y) => ((«약정» w x y i) ∧ («분할상환» w x i) ∧ («상환기간□» (.period { years := 5 }) w i)) }
 
 --| 농어업인 부채경감에 관한 특별조치법 · L009175.A4_3.P3 · 규범 N3 (constitutive)
 --| 제1항 자금은 연 5%, 제2항 자금은 연 3%
@@ -436,7 +419,7 @@ def A4_3.N3 : NormB (Entity) :=
     --| 조건: 지원자금 (i 는 제4조에 따라 지원받은 자금)
     cond := fun w i => («지원자금» w i)
     --| 행위: 상환기간3년 (분할상환 기간 3년), 이율5퍼센트 (연 100분의 5 이율), 상환기간5년 (분할상환 기간 5년), 이율3퍼센트 (연 100분의 3 이율)
-    act := fun w i => (((«상환기간3년» w i) → («이율5퍼센트» w i)) ∧ ((«상환기간5년» w i) → («이율3퍼센트» w i))) }
+    act := fun w i => (((«상환기간□» (.period { years := 3 }) w i) → («이율□» (.ratio (mkRat 5 100)) w i)) ∧ ((«상환기간□» (.period { years := 5 }) w i) → («이율□» (.ratio (mkRat 3 100)) w i))) }
 
 --| 농어업인 부채경감에 관한 특별조치법 · L009175.A4_4.P1 · 규범 N1 (permission)
 --| 제4조의2 참조; 약정 방식은 농어업인과 금융기관 합의
@@ -448,7 +431,7 @@ def A4_4.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 금융기관 (x 는 금융기관), 지원받은자금 (c 는 농어업인 x 가 제4조의2에 따라 지원받은 자금), 약정 (x 와 금융기관 y 가 자금 i 에 대해 약정함)
     cond := fun w (x, y, c) => ((«금융기관» w y) ∧ («지원받은자금» w c x) ∧ («약정/2» w x y))
     --| 행위: 분할상환 (c 는 농어업인 x 가 자금 i 를 약정에 따라 분할하여 상환하는 행위), 상환기간5년 (분할상환 기간 5년)
-    act := fun w (x, y, c) => (∃ e : Entity, ((«분할상환/3» w e x c) ∧ («상환기간5년» w e))) }
+    act := fun w (x, y, c) => (∃ e : Entity, ((«분할상환/3» w e x c) ∧ («상환기간□» (.period { years := 5 }) w e))) }
 
 --| 농어업인 부채경감에 관한 특별조치법 · L009175.A4_4.P2 · 규범 N2 (constitutive)
 --| 제1항에 따른 자금 한정
@@ -460,7 +443,7 @@ def A4_4.N2 : NormB (Entity) :=
     --| 조건: 자금이율 (c 는 자금 g 의 이율), 지원받은자금 (c 는 농어업인 x 가 제4조의2에 따라 지원받은 자금)
     cond := fun w g => (∃ x : Entity, ((«자금이율» w g x) ∧ («지원받은자금» w g x)))
     --| 행위: 연100분의5 (x 는 연 100분의 5 이율)
-    act := fun w g => (∃ x : Entity, («연100분의5» w x)) }
+    act := fun w g => (∃ x : Entity, («연□» (.ratio (mkRat 5 100)) w x)) }
 
 --| 농어업인 부채경감에 관한 특별조치법 · L009175.A5.P1 · 규범 N1 (power)
 --| 일시적 경영위기 농어업인 대상. 경영안정 목적 지원은 권한 규정
@@ -484,7 +467,7 @@ def A5.N2 : NormB (Entity × Entity) :=
     --| 조건: 지원자금 (i 는 제4조에 따라 지원받은 자금)
     cond := fun w (x, c) => («지원자금/2» w c x)
     --| 행위: 자금이율 (c 는 자금 g 의 이율)
-    act := fun w (x, c) => (∃ auto1 : Entity, ((«100분의3» w auto1) ∧ («자금이율» w c auto1))) }
+    act := fun w (x, c) => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.ratio (mkRat 3 100))) ∧ («자금이율» w c auto1))) }
 
 --| 농어업인 부채경감에 관한 특별조치법 · L009175.A5.P2 · 규범 N3 (power)
 --| 총액 1조 1천억원 한도 (수치 measure)
@@ -508,7 +491,7 @@ def A5.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지원자금 (i 는 제4조에 따라 지원받은 자금)
     cond := fun w (x, c, i) => ((«지원자금/2» w c i) ∧ («지원날» w c))
     --| 행위: 상환거치 (자금 c 는 지원을 받은 날부터 2년 거치 후 상환 개시), 분할상환 (c 는 농어업인 x 가 자금 i 를 약정에 따라 분할하여 상환하는 행위)
-    act := fun w (x, c, i) => ((∃ auto2 : Entity, ((«2년» w auto2) ∧ («상환거치» w c auto2))) ∧ (∃ auto3 : Entity, ((«3년» w auto3) ∧ («분할상환» w c auto3))))
+    act := fun w (x, c, i) => ((∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 2 })) ∧ («상환거치» w c auto2))) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 3 })) ∧ («분할상환» w c auto3))))
     --| 면제: 상환연기대상 (경영정상화를 위하여 상환 연기를 받을 필요가 있다고 인정하는 농어업인)
     exempt := fun w (x, c, i) => ((Sym.evaluative2 "경영정상화를 위하여 상환 연기를 받을 필요가 있다고 인정하는 농어업인" "L009175.A5.P2" w i c) ∧ («조건변경» w c)) }
 

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014872
 open Lawlean Lawlean.Sym
 
-opaque «90일» : World → Entity → Prop
 opaque «결과» : World → Entity → Entity → Prop
 opaque «고려됨» : World → Entity → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Prop
@@ -26,6 +25,9 @@ opaque «질병관리청장» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «통지사유/1» : World → Entity → Prop
 opaque «판단자» : World → Entity → Prop
+
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -242,10 +244,6 @@ opaque «징역» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «업무상알게된비밀누설» : World → Entity → Prop
-
-opaque «징역3년이하» : World → Entity → Prop
-
-opaque «벌금3천만원이하» : World → Entity → Prop
 
 --| 코로나바이러스감염증-19 예방접종 피해보상 등에 관한 특별법 · L014872 · 정의 «코로나19예방접종»
 def «코로나19예방접종» : World → Entity → Prop :=
@@ -534,7 +532,7 @@ def A14.N1 : NormB (Entity × Entity) :=
     --| 조건: 결정 (x 는 결정)
     cond := fun w (x, d) => ((«결정» w d) ∧ («이의있음» w x d))
     --| 행위: 이의신청 (x 가 결정 c 에 대해 이의신청을 한다)
-    act := fun w (x, d) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ auto2 : Entity, ((«질병관리청장» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ (∃ auto3 : Entity, ((«90일» w auto3) ∧ («기한내» w e auto3))))) }
+    act := fun w (x, d) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ auto2 : Entity, ((«질병관리청장» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { days := 90 })) ∧ («기한내» w e auto3))))) }
 
 --| 코로나바이러스감염증-19 예방접종 피해보상 등에 관한 특별법 · L014872.A14.P1 · 규범 N2 (permission)
 def A14.N2 : NormB (Entity × Entity) :=
@@ -638,7 +636,7 @@ def A19.P1 : SanctionB :=
     subject := fun w x => (∃ b : Entity, ((«사무기구종사자» w b) ∧ (x = b)))
     --| 부과 요건: 업무상알게된비밀누설 (x 가 제17조의 업무상 알게 된 비밀을 누설하거나 업무목적 외의 용도로 사용한 행위), 비밀 (c 는 업무상 알게 된 비밀), 업무상알게됨 (x 가 업무상 정보 i 를 알게 되었다)
     trigger := fun w x => (∃ c k : Entity, ((«업무상알게된비밀누설» w x) ∧ («비밀» w c) ∧ («업무상알게됨» w x c)))
-    capOk := fun w x m => ((«징역3년이하» w x) → m ≤ 0) ∧ ((«벌금3천만원이하» w x) → m ≤ 0)
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 3 })) w x) → m ≤ 0) ∧ ((«벌금□» (.bound .le (.money 30000000)) w x) → m ≤ 0)
     violates := [] }
 
 --| 코로나바이러스감염증-19 예방접종 피해보상 등에 관한 특별법 · L014872 · 간주 «인과관계 추정»

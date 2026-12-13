@@ -1,0 +1,63 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_denotes": 1,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항진단보고서제출",
+   "owner": "A11.N6",
+   "src": "L014620.A11.P3",
+   "status": "typed",
+   "stem": "□진단보고서제출",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014620.A11.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "1년이상",
+   "owner": "A24.N3",
+   "src": "L014620.A24.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "위반행위제29조",
+   "owner": "A30.N1",
+   "src": "L014620.A30",
+   "status": "typed",
+   "stem": "위반행위□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014620.A29"
+    }
+   ]
+  }
+ ]
+}

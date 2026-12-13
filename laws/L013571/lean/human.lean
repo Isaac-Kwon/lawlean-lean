@@ -20,6 +20,11 @@ opaque «지정취소/1» : World → Entity → Prop
 opaque «지정표시/1» : World → Entity → Prop
 opaque «청문실시/1» : World → Entity → Prop
 
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□지정취소사유» : Quantity.Value → World → Entity → Prop
+opaque «기간길이□» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Prop
+
 --| 한식진흥법 · L013571.A2.I2 · 정의 «한식산업»
 opaque «한식산업» : World → Entity → Prop
 
@@ -39,13 +44,9 @@ opaque «한식진흥» : World → Entity → Entity → Prop
 
 opaque «날» : World → Entity → Prop
 
-opaque «매년10월24일» : World → Entity → Prop
-
 opaque «기간» : World → Entity → Prop
 
 opaque «시작» : World → Entity → Entity → Prop
-
-opaque «기간길이1주» : World → Entity → Prop
 
 opaque «한식행사» : World → Entity → Entity → Prop
 
@@ -147,8 +148,6 @@ opaque «양성기관지정» : World → Entity → Entity → Prop
 
 opaque «경비지원» : World → Entity → Entity → Prop
 
-opaque «제1호사유» : World → Entity → Prop
-
 opaque «전문인력» : World → Entity → Prop
 
 opaque «양성기관» : World → Entity → Prop
@@ -235,8 +234,6 @@ opaque «전문인력양성기관지정취소» : World → Entity → Prop
 
 opaque «청문실시» : World → Entity → Entity → Prop
 
-opaque «제11조제4항지정취소사유» : World → Entity → Prop
-
 opaque «청문» : World → Entity → Prop
 
 opaque «위임» : World → Entity → Prop
@@ -283,11 +280,11 @@ def «한식» : World → Entity → Prop :=
 
 --| 한식진흥법 · L013571.A3_2.P1 · 정의 «한식의날»
 def «한식의날» : World → Entity → Prop :=
-  fun w d => ((«날» w d) ∧ («매년10월24일» w d))
+  fun w d => ((«날» w d) ∧ («매년□» (.dayOfYear 10 24) w d))
 
 --| 한식진흥법 · L013571.A3_2.P1 · 정의 «한식주간»
 def «한식주간» : World → Entity → Prop :=
-  fun w w' => (∃ d : Entity, ((«기간» w w') ∧ («시작» w w' d) ∧ («기간길이1주» w w') ∧ («한식의날» w d)))
+  fun w w' => (∃ d : Entity, ((«기간» w w') ∧ («시작» w w' d) ∧ («기간길이□» (.period { weeks := 1 }) w w') ∧ («한식의날» w d)))
 
 --| 한식진흥법 · L013571.A3.P1 · 규범 N1 (obligation)
 --| 목록은 실태조사·정보체계 구축 등 열거된 내용의 수립·시행을 포괄하는 한 의무로 옮김; 열거 항목별 분리는 생략
@@ -540,11 +537,11 @@ def A11.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림장관 (x 는 농림축산식품부장관)
     subject := fun w (x, y, i) => («농림장관» w x)
     --| 조건: 양성기관 (x 는 제2항에 따라 지정된 전문인력 양성기관), 제1호사유 (x 가 거짓이나 그 밖의 부정한 방법으로 지정을 받은 경우), 지정기준부적합 (x 가 제4항의 지정기준에 적합하지 아니하게 됨)
-    cond := fun w (x, y, i) => ((«양성기관» w y) ∧ ((«제1호사유» w i) ∨ («지정기준부적합» w i)) ∧ Sym.«대상» w i y)
+    cond := fun w (x, y, i) => ((«양성기관» w y) ∧ ((«□사유» (.ref "L013571.A11.P4.I1") w i) ∨ («지정기준부적합» w i)) ∧ Sym.«대상» w i y)
     --| 행위: 지정취소 (사건 e 로 x 가 y 의 지정을 취소)
     act := fun w (x, y, i) => (∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 면제: 제1호사유 (x 가 거짓이나 그 밖의 부정한 방법으로 지정을 받은 경우)
-    exempt := fun w (x, y, i) => ((«제1호사유» w i) ∧ ¬ True)
+    exempt := fun w (x, y, i) => ((«□사유» (.ref "L013571.A11.P4.I1") w i) ∧ ¬ True)
     --| 대체 이행: -
     alt := fun w (x, y, i) => False }
 
@@ -655,7 +652,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, i, e) => («농림축산식품부장관» w x)
     --| 조건: 제11조제4항지정취소사유 (x 는 제11조제4항에 따라 지정을 취소할 수 있는 사유에 해당하는 전문인력 양성기관), 전문인력양성기관지정취소 (x 는 전문인력 양성기관의 지정을 취소하려는 처분 또는 그 대상 행위)
-    cond := fun w (x, i, e) => ((«제11조제4항지정취소사유» w i) ∧ («전문인력양성기관지정취소» w i))
+    cond := fun w (x, i, e) => ((«□지정취소사유» (.ref "L013571.A11.P4") w i) ∧ («전문인력양성기관지정취소» w i))
     --| 행위: 청문실시 (e 는 개체 x 에 대해 청문을 실시하는 사건)
     act := fun w (x, i, e) => (∃ e : Entity, ((«청문실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 

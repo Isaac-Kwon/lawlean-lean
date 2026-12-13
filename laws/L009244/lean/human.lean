@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009244
 open Lawlean Lawlean.Sym
 
-opaque «3개월이내» : World → Entity → Prop
-opaque «5년이하» : World → Entity → Prop
-opaque «6개월이내» : World → Entity → Prop
 opaque «거래종료/3» : World → Entity → Entity → Entity → Prop
 opaque «권한사무» : World → Entity → Prop
 opaque «금융거래등» : World → Entity → Prop
@@ -31,7 +28,6 @@ opaque «임직원교육/3» : World → Entity → Entity → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «자료요청/1» : World → Entity → Prop
 opaque «정보» : World → Entity → Prop
-opaque «제17조위반/1» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공받은정보» : World → Entity → Prop
 opaque «제공요청/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -44,6 +40,12 @@ opaque «특정금융거래정보» : World → Entity → Prop
 opaque «필요인정» : World → Entity → Prop
 opaque «한국은행총재» : World → Entity → Prop
 opaque «확인조치/1» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «기관경고□» : Quantity.Value → World → Entity → Prop
+
+opaque «신용정보제35조» : World → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -317,8 +319,6 @@ opaque «영업정지명령» : World → Entity → Entity → Prop
 
 opaque «시정명령불이행» : World → Entity → Prop
 
-opaque «기관경고3회이상» : World → Entity → Prop
-
 opaque «자금세탁방지조치해태» : World → Entity → Prop
 
 opaque «신고유효기간» : World → Entity → Entity → Prop
@@ -571,8 +571,6 @@ opaque «신용정보법규정» : World → Entity → Prop
 
 opaque «외국환법규정» : World → Entity → Prop
 
-opaque «신용정보제35조» : World → Entity → Prop
-
 opaque «행위» : World → Entity → Prop
 
 opaque «사기» : World → Entity → Entity → Prop
@@ -631,10 +629,6 @@ opaque «벌금» : World → Entity → Prop
 
 opaque «병과가능» : World → Entity → Prop
 
-opaque «제16조죄» : World → Entity → Prop
-
-opaque «제17조죄» : World → Entity → Prop
-
 opaque «법인» : World → Entity → Prop
 
 opaque «대리인» : World → Entity → Entity → Prop
@@ -648,8 +642,6 @@ opaque «법인또는개인» : World → Entity → Prop
 opaque «표현대표자» : World → Entity → Entity → Prop
 
 opaque «업무관련» : World → Entity → Entity → Prop
-
-opaque «제17조위반» : World → Entity → Entity → Prop
 
 opaque «벌금형» : World → Entity → Prop
 
@@ -667,7 +659,7 @@ def «정보등» : World → Entity → Prop :=
 
 --| 특정 금융거래정보의 보고 및 이용 등에 관한 법률 · L009244.A18 · 정의 «제16조또는17조죄»
 def «제16조또는17조죄» : World → Entity → Prop :=
-  fun w x => ((«제16조죄» w x) ∨ («제17조죄» w x))
+  fun w x => ((«□죄» (.ref "L009244.A16") w x) ∨ («□죄» (.ref "L009244.A17") w x))
 
 --| 특정 금융거래정보의 보고 및 이용 등에 관한 법률 · L009244.A1 · 규범 N1 (declaration)
 --| 선언적 조문으로 규범 효과가 아니라 목적 선언
@@ -834,7 +826,7 @@ def A4_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 현금등지급 (사건 e 는 금융회사등 x 가 상대방에게 현금등을 지급하거나 영수하는 사건), 고액현금거래 (사건 e 는 5천만원 이상 현금등의 고액 현금거래), 지급영수면제 (사건 e 는 다른 금융회사등과의 현금등 지급 또는 영수로 보고 의무 면제 대상), 공공기관거래 (사건 e 는 국가·지방자치단체·대통령령 공공단체와의 현금등 지급 또는 영수), 일상거래면제 (사건 e 는 자금세탁 위험이 없는 일상적 현금등 지급 또는 영수로 대통령령으로 정하는 것)
     cond := fun w (x, i, k, a) => ((«현금등지급» w a x) ∧ («고액현금거래» w k) ∧ Sym.«행위자» w k x ∧ ¬ («지급영수면제» w k x) ∧ ¬ («공공기관거래» w k x) ∧ ¬ («일상거래면제» w k x))
     --| 행위: 금융정보분석원장보고 (사건 e 는 금융정보분석원장에게 보고하는 사건), 30일이내 (사건 a 로부터 사건 e 까지 30일 이내)
-    act := fun w (x, i, k, a) => (∃ e : Entity, ((«금융정보분석원장보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e k ∧ (Sym.timely "30일 이내에" "L009244.A4_2.P1" w k e)))
+    act := fun w (x, i, k, a) => (∃ e : Entity, ((«금융정보분석원장보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e k ∧ (Quantity.span .le ({ days := 30 }) w k e)))
     --| 면제: 지급영수면제 (사건 e 는 다른 금융회사등과의 현금등 지급 또는 영수로 보고 의무 면제 대상), 공공기관거래 (사건 e 는 국가·지방자치단체·대통령령 공공단체와의 현금등 지급 또는 영수), 일상거래면제 (사건 e 는 자금세탁 위험이 없는 일상적 현금등 지급 또는 영수로 대통령령으로 정하는 것)
     exempt := fun w (x, i, k, a) => ((«지급영수면제» w k x) ∨ («공공기관거래» w k x) ∨ («일상거래면제» w k x)) }
 
@@ -1160,7 +1152,7 @@ def A7.N7 : NormB (Entity × Entity) :=
     --| 주체: 금융정보분석원장 (x 는 금융정보분석원장)
     subject := fun w (y, x) => («금융정보분석원장» w y)
     --| 조건: 가상자산사업자 (x 는 특정 금융거래정보법 제2조에 따른 가상자산사업자), 시정명령불이행 (x 는 제15조제2항제1호 시정명령을 이행하지 아니한 자), 기관경고3회이상 (x 는 제15조제2항제2호 기관경고를 3회 이상 받은 자), 자금세탁방지조치해태 (x 는 고의 또는 중대한 과실로 자금세탁행위·공중협박자금조달행위 방지 조치를 하지 아니한 자)
-    cond := fun w (y, x) => ((«가상자산사업자» w x) ∧ ((«시정명령불이행» w x) ∨ («기관경고3회이상» w x) ∨ («자금세탁방지조치해태» w x)))
+    cond := fun w (y, x) => ((«가상자산사업자» w x) ∧ ((«시정명령불이행» w x) ∨ («기관경고□» (.bound .ge (.count 3 "회")) w x) ∨ («자금세탁방지조치해태» w x)))
     --| 행위: 영업정지명령 (금융정보분석원장 x 가 가상자산사업자 y 에 6개월 범위 영업정지를 명한다)
     act := fun w (y, x) => («영업정지명령» w y x) }
 
@@ -1173,7 +1165,7 @@ def A7.N8 : NormB (Entity) :=
     --| 조건: -
     cond := fun w c => True
     --| 행위: 신고유효기간 (신고 c 의 유효기간은 수리일부터 기간 d 이하이다)
-    act := fun w c => (∃ auto5 : Entity, ((«5년이하» w auto5) ∧ («신고유효기간» w c auto5))) }
+    act := fun w c => (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.bound .le (.period { years := 5 }))) ∧ («신고유효기간» w c auto5))) }
 
 --| 특정 금융거래정보의 보고 및 이용 등에 관한 법률 · L009244.A7.P6 · 규범 N9 (obligation)
 def A7.N9 : NormB (Entity × Entity) :=
@@ -1265,7 +1257,7 @@ def A10_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 유예요청 (검찰총장등이 서면으로 유예를 요청함), 유예사유 (c 는 사건 k 에 관한 통보유예 사유)
     cond := fun w (x, i, k, a) => ((«유예요청» w k x) ∧ (∃ j : Entity, («유예사유» w j k)))
     --| 행위: 통보유예 (사건 e 로 통보를 유예함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i, k, a) => (∃ e : Entity, ((«통보유예/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («기간» w a) ∧ («6개월이내» w a)))
+    act := fun w (x, i, k, a) => (∃ e : Entity, ((«통보유예/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («기간» w a) ∧ (Quantity.denotes w a (.bound .le (.period { months := 6 })))))
     --| 면제: 유예요청 (검찰총장등이 서면으로 유예를 요청함)
     exempt := fun w (x, i, k, a) => ¬ («유예요청» w k x) }
 
@@ -1279,7 +1271,7 @@ def A10_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사유지속 (사건 k 의 유예사유가 계속 존재함), 반복요청 (사건 e 로 통보 유예를 서면으로 반복 요청함), 유예횟수 (사건 k 에 대한 반복 유예 횟수가 2회 이내임), 요청받은날 (사건 e 가 요청받은 날 기준의 기간 시점)
     cond := fun w (x, k, e0, a) => ((«사유지속/1» w k) ∧ («반복요청» w e0 k) ∧ («유예횟수/1» w k) ∧ («요청받은날» w a e0))
     --| 행위: 통보유예 (사건 e 로 통보를 유예함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, k, e0, a) => (∃ e : Entity, ((«통보유예/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («기간» w a) ∧ («3개월이내» w a))) }
+    act := fun w (x, k, e0, a) => (∃ e : Entity, ((«통보유예/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («기간» w a) ∧ (Quantity.denotes w a (.bound .le (.period { months := 3 }))))) }
 
 --| 특정 금융거래정보의 보고 및 이용 등에 관한 법률 · L009244.A10_2.P4 · 규범 N4 (permission)
 --| 주민등록법 제30조제1항 참조 대상; 사업자기본사항은 자료 종류로 열거
@@ -1538,7 +1530,7 @@ def A19.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법인또는개인 (x 는 법인 또는 개인 (양벌규정의 대상 사업주))
     subject := fun w (x, y, e) => («법인또는개인» w x)
     --| 조건: 표현대표자 (x 는 y 의 대표자이거나 y 를 위하여 일하는 대리인·사용인·그 밖의 종업원), 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐)), 업무관련 (행위 e 가 그 법인 또는 개인의 업무에 관한 것이다), 제17조위반 (행위 e 가 제17조의 위반행위이다)
-    cond := fun w (x, y, e) => ((«표현대표자» w y x) ∧ («행위» w e) ∧ («업무관련» w e x) ∧ («제17조위반/1» w e))
+    cond := fun w (x, y, e) => ((«표현대표자» w y x) ∧ («행위» w e) ∧ («업무관련» w e x) ∧ («□위반» (.ref "L009244.A17") w e))
     --| 행위: 벌금형 (x 는 해당 조문의 벌금형)
     act := fun w (x, y, e) => («벌금형» w x)
     --| 면제: 방지상당주의 (x 가 y 의 위반행위를 방지하기 위하여 해당 업무에 관하여 상당한 주의와 감독을 게을리하지 아니하였다)
@@ -1552,7 +1544,8 @@ def A17.P1 : SanctionB :=
     --| 부과 요건: 영업으로 (x 가 활동 e 를 영업으로 하고 있다), 가상자산거래 (x 는 가상자산거래(이 법 정의어)를 하는 자의 행위 대상 사건을 가리키는 술어가 아니라, 가상자산거래라는 활동 자체의 정의어이다)
     trigger := fun w x => (∃ e : Entity, ((Sym.NormB.violatedBy A7.N1 w (x, e)) ∧ («영업으로» w e x) ∧ («가상자산거래» w e)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 특정 금융거래정보의 보고 및 이용 등에 관한 법률 · L009244.A17.P2 · 징역 (필수, 법원)
 def A17.P2 : SanctionB :=
@@ -1562,7 +1555,8 @@ def A17.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A7.N2 w (x, e)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 특정 금융거래정보의 보고 및 이용 등에 관한 법률 · L009244.A17.P3.I1 · 징역 (필수, 법원)
 def A17.P3.I1 : SanctionB :=
@@ -1572,6 +1566,7 @@ def A17.P3.I1 : SanctionB :=
     --| 부과 요건: 보고 (e 는 x 가 금융정보분석원장에게 하는 보고 사건), 거짓 (e 가 사실과 다르게 이루어졌다)
     trigger := fun w x => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ («거짓» w e)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L009244

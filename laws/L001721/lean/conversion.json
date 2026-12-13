@@ -5,20 +5,12 @@
    "term": "<<1>>"
   },
   {
-   "ident": "T1manwonihadangbi",
-   "term": "<<1만원이하당비>>"
-  },
-  {
    "ident": "T1ingitakhando",
    "term": "<<1인기탁한도>>"
   },
   {
-   "ident": "T2ilinae",
-   "term": "<<2일이내>>"
-  },
-  {
-   "ident": "T3wolchogwa",
-   "term": "<<3월초과>>"
+   "ident": "QDangbi",
+   "term": "<<□당비>>"
   },
   {
    "ident": "Gakgeupseongeogwanriwiwonhoe",
@@ -549,12 +541,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan30il",
-   "term": "<<기한30일>>"
-  },
-  {
-   "ident": "Gihan31il",
-   "term": "<<기한31일>>"
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
   },
   {
    "ident": "Gihannaebogobannap",
@@ -1049,8 +1037,8 @@
    "term": "<<보존/1>>"
   },
   {
-   "ident": "Bojongigan3nyeon",
-   "term": "<<보존기간3년>>"
+   "ident": "BojongiganQ",
+   "term": "<<보존기간□>>"
   },
   {
    "ident": "Bohodaesang",
@@ -1543,10 +1531,6 @@
   {
    "ident": "Yeoseonghubojaseongeogyeongbi1",
    "term": "<<여성후보자선거경비/1>>"
-  },
-  {
-   "ident": "Yeon1hoeisang",
-   "term": "<<연1회이상>>"
   },
   {
    "ident": "Yeongan",
@@ -2195,10 +2179,6 @@
   {
    "ident": "Je3jabiyongbudam",
    "term": "<<제3자비용부담>>"
-  },
-  {
-   "ident": "Je7joje4hangbyeongyeongdeungrokuimu",
-   "term": "<<제7조제4항변경등록의무>>"
   },
   {
    "ident": "Jegong",
@@ -2883,6 +2863,10 @@
   {
    "ident": "Hubojadeungrokmagamil",
    "term": "<<후보자등록마감일>>"
+  },
+  {
+   "ident": "HubojadeungrokmagamilhuQ",
+   "term": "<<후보자등록마감일후□>>"
   },
   {
    "ident": "Hubojabojogeumjiwon",

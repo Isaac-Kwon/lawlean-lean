@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009592
 open Lawlean Lawlean.Sym
 
-opaque «20일» : World → Entity → Prop
-opaque «2억원» : World → Entity → Prop
 opaque «가입» : World → Entity → Entity → Prop
 opaque «간이인계서작성/1» : World → Entity → Prop
 opaque «간이인계서작성자» : World → Entity → Prop
@@ -18,7 +16,6 @@ opaque «건설공사» : World → Entity → Prop
 opaque «건설폐기물처리시설을시험연구목적설치운영자» : World → Entity → Prop
 opaque «검사대상사업자» : World → Entity → Prop
 opaque «검사일시검사목적검사내용포함» : World → Entity → Prop
-opaque «검사전3일까지» : World → Entity → Prop
 opaque «계상/1» : World → Entity → Prop
 opaque «고려/1» : World → Entity → Prop
 opaque «공시/1» : World → Entity → Prop
@@ -94,7 +91,6 @@ opaque «입력의무» : World → Entity → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «자료기록/1» : World → Entity → Prop
 opaque «자료요청/1» : World → Entity → Prop
-opaque «작성일부터3년/1» : World → Entity → Prop
 opaque «장소/2» : World → Entity → Entity → Prop
 opaque «재위탁/1» : World → Entity → Prop
 opaque «재활용/2» : World → Entity → Entity → Prop
@@ -103,8 +99,6 @@ opaque «적격업체/2» : World → Entity → Entity → Prop
 opaque «전자입력/1» : World → Entity → Prop
 opaque «점검요구/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
-opaque «제1항검사» : World → Entity → Entity → Prop
-opaque «제1항출입검사» : World → Entity → Prop
 opaque «제정» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
@@ -146,6 +140,14 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «형실형확정/1» : World → Entity → Prop
 opaque «휴업폐업» : World → Entity → Prop
+
+opaque «□검사» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사항포함» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□출입검사» : Quantity.Value → World → Entity → Prop
+opaque «검사전□» : Quantity.Value → World → Entity → Prop
+opaque «불가피조업중단□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «작성일부터□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -523,8 +525,6 @@ opaque «보관» : World → Entity → Entity → Prop
 
 opaque «간이인계서» : World → Entity → Prop
 
-opaque «작성일부터3년» : World → Entity → Entity → Prop
-
 opaque «관할» : World → Entity → Entity → Prop
 
 opaque «구축» : World → Entity → Prop
@@ -714,8 +714,6 @@ opaque «신고함» : World → Entity → Entity → Prop
 opaque «배출시설허가신고» : World → Entity → Entity → Prop
 
 opaque «가동개시신고» : World → Entity → Entity → Prop
-
-opaque «제1항사항포함» : World → Entity → Prop
 
 opaque «설치승인또는처리업허가» : World → Entity → Prop
 
@@ -971,8 +969,6 @@ opaque «허용보관량초과» : World → Entity → Entity → Prop
 
 opaque «보증금액변경필요» : World → Entity → Prop
 
-opaque «제2항위반» : World → Entity → Entity → Prop
-
 opaque «갱신또는납부명령» : World → Entity → Entity → Entity → Prop
 
 opaque «위임사항» : World → Entity → Prop
@@ -986,8 +982,6 @@ opaque «이행보증조치» : World → Entity → Entity → Prop
 opaque «부도허가취소영업중단» : World → Entity → Entity → Prop
 
 opaque «임시보관장소승인취소» : World → Entity → Prop
-
-opaque «불가피조업중단90일이상» : World → Entity → Entity → Prop
 
 opaque «처리명령기간내처리» : World → Entity → Entity → Prop
 
@@ -1997,7 +1991,7 @@ def A18.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 간이인계서 (x 는 건설폐기물 간이인계서이다), 간이인계서작성 (사건 e 가 개체 i 에 대해 건설폐기물 간이인계서를 작성하는 행위)
     cond := fun w (x, i, e) => ((«간이인계서» w i) ∧ (∃ e0 : Entity, ((«간이인계서작성/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 i)))
     --| 행위: 보관 (사건 e 가 간이인계서 i 를 작성일부터 3년간 보관하는 행위), 작성일부터3년 (사건 e 가 간이인계서 작성일부터 3년 이내에 있다)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«보관/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («작성일부터3년/1» w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«보관/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («작성일부터□» (.period { years := 3 }) w e))) }
 
 --| 건설폐기물의 재활용촉진에 관한 법률 · L009592.A19.P1 · 규범 N1 (obligation)
 --| 구축ㆍ운영 의무를 하나의 의무 본문으로 묶음
@@ -2237,7 +2231,7 @@ def A22.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, c, e) => («변경신고받음» w y c)
     --| 행위: 신고수리통지 (시ㆍ도지사 x 가 신고인 y 에게 변경신고 c 의 수리 여부를 통지하다), 20일이내 (20일 이내)
-    act := fun w (x, y, c, e) => (∃ a : Entity, (∃ e : Entity, ((«신고수리통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Sym.evaluative2 "20일 이내" "L009592.A33.P2" w a e)))) }
+    act := fun w (x, y, c, e) => (∃ a : Entity, (∃ e : Entity, ((«신고수리통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 20 }) w a e)))) }
 
 --| 건설폐기물의 재활용촉진에 관한 법률 · L009592.A23.P1 · 규범 N1 (prohibition)
 --| 재위탁을 하거나 받는 것 모두 금지 — 재위탁받음 금지는 별도 규범 없이 같은 문장 내 선택
@@ -2300,7 +2294,7 @@ def A26.N2 : NormB (Entity × Entity) :=
     --| 조건: 과징금 (x 는 과징금)
     cond := fun w (x, c) => («과징금» w c)
     --| 행위: -
-    act := fun w (x, c) => (∃ auto5 : Entity, ((«2억원» w auto5) ∧ («초과» w c auto5)))
+    act := fun w (x, c) => (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.money 200000000)) ∧ («초과» w c auto5)))
     --| 면제: 매출액없음 (x 는 매출액이 없는 건설폐기물처리업자), 매출액산정곤란 (매출액을 산정하기 곤란한 경우로서 대통령령으로 정하는 경우)
     exempt := fun w (x, c) => (∃ i : Entity, ((«매출액없음» w i) ∨ (OT.evaluative "매출액을 산정하기 곤란한 경우로서 대통령령으로 정하는 경우" "L009592.A26.P1" w i))) }
 
@@ -2397,7 +2391,7 @@ def A27.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고 (사건 e 로 개체 y 를 신고함), 변경신고 (x 가 사건 e 로 사항 변경신고)
     cond := fun w (x, y, a) => (∃ e : Entity, (((«신고/1» w e) ∨ («변경신고/1» w e)) ∧ Sym.«행위자» w e y ∧ («신고받음» w a e)))
     --| 행위: 통지 (e 는 신고수리 여부를 통지하는 사건), 신고수리여부 (c 는 신고수리 여부), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, y, a) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto7 : Entity, ((«신고수리여부» w auto7) ∧ Sym.«내용» w e auto7)) ∧ (∃ auto8 : Entity, ((«20일» w auto8) ∧ («기한/3» w a e auto8))))) }
+    act := fun w (x, y, a) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto7 : Entity, ((«신고수리여부» w auto7) ∧ Sym.«내용» w e auto7)) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { days := 20 })) ∧ («기한/3» w a e auto8))))) }
 
 --| 건설폐기물의 재활용촉진에 관한 법률 · L009592.A29.P1 · 규범 N1 (obligation)
 --| 설치기준준수: 설치기준에 맞게 설치·유지·관리
@@ -2441,7 +2435,7 @@ def A30.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, e) => («시·도지사» w x)
     --| 조건: 처리시설 (건설폐기물 중간처리 시설(대통령령)), 제1항사항포함 (처리시설 i 에 제1항 각 호의 사항이 포함되어 있음), 설치승인또는처리업허가 (사건 e 가 처리시설 설치승인 또는 건설폐기물 처리업 허가 행위임)
-    cond := fun w (x, i, e) => ((«처리시설» w i) ∧ («제1항사항포함» w i) ∧ («설치승인또는처리업허가» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)
+    cond := fun w (x, i, e) => ((«처리시설» w i) ∧ («□사항포함» (.ref "L009592.A30.P1") w i) ∧ («설치승인또는처리업허가» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)
     --| 행위: 협의 (사건 e 는 기후에너지환경부장관과의 협의 행위이다), 관계행정기관장 (x 는 관계 행정기관의 장)
     act := fun w (x, i, e) => (∃ e2 b : Entity, ((«협의/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 b ∧ («관계행정기관장» w b))) }
 
@@ -2537,7 +2531,7 @@ def A33.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 신고접수 (e 는 x 가 신고를 받은 사건), 휴업폐업재개업 (k 는 휴업, 폐업 또는 재개업 중 하나)
     cond := fun w (x, e, y, k) => (∃ s : Entity, ((«신고접수» w s x) ∧ Sym.«대상» w s k ∧ («휴업폐업재개업» w k)))
     --| 행위: 통지 (e 는 신고수리 여부를 통지하는 사건), 신고인 (y 는 사건 신고의 신고인), 20일이내 (20일 이내)
-    act := fun w (x, e, y, k) => (∃ s : Entity, (∃ t : Entity, ((«통지/1» w t) ∧ Sym.«행위자» w t x ∧ Sym.«상대방» w t y ∧ Sym.«내용» w t e ∧ («신고인» w y k) ∧ (Sym.evaluative2 "20일 이내" "L009592.A33.P2" w s t)))) }
+    act := fun w (x, e, y, k) => (∃ s : Entity, (∃ t : Entity, ((«통지/1» w t) ∧ Sym.«행위자» w t x ∧ Sym.«상대방» w t y ∧ Sym.«내용» w t e ∧ («신고인» w y k) ∧ (Quantity.span .le ({ days := 20 }) w s t)))) }
 
 --| 건설폐기물의 재활용촉진에 관한 법률 · L009592.A33.P4 · 규범 N4 (obligation)
 --| 신고 제출 전 이행해야 하는 선행 조치
@@ -2583,9 +2577,9 @@ def A34.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, y, p) => («공무원» w x)
     --| 조건: -
-    cond := fun w (x, y, p) => ((«제1항검사» w x y) ∧ («검사대상사업자» w y))
+    cond := fun w (x, y, p) => ((«□검사» (.ref "L009592.A34.P1") w x y) ∧ («검사대상사업자» w y))
     --| 행위: 검사계획통지 (사건 e 로 검사계획 c 를 검사대상 사업자에게 통지함)
-    act := fun w (x, y, p) => (∃ e c : Entity, ((«검사계획통지» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («검사일시검사목적검사내용포함» w c) ∧ («검사전3일까지» w e)))
+    act := fun w (x, y, p) => (∃ e c : Entity, ((«검사계획통지» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («검사일시검사목적검사내용포함» w c) ∧ («검사전□» (.bound .le (.period { days := 3 })) w e)))
     --| 면제: 긴급검사 (긴급히 검사하여야 하는 경우), 검사목적달성불가 (증거인멸 등으로 검사목적을 달성할 수 없다고 인정하는 경우)
     exempt := fun w (x, y, p) => ((OT.evaluative "긴급히 검사하여야 하는 경우" "L009592.A34.P2" w p) ∨ (OT.evaluative "증거인멸 등으로 검사목적을 달성할 수 없다고 인정하는 경우" "L009592.A34.P2" w p)) }
 
@@ -2597,7 +2591,7 @@ def A34.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, y, v) => («공무원» w x)
     --| 조건: -
-    cond := fun w (x, y, v) => («제1항출입검사» w x)
+    cond := fun w (x, y, v) => («□출입검사» (.ref "L009592.A34.P1") w x)
     --| 행위: 증표지님 (x 가 권한을 표시하는 증표 y 를 지님), 증표제시 (x 가 증표 y 를 상대 z 에게 내보임)
     act := fun w (x, y, v) => (∃ e : Entity, ((«증표지님» w e v) ∧ Sym.«행위자» w e x ∧ («증표제시» w e v y) ∧ Sym.«상대방» w e y)) }
 
@@ -2855,7 +2849,7 @@ def A42.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사 (시·도지사)
     subject := fun w (x, y, e) => (∃ b : Entity, ((«시도지사» w b) ∧ Sym.«행위자» w x b))
     --| 조건: 제2항위반 (x 가 제42조제2항을 위반함)
-    cond := fun w (x, y, e) => (∃ c : Entity, («제2항위반» w y c))
+    cond := fun w (x, y, e) => (∃ c : Entity, («□위반» (.ref "L009592.A42.P2") w y c))
     --| 행위: 갱신또는납부명령 (시ㆍ도지사 x 가 상대 y 에게 계약 갱신 또는 분담금 납부를 명한다)
     act := fun w (x, y, e) => (∃ e : Entity, («갱신또는납부명령» w e x y)) }
 
@@ -2867,7 +2861,7 @@ def A43.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 시도지사 (시·도지사)
     subject := fun w (x, i, y, k) => («시도지사» w x)
     --| 조건: 이행보증조치 (x 가 사건 e 로 방치폐기물 처리이행보증 조치를 한 것), 부도허가취소영업중단 (x 가 부도 또는 허가취소로 영업활동이 중단된 상태), 임시보관장소승인취소 (임시보관장소의 승인이 취소된 상태), 불가피조업중단90일이상 (x 가 불가피한 사유로 90일 이상 조업을 중단한 상태)
-    cond := fun w (x, i, y, k) => (∃ z : Entity, ((«이행보증조치» w z y) ∧ ((«부도허가취소영업중단» w y i) ∨ («임시보관장소승인취소» w k) ∨ («불가피조업중단90일이상» w y i))))
+    cond := fun w (x, i, y, k) => (∃ z : Entity, ((«이행보증조치» w z y) ∧ ((«부도허가취소영업중단» w y i) ∨ («임시보관장소승인취소» w k) ∨ («불가피조업중단□» (.bound .ge (.period { days := 90 })) w y i))))
     --| 행위: 방치폐기물처리명령 (시ㆍ도지사 x 가 처리업자 y 에게 기간을 정하여 방치폐기물 처리를 명하는 사건)
     act := fun w (x, i, y, k) => (∃ e : Entity, ((«방치폐기물처리명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i)) }
 
@@ -3578,7 +3572,8 @@ def A62.I1 : SanctionB :=
     --| 부과 요건: 처리업영업행위 (x 가 건설폐기물 처리업의 영업행위 i 를 하다), 건설폐기물처리업 (x 는 건설폐기물 수집·운반업 또는 중간처리업), 허가받음 (x 가 사건 e 로 제21조제3항 허가를 받았다)
     trigger := fun w x => (∃ i : Entity, ((«처리업영업행위» w x i) ∧ («건설폐기물처리업» w i) ∧ ¬ («허가받음» w x i)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 건설폐기물의 재활용촉진에 관한 법률 · L009592.A62.I2 · 형벌 (필수, 법원)
 def A62.I2 : SanctionB :=
@@ -3588,7 +3583,8 @@ def A62.I2 : SanctionB :=
     --| 부과 요건: 부정방법허가 (x 가 거짓이나 그 밖의 부정한 방법으로 대상 i 의 허가를 받다), 건설폐기물처리업 (x 는 건설폐기물 수집·운반업 또는 중간처리업)
     trigger := fun w x => (∃ i : Entity, ((«부정방법허가» w x i) ∧ («건설폐기물처리업» w i)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 건설폐기물의 재활용촉진에 관한 법률 · L009592.A64 · 형벌 (필수, 법원)
 def A64 : SanctionB :=

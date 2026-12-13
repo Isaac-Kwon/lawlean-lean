@@ -74,6 +74,9 @@ opaque «협의» : World → Entity → Prop
 opaque «형법적용대상/1» : World → Entity → Prop
 opaque «회신/1» : World → Entity → Prop
 
+opaque «□과태료» : Quantity.Value → World → Entity → Prop
+opaque «열람기간□» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -93,8 +96,6 @@ opaque «전기사업용설비» : World → Entity → Prop
 opaque «부대시설» : World → Entity → Prop
 
 opaque «주요송전변전설비계획포함» : World → Entity → Prop
-
-opaque «34만5천볼트이상» : World → Entity → Prop
 
 opaque «국가기간전력망설비지정» : World → Entity → Prop
 
@@ -305,8 +306,6 @@ opaque «공고» : World → Entity → Entity → Prop
 opaque «통지» : World → Entity → Entity → Prop
 
 opaque «열람가능» : World → Entity → Entity → Prop
-
-opaque «열람기간14일이상» : World → Entity → Prop
 
 opaque «주민등의견청취» : World → Entity → Entity → Prop
 
@@ -738,8 +737,6 @@ opaque «조사측량방해» : World → Entity → Entity → Prop
 
 opaque «과태료부과» : World → Entity → Entity → Prop
 
-opaque «제1항과태료» : World → Entity → Prop
-
 opaque «과태료부과징수권한자» : World → Entity → Prop
 
 --| 국가기간 전력망 확충 특별법 · L014860.A2.I1 · 정의 «송전변전설비»
@@ -748,7 +745,7 @@ def «송전변전설비» : World → Entity → Prop :=
 
 --| 국가기간 전력망 확충 특별법 · L014860.A2.I2 · 정의 «국가기간전력망설비»
 def «국가기간전력망설비» : World → Entity → Prop :=
-  fun w x => ((«송전변전설비» w x) ∧ («주요송전변전설비계획포함» w x) ∧ («34만5천볼트이상» w x) ∧ («국가기간전력망설비지정» w x))
+  fun w x => ((«송전변전설비» w x) ∧ («주요송전변전설비계획포함» w x) ∧ (Quantity.denotes w x (.bound .ge (.amount (mkRat 345000 1) "V"))) ∧ («국가기간전력망설비지정» w x))
 
 --| 국가기간 전력망 확충 특별법 · L014860.A2.I3 · 정의 «개발사업»
 def «개발사업» : World → Entity → Prop :=
@@ -1380,7 +1377,7 @@ def A12.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공고또는통지 (x 는 제1항에 따른 공고 또는 통지 행위)
     cond := fun w (x, e, c) => ((«공고또는통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)
     --| 행위: 열람가능 (사건 e 는 내용 c 를 일반인이 열람할 수 있게 하는 행위), 열람기간14일이상 (x 는 열람기간이 14일 이상인 기간)
-    act := fun w (x, e, c) => ((«열람가능» w e c) ∧ («열람기간14일이상» w c)) }
+    act := fun w (x, e, c) => ((«열람가능» w e c) ∧ («열람기간□» (.bound .ge (.period { days := 14 })) w c)) }
 
 --| 국가기간 전력망 확충 특별법 · L014860.A12.P2 · 규범 N4 (obligation)
 def A12.N4 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2007,7 +2004,7 @@ def A33.N2 : NormB (Entity × Entity) :=
     --| 주체: 과태료부과징수권한자 (x 는 과태료를 부과·징수하는 기후에너지환경부장관)
     subject := fun w (x, f) => («과태료부과징수권한자» w x)
     --| 조건: 제1항과태료 (x 는 제33조제1항에 따른 과태료)
-    cond := fun w (x, f) => («제1항과태료» w f)
+    cond := fun w (x, f) => («□과태료» (.ref "L014860.A33.P1") w f)
     --| 행위: 과태료부과 (사건 e 로 개체 x 에게 과태료 f 를 부과함)
     act := fun w (x, f) => (∃ e : Entity, ((«과태료부과» w e f) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f)) }
 
@@ -2019,7 +2016,8 @@ def A32.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A26.N1 w (x, i, e)))
     capOk := fun w x m => ((∃ c : Entity, ((«위반행위이익» w x c) ∧ (∃ auto16 : Entity, ((«수5» w auto16) ∧ («이익수량» w c auto16))))) → m ≤ 1000000000)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 }))), ("형벌", (.bound .ge (.times (mkRat 3 1)))), ("형벌", (.bound .le (.times (mkRat 5 1))))] }
 
 --| 국가기간 전력망 확충 특별법 · L014860.A33.P1 · 과태료 (필수, 기후에너지환경부장관)
 def A33.P1 : SanctionB :=
@@ -2029,7 +2027,8 @@ def A33.P1 : SanctionB :=
     --| 부과 요건: 조사측량방해 (사건 e 로 x 가 제10조에 따른 사업시행자의 조사 또는 측량 행위를 거부하거나 방해함)
     trigger := fun w x => (∃ e : Entity, («조사측량방해» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 국가기간 전력망 확충 특별법 · L014860 · 간주 «재해영향평가 협의가 완료된 것»
 def A16.P2 : Deeming :=

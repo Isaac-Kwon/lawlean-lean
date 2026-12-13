@@ -50,6 +50,10 @@ opaque «파기/1» : World → Entity → Prop
 opaque «판정결과» : World → Entity → Entity → Prop
 opaque «판정결과통지» : World → Entity → Entity → Prop
 
+opaque «□각호개인정보» : Quantity.Value → World → Entity → Prop
+opaque «보존기간□» : Quantity.Value → World → Entity → Prop
+opaque «이직후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «진폐» : World → Entity → Prop
 
 opaque «유증» : World → Entity → Prop
@@ -195,8 +199,6 @@ opaque «건강진단실시» : World → Entity → Entity → Prop
 opaque «고용노동부령기간» : World → Entity → Prop
 def «고용노동부령기간».delegated : Delegated Unit :=
   { src := "", instrument := "고용노동부령", what := "분진작업 종사 기간 기준" }
-
-opaque «이직후1년이내» : World → Entity → Entity → Prop
 
 opaque «건강진단받다» : World → Entity → Entity → Prop
 
@@ -409,8 +411,6 @@ opaque «정하다» : World → Entity → Entity → Prop
 
 opaque «세부사항» : World → Entity → Prop
 
-opaque «제24조의2제1항각호개인정보» : World → Entity → Prop
-
 opaque «고용노동부장관위임기관담당» : World → Entity → Entity → Prop
 
 opaque «손해» : World → Entity → Prop
@@ -453,8 +453,6 @@ opaque «서류» : World → Entity → Prop
 
 opaque «보존사건» : World → Entity → Entity → Prop
 
-opaque «보존기간7년» : World → Entity → Prop
-
 opaque «이법시행» : World → Entity → Prop
 
 opaque «장관요구» : World → Entity → Entity → Prop
@@ -494,8 +492,6 @@ opaque «형» : World → Entity → Prop
 opaque «공단임직원» : World → Entity → Prop
 
 opaque «벌칙대상규정» : World → Entity → Prop
-
-opaque «제24조의3제6항위반» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
 
@@ -613,7 +609,7 @@ def A10.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 건강진단실시채용 (사건 e 로 개체 y 에 대해 채용 시 건강진단을 실시한다), 취업전 (사건 e 가 근로자 y 의 취업 이전이다)
     act := fun w (x, y, e) => (∃ e : Entity, ((«건강진단실시채용» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («취업전» w e y)))
     --| 면제: 검사항목포함건강진단 (y 는 채용 시 검사항목을 포함하는 건강진단을 받았다), 6개월경과 (6개월이 지나지 아니하고), 건강진단결과서류제출 (사건 e 로 y 가 건강진단결과를 기재한 서류를 제출한다)
-    exempt := fun w (x, y, e) => (∃ a : Entity, ((«검사항목포함건강진단» w y a) ∧ (Sym.evaluative2 "6개월이 지나지 아니하고" "L000127.A10.P1" w a y) ∧ (∃ e : Entity, («건강진단결과서류제출» w e y)))) }
+    exempt := fun w (x, y, e) => (∃ a : Entity, ((«검사항목포함건강진단» w y a) ∧ (Quantity.span .ge ({ months := 6 }) w a y) ∧ (∃ e : Entity, («건강진단결과서류제출» w e y)))) }
 
 --| 진폐의 예방과 진폐근로자의 보호 등에 관한 법률 · L000127.A11.P1 · 규범 N1 (obligation)
 --| 매년 1회 이상 빈도는 식에 반영하지 않음; 면제 단서 포함
@@ -653,7 +649,7 @@ def A13.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 이직자건강진단 (e 는 이직자 건강진단의 실시이다), 건강진단실시 (e 는 개체 y 에 대한 건강진단 실시 사건이다)
     act := fun w (x, y, i, a) => (∃ e : Entity, ((«이직자건강진단» w e) ∧ («건강진단실시» w e y) ∧ Sym.«행위자» w e x))
     --| 면제: 정기임시건강진단수검 (x 가 제11조 또는 제12조에 따른 정기 또는 임시 건강진단을 받았다), 이직후1년이내 (정기 또는 임시 건강진단 이후 이직까지의 기간이 1년 이내이다)
-    exempt := fun w (x, y, i, a) => (∃ c2 : Entity, ((«정기임시건강진단수검» w y c2) ∧ («이직후1년이내» w y i))) }
+    exempt := fun w (x, y, i, a) => (∃ c2 : Entity, ((«정기임시건강진단수검» w y c2) ∧ («이직후□» (.bound .le (.period { years := 1 })) w y i))) }
 
 --| 진폐의 예방과 진폐근로자의 보호 등에 관한 법률 · L000127.A14 · 규범 N1 (obligation)
 --| 제10조·제12조 건강진단 대상으로 한정; 예외는 대통령령 위임
@@ -1065,7 +1061,7 @@ def A24_3.N5 : NormB (Entity × Entity) :=
     --| 주체: 고용노동부장관위임기관담당 (y 는 고용노동부장관 또는 위임받은 기관에서 진폐위로금 지급 업무를 담당하는 자)
     subject := fun w (x, i) => (∃ z : Entity, («고용노동부장관위임기관담당» w x z))
     --| 조건: 제24조의2제1항각호개인정보 (i 는 제24조의2제1항 각 호의 개인정보), 취급승인 (장 z 가 y 에게 개인정보 취급승인을 한다)
-    cond := fun w (x, i) => ((«제24조의2제1항각호개인정보» w i) ∧ (∃ z : Entity, («취급승인» w z x)))
+    cond := fun w (x, i) => ((«□각호개인정보» (.ref "L000127.A24_2.P1") w i) ∧ (∃ z : Entity, («취급승인» w z x)))
     --| 행위: 취급 (x 가 개인정보 i 를 취급한다)
     act := fun w (x, i) => (∃ e : Entity, ((«취급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1150,7 +1146,7 @@ def A30.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 건강진단결과기록 (x 는 제10조부터 제12조까지의 규정에 따른 건강진단 결과의 기록), 흉부엑스선사진 (x 는 흉부 엑스선 사진), 작업전환지시기록 (x 는 제21조제2항에 따른 고용노동부장관의 작업전환조치 지시와 처리 결과에 관한 서류), 서류 (x 는 보존 대상 서류)
     cond := fun w (x, i, e) => (((«건강진단결과기록» w i) ∨ («흉부엑스선사진» w i) ∨ («작업전환지시기록» w i)) ∧ («서류» w i))
     --| 행위: 보존사건 (사건 e 는 개체 y 를 7년간 보존하는 행위), 보존기간7년 (사건 e 의 보존 기간이 7년임)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«보존사건/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («보존기간7년» w e)))
+    act := fun w (x, i, e) => (∃ e : Entity, ((«보존사건/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («보존기간□» (.period { years := 7 }) w e)))
     --| 면제: 흉부엑스선사진 (x 는 흉부 엑스선 사진), 건강진단기관보존중 (의료 관계 법령에 따라 건강진단기관이 흉부 엑스선 사진을 보존하고 있는 상태)
     exempt := fun w (x, i, e) => ((«흉부엑스선사진» w i) ∧ (OT.evaluative "의료 관계 법령에 따라 건강진단기관이 보존하고 있는 동안" "L000127.A30" w i)) }
 
@@ -1266,7 +1262,8 @@ def A34.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A16.N1 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 진폐의 예방과 진폐근로자의 보호 등에 관한 법률 · L000127.A34.I3 · 벌금 (필수, 법원)
 def A34.I3 : SanctionB :=
@@ -1276,7 +1273,8 @@ def A34.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A21.N3 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 진폐의 예방과 진폐근로자의 보호 등에 관한 법률 · L000127.A30 · 간주 «사업주가 보존하고 있는 것»
 def A30.P1.S2 : Deeming :=

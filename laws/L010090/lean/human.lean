@@ -43,7 +43,6 @@ opaque «자체평가실시/1» : World → Entity → Prop
 opaque «자체평가실시계획수립/1» : World → Entity → Prop
 opaque «장» : World → Entity → Entity → Prop
 opaque «점검/1» : World → Entity → Prop
-opaque «제1항에따름» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -67,6 +66,9 @@ opaque «확산/1» : World → Entity → Prop
 opaque «활동» : World → Entity → Prop
 opaque «활용가능» : World → Entity → Prop
 opaque «효율추진필요» : World → Entity → Entity → Prop
+
+opaque «□에따름» : Quantity.Value → World → Entity → Prop
+opaque «종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «상호» : World → Entity → Entity → Prop
 
@@ -333,8 +335,6 @@ opaque «정하다» : World → Entity → Entity → Prop
 opaque «사업화» : World → Entity → Prop
 
 opaque «기술이전» : World → Entity → Prop
-
-opaque «관계제1항대상» : World → Entity → Prop
 
 opaque «지방자치단체» : World → Entity → Prop
 
@@ -848,7 +848,7 @@ def A5.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙행정기관장 (x 는 관계 중앙행정기관의 장), 연구회 (x 는 연구회)
     subject := fun w (x, a, p) => ((«중앙행정기관장» w x) ∨ («연구회» w x))
     --| 조건: 기관운영계획 (x 는 기관운영계획), 연구사업계획 (x 는 연구사업계획), 수립 (x 가 y 를 수립한다)
-    cond := fun w (x, a, p) => (∃ p : Entity, (((«기관운영계획» w p) ∨ («연구사업계획» w p)) ∧ («수립» w a p) ∧ Sym.«행위자» w a x ∧ («제1항에따름» w p)))
+    cond := fun w (x, a, p) => (∃ p : Entity, (((«기관운영계획» w p) ∨ («연구사업계획» w p)) ∧ («수립» w a p) ∧ Sym.«행위자» w a x ∧ («□에따름» (.ref "L010090.A5.P1") w p)))
     --| 행위: 의견청취 (사건 e 에서 x 가 y 의 의견을 듣는다), 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
     act := fun w (x, a, p) => (∃ e : Entity, ((«의견청취/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto17 : Entity, ((«과학기술정보통신부장관» w auto17) ∧ Sym.«상대방» w e auto17)))) }
 
@@ -1430,7 +1430,7 @@ def A19.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 중앙행정기관장 (x 는 관계 중앙행정기관의 장)
     subject := fun w (x, k, c, a) => («중앙행정기관장» w x)
     --| 조건: 연구개발사업 (x 는 연구개발사업), 종료 (x 는 종료된 사업), 종료후5년이내 (사건 a 가 종료 시점 이후 5년 이내에 일어남)
-    cond := fun w (x, k, c, a) => ((«연구개발사업» w k) ∧ («종료» w k) ∧ (Sym.evaluative2 "종료된 이후 5년 이내에" "L010090.A19.P2" w a k))
+    cond := fun w (x, k, c, a) => ((«연구개발사업» w k) ∧ («종료» w k) ∧ («종료후□» (.bound .le (.period { years := 5 })) w a k))
     --| 행위: 실시 (x 가 y 를 실시한다), 효과성분석 (c 는 사업 k 에 대한 효과성 분석)
     act := fun w (x, k, c, a) => (∃ e : Entity, ((«실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («효과성분석» w c k))) }
 

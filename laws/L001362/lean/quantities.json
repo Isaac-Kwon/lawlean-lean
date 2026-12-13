@@ -1,0 +1,223 @@
+{
+ "counts": {
+  "typed": 11,
+  "typed_denotes": 2,
+  "typed_generic": 8,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "공고일후14일",
+   "owner": "A15.N3",
+   "src": "L001362.A15.P3",
+   "status": "typed",
+   "stem": "공고일후□",
+   "values": [
+    {
+     "days": 14,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "10일전",
+   "owner": "A21.N8",
+   "src": "L001362.A21.P2",
+   "status": "typed",
+   "stem": "□전",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일이상",
+   "owner": "A21.N10",
+   "src": "L001362.A21.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "90일이내",
+   "owner": "A27_2.N2",
+   "src": "L001362.A27_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "수량2이상",
+   "owner": "A28.N2",
+   "reason": "digits not understood: '2'",
+   "src": "L001362.A28.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일이상",
+   "owner": "A35.N3",
+   "src": "L001362.A35.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "무산횟수3회이상",
+   "owner": "A38_2.N2",
+   "src": "L001362.A38_2.P2",
+   "status": "typed",
+   "stem": "무산횟수□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 3,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제22조2항1호공청회",
+   "owner": "A38_2.N2",
+   "src": "L001362.A38_2.P2",
+   "status": "typed",
+   "stem": "□공청회",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001362.A22.P2.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제22조2항3호공청회",
+   "owner": "A38_2.N2",
+   "src": "L001362.A38_2.P2",
+   "status": "typed",
+   "stem": "□공청회",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001362.A22.P2.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항예고",
+   "owner": "A42.N5",
+   "src": "L001362.A42.P4",
+   "status": "typed",
+   "stem": "□예고",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001362.A42.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간20일이상",
+   "owner": "A46.N3",
+   "src": "L001362.A46.P3",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 20,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간10일이상",
+   "owner": "A46.N5",
+   "src": "L001362.A46.P4",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -139,9 +139,6 @@ opaque «재정지원/1» : World → Entity → Prop
 opaque «전문성·신뢰성확보» : World → Entity → Prop
 opaque «정부외의자» : World → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
-opaque «제47조제1호죄» : World → Entity → Entity → Prop
-opaque «제48조제1호죄» : World → Entity → Entity → Prop
-opaque «제48조제2호죄» : World → Entity → Entity → Prop
 opaque «제공/3» : World → Entity → Entity → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제정또는개정/1» : World → Entity → Prop
@@ -192,6 +189,15 @@ opaque «확인/3» : World → Entity → Entity → Entity → Prop
 opaque «활동» : World → Entity → Prop
 opaque «회계연도마다» : World → Entity → Prop
 opaque «회장선출» : World → Entity → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□금지행위도박자» : Quantity.Value → World → Entity → Prop
+opaque «□위반자» : Quantity.Value → World → Entity → Prop
+opaque «□위반행위» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «처벌□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민체육진흥» : World → Entity → Prop
 
@@ -1218,8 +1224,6 @@ opaque «계정관리기관» : World → Entity → Prop
 
 opaque «국유공유재산» : World → Entity → Prop
 
-opaque «제5호경우» : World → Entity → Prop
-
 opaque «투자분인정» : World → Entity → Entity → Prop
 
 opaque «장관» : World → Entity → Prop
@@ -1584,16 +1588,6 @@ opaque «신고» : World → Entity → Entity → Prop
 
 opaque «고발행위» : World → Entity → Entity → Prop
 
-opaque «제6조의2위반행위» : World → Entity → Prop
-
-opaque «제14조의3위반자» : World → Entity → Prop
-
-opaque «제26조위반자» : World → Entity → Prop
-
-opaque «제26조금지행위도박자» : World → Entity → Prop
-
-opaque «제30조위반자» : World → Entity → Prop
-
 opaque «공정시행방해자» : World → Entity → Prop
 
 opaque «포상금지급기준» : World → Entity → Prop
@@ -1650,13 +1644,7 @@ opaque «의제공무원» : World → Entity → Prop
 
 opaque «학교학생선수» : World → Entity → Prop
 
-opaque «제14조의3위반행위» : World → Entity → Prop
-
 opaque «처벌대상자» : World → Entity → Prop
-
-opaque «위반제6조의2제1항» : World → Entity → Prop
-
-opaque «위반제18조의10제3항» : World → Entity → Prop
 
 opaque «물건» : World → Entity → Prop
 
@@ -1672,13 +1660,9 @@ opaque «유사행위기기소지» : World → Entity → Entity → Prop
 
 opaque «재물취득» : World → Entity → Entity → Prop
 
-opaque «처벌제47조2호» : World → Entity → Prop
-
 opaque «부정취득재물» : World → Entity → Prop
 
 opaque «위반금품이익취득» : World → Entity → Entity → Prop
-
-opaque «제49조의2위반자» : World → Entity → Prop
 
 opaque «가액» : World → Entity → Prop
 
@@ -2080,9 +2064,9 @@ def A8.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 행정구역 (x 는 행정구역 단위), 체육대회 (x 는 체육대회)
     cond := fun w (x, i, c) => ((«행정구역» w i) ∧ («체육대회» w c))
     --| 행위: 개최 (사건 e 가 체육대회 c 를 직접 개최하는 행위), 연1회이상 (연 1회 이상)
-    act := fun w (x, i, c) => (∃ e : Entity, ((«개최» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Sym.evaluative2 "연 1회 이상" "L001605.A8.P2" w e i)))
+    act := fun w (x, i, c) => (∃ e : Entity, ((«개최» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («□» (.bound .ge (.freq 1 { years := 1 })) w e i)))
     --| 대체 이행: 체육단체개최지원 (사건 e 가 체육단체 y 로 하여금 체육대회 c 를 개최하도록 지원하는 행위), 연1회이상 (연 1회 이상)
-    alt := fun w (x, i, c) => (∃ e y : Entity, ((«체육단체개최지원» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Sym.evaluative2 "연 1회 이상" "L001605.A8.P2" w e i))) }
+    alt := fun w (x, i, c) => (∃ e y : Entity, ((«체육단체개최지원» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («□» (.bound .ge (.freq 1 { years := 1 })) w e i))) }
 
 --| 국민체육진흥법 · L001605.A8.P3 · 규범 N3 (obligation)
 def A8.N3 : NormB (Entity × Entity) :=
@@ -2093,7 +2077,7 @@ def A8.N3 : NormB (Entity × Entity) :=
     --| 조건: 직장인체육대회 (x 는 직장인 체육대회)
     cond := fun w (x, c) => («직장인체육대회» w c)
     --| 행위: 개최 (사건 e 가 체육대회 c 를 직접 개최하는 행위), 연1회이상 (연 1회 이상)
-    act := fun w (x, c) => (∃ e : Entity, ((«개최» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Sym.evaluative2 "연 1회 이상" "L001605.A8.P2" w e c))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«개최» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («□» (.bound .ge (.freq 1 { years := 1 })) w e c))) }
 
 --| 국민체육진흥법 · L001605.A9 · 규범 N1 (obligation)
 --| 대상 학생은 ∀ y. 학생(y,x) 로 볼 수 있으나 원문은 조치의 목적으로 기술됨
@@ -2998,7 +2982,7 @@ def A14_4.N1 : NormB (Entity × Entity) :=
     --| 주체: 지방체육회 (지방체육회), 지방장애인체육회 (지방장애인체육회), 경기단체 (x 는 특정 경기 종목 활동을 목적으로 설립되고 대한체육회 등에 가맹된 법인·단체 또는 지정된 프로스포츠 단체)
     subject := fun w (x, y) => ((«대한체육회» w x) ∨ («지방체육회» w x) ∨ («대한장애인체육회» w x) ∨ («지방장애인체육회» w x) ∨ («경기단체» w x))
     --| 조건: 전문체육선수등 (전문체육에 해당하는 운동경기의 선수·감독·코치·심판 및 경기단체의 임직원), 유죄확정 (개체 y 에 대해 판결 a 로 유죄판결이 확정되었다)
-    cond := fun w (x, y) => ((«전문체육선수등» w y) ∧ (∃ k : Entity, ((«제47조제1호죄» w k y) ∨ («제48조제1호죄» w k y) ∨ («제48조제2호죄» w k y))) ∧ («유죄확정/1» w y))
+    cond := fun w (x, y) => ((«전문체육선수등» w y) ∧ (∃ k : Entity, ((«□죄» (.ref "L001605.A47.I1") w k y) ∨ («□죄» (.ref "L001605.A48.I1") w k y) ∨ («□죄» (.ref "L001605.A48.I2") w k y))) ∧ («유죄확정/1» w y))
     --| 행위: 출전금지조치 (e 는 행위자 x 가 대상 y(전문체육선수등)의 각종 운동경기대회 출전 등 활동을 할 수 없도록 필요한 조치를 하는 사건)
     act := fun w (x, y) => (∃ e : Entity, ((«출전금지조치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -3906,7 +3890,7 @@ def A22.N6 : NormB (Entity × Entity) :=
     --| 행위: 출연 (c 는 계정관리기관이 기금·사업에 재원·재산을 출연하는 행위), 출자 (c 는 계정관리기관이 기금·사업에 재원·재산을 출자하는 행위)
     act := fun w (x, k) => (∃ e : Entity, ((«출연/1» w e) ∨ ((«출자/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)))
     --| 면제: 제5호경우 (x 는 제4항 제5호(스포츠산업 진흥법 제16조 조합·회사)에 해당하는 경우), 투자분인정 (x 는 문화체육관광부장관이 스포츠산업에 대한 투자분을 인정한 상태), 장관 (x 는 문화체육관광부장관)
-    exempt := fun w (x, k) => ((«제5호경우» w k) ∧ ¬ (∃ auto35 : Entity, ((«장관» w auto35) ∧ («투자분인정» w k auto35)))) }
+    exempt := fun w (x, k) => ((«□경우» (.ref "L001605.A22.P4.I5") w k) ∧ ¬ (∃ auto35 : Entity, ((«장관» w auto35) ∧ («투자분인정» w k auto35)))) }
 
 --| 국민체육진흥법 · L001605.A22_2.P1 · 규범 N1 (power)
 --| 대통령령 위임 자료 목록은 vocab(자료)로 표시
@@ -3954,7 +3938,7 @@ def A22_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기금사용성과 (c 는 전년도 제22조 사업에 대한 국민체육진흥계정 사용의 성과), 성과측정평가 (x 가 사건 a 에서 사용 성과를 측정·평가한다)
     cond := fun w (x, a, c) => ((«기금사용성과» w c x) ∧ («성과측정평가» w a x))
     --| 행위: 성과평가결과 (c 는 성과평가 결과이다 (x 가 확정·반영 대상)), 매년3월말까지 (매년 3월 말까지)
-    act := fun w (x, a, c) => (∃ e : Entity, ((«성과평가결과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Sym.timely "매년 3월 말까지" "L001605.A22_3.P1" w a e))) }
+    act := fun w (x, a, c) => (∃ e : Entity, ((«성과평가결과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («매년□» (.bound .le (.dayOfYear 3 0)) w a e))) }
 
 --| 국민체육진흥법 · L001605.A22_3.P2 · 규범 N2 (permission)
 def A22_3.N2 : NormB (Entity × Entity × Entity) :=
@@ -4632,7 +4616,7 @@ def A45_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, y, e) => («문화체육관광부장관» w x)
     --| 조건: 제6조의2위반행위 (x 는 제6조의2제1항 각 호의 행위를 한 자), 신고 (x 가 y 를 신고기관·수사기관·관계행정기관 등에 신고함), 예산범위 (예산의 범위에서)
-    cond := fun w (x, y, e) => (∃ z : Entity, ((«제6조의2위반행위» w z) ∧ («신고» w e y) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e z ∧ (OT.evaluative "예산의 범위에서" "" w e)))
+    cond := fun w (x, y, e) => (∃ z : Entity, ((«□위반행위» (.ref "L001605.A6_2") w z) ∧ («신고» w e y) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e z ∧ (OT.evaluative "예산의 범위에서" "" w e)))
     --| 행위: 포상금지급 (x 가 사건 e 로 y 에게 포상금을 지급함 (재량))
     act := fun w (x, y, e) => (∃ c : Entity, ((«포상금지급/1» w c) ∧ Sym.«행위자» w c x ∧ Sym.«상대방» w c y ∧ Sym.«내용» w c e))
     --| 면제: 포상금지급재량
@@ -4645,7 +4629,7 @@ def A45_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 진흥공단 (x 는 국민체육진흥법상 국민체육진흥공단)
     subject := fun w (x, y, e) => («진흥공단» w x)
     --| 조건: 신고 (x 가 y 를 신고기관·수사기관·관계행정기관 등에 신고함), 제14조의3위반자 (x 는 제14조의3제1항을 위반하여 재물·재산상 이익을 받은 전문체육선수등(학교 학생선수 제외)), 제26조위반자 (x 는 제26조제1항 또는 제2항을 위반한 자), 제26조금지행위도박자 (x 는 제26조제1항에서 금지하는 행위를 이용하여 도박을 한 자), 제30조위반자 (x 는 제30조제1항 또는 제2항을 위반한 자), 공정시행방해자 (x 는 속임수나 위력을 사용하여 체육진흥투표권 발행 대상 운동경기의 공정한 시행을 방해한 자)
-    cond := fun w (x, y, e) => (∃ z : Entity, ((«신고» w e y) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e z ∧ ((«제14조의3위반자» w z) ∨ («제26조위반자» w z) ∨ («제26조금지행위도박자» w z) ∨ («제30조위반자» w z) ∨ («공정시행방해자» w z))))
+    cond := fun w (x, y, e) => (∃ z : Entity, ((«신고» w e y) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e z ∧ ((«□위반자» (.ref "L001605.A14_3") w z) ∨ («□위반자» (.ref "L001605.A26") w z) ∨ («□금지행위도박자» (.ref "L001605.A26") w z) ∨ («□위반자» (.ref "L001605.A30") w z) ∨ («공정시행방해자» w z))))
     --| 행위: 포상금지급 (x 가 사건 e 로 y 에게 포상금을 지급함 (재량))
     act := fun w (x, y, e) => (∃ c : Entity, ((«포상금지급/1» w c) ∧ Sym.«행위자» w c x ∧ Sym.«상대방» w c y ∧ Sym.«내용» w c e)) }
 
@@ -4716,7 +4700,7 @@ def A51.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001605.A51.P1"
     kind := .constitutive
     --| 주체: 처벌제47조2호 (x 는 제47조제2호에 따라 처벌받은 자)
-    subject := fun w (x, i, e) => («처벌제47조2호» w x)
+    subject := fun w (x, i, e) => («처벌□» (.ref "L001605.A47.I2") w x)
     --| 조건: 유사행위기기소지 (사건 e 에서 x 가 유사행위용 기기·장치 물건 y 를 소유·소지함), 물건 (x 는 물건 (유체물 및 전기 기타 관리할 수 있는 자연력))
     cond := fun w (x, i, e) => ((«유사행위기기소지» w e i) ∧ Sym.«행위자» w e x ∧ («물건» w i))
     --| 행위: 몰수가능 (x 는 몰수 대상 물건이다)
@@ -4749,7 +4733,7 @@ def A51.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L001605.A51.P4"
     kind := .permission
     --| 주체: 제49조의2위반자 (x 는 제49조의2제1호에 해당하는 자)
-    subject := fun w (x, i, e) => («제49조의2위반자» w x)
+    subject := fun w (x, i, e) => («□위반자» (.ref "L001605.A49_2") w x)
     --| 조건: 위반금품이익취득 (사건 e 에서 x 가 위반행위와 관련하여 금품·이익 y 를 취득함)
     cond := fun w (x, i, e) => ((«위반금품이익취득» w e i) ∧ Sym.«행위자» w e x)
     --| 행위: 몰수가능 (x 는 몰수 대상 물건이다)
@@ -4760,7 +4744,7 @@ def A51.N5 : NormB (Entity × Entity × Entity) :=
   { src := "L001605.A51.P4"
     kind := .permission
     --| 주체: 제49조의2위반자 (x 는 제49조의2제1호에 해당하는 자)
-    subject := fun w (x, i, g) => («제49조의2위반자» w x)
+    subject := fun w (x, i, g) => («□위반자» (.ref "L001605.A49_2") w x)
     --| 조건: 위반금품이익취득 (사건 e 에서 x 가 위반행위와 관련하여 금품·이익 y 를 취득함)
     cond := fun w (x, i, g) => (∃ e : Entity, ((«위반금품이익취득» w e i) ∧ («몰수불가능» w i)))
     --| 행위: 추징가능 (x 는 추징 대상 가액이다)
@@ -4814,17 +4798,19 @@ def A47.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A14_3.N1 w (x, i, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 국민체육진흥법 · L001605.A47.I2 · 형벌 (필수, 법원)
 def A47.I2 : SanctionB :=
   { src := "L001605.A47.I2", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 제26조위반자 (x 는 제26조제1항 또는 제2항을 위반한 자)
-    subject := fun w x => («제26조위반자» w x)
+    subject := fun w x => («□위반자» (.ref "L001605.A26") w x)
     --| 부과 요건: 제26조위반자 (x 는 제26조제1항 또는 제2항을 위반한 자)
-    trigger := fun w x => («제26조위반자» w x)
+    trigger := fun w x => («□위반자» (.ref "L001605.A26") w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 국민체육진흥법 · L001605.A49.I1 · 형벌 (필수, 법원)
 def A49.I1 : SanctionB :=
@@ -4834,7 +4820,8 @@ def A49.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i : Entity, (Sym.NormB.violatedBy A26.N1 w (x, i, a)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국민체육진흥법 · L001605.A55.P1.I2 · 과태료 (필수, 문화체육관광부장관|지방자치단체장)
 def A55.P1.I2 : SanctionB :=
@@ -4844,7 +4831,8 @@ def A55.P1.I2 : SanctionB :=
     --| 부과 요건: 정당한사유없음 (정당한 사유 없이), 보완요구 (e 는 x 가 안전관리계획에 대해 보완을 요구하는 사건), 이행 (x 는 채무 y 의 이행 행위)
     trigger := fun w x => (∃ e : Entity, ((OT.evaluative "정당한 사유 없이" "L001605.A13_2.P2" w x) ∧ («보완요구» w e x) ∧ ¬ («이행» w x e)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 국민체육진흥법 · L001605.A55.P1.I3 · 과태료 (필수, 문화체육관광부장관|지방자치단체장)
 def A55.P1.I3 : SanctionB :=
@@ -4854,7 +4842,8 @@ def A55.P1.I3 : SanctionB :=
     --| 부과 요건: 징계정보시스템자료요청 (c 는 징계정보시스템 구축을 위하여 요청된 자료), 징계정보게재 (c 는 징계 관련 정보), 게재 (사건 e 에서 x 가 징계 관련 정보 c 를 징계정보시스템에 게재함), 거짓 (c 는 사실과 다른 자료 또는 정보)
     trigger := fun w x => (∃ c : Entity, (((«징계정보시스템자료요청» w c x) ∧ ¬ («제출/2» w x c)) ∨ ((«징계정보게재» w c x) ∧ ¬ («게재» w x c)) ∨ ((«징계정보게재» w c x) ∧ («거짓» w c))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 국민체육진흥법 · L001605.A55.P1.I4 · 과태료 (필수, 문화체육관광부장관|지방자치단체장)
 def A55.P1.I4 : SanctionB :=
@@ -4864,7 +4853,8 @@ def A55.P1.I4 : SanctionB :=
     --| 부과 요건: 관계자료 (c 는 관계 서류·장부·사업보고서 등 자료 또는 그 사본), 거짓 (c 는 사실과 다른 자료 또는 정보), 출입조사 (사건 e 로 관계 공무원이 시설·장소에 출입하여 조사함), 기피 (x 는 법관 y 에 대한 기피)
     trigger := fun w x => (∃ c e : Entity, (((«관계자료» w c x) ∧ (¬ («제출/2» w x c) ∨ («거짓» w c))) ∨ ((«출입조사» w e x) ∧ ((«거부» w x e) ∨ («방해» w x e) ∨ («기피» w x e)))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 국민체육진흥법 · L001605.A55.P2.I1 · 과태료 (필수, 문화체육관광부장관|지방자치단체장)
 def A55.P2.I1 : SanctionB :=
@@ -4874,7 +4864,8 @@ def A55.P2.I1 : SanctionB :=
     --| 부과 요건: 관계자료 (c 는 관계 서류·장부·사업보고서 등 자료 또는 그 사본), 거짓 (c 는 사실과 다른 자료 또는 정보)
     trigger := fun w x => (∃ c : Entity, ((«관계자료» w c x) ∧ (¬ («제출/2» w x c) ∨ («거짓» w c))))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 국민체육진흥법 · L001605.A55.P2.I1_2 · 과태료 (필수, 문화체육관광부장관|지방자치단체장)
 def A55.P2.I1_2 : SanctionB :=
@@ -4884,7 +4875,8 @@ def A55.P2.I1_2 : SanctionB :=
     --| 부과 요건: 정당한사유없음 (정당한 사유 없이), 신고 (x 가 y 를 신고기관·수사기관·관계행정기관 등에 신고함)
     trigger := fun w x => (∃ k : Entity, ((OT.evaluative "정당한 사유 없이" "L001605.A13_2.P2" w x) ∧ ¬ («신고» w x k)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 국민체육진흥법 · L001605.A55.P2.I2 · 과태료 (필수, 문화체육관광부장관|지방자치단체장)
 def A55.P2.I2 : SanctionB :=
@@ -4894,7 +4886,8 @@ def A55.P2.I2 : SanctionB :=
     --| 부과 요건: 특별한사유 (특별한 사유), 기피 (x 는 법관 y 에 대한 기피)
     trigger := fun w x => (∃ c : Entity, (¬ (OT.evaluative "특별한 사유" "L001605.A22_2.P1" w x) ∧ ((«거부» w x c) ∨ («방해» w x c) ∨ («기피» w x c))))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 국민체육진흥법 · L001605.A55.P2.I3 · 과태료 (필수, 문화체육관광부장관|지방자치단체장)
 def A55.P2.I3 : SanctionB :=
@@ -4904,7 +4897,8 @@ def A55.P2.I3 : SanctionB :=
     --| 부과 요건: 신고등 (c 는 신고와 그 조사에서의 진술·증언·자료제공)
     trigger := fun w x => (∃ c k : Entity, ((«신고등» w c k) ∧ ((«방해» w x c) ∨ («강요» w x c))))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 국민체육진흥법 · L001605.A55.P2.I4 · 과태료 (필수, 문화체육관광부장관|지방자치단체장)
 def A55.P2.I4 : SanctionB :=
@@ -4914,7 +4908,8 @@ def A55.P2.I4 : SanctionB :=
     --| 부과 요건: 사실축소은폐 (사람 x 가 체육계 인권침해·스포츠비리 사실 c 를 고의적으로 축소·은폐함)
     trigger := fun w x => (∃ c : Entity, («사실축소은폐» w x c))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 국민체육진흥법 · L001605.A55.P2.I6 · 과태료 (필수, 문화체육관광부장관|지방자치단체장)
 def A55.P2.I6 : SanctionB :=
@@ -4924,7 +4919,8 @@ def A55.P2.I6 : SanctionB :=
     --| 부과 요건: 판매한도초과 (x 가 발행회차별 대통령령 금액을 초과하여 체육진흥투표권을 판매함 (c 는 판매))
     trigger := fun w x => (∃ e : Entity, («판매한도초과» w e x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 국민체육진흥법 · L001605.A55.P4.I1 · 과태료 (필수, 문화체육관광부장관|지방자치단체장)
 def A55.P4.I1 : SanctionB :=
@@ -4934,7 +4930,8 @@ def A55.P4.I1 : SanctionB :=
     --| 부과 요건: 체육지도자불리처우 (x 가 재교육을 이유로 체육지도자에게 불리한 처우를 함)
     trigger := fun w x => (∃ e : Entity, («체육지도자불리처우» w e x))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 국민체육진흥법 · L001605.A55.P4.I2 · 과태료 (필수, 문화체육관광부장관|지방자치단체장)
 def A55.P4.I2 : SanctionB :=
@@ -4944,7 +4941,8 @@ def A55.P4.I2 : SanctionB :=
     --| 부과 요건: 유사명칭사용 (x 가 제42조 금지 명칭을 사용함)
     trigger := fun w x => («유사명칭사용» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 국민체육진흥법 · L001605.A55.P4.I3 · 과태료 (필수, 문화체육관광부장관|지방자치단체장)
 def A55.P4.I3 : SanctionB :=
@@ -4954,7 +4952,8 @@ def A55.P4.I3 : SanctionB :=
     --| 부과 요건: 보고검사명령 (c 는 문화체육관광부장관·지방자치단체장의 보고 명령 또는 검사), 보고이행 (x 가 c 에 따른 보고를 함), 거짓 (c 는 사실과 다른 자료 또는 정보)
     trigger := fun w x => (∃ c : Entity, ((«보고검사명령» w c x) ∧ (¬ («보고이행» w x c) ∨ («거짓» w c))))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 국민체육진흥법 · L001605.A55.P4.I4 · 과태료 (필수, 문화체육관광부장관|지방자치단체장)
 def A55.P4.I4 : SanctionB :=
@@ -4964,7 +4963,8 @@ def A55.P4.I4 : SanctionB :=
     --| 부과 요건: 보고검사명령 (c 는 문화체육관광부장관·지방자치단체장의 보고 명령 또는 검사), 기피 (x 는 법관 y 에 대한 기피)
     trigger := fun w x => (∃ c : Entity, ((«보고검사명령» w c x) ∧ ((«거부» w x c) ∨ («방해» w x c) ∨ («기피» w x c))))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 국민체육진흥법 · L001605 · 간주 «공무원»
 def A46_3 : Deeming :=

@@ -56,6 +56,13 @@ opaque «허가/1» : World → Entity → Prop
 opaque «현금보상/1» : World → Entity → Prop
 opaque «협의요청/1» : World → Entity → Prop
 
+opaque «□경과» : Quantity.Value → World → Entity → Prop
+opaque «□단서경우» : Quantity.Value → World → Entity → Prop
+opaque «□범위» : Quantity.Value → World → Entity → Prop
+opaque «□에따른반환» : Quantity.Value → World → Entity → Prop
+opaque «공고기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «재심청구후□경과» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «토지» : World → Entity → Prop
 
 opaque «징발» : World → Entity → Prop
@@ -228,8 +235,6 @@ opaque «징발대상자» : World → Entity → Prop
 
 opaque «계속사용필요» : World → Entity → Prop
 
-opaque «10년경과» : World → Entity → Prop
-
 opaque «협의요청» : World → Entity → Entity → Prop
 
 opaque «국방부장관» : World → Entity → Prop
@@ -262,8 +267,6 @@ opaque «해제사유» : World → Entity → Entity → Prop
 
 opaque «징발해제절차» : World → Entity → Prop
 
-opaque «제1항에따른반환» : World → Entity → Prop
-
 opaque «정당» : World → Entity → Prop
 
 opaque «조사» : World → Entity → Entity → Prop
@@ -283,8 +286,6 @@ opaque «사용영향» : World → Entity → Entity → Prop
 opaque «손실» : World → Entity → Prop
 
 opaque «불가항력» : World → Entity → Prop
-
-opaque «제14조단서경우» : World → Entity → Prop
 
 opaque «사용연도분» : World → Entity → Prop
 
@@ -321,8 +322,6 @@ def «세부사항규정».delegated : Delegated Unit :=
 opaque «공고» : World → Entity → Entity → Prop
 
 opaque «보상사항» : World → Entity → Prop
-
-opaque «공고기간10일이상» : World → Entity → Entity → Prop
 
 opaque «통지서발송» : World → Entity → Entity → Prop
 
@@ -367,8 +366,6 @@ def «액면가액».delegated : Delegated Unit :=
   { src := "L000918.A22_2.P2", instrument := "대통령령", what := "증권의 액면가액" }
 
 opaque «법정이자율» : World → Entity → Prop
-
-opaque «10년범위» : World → Entity → Prop
 
 opaque «징발보상금지급통지서» : World → Entity → Prop
 
@@ -452,8 +449,6 @@ opaque «재심청구일» : World → Entity → Entity → Prop
 
 opaque «기한내지급결정통지» : World → Entity → Entity → Prop
 
-opaque «재심청구후60일경과» : World → Entity → Entity → Prop
-
 opaque «화해» : World → Entity → Prop
 
 opaque «소송» : World → Entity → Prop
@@ -485,10 +480,6 @@ opaque «미수» : World → Entity → Entity → Prop
 opaque «보상받은금액» : World → Entity → Entity → Nat
 
 opaque «위반자» : World → Entity → Prop
-
-opaque «제9조제1항위반» : World → Entity → Entity → Prop
-
-opaque «제17조제2항위반» : World → Entity → Entity → Prop
 
 opaque «위반» : World → Entity → Entity → Prop
 
@@ -806,7 +797,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 징발대상자 (x 는 징발대상자이다)
     subject := fun w (x, i, e) => («징발대상자» w x)
     --| 조건: 계속사용필요 (x 는 계속 사용할 필요가 있는 징발물이다), 10년경과 (징발된 날부터 10년이 지났다)
-    cond := fun w (x, i, e) => ((«계속사용필요» w i) ∧ («10년경과» w i))
+    cond := fun w (x, i, e) => ((«계속사용필요» w i) ∧ («□경과» (.period { years := 10 }) w i))
     --| 행위: 협의요청 (사건 e 는 국방부장관에게 매수 협의를 요청하는 행위이다), 국방부장관 (x 는 국방부장관이다)
     act := fun w (x, i, e) => (∃ y : Entity, (∃ e : Entity, ((«협의요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ («국방부장관» w y)))) }
 
@@ -831,7 +822,7 @@ def A16.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 징발집행관 (징발영장에 의하여 징발을 집행하는 사람)
     subject := fun w (x, i, e, y) => («징발집행관» w x)
     --| 조건: 징발해제증 (x 는 징발해제증), 제1항에따른반환 (사건 e 가 제16조제1항에 따른 징발물 반환 행위)
-    cond := fun w (x, i, e, y) => ((«징발해제증» w i) ∧ («제1항에따른반환» w e) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, i, e, y) => ((«징발해제증» w i) ∧ («□에따른반환» (.ref "L000918.A16.P1") w e) ∧ Sym.«행위자» w e x)
     --| 행위: 교부 (사건 e 가 교부 행위), 징발해제증 (x 는 징발해제증), 징발대상자 (x 는 징발대상자이다)
     act := fun w (x, i, e, y) => (∃ e2 : Entity, ((«교부» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ («징발해제증» w i) ∧ («징발대상자» w y))) }
 
@@ -936,7 +927,7 @@ def A19.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, i, s) => («국가» w x)
     --| 조건: 제14조단서경우 (x 는 제14조 단서의 경우), 징발대상자 (x 는 징발대상자이다), 손실 (x 는 징발대상자에게 생긴 손실)
-    cond := fun w (x, i, s) => ((«제14조단서경우» w i) ∧ («징발대상자» w i) ∧ («손실» w s))
+    cond := fun w (x, i, s) => ((«□단서경우» (.ref "L000918.A14") w i) ∧ («징발대상자» w i) ∧ («손실» w s))
     --| 행위: 보상 (x 는 보상)
     act := fun w (x, i, s) => (∃ e : Entity, ((«보상» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s))
     --| 면제: 불가항력 (x 는 천재지변·전쟁 그 밖의 불가항력)
@@ -1015,7 +1006,7 @@ def A22.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 징발물 (x 는 징발된 물건이다)
     cond := fun w (x, e, c) => ((«징발물» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)
     --| 행위: 공고 (사건 e 는 대상 c 를 미리 공고하는 행위), 보상사항 (x 는 보상의 범위·일시·청구 절차 등 공고할 사항), 대통령령위임사항, 공고기간10일이상 (사건 e 의 공고 기간이 10일 이상이다)
-    act := fun w (x, e, c) => (∃ e2 d : Entity, ((«공고/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 d ∧ («보상사항» w d) ∧ («대통령령위임사항» w d) ∧ («공고기간10일이상» w e2 e2))) }
+    act := fun w (x, e, c) => (∃ e2 d : Entity, ((«공고/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 d ∧ («보상사항» w d) ∧ («대통령령위임사항» w d) ∧ («공고기간□» (.bound .ge (.period { days := 10 })) w e2 e2))) }
 
 --| 징발법 · L000918.A22.P2 · 규범 N2 (obligation)
 --| 상대방 y 는 징발대상자이나 추가 결속 필요
@@ -1054,7 +1045,7 @@ def A22_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 증권 (징발보상증권), 증권지급 (사건 e 는 보상금 c 를 증권으로 지급함)
     cond := fun w (x, s, p) => (∃ c0 e0 : Entity, ((«증권» w s) ∧ («증권지급» w e0 c0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 s))
     --| 행위: 상환 (사건 e 는 증권 s 의 일시 또는 분할 상환임), 상환기간 (증권 s 의 상환 기간이 기간 p 로 정해짐), 10년범위 (기간 p 는 10년의 범위 안임)
-    act := fun w (x, s, p) => (∃ e p : Entity, ((«상환» w e s) ∧ Sym.«행위자» w e x ∧ («상환기간» w s p) ∧ («10년범위» w p))) }
+    act := fun w (x, s, p) => (∃ e p : Entity, ((«상환» w e s) ∧ Sym.«행위자» w e x ∧ («상환기간» w s p) ∧ («□범위» (.period { years := 10 }) w p))) }
 
 --| 징발법 · L000918.A22_3.P1 · 규범 N1 (declaration)
 --| 병렬 1/3; 받음(x,i) 은 암묵적 결속
@@ -1198,7 +1189,7 @@ def A24_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: -
     act := fun w (x, g, c, d) => ¬ (∃ e : Entity, ((«제기» w e) ∧ Sym.«행위자» w e x))
     --| 면제: 기한내지급결정통지 (x 의 결정 통지가 제19조제5항 본문의 기한 y 까지 이루어짐), 통지 (x 는 결정의 통지), 재심청구후60일경과 (재심청구 c 를 한 날부터 60일이 지남 (시점 d 기준))
-    exempt := fun w (x, g, c, d) => ((∃ y : Entity, ((«기한내지급결정통지» w g y) ∧ ¬ («통지» w g))) ∨ («재심청구후60일경과» w c d)) }
+    exempt := fun w (x, g, c, d) => ((∃ y : Entity, ((«기한내지급결정통지» w g y) ∧ ¬ («통지» w g))) ∨ («재심청구후□경과» (.period { days := 60 }) w c d)) }
 
 --| 징발법 · L000918.A26.P2 · 규범 N2 (declaration)
 --| 제1항의 미수범을 처벌 대상으로 선언

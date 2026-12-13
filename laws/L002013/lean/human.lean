@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L002013
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «대표/1» : World → Entity → Prop
 opaque «발언» : World → Entity → Prop
@@ -255,10 +253,6 @@ opaque «징역» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
 
-opaque «징역2년이하» : World → Entity → Prop
-
-opaque «벌금2천만원이하» : World → Entity → Prop
-
 --| 한국보건산업진흥원법 · L002013.A1 · 규범 N1 (declaration)
 --| 법률 목적 선언 조문으로 행위 규범이 아님. 설립 행위와 목적을 선언
 def A1.N1 : NormB (Entity × Entity) :=
@@ -459,7 +453,7 @@ def A7.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 는 임기 y 를 가진다)
-    act := fun w x => (∃ auto1 : Entity, ((«3년» w auto1) ∧ («임기» w x auto1))) }
+    act := fun w x => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 3 })) ∧ («임기» w x auto1))) }
 
 --| 한국보건산업진흥원법 · L002013.A7.P2 · 규범 N3 (constitutive)
 def A7.N3 : NormB (Entity) :=
@@ -470,7 +464,7 @@ def A7.N3 : NormB (Entity) :=
     --| 조건: 원장 (x 는 한국보건산업진흥원의 원장)
     cond := fun w x => ¬ («원장» w x)
     --| 행위: 임기 (x 는 임기 y 를 가진다)
-    act := fun w x => (∃ auto2 : Entity, ((«2년» w auto2) ∧ («임기» w x auto2))) }
+    act := fun w x => (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 2 })) ∧ («임기» w x auto2))) }
 
 --| 한국보건산업진흥원법 · L002013.A7.P3 · 규범 N4 (declaration)
 --| 정관으로 정하는 바에 따라 임명

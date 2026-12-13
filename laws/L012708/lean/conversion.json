@@ -1,28 +1,32 @@
 {
  "entries": [
   {
-   "ident": "T100bunui10isang",
-   "term": "<<100분의10이상>>"
+   "ident": "QSayu",
+   "term": "<<□사유>>"
   },
   {
-   "ident": "T10il",
-   "term": "<<10일>>"
+   "ident": "QApryu",
+   "term": "<<□압류>>"
   },
   {
-   "ident": "T20il",
-   "term": "<<20일>>"
+   "ident": "QIuijegi",
+   "term": "<<□이의제기>>"
   },
   {
-   "ident": "T30ilinae",
-   "term": "<<30일이내>>"
+   "ident": "QJochi",
+   "term": "<<□조치>>"
   },
   {
-   "ident": "T3hoeisangchenap",
-   "term": "<<3회이상체납>>"
+   "ident": "QChenap",
+   "term": "<<□체납>>"
   },
   {
-   "ident": "T50il",
-   "term": "<<50일>>"
+   "ident": "QChenapgoaek",
+   "term": "<<□체납고액>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gagyeokchaekjeonggonran",
@@ -141,8 +145,8 @@
    "term": "<<결정또는판결확정>>"
   },
   {
-   "ident": "Gyeonggwa6gaewol",
-   "term": "<<경과6개월>>"
+   "ident": "GyeonggwaQ",
+   "term": "<<경과□>>"
   },
   {
    "ident": "Gyeongchalgongmuwon",
@@ -191,6 +195,10 @@
   {
    "ident": "Gojiyuyegyeoljeong",
    "term": "<<고지유예결정>>"
+  },
+  {
+   "ident": "GojiilrobuteoQ",
+   "term": "<<고지일로부터□>>"
   },
   {
    "ident": "Gojichwiji",
@@ -405,6 +413,10 @@
    "term": "<<공유지분대금>>"
   },
   {
+   "ident": "GonghyuiljeoeQ",
+   "term": "<<공휴일제외□>>"
+  },
+  {
    "ident": "Gwasil",
    "term": "<<과실>>"
   },
@@ -589,8 +601,8 @@
    "term": "<<금액>>"
   },
   {
-   "ident": "Geumaek1cheonmanwonisang",
-   "term": "<<금액1천만원이상>>"
+   "ident": "GeumaekQ",
+   "term": "<<금액□>>"
   },
   {
    "ident": "Geumaekhando",
@@ -717,12 +729,8 @@
    "term": "<<납부기한>>"
   },
   {
-   "ident": "Napbugihan7il",
-   "term": "<<납부기한7일>>"
-  },
-  {
-   "ident": "Napbugihan7il1",
-   "term": "<<납부기한7일/1>>"
+   "ident": "NapbugihanQ",
+   "term": "<<납부기한□>>"
   },
   {
    "ident": "Napbugihangyeonggwa",
@@ -2449,10 +2457,6 @@
    "term": "<<여러재산한꺼번에공매>>"
   },
   {
-   "ident": "Yeon3hoeisangchenapgoaek",
-   "term": "<<연3회이상체납고액>>"
-  },
-  {
    "ident": "Yeongi",
    "term": "<<연기>>"
   },
@@ -2465,12 +2469,8 @@
    "term": "<<연장/3>>"
   },
   {
-   "ident": "Yeonjanghando10il",
-   "term": "<<연장한도10일>>"
-  },
-  {
-   "ident": "Yeonjanghando30il",
-   "term": "<<연장한도30일>>"
+   "ident": "YeonjanghandoQ",
+   "term": "<<연장한도□>>"
   },
   {
    "ident": "Yeolramganeung",
@@ -3093,32 +3093,12 @@
    "term": "<<정하다>>"
   },
   {
-   "ident": "Je102joiuijegi",
-   "term": "<<제102조이의제기>>"
-  },
-  {
-   "ident": "Je15jo",
-   "term": "<<제15조>>"
-  },
-  {
-   "ident": "Je1hangsayu",
-   "term": "<<제1항사유>>"
-  },
-  {
-   "ident": "Je1hangapryu",
-   "term": "<<제1항압류>>"
-  },
-  {
    "ident": "Je1ho2ho4hoeopmu",
    "term": "<<제1호2호4호업무>>"
   },
   {
    "ident": "Je1hoegongmaehumimaegak",
    "term": "<<제1회공매후미매각>>"
-  },
-  {
-   "ident": "Je22jo",
-   "term": "<<제22조>>"
   },
   {
    "ident": "Je2chanapseuimuja",
@@ -3155,14 +3135,6 @@
   {
    "ident": "Je3chaemuja1",
    "term": "<<제3채무자/1>>"
-  },
-  {
-   "ident": "Je72jo1hang2hohaedang",
-   "term": "<<제72조1항2호해당>>"
-  },
-  {
-   "ident": "Je73jo2hangjochi",
-   "term": "<<제73조2항조치>>"
   },
   {
    "ident": "Jegong",
@@ -3881,24 +3853,24 @@
    "term": "<<체납>>"
   },
   {
-   "ident": "Chenap1nyeonchogwagoaek",
-   "term": "<<체납1년초과고액>>"
+   "ident": "ChenapQ",
+   "term": "<<체납□>>"
   },
   {
-   "ident": "Chenap3hoeisang",
-   "term": "<<체납3회이상>>"
+   "ident": "ChenapQGoaek",
+   "term": "<<체납□고액>>"
   },
   {
-   "ident": "Chenapgigan1nyeongyeonggwa",
-   "term": "<<체납기간1년경과>>"
+   "ident": "ChenapgiganQGyeonggwa",
+   "term": "<<체납기간□경과>>"
   },
   {
    "ident": "Chenapdoenjibangse",
    "term": "<<체납된지방세>>"
   },
   {
-   "ident": "Chenapbalsaenghu1nyeongyeonggwa",
-   "term": "<<체납발생후1년경과>>"
+   "ident": "ChenapbalsaenghuQGyeonggwa",
+   "term": "<<체납발생후□경과>>"
   },
   {
    "ident": "Chenapsasiltongji",
@@ -3909,12 +3881,12 @@
    "term": "<<체납액>>"
   },
   {
-   "ident": "Chenapaek30manisang",
-   "term": "<<체납액30만이상>>"
-  },
-  {
    "ident": "Chenapaek5manwongijun",
    "term": "<<체납액5만원기준>>"
+  },
+  {
+   "ident": "ChenapaekQ",
+   "term": "<<체납액□>>"
   },
   {
    "ident": "Chenapaekgyobucheonggu",

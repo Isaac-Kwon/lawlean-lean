@@ -30,6 +30,8 @@ opaque Hyeopjo1 : World → Entity → Prop
 opaque Hoegyegamsainseonjeong : World → Entity → Entity → Prop
 opaque Hoegyeyeondo : World → Entity → Prop
 
+opaque QJikwi : Quantity.Value → World → Entity → Prop
+
 opaque Seolrip : World → Entity → Prop
 
 opaque Minjokmunhwajeongcheseong : World → Entity → Prop
@@ -131,14 +133,6 @@ opaque Yeonimganeung : World → Entity → Entity → Prop
 opaque Isaimgi : World → Entity → Entity → Prop
 
 opaque Jaeimgigan : World → Entity → Entity → Prop
-
-opaque Je7jojikwi : World → Entity → Prop
-
-opaque T3nyeon : World → Entity → Prop
-
-opaque T2nyeon : World → Entity → Prop
-
-opaque T1nyeon : World → Entity → Prop
 
 opaque Daepyo : World → Entity → Entity → Prop
 
@@ -506,15 +500,15 @@ def A8.N1 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w x => (Gwanjang w x)
     cond := fun w x => True
-    act := fun w x => (∃ auto1 : Entity, ((T3nyeon w auto1) ∧ (Imgi w x auto1))) }
+    act := fun w x => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 3 })) ∧ (Imgi w x auto1))) }
 
 def A8.N2 : NormB (Entity × Entity) :=
   { src := "L000822.A8"
     kind := .permission
     subject := fun w (x, y) => ((Isa1 w x) ∨ (Gamsa1 w x))
     cond := fun w (x, y) => True
-    act := fun w (x, y) => ((∃ auto2 : Entity, ((T2nyeon w auto2) ∧ (Imgi w x auto2))) ∧ (∃ auto3 : Entity, ((T1nyeon w auto3) ∧ (Yeonimganeung w x auto3))))
-    exempt := fun w (x, y) => ((Je7jojikwi w x) ∧ (Isa1 w x)) }
+    act := fun w (x, y) => ((∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 2 })) ∧ (Imgi w x auto2))) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 1 })) ∧ (Yeonimganeung w x auto3))))
+    exempt := fun w (x, y) => ((QJikwi (.ref "L000822.A7") w x) ∧ (Isa1 w x)) }
 
 def A9.N1 : NormB (Entity) :=
   { src := "L000822.A9.P1"

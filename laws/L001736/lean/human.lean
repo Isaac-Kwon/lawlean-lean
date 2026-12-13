@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001736
 open Lawlean Lawlean.Sym
 
-opaque «10년미만재직퇴직» : World → Entity → Prop
-opaque «3개월전» : World → Entity → Entity → Prop
-opaque «5년이상» : World → Entity → Prop
 opaque «N1적용» : World → Entity → Prop
 opaque «감독/1» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
@@ -90,7 +87,6 @@ opaque «지정/1» : World → Entity → Prop
 opaque «지정받으려» : World → Entity → Prop
 opaque «지정받음/1» : World → Entity → Prop
 opaque «지정취소/1» : World → Entity → Prop
-opaque «지정취소후3개월경과» : World → Entity → Prop
 opaque «지출» : World → Entity → Prop
 opaque «철거/3» : World → Entity → Entity → Entity → Prop
 opaque «청문/1» : World → Entity → Prop
@@ -113,6 +109,18 @@ opaque «합산/1» : World → Entity → Prop
 opaque «해당달» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
+
+opaque «□국민» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□재직퇴직» : Quantity.Value → World → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□퇴직연금» : Quantity.Value → World → Entity → Entity → Prop
+opaque «근속□» : Quantity.Value → World → Entity → Prop
+opaque «연금기간경과□» : Quantity.Value → World → Entity → Prop
+opaque «재직□» : Quantity.Value → World → Entity → Prop
+opaque «재직기간상한□» : Quantity.Value → World → Entity → Prop
+opaque «전년도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «지정취소후□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «우체국» : World → Entity → Prop
 
@@ -153,8 +161,6 @@ opaque «시설구비가능» : World → Entity → Entity → Prop
 opaque «지정받음» : World → Entity → Entity → Prop
 
 opaque «해지통지» : World → Entity → Entity → Prop
-
-opaque «19세이상국민» : World → Entity → Prop
 
 opaque «배우자» : World → Entity → Entity → Prop
 
@@ -242,8 +248,6 @@ opaque «금고» : World → Entity → Prop
 opaque «스스로퇴직» : World → Entity → Entity → Prop
 
 opaque «명예퇴직수당» : World → Entity → Entity → Prop
-
-opaque «근속20년미만» : World → Entity → Prop
 
 opaque «폐국정원초과» : World → Entity → Entity → Prop
 
@@ -566,8 +570,6 @@ opaque «직원» : World → Entity → Prop
 --| 별정우체국법 · L001736.A16.P1 · 정의 «연금관리단»
 opaque «연금관리단» : World → Entity → Prop
 
-opaque «제25조의14사유» : World → Entity → Entity → Prop
-
 opaque «기간» : World → Entity → Prop
 
 opaque «연금인급여» : World → Entity → Prop
@@ -644,8 +646,6 @@ opaque «생존확인» : World → Entity → Prop
 
 opaque «동순위자없음» : World → Entity → Prop
 
-opaque «연금기간경과3년» : World → Entity → Prop
-
 opaque «대통령령이자» : World → Entity → Entity → Prop
 def «대통령령이자».delegated : Delegated Unit :=
   { src := "L001736.A24_5.P3", instrument := "대통령령", what := "차액에 더하는 이자의 산정 방법" }
@@ -663,8 +663,6 @@ def «한도금액지급».delegated : Delegated Unit :=
   { src := "L001736.A24_6.P1", instrument := "대통령령", what := "유족이 아닌 직계비속에게 지급할 금액의 한도" }
 
 opaque «직계비속없음» : World → Entity → Prop
-
-opaque «직계비속2명이상» : World → Entity → Prop
 
 opaque «기준소득월액산정» : World → Entity → Prop
 
@@ -692,8 +690,6 @@ opaque «기준소득월액상한» : World → Entity → Prop
 
 opaque «퇴직연금지급» : World → Entity → Entity → Prop
 
-opaque «재직10년이상» : World → Entity → Prop
-
 opaque «퇴직연금개시사유» : World → Entity → Entity → Prop
 
 opaque «사망까지» : World → Entity → Entity → Prop
@@ -705,8 +701,6 @@ opaque «미달연수구간비율» : World → Entity → Entity → Prop
 opaque «퇴직연금일시금지급» : World → Entity → Entity → Prop
 
 opaque «공제일시금지급» : World → Entity → Entity → Prop
-
-opaque «재직기간상한36년» : World → Entity → Prop
 
 opaque «퇴직연금산정» : World → Entity → Entity → Prop
 
@@ -786,8 +780,6 @@ opaque «유족연금병합» : World → Entity → Entity → Prop
 
 opaque «비업무상장해연금수급자» : World → Entity → Prop
 
-opaque «제25조의2퇴직연금» : World → Entity → Entity → Prop
-
 opaque «산재보험급여수급권» : World → Entity → Entity → Prop
 
 opaque «둘중큰금액» : World → Entity → Prop
@@ -807,8 +799,6 @@ opaque «퇴직연금» : World → Entity → Prop
 opaque «분할금액» : World → Entity → Entity → Prop
 
 opaque «청구하다» : World → Entity → Entity → Prop
-
-opaque «연령65세» : World → Entity → Prop
 
 opaque «요건충족» : World → Entity → Entity → Prop
 
@@ -1050,8 +1040,6 @@ opaque «장애상태부재» : World → Entity → Prop
 def «장애상태부재».delegated : Delegated Unit :=
   { src := "L001736.A27_4.P1.I4", instrument := "대통령령", what := "장애 상태의 정도" }
 
-opaque «19세도달» : World → Entity → Prop
-
 opaque «장애상태소멸» : World → Entity → Prop
 
 opaque «차순위자» : World → Entity → Entity → Prop
@@ -1286,7 +1274,7 @@ opaque «과태료» : World → Entity → Prop
 
 --| 별정우체국법 · L001736.A3_2 · 정의 «피지정인요건충족»
 def «피지정인요건충족» : World → Entity → Prop :=
-  fun w x => ((«자격요건충족» w x) ∧ («19세이상국민» w x) ∧ ¬ («결격사유» w x) ∧ (OT.evaluative "직무 수행에 필요한 지식과 소양이 있는" "L001736.A5.I4" w x) ∧ («자산보유» w x) ∧ («신원보증가능» w x))
+  fun w x => ((«자격요건충족» w x) ∧ («□국민» (.bound .ge (.age 19)) w x) ∧ ¬ («결격사유» w x) ∧ (OT.evaluative "직무 수행에 필요한 지식과 소양이 있는" "L001736.A5.I4" w x) ∧ («자산보유» w x) ∧ («신원보증가능» w x))
 
 --| 별정우체국법 · L001736.A2.P1.I2 · 정의 «피지정인»
 def «피지정인» : World → Entity → Prop :=
@@ -1366,7 +1354,7 @@ def A3_2.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 19세이상국민 (x 는 19세 이상의 대한민국 국민이다), 결격사유 (x 는 국가공무원법 제33조 각 호의 결격사유에 해당한다), 직무지식소양 (직무 수행에 필요한 지식과 소양이 있는), 자산보유, 신원보증가능
-    act := fun w x => ((«19세이상국민» w x) ∧ ¬ («결격사유» w x) ∧ (OT.evaluative "직무 수행에 필요한 지식과 소양이 있는" "L001736.A5.I4" w x) ∧ («자산보유» w x) ∧ («신원보증가능» w x)) }
+    act := fun w x => ((«□국민» (.bound .ge (.age 19)) w x) ∧ ¬ («결격사유» w x) ∧ (OT.evaluative "직무 수행에 필요한 지식과 소양이 있는" "L001736.A5.I4" w x) ∧ («자산보유» w x) ∧ («신원보증가능» w x)) }
 
 --| 별정우체국법 · L001736.A3_3 · 규범 N1 (permission)
 --| 대통령령으로 정하는 바에 따라 — 승계방법은 하위법령 위임
@@ -1496,7 +1484,7 @@ def A10_3.N2 : NormB (Entity) :=
   { src := "L001736.A10_3.P2"
     kind := .permission
     --| 주체: 근속20년미만 (x 는 근속 20년 미만 직원)
-    subject := fun w x => («근속20년미만» w x)
+    subject := fun w x => («근속□» (.bound .lt (.period { years := 20 })) w x)
     --| 조건: 폐국정원초과 (사건 k 는 폐국 또는 정원 초과 상태가 된 사건), 스스로퇴직 (사건 e 는 사람 x 가 자발적으로 퇴직하는 것), 정년전 (정년 전에)
     cond := fun w x => (∃ e k : Entity, ((«폐국정원초과/1» w k) ∧ Sym.«대상» w k x ∧ (∃ e2 : Entity, ((«스스로퇴직/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (Sym.timely "정년 전에" "L001736.A10_3.P1" w e2 e2)))))
     --| 행위: 수당 (c 는 제2항에 따른 수당), 지급 (x 가 대상 c 를 지급한다)
@@ -1595,7 +1583,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 철거 (사건 e 는 행위자 x 가 시설 i 를 철거하는 행위)
     act := fun w (x, i, k) => (∃ e : Entity, («철거/3» w e x i))
     --| 면제: -
-    exempt := fun w (x, i, k) => («지정취소후3개월경과» w k) }
+    exempt := fun w (x, i, k) => («지정취소후□경과» (.period { months := 3 }) w k) }
 
 --| 별정우체국법 · L001736.A15.P3 · 규범 N3 (obligation)
 def A15.N3 : NormB (Entity × Entity × Entity) :=
@@ -1617,7 +1605,7 @@ def A15.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 취소하려함 (x 가 사건 k 를 취소하려 하는 때), 계속불필요 (정부의 계획에 따라 별정우체국을 계속 둘 필요가 없게 됨)
     cond := fun w (x, k, e) => ((«취소하려함» w x k) ∧ («계속불필요» w k))
     --| 행위: 고시 (사건 e 는 행위자 x 가 사유를 고시하는 행위)
-    act := fun w (x, k, e) => (∃ e : Entity, ((«고시» w e x) ∧ Sym.«대상» w e k ∧ («3개월전» w e k))) }
+    act := fun w (x, k, e) => (∃ e : Entity, ((«고시» w e x) ∧ Sym.«대상» w e k ∧ («□전» (.period { months := 3 }) w e k))) }
 
 --| 별정우체국법 · L001736.A15.P4 · 규범 N5 (obligation)
 def A15.N5 : NormB (Entity × Entity × Entity) :=
@@ -1998,7 +1986,7 @@ def A21_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 연금관리단
     subject := fun w (x, k, a, e) => («연금관리단» w x)
     --| 조건: 회계연도 (k 는 회계연도), 전년도종료후3개월이내 (사건 a 가 회계연도 k 종료 후 3개월 이내에 있다)
-    cond := fun w (x, k, a, e) => ((«회계연도» w k) ∧ (Sym.evaluative2 "매 회계연도가 끝난 후 3개월 이내에" "L001736.A21_2.P2" w a k) ∧ Sym.«행위자» w a x)
+    cond := fun w (x, k, a, e) => ((«회계연도» w k) ∧ («전년도종료후□» (.bound .le (.period { months := 3 })) w a k) ∧ Sym.«행위자» w a x)
     --| 행위: 보고 (e 는 과학기술정보통신부장관에게 하는 보고 사건), 사업실적 (c 는 회계연도 k 의 사업실적), 결산 (c 는 회계연도 k 의 결산), 과학기술정보통신부장관 (x 가 과학기술정보통신부장관이다)
     act := fun w (x, k, a, e) => (∃ y : Entity, (∃ e c : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ ((«사업실적» w c k) ∨ («결산» w c k)) ∧ («과학기술정보통신부장관» w y)))) }
 
@@ -2069,7 +2057,7 @@ def A24.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 연금관리단
     subject := fun w (x, y, e) => («연금관리단» w x)
     --| 조건: 직원, 퇴직, 사망사건 (x 가 사망한다(사건 e)), 제25조의14사유
-    cond := fun w (x, y, e) => ((«직원» w y) ∧ (∃ e : Entity, ((«퇴직» w y e) ∨ («사망사건» w e y) ∨ («제25조의14사유» w e y))))
+    cond := fun w (x, y, e) => ((«직원» w y) ∧ (∃ e : Entity, ((«퇴직» w y e) ∨ («사망사건» w e y) ∨ («□사유» (.ref "L001736.A25_14") w e y))))
     --| 행위: 장기급여 (c 는 장기급여이다), 지급 (x 가 대상 c 를 지급한다)
     act := fun w (x, y, e) => (∃ c : Entity, ((«장기급여» w c) ∧ («지급» w x c))) }
 
@@ -2180,7 +2168,7 @@ def A24_5.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 연금관리단
     subject := fun w (x, y, a) => («연금관리단» w x)
     --| 조건: 상속인 (x 는 상속 y 의 상속인), 연금청구 (x 가 행방불명자 y 의 연금을 청구한다), 행방불명 (x 는 1년 이상 행방불명 상태인 사람), 연금기간경과3년 (x 는 연금을 받을 권리가 있는 때부터 3년이 지난 상태), 소재확인 (x 행방불명자의 소재가 확인된다)
-    cond := fun w (x, y, a) => ((«상속인» w y x) ∧ («연금청구» w a y) ∧ («행방불명» w x) ∧ («연금기간경과3년» w x) ∧ ¬ («소재확인» w x))
+    cond := fun w (x, y, a) => ((«상속인» w y x) ∧ («연금청구» w a y) ∧ («행방불명» w x) ∧ («연금기간경과□» (.period { years := 3 }) w x) ∧ ¬ («소재확인» w x))
     --| 행위: 지급 (x 가 대상 c 를 지급한다)
     act := fun w (x, y, a) => (∃ e : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e a)) }
 
@@ -2317,7 +2305,7 @@ def A25_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 직원
     subject := fun w (x, a) => («직원» w x)
     --| 조건: 재직10년이상 (x 가 10년 이상 재직함), 퇴직, 퇴직연금개시사유 (사건 a 가 x 의 퇴직연금 지급 개시 사유(65세 도달 등)임)
-    cond := fun w (x, a) => ((«재직10년이상» w x) ∧ («퇴직/1» w x) ∧ («퇴직연금개시사유» w a x))
+    cond := fun w (x, a) => ((«재직□» (.bound .ge (.period { years := 10 })) w x) ∧ («퇴직/1» w x) ∧ («퇴직연금개시사유» w a x))
     --| 행위: 퇴직연금지급 (사건 e 로 직원 x 에게 퇴직연금을 지급함), 사망까지 (사건 a 이후 x 가 사망할 때까지의 기간)
     act := fun w (x, a) => (∃ e : Entity, ((«퇴직연금지급/1» w e) ∧ Sym.«대상» w e x ∧ («사망까지» w a e))) }
 
@@ -2328,7 +2316,7 @@ def A25_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 직원
     subject := fun w (x, y) => («직원» w x)
     --| 조건: 재직10년이상 (x 가 10년 이상 재직함), 퇴직, 퇴직연금개시사유 (사건 a 가 x 의 퇴직연금 지급 개시 사유(65세 도달 등)임)
-    cond := fun w (x, y) => ((«재직10년이상» w x) ∧ («퇴직/1» w x) ∧ ¬ («퇴직연금개시사유» w y x))
+    cond := fun w (x, y) => ((«재직□» (.bound .ge (.period { years := 10 })) w x) ∧ («퇴직/1» w x) ∧ ¬ («퇴직연금개시사유» w y x))
     --| 행위: 조기퇴직연금지급 (사건 e 로 x 에게 조기퇴직연금을 지급함), 미달연수구간비율 (미달연수 구간 y 에 대해 퇴직연금 상당액의 비율 c)
     act := fun w (x, y) => (∃ e c : Entity, ((«조기퇴직연금지급/1» w e) ∧ Sym.«대상» w e x ∧ («미달연수구간비율» w c y))) }
 
@@ -2365,7 +2353,7 @@ def A25_2.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 재직기간상한36년 (재직기간 계산에서 36년을 초과하지 못함)
-    act := fun w x => («재직기간상한36년» w x) }
+    act := fun w x => («재직기간상한□» (.period { years := 36 }) w x) }
 
 --| 별정우체국법 · L001736.A25_2.P5 · 규범 N6 (constitutive)
 def A25_2.N6 : NormB (Entity) :=
@@ -2387,7 +2375,7 @@ def A25_2.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 재직기간상한36년 (재직기간 계산에서 36년을 초과하지 못함)
-    act := fun w x => («재직기간상한36년» w x) }
+    act := fun w x => («재직기간상한□» (.period { years := 36 }) w x) }
 
 --| 별정우체국법 · L001736.A25_2.P6 · 규범 N8 (constitutive)
 def A25_2.N8 : NormB (Entity) :=
@@ -2407,7 +2395,7 @@ def A25_2.N9 : NormB (Entity) :=
     --| 주체: 직원
     subject := fun w x => («직원» w x)
     --| 조건: -
-    cond := fun w x => («10년미만재직퇴직» w x)
+    cond := fun w x => («□재직퇴직» (.bound .lt (.period { years := 10 })) w x)
     --| 행위: 퇴직일시금지급 (사건 e 로 10년 미만 재직자 x 에게 퇴직일시금을 지급함)
     act := fun w x => (∃ e : Entity, ((«퇴직일시금지급/1» w e) ∧ Sym.«대상» w e x)) }
 
@@ -2584,7 +2572,7 @@ def A25_8.N7 : NormB (Entity × Entity) :=
     --| 행위: 지급 (x 가 대상 c 를 지급한다)
     act := fun w (x, c) => (∃ e : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 면제: 퇴직연금수급자 (x 는 퇴직연금의 수급자), 제25조의2퇴직연금 (c 는 제25조의2에 따른 퇴직연금이다)
-    exempt := fun w (x, c) => ((«퇴직연금수급자» w x) ∧ (∃ b : Entity, («제25조의2퇴직연금» w b c))) }
+    exempt := fun w (x, c) => ((«퇴직연금수급자» w x) ∧ (∃ b : Entity, («□퇴직연금» (.ref "L001736.A25_2") w b c))) }
 
 --| 별정우체국법 · L001736.A25_8.P5 · 규범 N8 (obligation)
 def A25_8.N8 : NormB (Entity × Entity) :=
@@ -2617,7 +2605,7 @@ def A25_10.N1 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, i) => («사람» w x)
     --| 조건: 혼인기간 (x 는 배우자가 직원으로 재직한 기간 중의 혼인기간), 재직 (x 는 1년 이상 재직한 직원), 기간 (x 는 기간 (시점에서 시점까지)), 배우자 (x 는 y 의 배우자)
-    cond := fun w (x, i) => ((«혼인기간» w i) ∧ («재직/2» w x i) ∧ («기간» w i) ∧ (∃ y : Entity, ((«배우자» w y x) ∧ («혼인기간» w i) ∧ («5년이상» w i) ∧ ¬ False)))
+    cond := fun w (x, i) => ((«혼인기간» w i) ∧ («재직/2» w x i) ∧ («기간» w i) ∧ (∃ y : Entity, ((«배우자» w y x) ∧ («혼인기간» w i) ∧ (Quantity.denotes w i (.bound .ge (.period { years := 5 }))) ∧ ¬ False)))
     --| 행위: 분할연금 (x 는 분할연금 (분할연금액)), 연금받다 (사람 x 가 연금 y 를 받다)
     act := fun w (x, i) => (∃ p : Entity, ((«분할연금/2» w p x) ∧ («연금받다» w x p)))
     --| 면제: 이혼 (x 는 이혼 (협의상·재판상)), 요건충족 (사람 x 가 시점 a 에 제1항 각 호의 요건을 모두 갖춤)
@@ -2645,7 +2633,7 @@ def A25_10.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 분할연금 (x 는 분할연금 (분할연금액)), 요건충족 (사람 x 가 시점 a 에 제1항 각 호의 요건을 모두 갖춤)
     cond := fun w (x, i, a) => ((«분할연금/2» w i x) ∧ («요건충족» w x a))
     --| 행위: 청구하다 (사람 x 가 분할연금을 청구하는 행위 e), 3년이내 (3년 이내에)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«청구하다» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "3년 이내에" "L001736.A25_10.P3" w a e))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«청구하다» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ years := 3 }) w a e))) }
 
 --| 별정우체국법 · L001736.A25_11 · 규범 N1 (declaration)
 --| 제25조의10 규정을 배제하고 별도 결정에 따른다는 우선적용 선언; 규범 형식은 declaration 으로 표시
@@ -3051,7 +3039,7 @@ def A27_4.N1 : NormB (Entity × Entity) :=
     --| 주체: 유족연금수급권 (x 는 유족연금을 받을 권리를 가진 사람)
     subject := fun w (x, i) => («유족연금수급권» w x)
     --| 조건: 사망 (x 는 사망 (사건)), 상실 (사건 e 로 사람 x 가 권리 i 를 잃음), 재혼 (x 가 재혼함(사실상 혼인 관계 포함)), 친족관계종료 (x 와 y 의 친족 관계가 끝남), 장애상태부재, 19세도달 (x 가 19세가 됨), 장애상태소멸 (x 의 장애 상태가 없어짐)
-    cond := fun w (x, i) => (∃ j : Entity, (((«사망» w j) ∧ («상실» w j x)) ∨ («재혼» w x) ∨ (∃ y : Entity, («친족관계종료» w x y)) ∨ (∃ y : Entity, ((«장애상태부재» w y) ∧ («19세도달» w y))) ∨ («장애상태소멸» w x)))
+    cond := fun w (x, i) => (∃ j : Entity, (((«사망» w j) ∧ («상실» w j x)) ∨ («재혼» w x) ∨ (∃ y : Entity, («친족관계종료» w x y)) ∨ (∃ y : Entity, ((«장애상태부재» w y) ∧ (Quantity.ageIs .ge 19 w y))) ∨ («장애상태소멸» w x)))
     --| 행위: 상실 (사건 e 로 사람 x 가 권리 i 를 잃음)
     act := fun w (x, i) => (∃ e : Entity, («상실» w e x)) }
 

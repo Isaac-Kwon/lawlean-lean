@@ -1,14 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T13semiman",
-   "term": "<<13세미만>>"
-  },
-  {
-   "ident": "T1nyeonisangyugijingyeok",
-   "term": "<<1년이상유기징역>>"
-  },
-  {
    "ident": "T1eokisang",
    "term": "<<1억이상>>"
   },
@@ -25,16 +17,8 @@
    "term": "<<2억이상5억미만>>"
   },
   {
-   "ident": "T3nyeonisangyugijingyeok",
-   "term": "<<3년이상유기징역>>"
-  },
-  {
    "ident": "T3cheonmanisang1eokmiman",
    "term": "<<3천만이상1억미만>>"
-  },
-  {
-   "ident": "T5myeongisanggongdong",
-   "term": "<<5명이상공동>>"
   },
   {
    "ident": "T5eokisang",
@@ -47,6 +31,26 @@
   {
    "ident": "T5cheonmanisang2eokmiman",
    "term": "<<5천만이상2억미만>>"
+  },
+  {
+   "ident": "QGongdong",
+   "term": "<<□공동>>"
+  },
+  {
+   "ident": "QButeoQKkajiuigyeongu",
+   "term": "<<□부터□까지의경우>>"
+  },
+  {
+   "ident": "QYugijingyeok",
+   "term": "<<□유기징역>>"
+  },
+  {
+   "ident": "QJoe",
+   "term": "<<□죄>>"
+  },
+  {
+   "ident": "QJoe12",
+   "term": "<<□죄/1.2>>"
   },
   {
    "ident": "Gajungcheobeol",
@@ -213,8 +217,8 @@
    "term": "<<마약가액500만이상5천만미만>>"
   },
   {
-   "ident": "Mayakgaaek5cheonmanisang",
-   "term": "<<마약가액5천만이상>>"
+   "ident": "MayakgaaekQ",
+   "term": "<<마약가액□>>"
   },
   {
    "ident": "Mayakryugwanrijoe",
@@ -225,8 +229,8 @@
    "term": "<<마약향정가액500만이상5천만미만>>"
   },
   {
-   "ident": "Mayakhyangjeonggaaek5cheonmanisang",
-   "term": "<<마약향정가액5천만이상>>"
+   "ident": "MayakhyangjeonggaaekQ",
+   "term": "<<마약향정가액□>>"
   },
   {
    "ident": "Mayakhyangjeongjoe",
@@ -265,16 +269,8 @@
    "term": "<<무고죄>>"
   },
   {
-   "ident": "Mugittoneun10nyeonisangjingyeok",
-   "term": "<<무기또는10년이상징역>>"
-  },
-  {
-   "ident": "Mugittoneun5nyeonisangjingyeok",
-   "term": "<<무기또는5년이상징역>>"
-  },
-  {
-   "ident": "Mugittoneun7nyeonisangjingyeok",
-   "term": "<<무기또는7년이상징역>>"
+   "ident": "MugittoneunQJingyeok",
+   "term": "<<무기또는□징역>>"
   },
   {
    "ident": "Mugittoneunyugijingyeok",
@@ -297,8 +293,8 @@
    "term": "<<미성년자>>"
   },
   {
-   "ident": "Miseongnyeonja13semiman",
-   "term": "<<미성년자13세미만>>"
+   "ident": "MiseongnyeonjaQ",
+   "term": "<<미성년자□>>"
   },
   {
    "ident": "Misu",
@@ -509,16 +505,16 @@
    "term": "<<수뢰액>>"
   },
   {
-   "ident": "Suroeaek1eokisang",
-   "term": "<<수뢰액1억이상>>"
-  },
-  {
    "ident": "Suroeaek3cheonmanisang5cheonmanmiman",
    "term": "<<수뢰액3천만이상5천만미만>>"
   },
   {
    "ident": "Suroeaek5cheonmanisang1eokmiman",
    "term": "<<수뢰액5천만이상1억미만>>"
+  },
+  {
+   "ident": "SuroeaekQ",
+   "term": "<<수뢰액□>>"
   },
   {
    "ident": "Suroejoe",
@@ -633,28 +629,12 @@
    "term": "<<유기징역'>>"
   },
   {
-   "ident": "Yugijingyeok10nyeonisang",
-   "term": "<<유기징역10년이상>>"
-  },
-  {
-   "ident": "Yugijingyeok3nyeonisang",
-   "term": "<<유기징역3년이상>>"
-  },
-  {
-   "ident": "Yugijingyeok5nyeonisang",
-   "term": "<<유기징역5년이상>>"
-  },
-  {
-   "ident": "Yugijingyeok7nyeonisang",
-   "term": "<<유기징역7년이상>>"
+   "ident": "YugijingyeokQ",
+   "term": "<<유기징역□>>"
   },
   {
    "ident": "Yugijingyeokhyeong",
    "term": "<<유기징역형>>"
-  },
-  {
-   "ident": "Yugijingyeokhyeong3nyeonisang",
-   "term": "<<유기징역형3년이상>>"
   },
   {
    "ident": "Eunnikdopi",
@@ -681,12 +661,12 @@
    "term": "<<인지사건>>"
   },
   {
-   "ident": "Imsanmulgagyeok1eokisang",
-   "term": "<<임산물가격1억이상>>"
-  },
-  {
    "ident": "Imsanmulgagyeok1cheonmanisang1eokmiman",
    "term": "<<임산물가격1천만이상1억미만>>"
+  },
+  {
+   "ident": "ImsanmulgagyeokQ",
+   "term": "<<임산물가격□>>"
   },
   {
    "ident": "Imsanmulwonsanjigagyeok",
@@ -733,36 +713,12 @@
    "term": "<<재산권>>"
   },
   {
-   "ident": "Jaesangwongaaek1eokmiman",
-   "term": "<<재산권가액1억미만>>"
-  },
-  {
-   "ident": "Jaesangwongaaek1eokisang",
-   "term": "<<재산권가액1억이상>>"
-  },
-  {
    "ident": "Jeoldojoe",
    "term": "<<절도죄>>"
   },
   {
    "ident": "Jeongjimyeongryeong",
    "term": "<<정지명령>>"
-  },
-  {
-   "ident": "Je1hangbuteoje5hangkkajiuigyeongu",
-   "term": "<<제1항부터제5항까지의경우>>"
-  },
-  {
-   "ident": "Je1hangjoe",
-   "term": "<<제1항죄>>"
-  },
-  {
-   "ident": "Je6jojoe",
-   "term": "<<제6조죄>>"
-  },
-  {
-   "ident": "Je8jojoe",
-   "term": "<<제8조죄>>"
   },
   {
    "ident": "Jochi",
@@ -813,12 +769,8 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok2nyeonisang20nyeoniha",
-   "term": "<<징역2년이상20년이하>>"
-  },
-  {
-   "ident": "Jingyeok3nyeonisang25nyeoniha",
-   "term": "<<징역3년이상25년이하>>"
+   "ident": "JingyeokQQ",
+   "term": "<<징역□□>>"
   },
   {
    "ident": "Cheobeol",
@@ -889,18 +841,6 @@
    "term": "<<형벌처벌>>"
   },
   {
-   "ident": "Hyeongbeopje129jo",
-   "term": "<<형법제129조>>"
-  },
-  {
-   "ident": "Hyeongbeopje130jo",
-   "term": "<<형법제130조>>"
-  },
-  {
-   "ident": "Hyeongbeopje132jo",
-   "term": "<<형법제132조>>"
-  },
-  {
    "ident": "Hoegyegwangyejikwondeung",
    "term": "<<회계관계직원등>>"
   },
@@ -909,12 +849,12 @@
    "term": "<<횡령배임죄>>"
   },
   {
-   "ident": "Hweson5manjegopmiteoisang",
-   "term": "<<훼손5만제곱미터이상>>"
-  },
-  {
    "ident": "Hweson5cheonisang5manmiman",
    "term": "<<훼손5천이상5만미만>>"
+  },
+  {
+   "ident": "HwesonQ",
+   "term": "<<훼손□>>"
   }
  ],
  "schema": "lawlean.conversion/v1"

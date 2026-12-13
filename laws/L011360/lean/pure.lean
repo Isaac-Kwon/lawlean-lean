@@ -37,6 +37,8 @@ opaque Chujin1 : World → Entity → Prop
 opaque Chujindaesang : World → Entity → Entity → Prop
 opaque Hyeopui : World → Entity → Prop
 
+opaque QGisulsayongryo : Quantity.Value → World → Entity → Prop
+
 opaque Susangwahakgisuljinheungmokjeok : World → Entity → Prop
 
 opaque Susaneopbaljeonmokjeok : World → Entity → Prop
@@ -274,8 +276,6 @@ opaque Gongdongyeongugaebalseonggwa : World → Entity → Prop
 opaque Gongdongyeonguchamyeogieop : World → Entity → Entity → Prop
 
 opaque Sayong : World → Entity → Entity → Prop
-
-opaque Je1hanggisulsayongryo : World → Entity → Prop
 
 opaque Yeongugongmuwonbosang : World → Entity → Entity → Entity → Prop
 
@@ -558,7 +558,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L011360.A16.P2"
     kind := .permission
     subject := fun w (x, c, y) => (Haeyangsusanbujanggwan w x)
-    cond := fun w (x, c, y) => ((Je1hanggisulsayongryo w c) ∧ (∃ d : Entity, ((Yeongugaebalchamyeo w y d) ∧ (Yeongugongmuwon w y))))
+    cond := fun w (x, c, y) => ((QGisulsayongryo (.ref "L011360.A16.P1") w c) ∧ (∃ d : Entity, ((Yeongugaebalchamyeo w y d) ∧ (Yeongugongmuwon w y))))
     act := fun w (x, c, y) => (Yeongugongmuwonbosang w x c y) }
 
 def A16.N3 : NormB (Entity × Entity × Entity) :=

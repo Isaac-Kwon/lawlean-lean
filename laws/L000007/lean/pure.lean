@@ -13,6 +13,8 @@ opaque Suhaengwonimmyeong2 : World → Entity → Entity → Prop
 opaque Uigyeoncheongchwi1 : World → Entity → Prop
 opaque Jihwigamdok1 : World → Entity → Prop
 
+opaque QHaengwi : Quantity.Value → World → Entity → Prop
+
 opaque Haengwi : World → Entity → Prop
 
 opaque Beopryul : World → Entity → Prop
@@ -20,8 +22,6 @@ opaque Beopryul : World → Entity → Prop
 opaque Jeongbu : World → Entity → Prop
 
 opaque Jeongbudaepyorohaengwi : World → Entity → Entity → Prop
-
-opaque Je1johaengwi : World → Entity → Prop
 
 opaque Ibeopttoneuntabeopryulheoyong : World → Entity → Entity → Prop
 
@@ -141,7 +141,7 @@ def A2.N1 : NormB (Entity × Entity) :=
   { src := "L000007.A2"
     kind := .prohibition
     subject := fun w (x, e) => (Nugudeunji w x)
-    cond := fun w (x, e) => ((Je1johaengwi w e) ∧ (Jeongbudaepyorohaengwi w x e) ∧ ¬ (Ibeopttoneuntabeopryulheoyong w x e))
+    cond := fun w (x, e) => ((QHaengwi (.ref "L000007.A1") w e) ∧ (Jeongbudaepyorohaengwi w x e) ∧ ¬ (Ibeopttoneuntabeopryulheoyong w x e))
     act := fun w (x, e) => False }
 
 def A3.N1 : NormB (Entity × Entity) :=

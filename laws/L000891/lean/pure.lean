@@ -28,6 +28,8 @@ opaque Hakwisuyeo1 : World → Entity → Prop
 opaque Hakwichwiso1 : World → Entity → Prop
 opaque Hakjeominjeong1 : World → Entity → Prop
 
+opaque QSayu : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Mokjeokguhyeon : World → Entity → Entity → Prop
 
 opaque Pyeongsaenggyoyukinyeom : World → Entity → Prop
@@ -111,8 +113,6 @@ opaque Pyeonggainjeonggijunmidal : World → Entity → Entity → Prop
 opaque Unyeonggyujeongwiban : World → Entity → Entity → Prop
 
 opaque Sijeongbyeongyeongmyeongryeongwiban : World → Entity → Entity → Prop
-
-opaque Je1hosayu : World → Entity → Entity → Prop
 
 opaque Sijeongmyeongryeong : World → Entity → Entity → Prop
 
@@ -392,7 +392,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000891.A5.P1"
     kind := .power
     subject := fun w (x, i, e) => (Gyoyukbujanggwan w x)
-    cond := fun w (x, i, e) => ((Gyoyukhunryeongigwan w i) ∧ (Pyeonggainjeong1 w e) ∧ (∃ t : Entity, ((Hakseupgwajeong w t) ∧ (Unyeong w i t))) ∧ ((Je1hosayu w i e) ∨ (Pyeonggainjeongsahangbyeongyeong w i e) ∨ (Pyeonggainjeonggijunmidal w i e) ∨ (Unyeonggyujeongwiban w i e) ∨ (Sijeongbyeongyeongmyeongryeongwiban w i e)))
+    cond := fun w (x, i, e) => ((Gyoyukhunryeongigwan w i) ∧ (Pyeonggainjeong1 w e) ∧ (∃ t : Entity, ((Hakseupgwajeong w t) ∧ (Unyeong w i t))) ∧ ((QSayu (.ref "L000891.A5.P1.I1") w i e) ∨ (Pyeonggainjeongsahangbyeongyeong w i e) ∨ (Pyeonggainjeonggijunmidal w i e) ∨ (Unyeonggyujeongwiban w i e) ∨ (Sijeongbyeongyeongmyeongryeongwiban w i e)))
     act := fun w (x, i, e) => ((Pyeonggainjeongchwiso w e i) ∨ (Hakseupgwajeongunyeongjeongji w e i) ∨ (Pyeonggainjeongsincheongjehan w e i))
     exempt := fun w (x, i, e) => False
     alt := fun w (x, i, e) => False }

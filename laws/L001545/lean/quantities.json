@@ -1,0 +1,149 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "index": 1,
+  "typed": 5,
+  "typed_denotes": 2,
+  "typed_generic": 2,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A59.P1",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L001545.A59.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "자본금10조원",
+   "owner": "A5.N1",
+   "reason": "digits not understood: '10'",
+   "src": "L001545.A5.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A24.N2",
+   "src": "L001545.A24.P2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "1개월내",
+   "owner": "A36_3.N1",
+   "src": "L001545.A36_3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "5년",
+   "owner": "A36_6.N1",
+   "src": "L001545.A36_6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "3년",
+   "owner": "A36_6.N2",
+   "src": "L001545.A36_6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "회계연도종료후3개월내",
+   "owner": "A37.N4",
+   "src": "L001545.A37.P3",
+   "status": "typed",
+   "stem": "회계연도종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "회계연도종료후3개월내",
+   "owner": "A37.N4",
+   "src": "L001545.A37.P3",
+   "status": "typed",
+   "stem": "회계연도종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

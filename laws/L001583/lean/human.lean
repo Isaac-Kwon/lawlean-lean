@@ -22,6 +22,10 @@ opaque «총급여총지급액/1» : World → Entity → Nat
 opaque «타인조세/1» : World → Entity → Prop
 opaque «포탈세액/1» : World → Entity → Nat
 
+opaque «범칙행위□» : Quantity.Value → World → Entity → Prop
+opaque «법인□특례» : Quantity.Value → World → Entity → Prop
+opaque «법정신고기한경과후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «세법» : World → Entity → Prop
@@ -116,8 +120,6 @@ opaque «사람» : World → Entity → Prop
 
 opaque «위반» : World → Entity → Prop
 
-opaque «제1항죄» : World → Entity → Prop
-
 opaque «징역형벌» : World → Entity → Prop
 
 opaque «벌금형벌» : World → Entity → Prop
@@ -181,10 +183,6 @@ opaque «범죄» : World → Entity → Prop
 opaque «공소시효» : World → Entity → Prop
 
 opaque «공소시효완성» : World → Entity → Prop
-
-opaque «범칙행위7년» : World → Entity → Prop
-
-opaque «법인10년특례» : World → Entity → Prop
 
 opaque «특정가중행위자» : World → Entity → Prop
 
@@ -297,13 +295,13 @@ def A22.N1 : NormB (Entity) :=
   { src := "L001583.A22"
     kind := .constitutive
     --| 주체: 범칙행위7년 (x 는 제3조부터 제14조까지에 규정된 범칙행위)
-    subject := fun w k => («범칙행위7년» w k)
+    subject := fun w k => («범칙행위□» (.period { years := 7 }) w k)
     --| 조건: -
     cond := fun w k => True
     --| 행위: 공소시효완성 (x 는 공소시효가 완성된 범칙행위(또는 법인))
     act := fun w k => («공소시효완성» w k)
     --| 면제: 특정가중행위자 (x 는 특정범죄가중처벌법 제8조의 적용을 받는 행위자), 법인10년특례 (x 는 제18조 법인이면서 특정범죄가중처벌법 제8조 적용을 받는 행위자와 결부된 법인)
-    exempt := fun w k => ((«특정가중행위자» w k) ∧ («법인10년특례» w k)) }
+    exempt := fun w k => ((«특정가중행위자» w k) ∧ («법인□특례» (.period { years := 10 }) w k)) }
 
 --| 조세범 처벌법 · L001583.A5 · 형벌 (필수, 법원)
 def A5.N1_2 : SanctionB :=
@@ -313,7 +311,8 @@ def A5.N1_2 : SanctionB :=
     --| 부과 요건: 가짜석유제품판매 (사건 e 에서 x 가 가짜석유제품을 제조 또는 판매한다), 조세포탈 (x 가 사건 k 로 조세를 포탈한다)
     trigger := fun w x => (∃ e : Entity, ((«가짜석유제품판매» w x e) ∧ («조세포탈» w x e)))
     capOk := fun w x m => (True → m ≤ 0) ∧ (True → m * 1 ≤ 5 * «포탈세액/1» w x)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 }))), ("형벌", (.bound .le (.times (mkRat 5 1))))] }
 
 --| 조세범 처벌법 · L001583.A6 · 형벌 (필수, 법원)
 def A6.N1_2 : SanctionB :=
@@ -323,7 +322,8 @@ def A6.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A6.N1 w (x, e)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.money 30000000)), ("징역", (.bound .le (.period { years := 3 }))), ("형벌", (.times (mkRat 3 1)))] }
 
 --| 조세범 처벌법 · L001583.A8 · 형벌 (필수, 법원)
 def A8.N1 : SanctionB :=
@@ -331,9 +331,10 @@ def A8.N1 : SanctionB :=
     --| 주체: 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐))
     subject := fun w x => (∃ e : Entity, (∃ b : Entity, ((«행위» w b) ∧ Sym.«행위자» w e b)))
     --| 부과 요건: 장부증빙서류 (x 는 세법에서 비치하도록 하는 장부 또는 증빙서류 (전산조직 이용 포함)), 소각파기은닉 (사건 e 로 개체 i 를 소각ㆍ파기 또는 은닉함), 증거인멸목적 (행위 e 가 조세 포탈을 위한 증거인멸의 목적으로 이루어짐), 법정신고기한경과후5년이내 (해당 국세의 법정신고기한이 지난 날부터 5년 이내)
-    trigger := fun w x => (∃ e i : Entity, ((«장부증빙서류» w i) ∧ («소각파기은닉/3» w e x i) ∧ («증거인멸목적» w e x) ∧ (Sym.evaluative2 "해당 국세의 법정신고기한이 지난 날부터 5년 이내" "L001583.A8" w e i)))
+    trigger := fun w x => (∃ e i : Entity, ((«장부증빙서류» w i) ∧ («소각파기은닉/3» w e x i) ∧ («증거인멸목적» w e x) ∧ («법정신고기한경과후□» (.bound .le (.period { years := 5 })) w e i)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 조세범 처벌법 · L001583.A9.P1 · 형벌 (필수, 법원)
 def A9.P1 : SanctionB :=
@@ -343,7 +344,8 @@ def A9.P1 : SanctionB :=
     --| 부과 요건: 거짓신고 (x 가 사건 e 에서 타인의 조세에 관하여 거짓으로 신고한다), 조세부과징수회피목적 (행위 e 가 조세의 부과 또는 징수를 면하게 하기 위한 목적이다), 타인조세 (조세 c 는 행위자 x 가 대리하는 납세의무자가 아닌 타인의 조세이다)
     trigger := fun w x => (∃ e : Entity, ((«거짓신고/1» w e) ∧ Sym.«행위자» w e x ∧ («조세부과징수회피목적/1» w e) ∧ («타인조세/1» w e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 조세범 처벌법 · L001583.A9.P2 · 형벌 (필수, 법원)
 def A9.P2 : SanctionB :=
@@ -353,7 +355,8 @@ def A9.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 조세범 처벌법 · L001583.A13.P1 · 벌금 (필수, 법원)
 def A13.P1 : SanctionB :=
@@ -363,7 +366,8 @@ def A13.P1 : SanctionB :=
     --| 부과 요건: 원천징수의무자 (x 는 조세의 원천징수의무자), 원천징수세금 (세금 i 는 x 가 원천징수한 조세), 징수 (x 가 세금 i 를 징수함), 정당 (x 는 정당)
     trigger := fun w x => (∀ x : Entity, (∀ i : Entity, ((«원천징수의무자» w x) ∧ («원천징수세금» w i x) ∧ ¬ («징수» w x i) ∧ ¬ («정당» w x))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 조세범 처벌법 · L001583.A13.P2 · 징역 (필수, 법원)
 def A13.P2 : SanctionB :=
@@ -373,7 +377,8 @@ def A13.P2 : SanctionB :=
     --| 부과 요건: 원천징수의무자 (x 는 조세의 원천징수의무자), 원천징수세금 (세금 i 는 x 가 원천징수한 조세), 징수 (x 가 세금 i 를 징수함), 납부 (x 가 세금 i 를 납부함), 정당 (x 는 정당)
     trigger := fun w x => (∀ x : Entity, (∀ i : Entity, ((«원천징수의무자» w x) ∧ («원천징수세금» w i x) ∧ («징수» w x i) ∧ ¬ («납부» w x i) ∧ ¬ («정당» w x))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 조세범 처벌법 · L001583 · 형벌 (필수, 법원)
 def A14.P1 : SanctionB :=
@@ -403,7 +408,8 @@ def A15.P1 : SanctionB :=
     --| 부과 요건: 위반 (x 는 국제조세조정에 관한 법률 제38조제2항부터 제4항까지 및 제57조를 위반한 사람)
     trigger := fun w x => («위반» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 조세범 처벌법 · L001583 · 형벌 (필수, 법원)
 def A16.P1 : SanctionB :=

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009996
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «공개/1» : World → Entity → Prop
 opaque «관리/1» : World → Entity → Prop
 opaque «관리운용사무» : World → Entity → Prop
@@ -56,7 +55,6 @@ opaque «작성/1» : World → Entity → Prop
 opaque «장/2» : World → Entity → Entity → Prop
 opaque «재원/1» : World → Entity → Prop
 opaque «재원조성/3» : World → Entity → Entity → Entity → Prop
-opaque «제8조적용» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조례» : World → Entity → Prop
 opaque «조성/2» : World → Entity → Entity → Prop
@@ -71,6 +69,10 @@ opaque «협의/1» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 opaque «회계연도/1» : World → Entity → Prop
 opaque «효율적운용필요» : World → Entity → Entity → Prop
+
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+
+opaque «제5호용도사용» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -512,8 +514,6 @@ opaque «협의» : World → Entity → Entity → Prop
 
 opaque «행정안전부장관» : World → Entity → Prop
 
-opaque «제5호용도사용» : World → Entity → Entity → Prop
-
 opaque «설치구성원관계» : World → Entity → Entity → Prop
 
 opaque «여유자금» : World → Entity → Prop
@@ -792,7 +792,7 @@ def A4.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기금 (x 는 지방자치단체가 특정한 행정목적을 달성하기 위하여 「지방자치법」 제159조 또는 다른 법률에 따라 설치ㆍ운용하는 자금이다), 기간 (x 는 기간 (시점에서 시점까지)), 존속기한 (x 는 기금의 존속기한)
     cond := fun w (x, i, t) => ((«기금» w i) ∧ («기간» w t) ∧ («존속기한» w t))
     --| 행위: 초과 (기간 t 가 기준 5년을 초과한다)
-    act := fun w (x, i, t) => ¬ (∃ auto3 : Entity, ((«5년» w auto3) ∧ («초과» w t auto3))) }
+    act := fun w (x, i, t) => ¬ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 5 })) ∧ («초과» w t auto3))) }
 
 --| 지방자치단체 기금관리기본법 · L009996.A4.P3 · 규범 N4 (permission)
 --| 조례 개정 절차를 거쳐 5년 범위에서 연장
@@ -969,7 +969,7 @@ def A8.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지방자치단체의장 (x 는 지방자치단체의 장)
     subject := fun w (x, z, a) => («지방자치단체의장» w x)
     --| 조건: 출납폐쇄 (x 는 출납폐쇄 시점(출납폐쇄 후 80일 기한의 기산점)), 80일이내 (사건 a 가 기준 e 로부터 80일 이내에 있음)
-    cond := fun w (x, z, a) => ((«출납폐쇄» w z) ∧ Sym.«행위자» w a x ∧ (Sym.evaluative2 "출납폐쇄 후 80일 이내에" "L009996.A8" w a z))
+    cond := fun w (x, z, a) => ((«출납폐쇄» w z) ∧ Sym.«행위자» w a x ∧ (Quantity.span .le ({ days := 80 }) w a z))
     --| 행위: 작성 (e 는 주체 x 가 결산보고서 y 를 작성하는 사건), 결산보고서 (x 는 기금의 결산보고서)
     act := fun w (x, z, a) => (∃ e : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z ∧ («결산보고서» w z))) }
 
@@ -1019,7 +1019,7 @@ def A8_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지방자치단체의장 (x 는 지방자치단체의 장)
     subject := fun w (x, p, c) => («지방자치단체의장» w x)
     --| 조건: 기금운용계획안 (x 는 기금운용계획안)
-    cond := fun w (x, p, c) => ((«기금운용계획안» w p) ∧ («제8조적용» w p))
+    cond := fun w (x, p, c) => ((«기금운용계획안» w p) ∧ («□적용» (.ref "L009996.A8") w p))
     --| 행위: 첨부 (c 가 계획안 x 에 첨부된다), 성인지보고서 (x 는 기금이 여성과 남성에게 미칠 영향을 미리 분석한 보고서(성인지 기금운용계획서))
     act := fun w (x, p, c) => ((«첨부» w c p) ∧ («성인지보고서» w c)) }
 

@@ -1,22 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T19sedodal",
-   "term": "<<19세도달>>"
-  },
-  {
-   "ident": "T1myeongmiman",
-   "term": "<<1명미만>>"
-  },
-  {
-   "ident": "T30seijeonchwihak",
-   "term": "<<30세이전취학>>"
-  },
-  {
-   "ident": "T3nyeoninaebeomwi",
-   "term": "<<3년이내범위>>"
-  },
-  {
    "ident": "T518minjuhwaundonggwanryeonsiseol",
    "term": "<<5·18민주화운동관련시설>>"
   },
@@ -45,10 +29,6 @@
    "term": "<<5ㆍ18민주유공자유족선순위>>"
   },
   {
-   "ident": "T80seisang",
-   "term": "<<80세이상>>"
-  },
-  {
    "ident": "DelegatedDisabilityGrade",
    "term": "<<delegated_disability_grade>>"
   },
@@ -71,6 +51,22 @@
   {
    "ident": "DelegatedRepayment",
    "term": "<<delegated_repayment>>"
+  },
+  {
+   "ident": "QBeomwi",
+   "term": "<<□범위>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QIjeonchwihak",
+   "term": "<<□이전취학>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gaguwon",
@@ -277,8 +273,8 @@
    "term": "<<고용사항>>"
   },
   {
-   "ident": "Goyonginwon10peosenteuisang",
-   "term": "<<고용인원10퍼센트이상>>"
+   "ident": "GoyonginwonQ",
+   "term": "<<고용인원□>>"
   },
   {
    "ident": "Goui",
@@ -541,20 +537,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan15nyeon",
-   "term": "<<기간15년>>"
-  },
-  {
-   "ident": "Gigan1nyeoninae",
-   "term": "<<기간1년이내>>"
-  },
-  {
-   "ident": "Gigan20nyeon",
-   "term": "<<기간20년>>"
-  },
-  {
-   "ident": "Gigan5nyeon",
-   "term": "<<기간5년>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigwan",
@@ -965,10 +949,6 @@
    "term": "<<미운영>>"
   },
   {
-   "ident": "Minsajiphaengbeopje113jo",
-   "term": "<<민사집행법제113조>>"
-  },
-  {
    "ident": "Minsajiphaengjeolcha",
    "term": "<<민사집행절차>>"
   },
@@ -1289,8 +1269,8 @@
    "term": "<<사립학교>>"
   },
   {
-   "ident": "Sariphakgyogyojikwonjeongwon5myeongisang",
-   "term": "<<사립학교교직원정원5명이상>>"
+   "ident": "SariphakgyogyojikwonjeongwonQ",
+   "term": "<<사립학교교직원정원□>>"
   },
   {
    "ident": "Samang",
@@ -1721,8 +1701,8 @@
    "term": "<<승인세부기준>>"
   },
   {
-   "ident": "Seunginilbuteo3nyeoninae",
-   "term": "<<승인일부터3년이내>>"
+   "ident": "SeunginilbuteoQ",
+   "term": "<<승인일부터□>>"
   },
   {
    "ident": "Seunginchwiso",
@@ -1985,8 +1965,8 @@
    "term": "<<연장받으려함>>"
   },
   {
-   "ident": "Yeonjangsanghan3nyeon",
-   "term": "<<연장상한3년>>"
+   "ident": "YeonjangsanghanQ",
+   "term": "<<연장상한□>>"
   },
   {
    "ident": "Yeonjangsincheong",
@@ -2469,8 +2449,8 @@
    "term": "<<재원>>"
   },
   {
-   "ident": "Jaewonje41jo",
-   "term": "<<재원제41조>>"
+   "ident": "JaewonQ",
+   "term": "<<재원□>>"
   },
   {
    "ident": "Jaejeokgwaban",
@@ -2561,6 +2541,10 @@
    "term": "<<정지기간>>"
   },
   {
+   "ident": "JeongjigiganQ",
+   "term": "<<정지기간□>>"
+  },
+  {
    "ident": "Jeongjimyeongryeong",
    "term": "<<정지명령>>"
   },
@@ -2575,26 +2559,6 @@
   {
    "ident": "Jeongham",
    "term": "<<정함>>"
-  },
-  {
-   "ident": "Je1hanghaedang",
-   "term": "<<제1항해당>>"
-  },
-  {
-   "ident": "Je20jo1hang1hodaesang",
-   "term": "<<제20조1항1호대상>>"
-  },
-  {
-   "ident": "Je21joje2ho",
-   "term": "<<제21조제2호>>"
-  },
-  {
-   "ident": "Je21joje3ho",
-   "term": "<<제21조제3호>>"
-  },
-  {
-   "ident": "Je2hangwiban",
-   "term": "<<제2항위반>>"
   },
   {
    "ident": "Je3jajegong",
@@ -3389,6 +3353,10 @@
    "term": "<<회계감사적정성사항>>"
   },
   {
+   "ident": "HoegyegamsajongryohuQ",
+   "term": "<<회계감사종료후□>>"
+  },
+  {
    "ident": "Hoegyegijunwiban",
    "term": "<<회계기준위반>>"
   },
@@ -3399,6 +3367,10 @@
   {
    "ident": "Hoegyeyeondosijakjeon",
    "term": "<<회계연도시작전>>"
+  },
+  {
+   "ident": "HoegyeyeondojongryohuQ",
+   "term": "<<회계연도종료후□>>"
   },
   {
    "ident": "Hoesa",

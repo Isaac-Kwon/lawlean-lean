@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항위반",
+   "owner": "A9.N2",
+   "src": "L011549.A9.P2",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011549.A9.P1"
+    }
+   ]
+  }
+ ]
+}

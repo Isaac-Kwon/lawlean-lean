@@ -53,6 +53,8 @@ opaque Jegong : World → Entity → Prop
 opaque Hapgyeok1 : World → Entity → Prop
 opaque Hyeopuijojeong1 : World → Entity → Prop
 
+opaque JanyeogiganQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Gyujeongsahang : World → Entity → Prop
 
 opaque Unhanganjeondomo : World → Entity → Entity → Prop
@@ -210,8 +212,6 @@ opaque Eungsijungji : World → Entity → Entity → Prop
 opaque Siheommuhyo : World → Entity → Entity → Prop
 
 opaque Eungsigeumji : World → Entity → Entity → Prop
-
-opaque Cheobunhu2nyeon : World → Entity → Entity → Prop
 
 opaque Doseonsuseupsaengjeonhyeongsiheom : World → Entity → Prop
 
@@ -521,27 +521,9 @@ opaque Wibanhaengwi : World → Entity → Entity → Prop
 
 opaque Gwataeryobugwa : World → Entity → Prop
 
-opaque Wibanje4jo6hang : World → Entity → Prop
-
-opaque Wibanje9jo3hang : World → Entity → Prop
-
-opaque Wibanje13jo1hang : World → Entity → Prop
-
-opaque Wibanje13jo2hang : World → Entity → Prop
-
-opaque Wibanje18jo3hang : World → Entity → Prop
-
 opaque Wibanje21jo1hang5hang : World → Entity → Prop
 
-opaque Wibanje23jo : World → Entity → Prop
-
-opaque Wibanje25jo1hang : World → Entity → Prop
-
-opaque Wibanje26jo1hang : World → Entity → Prop
-
 opaque Wibanje27jo3hang6hang : World → Entity → Prop
-
-opaque Wibanje29jo1hang : World → Entity → Prop
 
 opaque Daetongryeongryeongwiimbugwajingsu : World → Prop
 def Daetongryeongryeongwiimbugwajingsu.delegated : Delegated Unit :=
@@ -793,7 +775,7 @@ def A17.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L000054.A17.P3"
     kind := .permission
     subject := fun w (x, z, a) => (Doseonsa w x)
-    cond := fun w (x, z, a) => (∃ m : Entity, ((Tonghapdoseongu w z) ∧ (Sym.evaluative2 "통합되는 날부터 정년이 되는 날까지의 기간이 3년 미만" "L000054.A17.P3" w x z) ∧ (Seungin w a x) ∧ Sym.Actor w a m ∧ (Haeyangsusanbujanggwan w m)))
+    cond := fun w (x, z, a) => (∃ m : Entity, ((Tonghapdoseongu w z) ∧ (JanyeogiganQ (.bound .lt (.period { years := 3 })) w x z) ∧ (Seungin w a x) ∧ Sym.Actor w a m ∧ (Haeyangsusanbujanggwan w m)))
     act := fun w (x, z, a) => ¬ (Doseonhunryeon w x z)
     exempt := fun w (x, z, a) => False }
 

@@ -25,13 +25,15 @@ opaque «알게됨» : World → Entity → Entity → Prop
 opaque «요청/1» : World → Entity → Prop
 opaque «인계/1» : World → Entity → Prop
 opaque «임명/1» : World → Entity → Prop
-opaque «임명일부터20일이내/1» : World → Entity → Prop
-opaque «제1항경우» : World → Entity → Prop
 opaque «종사» : World → Entity → Prop
 opaque «추천» : World → Entity → Prop
 opaque «추천받음» : World → Entity → Prop
 opaque «추천의뢰/1» : World → Entity → Prop
 opaque «파면/1» : World → Entity → Prop
+
+opaque «□□경우» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «임명일부터□» : Quantity.Value → World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -127,8 +129,6 @@ opaque «국가공무원법결격» : World → Entity → Prop
 
 opaque «공무원신분» : World → Entity → Prop
 
-opaque «직위보유1년이내» : World → Entity → Entity → Prop
-
 opaque «이법범죄수사중특검» : World → Entity → Prop
 
 opaque «정치적중립» : World → Entity → Prop
@@ -194,8 +194,6 @@ opaque «직무보조자» : World → Entity → Prop
 opaque «수사내용» : World → Entity → Prop
 
 opaque «제9조3항내지5항경우» : World → Entity → Prop
-
-opaque «제11조12조경우» : World → Entity → Prop
 
 opaque «직무정보» : World → Entity → Prop
 
@@ -585,7 +583,7 @@ def A8.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: -
     act := fun w (x, c, e0) => ¬ (∃ e : Entity, (((«공표» w e) ∨ («누설» w e)) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c))
     --| 면제: 제9조3항내지5항경우 (e 는 제9조제3항부터 제5항까지에 따른 경우), 제11조12조경우 (e 는 제11조, 제12조에 따른 경우)
-    exempt := fun w (x, c, e0) => ((«제9조3항내지5항경우» w e0) ∨ («제11조12조경우» w e0)) }
+    exempt := fun w (x, c, e0) => ((«제9조3항내지5항경우» w e0) ∨ («□□경우» (.ref "L014896.A11") (.ref "L014896.A12") w e0)) }
 
 --| 김건희와 명태균ㆍ건진법사 관련 국정농단 및 불법 선거 개입 사건 등 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014896.A8.P3 · 규범 N3 (prohibition)
 def A8.N3 : NormB (Entity × Entity × Entity) :=
@@ -616,7 +614,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 주체: 특별검사 (x 는 특별검사)
     subject := fun w (x, a) => («특별검사» w x)
     --| 조건: 임명일부터20일이내 (임명된 날부터 20일 이내)
-    cond := fun w (x, a) => («임명일부터20일이내/1» w a)
+    cond := fun w (x, a) => («임명일부터□» (.bound .le (.period { days := 20 })) w a)
     --| 행위: 준비 (x 는 특별검사의 수사 준비 (시설 확보·보좌관 임명요청 등))
     act := fun w (x, a) => (∃ e : Entity, ((«준비» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a)) }
 
@@ -862,7 +860,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 특별검사 (x 는 특별검사), 공소불제기결정 (e 는 특별검사 x 가 공소를 제기하지 아니하는 결정을 한 사건), 공소제기 (e 는 사건 k 에 대한 공소 제기), 판결확정 (e 는 사건 k 의 판결이 확정된 사실)
     cond := fun w (x, e, c) => (((«특별검사» w x) ∧ (∃ e0 : Entity, («공소불제기결정» w e0 x))) ∨ (∃ k a : Entity, ((«공소제기» w x k) ∧ («판결확정» w a k))))
     --| 행위: 보고 (e 는 서면 보고 사건), 대통령 (x 는 대통령), 비용활동사항 (c 는 비용지출 및 활동내역 등에 관한 사항), 10일이내 (10일 이내)
-    act := fun w (x, e, c) => (∃ e c : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«대통령» w auto14) ∧ Sym.«상대방» w e auto14)) ∧ Sym.«내용» w e c ∧ («비용활동사항» w c x) ∧ (OT.evaluative "10일 이내" "L014896" w e))) }
+    act := fun w (x, e, c) => (∃ e c : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«대통령» w auto14) ∧ Sym.«상대방» w e auto14)) ∧ Sym.«내용» w e c ∧ («비용활동사항» w c x) ∧ (Quantity.denotes w e (.bound .le (.period { days := 10 }))))) }
 
 --| 김건희와 명태균ㆍ건진법사 관련 국정농단 및 불법 선거 개입 사건 등 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014896.A17 · 규범 N2 (obligation)
 def A17.N2 : NormB (Entity × Entity × Entity) :=
@@ -913,7 +911,7 @@ def A20.N3 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 파견공무원 (x 는 관계 기관으로부터 파견받은 공무원)
-    cond := fun w x => (∃ y : Entity, ((«제1항경우» w y) ∧ («파견공무원» w x)))
+    cond := fun w x => (∃ y : Entity, ((«□경우» (.ref "L014896.A20.P1") w y) ∧ («파견공무원» w x)))
     --| 행위: 정원산입 (x 는 이 법의 정원에 산입된다)
     act := fun w x => ¬ («정원산입» w x) }
 
@@ -949,7 +947,8 @@ def A22.P1 : SanctionB :=
     --| 부과 요건: 비밀누설 (x 가 직무상 알게 된 비밀을 누설한 사건)
     trigger := fun w x => (∃ e : Entity, ((«비밀누설» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 김건희와 명태균ㆍ건진법사 관련 국정농단 및 불법 선거 개입 사건 등 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014896.A22.P2 · 형벌 (필수, 법원)
 def A22.P2 : SanctionB :=
@@ -959,7 +958,8 @@ def A22.P2 : SanctionB :=
     --| 부과 요건: 수사내용공표 (x 가 특별검사 수사내용을 공표하거나 누설한 사건)
     trigger := fun w x => (∃ e : Entity, ((«수사내용공표» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 김건희와 명태균ㆍ건진법사 관련 국정농단 및 불법 선거 개입 사건 등 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014896.A22.P3 · 형벌 (필수, 법원)
 def A22.P3 : SanctionB :=
@@ -969,7 +969,8 @@ def A22.P3 : SanctionB :=
     --| 부과 요건: 정보보고 (x 가 직무수행 중 알게 된 정보를 소속 기관에 보고한 사건)
     trigger := fun w x => (∃ e : Entity, ((«정보보고» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 김건희와 명태균ㆍ건진법사 관련 국정농단 및 불법 선거 개입 사건 등 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014896 · 간주 «승인»
 def A9.P5 : Deeming :=

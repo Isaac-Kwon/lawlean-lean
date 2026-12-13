@@ -6,31 +6,31 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 152,
+    "end": 149,
     "file": "laws/L000001/lean/human.lean",
-    "start": 142
+    "start": 139
    },
    "name": "Lawlean.Sym.L000001.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 146,
+    "end": 143,
     "file": "laws/L000001/lean/pure.lean",
-    "start": 141
+    "start": 138
    }
   },
   {
    "article": "L000001",
    "human": {
-    "end": 279,
+    "end": 276,
     "file": "laws/L000001/lean/human.lean",
-    "start": 274
+    "start": 271
    },
    "name": "Lawlean.Sym.L000001.A10",
    "norm_id": "A10",
    "pure": {
-    "end": 222,
+    "end": 219,
     "file": "laws/L000001/lean/pure.lean",
-    "start": 219
+    "start": 216
    }
   },
   {
@@ -39,16 +39,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 259,
+    "end": 256,
     "file": "laws/L000001/lean/human.lean",
-    "start": 249
+    "start": 246
    },
    "name": "Lawlean.Sym.L000001.A12.N1",
    "norm_id": "A12.N1",
    "pure": {
-    "end": 209,
+    "end": 206,
     "file": "laws/L000001/lean/pure.lean",
-    "start": 204
+    "start": 201
    }
   },
   {
@@ -57,51 +57,50 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 272,
+    "end": 269,
     "file": "laws/L000001/lean/human.lean",
-    "start": 261
+    "start": 258
    },
    "name": "Lawlean.Sym.L000001.A12.N2",
    "norm_id": "A12.N2",
    "pure": {
-    "end": 217,
+    "end": 214,
     "file": "laws/L000001/lean/pure.lean",
-    "start": 211
+    "start": 208
    }
   },
   {
    "article": "L000001.A2",
    "human": {
-    "end": 164,
+    "end": 161,
     "file": "laws/L000001/lean/human.lean",
-    "start": 154
+    "start": 151
    },
    "name": "Lawlean.Sym.L000001.A2.N1",
    "norm_id": "A2.N1",
    "pure": {
-    "end": 153,
+    "end": 150,
     "file": "laws/L000001/lean/pure.lean",
-    "start": 148
+    "start": 145
    }
   },
   {
    "article": "L000001.A4",
    "fixes": {
-    "arity_variant": 1,
     "auto_declared": 1,
     "shadow": 1
    },
    "human": {
-    "end": 176,
+    "end": 173,
     "file": "laws/L000001/lean/human.lean",
-    "start": 166
+    "start": 163
    },
    "name": "Lawlean.Sym.L000001.A4.N1",
    "norm_id": "A4.N1",
    "pure": {
-    "end": 160,
+    "end": 157,
     "file": "laws/L000001/lean/pure.lean",
-    "start": 155
+    "start": 152
    }
   },
   {
@@ -110,16 +109,16 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 187,
+    "end": 184,
     "file": "laws/L000001/lean/human.lean",
-    "start": 178
+    "start": 175
    },
    "name": "Lawlean.Sym.L000001.A5.N1",
    "norm_id": "A5.N1",
    "pure": {
-    "end": 167,
+    "end": 164,
     "file": "laws/L000001/lean/pure.lean",
-    "start": 162
+    "start": 159
    }
   },
   {
@@ -129,16 +128,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 199,
+    "end": 196,
     "file": "laws/L000001/lean/human.lean",
-    "start": 189
+    "start": 186
    },
    "name": "Lawlean.Sym.L000001.A6.N1",
    "norm_id": "A6.N1",
    "pure": {
-    "end": 174,
+    "end": 171,
     "file": "laws/L000001/lean/pure.lean",
-    "start": 169
+    "start": 166
    }
   },
   {
@@ -148,16 +147,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 211,
+    "end": 208,
     "file": "laws/L000001/lean/human.lean",
-    "start": 201
+    "start": 198
    },
    "name": "Lawlean.Sym.L000001.A7.N1",
    "norm_id": "A7.N1",
    "pure": {
-    "end": 181,
+    "end": 178,
     "file": "laws/L000001/lean/pure.lean",
-    "start": 176
+    "start": 173
    }
   },
   {
@@ -166,16 +165,16 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 223,
+    "end": 220,
     "file": "laws/L000001/lean/human.lean",
-    "start": 213
+    "start": 210
    },
    "name": "Lawlean.Sym.L000001.A7.N2",
    "norm_id": "A7.N2",
    "pure": {
-    "end": 188,
+    "end": 185,
     "file": "laws/L000001/lean/pure.lean",
-    "start": 183
+    "start": 180
    }
   },
   {
@@ -184,53 +183,479 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 235,
+    "end": 232,
     "file": "laws/L000001/lean/human.lean",
-    "start": 225
+    "start": 222
    },
    "name": "Lawlean.Sym.L000001.A8.N1",
    "norm_id": "A8.N1",
    "pure": {
-    "end": 195,
+    "end": 192,
     "file": "laws/L000001/lean/pure.lean",
-    "start": 190
+    "start": 187
    }
   },
   {
    "article": "L000001.A9_2",
    "fixes": {
-    "arity_variant": 1,
     "auto_declared": 1,
     "implicit_exists": 1,
     "shadow": 2
    },
    "human": {
-    "end": 247,
+    "end": 244,
     "file": "laws/L000001/lean/human.lean",
-    "start": 237
+    "start": 234
    },
    "name": "Lawlean.Sym.L000001.A9_2.N1",
    "norm_id": "A9_2.N1",
    "pure": {
-    "end": 202,
+    "end": 199,
     "file": "laws/L000001/lean/pure.lean",
-    "start": 197
+    "start": 194
    }
   },
   {
    "article": "L000001.A1",
    "human": {
-    "end": 140,
+    "end": 137,
     "file": "laws/L000001/lean/human.lean",
-    "start": 138
+    "start": 135
    },
    "name": "Lawlean.Sym.L000001.재외국민",
    "pure": {
-    "end": 139,
+    "end": 136,
     "file": "laws/L000001/lean/pure.lean",
-    "start": 138
+    "start": 135
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "90일이내": {
+   "uses": [
+    "A4.N1 act 157 173",
+    "A9_2.N1 act 199 244"
+   ]
+  },
+  "90일초과체류": {
+   "decl": "17 17",
+   "uses": [
+    "A9_2.N1 cond 198 242"
+   ]
+  },
+  "□체류": {
+   "decl": "17 17",
+   "uses": [
+    "A9_2.N1 cond 198 242"
+   ]
+  },
+  "가족": {
+   "decl": "115 115",
+   "uses": []
+  },
+  "가족관계등록정보": {
+   "decl": "125 125",
+   "uses": []
+  },
+  "거소": {
+   "decl": "35 35",
+   "uses": []
+  },
+  "계속거주체류": {
+   "decl": "31 31",
+   "uses": [
+    "A2.N1 cond 149 159"
+   ]
+  },
+  "관계기관장": {
+   "decl": "131 131",
+   "uses": [
+    "A12.N2 subject 211 263"
+   ]
+  },
+  "국내거주의사": {
+   "decl": "99 99",
+   "uses": [
+    "A9_2.N1 cond 198 242"
+   ]
+  },
+  "국내외활동편익": {
+   "decl": "23 23",
+   "uses": []
+  },
+  "국민": {
+   "decl": "43 43",
+   "uses": [
+    "A1.N1 act 143 149",
+    "A2.N1 subject 148 157",
+    "재외국민 - 136 137"
+   ]
+  },
+  "국적상실자료": {
+   "decl": "129 129",
+   "uses": []
+  },
+  "귀국": {
+   "decl": "97 97",
+   "uses": [
+    "A9_2.N1 cond 198 242"
+   ]
+  },
+  "귀국일": {
+   "decl": "101 101",
+   "uses": [
+    "A9_2.N1 cond 198 242"
+   ]
+  },
+  "기간": {
+   "decl": "93 93",
+   "uses": []
+  },
+  "기관": {
+   "decl": "111 111",
+   "uses": []
+  },
+  "내용": {
+   "uses": [
+    "A6.N1 act 171 196",
+    "A7.N1 act 178 208",
+    "A7.N2 act 185 220",
+    "A9_2.N1 act 199 244"
+   ]
+  },
+  "대상": {
+   "uses": [
+    "A1.N1 act 143 149",
+    "A4.N1 act 157 173",
+    "A5.N1 cond 163 182",
+    "A6.N1 act 171 196",
+    "A7.N2 act 185 220",
+    "A8.N1 act 192 232"
+   ]
+  },
+  "대통령": {
+   "decl": "59 59",
+   "uses": []
+  },
+  "대통령령": {
+   "decl": "61 61",
+   "uses": []
+  },
+  "등록": {
+   "decl": "65 65",
+   "uses": [
+    "A1.N1 act 143 149",
+    "A2.N1 act 150 161",
+    "A4.N1 act 157 173"
+   ]
+  },
+  "등록공관": {
+   "decl": "55 55",
+   "uses": [
+    "A4.N1 act 157 173",
+    "A6.N1 subject 169 192",
+    "A6.N1 cond 170 194"
+   ]
+  },
+  "등록공관갖춤": {
+   "decl": "47 47",
+   "uses": []
+  },
+  "등록공관갖춤/1": {
+   "decl": "10 10",
+   "uses": [
+    "A6.N1 act 171 196"
+   ]
+  },
+  "등록공관장": {
+   "decl": "67 67",
+   "uses": [
+    "A7.N1 cond 177 206"
+   ]
+  },
+  "등록대상자": {
+   "decl": "11 11",
+   "uses": [
+    "A4.N1 subject 155 169"
+   ]
+  },
+  "등록사항": {
+   "decl": "85 85",
+   "uses": [
+    "A8.N1 cond 191 230"
+   ]
+  },
+  "등록사항변경": {
+   "decl": "87 87",
+   "uses": [
+    "A8.N1 cond 191 230"
+   ]
+  },
+  "등록자": {
+   "decl": "95 95",
+   "uses": [
+    "A7.N1 subject 176 204",
+    "A7.N1 cond 177 206",
+    "A7.N2 subject 183 216",
+    "A7.N2 cond 184 218",
+    "A8.N1 subject 190 228",
+    "A9_2.N1 subject 197 240"
+   ]
+  },
+  "등본교부": {
+   "decl": "73 73",
+   "uses": []
+  },
+  "등본교부방식": {
+   "decl": "75 75",
+   "uses": [
+    "A7.N2 cond 184 218"
+   ]
+  },
+  "등본교부신청": {
+   "decl": "69 69",
+   "uses": [
+    "A7.N1 act 178 208",
+    "A7.N2 cond 184 218"
+   ]
+  },
+  "말소대상자": {
+   "decl": "121 121",
+   "uses": [
+    "A12.N1 cond 205 254"
+   ]
+  },
+  "모사전송교부": {
+   "decl": "81 81",
+   "uses": [
+    "A7.N2 act 185 220"
+   ]
+  },
+  "문서": {
+   "decl": "57 57",
+   "uses": []
+  },
+  "문서교부": {
+   "decl": "79 79",
+   "uses": [
+    "A7.N2 act 185 220"
+   ]
+  },
+  "변경신고": {
+   "decl": "89 89",
+   "uses": [
+    "A8.N1 act 192 232"
+   ]
+  },
+  "변경일": {
+   "decl": "91 91",
+   "uses": [
+    "A8.N1 cond 191 230"
+   ]
+  },
+  "사본": {
+   "decl": "49 49",
+   "uses": [
+    "A6.N1 act 171 196"
+   ]
+  },
+  "사실조사": {
+   "decl": "119 119",
+   "uses": [
+    "A12.N1 cond 205 254"
+   ]
+  },
+  "상대방": {
+   "uses": [
+    "A12.N1 act 206 256",
+    "A12.N2 cond 212 265",
+    "A6.N1 act 171 196",
+    "A7.N1 act 178 208",
+    "A9_2.N1 act 199 244"
+   ]
+  },
+  "소": {
+   "decl": "117 117",
+   "uses": []
+  },
+  "신고": {
+   "decl": "12 12",
+   "uses": [
+    "A9_2.N1 act 199 244"
+   ]
+  },
+  "신고사실": {
+   "decl": "105 105",
+   "uses": [
+    "A9_2.N1 act 199 244"
+   ]
+  },
+  "신청": {
+   "decl": "63 63",
+   "uses": []
+  },
+  "외교부장관": {
+   "decl": "53 53",
+   "uses": [
+    "A6.N1 act 171 196"
+   ]
+  },
+  "외국에거주또는체류": {
+   "decl": "19 19",
+   "uses": [
+    "A1.N1 act 143 149",
+    "재외국민 - 136 137"
+   ]
+  },
+  "외국일정지역거주": {
+   "decl": "37 37",
+   "uses": [
+    "A4.N1 cond 156 171"
+   ]
+  },
+  "요청": {
+   "decl": "13 13",
+   "uses": [
+    "A12.N1 act 206 256",
+    "A12.N2 cond 212 265"
+   ]
+  },
+  "요청가능자료": {
+   "decl": "123 123",
+   "uses": [
+    "A12.N1 act 206 256",
+    "A12.N2 cond 212 265"
+   ]
+  },
+  "요청거부": {
+   "decl": "133 133",
+   "uses": [
+    "A12.N2 act 213 267"
+   ]
+  },
+  "이법": {
+   "decl": "14 14",
+   "uses": [
+    "A1.N1 subject 141 145"
+   ]
+  },
+  "이중등록": {
+   "decl": "41 41",
+   "uses": [
+    "A5.N1 cond 163 182"
+   ]
+  },
+  "재외국민": {
+   "decl": "135 136",
+   "uses": [
+    "A5.N1 cond 163 182"
+   ]
+  },
+  "재외국민등록부": {
+   "decl": "45 45",
+   "uses": [
+    "A6.N1 cond 170 194"
+   ]
+  },
+  "재외국민등록부등본": {
+   "decl": "71 71",
+   "uses": [
+    "A7.N1 act 178 208",
+    "A7.N2 act 185 220"
+   ]
+  },
+  "재외국민등록부파일": {
+   "decl": "107 107",
+   "uses": [
+    "A10 who 218 275"
+   ]
+  },
+  "재외국민보호정책": {
+   "decl": "27 27",
+   "uses": []
+  },
+  "재외국민현황": {
+   "decl": "21 21",
+   "uses": []
+  },
+  "재외동포청장": {
+   "decl": "103 103",
+   "uses": [
+    "A12.N1 subject 204 252",
+    "A7.N1 cond 177 206"
+   ]
+  },
+  "재외지역": {
+   "decl": "29 29",
+   "uses": [
+    "A2.N1 cond 149 159"
+   ]
+  },
+  "전산처리": {
+   "decl": "109 109",
+   "uses": []
+  },
+  "전자문서교부": {
+   "decl": "83 83",
+   "uses": [
+    "A7.N2 act 185 220"
+   ]
+  },
+  "정당": {
+   "decl": "113 113",
+   "uses": []
+  },
+  "정당한이유": {
+   "uses": [
+    "A12.N2 exempt 214 269"
+   ]
+  },
+  "제출": {
+   "decl": "51 51",
+   "uses": [
+    "A6.N1 act 171 196"
+   ]
+  },
+  "주소": {
+   "decl": "33 33",
+   "uses": []
+  },
+  "주소정한날": {
+   "decl": "39 39",
+   "uses": [
+    "A4.N1 cond 156 171"
+   ]
+  },
+  "지체없이": {
+   "decl": "15 15",
+   "uses": [
+    "A8.N1 act 192 232"
+   ]
+  },
+  "출입국자료": {
+   "decl": "127 127",
+   "uses": []
+  },
+  "행위자": {
+   "uses": [
+    "A1.N1 act 143 149",
+    "A12.N1 act 206 256",
+    "A12.N2 act 213 267",
+    "A2.N1 act 150 161",
+    "A4.N1 act 157 173",
+    "A5.N1 cond 163 182",
+    "A6.N1 act 171 196",
+    "A7.N1 act 178 208",
+    "A7.N2 cond 184 218",
+    "A7.N2 act 185 220",
+    "A8.N1 act 192 232",
+    "A9_2.N1 act 199 244"
+   ]
+  },
+  "행정사무": {
+   "decl": "25 25",
+   "uses": []
+  }
+ }
 }

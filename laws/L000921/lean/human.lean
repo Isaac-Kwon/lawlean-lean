@@ -20,7 +20,6 @@ opaque «기준» : World → Entity → Entity → Entity → Prop
 opaque «선포» : World → Entity → Entity → Prop
 opaque «임명/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
-opaque «제9조제3항발생» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «지급통지서/1» : World → Entity → Prop
 opaque «집회요구/1» : World → Entity → Prop
@@ -30,6 +29,8 @@ opaque «통고/1» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «행정안전부장관» : World → Entity → Prop
 opaque «현금지급/1» : World → Entity → Prop
+
+opaque «□발생» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -646,7 +647,7 @@ def A9_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, i) => («국가» w x)
     --| 조건: 손실 (x 는 제9조제3항에 따라 발생한 손실)
-    cond := fun w (x, i) => ((«손실» w i) ∧ («제9조제3항발생» w i))
+    cond := fun w (x, i) => ((«손실» w i) ∧ («□발생» (.ref "L000921.A9.P3") w i))
     --| 행위: 정당한보상 (정당한 보상)
     act := fun w (x, i) => (OT.evaluative "정당한 보상" "L000921.A9_2.P1" w i)
     --| 면제: 교전상태 (x 는 교전 상태)

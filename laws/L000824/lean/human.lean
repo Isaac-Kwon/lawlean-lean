@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000824
 open Lawlean Lawlean.Sym
 
-opaque «2년이내» : World → Entity → Prop
-opaque «6개월이내» : World → Entity → Prop
-opaque «7일이내» : World → Entity → Prop
 opaque «감정평가» : World → Entity → Entity → Prop
 opaque «개방/2» : World → Entity → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -29,7 +26,6 @@ opaque «대표자» : World → Entity → Prop
 opaque «대표자/2» : World → Entity → Entity → Prop
 opaque «등록신청/1» : World → Entity → Prop
 opaque «등록취소/1» : World → Entity → Prop
-opaque «등록후3년경과» : World → Entity → Prop
 opaque «따름/1» : World → Entity → Prop
 opaque «마련» : World → Entity → Prop
 opaque «매뉴얼» : World → Entity → Prop
@@ -107,6 +103,11 @@ opaque «협력/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 
+opaque «등록후□경과» : Quantity.Value → World → Entity → Prop
+opaque «보고기한다음해□» : Quantity.Value → World → Entity → Prop
+opaque «신청일로부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «처분일로부터□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «규정» : World → Entity → Entity → Prop
 
 opaque «사항» : World → Entity → Prop
@@ -140,8 +141,6 @@ opaque «등록하려» : World → Entity → Entity → Prop
 opaque «개관전» : World → Entity → Entity → Prop
 
 opaque «등록심의» : World → Entity → Prop
-
-opaque «신청일로부터40일이내» : World → Entity → Entity → Prop
 
 opaque «신청인통보» : World → Entity → Prop
 
@@ -841,8 +840,6 @@ opaque «국립등록박물관» : World → Entity → Prop
 
 opaque «관할등록박물관» : World → Entity → Entity → Prop
 
-opaque «보고기한다음해1월20일» : World → Entity → Prop
-
 opaque «처분사실» : World → Entity → Entity → Prop
 
 opaque «등록처분» : World → Entity → Prop
@@ -980,7 +977,7 @@ def A2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 등록신청 (x 가 등록을 신청), 신청인 (x 는 등록신청인)
     cond := fun w (x, e0, y, e1) => (∃ e0 : Entity, ((«등록신청/1» w e0) ∧ Sym.«행위자» w e0 y ∧ («신청인» w y)))
     --| 행위: 등록심의 (사건 e: 등록심의를 거침), 신청일로부터40일이내 (사건 a 로부터 40일 이내의 사건 e), 신청인통보 (사건 e: 결과를 신청인에게 통보)
-    act := fun w (x, e0, y, e1) => (∃ e1 : Entity, ((«등록심의» w e1) ∧ Sym.«행위자» w e1 x ∧ («신청일로부터40일이내» w e1 e0) ∧ (∃ e2 c : Entity, ((«신청인통보» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 c)))) }
+    act := fun w (x, e0, y, e1) => (∃ e1 : Entity, ((«등록심의» w e1) ∧ Sym.«행위자» w e1 x ∧ («신청일로부터□» (.bound .le (.period { days := 40 })) w e1 e0) ∧ (∃ e2 c : Entity, ((«신청인통보» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 c)))) }
 
 --| 박물관 및 미술관 진흥법 · L000824.A2_2.P1 · 규범 N1 (obligation)
 --| 주체 x 는 국가 또는 지방자치단체; 조건 i 는 박물관·미술관 진흥 관련 책무
@@ -2071,7 +2068,7 @@ def A22.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관), 시도지사 (특별시장ㆍ통합특별시장ㆍ광역시장ㆍ특별자치시장ㆍ도지사ㆍ특별자치도지사 (약칭 시ㆍ도지사)), 대도시시장 (x 는 인구 50만 이상 대도시의 시장)
     subject := fun w (y, k, e0) => (∃ z : Entity, ((«문화체육관광부장관» w z) ∨ («시도지사» w z) ∨ («대도시시장» w z)))
     --| 조건: 신고수리여부 (e 는 신고 k 의 수리 여부를 알리는 사건), 14일이내 (신고를 받은 날부터 14일 이내)
-    cond := fun w (y, k, e0) => ((«신고수리여부» w e0 k) ∧ (Sym.evaluative2 "신고를 받은 날부터 14일 이내" "L000824.A22.P2" w e0 k))
+    cond := fun w (y, k, e0) => ((«신고수리여부» w e0 k) ∧ (Quantity.span .le ({ days := 14 }) w e0 k))
     --| 행위: 신고수리여부 (e 는 신고 k 의 수리 여부를 알리는 사건), 신고인 (y 는 신고 k 의 신고인)
     act := fun w (y, k, e0) => (∃ e c : Entity, ((«신고수리여부» w e k) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e c ∧ («신고인» w c k))) }
 
@@ -2193,7 +2190,7 @@ def A26.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, m, k) => («문화체육관광부장관» w x)
     --| 조건: 국공립박물관 (x 는 등록 후 3년이 지난 국ㆍ공립 박물관 또는 미술관)
-    cond := fun w (x, m, k) => ((«국공립박물관» w m) ∧ («등록후3년경과» w m))
+    cond := fun w (x, m, k) => ((«국공립박물관» w m) ∧ («등록후□경과» (.period { years := 3 }) w m))
     --| 행위: 평가 (e 는 사건 c 로서 박물관 또는 미술관에 대한 운영 질적 수준 평가 실시)
     act := fun w (x, m, k) => (∃ e : Entity, ((«평가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m)) }
 
@@ -2311,7 +2308,7 @@ def A28.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 시정요구대상 (x 는 시정 요구를 받는 박물관 또는 미술관), 시정이행 (x 가 시정 요구에 따름)
     cond := fun w (x, y, c) => (∃ k : Entity, ((«시정요구대상» w y) ∧ ¬ («시정이행» w y k) ∧ ¬ («정당사유» w y)))
     --| 행위: 정관명령 (x 가 y 에게 기간 c 동안 정관을 명함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, c) => ((«정관명령» w x y c) ∧ («기간» w c) ∧ («6개월이내» w c)) }
+    act := fun w (x, y, c) => ((«정관명령» w x y c) ∧ («기간» w c) ∧ (Quantity.denotes w c (.bound .le (.period { months := 6 })))) }
 
 --| 박물관 및 미술관 진흥법 · L000824.A28.P4 · 규범 N4 (permission)
 def A28.N4 : NormB (Entity × Entity × Entity) :=
@@ -2336,7 +2333,7 @@ def A29.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 등록취소 (e 는 등록 b 를 취소하는 사건)
     act := fun w (x, i, a) => (∃ e : Entity, ((«등록취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 사유해소 (x 가 사유 e 로 인해 제3호 해당을 6개월 이내 해소한 경우)
-    exempt := fun w (x, i, a) => (∃ s : Entity, ((«사유해소» w s i) ∧ («천재지변등부득이사유» w s) ∧ («6개월이내» w s))) }
+    exempt := fun w (x, i, a) => (∃ s : Entity, ((«사유해소» w s i) ∧ («천재지변등부득이사유» w s) ∧ (Quantity.denotes w s (.bound .le (.period { months := 6 }))))) }
 
 --| 박물관 및 미술관 진흥법 · L000824.A29.P2 · 규범 N2 (obligation)
 def A29.N2 : NormB (Entity × Entity × Entity) :=
@@ -2347,7 +2344,7 @@ def A29.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 등록취소 (e 는 등록 b 를 취소하는 사건)
     cond := fun w (x, i, e) => (∃ j : Entity, ((«등록취소/1» w j) ∧ Sym.«대상» w j i ∧ («대표자/2» w x i)))
     --| 행위: 등록증 (x 는 박물관 또는 미술관 등록증)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«반납» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«장관또는시장» w auto14) ∧ Sym.«상대방» w e auto14)) ∧ (∃ auto15 : Entity, ((«등록증» w auto15) ∧ Sym.«대상» w e auto15)) ∧ («7일이내» w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«반납» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«장관또는시장» w auto14) ∧ Sym.«상대방» w e auto14)) ∧ (∃ auto15 : Entity, ((«등록증» w auto15) ∧ Sym.«대상» w e auto15)) ∧ (Quantity.denotes w e (.bound .le (.period { days := 7 }))))) }
 
 --| 박물관 및 미술관 진흥법 · L000824.A29.P3 · 규범 N3 (prohibition)
 def A29.N3 : NormB (Entity × Entity × Entity) :=
@@ -2358,7 +2355,7 @@ def A29.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 등록취소 (e 는 등록 b 를 취소하는 사건)
     cond := fun w (x, i, a) => (∃ j : Entity, ((«등록취소/1» w j) ∧ Sym.«대상» w j x))
     --| 행위: 재등록 (x 가 사항 y 를 다시 등록하는 행위)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«재등록/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («2년이내» w e))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«재등록/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .le (.period { years := 2 }))))) }
 
 --| 박물관 및 미술관 진흥법 · L000824.A30.P1 · 규범 N1 (obligation)
 --| 대통령령 위임 부분은 skip 대상이며, 주체는 국립 박물관·미술관의 장 또는 시·도지사·대도시 시장
@@ -2370,7 +2367,7 @@ def A30.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, e) => True
     --| 행위: 보고현황 (y 는 사건 e 에서 보고되는 운영 현황(관리·운영, 관람료와 이용료, 지도·감독 현황 등)), 문화체육관광부장관 (x 는 문화체육관광부장관), 보고기한다음해1월20일 (사건 e 가 다음 해 1월 20일까지 이루어짐)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«보고현황» w e y) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«문화체육관광부장관» w auto16) ∧ Sym.«상대방» w e auto16)) ∧ («보고기한다음해1월20일» w e))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«보고현황» w e y) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«문화체육관광부장관» w auto16) ∧ Sym.«상대방» w e auto16)) ∧ («보고기한다음해□» (.dayOfYear 1 20) w e))) }
 
 --| 박물관 및 미술관 진흥법 · L000824.A30.P2 · 규범 N2 (obligation)
 --| 주체는 시·도지사 또는 대도시 시장 중 하나(any_of); 각자 보고 의무인지 원문상 불명확
@@ -2382,7 +2379,7 @@ def A30.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 등록처분 (k 는 제16조에 따른 박물관·미술관 등록 처분), 등록취소처분 (x 는 제29조제1항에 따른 등록취소 처분), 처분사실 (c 는 사건 k 에 관한 등록 또는 등록취소 처분의 사실)
     cond := fun w (x, k, a, e) => (((«등록처분» w k) ∨ («등록취소처분» w k)) ∧ (∃ a : Entity, ((«처분사실» w a k) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k)))
     --| 행위: 문화체육관광부장관 (x 는 문화체육관광부장관), 처분사실 (c 는 사건 k 에 관한 등록 또는 등록취소 처분의 사실), 처분일로부터7일이내 (처분 사건 a 로부터 보고 사건 e 까지 7일 이내)
-    act := fun w (x, k, a, e) => (∃ e c : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto17 : Entity, ((«문화체육관광부장관» w auto17) ∧ Sym.«상대방» w e auto17)) ∧ Sym.«내용» w e c ∧ («처분사실» w c k) ∧ (Sym.timely "그 처분을 한 날부터 7일 이내에" "L000824.A30.P2" w a e))) }
+    act := fun w (x, k, a, e) => (∃ e c : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto17 : Entity, ((«문화체육관광부장관» w auto17) ∧ Sym.«상대방» w e auto17)) ∧ Sym.«내용» w e c ∧ («처분사실» w c k) ∧ («처분일로부터□» (.bound .le (.period { days := 7 })) w a e))) }
 
 --| 박물관 및 미술관 진흥법 · L000824.A31 · 규범 N1 (obligation)
 --| 처분 c 를 하기 전에 청문이 선행되어야 함 (시간 순서는 원문상 '하려면'으로 표현)

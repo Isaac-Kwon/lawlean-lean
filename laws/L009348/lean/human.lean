@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009348
 open Lawlean Lawlean.Sym
 
-opaque «10일» : World → Entity → Prop
-opaque «30일범위» : World → Entity → Prop
-opaque «60일» : World → Entity → Prop
 opaque «가입/3» : World → Entity → Entity → Entity → Prop
 opaque «가입거부/3» : World → Entity → Entity → Entity → Prop
 opaque «갱신안내/1» : World → Entity → Prop
@@ -27,7 +24,6 @@ opaque «국세청장» : World → Entity → Prop
 opaque «금융감독원장» : World → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
 opaque «기간내» : World → Entity → Entity → Entity → Prop
-opaque «기간만료전3개월/1» : World → Entity → Prop
 opaque «기간연장» : World → Entity → Entity → Entity → Prop
 opaque «기지급» : World → Entity → Entity → Prop
 opaque «기한전» : World → Entity → Entity → Prop
@@ -115,10 +111,6 @@ opaque «잔액» : World → Entity → Prop
 opaque «전» : World → Entity → Entity → Prop
 opaque «접수» : World → Entity → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
-opaque «제1항사항» : World → Entity → Prop
-opaque «제2항사항» : World → Entity → Prop
-opaque «제3조제1항에따라등록하려» : World → Entity → Prop
-opaque «제3조제2항에따라등록하려» : World → Entity → Prop
 opaque «조기상환조건» : World → Entity → Prop
 opaque «주된사무소/1» : World → Entity → Prop
 opaque «중개» : World → Entity → Prop
@@ -144,6 +136,15 @@ opaque «회비징수/4» : World → Entity → Entity → Entity → Entity �
 opaque «회원권리의무사항» : World → Entity → Prop
 opaque «회의사항» : World → Entity → Prop
 
+opaque «□범위» : Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□에따라등록하려» : Quantity.Value → World → Entity → Prop
+opaque «기간만료전□» : Quantity.Value → World → Entity → Prop
+opaque «만료전□» : Quantity.Value → World → Entity → Prop
+opaque «최근□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «행정기본법36조적용» : World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «등록감독사항» : World → Entity → Prop
@@ -165,8 +166,6 @@ opaque «등록갱신확인» : World → Entity → Entity → Prop
 opaque «등록증교부» : World → Entity → Entity → Prop
 
 opaque «갱신안내» : World → Entity → Entity → Prop
-
-opaque «만료전3개월» : World → Entity → Prop
 
 opaque «등록갱신절차정함» : World → Entity → Prop
 def «등록갱신절차정함».delegated : Delegated Unit :=
@@ -431,8 +430,6 @@ opaque «계약서미교부» : World → Entity → Entity → Prop
 opaque «면제대체가능» : World → Entity → Prop
 
 opaque «허위기재» : World → Entity → Entity → Prop
-
-opaque «제6조의2사항» : World → Entity → Prop
 
 opaque «조건» : World → Entity → Entity → Prop
 
@@ -794,8 +791,6 @@ opaque «가산금» : World → Entity → Prop
 
 opaque «가산금기간» : World → Entity → Entity → Prop
 
-opaque «60개월이하» : World → Entity → Prop
-
 opaque «과징금부과기준금액» : World → Entity → Prop
 def «과징금부과기준금액».delegated : Delegated Unit :=
   { src := "L009348.A14_2.P5", instrument := "대통령령", what := "과징금 부과기준 및 금액, 징수, 그 밖에 필요한 사항" }
@@ -1146,8 +1141,6 @@ opaque «결과» : World → Entity → Prop
 
 opaque «연장» : World → Entity → Prop
 
-opaque «행정기본법36조적용» : World → Entity → Prop
-
 opaque «이행» : World → Entity → Entity → Prop
 
 opaque «징역» : World → Entity → Prop
@@ -1291,7 +1284,7 @@ def A3_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사등 (x 는 시ㆍ도지사등 (정의어))
     subject := fun w (x, i, t) => («시도지사등» w x)
     --| 조건: 만료전3개월 (시점 t 는 유효기간 만료일 3개월 전 시점)
-    cond := fun w (x, i, t) => ((«등록갱신» w i) ∧ («만료전3개월» w t))
+    cond := fun w (x, i, t) => ((«등록갱신» w i) ∧ («만료전□» (.period { months := 3 }) w t))
     --| 행위: 갱신안내 (사건 e 로 x 가 y 에게 갱신절차와 미신청시 만료 사실을 알린다), 대부업자등 (x 는 대부업자등 (불법사금융업자·불법사금융중개업자 포함))
     act := fun w (x, i, t) => (∃ e c : Entity, ((«갱신안내/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«대부업자등» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ Sym.«내용» w e c)) }
 
@@ -1350,7 +1343,7 @@ def A3_5.N1 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («등록자» w x)
     --| 조건: -
-    cond := fun w x => («제3조제1항에따라등록하려» w x)
+    cond := fun w x => («□에따라등록하려» (.ref "L009348.A3.P1") w x)
     --| 행위: 자기자본요건 (x 는 제3조의5제1항제1호의 금액 이상의 자기자본(또는 순자산액)을 갖춘 상태), 교육이수 (x 가 사건 e 로 대부업등의 교육을 이수함 (arity 2 대신 개체 x, 사건 e 로 쓴다)), 고정사업장설비 (x 가 대부업등을 위해 대통령령이 정한 고정사업장, 인력, 전산설비를 갖춤), 적합 (x 가 제4조제1항의 결격사유에 해당하지 않음), 법인신청인 (x 는 등록신청인인 법인), 결격없음 (x 가 제3조의5제1항제5호 각 목의 요건을 충족함 (법인인 신청인))
     act := fun w x => ((«자기자본요건» w x) ∧ («교육이수/1» w x) ∧ («고정사업장설비» w x) ∧ («적합» w x) ∧ ((«법인신청인» w x) → («결격없음» w x))) }
 
@@ -1362,7 +1355,7 @@ def A3_5.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («등록자» w x)
     --| 조건: -
-    cond := fun w x => («제3조제2항에따라등록하려» w x)
+    cond := fun w x => («□에따라등록하려» (.ref "L009348.A3.P2") w x)
     --| 행위: 법인신청인 (x 는 등록신청인인 법인), 자기자본요건 (x 는 제3조의5제1항제1호의 금액 이상의 자기자본(또는 순자산액)을 갖춘 상태), 적합 (x 가 제4조제1항의 결격사유에 해당하지 않음), 전기통신업등금지 (x 가 대통령령이 정한 이해상충·신용질서 저해 업을 하지 않음), 사회적신용 (대통령령이 정하는 사회적 신용)
     act := fun w x => ((«법인신청인» w x) ∧ («자기자본요건» w x) ∧ («적합» w x) ∧ («전기통신업등금지» w x) ∧ (OT.evaluative "사회적 신용" "L009348.A3_5.P2.I6" w x)) }
 
@@ -2224,7 +2217,7 @@ def A10.N7 : NormB (Entity × Entity) :=
     --| 주체: 상호출자제한대부업자 (x 는 상호출자제한기업집단 대부업자이다)
     subject := fun w (x, e) => («상호출자제한대부업자» w x)
     --| 조건: 기간만료전3개월 (제3항에 따른 기간이 만료되기 3개월 전까지)
-    cond := fun w (x, e) => («기간만료전3개월/1» w e)
+    cond := fun w (x, e) => («기간만료전□» (.period { months := 3 }) w e)
     --| 행위: 세부계획서제출 (사건 e 로 x 가 세부계획서를 금융위원회에 제출한다), 금융위원회 (x 는 금융위원회)
     act := fun w (x, e) => (∃ e2 : Entity, ((«세부계획서제출» w e2 x) ∧ Sym.«행위자» w e2 x ∧ (∃ auto15 : Entity, ((«금융위원회» w auto15) ∧ Sym.«상대방» w e2 auto15)))) }
 
@@ -2518,7 +2511,7 @@ def A14_2.N3 : NormB (Entity) :=
     --| 조건: 가산금기간 (기간 t 는 가산금 징수 대상기간(납부기한 다음 날부터 납부한 날 전날까지))
     cond := fun w t => («가산금기간» w t t)
     --| 행위: 60개월이하 (기간 t 가 60개월을 초과하지 않음)
-    act := fun w t => ¬ («60개월이하» w t) }
+    act := fun w t => ¬ (Quantity.denotes w t (.bound .le (.period { months := 60 }))) }
 
 --| 대부업 등의 등록 및 금융이용자 보호에 관한 법률 · L009348.A14_2.P3 · 규범 N4 (permission)
 def A14_2.N4 : NormB (Entity × Entity × Entity) :=
@@ -2576,7 +2569,7 @@ def A14_4.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 연기받음 (x 가 과징금 사건 e 의 납부기한을 연기받음)
     cond := fun w (y, x, a) => ((«연기받음» w a y) ∨ («분할납부신청대상» w y))
     --| 행위: 신청 (x 는 법원에 대한 신청)
-    act := fun w (y, x, a) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e a ∧ (∃ auto17 : Entity, ((«10일» w auto17) ∧ («기한전» w e auto17))))) }
+    act := fun w (y, x, a) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e a ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.period { days := 10 })) ∧ («기한전» w e auto17))))) }
 
 --| 대부업 등의 등록 및 금융이용자 보호에 관한 법률 · L009348.A14_4.P3 · 규범 N4 (permission)
 --| 사유 목록 P3.I1–I5 중 하나 해당 시; 취소 후 과징금 일시 징수 가능
@@ -2706,7 +2699,7 @@ def A16_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 시도지사등 (x 는 시ㆍ도지사등 (정의어))
     subject := fun w (x, y, c, e) => («시도지사등» w x)
     --| 조건: 자 (x 는 제1항 각 호의 어느 하나에 해당하는 자), 영업정지등록취소처분 (y 는 제13조에 따른 영업정지 또는 등록취소 처분을 받은 자), 시정명령수령 (y 는 제15조제4항에 따른 시정명령을 받은 자), 최근5년이내 (최근 5년 이내)
-    cond := fun w (x, y, c, e) => (∃ d : Entity, ((«자» w y) ∧ (∃ d : Entity, ((«영업정지등록취소처분» w d y) ∨ («시정명령수령» w d y))) ∧ (Sym.evaluative2 "최근 5년 이내" "L009348.A16_2.P1.I1" w d y)))
+    cond := fun w (x, y, c, e) => (∃ d : Entity, ((«자» w y) ∧ (∃ d : Entity, ((«영업정지등록취소처분» w d y) ∨ («시정명령수령» w d y))) ∧ («최근□» (.bound .le (.period { years := 5 })) w d y)))
     --| 행위: 행정처분 (c 는 자 y 에 대한 행정처분 또는 시정명령 사실)
     act := fun w (x, y, c, e) => (∃ e c : Entity, ((«공개» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ («행정처분» w c y))) }
 
@@ -3253,11 +3246,11 @@ def A18_12.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 이의신청 (사건 e 에서 신청인 x 가 처분 i 에 대해 금융위원회에 이의신청하는 행위)
     cond := fun w (x, e, c, a) => (∃ y : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e c ∧ («신청인» w y) ∧ («접수» w a e)))
     --| 행위: 결과 (x 는 이의신청에 대한 결과)
-    act := fun w (x, e, c, a) => (∃ y : Entity, (∃ f : Entity, ((«통지» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ (∃ auto29 : Entity, ((«결과» w auto29) ∧ Sym.«내용» w f auto29)) ∧ (∃ auto30 : Entity, ((«60일» w auto30) ∧ («기간내» w f a auto30))))))
+    act := fun w (x, e, c, a) => (∃ y : Entity, (∃ f : Entity, ((«통지» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ (∃ auto29 : Entity, ((«결과» w auto29) ∧ Sym.«내용» w f auto29)) ∧ (∃ auto30 : Entity, ((Quantity.denotes w auto30 (.period { days := 60 })) ∧ («기간내» w f a auto30))))))
     --| 면제: 통지불능사유 (x 가 기간 a 안에 통지할 수 없는 부득이한 사유가 있음)
     exempt := fun w (x, e, c, a) => ((Sym.evaluative2 "부득이한 사유로 60일 이내에 통지할 수 없는 경우" "L009348.A18_12.P2" w x a) ∧ («연장결정» w x a))
     --| 대체 이행: 연장 (x 는 통지 기간의 연장 결정)
-    alt := fun w (x, e, c, a) => (∃ g : Entity, ((«연장» w g) ∧ Sym.«행위자» w g x ∧ (∃ auto31 : Entity, ((«30일범위» w auto31) ∧ (∃ auto32 : Entity, ((«한차례» w auto32) ∧ («기간연장» w g auto31 auto32))))))) }
+    alt := fun w (x, e, c, a) => (∃ g : Entity, ((«연장» w g) ∧ Sym.«행위자» w g x ∧ (∃ auto31 : Entity, ((«□범위» (.period { days := 30 }) w auto31) ∧ (∃ auto32 : Entity, ((«한차례» w auto32) ∧ («기간연장» w g auto31 auto32))))))) }
 
 --| 대부업 등의 등록 및 금융이용자 보호에 관한 법률 · L009348.A18_12.P3 · 규범 N3 (declaration)
 def A18_12.N3 : NormB (Entity × Entity) :=
@@ -3266,7 +3259,7 @@ def A18_12.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k) => True
     --| 조건: 사항 (x 는 제1항 또는 제2항 각 호에 열거된 기재 사항)
-    cond := fun w (x, k) => ((«사항» w k) ∧ ¬ ((«제1항사항» w k) ∨ («제2항사항» w k)))
+    cond := fun w (x, k) => ((«사항» w k) ∧ ¬ ((«□사항» (.ref "L009348.A18_12.P1") w k) ∨ («□사항» (.ref "L009348.A18_12.P2") w k)))
     --| 행위: 행정기본법36조적용 (사항 k 는 행정기본법 제36조에 따른다)
     act := fun w (x, k) => («행정기본법36조적용» w k) }
 

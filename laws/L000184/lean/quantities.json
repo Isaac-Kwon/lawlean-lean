@@ -1,0 +1,282 @@
+{
+ "counts": {
+  "ceilings_no_model_cap": 3,
+  "index": 1,
+  "typed": 8,
+  "typed_denotes": 2,
+  "typed_generic": 4,
+  "typed_span": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A29.P3.I1",
+   "model_won": [],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L000184.A29.P3.I1",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A29.P3.I2",
+   "model_won": [],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L000184.A29.P3.I2",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A29.P4",
+   "model_won": [],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L000184.A29.P4",
+   "status": "no_model_cap"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "나이이하24",
+   "owner": "def:청소년한부모",
+   "src": "L000184.A4.I1_2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ot",
+   "name": "매년1회이상",
+   "owner": "A5_2.N1",
+   "src": "L000184.A5_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "5년마다",
+   "owner": "A5_5.N1",
+   "src": "L000184.A5_5.P1",
+   "status": "typed",
+   "stem": "□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ot",
+   "name": "매년1회이상",
+   "owner": "A10.N1",
+   "src": "L000184.A10.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "34세이하부모",
+   "owner": "A12.N3",
+   "src": "L000184.A12.P3",
+   "status": "typed",
+   "stem": "□부모",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 34
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5세이하아동",
+   "owner": "A12.N4",
+   "src": "L000184.A12.P3",
+   "status": "typed",
+   "stem": "□아동",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제22조위반",
+   "owner": "A24.N1",
+   "src": "L000184.A24.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000184.A22"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "90일이내",
+   "owner": "A28.N1",
+   "src": "L000184.A28.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "30일이내",
+   "owner": "A28.N2",
+   "src": "L000184.A28.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

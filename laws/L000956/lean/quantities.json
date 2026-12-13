@@ -1,0 +1,54 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 2,
+  "typed_denotes": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6개월",
+   "owner": "A10.N1",
+   "src": "L000956.A10.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년",
+   "owner": "A10.N2",
+   "src": "L000956.A10.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제40조제40조의2및제41조",
+   "owner": "A33.P1.I5",
+   "ref": {
+    "art": 40
+   },
+   "src": "L000956",
+   "status": "ref_unresolved"
+  }
+ ]
+}

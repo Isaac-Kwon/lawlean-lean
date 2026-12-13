@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011348
 open Lawlean Lawlean.Sym
 
-opaque «4분의1» : World → Entity → Prop
 opaque «거주자/1» : World → Entity → Prop
 opaque «검토결과통보/1» : World → Entity → Prop
 opaque «계획수립/1» : World → Entity → Prop
@@ -67,6 +66,8 @@ opaque «허가등권한» : World → Entity → Prop
 opaque «협의조정/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
+
+opaque «□관리주체» : Quantity.Value → World → Entity → Prop
 
 opaque «재난관리» : World → Entity → Prop
 
@@ -297,8 +298,6 @@ opaque «초고층추진» : World → Entity → Entity → Prop
 opaque «관계지역재난관리» : World → Entity → Prop
 
 opaque «통합안전점검» : World → Entity → Prop
-
-opaque «제10조제1항관리주체» : World → Entity → Prop
 
 opaque «교육훈련홍보» : World → Entity → Prop
 
@@ -848,7 +847,7 @@ def A6.N9 : NormB (Entity × Entity) :=
     --| 조건: 재난관리전문가 (x 는 대통령령으로 정하는 재난관리 분야 전문가)
     cond := fun w (x, b) => («재난관리전문가» w x)
     --| 행위: -
-    act := fun w (x, b) => (∃ e : Entity, ((«참석» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ (∃ auto3 : Entity, ((«4분의1» w auto3) ∧ («수량비율» w e auto3))))) }
+    act := fun w (x, b) => (∃ e : Entity, ((«참석» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ratio (mkRat 1 4))) ∧ («수량비율» w e auto3))))) }
 
 --| 초고층 및 지하연계 복합건축물 재난관리에 관한 특별법 · L011348.A7.P1.I1 · 규범 N1 (constitutive)
 --| 목록 항목 1호; 심의 대상 열거의 일부
@@ -1793,7 +1792,8 @@ def A29.P1 : SanctionB :=
     --| 부과 요건: 위반조문18 (x 가 제18조를 위반함), 피난안전구역미설치운영 (x 가 피난안전구역을 설치ㆍ운영하지 아니함), 피난안전구역차단행위 (x 가 피난안전구역의 폐쇄ㆍ차단 등의 행위를 함)
     trigger := fun w x => ((«위반조문18» w x) ∨ («피난안전구역미설치운영» w x) ∨ («피난안전구역차단행위» w x))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 초고층 및 지하연계 복합건축물 재난관리에 관한 특별법 · L011348.A30 · 형벌 (필수, 법원)
 def A30.N1 : SanctionB :=
@@ -1803,7 +1803,8 @@ def A30.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A20.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 초고층 및 지하연계 복합건축물 재난관리에 관한 특별법 · L011348 · 과태료 (필수, 법 제33조 과태료 부과 주체)
 def A33 : SanctionB :=
@@ -1833,7 +1834,8 @@ def A34.I2 : SanctionB :=
     --| 부과 요건: 법령위반발견 (x 가 사건 k 의 법령 위반 사항을 발견함), 조치요구의무위반 (x 가 법령 위반 사항 k 에 대해 필요한 조치를 요구하지 아니함)
     trigger := fun w x => (∃ k : Entity, ((«법령위반발견» w x k) ∧ ¬ («조치요구의무위반» w x k)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 초고층 및 지하연계 복합건축물 재난관리에 관한 특별법 · L011348.A34.I3 · 과태료 (필수, 법령에 따른 행정청)
 def A34.I3 : SanctionB :=
@@ -1843,7 +1845,8 @@ def A34.I3 : SanctionB :=
     --| 부과 요건: 조치이행의무위반 (x 가 조치요구 k 에 대하여 필요한 조치를 하지 아니함)
     trigger := fun w x => (∃ k : Entity, («조치이행의무위반» w x k))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 초고층 및 지하연계 복합건축물 재난관리에 관한 특별법 · L011348.A34.I4 · 과태료 (필수, 법령에 따른 행정청)
 def A34.I4 : SanctionB :=
@@ -1853,7 +1856,8 @@ def A34.I4 : SanctionB :=
     --| 부과 요건: 사실통지의무위반 (x 가 조치요구 k 불이행 사실을 시·도지사 등에게 알리지 아니함)
     trigger := fun w x => (∃ k : Entity, («사실통지의무위반» w x k))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 초고층 및 지하연계 복합건축물 재난관리에 관한 특별법 · L011348.A34.I5 · 과태료 (필수, 법령에 따른 행정청)
 def A34.I5 : SanctionB :=
@@ -1863,7 +1867,8 @@ def A34.I5 : SanctionB :=
     --| 부과 요건: 교육훈련의무위반 (x 가 제14조제1항의 교육·훈련을 실시하지 아니함)
     trigger := fun w x => («교육훈련의무위반» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 초고층 및 지하연계 복합건축물 재난관리에 관한 특별법 · L011348.A34.I6 · 과태료 (필수, 법령에 따른 행정청)
 def A34.I6 : SanctionB :=
@@ -1873,7 +1878,8 @@ def A34.I6 : SanctionB :=
     --| 부과 요건: 신고의무위반 (x 가 제19조제3항의 신고를 하지 아니함)
     trigger := fun w x => («신고의무위반» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 초고층 및 지하연계 복합건축물 재난관리에 관한 특별법 · L011348 · 간주 «사전재난영향평가를 받은 것»
 def A6.P6 : Deeming :=
@@ -1886,7 +1892,7 @@ def A6.P6 : Deeming :=
 def A11.P4 : Deeming :=
   { src := "L011348"
     --| 간주 대상: 제10조제1항관리주체 (x 는 제10조제1항에 따라 재난예방 및 피해경감계획을 제출할 관리주체)
-    who := fun w x => («제10조제1항관리주체» w x)
+    who := fun w x => («□관리주체» (.ref "L011348.A10.P1") w x)
     scopeUids := ["L011348.A11.P4"] }
 
 --| 초고층 및 지하연계 복합건축물 재난관리에 관한 특별법 · L011348.A28_2 · 간주 «공무원»

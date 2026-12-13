@@ -7,12 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001763
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «2월말일» : World → Entity → Prop
-opaque «3개월» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «3년경과/1» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «강사두기/1» : World → Entity → Prop
@@ -57,8 +51,6 @@ opaque «근로환경제공/1» : World → Entity → Prop
 opaque «금액» : World → Entity → Prop
 opaque «금액/2» : World → Entity → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기간2년» : World → Entity → Prop
-opaque «기간3년» : World → Entity → Prop
 opaque «기금운용/3» : World → Entity → Entity → Entity → Prop
 opaque «기금출납원» : World → Entity → Prop
 opaque «기록제출명령/1» : World → Entity → Prop
@@ -78,7 +70,6 @@ opaque «독촉납부기한/1» : World → Entity → Prop
 opaque «두다» : World → Entity → Prop
 opaque «따름/1» : World → Entity → Prop
 opaque «매년» : World → Entity → Prop
-opaque «매년1회이상/1» : World → Entity → Prop
 opaque «명칭» : World → Entity → Prop
 opaque «목적/1» : World → Entity → Prop
 opaque «무상대부/1» : World → Entity → Prop
@@ -88,7 +79,6 @@ opaque «부담» : World → Entity → Prop
 opaque «부담금감면/3» : World → Entity → Entity → Entity → Prop
 opaque «부담금납부/3» : World → Entity → Entity → Entity → Prop
 opaque «부담금신고/3» : World → Entity → Entity → Entity → Prop
-opaque «부담금의10퍼센트» : World → Entity → Prop
 opaque «부담금조사/1» : World → Entity → Prop
 opaque «부담금징수/1» : World → Entity → Prop
 opaque «부담금징수/3» : World → Entity → Entity → Entity → Prop
@@ -100,7 +90,6 @@ opaque «사무» : World → Entity → Prop
 opaque «사무집행/1» : World → Entity → Prop
 opaque «산정» : World → Entity → Prop
 opaque «상담원배치/1» : World → Entity → Prop
-opaque «상시50명이상고용» : World → Entity → Entity → Prop
 opaque «상응» : World → Entity → Entity → Prop
 opaque «선정/1» : World → Entity → Prop
 opaque «설립/1» : World → Entity → Prop
@@ -216,6 +205,18 @@ opaque «회계법인선정/1» : World → Entity → Prop
 opaque «훈련기준제정/1» : World → Entity → Prop
 opaque «훈련수당지원/1» : World → Entity → Prop
 
+opaque «□경과» : Quantity.Value → World → Entity → Prop
+opaque «□기관장» : Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□조치강구» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□주기결정» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «보관기간□» : Quantity.Value → World → Entity → Prop
+opaque «부담금의□» : Quantity.Value → World → Entity → Prop
+opaque «상시□» : Quantity.Value → World → Entity → Prop
+opaque «상시□고용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «직업생활능력» : World → Entity → Entity → Prop
@@ -292,8 +293,6 @@ opaque «교육수강» : World → Entity → Entity → Prop
 
 opaque «자료보관» : World → Entity → Entity → Prop
 
-opaque «보관기간3년» : World → Entity → Prop
-
 opaque «전자작성보존» : World → Entity → Entity → Prop
 
 opaque «전자문서» : World → Entity → Prop
@@ -311,8 +310,6 @@ def «강사자격».delegated : Delegated Unit :=
 opaque «강사자격충족» : World → Entity → Prop
 
 opaque «점검» : World → Entity → Entity → Prop
-
-opaque «상시50명이상» : World → Entity → Prop
 
 opaque «결과제출명령» : World → Entity → Entity → Prop
 
@@ -561,8 +558,6 @@ opaque «조치강구» : World → Entity → Entity → Prop
 opaque «직업안정기관» : World → Entity → Prop
 
 opaque «직업안정기관연계» : World → Entity → Entity → Prop
-
-opaque «제1항조치강구» : World → Entity → Entity → Prop
 
 opaque «장소» : World → Entity → Prop
 
@@ -898,8 +893,6 @@ opaque «직종적합비율» : World → Entity → Entity → Prop
 
 opaque «의무고용률아님» : World → Entity → Prop
 
-opaque «5년주기결정» : World → Entity → Prop
-
 opaque «상시고용근로자수산정사항» : World → Entity → Prop
 def «상시고용근로자수산정사항».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "상시 고용 근로자 수 및 건설업 공사 실적액 산정에 필요한 사항" }
@@ -1052,8 +1045,6 @@ opaque «도급» : World → Entity → Prop
 
 opaque «부담금납부의무» : World → Entity → Prop
 
-opaque «상시100명미만» : World → Entity → Prop
-
 opaque «부담금산정» : World → Entity → Entity → Prop
 
 opaque «부담기초액» : World → Entity → Prop
@@ -1195,8 +1186,6 @@ opaque «고용장려금권리» : World → Entity → Entity → Prop
 opaque «행사» : World → Entity → Entity → Prop
 
 opaque «소멸시효완성» : World → Entity → Prop
-
-opaque «3년경과» : World → Entity → Entity → Prop
 
 opaque «명령» : World → Entity → Prop
 
@@ -1426,10 +1415,6 @@ opaque «출자가능» : World → Entity → Entity → Prop
 
 opaque «출연가능» : World → Entity → Entity → Prop
 
-opaque «제43조2항7호사업» : World → Entity → Prop
-
-opaque «제43조2항11호사업» : World → Entity → Prop
-
 opaque «관리기구설립가능» : World → Entity → Entity → Prop
 
 opaque «영업장소임대시설» : World → Entity → Prop
@@ -1567,8 +1552,6 @@ opaque «장애인공무원근로자» : World → Entity → Prop
 opaque «근로지원업무» : World → Entity → Prop
 
 opaque «장애인정책책임관지정» : World → Entity → Entity → Prop
-
-opaque «제27조기관장» : World → Entity → Prop
 
 opaque «소속공무원» : World → Entity → Entity → Prop
 
@@ -1920,7 +1903,7 @@ def A5_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 자료 (x 는 장애인의 신체적·정신적 조건, 직업능력 등에 관한 정보 또는 그 밖의 자료), 직장인식교육 (x 는 장애인 인식개선 교육)
     cond := fun w (x, i) => ((«자료» w i) ∧ («직장인식교육» w i))
     --| 행위: 자료보관 (사건 e 로 x 가 자료 i 를 보관한다), 보관기간3년 (보관 기간이 3년 이상)
-    act := fun w (x, i) => ((«자료보관» w x i) ∧ («보관기간3년» w i)) }
+    act := fun w (x, i) => ((«자료보관» w x i) ∧ («보관기간□» (.period { years := 3 }) w i)) }
 
 --| 장애인고용촉진 및 직업재활법 · L001763.A5_2.P3 · 규범 N4 (permission)
 --| 자료를 전자문서로 작성·보존할 수 있다
@@ -1965,7 +1948,7 @@ def A5_2.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관)
     subject := fun w (a, x, k) => («고용노동부장관» w a)
     --| 조건: 점검 (장관 x 가 교육 실시 결과를 점검), 상시50명이상 (상시 50명 이상 근로자를 고용하는 사업주)
-    cond := fun w (a, x, k) => ((«점검» w a k) ∧ («상시50명이상» w x))
+    cond := fun w (a, x, k) => ((«점검» w a k) ∧ («상시□» (.bound .ge (.count 50 "명")) w x))
     --| 행위: 결과제출명령 (장관 x 가 사업주 y 에게 결과 제출을 명한다)
     act := fun w (a, x, k) => («결과제출명령» w a x) }
 
@@ -2091,7 +2074,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 협의 (c 는 사건 e 에서 교육부장관이 고용노동부장관과 협의하는 내용)
     cond := fun w (x, e, p) => (∃ z : Entity, ((«관계중앙행정기관장» w z) ∧ («협의» w x z)))
     --| 행위: 수립 (사건 e 로 개체 x 가 기본계획 y 를 수립한다), 기본계획 (x 는 고용노동부장관이 5년마다 수립하는 장애인 고용촉진 및 직업재활 기본계획)
-    act := fun w (x, e, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («기본계획» w p) ∧ (∃ auto2 : Entity, ((«5년» w auto2) ∧ («주기» w e auto2))))) }
+    act := fun w (x, e, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («기본계획» w p) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 5 })) ∧ («주기» w e auto2))))) }
 
 --| 장애인고용촉진 및 직업재활법 · L001763.A7.P2.I1 · 규범 N2 (obligation)
 --| 목록 항목 1호
@@ -2460,7 +2443,7 @@ def A16.N3 : NormB (Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관)
     subject := fun w (x, f) => («고용노동부장관» w x)
     --| 조건: 제1항조치강구 (사건 e 는 제16조제1항에 따른 조치를 강구하는 것)
-    cond := fun w (x, f) => («제1항조치강구» w f x)
+    cond := fun w (x, f) => («□조치강구» (.ref "L001763.A16.P1") w f x)
     --| 행위: 직업안정기관연계 (사건 e 는 취업알선전산망 구축 등의 조치가 직업안정기관과 연계되도록 하는 것)
     act := fun w (x, f) => (∃ e : Entity, ((«직업안정기관연계» w e f) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f)) }
 
@@ -2855,7 +2838,7 @@ def A23.N5 : NormB (Entity × Entity) :=
     --| 조건: 부정수령 (x 가 거짓 또는 그 밖의 부정한 방법으로 y 를 받았다), 중복수령 (x 가 동일 사유로 국가·지방자치단체로부터 y 를 중복하여 받았다), 시정요구위반 (x 가 동일 사유의 시정요구를 2회 이상 받고도 시정하지 않았다)
     cond := fun w (x, y) => (∃ a : Entity, (((«부정수령» w a y) ∨ («중복수령» w a y) ∨ («시정요구위반» w a y)) ∧ Sym.«행위자» w a x))
     --| 행위: 지급제한 (x 에게 사건 i 의 고용장려금 지급을 제한한다), 제한기간 (x 에 대한 지급제한 기간이다)
-    act := fun w (x, y) => (∃ e : Entity, ((«지급제한/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto6 : Entity, ((«3년» w auto6) ∧ («제한기간» w auto6 e))))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«지급제한/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 3 })) ∧ («제한기간» w auto6 e))))) }
 
 --| 장애인고용촉진 및 직업재활법 · L001763.A24.P1 · 규범 N1 (power)
 --| 우대조치의 구체 내용은 법문에 없음
@@ -2902,7 +2885,7 @@ def A26.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 장애인 (x 는 신체 또는 정신상의 장애로 장기간 직업생활에 상당한 제약을 받는 사람 (대통령령 기준)), 고용촉진및직업재활 (x 는 장애인의 직업지도·직업적응훈련·직업능력개발훈련·취업알선·취업·취업 후 적응지도 등에 대하여 이 법이 정한 조치를 강구하여 장애인이 직업생활을 통해 자립할 수 있도록 하는 것)
     cond := fun w (x, e, a) => (∃ y z : Entity, ((«장애인» w y) ∧ («고용촉진및직업재활» w z)))
     --| 행위: 실태조사 (e 는 개인 y 에 대한 장애인 고용현황 및 장애인근로자 산업재해 현황의 전국적 실태조사 (y 는 조사 대상 사안)), 매년1회이상 (a 는 매년 1회 이상의 주기로 반복되는 사건)
-    act := fun w (x, e, a) => (∃ z : Entity, (∃ e : Entity, ((«실태조사» w e z) ∧ Sym.«행위자» w e x ∧ («매년1회이상/1» w a)))) }
+    act := fun w (x, e, a) => (∃ z : Entity, (∃ e : Entity, ((«실태조사» w e z) ∧ Sym.«행위자» w e x ∧ (Quantity.denotes w a (.bound .ge (.freq 1 { years := 1 })))))) }
 
 --| 장애인고용촉진 및 직업재활법 · L001763.A26_2.P1 · 규범 N1 (permission)
 def A26_2.N1 : NormB (Entity × Entity × Entity) :=
@@ -2999,7 +2982,7 @@ def A27.N6 : NormB (Entity × Entity) :=
   { src := "L001763.A27.P6"
     kind := .obligation
     --| 주체: 기관장 (x 는 제27조제6항 각 호의 기관의 장이다), 제27조기관장 (x 는 제27조제6항 각 호에 따른 기관의 장)
-    subject := fun w (x, g) => ((«기관장» w x) ∧ («제27조기관장» w x))
+    subject := fun w (x, g) => ((«기관장» w x) ∧ («□기관장» (.ref "L001763.A27") w x))
     --| 조건: 채용계획실시상황 (x 는 장애인 공무원 채용계획과 그 실시 상황)
     cond := fun w (x, g) => («채용계획실시상황» w g)
     --| 행위: 채용계획제출 (사건 e 로 기관장 x 가 장애인 공무원 채용계획과 실시 상황을 고용노동부장관에게 제출한다), 고용노동부장관 (x 는 고용노동부장관)
@@ -3033,7 +3016,7 @@ def A28.N1 : NormB (Entity × Entity) :=
   { src := "L001763.A28.P1"
     kind := .obligation
     --| 주체: 사업주 (x 는 사업주)
-    subject := fun w (x, y) => ((«사업주» w x) ∧ (∃ n : Entity, («상시50명이상고용» w x n)))
+    subject := fun w (x, y) => ((«사업주» w x) ∧ (∃ n : Entity, («상시□고용» (.bound .ge (.count 50 "명")) w x n)))
     --| 조건: 근로자 (근로기준법 제2조제1항제1호 근로자. 단 소정근로시간이 대통령령 시간 미만인 사람(중증장애인 제외)은 제외), 고용 (x 는 고용계약)
     cond := fun w (x, y) => ((«근로자» w y) ∧ («고용/2» w x y))
     --| 행위: 장애인수산정 (의무고용 장애인 수 m 은 근로자 총수 n 에 의무고용률을 곱하고 소수점 이하를 버린 정수), 장애인고용의무 (x 는 제28조제1항에 따른 장애인 고용의무가 있는 사업주)
@@ -3072,7 +3055,7 @@ def A28.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => (∃ auto8 : Entity, ((«인구중장애인비율» w auto8) ∧ (∃ auto9 : Entity, ((«근로자장애인비율» w auto9) ∧ (∃ auto10 : Entity, ((«장애인실업자수» w auto10) ∧ («고려» w auto8 auto9 auto10)))))))
     --| 행위: 5년주기결정 (의무고용률은 5년마다 정한다)
-    act := fun w x => («5년주기결정» w x) }
+    act := fun w x => («□주기결정» (.period { years := 5 }) w x) }
 
 --| 장애인고용촉진 및 직업재활법 · L001763.A28_2 · 규범 N1 (obligation)
 --| 제28조 불구 특례; 비율은 기간별 구분 호에 따름
@@ -3233,7 +3216,7 @@ def A31.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관)
     subject := fun w (x, i, a) => («고용노동부장관» w x)
     --| 조건: 추가징수가능 (사건 i 에 대해 제1호 추가 징수가 적용된다), 지급신청 (x 가 사건 i 에 대해 고용장려금 지급신청을 했다), 기한내 (사건 e 는 통지 받은 날부터 30일 이내에 이루어짐), 자진신고 (x 가 지급신청 후 3개월 이내 부정행위를 자진 신고했다)
-    cond := fun w (x, i, a) => ((«추가징수가능» w x i) ∧ («지급신청» w a i) ∧ (∃ auto13 : Entity, ((«3개월» w auto13) ∧ («기한내» w a auto13))) ∧ («자진신고» w a i))
+    cond := fun w (x, i, a) => ((«추가징수가능» w x i) ∧ («지급신청» w a i) ∧ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { months := 3 })) ∧ («기한내» w a auto13))) ∧ («자진신고» w a i))
     --| 행위: 추가징수면제 (x 에 대한 추가징수 면제 행위)
     act := fun w (x, i, a) => (∃ e : Entity, ((«추가징수면제» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -3247,9 +3230,9 @@ def A31.N3 : NormB (Entity × Entity) :=
     --| 조건: 부정수단지급 (x 가 거짓이나 그 밖의 부정한 방법으로 고용장려금을 받았다)
     cond := fun w (x, i) => («부정수단지급» w x i)
     --| 행위: 지급제한 (x 에게 사건 i 의 고용장려금 지급을 제한한다), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i) => (∃ e : Entity, ((«지급제한» w e x) ∧ (∃ auto14 : Entity, ((«1년» w auto14) ∧ («기간/2» w e auto14))) ∧ Sym.«대상» w e i))
+    act := fun w (x, i) => (∃ e : Entity, ((«지급제한» w e x) ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { years := 1 })) ∧ («기간/2» w e auto14))) ∧ Sym.«대상» w e i))
     --| 면제: 고용장려금수령 (x 가 사건 i 의 고용장려금을 받았다), 3년경과 (권리 r 을 행사하지 않은 채 3년이 경과함 (사건 a 기준))
-    exempt := fun w (x, i) => (∃ d : Entity, ((«고용장려금수령» w x i) ∧ («3년경과/1» w d))) }
+    exempt := fun w (x, i) => (∃ d : Entity, ((«고용장려금수령» w x i) ∧ («□경과» (.period { years := 3 }) w d))) }
 
 --| 장애인고용촉진 및 직업재활법 · L001763.A31.P4 · 규범 N4 (declaration)
 --| 기산점 규정으로 선언에 가까움
@@ -3295,7 +3278,7 @@ def A33.N1 : NormB (Entity × Entity) :=
     --| 주체: 부담금납부의무 (x 는 의무고용률에 못 미치는 장애인을 고용하여 부담금을 납부하여야 하는 사업주이다)
     subject := fun w (x, i) => («부담금납부의무» w x)
     --| 조건: 의무고용미달 (x 는 개체 i 에 대해 의무고용률에 미치지 못하는 장애인 공무원 고용 상태에 있다), 상시100명미만 (x 는 상시 100명 미만의 근로자를 고용하는 사업주이다)
-    cond := fun w (x, i) => ((«의무고용미달» w x i) ∧ ¬ («상시100명미만» w x))
+    cond := fun w (x, i) => ((«의무고용미달» w x i) ∧ ¬ («상시□» (.bound .lt (.count 100 "명")) w x))
     --| 행위: 부담금납부 (x 는 장애인 고용부담금을 납부한다), 고용노동부장관 (x 는 고용노동부장관)
     act := fun w (x, i) => (∃ e : Entity, ((«부담금납부» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto15 : Entity, ((«고용노동부장관» w auto15) ∧ Sym.«상대방» w e auto15)))) }
 
@@ -3389,7 +3372,7 @@ def A33.N10 : NormB (Entity × Entity) :=
     --| 조건: 신고납부불일치 (사업주 x 의 신고 또는 납부 부담금 i 가 실제 납부하여야 할 금액에 미치지 못한다)
     cond := fun w (x, i) => («신고납부불일치» w x i)
     --| 행위: 수정신고 (사건 e 로 사업주 x 가 부담금 i 를 수정신고한다), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실)), 차액추가납부 (사건 e 로 사업주 x 가 차액을 추가로 납부한다)
-    act := fun w (x, i) => (∃ e : Entity, ((«수정신고/3» w e x i) ∧ Sym.«행위자» w e x ∧ (∃ auto19 : Entity, ((«2월말일» w auto19) ∧ («기한» w e auto19))) ∧ (∃ f : Entity, ((«차액추가납부/3» w f x i) ∧ Sym.«행위자» w f x)))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«수정신고/3» w e x i) ∧ Sym.«행위자» w e x ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.dayOfYear 2 0)) ∧ («기한» w e auto19))) ∧ (∃ f : Entity, ((«차액추가납부/3» w f x i) ∧ Sym.«행위자» w f x)))) }
 
 --| 장애인고용촉진 및 직업재활법 · L001763.A33.P10 · 규범 N11 (obligation)
 def A33.N11 : NormB (Entity × Entity × Entity) :=
@@ -3470,7 +3453,7 @@ def A35.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업주 (x 는 사업주), 부담금 (x 는 제33조에 따라 낼 부담금)
     cond := fun w (x, b, c) => (∃ y : Entity, ((«사업주» w y) ∧ («부담금» w b) ∧ («납부/2» w y b)))
     --| 행위: 징수 (사건 e 로 개체 c 를 징수한다), 가산금 (c 는 부담금 b 에 대한 가산금)
-    act := fun w (x, b, c) => (∃ e : Entity, ((«징수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («가산금» w c b) ∧ (∃ auto20 : Entity, ((«부담금의10퍼센트» w auto20) ∧ («금액/2» w c auto20))))) }
+    act := fun w (x, b, c) => (∃ e : Entity, ((«징수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («가산금» w c b) ∧ (∃ auto20 : Entity, ((«부담금의□» (.ratio (mkRat 10 100)) w auto20) ∧ («금액/2» w c auto20))))) }
 
 --| 장애인고용촉진 및 직업재활법 · L001763.A35.P2 · 규범 N2 (permission)
 --| 감면 대상은 차액 부분의 가산금 100분의 50
@@ -3544,7 +3527,7 @@ def A40.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 징수금 (x 는 부담금 그 밖에 이 법에 따른 징수금), 환급권리 (x 가 징수금 i 의 환급을 받을 권리), 고용장려금권리 (x 가 고용장려금을 받을 권리)
     cond := fun w (r, x, i) => (((«징수금» w i) ∧ («환급권리» w x i)) ∨ («고용장려금권리» w x r))
     --| 행위: 3년경과 (권리 r 을 행사하지 않은 채 3년이 경과함 (사건 a 기준)), 행사 (x 가 권리 r 을 행사한 사건), 소멸시효완성 (권리 r 의 소멸시효가 완성됨)
-    act := fun w (r, x, i) => (∃ a : Entity, (((«3년경과» w a r) ∧ ¬ (∃ e : Entity, ((«행사» w e x) ∧ Sym.«대상» w e r))) → («소멸시효완성» w r))) }
+    act := fun w (r, x, i) => (∃ a : Entity, (((Quantity.span .ge ({ years := 3 }) w a r) ∧ ¬ (∃ e : Entity, ((«행사» w e x) ∧ Sym.«대상» w e r))) → («소멸시효완성» w r))) }
 
 --| 장애인고용촉진 및 직업재활법 · L001763.A41.P1 · 규범 N1 (constitutive)
 --| 중단 효과는 사유 각 호에 열거된 사건이 발생할 때 자동 발생
@@ -3854,7 +3837,7 @@ def A49.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 임기 (x 의 임기가 기간 c 로 정해진다)
-    act := fun w (x, c) => ((«임기» w x c) ∧ («기간3년» w c)) }
+    act := fun w (x, c) => ((«임기» w x c) ∧ («기간□» (.period { years := 3 }) w c)) }
 
 --| 장애인고용촉진 및 직업재활법 · L001763.A49 · 규범 N2 (permission)
 --| 이사·감사의 임기는 2년, 1년 단위 연임 허용
@@ -3866,7 +3849,7 @@ def A49.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 임기 (x 의 임기가 기간 c 로 정해진다), 연임가능 (x 는 단위 기간 c 로 연임할 수 있다)
-    act := fun w (x, c) => ((«임기» w x c) ∧ («기간2년» w c) ∧ (∃ auto30 : Entity, ((«1년» w auto30) ∧ («연임가능» w x auto30)))) }
+    act := fun w (x, c) => ((«임기» w x c) ∧ («기간□» (.period { years := 2 }) w c) ∧ (∃ auto30 : Entity, ((Quantity.denotes w auto30 (.period { years := 1 })) ∧ («연임가능» w x auto30)))) }
 
 --| 장애인고용촉진 및 직업재활법 · L001763.A50.P1 · 규범 N1 (power)
 def A50.N1 : NormB (Entity) :=
@@ -4191,7 +4174,7 @@ def A61.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 회계감사인 (x 는 공인회계사 또는 공인회계사법 제23조에 따른 회계법인), 감사원규칙선정방식
     cond := fun w (x, y, e1, a) => ((«회계감사인» w y) ∧ («감사원규칙선정방식» w y))
     --| 행위: 회계법인선정 (사건 e 로 개체 x 가 회계감사인 y 를 선정한다), 회계감사수검 (사건 e 로 x 가 회계감사를 받는다), 결산서제출 (사건 e 로 x 가 결산서 c 를 제출한다), 고용노동부장관 (x 는 고용노동부장관), 회계연도종료후2개월이내 (사건 a 와 e 사이 기한)
-    act := fun w (x, y, e1, a) => (∃ e1 e2 e3 : Entity, ((«회계법인선정/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 y ∧ («회계감사수검/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ («결산서제출/1» w e3) ∧ Sym.«행위자» w e3 x ∧ (∃ auto43 : Entity, ((«고용노동부장관» w auto43) ∧ Sym.«상대방» w e3 auto43)) ∧ (Sym.timely "매 회계연도 종료 후 2개월 이내에" "L001763.A61" w a e3))) }
+    act := fun w (x, y, e1, a) => (∃ e1 e2 e3 : Entity, ((«회계법인선정/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 y ∧ («회계감사수검/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ («결산서제출/1» w e3) ∧ Sym.«행위자» w e3 x ∧ (∃ auto43 : Entity, ((«고용노동부장관» w auto43) ∧ Sym.«상대방» w e3 auto43)) ∧ («회계연도종료후□» (.bound .le (.period { months := 2 })) w a e3))) }
 
 --| 장애인고용촉진 및 직업재활법 · L001763.A62 · 규범 N1 (permission)
 --| 이월손실 보전은 '사용할 수 있다'의 한 예시로 읽음; 원문 '하고 나머지는' 은 보전 후 잔여 잉여금 처리
@@ -4225,7 +4208,7 @@ def A64.N1 : NormB (Entity × Entity) :=
     --| 주체: 공단 (한국장애인고용공단)
     subject := fun w (x, i) => («공단» w x)
     --| 조건: 사업 (x 는 제43조제2항의 사업 (공단이 수행하는 사업)), 효율적수행필요 (개체 x 가 사업 i 를 효율적으로 수행하기 위해 필요한 상태), 제43조2항7호사업 (x 는 제43조제2항제7호의 사업), 제43조2항11호사업 (x 는 제43조제2항제11호의 사업)
-    cond := fun w (x, i) => ((«사업» w i) ∧ (Sym.evaluative2 "사업을 효율적으로 수행하기 위하여 필요하면" "L001763.A64.P1" w x i) ∧ ((«제43조2항7호사업» w i) ∨ («제43조2항11호사업» w i)))
+    cond := fun w (x, i) => ((«사업» w i) ∧ (Sym.evaluative2 "사업을 효율적으로 수행하기 위하여 필요하면" "L001763.A64.P1" w x i) ∧ ((«□사업» (.ref "L001763.A43.P2.I7") w i) ∨ («□사업» (.ref "L001763.A43.P2.I11") w i)))
     --| 행위: 출자가능 (사건 e: 공단 x 가 사업 i 에 출자할 수 있음), 출연가능 (사건 e: 공단 x 가 사업 i 에 출연할 수 있음)
     act := fun w (x, i) => (∃ e : Entity, (((«출자가능» w e i) ∨ («출연가능» w e i)) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -4481,7 +4464,7 @@ def A74_2.N1 : NormB (Entity × Entity) :=
   { src := "L001763.A74_2.P1"
     kind := .obligation
     --| 주체: 제27조기관장 (x 는 제27조제6항 각 호에 따른 기관의 장)
-    subject := fun w (x, y) => («제27조기관장» w x)
+    subject := fun w (x, y) => («□기관장» (.ref "L001763.A27") w x)
     --| 조건: 장애인공무원근로자 (x 는 장애인 공무원 또는 근로자), 근로지원업무 (x 는 근로지원 등의 업무), 소속공무원 (y 는 기관 x 의 소속 공무원)
     cond := fun w (x, y) => ((«장애인공무원근로자» w y) ∧ («근로지원업무» w y) ∧ («소속공무원» w x y))
     --| 행위: -
@@ -4737,7 +4720,8 @@ def A84.P1 : SanctionB :=
     --| 부과 요건: 부정수급 (x 는 제31조제1항제1호의 거짓이나 그 밖의 부정한 방법으로 고용장려금을 지급받은 자)
     trigger := fun w x => («부정수급» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 장애인고용촉진 및 직업재활법 · L001763.A84_2 · 형벌 (필수, 법원)
 def A84_2.P1 : SanctionB :=
@@ -4747,7 +4731,8 @@ def A84_2.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A65_2.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 장애인고용촉진 및 직업재활법 · L001763 · 간주 «사업주의 사업장»
 def A22.P4 : Deeming :=

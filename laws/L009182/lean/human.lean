@@ -62,6 +62,10 @@ opaque «협력지원요청/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 
+opaque «□기관» : Quantity.Value → World → Entity → Prop
+opaque «□에따른명령» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
@@ -320,8 +324,6 @@ opaque «전담반» : World → Entity → Prop
 
 opaque «위임기관분석평가» : World → Entity → Entity → Entity → Prop
 
-opaque «제4항기관» : World → Entity → Prop
-
 opaque «정보공유분석센터기준» : World → Entity → Prop
 def «정보공유분석센터기준».delegated : Delegated Unit :=
   { src := "L009182.A9", instrument := "대통령령", what := "정보공유·분석센터가 제4항 대상이 되기 위한 기준" }
@@ -341,8 +343,6 @@ opaque «명령하기» : World → Entity → Entity → Prop
 opaque «수정보완» : World → Entity → Entity → Prop
 
 opaque «명령받음» : World → Entity → Entity → Prop
-
-opaque «제1항에따른명령» : World → Entity → Prop
 
 opaque «명령» : World → Entity → Prop
 
@@ -501,8 +501,6 @@ opaque «누설» : World → Entity → Entity → Prop
 opaque «특별규정있음» : World → Entity → Prop
 
 opaque «미수범» : World → Entity → Prop
-
-opaque «제12조위반» : World → Entity → Entity → Prop
 
 opaque «미수» : World → Entity → Prop
 
@@ -957,7 +955,7 @@ def A9.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리기관장 (x 는 관리기관의 장)
     subject := fun w (x, y, i) => («관리기관장» w x)
     --| 조건: 관리기관장 (x 는 관리기관의 장), 분석평가시도 (x 가 제1항 또는 제2항에 따라 취약점을 분석·평가하고자 한다), 소관 (i 는 기관 x 의 소관 정보통신기반시설), 제4항기관 (x 는 제4항 각 호의 기관 (인터넷진흥원·정보공유분석센터·정보보호 전문서비스 기업·한국전자통신연구원))
-    cond := fun w (x, y, i) => ((«관리기관장» w x) ∧ («분석평가시도» w x) ∧ («소관» w x i) ∧ («제4항기관» w y))
+    cond := fun w (x, y, i) => ((«관리기관장» w x) ∧ («분석평가시도» w x) ∧ («소관» w x i) ∧ («□기관» (.ref "L009182.A9.P4") w y))
     --| 행위: 위임기관분석평가 (사건 e 로 x 가 기관 y 로 하여금 시설 z 의 취약점을 분석·평가하게 한다)
     act := fun w (x, y, i) => (∃ e : Entity, ((«위임기관분석평가/4» w e x y i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i))
     --| 면제: -
@@ -997,7 +995,7 @@ def A10.N2 : NormB (Entity × Entity) :=
     --| 주체: 관리기관 (x 는 주요정보통신기반시설을 관리하는 기관)
     subject := fun w (x, y) => («관리기관» w x)
     --| 조건: 명령받음 (x 가 명령 y 를 받았다), 제1항에따른명령 (x 는 제10조제1항에 따른 명령)
-    cond := fun w (x, y) => ((«명령받음» w x y) ∧ («제1항에따른명령» w y))
+    cond := fun w (x, y) => ((«명령받음» w x y) ∧ («□에따른명령» (.ref "L009182.A10.P1") w y))
     --| 행위: 이행 (x 는 채무 y 의 이행 행위)
     act := fun w (x, y) => («이행» w x y) }
 
@@ -1348,8 +1346,9 @@ def A28.P1 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 주요정보통신기반시설 (x 는 제8조에 따라 지정된 주요정보통신기반시설), 교란마비파괴 (x 는 주요정보통신기반시설 y 가 교란·마비 또는 파괴된 상태), 제12조위반 (x 가 제12조 규정을 위반한다)
-    trigger := fun w x => (∃ i : Entity, ((«주요정보통신기반시설» w i) ∧ («교란마비파괴» w x i) ∧ («제12조위반» w x i)))
+    trigger := fun w x => (∃ i : Entity, ((«주요정보통신기반시설» w i) ∧ («교란마비파괴» w x i) ∧ («□위반» (.ref "L009182.A12") w x i)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 end Lawlean.Sym.L009182

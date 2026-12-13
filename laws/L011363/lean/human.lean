@@ -25,6 +25,8 @@ opaque «적용» : World → Entity → Entity → Prop
 opaque «조사공표결과» : World → Entity → Prop
 opaque «회원이되려는사람» : World → Entity → Prop
 
+opaque «□준용» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «신분보장강화» : World → Entity → Prop
 
 opaque «사회복지증진» : World → Entity → Prop
@@ -160,8 +162,6 @@ opaque «예방교육충실» : World → Entity → Entity → Prop
 opaque «보건복지부령» : World → Entity → Prop
 def «보건복지부령».delegated : Delegated Unit :=
   { src := "L011363.A3_4.P4", instrument := "보건복지부령", what := "사회복지사 등에 대한 인권침해행위 예방 및 교육 등에 필요한 사항" }
-
-opaque «근로기준법제76조의3준용» : World → Entity → Entity → Prop
 
 opaque «휴가사용» : World → Entity → Entity → Prop
 
@@ -662,7 +662,7 @@ def A3_4.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k, e) => (∃ s : Entity, ((«신고» w s) ∧ Sym.«상대방» w s x ∧ Sym.«대상» w s k))
     --| 행위: 근로기준법제76조의3준용 (사건 e 에서 x 가 근로기준법 제76조의3을 이 사안에 맞게 준용하여 조치한다), 필요조치 (필요한 조치)
-    act := fun w (x, k, e) => ((«근로기준법제76조의3준용» w e x) ∧ (OT.evaluative "필요한 조치" "L011363.A3_5" w e)) }
+    act := fun w (x, k, e) => ((«□준용» (.ref "L001872.A76_3") w e x) ∧ (OT.evaluative "필요한 조치" "L011363.A3_5" w e)) }
 
 --| 사회복지사 등의 처우 및 지위 향상을 위한 법률 · L011363.A3_5 · 규범 N1 (obligation)
 --| 휴가 사용의 원인 참조(근로기준법 제74조, 남녀고용평등법 제19조·제19조의2)는 휴가사용 술어로 흡수; 근로조건 악화 여부는 조치 목적 기술에 포함

@@ -6,31 +6,31 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 63,
+    "end": 61,
     "file": "laws/L000003/lean/human.lean",
-    "start": 53
+    "start": 51
    },
    "name": "Lawlean.Sym.L000003.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 58,
+    "end": 56,
     "file": "laws/L000003/lean/pure.lean",
-    "start": 53
+    "start": 51
    }
   },
   {
    "article": "L000003.A2",
    "human": {
-    "end": 77,
+    "end": 75,
     "file": "laws/L000003/lean/human.lean",
-    "start": 65
+    "start": 63
    },
    "name": "Lawlean.Sym.L000003.A2.N1",
    "norm_id": "A2.N1",
    "pure": {
-    "end": 66,
+    "end": 64,
     "file": "laws/L000003/lean/pure.lean",
-    "start": 60
+    "start": 58
    }
   },
   {
@@ -40,18 +40,147 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 89,
+    "end": 87,
     "file": "laws/L000003/lean/human.lean",
-    "start": 79
+    "start": 77
    },
    "name": "Lawlean.Sym.L000003.A3.N1",
    "norm_id": "A3.N1",
    "pure": {
-    "end": 73,
+    "end": 71,
     "file": "laws/L000003/lean/pure.lean",
-    "start": 68
+    "start": 66
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "공제": {
+   "decl": "10 10",
+   "uses": [
+    "A3.N1 act 71 87"
+   ]
+  },
+  "관서운영경비잔액": {
+   "decl": "35 35",
+   "uses": [
+    "A2.N1 cond 62 71"
+   ]
+  },
+  "관서운영경비잔액/2": {
+   "decl": "11 11",
+   "uses": [
+    "A1.N1 cond 55 59"
+   ]
+  },
+  "국고납입": {
+   "decl": "47 47",
+   "uses": [
+    "A1.N1 act 56 61",
+    "A3.N1 act 71 87"
+   ]
+  },
+  "대상": {
+   "uses": [
+    "A2.N1 act 63 73",
+    "A3.N1 act 71 87"
+   ]
+  },
+  "대통령": {
+   "decl": "21 21",
+   "uses": []
+  },
+  "대통령령": {
+   "decl": "23 23",
+   "uses": []
+  },
+  "도모": {
+   "decl": "19 19",
+   "uses": []
+  },
+  "배정예산": {
+   "decl": "31 31",
+   "uses": [
+    "A2.N1 cond 62 71"
+   ]
+  },
+  "사무번잡": {
+   "decl": "15 15",
+   "uses": []
+  },
+  "송금금액": {
+   "decl": "45 45",
+   "uses": [
+    "A3.N1 cond 70 85"
+   ]
+  },
+  "수입금": {
+   "decl": "33 33",
+   "uses": [
+    "A2.N1 cond 62 71"
+   ]
+  },
+  "수입금/2": {
+   "decl": "12 12",
+   "uses": [
+    "A1.N1 cond 55 59"
+   ]
+  },
+  "외교부장관": {
+   "decl": "49 49",
+   "uses": [
+    "A2.N1 subject 61 69",
+    "A3.N1 subject 69 83"
+   ]
+  },
+  "외화효율사용": {
+   "decl": "17 17",
+   "uses": []
+  },
+  "재외공관": {
+   "decl": "27 27",
+   "uses": [
+    "A1.N1 subject 54 57",
+    "A2.N1 cond 62 71",
+    "A3.N1 cond 70 85"
+   ]
+  },
+  "재외공관자금송금": {
+   "decl": "41 41",
+   "uses": []
+  },
+  "재외공관자금송금/3": {
+   "decl": "13 13",
+   "uses": [
+    "A3.N1 cond 70 85"
+   ]
+  },
+  "재외공관장": {
+   "decl": "29 29",
+   "uses": []
+  },
+  "재외공관직접사용허가": {
+   "decl": "37 37",
+   "uses": []
+  },
+  "직접사용": {
+   "decl": "25 25",
+   "uses": [
+    "A1.N1 act 56 61",
+    "A2.N1 act 63 73"
+   ]
+  },
+  "직접사용수입금": {
+   "decl": "43 43",
+   "uses": [
+    "A3.N1 act 71 87"
+   ]
+  },
+  "행위자": {
+   "uses": [
+    "A2.N1 act 63 73",
+    "A3.N1 act 71 87"
+   ]
+  }
+ }
 }

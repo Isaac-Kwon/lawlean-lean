@@ -1,0 +1,269 @@
+{
+ "counts": {
+  "ceilings_agree": 8,
+  "index": 6,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ]
+   ],
+   "id": "A54.P1.I1",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L014615.A54.P1.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ]
+   ],
+   "id": "A54.P1.I2",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L014615.A54.P1.I2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ]
+   ],
+   "id": "A54.P1.I3",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L014615.A54.P1.I3",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A54.P2.I1",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L014615.A54.P2.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A54.P2.I2",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L014615.A54.P2.I2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A54.P2.I3",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L014615.A54.P2.I3",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A54.P2.I4",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L014615.A54.P2.I4",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A54.P2.I5",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L014615.A54.P2.I5",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A18.N4",
+   "src": "L014615.A18.P3.I1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A18.N5",
+   "src": "L014615.A18.P3.I2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A18.N6",
+   "src": "L014615.A18.P3.I3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수4",
+   "owner": "A18.N7",
+   "src": "L014615.A18.P3.I4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "A18.N8",
+   "src": "L014615.A18.P3.I5",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수6",
+   "owner": "A18.N9",
+   "src": "L014615.A18.P3.I6",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "검사7일전",
+   "owner": "A47.N3",
+   "src": "L014615.A47.P2",
+   "status": "typed",
+   "stem": "검사□전",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

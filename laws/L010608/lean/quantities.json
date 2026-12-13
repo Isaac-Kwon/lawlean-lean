@@ -1,0 +1,305 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ceilings_no_model_cap": 3,
+  "ref_unresolved": 1,
+  "typed": 9,
+  "typed_denotes": 1,
+  "typed_generic": 8
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A37.I2",
+   "model_won": [],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L010608.A37.I2",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A37.I3",
+   "model_won": [],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L010608.A37.I3",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A37.I4",
+   "model_won": [],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L010608.A37.I4",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A37_2.P1",
+   "model_won": [
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L010608.A37_2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호해당",
+   "owner": "A9.N1",
+   "src": "L010608.A9.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010608.A9.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2호해당",
+   "owner": "A9.N1",
+   "src": "L010608.A9.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010608.A9.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3호해당",
+   "owner": "A9.N1",
+   "src": "L010608.A9.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010608.A9.P1.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3호해당",
+   "owner": "A9.N1",
+   "src": "L010608.A9.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010608.A9.P1.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호해당",
+   "owner": "A9.N1",
+   "src": "L010608.A9.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010608.A9.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2호해당",
+   "owner": "A9.N1",
+   "src": "L010608.A9.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010608.A9.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제11조제1항제5호",
+   "owner": "A16.N1",
+   "src": "L010608.A16.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010608.A11.P1.I5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제4항공공시설재산",
+   "owner": "A19.N6",
+   "src": "L010608.A19.P5",
+   "status": "typed",
+   "stem": "□공공시설재산",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010608.A19.P4"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "ext",
+   "name": "체육시설법제11조기준",
+   "owner": "A30.N1",
+   "ref": {
+    "art": 11,
+    "law_unresolved": true
+   },
+   "src": "L010608.A30",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "소득세법104조2",
+   "owner": "A33.N2",
+   "src": "L010608.A33.P2.I1",
+   "status": "typed",
+   "stem": "□2",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A104"
+    }
+   ]
+  }
+ ]
+}

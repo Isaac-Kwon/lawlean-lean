@@ -1,0 +1,172 @@
+{
+ "counts": {
+  "ceilings_agree": 6,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 1500000000
+      }
+     }
+    ]
+   ],
+   "id": "A16_2",
+   "model_won": [
+    1500000000
+   ],
+   "rule_won": [
+    1500000000
+   ],
+   "src": "L000380.A16_2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 600000000
+      }
+     }
+    ]
+   ],
+   "id": "A17.I2",
+   "model_won": [
+    600000000
+   ],
+   "rule_won": [
+    600000000
+   ],
+   "src": "L000380.A17.I2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 600000000
+      }
+     }
+    ]
+   ],
+   "id": "A17.I3",
+   "model_won": [
+    600000000
+   ],
+   "rule_won": [
+    600000000
+   ],
+   "src": "L000380.A17.I3",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 600000000
+      }
+     }
+    ]
+   ],
+   "id": "A17.I4",
+   "model_won": [
+    600000000
+   ],
+   "rule_won": [
+    600000000
+   ],
+   "src": "L000380.A17.I4",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 600000000
+      }
+     }
+    ]
+   ],
+   "id": "A17.I5",
+   "model_won": [
+    600000000
+   ],
+   "rule_won": [
+    600000000
+   ],
+   "src": "L000380.A17.I5",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 300000000
+      }
+     }
+    ]
+   ],
+   "id": "A17_2",
+   "model_won": [
+    300000000
+   ],
+   "rule_won": [
+    300000000
+   ],
+   "src": "L000380.A17_2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항제2호에따른한도설정시점",
+   "owner": "A6.N2",
+   "src": "L000380.A6.P2",
+   "status": "typed",
+   "stem": "□에따른한도설정시점",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000380.A6.P1.I2"
+    }
+   ]
+  }
+ ]
+}

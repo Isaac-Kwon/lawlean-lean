@@ -7,11 +7,9 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011418
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «개정/1» : World → Entity → Prop
 opaque «공표» : World → Entity → Prop
 opaque «국회» : World → Entity → Prop
-opaque «기한5년» : World → Entity → Prop
 opaque «마련» : World → Entity → Prop
 opaque «설치/1» : World → Entity → Prop
 opaque «수15» : World → Entity → Prop
@@ -28,6 +26,8 @@ opaque «이법» : World → Entity → Prop
 opaque «재임기간» : World → Entity → Prop
 opaque «주체» : World → Entity → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
+
+opaque «기한□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -287,7 +287,7 @@ def A5_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, k, a) => («보건복지부장관» w x)
     --| 조건: 빈곤아동 (x 는 생활여건과 자원의 결핍으로 지원이 필요한 아동), 실태조사 (e 는 사건 k 에 대한 실태조사)
-    cond := fun w (x, k, a) => (∃ i : Entity, ((«빈곤아동» w i) ∧ («실태조사대상» w k i) ∧ («실태조사/1» w k) ∧ («기한5년» w k)))
+    cond := fun w (x, k, a) => (∃ i : Entity, ((«빈곤아동» w i) ∧ («실태조사대상» w k i) ∧ («실태조사/1» w k) ∧ («기한□» (.period { years := 5 }) w k)))
     --| 행위: -
     act := fun w (x, k, a) => (∃ e : Entity, ((«공표» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -411,7 +411,7 @@ def A9.N3 : NormB (Entity × Entity) :=
     --| 조건: 위원 (y 는 지역위원회 x 의 위원)
     cond := fun w (y, x) => («위원» w x y)
     --| 행위: 재직기간 (위원 y 의 임기는 x 이다 (2년 또는 재임기간)), 공무원위원 (x 는 공무원인 위원)
-    act := fun w (y, x) => ((∃ auto5 : Entity, ((«2년» w auto5) ∧ («재직기간» w auto5 y))) ∨ ((«공무원위원» w y) ∧ (∃ auto6 : Entity, ((«재임기간» w auto6) ∧ («재직기간» w auto6 y)))))
+    act := fun w (y, x) => ((∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 2 })) ∧ («재직기간» w auto5 y))) ∨ ((«공무원위원» w y) ∧ (∃ auto6 : Entity, ((«재임기간» w auto6) ∧ («재직기간» w auto6 y)))))
     --| 면제: 공무원위원 (x 는 공무원인 위원)
     exempt := fun w (y, x) => («공무원위원» w y) }
 

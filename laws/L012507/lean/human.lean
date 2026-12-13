@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012507
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «경비지원/1» : World → Entity → Prop
 opaque «관심제고/1» : World → Entity → Prop
 opaque «구성» : World → Entity → Prop
@@ -45,6 +44,8 @@ opaque «통지/1» : World → Entity → Prop
 opaque «파견요청/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «행정기관장» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -136,8 +137,6 @@ opaque «대통령령사항» : World → Entity → Prop
 def «대통령령사항».delegated : Delegated Unit :=
   { src := "L012507.A6.P1.I3", instrument := "대통령령", what := "북한주민의 인권 보호 및 증진에 관하여 기본계획에 포함할 사항" }
 
-opaque «3년마다» : World → Entity → Prop
-
 opaque «매년» : World → Entity → Prop
 
 opaque «법률» : World → Entity → Prop
@@ -149,8 +148,6 @@ opaque «남북인권대화추진» : World → Entity → Entity → Prop
 opaque «남북인권대화» : World → Entity → Prop
 
 opaque «남북인권대화대표임명사항» : World → Entity → Prop
-
-opaque «남북관계법제15조» : World → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Prop
 
@@ -479,7 +476,7 @@ def A6.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 통일부장관 (x 는 통일부장관)
     subject := fun w (x, e, p) => («통일부장관» w x)
     --| 조건: 3년마다 (x 는 3년 주기로 도래하는 시점)
-    cond := fun w (x, e, p) => («3년마다» w p)
+    cond := fun w (x, e, p) => («□마다» (.period { years := 3 }) w p)
     --| 행위: 기본계획수립 (e 는 사건 e 로 개체 x 가 기본계획을 수립하는 행위), 협의 (e 는 사건 e 로 x 가 y 와 협의하는 행위), 자문 (e 는 사건 e 로 위원회가 계획 수립에 자문하는 행위), 중앙행정기관장 (x 는 관계 중앙행정기관의 장), 북한인권사항 (x 는 기본계획에 포함되는 북한주민 인권실태 조사, 남북인권대화·인도적 지원 방안 등의 사항)
     act := fun w (x, e, p) => (∃ e : Entity, ((«기본계획수립» w e p) ∧ Sym.«행위자» w e x ∧ («협의» w e x) ∧ («자문» w e p) ∧ (∀ z : Entity, ((«중앙행정기관장» w z) → (Sym.«상대방» w e z ∧ («북한인권사항» w p)))))) }
 
@@ -731,7 +728,7 @@ def A12.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 중임 (사건 e 에서 x 가 임기 만료 후 한 차례 중임한다), 임기 (x 의 임기 y)
-    act := fun w (x, e) => (∃ e : Entity, ((«중임/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«3년» w auto4) ∧ («임기» w e auto4))) ∧ ¬ (∃ e2 : Entity, ((«중임/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 e))))
+    act := fun w (x, e) => (∃ e : Entity, ((«중임/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 3 })) ∧ («임기» w e auto4))) ∧ ¬ (∃ e2 : Entity, ((«중임/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 e))))
     --| 면제: 당연직이사 (x 는 당연직 이사)
     exempt := fun w (x, e) => («당연직이사» w x) }
 
@@ -959,7 +956,8 @@ def A17.N1 : SanctionB :=
     --| 부과 요건: 지원금수령 (x 가 사건 e 로 이 법에 따른 지원금을 받음), 지원금 (c 는 이 법에 따른 지원금), 부정방법 (사건 e 가 거짓이나 그 밖의 부정한 방법으로 이루어짐)
     trigger := fun w x => (∃ e c : Entity, ((«지원금수령» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («지원금» w c) ∧ («부정방법» w e)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 북한인권법 · L012507 · 간주 «공무원»
 def A16 : Deeming :=

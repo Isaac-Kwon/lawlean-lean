@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001813
 open Lawlean Lawlean.Sym
 
-opaque «10년» : World → Entity → Prop
-opaque «10년이내» : World → Entity → Prop
-opaque «30년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «강제징수/1» : World → Entity → Prop
 opaque «같은도관할» : World → Entity → Prop
 opaque «결정고시» : World → Entity → Entity → Prop
@@ -95,7 +91,6 @@ opaque «정비요청» : World → Entity → Prop
 opaque «정착물/1» : World → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제5항에따른설치» : World → Entity → Prop
 opaque «제외조항» : World → Entity → Prop
 opaque «제한금지조치/1» : World → Entity → Prop
 opaque «조치» : World → Entity → Prop
@@ -130,6 +125,12 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «협의성립되지아니함» : World → Entity → Prop
 opaque «효력정지» : World → Entity → Prop
+
+opaque «□기준충족» : Quantity.Value → World → Entity → Prop
+opaque «□사항포함» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□에따른설치» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «면적□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «도시생활확보» : World → Entity → Prop
 
@@ -207,8 +208,6 @@ opaque «노력» : World → Entity → Entity → Prop
 
 opaque «포함» : World → Entity → Entity → Prop
 
-opaque «5년주기» : World → Entity → Prop
-
 opaque «대통령령사항» : World → Entity → Prop
 def «대통령령사항».delegated : Delegated Unit :=
   { src := "L001813.A4_2.P2.I6", instrument := "대통령령", what := "공원녹지 확충에 필요한 사항으로서 대통령령으로 정하는 사항" }
@@ -235,15 +234,11 @@ opaque «인접관할구역» : World → Entity → Entity → Prop
 
 opaque «도시군기본계획» : World → Entity → Entity → Prop
 
-opaque «제6조사항포함» : World → Entity → Entity → Prop
-
 opaque «훼손지복구계획» : World → Entity → Prop
 
 opaque «도시공원설치» : World → Entity → Entity → Prop
 
 opaque «소규모도시공원조성» : World → Entity → Entity → Prop
-
-opaque «면적10만제곱미터이하» : World → Entity → Entity → Prop
 
 opaque «인접» : World → Entity → Entity → Prop
 
@@ -987,10 +982,6 @@ opaque «조성유지관리지장» : World → Entity → Entity → Prop
 
 opaque «지목대» : World → Entity → Prop
 
-opaque «제24조제5항준용» : World → Entity → Prop
-
-opaque «제25조준용» : World → Entity → Prop
-
 opaque «산림» : World → Entity → Prop
 
 opaque «물건적치» : World → Entity → Entity → Prop
@@ -1223,13 +1214,9 @@ opaque «관계법률정함» : World → Entity → Entity → Prop
 def «관계법률정함».delegated : Delegated Unit :=
   { src := "", instrument := "관계 법률", what := "그 전부 또는 일부를 인정하는 방법과 범위" }
 
-opaque «제23조단서위반» : World → Entity → Entity → Prop
-
 opaque «허가없이금지행위» : World → Entity → Entity → Prop
 
 opaque «허가내용위반금지행위» : World → Entity → Entity → Prop
-
-opaque «제53조제2호해당» : World → Entity → Prop
 
 opaque «공원시설훼손» : World → Entity → Entity → Prop
 
@@ -1427,7 +1414,7 @@ def A4_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 국가공원녹지기본계획 (x 는 국가공원녹지기본계획)
     cond := fun w (x, g) => («국가공원녹지기본계획» w g)
     --| 행위: 수립 (e 는 공원녹지기본계획을 수립하는 행위), 5년주기 (사건 e 가 5년마다 반복되는 기한)
-    act := fun w (x, g) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e g ∧ («5년주기» w e))) }
+    act := fun w (x, g) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e g ∧ («□주기» (.period { years := 5 }) w e))) }
 
 --| 도시공원 및 녹지 등에 관한 법률 · L001813.A4_2.P2.I1 · 규범 N2 (obligation)
 def A4_2.N2 : NormB (Entity × Entity) :=
@@ -1563,7 +1550,7 @@ def A5.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공원녹지기본계획수립권자 (x 는 공원녹지기본계획을 수립하여야 하는 자)
     subject := fun w (x, i, c) => («공원녹지기본계획수립권자» w x)
     --| 조건: 도시군기본계획 (y 는 x 의 관할구역 및 생활권에 대한 도시·군기본계획), 제6조사항포함 (y 의 사항(제6조제1항 각 호)이 c 에 포함되어 있음), 별도계획불필요인정 (별도의 공원녹지기본계획을 수립할 필요가 없다고 인정하는 경우), 훼손지복구계획 (d 는 개발제한구역 특별조치법 제4조제4항의 훼손지 복구계획), 도시공원설치 (x 가 y 를 도시공원으로 설치함), 도시공원 (x 는 도시지역의 도시공원), 소규모도시공원조성 (x 가 10만제곱미터 이하 규모의 도시공원 y 를 새로 조성함), 면적10만제곱미터이하 (도시공원 y 의 면적이 10만제곱미터 이하)
-    cond := fun w (x, i, c) => ((∃ y : Entity, ((«도시군기본계획» w y x) ∧ («제6조사항포함» w c y) ∧ (Sym.evaluative2 "별도의 공원녹지기본계획을 수립할 필요가 없다고 인정하는 경우" "L001813.A5.P3.I1" w c y))) ∨ (∃ d : Entity, ((«훼손지복구계획» w d) ∧ («도시공원설치» w x i) ∧ Sym.«대상» w d i)) ∨ (∃ i2 : Entity, ((«도시공원» w i2) ∧ («소규모도시공원조성» w x i2) ∧ («면적10만제곱미터이하» w i2 i2))))
+    cond := fun w (x, i, c) => ((∃ y : Entity, ((«도시군기본계획» w y x) ∧ («□사항포함» (.ref "L001813.A6") w c y) ∧ (Sym.evaluative2 "별도의 공원녹지기본계획을 수립할 필요가 없다고 인정하는 경우" "L001813.A5.P3.I1" w c y))) ∨ (∃ d : Entity, ((«훼손지복구계획» w d) ∧ («도시공원설치» w x i) ∧ Sym.«대상» w d i)) ∨ (∃ i2 : Entity, ((«도시공원» w i2) ∧ («소규모도시공원조성» w x i2) ∧ («면적□» (.bound .le (.amount (mkRat 100000 1) "㎡")) w i2 i2))))
     --| 행위: 수립 (e 는 공원녹지기본계획을 수립하는 행위)
     act := fun w (x, i, c) => ¬ (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -1658,7 +1645,7 @@ def A8.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 의견청취 (e 는 지방의회 의견청취 절차, c 는 그 절차)
     cond := fun w (x, g, d) => (∃ g : Entity, («의견청취» w g x))
     --| 행위: 의견제시 (e 는 관계 행정기관의 장이 시·도지사에게 의견을 제시하는 행위), 30일이내 (30일 이내)
-    act := fun w (x, g, d) => (∃ e : Entity, ((«의견제시» w e d) ∧ Sym.«행위자» w e x ∧ (Sym.timely "30일 이내" "L001813.A8.P3" w g e)))
+    act := fun w (x, g, d) => (∃ e : Entity, ((«의견제시» w e d) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 30 }) w g e)))
     --| 면제: 특별한사유 (x 는 특별한 사유)
     exempt := fun w (x, g, d) => (∃ r : Entity, (OT.evaluative "특별한 사유" "L001813.A9.P3" w r)) }
 
@@ -1765,7 +1752,7 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공원녹지기본계획수립권자 (x 는 공원녹지기본계획을 수립하여야 하는 자)
     subject := fun w (x, c, e) => («공원녹지기본계획수립권자» w x)
     --| 조건: 공원녹지기본계획 (x 는 도시지역 공원녹지의 확충·관리·이용 방향을 제시하는 10년 단위 기본계획), 관할구역 (관할구역 r 은 수립권자 x 의 관할구역이다), 5년주기 (사건 e 가 5년마다 반복되는 기한)
-    cond := fun w (x, c, e) => (∃ r : Entity, ((«공원녹지기본계획» w c) ∧ («관할구역» w r x) ∧ («5년주기» w e)))
+    cond := fun w (x, c, e) => (∃ r : Entity, ((«공원녹지기본계획» w c) ∧ («관할구역» w r x) ∧ («□주기» (.period { years := 5 }) w e)))
     --| 행위: 타당성 (c 의 타당성 t 이다), 재검토 (사건 e 에서 x 가 c 의 타당성을 전반적으로 재검토한다), 정비 (사건 e 에서 x 가 c 를 정비한다)
     act := fun w (x, c, e) => (∃ t : Entity, ((«타당성» w t c) ∧ («재검토» w e x c) ∧ («정비» w e x c))) }
 
@@ -2018,7 +2005,7 @@ def A17.N1 : NormB (Entity × Entity) :=
     --| 주체: 도시공원결정 (x 는 도시공원의 설치에 관한 도시ㆍ군관리계획결정)
     subject := fun w (d, e) => («도시공원결정» w d)
     --| 조건: 고시 (사건 e 로 대상 c 를 고시한다), 결정고시경과 (결정 d 의 고시일부터 기간 n 이 지났다), 공원조성계획고시 (x 는 공원조성계획의 고시)
-    cond := fun w (d, e) => ((«고시» w e d) ∧ (∃ auto19 : Entity, ((«10년» w auto19) ∧ («결정고시경과» w d auto19))) ∧ ¬ («공원조성계획고시» w d))
+    cond := fun w (d, e) => ((«고시» w e d) ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.period { years := 10 })) ∧ («결정고시경과» w d auto19))) ∧ ¬ («공원조성계획고시» w d))
     --| 행위: 효력상실 (사건 e 로 결정 x 의 효력이 상실된다)
     act := fun w (d, e) => («효력상실» w e d) }
 
@@ -2030,7 +2017,7 @@ def A17.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국유지또는공유지 (x 는 도시공원 부지 중 국유지 또는 공유지), 공원조성계획고시 (x 는 공원조성계획의 고시)
     subject := fun w (x, d, i) => ((«국유지또는공유지» w i) ∧ («공원조성계획고시» w d))
     --| 조건: 결정고시경과 (결정 d 의 고시일부터 기간 n 이 지났다), 사업시행 (사건 e 로 부지 i 에 사업이 시행된다)
-    cond := fun w (x, d, i) => (∃ e : Entity, ((∃ auto20 : Entity, ((«30년» w auto20) ∧ («결정고시경과» w d auto20))) ∧ ¬ («사업시행» w e i)))
+    cond := fun w (x, d, i) => (∃ e : Entity, ((∃ auto20 : Entity, ((Quantity.denotes w auto20 (.period { years := 30 })) ∧ («결정고시경과» w d auto20))) ∧ ¬ («사업시행» w e i)))
     --| 행위: 효력상실 (사건 e 로 결정 x 의 효력이 상실된다)
     act := fun w (x, d, i) => (∃ e : Entity, («효력상실» w e d))
     --| 면제: 국토교통부장관 (x 는 국토교통부장관), 기능유지불가공고 (국토교통부장관 x 가 부지 i 의 기능을 유지할 수 없다고 공고한다)
@@ -2046,7 +2033,7 @@ def A17.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 효력상실예상 (x 는 효력이 상실될 것으로 예상되는 국유지 또는 공유지)
     cond := fun w (x, d, t) => («효력상실예상» w d)
     --| 행위: 연장 (사건 e 로 결정 d 의 효력을 연장한다)
-    act := fun w (x, d, t) => (∃ e : Entity, ((«연장» w e d) ∧ Sym.«행위자» w e x ∧ (∃ auto21 : Entity, ((«10년이내» w auto21) ∧ («연장기간» w t auto21))))) }
+    act := fun w (x, d, t) => (∃ e : Entity, ((«연장» w e d) ∧ Sym.«행위자» w e x ∧ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.bound .le (.period { years := 10 }))) ∧ («연장기간» w t auto21))))) }
 
 --| 도시공원 및 녹지 등에 관한 법률 · L001813.A17.P4 · 규범 N4 (obligation)
 --| 대통령령 위임 절차는 delegated 로 처리
@@ -2144,7 +2131,7 @@ def A19.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, e) => («관할지자체장» w x)
     --| 조건: 공원시설설치 (사건 e 로 x 가 공원시설 y 를 설치한다)
-    cond := fun w (x, y, e) => (∃ e0 : Entity, ((«공원시설설치» w e0 y) ∧ Sym.«행위자» w e0 x ∧ («제5항에따른설치» w e0)))
+    cond := fun w (x, y, e) => (∃ e0 : Entity, ((«공원시설설치» w e0 y) ∧ Sym.«행위자» w e0 x ∧ («□에따른설치» (.ref "L001813.A19.P5") w e0)))
     --| 행위: 공원조성계획변경 (사건 e 로 x 가 공원조성계획 y 를 변경한다), 공원시설반영 (사건 e 로 x 가 공원시설 설치 내용 y 를 계획에 반영한다)
     act := fun w (x, y, e) => (∃ e : Entity, ((«공원조성계획변경» w e x) ∧ («공원시설반영» w e y) ∧ («시일내» w e))) }
 
@@ -2686,7 +2673,7 @@ def A29.N2 : NormB (Entity × Entity) :=
     --| 주체: 관할 (x (법원) 는 사건 y 를 관할한다), 도시자연공원구역 (x 는 도시자연공원구역)
     subject := fun w (x, i) => (∃ e : Entity, (∃ b : Entity, ((«관할기관» w b) ∧ (∃ auto28 : Entity, ((«도시자연공원구역» w auto28) ∧ («관할» w b auto28))) ∧ Sym.«행위자» w e b)))
     --| 조건: 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 매수대상토지 (x 는 도시자연공원구역 토지로서 종래 용도 사용이 불가능하거나 효용이 현저히 감소된 토지), 제3항기준충족 (토지가 제3항 기준에 해당함)
-    cond := fun w (x, i) => (∃ e : Entity, ((«청구» w e) ∧ Sym.«대상» w e i ∧ («매수대상토지» w i) ∧ (OT.evaluative "제3항에 따른 기준에 해당" "L001813.A29.P2" w i)))
+    cond := fun w (x, i) => (∃ e : Entity, ((«청구» w e) ∧ Sym.«대상» w e i ∧ («매수대상토지» w i) ∧ («□기준충족» (.ref "L001813.A29.P3") w i)))
     --| 행위: 매수 (e 는 매수대상토지 i 를 매수하는 행위)
     act := fun w (x, i) => (∃ e : Entity, ((«매수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -3173,7 +3160,7 @@ def A49_2.N9 : NormB (Entity) :=
     --| 조건: -
     cond := fun w z => True
     --| 행위: 존속기간 (위원회 x 가 존속하는 기간 (이 법 시행일부터 5년))
-    act := fun w z => (∃ auto36 : Entity, ((«5년» w auto36) ∧ («존속기간» w z auto36))) }
+    act := fun w z => (∃ auto36 : Entity, ((Quantity.denotes w auto36 (.period { years := 5 })) ∧ («존속기간» w z auto36))) }
 
 --| 도시공원 및 녹지 등에 관한 법률 · L001813.A50.P1.I1 · 규범 N1 (permission)
 --| 법 조문은 시ㆍ도도시공원위원회가 조언하는 기능을 열거함; 행위자 결속은 암묵적
@@ -3311,7 +3298,8 @@ def A56.P1 : SanctionB :=
     --| 부과 요건: 과태료처분청 (x 는 과태료를 부과·징수하는 특별시장·광역시장·특별자치시장·특별자치도지사·시장 또는 군수이다), 신고하지않음 (x 는 제40조제3항에 따른 신고를 하지 아니하였다), 신고금액초과징수 (x 는 신고한 금액을 초과하여 입장료를 징수하였다)
     trigger := fun w x => (∃ b : Entity, ((«과태료처분청» w b) ∧ ((«신고하지않음» w b) ∨ («신고금액초과징수» w b))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 도시공원 및 녹지 등에 관한 법률 · L001813.A56.P2 · 과태료 (필수, 특별시장·광역시장·특별자치시장·특별자치도지사·시장 또는 군수)
 def A56.P2 : SanctionB :=
@@ -3321,7 +3309,8 @@ def A56.P2 : SanctionB :=
     --| 부과 요건: 과태료처분청 (x 는 과태료를 부과·징수하는 특별시장·광역시장·특별자치시장·특별자치도지사·시장 또는 군수이다), 금지행위 (x 는 제49조제1항제2호부터 제6호까지 및 같은 조 제2항 각 호에 해당하는 금지행위를 하였다)
     trigger := fun w x => (∃ b : Entity, ((«과태료처분청» w b) ∧ («금지행위» w b)))
     capOk := fun w x m => (True → m ≤ 100000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 100000)))] }
 
 --| 도시공원 및 녹지 등에 관한 법률 · L001813 · 간주 «허가를 받은 것»
 def A27.P5 : Deeming :=

@@ -1009,7 +1009,8 @@ def A23.P1 : SanctionB :=
     --| 부과 요건: 처분불이행 (x 가 처분 y 에 따르지 아니함)
     trigger := fun w x => (∃ y : Entity, («처분불이행» w x y))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 차산업 발전 및 차문화 진흥에 관한 법률 · L012236.A23.P2 · 과태료 (필수, 농림축산식품부장관)
 def A23.P2 : SanctionB :=
@@ -1019,6 +1020,7 @@ def A23.P2 : SanctionB :=
     --| 부과 요건: 조사거부 (x 가 사건 e 의 조사·열람·수거를 정당한 사유 없이 거부·방해·기피함), 정당한사유 (정당한 사유)
     trigger := fun w x => (∃ e : Entity, ((«조사거부» w e x) ∧ ¬ (OT.evaluative "정당한 사유" "L012236.A8.P4.I4" w e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L012236

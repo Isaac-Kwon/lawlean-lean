@@ -16,5 +16,21 @@
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "노동조합및노동관계조정법": {
+   "decl": "14 14",
+   "uses": []
+  },
+  "조합": {
+   "decl": "10 10",
+   "uses": []
+  },
+  "폐지": {
+   "decl": "12 12",
+   "uses": [
+    "A0.N1 act 21 26"
+   ]
+  }
+ }
 }

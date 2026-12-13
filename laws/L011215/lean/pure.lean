@@ -76,7 +76,6 @@ opaque Iuisincheongja : World → Entity → Prop
 opaque Iuiedaehangyeoljeong : World → Entity → Entity → Prop
 opaque Ijeon : World → Entity → Prop
 opaque Jeomyuja1 : World → Entity → Prop
-opaque Je1hanggyeoljeong : World → Entity → Prop
 opaque Jegong1 : World → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Jonjae : World → Entity → Entity → Prop
@@ -99,6 +98,11 @@ opaque Poham : World → Entity → Prop
 opaque Pyojibuchak1 : World → Entity → Prop
 opaque Pidambochaegwon2 : World → Entity → Entity → Prop
 opaque Hyeonhwangjosayogugeobu1 : World → Entity → Prop
+
+opaque QGyeoljeong : Quantity.Value → World → Entity → Prop
+opaque QGijaesahang : Quantity.Value → World → Entity → Prop
+opaque QIuisincheong : Quantity.Value → World → Entity → Prop
+opaque GyeonggwagiganQ : Quantity.Value → World → Entity → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -324,8 +328,6 @@ opaque Silhaengchwideuk : World → Entity → Entity → Entity → Prop
 
 opaque Sanghwancheonggu : World → Entity → Entity → Entity → Prop
 
-opaque Minbeop203jo : World → Entity → Entity → Prop
-
 opaque Jeomyu : World → Entity → Entity → Prop
 
 opaque Jeomyuja : World → Entity → Entity → Prop
@@ -399,8 +401,6 @@ opaque Byeonjegi : World → Entity → Entity → Prop
 opaque Myeolsilhwesonyeomryeo : World → Entity → Prop
 
 opaque Gachigeupgamuryeo : World → Entity → Prop
-
-opaque Gyeonggwagigan1gaewol : World → Entity → Entity → Prop
 
 opaque Tongjinaeyong : World → Entity → Entity → Prop
 
@@ -708,8 +708,6 @@ opaque Sincheongseogijae : World → Entity → Entity → Prop
 
 opaque Gimyeongnalinttoneunseomyeong : World → Entity → Entity → Prop
 
-opaque Je47jogijaesahang : World → Entity → Prop
-
 opaque Daeriingijae : World → Entity → Entity → Prop
 
 opaque Deunggipiljeongbogirok : World → Entity → Prop
@@ -919,8 +917,6 @@ opaque Saejeunggeobangbeop : World → Entity → Prop
 opaque Geungeoro : World → Entity → Entity → Prop
 
 opaque Iuisincheong : World → Entity → Prop
-
-opaque Je53joiuisincheong : World → Entity → Prop
 
 opaque Iui : World → Entity → Prop
 
@@ -1294,7 +1290,7 @@ def A23.N2 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e, y) => (Dambogwonja w x)
     cond := fun w (x, e, y) => ((Tongji w e) ∧ Sym.Actor w e x)
-    act := fun w (x, e, y) => (Gyeonggwagigan1gaewol w e y)
+    act := fun w (x, e, y) => (GyeonggwagiganQ (.period { months := 1 }) w e y)
     exempt := fun w (x, e, y) => (∃ i : Entity, ((Myeolsilhwesonyeomryeo w i) ∨ (Gachigeupgamuryeo w i))) }
 
 def A23.N3 : NormB (Entity × Entity) :=
@@ -1657,7 +1653,7 @@ def A43.N2 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, s) => (Sincheongin w x)
     cond := fun w (x, s) => (Sincheongseo w s)
-    act := fun w (x, s) => (Je47jogijaesahang w s) }
+    act := fun w (x, s) => (QGijaesahang (.ref "L011215.A47") w s) }
 
 def A43.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L011215.A43.P2.I2"
@@ -1830,7 +1826,7 @@ def A54.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011215.A54"
     kind := .prohibition
     subject := fun w (x, a, c) => (Iuisincheongja w x)
-    cond := fun w (x, a, c) => ((Je53joiuisincheong w a) ∧ Sym.Actor w a x ∧ ((Saesasil w c) ∨ (Saejeunggeobangbeop w c)) ∧ (Geungeoro w c a))
+    cond := fun w (x, a, c) => ((QIuisincheong (.ref "L011215.A53") w a) ∧ Sym.Actor w a x ∧ ((Saesasil w c) ∨ (Saejeunggeobangbeop w c)) ∧ (Geungeoro w c a))
     act := fun w (x, a, c) => False }
 
 def A55.N1 : NormB (Entity × Entity) :=
@@ -1879,7 +1875,7 @@ def A56.N3 : NormB (Entity × Entity) :=
   { src := "L011215.A56.P2"
     kind := .permission
     subject := fun w (x, d) => (Dangsaja1 w x)
-    cond := fun w (x, d) => ((Gyeoljeong w d) ∧ (Je1hanggyeoljeong w d))
+    cond := fun w (x, d) => ((Gyeoljeong w d) ∧ (QGyeoljeong (.ref "L011215.A56.P1") w d))
     act := fun w (x, d) => (∃ e : Entity, ((Hanggo w e) ∧ Sym.Actor w e x ∧ Sym.Object w e d ∧ (∃ auto1 : Entity, ((Bisongsageonjeolchabeop w auto1) ∧ (Bangsik w e auto1))))) }
 
 def A57.N1 : NormB (Entity × Entity) :=

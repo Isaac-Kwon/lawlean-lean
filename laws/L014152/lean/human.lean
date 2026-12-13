@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014152
 open Lawlean Lawlean.Sym
 
-opaque «1년이내» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «30일이내» : World → Entity → Prop
 opaque «간사위원» : World → Entity → Prop
 opaque «감축목표/1» : World → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
@@ -142,9 +139,6 @@ opaque «정책반영/1» : World → Entity → Prop
 opaque «정책수립반영/1» : World → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제1항목표» : World → Entity → Prop
-opaque «제3항제출» : World → Entity → Prop
-opaque «제4항제2호위원» : World → Entity → Prop
 opaque «제고/1» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -191,6 +185,11 @@ opaque «확보/1» : World → Entity → Prop
 opaque «확충» : World → Entity → Entity → Prop
 opaque «활용» : World → Entity → Entity → Prop
 opaque «회의에속함» : World → Entity → Entity → Prop
+
+opaque «□목표» : Quantity.Value → World → Entity → Prop
+opaque «□위원» : Quantity.Value → World → Entity → Prop
+opaque «□제출» : Quantity.Value → World → Entity → Prop
+opaque «계획기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «기후위기영향» : World → Entity → Prop
 
@@ -371,8 +370,6 @@ opaque «관계전문가이해관계자» : World → Entity → Prop
 opaque «공청회개최» : World → Entity → Prop
 
 opaque «시도계획수립» : World → Entity → Entity → Prop
-
-opaque «계획기간10년» : World → Entity → Prop
 
 opaque «계획항목» : World → Entity → Entity → Prop
 
@@ -1332,8 +1329,6 @@ def «표준화등필요사항».delegated : Delegated Unit :=
 opaque «구매의무기관» : World → Entity → Prop
 def «구매의무기관».delegated : Delegated Unit :=
   { src := "L014152.A60.P2", instrument := "대통령령", what := "구매의무화 대상이 되는 공공기관 등 기관의 범위" }
-
-opaque «국가표준기본법제3조제2호» : World → Entity → Prop
 
 opaque «상호» : World → Entity → Entity → Prop
 
@@ -2653,7 +2648,7 @@ def A11.N1 : NormB (Entity × Entity) :=
     --| 조건: 시도계획 (x 는 시·도계획이다)
     cond := fun w (x, p) => («시도계획» w p)
     --| 행위: 시도계획수립 (사건 e 에서 시·도지사 x 가 계획 p 를 수립·시행한다), 계획기간10년 (계획 p 의 계획기간이 10년이다)
-    act := fun w (x, p) => (∃ e : Entity, ((«시도계획수립» w e p) ∧ Sym.«행위자» w e x ∧ («계획기간10년» w p) ∧ Sym.«대상» w e p)) }
+    act := fun w (x, p) => (∃ e : Entity, ((«시도계획수립» w e p) ∧ Sym.«행위자» w e x ∧ («계획기간□» (.period { years := 10 }) w p) ∧ Sym.«대상» w e p)) }
 
 --| 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본법 · L014152.A11.P2.I1 · 규범 N2 (obligation)
 def A11.N2 : NormB (Entity × Entity × Entity) :=
@@ -3128,7 +3123,7 @@ def A15.N9 : NormB (Entity) :=
     --| 주체: 위원 (y 는 위원회의 위원 x)
     subject := fun w x => («위원/1» w x)
     --| 조건: -
-    cond := fun w x => («제4항제2호위원» w x)
+    cond := fun w x => («□위원» (.ref "L014152.A15.P4.I2") w x)
     --| 행위: -
     act := fun w x => True }
 
@@ -3431,7 +3426,7 @@ def A19_3.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 임기 (위원 y 의 임기는 2년이다 (x 는 위원))
-    act := fun w y => (∃ auto13 : Entity, ((«2년» w auto13) ∧ («임기» w y auto13))) }
+    act := fun w y => (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { years := 2 })) ∧ («임기» w y auto13))) }
 
 --| 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본법 · L014152.A19_3.P5 · 규범 N6 (permission)
 def A19_3.N6 : NormB (Entity) :=
@@ -3440,7 +3435,7 @@ def A19_3.N6 : NormB (Entity) :=
     --| 주체: 위원 (y 는 위원회의 위원 x)
     subject := fun w y => («위원/1» w y)
     --| 조건: 임기 (위원 y 의 임기는 2년이다 (x 는 위원))
-    cond := fun w y => (∃ auto14 : Entity, ((«2년» w auto14) ∧ («임기» w y auto14)))
+    cond := fun w y => (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { years := 2 })) ∧ («임기» w y auto14)))
     --| 행위: 연임가능 (x 는 연임할 수 있는 위원이다)
     act := fun w y => («연임가능» w y) }
 
@@ -3833,7 +3828,7 @@ def A27.N5 : NormB (Entity × Entity) :=
     --| 주체: 관리업체 (정부가 지정한 배출업체)
     subject := fun w (x, y) => («관리업체» w x)
     --| 조건: -
-    cond := fun w (x, y) => ((«목표» w y) ∧ («제1항목표» w y))
+    cond := fun w (x, y) => ((«목표» w y) ∧ («□목표» (.ref "L014152.A27.P1") w y))
     --| 행위: 목표준수 (x 가 목표 y 를 준수함)
     act := fun w (x, y) => («목표준수» w x y) }
 
@@ -3877,7 +3872,7 @@ def A27.N9 : NormB (Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, r) => («정부» w x)
     --| 조건: 명세서 (x 는 온실가스 배출량 명세서), 등록부 (x 는 명세서를 바탕으로 작성된 등록부)
-    cond := fun w (x, r) => (∃ m : Entity, ((«명세서» w m) ∧ («제3항제출» w m) ∧ («등록부» w r) ∧ («바탕» w r m)))
+    cond := fun w (x, r) => (∃ m : Entity, ((«명세서» w m) ∧ («□제출» (.ref "L014152.A27.P3") w m) ∧ («등록부» w r) ∧ («바탕» w r m)))
     --| 행위: 작성 (e 는 개체 y 의 작성 행위)
     act := fun w (x, r) => (∃ e : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ («체계적» w e))) }
 
@@ -3923,7 +3918,7 @@ def A27.N13 : NormB (Entity × Entity × Entity) :=
     --| 조건: 관리업체 (정부가 지정한 배출업체)
     cond := fun w (x, y, e) => (∃ d : Entity, ((«관리업체» w y) ∧ («비공개요청받음» w x y) ∧ («요청일» w x y d)))
     --| 행위: 결과 (x 는 정보·통계 분석·검증의 결과), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, e) => (∃ e : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto21 : Entity, ((«결과» w auto21) ∧ Sym.«내용» w e auto21)) ∧ (∃ auto22 : Entity, ((«30일이내» w auto22) ∧ («기간/2» w e auto22))))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto21 : Entity, ((«결과» w auto21) ∧ Sym.«내용» w e auto21)) ∧ (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.bound .le (.period { days := 30 }))) ∧ («기간/2» w e auto22))))) }
 
 --| 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본법 · L014152.A27.P6 · 규범 N14 (power)
 def A27.N14 : NormB (Entity × Entity × Entity) :=
@@ -3934,7 +3929,7 @@ def A27.N14 : NormB (Entity × Entity × Entity) :=
     --| 조건: 관리업체 (정부가 지정한 배출업체), 감축실적미달 (업체 x 의 감축 실적이 목표 y 에 미달함)
     cond := fun w (x, y, a) => ((«관리업체» w y) ∧ («감축실적미달» w y a))
     --| 행위: 명령 (x 는 명령 (재판장·수명법관 등의 재판)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, a) => (∃ e : Entity, ((«명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto23 : Entity, ((«개선» w auto23) ∧ Sym.«대상» w e auto23)) ∧ (∃ auto24 : Entity, ((«1년이내» w auto24) ∧ («기간/2» w e auto24))))) }
+    act := fun w (x, y, a) => (∃ e : Entity, ((«명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto23 : Entity, ((«개선» w auto23) ∧ Sym.«대상» w e auto23)) ∧ (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.bound .le (.period { years := 1 }))) ∧ («기간/2» w e auto24))))) }
 
 --| 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본법 · L014152.A27.P6 · 규범 N15 (obligation)
 def A27.N15 : NormB (Entity × Entity) :=

@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "기한30일",
+   "owner": "A12.N1",
+   "src": "L010486.A12.P1",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

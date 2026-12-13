@@ -1,0 +1,531 @@
+{
+ "counts": {
+  "ordinal": 2,
+  "ref_unresolved": 10,
+  "typed": 20,
+  "typed_denotes": 6,
+  "typed_generic": 13,
+  "typed_span": 1,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "은행법제37조제1항",
+   "owner": "def:적용예외법률",
+   "src": "L002048.A22.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001549.A37.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "보험업법제106조",
+   "owner": "def:적용예외법률",
+   "src": "L002048.A22.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001532.A106"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "자본시장법제344조",
+   "owner": "def:적용예외법률",
+   "ref": {
+    "art": 344,
+    "law_unresolved": true
+   },
+   "src": "L002048.A22.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제11조",
+   "owner": "A8.N1",
+   "src": "L002048.A8.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002048.A11"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제8조제1항",
+   "owner": "A8.N1",
+   "src": "L002048.A8.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002048.A8.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항",
+   "owner": "A8.N2",
+   "src": "L002048.A8.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002048.A8.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "3월마다1회이상",
+   "owner": "A13.N2",
+   "src": "L002048.A13.P2",
+   "status": "typed",
+   "stem": "□마다□",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    },
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "보고주기6월",
+   "owner": "A15.N1",
+   "reason": "digits not understood: '6'",
+   "src": "L002048.A15.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "매년1회이상",
+   "owner": "A15.N3",
+   "src": "L002048.A15.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "독점규제법제18조1항1호",
+   "owner": "A23.N1",
+   "ref": {
+    "art": 18,
+    "item": 1,
+    "law_unresolved": true,
+    "para": 1
+   },
+   "src": "L002048.A23",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "독점규제법제18조1항2호",
+   "owner": "A23.N1",
+   "ref": {
+    "art": 18,
+    "item": 2,
+    "law_unresolved": true,
+    "para": 1
+   },
+   "src": "L002048.A23",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "독점규제법제18조2항",
+   "owner": "A23.N1",
+   "ref": {
+    "art": 18,
+    "law_unresolved": true,
+    "para": 2
+   },
+   "src": "L002048.A23",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "회일3주전",
+   "owner": "A24.N2",
+   "src": "L002048.A24.P2",
+   "status": "typed",
+   "stem": "회일□전",
+   "values": [
+    {
+     "t": "period",
+     "weeks": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "보고기한30일이내",
+   "owner": "A29.N1",
+   "src": "L002048.A29",
+   "status": "typed",
+   "stem": "보고기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제28조제3호사유",
+   "owner": "A30.N1",
+   "src": "L002048.A30.P1",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002048.A28.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제28조제4호사유",
+   "owner": "A30.N1",
+   "src": "L002048.A30.P1",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002048.A28.I4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제28조제1호사유",
+   "owner": "A30.N2",
+   "src": "L002048.A30.P2",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002048.A28.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제28조제2호사유",
+   "owner": "A30.N2",
+   "src": "L002048.A30.P2",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002048.A28.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제28조제5호사유",
+   "owner": "A30.N3",
+   "src": "L002048.A30.P3",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002048.A28.I5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제28조제6호사유",
+   "owner": "A30.N4",
+   "src": "L002048.A30.P4",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002048.A28.I6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제28조제7호사유",
+   "owner": "A30.N4",
+   "src": "L002048.A30.P4",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002048.A28.I7"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "2주이내",
+   "owner": "A33.N2",
+   "src": "L002048.A33.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "weeks": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "신고기간1월이상",
+   "owner": "A36.N2",
+   "src": "L002048.A36",
+   "status": "typed",
+   "stem": "신고기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "해산일부터2주이내",
+   "owner": "A39.N1",
+   "src": "L002048.A39.P1",
+   "status": "typed",
+   "stem": "해산일부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "weeks": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "timely",
+   "name": "승인기한3월",
+   "owner": "A41.N4",
+   "reason": "digits not understood: '3'",
+   "src": "L002048.A41.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "자기또는제3자이익",
+   "owner": "A44.N3",
+   "src": "L002048.A44.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제19조거래",
+   "owner": "A51.N2",
+   "src": "L002048.A51.P2",
+   "status": "typed",
+   "stem": "□거래",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002048.A19"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자보관자산",
+   "owner": "A51.N3",
+   "src": "L002048.A51.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "상법제19조",
+   "owner": "A60.N2",
+   "ref": {
+    "art": 19,
+    "law_unresolved": true
+   },
+   "src": "L002048.A60.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "상법제289조제2항",
+   "owner": "A60.N2",
+   "ref": {
+    "art": 289,
+    "law_unresolved": true,
+    "para": 2
+   },
+   "src": "L002048.A60.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "상법제335조",
+   "owner": "A60.N2",
+   "ref": {
+    "art": 335,
+    "law_unresolved": true
+   },
+   "src": "L002048.A60.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "상법제335조의2",
+   "owner": "A60.N2",
+   "ref": {
+    "art": 335,
+    "branch": 2,
+    "law_unresolved": true
+   },
+   "src": "L002048.A60.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "상법제335조의7",
+   "owner": "A60.N2",
+   "ref": {
+    "art": 335,
+    "branch": 7,
+    "law_unresolved": true
+   },
+   "src": "L002048.A60.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "상법제415조의2",
+   "owner": "A60.N2",
+   "ref": {
+    "art": 415,
+    "branch": 2,
+    "law_unresolved": true
+   },
+   "src": "L002048.A60.P2",
+   "status": "ref_unresolved"
+  }
+ ]
+}

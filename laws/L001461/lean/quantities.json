@@ -1,0 +1,219 @@
+{
+ "counts": {
+  "ceilings_agree": 3,
+  "typed": 7,
+  "typed_denotes": 1,
+  "typed_generic": 6
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A47.P1.I1",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L001461.A47.P1.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A47.P1.I2",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L001461.A47.P1.I2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A47.P2",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L001461.A47.P2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제38조이하설립조문",
+   "owner": "def:윤리경영기관",
+   "src": "L001461.A43.P1",
+   "status": "typed",
+   "stem": "□이하설립조문",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001461.A38"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1개월",
+   "owner": "A17_2.N5",
+   "src": "L001461.A17_2.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11조대상",
+   "owner": "A27.N2",
+   "src": "L001461.A27.P2",
+   "status": "typed",
+   "stem": "□대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001461.A11"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제45조1호기관",
+   "owner": "A46.N1",
+   "src": "L001461.A46",
+   "status": "typed",
+   "stem": "□기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001461.A45.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제45조2호기관",
+   "owner": "A46.N1",
+   "src": "L001461.A46",
+   "status": "typed",
+   "stem": "□기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001461.A45.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제45조1호기관",
+   "owner": "A46.N1",
+   "src": "L001461.A46",
+   "status": "typed",
+   "stem": "□기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001461.A45.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제45조2호기관",
+   "owner": "A46.N1",
+   "src": "L001461.A46",
+   "status": "typed",
+   "stem": "□기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001461.A45.I2"
+    }
+   ]
+  }
+ ]
+}

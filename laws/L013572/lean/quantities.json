@@ -1,0 +1,139 @@
+{
+ "counts": {
+  "typed": 6,
+  "typed_generic": 4,
+  "typed_span": 2,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "전체위원3분의1초과",
+   "owner": "A7.N11",
+   "src": "L013572.A7.P3",
+   "status": "typed",
+   "stem": "전체위원□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "den": 3,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "전체위원3분의1초과",
+   "owner": "A7.N11",
+   "src": "L013572.A7.P3",
+   "status": "typed",
+   "stem": "전체위원□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "den": 3,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "최대5년",
+   "owner": "A12_2.N3",
+   "src": "L013572.A12_2.P3",
+   "status": "typed",
+   "stem": "최대□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "7일이내",
+   "owner": "A15.N6",
+   "src": "L013572.A15.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 7,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "60일이내",
+   "owner": "A36.N3",
+   "src": "L013572.A36.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "자격정지10년이하",
+   "owner": "A61.N1",
+   "src": "L013572.A61",
+   "status": "typed",
+   "stem": "자격정지□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "형법129to132적용",
+   "owner": "A52",
+   "reason": "digits not understood: '129to132'",
+   "src": "L013572.A52",
+   "status": "unparsed"
+  }
+ ]
+}

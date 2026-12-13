@@ -1,0 +1,82 @@
+{
+ "counts": {
+  "ref_unresolved": 2,
+  "typed": 3,
+  "typed_denotes": 1,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제1호",
+   "owner": "A13.N3",
+   "ref": {
+    "item": 1
+   },
+   "src": "L013476.A13.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1호",
+   "owner": "A13.N4",
+   "ref": {
+    "item": 1
+   },
+   "src": "L013476.A13.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A20.N2",
+   "src": "L013476.A20.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항조사",
+   "owner": "A36.N2",
+   "src": "L013476.A36.P2",
+   "status": "typed",
+   "stem": "□조사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013476.A36.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항요건충족",
+   "owner": "A43.N3",
+   "src": "L013476.A43.P2",
+   "status": "typed",
+   "stem": "□요건충족",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013476.A43.P1"
+    }
+   ]
+  }
+ ]
+}

@@ -5,12 +5,20 @@
    "term": "<<1급전문요원상시근무>>"
   },
   {
-   "ident": "T2gaewolmada",
-   "term": "<<2개월마다>>"
-  },
-  {
    "ident": "T2geupjeonmunyowonsangsigeunmu",
    "term": "<<2급전문요원상시근무>>"
+  },
+  {
+   "ident": "QGaechoe",
+   "term": "<<□개최>>"
+  },
+  {
+   "ident": "QMada",
+   "term": "<<□마다>>"
+  },
+  {
+   "ident": "QYogeon",
+   "term": "<<□요건>>"
   },
   {
    "ident": "Gajok",
@@ -61,8 +69,8 @@
    "term": "<<거부/3>>"
   },
   {
-   "ident": "Geobugigan72sigan",
-   "term": "<<거부기간72시간>>"
+   "ident": "GeobugiganQ",
+   "term": "<<거부기간□>>"
   },
   {
    "ident": "Geobusayu",
@@ -429,10 +437,6 @@
    "term": "<<규모제한>>"
   },
   {
-   "ident": "Geunroja300myeongisangsayongsaeopjang",
-   "term": "<<근로자300명이상사용사업장>>"
-  },
-  {
    "ident": "Geumgo",
    "term": "<<금고>>"
   },
@@ -457,12 +461,12 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan1nyeoninae",
-   "term": "<<기간1년이내>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
-   "ident": "Gigan2gaewolmada",
-   "term": "<<기간2개월마다>>"
+   "ident": "GiganQMada",
+   "term": "<<기간□마다>>"
   },
   {
    "ident": "Giganyeonjang",
@@ -1789,10 +1793,6 @@
    "term": "<<원칙>>"
   },
   {
-   "ident": "Wol1hoeisanggaechoe",
-   "term": "<<월1회이상개최>>"
-  },
-  {
    "ident": "Wiban",
    "term": "<<위반>>"
   },
@@ -1865,8 +1865,8 @@
    "term": "<<위탁계약해지>>"
   },
   {
-   "ident": "Witakgigan5nyeon",
-   "term": "<<위탁기간5년>>"
+   "ident": "WitakgiganQ",
+   "term": "<<위탁기간□>>"
   },
   {
    "ident": "Witakdaesangbeopindeung",
@@ -1905,8 +1905,8 @@
    "term": "<<유기>>"
   },
   {
-   "ident": "Yuhyogigan30il",
-   "term": "<<유효기간30일>>"
+   "ident": "YuhyogiganQ",
+   "term": "<<유효기간□>>"
   },
   {
    "ident": "Eunggeupipwon",
@@ -1947,10 +1947,6 @@
   {
    "ident": "Uiryogigwaninjeung",
    "term": "<<의료기관인증>>"
-  },
-  {
-   "ident": "Uiryobeop21jo3hang2hoyogeon",
-   "term": "<<의료법21조3항2호요건>>"
   },
   {
    "ident": "Uiryobeopjeokyong",
@@ -2025,8 +2021,8 @@
    "term": "<<일부>>"
   },
   {
-   "ident": "Imgi2nyeonyeonimganeung",
-   "term": "<<임기2년연임가능>>"
+   "ident": "ImgiQYeonimganeung",
+   "term": "<<임기□연임가능>>"
   },
   {
    "ident": "Immyeong",
@@ -2787,14 +2783,6 @@
   {
    "ident": "Jeongham",
    "term": "<<정함>>"
-  },
-  {
-   "ident": "Je59jomyeongryeongbulihaeng",
-   "term": "<<제59조명령불이행>>"
-  },
-  {
-   "ident": "Je66jomyeongryeongbulihaeng",
-   "term": "<<제66조명령불이행>>"
   },
   {
    "ident": "Jegong",

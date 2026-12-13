@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001445
 open Lawlean Lawlean.Sym
 
-opaque «30일이내» : World → Entity → Entity → Prop
 opaque «감리업무위임/3» : World → Entity → Entity → Entity → Prop
 opaque «감리원인정/1» : World → Entity → Prop
 opaque «감리하게» : World → Entity → Prop
@@ -126,6 +125,9 @@ opaque «합의» : World → Entity → Prop
 opaque «해임/1» : World → Entity → Prop
 opaque «해임신고/1» : World → Entity → Prop
 opaque «효율적활용» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□정지기간» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -1189,10 +1191,6 @@ def «과징금금액».delegated : Delegated Unit :=
 
 opaque «과징금징수» : World → Entity → Entity → Prop
 
-opaque «제65조사유» : World → Entity → Prop
-
-opaque «제66조1항사유» : World → Entity → Prop
-
 opaque «이해관계인» : World → Entity → Prop
 
 opaque «사유신고» : World → Entity → Entity → Prop
@@ -1210,8 +1208,6 @@ opaque «성명사용용역공사» : World → Entity → Entity → Prop
 opaque «경력수첩대여» : World → Entity → Entity → Prop
 
 opaque «업무정지명령» : World → Entity → Entity → Prop
-
-opaque «1년이내정지기간» : World → Entity → Prop
 
 opaque «인정취소» : World → Entity → Entity → Prop
 
@@ -1423,7 +1419,7 @@ def «법정지급» : World → Entity → Entity → Prop :=
 
 --| 정보통신공사업법 · L001445.A67 · 정의 «사유있음»
 def «사유있음» : World → Entity → Prop :=
-  fun w x => ((«제65조사유» w x) ∨ («제66조1항사유» w x))
+  fun w x => ((«□사유» (.ref "L001445.A65") w x) ∨ («□사유» (.ref "L001445.A66.P1") w x))
 
 --| 정보통신공사업법 · L001445.A1 · 규범 N1 (constitutive)
 --| 선언(declaration) 성격의 목적 조항이므로 의무·권한 규범이 아니며, 목적 술어로만 표현
@@ -2884,7 +2880,7 @@ def A37_4.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 해임신고 (사건 e 는 유지보수ㆍ관리자 해임 신고), 해임 (사건 e 는 유지보수ㆍ관리자 해임 행위)
     cond := fun w (y, x, a) => (∃ e0 : Entity, ((«해임신고/1» w e0) ∧ Sym.«행위자» w e0 y ∧ («해임/1» w e0) ∧ Sym.«대상» w e0 x))
     --| 행위: 선임 (사건 e 는 유지보수ㆍ관리자 c 를 선임하는 행위), 유지보수관리자 (x 는 정보통신설비 유지보수ㆍ관리자)
-    act := fun w (y, x, a) => (∃ e : Entity, ((«선임/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e x ∧ («유지보수관리자» w x) ∧ («30일이내» w a e))) }
+    act := fun w (y, x, a) => (∃ e : Entity, ((«선임/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e x ∧ («유지보수관리자» w x) ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 정보통신공사업법 · L001445.A38.P1 · 규범 N1 (permission)
 --| 효율적 활용·자질향상은 목적 조건으로 open_texture 처리 가능
@@ -3390,7 +3386,7 @@ def A68.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정보통신기술자 (정보통신기술자), 공사업체종사 (x 가 공사업체 y 에 종사한다), 동시에 (x 가 동시에 두 곳 이상의 공사업체에 종사하는 상태), 성명사용용역공사 (x 가 자기 성명을 사용하여 다른 사람 y 에게 용역 또는 공사를 하게 한다), 경력수첩대여 (x 가 경력수첩을 다른 사람 y 에게 빌려 준다)
     cond := fun w (x, y, e) => (((«정보통신기술자» w y) ∧ (∃ z : Entity, ((«공사업체종사» w y z) ∧ («동시에» w y)))) ∨ (∃ z : Entity, («성명사용용역공사» w y z)) ∨ (∃ z : Entity, («경력수첩대여» w y z)))
     --| 행위: 업무정지명령 (사건 e 는 과학기술정보통신부장관 x 가 정보통신기술자 y 의 업무정지를 명하는 행위), 1년이내정지기간 (x 는 1년 이내의 기간으로 정해진 정지기간)
-    act := fun w (x, y, e) => (∃ c : Entity, ((«업무정지명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ («1년이내정지기간» w c))) }
+    act := fun w (x, y, e) => (∃ c : Entity, ((«업무정지명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ («□정지기간» (.bound .le (.period { years := 1 })) w c))) }
 
 --| 정보통신공사업법 · L001445.A68_2 · 규범 N1 (obligation)
 --| 대상 사람 j 는 인정 i 의 보유자로 결속; 두 호 중 하나에 해당
@@ -3554,7 +3550,8 @@ def A74.I1 : SanctionB :=
     --| 부과 요건: 공사와감리동시수행 (x 가 공사와 감리를 함께 함)
     trigger := fun w x => («공사와감리동시수행» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 정보통신공사업법 · L001445.A74.I2 · 형벌 (필수, 법원)
 def A74.I2 : SanctionB :=
@@ -3564,7 +3561,8 @@ def A74.I2 : SanctionB :=
     --| 부과 요건: 공사업경영 (x 는 공사업을 경영하려는 자), 등록부적법 (x 가 공사업 i 의 등록을 적법한 절차로 함), 부정방법 (x 의 등록 또는 신고가 부정한 방법으로 이루어짐)
     trigger := fun w x => (∃ i : Entity, ((«공사업경영/2» w x i) ∧ (¬ («등록부적법» w x i) ∨ («부정방법» w x))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 정보통신공사업법 · L001445.A74.I3 · 형벌 (필수, 법원)
 def A74.I3 : SanctionB :=
@@ -3574,7 +3572,8 @@ def A74.I3 : SanctionB :=
     --| 부과 요건: 공사업경영 (x 는 공사업을 경영하려는 자), 신고부적법 (x 가 공사업 i 의 신고를 적법한 절차로 함), 부정방법 (x 의 등록 또는 신고가 부정한 방법으로 이루어짐)
     trigger := fun w x => (∃ i : Entity, ((«공사업경영/2» w x i) ∧ (¬ («신고부적법» w x i) ∨ («부정방법» w x))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 정보통신공사업법 · L001445.A74.I4 · 형벌 (필수, 법원)
 def A74.I4 : SanctionB :=
@@ -3584,7 +3583,8 @@ def A74.I4 : SanctionB :=
     --| 부과 요건: 성명상호사용대여 (x 가 타인 y 에게 자기 성명ㆍ상호를 사용하여 공사를 수급ㆍ시공하게 하거나 등록증ㆍ등록수첩을 빌려줌)
     trigger := fun w x => (∃ y : Entity, («성명상호사용대여» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 정보통신공사업법 · L001445.A74.I4_2 · 형벌 (필수, 법원)
 def A74.I4_2 : SanctionB :=
@@ -3594,7 +3594,8 @@ def A74.I4_2 : SanctionB :=
     --| 부과 요건: 타인명의사용 (x 가 타인 y 의 성명ㆍ상호ㆍ등록증ㆍ등록수첩을 사용하여 공사를 수급 또는 시공함)
     trigger := fun w x => (∃ y : Entity, («타인명의사용» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 정보통신공사업법 · L001445.A74.I5 · 형벌 (필수, 법원)
 def A74.I5 : SanctionB :=
@@ -3604,7 +3605,8 @@ def A74.I5 : SanctionB :=
     --| 부과 요건: 영업정지기간중영업 (x 가 영업정지처분을 받고 그 영업정지기간 중에 영업을 함)
     trigger := fun w x => («영업정지기간중영업» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 정보통신공사업법 · L001445.A75 · 형벌 (필수, 법원)
 def A75 : SanctionB :=

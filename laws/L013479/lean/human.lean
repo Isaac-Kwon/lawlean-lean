@@ -1487,7 +1487,8 @@ def A25.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i j : Entity, (Sym.NormB.violatedBy A23.N1 w (x, j, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 드론 활용의 촉진 및 기반조성에 관한 법률 · L013479.A25.P2.I1 · 형벌 (필수, 법원)
 def A25.P2.I1 : SanctionB :=
@@ -1497,7 +1498,8 @@ def A25.P2.I1 : SanctionB :=
     --| 부과 요건: 드론첨단기술부정지정 (x 가 거짓 또는 부정한 방법으로 드론첨단기술 지정을 받음)
     trigger := fun w x => («드론첨단기술부정지정» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 드론 활용의 촉진 및 기반조성에 관한 법률 · L013479.A25.P2.I2 · 형벌 (필수, 법원)
 def A25.P2.I2 : SanctionB :=
@@ -1507,7 +1509,8 @@ def A25.P2.I2 : SanctionB :=
     --| 부과 요건: 우수사업자부정지정 (x 가 거짓 또는 부정한 방법으로 우수사업자 지정을 받음)
     trigger := fun w x => («우수사업자부정지정» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 드론 활용의 촉진 및 기반조성에 관한 법률 · L013479.A25.P2.I3 · 형벌 (필수, 법원)
 def A25.P2.I3 : SanctionB :=
@@ -1517,7 +1520,8 @@ def A25.P2.I3 : SanctionB :=
     --| 부과 요건: 양성기관부정지정 (x 가 거짓 또는 부정한 방법으로 전문인력 양성기관 지정을 받음)
     trigger := fun w x => («양성기관부정지정» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 드론 활용의 촉진 및 기반조성에 관한 법률 · L013479.A26 · 벌금 (필수, 법원)
 def A26.P1 : SanctionB :=

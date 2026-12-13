@@ -12,8 +12,6 @@ opaque «12월중» : World → Entity → Prop
 opaque «1월또는2월중퇴직» : World → Entity → Prop
 opaque «1월중해지» : World → Entity → Prop
 opaque «2026년» : World → Entity → Prop
-opaque «2개월이내» : World → Entity → Prop
-opaque «6개월이상» : World → Entity → Prop
 opaque «갈음신고/1» : World → Entity → Prop
 opaque «감독요청/1» : World → Entity → Prop
 opaque «개선권고/1» : World → Entity → Prop
@@ -43,8 +41,6 @@ opaque «기한내» : World → Entity → Entity → Prop
 opaque «날» : World → Entity → Prop
 opaque «납세정보통지/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «누설/1» : World → Entity → Prop
-opaque «다음해2월말» : World → Entity → Prop
-opaque «다음해6월30일» : World → Entity → Prop
 opaque «다음해변동사항» : World → Entity → Prop
 opaque «대법원장» : World → Entity → Prop
 opaque «등록기관/2» : World → Entity → Entity → Prop
@@ -59,7 +55,6 @@ opaque «백지신탁계약체결/1» : World → Entity → Prop
 opaque «법률범위» : World → Entity → Prop
 opaque «보고/1» : World → Entity → Prop
 opaque «보유» : World → Entity → Entity → Prop
-opaque «분기말익일부터10일이내» : World → Entity → Prop
 opaque «상황발생/3» : World → Entity → Entity → Entity → Prop
 opaque «서면요구/1» : World → Entity → Prop
 opaque «설치/1» : World → Entity → Prop
@@ -114,7 +109,6 @@ opaque «점검보고/1» : World → Entity → Prop
 opaque «정무직» : World → Entity → Prop
 opaque «정보제공요구/3» : World → Entity → Entity → Entity → Prop
 opaque «정보제공응/3» : World → Entity → Entity → Entity → Prop
-opaque «제1항제2항해당» : World → Entity → Prop
 opaque «제공누설» : World → Entity → Prop
 opaque «제외» : World → Entity → Prop
 opaque «제한» : World → Entity → Prop
@@ -142,7 +136,6 @@ opaque «취업승인신청/1» : World → Entity → Prop
 opaque «취업심사대상기관장» : World → Entity → Prop
 opaque «취업심사대상자/2» : World → Entity → Entity → Prop
 opaque «취업알선/1» : World → Entity → Prop
-opaque «취업일후1개월» : World → Entity → Prop
 opaque «취업제한확인요청/1» : World → Entity → Prop
 opaque «취업해제조치요청/1» : World → Entity → Prop
 opaque «취업확인/1» : World → Entity → Prop
@@ -151,9 +144,6 @@ opaque «통보의무/1» : World → Entity → Prop
 opaque «통지/1» : World → Entity → Prop
 opaque «퇴직공직자취업기관장» : World → Entity → Prop
 opaque «퇴직자변동사항» : World → Entity → Prop
-opaque «퇴직후10년» : World → Entity → Prop
-opaque «퇴직후2개월말» : World → Entity → Prop
-opaque «퇴직후3년내» : World → Entity → Entity → Prop
 opaque «판단» : World → Entity → Prop
 opaque «포함» : World → Entity → Prop
 opaque «해당인» : World → Entity → Prop
@@ -163,6 +153,18 @@ opaque «해지청구/1» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «형벌» : World → Entity → Prop
 opaque «휴직» : World → Entity → Prop
+
+opaque «□□해당» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□처리» : Quantity.Value → World → Entity → Entity → Prop
+opaque «다음해□» : Quantity.Value → World → Entity → Prop
+opaque «등록의무자된날부터□말일내» : Quantity.Value → World → Entity → Entity → Prop
+opaque «분기말익일부터□» : Quantity.Value → World → Entity → Prop
+opaque «재등록의무자된날부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «재적위원□찬성» : Quantity.Value → World → Entity → Prop
+opaque «취업일후□» : Quantity.Value → World → Entity → Prop
+opaque «퇴직후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «퇴직후□/1.1» : Quantity.Value → World → Entity → Prop
+opaque «퇴직후□말» : Quantity.Value → World → Entity → Prop
 
 opaque «공직자윤리확립» : World → Entity → Prop
 
@@ -487,8 +489,6 @@ opaque «공익필요» : World → Entity → Prop
 opaque «재심사사유» : World → Entity → Entity → Prop
 
 opaque «재적위원과반수» : World → Entity → Entity → Prop
-
-opaque «재적위원3분의2찬성» : World → Entity → Prop
 
 opaque «최초결정» : World → Entity → Entity → Prop
 
@@ -943,8 +943,6 @@ opaque «국가기관» : World → Entity → Prop
 
 opaque «지방자치단체장» : World → Entity → Prop
 
-opaque «5년이내처리» : World → Entity → Entity → Prop
-
 opaque «취소» : World → Entity → Prop
 
 opaque «해제» : World → Entity → Prop
@@ -1189,10 +1187,6 @@ opaque «재직자» : World → Entity → Prop
 
 opaque «본인이익» : World → Entity → Entity → Prop
 
-opaque «징역2년이하» : World → Entity → Prop
-
-opaque «벌금2천만이하» : World → Entity → Prop
-
 --| 공직자윤리법 · L001718.A3.P1 · 정의 «등록의무자»
 def «등록의무자» : World → Entity → Prop :=
   fun w x => ((«공직자» w x) ∧ ((«정무직» w x) ∨ («일반직고위» w x) ∨ (OT.evaluative "그 밖에 대통령령으로 정하는 특정 분야의 공무원" "" w x)))
@@ -1402,7 +1396,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: 등록의무자 (x 는 이 조 제1항 각 호의 어느 하나에 해당하는 공직자), 재산보유 (사람 x 가 재산 y 를 보유함)
     cond := fun w (x, y) => ((«등록의무자» w x) ∧ («재산보유» w x y))
     --| 행위: 재산등록행위 (사건 e 는 사람 x 가 재산 y 를 등록기관에 등록하는 행위), 등록의무자된날부터2개월말일내 (등록의무자가 된 날부터 2개월이 되는 날이 속하는 달의 말일까지)
-    act := fun w (x, y) => (∃ e : Entity, ((«재산등록행위/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e y ∧ (Sym.evaluative2 "등록의무자가 된 날부터 2개월이 되는 날이 속하는 달의 말일까지" "L001718.A5.P1" w x e)))
+    act := fun w (x, y) => (∃ e : Entity, ((«재산등록행위/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e y ∧ («등록의무자된날부터□말일내» (.period { months := 2 }) w x e)))
     --| 면제: 등록의무면제 (x 가 사건 e (전보 등)로 등록의무를 면제받음)
     exempt := fun w (x, y) => (∃ e : Entity, («등록의무면제» w x e)) }
 
@@ -1415,7 +1409,7 @@ def A5.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 등록기관변경 (사건 e 로 등록기관이 변경됨)
     cond := fun w (x, e, z) => ((«재등록의무자재지정» w x e) ∧ («등록기관변경» w e))
     --| 행위: 이관 (사건 e 로 종전 등록기관 y 가 서류 z 를 새 등록기관에 넘긴다), 재등록의무자된날부터1개월내 (다시 등록의무자가 된 날부터 1개월 이내)
-    act := fun w (x, e, z) => (∃ b : Entity, (∃ f : Entity, ((«이관» w f b z) ∧ Sym.«행위자» w f b ∧ Sym.«대상» w f z ∧ Sym.«내용» w f z ∧ (Sym.evaluative2 "다시 등록의무자가 된 날부터 1개월 이내" "L001718.A5.P2" w x f)))) }
+    act := fun w (x, e, z) => (∃ b : Entity, (∃ f : Entity, ((«이관» w f b z) ∧ Sym.«행위자» w f b ∧ Sym.«대상» w f z ∧ Sym.«내용» w f z ∧ («재등록의무자된날부터□» (.bound .le (.period { months := 1 })) w x f)))) }
 
 --| 공직자윤리법 · L001718.A5.P3 · 규범 N4 (power)
 --| 대통령령정함 위임
@@ -1439,7 +1433,7 @@ def A6.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 재산변동사항 (c 는 재산변동사항 (기간 내 발생분))
     cond := fun w (x, k, e, c) => («재산변동사항» w k x)
     --| 행위: 신고 (사건 e 에서 x 가 기관장 y 에게 신고한다)
-    act := fun w (x, k, e, c) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ (∃ auto1 : Entity, ((«다음해2월말» w auto1) ∧ («기한» w e auto1)))))
+    act := fun w (x, k, e, c) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ (∃ auto1 : Entity, ((«다음해□» (.dayOfYear 2 0) w auto1) ∧ («기한» w e auto1)))))
     --| 면제: -
     exempt := fun w (x, k, e, c) => False }
 
@@ -1453,7 +1447,7 @@ def A6.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 재산변동사항 (c 는 재산변동사항 (기간 내 발생분)), 퇴직당시등록기관 (y 는 x 의 퇴직 당시 등록기관)
     cond := fun w (x, k, e, y) => ((«재산변동사항» w k x) ∧ («퇴직당시등록기관» w y x))
     --| 행위: 신고 (사건 e 에서 x 가 기관장 y 에게 신고한다)
-    act := fun w (x, k, e, y) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ (∃ auto2 : Entity, ((«퇴직후2개월말» w auto2) ∧ («기한» w e auto2)))))
+    act := fun w (x, k, e, y) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ (∃ auto2 : Entity, ((«퇴직후□말» (.period { months := 2 }) w auto2) ∧ («기한» w e auto2)))))
     --| 대체 이행: 재등록 (x 가 퇴직 후 다시 등록의무자가 되었다), 신고갈음 (사건 e 가 퇴직 신고를 제1항 변동사항 신고로 갈음한다)
     alt := fun w (x, k, e, y) => ((«재등록» w x) ∧ (∃ e : Entity, ((«신고갈음» w e x) ∧ Sym.«행위자» w e x))) }
 
@@ -1701,7 +1695,7 @@ def A9_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 공직자윤리위원회 (x 는 공직자윤리위원회)
     subject := fun w (x, a) => («공직자윤리위원회» w x)
     --| 조건: 재심사 (x 가 결정 k 를 직권으로 재심사함), 재적위원3분의2찬성 (회의 a 의 의결이 재적위원 3분의 2 이상의 찬성을 얻음)
-    cond := fun w (x, a) => ((«재심사/1» w a) ∧ Sym.«행위자» w a x ∧ («재적위원3분의2찬성» w a))
+    cond := fun w (x, a) => ((«재심사/1» w a) ∧ Sym.«행위자» w a x ∧ («재적위원□찬성» (.ratio (mkRat 2 3)) w a))
     --| 행위: -
     act := fun w (x, a) => (∃ e : Entity, ((«의결» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a)) }
 
@@ -1751,7 +1745,7 @@ def A10.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, i, e) => («사람» w x)
     --| 조건: -
-    cond := fun w (x, i, e) => ((«등록의무자재산사항» w i) ∧ ¬ («제1항제2항해당» w i))
+    cond := fun w (x, i, e) => ((«등록의무자재산사항» w i) ∧ ¬ («□□해당» (.ref "L001718.A10.P1") (.ref "L001718.A10.P2") w i))
     --| 행위: 재산열람복사 (사람 x 가 등록사항 y 를 열람 또는 복사함)
     act := fun w (x, i, e) => (∃ e : Entity, ((«재산열람복사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 허가 (기관 x 가 y 에 대해 열람 복사 허가함)
@@ -1910,7 +1904,7 @@ def A14_4.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 주식 (x 는 회사 y 의 주식)
     cond := fun w (x, i, k, a) => ((«주식/1» w i) ∧ («보유» w x i) ∧ («초과» w x i) ∧ («날» w k) ∧ («기산» w a k))
     --| 행위: 신고 (사건 e 에서 x 가 기관장 y 에게 신고한다), 등록기관 (x 는 등록기관)
-    act := fun w (x, i, k, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«등록기관» w auto8) ∧ Sym.«상대방» w e auto8)) ∧ Sym.«대상» w e i ∧ (∃ auto9 : Entity, ((«2개월이내» w auto9) ∧ («기한» w e auto9)))))
+    act := fun w (x, i, k, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«등록기관» w auto8) ∧ Sym.«상대방» w e auto8)) ∧ Sym.«대상» w e i ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.bound .le (.period { months := 2 }))) ∧ («기한» w e auto9)))))
     --| 면제: -
     exempt := fun w (x, i, k, a) => («직무관련성없음» w x) }
 
@@ -2333,7 +2327,7 @@ def A14_11.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 직무관여가능 (x 는 직무 y 에 관여할 수 있다 (예외 허용))
     cond := fun w (x, e, y) => («직무관여가능» w x y)
     --| 행위: 관여내역신고 (x 가 사건 e 에서 보고한 분기별 관여 내역)
-    act := fun w (x, e, y) => (∃ e : Entity, ((«관여내역신고» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e y ∧ (∃ auto21 : Entity, ((«분기말익일부터10일이내» w auto21) ∧ («기한» w e auto21))))) }
+    act := fun w (x, e, y) => (∃ e : Entity, ((«관여내역신고» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e y ∧ (∃ auto21 : Entity, ((«분기말익일부터□» (.bound .le (.period { days := 10 })) w auto21) ∧ («기한» w e auto21))))) }
 
 --| 공직자윤리법 · L001718.A14_11.P4 · 규범 N5 (obligation)
 --| 신고사항을 관보 또는 공보에 게재
@@ -2417,7 +2411,7 @@ def A14_13.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공직자윤리위원회 (x 는 공직자윤리위원회)
     subject := fun w (c, i, x) => («공직자윤리위원회» w c)
     --| 조건: 처분미완료 (주식 i 가 기간 동안 처분되지 않음), 공개대상자등 (공개대상자 및 대통령령 정의 공무원 (정의어)), 이해관계자 (y 는 공개대상자 x 의 이해관계자)
-    cond := fun w (c, i, x) => (∃ i : Entity, ((∃ auto22 : Entity, ((«6개월이상» w auto22) ∧ («처분미완료» w i auto22))) ∧ («공개대상자등» w x) ∧ («이해관계자» w x i)))
+    cond := fun w (c, i, x) => (∃ i : Entity, ((∃ auto22 : Entity, ((Quantity.denotes w auto22 (.bound .ge (.period { months := 6 }))) ∧ («처분미완료» w i auto22))) ∧ («공개대상자등» w x) ∧ («이해관계자» w x i)))
     --| 행위: 권고 (사건 e 에서 공직자윤리위원회가 x 에게 직위 변경 신청을 권고함)
     act := fun w (c, i, x) => (∃ e : Entity, ((«권고/3» w e c x) ∧ («직위변경신청요구» w e x))) }
 
@@ -2659,7 +2653,7 @@ def A18_5.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 재직자 (x 는 퇴직 전 소속 기관의 공무원·임직원)
     subject := fun w (x, e, y, k) => («재직자» w x)
     --| 조건: 취업심사대상자 (x 는 퇴직 후 3년간 취업심사를 받는 공직자·공직유관단체 직원), 처리업무 (x 가 퇴직 전 5년 동안 처리한 업무 k), 5년이내처리 (업무 k 를 퇴직 전 5년 동안 처리하였음), 관련업무 (사건(처리) 업무 k 가 기관 y 와 제17조제2항 각 호의 업무 관련성을 가짐), 취업심사대상기관 (제17조제1항 괄호 정의의 기관)
-    cond := fun w (x, e, y, k) => ((«취업심사대상자» w x) ∧ («처리업무» w x k) ∧ («5년이내처리» w x k) ∧ («관련업무» w k y) ∧ («취업심사대상기관» w y))
+    cond := fun w (x, e, y, k) => ((«취업심사대상자» w x) ∧ («처리업무» w x k) ∧ («□처리» (.bound .le (.period { years := 5 })) w x k) ∧ («관련업무» w k y) ∧ («취업심사대상기관» w y))
     --| 행위: 청탁행위 (사건 e 는 행위자 x 가 본인 취업을 위하여 상대방 y 에게 하는 청탁행위)
     act := fun w (x, e, y, k) => (∃ e : Entity, ((«청탁행위/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e x)) }
 
@@ -2669,7 +2663,7 @@ def A18_5.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
   { src := "L001718.A18_5.P2"
     kind := .prohibition
     --| 주체: 장 (x 는 기관 y 의 장 (국가기관·지방자치단체·공직유관단체의 장)), 기관 (x 는 국가·지방자치단체 등의 기관), 취업심사대상자소속 (y 는 기관 x 의 취업심사대상자), 처리업무 (x 가 퇴직 전 5년 동안 처리한 업무 k), 5년이내처리 (업무 k 를 퇴직 전 5년 동안 처리하였음), 관련업무 (사건(처리) 업무 k 가 기관 y 와 제17조제2항 각 호의 업무 관련성을 가짐)
-    subject := fun w (x, y, z, k, e) => (∃ w' : Entity, ((«장» w x y) ∧ («기관» w y) ∧ («취업심사대상자소속» w y z) ∧ («처리업무» w z k) ∧ («5년이내처리» w z k) ∧ («관련업무» w k w')))
+    subject := fun w (x, y, z, k, e) => (∃ w' : Entity, ((«장» w x y) ∧ («기관» w y) ∧ («취업심사대상자소속» w y z) ∧ («처리업무» w z k) ∧ («□처리» (.bound .le (.period { years := 5 })) w z k) ∧ («관련업무» w k w')))
     --| 조건: 취업심사대상기관 (제17조제1항 괄호 정의의 기관)
     cond := fun w (x, y, z, k, e) => (∃ w' : Entity, («취업심사대상기관» w w'))
     --| 행위: 취업알선 (사건 e 는 행위자 x 가 취업심사대상자를 기관으로 취업시키도록 알선하는 행위)
@@ -2751,7 +2745,7 @@ def A19_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, p, e) => («국가기관장» w x)
     --| 조건: 취업심사대상자 (x 는 퇴직 후 3년간 취업심사를 받는 공직자·공직유관단체 직원), 퇴직 (x 가 퇴직하였다)
-    cond := fun w (x, p, e) => ((«취업심사대상자» w p) ∧ («퇴직» w p) ∧ («퇴직후3년내» w e p))
+    cond := fun w (x, p, e) => ((«취업심사대상자» w p) ∧ («퇴직» w p) ∧ («퇴직후□» (.bound .le (.period { years := 3 })) w e p))
     --| 행위: 취업확인 (사건 e 는 취업심사대상자의 취업 여부를 확인하는 행위이다 (대상 p))
     act := fun w (x, p, e) => (∃ e : Entity, ((«취업확인/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p)) }
 
@@ -2879,9 +2873,9 @@ def A19_4.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공직자윤리위원회 (x 는 공직자윤리위원회)
     subject := fun w (x, i, a) => («공직자윤리위원회» w x)
     --| 조건: -
-    cond := fun w (x, i, a) => ((«기관업무기준취업심사대상자» w i) ∧ («퇴직후10년» w i) ∧ («조사기간» w a))
+    cond := fun w (x, i, a) => ((«기관업무기준취업심사대상자» w i) ∧ («퇴직후□/1.1» (.period { years := 10 }) w i) ∧ («조사기간» w a))
     --| 행위: 공시 (e 는 취업이력 c 를 인터넷 사이트에 공시하는 사건), 취업이력 (x 는 취업현황 조사로 얻은 취업이력)
-    act := fun w (x, i, a) => (∃ e c : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («취업이력» w c) ∧ Sym.«내용» w e c ∧ (∃ auto31 : Entity, ((«다음해6월30일» w auto31) ∧ («기한내» w e auto31))))) }
+    act := fun w (x, i, a) => (∃ e c : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («취업이력» w c) ∧ Sym.«내용» w e c ∧ (∃ auto31 : Entity, ((«다음해□» (.dayOfYear 6 30) w auto31) ∧ («기한내» w e auto31))))) }
 
 --| 공직자윤리법 · L001718.A19_4.P2 · 규범 N2 (obligation)
 def A19_4.N2 : NormB (Entity × Entity × Entity) :=
@@ -2890,9 +2884,9 @@ def A19_4.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, a) => («기관업무기준취업심사대상자» w x)
     --| 조건: 취업사실 (x 는 퇴직일부터 10년 동안 취업심사대상기관에 취업한 사실)
-    cond := fun w (x, i, a) => ((«취업사실» w i) ∧ Sym.«행위자» w i x ∧ («퇴직후10년» w i))
+    cond := fun w (x, i, a) => ((«취업사실» w i) ∧ Sym.«행위자» w i x ∧ («퇴직후□/1.1» (.period { years := 10 }) w i))
     --| 행위: 신고 (사건 e 에서 x 가 기관장 y 에게 신고한다), 퇴직전소속기관장 (x 는 퇴직 전 소속 기관의 장), 취업사실 (x 는 퇴직일부터 10년 동안 취업심사대상기관에 취업한 사실)
-    act := fun w (x, i, a) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto32 : Entity, ((«퇴직전소속기관장» w auto32) ∧ Sym.«상대방» w e auto32)) ∧ Sym.«대상» w e c ∧ («취업사실» w c) ∧ Sym.«내용» w e c ∧ (∃ auto33 : Entity, ((«취업일후1개월» w auto33) ∧ («기한내» w e auto33))))) }
+    act := fun w (x, i, a) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto32 : Entity, ((«퇴직전소속기관장» w auto32) ∧ Sym.«상대방» w e auto32)) ∧ Sym.«대상» w e c ∧ («취업사실» w c) ∧ Sym.«내용» w e c ∧ (∃ auto33 : Entity, ((«취업일후□» (.period { months := 1 }) w auto33) ∧ («기한내» w e auto33))))) }
 
 --| 공직자윤리법 · L001718.A19_4.P2 · 규범 N3 (obligation)
 --| 원문 '통보'에 해당; 관할 공직자윤리위원회 관할 정의는 행정절차법 관할 후보 미확정
@@ -3024,7 +3018,8 @@ def A24_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A24_2.N1 w (x, c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공직자윤리법 · L001718.A25 · 형벌 (필수, 법원)
 def A25.N1_2 : SanctionB :=
@@ -3034,7 +3029,8 @@ def A25.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e k : Entity, (Sym.NormB.violatedBy A25.N1 w (x, e, k)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공직자윤리법 · L001718.A26 · 형벌 (필수, 법원)
 def A26.N1_2 : SanctionB :=
@@ -3044,7 +3040,8 @@ def A26.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A26.N1 w (x, e)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 --| 공직자윤리법 · L001718.A27 · 형벌 (필수, 법원)
 def A27 : SanctionB :=
@@ -3054,7 +3051,8 @@ def A27 : SanctionB :=
     --| 부과 요건: 재산등록사항 (x 는 재산등록사항), 무허가열람 (x 가 허가 없이 재산등록사항 c 를 열람·복사함)
     trigger := fun w x => (∃ c : Entity, ((«재산등록사항» w c) ∧ («무허가열람» w c x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공직자윤리법 · L001718 · 형벌 (필수, 법원)
 def A28.P1 : SanctionB :=

@@ -68,6 +68,11 @@ opaque «행위조치/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «회수최소범위» : World → Entity → Entity → Prop
 
+opaque «□예외» : Quantity.Value → World → Entity → Prop
+opaque «□의경우» : Quantity.Value → World → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Prop
+
 opaque «관리기준» : World → Entity → Entity → Prop
 
 opaque «적정관리도모» : World → Entity → Prop
@@ -386,8 +391,6 @@ opaque «독촉기한경과미이행» : World → Entity → Entity → Prop
 
 opaque «강제이행청구조치» : World → Entity → Entity → Prop
 
-opaque «제15조예외» : World → Entity → Prop
-
 opaque «담보처분» : World → Entity → Entity → Prop
 
 opaque «보증인이행청구» : World → Entity → Entity → Prop
@@ -464,8 +467,6 @@ opaque «출납명령» : World → Entity → Prop
 
 opaque «출납명령권한» : World → Entity → Entity → Prop
 
-opaque «제1항의경우» : World → Entity → Prop
-
 opaque «가압류처분요청» : World → Entity → Entity → Prop
 
 opaque «채권자대위권» : World → Entity → Prop
@@ -515,8 +516,6 @@ opaque «소재불분명» : World → Entity → Prop
 opaque «소액추심» : World → Entity → Prop
 
 opaque «조치유지필요없음» : World → Entity → Entity → Prop
-
-opaque «제1항조치» : World → Entity → Prop
 
 opaque «사정변경» : World → Entity → Prop
 
@@ -571,8 +570,6 @@ def «관리정지총액금액이상».delegated : Delegated Unit :=
 opaque «체납횟수기준» : World → Entity → Prop
 def «체납횟수기준».delegated : Delegated Unit :=
   { src := "L001593.A25_2.P1.I2", instrument := "대통령령", what := "1년 내 체납 횟수 기준" }
-
-opaque «독촉기한경과1년» : World → Entity → Entity → Prop
 
 opaque «제공제외사유» : World → Entity → Prop
 def «제공제외사유».delegated : Delegated Unit :=
@@ -727,8 +724,6 @@ opaque «매회계연도말» : World → Entity → Prop
 opaque «재정경제부장관» : World → Entity → Prop
 
 opaque «중앙관서의장» : World → Entity → Prop
-
-opaque «다음연도2월말» : World → Entity → Prop
 
 opaque «대통령령에따른바» : World → Entity → Prop
 def «대통령령에따른바».delegated : Delegated Unit :=
@@ -1320,11 +1315,11 @@ def A15.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙관서의장 (x 는 중앙관서의 장)
     subject := fun w (x, c, e) => («중앙관서의장» w x)
     --| 조건: 채권 (x 는 채권 (특정인에게 급부를 청구할 권리)), 담보채권 (x 는 담보가 있는 채권(보증 포함)), 독촉기한경과미이행 (채권 x 가 제14조 독촉을 받고 독촉기한이 지났으나 이행되지 아니함 (y 는 독촉 사건)), 제15조예외 (x 는 본문 단서의 예외 사유에 해당 (위탁·관리정지·이행연기·국세징수·중앙관서 협의))
-    cond := fun w (x, c, e) => (∃ y : Entity, ((«채권» w c) ∧ («담보채권» w c) ∧ («독촉기한경과미이행» w c y) ∧ ¬ («제15조예외» w c)))
+    cond := fun w (x, c, e) => (∃ y : Entity, ((«채권» w c) ∧ («담보채권» w c) ∧ («독촉기한경과미이행» w c y) ∧ ¬ («□예외» (.ref "L001593.A15") w c)))
     --| 행위: 강제이행청구조치 (e 는 채권 x 에 대해 제15조 제1~3호 중 하나의 조치 (담보처분·강제집행요청·소송요청 등)), 담보처분 (e 는 채권 x 의 담보물을 채권 내용에 따라 처분하거나 경매 등 담보권 실행을 법무부장관에게 요청하는 행위), 보증인이행청구 (e 는 채권 x 의 보증인 y 에게 이행을 청구하는 행위)
     act := fun w (x, c, e) => (∃ e : Entity, ((«강제이행청구조치» w e c) ∧ Sym.«행위자» w e x ∧ ((«담보처분» w e c) ∨ («보증인이행청구» w e c))))
     --| 면제: 제15조예외 (x 는 본문 단서의 예외 사유에 해당 (위탁·관리정지·이행연기·국세징수·중앙관서 협의))
-    exempt := fun w (x, c, e) => («제15조예외» w c)
+    exempt := fun w (x, c, e) => («□예외» (.ref "L001593.A15") w c)
     --| 대체 이행: -
     alt := fun w (x, c, e) => False }
 
@@ -1336,11 +1331,11 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙관서의장 (x 는 중앙관서의 장)
     subject := fun w (x, c, e) => («중앙관서의장» w x)
     --| 조건: 채권 (x 는 채권 (특정인에게 급부를 청구할 권리)), 집행권원채권 (x 는 집행권원이 있는 채권(제3호에 따라 취득한 경우 포함)), 독촉기한경과미이행 (채권 x 가 제14조 독촉을 받고 독촉기한이 지났으나 이행되지 아니함 (y 는 독촉 사건)), 제15조예외 (x 는 본문 단서의 예외 사유에 해당 (위탁·관리정지·이행연기·국세징수·중앙관서 협의))
-    cond := fun w (x, c, e) => (∃ y : Entity, ((«채권» w c) ∧ («집행권원채권» w c) ∧ («독촉기한경과미이행» w c y) ∧ ¬ («제15조예외» w c)))
+    cond := fun w (x, c, e) => (∃ y : Entity, ((«채권» w c) ∧ («집행권원채권» w c) ∧ («독촉기한경과미이행» w c y) ∧ ¬ («□예외» (.ref "L001593.A15") w c)))
     --| 행위: 강제이행청구조치 (e 는 채권 x 에 대해 제15조 제1~3호 중 하나의 조치 (담보처분·강제집행요청·소송요청 등)), 강제집행요청 (e 는 집행권원 있는 채권 x 에 대해 법무부장관에게 강제집행 절차를 요청하는 행위)
     act := fun w (x, c, e) => (∃ e : Entity, ((«강제이행청구조치» w e c) ∧ Sym.«행위자» w e x ∧ («강제집행요청» w e c)))
     --| 면제: 제15조예외 (x 는 본문 단서의 예외 사유에 해당 (위탁·관리정지·이행연기·국세징수·중앙관서 협의))
-    exempt := fun w (x, c, e) => («제15조예외» w c)
+    exempt := fun w (x, c, e) => («□예외» (.ref "L001593.A15") w c)
     --| 대체 이행: -
     alt := fun w (x, c, e) => False }
 
@@ -1352,11 +1347,11 @@ def A15.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙관서의장 (x 는 중앙관서의 장)
     subject := fun w (x, c, e) => («중앙관서의장» w x)
     --| 조건: 채권 (x 는 채권 (특정인에게 급부를 청구할 권리)), 기타채권 (x 는 제1호·제2호에 해당하지 아니하는 채권), 독촉기한경과미이행 (채권 x 가 제14조 독촉을 받고 독촉기한이 지났으나 이행되지 아니함 (y 는 독촉 사건)), 제15조예외 (x 는 본문 단서의 예외 사유에 해당 (위탁·관리정지·이행연기·국세징수·중앙관서 협의))
-    cond := fun w (x, c, e) => (∃ y : Entity, ((«채권» w c) ∧ («기타채권» w c) ∧ («독촉기한경과미이행» w c y) ∧ ¬ («제15조예외» w c)))
+    cond := fun w (x, c, e) => (∃ y : Entity, ((«채권» w c) ∧ («기타채권» w c) ∧ («독촉기한경과미이행» w c y) ∧ ¬ («□예외» (.ref "L001593.A15") w c)))
     --| 행위: 강제이행청구조치 (e 는 채권 x 에 대해 제15조 제1~3호 중 하나의 조치 (담보처분·강제집행요청·소송요청 등)), 소송이행청구요청 (e 는 채권 x 에 대해 법무부장관에게 소송절차(비송 포함) 이행청구를 요청하는 행위), 집행권원취득요청 (e 는 채권 x 에 대해 법무부장관에게 공정증서 작성 등 집행권원 취득 절차를 요청하는 행위)
     act := fun w (x, c, e) => (∃ e : Entity, ((«강제이행청구조치» w e c) ∧ Sym.«행위자» w e x ∧ ((«소송이행청구요청» w e c) ∨ («집행권원취득요청» w e c))))
     --| 면제: 제15조예외 (x 는 본문 단서의 예외 사유에 해당 (위탁·관리정지·이행연기·국세징수·중앙관서 협의))
-    exempt := fun w (x, c, e) => («제15조예외» w c)
+    exempt := fun w (x, c, e) => («□예외» (.ref "L001593.A15") w c)
     --| 대체 이행: -
     alt := fun w (x, c, e) => False }
 
@@ -1427,7 +1422,7 @@ def A19.N2 : NormB (Entity × Entity) :=
     --| 주체: 채권관리관 (채권관리관)
     subject := fun w (x, y) => («채권관리관» w x)
     --| 조건: 유가증권담보 (x 는 유가증권인 담보물), 제1항의경우 (x 는 제19조제1항의 경우에 해당하는 담보물)
-    cond := fun w (x, y) => ((«유가증권담보» w y) ∧ (∃ b : Entity, ((«제1항의경우» w b) ∧ Sym.«대상» w b y)))
+    cond := fun w (x, y) => ((«유가증권담보» w y) ∧ (∃ b : Entity, ((«□의경우» (.ref "L001593.A19.P1") w b) ∧ Sym.«대상» w b y)))
     --| 행위: 관계법령정함 (관계 법령이 정하는 방법으로 y 를 다룬다)
     act := fun w (x, y) => («관계법령정함» w x y) }
 
@@ -1439,7 +1434,7 @@ def A19.N3 : NormB (Entity × Entity) :=
     --| 주체: 물품출납공무원 (x 는 물품관리법 제10조에 따른 물품출납공무원)
     subject := fun w (y, x) => («물품출납공무원» w x)
     --| 조건: 담보물 (x 는 채권에 대하여 국가가 채권자로서 점유하여야 할 담보물(채무자에게 속하는 권리를 대위하여 수령한 물건 포함)), 물품관리법동산 (x 는 물품관리법 제47조에 따라 같은 법 규정을 준용하는 동산인 담보물), 제1항의경우 (x 는 제19조제1항의 경우에 해당하는 담보물)
-    cond := fun w (y, x) => ((«담보물» w y) ∧ («물품관리법동산» w y) ∧ (∃ b : Entity, ((«제1항의경우» w b) ∧ Sym.«대상» w b y)))
+    cond := fun w (y, x) => ((«담보물» w y) ∧ («물품관리법동산» w y) ∧ (∃ b : Entity, ((«□의경우» (.ref "L001593.A19.P1") w b) ∧ Sym.«대상» w b y)))
     --| 행위: 보관 (x 가 물건 y 를 보관한다)
     act := fun w (y, x) => («보관» w x y) }
 
@@ -1451,7 +1446,7 @@ def A19.N4 : NormB (Entity × Entity) :=
     --| 주체: 채권관리관 (채권관리관)
     subject := fun w (y, x) => («채권관리관» w x)
     --| 조건: 담보물 (x 는 채권에 대하여 국가가 채권자로서 점유하여야 할 담보물(채무자에게 속하는 권리를 대위하여 수령한 물건 포함)), 물품관리법동산 (x 는 물품관리법 제47조에 따라 같은 법 규정을 준용하는 동산인 담보물), 제1항의경우 (x 는 제19조제1항의 경우에 해당하는 담보물)
-    cond := fun w (y, x) => ((«담보물» w y) ∧ («물품관리법동산» w y) ∧ (∃ b : Entity, ((«제1항의경우» w b) ∧ Sym.«대상» w b y)))
+    cond := fun w (y, x) => ((«담보물» w y) ∧ («물품관리법동산» w y) ∧ (∃ b : Entity, ((«□의경우» (.ref "L001593.A19.P1") w b) ∧ Sym.«대상» w b y)))
     --| 행위: 출납명령권한 (x 가 출납명령 y 를 한다)
     act := fun w (y, x) => («출납명령권한» w x y) }
 
@@ -1523,7 +1518,7 @@ def A24.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 채권관리관 (채권관리관)
     subject := fun w (x, j, a) => («채권관리관» w x)
     --| 조건: 제1항조치 (j 는 제24조제1항에 따른 정지 조치), 사정변경 (제1항 조치 후 사정이 변경됨), 조치유지필요없음 (사정 변경 등으로 조치 j 를 유지할 필요가 없거나 부적당하다고 채권관리관 x 가 인정함)
-    cond := fun w (x, j, a) => ((«제1항조치» w j) ∧ Sym.«행위자» w j x ∧ («사정변경» w j) ∧ («조치유지필요없음» w x j))
+    cond := fun w (x, j, a) => ((«□조치» (.ref "L001593.A24.P1") w j) ∧ Sym.«행위자» w j x ∧ («사정변경» w j) ∧ («조치유지필요없음» w x j))
     --| 행위: 취소 (x 는 취소의 의사표시), 지체없이 (사건 a 로부터 사건 e 가 지체 없이 이루어짐)
     act := fun w (x, j, a) => (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e j ∧ (Sym.timely "지체 없이" "L001593.A11_2" w a e))) }
 
@@ -1867,7 +1862,7 @@ def A36.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 매회계연도말 (x 는 회계연도 말 시점), 채권현재액보고서 (x 는 채권현재액 보고서), 대통령령에따른바
     cond := fun w (x, y, e, t) => ((«매회계연도말» w t) ∧ («채권현재액보고서» w y) ∧ («대통령령에따른바» w y))
     --| 행위: 작성 (사건 e 에서 x 가 대상 y 를 작성한다), 제출 (사건 e 에서 x 가 y 를 제출한다), 재정경제부장관 (x 는 재정경제부장관), 다음연도2월말 (x 는 다음 연도 2월 말일 시점)
-    act := fun w (x, y, e, t) => (∃ e1 e2 z : Entity, ((«작성/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 y ∧ («제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ Sym.«상대방» w e2 z ∧ («재정경제부장관» w z) ∧ («다음연도2월말» w t))) }
+    act := fun w (x, y, e, t) => (∃ e1 e2 z : Entity, ((«작성/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 y ∧ («제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ Sym.«상대방» w e2 z ∧ («재정경제부장관» w z) ∧ («다음연도□» (.dayOfYear 2 0) w t))) }
 
 --| 국가채권 관리법 · L001593.A37.P1 · 규범 N1 (obligation)
 --| 근거(s,r) 는 보고서에 따라 작성한다는 관계

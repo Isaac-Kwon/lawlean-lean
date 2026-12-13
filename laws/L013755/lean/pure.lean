@@ -200,7 +200,7 @@ def A5.N1 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, c, a, e) => (Gukbangbujanggwan w x)
     cond := fun w (x, c, a, e) => ((Jiwongeumjigeupsincheong w c) ∧ (Jigeupsincheongjeopsuil w a c))
-    act := fun w (x, c, a, e) => (∃ e : Entity, ((Sasilgwangyejosa w e x) ∧ Sym.Object w e c ∧ (Sym.evaluative2 "30일 이내" "L013755.A5" w a e) ∧ (∃ d : Entity, ((Jiwongeumjigeupgyeoljeong w d x) ∧ Sym.Object w d c ∧ (Sym.evaluative2 "30일 이내" "L013755.A5" w a d))))) }
+    act := fun w (x, c, a, e) => (∃ e : Entity, ((Sasilgwangyejosa w e x) ∧ Sym.Object w e c ∧ (Quantity.span .le ({ days := 30 }) w a e) ∧ (∃ d : Entity, ((Jiwongeumjigeupgyeoljeong w d x) ∧ Sym.Object w d c ∧ (Quantity.span .le ({ days := 30 }) w a d))))) }
 
 def A6.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L013755.A6.P1"

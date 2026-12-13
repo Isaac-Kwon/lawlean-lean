@@ -84,6 +84,8 @@ opaque «행행» : World → Entity → Entity → Prop
 opaque «확인받음/3» : World → Entity → Entity → Entity → Prop
 opaque «효용훼손» : World → Entity → Entity → Prop
 
+opaque «폐업기간□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
@@ -2232,7 +2234,7 @@ def A37.N3 : NormB (Entity × Entity) :=
     --| 행위: 처분가능 (행정처분 주체가 재등록자 x 에게 위반 a 에 대한 처분을 할 수 있음)
     act := fun w (x, a) => («처분가능» w x a x)
     --| 면제: 폐업기간2년초과 (폐업기간이 2년을 초과함), 영업정지해당 (폐업 전 위반행위의 처분이 영업정지에 해당함), 폐업기간1년초과 (폐업기간이 1년을 초과함)
-    exempt := fun w (x, a) => (∃ e : Entity, ((OT.evaluative "2년을 초과한 경우" "L013687.A37.P3.I1" w e) ∨ ((«영업정지해당» w a) ∧ (OT.evaluative "1년을 초과한 경우" "L013687.A37.P3.I2" w e)))) }
+    exempt := fun w (x, a) => (∃ e : Entity, ((«폐업기간□» (.bound .gt (.period { years := 2 })) w e) ∨ ((«영업정지해당» w a) ∧ («폐업기간□» (.bound .gt (.period { years := 1 })) w e)))) }
 
 --| 해양조사와 해양정보 활용에 관한 법률 · L013687.A37.P4 · 규범 N4 (obligation)
 def A37.N4 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2668,7 +2670,8 @@ def A63.I1 : SanctionB :=
     --| 부과 요건: 해양정보 (x 는 해양정보 (해양조사 최종 결과 및 해양예측정보 포함)), 사실과다름 (사실과 다르게)
     trigger := fun w x => (∃ e c : Entity, (Sym.«내용» w e c ∧ («해양정보» w c) ∧ (Sym.evaluative2 "사실과 다르게" "L013687.A63.I1" w e c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 해양조사와 해양정보 활용에 관한 법률 · L013687.A63.I3 · 형벌 (필수, 법원)
 def A63.I3 : SanctionB :=
@@ -2678,7 +2681,8 @@ def A63.I3 : SanctionB :=
     --| 부과 요건: 업무정지 (c 는 해양조사기술자 x 의 업무를 정지시키는 처분), 해양조사업무 (k 는 해양조사 업무)
     trigger := fun w x => (∃ i : Entity, ((«업무정지» w x i) ∧ («해양조사업무» w i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 해양조사와 해양정보 활용에 관한 법률 · L013687.A61 · 간주 «공무원»
 def A61 : Deeming :=

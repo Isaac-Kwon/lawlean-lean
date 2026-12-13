@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014819
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «개발생산/1» : World → Entity → Prop
 opaque «개선권고/3» : World → Entity → Entity → Entity → Prop
 opaque «개선권고/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -62,8 +60,6 @@ opaque «인증취소/1» : World → Entity → Prop
 opaque «자료제출요청/1» : World → Entity → Prop
 opaque «접근성품질인증/2» : World → Entity → Entity → Prop
 opaque «정함고시/1» : World → Entity → Prop
-opaque «제14조사업추진/1» : World → Entity → Prop
-opaque «제1항정의» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «주기» : World → Entity → Entity → Prop
 opaque «지능정보서비스제품활용» : World → Entity → Prop
@@ -79,6 +75,9 @@ opaque «포상/1» : World → Entity → Prop
 opaque «포용적지능정보사회구현» : World → Entity → Prop
 opaque «포함/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
+
+opaque «□사업추진» : Quantity.Value → World → Entity → Prop
+opaque «□정의» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -295,8 +294,6 @@ opaque «전문기관» : World → Entity → Prop
 
 opaque «지정사업» : World → Entity → Entity → Prop
 
-opaque «지능정보화기본법제12조기관» : World → Entity → Prop
-
 opaque «지정방법» : World → Entity → Prop
 def «지정방법».delegated : Delegated Unit :=
   { src := "L014819.A13.P1", instrument := "대통령령", what := "전문기관 지정의 방법과 절차" }
@@ -425,8 +422,6 @@ def «시행령위임».delegated : Delegated Unit :=
 opaque «사회참여지원조치» : World → Entity → Prop
 
 opaque «교육대상» : World → Entity → Entity → Prop
-
-opaque «제14조사업추진» : World → Entity → Entity → Prop
 
 opaque «교육실시» : World → Entity → Entity → Prop
 
@@ -824,7 +819,7 @@ def A2.N4 : NormB (Entity × Entity) :=
     --| 주체: 적용주체 (x 는 이 법의 용어 뜻이 적용되는 주체)
     subject := fun w (x, d) => («적용주체» w x)
     --| 조건: 정의된용어 (d 는 이 법 제2조제1항에서 뜻이 정해진 용어)
-    cond := fun w (x, d) => ((«정의된용어» w d) ∧ ¬ («제1항정의» w d))
+    cond := fun w (x, d) => ((«정의된용어» w d) ∧ ¬ («□정의» (.ref "L014819.A2.P1") w d))
     --| 행위: 따름 (x 가 용어 d 의 뜻을 「지능정보화 기본법」에서 정하는 바에 따라 정함)
     act := fun w (x, d) => («따름» w x d) }
 
@@ -924,7 +919,7 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 디지털포용정책 (x 는 디지털포용 정책), 추진 (x 가 사업 e 를 추진함)
     cond := fun w (x, i, k, a) => ((«디지털포용정책» w i) ∧ («추진» w x i))
     --| 행위: 수립 (e 는 개체 y 를 수립하는 행위), 기본계획수립대상 (x 는 디지털포용 기본계획 문서)
-    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기본계획수립대상» w c) ∧ (∃ auto2 : Entity, ((«3년» w auto2) ∧ («주기» w e auto2))))) }
+    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기본계획수립대상» w c) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 3 })) ∧ («주기» w e auto2))))) }
 
 --| 디지털포용법 · L014819.A8.P2 · 규범 N2 (obligation)
 def A8.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1485,7 +1480,7 @@ def A18.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, y, e) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 제14조사업추진 (x 가 제14조제1항 각 호의 사업을 추진하는 상황 (조건))
-    cond := fun w (x, y, e) => («제14조사업추진/1» w x)
+    cond := fun w (x, y, e) => («□사업추진» (.ref "L014819.A14") w x)
     --| 행위: 교육 (x 는 디지털역량 교육), 교육대상 (x 는 교육 e 의 대상인 디지털취약계층)
     act := fun w (x, y, e) => (∃ e : Entity, ((«교육» w e) ∧ Sym.«행위자» w e x ∧ («교육대상» w e y))) }
 
@@ -1701,7 +1696,7 @@ def A21.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 유효기간 (c 는 개체 x 의 유효기간 (년 단위))
-    act := fun w x => (∃ auto5 : Entity, ((«5년» w auto5) ∧ («유효기간» w x auto5))) }
+    act := fun w x => (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 5 })) ∧ («유효기간» w x auto5))) }
 
 --| 디지털포용법 · L014819.A21.P3 · 규범 N4 (obligation)
 def A21.N4 : NormB (Entity × Entity) :=

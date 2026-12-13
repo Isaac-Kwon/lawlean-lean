@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011564
 open Lawlean Lawlean.Sym
 
-opaque «3개월» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «검증/2» : World → Entity → Entity → Prop
@@ -55,6 +54,10 @@ opaque «허가/1» : World → Entity → Prop
 opaque «허가받음/1» : World → Entity → Prop
 opaque «허가요건갖춤/1» : World → Entity → Prop
 opaque «허가취소/1» : World → Entity → Prop
+
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «상법제292조» : World → Entity → Prop
 
 opaque «판매시장경쟁촉진» : World → Entity → Prop
 
@@ -111,10 +114,6 @@ def «허가세부사항».delegated : Delegated Unit :=
 opaque «허가유효기간» : World → Entity → Entity → Prop
 
 opaque «최초허가» : World → Entity → Prop
-
-opaque «5년» : World → Entity → Prop
-
-opaque «3년» : World → Entity → Prop
 
 opaque «조건» : World → Entity → Entity → Prop
 
@@ -276,8 +275,6 @@ opaque «위반원인제공» : World → Entity → Entity → Prop
 
 opaque «시정명령» : World → Entity → Entity → Entity → Prop
 
-opaque «6개월이내» : World → Entity → Prop
-
 opaque «지급» : World → Entity → Entity → Entity → Prop
 
 opaque «수탁수수료» : World → Entity → Prop
@@ -384,10 +381,6 @@ opaque «공무원» : World → Entity → Prop
 
 opaque «위원회위원» : World → Entity → Prop
 
-opaque «형법127조적용» : World → Entity → Prop
-
-opaque «형법129조적용» : World → Entity → Prop
-
 opaque «형» : World → Entity → Prop
 
 opaque «한국방송광고진흥공사» : World → Entity → Prop
@@ -479,8 +472,6 @@ opaque «업무» : World → Entity → Prop
 opaque «주식회사규정» : World → Entity → Prop
 
 opaque «적용배제» : World → Entity → Entity → Prop
-
-opaque «상법제292조» : World → Entity → Prop
 
 opaque «이법또는공운법규정» : World → Entity → Prop
 
@@ -584,7 +575,7 @@ def «허가취소처분요건» : World → Entity → Entity → Prop :=
 
 --| 방송광고판매대행 등에 관한 법률 · L011564.A11.P1 · 정의 «취소위반예외»
 def «취소위반예외» : World → Entity → Entity → Prop :=
-  fun w x y => ((«결격사유해당» w x) ∧ (∃ auto1 : Entity, ((«3개월» w auto1) ∧ («대표자변경» w x y auto1))))
+  fun w x y => ((«결격사유해당» w x) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { months := 3 })) ∧ («대표자변경» w x y auto1))))
 
 --| 방송광고판매대행 등에 관한 법률 · L011564.A12.P2.I1 · 정의 «미성년피성년후견»
 def «미성년피성년후견» : World → Entity → Prop :=
@@ -713,11 +704,11 @@ def A7.N1 : NormB (Entity) :=
     --| 조건: 허가 (x 가 y 에 대해 받은 허가 (방송미디어통신위원회의 허가)), 광고판매대행사업 (x 는 광고판매대행사업)
     cond := fun w c => (∃ x : Entity, ((«허가» w x c) ∧ («광고판매대행사업» w c)))
     --| 행위: 허가유효기간 (x 의 허가 유효기간은 기간 y 이다), 5년 (x 는 5년 기간이다), 최초허가 (x 는 이 법 시행 후 최초로 받은 허가이다)
-    act := fun w c => (∃ d : Entity, ((«허가유효기간» w c d) ∧ («5년» w d) ∧ ¬ («최초허가» w c)))
+    act := fun w c => (∃ d : Entity, ((«허가유효기간» w c d) ∧ (Quantity.denotes w d (.period { years := 5 })) ∧ ¬ («최초허가» w c)))
     --| 면제: 최초허가 (x 는 이 법 시행 후 최초로 받은 허가이다)
     exempt := fun w c => («최초허가» w c)
     --| 대체 이행: 허가유효기간 (x 의 허가 유효기간은 기간 y 이다), 3년 (x 는 3년 기간이다), 최초허가 (x 는 이 법 시행 후 최초로 받은 허가이다)
-    alt := fun w c => (∃ d : Entity, ((«허가유효기간» w c d) ∧ («3년» w d) ∧ («최초허가» w c))) }
+    alt := fun w c => (∃ d : Entity, ((«허가유효기간» w c d) ∧ (Quantity.denotes w d (.period { years := 3 })) ∧ («최초허가» w c))) }
 
 --| 방송광고판매대행 등에 관한 법률 · L011564.A10.P1 · 규범 N1 (obligation)
 --| 허가 및 재허가 권한자는 방송미디어통신위원회, 사건 내 위원회 개입은 암묵적 결속
@@ -818,7 +809,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 광고판매대행자 (x 는 광고판매대행자), 허가취소처분요건
     cond := fun w (x, y, z) => ((«광고판매대행자» w y) ∧ («허가취소처분요건» w y z))
     --| 행위: 허가취소 (x 가 y 허가를 취소함), 업무정지 (x 가 y 에게 기간 z 동안 업무의 전부 또는 일부 정지를 명함), 6개월이내 (c 는 6개월 이내의 기간)
-    act := fun w (x, y, z) => ((«허가취소» w x z) ∨ (∃ auto3 : Entity, ((«6개월이내» w auto3) ∧ («업무정지» w x y auto3))))
+    act := fun w (x, y, z) => ((«허가취소» w x z) ∨ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.bound .le (.period { months := 6 }))) ∧ («업무정지» w x y auto3))))
     --| 면제: 취소위반예외
     exempt := fun w (x, y, z) => («취소위반예외» w y z) }
 
@@ -928,7 +919,7 @@ def A13.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 방송미디어통신위원회 (x 는 방송미디어통신위원회)
     subject := fun w (x, y, c) => («방송미디어통신위원회» w x)
     --| 조건: 위반원인제공 (x 가 e 의 위반 원인을 제공한다), 6개월이내 (c 는 6개월 이내의 기간)
-    cond := fun w (x, y, c) => ((«위반원인제공» w y x) ∧ («6개월이내» w c))
+    cond := fun w (x, y, c) => ((«위반원인제공» w y x) ∧ (Quantity.denotes w c (.bound .le (.period { months := 6 }))))
     --| 행위: 시정명령 (x 가 y 에게 기간 c 안에 시정할 것을 명한다)
     act := fun w (x, y, c) => («시정명령» w x y c) }
 
@@ -963,7 +954,7 @@ def A17.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 광고판매대행자 (x 는 광고판매대행자)
     subject := fun w (x, r, e) => («광고판매대행자» w x)
     --| 조건: 영업보고서 (x 는 영업보고서 문서), 회계연도종료후3개월 (사건 a 로부터 사건 e 까지 3개월 이내)
-    cond := fun w (x, r, e) => (∃ a : Entity, ((«영업보고서» w r) ∧ (Sym.timely "매 회계연도 종료 후 3개월 이내" "L011564.A17.P1" w a e) ∧ Sym.«행위자» w a x))
+    cond := fun w (x, r, e) => (∃ a : Entity, ((«영업보고서» w r) ∧ («회계연도종료후□» (.period { months := 3 }) w a e) ∧ Sym.«행위자» w a x))
     --| 행위: 제출 (사건 e 로 문서 r 을 방송미디어통신위원회에 제출)
     act := fun w (x, r, e) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ Sym.«내용» w e r)) }
 
@@ -1488,7 +1479,8 @@ def A41.I2 : SanctionB :=
     --| 부과 요건: 부정방법허가 (x 는 거짓이나 그 밖의 부정한 방법으로 제8조제1항 및 제2항에 따른 변경허가 또는 승인을 받았다)
     trigger := fun w x => («부정방법허가» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 방송광고판매대행 등에 관한 법률 · L011564.A42 · 형벌 (필수, 법원)
 def A42 : SanctionB :=

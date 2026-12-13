@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014190
 open Lawlean Lawlean.Sym
 
-opaque «2022년10월1일» : World → Entity → Prop
-opaque «60개월» : World → Entity → Prop
 opaque «결과» : World → Entity → Prop
 opaque «경비지급/1» : World → Entity → Prop
 opaque «공공기관» : World → Entity → Prop
@@ -49,8 +47,6 @@ opaque «임업인등소득안정» : World → Entity → Prop
 opaque «자료제공요청/1» : World → Entity → Prop
 opaque «재심사신청/1» : World → Entity → Prop
 opaque «재원조달/1» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제2항» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제외사유» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
@@ -72,6 +68,12 @@ opaque «행정권한위임수탁자» : World → Entity → Prop
 opaque «행정리이장» : World → Entity → Prop
 opaque «환수» : World → Entity → Prop
 opaque «회원직원» : World → Entity → Prop
+
+opaque «□요건충족» : Quantity.Value → World → Entity → Prop
+
+opaque «제1호사유» : World → Entity → Prop
+
+opaque «제2호사유» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -177,8 +179,6 @@ opaque «개발예정지구역산지» : World → Entity → Prop
 
 opaque «보상미수령산지분» : World → Entity → Entity → Prop
 
-opaque «산림청장1년이상이용인정» : World → Entity → Prop
-
 opaque «부적합채취산지» : World → Entity → Prop
 def «부적합채취산지».delegated : Delegated Unit :=
   { src := "L014190.A7.P2.I9", instrument := "대통령령", what := "일시적인 채취행위 등 임산물 생산 중 지급대상으로 부적합한 산지의 범위" }
@@ -246,8 +246,6 @@ def «임가농업외종합소득미만».delegated : Delegated Unit :=
 opaque «시설재배업소득미만» : World → Entity → Prop
 def «시설재배업소득미만».delegated : Delegated Unit :=
   { src := "L014190.A9.P1.I4", instrument := "대통령령", what := "시설재배업 소득금액 기준" }
-
-opaque «제1항요건충족» : World → Entity → Prop
 
 opaque «면적직접지불금지급받음» : World → Entity → Prop
 
@@ -550,10 +548,6 @@ opaque «부당이득» : World → Entity → Prop
 opaque «환수대상» : World → Entity → Entity → Prop
 
 opaque «사유해당» : World → Entity → Entity → Prop
-
-opaque «제1호사유» : World → Entity → Prop
-
-opaque «제2호사유» : World → Entity → Prop
 
 opaque «직접관련산지» : World → Entity → Entity → Prop
 
@@ -905,7 +899,7 @@ def A7.N1 : NormB (Entity) :=
     --| 행위: 임산물생산업직접지불금지급대상산지 (x 는 임산물생산업 직접지불금 지급대상이 될 수 있는 산지), 농업경영정보등록 (산지 x 가 기간 y 동안 농어업경영체법 제4조제1항제1호에 따라 농업경영 관련 정보가 등록되었다), 등록유효 (산지 x 의 등록이 기준일 y 에 유효하다)
     act := fun w x => ((«임산물생산업직접지불금지급대상산지» w x) ↔ (∃ y : Entity, ((«농업경영정보등록» w x y) ∧ («등록유효» w x y))))
     --| 면제: 등록유효 (산지 x 의 등록이 기준일 y 에 유효하다)
-    exempt := fun w x => ¬ (∃ auto2 : Entity, ((«2022년10월1일» w auto2) ∧ («등록유효» w x auto2))) }
+    exempt := fun w x => ¬ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.date ⟨2022, 10, 1⟩)) ∧ («등록유효» w x auto2))) }
 
 --| 임업ㆍ산림 공익기능 증진을 위한 직접지불제도 운영에 관한 법률 · L014190.A7.P2 · 규범 N2 (declaration)
 --| 제3호 단서 예외는 exempt; 제7호 단서는 보상미수령 산림청장 인정 시 지급대상으로 봄(deeming)
@@ -967,7 +961,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산림청장 (x 는 산림청장)
     subject := fun w (x, y, m) => («산림청장» w x)
     --| 조건: 제1항요건충족 (x 가 제1항 각 호의 요건 전부를 충족), 임가구성원 (x 는 임가 y 의 구성원), 임산물생산업직접지불금대상자 (x 는 임산물생산업 직접지불금 지급대상자)
-    cond := fun w (x, y, m) => ((«제1항요건충족» w m) ∧ («임가구성원» w y m) ∧ («임산물생산업직접지불금대상자» w y))
+    cond := fun w (x, y, m) => ((«□요건충족» (.ref "L014190.A9.P1") w m) ∧ («임가구성원» w y m) ∧ («임산물생산업직접지불금대상자» w y))
     --| 행위: 지급 (사건 e 에서 금액 b 를 지급한다 (행위자 행위자, 상대방 상대방)), 소규모임가직접지불금 (x 는 소규모임가직접지불금)
     act := fun w (x, y, m) => (∃ e : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e y ∧ («소규모임가직접지불금» w y)))
     --| 면제: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조)), 면적직접지불금지급받음 (x 가 면적직접지불금을 지급받음 (신청일 해당 연도 한정))
@@ -981,7 +975,7 @@ def A9.N2 : NormB (Entity × Entity) :=
     --| 주체: 산림청장 (x 는 산림청장)
     subject := fun w (x, m) => («산림청장» w x)
     --| 조건: 제1항요건충족 (x 가 제1항 각 호의 요건 전부를 충족)
-    cond := fun w (x, m) => ¬ («제1항요건충족» w m)
+    cond := fun w (x, m) => ¬ («□요건충족» (.ref "L014190.A9.P1") w m)
     --| 행위: 지급 (사건 e 에서 금액 b 를 지급한다 (행위자 행위자, 상대방 상대방)), 면적직접지불금 (x 는 면적직접지불금)
     act := fun w (x, m) => (∃ e : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e m ∧ («면적직접지불금» w m))) }
 
@@ -1321,7 +1315,7 @@ def A20.N3 : NormB (Entity × Entity) :=
     --| 주체: 공무원등 (x 는 관계 공무원 등)
     subject := fun w (c, l) => («공무원등» w c)
     --| 조건: 등록자 (x 는 공익직접지불금 등록자)
-    cond := fun w (c, l) => (∃ b : Entity, (((«제1항» w b) ∨ («제2항» w b)) ∧ («조사수거필요» w b) ∧ («등록자» w l)))
+    cond := fun w (c, l) => (∃ b : Entity, (((Quantity.denotes w b (.ref "L014190.A20.P1")) ∨ (Quantity.denotes w b (.ref "L014190.A20.P2"))) ∧ («조사수거필요» w b) ∧ («등록자» w l)))
     --| 행위: 출입 (사건 e 는 장소 c 에 출입하는 행위)
     act := fun w (c, l) => (∃ e : Entity, ((«출입/1» w e) ∧ Sym.«행위자» w e c ∧ Sym.«대상» w e l)) }
 
@@ -1332,7 +1326,7 @@ def A20.N4 : NormB (Entity × Entity) :=
     --| 주체: 공무원등 (x 는 관계 공무원 등)
     subject := fun w (c, l) => («공무원등» w c)
     --| 조건: 등록자 (x 는 공익직접지불금 등록자)
-    cond := fun w (c, l) => (∃ b : Entity, (((«제1항» w b) ∨ («제2항» w b)) ∧ («조사수거필요» w b) ∧ («등록자» w l)))
+    cond := fun w (c, l) => (∃ b : Entity, (((Quantity.denotes w b (.ref "L014190.A20.P1")) ∨ (Quantity.denotes w b (.ref "L014190.A20.P2"))) ∧ («조사수거필요» w b) ∧ («등록자» w l)))
     --| 행위: 열람 (사건 e 는 장부·서류 c 를 열람하는 행위)
     act := fun w (c, l) => (∃ e : Entity, ((«열람/1» w e) ∧ Sym.«행위자» w e c ∧ Sym.«대상» w e l)) }
 
@@ -1442,7 +1436,7 @@ def A23.N5 : NormB (Entity) :=
     --| 조건: 가산기간 (기간 g 은 가산금을 징수하는 기간)
     cond := fun w g => (∃ c : Entity, («가산기간» w g c))
     --| 행위: -
-    act := fun w g => (∃ auto12 : Entity, ((«60개월» w auto12) ∧ («기간길이» w g auto12))) }
+    act := fun w g => (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { months := 60 })) ∧ («기간길이» w g auto12))) }
 
 --| 임업ㆍ산림 공익기능 증진을 위한 직접지불제도 운영에 관한 법률 · L014190.A23.P4 · 규범 N6 (declaration)
 def A23.N6 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1757,7 +1751,8 @@ def A31.I1 : SanctionB :=
     --| 부과 요건: 신청수령 (x 가 공익직접지불금 i 를 신청하거나 수령하였다), 부정한방법 (거짓이나 그 밖의 부정한 방법)
     trigger := fun w x => (∃ e : Entity, ((«신청수령» w x e) ∧ (OT.evaluative "거짓이나 그 밖의 부정한 방법" "L014190.A31.I1" w x)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 임업ㆍ산림 공익기능 증진을 위한 직접지불제도 운영에 관한 법률 · L014190.A31.I2 · 징역 (필수, 법원)
 def A31.I2 : SanctionB :=
@@ -1767,7 +1762,8 @@ def A31.I2 : SanctionB :=
     --| 부과 요건: 등록변경신고 (x 가 제17조제2항 등록 또는 제19조 변경등록 신청·신고를 하였다), 부정한방법 (거짓이나 그 밖의 부정한 방법)
     trigger := fun w x => (∃ i : Entity, ((«등록변경신고» w x i) ∧ (OT.evaluative "거짓이나 그 밖의 부정한 방법" "L014190.A31.I1" w x)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 임업ㆍ산림 공익기능 증진을 위한 직접지불제도 운영에 관한 법률 · L014190.A31.I3 · 징역 (필수, 법원)
 def A31.I3 : SanctionB :=
@@ -1777,7 +1773,8 @@ def A31.I3 : SanctionB :=
     --| 부과 요건: 서류거짓증명 (x 가 제출 서류 내용이 거짓임을 알고도 증명하여 주었다)
     trigger := fun w x => (∃ i : Entity, («서류거짓증명» w x i))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 임업ㆍ산림 공익기능 증진을 위한 직접지불제도 운영에 관한 법률 · L014190.A31.I4 · 징역 (필수, 법원)
 def A31.I4 : SanctionB :=
@@ -1787,7 +1784,8 @@ def A31.I4 : SanctionB :=
     --| 부과 요건: 직무정보 (정보 i 는 x 가 직무상 알게 된 정보이다), 제공누설 (x 가 정보 i 를 다른 사람에게 제공 또는 누설), 목적외사용 (x 가 정보 i 를 해당 목적 외의 용도로 사용)
     trigger := fun w x => (∃ i : Entity, ((«직무정보» w x i) ∧ (∃ y : Entity, ((«제공누설» w x i) ∨ («목적외사용» w x i)))))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 임업ㆍ산림 공익기능 증진을 위한 직접지불제도 운영에 관한 법률 · L014190 · 간주 «임산물생산업 직접지불금 지급대상 산지»
 def A7.P2.I7.«단서» : Deeming :=

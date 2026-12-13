@@ -76,7 +76,6 @@ opaque «조사보고신고자료/1» : World → Entity → Prop
 opaque «종합계획수립등» : World → Entity → Prop
 opaque «중대사고보고수령» : World → Entity → Entity → Prop
 opaque «중앙행정기관의장» : World → Entity → Prop
-opaque «지체없이이내7일» : World → Entity → Entity → Prop
 opaque «참여» : World → Entity → Prop
 opaque «출연가능/1» : World → Entity → Prop
 opaque «출연보조/1» : World → Entity → Prop
@@ -84,6 +83,10 @@ opaque «취약계층배려/3» : World → Entity → Entity → Entity → Pro
 opaque «통관완료/1» : World → Entity → Prop
 opaque «포함/3» : World → Entity → Entity → Entity → Prop
 opaque «행사» : World → Entity → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당/1.1» : Quantity.Value → World → Entity → Prop
+opaque «지체없이이내□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -301,8 +304,6 @@ opaque «비용산정방법» : World → Entity → Prop
 def «비용산정방법».delegated : Delegated Unit :=
   { src := "L011150.A9_2.P2", instrument := "대통령령", what := "안전성조사 소요 비용의 산정 및 징수 방법" }
 
-opaque «제1항해당» : World → Entity → Entity → Prop
-
 opaque «명령» : World → Entity → Prop
 
 opaque «통관단계수입제품» : World → Entity → Prop
@@ -354,8 +355,6 @@ opaque «자료요청» : World → Entity → Entity → Entity → Prop
 opaque «따름» : World → Entity → Entity → Prop
 
 opaque «결과제공» : World → Entity → Entity → Entity → Prop
-
-opaque «제9조의3제4항해당» : World → Entity → Prop
 
 opaque «세부사항» : World → Entity → Prop
 def «세부사항».delegated : Delegated Unit :=
@@ -1275,7 +1274,7 @@ def A9_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 중앙행정기관장 (x 는 중앙행정기관의 장)
     subject := fun w (x, e, y, c) => («중앙행정기관장» w x)
     --| 조건: 제1항해당 (e 는 제9조의2 제1항에 따라 요청에 응하는 행위), 안전성조사요청 (e 는 소비자 y 가 제품 c 에 대해 한 안전성조사 요청 (요청사유·범위·신분증명 포함))
-    cond := fun w (x, e, y, c) => ((«제1항해당» w e x) ∧ («안전성조사요청» w e y c))
+    cond := fun w (x, e, y, c) => ((«□해당» (.ref "L011150.A9_2.P1") w e x) ∧ («안전성조사요청» w e y c))
     --| 행위: 안전성조사실시 (e 는 제품 c 에 대한 안전성조사를 실시하는 활동), 결과통보 (e 는 기관 x 가 소비자 y 에게 안전성조사 결과 c 를 통보함), 통보방법 (결과 통보의 방법은 대통령령이 정함)
     act := fun w (x, e, y, c) => (∃ g : Entity, (∃ f : Entity, ((«안전성조사실시» w f c) ∧ Sym.«행위자» w f x ∧ («결과통보» w g x y) ∧ Sym.«행위자» w g x ∧ Sym.«상대방» w g y ∧ Sym.«내용» w g c ∧ («통보방법» w g)))) }
 
@@ -1287,7 +1286,7 @@ def A9_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 중앙행정기관장 (x 는 중앙행정기관의 장)
     subject := fun w (x, e, y, c) => («중앙행정기관장» w x)
     --| 조건: 제1항해당 (e 는 제9조의2 제1항에 따라 요청에 응하는 행위), 안전성조사요청 (e 는 소비자 y 가 제품 c 에 대해 한 안전성조사 요청 (요청사유·범위·신분증명 포함))
-    cond := fun w (x, e, y, c) => ((«제1항해당» w e x) ∧ («안전성조사요청» w e y c))
+    cond := fun w (x, e, y, c) => ((«□해당» (.ref "L011150.A9_2.P1") w e x) ∧ («안전성조사요청» w e y c))
     --| 행위: 비용징수 (e 는 기관 x 가 소비자 y 로부터 안전성조사 비용 c 를 징수함), 비용산정방법 (비용 산정·징수 방법은 대통령령이 정함)
     act := fun w (x, e, y, c) => (∃ f : Entity, ((«비용징수/4» w f x y c) ∧ («비용산정방법» w f))) }
 
@@ -1407,7 +1406,7 @@ def A9_4.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙행정기관장 (x 는 중앙행정기관의 장)
     subject := fun w (x, y, c) => («중앙행정기관장» w x)
     --| 조건: 안전성조사실시 (e 는 제품 c 에 대한 안전성조사를 실시하는 활동), 제9조의3제4항해당 (제품 p 가 제9조의3제4항 각 호의 어느 하나에 해당함), 관세청장 (x 는 관세청장)
-    cond := fun w (x, y, c) => (∃ p : Entity, ((«안전성조사실시» w x p) ∧ («제9조의3제4항해당» w p) ∧ («관세청장» w y)))
+    cond := fun w (x, y, c) => (∃ p : Entity, ((«안전성조사실시» w x p) ∧ («□해당/1.1» (.ref "L011150.A9_3.P4") w p) ∧ («관세청장» w y)))
     --| 행위: 반송폐기개선요청 (사건 e 는 관세청장에게 반송·폐기·개선조치를 요청하는 행위)
     act := fun w (x, y, c) => (∃ e : Entity, («반송폐기개선요청/4» w e x y c)) }
 
@@ -1554,7 +1553,7 @@ def A13_3.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (y, e0) => («사고조사명령받음» w y e0)
     --| 행위: 사고조사개시 (x 가 사고조사 y 를 개시함)
-    act := fun w (y, e0) => (∃ e : Entity, ((«사고조사개시/1» w e) ∧ Sym.«행위자» w e y ∧ («지체없이이내7일» w e0 e))) }
+    act := fun w (y, e0) => (∃ e : Entity, ((«사고조사개시/1» w e) ∧ Sym.«행위자» w e y ∧ («지체없이이내□» (.period { days := 7 }) w e0 e))) }
 
 --| 제품안전기본법 · L011150.A13_3.P3 · 규범 N3 (obligation)
 --| 즉시 — timely 기호

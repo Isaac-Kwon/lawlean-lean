@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009881
 open Lawlean Lawlean.Sym
 
-opaque «2회불출석» : World → Entity → Prop
-opaque «3개월이내» : World → Entity → Entity → Prop
 opaque «거부» : World → Entity → Entity → Prop
 opaque «공표/1» : World → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Prop
@@ -58,6 +56,12 @@ opaque «포함» : World → Entity → Entity → Prop
 opaque «피해/1» : World → Entity → Prop
 opaque «필요하다고인정» : World → Entity → Prop
 opaque «합의/1» : World → Entity → Prop
+
+opaque «□불출석» : Quantity.Value → World → Entity → Prop
+opaque «보관기간□» : Quantity.Value → World → Entity → Prop
+opaque «사망후□» : Quantity.Value → World → Entity → Prop
+opaque «사유소멸□소명» : Quantity.Value → World → Entity → Entity → Prop
+opaque «접수일부터□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -229,8 +233,6 @@ opaque «청구권» : World → Entity → Prop
 
 opaque «단독행사» : World → Entity → Entity → Prop
 
-opaque «사망후30년» : World → Entity → Prop
-
 opaque «고충처리인두기» : World → Entity → Entity → Prop
 
 opaque «언론피해예방구제» : World → Entity → Entity → Prop
@@ -377,8 +379,6 @@ opaque «보도원본보관» : World → Entity → Entity → Prop
 
 opaque «전자기록보관» : World → Entity → Entity → Prop
 
-opaque «보관기간6개월» : World → Entity → Prop
-
 opaque «대통령령방식» : World → Entity → Prop
 def «대통령령방식».delegated : Delegated Unit :=
   { src := "L009881.A15.P8", instrument := "대통령령", what := "인터넷신문·인터넷뉴스서비스 보관 방식" }
@@ -463,15 +463,11 @@ opaque «관할중재부» : World → Entity → Entity → Prop
 
 opaque «지정» : World → Entity → Entity → Entity → Prop
 
-opaque «접수일부터14일이내» : World → Entity → Entity → Prop
-
 opaque «조정기일지정» : World → Entity → Entity → Prop
 
 opaque «신청취하간주» : World → Entity → Prop
 
 opaque «속행신청» : World → Entity → Entity → Prop
-
-opaque «사유소멸3일이내소명» : World → Entity → Entity → Prop
 
 opaque «속행» : World → Entity → Entity → Prop
 
@@ -715,13 +711,13 @@ def «방송» : World → Entity → Prop :=
 def «언론» : World → Entity → Prop :=
   fun w x => ((«방송» w x) ∨ («신문» w x) ∨ («잡지등정기간행물» w x) ∨ («뉴스통신» w x) ∨ («인터넷신문» w x))
 
---| 언론중재 및 피해구제 등에 관한 법률 · L009881.A2.I7 · 정의 «잡지등정기간행물사업자»
-def «잡지등정기간행물사업자» : World → Entity → Prop :=
-  fun w x => ((«정기간행물사업자» w x) ∧ (∃ y : Entity, (((«잡지» w y) ∨ («기타간행물» w y)) ∧ («발행» w x y))))
-
 --| 언론중재 및 피해구제 등에 관한 법률 · L009881.A2.I3 · 정의 «방송사업자»
 def «방송사업자» : World → Entity → Prop :=
   fun w x => ((«지상파방송사업자» w x) ∨ («종합유선방송사업자» w x) ∨ («위성방송사업자» w x) ∨ («방송채널사용사업자» w x))
+
+--| 언론중재 및 피해구제 등에 관한 법률 · L009881.A2.I7 · 정의 «잡지등정기간행물사업자»
+def «잡지등정기간행물사업자» : World → Entity → Prop :=
+  fun w x => ((«정기간행물사업자» w x) ∧ (∃ y : Entity, (((«잡지» w y) ∨ («기타간행물» w y)) ∧ («발행» w x y))))
 
 --| 언론중재 및 피해구제 등에 관한 법률 · L009881.A2.I12 · 정의 «언론사»
 def «언론사» : World → Entity → Prop :=
@@ -987,7 +983,7 @@ def A5_2.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 유족 (y 는 사망한 사람 x 의 유족)
     subject := fun w (x, y, a, l) => («유족» w x y)
     --| 조건: 사망한사람 (x 는 사망한 사람), 사망후30년 (사망 후 30년이 지났다 (x 기준)), 다른법률특별규정 (x 는 다른 법률에 특별한 규정이 있는 법률)
-    cond := fun w (x, y, a, l) => ((«사망한사람» w y) ∧ («사망후30년» w y) ∧ ¬ (∃ l : Entity, («다른법률특별규정» w l)))
+    cond := fun w (x, y, a, l) => ((«사망한사람» w y) ∧ («사망후□» (.period { years := 30 }) w y) ∧ ¬ (∃ l : Entity, («다른법률특별규정» w l)))
     --| 행위: 구제절차 (x 는 인격권 침해에 따른 구제절차)
     act := fun w (x, y, a, l) => ¬ (∃ c : Entity, ((«구제절차» w c) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a c)) }
 
@@ -1320,7 +1316,7 @@ def A15.N10 : NormB (Entity × Entity) :=
     --| 조건: 보도과정성립 (x 는 보도과정에서 성립한 정정 대상 내용)
     cond := fun w (x, i) => («보도과정성립» w i)
     --| 행위: 보도원본보관 (사건 e 로 x 가 보도 y 의 원본 또는 사본을 보관한다), 보관기간6개월 (x 는 공표 후 6개월간 보관 기간)
-    act := fun w (x, i) => ((«보도원본보관» w x i) ∧ («보관기간6개월» w i)) }
+    act := fun w (x, i) => ((«보도원본보관» w x i) ∧ («보관기간□» (.period { months := 6 }) w i)) }
 
 --| 언론중재 및 피해구제 등에 관한 법률 · L009881.A15.P8 · 규범 N11 (obligation)
 def A15.N11 : NormB (Entity × Entity) :=
@@ -1331,7 +1327,7 @@ def A15.N11 : NormB (Entity × Entity) :=
     --| 조건: 인터넷신문뉴스서비스보도 (x 는 인터넷신문 및 인터넷뉴스서비스 보도)
     cond := fun w (x, i) => («인터넷신문뉴스서비스보도» w i)
     --| 행위: 전자기록보관 (사건 e 로 x 가 보도 y 의 전자기록을 보관한다), 보관기간6개월 (x 는 공표 후 6개월간 보관 기간), 대통령령방식
-    act := fun w (x, i) => ((«전자기록보관» w x i) ∧ («보관기간6개월» w i) ∧ («대통령령방식» w x)) }
+    act := fun w (x, i) => ((«전자기록보관» w x i) ∧ («보관기간□» (.period { months := 6 }) w i) ∧ («대통령령방식» w x)) }
 
 --| 언론중재 및 피해구제 등에 관한 법률 · L009881.A16.P1 · 규범 N1 (permission)
 def A16.N1 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1374,7 +1370,7 @@ def A17.N1 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 범죄혐의보도 (x 는 언론등에 의하여 범죄혐의가 있다고 보도 또는 공표된 자이다), 형사조치보도 (x 는 언론등에 의하여 형사상의 조치를 받았다고 보도 또는 공표된 자이다)
     subject := fun w (x, i, a, k, e, y) => ((«범죄혐의보도» w x) ∨ («형사조치보도» w x))
     --| 조건: 형사절차종결 (사건 a 에서 x 에 대한 형사절차가 무죄판결 또는 이와 동등한 형태로 종결되었다), 사실인지 (x 가 사건 a 의 종결 사실을 안 사건 k)
-    cond := fun w (x, i, a, k, e, y) => ((«형사절차종결» w a x) ∧ («사실인지» w k x) ∧ («3개월이내» w k e))
+    cond := fun w (x, i, a, k, e, y) => ((«형사절차종결» w a x) ∧ («사실인지» w k x) ∧ (Quantity.span .le ({ months := 3 }) w k e))
     --| 행위: 추후보도청구 (사건 e 에서 x 가 언론사등 y 에 추후보도의 게재를 청구한 사건)
     act := fun w (x, i, a, k, e, y) => (∃ e : Entity, ((«추후보도청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e y)) }
 
@@ -1457,7 +1453,7 @@ def A19.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신청 (x 는 법원에 대한 신청), 접수 (사건 e 는 소 x 가 접수된 사건)
     cond := fun w (x, k, a) => ((«신청» w k) ∧ («접수» w a k))
     --| 행위: 접수일부터14일이내 (사건 a 의 접수일로부터 14일 이내에 사건 e 가 이루어짐)
-    act := fun w (x, k, a) => (∃ e : Entity, («접수일부터14일이내» w e a)) }
+    act := fun w (x, k, a) => (∃ e : Entity, («접수일부터□» (.bound .le (.period { days := 14 })) w e a)) }
 
 --| 언론중재 및 피해구제 등에 관한 법률 · L009881.A19.P2 · 규범 N4 (obligation)
 def A19.N4 : NormB (Entity × Entity × Entity) :=
@@ -1477,7 +1473,7 @@ def A19.N5 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k) => True
     --| 조건: -
-    cond := fun w (x, k) => ((«신청인» w x k) ∧ («출석요구받음» w x) ∧ («2회불출석» w x))
+    cond := fun w (x, k) => ((«신청인» w x k) ∧ («출석요구받음» w x) ∧ («□불출석» (.count 2 "회") w x))
     --| 행위: 신청취하간주 (조정신청 c 가 취하된 것으로 본다 (간주))
     act := fun w (x, k) => («신청취하간주» w k) }
 
@@ -1490,7 +1486,7 @@ def A19.N7 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 정당한사유출석불능 (천재지변이나 그 밖의 정당한 사유로 출석하지 못한 경우)
     cond := fun w (x, k, a, b) => ((OT.evaluative "천재지변이나 그 밖의 정당한 사유로 출석하지 못한 경우" "L009881.A19.P4" w a) ∧ («사유소멸» w a))
     --| 행위: 속행신청 (x 가 사건 e 로 기일 속행을 신청한다), 사유소멸3일이내소명 (사건 e 에서 x 가 사유 소멸 후 3일 이내에 중재부에 소명한다)
-    act := fun w (x, k, a, b) => (∃ e : Entity, ((«속행신청» w e x) ∧ («사유소멸3일이내소명» w e x))) }
+    act := fun w (x, k, a, b) => (∃ e : Entity, ((«속행신청» w e x) ∧ («사유소멸□소명» (.bound .le (.period { days := 3 })) w e x))) }
 
 --| 언론중재 및 피해구제 등에 관한 법률 · L009881.A19.P4 · 규범 N8 (obligation)
 def A19.N8 : NormB (Entity × Entity × Entity) :=

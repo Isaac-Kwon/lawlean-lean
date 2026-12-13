@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013784
 open Lawlean Lawlean.Sym
 
-opaque «1개월이내» : World → Entity → Prop
-opaque «1년후» : World → Entity → Prop
-opaque «7일» : World → Entity → Prop
 opaque «가구원» : World → Entity → Prop
 opaque «개선방안포함» : World → Entity → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -80,9 +77,6 @@ opaque «자료제출요청/1» : World → Entity → Prop
 opaque «재원조달포함» : World → Entity → Entity → Prop
 opaque «재참여/1» : World → Entity → Prop
 opaque «전에» : World → Entity → Entity → Prop
-opaque «정지횟수3회/1» : World → Entity → Prop
-opaque «제1항책임» : World → Entity → Prop
-opaque «제2항책임» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공/3» : World → Entity → Entity → Entity → Prop
 opaque «종료» : World → Entity → Prop
@@ -111,6 +105,10 @@ opaque «필요사항포함» : World → Entity → Entity → Prop
 opaque «해소» : World → Entity → Prop
 opaque «협의» : World → Entity → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□책임» : Quantity.Value → World → Entity → Prop
+opaque «□후» : Quantity.Value → World → Entity → Prop
+opaque «정지횟수□» : Quantity.Value → World → Entity → Prop
 
 opaque «통합취업지원서비스제공» : World → Entity → Entity → Prop
 
@@ -165,8 +163,6 @@ opaque «확정» : World → Entity → Entity → Prop
 opaque «자료제출요청» : World → Entity → Entity → Prop
 
 opaque «중앙행정기관의장» : World → Entity → Prop
-
-opaque «5년주기» : World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -503,8 +499,6 @@ opaque «지급정지» : World → Entity → Entity → Prop
 opaque «신고소득초과» : World → Entity → Entity → Prop
 
 opaque «지급간주» : World → Entity → Entity → Prop
-
-opaque «정지횟수3회» : World → Entity → Entity → Prop
 
 opaque «수급자격철회» : World → Entity → Entity → Prop
 
@@ -938,7 +932,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 중앙행정기관의장 (x 는 관계 중앙행정기관의 장)
     cond := fun w (x, e, p) => ((«중앙행정기관의장» w p) ∧ («협의» w x p))
     --| 행위: 기본계획수립 (e 는 개체 x 가 기본계획 y 를 수립하는 사건), 5년주기 (사건 e 가 5년마다 반복되는 주기임)
-    act := fun w (x, e, p) => (∃ e : Entity, ((«기본계획수립» w e x) ∧ («5년주기» w e x))) }
+    act := fun w (x, e, p) => (∃ e : Entity, ((«기본계획수립» w e x) ∧ (Quantity.span .le ({ years := 5 }) w e x))) }
 
 --| 구직자 취업촉진 및 생활안정지원에 관한 법률 · L013784.A5.P2.I1 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity) :=
@@ -1237,11 +1231,11 @@ def A12.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 수급자격인정통지일 (사건 a 가 제10조제1항에 따른 수급자격 인정 통지이고 y 에 대해 이루어진 날), 수급자격인정 (x 는 제10조제1항에 따라 인정된 수급자격)
     cond := fun w (x, y, a, e) => ((«수급자격인정통지일» w a y) ∧ («수급자격인정» w y))
     --| 행위: 취업활동계획수립 (사건 e 가 개인별 취업활동계획 수립 행위로서 x 가 y 에 대해 수행), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, a, e) => (∃ e : Entity, ((«취업활동계획수립» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto7 : Entity, ((«1개월이내» w auto7) ∧ («기간/3» w e auto7 a)))))
+    act := fun w (x, y, a, e) => (∃ e : Entity, ((«취업활동계획수립» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.bound .le (.period { months := 1 }))) ∧ («기간/3» w e auto7 a)))))
     --| 면제: -
     exempt := fun w (x, y, a, e) => False
     --| 대체 이행: -
-    alt := fun w (x, y, a, e) => (∃ d : Entity, ((«기간연장» w d) ∧ Sym.«대상» w d y ∧ Sym.«행위자» w d x ∧ (∃ auto8 : Entity, ((«7일» w auto8) ∧ («범위» w d auto8))))) }
+    alt := fun w (x, y, a, e) => (∃ d : Entity, ((«기간연장» w d) ∧ Sym.«대상» w d y ∧ Sym.«행위자» w d x ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { days := 7 })) ∧ («범위» w d auto8))))) }
 
 --| 구직자 취업촉진 및 생활안정지원에 관한 법률 · L013784.A12.P4 · 규범 N4 (permission)
 def A12.N4 : NormB (Entity × Entity × Entity) :=
@@ -1395,7 +1389,7 @@ def A15.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w e => True
     --| 행위: 수급자 (수급자 (정의어)), 인정통지 (사건 e 에서 수급자 x 가 수급자격의 인정 통지를 받음), 취업지원서비스기간 (x 는 취업지원서비스기간)
-    act := fun w e => (∀ x : Entity, ((«수급자» w x) → (∃ d : Entity, ((«인정통지» w d x) ∧ («취업지원서비스기간» w e) ∧ («기간시작» w e d) ∧ ((«기간끝» w e d) ∧ («1년후» w d)))))) }
+    act := fun w e => (∀ x : Entity, ((«수급자» w x) → (∃ d : Entity, ((«인정통지» w d x) ∧ («취업지원서비스기간» w e) ∧ («기간시작» w e d) ∧ ((«기간끝» w e d) ∧ («□후» (.period { years := 1 }) w d)))))) }
 
 --| 구직자 취업촉진 및 생활안정지원에 관한 법률 · L013784.A15.P2 · 규범 N2 (permission)
 --| 6개월 이내 범위 — 연장상한 measure 는 별도 표시, 기한 인자 없이 연장 술어로 표현
@@ -1661,7 +1655,7 @@ def A21.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관)
     subject := fun w (x, e, y) => («고용노동부장관» w x)
     --| 조건: 정지횟수3회 (지급정지 횟수가 3회에 이른 상태)
-    cond := fun w (x, e, y) => («정지횟수3회/1» w y)
+    cond := fun w (x, e, y) => («정지횟수□» (.count 3 "회") w y)
     --| 행위: 수급자격철회 (사건 e: 수급자격 인정을 철회)
     act := fun w (x, e, y) => (∃ e : Entity, ((«수급자격철회» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -1672,7 +1666,7 @@ def A21.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관)
     subject := fun w (x, e, y) => («고용노동부장관» w x)
     --| 조건: 정지횟수3회 (지급정지 횟수가 3회에 이른 상태)
-    cond := fun w (x, e, y) => («정지횟수3회/1» w y)
+    cond := fun w (x, e, y) => («정지횟수□» (.count 3 "회") w y)
     --| 행위: 취업지원중단 (사건 e: 취업지원을 중단)
     act := fun w (x, e, y) => (∃ e : Entity, ((«취업지원중단» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -1880,7 +1874,7 @@ def A28.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공모 (x 가 y 와 부정 지급에 공모함)
     cond := fun w (y, z, i) => ((«거짓지급» w i z) ∧ («공모» w y z))
     --| 행위: 연대책임 (x 와 y 가 제1항·제2항 책임에 대해 연대하여 책임을 짐)
-    act := fun w (y, z, i) => (∃ p : Entity, ((«연대책임» w y z) ∧ («책임범위» w y p) ∧ («제1항책임» w p) ∧ («제2항책임» w p))) }
+    act := fun w (y, z, i) => (∃ p : Entity, ((«연대책임» w y z) ∧ («책임범위» w y p) ∧ («□책임» (.ref "L013784.A28.P1") w p) ∧ («□책임» (.ref "L013784.A28.P2") w p))) }
 
 --| 구직자 취업촉진 및 생활안정지원에 관한 법률 · L013784.A28.P4 · 규범 N4 (permission)
 def A28.N4 : NormB (Entity × Entity × Entity) :=

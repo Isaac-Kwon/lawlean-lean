@@ -1,0 +1,70 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_denotes": 1,
+  "typed_generic": 1,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "3분의1이상",
+   "owner": "A8.N2",
+   "src": "L011575.A8.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 3,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "15일이내",
+   "owner": "A8.N3",
+   "src": "L011575.A8.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 15,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "출석3분의2찬성",
+   "owner": "A9.N1",
+   "src": "L011575.A9",
+   "status": "typed",
+   "stem": "출석□찬성",
+   "values": [
+    {
+     "den": 3,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  }
+ ]
+}

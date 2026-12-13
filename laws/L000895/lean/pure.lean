@@ -24,6 +24,8 @@ opaque Pilyo : World → Entity → Entity → Prop
 opaque Hakgyosiseolsaeopgwanryeongeomsa1 : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 
+opaque QHaengwi : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Gyohwan : World → Entity → Prop
 
 opaque Gansohwajeolcha : World → Entity → Prop
@@ -168,8 +170,6 @@ opaque Sonsilbateum : World → Entity → Entity → Prop
 
 opaque Sonsilbosang : World → Entity → Entity → Prop
 
-opaque Je8johaengwi : World → Entity → Entity → Prop
-
 opaque Gwonri : World → Entity → Prop
 
 opaque Gigan : World → Entity → Prop
@@ -207,8 +207,6 @@ opaque Bujeongsudanseungin : World → Entity → Entity → Prop
 opaque Sihaenggyehoekbyeongyeong : World → Entity → Prop
 
 opaque Cheongmunsilsi : World → Entity → Entity → Prop
-
-opaque Je11josayu : World → Entity → Entity → Prop
 
 opaque Cheongmun : World → Entity → Prop
 
@@ -393,7 +391,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000895.A9.P1"
     kind := .obligation
     subject := fun w (x, y, e) => (Saeopsihaengja w x)
-    cond := fun w (x, y, e) => (∃ h : Entity, ((Je8johaengwi w h x) ∧ (Sonsilbateum w y h)))
+    cond := fun w (x, y, e) => (∃ h : Entity, ((QHaengwi (.ref "L000895.A8") w h x) ∧ (Sonsilbateum w y h)))
     act := fun w (x, y, e) => (∃ e0 : Entity, ((Sonsilbosang1 w e0) ∧ Sym.Actor w e0 x ∧ Sym.Recipient w e0 y ∧ Sym.Object w e0 y)) }
 
 def A10.N1 : NormB (Entity × Entity) :=

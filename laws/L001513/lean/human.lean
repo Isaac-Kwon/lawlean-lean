@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001513
 open Lawlean Lawlean.Sym
 
-opaque «1년이내» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «6개월이내» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «갱신/1» : World → Entity → Prop
 opaque «검사/2» : World → Entity → Entity → Prop
@@ -44,7 +40,6 @@ opaque «국제식물검역인증원» : World → Entity → Prop
 opaque «규제병해충검출» : World → Entity → Prop
 opaque «기간내» : World → Entity → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Prop
-opaque «기한이내6개월» : World → Entity → Prop
 opaque «내보임/1» : World → Entity → Prop
 opaque «농림업생산» : World → Entity → Prop
 opaque «농림축산식품부» : World → Entity → Prop
@@ -151,10 +146,6 @@ opaque «정밀검사결과통지/1» : World → Entity → Prop
 opaque «정밀검사의뢰/1» : World → Entity → Prop
 opaque «정밀검사의뢰받음» : World → Entity → Entity → Prop
 opaque «정보요청/1» : World → Entity → Prop
-opaque «제12조제6항» : World → Entity → Prop
-opaque «제13조» : World → Entity → Prop
-opaque «제2항에따른검역대상» : World → Entity → Prop
-opaque «제8조부터제11조» : World → Entity → Prop
 opaque «조사원인/2» : World → Entity → Entity → Prop
 opaque «준수/1» : World → Entity → Prop
 opaque «준하는조치/1» : World → Entity → Prop
@@ -186,6 +177,15 @@ opaque «해당자» : World → Entity → Prop
 opaque «행위자지시» : World → Entity → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «회수폐기반송필요조치» : World → Entity → Prop
+
+opaque «□각호해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□부터□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□에따른검역대상» : Quantity.Value → World → Entity → Prop
+opaque «□위반유출» : Quantity.Value → World → Entity → Prop
+opaque «기한이내□» : Quantity.Value → World → Entity → Prop
+opaque «등록취소후□» : Quantity.Value → World → Entity → Prop
+opaque «지정취소후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «지체없이□전» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «이바지» : World → Entity → Entity → Prop
 
@@ -409,8 +409,6 @@ opaque «재포장가공수출목적» : World → Entity → Prop
 
 opaque «수입조건부과» : World → Entity → Entity → Prop
 
-opaque «제10조제1항각호해당» : World → Entity → Entity → Prop
-
 opaque «허가대상» : World → Entity → Prop
 
 opaque «식물검역신고대행자등록» : World → Entity → Entity → Prop
@@ -426,8 +424,6 @@ opaque «등록부정» : World → Entity → Prop
 opaque «업무정지중업무» : World → Entity → Prop
 
 opaque «부정신고대행» : World → Entity → Prop
-
-opaque «등록취소후2년» : World → Entity → Prop
 
 opaque «세부기준위임» : World → Entity → Prop
 def «세부기준위임».delegated : Delegated Unit :=
@@ -700,8 +696,6 @@ opaque «도착못함» : World → Entity → Entity → Prop
 
 opaque «규제병해충조사결과퍼짐» : World → Entity → Prop
 
-opaque «제24조위반유출» : World → Entity → Prop
-
 opaque «대리인» : World → Entity → Entity → Prop
 
 opaque «대리» : World → Entity → Prop
@@ -871,8 +865,6 @@ opaque «통지불능사유» : World → Entity → Prop
 opaque «업무정지중검사» : World → Entity → Entity → Prop
 
 opaque «사실과다른보고» : World → Entity → Entity → Prop
-
-opaque «지정취소후2년» : World → Entity → Entity → Prop
 
 opaque «취소정밀검사기관관계자» : World → Entity → Entity → Prop
 
@@ -1398,7 +1390,7 @@ def «병해충위험분석» : World → Entity → Prop :=
 
 --| 식물방역법 · L001513.A10.P1 · 정의 «금지품»
 def «금지품» : World → Entity → Prop :=
-  fun w x => ((«물품등» w x) ∧ (∃ i : Entity, («제10조제1항각호해당» w x i)))
+  fun w x => ((«물품등» w x) ∧ (∃ i : Entity, («□각호해당» (.ref "L001513.A10.P1") w x i)))
 
 --| 식물방역법 · L001513.A8.P1 · 정의 «식물등»
 def «식물등» : World → Entity → Prop :=
@@ -1651,7 +1643,7 @@ def A10.N1 : NormB (Entity × Entity) :=
     --| 행위: 수입 (x 는 물품 등을 우리나라에 들여오는 행위(사건))
     act := fun w (x, y) => (∃ e : Entity, ((«수입» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 면제: 제10조제1항각호해당 (x 가 제10조제1항 제i호에 해당함), 허가대상 (x 는 제2항제1호 또는 제3호에 따라 허가받은 수입물품)
-    exempt := fun w (x, y) => (∃ i : Entity, ((«제10조제1항각호해당» w y i) ∧ («허가대상» w y))) }
+    exempt := fun w (x, y) => (∃ i : Entity, ((«□각호해당» (.ref "L001513.A10.P1") w y i) ∧ («허가대상» w y))) }
 
 --| 식물방역법 · L001513.A10.P2 · 규범 N2 (permission)
 --| 제2항 각 호 중 하나 충족 시 수입 허용 (제1호 허가, 제2호 위험관리방안 인정, 제3호 허가)
@@ -1661,7 +1653,7 @@ def A10.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => Sym.«행위자» w y x
     --| 조건: 금지품, 제10조제1항각호해당 (x 가 제10조제1항 제i호에 해당함)
-    cond := fun w (x, y) => ((«금지품» w y) ∧ (∃ i : Entity, («제10조제1항각호해당» w y i)))
+    cond := fun w (x, y) => ((«금지품» w y) ∧ (∃ i : Entity, («□각호해당» (.ref "L001513.A10.P1") w y i)))
     --| 행위: 수입 (x 는 물품 등을 우리나라에 들여오는 행위(사건))
     act := fun w (x, y) => (∃ e : Entity, ((«수입» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -1766,7 +1758,7 @@ def A12_4.N4 : NormB (Entity × Entity) :=
     --| 조건: 등록부정 (x 가 거짓이나 부정한 방법으로 등록함), 업무정지중업무 (x 가 업무정지 기간 중에 업무를 함), 부정신고대행 (x 가 사실과 다르게 신고하거나 거짓 서류를 첨부하는 등 부정한 방법으로 검역 신고를 대행함)
     cond := fun w (x, z) => ((«등록자» w z) ∧ ((«등록부정» w z) ∨ («업무정지중업무» w z) ∨ («부정신고대행» w z)))
     --| 행위: 등록취소 (e 는 식물검역기관의 장이 x 의 수출입목재열처리업 등록을 취소하는 사건), 업무정지명령 (사건 e 로 기관 y 에 6개월 이내 업무정지를 명함)
-    act := fun w (x, z) => ((«등록취소/1» w z) ∨ (∃ t : Entity, ((«6개월이내» w t) ∧ («업무정지명령/3» w x z t))))
+    act := fun w (x, z) => ((«등록취소/1» w z) ∨ (∃ t : Entity, ((Quantity.denotes w t (.bound .le (.period { months := 6 }))) ∧ («업무정지명령/3» w x z t))))
     --| 면제: -
     exempt := fun w (x, z) => False }
 
@@ -1777,7 +1769,7 @@ def A12_4.N5 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, z) => («식물검역신고대행자» w x)
     --| 조건: 등록취소후2년 (x 의 등록이 취소된 날부터 2년이 지나지 아니함)
-    cond := fun w (x, z) => («등록취소후2년» w x)
+    cond := fun w (x, z) => («등록취소후□» (.period { years := 2 }) w x)
     --| 행위: 등록 (e 는 x 가 수출입목재열처리업을 하기 위해 식물검역기관의 장에게 등록하는 사건)
     act := fun w (x, z) => («등록/1» w x) }
 
@@ -1867,7 +1859,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지정 (x 는 검역장소 지정 행위 또는 그 지정), 검역장소 (x 는 검역장소), 부정지정 (x 가 거짓이나 부정한 방법으로 검역장소 지정을 받음), 시정명령불이행 (x 가 제1항 시정명령을 이행하지 아니함), 존속불요 (수입량 감소 등으로 검역장소 존속 필요가 없어짐), 무단반출 (x 가 물품 y 를 승인 없이 검역장소 밖으로 반출함)
     cond := fun w (x, y, k) => (∃ z : Entity, ((«지정» w z) ∧ («검역장소» w z) ∧ («지정받은자» w y z) ∧ ((«부정지정» w y z) ∨ («시정명령불이행» w y) ∨ («존속불요» w z) ∨ («무단반출» w y z))))
     --| 행위: 지정취소 (x 의 검역장소 지정이 취소됨), 기능정지 (x 에 대해 검역장소 기능 정지를 명함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, k) => (∃ z : Entity, ((«지정취소» w z) ∨ (∃ g : Entity, ((«기능정지» w z g) ∧ («기간» w g) ∧ («기한이내6개월» w g)))))
+    act := fun w (x, y, k) => (∃ z : Entity, ((«지정취소» w z) ∨ (∃ g : Entity, ((«기능정지» w z g) ∧ («기간» w g) ∧ («기한이내□» (.period { months := 6 }) w g)))))
     --| 면제: 부정지정 (x 가 거짓이나 부정한 방법으로 검역장소 지정을 받음), 지정취소 (x 의 검역장소 지정이 취소됨)
     exempt := fun w (x, y, k) => (∃ z : Entity, ((«부정지정» w y z) ∧ ¬ («지정취소» w z))) }
 
@@ -1889,7 +1881,7 @@ def A15.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (y, z, t) => («지정받은자» w y z)
     --| 조건: 지정취소 (x 의 검역장소 지정이 취소됨), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (y, z, t) => ((«지정취소» w z) ∧ («기간» w t) ∧ («1년이내» w t))
+    cond := fun w (y, z, t) => ((«지정취소» w z) ∧ («기간» w t) ∧ (Quantity.denotes w t (.bound .le (.period { years := 1 }))))
     --| 행위: 신청불가 (x 가 y 의 지정을 신청할 수 없음(취소일로부터 1년))
     act := fun w (y, z, t) => (∃ e : Entity, ((«신청불가» w e z) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e z)) }
 
@@ -1990,7 +1982,7 @@ def A17.N1 : NormB (Entity × Entity) :=
     --| 조건: 검역결과 (x 는 제12조에 따른 검역 결과)
     cond := fun w (x, k) => ((«검역결과» w k) ∧ Sym.«행위자» w k x)
     --| 행위: 규정위반 (x 는 y(제8조부터 제11조까지의 규정)에 위반됨)
-    act := fun w (x, k) => ((∃ auto9 : Entity, ((«제8조부터제11조» w auto9) ∧ («규정위반» w k auto9))) → ¬ («위반» w k)) }
+    act := fun w (x, k) => ((∃ auto9 : Entity, ((«□부터□» (.ref "L001513.A8") (.ref "L001513.A11") w auto9) ∧ («규정위반» w k auto9))) → ¬ («위반» w k)) }
 
 --| 식물방역법 · L001513.A17.P1 · 규범 N2 (power)
 --| '합격으로 처리하고'의 처리 권한; 조건은 규정위반·병해충·소독·우려 4요건
@@ -2070,7 +2062,7 @@ def A19.N3 : NormB (Entity) :=
     --| 조건: 검역합격증명서첨부 (x 는 국외 생산지검역 결과가 표시된 검역합격증명서가 첨부된 식물등)
     cond := fun w y => («검역합격증명서첨부» w y)
     --| 행위: -
-    act := fun w y => (¬ (∃ auto11 : Entity, ((«제12조제6항» w auto11) ∧ («적용» w auto11 y))) ∧ ¬ (∃ auto12 : Entity, ((«제13조» w auto12) ∧ («적용» w auto12 y)))) }
+    act := fun w y => (¬ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.ref "L001513.A12.P6")) ∧ («적용» w auto11 y))) ∧ ¬ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.ref "L001513.A13")) ∧ («적용» w auto12 y)))) }
 
 --| 식물방역법 · L001513.A21 · 규범 N1 (obligation)
 --| 수입항 도착 의무의 주체는 경유물품 소유자로 암묵 결속; 경유기간은 발급일부터 7일
@@ -2167,7 +2159,7 @@ def A27.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 식물검역관 (x 는 식물검역관)
     subject := fun w (x, e, y, z) => («식물검역관» w x)
     --| 조건: 경유물품 (x 는 국내 지역을 경유하는 식물검역대상물품), 도착못함 (경유물품 x 가 경유기간에 경유 목적지인 수입항 y 에 도착하지 못함), 규제병해충조사결과퍼짐 (x 에 대한 조사 결과 규제병해충 또는 잠정규제병해충이 퍼지거나 퍼질 우려가 있다고 인정됨), 제24조위반유출 (x 를 제24조에 위반하여 경유물품을 국내 지역에 유출함), 안전조치문제 (재해나 차량사고 등으로 경유물품 i 의 안전조치에 문제 k 가 발생함)
-    cond := fun w (x, e, y, z) => ((«경유물품» w z) ∧ ((«도착못함» w x z) ∨ («규제병해충조사결과퍼짐» w z) ∨ («제24조위반유출» w z) ∨ («안전조치문제/1» w z)))
+    cond := fun w (x, e, y, z) => ((«경유물품» w z) ∧ ((«도착못함» w x z) ∨ («규제병해충조사결과퍼짐» w z) ∨ («□위반유출» (.ref "L001513.A24") w z) ∨ («안전조치문제/1» w z)))
     --| 행위: 경유물품소독폐기반송반출조치명령 (식물검역관 x 가 y 에게 경유물품 z 에 대해 소독·폐기·반송·반출 등 조치를 명하는 사건 e)
     act := fun w (x, e, y, z) => (∃ e : Entity, ((«경유물품소독폐기반송반출조치명령/4» w e x y z) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e z)) }
 
@@ -2291,7 +2283,7 @@ def A28_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 식물검역관 (x 는 식물검역관)
     subject := fun w (x, i) => («식물검역관» w x)
     --| 조건: 식물등이아닌물품 (x 는 식물등이 아닌 물품), 요청 (y 가 x 에게 요청함), 수출자 (x 는 수출하는 자)
-    cond := fun w (x, i) => (∃ b : Entity, ((«식물등이아닌물품» w b) ∧ Sym.«대상» w b i ∧ ¬ («제2항에따른검역대상» w i) ∧ (∃ e : Entity, ((«요청/1» w e) ∧ (∃ auto15 : Entity, ((«수출자» w auto15) ∧ Sym.«행위자» w e auto15)) ∧ Sym.«대상» w e i))))
+    cond := fun w (x, i) => (∃ b : Entity, ((«식물등이아닌물품» w b) ∧ Sym.«대상» w b i ∧ ¬ («□에따른검역대상» (.ref "L001513.A28_2.P2") w i) ∧ (∃ e : Entity, ((«요청/1» w e) ∧ (∃ auto15 : Entity, ((«수출자» w auto15) ∧ Sym.«행위자» w e auto15)) ∧ Sym.«대상» w e i))))
     --| 행위: 검역 (x 가 사건 e 의 검역을 받는다 (검역 행위))
     act := fun w (x, i) => («검역» w x i) }
 
@@ -2610,7 +2602,7 @@ def A30_3.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 지정 (x 는 검역장소 지정 행위 또는 그 지정), 유효기간 (지정 i 의 유효기간이 3년이다)
-    act := fun w x => (∀ i : Entity, ((«지정/2» w x i) → (∃ auto22 : Entity, ((«3년» w auto22) ∧ («유효기간» w i auto22))))) }
+    act := fun w x => (∀ i : Entity, ((«지정/2» w x i) → (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.period { years := 3 })) ∧ («유효기간» w i auto22))))) }
 
 --| 식물방역법 · L001513.A30_3.P3 · 규범 N4 (obligation)
 def A30_3.N4 : NormB (Entity × Entity × Entity) :=
@@ -2705,7 +2697,7 @@ def A30_4.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농촌진흥청장 (x 는 농촌진흥청장), 기관 (x 는 국가·지방자치단체 등의 기관)
     subject := fun w (x, y, l) => (∃ g : Entity, (∃ b : Entity, ((«농촌진흥청장» w b) ∧ («기관» w x) ∧ Sym.«행위자» w g b)))
     --| 조건: 지정취소후2년 (장소 l 에서 정밀검사기관 지정 취소된 날부터 2년이 지나기 전인 상태), 취소정밀검사기관관계자 (x 는 y 정밀검사기관을 설립·운영한 자(법인이면 대표자 포함)로서 그 지정이 취소됨)
-    cond := fun w (x, y, l) => ((«지정취소후2년» w l y) ∨ («취소정밀검사기관관계자» w y x))
+    cond := fun w (x, y, l) => ((«지정취소후□» (.period { years := 2 }) w l y) ∨ («취소정밀검사기관관계자» w y x))
     --| 행위: 지정 (x 는 검역장소 지정 행위 또는 그 지정)
     act := fun w (x, y, l) => (∃ e : Entity, («지정/2» w e y)) }
 
@@ -2733,7 +2725,7 @@ def A31.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 방제 (x 는 제31조제1항에 따른 방제 대상 상황)
     cond := fun w (x, m, e, c) => ((«방제» w m) ∧ Sym.«행위자» w m x)
     --| 행위: 공고 (사건 e 로 x 가 방제 사항 c 를 공고함), 방제지역일시 (c 는 방제 m 의 지역 및 일시), 지체없이14일전 (공고 e 가 방제 실시 a 의 14일 전까지 이루어짐)
-    act := fun w (x, m, e, c) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («방제지역일시» w c m) ∧ (Sym.evaluative2 "방제 실시 14일 전까지" "L001513.A31.P2" w e m)))
+    act := fun w (x, m, e, c) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («방제지역일시» w c m) ∧ («지체없이□전» (.period { days := 14 }) w e m)))
     --| 대체 이행: 긴급방제필요 (방제 m 이 긴급하다고 인정됨), 공고시기조정 (x 가 공고의 시기를 조정할 수 있음 (긴급 방제 시)), 공고생략 (x 가 공고를 생략할 수 있음 (긴급 방제 시))
     alt := fun w (x, m, e, c) => ((OT.evaluative "긴급하게 방제할 필요가 있다고 인정되는 경우" "L001513.A31.P2" w m) ∧ ((«공고시기조정» w x m) ∨ («공고생략» w x m))) }
 
@@ -2747,7 +2739,7 @@ def A31.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 방제 (x 는 제31조제1항에 따른 방제 대상 상황)
     cond := fun w (x, m, e, c) => ((«방제» w m) ∧ Sym.«행위자» w m x)
     --| 행위: 공고 (사건 e 로 x 가 방제 사항 c 를 공고함), 병해충종류 (c 는 방제 m 의 대상 병해충의 종류), 지체없이14일전 (공고 e 가 방제 실시 a 의 14일 전까지 이루어짐)
-    act := fun w (x, m, e, c) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («병해충종류» w c m) ∧ (Sym.evaluative2 "방제 실시 14일 전까지" "L001513.A31.P2" w e m)))
+    act := fun w (x, m, e, c) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («병해충종류» w c m) ∧ («지체없이□전» (.period { days := 14 }) w e m)))
     --| 대체 이행: 긴급방제필요 (방제 m 이 긴급하다고 인정됨), 공고시기조정 (x 가 공고의 시기를 조정할 수 있음 (긴급 방제 시)), 공고생략 (x 가 공고를 생략할 수 있음 (긴급 방제 시))
     alt := fun w (x, m, e, c) => ((OT.evaluative "긴급하게 방제할 필요가 있다고 인정되는 경우" "L001513.A31.P2" w m) ∧ ((«공고시기조정» w x m) ∨ («공고생략» w x m))) }
 
@@ -2761,7 +2753,7 @@ def A31.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 방제 (x 는 제31조제1항에 따른 방제 대상 상황)
     cond := fun w (x, m, e, c) => ((«방제» w m) ∧ Sym.«행위자» w m x)
     --| 행위: 공고 (사건 e 로 x 가 방제 사항 c 를 공고함), 방제내용 (c 는 방제 m 의 내용), 지체없이14일전 (공고 e 가 방제 실시 a 의 14일 전까지 이루어짐)
-    act := fun w (x, m, e, c) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («방제내용» w c m) ∧ (Sym.evaluative2 "방제 실시 14일 전까지" "L001513.A31.P2" w e m)))
+    act := fun w (x, m, e, c) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («방제내용» w c m) ∧ («지체없이□전» (.period { days := 14 }) w e m)))
     --| 대체 이행: 긴급방제필요 (방제 m 이 긴급하다고 인정됨), 공고시기조정 (x 가 공고의 시기를 조정할 수 있음 (긴급 방제 시)), 공고생략 (x 가 공고를 생략할 수 있음 (긴급 방제 시))
     alt := fun w (x, m, e, c) => ((OT.evaluative "긴급하게 방제할 필요가 있다고 인정되는 경우" "L001513.A31.P2" w m) ∧ ((«공고시기조정» w x m) ∨ («공고생략» w x m))) }
 
@@ -2775,7 +2767,7 @@ def A31.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 방제 (x 는 제31조제1항에 따른 방제 대상 상황)
     cond := fun w (x, m, e, c) => ((«방제» w m) ∧ Sym.«행위자» w m x)
     --| 행위: 공고 (사건 e 로 x 가 방제 사항 c 를 공고함), 방제필요사항 (c 는 방제에 필요한 그 밖의 사항), 지체없이14일전 (공고 e 가 방제 실시 a 의 14일 전까지 이루어짐)
-    act := fun w (x, m, e, c) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («방제필요사항» w c m) ∧ (Sym.evaluative2 "방제 실시 14일 전까지" "L001513.A31.P2" w e m)))
+    act := fun w (x, m, e, c) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («방제필요사항» w c m) ∧ («지체없이□전» (.period { days := 14 }) w e m)))
     --| 대체 이행: 긴급방제필요 (방제 m 이 긴급하다고 인정됨), 공고시기조정 (x 가 공고의 시기를 조정할 수 있음 (긴급 방제 시)), 공고생략 (x 가 공고를 생략할 수 있음 (긴급 방제 시))
     alt := fun w (x, m, e, c) => ((OT.evaluative "긴급하게 방제할 필요가 있다고 인정되는 경우" "L001513.A31.P2" w m) ∧ ((«공고시기조정» w x m) ∨ («공고생략» w x m))) }
 
@@ -3123,7 +3115,7 @@ def A33_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농촌진흥청장 (x 는 농촌진흥청장), 식물검역기관장 (x 는 식물검역기관의 장)
     subject := fun w (x, i, c) => ((«농촌진흥청장» w x) ∨ («식물검역기관장» w x))
     --| 조건: 지정취소 (x 의 검역장소 지정이 취소됨), 재지정제한 (x 는 y 의 지정취소일부터 2년 이내에 같은 장소에서 지정을 받을 수 없는 자)
-    cond := fun w (x, i, c) => ((«지정취소» w i) ∧ («지정취소된날» w i c) ∧ («재지정제한/1» w i) ∧ (∃ auto23 : Entity, ((«2년» w auto23) ∧ («기간내» w c auto23))))
+    cond := fun w (x, i, c) => ((«지정취소» w i) ∧ («지정취소된날» w i c) ∧ («재지정제한/1» w i) ∧ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.period { years := 2 })) ∧ («기간내» w c auto23))))
     --| 행위: 지정 (x 는 검역장소 지정 행위 또는 그 지정)
     act := fun w (x, i, c) => ¬ (∃ e : Entity, ((«지정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 

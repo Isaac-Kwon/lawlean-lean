@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000041
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «경력경쟁채용» : World → Entity → Prop
 opaque «경영규모조정사항» : World → Entity → Prop
 opaque «경영실적등평가대상/1» : World → Entity → Prop
@@ -68,7 +67,6 @@ opaque «장» : World → Entity → Entity → Prop
 opaque «재산타인사용/1» : World → Entity → Prop
 opaque «전문가구성» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제1항채용퇴직» : World → Entity → Prop
 opaque «제정또는개정/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «중앙행정기관의장» : World → Entity → Entity → Prop
@@ -86,6 +84,13 @@ opaque «해지사유» : World → Entity → Entity → Prop
 opaque «행정안전부장관» : World → Entity → Prop
 opaque «허가시명시» : World → Entity → Entity → Prop
 opaque «활용가능/1» : World → Entity → Prop
+
+opaque «□에의한서식제정개정» : Quantity.Value → World → Entity → Prop
+opaque «□용도» : Quantity.Value → World → Entity → Prop
+opaque «□채용퇴직» : Quantity.Value → World → Entity → Prop
+opaque «□특칙» : Quantity.Value → World → Entity → Entity → Prop
+opaque «교육훈련기간□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -162,8 +167,6 @@ opaque «장관위촉» : World → Entity → Entity → Prop
 opaque «제청» : World → Entity → Entity → Prop
 
 opaque «위촉» : World → Entity → Entity → Prop
-
-opaque «임기2년» : World → Entity → Prop
 
 opaque «고위공무원단소속공무원» : World → Entity → Prop
 
@@ -363,8 +366,6 @@ opaque «인사혁신처장» : World → Entity → Prop
 
 opaque «위탁받음» : World → Entity → Entity → Prop
 
-opaque «국가공무원법34조특칙» : World → Entity → Entity → Prop
-
 opaque «정원일부» : World → Entity → Entity → Prop
 
 opaque «임기제공무원» : World → Entity → Prop
@@ -382,8 +383,6 @@ opaque «교육훈련기관» : World → Entity → Prop
 opaque «교육훈련» : World → Entity → Prop
 
 opaque «위탁교육훈련» : World → Entity → Entity → Prop
-
-opaque «교육훈련기간6개월미만» : World → Entity → Prop
 
 opaque «시행세칙» : World → Entity → Entity → Prop
 def «시행세칙».delegated : Delegated Unit :=
@@ -412,8 +411,6 @@ opaque «회계서식» : World → Entity → Prop
 opaque «전산환경» : World → Entity → Prop
 
 opaque «서식제정개정» : World → Entity → Entity → Entity → Prop
-
-opaque «제1항에의한서식제정개정» : World → Entity → Prop
 
 opaque «사전협의» : World → Entity → Entity → Entity → Prop
 
@@ -515,8 +512,6 @@ def «우정사업기계화등용도».delegated : Delegated Unit :=
 
 opaque «다른특별회계» : World → Entity → Prop
 
-opaque «제2항용도» : World → Entity → Prop
-
 opaque «상여금지급» : World → Entity → Entity → Prop
 
 opaque «보상금지급» : World → Entity → Entity → Prop
@@ -546,8 +541,6 @@ opaque «소포우편요금» : World → Entity → Prop
 opaque «국제특급우편요금» : World → Entity → Prop
 
 opaque «우편환요금» : World → Entity → Prop
-
-opaque «물가안정법4조1항» : World → Prop
 
 opaque «수수료결정» : World → Entity → Entity → Prop
 
@@ -853,7 +846,7 @@ def A4.N5 : NormB (Entity × Entity) :=
     --| 조건: 위원 (x 는 위원회 y 의 위원), 위원장 (x 는 위원회 위원장)
     cond := fun w (c, x) => ((«위원» w x c) ∨ («위원장/2» w x c))
     --| 행위: 임기2년 (x 는 2년 임기를 가진 위원 또는 위원장)
-    act := fun w (c, x) => («임기2년» w x) }
+    act := fun w (c, x) => («임기□» (.period { years := 2 }) w x) }
 
 --| 우정사업 운영에 관한 특례법 · L000041.A5.P1.I1 · 규범 N1 (power)
 def A5.N1 : NormB (Entity × Entity) :=
@@ -1204,7 +1197,7 @@ def A6_2.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 정하다 (e 는 주체 x 가 대상 c 를 정하는 행위)
-    act := fun w x => (∃ p : Entity, ((«채용기간» w p) ∧ («정하다» w x p) ∧ (∃ auto6 : Entity, ((«3년» w auto6) ∧ («기간상한» w p auto6))))) }
+    act := fun w x => (∃ p : Entity, ((«채용기간» w p) ∧ («정하다» w x p) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 3 })) ∧ («기간상한» w p auto6))))) }
 
 --| 우정사업 운영에 관한 특례법 · L000041.A6_2.P5 · 규범 N5 (permission)
 --| 단서는 exempt 로 표현; 해지 직위 대상 t 는 재직 직급/직위
@@ -1214,7 +1207,7 @@ def A6_2.N5 : NormB (Entity × Entity) :=
     --| 주체: 경력직공무원 (x 는 실적과 자격에 따라 임용되는 경력직공무원)
     subject := fun w (x, t) => («경력직공무원» w x)
     --| 조건: -
-    cond := fun w (x, t) => ((«제1항채용퇴직» w x) ∧ ((«채용기간종료» w x) ∨ («채용계약해지» w x t)))
+    cond := fun w (x, t) => ((«□채용퇴직» (.ref "L000041.A6_2.P1") w x) ∧ ((«채용기간종료» w x) ∨ («채용계약해지» w x t)))
     --| 행위: -
     act := fun w (x, t) => (∃ e : Entity, ((«경력경쟁채용» w e) ∧ Sym.«행위자» w e x ∧ («우선» w e) ∧ Sym.«대상» w e t))
     --| 면제: -
@@ -1422,7 +1415,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 우정사업조직 (x 는 우정사업총괄기관과 그 소속 기관), 일반직공무원 (x 는 6급 이하 일반직공무원)
     cond := fun w (x, i, e) => ((«우정사업조직» w i) ∧ («일반직공무원» w i))
     --| 행위: 채용시험 (e 는 개체 y 에 대한 6급 이하 일반직공무원 채용시험), 위탁받음 (x 가 y 로부터 채용시험 실시를 위탁받음), 인사혁신처장 (x 는 인사혁신처장), 국가공무원법34조특칙 (e 는 국가공무원법 제34조에 불구하고 한 채용시험 위탁)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«채용시험» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«인사혁신처장» w auto10) ∧ («위탁받음» w x auto10))) ∧ («국가공무원법34조특칙» w e x))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«채용시험» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«인사혁신처장» w auto10) ∧ («위탁받음» w x auto10))) ∧ («□특칙» (.ref "L001719.A34") w e x))) }
 
 --| 우정사업 운영에 관한 특례법 · L000041.A8.P2 · 규범 N2 (power)
 --| 경력직·별정직 정원을 임기제공무원으로 임용할 권한. 임용 요건·절차 대통령령 위임
@@ -1472,7 +1465,7 @@ def A8_2.N2 : NormB (Entity × Entity) :=
     --| 조건: 위탁교육훈련 (사건 e: 행위자가 공무원 y 를 교육훈련기관 z 에 위탁하여 교육훈련을 받게 함)
     cond := fun w (x, e) => (∃ y z : Entity, ((«위탁교육훈련/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«상대방» w e z))
     --| 행위: 교육훈련기간6개월미만 (x 는 6개월 미만의 교육훈련 기간)
-    act := fun w (x, e) => («교육훈련기간6개월미만» w e) }
+    act := fun w (x, e) => («교육훈련기간□» (.bound .lt (.period { months := 6 })) w e) }
 
 --| 우정사업 운영에 관한 특례법 · L000041.A9.P2 · 규범 N1 (declaration)
 --| 「우체국보험특별회계법」에 따라 별도의 회계로 운영한다는 선언; 하위 근거 법령은 참조로만 표시
@@ -1553,7 +1546,7 @@ def A9_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
     subject := fun w (x, e, y) => («과학기술정보통신부장관» w x)
     --| 조건: 제1항에의한서식제정개정 (사건 e 가 제9조의3 제1항에 따른 서식 제정·개정이다), 서식제정개정 (사건 e 에서 행위자 x 가 서식 대상 s 를 제정·개정한다 (인자 순서: e, x, s))
-    cond := fun w (x, e, y) => (∃ e0 s : Entity, ((«제1항에의한서식제정개정» w e0) ∧ («서식제정개정» w e0 x s)))
+    cond := fun w (x, e, y) => (∃ e0 s : Entity, ((«□에의한서식제정개정» (.ref "L000041.A9_3.P1") w e0) ∧ («서식제정개정» w e0 x s)))
     --| 행위: 사전협의 (사건 e 에서 행위자 x 가 상대방 y 와 제정·개정 전에 협의한다), 재정경제부장관 (x 는 재정경제부장관이다)
     act := fun w (x, e, y) => (∃ e z : Entity, ((«사전협의» w e x z) ∧ («재정경제부장관» w z) ∧ Sym.«상대방» w e z)) }
 
@@ -1671,7 +1664,7 @@ def A14_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
     subject := fun w (x, y, w', k) => («과학기술정보통신부장관» w x)
     --| 조건: 이익잉여금 (x 는 이익잉여금), 위원회 (x 는 우정사업 운영 위원회), 심의 (x 가 사항 c 를 심의한다), 제2항용도 (x 는 제2항에 따른 용도)
-    cond := fun w (x, y, w', k) => ((«이익잉여금» w y) ∧ («위원회» w w') ∧ («심의» w k w') ∧ («제2항용도» w x))
+    cond := fun w (x, y, w', k) => ((«이익잉여금» w y) ∧ («위원회» w w') ∧ («심의» w k w') ∧ («□용도» (.ref "L000041.A14_2.P2") w x))
     --| 행위: 다른특별회계 (x 는 다른 특별회계), 전출 (x 가 이익금 y 를 특별회계 w 에 전출)
     act := fun w (x, y, w', k) => (∃ t : Entity, ((«다른특별회계» w t) ∧ («전출» w x y t t))) }
 

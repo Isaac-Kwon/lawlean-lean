@@ -313,8 +313,6 @@ opaque Jechulgihannae : World → Entity → Entity → Prop
 
 opaque Bungibyeolbogo : World → Entity → Entity → Prop
 
-opaque T2gaewolinae : World → Entity → Entity → Prop
-
 opaque Myeongchingsayong : World → Entity → Entity → Prop
 
 opaque Imjikwon : World → Entity → Prop
@@ -660,7 +658,7 @@ def A18.N5 : NormB (Entity × Entity) :=
     kind := .declaration
     subject := fun w (x, f) => (Anjeongisulwon w x)
     cond := fun w (x, f) => ((Hoegyeyeondojongryo w f) ∧ (Gyeolsanseo w f))
-    act := fun w (x, f) => (∃ e g : Entity, ((Jechul w e) ∧ Sym.Actor w e x ∧ Sym.Object w e g ∧ (Gyeolsanseo w g) ∧ (T2gaewolinae w e f))) }
+    act := fun w (x, f) => (∃ e g : Entity, ((Jechul w e) ∧ Sym.Actor w e x ∧ Sym.Object w e g ∧ (Gyeolsanseo w g) ∧ (Quantity.span .le ({ months := 2 }) w e f))) }
 
 def A18.N6 : NormB (Entity × Entity) :=
   { src := "L000765.A18.P3"
@@ -703,7 +701,8 @@ def A23.S1 : SanctionB :=
     subject := fun w x => (∀ x : Entity, True)
     trigger := fun w x => (∃ b i : Entity, ((Nuseol2 w b i) ∨ (Doyong2 w b i)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A22_2 : Deeming :=
   { src := "L000765"

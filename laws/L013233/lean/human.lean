@@ -24,6 +24,8 @@ opaque «지도감독결과» : World → Entity → Prop
 opaque «출연/1» : World → Entity → Prop
 opaque «출자/1» : World → Entity → Prop
 
+opaque «□사업분야» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «한국해양교통안전공단» : World → Entity → Prop
@@ -185,8 +187,6 @@ opaque «사업수행» : World → Entity → Entity → Prop
 opaque «출자» : World → Entity → Entity → Prop
 
 opaque «출연» : World → Entity → Entity → Prop
-
-opaque «제9조사업분야» : World → Entity → Prop
 
 opaque «출자출연사항» : World → Entity → Prop
 def «출자출연사항».delegated : Delegated Unit :=
@@ -438,7 +438,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공단 (한국해양교통안전공단)
     subject := fun w (x, d, y) => («공단» w x)
     --| 조건: 사업수행 (x 가 사업 y 를 효율적으로 수행하는 것), 필요 (필요한 경우), 제9조사업분야 (x 는 제9조에 따른 사업과 관련된 분야)
-    cond := fun w (x, d, y) => ((«사업수행» w x y) ∧ (Sym.evaluative2 "필요한 경우" "L013233.A15" w x y) ∧ («제9조사업분야» w d) ∧ («이사회의결/1» w x))
+    cond := fun w (x, d, y) => ((«사업수행» w x y) ∧ (Sym.evaluative2 "필요한 경우" "L013233.A15" w x y) ∧ («□사업분야» (.ref "L013233.A9") w d) ∧ («이사회의결/1» w x))
     --| 행위: 출자 (x 가 y 에 출자하는 행위)
     act := fun w (x, d, y) => (∃ e : Entity, ((«출자/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d))
     --| 대체 이행: 출연 (x 가 y 에 출연하는 행위)

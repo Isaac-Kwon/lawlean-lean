@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000165
 open Lawlean Lawlean.Sym
 
-opaque «6개월» : World → Entity → Prop
 opaque «강화/3» : World → Entity → Entity → Entity → Prop
 opaque «개발가능» : World → Entity → Entity → Entity → Prop
 opaque «개발허가/2» : World → Entity → Entity → Prop
@@ -124,8 +123,6 @@ opaque «작성기초자료» : World → Entity → Entity → Prop
 opaque «장부열람/1» : World → Entity → Prop
 opaque «정기검사/3» : World → Entity → Entity → Entity → Prop
 opaque «정수기제조수입판매» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제53조지하수용도변경» : World → Entity → Entity → Prop
 opaque «제조» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조건부과/1» : World → Entity → Prop
@@ -136,7 +133,6 @@ opaque «증표표시/1» : World → Entity → Prop
 opaque «지정/1» : World → Entity → Prop
 opaque «지정또는변경» : World → Entity → Prop
 opaque «지정변경/1» : World → Entity → Prop
-opaque «지체없이기간25일» : World → Entity → Entity → Prop
 opaque «징수» : World → Entity → Prop
 opaque «청문실시/1» : World → Entity → Prop
 opaque «체납징수/1» : World → Entity → Prop
@@ -165,6 +161,11 @@ opaque «허가신청/1» : World → Entity → Prop
 opaque «허가취소/1» : World → Entity → Prop
 opaque «환경영향조사/1» : World → Entity → Prop
 opaque «환경영향조사업무» : World → Entity → Prop
+
+opaque «□지하수용도변경» : Quantity.Value → World → Entity → Entity → Prop
+opaque «유효기간□» : Quantity.Value → World → Entity → Prop
+opaque «정지기간□범위» : Quantity.Value → World → Entity → Prop
+opaque «지체없이기간□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «먹는물관리» : World → Entity → Prop
 
@@ -448,8 +449,6 @@ def «대통령령으로정함».delegated : Delegated Unit :=
 
 opaque «개발허가유효기간» : World → Entity → Entity → Prop
 
-opaque «유효기간5년» : World → Entity → Prop
-
 opaque «연장신청» : World → Entity → Entity → Prop
 
 opaque «연장허가» : World → Entity → Entity → Prop
@@ -665,8 +664,6 @@ opaque «파산선고복권안됨» : World → Entity → Prop
 opaque «이법위반징역실형선고» : World → Entity → Entity → Prop
 
 opaque «집행종료또는면제안됨» : World → Entity → Prop
-
-opaque «허가취소후1년경과안됨» : World → Entity → Entity → Prop
 
 opaque «같은장소제조업» : World → Entity → Entity → Prop
 
@@ -913,8 +910,6 @@ opaque «업무정지중검사» : World → Entity → Entity → Prop
 opaque «통보사실» : World → Entity → Entity → Prop
 
 opaque «국가기술자격정지» : World → Entity → Entity → Entity → Prop
-
-opaque «정지기간1년범위» : World → Entity → Prop
 
 opaque «대통령령세부사항» : World → Entity → Prop
 def «대통령령세부사항».delegated : Delegated Unit :=
@@ -1668,7 +1663,7 @@ def A12.N1 : NormB (Entity × Entity) :=
     --| 조건: 개발허가 (x 는 샘물등의 개발허가 (제9조))
     cond := fun w (x, e) => («개발허가» w e)
     --| 행위: 개발허가유효기간 (x 는 개발허가 e 의 유효기간), 유효기간5년 (x 는 5년의 기간)
-    act := fun w (x, e) => (∃ d : Entity, ((«개발허가유효기간» w d e) ∧ («유효기간5년» w d))) }
+    act := fun w (x, e) => (∃ d : Entity, ((«개발허가유효기간» w d e) ∧ («유효기간□» (.period { years := 5 }) w d))) }
 
 --| 먹는물관리법 · L000165.A12.P2 · 규범 N2 (power)
 def A12.N2 : NormB (Entity × Entity × Entity) :=
@@ -1690,7 +1685,7 @@ def A12.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 개발허가 (x 는 샘물등의 개발허가 (제9조)), 연장허가 (x 가 개발허가 e 의 유효기간 연장을 허가함)
     cond := fun w (e, g, c) => ((«개발허가» w e) ∧ («연장허가» w g e))
     --| 행위: 연장기간 (c 는 개발허가 e 의 매 회 연장기간), 유효기간5년 (x 는 5년의 기간)
-    act := fun w (e, g, c) => ((«연장기간» w c e) ∧ («유효기간5년» w c)) }
+    act := fun w (e, g, c) => ((«연장기간» w c e) ∧ («유효기간□» (.period { years := 5 }) w c)) }
 
 --| 먹는물관리법 · L000165.A12_2.P1 · 규범 N1 (obligation)
 --| 1항은 거짓·부정 취득 또는 유효기간 연장을 받은 경우 취소 의무
@@ -1716,7 +1711,7 @@ def A12_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 개발허가취소 (c 는 제12조의2에 따른 샘물등 개발허가 취소 처분)
     act := fun w (x, i, a) => (∃ e : Entity, ((«개발허가취소/2» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: -
-    exempt := fun w (x, i, a) => (∃ s : Entity, («제53조지하수용도변경» w s i)) }
+    exempt := fun w (x, i, a) => (∃ s : Entity, («□지하수용도변경» (.ref "L000165.A53") w s i)) }
 
 --| 먹는물관리법 · L000165.A13.P1 · 규범 N1 (obligation)
 --| 병렬 구조 — 주체 두 갈래 중 하나
@@ -1848,7 +1843,7 @@ def A17.N1 : NormB (Entity × Entity) :=
     --| 조건: 조사대행자 (제15조에 따라 등록한 환경영향조사 대행자), 등록취소사유 (x 는 제17조제1항 각 호 중 취소 또는 업무정지 사유에 해당함)
     cond := fun w (x, i) => ((«조사대행자» w i) ∧ («등록취소사유» w i))
     --| 행위: 등록취소 (e 로 개체 x 의 등록을 취소함), 업무정지 (e 로 개체 x 의 업무를 정지함), 기간 (x 는 기간 (시점에서 시점까지)), 이내 (기간 x 가 상한 y 이내임)
-    act := fun w (x, i) => (∃ e : Entity, ((«등록취소» w e i) ∨ (∃ e g : Entity, ((«업무정지» w e i) ∧ («기간» w g) ∧ (∃ auto12 : Entity, ((«6개월» w auto12) ∧ («이내» w g auto12)))))))
+    act := fun w (x, i) => (∃ e : Entity, ((«등록취소» w e i) ∨ (∃ e g : Entity, ((«업무정지» w e i) ∧ («기간» w g) ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { months := 6 })) ∧ («이내» w g auto12)))))))
     --| 면제: 필수취소사유 (x 는 제1호·제2호·제9호에 해당하여 등록을 반드시 취소해야 하는 사유)
     exempt := fun w (x, i) => ((«필수취소사유» w i) → False) }
 
@@ -2181,7 +2176,7 @@ def A26.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 수입신고 (사건 e 에서 x 가 물품 c 의 수입을 시ㆍ도지사에게 신고함)
     cond := fun w (f, e, x, c) => (∃ a : Entity, (∃ e : Entity, ((«수입신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«상대방» w e f ∧ («신고받음/2» w f e) ∧ («시점» w e a))))
     --| 행위: 신고수리여부통지 (사건 e 에서 신고 수리 여부를 신고인에게 통지함)
-    act := fun w (f, e, x, c) => (∃ a : Entity, (∃ g : Entity, ((«신고수리여부통지/1» w g) ∧ Sym.«행위자» w g f ∧ Sym.«상대방» w g x ∧ Sym.«대상» w g e ∧ («지체없이기간25일» w a g)))) }
+    act := fun w (f, e, x, c) => (∃ a : Entity, (∃ g : Entity, ((«신고수리여부통지/1» w g) ∧ Sym.«행위자» w g f ∧ Sym.«상대방» w g x ∧ Sym.«대상» w g e ∧ («지체없이기간□» (.period { days := 25 }) w a g)))) }
 
 --| 먹는물관리법 · L000165.A26.P4 · 규범 N4 (permission)
 --| '수단' 행위자는 관계 공무원 또는 관계 검사기관
@@ -2440,7 +2435,7 @@ def A38.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 먹는물관련영업자 (x 는 먹는물관련영업을 하는 자이다)
     subject := fun w (x, p, d) => («먹는물관련영업자» w x)
     --| 조건: 수입자 (x 는 수입하는 자), 수입요구기준 (x 는 수입하는 자 y 가 요구하는 기준, 규격, 표시 기준 (수출용 제품의 사용 기준)), 따름 (사건 f 로 x 가 요청 e 에 따른다), 수출용제품 (x 는 수출용으로 제조하는 먹는샘물등, 수처리제, 정수기 또는 그 용기)
-    cond := fun w (x, p, d) => (∃ y : Entity, ((«수입자» w y) ∧ («수입요구기준» w y p) ∧ («따름» w x p) ∧ («제조» w x p) ∧ («수출용제품» w p) ∧ (∃ z : Entity, ((«제1항» w z) ∧ («수입» w z)))))
+    cond := fun w (x, p, d) => (∃ y : Entity, ((«수입자» w y) ∧ («수입요구기준» w y p) ∧ («따름» w x p) ∧ («제조» w x p) ∧ («수출용제품» w p) ∧ (∃ z : Entity, ((Quantity.denotes w z (.ref "L000165.A38.P1")) ∧ («수입» w z)))))
     --| 행위: 제출 (사건 e 로 조사서 c 를 제출함), 제출기관시도지사 (x 는 시ㆍ도지사), 증명서류 (d 는 제1항에 따른 기준을 따랐음을 증명하는 서류 등 (x 가 제출)), 증명서류부령
     act := fun w (x, p, d) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto20 : Entity, ((«제출기관시도지사» w auto20) ∧ Sym.«상대방» w e auto20)) ∧ Sym.«내용» w e d ∧ («증명서류» w d p) ∧ («증명서류부령» w d))) }
 
@@ -2621,7 +2616,7 @@ def A43_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기술인력 (x 는 검사기관에서 검사를 담당하는 기술인력), 통보사실 (사건 e 로 사실 c(기술인력의 위반)를 소관 주무부장관에게 통보함)
     cond := fun w (x, i, g) => ((«기술인력» w i) ∧ (∃ e : Entity, ((«통보사실» w e i) ∧ Sym.«대상» w e i ∧ Sym.«상대방» w e x)))
     --| 행위: 국가기술자격정지 (사건 e 로 주무부장관 x 가 기술인력 y 의 국가기술자격을 기간 g 동안 정지시킴), 정지기간1년범위 (정지기간은 1년의 범위 이내)
-    act := fun w (x, i, g) => (∃ e c : Entity, ((«국가기술자격정지/4» w e x i g) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («정지기간1년범위» w g))) }
+    act := fun w (x, i, g) => (∃ e c : Entity, ((«국가기술자격정지/4» w e x i g) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («정지기간□범위» (.period { years := 1 }) w g))) }
 
 --| 먹는물관리법 · L000165.A44 · 규범 N1 (obligation)
 --| 단서 조건 중 설치운영 주체는 협동조합이며 기후에너지환경부령 위임 포함

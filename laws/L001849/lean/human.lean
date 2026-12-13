@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001849
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «30일내» : World → Entity → Prop
 opaque «가스공급자» : World → Entity → Prop
 opaque «가스시설시공업자» : World → Entity → Prop
 opaque «가스용품안전관리» : World → Entity → Prop
@@ -33,7 +31,6 @@ opaque «공표/1» : World → Entity → Prop
 opaque «공표명령/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «구청장» : World → Entity → Prop
 opaque «기간내» : World → Entity → Prop
-opaque «기한7일» : World → Entity → Prop
 opaque «내용포함» : World → Entity → Entity → Prop
 opaque «노력» : World → Entity → Entity → Prop
 opaque «다른관할지역» : World → Entity → Prop
@@ -156,8 +153,6 @@ opaque «정당보상/2» : World → Entity → Entity → Prop
 opaque «정보지원/1» : World → Entity → Prop
 opaque «정지명령/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제1항적용» : World → Entity → Entity → Prop
-opaque «제1항허가대상» : World → Entity → Prop
 opaque «제조수입» : World → Entity → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «제출자» : World → Entity → Entity → Prop
@@ -214,6 +209,15 @@ opaque «협의요청/1» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 opaque «회수교환환불명령/4» : World → Entity → Entity → Entity → Entity → Prop
 
+opaque «□명령조치» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□표시» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□허가대상» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «통지기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «휴업□» : Quantity.Value → World → Entity → Prop
+
 opaque «정하다» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
@@ -253,8 +257,6 @@ opaque «미규정사항» : World → Entity → Prop
 opaque «고압가스안전관리법» : World → Entity → Prop
 
 opaque «도시가스사업법» : World → Entity → Prop
-
-opaque «석유및석유대체연료사업법제10조» : World → Entity → Prop
 
 opaque «장소» : World → Entity → Prop
 
@@ -681,8 +683,6 @@ opaque «등록부정» : World → Entity → Entity → Prop
 opaque «폐업» : World → Entity → Prop
 
 opaque «사업미개시» : World → Entity → Entity → Prop
-
-opaque «휴업1년» : World → Entity → Prop
 
 opaque «결격사유해당» : World → Entity → Prop
 
@@ -1126,8 +1126,6 @@ opaque «경미한개조» : World → Entity → Prop
 def «경미한개조».delegated : Delegated Unit :=
   { src := "L001849.A40.P5", instrument := "산업통상부령", what := "경미한 개조의 범위" }
 
-opaque «제4항표시» : World → Entity → Entity → Prop
-
 opaque «고용» : World → Entity → Prop
 
 opaque «안전교육» : World → Entity → Prop
@@ -1217,8 +1215,6 @@ opaque «시설이전사용정지» : World → Entity → Entity → Prop
 opaque «폐기» : World → Entity → Entity → Prop
 
 opaque «봉인» : World → Entity → Prop
-
-opaque «제2항명령조치» : World → Entity → Prop
 
 opaque «흡연» : World → Entity → Entity → Prop
 
@@ -1858,7 +1854,7 @@ def A3_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 수급예측 (x 가 y 의 액화석유가스 수급 상황에 관한 예측을 하다), 시책 (이용ㆍ보급 시책 문서 s)
     cond := fun w (x, s, p, e) => ((«수급예측» w p x) ∧ («시책» w s))
     --| 행위: 시책수립 (사건 e: 행위자 x 가 근거 예측 p 를 바탕으로 시책 s 를 수립함), 근거 (사건 e 가 예측 p 를 바탕으로 함), 수립주기 (사건 e 가 2년 주기로 반복되는 것을 나타내는 시간 조건)
-    act := fun w (x, s, p, e) => (∃ e : Entity, ((«시책수립» w e x s) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ («근거» w e p) ∧ (∃ auto1 : Entity, ((«2년» w auto1) ∧ (Sym.evaluative2 "2년마다" "L001849.A3_2" w e auto1))))) }
+    act := fun w (x, s, p, e) => (∃ e : Entity, ((«시책수립» w e x s) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ («근거» w e p) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 2 })) ∧ (Sym.evaluative2 "2년마다" "L001849.A3_2" w e auto1))))) }
 
 --| 액화석유가스의 안전관리 및 사업법 · L001849.A4.P1 · 규범 N1 (declaration)
 --| 적용 주체는 조문에 명시되지 않음
@@ -1882,7 +1878,7 @@ def A4.N2 : NormB (Entity × Entity) :=
     --| 조건: 액화석유가스 (프로판·부탄 주성분 액화 가스), 판매 (사건 e 에서 x 가 가스용품 y 를 판매함)
     cond := fun w (x, i) => ((«액화석유가스» w i) ∧ («판매» w x i))
     --| 행위: 다른법률적용 (법률 y 가 사항 x 에 대하여 적용됨), 석유및석유대체연료사업법제10조 (조문 x 는 석유 및 석유대체연료 사업법 제10조)
-    act := fun w (x, i) => ¬ (∃ auto4 : Entity, ((«석유및석유대체연료사업법제10조» w auto4) ∧ («다른법률적용» w auto4 x))) }
+    act := fun w (x, i) => ¬ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.ref "L001860.A10")) ∧ («다른법률적용» w auto4 x))) }
 
 --| 액화석유가스의 안전관리 및 사업법 · L001849.A5.P1 · 규범 N1 (obligation)
 --| 사업종류 = 충전·가스용품 제조·집단공급 사업
@@ -1975,7 +1971,7 @@ def A5.N12 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, y, e) => ((«허가·변경허가·변경신고» w e) ∧ («사항» w i))
     --| 행위: 소방서장 (x 는 저장소 소재지를 관할하는 소방서장), 알림 (사건 e 는 사실을 알리는 행위)
-    act := fun w (x, i, y, e) => (∃ s : Entity, ((«소방서장» w s) ∧ («알림/3» w e x s) ∧ Sym.«내용» w e i ∧ («기한7일» w e))) }
+    act := fun w (x, i, y, e) => (∃ s : Entity, ((«소방서장» w s) ∧ («알림/3» w e x s) ∧ Sym.«내용» w e i ∧ («기한□» (.period { days := 7 }) w e))) }
 
 --| 액화석유가스의 안전관리 및 사업법 · L001849.A5.P9 · 규범 N14 (obligation)
 def A5.N14 : NormB (Entity × Entity × Entity) :=
@@ -2180,7 +2176,7 @@ def A10.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 변경신고 (e 는 x 가 경미사항 c 를 신고하는 사건)
     cond := fun w (x, e, c) => («변경신고/1» w c)
     --| 행위: 신고수리통지 (e 는 산업통상부장관이 변경신고 c 의 수리 여부를 신고인에게 통지하는 사건), 통지기간3일 (3일 이내)
-    act := fun w (x, e, c) => (∃ e : Entity, ((«신고수리통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Sym.timely "3일 이내" "L001849.A10.P5" w e c))) }
+    act := fun w (x, e, c) => (∃ e : Entity, ((«신고수리통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («통지기간□» (.period { days := 3 }) w e c))) }
 
 --| 액화석유가스의 안전관리 및 사업법 · L001849.A11.P1 · 규범 N1 (obligation)
 --| 조건 '다음 각 호' 의 사건 e0 을 사업개시/폐업/중단/재개 술어로 분해. 호 단서 '일정 기간' 은 불확정 개념으로 두지 않고 사업중단 원자에 포함
@@ -2240,7 +2236,7 @@ def A12.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사망 (x 는 사망 (사건))
     cond := fun w (x, i, d) => («사망» w d)
     --| 행위: 신고 (x 가 y 를 허가관청·등록관청에 신고한다(사건 e 로 표현되지 않음; 여기서는 개체 쌍)), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, d) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto8 : Entity, ((«30일내» w auto8) ∧ («기한» w e auto8))))) }
+    act := fun w (x, i, d) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.bound .le (.period { days := 30 }))) ∧ («기한» w e auto8))))) }
 
 --| 액화석유가스의 안전관리 및 사업법 · L001849.A12.P4 · 규범 N4 (obligation)
 def A12.N4 : NormB (Entity × Entity) :=
@@ -2303,7 +2299,7 @@ def A13.N2 : NormB (Entity × Entity) :=
     --| 조건: 액화석유가스사업자등 (x 는 액화석유가스 사업자등 (충전·집단공급·판매·위탁운송·가스용품 제조·저장)), 결격사유해당 (x 가 제7조 결격사유 중 하나에 해당하게 됨)
     cond := fun w (x, y) => (∃ k : Entity, ((«액화석유가스사업자등» w y) ∧ («결격사유해당/2» w y k)))
     --| 행위: -
-    act := fun w (x, y) => ¬ («제1항적용» w x y) }
+    act := fun w (x, y) => ¬ («□적용» (.ref "L001849.A13.P1") w x y) }
 
 --| 액화석유가스의 안전관리 및 사업법 · L001849.A13.P3 · 규범 N3 (obligation)
 def A13.N3 : NormB (Entity × Entity × Entity) :=
@@ -2352,7 +2348,7 @@ def A15.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, i, k) => (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 대체 이행: 기간6개월이내 (6개월 이내의 기간)
-    alt := fun w (x, i, k) => (∃ e : Entity, ((«수입제한» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "6개월 이내의 기간" "L001849.A15" w e))) }
+    alt := fun w (x, i, k) => (∃ e : Entity, ((«수입제한» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간□» (.bound .le (.period { months := 6 })) w e))) }
 
 --| 액화석유가스의 안전관리 및 사업법 · L001849.A16 · 규범 N1 (constitutive)
 --| 지위 승계에 따라 처분효과가 자동으로 이전됨 (제12조 승계 전제)
@@ -2523,7 +2519,7 @@ def A21.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, i, k) => («산업통상부장관» w x)
     --| 조건: 수출입업자 (x 는 액화석유가스 수출입업자 (제17조 등록을 하고 수출입업을 하는 자)), 등록부정 (x 가 거짓이나 그 밖의 부정한 방법으로 제17조제1항 등록을 한 사실 (사건 k)), 폐업 (x 가 액화석유가스 수출입업을 폐업함), 사업미개시 (x 가 제19조제1항 기간 내 사업을 개시하지 아니함 (정당한 사유 없음)), 휴업1년 (x 가 사업 개시 후 1년 이상 계속하여 수출입업을 하지 아니함), 결격사유해당 (x 가 제7조 결격사유 중 하나에 해당하게 됨), 대표자변경 (법인 x 가 6개월 이내에 결격사유 없는 대표자로 변경함)
-    cond := fun w (x, i, k) => ((«수출입업자» w i) ∧ (∃ j : Entity, ((«등록부정» w j i) ∨ («폐업» w i) ∨ («사업미개시» w j i) ∨ («휴업1년» w i) ∨ («결격사유해당» w i))) ∧ ¬ («대표자변경» w i))
+    cond := fun w (x, i, k) => ((«수출입업자» w i) ∧ (∃ j : Entity, ((«등록부정» w j i) ∨ («폐업» w i) ∨ («사업미개시» w j i) ∨ («휴업□» (.period { years := 1 }) w i) ∨ («결격사유해당» w i))) ∧ ¬ («대표자변경» w i))
     --| 행위: 등록취소 (x 는 액화석유가스 수출입업의 등록을 취소하는 처분)
     act := fun w (x, i, k) => (∃ e : Entity, ((«등록취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 대표자변경 (법인 x 가 6개월 이내에 결격사유 없는 대표자로 변경함)
@@ -3117,7 +3113,7 @@ def A34_3.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L001849.A34_3.P2"
     kind := .prohibition
     --| 주체: 관리자 (x 는 토지 y 의 관리자)
-    subject := fun w (z, y, e) => ((«관리자» w z y) ∧ («제1항허가대상» w y))
+    subject := fun w (z, y, e) => ((«관리자» w z y) ∧ («□허가대상» (.ref "L001849.A34_3.P1") w y))
     --| 조건: 정당한사유 (정당한 사유 (불확정 개념))
     cond := fun w (z, y, e) => ¬ (Sym.evaluative2 "정당한 사유" "L001849.A18.P4" w z y)
     --| 행위: 사용거부 (사건 e 가 관리자 x 가 토지 y 의 사용을 거부하는 행위이다)
@@ -3353,7 +3349,7 @@ def A40.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사용자 (x 는 고용 y 의 사용자)
     subject := fun w (x, y, c) => («사용자/1» w x)
     --| 조건: 가스용품 (x 는 가스보일러 등 가스용품), 제4항표시 (c 는 제4항에 따른 표시가 된 가스용품 y 의 표시), 사용 (e 는 x 가 가스공급시설을 사용하는 행위)
-    cond := fun w (x, y, c) => ((«가스용품» w y) ∧ («제4항표시» w c y) ∧ (∃ e : Entity, ((«사용» w e x) ∧ Sym.«대상» w e y)))
+    cond := fun w (x, y, c) => ((«가스용품» w y) ∧ («□표시» (.ref "L001849.A40.P4") w c y) ∧ (∃ e : Entity, ((«사용» w e x) ∧ Sym.«대상» w e y)))
     --| 행위: 사용 (e 는 x 가 가스공급시설을 사용하는 행위)
     act := fun w (x, y, c) => (∃ e : Entity, ((«사용» w e x) ∧ Sym.«대상» w e y)) }
 
@@ -3553,7 +3549,7 @@ def A48.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 허가관청 (허가관청 (정의어)), 등록관청 (제9조에 따른 등록 시장·군수·구청장), 시장군수구청장 (x 는 시장·군수·구청장)
     subject := fun w (x, y, k) => ((«허가관청» w x) ∨ («등록관청» w x) ∨ («시장군수구청장» w x))
     --| 조건: 제2항명령조치 (k 는 제2항에 따른 명령이나 조치), 귀책사유없음 (명령·조치 k 가 사업자 y 의 귀책사유 없이 공공의 안전유지를 위하여 이루어짐), 손실발생 (토지 k 에 가스배관시설을 설치함으로 인하여 손실 s 가 발생했다)
-    cond := fun w (x, y, k) => ((«제2항명령조치» w k) ∧ (Sym.evaluative2 "사업자의 귀책사유 없이 공공의 안전유지를 위하여 이루어진 경우" "L001849.A48.P3" w k y) ∧ («손실발생» w k y))
+    cond := fun w (x, y, k) => ((«□명령조치» (.ref "L001849.A48.P2") w k) ∧ (Sym.evaluative2 "사업자의 귀책사유 없이 공공의 안전유지를 위하여 이루어진 경우" "L001849.A48.P3" w k y) ∧ («손실발생» w k y))
     --| 행위: 정당보상 (사건 e 는 손실 s 를 입은 자 y 에게 하는 정당한 보상이다)
     act := fun w (x, y, k) => (∃ e : Entity, ((«정당보상/2» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))
     --| 면제: 불가항력 (보상 면제 사유인 천재지변·전쟁 등 불가항력)
@@ -4771,7 +4767,8 @@ def A70.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A34.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 액화석유가스의 안전관리 및 사업법 · L001849.A70.I2 · 벌금 (필수, 법원)
 def A70.I2 : SanctionB :=
@@ -4781,7 +4778,8 @@ def A70.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A34.N2 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 액화석유가스의 안전관리 및 사업법 · L001849.A71.I1 · 형벌 (필수, 법원)
 def A71.I1 : SanctionB :=
@@ -4791,7 +4789,8 @@ def A71.I1 : SanctionB :=
     --| 부과 요건: 판매지역위반 (x 가 판매지역을 위반하여 판매하였다)
     trigger := fun w x => («판매지역위반» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 액화석유가스의 안전관리 및 사업법 · L001849.A71.I3 · 형벌 (필수, 법원)
 def A71.I3 : SanctionB :=
@@ -4801,7 +4800,8 @@ def A71.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A25.N1 w (x, x, x))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 액화석유가스의 안전관리 및 사업법 · L001849.A10.P6 · 간주 «신고수리»
 def A10.P6 : Deeming :=

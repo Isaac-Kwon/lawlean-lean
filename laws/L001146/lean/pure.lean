@@ -12,6 +12,8 @@ opaque Su1967 : World → Entity → Prop
 opaque Su2 : World → Entity → Prop
 opaque Su4 : World → Entity → Prop
 
+opaque QGyujeong : Quantity.Value → World → Entity → Prop
+
 opaque Beolgeum : World → Entity → Prop
 
 opaque Gwaryo : World → Entity → Prop
@@ -41,8 +43,6 @@ opaque Gyujeonggeumaekbaesu : World → Entity → Entity → Prop
 opaque Baesusanjeong : World → Entity → Prop
 
 opaque Jeokyong : World → Entity → Entity → Prop
-
-opaque Je4jogyujeong : World → Entity → Prop
 
 def Daaekhahan : World → Entity → Prop :=
   fun w x => ((Beolgeumdaaek w x) ∧ (Daaekmiman w x))
@@ -79,7 +79,7 @@ def A5.N1 : NormB (Entity × Entity) :=
   { src := "L001146.A5"
     kind := .constitutive
     subject := fun w (x, r) => True
-    cond := fun w (x, r) => ((Baesusanjeong w x) ∧ (Je4jogyujeong w r))
+    cond := fun w (x, r) => ((Baesusanjeong w x) ∧ (QGyujeong (.ref "L001146.A4") w r))
     act := fun w (x, r) => ¬ (Jeokyong w x r) }
 
 end Lawlean.Sym.L001146

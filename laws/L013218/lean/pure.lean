@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013218
 open Lawlean Lawlean.Sym
 
-opaque T2029nyeon4wol24il : World → Entity → Prop
 opaque Gaeui1 : World → Entity → Prop
 opaque Guseong1 : World → Entity → Prop
 opaque Nongsikpumanjeonggonggeupgukminmeokgeori : World → Entity → Prop
@@ -549,6 +548,6 @@ def A13.N1 : NormB (Entity) :=
     kind := .declaration
     subject := fun w x => (Wiwonhoe w x)
     cond := fun w x => True
-    act := fun w x => (∃ auto13 : Entity, ((T2029nyeon4wol24il w auto13) ∧ (Jonsok w x auto13))) }
+    act := fun w x => (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.date ⟨2029, 4, 24⟩)) ∧ (Jonsok w x auto13))) }
 
 end Lawlean.Sym.L013218

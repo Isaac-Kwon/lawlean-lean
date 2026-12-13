@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000187
 open Lawlean Lawlean.Sym
 
-opaque «6개월» : World → Entity → Prop
 opaque «가족관계/1» : World → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
 opaque «강구/3» : World → Entity → Entity → Entity → Prop
@@ -193,6 +192,9 @@ opaque «형제자매» : World → Entity → Prop
 opaque «홍보/1» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
+
+opaque «□수혜자» : Quantity.Value → World → Entity → Entity → Prop
+opaque «영업정지처분횟수□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -1040,8 +1042,6 @@ opaque «자립훈련비지급가능» : World → Entity → Prop
 
 opaque «장애인복지실시기관» : World → Entity → Prop
 
-opaque «제34조수혜자» : World → Entity → Entity → Prop
-
 opaque «자립훈련비» : World → Entity → Prop
 
 opaque «훈련비지급대체물건» : World → Entity → Entity → Prop
@@ -1812,8 +1812,6 @@ opaque «장애인복지단체협의회» : World → Entity → Prop
 
 opaque «사회복지법인» : World → Entity → Prop
 
-opaque «사회복지사업법제23조1항» : World → Entity → Prop
-
 opaque «설립» : World → Entity → Entity → Prop
 
 opaque «적용» : World → Entity → Entity → Prop
@@ -1853,8 +1851,6 @@ opaque «기사배치» : World → Entity → Entity → Prop
 opaque «제조업영위» : World → Entity → Entity → Prop
 
 opaque «영업정지처분» : World → Entity → Entity → Prop
-
-opaque «영업정지처분횟수3회이상» : World → Entity → Prop
 
 opaque «영업정지기간중영업» : World → Entity → Entity → Prop
 
@@ -2047,8 +2043,6 @@ opaque «손상사실» : World → Entity → Entity → Prop
 opaque «보수교육미이수» : World → Entity → Entity → Prop
 
 opaque «보수교육» : World → Entity → Prop
-
-opaque «6개월이내» : World → Entity → Prop
 
 opaque «응시» : World → Entity → Entity → Prop
 
@@ -4271,7 +4265,7 @@ def A43.N1 : NormB (Entity × Entity) :=
     --| 주체: 장애인복지실시기관 (x 는 장애인복지실시기관)
     subject := fun w (x, i) => («장애인복지실시기관» w x)
     --| 조건: 장애인 (x 는 신체적ㆍ정신적 장애로 오랫동안 일상생활이나 사회생활에서 상당한 제약을 받는 자), 제34조수혜자 (y 는 제34조제1항제2호 또는 제3호에 따라 시설에서 서비스를 받도록 하거나 위탁된 장애인 i), 훈련필요인정 (시설에서 훈련을 효과적으로 받는 데 필요하다고 인정되는 상태)
-    cond := fun w (x, i) => ((«장애인» w i) ∧ («제34조수혜자» w i x) ∧ (Sym.evaluative2 "필요하다고 인정되면" "L000187.A43.P1" w i x))
+    cond := fun w (x, i) => ((«장애인» w i) ∧ («□수혜자» (.ref "L000187.A34") w i x) ∧ (Sym.evaluative2 "필요하다고 인정되면" "L000187.A43.P1" w i x))
     --| 행위: 자립훈련비 (x 는 자립훈련비)
     act := fun w (x, i) => (∃ e : Entity, (∃ c : Entity, ((«자립훈련비» w c) ∧ Sym.«대상» w e c))) }
 
@@ -4283,7 +4277,7 @@ def A43.N2 : NormB (Entity × Entity) :=
     --| 주체: 장애인복지실시기관 (x 는 장애인복지실시기관)
     subject := fun w (x, i) => («장애인복지실시기관» w x)
     --| 조건: 장애인 (x 는 신체적ㆍ정신적 장애로 오랫동안 일상생활이나 사회생활에서 상당한 제약을 받는 자), 제34조수혜자 (y 는 제34조제1항제2호 또는 제3호에 따라 시설에서 서비스를 받도록 하거나 위탁된 장애인 i), 특별사정 (훈련비 지급을 대신해 물건을 지급할 특별한 사정)
-    cond := fun w (x, i) => ((«장애인» w i) ∧ («제34조수혜자» w i x) ∧ (OT.evaluative "특별한 사정이 있으면" "L000187.A43.P1" w x))
+    cond := fun w (x, i) => ((«장애인» w i) ∧ («□수혜자» (.ref "L000187.A34") w i x) ∧ (OT.evaluative "특별한 사정이 있으면" "L000187.A43.P1" w x))
     --| 행위: 훈련비지급대체물건 (c 는 훈련비 지급을 대신하여 지급되는 물건)
     act := fun w (x, i) => (∃ e : Entity, (∃ c : Entity, ((«훈련비지급대체물건» w c i) ∧ Sym.«대상» w e c))) }
 
@@ -5483,7 +5477,7 @@ def A60_5.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재산처리갈음 (보고 y 로 재산 x 의 처리를 갈음한다), 상속재산권리자 (x 는 상속인·일반상속채권자·유증받은 자·상속재산 권리 주장자)
     cond := fun w (d, y, a) => ((«재산처리갈음/1» w y) ∧ («상속재산권리자» w a))
     --| 행위: 공고 (공고 사건 e 로 기간 c 동안 권리 주장을 알린다), 권리주장 (사람 x 가 상속재산 y 에 대하여 권리를 주장한다), 권리주장기간 (주장 e 가 기간 c 내이다), 공고기간 (3개월 이상의 공고 기간)
-    act := fun w (d, y, a) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e d ∧ (∃ auto16 : Entity, ((«권리주장/1» w auto16) ∧ Sym.«대상» w e auto16)) ∧ Sym.«내용» w e c ∧ (∃ auto17 : Entity, ((«6개월» w auto17) ∧ (Sym.evaluative2 "6개월 내에" "L000187.A60_5.P2" w c auto17))) ∧ («공고기간» w c))) }
+    act := fun w (d, y, a) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e d ∧ (∃ auto16 : Entity, ((«권리주장/1» w auto16) ∧ Sym.«대상» w e auto16)) ∧ Sym.«내용» w e c ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.period { months := 6 })) ∧ (Sym.evaluative2 "6개월 내에" "L000187.A60_5.P2" w c auto17))) ∧ («공고기간» w c))) }
 
 --| 장애인복지법 · L000187.A60_5.P3 · 규범 N3 (obligation)
 def A60_5.N3 : NormB (Entity × Entity × Entity) :=
@@ -5671,7 +5665,7 @@ def A64.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 사회복지법인 (x 는 사회복지사업법에 따른 사회복지법인이다), 적용 (사건 e 로 규정 y 가 적용되는 관계), 사회복지사업법제23조1항 (사회복지사업법 제23조제1항의 적용 대상 규정 (재산 소유 의무))
-    act := fun w y => ((«사회복지법인» w y) ∧ ¬ (∃ auto18 : Entity, ((«사회복지사업법제23조1항» w auto18) ∧ («적용» w auto18 y)))) }
+    act := fun w y => ((«사회복지법인» w y) ∧ ¬ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.ref "L000202.A23.P1")) ∧ («적용» w auto18 y)))) }
 
 --| 장애인복지법 · L000187.A65.P2 · 규범 N2 (permission)
 --| 제1항 참조 해소: L000187.A65.P1. 다른 법률이 정하는 바에 따른다는 위임 조건을 cond 에 명시
@@ -5731,7 +5725,7 @@ def A69.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 의지보조기제조업자 (x 는 의지ㆍ보조기 제조업자)
     subject := fun w (x, k, a) => («의지보조기제조업자» w x)
     --| 조건: 폐쇄명령 (사건 e 로 시설 k 의 폐쇄를 명함), 6개월이내 (정지 기간이 6개월 이내)
-    cond := fun w (x, k, a) => (∃ e : Entity, ((«폐쇄명령» w e k) ∧ Sym.«대상» w e x ∧ («6개월이내» w a)))
+    cond := fun w (x, k, a) => (∃ e : Entity, ((«폐쇄명령» w e k) ∧ Sym.«대상» w e x ∧ (Quantity.denotes w a (.bound .le (.period { months := 6 })))))
     --| 행위: 제조업소개설 (사건 e 로 x 가 제조업소 k 를 개설함)
     act := fun w (x, k, a) => (∃ e : Entity, ((«제조업소개설/3» w e x k) ∧ («제조업» w e))) }
 
@@ -5755,7 +5749,7 @@ def A70.N1 : NormB (Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, y) => («시장군수구청장» w x)
     --| 조건: 의지보조기제조업자 (x 는 의지ㆍ보조기 제조업자), 기사배치 (x 가 y 에 의지ㆍ보조기 기사를 두었다), 영업정지기간중영업 (x 가 영업정지처분 기간 중 영업을 하였다), 영업정지처분횟수3회이상 (x 가 영업정지처분을 3회 이상 받았다), 제조업소 (x 는 의지ㆍ보조기 제조업소)
-    cond := fun w (x, y) => ((«의지보조기제조업자» w y) ∧ (¬ («기사배치» w y y) ∨ («영업정지기간중영업» w y y) ∨ («영업정지처분횟수3회이상» w y)) ∧ («제조업소» w y))
+    cond := fun w (x, y) => ((«의지보조기제조업자» w y) ∧ (¬ («기사배치» w y y) ∨ («영업정지기간중영업» w y y) ∨ («영업정지처분횟수□» (.bound .ge (.count 3 "회")) w y)) ∧ («제조업소» w y))
     --| 행위: 폐쇄명령 (사건 e 로 시설 k 의 폐쇄를 명함)
     act := fun w (x, y) => («폐쇄명령» w x y) }
 
@@ -5995,7 +5989,7 @@ def A77.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 의지보조기기사등 (x 는 의지ㆍ보조기 기사등), 중대한과실 (x 는 행위 y 에서 중대한 과실을 범하였다), 손상사실 (x 가 y 에게 손상을 입힌 사실이 있다)
     cond := fun w (x, y, e) => (∃ z : Entity, ((«의지보조기기사등» w y) ∧ (∃ w' : Entity, ((Sym.evaluative2 "중대한 과실" "L000187.A77.I1" w w' y) ∧ («손상사실» w w' y))) ∧ Sym.«대상» w e y))
     --| 행위: 자격정지 (사건 e 에서 x 가 y 의 자격을 정지시킨다), 6개월이내 (정지 기간이 6개월 이내), 보건복지부령정함
-    act := fun w (x, y, e) => (∃ e2 : Entity, ((«자격정지/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«대상» w e2 y ∧ («6개월이내» w e2) ∧ («보건복지부령정함» w e2))) }
+    act := fun w (x, y, e) => (∃ e2 : Entity, ((«자격정지/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«대상» w e2 y ∧ (Quantity.denotes w e2 (.bound .le (.period { months := 6 }))) ∧ («보건복지부령정함» w e2))) }
 
 --| 장애인복지법 · L000187.A78 · 규범 N1 (obligation)
 --| 수수료 납부 방법은 보건복지부령에 위임되어 act 에 명시되지 않음
@@ -6461,7 +6455,8 @@ def A86.P1 : SanctionB :=
     --| 부과 요건: 성희롱성폭력행위 (x 는 장애인에게 성적 수치심을 주는 성희롱·성폭력 등의 행위 (제59조의9제1호)), 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐))
     trigger := fun w x => (∃ i : Entity, ((«성희롱성폭력행위» w i) ∧ («행위» w i) ∧ Sym.«행위자» w i x))
     capOk := fun w x m => (True → m ≤ 1000000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 장애인복지법 · L000187.A86.P2 · 형벌 (필수, 법원)
 def A86.P2 : SanctionB :=
@@ -6501,7 +6496,8 @@ def A86.P5 : SanctionB :=
     --| 부과 요건: 곡예강요행위 (x 는 공중의 오락·흥행을 목적으로 장애인의 건강·안전에 유해한 곡예를 시키는 행위 (제59조의9제8호))
     trigger := fun w x => (∃ i : Entity, ((«곡예강요행위» w i) ∧ Sym.«행위자» w i x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 장애인복지법 · L000187 · 형벌 (필수, 법원)
 def A86_2.P1 : SanctionB :=
@@ -6541,6 +6537,7 @@ def A88.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A20.N1 w (x, y)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L000187

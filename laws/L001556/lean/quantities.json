@@ -1,0 +1,2320 @@
+{
+ "counts": {
+  "ceilings_agree": 4,
+  "ceilings_no_model_cap": 5,
+  "index": 2,
+  "ordinal": 2,
+  "typed": 117,
+  "typed_denotes": 25,
+  "typed_generic": 86,
+  "typed_span": 6,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 100000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 10
+      }
+     }
+    ]
+   ],
+   "id": "A268_2.P1",
+   "model_won": [
+    100000000
+   ],
+   "rule_won": [
+    100000000
+   ],
+   "src": "L001556.A268_2.P1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A268_2.P2.I1",
+   "model_won": [
+    50000000
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L001556.A268_2.P2.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A268_2.P2.I2",
+   "model_won": [
+    50000000
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L001556.A268_2.P2.I2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A268_2.P2.I3",
+   "model_won": [
+    50000000
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L001556.A268_2.P2.I3",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 70000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 7
+      }
+     }
+    ]
+   ],
+   "id": "A269.P1",
+   "model_won": [],
+   "rule_won": [
+    70000000
+   ],
+   "src": "L001556.A269.P1",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ],
+    [
+     "형벌",
+     {
+      "den": 1,
+      "num": 10,
+      "t": "times"
+     }
+    ]
+   ],
+   "id": "A269.P2.I1",
+   "model_won": [],
+   "rule_won": [],
+   "src": "L001556.A269.P2.I1",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ],
+    [
+     "형벌",
+     {
+      "den": 1,
+      "num": 10,
+      "t": "times"
+     }
+    ]
+   ],
+   "id": "A269.P2.I2",
+   "model_won": [],
+   "rule_won": [],
+   "src": "L001556.A269.P2.I2",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A269.P3.I1",
+   "model_won": [],
+   "rule_won": [],
+   "src": "L001556.A269.P3.I1",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A269.P3.I2",
+   "model_won": [],
+   "rule_won": [],
+   "src": "L001556.A269.P3.I2",
+   "status": "no_model_cap"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제69조부과",
+   "owner": "def:조정관세",
+   "src": "L001556.A70.P1",
+   "status": "typed",
+   "stem": "□부과",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A69"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제16조해당",
+   "owner": "A17.N1",
+   "src": "L001556.A17",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A16"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "확정후1년",
+   "owner": "A21.N2",
+   "src": "L001556.A21.P2",
+   "status": "typed",
+   "stem": "확정후□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항제4호담보",
+   "owner": "A24.N1",
+   "src": "L001556.A24.P2",
+   "status": "typed",
+   "stem": "□담보",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A24.P1.I4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제34조결정",
+   "owner": "A33.N1",
+   "src": "L001556.A33.P1",
+   "status": "typed",
+   "stem": "□결정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A34"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항적용",
+   "owner": "A34.N2",
+   "src": "L001556.A34.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A34.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항방법으로결정불능",
+   "owner": "A35.N2",
+   "src": "L001556.A35.P2",
+   "status": "typed",
+   "stem": "□방법으로결정불능",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A35.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년이내",
+   "owner": "A38_3.N3",
+   "src": "L001556.A38_3.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2개월이내",
+   "owner": "A38_3.N4",
+   "src": "L001556.A38_3.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 2,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "2개월이내",
+   "owner": "A38_3.N5",
+   "src": "L001556.A38_3.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 2,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "2개월경과후",
+   "owner": "A38_3.N6",
+   "src": "L001556.A38_3.P5",
+   "status": "typed",
+   "stem": "□경과후",
+   "values": [
+    {
+     "months": 2,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "최근3년무처벌",
+   "owner": "A43_2.N4",
+   "src": "L001556.A43_2.P4",
+   "status": "typed",
+   "stem": "최근□무처벌",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "유예취소사유3",
+   "owner": "A43_2.N8",
+   "src": "L001556.A43_2.P7",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기간30일이내",
+   "owner": "A46.N1",
+   "src": "L001556.A46.P1",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제46조환급",
+   "owner": "A47.N1",
+   "src": "L001556.A47.P1",
+   "status": "typed",
+   "stem": "□환급",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A46"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제49조3호세율",
+   "owner": "A50.N2",
+   "src": "L001556.A50.P2",
+   "status": "typed",
+   "stem": "□세율",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A49.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항세율군",
+   "owner": "A50.N2",
+   "src": "L001556.A50.P2",
+   "status": "typed",
+   "stem": "□세율군",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A50.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제49조3호세율",
+   "owner": "A50.N3",
+   "src": "L001556.A50.P3",
+   "status": "typed",
+   "stem": "□세율",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A49.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제49조3호세율",
+   "owner": "A50.N4",
+   "src": "L001556.A50.P3",
+   "status": "typed",
+   "stem": "□세율",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A49.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항세율군",
+   "owner": "A50.N4",
+   "src": "L001556.A50.P3",
+   "status": "typed",
+   "stem": "□세율군",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A50.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항세율군",
+   "owner": "A50.N4",
+   "src": "L001556.A50.P3",
+   "status": "typed",
+   "stem": "□세율군",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A50.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항세율군",
+   "owner": "A50.N4",
+   "src": "L001556.A50.P3",
+   "status": "typed",
+   "stem": "□세율군",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A50.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제49조3호세율",
+   "owner": "A50.N6",
+   "src": "L001556.A50.P5",
+   "status": "typed",
+   "stem": "□세율",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A49.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제53조",
+   "owner": "A56_2.N2",
+   "src": "L001556.A56_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A53"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제54조",
+   "owner": "A56_2.N2",
+   "src": "L001556.A56_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A54"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "30일이내",
+   "owner": "A67_2.N7",
+   "src": "L001556.A67_2.P7",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3항세율",
+   "owner": "A81.N3",
+   "src": "L001556.A81.P4",
+   "status": "typed",
+   "stem": "□세율",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A81.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항적용",
+   "owner": "A82.N2",
+   "src": "L001556.A82.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A82.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제5장제2절",
+   "owner": "A82.N2",
+   "src": "L001556.A82.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "통지일후30일이내",
+   "owner": "A86.N3",
+   "src": "L001556.A86.P3",
+   "status": "typed",
+   "stem": "통지일후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제4항준용대상",
+   "owner": "A86.N12",
+   "src": "L001556.A86.P9",
+   "status": "typed",
+   "stem": "□준용대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A86.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제90조제93조제95조제98조감면",
+   "owner": "A103.N2",
+   "src": "L001556.A103.P2",
+   "status": "typed",
+   "stem": "□□□□감면",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A90"
+    },
+    {
+     "t": "ref",
+     "uid": "L001556.A93"
+    },
+    {
+     "t": "ref",
+     "uid": "L001556.A95"
+    },
+    {
+     "t": "ref",
+     "uid": "L001556.A98"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제98조제2항제102조제1항적용",
+   "owner": "A103.N2",
+   "src": "L001556.A103.P2",
+   "status": "typed",
+   "stem": "□□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A98.P2"
+    },
+    {
+     "t": "ref",
+     "uid": "L001556.A102.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제90조제93조제95조제98조감면",
+   "owner": "A103.N3",
+   "src": "L001556.A103.P2",
+   "status": "typed",
+   "stem": "□□□□감면",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A90"
+    },
+    {
+     "t": "ref",
+     "uid": "L001556.A93"
+    },
+    {
+     "t": "ref",
+     "uid": "L001556.A95"
+    },
+    {
+     "t": "ref",
+     "uid": "L001556.A98"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제98조제2항징수",
+   "owner": "A103.N3",
+   "src": "L001556.A103.P2",
+   "status": "typed",
+   "stem": "□징수",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A98.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제102조제2항징수",
+   "owner": "A103.N3",
+   "src": "L001556.A103.P2",
+   "status": "typed",
+   "stem": "□징수",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A102.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제103조제1항제103조제2항적용",
+   "owner": "A103.N4",
+   "src": "L001556.A103.P3",
+   "status": "typed",
+   "stem": "□□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A103.P1"
+    },
+    {
+     "t": "ref",
+     "uid": "L001556.A103.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "수리일부터6개월이내",
+   "owner": "A106_2.N1",
+   "src": "L001556.A106_2.P1",
+   "status": "typed",
+   "stem": "수리일부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제99조제3호",
+   "owner": "A108.N5",
+   "src": "L001556.A108.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A99.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제101조제1항제2호",
+   "owner": "A108.N5",
+   "src": "L001556.A108.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A101.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항확인대상",
+   "owner": "A109.N2",
+   "src": "L001556.A109.P2",
+   "status": "typed",
+   "stem": "□확인대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A109.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제110조2항해당",
+   "owner": "A112.N1",
+   "src": "L001556.A112",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A110.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제110조의3사유",
+   "owner": "A114_2.N2",
+   "src": "L001556.A114_2.P2",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A110_3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "14일",
+   "owner": "A114_2.N5",
+   "src": "L001556.A114_2.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 14,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "14일이내",
+   "owner": "A114_2.N5",
+   "src": "L001556.A114_2.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "경과6개월",
+   "owner": "A116_2.N4",
+   "src": "L001556.A116_2.P4",
+   "status": "typed",
+   "stem": "경과□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "90일",
+   "owner": "A119.N5",
+   "src": "L001556.A119.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 90,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "90일",
+   "owner": "A119.N6",
+   "src": "L001556.A119.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 90,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "90일이내",
+   "owner": "A120.N3",
+   "src": "L001556.A120.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "90일이내",
+   "owner": "A120.N4",
+   "src": "L001556.A120.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "90일",
+   "owner": "A121.N1",
+   "src": "L001556.A121.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 90,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "90일",
+   "owner": "A121.N2",
+   "src": "L001556.A121.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 90,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "14일",
+   "owner": "A121.N4",
+   "src": "L001556.A121.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 14,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "90일이내",
+   "owner": "A128.N2",
+   "src": "L001556.A128.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일",
+   "owner": "A134.N3",
+   "src": "L001556.A134.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "통지기한10일",
+   "owner": "A136.N4",
+   "src": "L001556.A136.P4",
+   "status": "typed",
+   "stem": "통지기한□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제135조절차완료",
+   "owner": "A137.N2",
+   "src": "L001556.A137.P2",
+   "status": "typed",
+   "stem": "□절차완료",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A135"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일",
+   "owner": "A143.N5",
+   "src": "L001556.A143.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제134조제2항적용",
+   "owner": "A145.N1",
+   "src": "L001556.A145",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A134.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제135조제1항적용",
+   "owner": "A145.N1",
+   "src": "L001556.A145",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A135.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제136조적용",
+   "owner": "A145.N1",
+   "src": "L001556.A145",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A136"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제138조제2항제4항적용",
+   "owner": "A145.N1",
+   "src": "L001556.A145",
+   "status": "typed",
+   "stem": "□□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A138.P2"
+    },
+    {
+     "t": "ref",
+     "uid": "L001556.A138.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제139조적용",
+   "owner": "A145.N1",
+   "src": "L001556.A145",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A139"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제142조적용",
+   "owner": "A145.N1",
+   "src": "L001556.A145",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A142"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제144조적용",
+   "owner": "A145.N1",
+   "src": "L001556.A145",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A144"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에도불구하고",
+   "owner": "A146.N2",
+   "src": "L001556.A146.P2",
+   "status": "typed",
+   "stem": "□에도불구하고",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A146.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일",
+   "owner": "A161.N3",
+   "src": "L001556.A161.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "일반직관세행정5년",
+   "owner": "A165.N2",
+   "src": "L001556.A165.P2",
+   "status": "typed",
+   "stem": "일반직관세행정□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "강등정직2년내",
+   "owner": "A165.N2",
+   "src": "L001556.A165.P2",
+   "status": "typed",
+   "stem": "강등정직□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록취소이후2년내",
+   "owner": "A165.N4",
+   "src": "L001556.A165.P4",
+   "status": "typed",
+   "stem": "등록취소이후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제175조결격사유",
+   "owner": "A165.N5",
+   "src": "L001556.A165.P5",
+   "status": "typed",
+   "stem": "□결격사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A175"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제175조결격사유",
+   "owner": "A165.N5",
+   "src": "L001556.A165.P5",
+   "status": "typed",
+   "stem": "□결격사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A175"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제165조5항3호위반",
+   "owner": "A165_5.N1",
+   "src": "L001556.A165_5.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A165.P5.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "10년이내",
+   "owner": "A176.N1",
+   "src": "L001556.A176.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제175조해당",
+   "owner": "A178.N2",
+   "src": "L001556.A178.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A175"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제175조해당",
+   "owner": "A178.N2",
+   "src": "L001556.A178.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A175"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "법인임원변경3개월이내",
+   "owner": "A178.N2",
+   "src": "L001556.A178.P2",
+   "status": "typed",
+   "stem": "법인임원변경□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "신고기한30일",
+   "owner": "A179.N3",
+   "src": "L001556.A179.P3",
+   "status": "typed",
+   "stem": "신고기한□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "undeclared",
+   "name": "N1과동일",
+   "owner": "A184.N2",
+   "reason": "digits not understood: '1'",
+   "src": "L001556.A184.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제187조준용",
+   "owner": "A195.N2",
+   "src": "L001556.A195.P2",
+   "status": "typed",
+   "stem": "□준용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A187"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "장치기간1년이내",
+   "owner": "A200.N2",
+   "src": "L001556.A200.P2",
+   "status": "typed",
+   "stem": "장치기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제208조단서해당",
+   "owner": "A201.N2",
+   "src": "L001556.A201.P2",
+   "status": "typed",
+   "stem": "□단서해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A208"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "외국물품실적없음1년",
+   "owner": "A204.N2",
+   "src": "L001556.A204.P2",
+   "status": "typed",
+   "stem": "외국물품실적없음□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3개월이내",
+   "owner": "A204.N3",
+   "src": "L001556.A204.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제208조장치기간경과매각",
+   "owner": "A209.N1",
+   "src": "L001556.A209.P1",
+   "status": "typed",
+   "stem": "□장치기간경과매각",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A208"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "매각시작10일전",
+   "owner": "A210.N10",
+   "src": "L001556.A210.P7",
+   "status": "typed",
+   "stem": "매각시작□전",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제210조방법미매각",
+   "owner": "A212.N1",
+   "src": "L001556.A212.P1",
+   "status": "typed",
+   "stem": "□방법미매각",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A210"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제208조1항6호물품",
+   "owner": "A212.N1",
+   "src": "L001556.A212.P1",
+   "status": "typed",
+   "stem": "□물품",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A208.P1.I6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제208조1항6호물품",
+   "owner": "A212.N1",
+   "src": "L001556.A212.P1",
+   "status": "typed",
+   "stem": "□물품",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A208.P1.I6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제208조1항6호물품",
+   "owner": "A212.N3",
+   "src": "L001556.A212.P3",
+   "status": "typed",
+   "stem": "□물품",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A208.P1.I6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제210조방법미매각",
+   "owner": "A212.N3",
+   "src": "L001556.A212.P3",
+   "status": "typed",
+   "stem": "□방법미매각",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A210"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A222.N6",
+   "src": "L001556.A222.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록취소후2년경과",
+   "owner": "A223.N1",
+   "src": "L001556.A223",
+   "status": "typed",
+   "stem": "등록취소후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제235조제3항물품",
+   "owner": "A235_2.N1",
+   "src": "L001556.A235_2",
+   "status": "typed",
+   "stem": "□물품",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A235.P3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "30일이내",
+   "owner": "A237.N5",
+   "src": "L001556.A237.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제46조",
+   "owner": "A238.N6",
+   "src": "L001556.A238.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A46"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제48조",
+   "owner": "A238.N6",
+   "src": "L001556.A238.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A48"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3국경유출발",
+   "owner": "A239.N1",
+   "src": "L001556.A239",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "1년간",
+   "owner": "A240_2.N3",
+   "src": "L001556.A240_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "제240조의2시행필요",
+   "owner": "A240_3.N1",
+   "src": "L001556.A240_3.P1",
+   "status": "typed",
+   "stem": "□시행필요",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A240_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항조사",
+   "owner": "A240_3.N2",
+   "src": "L001556.A240_3.P2",
+   "status": "typed",
+   "stem": "□조사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A240_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항조사",
+   "owner": "A240_3.N3",
+   "src": "L001556.A240_3.P3",
+   "status": "typed",
+   "stem": "□조사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A240_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제5항검사마침",
+   "owner": "A254_2.N10",
+   "src": "L001556.A254_2.P7",
+   "status": "typed",
+   "stem": "□검사마침",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A254_2.P5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항공인",
+   "owner": "A255_2.N6",
+   "src": "L001556.A255_2.P5",
+   "status": "typed",
+   "stem": "□공인",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A255_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항혜택",
+   "owner": "A255_3.N2",
+   "src": "L001556.A255_3.P2",
+   "status": "typed",
+   "stem": "□혜택",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A255_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항혜택",
+   "owner": "A255_3.N3",
+   "src": "L001556.A255_3.P3",
+   "status": "typed",
+   "stem": "□혜택",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A255_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6개월",
+   "owner": "A255_3.N3",
+   "src": "L001556.A255_3.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "30일이내",
+   "owner": "A255_4.N3",
+   "src": "L001556.A255_4.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제256조우편물",
+   "owner": "A257.N1",
+   "src": "L001556.A257",
+   "status": "typed",
+   "stem": "□우편물",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A256"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제258조결정",
+   "owner": "A259.N1",
+   "src": "L001556.A259.P1",
+   "status": "typed",
+   "stem": "□결정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A258"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제264조의3자료외",
+   "owner": "A264_5.N2",
+   "src": "L001556.A264_5.P2",
+   "status": "typed",
+   "stem": "□자료외",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A264_3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제116조단서허용",
+   "owner": "A264_8.N1",
+   "src": "L001556.A264_8.P1",
+   "status": "typed",
+   "stem": "□단서허용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A116"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제116조단서허용",
+   "owner": "A264_8.N1",
+   "src": "L001556.A264_8.P1",
+   "status": "typed",
+   "stem": "□단서허용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A116"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제264조의8위반",
+   "owner": "A264_9.N1",
+   "src": "L001556.A264_9.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A264_8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수20",
+   "owner": "A284_2.N2",
+   "src": "L001556.A284_2.P2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "공고경과1년",
+   "owner": "A299.N2",
+   "src": "L001556.A299.P2",
+   "status": "typed",
+   "stem": "공고경과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "6개월경과",
+   "owner": "A313.N3",
+   "src": "L001556.A313.P3",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "지정취소후2년미경과",
+   "owner": "A327_3.N2",
+   "src": "L001556.A327_3.P2",
+   "status": "typed",
+   "stem": "지정취소후□미경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임원변경3개월이내",
+   "owner": "A327_3.N3",
+   "src": "L001556.A327_3.P3",
+   "status": "typed",
+   "stem": "임원변경□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제257조권한",
+   "owner": "A329.N3",
+   "src": "L001556.A329.P3",
+   "status": "typed",
+   "stem": "□권한",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A257"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제222조업무",
+   "owner": "A329.N4",
+   "src": "L001556.A329.P4",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A222"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제222조제1항제1호제2호사항",
+   "owner": "A329.N4",
+   "src": "L001556.A329.P4",
+   "status": "typed",
+   "stem": "□□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A222.P1.I1"
+    },
+    {
+     "t": "ref",
+     "uid": "L001556.A222.P1.I2"
+    }
+   ]
+  }
+ ]
+}

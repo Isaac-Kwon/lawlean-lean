@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013786
 open Lawlean Lawlean.Sym
 
-opaque T2nyeon : World → Entity → Prop
-opaque T5nyeon : World → Entity → Prop
 opaque Gwangyejunganghaengjeonggigwanjang : World → Entity → Prop
 opaque Bogoyogu : World → Entity → Prop
 opaque Bojo1 : World → Entity → Prop
@@ -318,7 +316,7 @@ def Seungindaesangchaip : World → Entity → Entity → Prop :=
   fun w x e => (∃ c : Entity, ((Chaip w e c) ∧ Sym.Actor w e x))
 
 def Sihyosomyeol : World → Entity → Entity → Prop :=
-  fun w c a => (∃ b : Entity, ((Chaegwon w b) ∧ (Sanghwanil w c a) ∧ (∃ auto1 : Entity, ((T5nyeon w auto1) ∧ (Wongeumgyeonggwa w c auto1))) ∧ (∃ auto2 : Entity, ((T2nyeon w auto2) ∧ (Ijagyeonggwa w c auto2)))))
+  fun w c a => (∃ b : Entity, ((Chaegwon w b) ∧ (Sanghwanil w c a) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 5 })) ∧ (Wongeumgyeonggwa w c auto1))) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 2 })) ∧ (Ijagyeonggwa w c auto2)))))
 
 def Sanhagigwan : World → Entity → Prop :=
   fun w x => ((Gigwan w x) ∧ (∃ m : Entity, ((Gwanriwon w m) ∧ (Sanha w x m))))
@@ -584,7 +582,8 @@ def A24.N1 : SanctionB :=
     subject := fun w x => (∃ c : Entity, (∃ b : Entity, ((Saram w b) ∧ (Gwanriwonimjikwon w b) ∧ (Algedoem w b c) ∧ (Bimil w c) ∧ (Sym.evaluative2 "직무상 알게 된 비밀" "L013786.A19" w b c))))
     trigger := fun w x => (∃ c : Entity, ((Bimil w c) ∧ (Bimilnuseol w x c)))
     capOk := fun w x m => (True → m ≤ 2)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A20 : Deeming :=
   { src := "L013786.A20"

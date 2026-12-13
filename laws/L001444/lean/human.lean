@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001444
 open Lawlean Lawlean.Sym
 
-opaque «100일» : World → Entity → Prop
-opaque «1인» : World → Entity → Prop
-opaque «2인이상» : World → Entity → Prop
-opaque «3분의1이상» : World → Entity → Prop
 opaque «가족등» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «강화조약» : World → Entity → Prop
@@ -51,7 +47,6 @@ opaque «법률정한불기소/1» : World → Entity → Prop
 opaque «보유» : World → Entity → Entity → Prop
 opaque «부» : World → Entity → Prop
 opaque «부의장/1» : World → Entity → Prop
-opaque «부의장2인» : World → Entity → Prop
 opaque «불리한진술» : World → Entity → Prop
 opaque «비공개» : World → Entity → Prop
 opaque «상호원조조약» : World → Entity → Prop
@@ -83,7 +78,6 @@ opaque «의무부담/1» : World → Entity → Prop
 opaque «의사내부규율» : World → Entity → Prop
 opaque «의원» : World → Entity → Prop
 opaque «의장/1» : World → Entity → Prop
-opaque «의장1인» : World → Entity → Prop
 opaque «이경우» : World → Entity → Prop
 opaque «이송/2» : World → Entity → Entity → Prop
 opaque «이유와일시장소» : World → Entity → Prop
@@ -95,14 +89,11 @@ opaque «임면/1» : World → Entity → Prop
 opaque «임명/1» : World → Entity → Prop
 opaque «임명/3» : World → Entity → Entity → Entity → Prop
 opaque «임명가능» : World → Entity → Prop
-opaque «장기3년이상죄» : World → Entity → Prop
 opaque «재판관임명/3» : World → Entity → Entity → Entity → Prop
 opaque «전년도예산준용집행/1» : World → Entity → Prop
 opaque «정당한보상/1» : World → Entity → Prop
 opaque «정부권한속» : World → Entity → Prop
 opaque «정식재판» : World → Entity → Prop
-opaque «제2항과제3항의처분» : World → Entity → Prop
-opaque «제2항찬성» : World → Entity → Entity → Prop
 opaque «제소/1» : World → Entity → Prop
 opaque «제안/1» : World → Entity → Prop
 opaque «제정/1» : World → Entity → Prop
@@ -145,6 +136,16 @@ opaque «형사피해자» : World → Entity → Prop
 opaque «회계연도» : World → Entity → Prop
 opaque «회의» : World → Entity → Prop
 opaque «회의내용» : World → Entity → Prop
+
+opaque «□과□의처분» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□찬성» : Quantity.Value → World → Entity → Entity → Prop
+opaque «개시전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «부의장□» : Quantity.Value → World → Entity → Prop
+opaque «선거일현재□» : Quantity.Value → World → Entity → Prop
+opaque «의장□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «장기□죄» : Quantity.Value → World → Entity → Prop
+opaque «재적□찬성» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «민주공화국» : World → Entity → Prop
 
@@ -662,8 +663,6 @@ def «선거사항법정».delegated : Delegated Unit :=
 
 opaque «임기» : World → Entity → Prop
 
-opaque «4년» : World → Entity → Prop
-
 opaque «겸직(2)» : World → Entity → Entity → Prop
 
 opaque «법률정함직» : World → Entity → Prop
@@ -767,10 +766,6 @@ opaque «예산안편성» : World → Entity → Entity → Prop
 opaque «예산안제출» : World → Entity → Entity → Prop
 
 opaque «예산안의결» : World → Entity → Entity → Prop
-
-opaque «개시전90일» : World → Entity → Entity → Prop
-
-opaque «개시전30일» : World → Entity → Entity → Prop
 
 opaque «예산미의결» : World → Entity → Prop
 
@@ -880,8 +875,6 @@ opaque «발의» : World → Entity → Entity → Prop
 
 opaque «제명가능» : World → Entity → Prop
 
-opaque «재적3분의2찬성» : World → Entity → Entity → Prop
-
 opaque «처분» : World → Entity → Prop
 
 opaque «제소» : World → Entity → Entity → Prop
@@ -922,8 +915,6 @@ opaque «선거권자총수» : World → Entity → Prop
 
 opaque «피선거권» : World → Entity → Prop
 
-opaque «선거일현재40세» : World → Entity → Prop
-
 opaque «대통령선거사항» : World → Entity → Prop
 
 opaque «법률정함» : World → Entity → Prop
@@ -955,8 +946,6 @@ opaque «보위약속» : World → Entity → Entity → Prop
 opaque «노력약속» : World → Entity → Entity → Prop
 
 opaque «직책수행약속» : World → Entity → Entity → Prop
-
-opaque «임기5년» : World → Entity → Prop
 
 opaque «중임» : World → Entity → Prop
 
@@ -1461,8 +1450,6 @@ opaque «탄핵» : World → Entity → Prop
 opaque «금고이상형선고» : World → Entity → Prop
 
 opaque «파면» : World → Entity → Prop
-
-opaque «임기6년» : World → Entity → Prop
 
 opaque «결정» : World → Entity → Prop
 
@@ -2181,7 +2168,7 @@ def A12.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 영장제시 (수행자 x 가 영장 y 를 제시하는 사건), 검사신청영장발부 (검사 x 의 신청에 의하여 법관 y 가 영장 c 를 발부한 사건 e)
     act := fun w (x, i, k, e) => (∃ p c : Entity, ((«영장제시» w p x) ∧ («검사신청영장발부/2» w c k) ∧ Sym.«대상» w p c))
     --| 면제: 현행범인 (x 는 범죄를 실행 중이거나 실행 직후인 자), 도피증거인멸염려 (x 에게 도피 또는 증거인멸의 염려가 있다)
-    exempt := fun w (x, i, k, e) => ((«현행범인» w i) ∨ ((«장기3년이상죄» w i) ∧ (OT.evaluative "도피 또는 증거인멸의 염려가 있을 때" "L001444.A12.P3" w i))) }
+    exempt := fun w (x, i, k, e) => ((«현행범인» w i) ∨ ((«장기□죄» (.bound .ge (.period { years := 3 })) w i) ∧ (OT.evaluative "도피 또는 증거인멸의 염려가 있을 때" "L001444.A12.P3" w i))) }
 
 --| 대한민국헌법 · L001444.A12.P4 · 규범 N7 (right)
 --| 단서: 국가 변호인 선임은 법률 위임
@@ -3016,7 +3003,7 @@ def A42.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 는 국회의원의 임기), 4년 (x 는 4년으로 정해진 기간)
-    act := fun w x => (∃ t : Entity, ((«임기» w t) ∧ («4년» w t) ∧ Sym.«대상» w t x)) }
+    act := fun w x => (∃ t : Entity, ((«임기» w t) ∧ (Quantity.denotes w t (.period { years := 4 })) ∧ Sym.«대상» w t x)) }
 
 --| 대한민국헌법 · L001444.A43 · 규범 N1 (prohibition)
 --| 직의 범위는 법률에 위임되며 원문에 열거 없음
@@ -3136,7 +3123,7 @@ def A47.N3 : NormB (Entity × Entity) :=
     --| 조건: 정기회회기 (x 정기회의 회기 기간 e)
     cond := fun w (x, e) => («정기회회기» w e x)
     --| 행위: 회기초과 (회기 기간 e 가 한도 기간을 넘는 상태)
-    act := fun w (x, e) => ¬ (∃ auto6 : Entity, ((«100일» w auto6) ∧ («회기초과» w e auto6))) }
+    act := fun w (x, e) => ¬ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { days := 100 })) ∧ («회기초과» w e auto6))) }
 
 --| 대한민국헌법 · L001444.A47.P3 · 규범 N4 (obligation)
 --| 대통령이 임시회 집회를 요구할 때에는 기간과 이유를 명시
@@ -3160,7 +3147,7 @@ def A48.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 선출 (x 가 y 를 보통·평등·직접·비밀선거로 선출한다), 의장 (y 는 국무회의의 의장이다), 부의장 (y 는 국무회의의 부의장이다)
-    act := fun w x => (∃ e : Entity, ((«선출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«의장/1» w auto7) ∧ Sym.«대상» w e auto7)) ∧ (∃ auto8 : Entity, ((«의장1인» w auto8) ∧ Sym.«내용» w e auto8)) ∧ (∃ auto9 : Entity, ((«부의장/1» w auto9) ∧ Sym.«대상» w e auto9)) ∧ (∃ auto10 : Entity, ((«부의장2인» w auto10) ∧ Sym.«내용» w e auto10)))) }
+    act := fun w x => (∃ e : Entity, ((«선출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«의장/1» w auto7) ∧ Sym.«대상» w e auto7)) ∧ (∃ auto8 : Entity, ((«의장□» (.count 1 "인") w auto8) ∧ Sym.«내용» w e auto8)) ∧ (∃ auto9 : Entity, ((«부의장/1» w auto9) ∧ Sym.«대상» w e auto9)) ∧ (∃ auto10 : Entity, ((«부의장□» (.count 2 "인") w auto10) ∧ Sym.«내용» w e auto10)))) }
 
 --| 대한민국헌법 · L001444.A50.P1 · 규범 N1 (declaration)
 --| 원칙 공개, 예외 비공개 (단서 조건을 exempt 로 옮김)
@@ -3347,7 +3334,7 @@ def A54.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k) => («회계연도» w k)
     --| 행위: 예산안편성 (사건 e 로 정부가 회계연도 x 의 예산안을 편성한다), 예산안제출 (사건 e 로 정부가 예산안을 국회에 제출한다), 국회 (x 는 국회), 개시전90일 (사건 e 가 회계연도 개시 a 로부터 90일 전까지 이루어짐)
-    act := fun w (x, k) => (∃ e : Entity, ((«예산안편성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ e2 b : Entity, ((«예산안제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 b ∧ («국회» w b) ∧ («개시전90일» w e2 k))))) }
+    act := fun w (x, k) => (∃ e : Entity, ((«예산안편성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ e2 b : Entity, ((«예산안제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 b ∧ («국회» w b) ∧ («개시전□» (.period { days := 90 }) w e2 k))))) }
 
 --| 대한민국헌법 · L001444.A54.P2 · 규범 N3 (obligation)
 --| 원문은 '회계연도 개시 30일 전까지 이를 의결' 로 국회의 의무; 병렬 2/2
@@ -3359,7 +3346,7 @@ def A54.N3 : NormB (Entity × Entity) :=
     --| 조건: 예산안 (x 는 예산안)
     cond := fun w (x, k) => ((«회계연도» w k) ∧ («예산안» w k))
     --| 행위: 예산안의결 (사건 e 로 국회가 예산안을 의결한다), 개시전30일 (사건 e 가 회계연도 개시 a 로부터 30일 전까지 이루어짐)
-    act := fun w (x, k) => (∃ e : Entity, ((«예산안의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («개시전30일» w e k))) }
+    act := fun w (x, k) => (∃ e : Entity, ((«예산안의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («개시전□» (.period { days := 30 }) w e k))) }
 
 --| 대한민국헌법 · L001444.A54.P3 · 규범 N4 (permission)
 --| 경비 집행 허용; 목적은 I1·I2·I3 중 하나
@@ -3610,7 +3597,7 @@ def A64.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제명가능 (x 는 국회가 의원을 제명할 수 있는 의원이다)
     cond := fun w (x, y, e) => ((«의원» w y) ∧ («제명가능» w y))
     --| 행위: 재적3분의2찬성 (사건 e 에서 국회재적의원 3분의 2 이상이 찬성한다)
-    act := fun w (x, y, e) => («재적3분의2찬성» w e x) }
+    act := fun w (x, y, e) => («재적□찬성» (.ratio (mkRat 2 3)) w e x) }
 
 --| 대한민국헌법 · L001444.A64.P4 · 규범 N5 (prohibition)
 --| 제2항·제3항 처분에 대해 법원에 제소할 수 없음
@@ -3620,7 +3607,7 @@ def A64.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, e, y) => («법원» w x)
     --| 조건: 처분 (x 는 자격심사 또는 징계·제명의 처분이다)
-    cond := fun w (x, e, y) => ((«처분» w e) ∧ («제2항과제3항의처분» w e))
+    cond := fun w (x, e, y) => ((«처분» w e) ∧ («□과□의처분» (.ref "L001444.A64.P2") (.ref "L001444.A64.P3") w e))
     --| 행위: 제소 (사건 e 에서 x 가 법원에 y 를 제소한다)
     act := fun w (x, e, y) => ¬ (∃ e2 : Entity, ((«제소/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 e)) }
 
@@ -3686,7 +3673,7 @@ def A67.N2 : NormB (Entity × Entity) :=
     --| 주체: 국회 (x 는 국회)
     subject := fun w (x, c) => («국회» w x)
     --| 조건: 최고득표자 (x 는 선거에서 최고 득표를 한 자)
-    cond := fun w (x, c) => (∃ d : Entity, ((«최고득표자» w d) ∧ («2인이상» w d)))
+    cond := fun w (x, c) => (∃ d : Entity, ((«최고득표자» w d) ∧ (Quantity.denotes w d (.bound .ge (.count 2 "인")))))
     --| 행위: 다수표획득 (y 가 x 회의에서 다수표를 얻는다), 당선 (x 가 대통령 당선자 y 로 확정된다)
     act := fun w (x, c) => (∀ y : Entity, ((«다수표획득» w x y) → («당선» w y c))) }
 
@@ -3697,9 +3684,9 @@ def A67.N3 : NormB (Entity × Entity) :=
     --| 주체: 대통령후보자 (x 는 대통령 후보자)
     subject := fun w (x, c) => («대통령후보자» w x)
     --| 조건: 득표수 (x 의 득표수가 c 이다)
-    cond := fun w (x, c) => ((«1인» w x) ∧ («득표수» w x c))
+    cond := fun w (x, c) => ((Quantity.denotes w x (.count 1 "인")) ∧ («득표수» w x c))
     --| 행위: 당선 (x 가 대통령 당선자 y 로 확정된다)
-    act := fun w (x, c) => (¬ («당선» w x c) ∨ («3분의1이상» w c))
+    act := fun w (x, c) => (¬ («당선» w x c) ∨ (Quantity.denotes w c (.bound .ge (.ratio (mkRat 1 3)))))
     --| 면제: -
     exempt := fun w (x, c) => False }
 
@@ -3713,7 +3700,7 @@ def A67.N4 : NormB (Entity) :=
     --| 조건: 피선거권 (x 는 국회의원 피선거권을 가진다)
     cond := fun w x => («피선거권» w x)
     --| 행위: 선거일현재40세 (x 는 선거일 현재 40세에 달한다)
-    act := fun w x => («선거일현재40세» w x) }
+    act := fun w x => («선거일현재□» (.age 40) w x) }
 
 --| 대한민국헌법 · L001444.A68.P1 · 규범 N1 (obligation)
 --| 주체가 명시되지 않아 선거 주체(국회·선거관리)는 원문에 없음. 대통령 임기 만료 시점 기준 기한 규정으로 읽음
@@ -3761,7 +3748,7 @@ def A70.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기5년 (x 의 임기는 5년으로 한다)
-    act := fun w x => («임기5년» w x) }
+    act := fun w x => («임기□» (.period { years := 5 }) w x) }
 
 --| 대한민국헌법 · L001444.A70 · 규범 N2 (prohibition)
 --| 중임 금지
@@ -4882,7 +4869,7 @@ def A112.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기6년 (재판관 임기가 6년으로 정해진다)
-    act := fun w x => («임기6년» w x) }
+    act := fun w x => («임기□» (.period { years := 6 }) w x) }
 
 --| 대한민국헌법 · L001444.A112.P1 · 규범 N2 (permission)
 --| 법률이 정하는 바에 의하여 연임 가능, 법률 위임
@@ -5343,7 +5330,7 @@ def A130.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 헌법개정안 (x 는 헌법개정안), 공고 (e 는 개정안 x 의 공고 사건)
     cond := fun w (x, a, e) => ((«헌법개정안» w x) ∧ («공고» w a x))
     --| 행위: 의결 (e 는 개정안 x 에 대한 국회 의결 사건), 60일이내 (a 로부터 e 가 60일 이내)
-    act := fun w (x, a, e) => (∃ e : Entity, ((«의결» w e x) ∧ Sym.«행위자» w e x ∧ (Sym.timely "60일 이내" "L001444.A130.P1" w a e))) }
+    act := fun w (x, a, e) => (∃ e : Entity, ((«의결» w e x) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 60 }) w a e))) }
 
 --| 대한민국헌법 · L001444.A130.P1 · 규범 N2 (obligation)
 --| 재적의원 3분의 2 이상 수량 조건은 vocab 에 measure 로 기록되지 않음
@@ -5367,7 +5354,7 @@ def A130.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 헌법개정안 (x 는 헌법개정안), 의결 (e 는 개정안 x 에 대한 국회 의결 사건)
     cond := fun w (x, a, e) => ((«헌법개정안» w x) ∧ («의결» w a x))
     --| 행위: 국민투표부의 (e 는 개정안 x 를 국민투표에 붙이는 사건), 30일이내 (a 로부터 e 가 30일 이내), 과반수투표 (e 는 국회의원선거권자 과반수의 투표 사건), 찬성 (e 는 x 에 대한 찬성 사건)
-    act := fun w (x, a, e) => (∃ e : Entity, ((«국민투표부의» w e x) ∧ Sym.«행위자» w e x ∧ (Sym.timely "30일 이내" "L001444.A130.P2" w a e) ∧ (∃ c : Entity, ((«과반수투표» w c x) ∧ («찬성» w c x))))) }
+    act := fun w (x, a, e) => (∃ e : Entity, ((«국민투표부의» w e x) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 30 }) w a e) ∧ (∃ c : Entity, ((«과반수투표» w c x) ∧ («찬성» w c x))))) }
 
 --| 대한민국헌법 · L001444.A130.P3 · 규범 N4 (constitutive)
 --| 제2항찬성 은 P2 찬성 조건의 재기술
@@ -5377,7 +5364,7 @@ def A130.N4 : NormB (Entity × Entity) :=
     --| 주체: 헌법개정안 (x 는 헌법개정안)
     subject := fun w (x, c) => («헌법개정안» w x)
     --| 조건: 찬성 (e 는 x 에 대한 찬성 사건)
-    cond := fun w (x, c) => (∃ c : Entity, ((«찬성» w c x) ∧ («제2항찬성» w c x)))
+    cond := fun w (x, c) => (∃ c : Entity, ((«찬성» w c x) ∧ («□찬성» (.ref "L001444.A130.P2") w c x)))
     --| 행위: 확정 (x 는 헌법개정이 확정된 상태)
     act := fun w (x, c) => («확정» w x) }
 

@@ -80,6 +80,10 @@ opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «협조요청받음» : World → Entity → Entity → Prop
 
+opaque «□체납» : Quantity.Value → World → Entity → Prop
+opaque «체납□경과» : Quantity.Value → World → Entity → Prop
+opaque «체납액총액□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적선언» : World → Entity → Prop
 
 opaque «적용범위» : World → Entity → Prop
@@ -132,12 +136,6 @@ opaque «외국인» : World → Entity → Prop
 
 opaque «소송» : World → Entity → Prop
 
-opaque «체납액총액500만이상» : World → Entity → Prop
-
-opaque «체납1년경과» : World → Entity → Prop
-
-opaque «1년3회이상체납» : World → Entity → Prop
-
 opaque «정리보류자» : World → Entity → Prop
 
 opaque «신용정보집중기관» : World → Entity → Prop
@@ -173,8 +171,6 @@ opaque «자료이용» : World → Entity → Prop
 opaque «제공절차정함» : World → Entity → Prop
 def «제공절차정함».delegated : Delegated Unit :=
   { src := "L011896.A6.P4", instrument := "대통령령", what := "제1항·제2항 자료의 제공절차 등 필요한 사항" }
-
-opaque «100만원이상체납» : World → Entity → Prop
 
 opaque «대금지급정지» : World → Entity → Entity → Prop
 
@@ -355,10 +351,6 @@ opaque «법인주주사원» : World → Entity → Entity → Prop
 opaque «대통령령친족» : World → Entity → Entity → Prop
 def «대통령령친족».delegated : Delegated Unit :=
   { src := "L011896.A11.I7", instrument := "대통령령", what := "체납자와 친족 관계에 있는 자의 범위" }
-
-opaque «3회이상체납» : World → Entity → Prop
-
-opaque «체납액1천만이상» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
 
@@ -720,7 +712,7 @@ def A6.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, i, e) => (∃ b : Entity, ((«지방자치단체의장» w b) ∧ («장» w x b)))
     --| 조건: 체납자, 체납액총액500만이상 (x 의 체납액(정리보류 포함) 총액이 500만원 이상이다), 체납1년경과 (x 의 체납액 중 체납일부터 1년이 지난 체납액이 있다), 1년3회이상체납 (x 가 1년에 3회 이상 체납하였다), 자료요구 (사건 e 에서 y 가 체납자 i 의 자료를 요구한다), 제공가능기관, 신용정보집중기관 (x 는 신용정보집중기관)
-    cond := fun w (x, y, i, e) => ((«체납자» w i) ∧ («체납액총액500만이상» w i) ∧ ((«체납1년경과» w i) ∨ («1년3회이상체납» w i)) ∧ («자료요구/3» w e y i) ∧ ((«제공가능기관» w y) ∨ («신용정보집중기관» w y)))
+    cond := fun w (x, y, i, e) => ((«체납자» w i) ∧ («체납액총액□» (.bound .ge (.money 5000000)) w i) ∧ ((«체납□경과» (.period { years := 1 }) w i) ∨ («□체납» (.bound .ge (.freq 3 { years := 1 })) w i)) ∧ («자료요구/3» w e y i) ∧ ((«제공가능기관» w y) ∨ («신용정보집중기관» w y)))
     --| 행위: 자료제공 (e 는 자료를 제공하는 사건)
     act := fun w (x, y, i, e) => ((«자료제공» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i)
     --| 면제: 계류중 (x 에 관한 이의신청·심판청구·행정소송이 계류 중이다), 제공예외사유
@@ -733,7 +725,7 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 행정안전부장관 (행정안전부장관 직위를 가진 자)
     subject := fun w (x, i, e) => (∃ b : Entity, (((«행정안전부장관» w b) ∨ («지방자치단체의장» w b)) ∧ («장» w x b)))
     --| 조건: 외국인체납자 (x 는 외국인 체납자), 체류관련허가, 체납1년경과 (x 의 체납액 중 체납일부터 1년이 지난 체납액이 있다), 1년3회이상체납 (x 가 1년에 3회 이상 체납하였다), 법무부장관 (x 는 법무부장관)
-    cond := fun w (x, i, e) => (∃ y : Entity, ((«외국인체납자» w i) ∧ («체류관련허가» w i) ∧ ((«체납1년경과» w i) ∨ («1년3회이상체납» w i)) ∧ («법무부장관» w y)))
+    cond := fun w (x, i, e) => (∃ y : Entity, ((«외국인체납자» w i) ∧ («체류관련허가» w i) ∧ ((«체납□경과» (.period { years := 1 }) w i) ∨ («□체납» (.bound .ge (.freq 3 { years := 1 })) w i)) ∧ («법무부장관» w y)))
     --| 행위: 자료제공 (e 는 자료를 제공하는 사건)
     act := fun w (x, i, e) => (∃ y : Entity, ((«자료제공» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i)) }
 
@@ -757,7 +749,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, a) => («지방자치단체의장» w x)
     --| 조건: 100만원이상체납 (x 는 100만원 이상의 지방행정제재ㆍ부과금을 체납한 체납자이다), 체납자, 완납 (x 가 지방행정제재ㆍ부과금과 가산금을 완납함)
-    cond := fun w (x, y, a) => ((«100만원이상체납» w y) ∧ («체납자» w y) ∧ ¬ («완납» w y))
+    cond := fun w (x, y, a) => ((«□체납» (.bound .ge (.money 1000000)) w y) ∧ («체납자» w y) ∧ ¬ («완납» w y))
     --| 행위: 대금지급정지 (사건 e 로 자치단체 x 가 체납자 y 에게 지급할 대금 중 체납액 상당액의 지급을 정지함), 지급대금 (c 는 자치단체가 체납자 y 에게 지급하여야 하는 대금 중 체납액에 상당하는 금액이다)
     act := fun w (x, y, a) => (∃ e c : Entity, ((«대금지급정지» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («지급대금» w c y))) }
 

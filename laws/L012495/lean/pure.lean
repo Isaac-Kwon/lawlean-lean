@@ -39,6 +39,8 @@ opaque Hyeongseong : World → Entity → Prop
 opaque Hwaldonggyehoek : World → Entity → Prop
 opaque Hyoyuljeoksuhaeng : World → Entity → Prop
 
+opaque QJugi : Quantity.Value → World → Entity → Prop
+
 opaque Gonggongoegyoganghwa : World → Entity → Prop
 
 opaque Gukgaimijiwisangjego : World → Entity → Prop
@@ -110,8 +112,6 @@ opaque Gibongyehoekhwakjeong : World → Entity → Entity → Prop
 opaque Gonggongoegyowiwonhoesimui : World → Entity → Entity → Prop
 
 opaque Gibongyehoektongbo : World → Entity → Entity → Prop
-
-opaque T5nyeonjugi : World → Entity → Prop
 
 opaque Sidojisahyeopui : World → Entity → Entity → Prop
 
@@ -360,7 +360,7 @@ def A6.N1 : NormB (Entity × Entity) :=
   { src := "L012495.A6.P1"
     kind := .obligation
     subject := fun w (x, e) => (Oegyobujanggwan w x)
-    cond := fun w (x, e) => (T5nyeonjugi w e)
+    cond := fun w (x, e) => (QJugi (.period { years := 5 }) w e)
     act := fun w (x, e) => (∃ b : Entity, ((Gwangyejunganghaengjeonggigwanjang w b) ∧ Sym.Actor w e x ∧ Sym.Recipient w e b ∧ (Gibongyehoeksurip w e x))) }
 
 def A6.N2 : NormB (Entity × Entity) :=

@@ -64,6 +64,8 @@ opaque «해외도로사업» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «효용증진부지시설» : World → Entity → Prop
 
+opaque «□위반자» : Quantity.Value → World → Entity → Prop
+
 opaque «도로사업» : World → Entity → Prop
 
 opaque «도로정비촉진» : World → Entity → Prop
@@ -501,8 +503,6 @@ opaque «위반자» : World → Entity → Prop
 opaque «과태료부과» : World → Entity → Entity → Prop
 
 opaque «과태료징수» : World → Entity → Entity → Prop
-
-opaque «제8조위반자» : World → Entity → Prop
 
 opaque «과태료» : World → Entity → Prop
 
@@ -1393,11 +1393,12 @@ def A21.N2 : NormB (Entity × Entity) :=
 def A21.P1 : SanctionB :=
   { src := "L000274.A21.P1", sort := "과태료", imposer := "국토교통부장관", mandatory := true
     --| 주체: 제8조위반자 (x 는 제8조를 위반한 자이다)
-    subject := fun w x => (∃ b : Entity, ((«제8조위반자» w b) ∧ Sym.«대상» w b x))
+    subject := fun w x => (∃ b : Entity, ((«□위반자» (.ref "L000274.A8") w b) ∧ Sym.«대상» w b x))
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A8.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 한국도로공사법 · L000274 · 간주 «유료도로관리청 손실보전 비용 포함»
 def A13.P2 : Deeming :=

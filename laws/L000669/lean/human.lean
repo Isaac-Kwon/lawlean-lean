@@ -31,6 +31,8 @@ opaque «판매기피/3» : World → Entity → Entity → Entity → Prop
 opaque «폐지/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+
 opaque «물가안정» : World → Entity → Prop
 
 opaque «소비자권익» : World → Entity → Prop
@@ -169,8 +171,6 @@ opaque «해제사건» : World → Entity → Prop
 
 opaque «통지» : World → Entity → Prop
 
-opaque «5개월이내» : World → Entity → Prop
-
 opaque «행위» : World → Entity → Prop
 
 opaque «기피» : World → Entity → Entity → Prop
@@ -243,11 +243,7 @@ opaque «결과» : World → Entity → Entity → Prop
 
 opaque «신청인» : World → Entity → Entity → Prop
 
-opaque «기한10일» : World → Entity → Entity → Prop
-
 opaque «따름» : World → Entity → Entity → Prop
-
-opaque «행정기본법36조» : World → Entity → Prop
 
 opaque «소» : World → Entity → Prop
 
@@ -286,8 +282,6 @@ opaque «매점매석위반» : World → Entity → Entity → Prop
 opaque «징역형» : World → Entity → Prop
 
 opaque «벌금형» : World → Entity → Prop
-
-opaque «제17조위반» : World → Entity → Prop
 
 opaque «범죄» : World → Entity → Prop
 
@@ -618,7 +612,7 @@ def A18.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이의신청 (e 는 당사자 x 가 처분 k 에 대해 하는 이의신청 사건), 신청받음 (사건 a 를 주무부장관 또는 시도지사 y 가 받은 사건)
     cond := fun w (y, k, a) => ((«이의신청/1» w a) ∧ («신청받음» w a y))
     --| 행위: 결과 (c 는 이의신청 k 에 대한 결과), 신청인 (y 는 이의신청 k 의 신청인), 통지 (x 는 긴급수급조정조치에 관한 통지 등 행위), 기한10일 (사건 a 로부터 사건 e 까지 신청을 받은 날부터 10일 이내)
-    act := fun w (y, k, a) => (∃ c z e : Entity, ((«결과» w c a) ∧ («신청인» w z a) ∧ («통지» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e z ∧ Sym.«내용» w e c ∧ («기한10일» w a e))) }
+    act := fun w (y, k, a) => (∃ c z e : Entity, ((«결과» w c a) ∧ («신청인» w z a) ∧ («통지» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e z ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 10 }) w a e))) }
 
 --| 물가안정에 관한 법률 · L000669.A19 · 규범 N1 (permission)
 --| 주무부장관 권한 중 소관이 불분명한 사항에 한정; 대상 권한 i 는 이 법에서 규정된 것
@@ -716,8 +710,9 @@ def A28.P1 : SanctionB :=
     --| 주체: -
     subject := fun w x => («개인» w x)
     --| 부과 요건: 제17조위반 (x 는 제17조(목적 외 이용금지)를 위반한 자)
-    trigger := fun w x => («제17조위반» w x)
+    trigger := fun w x => («□위반» (.ref "L000669.A17") w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 end Lawlean.Sym.L000669

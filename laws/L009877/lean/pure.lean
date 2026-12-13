@@ -46,6 +46,8 @@ opaque Hyeopui1 : World → Entity → Prop
 opaque Hoseon1 : World → Entity → Prop
 opaque Hoeuigaechoe1 : World → Entity → Prop
 
+opaque QJeongchaek : Quantity.Value → World → Entity → Prop
+
 opaque Gukeosayongchokjin : World → Entity → Prop
 
 opaque Gukeogibanmaryeon : World → Entity → Prop
@@ -294,8 +296,6 @@ opaque Sogwanjeonmunyongeo : World → Entity → Entity → Prop
 
 opaque Hoeuigaechoe : World → Entity → Entity → Prop
 
-opaque Yeon1hoeisang : World → Entity → Prop
-
 opaque Pilyosahang : World → Entity → Entity → Prop
 
 opaque Pyojunhwajeolcha : World → Entity → Prop
@@ -425,8 +425,6 @@ opaque Hyeopuigigu : World → Entity → Prop
 opaque Hyeopuigiguunyeongsahang : World → Entity → Prop
 def Hyeopuigiguunyeongsahang.delegated : Delegated Unit :=
   { src := "L009877.A22.P3", instrument := "대통령령", what := "협의기구의 구성과 운영에 필요한 사항" }
-
-opaque Je1hangjeongchaek : World → Entity → Prop
 
 opaque Geomjeong : World → Entity → Entity → Prop
 
@@ -869,7 +867,7 @@ def A17.N3 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (h, e) => (Pyojunhwahyeopuihoe w h)
     cond := fun w (h, e) => (∃ c : Entity, (Sogwanjeonmunyongeo w c h))
-    act := fun w (h, e) => (∃ e : Entity, ((Hoeuigaechoe1 w e) ∧ Sym.Actor w e h ∧ (Yeon1hoeisang w e) ∧ (∃ c2 : Entity, (Simui2 w e c2)))) }
+    act := fun w (h, e) => (∃ e : Entity, ((Hoeuigaechoe1 w e) ∧ Sym.Actor w e h ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))) ∧ (∃ c2 : Entity, (Simui2 w e c2)))) }
 
 def A18.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L009877.A18"
@@ -1029,7 +1027,7 @@ def A22.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L009877.A22.P2"
     kind := .permission
     subject := fun w (x, g, c) => ((Gigwan w x) ∧ ((Gukga w x) ∨ (Jibangjachidanche w x)))
-    cond := fun w (x, g, c) => ((Je1hangjeongchaek w c) ∧ (Sym.evaluative2 "효율적으로 추진하기 위하여" "L009877.A22.P2" w x c) ∧ (Junganghaengjeonggigwan w x))
+    cond := fun w (x, g, c) => ((QJeongchaek (.ref "L009877.A22.P1") w c) ∧ (Sym.evaluative2 "효율적으로 추진하기 위하여" "L009877.A22.P2" w x c) ∧ (Junganghaengjeonggigwan w x))
     act := fun w (x, g, c) => (∃ e : Entity, ((Guseongunyeong w e x) ∧ Sym.Object w e g ∧ (Hyeopuigigu w g))) }
 
 def A23.N1 : NormB (Entity × Entity × Entity) :=

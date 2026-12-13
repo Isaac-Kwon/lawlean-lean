@@ -27,6 +27,11 @@ opaque «축조/3» : World → Entity → Entity → Entity → Prop
 opaque «투자» : World → Entity → Prop
 opaque «허가받은국유재산/2» : World → Entity → Entity → Prop
 
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «상법제292조» : World → Entity → Prop
+
 opaque «설립» : World → Entity → Prop
 
 opaque «관리운영» : World → Entity → Prop
@@ -181,8 +186,6 @@ opaque «건설관리운영사항» : World → Entity → Prop
 
 opaque «주요사업계획» : World → Entity → Prop
 
-opaque «연1회이상» : World → Entity → Entity → Prop
-
 opaque «기관» : World → Entity → Prop
 
 opaque «법률» : World → Entity → Prop
@@ -199,15 +202,11 @@ opaque «제외규정» : World → Entity → Prop
 
 opaque «주식회사규정» : World → Entity → Prop
 
-opaque «상법제292조» : World → Entity → Prop
-
 opaque «징역» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
 
 opaque «위반자» : World → Entity → Prop
-
-opaque «제9조위반» : World → Entity → Entity → Prop
 
 opaque «징역선고» : World → Entity → Entity → Prop
 
@@ -479,7 +478,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, c) => True
     --| 행위: 국회 (x 는 국회), 건설관리운영사항 (x 는 인천국제공항의 건설 및 관리ㆍ운영과 관련한 사항), 주요사업계획 (x 는 공사의 주요사업 계획), 연1회이상 (사건 e 가 연 1회 이상의 빈도로 반복되는 보고 사건임)
-    act := fun w (x, e, c) => (∃ e c : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«국회» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ Sym.«내용» w e c ∧ ((«건설관리운영사항» w c) ∨ («주요사업계획» w c)) ∧ («연1회이상» w e x))) }
+    act := fun w (x, e, c) => (∃ e c : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«국회» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ Sym.«내용» w e c ∧ ((«건설관리운영사항» w c) ∨ («주요사업계획» w c)) ∧ («□» (.bound .ge (.freq 1 { years := 1 })) w e x))) }
 
 --| 인천국제공항공사법 · L001996.A18 · 규범 N1 (declaration)
 --| 단서 '상법 제292조는 적용하지 아니한다' 는 exempt 로 처리; 규정 r 의 범위는 원문 '…것을 제외하고는' 과 '주식회사에 관한 규정' 에 따름
@@ -513,9 +512,10 @@ def A19.N1 : SanctionB :=
     --| 주체: 위반자 (x 는 제9조를 위반한 자)
     subject := fun w x => («위반자» w x)
     --| 부과 요건: 제9조위반 (x 가 제9조 의무를 위반하는 행위 a)
-    trigger := fun w x => (∃ a : Entity, («제9조위반» w x a))
+    trigger := fun w x => (∃ a : Entity, («□위반» (.ref "L001996.A9") w x a))
     capOk := fun w x m => ((∃ e : Entity, («징역선고» w e x)) → m ≤ 0) ∧ ((∃ e : Entity, («벌금선고» w e x)) → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 인천국제공항공사법 · L001996.A20.P1 · 과태료 (필수, 국토교통부장관)
 def A20.P1 : SanctionB :=
@@ -525,6 +525,7 @@ def A20.P1 : SanctionB :=
     --| 부과 요건: 유사명칭사용금지위반 (x 는 제6조 위반자)
     trigger := fun w x => («유사명칭사용금지위반» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L001996

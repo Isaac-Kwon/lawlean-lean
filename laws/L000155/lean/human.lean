@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000155
 open Lawlean Lawlean.Sym
 
-opaque «30일이상» : World → Entity → Prop
 opaque «가산금부과/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «거짓신고» : World → Entity → Prop
 opaque «검사명령/1» : World → Entity → Prop
@@ -100,7 +99,6 @@ opaque «재활용단지조성/2» : World → Entity → Entity → Prop
 opaque «재활용되게하다/1» : World → Entity → Prop
 opaque «재활용촉진목적외사용/1» : World → Entity → Prop
 opaque «적용배제» : World → Entity → Entity → Prop
-opaque «제1항목적» : World → Entity → Prop
 opaque «제조또는수입» : World → Entity → Entity → Prop
 opaque «제조수입판매로인한발생» : World → Entity → Entity → Prop
 opaque «제조업자나» : World → Entity → Prop
@@ -148,6 +146,15 @@ opaque «확인부적합» : World → Entity → Entity → Prop
 opaque «회수·선별·보관·재활용» : World → Entity → Prop
 opaque «효율적활용» : World → Entity → Entity → Prop
 opaque «흐름분석/1» : World → Entity → Prop
+
+opaque «□목적» : Quantity.Value → World → Entity → Prop
+opaque «□용봉투판매» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□용품무상제공» : Quantity.Value → World → Entity → Prop
+opaque «□용품사용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□용품사용억제» : Quantity.Value → World → Entity → Entity → Prop
+opaque «고객□용품선택» : Quantity.Value → World → Entity → Entity → Prop
+opaque «보존기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사업연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -377,17 +384,11 @@ opaque «수사» : World → Entity → Prop
 
 opaque «시설업종경영» : World → Entity → Entity → Prop
 
-opaque «1회용품사용» : World → Entity → Entity → Prop
-
 opaque «무상제공» : World → Entity → Entity → Prop
-
-opaque «1회용품사용억제» : World → Entity → Entity → Prop
 
 opaque «음식물제공판매배달» : World → Entity → Entity → Entity → Prop
 
 opaque «전자판매수단» : World → Entity → Entity → Prop
-
-opaque «고객1회용품선택» : World → Entity → Entity → Prop
 
 opaque «자동판매음식물» : World → Entity → Entity → Prop
 
@@ -424,8 +425,6 @@ def «기후에너지환경부령1회용품세부».delegated : Delegated Unit :
 opaque «무인정보단말기» : World → Entity → Prop
 def «무인정보단말기».delegated : Delegated Unit :=
   { src := "L000155.A10.P2.I1", instrument := "기후에너지환경부령", what := "기후에너지환경부령으로 정하는 무인정보단말기" }
-
-opaque «1회용봉투판매» : World → Entity → Entity → Prop
 
 opaque «판매대금사용» : World → Entity → Entity → Entity → Prop
 
@@ -1315,8 +1314,6 @@ opaque «감사보고서» : World → Entity → Prop
 
 opaque «제출» : World → Entity → Entity → Prop
 
-opaque «사업연도종료후2개월이내» : World → Entity → Entity → Prop
-
 opaque «조합유통지원센터» : World → Entity → Prop
 
 opaque «결정» : World → Entity → Prop
@@ -1664,8 +1661,6 @@ opaque «검사명령이행불이행» : World → Entity → Prop
 opaque «재질구조평가불이행» : World → Entity → Prop
 
 opaque «평가결과표시위반» : World → Entity → Prop
-
-opaque «1회용품무상제공» : World → Entity → Prop
 
 opaque «분리배출표시위반» : World → Entity → Prop
 
@@ -2055,7 +2050,7 @@ def A10.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 집단급식소식품접객업소 (x 는 집단급식소 또는 식품접객업소), 숙박목욕장업 (x 는 객실 50실 이상 숙박업 또는 목욕장업), 대규모점포 (x 는 대규모점포), 체육시설 (x 는 체육시설), 식품제조가공업 (x 는 식품 제조업·가공업), 대통령령업종시설, 대통령령시설업종추가
     cond := fun w (x, u, s) => ((«집단급식소식품접객업소» w s) ∨ («숙박목욕장업» w s) ∨ («대규모점포» w s) ∨ («체육시설» w s) ∨ ((«식품제조가공업» w s) ∧ («대통령령업종시설» w s)) ∨ («대통령령시설업종추가» w s))
     --| 행위: 1회용품사용억제 (x 가 1회용품 사용을 억제함), 무상제공 (x 가 y 를 무상으로 제공함)
-    act := fun w (x, u, s) => ((«1회용품사용억제» w x u) ∧ ¬ («무상제공» w x u))
+    act := fun w (x, u, s) => ((«□용품사용억제» (.count 1 "회") w x u) ∧ ¬ («무상제공» w x u))
     --| 면제: 생분해성수지제품, 무상제공 (x 가 y 를 무상으로 제공함)
     exempt := fun w (x, u, s) => ((«생분해성수지제품» w u) ∧ («무상제공» w x u)) }
 
@@ -2065,11 +2060,11 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L000155.A10.P2"
     kind := .permission
     --| 주체: 사업자 (x 는 포장폐기물 발생 또는 1회용품 사용을 억제하는 사업을 하는 사업자 또는 사업자단체), 1회용품사용 (x 가 1회용품 y 를 사용함)
-    subject := fun w (x, u, s) => ((«사업자» w x) ∧ («1회용품사용» w x u))
+    subject := fun w (x, u, s) => ((«사업자» w x) ∧ («□용품사용» (.count 1 "회") w x u))
     --| 조건: 음식물제공판매배달 (x 가 장소 y 외에서 고객 z 에게 음식물을 제공·판매·배달함), 고객1회용품선택 (고객 x 가 1회용품 사용 여부를 선택함), 자동판매음식물 (x 가 자동판매기로 음식물 y 를 판매함), 상례조문객음식물제공 (x 가 상례 조문객에게 음식물을 제공함), 조리세척시설구비 (x 는 대통령령 바에 따라 조리·세척시설이 갖추어진 곳), 대통령령예외경우
-    cond := fun w (x, u, s) => (((«음식물제공판매배달» w x s u) ∧ («고객1회용품선택» w x u)) ∨ («자동판매음식물» w x u) ∨ ((«상례조문객음식물제공» w x u) ∧ ¬ («조리세척시설구비» w x)) ∨ («대통령령예외경우» w x))
+    cond := fun w (x, u, s) => (((«음식물제공판매배달» w x s u) ∧ («고객□용품선택» (.count 1 "회") w x u)) ∨ («자동판매음식물» w x u) ∨ ((«상례조문객음식물제공» w x u) ∧ ¬ («조리세척시설구비» w x)) ∨ («대통령령예외경우» w x))
     --| 행위: 1회용품사용 (x 가 1회용품 y 를 사용함), 무상제공 (x 가 y 를 무상으로 제공함)
-    act := fun w (x, u, s) => ((«1회용품사용» w x u) ∨ («무상제공» w x u)) }
+    act := fun w (x, u, s) => ((«□용품사용» (.count 1 "회") w x u) ∨ («무상제공» w x u)) }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A10_2 · 규범 N1 (obligation)
 --| '노력하여야 한다' 는 의무 문장이나 강제 정도가 약함; 판매자 x 는 제10조 사업자, 규범 주체 사업자 x
@@ -2077,7 +2072,7 @@ def A10_2.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000155.A10_2"
     kind := .obligation
     --| 주체: 1회용봉투판매 (사업자 x 가 사건 e 에서 1회용 봉투·쇼핑백을 판매함 (x,e))
-    subject := fun w (x, c, u) => (∃ e : Entity, («1회용봉투판매» w x e))
+    subject := fun w (x, c, u) => (∃ e : Entity, («□용봉투판매» (.count 1 "회") w x e))
     --| 조건: 판매대금 (c 는 1회용 봉투·쇼핑백 판매대금), 판매대금사용 (사업자 x 가 판매대금 c 를 용도 u 로 사용함 (x,c,u))
     cond := fun w (x, c, u) => ((«판매대금» w c) ∧ («판매대금사용» w x c u))
     --| 행위: 환불용도 (u 는 고객이 되가져온 1회용 봉투·쇼핑백에 대한 현금환불 용도 (I1)), 할인용도 (u 는 고객이 장바구니를 이용할 때의 현금할인 용도 (I2)), 장바구니보급용도 (u 는 장바구니 제작·보급 용도 (I3)), 사용억제홍보용도 (u 는 1회용품 사용억제를 위한 홍보 용도 (I4)), 보전용도 (u 는 전년도 판매금액보다 환불·할인액이 많은 경우 그에 대한 보전 용도 (I5); 보전 대상 전년도 판매금액 c), 환경보전활동 (x 는 그 밖에 환경보전을 위한 활동)
@@ -2163,7 +2158,7 @@ def A12.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 폐기물부담금 (x 는 폐기물부담금 징수 대상 금액), 납부기한경과 (개체 y 가 납부기한까지 폐기물부담금 k 를 내지 아니함)
     cond := fun w (x, y, k) => ((«폐기물부담금» w k) ∧ («납부기한경과» w y k))
     --| 행위: 독촉 (사건 e 에서 주체 x 가 체납자 y 에게 납부를 독촉함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, k) => (∃ e : Entity, ((«독촉» w e x y) ∧ (∃ auto5 : Entity, ((«30일이상» w auto5) ∧ («기간» w auto5))))) }
+    act := fun w (x, y, k) => (∃ e : Entity, ((«독촉» w e x y) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.bound .ge (.period { days := 30 }))) ∧ («기간» w auto5))))) }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A12.P4 · 규범 N7 (declaration)
 def A12.N7 : NormB (Entity × Entity × Entity) :=
@@ -2471,7 +2466,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, y, k) => («정부» w x)
     --| 조건: 제조자등 (x 는 제품ㆍ포장재의 제조자등이다), 목적 (x 는 이 법의 목적 조항이다)
-    cond := fun w (x, y, k) => ((«제조자등» w y) ∧ («목적» w k) ∧ («제1항목적» w k))
+    cond := fun w (x, y, k) => ((«제조자등» w y) ∧ («목적» w k) ∧ («□목적» (.ref "L000155.A15.P1") w k))
     --| 행위: 목적달성기술지원 (행위자 x 가 제조자등 y 가 제1항 목적을 달성하도록 기술지원 등 필요한 조치를 한 사건 e)
     act := fun w (x, y, k) => (∃ e : Entity, ((«목적달성기술지원» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k)) }
 
@@ -3453,7 +3448,7 @@ def A25_14.N9 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정보 (x 는 제1항 각 호의 정보)
     cond := fun w (x, i, a) => ((«정보» w i) ∧ («입력됨» w i))
     --| 행위: 보존 (사건 e 는 입력된 정보를 보존하는 행위), 보존기간5년 (입력일로부터 5년 보존 기간)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«보존/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.evaluative2 "입력된 날부터 5년간" "L000155.A25_14.P3" w e a))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«보존/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («보존기간□» (.period { years := 5 }) w e a))) }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A25_15.P1.I1 · 규범 N1 (permission)
 --| 슬롯 N1 은 조문 전체 항 본문(설치ㆍ운영 권한)
@@ -3849,7 +3844,7 @@ def A28_9.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 총회 (x 는 총회 (의결 기관)), 총회승인 (e 는 총회의 승인을 받는 사건, 대상 y), 감사보고서 (x 는 회계법인의 감사보고서), 회계법인 (x 는 공인회계사법 제23조의 회계법인)
     cond := fun w (x, e, g, h) => (∃ s : Entity, ((«총회» w s) ∧ («총회승인» w s g) ∧ («감사보고서» w h) ∧ («회계법인» w h)))
     --| 행위: 기후에너지환경부장관 (x 는 기후에너지환경부장관), 제출 (e 는 제출 사건, 내용 c), 사업연도종료후2개월이내 (사건 a 와 e 사이 사업연도 종료 후 2개월 이내 (시간 불확정 아닌 수치 기한))
-    act := fun w (x, e, g, h) => (∃ m : Entity, ((«기후에너지환경부장관» w m) ∧ («제출» w e g) ∧ («제출» w e h) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e m ∧ («사업연도종료후2개월이내» w e e))) }
+    act := fun w (x, e, g, h) => (∃ m : Entity, ((«기후에너지환경부장관» w m) ∧ («제출» w e g) ∧ («제출» w e h) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e m ∧ («사업연도종료후□» (.bound .le (.period { months := 2 })) w e e))) }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A29 · 규범 N1 (obligation)
 --| 제16조 분담금 산정기준·납부절차 등 심의·결정을 위해 기후에너지환경부령에 따라 구성·운영
@@ -4368,7 +4363,8 @@ def A41.P1.I1 : SanctionB :=
     --| 부과 요건: 자료미제출 (x 가 자료를 제출하지 아니하거나 거짓 제출함)
     trigger := fun w x => («자료미제출» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A41.P1.I2 · 과태료 (필수, 기후에너지환경부장관)
 def A41.P1.I2 : SanctionB :=
@@ -4378,7 +4374,8 @@ def A41.P1.I2 : SanctionB :=
     --| 부과 요건: 자료미제출 (x 가 자료를 제출하지 아니하거나 거짓 제출함)
     trigger := fun w x => («자료미제출» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A41.P2.I1 · 과태료 (필수, 기후에너지환경부장관)
 def A41.P2.I1 : SanctionB :=
@@ -4388,7 +4385,8 @@ def A41.P2.I1 : SanctionB :=
     --| 부과 요건: 연차줄이기기준위반 (x 가 포장재 연차별 줄이기 기준을 지키지 아니함)
     trigger := fun w x => («연차줄이기기준위반» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A41.P2.I2 · 과태료 (필수, 기후에너지환경부장관)
 def A41.P2.I2 : SanctionB :=
@@ -4398,7 +4396,8 @@ def A41.P2.I2 : SanctionB :=
     --| 부과 요건: 검사명령이행불이행 (x 가 검사명령을 이행하지 아니함)
     trigger := fun w x => («검사명령이행불이행» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A41.P2.I2_2 · 과태료 (필수, 기후에너지환경부장관)
 def A41.P2.I2_2 : SanctionB :=
@@ -4408,7 +4407,8 @@ def A41.P2.I2_2 : SanctionB :=
     --| 부과 요건: 재질구조평가불이행 (x 가 재질·구조 평가를 받지 아니하거나 부정한 방법으로 받음)
     trigger := fun w x => («재질구조평가불이행» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A41.P2.I2_3 · 과태료 (필수, 기후에너지환경부장관)
 def A41.P2.I2_3 : SanctionB :=
@@ -4418,7 +4418,8 @@ def A41.P2.I2_3 : SanctionB :=
     --| 부과 요건: 평가결과표시위반 (x 가 재질·구조 평가 결과를 표시하지 아니하거나 거짓으로 표시함)
     trigger := fun w x => («평가결과표시위반» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A41.P2.I3 · 과태료 (필수, 기후에너지환경부장관)
 def A41.P2.I3 : SanctionB :=
@@ -4426,9 +4427,10 @@ def A41.P2.I3 : SanctionB :=
     --| 주체: 다음각호해당자 (x 는 각 호의 어느 하나에 해당하는 자)
     subject := fun w x => (∃ b : Entity, ((«다음각호해당자» w b) ∧ (b = x)))
     --| 부과 요건: 1회용품무상제공 (x 가 1회용품을 사용하거나 무상 제공함)
-    trigger := fun w x => («1회용품무상제공» w x)
+    trigger := fun w x => («□용품무상제공» (.count 1 "회") w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A41.P2.I4 · 과태료 (필수, 기후에너지환경부장관)
 def A41.P2.I4 : SanctionB :=
@@ -4438,7 +4440,8 @@ def A41.P2.I4 : SanctionB :=
     --| 부과 요건: 분리배출표시위반 (x 가 분리배출표시를 하지 아니하거나 거짓 표시함)
     trigger := fun w x => («분리배출표시위반» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A41.P2.I5 · 과태료 (필수, 기후에너지환경부장관)
 def A41.P2.I5 : SanctionB :=
@@ -4448,7 +4451,8 @@ def A41.P2.I5 : SanctionB :=
     --| 부과 요건: 보증금미반환 (x 가 자원순환보증금을 돌려주지 아니함)
     trigger := fun w x => («보증금미반환» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A41.P2.I6 · 과태료 (필수, 기후에너지환경부장관)
 def A41.P2.I6 : SanctionB :=
@@ -4458,7 +4462,8 @@ def A41.P2.I6 : SanctionB :=
     --| 부과 요건: 비용미지급 (x 가 취급수수료 또는 처리지원금을 지급하지 아니함)
     trigger := fun w x => («비용미지급» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A41.P2.I6_2 · 과태료 (필수, 기후에너지환경부장관)
 def A41.P2.I6_2 : SanctionB :=
@@ -4468,7 +4473,8 @@ def A41.P2.I6_2 : SanctionB :=
     --| 부과 요건: 환불표시미이행 (x 가 환불문구·재사용 표시 등을 하지 아니함)
     trigger := fun w x => («환불표시미이행» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A41.P2.I6_3 · 과태료 (필수, 기후에너지환경부장관)
 def A41.P2.I6_3 : SanctionB :=
@@ -4478,7 +4484,8 @@ def A41.P2.I6_3 : SanctionB :=
     --| 부과 요건: 준수사항위반 (x 가 보증금대상사업자 등의 준수사항을 지키지 아니함)
     trigger := fun w x => («준수사항위반» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A41.P2.I13 · 과태료 (필수, 기후에너지환경부장관)
 def A41.P2.I13 : SanctionB :=
@@ -4488,7 +4495,8 @@ def A41.P2.I13 : SanctionB :=
     --| 부과 요건: 환경관리사항미준수 (x 가 환경관리 사항을 준수하지 아니함)
     trigger := fun w x => («환경관리사항미준수» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A41.P3.I1 · 과태료 (필수, 기후에너지환경부장관)
 def A41.P3.I1 : SanctionB :=
@@ -4498,7 +4506,8 @@ def A41.P3.I1 : SanctionB :=
     --| 부과 요건: 조치명령불이행 (x 가 조치명령을 이행하지 아니함)
     trigger := fun w x => («조치명령불이행» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A41.P3.I2 · 과태료 (필수, 기후에너지환경부장관)
 def A41.P3.I2 : SanctionB :=
@@ -4508,7 +4517,8 @@ def A41.P3.I2 : SanctionB :=
     --| 부과 요건: 이행결과보고서미제출 (x 가 의무이행계획서 또는 결과보고서를 제출하지 아니함)
     trigger := fun w x => («이행결과보고서미제출» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 자원의 절약과 재활용촉진에 관한 법률 · L000155.A41.P3.I3 · 과태료 (필수, 기후에너지환경부장관)
 def A41.P3.I3 : SanctionB :=
@@ -4518,6 +4528,7 @@ def A41.P3.I3 : SanctionB :=
     --| 부과 요건: 장부미기록 (x 가 장부를 기록·보존하지 아니하거나 거짓 기록함)
     trigger := fun w x => («장부미기록» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 end Lawlean.Sym.L000155

@@ -55,6 +55,9 @@ opaque «포함» : World → Entity → Entity → Prop
 opaque «필요하다고인정» : World → Entity → Prop
 opaque «후견인/1» : World → Entity → Prop
 
+opaque «□에따른업무» : Quantity.Value → World → Entity → Prop
+opaque «출생후□경과» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «선의» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -348,8 +351,6 @@ def «대통령령위임».delegated : Delegated Unit :=
   { src := "L001171.A14.P1", instrument := "대통령령", what := "후견인 지정의 시기·방법 등" }
 
 opaque «법정대리인» : World → Entity → Entity → Prop
-
-opaque «출생후7일경과» : World → Entity → Entity → Prop
 
 opaque «입양동의» : World → Entity → Prop
 
@@ -702,14 +703,6 @@ def «위탁구체사항».delegated : Delegated Unit :=
 opaque «사회복지법인» : World → Entity → Prop
 
 opaque «단체» : World → Entity → Prop
-
-opaque «제13조제4항에따른업무» : World → Entity → Prop
-
-opaque «제19조제1항에따른업무» : World → Entity → Prop
-
-opaque «제19조제2항에따른업무» : World → Entity → Prop
-
-opaque «제31조제1항에따른업무» : World → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
 
@@ -1507,7 +1500,7 @@ def A17.N1 : NormB (Entity × Entity) :=
     --| 조건: 입양동의 (x 는 입양의 동의)
     cond := fun w (x, e) => ((«입양승낙» w e) ∨ («입양동의» w e))
     --| 행위: 출생후7일경과 (사건 e 가 아동 c 의 출생일부터 7일이 지난 후에 이루어짐)
-    act := fun w (x, e) => («출생후7일경과» w e x) }
+    act := fun w (x, e) => («출생후□경과» (.period { days := 7 }) w e x) }
 
 --| 국내입양에 관한 특별법 · L001171.A17.P2 · 규범 N2 (obligation)
 def A17.N2 : NormB (Entity × Entity) :=
@@ -2177,7 +2170,7 @@ def A37.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, y, z) => («보건복지부장관» w x)
     --| 조건: 업무 (x 는 위탁 대상 업무), 제13조제4항에따른업무 (x 는 제13조제4항에 따른 업무), 제19조제1항에따른업무 (x 는 제19조제1항에 따른 업무), 제19조제2항에따른업무 (x 는 제19조제2항에 따른 업무), 제31조제1항에따른업무 (x 는 제31조제1항에 따른 업무), 국가아동권리보장원 (x 는 아동복지법상 국가아동권리보장원), 사회복지법인 (x 는 사회복지법인), 단체 (x 는 단체)
-    cond := fun w (x, y, z) => ((«업무» w y) ∧ ((«제13조제4항에따른업무» w y) ∨ («제19조제1항에따른업무» w y) ∨ («제19조제2항에따른업무» w y) ∨ («제31조제1항에따른업무» w y)) ∧ ((«국가아동권리보장원» w z) ∨ («사회복지법인» w z) ∨ («단체» w z)))
+    cond := fun w (x, y, z) => ((«업무» w y) ∧ ((«□에따른업무» (.ref "L001171.A13.P4") w y) ∨ («□에따른업무» (.ref "L001171.A19.P1") w y) ∨ («□에따른업무» (.ref "L001171.A19.P2") w y) ∨ («□에따른업무» (.ref "L001171.A31.P1") w y)) ∧ ((«국가아동권리보장원» w z) ∨ («사회복지법인» w z) ∨ («단체» w z)))
     --| 행위: 위탁 (x 가 y 를 다른 자에게 맡긴다), 위탁받은자 (y 는 x 가 위탁한 업무의 수탁자)
     act := fun w (x, y, z) => ((«위탁» w x y) ∧ («위탁받은자» w z y)) }
 
@@ -2238,7 +2231,8 @@ def A40.P1.I1 : SanctionB :=
     --| 부과 요건: 입양동의대가수수 (x 는 입양의 동의 및 승낙의 대가로 금전 등을 주고받거나 주고받을 것을 약속한 행위)
     trigger := fun w x => («입양동의대가수수» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국내입양에 관한 특별법 · L001171.A40.P1.I2 · 형벌 (필수, 법원)
 def A40.P1.I2 : SanctionB :=
@@ -2248,7 +2242,8 @@ def A40.P1.I2 : SanctionB :=
     --| 부과 요건: 입양허가없는입양 (x 는 가정법원의 입양허가를 받지 아니하고 입양을 행한 행위)
     trigger := fun w x => («입양허가없는입양» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국내입양에 관한 특별법 · L001171.A40.P1.I3 · 형벌 (필수, 법원)
 def A40.P1.I3 : SanctionB :=
@@ -2258,7 +2253,8 @@ def A40.P1.I3 : SanctionB :=
     --| 부과 요건: 제공자료목적외사용 (x 는 제공받은 자료를 이 법에 따른 업무수행 목적 외에 사용한 행위)
     trigger := fun w x => («제공자료목적외사용» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국내입양에 관한 특별법 · L001171.A40.P1.I4 · 형벌 (필수, 법원)
 def A40.P1.I4 : SanctionB :=
@@ -2268,7 +2264,8 @@ def A40.P1.I4 : SanctionB :=
     --| 부과 요건: 업무비밀누설 (x 는 업무상 알게 된 비밀을 누설한 행위)
     trigger := fun w x => («업무비밀누설» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국내입양에 관한 특별법 · L001171.A40.P2 · 형벌 (필수, 법원)
 def A40.P2 : SanctionB :=
@@ -2278,7 +2275,8 @@ def A40.P2 : SanctionB :=
     --| 부과 요건: 임시양육결정없는인도 (x 는 임시양육결정 없이 양자가 될 아동을 양부모가 되려는 사람에게 인도하거나 인도받은 행위)
     trigger := fun w x => («임시양육결정없는인도» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국내입양에 관한 특별법 · L001171.A40.P3 · 형벌 (필수, 법원)
 def A40.P3 : SanctionB :=
@@ -2288,7 +2286,8 @@ def A40.P3 : SanctionB :=
     --| 부과 요건: 사실왜곡은폐과장 (x 는 입양 관련 사실을 왜곡ㆍ은폐ㆍ과장하거나 거짓 서류를 제출한 행위)
     trigger := fun w x => («사실왜곡은폐과장» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 국내입양에 관한 특별법 · L001171 · 간주 «공무원»
 def A38.P1 : Deeming :=

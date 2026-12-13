@@ -1,0 +1,179 @@
+{
+ "counts": {
+  "ceilings_agree": 3,
+  "index": 1,
+  "typed": 5,
+  "typed_denotes": 1,
+  "typed_generic": 3,
+  "typed_span": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 3000000
+      }
+     }
+    ]
+   ],
+   "id": "A67.I1",
+   "model_won": [
+    3000000
+   ],
+   "rule_won": [
+    3000000
+   ],
+   "src": "L010965.A67.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 3000000
+      }
+     }
+    ]
+   ],
+   "id": "A67.I3",
+   "model_won": [
+    3000000
+   ],
+   "rule_won": [
+    3000000
+   ],
+   "src": "L010965.A67.I3",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 3000000
+      }
+     }
+    ]
+   ],
+   "id": "A67.I4",
+   "model_won": [
+    3000000
+   ],
+   "rule_won": [
+    3000000
+   ],
+   "src": "L010965.A67.I4",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "수산업법95조위원회",
+   "owner": "A8.N2",
+   "src": "L010965.A8.P2",
+   "status": "typed",
+   "stem": "□위원회",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001486.A95"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "수산업법95조위원회",
+   "owner": "A8.N3",
+   "src": "L010965.A8.P2",
+   "status": "typed",
+   "stem": "□위원회",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001486.A95"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제14조위반",
+   "owner": "A18.N6",
+   "src": "L010965.A18.P5",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010965.A14"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "7일이내",
+   "owner": "A26_2.N2",
+   "src": "L010965.A26_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 7,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "제30조제3항",
+   "owner": "A32.N2",
+   "src": "L010965.A32.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010965.A30.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "준용됨2",
+   "owner": "A62.N2",
+   "src": "L010965.A62.P2",
+   "status": "index"
+  }
+ ]
+}

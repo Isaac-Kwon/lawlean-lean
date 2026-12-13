@@ -5,8 +5,12 @@
    "term": "<<1인부족>>"
   },
   {
-   "ident": "T2inisangbujok",
-   "term": "<<2인이상부족>>"
+   "ident": "QDanseogyeoljeong",
+   "term": "<<□단서결정>>"
+  },
+  {
+   "ident": "QBujok",
+   "term": "<<□부족>>"
   },
   {
    "ident": "Ganigongpanjeolchagyujeong",
@@ -373,6 +377,10 @@
    "term": "<<기한>>"
   },
   {
+   "ident": "GihanQJeon",
+   "term": "<<기한□전>>"
+  },
+  {
    "ident": "Gihoebuyeo",
    "term": "<<기회부여>>"
   },
@@ -481,10 +489,6 @@
    "term": "<<동일권한>>"
   },
   {
-   "ident": "Man20seisang",
-   "term": "<<만20세이상>>"
-  },
-  {
    "ident": "Myeongbu",
    "term": "<<명부>>"
   },
@@ -525,16 +529,16 @@
    "term": "<<배심원5>>"
   },
   {
-   "ident": "Baesimwon5inmiman",
-   "term": "<<배심원5인미만>>"
-  },
-  {
    "ident": "Baesimwon7",
    "term": "<<배심원7>>"
   },
   {
    "ident": "Baesimwon9",
    "term": "<<배심원9>>"
+  },
+  {
+   "ident": "BaesimwonQ",
+   "term": "<<배심원□>>"
   },
   {
    "ident": "Baesimwonbujok",
@@ -613,10 +617,6 @@
    "term": "<<벌금>>"
   },
   {
-   "ident": "Beolgeum500manwoniha",
-   "term": "<<벌금500만원이하>>"
-  },
-  {
    "ident": "Beomjoe",
    "term": "<<범죄>>"
   },
@@ -677,8 +677,8 @@
    "term": "<<변론종결>>"
   },
   {
-   "ident": "Byeonronjonggyeolhu14ilinae",
-   "term": "<<변론종결후14일이내>>"
+   "ident": "ByeonronjonggyeolhuQ",
+   "term": "<<변론종결후□>>"
   },
   {
    "ident": "Byeonhosa",
@@ -1121,8 +1121,8 @@
    "term": "<<예비배심원>>"
   },
   {
-   "ident": "Yebibaesimwon2inisang",
-   "term": "<<예비배심원2인이상>>"
+   "ident": "YebibaesimwonQ",
+   "term": "<<예비배심원□>>"
   },
   {
    "ident": "Yebibaesimwondugi",
@@ -1583,10 +1583,6 @@
   {
    "ident": "Jingyeok",
    "term": "<<징역>>"
-  },
-  {
-   "ident": "Jingyeok2nyeoniha",
-   "term": "<<징역2년이하>>"
   },
   {
    "ident": "Chamyeo",

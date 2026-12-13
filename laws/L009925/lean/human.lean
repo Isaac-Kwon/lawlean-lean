@@ -91,6 +91,10 @@ opaque «협의목적» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 
+opaque «□신고이유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□지정관리자» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+
 opaque «행위» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
@@ -453,8 +457,6 @@ opaque «등록취소» : World → Entity → Entity → Prop
 
 opaque «업무정지» : World → Entity → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «청문» : World → Entity → Entity → Prop
 
 opaque «자료제출명령» : World → Entity → Entity → Prop
@@ -492,8 +494,6 @@ opaque «교육훈련» : World → Entity → Prop
 opaque «전문교육» : World → Entity → Prop
 
 opaque «전문교육받기» : World → Entity → Entity → Prop
-
-opaque «제10조지정관리자» : World → Entity → Prop
 
 opaque «세부내용정함» : World → Entity → Prop
 def «세부내용정함».delegated : Delegated Unit :=
@@ -753,8 +753,6 @@ opaque «신고» : World → Entity → Prop
 
 opaque «불리한처우» : World → Entity → Prop
 
-opaque «제1항신고이유» : World → Entity → Entity → Prop
-
 opaque «업무상알게됨» : World → Entity → Entity → Prop
 
 opaque «비밀» : World → Entity → Prop
@@ -846,8 +844,6 @@ opaque «상당주의감독» : World → Entity → Prop
 opaque «벌금형부과» : World → Entity → Entity → Prop
 
 opaque «위반행위2» : World → Entity → Prop
-
-opaque «벌금1억» : World → Entity → Entity → Prop
 
 opaque «대리» : World → Entity → Prop
 
@@ -1371,7 +1367,7 @@ def A8.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 연구실안전정보 (x 는 연구실사고 통계·안전정책·유해인자 등에 관한 연구실안전정보)
     cond := fun w (x, e, i) => («연구실안전정보» w i)
     --| 행위: 공표 (보고된 사고를 공표하는 행위), 매년1회이상 (공표의 빈도 요건 (수량 불확정))
-    act := fun w (x, e, i) => (∃ e : Entity, ((«공표» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "매년 1회 이상" "L009925.A8.P5" w e))) }
+    act := fun w (x, e, i) => (∃ e : Entity, ((«공표» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 연구실 안전환경 조성에 관한 법률 · L009925.A8.P6 · 규범 N6 (permission)
 def A8.N6 : NormB (Entity × Entity × Entity) :=
@@ -1741,7 +1737,7 @@ def A16.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 안전점검실시 (x 가 연구실 a 에 대해 안전점검을 실시하는 것), 정밀안전진단실시 (x 가 연구실 a 에 대해 정밀안전진단을 실시하는 것), 결함 (x 는 연구실에 유해인자가 누출되는 등 대통령령으로 정하는 중대한 결함이다), 결함인지 (사건 a 에서 행위자 x 가 결함 i 가 있음을 안다)
     cond := fun w (x, i, a, e0) => (∃ e0 : Entity, (((«안전점검실시» w e0 x) ∨ («정밀안전진단실시» w e0 x)) ∧ («결함» w i) ∧ («결함인지» w x i a)))
     --| 행위: 보고 (과학기술정보통신부장관에게 보고하는 행위), 7일이내 (사건 a 로부터 사건 e 까지 7일 이내에 이루어진다), 과기정통부장관 (x 는 과학기술정보통신부장관이다)
-    act := fun w (x, i, a, e0) => (∃ y : Entity, (∃ e : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e i ∧ (Sym.timely "7일 이내" "" w a e) ∧ («과기정통부장관» w y)))) }
+    act := fun w (x, i, a, e0) => (∃ y : Entity, (∃ e : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e i ∧ (Quantity.span .le ({ days := 7 }) w a e) ∧ («과기정통부장관» w y)))) }
 
 --| 연구실 안전환경 조성에 관한 법률 · L009925.A16.P3 · 규범 N3 (declaration)
 --| 병렬 1/2: 관계 중앙행정기관의 장 및 지방자치단체의 장에게 통보
@@ -1821,11 +1817,11 @@ def A17.N4 : NormB (Entity × Entity) :=
     --| 주체: 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
     subject := fun w (x, y) => («과학기술정보통신부장관» w x)
     --| 조건: 대행기관 (x 는 제17조제1항에 따라 등록한 대행기관), 제1호해당 (x 가 거짓 또는 부정한 방법으로 등록 또는 변경등록을 한 경우)
-    cond := fun w (x, y) => ((«대행기관» w y) ∧ ((«제1호해당» w y) ∨ («타인등록증대여» w y) ∨ («등록기준미달» w y) ∨ («변경미이행» w y) ∨ («지침불준수» w y) ∨ («기술인력외대행» w y) ∨ («성실미대행» w y) ∨ («정지중대행» w y) ∨ («교육미이수» w y)))
+    cond := fun w (x, y) => ((«대행기관» w y) ∧ ((«□해당» (.ref "L009925.A17.P4.I1") w y) ∨ («타인등록증대여» w y) ∨ («등록기준미달» w y) ∨ («변경미이행» w y) ∨ («지침불준수» w y) ∨ («기술인력외대행» w y) ∨ («성실미대행» w y) ∨ («정지중대행» w y) ∨ («교육미이수» w y)))
     --| 행위: 등록취소 (x 가 y 의 등록을 취소함), 업무정지 (x 가 y 에 대해 업무를 정지함), 시정명령 (x 가 y 에 대해 시정을 명함)
     act := fun w (x, y) => ((«등록취소» w x y) ∨ («업무정지» w x y) ∨ («시정명령» w x y))
     --| 면제: 제1호해당 (x 가 거짓 또는 부정한 방법으로 등록 또는 변경등록을 한 경우)
-    exempt := fun w (x, y) => (¬ («제1호해당» w y) ∧ ¬ («교육미이수» w y) ∧ ¬ («지침불준수» w y) ∧ ¬ («정지중대행» w y) ∧ ¬ («성실미대행» w y)) }
+    exempt := fun w (x, y) => (¬ («□해당» (.ref "L009925.A17.P4.I1") w y) ∧ ¬ («교육미이수» w y) ∧ ¬ («지침불준수» w y) ∧ ¬ («정지중대행» w y) ∧ ¬ («성실미대행» w y)) }
 
 --| 연구실 안전환경 조성에 관한 법률 · L009925.A17.P5 · 규범 N5 (obligation)
 def A17.N5 : NormB (Entity × Entity) :=
@@ -1923,7 +1919,7 @@ def A20.N3 : NormB (Entity × Entity) :=
   { src := "L009925.A20.P3"
     kind := .obligation
     --| 주체: 제10조지정관리자 (x 는 제10조제1항ㆍ제2항에 따라 지정된 연구실안전환경관리자)
-    subject := fun w (y, t) => («제10조지정관리자» w y)
+    subject := fun w (y, t) => («□지정관리자» (.ref "L009925.A10") w y)
     --| 조건: 전문교육 (x 는 연구실 안전에 관한 전문교육)
     cond := fun w (y, t) => («전문교육» w t)
     --| 행위: 전문교육받기 (x 가 전문교육 y 를 받는다)
@@ -1936,7 +1932,7 @@ def A20.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 연구주체의장 (x 는 연구주체의 장)
     subject := fun w (x, y, t, e) => («연구주체의장» w x)
     --| 조건: 제10조지정관리자 (x 는 제10조제1항ㆍ제2항에 따라 지정된 연구실안전환경관리자), 전문교육 (x 는 연구실 안전에 관한 전문교육)
-    cond := fun w (x, y, t, e) => ((«제10조지정관리자» w y) ∧ («전문교육» w t))
+    cond := fun w (x, y, t, e) => ((«□지정관리자» (.ref "L009925.A10") w y) ∧ («전문교육» w t))
     --| 행위: -
     act := fun w (x, y, t, e) => (∃ e : Entity, (Sym.«행위자» w e x ∧ Sym.«대상» w e t ∧ Sym.«상대방» w e y)) }
 
@@ -2455,7 +2451,7 @@ def A39.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 연구주체장 (x 는 연구주체의 장 (대학ㆍ연구기관등의 대표자, 연구실 소유자, 소속 기관의 장 중 하나))
     subject := fun w (z, x, e) => («연구주체장» w z)
     --| 조건: 연구활동종사자 (x 는 연구활동종사자 (연구활동에 종사하는 연구원ㆍ대학생ㆍ대학원생ㆍ연구보조원 등)), 신고 (e 는 과학기술정보통신부장관에게 하는 신고 사건), 제1항신고이유 (e 는 신고 a 를 이유로 한 행위)
-    cond := fun w (z, x, e) => ((«연구활동종사자» w x) ∧ (∃ s : Entity, ((«신고» w s) ∧ Sym.«행위자» w s x ∧ Sym.«대상» w e x ∧ («제1항신고이유» w e s))))
+    cond := fun w (z, x, e) => ((«연구활동종사자» w x) ∧ (∃ s : Entity, ((«신고» w s) ∧ Sym.«행위자» w s x ∧ Sym.«대상» w e x ∧ («□신고이유» (.ref "L009925.A39.P1") w e s))))
     --| 행위: 불리한처우 (e 는 해당 연구활동종사자에 대한 불리한 처우 행위)
     act := fun w (z, x, e) => (∃ e2 : Entity, ((«불리한처우» w e2) ∧ Sym.«행위자» w e2 z ∧ Sym.«대상» w e2 x)) }
 
@@ -2594,7 +2590,8 @@ def A43.P1.I1 : SanctionB :=
     --| 부과 요건: 연구실 (x 는 연구실 (대학ㆍ연구기관등이 연구활동을 위하여 설치한 실험실ㆍ실습실ㆍ실험준비실)), 손괴발생 (행위자 x 가 연구실 i 에 중대한 손괴를 일으켜 공중의 위험을 발생하게 한다), 안전점검성실미실시 (x 가 연구실 i 에 대해 안전점검 또는 정밀안전진단을 실시하지 아니하거나 성실하게 실시하지 아니한다), 중대손괴 (사건 k 가 연구실 i 에 대한 중대한 손괴이다), 공중위험 (x 는 공중에게 발생한 위험 상태이다)
     trigger := fun w x => (∃ i k : Entity, ((«연구실» w i) ∧ («손괴발생» w x i) ∧ («안전점검성실미실시» w x i) ∧ («중대손괴» w k i) ∧ («공중위험» w k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 연구실 안전환경 조성에 관한 법률 · L009925.A43.P1.I2 · 형벌 (필수, 법원)
 def A43.P1.I2 : SanctionB :=
@@ -2604,7 +2601,8 @@ def A43.P1.I2 : SanctionB :=
     --| 부과 요건: 조치미이행 (x 가 제25조제1항 조치를 이행하지 아니한다), 공중위험 (x 는 공중에게 발생한 위험 상태이다)
     trigger := fun w x => (∃ k : Entity, ((«조치미이행» w x k) ∧ («공중위험» w k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 연구실 안전환경 조성에 관한 법률 · L009925.A43.P2 · 형벌 (필수, 법원)
 def A43.P2 : SanctionB :=
@@ -2614,7 +2612,8 @@ def A43.P2 : SanctionB :=
     --| 부과 요건: 사상야기 (x 가 사건 k 로 사람을 사상에 이르게 한다), 사상 (사건 k 로 사람 y 가 사상에 이른다)
     trigger := fun w x => (∃ k y : Entity, ((«사상야기» w x k) ∧ («사상» w k y) ∧ True))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 연구실 안전환경 조성에 관한 법률 · L009925.A45.P1 · 벌금 (필수, 법원)
 def A45.P1 : SanctionB :=

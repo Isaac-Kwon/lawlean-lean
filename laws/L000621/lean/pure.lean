@@ -111,10 +111,6 @@ opaque Daetongryeongryeongbigwasejugwondeung : World → Entity → Prop
 def Daetongryeongryeongbigwasejugwondeung.delegated : Delegated Unit :=
   { src := "L000621.A6.I3", instrument := "대통령령", what := "제1호·제2호 외에 비과세로 정하는 주권등 양도" }
 
-opaque Je1hobigwase : World → Entity → Prop
-
-opaque Je2hobigwase : World → Entity → Prop
-
 opaque Jugwonyangdo : World → Entity → Prop
 
 opaque Yangdogaaek : World → Entity → Prop

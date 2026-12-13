@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012017
 open Lawlean Lawlean.Sym
 
-opaque T15myeonginae : World → Entity → Prop
 opaque Gyoyukgwajeongjeongsanghwasimuiwiwonhoe : World → Entity → Prop
 opaque Gyoyukjeokjoeonsangdam1 : World → Entity → Prop
 opaque Gyoyukjiwoncheong : World → Entity → Prop
@@ -26,6 +25,10 @@ opaque Jicheeopi : World → Entity → Prop
 opaque Tongbo : World → Entity → Prop
 opaque Hakbumo : World → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
+
+opaque QDaehakbyeolgosasilsi : Quantity.Value → World → Entity → Prop
+
+opaque Je3hangjochi : World → Entity → Entity → Prop
 
 opaque Mokjeokdalseong : World → Entity → Prop
 
@@ -217,8 +220,6 @@ opaque Daehakdeunguijang : World → Entity → Prop
 
 opaque Daehakdeung : World → Entity → Prop
 
-opaque Je1hangdaehakbyeolgosasilsi : World → Entity → Prop
-
 opaque Gyeolgwa : World → Entity → Prop
 
 opaque Gyehoek : World → Entity → Prop
@@ -317,8 +318,6 @@ opaque Iuisincheong : World → Entity → Entity → Prop
 
 opaque Sijeongbyeongyeongmyeongryeong : World → Entity → Entity → Prop
 
-opaque Je3hangjochi : World → Entity → Entity → Prop
-
 opaque Jeokyong : World → Entity → Prop
 
 opaque Yeongjaegyoyukgigwanyeongjaegyoyuk : World → Entity → Prop
@@ -342,11 +341,11 @@ opaque Gyoyukjang : World → Entity → Prop
 def Hakgyo : World → Entity → Prop :=
   fun w x => ((Chodeunghakgyo w x) ∨ (Junghakgyo w x) ∨ (Godeunghakgyo w x) ∨ (Gakjonghakgyo w x))
 
-def Sidogyoyukgwajeong : World → Entity → Prop :=
-  fun w x => ((Gyoyukgwajeong w x) ∧ (∃ e y : Entity, ((Jeongham w e) ∧ Sym.Actor w e y ∧ (Gyoyukgam w y) ∧ Sym.Object w e x ∧ (Chojungdeunggyoyukgwajeong w x))))
-
 def Gukgagyoyukgwajeong : World → Entity → Prop :=
   fun w x => ((Gyoyukgwajeong w x) ∧ (∃ e : Entity, ((Jeongham w e) ∧ (∃ auto1 : Entity, ((Gukgagyoyukwiwonhoe w auto1) ∧ Sym.Actor w e auto1)) ∧ Sym.Object w e x ∧ (Chojungdeunggyoyukgwajeong w x))))
+
+def Sidogyoyukgwajeong : World → Entity → Prop :=
+  fun w x => ((Gyoyukgwajeong w x) ∧ (∃ e y : Entity, ((Jeongham w e) ∧ Sym.Actor w e y ∧ (Gyoyukgam w y) ∧ Sym.Object w e x ∧ (Chojungdeunggyoyukgwajeong w x))))
 
 def Seonhaenggyoyuk : World → Entity → Prop :=
   fun w x => (∃ e c : Entity, ((Gyoyuk w x) ∧ (Gyoyukgwanryeongigwan w c) ∧ (Pyeonseongjegong w e) ∧ Sym.Actor w e c ∧ Sym.Object w e x ∧ (∃ g : Entity, ((Gyoyukgwajeong w g) ∧ (Apseom w x g) ∧ ((Gukgagyoyukgwajeong w g) ∨ (Sidogyoyukgwajeong w g) ∨ (Hakgyogyoyukgwajeong w g))))))
@@ -520,14 +519,14 @@ def A10.N2 : NormB (Entity × Entity) :=
   { src := "L012017.A10.P2"
     kind := .declaration
     subject := fun w (x, e) => (Daehakdeunguijang w x)
-    cond := fun w (x, e) => (Je1hangdaehakbyeolgosasilsi w x)
+    cond := fun w (x, e) => (QDaehakbyeolgosasilsi (.ref "L012017.A10.P1") w x)
     act := fun w (x, e) => (∃ e : Entity, ((Yeonghyangpyeonggawiwonhoesimui w e x) ∧ (Seonhaenghakseupyubal w e))) }
 
 def A10.N3 : NormB (Entity × Entity) :=
   { src := "L012017.A10.P2"
     kind := .obligation
     subject := fun w (x, r) => (Daehakdeunguijang w x)
-    cond := fun w (x, r) => ((Je1hangdaehakbyeolgosasilsi w x) ∧ (Yeonghyangpyeonggagyeolgwa w r))
+    cond := fun w (x, r) => ((QDaehakbyeolgosasilsi (.ref "L012017.A10.P1") w x) ∧ (Yeonghyangpyeonggagyeolgwa w r))
     act := fun w (x, r) => (∃ e : Entity, ((Daeumyeondoiphakjeonhyeong w e x) ∧ (Banyeong w e r))) }
 
 def A10.N4 : NormB (Entity × Entity × Entity) :=
@@ -613,7 +612,7 @@ def A12.N10 : NormB (Entity) :=
     kind := .declaration
     subject := fun w x => (Sidogyoyukgwajeongwiwonhoe w x)
     cond := fun w x => True
-    act := fun w x => (∃ auto3 : Entity, ((T15myeonginae w auto3) ∧ (Wiwonsu w x auto3))) }
+    act := fun w x => (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.bound .le (.count 15 "명"))) ∧ (Wiwonsu w x auto3))) }
 
 def A13.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L012017.A13.P1"

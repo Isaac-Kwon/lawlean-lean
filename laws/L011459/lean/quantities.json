@@ -1,0 +1,66 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_denotes": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A11.N2",
+   "src": "L011459.A11.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A11.N3",
+   "src": "L011459.A11.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "연1회이상",
+   "owner": "A12.N1",
+   "src": "L011459.A12.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  }
+ ]
+}

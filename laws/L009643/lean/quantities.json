@@ -1,0 +1,270 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ceilings_differ": 1,
+  "ref_unresolved": 1,
+  "typed": 10,
+  "typed_generic": 10
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 3000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A21.P1",
+   "model_won": [
+    0,
+    3000000
+   ],
+   "rule_won": [
+    3000000
+   ],
+   "src": "L009643.A21.P1",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A21.P2",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L009643.A21.P2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항채권",
+   "owner": "A10.N1",
+   "src": "L009643.A10.P1",
+   "status": "typed",
+   "stem": "□채권",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009643.A10.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항채권",
+   "owner": "A10.N2",
+   "src": "L009643.A10.P1",
+   "status": "typed",
+   "stem": "□채권",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009643.A10.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "폭처법4조준용",
+   "owner": "A22.N1",
+   "ref": {
+    "art": 4,
+    "law_unresolved": true
+   },
+   "src": "L009643.A22",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역1년이하",
+   "owner": "A21.P1",
+   "src": "L009643.A21.P1",
+   "status": "typed",
+   "stem": "징역□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "벌금300만이하",
+   "owner": "A21.P1",
+   "src": "L009643.A21.P1",
+   "status": "typed",
+   "stem": "벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 3000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역1년이하",
+   "owner": "A21.P1",
+   "src": "L009643.A21.P1",
+   "status": "typed",
+   "stem": "징역□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "벌금300만이하",
+   "owner": "A21.P1",
+   "src": "L009643.A21.P1",
+   "status": "typed",
+   "stem": "벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 3000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "벌금500만이하",
+   "owner": "A21.P2",
+   "src": "L009643.A21.P2",
+   "status": "typed",
+   "stem": "벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 5000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제7조3항위반",
+   "owner": "A21.P2",
+   "src": "L009643.A21.P2",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009643.A7.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "벌금500만이하",
+   "owner": "A21.P2",
+   "src": "L009643.A21.P2",
+   "status": "typed",
+   "stem": "벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 5000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제7조3항위반",
+   "owner": "A21.P2",
+   "src": "L009643.A21.P2",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009643.A7.P3"
+    }
+   ]
+  }
+ ]
+}

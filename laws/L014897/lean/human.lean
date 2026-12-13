@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014897
 open Lawlean Lawlean.Sym
 
-opaque «6개월» : World → Entity → Prop
-opaque «7일» : World → Entity → Prop
 opaque «검찰총장» : World → Entity → Prop
 opaque «경우» : World → Entity → Prop
 opaque «공개» : World → Entity → Prop
@@ -41,7 +39,6 @@ opaque «장치» : World → Entity → Prop
 opaque «재판/2» : World → Entity → Entity → Prop
 opaque «재판장/1» : World → Entity → Prop
 opaque «제1심» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
 opaque «조건» : World → Entity → Prop
 opaque «준비/1» : World → Entity → Prop
 opaque «지휘/1» : World → Entity → Prop
@@ -57,6 +54,15 @@ opaque «피고인/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Prop
 opaque «필요한» : World → Entity → Prop
 opaque «해당재판» : World → Entity → Prop
+
+opaque «□결격» : Quantity.Value → World → Entity → Prop
+opaque «□공무원» : Quantity.Value → World → Entity → Prop
+opaque «□등경우» : Quantity.Value → World → Entity → Entity → Prop
+opaque «법원직□» : Quantity.Value → World → Entity → Prop
+opaque «시행후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «요청후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «추천의뢰후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «추천후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «검사» : World → Entity → Prop
 
@@ -91,8 +97,6 @@ opaque «후보자추천» : World → Entity → Prop
 opaque «임명» : World → Entity → Prop
 
 opaque «교섭단체의석최다단체» : World → Entity → Prop
-
-opaque «법원직15년이상» : World → Entity → Prop
 
 opaque «연장자» : World → Entity → Prop
 
@@ -129,12 +133,6 @@ opaque «선거후보등록» : World → Entity → Prop
 opaque «범죄수사사건» : World → Entity → Prop
 
 opaque «수사중» : World → Entity → Prop
-
-opaque «국가공무원법제2조공무원» : World → Entity → Prop
-
-opaque «지방공무원법제2조공무원» : World → Entity → Prop
-
-opaque «국가공무원법제33조결격» : World → Entity → Prop
 
 opaque «정치적중립» : World → Entity → Prop
 
@@ -205,8 +203,6 @@ opaque «파견공무원» : World → Entity → Prop
 opaque «직무보조채용자» : World → Entity → Prop
 
 opaque «수사내용» : World → Entity → Prop
-
-opaque «제10조제3항등경우» : World → Entity → Entity → Prop
 
 opaque «공표» : World → Entity → Prop
 
@@ -476,7 +472,7 @@ def «국민아님» : World → Entity → Prop :=
 
 --| 윤석열 전 대통령 등에 의한 내란ㆍ외환 행위의 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014897 · 정의 «공무원결격»
 def «공무원결격» : World → Entity → Prop :=
-  fun w x => ((«국가공무원법제2조공무원» w x) ∨ («지방공무원법제2조공무원» w x))
+  fun w x => ((«□공무원» (.ref "L001719.A2") w x) ∨ («□공무원» (.ref "L001653.A2") w x))
 
 --| 윤석열 전 대통령 등에 의한 내란ㆍ외환 행위의 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014897.A9.P1 · 정의 «특별검사등»
 def «특별검사등» : World → Entity → Prop :=
@@ -510,7 +506,7 @@ def A3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국회의장 (x 는 국회의장)
     subject := fun w (x, i, e) => («국회의장» w x)
     --| 조건: 사건2 (x 는 제2조제1항 각 호의 수사대상 사건), 수사대상 (사건 i 가 특별검사의 수사대상(e 에서 수사)), 시행후2일이내 (이 법 시행일부터 2일 이내)
-    cond := fun w (x, i, e) => (∃ a : Entity, ((«사건2» w i) ∧ («수사대상» w i e) ∧ (Sym.evaluative2 "이 법 시행일부터 2일 이내" "L014897.A3.P1" w a e)))
+    cond := fun w (x, i, e) => (∃ a : Entity, ((«사건2» w i) ∧ («수사대상» w i e) ∧ («시행후□» (.bound .le (.period { days := 2 })) w a e)))
     --| 행위: 요청 (e 는 서면 요청 사건), 대통령 (x 는 대통령)
     act := fun w (x, i, e) => (∃ e2 y : Entity, ((«요청» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ («대통령» w y) ∧ Sym.«대상» w e2 i ∧ Sym.«내용» w e2 y)) }
 
@@ -522,7 +518,7 @@ def A3.N2 : NormB (Entity × Entity) :=
     --| 주체: 대통령 (x 는 대통령)
     subject := fun w (x, e) => («대통령» w x)
     --| 조건: 요청 (e 는 서면 요청 사건), 요청후3일이내 (요청을 받은 날로부터 3일 이내)
-    cond := fun w (x, e) => (∃ e0 : Entity, ((«요청» w e0) ∧ Sym.«상대방» w e0 x ∧ (Sym.evaluative2 "요청을 받은 날로부터 3일 이내" "L014897.A3.P2" w e0 e)))
+    cond := fun w (x, e) => (∃ e0 : Entity, ((«요청» w e0) ∧ Sym.«상대방» w e0 x ∧ («요청후□» (.bound .le (.period { days := 3 })) w e0 e)))
     --| 행위: 후보자추천의뢰 (e 는 특별검사후보자추천의뢰 사건), 교섭단체의석최다단체 (x 는 더불어민주당과 비교섭단체 중 의석수가 가장 많은 단체)
     act := fun w (x, e) => (∃ e2 y : Entity, ((«후보자추천의뢰» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ («교섭단체의석최다단체» w y) ∧ Sym.«내용» w e2 y)) }
 
@@ -546,9 +542,9 @@ def A3.N4 : NormB (Entity × Entity) :=
     --| 주체: 교섭단체의석최다단체 (x 는 더불어민주당과 비교섭단체 중 의석수가 가장 많은 단체)
     subject := fun w (x, e) => («교섭단체의석최다단체» w x)
     --| 조건: 후보자추천의뢰 (e 는 특별검사후보자추천의뢰 사건), 추천의뢰후3일이내 (의뢰를 받은 날로부터 3일 이내)
-    cond := fun w (x, e) => (∃ e0 : Entity, ((«후보자추천의뢰» w e0) ∧ Sym.«상대방» w e0 x ∧ (Sym.evaluative2 "의뢰를 받은 날로부터 3일 이내" "L014897.A3.P3" w e0 e)))
+    cond := fun w (x, e) => (∃ e0 : Entity, ((«후보자추천의뢰» w e0) ∧ Sym.«상대방» w e0 x ∧ («추천의뢰후□» (.bound .le (.period { days := 3 })) w e0 e)))
     --| 행위: 후보자추천 (e 는 특별검사후보자 서면 추천 사건), 대통령 (x 는 대통령), 법원직15년이상 (x 는 「법원조직법」 제42조제1항 각 호의 직에 15년 이상 있던 사람)
-    act := fun w (x, e) => (∃ e2 y : Entity, ((«후보자추천» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ («대통령» w y) ∧ Sym.«내용» w e2 y ∧ («법원직15년이상» w y))) }
+    act := fun w (x, e) => (∃ e2 y : Entity, ((«후보자추천» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ («대통령» w y) ∧ Sym.«내용» w e2 y ∧ («법원직□» (.bound .ge (.period { years := 15 })) w y))) }
 
 --| 윤석열 전 대통령 등에 의한 내란ㆍ외환 행위의 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014897.A3.P4 · 규범 N5 (obligation)
 --| 추천후보자 중 1명 임명
@@ -558,7 +554,7 @@ def A3.N5 : NormB (Entity × Entity) :=
     --| 주체: 대통령 (x 는 대통령)
     subject := fun w (x, e) => («대통령» w x)
     --| 조건: 후보자추천 (e 는 특별검사후보자 서면 추천 사건), 추천후3일이내 (추천을 받은 날부터 3일 이내)
-    cond := fun w (x, e) => (∃ e0 : Entity, ((«후보자추천» w e0) ∧ Sym.«상대방» w e0 x ∧ (Sym.evaluative2 "추천을 받은 날부터 3일 이내" "L014897.A3.P4" w e0 e)))
+    cond := fun w (x, e) => (∃ e0 : Entity, ((«후보자추천» w e0) ∧ Sym.«상대방» w e0 x ∧ («추천후□» (.bound .le (.period { days := 3 })) w e0 e)))
     --| 행위: 임명 (e 는 특별검사 임명 사건), 특별검사 (x 는 이 법에 따라 임명되는 특별검사)
     act := fun w (x, e) => (∃ e2 y : Entity, ((«임명» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ («특별검사» w y))) }
 
@@ -572,7 +568,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 국민아님 (x 는 대한민국 국민이 아니다), 공무원결격 (x 는 국가공무원법 제2조 또는 지방공무원법 제2조에 따른 공무원), 임명일 (사건 e 가 개체 x 의 특별검사 임명일 이다), 대통령비서실소속 (x 는 대통령비서실 소속 공무원), 검사직 (x 는 검사의 직에 있는 자), 정당당적 (x 는 정당의 당적을 가진 자이거나 가졌던 자), 선거후보등록 (x 는 공직선거법에 따른 선거에 후보자(예비후보자 포함)로 등록한 사람), 국가공무원법제33조결격 (국가공무원법 제33조 각 호의 어느 하나에 해당하는 자), 임명 (e 는 특별검사 임명 사건)
-    act := fun w (x, y) => (∀ y : Entity, (((«국민아님» w y) ∨ («공무원결격» w y) ∨ (∃ d : Entity, ((«임명일» w d y) ∧ ((«대통령비서실소속» w y) ∨ («검사직» w y)))) ∨ («정당당적» w y) ∨ («선거후보등록» w y) ∨ («국가공무원법제33조결격» w y)) → ¬ (∃ e : Entity, ((«임명» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))))
+    act := fun w (x, y) => (∀ y : Entity, (((«국민아님» w y) ∨ («공무원결격» w y) ∨ (∃ d : Entity, ((«임명일» w d y) ∧ ((«대통령비서실소속» w y) ∨ («검사직» w y)))) ∨ («정당당적» w y) ∨ («선거후보등록» w y) ∨ («□결격» (.ref "L001719.A33") w y)) → ¬ (∃ e : Entity, ((«임명» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))))
     --| 면제: 특별검사 (x 는 이 법에 따라 임명되는 특별검사), 수사중 (x 는 그 사건을 수사 중인 특별검사)
     exempt := fun w (x, y) => ((«특별검사» w y) ∧ («수사중» w y)) }
 
@@ -753,11 +749,11 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 특별검사등 (특별검사, 특별검사보, 특별수사관), 파견공무원 (x 는 제6조제5항에 따라 파견된 공무원), 직무보조채용자 (x 는 특별검사의 직무보조를 위하여 채용된 자)
     subject := fun w (x, c, e) => ((«특별검사등» w x) ∨ («파견공무원» w x) ∨ («직무보조채용자» w x))
     --| 조건: 수사내용 (c 는 수사내용), 제10조제3항등경우 (사건 e 가 제10조제3항부터 제5항까지, 제12조, 제13조에 따른 경우에 해당하며 내용 c 와 관련됨)
-    cond := fun w (x, c, e) => ((«수사내용» w c) ∧ ¬ (∃ e0 : Entity, («제10조제3항등경우» w e0 c)))
+    cond := fun w (x, c, e) => ((«수사내용» w c) ∧ ¬ (∃ e0 : Entity, («□등경우» (.ref "L014897.A10.P3") w e0 c)))
     --| 행위: 공표 (사건 e 는 수사내용의 공표 행위), 누설 (사건 e 는 비밀 또는 수사내용의 누설 행위)
     act := fun w (x, c, e) => (∃ e : Entity, (((«공표» w e) ∨ («누설» w e)) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c))
     --| 면제: 제10조제3항등경우 (사건 e 가 제10조제3항부터 제5항까지, 제12조, 제13조에 따른 경우에 해당하며 내용 c 와 관련됨)
-    exempt := fun w (x, c, e) => (∃ e0 : Entity, («제10조제3항등경우» w e0 c)) }
+    exempt := fun w (x, c, e) => (∃ e0 : Entity, («□등경우» (.ref "L014897.A10.P3") w e0 c)) }
 
 --| 윤석열 전 대통령 등에 의한 내란ㆍ외환 행위의 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014897.A9.P3 · 규범 N3 (prohibition)
 def A9.N3 : NormB (Entity × Entity × Entity) :=
@@ -959,7 +955,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공소제기 (e 는 사건 c 에 대해 공소를 제기한 행위), 특별검사사건 (x 는 이 법에 따라 특별검사가 공소를 제기한 사건 또는 공소유지를 위해 이첩받은 사건), 공소제기일 (x 는 사건 y 의 공소제기일)
     cond := fun w (x, c, a) => ((«공소제기» w x c) ∧ («특별검사사건» w c) ∧ («공소제기일» w a c))
     --| 행위: 선고기한 (판결 e 의 선고가 기준 시점 a 부터 정해진 기간 g 안에 이루어진다)
-    act := fun w (x, c, a) => (∃ e : Entity, ((«판결선고» w e c) ∧ («제1심» w e) ∧ (∃ auto2 : Entity, ((«6개월» w auto2) ∧ («선고기한» w e a auto2))))) }
+    act := fun w (x, c, a) => (∃ e : Entity, ((«판결선고» w e c) ∧ («제1심» w e) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { months := 6 })) ∧ («선고기한» w e a auto2))))) }
 
 --| 윤석열 전 대통령 등에 의한 내란ㆍ외환 행위의 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014897.A11.P2 · 규범 N3 (constitutive)
 def A11.N3 : NormB (Entity) :=
@@ -968,9 +964,9 @@ def A11.N3 : NormB (Entity) :=
     --| 주체: -
     subject := fun w c => True
     --| 조건: -
-    cond := fun w c => (∃ auto3 : Entity, ((«제1항» w auto3) ∧ («조건» w auto3)))
+    cond := fun w c => (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L014897.A11.P1")) ∧ («조건» w auto3)))
     --| 행위: 심급기간 (기간 x 는 사건 y 의 심급에서 적용되는 형사소송법상 기간)
-    act := fun w c => (∃ auto4 : Entity, ((«7일» w auto4) ∧ («심급기간» w auto4 c))) }
+    act := fun w c => (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { days := 7 })) ∧ («심급기간» w auto4 c))) }
 
 --| 윤석열 전 대통령 등에 의한 내란ㆍ외환 행위의 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014897.A11.P3 · 규범 N4 (obligation)
 --| 법원조직법 제57조 배제 (overrides)
@@ -1053,7 +1049,7 @@ def A12.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 수사대상사건 (c 는 제2조제1항 각 호의 사건(수사대상 사건) 또는 그와 관련된 사건), 공소불제기결정 (k 는 사건 c 에 대해 공소를 제기하지 아니하는 결정), 공소제기 (e 는 사건 c 에 대해 공소를 제기한 행위), 판결확정 (c 의 판결이 확정됨)
     cond := fun w (x, c, e, a) => ((«수사대상사건» w c) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a c ∧ ((«공소불제기결정» w a c) ∨ («공소제기» w a c) ∨ («판결확정» w c)))
     --| 행위: 보고 (e 는 사건 처리 결과를 서면으로 보고한 행위), 대통령 (x 는 대통령), 국회 (x 는 국회), 서면 (e 의 수단이 서면임), 기한10일이내 (사건 a 에서 행위 e 까지 10일 이내)
-    act := fun w (x, c, e, a) => (∃ e d1 d2 : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e d1 ∧ Sym.«상대방» w e d2 ∧ («대통령» w d1) ∧ («국회» w d2) ∧ («서면» w e) ∧ Sym.«내용» w e c ∧ (Sym.timely "10일 이내" "L014897.A12" w a e))) }
+    act := fun w (x, c, e, a) => (∃ e d1 d2 : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e d1 ∧ Sym.«상대방» w e d2 ∧ («대통령» w d1) ∧ («국회» w d2) ∧ («서면» w e) ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 10 }) w a e))) }
 
 --| 윤석열 전 대통령 등에 의한 내란ㆍ외환 행위의 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014897.A13 · 규범 N1 (permission)
 --| 알권리 보장 목적은 declaration 으로 별도 취급하지 않음, 피의사실 제외는 c 로 한정
@@ -1380,7 +1376,8 @@ def A22.N1 : SanctionB :=
     --| 부과 요건: 위계위력 (행위자 x 가 사건 e 를 위계 또는 위력으로 수행함), 방해 (사건 e 가 개체 y(특별검사 등의 직무수행)를 방해함), 특별검사직무 (x 는 특별검사 등의 직무수행)
     trigger := fun w x => (∃ e y : Entity, ((«위계위력» w e x) ∧ («방해» w e y) ∧ («특별검사직무» w y)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 윤석열 전 대통령 등에 의한 내란ㆍ외환 행위의 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014897.A3.P5 · 간주 «특별검사임명»
 def A3.P5 : Deeming :=

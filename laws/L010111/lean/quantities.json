@@ -1,0 +1,75 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제5조기준충족",
+   "owner": "A5_2.N1",
+   "src": "L010111.A5_2",
+   "status": "typed",
+   "stem": "□기준충족",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010111.A5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A10.N2",
+   "src": "L010111.A10.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수1",
+   "owner": "A10.N3",
+   "src": "L010111.A10.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제13조제7항위반",
+   "owner": "L010111.A19",
+   "src": "L010111",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010111.A13.P7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제13조제7항위반",
+   "owner": "L010111.A19",
+   "src": "L010111",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010111.A13.P7"
+    }
+   ]
+  }
+ ]
+}

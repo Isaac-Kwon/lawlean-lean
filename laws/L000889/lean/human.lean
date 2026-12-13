@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000889
 open Lawlean Lawlean.Sym
 
-opaque «2명이상» : World → Entity → Prop
 opaque «갖추다» : World → Entity → Entity → Prop
 opaque «계약/2» : World → Entity → Entity → Prop
 opaque «공지/1» : World → Entity → Prop
@@ -38,6 +37,10 @@ opaque «학교급식안정공급» : World → Entity → Prop
 opaque «학교급식의질향상» : World → Entity → Prop
 opaque «학생심신발달기여» : World → Entity → Prop
 opaque «행정재정지원/1» : World → Entity → Prop
+
+opaque «□또는□위반» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -74,8 +77,6 @@ opaque «시행» : World → Entity → Entity → Prop
 opaque «기초» : World → Entity → Entity → Prop
 
 opaque «포함» : World → Entity → Entity → Prop
-
-opaque «5년주기» : World → Entity → Prop
 
 opaque «매년» : World → Entity → Prop
 
@@ -485,10 +486,6 @@ opaque «시정명령이행» : World → Entity → Entity → Prop
 
 opaque «시정명령미이행» : World → Entity → Entity → Prop
 
-opaque «제16조제2항제1호위반» : World → Entity → Prop
-
-opaque «제16조제2항제2호또는제3항위반» : World → Entity → Prop
-
 --| 학교급식법 · L000889.A2.I3 · 정의 «급식에관한경비»
 def «급식에관한경비» : World → Entity → Prop :=
   fun w x => ((«식품비» w x) ∨ («급식운영비» w x) ∨ («급식시설설비비» w x))
@@ -596,7 +593,7 @@ def A3_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관)
     subject := fun w (x, e, p) => («교육부장관» w x)
     --| 조건: 5년주기 (사건 e 가 5년마다 있음)
-    cond := fun w (x, e, p) => ((«5년주기» w e) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, e, p) => ((«□주기» (.period { years := 5 }) w e) ∧ Sym.«행위자» w e x)
     --| 행위: 기본계획 (x 는 학교급식에 관한 기본계획), 수립 (사건 e 로 개체 y 를 세움)
     act := fun w (x, e, p) => (∃ p : Entity, ((«기본계획» w p) ∧ («수립» w e p))) }
 
@@ -801,7 +798,7 @@ def A7.N2 : NormB (Entity × Entity) :=
     --| 조건: 영양교사 (x 는 「유아교육법」 또는 「초ㆍ중등교육법」에 따른 영양교사)
     cond := fun w (x, y) => («영양교사» w y)
     --| 행위: -
-    act := fun w (x, y) => ((«두다/2» w x y) ∧ (∃ auto2 : Entity, ((«2명이상» w auto2) ∧ («수량» w y auto2)))) }
+    act := fun w (x, y) => ((«두다/2» w x y) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.bound .ge (.count 2 "명"))) ∧ («수량» w y auto2)))) }
 
 --| 학교급식법 · L000889.A7.P3 · 규범 N4 (permission)
 --| 두다(x,y) 행위의 허용
@@ -1237,7 +1234,7 @@ def A25.N1 : NormB (Entity × Entity) :=
     --| 주체: 학교급식공급업자 (x 는 학교급식공급업자)
     subject := fun w (x, y) => («학교급식공급업자» w x)
     --| 조건: 제16조제2항제1호위반 (x 가 제16조제2항제1호의 규정을 위반하였다), 시정명령 (e 는 주체 x 가 상대 y 에게 시정을 명하는 사건), 시정명령미이행 (x 가 시정명령 y 를 이행하지 아니하였다), 정당한사유부재 (x 가 y 를 이행하지 아니함에 정당한 사유가 없다)
-    cond := fun w (x, y) => ((«제16조제2항제1호위반» w x) ∧ («시정명령/1» w y) ∧ («시정명령미이행» w x y) ∧ (Sym.evaluative2 "정당한 사유 없이" "L000889.A25" w x y))
+    cond := fun w (x, y) => ((«□위반» (.ref "L000889.A16.P2.I1") w x) ∧ («시정명령/1» w y) ∧ («시정명령미이행» w x y) ∧ (Sym.evaluative2 "정당한 사유 없이" "L000889.A25" w x y))
     --| 행위: 과태료부과 (과 e 에서 자 x 에게 과태료를 부과한다)
     act := fun w (x, y) => (∃ e : Entity, ((«과태료부과» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -1249,7 +1246,7 @@ def A25.N2 : NormB (Entity × Entity) :=
     --| 주체: 학교급식공급업자 (x 는 학교급식공급업자)
     subject := fun w (x, y) => («학교급식공급업자» w x)
     --| 조건: 제16조제2항제2호또는제3항위반 (x 가 제16조제2항제2호 또는 제3항의 규정을 위반하였다), 시정명령 (e 는 주체 x 가 상대 y 에게 시정을 명하는 사건), 시정명령미이행 (x 가 시정명령 y 를 이행하지 아니하였다), 정당한사유부재 (x 가 y 를 이행하지 아니함에 정당한 사유가 없다)
-    cond := fun w (x, y) => ((«제16조제2항제2호또는제3항위반» w x) ∧ («시정명령/1» w y) ∧ («시정명령미이행» w x y) ∧ (Sym.evaluative2 "정당한 사유 없이" "L000889.A25" w x y))
+    cond := fun w (x, y) => ((«□또는□위반» (.ref "L000889.A16.P2.I2") (.ref "L000889.A16.P3") w x) ∧ («시정명령/1» w y) ∧ («시정명령미이행» w x y) ∧ (Sym.evaluative2 "정당한 사유 없이" "L000889.A25" w x y))
     --| 행위: 과태료부과 (과 e 에서 자 x 에게 과태료를 부과한다)
     act := fun w (x, y) => (∃ e : Entity, ((«과태료부과» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -1261,7 +1258,8 @@ def A23.P3.I2 : SanctionB :=
     --| 부과 요건: 출입검사열람수거거부 (x 가 제19조제1항 출입·검사·열람·수거를 정당한 사유 없이 거부·방해·기피한 행위), 정당한사유 (정당한 사유)
     trigger := fun w x => (∃ k : Entity, (∃ x : Entity, ((«출입검사열람수거거부» w x k) ∧ ¬ (OT.evaluative "정당한 사유" "L000889.A23" w k))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 학교급식법 · L000889 · 과태료 (필수, 교육부장관 또는 교육감)
 def A25.P1 : SanctionB :=

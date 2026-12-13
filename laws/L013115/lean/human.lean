@@ -35,7 +35,6 @@ opaque «의견수렴» : World → Entity → Prop
 opaque «의견청취/1» : World → Entity → Prop
 opaque «자연환경» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제12조제1항» : World → Entity → Entity → Prop
 opaque «주민의견청취/1» : World → Entity → Prop
 opaque «지역위원회심의/1» : World → Entity → Prop
 opaque «지원» : World → Entity → Prop
@@ -50,6 +49,9 @@ opaque «해양공간이용행위/1» : World → Entity → Prop
 opaque «해양공간해당체계연구필요» : World → Entity → Prop
 opaque «해양수산발전위원회심의/1» : World → Entity → Prop
 opaque «해양용도구역지정/1» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□후단통보» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «집행» : World → Entity → Prop
 
@@ -115,8 +117,6 @@ opaque «관할해역» : World → Entity → Entity → Prop
 
 opaque «배타적경제수역대륙붕해양공간» : World → Entity → Prop
 
-opaque «제1호외해양공간» : World → Entity → Prop
-
 opaque «둘이상시도걸침» : World → Entity → Prop
 
 opaque «공동수립협의» : World → Entity → Entity → Prop
@@ -174,8 +174,6 @@ opaque «관계행정기관장» : World → Entity → Prop
 opaque «일반인» : World → Entity → Prop
 
 opaque «비용보조» : World → Entity → Entity → Prop
-
-opaque «제2항후단통보» : World → Entity → Entity → Prop
 
 opaque «시장군수구청장통보받음» : World → Entity → Prop
 
@@ -819,7 +817,7 @@ def A8.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수구청장통보받음 (x 는 제2항 후단에 따른 통보를 받은 시장ㆍ군수ㆍ구청장이다)
     subject := fun w (x, k, e) => («시장군수구청장통보받음» w x)
     --| 조건: 제2항후단통보 (사건 e 는 제2항 후단에 따른 통보이다)
-    cond := fun w (x, k, e) => (∃ e0 : Entity, ((«제2항후단통보» w e0 k) ∧ Sym.«행위자» w e0 x))
+    cond := fun w (x, k, e) => (∃ e0 : Entity, ((«□후단통보» (.ref "L013115.A8.P2") w e0 k) ∧ Sym.«행위자» w e0 x))
     --| 행위: 열람가능 (사건 e 는 개체 x 를 일반인이 열람할 수 있도록 하는 행위이다), 일반인 (x 는 일반인이다), 지체없이 (사건 a 는 사건 e 보다 지체 없이 이루어진다)
     act := fun w (x, k, e) => (∃ e : Entity, ((«열람가능» w e k) ∧ Sym.«행위자» w e x ∧ (∀ y : Entity, ((«일반인» w y) → (Sym.«대상» w e y ∧ (Sym.timely "지체 없이" "L013115.A8.P1" w e k))))))
     --| 면제: 특별자치도지사 (x 는 특별자치도지사이다)
@@ -927,7 +925,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관), 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, i, e) => ((«해양수산부장관» w x) ∨ («시도지사» w x))
     --| 조건: 해양용도구역 (x 는 제12조제1항에 따라 지정된 해양용도구역), 지정변경 (사건 e 는 개체 y 의 해양용도구역 지정ㆍ변경)
-    cond := fun w (x, i, e) => (∃ y : Entity, ((«해양용도구역» w y) ∧ («지정변경» w i y) ∧ («제12조제1항» w i y)))
+    cond := fun w (x, i, e) => (∃ y : Entity, ((«해양용도구역» w y) ∧ («지정변경» w i y) ∧ («□» (.ref "L013115.A12.P1") w i y)))
     --| 행위: 해양공간특성평가 (e 는 해양공간특성평가 (평가의 대상이 되는 사건)), 실시 (사건 e 를 실시한다 (행위자는 행위자 역할로 연결))
     act := fun w (x, i, e) => (∃ e : Entity, ((«해양공간특성평가» w e) ∧ («실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 경미변경 (e 는 대통령령으로 정하는 경미한 사항의 변경)

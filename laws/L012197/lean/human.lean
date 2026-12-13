@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012197
 open Lawlean Lawlean.Sym
 
-opaque «10일이내» : World → Entity → Entity → Prop
 opaque «개인정보수집/3» : World → Entity → Entity → Entity → Prop
 opaque «결과안내/1» : World → Entity → Prop
 opaque «고려/1» : World → Entity → Prop
@@ -88,7 +87,6 @@ opaque «정보» : World → Entity → Prop
 opaque «정보시스템활용/3» : World → Entity → Entity → Entity → Prop
 opaque «정하다» : World → Entity → Prop
 opaque «정확성유지노력/1» : World → Entity → Prop
-opaque «제40조제4항제7호죄» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공결정/2» : World → Entity → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
@@ -106,7 +104,6 @@ opaque «지원/3» : World → Entity → Entity → Entity → Prop
 opaque «지원계획수립» : World → Entity → Entity → Prop
 opaque «지원계획실행» : World → Entity → Prop
 opaque «지원계획에따른급여» : World → Entity → Prop
-opaque «처분받은날로부터90일이내» : World → Entity → Entity → Prop
 opaque «취약계층» : World → Entity → Prop
 opaque «침해행위/2» : World → Entity → Entity → Prop
 opaque «통지/1» : World → Entity → Prop
@@ -124,6 +121,12 @@ opaque «확인/1» : World → Entity → Prop
 opaque «환수대상금액» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 opaque «회피신고/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□경과» : Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□정보» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «처분받은날로부터□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -468,8 +471,6 @@ opaque «정보조사» : World → Entity → Entity → Prop
 opaque «적정성확인대상» : World → Entity → Prop
 
 opaque «수급자» : World → Entity → Prop
-
-opaque «제7조1항정보» : World → Entity → Prop
 
 opaque «실태조사» : World → Entity → Prop
 
@@ -854,8 +855,6 @@ opaque «지원대상자보호필요» : World → Entity → Prop
 def «지원대상자보호필요».delegated : Delegated Unit :=
   { src := "L012197.A34", instrument := "대통령령", what := "지원대상자의 보호에 필요한 사회보장정보의 범위" }
 
-opaque «5년초과보유» : World → Entity → Entity → Prop
-
 opaque «연차시행계획» : World → Entity → Prop
 
 opaque «사회보장기본계획» : World → Entity → Prop
@@ -914,8 +913,6 @@ opaque «부정수급방지지원방안» : World → Entity → Prop
 
 opaque «추진필요사항» : World → Entity → Prop
 
-opaque «제1항사항» : World → Entity → Prop
-
 opaque «지역사회보장계획» : World → Entity → Prop
 
 opaque «시행» : World → Entity → Entity → Prop
@@ -956,8 +953,6 @@ opaque «사회보장위원회» : World → Entity → Prop
 
 opaque «반영» : World → Entity → Entity → Prop
 
-opaque «제47조지원» : World → Entity → Prop
-
 opaque «벌금» : World → Entity → Prop
 
 opaque «경합범» : World → Entity → Prop
@@ -967,8 +962,6 @@ opaque «분리선고» : World → Entity → Entity → Prop
 opaque «벌금형» : World → Entity → Prop
 
 opaque «경합범죄» : World → Entity → Entity → Prop
-
-opaque «제40조4항7호죄» : World → Entity → Prop
 
 opaque «지역사회보장협의체» : World → Entity → Prop
 
@@ -1977,7 +1970,7 @@ def A17.N1 : NormB (Entity × Entity) :=
     --| 주체: 이의있음 (x 는 처분에 이의가 있는 수급권자등), 처분 (x 는 이 법에 따른 처분), 처분결정 (기관 x 가 처분 i 를 결정함)
     subject := fun w (x, i) => ((«이의있음» w x) ∧ («처분» w i) ∧ («처분결정» w x i))
     --| 조건: -
-    cond := fun w (x, i) => («처분받은날로부터90일이내» w x i)
+    cond := fun w (x, i) => («처분받은날로부터□» (.bound .le (.period { days := 90 })) w x i)
     --| 행위: 이의신청 (x 는 이의신청), 보장기관장 (x 는 보장기관의 장)
     act := fun w (x, i) => (∃ y : Entity, (∃ e : Entity, ((«이의신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («보장기관장» w y) ∧ Sym.«대상» w e i))) }
 
@@ -1991,7 +1984,7 @@ def A17.N2 : NormB (Entity × Entity) :=
     --| 조건: 이의신청 (x 는 이의신청), 신청접수 (이의신청 x 를 기관 y 가 받음)
     cond := fun w (y, f) => ((«이의신청» w f) ∧ («신청접수» w f y))
     --| 행위: 결정 (x 는 결정)
-    act := fun w (y, f) => (∃ d : Entity, ((«결정» w d) ∧ Sym.«행위자» w d y ∧ Sym.«대상» w d f ∧ (∃ auto8 : Entity, ((«접수» w auto8) ∧ («10일이내» w auto8 d))))) }
+    act := fun w (y, f) => (∃ d : Entity, ((«결정» w d) ∧ Sym.«행위자» w d y ∧ Sym.«대상» w d f ∧ (∃ auto8 : Entity, ((«접수» w auto8) ∧ (Quantity.span .le ({ days := 10 }) w auto8 d))))) }
 
 --| 사회보장급여의 이용ㆍ제공 및 수급권자 발굴에 관한 법률 · L012197.A17.P2 · 규범 N3 (obligation)
 --| 병렬 2/2 — 단서가 연장 경로 면제를 둠; 연장 사유 통지는 같은 슬롯의 대체 경로
@@ -2027,7 +2020,7 @@ def A19.N1 : NormB (Entity × Entity) :=
     --| 주체: 보장기관 (x 는 사회보장급여를 제공하는 국가기관 또는 지방자치단체), 기관 (x 는 국가·지방자치단체 등의 기관)
     subject := fun w (x, i) => ((«보장기관» w x) ∧ («기관» w x))
     --| 조건: 적정성확인대상 (i 는 수급자에 대한 사회보장급여의 적정성 확인 대상 정보이다), 제7조1항정보 (i 는 제7조제1항 각 호에 해당하는 정보이다)
-    cond := fun w (x, i) => ((«적정성확인대상» w i) ∧ («제7조1항정보» w i))
+    cond := fun w (x, i) => ((«적정성확인대상» w i) ∧ («□정보» (.ref "L012197.A7.P1") w i))
     --| 행위: 정보조사 (x 가 대상 i 에 대해 정보를 조사한다)
     act := fun w (x, i) => («정보조사» w x i) }
 
@@ -2803,7 +2796,7 @@ def A34.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보장기관 (x 는 사회보장급여를 제공하는 국가기관 또는 지방자치단체), 장 (x 는 기관 b 의 장), 기관 (x 는 국가·지방자치단체 등의 기관), 한국사회보장정보원 (x 는 한국사회보장정보원)
     subject := fun w (x, i, e) => (∃ y : Entity, ((«보장기관» w x) ∨ ((«장» w x y) ∧ («기관» w y) ∧ («한국사회보장정보원» w y))))
     --| 조건: 사회보장정보 (제23조제1항의 사회보장정보 (처리 대상 자료·정보)), 5년경과 (5년이 지나면)
-    cond := fun w (x, i, e) => ((«사회보장정보» w i) ∧ (OT.evaluative "5년이 지나면" "L012197.A34" w i))
+    cond := fun w (x, i, e) => ((«사회보장정보» w i) ∧ («□경과» (.period { years := 5 }) w i))
     --| 행위: 파기 (사건 e 에서 행위자 x 가 정보 i 를 파기함)
     act := fun w (x, i, e) => (∃ e : Entity, («파기» w e x i))
     --| 면제: 지원대상자보호필요
@@ -3164,7 +3157,7 @@ def A36.N17 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 지역계획포함 (x 의 계획 y 가 포함해야 하는 사항 목록에 해당하는 사항 c), 제1항사항 (x 는 제36조제1항 각 호의 사항)
-    act := fun w (x, c) => ((«지역계획포함» w x c) ∧ («제1항사항» w c)) }
+    act := fun w (x, c) => ((«지역계획포함» w x c) ∧ («□사항» (.ref "L012197.A36.P1") w c)) }
 
 --| 사회보장급여의 이용ㆍ제공 및 수급권자 발굴에 관한 법률 · L012197.A36.P3.I2 · 규범 N18 (obligation)
 def A36.N18 : NormB (Entity × Entity) :=
@@ -3302,7 +3295,7 @@ def A40_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, k, j) => («법원» w x)
     --| 조건: 경합범죄 (죄 k 와 죄 j 는 경합범 관계에 있다 (형법 제37조)), 벌금형 (x 는 벌금형 (형법상 벌금을 과하는 형))
-    cond := fun w (x, e, k, j) => ((«제40조제4항제7호죄» w k) ∧ («경합범죄» w k j) ∧ («벌금형» w k) ∧ («벌금형» w j) ∧ («선고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)
+    cond := fun w (x, e, k, j) => ((«□죄» (.ref "L012197.A40.P4.I7") w k) ∧ («경합범죄» w k j) ∧ («벌금형» w k) ∧ («벌금형» w j) ∧ («선고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)
     --| 행위: 분리선고 (사건 e 가 죄 k 에 대해 벌금형을 분리하여 선고하는 행위 (e: 선고 사건, k: 죄))
     act := fun w (x, e, k, j) => ((«분리선고» w e k) ∧ («분리선고» w e j)) }
 
@@ -3833,7 +3826,8 @@ def A55.P1 : SanctionB :=
     --| 부과 요건: 개인정보수집 (사건 e 로 x 가 개인정보 i 를 수집함), 조사범위초과 (x 는 제7조제1항에 따른 조사범위를 초과함)
     trigger := fun w x => (∃ e i : Entity, ((«개인정보수집/3» w e x i) ∧ («조사범위초과» w x)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 50000000)))] }
 
 --| 사회보장급여의 이용ㆍ제공 및 수급권자 발굴에 관한 법률 · L012197.A55.P2.I1 · 과태료 (필수, 보장기관의장)
 def A55.P2.I1 : SanctionB :=
@@ -3843,7 +3837,8 @@ def A55.P2.I1 : SanctionB :=
     --| 부과 요건: 시정요구불이행 (x 는 제33조에 따른 시정요구에 따르지 아니함)
     trigger := fun w x => («시정요구불이행» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 30000000)))] }
 
 --| 사회보장급여의 이용ㆍ제공 및 수급권자 발굴에 관한 법률 · L012197.A55.P2.I2 · 과태료 (필수, 보장기관의장)
 def A55.P2.I2 : SanctionB :=
@@ -3853,7 +3848,8 @@ def A55.P2.I2 : SanctionB :=
     --| 부과 요건: 파기불이행 (x 는 제34조에 따른 파기를 하지 아니함)
     trigger := fun w x => («파기불이행» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 30000000)))] }
 
 --| 사회보장급여의 이용ㆍ제공 및 수급권자 발굴에 관한 법률 · L012197.A5.P2 · 간주 «신청»
 def A5.P2 : Deeming :=

@@ -7,11 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000899
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3월1일» : World → Entity → Prop
-opaque «4년» : World → Entity → Prop
-opaque «6년이상» : World → Entity → Prop
-opaque «90일이내회신» : World → Entity → Prop
 opaque «같은가» : World → Entity → Entity → Prop
 opaque «개설/1» : World → Entity → Prop
 opaque «개의» : World → Entity → Prop
@@ -43,14 +38,12 @@ opaque «권장» : World → Entity → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
 opaque «기간끝» : World → Entity → Entity → Prop
 opaque «기간시작» : World → Entity → Entity → Prop
-opaque «기한30일이내» : World → Entity → Entity → Prop
 opaque «기회균형선발비율정함/1» : World → Entity → Prop
 opaque «납부수단결제/1» : World → Entity → Prop
 opaque «납부자» : World → Entity → Entity → Prop
 opaque «내용변경/2» : World → Entity → Entity → Prop
 opaque «내용변경/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «노력/1» : World → Entity → Prop
-opaque «다음연도2월말일» : World → Entity → Prop
 opaque «대통령령으로정함» : World → Entity → Prop
 opaque «대학설립/1» : World → Entity → Prop
 opaque «대학원학위과정» : World → Entity → Prop
@@ -141,8 +134,6 @@ opaque «전문학사학위수여/2» : World → Entity → Entity → Prop
 opaque «전형료결정/1» : World → Entity → Prop
 opaque «점검/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제2조종류다름» : World → Entity → Prop
-opaque «제2항각호» : World → Entity → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조건부과/3» : World → Entity → Entity → Entity → Prop
@@ -188,6 +179,16 @@ opaque «회의록» : World → Entity → Prop
 opaque «회의록작성보존/3» : World → Entity → Entity → Entity → Prop
 opaque «휴교학교» : World → Entity → Prop
 opaque «휴업학교» : World → Entity → Prop
+
+opaque «□각호» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□자격인정» : Quantity.Value → World → Entity → Prop
+opaque «□전문기술석사과정입학가능» : Quantity.Value → World → Entity → Prop
+opaque «□종류다름» : Quantity.Value → World → Entity → Prop
+opaque «□회신» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Prop
+opaque «수업연한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임용기간□» : Quantity.Value → World → Entity → Prop
+opaque «학칙□과정이수» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -561,8 +562,6 @@ opaque «임용기준절차» : World → Entity → Prop
 def «임용기준절차».delegated : Delegated Unit :=
   { src := "L000899.A14_2.P1", instrument := "대통령령", what := "강사 임용기준과 절차, 교수시간, 근무조건 포함 사항" }
 
-opaque «임용기간1년이상» : World → Entity → Prop
-
 opaque «원격대학강사» : World → Entity → Prop
 
 opaque «교원으로보지않음» : World → Entity → Prop
@@ -923,8 +922,6 @@ opaque «입학가능» : World → Entity → Prop
 
 opaque «고등학교졸업» : World → Entity → Prop
 
-opaque «제1항자격인정» : World → Entity → Prop
-
 opaque «석사과정입학가능» : World → Entity → Prop
 
 opaque «학사학위보유» : World → Entity → Prop
@@ -980,8 +977,6 @@ opaque «업체설립» : World → Entity → Entity → Prop
 opaque «업체취업» : World → Entity → Entity → Prop
 
 opaque «퇴직» : World → Entity → Entity → Prop
-
-opaque «3년이내» : World → Entity → Entity → Prop
 
 opaque «인사위승인» : World → Entity → Entity → Prop
 
@@ -1352,8 +1347,6 @@ opaque «관련기관단체» : World → Entity → Prop
 
 opaque «학사학위수여» : World → Entity → Entity → Prop
 
-opaque «학칙4년과정이수» : World → Entity → Entity → Prop
-
 opaque «전문기술석사학위» : World → Entity → Prop
 
 opaque «입학전형» : World → Entity → Prop
@@ -1365,8 +1358,6 @@ opaque «인가받다» : World → Entity → Entity → Prop
 opaque «위탁가능» : World → Entity → Entity → Prop
 
 opaque «동등수준학력» : World → Entity → Prop
-
-opaque «제1항전문기술석사과정입학가능» : World → Entity → Prop
 
 opaque «동등학력자» : World → Entity → Prop
 
@@ -1441,8 +1432,6 @@ opaque «산업체근로자» : World → Entity → Prop
 opaque «연구연마교육» : World → Entity → Entity → Prop
 
 opaque «전문인력양성» : World → Entity → Entity → Prop
-
-opaque «수업연한2년» : World → Entity → Entity → Prop
 
 opaque «고졸이상» : World → Entity → Prop
 
@@ -1820,7 +1809,7 @@ def «입학사정관» : World → Entity → Prop :=
 
 --| 고등교육법 · L000899.A50_3.P1 · 정의 «수업연한4년»
 def «수업연한4년» : World → Entity → Prop :=
-  fun w k => (∃ e : Entity, ((«수업연한» w e k) ∧ (∃ auto2 : Entity, ((«4년» w auto2) ∧ («기간/2» w e auto2)))))
+  fun w k => (∃ e : Entity, ((«수업연한» w e k) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 4 })) ∧ («기간/2» w e auto2)))))
 
 --| 고등교육법 · L000899.A54_2.P3 · 정의 «입학자격»
 def «입학자격» : World → Entity → Prop :=
@@ -2767,7 +2756,7 @@ def A14_2.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 임용기간1년이상 (x 의 임용기간은 1년 이상이다)
-    act := fun w (x, e) => («임용기간1년이상» w x)
+    act := fun w (x, e) => («임용기간□» (.bound .ge (.period { years := 1 })) w x)
     --| 면제: 원격대학강사 (x 는 원격대학(사이버대학 제외)의 강사), 효율적운영필요 (교육과정 또는 수업의 효율적 운영을 위하여 필요한 경우)
     exempt := fun w (x, e) => ((«원격대학강사» w x) ∧ (OT.evaluative "교육과정 또는 수업의 효율적 운영을 위하여 필요한 경우" "L000899.A14_2.P1.I1" w x)) }
 
@@ -2931,7 +2920,7 @@ def A18.N4 : NormB (Entity × Entity) :=
     --| 주체: 학교 (x 는 학교이다), 명칭정함 (x 가 명칭 c 를 정함)
     subject := fun w (x, c) => ((«학교» w x) ∧ («명칭정함» w x c))
     --| 조건: 대학명칭 (c 는 대학 또는 대학교라는 명칭)
-    cond := fun w (x, c) => ((«제2조종류다름» w c) ∧ («대학명칭» w c))
+    cond := fun w (x, c) => ((«□종류다름» (.ref "L000899.A2") w c) ∧ («대학명칭» w c))
     --| 행위: 명칭사용 (x 가 y 라는 명칭을 사용하다)
     act := fun w (x, c) => («명칭사용» w x c) }
 
@@ -3062,7 +3051,7 @@ def A20.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 학년도 (x 는 학교의 학년도 기간이다)
-    act := fun w x => ((«학년도» w x) ∧ (∃ auto13 : Entity, ((«3월1일» w auto13) ∧ («기간시작» w x auto13))) ∧ (∃ auto14 : Entity, ((«다음연도2월말일» w auto14) ∧ («기간끝» w x auto14))))
+    act := fun w x => ((«학년도» w x) ∧ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.dayOfYear 3 1)) ∧ («기간시작» w x auto13))) ∧ (∃ auto14 : Entity, ((«다음연도□» (.dayOfYear 2 0) w auto14) ∧ («기간끝» w x auto14))))
     --| 면제: 학교운영필요 (학교운영을 위하여 필요한 경우에는), 학칙정함 (사건 e 로 x 가 대통령령 범위에서 학칙으로 정하는 것)
     exempt := fun w x => ((OT.evaluative "학교운영을 위하여 필요한 경우에는" "L000899.A20.P1" w x) ∧ (∃ e : Entity, («학칙정함» w e x))) }
 
@@ -3514,7 +3503,7 @@ def A31.N2 : NormB (Entity × Entity) :=
     --| 조건: 학사학위과정 (c 는 원격대학 x 의 학사학위과정)
     cond := fun w (k, s) => («학사학위과정/1» w s)
     --| 행위: 수업연한 (c 는 과정 x 의 수업연한 기간)
-    act := fun w (k, s) => (((«수업연한» w k s) ∧ («6년이상» w k)) → (∃ e : Entity, («수업연한» w e k))) }
+    act := fun w (k, s) => (((«수업연한» w k s) ∧ (Quantity.denotes w k (.bound .ge (.period { years := 6 })))) → (∃ e : Entity, («수업연한» w e k))) }
 
 --| 고등교육법 · L000899.A31.P1.I4 · 규범 N3 (constitutive)
 def A31.N3 : NormB (Entity × Entity × Entity) :=
@@ -3584,7 +3573,7 @@ def A33.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 입학가능 (x 는 대학(원격대학 포함, 대학원대학 제외)에 입학할 수 있는 사람), 제1항자격인정 (x 는 제1항에 따른 자격이 인정된 사람)
-    act := fun w x => ((«입학가능» w x) ↔ («제1항자격인정» w x)) }
+    act := fun w x => ((«입학가능» w x) ↔ («□자격인정» (.ref "L000899.A33.P1") w x)) }
 
 --| 고등교육법 · L000899.A33.P3 · 규범 N3 (constitutive)
 def A33.N3 : NormB (Entity) :=
@@ -3690,7 +3679,7 @@ def A34_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 입학사정관 (x 는 학생선발 업무를 전담하는 교원 또는 직원 (입학사정관))
     subject := fun w (x, e, l) => («입학사정관» w x)
     --| 조건: 퇴직 (사건 e 가 개체 x 의 퇴직), 3년이내 (사건 e 가 기산일 이후 3년 이내에 일어남)
-    cond := fun w (x, e, l) => ((«퇴직» w l x) ∧ («3년이내» w l e))
+    cond := fun w (x, e, l) => ((«퇴직» w l x) ∧ (Quantity.span .le ({ years := 3 }) w l e))
     --| 행위: 학원설립 (사건 e 가 학원의 설립 행위)
     act := fun w (x, e, l) => (∃ e : Entity, ((«학원설립/1» w e) ∧ Sym.«행위자» w e x))
     --| 면제: 인사위승인 (x 가 단서 조건(교육공무원법·사립학교법 인사위원회의 승인)을 받음)
@@ -3703,7 +3692,7 @@ def A34_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 입학사정관 (x 는 학생선발 업무를 전담하는 교원 또는 직원 (입학사정관))
     subject := fun w (x, e, l) => («입학사정관» w x)
     --| 조건: 퇴직 (사건 e 가 개체 x 의 퇴직), 3년이내 (사건 e 가 기산일 이후 3년 이내에 일어남)
-    cond := fun w (x, e, l) => ((«퇴직» w l x) ∧ («3년이내» w l e))
+    cond := fun w (x, e, l) => ((«퇴직» w l x) ∧ (Quantity.span .le ({ years := 3 }) w l e))
     --| 행위: 업체설립 (사건 e 가 입시상담 전문 업체의 설립 행위), 업체취업 (사건 e 가 입시상담 전문 업체에의 취업 행위)
     act := fun w (x, e, l) => (∃ e : Entity, (((«업체설립/1» w e) ∨ («업체취업/1» w e)) ∧ Sym.«행위자» w e x))
     --| 면제: 인사위승인 (x 가 단서 조건(교육공무원법·사립학교법 인사위원회의 승인)을 받음)
@@ -4233,7 +4222,7 @@ def A46.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관)
     subject := fun w (x, y, e0, a) => («교육부장관» w x)
     --| 조건: 교육대학 (x 는 교육대학이다), 사범대학 (x 는 대학의 사범대학), 종합교원양성대학 (x 는 종합교원양성대학), 신청 (x 는 법원에 대한 신청), 신청요건충족 (신청 a 가 제2항 각 호의 요건을 갖추었다), 충족 (x 가 s 를 충족한다)
-    cond := fun w (x, y, e0, a) => (((«교육대학» w y) ∨ («사범대학» w y) ∨ («종합교원양성대학» w y)) ∧ («신청» w a) ∧ Sym.«행위자» w a y ∧ (Sym.evaluative2 "다음 각 호의 요건을 갖추어 신청한 경우" "L000899.A46.P2" w a e0) ∧ (∀ z : Entity, (((«요건» w z) ∧ («제2항각호» w z e0)) → («충족» w y z))))
+    cond := fun w (x, y, e0, a) => (((«교육대학» w y) ∨ («사범대학» w y) ∨ («종합교원양성대학» w y)) ∧ («신청» w a) ∧ Sym.«행위자» w a y ∧ (Sym.evaluative2 "다음 각 호의 요건을 갖추어 신청한 경우" "L000899.A46.P2" w a e0) ∧ (∀ z : Entity, (((«요건» w z) ∧ («□각호» (.ref "L000899.A46.P2") w z e0)) → («충족» w y z))))
     --| 행위: 설치인가 (e 는 설치를 인가하는 행위), 임시교원양성기관설치인가신청 (신청 x 가 임시교원 양성기관 설치 인가 신청이다)
     act := fun w (x, y, e0, a) => (∃ e c : Entity, ((«설치인가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («임시교원양성기관설치인가신청» w c a))) }
 
@@ -4408,7 +4397,7 @@ def A50_3.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 전문대학 (x 는 전문대학이다)
     subject := fun w (x, y, k) => («전문대학» w x)
     --| 조건: 전문대학학과 (k 는 전문대학에 개설된 학과), 학칙4년과정이수 (사람 y 가 학과 k 의 학칙 4년 과정을 이수하다)
-    cond := fun w (x, y, k) => ((«전문대학학과» w k) ∧ («학칙4년과정이수» w y k))
+    cond := fun w (x, y, k) => ((«전문대학학과» w k) ∧ («학칙□과정이수» (.period { years := 4 }) w y k))
     --| 행위: 학사학위수여 (사람 y 에게 학사학위 e 를 수여하다)
     act := fun w (x, y, k) => (∃ e : Entity, ((«학사학위수여/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 
@@ -4429,7 +4418,7 @@ def A50_4.N3 : NormB (Entity) :=
   { src := "L000899.A50_4.P3"
     kind := .constitutive
     --| 주체: 제1항전문기술석사과정입학가능 (x 는 제1항 과정에 입학할 수 있는 사람)
-    subject := fun w x => (∃ p : Entity, («제1항전문기술석사과정입학가능» w x))
+    subject := fun w x => (∃ p : Entity, («□전문기술석사과정입학가능» (.ref "L000899.A50_4.P1") w x))
     --| 조건: 학사학위보유 (x 는 학사학위를 가지고 있는 사람), 동등수준학력 (x 는 석사학위와 같은 수준의 학력이 있다고 인정된다), 재직경력 (사람 x 가 관련 분야에서 재직한 경력이 있음)
     cond := fun w x => (((«학사학위보유» w x) ∨ («동등수준학력» w x)) ∧ («재직경력/1» w x))
     --| 행위: -
@@ -4491,7 +4480,7 @@ def A53.N2 : NormB (Entity) :=
     --| 조건: 전문학사학위과정 (x 는 전문학사학위과정)
     cond := fun w x => («전문학사학위과정» w x)
     --| 행위: 수업연한기간 (c 는 과정 x 의 수업연한 기간이다)
-    act := fun w x => (∃ auto32 : Entity, ((«2년» w auto32) ∧ («수업연한기간» w x auto32))) }
+    act := fun w x => (∃ auto32 : Entity, ((Quantity.denotes w auto32 (.period { years := 2 })) ∧ («수업연한기간» w x auto32))) }
 
 --| 고등교육법 · L000899.A53.P2 · 규범 N3 (constitutive)
 def A53.N3 : NormB (Entity) :=
@@ -4502,7 +4491,7 @@ def A53.N3 : NormB (Entity) :=
     --| 조건: 학사학위과정 (c 는 원격대학 x 의 학사학위과정)
     cond := fun w x => («학사학위과정/1» w x)
     --| 행위: 수업연한기간 (c 는 과정 x 의 수업연한 기간이다)
-    act := fun w x => (∃ auto33 : Entity, ((«4년» w auto33) ∧ («수업연한기간» w x auto33))) }
+    act := fun w x => (∃ auto33 : Entity, ((Quantity.denotes w auto33 (.period { years := 4 })) ∧ («수업연한기간» w x auto33))) }
 
 --| 고등교육법 · L000899.A53.P3 · 규범 N4 (permission)
 --| 제2항 수업연한 대상
@@ -4651,7 +4640,7 @@ def A56.N2 : NormB (Entity) :=
     --| 조건: 제1항과정 (c 는 제1항에 따른 각 과정이다)
     cond := fun w c => («제1항과정» w c)
     --| 행위: 수업연한2년 (과정 c 의 수업연한은 2년이다)
-    act := fun w c => (∃ auto34 : Entity, ((«수2» w auto34) ∧ («수업연한2년» w c auto34))) }
+    act := fun w c => (∃ auto34 : Entity, ((«수2» w auto34) ∧ («수업연한□» (.period { years := 2 }) w c auto34))) }
 
 --| 고등교육법 · L000899.A57.P1 · 규범 N1 (constitutive)
 --| 입학할 수 있는 사람의 자격 요건을 정하는 정의 규정
@@ -5212,7 +5201,7 @@ def A59_7.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: -
-    act := fun w y => (∃ auto41 : Entity, ((«2년» w auto41) ∧ («임기» w y auto41))) }
+    act := fun w y => (∃ auto41 : Entity, ((Quantity.denotes w auto41 (.period { years := 2 })) ∧ («임기» w y auto41))) }
 
 --| 고등교육법 · L000899.A59_7.P7 · 규범 N8 (power)
 --| 재적·출석 과반수 기준은 ot 수치로 별도 기록
@@ -5344,7 +5333,7 @@ def A59_10.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신청내용통보 (사건 e 로 교육부장관이 신청 내용 c 를 관계 행정기관장에게 통보한다)
     cond := fun w (z, c, e) => («신청내용통보» w e c)
     --| 행위: 검토 (사건 e 로 관계 행정기관장이 신청 내용 c 를 검토한다), 회신 (사건 e 로 x 가 결과 c 를 교육부장관에게 문서로 회신한다), 교육부장관 (x 는 교육부장관)
-    act := fun w (z, c, e) => ((«검토» w e c) ∧ (∃ r : Entity, ((«회신/1» w r) ∧ Sym.«행위자» w r z ∧ (∃ auto44 : Entity, ((«교육부장관» w auto44) ∧ Sym.«상대방» w r auto44)) ∧ Sym.«내용» w r c ∧ («기한30일이내» w e r)))) }
+    act := fun w (z, c, e) => ((«검토» w e c) ∧ (∃ r : Entity, ((«회신/1» w r) ∧ Sym.«행위자» w r z ∧ (∃ auto44 : Entity, ((«교육부장관» w auto44) ∧ Sym.«상대방» w r auto44)) ∧ Sym.«내용» w r c ∧ (Quantity.span .le ({ days := 30 }) w e r)))) }
 
 --| 고등교육법 · L000899.A59_10.P3 · 규범 N4 (declaration)
 --| 단서: 90일 이내 회신 의무가 여전히 있음
@@ -5358,7 +5347,7 @@ def A59_10.N4 : NormB (Entity × Entity) :=
     --| 행위: -
     act := fun w (x, e) => («회신기간제외» w e)
     --| 면제: -
-    exempt := fun w (x, e) => ¬ («90일이내회신» w x) }
+    exempt := fun w (x, e) => ¬ («□회신» (.bound .le (.period { days := 90 })) w x) }
 
 --| 고등교육법 · L000899.A59_10.P4 · 규범 N5 (obligation)
 def A59_10.N5 : NormB (Entity × Entity) :=

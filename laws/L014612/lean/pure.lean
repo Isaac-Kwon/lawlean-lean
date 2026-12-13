@@ -489,42 +489,48 @@ def A17.P1 : SanctionB :=
     subject := fun w x => (∃ b : Entity, ((Saram w b) ∧ Sym.Actor w b x))
     trigger := fun w x => (∃ a k : Entity, (Sym.NormB.violatedBy A5.N1 w (x, k, a)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A17.P2.I1 : SanctionB :=
   { src := "L014612.A17.P2.I1", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∃ b : Entity, ((Saram w b) ∧ Sym.Actor w b x))
     trigger := fun w x => (∃ a k : Entity, (Sym.NormB.violatedBy A5.N1 w (x, k, a)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A17.P2.I2 : SanctionB :=
   { src := "L014612.A17.P2.I2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∃ b : Entity, ((Saram w b) ∧ Sym.Actor w b x))
     trigger := fun w x => (∃ a k : Entity, (Sym.NormB.violatedBy A5.N2 w (x, k, a)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A18.P1.I1 : SanctionB :=
   { src := "L014612.A18.P1.I1", sort := "과태료", imposer := "농림축산식품부장관|시ㆍ도지사|시장ㆍ군수ㆍ구청장", mandatory := true
     subject := fun w x => (Siseolseolchiunyeong w x)
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A9.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 def A18.P2.I1 : SanctionB :=
   { src := "L014612.A18.P2.I1", sort := "과태료", imposer := "농림축산식품부장관|시ㆍ도지사|시장ㆍ군수ㆍ구청장", mandatory := true
     subject := fun w x => (Jaryojechulgeobu w x)
     trigger := fun w x => (OT.evaluative "정당한 사유" "L014612.A18.P2" w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 def A18.P2.I2 : SanctionB :=
   { src := "L014612.A18.P2.I2", sort := "과태료", imposer := "농림축산식품부장관|시ㆍ도지사|시장ㆍ군수ㆍ구청장", mandatory := true
     subject := fun w x => (Chulipjosabanghae w x)
     trigger := fun w x => (OT.evaluative "정당한 사유" "L014612.A18.P2" w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 def A16 : Deeming :=
   { src := "L014612.A16"

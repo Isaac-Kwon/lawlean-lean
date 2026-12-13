@@ -44,6 +44,8 @@ opaque «충분» : World → Entity → Entity → Prop
 opaque «해외자산목적» : World → Entity → Prop
 opaque «회계처리» : World → Entity → Prop
 
+opaque «사업□» : Quantity.Value → World → Entity → Prop
+
 opaque «광산피해관리» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
@@ -132,8 +134,6 @@ opaque «관계기관» : World → Entity → Prop
 
 opaque «수익자» : World → Entity → Prop
 
-opaque «사업8조1항» : World → Entity → Prop
-
 opaque «경비부담방식» : World → Entity → Prop
 def «경비부담방식».delegated : Delegated Unit :=
   { src := "L014032.A9.P1", instrument := "대통령령", what := "경비 부담의 방법과 절차" }
@@ -141,8 +141,6 @@ def «경비부담방식».delegated : Delegated Unit :=
 opaque «산업통상부장관승인» : World → Entity → Entity → Prop
 
 opaque «수수료» : World → Entity → Entity → Prop
-
-opaque «사업8조» : World → Entity → Prop
 
 opaque «대통령» : World → Entity → Prop
 
@@ -474,7 +472,7 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공단 (x 는 한국광해광업공단(이하 공단))
     subject := fun w (x, k, c, y) => («공단» w x)
     --| 조건: 사업8조1항 (k 는 제8조제1항의 사업이다), 경비부담사업 (c 는 사업 k 를 하는 데 필요한 경비이다), 관계기관 (x 는 경비 부담이 관계되는 기관 또는 수익자), 수익자 (x 는 사업으로 이익을 얻는 자)
-    cond := fun w (x, k, c, y) => ((«사업8조1항» w k) ∧ («경비부담사업» w c k) ∧ ((«관계기관» w y) ∨ («수익자» w y)))
+    cond := fun w (x, k, c, y) => ((«사업□» (.ref "L014032.A8.P1") w k) ∧ («경비부담사업» w c k) ∧ ((«관계기관» w y) ∨ («수익자» w y)))
     --| 행위: 경비부담방식
     act := fun w (x, k, c, y) => (∃ e : Entity, ((«부담» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («경비부담방식» w x))) }
 
@@ -486,7 +484,7 @@ def A8.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공단 (x 는 한국광해광업공단(이하 공단))
     subject := fun w (x, k, a, c) => («공단» w x)
     --| 조건: 사업8조 (k 는 제8조의 사업이다), 산업통상부장관승인 (a 는 사업 k 에 관한 산업통상부장관의 승인이다)
-    cond := fun w (x, k, a, c) => ((«사업8조» w k) ∧ («산업통상부장관승인» w a k))
+    cond := fun w (x, k, a, c) => ((«사업□» (.ref "L014032.A8") w k) ∧ («산업통상부장관승인» w a k))
     --| 행위: 수수료 (c 는 사업 k 에 관해 징수되는 수수료이다)
     act := fun w (x, k, a, c) => (∃ e : Entity, ((«징수» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («수수료» w c k))) }
 
@@ -498,7 +496,7 @@ def A9.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공단 (x 는 한국광해광업공단(이하 공단))
     subject := fun w (x, k, c, y) => («공단» w x)
     --| 조건: 사업8조1항 (k 는 제8조제1항의 사업이다), 경비부담사업 (c 는 사업 k 를 하는 데 필요한 경비이다), 관계기관 (x 는 경비 부담이 관계되는 기관 또는 수익자), 수익자 (x 는 사업으로 이익을 얻는 자)
-    cond := fun w (x, k, c, y) => (((«사업8조1항» w k) ∧ («경비부담사업» w c k) ∧ («관계기관» w y)) ∨ («수익자» w y))
+    cond := fun w (x, k, c, y) => (((«사업□» (.ref "L014032.A8.P1") w k) ∧ («경비부담사업» w c k) ∧ («관계기관» w y)) ∨ («수익자» w y))
     --| 행위: 경비부담방식
     act := fun w (x, k, c, y) => (∃ e : Entity, ((«부담» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («경비부담방식» w x))) }
 
@@ -510,7 +508,7 @@ def A9.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공단 (x 는 한국광해광업공단(이하 공단))
     subject := fun w (x, k, a, c) => («공단» w x)
     --| 조건: 사업8조 (k 는 제8조의 사업이다), 산업통상부장관승인 (a 는 사업 k 에 관한 산업통상부장관의 승인이다)
-    cond := fun w (x, k, a, c) => ((«사업8조» w k) ∧ («산업통상부장관승인» w a k))
+    cond := fun w (x, k, a, c) => ((«사업□» (.ref "L014032.A8") w k) ∧ («산업통상부장관승인» w a k))
     --| 행위: 수수료 (c 는 사업 k 에 관해 징수되는 수수료이다)
     act := fun w (x, k, a, c) => (∃ e : Entity, ((«징수» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («수수료» w c k))) }
 
@@ -821,6 +819,7 @@ def A22.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∀ x i : Entity, ((«임직원» w x) ∧ («직무상알게됨» w x i) ∧ («비밀» w i) ∧ ((∃ e : Entity, ((«누설» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) ∨ (∃ e : Entity, ((«도용» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)))))
     capOk := fun w x m => ((∃ y : Entity, ((«징역» w y) ∧ («징역형» w y) ∧ («처함» w x y))) → m ≤ 0) ∧ ((∃ y : Entity, ((«벌금» w y) ∧ («벌금형» w y) ∧ («처함» w x y))) → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 end Lawlean.Sym.L014032

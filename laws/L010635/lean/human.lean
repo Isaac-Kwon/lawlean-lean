@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010635
 open Lawlean Lawlean.Sym
 
-opaque «6개월이내» : World → Entity → Prop
 opaque «개별이용자정보/1» : World → Entity → Prop
 opaque «개인정보» : World → Entity → Prop
 opaque «경비지원/1» : World → Entity → Prop
@@ -41,8 +40,6 @@ opaque «이용자불만» : World → Entity → Prop
 opaque «인터넷멀티미디어방송제공사업자격» : World → Entity → Prop
 opaque «임원» : World → Entity → Prop
 opaque «장애인편의제공/1» : World → Entity → Prop
-opaque «제17조위반» : World → Entity → Prop
-opaque «제2항각호해당자» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제기» : World → Entity → Entity → Prop
 opaque «제출» : World → Entity → Prop
@@ -57,6 +54,12 @@ opaque «통보/1» : World → Entity → Prop
 opaque «평가/1» : World → Entity → Prop
 opaque «해당» : World → Entity → Entity → Prop
 opaque «허가받음/1» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□각호해당자» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반/1.1» : Quantity.Value → World → Entity → Prop
+opaque «허가취소후□미경과» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -210,8 +213,6 @@ opaque «국가지자체» : World → Entity → Prop
 
 opaque «주식지분소유초과법인» : World → Entity → Prop
 
-opaque «허가취소후3년미경과» : World → Entity → Prop
-
 opaque «임원결격» : World → Entity → Prop
 
 opaque «대표자결격» : World → Entity → Prop
@@ -277,10 +278,6 @@ opaque «외국계최대주주법인» : World → Entity → Entity → Prop
 opaque «주식지분소유» : World → Entity → Entity → Prop
 
 opaque «합산소유» : World → Entity → Entity → Entity → Prop
-
-opaque «49퍼센트초과» : World → Entity → Entity → Prop
-
-opaque «20퍼센트초과» : World → Entity → Entity → Prop
 
 opaque «종합보도편성사업자» : World → Entity → Prop
 
@@ -530,8 +527,6 @@ opaque «허가취소» : World → Entity → Entity → Prop
 
 opaque «사업정지» : World → Entity → Entity → Prop
 
-opaque «제24조위반» : World → Entity → Entity → Prop
-
 opaque «불편우려» : World → Entity → Entity → Prop
 
 opaque «과징금부과» : World → Entity → Entity → Entity → Prop
@@ -551,8 +546,6 @@ def «과징금종별금액».delegated : Delegated Unit :=
   { src := "L010635.A25.P3", instrument := "대통령령", what := "제1항 과징금 부과 위반행위의 종별과 과징금 금액 등 필요 사항" }
 
 opaque «방송미디어통신위원회» : World → Entity → Prop
-
-opaque «100분의3이하» : World → Entity → Entity → Prop
 
 opaque «계약» : World → Entity → Prop
 
@@ -773,7 +766,7 @@ def A7.N1 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («인터넷멀티미디어방송제공사업자격» w x)
     --| 조건: 국가지자체 (x 는 국가 또는 지방자치단체), 주식지분소유초과법인 (x 는 제8조·제9조의 소유 제한을 초과한 법인), 허가취소후3년미경과 (x 는 제24조제1항에 따라 허가가 취소된 후 3년이 지나지 아니한 자)
-    cond := fun w x => ((«국가지자체» w x) ∨ («주식지분소유초과법인» w x) ∨ («허가취소후3년미경과» w x))
+    cond := fun w x => ((«국가지자체» w x) ∨ («주식지분소유초과법인» w x) ∨ («허가취소후□미경과» (.period { years := 3 }) w x))
     --| 행위: 인터넷멀티미디어방송제공사업 (x 는 인터넷 멀티미디어 방송 제공사업)
     act := fun w x => («인터넷멀티미디어방송제공사업» w x) }
 
@@ -846,7 +839,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, z) => True
     --| 행위: 합산소유 (x 와 z 가 합산하여 사업자 y 의 주식 또는 지분을 소유함), 49퍼센트초과 (x 의 합산 소유 비율이 y 의 총 발행주식 또는 지분의 100분의 49를 초과함)
-    act := fun w (x, y, z) => (∃ z : Entity, ((«합산소유» w x z y) ∧ («49퍼센트초과» w x y))) }
+    act := fun w (x, y, z) => (∃ z : Entity, ((«합산소유» w x z y) ∧ («□» (.bound .gt (.ratio (mkRat 49 100))) w x y))) }
 
 --| 인터넷 멀티미디어 방송사업법 · L010635.A9.P2 · 규범 N2 (prohibition)
 --| 단서는 제3호 요건을 갖춘 법인에 대해 같은 호 해당으로 보지 않음; 면제 조건 중 자유무역협정 요건은 원문 불확정 표현으로 남김
@@ -858,7 +851,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, z) => True
     --| 행위: 합산소유 (x 와 z 가 합산하여 사업자 y 의 주식 또는 지분을 소유함), 49퍼센트초과 (x 의 합산 소유 비율이 y 의 총 발행주식 또는 지분의 100분의 49를 초과함)
-    act := fun w (x, y, z) => (∃ z : Entity, ((«합산소유» w x z y) ∧ («49퍼센트초과» w x y)))
+    act := fun w (x, y, z) => (∃ z : Entity, ((«합산소유» w x z y) ∧ («□» (.bound .gt (.ratio (mkRat 49 100))) w x y)))
     --| 면제: 종합보도편성사업자 (x 는 종합편성 또는 보도에 관한 전문편성을 행하는 인터넷 멀티미디어 방송 콘텐츠사업자), 자유무역협정상대국 (x 는 방송미디어통신위원회가 고시한 자유무역협정 체결 상대국의 정부·단체 또는 외국인), 자유무역협정요건충족 (x 가 자유무역협정 상대국 등 단서의 요건을 충족함 (불확정))
     exempt := fun w (x, y, z) => ((«종합보도편성사업자» w y) ∨ ((«자유무역협정상대국» w x) ∧ (OT.evaluative "자유무역협정 체결 상대국 요건 충족 여부" "L010635.A9.P2" w x))) }
 
@@ -868,11 +861,11 @@ def A9.N3 : NormB (Entity × Entity) :=
   { src := "L010635.A9.P3"
     kind := .prohibition
     --| 주체: -
-    subject := fun w (x, y) => (∃ b : Entity, ((«제2항각호해당자» w b) ∧ («해당» w x b)))
+    subject := fun w (x, y) => (∃ b : Entity, ((«□각호해당자» (.ref "L010635.A9.P2") w b) ∧ («해당» w x b)))
     --| 조건: 종합보도편성사업자 (x 는 종합편성 또는 보도에 관한 전문편성을 행하는 인터넷 멀티미디어 방송 콘텐츠사업자)
     cond := fun w (x, y) => («종합보도편성사업자» w y)
     --| 행위: 20퍼센트초과 (x 의 소유 비율이 y 의 총 발행주식 또는 지분의 100분의 20을 초과함)
-    act := fun w (x, y) => («20퍼센트초과» w x y) }
+    act := fun w (x, y) => («□» (.bound .gt (.ratio (mkRat 20 100))) w x y) }
 
 --| 인터넷 멀티미디어 방송사업법 · L010635.A10.P1 · 규범 N1 (prohibition)
 --| 위반 주체와 원인 제공자 모두 수범자로 본다
@@ -955,7 +948,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 방송미디어통신위원회 (x 는 방송미디어통신위원회)
     subject := fun w (x, y, t) => («방송미디어통신위원회» w x)
     --| 조건: 인터넷멀티미디어방송제공사업자 (x 는 인터넷 멀티미디어 방송 제공사업자), 위반상태 (사업자 x 가 제13조제1항을 위반하게 된 상태 e), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, y, t) => (∃ e : Entity, ((«인터넷멀티미디어방송제공사업자» w y) ∧ («위반상태» w e y) ∧ («기간» w t) ∧ («6개월이내» w t)))
+    cond := fun w (x, y, t) => (∃ e : Entity, ((«인터넷멀티미디어방송제공사업자» w y) ∧ («위반상태» w e y) ∧ («기간» w t) ∧ (Quantity.denotes w t (.bound .le (.period { months := 6 })))))
     --| 행위: 시정명령기간 (방송미디어통신위원회 x 가 사업자 y 에 기간 z 를 정하여 시정을 명함)
     act := fun w (x, y, t) => («시정명령기간» w x y t) }
 
@@ -1342,9 +1335,9 @@ def A25.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 방송미디어통신위원회 (x 는 방송미디어통신위원회)
     subject := fun w (e, x, m, c) => («방송미디어통신위원회» w e)
     --| 조건: 방송사업자 (x 는 인터넷 멀티미디어 방송 제공사업자), 제24조위반 (사업자 x 가 제24조제1항 각 호 중 하나에 해당하는 사유 c), 불편우려 (처분 c 가 이용자 등에게 심한 불편 또는 공익 해할 우려를 주는 경우), 사업정지 (c 는 사업자 x 에 대한 사업 정지 처분), 허가취소 (c 는 사업자 x 에 대한 허가 취소 처분)
-    cond := fun w (e, x, m, c) => ((«방송사업자» w x) ∧ («제24조위반» w x c) ∧ ((«불편우려/1» w c) ∨ (∃ y : Entity, ((«사업정지» w c x) ∨ («허가취소» w c x)))))
+    cond := fun w (e, x, m, c) => ((«방송사업자» w x) ∧ («□위반» (.ref "L010635.A24") w x c) ∧ ((«불편우려/1» w c) ∨ (∃ y : Entity, ((«사업정지» w c x) ∨ («허가취소» w c x)))))
     --| 행위: 과징금부과 (방송미디어통신위원회가 사업자 x 에게 금액 m 의 과징금을 부과하는 처분 e), 100분의3이하 (m 이 매출액의 100분의 3 이하임), 이익규모 (위반행위로 취득한 이익의 규모 c)
-    act := fun w (e, x, m, c) => (∃ e : Entity, ((«과징금부과» w e x m) ∧ («100분의3이하» w m x) ∧ («이익규모» w c m))) }
+    act := fun w (e, x, m, c) => (∃ e : Entity, ((«과징금부과» w e x m) ∧ («□» (.bound .le (.ratio (mkRat 3 100))) w m x) ∧ («이익규모» w c m))) }
 
 --| 인터넷 멀티미디어 방송사업법 · L010635.A25.P2 · 규범 N2 (obligation)
 --| 징수 주체 방송미디어통신위원회 암묵 결속
@@ -1366,11 +1359,11 @@ def A26.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 방송미디어통신위원회 (x 는 방송미디어통신위원회)
     subject := fun w (x, i, k) => («방송미디어통신위원회» w x)
     --| 조건: 시정명령대상 (x 는 이 법에 따라 시정명령을 받을 수 있는 인터넷 멀티미디어 방송사업자), 업무처리절차저해 (e 는 업무처리절차가 이용자 이익을 현저히 저해한다고 인정되는 상황), 조치미실시 (x 가 사고로 인한 제공 지장에 필요한 조치를 신속하게 실시하지 아니함), 법명령위반 (x 가 이 법 또는 이 법에 따른 명령을 위반함)
-    cond := fun w (x, i, k) => ((«시정명령대상» w i) ∧ ((Sym.evaluative2 "현저히 이용자의 이익을 저해한다고 인정되는" "L010635.A26.P1.I1" w k i) ∨ («조치미실시» w k i) ∨ («법명령위반» w k i)) ∧ ¬ («제17조위반» w i))
+    cond := fun w (x, i, k) => ((«시정명령대상» w i) ∧ ((Sym.evaluative2 "현저히 이용자의 이익을 저해한다고 인정되는" "L010635.A26.P1.I1" w k i) ∨ («조치미실시» w k i) ∨ («법명령위반» w k i)) ∧ ¬ («□위반/1.1» (.ref "L010635.A17") w i))
     --| 행위: 명령 (x 는 명령 (재판장·수명법관 등의 재판))
     act := fun w (x, i, k) => (∃ e : Entity, ((«명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«대상» w e k))
     --| 면제: -
-    exempt := fun w (x, i, k) => («제17조위반» w i) }
+    exempt := fun w (x, i, k) => («□위반/1.1» (.ref "L010635.A17") w i) }
 
 --| 인터넷 멀티미디어 방송사업법 · L010635.A26.P2 · 규범 N2 (power)
 --| 허가 없는 경영을 조건으로 함; cond 의 허가받음 부정은 '허가를 받지 아니하고' 의 표현
@@ -1404,7 +1397,7 @@ def A26.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 방송미디어통신위원회 (x 는 방송미디어통신위원회)
     subject := fun w (x, i, k) => («방송미디어통신위원회» w x)
     --| 조건: 위반행위 (x 가 제17조제1항 위반행위를 함(사업자 i 에 대해))
-    cond := fun w (x, i, k) => ((«위반행위» w k i) ∧ («제17조위반» w i))
+    cond := fun w (x, i, k) => ((«위반행위» w k i) ∧ («□위반/1.1» (.ref "L010635.A17") w i))
     --| 행위: 명령 (x 는 명령 (재판장·수명법관 등의 재판)), 시정조치 (k 는 위반행위의 중지·이용약관 변경·계약조항 삭제 등 시정에 필요한 조치)
     act := fun w (x, i, k) => (∃ e : Entity, ((«명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ (Sym.«대상» w e k ∧ («시정조치/1» w k)))) }
 

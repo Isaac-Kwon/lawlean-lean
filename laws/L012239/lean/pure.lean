@@ -26,7 +26,6 @@ opaque Unyeongpyeonggagijun : World → Entity → Prop
 opaque Ibeop : World → Entity → Prop
 opaque Iwol4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Jeopsu1 : World → Entity → Prop
-opaque Jugi5nyeon : World → Entity → Prop
 opaque Chaip1 : World → Entity → Prop
 opaque Chulyeonttoneunbojo1 : World → Entity → Prop
 opaque Chungdang4 : World → Entity → Entity → Entity → Entity → Prop
@@ -40,6 +39,8 @@ opaque Hyeopryeok1 : World → Entity → Prop
 opaque Hyeopyakchegyeol1 : World → Entity → Prop
 opaque Hwaldong : World → Entity → Prop
 opaque Hyoyuljeokunyeong : World → Entity → Prop
+
+opaque JugiQ : Quantity.Value → World → Entity → Prop
 
 opaque Jugwon : World → Entity → Prop
 
@@ -493,7 +494,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L012239.A4.P1"
     kind := .obligation
     subject := fun w (x, e, y) => (Gihueneojihwangyeongbujanggwan w x)
-    cond := fun w (x, e, y) => (∃ z : Entity, ((Saengmuljawongwan w z) ∧ (Hyoyuljeokunyeong w z) ∧ (Jugi5nyeon w e)))
+    cond := fun w (x, e, y) => (∃ z : Entity, ((Saengmuljawongwan w z) ∧ (Hyoyuljeokunyeong w z) ∧ (JugiQ (.period { years := 5 }) w e)))
     act := fun w (x, e, y) => (∃ e : Entity, ((Surip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ (Saengmuljawongwangibongyehoek w y))) }
 
 def A4.N2 : NormB (Entity × Entity) :=
@@ -898,14 +899,16 @@ def A33.P1.I1 : SanctionB :=
     subject := fun w x => (Geomsageobu w x)
     trigger := fun w x => (Geomsageobu w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A33.P1.I2 : SanctionB :=
   { src := "L012239.A33.P1.I2", sort := "과태료", imposer := "기후에너지환경부장관", mandatory := true
     subject := fun w x => (Myeongchingsayong w x)
     trigger := fun w x => (Myeongchingsayong w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A31 : Deeming :=
   { src := "L012239.A31"

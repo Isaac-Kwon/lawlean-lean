@@ -37,12 +37,10 @@ opaque «외국차입/1» : World → Entity → Prop
 opaque «요청» : World → Entity → Entity → Prop
 opaque «우선공급/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «우선매입/1» : World → Entity → Prop
-opaque «원금5년» : World → Entity → Prop
 opaque «의결/1» : World → Entity → Prop
 opaque «의뢰자» : World → Entity → Entity → Prop
 opaque «이사회/1» : World → Entity → Prop
 opaque «이사회의결» : World → Entity → Prop
-opaque «이자3년» : World → Entity → Prop
 opaque «임대/1» : World → Entity → Prop
 opaque «임명/1» : World → Entity → Prop
 opaque «임직원/1» : World → Entity → Prop
@@ -54,6 +52,10 @@ opaque «징계처분/1» : World → Entity → Prop
 opaque «토지매매관리» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «필요자금» : World → Entity → Entity → Prop
+
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «원금□» : Quantity.Value → World → Entity → Prop
+opaque «이자□» : Quantity.Value → World → Entity → Prop
 
 opaque «설립» : World → Entity → Prop
 
@@ -535,8 +537,6 @@ opaque «재물» : World → Entity → Prop
 
 opaque «재산상이익» : World → Entity → Prop
 
-opaque «제28조제2항죄» : World → Entity → Prop
-
 opaque «재산이익» : World → Entity → Prop
 
 opaque «가액» : World → Entity → Nat
@@ -722,7 +722,7 @@ def A10.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w c => True
     --| 행위: 소멸시효완성 (채권 c 의 소멸시효가 기간 d 경과로 완성됨)
-    act := fun w c => ((∃ auto1 : Entity, ((«원금5년» w auto1) ∧ («소멸시효완성» w c auto1))) ∧ (∃ auto2 : Entity, ((«이자3년» w auto2) ∧ («소멸시효완성» w c auto2)))) }
+    act := fun w c => ((∃ auto1 : Entity, ((«원금□» (.period { years := 5 }) w auto1) ∧ («소멸시효완성» w c auto1))) ∧ (∃ auto2 : Entity, ((«이자□» (.period { years := 3 }) w auto2) ∧ («소멸시효완성» w c auto2)))) }
 
 --| 한국토지주택공사법 · L010999.A10.P4 · 규범 N4 (declaration)
 def A10.N4 : NormB (Entity × Entity) :=
@@ -1231,7 +1231,7 @@ def A30.N1 : NormB (Entity × Entity) :=
   { src := "L010999.A30"
     kind := .obligation
     --| 주체: 제28조제2항죄 (x 는 제28조제2항의 죄를 범한 자)
-    subject := fun w (x, i) => («제28조제2항죄» w x)
+    subject := fun w (x, i) => («□죄» (.ref "L010999.A28.P2") w x)
     --| 조건: 재산이익 (재산상의 이익), 취득 (e 는 x 가 정보 c 를 취득하는 사건), 몰수불능 (몰수할 수 없는 사정)
     cond := fun w (x, i) => ((«재산이익» w i) ∧ («취득» w x i) ∧ ¬ (OT.evaluative "이를 몰수할 수 없을 때에는" "L010999.A30" w i))
     --| 행위: 몰수 (x 는 몰수 (부가형))

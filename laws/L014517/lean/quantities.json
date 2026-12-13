@@ -1,0 +1,30 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항부터제5항까지부합",
+   "owner": "A3.N6",
+   "src": "L014517.A3.P6",
+   "status": "typed",
+   "stem": "□부터□까지부합",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014517.A3.P1"
+    },
+    {
+     "t": "ref",
+     "uid": "L014517.A3.P5"
+    }
+   ]
+  }
+ ]
+}

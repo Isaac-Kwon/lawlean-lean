@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000667
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «개시/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «거래» : World → Entity → Entity → Prop
@@ -83,7 +82,6 @@ opaque «전» : World → Entity → Entity → Prop
 opaque «전임자잔여임기» : World → Entity → Prop
 opaque «전자문서» : World → Entity → Prop
 opaque «정하는내용» : World → Entity → Entity → Prop
-opaque «제8항위반» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제정개정» : World → Entity → Prop
 opaque «조정의뢰/1» : World → Entity → Prop
@@ -110,6 +108,11 @@ opaque «표준약관사용/1» : World → Entity → Prop
 opaque «표준약관표지사용/1» : World → Entity → Prop
 opaque «해당조항» : World → Entity → Entity → Prop
 opaque «협의회의결» : World → Entity → Prop
+
+opaque «□_□위반» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□내용» : Quantity.Value → World → Entity → Prop
+opaque «□부터□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -271,14 +274,6 @@ opaque «의사표시» : World → Entity → Prop
 
 opaque «의사표시관련약관» : World → Entity → Prop
 
-opaque «제1호내용» : World → Entity → Prop
-
-opaque «제2호내용» : World → Entity → Prop
-
-opaque «제3호내용» : World → Entity → Prop
-
-opaque «제4호내용» : World → Entity → Prop
-
 opaque «무효» : World → Entity → Prop
 
 opaque «관할» : World → Entity → Entity → Prop
@@ -352,8 +347,6 @@ opaque «통보» : World → Entity → Entity → Prop
 opaque «인가받은약관» : World → Entity → Prop
 
 opaque «행정관청작성약관» : World → Entity → Prop
-
-opaque «제6조_제14조위반» : World → Entity → Prop
 
 opaque «시정요청» : World → Entity → Entity → Prop
 
@@ -721,8 +714,6 @@ opaque «심사기구» : World → Entity → Prop
 
 opaque «기준적용» : World → Entity → Entity → Entity → Prop
 
-opaque «제6조부터제14조» : World → Entity → Prop
-
 opaque «약관심사업무» : World → Entity → Prop
 
 opaque «자문위원» : World → Entity → Prop
@@ -1011,11 +1002,11 @@ def A12.N1 : NormB (Entity × Entity) :=
     --| 주체: 약관 (계약의 한쪽 당사자가 여러 상대방과 계약하기 위해 미리 마련한 계약 내용)
     subject := fun w (x, c) => («약관» w x)
     --| 조건: 의사표시관련약관 (x 는 의사표시에 관하여 정하고 있는 약관 내용이다), 각호해당 (내용 x 가 호 y 에 해당한다), 제1호내용 (x 는 작위 또는 부작위가 있을 경우 고객의 의사표시가 표명되거나 표명되지 아니한 것으로 보는 내용이다), 제2호내용 (x 는 고객 의사표시의 형식이나 요건에 대하여 부당하게 엄격한 제한을 두는 내용이다), 제3호내용 (x 는 고객의 이익에 중대한 영향을 미치는 사업자의 의사표시가 상당한 이유 없이 고객에게 도달된 것으로 보는 내용이다), 제4호내용 (x 는 고객의 이익에 중대한 영향을 미치는 사업자의 의사표시 기한을 부당하게 길게 또는 불확정하게 정하는 내용이다)
-    cond := fun w (x, c) => ((«의사표시관련약관» w c) ∧ («정하는내용» w x c) ∧ (∃ j : Entity, ((«각호해당» w c j) ∧ ((«제1호내용» w j) ∨ («제2호내용» w j) ∨ («제3호내용» w j) ∨ («제4호내용» w j)))))
+    cond := fun w (x, c) => ((«의사표시관련약관» w c) ∧ («정하는내용» w x c) ∧ (∃ j : Entity, ((«각호해당» w c j) ∧ ((«□내용» (.ref "L000667.A12.I1") w j) ∨ («□내용» (.ref "L000667.A12.I2") w j) ∨ («□내용» (.ref "L000667.A12.I3") w j) ∨ («□내용» (.ref "L000667.A12.I4") w j)))))
     --| 행위: 무효조항 (x 는 제6조부터 제14조까지에 따라 무효인 약관 조항)
     act := fun w (x, c) => («무효조항» w x)
     --| 면제: 제1호내용 (x 는 작위 또는 부작위가 있을 경우 고객의 의사표시가 표명되거나 표명되지 아니한 것으로 보는 내용이다)
-    exempt := fun w (x, c) => (∃ e y : Entity, ((«제1호내용» w c) ∧ («고지» w e x y) ∧ («부득이사유» w y))) }
+    exempt := fun w (x, c) => (∃ e y : Entity, ((«□내용» (.ref "L000667.A12.I1") w c) ∧ («고지» w e x y) ∧ («부득이사유» w y))) }
 
 --| 약관의 규제에 관한 법률 · L000667.A14 · 규범 N1 (constitutive)
 def A14.N1 : NormB (Entity) :=
@@ -1110,7 +1101,7 @@ def A18.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공정거래위원회 (x 는 공정거래위원회)
     subject := fun w (x, i, k) => («공정거래위원회» w x)
     --| 조건: 행정관청작성약관 (x 는 행정관청이 작성한 약관이다), 인가받은약관 (x 는 행정관청의 인가를 받은 약관이다), 제6조_제14조위반 (x 는 제6조부터 제14조까지의 규정에 해당된다)
-    cond := fun w (x, i, k) => ((«행정관청작성약관» w i) ∨ ((«인가받은약관» w i) ∧ («제6조_제14조위반» w i) ∧ («인정» w x i)))
+    cond := fun w (x, i, k) => ((«행정관청작성약관» w i) ∨ ((«인가받은약관» w i) ∧ («□_□위반» (.ref "L000667.A6") (.ref "L000667.A14") w i) ∧ («인정» w x i)))
     --| 행위: 통보 (사건 e 로 개체 c 를 상대에게 알린다), 시정요청 (사건 e 로 행정관청에 시정 조치를 요청한다)
     act := fun w (x, i, k) => (∃ e c : Entity, ((«통보» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e k ∧ Sym.«내용» w e c ∧ Sym.«대상» w e i ∧ (∃ f : Entity, ((«시정요청» w f i) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f k ∧ Sym.«대상» w f i)))) }
 
@@ -1122,7 +1113,7 @@ def A18.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공정거래위원회 (x 는 공정거래위원회)
     subject := fun w (x, i, f) => («공정거래위원회» w x)
     --| 조건: 은행약관 (x 는 은행법에 따른 은행의 약관이다), 제6조_제14조위반 (x 는 제6조부터 제14조까지의 규정에 해당된다)
-    cond := fun w (x, i, f) => ((«은행약관» w i) ∧ («제6조_제14조위반» w i) ∧ («인정» w x i))
+    cond := fun w (x, i, f) => ((«은행약관» w i) ∧ («□_□위반» (.ref "L000667.A6") (.ref "L000667.A14") w i) ∧ («인정» w x i))
     --| 행위: 감독원통보 (사건 e 로 금융감독원에 사실 c 를 알린다), 시정권고 (사건 e 가 사업자 y 에게 불공정약관조항의 시정 조치를 권고한다)
     act := fun w (x, i, f) => (∃ e c : Entity, ((«감독원통보» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ (∃ g : Entity, ((«시정권고» w g i) ∧ Sym.«행위자» w g x ∧ Sym.«대상» w g i)))) }
 
@@ -1281,7 +1272,7 @@ def A19_3.N10 : NormB (Entity × Entity) :=
     --| 주체: 사업자 (계약의 한쪽 당사자로서 약관을 제안하는 자)
     subject := fun w (x, c) => («사업자» w x)
     --| 조건: 표준약관표지사용 (x 가 약관 y 에 표준약관 표지를 사용한다)
-    cond := fun w (x, c) => ((«제8항위반» w x) ∧ («표준약관표지사용/1» w x))
+    cond := fun w (x, c) => ((«□위반» (.ref "L000667.A19_3.P8") w x) ∧ («표준약관표지사용/1» w x))
     --| 행위: 무효 (x (법률행위) 는 무효)
     act := fun w (x, c) => ((«무효» w c) ∧ («불리» w c)) }
 
@@ -1432,7 +1423,7 @@ def A24.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 연임 (x 가 임기 만료 후 y 기간 동안 다시 임기를 맡는다)
-    act := fun w x => (∃ auto6 : Entity, ((«3년» w auto6) ∧ («연임» w x auto6))) }
+    act := fun w x => (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 3 })) ∧ («연임» w x auto6))) }
 
 --| 약관의 규제에 관한 법률 · L000667.A24.P7 · 규범 N8 (obligation)
 def A24.N8 : NormB (Entity × Entity) :=
@@ -1916,7 +1907,7 @@ def A31.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 약관 (계약의 한쪽 당사자가 여러 상대방과 계약하기 위해 미리 마련한 계약 내용), 심사기구 (x 는 다른 법률에 따라 설치된 심사기구), 심사 (c 는 심사기구 x 가 심사한 약관), 인가 (c 는 행정관청 x 가 인가한 약관 대상)
     cond := fun w (x, y, e, c) => (((«약관» w y) ∧ (∃ z : Entity, ((«심사기구» w z) ∧ («심사» w z y)))) ∨ («인가» w x y))
     --| 행위: 기준적용 (사건 e: 행위자 x 가 조항집합 c(제6조~제14조)를 인가·심사의 기준으로 적용함), 제6조부터제14조 (x 는 제6조부터 제14조까지의 규정 집합)
-    act := fun w (x, y, e, c) => (∃ e c : Entity, ((«기준적용/2» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ («제6조부터제14조» w c))) }
+    act := fun w (x, y, e, c) => (∃ e c : Entity, ((«기준적용/2» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ («□부터□» (.ref "L000667.A6") (.ref "L000667.A14") w c))) }
 
 --| 약관의 규제에 관한 법률 · L000667.A31_2.P1 · 규범 N1 (permission)
 def A31_2.N1 : NormB (Entity × Entity × Entity) :=
@@ -1963,7 +1954,8 @@ def A32 : SanctionB :=
     --| 부과 요건: 명령대상 (x 는 제17조의2제2항에 따라 시정 명령을 받은 자), 명령불이행
     trigger := fun w x => ((«명령대상» w x) ∧ («명령불이행» w x))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 약관의 규제에 관한 법률 · L000667.A33 · 벌금 (필수, 법원)
 def A33.P1 : SanctionB :=

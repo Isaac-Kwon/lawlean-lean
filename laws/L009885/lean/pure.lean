@@ -88,6 +88,8 @@ opaque Haeje2 : World → Entity → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hwalyong : World → Entity → Entity → Prop
 
+opaque QButeoQKkaji : Quantity.Value → Quantity.Value → World → Entity → Prop
+
 opaque Yukseongjiwon : World → Entity → Entity → Prop
 
 opaque Mokjeok : World → Entity → Entity → Prop
@@ -219,8 +221,6 @@ opaque Jeokyongdaesang : World → Entity → Prop
 opaque Teukbyeolgyujeongjonjae : World → Entity → Prop
 
 opaque Jeokyongbeomwihanjeong : World → Entity → Entity → Prop
-
-opaque Je1jobuteoje9jokkaji : World → Entity → Prop
 
 opaque Gwangyegigwanjang : World → Entity → Prop
 
@@ -818,11 +818,11 @@ opaque Beolgeumhyeongbugwa : World → Entity → Entity → Prop
 
 opaque Beopinttoneungaein : World → Entity → Prop
 
-def Daejunggyotongsiseol : World → Entity → Prop :=
-  fun w x => ((Unhaengpilyosiseol w x) ∧ ((Beoseusiseol w x) ∨ (Dosicheoldosiseol w x) ∨ (Cheoldosiseol w x) ∨ (Hwanseungsiseol w x) ∨ (Yeogaekseonsiseol w x) ∨ (Daetongryeongryeongsiseol w x)))
-
 def Daejunggyotongsudan : World → Entity → Prop :=
   fun w x => ((Unsongsudan w x) ∧ (Noseonunhaeng w x) ∧ (Dasuunsong w x))
+
+def Daejunggyotongsiseol : World → Entity → Prop :=
+  fun w x => ((Unhaengpilyosiseol w x) ∧ ((Beoseusiseol w x) ∨ (Dosicheoldosiseol w x) ∨ (Cheoldosiseol w x) ∨ (Hwanseungsiseol w x) ∨ (Yeogaekseonsiseol w x) ∨ (Daetongryeongryeongsiseol w x)))
 
 def Daejunggyotong : World → Entity → Prop :=
   fun w x => ((Daejunggyotongsudan w x) ∨ (Daejunggyotongsiseol w x))
@@ -960,7 +960,7 @@ def A4_2.N1 : NormB (Entity × Entity) :=
   { src := "L009885.A4_2"
     kind := .declaration
     subject := fun w (x, y) => True
-    cond := fun w (x, y) => ((Jeokyongdaesang w x) ∧ ¬ (Teukbyeolgyujeongjonjae w x) ∧ (Je1jobuteoje9jokkaji w y))
+    cond := fun w (x, y) => ((Jeokyongdaesang w x) ∧ ¬ (Teukbyeolgyujeongjonjae w x) ∧ (QButeoQKkaji (.ref "L009885.A1") (.ref "L009885.A9") w y))
     act := fun w (x, y) => (Jeokyongbeomwihanjeong w x y) }
 
 def A5.N1 : NormB (Entity × Entity × Entity) :=

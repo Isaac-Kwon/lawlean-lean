@@ -1,0 +1,121 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 6,
+  "typed_denotes": 2,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "3년",
+   "owner": "A9.N8",
+   "src": "L014071.A9.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "3년",
+   "owner": "A9.N9",
+   "src": "L014071.A9.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따른변호사",
+   "owner": "A16.N2",
+   "src": "L014071.A16.P2",
+   "status": "typed",
+   "stem": "□에따른변호사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014071.A16.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "성폭력특례법제27조제2항부터제6항",
+   "owner": "A16.N2",
+   "ref": {
+    "art": 27,
+    "law_unresolved": true,
+    "para": 2
+   },
+   "src": "L014071.A16.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제34조업무",
+   "owner": "A35.N1",
+   "src": "L014071.A35",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014071.A34"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "출입국관리법25조의2적용",
+   "owner": "A43.N1",
+   "src": "L014071.A43",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001707.A25_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "출입국관리법46조의2적용",
+   "owner": "A43.N1",
+   "src": "L014071.A43",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001707.A46_2"
+    }
+   ]
+  }
+ ]
+}

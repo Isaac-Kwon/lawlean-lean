@@ -1,0 +1,105 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "index": 1,
+  "typed": 3,
+  "typed_denotes": 1,
+  "typed_generic": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A25.I1",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L010164.A25.I1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A9.N2",
+   "src": "L010164.A9.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A9.N8",
+   "src": "L010164.A9.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항기술개발",
+   "owner": "A12.N2",
+   "src": "L010164.A12.P2",
+   "status": "typed",
+   "stem": "□기술개발",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010164.A12.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항사업",
+   "owner": "A16_5.N2",
+   "src": "L010164.A16_5.P2",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010164.A16_5.P1"
+    }
+   ]
+  }
+ ]
+}

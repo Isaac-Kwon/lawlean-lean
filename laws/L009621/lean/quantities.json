@@ -1,0 +1,80 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 3,
+  "typed_denotes": 2,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제3항",
+   "owner": "A6_2.N6",
+   "src": "L009621.A6_2.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009621.A6_2.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수30",
+   "owner": "A19_9.N2",
+   "src": "L009621.A19_9.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "A19_9.N3",
+   "src": "L009621.A19_9.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2개월이내",
+   "owner": "A19_9.N6",
+   "src": "L009621.A19_9.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 2,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제22조의2제3호해당",
+   "owner": "A22_3.N1",
+   "src": "L009621.A22_3",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009621.A22_2.I3"
+    }
+   ]
+  }
+ ]
+}

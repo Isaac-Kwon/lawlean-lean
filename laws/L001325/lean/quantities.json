@@ -1,0 +1,121 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 5,
+  "typed_denotes": 1,
+  "typed_generic": 3,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "10년이상",
+   "owner": "A2.N3",
+   "src": "L001325.A2.P1.I2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년이상10년미만",
+   "owner": "A2.N5",
+   "src": "L001325.A2.P1.I3",
+   "status": "typed",
+   "stem": "□□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    },
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제16조지원",
+   "owner": "A4.N1",
+   "src": "L001325.A4.P1",
+   "status": "typed",
+   "stem": "□지원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001325.A16"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3년마다",
+   "owner": "A8.N1",
+   "src": "L001325.A8.P1",
+   "status": "typed",
+   "stem": "□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제42조제2항의료기관",
+   "owner": "A20.N1",
+   "ref": {
+    "art": 42,
+    "para": 2
+   },
+   "src": "L001325.A20.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항제2호해당",
+   "owner": "A25.N2",
+   "src": "L001325.A25.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001325.A25.P1.I2"
+    }
+   ]
+  }
+ ]
+}

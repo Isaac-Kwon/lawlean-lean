@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010916
 open Lawlean Lawlean.Sym
 
-opaque «3일전» : World → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
 opaque «검토/1» : World → Entity → Prop
 opaque «검토관련» : World → Entity → Prop
@@ -69,6 +68,9 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의요청» : World → Entity → Prop
 opaque «활용» : World → Entity → Entity → Prop
 opaque «활용가능여부/1» : World → Entity → Prop
+
+opaque «□기술기준제정» : Quantity.Value → World → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -295,8 +297,6 @@ opaque «기술기준제정» : World → Entity → Entity → Prop
 opaque «대통령령정함» : World → Entity → Prop
 def «대통령령정함».delegated : Delegated Unit :=
   { src := "L010916.A21.P3", instrument := "대통령령", what := "관리기관의 범위 및 기술기준 정함의 방법(바에 따라)" }
-
-opaque «제3항기술기준제정» : World → Entity → Prop
 
 opaque «사전협의» : World → Entity → Entity → Prop
 
@@ -1052,7 +1052,7 @@ def A8.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 특별사유없음 (특별한 사유가 없는 한)
     cond := fun w (x, y, e0) => (OT.evaluative "특별한 사유가 없는 한" "L010916.A8.P2" w x)
     --| 행위: 의견제시 (x 가 사건 e 로 의견을 제시함), 30일이내 (30일 이내)
-    act := fun w (x, y, e0) => (∃ e : Entity, ((«의견제시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Sym.timely "30일 이내" "L010916.A8.P2" w e0 e))) }
+    act := fun w (x, y, e0) => (∃ e : Entity, ((«의견제시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Quantity.span .le ({ days := 30 }) w e0 e))) }
 
 --| 국가공간정보 기본법 · L010916.A9.P1.I1 · 규범 N1 (permission)
 def A9.N1 : NormB (Entity × Entity) :=
@@ -1327,7 +1327,7 @@ def A21.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리기관장 (x 는 관리기관의 장)
     subject := fun w (x, t, y) => («관리기관장» w x)
     --| 조건: 제3항기술기준제정 (x 가 제3항에 따라 기술기준을 제정하려 한다)
-    cond := fun w (x, t, y) => («제3항기술기준제정» w x)
+    cond := fun w (x, t, y) => («□기술기준제정» (.ref "L010916.A21.P3") w x)
     --| 행위: 사전협의 (x 가 y(국토교통부장관)와 미리 협의한다), 국토교통부장관 (x 는 국토교통부장관)
     act := fun w (x, t, y) => (∃ e : Entity, ((«사전협의/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e y ∧ («국토교통부장관» w y))) }
 
@@ -1901,7 +1901,7 @@ def A35_5.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 조사하게함 (x 가 소속 공무원으로 하여금 y 에 관한 조사를 하게 한다)
     cond := fun w (x, i, k, a) => (∃ e : Entity, ((«조사하게함» w e i) ∧ Sym.«행위자» w e x))
     --| 행위: 계획알림 (사건 e 로 조사 계획 c 를 대상 y 에게 알린다)
-    act := fun w (x, i, k, a) => (∃ y : Entity, (∃ e c : Entity, ((«계획알림/2» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (∃ auto16 : Entity, ((«3일전» w auto16) ∧ («기한» w e auto16))))))
+    act := fun w (x, i, k, a) => (∃ y : Entity, (∃ e c : Entity, ((«계획알림/2» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (∃ auto16 : Entity, ((«□전» (.period { days := 3 }) w auto16) ∧ («기한» w e auto16))))))
     --| 면제: 긴급또는계획노출목적불달성 (긴급한 경우나 사전에 조사 계획이 알려지면 조사 목적을 달성할 수 없다고 인정하는 경우)
     exempt := fun w (x, i, k, a) => (∃ e : Entity, (OT.evaluative "긴급한 경우나 사전에 조사 계획이 알려지면 조사 목적을 달성할 수 없다고 인정하는 경우" "L010916.A35_5.P2" w e)) }
 

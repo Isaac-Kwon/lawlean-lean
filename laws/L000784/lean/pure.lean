@@ -52,6 +52,8 @@ opaque Heoga1 : World → Entity → Prop
 opaque Heogachwiso1 : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 
+opaque QSahangpoham : Quantity.Value → World → Entity → Prop
+
 opaque Bojonjiwon : World → Entity → Entity → Prop
 
 opaque Minjokmunhwayusan : World → Entity → Prop
@@ -167,8 +169,6 @@ opaque Heogabatayaham : World → Entity → Entity → Prop
 opaque Geonjomulhaengwi : World → Entity → Prop
 
 opaque Heogabateunsahangbyeongyeong : World → Entity → Entity → Prop
-
-opaque Je2hangsahangpoham : World → Entity → Prop
 
 opaque Heogahaengwi : World → Entity → Prop
 
@@ -375,8 +375,6 @@ opaque Beolgeum : World → Entity → Prop
 opaque Wibanhanja : World → Entity → Prop
 
 opaque Heogaeopihaengwi : World → Entity → Entity → Prop
-
-opaque Je15jowibanja : World → Entity → Prop
 
 def Jeonguidoensachal : World → Entity → Prop :=
   fun w x => (Jeontongsachal w x)
@@ -588,7 +586,7 @@ def A9_2.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L000784.A9_2.P3"
     kind := .obligation
     subject := fun w (x, p, c) => (SiDojisa w x)
-    cond := fun w (x, p, c) => ((Heogahaengwi w p) ∧ Sym.Actor w p x ∧ (Je2hangsahangpoham w p))
+    cond := fun w (x, p, c) => ((Heogahaengwi w p) ∧ Sym.Actor w p x ∧ (QSahangpoham (.ref "L000784.A9_2.P2") w p))
     act := fun w (x, p, c) => (∃ c : Entity, ((Gwangyegigwanhyeopui1 w c) ∧ Sym.Actor w c x ∧ Sym.Object w c p)) }
 
 def A9_2.N5 : NormB (Entity × Entity × Entity) :=

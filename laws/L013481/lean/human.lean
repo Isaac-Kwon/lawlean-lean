@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013481
 open Lawlean Lawlean.Sym
 
-opaque «15일이내» : World → Entity → Prop
-opaque «6개월이내양도» : World → Entity → Prop
 opaque «개수명령/1» : World → Entity → Prop
 opaque «검체» : World → Entity → Prop
 opaque «검체제공자» : World → Entity → Entity → Prop
@@ -61,7 +59,6 @@ opaque «위탁/3» : World → Entity → Entity → Entity → Prop
 opaque «임상성능시험용기기» : World → Entity → Prop
 opaque «임상성능시험하려는자» : World → Entity → Prop
 opaque «작성발급/1» : World → Entity → Prop
-opaque «제1항의시험» : World → Entity → Prop
 opaque «제조또는수입» : World → Entity → Entity → Entity → Prop
 opaque «제조또는수입/2» : World → Entity → Entity → Prop
 opaque «제조시설기준충족» : World → Entity → Prop
@@ -84,6 +81,10 @@ opaque «품목허가자료/1» : World → Entity → Prop
 opaque «해당» : World → Entity → Entity → Prop
 opaque «해당제품» : World → Entity → Entity → Prop
 opaque «형벌대상» : World → Entity → Prop
+
+opaque «□양도» : Quantity.Value → World → Entity → Prop
+opaque «□의시험» : Quantity.Value → World → Entity → Prop
+opaque «위반행위□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -557,8 +558,6 @@ opaque «관계공무원출입검사질문수거방해» : World → Entity → 
 
 opaque «명령미이행» : World → Entity → Prop
 
-opaque «위반행위제19조» : World → Entity → Prop
-
 opaque «법인» : World → Entity → Prop
 
 opaque «대리인» : World → Entity → Entity → Prop
@@ -709,7 +708,7 @@ def A7.N5 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, p) => («임상성능시험하려는자» w x)
     --| 조건: 임상성능시험 (c 는 검체를 분석하여 임상적·생리적·병리학적 상태와 관련된 결과를 확인하는 시험)
-    cond := fun w (x, p) => ((«임상성능시험» w p) ∧ («제1항의시험» w p))
+    cond := fun w (x, p) => ((«임상성능시험» w p) ∧ («□의시험» (.ref "L013481.A7.P1") w p))
     --| 행위: 시험기관지정 (x 는 제8조에 따라 지정된 임상적 성능시험기관), 기관외참여시험
     act := fun w (x, p) => (∃ e : Entity, (((«시험기관지정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («기관외참여시험» w p)) → («관리» w e x))) }
 
@@ -872,7 +871,7 @@ def A10.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 제조업변경허가신청 (x 는 제1항에 따른 제조업변경허가 신청이다)
     cond := fun w (y, a, z, e) => ((«제조업변경허가신청» w a) ∧ Sym.«행위자» w a z)
     --| 행위: 통지 (사건 e 에서 행위자가 상대방에게 허가 여부를 알린다), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (y, a, z, e) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e a ∧ (∃ auto3 : Entity, ((«15일이내» w auto3) ∧ («기한» w e auto3))))) }
+    act := fun w (y, a, z, e) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e a ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.bound .le (.period { days := 15 }))) ∧ («기한» w e auto3))))) }
 
 --| 체외진단의료기기법 · L013481.A13.I1 · 규범 N1 (obligation)
 --| 「의료기기법」 제20조 각 호 사항(제6호 제외)
@@ -1180,7 +1179,7 @@ def A18.N1 : NormB (Entity × Entity) :=
     --| 행위: 행정처분 (x 는 행정처분(허가 취소·업무정지·금지 등))
     act := fun w (x, i) => (∃ e : Entity, ((«행정처분» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: -
-    exempt := fun w (x, i) => ((«상속인승계» w i) ∧ («6개월이내양도» w i)) }
+    exempt := fun w (x, i) => ((«상속인승계» w i) ∧ («□양도» (.bound .le (.period { months := 6 })) w i)) }
 
 --| 체외진단의료기기법 · L013481.A19.P1 · 규범 N1 (permission)
 --| 제1호ㆍ제2호ㆍ제5호 해당 시 취소는 의무(obligation); 본 슬롯은 재량 허용만 기록. 위임 내용은 N3
@@ -1462,7 +1461,8 @@ def A31.I1 : SanctionB :=
     --| 부과 요건: 기재사항위반 (x 는 제13조부터 제15조까지에 따른 기재사항을 위반하여 적은 자)
     trigger := fun w x => («기재사항위반» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 체외진단의료기기법 · L013481.A31.I2 · 벌금 (필수, 법원)
 def A31.I2 : SanctionB :=
@@ -1472,7 +1472,8 @@ def A31.I2 : SanctionB :=
     --| 부과 요건: 관계공무원출입검사질문수거방해 (x 는 제16조제1항에 따른 관계 공무원의 출입·검사·질문 또는 수거를 거부·방해·기피한 자)
     trigger := fun w x => («관계공무원출입검사질문수거방해» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 체외진단의료기기법 · L013481.A31.I3 · 벌금 (필수, 법원)
 def A31.I3 : SanctionB :=
@@ -1482,17 +1483,19 @@ def A31.I3 : SanctionB :=
     --| 부과 요건: 명령미이행 (x 는 제17조 검사명령·제17조의2 개수명령·제18조 업무정지명령을 따르지 아니한 자)
     trigger := fun w x => («명령미이행» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 체외진단의료기기법 · L013481.A31.I4 · 벌금 (필수, 법원)
 def A31.I4 : SanctionB :=
   { src := "L013481.A31.I4", sort := "벌금", imposer := "법원", mandatory := true
     --| 주체: 위반행위제19조 (x 는 제19조제1항제1호 또는 제5호에 해당하는 위반행위를 한 자)
-    subject := fun w x => («위반행위제19조» w x)
+    subject := fun w x => («위반행위□» (.ref "L013481.A19") w x)
     --| 부과 요건: 위반행위제19조 (x 는 제19조제1항제1호 또는 제5호에 해당하는 위반행위를 한 자)
-    trigger := fun w x => («위반행위제19조» w x)
+    trigger := fun w x => («위반행위□» (.ref "L013481.A19") w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 체외진단의료기기법 · L013481.A27 · 간주 «공무원»
 def A27 : Deeming :=

@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011524
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «3월1일» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «결산결과생김» : World → Entity → Entity → Prop
 opaque «공고방법사항» : World → Entity → Prop
@@ -23,7 +20,6 @@ opaque «기간끝» : World → Entity → Entity → Prop
 opaque «기간시작» : World → Entity → Entity → Prop
 opaque «나머지잔존» : World → Entity → Prop
 opaque «노력/1» : World → Entity → Prop
-opaque «다음연도2월말일» : World → Entity → Prop
 opaque «매년» : World → Entity → Prop
 opaque «매회계연도시작전» : World → Entity → Prop
 opaque «명칭» : World → Entity → Prop
@@ -52,9 +48,6 @@ opaque «재산회계사항» : World → Entity → Prop
 opaque «전달» : World → Entity → Prop
 opaque «정관변경의결대상» : World → Entity → Prop
 opaque «정함/3» : World → Entity → Entity → Entity → Prop
-opaque «제1항제6호이사» : World → Entity → Prop
-opaque «제1항제7호이사» : World → Entity → Prop
-opaque «제1항제8호이사» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조성» : World → Entity → Prop
 opaque «주된사무소소재지» : World → Entity → Prop
@@ -72,6 +65,9 @@ opaque «해산합병사항» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «회부» : World → Entity → Prop
 opaque «회부사항/1» : World → Entity → Prop
+
+opaque «□이사» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Prop
 
 opaque «설립됨» : World → Entity → Prop
 
@@ -1024,7 +1020,7 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 이사 (x 는 법인 y 의 이사)
     subject := fun w (x, e, y) => («이사/1» w x)
     --| 조건: -
-    cond := fun w (x, e, y) => ((«제1항제6호이사» w x) ∨ («제1항제7호이사» w x) ∨ («제1항제8호이사» w x))
+    cond := fun w (x, e, y) => ((«□이사» (.ref "L011524.A10.P1.I6") w x) ∨ («□이사» (.ref "L011524.A10.P1.I7") w x) ∨ («□이사» (.ref "L011524.A10.P1.I8") w x))
     --| 행위: 선임 (사건 e 는 총장 x 가 부총장 y 를 선임하는 것), 승인 (사건 e 가 교육부장관의 승인), 교육부장관 (x 는 교육부장관)
     act := fun w (x, e, y) => (∃ e : Entity, ((«선임/3» w e x y) ∧ («승인» w e x) ∧ (∃ auto2 : Entity, ((«교육부장관» w auto2) ∧ Sym.«행위자» w e auto2)))) }
 
@@ -1037,7 +1033,7 @@ def A10.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 임기 (임기 y 는 부총장 x 에게 적용되는 기간)
-    act := fun w (x, y) => (∃ auto3 : Entity, ((«2년» w auto3) ∧ («임기» w x auto3))) }
+    act := fun w (x, y) => (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 2 })) ∧ («임기» w x auto3))) }
 
 --| 국립대학법인 인천대학교 설립ㆍ운영에 관한 법률 · L011524.A11.P1 · 규범 N1 (constitutive)
 --| 제12조 각 호 사항 심의ㆍ의결 목적
@@ -1334,7 +1330,7 @@ def A13.N8 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (임기 y 는 부총장 x 에게 적용되는 기간)
-    act := fun w x => (∃ auto6 : Entity, ((«3년» w auto6) ∧ («임기» w x auto6))) }
+    act := fun w x => (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 3 })) ∧ («임기» w x auto6))) }
 
 --| 국립대학법인 인천대학교 설립ㆍ운영에 관한 법률 · L011524.A13.P5 · 규범 N9 (prohibition)
 def A13.N9 : NormB (Entity) :=
@@ -1742,7 +1738,7 @@ def A17.N13 : NormB (Entity × Entity) :=
     --| 조건: 재무경영위원 (x 는 재무경영위원회 y 의 위원)
     cond := fun w (x, y) => («재무경영위원» w y x)
     --| 행위: 임기 (임기 y 는 부총장 x 에게 적용되는 기간)
-    act := fun w (x, y) => (∃ auto13 : Entity, ((«2년» w auto13) ∧ («임기» w y auto13))) }
+    act := fun w (x, y) => (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { years := 2 })) ∧ («임기» w y auto13))) }
 
 --| 국립대학법인 인천대학교 설립ㆍ운영에 관한 법률 · L011524.A17.P5 · 규범 N14 (obligation)
 def A17.N14 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1801,7 +1797,7 @@ def A18.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, t) => True
     --| 행위: 회계연도 (기간 y 는 국립대학법인 인천대학교의 회계연도)
-    act := fun w (x, t) => (∃ f : Entity, ((«회계연도» w t x) ∧ (∃ auto14 : Entity, ((«3월1일» w auto14) ∧ («기간시작» w f auto14))) ∧ (∃ auto15 : Entity, ((«다음연도2월말일» w auto15) ∧ («기간끝» w f auto15))))) }
+    act := fun w (x, t) => (∃ f : Entity, ((«회계연도» w t x) ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.dayOfYear 3 1)) ∧ («기간시작» w f auto14))) ∧ (∃ auto15 : Entity, ((«다음연도□» (.dayOfYear 2 0) w auto15) ∧ («기간끝» w f auto15))))) }
 
 --| 국립대학법인 인천대학교 설립ㆍ운영에 관한 법률 · L011524.A19.P1 · 규범 N1 (constitutive)
 --| 증자 등 변동은 가감 값으로 포함
@@ -2208,6 +2204,7 @@ def A34.P1 : SanctionB :=
     --| 부과 요건: 유사명칭사용 (x 가 명칭·표장 c 를 사용하는 행위 e (국립대학법인 인천대학교 또는 유사 명칭))
     trigger := fun w x => (∃ e c : Entity, ((«유사명칭사용» w e c) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L011524

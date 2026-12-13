@@ -1,0 +1,169 @@
+{
+ "counts": {
+  "index": 2,
+  "ref_unresolved": 2,
+  "typed": 7,
+  "typed_denotes": 3,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제7조내용해당",
+   "owner": "A6.N10",
+   "src": "L014554.A6.P4",
+   "status": "typed",
+   "stem": "□내용해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014554.A7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제2항",
+   "owner": "A6.N11",
+   "src": "L014554.A6.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014554.A6.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제3항",
+   "owner": "A6.N11",
+   "src": "L014554.A6.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014554.A6.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A8.N15",
+   "src": "L014554.A8.P7",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수60",
+   "owner": "A17.N5",
+   "src": "L014554.A17.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "도시정비법35조조합",
+   "owner": "A18_3.N8",
+   "ref": {
+    "art": 35,
+    "law_unresolved": true
+   },
+   "src": "L014554.A18_3.P2.I1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "도시정비법35조조합",
+   "owner": "A18_3.N11",
+   "ref": {
+    "art": 35,
+    "law_unresolved": true
+   },
+   "src": "L014554.A18_3.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제18조의2제3항해당",
+   "owner": "A18_4.N5",
+   "src": "L014554.A18_4.P3",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014554.A18_2.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "용적률최대한도150",
+   "owner": "A25.N1",
+   "src": "L014554.A25.P1",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사용기간50년이내",
+   "owner": "A28.N2",
+   "src": "L014554.A28.P1",
+   "status": "typed",
+   "stem": "사용기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 50
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항요청",
+   "owner": "A36.N2",
+   "src": "L014554.A36.P2",
+   "status": "typed",
+   "stem": "□요청",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014554.A36.P1"
+    }
+   ]
+  }
+ ]
+}

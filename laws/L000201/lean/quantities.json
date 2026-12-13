@@ -1,0 +1,128 @@
+{
+ "counts": {
+  "index": 8,
+  "typed": 3,
+  "typed_denotes": 1,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A9.N2",
+   "src": "L000201.A9.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수4",
+   "owner": "A9.N2",
+   "src": "L000201.A9.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A9.N2",
+   "src": "L000201.A9.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수4",
+   "owner": "A9.N2",
+   "src": "L000201.A9.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A9.N2",
+   "src": "L000201.A9.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수4",
+   "owner": "A9.N2",
+   "src": "L000201.A9.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수20",
+   "owner": "A13.N4",
+   "src": "L000201.A13.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A13.N5",
+   "src": "L000201.A13.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수1",
+   "owner": "A13.N6",
+   "src": "L000201.A13.P4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "3개월경과",
+   "owner": "A18_2.N3",
+   "src": "L000201.A18_2.P3",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "회계연도종료후3개월이내",
+   "owner": "A26.N3",
+   "src": "L000201.A26.P3",
+   "status": "typed",
+   "stem": "회계연도종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -45,6 +45,10 @@ opaque «치유사업/1» : World → Entity → Prop
 opaque «치유센터사무처직원» : World → Entity → Prop
 opaque «회계감사/3» : World → Entity → Entity → Entity → Prop
 
+opaque «다음사업연도□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «재적이사□찬성» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «설립운영» : World → Entity → Prop
 
 opaque «국립센터» : World → Entity → Prop
@@ -131,8 +135,6 @@ opaque «정관포함사항» : World → Entity → Entity → Prop
 
 opaque «정관변경» : World → Entity → Prop
 
-opaque «재적이사3분의2찬성» : World → Entity → Entity → Prop
-
 opaque «승인» : World → Entity → Entity → Prop
 
 opaque «사업수행» : World → Entity → Entity → Prop
@@ -170,10 +172,6 @@ def «피해자관련단체».delegated : Delegated Unit :=
 opaque «비정치공익단체» : World → Entity → Prop
 def «비정치공익단체».delegated : Delegated Unit :=
   { src := "L014194.A9.P5.I3", instrument := "대통령령", what := "추천 권한을 가지는 학술·의료·법률·종교 등 비정치적 공익단체의 범위" }
-
-opaque «임기3년» : World → Entity → Prop
-
-opaque «임기2년» : World → Entity → Prop
 
 opaque «연임가능» : World → Entity → Entity → Prop
 
@@ -385,15 +383,11 @@ opaque «이법규정» : World → Entity → Prop
 
 opaque «치유센터임직원» : World → Entity → Prop
 
-opaque «형법129조적용» : World → Entity → Prop
-
 opaque «유사명칭» : World → Entity → Prop
 
 opaque «명칭사용» : World → Entity → Entity → Prop
 
 opaque «치유센터아님» : World → Entity → Prop
-
-opaque «제26조위반» : World → Entity → Prop
 
 opaque «과태료» : World → Entity → Prop
 
@@ -673,7 +667,7 @@ def A7.N12 : NormB (Entity × Entity) :=
     --| 조건: 정관변경 (e 는 정관을 변경하려는 사건)
     cond := fun w (x, e) => ((«정관변경» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 이사회 (x 는 회사 y 의 이사회), 재적이사3분의2찬성 (사건 e 가 이사회에서 재적이사 3분의 2 이상 찬성으로 의결된 것)
-    act := fun w (x, e) => (∃ b : Entity, ((«이사회/1» w b) ∧ Sym.«행위자» w e b ∧ («재적이사3분의2찬성» w e b))) }
+    act := fun w (x, e) => (∃ b : Entity, ((«이사회/1» w b) ∧ Sym.«행위자» w e b ∧ («재적이사□찬성» (.ratio (mkRat 2 3)) w e b))) }
 
 --| 국립국가폭력트라우마치유센터의 설립 및 운영에 관한 법률 · L014194.A7.P2 · 규범 N13 (obligation)
 --| 병렬 2/2: 행정안전부장관 승인 필요
@@ -780,7 +774,7 @@ def A10.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년 (x 의 임기는 3년으로 정해진다)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 국립국가폭력트라우마치유센터의 설립 및 운영에 관한 법률 · L014194.A10.P1 · 규범 N2 (permission)
 --| 각각 한 차례만 연임 가능, 'y' 는 해당 직위
@@ -792,7 +786,7 @@ def A10.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 임기2년 (x 의 임기는 2년으로 정해진다), 연임가능 (x 는 직위 y 를 한 차례 연임할 수 있다)
-    act := fun w (x, y) => ((«임기2년» w x) ∧ («연임가능» w x y)) }
+    act := fun w (x, y) => ((«임기□» (.period { years := 2 }) w x) ∧ («연임가능» w x y)) }
 
 --| 국립국가폭력트라우마치유센터의 설립 및 운영에 관한 법률 · L014194.A10.P2 · 규범 N3 (constitutive)
 def A10.N3 : NormB (Entity × Entity × Entity) :=
@@ -1159,7 +1153,7 @@ def A22.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 사업연도 (x 는 사업연도), 세입세출결산서 (x 는 매 사업연도의 세입ㆍ세출결산서), 작성 (사건 e 로 x 가 결산서 y 를 작성)
     cond := fun w (x, k, d, a, e) => ((«사업연도» w a) ∧ («세입세출결산서» w d) ∧ («작성/3» w e x d))
     --| 행위: 회계감사 (사건 e 로 x 가 y 에 대한 회계감사를 받음), 감사인 (x 는 외부감사법 제2조제7호의 감사인), 공인회계사 (x 는 외부감사법 제9조의 공인회계사), 제출 (사건 e 로 x 가 y 를 z 에게 제출), 행정안전부장관 (x 는 행정안전부장관), 다음사업연도2월말 (사건 e 가 사업연도 a 의 다음 사업연도 2월 말까지 일어남)
-    act := fun w (x, k, d, a, e) => (∃ e2 y : Entity, ((«회계감사/3» w e2 x d) ∧ ((«감사인» w y) ∨ («공인회계사» w y)) ∧ Sym.«행위자» w e2 y ∧ (∃ e3 b : Entity, ((«제출/4» w e3 x d b) ∧ («행정안전부장관» w b) ∧ (Sym.timely "다음 사업연도 2월 말까지" "L014194.A22" w e3 a))))) }
+    act := fun w (x, k, d, a, e) => (∃ e2 y : Entity, ((«회계감사/3» w e2 x d) ∧ ((«감사인» w y) ∨ («공인회계사» w y)) ∧ Sym.«행위자» w e2 y ∧ (∃ e3 b : Entity, ((«제출/4» w e3 x d b) ∧ («행정안전부장관» w b) ∧ («다음사업연도□» (.dayOfYear 2 0) w e3 a))))) }
 
 --| 국립국가폭력트라우마치유센터의 설립 및 운영에 관한 법률 · L014194.A23.P1 · 규범 N1 (obligation)
 --| 운영평가 결과에 따른 필요한 조치 강구는 다음 술어 필요조치로 별도 표기

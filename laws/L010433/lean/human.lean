@@ -7,11 +7,8 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010433
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
 opaque «가족권리침해조사» : World → Entity → Prop
 opaque «결정/2» : World → Entity → Entity → Prop
-opaque «기간180일이내» : World → Entity → Prop
-opaque «기간30일이내» : World → Entity → Prop
 opaque «기한내/3» : World → Entity → Entity → Entity → Prop
 opaque «납북자문제해결» : World → Entity → Prop
 opaque «납북피해자판정» : World → Entity → Prop
@@ -54,6 +51,10 @@ opaque «행정기관장» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
 
+opaque «□납북» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «재적위원□찬성» : Quantity.Value → World → Entity → Prop
+
 opaque «군사정전이후납북» : World → Entity → Prop
 
 opaque «생활안정» : World → Entity → Prop
@@ -75,10 +76,6 @@ opaque «국보위반처벌» : World → Entity → Prop
 opaque «미귀환» : World → Entity → Prop
 
 opaque «북한사망» : World → Entity → Prop
-
-opaque «3년이상납북» : World → Entity → Prop
-
-opaque «기간3년이상» : World → Entity → Prop
 
 opaque «납북기간» : World → Entity → Prop
 
@@ -115,8 +112,6 @@ opaque «조부모관계» : World → Entity → Entity → Prop
 opaque «형제자매관계» : World → Entity → Entity → Prop
 
 opaque «재산상속인» : World → Entity → Entity → Prop
-
-opaque «제2조제3호다목피해자» : World → Entity → Prop
 
 opaque «생사확인» : World → Entity → Entity → Prop
 
@@ -384,8 +379,6 @@ opaque «소명» : World → Entity → Entity → Prop
 
 opaque «기한내» : World → Entity → Entity → Prop
 
-opaque «재적위원3분의2찬성» : World → Entity → Prop
-
 opaque «사실조회» : World → Entity → Prop
 
 opaque «사실조회요청받음» : World → Entity → Entity → Prop
@@ -500,11 +493,7 @@ opaque «타인수급» : World → Entity → Entity → Entity → Prop
 
 opaque «영리단체조직» : World → Entity → Entity → Prop
 
-opaque «제28조위반» : World → Entity → Entity → Prop
-
 opaque «비밀누설» : World → Entity → Entity → Prop
-
-opaque «제25조위반» : World → Entity → Entity → Prop
 
 opaque «미수» : World → Entity → Entity → Prop
 
@@ -538,11 +527,11 @@ def «귀환납북자» : World → Entity → Prop :=
 
 --| 군사정전에 관한 협정 체결 이후 납북피해자의 보상 및 지원에 관한 법률 · L010433.A2.I3.S1 · 정의 «가목»
 def «가목» : World → Entity → Prop :=
-  fun w x => ((«귀환납북자» w x) ∧ (∃ e : Entity, ((«납북기간» w e) ∧ Sym.«대상» w e x ∧ («기간3년이상» w e))))
+  fun w x => ((«귀환납북자» w x) ∧ (∃ e : Entity, ((«납북기간» w e) ∧ Sym.«대상» w e x ∧ («기간□» (.bound .ge (.period { years := 3 })) w e))))
 
 --| 군사정전에 관한 협정 체결 이후 납북피해자의 보상 및 지원에 관한 법률 · L010433.A2.I3.S2 · 정의 «나목»
 def «나목» : World → Entity → Prop :=
-  fun w x => ((∃ y : Entity, ((«납북자» w y) ∧ («가족» w x y) ∧ ((«미귀환» w y) ∨ («북한사망» w y)) ∧ («3년이상납북» w y))) ∨ (∃ z : Entity, ((«가목» w z) ∧ («가족» w x z))))
+  fun w x => ((∃ y : Entity, ((«납북자» w y) ∧ («가족» w x y) ∧ ((«미귀환» w y) ∨ («북한사망» w y)) ∧ («□납북» (.bound .ge (.period { years := 3 })) w y))) ∨ (∃ z : Entity, ((«가목» w z) ∧ («가족» w x z))))
 
 --| 군사정전에 관한 협정 체결 이후 납북피해자의 보상 및 지원에 관한 법률 · L010433.A2.I3.S3 · 정의 «다목»
 def «다목» : World → Entity → Prop :=
@@ -833,7 +822,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, i, c) => («국가» w x)
     --| 조건: 군사정전이후납북 (x 는 군사정전 협정 체결 이후 납북과 관련하여 피해를 입은 자), 3년이상납북 (x 가 납북된 기간이 3년 이상임), 귀환납북자 (x 는 북한을 벗어나 남한으로 귀환한 납북자 (단 귀환 후 국가보안법 제4조·제5조·제7조~제9조 위반으로 처벌받은 자는 제외))
-    cond := fun w (x, i, c) => ((«군사정전이후납북» w i) ∧ («3년이상납북» w i) ∧ («귀환납북자» w i))
+    cond := fun w (x, i, c) => ((«군사정전이후납북» w i) ∧ («□납북» (.bound .ge (.period { years := 3 })) w i) ∧ («귀환납북자» w i))
     --| 행위: 정착금지급 (c 는 개체 i 에게 지급되는 정착금), 정착금대통령령
     act := fun w (x, i, c) => (∃ c : Entity, ((«정착금지급» w c i) ∧ («정착금대통령령» w c))) }
 
@@ -845,7 +834,7 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, i) => («국가» w x)
     --| 조건: 군사정전이후납북 (x 는 군사정전 협정 체결 이후 납북과 관련하여 피해를 입은 자), 3년이상납북 (x 가 납북된 기간이 3년 이상임), 귀환납북자 (x 는 북한을 벗어나 남한으로 귀환한 납북자 (단 귀환 후 국가보안법 제4조·제5조·제7조~제9조 위반으로 처벌받은 자는 제외)), 필요경우 (필요한 경우)
-    cond := fun w (x, i) => ((«군사정전이후납북» w i) ∧ («3년이상납북» w i) ∧ («귀환납북자» w i) ∧ (OT.evaluative "필요한 경우" "L010433.A8.P1" w i))
+    cond := fun w (x, i) => ((«군사정전이후납북» w i) ∧ («□납북» (.bound .ge (.period { years := 3 })) w i) ∧ («귀환납북자» w i) ∧ (OT.evaluative "필요한 경우" "L010433.A8.P1" w i))
     --| 행위: 보호지원가능 (x 가 개체 i 에 대하여 신속한 적응·정착을 위한 보호·지원을 함), 신속적응정착 (대한민국에 신속히 적응ㆍ정착할 수 있도록)
     act := fun w (x, i) => ((«보호지원가능» w x i) ∧ (Sym.evaluative2 "대한민국에 신속히 적응ㆍ정착할 수 있도록" "L010433.A8.P1" w x i)) }
 
@@ -917,7 +906,7 @@ def A14.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 납북피해자보상및지원심의위원회)
     subject := fun w (x, i, a) => («위원회» w x)
     --| 조건: 신청 (x 는 법원에 대한 신청)
-    cond := fun w (x, i, a) => ((«신청» w i) ∧ («접수» w a i) ∧ («기간180일이내» w a))
+    cond := fun w (x, i, a) => ((«신청» w i) ∧ («접수» w a i) ∧ («기간□» (.bound .le (.period { days := 180 })) w a))
     --| 행위: 심의 (x 를 심의한다), 결정 (x 는 결정)
     act := fun w (x, i, a) => (∃ c : Entity, ((«심의» w c) ∧ («결정» w c) ∧ Sym.«대상» w c i))
     --| 면제: 보완기간 (x 는 신청서류 보완 기간)
@@ -944,7 +933,7 @@ def A15.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 결정 (x 는 결정), 피해위로금결정 (k 는 피해위로금등의 지급 여부 및 금액에 관한 결정), 보호지원결정 (k 는 보호ㆍ지원의 여부 및 내용에 관한 결정), 신청인
     cond := fun w (x, k, y, e) => ((«결정/2» w x k) ∧ ((«피해위로금결정» w k) ∨ («보호지원결정» w k)) ∧ («신청인/2» w y k))
     --| 행위: 결정일 (사건 k 의 결정일이 날짜 d), 결정서송달 (사건 e 로 결정서 정본을 신청인에게 송달), 기한내 (소명 s 가 요청 e 로부터 10일 이내에 있음)
-    act := fun w (x, k, y, e) => (∃ d : Entity, ((«결정일» w k d) ∧ («결정서송달» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ (∃ auto4 : Entity, ((«30일» w auto4) ∧ («기한내/3» w e d auto4))))) }
+    act := fun w (x, k, y, e) => (∃ d : Entity, ((«결정일» w k d) ∧ («결정서송달» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { days := 30 })) ∧ («기한내/3» w e d auto4))))) }
 
 --| 군사정전에 관한 협정 체결 이후 납북피해자의 보상 및 지원에 관한 법률 · L010433.A15.P1 · 규범 N2 (obligation)
 def A15.N2 : NormB (Entity × Entity × Entity) :=
@@ -965,7 +954,7 @@ def A16.N1 : NormB (Entity × Entity) :=
     --| 주체: 이의있음 (x 는 제14조제1항 결정에 이의가 있는 신청인)
     subject := fun w (x, e) => («이의있음» w x)
     --| 조건: 결정서송달받음 (사건 e 로 x 가 결정서를 송달받음)
-    cond := fun w (x, e) => ((«결정서송달받음» w x e) ∧ («기간30일이내» w e))
+    cond := fun w (x, e) => ((«결정서송달받음» w x e) ∧ («기간□» (.bound .le (.period { days := 30 })) w e))
     --| 행위: 재심의요청 (사건 e 는 x 가 위원회에 재심의를 요청하는 행위), 위원회 (x 는 납북피해자보상및지원심의위원회), 재심의 (x 는 위원회의 재심의 절차 또는 그 결과)
     act := fun w (x, e) => (∃ f : Entity, ((«재심의요청/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto5 : Entity, ((«위원회» w auto5) ∧ Sym.«상대방» w f auto5)) ∧ (∃ auto6 : Entity, ((«재심의» w auto6) ∧ Sym.«대상» w f auto6)))) }
 
@@ -1111,7 +1100,7 @@ def A23.N4 : NormB (Entity × Entity) :=
     --| 주체: 위원회 (x 는 납북피해자보상및지원심의위원회)
     subject := fun w (x, i) => («위원회» w x)
     --| 조건: 심의의결사항 (x 는 제6조 각 호의 사항 중 위원회가 심의ㆍ의결하는 사항), 반드시필요 (x 는 심의ㆍ의결을 위하여 반드시 필요한 자료), 재적위원3분의2찬성 (x 는 재적위원 3분의 2 이상의 찬성 의결)
-    cond := fun w (x, i) => ((«심의의결사항» w i) ∧ (OT.evaluative "반드시 그 자료가 필요하다고 인정하는 경우" "L010433.A23.P4" w i) ∧ («재적위원3분의2찬성» w i))
+    cond := fun w (x, i) => ((«심의의결사항» w i) ∧ (OT.evaluative "반드시 그 자료가 필요하다고 인정하는 경우" "L010433.A23.P4" w i) ∧ («재적위원□찬성» (.ratio (mkRat 2 3)) w i))
     --| 행위: 사실조회 (x 는 해당 자료에 대한 사실조회)
     act := fun w (x, i) => (∃ e : Entity, ((«사실조회» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 

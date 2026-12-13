@@ -1,0 +1,56 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 2,
+  "typed_generic": 1,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "1개월이내",
+   "owner": "A47.N2",
+   "src": "L000312.A47.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "단속사무지원2",
+   "owner": "A55_3.N6",
+   "src": "L000312.A55_3.P1.I5_2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제4항해당",
+   "owner": "A55_8.N7",
+   "src": "L000312.A55_8.P5",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000312.A55_8.P4"
+    }
+   ]
+  }
+ ]
+}

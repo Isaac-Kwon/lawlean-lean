@@ -31,11 +31,7 @@ opaque «송달압수독립절차불복» : World → Entity → Prop
 opaque «영역밖/1» : World → Entity → Prop
 opaque «원판결» : World → Entity → Prop
 opaque «이» : World → Entity → Prop
-opaque «제16조의청구를하려는» : World → Entity → Prop
-opaque «제16조청구» : World → Entity → Prop
 opaque «제1심재판» : World → Entity → Prop
-opaque «제2조제6호각목의죄» : World → Entity → Prop
-opaque «제2조제6호마목·바목의죄» : World → Entity → Prop
 opaque «집행/2» : World → Entity → Entity → Prop
 opaque «징역병과/1» : World → Entity → Prop
 opaque «추징/2» : World → Entity → Entity → Prop
@@ -46,6 +42,20 @@ opaque «행정기관» : World → Entity → Prop
 opaque «형사보상» : World → Entity → Prop
 opaque «형사사건» : World → Entity → Prop
 opaque «형집행» : World → Entity → Prop
+
+opaque «□·바목의죄» : Quantity.Value → World → Entity → Prop
+opaque «□각목의죄» : Quantity.Value → World → Entity → Prop
+opaque «□단서해당» : Quantity.Value → World → Entity → Prop
+opaque «□범죄» : Quantity.Value → World → Entity → Prop
+opaque «□의청구를하려는» : Quantity.Value → World → Entity → Prop
+opaque «□청구» : Quantity.Value → World → Entity → Prop
+opaque «결정□» : Quantity.Value → World → Entity → Prop
+
+opaque «제6호바목범죄» : World → Entity → Prop
+
+opaque «마약특례법23조32조» : World → Entity → Prop
+
+opaque «부패특례법6조» : World → Entity → Prop
 
 opaque «가장» : World → Entity → Prop
 
@@ -107,10 +117,6 @@ opaque «범죄수익등» : World → Entity → Prop
 
 opaque «범죄수익유래재산» : World → Entity → Prop
 
-opaque «제3조범죄» : World → Entity → Prop
-
-opaque «제4조범죄» : World → Entity → Prop
-
 opaque «관계됨» : World → Entity → Entity → Prop
 
 opaque «범죄행위로생김» : World → Entity → Entity → Prop
@@ -150,8 +156,6 @@ opaque «범죄전취득» : World → Entity → Entity → Prop
 opaque «정황부지취득» : World → Entity → Entity → Prop
 
 opaque «권리존속» : World → Entity → Prop
-
-opaque «제4조단서해당» : World → Entity → Prop
 
 opaque «결정» : World → Entity → Prop
 
@@ -390,8 +394,6 @@ opaque «피청구인이» : World → Entity → Prop
 
 opaque «기타권리자이» : World → Entity → Prop
 
-opaque «결정제20조» : World → Entity → Prop
-
 opaque «즉시항고제기» : World → Entity → Entity → Prop
 
 opaque «독립몰수시효» : World → Entity → Prop
@@ -399,8 +401,6 @@ opaque «독립몰수시효» : World → Entity → Prop
 opaque «독립몰수청구» : World → Entity → Entity → Prop
 
 opaque «공소시효배제» : World → Entity → Prop
-
-opaque «제6호바목범죄» : World → Entity → Prop
 
 opaque «시효적용» : World → Entity → Entity → Prop
 
@@ -426,11 +426,7 @@ opaque «제3자참가» : World → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Entity → Prop
 
-opaque «마약특례법23조32조» : World → Entity → Prop
-
 opaque «피해자환부» : World → Entity → Prop
-
-opaque «부패특례법6조» : World → Entity → Prop
 
 opaque «독립몰수추징명령» : World → Entity → Prop
 
@@ -510,7 +506,7 @@ def A8.N1 : NormB (Entity) :=
     --| 주체: 재산 (x 는 재산이다)
     subject := fun w x => («재산» w x)
     --| 조건: 재산 (x 는 재산이다), 범죄수익등 (x 는 범죄수익, 범죄수익에서 유래한 재산 및 이들과 그 외 재산이 합쳐진 재산이다), 범죄수익유래재산 (x 는 범죄수익에서 유래한 재산이다), 제3조범죄 (x 는 제3조가 정한 범죄행위이다), 관계됨 (재산 x 는 범죄행위 y 에 관계된다), 제4조범죄 (x 는 제4조가 정한 범죄행위이다), 범죄행위로생김 (재산 x 는 범죄행위 y 에 의하여 생긴 재산이다), 범죄행위보수 (재산 x 는 범죄행위 y 의 보수로 얻은 재산이다), 과실대가 (재산 x 는 재산 y 의 과실 또는 대가로 얻은 재산이다), 보유처분 (재산 x 는 재산 y 의 보유 또는 처분에 의하여 얻은 재산이다)
-    cond := fun w x => ((«재산» w x) ∧ ((«범죄수익등» w x) ∨ («범죄수익유래재산» w x) ∨ (∃ y : Entity, ((«제3조범죄» w y) ∧ («관계됨» w x y))) ∨ (∃ y : Entity, (((«제3조범죄» w y) ∨ («제4조범죄» w y)) ∧ («범죄행위로생김» w x y))) ∨ (∃ y : Entity, (((«제3조범죄» w y) ∨ («제4조범죄» w y)) ∧ («범죄행위보수» w x y))) ∨ (∃ y : Entity, ((«재산» w y) ∧ ((«과실대가» w x y) ∨ («보유처분» w x y))))))
+    cond := fun w x => ((«재산» w x) ∧ ((«범죄수익등» w x) ∨ («범죄수익유래재산» w x) ∨ (∃ y : Entity, ((«□범죄» (.ref "L009245.A3") w y) ∧ («관계됨» w x y))) ∨ (∃ y : Entity, (((«□범죄» (.ref "L009245.A3") w y) ∨ («□범죄» (.ref "L009245.A4") w y)) ∧ («범죄행위로생김» w x y))) ∨ (∃ y : Entity, (((«□범죄» (.ref "L009245.A3") w y) ∨ («□범죄» (.ref "L009245.A4") w y)) ∧ («범죄행위보수» w x y))) ∨ (∃ y : Entity, ((«재산» w y) ∧ ((«과실대가» w x y) ∨ («보유처분» w x y))))))
     --| 행위: 몰수가능 (x 는 이 법에 따라 몰수할 수 있는 재산)
     act := fun w x => («몰수가능» w x) }
 
@@ -563,7 +559,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 몰수 (x 는 몰수 (부가형))
     act := fun w (x, i, p) => («몰수» w i)
     --| 면제: 범인외 (x 는 범인 외의 자), 정황인지취득 (z 가 범인 외의 자로서 정황을 알면서 재산 x 를 취득하였다), 제4조단서해당 (재산 x 의 취득이 제4조 단서에 해당한다)
-    exempt := fun w (x, i, p) => (∃ y : Entity, ((«범인외» w y) ∧ («정황인지취득» w y i) ∧ ¬ («제4조단서해당» w i))) }
+    exempt := fun w (x, i, p) => (∃ y : Entity, ((«범인외» w y) ∧ («정황인지취득» w y i) ∧ ¬ («□단서해당» (.ref "L009245.A4") w i))) }
 
 --| 범죄수익은닉의 규제 및 처벌 등에 관한 법률 · L009245.A9.P2 · 규범 N2 (declaration)
 --| 선언 규범: 권리 존속은 자동 효과로 표현
@@ -675,7 +671,7 @@ def A14.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, y, z) => («법원» w x)
     --| 조건: 범인사망 (x 는 범인이 사망한 경우), 검거희박 (x 는 국외도피, 소재불명 등으로 검거 가능성이 희박한 경우), 범인불명특정 (x 는 범인의 성명을 알 수 없으나 관련범죄 y 와 몰수대상물이 특정된 경우)
-    cond := fun w (x, y, z) => ((«제2조제6호각목의죄» w z) ∧ («몰수요건구비» w z) ∧ ((«범인사망» w y) ∨ («검거희박» w y) ∨ («범인불명특정» w y z)))
+    cond := fun w (x, y, z) => ((«□각목의죄» (.ref "L009245.A2.I6") w z) ∧ («몰수요건구비» w z) ∧ ((«범인사망» w y) ∨ («검거희박» w y) ∨ («범인불명특정» w y z)))
     --| 행위: 몰수 (x 는 몰수 (부가형))
     act := fun w (x, y, z) => («몰수/2» w x z)
     --| 면제: 공소제기 (x 가 사건 y 에 대하여 공소를 제기한다)
@@ -689,7 +685,7 @@ def A14.N2 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, z) => («법원» w x)
     --| 조건: 공소시효완성 (x 는 공소시효의 완성으로 공소를 제기하지 않는 죄(제2조제6호마목·바목)에 해당하는 경우)
-    cond := fun w (x, z) => ((«제2조제6호마목·바목의죄» w z) ∧ («공소시효완성» w z))
+    cond := fun w (x, z) => ((«□·바목의죄» (.ref "L009245.A2.I6.S5") w z) ∧ («공소시효완성» w z))
     --| 행위: 몰수 (x 는 몰수 (부가형))
     act := fun w (x, z) => («몰수/2» w x z) }
 
@@ -797,7 +793,7 @@ def A17.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 검사 (x 는 검사)
     subject := fun w (x, e, c, k) => («검사» w x)
     --| 조건: -
-    cond := fun w (x, e, c, k) => («제16조의청구를하려는» w x)
+    cond := fun w (x, e, c, k) => («□의청구를하려는» (.ref "L009245.A16") w x)
     --| 행위: 청구서제출 (e 는 사건 c(명령청구서) 를 관할 법원에 제출하는 행위), 명령청구서 (x 는 몰수명령청구서 또는 추징명령청구서), 관할법원 (x 는 절차 y 를 관할하는 법원)
     act := fun w (x, e, c, k) => (∃ e c : Entity, ((«청구서제출» w e c) ∧ («명령청구서» w c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e k ∧ («관할법원» w k c))) }
 
@@ -847,7 +843,7 @@ def A19.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, c, e) => («법원» w x)
     --| 조건: 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 심문기일 (x 는 심문기일 (심문을 위해 열리는 기일)), 불필요 (x 는 심문기일에 의한 심문이 불필요하다고 인정되는 상태), 부적절 (x 는 심문기일에 의한 심문이 부적절하다고 인정되는 상태)
-    cond := fun w (x, c, e) => ((«청구» w c) ∧ («제16조청구» w c) ∧ ¬ (∃ s : Entity, (((«심문기일» w s) ∧ («불필요» w s)) ∨ («부적절» w s))))
+    cond := fun w (x, c, e) => ((«청구» w c) ∧ («□청구» (.ref "L009245.A16") w c) ∧ ¬ (∃ s : Entity, (((«심문기일» w s) ∧ («불필요» w s)) ∨ («부적절» w s))))
     --| 행위: 심문기일 (x 는 심문기일 (심문을 위해 열리는 기일)), 심리 (e 는 사건 c 에 대한 심리 (법원이 청구를 심리하는 행위))
     act := fun w (x, c, e) => (∃ s : Entity, ((«심문기일» w s) ∧ («심리» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s))
     --| 면제: 심문기일 (x 는 심문기일 (심문을 위해 열리는 기일)), 불필요 (x 는 심문기일에 의한 심문이 불필요하다고 인정되는 상태), 부적절 (x 는 심문기일에 의한 심문이 부적절하다고 인정되는 상태), 인정 (법원이 불필요·부적절을 인정하는 불확정 판단)
@@ -907,7 +903,7 @@ def A21.N1 : NormB (Entity × Entity) :=
     --| 주체: 검사이 (x 는 검사), 피청구인이 (x 는 몰수재판 또는 추징재판이 청구된 사람), 기타권리자이 (x 는 몰수 대상 재산에 대해 피청구인 외에 소유권 등 권리를 가지는 사람)
     subject := fun w (x, d) => ((«검사이» w x) ∨ («피청구인이» w x) ∨ («기타권리자이» w x))
     --| 조건: 결정제20조 (x 는 제20조의 결정 (독립몰수·추징명령 또는 기각 결정))
-    cond := fun w (x, d) => («결정제20조» w d)
+    cond := fun w (x, d) => («결정□» (.ref "L009245.A20") w d)
     --| 행위: 즉시항고제기 (사건 e 는 개체 y 에 대한 즉시항고 제기)
     act := fun w (x, d) => (∃ e : Entity, ((«즉시항고제기» w e d) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d)) }
 

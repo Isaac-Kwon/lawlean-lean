@@ -43,7 +43,6 @@ opaque «임직원해임직무정지요구/1» : World → Entity → Prop
 opaque «자금지원/3» : World → Entity → Entity → Entity → Prop
 opaque «자금지원조건제시/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «자료제출요청/4» : World → Entity → Entity → Entity → Entity → Prop
-opaque «제2항제3호사항» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조합임원» : World → Entity → Prop
 opaque «지급» : World → Entity → Prop
@@ -56,6 +55,11 @@ opaque «체결» : World → Entity → Prop
 opaque «초과» : World → Entity → Entity → Entity → Prop
 opaque «추가» : World → Entity → Prop
 opaque «통지/1» : World → Entity → Prop
+
+opaque «□보험료» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□조합» : Quantity.Value → World → Entity → Prop
 
 opaque «조합원» : World → Entity → Entity → Prop
 
@@ -194,8 +198,6 @@ opaque «파산원인사실» : World → Entity → Entity → Prop
 opaque «파산원인인지» : World → Entity → Entity → Prop
 
 opaque «파산신청» : World → Entity → Entity → Prop
-
-opaque «산림조합법제68조» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -449,10 +451,6 @@ opaque «원금소멸시효» : World → Entity → Entity → Prop
 
 opaque «이자소멸시효» : World → Entity → Entity → Prop
 
-opaque «5년» : World → Entity → Prop
-
-opaque «2년» : World → Entity → Prop
-
 opaque «기간부여» : World → Entity → Entity → Entity → Prop
 
 opaque «보험관계성립» : World → Entity → Entity → Prop
@@ -607,13 +605,9 @@ opaque «보험료부담불이행» : World → Entity → Entity → Prop
 
 opaque «공제» : World → Entity → Entity → Entity → Prop
 
-opaque «제31조보험료» : World → Entity → Entity → Prop
-
 opaque «미납간주» : World → Entity → Entity → Prop
 
 opaque «권고» : World → Entity → Entity → Entity → Prop
-
-opaque «제1항조합» : World → Entity → Prop
 
 opaque «가입절차기준» : World → Entity → Prop
 def «가입절차기준».delegated : Delegated Unit :=
@@ -660,10 +654,6 @@ opaque «직원» : World → Entity → Prop
 opaque «관리인» : World → Entity → Prop
 
 opaque «업무관련» : World → Entity → Entity → Prop
-
-opaque «제41조위반» : World → Entity → Entity → Prop
-
-opaque «제42조위반» : World → Entity → Entity → Prop
 
 --| 산림조합의 구조개선에 관한 법률 · L010507.A6 · 정의 «양수하려는자»
 def «양수하려는자» : World → Entity → Prop :=
@@ -797,7 +787,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 경영정상화이행약정 (x 는 관리기관과 조합이 체결하는 경영정상화 이행약정)
     act := fun w (x, y, a) => (∃ e : Entity, ((«체결» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Sym.«내용» w e e ∧ («경영정상화이행약정» w e))))
     --| 면제: 부실조합등 (x 는 부실조합 또는 부실우려조합)
-    exempt := fun w (x, y, a) => ((«부실조합등» w y) ∧ ¬ (∃ j : Entity, ((«제2항제3호사항» w j) ∧ Sym.«대상» w j y))) }
+    exempt := fun w (x, y, a) => ((«부실조합등» w y) ∧ ¬ (∃ j : Entity, ((«□사항» (.ref "L010507.A9.P2.I3") w j) ∧ Sym.«대상» w j y))) }
 
 --| 산림조합의 구조개선에 관한 법률 · L010507.A9.P2.I1 · 규범 N2 (obligation)
 def A9.N2 : NormB (Entity × Entity × Entity) :=
@@ -1294,7 +1284,7 @@ def A29.N1 : NormB (Entity × Entity) :=
     --| 조건: 기금채 (x 는 기금이 발행하는 기금채), 소멸시효 (x 는 소멸시효), 원금소멸시효 (x 는 기금채 y 의 원금에 대한 소멸시효)
     cond := fun w (x, y) => ((«기금채» w y) ∧ («소멸시효» w x) ∧ («원금소멸시효» w x y))
     --| 행위: 5년 (x 는 5년의 기간)
-    act := fun w (x, y) => («5년» w x) }
+    act := fun w (x, y) => (Quantity.denotes w x (.period { years := 5 })) }
 
 --| 산림조합의 구조개선에 관한 법률 · L010507.A29 · 규범 N2 (constitutive)
 --| 이자 기간 2년
@@ -1306,7 +1296,7 @@ def A29.N2 : NormB (Entity × Entity) :=
     --| 조건: 기금채 (x 는 기금이 발행하는 기금채), 소멸시효 (x 는 소멸시효), 이자소멸시효 (x 는 기금채 y 의 이자에 대한 소멸시효)
     cond := fun w (x, y) => ((«기금채» w y) ∧ («소멸시효» w x) ∧ («이자소멸시효» w x y))
     --| 행위: 2년 (x 는 2년의 기간)
-    act := fun w (x, y) => («2년» w x) }
+    act := fun w (x, y) => (Quantity.denotes w x (.period { years := 2 })) }
 
 --| 산림조합의 구조개선에 관한 법률 · L010507.A30 · 규범 N1 (declaration)
 --| 성립 시점은 예금등채권을 가지게 된 때 (시점 조건 포함). 관리기관·조합도 당사자이나 원문 주체는 보험관계 전체.
@@ -1567,7 +1557,7 @@ def A38.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 조합 (x 는 조합 (조합계약 및 그 조합체)), 배상책임보험가입계약 (계약 c 는 조합 y 를 위한 배상책임보험가입계약), 보험료부담불이행 (조합 y 가 가입계약 c 의 보험료 등을 부담하지 아니함)
     cond := fun w (x, y, c, k) => ((«조합» w y) ∧ («배상책임보험가입계약» w c y) ∧ («보험료부담불이행» w y c))
     --| 행위: 공제 (사건 e 는 관리기관 x 가 조합 y 의 보험료에서 금액 c 를 공제함), 제31조보험료 (금액 c 는 조합 y 가 제31조제1항에 따라 낸 보험료)
-    act := fun w (x, y, c, k) => (∃ e : Entity, ((«공제/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ («제31조보험료» w k y))) }
+    act := fun w (x, y, c, k) => (∃ e : Entity, ((«공제/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ («□보험료» (.ref "L010507.A31") w k y))) }
 
 --| 산림조합의 구조개선에 관한 법률 · L010507.A38.P4 · 규범 N5 (permission)
 def A38.N5 : NormB (Entity × Entity × Entity) :=
@@ -1576,7 +1566,7 @@ def A38.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리기관 (x 는 기금을 관리하는 중앙회(관리기관))
     subject := fun w (x, y, c) => («관리기관» w x)
     --| 조건: 제1항조합 (x 는 제1항에 따른 조합(자기자본잠식기준 해당)), 자기자본잠식기준
-    cond := fun w (x, y, c) => ((«제1항조합» w y) ∧ ¬ («자기자본잠식기준» w y))
+    cond := fun w (x, y, c) => ((«□조합» (.ref "L010507.A38.P1") w y) ∧ ¬ («자기자본잠식기준» w y))
     --| 행위: 권고 (사건 e 는 관리기관 x 가 조합 y 에게 배상책임보험 가입을 권고함), 배상책임보험 (x 는 임직원 채무불이행·불법행위 손해를 보전하는 보험(「산림조합법」상 공제 포함))
     act := fun w (x, y, c) => (∃ e : Entity, ((«권고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («배상책임보험» w c))) }
 
@@ -1600,7 +1590,7 @@ def A43.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 조합 (x 는 조합 (조합계약 및 그 조합체))
     subject := fun w (x, e, g) => («조합» w g)
     --| 조건: 임원 (x 는 조합의 임원), 직원 (x 는 조합의 직원), 관리인 (x 는 조합의 관리인), 청산인 (x 는 y 의 청산인), 업무관련 (행위 e 는 조합 업무에 관한 것이다), 제41조위반 (행위 e 는 제41조의 위반행위이다), 제42조위반 (행위 e 는 제42조의 위반행위이다)
-    cond := fun w (x, e, g) => (((«임원» w x) ∨ («직원» w x) ∨ («관리인» w x) ∨ («청산인/1» w x)) ∧ Sym.«행위자» w e x ∧ («업무관련» w e g) ∧ ((«제41조위반» w e g) ∨ («제42조위반» w e g)))
+    cond := fun w (x, e, g) => (((«임원» w x) ∨ («직원» w x) ∨ («관리인» w x) ∨ («청산인/1» w x)) ∧ Sym.«행위자» w e x ∧ («업무관련» w e g) ∧ ((«□위반» (.ref "L010507.A41") w e g) ∨ («□위반» (.ref "L010507.A42") w e g)))
     --| 행위: 벌금 (x 는 벌금)
     act := fun w (x, e, g) => (∃ f : Entity, ((«벌금» w f) ∧ Sym.«행위자» w f g ∧ Sym.«대상» w f g))
     --| 면제: 상당한주의감독 (조합 g 가 위반 방지를 위해 해당 업무에 상당한 주의와 감독을 게을리하지 않았다)
@@ -1614,7 +1604,8 @@ def A41.N1 : SanctionB :=
     --| 부과 요건: 명령불이행 (x 가 제4조제1항 명령을 따르기 위한 절차나 조치를 이행하지 아니함)
     trigger := fun w x => («명령불이행» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 산림조합의 구조개선에 관한 법률 · L010507.A42.I1 · 형벌 (필수, 법원)
 def A42.I1 : SanctionB :=
@@ -1624,7 +1615,8 @@ def A42.I1 : SanctionB :=
     --| 부과 요건: 조사거부 (x 가 사건 e 에서 제15조제7항에 따른 조사를 거부·방해 또는 기피함)
     trigger := fun w x => (∃ e : Entity, ((«조사거부» w e x) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 산림조합의 구조개선에 관한 법률 · L010507.A42.I2 · 형벌 (필수, 법원)
 def A42.I2 : SanctionB :=
@@ -1634,7 +1626,8 @@ def A42.I2 : SanctionB :=
     --| 부과 요건: 자료제출거부 (x 가 사건 e 에서 제15조제8항 후단에 따른 자료를 제출하지 아니하거나 거짓 자료를 제출함)
     trigger := fun w x => (∃ e : Entity, ((«자료제출거부» w e x) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 산림조합의 구조개선에 관한 법률 · L010507 · 간주 «특수채증권»
 def A25.P3 : Deeming :=

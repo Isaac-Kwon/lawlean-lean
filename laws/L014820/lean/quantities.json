@@ -1,0 +1,42 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항사업",
+   "owner": "A13.N3",
+   "src": "L014820.A13.P3",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014820.A13.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항개발제품",
+   "owner": "A19.N3",
+   "src": "L014820.A19.P3",
+   "status": "typed",
+   "stem": "□개발제품",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014820.A19.P2"
+    }
+   ]
+  }
+ ]
+}

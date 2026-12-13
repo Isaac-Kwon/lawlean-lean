@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001587
 open Lawlean Lawlean.Sym
 
-opaque «1년범위연장» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
 opaque «감독/1» : World → Entity → Prop
 opaque «감정비용» : World → Entity → Entity → Prop
 opaque «거부» : World → Entity → Prop
@@ -130,12 +128,7 @@ opaque «적용대상규정» : World → Entity → Prop
 opaque «전» : World → Entity → Entity → Prop
 opaque «정부발주사업» : World → Entity → Prop
 opaque «정부회계연도» : World → Entity → Prop
-opaque «제34조보증» : World → Entity → Entity → Prop
 opaque «제3자» : World → Entity → Prop
-opaque «제43조투자/1» : World → Entity → Prop
-opaque «제46조처분가능» : World → Entity → Entity → Prop
-opaque «제4조제1호또는제2호방식» : World → Entity → Prop
-opaque «제4조제3호방식» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «제안/1» : World → Entity → Prop
 opaque «제안가능» : World → Entity → Entity → Prop
@@ -172,6 +165,18 @@ opaque «협의요청받음» : World → Entity → Entity → Prop
 opaque «협의할수없음» : World → Entity → Entity → Prop
 opaque «협조» : World → Entity → Prop
 
+opaque «□또는□방식» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□방식» : Quantity.Value → World → Entity → Prop
+opaque «□범위연장» : Quantity.Value → World → Entity → Prop
+opaque «□법인» : Quantity.Value → World → Entity → Prop
+opaque «□보증» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□처분가능» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□투자» : Quantity.Value → World → Entity → Prop
+
+opaque «국토계획법130조적용» : World → Entity → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «촉진» : World → Entity → Entity → Prop
@@ -200,13 +205,9 @@ opaque «이용대가» : World → Entity → Prop
 
 opaque «국가또는지방자치단체» : World → Entity → Prop
 
-opaque «제11호법인» : World → Entity → Prop
-
 opaque «공동출자» : World → Entity → Prop
 
 opaque «민간투자관련» : World → Entity → Prop
-
-opaque «제14호열거» : World → Entity → Prop
 
 opaque «규정» : World → Entity → Entity → Prop
 
@@ -217,8 +218,6 @@ opaque «국유재산법적용» : World → Entity → Prop
 opaque «공유재산법적용» : World → Entity → Prop
 
 opaque «소유귀속» : World → Entity → Prop
-
-opaque «제17호열거» : World → Entity → Entity → Prop
 
 opaque «사회기반시설제외시설» : World → Entity → Prop
 
@@ -480,10 +479,6 @@ opaque «타인토지» : World → Entity → Prop
 
 opaque «장애물» : World → Entity → Prop
 
-opaque «국토계획법130조적용» : World → Entity → Entity → Entity → Prop
-
-opaque «국토계획법131조적용» : World → Entity → Entity → Entity → Prop
-
 opaque «권리» : World → Entity → Prop
 
 opaque «수용사용» : World → Entity → Entity → Prop
@@ -505,8 +500,6 @@ opaque «위탁수수료» : World → Entity → Prop
 opaque «특별규정» : World → Entity → Prop
 
 opaque «공익사업토지법준용» : World → Entity → Prop
-
-opaque «제1항적용» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
 
@@ -701,8 +694,6 @@ opaque «소유수익가능» : World → Entity → Entity → Prop
 opaque «공개경쟁결정» : World → Entity → Entity → Prop
 
 opaque «무상기간» : World → Entity → Entity → Prop
-
-opaque «기간50년이내» : World → Entity → Prop
 
 opaque «타인사용허용» : World → Entity → Entity → Prop
 
@@ -1134,8 +1125,6 @@ opaque «금융감독원원장» : World → Entity → Entity → Prop
 
 opaque «자산» : World → Entity → Prop
 
-opaque «제43조투자» : World → Entity → Entity → Prop
-
 opaque «업무수행» : World → Entity → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
@@ -1418,8 +1407,6 @@ opaque «청문실시» : World → Entity → Entity → Prop
 
 opaque «처분사유» : World → Entity → Entity → Prop
 
-opaque «제47조1항사유» : World → Entity → Prop
-
 opaque «처분근거» : World → Entity → Entity → Prop
 
 opaque «지정취소» : World → Entity → Entity → Prop
@@ -1600,8 +1587,6 @@ opaque «심의위원회위원» : World → Entity → Prop
 
 opaque «분쟁조정위원회위원» : World → Entity → Prop
 
-opaque «형법제129조적용» : World → Entity → Prop
-
 opaque «의무» : World → Entity → Prop
 
 opaque «사회기반시설사업업무담당» : World → Entity → Prop
@@ -1642,7 +1627,7 @@ opaque «벌금형과» : World → Entity → Prop
 
 --| 사회기반시설에 대한 민간투자법 · L001587.A2.I11 · 정의 «공공부문»
 def «공공부문» : World → Entity → Prop :=
-  fun w x => ((«국가또는지방자치단체» w x) ∨ («제11호법인» w x))
+  fun w x => ((«국가또는지방자치단체» w x) ∨ («□법인» (.ref "L001587.A2.I11") w x))
 
 --| 사회기반시설에 대한 민간투자법 · L001587.A2.I13 · 정의 «민관합동법인»
 def «민관합동법인» : World → Entity → Prop :=
@@ -1682,7 +1667,7 @@ def «제46조처분» : World → Entity → Prop :=
 
 --| 사회기반시설에 대한 민간투자법 · L001587.A47.P1 · 정의 «제47조1항처분»
 def «제47조1항처분» : World → Entity → Prop :=
-  fun w x => ((«처분» w x) ∧ (∃ c : Entity, ((«제47조1항사유» w c) ∧ («처분근거» w x c))))
+  fun w x => ((«처분» w x) ∧ (∃ c : Entity, ((«□사유» (.ref "L001587.A47.P1") w c) ∧ («처분근거» w x c))))
 
 --| 사회기반시설에 대한 민간투자법 · L001587.A2.I5 · 정의 «주무관청처분»
 def «주무관청처분» : World → Entity → Prop :=
@@ -2482,7 +2467,7 @@ def A10.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 사업기본계획수립 (e 는 주무관청 x 가 계획 i 를 수립하는 사건)
     act := fun w (x, i, a) => (∃ e : Entity, ((«사업기본계획수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: -
-    exempt := fun w (x, i, a) => ((«불가피한사유» w x) ∧ («1년범위연장» w a)) }
+    exempt := fun w (x, i, a) => ((«불가피한사유» w x) ∧ («□범위연장» (.period { years := 1 }) w a)) }
 
 --| 사회기반시설에 대한 민간투자법 · L001587.A10.P2 · 규범 N2 (obligation)
 def A10.N2 : NormB (Entity × Entity) :=
@@ -2812,7 +2797,7 @@ def A20.N2 : NormB (Entity × Entity) :=
     --| 주체: 사업시행자 (x 는 사업시행자)
     subject := fun w (x, k) => («사업시행자» w x)
     --| 조건: 실시계획고시 (e 는 주무관청 x 가 사업 y 의 실시계획을 고시한 사건), 제1항적용 (x 에 제20조 제1항을 적용하는 상황)
-    cond := fun w (x, k) => ((«실시계획고시/1» w k) ∧ (∃ b : Entity, ((«제1항적용» w b) ∧ («적용대상» w b x))))
+    cond := fun w (x, k) => ((«실시계획고시/1» w k) ∧ (∃ b : Entity, ((«□적용» (.ref "L001587.A20.P1") w b) ∧ («적용대상» w b x))))
     --| 행위: 사업인정고시 (x 는 사업인정의 고시), 사업인정 (사건 e 는 개체 y 에 대한 사업인정)
     act := fun w (x, k) => ((«사업인정고시» w k) ∧ («사업인정» w k x)) }
 
@@ -2824,7 +2809,7 @@ def A20.N3 : NormB (Entity × Entity) :=
     --| 주체: 사업시행자 (x 는 사업시행자)
     subject := fun w (x, e) => («사업시행자» w x)
     --| 조건: 제1항적용 (x 에 제20조 제1항을 적용하는 상황), 실시계획고시 (e 는 주무관청 x 가 사업 y 의 실시계획을 고시한 사건), 시행기간 (x 는 실시계획에서 정하는 사업의 시행기간)
-    cond := fun w (x, e) => (∃ b : Entity, ((«제1항적용» w b) ∧ («적용대상» w b x) ∧ («실시계획고시/1» w e) ∧ («시행기간» w e)))
+    cond := fun w (x, e) => (∃ b : Entity, ((«□적용» (.ref "L001587.A20.P1") w b) ∧ («적용대상» w b x) ∧ («실시계획고시/1» w e) ∧ («시행기간» w e)))
     --| 행위: 재결신청 (관할 토지수용위원회에 대한 재결 신청 사건 e)
     act := fun w (x, e) => (∃ r : Entity, ((«재결신청/1» w r) ∧ Sym.«행위자» w r x ∧ Sym.«대상» w r e))
     --| 면제: -
@@ -3088,7 +3073,7 @@ def A25.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업시행자 (x 는 사업시행자)
     subject := fun w (x, y, c) => («사업시행자» w x)
     --| 조건: 사회기반시설 (x 는 사회기반시설), 공개경쟁결정 (총민간사업비 c 가 실시협약의 공개경쟁과정을 거쳐 결정되었다)
-    cond := fun w (x, y, c) => ((«사회기반시설» w y) ∧ («제4조제1호또는제2호방식» w y) ∧ («공개경쟁결정» w c y))
+    cond := fun w (x, y, c) => ((«사회기반시설» w y) ∧ («□또는□방식» (.ref "L001587.A4.I1") (.ref "L001587.A4.I2") w y) ∧ («공개경쟁결정» w c y))
     --| 행위: 무상기간 (기간 c 는 무상 사용기간 또는 소유·수익 기간이다), 무상사용수익가능 (x 가 시설 y 를 준공 후 일정기간 무상으로 사용·수익할 수 있다)
     act := fun w (x, y, c) => (∃ g : Entity, ((«무상기간» w g y) ∧ («무상사용수익가능» w x y))) }
 
@@ -3099,7 +3084,7 @@ def A25.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업시행자 (x 는 사업시행자)
     subject := fun w (x, y, c) => («사업시행자» w x)
     --| 조건: 사회기반시설 (x 는 사회기반시설), 공개경쟁결정 (총민간사업비 c 가 실시협약의 공개경쟁과정을 거쳐 결정되었다)
-    cond := fun w (x, y, c) => ((«사회기반시설» w y) ∧ («제4조제3호방식» w y) ∧ («공개경쟁결정» w c y))
+    cond := fun w (x, y, c) => ((«사회기반시설» w y) ∧ («□방식» (.ref "L001587.A4.I3") w y) ∧ («공개경쟁결정» w c y))
     --| 행위: 무상기간 (기간 c 는 무상 사용기간 또는 소유·수익 기간이다), 소유수익가능 (x 가 시설 y 를 준공 후 일정기간 소유·수익할 수 있다)
     act := fun w (x, y, c) => (∃ g : Entity, ((«무상기간» w g y) ∧ («소유수익가능» w x y))) }
 
@@ -3459,7 +3444,7 @@ def A35.N1 : NormB (Entity × Entity) :=
     --| 주체: 관리기관 (x 는 관리기관)
     subject := fun w (x, y) => («관리기관» w x)
     --| 조건: 민간투자자금대출 (x 는 민간투자사업자금의 대출등)
-    cond := fun w (x, y) => (∃ z : Entity, ((«민간투자자금대출» w z) ∧ («제34조보증» w x z)))
+    cond := fun w (x, y) => (∃ z : Entity, ((«민간투자자금대출» w z) ∧ («□보증» (.ref "L001587.A34") w x z)))
     --| 행위: 보증계약체결 (사건 e 에서 관리기관 x 가 대출기관등과 보증계약을 체결함)
     act := fun w (x, y) => (∃ e : Entity, ((«보증계약체결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («대출기관등/1» w y))) }
 
@@ -3795,7 +3780,7 @@ def A42.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 업무수행 (e 는 x 가 업무를 수행하는 사건이다), 제43조투자 (e 는 x 가 제43조에 따라 자산을 투자하는 사건이다), 자산운용범위내업무
-    act := fun w (x, e) => (∃ e : Entity, ((«업무수행/1» w e) ∧ Sym.«행위자» w e x ∧ ¬ («제43조투자/1» w e) ∧ ¬ («자산운용범위내업무» w x e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«업무수행/1» w e) ∧ Sym.«행위자» w e x ∧ ¬ («□투자» (.ref "L001587.A43") w e) ∧ ¬ («자산운용범위내업무» w x e))) }
 
 --| 사회기반시설에 대한 민간투자법 · L001587.A43.P1.I1 · 규범 N1 (permission)
 --| 사모집합투자기구 아닌 경우 자산총액 10% 이내 한도(P1 단서)는 별도 규율
@@ -4267,7 +4252,7 @@ def A46_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 경쟁집행해침 (x 의 행위가 경쟁의 공정한 집행을 해칠 염려가 있음), 실시협약이행해침 (x 의 행위가 실시협약의 적정한 이행을 해칠 염려가 있음), 부적합 (x 를 민간투자사업에 참가시키는 것이 부적합하다고 인정됨)
     cond := fun w (x, y, e) => ((OT.evaluative "경쟁의 공정한 집행을 해칠 염려가 있다" "L001587.A46_2" w y) ∨ (OT.evaluative "실시협약의 적정한 이행을 해칠 염려가 있다" "L001587.A46_2" w y) ∨ (OT.evaluative "부적합하다고 인정되는" "L001587.A46_2" w y))
     --| 행위: 참가자격제한 (사건 e 에서 개체 y 의 민간투자사업 참가자격이 제한됨), 제한기간 (사건 e 의 참가자격 제한 기간이 y (2년 이내)), 대통령령정하는바
-    act := fun w (x, y, e) => (∃ e : Entity, ((«참가자격제한» w e y) ∧ Sym.«행위자» w e x ∧ (∃ auto32 : Entity, ((«2년» w auto32) ∧ («제한기간» w e auto32))) ∧ («대통령령정하는바» w e x))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«참가자격제한» w e y) ∧ Sym.«행위자» w e x ∧ (∃ auto32 : Entity, ((Quantity.denotes w auto32 (.period { years := 2 })) ∧ («제한기간» w e auto32))) ∧ («대통령령정하는바» w e x))) }
 
 --| 사회기반시설에 대한 민간투자법 · L001587.A46_2 · 규범 N2 (obligation)
 --| N1 제한 사건과의 결속은 암묵적
@@ -4301,7 +4286,7 @@ def A47.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 주무관청 (x 는 주무관청)
     subject := fun w (x, k, y) => («주무관청» w x)
     --| 조건: -
-    cond := fun w (x, k, y) => ((«지정승인확인» w y) ∧ («제46조처분가능» w x y))
+    cond := fun w (x, k, y) => ((«지정승인확인» w y) ∧ («□처분가능» (.ref "L001587.A46") w x y))
     --| 행위: 처분 (x 는 이 법에 따른 명령이나 그 밖의 필요한 처분)
     act := fun w (x, k, y) => (∃ e : Entity, ((«처분» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -4667,7 +4652,8 @@ def A62.I1 : SanctionB :=
     --| 부과 요건: 사업시행자지정받음 (x 가 사업 y 의 사업시행자 지정을 받은 사건), 부정방법 (e 는 거짓이나 그 밖의 부정한 방법으로 행한 사건)
     trigger := fun w x => (∃ i : Entity, (∃ e : Entity, ((«사업시행자지정받음» w x i) ∧ («부정방법» w e x))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 사회기반시설에 대한 민간투자법 · L001587.A62.I2 · 형벌 (필수, 법원)
 def A62.I2 : SanctionB :=
@@ -4677,7 +4663,8 @@ def A62.I2 : SanctionB :=
     --| 부과 요건: 실시계획승인받음 (x 가 사업 y 의 실시계획 승인 또는 변경승인을 받은 사건), 부대사업승인받음 (x 가 부대사업 y 의 시행 승인을 받은 사건), 부정방법 (e 는 거짓이나 그 밖의 부정한 방법으로 행한 사건)
     trigger := fun w x => (∃ i : Entity, (∃ e : Entity, (((«실시계획승인받음» w x i) ∨ («부대사업승인받음» w x i)) ∧ («부정방법» w e x))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 사회기반시설에 대한 민간투자법 · L001587.A62.I3 · 형벌 (필수, 법원)
 def A62.I3 : SanctionB :=
@@ -4687,7 +4674,8 @@ def A62.I3 : SanctionB :=
     --| 부과 요건: 민간투자사업시행 (x 가 y 를 시행한다), 실시계획승인미필 (x 가 사업 y 의 실시계획 승인 또는 변경승인을 받지 아니한 상태)
     trigger := fun w x => (∃ i : Entity, (∃ e : Entity, ((«민간투자사업시행» w e x) ∧ Sym.«대상» w e i ∧ («실시계획승인미필» w x i))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 사회기반시설에 대한 민간투자법 · L001587.A62.I4 · 형벌 (필수, 법원)
 def A62.I4 : SanctionB :=
@@ -4697,7 +4685,8 @@ def A62.I4 : SanctionB :=
     --| 부과 요건: 자산운용위반 (e 는 제43조의 자산운용 범위를 위반한 사건)
     trigger := fun w x => (∃ e : Entity, («자산운용위반» w e x))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 사회기반시설에 대한 민간투자법 · L001587.A64 · 벌금 (필수, 법원)
 def A64.P1 : SanctionB :=

@@ -1,20 +1,20 @@
 {
  "entries": [
   {
-   "ident": "T30ilinae",
-   "term": "<<30일이내>>"
-  },
-  {
    "ident": "T4geup9geupgongmuwon",
    "term": "<<4급9급공무원>>"
   },
   {
-   "ident": "T5nyeongeomtoganeung",
-   "term": "<<5년검토가능>>"
+   "ident": "QGeomtoganeung",
+   "term": "<<□검토가능>>"
   },
   {
-   "ident": "T5nyeonmada",
-   "term": "<<5년마다>>"
+   "ident": "QMada",
+   "term": "<<□마다>>"
+  },
+  {
+   "ident": "QTeukchik",
+   "term": "<<□특칙>>"
   },
   {
    "ident": "Gagyeoksanjeonggijun",
@@ -1621,6 +1621,10 @@
    "term": "<<요청/1>>"
   },
   {
+   "ident": "YocheongilQ",
+   "term": "<<요청일□>>"
+  },
+  {
    "ident": "Yongdobyeongyeong",
    "term": "<<용도변경>>"
   },
@@ -2013,10 +2017,6 @@
    "term": "<<정밀조사/1>>"
   },
   {
-   "ident": "Je39joteukchik",
-   "term": "<<제39조특칙>>"
-  },
-  {
    "ident": "Jegeojochi",
    "term": "<<제거조치>>"
   },
@@ -2063,6 +2063,10 @@
   {
    "ident": "Josajeomgeom1",
    "term": "<<조사점검/1>>"
+  },
+  {
+   "ident": "JosajugiQ",
+   "term": "<<조사주기□>>"
   },
   {
    "ident": "Joseongsaeop",
@@ -2475,10 +2479,6 @@
   {
    "ident": "Tojisoyujapogwalseunggyein",
    "term": "<<토지소유자포괄승계인>>"
-  },
-  {
-   "ident": "Tojiiyonggyujegibonbeopje8jo",
-   "term": "<<토지이용규제기본법제8조>>"
   },
   {
    "ident": "Tonggwa",

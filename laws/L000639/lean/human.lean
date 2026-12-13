@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000639
 open Lawlean Lawlean.Sym
 
-opaque «3년이상» : World → Entity → Prop
 opaque «개선발전» : World → Entity → Prop
 opaque «거부» : World → Entity → Prop
 opaque «거절/1» : World → Entity → Prop
@@ -22,7 +21,6 @@ opaque «관계기관제출/4» : World → Entity → Entity → Entity → Ent
 opaque «관보» : World → Entity → Prop
 opaque «광고/1» : World → Entity → Prop
 opaque «구성» : World → Entity → Entity → Prop
-opaque «기간3개월이상» : World → Entity → Prop
 opaque «기명날인/3» : World → Entity → Entity → Entity → Prop
 opaque «납부» : World → Entity → Entity → Prop
 opaque «년» : World → Entity → Entity → Prop
@@ -115,7 +113,6 @@ opaque «재정경제부장관승인/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «정관기재사항/2» : World → Entity → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제2항에따른세무자문사무소» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출됨» : World → Entity → Prop
 opaque «조사통지/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -144,6 +141,16 @@ opaque «학력경력등홍보사항» : World → Entity → Prop
 opaque «한국공인회계사회» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «회원/1» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□등록거부» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□에따른세무자문사무소» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «처분후□경과» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
 
@@ -257,8 +264,6 @@ opaque «응시» : World → Entity → Entity → Prop
 
 opaque «최종합격발표일» : World → Entity → Entity → Prop
 
-opaque «제4조사유» : World → Entity → Entity → Entity → Prop
-
 opaque «과목과필요사항» : World → Entity → Prop
 def «과목과필요사항».delegated : Delegated Unit :=
   { src := "L000639.A5.P3", instrument := "대통령령", what := "세무사 자격시험의 과목과 그 밖에 시험에 필요한 사항" }
@@ -288,8 +293,6 @@ opaque «세무사시험» : World → Entity → Prop
 opaque «탄핵파면해임» : World → Entity → Prop
 
 opaque «강등정직처분» : World → Entity → Entity → Prop
-
-opaque «처분후2년경과» : World → Entity → Entity → Prop
 
 opaque «제1차합격» : World → Entity → Entity → Prop
 
@@ -338,8 +341,6 @@ opaque «개업휴업폐업» : World → Entity → Entity → Prop
 opaque «대통령령사항» : World → Entity → Prop
 def «대통령령사항».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "제1항 등록사항, 제2항 갱신 방법, 제5항 신고 방법" }
-
-opaque «30일이내» : World → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
 
@@ -913,10 +914,6 @@ opaque «의결» : World → Entity → Entity → Prop
 
 opaque «징계사유발생» : World → Entity → Entity → Prop
 
-opaque «제1항징계» : World → Entity → Prop
-
-opaque «제3항등록거부» : World → Entity → Prop
-
 opaque «등록취소요구» : World → Entity → Prop
 
 opaque «공직퇴임» : World → Entity → Prop
@@ -1053,8 +1050,6 @@ opaque «국제조세업무» : World → Entity → Prop
 def «국제조세업무».delegated : Delegated Unit :=
   { src := "L000639.A19_7.I2", instrument := "대통령령", what := "국제조세에 관한 상담 또는 자문의 범위" }
 
-opaque «제19조의7업무» : World → Entity → Prop
-
 opaque «개인외국세무자문사무소개설» : World → Entity → Entity → Prop
 
 opaque «개인사무소고용» : World → Entity → Entity → Prop
@@ -1161,21 +1156,7 @@ opaque «의결권출자지분» : World → Entity → Entity → Prop
 
 opaque «출자금» : World → Entity → Entity → Entity → Prop
 
-opaque «100분의50미만» : World → Entity → Entity → Prop
-
-opaque «100분의10미만» : World → Entity → Entity → Prop
-
 opaque «세무법인외국자문» : World → Entity → Prop
-
-opaque «제6조준용» : World → Entity → Prop
-
-opaque «제12조준용» : World → Entity → Prop
-
-opaque «제14조준용» : World → Entity → Prop
-
-opaque «제17조준용» : World → Entity → Prop
-
-opaque «제7조의2준용» : World → Entity → Prop
 
 opaque «법률» : World → Entity → Prop
 
@@ -1281,8 +1262,6 @@ opaque «위반행위» : World → Entity → Entity → Prop
 
 opaque «몰수» : World → Entity → Prop
 
-opaque «제22조의2제3호죄» : World → Entity → Prop
-
 opaque «사정알고받음» : World → Entity → Entity → Prop
 
 opaque «금품이익» : World → Entity → Prop
@@ -1293,7 +1272,7 @@ def «세무대리» : World → Entity → Prop :=
 
 --| 세무사법 · L000639.A4 · 정의 «결격사유»
 def «결격사유» : World → Entity → Entity → Prop :=
-  fun w x d => (∃ j : Entity, («제4조사유» w x j d))
+  fun w x d => (∃ j : Entity, («□사유» (.ref "L000639.A4") w x j d))
 
 --| 세무사법 · L000639.A12_3.P3 · 정의 «금지행위»
 def «금지행위» : World → Entity → Prop :=
@@ -1497,7 +1476,7 @@ def A5_2.N3 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 탄핵파면해임 (x 가 탄핵이나 징계처분으로 파면 또는 해임됨), 강등정직처분 (x 가 강등 또는 정직처분을 받음 (시점 a)), 처분후2년경과 (사건 a 로부터 2년이 지나지 아니함)
-    cond := fun w x => (∃ a : Entity, ((«탄핵파면해임» w x) ∨ ((«강등정직처분» w x a) ∧ ¬ («처분후2년경과» w a a))))
+    cond := fun w x => (∃ a : Entity, ((«탄핵파면해임» w x) ∨ ((«강등정직처분» w x a) ∧ ¬ («처분후□경과» (.period { years := 2 }) w a a))))
     --| 행위: 시험면제 (x 는 사건 e 에서 시험 k 가 면제된다)
     act := fun w x => (∃ k : Entity, ¬ («시험면제» w x k)) }
 
@@ -1567,7 +1546,7 @@ def A6.N3 : NormB (Entity × Entity) :=
     --| 조건: 등록갱신 (e 는 제1항 등록을 갱신하는 행위), 기간 (x 는 기간 (시점에서 시점까지))
     cond := fun w (x, d) => ((«등록갱신» w x x) ∧ («기간» w d))
     --| 행위: 갱신기간 (d 는 갱신의 기간 (3년 이상))
-    act := fun w (x, d) => ((«갱신기간» w d x) ∧ («3년이상» w d)) }
+    act := fun w (x, d) => ((«갱신기간» w d x) ∧ (Quantity.denotes w d (.bound .ge (.period { years := 3 })))) }
 
 --| 세무사법 · L000639.A6.P3 · 규범 N4 (obligation)
 def A6.N4 : NormB (Entity × Entity) :=
@@ -1589,7 +1568,7 @@ def A6.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 재정경제부장관 (x 는 재정경제부장관)
     subject := fun w (x, e, d) => («재정경제부장관» w x)
     --| 조건: 등록거부 (e 는 재정경제부장관이 x 의 등록을 거부하는 처분), 기간 (x 는 기간 (시점에서 시점까지)), 30일이내 (d 는 등록신청을 받은 날부터 30일 이내의 기간)
-    cond := fun w (x, e, d) => ((«등록거부» w e x) ∧ («기간» w d) ∧ («30일이내» w d))
+    cond := fun w (x, e, d) => ((«등록거부» w e x) ∧ («기간» w d) ∧ (Quantity.denotes w d (.bound .le (.period { days := 30 }))))
     --| 행위: 거부사유통지 (e 는 등록거부 사유를 신청인에게 알리는 통지)
     act := fun w (x, e, d) => (∃ e2 c : Entity, ((«거부사유통지» w e2 x) ∧ Sym.«내용» w e2 c ∧ Sym.«상대방» w e2 x)) }
 
@@ -2627,7 +2606,7 @@ def A16_15.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통보 (x 는 제16조의15제3항의 통보)
     cond := fun w (x, e, c) => (∃ e0 : Entity, ((«통보» w e0) ∧ Sym.«상대방» w e0 x ∧ Sym.«내용» w e0 c))
     --| 행위: 공개 (x 는 제16조의15제4항의 인터넷 홈페이지 공개)
-    act := fun w (x, e, c) => (∃ e1 : Entity, ((«공개» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«내용» w e1 c ∧ («인터넷홈페이지» w e1) ∧ («기간3개월이상» w e1))) }
+    act := fun w (x, e, c) => (∃ e1 : Entity, ((«공개» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«내용» w e1 c ∧ («인터넷홈페이지» w e1) ∧ («기간□» (.bound .ge (.period { months := 3 })) w e1))) }
 
 --| 세무사법 · L000639.A16_16.P1 · 규범 N1 (declaration)
 --| 제10조부터 제12조의5 등 열거 규정을 세무법인에 맞게 준용; '세무사'를 '세무법인'으로 보고 제17조제4항 '징계'를 '등록취소 및 업무정지'로 봄
@@ -2674,7 +2653,7 @@ def A17.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 재정경제부장관 (x 는 재정경제부장관)
     subject := fun w (x, s, g) => («재정경제부장관» w x)
     --| 조건: 등록취소요구 (세무사 x 가 제7조제3호·제4호에 따라 등록이 취소됨), 제3항등록거부 (x 는 제3항에 따른 등록거부)
-    cond := fun w (x, s, g) => ((«등록취소요구» w s) ∧ («제3항등록거부» w s) ∧ («징계위원회의결» w g))
+    cond := fun w (x, s, g) => ((«등록취소요구» w s) ∧ («□등록거부» (.ref "L000639.A17.P3") w s) ∧ («징계위원회의결» w g))
     --| 행위: 등록거부 (e 는 재정경제부장관이 x 의 등록을 거부하는 처분), 기간 (x 는 기간 (시점에서 시점까지)), 등록거부명령 (장관이 세무사 x 의 등록을 기간 y 동안 거부할 수 있다)
     act := fun w (x, s, g) => (∃ y : Entity, ((«등록거부» w s y) ∧ («기간» w y) ∧ («등록거부명령» w x s y))) }
 
@@ -3041,7 +3020,7 @@ def A19_8.N1 : NormB (Entity × Entity) :=
     --| 주체: 외국세무자문사 (x 는 외국세무자문사), 등록완료 (x 가 제6조에 따른 등록을 마침 (사건 a))
     subject := fun w (x, y) => ((«외국세무자문사» w x) ∧ («등록완료/1» w x))
     --| 조건: 제19조의7업무 (y 는 제19조의7에 따른 업무)
-    cond := fun w (x, y) => («제19조의7업무» w y)
+    cond := fun w (x, y) => («□업무» (.ref "L000639.A19_7") w y)
     --| 행위: 업무수행 (x 가 제19조의7 업무 i 를 수행하는 사실), 개인외국세무자문사무소개설 (x 가 1개의 개인 외국세무자문사무소를 개설함), 개인사무소고용 (x 가 개인 외국세무자문사무소의 외국세무자문사로 고용되어 있음), 법인사무소소속또는고용 (x 가 법인 외국세무자문사무소에 소속되거나 고용되어 있음), 세무법인고용 (x 가 제16조의3에 따라 설립된 세무법인의 외국세무자문사로 고용되어 있음)
     act := fun w (x, y) => ((«업무수행» w x y) → ((«개인외국세무자문사무소개설» w x y) ∨ («개인사무소고용» w x y) ∨ («법인사무소소속또는고용» w x y) ∨ («세무법인고용» w x y))) }
 
@@ -3127,7 +3106,7 @@ def A19_11.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 세무자문사무소 (x 는 세무자문사무소)
     subject := fun w (x, e, l) => («세무자문사무소» w x)
     --| 조건: 장소 (x 는 장소), 공시장소 (장소 x 가 사무소 안팎의 적절한 장소로서 사건 e 의 공시 장소임), 일반인식별용이 (일반인이 쉽게 알아볼 수 있도록)
-    cond := fun w (x, e, l) => ((«제2항에따른세무자문사무소» w x) ∧ («장소» w l) ∧ («공시장소» w l e) ∧ (OT.evaluative "일반인이 쉽게 알아볼 수 있도록" "L000639.A19_11" w e))
+    cond := fun w (x, e, l) => ((«□에따른세무자문사무소» (.ref "L000639.A19_11.P2") w x) ∧ («장소» w l) ∧ («공시장소» w l e) ∧ (OT.evaluative "일반인이 쉽게 알아볼 수 있도록" "L000639.A19_11" w e))
     --| 행위: 원자격국공시 (사건 e 가 개체 x 의 원자격국을 공시하는 행위임), 공시장소 (장소 x 가 사무소 안팎의 적절한 장소로서 사건 e 의 공시 장소임)
     act := fun w (x, e, l) => (∃ y : Entity, (∃ c : Entity, ((«원자격국공시» w c y) ∧ Sym.«행위자» w c x ∧ Sym.«대상» w c y ∧ (∃ auto27 : Entity, ((«원자격국» w auto27) ∧ Sym.«내용» w c auto27)) ∧ («공시장소» w l c)))) }
 
@@ -3198,7 +3177,7 @@ def A19_13.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 외국세무자문사 (x 는 외국세무자문사), 외국세무자문사무소 (x 는 법인 외국세무자문사무소)
     subject := fun w (x, y, z, e) => ((«외국세무자문사» w x) ∨ («외국세무자문사무소» w x))
     --| 조건: 세무사 (x 는 세무사), 세무법인 (x 는 세무법인), 제19조의7업무 (y 는 제19조의7에 따른 업무)
-    cond := fun w (x, y, z, e) => (((«세무사» w y) ∨ («세무법인» w y)) ∧ («제19조의7업무» w z))
+    cond := fun w (x, y, z, e) => (((«세무사» w y) ∨ («세무법인» w y)) ∧ («□업무» (.ref "L000639.A19_7") w z))
     --| 행위: 공동수임 (사건 e 에서 행위자 x 가 세무사 또는 세무법인 y 와 제19조의7 업무 z 를 공동으로 수임한다), 업무처리 (사건 e 에서 x 가 제19조의7 업무 y 를 처리한다)
     act := fun w (x, y, z, e) => ((«공동수임/4» w e x y z) ∨ («업무처리/3» w e x z)) }
 
@@ -3224,7 +3203,7 @@ def A19_14.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, m, e) => True
     --| 행위: 출자 (사건 e 에서 행위자 x 가 대상 y 에 출자한다), 의결권출자지분 (c 는 세무법인 y 의 의결권 있는 출자지분), 100분의50미만 (금액 m 이 기준 c 의 100분의 50 미만이다), 자본금총액 (c 는 자본금 총액 사항)
-    act := fun w (x, y, m, e) => ((«출자/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e m ∧ ((∃ c : Entity, ((«의결권출자지분» w c y) ∧ («100분의50미만» w m c))) ∨ (∃ c : Entity, ((«자본금총액/2» w c y) ∧ («100분의50미만» w m c))))) }
+    act := fun w (x, y, m, e) => ((«출자/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e m ∧ ((∃ c : Entity, ((«의결권출자지분» w c y) ∧ («□» (.bound .lt (.ratio (mkRat 50 100))) w m c))) ∨ (∃ c : Entity, ((«자본금총액/2» w c y) ∧ («□» (.bound .lt (.ratio (mkRat 50 100))) w m c))))) }
 
 --| 세무사법 · L000639.A19_14 · 규범 N2 (obligation)
 --| 외국세무자문사 1명당 출자금은 해당 세무법인의 의결권 있는 출자지분 또는 자본금 총액의 100분의 10 미만이어야 한다
@@ -3236,7 +3215,7 @@ def A19_14.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 출자금 (금액 m 은 외국세무자문사 x 가 세무법인 y 에 낸 출자금)
     cond := fun w (x, y, m) => («출자금» w x y m)
     --| 행위: 의결권출자지분 (c 는 세무법인 y 의 의결권 있는 출자지분), 100분의10미만 (금액 m 이 기준 c 의 100분의 10 미만이다), 자본금총액 (c 는 자본금 총액 사항)
-    act := fun w (x, y, m) => ((∃ c : Entity, ((«의결권출자지분» w c y) ∧ («100분의10미만» w m c))) ∨ (∃ c : Entity, ((«자본금총액/2» w c y) ∧ («100분의10미만» w m c)))) }
+    act := fun w (x, y, m) => ((∃ c : Entity, ((«의결권출자지분» w c y) ∧ («□» (.bound .lt (.ratio (mkRat 10 100))) w m c))) ∨ (∃ c : Entity, ((«자본금총액/2» w c y) ∧ («□» (.bound .lt (.ratio (mkRat 10 100))) w m c)))) }
 
 --| 세무사법 · L000639.A19_15 · 규범 N1 (constitutive)
 --| 준용 조문 목록은 vocab 의 준용 술어로 기호화. 필요한 읽기 변경의 구체 내용은 원문에 명시되지 않아 추측하지 않음
@@ -3248,7 +3227,7 @@ def A19_15.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제6조준용 (x 에 제6조(등록) 제2항·제3항 제1호·제4항을 필요한 읽기 변경으로 적용), 제12조준용 (x 에 제12조 및 제12조의2~제12조의5, 제12조의7을 필요한 읽기 변경으로 적용), 제14조준용 (x 에 제13조제1항, 제14조, 제14조의2, 제15조, 제16조의2, 제16조의4제2항제2·3호, 제16조의4제3항, 제16조의7, 제16조의10, 제16조의11, 제16조의13, 제16조의15제2항~제5항을 필요한 읽기 변경으로 적용), 제17조준용 (x 에 제17조, 제18조제2항, 제19조, 제20조 및 제24조를 필요한 읽기 변경으로 적용), 제7조의2준용 (x 에 제7조의2(관계 기관 간 업무협조)를 필요한 읽기 변경으로 적용)
-    act := fun w x => ((«제6조준용» w x) ∧ («제12조준용» w x) ∧ («제14조준용» w x) ∧ («제17조준용» w x) ∧ («제7조의2준용» w x)) }
+    act := fun w x => ((«□준용» (.ref "L000639.A6") w x) ∧ («□준용» (.ref "L000639.A12") w x) ∧ («□준용» (.ref "L000639.A14") w x) ∧ («□준용» (.ref "L000639.A17") w x) ∧ («□준용» (.ref "L000639.A7_2") w x)) }
 
 --| 세무사법 · L000639.A20.P1 · 규범 N1 (prohibition)
 --| 단서의 면제 조건은 exempt 로 옮김
@@ -3395,7 +3374,7 @@ def A25.N1 : NormB (Entity) :=
     --| 주체: -
     subject := fun w i => True
     --| 조건: 제22조의2제3호죄 (x 는 세무사법 제22조의2제3호부터 제5호까지의 죄를 범한 자), 금품이익 (i 는 금품이나 그 밖의 이익), 사정알고받음 (x 는 사정을 아는 제3자로서 이익 i 를 받음)
-    cond := fun w i => (∃ x : Entity, ((«제22조의2제3호죄» w x) ∧ («금품이익» w i) ∧ ((«받음» w x i) ∨ («사정알고받음» w x i))))
+    cond := fun w i => (∃ x : Entity, ((«□죄» (.ref "L000639.A22_2.I3") w x) ∧ («금품이익» w i) ∧ ((«받음» w x i) ∨ («사정알고받음» w x i))))
     --| 행위: 몰수 (x 는 몰수 (부가형))
     act := fun w i => («몰수» w i)
     --| 면제: 몰수불능 (이익 i 를 몰수할 수 없는 사정)
@@ -3419,7 +3398,8 @@ def A22.P1.I1 : SanctionB :=
     --| 부과 요건: 세무대리행위 (e 는 세무대리 행위)
     trigger := fun w x => (∃ e : Entity, ((«세무대리행위» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 세무사법 · L000639.A22.P1.I2 · 형벌 (필수, 법원)
 def A22.P1.I2 : SanctionB :=
@@ -3429,7 +3409,8 @@ def A22.P1.I2 : SanctionB :=
     --| 부과 요건: 비밀 (x 는 직무상 알게 된 비밀), 직무상알게됨 (x 가 c 를 직무상 알게 됨), 누설 (사건 e 가 행위자 x 가 대상 비밀을 누설하는 행위)
     trigger := fun w x => (∃ c : Entity, ((«비밀» w c) ∧ («직무상알게됨» w x c) ∧ (∃ e : Entity, ((«누설» w e c) ∧ Sym.«행위자» w e x))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 세무사법 · L000639 · 형벌 (필수, 법원)
 def A22_2.I1 : SanctionB :=
@@ -3549,7 +3530,8 @@ def A23.I1 : SanctionB :=
     --| 부과 요건: 사무소설치위반 (x 가 i 와 관련하여 사무소 설치 제한(1개 사무소, 동시종사 시 별도 사무소 금지)을 위반한 상태)
     trigger := fun w x => (∃ i : Entity, («사무소설치위반» w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 세무사법 · L000639.A23.I2 · 벌금 (필수, 법원)
 def A23.I2 : SanctionB :=
@@ -3559,7 +3541,8 @@ def A23.I2 : SanctionB :=
     --| 부과 요건: 계쟁권리양수 (x 가 i 를 양수한 상태 (i 는 계쟁권리))
     trigger := fun w x => (∃ i : Entity, («계쟁권리양수» w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 세무사법 · L000639.A23.I3 · 벌금 (필수, 법원)
 def A23.I3 : SanctionB :=
@@ -3569,7 +3552,8 @@ def A23.I3 : SanctionB :=
     --| 부과 요건: 공무원겸직 (x 가 공무원을 겸하는 상태 (제16조 단서 예외 제외)), 영리업무종사 (x 가 영리 업무에 종사하는 상태)
     trigger := fun w x => ((«공무원겸직» w x) ∨ («영리업무종사» w x))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 세무사법 · L000639.A23.I4 · 벌금 (필수, 법원)
 def A23.I4 : SanctionB :=
@@ -3579,7 +3563,8 @@ def A23.I4 : SanctionB :=
     --| 부과 요건: 경업 (x 가 제16조의12 의 경업을 한 상태)
     trigger := fun w x => («경업» w x)
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 세무사법 · L000639.A24 · 벌금 (필수, 법원)
 def A24 : SanctionB :=

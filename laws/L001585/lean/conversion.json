@@ -1,24 +1,36 @@
 {
  "entries": [
   {
-   "ident": "T10il",
-   "term": "<<10일>>"
-  },
-  {
-   "ident": "T14ilgyeonggwa",
-   "term": "<<14일경과>>"
-  },
-  {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
-  },
-  {
-   "ident": "T7il",
-   "term": "<<7일>>"
-  },
-  {
    "ident": "N1somyeoldambomulgwon",
    "term": "<<N1소멸담보물권>>"
+  },
+  {
+   "ident": "QQ",
+   "term": "<<□·□>>"
+  },
+  {
+   "ident": "QGakhogubunja",
+   "term": "<<□각호구분자>>"
+  },
+  {
+   "ident": "QGubunja",
+   "term": "<<□구분자>>"
+  },
+  {
+   "ident": "QApryu",
+   "term": "<<□압류>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QChamgaapryu",
+   "term": "<<□참가압류>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gadeunggidambogwonseoljeong",
@@ -313,8 +325,8 @@
    "term": "<<공매/3>>"
   },
   {
-   "ident": "Gongmae1nyeon5hoemimaegak",
-   "term": "<<공매1년5회미매각>>"
+   "ident": "GongmaeQMimaegak",
+   "term": "<<공매□미매각>>"
   },
   {
    "ident": "Gongmaegonggo",
@@ -809,14 +821,6 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan10ilinae",
-   "term": "<<기간10일이내>>"
-  },
-  {
-   "ident": "Gigan20ilinae",
-   "term": "<<기간20일이내>>"
-  },
-  {
    "ident": "Gigwan",
    "term": "<<기관>>"
   },
@@ -835,10 +839,6 @@
   {
    "ident": "Gihan",
    "term": "<<기한>>"
-  },
-  {
-   "ident": "Gihan3ilinae",
-   "term": "<<기한3일이내>>"
   },
   {
    "ident": "Gihannae",
@@ -1985,6 +1985,10 @@
    "term": "<<사실>>"
   },
   {
+   "ident": "SasilgyeonggwaQ",
+   "term": "<<사실경과□>>"
+  },
+  {
    "ident": "Sasiltongji",
    "term": "<<사실통지>>"
   },
@@ -2029,12 +2033,12 @@
    "term": "<<사유>>"
   },
   {
-   "ident": "Sayu84jo1hang",
-   "term": "<<사유84조1항>>"
-  },
-  {
    "ident": "Sayu86jo2ho3ho",
    "term": "<<사유86조2호3호>>"
+  },
+  {
+   "ident": "SayuQ",
+   "term": "<<사유□>>"
   },
   {
    "ident": "Sayusomyeol",
@@ -2465,12 +2469,8 @@
    "term": "<<압류가능재산>>"
   },
   {
-   "ident": "Apryugyeonggwa3gaewolguksemihwakjeong",
-   "term": "<<압류경과3개월국세미확정>>"
-  },
-  {
-   "ident": "Apryugyeonggwa3gaewolguksemihwakjeong1",
-   "term": "<<압류경과3개월국세미확정/1>>"
+   "ident": "ApryugyeonggwaQGuksemihwakjeong",
+   "term": "<<압류경과□국세미확정>>"
   },
   {
    "ident": "Apryugeumjeon",
@@ -3333,18 +3333,6 @@
    "term": "<<정지조건부채권>>"
   },
   {
-   "ident": "Je1hangjeokyong",
-   "term": "<<제1항적용>>"
-  },
-  {
-   "ident": "Je1hangchamgaapryu",
-   "term": "<<제1항참가압류>>"
-  },
-  {
-   "ident": "Je31joje2hangapryu",
-   "term": "<<제31조제2항압류>>"
-  },
-  {
    "ident": "Je3ja",
    "term": "<<제3자>>"
   },
@@ -3379,26 +3367,6 @@
   {
    "ident": "Je3chaemujaiteum",
    "term": "<<제3채무자있음>>"
-  },
-  {
-   "ident": "Je52joje3hangJe4hang",
-   "term": "<<제52조제3항·제4항>>"
-  },
-  {
-   "ident": "Je56joui2je1hanggubunja",
-   "term": "<<제56조의2제1항구분자>>"
-  },
-  {
-   "ident": "Je56joui3je1hanggakhogubunja",
-   "term": "<<제56조의3제1항각호구분자>>"
-  },
-  {
-   "ident": "Je56joui3je1hanggubunja",
-   "term": "<<제56조의3제1항구분자>>"
-  },
-  {
-   "ident": "Je67joje2hohaedang",
-   "term": "<<제67조제2호해당>>"
   },
   {
    "ident": "Jegong",
@@ -4109,8 +4077,8 @@
    "term": "<<추가제공요구>>"
   },
   {
-   "ident": "Chusangagyeok1cheonmanwonmiman",
-   "term": "<<추산가격1천만원미만>>"
+   "ident": "ChusangagyeokQ",
+   "term": "<<추산가격□>>"
   },
   {
    "ident": "Chusimganeungyegeumyugajeunggwon",
@@ -4251,6 +4219,10 @@
   {
    "ident": "Tongjiseosongdal3",
    "term": "<<통지서송달/3>>"
+  },
+  {
+   "ident": "TongjiilrobuteoQ",
+   "term": "<<통지일로부터□>>"
   },
   {
    "ident": "Toejikseonggeupyeochaegwon",

@@ -31,6 +31,8 @@ opaque «통지/1» : World → Entity → Prop
 opaque «특약» : World → Entity → Prop
 opaque «효력» : World → Entity → Prop
 
+opaque «변제기도과□» : Quantity.Value → World → Entity → Prop
+
 opaque «재산권» : World → Entity → Prop
 
 opaque «등기» : World → Entity → Prop
@@ -203,8 +205,6 @@ opaque «말소청구» : World → Entity → Entity → Prop
 opaque «청산금변제완료» : World → Entity → Prop
 
 opaque «채무액지급» : World → Entity → Entity → Prop
-
-opaque «변제기도과10년» : World → Entity → Prop
 
 opaque «선의제삼자소유취득» : World → Entity → Prop
 
@@ -585,11 +585,11 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 채무자등 (채무자, 담보가등기목적 부동산의 물상보증인, 담보가등기 후 소유권을 취득한 제삼자)
     subject := fun w (x, i, e) => («채무자등» w x)
     --| 조건: 담보목적소유이전등기 (채권담보 목적으로 마쳐진 소유권이전등기 x), 청산금변제완료 (x 의 청산금채권이 변제되어 소멸함), 변제기도과10년 (채무 x 의 변제기가 지난 때부터 10년이 지남), 선의제삼자소유취득 (선의의 제삼자가 담보목적부동산 x 의 소유권을 취득함)
-    cond := fun w (x, i, e) => ((«담보목적소유이전등기» w i) ∧ («청산금변제완료» w x) ∧ ¬ ((«변제기도과10년» w i) ∨ (∃ y : Entity, ((«선의제삼자소유취득» w y) ∧ Sym.«대상» w e i))))
+    cond := fun w (x, i, e) => ((«담보목적소유이전등기» w i) ∧ («청산금변제완료» w x) ∧ ¬ ((«변제기도과□» (.period { years := 10 }) w i) ∨ (∃ y : Entity, ((«선의제삼자소유취득» w y) ∧ Sym.«대상» w e i))))
     --| 행위: 말소청구 (x 가 개체 y 의 말소를 청구할 수 있는 행위(청구권 행사))
     act := fun w (x, i, e) => (∃ e : Entity, ((«말소청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 변제기도과10년 (채무 x 의 변제기가 지난 때부터 10년이 지남), 선의제삼자소유취득 (선의의 제삼자가 담보목적부동산 x 의 소유권을 취득함)
-    exempt := fun w (x, i, e) => ((«변제기도과10년» w i) ∨ (∃ y : Entity, ((«선의제삼자소유취득» w y) ∧ Sym.«대상» w e i))) }
+    exempt := fun w (x, i, e) => ((«변제기도과□» (.period { years := 10 }) w i) ∨ (∃ y : Entity, ((«선의제삼자소유취득» w y) ∧ Sym.«대상» w e i))) }
 
 --| 가등기담보 등에 관한 법률 · L001257.A12.P1 · 규범 N1 (permission)
 --| 선택 연결사 '또는'은 원문 '~하거나' 해석

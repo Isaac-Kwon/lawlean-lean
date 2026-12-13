@@ -52,7 +52,6 @@ opaque «전시기법개발운영보급/1» : World → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정기검사/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제작형성후50년/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조언/1» : World → Entity → Prop
 opaque «지정» : World → Entity → Entity → Prop
@@ -68,6 +67,10 @@ opaque «필요» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협회사업/1» : World → Entity → Prop
 opaque «후원금받기/1» : World → Entity → Prop
+
+opaque «□□적용» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «제작형성후□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -94,12 +97,6 @@ opaque «각급학교» : World → Entity → Prop
 opaque «설치운영» : World → Entity → Entity → Prop
 
 opaque «이법적용» : World → Entity → Prop
-
-opaque «제17조제3항제4항적용» : World → Entity → Prop
-
-opaque «제20조적용» : World → Entity → Prop
-
-opaque «제21조적용» : World → Entity → Prop
 
 opaque «과학관설립촉진» : World → Entity → Prop
 
@@ -213,8 +210,6 @@ opaque «국가중요과학기술자료» : World → Entity → Prop
 
 opaque «과학기술자료» : World → Entity → Prop
 
-opaque «제작형성후50년» : World → Entity → Entity → Prop
-
 opaque «의견청취» : World → Entity → Entity → Prop
 
 opaque «국가유산청장» : World → Entity → Prop
@@ -244,8 +239,6 @@ opaque «시도지사등록기관» : World → Entity → Prop
 opaque «지체없이등록» : World → Entity → Entity → Prop
 
 opaque «독립성자율성보장» : World → Entity → Prop
-
-opaque «제5조사업외업무» : World → Entity → Prop
 
 opaque «전시기법개발운영보급» : World → Entity → Entity → Prop
 
@@ -671,7 +664,7 @@ def A4.N1 : NormB (Entity) :=
     --| 조건: 각급학교설치과학관 (x 는 각급 학교에 설치ㆍ운영되는 과학관)
     cond := fun w x => («각급학교설치과학관» w x)
     --| 행위: 이법적용 (이 법을 적용받는다), 제17조제3항제4항적용 (제17조제3항ㆍ제4항이 적용된다), 제20조적용 (제20조가 적용된다), 제21조적용 (제21조가 적용된다)
-    act := fun w x => (¬ («이법적용» w x) ∧ («제17조제3항제4항적용» w x) ∧ («제20조적용» w x) ∧ («제21조적용» w x)) }
+    act := fun w x => (¬ («이법적용» w x) ∧ («□□적용» (.ref "L000767.A17.P3") (.ref "L000767.A17.P4") w x) ∧ («□적용» (.ref "L000767.A20") w x) ∧ («□적용» (.ref "L000767.A21") w x)) }
 
 --| 과학관의 설립ㆍ운영 및 육성에 관한 법률 · L000767.A4_2.P1 · 규범 N1 (obligation)
 --| 5년마다 수립의 기한은 act 에 포함하지 않음
@@ -893,7 +886,7 @@ def A5_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
     subject := fun w (x, c, e0) => («과학기술정보통신부장관» w x)
     --| 조건: 과학기술자료 (x 는 과학기술자료 (정의어)), 제작형성후50년 (c 는 제작ㆍ형성된 후 50년이 지난 과학기술자료), 등록 (c 는 과학관 x 의 등록)
-    cond := fun w (x, c, e0) => ((«과학기술자료» w c) ∧ («제작형성후50년/1» w c) ∧ (∃ e0 : Entity, ((«등록/1» w e0) ∧ Sym.«대상» w e0 c ∧ Sym.«행위자» w e0 x)))
+    cond := fun w (x, c, e0) => ((«과학기술자료» w c) ∧ («제작형성후□» (.period { years := 50 }) w c) ∧ (∃ e0 : Entity, ((«등록/1» w e0) ∧ Sym.«대상» w e0 c ∧ Sym.«행위자» w e0 x)))
     --| 행위: 의견청취 (사건 e 는 등록에 대해 국가유산청장의 의견을 듣는 행위), 국가유산청장 (x 는 국가유산청장)
     act := fun w (x, c, e0) => (∃ e : Entity, ((«의견청취/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto1 : Entity, ((«국가유산청장» w auto1) ∧ Sym.«상대방» w e auto1)) ∧ Sym.«내용» w e c)) }
 
@@ -1658,7 +1651,7 @@ def A24.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 등록 (c 는 과학관 x 의 등록), 등록취소 (e 는 등록과학관 k 에 대한 등록 취소 행위), 등록말소 (e 는 등록과학관 k 에 대한 등록 말소 행위)
     cond := fun w (x, a, k) => (∃ a : Entity, (((«등록» w a k) ∨ («등록취소» w a k) ∨ («등록말소» w a k)) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k))
     --| 행위: 통보 (e 는 사건 a 에 관한 통보 행위), 과기정통부장관 (x 는 과학기술정보통신부장관), 30일이내 (사건 a 에서 사건 e 까지 30일 이내)
-    act := fun w (x, a, k) => (∃ y : Entity, (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («과기정통부장관» w y) ∧ Sym.«대상» w e a ∧ (Sym.timely "30일 이내에" "L000767.A24" w a e)))) }
+    act := fun w (x, a, k) => (∃ y : Entity, (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («과기정통부장관» w y) ∧ Sym.«대상» w e a ∧ (Quantity.span .le ({ days := 30 }) w a e)))) }
 
 --| 과학관의 설립ㆍ운영 및 육성에 관한 법률 · L000767 · 간주 «공무원»
 def A6_4.P4 : Deeming :=

@@ -22,7 +22,6 @@ opaque Gyujeong : World → Entity → Prop
 opaque Gibongyehoeksurip3 : World → Entity → Entity → Entity → Prop
 opaque Nongrimeoeopin : World → Entity → Prop
 opaque Nongeoeopin : World → Entity → Prop
-opaque Nongeoeopjaehaedaechaekbeopje4jojeokyong : World → Entity → Prop
 opaque Nugudeunji : World → Entity → Prop
 opaque Daegyumojaehaebokgusaeop : World → Entity → Prop
 opaque Daebu2 : World → Entity → Entity → Prop
@@ -146,6 +145,10 @@ opaque Hyeopui1 : World → Entity → Prop
 opaque Hwalyong1 : World → Entity → Prop
 opaque Hyoyuljeokjungonggeomsapilyo : World → Entity → Prop
 opaque Huisaengjachumomokjeok : World → Entity → Prop
+
+opaque QJeokyong : Quantity.Value → World → Entity → Prop
+
+opaque Hyeongbeopje129jodeungjeokyong : World → Entity → Prop
 
 opaque Chodaehyeongsanbulpihaegujemokjeok : World → Entity → Prop
 
@@ -1145,8 +1148,6 @@ opaque Pihaejiwon : World → Entity → Entity → Prop
 
 opaque Wiwonhoewiwon : World → Entity → Prop
 
-opaque Hyeongbeopje129jodeungjeokyong : World → Entity → Prop
-
 def Imsijugeosiseol : World → Entity → Entity → Prop :=
   fun w s x => ((Siseol w s) ∧ (Jugeojegong w s x) ∧ (Daetongryeongryeongsukbaksiseol w s))
 
@@ -1402,7 +1403,7 @@ def A17.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L014952.A17.P4"
     kind := .permission
     subject := fun w (x, i, e) => (Gukgadeung w x)
-    cond := fun w (x, i, e) => ((Pihaejiyeok w i) ∧ (Nongeoeopin w i) ∧ ¬ (Nongeoeopjaehaedaechaekbeopje4jojeokyong w i))
+    cond := fun w (x, i, e) => ((Pihaejiyeok w i) ∧ (Nongeoeopin w i) ∧ ¬ (QJeokyong (.ref "L000446.A4") w i))
     act := fun w (x, i, e) => (∃ e : Entity, ((Jaehaebokgubijiwonhwakdae1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i)) }
 
 def A17.N5 : NormB (Entity × Entity × Entity) :=

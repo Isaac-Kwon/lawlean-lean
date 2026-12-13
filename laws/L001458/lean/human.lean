@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001458
 open Lawlean Lawlean.Sym
 
-opaque «1억원» : World → Entity → Prop
 opaque «거짓부정등록» : World → Entity → Prop
 opaque «게시/1» : World → Entity → Prop
 opaque «결과» : World → Entity → Prop
@@ -30,7 +29,6 @@ opaque «금액이하» : World → Entity → Entity → Prop
 opaque «기능안전성유지/1» : World → Entity → Prop
 opaque «기록작성보관/1» : World → Entity → Prop
 opaque «기준적합/1» : World → Entity → Prop
-opaque «기한1년이내» : World → Entity → Entity → Prop
 opaque «납부» : World → Entity → Prop
 opaque «납부기한경과» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
@@ -141,6 +139,15 @@ opaque «협력업자등재/1» : World → Entity → Prop
 opaque «협력의무/1» : World → Entity → Prop
 opaque «활용권고/1» : World → Entity → Prop
 opaque «효율적수행필요» : World → Entity → Prop
+
+opaque «□대행자» : Quantity.Value → World → Entity → Prop
+opaque «□위반결과입력» : Quantity.Value → World → Entity → Prop
+opaque «□위반인증검사» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «부품제조자□» : Quantity.Value → World → Entity → Prop
+opaque «영업사용자□» : Quantity.Value → World → Entity → Prop
+opaque «지정취소후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «취소일부터□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -444,10 +451,6 @@ opaque «수입대행» : World → Entity → Entity → Prop
 
 opaque «사용» : World → Entity → Entity → Prop
 
-opaque «부품제조자14조3항4호» : World → Entity → Prop
-
-opaque «영업사용자14조3항6호» : World → Entity → Prop
-
 opaque «제조수입대여판매업자» : World → Entity → Prop
 
 opaque «판매중개구매대행수입대행업자» : World → Entity → Prop
@@ -471,8 +474,6 @@ opaque «자체심사미실시» : World → Entity → Prop
 opaque «자체심사기록불량» : World → Entity → Prop
 
 opaque «명령위반» : World → Entity → Prop
-
-opaque «취소일부터1년» : World → Entity → Entity → Prop
 
 opaque «부품안전인증신청» : World → Entity → Entity → Prop
 
@@ -824,8 +825,6 @@ opaque «대행자» : World → Entity → Prop
 
 opaque «정기검사대행» : World → Entity → Entity → Prop
 
-opaque «제2호대행자» : World → Entity → Prop
-
 opaque «정기검사업무» : World → Entity → Prop
 
 opaque «정기검사거부» : World → Entity → Entity → Prop
@@ -843,8 +842,6 @@ opaque «정보망미입력» : World → Entity → Entity → Prop
 opaque «부당수수료» : World → Entity → Entity → Prop
 
 opaque «보완이행» : World → Entity → Entity → Prop
-
-opaque «지정취소후1년» : World → Entity → Entity → Prop
 
 opaque «과징금부과» : World → Entity → Entity → Prop
 
@@ -891,10 +888,6 @@ opaque «이법위반실형집행종료» : World → Entity → Entity → Prop
 opaque «이법위반집행유예중» : World → Entity → Prop
 
 opaque «대표자» : World → Entity → Entity → Prop
-
-opaque «기간2년» : World → Prop
-
-opaque «기간6개월» : World → Prop
 
 opaque «결격해소» : World → Entity → Entity → Prop
 
@@ -1134,15 +1127,9 @@ opaque «지정신청» : World → Entity → Entity → Prop
 
 opaque «기술교육직무교육업무» : World → Entity → Prop
 
-opaque «기간1년이내» : World → Entity → Prop
-
 opaque «자체점검거짓» : World → Entity → Prop
 
 opaque «승강기안전종합정보망입력거짓» : World → Entity → Prop
-
-opaque «제72조위반인증검사» : World → Entity → Prop
-
-opaque «제72조위반결과입력» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -1701,7 +1688,7 @@ def A6.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 등록사항변경 (사건 e 로 등록사항 c 가 변경된다), 등록일 (a 는 등록사항이 변경된 날)
     cond := fun w (x, e, a) => ((«등록사항변경/1» w a) ∧ («등록일» w a x))
     --| 행위: 변경등록 (e 는 제1항 후단에 따른 변경등록), 30일이내 (30일 이내에)
-    act := fun w (x, e, a) => (∃ e : Entity, ((«변경등록» w e) ∧ Sym.«행위자» w e x ∧ (Sym.timely "30일 이내에" "L001458.A39.P3" w a e))) }
+    act := fun w (x, e, a) => (∃ e : Entity, ((«변경등록» w e) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 승강기 안전관리법 · L001458.A6.P4 · 규범 N5 (obligation)
 def A6.N5 : NormB (Entity × Entity × Entity) :=
@@ -1712,7 +1699,7 @@ def A6.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 폐업또는휴업 (사건 e 로 사업 c 가 폐업 또는 휴업되거나 다시 시작된다)
     cond := fun w (x, e, a) => («폐업또는휴업» w a x)
     --| 행위: 신고 (사건 e 로 x 가 시ㆍ도지사에게 신고한다), 시도지사 (x 는 시ㆍ도지사), 30일이내 (30일 이내에)
-    act := fun w (x, e, a) => (∃ e s : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e s ∧ («시도지사» w s) ∧ (Sym.timely "30일 이내에" "L001458.A39.P3" w a e))) }
+    act := fun w (x, e, a) => (∃ e s : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e s ∧ («시도지사» w s) ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 승강기 안전관리법 · L001458.A7 · 규범 N1 (prohibition)
 --| 결격자 정의를 열거 호로 분해; 각 호는 결격 조건 술어로 연결
@@ -1801,7 +1788,7 @@ def A10.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사업정지필요 (x 는 제9조제1항제3호·제5호·제6호에 해당하여 사업정지를 명하여야 하는 경우)
     cond := fun w (x, i, e, c) => ((«사업정지필요» w i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)
     --| 행위: 과징금부과 (행위자 x 가 사건 e 로 과징금을 부과함)
-    act := fun w (x, i, e, c) => (∃ c : Entity, ((«과징금부과» w e i) ∧ Sym.«내용» w e c ∧ (∃ auto4 : Entity, ((«1억원» w auto4) ∧ («금액이하» w c auto4)))))
+    act := fun w (x, i, e, c) => (∃ c : Entity, ((«과징금부과» w e i) ∧ Sym.«내용» w e c ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.money 100000000)) ∧ («금액이하» w c auto4)))))
     --| 면제: 사업정지불편공익우려 (사업의 정지가 이용자 등에게 심한 불편을 주거나 공익을 해칠 우려가 있는 경우)
     exempt := fun w (x, i, e, c) => ¬ (OT.evaluative "사업의 정지가 이용자 등에게 심한 불편을 주거나 공익을 해칠 우려가 있는 경우" "L001458.A10.P1" w i) }
 
@@ -1958,7 +1945,7 @@ def A15.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L001458.A15.P3"
     kind := .prohibition
     --| 주체: 부품제조자14조3항4호 (x 는 승강기안전부품을 부분품이나 부속품으로 사용하여 승강기부품을 제조하는 자), 영업사용자14조3항6호 (x 는 승강기안전부품을 영업에 사용하는 자)
-    subject := fun w (x, i, e) => ((«부품제조자14조3항4호» w x) ∨ («영업사용자14조3항6호» w x))
+    subject := fun w (x, i, e) => ((«부품제조자□» (.ref "L001458.A14.P3.I4") w x) ∨ («영업사용자□» (.ref "L001458.A14.P3.I6") w x))
     --| 조건: 승강기안전부품 (x 는 대통령령으로 정하는 승강기 안전 관련 승강기부품), 부품안전인증표시있음 (x 는 부품안전인증표시등이 붙은 승강기안전부품)
     cond := fun w (x, i, e) => ((«승강기안전부품» w i) ∧ ¬ («부품안전인증표시있음» w i))
     --| 행위: 사용 (사건 e 에서 행위자가 개체 y 를 사용함)
@@ -1998,7 +1985,7 @@ def A16.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 제조수입업자 (승강기부품의 제조ㆍ수입업자)
     subject := fun w (x, a, e) => («제조수입업자» w x)
     --| 조건: 부품안전인증취소 (x 의 부품안전인증이 취소됨), 취소일부터1년 (시점 a 로부터 1년 이내에 있음)
-    cond := fun w (x, a, e) => (∃ a : Entity, ((«부품안전인증취소» w x) ∧ («취소일부터1년» w a x)))
+    cond := fun w (x, a, e) => (∃ a : Entity, ((«부품안전인증취소» w x) ∧ («취소일부터□» (.period { years := 1 }) w a x)))
     --| 행위: 부품안전인증신청 (사건 e 로 x 가 부품안전인증을 신청함), 같은모델부품 (y 는 같은 모델의 승강기안전부품)
     act := fun w (x, a, e) => (∃ e : Entity, ((«부품안전인증신청» w e x) ∧ Sym.«행위자» w e x ∧ («같은모델부품» w x))) }
 
@@ -2512,7 +2499,7 @@ def A36.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 대행자 (x 는 제36조제1항 각 호에 해당하는 대행 수범자 (제55조 공단 또는 제37조제1항 지정기관)), 대행업무 (x 는 부품안전인증 또는 승강기안전인증의 업무를 대행하는 자)
     act := fun w (x, y, e) => (∃ z : Entity, (∃ e : Entity, ((«대행자» w z) ∧ («대행업무» w y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«상대방» w e z)))
     --| 면제: 제2호대행자 (x 는 제37조제1항에 따라 정기검사 업무 대행기관으로 지정받은 법인ㆍ단체 또는 기관), 정기검사대행 (사건 e 는 개체 y 의 정기검사 업무 일부를 대행하게 하는 것)
-    exempt := fun w (x, y, e) => (∃ z : Entity, (¬ («제2호대행자» w z) ∨ («정기검사대행» w e y)))
+    exempt := fun w (x, y, e) => (∃ z : Entity, (¬ («□대행자» (.ref "L001458.A36.P1.I2") w z) ∨ («정기검사대행» w e y)))
     --| 대체 이행: -
     alt := fun w (x, y, e) => False }
 
@@ -2571,9 +2558,9 @@ def A37.N5 : NormB (Entity × Entity × Entity) :=
   { src := "L001458.A37.P4"
     kind := .prohibition
     --| 주체: 지정취소후1년 (x 는 날 y 로부터 1년 이내에 지정이 취소된 법인·단체·기관)
-    subject := fun w (x, y, e) => («지정취소후1년» w x y)
+    subject := fun w (x, y, e) => («지정취소후□» (.period { years := 1 }) w x y)
     --| 조건: 지정취소후1년 (x 는 날 y 로부터 1년 이내에 지정이 취소된 법인·단체·기관)
-    cond := fun w (x, y, e) => («지정취소후1년» w x y)
+    cond := fun w (x, y, e) => («지정취소후□» (.period { years := 1 }) w x y)
     --| 행위: 지정신청 (사건 e 로 x 가 교육기관 지정을 신청한다 (기한 d))
     act := fun w (x, y, e) => ¬ (∃ e : Entity, («지정신청» w e x)) }
 
@@ -2634,7 +2621,7 @@ def A39.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 등록사항 (사항 c 는 행정안전부령으로 정하는 등록사항), 등록사항변경 (사건 e 로 등록사항 c 가 변경된다)
     cond := fun w (x, e, a) => (∃ c : Entity, ((«등록사항» w c x) ∧ («등록사항변경» w a c) ∧ Sym.«행위자» w a x))
     --| 행위: 시도지사 (x 는 시ㆍ도지사), 변경등록 (e 는 제1항 후단에 따른 변경등록), 30일이내 (30일 이내에)
-    act := fun w (x, e, a) => (∃ b : Entity, ((«시도지사» w b) ∧ (∃ f : Entity, ((«변경등록» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f b ∧ (Sym.timely "30일 이내에" "L001458.A39.P3" w a f))))) }
+    act := fun w (x, e, a) => (∃ b : Entity, ((«시도지사» w b) ∧ (∃ f : Entity, ((«변경등록» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f b ∧ (Quantity.span .le ({ days := 30 }) w a f))))) }
 
 --| 승강기 안전관리법 · L001458.A39.P4 · 규범 N5 (obligation)
 def A39.N5 : NormB (Entity × Entity × Entity) :=
@@ -2645,7 +2632,7 @@ def A39.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 폐업또는휴업 (사건 e 로 사업 c 가 폐업 또는 휴업되거나 다시 시작된다)
     cond := fun w (x, e, a) => (∃ c : Entity, ((«폐업또는휴업» w a c) ∧ Sym.«행위자» w a x))
     --| 행위: 시도지사 (x 는 시ㆍ도지사), 신고 (사건 e 로 x 가 시ㆍ도지사에게 신고한다), 30일이내 (30일 이내에)
-    act := fun w (x, e, a) => (∃ b : Entity, ((«시도지사» w b) ∧ («신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ (Sym.timely "30일 이내에" "L001458.A39.P3" w a e))) }
+    act := fun w (x, e, a) => (∃ b : Entity, ((«시도지사» w b) ∧ («신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 승강기 안전관리법 · L001458.A40 · 규범 N1 (prohibition)
 --| 제39조 등록 신청자 x 가 결격사유 각 호 중 하나에 해당하면 등록 불가
@@ -3010,7 +2997,7 @@ def A53.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 교육기관 (x 는 기술교육 또는 직무교육 전담기관으로 지정된 법인ㆍ단체 또는 기관), 부정지정 (x 는 거짓이나 그 밖의 부정한 방법으로 교육기관으로 지정받은 상태), 업무정지명령위반교육 (사건 e 로 교육기관 x 가 업무정지기간 중 교육 y 를 실시함), 교육거부실시안함 (교육기관 x 가 교육 y 를 거부하거나 실시하지 아니함), 정당한사유 (정당한 사유가 있음), 지정기준미충족 (x 가 제1항 지정기준을 충족하지 못하게 된 상태), 취소또는업무정지사유
     cond := fun w (x, y, i) => ((«교육기관» w y) ∧ ((«부정지정» w y) ∨ («업무정지명령위반교육» w y i) ∨ ((«교육거부실시안함» w y i) ∧ ¬ (OT.evaluative "정당한 사유" "L001458.A53.P2.I3" w y)) ∨ («지정기준미충족» w y) ∨ («취소또는업무정지사유» w y)))
     --| 행위: 지정취소 (사건 e 로 행정안전부장관이 교육기관 y 의 지정을 취소한다), 업무정지 (사건 e 로 행정안전부장관이 교육기관 y 에게 업무정지를 명한다 (1년 이내)), 기간1년이내 (x 는 1년 이내의 기간)
-    act := fun w (x, y, i) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간1년이내» w e))))
+    act := fun w (x, y, i) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간□» (.bound .le (.period { years := 1 })) w e))))
     --| 면제: 부정지정 (x 는 거짓이나 그 밖의 부정한 방법으로 교육기관으로 지정받은 상태), 업무정지명령위반교육 (사건 e 로 교육기관 x 가 업무정지기간 중 교육 y 를 실시함)
     exempt := fun w (x, y, i) => ¬ ((«부정지정» w y) ∨ («업무정지명령위반교육» w y i)) }
 
@@ -3024,7 +3011,7 @@ def A53.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지정취소 (사건 e 로 행정안전부장관이 교육기관 y 의 지정을 취소한다)
     cond := fun w (x, y, d) => («지정취소» w d x)
     --| 행위: 지정신청 (사건 e 로 x 가 교육기관 지정을 신청한다 (기한 d))
-    act := fun w (x, y, d) => ¬ (∃ e : Entity, ((«지정신청/1» w e) ∧ Sym.«행위자» w e x ∧ («기한1년이내» w e d))) }
+    act := fun w (x, y, d) => ¬ (∃ e : Entity, ((«지정신청/1» w e) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ years := 1 }) w e d))) }
 
 --| 승강기 안전관리법 · L001458.A53.P4 · 규범 N4 (obligation)
 --| 제2항 행정처분의 세부기준을 행정안전부령으로 정함 (위임)
@@ -3046,7 +3033,7 @@ def A54.N1 : NormB (Entity × Entity) :=
     --| 주체: 행정안전부장관 (행정안전부장관)
     subject := fun w (x, t) => («행정안전부장관» w x)
     --| 조건: 안전관리기술자 (x 는 제51조제1항제3호~제7호 업무에 종사하는 기술자), 자체점검거짓 (x 는 자체점검을 거짓으로 한 행위), 승강기안전종합정보망입력거짓 (x 는 자체점검 결과를 승강기안전종합정보망에 입력하지 않거나 거짓으로 입력한 행위), 제72조위반인증검사 (x 는 제72조제1항을 위반하여 인증 또는 검사 업무를 수행한 행위), 제72조위반결과입력 (x 는 제72조제2항을 위반하여 인증 또는 검사 결과를 입력하지 않거나 거짓으로 입력한 행위)
-    cond := fun w (x, t) => ((«안전관리기술자» w t) ∧ ((«자체점검거짓» w t) ∨ («승강기안전종합정보망입력거짓» w t) ∨ («제72조위반인증검사» w t) ∨ («제72조위반결과입력» w t)))
+    cond := fun w (x, t) => ((«안전관리기술자» w t) ∧ ((«자체점검거짓» w t) ∨ («승강기안전종합정보망입력거짓» w t) ∨ («□위반인증검사» (.ref "L001458.A72") w t) ∨ («□위반결과입력» (.ref "L001458.A72") w t)))
     --| 행위: 업무정지명령 (x 는 행정안전부장관이 명하는 업무정지 처분)
     act := fun w (x, t) => (∃ e : Entity, ((«업무정지명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e t)) }
 

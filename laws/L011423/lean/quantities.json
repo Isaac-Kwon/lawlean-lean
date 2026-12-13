@@ -1,0 +1,160 @@
+{
+ "counts": {
+  "index": 1,
+  "ref_unresolved": 1,
+  "typed": 6,
+  "typed_denotes": 3,
+  "typed_generic": 2,
+  "typed_span": 1,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "자본시장법249_13",
+   "owner": "A4.N2",
+   "reason": "digits not understood: '249_13'",
+   "src": "L011423.A4.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "독점규제법18조2항2호",
+   "owner": "A4.N3",
+   "ref": {
+    "art": 18,
+    "item": 2,
+    "law_unresolved": true,
+    "para": 2
+   },
+   "src": "L011423.A4.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "5년단위",
+   "owner": "A5.N1",
+   "src": "L011423.A5.P1",
+   "status": "typed",
+   "stem": "□단위",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년단위",
+   "owner": "A5_3.N1",
+   "src": "L011423.A5_3.P1",
+   "status": "typed",
+   "stem": "□단위",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항",
+   "owner": "A5_4.N9",
+   "src": "L011423.A5_4.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011423.A5_4.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2인이상",
+   "owner": "A8.N1",
+   "src": "L011423.A8.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "인"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10억원이상",
+   "owner": "A17.N1",
+   "src": "L011423.A17.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 1000000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "ot",
+   "name": "효율추진필요3",
+   "owner": "A23.N3",
+   "src": "L011423.A23.P3",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항제1호자금",
+   "owner": "A25.N3",
+   "src": "L011423.A25.P3",
+   "status": "typed",
+   "stem": "□자금",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011423.A25.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제129조_132조적용대상",
+   "owner": "A35_2",
+   "reason": "digits not understood: '132'",
+   "src": "L011423",
+   "status": "unparsed"
+  }
+ ]
+}

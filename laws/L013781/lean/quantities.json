@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따른",
+   "owner": "A10.N2",
+   "src": "L013781.A10.P2",
+   "status": "typed",
+   "stem": "□에따른",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013781.A10.P1"
+    }
+   ]
+  }
+ ]
+}

@@ -25,6 +25,8 @@ opaque Jechul3 : World → Entity → Entity → Entity → Prop
 opaque Jongeopwon : World → Entity → Prop
 opaque Chegyeol : World → Entity → Entity → Prop
 
+opaque QWiban : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Gwonri : World → Entity → Prop
 
 opaque Buhap : World → Entity → Prop
@@ -139,8 +141,6 @@ opaque Geominpilyosahang : World → Entity → Prop
 def Geominpilyosahang.delegated : Delegated Unit :=
   { src := "L001185.A3.P4", instrument := "대법원규칙", what := "계약서등의 검인에 관하여 필요한 사항" }
 
-opaque Je3jogeomin : World → Entity → Entity → Prop
-
 opaque Geominsabon2tong : World → Entity → Prop
 
 opaque Geomingyeyak : World → Entity → Prop
@@ -180,10 +180,6 @@ opaque Hoepi : World → Entity → Entity → Prop
 opaque Josehoepimokjeok : World → Entity → Entity → Prop
 
 opaque Gwonribyeondonghoepimokjeok : World → Entity → Entity → Prop
-
-opaque Je2jowiban : World → Entity → Entity → Prop
-
-opaque Je6jowiban : World → Entity → Entity → Prop
 
 opaque Wiban : World → Entity → Prop
 
@@ -337,7 +333,7 @@ def A12.N2 : NormB (Entity × Entity × Entity × Entity) :=
 def A8.N1 : SanctionB :=
   { src := "L001185.A8", sort := "징역", imposer := "법원", mandatory := true
     subject := fun w x => (Budongsandeunggiwibanja w x)
-    trigger := fun w x => (∃ e : Entity, (((Wiban w e) ∧ Sym.Actor w e x ∧ ((Josehoepimokjeok w e x) ∨ ((Gwonribyeondonghoepimokjeok w e x) ∧ (Je2jowiban w e x)))) ∨ (Je6jowiban w e x)))
+    trigger := fun w x => (∃ e : Entity, (((Wiban w e) ∧ Sym.Actor w e x ∧ ((Josehoepimokjeok w e x) ∨ ((Gwonribyeondonghoepimokjeok w e x) ∧ (QWiban (.ref "L001185.A2") w e x)))) ∨ (QWiban (.ref "L001185.A6") w e x)))
     capOk := fun w x m => (True → m ≤ 100000000)
     violates := [] }
 

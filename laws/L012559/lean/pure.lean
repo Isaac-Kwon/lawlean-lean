@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012559
 open Lawlean Lawlean.Sym
 
-opaque T6gaewolinae : World → Entity → Prop
 opaque Gaein : World → Entity → Prop
 opaque Geomsawiwon : World → Entity → Prop
 opaque Gyeolsaningyeogeum : World → Entity → Entity → Prop
@@ -69,6 +68,9 @@ opaque Pyeonip1 : World → Entity → Prop
 opaque Hoegyegwangyegongmuwonimmyeong1 : World → Entity → Prop
 opaque Hoegyebyeol : World → Entity → Entity → Prop
 opaque Hoegyecheori1 : World → Entity → Prop
+
+opaque QGyeolsanseo : Quantity.Value → World → Entity → Prop
+opaque JeonaekQ : Quantity.Value → World → Entity → Prop
 
 opaque Jibanghoegyemokjeok : World → Entity → Prop
 
@@ -347,8 +349,6 @@ opaque Jibangjachidanchejang : World → Entity → Prop
 opaque Yesanhyetaekgyundeung : World → Entity → Prop
 
 opaque Gyeolsanseocheombu : World → Entity → Entity → Prop
-
-opaque Je15jogyeolsanseo : World → Entity → Prop
 
 opaque Daetongryeongryeongwiimsahang : World → Entity → Prop
 def Daetongryeongryeongwiimsahang.delegated : Delegated Unit :=
@@ -838,8 +838,6 @@ opaque Gyesansaengryak : World → Entity → Entity → Prop
 
 opaque Yeongcheori : World → Entity → Entity → Prop
 
-opaque Jeonaek10wonmiman : World → Entity → Prop
-
 opaque Bunhaljingsugyeongu : World → Entity → Prop
 def Bunhaljingsugyeongu.delegated : Delegated Unit :=
   { src := "L012559.A55", instrument := "대통령령", what := "세입금을 분할하여 징수하는 등 대통령령으로 정하는 경우" }
@@ -1036,7 +1034,7 @@ def A13.N3 : NormB (Entity × Entity) :=
     kind := .power
     subject := fun w (x, c) => (Haengjeonganjeonbujanggwan w x)
     cond := fun w (x, c) => ((Jeonmungigwan w c) ∧ (∃ e : Entity, ((Jijeong1 w e) ∧ Sym.Recipient w e c ∧ ((Bujeongjijeong w c) ∨ (Jijeonggijunbujeokhap w c) ∨ ((Beopryeongwiban w c) ∧ (OT.evaluative "전문기관으로서의 업무를 수행하는 것이 적당하지 아니하다고 인정되는 경우" "L012559.A13.P3.I3" w c))))))
-    act := fun w (x, c) => ((∃ e : Entity, ((Jijeongchwiso1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e c)) ∨ (∃ e : Entity, ((Eopmujeongji1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e c ∧ (∃ auto1 : Entity, ((T6gaewolinae w auto1) ∧ (Gigan2 w e auto1))))))
+    act := fun w (x, c) => ((∃ e : Entity, ((Jijeongchwiso1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e c)) ∨ (∃ e : Entity, ((Eopmujeongji1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e c ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.bound .le (.period { months := 6 }))) ∧ (Gigan2 w e auto1))))))
     exempt := fun w (x, c) => ¬ (Bujeongjijeong w c) }
 
 def A13.N4 : NormB (Entity × Entity) :=
@@ -1079,7 +1077,7 @@ def A14.N5 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, k, a, e) => (Jibangjachidancheuijang w x)
     cond := fun w (x, k, a, e) => ((Tonghapgyeolsanseo w k) ∧ (Seunginyocheong w a x))
-    act := fun w (x, k, a, e) => (∃ r : Entity, ((Haengjeonganjeonbujanggwan w r) ∧ (Gyeolsanseojechul w e x) ∧ Sym.Recipient w e r ∧ Sym.Object w e k ∧ (Sym.timely "승인 요청한 날부터 5일 이내" "L012559.A14.P5" w a e))) }
+    act := fun w (x, k, a, e) => (∃ r : Entity, ((Haengjeonganjeonbujanggwan w r) ∧ (Gyeolsanseojechul w e x) ∧ Sym.Recipient w e r ∧ Sym.Object w e k ∧ (Quantity.span .le ({ days := 5 }) w a e))) }
 
 def A15.N1 : NormB (Entity × Entity) :=
   { src := "L012559.A15.I1"
@@ -1260,7 +1258,7 @@ def A18.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L012559.A18.P2"
     kind := .obligation
     subject := fun w (x, e, d) => (Jibangjachidanchejang w x)
-    cond := fun w (x, e, d) => ((Je15jogyeolsanseo w e) ∧ Sym.Actor w e x)
+    cond := fun w (x, e, d) => ((QGyeolsanseo (.ref "L012559.A15") w e) ∧ Sym.Actor w e x)
     act := fun w (x, e, d) => (∃ d : Entity, ((Seonginjigyeolsanseo w d) ∧ (Gyeolsanseocheombu w e d))) }
 
 def A19.N1 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1708,7 +1706,7 @@ def A55.N2 : NormB (Entity × Entity) :=
   { src := "L012559.A55"
     kind := .permission
     subject := fun w (x, e) => (Jibangjachidanche w x)
-    cond := fun w (x, e) => ((Jeonaek10wonmiman w x) ∧ ¬ (Bunhaljingsugyeongu w x))
+    cond := fun w (x, e) => ((JeonaekQ (.bound .lt (.money 10)) w x) ∧ ¬ (Bunhaljingsugyeongu w x))
     act := fun w (x, e) => (∃ e : Entity, (Yeongcheori w e x))
     exempt := fun w (x, e) => (Bunhaljingsugyeongu w x) }
 

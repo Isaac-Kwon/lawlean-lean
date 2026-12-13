@@ -28,6 +28,8 @@ opaque Jaryojechulyogu1 : World → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Hoegyeyeondonaesanghwan3 : World → Entity → Entity → Entity → Prop
 
+opaque QWitak : Quantity.Value → World → Entity → Prop
+
 opaque Tonghapgwanri : World → Entity → Entity → Prop
 
 opaque Jaejeongyungjahwalyong : World → Entity → Entity → Prop
@@ -297,8 +299,6 @@ opaque Gigeumchulnapjikwon : World → Entity → Prop
 opaque Jikwon : World → Entity → Prop
 
 opaque Jikmusuhaeng : World → Entity → Entity → Prop
-
-opaque Je8jo2hangwitak : World → Entity → Prop
 
 opaque Chaemu : World → Entity → Prop
 
@@ -593,21 +593,21 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L000710.A13.P2"
     kind := .declaration
     subject := fun w (x, y, s) => (Jaejeonggyeongjebujanggwan w x)
-    cond := fun w (x, y, s) => (∃ b : Entity, ((Je8jo2hangwitak w b) ∧ (Witaksamu w s) ∧ (Buchongjaebo w y)))
+    cond := fun w (x, y, s) => (∃ b : Entity, ((QWitak (.ref "L000710.A8.P2") w b) ∧ (Witaksamu w s) ∧ (Buchongjaebo w y)))
     act := fun w (x, y, s) => (∃ e : Entity, ((Immyeong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ Sym.Content w e s)) }
 
 def A13.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L000710.A13.P2"
     kind := .permission
     subject := fun w (x, y, s) => (Jaejeonggyeongjebujanggwan w x)
-    cond := fun w (x, y, s) => (∃ b : Entity, ((Je8jo2hangwitak w b) ∧ (Witaksamu w s) ∧ (Jikwon w y)))
+    cond := fun w (x, y, s) => (∃ b : Entity, ((QWitak (.ref "L000710.A8.P2") w b) ∧ (Witaksamu w s) ∧ (Jikwon w y)))
     act := fun w (x, y, s) => (∃ e : Entity, ((Immyeong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ Sym.Content w e s)) }
 
 def A13.N4 : NormB (Entity × Entity) :=
   { src := "L000710.A13.P2"
     kind := .power
     subject := fun w (x, e) => ((Gigeumsuipdamdangbuchongjaebo w x) ∨ (Gigeumjichulwoninhaengwidamdangbuchongjaebo w x) ∨ (Gigeumjichuljikwon w x) ∨ (Gigeumchulnapjikwon w x))
-    cond := fun w (x, e) => (∃ b : Entity, (Je8jo2hangwitak w b))
+    cond := fun w (x, e) => (∃ b : Entity, (QWitak (.ref "L000710.A8.P2") w b))
     act := fun w (x, e) => (∃ e : Entity, (Jikmusuhaeng w x e)) }
 
 def A14.N1 : NormB (Entity × Entity) :=

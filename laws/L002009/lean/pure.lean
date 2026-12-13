@@ -350,10 +350,6 @@ opaque Gongpangiiljijeong : World → Entity → Entity → Prop
 
 opaque Sosongjinhaengsahang : World → Entity → Entity → Prop
 
-opaque Je10jojunyong : World → Prop
-
-opaque Je13jojunyong : World → Prop
-
 opaque Pangyeolyeonghyang : World → Entity → Entity → Prop
 
 opaque Daetongryeong : World → Entity → Prop

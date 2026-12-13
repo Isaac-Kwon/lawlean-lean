@@ -45,11 +45,7 @@ opaque Wonpoktuhasageon : World → Entity → Prop
 
 opaque Hirosimanagasakijiyeoknaeiteotdeonja : World → Entity → Entity → Prop
 
-opaque Tuhahu2junaejungsim35kminaeiteotdeonja : World → Entity → Entity → Prop
-
 opaque Sachecheoriguhodeungbangsaneungyeonghyangja : World → Entity → Entity → Prop
-
-opaque Je1hobuteoje3hosayuhaedangja : World → Entity → Prop
 
 opaque Dangsiimsinjungtaea : World → Entity → Entity → Prop
 

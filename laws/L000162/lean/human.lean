@@ -36,7 +36,6 @@ opaque «구축/1» : World → Entity → Prop
 opaque «기록/1» : World → Entity → Prop
 opaque «기록비치/1» : World → Entity → Prop
 opaque «기술행정재정지원/3» : World → Entity → Entity → Entity → Prop
-opaque «기한90일이내» : World → Entity → Prop
 opaque «내보임» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «대표자» : World → Entity → Entity → Prop
@@ -156,6 +155,13 @@ opaque «화학사고예방관리계획서를제출한자» : World → Entity �
 opaque «화학사고원인규모/1» : World → Entity → Prop
 opaque «확보» : World → Entity → Entity → Prop
 opaque «휴업폐업현황확인필요» : World → Entity → Entity → Prop
+
+opaque «□기준» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «보존기간□» : Quantity.Value → World → Entity → Prop
+opaque «신고기한□» : Quantity.Value → World → Entity → Prop
+opaque «처분기간종료후□» : Quantity.Value → World → Entity → Prop
 
 opaque «위해» : World → Entity → Prop
 
@@ -514,14 +520,6 @@ def «대통령령정경우».delegated : Delegated Unit :=
   { src := "L000162.A16_2", instrument := "대통령령", what := "제13조부터 제16조까지의 기준·의무를 적용하지 아니할 수 있는 경우" }
 
 opaque «적용배제» : World → Entity → Entity → Prop
-
-opaque «제13조기준» : World → Entity → Prop
-
-opaque «제14조기준» : World → Entity → Prop
-
-opaque «제15조기준» : World → Entity → Prop
-
-opaque «제16조기준» : World → Entity → Prop
 
 opaque «해제» : World → Entity → Prop
 
@@ -899,8 +897,6 @@ opaque «영업허가불요인정자» : World → Entity → Prop
 def «영업허가불요인정자».delegated : Delegated Unit :=
   { src := "L000162.A29.I5", instrument := "기후에너지환경부령", what := "제1호부터 제4호에 준하여 영업허가 또는 영업신고가 필요 없다고 인정하는 자" }
 
-opaque «제28조적용» : World → Entity → Prop
-
 opaque «유해화학물질등» : World → Entity → Prop
 
 opaque «판매자» : World → Entity → Prop
@@ -1063,15 +1059,11 @@ opaque «효력상실» : World → Entity → Entity → Prop
 
 opaque «행정처분효과승계» : World → Entity → Entity → Prop
 
-opaque «처분기간종료후1년이내» : World → Entity → Prop
-
 opaque «행정처분절차진행» : World → Entity → Prop
 
 opaque «절차계속진행» : World → Entity → Entity → Prop
 
 opaque «사실부지증명» : World → Entity → Entity → Prop
-
-opaque «신고기한30일» : World → Entity → Prop
 
 opaque «기후에너지환경부령규정» : World → Entity → Prop
 def «기후에너지환경부령규정».delegated : Delegated Unit :=
@@ -1344,8 +1336,6 @@ opaque «보존» : World → Entity → Entity → Prop
 opaque «전산입력자료» : World → Entity → Prop
 
 opaque «서류» : World → Entity → Prop
-
-opaque «보존기간5년» : World → Entity → Prop
 
 opaque «취급관련사항» : World → Entity → Prop
 
@@ -2139,7 +2129,7 @@ def A16_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소비자 (사업자가 제공하는 물품·용역을 소비생활을 위하여 사용하는 자)
     subject := fun w (x, e, g) => («소비자» w x)
     --| 조건: 대통령령정경우, 소비생활사용 (사건 e 에서 개체 x 가 유해화학물질을 소비생활을 위하여 사용함), 제13조기준 (유해화학물질 취급기준(제13조)), 제14조기준 (제14조 기준), 제15조기준 (제15조 기준), 제16조기준 (유해화학물질의 표시 등(제16조) 기준·의무)
-    cond := fun w (x, e, g) => (∃ b : Entity, ((«대통령령정경우» w b) ∧ («소비생활사용» w e x) ∧ ((«제13조기준» w g) ∨ («제14조기준» w g) ∨ («제15조기준» w g) ∨ («제16조기준» w g))))
+    cond := fun w (x, e, g) => (∃ b : Entity, ((«대통령령정경우» w b) ∧ («소비생활사용» w e x) ∧ ((«□기준» (.ref "L000162.A13") w g) ∨ («□기준» (.ref "L000162.A14") w g) ∨ («□기준» (.ref "L000162.A15") w g) ∨ («□기준» (.ref "L000162.A16") w g))))
     --| 행위: 적용배제 (사건 e 에서 기준 g 의 전부 또는 일부를 적용하지 아니함)
     act := fun w (x, e, g) => (∃ e2 : Entity, ((«적용배제» w e2 g) ∧ Sym.«행위자» w e2 x)) }
 
@@ -2900,7 +2890,7 @@ def A29.N1 : NormB (Entity) :=
     --| 조건: 내장유해화학물질영업 (x 가 기계나 장치에 내장된 유해화학물질을 판매·보관저장·운반·사용하는 영업을 하는 자), 시험연구검사용시약영업 (x 가 유해화학물질에 해당하는 시험용·연구용·검사용 시약을 그 목적으로 판매·보관저장·운반·사용하는 영업을 하는 자), 구역내하역운반자 (x 가 항만·역구내 등 일정한 구역에서 유해화학물질을 하역하거나 운반하는 자), 취급시설없는판매업자 (x 가 유해화학물질 취급시설을 설치·운영하지 아니하고 유해화학물질 판매업을 하는 자), 영업허가불요인정자
     cond := fun w x => ((«내장유해화학물질영업» w x) ∨ («시험연구검사용시약영업» w x) ∨ («구역내하역운반자» w x) ∨ («취급시설없는판매업자» w x) ∨ («영업허가불요인정자» w x))
     --| 행위: 제28조적용 (x 에게 제28조(유해화학물질 영업허가 등)가 적용되는 것)
-    act := fun w x => ¬ («제28조적용» w x)
+    act := fun w x => ¬ («□적용» (.ref "L000162.A28") w x)
     --| 면제: 내장유해화학물질영업 (x 가 기계나 장치에 내장된 유해화학물질을 판매·보관저장·운반·사용하는 영업을 하는 자), 시험연구검사용시약영업 (x 가 유해화학물질에 해당하는 시험용·연구용·검사용 시약을 그 목적으로 판매·보관저장·운반·사용하는 영업을 하는 자), 구역내하역운반자 (x 가 항만·역구내 등 일정한 구역에서 유해화학물질을 하역하거나 운반하는 자), 취급시설없는판매업자 (x 가 유해화학물질 취급시설을 설치·운영하지 아니하고 유해화학물질 판매업을 하는 자), 영업허가불요인정자
     exempt := fun w x => ¬ ((«내장유해화학물질영업» w x) ∨ («시험연구검사용시약영업» w x) ∨ («구역내하역운반자» w x) ∨ («취급시설없는판매업자» w x) ∨ («영업허가불요인정자» w x)) }
 
@@ -3130,7 +3120,7 @@ def A37.N2 : NormB (Entity × Entity) :=
     --| 조건: 양도가능사업 (사업 y 를 상속인 x 가 다른 사람에게 양도할 수 있음)
     cond := fun w (x, y) => («양도가능사업» w x y)
     --| 행위: -
-    act := fun w (x, y) => (∃ e2 : Entity, ((«양도» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ («기한90일이내» w e2))) }
+    act := fun w (x, y) => (∃ e2 : Entity, ((«양도» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ («기한□» (.bound .le (.period { days := 90 })) w e2))) }
 
 --| 화학물질관리법 · L000162.A37.P2 · 규범 N3 (declaration)
 def A37.N3 : NormB (Entity × Entity × Entity) :=
@@ -3163,7 +3153,7 @@ def A37.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 승계원인 (사건 e 는 사망·영업양도·법인합병 중 하나이다)
     cond := fun w (x, y, e) => ((«승계원인» w e y) ∧ («행정처분» w y))
     --| 행위: 행정처분효과승계 (사건 e 로 행정처분 효과가 양수인·상속인·합병법인 x 에게 승계됨), 처분기간종료후1년이내 (승계 효과는 처분기간 종료일부터 1년 이내로 한정됨)
-    act := fun w (x, y, e) => ((«행정처분효과승계» w x e) ∧ («처분기간종료후1년이내» w e)) }
+    act := fun w (x, y, e) => ((«행정처분효과승계» w x e) ∧ («처분기간종료후□» (.bound .le (.period { years := 1 })) w e)) }
 
 --| 화학물질관리법 · L000162.A37.P3 · 규범 N6 (permission)
 def A37.N6 : NormB (Entity × Entity) :=
@@ -3187,7 +3177,7 @@ def A37.N7 : NormB (Entity × Entity) :=
     --| 조건: 권리의무승계 (사건 e 에서 x 가 허가에 따른 유해화학물질 영업자의 권리·의무를 승계함)
     cond := fun w (x, e) => («권리의무승계» w x e)
     --| 행위: 신고 (x 가 신고를 한다 (신고 대상 행위 중 하나)), 기후에너지환경부장관 (x 는 기후에너지환경부장관), 신고기한30일 (사건 e 는 승계일부터 30일 이내의 신고임), 기후에너지환경부령규정
-    act := fun w (x, e) => (∃ e2 : Entity, ((«신고» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto14 : Entity, ((«기후에너지환경부장관» w auto14) ∧ Sym.«상대방» w e2 auto14)) ∧ («신고기한30일» w e2) ∧ («기후에너지환경부령규정» w e2))) }
+    act := fun w (x, e) => (∃ e2 : Entity, ((«신고» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto14 : Entity, ((«기후에너지환경부장관» w auto14) ∧ Sym.«상대방» w e2 auto14)) ∧ («신고기한□» (.period { days := 30 }) w e2) ∧ («기후에너지환경부령규정» w e2))) }
 
 --| 화학물질관리법 · L000162.A38.P1 · 규범 N1 (permission)
 --| 주체는 둘 이상의 영업자이므로 x,y 모두 승인을 받아야 하나 원문은 각 영업자를 개별 수범자로 본다. 승인 절차는 기후에너지환경부령에 위임
@@ -3649,7 +3639,7 @@ def A50.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 취급관련사항 (c 는 해당 화학물질의 취급과 관련된 사항), 기록사항 (c 는 화학물질 취급과 관련된 기록 대상 사항, x 가 기록ㆍ보존해야 할 것)
     cond := fun w (x, c, e) => ((«취급관련사항» w c) ∧ («기록사항» w c x))
     --| 행위: 기록 (e 는 사항 c 를 기록하는 행위 (기후에너지환경부령 방식)), 보존 (e 는 기록된 사항 c 를 5년간 보존하는 행위), 보존기간5년 (e 는 5년간 보존 기간 준수)
-    act := fun w (x, c, e) => (∃ e : Entity, ((«기록/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («보존/1» w e) ∧ («보존기간5년» w e))) }
+    act := fun w (x, c, e) => (∃ e : Entity, ((«기록/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («보존/1» w e) ∧ («보존기간□» (.period { years := 5 }) w e))) }
 
 --| 화학물질관리법 · L000162.A50.P2 · 규범 N2 (permission)
 --| 제1항의 경우에 한정, 전산 입력 자료가 있으면 서류를 갈음하여 보존 가능
@@ -3828,7 +3818,8 @@ def A59.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A13.N1 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 화학물질관리법 · L000162 · 벌금 (필수, 법원)
 def A63.P1 : SanctionB :=

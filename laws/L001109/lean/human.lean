@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001109
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «검사직무» : World → Entity → Prop
 opaque «검찰총장직무» : World → Entity → Prop
 opaque «경감» : World → Entity → Entity → Prop
@@ -35,7 +34,6 @@ opaque «알림» : World → Entity → Prop
 opaque «연임» : World → Entity → Prop
 opaque «위촉» : World → Entity → Prop
 opaque «일반감형» : World → Entity → Prop
-opaque «제1항보고서» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
 opaque «철함/3» : World → Entity → Entity → Entity → Prop
 opaque «첨부/1» : World → Entity → Prop
@@ -47,6 +45,8 @@ opaque «특별사면심사적정성» : World → Entity → Prop
 opaque «특정감형» : World → Entity → Prop
 opaque «회복» : World → Entity → Entity → Prop
 opaque «횟수» : World → Entity → Entity → Prop
+
+opaque «□보고서» : Quantity.Value → World → Entity → Prop
 
 opaque «사면사항» : World → Entity → Prop
 
@@ -207,8 +207,6 @@ opaque «특정자복권» : World → Entity → Prop
 opaque «집행종료» : World → Entity → Prop
 
 opaque «집행면제» : World → Entity → Prop
-
-opaque «경과3년» : World → Entity → Entity → Prop
 
 opaque «사건» : World → Entity → Prop
 
@@ -583,7 +581,7 @@ def A10_2.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 임기 (x 의 임기가 기간 y)
-    act := fun w y => (∃ auto10 : Entity, ((«2년» w auto10) ∧ («임기» w y auto10))) }
+    act := fun w y => (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 2 })) ∧ («임기» w y auto10))) }
 
 --| 사면법 · L001109.A10_2.P4 · 규범 N6 (permission)
 def A10_2.N6 : NormB (Entity) :=
@@ -639,7 +637,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 교정시설보고 (x 는 제1항 보고서를 제출하는 교정시설의 장)
     subject := fun w (x, c, e) => («교정시설보고» w x)
     --| 조건: 보고서제출 (c 는 제출된 보고서이고 e 는 그 제출 사건)
-    cond := fun w (x, c, e) => (∃ c : Entity, ((«보고서제출» w c e) ∧ Sym.«행위자» w e x ∧ («제1항보고서» w c)))
+    cond := fun w (x, c, e) => (∃ c : Entity, ((«보고서제출» w c e) ∧ Sym.«행위자» w e x ∧ («□보고서» (.ref "L001109.A12.P1") w c)))
     --| 행위: 형집행지휘 (e 는 사건 x 의 형 집행을 지휘하는 행위), 거침 (사건 e 가 검사 y 를 거치는 절차)
     act := fun w (x, c, e) => (∃ k : Entity, (∃ y : Entity, ((«형집행지휘» w y k) ∧ («공소청검사» w y) ∧ («거침» w e y)))) }
 
@@ -710,7 +708,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 집행종료 (x 는 형의 집행이 끝난 날), 집행면제 (x 는 형의 집행이 면제된 날)
     cond := fun w (x, a, e) => (∃ a : Entity, ((«집행종료» w a) ∨ («집행면제» w a)))
     --| 행위: 경과3년 (기준일 a 부터 사건 e 까지 3년이 지남), 상신신청 (x 는 특별사면·감형·복권 상신의 신청)
-    act := fun w (x, a, e) => ¬ (∃ e : Entity, ((«경과3년» w a e) ∧ («상신신청/2» w e x))) }
+    act := fun w (x, a, e) => ¬ (∃ e : Entity, ((Quantity.span .ge ({ years := 3 }) w a e) ∧ («상신신청/2» w e x))) }
 
 --| 사면법 · L001109.A16.I1 · 규범 N1 (obligation)
 def A16.N1 : NormB (Entity × Entity) :=

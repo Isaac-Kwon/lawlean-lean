@@ -31,7 +31,6 @@ opaque Yocheong : World → Entity → Prop
 opaque Yocheongbangbeop : World → Entity → Prop
 opaque Jachigugucheongjang : World → Entity → Prop
 opaque Jeonjaseomyeong1 : World → Entity → Prop
-opaque Jeonjaseomyeongbeopje2joje2hohaedang : World → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Jechul3 : World → Entity → Entity → Entity → Prop
 opaque Jidogamdok1 : World → Entity → Prop
@@ -40,6 +39,8 @@ opaque Jinwihwakinpilyo1 : World → Entity → Prop
 opaque Chugahwakin1 : World → Entity → Prop
 opaque Hanjeonghugyeonindonguipilyo : World → Entity → Entity → Prop
 opaque Hwakinseobalgeup : World → Entity → Prop
+
+opaque QHaedang : Quantity.Value → World → Entity → Prop
 
 opaque Ingamjeungmyeong : World → Entity → Prop
 
@@ -362,7 +363,7 @@ def A2.N2 : NormB (Entity) :=
     kind := .declaration
     subject := fun w x => True
     cond := fun w x => True
-    act := fun w x => ((Jeonjaseomyeong1 w x) ↔ ((Jeonjaseomyeongbeopje2joje2hohaedang w x) ∧ (Siljimyeonguihwakinganeung w x x))) }
+    act := fun w x => ((Jeonjaseomyeong1 w x) ↔ ((QHaedang (.ref "L009413.A2.I2") w x) ∧ (Siljimyeonguihwakinganeung w x x))) }
 
 def A2.N3 : NormB (Entity) :=
   { src := "L011541.A2.I3"

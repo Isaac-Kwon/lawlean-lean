@@ -397,7 +397,7 @@ def A16.N1 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, c, a, e) => (Wiwonhoe w x)
     cond := fun w (x, c, a, e) => ((Myeongse w c) ∧ (Hwaldongjongryo w a) ∧ Sym.Actor w a x)
-    act := fun w (x, c, a, e) => (∃ b : Entity, ((Baekseo w b) ∧ (Baekseojeongri w e c) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ Sym.Content w e b ∧ (Sym.timely "30일 이내" "L009426.A16" w a e) ∧ (Baekseogonggae w e b))) }
+    act := fun w (x, c, a, e) => (∃ b : Entity, ((Baekseo w b) ∧ (Baekseojeongri w e c) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ Sym.Content w e b ∧ (Quantity.span .le ({ days := 30 }) w a e) ∧ (Baekseogonggae w e b))) }
 
 def A15.P1 : Deeming :=
   { src := "L009426.A15"

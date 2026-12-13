@@ -1,0 +1,59 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_denotes": 1,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제2항",
+   "owner": "A23_4.N3",
+   "src": "L001979.A23_4.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001979.A23_4.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "주기5년",
+   "owner": "A23_8.N1",
+   "src": "L001979.A23_8.P1",
+   "status": "typed",
+   "stem": "주기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항정책",
+   "owner": "A51.N2",
+   "src": "L001979.A51.P2",
+   "status": "typed",
+   "stem": "□정책",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001979.A51.P1"
+    }
+   ]
+  }
+ ]
+}

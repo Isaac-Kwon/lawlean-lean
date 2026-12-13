@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "재심사180일",
+   "owner": "A8.N1",
+   "src": "L010007.A8.P1",
+   "status": "typed",
+   "stem": "재심사□",
+   "values": [
+    {
+     "days": 180,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

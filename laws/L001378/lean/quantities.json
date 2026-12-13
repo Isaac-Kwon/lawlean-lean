@@ -1,0 +1,80 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제10조의2제6호죄",
+   "owner": "A10_3.N1",
+   "src": "L001378.A10_3",
+   "status": "typed",
+   "stem": "□죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001378.A10_2.I6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "300명이상500명이하",
+   "owner": "A18.N2",
+   "src": "L001378.A18.P2",
+   "status": "typed",
+   "stem": "□□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 300,
+      "t": "count",
+      "unit": "명"
+     }
+    },
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 500,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "주기1년1회이상",
+   "owner": "A18.N4",
+   "src": "L001378.A18.P4",
+   "status": "typed",
+   "stem": "주기□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 8,
+  "typed_denotes": 1,
+  "typed_generic": 6,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "미만14",
+   "owner": "def:책임연령미달",
+   "src": "L010592.A9",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항배제",
+   "owner": "A10.N3",
+   "src": "L010592.A10.P3",
+   "status": "typed",
+   "stem": "□배제",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010592.A10.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항배제",
+   "owner": "A10.N3",
+   "src": "L010592.A10.P3",
+   "status": "typed",
+   "stem": "□배제",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010592.A10.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제7조제10조적용",
+   "owner": "A11.N2",
+   "src": "L010592.A11.P2",
+   "status": "typed",
+   "stem": "□□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010592.A7"
+    },
+    {
+     "t": "ref",
+     "uid": "L010592.A10"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간10일이상",
+   "owner": "A16.N2",
+   "src": "L010592.A16.P1",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "5년경과",
+   "owner": "A19.N1",
+   "src": "L010592.A19.P1",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "1년경과전",
+   "owner": "A19.N2",
+   "src": "L010592.A19.P2",
+   "status": "typed",
+   "stem": "□경과전",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 3,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제21조제3항통지",
+   "owner": "A20.N3",
+   "src": "L010592.A20.P3",
+   "status": "typed",
+   "stem": "□통지",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010592.A21.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "60개월",
+   "owner": "A24.N3",
+   "src": "L010592.A24.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 60,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

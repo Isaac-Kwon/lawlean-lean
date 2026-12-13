@@ -31,6 +31,8 @@ opaque Hyeopjoyocheong1 : World → Entity → Prop
 opaque Hwalseonghwa1 : World → Entity → Prop
 opaque Hyoyuljeokchegyejeoktumyeong : World → Entity → Prop
 
+opaque QImmyeong : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeokseoneon : World → Entity → Prop
 
 opaque Pyeonghwatongilchugu : World → Entity → Entity → Prop
@@ -262,8 +264,6 @@ opaque Daebukteukbyeolsajeol : World → Entity → Prop
 opaque Immyeong : World → Entity → Entity → Prop
 
 opaque Nambukhoedamdaepyoimmyeonggyeongu : World → Entity → Prop
-
-opaque T2inisangimmyeong : World → Entity → Prop
 
 opaque Seoyeol : World → Entity → Prop
 
@@ -677,7 +677,7 @@ def A15.N6 : NormB (Entity × Entity) :=
   { src := "L010087.A15.P5"
     kind := .obligation
     subject := fun w (x, e) => (Tongilbujanggwan w x)
-    cond := fun w (x, e) => (T2inisangimmyeong w e)
+    cond := fun w (x, e) => (QImmyeong (.bound .ge (.count 2 "인")) w e)
     act := fun w (x, e) => (∃ c : Entity, ((Seoyeol w c) ∧ (Suseokdaepyojijeong w e x) ∧ Sym.Content w e c)) }
 
 def A17.N1 : NormB (Entity × Entity) :=

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000966
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «갖춤» : World → Entity → Entity → Prop
 opaque «개조» : World → Entity → Entity → Prop
 opaque «과하다» : World → Entity → Entity → Prop
@@ -43,7 +42,6 @@ opaque «정보통신망영업» : World → Entity → Prop
 opaque «제작» : World → Entity → Entity → Prop
 opaque «준수» : World → Entity → Entity → Prop
 opaque «진행» : World → Entity → Prop
-opaque «최소3개월이상» : World → Entity → Prop
 opaque «출입검사/1» : World → Entity → Prop
 opaque «통신망영업검사/1» : World → Entity → Prop
 opaque «표시/1» : World → Entity → Prop
@@ -53,6 +51,8 @@ opaque «허가신청접수» : World → Entity → Entity → Entity → Prop
 opaque «허가없이영업/2» : World → Entity → Entity → Prop
 opaque «허가제한사유해당» : World → Entity → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
+
+opaque «최소□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -685,7 +685,7 @@ def A15.N3 : NormB (Entity × Entity) :=
     --| 조건: 사행기구 (x 는 사행기구), 검사받다 (사건 e: 행위자가 사행기구 c 에 대해 경찰청장의 검사를 받음)
     cond := fun w (x, k) => (∃ c : Entity, ((«사행기구» w c) ∧ («검사받다» w k c)))
     --| 행위: 검사기록보존 (사건 e: 행위자가 검사 k 에 관한 기록을 검사일부터 3년간 보존함)
-    act := fun w (x, k) => (∃ e : Entity, ((∃ auto3 : Entity, ((«3년» w auto3) ∧ («검사기록보존» w e k auto3))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
+    act := fun w (x, k) => (∃ e : Entity, ((∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 3 })) ∧ («검사기록보존» w e k auto3))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
 --| 사행행위 등 규제 및 처벌 특례법 · L000966.A16 · 규범 N1 (obligation)
 --| 대통령령 지정 및 행정안전부령 사항은 위임 규칙으로 판정
@@ -806,7 +806,7 @@ def A21.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조)), 영업자, 임원교체필요법인 (x 는 제6조제2호아목 사유가 있는 법인), 취소 (x 는 취소의 의사표시)
     cond := fun w (x, i, a, t) => ((«법인» w i) ∧ («영업자» w i) ∧ («임원교체필요법인» w i) ∧ («취소» w a) ∧ Sym.«행위자» w a x ∧ (∃ auto5 : Entity, ((«영업허가» w auto5) ∧ Sym.«대상» w a auto5)))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 임원교체기간 (x 는 임원의 교체에 필요한 기간 (3개월 이상))
-    act := fun w (x, i, a, t) => (∃ e : Entity, ((«기간» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e t ∧ («임원교체기간» w t) ∧ («최소3개월이상» w t))) }
+    act := fun w (x, i, a, t) => (∃ e : Entity, ((«기간» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e t ∧ («임원교체기간» w t) ∧ («최소□» (.bound .ge (.period { months := 3 })) w t))) }
 
 --| 사행행위 등 규제 및 처벌 특례법 · L000966.A21.P2 · 규범 N3 (permission)
 --| 허가 취소 또는 6개월 이내 영업정지 명령 중 택일(∨)로 권한 부여; 주체 선택은 각자 권한으로 해석

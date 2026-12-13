@@ -1,16 +1,20 @@
 {
  "entries": [
   {
-   "ident": "T1nyeoninae",
-   "term": "<<1년이내>>"
-  },
-  {
-   "ident": "T30il",
-   "term": "<<30일>>"
-  },
-  {
    "ident": "C",
    "term": "<<c'>>"
+  },
+  {
+   "ident": "QGihan",
+   "term": "<<□기한>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHaedangja",
+   "term": "<<□해당자>>"
   },
   {
    "ident": "Gatchueodum",
@@ -163,6 +167,10 @@
   {
    "ident": "Gosijeonsihaengjung",
    "term": "<<고시전시행중>>"
+  },
+  {
+   "ident": "GosihuQ",
+   "term": "<<고시후□>>"
   },
   {
    "ident": "Gowigongmuwondan",
@@ -1365,6 +1373,10 @@
    "term": "<<시행계획인가신청>>"
   },
   {
+   "ident": "SihaenggyehoekingailhuQ",
+   "term": "<<시행계획인가일후□>>"
+  },
+  {
    "ident": "Sihaenggyehoekingajeon",
    "term": "<<시행계획인가전>>"
   },
@@ -1481,8 +1493,8 @@
    "term": "<<열람가능/3>>"
   },
   {
-   "ident": "Yeolramgigan30il",
-   "term": "<<열람기간30일>>"
+   "ident": "YeolramgiganQ",
+   "term": "<<열람기간□>>"
   },
   {
    "ident": "Yeolramboksa",
@@ -1857,44 +1869,8 @@
    "term": "<<정비계획결정지정>>"
   },
   {
-   "ident": "Jeongbijugi10nyeon",
-   "term": "<<정비주기10년>>"
-  },
-  {
-   "ident": "Jeongbijugi5nyeon",
-   "term": "<<정비주기5년>>"
-  },
-  {
-   "ident": "Je1hangje1hogihan",
-   "term": "<<제1항제1호기한>>"
-  },
-  {
-   "ident": "Je20jojunyong",
-   "term": "<<제20조준용>>"
-  },
-  {
-   "ident": "Je22jo",
-   "term": "<<제22조>>"
-  },
-  {
-   "ident": "Je23jojunyong",
-   "term": "<<제23조준용>>"
-  },
-  {
-   "ident": "Je44joje5hohaedang",
-   "term": "<<제44조제5호해당>>"
-  },
-  {
-   "ident": "Je44johaedang",
-   "term": "<<제44조해당>>"
-  },
-  {
-   "ident": "Je44johaedangja",
-   "term": "<<제44조해당자>>"
-  },
-  {
-   "ident": "Je52joje2hangje1ho",
-   "term": "<<제52조제2항제1호>>"
+   "ident": "JeongbijugiQ",
+   "term": "<<정비주기□>>"
   },
   {
    "ident": "Jean",

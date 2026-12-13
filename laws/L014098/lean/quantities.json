@@ -1,0 +1,74 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "취소후3년경과전",
+   "owner": "A17.N4",
+   "src": "L014098.A17.P4",
+   "status": "typed",
+   "stem": "취소후□경과전",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제17조3항사유",
+   "owner": "A22.N1",
+   "src": "L014098.A22",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014098.A17.P3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제18조3항사유",
+   "owner": "A22.N1",
+   "src": "L014098.A22",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014098.A18.P3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제19조5항사유",
+   "owner": "A22.N1",
+   "src": "L014098.A22",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014098.A19.P5"
+    }
+   ]
+  }
+ ]
+}

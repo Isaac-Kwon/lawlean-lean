@@ -1,0 +1,39 @@
+{
+ "counts": {
+  "kept_kind": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "발행일부터6개월",
+   "owner": "A15.N1",
+   "src": "L000027.A15",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "유효기간경과후3년내",
+   "owner": "A16.N1",
+   "src": "L000027.A16.P1",
+   "status": "typed",
+   "stem": "유효기간경과후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  }
+ ]
+}

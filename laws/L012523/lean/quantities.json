@@ -1,0 +1,585 @@
+{
+ "counts": {
+  "ceilings_agree": 3,
+  "index": 1,
+  "typed": 27,
+  "typed_denotes": 5,
+  "typed_generic": 20,
+  "typed_span": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A77",
+   "model_won": [
+    50000000
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L012523.A77",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ]
+   ],
+   "id": "A79.P2.I1",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L012523.A79.P2.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A81",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L012523.A81",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "지분2분의1이상",
+   "owner": "def:외국지배법인",
+   "src": "L012523.A54.P1.I4",
+   "status": "typed",
+   "stem": "지분□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 2,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "외국인임원비율2분의1이상",
+   "owner": "def:외국인대표임원법인",
+   "src": "L012523.A54.P1.I5",
+   "status": "typed",
+   "stem": "외국인임원비율□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 2,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6개월",
+   "owner": "def:최대휴업기간",
+   "src": "L012523.A57.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항단서해당",
+   "owner": "A12.N2",
+   "src": "L012523.A12.P2",
+   "status": "typed",
+   "stem": "□단서해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012523.A12.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "20일이상전",
+   "owner": "A14.N3",
+   "src": "L012523.A14.P2",
+   "status": "typed",
+   "stem": "□전",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 20,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "30일이내",
+   "owner": "A23.N2",
+   "src": "L012523.A23.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조해당",
+   "owner": "A23.N3",
+   "src": "L012523.A23.P3",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012523.A9"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3개월이내",
+   "owner": "A23.N3",
+   "src": "L012523.A23.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "처분기간6개월이내",
+   "owner": "A28.N1",
+   "src": "L012523.A28.P1",
+   "status": "typed",
+   "stem": "처분기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "50억원이하",
+   "owner": "A29.N1",
+   "src": "L012523.A29.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 5000000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "20억원이하",
+   "owner": "A29.N1",
+   "src": "L012523.A29.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 2000000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제9조결격",
+   "owner": "A36.N3",
+   "src": "L012523.A36.P3",
+   "status": "typed",
+   "stem": "□결격",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012523.A9"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록취소후2년내",
+   "owner": "A42.N4",
+   "src": "L012523.A42.P3",
+   "status": "typed",
+   "stem": "등록취소후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제43조제7항취소",
+   "owner": "A42.N4",
+   "src": "L012523.A42.P3",
+   "status": "typed",
+   "stem": "□취소",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012523.A43.P7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제43조제7항취소",
+   "owner": "A42.N4",
+   "src": "L012523.A42.P3",
+   "status": "typed",
+   "stem": "□취소",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012523.A43.P7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "등록취소처분후2년내",
+   "owner": "A46.N4",
+   "src": "L012523.A46.P3",
+   "status": "typed",
+   "stem": "등록취소처분후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조제2호취소",
+   "owner": "A46.N4",
+   "src": "L012523.A46.P3",
+   "status": "typed",
+   "stem": "□취소",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012523.A9.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록취소후2년미경과",
+   "owner": "A48.N4",
+   "src": "L012523.A48.P3",
+   "status": "typed",
+   "stem": "등록취소후□미경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제49조8항취소",
+   "owner": "A48.N4",
+   "src": "L012523.A48.P3",
+   "status": "typed",
+   "stem": "□취소",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012523.A49.P8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따른",
+   "owner": "A57.N2",
+   "src": "L012523.A57.P2",
+   "status": "typed",
+   "stem": "□에따른",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012523.A57.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6개월",
+   "owner": "A57.N2",
+   "src": "L012523.A57.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "항공안전법제100조항행",
+   "owner": "A58.N1",
+   "src": "L012523.A58",
+   "status": "typed",
+   "stem": "□항행",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012524.A100"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "위원정원15명이내",
+   "owner": "A69_6.N3",
+   "src": "L012523.A69_6.P2",
+   "status": "typed",
+   "stem": "위원정원□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 15,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항수수료",
+   "owner": "A72.N4",
+   "src": "L012523.A72.P3",
+   "status": "typed",
+   "stem": "□수수료",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012523.A72.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기한7일전",
+   "owner": "A73.N4",
+   "src": "L012523.A73.P4",
+   "status": "typed",
+   "stem": "기한□전",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "외국인국제항공운송사업자_P3",
+   "owner": "A79.P3",
+   "src": "L012523.A79.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제41조제1항의",
+   "owner": "L012523.A43.P8.치환",
+   "src": "L012523.A43.P8",
+   "status": "typed",
+   "stem": "□의",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012523.A41.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10억원",
+   "owner": "L012523.A43.P8.치환",
+   "src": "L012523.A43.P8",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 1000000000
+    }
+   ]
+  }
+ ]
+}

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011871
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «결정된자» : World → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
 opaque «공제» : World → Entity → Prop
@@ -33,8 +32,6 @@ opaque «동행명령장집행자» : World → Entity → Prop
 opaque «두다/1» : World → Entity → Prop
 opaque «목적» : World → Entity → Entity → Prop
 opaque «방법» : World → Entity → Entity → Prop
-opaque «벌금3천만이하» : World → Entity → Prop
-opaque «벌금5천만이하» : World → Entity → Prop
 opaque «보상/1» : World → Entity → Prop
 opaque «보상금등/1» : World → Entity → Prop
 opaque «보상금등받음/1» : World → Entity → Prop
@@ -81,8 +78,6 @@ opaque «지급받고자하는» : World → Entity → Entity → Prop
 opaque «지급신청/1» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «직원집행/1» : World → Entity → Prop
-opaque «징역3년이하» : World → Entity → Prop
-opaque «징역5년이하» : World → Entity → Prop
 opaque «참고인» : World → Entity → Prop
 opaque «첨부» : World → Entity → Entity → Prop
 opaque «청취/1» : World → Entity → Prop
@@ -92,6 +87,13 @@ opaque «특별한사실인지/1» : World → Entity → Prop
 opaque «특정사항표시/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Entity → Prop
 opaque «호선/1» : World → Entity → Prop
+
+opaque «□기간» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «신청후□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «제기기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -645,8 +647,6 @@ opaque «보상금등지급신청» : World → Entity → Entity → Prop
 
 opaque «송달받음» : World → Entity → Entity → Prop
 
-opaque «신청후90일경과» : World → Entity → Entity → Prop
-
 opaque «보상금등받음» : World → Entity → Entity → Prop
 
 opaque «부정수단지급» : World → Entity → Entity → Prop
@@ -671,8 +671,6 @@ opaque «보상소송제기» : World → Entity → Entity → Prop
 
 opaque «시효정지» : World → Entity → Entity → Prop
 
-opaque «1년기간» : World → Entity → Entity → Prop
-
 opaque «징역» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
@@ -684,8 +682,6 @@ opaque «부정수단» : World → Entity → Prop
 opaque «보상금등받게함» : World → Entity → Entity → Prop
 
 opaque «미수» : World → Entity → Prop
-
-opaque «제18조위반» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
 
@@ -801,7 +797,7 @@ def A5.N4 : NormB (Entity × Entity) :=
     --| 주체: 위원장 (x 는 위원장), 위원 (x 는 위원)
     subject := fun w (x, e) => ((«위원장» w x) ∨ («위원» w x))
     --| 조건: 기간 (x 는 기간 (시점에서 시점까지)), 연임 (사건 e 는 위원장 또는 위원이 임기를 이어 맡는 행위)
-    cond := fun w (x, e) => ((«임기» w x) ∧ (∃ auto3 : Entity, ((«2년» w auto3) ∧ («기간/2» w x auto3))) ∧ ¬ (∃ f : Entity, ((«연임/1» w f) ∧ Sym.«행위자» w f x)))
+    cond := fun w (x, e) => ((«임기» w x) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 2 })) ∧ («기간/2» w x auto3))) ∧ ¬ (∃ f : Entity, ((«연임/1» w f) ∧ Sym.«행위자» w f x)))
     --| 행위: 연임 (사건 e 는 위원장 또는 위원이 임기를 이어 맡는 행위)
     act := fun w (x, e) => (∃ e : Entity, ((«연임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x)) }
 
@@ -1046,7 +1042,7 @@ def A10.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기간 (x 는 기간 (시점에서 시점까지))
     cond := fun w (x, r, a) => ((«기간» w a) ∧ («종료» w a) ∧ Sym.«행위자» w a x)
     --| 행위: 작성 (e 는 개체 x 를 작성하는 행위), 진상조사보고서 (x 는 부마민주항쟁 진상조사보고서), 기한6개월 (사건 a 와 사건 e 사이 6개월 이내 기한 관계)
-    act := fun w (x, r, a) => (∃ e : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ («진상조사보고서» w r) ∧ (Sym.evaluative2 "6개월 이내" "L011871.A10.P1" w a e))) }
+    act := fun w (x, r, a) => (∃ e : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ («진상조사보고서» w r) ∧ (Quantity.span .le ({ months := 6 }) w a e))) }
 
 --| 부마민주항쟁 관련자의 명예회복 및 보상 등에 관한 법률 · L011871.A10.P2 · 규범 N2 (obligation)
 --| 명단 포함 의무의 수범자는 원문상 위원회로 보았으나 주어가 명시되지 않음
@@ -1510,7 +1506,7 @@ def A25.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 지급결정 (사건 e 에서 위원회가 지급 여부와 금액을 결정)
     act := fun w (x, i, e) => (∃ e c : Entity, ((«지급결정» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c))
     --| 면제: 행방불명 (x 는 행방불명된 자), 120일이내 (120일 이내)
-    exempt := fun w (x, i, e) => ((«행방불명» w i) ∧ (Sym.evaluative2 "120일 이내" "L011871.A25" w i e)) }
+    exempt := fun w (x, i, e) => ((«행방불명» w i) ∧ (Quantity.span .le ({ days := 120 }) w i e)) }
 
 --| 부마민주항쟁 관련자의 명예회복 및 보상 등에 관한 법률 · L011871.A26.P1 · 규범 N1 (obligation)
 --| '지급하지 아니하기로 결정한 때' 는 결정 내용과 무관하게 결정 자체를 대상으로 함; 보상금등지급 술어는 지급 결정만 포괄하므로 불지급 결정 경우 act 의 조건을 정확히 하려면 별도 술어 필요
@@ -1580,11 +1576,11 @@ def A31.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보상금등지급소송 (x 는 이 법에 따른 보상금등의 지급에 관한 소송)
     subject := fun w (x, k, d) => («보상금등지급소송» w x)
     --| 조건: 보상금등지급신청 (e 는 개인 x 의 보상금등 지급신청 사건), 신청후90일경과 (사건 k 의 지급신청이 있는 날부터 90일이 경과함)
-    cond := fun w (x, k, d) => ((«보상금등지급신청» w x k) ∧ ¬ («신청후90일경과» w x k))
+    cond := fun w (x, k, d) => ((«보상금등지급신청» w x k) ∧ ¬ («신청후□경과» (.period { days := 90 }) w x k))
     --| 행위: 위원회결정 (사건 k 에서 위원회가 보상금등 지급 또는 불지급을 결정함)
     act := fun w (x, k, d) => ¬ (∃ d : Entity, («위원회결정» w d k))
     --| 면제: 신청후90일경과 (사건 k 의 지급신청이 있는 날부터 90일이 경과함)
-    exempt := fun w (x, k, d) => («신청후90일경과» w x k) }
+    exempt := fun w (x, k, d) => («신청후□경과» (.period { days := 90 }) w x k) }
 
 --| 부마민주항쟁 관련자의 명예회복 및 보상 등에 관한 법률 · L011871.A31.P2 · 규범 N2 (obligation)
 --| 제26조 결정서정본 송달일로부터 60일 이내 제기 의무
@@ -1596,7 +1592,7 @@ def A31.N2 : NormB (Entity × Entity) :=
     --| 조건: 송달받음 (개인 x 가 결정서정본 d 를 송달받음)
     cond := fun w (x, d) => («송달받음» w x d)
     --| 행위: 제기기한60일 (60일 이내)
-    act := fun w (x, d) => (Sym.evaluative2 "60일 이내" "" w x d) }
+    act := fun w (x, d) => («제기기한□» (.period { days := 60 }) w x d) }
 
 --| 부마민주항쟁 관련자의 명예회복 및 보상 등에 관한 법률 · L011871.A33.P1 · 규범 N1 (permission)
 --| 단서: 제1호 해당 시 전부 환수 의무 (별도 규범 아님, exception 으로 기록)
@@ -1622,7 +1618,7 @@ def A34.N1 : NormB (Entity) :=
     --| 조건: 결정서정본송달 (e 는 사건 x 에 대해 제26조에 따른 결정서정본이 송달된 사건)
     cond := fun w x => (∃ e i : Entity, ((«결정서정본송달» w e i) ∧ Sym.«대상» w e x))
     --| 행위: 권리불행사 (사건 e 는 권리 x 를 행사하지 아니하는 기간의 경과), 1년기간 (사건 a 로부터 1년이 경과함 (시간 기준 불확정 아님, 기한 명시)), 시효소멸 (x 는 시효의 완성으로 소멸하는 권리)
-    act := fun w x => (∃ a : Entity, ((«권리불행사» w a x) ∧ («1년기간» w a x) ∧ («시효소멸» w x)))
+    act := fun w x => (∃ a : Entity, ((«권리불행사» w a x) ∧ («□기간» (.period { years := 1 }) w a x) ∧ («시효소멸» w x)))
     --| 면제: 보상소송제기 (사건 e 는 이 법에 따른 보상금등 지급에 관한 소송 k 의 제기), 시효정지 (시효가 정지되는 기간 (소송 k 제기일부터 확정판결일까지))
     exempt := fun w x => (∃ k : Entity, ((«보상소송제기» w k x) ∧ («시효정지» w k x))) }
 
@@ -1658,7 +1654,7 @@ def A35.N3 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 제18조위반 (x 가 제18조(관련자 지원단체조직의 제한)를 위반하였다)
-    cond := fun w x => («제18조위반» w x)
+    cond := fun w x => («□위반» (.ref "L011871.A18") w x)
     --| 행위: -
     act := fun w x => True }
 
@@ -1693,8 +1689,9 @@ def A35.P1 : SanctionB :=
     subject := fun w x => («사람» w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A35.N1 w (x, y)))
-    capOk := fun w x m => ((∃ b : Entity, ((«징역5년이하» w b) ∧ («벌금5천만이하» w b))) → m ≤ 50000000)
-    violates := [] }
+    capOk := fun w x m => ((∃ b : Entity, ((«징역□» (.bound .le (.period { years := 5 })) w b) ∧ («벌금□» (.bound .le (.money 50000000)) w b))) → m ≤ 50000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 부마민주항쟁 관련자의 명예회복 및 보상 등에 관한 법률 · L011871.A35.P3 · 형벌 (필수, 법원)
 def A35.P3 : SanctionB :=
@@ -1703,8 +1700,9 @@ def A35.P3 : SanctionB :=
     subject := fun w x => («사람» w x)
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A35.N3 w (x))
-    capOk := fun w x m => ((∃ b : Entity, ((«징역3년이하» w b) ∧ («벌금3천만이하» w b))) → m ≤ 30000000)
-    violates := [] }
+    capOk := fun w x m => ((∃ b : Entity, ((«징역□» (.bound .le (.period { years := 3 })) w b) ∧ («벌금□» (.bound .le (.money 30000000)) w b))) → m ≤ 30000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 부마민주항쟁 관련자의 명예회복 및 보상 등에 관한 법률 · L011871 · 과태료 (필수, 위원장)
 def A36.P1 : SanctionB :=

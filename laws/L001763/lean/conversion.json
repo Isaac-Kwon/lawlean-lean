@@ -1,36 +1,24 @@
 {
  "entries": [
   {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
+   "ident": "QGyeonggwa",
+   "term": "<<□경과>>"
   },
   {
-   "ident": "T2wolmalil",
-   "term": "<<2월말일>>"
+   "ident": "QGigwanjang",
+   "term": "<<□기관장>>"
   },
   {
-   "ident": "T3gaewol",
-   "term": "<<3개월>>"
+   "ident": "QSaeop",
+   "term": "<<□사업>>"
   },
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
+   "ident": "QJochiganggu",
+   "term": "<<□조치강구>>"
   },
   {
-   "ident": "T3nyeongyeonggwa",
-   "term": "<<3년경과>>"
-  },
-  {
-   "ident": "T3nyeongyeonggwa1",
-   "term": "<<3년경과/1>>"
-  },
-  {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
-  },
-  {
-   "ident": "T5nyeonjugigyeoljeong",
-   "term": "<<5년주기결정>>"
+   "ident": "QJugigyeoljeong",
+   "term": "<<□주기결정>>"
   },
   {
    "ident": "Gasangeum",
@@ -777,12 +765,8 @@
    "term": "<<기간/2>>"
   },
   {
-   "ident": "Gigan2nyeon",
-   "term": "<<기간2년>>"
-  },
-  {
-   "ident": "Gigan3nyeon",
-   "term": "<<기간3년>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigwan",
@@ -1073,10 +1057,6 @@
    "term": "<<매년>>"
   },
   {
-   "ident": "Maenyeon1hoeisang1",
-   "term": "<<매년1회이상/1>>"
-  },
-  {
    "ident": "Myeonje",
    "term": "<<면제>>"
   },
@@ -1197,8 +1177,8 @@
    "term": "<<보고요구>>"
   },
   {
-   "ident": "Bogwangigan3nyeon",
-   "term": "<<보관기간3년>>"
+   "ident": "BogwangiganQ",
+   "term": "<<보관기간□>>"
   },
   {
    "ident": "Bojeon",
@@ -1277,8 +1257,8 @@
    "term": "<<부담금신고/3>>"
   },
   {
-   "ident": "Budamgeumui10peosenteu",
-   "term": "<<부담금의10퍼센트>>"
+   "ident": "BudamgeumuiQ",
+   "term": "<<부담금의□>>"
   },
   {
    "ident": "Budamgeumjosa",
@@ -1517,16 +1497,12 @@
    "term": "<<상대방>>"
   },
   {
-   "ident": "Sangsi100myeongmiman",
-   "term": "<<상시100명미만>>"
+   "ident": "SangsiQ",
+   "term": "<<상시□>>"
   },
   {
-   "ident": "Sangsi50myeongisang",
-   "term": "<<상시50명이상>>"
-  },
-  {
-   "ident": "Sangsi50myeongisanggoyong",
-   "term": "<<상시50명이상고용>>"
+   "ident": "SangsiQGoyong",
+   "term": "<<상시□고용>>"
   },
   {
    "ident": "Sangsigoyong",
@@ -2745,22 +2721,6 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je1hangjochiganggu",
-   "term": "<<제1항조치강구>>"
-  },
-  {
-   "ident": "Je27jogigwanjang",
-   "term": "<<제27조기관장>>"
-  },
-  {
-   "ident": "Je43jo2hang11hosaeop",
-   "term": "<<제43조2항11호사업>>"
-  },
-  {
-   "ident": "Je43jo2hang7hosaeop",
-   "term": "<<제43조2항7호사업>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -3651,6 +3611,10 @@
   {
    "ident": "Hoegyeyeondottareum",
    "term": "<<회계연도따름>>"
+  },
+  {
+   "ident": "HoegyeyeondojongryohuQ",
+   "term": "<<회계연도종료후□>>"
   },
   {
    "ident": "Hoesa",

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013575
 open Lawlean Lawlean.Sym
 
-opaque «5년마다/1» : World → Entity → Prop
 opaque «검사계획/1» : World → Entity → Prop
 opaque «검사계획알림» : World → Entity → Prop
 opaque «검사요구» : World → Entity → Entity → Prop
@@ -80,9 +79,6 @@ opaque «재해원인기록/1» : World → Entity → Prop
 opaque «재해원인보존/1» : World → Entity → Prop
 opaque «재해인지/1» : World → Entity → Prop
 opaque «전직어선원안전감독관» : World → Entity → Prop
-opaque «제1항각호원인/1» : World → Entity → Prop
-opaque «제1항사업» : World → Entity → Prop
-opaque «제52조제1항» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제시» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -114,6 +110,12 @@ opaque «해양수산부» : World → Entity → Prop
 opaque «해양수산부령에따름» : World → Entity → Prop
 opaque «현장훼손/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
+
+opaque «□각호원인» : Quantity.Value → World → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□신고대상» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -205,8 +207,6 @@ opaque «최초신고» : World → Entity → Entity → Prop
 
 opaque «신고서내용변동» : World → Entity → Prop
 
-opaque «제1항신고» : World → Entity → Entity → Prop
-
 opaque «제출» : World → Entity → Entity → Prop
 
 opaque «어선출입항신고서» : World → Entity → Prop
@@ -218,8 +218,6 @@ def «신고서기재사항».delegated : Delegated Unit :=
 opaque «신고절차방법» : World → Entity → Prop
 def «신고절차방법».delegated : Delegated Unit :=
   { src := "L013575.A8.P4", instrument := "해양수산부령", what := "제1항 출입항 신고의 절차 및 방법과 그 밖에 필요한 사항" }
-
-opaque «제1항신고대상» : World → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
 
@@ -629,8 +627,6 @@ opaque «보건조치필요» : World → Entity → Entity → Prop
 
 opaque «건강장해» : World → Entity → Prop
 
-opaque «제1항각호원인» : World → Entity → Entity → Prop
-
 opaque «안전조치이행» : World → Entity → Entity → Prop
 
 opaque «보건조치이행» : World → Entity → Entity → Prop
@@ -889,10 +885,6 @@ opaque «사망» : World → Entity → Prop
 
 opaque «어선원사망» : World → Entity → Entity → Prop
 
-opaque «제31조위반» : World → Entity → Entity → Prop
-
-opaque «제32조위반» : World → Entity → Entity → Prop
-
 opaque «형선고» : World → Entity → Entity → Prop
 
 opaque «형확정» : World → Entity → Entity → Prop
@@ -948,8 +940,6 @@ opaque «양벌대상» : World → Entity → Entity → Prop
 opaque «기피» : World → Entity → Entity → Prop
 
 opaque «과태료부과» : World → Entity → Entity → Prop
-
-opaque «위반제40조제2항» : World → Entity → Prop
 
 opaque «중대재해보고» : World → Entity → Entity → Prop
 
@@ -1160,7 +1150,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 관계행정기관협의 (사건 e 에서 x 가 관계 행정기관의 장과 협의한다)
     cond := fun w (x, b, e) => («관계행정기관협의» w e x)
     --| 행위: 기본계획 (x 는 어선안전 등에 관한 기본계획), 수립 (x 가 사건 e 로 기본계획을 수립한다), 5년마다 (5년마다)
-    act := fun w (x, b, e) => (∃ e2 b : Entity, ((«기본계획» w b) ∧ («수립» w e2 x) ∧ Sym.«대상» w e2 b ∧ («5년마다/1» w e2))) }
+    act := fun w (x, b, e) => (∃ e2 b : Entity, ((«기본계획» w b) ∧ («수립» w e2 x) ∧ Sym.«대상» w e2 b ∧ («□마다» (.period { years := 5 }) w e2))) }
 
 --| 어선안전조업 및 어선원의 안전ㆍ보건 증진 등에 관한 법률 · L013575.A7.P2.I1 · 규범 N2 (obligation)
 def A7.N2 : NormB (Entity × Entity) :=
@@ -1259,7 +1249,7 @@ def A8.N3 : NormB (Entity × Entity) :=
   { src := "L013575.A8.P3"
     kind := .obligation
     --| 주체: 어선 (x 는 어선법 제2조제1호 각 목의 선박), 소유자또는선장 (x 는 어선 y 의 소유자 또는 선장이다), 제1항신고대상 (x 는 제1항에 따른 출입항 신고를 하려는 어선이다)
-    subject := fun w (x, i) => ((«어선» w i) ∧ («소유자또는선장» w x i) ∧ («제1항신고대상» w i))
+    subject := fun w (x, i) => ((«어선» w i) ∧ («소유자또는선장» w x i) ∧ («□신고대상» (.ref "L013575.A8.P1") w i))
     --| 조건: -
     cond := fun w (x, i) => True
     --| 행위: 제출 (사건 e 로 행위자 x 가 개체 y 를 제출한다), 어선출입항신고서 (출입항 신고 시 제출하는 신고서 문서), 신고서기재사항
@@ -1625,7 +1615,7 @@ def A19.N2 : NormB (Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, j) => («해양수산부장관» w x)
     --| 조건: -
-    cond := fun w (x, j) => ((«사업» w j) ∧ («제1항사업» w j))
+    cond := fun w (x, j) => ((«사업» w j) ∧ («□사업» (.ref "L013575.A19.P1") w j))
     --| 행위: 중앙회위탁 (x 는 사업 y 를 중앙회에 위탁한다)
     act := fun w (x, j) => («중앙회위탁» w x j) }
 
@@ -1933,7 +1923,7 @@ def A32.N1 : NormB (Entity × Entity) :=
     --| 주체: 어선소유자 (x 는 어선 y 의 소유자)
     subject := fun w (x, i) => («어선소유자/1» w x)
     --| 조건: 건강장해 (x 는 제1항 각 호에 열거된 원인으로 생기는 건강장해), 제1항각호원인 (x 는 건강장해 y 를 일으킨 원인 (원재료·가스·분진·산소결핍·병원체, 고온·저온·소음·진동·이상기압, 단순반복작업, 적정기준 미유지 등 열거 원인 중 하나))
-    cond := fun w (x, i) => ((«건강장해» w i) ∧ («제1항각호원인/1» w i))
+    cond := fun w (x, i) => ((«건강장해» w i) ∧ («□각호원인» (.ref "L013575.A32.P1") w i))
     --| 행위: 보건조치 (보건조치 = 어선소유자가 건강장해를 예방하기 위하여 하는 필요한 조치)
     act := fun w (x, i) => (∃ e : Entity, ((«보건조치» w e i) ∧ Sym.«행위자» w e x)) }
 
@@ -2535,7 +2525,7 @@ def A52.P1.I1 : SanctionB :=
     --| 주체: 어선소유자 (x 는 어선 y 의 소유자)
     subject := fun w x => (∀ x : Entity, ((«어선소유자/1» w x) → True))
     --| 부과 요건: 제31조위반 (행위자 x 가 제31조제1항의 안전조치 의무를 위반한 사건 a), 어선원사망 (사건 e 에서 개체 y(어선원)가 사망에 이르게 됨)
-    trigger := fun w x => (∃ y : Entity, (∃ a : Entity, ((«제31조위반» w a x) ∧ («어선원사망» w a y))))
+    trigger := fun w x => (∃ y : Entity, (∃ a : Entity, ((«□위반» (.ref "L013575.A31") w a x) ∧ («어선원사망» w a y))))
     capOk := fun w x m => (True → m ≤ 100000000)
     violates := [] }
 
@@ -2545,7 +2535,7 @@ def A52.P1.I2 : SanctionB :=
     --| 주체: 어선소유자 (x 는 어선 y 의 소유자)
     subject := fun w x => (∀ x : Entity, ((«어선소유자/1» w x) → True))
     --| 부과 요건: 제32조위반 (행위자 x 가 제32조제1항의 보건조치 의무를 위반한 사건 a), 어선원사망 (사건 e 에서 개체 y(어선원)가 사망에 이르게 됨)
-    trigger := fun w x => (∃ y : Entity, (∃ a : Entity, ((«제32조위반» w a x) ∧ («어선원사망» w a y))))
+    trigger := fun w x => (∃ y : Entity, (∃ a : Entity, ((«□위반» (.ref "L013575.A32") w a x) ∧ («어선원사망» w a y))))
     capOk := fun w x m => (True → m ≤ 100000000)
     violates := [] }
 
@@ -2567,7 +2557,8 @@ def A55.I1 : SanctionB :=
     --| 부과 요건: 조업한계선이탈 (x 가 i 를 행위할 때 조업한계선 또는 조업자제선을 넘어 조업 또는 항행함)
     trigger := fun w x => (∃ i : Entity, («조업한계선이탈» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 어선안전조업 및 어선원의 안전ㆍ보건 증진 등에 관한 법률 · L013575.A55.I2 · 징역 (필수, 법원)
 def A55.I2 : SanctionB :=
@@ -2577,7 +2568,8 @@ def A55.I2 : SanctionB :=
     --| 부과 요건: 특정해역행위 (x 가 특정해역에서 조업 또는 항행함 (제13조 위반))
     trigger := fun w x => (∃ i : Entity, («특정해역행위» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 어선안전조업 및 어선원의 안전ㆍ보건 증진 등에 관한 법률 · L013575.A55.I3 · 징역 (필수, 법원)
 def A55.I3 : SanctionB :=
@@ -2587,7 +2579,8 @@ def A55.I3 : SanctionB :=
     --| 부과 요건: 서해접경통제불응 (x 가 서해 접경해역 통제에 불응함 (제17조 위반))
     trigger := fun w x => (∃ i : Entity, («서해접경통제불응» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 어선안전조업 및 어선원의 안전ㆍ보건 증진 등에 관한 법률 · L013575.A55.I4 · 징역 (필수, 법원)
 def A55.I4 : SanctionB :=
@@ -2597,7 +2590,8 @@ def A55.I4 : SanctionB :=
     --| 부과 요건: 정선불응 (x 가 정선명령을 위반하거나 승선조사 등 필요한 조치에 따르지 아니함)
     trigger := fun w x => (∃ i : Entity, («정선불응» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 어선안전조업 및 어선원의 안전ㆍ보건 증진 등에 관한 법률 · L013575.A55.I5 · 징역 (필수, 법원)
 def A55.I5 : SanctionB :=
@@ -2607,7 +2601,8 @@ def A55.I5 : SanctionB :=
     --| 부과 요건: 재해현장훼손방해 (x 가 어선원중대재해 발생 현장을 훼손하거나 원인조사를 방해함 (제42조제2항 위반))
     trigger := fun w x => (∃ i : Entity, («재해현장훼손방해» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 어선안전조업 및 어선원의 안전ㆍ보건 증진 등에 관한 법률 · L013575.A55.I6 · 징역 (필수, 법원)
 def A55.I6 : SanctionB :=
@@ -2617,7 +2612,8 @@ def A55.I6 : SanctionB :=
     --| 부과 요건: 재해은폐 (x 가 어선원재해 발생 사실을 은폐하거나 은폐를 교사·공모함 (제43조제1항 위반))
     trigger := fun w x => (∃ i : Entity, («재해은폐» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 어선안전조업 및 어선원의 안전ㆍ보건 증진 등에 관한 법률 · L013575.A57 · 벌금 (필수, 법원)
 def A57.P1 : SanctionB :=
@@ -2626,7 +2622,7 @@ def A57.P1 : SanctionB :=
     subject := fun w x => («법인» w x)
     --| 부과 요건: 위반행위 (x 는 제52조제1항 또는 제53조부터 제55조까지의 어느 하나에 해당하는 위반행위), 행위자벌함 (x 는 위반행위 e 의 행위자를 벌함), 양벌대상 (x 는 위반행위 e 에 대해 양벌규정으로 벌금형을 받는 법인 또는 개인)
     trigger := fun w x => (∃ e : Entity, ((«위반행위» w e) ∧ («행위자벌함» w x e) ∧ («양벌대상» w x e)))
-    capOk := fun w x m => ((∃ e : Entity, ((«위반행위» w e) ∧ («양벌대상» w x e) ∧ («제52조제1항» w e))) → m ≤ 1000000000)
+    capOk := fun w x m => ((∃ e : Entity, ((«위반행위» w e) ∧ («양벌대상» w x e) ∧ (Quantity.denotes w e (.ref "L013575.A52.P1")))) → m ≤ 1000000000)
     violates := [] }
 
 --| 어선안전조업 및 어선원의 안전ㆍ보건 증진 등에 관한 법률 · L013575 · 간주 «제1항에 따른 출입항 신고를 한 것»

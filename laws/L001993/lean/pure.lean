@@ -32,7 +32,6 @@ opaque Udae1 : World → Entity → Prop
 opaque Yuhyogiganmyeongsi : World → Entity → Prop
 opaque Ibeop : World → Entity → Prop
 opaque Jaryojechul1 : World → Entity → Prop
-opaque Je1hanggeungeo : World → Entity → Entity → Prop
 opaque Jechul : World → Entity → Prop
 opaque Jeungpyojesi1 : World → Entity → Prop
 opaque Jinida : World → Entity → Entity → Prop
@@ -43,6 +42,8 @@ opaque Tongbo1 : World → Entity → Prop
 opaque Poham1 : World → Entity → Prop
 opaque Hwakin : World → Entity → Prop
 opaque Hwakinchwiso1 : World → Entity → Prop
+
+opaque QGeungeo : Quantity.Value → World → Entity → Entity → Prop
 
 opaque Gijunchungjok : World → Entity → Prop
 def Gijunchungjok.delegated : Delegated Unit :=
@@ -882,7 +883,7 @@ def A20_2.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L001993.A20_2.P2"
     kind := .obligation
     subject := fun w (y, e, c) => (Jungsobencheogieopbujanggwan w y)
-    cond := fun w (y, e, c) => (∃ x : Entity, (∃ n : Entity, ((Sincheong w n) ∧ Sym.Actor w n x ∧ Sym.Recipient w n y ∧ (Josageomto w e c) ∧ (Je1hanggeungeo w e n))))
+    cond := fun w (y, e, c) => (∃ x : Entity, (∃ n : Entity, ((Sincheong w n) ∧ Sym.Actor w n x ∧ Sym.Recipient w n y ∧ (Josageomto w e c) ∧ (QGeungeo (.ref "L001993.A20_2.P1") w e n))))
     act := fun w (y, e, c) => (∃ f : Entity, ((Yeoseonggieophwakin w f c) ∧ (Yeoseonggieop w c))) }
 
 def A20_2.N3 : NormB (Entity × Entity) :=

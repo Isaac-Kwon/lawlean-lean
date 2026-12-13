@@ -1,0 +1,182 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 10,
+  "typed_denotes": 1,
+  "typed_generic": 8,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "난민협약제33조",
+   "owner": "A3.N1",
+   "src": "L011546.A3",
+   "status": "typed",
+   "stem": "난민협약□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011546.A33"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "고문방지협약제3조",
+   "owner": "A3.N1",
+   "src": "L011546.A3",
+   "status": "typed",
+   "stem": "고문방지협약□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011546.A3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연속불출석3회",
+   "owner": "A8.N9",
+   "src": "L011546.A8.P6",
+   "status": "typed",
+   "stem": "연속불출석□",
+   "values": [
+    {
+     "n": 3,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "제1항조사필요",
+   "owner": "A10.N2",
+   "src": "L011546.A10.P2",
+   "status": "typed",
+   "stem": "□조사필요",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011546.A10.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일",
+   "owner": "A20.N2",
+   "src": "L011546.A20.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A26.N3",
+   "src": "L011546.A26.P3",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기3년",
+   "owner": "A26.N3",
+   "src": "L011546.A26.P3",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "6개월경과",
+   "owner": "A40.N2",
+   "src": "L011546.A40.P2",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제40조처우",
+   "owner": "A44.N1",
+   "src": "L011546.A44",
+   "status": "typed",
+   "stem": "□처우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011546.A40"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제41조처우",
+   "owner": "A44.N1",
+   "src": "L011546.A44",
+   "status": "typed",
+   "stem": "□처우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011546.A41"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제43조처우",
+   "owner": "A44.N1",
+   "src": "L011546.A44",
+   "status": "typed",
+   "stem": "□처우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011546.A43"
+    }
+   ]
+  }
+ ]
+}

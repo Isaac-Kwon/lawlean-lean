@@ -7,11 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011236
 open Lawlean Lawlean.Sym
 
-opaque «10년» : World → Entity → Prop
-opaque «2개월» : World → Entity → Prop
-opaque «3일» : World → Entity → Prop
-opaque «3일이내» : World → Entity → Entity → Prop
-opaque «7일» : World → Entity → Prop
 opaque «감정받게함/3» : World → Entity → Entity → Entity → Prop
 opaque «결정시점» : World → Entity → Prop
 opaque «고등법원항고/1» : World → Entity → Prop
@@ -26,7 +21,6 @@ opaque «미리» : World → Entity → Entity → Prop
 opaque «부과/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «부과경우» : World → Entity → Entity → Prop
 opaque «사유» : World → Entity → Entity → Prop
-opaque «석방5일전통보/1» : World → Entity → Prop
 opaque «석방예정» : World → Entity → Prop
 opaque «선고효력상실» : World → Entity → Prop
 opaque «설명/1» : World → Entity → Prop
@@ -47,7 +41,6 @@ opaque «임시해제취소» : World → Entity → Prop
 opaque «임시해제하지않음결정/3» : World → Entity → Entity → Entity → Prop
 opaque «장» : World → Entity → Entity → Prop
 opaque «재범위험판단/3» : World → Entity → Entity → Entity → Prop
-opaque «제15조의무위반» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조사/3» : World → Entity → Entity → Entity → Prop
 opaque «조사보고서제출/1» : World → Entity → Prop
@@ -86,6 +79,15 @@ opaque «항고인» : World → Entity → Prop
 opaque «항고장제출/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
+
+opaque «□의무위반» : Quantity.Value → World → Entity → Prop
+opaque «결정일□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «경과기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «석방□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «석방□전통보» : Quantity.Value → World → Entity → Prop
+opaque «석방전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «징역집행종료□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «형집행종료또는면제석방전□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «성도착증환자» : World → Entity → Prop
 
@@ -130,8 +132,6 @@ opaque «항소심변론종결» : World → Entity → Entity → Prop
 opaque «요구» : World → Entity → Prop
 
 opaque «공소제기» : World → Entity → Prop
-
-opaque «경과15년» : World → Entity → Entity → Prop
 
 opaque «진단감정필요사항» : World → Entity → Prop
 def «진단감정필요사항».delegated : Delegated Unit :=
@@ -209,19 +209,11 @@ opaque «집행종료전기간» : World → Entity → Entity → Prop
 
 opaque «자료첨부제출» : World → Entity → Entity → Prop
 
-opaque «징역집행종료3개월전» : World → Entity → Entity → Prop
-
 opaque «교정성적심리상태재범위험» : World → Entity → Prop
 
 opaque «감정받게함» : World → Entity → Entity → Prop
 
 opaque «집행면제판단사건» : World → Entity → Prop
-
-opaque «제5조준용» : World → Entity → Prop
-
-opaque «제6조2항준용» : World → Entity → Prop
-
-opaque «제22조준용» : World → Entity → Prop
 
 opaque «요청» : World → Entity → Entity → Prop
 
@@ -340,8 +332,6 @@ opaque «가석방취소실효» : World → Entity → Prop
 opaque «치료감호집행종료» : World → Entity → Prop
 
 opaque «치료위탁석방» : World → Entity → Prop
-
-opaque «석방전2개월이내» : World → Entity → Entity → Prop
 
 opaque «효과부작용방법설명내용» : World → Entity → Entity → Prop
 
@@ -553,8 +543,6 @@ opaque «원결정파기» : World → Entity → Entity → Prop
 
 opaque «시효완성» : World → Entity → Prop
 
-opaque «석방5일전통보» : World → Entity → Entity → Prop
-
 opaque «치료명령확정» : World → Entity → Prop
 
 opaque «부령» : World → Entity → Prop
@@ -598,8 +586,6 @@ opaque «치료감호심의위원회» : World → Entity → Prop
 opaque «부과결정» : World → Entity → Entity → Prop
 
 opaque «참작결과» : World → Entity → Entity → Prop
-
-opaque «결정일6개월이내» : World → Entity → Entity → Prop
 
 opaque «치료명령부과» : World → Entity → Entity → Prop
 
@@ -707,8 +693,6 @@ opaque «약물치료대상자» : World → Entity → Prop
 
 opaque «도주» : World → Entity → Prop
 
-opaque «제15조의무» : World → Entity → Prop
-
 opaque «준수사항위반» : World → Entity → Prop
 
 opaque «준수사항위반2» : World → Entity → Prop
@@ -814,7 +798,7 @@ def A4.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 검사 (x 는 검사)
     subject := fun w (x, i, a) => («검사» w x)
     --| 조건: 피고사건 (x 는 치료명령 청구사건과 동시에 심리되는 피고사건), 공소제기 (x 는 공소 제기 또는 치료감호 독립청구), 판결확정 (사건 a 로 판결 d 가 확정된다), 경과15년 (사건 a 로부터 15년이 경과했다)
-    cond := fun w (x, i, a) => (∃ e : Entity, ((«피고사건» w i) ∧ («공소제기» w i) ∧ ¬ («판결확정/1» w i) ∧ («경과15년» w a e)))
+    cond := fun w (x, i, a) => (∃ e : Entity, ((«피고사건» w i) ∧ («공소제기» w i) ∧ ¬ («판결확정/1» w i) ∧ (Quantity.span .ge ({ years := 15 }) w a e)))
     --| 행위: 치료명령청구 (x 는 치료명령의 청구), 치료명령 (x 는 치료명령 (법원이 판결로 선고한 치료명령))
     act := fun w (x, i, a) => (∃ e c : Entity, ((«치료명령청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («치료명령» w c))) }
 
@@ -923,7 +907,7 @@ def A8_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 치료명령집행면제신청 (x 가 법원 y 에 치료명령 집행 면제를 신청하는 사건)
     cond := fun w (x, k, e) => («치료명령집행면제신청» w e x)
     --| 행위: 집행면제결정 (법원 또는 치료감호심의위원회 x 가 사건 k 에 관하여 치료명령의 집행 면제 결정을 함), 징역집행종료3개월전 (사건 e 가 징역형 집행 종료 3개월 전까지 이루어짐)
-    act := fun w (x, k, e) => (∃ d : Entity, ((«집행면제결정» w d x) ∧ Sym.«대상» w d k ∧ («징역집행종료3개월전» w d k))) }
+    act := fun w (x, k, e) => (∃ d : Entity, ((«집행면제결정» w d x) ∧ Sym.«대상» w d k ∧ («징역집행종료□전» (.period { months := 3 }) w d k))) }
 
 --| 성폭력범죄자의 성충동 약물치료에 관한 법률 · L011236.A8_2.P5 · 규범 N5 (permission)
 def A8_2.N5 : NormB (Entity × Entity × Entity) :=
@@ -1040,7 +1024,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 치료명령선고 (e 는 법원 x 가 치료명령을 선고하는 사건), 판결확정 (사건 a 로 판결 d 가 확정된다), 치료명령 (x 는 치료명령 (법원이 판결로 선고한 치료명령))
     cond := fun w (x, d, i) => (∃ a e : Entity, ((«치료명령선고» w e x) ∧ («판결확정» w a d) ∧ («치료명령» w i)))
     --| 행위: 판결문등본 (x 는 판결문의 등본), 준수사항서면 (x 는 준수사항을 적은 서면), 주거지관할보호관찰소 (y 는 사람 x 의 주거지를 관할하는 보호관찰소), 보호관찰소장 (x 는 보호관찰소의 장)
-    act := fun w (x, d, i) => (∃ a y : Entity, (∃ e c : Entity, ((«송부» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («판결문등본» w c) ∧ («준수사항서면» w c) ∧ («주거지관할보호관찰소» w y i) ∧ («보호관찰소장» w y) ∧ («3일이내» w a e)))) }
+    act := fun w (x, d, i) => (∃ a y : Entity, (∃ e c : Entity, ((«송부» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («판결문등본» w c) ∧ («준수사항서면» w c) ∧ («주거지관할보호관찰소» w y i) ∧ («보호관찰소장» w y) ∧ (Quantity.span .le ({ days := 3 }) w a e)))) }
 
 --| 성폭력범죄자의 성충동 약물치료에 관한 법률 · L011236.A11.P2 · 규범 N2 (obligation)
 --| 통보 시점이 석방 3개월 전까지라는 기한은 석방3개월전 술어로 옮겼다
@@ -1052,7 +1036,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 치료명령 (x 는 치료명령 (법원이 판결로 선고한 치료명령)), 석방 (사람 x 가 석방되는 사건 s), 교정시설장 (x 는 교도소·소년교도소·구치소·치료감호시설의 장)
     cond := fun w (x, i, s) => ((«치료명령» w i) ∧ («석방» w s i) ∧ («교정시설장» w x))
     --| 행위: 통보 (사건 e 에서 x 가 y 를 z 에게 통보함), 주거지관할보호관찰소 (y 는 사람 x 의 주거지를 관할하는 보호관찰소), 보호관찰소장 (x 는 보호관찰소의 장), 석방3개월전 (사건 a 가 석방 s 보다 3개월 이상 앞선다)
-    act := fun w (x, i, s) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ y : Entity, ((«주거지관할보호관찰소» w y i) ∧ («보호관찰소장» w y) ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e s ∧ (Sym.timely "석방되기 3개월 전까지" "L011236.A11.P2" w e s))))) }
+    act := fun w (x, i, s) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ y : Entity, ((«주거지관할보호관찰소» w y i) ∧ («보호관찰소장» w y) ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e s ∧ («석방□전» (.period { months := 3 }) w e s))))) }
 
 --| 성폭력범죄자의 성충동 약물치료에 관한 법률 · L011236.A13.P1 · 규범 N1 (declaration)
 --| 검사의 지휘를 받아 보호관찰관이 집행함
@@ -1112,7 +1096,7 @@ def A14.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 치료명령 (x 는 치료명령 (법원이 판결로 선고한 치료명령)), 치료명령받은사람 (치료명령을 받은 사람 (정의어)), 석방 (사람 x 가 석방되는 사건 s), 형집행종료 (x 는 형의 집행이 종료되거나 면제된 사건), 면제 (x 는 채무의 면제), 가석방 (x 는 가석방), 치료감호집행종료 (x 는 치료감호의 집행 종료·가종료·치료위탁 사건), 치료위탁석방 (x 는 치료위탁으로 석방되는 사건)
     cond := fun w (x, y, c, s) => ((«치료명령» w c) ∧ («치료명령받은사람» w y) ∧ Sym.«대상» w c y ∧ («석방» w s y) ∧ ((«형집행종료» w s) ∨ («면제» w s) ∨ («가석방» w s) ∨ («치료감호집행종료» w s) ∨ («치료위탁석방» w s)))
     --| 행위: 집행 (x 는 재판의 집행), 석방전2개월이내 (사건 e 가 석방 s 전 2개월 이내에 이루어짐)
-    act := fun w (x, y, c, s) => (∃ e : Entity, ((«집행/2» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («석방전2개월이내» w e s))) }
+    act := fun w (x, y, c, s) => (∃ e : Entity, ((«집행/2» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («석방전□» (.bound .le (.period { months := 2 })) w e s))) }
 
 --| 성폭력범죄자의 성충동 약물치료에 관한 법률 · L011236.A14.P4 · 규범 N4 (constitutive)
 --| 정지사유 각 호 OR
@@ -1269,7 +1253,7 @@ def A17.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 집행개시 (사건 a 는 치료명령 y 의 집행이 개시된 것), 임시해제신청 (사건 e 는 x 가 심사위원회에 치료명령 y 의 임시해제를 신청하는 행위)
     cond := fun w (x, a, e, y) => ((«집행개시» w a y) ∧ («임시해제신청» w e x y))
     --| 행위: 경과기간6개월 (사건 a 로부터 사건 e 까지 6개월 이상 경과)
-    act := fun w (x, a, e, y) => (Sym.timely "6개월이 지난 후에" "L011236.A17.P2" w a e) }
+    act := fun w (x, a, e, y) => («경과기간□» (.period { months := 6 }) w a e) }
 
 --| 성폭력범죄자의 성충동 약물치료에 관한 법률 · L011236.A17.P2 · 규범 N3 (permission)
 def A17.N3 : NormB (Entity × Entity × Entity) :=
@@ -1280,7 +1264,7 @@ def A17.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기각 (사건 a 는 임시해제 신청 y 가 기각된 것)
     cond := fun w (x, a, y) => («기각» w a y)
     --| 행위: 임시해제신청 (사건 e 는 x 가 심사위원회에 치료명령 y 의 임시해제를 신청하는 행위), 경과기간6개월 (사건 a 로부터 사건 e 까지 6개월 이상 경과)
-    act := fun w (x, a, y) => (∃ e : Entity, ((«임시해제신청» w e x y) ∧ Sym.«행위자» w e x ∧ (Sym.timely "6개월이 지난 후에" "L011236.A17.P2" w a e))) }
+    act := fun w (x, a, y) => (∃ e : Entity, ((«임시해제신청» w e x y) ∧ Sym.«행위자» w e x ∧ («경과기간□» (.period { months := 6 }) w a e))) }
 
 --| 성폭력범죄자의 성충동 약물치료에 관한 법률 · L011236.A17.P3 · 규범 N4 (obligation)
 def A17.N4 : NormB (Entity × Entity × Entity) :=
@@ -1502,7 +1486,7 @@ def A22.N7 : NormB (Entity × Entity) :=
     --| 조건: 조사요청 (e 는 조사 요청 사건)
     cond := fun w (x, e0) => ((«조사요청» w e0) ∧ Sym.«대상» w e0 x)
     --| 행위: 조사보고서제출 (사건 e 에서 보호관찰소장 x 가 조사보고서 y 를 제출함)
-    act := fun w (x, e0) => (∃ e : Entity, ((«조사보고서제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto12 : Entity, ((«2개월» w auto12) ∧ («기한내» w e e0 auto12))))) }
+    act := fun w (x, e0) => (∃ e : Entity, ((«조사보고서제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { months := 2 })) ∧ («기한내» w e e0 auto12))))) }
 
 --| 성폭력범죄자의 성충동 약물치료에 관한 법률 · L011236.A22.P2.I5 · 규범 N8 (permission)
 def A22.N8 : NormB (Entity × Entity) :=
@@ -1582,7 +1566,7 @@ def A22.N14 : NormB (Entity × Entity) :=
     --| 주체: 검사 (x 는 검사)
     subject := fun w (x, d) => («검사» w x)
     --| 조건: 결정 (x 는 결정)
-    cond := fun w (x, d) => (∃ y : Entity, ((«결정» w d) ∧ («고지받음» w y d) ∧ (∃ auto13 : Entity, ((«7일» w auto13) ∧ («기한내/1» w auto13)))))
+    cond := fun w (x, d) => (∃ y : Entity, ((«결정» w d) ∧ («고지받음» w y d) ∧ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { days := 7 })) ∧ («기한내/1» w auto13)))))
     --| 행위: 고등법원항고 (사건 e 에서 x 가 고등법원에 결정 y 에 항고함)
     act := fun w (x, d) => (∃ e : Entity, ((«고등법원항고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d)) }
 
@@ -1608,7 +1592,7 @@ def A22.N16 : NormB (Entity × Entity) :=
     --| 조건: 항고장제출 (사건 e 에서 x 가 원심법원에 항고장 y 를 제출함)
     cond := fun w (x, d) => («항고장제출/1» w d)
     --| 행위: 기록송부 (사건 e 에서 법원 x 가 기록 y 를 항고법원에 송부함)
-    act := fun w (x, d) => (∃ e : Entity, ((«기록송부/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«3일» w auto14) ∧ («기한내/2» w e auto14))))) }
+    act := fun w (x, d) => (∃ e : Entity, ((«기록송부/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { days := 3 })) ∧ («기한내/2» w e auto14))))) }
 
 --| 성폭력범죄자의 성충동 약물치료에 관한 법률 · L011236.A22.P7 · 규범 N17 (obligation)
 def A22.N17 : NormB (Entity × Entity) :=
@@ -1674,7 +1658,7 @@ def A22.N22 : NormB (Entity × Entity) :=
     --| 조건: 성폭력수형자 (x 는 성폭력 수형자)
     cond := fun w (x, p) => ((«성폭력수형자» w p) ∧ («석방예정» w p))
     --| 행위: 석방5일전통보 (사건 e 에서 수용시설장 x 가 석방 5일 전까지 보호관찰소장에게 y 사실을 통보함), 주소 (x 는 사람 y 의 주소 (생활의 근거되는 곳))
-    act := fun w (x, p) => (∃ e : Entity, ((«석방5일전통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto15 : Entity, ((«주소/1» w auto15) ∧ Sym.«내용» w e auto15)))) }
+    act := fun w (x, p) => (∃ e : Entity, ((«석방□전통보» (.period { days := 5 }) w e) ∧ Sym.«행위자» w e x ∧ (∃ auto15 : Entity, ((«주소/1» w auto15) ∧ Sym.«내용» w e auto15)))) }
 
 --| 성폭력범죄자의 성충동 약물치료에 관한 법률 · L011236.A22.P13 · 규범 N23 (constitutive)
 def A22.N23 : NormB (Entity × Entity) :=
@@ -1695,7 +1679,7 @@ def A22.N24 : NormB (Entity × Entity) :=
     --| 주체: 치료명령을받은사람 (치료명령을 받은 사람 (정의어))
     subject := fun w (x, d) => («치료명령을받은사람» w x)
     --| 조건: 치료명령확정 (x 에 대한 치료명령 결정이 확정됨)
-    cond := fun w (x, d) => ((«치료명령확정» w d) ∧ (∃ auto16 : Entity, ((«10년» w auto16) ∧ («집행없음» w x auto16))))
+    cond := fun w (x, d) => ((«치료명령확정» w d) ∧ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.period { years := 10 })) ∧ («집행없음» w x auto16))))
     --| 행위: 집행면제 (x 는 y 의 집행이 면제된 상태)
     act := fun w (x, d) => (∃ e : Entity, ((«집행면제/1» w e) ∧ Sym.«대상» w e x)) }
 
@@ -1758,7 +1742,7 @@ def A25.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 치료감호심의위원회 (x 는 치료감호심의위원회 (치료감호 등에 관한 법률 제37조))
     subject := fun w (x, k, d) => («치료감호심의위원회» w x)
     --| 조건: 부과결정 (c 는 사건 k 에 관한 치료명령 부과 결정), 결정일6개월이내 (진단 또는 감정 e 가 결정 k 전 6개월 이내에 실시됨)
-    cond := fun w (x, k, d) => (∃ c e : Entity, ((«부과결정» w c k) ∧ («결정일6개월이내» w e k)))
+    cond := fun w (x, k, d) => (∃ c e : Entity, ((«부과결정» w c k) ∧ («결정일□» (.bound .le (.period { months := 6 })) w e k)))
     --| 행위: 참작결과 (d 는 정신건강의학과 전문의의 진단 또는 감정 결과로서 참작 대상)
     act := fun w (x, k, d) => (∃ e : Entity, ((«참작결과» w d e) ∧ («참작» w x d))) }
 
@@ -1798,7 +1782,7 @@ def A27.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 가종료자등 (가종료자 등 (정의어, 약칭 정의 L011236.A25.P1)), 치료명령 (x 는 치료명령 (법원이 판결로 선고한 치료명령))
     cond := fun w (x, i, e, a) => ((«가종료자등» w i) ∧ («치료명령» w a) ∧ Sym.«대상» w a i)
     --| 행위: 치료명령집행 (x 는 치료명령의 집행), 석방전2개월이내 (사건 e 가 석방 s 전 2개월 이내에 이루어짐), 치료감호병과가종료자 (개인 i 가 치료감호와 형이 병과된 가종료자이다), 잔여형기있음 (개인 i 에게 집행할 잔여 형기가 있다), 형집행종료또는면제석방전2개월이내 (사건 e 가 개인 i 의 형 집행 종료·면제 석방 이전 2개월 이내에 이루어진다)
-    act := fun w (x, i, e, a) => ((∃ e : Entity, ((«치료명령집행» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ («석방전2개월이내» w e i))) ∨ ((«치료감호병과가종료자» w i) ∧ («잔여형기있음» w i) ∧ (Sym.timely "그 형의 집행이 종료되거나 면제되어 석방되기 전 2개월 이내" "L011236.A27" w e i))) }
+    act := fun w (x, i, e, a) => ((∃ e : Entity, ((«치료명령집행» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ («석방전□» (.bound .le (.period { months := 2 })) w e i))) ∨ ((«치료감호병과가종료자» w i) ∧ («잔여형기있음» w i) ∧ («형집행종료또는면제석방전□» (.bound .le (.period { months := 2 })) w e i))) }
 
 --| 성폭력범죄자의 성충동 약물치료에 관한 법률 · L011236.A28 · 규범 N1 (constitutive)
 --| 각 호는 선언적 종료 사유의 선택지이며, 호 단위로 분리하지 않고 하나의 disjunctive 조건으로 옮김
@@ -1878,9 +1862,10 @@ def A35.P1 : SanctionB :=
     --| 주체: 약물치료대상자 (x 는 이 법에 따른 약물치료를 받아야 하는 사람)
     subject := fun w x => («약물치료대상자» w x)
     --| 부과 요건: 도주 (x 가 도주한 상태), 정당한사유없음 (정당한 사유 없이)
-    trigger := fun w x => ((«도주» w x) ∨ ((OT.evaluative "정당한 사유 없이" "L011236.A35.P1" w x) ∧ («제15조의무위반» w x)))
+    trigger := fun w x => ((«도주» w x) ∨ ((OT.evaluative "정당한 사유 없이" "L011236.A35.P1" w x) ∧ («□의무위반» (.ref "L011236.A15") w x)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 성폭력범죄자의 성충동 약물치료에 관한 법률 · L011236.A35.P2 · 징역 (필수, 법원)
 def A35.P2 : SanctionB :=
@@ -1890,7 +1875,8 @@ def A35.P2 : SanctionB :=
     --| 부과 요건: 정당한사유없음 (정당한 사유 없이), 준수사항위반 (x 가 제10조제1항 각 호의 준수사항을 위반한 상태)
     trigger := fun w x => ((OT.evaluative "정당한 사유 없이" "L011236.A35.P1" w x) ∧ («준수사항위반» w x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 성폭력범죄자의 성충동 약물치료에 관한 법률 · L011236.A35.P3 · 벌금 (필수, 법원)
 def A35.P3 : SanctionB :=
@@ -1900,7 +1886,8 @@ def A35.P3 : SanctionB :=
     --| 부과 요건: 정당한사유없음 (정당한 사유 없이), 준수사항위반2 (x 가 제10조제2항에 따른 준수사항을 위반한 상태)
     trigger := fun w x => ((OT.evaluative "정당한 사유 없이" "L011236.A35.P1" w x) ∧ («준수사항위반2» w x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 성폭력범죄자의 성충동 약물치료에 관한 법률 · L011236 · 간주 «임시해제된 것»
 def A18.P6 : Deeming :=

@@ -49,6 +49,9 @@ opaque «출석요구/1» : World → Entity → Prop
 opaque «출입금지조치/1» : World → Entity → Prop
 opaque «회합통신금지/1» : World → Entity → Prop
 
+opaque «□자» : Quantity.Value → World → Entity → Prop
+opaque «형기합계이상□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «특정범죄범자» : World → Entity → Prop
@@ -72,8 +75,6 @@ opaque «경합범죄» : World → Entity → Entity → Prop
 opaque «형기합계» : World → Entity → Entity → Prop
 
 opaque «금고이상형선고» : World → Entity → Entity → Prop
-
-opaque «형기합계이상3년» : World → Entity → Prop
 
 opaque «집행받음» : World → Entity → Prop
 
@@ -106,8 +107,6 @@ opaque «갱신» : World → Entity → Entity → Prop
 opaque «의결» : World → Entity → Entity → Prop
 
 opaque «검사청구» : World → Entity → Entity → Prop
-
-opaque «2년» : World → Entity → Prop
 
 opaque «대통령» : World → Entity → Prop
 
@@ -407,8 +406,6 @@ opaque «군사법원» : World → Entity → Prop
 
 opaque «이송» : World → Entity → Prop
 
-opaque «군사법원법제2조제1항자» : World → Entity → Prop
-
 opaque «심사조사» : World → Entity → Entity → Prop
 
 opaque «이송전» : World → Entity → Prop
@@ -429,15 +426,13 @@ opaque «직무» : World → Entity → Entity → Prop
 
 opaque «구성운영» : World → Entity → Prop
 
-opaque «제12조규정» : World → Entity → Prop
-
 --| 보안관찰법 · L001124.A2 · 정의 «보안관찰해당범죄»
 def «보안관찰해당범죄» : World → Entity → Prop :=
   fun w x => (((«범죄» w x) ∧ (∃ y : Entity, ((«형법죄» w y) ∧ («동일» w x y)))) ∨ (∃ y : Entity, ((«군형법죄» w y) ∧ («동일» w x y))) ∨ (∃ y : Entity, ((«국가보안법죄» w y) ∧ («동일» w x y))))
 
 --| 보안관찰법 · L001124.A3 · 정의 «처분대상자»
 def «처분대상자» : World → Entity → Prop :=
-  fun w x => (∃ c s : Entity, ((«경합범죄» w c x) ∧ («보안관찰해당범죄» w c) ∧ («금고이상형선고» w s x) ∧ («형기합계이상3년» w x) ∧ («집행받음» w x)))
+  fun w x => (∃ c s : Entity, ((«경합범죄» w c x) ∧ («보안관찰해당범죄» w c) ∧ («금고이상형선고» w s x) ∧ («형기합계이상□» (.period { years := 3 }) w x) ∧ («집행받음» w x)))
 
 --| 보안관찰법 · L001124.A20.P2 · 정의 «보호방법»
 def «보호방법» : World → Entity → Entity → Prop :=
@@ -520,7 +515,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 주체: 보안관찰처분 (기관이 x 에 대해 y 에 대한 보안관찰처분을 한다)
     subject := fun w (x, b) => («보안관찰처분/1» w x)
     --| 조건: 2년 (x 는 2년의 기간)
-    cond := fun w (x, b) => («2년» w b)
+    cond := fun w (x, b) => (Quantity.denotes w b (.period { years := 2 }))
     --| 행위: 처분기간 (c 는 처분 x 의 기간)
     act := fun w (x, b) => (∀ c : Entity, ((«처분기간» w c x) → («기간같음» w c b))) }
 
@@ -703,7 +698,7 @@ def A13.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 처분청구서등본송달 (c 는 사건 k 에서 처분청구서등본이 송달된 사실), 관계자 (x 는 피청구자 및 기타 관계자)
     cond := fun w (x, i, k, a, e) => ((«처분청구서등본송달» w a k) ∧ («관계자» w x) ∧ Sym.«행위자» w a x)
     --| 행위: 진술 (사건 e 는 이익된 사실을 서면으로 진술하는 행위), 이익사실 (x 는 피청구자에게 이익된 사실), 서면 (사건 e 가 서면으로 이루어짐), 7일이내 (사건 a 로부터 사건 e 까지 7일 이내)
-    act := fun w (x, i, k, a, e) => (∃ e c : Entity, ((«진술/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («이익사실» w c) ∧ («서면» w e) ∧ (Sym.timely "송달받은 날부터 7일 이내에" "" w a e))) }
+    act := fun w (x, i, k, a, e) => (∃ e c : Entity, ((«진술/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («이익사실» w c) ∧ («서면» w e) ∧ (Quantity.span .le ({ days := 7 }) w a e))) }
 
 --| 보안관찰법 · L001124.A13.P2 · 규범 N2 (permission)
 def A13.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1031,7 +1026,7 @@ def A26.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사법경찰관리 (x 는 사법경찰관 또는 사법경찰리)
     subject := fun w (x, i, k) => («사법경찰관리» w x)
     --| 조건: 군사법원법제2조제1항자 (x 는 군사법원법 제2조제1항 각호의 1에 해당하는 자), 보안관찰처분 (기관이 x 에 대해 y 에 대한 보안관찰처분을 한다)
-    cond := fun w (x, i, k) => ((«군사법원법제2조제1항자» w i) ∧ («보안관찰처분/1» w k) ∧ Sym.«대상» w k i)
+    cond := fun w (x, i, k) => ((«□자» (.ref "L001623.A2.P1") w i) ∧ («보안관찰처분/1» w k) ∧ Sym.«대상» w k i)
     --| 행위: 직무 (e 는 사람 x 가 행하는 이 법상 직무)
     act := fun w (x, i, k) => (∃ e : Entity, ((«직무» w e x) ∧ Sym.«대상» w e k)) }
 
@@ -1042,7 +1037,7 @@ def A26.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k) => («국방부» w x)
     --| 조건: 군사법원법제2조제1항자 (x 는 군사법원법 제2조제1항 각호의 1에 해당하는 자), 보안관찰처분 (기관이 x 에 대해 y 에 대한 보안관찰처분을 한다), 심의의결 (e 는 사건 k 를 심의·의결하는 행위)
-    cond := fun w (x, k) => (∃ e i : Entity, ((«군사법원법제2조제1항자» w i) ∧ («보안관찰처분/1» w k) ∧ («심의의결» w e k)))
+    cond := fun w (x, k) => (∃ e i : Entity, ((«□자» (.ref "L001623.A2.P1") w i) ∧ («보안관찰처분/1» w k) ∧ («심의의결» w e k)))
     --| 행위: 군보안관찰처분심의위원회 (x 는 국방부에 두는 군보안관찰처분심의위원회)
     act := fun w (x, k) => (∃ c : Entity, ((«군보안관찰처분심의위원회» w c) ∧ («두다» w x c))) }
 
@@ -1053,7 +1048,7 @@ def A26.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관)
     subject := fun w (x, i, k, a) => («국방부장관» w x)
     --| 조건: 보안관찰처분대상자 (x 는 보안관찰처분대상자 (보안관찰해당범죄로 금고 이상 형 선고, 형기합계 3년 이상, 집행 사실)), 명백함 (x 가 명백하다는 판단 (불확정 개념)), 군사법원법제2조제1항자 (x 는 군사법원법 제2조제1항 각호의 1에 해당하는 자), 이송 (x 는 소송의 이송)
-    cond := fun w (x, i, k, a) => ((«보안관찰처분대상자» w i) ∧ (OT.evaluative "명백한 때에는" "L001124.A26.P4" w i) ∧ («군사법원법제2조제1항자» w i) ∧ («이송/2» w a k))
+    cond := fun w (x, i, k, a) => ((«보안관찰처분대상자» w i) ∧ (OT.evaluative "명백한 때에는" "L001124.A26.P4" w i) ∧ («□자» (.ref "L001623.A2.P1") w i) ∧ («이송/2» w a k))
     --| 행위: 이송 (x 는 소송의 이송), 검사 (x 는 검사)
     act := fun w (x, i, k, a) => (∃ e : Entity, ((«이송/2» w e k) ∧ (∃ auto3 : Entity, ((«검사» w auto3) ∧ Sym.«상대방» w e auto3)))) }
 
@@ -1075,7 +1070,7 @@ def A26.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법무부장관 (x 는 법무부장관)
     subject := fun w (x, i, k, a) => («법무부장관» w x)
     --| 조건: 보안관찰처분대상자 (x 는 보안관찰처분대상자 (보안관찰해당범죄로 금고 이상 형 선고, 형기합계 3년 이상, 집행 사실)), 명백함 (x 가 명백하다는 판단 (불확정 개념)), 군사법원법제2조제1항자 (x 는 군사법원법 제2조제1항 각호의 1에 해당하는 자), 이송 (x 는 소송의 이송)
-    cond := fun w (x, i, k, a) => ((«보안관찰처분대상자» w i) ∧ (OT.evaluative "명백한 때에는" "L001124.A26.P4" w i) ∧ («군사법원법제2조제1항자» w i) ∧ («이송/2» w a k))
+    cond := fun w (x, i, k, a) => ((«보안관찰처분대상자» w i) ∧ (OT.evaluative "명백한 때에는" "L001124.A26.P4" w i) ∧ («□자» (.ref "L001623.A2.P1") w i) ∧ («이송/2» w a k))
     --| 행위: 이송 (x 는 소송의 이송), 군검찰부군검사 (x 는 군검찰부 군검사)
     act := fun w (x, i, k, a) => (∃ e : Entity, ((«이송/2» w e k) ∧ (∃ auto4 : Entity, ((«군검찰부군검사» w auto4) ∧ Sym.«상대방» w e auto4)))) }
 

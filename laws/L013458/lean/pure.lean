@@ -72,7 +72,6 @@ opaque Jeogamhyoyulyuji1 : World → Entity → Prop
 opaque Jeogonghaehwagyehoeksurip1 : World → Entity → Prop
 opaque Jeokhap : World → Entity → Entity → Prop
 opaque Jeonmunga : World → Entity → Prop
-opaque Je28joedobulgu : World → Entity → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Jechulhagehada : World → Entity → Prop
 opaque Jojeong1 : World → Entity → Prop
@@ -95,6 +94,8 @@ opaque Hyeopui1 : World → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
 opaque Hwakin1 : World → Entity → Prop
 opaque Hwanghamyugijunmijeokyong1 : World → Entity → Prop
+
+opaque QEdobulgu : Quantity.Value → World → Entity → Entity → Prop
 
 opaque Daegihwangyeong : World → Entity → Prop
 
@@ -759,8 +760,6 @@ opaque Daechejadongchabujon : World → Entity → Prop
 opaque Daechejadongchasugeupgonran : World → Entity → Prop
 
 opaque Hwangyeongbujanggwaninjeonggosi : World → Entity → Entity → Prop
-
-opaque Je28jomokjeoksayong : World → Entity → Entity → Prop
 
 opaque Teukjeongyongdogyeongyucha : World → Entity → Prop
 
@@ -1761,7 +1760,7 @@ def A28_2.N1 : NormB (Entity × Entity) :=
   { src := "L013458.A28_2"
     kind := .permission
     subject := fun w (x, c) => (Gyeongyujadongchasayongja w x)
-    cond := fun w (x, c) => ((Gyeongyujadongcha w c) ∧ (Je28joedobulgu w x c) ∧ True)
+    cond := fun w (x, c) => ((Gyeongyujadongcha w c) ∧ (QEdobulgu (.ref "L013458.A28") w x c) ∧ True)
     act := fun w (x, c) => (Sayong w x c)
     alt := fun w (x, c) => False }
 

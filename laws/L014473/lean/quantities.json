@@ -1,0 +1,133 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "typed": 6,
+  "typed_denotes": 1,
+  "typed_generic": 5
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A34.P2",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L014473.A34.P2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제7조1항1호아동입양",
+   "owner": "A9.N1",
+   "src": "L014473.A9.P1",
+   "status": "typed",
+   "stem": "□아동입양",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014473.A7.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제7조1항2호아동",
+   "owner": "A9.N2",
+   "src": "L014473.A9.P2",
+   "status": "typed",
+   "stem": "□아동",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014473.A7.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제7조1항2호아동",
+   "owner": "A10.N1",
+   "src": "L014473.A10.P1",
+   "status": "typed",
+   "stem": "□아동",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014473.A7.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제7조제1항제2호아동",
+   "owner": "A11.N1",
+   "src": "L014473.A11.P1",
+   "status": "typed",
+   "stem": "□아동",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014473.A7.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6개월",
+   "owner": "A12.N2",
+   "src": "L014473.A12.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3호사유",
+   "owner": "A21.N4",
+   "src": "L014473.A21.P2",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014473.A21.P2.I3"
+    }
+   ]
+  }
+ ]
+}

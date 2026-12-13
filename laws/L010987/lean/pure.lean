@@ -36,7 +36,6 @@ opaque Ja : World → Entity → Prop
 opaque Jaryoyocheong1 : World → Entity → Prop
 opaque Jeonmuninryeokyangseong1 : World → Entity → Prop
 opaque Jeongboyutongchokjin1 : World → Entity → Prop
-opaque Je10joje2hangeTtareunJijeong : World → Entity → Prop
 opaque Jijeong1 : World → Entity → Prop
 opaque Jijeongdoengukgasaengmyeongyeongujawonjeongbosenteo : World → Entity → Prop
 opaque Jijeongchwisocheobun : World → Entity → Prop
@@ -48,6 +47,8 @@ opaque Pilyoham : World → Entity → Prop
 opaque Hyeonhwangjosa1 : World → Entity → Prop
 opaque Hyeonhwangpaak1 : World → Entity → Prop
 opaque Hyeopryeok1 : World → Entity → Prop
+
+opaque QETtareunJijeong : Quantity.Value → World → Entity → Prop
 
 opaque Jisokganeunghwalyong : World → Entity → Prop
 
@@ -884,7 +885,7 @@ def A10.N3 : NormB (Entity × Entity) :=
   { src := "L010987.A10.P2"
     kind := .permission
     subject := fun w (x, y) => (Gwangyejunganghaengjeonggigwanjang w x)
-    cond := fun w (x, y) => ((Chaekimgigwan w y) ∧ (Je10joje2hangeTtareunJijeong w x))
+    cond := fun w (x, y) => ((Chaekimgigwan w y) ∧ (QETtareunJijeong (.ref "L010987.A10.P2") w x))
     act := fun w (x, y) => (∃ e : Entity, ((Saengmyeongyeongujawonjeongbosenteojijeong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y)) }
 
 def A10.N4 : NormB (Entity) :=
@@ -1112,7 +1113,8 @@ def A24.P1.I2 : SanctionB :=
     subject := fun w x => (∃ b : Entity, ((Ja w b) ∧ Sym.Actor w b x))
     trigger := fun w x => (∃ e : Entity, ((Bujeongseungin w x) ∧ Sym.Actor w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A23 : Deeming :=
   { src := "L010987"

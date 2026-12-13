@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000479
 open Lawlean Lawlean.Sym
 
-opaque «60개월» : World → Entity → Prop
-opaque «60일» : World → Entity → Prop
 opaque «가산금부과/1» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «감면부지전용자» : World → Entity → Prop
@@ -44,7 +42,6 @@ opaque «농지보전부담금납부/1» : World → Entity → Prop
 opaque «농지위원회심의/1» : World → Entity → Prop
 opaque «농지전용협의/1» : World → Entity → Prop
 opaque «누설/4» : World → Entity → Entity → Entity → Entity → Prop
-opaque «다음연도3월31일» : World → Entity → Prop
 opaque «대통령령에의해정한행위» : World → Entity → Prop
 opaque «대표자» : World → Entity → Entity → Prop
 opaque «대행가능/1» : World → Entity → Prop
@@ -84,7 +81,6 @@ opaque «사유있음» : World → Entity → Entity → Prop
 opaque «사유해당» : World → Entity → Prop
 opaque «성토절토/1» : World → Entity → Prop
 opaque «수단» : World → Entity → Entity → Prop
-opaque «수량3명» : World → Entity → Prop
 opaque «수리/1» : World → Entity → Prop
 opaque «수립/1» : World → Entity → Prop
 opaque «수수료지급/1» : World → Entity → Prop
@@ -139,8 +135,6 @@ opaque «전용» : World → Entity → Entity → Prop
 opaque «전용허가결정/3» : World → Entity → Entity → Entity → Prop
 opaque «정기적» : World → Entity → Prop
 opaque «정한기간/1» : World → Entity → Prop
-opaque «제32조제1항» : World → Entity → Prop
-opaque «제32조제2항» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제한해당» : World → Entity → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
@@ -178,6 +172,16 @@ opaque «협력/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «환급/1» : World → Entity → Prop
+
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당/1.1» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Prop
+opaque «보존기간□» : Quantity.Value → World → Entity → Prop
+opaque «수량□» : Quantity.Value → World → Entity → Prop
+opaque «최소기간□» : Quantity.Value → World → Entity → Prop
+
+opaque «제34조4호목적전용» : World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -353,8 +357,6 @@ def «신청자등».delegated : Delegated Unit :=
 
 opaque «면제발급» : World → Entity → Entity → Prop
 
-opaque «제6조해당» : World → Entity → Entity → Prop
-
 opaque «농업법인합병» : World → Entity → Prop
 
 opaque «공유분할등» : World → Entity → Prop
@@ -368,8 +370,6 @@ opaque «민원처리» : World → Entity → Entity → Prop
 opaque «보존대상» : World → Entity → Prop
 
 opaque «보존» : World → Entity → Entity → Prop
-
-opaque «보존기간10년» : World → Entity → Prop
 
 opaque «시장등» : World → Entity → Prop
 
@@ -480,10 +480,6 @@ opaque «저당권» : World → Entity → Prop
 opaque «기일» : World → Entity → Prop
 
 opaque «농지저당권자» : World → Entity → Prop
-
-opaque «제1항제1호해당» : World → Entity → Prop
-
-opaque «제1항제3호해당» : World → Entity → Prop
 
 opaque «저당권실행경매기일» : World → Entity → Entity → Prop
 
@@ -648,10 +644,6 @@ def «농림부령정함».delegated : Delegated Unit :=
   { src := "L000479.A24.P3", instrument := "농림축산식품부령", what := "임대차계약 확인의 방법(바에 따라 확인)" }
 
 opaque «임대차기간» : World → Entity → Prop
-
-opaque «최소기간3년» : World → Entity → Prop
-
-opaque «최소기간5년» : World → Entity → Prop
 
 opaque «다년생재배지등» : World → Entity → Prop
 def «다년생재배지등».delegated : Delegated Unit :=
@@ -1023,8 +1015,6 @@ opaque «대통령령면적이하» : World → Entity → Entity → Prop
 def «대통령령면적이하».delegated : Delegated Unit :=
   { src := "L000479.A37_2", instrument := "대통령령", what := "용도지역·지구가 농지 면적에서 차지하는 면적의 기준" }
 
-opaque «제37조제1항적용» : World → Entity → Entity → Prop
-
 opaque «기한» : World → Entity → Entity → Prop
 
 opaque «농지보전부담금» : World → Entity → Prop
@@ -1126,8 +1116,6 @@ opaque «농지지목변경» : World → Entity → Entity → Prop
 opaque «농지전용허가받음» : World → Entity → Entity → Prop
 
 opaque «농지전용협의전용» : World → Entity → Entity → Prop
-
-opaque «제34조4호목적전용» : World → Entity → Entity → Prop
 
 opaque «농지전용신고전용» : World → Entity → Entity → Prop
 
@@ -1246,8 +1234,6 @@ def «시정명령종류절차».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "시정명령의 종류·절차 및 그 이행 등에 필요한 사항" }
 
 opaque «농지전용허가받아야함» : World → Entity → Prop
-
-opaque «제6조제2항제9호의2해당» : World → Entity → Prop
 
 opaque «농촌특화지구시설부지» : World → Entity → Prop
 
@@ -1808,7 +1794,7 @@ def A8.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 작성 (사건 e 는 x 가 계획서 y 를 작성하는 행위), 농업경영계획서 (x 는 농업경영계획서 또는 주말·체험영농계획서), 발급신청 (사건 e 는 주체 x 가 농지취득자격증명 발급을 시장등에게 신청하는 행위), 농지취득자격증명 (x 는 농지취득자격증명 (농지 취득 자격을 증명하는 서류))
     act := fun w (x, y, i) => (∃ e : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«농업경영계획서» w auto3) ∧ Sym.«대상» w e auto3)) ∧ (∃ f : Entity, ((«발급신청/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto4 : Entity, ((«농지취득자격증명» w auto4) ∧ Sym.«대상» w f auto4))))))
     --| 면제: 제6조해당 (x 의 농지 y 취득이 제6조제2항 각 호 사유에 해당)
-    exempt := fun w (x, y, i) => («제6조해당» w x i) }
+    exempt := fun w (x, y, i) => («□해당» (.ref "L000479.A6") w x i) }
 
 --| 농지법 · L000479.A8.P3 · 규범 N3 (obligation)
 --| 신청자등에 해당하는 경우 농지위원회 심의 (제44조)
@@ -1855,7 +1841,7 @@ def A8_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보존대상 (x 는 제8조제2항에 따라 제출되는 농업경영계획서 또는 주말ㆍ체험영농계획서)
     cond := fun w (x, c, e) => («보존대상» w c)
     --| 행위: 보존 (사건 e 는 주체 x 가 대상 c 를 일정 기간 보존하는 행위), 보존기간10년 (보존 기간 10년)
-    act := fun w (x, c, e) => (∃ e : Entity, ((«보존/3» w e x c) ∧ («보존기간10년» w e))) }
+    act := fun w (x, c, e) => (∃ e : Entity, ((«보존/3» w e x c) ∧ («보존기간□» (.period { years := 10 }) w e))) }
 
 --| 농지법 · L000479.A8_3.P1 · 규범 N1 (prohibition)
 --| 발급신청자의 누락을 조건으로 하는 발급 금지
@@ -2023,7 +2009,7 @@ def A13.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
   { src := "L000479.A13.P1"
     kind := .permission
     --| 주체: 농지저당권자 (x 는 농지의 저당권자), 제1항제1호해당 (x 는 농업협동조합·수산업협동조합·산림조합 등 제1항제1호에 열거된 조합 및 그 중앙회 또는 농협은행·수협은행 등), 제1항제3호해당 (x 는 은행법에 따라 설립된 은행이나 대통령령으로 정하는 금융기관 (제1항제3호))
-    subject := fun w (x, c, e, a, i) => ((«농지저당권자» w x) ∧ ((«제1항제1호해당» w x) ∨ («제1항제3호해당» w x)))
+    subject := fun w (x, c, e, a, i) => ((«농지저당권자» w x) ∧ ((«□해당/1.1» (.ref "L000479.A13.P1.I1") w x) ∨ («□해당/1.1» (.ref "L000479.A13.P1.I3") w x)))
     --| 조건: 저당권실행경매기일 (c 는 농지 저당권 실행을 위한 경매기일이다), 경매기일진행 (사건 e 는 경매기일 c 를 진행한 것이다), 경락인없음 (경매기일 c 에 경락인이 없었다)
     cond := fun w (x, c, e, a, i) => ((«저당권실행경매기일/1» w c) ∧ («경매기일진행» w a c) ∧ («경락인없음» w c))
     --| 행위: 경매참가 (사건 e 는 그 후의 경매에 참가하는 행위이다), 담보농지 (i 는 경매 대상이 된 담보 농지이다), 취득한농지 (i 는 제1항에 따라 취득한 농지이다)
@@ -2035,7 +2021,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L000479.A13.P2"
     kind := .power
     --| 주체: 농지저당권자 (x 는 농지의 저당권자), 제1항제1호해당 (x 는 농업협동조합·수산업협동조합·산림조합 등 제1항제1호에 열거된 조합 및 그 중앙회 또는 농협은행·수협은행 등), 제1항제3호해당 (x 는 은행법에 따라 설립된 은행이나 대통령령으로 정하는 금융기관 (제1항제3호))
-    subject := fun w (x, i, e) => ((«농지저당권자» w x) ∧ ((«제1항제1호해당» w x) ∨ («제1항제3호해당» w x)))
+    subject := fun w (x, i, e) => ((«농지저당권자» w x) ∧ ((«□해당/1.1» (.ref "L000479.A13.P1.I1") w x) ∨ («□해당/1.1» (.ref "L000479.A13.P1.I3") w x)))
     --| 조건: 취득한농지 (i 는 제1항에 따라 취득한 농지이다)
     cond := fun w (x, i, e) => («취득한농지» w i)
     --| 행위: 처분위임 (사건 e 는 취득한 농지 i 의 처분을 한국농어촌공사에 위임하는 행위이다), 한국농어촌공사 (x 는 한국농어촌공사)
@@ -2302,9 +2288,9 @@ def A24_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 농지임대차, 다년생재배지등
     cond := fun w (x, i) => ((«농지임대차» w i) ∧ ¬ («다년생재배지등» w i))
     --| 행위: 최소기간3년 (x 는 3년 이상의 기간)
-    act := fun w (x, i) => («최소기간3년» w i)
+    act := fun w (x, i) => («최소기간□» (.period { years := 3 }) w i)
     --| 대체 이행: 다년생재배지등, 최소기간5년 (x 는 5년 이상의 기간 (다년생식물 재배지 등))
-    alt := fun w (x, i) => ((«다년생재배지등» w i) ∧ («최소기간5년» w i)) }
+    alt := fun w (x, i) => ((«다년생재배지등» w i) ∧ («최소기간□» (.period { years := 5 }) w i)) }
 
 --| 농지법 · L000479.A24_2.P3 · 규범 N3 (permission)
 --| 제1항·제2항에도 불구하고 허용되는 예외
@@ -2364,7 +2350,7 @@ def A24_3.N4 : NormB (Entity × Entity) :=
     --| 조건: 농지임대차조정위원회 (x 는 농지임대차조정위원회)
     cond := fun w (c, k) => («농지임대차조정위원회» w c)
     --| 행위: 구성위원 (x 는 위원회 y 의 위원), 위원장 (x 는 위원회 y 의 위원장)
-    act := fun w (c, k) => ((«구성위원» w k c) ∧ («위원장» w k c) ∧ («수량3명» w c)) }
+    act := fun w (c, k) => ((«구성위원» w k c) ∧ («위원장» w k c) ∧ («수량□» (.count 3 "명") w c)) }
 
 --| 농지법 · L000479.A24_3.P4 · 규범 N5 (constitutive)
 def A24_3.N5 : NormB (Entity × Entity) :=
@@ -2850,7 +2836,7 @@ def A37_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 농지 (x 는 농지 (법적 지목을 불문하고 실제 농작물 경작지 등으로 이용되는 토지)), 걸침 (c 는 농지 k 에 걸쳐 있는 용도지역 또는 용도지구이다), 면적비율가장작음 (용도지역·지구 c 가 농지 k 면적에서 차지하는 비율이 가장 작다), 대통령령면적이하 (c 가 k 에서 차지하는 면적이 대통령령으로 정하는 면적 이하이다)
     cond := fun w (k, c) => ((«농지» w k) ∧ («걸침» w c k) ∧ («면적비율가장작음» w c k) ∧ («대통령령면적이하» w c k))
     --| 행위: 면적비율가장큼 (용도지역·지구 c 가 농지 k 면적에서 차지하는 비율이 가장 크다), 제37조제1항적용 (농지 k 에 대해 기준 용도지역·지구 c 를 가지고 제37조제1항을 적용한다)
-    act := fun w (k, c) => ((«면적비율가장큼» w c k) ∧ («제37조제1항적용» w c k)) }
+    act := fun w (k, c) => ((«면적비율가장큼» w c k) ∧ («□적용» (.ref "L000479.A37.P1") w c k)) }
 
 --| 농지법 · L000479.A38.P1 · 규범 N1 (obligation)
 def A38.N1 : NormB (Entity × Entity) :=
@@ -2977,7 +2963,7 @@ def A38.N12 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => («중가산금징수기간» w i)
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i) => ((«기간» w i) ∧ (∃ auto14 : Entity, ((«60개월» w auto14) ∧ («초과하지아니함» w i auto14)))) }
+    act := fun w (x, i) => ((«기간» w i) ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { months := 60 })) ∧ («초과하지아니함» w i auto14)))) }
 
 --| 농지법 · L000479.A38.P11 · 규범 N13 (power)
 def A38.N13 : NormB (Entity × Entity) :=
@@ -3072,7 +3058,7 @@ def A41.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사유발생 (사유 s 가 발생한 날 e (사건)), 토지형질변경 (토지의 형질변경 등), 형질변경완료 (x 의 토지 y 에 대한 형질변경 등이 완료·준공되어 용도가 변경됨)
     cond := fun w (x, f, s, a) => (∃ s : Entity, ((«사유발생» w s f) ∧ («토지형질변경» w f) ∧ («형질변경완료» w x f) ∧ («용도변경됨» w x f s)))
     --| 행위: 신고 (사건 e 가 대통령령으로 정하는 바에 따른 신고 행위), 지적소관청, 지목변경 (x 가 토지 y 의 지목을 변경함)
-    act := fun w (x, f, s, a) => (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«지적소관청» w auto16) ∧ Sym.«상대방» w e auto16)) ∧ Sym.«대상» w e f ∧ (∃ auto17 : Entity, ((«지목변경/1» w auto17) ∧ Sym.«내용» w e auto17)) ∧ («지목변경신청기한» w e s) ∧ (∃ auto18 : Entity, ((«60일» w auto18) ∧ («기한내» w e auto18))))) }
+    act := fun w (x, f, s, a) => (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«지적소관청» w auto16) ∧ Sym.«상대방» w e auto16)) ∧ Sym.«대상» w e f ∧ (∃ auto17 : Entity, ((«지목변경/1» w auto17) ∧ Sym.«내용» w e auto17)) ∧ («지목변경신청기한» w e s) ∧ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.period { days := 60 })) ∧ («기한내» w e auto18))))) }
 
 --| 농지법 · L000479.A41_2.P1 · 규범 N1 (obligation)
 --| 목적달성·수단 관계는 원문 전체 구조를 술어로 옮긴 근사
@@ -3170,7 +3156,7 @@ def A43.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농지전용허가받아야함 (x 는 제34조제1항에 따라 농지전용허가를 받아야 하는 자)
     subject := fun w (x, y, e) => («농지전용허가받아야함» w x)
     --| 조건: 농지 (x 는 농지 (법적 지목을 불문하고 실제 농작물 경작지 등으로 이용되는 토지)), 제6조제2항제9호의2해당 (y 는 제6조제2항제9호의2에 해당하는 농지), 농촌특화지구시설부지 (y 는 농촌특화지구 내 대통령령으로 정하는 시설의 부지로 사용하려는 농지), 신고 (사건 e 가 대통령령으로 정하는 바에 따른 신고 행위)
-    cond := fun w (x, y, e) => ((«농지» w y) ∧ ((«제6조제2항제9호의2해당» w y) ∨ («농촌특화지구시설부지» w y)) ∧ («신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)
+    cond := fun w (x, y, e) => ((«농지» w y) ∧ ((«□해당/1.1» (.ref "L000479.A6.P2.I9_2") w y) ∨ («농촌특화지구시설부지» w y)) ∧ («신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)
     --| 행위: 농지전용 (x 가 농지 y 를 농업생산·농지개량 외의 용도로 사용하는 것)
     act := fun w (x, y, e) => («농지전용» w e y) }
 
@@ -3537,7 +3523,7 @@ def A53.N2 : NormB (Entity × Entity) :=
     --| 조건: 걸침 (c 는 농지 k 에 걸쳐 있는 용도지역 또는 용도지구이다), 농업진흥지역 (x 는 농업진흥지역), 토지부분 (x 는 토지 y 의 일부로서 농업진흥구역에 속한 부분), 면적규모이하
     cond := fun w (x, t) => ((∃ auto30 : Entity, ((«농업진흥지역» w auto30) ∧ («걸침» w x auto30))) ∧ («토지부분» w t x) ∧ («면적규모이하» w t))
     --| 행위: 행위제한 (제32조에 따른 행위 제한 y 가 토지 x 에 적용)
-    act := fun w (x, t) => (¬ (∃ auto31 : Entity, ((«제32조제1항» w auto31) ∧ («행위제한» w t auto31))) ∧ ¬ (∃ auto32 : Entity, ((«제32조제2항» w auto32) ∧ («행위제한» w t auto32)))) }
+    act := fun w (x, t) => (¬ (∃ auto31 : Entity, ((Quantity.denotes w auto31 (.ref "L000479.A32.P1")) ∧ («행위제한» w t auto31))) ∧ ¬ (∃ auto32 : Entity, ((Quantity.denotes w auto32 (.ref "L000479.A32.P2")) ∧ («행위제한» w t auto32)))) }
 
 --| 농지법 · L000479.A54.P1 · 규범 N1 (obligation)
 --| 소속 공무원 또는 농지조사원에게 하게 하는 정기 조사 의무
@@ -3599,7 +3585,7 @@ def A54.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 조사 (x 가 소유자 y 의 제1항 해당 여부를 매년 조사함)
     cond := fun w (x, y, z, a) => (∃ e0 : Entity, ((«조사/1» w e0) ∧ Sym.«행위자» w e0 x))
     --| 행위: 보고 (조사 결과를 다음 연도 3월 31일까지 시ㆍ도지사를 거쳐 농림축산식품부장관에게 보고함), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, y, z, a) => (∃ e : Entity, ((«보고/4» w e x y z) ∧ (∃ auto34 : Entity, ((«조사결과» w auto34) ∧ Sym.«내용» w e auto34)) ∧ (∃ auto35 : Entity, ((«다음연도3월31일» w auto35) ∧ («기한» w e auto35))))) }
+    act := fun w (x, y, z, a) => (∃ e : Entity, ((«보고/4» w e x y z) ∧ (∃ auto34 : Entity, ((«조사결과» w auto34) ∧ Sym.«내용» w e auto34)) ∧ (∃ auto35 : Entity, ((«다음연도□» (.dayOfYear 3 31) w auto35) ∧ («기한» w e auto35))))) }
 
 --| 농지법 · L000479.A54.P5 · 규범 N7 (permission)
 --| 농림축산식품부령에 따름 (규칙판정 delegation)
@@ -3789,7 +3775,8 @@ def A57 : SanctionB :=
     --| 부과 요건: 부정취득 (x 가 거짓 또는 그 밖의 부정한 방법으로 사건 e 의 농지취득자격증명 발급을 받음), 농지소유상한위반 (x 가 제7조 농지소유 상한을 위반하여 농지 y 를 소유함), 소유목적 (x 가 농지 y 를 소유할 목적을 가짐)
     trigger := fun w x => (∃ e i : Entity, ((«부정취득» w e x) ∧ («농지소유상한위반» w x i) ∧ («소유목적» w x i)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 농지법 · L000479.A59.I1 · 형벌 (필수, 법원)
 def A59.I1 : SanctionB :=
@@ -3799,7 +3786,8 @@ def A59.I1 : SanctionB :=
     --| 부과 요건: 위반한자 (x 는 제32조제1항 또는 제2항을 위반한 자)
     trigger := fun w x => («위반한자» w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 농지법 · L000479.A59.I2 · 형벌 (필수, 법원)
 def A59.I2 : SanctionB :=
@@ -3809,7 +3797,8 @@ def A59.I2 : SanctionB :=
     --| 부과 요건: 타용도사용자 (x 는 일시사용허가를 받지 아니하고 농지를 다른 용도로 사용한 자)
     trigger := fun w x => («타용도사용자» w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 농지법 · L000479.A59.I3 · 형벌 (필수, 법원)
 def A59.I3 : SanctionB :=
@@ -3819,7 +3808,8 @@ def A59.I3 : SanctionB :=
     --| 부과 요건: 전용토지사용자 (x 는 제40조제1항을 위반하여 전용된 토지를 승인 없이 다른 목적으로 사용한 자)
     trigger := fun w x => («전용토지사용자» w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 농지법 · L000479.A60.I1 · 징역 (필수, 법원)
 def A60.I1 : SanctionB :=
@@ -3829,7 +3819,8 @@ def A60.I1 : SanctionB :=
     --| 부과 요건: 금지행위 (행위 a 는 행위자 x 가 한 금지행위다 (제7조의2)), 위반 (x 가 행위 a 를 위반했다)
     trigger := fun w x => (∃ a : Entity, ((«금지행위» w a x) ∧ («위반» w x a)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 농지법 · L000479.A60.I2 · 징역 (필수, 법원)
 def A60.I2 : SanctionB :=
@@ -3839,7 +3830,8 @@ def A60.I2 : SanctionB :=
     --| 부과 요건: 신고대상전용 (x 가 농지 i 를 신고 없이 전용했다 (제35조·제43조 신고 대상)), 미신고 (x 가 신고 k 를 하지 않았다 (농지 i 관련))
     trigger := fun w x => (∃ i : Entity, (∃ k : Entity, ((«신고대상전용» w x i k) ∧ («미신고» w x i k))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 농지법 · L000479.A60.I3 · 징역 (필수, 법원)
 def A60.I3 : SanctionB :=
@@ -3849,7 +3841,8 @@ def A60.I3 : SanctionB :=
     --| 부과 요건: 타용도일시사용 (x 가 농지 i 를 다른 용도로 일시사용했다), 일시사용신고미필 (x 의 일시사용에 대해 제36조의2제1항 신고가 없다)
     trigger := fun w x => (∃ i : Entity, (∃ k : Entity, ((«타용도일시사용» w x i k) ∧ («일시사용신고미필» w x i k))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 농지법 · L000479.A60.I4 · 징역 (필수, 법원)
 def A60.I4 : SanctionB :=
@@ -3859,7 +3852,8 @@ def A60.I4 : SanctionB :=
     --| 부과 요건: 농지개량기준위반 (x 가 농지개량 기준 y 를 준수하지 아니함)
     trigger := fun w x => (∃ i : Entity, («농지개량기준위반» w x i))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 농지법 · L000479.A60.I5 · 징역 (필수, 법원)
 def A60.I5 : SanctionB :=
@@ -3869,7 +3863,8 @@ def A60.I5 : SanctionB :=
     --| 부과 요건: 성토절토 (x 가 농지 i 를 성토 또는 절토했다), 성토절토신고미필 (x 의 성토·절토에 대해 제41조의3제1항 신고 또는 변경신고가 없다)
     trigger := fun w x => (∃ i : Entity, (∃ k : Entity, ((«성토절토» w x i k) ∧ («성토절토신고미필» w x i k))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 농지법 · L000479.A60_2 · 형벌 (필수, 법원)
 def A60_2 : SanctionB :=
@@ -3879,7 +3874,8 @@ def A60_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e y : Entity, (Sym.NormB.violatedBy A54_6.N1 w (x, c, e, y)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 농지법 · L000479.A61.I1 · 벌금 (필수, 법원)
 def A61.I1 : SanctionB :=
@@ -3889,7 +3885,8 @@ def A61.I1 : SanctionB :=
     --| 부과 요건: 위탁경영위반 (x 가 소유 농지 c 를 제9조를 위반하여 위탁경영한다)
     trigger := fun w x => (∃ c : Entity, («위탁경영위반» w x c))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000)))] }
 
 --| 농지법 · L000479.A61.I2 · 벌금 (필수, 법원)
 def A61.I2 : SanctionB :=
@@ -3899,7 +3896,8 @@ def A61.I2 : SanctionB :=
     --| 부과 요건: 임대무상사용위반 (x 가 소유 농지 c 를 제23조제1항을 위반하여 임대하거나 무상사용하게 한다)
     trigger := fun w x => (∃ c : Entity, («임대무상사용위반» w x c))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000)))] }
 
 --| 농지법 · L000479.A61.I3 · 벌금 (필수, 법원)
 def A61.I3 : SanctionB :=
@@ -3909,7 +3907,8 @@ def A61.I3 : SanctionB :=
     --| 부과 요건: 종료명령불이행 (x 가 제23조제2항의 임대차·사용대차 종료 명령 c 를 따르지 않는다)
     trigger := fun w x => (∃ c : Entity, («종료명령불이행» w x c))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000)))] }
 
 --| 농지법 · L000479 · 간주 «처분의무만소멸»
 def A12.P3 : Deeming :=

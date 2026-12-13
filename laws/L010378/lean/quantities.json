@@ -1,0 +1,61 @@
+{
+ "counts": {
+  "ceilings_no_model_cap": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A17",
+   "model_won": [],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L010378.A17",
+   "status": "no_model_cap"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조2항서류",
+   "owner": "A17",
+   "src": "L010378.A17",
+   "status": "typed",
+   "stem": "□서류",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010378.A6.P2"
+    }
+   ]
+  }
+ ]
+}

@@ -16,7 +16,9 @@ opaque Bigwasesayu1 : World → Entity → Prop
 opaque Sodeukgeumaekgyesan1 : World → Entity → Prop
 opaque Sijanggunsu : World → Entity → Prop
 opaque Ja : World → Entity → Prop
-opaque Je3jogakhonapseuimuja : World → Entity → Prop
+
+opaque QGakhonapseuimuja : Quantity.Value → World → Entity → Prop
+opaque QNapseuimuja : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
 
@@ -135,8 +137,6 @@ opaque Gammyeondaesangja : World → Entity → Prop
 opaque Suipnapseuimuja : World → Entity → Prop
 
 opaque Chwideuksegammyeondaesangja : World → Entity → Prop
-
-opaque Je3joje5honapseuimuja : World → Entity → Prop
 
 opaque Bonseseaek : World → Entity → Entity → Prop
 
@@ -278,7 +278,7 @@ def A8.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L001569.A8.P2.I3"
     kind := .obligation
     subject := fun w (x, y, k) => (Sijanggunsugucheongjang w x)
-    cond := fun w (x, y, k) => ((Chwideuksegammyeondaesangja w y) ∨ (Je3joje5honapseuimuja w y))
+    cond := fun w (x, y, k) => ((Chwideuksegammyeondaesangja w y) ∨ (QNapseuimuja (.ref "L001569.A3.I5") w y))
     act := fun w (x, y, k) => (∃ e : Entity, ((Bonsebugwajingsu w e y) ∧ Sym.Actor w e x ∧ Sym.Object w e y)) }
 
 def A9.N1 : NormB (Entity × Entity) :=
@@ -299,7 +299,7 @@ def A9_2.N1 : NormB (Entity × Entity) :=
   { src := "L001569.A9_2"
     kind := .permission
     subject := fun w (x, i) => ((Napseuimuja w x i) ∧ (Bonse1 w i))
-    cond := fun w (x, i) => ((Je3jogakhonapseuimuja w x) ∧ (Bonsenapbuyuye w x i))
+    cond := fun w (x, i) => ((QGakhonapseuimuja (.ref "L001569.A3") w x) ∧ (Bonsenapbuyuye w x i))
     act := fun w (x, i) => (∃ auto1 : Entity, ((Nongeochonteukbyeolse w auto1) ∧ (Napbuyuyebatda w x auto1))) }
 
 def A10.N1 : NormB (Entity × Entity × Entity) :=

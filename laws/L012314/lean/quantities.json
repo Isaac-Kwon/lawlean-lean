@@ -1,0 +1,53 @@
+{
+ "counts": {
+  "index": 1,
+  "kept_kind": 2,
+  "typed": 1,
+  "typed_denotes": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2월말",
+   "owner": "A5.N3",
+   "src": "L012314.A5.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수29",
+   "owner": "A8.N8",
+   "src": "L012314.A8.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제1항업무",
+   "owner": "A23.N2",
+   "src": "L012314.A23.P2",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제1항업무",
+   "owner": "A23.N3",
+   "src": "L012314.A23.P3",
+   "status": "kept_kind"
+  }
+ ]
+}

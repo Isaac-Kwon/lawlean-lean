@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010384
 open Lawlean Lawlean.Sym
 
-opaque T2gaewol : World → Entity → Prop
 opaque Geomsabangbeopjeolcha : World → Entity → Prop
 opaque Goji1 : World → Entity → Prop
 opaque Gwangyein : World → Entity → Prop
@@ -64,6 +63,9 @@ opaque Hapgyeokpyosihada : World → Entity → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hwakbonoryeok : World → Entity → Entity → Prop
 opaque Hwakin : World → Entity → Prop
+
+opaque JeongjigiganQ : Quantity.Value → World → Entity → Prop
+opaque TongjigihanQJeon : Quantity.Value → World → Entity → Entity → Prop
 
 opaque I : World → Entity → Prop
 
@@ -200,8 +202,6 @@ opaque Eopmujeongjisayu : World → Entity → Entity → Prop
 opaque Jijeongchwiso : World → Entity → Entity → Prop
 
 opaque Eopmujeongjimyeongryeong : World → Entity → Entity → Entity → Prop
-
-opaque Jeongjigigan1nyeoninae : World → Entity → Prop
 
 opaque Jungdaesayu : World → Entity → Prop
 
@@ -583,8 +583,6 @@ opaque Gwangyegongmuwon : World → Entity → Prop
 
 opaque Sajeontongjigyehoek : World → Entity → Entity → Prop
 
-opaque Tongjigihan7iljeon : World → Entity → Entity → Prop
-
 opaque Jeungpyo : World → Entity → Prop
 
 opaque Chulipmunseo : World → Entity → Prop
@@ -808,7 +806,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     cond := fun w (x, y, k) => ((Anjeongeomsagigwan w y) ∧ (Jijeongchwisosayu w k y))
     act := fun w (x, y, k) => (∃ e : Entity, ((Jijeongchwiso1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y))
     exempt := fun w (x, y, k) => False
-    alt := fun w (x, y, k) => (∃ e d : Entity, ((Eopmujeongjimyeongryeong w e x y) ∧ Sym.Actor w e x ∧ (Jeongjigigan1nyeoninae w d))) }
+    alt := fun w (x, y, k) => (∃ e d : Entity, ((Eopmujeongjimyeongryeong w e x y) ∧ Sym.Actor w e x ∧ (JeongjigiganQ (.bound .le (.period { years := 1 })) w d))) }
 
 def A11.N1 : NormB (Entity × Entity) :=
   { src := "L010384.A11.P1"
@@ -891,9 +889,9 @@ def A13.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L010384.A13.P2"
     kind := .obligation
     subject := fun w (x, i, e, a) => ((Seolchija w x) ∨ (Gwanrijuche1 w x))
-    cond := fun w (x, i, e, a) => ((Tongjibateum w x e) ∧ (Eorininolisiseol w i) ∧ ((Seolchigeomsabulhapgyeok w i) ∨ (Jeonggigeomsabulhapgyeok w i) ∨ (Wiheombosupanjeong w i)) ∧ (∃ auto7 : Entity, ((T2gaewol w auto7) ∧ (Gigannae w a e auto7))))
+    cond := fun w (x, i, e, a) => ((Tongjibateum w x e) ∧ (Eorininolisiseol w i) ∧ ((Seolchigeomsabulhapgyeok w i) ∨ (Jeonggigeomsabulhapgyeok w i) ∨ (Wiheombosupanjeong w i)) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { months := 2 })) ∧ (Gigannae w a e auto7))))
     act := fun w (x, i, e, a) => (∃ z : Entity, (∃ p : Entity, ((Siseolgaeseongyehoekseo w p) ∧ (∃ f : Entity, ((Gwanrigamdokgigwanjang w z) ∧ (Jechul w f) ∧ Sym.Actor w f x ∧ Sym.Recipient w f z ∧ Sym.Object w f p ∧ (∃ g : Entity, ((Suribosujochi w g) ∧ Sym.Actor w g x ∧ Sym.Object w g i)))))))
-    exempt := fun w (x, i, e, a) => (∃ h : Entity, ((Siseolgaeseonwanryo w h i) ∧ (∃ auto8 : Entity, ((T2gaewol w auto8) ∧ (Gigannae w h e auto8))))) }
+    exempt := fun w (x, i, e, a) => (∃ h : Entity, ((Siseolgaeseonwanryo w h i) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { months := 2 })) ∧ (Gigannae w h e auto8))))) }
 
 def A13.N3 : NormB (Entity × Entity) :=
   { src := "L010384.A13.P3"
@@ -1240,7 +1238,7 @@ def A23.N3 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, i, e) => (Gwanrigamdokgigwanjang w x)
     cond := fun w (x, i, e) => ((Eorininolisiseol w i) ∧ (Geomsahaengwi w e i))
-    act := fun w (x, i, e) => (∃ c : Entity, ((Sajeontongjigyehoek w c i) ∧ (Tongjigihan7iljeon w e c) ∧ Sym.Actor w e x ∧ (∃ auto12 : Entity, ((Gwanrijuche1 w auto12) ∧ Sym.Recipient w e auto12))))
+    act := fun w (x, i, e) => (∃ c : Entity, ((Sajeontongjigyehoek w c i) ∧ (TongjigihanQJeon (.period { days := 7 }) w e c) ∧ Sym.Actor w e x ∧ (∃ auto12 : Entity, ((Gwanrijuche1 w auto12) ∧ Sym.Recipient w e auto12))))
     exempt := fun w (x, i, e) => (OT.evaluative "긴급을 요하거나 증거인멸 등으로 목적을 달성할 수 없다고 인정되는 경우" "L010384.A23.P3" w e) }
 
 def A23.N4 : NormB (Entity × Entity) :=

@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001417
 open Lawlean Lawlean.Sym
 
-opaque «1998년12월31일» : World → Entity → Prop
-opaque «3개월» : World → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
 opaque «군» : World → Entity → Prop
 opaque «규정» : World → Entity → Prop
@@ -21,6 +19,8 @@ opaque «의견청취» : World → Entity → Entity → Prop
 opaque «주소불명» : World → Entity → Prop
 opaque «지체없이» : World → Entity → Entity → Prop
 opaque «통지/1» : World → Entity → Prop
+
+opaque «□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «수용사용토지» : World → Entity → Prop
 
@@ -177,7 +177,7 @@ def A2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 환매권자 (y 는 토지 x 를 수용당한 자 또는 그 상속인 (환매권자))
     subject := fun w (y, i, a) => («환매권자» w y i)
     --| 조건: 환매권자 (y 는 토지 x 를 수용당한 자 또는 그 상속인 (환매권자)), 통지받음 (수용자 y 가 통지를 받은 사건 e), 3개월경과 (사건 a 로부터 3개월이 지남)
-    cond := fun w (y, i, a) => ((«환매권자» w y i) ∧ («통지받음» w y a) ∧ (OT.evaluative "3개월이 지난 때" "L001417.A2.P3" w a))
+    cond := fun w (y, i, a) => ((«환매권자» w y i) ∧ («통지받음» w y a) ∧ («□경과» (.period { months := 3 }) w a))
     --| 행위: 환매권행사 (환매권자 y 가 토지 i 에 대해 환매권을 행사함)
     act := fun w (y, i, a) => ¬ («환매권행사» w y i) }
 
@@ -191,7 +191,7 @@ def A3.N1 : NormB (Entity × Entity) :=
     --| 조건: 통지대상토지 (x 는 토지 y 로서 환매 통지나 공고 없이 환매권이 소멸된 토지 중 제1호·제2호에 해당하지 않는 토지), 재산관리관 (c 는 재산관리관 (국유재산법 제28조에 따른)), 군사사용계획 (토지 y 는 이 법 시행 당시 군사상 사용 중이거나 5년 이내 사용할 계획이 있다고 재산관리관 x 가 인정한 토지), 관리전환처리 (토지 y 는 환매권 소멸 후 이 법 시행일 전까지 국유재산법에 따라 매각·교환·양여되거나 국방부장관 외 다른 소관청으로 관리전환된 토지)
     cond := fun w (x, y) => (∃ z : Entity, ((«통지대상토지» w y x) ∧ («재산관리관» w z) ∧ («의견청취» w x z) ∧ ¬ («군사사용계획» w y z) ∧ ¬ («관리전환처리» w y z)))
     --| 행위: 통지 (사건 e 에서 수용자 z 에게 매각 사실을 알림)
-    act := fun w (x, y) => (∀ w' : Entity, ((«수용당한자» w w' y) → (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e w' ∧ Sym.«내용» w e c ∧ (∃ auto1 : Entity, ((«1998년12월31일» w auto1) ∧ («우선매수기한» w c auto1)))))))
+    act := fun w (x, y) => (∀ w' : Entity, ((«수용당한자» w w' y) → (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e w' ∧ Sym.«내용» w e c ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.date ⟨1998, 12, 31⟩)) ∧ («우선매수기한» w c auto1)))))))
     --| 면제: -
     exempt := fun w (x, y) => False
     --| 대체 이행: 공고 (사건 e 에서 사실을 공고)
@@ -269,7 +269,7 @@ def A5.N3 : NormB (Entity × Entity) :=
     --| 조건: 사용필요소멸 (x 에게 토지 y 를 사용할 필요가 없게 되었다)
     cond := fun w (x, y) => («사용필요소멸» w x y)
     --| 행위: 반환절차완료 (x 가 토지 y 의 반환절차를 마쳤다)
-    act := fun w (x, y) => (∃ e : Entity, ((«반환절차완료» w e y) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«3개월» w auto2) ∧ («기간내» w e auto2))))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«반환절차완료» w e y) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { months := 3 })) ∧ («기간내» w e auto2))))) }
 
 --| 국가보위에 관한 특별조치법 제5조제4항에 의한 동원대상지역 내의 토지의 수용ㆍ사용에 관한 특별조치령에 의하여 수용ㆍ사용된 토지의 정리에 관한 특별조치법 · L001417.A5.P3 · 규범 N4 (constitutive)
 --| 국고 부담을 귀속으로 기술

@@ -25,9 +25,11 @@ opaque «우선지원/1» : World → Entity → Prop
 opaque «원유검사/1» : World → Entity → Prop
 opaque «원유생산계약/1» : World → Entity → Prop
 opaque «정관으로정함» : World → Entity → Prop
-opaque «제3항에» : World → Entity → Prop
 opaque «통지/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Entity → Prop
+
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□에» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -242,8 +244,6 @@ opaque «신청» : World → Entity → Prop
 opaque «이의신청» : World → Entity → Entity → Prop
 
 opaque «다툼» : World → Entity → Prop
-
-opaque «제13조사항» : World → Entity → Prop
 
 opaque «의견» : World → Entity → Prop
 
@@ -852,7 +852,7 @@ def A16.N1 : NormB (Entity × Entity) :=
     --| 주체: 낙농가 (x 는 낙농가), 원유수요자 (x 는 원유수요자), 집유조합원 (x 는 집유조합)
     subject := fun w (x, i) => ((«낙농가» w x) ∨ («원유수요자» w x) ∨ («집유조합원» w x))
     --| 조건: 제13조사항 (x 는 제13조에 규정된 사항 (집유 지정·집유권역 결정 등)), 다툼 (x 에 관하여 제13조 사항에 다툼이 있다)
-    cond := fun w (x, i) => ((«제13조사항» w i) ∧ («다툼» w i))
+    cond := fun w (x, i) => ((«□사항» (.ref "L000409.A13") w i) ∧ («다툼» w i))
     --| 행위: 이의신청 (c 는 사건 e 에서 제13조 사항에 대해 신청된 이의)
     act := fun w (x, i) => (∃ y : Entity, (∃ e c : Entity, ((«이의신청» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ Sym.«대상» w e i))) }
 
@@ -912,7 +912,7 @@ def A17.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, y, c) => («농림축산식품부장관» w x)
     --| 조건: 소속공무원 (x 는 제3항의 소속 공무원)
-    cond := fun w (x, y, c) => (∃ b : Entity, ((«제3항에» w b) ∧ («소속공무원» w b)))
+    cond := fun w (x, y, c) => (∃ b : Entity, ((«□에» (.ref "L000409.A17.P3") w b) ∧ («소속공무원» w b)))
     --| 행위: 검사하게 (x 가 y 에게 소속 공무원으로 하여금 c 를 검사하게 한다), 이행상황 (장부 등 관계 서류와 명령의 이행 상황)
     act := fun w (x, y, c) => (∃ e : Entity, ((«검사하게» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («이행상황» w c))) }
 
@@ -1031,7 +1031,8 @@ def A19.P1.I1 : SanctionB :=
     --| 부과 요건: 보고거부 (x 는 제17조제1항에 따른 보고를 거부하거나 거짓으로 보고한 자)
     trigger := fun w x => («보고거부» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 낙농진흥법 · L000409.A19.P1.I2 · 과태료 (필수, 농림축산식품부장관)
 def A19.P1.I2 : SanctionB :=
@@ -1041,7 +1042,8 @@ def A19.P1.I2 : SanctionB :=
     --| 부과 요건: 명령위반 (x 는 제17조제2항 또는 제3항에 따른 명령을 위반한 자)
     trigger := fun w x => («명령위반» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 낙농진흥법 · L000409.A19.P1.I3 · 과태료 (필수, 농림축산식품부장관)
 def A19.P1.I3 : SanctionB :=
@@ -1051,6 +1053,7 @@ def A19.P1.I3 : SanctionB :=
     --| 부과 요건: 검사방해 (x 는 제17조제3항에 따른 검사를 거부ㆍ방해 또는 기피한 자)
     trigger := fun w x => («검사방해» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L000409

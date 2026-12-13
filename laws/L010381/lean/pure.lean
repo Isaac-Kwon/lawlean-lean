@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010381
 open Lawlean Lawlean.Sym
 
-opaque T3dae2 : World → Entity → Prop
 opaque Ganeunghanhanyeonjunggeyang : World → Entity → Entity → Entity → Prop
 opaque Geyang1 : World → Entity → Prop
 opaque Geyangjung : World → Entity → Entity → Entity → Prop
@@ -31,6 +30,8 @@ opaque Jomyeong : World → Entity → Prop
 opaque Jomyeongseolchi : World → Entity → Entity → Entity → Prop
 opaque Cheongsa : World → Entity → Entity → Prop
 opaque Hamkke : World → Entity → Prop
+
+opaque Q2 : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
 
@@ -296,7 +297,7 @@ def A7.N5 : NormB (Entity × Entity) :=
     kind := .constitutive
     subject := fun w (x, p) => ((Gukgi w x) ∧ (Gitmyeon w p) ∧ (Guseong2 w x p))
     cond := fun w (x, p) => True
-    act := fun w (x, p) => (∃ auto1 : Entity, ((T3dae2 w auto1) ∧ (Gitmyeonbirye w p auto1)))
+    act := fun w (x, p) => (∃ auto1 : Entity, ((Q2 (.count 3 "대") w auto1) ∧ (Gitmyeonbirye w p auto1)))
     exempt := fun w (x, p) => (Gyeongchukhaengsadeung w x) }
 
 def A7.N6 : NormB (Entity × Entity) :=

@@ -1,0 +1,75 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_denotes": 3,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항실천계획수립",
+   "owner": "A8.N4",
+   "src": "L000419.A8.P2",
+   "status": "typed",
+   "stem": "□실천계획수립",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000419.A8.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년",
+   "owner": "A21.N1",
+   "src": "L000419.A21.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A21.N4",
+   "src": "L000419.A21.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A44.N3",
+   "src": "L000419.A44.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  }
+ ]
+}

@@ -23,8 +23,6 @@ opaque «양성기관지정/2» : World → Entity → Entity → Prop
 opaque «우선지원/2» : World → Entity → Entity → Prop
 opaque «우수치유관광시설인증/1» : World → Entity → Prop
 opaque «인증사실홍보/1» : World → Entity → Prop
-opaque «제19조» : World → Entity → Prop
-opaque «제8조» : World → Entity → Prop
 opaque «제공» : World → Entity → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «종합정보체계구축운영/1» : World → Entity → Prop
@@ -426,11 +424,11 @@ def «치유관광사업» : World → Entity → Prop :=
 
 --| 치유관광산업 육성에 관한 법률 · L014867 · 정의 «치유관광사업자»
 def «치유관광사업자» : World → Entity → Prop :=
-  fun w x => ((«자» w x) ∧ («치유관광사업수행목적» w x) ∧ (∃ auto3 : Entity, ((«제8조» w auto3) ∧ («등록» w x auto3))))
+  fun w x => ((«자» w x) ∧ («치유관광사업수행목적» w x) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L014867.A8")) ∧ («등록» w x auto3))))
 
 --| 치유관광산업 육성에 관한 법률 · L014867 · 정의 «치유관광산업지구»
 def «치유관광산업지구» : World → Entity → Prop :=
-  fun w x => ((«지역» w x) ∧ (OT.evaluative "육성할 필요가 있다고 인정되는" "L014867" w x) ∧ (∃ auto4 : Entity, ((«제19조» w auto4) ∧ («지정고시» w x auto4))))
+  fun w x => ((«지역» w x) ∧ (OT.evaluative "육성할 필요가 있다고 인정되는" "L014867" w x) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.ref "L014867.A19")) ∧ («지정고시» w x auto4))))
 
 --| 치유관광산업 육성에 관한 법률 · L014867.A20.P1 · 정의 «지정해제사유»
 def «지정해제사유» : World → Entity → Entity → Prop :=
@@ -1128,7 +1126,8 @@ def A24 : SanctionB :=
     --| 부과 요건: 부정방법인증 (x 가 거짓 또는 부정한 방법으로 인증 i 를 받음), 우수치유관광시설인증 (개체 i 가 우수치유관광시설로 인증됨)
     trigger := fun w x => (∃ i : Entity, ((«부정방법인증» w x i) ∧ («우수치유관광시설인증/1» w i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 치유관광산업 육성에 관한 법률 · L014867 · 과태료 (필수, 문화체육관광부장관)
 def A26.P1 : SanctionB :=

@@ -9,20 +9,48 @@
    "term": "<<2차적저작물>>"
   },
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
+   "ident": "QQGyeongu",
+   "term": "<<□□경우>>"
   },
   {
-   "ident": "T5bae",
-   "term": "<<5배>>"
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
   },
   {
-   "ident": "T5ilinae",
-   "term": "<<5일이내>>"
+   "ident": "QGwonrihaengsa",
+   "term": "<<□권리행사>>"
   },
   {
-   "ident": "T70nyeon",
-   "term": "<<70년>>"
+   "ident": "QGigannae",
+   "term": "<<□기간내>>"
+  },
+  {
+   "ident": "QBokje",
+   "term": "<<□복제>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QUimuihaeng",
+   "term": "<<□의무이행>>"
+  },
+  {
+   "ident": "QIyong",
+   "term": "<<□이용>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QCheonggu",
+   "term": "<<□청구>>"
+  },
+  {
+   "ident": "QPilyojochimiihaeng",
+   "term": "<<□필요조치미이행>>"
   },
   {
    "ident": "Gajim",
@@ -217,10 +245,6 @@
    "term": "<<경고횟수이상>>"
   },
   {
-   "ident": "Gyeonggwa5nyeon",
-   "term": "<<경과5년>>"
-  },
-  {
    "ident": "Gyeongbi",
    "term": "<<경비>>"
   },
@@ -357,8 +381,8 @@
    "term": "<<공개제한정보>>"
   },
   {
-   "ident": "Gonggogyeonggwa10nyeon",
-   "term": "<<공고경과10년>>"
+   "ident": "GonggogyeonggwaQ",
+   "term": "<<공고경과□>>"
   },
   {
    "ident": "Gonggonggigwanjijeong",
@@ -501,8 +525,8 @@
    "term": "<<공표>>"
   },
   {
-   "ident": "Gongpyo30ilinae",
-   "term": "<<공표30일이내>>"
+   "ident": "GongpyoQ",
+   "term": "<<공표□>>"
   },
   {
    "ident": "Gongpyoganju",
@@ -551,10 +575,6 @@
   {
    "ident": "Gongpyohada",
    "term": "<<공표하다>>"
-  },
-  {
-   "ident": "Gongpyohu70nyeon",
-   "term": "<<공표후70년>>"
   },
   {
    "ident": "Gwasil",
@@ -1343,6 +1363,10 @@
   {
    "ident": "Deungrokeopmusuhaengjikjaejikja",
    "term": "<<등록업무수행직재직자>>"
+  },
+  {
+   "ident": "DeungrokilQ",
+   "term": "<<등록일□>>"
   },
   {
    "ident": "Deungrokja",
@@ -2149,12 +2173,12 @@
    "term": "<<보호기간>>"
   },
   {
-   "ident": "Bohogigan50nyeon",
-   "term": "<<보호기간50년>>"
+   "ident": "BohogiganQ",
+   "term": "<<보호기간□>>"
   },
   {
-   "ident": "Bohogigan70nyeon",
-   "term": "<<보호기간70년>>"
+   "ident": "BohogiganQJeokyong",
+   "term": "<<보호기간□적용>>"
   },
   {
    "ident": "Bohogigangyesan",
@@ -2167,10 +2191,6 @@
   {
    "ident": "Bohogiganinjeong",
    "term": "<<보호기간인정>>"
-  },
-  {
-   "ident": "Bohogiganje1hangjeokyong",
-   "term": "<<보호기간제1항적용>>"
   },
   {
    "ident": "Bohodaesang",
@@ -2681,8 +2701,8 @@
    "term": "<<상업용음반영상>>"
   },
   {
-   "ident": "Sangeopyongeumbanurinarapanmae3nyeongyeonggwa",
-   "term": "<<상업용음반우리나라판매3년경과>>"
+   "ident": "SangeopyongeumbanurinarapanmaeQGyeonggwa",
+   "term": "<<상업용음반우리나라판매□경과>>"
   },
   {
    "ident": "Sangyeongjung",
@@ -3655,10 +3675,6 @@
   {
    "ident": "Yeoejomunjeokyong",
    "term": "<<예외조문적용>>"
-  },
-  {
-   "ident": "Yeoehyoryeok3nyeon",
-   "term": "<<예외효력3년>>"
   },
   {
    "ident": "Onrainseobiseujegongja",
@@ -5001,92 +5017,12 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je103joui3simui",
-   "term": "<<제103조의3심의>>"
-  },
-  {
-   "ident": "Je104joje1hangpilyojochimiihaeng",
-   "term": "<<제104조제1항필요조치미이행>>"
-  },
-  {
-   "ident": "Je106jouimuihaeng",
-   "term": "<<제106조의무이행>>"
-  },
-  {
    "ident": "Je113jo8ho9hoeopmu",
    "term": "<<제113조8호9호업무>>"
   },
   {
-   "ident": "Je133joui2simui",
-   "term": "<<제133조의2심의>>"
-  },
-  {
-   "ident": "Je133joui3simui",
-   "term": "<<제133조의3심의>>"
-  },
-  {
-   "ident": "Je14jo2hangwiban",
-   "term": "<<제14조2항위반>>"
-  },
-  {
-   "ident": "Je1hanggwonrihaengsa",
-   "term": "<<제1항권리행사>>"
-  },
-  {
-   "ident": "Je1hanggigannae",
-   "term": "<<제1항기간내>>"
-  },
-  {
-   "ident": "Je1hangbokje",
-   "term": "<<제1항복제>>"
-  },
-  {
-   "ident": "Je1hangbokje1",
-   "term": "<<제1항복제/1>>"
-  },
-  {
-   "ident": "Je1hangiyong",
-   "term": "<<제1항이용>>"
-  },
-  {
-   "ident": "Je1hangjeokyong",
-   "term": "<<제1항적용>>"
-  },
-  {
-   "ident": "Je1hangje2hanggyeongu",
-   "term": "<<제1항제2항경우>>"
-  },
-  {
-   "ident": "Je1hangcheonggu",
-   "term": "<<제1항청구>>"
-  },
-  {
-   "ident": "Je1hoyogeonchungjok",
-   "term": "<<제1호요건충족>>"
-  },
-  {
    "ident": "Je1hoje2hoje4hogwongo",
    "term": "<<제1호제2호제4호권고>>"
-  },
-  {
-   "ident": "Je23jo",
-   "term": "<<제23조>>"
-  },
-  {
-   "ident": "Je25jo",
-   "term": "<<제25조>>"
-  },
-  {
-   "ident": "Je30jo",
-   "term": "<<제30조>>"
-  },
-  {
-   "ident": "Je32jo",
-   "term": "<<제32조>>"
-  },
-  {
-   "ident": "Je39jogigan",
-   "term": "<<제39조기간>>"
   },
   {
    "ident": "Je3ja",
@@ -5099,42 +5035,6 @@
   {
    "ident": "Je3jaihaegwangye",
    "term": "<<제3자이해관계>>"
-  },
-  {
-   "ident": "Je3hanggyeongu",
-   "term": "<<제3항경우>>"
-  },
-  {
-   "ident": "Je3hogwongo",
-   "term": "<<제3호권고>>"
-  },
-  {
-   "ident": "Je40jogigan",
-   "term": "<<제40조기간>>"
-  },
-  {
-   "ident": "Je57jo",
-   "term": "<<제57조>>"
-  },
-  {
-   "ident": "Je58jo",
-   "term": "<<제58조>>"
-  },
-  {
-   "ident": "Je59jo",
-   "term": "<<제59조>>"
-  },
-  {
-   "ident": "Je60jo",
-   "term": "<<제60조>>"
-  },
-  {
-   "ident": "Je61jo",
-   "term": "<<제61조>>"
-  },
-  {
-   "ident": "Je62jo",
-   "term": "<<제62조>>"
   },
   {
    "ident": "Jegeobyeongyeong",
@@ -5515,6 +5415,10 @@
   {
    "ident": "Jigeupjeolchasahang",
    "term": "<<지급절차사항>>"
+  },
+  {
+   "ident": "JigeuphuQ",
+   "term": "<<지급후□>>"
   },
   {
    "ident": "Jimyeong",

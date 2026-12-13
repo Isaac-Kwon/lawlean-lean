@@ -1,0 +1,180 @@
+{
+ "counts": {
+  "typed": 10,
+  "typed_denotes": 1,
+  "typed_generic": 9
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "과징금액한도1억",
+   "owner": "A14_2.N1",
+   "src": "L001771.A14_2.P1",
+   "status": "typed",
+   "stem": "과징금액한도□",
+   "values": [
+    {
+     "t": "money",
+     "won": 100000000
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "신고접수후20일",
+   "owner": "A25_2.N4",
+   "src": "L001771.A25_2.P2",
+   "status": "typed",
+   "stem": "신고접수후□",
+   "values": [
+    {
+     "days": 20,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제63조대상죄",
+   "owner": "A26_2.N1",
+   "src": "L001771.A26_2",
+   "status": "typed",
+   "stem": "□대상죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001771.A63"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "과징금처분후2년내영업정지대상",
+   "owner": "A28.N5",
+   "src": "L001771.A28.P5",
+   "status": "typed",
+   "stem": "과징금처분후□영업정지대상",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "다음연도2월말일",
+   "owner": "A38.N1",
+   "src": "L001771.A38.P1",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "다음연도2월말일",
+   "owner": "A38.N2",
+   "src": "L001771.A38.P2",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "매년1월15일",
+   "owner": "A38.N4",
+   "src": "L001771.A38.P4",
+   "status": "typed",
+   "stem": "매년□",
+   "values": [
+    {
+     "day": 15,
+     "month": 1,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1월31일",
+   "owner": "A38.N5",
+   "src": "L001771.A38.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "day": 31,
+     "month": 1,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "다음연도2월말일",
+   "owner": "A38.N6",
+   "src": "L001771.A38.P5",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "7일전",
+   "owner": "A39.N4",
+   "src": "L001771.A39.P3",
+   "status": "typed",
+   "stem": "□전",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010505
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «개발/1» : World → Entity → Prop
 opaque «검토/3» : World → Entity → Entity → Entity → Prop
 opaque «검토결과통보/1» : World → Entity → Prop
@@ -806,7 +804,7 @@ def A4.N11 : NormB (Entity × Entity) :=
     --| 조건: 국가기본전략 (x 는 국가기본전략)
     cond := fun w (x, y) => («국가기본전략» w y)
     --| 행위: 재검토 (x 가 국가기본전략 y 를 전반적으로 재검토한다)
-    act := fun w (x, y) => (∃ e : Entity, ((«재검토/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto10 : Entity, ((«5년» w auto10) ∧ («주기» w e auto10))))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«재검토/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 5 })) ∧ («주기» w e auto10))))) }
 
 --| 지속가능발전 기본법 · L010505.A4.P5 · 규범 N12 (obligation)
 --| 병렬 2/2 — 필요한 경우 정비
@@ -1370,7 +1368,7 @@ def A17.N6 : NormB (Entity) :=
     --| 조건: 위촉위원 (x 는 위촉위원이다)
     cond := fun w y => («위촉위원» w y)
     --| 행위: 임기 (개체 x 의 임기가 기간 y 이다)
-    act := fun w y => (∃ auto16 : Entity, ((«2년» w auto16) ∧ («임기» w y auto16))) }
+    act := fun w y => (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.period { years := 2 })) ∧ («임기» w y auto16))) }
 
 --| 지속가능발전 기본법 · L010505.A17.P5 · 규범 N7 (constitutive)
 def A17.N7 : NormB (Entity × Entity) :=

@@ -1,0 +1,224 @@
+{
+ "counts": {
+  "ceilings_differ": 1,
+  "ref_other_law": 3,
+  "ref_unresolved": 3,
+  "typed": 6,
+  "typed_generic": 6
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A27.N1",
+   "model_won": [
+    0,
+    50000000
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L000398.A27",
+   "status": "differ"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "주기5년",
+   "owner": "A3_2.N1",
+   "src": "L000398.A3_2.P1",
+   "status": "typed",
+   "stem": "주기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "주기5년",
+   "owner": "A3_2.N6",
+   "src": "L000398.A3_2.P4",
+   "status": "typed",
+   "stem": "주기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조적용",
+   "owner": "A7.N1",
+   "src": "L000398.A7",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000398.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제14조",
+   "owner": "A24.N1",
+   "ref": {
+    "art": 14
+   },
+   "src": "L000398.A24",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제15조",
+   "owner": "A24.N1",
+   "ref": {
+    "art": 15
+   },
+   "src": "L000398.A24",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제15조의2",
+   "owner": "A24.N1",
+   "ref": {
+    "art": 15,
+    "branch": 2
+   },
+   "src": "L000398.A24",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제25조제1항",
+   "owner": "A24.N1",
+   "ref": {
+    "art": 25,
+    "para": 1
+   },
+   "src": "L000398.A24",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제36조제1항",
+   "owner": "A24.N1",
+   "ref": {
+    "art": 36,
+    "para": 1
+   },
+   "src": "L000398.A24",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제36조제5항",
+   "owner": "A24.N1",
+   "ref": {
+    "art": 36,
+    "para": 5
+   },
+   "src": "L000398.A24",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항에의함",
+   "owner": "A24_3.N3",
+   "src": "L000398.A24_3.P3",
+   "status": "typed",
+   "stem": "□에의함",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000398.A24_3.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역5년이하",
+   "owner": "A27.N1",
+   "src": "L000398.A27",
+   "status": "typed",
+   "stem": "징역□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "벌금5천만이하",
+   "owner": "A27.N1",
+   "src": "L000398.A27",
+   "status": "typed",
+   "stem": "벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 50000000
+     }
+    }
+   ]
+  }
+ ]
+}

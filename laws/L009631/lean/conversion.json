@@ -1,36 +1,36 @@
 {
  "entries": [
   {
-   "ident": "T1myeongmiman",
-   "term": "<<1명미만>>"
-  },
-  {
-   "ident": "T30seijeonchwihak",
-   "term": "<<30세이전취학>>"
-  },
-  {
-   "ident": "T3nyeoninae",
-   "term": "<<3년이내>>"
-  },
-  {
-   "ident": "T60seisangyeoseong",
-   "term": "<<60세이상여성>>"
-  },
-  {
-   "ident": "T65seisangnamseong",
-   "term": "<<65세이상남성>>"
-  },
-  {
-   "ident": "T80seisang",
-   "term": "<<80세이상>>"
-  },
-  {
    "ident": "DelegatedGonggonggigwan",
    "term": "<<delegated_공공기관>>"
   },
   {
    "ident": "DelegatedIyongryogijun",
    "term": "<<delegated_이용료기준>>"
+  },
+  {
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
+  },
+  {
+   "ident": "QGigwan",
+   "term": "<<□기관>>"
+  },
+  {
+   "ident": "QEttareun",
+   "term": "<<□에따른>>"
+  },
+  {
+   "ident": "QIjeonchwihak",
+   "term": "<<□이전취학>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gaguwon",
@@ -951,10 +951,6 @@
   {
    "ident": "Minbeopsadanbeopingyujeong",
    "term": "<<민법사단법인규정>>"
-  },
-  {
-   "ident": "Minsajiphaengbeopje113jo",
-   "term": "<<민사집행법제113조>>"
   },
   {
    "ident": "Minyeongjutaek",
@@ -2697,8 +2693,8 @@
    "term": "<<정원>>"
   },
   {
-   "ident": "Jeongwon5myeongisang",
-   "term": "<<정원5명이상>>"
+   "ident": "JeongwonQ",
+   "term": "<<정원□>>"
   },
   {
    "ident": "Jeongwonchaeyongsahang",
@@ -2721,48 +2717,8 @@
    "term": "<<제11조의2제1호해당>>"
   },
   {
-   "ident": "Je1hanggyeongu",
-   "term": "<<제1항경우>>"
-  },
-  {
-   "ident": "Je1hangje3hangoe",
-   "term": "<<제1항제3항외>>"
-  },
-  {
-   "ident": "Je20jo2hogigwan",
-   "term": "<<제20조2호기관>>"
-  },
-  {
-   "ident": "Je20jo3hogigwan",
-   "term": "<<제20조3호기관>>"
-  },
-  {
-   "ident": "Je20joje2hohaedang",
-   "term": "<<제20조제2호해당>>"
-  },
-  {
-   "ident": "Je20joje3hohaedang",
-   "term": "<<제20조제3호해당>>"
-  },
-  {
-   "ident": "Je2hangettareun",
-   "term": "<<제2항에따른>>"
-  },
-  {
    "ident": "Je3ja",
    "term": "<<제3자>>"
-  },
-  {
-   "ident": "Je48jo2hangjeokyong",
-   "term": "<<제48조2항적용>>"
-  },
-  {
-   "ident": "Je77johaedang",
-   "term": "<<제77조해당>>"
-  },
-  {
-   "ident": "Je79joje2hang",
-   "term": "<<제79조제2항>>"
   },
   {
    "ident": "Jegong",
@@ -3237,8 +3193,8 @@
    "term": "<<총회해산결의>>"
   },
   {
-   "ident": "Choeso1myeong",
-   "term": "<<최소1명>>"
+   "ident": "ChoesoQ",
+   "term": "<<최소□>>"
   },
   {
    "ident": "Chucheon",
@@ -3737,6 +3693,10 @@
    "term": "<<회계감사적정성사항>>"
   },
   {
+   "ident": "HoegyegamsajongryohuQ",
+   "term": "<<회계감사종료후□>>"
+  },
+  {
    "ident": "Hoegyebeopin",
    "term": "<<회계법인>>"
   },
@@ -3747,6 +3707,10 @@
   {
    "ident": "Hoegyeyeondosijak1",
    "term": "<<회계연도시작/1>>"
+  },
+  {
+   "ident": "HoegyeyeondojongryohuQ",
+   "term": "<<회계연도종료후□>>"
   },
   {
    "ident": "Hoemu",

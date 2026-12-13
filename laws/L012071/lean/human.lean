@@ -78,10 +78,6 @@ opaque «재원조달방안» : World → Entity → Prop
 opaque «전용도로차로» : World → Entity → Prop
 opaque «전용차로» : World → Entity → Prop
 opaque «정관변경인가/1» : World → Entity → Prop
-opaque «제21조제1호» : World → Entity → Prop
-opaque «제21조제2호» : World → Entity → Prop
-opaque «제21조제3호» : World → Entity → Prop
-opaque «제21조제4호» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조성» : World → Entity → Entity → Prop
 opaque «조치» : World → Entity → Prop
@@ -121,6 +117,8 @@ opaque «환경친화방안» : World → Entity → Prop
 opaque «효력소멸» : World → Entity → Prop
 opaque «효력정지/1» : World → Entity → Prop
 opaque «효율시행필요» : World → Entity → Entity → Prop
+
+opaque «변경명령후□» : Quantity.Value → World → Entity → Prop
 
 opaque «교통문제» : World → Entity → Prop
 
@@ -544,8 +542,6 @@ opaque «기일초과» : World → Entity → Prop
 
 opaque «사업개선명령불이행» : World → Entity → Prop
 
-opaque «변경명령후1년내» : World → Entity → Prop
-
 opaque «교통사고기준이상» : World → Entity → Prop
 def «교통사고기준이상».delegated : Delegated Unit :=
   { src := "L012071.A25.P2.I4", instrument := "대통령령", what := "교통사고 규모·발생빈도 기준" }
@@ -816,10 +812,6 @@ opaque «상속신고» : World → Entity → Entity → Prop
 
 opaque «운임신고» : World → Entity → Entity → Prop
 
---| 간선급행버스체계의 건설 및 운영에 관한 특별법 · L012071.A2.I4 · 정의 «전용차량»
-def «전용차량» : World → Entity → Prop :=
-  fun w x => ((«자동차» w x) ∧ («통행권보유» w x) ∧ («대통령령자동차» w x))
-
 --| 간선급행버스체계의 건설 및 운영에 관한 특별법 · L012071.A2.I3.S2 · 정의 «체계교차로»
 def «체계교차로» : World → Entity → Prop :=
   fun w x => ((«교차로» w x) ∧ («우선이용지원» w x))
@@ -835,6 +827,10 @@ def «체계환승시설» : World → Entity → Prop :=
 --| 간선급행버스체계의 건설 및 운영에 관한 특별법 · L012071.A2.I3 · 정의 «체계시설»
 def «체계시설» : World → Entity → Prop :=
   fun w x => ((«전용주행로» w x) ∨ («체계교차로» w x) ∨ («체계환승시설» w x) ∨ («체계운영시설» w x))
+
+--| 간선급행버스체계의 건설 및 운영에 관한 특별법 · L012071.A2.I4 · 정의 «전용차량»
+def «전용차량» : World → Entity → Prop :=
+  fun w x => ((«자동차» w x) ∧ («통행권보유» w x) ∧ («대통령령자동차» w x))
 
 --| 간선급행버스체계의 건설 및 운영에 관한 특별법 · L012071.A2.I1 · 정의 «간선급행버스체계»
 def «간선급행버스체계» : World → Entity → Prop :=
@@ -1933,7 +1929,7 @@ def A25.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 운송사업면허권자 (운송사업면허권자)
     subject := fun w (x, p, y) => («운송사업면허권자» w x)
     --| 조건: 운송사업자 (x 는 간선급행버스체계 운송사업자), 사업계획 (x 는 사업계획), 기일초과 (x 는 운송 개시 기일 또는 기간 안에 운송을 시작하지 아니한 운송사업자), 사업개선명령불이행 (x 는 사업개선명령을 받고 이행하지 아니한 운송사업자), 변경명령후1년내 (x 는 사업계획 변경명령을 받은 후 1년이 지나지 아니한 운송사업자), 교통사고기준이상 (x 는 대통령령으로 정하는 기준 이상의 교통사고가 발생한 운송사업자)
-    cond := fun w (x, p, y) => (∃ y : Entity, ((«운송사업자» w y) ∧ («사업계획» w p) ∧ («소유» w y p) ∧ ((«기일초과» w y) ∨ («사업개선명령불이행» w y) ∨ («변경명령후1년내» w y) ∨ («교통사고기준이상» w y))))
+    cond := fun w (x, p, y) => (∃ y : Entity, ((«운송사업자» w y) ∧ («사업계획» w p) ∧ («소유» w y p) ∧ ((«기일초과» w y) ∨ («사업개선명령불이행» w y) ∨ («변경명령후□» (.bound .le (.period { years := 1 })) w y) ∨ («교통사고기준이상» w y))))
     --| 행위: 변경제한 (사건 e 는 사업계획 변경을 제한하는 행위)
     act := fun w (x, p, y) => (∃ e : Entity, ((«변경제한» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p)) }
 
@@ -2353,7 +2349,7 @@ def A36.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 운송사업면허권자 (운송사업면허권자)
     subject := fun w (x, y, c) => («운송사업면허권자» w x)
     --| 조건: 자격취득자 (x 는 운수종사자의 자격을 취득한 자), 사유해당 (사람 y 가 사유 i 에 해당함), 준수사항위반 (x 가 준용된 여객자동차법 제26조제1항 준수 사항을 지키지 아니함), 부정취득 (x 가 부정한 방법으로 자격을 취득함), 대형교통사고, 운전비위 (운전업무와 관련하여 부정이나 비위 사실), 효력정지중종사 (x 가 자격 효력정지기간 중 운송사업 운전업무에 종사함)
-    cond := fun w (x, y, c) => ((«자격취득자» w y) ∧ ((∃ auto12 : Entity, ((«제21조제1호» w auto12) ∧ («사유해당» w y auto12))) ∨ (∃ auto13 : Entity, ((«제21조제2호» w auto13) ∧ («사유해당» w y auto13))) ∨ (∃ auto14 : Entity, ((«제21조제3호» w auto14) ∧ («사유해당» w y auto14))) ∨ (∃ auto15 : Entity, ((«제21조제4호» w auto15) ∧ («사유해당» w y auto15))) ∨ («준수사항위반» w y) ∨ («부정취득» w y) ∨ («대형교통사고» w y c) ∨ (OT.evaluative "운전업무와 관련하여 부정이나 비위 사실" "L012071.A36.P1.I5" w y) ∨ («효력정지중종사» w y)))
+    cond := fun w (x, y, c) => ((«자격취득자» w y) ∧ ((∃ auto12 : Entity, ((Quantity.denotes w auto12 (.ref "L012071.A21.I1")) ∧ («사유해당» w y auto12))) ∨ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.ref "L012071.A21.I2")) ∧ («사유해당» w y auto13))) ∨ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.ref "L012071.A21.I3")) ∧ («사유해당» w y auto14))) ∨ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.ref "L012071.A21.I4")) ∧ («사유해당» w y auto15))) ∨ («준수사항위반» w y) ∨ («부정취득» w y) ∨ («대형교통사고» w y c) ∨ (OT.evaluative "운전업무와 관련하여 부정이나 비위 사실" "L012071.A36.P1.I5" w y) ∨ («효력정지중종사» w y)))
     --| 행위: 자격취소 (x 가 y 를 취소하는 행위 (운수종사자 자격 취소)), 효력정지 (사건 e 로 x 가 자격 c 의 효력을 6개월 이내 기간 정하여 정지함)
     act := fun w (x, y, c) => (∃ e : Entity, (((«자격취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ (∃ e : Entity, ((«효력정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)))) }
 
@@ -2390,7 +2386,8 @@ def A39.I1 : SanctionB :=
     --| 부과 요건: 운송사업경영 (x 가 사건 e 로 유상 여객 운송사업을 경영함), 면허받음 (x 가 사건 e 로 운송사업 면허를 받음)
     trigger := fun w x => (∃ e : Entity, ((«운송사업경영» w x e) ∧ ¬ (∃ e2 : Entity, («면허받음» w x e2))))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 간선급행버스체계의 건설 및 운영에 관한 특별법 · L012071.A39.I2 · 징역 (필수, 법원)
 def A39.I2 : SanctionB :=
@@ -2400,7 +2397,8 @@ def A39.I2 : SanctionB :=
     --| 부과 요건: 거짓부정면허 (x 가 사건 e 로 거짓이나 부정한 방법으로 면허를 받음)
     trigger := fun w x => (∃ e : Entity, («거짓부정면허» w x e))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 간선급행버스체계의 건설 및 운영에 관한 특별법 · L012071.A39.I3 · 징역 (필수, 법원)
 def A39.I3 : SanctionB :=
@@ -2410,7 +2408,8 @@ def A39.I3 : SanctionB :=
     --| 부과 요건: 사업정지중 (x 에 대해 사건 e 시점에 사업정지 처분의 기간이 진행 중임), 운송사업경영 (x 가 사건 e 로 유상 여객 운송사업을 경영함)
     trigger := fun w x => (∃ e : Entity, ((«사업정지중» w x e) ∧ («운송사업경영» w x e)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 간선급행버스체계의 건설 및 운영에 관한 특별법 · L012071.A40.P1.I1 · 형벌 (필수, 법원)
 def A40.P1.I1 : SanctionB :=
@@ -2420,7 +2419,8 @@ def A40.P1.I1 : SanctionB :=
     --| 부과 요건: 임의조작 (사건 e 에서 행위자 x 가 영상기록장치 y 를 설치 목적과 다른 목적으로 임의로 조작함)
     trigger := fun w x => (∃ e y : Entity, ((«임의조작» w e y) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 간선급행버스체계의 건설 및 운영에 관한 특별법 · L012071.A40.P1.I2 · 형벌 (필수, 법원)
 def A40.P1.I2 : SanctionB :=
@@ -2430,7 +2430,8 @@ def A40.P1.I2 : SanctionB :=
     --| 부과 요건: 목적외이용 (사건 e 에서 행위자 x 가 영상기록 y 를 목적 외의 용도로 이용함)
     trigger := fun w x => (∃ e y : Entity, ((«목적외이용» w e y) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 간선급행버스체계의 건설 및 운영에 관한 특별법 · L012071.A40.P1.I3 · 형벌 (필수, 법원)
 def A40.P1.I3 : SanctionB :=
@@ -2440,7 +2441,8 @@ def A40.P1.I3 : SanctionB :=
     --| 부과 요건: 안전조치해태 (x 가 영상정보 y 에 대해 안전성 확보 조치를 하지 아니함), 영상정보사고 (x 가 영상정보로서 분실·도난·유출·변조·훼손됨)
     trigger := fun w x => (∃ y : Entity, ((«안전조치해태» w x y) ∧ («영상정보사고» w y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 간선급행버스체계의 건설 및 운영에 관한 특별법 · L012071.A40.P1.I4 · 형벌 (필수, 법원)
 def A40.P1.I4 : SanctionB :=
@@ -2450,7 +2452,8 @@ def A40.P1.I4 : SanctionB :=
     --| 부과 요건: 음주약물위해 (사건 e 에서 행위자 x 가 술을 마시거나 약물을 복용하고 사람 y 에게 위해를 줌)
     trigger := fun w x => (∃ e y : Entity, ((«음주약물위해» w e y) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 간선급행버스체계의 건설 및 운영에 관한 특별법 · L012071.A40.P2.I1 · 과태료 (필수, 법원)
 def A40.P2.I1 : SanctionB :=
@@ -2460,7 +2463,8 @@ def A40.P2.I1 : SanctionB :=
     --| 부과 요건: 신고없이양도양수합병 (사건 e 에서 행위자 x 가 운송사업 y 를 신고 없이 양도·양수하거나 합병함)
     trigger := fun w x => (∃ e y : Entity, ((«신고없이양도양수합병» w e y) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 간선급행버스체계의 건설 및 운영에 관한 특별법 · L012071.A40.P2.I2 · 과태료 (필수, 법원)
 def A40.P2.I2 : SanctionB :=
@@ -2470,7 +2474,8 @@ def A40.P2.I2 : SanctionB :=
     --| 부과 요건: 허가없이휴업폐업 (사건 e 에서 행위자 x 가 운송사업 y 를 허가 없이 휴업하거나 폐업함)
     trigger := fun w x => (∃ e y : Entity, ((«허가없이휴업폐업» w e y) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 간선급행버스체계의 건설 및 운영에 관한 특별법 · L012071.A40.P2.I3 · 과태료 (필수, 법원)
 def A40.P2.I3 : SanctionB :=
@@ -2480,7 +2485,8 @@ def A40.P2.I3 : SanctionB :=
     --| 부과 요건: 운송약관신고해태 (x 가 운송약관 y 를 신고하지 아니하거나 이행하지 아니함)
     trigger := fun w x => (∃ y : Entity, («운송약관신고해태» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 간선급행버스체계의 건설 및 운영에 관한 특별법 · L012071.A40.P2.I4 · 과태료 (필수, 법원)
 def A40.P2.I4 : SanctionB :=
@@ -2490,7 +2496,8 @@ def A40.P2.I4 : SanctionB :=
     --| 부과 요건: 인가없이사업계획변경 (사건 e 에서 행위자 x 가 사업계획 y 를 인가 또는 신고 없이 변경함)
     trigger := fun w x => (∃ e y : Entity, ((«인가없이사업계획변경» w e y) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 간선급행버스체계의 건설 및 운영에 관한 특별법 · L012071.A40.P2.I5 · 과태료 (필수, 법원)
 def A40.P2.I5 : SanctionB :=
@@ -2500,7 +2507,8 @@ def A40.P2.I5 : SanctionB :=
     --| 부과 요건: 요건미비종사 (사건 e 에서 행위자 x 가 요건을 갖추지 아니한 사람 y 를 운전업무에 종사하게 함)
     trigger := fun w x => (∃ e y : Entity, ((«요건미비종사» w e y) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 간선급행버스체계의 건설 및 운영에 관한 특별법 · L012071 · 과태료 (필수, 국토교통부장관 또는 시ㆍ도지사)
 def A42.P2.I1 : SanctionB :=

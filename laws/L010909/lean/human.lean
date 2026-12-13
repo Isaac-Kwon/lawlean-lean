@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010909
 open Lawlean Lawlean.Sym
 
-opaque «10년» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «검사결과» : World → Entity → Prop
 opaque «고등교육기관의장» : World → Entity → Prop
@@ -32,7 +31,6 @@ opaque «보건복지부장관» : World → Entity → Prop
 opaque «보증을받다» : World → Entity → Entity → Prop
 opaque «보증채무이행/2» : World → Entity → Entity → Prop
 opaque «보험료납부» : World → Entity → Prop
-opaque «보험업법제4조제1항보험가입» : World → Entity → Prop
 opaque «보호/1» : World → Entity → Prop
 opaque «사업연도/1» : World → Entity → Prop
 opaque «사용료면제/1» : World → Entity → Prop
@@ -128,6 +126,12 @@ opaque «한국장학재단» : World → Entity → Prop
 opaque «행사» : World → Entity → Entity → Prop
 opaque «회계감사받다/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□보험가입» : Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□지원» : Quantity.Value → World → Entity → Prop
+
+opaque «민법제5조동의» : World → Entity → Entity → Prop
+
 opaque «목적선언» : World → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
@@ -163,8 +167,6 @@ opaque «거치이자납부» : World → Entity → Prop
 opaque «기대출상환» : World → Entity → Prop
 
 opaque «주채무자상환청구» : World → Entity → Prop
-
-opaque «제2조제1호나목지원» : World → Entity → Prop
 
 opaque «신용보증대출수혜» : World → Entity → Entity → Prop
 
@@ -241,12 +243,6 @@ opaque «임기만료» : World → Entity → Prop
 opaque «공공기관운영법» : World → Entity → Prop
 
 opaque «임원추천위원회» : World → Entity → Entity → Prop
-
-opaque «3명이내» : World → Entity → Prop
-
-opaque «1명» : World → Entity → Prop
-
-opaque «15명이내» : World → Entity → Prop
 
 opaque «이사장제외» : World → Entity → Entity → Prop
 
@@ -365,8 +361,6 @@ opaque «기부금» : World → Entity → Prop
 opaque «별도계정관리» : World → Entity → Entity → Prop
 
 opaque «기부금품» : World → Entity → Prop
-
-opaque «제16조사업» : World → Entity → Prop
 
 opaque «사업계획서» : World → Entity → Prop
 
@@ -782,8 +776,6 @@ opaque «미성년자» : World → Entity → Prop
 
 opaque «법정대리인» : World → Entity → Entity → Prop
 
-opaque «민법제5조동의» : World → Entity → Entity → Prop
-
 opaque «대출사실» : World → Entity → Prop
 
 opaque «심의위원회» : World → Entity → Prop
@@ -1144,7 +1136,7 @@ def «신용정보» : World → Entity → Prop :=
 
 --| 한국장학재단 설립 등에 관한 법률 · L010909.A50.P2.I14 · 정의 «보험정보»
 def «보험정보» : World → Entity → Prop :=
-  fun w c => ((«보험업법제4조제1항보험가입» w c) ∧ ((«보험료납부» w c) ∨ («대통령령자료» w c)))
+  fun w c => ((«□보험가입» (.ref "L001532.A4.P1") w c) ∧ ((«보험료납부» w c) ∨ («대통령령자료» w c)))
 
 --| 한국장학재단 설립 등에 관한 법률 · L010909.A50_5.P2 · 정의 «전자시스템»
 def «전자시스템» : World → Entity → Prop :=
@@ -1282,7 +1274,7 @@ def A3.N1 : NormB (Entity) :=
     --| 행위: 대학생 (고등교육기관에 재학(입학 또는 복학 예정 포함)하는 학생(대학원생 포함))
     act := fun w x => («대학생» w x)
     --| 면제: 제2조제1호나목지원 (x 는 제2조제1호나목에 따른 학자금 지원(학업장려금 등 위탁지급))
-    exempt := fun w x => («제2조제1호나목지원» w x) }
+    exempt := fun w x => («□지원» (.ref "L010909.A2.I1.S2") w x) }
 
 --| 한국장학재단 설립 등에 관한 법률 · L010909.A3.P2 · 규범 N2 (declaration)
 --| 제1항 본문에도 불구하고 신용보증으로 학자금대출을 받을 수 있는 대학생
@@ -1380,7 +1372,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 15명이내 (x 는 15명 이내의 이사 집합), 1명 (x 는 1명의 감사 집합), 이사 (x 는 법인 y 의 이사), 감사 (x 는 법인·회사 y 의 감사)
-    act := fun w (x, y) => (∃ e : Entity, (∃ b : Entity, ((«15명이내» w b) ∧ (∃ c : Entity, ((«1명» w c) ∧ («이사» w y x) ∧ («감사» w y x) ∧ Sym.«대상» w e y))))) }
+    act := fun w (x, y) => (∃ e : Entity, (∃ b : Entity, ((Quantity.denotes w b (.bound .le (.count 15 "명"))) ∧ (∃ c : Entity, ((Quantity.denotes w c (.count 1 "명")) ∧ («이사» w y x) ∧ («감사» w y x) ∧ Sym.«대상» w e y))))) }
 
 --| 한국장학재단 설립 등에 관한 법률 · L010909.A9.P2 · 규범 N2 (obligation)
 --| 대통령 임명의 전제로 교육부장관이 제청한다는 절차 규정
@@ -1576,7 +1568,7 @@ def A20.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 재단 (x 는 한국장학재단)
     subject := fun w (x, g, s) => («재단» w x)
     --| 조건: 제16조사업 (x 는 제16조제1항 각 호의 사업), 기부금품 (x 는 법인·단체 또는 개인 등이 기부하는 금품)
-    cond := fun w (x, g, s) => ((«제16조사업» w s) ∧ («기부금품» w g))
+    cond := fun w (x, g, s) => ((«□사업» (.ref "L010909.A16") w s) ∧ («기부금품» w g))
     --| 행위: 모집접수 (c 는 행위자 x 가 기부금품을 모집·접수하는 행위 e 의 내용)
     act := fun w (x, g, s) => (∃ e : Entity, ((«모집접수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e g ∧ Sym.«내용» w e s)) }
 
@@ -2105,7 +2097,7 @@ def A33.N5 : NormB (Entity) :=
     --| 주체: -
     subject := fun w k => True
     --| 조건: 구상채권 (x 는 재단이 보증채무를 금융회사등에 이행해 주채무를 소멸시킨 뒤 주채무자에게 상환 청구할 수 있는 권리)
-    cond := fun w k => ((«구상채권» w k) ∧ ¬ (∃ auto11 : Entity, ((«10년» w auto11) ∧ («행사» w k auto11))))
+    cond := fun w k => ((«구상채권» w k) ∧ ¬ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { years := 10 })) ∧ («행사» w k auto11))))
     --| 행위: 구상채권소멸시효완성 (구상채권이 10년간 행사되지 않아 소멸시효가 완성됨)
     act := fun w k => («구상채권소멸시효완성» w k) }
 
@@ -2974,7 +2966,8 @@ def A55_2.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A55_2.N1 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 한국장학재단 설립 등에 관한 법률 · L010909.A55_2.P2 · 형벌 (필수, 법원)
 def A55_2.P2 : SanctionB :=
@@ -2984,7 +2977,8 @@ def A55_2.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A55_2.N2 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 한국장학재단 설립 등에 관한 법률 · L010909.A55 · 간주 «공무원»
 def A55 : Deeming :=

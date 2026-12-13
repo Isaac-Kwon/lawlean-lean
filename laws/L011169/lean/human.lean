@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011169
 open Lawlean Lawlean.Sym
 
-opaque «1회한정» : World → Entity → Prop
-opaque «2014년6월30일» : World → Entity → Prop
-opaque «60일후» : World → Entity → Prop
 opaque «각하결정» : World → Entity → Prop
 opaque «감정인/1» : World → Entity → Prop
 opaque «같은순위» : World → Entity → Entity → Prop
@@ -42,7 +39,6 @@ opaque «서면» : World → Entity → Prop
 opaque «수11» : World → Entity → Prop
 opaque «수2» : World → Entity → Prop
 opaque «수30» : World → Entity → Prop
-opaque «수령일부터60일이내» : World → Entity → Prop
 opaque «시간내» : World → Entity → Entity → Prop
 opaque «신청서제출» : World → Entity → Prop
 opaque «신청인/1» : World → Entity → Prop
@@ -66,7 +62,6 @@ opaque «재적위원과반수찬성/1» : World → Entity → Prop
 opaque «재조사/1» : World → Entity → Prop
 opaque «재조사신청/1» : World → Entity → Prop
 opaque «접수» : World → Entity → Entity → Entity → Entity → Prop
-opaque «제1항순위» : World → Entity → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제출발견/1» : World → Entity → Prop
 opaque «조사» : World → Entity → Entity → Prop
@@ -87,6 +82,13 @@ opaque «필요하다고인정» : World → Entity → Entity → Prop
 opaque «행방불명» : World → Entity → Prop
 opaque «환수/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «회피/1» : World → Entity → Prop
+
+opaque «□각호해당» : Quantity.Value → World → Entity → Prop
+opaque «□순위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□한정» : Quantity.Value → World → Entity → Prop
+opaque «□후» : Quantity.Value → World → Entity → Prop
+opaque «수령일부터□» : Quantity.Value → World → Entity → Prop
+opaque «재적위원□찬성» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -346,8 +348,6 @@ opaque «의사반대» : World → Entity → Entity → Prop
 
 opaque «의결» : World → Entity → Entity → Prop
 
-opaque «재적위원3분의2찬성» : World → Entity → Prop
-
 opaque «여부판단» : World → Entity → Entity → Prop
 
 opaque «예비» : World → Entity → Prop
@@ -451,8 +451,6 @@ opaque «중대소명자료제출» : World → Entity → Entity → Prop
 opaque «각하» : World → Entity → Entity → Prop
 
 opaque «조사개시» : World → Entity → Prop
-
-opaque «제1항각호해당» : World → Entity → Prop
 
 opaque «조사결과해당» : World → Entity → Entity → Prop
 
@@ -778,7 +776,7 @@ def A3.N4 : NormB (Entity × Entity) :=
     --| 주체: 위원회 (위원회 (약칭 정의))
     subject := fun w (x, y) => («위원회» w x)
     --| 조건: 사망 (x 는 사망 (사건))
-    cond := fun w (x, y) => (¬ (∃ z : Entity, («제1항순위» w z y)) ∧ («사망» w y))
+    cond := fun w (x, y) => (¬ (∃ z : Entity, («□순위» (.ref "L011169.A3.P1") w z y)) ∧ («사망» w y))
     --| 행위: 근친연고자 (x 가 사망자 y 의 근친 또는 연고자로 위원회가 인정하는 자), 유골인수순위 (y 는 사망자 x 의 유골을 인수할 수 있는 유족의 순위(근친 또는 연고자))
     act := fun w (x, y) => (∃ w' : Entity, ((Sym.evaluative2 "근친 또는 연고자" "L011169.A3.P4" w w' y) ∧ («유골인수순위» w w' y))) }
 
@@ -1160,7 +1158,7 @@ def A15.N3 : NormB (Entity × Entity) :=
     --| 조건: 여부판단 (x 가 사정 k 에 해당하는지의 여부를 판단하는 것), 장애업무곤란 (x 에게 신체상 또는 정신상의 장애로 업무수행이 현저히 곤란하게 되거나 불가능하게 된 사정 k)
     cond := fun w (x, e) => ((«여부판단» w e x) ∧ («장애업무곤란» w x e))
     --| 행위: 의결 (사건 e 에서 위원회가 x 에 관해 의결하는 것), 재적위원3분의2찬성 (e 가 재적위원 3분의 2 이상의 찬성으로 이루어진 의결)
-    act := fun w (x, e) => ((«의결» w e x) ∧ («재적위원3분의2찬성» w e)) }
+    act := fun w (x, e) => ((«의결» w e x) ∧ («재적위원□찬성» (.ratio (mkRat 2 3)) w e)) }
 
 --| 대일항쟁기 강제동원 피해조사 및 국외강제동원 희생자 등 지원에 관한 특별법 · L011169.A16.P1 · 규범 N1 (prohibition)
 --| 결격사유 각 호 중 하나에 해당하는 사람은 위원이 될 수 없음
@@ -1396,7 +1394,7 @@ def A22.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원회 (위원회 (약칭 정의))
     subject := fun w (x, i, k) => («위원회» w x)
     --| 조건: 조사개시 (위원회가 신고 또는 신청 i 에 대하여 조사를 개시함), 제1항각호해당 (신고 또는 신청 i 가 제22조제1항 각 호 중 어느 하나에 해당함)
-    cond := fun w (x, i, k) => ((«조사개시» w i) ∧ («제1항각호해당» w i))
+    cond := fun w (x, i, k) => ((«조사개시» w i) ∧ («□각호해당» (.ref "L011169.A22.P1") w i))
     --| 행위: 각하 (위원회가 신고 또는 신청 i 를 조사하지 아니하고 각하함 (k 는 각하 사건))
     act := fun w (x, i, k) => («각하» w k i) }
 
@@ -1521,9 +1519,9 @@ def A27.N2 : NormB (Entity × Entity) :=
     --| 조건: 위로금등지급신청 (x 가 위로금등 y 의 지급을 신청한다)
     cond := fun w (x, e) => («위로금등지급신청» w e x)
     --| 행위: 신청기한 (x 는 2014년 6월 30일 이내의 신청 기한)
-    act := fun w (x, e) => ((«신청기한» w e) ∧ (∃ auto6 : Entity, ((«2014년6월30일» w auto6) ∧ («이내» w e auto6))))
+    act := fun w (x, e) => ((«신청기한» w e) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.date ⟨2014, 6, 30⟩)) ∧ («이내» w e auto6))))
     --| 면제: 위원회조사중 (위원회가 피해자 및 유족에 관하여 조사 중인 경우), 결정서정본수령 (x 가 결정서 정본 y 를 받은 날)
-    exempt := fun w (x, e) => (∃ b : Entity, ((OT.evaluative "위원회가 피해자 및 유족에 관하여 조사 중인 경우" "L011169.A27.P2" w b) ∧ (∃ d : Entity, ((«결정서정본수령» w d x) ∧ (∃ auto7 : Entity, ((«60일후» w auto7) ∧ («이내» w e auto7))))))) }
+    exempt := fun w (x, e) => (∃ b : Entity, ((OT.evaluative "위원회가 피해자 및 유족에 관하여 조사 중인 경우" "L011169.A27.P2" w b) ∧ (∃ d : Entity, ((«결정서정본수령» w d x) ∧ (∃ auto7 : Entity, ((«□후» (.period { days := 60 }) w auto7) ∧ («이내» w e auto7))))))) }
 
 --| 대일항쟁기 강제동원 피해조사 및 국외강제동원 희생자 등 지원에 관한 특별법 · L011169.A27.P3 · 규범 N3 (power)
 def A27.N3 : NormB (Entity × Entity) :=
@@ -1603,7 +1601,7 @@ def A29.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k, e) => («결정서를받은사람» w x)
     --| 조건: 이의 (x 가 결정서 내용 c 에 이의를 가짐)
-    cond := fun w (x, k, e) => ((«결정서수령» w x k) ∧ («이의» w x k) ∧ («수령일부터60일이내» w x))
+    cond := fun w (x, k, e) => ((«결정서수령» w x k) ∧ («이의» w x k) ∧ («수령일부터□» (.bound .le (.period { days := 60 })) w x))
     --| 행위: 재심의신청 (e 는 위원회에 대한 서면 재심의신청 사건), 위원회 (위원회 (약칭 정의))
     act := fun w (x, k, e) => (∃ e : Entity, ((«재심의신청» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«위원회» w auto9) ∧ Sym.«상대방» w e auto9)) ∧ Sym.«대상» w e k ∧ (∃ auto10 : Entity, ((«서면» w auto10) ∧ («방식» w e auto10))))) }
 
@@ -1620,7 +1618,7 @@ def A29.N6 : NormB (Entity × Entity × Entity) :=
     --| 면제: 정당한사유 (정당한 사유)
     exempt := fun w (x, k, e) => ((OT.evaluative "정당한 사유" "L011169.A29.P6" w k) ∧ («기간내결정불능» w k))
     --| 대체 이행: 정당한사유 (정당한 사유), 재심의기간연장 (사건 e 에서 재심의 결정기간을 일수 c 만큼 연장함)
-    alt := fun w (x, k, e) => ((OT.evaluative "정당한 사유" "L011169.A29.P6" w k) ∧ (∃ e2 : Entity, ((∃ auto11 : Entity, ((«수30» w auto11) ∧ («재심의기간연장» w e2 auto11))) ∧ Sym.«행위자» w e2 x ∧ («1회한정» w e2)))) }
+    alt := fun w (x, k, e) => ((OT.evaluative "정당한 사유" "L011169.A29.P6" w k) ∧ (∃ e2 : Entity, ((∃ auto11 : Entity, ((«수30» w auto11) ∧ («재심의기간연장» w e2 auto11))) ∧ Sym.«행위자» w e2 x ∧ («□한정» (.count 1 "회") w e2)))) }
 
 --| 대일항쟁기 강제동원 피해조사 및 국외강제동원 희생자 등 지원에 관한 특별법 · L011169.A30.P1 · 규범 N1 (obligation)
 def A30.N1 : NormB (Entity × Entity × Entity) :=

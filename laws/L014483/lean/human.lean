@@ -7,16 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014483
 open Lawlean Lawlean.Sym
 
-opaque «10일이내» : World → Entity → Prop
-opaque «1년» : World → Entity → Prop
-opaque «20일» : World → Entity → Prop
-opaque «20일이내» : World → Entity → Prop
-opaque «2척이상선박한무리» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
-opaque «30일이내» : World → Entity → Prop
-opaque «45일» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
-opaque «6개월» : World → Entity → Prop
 opaque «감독/3» : World → Entity → Entity → Entity → Prop
 opaque «거짓등록» : World → Entity → Prop
 opaque «검토/1» : World → Entity → Prop
@@ -36,13 +26,11 @@ opaque «구역설정/1» : World → Entity → Prop
 opaque «국가기관의장또는지방자치단체의장» : World → Entity → Prop
 opaque «국세강제징수예/3» : World → Entity → Entity → Entity → Prop
 opaque «근접불가피» : World → Entity → Entity → Prop
-opaque «기간3개월이내» : World → Entity → Prop
 opaque «기관정지» : World → Entity → Prop
 opaque «기적신호/1» : World → Entity → Prop
 opaque «기한/3» : World → Entity → Entity → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Prop
 opaque «긴급구조요청/2» : World → Entity → Entity → Prop
-opaque «길이7미터미만의범선» : World → Entity → Prop
 opaque «길이같음» : World → Entity → Entity → Prop
 opaque «끌고있는선박» : World → Entity → Prop
 opaque «끌고있음» : World → Entity → Entity → Prop
@@ -187,16 +175,12 @@ opaque «적용/1» : World → Entity → Prop
 opaque «적정확인/3» : World → Entity → Entity → Entity → Prop
 opaque «전문가» : World → Entity → Prop
 opaque «전문가또는전문기관» : World → Entity → Prop
-opaque «절1조치» : World → Entity → Prop
 opaque «점검/1» : World → Entity → Prop
 opaque «정박/2» : World → Entity → Entity → Prop
 opaque «정박어로작업» : World → Entity → Prop
 opaque «정부대행기관이인증심사를대행» : World → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
 opaque «정횡앞» : World → Entity → Entity → Prop
-opaque «제1호사유» : World → Entity → Prop
-opaque «제4항피항동작침로변경» : World → Entity → Entity → Prop
-opaque «제6항제7항에따른» : World → Entity → Prop
 opaque «제거/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출/3» : World → Entity → Entity → Entity → Prop
@@ -279,6 +263,27 @@ opaque «확인» : World → Entity → Prop
 opaque «효력정지/1» : World → Entity → Prop
 opaque «후진» : World → Entity → Prop
 opaque «흰색휴대용전등» : World → Entity → Prop
+
+opaque «□□에따른» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□□적용» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□거리두기» : Quantity.Value → World → Entity → Prop
+opaque «□경과» : Quantity.Value → World → Entity → Prop
+opaque «□등화» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□선박한무리» : Quantity.Value → World → Entity → Prop
+opaque «□외이의신청사항» : Quantity.Value → World → Entity → Prop
+opaque «□의무이행고용» : Quantity.Value → World → Entity → Prop
+opaque «□피항동작침로변경» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «길이□» : Quantity.Value → World → Entity → Prop
+opaque «길이□의범선» : Quantity.Value → World → Entity → Prop
+opaque «매달□» : Quantity.Value → World → Entity → Prop
+opaque «붉은전주등□수직» : Quantity.Value → World → Entity → Prop
+opaque «원통형형상물□» : Quantity.Value → World → Entity → Prop
+opaque «장음□응답» : Quantity.Value → World → Entity → Entity → Prop
+opaque «절□치» : Quantity.Value → World → Entity → Prop
+opaque «제74제75□경우» : Quantity.Value → World → Entity → Prop
+opaque «처분후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «안전관리체계규정» : World → Entity → Entity → Prop
 
@@ -486,8 +491,6 @@ opaque «시운전금지해역» : World → Entity → Prop
 
 opaque «해양사고» : World → Entity → Prop
 
-opaque «길이100미터이상» : World → Entity → Prop
-
 opaque «시운전범위정함» : World → Entity → Entity → Prop
 def «시운전범위정함».delegated : Delegated Unit :=
   { src := "L014483.A12.P2", instrument := "대통령령", what := "시운전금지해역의 범위" }
@@ -572,8 +575,6 @@ opaque «이행시한내» : World → Entity → Entity → Prop
 
 opaque «명령부과대상» : World → Entity → Prop
 
-opaque «매달3천만원이하» : World → Entity → Prop
-
 opaque «이행강제금뜻문서고지» : World → Entity → Entity → Prop
 
 opaque «문서기재사항» : World → Entity → Entity → Prop
@@ -657,8 +658,6 @@ opaque «제출받음» : World → Entity → Entity → Entity → Prop
 opaque «제출받은날» : World → Entity → Entity → Prop
 
 opaque «통지불능사유» : World → Entity → Entity → Prop
-
-opaque «제13조제2항» : World → Entity → Prop
 
 opaque «경유» : World → Entity → Entity → Prop
 
@@ -758,8 +757,6 @@ opaque «집행유예선고» : World → Entity → Prop
 
 opaque «유예기간중» : World → Entity → Prop
 
-opaque «등록취소경과2년» : World → Entity → Prop
-
 opaque «대표자» : World → Entity → Entity → Prop
 
 opaque «승계자» : World → Entity → Prop
@@ -785,8 +782,6 @@ opaque «사업» : World → Entity → Prop
 opaque «처분하다» : World → Entity → Entity → Prop
 
 opaque «영업정지명령» : World → Entity → Entity → Entity → Prop
-
-opaque «정지기간6개월이내» : World → Entity → Prop
 
 opaque «안전진단기준위반» : World → Entity → Prop
 
@@ -837,10 +832,6 @@ opaque «의뢰인» : World → Entity → Entity → Prop
 opaque «통지» : World → Entity → Entity → Entity → Prop
 
 opaque «계약해지» : World → Entity → Entity → Prop
-
-opaque «처분후30일내» : World → Entity → Entity → Prop
-
-opaque «처분후10일내» : World → Entity → Entity → Prop
 
 opaque «관할» : World → Entity → Entity → Prop
 
@@ -1035,8 +1026,6 @@ opaque «해원» : World → Entity → Entity → Prop
 opaque «변조» : World → Entity → Entity → Prop
 
 opaque «훼손» : World → Entity → Entity → Prop
-
-opaque «6개월이상경과» : World → Entity → Prop
 
 opaque «선장» : World → Entity → Entity → Prop
 
@@ -1358,8 +1347,6 @@ def «해양수산부장관정함절차».delegated : Delegated Unit :=
 
 opaque «행정기본법이의신청규정» : World → Entity → Prop
 
-opaque «제1항외이의신청사항» : World → Entity → Prop
-
 opaque «권리» : World → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
@@ -1480,8 +1467,6 @@ opaque «기준미달» : World → Entity → Prop
 
 opaque «위반행위» : World → Entity → Entity → Prop
 
-opaque «제49조위반» : World → Entity → Prop
-
 opaque «지도감독거부» : World → Entity → Prop
 
 opaque «개선명령불이행» : World → Entity → Prop
@@ -1562,8 +1547,6 @@ opaque «우선지원대상» : World → Entity → Entity → Prop
 
 opaque «자금지원» : World → Entity → Entity → Prop
 
-opaque «제47조의무이행고용» : World → Entity → Prop
-
 opaque «경계하기» : World → Entity → Entity → Prop
 
 opaque «충돌위험» : World → Entity → Entity → Prop
@@ -1575,10 +1558,6 @@ opaque «당시상황정지가능» : World → Entity → Entity → Prop
 opaque «안전속력결정사항» : World → Entity → Prop
 
 opaque «레이더사용» : World → Entity → Prop
-
-opaque «제1호» : World → Entity → Prop
-
-opaque «제6호» : World → Entity → Prop
 
 opaque «고려» : World → Entity → Entity → Prop
 
@@ -1736,8 +1715,6 @@ opaque «충분협력» : World → Entity → Entity → Prop
 
 opaque «진로피항의무» : World → Entity → Entity → Prop
 
-opaque «제2항제3항적용» : World → Entity → Prop
-
 opaque «어로에종사» : World → Entity → Prop
 
 opaque «조종불능» : World → Entity → Prop
@@ -1749,8 +1726,6 @@ opaque «흘수제약» : World → Entity → Prop
 opaque «항법정함» : World → Entity → Prop
 
 opaque «항법따름» : World → Entity → Entity → Prop
-
-opaque «제74제75제78조경우» : World → Entity → Prop
 
 opaque «진로회피» : World → Entity → Entity → Prop
 
@@ -1830,8 +1805,6 @@ def «등화기준».delegated : Delegated Unit :=
 
 opaque «마스트등» : World → Entity → Prop
 
-opaque «길이50미터미만» : World → Entity → Prop
-
 opaque «양색등» : World → Entity → Prop
 
 opaque «섬광등» : World → Entity → Prop
@@ -1886,10 +1859,6 @@ opaque «삼색등» : World → Entity → Prop
 
 opaque «전주등» : World → Entity → Prop
 
-opaque «길이20미터미만» : World → Entity → Prop
-
-opaque «길이7미터미만» : World → Entity → Prop
-
 opaque «노도선» : World → Entity → Prop
 
 opaque «기관사용» : World → Entity → Entity → Prop
@@ -1932,17 +1901,9 @@ opaque «잠수작업» : World → Entity → Prop
 
 opaque «크기상표시불능» : World → Entity → Prop
 
-opaque «길이12미터미만» : World → Entity → Prop
-
 opaque «정박중» : World → Entity → Prop
 
-opaque «제95조등화» : World → Entity → Entity → Prop
-
-opaque «제89조제1항등화» : World → Entity → Entity → Prop
-
 opaque «제2항제1호2호등화» : World → Entity → Entity → Prop
-
-opaque «제88조동력선등화» : World → Entity → Entity → Prop
 
 opaque «위험경고» : World → Entity → Prop
 
@@ -1958,10 +1919,6 @@ opaque «경고» : World → Entity → Prop
 
 opaque «흘수제약선» : World → Entity → Prop
 
-opaque «붉은전주등3개수직» : World → Entity → Prop
-
-opaque «원통형형상물1개» : World → Entity → Prop
-
 opaque «도선업무종사» : World → Entity → Prop
 
 opaque «도선선» : World → Entity → Prop
@@ -1969,8 +1926,6 @@ opaque «도선선» : World → Entity → Prop
 opaque «등화형상물표시» : World → Entity → Entity → Prop
 
 opaque «정박» : World → Entity → Prop
-
-opaque «제1호등화» : World → Entity → Entity → Prop
 
 opaque «현등쌍» : World → Entity → Prop
 
@@ -2003,10 +1958,6 @@ opaque «작업등» : World → Entity → Prop
 opaque «갑판조명» : World → Entity → Entity → Prop
 
 opaque «등화사용» : World → Entity → Entity → Prop
-
-opaque «제1항등화» : World → Entity → Entity → Prop
-
-opaque «제2항등화» : World → Entity → Entity → Prop
 
 opaque «수직» : World → Entity → Prop
 
@@ -2099,10 +2050,6 @@ opaque «의문신호» : World → Entity → Entity → Prop
 opaque «장음단음신호» : World → Entity → Entity → Prop
 
 opaque «좁은수로굽은부분접근» : World → Entity → Prop
-
-opaque «장음1회응답» : World → Entity → Entity → Prop
-
-opaque «100미터이상거리두기» : World → Entity → Prop
 
 opaque «둘이상기적갖춤» : World → Entity → Prop
 
@@ -2794,7 +2741,7 @@ def A12.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, s) => («누구든지» w x)
     --| 조건: 선박 (x 는 선박 (상법상: 상행위나 그 밖의 영리를 목적으로 항해에 사용하는 선박)), 길이100미터이상 (x 는 길이 100미터 이상의 선박), 시운전금지해역 (x 는 시운전금지해역)
-    cond := fun w (x, s) => ((«선박» w s) ∧ («길이100미터이상» w s) ∧ (∃ auto3 : Entity, ((«해» w auto3) ∧ («시운전금지해역» w auto3))) ∧ («해양사고방지목적» w x))
+    cond := fun w (x, s) => ((«선박» w s) ∧ («길이□» (.bound .ge (.amount (mkRat 100 1) "m")) w s) ∧ (∃ auto3 : Entity, ((«해» w auto3) ∧ («시운전금지해역» w auto3))) ∧ («해양사고방지목적» w x))
     --| 행위: 시운전 (x 는 시운전 행위(건조·개조·수리 후 시험운전))
     act := fun w (x, s) => ¬ (∃ e : Entity, ((«시운전» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s)) }
 
@@ -2951,7 +2898,7 @@ def A12_4.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 명령부과대상 (x 는 제12조의3제3항에 따른 명령을 받은 해상풍력발전사업자), 명령미이행 (x 가 이행 시한 내에 명령 y 를 이행하지 아니함), 이행시한내 (사건 a 가 이행 시한 내에 이루어짐 (c 는 명령의 시한))
     cond := fun w (x, y, a) => ((«명령부과대상» w y) ∧ («명령미이행» w y y) ∧ («이행시한내» w a y))
     --| 행위: 이행강제금부과 (x 가 y 에게 이행강제금을 부과함), 매달3천만원이하 (x 는 매달 3천만원 이하의 금액)
-    act := fun w (x, y, a) => (∃ e : Entity, ((«이행강제금부과» w e y) ∧ («매달3천만원이하» w y))) }
+    act := fun w (x, y, a) => (∃ e : Entity, ((«이행강제금부과» w e y) ∧ («매달□» (.bound .le (.money 30000000)) w y))) }
 
 --| 해상교통안전법 · L014483.A12_4.P2 · 규범 N2 (obligation)
 --| 제1항 부과 전에 미리 문서로 알림 (사전 통지 의무)
@@ -3106,7 +3053,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제출받음 (사건 e 에서 장관 y 가 사업자 x 로부터 문서 i 를 제출받음), 제출받은날 (사건 e 가 제출받은 날의 시점 t)
     cond := fun w (x, y, i) => (∃ t0 : Entity, (∃ e0 : Entity, ((«제출받음» w e0 x i) ∧ («제출받은날» w e0 t0))))
     --| 행위: 결정여부 (사건 e 에서 의견서 x 에 대해 안전진단서 제출 필요성 여부가 결정됨), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실)), 통보 (사건 e 에서 x 가 y 에게 적정성 확인 결과를 통보함), 사업자 (x 는 안전진단대상사업을 수행하려는 사업자)
-    act := fun w (x, y, i) => (∃ t0 : Entity, (∃ e c : Entity, ((«결정여부» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«30일» w auto16) ∧ («기한/3» w e t0 auto16))) ∧ (∃ f : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto17 : Entity, ((«사업자» w auto17) ∧ Sym.«상대방» w f auto17)) ∧ Sym.«내용» w f c))))) }
+    act := fun w (x, y, i) => (∃ t0 : Entity, (∃ e c : Entity, ((«결정여부» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.period { days := 30 })) ∧ («기한/3» w e t0 auto16))) ∧ (∃ f : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto17 : Entity, ((«사업자» w auto17) ∧ Sym.«상대방» w f auto17)) ∧ Sym.«내용» w f c))))) }
 
 --| 해상교통안전법 · L014483.A14.P3 · 규범 N4 (obligation)
 --| 제2항 통보가 있는 경우에 한함
@@ -3129,7 +3076,7 @@ def A14.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제출받음 (사건 e 에서 장관 y 가 사업자 x 로부터 문서 i 를 제출받음), 제출받은날 (사건 e 가 제출받은 날의 시점 t)
     cond := fun w (x, i, t1) => (∃ e0 : Entity, ((«제출받음» w e0 x i) ∧ («제출받은날» w e0 t1)))
     --| 행위: 검토 (사건 e 에서 x 가 안전진단서 i 를 검토함), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실)), 통보 (사건 e 에서 x 가 y 에게 적정성 확인 결과를 통보함), 사업자 (x 는 안전진단대상사업을 수행하려는 사업자), 검토의견 (x 는 안전진단서에 대한 검토의견)
-    act := fun w (x, i, t1) => (∃ e c : Entity, ((«검토/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto20 : Entity, ((«45일» w auto20) ∧ («기한/3» w e t1 auto20))) ∧ (∃ f : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto21 : Entity, ((«사업자» w auto21) ∧ Sym.«상대방» w f auto21)) ∧ (∃ auto22 : Entity, ((«검토의견» w auto22) ∧ Sym.«내용» w f auto22)))))) }
+    act := fun w (x, i, t1) => (∃ e c : Entity, ((«검토/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.period { days := 45 })) ∧ («기한/3» w e t1 auto20))) ∧ (∃ f : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto21 : Entity, ((«사업자» w auto21) ∧ Sym.«상대방» w f auto21)) ∧ (∃ auto22 : Entity, ((«검토의견» w auto22) ∧ Sym.«내용» w f auto22)))))) }
 
 --| 해상교통안전법 · L014483.A15.P1 · 규범 N1 (permission)
 def A15.N1 : NormB (Entity × Entity) :=
@@ -3152,7 +3099,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통보받음 (사건 e 에서 x 가 y 에게서 c 를 통보받았다), 검토의견 (x 는 안전진단서에 대한 검토의견), 이의있음 (x 는 y(검토의견)에 이의가 있다)
     cond := fun w (x, i, a) => ((∃ auto24 : Entity, ((«검토의견» w auto24) ∧ («통보받음» w a x auto24))) ∧ (∃ auto25 : Entity, ((«검토의견» w auto25) ∧ («이의있음» w x auto25))))
     --| 행위: 처분기관 (x 는 허가등의 권한을 가진 행정기관), 제출 (사건 e 에서 x 가 y 에게 관리계획을 제출함)
-    act := fun w (x, i, a) => (∃ b : Entity, ((«처분기관» w b) ∧ (∃ auto26 : Entity, ((«이의신청서» w auto26) ∧ («제출/3» w a x auto26))) ∧ Sym.«상대방» w a b ∧ (∃ auto27 : Entity, ((«30일» w auto27) ∧ («기한내» w a auto27)))))
+    act := fun w (x, i, a) => (∃ b : Entity, ((«처분기관» w b) ∧ (∃ auto26 : Entity, ((«이의신청서» w auto26) ∧ («제출/3» w a x auto26))) ∧ Sym.«상대방» w a b ∧ (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.period { days := 30 })) ∧ («기한내» w a auto27)))))
     --| 면제: 부득이사정 (천재지변 등 부득이한 사정이 있을 때), 산입제외 (사건 e 에서 기간 c 를 제출기간에 산입하지 아니한다), 기간 (x 는 기간 (시점에서 시점까지))
     exempt := fun w (x, i, a) => ((OT.evaluative "천재지변 등 부득이한 사정이 있을 때" "L014483.A15.P1" w i) ∧ (∃ auto28 : Entity, ((«기간» w auto28) ∧ («산입제외» w a auto28)))) }
 
@@ -3166,7 +3113,7 @@ def A15.N3 : NormB (Entity × Entity) :=
     --| 조건: 이의신청 (사건 e 로 x 가 이의신청 행위를 함), 타당성검토 (사건 e 에서 x 가 y(이의신청 내용)의 타당성을 검토한다)
     cond := fun w (x, e) => (∃ y : Entity, (∃ n : Entity, ((«이의신청/3» w n y x) ∧ («타당성검토» w e n))))
     --| 행위: 처분기관 (x 는 허가등의 권한을 가진 행정기관), 통보 (사건 e 에서 x 가 y 에게 적정성 확인 결과를 통보함)
-    act := fun w (x, e) => (∃ b c : Entity, ((«처분기관» w b) ∧ («통보/4» w e x b c) ∧ (∃ auto29 : Entity, ((«20일» w auto29) ∧ («기한내» w e auto29))) ∧ («검토결과» w c)))
+    act := fun w (x, e) => (∃ b c : Entity, ((«처분기관» w b) ∧ («통보/4» w e x b c) ∧ (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.period { days := 20 })) ∧ («기한내» w e auto29))) ∧ («검토결과» w c)))
     --| 면제: 부득이사정 (천재지변 등 부득이한 사정이 있을 때), 연장 (사건 e 로 증서 i 의 유효기간을 연장함), 통보기간 (x 는 통보기간)
     exempt := fun w (x, e) => (∃ i : Entity, ((OT.evaluative "천재지변 등 부득이한 사정이 있을 때" "L014483.A15.P1" w i) ∧ (∃ auto30 : Entity, ((«통보기간» w auto30) ∧ («연장» w e auto30))))) }
 
@@ -3238,7 +3185,7 @@ def A17.N5 : NormB (Entity × Entity) :=
     --| 조건: 이의있음 (x 는 y(검토의견)에 이의가 있다)
     cond := fun w (x, e) => ((«검토의견통보받음» w x e) ∧ («이의있음/1» w x))
     --| 행위: 재협의요청 (x 가 y 에 재협의를 요청), 해양수산부장관 (x 는 해양수산부장관), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e) => (∃ f : Entity, ((«재협의요청/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto32 : Entity, ((«해양수산부장관» w auto32) ∧ Sym.«상대방» w f auto32)) ∧ (∃ auto33 : Entity, ((«30일이내» w auto33) ∧ («기한» w f auto33)))))
+    act := fun w (x, e) => (∃ f : Entity, ((«재협의요청/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto32 : Entity, ((«해양수산부장관» w auto32) ∧ Sym.«상대방» w f auto32)) ∧ (∃ auto33 : Entity, ((Quantity.denotes w auto33 (.bound .le (.period { days := 30 }))) ∧ («기한» w f auto33)))))
     --| 면제: -
     exempt := fun w (x, e) => ¬ True }
 
@@ -3251,9 +3198,9 @@ def A17.N6 : NormB (Entity × Entity) :=
     --| 조건: 재협의요청 (x 가 y 에 재협의를 요청)
     cond := fun w (x, e) => (∃ e : Entity, ((«재협의요청/1» w e) ∧ Sym.«상대방» w e x))
     --| 행위: 통보 (사건 e 에서 x 가 y 에게 적정성 확인 결과를 통보함), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e) => (∃ f c : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«내용» w f c ∧ («검토결과» w c) ∧ (∃ auto34 : Entity, ((«20일이내» w auto34) ∧ («기한» w f auto34)))))
+    act := fun w (x, e) => (∃ f c : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«내용» w f c ∧ («검토결과» w c) ∧ (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.bound .le (.period { days := 20 }))) ∧ («기한» w f auto34)))))
     --| 면제: 부득이사정 (천재지변 등 부득이한 사정이 있을 때), 통보기간연장 (사건 e 로 통보기간 연장 (10일 이내 범위))
-    exempt := fun w (x, e) => (∃ b : Entity, ((OT.evaluative "천재지변 등 부득이한 사정이 있을 때" "L014483.A15.P1" w b) ∧ (∃ auto35 : Entity, ((«10일이내» w auto35) ∧ («통보기간연장» w e auto35))))) }
+    exempt := fun w (x, e) => (∃ b : Entity, ((OT.evaluative "천재지변 등 부득이한 사정이 있을 때" "L014483.A15.P1" w b) ∧ (∃ auto35 : Entity, ((Quantity.denotes w auto35 (.bound .le (.period { days := 10 }))) ∧ («통보기간연장» w e auto35))))) }
 
 --| 해상교통안전법 · L014483.A17.P5 · 규범 N7 (obligation)
 def A17.N7 : NormB (Entity) :=
@@ -3320,7 +3267,7 @@ def A17.N12 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («국가기관의장또는지방자치단체의장» w x)
     --| 조건: 요청 (사건 e 에서 주체 x 가 기관 y 에게 처분 i 를 요청함)
-    cond := fun w x => (∃ e : Entity, ((«요청/1» w e) ∧ Sym.«상대방» w e x ∧ («제6항제7항에따른» w e)))
+    cond := fun w x => (∃ e : Entity, ((«요청/1» w e) ∧ Sym.«상대방» w e x ∧ («□□에따른» (.ref "L014483.A17.P6") (.ref "L014483.A17.P7") w e)))
     --| 행위: 따름 (x 가 항법 y 를 따름), 특별한사유 (특별한 사유)
     act := fun w x => (∃ e : Entity, ((«따름» w x e) ∨ (OT.evaluative "특별한 사유" "L014483.A17.P8" w x)))
     --| 면제: 특별한사유 (특별한 사유)
@@ -3469,7 +3416,7 @@ def A23.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 등록취소처분 (사건 e 로 x 가 y 의 등록을 취소하는 처분), 영업정지처분 (사건 e 로 x 가 y 의 영업을 정지하는 처분)
     cond := fun w (x, e, y, c) => ((«등록취소처분» w e x) ∨ («영업정지처분» w e x))
     --| 행위: 처분후10일내 (사건 e 가 처분을 받은 날부터 10일 이내), 통지 (사건 e 로 x 가 y 에게 c 를 알림), 의뢰인 (y 는 x 에게 해상교통안전진단을 의뢰한 자), 처분사실 (x 에 대해 처분 e 가 내려졌다는 사실 c)
-    act := fun w (x, e, y, c) => (∃ a : Entity, ((«처분후10일내» w a e) ∧ (∃ f : Entity, ((«통지/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f c ∧ («의뢰인» w y x) ∧ («처분사실» w c e))))) }
+    act := fun w (x, e, y, c) => (∃ a : Entity, ((«처분후□» (.bound .le (.period { days := 10 })) w a e) ∧ (∃ f : Entity, ((«통지/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f c ∧ («의뢰인» w y x) ∧ («처분사실» w c e))))) }
 
 --| 해상교통안전법 · L014483.A23.P4 · 규범 N4 (permission)
 --| 특별한 사유가 있는 경우를 제외하고, 통지 또는 처분 사실을 안 날부터 30일 이내에만 해지 가능
@@ -3481,7 +3428,7 @@ def A23.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 특별사유 (특별한 사유가 없으면), 통지 (사건 e 로 x 가 y 에게 c 를 알림), 처분사실 (x 에 대해 처분 e 가 내려졌다는 사실 c)
     cond := fun w (y, x, e, c) => (¬ (OT.evaluative "특별한 사유가 없으면" "L014483.A59.P3" w e) ∧ (∃ f : Entity, (((«통지/1» w f) ∧ Sym.«상대방» w f y ∧ Sym.«행위자» w f x) ∨ («처분사실» w c e))))
     --| 행위: 계약해지 (사건 e 로 x 가 계약 c 를 해지함), 처분후30일내 (사건 a 가 처분을 안 날부터 30일 이내)
-    act := fun w (y, x, e, c) => (∃ h : Entity, ((«계약해지/1» w h) ∧ Sym.«행위자» w h y ∧ Sym.«대상» w h c ∧ («처분후30일내» w h e))) }
+    act := fun w (y, x, e, c) => (∃ h : Entity, ((«계약해지/1» w h) ∧ Sym.«행위자» w h y ∧ Sym.«대상» w h c ∧ («처분후□» (.bound .le (.period { days := 30 })) w h e))) }
 
 --| 해상교통안전법 · L014483.A24.P1 · 규범 N1 (obligation)
 --| 제1호 항행장애물 요건(지장)과 제2호 요건(수역등 접촉위험)은 선택 요건; 원문 'or' 구조로 조건 확장 가능
@@ -3797,7 +3744,7 @@ def A35.N1 : NormB (Entity × Entity) :=
     --| 행위: 공개 (x 가 선박위치정보 y 를 공개한다)
     act := fun w (x, i) => (∃ e : Entity, ((«공개/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 보유권자 (x 는 선박위치정보 y 의 보유권자), 사용 (사건 e 로 선박 x 가 개체 y 를 사용한다), 조사관등요청 (사건 e 에서 x 가 해양사고 원인 조사를 위해 y 를 요청한다), 긴급구조요청 (사건 e 에서 x 가 급박한 위험 선박 또는 승선자 y 구조를 위해 정보를 요청한다), 공공업무요청 (사건 e 에서 x 가 소관 업무 수행을 위해 정보를 요청한다), 동의받음 (x 가 y 의 동의를 받았다), 6개월이상경과 (정보 x 는 6개월 이상 지난 것), 해양수산부령정함
-    exempt := fun w (x, i) => (((«보유권자» w x i) ∧ («사용» w x i)) ∨ (∃ y : Entity, («조사관등요청/2» w y i)) ∨ (∃ y : Entity, («긴급구조요청/2» w y i)) ∨ (∃ y : Entity, («공공업무요청/2» w y i)) ∨ («동의받음» w x i) ∨ ((«6개월이상경과» w i) ∧ («해양수산부령정함» w i))) }
+    exempt := fun w (x, i) => (((«보유권자» w x i) ∧ («사용» w x i)) ∨ (∃ y : Entity, («조사관등요청/2» w y i)) ∨ (∃ y : Entity, («긴급구조요청/2» w y i)) ∨ (∃ y : Entity, («공공업무요청/2» w y i)) ∨ («동의받음» w x i) ∨ ((«□경과» (.bound .ge (.period { months := 6 })) w i) ∧ («해양수산부령정함» w i))) }
 
 --| 해상교통안전법 · L014483.A35.P2 · 규범 N2 (prohibition)
 --| 원문 선박소유자·선장·해원을 주체 집합으로 묶음; 해원은 선박 i 에서 근무
@@ -3982,7 +3929,7 @@ def A42.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 요청 (사건 e 에서 주체 x 가 기관 y 에게 처분 i 를 요청함), 해양수산부장관 (x 는 해양수산부장관), 해기사면허 (x 는 「선박직원법」 제4조에 따른 해기사 면허), 취소 (x 는 취소의 의사표시)
     act := fun w (x, i, e) => (∃ e : Entity, ((«요청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto50 : Entity, ((«해양수산부장관» w auto50) ∧ Sym.«상대방» w e auto50)) ∧ (∃ auto51 : Entity, ((«해기사면허» w auto51) ∧ Sym.«대상» w e auto51)) ∧ (∃ auto52 : Entity, ((«취소» w auto52) ∧ Sym.«내용» w e auto52))))
     --| 대체 이행: 효력정지기간 (정지 기간 c 는 1년의 범위 안에 있음), 요청 (사건 e 에서 주체 x 가 기관 y 에게 처분 i 를 요청함)
-    alt := fun w (x, i, e) => (∃ c : Entity, ((∃ auto53 : Entity, ((«1년» w auto53) ∧ («효력정지기간» w c auto53))) ∧ («요청/1» w e) ∧ Sym.«내용» w e c)) }
+    alt := fun w (x, i, e) => (∃ c : Entity, ((∃ auto53 : Entity, ((Quantity.denotes w auto53 (.period { years := 1 })) ∧ («효력정지기간» w c auto53))) ∧ («요청/1» w e) ∧ Sym.«내용» w e c)) }
 
 --| 해상교통안전법 · L014483.A43.P1 · 규범 N1 (declaration)
 --| 병렬 1/2 — 선장과 선박소유자 중 누가 의무자인지는 원문상 병렬
@@ -4556,7 +4503,7 @@ def A51.N6 : NormB (Entity) :=
     --| 조건: 선박안전관리증서 (x 는 선박안전관리증서), 안전관리적합증서 (x 는 안전관리적합증서)
     cond := fun w i => ((«선박안전관리증서» w i) ∨ («안전관리적합증서» w i))
     --| 행위: 유효기간 (증서 i 의 유효기간 k)
-    act := fun w i => (∃ auto62 : Entity, ((«5년» w auto62) ∧ («유효기간» w i auto62))) }
+    act := fun w i => (∃ auto62 : Entity, ((Quantity.denotes w auto62 (.period { years := 5 })) ∧ («유효기간» w i auto62))) }
 
 --| 해상교통안전법 · L014483.A51.P4 · 규범 N7 (constitutive)
 def A51.N7 : NormB (Entity) :=
@@ -4567,7 +4514,7 @@ def A51.N7 : NormB (Entity) :=
     --| 조건: 임시안전관리적합증서 (x 는 임시안전관리적합증서), 임시선박안전관리증서 (x 는 임시선박안전관리증서)
     cond := fun w i => ((«임시안전관리적합증서» w i) ∨ («임시선박안전관리증서» w i))
     --| 행위: 유효기간 (증서 i 의 유효기간 k)
-    act := fun w i => ((∃ auto63 : Entity, ((«1년» w auto63) ∧ («유효기간» w i auto63))) ∨ (∃ auto64 : Entity, ((«6개월» w auto64) ∧ («유효기간» w i auto64)))) }
+    act := fun w i => ((∃ auto63 : Entity, ((Quantity.denotes w auto63 (.period { years := 1 })) ∧ («유효기간» w i auto63))) ∨ (∃ auto64 : Entity, ((Quantity.denotes w auto64 (.period { months := 6 })) ∧ («유효기간» w i auto64)))) }
 
 --| 해상교통안전법 · L014483.A51.P5 · 규범 N8 (permission)
 --| 해양수산부령에 따름 (규칙판정: delegation)
@@ -4621,7 +4568,7 @@ def A52.N2 : NormB (Entity) :=
   { src := "L014483.A52.P2"
     kind := .declaration
     --| 주체: 제1항외이의신청사항 (x 는 제1항에서 규정한 사항 외의 이의신청에 관한 사항)
-    subject := fun w x => («제1항외이의신청사항» w x)
+    subject := fun w x => («□외이의신청사항» (.ref "L014483.A52.P1") w x)
     --| 조건: -
     cond := fun w x => True
     --| 행위: 행정기본법이의신청규정 (「행정기본법」 제36조의 이의신청 규정)
@@ -4772,11 +4719,11 @@ def A59.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 해사안전우수사업자 (x 는 해사안전 우수사업자로 지정된 자), 위반행위 (x 가 행위 a 를 위반행위로 함 (arity 2))
     cond := fun w (x, y, a, k) => ((«해사안전우수사업자» w y) ∧ («위반사유» w y a) ∧ («위반행위» w y a))
     --| 행위: 지정취소 (사건 e 가 지정을 취소하는 행위 (arity 2)), 효력정지 (사건 e 로 증서 i 의 효력이 정지됨), 정지기간 (x 의 정지기간 y (6개월 이내))
-    act := fun w (x, y, a, k) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e : Entity, ((«효력정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («정지기간» w e k) ∧ («기간3개월이내» w k))))
+    act := fun w (x, y, a, k) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e : Entity, ((«효력정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («정지기간» w e k) ∧ («기간□» (.bound .le (.period { months := 3 })) w k))))
     --| 면제: -
-    exempt := fun w (x, y, a, k) => ¬ («제1호사유» w y)
+    exempt := fun w (x, y, a, k) => ¬ («□사유» (.ref "L014483.A59.P5.I1") w y)
     --| 대체 이행: 지정취소 (사건 e 가 지정을 취소하는 행위 (arity 2))
-    alt := fun w (x, y, a, k) => ((«제1호사유» w y) ∧ (∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))) }
+    alt := fun w (x, y, a, k) => ((«□사유» (.ref "L014483.A59.P5.I1") w y) ∧ (∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))) }
 
 --| 해상교통안전법 · L014483.A61.P1.I1 · 규범 N1 (power)
 def A61.N1 : NormB (Entity × Entity × Entity) :=
@@ -4930,7 +4877,7 @@ def A68.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, y, e) => («해양수산부장관» w x)
     --| 조건: 사업자 (x 는 안전진단대상사업을 수행하려는 사업자), 선박안전관리사고용 (x 는 선박안전관리사를 고용한 사업자 (선박소유자 등)), 제47조의무이행고용 (x 가 제47조제1항 의무를 이행하기 위하여 선박안전관리사를 고용하였다)
-    cond := fun w (x, y, e) => ((«사업자» w y) ∧ («선박안전관리사고용» w y) ∧ ¬ («제47조의무이행고용» w y))
+    cond := fun w (x, y, e) => ((«사업자» w y) ∧ («선박안전관리사고용» w y) ∧ ¬ («□의무이행고용» (.ref "L014483.A47") w y))
     --| 행위: 자금지원 (사건 e 로 x 가 y 에게 자금 등을 지원한다), 우선지원대상 (x 가 사업자 y 에 우선하여 자금 등 지원을 받을 자격이 있는 상대 (y 는 다른 사업자))
     act := fun w (x, y, e) => (∃ e : Entity, ((«자금지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («우선지원대상» w y y))) }
 
@@ -4982,7 +4929,7 @@ def A71.N2 : NormB (Entity × Entity) :=
     --| 행위: 고려 (x 가 사항 s 를 고려한다)
     act := fun w (x, s) => («고려» w x s)
     --| 대체 이행: 레이더사용 (x 는 레이더를 사용하고 있는 선박이다), 제1호 (b 는 제2항 제1호 사항(시계의 상태)이다), 제6호 (b 는 제2항 제6호 사항(선박의 흘수와 수심과의 관계)이다), 안전속력결정사항 (s 는 제1항 안전한 속력 결정 시 고려해야 할 사항이다)
-    alt := fun w (x, s) => ((«레이더사용» w x) ∧ (∃ b : Entity, (((«제1호» w b) ∨ («제6호» w b)) ∧ («안전속력결정사항» w b)))) }
+    alt := fun w (x, s) => ((«레이더사용» w x) ∧ (∃ b : Entity, (((Quantity.denotes w b (.ref "L014483.A71.P2.I1")) ∨ (Quantity.denotes w b (.ref "L014483.A71.P2.I6"))) ∧ («안전속력결정사항» w b)))) }
 
 --| 해상교통안전법 · L014483.A72.P1 · 규범 N1 (obligation)
 def A72.N1 : NormB (Entity × Entity) :=
@@ -5196,7 +5143,7 @@ def A74.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L014483.A74.P2"
     kind := .prohibition
     --| 주체: 길이20미터미만 (x 는 길이 20미터 미만인 선박), 범선 (x 는 범선이다)
-    subject := fun w (x, i, y) => ((«길이20미터미만» w x) ∨ («범선» w x))
+    subject := fun w (x, i, y) => ((«길이□» (.bound .lt (.amount (mkRat 20 1) "m")) w x) ∨ («범선» w x))
     --| 조건: 좁은수로등 (x 는 좁은 수로나 항로(좁은 수로등)), 안쪽안전항행 (선박 x 는 좁은 수로등 y 의 안쪽에서만 안전하게 항행할 수 있다), 선박 (x 는 선박 (상법상: 상행위나 그 밖의 영리를 목적으로 항해에 사용하는 선박))
     cond := fun w (x, i, y) => ((«좁은수로등» w i) ∧ («안쪽안전항행» w y i) ∧ («선박» w y))
     --| 행위: 통행방해 (x 가 y 의 통행을 방해함)
@@ -5480,7 +5427,7 @@ def A82.N5 : NormB (Entity × Entity) :=
   { src := "L014483.A82.P4"
     kind := .constitutive
     --| 주체: 제2항제3항적용 (x 는 제2항 및 제3항의 적용을 받는 선박이다), 선박 (x 는 선박 (상법상: 상행위나 그 밖의 영리를 목적으로 항해에 사용하는 선박))
-    subject := fun w (x, y) => (∃ b : Entity, ((«제2항제3항적용» w b) ∧ («선박» w x) ∧ Sym.«대상» w b x))
+    subject := fun w (x, y) => (∃ b : Entity, ((«□□적용» (.ref "L014483.A82.P2") (.ref "L014483.A82.P3") w b) ∧ («선박» w x) ∧ Sym.«대상» w b x))
     --| 조건: 피항선 (이 법에 따라 다른 선박의 진로를 피하여야 하는 선박)
     cond := fun w (x, y) => («피항선» w y)
     --| 행위: 진로피항의무 (x 가 y 의 진로를 피하여야 할 의무)
@@ -5493,7 +5440,7 @@ def A83.N1 : NormB (Entity × Entity) :=
     --| 주체: 항행중 (선박이 항행 중인 상태)
     subject := fun w (x, h) => («항행중» w x)
     --| 조건: 제74제75제78조경우 (x 는 제74조·제75조·제78조에 따른 경우이다), 항법정함 (항법 x 는 이 조에서 정하는 항법이다)
-    cond := fun w (x, h) => (¬ («제74제75제78조경우» w x) ∧ («항법정함» w h))
+    cond := fun w (x, h) => (¬ («제74제75□경우» (.ref "L014483.A78") w x) ∧ («항법정함» w h))
     --| 행위: 항법따름 (x 는 항법 y 에 따른다)
     act := fun w (x, h) => («항법따름» w x h) }
 
@@ -5626,7 +5573,7 @@ def A84.N4 : NormB (Entity × Entity) :=
     --| 주체: 선박 (x 는 선박 (상법상: 상행위나 그 밖의 영리를 목적으로 항해에 사용하는 선박))
     subject := fun w (x, i) => («선박» w x)
     --| 조건: 시계제한 (x 에 대하여 제한된 시계 상태)
-    cond := fun w (x, i) => ((«절1조치» w x) ∧ («시계제한» w i) ∧ («상황» w i))
+    cond := fun w (x, i) => ((«절□치» (.ref "L014483.A1") w x) ∧ («시계제한» w i) ∧ («상황» w i))
     --| 행위: 상황유의 (x 가 시계제한 당시 상황에 충분히 유의), 항행 (x 가 장소 y 를 항행함)
     act := fun w (x, i) => ((Sym.evaluative2 "충분히 유의" "L014483.A84.P3" w x i) ∧ («항행/1» w x)) }
 
@@ -5662,7 +5609,7 @@ def A84.N7 : NormB (Entity × Entity) :=
     --| 주체: 선박 (x 는 선박 (상법상: 상행위나 그 밖의 영리를 목적으로 항해에 사용하는 선박))
     subject := fun w (x, y) => («선박» w x)
     --| 조건: -
-    cond := fun w (x, y) => («제4항피항동작침로변경» w x y)
+    cond := fun w (x, y) => («□피항동작침로변경» (.ref "L014483.A84.P4") w x y)
     --| 행위: 침로변경 (사건 e 가 선박 x 의 침로 변경 행위)
     act := fun w (x, y) => ¬ («침로변경» w x y)
     --| 대체 이행: -
@@ -5819,7 +5766,7 @@ def A88.N4 : NormB (Entity × Entity) :=
   { src := "L014483.A88.P4"
     kind := .permission
     --| 주체: 길이12미터미만 (x 의 길이가 12미터 미만), 동력선 (x 는 동력선)
-    subject := fun w (x, i) => ((«길이12미터미만» w x) ∧ («동력선» w x))
+    subject := fun w (x, i) => ((«길이□» (.bound .lt (.amount (mkRat 12 1) "m")) w x) ∧ («동력선» w x))
     --| 조건: 전주등 (x 는 전주등)
     cond := fun w (x, i) => («전주등» w i)
     --| 행위: 표시 (x 가 사건 e 로 등화나 형상물 i 를 표시함)
@@ -5858,7 +5805,7 @@ def A88.N7 : NormB (Entity × Entity) :=
   { src := "L014483.A88.P6"
     kind := .permission
     --| 주체: 길이12미터미만 (x 의 길이가 12미터 미만), 동력선 (x 는 동력선), 중심선표시불능 (x 는 마스트등이나 흰색 전주등을 선수와 선미의 중심선상에 표시하는 것이 불가능한 상태)
-    subject := fun w (x, i) => ((«길이12미터미만» w x) ∧ («동력선» w x) ∧ («중심선표시불능» w x))
+    subject := fun w (x, i) => ((«길이□» (.bound .lt (.amount (mkRat 12 1) "m")) w x) ∧ («동력선» w x) ∧ («중심선표시불능» w x))
     --| 조건: 마스트등 (x 는 마스트등), 전주등 (x 는 전주등)
     cond := fun w (x, i) => ((«마스트등» w i) ∨ («전주등» w i))
     --| 행위: 표시 (x 가 사건 e 로 등화나 형상물 i 를 표시함)
@@ -5870,7 +5817,7 @@ def A88.N8 : NormB (Entity × Entity × Entity) :=
   { src := "L014483.A88.P6"
     kind := .obligation
     --| 주체: 길이12미터미만 (x 의 길이가 12미터 미만), 동력선 (x 는 동력선), 중심선표시불능 (x 는 마스트등이나 흰색 전주등을 선수와 선미의 중심선상에 표시하는 것이 불가능한 상태)
-    subject := fun w (x, i, e) => ((«길이12미터미만» w x) ∧ («동력선» w x) ∧ («중심선표시불능» w x))
+    subject := fun w (x, i, e) => ((«길이□» (.bound .lt (.amount (mkRat 12 1) "m")) w x) ∧ («동력선» w x) ∧ («중심선표시불능» w x))
     --| 조건: 현등 (x 는 현등), 등화결합 (사건 e 는 현등 1쌍을 1개의 등화로 결합하여 표시하는 행위)
     cond := fun w (x, i, e) => ((«현등» w i) ∧ («등화결합» w e i) ∧ Sym.«행위자» w e x)
     --| 행위: 표시 (x 가 사건 e 로 등화나 형상물 i 를 표시함)
@@ -5915,7 +5862,7 @@ def A89.N4 : NormB (Entity) :=
   { src := "L014483.A89.P4"
     kind := .obligation
     --| 주체: -
-    subject := fun w x => («2척이상선박한무리» w x)
+    subject := fun w x => («□선박한무리» (.bound .ge (.count 2 "척")) w x)
     --| 조건: -
     cond := fun w x => («밀려가거나옆에붙어끌려감» w x)
     --| 행위: 표시등화 (x 가 등화 c 를 표시한다)
@@ -5986,7 +5933,7 @@ def A90.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («항행중인범선» w x)
     --| 조건: 항행중 (선박이 항행 중인 상태), 범선 (x 는 범선이다), 길이20미터미만 (x 는 길이 20미터 미만인 선박), 삼색등 (x 는 삼색등)
-    cond := fun w (x, y) => ((«항행중» w x) ∧ («범선» w x) ∧ («길이20미터미만» w x) ∧ («삼색등» w y))
+    cond := fun w (x, y) => ((«항행중» w x) ∧ («범선» w x) ∧ («길이□» (.bound .lt (.amount (mkRat 20 1) "m")) w x) ∧ («삼색등» w y))
     --| 행위: 삼색등 (x 는 삼색등), 등화표시 (선박 x 가 등화 y 를 표시하고 있다)
     act := fun w (x, y) => (∃ y : Entity, ((«삼색등» w y) ∧ («등화표시» w x y))) }
 
@@ -6031,9 +5978,9 @@ def A90.N6 : NormB (Entity × Entity) :=
   { src := "L014483.A90.P4"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, y) => («길이7미터미만의범선» w x)
+    subject := fun w (x, y) => («길이□의범선» (.bound .lt (.amount (mkRat 7 1) "m")) w x)
     --| 조건: 항행중 (선박이 항행 중인 상태), 범선 (x 는 범선이다), 길이7미터미만 (x 는 길이 7미터 미만인 선박), 현등 (x 는 현등), 선미등 (x 는 선미등), 삼색등 (x 는 삼색등), 등화표시 (선박 x 가 등화 y 를 표시하고 있다)
-    cond := fun w (x, y) => ((«항행중» w x) ∧ («범선» w x) ∧ («길이7미터미만» w x) ∧ (∃ y : Entity, (((«현등» w y) ∨ («선미등» w y) ∨ («삼색등» w y)) ∧ («등화표시» w x y))))
+    cond := fun w (x, y) => ((«항행중» w x) ∧ («범선» w x) ∧ («길이□» (.bound .lt (.amount (mkRat 7 1) "m")) w x) ∧ (∃ y : Entity, (((«현등» w y) ∨ («선미등» w y) ∨ («삼색등» w y)) ∧ («등화표시» w x y))))
     --| 행위: 현등 (x 는 현등), 선미등 (x 는 선미등), 삼색등 (x 는 삼색등), 등화표시 (선박 x 가 등화 y 를 표시하고 있다)
     act := fun w (x, y) => (∀ y : Entity, (((«현등» w y) ∨ («선미등» w y) ∨ («삼색등» w y)) → («등화표시» w x y)))
     --| 면제: 등화표시불능 (x 는 등화를 표시하지 아니하는 경우에 해당한다), 즉시준비 (즉시)
@@ -6154,7 +6101,7 @@ def A92.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, i) => ¬ («진로이탈가능» w x)
     --| 행위: 표시 (x 가 사건 e 로 등화나 형상물 i 를 표시함), 제89조제1항등화 (사건 e 의 등화/형상물 i 는 제89조제1항에 따른 것), 제2항제1호2호등화 (사건 e 의 등화/형상물 i 는 제2항제1호·제2호에 따른 것)
-    act := fun w (x, e, i) => (∃ e : Entity, ((«표시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («제89조제1항등화» w e i) ∧ («제2항제1호2호등화» w e i))) }
+    act := fun w (x, e, i) => (∃ e : Entity, ((«표시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («□등화» (.ref "L014483.A89.P1") w e i) ∧ («제2항제1호2호등화» w e i))) }
 
 --| 해상교통안전법 · L014483.A92.P4 · 규범 N4 (obligation)
 def A92.N4 : NormB (Entity × Entity × Entity) :=
@@ -6229,7 +6176,7 @@ def A92.N10 : NormB (Entity × Entity × Entity) :=
   { src := "L014483.A92.P7"
     kind := .permission
     --| 주체: 길이12미터미만 (x 의 길이가 12미터 미만)
-    subject := fun w (x, e, i) => («길이12미터미만» w x)
+    subject := fun w (x, e, i) => («길이□» (.bound .lt (.amount (mkRat 12 1) "m")) w x)
     --| 조건: 잠수작업 (x 는 잠수작업에 종사 중)
     cond := fun w (x, e, i) => ¬ («잠수작업» w x)
     --| 행위: 표시할수있음 (x 가 사건 i 에 대해 등화·형상물 표시를 하지 않을 수 있음)
@@ -6247,7 +6194,7 @@ def A93.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 동력선 (x 는 동력선)
     cond := fun w (x, e, c) => («동력선» w x)
     --| 행위: 붉은전주등3개수직 (c 는 가장 잘 보이는 곳에 수직으로 표시되는 붉은색 전주등 3개이다), 표시 (x 가 사건 e 로 등화나 형상물 i 를 표시함), 원통형형상물1개 (c 는 원통형의 형상물 1개이다)
-    act := fun w (x, e, c) => (∃ c : Entity, (((«붉은전주등3개수직» w c) ∧ («표시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) ∨ ((«원통형형상물1개» w c) ∧ («표시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))) }
+    act := fun w (x, e, c) => (∃ c : Entity, (((«붉은전주등□수직» (.count 3 "개") w c) ∧ («표시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) ∨ ((«원통형형상물□» (.count 1 "개") w c) ∧ («표시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))) }
 
 --| 해상교통안전법 · L014483.A94.P1 · 규범 N1 (obligation)
 --| 각 호의 등화는 제1호 전주등, 항행 중 현등 1쌍·선미등, 정박 중 제95조 등화를 포함하며 i 가 어느 호에 해당하는지는 아래 조건으로 구분
@@ -6283,7 +6230,7 @@ def A95.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정박중 (x 는 정박 중)
     cond := fun w (x, i, k) => («정박중» w i)
     --| 행위: 등화표시 (선박 x 가 등화 y 를 표시하고 있다), 가장잘보임 (장소 c 가 가장 잘 보이는 곳), 등화 (x 는 등화(燈火)), 형상물 (x 는 형상물), 제1호등화 (i 는 마스트에 표시하는 제1호 등화(전주등)이다), 선미등화낮음 (등화 e 가 선미 부근이고 제1호 등화보다 낮은 위치에 있음), 둥근꼴형상물 (x 는 둥근꼴의 형상물)
-    act := fun w (x, i, k) => (∃ e : Entity, ((«등화표시/3» w e i k) ∧ («가장잘보임» w e i) ∧ ((«등화» w k) ∨ («형상물» w k)) ∧ ((«제1호등화» w k i) ∨ («선미등화낮음» w k i) ∨ («둥근꼴형상물» w k)))) }
+    act := fun w (x, i, k) => (∃ e : Entity, ((«등화표시/3» w e i k) ∧ («가장잘보임» w e i) ∧ ((«등화» w k) ∨ («형상물» w k)) ∧ ((«□등화» (.ref "L014483.A95.P1.I1") w k i) ∨ («선미등화낮음» w k i) ∨ («둥근꼴형상물» w k)))) }
 
 --| 해상교통안전법 · L014483.A95.P2 · 규범 N2 (permission)
 --| 제1항 등화를 대신하는 흰색 전주등 1개 표시
@@ -6293,7 +6240,7 @@ def A95.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 선박 (x 는 선박 (상법상: 상행위나 그 밖의 영리를 목적으로 항해에 사용하는 선박)), 길이50미만 (x 는 길이 50미터 미만인 선박)
     subject := fun w (x, i, k) => ((«선박» w x) ∧ («길이50미만» w x))
     --| 조건: 정박중 (x 는 정박 중), 제1항등화 (x 는 제1항에 따른 등화 (표시 대상 집합))
-    cond := fun w (x, i, k) => ((«정박중» w i) ∧ («제1항등화» w k i))
+    cond := fun w (x, i, k) => ((«정박중» w i) ∧ («□등화» (.ref "L014483.A95.P1") w k i))
     --| 행위: 등화표시 (선박 x 가 등화 y 를 표시하고 있다), 가장잘보임 (장소 c 가 가장 잘 보이는 곳), 전주등 (x 는 전주등), 흰색 (x 는 흰색), 등화 (x 는 등화(燈火))
     act := fun w (x, i, k) => (∃ e : Entity, ((«등화표시/3» w e i k) ∧ («가장잘보임» w e i) ∧ («전주등» w k) ∧ («흰색» w k) ∧ («등화» w k))) }
 
@@ -6321,7 +6268,7 @@ def A95.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 얹혀있음 (x 는 얹혀 있는 선박)
     cond := fun w (x, i, k) => («얹혀있음» w i)
     --| 행위: 등화표시 (선박 x 가 등화 y 를 표시하고 있다), 제1항등화 (x 는 제1항에 따른 등화 (표시 대상 집합)), 제2항등화 (x 는 제2항에 따른 등화)
-    act := fun w (x, i, k) => (∃ e : Entity, ((«등화표시/3» w e i k) ∧ ((«제1항등화» w k i) ∨ («제2항등화» w k i)))) }
+    act := fun w (x, i, k) => (∃ e : Entity, ((«등화표시/3» w e i k) ∧ ((«□등화» (.ref "L014483.A95.P1") w k i) ∨ («□등화» (.ref "L014483.A95.P2") w k i)))) }
 
 --| 해상교통안전법 · L014483.A95.P4 · 규범 N5 (obligation)
 --| 수직 붉은 전주등 2개 또는 수직 둥근꼴 형상물 3개 (병렬 2/2)
@@ -6345,7 +6292,7 @@ def A95.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 얹혀있음 (x 는 얹혀 있는 선박), 좁은수로등정박지부근 (장소 c 는 좁은 수로등 정박지 안 또는 그 부근), 통상항행수역아님 (장소 c 는 다른 선박이 통상적으로 항행하는 수역이 아닌 장소), 정박 (x 는 정박 중이다)
     cond := fun w (x, i, k) => (∃ c : Entity, ((«얹혀있음» w i) ∧ ((«좁은수로등정박지부근» w c i) ∨ («통상항행수역아님» w c)) ∧ («정박/2» w i c)))
     --| 행위: 등화표시 (선박 x 가 등화 y 를 표시하고 있다), 제1항등화 (x 는 제1항에 따른 등화 (표시 대상 집합)), 제2항등화 (x 는 제2항에 따른 등화)
-    act := fun w (x, i, k) => ¬ (∃ e : Entity, ((«등화표시/3» w e i k) ∧ ((«제1항등화» w k i) ∨ («제2항등화» w k i)))) }
+    act := fun w (x, i, k) => ¬ (∃ e : Entity, ((«등화표시/3» w e i k) ∧ ((«□등화» (.ref "L014483.A95.P1") w k i) ∨ («□등화» (.ref "L014483.A95.P2") w k i)))) }
 
 --| 해상교통안전법 · L014483.A95.P6 · 규범 N7 (permission)
 --| 제4항에 따른 등화·형상물 표시를 하지 않을 수 있음
@@ -6357,7 +6304,7 @@ def A95.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 얹혀있음 (x 는 얹혀 있는 선박)
     cond := fun w (x, i, k) => («얹혀있음» w i)
     --| 행위: 등화표시 (선박 x 가 등화 y 를 표시하고 있다), 제1항등화 (x 는 제1항에 따른 등화 (표시 대상 집합)), 제2항등화 (x 는 제2항에 따른 등화), 수직 (x 는 수직으로 배치된 것), 둥근꼴형상물 (x 는 둥근꼴의 형상물)
-    act := fun w (x, i, k) => ¬ (∃ e : Entity, ((«등화표시/3» w e i k) ∧ ((«제1항등화» w k i) ∨ («제2항등화» w k i)) ∧ ((«수직» w k) ∧ («둥근꼴형상물» w k)))) }
+    act := fun w (x, i, k) => ¬ (∃ e : Entity, ((«등화표시/3» w e i k) ∧ ((«□등화» (.ref "L014483.A95.P1") w k i) ∨ («□등화» (.ref "L014483.A95.P2") w k i)) ∧ ((«수직» w k) ∧ («둥근꼴형상물» w k)))) }
 
 --| 해상교통안전법 · L014483.A96 · 규범 N1 (obligation)
 --| 주체는 수상항공기 또는 수면비행선박; 표시불능 사유가 조건이고 대체 표시가 의무 내용. 'can be done as far as possible'은 규정유사 기호로 흡수.
@@ -6511,7 +6458,7 @@ def A99.N9 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 장음1회응답 (사건 e 는 선박 x 가 장음 1회 기적신호로 응답하는 행위이다)
-    act := fun w (x, e) => («장음1회응답» w e x) }
+    act := fun w (x, e) => («장음□응답» (.count 1 "회") w e x) }
 
 --| 해상교통안전법 · L014483.A99.P7 · 규범 N10 (obligation)
 def A99.N10 : NormB (Entity × Entity) :=
@@ -6520,7 +6467,7 @@ def A99.N10 : NormB (Entity × Entity) :=
     --| 주체: 둘이상기적갖춤 (선박 x 는 둘 이상의 기적을 갖추어 두고 있다)
     subject := fun w (x, e) => («둘이상기적갖춤» w x)
     --| 조건: 100미터이상거리두기 (선박 x 의 복수 기적 사이 거리가 100미터 이상이다)
-    cond := fun w (x, e) => («100미터이상거리두기» w x)
+    cond := fun w (x, e) => («□거리두기» (.bound .ge (.amount (mkRat 100 1) "m")) w x)
     --| 행위: 신호하나사용 (사건 e 는 선박 x 가 조종신호 또는 경고신호를 울릴 때 그 중 하나만을 사용하는 것이다)
     act := fun w (x, e) => («신호하나사용» w e x) }
 
@@ -7362,7 +7309,8 @@ def A112.N1 : SanctionB :=
     --| 부과 요건: 누설 (사건 e 가 비밀 c 를 타인에게 누설하는 행위이다), 비밀 (c 는 직무상 알게 된 비밀)
     trigger := fun w x => (∃ c : Entity, (∃ e : Entity, ((«누설/1» w e) ∧ Sym.«행위자» w e x ∧ («비밀» w c))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 해상교통안전법 · L014483.A115 · 벌금 (필수, 법원)
 def A115 : SanctionB :=
@@ -7382,7 +7330,8 @@ def A116.I1 : SanctionB :=
     --| 부과 요건: 명령위반 (x 가 제36조제1항의 명령을 위반함)
     trigger := fun w x => («명령위반» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 해상교통안전법 · L014483.A116.I2 · 벌금 (필수, 법원)
 def A116.I2 : SanctionB :=
@@ -7392,7 +7341,8 @@ def A116.I2 : SanctionB :=
     --| 부과 요건: 시정조치불이행 (x 가 제48조제4항 전단의 시정 등의 조치 요구를 하지 아니함)
     trigger := fun w x => («시정조치불이행» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 해상교통안전법 · L014483.A116.I3 · 벌금 (필수, 법원)
 def A116.I3 : SanctionB :=
@@ -7402,7 +7352,8 @@ def A116.I3 : SanctionB :=
     --| 부과 요건: 조치요구불응 (x 가 제48조제5항의 조치 요구에 응하지 아니함), 불이익처우 (x 가 y(안전관리책임자 또는 안전관리대행업자)에게 불이익한 처우를 함)
     trigger := fun w x => (∃ y : Entity, ((«조치요구불응» w x) ∨ («불이익처우» w x y)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 해상교통안전법 · L014483.A116.I4 · 벌금 (필수, 법원)
 def A116.I4 : SanctionB :=
@@ -7412,7 +7363,8 @@ def A116.I4 : SanctionB :=
     --| 부과 요건: 이행명령불이행 (x 가 제48조제6항의 이행명령에 따르지 아니함)
     trigger := fun w x => («이행명령불이행» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 해상교통안전법 · L014483.A116.I5 · 벌금 (필수, 법원)
 def A116.I5 : SanctionB :=
@@ -7422,7 +7374,8 @@ def A116.I5 : SanctionB :=
     --| 부과 요건: 변경선임불응 (x 가 제48조제7항의 변경선임 요구에 특별한 사정 없이 따르지 아니함)
     trigger := fun w x => («변경선임불응» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 해상교통안전법 · L014483 · 간주 «수리»
 def A20.P4 : Deeming :=

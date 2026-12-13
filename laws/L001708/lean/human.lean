@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001708
 open Lawlean Lawlean.Sym
 
-opaque «3개월이내» : World → Entity → Prop
-opaque «6개월이상법률사무종사» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개업/2» : World → Entity → Entity → Prop
 opaque «거부» : World → Entity → Prop
@@ -71,7 +69,6 @@ opaque «변협징계위원회결정» : World → Entity → Prop
 opaque «변협징계위원회예비위원» : World → Entity → Prop
 opaque «변협징계위원회위원» : World → Entity → Prop
 opaque «변호» : World → Entity → Entity → Prop
-opaque «변호사2명이상» : World → Entity → Prop
 opaque «변호사등» : World → Entity → Prop
 opaque «변호사업무/1» : World → Entity → Prop
 opaque «병원» : World → Entity → Prop
@@ -157,12 +154,6 @@ opaque «재청원/1» : World → Entity → Prop
 opaque «재청원인» : World → Entity → Prop
 opaque «전원» : World → Entity → Prop
 opaque «정함/3» : World → Entity → Entity → Entity → Prop
-opaque «제1항과» : World → Entity → Prop
-opaque «제1항규정/1» : World → Entity → Prop
-opaque «제2항규정/1» : World → Entity → Prop
-opaque «제49조제2항업무» : World → Entity → Prop
-opaque «제4조자격없음» : World → Entity → Prop
-opaque «제4호해당» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제시/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -225,6 +216,30 @@ opaque «회원/1» : World → Entity → Prop
 opaque «회의/1» : World → Entity → Prop
 opaque «회칙변경/2» : World → Entity → Entity → Prop
 opaque «효율적운영협력/1» : World → Entity → Prop
+
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□과» : Quantity.Value → World → Entity → Prop
+opaque «□규정» : Quantity.Value → World → Entity → Prop
+opaque «□법률사무종사» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사유해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□자격없음» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□책임» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «과태료□» : Quantity.Value → World → Entity → Prop
+opaque «구성원□동의□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «등기후□» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «매년□/1.1» : Quantity.Value → World → Entity → Prop
+opaque «변호사□» : Quantity.Value → World → Entity → Prop
+opaque «사업연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «자격취득후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «정직□» : Quantity.Value → World → Entity → Prop
+opaque «퇴직후□수임» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «기본권» : World → Entity → Prop
 
@@ -366,8 +381,6 @@ opaque «호선» : World → Entity → Entity → Prop
 
 opaque «직무대행» : World → Entity → Entity → Prop
 
-opaque «임기2년» : World → Entity → Prop
-
 opaque «사실조회요구» : World → Entity → Entity → Prop
 
 opaque «자료제출요구» : World → Entity → Entity → Prop
@@ -430,21 +443,15 @@ opaque «등록취소신청있음» : World → Entity → Prop
 
 opaque «등록취소명령있음» : World → Entity → Prop
 
-opaque «제8조사유해당» : World → Entity → Entity → Prop
-
 opaque «등록심사위원회의결» : World → Entity → Entity → Prop
 
 opaque «등록금지기간정함» : World → Entity → Entity → Prop
 
 opaque «사유명시통지» : World → Entity → Entity → Entity → Prop
 
-opaque «제8조제4항제5항준용» : World → Prop
-
 opaque «등록취소사유보고» : World → Entity → Entity → Entity → Prop
 
 opaque «인정» : World → Entity → Entity → Prop
-
-opaque «제1항사유» : World → Entity → Entity → Prop
 
 opaque «사유통지» : World → Entity → Entity → Prop
 
@@ -770,10 +777,6 @@ opaque «휴업» : World → Entity → Prop
 
 opaque «적용» : World → Entity → Entity → Prop
 
-opaque «제1항규정» : World → Prop
-
-opaque «제2항규정» : World → Prop
-
 opaque «소속지방변호사회감독» : World → Entity → Entity → Prop
 
 opaque «대한변호사협회감독» : World → Entity → Entity → Prop
@@ -960,12 +963,6 @@ opaque «책임부담» : World → Entity → Entity → Prop
 
 opaque «등기전발생채무» : World → Entity → Prop
 
-opaque «등기후2년» : World → Entity → Prop
-
-opaque «등기후5년» : World → Entity → Prop
-
-opaque «기한2주일» : World → Entity → Prop
-
 opaque «인가취소» : World → Entity → Entity → Prop
 
 opaque «법무법인합병» : World → Entity → Entity → Prop
@@ -1021,8 +1018,6 @@ opaque «등기사항목록» : World → Entity → Entity → Prop
 opaque «주사무소소재지» : World → Entity → Entity → Prop
 
 opaque «구성원요건충족» : World → Entity → Prop
-
-opaque «통산경력10년» : World → Entity → Prop
 
 opaque «이사자격없음» : World → Entity → Prop
 
@@ -1117,8 +1112,6 @@ opaque «회계처리위반» : World → Entity → Entity → Prop
 opaque «손해배상준비금미적립» : World → Entity → Entity → Prop
 
 opaque «의결권» : World → Entity → Entity → Prop
-
-opaque «구성원과반수동의4분의3» : World → Entity → Prop
 
 opaque «해산사실신고» : World → Entity → Entity → Prop
 
@@ -1219,8 +1212,6 @@ opaque «구성원책임» : World → Entity → Entity → Prop
 opaque «수임사건관련손해» : World → Entity → Entity → Prop
 
 opaque «손해발생» : World → Entity → Entity → Entity → Prop
-
-opaque «제1항책임» : World → Entity → Prop
 
 opaque «주의게을리아님증명» : World → Entity → Prop
 
@@ -1550,8 +1541,6 @@ opaque «간사지명» : World → Entity → Entity → Prop
 
 opaque «공직퇴임변호사» : World → Entity → Prop
 
-opaque «퇴직후2년내수임» : World → Entity → Entity → Prop
-
 opaque «수임자료처리결과» : World → Entity → Entity → Prop
 
 opaque «기간마다» : World → Entity → Prop
@@ -1632,10 +1621,6 @@ opaque «영구제명» : World → Entity → Prop
 
 opaque «제명» : World → Entity → Prop
 
-opaque «정직3년이하» : World → Entity → Prop
-
-opaque «과태료3천만원이하» : World → Entity → Prop
-
 opaque «견책» : World → Entity → Prop
 
 opaque «변호사징계위원회» : World → Entity → Prop
@@ -1663,8 +1648,6 @@ opaque «비변호사덕망자» : World → Entity → Prop
 opaque «법학교수» : World → Entity → Prop
 
 opaque «추천» : World → Entity → Entity → Prop
-
-opaque «자격취득후10년미경과» : World → Entity → Prop
 
 opaque «법무부징계위원회위원예비위원» : World → Entity → Prop
 
@@ -1753,10 +1736,6 @@ opaque «접수» : World → Entity → Entity → Prop
 opaque «기각» : World → Entity → Entity → Prop
 
 opaque «재청원» : World → Entity → Entity → Prop
-
-opaque «3개월경과» : World → Entity → Entity → Prop
-
-opaque «14일이내» : World → Entity → Entity → Prop
 
 opaque «결정하다» : World → Entity → Entity → Prop
 
@@ -1918,8 +1897,6 @@ opaque «행정법원» : World → Entity → Prop
 
 opaque «소제기» : World → Entity → Entity → Prop
 
-opaque «제4항경우» : World → Entity → Prop
-
 opaque «불변기간» : World → Entity → Prop
 
 opaque «징계필요사항» : World → Entity → Prop
@@ -2034,8 +2011,6 @@ opaque «공무원제공교제» : World → Entity → Entity → Prop
 
 opaque «선임료성공사례금명시» : World → Entity → Entity → Prop
 
-opaque «제1호위반» : World → Entity → Prop
-
 opaque «회피» : World → Entity → Entity → Prop
 
 opaque «법무법인구성원» : World → Entity → Prop
@@ -2058,12 +2033,6 @@ opaque «징역» : World → Entity → Prop
 
 opaque «상습범죄» : World → Entity → Entity → Prop
 
-opaque «제109조1호죄» : World → Entity → Entity → Prop
-
-opaque «제110조죄» : World → Entity → Entity → Prop
-
-opaque «제111조죄» : World → Entity → Entity → Prop
-
 opaque «벌금» : World → Entity → Prop
 
 opaque «업무제한위반» : World → Entity → Entity → Prop
@@ -2083,12 +2052,6 @@ opaque «몰수가능» : World → Entity → Prop
 opaque «가액» : World → Entity → Prop
 
 opaque «기피» : World → Entity → Entity → Prop
-
-opaque «과태료2천만원이하» : World → Entity → Prop
-
-opaque «과태료1천만원이하» : World → Entity → Prop
-
-opaque «과태료500만원이하» : World → Entity → Prop
 
 opaque «거짓자료제출» : World → Entity → Entity → Prop
 
@@ -2298,7 +2261,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: -
     act := fun w (x, e, b) => («거부» w e)
     --| 면제: 해당 (x 가 y 에 해당 (업무정지명령을 받은 변호사에 대한 판결·결정))
-    exempt := fun w (x, e, b) => (∃ y : Entity, ¬ (∃ auto8 : Entity, ((«제4조자격없음» w auto8) ∧ («해당» w y auto8)))) }
+    exempt := fun w (x, e, b) => (∃ y : Entity, ¬ (∃ auto8 : Entity, ((«□자격없음» (.ref "L001708.A4") w auto8) ∧ («해당» w y auto8)))) }
 
 --| 변호사법 · L001708.A8.P1 · 규범 N2 (obligation)
 def A8.N2 : NormB (Entity × Entity) :=
@@ -2307,7 +2270,7 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 주체: 대한변호사협회 (x 는 대한변호사협회)
     subject := fun w (x, e) => («대한변호사협회» w x)
     --| 조건: -
-    cond := fun w (x, e) => ((«거부» w e) ∧ («제4호해당» w e))
+    cond := fun w (x, e) => ((«거부» w e) ∧ («□해당» (.ref "L001708.A8.P1.I4") w e))
     --| 행위: 정함 (사항 c 를 기관 b 가 정함)
     act := fun w (x, e) => (∃ g : Entity, ((«등록금지기간» w g) ∧ («정함» w x g))) }
 
@@ -2329,7 +2292,7 @@ def A8.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, e) => («거부된자» w x)
     --| 조건: 통지받음 (x 가 사건 e 를 통지받음)
-    cond := fun w (x, y, e) => ((«통지받음» w x e) ∧ («3개월이내» w e))
+    cond := fun w (x, y, e) => ((«통지받음» w x e) ∧ (Quantity.denotes w e (.bound .le (.period { months := 3 }))))
     --| 행위: 이의신청 (x 는 이의신청), 법무부장관 (x 는 법무부장관)
     act := fun w (x, y, e) => (∃ i : Entity, ((OT.evaluative "이의신청" "L001708.A100.P1" w i) ∧ Sym.«행위자» w i x ∧ (∃ auto10 : Entity, ((«법무부장관» w auto10) ∧ Sym.«상대방» w i auto10)))) }
 
@@ -2445,7 +2408,7 @@ def A10.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기2년 (x 의 임기는 2년이다)
-    act := fun w x => («임기2년» w x) }
+    act := fun w x => («임기□» (.period { years := 2 }) w x) }
 
 --| 변호사법 · L001708.A11.P1 · 규범 N1 (permission)
 --| may 허용; 자료제출·출석·진술설명 요구도 같은 권한으로 병렬 (한 규범 안에서 선택적으로 act 에 연결). 원문 '당사자, 관계인' 은 y 로 포괄
@@ -2616,7 +2579,7 @@ def A18.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 대한변호사협회 (x 는 대한변호사협회)
     subject := fun w (x, y, e) => («대한변호사협회» w x)
     --| 조건: 변호사 (x 는 변호사), 제8조사유해당 (y 가 제8조제1항제3호·제4호 사유에 해당한다. 기호 1은 제3호, 2는 제4호)
-    cond := fun w (x, y, e) => (((«변호사» w y) ∧ (∃ auto12 : Entity, ((«수1» w auto12) ∧ («제8조사유해당» w y auto12)))) ∨ (∃ auto13 : Entity, ((«수2» w auto13) ∧ («제8조사유해당» w y auto13))))
+    cond := fun w (x, y, e) => (((«변호사» w y) ∧ (∃ auto12 : Entity, ((«수1» w auto12) ∧ («□사유해당» (.ref "L001708.A8") w y auto12)))) ∨ (∃ auto13 : Entity, ((«수2» w auto13) ∧ («□사유해당» (.ref "L001708.A8") w y auto13))))
     --| 행위: 등록취소 (사건 e 는 등록취소), 등록심사위원회의결 (e 는 등록심사위원회의 의결 사건이며 그 대상은 y)
     act := fun w (x, y, e) => (∃ e : Entity, ((«등록취소» w e y) ∧ («등록심사위원회의결» w e y))) }
 
@@ -2627,7 +2590,7 @@ def A18.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 대한변호사협회 (x 는 대한변호사협회)
     subject := fun w (x, y, e) => («대한변호사협회» w x)
     --| 조건: 등록취소 (사건 e 는 등록취소), 제8조사유해당 (y 가 제8조제1항제3호·제4호 사유에 해당한다. 기호 1은 제3호, 2는 제4호)
-    cond := fun w (x, y, e) => ((«등록취소» w e y) ∧ (∃ auto14 : Entity, ((«수2» w auto14) ∧ («제8조사유해당» w y auto14))))
+    cond := fun w (x, y, e) => ((«등록취소» w e y) ∧ (∃ auto14 : Entity, ((«수2» w auto14) ∧ («□사유해당» (.ref "L001708.A8") w y auto14))))
     --| 행위: 등록금지기간정함 (e 는 1년 이상 2년 이하 등록금지기간을 정하는 사건), 등록심사위원회의결 (e 는 등록심사위원회의 의결 사건이며 그 대상은 y), 기간 (x 는 기간 (시점에서 시점까지))
     act := fun w (x, y, e) => (∃ e2 : Entity, ((«등록금지기간정함» w e2 y) ∧ («등록심사위원회의결» w e2 y) ∧ («기간» w e2))) }
 
@@ -2649,7 +2612,7 @@ def A18.N8 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 지방변호사회 (x 는 지방변호사회)
     subject := fun w (x, y, d, e) => («지방변호사회» w x)
     --| 조건: 변호사 (x 는 변호사), 소속 (x 는 지방변호사회 y 에 소속된 변호사), 제1항사유 (d 는 y 에 대한 제1항 각 호의 사유이다), 인정 (x 가 사유 d 가 있다고 인정한다)
-    cond := fun w (x, y, d, e) => ((«변호사» w y) ∧ («소속» w x y) ∧ («제1항사유» w d y) ∧ («인정» w x d))
+    cond := fun w (x, y, d, e) => ((«변호사» w y) ∧ («소속» w x y) ∧ («□사유» (.ref "L001708.A18.P1") w d y) ∧ («인정» w x d))
     --| 행위: 등록취소사유보고 (e 는 지방변호사회 x 가 소속 변호사 y 의 제1항 사유를 대한변호사협회에 보고하는 사건), 대한변호사협회 (x 는 대한변호사협회), 지체없이 (사건 a 로부터 사건 e 까지 지체 없이)
     act := fun w (x, y, d, e) => (∃ e : Entity, ((«등록취소사유보고» w e x y) ∧ Sym.«행위자» w e x ∧ (∃ auto15 : Entity, ((«대한변호사협회» w auto15) ∧ Sym.«상대방» w e auto15)) ∧ (Sym.timely "지체 없이" "L001708.A7.P4" w d e))) }
 
@@ -2903,7 +2866,7 @@ def A28_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사건 (x 는 소송·수사 사건), 전년도처리 (사건 k 가 전년도에 처리된 수임사건), 소속 (x 는 지방변호사회 y 에 소속된 변호사), 지방변호사회 (x 는 지방변호사회)
     cond := fun w (x, k, a, b) => ((«사건» w k) ∧ («전년도처리» w k x) ∧ («소속» w x b) ∧ («지방변호사회» w b))
     --| 행위: 보고 (사건 e 로 대상 개체를 상대방에게 알림), 수임사건건수 (c 는 사건 k 의 수임사건 건수 (1년 단위)), 수임액 (c 는 사건 k 의 수임액), 매년1월말 (사건 a 가 매년 1월 말까지 이루어짐)
-    act := fun w (x, k, a, b) => (∃ e c : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«내용» w e c ∧ («수임사건건수» w c k) ∧ («수임액» w c k) ∧ (Sym.evaluative2 "매년 1월 말까지" "L001708.A28_2" w a e))) }
+    act := fun w (x, k, a, b) => (∃ e c : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«내용» w e c ∧ («수임사건건수» w c k) ∧ («수임액» w c k) ∧ («매년□» (.dayOfYear 1 0) w a e))) }
 
 --| 변호사법 · L001708.A29 · 규범 N1 (obligation)
 --| 제출 대상 공공기관 y 와 지방변호사회 k 는 암묵 결속; 단서 부분을 exempt/alt 로 분리
@@ -2981,7 +2944,7 @@ def A31_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 변호사시험합격 (x 는 변호사시험에 합격함)
     subject := fun w (x, k) => («변호사시험합격» w x)
     --| 조건: 법률사무종사기관 (x 는 법률사무종사기관 (법률사무에 종사할 수 있는 기관)), 통산 (x 가 기관 y 에서 법률사무에 종사한 기간을 통산함), 연수이수 (x 가 연수를 마침)
-    cond := fun w (x, k) => (¬ (∃ c : Entity, ((«법률사무종사기관» w c) ∧ («통산» w x c) ∧ («6개월이상법률사무종사» w x))) ∧ ¬ («연수이수» w x))
+    cond := fun w (x, k) => (¬ (∃ c : Entity, ((«법률사무종사기관» w c) ∧ («통산» w x c) ∧ («□법률사무종사» (.bound .ge (.period { months := 6 })) w x))) ∧ ¬ («연수이수» w x))
     --| 행위: 사건수임 (x 가 사건 k 를 수임하고 있다)
     act := fun w (x, k) => (∃ c : Entity, («사건수임/3» w x k c))
     --| 면제: 담당변호사지정 (x 를 법인·법무조합 y 의 담당변호사로 지정함), 합작담당변호사 (x 를 합작법무법인 y 의 담당변호사로 지정함)
@@ -3101,7 +3064,7 @@ def A38.N4 : NormB (Entity) :=
     --| 조건: 휴업 (x 가 휴업한 상태)
     cond := fun w x => («휴업» w x)
     --| 행위: 적용 (규정 r 을 상황 x 에 적용함), 제1항규정 (제38조제1항), 제2항규정 (제38조제2항)
-    act := fun w x => (¬ (∃ auto18 : Entity, ((«제1항규정/1» w auto18) ∧ («적용» w auto18 x))) ∧ ¬ (∃ auto19 : Entity, ((«제2항규정/1» w auto19) ∧ («적용» w auto19 x)))) }
+    act := fun w x => (¬ (∃ auto18 : Entity, ((«□규정» (.ref "L001708.A38.P1") w auto18) ∧ («적용» w auto18 x))) ∧ ¬ (∃ auto19 : Entity, ((«□규정» (.ref "L001708.A38.P2") w auto19) ∧ («적용» w auto19 x)))) }
 
 --| 변호사법 · L001708.A39 · 규범 N1 (declaration)
 --| 감독 주체가 셋(소속 지방변호사회, 대한변호사협회, 법무부장관)이라 y,z,w 를 함께 둠
@@ -3411,7 +3374,7 @@ def A50.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법무법인 (x 는 변호사법상 법무법인)
     subject := fun w (x, b, v) => («법무법인» w x)
     --| 조건: 수행 (x 가 업무 y 를 수행함)
-    cond := fun w (x, b, v) => ((«제49조제2항업무» w b) ∧ («수행» w x b))
+    cond := fun w (x, b, v) => ((«□업무» (.ref "L001708.A49.P2") w b) ∧ («수행» w x b))
     --| 행위: 지정 (사건 e 로 주체 x 가 개체 y 를 담당으로 지정함), 업무 (x 는 지방변호사회의 업무)
     act := fun w (x, b, v) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e v ∧ («업무» w b))) }
 
@@ -3593,7 +3556,7 @@ def A55_2.N2 : NormB (Entity × Entity) :=
     --| 조건: 법무법인유한변경인가 (x 는 법무법인(유한)으로의 조직변경 인가를 받은 법무법인)
     cond := fun w (x, e) => («법무법인유한변경인가» w x)
     --| 행위: 해산등기 (x 는 주사무소 소재지에서 하는 법무법인 해산등기), 기한2주일 (x 를 2주일 이내에 하여야 함)
-    act := fun w (x, e) => (∃ e : Entity, ((«해산등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x ∧ («기한2주일» w e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«해산등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x ∧ («기한□» (.period { weeks := 2 }) w e))) }
 
 --| 변호사법 · L001708.A55_2.P2 · 규범 N3 (obligation)
 --| 병렬 2/2: 법무조합 인가 시 주사무소 소재지에서 2주일 이내 해산등기
@@ -3605,7 +3568,7 @@ def A55_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 법무조합변경인가 (x 는 법무조합으로의 조직변경 인가를 받은 법무법인)
     cond := fun w (x, e) => («법무조합변경인가» w x)
     --| 행위: 해산등기 (x 는 주사무소 소재지에서 하는 법무법인 해산등기), 기한2주일 (x 를 2주일 이내에 하여야 함)
-    act := fun w (x, e) => (∃ e : Entity, ((«해산등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x ∧ («기한2주일» w e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«해산등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x ∧ («기한□» (.period { weeks := 2 }) w e))) }
 
 --| 변호사법 · L001708.A55_2.P3 · 규범 N4 (obligation)
 --| 제3항: 동의 당시 구성원들이 연대하여 차액을 보충
@@ -3629,7 +3592,7 @@ def A55_2.N5 : NormB (Entity × Entity) :=
     --| 조건: 등기전발생채무 (x 는 제2항에 따른 등기 전에 발생한 법무법인의 채무)
     cond := fun w (x, b) => («등기전발생채무» w b)
     --| 행위: 책임부담 (x 가 채무 y 에 대해 법무법인 구성원으로서 책임을 진다), 등기후2년 (법무법인(유한) 구성원 책임 기간 등기 후 2년), 등기후5년 (법무조합 구성원 책임 기간 등기 후 5년)
-    act := fun w (x, b) => ((«책임부담» w x b) ∧ ((«등기후2년» w x) ∨ («등기후5년» w x))) }
+    act := fun w (x, b) => ((«책임부담» w x b) ∧ ((«등기후□» (.period { years := 2 }) w x) ∨ («등기후□» (.period { years := 5 }) w x))) }
 
 --| 변호사법 · L001708.A56 · 규범 N1 (obligation)
 --| 통지 상대방은 주사무소 소재지 지방변호사회와 대한변호사협회 두 기관을 모두 포함하는 것으로 읽음
@@ -3947,7 +3910,7 @@ def A58_9.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법무법인유한 (x 는 법무법인(유한)이다)
     subject := fun w (x, d, a, e) => («법무법인유한» w x)
     --| 조건: 작성 (x 가 y 를 작성한다), 대차대조표 (x 는 회계처리기준에 따른 대차대조표), 사업연도종료후3개월이내 (사건 a 로부터 e 까지 3개월 이내)
-    cond := fun w (x, d, a, e) => ((«작성» w x d) ∧ («대차대조표» w d) ∧ (Sym.timely "매 사업연도가 끝난 후 3개월 이내에" "L001708.A58_9" w a e))
+    cond := fun w (x, d, a, e) => ((«작성» w x d) ∧ («대차대조표» w d) ∧ («사업연도종료후□» (.bound .le (.period { months := 3 })) w a e))
     --| 행위: 제출 (x 가 정관을 기관 y 를 거쳐 기관 z 에 제출함), 법무부장관 (x 는 법무부장관)
     act := fun w (x, d, a, e) => (∃ e2 : Entity, ((«제출/2» w e2 x) ∧ (∃ auto32 : Entity, ((«법무부장관» w auto32) ∧ Sym.«상대방» w e2 auto32)) ∧ Sym.«대상» w e2 d)) }
 
@@ -4033,7 +3996,7 @@ def A58_14.N1 : NormB (Entity) :=
     --| 주체: 법무법인유한 (x 는 법무법인(유한)이다)
     subject := fun w x => («법무법인유한» w x)
     --| 조건: 해산사유발생 (사유 a 가 법무조합 x 에 발생하였다), 구성원과반수동의4분의3 (x 에 대해 구성원 과반수와 총 구성원 의결권 4분의 3 이상을 가진 자가 동의하였다), 합병됨 (x 가 합병하였다), 파산함 (x 가 파산하였다), 설립인가취소됨 (x 의 설립인가가 취소되었다), 존립기간경과 (x 의 존립기간이 지났다)
-    cond := fun w x => ((«해산사유발생/1» w x) ∨ («구성원과반수동의4분의3» w x) ∨ («합병됨» w x) ∨ («파산함» w x) ∨ («설립인가취소됨» w x) ∨ («존립기간경과» w x))
+    cond := fun w x => ((«해산사유발생/1» w x) ∨ («구성원□동의□» (.bound .gt (.ratio (mkRat 1 2))) (.ratio (mkRat 3 4)) w x) ∨ («합병됨» w x) ∨ («파산함» w x) ∨ («설립인가취소됨» w x) ∨ («존립기간경과» w x))
     --| 행위: 해산 (x 는 법인·회사의 해산)
     act := fun w x => («해산» w x) }
 
@@ -4377,7 +4340,7 @@ def A58_25.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 구성원 (y 는 법무조합의 구성원이 될 변호사 (x 에 대해))
     subject := fun w (x, w', z) => («구성원» w x w')
     --| 조건: 담당변호사 (x 는 사건 y 의 담당변호사), 제1항책임 (x 가 제1항에 따른 손해배상책임을 진다), 지휘감독 (x 가 y 를 직접 지휘·감독한다), 손해배상책임 (x 는 손해 y 에 대한 배상책임을 진다)
-    cond := fun w (x, w', z) => ((«담당변호사/1» w w') ∧ («제1항책임» w w') ∧ («지휘감독/3» w x w' z) ∧ («손해배상책임» w w' z))
+    cond := fun w (x, w', z) => ((«담당변호사/1» w w') ∧ («□책임» (.ref "L001708.A58_25.P1") w w') ∧ («지휘감독/3» w x w' z) ∧ («손해배상책임» w w' z))
     --| 행위: 손해배상책임 (x 는 손해 y 에 대한 배상책임을 진다)
     act := fun w (x, w', z) => («손해배상책임» w x z)
     --| 면제: 주의게을리아님증명 (x 가 지휘·감독 시 주의를 게을리하지 아니하였음을 증명하였다)
@@ -5313,7 +5276,7 @@ def A89_4.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공직퇴임변호사 (x 는 공직퇴임변호사)
     subject := fun w (x, k, c) => («공직퇴임변호사» w x)
     --| 조건: 퇴직후2년내수임 (사건 k 는 x 가 퇴직일부터 2년 동안 수임한 사건), 수임자료처리결과 (c 는 사건 k 에 관한 수임 자료와 처리 결과)
-    cond := fun w (x, k, c) => (∃ d : Entity, ((«퇴직후2년내수임» w k x) ∧ («수임자료처리결과» w c k)))
+    cond := fun w (x, k, c) => (∃ d : Entity, ((«퇴직후□수임» (.bound .le (.period { years := 2 })) w k x) ∧ («수임자료처리결과» w c k)))
     --| 행위: 제출 (x 가 정관을 기관 y 를 거쳐 기관 z 에 제출함), 지방변호사회 (x 는 지방변호사회)
     act := fun w (x, k, c) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto51 : Entity, ((«지방변호사회» w auto51) ∧ Sym.«상대방» w e auto51)) ∧ Sym.«내용» w e c ∧ («기마다» w e))) }
 
@@ -5420,7 +5383,7 @@ def A89_6.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 퇴직공직자 (x 는 재산등록의무자 등 퇴직한 공직자로서 변호사가 아닌 자), 취업 (x 가 법무법인등 y 에 근로·서비스를 제공하고 대가를 받는 상태)
     cond := fun w (y, b, e) => (∃ z : Entity, ((«퇴직공직자» w z) ∧ («취업» w z y)))
     --| 행위: 제출 (x 가 정관을 기관 y 를 거쳐 기관 z 에 제출함), 업무내역서 (b 는 y 의 전년도 업무내역서 (업무활동내역 포함)), 지방변호사회 (x 는 지방변호사회), 주사무소관할 (지방변호사회 x 가 법무법인등 y 의 주사무소를 관할함), 매년1월말 (사건 a 가 매년 1월 말까지 이루어짐)
-    act := fun w (y, b, e) => (∃ e c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e b ∧ Sym.«내용» w e c ∧ («업무내역서» w c y) ∧ («지방변호사회» w b) ∧ («주사무소관할» w b y) ∧ (OT.evaluative "매년 1월 말까지" "L001708.A28_2" w e))) }
+    act := fun w (y, b, e) => (∃ e c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e b ∧ Sym.«내용» w e c ∧ («업무내역서» w c y) ∧ («지방변호사회» w b) ∧ («주사무소관할» w b y) ∧ («매년□/1.1» (.dayOfYear 1 0) w e))) }
 
 --| 변호사법 · L001708.A89_6.P3 · 규범 N5 (declaration)
 --| 제1항을 준용하는 적용 범위 확장; 준용 세부는 원문 불명확
@@ -5428,7 +5391,7 @@ def A89_6.N5 : NormB (Entity) :=
   { src := "L001708.A89_6.P3"
     kind := .declaration
     --| 주체: 법률사무소 (x 는 변호사의 법률사무소), 법무법인등 (x 는 법무법인·법무법인(유한)·법무조합·합작법무법인 중 하나)
-    subject := fun w y => ((«법률사무소» w y) ∧ ¬ («법무법인등» w y) ∧ («변호사2명이상» w y))
+    subject := fun w y => ((«법률사무소» w y) ∧ ¬ («법무법인등» w y) ∧ («변호사□» (.bound .ge (.count 2 "명")) w y))
     --| 조건: 통일형태 (통일된 형태를 갖춘 운영)
     cond := fun w y => (OT.evaluative "통일된 형태를 갖춘 운영" "L001708.A89_6.P3" w y)
     --| 행위: -
@@ -5518,7 +5481,7 @@ def A90.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w c => True
     --| 행위: 징계종류 (c 는 변호사에 대한 징계의 종류 중 하나), 영구제명 (x 는 영구제명 징계), 제명 (x 는 제명 징계), 정직3년이하 (x 는 3년 이하의 정직 징계), 과태료3천만원이하 (x 는 3천만원 이하의 과태료 징계), 견책 (x 는 견책 징계)
-    act := fun w c => (∀ c : Entity, ((«징계종류/1» w c) ↔ ((«영구제명» w c) ∨ («제명» w c) ∨ («정직3년이하» w c) ∨ («과태료3천만원이하» w c) ∨ («견책» w c)))) }
+    act := fun w c => (∀ c : Entity, ((«징계종류/1» w c) ↔ ((«영구제명» w c) ∨ («제명» w c) ∨ («정직□» (.bound .le (.period { years := 3 })) w c) ∨ («과태료□» (.bound .le (.money 30000000)) w c) ∨ («견책» w c)))) }
 
 --| 변호사법 · L001708.A92.P1 · 규범 N1 (declaration)
 --| 징계를 하는 주체는 변호사징계위원회
@@ -5640,7 +5603,7 @@ def A93.N5 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 자격취득후10년미경과 (x 는 변호사의 자격을 취득한 날부터 10년이 지나지 아니하였다)
-    cond := fun w x => («자격취득후10년미경과» w x)
+    cond := fun w x => («자격취득후□미경과» (.period { years := 10 }) w x)
     --| 행위: 위원장 (x 는 윤리협의회 위원장), 판사 (x 는 경력 10년 이상의 판사), 검사 (x 는 검사), 위원 (x 는 윤리협의회 위원), 예비위원 (x 는 법무부징계위원회의 예비위원)
     act := fun w x => ((«위원장» w x) ∨ («판사» w x) ∨ («검사» w x) ∨ («위원» w x) ∨ («예비위원» w x)) }
 
@@ -5653,7 +5616,7 @@ def A93.N6 : NormB (Entity) :=
     --| 조건: 위원 (x 는 윤리협의회 위원), 예비위원 (x 는 법무부징계위원회의 예비위원)
     cond := fun w x => ((«위원» w x) ∨ («예비위원» w x))
     --| 행위: 임기2년 (x 의 임기는 2년이다)
-    act := fun w x => («임기2년» w x) }
+    act := fun w x => («임기□» (.period { years := 2 }) w x) }
 
 --| 변호사법 · L001708.A93.P6 · 규범 N7 (prohibition)
 def A93.N7 : NormB (Entity) :=
@@ -5802,7 +5765,7 @@ def A97_2.N2 : NormB (Entity × Entity) :=
     --| 조건: 소속변호사 (x 는 법무법인 y 의 구성원이 아닌 소속 변호사), 징계사유발견 (사건 e 에서 개체 x 가 변호사 y 에게 제91조 징계 사유가 있음을 발견한다)
     cond := fun w (x, y) => (∃ e : Entity, ((«소속변호사» w y x) ∧ («징계사유발견» w e y)))
     --| 행위: -
-    act := fun w (x, y) => (∃ b : Entity, («제1항과» w b)) }
+    act := fun w (x, y) => (∃ b : Entity, («□과» (.ref "L001708.A97_2.P1") w b)) }
 
 --| 변호사법 · L001708.A97_3.P1 · 규범 N1 (permission)
 --| 법무법인 담당변호사 포함
@@ -5834,7 +5797,7 @@ def A97_3.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 청원인 (x 는 제1항에 따라 청원할 수 있는 의뢰인 또는 그 법정대리인·배우자·직계친족·형제자매)
     subject := fun w (x, k, y) => («청원인» w x)
     --| 조건: 청원 (x 가 사건 e 로 징계개시를 청원하는 행위 (e 의 행위자 x)), 기각 (x 가 청원 e 를 기각한 행위), 3개월경과 (청원 k 의 접수일로부터 3개월이 경과함)
-    cond := fun w (x, k, y) => (((«청원/1» w k) ∧ («기각» w y k)) ∨ («3개월경과» w k y))
+    cond := fun w (x, k, y) => (((«청원/1» w k) ∧ («기각» w y k)) ∨ (Quantity.span .ge ({ months := 3 }) w k y))
     --| 행위: 재청원 (청원인 x 가 장 y 에게 재청원하는 행위)
     act := fun w (x, k, y) => (∃ e : Entity, ((«재청원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k)) }
 
@@ -5845,9 +5808,9 @@ def A97_3.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 재청원 (청원인 x 가 장 y 에게 재청원하는 행위)
     subject := fun w (x, k, e) => («재청원/1» w x)
     --| 조건: 통지 (x 가 사건 e 로 상대방에게 사실을 알리는 것), 3개월경과 (청원 k 의 접수일로부터 3개월이 경과함)
-    cond := fun w (x, k, e) => ((«통지/1» w k) ∨ («3개월경과» w k k))
+    cond := fun w (x, k, e) => ((«통지/1» w k) ∨ (Quantity.span .ge ({ months := 3 }) w k k))
     --| 행위: 14일이내 (재청원 e 가 통지일 또는 3개월 경과일로부터 14일 이내)
-    act := fun w (x, k, e) => («14일이내» w x k) }
+    act := fun w (x, k, e) => (Quantity.span .le ({ days := 14 }) w x k) }
 
 --| 변호사법 · L001708.A97_4.P1 · 규범 N1 (obligation)
 --| 제89조의4제4항·제89조의5제3항·제97조의2 신청 또는 제97조의3제3항 재청원
@@ -6250,7 +6213,7 @@ def A100.N8 : NormB (Entity × Entity) :=
     --| 주체: 징계혐의자 (x 는 징계혐의자)
     subject := fun w (x, e) => («징계혐의자» w x)
     --| 조건: 제4항경우 (제4항의 경우), 정당사유 (정당한 사유가 있음)
-    cond := fun w (x, e) => ((«제4항경우» w x) ∧ ¬ (OT.evaluative "정당한 사유" "L001708.A100.P5" w x))
+    cond := fun w (x, e) => ((«□경우» (.ref "L001708.A100.P4") w x) ∧ ¬ (OT.evaluative "정당한 사유" "L001708.A100.P5" w x))
     --| 행위: 소제기 (사건 e 로 소를 제기)
     act := fun w (x, e) => (∃ f : Entity, («소제기» w f x))
     --| 면제: 정당사유 (정당한 사유가 있음)
@@ -6425,7 +6388,7 @@ def A114.N1 : NormB (Entity × Entity) :=
     --| 주체: 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐))
     subject := fun w (x, i) => («행위» w x)
     --| 조건: 상습적 (상습적으로), 제109조1호죄 (x 가 죄 i 를 범함 (제109조제1호 행위: 변호사가 아니면서 이익을 받고 법률사무를 취급)), 제110조죄 (x 가 죄 i 를 범함 (제110조 행위)), 제111조죄 (x 가 죄 i 를 범함 (제111조 행위))
-    cond := fun w (x, i) => ((OT.evaluative "상습적으로" "L001708.A114" w x) ∧ ((«제109조1호죄» w x i) ∨ («제110조죄» w x i) ∨ («제111조죄» w x i)))
+    cond := fun w (x, i) => ((OT.evaluative "상습적으로" "L001708.A114" w x) ∧ ((«□죄» (.ref "L001708.A109.I1") w x i) ∨ («□죄» (.ref "L001708.A110") w x i) ∨ («□죄» (.ref "L001708.A111") w x i)))
     --| 행위: -
     act := fun w (x, i) => True }
 
@@ -6464,7 +6427,7 @@ def A117.N1 : NormB (Entity) :=
     --| 조건: 거짓자료제출 (사건 c 에서 x 가 수임 자료·처리 결과에 대한 거짓 자료를 제출한다)
     cond := fun w x => (∃ c : Entity, («거짓자료제출» w c x))
     --| 행위: 과태료2천만원이하 (x 는 2천만원 이하의 과태료 부과 대상이다)
-    act := fun w x => («과태료2천만원이하» w x) }
+    act := fun w x => («과태료□» (.bound .le (.money 20000000)) w x) }
 
 --| 변호사법 · L001708.A117.P2.I1 · 규범 N2 (obligation)
 def A117.N2 : NormB (Entity) :=
@@ -6475,7 +6438,7 @@ def A117.N2 : NormB (Entity) :=
     --| 조건: 개선시정명령불이행 (x 는 제21조의2제5항에 따른 개선 또는 시정 명령을 받고 이에 따르지 아니한다)
     cond := fun w x => («개선시정명령불이행» w x)
     --| 행위: 과태료1천만원이하 (x 는 1천만원 이하의 과태료 부과 대상이다)
-    act := fun w x => («과태료1천만원이하» w x) }
+    act := fun w x => («과태료□» (.bound .le (.money 10000000)) w x) }
 
 --| 변호사법 · L001708.A117.P2.I1_2 · 규범 N3 (obligation)
 def A117.N3 : NormB (Entity) :=
@@ -6486,7 +6449,7 @@ def A117.N3 : NormB (Entity) :=
     --| 조건: 준용규정위반 (x 는 제22조제2항제1호 등 열거된 규정을 위반한다)
     cond := fun w x => («준용규정위반» w x)
     --| 행위: 과태료1천만원이하 (x 는 1천만원 이하의 과태료 부과 대상이다)
-    act := fun w x => («과태료1천만원이하» w x) }
+    act := fun w x => («과태료□» (.bound .le (.money 10000000)) w x) }
 
 --| 변호사법 · L001708.A117.P2.I2 · 규범 N4 (obligation)
 def A117.N4 : NormB (Entity) :=
@@ -6497,7 +6460,7 @@ def A117.N4 : NormB (Entity) :=
     --| 조건: 장부미작성보관 (x 는 제28조에 따른 장부를 작성하지 않거나 보관하지 않는다)
     cond := fun w x => («장부미작성보관» w x)
     --| 행위: 과태료1천만원이하 (x 는 1천만원 이하의 과태료 부과 대상이다)
-    act := fun w x => («과태료1천만원이하» w x) }
+    act := fun w x => («과태료□» (.bound .le (.money 10000000)) w x) }
 
 --| 변호사법 · L001708.A117.P2.I4 · 규범 N5 (obligation)
 def A117.N5 : NormB (Entity) :=
@@ -6508,7 +6471,7 @@ def A117.N5 : NormB (Entity) :=
     --| 조건: 해산신고미이행 (x 는 해산신고를 하지 않는다)
     cond := fun w x => («해산신고미이행» w x)
     --| 행위: 과태료1천만원이하 (x 는 1천만원 이하의 과태료 부과 대상이다)
-    act := fun w x => («과태료1천만원이하» w x) }
+    act := fun w x => («과태료□» (.bound .le (.money 10000000)) w x) }
 
 --| 변호사법 · L001708.A117.P2.I5 · 규범 N6 (obligation)
 def A117.N6 : NormB (Entity) :=
@@ -6519,7 +6482,7 @@ def A117.N6 : NormB (Entity) :=
     --| 조건: 대차대조표미제출 (x 는 대차대조표를 제출하지 않는다)
     cond := fun w x => («대차대조표미제출» w x)
     --| 행위: 과태료1천만원이하 (x 는 1천만원 이하의 과태료 부과 대상이다)
-    act := fun w x => («과태료1천만원이하» w x) }
+    act := fun w x => («과태료□» (.bound .le (.money 10000000)) w x) }
 
 --| 변호사법 · L001708.A117.P2.I6 · 규범 N7 (obligation)
 def A117.N7 : NormB (Entity) :=
@@ -6530,7 +6493,7 @@ def A117.N7 : NormB (Entity) :=
     --| 조건: 규약미제출 (x 는 규약 등을 제출하지 않는다)
     cond := fun w x => («규약미제출» w x)
     --| 행위: 과태료1천만원이하 (x 는 1천만원 이하의 과태료 부과 대상이다)
-    act := fun w x => («과태료1천만원이하» w x) }
+    act := fun w x => («과태료□» (.bound .le (.money 10000000)) w x) }
 
 --| 변호사법 · L001708.A117.P2.I7 · 규범 N8 (obligation)
 def A117.N8 : NormB (Entity) :=
@@ -6541,7 +6504,7 @@ def A117.N8 : NormB (Entity) :=
     --| 조건: 서면미비치 (x 는 제58조의21제2항에 따른 서면을 비치하지 않는다)
     cond := fun w x => («서면미비치» w x)
     --| 행위: 과태료1천만원이하 (x 는 1천만원 이하의 과태료 부과 대상이다)
-    act := fun w x => («과태료1천만원이하» w x) }
+    act := fun w x => («과태료□» (.bound .le (.money 10000000)) w x) }
 
 --| 변호사법 · L001708.A117.P2.I8 · 규범 N9 (obligation)
 def A117.N9 : NormB (Entity) :=
@@ -6552,7 +6515,7 @@ def A117.N9 : NormB (Entity) :=
     --| 조건: 자료미제출 (사건 c 에서 x 가 수임 자료·처리 결과를 제출하지 아니한다)
     cond := fun w x => (∃ c : Entity, («자료미제출» w c x))
     --| 행위: 과태료1천만원이하 (x 는 1천만원 이하의 과태료 부과 대상이다)
-    act := fun w x => («과태료1천만원이하» w x) }
+    act := fun w x => («과태료□» (.bound .le (.money 10000000)) w x) }
 
 --| 변호사법 · L001708.A117.P3.I1 · 규범 N10 (obligation)
 def A117.N10 : NormB (Entity) :=
@@ -6563,7 +6526,7 @@ def A117.N10 : NormB (Entity) :=
     --| 조건: 연수교육미이수 (x 는 제85조제1항에 따른 연수교육을 받지 않는다)
     cond := fun w x => («연수교육미이수» w x)
     --| 행위: 과태료500만원이하 (x 는 500만원 이하의 과태료 부과 대상이다)
-    act := fun w x => («과태료500만원이하» w x) }
+    act := fun w x => («과태료□» (.bound .le (.money 5000000)) w x) }
 
 --| 변호사법 · L001708.A117.P3.I2 · 규범 N11 (obligation)
 def A117.N11 : NormB (Entity) :=
@@ -6574,7 +6537,7 @@ def A117.N11 : NormB (Entity) :=
     --| 조건: 윤리협의회요구불응 (x 는 윤리협의회의 요구에 정당한 이유 없이 따르지 않거나 현장조사를 거부·방해·기피한다)
     cond := fun w x => («윤리협의회요구불응» w x)
     --| 행위: 과태료500만원이하 (x 는 500만원 이하의 과태료 부과 대상이다)
-    act := fun w x => («과태료500만원이하» w x) }
+    act := fun w x => («과태료□» (.bound .le (.money 5000000)) w x) }
 
 --| 변호사법 · L001708 · 징역 (재량, 법원)
 def A110.P1 : SanctionB :=
@@ -6604,7 +6567,8 @@ def A114.N1_2 : SanctionB :=
     --| 부과 요건: 상습범죄 (x 가 상습적으로 죄 i 를 범한다)
     trigger := fun w x => (∃ i : Entity, («상습범죄» w x i))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 변호사법 · L001708 · 벌금 (필수, 법원)
 def A115.P1 : SanctionB :=

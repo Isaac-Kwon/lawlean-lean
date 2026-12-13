@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010597
 open Lawlean Lawlean.Sym
 
-opaque «20년» : World → Entity → Prop
-opaque «20년이내» : World → Entity → Prop
 opaque «개발계획» : World → Entity → Prop
 opaque «개발계획변경» : World → Entity → Entity → Prop
 opaque «갱신/1» : World → Entity → Prop
@@ -68,6 +66,8 @@ opaque «토지등수용등재결» : World → Entity → Prop
 opaque «필요» : World → Entity → Entity → Prop
 opaque «필요/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «매년□» : Quantity.Value → World → Entity → Prop
 
 opaque «태권도진흥» : World → Entity → Prop
 
@@ -160,8 +160,6 @@ opaque «단체» : World → Entity → Prop
 opaque «관심제고» : World → Entity → Entity → Prop
 
 opaque «보급도모» : World → Entity → Entity → Prop
-
-opaque «매년9월4일» : World → Entity → Prop
 
 opaque «정함» : World → Entity → Entity → Prop
 
@@ -427,7 +425,7 @@ def «태권도단체» : World → Entity → Prop :=
 
 --| 태권도 진흥 및 태권도공원 조성 등에 관한 법률 · L010597.A7.P1 · 정의 «태권도의날»
 def «태권도의날» : World → Entity → Prop :=
-  fun w x => (∃ d : Entity, ((«기간» w d) ∧ («매년9월4일» w d) ∧ («정함» w x d)))
+  fun w x => (∃ d : Entity, ((«기간» w d) ∧ («매년□» (.dayOfYear 9 4) w d) ∧ («정함» w x d)))
 
 --| 태권도 진흥 및 태권도공원 조성 등에 관한 법률 · L010597.A1 · 규범 N1 (declaration)
 --| 목적 선언 조항으로 규범적 의무·권한은 없고 입법 목적만 서술
@@ -513,7 +511,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 진흥기본계획 (x 는 태권도진흥기본계획(진흥기본계획))
     cond := fun w (x, c, p) => («진흥기본계획» w c)
     --| 행위: 수립 (사건 e 로 개체 c 를 수립·시행한다), 5년주기 (사건 a 와 e 사이의 기한 제약)
-    act := fun w (x, c, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Sym.timely "5년마다" "L010597.A5.P1" w c e))) }
+    act := fun w (x, c, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ years := 5 }) w c e))) }
 
 --| 태권도 진흥 및 태권도공원 조성 등에 관한 법률 · L010597.A5.P2.I1 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity) :=
@@ -1126,7 +1124,7 @@ def A17.N4 : NormB (Entity × Entity) :=
     --| 조건: 민간사업자공유재산대부기간 (기간 t 가 민간사업자의 공유재산 대부ㆍ사용ㆍ수익 기간임)
     cond := fun w (x, t) => («민간사업자공유재산대부기간» w t x)
     --| 행위: 민간사업자공유재산대부기간 (기간 t 가 민간사업자의 공유재산 대부ㆍ사용ㆍ수익 기간임)
-    act := fun w (x, t) => ((«민간사업자공유재산대부기간» w t x) ∧ («20년이내» w t))
+    act := fun w (x, t) => ((«민간사업자공유재산대부기간» w t x) ∧ (Quantity.denotes w t (.bound .le (.period { years := 20 }))))
     --| 면제: -
     exempt := fun w (x, t) => False }
 
@@ -1150,7 +1148,7 @@ def A17.N6 : NormB (Entity × Entity) :=
     --| 조건: 갱신 (기간 t 를 갱신함)
     cond := fun w (x, t) => («갱신/1» w t)
     --| 행위: -
-    act := fun w (x, t) => ¬ (∃ auto6 : Entity, ((«20년» w auto6) ∧ («초과» w t auto6))) }
+    act := fun w (x, t) => ¬ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 20 })) ∧ («초과» w t auto6))) }
 
 --| 태권도 진흥 및 태권도공원 조성 등에 관한 법률 · L010597.A17.P5 · 규범 N7 (permission)
 --| 공유재산 및 물품 관리법 제13조 불구

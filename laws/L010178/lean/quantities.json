@@ -1,0 +1,84 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 3,
+  "typed_denotes": 2,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제19조",
+   "owner": "A4.N14",
+   "src": "L010178.A4.P1.I14",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010178.A19"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "예산안2",
+   "owner": "A14.N2",
+   "src": "L010178.A14.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "90일이내",
+   "owner": "A14.N5",
+   "src": "L010178.A14.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "예산안2",
+   "owner": "A14.N6",
+   "src": "L010178.A14.P6",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "회계연도종료후90일이내",
+   "owner": "A20_4.N1",
+   "src": "L010178.A20_4.P1",
+   "status": "typed",
+   "stem": "회계연도종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

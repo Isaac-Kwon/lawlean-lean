@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013069
 open Lawlean Lawlean.Sym
 
-opaque «2002년6월29일» : World → Entity → Prop
 opaque «공제» : World → Entity → Entity → Prop
 opaque «목적» : World → Entity → Prop
 opaque «발생일» : World → Entity → Entity → Prop
@@ -105,8 +104,6 @@ opaque «이의신청일» : World → Entity → Entity → Prop
 
 opaque «통보받은날» : World → Entity → Entity → Prop
 
-opaque «기한내(30일)» : World → Entity → Entity → Prop
-
 opaque «비용» : World → Entity → Prop
 
 opaque «지급금액» : World → Entity → Prop
@@ -167,7 +164,7 @@ def «위탁방법».delegated : Delegated Unit :=
 
 --| 제2연평해전 전사자 보상에 관한 특별법 · L013069 · 정의 «제2연평해전»
 def «제2연평해전» : World → Entity → Prop :=
-  fun w e => ((«전투» w e) ∧ (∃ auto1 : Entity, ((«2002년6월29일» w auto1) ∧ («발생일» w e auto1))))
+  fun w e => ((«전투» w e) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.date ⟨2002, 6, 29⟩)) ∧ («발생일» w e auto1))))
 
 --| 제2연평해전 전사자 보상에 관한 특별법 · L013069 · 정의 «유족»
 def «유족» : World → Entity → Entity → Prop :=

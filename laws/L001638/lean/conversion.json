@@ -1,28 +1,40 @@
 {
  "entries": [
   {
-   "ident": "T1gaewolisang",
-   "term": "<<1개월이상>>"
+   "ident": "Q",
+   "term": "<<□>>"
   },
   {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
+   "ident": "QGeumji",
+   "term": "<<□금지>>"
   },
   {
-   "ident": "T5miteoinae",
-   "term": "<<5미터이내>>"
+   "ident": "QDanseo",
+   "term": "<<□단서>>"
   },
   {
-   "ident": "T6gaewolinae",
-   "term": "<<6개월이내>>"
+   "ident": "QSahang",
+   "term": "<<□사항>>"
   },
   {
-   "ident": "T70seisang",
-   "term": "<<70세이상>>"
+   "ident": "QWiban",
+   "term": "<<□위반>>"
   },
   {
-   "ident": "T75seisang",
-   "term": "<<75세이상>>"
+   "ident": "QUigyeongu",
+   "term": "<<□의경우>>"
+  },
+  {
+   "ident": "QJehandaesang",
+   "term": "<<□제한대상>>"
+  },
+  {
+   "ident": "QJijeong",
+   "term": "<<□지정>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Garyeoham",
@@ -1209,8 +1221,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan1nyeoninae",
-   "term": "<<기간1년이내>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigangyeonggwa",
@@ -1997,8 +2009,8 @@
    "term": "<<등록취소학원등>>"
   },
   {
-   "ident": "Deungrokchwisohu3nyeoninae",
-   "term": "<<등록취소후3년이내>>"
+   "ident": "DeungrokchwisohuQ",
+   "term": "<<등록취소후□>>"
   },
   {
    "ident": "Deungrokchwisohumigyeonggwa",
@@ -3027,6 +3039,10 @@
   {
    "ident": "Sayubalsaeng",
    "term": "<<사유발생>>"
+  },
+  {
+   "ident": "SayubalsaenghuQ",
+   "term": "<<사유발생후□>>"
   },
   {
    "ident": "Sayusomyeol",
@@ -4325,8 +4341,8 @@
    "term": "<<우측부분통행불가>>"
   },
   {
-   "ident": "Ucheukbubunpok6miteomiman",
-   "term": "<<우측부분폭6미터미만>>"
+   "ident": "UcheukbubunpokQ",
+   "term": "<<우측부분폭□>>"
   },
   {
    "ident": "Ucheukbubunpokchungbunhajianeum",
@@ -4917,8 +4933,8 @@
    "term": "<<유턴/3>>"
   },
   {
-   "ident": "Yuhyogigan1nyeon",
-   "term": "<<유효기간1년>>"
+   "ident": "YuhyogiganQ",
+   "term": "<<유효기간□>>"
   },
   {
    "ident": "Yuhyogiganjung",
@@ -5199,10 +5215,6 @@
   {
    "ident": "Jagyeokchwiso",
    "term": "<<자격취소>>"
-  },
-  {
-   "ident": "Jagyeokchwisohu3nyeon",
-   "term": "<<자격취소후3년>>"
   },
   {
    "ident": "Jagyeokhyoryeokjeongji",
@@ -5789,68 +5801,12 @@
    "term": "<<정확>>"
   },
   {
-   "ident": "Je163johaedang",
-   "term": "<<제163조해당>>"
-  },
-  {
-   "ident": "Je17jojehandaesang",
-   "term": "<<제17조제한대상>>"
-  },
-  {
    "ident": "Je1jongmyeonheo",
    "term": "<<제1종면허>>"
   },
   {
-   "ident": "Je1hanggeumji",
-   "term": "<<제1항금지>>"
-  },
-  {
-   "ident": "Je1hangdanseo",
-   "term": "<<제1항단서>>"
-  },
-  {
-   "ident": "Je1hangsahang",
-   "term": "<<제1항사항>>"
-  },
-  {
-   "ident": "Je1hanguigyeongu",
-   "term": "<<제1항의경우>>"
-  },
-  {
-   "ident": "Je2joje22hogamokjadongcha",
-   "term": "<<제2조제22호가목자동차>>"
-  },
-  {
    "ident": "Je2jongmyeonheo",
    "term": "<<제2종면허>>"
-  },
-  {
-   "ident": "Je2hang",
-   "term": "<<제2항>>"
-  },
-  {
-   "ident": "Je2hangjijeong",
-   "term": "<<제2항지정>>"
-  },
-  {
-   "ident": "Je2houigyeongu",
-   "term": "<<제2호의경우>>"
-  },
-  {
-   "ident": "Je53jowiban",
-   "term": "<<제53조위반>>"
-  },
-  {
-   "ident": "Je53joui5wiban",
-   "term": "<<제53조의5위반>>"
-  },
-  {
-   "ident": "Je68jowiban",
-   "term": "<<제68조위반>>"
-  },
-  {
-   "ident": "Je76jogyeolgyeok",
-   "term": "<<제76조결격>>"
   },
   {
    "ident": "Jegong",
@@ -6377,6 +6333,10 @@
    "term": "<<지정취소처분>>"
   },
   {
+   "ident": "JijeongchwisohuQ",
+   "term": "<<지정취소후□>>"
+  },
+  {
    "ident": "Jijeongtonghaeng",
    "term": "<<지정통행>>"
   },
@@ -6649,8 +6609,8 @@
    "term": "<<처분이의대상>>"
   },
   {
-   "ident": "Cheobunhu60ilinae",
-   "term": "<<처분후60일이내>>"
+   "ident": "CheobunhuQ",
+   "term": "<<처분후□>>"
   },
   {
    "ident": "Cheonjaejibyeonbudeuki",
@@ -6905,8 +6865,8 @@
    "term": "<<통보방법등사항>>"
   },
   {
-   "ident": "Tongbohu90ilinae",
-   "term": "<<통보후90일이내>>"
+   "ident": "TongbohuQ",
+   "term": "<<통보후□>>"
   },
   {
    "ident": "Tonghakbeoseu",

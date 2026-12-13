@@ -1,0 +1,92 @@
+{
+ "counts": {
+  "index": 2,
+  "ref_unresolved": 1,
+  "typed": 3,
+  "typed_age": 1,
+  "typed_denotes": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10년",
+   "owner": "A4_2.N2",
+   "src": "L000980.A4_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A4_2.N3",
+   "src": "L000980.A4_2.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "나이65",
+   "owner": "A10_2.N1",
+   "src": "L000980.A10_2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "14세미만",
+   "owner": "A15.N7",
+   "src": "L000980.A15.P4.I3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 14
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제7호사유",
+   "owner": "A19.N3",
+   "ref": {
+    "item": 7
+   },
+   "src": "L000980.A19.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "가중대상죄2",
+   "owner": "A29.N2",
+   "src": "L000980.A29.P2",
+   "status": "index"
+  }
+ ]
+}

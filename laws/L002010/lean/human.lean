@@ -31,8 +31,6 @@ opaque «이법» : World → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «자문/1» : World → Entity → Prop
 opaque «자진철거조건/1» : World → Entity → Prop
-opaque «제1항기간» : World → Entity → Prop
-opaque «제1항대부기간» : World → Entity → Prop
 opaque «주민의견수렴/1» : World → Entity → Prop
 opaque «축조/1» : World → Entity → Prop
 opaque «특별시장_광역시장_특별자치시장_특별자치도지사_시장_군수» : World → Entity → Prop
@@ -40,6 +38,9 @@ opaque «폐교안국유재산» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «활용목적시설/2» : World → Entity → Entity → Prop
 opaque «활용하려는» : World → Entity → Entity → Prop
+
+opaque «□기간» : Quantity.Value → World → Entity → Prop
+opaque «□대부기간» : Quantity.Value → World → Entity → Prop
 
 opaque «폐교재산활용촉진» : World → Entity → Entity → Prop
 
@@ -577,7 +578,7 @@ def A9.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, d) => («대부기간» w d)
     --| 조건: -
-    cond := fun w (x, d) => («제1항대부기간» w d)
+    cond := fun w (x, d) => («□대부기간» (.ref "L002010.A9.P1") w d)
     --| 행위: 갱신할수있다 (x 는 대부기간을 갱신할 수 있는 사건)
     act := fun w (x, d) => («갱신할수있다» w d) }
 
@@ -591,7 +592,7 @@ def A9.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (d, g) => ((«갱신» w d g) ∧ («갱신횟수» w g))
     --| 행위: 갱신기간초과불가 (기간 y 는 갱신기간을 초과할 수 없다)
-    act := fun w (d, g) => ¬ (∃ auto3 : Entity, ((«제1항기간» w auto3) ∧ («갱신기간초과불가» w g auto3))) }
+    act := fun w (d, g) => ¬ (∃ auto3 : Entity, ((«□기간» (.ref "L002010.A9.P1") w auto3) ∧ («갱신기간초과불가» w g auto3))) }
 
 --| 폐교재산의 활용촉진을 위한 특별법 · L002010.A10 · 규범 N1 (permission)
 --| 수도법 제7조제6항 허가기준에 대한 특례; 허가경우의 구체 내용은 대통령령 위임

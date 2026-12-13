@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012574
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «교육홍보» : World → Entity → Prop
 opaque «구성» : World → Entity → Entity → Prop
 opaque «구성운영» : World → Entity → Entity → Prop
@@ -845,7 +844,7 @@ def A12.N8 : NormB (Entity) :=
     --| 조건: 중앙심뇌혈관질환센터 (지정된 중앙심뇌혈관질환센터)
     cond := fun w y => («중앙심뇌혈관질환센터» w y)
     --| 행위: 지정기간 (센터 x 의 지정기간 c)
-    act := fun w y => (∃ auto7 : Entity, ((«5년» w auto7) ∧ («지정기간» w y auto7))) }
+    act := fun w y => (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 5 })) ∧ («지정기간» w y auto7))) }
 
 --| 심뇌혈관질환의 예방 및 관리에 관한 법률 · L012574.A12.P3 · 규범 N9 (power)
 def A12.N9 : NormB (Entity × Entity) :=

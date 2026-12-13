@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001980
 open Lawlean Lawlean.Sym
 
-opaque «20일이상» : World → Entity → Prop
-opaque «3년마다» : World → Entity → Prop
 opaque «강구» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «결산» : World → Entity → Prop
@@ -115,6 +113,11 @@ opaque «특별자치도지사» : World → Entity → Prop
 opaque «포괄승계인» : World → Entity → Entity → Prop
 opaque «환매요구/1» : World → Entity → Prop
 opaque «회계구분/1» : World → Entity → Prop
+
+opaque «□금지» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «농어촌정비사업» : World → Entity → Prop
 
@@ -616,8 +619,6 @@ opaque «사채발행액» : World → Entity → Entity → Prop
 
 opaque «자본금적립금합계» : World → Entity → Entity → Prop
 
-opaque «2배초과금지» : World → Entity → Entity → Prop
-
 opaque «보증» : World → Entity → Entity → Prop
 
 opaque «원리금상환» : World → Entity → Entity → Prop
@@ -784,8 +785,6 @@ opaque «제출» : World → Entity → Entity → Prop
 
 opaque «재정경제부장관» : World → Entity → Prop
 
-opaque «다음연도2월말» : World → Entity → Entity → Prop
-
 opaque «공공기관법» : World → Entity → Prop
 
 opaque «이법규정» : World → Entity → Prop
@@ -803,20 +802,6 @@ opaque «권리보유» : World → Entity → Entity → Prop
 opaque «등기대상» : World → Entity → Prop
 
 opaque «적용배제» : World → Entity → Entity → Prop
-
-opaque «농지법제9조» : World → Entity → Prop
-
-opaque «농지법제25조» : World → Entity → Prop
-
-opaque «제18조사업» : World → Entity → Prop
-
-opaque «제19조사업» : World → Entity → Prop
-
-opaque «제24조사업» : World → Entity → Prop
-
-opaque «제24조의2사업» : World → Entity → Prop
-
-opaque «제24조의3사업» : World → Entity → Prop
 
 opaque «조성재산» : World → Entity → Prop
 
@@ -861,8 +846,6 @@ opaque «이행» : World → Entity → Entity → Prop
 opaque «경영목표달성» : World → Entity → Prop
 
 opaque «지도감독사항» : World → Entity → Entity → Prop
-
-opaque «제10조사업» : World → Entity → Prop
 
 opaque «위탁대행사업» : World → Entity → Entity → Prop
 
@@ -1240,7 +1223,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k, e) => ((«설정예정» w k) ∧ Sym.«행위자» w k x)
     --| 행위: 공고 (사건 e 로 대상 y 를 공고함), 기간 (x 는 기간 (시점에서 시점까지)), 이해관계인 (x 는 이해관계인), 열람가능 (이해관계인이 y 를 열람할 수 있는 상태)
-    act := fun w (x, k, e) => (∃ e : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ auto8 : Entity, ((«20일이상» w auto8) ∧ («기간/2» w e auto8))) ∧ (∀ y : Entity, ((«이해관계인» w y) → («열람가능» w y k))))) }
+    act := fun w (x, k, e) => (∃ e : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.bound .ge (.period { days := 20 }))) ∧ («기간/2» w e auto8))) ∧ (∀ y : Entity, ((«이해관계인» w y) → («열람가능» w y k))))) }
 
 --| 한국농어촌공사 및 농지관리기금법 · L001980.A11.P3 · 규범 N3 (obligation)
 def A11.N3 : NormB (Entity × Entity × Entity) :=
@@ -1651,7 +1634,7 @@ def A23.N2 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, p) => («농림축산식품부장관» w x)
     --| 조건: 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, p) => ((«기간» w p) ∧ («3년마다» w p) ∧ («농지가격변동» w p))
+    cond := fun w (x, p) => ((«기간» w p) ∧ («□마다» (.period { years := 3 }) w p) ∧ («농지가격변동» w p))
     --| 행위: 자금지원규모정함 (x 가 기간 p 마다 농지매매사업 자금지원규모를 정함)
     act := fun w (x, p) => (∃ s : Entity, ((«자금지원규모» w s) ∧ («자금지원규모정함» w x s))) }
 
@@ -1951,7 +1934,7 @@ def A27.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사채발행액 (c 는 개체 x 의 사채 발행액), 자본금적립금합계 (c 는 개체 x 의 자본금과 적립금을 합친 금액)
     cond := fun w (x, c, d) => ((«사채발행액» w c x) ∧ («자본금적립금합계» w d x))
     --| 행위: 2배초과금지 (c 는 d 의 2배를 초과하지 않는다)
-    act := fun w (x, c, d) => («2배초과금지» w c d) }
+    act := fun w (x, c, d) => («□금지» (.bound .gt (.times (mkRat 2 1))) w c d) }
 
 --| 한국농어촌공사 및 농지관리기금법 · L001980.A27.P3 · 규범 N3 (permission)
 def A27.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2139,7 +2122,7 @@ def A39.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 회계연도 (t 는 회계연도이다), 결산보고서 (x 는 기금운용 결산보고서이다), 작성 (사건 e 에서 x 가 결산보고서 d 를 작성한다)
     cond := fun w (x, t, d, e, y) => ((«회계연도» w t) ∧ («결산보고서» w d) ∧ («작성/3» w e x d))
     --| 행위: 제출 (사건 e 에서 결산보고서 d 를 제출한다), 재정경제부장관 (x 는 재정경제부장관이다), 다음연도2월말 (날짜 d 는 회계연도 t 의 다음 연도 2월 말일이다)
-    act := fun w (x, t, d, e, y) => (∃ e2 y : Entity, ((«제출/3» w e2 x d) ∧ («재정경제부장관» w y) ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 d ∧ («다음연도2월말» w t e2))) }
+    act := fun w (x, t, d, e, y) => (∃ e2 y : Entity, ((«제출/3» w e2 x d) ∧ («재정경제부장관» w y) ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 d ∧ («다음연도□» (.dayOfYear 2 0) w t e2))) }
 
 --| 한국농어촌공사 및 농지관리기금법 · L001980.A40 · 규범 N1 (declaration)
 --| 준거 술어는 '따르다' 의 목적 관계를 나타내며 비규범적 정의 조항임; 실질 행위 주체가 아닌 적용 범위 지정
@@ -2173,9 +2156,9 @@ def A42.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공사 (이하 "공사"라 한다 — 한국농어촌공사를 가리키는 정의어)
     subject := fun w (x, k, b) => («공사» w x)
     --| 조건: 제18조사업 (k 는 제18조에 따른 농지매매사업), 제19조사업 (k 는 제19조에 따른 농지의 장기임대차사업), 제24조사업 (k 는 제24조에 따른 농지 등의 재개발 사업), 제24조의2사업 (k 는 제24조의2에 따른 농지의 매입ㆍ매도 사업), 제24조의3사업 (k 는 제24조의3에 따른 경영회생 지원 농지 매입 사업)
-    cond := fun w (x, k, b) => (((«제18조사업» w k) ∨ («제19조사업» w k) ∨ («제24조사업» w k) ∨ («제24조의2사업» w k) ∨ («제24조의3사업» w k)) ∧ («공사사업» w x k))
+    cond := fun w (x, k, b) => (((«□사업» (.ref "L001980.A18") w k) ∨ («□사업» (.ref "L001980.A19") w k) ∨ («□사업» (.ref "L001980.A24") w k) ∨ («□사업» (.ref "L001980.A24_2") w k) ∨ («□사업» (.ref "L001980.A24_3") w k)) ∧ («공사사업» w x k))
     --| 행위: 적용배제 (사건 e 가 사업 k 에 대해 조문 b 의 적용을 배제함), 농지법제9조 (b 는 농지법 제9조(농지의 위탁경영)), 농지법제25조 (b 는 농지법 제25조(묵시의 갱신))
-    act := fun w (x, k, b) => ((∃ e : Entity, («적용배제/3» w e k b)) ↔ ((«농지법제9조» w b) ∨ («농지법제25조» w b))) }
+    act := fun w (x, k, b) => ((∃ e : Entity, («적용배제/3» w e k b)) ↔ ((Quantity.denotes w b (.ref "L000479.A9")) ∨ (Quantity.denotes w b (.ref "L000479.A25")))) }
 
 --| 한국농어촌공사 및 농지관리기금법 · L001980.A44 · 규범 N1 (power)
 --| 「농어촌정비법」 제14조제1항 참조는 L000478.A14.P1 (규칙 추출과 일치, 모호하지 않음)
@@ -2297,7 +2280,8 @@ def A52.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ b i : Entity, (Sym.NormB.violatedBy A50_2.N1 w (x, i, b)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 한국농어촌공사 및 농지관리기금법 · L001980 · 간주 «등기»
 def A45.P3 : Deeming :=

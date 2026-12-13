@@ -1,0 +1,135 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "typed": 4,
+  "typed_denotes": 1,
+  "typed_generic": 3,
+  "unparsed": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A56.P1",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L012265.A56",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "보고기한15일",
+   "owner": "A33.N1",
+   "src": "L012265.A33",
+   "status": "typed",
+   "stem": "보고기한□",
+   "values": [
+    {
+     "days": 15,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "이북5도지정대상",
+   "owner": "A36.N2",
+   "reason": "digits not understood: '5'",
+   "src": "L012265.A36.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "이북5도무형유산지정",
+   "owner": "A36.N2",
+   "reason": "digits not understood: '5'",
+   "src": "L012265.A36.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항제2항경우",
+   "owner": "A37.N3",
+   "src": "L012265.A37.P3",
+   "status": "typed",
+   "stem": "□□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012265.A37.P1"
+    },
+    {
+     "t": "ref",
+     "uid": "L012265.A37.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "4년",
+   "owner": "A41.N6",
+   "src": "L012265.A41.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 4
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호사유",
+   "owner": "A42.N1",
+   "src": "L012265.A42.P1",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012265.A42.P1.I1"
+    }
+   ]
+  }
+ ]
+}

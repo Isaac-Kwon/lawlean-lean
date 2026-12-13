@@ -59,6 +59,8 @@ opaque «협조/1» : World → Entity → Prop
 opaque «협조/3» : World → Entity → Entity → Entity → Prop
 opaque «활용/2» : World → Entity → Entity → Prop
 
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+
 opaque «형» : World → Entity → Prop
 
 opaque «학술사항» : World → Entity → Prop
@@ -404,8 +406,6 @@ opaque «국세징수절차준용» : World → Entity → Prop
 opaque «구체기준위임» : World → Prop
 def «구체기준위임».delegated : Delegated Unit :=
   { src := "L000857.A19.P4", instrument := "대통령령", what := "사업비 환수의 구체적인 기준, 규모 등" }
-
-opaque «제19조사유» : World → Entity → Prop
 
 opaque «선정제외» : World → Entity → Entity → Prop
 
@@ -1134,7 +1134,7 @@ def A20.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관)
     subject := fun w (x, y, e) => («교육부장관» w x)
     --| 조건: 연구자 (x 는 연구자), 대학등 (x 는 대학등), 제19조사유 (x 가 제19조제1항 각 호 또는 제2항 각 호의 어느 하나에 해당한다)
-    cond := fun w (x, y, e) => ((«연구자» w y) ∨ ((«대학등» w y) ∧ («제19조사유» w y)))
+    cond := fun w (x, y, e) => ((«연구자» w y) ∨ ((«대학등» w y) ∧ («□사유» (.ref "L000857.A19") w y)))
     --| 행위: 선정제외 (사건 e 로 x 를 대상 y 의 선정에서 제외한다 (y 는 제6조제1항 학술지원 대상자 선정)), 제외기간 (제외 기간 y 가 1년 이상 10년 이하의 범위 안에 있다)
     act := fun w (x, y, e) => (∃ e : Entity, ((∃ auto5 : Entity, ((OT.evaluative "1년 이상 10년 이하의 범위에서" "L000857.A20.P1" w auto5) ∧ («선정제외/3» w e y auto5))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 면제: -

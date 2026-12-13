@@ -1,0 +1,92 @@
+{
+ "counts": {
+  "index": 1,
+  "kept_kind": 2,
+  "typed": 2,
+  "typed_generic": 2,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "10분의3초과금지",
+   "owner": "A3.N5",
+   "src": "L014118.A3.P3",
+   "status": "typed",
+   "stem": "□금지",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "den": 10,
+      "num": 3,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A3.N7",
+   "src": "L014118.A3.P5",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항제1호사유",
+   "owner": "A7.N2",
+   "src": "L014118.A7.P2",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014118.A7.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "제69조제1호단서",
+   "owner": "A7.N2",
+   "src": "L014118.A7.P2",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "국가공무원법33조6호의2죄",
+   "owner": "A8.N1",
+   "reason": "digits not understood: '2'",
+   "src": "L014118.A8",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "국가공무원법33조6호의3죄",
+   "owner": "A8.N1",
+   "reason": "digits not understood: '3'",
+   "src": "L014118.A8",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제1항각호직",
+   "owner": "A9.N1",
+   "src": "L014118.A9.P1",
+   "status": "kept_kind"
+  }
+ ]
+}

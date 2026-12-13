@@ -44,7 +44,6 @@ opaque «지원/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «지정» : World → Entity → Entity → Prop
 opaque «처분» : World → Entity → Prop
 opaque «처분받음» : World → Entity → Entity → Prop
-opaque «통지후7일» : World → Entity → Entity → Prop
 opaque «표시/1» : World → Entity → Prop
 opaque «표준화권고/1» : World → Entity → Prop
 opaque «표준화사업실시/1» : World → Entity → Prop
@@ -53,6 +52,9 @@ opaque «필요조치/1» : World → Entity → Prop
 opaque «해당사유» : World → Entity → Prop
 opaque «행정처분수령자» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «통지후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «악의» : World → Entity → Entity → Prop
 
@@ -613,8 +615,6 @@ opaque «과징금부과가능» : World → Entity → Entity → Prop
 opaque «영업정지처분대상» : World → Entity → Entity → Prop
 
 opaque «시설기준미비» : World → Entity → Prop
-
-opaque «제22조위반» : World → Entity → Prop
 
 opaque «과징금징수액» : World → Entity → Entity → Prop
 
@@ -1617,7 +1617,7 @@ def A27.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, e) => («행정처분수령자» w x)
     --| 조건: 처분통지 (사건 a 는 처분 k 의 통지)
-    cond := fun w (x, i, e) => (∃ a : Entity, ((«처분받음» w x i) ∧ («처분통지» w a x) ∧ («통지후7일» w a e)))
+    cond := fun w (x, i, e) => (∃ a : Entity, ((«처분받음» w x i) ∧ («처분통지» w a x) ∧ («통지후□» (.period { days := 7 }) w a e)))
     --| 행위: 반납 (사건 e 는 x 가 신고증 또는 등록증을 반납하는 행위), 신고증등록증 (x 는 신고증 또는 등록증)
     act := fun w (x, i, e) => (∃ f c : Entity, ((«반납/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f c ∧ («신고증등록증» w c))) }
 
@@ -1629,7 +1629,7 @@ def A28.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, e) => («시장ㆍ군수ㆍ구청장» w x)
     --| 조건: 노래연습장업자 (x 는 노래연습장업자), 시설기준미비 (x 가 제18조의 시설기준을 갖추지 못함), 제22조위반 (x 가 제22조제1항제2호 또는 제6호를 위반함), 영업정지처분대상 (x 가 y 에 대해 영업정지처분을 하여야 하는 때에 해당함)
-    cond := fun w (x, y, e) => ((«노래연습장업자» w y) ∧ ((«시설기준미비» w y) ∨ («제22조위반» w y)) ∧ («영업정지처분대상» w x y))
+    cond := fun w (x, y, e) => ((«노래연습장업자» w y) ∧ ((«시설기준미비» w y) ∨ («□위반» (.ref "L010197.A22") w y)) ∧ («영업정지처분대상» w x y))
     --| 행위: -
     act := fun w (x, y, e) => (∃ e : Entity, ((«과징금부과» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 

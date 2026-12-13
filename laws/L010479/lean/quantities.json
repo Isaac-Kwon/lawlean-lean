@@ -1,0 +1,212 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "kept_kind": 1,
+  "typed": 6,
+  "typed_denotes": 1,
+  "typed_generic": 5,
+  "unparsed": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A58.N1",
+   "model_won": [
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L010479.A58",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A59.N1",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L010479.A59",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4항제2호해당",
+   "owner": "def:민간위원",
+   "src": "L010479.A7.P5",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010479.A7.P4.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A7.N11",
+   "src": "L010479.A7.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항각호사항포함",
+   "owner": "A17.N3",
+   "src": "L010479.A17.P2",
+   "status": "typed",
+   "stem": "□각호사항포함",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010479.A17.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "요청일이후15일이내",
+   "owner": "A17.N4",
+   "src": "L010479.A17.P2",
+   "status": "typed",
+   "stem": "요청일이후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 15,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "다음연도2월말",
+   "owner": "A39.N4",
+   "src": "L010479.A39.P3",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항조치",
+   "owner": "A47.N2",
+   "src": "L010479.A47.P2",
+   "status": "typed",
+   "stem": "□조치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010479.A47.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제54조대상자",
+   "owner": "A54.N1",
+   "src": "L010479.A54",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "위탁업무수행자3항",
+   "owner": "A57.N5",
+   "reason": "digits not understood: '3'",
+   "src": "L010479.A57.I5",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "위탁업무수행자4항",
+   "owner": "A57.N6",
+   "reason": "digits not understood: '4'",
+   "src": "L010479.A57.I6",
+   "status": "unparsed"
+  }
+ ]
+}

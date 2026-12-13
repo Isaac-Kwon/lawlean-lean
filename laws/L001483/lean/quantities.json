@@ -1,0 +1,176 @@
+{
+ "counts": {
+  "ceilings_agree": 3,
+  "typed": 5,
+  "typed_generic": 5
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A46.I1",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L001483.A46.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A46.I2",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L001483.A46.I2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 1000000
+      }
+     }
+    ]
+   ],
+   "id": "A47",
+   "model_won": [
+    1000000
+   ],
+   "rule_won": [
+    1000000
+   ],
+   "src": "L001483.A47",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "길이24미터이상어선",
+   "owner": "A4.N1",
+   "src": "L001483.A4.P1",
+   "status": "typed",
+   "stem": "길이□어선",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 24,
+      "t": "amount",
+      "unit": "m"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "총톤수300톤이상어선",
+   "owner": "A26_2.N1",
+   "src": "L001483.A26_2.P1",
+   "status": "typed",
+   "stem": "총톤수□어선",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 300,
+      "t": "amount",
+      "unit": "t"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "유효기간5년",
+   "owner": "A28.N1",
+   "src": "L001483.A28.P1",
+   "status": "typed",
+   "stem": "유효기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항거래계약서",
+   "owner": "A31_8.N2",
+   "src": "L001483.A31_8.P2",
+   "status": "typed",
+   "stem": "□거래계약서",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001483.A31_8.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "보존기간3년",
+   "owner": "A31_8.N2",
+   "src": "L001483.A31_8.P2",
+   "status": "typed",
+   "stem": "보존기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  }
+ ]
+}

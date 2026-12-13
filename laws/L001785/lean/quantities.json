@@ -1,0 +1,110 @@
+{
+ "counts": {
+  "ceilings_agree": 3,
+  "kept_kind": 1,
+  "unparsed": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 1000000
+      }
+     }
+    ]
+   ],
+   "id": "A33.P2.I1",
+   "model_won": [
+    1000000
+   ],
+   "rule_won": [
+    1000000
+   ],
+   "src": "L001785.A33.P2.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 1000000
+      }
+     }
+    ]
+   ],
+   "id": "A33.P2.I2",
+   "model_won": [
+    1000000
+   ],
+   "rule_won": [
+    1000000
+   ],
+   "src": "L001785.A33.P2.I2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 1000000
+      }
+     }
+    ]
+   ],
+   "id": "A33.P2.I3",
+   "model_won": [
+    1000000
+   ],
+   "rule_won": [
+    1000000
+   ],
+   "src": "L001785.A33.P2.I3",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제1항제1호해당",
+   "owner": "A4.N1",
+   "src": "L001785.A4.P1",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "위반행위30_31",
+   "owner": "A32.N1",
+   "reason": "digits not understood: '30_31'",
+   "src": "L001785.A32",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "위반행위30_31",
+   "owner": "A32.P1",
+   "reason": "digits not understood: '30_31'",
+   "src": "L001785.A32",
+   "status": "unparsed"
+  }
+ ]
+}

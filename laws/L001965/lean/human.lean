@@ -46,6 +46,8 @@ opaque «협조/1» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
 opaque «확인결과» : World → Entity → Prop
 
+opaque «제출일전□현재» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «병역부정회피» : World → Entity → Entity → Prop
 
 opaque «병역의무자진이행» : World → Entity → Prop
@@ -317,8 +319,6 @@ opaque «임명동의안등제출» : World → Entity → Entity → Prop
 opaque «임명동의안등처리» : World → Entity → Prop
 
 opaque «신고받음» : World → Entity → Entity → Prop
-
-opaque «제출일전1개월현재» : World → Entity → Entity → Prop
 
 opaque «신고의무자가됨» : World → Entity → Entity → Prop
 
@@ -641,7 +641,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 병역사항 (c 는 제3조에 따른 병역사항), 등록 (x 가 사건 y 의 후보자 등록을 하다)
     cond := fun w (x, c, e) => ((«등록예정» w x) ∧ («병역사항» w c) ∧ («등록» w e x))
     --| 행위: 신고 (사건 e 로 x 가 병역사항을 신고하다), 서면 (e 가 서면 방식으로 이루어지다), 관할선거구선거관리위원회 (x 는 관할 선거구 선거관리위원회), 1개월이내 (1개월 이내)
-    act := fun w (x, c, e) => (∃ f : Entity, ((«신고» w f x) ∧ Sym.«대상» w f c ∧ («서면» w f) ∧ (∃ auto5 : Entity, ((«관할선거구선거관리위원회» w auto5) ∧ Sym.«상대방» w f auto5)) ∧ (Sym.evaluative2 "1개월 이내" "L001965.A9" w f e))) }
+    act := fun w (x, c, e) => (∃ f : Entity, ((«신고» w f x) ∧ Sym.«대상» w f c ∧ («서면» w f) ∧ (∃ auto5 : Entity, ((«관할선거구선거관리위원회» w auto5) ∧ Sym.«상대방» w f auto5)) ∧ (Quantity.span .le ({ months := 1 }) w f e))) }
 
 --| 공직자 등의 병역사항 신고 및 공개에 관한 법률 · L001965.A9.P2 · 규범 N2 (obligation)
 def A9.N2 : NormB (Entity × Entity × Entity) :=
@@ -674,7 +674,7 @@ def A9.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 당선인확정 (x 의 당선인 확정), 병역사항 (c 는 제3조에 따른 병역사항)
     cond := fun w (x, c, e) => ((«당선인확정» w e) ∧ («병역사항» w c))
     --| 행위: 통보 (사건 e 로 x 가 병역사항을 상대에게 알리다), 1개월이내 (1개월 이내)
-    act := fun w (x, c, e) => (∃ f : Entity, ((«통보» w f x) ∧ Sym.«대상» w f c ∧ (Sym.evaluative2 "1개월 이내" "L001965.A9" w f e))) }
+    act := fun w (x, c, e) => (∃ f : Entity, ((«통보» w f x) ∧ Sym.«대상» w f c ∧ (Quantity.span .le ({ months := 1 }) w f e))) }
 
 --| 공직자 등의 병역사항 신고 및 공개에 관한 법률 · L001965.A10.P1 · 규범 N1 (obligation)
 --| 서면 수단은 병역사항신고 술어에 포함
@@ -684,7 +684,7 @@ def A10.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공직후보자 (x 는 인사청문회법상 공직후보자)
     subject := fun w (x, c, e) => («공직후보자» w x)
     --| 조건: 공직후보자 (x 는 인사청문회법상 공직후보자), 임명동의안등제출 (x 가 사건 e 로 임명동의안등을 국회에 제출하다), 제출일전1개월현재 (병역사항 c 가 사건 e 의 제출일 전 1개월 현재의 것이다), 병역사항 (c 는 제3조에 따른 병역사항)
-    cond := fun w (x, c, e) => ((«공직후보자» w x) ∧ (∃ d : Entity, ((«임명동의안등제출» w d x) ∧ («제출일전1개월현재» w e c) ∧ («병역사항» w c))))
+    cond := fun w (x, c, e) => ((«공직후보자» w x) ∧ (∃ d : Entity, ((«임명동의안등제출» w d x) ∧ («제출일전□현재» (.period { months := 1 }) w e c) ∧ («병역사항» w c))))
     --| 행위: 병역사항신고 (x 가 사건 e 로 병역사항을 서면으로 신고하다)
     act := fun w (x, c, e) => (∃ f : Entity, ((«병역사항신고» w f x) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f c ∧ Sym.«내용» w f c)) }
 

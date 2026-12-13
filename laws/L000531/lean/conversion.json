@@ -5,6 +5,50 @@
    "term": "<<N1에_준함>>"
   },
   {
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
+  },
+  {
+   "ident": "QDanseohaedang",
+   "term": "<<□단서해당>>"
+  },
+  {
+   "ident": "QMuhyojeokyong",
+   "term": "<<□무효적용>>"
+  },
+  {
+   "ident": "QMunseosuryeong",
+   "term": "<<□문서수령>>"
+  },
+  {
+   "ident": "QSageon",
+   "term": "<<□사건>>"
+  },
+  {
+   "ident": "QSasil",
+   "term": "<<□사실>>"
+  },
+  {
+   "ident": "QSachae",
+   "term": "<<□사채>>"
+  },
+  {
+   "ident": "QSahang",
+   "term": "<<□사항>>"
+  },
+  {
+   "ident": "QSahang11",
+   "term": "<<□사항/1.1>>"
+  },
+  {
+   "ident": "QJeungmyeongjeokyong",
+   "term": "<<□증명적용>>"
+  },
+  {
+   "ident": "QChaegwon",
+   "term": "<<□채권>>"
+  },
+  {
    "ident": "Gagyeokjosagyeolgwa",
    "term": "<<가격조사결과>>"
   },
@@ -609,10 +653,6 @@
    "term": "<<민법324조3항적용>>"
   },
   {
-   "ident": "Minbeop685jojunyong",
-   "term": "<<민법685조준용>>"
-  },
-  {
    "ident": "Minbeopje336jo",
    "term": "<<민법제336조>>"
   },
@@ -905,8 +945,8 @@
    "term": "<<사채발행자>>"
   },
   {
-   "ident": "Sachaeboyu10bunui1isang",
-   "term": "<<사채보유10분의1이상>>"
+   "ident": "SachaeboyuQ",
+   "term": "<<사채보유□>>"
   },
   {
    "ident": "Sachaeboyuja",
@@ -977,16 +1017,8 @@
    "term": "<<사채총액/1>>"
   },
   {
-   "ident": "Sachaechongaek10bunui1sachaegwonja",
-   "term": "<<사채총액10분의1사채권자>>"
-  },
-  {
-   "ident": "Sachaechongaek10bunui1sachaegwonja1",
-   "term": "<<사채총액10분의1사채권자/1>>"
-  },
-  {
-   "ident": "Sachaechongaek10bunui1isangsachaegwonja",
-   "term": "<<사채총액10분의1이상사채권자>>"
+   "ident": "SachaechongaekQSachaegwonja",
+   "term": "<<사채총액□사채권자>>"
   },
   {
    "ident": "Sachaechongaekyeoreocharyebalhaeng",
@@ -1717,46 +1749,6 @@
    "term": "<<정하여짐>>"
   },
   {
-   "ident": "Je13josahang",
-   "term": "<<제13조사항>>"
-  },
-  {
-   "ident": "Je13josahang2",
-   "term": "<<제13조사항/2>>"
-  },
-  {
-   "ident": "Je17josahang",
-   "term": "<<제17조사항>>"
-  },
-  {
-   "ident": "Je17josahang1",
-   "term": "<<제17조사항/1>>"
-  },
-  {
-   "ident": "Je18josageon",
-   "term": "<<제18조사건>>"
-  },
-  {
-   "ident": "Je1hanggyeongu",
-   "term": "<<제1항경우>>"
-  },
-  {
-   "ident": "Je1hangmunseosuryeong",
-   "term": "<<제1항문서수령>>"
-  },
-  {
-   "ident": "Je1hangsasil",
-   "term": "<<제1항사실>>"
-  },
-  {
-   "ident": "Je1hangjeungmyeong",
-   "term": "<<제1항증명>>"
-  },
-  {
-   "ident": "Je1hangchaegwon",
-   "term": "<<제1항채권>>"
-  },
-  {
    "ident": "Je1hoeihubalhaeng",
    "term": "<<제1회이후발행>>"
   },
@@ -1765,32 +1757,8 @@
    "term": "<<제1회이후발행/1>>"
   },
   {
-   "ident": "Je28jo1hangsachae",
-   "term": "<<제28조1항사채>>"
-  },
-  {
-   "ident": "Je32jojeungmyeongjeokyong",
-   "term": "<<제32조증명적용>>"
-  },
-  {
-   "ident": "Je33jomuhyojeokyong",
-   "term": "<<제33조무효적용>>"
-  },
-  {
    "ident": "Je3ja",
    "term": "<<제3자>>"
-  },
-  {
-   "ident": "Je54jodanseohaedang",
-   "term": "<<제54조단서해당>>"
-  },
-  {
-   "ident": "Je86jogyeongu",
-   "term": "<<제86조경우>>"
-  },
-  {
-   "ident": "Je88jogyeongu",
-   "term": "<<제88조경우>>"
   },
   {
    "ident": "Jehabitat",

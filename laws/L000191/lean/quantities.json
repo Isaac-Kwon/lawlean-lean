@@ -1,0 +1,229 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 11,
+  "typed_denotes": 2,
+  "typed_generic": 9
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "보육정원50명미만",
+   "owner": "A15_2.N1",
+   "src": "L000191.A15_2.P1",
+   "status": "typed",
+   "stem": "보육정원□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "n": 50,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "보육정원50명미만",
+   "owner": "A15_2.N1",
+   "src": "L000191.A15_2.P1",
+   "status": "typed",
+   "stem": "보육정원□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "n": 50,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "전체위원2분의1이상",
+   "owner": "A15_3.N5",
+   "src": "L000191.A15_3.P3",
+   "status": "typed",
+   "stem": "전체위원□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 2,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "60일이상",
+   "owner": "A15_4.N5",
+   "src": "L000191.A15_4.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수12",
+   "owner": "A27.N1",
+   "src": "L000191.A27",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "자녀2명이상",
+   "owner": "A34.N5",
+   "src": "L000191.A34.P5",
+   "status": "typed",
+   "stem": "자녀□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "90일이상",
+   "owner": "A34_2.N3",
+   "src": "L000191.A34_2.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제38조의2위반",
+   "owner": "A40.N1",
+   "src": "L000191.A40",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000191.A38_2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ext",
+   "name": "사회복지사업법27조",
+   "owner": "A43_3.N4",
+   "src": "L000191.A43_3.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000202.A27"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ext",
+   "name": "사회복지사업법27조",
+   "owner": "A43_3.N4",
+   "src": "L000191.A43_3.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000202.A27"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제45조제1항사유",
+   "owner": "A45_2.N1",
+   "src": "L000191.A45_2.P1",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000191.A45.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "정지처분3회이상",
+   "owner": "A48.N1",
+   "src": "L000191.A48.P1",
+   "status": "typed",
+   "stem": "정지처분□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 3,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  }
+ ]
+}

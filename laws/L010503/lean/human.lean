@@ -73,8 +73,6 @@ opaque «인감카드발급» : World → Entity → Prop
 opaque «전산처리/3» : World → Entity → Entity → Entity → Prop
 opaque «전송» : World → Entity → Prop
 opaque «접수번호순서처리/3» : World → Entity → Entity → Entity → Prop
-opaque «제1항등기» : World → Entity → Prop
-opaque «제87조제1항에따른처리» : World → Entity → Entity → Entity → Prop
 opaque «조서작성/1» : World → Entity → Prop
 opaque «조직변경신청» : World → Entity → Entity → Prop
 opaque «준용» : World → Entity → Prop
@@ -91,6 +89,15 @@ opaque «합산기간/2» : World → Entity → Entity → Prop
 opaque «해산등기/1» : World → Entity → Prop
 opaque «해산사유» : World → Entity → Prop
 opaque «회사또는합자조합» : World → Entity → Prop
+
+opaque «□규정» : Quantity.Value → World → Entity → Prop
+opaque «□등기» : Quantity.Value → World → Entity → Prop
+opaque «□변경설립» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□에따른처리» : Quantity.Value → World → Entity → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «상업등기» : World → Entity → Prop
 
@@ -335,8 +342,6 @@ opaque «사유발생» : World → Entity → Prop
 def «사유발생».delegated : Delegated Unit :=
   { src := "L010503.A19", instrument := "대법원규칙", what := "등기기록 폐쇄를 허용하는 사유" }
 
-opaque «해산후10년경과» : World → Entity → Prop
-
 opaque «폐쇄가능» : World → Entity → Entity → Prop
 
 opaque «등기기록폐쇄» : World → Entity → Entity → Prop
@@ -493,8 +498,6 @@ opaque «취소» : World → Entity → Prop
 
 opaque «무효원인사유» : World → Entity → Prop
 
-opaque «제26조10호적용» : World → Entity → Prop
-
 opaque «행정구역변경» : World → Entity → Prop
 
 opaque «등기기록에기록» : World → Entity → Entity → Prop
@@ -560,12 +563,6 @@ opaque «상호등기부» : World → Entity → Prop
 opaque «따로등기» : World → Entity → Entity → Prop
 
 opaque «적용대상» : World → Entity → Entity → Prop
-
-opaque «제30조규정» : World → Entity → Prop
-
-opaque «제33조규정» : World → Entity → Prop
-
-opaque «제35조규정» : World → Entity → Prop
 
 opaque «사원» : World → Entity → Entity → Prop
 
@@ -639,17 +636,11 @@ opaque «예정기간내본등기» : World → Entity → Prop
 
 opaque «공탁금회수가능» : World → Entity → Entity → Prop
 
-opaque «제42조1항1호해당» : World → Entity → Prop
-
-opaque «제42조1항2호해당» : World → Entity → Prop
-
 opaque «상호가등기말소» : World → Entity → Prop
 
 opaque «국고귀속» : World → Entity → Prop
 
 opaque «회사또는발기인등» : World → Entity → Prop
-
-opaque «제29조적용» : World → Entity → Prop
 
 opaque «미성년자등기사항» : World → Entity → Prop
 
@@ -795,8 +786,6 @@ opaque «대표자» : World → Entity → Entity → Prop
 
 opaque «본점소재지관할등기소» : World → Entity → Entity → Prop
 
-opaque «제62조1항변경설립» : World → Entity → Prop
-
 opaque «본점소재지등기» : World → Entity → Prop
 
 opaque «함께처리» : World → Entity → Entity → Prop
@@ -907,8 +896,6 @@ opaque «청산종결등기» : World → Entity → Entity → Prop
 
 opaque «외국회사» : World → Entity → Prop
 
-opaque «제31조준용» : World → Entity → Entity → Prop
-
 opaque «착오» : World → Entity → Entity → Prop
 
 opaque «등기 착오나 빠짐» : World → Entity → Prop
@@ -933,8 +920,6 @@ opaque «말소신청가능» : World → Entity → Entity → Prop
 
 opaque «등기당사자» : World → Entity → Entity → Prop
 
-opaque «제26조사유» : World → Entity → Entity → Prop
-
 opaque «무효원인» : World → Entity → Entity → Prop
 
 opaque «소무효주장한정» : World → Entity → Entity → Prop
@@ -942,8 +927,6 @@ opaque «소무효주장한정» : World → Entity → Entity → Prop
 opaque «거소» : World → Entity → Entity → Prop
 
 opaque «등기를마침» : World → Entity → Prop
-
-opaque «제77조해당» : World → Entity → Prop
 
 opaque «이의미진술» : World → Entity → Entity → Prop
 
@@ -1012,8 +995,6 @@ opaque «이유없음» : World → Entity → Prop
 opaque «의견» : World → Entity → Prop
 
 opaque «등기후이의» : World → Entity → Entity → Prop
-
-opaque «제77조사유» : World → Entity → Entity → Prop
 
 opaque «집행정지효력» : World → Entity → Prop
 
@@ -1691,7 +1672,7 @@ def A27.N1 : NormB (Entity × Entity) :=
     --| 조건: 무효원인사유 (x 는 소로써만 주장할 수 있는 무효 또는 취소의 원인이 있는 등기할 사항), 소 (x 는 소 (원고가 법원에 심판을 구하는 신청)), 제소기간내제기 (소 a 가 제기기간 내에 제기되었다)
     cond := fun w (x, a) => ((«무효원인사유» w x) ∧ («소» w a) ∧ Sym.«대상» w a x ∧ ¬ (OT.evaluative "제기기간 내에 제기" "L010503.A27" w a))
     --| 행위: 제26조10호적용 (x 등기신청에 제26조제10호가 적용된다)
-    act := fun w (x, a) => ¬ («제26조10호적용» w x) }
+    act := fun w (x, a) => ¬ («□적용» (.ref "L010503.A26.I10") w x) }
 
 --| 상업등기법 · L010503.A29 · 규범 N1 (prohibition)
 --| 상호 등기 신청 자체를 금지; 등기 주체 x 와 기등기 상인 z 를 구분
@@ -1889,7 +1870,7 @@ def A37.N2 : NormB (Entity × Entity) :=
     --| 주체: 회사 (x 는 상행위나 그 밖의 영리를 목적으로 하여 설립한 법인)
     subject := fun w (x, r) => («회사» w x)
     --| 조건: 제30조규정 (x 는 제30조 (등기사항) 규정), 제33조규정 (x 는 제33조 (상호의 상속 또는 양도의 등기) 규정), 제35조규정 (x 는 제35조 (상속인에 의한 등기신청) 규정)
-    cond := fun w (x, r) => ((«제30조규정» w r) ∨ («제33조규정» w r) ∨ («제35조규정» w r))
+    cond := fun w (x, r) => ((«□규정» (.ref "L010503.A30") w r) ∨ («□규정» (.ref "L010503.A33") w r) ∨ («□규정» (.ref "L010503.A35") w r))
     --| 행위: 적용대상 (규정 r 이 개체 y 에 적용된다)
     act := fun w (x, r) => ¬ («적용대상» w r x) }
 
@@ -2166,11 +2147,11 @@ def A44.N1 : NormB (Entity × Entity) :=
     --| 주체: 회사또는발기인등 (x 는 회사 또는 발기인등 (주식회사 발기인 등 포함))
     subject := fun w (x, i) => («회사또는발기인등» w x)
     --| 조건: 예정기간내본등기 (x 는 예정기간 내에 본등기를 한 상태 (상법 회사설립 관련 본등기)), 제42조1항1호해당 (x 가 제42조제1항제1호(상호 변경 시 가등기 관련 사유)에 해당한다), 제42조1항2호해당 (x 가 제42조제1항제2호(본점 이전 시 가등기 관련 사유)에 해당한다)
-    cond := fun w (x, i) => ((«예정기간내본등기» w x) ∧ ¬ ((«제42조1항1호해당» w x) ∨ («제42조1항2호해당» w x)))
+    cond := fun w (x, i) => ((«예정기간내본등기» w x) ∧ ¬ ((«□해당» (.ref "L010503.A42.P1.I1") w x) ∨ («□해당» (.ref "L010503.A42.P1.I2") w x)))
     --| 행위: 공탁금회수가능 (x 가 공탁금 i 를 회수할 수 있는 권한이 있다 (회사 또는 발기인등))
     act := fun w (x, i) => («공탁금회수가능» w x i)
     --| 면제: 제42조1항1호해당 (x 가 제42조제1항제1호(상호 변경 시 가등기 관련 사유)에 해당한다), 제42조1항2호해당 (x 가 제42조제1항제2호(본점 이전 시 가등기 관련 사유)에 해당한다)
-    exempt := fun w (x, i) => ((«제42조1항1호해당» w x) ∨ («제42조1항2호해당» w x)) }
+    exempt := fun w (x, i) => ((«□해당» (.ref "L010503.A42.P1.I1") w x) ∨ («□해당» (.ref "L010503.A42.P1.I2") w x)) }
 
 --| 상업등기법 · L010503.A44.P2 · 규범 N2 (constitutive)
 --| x 는 상호 가등기 대상 상호(상인 또는 상호 권리자)로 암묵적 결속
@@ -2452,7 +2433,7 @@ def A51.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c) => True
     --| 조건: -
-    cond := fun w (x, c) => («제1항등기» w x)
+    cond := fun w (x, c) => («□등기» (.ref "L010503.A51.P1") w x)
     --| 행위: 등기사항제외 (사건 e 에서 사항 c 는 등기하지 않는다 (c 는 제50조제1항제2호·제3호 사항))
     act := fun w (x, c) => ¬ («등기사항제외» w x c) }
 
@@ -2607,7 +2588,7 @@ def A63.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 대표자 (x 는 회사 y 의 대표자)
     subject := fun w (x, e, f, r, y) => («대표자» w x y)
     --| 조건: 본점소재지등기 (e 는 본점 소재지에서 하는 등기 신청), 제62조1항변경설립 (e 는 제62조제1항의 변경 또는 설립등기 신청), 해산등기 (e 는 회사 x 에 대한 상법 제520조의2제1항에 따른 해산등기), 등기소 (x 는 등기소), 본점소재지관할등기소 (등기소 x 는 회사 y 의 본점 소재지를 관할한다)
-    cond := fun w (x, e, f, r, y) => ((«본점소재지등기» w e) ∧ («제62조1항변경설립» w e) ∧ («해산등기/1» w f) ∧ («등기소» w r) ∧ («본점소재지관할등기소» w r y))
+    cond := fun w (x, e, f, r, y) => ((«본점소재지등기» w e) ∧ («□변경설립» (.ref "L010503.A62.P1") w e) ∧ («해산등기/1» w f) ∧ («등기소» w r) ∧ («본점소재지관할등기소» w r y))
     --| 행위: 동시신청 (x 는 조직변경으로 인한 설립등기의 신청과 해산등기의 신청을 동시에 하는 것)
     act := fun w (x, e, f, r, y) => («동시신청/2» w e f) }
 
@@ -2822,7 +2803,7 @@ def A74.N1 : NormB (Entity × Entity) :=
     --| 조건: 영업소이전 (x 는 상호를 등기한 사람이 영업소를 다른 등기소 관할구역으로 이전한 상태)
     cond := fun w (x, e) => (∃ z : Entity, («영업소이전/2» w z x))
     --| 행위: 제31조준용 (사건 e 에 제31조의 절차가 준용됨 (필요한 읽기 변경 포함))
-    act := fun w (x, e) => («제31조준용» w e x) }
+    act := fun w (x, e) => («□준용» (.ref "L010503.A31") w e x) }
 
 --| 상업등기법 · L010503.A75 · 규범 N1 (permission)
 def A75.N1 : NormB (Entity × Entity) :=
@@ -2868,7 +2849,7 @@ def A77.N1 : NormB (Entity × Entity) :=
     --| 주체: 등기당사자 (x 는 등기 e 의 당사자)
     subject := fun w (x, e) => («등기당사자» w x e)
     --| 조건: 제26조사유 (사건 p 가 제26조제1호~제3호 사유에 해당), 무효원인 (등기 e 에 무효의 원인이 있다), 소무효주장한정 (무효를 소로써만 주장할 수 있다)
-    cond := fun w (x, e) => ((∃ p : Entity, («제26조사유» w p e)) ∨ ((«무효원인/1» w e) ∧ ¬ («소무효주장한정/1» w e)))
+    cond := fun w (x, e) => ((∃ p : Entity, («□사유» (.ref "L010503.A26") w p e)) ∨ ((«무효원인/1» w e) ∧ ¬ («소무효주장한정/1» w e)))
     --| 행위: 말소신청가능 (x 가 등기 e 의 말소를 신청할 수 있다)
     act := fun w (x, e) => (∃ f : Entity, («말소신청가능» w x e)) }
 
@@ -2880,7 +2861,7 @@ def A78.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 등기관 (등기관 (정의어))
     subject := fun w (x, i, a, g) => («등기관» w x)
     --| 조건: 등기 (x 는 등기 (부동산 물권변동의 효력요건)), 등기를마침 (x 는 등기가 마쳐진 등기), 제77조해당 (x 는 제77조 각 호의 어느 하나에 해당하는 등기), 통지기간 (기간 g 는 1개월 이내로 등기를 한 자에게 정해진 기간)
-    cond := fun w (x, i, a, g) => ((«등기» w i) ∧ («등기를마침» w i) ∧ («제77조해당» w i) ∧ («통지기간» w g i))
+    cond := fun w (x, i, a, g) => ((«등기» w i) ∧ («등기를마침» w i) ∧ («□해당» (.ref "L010503.A77") w i) ∧ («통지기간» w g i))
     --| 행위: 말소통지 (e 는 등기 i 를 기간 안 이의 진술이 없으면 말소한다는 뜻을 통지하는 사건)
     act := fun w (x, i, a, g) => (∃ e : Entity, ((«말소통지» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e a ∧ Sym.«대상» w e i)) }
 
@@ -2994,7 +2975,7 @@ def A85.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 행위: 통지 (사건 e 로 x 가 y 에게 c 를 알림)
     act := fun w (x, a, i, f, y) => (∃ e1 e2 : Entity, ((«보냄» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«상대방» w e1 f ∧ Sym.«대상» w e1 a ∧ («통지/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«대상» w e2 a))
     --| 면제: 제77조사유 (등기 i 에 대한 이의신청 a 가 제77조 각 호의 사유에 해당), 이유있음 (x 는 이의신청이 이유 있다고 인정된 이의신청), 말소 (e 는 가등기 i 를 말소하는 사건)
-    exempt := fun w (x, a, i, f, y) => (∃ c : Entity, ((«제77조사유» w a i) ∧ («이유있음» w a) ∧ («말소» w c i) ∧ Sym.«행위자» w c x)) }
+    exempt := fun w (x, a, i, f, y) => (∃ c : Entity, ((«□사유» (.ref "L010503.A77") w a i) ∧ («이유있음» w a) ∧ («말소» w c i) ∧ Sym.«행위자» w c x)) }
 
 --| 상업등기법 · L010503.A86 · 규범 N1 (declaration)
 --| 선언적 규정: 이의신청은 집행정지 효력이 없다
@@ -3028,7 +3009,7 @@ def A89.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 등기관 (등기관 (정의어))
     subject := fun w (x, i, m, d) => («등기관» w x)
     --| 조건: 명령에따른등기 (x 는 관할 지방법원의 명령에 따른 등기), 등기 (x 는 등기 (부동산 물권변동의 효력요건)), 관할지방법원 (x 는 이의신청을 관할하는 지방법원이다), 명령을한지방법원 (x 는 명령 y 를 한 지방법원), 명령 (x 는 명령 (재판장·수명법관 등의 재판))
-    cond := fun w (x, i, m, d) => ((«명령에따른등기» w i) ∧ («등기» w i) ∧ Sym.«행위자» w i x ∧ («관할지방법원» w m) ∧ («명령을한지방법원» w m d) ∧ («명령» w d) ∧ («제87조제1항에따른처리» w x i d))
+    cond := fun w (x, i, m, d) => ((«명령에따른등기» w i) ∧ («등기» w i) ∧ Sym.«행위자» w i x ∧ («관할지방법원» w m) ∧ («명령을한지방법원» w m d) ∧ («명령» w d) ∧ («□에따른처리» (.ref "L010503.A87.P1") w x i d))
     --| 행위: 명령을한지방법원 (x 는 명령 y 를 한 지방법원), 명령연월일 (y 는 명령 x 의 연월일), 명령에따른등기표시 (c 는 명령에 따라 등기를 한다는 뜻을 기록한 내용 (사건 e 의 내용)), 명령에따른등기연월일 (y 는 명령에 따른 등기 x 의 등기 연월일)
     act := fun w (x, i, m, d) => (∃ e c : Entity, ((«기록» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («명령을한지방법원» w m d) ∧ («명령연월일» w d c) ∧ («명령에따른등기표시/1» w c) ∧ («명령에따른등기연월일» w i c))) }
 
@@ -3043,7 +3024,7 @@ def A28 : Deeming :=
 def A45 : Deeming :=
   { src := "L010503.A45"
     --| 간주 대상: 상호가등기 (x 는 상호의 가등기), 제29조적용 (x 에 대해 제29조를 적용하는 경우), 상호등기 (e 는 상호의 등기 행위이고 x 는 그 등기를 하는 자)
-    who := fun w x => (∀ x : Entity, (((«상호가등기» w x) ∧ («제29조적용» w x)) → («상호등기/1» w x)))
+    who := fun w x => (∀ x : Entity, (((«상호가등기» w x) ∧ («□적용» (.ref "L010503.A29") w x)) → («상호등기/1» w x)))
     scopeUids := ["L010503.A29"] }
 
 end Lawlean.Sym.L010503

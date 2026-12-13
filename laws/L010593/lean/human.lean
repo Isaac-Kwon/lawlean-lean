@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010593
 open Lawlean Lawlean.Sym
 
-opaque «5년마다» : World → Entity → Prop
 opaque «가맹계약» : World → Entity → Prop
 opaque «가맹사업지식재산권» : World → Entity → Prop
 opaque «가맹사업해외진출지원» : World → Entity → Prop
@@ -44,6 +43,8 @@ opaque «컨설팅지원/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -320,7 +321,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, e, p) => («산업통상부장관» w x)
     --| 조건: 가맹사업 (x 는 가맹사업이다: 가맹본부가 가맹점사업자에게 영업표지를 쓰게 하며 품질기준·영업방식에 따른 판매를 하도록 하고 지원·교육·통제를 하며 가맹점사업자가 대가로 금전을 지급하는 계속적 거래관계), 협의 (사건 e 는 x 가 관계 중앙행정기관의 장과 협의하는 것)
-    cond := fun w (x, e, p) => ((«가맹사업» w p) ∧ («협의/1» w x) ∧ (∃ auto6 : Entity, ((«5년마다» w auto6) ∧ («기간» w x auto6))))
+    cond := fun w (x, e, p) => ((«가맹사업» w p) ∧ («협의/1» w x) ∧ (∃ auto6 : Entity, ((«□마다» (.period { years := 5 }) w auto6) ∧ («기간» w x auto6))))
     --| 행위: 기본계획 (x 는 가맹사업 진흥 기본계획), 세움 (사건 e 로 개체 x 를 세움)
     act := fun w (x, e, p) => (∃ e b : Entity, ((«기본계획» w b) ∧ («세움» w e b) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e b)) }
 

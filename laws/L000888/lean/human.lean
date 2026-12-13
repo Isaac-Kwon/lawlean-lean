@@ -7,18 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000888
 open Lawlean Lawlean.Sym
 
-opaque «10일이내» : World → Entity → Prop
-opaque «15일» : World → Entity → Prop
-opaque «15일이내» : World → Entity → Prop
-opaque «1개월이상3개월이하» : World → Entity → Prop
-opaque «2개월» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
-opaque «3개월» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «3분의1» : World → Entity → Prop
-opaque «3분의2이상» : World → Entity → Prop
-opaque «4개월» : World → Entity → Prop
-opaque «6개월» : World → Entity → Prop
 opaque «N7보고필요» : World → Entity → Prop
 opaque «각급학교교원임용권자» : World → Entity → Prop
 opaque «각급학교소속» : World → Entity → Prop
@@ -56,13 +44,10 @@ opaque «구성» : World → Entity → Entity → Prop
 opaque «국가또는지방자치단체» : World → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
 opaque «기간내/3» : World → Entity → Entity → Entity → Prop
-opaque «기간대기3개월이내/1» : World → Entity → Prop
 opaque «기간연장/1» : World → Entity → Prop
 opaque «기간이상» : World → Entity → Entity → Prop
 opaque «기간전» : World → Entity → Entity → Prop
 opaque «기술대학설치/1» : World → Entity → Prop
-opaque «기한14일이내» : World → Entity → Prop
-opaque «기한30일이내» : World → Entity → Prop
 opaque «누설/1» : World → Entity → Prop
 opaque «뉘우치게함» : World → Entity → Prop
 opaque «능력회복태도개선조치/1» : World → Entity → Prop
@@ -126,7 +111,6 @@ opaque «연임/1» : World → Entity → Prop
 opaque «예산변경권고/1» : World → Entity → Prop
 opaque «예치» : World → Entity → Entity → Prop
 opaque «외부위원비소속» : World → Entity → Prop
-opaque «외부위원최소2명» : World → Entity → Prop
 opaque «요구» : World → Entity → Prop
 opaque «요구받은사항» : World → Entity → Prop
 opaque «운영업무사항» : World → Entity → Prop
@@ -187,9 +171,7 @@ opaque «정관/1» : World → Entity → Prop
 opaque «정직/1» : World → Entity → Prop
 opaque «정직기간» : World → Entity → Entity → Prop
 opaque «정직처분/1» : World → Entity → Prop
-opaque «제1항기간» : World → Entity → Prop
 opaque «제3자» : World → Entity → Prop
-opaque «제3항에따라임용된교원» : World → Entity → Prop
 opaque «제재조치/3» : World → Entity → Entity → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조치» : World → Entity → Prop
@@ -234,7 +216,6 @@ opaque «포함» : World → Entity → Entity → Prop
 opaque «필요조치명령/1» : World → Entity → Prop
 opaque «학교법인또는사학지원단체» : World → Entity → Prop
 opaque «학교법인사립학교경영자» : World → Entity → Prop
-opaque «학교운영위원회위촉외부위원1명» : World → Entity → Prop
 opaque «학교의장» : World → Entity → Prop
 opaque «학교장겸임» : World → Entity → Entity → Prop
 opaque «학칙에서정함» : World → Entity → Prop
@@ -251,6 +232,36 @@ opaque «행동강령» : World → Entity → Entity → Prop
 opaque «홈페이지공지/1» : World → Entity → Prop
 opaque «확인» : World → Entity → Entity → Prop
 opaque «훈계» : World → Entity → Prop
+
+opaque «□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□기간» : Quantity.Value → World → Entity → Prop
+opaque «□명령위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□에따라임용된교원» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□위반/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□인가» : Quantity.Value → World → Entity → Prop
+opaque «□지원» : Quantity.Value → World → Entity → Prop
+opaque «고위공무원경력□» : Quantity.Value → World → Entity → Prop
+opaque «교육경력□» : Quantity.Value → World → Entity → Prop
+opaque «교육경험□» : Quantity.Value → World → Entity → Prop
+opaque «근속□» : Quantity.Value → World → Entity → Prop
+opaque «기간대기□» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «시정요구□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «외부위원최소□» : Quantity.Value → World → Entity → Prop
+opaque «이사정수□» : Quantity.Value → World → Entity → Prop
+opaque «이사정수□동의» : Quantity.Value → World → Entity → Entity → Prop
+opaque «이사정수□찬성» : Quantity.Value → World → Entity → Prop
+opaque «이사찬성□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «이의기간□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «임기상한□» : Quantity.Value → World → Entity → Prop
+opaque «재직□» : Quantity.Value → World → Entity → Prop
+opaque «찬성비율□» : Quantity.Value → World → Entity → Prop
+opaque «학교운영위원회위촉외부위원□» : Quantity.Value → World → Entity → Prop
+opaque «회계업무경력□» : Quantity.Value → World → Entity → Prop
+
+opaque «제33조제5호해당» : World → Entity → Prop
 
 opaque «이» : World → Entity → Prop
 
@@ -622,11 +633,7 @@ opaque «친족관계» : World → Entity → Entity → Prop
 
 opaque «친족이사» : World → Entity → Entity → Prop
 
-opaque «이사정수4분의1초과» : World → Entity → Prop
-
 opaque «교육경험» : World → Entity → Entity → Prop
-
-opaque «교육경험3년이상» : World → Entity → Prop
 
 opaque «준교육경험» : World → Entity → Prop
 def «준교육경험».delegated : Delegated Unit :=
@@ -642,29 +649,13 @@ def «공인회계사감사».delegated : Delegated Unit :=
 
 opaque «재적이사찬성» : World → Entity → Entity → Prop
 
-opaque «취임승인취소후10년» : World → Entity → Prop
-
-opaque «해임후6년» : World → Entity → Prop
-
-opaque «파면후10년» : World → Entity → Prop
-
 opaque «임원결격사유» : World → Entity → Prop
-
-opaque «해임요구해임후6년» : World → Entity → Prop
-
-opaque «고위교육행정공무원퇴직후2년» : World → Entity → Prop
-
-opaque «제33조결격» : World → Entity → Prop
-
-opaque «임원취임승인취소후10년» : World → Entity → Prop
 
 opaque «당연퇴임» : World → Entity → Entity → Prop
 
 opaque «결격사유해당» : World → Entity → Entity → Prop
 
 opaque «학교법인임원» : World → Entity → Prop
-
-opaque «제33조제5호해당» : World → Entity → Prop
 
 opaque «형법선고유예대상죄» : World → Entity → Entity → Prop
 
@@ -730,17 +721,9 @@ opaque «판사» : World → Entity → Prop
 
 opaque «군법무관» : World → Entity → Prop
 
-opaque «재직15년이상» : World → Entity → Prop
-
 opaque «총장학장교장경력» : World → Entity → Prop
 
-opaque «교육경력15년이상» : World → Entity → Prop
-
 opaque «부교수이상종사» : World → Entity → Prop
-
-opaque «회계업무경력15년이상» : World → Entity → Prop
-
-opaque «고위공무원경력15년이상» : World → Entity → Prop
 
 opaque «임원결격» : World → Entity → Prop
 
@@ -781,8 +764,6 @@ opaque «임시이사» : World → Entity → Prop
 opaque «해임대상사유» : World → Entity → Entity → Prop
 
 opaque «국가공무원법결격» : World → Entity → Prop
-
-opaque «제20조의2제1항행위» : World → Entity → Entity → Prop
 
 opaque «조정위원회심의» : World → Entity → Entity → Prop
 
@@ -918,8 +899,6 @@ opaque «파산해산사유» : World → Entity → Prop
 
 opaque «해산명령사유» : World → Entity → Entity → Prop
 
-opaque «이사정수3분의2동의» : World → Entity → Entity → Prop
-
 opaque «교육부장관인가» : World → Entity → Entity → Prop
 
 opaque «인가받다» : World → Entity → Entity → Prop
@@ -985,10 +964,6 @@ opaque «이의제기공고» : World → Entity → Entity → Prop
 opaque «최고» : World → Entity → Entity → Prop
 
 opaque «알고있음» : World → Entity → Entity → Prop
-
-opaque «이의기간2개월이상» : World → Entity → Prop
-
-opaque «제36조제2항인가» : World → Entity → Prop
 
 opaque «채권» : World → Entity → Prop
 
@@ -1066,10 +1041,6 @@ opaque «실업학교설치경영» : World → Entity → Prop
 
 opaque «우선지원» : World → Entity → Entity → Prop
 
-opaque «제35조제5항지원» : World → Entity → Prop
-
-opaque «제43조제1항지원» : World → Entity → Prop
-
 opaque «정관변경» : World → Entity → Prop
 
 opaque «서류» : World → Entity → Prop
@@ -1079,8 +1050,6 @@ opaque «보고» : World → Entity → Prop
 opaque «시정변경명령» : World → Entity → Entity → Prop
 
 opaque «위반판단» : World → Entity → Prop
-
-opaque «이사정수3분의2찬성» : World → Entity → Prop
 
 opaque «정관변경보고» : World → Entity → Entity → Prop
 
@@ -1144,13 +1113,9 @@ opaque «자격규정따름» : World → Entity → Prop
 
 opaque «임기중» : World → Entity → Prop
 
-opaque «찬성비율3분의2» : World → Entity → Prop
-
 opaque «정관정함» : World → Entity → Entity → Prop
 
 opaque «규칙정함» : World → Entity → Entity → Prop
-
-opaque «임기상한4년» : World → Entity → Prop
 
 opaque «중임가능» : World → Entity → Prop
 
@@ -1283,8 +1248,6 @@ opaque «이사장관계» : World → Entity → Entity → Prop
 opaque «설치경영학교장» : World → Entity → Entity → Prop
 
 opaque «관할청승인» : World → Entity → Entity → Prop
-
-opaque «이사찬성3분의2» : World → Entity → Entity → Prop
 
 opaque «관계변동사유» : World → Entity → Entity → Prop
 
@@ -1452,8 +1415,6 @@ opaque «직위해제사유병존» : World → Entity → Prop
 
 opaque «직위해제처분» : World → Entity → Entity → Prop
 
-opaque «기간대기3개월이내» : World → Entity → Entity → Prop
-
 opaque «의무» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
@@ -1571,8 +1532,6 @@ opaque «비직무급여» : World → Entity → Prop
 opaque «명예퇴직수당지급» : World → Entity → Entity → Prop
 
 opaque «명예퇴직» : World → Entity → Entity → Prop
-
-opaque «근속20년이상» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -1698,8 +1657,6 @@ opaque «이사비율» : World → Entity → Prop
 
 opaque «성별비율» : World → Entity → Entity → Prop
 
-opaque «임기3년» : World → Entity → Prop
-
 opaque «연임» : World → Entity → Entity → Prop
 
 opaque «해촉권한» : World → Entity → Prop
@@ -1721,8 +1678,6 @@ opaque «징계심의위원회» : World → Entity → Prop
 opaque «재심의» : World → Entity → Prop
 
 opaque «성별고려» : World → Entity → Prop
-
-opaque «법관검사변호사경력5년» : World → Entity → Prop
 
 opaque «부교수이상법학행정학» : World → Entity → Prop
 
@@ -1870,8 +1825,6 @@ opaque «재발의» : World → Entity → Entity → Prop
 
 opaque «교원소청심사위원회» : World → Entity → Prop
 
-opaque «3개월이내» : World → Entity → Entity → Prop
-
 opaque «참석» : World → Entity → Entity → Prop
 
 opaque «직무상알게됨» : World → Entity → Entity → Prop
@@ -1950,8 +1903,6 @@ opaque «법령위반중대» : World → Entity → Entity → Prop
 
 opaque «당연퇴직사유행위» : World → Entity → Prop
 
-opaque «시정요구15일경과» : World → Entity → Entity → Prop
-
 opaque «따르다» : World → Entity → Entity → Prop
 
 opaque «교육부장관권한» : World → Entity → Prop
@@ -2000,19 +1951,13 @@ opaque «사립학교설치경영» : World → Entity → Prop
 
 opaque «법인대표자» : World → Entity → Prop
 
-opaque «제29조제6항위반» : World → Entity → Prop
-
 opaque «징역» : World → Entity → Prop
 
 opaque «처벌» : World → Entity → Prop
 
 opaque «학교법인이사장» : World → Entity → Prop
 
-opaque «제28조위반» : World → Entity → Entity → Prop
-
 opaque «명령위반사업계속» : World → Entity → Entity → Prop
-
-opaque «제48조명령위반» : World → Entity → Entity → Prop
 
 opaque «청산인» : World → Entity → Entity → Prop
 
@@ -2276,7 +2221,7 @@ def A8.N1 : NormB (Entity × Entity) :=
     --| 조건: 설립허가 (x 는 학교법인의 설립허가)
     cond := fun w (x, k) => («설립허가» w x)
     --| 행위: 등기 (x 는 등기 (부동산 물권변동의 효력요건)), 등기필요사항 (c 는 사건 k(학교법인 등기)에서 등기해야 할 사항), 3주이내 (3주일 이내에)
-    act := fun w (x, k) => (∃ e c : Entity, ((«등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («등기필요사항» w c k) ∧ (Sym.timely "3주일 이내에" "L000888.A8.P1" w e k))) }
+    act := fun w (x, k) => (∃ e c : Entity, ((«등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («등기필요사항» w c k) ∧ (Quantity.span .le ({ weeks := 3 }) w e k))) }
 
 --| 사립학교법 · L000888.A8.P2 · 규범 N9 (prohibition)
 def A8.N9 : NormB (Entity × Entity × Entity) :=
@@ -2908,7 +2853,7 @@ def A21.N2 : NormB (Entity × Entity) :=
     --| 조건: 친족이사 (x 는 이사회 구성 시 이사 y 와 친족관계인 이사)
     cond := fun w (x, y) => («친족이사» w y x)
     --| 행위: 이사정수4분의1초과 (x 는 이사 정수의 4분의 1을 초과하는 집합)
-    act := fun w (x, y) => ¬ («이사정수4분의1초과» w x) }
+    act := fun w (x, y) => ¬ («이사정수□» (.bound .gt (.ratio (mkRat 1 4))) w x) }
 
 --| 사립학교법 · L000888.A21.P3 · 규범 N3 (obligation)
 def A21.N3 : NormB (Entity) :=
@@ -2919,7 +2864,7 @@ def A21.N3 : NormB (Entity) :=
     --| 조건: 이사정수 (x 는 학교법인 이사 정수)
     cond := fun w x => («이사정수» w x)
     --| 행위: 교육경험3년이상 (x 는 교육경험 합산 3년 이상인 이사)
-    act := fun w x => («교육경험3년이상» w x) }
+    act := fun w x => («교육경험□» (.bound .ge (.period { years := 3 })) w x) }
 
 --| 사립학교법 · L000888.A21.P4 · 규범 N4 (prohibition)
 def A21.N4 : NormB (Entity × Entity) :=
@@ -3179,7 +3124,7 @@ def A24_4.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 재직15년이상 (x 는 판사·검사·군법무관·변호사로 15년 이상 재직한 사람), 총장학장교장경력 (x 는 대학 총장·학장 또는 초·중등학교 교장 경력이 있는 사람), 교육경력15년이상 (x 는 교육 경력이 15년 이상인 사람), 부교수이상종사 (x 는 대학에서 부교수 이상의 직에 종사하는 사람), 회계업무경력15년이상 (x 는 공인회계사로서 회계업무 경력이 15년 이상인 사람), 고위공무원경력15년이상 (x 는 교육행정기관의 고위공무원 경력이 있고 공무원 경력이 15년 이상인 사람)
-    act := fun w x => ((«재직15년이상» w x) ∨ ((«총장학장교장경력» w x) ∧ («교육경력15년이상» w x)) ∨ ((«부교수이상종사» w x) ∧ («교육경력15년이상» w x)) ∨ («회계업무경력15년이상» w x) ∨ («고위공무원경력15년이상» w x)) }
+    act := fun w x => ((«재직□» (.bound .ge (.period { years := 15 })) w x) ∨ ((«총장학장교장경력» w x) ∧ («교육경력□» (.bound .ge (.period { years := 15 })) w x)) ∨ ((«부교수이상종사» w x) ∧ («교육경력□» (.bound .ge (.period { years := 15 })) w x)) ∨ («회계업무경력□» (.bound .ge (.period { years := 15 })) w x) ∨ («고위공무원경력□» (.bound .ge (.period { years := 15 })) w x)) }
 
 --| 사립학교법 · L000888.A24_4.P2 · 규범 N2 (prohibition)
 --| 제22조 각 호 해당자는 위원이 될 수 없음; 금지 규범으로 표현
@@ -3227,7 +3172,7 @@ def A25.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재임 (임시이사 x 가 사유 u 가 해소될 때까지 재임한다), 기간 (x 는 기간 (시점에서 시점까지))
     cond := fun w (x, u, d) => ((«재임» w x u) ∧ («기간/2» w x d))
     --| 행위: 초과기간 (기간 d 가 3년을 초과한다)
-    act := fun w (x, u, d) => ¬ (∃ auto10 : Entity, ((«3년» w auto10) ∧ («초과기간» w d auto10))) }
+    act := fun w (x, u, d) => ¬ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 3 })) ∧ («초과기간» w d auto10))) }
 
 --| 사립학교법 · L000888.A25.P4 · 규범 N4 (prohibition)
 --| 제20조 임원 선임 금지
@@ -3656,7 +3601,7 @@ def A34.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 목적달성불가능 (x 학교법인의 목적 달성이 불가능하다), 해산 (x 는 법인·회사의 해산)
     cond := fun w (x, e, g) => ((«목적달성불가능» w x) ∧ («해산/3» w e x g))
     --| 행위: 이사정수3분의2동의 (사건 e 는 이사 정수 3분의 2 이상의 동의이다, 대상 x), 교육부장관인가 (사건 e 는 교육부장관의 인가이다, 대상 x), 인가받다 (학교법인 x 가 사건 y 의 인가를 받는다)
-    act := fun w (x, e, g) => (∃ d : Entity, ((«이사정수3분의2동의» w d x) ∧ (∃ f : Entity, ((«교육부장관인가» w f x) ∧ («인가받다» w x f))))) }
+    act := fun w (x, e, g) => (∃ d : Entity, ((«이사정수□동의» (.ratio (mkRat 2 3)) w d x) ∧ (∃ f : Entity, ((«교육부장관인가» w f x) ∧ («인가받다» w x f))))) }
 
 --| 사립학교법 · L000888.A35_2.P1 · 규범 N1 (power)
 --| 제34조제1항의 해산 사유 적용 배제(에도 불구하고)
@@ -3691,7 +3636,7 @@ def A35_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 해산 (x 는 법인·회사의 해산)
     cond := fun w (x, e, y) => ((«해산» w x) ∧ («처분계획» w y) ∧ Sym.«대상» w e y)
     --| 행위: 이사정수동의 (사건 e 가 이사 정수 3분의 2 이상의 동의 (해산 또는 처분계획 y 에 대한))
-    act := fun w (x, e, y) => (∃ e2 n : Entity, ((«이사정수동의/1» w e2) ∧ Sym.«대상» w e2 y ∧ Sym.«행위자» w e2 x ∧ (∃ auto26 : Entity, ((«3분의2이상» w auto26) ∧ («비율» w n auto26))))) }
+    act := fun w (x, e, y) => (∃ e2 n : Entity, ((«이사정수동의/1» w e2) ∧ Sym.«대상» w e2 y ∧ Sym.«행위자» w e2 x ∧ (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.bound .ge (.ratio (mkRat 2 3)))) ∧ («비율» w n auto26))))) }
 
 --| 사립학교법 · L000888.A35_2.P4 · 규범 N4 (power)
 --| 각 호 중 하나 (해산장려금, 기본재산매입)
@@ -3772,9 +3717,9 @@ def A37.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 학교법인 (x 는 사립학교만을 설치ㆍ경영할 목적으로 이 법에 따라 설립되는 법인이다)
     subject := fun w (x, e, a) => («학교법인» w x)
     --| 조건: 학교법인 (x 는 사립학교만을 설치ㆍ경영할 목적으로 이 법에 따라 설립되는 법인이다), 인가받음 (사건 e 에서 x 가 인가를 받음), 제36조제2항인가 (x 는 제36조제2항에 따라 교육부장관의 인가를 받은 합병), 통지 (사건 e 에서 x 가 통지를 받음 (인가 통지))
-    cond := fun w (x, e, a) => ((«학교법인» w x) ∧ (∃ e : Entity, ((«인가받음» w e x) ∧ («제36조제2항인가» w e) ∧ (∃ a : Entity, ((«통지» w a x) ∧ Sym.«행위자» w a x)))))
+    cond := fun w (x, e, a) => ((«학교법인» w x) ∧ (∃ e : Entity, ((«인가받음» w e x) ∧ («□인가» (.ref "L000888.A36.P2") w e) ∧ (∃ a : Entity, ((«통지» w a x) ∧ Sym.«행위자» w a x)))))
     --| 행위: 재산목록 (x 는 매 회계연도 말 현재의 재산목록), 재무상태표 (x 는 재무상태표), 작성 (사건 e 에서 징계의결서를 작성), 기간내 (사건 a 가 기간 e 내에 일어남)
-    act := fun w (x, e, a) => (∃ c d : Entity, ((«재산목록» w c) ∧ («재무상태표» w d) ∧ («작성» w e x) ∧ (∃ auto30 : Entity, ((«15일이내» w auto30) ∧ («기간내» w e auto30))))) }
+    act := fun w (x, e, a) => (∃ c d : Entity, ((«재산목록» w c) ∧ («재무상태표» w d) ∧ («작성» w e x) ∧ (∃ auto30 : Entity, ((Quantity.denotes w auto30 (.bound .le (.period { days := 15 }))) ∧ («기간내» w e auto30))))) }
 
 --| 사립학교법 · L000888.A37.P2 · 규범 N2 (declaration)
 --| 병렬 1/2
@@ -3784,7 +3729,7 @@ def A37.N2 : NormB (Entity × Entity) :=
     --| 주체: 학교법인 (x 는 사립학교만을 설치ㆍ경영할 목적으로 이 법에 따라 설립되는 법인이다)
     subject := fun w (x, c) => («학교법인» w x)
     --| 조건: 기간내 (사건 a 가 기간 e 내에 일어남), 이의제기 (c 는 채권자 x 가 합병 k 에 대해 이의를 제기한 사건)
-    cond := fun w (x, c) => (∃ e : Entity, ((∃ auto31 : Entity, ((«제1항기간» w auto31) ∧ («기간내» w e auto31))) ∧ (∃ c : Entity, («이의제기» w c x))))
+    cond := fun w (x, c) => (∃ e : Entity, ((∃ auto31 : Entity, ((«□기간» (.ref "L000888.A37.P1") w auto31) ∧ («기간내» w e auto31))) ∧ (∃ c : Entity, («이의제기» w c x))))
     --| 행위: 이의제기공고 (사건 e 에서 x 가 이의제기 기간을 공고함)
     act := fun w (x, c) => (∃ e : Entity, («이의제기공고» w e x)) }
 
@@ -3809,7 +3754,7 @@ def A37.N4 : NormB (Entity) :=
     --| 조건: 이의제기공고 (사건 e 에서 x 가 이의제기 기간을 공고함)
     cond := fun w x => (∃ e : Entity, («이의제기공고» w e x))
     --| 행위: 이의기간2개월이상 (x 의 이의제기 기간이 2개월 이상임)
-    act := fun w x => (∃ e : Entity, («이의기간2개월이상» w e)) }
+    act := fun w x => (∃ e : Entity, («이의기간□» (.bound .ge (.period { months := 2 })) w e)) }
 
 --| 사립학교법 · L000888.A38.P2 · 규범 N2 (obligation)
 --| 채무 i 는 조건의 채권자 c 가 제기한 이의에 관련된 채무
@@ -3915,7 +3860,7 @@ def A44.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, e, y, k) => (∃ b : Entity, ((«국가» w b) ∧ Sym.«행위자» w e b))
     --| 조건: 제35조제5항지원 (x 는 제35조제5항에 따른 지원 사건이다), 제43조제1항지원 (x 는 제43조제1항에 따른 지원 사건이다)
-    cond := fun w (x, e, y, k) => ((«제35조제5항지원» w e) ∨ («제43조제1항지원» w e))
+    cond := fun w (x, e, y, k) => ((«□지원» (.ref "L000888.A35.P5") w e) ∨ («□지원» (.ref "L000888.A43.P1") w e))
     --| 행위: 학교법인 (x 는 사립학교만을 설치ㆍ경영할 목적으로 이 법에 따라 설립되는 법인이다), 실업학교설치경영 (x 는 실업학교를 설치ㆍ경영하는 학교법인이다), 우선지원 (사건 e 에서 x 가 y 에게 우선권을 준다)
     act := fun w (x, e, y, k) => (∃ z : Entity, ((«학교법인» w z) ∧ («실업학교설치경영» w z) ∧ («우선지원» w e z))) }
 
@@ -3929,7 +3874,7 @@ def A45.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정관변경 (x 는 학교법인의 정관을 변경하는 행위 (사건))
     cond := fun w (x, e, y) => ((«정관변경» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 이사회 (x 는 회사 y 의 이사회), 의결 (사건 e 에서 징계의결을 함), 찬성 (x 가 의결 y 에 찬성), 이사정수3분의2찬성 (y 는 이사 정수의 3분의 2 이상 찬성 충족)
-    act := fun w (x, e, y) => (∃ b : Entity, ((«이사회» w b x) ∧ (∃ d : Entity, ((«의결/1» w d) ∧ Sym.«대상» w d b ∧ (∃ auto32 : Entity, ((«이사정수3분의2찬성» w auto32) ∧ («찬성» w d auto32))) ∧ Sym.«행위자» w d b)))) }
+    act := fun w (x, e, y) => (∃ b : Entity, ((«이사회» w b x) ∧ (∃ d : Entity, ((«의결/1» w d) ∧ Sym.«대상» w d b ∧ (∃ auto32 : Entity, ((«이사정수□찬성» (.ratio (mkRat 2 3)) w auto32) ∧ («찬성» w d auto32))) ∧ Sym.«행위자» w d b)))) }
 
 --| 사립학교법 · L000888.A45.P2 · 규범 N2 (obligation)
 --| 교육부장관 고시 서류 구비, 14일 이내 보고
@@ -3941,7 +3886,7 @@ def A45.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정관변경 (x 는 학교법인의 정관을 변경하는 행위 (사건))
     cond := fun w (x, e, d) => ((«정관변경» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 정관변경보고 (e 는 학교법인 x 의 정관 변경에 따른 보고 사건), 서류 (d 는 교육부장관이 정하여 고시하는 서류), 교육부장관 (x 는 교육부장관)
-    act := fun w (x, e, d) => (∃ e2 c : Entity, ((«정관변경보고» w e2 x) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 d ∧ («서류» w d) ∧ (∃ auto33 : Entity, ((«교육부장관» w auto33) ∧ Sym.«상대방» w e2 auto33)) ∧ («기한14일이내» w e2))) }
+    act := fun w (x, e, d) => (∃ e2 c : Entity, ((«정관변경보고» w e2 x) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 d ∧ («서류» w d) ∧ (∃ auto33 : Entity, ((«교육부장관» w auto33) ∧ Sym.«상대방» w e2 auto33)) ∧ («기한□» (.bound .le (.period { days := 14 })) w e2))) }
 
 --| 사립학교법 · L000888.A45.P3 · 규범 N3 (power)
 def A45.N3 : NormB (Entity × Entity × Entity) :=
@@ -3952,7 +3897,7 @@ def A45.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정관변경보고 (e 는 학교법인 x 의 정관 변경에 따른 보고 사건), 위반판단 (c 는 변경 사항이 법령에 위반된다는 판단)
     cond := fun w (z, e, x) => (∃ c : Entity, ((«정관변경보고» w e x) ∧ Sym.«행위자» w e x ∧ («위반판단» w c) ∧ Sym.«대상» w e c))
     --| 행위: 시정변경명령 (e 는 해당 학교법인에 대해 시정 또는 변경을 명하는 사건)
-    act := fun w (z, e, x) => (∃ e3 : Entity, ((«시정변경명령» w e3 x) ∧ Sym.«행위자» w e3 z ∧ Sym.«상대방» w e3 x ∧ («기한30일이내» w e3))) }
+    act := fun w (z, e, x) => (∃ e3 : Entity, ((«시정변경명령» w e3 x) ∧ Sym.«행위자» w e3 z ∧ Sym.«상대방» w e3 x ∧ («기한□» (.bound .le (.period { days := 30 })) w e3))) }
 
 --| 사립학교법 · L000888.A45.P4 · 규범 N5 (obligation)
 --| 병렬 2/2: 지체 없는 시정·변경 후 교육부장관에게 보고
@@ -4000,7 +3945,7 @@ def A47.N2 : NormB (Entity × Entity) :=
     --| 조건: 해산명령 (x 가 학교법인 i 에 해산을 명하는 사건)
     cond := fun w (x, y) => (∃ e : Entity, ((«해산명령/1» w e) ∧ Sym.«대상» w e y))
     --| 행위: 시정지시후불이행 (관할청이 x 에게 시정을 지시한 후 y 기간이 지나도 따르지 아니하였다)
-    act := fun w (x, y) => (¬ («감독목적달성가능» w y) ∨ (∃ auto35 : Entity, ((«6개월» w auto35) ∧ («시정지시후불이행» w y auto35)))) }
+    act := fun w (x, y) => (¬ («감독목적달성가능» w y) ∨ (∃ auto35 : Entity, ((Quantity.denotes w auto35 (.period { months := 6 })) ∧ («시정지시후불이행» w y auto35)))) }
 
 --| 사립학교법 · L000888.A47_2 · 규범 N1 (obligation)
 --| 해산명령예정(x,i)는 제47조에 따른 해산명령을 명하려는 경우; 해산명령예정은 원문 '명하려는 경우'의 결속을 나타내는 조건 술어로 쓴 것임
@@ -4104,7 +4049,7 @@ def A53.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 임기중 (x 는 임기 중인 대학교육기관의 장), 해임 (사건 e 는 x 에 대한 해임이다)
     cond := fun w (x, y, e) => ((«대학교육기관의장» w y) ∧ («임기중» w y) ∧ («해임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)
     --| 행위: 이사회의결 (x 를 이사회가 의결함), 찬성비율3분의2 (m 은 이사 정수 3분의 2 이상 찬성)
-    act := fun w (x, y, e) => (∃ m : Entity, ((«이사회의결/1» w m) ∧ («찬성비율3분의2» w m) ∧ Sym.«행위자» w m x)) }
+    act := fun w (x, y, e) => (∃ m : Entity, ((«이사회의결/1» w m) ∧ («찬성비율□» (.ratio (mkRat 2 3)) w m) ∧ Sym.«행위자» w m x)) }
 
 --| 사립학교법 · L000888.A53.P3 · 규범 N3 (declaration)
 def A53.N3 : NormB (Entity × Entity) :=
@@ -4115,7 +4060,7 @@ def A53.N3 : NormB (Entity × Entity) :=
     --| 조건: 임기 (y 의 임기는 x 에 해당하는 기간이다)
     cond := fun w (x, t) => ((«각급학교장» w t) ∧ («임기/1» w t))
     --| 행위: 정관정함 (사건 r 에서 x 의 임기를 정관으로 정함), 임기상한4년 (x 의 임기는 4년을 초과할 수 없음)
-    act := fun w (x, t) => (∃ e : Entity, ((«정관정함» w e t) ∧ Sym.«행위자» w e x ∧ («임기상한4년» w t))) }
+    act := fun w (x, t) => (∃ e : Entity, ((«정관정함» w e t) ∧ Sym.«행위자» w e x ∧ («임기상한□» (.period { years := 4 }) w t))) }
 
 --| 사립학교법 · L000888.A53.P3 · 규범 N4 (declaration)
 def A53.N4 : NormB (Entity × Entity) :=
@@ -4126,7 +4071,7 @@ def A53.N4 : NormB (Entity × Entity) :=
     --| 조건: 임기 (y 의 임기는 x 에 해당하는 기간이다)
     cond := fun w (x, t) => ((«각급학교장» w t) ∧ («임기/1» w t))
     --| 행위: 규칙정함 (사건 r 에서 x 의 임기를 규칙으로 정함), 임기상한4년 (x 의 임기는 4년을 초과할 수 없음)
-    act := fun w (x, t) => (∃ e : Entity, ((«규칙정함» w e t) ∧ Sym.«행위자» w e x ∧ («임기상한4년» w t))) }
+    act := fun w (x, t) => (∃ e : Entity, ((«규칙정함» w e t) ∧ Sym.«행위자» w e x ∧ («임기상한□» (.period { years := 4 }) w t))) }
 
 --| 사립학교법 · L000888.A53.P3 · 규범 N5 (permission)
 def A53.N5 : NormB (Entity) :=
@@ -4182,9 +4127,9 @@ def A53_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 임용권자 (x 는 그 교원의 임용권자), 임용기간만료 (교원 y 의 임용기간이 기간 a 에 만료됨)
     subject := fun w (x, y, a) => ((«임용권자» w x) ∧ («임용기간만료» w y a))
     --| 조건: -
-    cond := fun w (x, y, a) => («제3항에따라임용된교원» w y)
+    cond := fun w (x, y, a) => («□에따라임용된교원» (.ref "L000888.A53_2.P3") w y)
     --| 행위: 통지 (사건 e 에서 x 가 통지를 받음 (인가 통지))
-    act := fun w (x, y, a) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («문서통지» w e) ∧ (∃ auto36 : Entity, ((«4개월» w auto36) ∧ («기간전» w a auto36))))) }
+    act := fun w (x, y, a) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («문서통지» w e) ∧ (∃ auto36 : Entity, ((Quantity.denotes w auto36 (.period { months := 4 })) ∧ («기간전» w a auto36))))) }
 
 --| 사립학교법 · L000888.A53_2.P5 · 규범 N6 (obligation)
 def A53_2.N6 : NormB (Entity × Entity × Entity) :=
@@ -4195,7 +4140,7 @@ def A53_2.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, a) => ((«재임용을받으려는» w x) ∧ («통지받음» w x a))
     --| 행위: 재임용심의신청 (교원 x 가 y 에 대해 재임용 심의를 신청함), 임용권자 (x 는 그 교원의 임용권자), 기간내 (사건 a 가 기간 e 내에 일어남)
-    act := fun w (x, y, a) => (∃ e : Entity, ((«재임용심의신청» w x e) ∧ (∃ auto37 : Entity, ((«임용권자» w auto37) ∧ Sym.«상대방» w e auto37)) ∧ (∃ auto38 : Entity, ((«15일» w auto38) ∧ («기간내» w e auto38))))) }
+    act := fun w (x, y, a) => (∃ e : Entity, ((«재임용심의신청» w x e) ∧ (∃ auto37 : Entity, ((«임용권자» w auto37) ∧ Sym.«상대방» w e auto37)) ∧ (∃ auto38 : Entity, ((Quantity.denotes w auto38 (.period { days := 15 })) ∧ («기간내» w e auto38))))) }
 
 --| 사립학교법 · L000888.A53_2.P6 · 규범 N7 (declaration)
 --| 병렬 1/2 — 교원인사위원회 심의 거침
@@ -4219,7 +4164,7 @@ def A53_2.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재임용결정 (임용권자 x 가 교원 y 의 재임용 여부를 결정함)
     cond := fun w (x, y, a) => («재임용결정» w x y)
     --| 행위: 통지 (사건 e 에서 x 가 통지를 받음 (인가 통지))
-    act := fun w (x, y, a) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto39 : Entity, ((«재임용결정사실» w auto39) ∧ Sym.«내용» w e auto39)) ∧ (∃ auto40 : Entity, ((«2개월» w auto40) ∧ («기간전» w a auto40))))) }
+    act := fun w (x, y, a) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto39 : Entity, ((«재임용결정사실» w auto39) ∧ Sym.«내용» w e auto39)) ∧ (∃ auto40 : Entity, ((Quantity.denotes w auto40 (.period { months := 2 })) ∧ («기간전» w a auto40))))) }
 
 --| 사립학교법 · L000888.A53_2.P6 · 규범 N9 (obligation)
 def A53_2.N9 : NormB (Entity × Entity × Entity) :=
@@ -4252,7 +4197,7 @@ def A53_2.N11 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => («재임용여부심의» w x y)
     --| 행위: 의견진술기회 (교원 y 에게 기일 출석·진술 또는 서면 제출 기회가 주어짐)
-    act := fun w (x, y) => (∃ a : Entity, ((∃ auto41 : Entity, ((«15일» w auto41) ∧ («기간이상» w a auto41))) ∧ («의견진술기회» w a y))) }
+    act := fun w (x, y) => (∃ a : Entity, ((∃ auto41 : Entity, ((Quantity.denotes w auto41 (.period { days := 15 })) ∧ («기간이상» w a auto41))) ∧ («의견진술기회» w a y))) }
 
 --| 사립학교법 · L000888.A53_2.P8 · 규범 N12 (obligation)
 def A53_2.N12 : NormB (Entity × Entity) :=
@@ -4274,7 +4219,7 @@ def A53_2.N13 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재임용거부처분 (교원 x 에 대한 재임용 거부처분 a)
     cond := fun w (x, d, a) => ((«재임용거부처분» w d x) ∧ («안날» w x a) ∧ («불복» w x))
     --| 행위: 소청심사청구 (교원 x 가 처분 a 에 대해 교원소청심사위원회에 심사를 청구함), 기간내 (사건 a 가 기간 e 내에 일어남), 교원소청심사위원회 (x 는 교원소청심사위원회)
-    act := fun w (x, d, a) => (∃ e : Entity, ((«소청심사청구» w x d) ∧ Sym.«행위자» w e x ∧ (∃ auto42 : Entity, ((«30일» w auto42) ∧ («기간내/3» w e auto42 a))) ∧ (∃ auto43 : Entity, ((«교원소청심사위원회» w auto43) ∧ Sym.«상대방» w e auto43)))) }
+    act := fun w (x, d, a) => (∃ e : Entity, ((«소청심사청구» w x d) ∧ Sym.«행위자» w e x ∧ (∃ auto42 : Entity, ((Quantity.denotes w auto42 (.period { days := 30 })) ∧ («기간내/3» w e auto42 a))) ∧ (∃ auto43 : Entity, ((«교원소청심사위원회» w auto43) ∧ Sym.«상대방» w e auto43)))) }
 
 --| 사립학교법 · L000888.A53_2.P10 · 규범 N14 (constitutive)
 --| 병렬 1/2
@@ -4376,9 +4321,9 @@ def A54_3.N3 : NormB (Entity × Entity) :=
     --| 조건: 이사장관계 (x 는 학교법인 이사장과 제3항 각 호의 관계(배우자·직계존속비속 및 그 배우자)에 있는 사람)
     cond := fun w (x, y) => («이사장관계» w x y)
     --| 행위: 임명 (사건 e 에서 x 를 y 로 임명함 (인자: 사건, 대상)), 설치경영학교장 (학교 y 의 장은 학교법인 x 가 설치·경영하는 학교의 장이다), 관할청승인 (관할청이 사건 e 에서 사람 y 의 임명(또는 관계 변동 후 유지)을 승인함), 이사찬성3분의2 (사건 e 에서 이사 정수 3분의 2 이상 찬성)
-    act := fun w (x, y) => (∀ e : Entity, ((«임명» w e x) → ¬ ((«설치경영학교장» w e x) ∧ («관할청승인» w e x) ∧ («이사찬성3분의2» w e x))))
+    act := fun w (x, y) => (∀ e : Entity, ((«임명» w e x) → ¬ ((«설치경영학교장» w e x) ∧ («관할청승인» w e x) ∧ («이사찬성□» (.ratio (mkRat 2 3)) w e x))))
     --| 면제: 이사찬성3분의2 (사건 e 에서 이사 정수 3분의 2 이상 찬성), 관할청승인 (관할청이 사건 e 에서 사람 y 의 임명(또는 관계 변동 후 유지)을 승인함)
-    exempt := fun w (x, y) => (∃ e : Entity, ((«이사찬성3분의2» w e x) ∧ («관할청승인» w e x))) }
+    exempt := fun w (x, y) => (∃ e : Entity, ((«이사찬성□» (.ratio (mkRat 2 3)) w e x) ∧ («관할청승인» w e x))) }
 
 --| 사립학교법 · L000888.A54_3.P4 · 규범 N4 (obligation)
 --| 사유 발생일부터 3개월 이내
@@ -4390,7 +4335,7 @@ def A54_3.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이사장관계 (x 는 학교법인 이사장과 제3항 각 호의 관계(배우자·직계존속비속 및 그 배우자)에 있는 사람)
     cond := fun w (x, y, e) => («이사장관계» w x y)
     --| 행위: 이사찬성3분의2 (사건 e 에서 이사 정수 3분의 2 이상 찬성), 관할청승인 (관할청이 사건 e 에서 사람 y 의 임명(또는 관계 변동 후 유지)을 승인함)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«이사찬성3분의2» w e x) ∧ («관할청승인» w e x))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«이사찬성□» (.ratio (mkRat 2 3)) w e x) ∧ («관할청승인» w e x))) }
 
 --| 사립학교법 · L000888.A54_3.P5 · 규범 N5 (declaration)
 --| 제1항제4호 해당자는 교원 임명 불가
@@ -4623,7 +4568,7 @@ def A58_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 교원 (x 는 각급 학교의 교원), 직위해제 (사건 e 는 x 에 대한 직위해제이다), 직무수행능력부족 (교원 x 의 직무수행능력이 부족함)
     cond := fun w (x, y) => ((«교원» w y) ∧ («직위해제/1» w y) ∧ («직무수행능력부족» w y))
     --| 행위: 대기명령 (임용권자 x 가 교원 y 에게 기간대기를 명함), 기간대기3개월이내 (기간대기 기간이 3개월 이내임)
-    act := fun w (x, y) => (∃ e : Entity, ((«대기명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («기간대기3개월이내/1» w e))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«대기명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («기간대기□» (.bound .le (.period { months := 3 })) w e))) }
 
 --| 사립학교법 · L000888.A58_2.P4 · 규범 N4 (obligation)
 def A58_2.N4 : NormB (Entity × Entity) :=
@@ -4796,7 +4741,7 @@ def A60_3.N1 : NormB (Entity × Entity) :=
   { src := "L000888.A60_3.P1"
     kind := .permission
     --| 주체: 사립학교교원 (x 는 사립학교 교원), 근속20년이상 (x 는 사립학교 교원으로서 20년 이상 근속함)
-    subject := fun w (x, e) => ((«사립학교교원» w x) ∧ («근속20년이상» w x))
+    subject := fun w (x, e) => ((«사립학교교원» w x) ∧ («근속□» (.bound .ge (.period { years := 20 })) w x))
     --| 조건: 명예퇴직 (사건 e 는 사람 x 가 정년 전에 스스로 퇴직하는 명예퇴직), 예산범위 (예산의 범위에서)
     cond := fun w (x, e) => ((«명예퇴직» w e x) ∧ (OT.evaluative "예산의 범위에서" "L000888.A60_3.P1" w e))
     --| 행위: 명예퇴직수당지급 (사건 e 로 사람 x 에게 명예퇴직수당을 지급함)
@@ -4860,7 +4805,7 @@ def A61.N5 : NormB (Entity × Entity) :=
     --| 조건: 강등처분 (c 는 동종 직무 내 하위 직위 임명, 신분 보유, 3개월간 직무 불종사, 보수 전액 감액을 내용으로 하는 처분), 교원 (x 는 각급 학교의 교원)
     cond := fun w (x, c) => ((«강등처분/1» w c) ∧ («교원» w x))
     --| 행위: -
-    act := fun w (x, c) => (∃ d : Entity, ((∃ auto52 : Entity, ((«3개월» w auto52) ∧ («직무불종사기간» w d auto52))) ∧ Sym.«대상» w d x ∧ («보수전액감액» w x)))
+    act := fun w (x, c) => (∃ d : Entity, ((∃ auto52 : Entity, ((Quantity.denotes w auto52 (.period { months := 3 })) ∧ («직무불종사기간» w d auto52))) ∧ Sym.«대상» w d x ∧ («보수전액감액» w x)))
     --| 면제: 고등교육법교원 (x 는 「고등교육법」 제14조 해당 교원 및 조교)
     exempt := fun w (x, c) => («고등교육법교원» w x) }
 
@@ -4873,7 +4818,7 @@ def A61.N6 : NormB (Entity) :=
     --| 조건: 정직처분 (c 는 1개월 이상 3개월 이하 기간의 직무 정지 처분으로 신분은 보유하고 보수 전액을 감하는 처분)
     cond := fun w c => («정직처분/1» w c)
     --| 행위: -
-    act := fun w c => (∃ auto53 : Entity, ((«1개월이상3개월이하» w auto53) ∧ («정직기간» w c auto53))) }
+    act := fun w c => (∃ auto53 : Entity, ((«□□» (.bound .ge (.period { months := 1 })) (.bound .le (.period { months := 3 })) w auto53) ∧ («정직기간» w c auto53))) }
 
 --| 사립학교법 · L000888.A61.P4 · 규범 N7 (declaration)
 def A61.N7 : NormB (Entity × Entity) :=
@@ -4895,7 +4840,7 @@ def A61.N8 : NormB (Entity) :=
     --| 조건: 감봉처분 (c 는 1개월 이상 3개월 이하 기간, 보수의 3분의 1을 감하는 처분)
     cond := fun w c => («감봉처분/1» w c)
     --| 행위: -
-    act := fun w c => (∃ auto54 : Entity, ((«1개월이상3개월이하» w auto54) ∧ («정직기간» w c auto54))) }
+    act := fun w c => (∃ auto54 : Entity, ((«□□» (.bound .ge (.period { months := 1 })) (.bound .le (.period { months := 3 })) w auto54) ∧ («정직기간» w c auto54))) }
 
 --| 사립학교법 · L000888.A61.P5 · 규범 N9 (declaration)
 def A61.N9 : NormB (Entity × Entity) :=
@@ -4906,7 +4851,7 @@ def A61.N9 : NormB (Entity × Entity) :=
     --| 조건: 감봉처분 (c 는 1개월 이상 3개월 이하 기간, 보수의 3분의 1을 감하는 처분)
     cond := fun w (x, c) => ((«감봉처분/1» w c) ∧ Sym.«대상» w c x)
     --| 행위: -
-    act := fun w (x, c) => (∃ auto55 : Entity, ((«3분의1» w auto55) ∧ («보수감액» w x auto55))) }
+    act := fun w (x, c) => (∃ auto55 : Entity, ((Quantity.denotes w auto55 (.ratio (mkRat 1 3))) ∧ («보수감액» w x auto55))) }
 
 --| 사립학교법 · L000888.A61.P6 · 규범 N10 (declaration)
 def A61.N10 : NormB (Entity × Entity) :=
@@ -5038,7 +4983,7 @@ def A62.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 구성기준 (구성 기준 y 를 충족한다), 이사비율 (x 위원회의 이사인 위원 수는 전체 위원 수의 2분의 1을 초과하지 아니한다), 성별비율 (위원회 x 에서 성 y 의 위원 수는 위원장 포함 위원 수의 10분의 6을 초과하지 아니한다)
-    act := fun w x => ((∃ auto56 : Entity, ((«외부위원최소2명» w auto56) ∧ («구성기준» w x auto56))) ∧ (∃ auto57 : Entity, ((«외부위원비소속» w auto57) ∧ («구성기준» w x auto57))) ∧ (∃ auto58 : Entity, ((«이사비율» w auto58) ∧ («구성기준» w x auto58))) ∧ (∃ auto59 : Entity, ((«학교운영위원회위촉외부위원1명» w auto59) ∧ («구성기준» w x auto59))) ∧ (∃ auto60 : Entity, ((«성별비율/1» w auto60) ∧ («구성기준» w x auto60)))) }
+    act := fun w x => ((∃ auto56 : Entity, ((«외부위원최소□» (.count 2 "명") w auto56) ∧ («구성기준» w x auto56))) ∧ (∃ auto57 : Entity, ((«외부위원비소속» w auto57) ∧ («구성기준» w x auto57))) ∧ (∃ auto58 : Entity, ((«이사비율» w auto58) ∧ («구성기준» w x auto58))) ∧ (∃ auto59 : Entity, ((«학교운영위원회위촉외부위원□» (.count 1 "명") w auto59) ∧ («구성기준» w x auto59))) ∧ (∃ auto60 : Entity, ((«성별비율/1» w auto60) ∧ («구성기준» w x auto60)))) }
 
 --| 사립학교법 · L000888.A62_2.P1 · 규범 N1 (constitutive)
 --| 임기 기간 자체를 정함 (구속 아닌 규정)
@@ -5050,7 +4995,7 @@ def A62_2.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년 (x 의 임기는 3년으로 한다)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 사립학교법 · L000888.A62_2.P1 · 규범 N2 (permission)
 --| 한 차례만 허용; 상한 규정
@@ -5060,7 +5005,7 @@ def A62_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 외부위원 (x 는 외부위원)
     subject := fun w (x, y) => («외부위원» w x)
     --| 조건: 임기3년 (x 의 임기는 3년으로 한다)
-    cond := fun w (x, y) => («임기3년» w x)
+    cond := fun w (x, y) => («임기□» (.period { years := 3 }) w x)
     --| 행위: 연임 (x 가 같은 위원 자리에 한 차례 더 임명됨(연임))
     act := fun w (x, y) => («연임» w x y) }
 
@@ -5122,7 +5067,7 @@ def A62_3.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 임기3년 (x 의 임기는 3년으로 한다)
-    act := fun w y => («임기3년» w y) }
+    act := fun w y => («임기□» (.period { years := 3 }) w y) }
 
 --| 사립학교법 · L000888.A62_3.P4 · 규범 N5 (permission)
 def A62_3.N5 : NormB (Entity) :=
@@ -5292,7 +5237,7 @@ def A66_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 교원 (x 는 각급 학교의 교원), 조사수사개시 (사건 a 는 개체 x 에 대한 조사 또는 수사의 개시 또는 종결이다)
     cond := fun w (x, i, a) => ((«교원» w i) ∧ («조사수사개시» w a i))
     --| 행위: 통보 (사건 e 에서 결과를 통보), 임용권자 (x 는 그 교원의 임용권자), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, a) => (∃ e c : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto61 : Entity, ((«임용권자» w auto61) ∧ Sym.«상대방» w e auto61)) ∧ Sym.«내용» w e c ∧ (∃ auto62 : Entity, ((«10일이내» w auto62) ∧ («기한» w e auto62))))) }
+    act := fun w (x, i, a) => (∃ e c : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto61 : Entity, ((«임용권자» w auto61) ∧ Sym.«상대방» w e auto61)) ∧ Sym.«내용» w e c ∧ (∃ auto62 : Entity, ((Quantity.denotes w auto62 (.bound .le (.period { days := 10 }))) ∧ («기한» w e auto62))))) }
 
 --| 사립학교법 · L000888.A66_3.P2 · 규범 N2 (prohibition)
 def A66_3.N2 : NormB (Entity × Entity × Entity) :=
@@ -5338,7 +5283,7 @@ def A66_4.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 사립학교교원 (x 는 사립학교 교원), 하자판단 (징계처분에 대한 무효·취소 결정 또는 판결 c 가 사건 a 와 관련하여 있음), 확정 (결정·판결 c 가 사건 a 로 확정됨)
     cond := fun w (x, y, c, a, e) => ((«사립학교교원» w y) ∧ («하자판단» w c a) ∧ («확정» w c a))
     --| 행위: 재발의 (사건 e 에서 다시 징계의결을 요구함), 기한내 (사건 a 가 e 로부터 15일 이내), 3개월이내 (사건 a 로부터 e 까지 3개월 이내)
-    act := fun w (x, y, c, a, e) => (∃ e : Entity, ((«재발의/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기한내» w a e) ∧ («3개월이내» w a e))) }
+    act := fun w (x, y, c, a, e) => (∃ e : Entity, ((«재발의/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기한내» w a e) ∧ (Quantity.span .le ({ months := 3 }) w a e))) }
 
 --| 사립학교법 · L000888.A66_5 · 규범 N1 (prohibition)
 def A66_5.N1 : NormB (Entity × Entity × Entity) :=
@@ -5506,7 +5451,7 @@ def A70_7.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 해임요구 (관할청 x 가 임용권자 y 에게 해임을 요구함), 시정요구15일경과 (관할청 x 가 학교법인 y 에 사유를 밝혀 시정을 요구한 날부터 15일이 지나도 따르지 않음)
-    act := fun w (x, y) => (∃ e : Entity, (((«해임요구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) → (∃ s : Entity, ((«시정요구15일경과» w s x) ∧ Sym.«상대방» w s y)))) }
+    act := fun w (x, y) => (∃ e : Entity, (((«해임요구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) → (∃ s : Entity, ((«시정요구□경과» (.period { days := 15 }) w s x) ∧ Sym.«상대방» w s y)))) }
 
 --| 사립학교법 · L000888.A72_3 · 규범 N1 (obligation)
 --| 교육부장관이 정하는 바에 따른다는 방법 조건은 act 에 포함하지 않음
@@ -5626,7 +5571,7 @@ def A73.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제29조제6항위반 (x 가 교비회계 수입·재산을 전출·대여하거나 목적 외로 부정하게 사용함)
-    act := fun w x => («제29조제6항위반» w x) }
+    act := fun w x => («□위반» (.ref "L000888.A29.P6") w x) }
 
 --| 사립학교법 · L000888.A74.P5 · 규범 N5 (obligation)
 --| 방법은 대통령령으로 위임
@@ -5646,7 +5591,7 @@ def A73_2 : SanctionB :=
     --| 주체: 학교법인이사장 (x 는 학교법인의 이사장), 사립학교경영자 (x 는 사립학교를 설치ㆍ경영하는 공공단체 외의 법인(학교법인 제외) 또는 사인이다)
     subject := fun w x => ((«학교법인이사장» w x) ∨ («사립학교경영자» w x))
     --| 부과 요건: 제28조위반 (x 가 사건 i 에서 제28조제1항~제4항(제51조 준용 포함)을 위반함), 명령위반사업계속 (x 가 제46조 관할청 명령을 위반하여 사업 k 를 계속함), 제48조명령위반 (x 가 제48조(제51조 준용 포함) 관할청 명령을 위반함)
-    trigger := fun w x => (∃ i k : Entity, ((«제28조위반» w x i) ∨ ((«명령위반사업계속» w x k) ∨ («제48조명령위반» w x i))))
+    trigger := fun w x => (∃ i k : Entity, ((«□위반/1.2» (.ref "L000888.A28") w x i) ∨ ((«명령위반사업계속» w x k) ∨ («□명령위반» (.ref "L000888.A48") w x i))))
     capOk := fun w x m => (True → m ≤ 2000000)
     violates := [] }
 

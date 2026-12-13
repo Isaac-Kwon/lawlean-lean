@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001509
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
-opaque «3개월이내» : World → Entity → Prop
 opaque «가축사육업경영자» : World → Entity → Prop
 opaque «가축사육업등록» : World → Entity → Prop
 opaque «가축처분/1» : World → Entity → Prop
@@ -72,8 +69,6 @@ opaque «등록신청» : World → Entity → Entity → Prop
 opaque «등록신청자» : World → Entity → Prop
 opaque «등록취소/1» : World → Entity → Prop
 opaque «등록하려는자» : World → Entity → Prop
-opaque «매년1월31일» : World → Entity → Prop
-opaque «매년2월말» : World → Entity → Prop
 opaque «면허대여/3» : World → Entity → Entity → Entity → Prop
 opaque «면허받다/3» : World → Entity → Entity → Entity → Prop
 opaque «명령보고/3» : World → Entity → Entity → Entity → Prop
@@ -178,7 +173,6 @@ opaque «적용» : World → Entity → Entity → Prop
 opaque «정보제공요청/1» : World → Entity → Prop
 opaque «정액등처리업을» : World → Entity → Prop
 opaque «정지시정명령» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
 opaque «제공목적» : World → Entity → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -232,6 +226,16 @@ opaque «허가자또는등록자» : World → Entity → Prop
 opaque «허가취소·등록취소» : World → Entity → Prop
 opaque «확보» : World → Entity → Entity → Prop
 opaque «휴업/1» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «가축전염병위반실형집행후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «등록취소후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Prop
+opaque «휴업□» : Quantity.Value → World → Entity → Prop
+
+opaque «제1호사유» : World → Entity → Prop
 
 opaque «사항» : World → Entity → Prop
 
@@ -997,8 +1001,6 @@ opaque «주소지관할등록» : World → Entity → Entity → Prop
 
 opaque «신고사유발생» : World → Entity → Entity → Prop
 
-opaque «휴업3개월이상» : World → Entity → Prop
-
 opaque «등록사항중요변경» : World → Entity → Entity → Prop
 
 opaque «중요사항» : World → Entity → Prop
@@ -1031,10 +1033,6 @@ opaque «실형선고집행종료» : World → Entity → Entity → Prop
 
 opaque «집행유예중» : World → Entity → Prop
 
-opaque «등록취소후1년미경과» : World → Entity → Prop
-
-opaque «가축전염병위반실형집행후1년미경과» : World → Entity → Prop
-
 opaque «가축전염병위반집행유예중» : World → Entity → Prop
 
 opaque «영업정지» : World → Entity → Entity → Prop
@@ -1064,8 +1062,6 @@ def «가축질병예방사항».delegated : Delegated Unit :=
 opaque «가축거래상인등록» : World → Entity → Prop
 
 opaque «감독» : World → Entity → Entity → Prop
-
-opaque «제28조준용» : World → Entity → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -1386,8 +1382,6 @@ opaque «재포장» : World → Entity → Entity → Prop
 opaque «정보» : World → Entity → Prop
 
 opaque «인증취소가능» : World → Entity → Prop
-
-opaque «제1호사유» : World → Entity → Prop
 
 opaque «인증기준부적합» : World → Entity → Prop
 
@@ -1837,13 +1831,9 @@ opaque «지정취소처분후업무» : World → Entity → Entity → Prop
 
 opaque «위반자» : World → Entity → Prop
 
-opaque «제11조행위» : World → Entity → Entity → Prop
-
 opaque «명의면허대여» : World → Entity → Entity → Prop
 
 opaque «명의면허취득없이» : World → Entity → Entity → Prop
-
-opaque «제19조행위» : World → Entity → Entity → Prop
 
 opaque «종축아닌오리번식알» : World → Entity → Entity → Prop
 
@@ -1951,17 +1941,17 @@ def «축산물» : World → Entity → Prop :=
 def «종축업» : World → Entity → Prop :=
   fun w x => ((«업» w x) ∧ («종축사육업무» w x) ∧ («번식용판매» w x))
 
---| 축산법 · L001509.A2.I8 · 정의 «가축사육업»
-def «가축사육업» : World → Entity → Prop :=
-  fun w x => ((«업» w x) ∧ («판매목적사육» w x))
+--| 축산법 · L001509.A2.I7 · 정의 «정액등처리업»
+def «정액등처리업» : World → Entity → Prop :=
+  fun w x => ((«업» w x) ∧ («정액등처리판매» w x))
 
 --| 축산법 · L001509.A2.I6 · 정의 «부화업»
 def «부화업» : World → Entity → Prop :=
   fun w x => ((«업» w x) ∧ («인공부화판매» w x))
 
---| 축산법 · L001509.A2.I7 · 정의 «정액등처리업»
-def «정액등처리업» : World → Entity → Prop :=
-  fun w x => ((«업» w x) ∧ («정액등처리판매» w x))
+--| 축산법 · L001509.A2.I8 · 정의 «가축사육업»
+def «가축사육업» : World → Entity → Prop :=
+  fun w x => ((«업» w x) ∧ («판매목적사육» w x))
 
 --| 축산법 · L001509.A2.I4 · 정의 «축산업»
 def «축산업» : World → Entity → Prop :=
@@ -2021,7 +2011,7 @@ def «교육기관등» : World → Entity → Prop :=
 
 --| 축산법 · L001509.A34_3 · 정의 «결격자»
 def «결격자» : World → Entity → Prop :=
-  fun w x => ((«피성년후견인» w x) ∨ («피한정후견인» w x) ∨ («등록취소후1년미경과» w x) ∨ («가축전염병위반실형집행후1년미경과» w x) ∨ («가축전염병위반집행유예중» w x))
+  fun w x => ((«피성년후견인» w x) ∨ («피한정후견인» w x) ∨ («등록취소후□미경과» (.period { years := 1 }) w x) ∨ («가축전염병위반실형집행후□미경과» (.period { years := 1 }) w x) ∨ («가축전염병위반집행유예중» w x))
 
 --| 축산법 · L001509.A34_4 · 정의 «필요적취소사유»
 def «필요적취소사유» : World → Entity → Prop :=
@@ -2242,7 +2232,7 @@ def A7_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 검정기관 (x 는 농림축산식품부장관이 지정한 검정기관), 부정지정 (x 는 거짓이나 부정한 방법으로 받은 지정), 지정기준적합 (x 는 기관 y 의 지정 기준 적합 여부), 검정업무 (x 는 검정업무), 위반 (x 는 검정 기준 y 를 위반), 정지기간중 (사건 a 가 기관 x 의 검정업무 정지 기간 중에 있음), 시정명령 (x 는 시정명령)
     cond := fun w (x, y, i) => (∃ m : Entity, ((«검정기관» w y) ∧ (((«부정지정» w i) ∧ («지정받음» w y i)) ∨ («지정기준적합» w y i) ∨ (∃ k : Entity, (((«검정업무» w k) ∧ («위반» w y k)) ∨ (∃ a : Entity, (((«검정업무» w a) ∧ («정지기간중» w a y)) ∨ ((«시정명령» w m) ∧ («이행하지아니함» w y m)))))))))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, i) => (∃ e : Entity, (((«취소행위» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ ((«정지시정명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto7 : Entity, ((«3개월이내» w auto7) ∧ («기간/2» w e auto7))))))
+    act := fun w (x, y, i) => (∃ e : Entity, (((«취소행위» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ ((«정지시정명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.bound .le (.period { months := 3 }))) ∧ («기간/2» w e auto7))))))
     --| 면제: -
     exempt := fun w (x, y, i) => False }
 
@@ -2411,7 +2401,7 @@ def A11.N2 : NormB (Entity) :=
     --| 조건: 학술시험용 (i 가 학술시험용으로 사용된다), 자가사육가축 (x 는 자가사육가축), 인공수정이식 (사건 e 에서 x 가 y 를 인공수정하거나 이식한다)
     cond := fun w e => (∃ y : Entity, (∃ a : Entity, ((«학술시험용» w a) ∨ ((«자가사육가축» w y) ∧ («인공수정이식» w a y)))))
     --| 행위: -
-    act := fun w e => ¬ (∃ auto9 : Entity, ((«제1항» w auto9) ∧ («적용» w auto9 e))) }
+    act := fun w e => ¬ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.ref "L001509.A11.P1")) ∧ («적용» w auto9 e))) }
 
 --| 축산법 · L001509.A12.P1 · 규범 N1 (permission)
 --| 시ㆍ도지사 면허 및 농림축산식품부령 절차는 N3 과 위임 참조
@@ -2544,7 +2534,7 @@ def A17.N5 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 개설 (사건 e 에서 x 가 수정소 y 를 개설한다), 휴업 (x 가 기간 y 이상 휴업한다), 폐업 (x 가 폐업한다), 재개 (사건 e 는 휴업한 영업의 재개), 변경 (사건 e 는 신고사항의 변경), 신고사항 (x 는 신고사항)
     cond := fun w (x, e, a, b, y) => (∃ e0 : Entity, ((«개설/1» w e0) ∧ Sym.«행위자» w e0 x ∧ ((«휴업/1» w e) ∨ («폐업» w e) ∨ («재개» w e) ∨ (∃ s : Entity, ((«변경» w s) ∧ («신고사항» w s) ∧ Sym.«대상» w s e)))))
     --| 행위: 신고 (사건 e 는 신고 행위), 시장군수구청장 (x 는 시장·군수 또는 구청장), 30일이내 (사유발생일 a 로부터 사건 e 까지 30일 이내)
-    act := fun w (x, e, a, b, y) => (∃ e2 b : Entity, ((«신고» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 b ∧ («시장군수구청장» w b) ∧ (Sym.timely "30일 이내에" "L001509.A17.P4" w a e2))) }
+    act := fun w (x, e, a, b, y) => (∃ e2 b : Entity, ((«신고» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 b ∧ («시장군수구청장» w b) ∧ (Quantity.span .le ({ days := 30 }) w a e2))) }
 
 --| 축산법 · L001509.A18.P1 · 규범 N1 (obligation)
 --| 농림축산식품부령 방법은 delegated 에 따른다. 확인 주체 y 는 제6조 등록기관.
@@ -2687,7 +2677,7 @@ def A22.N7 : NormB (Entity × Entity) :=
     --| 조건: 휴업 (x 가 기간 y 이상 휴업한다), 폐업 (x 가 폐업한다), 재개업 (x 가 휴업 후 다시 개업한다), 등록사항변경 (사건 e 는 등록사항 중 농림축산식품부령이 정하는 중요사항의 변경)
     cond := fun w (x, e) => (∃ y : Entity, ((«휴업» w x y) ∨ («폐업» w x) ∨ («재개업» w x) ∨ («등록사항변경» w e x)))
     --| 행위: 신고 (사건 e 는 신고 행위), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e) => (∃ e2 : Entity, ((«신고» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto14 : Entity, ((«구청장» w auto14) ∧ Sym.«상대방» w e2 auto14)) ∧ (∃ auto15 : Entity, ((«30일» w auto15) ∧ («기한» w e2 auto15))))) }
+    act := fun w (x, e) => (∃ e2 : Entity, ((«신고» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto14 : Entity, ((«구청장» w auto14) ∧ Sym.«상대방» w e2 auto14)) ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { days := 30 })) ∧ («기한» w e2 auto15))))) }
 
 --| 축산법 · L001509.A22.P7 · 규범 N8 (power)
 --| 주체 국가 또는 지방자치단체: 선택적 주체, any_of 로 처리
@@ -2758,7 +2748,7 @@ def A23.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («자» w x)
     --| 조건: 허가취소 (사건 a 로 개체 x 의 축산업 허가가 취소되다), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w x => (∃ a : Entity, ((«허가취소» w a x) ∧ ¬ (∃ b : Entity, ((«기간» w b) ∧ («경과» w b a) ∧ («2년» w b)))))
+    cond := fun w x => (∃ a : Entity, ((«허가취소» w a x) ∧ ¬ (∃ b : Entity, ((«기간» w b) ∧ («경과» w b a) ∧ (Quantity.denotes w b (.period { years := 2 }))))))
     --| 행위: 등록받다 (x 가 사건 a 로 가축사육업 등록을 하다)
     act := fun w x => (∃ a : Entity, («등록받다» w a x)) }
 
@@ -3142,7 +3132,7 @@ def A33_3.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 교육총괄기관 (x 는 교육총괄기관), 교육계획실적 (x 는 교육 계획 및 실적 등 자료)
     cond := fun w (x, y, c) => ((«교육총괄기관» w y) ∧ («교육계획실적» w c))
     --| 행위: 보고 (사건 e 로 x 를 보고한다), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, y, c) => (∃ e : Entity, ((«보고/4» w e x y c) ∧ (∃ auto17 : Entity, ((«매년1월31일» w auto17) ∧ («기한» w e auto17))))) }
+    act := fun w (x, y, c) => (∃ e : Entity, ((«보고/4» w e x y c) ∧ (∃ auto17 : Entity, ((«매년□» (.dayOfYear 1 31) w auto17) ∧ («기한» w e auto17))))) }
 
 --| 축산법 · L001509.A33_3.P3 · 규범 N4 (power)
 --| 원문은 의무 형식이나 '개발한다'로 표기되어 있어 의무 여부 불명확
@@ -3166,7 +3156,7 @@ def A33_3.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 교육대상자관리 (x 는 교육대상자 관리 업무), 교육계획실적 (x 는 교육 계획 및 실적 등 자료), 보고받음 (x 가 보고받은 자료)
     cond := fun w (x, y, c) => (∃ d : Entity, ((«교육대상자관리» w d) ∧ («교육계획실적» w c) ∧ («보고받음» w c)))
     --| 행위: 보고 (사건 e 로 x 를 보고한다), 농림축산식품부장관 (x 는 농림축산식품부장관), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, y, c) => (∃ e : Entity, ((«보고/4» w e x y c) ∧ Sym.«상대방» w e y ∧ («농림축산식품부장관» w y) ∧ (∃ auto18 : Entity, ((«매년2월말» w auto18) ∧ («기한» w e auto18))))) }
+    act := fun w (x, y, c) => (∃ e : Entity, ((«보고/4» w e x y c) ∧ Sym.«상대방» w e y ∧ («농림축산식품부장관» w y) ∧ (∃ auto18 : Entity, ((«매년□» (.dayOfYear 2 0) w auto18) ∧ («기한» w e auto18))))) }
 
 --| 축산법 · L001509.A33_3.P4 · 규범 N6 (power)
 --| 시정명령 대상 i 는 암묵적 결속
@@ -3212,9 +3202,9 @@ def A34_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 가축거래상인 (x 는 소·돼지·닭·오리·염소 등 가축을 구매하거나 거래를 위탁받아 제3자에게 알선·판매·양도하는 것을 업으로 하여 제34조의2에 따라 등록한 자)
     subject := fun w (x, a, e) => («가축거래상인» w x)
     --| 조건: 신고사유발생 (사건 a 에서 사유 c 가 발생함), 휴업3개월이상 (x 가 3개월 이상 휴업함), 폐업 (x 가 폐업한다), 재개업 (x 가 휴업 후 다시 개업한다), 등록사항중요변경 (x 가 등록 사항 c 중 중요 사항을 변경함)
-    cond := fun w (x, a, e) => (∃ a c : Entity, ((«신고사유발생» w a c) ∧ ((«휴업3개월이상» w x) ∨ («폐업» w x) ∨ («재개업» w x) ∨ («등록사항중요변경» w x c))))
+    cond := fun w (x, a, e) => (∃ a c : Entity, ((«신고사유발생» w a c) ∧ ((«휴업□» (.bound .ge (.period { months := 3 })) w x) ∨ («폐업» w x) ∨ («재개업» w x) ∨ («등록사항중요변경» w x c))))
     --| 행위: 신고 (사건 e 는 신고 행위), 30일이내 (사유발생일 a 로부터 사건 e 까지 30일 이내)
-    act := fun w (x, a, e) => (∃ y : Entity, (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Sym.timely "30일 이내에" "L001509.A17.P4" w a e)))) }
+    act := fun w (x, a, e) => (∃ y : Entity, (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Quantity.span .le ({ days := 30 }) w a e)))) }
 
 --| 축산법 · L001509.A34_3 · 규범 N1 (prohibition)
 --| 조문 주체 '다음 각 호의 자'는 결격자(x) 로 묶음; act 는 등록 행위 금지
@@ -3266,7 +3256,7 @@ def A34_6.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 감독 (e 는 주체 y 에 대한 감독 행위), 제28조준용 (사건 e 에서 제28조를 가축사육업을 가축거래상인으로 바꾸어 적용함, 대상 y)
-    act := fun w (x, y) => (∃ e : Entity, ((«감독/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («제28조준용» w e y))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«감독/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («□준용» (.ref "L001509.A28") w e y))) }
 
 --| 축산법 · L001509.A35.P1 · 규범 N1 (permission)
 --| 등급판정받게 할 수 있음: 상대방 명시 없음
@@ -3875,7 +3865,7 @@ def A42_7.N1 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관), 인증기관 (x 는 인증기관)
     subject := fun w (x, i) => ((«농림축산식품부장관» w x) ∨ («인증기관» w x))
     --| 조건: 인증사업자 (x 는 인증사업자), 제1호사유 (x 가 거짓이나 그 밖의 부정한 방법으로 인증을 받은 경우), 인증기준부적합 (x 가 제42조의2제3항 인증기준에 맞지 아니하게 된 경우), 시정명령불이행 (x 는 제25조제4항에 따른 시정명령을 이행하지 아니한 자), 생산불능인정 (x 가 전업·폐업 등으로 인증품을 생산하지 못한다고 인정되는 경우)
-    cond := fun w (x, i) => ((«인증사업자» w i) ∧ ((«제1호사유» w i) ∨ («인증기준부적합» w i) ∨ («시정명령불이행» w i) ∨ («생산불능인정» w i)))
+    cond := fun w (x, i) => ((«인증사업자» w i) ∧ ((«□사유» (.ref "L001509.A42_7.P1.I1") w i) ∨ («인증기준부적합» w i) ∨ («시정명령불이행» w i) ∨ («생산불능인정» w i)))
     --| 행위: 인증취소 (x 는 인증취소 처분)
     act := fun w (x, i) => (∃ e : Entity, ((«인증취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 대체 이행: 인증표시제거 (x 는 인증표시의 제거 처분), 사용정지 (x 는 1년 이내의 사용정지 처분), 시정조치 (x 는 시정조치)
@@ -4900,7 +4890,7 @@ def A54 : SanctionB :=
     --| 주체: 위반자 (x 는 해당 조 각 호 행위를 한 자)
     subject := fun w x => (∀ x : Entity, («위반자» w x))
     --| 부과 요건: 제11조행위 (x 가 i 로 제11조제1항 위반 행위를 함)
-    trigger := fun w x => (∃ i : Entity, («제11조행위» w x i))
+    trigger := fun w x => (∃ i : Entity, («□행위» (.ref "L001509.A11") w x i))
     capOk := fun w x m => True
     violates := [] }
 

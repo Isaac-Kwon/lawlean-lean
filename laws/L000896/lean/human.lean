@@ -24,12 +24,14 @@ opaque «이사/1» : World → Entity → Prop
 opaque «이사회/1» : World → Entity → Prop
 opaque «자문/1» : World → Entity → Prop
 opaque «재산기부/1» : World → Entity → Prop
-opaque «제1조목적» : World → Entity → Prop
 opaque «제공요청/1» : World → Entity → Prop
 opaque «준수/1» : World → Entity → Prop
 opaque «직무» : World → Entity → Prop
 opaque «회계» : World → Entity → Prop
 opaque «회원/1» : World → Entity → Prop
+
+opaque «□목적» : Quantity.Value → World → Entity → Prop
+opaque «시작전□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -709,7 +711,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 협의회 (한국전문대학교육협의회 (이하 '협의회'))
     subject := fun w (x, e, y) => («협의회» w x)
     --| 조건: 목적달성 (x 가 목적 k 를 달성하기 위하여 (제1조 목적)), 특히필요함 (x 는 특히 필요한 경우이다 (불확정 개념))
-    cond := fun w (x, e, y) => ((∃ auto6 : Entity, ((«제1조목적» w auto6) ∧ («목적달성» w x auto6))) ∧ (OT.evaluative "특히 필요한 경우" "L000896.A11" w e))
+    cond := fun w (x, e, y) => ((∃ auto6 : Entity, ((«□목적» (.ref "L000896.A1") w auto6) ∧ («목적달성» w x auto6))) ∧ (OT.evaluative "특히 필요한 경우" "L000896.A11" w e))
     --| 행위: 교직원파견 (사건 e 에서 교직원을 파견한다 (교육기관으로))
     act := fun w (x, e, y) => (∃ e c : Entity, ((«요청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («교직원파견» w c y))) }
 
@@ -769,7 +771,7 @@ def A14.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 회계연도 (x 는 회계연도 (정부 회계연도에 따름)), 사업계획서 (x 는 사업계획서다), 예산서 (x 는 예산서다)
     cond := fun w (x, i, c, e) => ((«회계연도» w i) ∧ («사업계획서» w c) ∧ («예산서» w c))
     --| 행위: 제출 (사건 e 로 개체 c 를 제출한다), 교육부장관 (x 는 교육부장관), 시작전20일 (사건 e 가 기간 i 의 시작 20일 전에 있다)
-    act := fun w (x, i, c, e) => (∃ y : Entity, (∃ e : Entity, ((«제출» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («교육부장관» w y) ∧ (Sym.timely "시작되기 20일 전에" "L000896.A14" w e i)))) }
+    act := fun w (x, i, c, e) => (∃ y : Entity, (∃ e : Entity, ((«제출» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («교육부장관» w y) ∧ («시작전□» (.period { days := 20 }) w e i)))) }
 
 --| 한국전문대학교육협의회법 · L000896.A15 · 규범 N1 (obligation)
 --| 결산 제출 의무를 N1 로 묶음; 기한 조건은 기한내 술어로 표현

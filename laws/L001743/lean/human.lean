@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001743
 open Lawlean Lawlean.Sym
 
-opaque «1년이내» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «각호적합» : World → Entity → Entity → Prop
 opaque «감독» : World → Entity → Prop
 opaque «거짓부정지정/1» : World → Entity → Prop
@@ -27,7 +25,6 @@ opaque «관리대상» : World → Entity → Entity → Prop
 opaque «국고지원/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «국내항외국항사업/1» : World → Entity → Prop
 opaque «권한» : World → Entity → Entity → Prop
-opaque «기간3개월» : World → Entity → Prop
 opaque «기간정함» : World → Entity → Entity → Prop
 opaque «내항부정기사업» : World → Entity → Prop
 opaque «내항화물운송사업경영» : World → Entity → Prop
@@ -103,7 +100,6 @@ opaque «위반한자/1» : World → Entity → Prop
 opaque «위탁/1» : World → Entity → Prop
 opaque «유효기간만료전» : World → Entity → Prop
 opaque «육성/1» : World → Entity → Prop
-opaque «의견제출기한14일/1» : World → Entity → Prop
 opaque «이틀이내» : World → Entity → Entity → Prop
 opaque «인증마크도안고시/1» : World → Entity → Prop
 opaque «인증마크사용/1» : World → Entity → Prop
@@ -128,11 +124,6 @@ opaque «적재예정» : World → Entity → Entity → Prop
 opaque «점검/1» : World → Entity → Prop
 opaque «정지기간/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
-opaque «제13조제1항» : World → Entity → Prop
-opaque «제13조제2항의경우» : World → Entity → Prop
-opaque «제1항제2호» : World → Entity → Prop
-opaque «제28조제1항각호자» : World → Entity → Prop
-opaque «제33조적용» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조치요구/1» : World → Entity → Prop
 opaque «준수/1» : World → Entity → Prop
@@ -163,6 +154,19 @@ opaque «화물운송거래» : World → Entity → Prop
 opaque «화주» : World → Entity → Prop
 opaque «환수» : World → Entity → Prop
 opaque «활용» : World → Entity → Prop
+
+opaque «□각호자» : Quantity.Value → World → Entity → Prop
+opaque «□각호해당자» : Quantity.Value → World → Entity → Prop
+opaque «□배제» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사업부터□사업중하나» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□의경우» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «의견제출기한□» : Quantity.Value → World → Entity → Prop
+opaque «집행종료후□경과» : Quantity.Value → World → Entity → Prop
+opaque «총톤수□» : Quantity.Value → World → Entity → Prop
+opaque «취소후□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -199,8 +203,6 @@ def «대통령령규모이상».delegated : Delegated Unit :=
   { src := "L001743.A3.I5", instrument := "대통령령", what := "순항 여객운송사업 대상 여객선의 규모 기준" }
 
 opaque «관광목적순회운항» : World → Entity → Entity → Prop
-
-opaque «제1호사업부터제4호사업중하나» : World → Entity → Prop
 
 opaque «순항사업수행» : World → Entity → Prop
 
@@ -265,8 +267,6 @@ opaque «면허신청받음» : World → Entity → Entity → Prop
 opaque «신청내용관광등록사항» : World → Entity → Prop
 
 opaque «의견» : World → Entity → Prop
-
-opaque «의견제출기한14일» : World → Entity → Entity → Prop
 
 opaque «부령정함» : World → Entity → Entity → Prop
 def «부령정함».delegated : Delegated Unit :=
@@ -340,8 +340,6 @@ opaque «계류시설» : World → Entity → Prop
 
 opaque «해당항로운항» : World → Entity → Entity → Prop
 
-opaque «제5조사항» : World → Entity → Entity → Prop
-
 opaque «심사» : World → Entity → Entity → Prop
 
 opaque «개체» : World → Entity → Prop
@@ -378,13 +376,9 @@ opaque «관계법률위반실형» : World → Entity → Entity → Prop
 
 opaque «집행종료» : World → Entity → Prop
 
-opaque «집행종료후2년경과» : World → Entity → Prop
-
 opaque «집행유예유예기간중» : World → Entity → Entity → Prop
 
 opaque «면허취소» : World → Entity → Entity → Prop
-
-opaque «취소후2년경과» : World → Entity → Prop
 
 opaque «대표자결격» : World → Entity → Prop
 
@@ -543,8 +537,6 @@ opaque «공영항로운영기관위탁» : World → Entity → Entity → Enti
 opaque «공영항로운영» : World → Entity → Entity → Entity → Prop
 
 opaque «운영기관면허» : World → Entity → Prop
-
-opaque «제5조제1항제5호배제» : World → Entity → Entity → Prop
 
 opaque «운항계획합의» : World → Entity → Entity → Prop
 
@@ -931,8 +923,6 @@ opaque «장기운송계약» : World → Entity → Entity → Prop
 
 opaque «화물운송계약» : World → Entity → Prop
 
-opaque «3개월이상» : World → Entity → Prop
-
 opaque «우대조건» : World → Entity → Prop
 
 opaque «최소운송물량보장» : World → Entity → Prop
@@ -970,10 +960,6 @@ opaque «신고접수» : World → Entity → Entity → Prop
 opaque «보고» : World → Entity → Entity → Prop
 
 opaque «위반사실» : World → Entity → Prop
-
-opaque «제28조제1항각호해당자» : World → Entity → Prop
-
-opaque «제28조제1항행위» : World → Entity → Prop
 
 opaque «시정조치명령» : World → Entity → Entity → Entity → Prop
 
@@ -1063,8 +1049,6 @@ opaque «내항여객선현대화계획» : World → Entity → Prop
 opaque «시행» : World → Entity → Entity → Prop
 
 opaque «관계중앙행정기관장» : World → Entity → Prop
-
-opaque «5년단위» : World → Entity → Entity → Prop
 
 opaque «대통령령위임사항» : World → Entity → Prop
 def «대통령령위임사항».delegated : Delegated Unit :=
@@ -1318,8 +1302,6 @@ opaque «취소가능사유» : World → Entity → Entity → Prop
 
 opaque «중대사유» : World → Entity → Entity → Prop
 
-opaque «과태료3회이상또는과징금» : World → Entity → Entity → Prop
-
 opaque «시정조치또는과징금» : World → Entity → Entity → Prop
 
 opaque «인증기준부적합» : World → Entity → Entity → Prop
@@ -1419,8 +1401,6 @@ opaque «해상화물운송사업» : World → Entity → Prop
 opaque «적용대상» : World → Entity → Entity → Prop
 
 opaque «선박만경영» : World → Entity → Entity → Prop
-
-opaque «총톤수5톤미만» : World → Entity → Prop
 
 opaque «노돛전용» : World → Entity → Prop
 
@@ -1596,7 +1576,7 @@ def «순항사업» : World → Entity → Prop :=
 
 --| 해운법 · L001743.A3.I6 · 정의 «복합사업»
 def «복합사업» : World → Entity → Prop :=
-  fun w x => ((∃ t : Entity, ((«제1호사업부터제4호사업중하나» w t) ∧ («수행» w x t))) ∧ («순항사업수행» w x))
+  fun w x => ((∃ t : Entity, ((«□사업부터□사업중하나» (.ref "L001743.A3.I1") (.ref "L001743.A3.I4") w t) ∧ («수행» w x t))) ∧ («순항사업수행» w x))
 
 --| 해운법 · L001743.A10 · 정의 «내항정기여객운송사업자»
 def «내항정기여객운송사업자» : World → Entity → Prop :=
@@ -1736,7 +1716,7 @@ def A4_2.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (y, e) => («협의요청받음» w y)
     --| 행위: 의견 (c 는 관계 행정기관의 장이 제출하는 의견), 제출 (사건 e 는 x 가 신청서를 장관에게 제출하는 것이다), 의견제출기한14일 (e 는 협의 요청 후 14일 이내의 의견 제출 사건)
-    act := fun w (y, e) => (∃ c : Entity, ((«의견» w c) ∧ (∃ e2 : Entity, ((«제출/1» w e2) ∧ Sym.«행위자» w e2 y ∧ Sym.«내용» w e2 c ∧ («의견제출기한14일/1» w e2))))) }
+    act := fun w (y, e) => (∃ c : Entity, ((«의견» w c) ∧ (∃ e2 : Entity, ((«제출/1» w e2) ∧ Sym.«행위자» w e2 y ∧ Sym.«내용» w e2 c ∧ («의견제출기한□» (.period { days := 14 }) w e2))))) }
 
 --| 해운법 · L001743.A4_2.P5 · 규범 N5 (declaration)
 --| 행정기본법 제24조~제26조에 따름(준용적 참조)
@@ -1830,7 +1810,7 @@ def A8.N1 : NormB (Entity) :=
     --| 주체: 해상여객운송사업자 (x 는 해상여객운송사업을 경영하는 자)
     subject := fun w x => («해상여객운송사업자» w x)
     --| 조건: 미성년피후견 (x 는 미성년자, 피성년후견인 또는 피한정후견인), 파산선고받음 (x 는 파산선고를 받은 자), 복권됨 (x 는 복권되지 아니함 (형법 제82조 복권)), 면허취소 (사건 a 로 x 의 해상여객운송사업 면허가 취소됨 (제19조 제2항 제1호의2, 제8조 제1호·제2호 해당 취소 제외)), 취소후2년경과 (면허 취소 후 2년이 지남), 관계법률위반실형 (x 가 관계 법률을 위반하여 금고 이상의 실형을 선고받음 (사건 k)), 집행종료후2년경과 (집행이 끝나거나 면제된 날부터 2년이 지남), 집행유예유예기간중 (x 가 관계 법률 위반으로 금고 이상 형의 집행유예를 선고받고 그 유예기간 중에 있음), 대표자결격 (법인 x 의 대표자가 제8조 제1호·제2호·제2호의2·제3호~제5호 중 어느 하나에 해당하게 됨)
-    cond := fun w x => ((«미성년피후견» w x) ∨ (∃ a : Entity, ((«파산선고받음» w x) ∧ ¬ (OT.evaluative "복권되지 아니한" "L001743.A8.I2" w x))) ∨ (∃ a : Entity, ((«면허취소» w a x) ∧ («취소후2년경과» w a))) ∨ (∃ e : Entity, ((«관계법률위반실형» w e x) ∧ («집행종료후2년경과» w x))) ∨ (∃ e : Entity, («집행유예유예기간중» w e x)) ∨ (∃ a : Entity, ((«면허취소» w a x) ∧ ¬ («취소후2년경과» w a))) ∨ («대표자결격» w x))
+    cond := fun w x => ((«미성년피후견» w x) ∨ (∃ a : Entity, ((«파산선고받음» w x) ∧ ¬ (OT.evaluative "복권되지 아니한" "L001743.A8.I2" w x))) ∨ (∃ a : Entity, ((«면허취소» w a x) ∧ («취소후□경과» (.period { years := 2 }) w a))) ∨ (∃ e : Entity, ((«관계법률위반실형» w e x) ∧ («집행종료후□경과» (.period { years := 2 }) w x))) ∨ (∃ e : Entity, («집행유예유예기간중» w e x)) ∨ (∃ a : Entity, ((«면허취소» w a x) ∧ ¬ («취소후□경과» (.period { years := 2 }) w a))) ∨ («대표자결격» w x))
     --| 행위: -
     act := fun w x => False }
 
@@ -1977,7 +1957,7 @@ def A12.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 신고 (e 는 해양수산부장관에게 하는 신고 (또는 변경신고) 행위), 해양수산부장관 (x 는 해양수산부장관), 미리 (미리)
     act := fun w (x, k, e) => (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«해양수산부장관» w auto5) ∧ Sym.«상대방» w e auto5)) ∧ Sym.«대상» w e k ∧ (OT.evaluative "미리" "L001743.A24.P7" w e)))
     --| 면제: -
-    exempt := fun w (x, k, e) => (∃ b : Entity, (((«제13조제1항» w b) ∧ («단서경우» w b)) ∨ («제13조제2항의경우» w b))) }
+    exempt := fun w (x, k, e) => (∃ b : Entity, (((Quantity.denotes w b (.ref "L001743.A13.P1")) ∧ («단서경우» w b)) ∨ («□의경우» (.ref "L001743.A13.P2") w b))) }
 
 --| 해운법 · L001743.A12.P2 · 규범 N2 (obligation)
 def A12.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2188,7 +2168,7 @@ def A15.N2 : NormB (Entity × Entity) :=
     --| 조건: 면허 (c 는 종류 k 의 사업에 관한 해양수산부장관의 면허(항로별)), 운영기관면허 (x 는 공영항로운영기관을 대상으로 한 면허이다 (제5조 제1항제5호 적용 배제 대상))
     cond := fun w (x, e) => (∃ f : Entity, ((«면허/1» w f) ∧ («운영기관면허» w f)))
     --| 행위: 제5조제1항제5호배제 (면허 e 에 대해 제5조 제1항제5호(여객선등 보유량·자본금)가 적용되지 않는다)
-    act := fun w (x, e) => ¬ (∃ f : Entity, («제5조제1항제5호배제» w e f)) }
+    act := fun w (x, e) => ¬ (∃ f : Entity, («□배제» (.ref "L001743.A5.P1.I5") w e f)) }
 
 --| 해운법 · L001743.A15.P2 · 규범 N3 (obligation)
 --| 제2항 대안 경로의 승인 의무; 합의 경로와 선택적
@@ -2250,7 +2230,7 @@ def A15.N7 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 여객선대여 (사건 e 에서 주체 x 가 선박대여업 미등록자 y 로부터 여객선을 대여받는다)
     act := fun w (x, e, y, z) => (∃ e : Entity, ((«여객선대여» w e y z) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))
     --| 면제: -
-    exempt := fun w (x, e, y, z) => ¬ (∃ f : Entity, («제33조적용» w f)) }
+    exempt := fun w (x, e, y, z) => ¬ (∃ f : Entity, («□적용» (.ref "L001743.A33") w f)) }
 
 --| 해운법 · L001743.A15.P6 · 규범 N8 (permission)
 def A15.N8 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2472,7 +2452,7 @@ def A21_2.N6 : NormB (Entity × Entity) :=
     --| 조건: 발급내역 (d 는 제1항에 따른 승선권 발급내역이다)
     cond := fun w (x, d) => («발급내역» w d)
     --| 행위: 보관 (사건 e 는 대상 d 를 3개월 동안 보관하는 사건이다)
-    act := fun w (x, d) => (∃ e : Entity, ((«보관» w e x) ∧ Sym.«대상» w e d ∧ («기간3개월» w e))) }
+    act := fun w (x, d) => (∃ e : Entity, ((«보관» w e x) ∧ Sym.«대상» w e d ∧ («기간□» (.period { months := 3 }) w e))) }
 
 --| 해운법 · L001743.A21_3.I1 · 규범 N1 (prohibition)
 --| 대상 명사구 중첩 — 행위 자체가 금지됨
@@ -2879,7 +2859,7 @@ def A27_2.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («자» w x)
     --| 조건: 등록취소 (e 는 사업자 y 의 등록을 취소하는 처분)
-    cond := fun w (x, e) => (∃ b : Entity, ((«등록취소/3» w e b x) ∧ («1년이내» w e)))
+    cond := fun w (x, e) => (∃ b : Entity, ((«등록취소/3» w e b x) ∧ (Quantity.denotes w e (.bound .le (.period { years := 1 })))))
     --| 행위: 내항화물운송사업등록 (x 가 내항 화물운송사업을 등록한다)
     act := fun w (x, e) => (∃ y : Entity, («내항화물운송사업등록» w x y)) }
 
@@ -2940,7 +2920,7 @@ def A28.N5 : NormB (Entity × Entity) :=
     --| 주체: 외국인 (x 는 외국인)
     subject := fun w (x, c) => («외국인» w x)
     --| 조건: 외국인 (x 는 외국인)
-    cond := fun w (x, c) => (∃ y : Entity, ((«외국인» w x) ∧ («제1항제2호» w x)))
+    cond := fun w (x, c) => (∃ y : Entity, ((«외국인» w x) ∧ (Quantity.denotes w x (.ref "L001743.A28.P1.I2"))))
     --| 행위: 운항계획신고 (외국인 x 가 운항계획 c 를 장관에게 신고함)
     act := fun w (x, c) => (∃ e : Entity, ((«운항계획신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) }
 
@@ -2983,7 +2963,7 @@ def A29_2.N1 : NormB (Entity × Entity) :=
   { src := "L001743.A29_2.P1"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, c) => ((«제28조제1항각호자» w x) ∨ («화주» w x))
+    subject := fun w (x, c) => ((«□각호자» (.ref "L001743.A28.P1") w x) ∨ («화주» w x))
     --| 조건: 입찰계약 (c 는 화물운송거래를 위한 입찰 또는 계약 체결 행위)
     cond := fun w (x, c) => ((«화물운송거래» w c) ∧ («입찰계약/1» w c))
     --| 행위: 공정투명 (x 가 입찰·계약을 공정하고 투명하게 함)
@@ -2994,7 +2974,7 @@ def A29_2.N2 : NormB (Entity × Entity) :=
   { src := "L001743.A29_2.P2.I1"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, c) => ((«제28조제1항각호자» w x) ∨ («화주» w x))
+    subject := fun w (x, c) => ((«□각호자» (.ref "L001743.A28.P1") w x) ∨ («화주» w x))
     --| 조건: 장기운송계약
     cond := fun w (x, c) => ((«장기운송계약/1» w c) ∧ («체결» w x c))
     --| 행위: 우대조건 (운임 및 요금의 우대조건)
@@ -3005,7 +2985,7 @@ def A29_2.N3 : NormB (Entity × Entity) :=
   { src := "L001743.A29_2.P2.I2"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, c) => ((«제28조제1항각호자» w x) ∨ («화주» w x))
+    subject := fun w (x, c) => ((«□각호자» (.ref "L001743.A28.P1") w x) ∨ («화주» w x))
     --| 조건: 장기운송계약
     cond := fun w (x, c) => ((«장기운송계약/1» w c) ∧ («체결» w x c))
     --| 행위: 최소운송물량보장 (최소 운송물량의 보장)
@@ -3016,7 +2996,7 @@ def A29_2.N4 : NormB (Entity × Entity) :=
   { src := "L001743.A29_2.P2.I3"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, c) => ((«제28조제1항각호자» w x) ∨ («화주» w x))
+    subject := fun w (x, c) => ((«□각호자» (.ref "L001743.A28.P1") w x) ∨ («화주» w x))
     --| 조건: 장기운송계약
     cond := fun w (x, c) => ((«장기운송계약/1» w c) ∧ («체결» w x c))
     --| 행위: 원재료가격협의 (원재료 가격 상승에 따른 운임 및 요금의 협의)
@@ -3027,7 +3007,7 @@ def A29_2.N5 : NormB (Entity × Entity) :=
   { src := "L001743.A29_2.P2.I4"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, c) => ((«제28조제1항각호자» w x) ∨ («화주» w x))
+    subject := fun w (x, c) => ((«□각호자» (.ref "L001743.A28.P1") w x) ∨ («화주» w x))
     --| 조건: 장기운송계약
     cond := fun w (x, c) => ((«장기운송계약/1» w c) ∧ («체결» w x c))
     --| 행위: 장기계약내용
@@ -3038,7 +3018,7 @@ def A29_2.N6 : NormB (Entity × Entity) :=
   { src := "L001743.A29_2.P3"
     kind := .permission
     --| 주체: -
-    subject := fun w (x, c) => ((«제28조제1항각호자» w x) ∨ («화주» w x))
+    subject := fun w (x, c) => ((«□각호자» (.ref "L001743.A28.P1") w x) ∨ («화주» w x))
     --| 조건: 장기운송계약
     cond := fun w (x, c) => ((«장기운송계약/1» w c) ∧ («체결» w x c))
     --| 행위: -
@@ -3120,7 +3100,7 @@ def A31_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, p, k) => («누구든지» w x)
     --| 조건: 제28조제1항각호해당자 (p 는 제28조제1항 각 호에 해당하는 자다), 제28조제1항행위 (제28조제1항의 운임·요금 공표 등 의무 행위), 위반 (사업자 x 가 조문 규정을 위반한 사실 i), 인지 (x 가 사건 k 를 인지하다)
-    cond := fun w (x, p, k) => ((«제28조제1항각호해당자» w p) ∧ («제28조제1항행위» w k) ∧ («위반» w p k) ∧ («인지» w x k))
+    cond := fun w (x, p, k) => ((«□각호해당자» (.ref "L001743.A28.P1") w p) ∧ («□행위» (.ref "L001743.A28.P1") w k) ∧ («위반» w p k) ∧ («인지» w x k))
     --| 행위: 신고가능 (x 가 사건 k 를 신고할 수 있다), 해양수산부장관 (x 는 해양수산부장관), 고시된법인단체 (x 는 해양수산부장관이 정하여 고시한 법인이나 단체다), 신고접수 (x 가 신고 k 를 접수하다)
     act := fun w (x, p, k) => (∃ b : Entity, ((«신고가능» w x k) ∧ ((«해양수산부장관» w b) ∨ ((«고시된법인단체» w b) ∧ («신고접수» w b k))))) }
 
@@ -3196,7 +3176,7 @@ def A33.N4 : NormB (Entity × Entity) :=
     --| 조건: 등록 (x 는 해운중개업등의 등록)
     cond := fun w (e, d) => («등록» w e)
     --| 행위: 등록유효기간 (등록 e 의 유효기간은 등록일부터 3년이다 (선박대여업 제외)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (e, d) => ((«등록유효기간» w e e) ∧ («기간» w d) ∧ («3년» w d)) }
+    act := fun w (e, d) => ((«등록유효기간» w e e) ∧ («기간» w d) ∧ (Quantity.denotes w d (.period { years := 3 }))) }
 
 --| 해운법 · L001743.A33.P3 · 규범 N5 (obligation)
 --| 선박대여업 제외, 해양수산부령 위임
@@ -3337,7 +3317,7 @@ def A37_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 내항여객선현대화계획 (x 는 내항여객선 현대화를 위한 계획), 수립 (e 는 주체 x 가 계획 c 를 수립하는 사건)
     cond := fun w (x, e, c) => ((«내항여객선현대화계획» w c) ∧ («수립» w e c) ∧ Sym.«행위자» w e x)
     --| 행위: 5년단위 (사건 e 가 5년 단위로 이루어진다), 시행 (사건 e 로 개체 c 를 시행한다)
-    act := fun w (x, e, c) => ((«5년단위» w e c) ∧ («시행» w e c) ∧ Sym.«행위자» w e x) }
+    act := fun w (x, e, c) => ((Quantity.span .le ({ years := 5 }) w e c) ∧ («시행» w e c) ∧ Sym.«행위자» w e x) }
 
 --| 해운법 · L001743.A37_2.P2 · 규범 N2 (obligation)
 --| 수립 전 미리 협의 의무
@@ -4076,7 +4056,7 @@ def A48.N1 : NormB (Entity × Entity) :=
     --| 주체: 해상여객운송사업 (x 는 해상여객운송사업 (정의어)), 해상화물운송사업 (x 는 해상화물운송사업 (정의어))
     subject := fun w (x, y) => ((«해상여객운송사업» w x) ∨ («해상화물운송사업» w x))
     --| 조건: 선박만경영 (사업 x 를 선박 y 만으로 경영함), 총톤수5톤미만 (선박 x 의 총톤수가 5톤 미만), 노돛전용 (선박 x 가 노나 돛만으로 운전됨)
-    cond := fun w (x, y) => ((«선박만경영» w x y) ∧ ((«총톤수5톤미만» w y) ∨ («노돛전용» w y)))
+    cond := fun w (x, y) => ((«선박만경영» w x y) ∧ ((«총톤수□» (.bound .lt (.amount (mkRat 5 1) "t")) w y) ∨ («노돛전용» w y)))
     --| 행위: 적용대상 (사업 x 가 이 법의 적용을 받음)
     act := fun w (x, y) => ¬ («적용대상/1» w x) }
 
@@ -4258,7 +4238,8 @@ def A35.P1 : SanctionB :=
     --| 부과 요건: 위반 (사업자 x 가 조문 규정을 위반한 사실 i)
     trigger := fun w x => (∃ i y : Entity, («위반» w y i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과징금", (.bound .le (.money 10000000)))] }
 
 --| 해운법 · L001743.A57 · 형벌 (필수, 법원)
 def A57 : SanctionB :=
@@ -4278,7 +4259,8 @@ def A57_2.I1 : SanctionB :=
     --| 부과 요건: 명령위반자 (x 가 제14조제8호·제21조제5항·제22조제5항·제6항 또는 제30조에 따른 명령을 위반하였다)
     trigger := fun w x => («명령위반자» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 해운법 · L001743 · 간주 «관광객 이용시설업 등록»
 def A4_2.P1 : Deeming :=

@@ -70,6 +70,9 @@ opaque «현지조사실시» : World → Entity → Prop
 opaque «현지조사자» : World → Entity → Prop
 opaque «휴업/1» : World → Entity → Prop
 
+opaque «□점검결과통보수령» : Quantity.Value → World → Entity → Entity → Prop
+opaque «경과□» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «급경사지재해예방목적» : World → Entity → Prop
@@ -156,8 +159,6 @@ opaque «통지불능» : World → Entity → Prop
 
 opaque «관리인» : World → Entity → Entity → Prop
 
-opaque «제4항점검결과통보수령» : World → Entity → Entity → Prop
-
 opaque «안전조치» : World → Entity → Prop
 
 opaque «점검결과보고» : World → Entity → Prop
@@ -169,10 +170,6 @@ opaque «통보» : World → Entity → Prop
 opaque «합동점검» : World → Entity → Prop
 
 opaque «생략» : World → Entity → Prop
-
-opaque «연2회이상» : World → Entity → Prop
-
-opaque «연1회이상» : World → Entity → Prop
 
 opaque «지역안전점검결과» : World → Entity → Entity → Prop
 
@@ -561,8 +558,6 @@ opaque «계측업등록취소» : World → Entity → Entity → Prop
 
 opaque «임원» : World → Entity → Entity → Prop
 
-opaque «경과2년» : World → Entity → Prop
-
 opaque «사기» : World → Entity → Entity → Prop
 
 opaque «계측기기» : World → Entity → Prop
@@ -615,10 +610,6 @@ opaque «실형» : World → Entity → Prop
 opaque «유예기간중» : World → Entity → Prop
 
 opaque «등록취소» : World → Entity → Entity → Prop
-
-opaque «제1호해당취소» : World → Entity → Prop
-
-opaque «2년경과» : World → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
 
@@ -806,7 +797,7 @@ def «결격사유1» : World → Entity → Prop :=
 
 --| 급경사지 재해예방에 관한 법률 · L010491.A23.I2 · 정의 «결격사유2»
 def «결격사유2» : World → Entity → Prop :=
-  fun w x => ((«위반금고이상실형» w x) ∧ ¬ (∃ e : Entity, ((«집행종료면제» w e x) ∧ («경과2년» w e))))
+  fun w x => ((«위반금고이상실형» w x) ∧ ¬ (∃ e : Entity, ((«집행종료면제» w e x) ∧ («경과□» (.period { years := 2 }) w e))))
 
 --| 급경사지 재해예방에 관한 법률 · L010491.A23.I3 · 정의 «결격사유3»
 def «결격사유3» : World → Entity → Prop :=
@@ -814,7 +805,7 @@ def «결격사유3» : World → Entity → Prop :=
 
 --| 급경사지 재해예방에 관한 법률 · L010491.A23.I4 · 정의 «결격사유4»
 def «결격사유4» : World → Entity → Prop :=
-  fun w x => (∃ e : Entity, ((«계측업등록취소» w e x) ∧ ¬ («경과2년» w e)))
+  fun w x => (∃ e : Entity, ((«계측업등록취소» w e x) ∧ ¬ («경과□» (.period { years := 2 }) w e)))
 
 --| 급경사지 재해예방에 관한 법률 · L010491.A23.I5 · 정의 «결격사유5»
 def «결격사유5» : World → Entity → Prop :=
@@ -878,7 +869,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: 급경사지 (x 는 택지ㆍ도로ㆍ철도 및 공원시설 등에 부속된 자연 비탈면, 인공 비탈면 또는 이와 접한 산지로서 대통령령으로 정하는 것), 소관 (급경사지 y 가 관리기관 x 의 소관이다)
     cond := fun w (x, k) => ((«급경사지» w k) ∧ («소관» w x k))
     --| 행위: 안전점검 (x 는 급경사지 안전점검 행위), 연2회이상 (사건 e 는 연 2회 이상 횟수 조건)
-    act := fun w (x, k) => (∃ e : Entity, ((«안전점검» w e) ∧ («연2회이상» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
+    act := fun w (x, k) => (∃ e : Entity, ((«안전점검» w e) ∧ (Quantity.denotes w e (.bound .ge (.freq 2 { years := 1 }))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
 --| 급경사지 재해예방에 관한 법률 · L010491.A5.P1 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -909,7 +900,7 @@ def A5.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장·군수·구청장)
     subject := fun w (x, k, e0) => («시장군수구청장» w x)
     --| 조건: 급경사지 (x 는 택지ㆍ도로ㆍ철도 및 공원시설 등에 부속된 자연 비탈면, 인공 비탈면 또는 이와 접한 산지로서 대통령령으로 정하는 것), 관할구역 (급경사지 y 가 시장군수구청장 x 의 관할 구역 안에 있다), 제4항점검결과통보수령 (x 가 사건 e 에 따른 결과통보를 받았다), 붕괴위험없음판단 (x 가 급경사지 y 에 붕괴 위험성이 없다고 판단한다)
-    cond := fun w (x, k, e0) => ((«급경사지» w k) ∧ («관할구역» w x k) ∧ (∃ e0 : Entity, ((«제4항점검결과통보수령» w e0 x) ∧ («붕괴위험없음판단» w x k))))
+    cond := fun w (x, k, e0) => ((«급경사지» w k) ∧ («관할구역» w x k) ∧ (∃ e0 : Entity, ((«□점검결과통보수령» (.ref "L010491.A5.P4") w e0 x) ∧ («붕괴위험없음판단» w x k))))
     --| 행위: 생략 (사건 e 는 안전점검의 생략)
     act := fun w (x, k, e0) => (∃ e : Entity, ((«생략» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k))
     --| 면제: 붕괴위험없음판단 (x 가 급경사지 y 에 붕괴 위험성이 없다고 판단한다)

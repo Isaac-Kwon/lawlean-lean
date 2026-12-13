@@ -1,0 +1,133 @@
+{
+ "counts": {
+  "index": 1,
+  "ordinal": 4,
+  "ref_unresolved": 1,
+  "typed": 4,
+  "typed_denotes": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "실형확정후2년미경과",
+   "owner": "def:결격자",
+   "src": "L013736.A4",
+   "status": "typed",
+   "stem": "실형확정후□미경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1차시험면제",
+   "owner": "A6.N1",
+   "src": "L013736.A6.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1차합격",
+   "owner": "A6.N3",
+   "src": "L013736.A6.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1차시험면제",
+   "owner": "A6.N3",
+   "src": "L013736.A6.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1차시험면제",
+   "owner": "A6.N4",
+   "src": "L013736.A6.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A7.N2",
+   "src": "L013736.A7",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수30",
+   "owner": "A9.N2",
+   "src": "L013736.A9.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "2년이내",
+   "owner": "A10.N1",
+   "src": "L013736.A10.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3호사망",
+   "owner": "A10.N2",
+   "ref": {
+    "item": 3
+   },
+   "src": "L013736.A10.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항사유발생",
+   "owner": "A34.N2",
+   "src": "L013736.A34.P2",
+   "status": "typed",
+   "stem": "□사유발생",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013736.A34.P1"
+    }
+   ]
+  }
+ ]
+}

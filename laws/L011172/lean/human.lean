@@ -124,6 +124,10 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «효율» : World → Entity → Prop
 
+opaque «□기금관리운용» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□채택» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «법령» : World → Entity → Prop
 
 opaque «방송» : World → Entity → Prop
@@ -528,8 +532,6 @@ opaque «기금운용관리사항» : World → Entity → Prop
 def «기금운용관리사항».delegated : Delegated Unit :=
   { src := "L011172.A27.P7", instrument := "대통령령", what := "기금의 운용 및 관리에 필요한 구체적인 사항" }
 
-opaque «제1항기금관리운용» : World → Entity → Prop
-
 opaque «문서» : World → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
@@ -600,8 +602,6 @@ opaque «기술기준부적합» : World → Entity → Prop
 
 opaque «기자재생산» : World → Entity → Entity → Prop
 
-opaque «제28조제10항위반» : World → Entity → Entity → Prop
-
 opaque «기술기준부적합기자재» : World → Entity → Prop
 
 opaque «채택가능» : World → Entity → Entity → Prop
@@ -615,8 +615,6 @@ opaque «채택» : World → Entity → Entity → Prop
 opaque «방송통신행정기관» : World → Entity → Prop
 
 opaque «고시» : World → Entity → Entity → Prop
-
-opaque «제1항채택» : World → Entity → Entity → Prop
 
 opaque «표준화추진» : World → Entity → Entity → Prop
 
@@ -2040,7 +2038,7 @@ def A27.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 과학기술정보통신부장관 (x 는 과학기술정보통신부장관이다), 방송미디어통신위원회 (x 는 방송미디어통신위원회이다)
     subject := fun w (x, i, e) => ((«과학기술정보통신부장관» w x) ∨ («방송미디어통신위원회» w x))
     --| 조건: 제1항기금관리운용 (x 는 제1항에 따라 기금을 관리·운용하는 경우)
-    cond := fun w (x, i, e) => ((«제1항기금관리운용» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)
+    cond := fun w (x, i, e) => ((«□기금관리운용» (.ref "L011172.A27.P1") w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)
     --| 행위: 고려가능 (e 는 주체 x 가 요소 c 를 고려할 수 있는 재량 행위)
     act := fun w (x, i, e) => (∃ e2 c : Entity, ((«고려가능/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c)) }
 
@@ -2225,7 +2223,7 @@ def A31.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 과학기술정보통신부장관 (x 는 과학기술정보통신부장관이다), 방송미디어통신위원회 (x 는 방송미디어통신위원회이다)
     subject := fun w (x, c, y) => ((«과학기술정보통신부장관» w x) ∨ («방송미디어통신위원회» w x))
     --| 조건: 방송통신기자재 (g 는 방송통신설비에 사용하는 장치·기기·부품 또는 선조), 기자재생산 (y 가 방송통신기자재 c 를 생산했다), 기술기준부적합기자재 (기자재 c 가 기술기준에 적합하지 않다), 제28조제10항위반 (y 가 제28조제10항(기술기준 준수 생산)을 위반했다)
-    cond := fun w (x, c, y) => ((«방송통신기자재» w c) ∧ («기자재생산» w y c) ∧ («기술기준부적합기자재» w c) ∧ («제28조제10항위반» w y c))
+    cond := fun w (x, c, y) => ((«방송통신기자재» w c) ∧ («기자재생산» w y c) ∧ («기술기준부적합기자재» w c) ∧ («□위반» (.ref "L011172.A28.P10") w y c))
     --| 행위: 시정명령 (x 가 y 에게 사항 z 의 시정을 명한다 (보완 필요 사항))
     act := fun w (x, c, y) => (∃ e : Entity, ((«시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ Sym.«내용» w e c)) }
 
@@ -2249,7 +2247,7 @@ def A32.N2 : NormB (Entity × Entity) :=
     --| 주체: 방송통신행정기관 (x 가 과학기술정보통신부장관 또는 방송미디어통신위원회이다)
     subject := fun w (x, i) => («방송통신행정기관» w x)
     --| 조건: 방송통신방식 (i 가 새로운 방송통신 방식 등이다), 채택 (x 가 i 를 채택함), 제1항채택 (x 가 i 를 제1항에 따라 채택함)
-    cond := fun w (x, i) => ((«방송통신방식» w i) ∧ (∃ e : Entity, ((«채택/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («제1항채택» w e x))))
+    cond := fun w (x, i) => ((«방송통신방식» w i) ∧ (∃ e : Entity, ((«채택/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («□채택» (.ref "L011172.A32.P1") w e x))))
     --| 행위: 고시 (x 가 i 를 고시함)
     act := fun w (x, i) => (∃ e c : Entity, ((«고시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c)) }
 

@@ -46,6 +46,9 @@ opaque «포상금지급/1» : World → Entity → Prop
 opaque «피해등급결정/1» : World → Entity → Prop
 opaque «해당기관장» : World → Entity → Prop
 
+opaque «법정형최저□» : Quantity.Value → World → Entity → Prop
+opaque «최저형□» : Quantity.Value → World → Entity → Prop
+
 opaque «테러로부터보호» : World → Entity → Entity → Prop
 
 opaque «공공안전확보» : World → Entity → Prop
@@ -391,10 +394,6 @@ opaque «형사처분목적» : World → Entity → Entity → Prop
 opaque «가중처벌» : World → Entity → Entity → Prop
 
 opaque «직권남용수사정보» : World → Entity → Entity → Prop
-
-opaque «최저형2년미만» : World → Entity → Prop
-
-opaque «법정형최저2년» : World → Entity → Prop
 
 opaque «테러죄» : World → Entity → Prop
 
@@ -914,9 +913,9 @@ def A18.N2 : NormB (Entity × Entity) :=
     --| 조건: 직권남용수사정보 (사건 e 에서 x 가 범죄수사·정보 직무에 종사하거나 보조·지휘하며 직권을 남용함), 테러죄 (x 는 제17조의 죄(테러단체 구성죄 등)에 해당하는 행위), 무고위증 (사건 e 에서 x 가 죄 c 에 대하여 무고 또는 위증을 함), 증거날조인멸은닉 (사건 e 에서 x 가 증거 g 를 날조·인멸·은닉함)
     cond := fun w (x, e) => ((«직권남용수사정보» w e x) ∧ (∃ c : Entity, ((«테러죄» w c) ∧ ((«무고위증» w e x) ∨ (∃ g : Entity, («증거날조인멸은닉» w e x g))))))
     --| 행위: 법정형최저2년 (처벌 대상 형의 최저를 2년으로 함), 가중처벌 (사건 e 에 대해 행위자 x 를 「형법」 제152조부터 제157조까지 정한 형에 2분의 1 가중하여 처벌함)
-    act := fun w (x, e) => (∃ b : Entity, ((«법정형최저2년» w b) ∧ («가중처벌» w e x)))
+    act := fun w (x, e) => (∃ b : Entity, ((«법정형최저□» (.period { years := 2 }) w b) ∧ («가중처벌» w e x)))
     --| 면제: 최저형2년미만 (법정형의 최저가 2년 미만인 범죄)
-    exempt := fun w (x, e) => (∃ b : Entity, ((«최저형2년미만» w b) ∧ («처벌대상» w b x))) }
+    exempt := fun w (x, e) => (∃ b : Entity, ((«최저형□» (.bound .lt (.period { years := 2 })) w b) ∧ («처벌대상» w b x))) }
 
 --| 국민보호와 공공안전을 위한 테러방지법 · L012508.A19 · 규범 N1 (declaration)
 --| 적용 주체는 법원 등 기관이 아니라 법률 효력 범위에 관한 선언이므로 declaration 으로 분류; 외국인 정의는 외국인(1) 기본 어휘를 사용
@@ -978,7 +977,8 @@ def A17.P2 : SanctionB :=
     --| 부과 요건: 테러자금지원 (x 는 테러자금임을 알면서 자금을 조달·알선·보관하거나 사실을 가장하는 등 테러단체를 지원한 행위)
     trigger := fun w x => («테러자금지원» w x)
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 국민보호와 공공안전을 위한 테러방지법 · L012508.A17.P3 · 형벌 (필수, 법원)
 def A17.P3 : SanctionB :=
@@ -988,7 +988,8 @@ def A17.P3 : SanctionB :=
     --| 부과 요건: 테러단체가입지원 (x 는 테러단체 가입을 지원하거나 타인에게 가입을 권유 또는 선동한 행위)
     trigger := fun w x => («테러단체가입지원» w x)
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 국민보호와 공공안전을 위한 테러방지법 · L012508.A17.P5 · 형벌 (필수, 법원)
 def A17.P5 : SanctionB :=
@@ -998,6 +999,7 @@ def A17.P5 : SanctionB :=
     --| 부과 요건: 예비음모 (x 는 제1항 및 제2항 죄를 저지를 목적으로 한 예비 또는 음모)
     trigger := fun w x => («예비음모» w x)
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 end Lawlean.Sym.L012508

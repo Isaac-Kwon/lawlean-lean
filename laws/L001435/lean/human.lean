@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001435
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «관서통보/1» : World → Entity → Prop
 opaque «국민권리/1» : World → Entity → Prop
 opaque «국적상실/1» : World → Entity → Prop
@@ -46,6 +45,12 @@ opaque «한번» : World → Entity → Prop
 opaque «허가신청/1» : World → Entity → Prop
 opaque «허가판단» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□□해당» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «해당시점부터□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제3호해당» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -141,8 +146,6 @@ opaque «소» : World → Entity → Prop
 
 opaque «외국인귀화허가신청» : World → Entity → Prop
 
-opaque «제6조제7조해당» : World → Entity → Prop
-
 opaque «영주체류자격» : World → Entity → Prop
 
 opaque «민법성년» : World → Entity → Prop
@@ -223,8 +226,6 @@ opaque «본인» : World → Entity → Entity → Prop
 
 opaque «국적취득자» : World → Entity → Prop
 
-opaque «제1항해당» : World → Entity → Prop
-
 opaque «각호해당» : World → Entity → Prop
 
 opaque «외국국적행사금지서약» : World → Entity → Entity → Prop
@@ -299,10 +300,6 @@ opaque «외국국적행사안함서약» : World → Entity → Entity → Prop
 
 opaque «국적선택신고» : World → Entity → Entity → Prop
 
-opaque «제3호해당» : World → Entity → Entity → Prop
-
-opaque «해당시점부터2년이내» : World → Entity → Entity → Prop
-
 opaque «출생시모목적외국체류» : World → Entity → Prop
 
 opaque «신고수리요건» : World → Entity → Prop
@@ -320,10 +317,6 @@ opaque «주소지재외공관» : World → Entity → Entity → Prop
 opaque «국적이탈신고» : World → Entity → Entity → Prop
 
 opaque «신고수리» : World → Entity → Entity → Prop
-
-opaque «제12조제2항해당» : World → Entity → Prop
-
-opaque «제12조제3항해당» : World → Entity → Prop
 
 opaque «기간내신고» : World → Entity → Prop
 
@@ -724,7 +717,7 @@ def A5.N1 : NormB (Entity) :=
     --| 주체: 외국인 (x 는 외국인)
     subject := fun w x => («외국인» w x)
     --| 조건: 외국인귀화허가신청 (x 가 귀화허가를 받으려 함), 제6조제7조해당 (x 가 제6조 또는 제7조에 해당함)
-    cond := fun w x => ((«외국인귀화허가신청» w x) ∧ ¬ («제6조제7조해당» w x))
+    cond := fun w x => ((«외국인귀화허가신청» w x) ∧ ¬ («□□해당» (.ref "L001435.A6") (.ref "L001435.A7") w x))
     --| 행위: 대한민국주소계속 (x 가 y 기간 이상 계속하여 대한민국에 주소를 가짐), 영주체류자격 (x 가 대한민국에서 영주할 수 있는 체류자격을 가짐), 민법성년 (x 가 민법상 성년임), 품행단정, 자산기능생계능력 (x 가 자산·기능 또는 가족에 의존하여 생계를 유지할 능력이 있음), 기본소양 (x 가 국어능력·풍습이해 등 기본 소양을 갖춤), 공공복리해침없음 (귀화허가가 국가안전보장·질서유지·공공복리를 해치지 않음)
     act := fun w x => ((∃ auto5 : Entity, ((«수5» w auto5) ∧ (Sym.evaluative2 "5년 이상 계속하여 대한민국에 주소가 있을 것" "L001435.A5.I1" w x auto5))) ∧ («영주체류자격» w x) ∧ («민법성년» w x) ∧ («품행단정» w x) ∧ (OT.evaluative "생계를 유지할 능력이 있을 것" "L001435.A5.I4" w x) ∧ (OT.evaluative "대한민국 국민으로서의 기본 소양을 갖추고 있을 것" "L001435.A5.I5" w x) ∧ (OT.evaluative "국가안전보장·질서유지 또는 공공복리를 해치지 아니한다고 인정" "L001435.A5.I6" w x)) }
 
@@ -824,7 +817,7 @@ def A10.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국적취득자 (x 는 대한민국 국적을 취득한 외국인), 외국국적보유 (x 가 외국 국적 c 를 보유한다)
     subject := fun w (x, a, b) => ((«국적취득자» w x) ∧ («외국국적보유/1» w x))
     --| 조건: 국적취득 (e 는 사람 x 의 대한민국 국적 취득), 제1항해당 (x 는 제10조제1항의 의무 대상)
-    cond := fun w (x, a, b) => ((«국적취득» w b x) ∧ («제1항해당» w x))
+    cond := fun w (x, a, b) => ((«국적취득» w b x) ∧ («□해당» (.ref "L001435.A10.P1") w x))
     --| 행위: 외국국적포기 (x 가 외국 국적 c 를 포기한다), 일년내 (사건 a 가 기준 시점 b 로부터 1년 이내)
     act := fun w (x, a, b) => (∃ e : Entity, ((«외국국적포기» w e x) ∧ (Sym.timely "1년 내에" "L001435.A10.P1" w e b))) }
 
@@ -943,7 +936,7 @@ def A13.N2 : NormB (Entity × Entity) :=
     --| 행위: 국적선택신고 (x 가 법무부장관에게 대한민국 국적을 선택한다는 뜻을 신고하였다), 법무부장관 (x 는 법무부장관)
     act := fun w (x, k) => (∃ e c : Entity, ((«국적선택신고» w x c) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«법무부장관» w auto9) ∧ Sym.«상대방» w e auto9)) ∧ Sym.«내용» w e c))
     --| 면제: 제3호해당 (x 가 제12조제3항제1호의 경우(복무 마침 등)에 해당하였다), 해당시점부터2년이내 (x 가 사건 a 의 시점부터 2년 이내에 있다)
-    exempt := fun w (x, k) => ((«제3호해당» w x k) ∧ («해당시점부터2년이내» w x k)) }
+    exempt := fun w (x, k) => ((«제3호해당» w x k) ∧ («해당시점부터□» (.bound .le (.period { years := 2 })) w x k)) }
 
 --| 국적법 · L001435.A13.P3 · 규범 N3 (permission)
 --| 제1항·제2항 단서에도 불구하고 특칙; 외국 국적 포기한 경우에만 신고 가능
@@ -967,7 +960,7 @@ def A14.N1 : NormB (Entity × Entity) :=
     --| 주체: 복수국적자 (출생 등으로 대한민국 국적과 외국 국적을 함께 가지게 된 사람으로서 대통령령으로 정하는 사람), 외국국적선택 (x 가 외국 국적을 선택하려 함)
     subject := fun w (x, e) => ((«복수국적자» w x) ∧ («외국국적선택» w x))
     --| 조건: 외국주소 (x 에게 외국에 주소가 있음), 제12조제2항해당 (x 가 제12조제2항(병역준비역 편입자)에 해당함), 제12조제3항해당 (x 가 제12조제3항(직계존속 외국 체류 출생자 복무 사유)에 해당함), 기간내신고 (x 의 신고가 제12조제2항 본문 기간 이내에 이루어짐)
-    cond := fun w (x, e) => (((«외국주소» w x) ∧ ¬ ((«제12조제2항해당» w x) ∨ («제12조제3항해당» w x))) ∨ (((«제12조제2항해당» w x) ∨ («제12조제3항해당» w x)) ∧ («기간내신고» w x)))
+    cond := fun w (x, e) => (((«외국주소» w x) ∧ ¬ ((«□해당» (.ref "L001435.A12.P2") w x) ∨ («□해당» (.ref "L001435.A12.P3") w x))) ∨ (((«□해당» (.ref "L001435.A12.P2") w x) ∨ («□해당» (.ref "L001435.A12.P3") w x)) ∧ («기간내신고» w x)))
     --| 행위: 법무부장관 (x 는 법무부장관), 국적이탈신고 (사건 e 는 대한민국 국적을 이탈한다는 뜻의 신고 (x 가 신고자)), 주소지재외공관 (사건 e 가 주소지 관할 재외공관의 장을 거쳐 이루어짐 (x 는 신고자))
     act := fun w (x, e) => (∃ b : Entity, ((«법무부장관» w b) ∧ («국적이탈신고» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ («주소지재외공관» w e x))) }
 
@@ -1422,7 +1415,7 @@ def A23.N4 : NormB (Entity × Entity) :=
     --| 조건: 위촉위원 (x 는 제2항제3호에 따른 위촉위원)
     cond := fun w (x, i) => («위촉위원» w i)
     --| 행위: 임기 (x 의 임기가 기간 y 이다)
-    act := fun w (x, i) => (∃ auto19 : Entity, ((«2년» w auto19) ∧ («임기» w i auto19))) }
+    act := fun w (x, i) => (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.period { years := 2 })) ∧ («임기» w i auto19))) }
 
 --| 국적법 · L001435.A23.P3 · 규범 N5 (permission)
 --| 다만 결원 보충 위원의 임기는 전임위원 임기 남은 기간 (단서 규칙 — 임기 제한과 별도)
@@ -1432,7 +1425,7 @@ def A23.N5 : NormB (Entity × Entity) :=
     --| 주체: 위촉위원 (x 는 제2항제3호에 따른 위촉위원)
     subject := fun w (x, i) => («위촉위원» w x)
     --| 조건: 위촉위원 (x 는 제2항제3호에 따른 위촉위원), 임기 (x 의 임기가 기간 y 이다)
-    cond := fun w (x, i) => ((«위촉위원» w x) ∧ (∃ auto20 : Entity, ((«2년» w auto20) ∧ («임기» w x auto20))))
+    cond := fun w (x, i) => ((«위촉위원» w x) ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.period { years := 2 })) ∧ («임기» w x auto20))))
     --| 행위: 연임 (x 가 y 를 연임한다)
     act := fun w (x, i) => (∃ auto21 : Entity, ((«한번» w auto21) ∧ («연임» w x auto21)))
     --| 면제: 연임 (x 가 y 를 연임한다), 결원 (x 에 임기 중 결원이 생겼다)

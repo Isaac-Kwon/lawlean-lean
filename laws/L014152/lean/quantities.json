@@ -1,0 +1,157 @@
+{
+ "counts": {
+  "typed": 8,
+  "typed_denotes": 4,
+  "typed_generic": 4,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "계획기간10년",
+   "owner": "A11.N1",
+   "src": "L014152.A11.P1",
+   "status": "typed",
+   "stem": "계획기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제4항제2호위원",
+   "owner": "A15.N9",
+   "src": "L014152.A15.P8",
+   "status": "typed",
+   "stem": "□위원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014152.A15.P4.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A19_3.N5",
+   "src": "L014152.A19_3.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A19_3.N6",
+   "src": "L014152.A19_3.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항목표",
+   "owner": "A27.N5",
+   "src": "L014152.A27.P3",
+   "status": "typed",
+   "stem": "□목표",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014152.A27.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3항제출",
+   "owner": "A27.N9",
+   "src": "L014152.A27.P4",
+   "status": "typed",
+   "stem": "□제출",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014152.A27.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일이내",
+   "owner": "A27.N13",
+   "src": "L014152.A27.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년이내",
+   "owner": "A27.N14",
+   "src": "L014152.A27.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "천분의70해당금액",
+   "owner": "A71.N1",
+   "reason": "digits not understood: '70'",
+   "src": "L014152.A71",
+   "status": "unparsed"
+  }
+ ]
+}

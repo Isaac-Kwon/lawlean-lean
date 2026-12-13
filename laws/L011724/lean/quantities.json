@@ -1,0 +1,430 @@
+{
+ "counts": {
+  "index": 1,
+  "ref_unresolved": 4,
+  "typed": 21,
+  "typed_denotes": 5,
+  "typed_generic": 16,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "timely",
+   "name": "추천요청받은날부터7일이내",
+   "owner": "A11_3.N12",
+   "src": "L011724.A11_3.P4",
+   "status": "typed",
+   "stem": "추천요청받은날부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 7,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간상한6개월",
+   "owner": "A11_6.N2",
+   "src": "L011724.A11_6.P2",
+   "status": "typed",
+   "stem": "기간상한□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "공유수면매립법제46조배제",
+   "owner": "A14.N4",
+   "ref": {
+    "art": 46,
+    "law_unresolved": true
+   },
+   "src": "L011724.A14.P4",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 3,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사용허가50년",
+   "owner": "A14.N6",
+   "src": "L011724.A14.P5",
+   "status": "typed",
+   "stem": "사용허가□",
+   "values": [
+    {
+     "t": "period",
+     "years": 50
+    }
+   ]
+  },
+  {
+   "arity": 3,
+   "how": "generic",
+   "kind": "prim",
+   "name": "계약갱신1회",
+   "owner": "A14.N7",
+   "src": "L011724.A14.P5",
+   "status": "typed",
+   "stem": "계약갱신□",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "20일이내",
+   "owner": "A17.N5",
+   "src": "L011724.A17.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 20,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A36_11.N3",
+   "src": "L011724.A36_11.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A36_11.N3",
+   "src": "L011724.A36_11.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항위반",
+   "owner": "A36_20.N2",
+   "src": "L011724.A36_20.P2",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011724.A36_20.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기한50년",
+   "owner": "A46.N1",
+   "src": "L011724.A46.P1",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "t": "period",
+     "years": 50
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기한50년",
+   "owner": "A46.N2",
+   "src": "L011724.A46.P1",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "t": "period",
+     "years": 50
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "국유재산법제18조적용",
+   "owner": "A46.N3",
+   "src": "L011724.A46.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001598.A18"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "undeclared",
+   "name": "공유재산법제13조적용",
+   "owner": "A46.N3",
+   "ref": {
+    "art": 13,
+    "law_unresolved": true
+   },
+   "src": "L011724.A46.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "체육시설법제11조2항",
+   "owner": "A47.N1",
+   "ref": {
+    "art": 11,
+    "law_unresolved": true,
+    "para": 2
+   },
+   "src": "L011724.A47",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "건축법제69조적용배제",
+   "owner": "A49.N1",
+   "src": "L011724.A49.P1",
+   "status": "typed",
+   "stem": "□적용배제",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001823.A69"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제8조제1항제4호또는제5호",
+   "owner": "A49.N3",
+   "src": "L011724.A49.P3",
+   "status": "typed",
+   "stem": "□또는□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011724.A8.P1.I4"
+    },
+    {
+     "t": "ref",
+     "uid": "L011724.A8.P1.I5"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "산지관리법제6조제3항적용",
+   "owner": "A50.N1",
+   "src": "L011724.A50",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009412.A6.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "규제특례법제72조",
+   "owner": "A52_4.N1",
+   "ref": {
+    "art": 72,
+    "law_unresolved": true
+   },
+   "src": "L011724.A52_4",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재적이사3분의2찬성",
+   "owner": "A53_3.N11",
+   "src": "L011724.A53_3.P2",
+   "status": "typed",
+   "stem": "재적이사□찬성",
+   "values": [
+    {
+     "den": 3,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "A53_5.N1",
+   "src": "L011724.A53_5.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A53_6.N1",
+   "src": "L011724.A53_6.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "1년단위",
+   "owner": "A53_6.N2",
+   "src": "L011724.A53_6.P1",
+   "status": "typed",
+   "stem": "□단위",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제6조",
+   "owner": "A54.N2",
+   "src": "L011724.A54.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011724.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "외국인투자금액5억달러이상",
+   "owner": "A63.N1",
+   "reason": "digits not understood: '5'",
+   "src": "L011724.A63.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항위임받음",
+   "owner": "A74.N3",
+   "src": "L011724.A74.P2",
+   "status": "typed",
+   "stem": "□위임받음",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011724.A74.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제75조위반",
+   "owner": "A76.N1",
+   "src": "L011724.A76",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011724.A75"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제75조위반",
+   "owner": "A76.N1",
+   "src": "L011724.A76",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011724.A75"
+    }
+   ]
+  }
+ ]
+}

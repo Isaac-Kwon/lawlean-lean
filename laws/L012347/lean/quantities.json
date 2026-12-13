@@ -1,0 +1,67 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "정관정함2",
+   "owner": "A3.N2",
+   "src": "L012347.A3.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기3년",
+   "owner": "A8.N3",
+   "src": "L012347.A8.P3",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항정보",
+   "owner": "A15_2.N2",
+   "src": "L012347.A15_2.P2",
+   "status": "typed",
+   "stem": "□정보",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012347.A15_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제15조사업",
+   "owner": "A20.N2",
+   "src": "L012347.A20.P2",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012347.A15"
+    }
+   ]
+  }
+ ]
+}

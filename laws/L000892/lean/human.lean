@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000892
 open Lawlean Lawlean.Sym
 
-opaque «3년이내» : World → Entity → Prop
 opaque «과정별시험과목» : World → Entity → Prop
 opaque «국가평생교육진흥원장» : World → Entity → Prop
 opaque «기간» : World → Entity → Entity → Prop
@@ -264,7 +263,7 @@ def A5_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 부정행위 (행위 a 는 개체 x 의 시험 부정행위), 허위기재 (사건 a 는 개체 x 가 응시원서 등에 응시자격 사항을 거짓으로 적은 행위), 처분일 (사건 e 의 처분이 있은 날 (기한 기산점))
     cond := fun w (x, a, e) => (∃ y : Entity, (((«부정행위» w a y) ∨ («허위기재» w a y)) ∧ Sym.«행위자» w a y ∧ (∃ d : Entity, («처분일» w d e))))
     --| 행위: 응시자격정지 (사건 e 는 개체 y 의 해당 시험 또는 시험과목 응시자격을 정지하는 처분)
-    act := fun w (x, a, e) => (∃ y : Entity, (∃ e : Entity, ((«응시자격정지» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto1 : Entity, ((«3년이내» w auto1) ∧ («기간» w e auto1)))))) }
+    act := fun w (x, a, e) => (∃ y : Entity, (∃ e : Entity, ((«응시자격정지» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.bound .le (.period { years := 3 }))) ∧ («기간» w e auto1)))))) }
 
 --| 독학에 의한 학위취득에 관한 법률 · L000892.A6.P1 · 규범 N1 (declaration)
 --| 고등교육법 제35조제1항 적용 배제는 overrides 관계로 처리

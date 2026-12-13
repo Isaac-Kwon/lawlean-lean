@@ -57,6 +57,9 @@ opaque «협조/1» : World → Entity → Prop
 opaque «협조따름/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 
+opaque «요청받은날부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «위원장포함□» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -190,8 +193,6 @@ def «대통령령절차변경».delegated : Delegated Unit :=
 opaque «세계유산목록삭제» : World → Entity → Prop
 
 opaque «의견제시» : World → Entity → Entity → Prop
-
-opaque «요청받은날부터30일이내» : World → Entity → Entity → Prop
 
 opaque «고시대통령령방법» : World → Entity → Prop
 def «고시대통령령방법».delegated : Delegated Unit :=
@@ -514,8 +515,6 @@ opaque «지역주민대표» : World → Entity → Prop
 opaque «관계공무원» : World → Entity → Prop
 
 opaque «지역협의회구성운영» : World → Entity → Entity → Prop
-
-opaque «위원장포함10명이내» : World → Entity → Prop
 
 opaque «관할시도지사» : World → Entity → Prop
 
@@ -909,7 +908,7 @@ def A10.N6 : NormB (Entity × Entity) :=
     --| 조건: 협의 (사건 e 에서 행위자가 상대방과 협의하는 행위)
     cond := fun w (y, e0) => (∃ e0 : Entity, ((«협의/1» w e0) ∧ Sym.«상대방» w e0 y))
     --| 행위: 의견제시 (사건 e 에서 x 가 요청받은 사안에 대해 y 를 제시한다), 요청받은날부터30일이내 (사건 e 의 기한은 요청받은 날부터 30일 이내이다)
-    act := fun w (y, e0) => (∃ e : Entity, ((«의견제시/1» w e) ∧ Sym.«행위자» w e y ∧ («요청받은날부터30일이내» w e0 e))) }
+    act := fun w (y, e0) => (∃ e : Entity, ((«의견제시/1» w e) ∧ Sym.«행위자» w e y ∧ («요청받은날부터□» (.bound .le (.period { days := 30 })) w e0 e))) }
 
 --| 세계유산의 보존ㆍ관리 및 활용에 관한 특별법 · L013669.A10.P6 · 규범 N8 (obligation)
 def A10.N8 : NormB (Entity × Entity × Entity) :=
@@ -1515,7 +1514,7 @@ def A18.N5 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («협의회» w x)
     --| 조건: 위원장포함10명이내 (x 협의회 구성원 수가 위원장을 포함한 10명 이내)
-    cond := fun w (x, y) => («위원장포함10명이내» w x)
+    cond := fun w (x, y) => («위원장포함□» (.bound .le (.count 10 "명")) w x)
     --| 행위: 위원 (x 는 협의회 y 의 위원), 지역주민대표 (x 는 지역주민 대표), 세계유산전문가 (건축·도시계획·관광·환경 분야의 업무에 종사한 사람으로서 세계유산에 관한 지식과 경험이 풍부한 전문가), 관계공무원 (x 는 관계 중앙행정기관 또는 지방자치단체의 공무원)
     act := fun w (x, y) => (∀ z : Entity, ((«위원» w z x) → ((«지역주민대표» w z) ∨ (OT.evaluative "건축·도시계획·관광·환경 분야의 업무에 종사한 사람으로서 세계유산에 관한 지식과 경험이 풍부한 전문가" "L013669.A18.P2.I2" w z) ∨ («관계공무원» w z)))) }
 

@@ -16,5 +16,17 @@
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "국회": {
+   "decl": "10 10",
+   "uses": []
+  },
+  "폐지": {
+   "decl": "12 12",
+   "uses": [
+    "A0.N1 act 19 24"
+   ]
+  }
+ }
 }

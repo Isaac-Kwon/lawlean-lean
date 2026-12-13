@@ -1,0 +1,100 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 5,
+  "typed_denotes": 2,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제12조제1항",
+   "owner": "A4.N4",
+   "src": "L011321.A4.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011321.A12.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일",
+   "owner": "A4.N9",
+   "src": "L011321.A4.P7",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수40",
+   "owner": "A10.N4",
+   "src": "L011321.A10.P3",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "주택법제54조적용",
+   "owner": "A17.N1",
+   "src": "L011321.A17.P1",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001809.A54"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항검사",
+   "owner": "A29.N4",
+   "src": "L011321.A29.P3",
+   "status": "typed",
+   "stem": "□검사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011321.A29.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항검사",
+   "owner": "A29.N5",
+   "src": "L011321.A29.P4",
+   "status": "typed",
+   "stem": "□검사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011321.A29.P1"
+    }
+   ]
+  }
+ ]
+}

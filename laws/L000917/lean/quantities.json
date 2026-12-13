@@ -1,0 +1,162 @@
+{
+ "counts": {
+  "index": 4,
+  "typed": 6,
+  "typed_generic": 3,
+  "typed_span": 3,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "30일이내",
+   "owner": "A5.N1",
+   "src": "L000917.A5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "30일내",
+   "owner": "A7.N1",
+   "src": "L000917.A7.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "30일내",
+   "owner": "A7.N2",
+   "src": "L000917.A7.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A8.N6",
+   "src": "L000917.A8.P4",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "신청일로부터1년경과",
+   "owner": "A8_2.N1",
+   "src": "L000917.A8_2",
+   "status": "typed",
+   "stem": "신청일로부터□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "신청일로부터1년경과",
+   "owner": "A8_2.N1",
+   "src": "L000917.A8_2",
+   "status": "typed",
+   "stem": "신청일로부터□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "공탁제13조",
+   "owner": "A15.N2",
+   "src": "L000917.A15.P2",
+   "status": "typed",
+   "stem": "공탁□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000917.A13"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "시한1973",
+   "owner": "A18.N1",
+   "src": "L000917.A18",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "시한1973",
+   "owner": "A18_2.N1",
+   "src": "L000917.A18_2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "해제기한1973",
+   "owner": "A19.N2",
+   "src": "L000917.A19.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "경과3월",
+   "owner": "A20.N4",
+   "reason": "digits not understood: '3'",
+   "src": "L000917.A20.P3",
+   "status": "unparsed"
+  }
+ ]
+}

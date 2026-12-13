@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001964
 open Lawlean Lawlean.Sym
 
-opaque «1억원» : World → Entity → Prop
-opaque «6개월이상» : World → Entity → Prop
 opaque «같은종류영업/1» : World → Entity → Prop
 opaque «공중위생감시원» : World → Entity → Prop
 opaque «공중이용시설» : World → Entity → Prop
@@ -94,6 +92,9 @@ opaque «표지부착/1» : World → Entity → Prop
 opaque «해» : World → Entity → Prop
 opaque «협의» : World → Entity → Entity → Prop
 opaque «확인» : World → Entity → Prop
+
+opaque «승계□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «영업개시후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -452,8 +453,6 @@ opaque «행정제재처분» : World → Entity → Prop
 opaque «처분위반» : World → Entity → Entity → Prop
 
 opaque «처분기간만료» : World → Entity → Entity → Prop
-
-opaque «승계1년» : World → Entity → Entity → Prop
 
 opaque «진행중제재절차» : World → Entity → Entity → Prop
 
@@ -1169,7 +1168,7 @@ def A11.N4 : NormB (Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장·군수·구청장)
     subject := fun w (x, y) => («시장군수구청장» w x)
     --| 조건: 공중위생영업자 (공중위생영업자 (정의어)), 정당한사유 (정당한 사유 (불확정 개념, 원문 그대로)), 계속휴업 (x 가 y 기간 동안 계속 휴업함), 폐업신고 (x 가 관할 세무서장에게 폐업신고를 함), 사업자등록말소 (관할 세무서장이 x 의 사업자 등록을 말소함), 시설전부철거 (x 가 영업을 하지 아니하기 위하여 영업시설 전부를 철거함)
-    cond := fun w (x, y) => ((«공중위생영업자» w y) ∧ ((¬ (OT.evaluative "정당한 사유" "L001964.A4.P8" w y) ∧ (∃ auto2 : Entity, ((«6개월이상» w auto2) ∧ («계속휴업» w y auto2)))) ∨ ((«폐업신고» w y) ∨ («사업자등록말소» w y)) ∨ («시설전부철거» w y)))
+    cond := fun w (x, y) => ((«공중위생영업자» w y) ∧ ((¬ (OT.evaluative "정당한 사유" "L001964.A4.P8" w y) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.bound .ge (.period { months := 6 }))) ∧ («계속휴업» w y auto2)))) ∨ ((«폐업신고» w y) ∨ («사업자등록말소» w y)) ∨ («시설전부철거» w y)))
     --| 행위: 영업소폐쇄등 (x 가 영업소 y 의 폐쇄 등 처분을 받음)
     act := fun w (x, y) => (∃ p : Entity, ((«영업소폐쇄등» w p y) ∧ («명하다» w x p))) }
 
@@ -1229,7 +1228,7 @@ def A11_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 영업정지처분 (x 는 제11조제1항에 따른 영업정지 처분), 이용자불편 (x 는 영업정지가 이용자에게 심한 불편을 주는 상황), 공익침해우려 (x 는 영업정지가 공익을 해할 우려가 있는 상황)
     cond := fun w (x, i, k) => ((«영업정지처분» w i) ∧ ((«이용자불편» w i) ∨ («공익침해우려» w i)) ∧ ¬ («제외사유» w i))
     --| 행위: 과징금부과 (사건 e 에서 x 가 과징금 y 를 부과하는 행위), 과징금 (x 는 제11조의2제1항에 따른 과징금), 영업정지처분갈음 (사건 e 에서 x 가 영업정지 처분 대신 과징금을 부과하는 것)
-    act := fun w (x, i, k) => (∃ e c : Entity, ((«과징금부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («과징금» w c) ∧ («영업정지처분갈음» w e i) ∧ (∃ auto3 : Entity, ((«1억원» w auto3) ∧ («금액이하» w c auto3)))))
+    act := fun w (x, i, k) => (∃ e c : Entity, ((«과징금부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («과징금» w c) ∧ («영업정지처분갈음» w e i) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.money 100000000)) ∧ («금액이하» w c auto3)))))
     --| 면제: -
     exempt := fun w (x, i, k) => («제외사유» w i) }
 
@@ -1293,7 +1292,7 @@ def A11_3.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 양도 (x 가 영업 y 를 양도한다), 사망상속처리 (x 가 사망하여 상속이 개시된다), 합병처리 (법인 x 의 합병이 있다), 행정제재처분 (x 는 제11조제1항 위반을 사유로 한 행정제재처분이다), 처분위반 (처분 c 가 제11조제1항 위반을 사유로 한다 (c 는 처분, y 는 위반 사실)), 처분기간만료 (처분 c 의 처분기간이 시점 a 에 만료된다)
     cond := fun w (x, c, z, a) => (((«양도» w x z) ∨ («사망상속처리» w x) ∨ («합병처리» w x)) ∧ («행정제재처분» w c) ∧ («처분위반» w c x) ∧ («처분기간만료» w c a))
     --| 행위: 승계1년 (처분 c 의 효과가 만료일로부터 1년간 승계 대상 z 에게 승계된다)
-    act := fun w (x, c, z, a) => («승계1년» w c z) }
+    act := fun w (x, c, z, a) => («승계□» (.period { years := 1 }) w c z) }
 
 --| 공중위생관리법 · L001964.A11_3.P2 · 규범 N2 (permission)
 --| 속행 주체 x 는 종전 영업자, 상대는 승계자 z
@@ -1558,7 +1557,7 @@ def A17.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 미리 (사건 a 가 사건 e 보다 앞선다), 위생교육받다 (x 가 위생교육 i 를 받는다)
     act := fun w (x, e, i) => (∃ a : Entity, ((«미리» w a e) ∧ («위생교육받다» w x i)))
     --| 면제: 부득이한사유 (보건복지부령으로 정하는 부득이한 사유로 미리 교육을 받을 수 없는 경우), 영업개시후6개월이내 (영업개시 후 6개월 이내에)
-    exempt := fun w (x, e, i) => ((Sym.evaluative2 "보건복지부령으로 정하는 부득이한 사유로 미리 교육을 받을 수 없는 경우" "L001964.A17.P2" w x i) ∧ (Sym.timely "영업개시 후 6개월 이내에" "L001964.A17.P2" w x i)) }
+    exempt := fun w (x, e, i) => ((Sym.evaluative2 "보건복지부령으로 정하는 부득이한 사유로 미리 교육을 받을 수 없는 경우" "L001964.A17.P2" w x i) ∧ («영업개시후□» (.bound .le (.period { months := 6 })) w x i)) }
 
 --| 공중위생관리법 · L001964.A17.P3 · 규범 N3 (declaration)
 def A17.N3 : NormB (Entity × Entity × Entity) :=

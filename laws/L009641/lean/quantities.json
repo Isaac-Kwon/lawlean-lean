@@ -1,0 +1,572 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "index": 1,
+  "ordinal": 1,
+  "ref_other_law": 2,
+  "ref_unresolved": 3,
+  "typed": 23,
+  "typed_denotes": 9,
+  "typed_generic": 14,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A142.I1",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L009641.A142.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A142.I2",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L009641.A142.I2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제9조제1항사항",
+   "owner": "A6.N2",
+   "src": "L009641.A6.P2",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009641.A9.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8호법정사항",
+   "owner": "A9.N8",
+   "src": "L009641.A9.P1.I8",
+   "status": "typed",
+   "stem": "□법정사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009641.A9.P1.I8"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "고시후2년이내",
+   "owner": "A9.N11",
+   "src": "L009641.A9.P2",
+   "status": "typed",
+   "stem": "고시후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "토지이용규제기본법제8조",
+   "owner": "A11.N4",
+   "ref": {
+    "art": 8
+   },
+   "src": "L009641.A11.P2",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "14일이상",
+   "owner": "A11.N5",
+   "src": "L009641.A11.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제2장제2절규제특례",
+   "owner": "A14.N4",
+   "src": "L009641.A14.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "규제특례62to65",
+   "owner": "A16.N1",
+   "reason": "digits not understood: '62to65'",
+   "src": "L009641.A16.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수6",
+   "owner": "A16.N2",
+   "src": "L009641.A16.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "연1회이상",
+   "owner": "A27.N1",
+   "src": "L009641.A27.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ext",
+   "name": "산지관리법제18조",
+   "owner": "A38.N1",
+   "src": "L009641.A38",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009412.A18"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "약사법제45조5항적용",
+   "owner": "A41.N1",
+   "src": "L009641.A41",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001783.A45.P5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기한이상2개월",
+   "owner": "A43.N1",
+   "src": "L009641.A43.P1",
+   "status": "typed",
+   "stem": "기한이상□",
+   "values": [
+    {
+     "months": 2,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "주택법제54조기준",
+   "owner": "A58.N1",
+   "src": "L009641.A58",
+   "status": "typed",
+   "stem": "□기준",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001809.A54"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "유통산업발전법_제29조제1항",
+   "owner": "A61.N1",
+   "ref": {
+    "art": 29,
+    "para": 1
+   },
+   "src": "L009641.A61",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제74조제1항사항",
+   "owner": "A73.N3",
+   "src": "L009641.A73.P2",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009641.A74.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일이내",
+   "owner": "A75.N2",
+   "src": "L009641.A75.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "5년이내",
+   "owner": "A92.N2",
+   "src": "L009641.A92.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년간",
+   "owner": "A92.N3",
+   "src": "L009641.A92.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "통보기한30일",
+   "owner": "A102.N1",
+   "src": "L009641.A102.P1",
+   "status": "typed",
+   "stem": "통보기한□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "통보기한45일",
+   "owner": "A102.N2",
+   "src": "L009641.A102.P2",
+   "status": "typed",
+   "stem": "통보기한□",
+   "values": [
+    {
+     "days": 45,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "연2회이하",
+   "owner": "A102.N5",
+   "src": "L009641.A102.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제98조제1항각호사업",
+   "owner": "A104.N1",
+   "src": "L009641.A104",
+   "status": "typed",
+   "stem": "□각호사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009641.A98.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제98조제1항각호사업",
+   "owner": "A104.N1",
+   "src": "L009641.A104",
+   "status": "typed",
+   "stem": "□각호사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009641.A98.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제38조제1항적용대상",
+   "owner": "A104.N1",
+   "ref": {
+    "art": 38,
+    "para": 1
+   },
+   "src": "L009641.A104",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "kind": "undeclared",
+   "name": "제38조제1항의무",
+   "owner": "A104.N1",
+   "ref": {
+    "art": 38,
+    "para": 1
+   },
+   "src": "L009641.A104",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "통보기한30일",
+   "owner": "A122.N1",
+   "src": "L009641.A122",
+   "status": "typed",
+   "stem": "통보기한□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "공유재산법제21조단서기간",
+   "owner": "A131.N2",
+   "ref": {
+    "art": 21,
+    "law_unresolved": true
+   },
+   "src": "L009641.A131.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "화장품법제5조제4항",
+   "owner": "A133.N4",
+   "src": "L009641.A133.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002015.A5.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "화장품법제10조",
+   "owner": "A133.N5",
+   "src": "L009641.A133.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002015.A10"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항위탁",
+   "owner": "A141_5.N3",
+   "src": "L009641.A141_5.P3",
+   "status": "typed",
+   "stem": "□위탁",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009641.A141_5.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항개설",
+   "owner": "A40.P2",
+   "src": "L009641.A40.P2",
+   "status": "typed",
+   "stem": "□개설",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009641.A40.P1"
+    }
+   ]
+  }
+ ]
+}

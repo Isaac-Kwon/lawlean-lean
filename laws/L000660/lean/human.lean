@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000660
 open Lawlean Lawlean.Sym
 
-opaque «12월31일» : World → Entity → Prop
-opaque «2월말» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «갱신기간» : World → Entity → Prop
 opaque «고려» : World → Entity → Prop
@@ -20,7 +18,6 @@ opaque «기한» : World → Entity → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Prop
 opaque «누설/1» : World → Entity → Prop
 opaque «담당» : World → Entity → Entity → Prop
-opaque «대외무역법제11조적용» : World → Entity → Entity → Prop
 opaque «대한민국국민» : World → Entity → Prop
 opaque «대한민국법인또는기업» : World → Entity → Prop
 opaque «독점규제및공정거래에관한법률» : World → Entity → Prop
@@ -52,7 +49,6 @@ opaque «임대/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «임대기간/1» : World → Entity → Prop
 opaque «임대료감면/1» : World → Entity → Prop
 opaque «장» : World → Entity → Entity → Prop
-opaque «제13조제2항단서» : World → Entity → Prop
 opaque «제출받음» : World → Entity → Entity → Prop
 opaque «제한받다» : World → Entity → Entity → Prop
 opaque «제한완화/1» : World → Entity → Prop
@@ -70,6 +66,13 @@ opaque «현금지원/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조요청수령/1» : World → Entity → Prop
 opaque «회사설립후현물출자» : World → Entity → Prop
+
+opaque «□기간» : Quantity.Value → World → Entity → Prop
+opaque «□단서» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «공장건축면적□» : Quantity.Value → World → Entity → Prop
+
+opaque «국토계획이용법제56조1항4호적용» : World → Entity → Entity → Prop
 
 opaque «외국인투자지원» : World → Entity → Prop
 
@@ -329,8 +332,6 @@ opaque «지방공기업장» : World → Entity → Prop
 
 opaque «수의계약» : World → Entity → Entity → Prop
 
-opaque «제18조제1항제1호해당» : World → Entity → Prop
-
 opaque «비수도권국내복귀기업» : World → Entity → Prop
 
 opaque «관련법률적용배제» : World → Entity → Entity → Prop
@@ -369,8 +370,6 @@ opaque «임대기간갱신» : World → Entity → Entity → Prop
 
 opaque «초과» : World → Entity → Entity → Prop
 
-opaque «제4항기간» : World → Entity → Prop
-
 opaque «기일» : World → Entity → Prop
 
 opaque «수의계약매각» : World → Entity → Entity → Prop
@@ -378,8 +377,6 @@ opaque «수의계약매각» : World → Entity → Entity → Prop
 opaque «국가등» : World → Entity → Prop
 
 opaque «토지등취득» : World → Entity → Entity → Prop
-
-opaque «제13조2항단서» : World → Entity → Prop
 
 opaque «납부기일연기» : World → Entity → Entity → Prop
 
@@ -585,10 +582,6 @@ opaque «토지분할» : World → Entity → Prop
 
 opaque «입주외국인투자기업» : World → Entity → Prop
 
-opaque «국토계획이용법제56조1항4호적용» : World → Entity → Entity → Prop
-
-opaque «대외무역법제11조» : World → Entity → Entity → Prop
-
 opaque «수출입제한» : World → Entity → Entity → Prop
 
 opaque «제한완화» : World → Entity → Entity → Prop
@@ -604,8 +597,6 @@ opaque «성장관리권역» : World → Entity → Prop
 opaque «공장신설증설이전» : World → Entity → Entity → Prop
 
 opaque «업종변경» : World → Entity → Entity → Prop
-
-opaque «공장건축면적500제곱미터이상» : World → Entity → Prop
 
 opaque «공장» : World → Entity → Prop
 
@@ -958,7 +949,7 @@ def A4_2.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 촉진계획 (x 는 다음 해 외국인투자 촉진계획)
     cond := fun w (x, e, c) => («촉진계획» w c)
     --| 행위: 제출 (사건 e 로 문서 c 를 제출한다), 산업통상부장관 (x 는 산업통상부장관)
-    act := fun w (x, e, c) => (∃ e : Entity, ((«제출» w e c) ∧ (∃ auto3 : Entity, ((«산업통상부장관» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ Sym.«내용» w e c ∧ (∃ auto4 : Entity, ((«12월31일» w auto4) ∧ («기한» w e auto4))))) }
+    act := fun w (x, e, c) => (∃ e : Entity, ((«제출» w e c) ∧ (∃ auto3 : Entity, ((«산업통상부장관» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ Sym.«내용» w e c ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.dayOfYear 12 31)) ∧ («기한» w e auto4))))) }
 
 --| 외국인투자 촉진법 · L000660.A4_2.P4 · 규범 N8 (obligation)
 --| 산업통상부장관과 관계기관장 공동 의무 (단순화: 주체는 산업통상부장관)
@@ -970,7 +961,7 @@ def A4_2.N8 : NormB (Entity × Entity) :=
     --| 조건: 추진실적 (x 는 전년도 외국인투자 촉진 관련 추진실적)
     cond := fun w (x, c) => («추진실적» w c)
     --| 행위: 제출 (사건 e 로 문서 c 를 제출한다), 외국인투자위원회 (x 는 산업통상부에 둔 외국인투자위원회)
-    act := fun w (x, c) => (∃ e : Entity, ((«제출» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«외국인투자위원회» w auto5) ∧ Sym.«상대방» w e auto5)) ∧ Sym.«내용» w e c ∧ (∃ auto6 : Entity, ((«2월말» w auto6) ∧ («기한» w e auto6))))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«제출» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«외국인투자위원회» w auto5) ∧ Sym.«상대방» w e auto5)) ∧ Sym.«내용» w e c ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.dayOfYear 2 0)) ∧ («기한» w e auto6))))) }
 
 --| 외국인투자 촉진법 · L000660.A4_2.P4 · 규범 N9 (declaration)
 def A4_2.N9 : NormB (Entity × Entity) :=
@@ -1386,7 +1377,7 @@ def A13_2.N6 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («갱신기간» w x)
     --| 조건: 제4항기간 (x 는 제4항에 따른 기간)
-    cond := fun w (x, e) => («제4항기간» w e)
+    cond := fun w (x, e) => («□기간» (.ref "L000660.A13_2.P4") w e)
     --| 행위: 초과 (x 가 y 를 초과한다)
     act := fun w (x, e) => ¬ («초과» w x e) }
 
@@ -1426,7 +1417,7 @@ def A13_3.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 최저비율유지 (최저 외국인투자비율을 유지)
     act := fun w (y, i, a) => (∀ t : Entity, ((«기간» w t) → (Sym.evaluative2 "최저 외국인투자비율을 유지" "L000660.A13_3.P2" w y t)))
     --| 면제: -
-    exempt := fun w (y, i, a) => («제13조제2항단서» w y) }
+    exempt := fun w (y, i, a) => («□단서» (.ref "L000660.A13.P2") w y) }
 
 --| 외국인투자 촉진법 · L000660.A13_3.P3 · 규범 N4 (permission)
 --| 국유재산법 제50조제1항·공유재산법 제37조·공공기관법 제39조제3항 배제, 방법은 대통령령
@@ -1709,7 +1700,7 @@ def A20.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 제한완화 (사건 e 가 x 에 대한 수출입 제한을 완화하는 행위), 산업통상부장관정함 (완화 조치가 산업통상부장관이 정하는 바에 따른다)
     act := fun w (x, e, c) => (∃ e : Entity, ((«제한완화/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («산업통상부장관정함» w e)))
     --| 면제: -
-    exempt := fun w (x, e, c) => («대외무역법제11조적용» w x c) }
+    exempt := fun w (x, e, c) => («□적용» (.ref "L001467.A11") w x c) }
 
 --| 외국인투자 촉진법 · L000660.A20.P4 · 규범 N4 (permission)
 --| '업종을 변경할 수 있다' 는 같은 허용의 병렬 절; 업종 변경 사건은 별도 허용으로 추가 가능하나 본 슬롯은 공장 이전·신설 허용 부분을 기준으로 표현
@@ -1719,7 +1710,7 @@ def A20.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 입주외국인투자기업 (x 는 외국인투자지역에 입주하는 외국인투자기업)
     subject := fun w (x, e, f) => («입주외국인투자기업» w x)
     --| 조건: 성장관리권역 (x 는 수도권정비계획법상 성장관리권역), 공장건축면적500제곱미터이상 (x 는 건축면적 500제곱미터 이상의 공장(지식산업센터 포함)), 공장 (x 는 산업집적활성화 및 공장설립에 관한 법률상 공장)
-    cond := fun w (x, e, f) => ((«성장관리권역» w f) ∧ («공장건축면적500제곱미터이상» w f) ∧ («공장» w f))
+    cond := fun w (x, e, f) => ((«성장관리권역» w f) ∧ («공장건축면적□» (.bound .ge (.amount (mkRat 500 1) "㎡")) w f) ∧ («공장» w f))
     --| 행위: 공장신설증설이전 (사건 e 가 공장 f 를 신설·증설 또는 이전하는 행위)
     act := fun w (x, e, f) => (∃ e : Entity, ((«공장신설증설이전/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f))
     --| 대체 이행: -
@@ -2041,7 +2032,8 @@ def A34.P1 : SanctionB :=
     --| 부과 요건: 거짓서류제출 (사건 e 로 x 가 허가 또는 신고와 관련하여 서류 i 를 거짓으로 제출한다), 허가신고관련 (서류 i 가 이 법에 따른 허가 또는 신고와 관련된다)
     trigger := fun w x => (∃ e i : Entity, ((«거짓서류제출» w e i) ∧ Sym.«행위자» w e x ∧ («허가신고관련/1» w i)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 외국인투자 촉진법 · L000660 · 간주 «수입승인을 받은 것»
 def A29.P2 : Deeming :=

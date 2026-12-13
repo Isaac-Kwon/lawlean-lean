@@ -57,8 +57,6 @@ opaque «임용» : World → Entity → Entity → Prop
 
 opaque «임용예정자» : World → Entity → Prop
 
-opaque «만18세이상» : World → Entity → Prop
-
 opaque «현역징집결정» : World → Entity → Prop
 
 opaque «추천» : World → Entity → Entity → Prop
@@ -215,7 +213,7 @@ def «지휘관범위».delegated : Delegated Unit :=
 
 --| 의무소방대설치법 · L009231.A3.P2 · 정의 «전환복무대상자»
 def «전환복무대상자» : World → Entity → Prop :=
-  fun w x => ((«임용예정자» w x) ∧ («만18세이상» w x) ∧ ¬ («현역징집결정» w x))
+  fun w x => ((«임용예정자» w x) ∧ (Quantity.ageIs .ge 18 w x) ∧ ¬ («현역징집결정» w x))
 
 --| 의무소방대설치법 · L009231.A1 · 규범 N1 (constitutive)
 --| 기관 설치 근거; 소방기관 지정은 대통령령 위임

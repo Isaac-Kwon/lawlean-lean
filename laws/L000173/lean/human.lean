@@ -568,8 +568,6 @@ def «지정기준절차».delegated : Delegated Unit :=
 
 opaque «예산범위내» : World → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «남북환경교류» : World → Entity → Prop
 
 opaque «환경과학기술진흥시책» : World → Entity → Prop

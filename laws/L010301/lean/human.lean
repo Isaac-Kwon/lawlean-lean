@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010301
 open Lawlean Lawlean.Sym
 
-opaque «1월31일» : World → Entity → Prop
-opaque «2분의1이상» : World → Entity → Prop
-opaque «30일전» : World → Entity → Prop
 opaque «각중앙관서의장» : World → Entity → Prop
 opaque «감액보고서» : World → Entity → Prop
 opaque «개별사업계획» : World → Entity → Prop
@@ -61,7 +58,6 @@ opaque «기존장기재정전망중대영향여건변화» : World → Entity �
 opaque «기준절차» : World → Entity → Prop
 opaque «기초» : World → Entity → Prop
 opaque «기한전상환» : World → Entity → Prop
-opaque «다음연도4월10일» : World → Entity → Prop
 opaque «다음연도이월/1» : World → Entity → Prop
 opaque «다음연도이후걸치는국고채무부담행위» : World → Entity → Prop
 opaque «대규모재난신속복구» : World → Entity → Prop
@@ -197,8 +193,6 @@ opaque «전용명세서» : World → Entity → Prop
 opaque «전출/5» : World → Entity → Entity → Entity → Entity → Entity → Prop
 opaque «정보공개/1» : World → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
-opaque «제4호» : World → Entity → Prop
-opaque «제5호» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출/3» : World → Entity → Entity → Entity → Prop
 opaque «제출대상» : World → Entity → Prop
@@ -246,6 +240,21 @@ opaque «회계연도/2» : World → Entity → Entity → Prop
 opaque «회계연도개시전/1» : World → Entity → Prop
 opaque «회계연도마다» : World → Entity → Prop
 opaque «효율적집행관리» : World → Entity → Prop
+
+opaque «□기금» : Quantity.Value → World → Entity → Prop
+opaque «□불행사» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «□책임자» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «연한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «회계연도개시전□» : Quantity.Value → World → Entity → Prop
+opaque «회계연도개시전□/1.2» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «재정사항» : World → Entity → Prop
 
@@ -304,8 +313,6 @@ opaque «세입세출예산» : World → Entity → Prop
 opaque «예산구속» : World → Entity → Entity → Prop
 
 opaque «운용» : World → Entity → Entity → Prop
-
-opaque «제1항기금» : World → Entity → Prop
 
 opaque «대법원» : World → Entity → Prop
 
@@ -521,8 +528,6 @@ opaque «계상» : World → Entity → Entity → Prop
 
 opaque «예산» : World → Entity → Prop
 
-opaque «제53조사항» : World → Entity → Prop
-
 opaque «국가세출» : World → Entity → Prop
 
 opaque «재원» : World → Entity → Entity → Prop
@@ -580,10 +585,6 @@ opaque «사용목적지정» : World → Entity → Entity → Prop
 opaque «국회의결범위» : World → Entity → Entity → Prop
 
 opaque «지출연한» : World → Entity → Entity → Prop
-
-opaque «연한5년이내» : World → Entity → Entity → Prop
-
-opaque «연한10년이내» : World → Entity → Entity → Prop
 
 opaque «연장» : World → Entity → Entity → Prop
 
@@ -1063,8 +1064,6 @@ opaque «검사» : World → Entity → Prop
 
 opaque «감사원검사» : World → Entity → Entity → Prop
 
-opaque «다음연도5월31일» : World → Entity → Entity → Prop
-
 opaque «설치목적» : World → Entity → Entity → Prop
 
 opaque «관리» : World → Entity → Entity → Prop
@@ -1106,12 +1105,6 @@ opaque «감소조치» : World → Entity → Entity → Prop
 opaque «거침» : World → Entity → Entity → Entity → Prop
 
 opaque «중앙관서장아님» : World → Entity → Prop
-
-opaque «매년1월31일까지» : World → Entity → Entity → Prop
-
-opaque «매년3월31일까지» : World → Entity → Entity → Prop
-
-opaque «매년5월31일까지» : World → Entity → Entity → Prop
 
 opaque «재정운용계획» : World → Entity → Prop
 
@@ -1333,8 +1326,6 @@ opaque «국민연금기금» : World → Entity → Prop
 
 opaque «설립» : World → Entity → Entity → Prop
 
-opaque «제77조적용» : World → Entity → Prop
-
 opaque «정하다» : World → Entity → Prop
 def «정하다».delegated : Delegated Unit :=
   { src := "L010301.A78.P2", instrument := "법률", what := "자산운용법인의 조직·운영 및 감독에 관한 필요 사항은 국민연금법에서 정함" }
@@ -1385,8 +1376,6 @@ opaque «평가결과» : World → Entity → Prop
 
 opaque «국가결산보고서» : World → Entity → Prop
 
-opaque «기간3년» : World → Entity → Prop
-
 opaque «전문연구자문» : World → Entity → Prop
 
 opaque «적용기금» : World → Entity → Prop
@@ -1415,8 +1404,6 @@ opaque «직권남용부당영향» : World → Entity → Entity → Entity →
 
 opaque «연대배상» : World → Entity → Entity → Entity → Prop
 
-opaque «제1항책임자» : World → Entity → Prop
-
 opaque «성과평가» : World → Entity → Prop
 
 opaque «성과관리대상재정사업» : World → Entity → Prop
@@ -1440,8 +1427,6 @@ opaque «재정사업성과관리추진계획» : World → Entity → Prop
 opaque «보고» : World → Entity → Entity → Prop
 
 opaque «효율적실시» : World → Entity → Entity → Prop
-
-opaque «5년주기» : World → Entity → Prop
 
 opaque «기본방향» : World → Entity → Prop
 
@@ -1740,8 +1725,6 @@ opaque «국가에대한권리» : World → Entity → Prop
 
 opaque «소멸» : World → Entity → Entity → Prop
 
-opaque «5년불행사» : World → Entity → Entity → Prop
-
 opaque «다른법률규정없음» : World → Entity → Prop
 
 opaque «소멸시효중단정지» : World → Entity → Prop
@@ -2034,9 +2017,9 @@ def A5.N2 : NormB (Entity × Entity) :=
   { src := "L010301.A5.P2"
     kind := .permission
     --| 주체: 제1항기금 (x 는 제1항의 규정에 따른 기금)
-    subject := fun w (x, i) => («제1항기금» w i)
+    subject := fun w (x, i) => («□기금» (.ref "L010301.A5.P1") w i)
     --| 조건: 제1항기금 (x 는 제1항의 규정에 따른 기금), 예산구속 (기금 i 의 운용이 세입세출예산에 구속되는지 (구속되지 않음))
-    cond := fun w (x, i) => ((«제1항기금» w i) ∧ ¬ («예산구속» w i x))
+    cond := fun w (x, i) => ((«□기금» (.ref "L010301.A5.P1") w i) ∧ ¬ («예산구속» w i x))
     --| 행위: 운용 (x 가 기금 i 를 운용하는 행위), 세입세출예산 (x 는 세입세출예산 (예산 절차에 따른 수입·지출 계획))
     act := fun w (x, i) => (∃ e : Entity, ((«운용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ ¬ («세입세출예산» w i))) }
 
@@ -2072,7 +2055,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재정운용효율건전 (x 는 재정운용의 효율화와 건전화), 회계연도 (t 는 회계연도)
     cond := fun w (x, p, t) => ((«재정운용효율건전» w p) ∧ («회계연도» w t))
     --| 행위: 수립 (사건 e 에서 x 가 계획 y 를 수립), 국가재정운용계획 (x 는 국가재정운용계획), 회계연도개시전120일 (사건 a 가 회계연도 개시 120일 전 이내에 일어났다), 제출 (사건 e 는 문서를 상대방에게 제출하는 행위)
-    act := fun w (x, p, t) => (∃ e c : Entity, ((«수립/3» w e x c) ∧ («국가재정운용계획» w c) ∧ (OT.evaluative "회계연도 개시 120일 전까지" "L010301.A33" w e) ∧ («제출/3» w e x c))) }
+    act := fun w (x, p, t) => (∃ e c : Entity, ((«수립/3» w e x c) ∧ («국가재정운용계획» w c) ∧ («회계연도개시전□» (.period { days := 120 }) w e) ∧ («제출/3» w e x c))) }
 
 --| 국가재정법 · L010301.A7.P2.I1 · 규범 N2 (obligation)
 def A7.N2 : NormB (Entity × Entity) :=
@@ -2237,7 +2220,7 @@ def A7.N17 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, t) => True
     --| 행위: 실시 (사건 e 에서 x 가 y 를 실시), 장기재정전망 (x 는 장기 재정전망 결과), 기간 (x 는 기간 (시점에서 시점까지)), 5년주기 (기간 e 가 5년 주기)
-    act := fun w (x, t) => (∃ e : Entity, ((∃ auto16 : Entity, ((«장기재정전망» w auto16) ∧ («실시/3» w e x auto16))) ∧ («기간» w t) ∧ («5년주기» w t)))
+    act := fun w (x, t) => (∃ e : Entity, ((∃ auto16 : Entity, ((«장기재정전망» w auto16) ∧ («실시/3» w e x auto16))) ∧ («기간» w t) ∧ («□주기» (.period { years := 5 }) w t)))
     --| 면제: -
     exempt := fun w (x, t) => («기존장기재정전망중대영향여건변화» w t) }
 
@@ -2281,7 +2264,7 @@ def A7.N22 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기획예산처장관 (x 는 기획예산처장관)
     subject := fun w (x, c, t) => («기획예산처장관» w x)
     --| 조건: 국가재정운용계획 (x 는 국가재정운용계획), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, c, t) => ((«국가재정운용계획» w c) ∧ («기간» w t) ∧ («30일전» w t))
+    cond := fun w (x, c, t) => ((«국가재정운용계획» w c) ∧ («기간» w t) ∧ («□전» (.period { days := 30 }) w t))
     --| 행위: 보고 (사건 e 는 문서 y 를 보고하는 행위), 국회소관상임위원회 (x 는 국회 소관 상임위원회)
     act := fun w (x, c, t) => (∃ y : Entity, (∃ e : Entity, ((«보고/3» w e x c) ∧ («국회소관상임위원회» w y) ∧ Sym.«상대방» w e y))) }
 
@@ -2459,7 +2442,7 @@ def A14.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 심사요청 (사건 e 로 계획서 c 의 신설 타당성 심사를 요청한다), 계획서 (x 는 특별회계 또는 기금의 신설에 관한 계획서), 특별회계 (x 는 특별회계)
     cond := fun w (x, b, e) => (∃ c : Entity, ((«심사요청» w c b) ∧ («계획서» w b) ∧ («특별회계» w b)))
     --| 행위: 심사 (사건 e 로 대상 c 의 기준 적합성을 심사한다), 기준적합 (회계 x 가 기준 c 에 적합하다)
-    act := fun w (x, b, e) => (∃ e2 : Entity, ((«심사/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 b ∧ (∃ auto20 : Entity, ((«제4호» w auto20) ∧ («기준적합» w b auto20))) ∧ (∃ auto21 : Entity, ((«제5호» w auto21) ∧ («기준적합» w b auto21))))) }
+    act := fun w (x, b, e) => (∃ e2 : Entity, ((«심사/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 b ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.ref "L010301.A14.P2.I4")) ∧ («기준적합» w b auto20))) ∧ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.ref "L010301.A14.P2.I5")) ∧ («기준적합» w b auto21))))) }
 
 --| 국가재정법 · L010301.A14.P2 · 규범 N4 (obligation)
 --| 미리 자문: 심사 사건보다 앞선 자문
@@ -2634,11 +2617,11 @@ def A17.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => True
     --| 조건: 세입 (x 는 세입 c 를 주요 세입으로 한다), 세출 (x 는 세출로 분류되는 항목), 제53조사항 (제53조에 규정된 사항)
-    cond := fun w (x, y) => (((«세입/1» w x) ∨ («세출» w x)) ∧ ¬ («제53조사항» w x))
+    cond := fun w (x, y) => (((«세입/1» w x) ∨ («세출» w x)) ∧ ¬ («□사항» (.ref "L010301.A53") w x))
     --| 행위: 예산 (x 는 예산), 계상 (항목 x 가 예산 y 에 계상되어 있다)
     act := fun w (x, y) => (∃ b : Entity, ((«예산» w b) ∧ («계상» w x b)))
     --| 면제: 제53조사항 (제53조에 규정된 사항)
-    exempt := fun w (x, y) => («제53조사항» w x) }
+    exempt := fun w (x, y) => («□사항» (.ref "L010301.A53") w x) }
 
 --| 국가재정법 · L010301.A18 · 규범 N1 (constitutive)
 --| 본문은 세입 재원 원칙, 단서는 국채·차입금 충당 예외
@@ -2834,9 +2817,9 @@ def A23.N2 : NormB (Entity × Entity) :=
     --| 조건: 계속비 (x 는 계속비)
     cond := fun w (x, c) => («계속비» w x)
     --| 행위: 지출연한 (x 가 계속비 사업 k 를 지출할 수 있는 연한 (회계연도 시작부터 5년 이내, 예외 10년 이내)), 연한5년이내 (지출연한 c 가 회계연도 개시부터 5년 이내임 (사업 k 기준))
-    act := fun w (x, c) => ((«지출연한» w c x) ∧ («연한5년이내» w c x))
+    act := fun w (x, c) => ((«지출연한» w c x) ∧ («연한□» (.bound .le (.period { years := 5 })) w c x))
     --| 면제: 예외사유 (사업 k 에 대해 예외적 연한 적용 사유가 있음), 연한10년이내 (지출연한 c 가 사업규모·재원 여건을 고려한 예외적 10년 이내임)
-    exempt := fun w (x, c) => ((OT.evaluative "사업규모 및 국가재원 여건을 고려하여 필요한 경우" "L010301.A23.P2" w x) ∧ («연한10년이내» w c x)) }
+    exempt := fun w (x, c) => ((OT.evaluative "사업규모 및 국가재원 여건을 고려하여 필요한 경우" "L010301.A23.P2" w x) ∧ («연한□» (.bound .le (.period { years := 10 })) w c x)) }
 
 --| 국가재정법 · L010301.A23.P3 · 규범 N3 (permission)
 --| 연장은 국회 의결을 거쳐야 함
@@ -2989,7 +2972,7 @@ def A28.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 중기사업계획서 (x 는 중기사업계획서 (해당 회계연도부터 5회계연도 이상의 기간에 걸친 신규사업 및 기획예산처장관이 정하는 주요 계속사업에 대한 계획서)), 제출 (사건 e 는 문서를 상대방에게 제출하는 행위)
     cond := fun w (x, d, e) => ((«중기사업계획서» w d) ∧ Sym.«내용» w e d ∧ («제출/1» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 기획예산처장관 (x 는 기획예산처장관), 제출기한 (사건 e 가 매년 1월 31일까지 이루어짐)
-    act := fun w (x, d, e) => (∃ b : Entity, ((«기획예산처장관» w b) ∧ Sym.«상대방» w e b ∧ (∃ auto27 : Entity, ((«1월31일» w auto27) ∧ («제출기한» w e auto27))))) }
+    act := fun w (x, d, e) => (∃ b : Entity, ((«기획예산처장관» w b) ∧ Sym.«상대방» w e b ∧ (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.dayOfYear 1 31)) ∧ («제출기한» w e auto27))))) }
 
 --| 국가재정법 · L010301.A29.P1 · 규범 N1 (obligation)
 --| 기한 매년 3월 31일 — 시간 조건 생략
@@ -3049,7 +3032,7 @@ def A33.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 예산안 (x 는 예산안), 예산안승인 (x 는 제32조에 따라 대통령의 승인을 얻은 예산안이다)
     cond := fun w (x, i, a) => ((«예산안» w i) ∧ («예산안승인» w i))
     --| 행위: 제출 (사건 e 는 문서를 상대방에게 제출하는 행위), 국회 (x 는 국회), 회계연도개시전120일 (사건 a 가 회계연도 개시 120일 전 이내에 일어났다)
-    act := fun w (x, i, a) => (∃ e c : Entity, ((«제출» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto30 : Entity, ((«국회» w auto30) ∧ Sym.«상대방» w e auto30)) ∧ Sym.«내용» w e c ∧ (Sym.evaluative2 "회계연도 개시 120일 전까지" "L010301.A33" w a e))) }
+    act := fun w (x, i, a) => (∃ e c : Entity, ((«제출» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto30 : Entity, ((«국회» w auto30) ∧ Sym.«상대방» w e auto30)) ∧ Sym.«내용» w e c ∧ («회계연도개시전□/1.2» (.period { days := 120 }) w a e))) }
 
 --| 국가재정법 · L010301.A34.I1 · 규범 N1 (obligation)
 def A34.N1 : NormB (Entity × Entity) :=
@@ -4279,7 +4262,7 @@ def A59.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 국가결산보고서 (x 는 국가결산보고서), 작성 (사건 e 로 문서 c 를 작성), 승인 (x 가 y 의 전용을 승인함)
     cond := fun w (x, e, c) => ((«회계연도마다» w e) ∧ («국가결산보고서» w c) ∧ («작성» w e c) ∧ («승인» w e c))
     --| 행위: 제출 (사건 e 는 문서를 상대방에게 제출하는 행위), 기획예산처장관 (x 는 기획예산처장관), 감사원 (x 는 감사원), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e, c) => (∃ f y : Entity, ((«제출/3» w f x c) ∧ («기획예산처장관» w y) ∧ («감사원» w y) ∧ (∃ auto67 : Entity, ((«다음연도4월10일» w auto67) ∧ («기한» w f auto67))))) }
+    act := fun w (x, e, c) => (∃ f y : Entity, ((«제출/3» w f x c) ∧ («기획예산처장관» w y) ∧ («감사원» w y) ∧ (∃ auto67 : Entity, ((«다음연도□» (.dayOfYear 4 10) w auto67) ∧ («기한» w f auto67))))) }
 
 --| 국가재정법 · L010301.A60 · 규범 N1 (declaration)
 --| 검사 행위 자체는 법적 효과를 묻는 의무의 전제이므로 선언적으로 표시
@@ -4314,7 +4297,7 @@ def A61.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 국가결산보고서 (x 는 국가결산보고서), 결산검사완료 (x 가 제60조에 따라 감사원 검사를 거침), 감사원검사 (사건 k 가 감사원의 검사로 결산보고서 x 에 대해 완료됨)
     cond := fun w (x, r, k) => ((«국가결산보고서» w r) ∧ («결산검사완료» w r) ∧ («감사원검사» w k r))
     --| 행위: 국회제출 (사건 e 가 국회에 제출하는 행위), 국회 (x 는 국회), 다음연도5월31일 (사건 a 가 이 기한 안에 있음 (c 는 기준 연도 개체))
-    act := fun w (x, r, k) => (∃ c y : Entity, (∃ e : Entity, ((«국회제출/2» w e r) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e r ∧ Sym.«내용» w e r ∧ («국회» w y) ∧ («다음연도5월31일» w e c)))) }
+    act := fun w (x, r, k) => (∃ c y : Entity, (∃ e : Entity, ((«국회제출/2» w e r) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e r ∧ Sym.«내용» w e r ∧ («국회» w y) ∧ («다음연도□/1.2» (.dayOfYear 5 31) w e c)))) }
 
 --| 국가재정법 · L010301.A62.P1 · 규범 N1 (obligation)
 --| 관리·운용 두 행위를 선택적 이행 형태로 묶음. 조항은 '관리ㆍ운용'을 함께 요구하므로 ∧ 가 원문에 더 충실하나, 원문 체계상 관리와 운용 각각에 대해 준수 의무가 걸리는 것으로 읽음
@@ -4376,7 +4359,7 @@ def A66.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 중기사업계획서 (x 는 중기사업계획서 (해당 회계연도부터 5회계연도 이상의 기간에 걸친 신규사업 및 기획예산처장관이 정하는 주요 계속사업에 대한 계획서)), 신규사업 (x 는 해당 회계연도부터 5회계연도 이상의 기간 동안의 신규사업)
     cond := fun w (x, d, s, a) => ((«중기사업계획서» w d) ∧ (OT.evaluative "신규사업" "L010301.A28" w s))
     --| 행위: 제출 (사건 e 는 문서를 상대방에게 제출하는 행위), 기획예산처장관 (x 는 기획예산처장관), 매년1월31일까지 (사건 e 가 매년 1월 31일까지 이루어짐)
-    act := fun w (x, d, s, a) => (∃ y : Entity, (∃ e : Entity, ((«제출» w e d) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («기획예산처장관» w y) ∧ («매년1월31일까지» w a e)))) }
+    act := fun w (x, d, s, a) => (∃ y : Entity, (∃ e : Entity, ((«제출» w e d) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («기획예산처장관» w y) ∧ («매년□» (.bound .le (.dayOfYear 1 31)) w a e)))) }
 
 --| 국가재정법 · L010301.A66.P2 · 규범 N2 (obligation)
 def A66.N2 : NormB (Entity × Entity × Entity) :=
@@ -4387,7 +4370,7 @@ def A66.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기금운용계획안작성지침 (x 는 다음 연도 기금운용계획안 작성지침)
     cond := fun w (x, c, y) => («기금운용계획안작성지침» w c)
     --| 행위: 통보 (사건 e 로 지침 c 를 기금관리주체에게 통보), 기금관리주체 (x 는 기금을 관리하는 주체 (국가회계법 L010538.A2.I2 에서 차용)), 매년3월31일까지 (사건 e 가 매년 3월 31일까지 이루어짐)
-    act := fun w (x, c, y) => (∃ a : Entity, (∃ e : Entity, ((«통보» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («기금관리주체» w y) ∧ («매년3월31일까지» w a e)))) }
+    act := fun w (x, c, y) => (∃ a : Entity, (∃ e : Entity, ((«통보» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («기금관리주체» w y) ∧ («매년□» (.bound .le (.dayOfYear 3 31)) w a e)))) }
 
 --| 국가재정법 · L010301.A66.P3 · 규범 N3 (permission)
 def A66.N3 : NormB (Entity × Entity) :=
@@ -4409,7 +4392,7 @@ def A66.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기금운용계획안작성지침 (x 는 다음 연도 기금운용계획안 작성지침)
     cond := fun w (x, c, a) => («기금운용계획안작성지침» w c)
     --| 행위: 보고 (사건 e 는 문서 y 를 보고하는 행위), 예산결산특별위원회 (x 는 국회 예산결산특별위원회), 매년3월31일까지 (사건 e 가 매년 3월 31일까지 이루어짐)
-    act := fun w (x, c, a) => (∃ y : Entity, (∃ e : Entity, ((«보고» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («예산결산특별위원회» w y) ∧ («매년3월31일까지» w a e)))) }
+    act := fun w (x, c, a) => (∃ y : Entity, (∃ e : Entity, ((«보고» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («예산결산특별위원회» w y) ∧ («매년□» (.bound .le (.dayOfYear 3 31)) w a e)))) }
 
 --| 국가재정법 · L010301.A66.P5 · 규범 N5 (obligation)
 def A66.N5 : NormB (Entity × Entity × Entity) :=
@@ -4420,7 +4403,7 @@ def A66.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기금운용계획안작성지침 (x 는 다음 연도 기금운용계획안 작성지침)
     cond := fun w (x, c, a) => («기금운용계획안작성지침» w c)
     --| 행위: 작성 (사건 e 로 문서 c 를 작성), 매년5월31일까지 (사건 e 가 매년 5월 31일까지 이루어짐)
-    act := fun w (x, c, a) => (∃ e : Entity, ((«작성» w e c) ∧ Sym.«행위자» w e x ∧ («매년5월31일까지» w a e))) }
+    act := fun w (x, c, a) => (∃ e : Entity, ((«작성» w e c) ∧ Sym.«행위자» w e x ∧ («매년□» (.bound .le (.dayOfYear 5 31)) w a e))) }
 
 --| 국가재정법 · L010301.A66.P6 · 규범 N6 (obligation)
 def A66.N6 : NormB (Entity × Entity) :=
@@ -4890,7 +4873,7 @@ def A74.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 심의회 (x 는 기금운용심의회 (약칭 심의회)), 위원 (x 는 심의회의 위원)
     cond := fun w (x, y, z) => ((«심의회» w y) ∧ («위원» w z) ∧ («위원관계» w z y))
     --| 행위: 위촉 (사건 e 는 위원을 위촉 (위원장이 행함)), 공무원아님 (x 는 공무원이 아닌 사람)
-    act := fun w (x, y, z) => (∃ e : Entity, ((«위촉/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z ∧ («공무원아님» w z) ∧ (∃ auto83 : Entity, ((«2분의1이상» w auto83) ∧ («비율/2» w e auto83))))) }
+    act := fun w (x, y, z) => (∃ e : Entity, ((«위촉/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z ∧ («공무원아님» w z) ∧ (∃ auto83 : Entity, ((Quantity.denotes w auto83 (.bound .ge (.ratio (mkRat 1 2)))) ∧ («비율/2» w e auto83))))) }
 
 --| 국가재정법 · L010301.A74.P5 · 규범 N10 (declaration)
 def A74.N10 : NormB (Entity × Entity) :=
@@ -5042,7 +5025,7 @@ def A78.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국민연금기금 (x 는 국민연금기금)
     subject := fun w (x, y, c, e) => («국민연금기금» w x)
     --| 조건: 제77조적용 (제77조의 규정이 이 조문에 우선하지 않음(에도 불구하고)), 자산운용법인 (x 는 자산운용을 전문으로 하는 법인)
-    cond := fun w (x, y, c, e) => ((«제77조적용» w x) ∧ («자산운용법인» w y))
+    cond := fun w (x, y, c, e) => ((«□적용» (.ref "L010301.A77") w x) ∧ («자산운용법인» w y))
     --| 행위: 설립 (e 는 개체 y 를 법인으로 설립하는 행위), 운용 (x 가 기금 i 를 운용하는 행위), 여유자금 (x 는 기금 여유자금)
     act := fun w (x, y, c, e) => (∃ e : Entity, ((«설립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («운용» w e c) ∧ («여유자금» w c))) }
 
@@ -5067,7 +5050,7 @@ def A79.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 기금 (x 는 국가가 특정 목적을 위하여 설치한 기금), 관리 (사건 e 는 기금 i 의 관리 행위), 자산운용지침정함 (c 는 행위자 x 가 기금 i 에 대해 정한 자산운용지침 (사건 e 의 내용))
     cond := fun w (x, i, c, e) => ((«기금» w i) ∧ («관리» w x i) ∧ («자산운용지침정함» w e x i) ∧ Sym.«내용» w e c)
     --| 행위: 국회소관상임위제출 (e 는 지침 c 를 국회 소관 상임위원회에 제출한 사건), 14일이내 (사건 a 로부터 사건 e 까지 14일 이내)
-    act := fun w (x, i, c, e) => (∃ f : Entity, ((«국회소관상임위제출» w f c) ∧ Sym.«행위자» w f x ∧ (Sym.timely "14일 이내에" "L010301.A79.P1" w e f))) }
+    act := fun w (x, i, c, e) => (∃ f : Entity, ((«국회소관상임위제출» w f c) ∧ Sym.«행위자» w f x ∧ (Quantity.span .le ({ days := 14 }) w e f))) }
 
 --| 국가재정법 · L010301.A79.P1 · 규범 N3 (obligation)
 --| '심의회 심의 전에' 선행 순서 관계 미선언
@@ -5137,7 +5120,7 @@ def A82.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재정체계 (c 는 전체 재정체계), 기금 (x 는 국가가 특정 목적을 위하여 설치한 기금), 존치여부 (c 는 기금 g 의 존치 여부)
     cond := fun w (x, g, e) => (∃ c d : Entity, ((«재정체계» w c) ∧ («기금» w g) ∧ («존치여부» w d g)))
     --| 행위: 조사평가 (사건 e 가 기금 g 의 운용실태를 조사·평가하는 행위), 기간3년 (사건 e 가 3년 주기로 반복됨을 나타내는 시간 표지)
-    act := fun w (x, g, e) => (∃ d : Entity, (∃ e : Entity, ((«조사평가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ Sym.«상대방» w e g ∧ («기간3년» w e)))) }
+    act := fun w (x, g, e) => (∃ d : Entity, (∃ e : Entity, ((«조사평가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ Sym.«상대방» w e g ∧ («기간□» (.period { years := 3 }) w e)))) }
 
 --| 국가재정법 · L010301.A82.P2 · 규범 N3 (permission)
 def A82.N3 : NormB (Entity × Entity) :=
@@ -5193,7 +5176,7 @@ def A84.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 영향줄목적 (x 가 기금 i 의 자산운용에 영향을 줄 목적을 가짐), 직권남용부당영향 (공무원 x 가 직권을 남용하여 y 에게 부당한 영향력을 행사함 (기금 z 관련)), 끼침 (행위 e 로 개체 x 가 손해 y 를 기금 z 에 끼침)
     cond := fun w (z, x, y) => (∃ i : Entity, ((«영향줄목적» w z i) ∧ («직권남용부당영향» w z y i) ∧ («끼침» w z y i)))
     --| 행위: 연대배상 (x 가 y 와 연대하여 손해 z 를 배상함), 제1항책임자 (x 는 제1항의 책임이 있는 자)
-    act := fun w (z, x, y) => (∃ e : Entity, ((«연대배상/4» w e z x y) ∧ («제1항책임자» w x))) }
+    act := fun w (z, x, y) => (∃ e : Entity, ((«연대배상/4» w e z x y) ∧ («□책임자» (.ref "L010301.A84.P1") w x))) }
 
 --| 국가재정법 · L010301.A85_2.P1 · 규범 N1 (declaration)
 --| 성과목표관리·성과평가를 내용으로 하는 재정사업 성과관리 시행의 선언
@@ -5265,7 +5248,7 @@ def A85_4.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기획예산처장관 (x 는 기획예산처장관)
     subject := fun w (x, p, e) => («기획예산처장관» w x)
     --| 조건: 재정사업성과관리 (p 는 재정사업 성과관리 업무), 효율적실시 (사건 e 가 효율적으로 실시됨), 5년주기 (기간 e 가 5년 주기)
-    cond := fun w (x, p, e) => ((«재정사업성과관리» w p) ∧ («효율적실시» w e p) ∧ («5년주기» w e))
+    cond := fun w (x, p, e) => ((«재정사업성과관리» w p) ∧ («효율적실시» w e p) ∧ («□주기» (.period { years := 5 }) w e))
     --| 행위: 재정사업성과관리기본계획 (x 는 재정사업 성과관리 기본계획), 수립 (사건 e 에서 x 가 계획 y 를 수립), 기본계획포함사항 (문서 y 가 사항 x 를 포함한다), 기본방향 (x 가 기본계획의 기본방향 사항)
     act := fun w (x, p, e) => (∃ d : Entity, ((«재정사업성과관리기본계획» w d) ∧ («수립» w e d) ∧ Sym.«행위자» w e x ∧ (∃ auto96 : Entity, ((«기본방향» w auto96) ∧ («기본계획포함사항» w auto96 d))))) }
 
@@ -5962,7 +5945,7 @@ def A96.N1 : NormB (Entity × Entity) :=
     --| 조건: 금전급부권리 (x 는 금전의 급부를 목적으로 하는 권리), 다른법률규정없음 (x 에 관하여 시효에 관한 다른 법률 규정이 없음)
     cond := fun w (c, i) => ((«금전급부권리» w c) ∧ («다른법률규정없음» w c))
     --| 행위: 소멸 (권리 x 가 기간 y 동안 행사되지 않아 시효로 소멸함), 5년불행사 (권리 x 를 5년 동안 행사하지 아니함)
-    act := fun w (c, i) => (∃ e : Entity, ((«소멸» w c e) ∧ («5년불행사» w c e))) }
+    act := fun w (c, i) => (∃ e : Entity, ((«소멸» w c e) ∧ («□불행사» (.period { years := 5 }) w c e))) }
 
 --| 국가재정법 · L010301.A96.P2 · 규범 N2 (declaration)
 --| 제1항과 같음
@@ -5974,7 +5957,7 @@ def A96.N2 : NormB (Entity) :=
     --| 조건: 국가에대한권리 (x 는 국가에 대한 권리), 금전급부권리 (x 는 금전의 급부를 목적으로 하는 권리)
     cond := fun w c => ((«국가에대한권리» w c) ∧ («금전급부권리» w c))
     --| 행위: 소멸 (권리 x 가 기간 y 동안 행사되지 않아 시효로 소멸함), 5년불행사 (권리 x 를 5년 동안 행사하지 아니함)
-    act := fun w c => (∃ e : Entity, ((«소멸» w c e) ∧ («5년불행사» w c e))) }
+    act := fun w c => (∃ e : Entity, ((«소멸» w c e) ∧ («□불행사» (.period { years := 5 }) w c e))) }
 
 --| 국가재정법 · L010301.A96.P3 · 규범 N3 (declaration)
 --| 민법 적용, 참조 대상은 민법 L001706
@@ -6221,7 +6204,8 @@ def A102.N1 : SanctionB :=
     --| 부과 요건: 공무원 (x 는 공무원), 기금자산운용영향목적 (x 는 기금의 자산운용에 영향을 줄 목적을 가졌다), 직권남용 (x 는 직권을 남용하여 행위 e 를 했다), 기금담당자 (y 는 기금의 자산운용을 담당하는 자 (기금관리주체 포함)), 부당영향력행사 (x 는 기금을 담당하는 자 y 에게 부당한 영향력을 행사했다)
     trigger := fun w x => (∃ e y : Entity, ((«공무원» w x) ∧ («기금자산운용영향목적» w x) ∧ («직권남용» w x e) ∧ («기금담당자» w y) ∧ («부당영향력행사» w x y)))
     capOk := fun w x m => ((«징역» w x) → m ≤ 5) ∧ ((«자격정지» w x) → m ≤ 10) ∧ ((«벌금» w x) → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 국가재정법 · L010301.A6.P3 · 간주 «중앙관서의 장»
 def A6.P3 : Deeming :=

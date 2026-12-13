@@ -7,11 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000154
 open Lawlean Lawlean.Sym
 
-opaque «12개월이내» : World → Entity → Prop
-opaque «1월31일까지/1» : World → Entity → Prop
-opaque «36개월» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
-opaque «6개월» : World → Entity → Prop
 opaque «갖추다/1» : World → Entity → Prop
 opaque «검사예정» : World → Entity → Entity → Prop
 opaque «결정/2» : World → Entity → Entity → Prop
@@ -22,18 +17,14 @@ opaque «공표/1» : World → Entity → Prop
 opaque «과징금납부일» : World → Entity → Entity → Prop
 opaque «국내경유동의/3» : World → Entity → Entity → Entity → Prop
 opaque «권한» : World → Entity → Entity → Prop
-opaque «기간10일이내» : World → Entity → Prop
-opaque «기간36개월» : World → Entity → Prop
 opaque «기간정함/1» : World → Entity → Prop
 opaque «기록/1» : World → Entity → Prop
 opaque «기술개발/1» : World → Entity → Prop
 opaque «기한/1» : World → Entity → Prop
 opaque «다음각호해당» : World → Entity → Entity → Prop
-opaque «다음연도2월말일까지/1» : World → Entity → Prop
 opaque «독촉완료» : World → Entity → Entity → Prop
 opaque «따름/1» : World → Entity → Prop
 opaque «마련» : World → Entity → Prop
-opaque «매년1월15일까지/1» : World → Entity → Prop
 opaque «명령/2» : World → Entity → Entity → Prop
 opaque «명령받음/1» : World → Entity → Prop
 opaque «명의대여/1» : World → Entity → Prop
@@ -100,7 +91,6 @@ opaque «재인정받음» : World → Entity → Prop
 opaque «재활용수입자» : World → Entity → Prop
 opaque «적정관리명령/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
-opaque «제1항각호해당자» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제한/3» : World → Entity → Entity → Entity → Prop
 opaque «조치결과통보/1» : World → Entity → Prop
@@ -126,6 +116,13 @@ opaque «허가취소사유» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «회원국수입/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□각호해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□각호해당자» : Quantity.Value → World → Entity → Prop
+opaque «□에따른검사» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Prop
 
 opaque «시행» : World → Entity → Entity → Prop
 
@@ -331,10 +328,6 @@ opaque «인정취소» : World → Entity → Entity → Prop
 
 opaque «경과» : World → Entity → Entity → Prop
 
-opaque «기간6개월» : World → Entity → Prop
-
-opaque «기간2년» : World → Entity → Prop
-
 opaque «인정신청» : World → Entity → Entity → Prop
 
 opaque «인정신청자격» : World → Entity → Entity → Prop
@@ -442,8 +435,6 @@ opaque «수리통지» : World → Entity → Entity → Entity → Prop
 opaque «명의상호사용또는대여» : World → Entity → Entity → Entity → Prop
 
 opaque «폐기물처리기준» : World → Entity → Entity → Prop
-
-opaque «제6조제6항준용» : World → Entity → Entity → Prop
 
 opaque «폐기물인계인수내용확인» : World → Entity → Entity → Prop
 
@@ -586,8 +577,6 @@ opaque «대통령령정함» : World → Entity → Prop
 def «대통령령정함».delegated : Delegated Unit :=
   { src := "L000154.A21_2", instrument := "대통령령", what := "장부 갖추는 바에 관한 사항" }
 
-opaque «기간3년» : World → Entity → Prop
-
 opaque «기한» : World → Entity → Entity → Prop
 
 opaque «보고서» : World → Entity → Prop
@@ -595,8 +584,6 @@ opaque «보고서» : World → Entity → Prop
 opaque «제출» : World → Entity → Entity → Prop
 
 opaque «허가신고기관장» : World → Entity → Prop
-
-opaque «제21조의2각호해당» : World → Entity → Entity → Prop
 
 opaque «대통령령위임보고서» : World → Prop
 def «대통령령위임보고서».delegated : Delegated Unit :=
@@ -639,8 +626,6 @@ opaque «검사비용지원» : World → Entity → Entity → Prop
 opaque «위반없음» : World → Entity → Prop
 
 opaque «출입검사» : World → Entity → Entity → Prop
-
-opaque «제1항에따른검사» : World → Entity → Prop
 
 opaque «검사대상사업자» : World → Entity → Prop
 
@@ -836,10 +821,6 @@ opaque «수출입규제폐기물제한» : World → Entity → Prop
 
 opaque «신고증명서대여» : World → Entity → Prop
 
-opaque «징역1년이하» : World → Entity → Prop
-
-opaque «벌금1천만원이하» : World → Entity → Prop
-
 opaque «대리인» : World → Entity → Entity → Prop
 
 opaque «대리» : World → Entity → Prop
@@ -876,7 +857,7 @@ opaque «보고자료위반» : World → Entity → Entity → Prop
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A21_3 · 정의 «보고서제출의무자»
 def «보고서제출의무자» : World → Entity → Prop :=
-  fun w x => (∃ k : Entity, («제21조의2각호해당» w x k))
+  fun w x => (∃ k : Entity, («□각호해당» (.ref "L000154.A21_2") w x k))
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A22_4.P1 · 정의 «과징금납부의무자»
 def «과징금납부의무자» : World → Entity → Prop :=
@@ -1153,7 +1134,7 @@ def A10.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 허가신청 (x 가 y 에 대해 한 수입허가 또는 변경허가 신청), 일괄허가대상 (같은 자가 같은 세관으로 두 번 이상 수입하는 같은 특성 폐기물 y)
     cond := fun w (x, y, g) => ((«허가신청» w x y) ∧ («일괄허가대상/1» w y))
     --| 행위: -
-    act := fun w (x, y, g) => ((∃ auto12 : Entity, ((«12개월이내» w auto12) ∧ («정하다» w g auto12))) ∧ («일괄허가» w x y g)) }
+    act := fun w (x, y, g) => ((∃ auto12 : Entity, ((Quantity.denotes w auto12 (.bound .le (.period { months := 12 }))) ∧ («정하다» w g auto12))) ∧ («일괄허가» w x y g)) }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A10.P7 · 규범 N9 (prohibition)
 def A10.N9 : NormB (Entity × Entity) :=
@@ -1222,7 +1203,7 @@ def A10_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 수입폐기물우수재활용시설 (x 는 수출입규제폐기물을 수입하여 재활용하는 시설로서 기후에너지환경부장관이 인정한 재활용시설), 인정 (x 가 y 를 시설 z 에 대해 우수재활용시설로 인정함)
     cond := fun w (x, y, z) => (∃ e : Entity, ((«수입폐기물우수재활용시설» w y) ∧ («인정» w e x y)))
     --| 행위: 인정서 (y 는 x 에 대한 인정서)
-    act := fun w (x, y, z) => (∃ e c : Entity, ((«발급» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«인정자» w auto14) ∧ Sym.«상대방» w e auto14)) ∧ Sym.«내용» w e c ∧ («인정서» w c y) ∧ (∃ auto15 : Entity, ((«5년» w auto15) ∧ («유효기간» w c auto15))))) }
+    act := fun w (x, y, z) => (∃ e c : Entity, ((«발급» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«인정자» w auto14) ∧ Sym.«상대방» w e auto14)) ∧ Sym.«내용» w e c ∧ («인정서» w c y) ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { years := 5 })) ∧ («유효기간» w c auto15))))) }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A10_2.P4 · 규범 N5 (obligation)
 --| 단서 경미한 사항은 대통령령 위임
@@ -1259,7 +1240,7 @@ def A10_2.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 회원국수입 (x 가 y 를 경제협력개발기구 회원국으로부터 수입함)
     cond := fun w (x, y, z) => (∃ e : Entity, ((«수입폐기물우수재활용시설인정자» w y) ∧ («인정받은폐기물» w z y) ∧ («회원국수입/3» w e y z)))
     --| 행위: 허가 (x 가 y 의 z 수입을 허가함), 기간정함 (x 가 y 에 대해 z 기간을 정함)
-    act := fun w (x, y, z) => (∃ e : Entity, ((«허가» w e x z) ∧ (∃ auto18 : Entity, ((«36개월» w auto18) ∧ («기간정함» w e x auto18))))) }
+    act := fun w (x, y, z) => (∃ e : Entity, ((«허가» w e x z) ∧ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.period { months := 36 })) ∧ («기간정함» w e x auto18))))) }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A10_3.P1 · 규범 N1 (power)
 --| 일부 취소 가능; 제1호·제2호 해당 시 전부 취소는 N1 단서로 별도 의무 (vocab 에 기재)
@@ -1283,7 +1264,7 @@ def A10_3.N2 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, y) => («사람» w x)
     --| 조건: 인정불가결정 (사람 x 가 인정 불가 결정 y 를 받음), 경과 (사건 a 로부터 기간 c 가 경과함)
-    cond := fun w (x, y) => (∃ a : Entity, ((«인정불가결정» w x y) ∧ ¬ (∃ auto19 : Entity, ((«6개월» w auto19) ∧ («경과» w a auto19)))))
+    cond := fun w (x, y) => (∃ a : Entity, ((«인정불가결정» w x y) ∧ ¬ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.period { months := 6 })) ∧ («경과» w a auto19)))))
     --| 행위: 인정신청 (사람 x 가 수입폐기물 우수재활용시설 인정 y 를 신청하는 사건 e)
     act := fun w (x, y) => (∃ e : Entity, ((«인정신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -1417,7 +1398,7 @@ def A18_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 고시재활용수입 (x 가 고시된 폐기물 i 를 재활용 목적으로 수입하려 한다)
     cond := fun w (x, i, e) => («고시재활용수입» w x i)
     --| 행위: 한꺼번에신고 (x 는 제18조의2제3항ㆍ제4항에 따른 한꺼번에 신고)
-    act := fun w (x, i, e) => (∃ b : Entity, ((«한꺼번에신고/3» w x i b) ∧ («기간36개월» w b))) }
+    act := fun w (x, i, e) => (∃ b : Entity, ((«한꺼번에신고/3» w x i b) ∧ («기간□» (.period { months := 36 }) w b))) }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A18_2.P5 · 규범 N6 (obligation)
 def A18_2.N6 : NormB (Entity × Entity) :=
@@ -1428,7 +1409,7 @@ def A18_2.N6 : NormB (Entity × Entity) :=
     --| 조건: 신고또는변경신고 (x 가 사건 e 로 개체 i(수출입관리폐기물)에 대해 신고 또는 변경신고를 한다)
     cond := fun w (x, e) => (∃ n : Entity, («신고또는변경신고» w n e))
     --| 행위: 수리통지 (장관 x 가 사건 e 에 대해 수리 여부를 신고자에게 10일 이내 통지한다)
-    act := fun w (x, e) => (∃ n : Entity, (∃ c : Entity, ((«수리통지» w x n c) ∧ (∃ auto23 : Entity, ((«신고자» w auto23) ∧ Sym.«상대방» w c auto23)) ∧ («기간10일이내» w c)))) }
+    act := fun w (x, e) => (∃ n : Entity, (∃ c : Entity, ((«수리통지» w x n c) ∧ (∃ auto23 : Entity, ((«신고자» w auto23) ∧ Sym.«상대방» w c auto23)) ∧ («기간□» (.bound .le (.period { days := 10 })) w c)))) }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A18_2.P6 · 규범 N7 (prohibition)
 def A18_2.N7 : NormB (Entity × Entity × Entity) :=
@@ -1657,7 +1638,7 @@ def A21_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기록 (사건 e 에서 x 가 개체 y(수출입·처리 상황)를 기록함), 수출입처리상황 (x 는 폐기물의 수출입·처리 상황 등)
     cond := fun w (x, e, y) => ((«기록/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («수출입처리상황» w y))
     --| 행위: 보존 (사건 e 에서 x 가 개체 y(기록·장부)를 보존함), 기간3년 (보존 기간이 3년임)
-    act := fun w (x, e, y) => (∃ f : Entity, ((«보존/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y ∧ («기간3년» w f)))
+    act := fun w (x, e, y) => (∃ f : Entity, ((«보존/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y ∧ («기간□» (.period { years := 3 }) w f)))
     --| 면제: 전자정보처리입력 (x 가 사건 e 로 전자정보처리프로그램에 해당 사항을 입력함)
     exempt := fun w (x, e, y) => («전자정보처리입력» w x e) }
 
@@ -1671,7 +1652,7 @@ def A21_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 폐기물
     cond := fun w (x, k, i) => (∃ i : Entity, («폐기물» w i))
     --| 행위: 제출 (사건 e 에서 행위자가 대상을 제출한다), 허가신고기관장 (x 는 허가ㆍ신고기관의 장), 보고서 (x 는 폐기물의 수출입 및 처리에 관한 보고서), 다음연도2월말일까지 (다음 연도 2월 말일까지), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, k, i) => (∃ e b c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto24 : Entity, ((«허가신고기관장» w auto24) ∧ Sym.«상대방» w e auto24)) ∧ Sym.«대상» w e c ∧ («보고서» w c) ∧ («다음연도2월말일까지/1» w b) ∧ («기한» w b e))) }
+    act := fun w (x, k, i) => (∃ e b c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto24 : Entity, ((«허가신고기관장» w auto24) ∧ Sym.«상대방» w e auto24)) ∧ Sym.«대상» w e c ∧ («보고서» w c) ∧ («다음연도□» (.bound .le (.dayOfYear 2 0)) w b) ∧ («기한» w b e))) }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A21_3.P2 · 규범 N2 (power)
 --| 기한 b 는 N1 의 기한 개념을 쓴다
@@ -1695,7 +1676,7 @@ def A21_3.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 위탁자 (x 는 폐기물의 처리를 위탁한 자), 작성자료 (x 는 제1항에 따른 보고서 작성에 필요한 자료), 처리 (x 가 폐기물 i 를 운반·보관·재활용·처분하는 행위)
     cond := fun w (x, z, w', e) => ((«위탁자» w z) ∧ («작성자료» w w') ∧ («처리» w x z))
     --| 행위: 요구 (사건 e 에서 행위자가 상대에게 자료를 요구한다), 서면 (사건 e 가 서면으로 이루어진다), 매년1월15일까지 (매년 1월 15일까지)
-    act := fun w (x, z, w', e) => (∃ e : Entity, ((«요구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e w' ∧ («서면» w e) ∧ («매년1월15일까지/1» w e))) }
+    act := fun w (x, z, w', e) => (∃ e : Entity, ((«요구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e w' ∧ («서면» w e) ∧ («매년□» (.bound .le (.dayOfYear 1 15)) w e))) }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A21_3.P3 · 규범 N4 (obligation)
 --| 그 요구를 받은 자 = 위탁자(z)
@@ -1707,7 +1688,7 @@ def A21_3.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 요구 (사건 e 에서 행위자가 상대에게 자료를 요구한다), 작성자료 (x 는 제1항에 따른 보고서 작성에 필요한 자료)
     cond := fun w (z, x, w', e) => (∃ e0 : Entity, ((«요구/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«상대방» w e0 z ∧ Sym.«대상» w e0 w' ∧ («작성자료» w w')))
     --| 행위: 제출 (사건 e 에서 행위자가 대상을 제출한다), 서면 (사건 e 가 서면으로 이루어진다), 1월31일까지 (1월 31일까지)
-    act := fun w (z, x, w', e) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e z ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e w' ∧ («서면» w e) ∧ («1월31일까지/1» w e))) }
+    act := fun w (z, x, w', e) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e z ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e w' ∧ («서면» w e) ∧ (Quantity.denotes w e (.bound .le (.dayOfYear 1 31))))) }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A22.P1 · 규범 N1 (power)
 --| 대통령령 위임 조건 포함; 1호 이하 자 범위는 y 로 묶음
@@ -1717,7 +1698,7 @@ def A22.N1 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, y) => («기후에너지환경부장관» w x)
     --| 조건: -
-    cond := fun w (x, y) => ((«폐기물수출입적정관리목적» w x) ∧ («제1항각호해당자» w y))
+    cond := fun w (x, y) => ((«폐기물수출입적정관리목적» w x) ∧ («□각호해당자» (.ref "L000154.A22.P1") w y))
     --| 행위: 보고하게함 (x 가 y 로 하여금 보고하게 한다)
     act := fun w (x, y) => («보고하게함» w x y) }
 
@@ -1728,7 +1709,7 @@ def A22.N2 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, y) => («기후에너지환경부장관» w x)
     --| 조건: -
-    cond := fun w (x, y) => ((«폐기물수출입적정관리목적» w x) ∧ («제1항각호해당자» w y))
+    cond := fun w (x, y) => ((«폐기물수출입적정관리목적» w x) ∧ («□각호해당자» (.ref "L000154.A22.P1") w y))
     --| 행위: 자료제출하게함 (x 가 y 로 하여금 자료를 제출하게 한다)
     act := fun w (x, y) => («자료제출하게함» w x y) }
 
@@ -1760,7 +1741,7 @@ def A22.N5 : NormB (Entity × Entity × Entity) :=
   { src := "L000154.A22.P4"
     kind := .obligation
     --| 주체: 공무원 (x 는 공무원), 제1항에따른검사 (x 는 제1항에 따른 검사)
-    subject := fun w (o, x, p) => ((«공무원» w o) ∧ («제1항에따른검사» w o))
+    subject := fun w (o, x, p) => ((«공무원» w o) ∧ («□에따른검사» (.ref "L000154.A22.P1") w o))
     --| 조건: 검사대상사업자 (x 는 제1항 각 호의 검사대상 사업자)
     cond := fun w (o, x, p) => ((«검사대상사업자» w x) ∧ («검사예정» w o x))
     --| 행위: 검사계획통지 (사건 e 에서 공무원 o 가 사업자 x 에게 검사계획 p 를 알린다)
@@ -2059,7 +2040,8 @@ def A29.N2 : SanctionB :=
     --| 부과 요건: 수출이동서류 (x 는 수출이동서류), 거짓작성 (x 가 문서 d 를 거짓으로 작성한다), 작성 (x 가 문서 d 를 작성(변경작성 포함)한다)
     trigger := fun w x => (∃ d : Entity, ((«수출이동서류» w d) ∧ ((«거짓작성» w x d) ∨ ¬ («작성» w x d))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A29.I2 · 형벌 (재량, 법원)
 def A29.N3 : SanctionB :=
@@ -2069,7 +2051,8 @@ def A29.N3 : SanctionB :=
     --| 부과 요건: 수출이동서류 (x 는 수출이동서류), 내용준수 (x 가 문서 d 에 적힌 내용을 준수한다)
     trigger := fun w x => (∃ d : Entity, ((«수출이동서류» w d) ∧ ¬ («내용준수» w x d)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A29.I3 · 형벌 (재량, 법원)
 def A29.N4 : SanctionB :=
@@ -2079,7 +2062,8 @@ def A29.N4 : SanctionB :=
     --| 부과 요건: 수입이동서류 (x 는 수입이동서류), 거짓작성 (x 가 문서 d 를 거짓으로 작성한다), 작성 (x 가 문서 d 를 작성(변경작성 포함)한다)
     trigger := fun w x => (∃ d : Entity, ((«수입이동서류» w d) ∧ ((«거짓작성» w x d) ∨ ¬ («작성» w x d))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A29.I4 · 형벌 (재량, 법원)
 def A29.N5 : SanctionB :=
@@ -2089,7 +2073,8 @@ def A29.N5 : SanctionB :=
     --| 부과 요건: 수입이동서류 (x 는 수입이동서류), 내용준수 (x 가 문서 d 에 적힌 내용을 준수한다)
     trigger := fun w x => (∃ d : Entity, ((«수입이동서류» w d) ∧ ¬ («내용준수» w x d)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A29.I5 · 형벌 (재량, 법원)
 def A29.N6 : SanctionB :=
@@ -2099,7 +2084,8 @@ def A29.N6 : SanctionB :=
     --| 부과 요건: 수입폐기물 (x 는 수입폐기물), 처리하다 (x 가 폐기물 i 를 처리한다(운반·보관·재활용·처분))
     trigger := fun w x => (∃ i : Entity, ((«수입폐기물» w i) ∧ («처리하다» w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A29.I6 · 형벌 (재량, 법원)
 def A29.N7 : SanctionB :=
@@ -2109,7 +2095,8 @@ def A29.N7 : SanctionB :=
     --| 부과 요건: 수입폐기물 (x 는 수입폐기물), 매립하다 (x 가 폐기물 i 를 매립한다)
     trigger := fun w x => (∃ i : Entity, ((«수입폐기물» w i) ∧ («매립하다» w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A29.I7 · 형벌 (재량, 법원)
 def A29.N8 : SanctionB :=
@@ -2119,7 +2106,8 @@ def A29.N8 : SanctionB :=
     --| 부과 요건: 수입폐기물 (x 는 수입폐기물), 수입당시상태수출 (x 가 수입폐기물 i 를 수입 당시의 성질과 상태 그대로 수출한다)
     trigger := fun w x => (∃ i : Entity, ((«수입폐기물» w i) ∧ («수입당시상태수출» w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A29.I8 · 형벌 (재량, 법원)
 def A29.N9 : SanctionB :=
@@ -2129,7 +2117,8 @@ def A29.N9 : SanctionB :=
     --| 부과 요건: 반입반출명령 (사건 e 는 제20조제1항에 따른 명령), 수출입관리폐기물 (x 는 수출입관리폐기물)
     trigger := fun w x => (∃ e : Entity, ((«반입반출명령» w e x) ∧ («수출입관리폐기물» w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A29_2 · 형벌 (필수, 법원)
 def A29_2 : SanctionB :=
@@ -2149,7 +2138,8 @@ def A30.I1 : SanctionB :=
     --| 부과 요건: 수출입규제폐기물제한 (x 는 제18조 제1항·제2항에 따라 제한된 수출입 행위를 한다)
     trigger := fun w x => («수출입규제폐기물제한» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A30.I1_3 · 형벌 (필수, 법원)
 def A30.I1_3 : SanctionB :=
@@ -2159,7 +2149,8 @@ def A30.I1_3 : SanctionB :=
     --| 부과 요건: 신고증명서대여 (x 는 자기 명의·상호로 타인에게 수출입하게 하거나 신고증명서를 빌려준다)
     trigger := fun w x => («신고증명서대여» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154.A30.I2 · 형벌 (필수, 법원)
 def A30.I2 : SanctionB :=
@@ -2169,7 +2160,8 @@ def A30.I2 : SanctionB :=
     --| 부과 요건: 출입검사거부 (x 가 제22조제1항에 따른 출입ㆍ검사를 거부ㆍ방해 또는 기피함 (사건 e))
     trigger := fun w x => («출입검사거부/1» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 폐기물의 국가 간 이동 및 그 처리에 관한 법률 · L000154 · 간주 «위반행위»
 def A22_3.P2 : Deeming :=

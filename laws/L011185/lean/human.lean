@@ -69,7 +69,6 @@ opaque «장애인보호시설» : World → Entity → Prop
 opaque «장애인자립지원공동생활시설» : World → Entity → Prop
 opaque «적절보호지원» : World → Entity → Entity → Prop
 opaque «접수» : World → Entity → Prop
-opaque «제5조의4제1항» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
 opaque «조치/1» : World → Entity → Prop
 opaque «종사자/1» : World → Entity → Prop
@@ -99,13 +98,14 @@ opaque «현장조사거부/1» : World → Entity → Prop
 opaque «협조지원요청/1» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 
+opaque «□교육» : Quantity.Value → World → Entity → Prop
+opaque «□처분사유» : Quantity.Value → World → Entity → Prop
+
 opaque «예방» : World → Entity → Prop
 
 opaque «보호지원» : World → Entity → Entity → Prop
 
 opaque «인권증진» : World → Entity → Prop
-
-opaque «성폭력범죄특례법제2조제1항죄» : World → Entity → Prop
 
 opaque «법령» : World → Entity → Prop
 
@@ -188,8 +188,6 @@ opaque «공표» : World → Entity → Entity → Prop
 opaque «예방계획» : World → Entity → Entity → Prop
 
 opaque «국가기관등의장» : World → Entity → Prop
-
-opaque «제1항교육» : World → Entity → Prop
 
 opaque «공표제한법률» : World → Entity → Prop
 
@@ -943,8 +941,6 @@ opaque «업무폐지처분» : World → Entity → Entity → Prop
 
 opaque «인가취소처분» : World → Entity → Entity → Prop
 
-opaque «제23조처분사유» : World → Entity → Prop
-
 opaque «특별자치시장등» : World → Entity → Prop
 
 opaque «위임» : World → Entity → Prop
@@ -1103,7 +1099,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 실태 (x 는 성폭력의 실태), 파악 (x 가 대상 y 의 실태를 파악함), 정책 (x 는 성폭력 방지에 관한 정책)
     cond := fun w (x, i, a) => ((«실태» w i) ∧ («파악» w x i) ∧ («정책» w i))
     --| 행위: 실태조사 (사건 e 로 개체 x 가 성폭력 실태조사를 함), 3년마다 (사건 a 의 주기는 3년)
-    act := fun w (x, i, a) => (∃ e c : Entity, ((«실태조사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ (Sym.timely "3년마다" "L011185.A4.P1" w a e))) }
+    act := fun w (x, i, a) => (∃ e c : Entity, ((«실태조사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ years := 3 }) w a e))) }
 
 --| 성폭력방지 및 피해자보호 등에 관한 법률 · L011185.A5.P1 · 규범 N1 (declaration)
 --| 병렬 1/2
@@ -1136,7 +1132,7 @@ def A5.N3 : NormB (Entity × Entity) :=
     --| 주체: 국가기관등의장 (x 는 국가기관등의 장)
     subject := fun w (x, e) => («국가기관등의장» w x)
     --| 조건: 제1항교육 (x 는 제1항에 따른 교육)
-    cond := fun w (x, e) => («제1항교육» w e)
+    cond := fun w (x, e) => («□교육» (.ref "L011185.A5.P1") w e)
     --| 행위: 통합교육 (사건 e 로 성매매·성희롱·가정폭력 예방교육을 성평등 관점에서 통합 실시함)
     act := fun w (x, e) => (∃ f : Entity, ((«통합교육» w f e) ∧ Sym.«행위자» w f x)) }
 
@@ -1147,7 +1143,7 @@ def A5.N4 : NormB (Entity × Entity) :=
     --| 주체: 국가기관등의장 (x 는 국가기관등의 장)
     subject := fun w (x, i) => («국가기관등의장» w x)
     --| 조건: 제1항교육 (x 는 제1항에 따른 교육)
-    cond := fun w (x, i) => («제1항교육» w i)
+    cond := fun w (x, i) => («□교육» (.ref "L011185.A5.P1") w i)
     --| 행위: 인사반영 (사건 e 로 교육 참여사항 c 를 인사관리에 반영함)
     act := fun w (x, i) => (∃ e : Entity, ((«인사반영» w e i) ∧ Sym.«행위자» w e x)) }
 
@@ -1362,7 +1358,7 @@ def A5_4.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 성폭력사건 (x 는 국가기관등에서 발생한 성폭력 사건), 사건발생인지 (기관 x 가 사건 k 의 발생 사실을 사건 a 에서 알게 됨), 명시반대의견 (피해자의 명시적인 반대의견)
     cond := fun w (x, k, a) => ((«성폭력사건» w k) ∧ («사건발생인지» w x k a) ∧ ¬ (OT.evaluative "피해자의 명시적인 반대의견" "L011185.A5_4.P1" w k))
     --| 행위: 제출 (e 는 재발방지대책을 제출하는 사건), 성평등가족부장관 (x 는 성평등가족부장관), 재발방지대책 (x 는 재발방지대책), 3개월이내 (해당 사실을 안 날부터 3개월 이내)
-    act := fun w (x, k, a) => (∃ e c : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«성평등가족부장관» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ Sym.«내용» w e c ∧ («재발방지대책» w c) ∧ (Sym.timely "해당 사실을 안 날부터 3개월 이내" "L011185.A5_4.P1" w a e)))
+    act := fun w (x, k, a) => (∃ e c : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«성평등가족부장관» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ Sym.«내용» w e c ∧ («재발방지대책» w c) ∧ (Quantity.span .le ({ months := 3 }) w a e)))
     --| 면제: 기관장등사건
     exempt := fun w (x, k, a) => («기관장등사건» w k) }
 
@@ -2244,7 +2240,7 @@ def A22.N1 : NormB (Entity × Entity) :=
     --| 주체: 성평등가족부장관 (x 는 성평등가족부장관)
     subject := fun w (x, i) => («성평등가족부장관» w x)
     --| 조건: 국가기관등의장 (x 는 국가기관등의 장), 위반 (x 가 조문 c 를 위반함), 통보 (x 가 사실 y 를 성평등가족부장관에게 통보함), 사실 (x 는 성폭력 사건이 발생한 사실), 재발방지대책제출 (x 가 재발방지대책 y 를 기한 내에 제출함), 재발방지대책 (x 는 재발방지대책)
-    cond := fun w (x, i) => ((«국가기관등의장» w i) ∧ (∃ auto15 : Entity, ((«제5조의4제1항» w auto15) ∧ («위반» w i auto15))) ∧ (¬ (∃ auto16 : Entity, ((«사실» w auto16) ∧ («통보» w i auto16))) ∨ ¬ (∃ auto17 : Entity, ((«재발방지대책» w auto17) ∧ («재발방지대책제출» w i auto17)))))
+    cond := fun w (x, i) => ((«국가기관등의장» w i) ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.ref "L011185.A5_4.P1")) ∧ («위반» w i auto15))) ∧ (¬ (∃ auto16 : Entity, ((«사실» w auto16) ∧ («통보» w i auto16))) ∨ ¬ (∃ auto17 : Entity, ((«재발방지대책» w auto17) ∧ («재발방지대책제출» w i auto17)))))
     --| 행위: 시정명령 (x 가 대상 y 에 대해 기간을 정하여 시정을 명함), 시정 (x 는 시정), 기간 (x 는 기간 (시점에서 시점까지))
     act := fun w (x, i) => (∃ e : Entity, ((«시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ (∃ auto18 : Entity, ((«시정» w auto18) ∧ Sym.«대상» w e auto18)) ∧ (∃ auto19 : Entity, ((«기간» w auto19) ∧ Sym.«내용» w e auto19)))) }
 
@@ -2531,7 +2527,7 @@ def A34.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 특별자치시장등 (x 는 특별자치시장·특별자치도지사 또는 시장·군수·구청장)
     subject := fun w (x, i, e) => («특별자치시장등» w x)
     --| 조건: 제23조처분사유 (x 에 제23조 각 호의 처분 사유가 존재함), 업무폐지처분 (x 가 대상 y 의 업무 폐지를 명하는 처분), 인가취소처분 (x 가 대상 y 의 인가를 취소하는 처분)
-    cond := fun w (x, i, e) => ((«제23조처분사유» w i) ∧ (∃ e0 : Entity, ((«업무폐지처분» w e0 i) ∨ («인가취소처분» w e0 i))))
+    cond := fun w (x, i, e) => ((«□처분사유» (.ref "L011185.A23") w i) ∧ (∃ e0 : Entity, ((«업무폐지처분» w e0 i) ∨ («인가취소처분» w e0 i))))
     --| 행위: 처분청문 (x 가 사건 e 로 업무폐지 또는 인가취소 처분에 앞서 청문을 실시함)
     act := fun w (x, i, e) => (∃ e : Entity, ((«처분청문» w e x) ∧ Sym.«대상» w e i)) }
 

@@ -1,0 +1,92 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 4,
+  "typed_denotes": 1,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A9.N3",
+   "src": "L010759.A9.P1",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "통보기한30일",
+   "owner": "A23.N2",
+   "src": "L010759.A23.P2",
+   "status": "typed",
+   "stem": "통보기한□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "통보기한45일",
+   "owner": "A23.N5",
+   "src": "L010759.A23.P3",
+   "status": "typed",
+   "stem": "통보기한□",
+   "values": [
+    {
+     "days": 45,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ot",
+   "name": "연2회이하",
+   "owner": "A23.N8",
+   "src": "L010759.A23.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "국가통합교통체계효율화법제38조제1항적용",
+   "owner": "A24.N1",
+   "src": "L010759.A24",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001968.A38.P1"
+    }
+   ]
+  }
+ ]
+}

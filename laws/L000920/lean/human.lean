@@ -1844,7 +1844,8 @@ def A24.P1 : SanctionB :=
     --| 부과 요건: 출입금지 (x 는 통제구역의 출입 금지 또는 제한 명령의 대상 (제16조①)), 위반 (사람 x 가 명령 i 를 위반함)
     trigger := fun w x => (∃ i : Entity, ((«출입금지» w i) ∧ («위반» w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 통합방위법 · L000920.A24.P2 · 형벌 (필수, 법원)
 def A24.P2 : SanctionB :=
@@ -1854,7 +1855,8 @@ def A24.P2 : SanctionB :=
     --| 부과 요건: 대피명령 (x 는 작전지역에서 대피할 것을 명령받은 사람 (제17조①)), 위반 (사람 x 가 명령 i 를 위반함)
     trigger := fun w x => (∃ i : Entity, ((«대피명령» w i) ∧ («위반» w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 통합방위법 · L000920 · 간주 «해제된 것»
 def A11.P3 : Deeming :=

@@ -38,13 +38,16 @@ opaque «증표제시/1» : World → Entity → Prop
 opaque «차감» : World → Entity → Entity → Prop
 opaque «철거명령/1» : World → Entity → Prop
 opaque «체납징수/1» : World → Entity → Prop
-opaque «최근3년평균» : World → Entity → Prop
 opaque «출입검사/1» : World → Entity → Prop
 opaque «출입검사공무원» : World → Entity → Prop
 opaque «출입조사/1» : World → Entity → Prop
 opaque «포상금지급/1» : World → Entity → Prop
 opaque «표지판설치/1» : World → Entity → Prop
 opaque «환경법위반행위/1» : World → Entity → Prop
+
+opaque «□내지□위반» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «최근□평균» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -128,8 +131,6 @@ opaque «기준초과배출» : World → Entity → Prop
 
 opaque «배출행위» : World → Entity → Prop
 
-opaque «제3조내지제9조위반» : World → Entity → Entity → Prop
-
 opaque «비산먼지위반» : World → Entity → Entity → Prop
 
 opaque «생활폐기물위반» : World → Entity → Entity → Prop
@@ -170,12 +171,6 @@ opaque «징역» : World → Entity → Prop
 
 opaque «업무상과실중과실» : World → Entity → Prop
 
-opaque «제3조1항죄» : World → Entity → Entity → Prop
-
-opaque «제3조2항죄» : World → Entity → Entity → Prop
-
-opaque «제3조3항죄» : World → Entity → Entity → Prop
-
 opaque «범죄행위» : World → Entity → Entity → Prop
 
 opaque «매매» : World → Entity → Prop
@@ -193,8 +188,6 @@ opaque «징역형» : World → Entity → Entity → Prop
 opaque «단체구성원» : World → Entity → Prop
 
 opaque «영리목적» : World → Entity → Entity → Prop
-
-opaque «폐기물관리법63조죄» : World → Entity → Entity → Prop
 
 opaque «폐기물버림매립가액» : World → Entity → Entity → Prop
 
@@ -440,7 +433,7 @@ def «환경보호지역» : World → Entity → Prop :=
 
 --| 환경범죄 등의 단속 및 가중처벌에 관한 법률 · L001143.A2.I8 · 정의 «환경법위반행위»
 def «환경법위반행위» : World → Entity → Entity → Prop :=
-  fun w x c => ((«제3조내지제9조위반» w x c) ∨ («비산먼지위반» w x c) ∨ («생활폐기물위반» w x c))
+  fun w x c => ((«□내지□위반» (.ref "L001143.A3") (.ref "L001143.A9") w x c) ∨ («비산먼지위반» w x c) ∨ («생활폐기물위반» w x c))
 
 --| 환경범죄 등의 단속 및 가중처벌에 관한 법률 · L001143.A8 · 정의 «누범»
 def «누범» : World → Entity → Prop :=
@@ -522,7 +515,7 @@ def A12.N2 : NormB (Entity × Entity) :=
     --| 조건: 매출액 (v 는 사업자 x 의 매출액)
     cond := fun w (x, y) => («매출액» w x y)
     --| 행위: -
-    act := fun w (x, y) => (∃ auto5 : Entity, ((«최근3년평균» w auto5) ∧ («기준» w x auto5))) }
+    act := fun w (x, y) => (∃ auto5 : Entity, ((«최근□평균» (.period { years := 3 }) w auto5) ∧ («기준» w x auto5))) }
 
 --| 환경범죄 등의 단속 및 가중처벌에 관한 법률 · L001143.A12.P5 · 규범 N7 (declaration)
 def A12.N7 : NormB (Entity × Entity × Entity) :=
@@ -752,9 +745,10 @@ def A5.P1 : SanctionB :=
     --| 주체: 업무상과실중과실 (x 가 업무상 과실 또는 중대한 과실로 죄를 범함)
     subject := fun w x => («업무상과실중과실» w x)
     --| 부과 요건: 범죄행위 (사건 e 가 행위자 x 의 범죄 행위(죄를 범함)), 제3조1항죄 (c 가 제3조제1항의 죄(유기징역 3년 이상 15년 이하)를 범함)
-    trigger := fun w x => (∃ e c : Entity, ((«범죄행위/1» w e) ∧ Sym.«행위자» w e x ∧ («제3조1항죄» w c e)))
+    trigger := fun w x => (∃ e c : Entity, ((«범죄행위/1» w e) ∧ Sym.«행위자» w e x ∧ («□죄» (.ref "L001143.A3.P1") w c e)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 환경범죄 등의 단속 및 가중처벌에 관한 법률 · L001143.A5.P2 · 징역 (필수, 법원)
 def A5.P2 : SanctionB :=
@@ -762,9 +756,10 @@ def A5.P2 : SanctionB :=
     --| 주체: 업무상과실중과실 (x 가 업무상 과실 또는 중대한 과실로 죄를 범함)
     subject := fun w x => («업무상과실중과실» w x)
     --| 부과 요건: 범죄행위 (사건 e 가 행위자 x 의 범죄 행위(죄를 범함)), 제3조2항죄 (c 가 제3조제2항 또는 제4조제3항의 죄를 범함)
-    trigger := fun w x => (∃ e c : Entity, ((«범죄행위/1» w e) ∧ Sym.«행위자» w e x ∧ («제3조2항죄» w c e)))
+    trigger := fun w x => (∃ e c : Entity, ((«범죄행위/1» w e) ∧ Sym.«행위자» w e x ∧ («□죄» (.ref "L001143.A3.P2") w c e)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 환경범죄 등의 단속 및 가중처벌에 관한 법률 · L001143.A5.P3 · 징역 (필수, 법원)
 def A5.P3 : SanctionB :=
@@ -772,9 +767,10 @@ def A5.P3 : SanctionB :=
     --| 주체: 업무상과실중과실 (x 가 업무상 과실 또는 중대한 과실로 죄를 범함)
     subject := fun w x => («업무상과실중과실» w x)
     --| 부과 요건: 범죄행위 (사건 e 가 행위자 x 의 범죄 행위(죄를 범함)), 제3조3항죄 (c 가 제3조제3항의 죄를 범함)
-    trigger := fun w x => (∃ e c : Entity, ((«범죄행위/1» w e) ∧ Sym.«행위자» w e x ∧ («제3조3항죄» w c e)))
+    trigger := fun w x => (∃ e c : Entity, ((«범죄행위/1» w e) ∧ Sym.«행위자» w e x ∧ («□죄» (.ref "L001143.A3.P3") w c e)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 환경범죄 등의 단속 및 가중처벌에 관한 법률 · L001143.A7 · 형벌 (필수, 법원)
 def A7.P1 : SanctionB :=
@@ -782,7 +778,7 @@ def A7.P1 : SanctionB :=
     --| 주체: 단체구성원 (x 는 단체 또는 집단의 구성원이다)
     subject := fun w x => («단체구성원» w x)
     --| 부과 요건: 영리목적 (x 가 행위 c 를 영리를 목적으로 하였다), 폐기물관리법63조죄 (x 가 폐기물관리법 제63조의 죄 c 를 범하였다)
-    trigger := fun w x => (∃ c : Entity, ((«영리목적» w x c) ∧ («폐기물관리법63조죄» w x c)))
+    trigger := fun w x => (∃ c : Entity, ((«영리목적» w x c) ∧ («□죄» (.ref "L001771.A63") w x c)))
     capOk := fun w x m => (True → m ≤ 0)
     violates := [] }
 
@@ -794,7 +790,8 @@ def A8.N1 : SanctionB :=
     --| 부과 요건: 환경범죄 (x 가 죄 c 를 범함)
     trigger := fun w x => (∃ c : Entity, («환경범죄» w x c))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 환경범죄 등의 단속 및 가중처벌에 관한 법률 · L001143.A8 · 벌금 (필수, 법원)
 def A8.N2 : SanctionB :=
@@ -804,7 +801,8 @@ def A8.N2 : SanctionB :=
     --| 부과 요건: 버림 (x 가 폐기물 w 를 버림), 매립 (x 가 폐기물 w 를 매립함)
     trigger := fun w x => (∃ w' : Entity, ((«버림» w x w') ∨ («매립» w x w')))
     capOk := fun w x m => (True → m * 1 ≤ 10 * «가액/1» w x)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 환경범죄 등의 단속 및 가중처벌에 관한 법률 · L001143.A9.P1 · 형벌 (필수, 법원)
 def A9.P1 : SanctionB :=
@@ -814,7 +812,8 @@ def A9.P1 : SanctionB :=
     --| 부과 요건: 명령위반 (x 는 제13조제1항에 따른 명령(철거명령 제외)을 위반함)
     trigger := fun w x => («명령위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 환경범죄 등의 단속 및 가중처벌에 관한 법률 · L001143.A9.P2 · 형벌 (필수, 법원)
 def A9.P2 : SanctionB :=
@@ -824,6 +823,7 @@ def A9.P2 : SanctionB :=
     --| 부과 요건: 철거명령위반 (x 는 제13조제1항에 따른 철거명령을 위반함), 표지판제거훼손 (x 는 제13조제4항에 따라 설치된 표지판을 제거·훼손함)
     trigger := fun w x => ((«철거명령위반» w x) ∨ («표지판제거훼손» w x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 end Lawlean.Sym.L001143

@@ -155,15 +155,8 @@ opaque «정보보호조치불이행» : World → Entity → Prop
 opaque «정서학대/3» : World → Entity → Entity → Entity → Prop
 opaque «정책수립/2» : World → Entity → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
-opaque «제1항교육대상» : World → Entity → Prop
-opaque «제1항에따름» : World → Entity → Prop
-opaque «제26조권한» : World → Entity → Prop
-opaque «제29조의3제1항» : World → Entity → Prop
-opaque «제29조의4권한» : World → Entity → Prop
-opaque «제29조의5권한» : World → Entity → Prop
 opaque «제3자인도/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «제3자제공누설/4» : World → Entity → Entity → Entity → Entity → Prop
-opaque «제75조권한» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공받음» : World → Entity → Entity → Prop
 opaque «제작» : World → Entity → Entity → Prop
@@ -213,6 +206,18 @@ opaque «활성화» : World → Entity → Prop
 opaque «후견인변경청구/1» : World → Entity → Prop
 opaque «후견인선임청구/1» : World → Entity → Prop
 opaque «후속조치/1» : World → Entity → Prop
+
+opaque «□교육대상» : Quantity.Value → World → Entity → Prop
+opaque «□권한» : Quantity.Value → World → Entity → Prop
+opaque «□보호조치» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□에따름» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «보호기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «보호조치종료후□» : Quantity.Value → World → Entity → Prop
+opaque «연령□도달» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
+opaque «징역□벌금□» : Quantity.Value → Quantity.Value → World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -293,8 +298,6 @@ opaque «아동정책기본계획» : World → Entity → Prop
 opaque «아동정책» : World → Entity → Prop
 
 opaque «수립» : World → Entity → Entity → Prop
-
-opaque «5년주기» : World → Entity → Prop
 
 opaque «기본계획포함사항» : World → Entity → Entity → Prop
 
@@ -500,11 +503,7 @@ def «면접교섭방법절차사항».delegated : Delegated Unit :=
 
 opaque «보호기간연장» : World → Entity → Entity → Prop
 
-opaque «연령18세도달» : World → Entity → Prop
-
 opaque «보호조치연장의사» : World → Entity → Prop
-
-opaque «보호기간25세까지» : World → Entity → Entity → Prop
 
 opaque «보호기간연장됨» : World → Entity → Prop
 
@@ -1384,8 +1383,6 @@ opaque «가정위탁보호중» : World → Entity → Prop
 
 opaque «시설보호중» : World → Entity → Prop
 
-opaque «보호조치종료후5년내» : World → Entity → Prop
-
 opaque «보건복지부장관인정» : World → Entity → Prop
 
 opaque «자립지원절차» : World → Entity → Prop
@@ -1786,8 +1783,6 @@ opaque «부양의무자» : World → Entity → Entity → Prop
 
 opaque «보호조치비용» : World → Entity → Entity → Prop
 
-opaque «제15조보호조치» : World → Entity → Entity → Prop
-
 opaque «대통령령비율방법» : World → Prop
 def «대통령령비율방법».delegated : Delegated Unit :=
   { src := "L000190.A60", instrument := "대통령령", what := "비용 징수의 범위·방법" }
@@ -1946,19 +1941,7 @@ opaque «기피» : World → Entity → Entity → Prop
 
 opaque «미성년» : World → Entity → Prop
 
-opaque «제17조위반» : World → Entity → Entity → Prop
-
 opaque «처벌» : World → Entity → Entity → Prop
-
-opaque «징역10년이하» : World → Entity → Prop
-
-opaque «징역10년이하벌금1억» : World → Entity → Prop
-
-opaque «징역5년이하벌금5천만» : World → Entity → Prop
-
-opaque «징역3년이하벌금3천만» : World → Entity → Prop
-
-opaque «징역1년이하벌금1천만» : World → Entity → Prop
 
 opaque «아동성학대» : World → Entity → Prop
 
@@ -2436,7 +2419,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 조건: 아동정책 (x 는 아동정책이다)
     cond := fun w (x, e) => («아동정책» w e)
     --| 행위: 아동정책기본계획 (x 는 아동정책기본계획(이하 기본계획)이다), 수립 (사건 e 로 개체 y 를 수립한다), 5년주기 (사건 e 가 5년마다 이루어진다)
-    act := fun w (x, e) => (∃ p : Entity, ((«아동정책기본계획» w p) ∧ («수립» w e p) ∧ («5년주기» w e))) }
+    act := fun w (x, e) => (∃ p : Entity, ((«아동정책기본계획» w p) ∧ («수립» w e p) ∧ («□주기» (.period { years := 5 }) w e))) }
 
 --| 아동복지법 · L000190.A7.P2.I1 · 규범 N2 (obligation)
 def A7.N2 : NormB (Entity × Entity) :=
@@ -3026,9 +3009,9 @@ def A16_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사이다)
     subject := fun w (x, i, a) => (∃ b : Entity, ((«시도지사» w b) ∧ Sym.«행위자» w a b))
     --| 조건: 보호대상아동 (x 는 보호자가 없거나 보호자로부터 이탈된 아동 등 양육에 적당하지 않거나 양육 능력이 없는 아동), 연령18세도달 (x 가 18세에 달함), 보호조치연장의사 (x 가 보호조치를 연장할 의사가 있음)
-    cond := fun w (x, i, a) => ((«보호대상아동» w i) ∧ («연령18세도달» w i) ∧ («보호조치연장의사» w i))
+    cond := fun w (x, i, a) => ((«보호대상아동» w i) ∧ («연령□도달» (.age 18) w i) ∧ («보호조치연장의사» w i))
     --| 행위: 보호기간연장 (c 는 사람 y 의 보호기간을 연장하는 행위), 보호기간25세까지 (c 는 사람 y 의 보호기간을 y 가 25세에 달할 때까지로 정함)
-    act := fun w (x, i, a) => (∃ e c : Entity, ((«보호기간연장» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («보호기간25세까지» w c i))) }
+    act := fun w (x, i, a) => (∃ e c : Entity, ((«보호기간연장» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («보호기간□» (.bound .le (.age 25)) w c i))) }
 
 --| 아동복지법 · L000190.A16_3.P2 · 규범 N2 (obligation)
 --| 단서: 자립능력 부족 + 대통령령 + 심의위원회 심의 거치면 종료 아니할 수 있음 (exempt)
@@ -3643,7 +3626,7 @@ def A22_3.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (d, f) => True
     --| 조건: 발급서류 (사건 e 에서 발급된 서류 d)
-    cond := fun w (d, f) => (∃ e : Entity, ((«발급서류» w e d) ∧ («제1항에따름» w e)))
+    cond := fun w (d, f) => (∃ e : Entity, ((«발급서류» w e d) ∧ («□에따름» (.ref "L000190.A22_3.P1") w e)))
     --| 행위: 수수료면제 (서류 d 에 대해 수수료 f 를 면제한다)
     act := fun w (d, f) => («수수료면제» w d f) }
 
@@ -3919,7 +3902,7 @@ def A26_2.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => True
     --| 행위: 교육실시 (x 가 사건 e 에서 교육을 실시한다), 연1회이상 (x 는 연 1회 이상 실시하는 것으로 정해진 교육)
-    act := fun w (x, i) => (∃ e c : Entity, ((«교육실시/1» w c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (OT.evaluative "연 1회 이상" "L000190.A26_2.P1" w c))) }
+    act := fun w (x, i) => (∃ e c : Entity, ((«교육실시/1» w c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Quantity.denotes w c (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 아동복지법 · L000190.A26_2.P1 · 규범 N2 (obligation)
 --| 보건복지부장관 상대방 관계는 기관 상수 대신 술어로 표기해야 하나 vocab 미선언, 검토 필요
@@ -3941,7 +3924,7 @@ def A26_2.N3 : NormB (Entity × Entity) :=
     --| 주체: 교육받을자격 (x 는 제1항 교육 대상이 아닌 사람(아동 보호자 등) 중 교육을 받을 수 있는 자)
     subject := fun w (x, i) => («교육받을자격» w x)
     --| 조건: -
-    cond := fun w (x, i) => ¬ («제1항교육대상» w x)
+    cond := fun w (x, i) => ¬ («□교육대상» (.ref "L000190.A26_2.P1") w x)
     --| 행위: 아동보호전문기관 (x 는 아동보호전문기관), 교육기관 (x 는 대통령령으로 정하는 교육기관)
     act := fun w (x, i) => (∃ e c : Entity, ((«교육받음» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ ((«아동보호전문기관» w c) ∨ («교육기관» w c))))
     --| 대체 이행: -
@@ -4238,7 +4221,7 @@ def A29_5.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙행정기관장 (x 는 관계 중앙행정기관의 장)
     subject := fun w (x, y, z) => («중앙행정기관장» w x)
     --| 조건: 취업 (x 는 제29조의3제1항을 위반하여 취업하거나 사실상 노무를 제공하는 사람), 위반 (x 가 조문 y 를 위반함)
-    cond := fun w (x, y, z) => ((«취업» w y) ∧ (∃ auto18 : Entity, ((«제29조의3제1항» w auto18) ∧ («위반» w y auto18))))
+    cond := fun w (x, y, z) => ((«취업» w y) ∧ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.ref "L000190.A29_3.P1")) ∧ («위반» w y auto18))))
     --| 행위: 해임요구 (x 가 y 에 대해 z(아동관련기관의 장)에게 해임을 요구함)
     act := fun w (x, y, z) => (∃ e : Entity, ((«해임요구» w e y z) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z)) }
 
@@ -4250,7 +4233,7 @@ def A29_5.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙행정기관장 (x 는 관계 중앙행정기관의 장)
     subject := fun w (x, w', z) => («중앙행정기관장» w x)
     --| 조건: 아동관련기관 (아동관련기관 (정의어)), 위반 (x 가 조문 y 를 위반함)
-    cond := fun w (x, w', z) => ((«아동관련기관» w w') ∧ (∃ auto19 : Entity, ((«제29조의3제1항» w auto19) ∧ («위반» w w' auto19))))
+    cond := fun w (x, w', z) => ((«아동관련기관» w w') ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.ref "L000190.A29_3.P1")) ∧ («위반» w w' auto19))))
     --| 행위: 폐쇄요구 (x 가 아동관련기관 y 에 대해 z 에게 폐쇄를 요구함)
     act := fun w (x, w', z) => (∃ e : Entity, ((«폐쇄요구» w e w' z) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z)) }
 
@@ -4959,7 +4942,7 @@ def A38.N9 : NormB (Entity) :=
     --| 조건: 자립지원대상 (x 는 자립지원 대상자 (제2항 각 호))
     cond := fun w x => («자립지원대상» w x)
     --| 행위: 자립지원대상 (x 는 자립지원 대상자 (제2항 각 호)), 가정위탁보호중 (x 는 가정위탁보호 중인 사람), 시설보호중 (x 는 아동복지시설에서 보호 중인 사람), 보호조치종료후5년내 (x 는 제16조·제16조의3 에 따른 보호조치 종료 또는 퇴소 후 5년이 지나지 아니한 사람), 보건복지부장관인정 (보건복지부장관이 x 에게 자립지원이 필요하다고 인정함)
-    act := fun w x => (∀ y : Entity, ((«자립지원대상» w y) ↔ ((«가정위탁보호중» w y) ∨ («시설보호중» w y) ∨ («보호조치종료후5년내» w y) ∨ («보건복지부장관인정» w y)))) }
+    act := fun w x => (∀ y : Entity, ((«자립지원대상» w y) ↔ ((«가정위탁보호중» w y) ∨ («시설보호중» w y) ∨ («보호조치종료후□» (.bound .le (.period { years := 5 })) w y) ∨ («보건복지부장관인정» w y)))) }
 
 --| 아동복지법 · L000190.A38_2.P1 · 규범 N1 (obligation)
 --| 3년마다 반복: 기한은 주기 표현으로 별도 처리 필요
@@ -5730,7 +5713,7 @@ def A60.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 아동복지시설장 (x 는 아동복지시설의 장이다)
     subject := fun w (x, e, y, z, c) => ((«시ㆍ도지사» w x) ∨ («시장ㆍ군수ㆍ구청장» w x) ∨ («아동복지시설장» w x))
     --| 조건: 제15조보호조치 (사건 e 는 아동 y 에 대한 제15조제1항제3호~제5호·제5항·제6항의 보호조치), 보호조치비용 (c 는 제15조 보호조치에 필요한 비용 (사건 e 에 관한 것)), 부양의무자 (x 는 아동 y 를 부양할 책임이 있는 사람)
-    cond := fun w (x, e, y, z, c) => ((«제15조보호조치» w e y) ∧ («보호조치비용» w c e) ∧ («부양의무자» w z y))
+    cond := fun w (x, e, y, z, c) => ((«□보호조치» (.ref "L000190.A15") w e y) ∧ («보호조치비용» w c e) ∧ («부양의무자» w z y))
     --| 행위: 징수 (사건 e 에서 주체 x 가 아동 y 의 보호조치 비용을 부양의무자 z 로부터 징수함)
     act := fun w (x, e, y, z, c) => (∃ f : Entity, («징수/5» w f x y z c)) }
 
@@ -5947,7 +5930,7 @@ def A68.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 위임상대 (y 는 사건 e 에서 위임을 받는 기관)
     act := fun w (x, e, y, p) => (∃ y : Entity, ((«위임상대» w e y) ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e p))
     --| 면제: -
-    exempt := fun w (x, e, y, p) => ¬ (∃ z : Entity, (((«제26조권한» w z) ∨ («제29조의4권한» w z) ∨ («제29조의5권한» w z) ∨ («제75조권한» w z)) ∧ Sym.«대상» w e z)) }
+    exempt := fun w (x, e, y, p) => ¬ (∃ z : Entity, (((«□권한» (.ref "L000190.A26") w z) ∨ («□권한» (.ref "L000190.A29_4") w z) ∨ («□권한» (.ref "L000190.A29_5") w z) ∨ («□권한» (.ref "L000190.A75") w z)) ∧ Sym.«대상» w e z)) }
 
 --| 아동복지법 · L000190.A68.P2 · 규범 N2 (permission)
 --| 위탁상대는 제10조의2 보장원 및 아동복지 관련 법인·단체·시설
@@ -5981,7 +5964,7 @@ def A71.N1 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, i) => («사람» w x)
     --| 조건: 제17조위반 (사람 x 가 행위 i 로 제17조 금지행위를 한다)
-    cond := fun w (x, i) => («제17조위반» w x i)
+    cond := fun w (x, i) => («□위반» (.ref "L000190.A17") w x i)
     --| 행위: 처벌 (x 를 형벌 y 로 처한다)
     act := fun w (x, i) => («처벌» w x i) }
 
@@ -5993,9 +5976,9 @@ def A71.N2 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, i) => («사람» w x)
     --| 조건: 아동매매 (사건 e 에서 x 가 아동 y 를 매매하는 행위), 제17조위반 (사람 x 가 행위 i 로 제17조 금지행위를 한다)
-    cond := fun w (x, i) => ((«아동매매/1» w i) ∧ («제17조위반» w x i))
+    cond := fun w (x, i) => ((«아동매매/1» w i) ∧ («□위반» (.ref "L000190.A17") w x i))
     --| 행위: 처벌 (x 를 형벌 y 로 처한다), 징역10년이하 (10년 이하의 징역)
-    act := fun w (x, i) => (∃ auto34 : Entity, ((«징역10년이하» w auto34) ∧ («처벌» w x auto34)))
+    act := fun w (x, i) => (∃ auto34 : Entity, ((«징역□» (.bound .le (.period { years := 10 })) w auto34) ∧ («처벌» w x auto34)))
     --| 면제: 제외대상 (아동ㆍ청소년의 성보호에 관한 법률 제12조 적용 대상)
     exempt := fun w (x, i) => («제외대상» w i) }
 
@@ -6007,9 +5990,9 @@ def A71.N3 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, i) => («사람» w x)
     --| 조건: 아동성학대 (아동에게 성적 학대행위를 하는 행위), 제17조위반 (사람 x 가 행위 i 로 제17조 금지행위를 한다)
-    cond := fun w (x, i) => ((«아동성학대» w i) ∧ («제17조위반» w x i))
+    cond := fun w (x, i) => ((«아동성학대» w i) ∧ («□위반» (.ref "L000190.A17") w x i))
     --| 행위: 처벌 (x 를 형벌 y 로 처한다), 징역10년이하벌금1억 (10년 이하의 징역 또는 1억원 이하의 벌금)
-    act := fun w (x, i) => (∃ auto35 : Entity, ((«징역10년이하벌금1억» w auto35) ∧ («처벌» w x auto35))) }
+    act := fun w (x, i) => (∃ auto35 : Entity, ((«징역□벌금□» (.bound .le (.period { years := 10 })) (.money 100000000) w auto35) ∧ («처벌» w x auto35))) }
 
 --| 아동복지법 · L000190.A71.P1.I2 · 규범 N4 (obligation)
 --| 제3호부터 제8호; 제5호 중 가정폭력 노출은 가정폭력범죄의 처벌 등에 관한 특례법 제2조제4호 가정폭력행위자에 한정
@@ -6019,9 +6002,9 @@ def A71.N4 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, i) => («사람» w x)
     --| 조건: 아동신체학대 (아동의 신체에 손상을 주는 학대행위), 아동정서학대 (아동의 정신건강에 해를 끼치는 학대행위), 제17조위반 (사람 x 가 행위 i 로 제17조 금지행위를 한다)
-    cond := fun w (x, i) => (((«아동신체학대» w i) ∨ («아동정서학대» w i)) ∧ («제17조위반» w x i))
+    cond := fun w (x, i) => (((«아동신체학대» w i) ∨ («아동정서학대» w i)) ∧ («□위반» (.ref "L000190.A17") w x i))
     --| 행위: 처벌 (x 를 형벌 y 로 처한다), 징역5년이하벌금5천만 (5년 이하의 징역 또는 5천만원 이하의 벌금)
-    act := fun w (x, i) => (∃ auto36 : Entity, ((«징역5년이하벌금5천만» w auto36) ∧ («처벌» w x auto36))) }
+    act := fun w (x, i) => (∃ auto36 : Entity, ((«징역□벌금□» (.bound .le (.period { years := 5 })) (.money 50000000) w auto36) ∧ («처벌» w x auto36))) }
 
 --| 아동복지법 · L000190.A71.P1.I3 · 규범 N5 (obligation)
 --| 제10호 또는 제11호
@@ -6031,9 +6014,9 @@ def A71.N5 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, i) => («사람» w x)
     --| 조건: 아동방임 (아동을 유기·방임하는 행위), 제17조위반 (사람 x 가 행위 i 로 제17조 금지행위를 한다)
-    cond := fun w (x, i) => ((«아동방임» w i) ∧ («제17조위반» w x i))
+    cond := fun w (x, i) => ((«아동방임» w i) ∧ («□위반» (.ref "L000190.A17") w x i))
     --| 행위: 처벌 (x 를 형벌 y 로 처한다), 징역3년이하벌금3천만 (3년 이하의 징역 또는 3천만원 이하의 벌금)
-    act := fun w (x, i) => (∃ auto37 : Entity, ((«징역3년이하벌금3천만» w auto37) ∧ («처벌» w x auto37))) }
+    act := fun w (x, i) => (∃ auto37 : Entity, ((«징역□벌금□» (.bound .le (.period { years := 3 })) (.money 30000000) w auto37) ∧ («처벌» w x auto37))) }
 
 --| 아동복지법 · L000190.A71.P1.I4 · 규범 N6 (obligation)
 --| 제9호
@@ -6043,9 +6026,9 @@ def A71.N6 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, i) => («사람» w x)
     --| 조건: 제17조위반 (사람 x 가 행위 i 로 제17조 금지행위를 한다)
-    cond := fun w (x, i) => («제17조위반» w x i)
+    cond := fun w (x, i) => («□위반» (.ref "L000190.A17") w x i)
     --| 행위: 처벌 (x 를 형벌 y 로 처한다), 징역1년이하벌금1천만 (1년 이하의 징역 또는 1천만원 이하의 벌금)
-    act := fun w (x, i) => (∃ auto38 : Entity, ((«징역1년이하벌금1천만» w auto38) ∧ («처벌» w x auto38))) }
+    act := fun w (x, i) => (∃ auto38 : Entity, ((«징역□벌금□» (.bound .le (.period { years := 1 })) (.money 10000000) w auto38) ∧ («처벌» w x auto38))) }
 
 --| 아동복지법 · L000190.A71.P2 · 규범 N7 (obligation)
 --| 제2항 각 호 중 하나에 해당하는 사람
@@ -6057,7 +6040,7 @@ def A71.N7 : NormB (Entity × Entity) :=
     --| 조건: 피해아동관련정보목적외사용 (피해아동관련 정보를 요청 목적 외로 사용·제공·누설하는 행위), 업무비밀누설 (업무상 알게 된 비밀을 누설하거나 목적외 사용하는 행위), 형사사법정보목적외사용 (형사사법정보를 목적 범위 초과하여 사용·제공하는 행위), 직무비밀누설 (직무상 비밀을 누설하거나 목적 외 이용하는 행위)
     cond := fun w (x, i) => ((«피해아동관련정보목적외사용» w i) ∨ («업무비밀누설» w i) ∨ («형사사법정보목적외사용» w i) ∨ («직무비밀누설» w i))
     --| 행위: 처벌 (x 를 형벌 y 로 처한다), 징역3년이하벌금3천만 (3년 이하의 징역 또는 3천만원 이하의 벌금)
-    act := fun w (x, i) => (∃ auto39 : Entity, ((«징역3년이하벌금3천만» w auto39) ∧ («처벌» w x auto39))) }
+    act := fun w (x, i) => (∃ auto39 : Entity, ((«징역□벌금□» (.bound .le (.period { years := 3 })) (.money 30000000) w auto39) ∧ («처벌» w x auto39))) }
 
 --| 아동복지법 · L000190.A71.P3.I1 · 규범 N8 (obligation)
 --| 제51조제2항 권익보호조치 불이행, 정당한 사유 없는 경우
@@ -6069,7 +6052,7 @@ def A71.N8 : NormB (Entity × Entity) :=
     --| 조건: 권익보호조치불이행 (제51조제2항에 따른 권익보호조치를 하지 않는 행위), 정당한사유 (필요하다고 인정하는)
     cond := fun w (x, i) => ((«권익보호조치불이행/2» w x i) ∧ ¬ (OT.evaluative "필요하다고 인정하는" "L000190.A44_2.P3" w i))
     --| 행위: 처벌 (x 를 형벌 y 로 처한다), 징역1년이하벌금1천만 (1년 이하의 징역 또는 1천만원 이하의 벌금)
-    act := fun w (x, i) => (∃ auto40 : Entity, ((«징역1년이하벌금1천만» w auto40) ∧ («처벌» w x auto40))) }
+    act := fun w (x, i) => (∃ auto40 : Entity, ((«징역□벌금□» (.bound .le (.period { years := 1 })) (.money 10000000) w auto40) ∧ («처벌» w x auto40))) }
 
 --| 아동복지법 · L000190.A71.P3.I2 · 규범 N9 (obligation)
 --| 제22조의5제2항 위반
@@ -6081,7 +6064,7 @@ def A71.N9 : NormB (Entity × Entity) :=
     --| 조건: 전문가비밀누설이익 (전문가자문단 업무 비밀을 누설하거나 부당한 이익을 취하는 행위)
     cond := fun w (x, i) => («전문가비밀누설이익/2» w x i)
     --| 행위: 처벌 (x 를 형벌 y 로 처한다), 징역1년이하벌금1천만 (1년 이하의 징역 또는 1천만원 이하의 벌금)
-    act := fun w (x, i) => (∃ auto41 : Entity, ((«징역1년이하벌금1천만» w auto41) ∧ («처벌» w x auto41))) }
+    act := fun w (x, i) => (∃ auto41 : Entity, ((«징역□벌금□» (.bound .le (.period { years := 1 })) (.money 10000000) w auto41) ∧ («처벌» w x auto41))) }
 
 --| 아동복지법 · L000190.A71.P3.I3 · 규범 N10 (obligation)
 --| 제50조제2항 신고 없이 설치
@@ -6093,7 +6076,7 @@ def A71.N10 : NormB (Entity × Entity) :=
     --| 조건: 무신고시설설치 (제50조제2항 신고 없이 아동복지시설을 설치하는 행위)
     cond := fun w (x, i) => («무신고시설설치/2» w x i)
     --| 행위: 처벌 (x 를 형벌 y 로 처한다), 징역1년이하벌금1천만 (1년 이하의 징역 또는 1천만원 이하의 벌금)
-    act := fun w (x, i) => (∃ auto42 : Entity, ((«징역1년이하벌금1천만» w auto42) ∧ («처벌» w x auto42))) }
+    act := fun w (x, i) => (∃ auto42 : Entity, ((«징역□벌금□» (.bound .le (.period { years := 1 })) (.money 10000000) w auto42) ∧ («처벌» w x auto42))) }
 
 --| 아동복지법 · L000190.A71.P3.I4 · 규범 N11 (obligation)
 --| 제54조제1항 관련
@@ -6105,7 +6088,7 @@ def A71.N11 : NormB (Entity × Entity) :=
     --| 조건: 거짓서류자격인정 (거짓 서류로 전문인력 자격을 인정받는 행위)
     cond := fun w (x, i) => («거짓서류자격인정/2» w x i)
     --| 행위: 처벌 (x 를 형벌 y 로 처한다), 징역1년이하벌금1천만 (1년 이하의 징역 또는 1천만원 이하의 벌금)
-    act := fun w (x, i) => (∃ auto43 : Entity, ((«징역1년이하벌금1천만» w auto43) ∧ («처벌» w x auto43))) }
+    act := fun w (x, i) => (∃ auto43 : Entity, ((«징역□벌금□» (.bound .le (.period { years := 1 })) (.money 10000000) w auto43) ∧ («처벌» w x auto43))) }
 
 --| 아동복지법 · L000190.A71.P3.I5 · 규범 N12 (obligation)
 --| 제56조에 따른 명령 위반
@@ -6117,7 +6100,7 @@ def A71.N12 : NormB (Entity × Entity) :=
     --| 조건: 폐쇄명령위반운영 (사업정지·폐쇄명령을 받고도 시설을 운영하는 행위)
     cond := fun w (x, i) => («폐쇄명령위반운영/2» w x i)
     --| 행위: 처벌 (x 를 형벌 y 로 처한다), 징역1년이하벌금1천만 (1년 이하의 징역 또는 1천만원 이하의 벌금)
-    act := fun w (x, i) => (∃ auto44 : Entity, ((«징역1년이하벌금1천만» w auto44) ∧ («처벌» w x auto44))) }
+    act := fun w (x, i) => (∃ auto44 : Entity, ((«징역□벌금□» (.bound .le (.period { years := 1 })) (.money 10000000) w auto44) ∧ («처벌» w x auto44))) }
 
 --| 아동복지법 · L000190.A71.P3.I7 · 규범 N13 (obligation)
 --| 제66조제1항 조사 거부·방해·기피
@@ -6129,7 +6112,7 @@ def A71.N13 : NormB (Entity × Entity) :=
     --| 조건: 조사방해 (제66조제1항 조사를 거부·방해·기피하거나 거짓 답변하는 행위)
     cond := fun w (x, i) => («조사방해/2» w x i)
     --| 행위: 처벌 (x 를 형벌 y 로 처한다), 징역1년이하벌금1천만 (1년 이하의 징역 또는 1천만원 이하의 벌금)
-    act := fun w (x, i) => (∃ auto45 : Entity, ((«징역1년이하벌금1천만» w auto45) ∧ («처벌» w x auto45))) }
+    act := fun w (x, i) => (∃ auto45 : Entity, ((«징역□벌금□» (.bound .le (.period { years := 1 })) (.money 10000000) w auto45) ∧ («처벌» w x auto45))) }
 
 --| 아동복지법 · L000190.A72 · 규범 N1 (declaration)
 --| 상습적 범행의 정의는 원문 '상습적으로' 를 open_texture 로 남김; 가중 비율 2분의 1 은 수량으로 처리

@@ -1,0 +1,31 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "공고횟수2회이상",
+   "owner": "A4.N1",
+   "src": "L001220.A4",
+   "status": "typed",
+   "stem": "공고횟수□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -25,13 +25,13 @@ opaque Jiwon3 : World → Entity → Entity → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
 opaque Hwakdae : World → Entity → Prop
 
+opaque QChincheokincheokinabaeujaieotdeonja : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeokdalseong : World → Entity → Prop
 
 opaque Baeuja : World → Entity → Entity → Prop
 
 opaque Incheok : World → Entity → Entity → Prop
-
-opaque T8choninaechincheokincheokinabaeujaieotdeonja : World → Entity → Prop
 
 opaque Heuteojim : World → Entity → Prop
 
@@ -343,7 +343,7 @@ def A2.N1 : NormB (Unit) :=
     kind := .declaration
     subject := fun w () => True
     cond := fun w () => True
-    act := fun w () => (∀ x : Entity, ((Nambukisangajok w x) ↔ ((T8choninaechincheokincheokinabaeujaieotdeonja w x) ∧ (Heuteojim w x)))) }
+    act := fun w () => (∀ x : Entity, ((Nambukisangajok w x) ↔ ((QChincheokincheokinabaeujaieotdeonja (.bound .le (.count 8 "촌")) w x) ∧ (Heuteojim w x)))) }
 
 def A2.N2 : NormB (Unit) :=
   { src := "L010938.A2.I1"
@@ -641,7 +641,8 @@ def A17 : SanctionB :=
     subject := fun w x => (Yujeonjageomsajongsaja w x)
     trigger := fun w x => (∃ e : Entity, (∃ c : Entity, ((Gaeinjeongbodeungbimil w c) ∧ (Bimilnuseol w e x) ∧ Sym.Object w e c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 def A14.N1 : Deeming :=
   { src := "L010938.A14"

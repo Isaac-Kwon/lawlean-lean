@@ -52,7 +52,6 @@ opaque «국민건강증진/1» : World → Entity → Prop
 opaque «국민예방필요정보» : World → Entity → Prop
 opaque «근거» : World → Entity → Entity → Prop
 opaque «근로자» : World → Entity → Prop
-opaque «기간30일이상» : World → Entity → Entity → Prop
 opaque «기관단체» : World → Entity → Prop
 opaque «기본계획수립» : World → Entity → Prop
 opaque «내성균관리» : World → Entity → Prop
@@ -128,7 +127,6 @@ opaque «알림대상감염병» : World → Entity → Prop
 opaque «업무집행» : World → Entity → Prop
 opaque «역학조사거부방해회피/1» : World → Entity → Prop
 opaque «역학조사관임명/1» : World → Entity → Prop
-opaque «연1회이상/1» : World → Entity → Prop
 opaque «연구개발사업추진/3» : World → Entity → Entity → Entity → Prop
 opaque «영업/1» : World → Entity → Prop
 opaque «영업신고» : World → Entity → Prop
@@ -182,13 +180,6 @@ opaque «정보시스템연계» : World → Entity → Prop
 opaque «정보제외» : World → Entity → Prop
 opaque «정정» : World → Entity → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제12조제1항제2호해당자» : World → Entity → Prop
-opaque «제1항이용» : World → Entity → Prop
-opaque «제23조의4제1항» : World → Entity → Prop
-opaque «제23조의4제2항» : World → Entity → Prop
-opaque «제51조제4항단서» : World → Entity → Prop
-opaque «제60조의2제3항제2호» : World → Entity → Prop
-opaque «제60조의2제3항제3호» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제공요청/1» : World → Entity → Prop
 opaque «제공요청받음» : World → Entity → Entity → Prop
@@ -243,6 +234,31 @@ opaque «협조요청/4» : World → Entity → Entity → Entity → Entity �
 opaque «확인/1» : World → Entity → Prop
 opaque «환자» : World → Entity → Prop
 opaque «회계» : World → Entity → Prop
+
+opaque «□단서» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□이용» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «□해당자» : Quantity.Value → World → Entity → Prop
+opaque «□후단» : Quantity.Value → World → Entity → Prop
+opaque «결정기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
+
+opaque «제2호» : World → Entity → Prop
+
+opaque «제2호의2» : World → Entity → Prop
+
+opaque «제1호» : World → Entity → Prop
+
+opaque «제6호» : World → Entity → Prop
+
+opaque «제8호» : World → Entity → Prop
+
+opaque «제10호» : World → Entity → Prop
+
+opaque «제11호» : World → Entity → Prop
+
+opaque «제5호위반» : World → Entity → Prop
 
 opaque «위해» : World → Entity → Prop
 
@@ -309,8 +325,6 @@ opaque «방역협조» : World → Entity → Entity → Prop
 opaque «예방관리활동» : World → Entity → Entity → Prop
 
 opaque «기본계획» : World → Entity → Prop
-
-opaque «주기5년» : World → Entity → Prop
 
 opaque «기본목표추진방향» : World → Entity → Prop
 
@@ -1389,8 +1403,6 @@ opaque «오물처리명령» : World → Entity → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
 
-opaque «제12조해당자» : World → Entity → Prop
-
 opaque «발생» : World → Entity → Entity → Prop
 
 opaque «오염의심» : World → Entity → Entity → Prop
@@ -1404,28 +1416,6 @@ def «필요조치사항».delegated : Delegated Unit :=
   { src := "L001792.A48.P2", instrument := "보건복지부령", what := "제1항에 따른 소독 등의 조치에 관하여 필요한 사항" }
 
 opaque «감염병예방» : World → Entity → Prop
-
-opaque «제2호» : World → Entity → Prop
-
-opaque «제2호의2» : World → Entity → Prop
-
-opaque «제2호의3» : World → Entity → Prop
-
-opaque «제2호의4» : World → Entity → Prop
-
-opaque «제12호» : World → Entity → Prop
-
-opaque «제12호의2» : World → Entity → Prop
-
-opaque «제1호» : World → Entity → Prop
-
-opaque «제6호» : World → Entity → Prop
-
-opaque «제8호» : World → Entity → Prop
-
-opaque «제10호» : World → Entity → Prop
-
-opaque «제11호» : World → Entity → Prop
 
 opaque «식수공급» : World → Entity → Entity → Prop
 
@@ -1604,8 +1594,6 @@ opaque «위반사항» : World → Entity → Entity → Prop
 opaque «영업정지명령» : World → Entity → Entity → Prop
 
 opaque «위반사유» : World → Entity → Prop
-
-opaque «제5호위반» : World → Entity → Prop
 
 opaque «영업정지중소독업» : World → Entity → Prop
 
@@ -2066,8 +2054,6 @@ opaque «징역» : World → Entity → Prop
 
 opaque «위반한다» : World → Entity → Entity → Prop
 
-opaque «제18조의4제4항» : World → Entity → Prop
-
 opaque «자료제출요구» : World → Entity → Entity → Prop
 
 opaque «거부방해회피» : World → Entity → Entity → Prop
@@ -2078,13 +2064,9 @@ opaque «고의누락은폐» : World → Entity → Entity → Prop
 
 opaque «고위험병원체취급시킴» : World → Entity → Entity → Prop
 
-opaque «제76조의2제1항» : World → Entity → Prop
-
 opaque «요청거부거짓자료제공» : World → Entity → Entity → Prop
 
 opaque «의료기관약국법인단체개인» : World → Entity → Prop
-
-opaque «제76조의2제2항후단» : World → Entity → Prop
 
 opaque «경찰관서요청거부거짓자료» : World → Entity → Entity → Prop
 
@@ -2125,8 +2107,6 @@ opaque «자료제공요청불응» : World → Entity → Prop
 opaque «검사질문거부방해기피» : World → Entity → Prop
 
 opaque «단체다중위력범행» : World → Entity → Prop
-
-opaque «제79조1호죄» : World → Entity → Prop
 
 opaque «중과실전파» : World → Entity → Entity → Prop
 
@@ -2389,7 +2369,7 @@ def A7.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 수립 (x 가 c 를 수립한다), 기본계획 (x 는 감염병 예방 및 관리에 관한 기본계획), 협의 (e 는 x 와 y 사이의 협의 사건), 보건복지부장관 (x 는 보건복지부장관), 주기5년 (사건 e 가 5년마다 반복되는 주기로 이루어짐)
-    act := fun w x => (∃ e p : Entity, ((«수립» w e p) ∧ Sym.«행위자» w e x ∧ («기본계획» w p) ∧ (∃ auto1 : Entity, ((«보건복지부장관» w auto1) ∧ («협의/3» w e x auto1))) ∧ («주기5년» w e))) }
+    act := fun w x => (∃ e p : Entity, ((«수립» w e p) ∧ Sym.«행위자» w e x ∧ («기본계획» w p) ∧ (∃ auto1 : Entity, ((«보건복지부장관» w auto1) ∧ («협의/3» w e x auto1))) ∧ («주기□» (.period { years := 5 }) w e))) }
 
 --| 감염병의 예방 및 관리에 관한 법률 · L001792.A7.P2.I1 · 규범 N2 (obligation)
 def A7.N2 : NormB (Entity × Entity) :=
@@ -3620,7 +3600,7 @@ def A18_5.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, c, e) => (∃ b : Entity, ((«국가기관의» w b) ∧ («장» w x b)))
     --| 조건: 소속공무원직원 (x 는 국가기관 또는 지방자치단체의 소속 공무원 및 직원 등), 감염병교육 (x 는 감염병의 예방·관리 및 위기 대응을 위한 교육), 연1회이상 (연 1회 이상)
-    cond := fun w (x, y, c, e) => ((«소속공무원직원» w y) ∧ («감염병교육» w c) ∧ («연1회이상/1» w e))
+    cond := fun w (x, y, c, e) => ((«소속공무원직원» w y) ∧ («감염병교육» w c) ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))
     --| 행위: -
     act := fun w (x, y, c, e) => ((«실시» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c) }
 
@@ -4986,7 +4966,7 @@ def A48.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001792.A48.P1"
     kind := .obligation
     --| 주체: 부대장 (x 는 소속 부대장), 제12조해당자 (x 는 제12조제1항 각 호의 어느 하나에 해당하는 사람)
-    subject := fun w (x, i, e, y) => ((«부대장» w x) ∨ («제12조해당자» w x))
+    subject := fun w (x, i, e, y) => ((«부대장» w x) ∨ («□해당자» (.ref "L001792.A12") w x))
     --| 조건: 장소 (x 는 장소), 감염병환자등 (x 는 감염병환자 또는 감염병환자로 의심되는 사람), 발생 (사건 e 로 개체 x 가 발생함), 감염병병원체 (x 는 감염병병원체), 오염의심 (개체 y 가 병원체에 오염되었다고 의심되는 장소 x)
     cond := fun w (x, i, e, y) => (((«장소» w y) ∧ (∃ w' : Entity, ((«감염병환자등» w w') ∧ («발생» w w' y)))) ∨ (∃ b : Entity, ((«감염병병원체» w b) ∧ («오염의심» w y b))))
     --| 행위: 소독조치 (사건 e 로 장소 y 에 대해 소독이나 그 밖의 필요한 조치를 함), 지시 (x 가 의사·한의사·관계공무원의 지시에 따름)
@@ -5014,7 +4994,7 @@ def A49.N2 : NormB (Entity × Entity) :=
     --| 조건: 감염병예방 (x 는 감염병을 예방하기 위한 것)
     cond := fun w (x, c) => («감염병예방» w c)
     --| 행위: 조치 (x 는 필요한 조치이다), 제2호 (d 는 제49조제1항제2호 조치(집합 제한·금지)), 제2호의2 (d 는 제49조제1항제2호의2 조치(방역지침 준수 명령)), 제2호의3 (d 는 제49조제1항제2호의3 조치), 제2호의4 (d 는 제49조제1항제2호의4 조치), 제12호 (d 는 제49조제1항제12호 조치(의료인 동원)), 제12호의2 (d 는 제49조제1항제12호의2 조치(시설 동원))
-    act := fun w (x, c) => (∃ d : Entity, ((OT.evaluative "필요한 조치" "L001792" w d) ∧ Sym.«행위자» w d x ∧ ((«제2호» w d) ∨ («제2호의2» w d) ∨ («제2호의3» w d) ∨ («제2호의4» w d) ∨ («제12호» w d) ∨ («제12호의2» w d)))) }
+    act := fun w (x, c) => (∃ d : Entity, ((OT.evaluative "필요한 조치" "L001792" w d) ∧ Sym.«행위자» w d x ∧ ((Quantity.denotes w d (.ref "L001792.A49.P1.I2")) ∨ (Quantity.denotes w d (.ref "L001792.A49.P1.I2_2")) ∨ (Quantity.denotes w d (.ref "L001792.A49.P1.I2_3")) ∨ (Quantity.denotes w d (.ref "L001792.A49.P1.I2_4")) ∨ (Quantity.denotes w d (.ref "L001792.A49.P1.I12")) ∨ (Quantity.denotes w d (.ref "L001792.A49.P1.I12_2"))))) }
 
 --| 감염병의 예방 및 관리에 관한 법률 · L001792.A49.P2 · 규범 N3 (obligation)
 --| 식수 사용금지 조치는 제1항제8호·제10호 조치를 가리킴
@@ -5159,7 +5139,7 @@ def A50.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001792.A50.P1"
     kind := .obligation
     --| 주체: 부대장 (x 는 소속 부대장)
-    subject := fun w (x, y, e) => ((«부대장» w x) ∨ («제12조제1항제2호해당자» w x))
+    subject := fun w (x, y, e) => ((«부대장» w x) ∨ («□해당자» (.ref "L001792.A12.P1.I2") w x))
     --| 조건: 감염병환자등발생우려 (x 에 감염병환자등이 발생하였거나 발생할 우려가 있다), 장소 (x 는 장소)
     cond := fun w (x, y, e) => ((«감염병환자등발생우려» w x) ∧ («장소» w y))
     --| 행위: 소독및조치 (사건 e 는 장소·대상 y 에 대한 소독이나 그 밖에 필요한 조치를 함)
@@ -5171,7 +5151,7 @@ def A50.N2 : NormB (Entity × Entity) :=
   { src := "L001792.A50.P1"
     kind := .obligation
     --| 주체: 부대장 (x 는 소속 부대장)
-    subject := fun w (x, e) => ((«부대장» w x) ∨ («제12조제1항제2호해당자» w x))
+    subject := fun w (x, e) => ((«부대장» w x) ∨ («□해당자» (.ref "L001792.A12.P1.I2") w x))
     --| 조건: 감염병환자등발생우려 (x 에 감염병환자등이 발생하였거나 발생할 우려가 있다)
     cond := fun w (x, e) => («감염병환자등발생우려» w x)
     --| 행위: 추가예방조치 (사건 e 는 특별자치시장·특별자치도지사·시장·군수·구청장과 협의하여 감염병 예방에 필요한 추가 조치를 함)
@@ -5251,7 +5231,7 @@ def A52.N1 : NormB (Entity × Entity) :=
     --| 행위: 소독업신고 (x 가 소독업을 하려고 기관 y 에 신고함), 시설장비인력갖춤
     act := fun w (x, i) => (∃ e r : Entity, ((«소독업신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e r ∧ Sym.«내용» w e i ∧ («시설장비인력갖춤» w i)))
     --| 면제: -
-    exempt := fun w (x, i) => ((«주택관리업자» w x) ∧ («제51조제4항단서» w x)) }
+    exempt := fun w (x, i) => ((«주택관리업자» w x) ∧ («□단서» (.ref "L001792.A51.P4") w x)) }
 
 --| 감염병의 예방 및 관리에 관한 법률 · L001792.A52.P1 · 규범 N2 (declaration)
 --| 변경 신고도 같다는 준용적 선언 (의무 효과 동일)
@@ -5369,7 +5349,7 @@ def A53.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소독업자 (x 는 소독업자 (이 법 제52조제3항 정의))
     subject := fun w (x, i, e) => («소독업자» w x)
     --| 조건: 영업 (x 는 상인 y 의 영업), 휴업 (x 가 영업 i 를 30일 이상 휴업함), 폐업 (x 가 영업 i 를 폐업함)
-    cond := fun w (x, i, e) => ((«영업/1» w i) ∧ («영위» w x i) ∧ (((«휴업» w x i) ∧ («기간30일이상» w x i)) ∨ («폐업» w x i)))
+    cond := fun w (x, i, e) => ((«영업/1» w i) ∧ («영위» w x i) ∧ (((«휴업» w x i) ∧ (Quantity.span .ge ({ days := 30 }) w x i)) ∨ («폐업» w x i)))
     --| 행위: 신고 (e 는 신고 사건), 시군구장 (x 는 시장ㆍ군수ㆍ구청장)
     act := fun w (x, i, e) => (∃ y : Entity, (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«상대방» w e y ∧ («시군구장» w y)))) }
 
@@ -5506,7 +5486,7 @@ def A59.N1 : NormB (Entity × Entity) :=
     --| 행위: 폐쇄명령 (사건 e 로 질병관리청장 x 가 시설 i 의 폐쇄를 명함), 영업정지명령 (주체 x 가 소독업자 y 에 대해 영업정지를 명하는 행위)
     act := fun w (x, y) => (∃ e : Entity, (((«폐쇄명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ (∃ f : Entity, ((«영업정지명령/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y))))
     --| 면제: 제5호위반 (x 는 영업정지기간 중에 소독업을 한 경우 (제59조제1항제5호))
-    exempt := fun w (x, y) => ¬ («제5호위반» w y) }
+    exempt := fun w (x, y) => ¬ («□위반» (.ref "L001792.A59.P1.I5") w y) }
 
 --| 감염병의 예방 및 관리에 관한 법률 · L001792.A59.P2.I1 · 규범 N2 (obligation)
 def A59.N2 : NormB (Entity × Entity) :=
@@ -5602,7 +5582,7 @@ def A60_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 질병관리청장 (x 는 질병관리청장), 시도지사 (x 는 시ㆍ도지사), 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, y, c) => ((«질병관리청장» w x) ∨ («시도지사» w x) ∨ («시장군수구청장» w x))
     --| 조건: 긴급 (감염병이 유입되거나 유행하는 긴급한 경우)
-    cond := fun w (x, y, c) => ((OT.evaluative "감염병이 유입되거나 유행하는 긴급한 경우" "L001792.A60_3.P2" w c) ∧ (∃ z : Entity, (((«제60조의2제3항제2호» w z) ∨ («제60조의2제3항제3호» w z)) ∧ («대상자» w y z))))
+    cond := fun w (x, y, c) => ((OT.evaluative "감염병이 유입되거나 유행하는 긴급한 경우" "L001792.A60_3.P2" w c) ∧ (∃ z : Entity, (((Quantity.denotes w z (.ref "L001792.A60_2.P3.I2")) ∨ (Quantity.denotes w z (.ref "L001792.A60_2.P3.I3"))) ∧ («대상자» w y z))))
     --| 행위: 방역관임명 (사건 e 는 기관 x 가 자 y 를 기간을 정하여 방역관으로 임명하는 행위), 방역업무 (x 는 감염병 방역에 관한 업무)
     act := fun w (x, y, c) => (∃ e : Entity, ((«방역관임명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («방역업무» w y))) }
 
@@ -5613,7 +5593,7 @@ def A60_3.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 질병관리청장 (x 는 질병관리청장), 시도지사 (x 는 시ㆍ도지사), 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, y, c) => ((«질병관리청장» w x) ∨ («시도지사» w x) ∨ («시장군수구청장» w x))
     --| 조건: 역학조사인력부족 (역학조사인력이 부족한 경우)
-    cond := fun w (x, y, c) => ((OT.evaluative "역학조사인력이 부족한 경우" "L001792.A60_3.P3" w c) ∧ (∃ z : Entity, (((«제60조의2제3항제2호» w z) ∨ («제60조의2제3항제3호» w z)) ∧ («대상자» w y z))))
+    cond := fun w (x, y, c) => ((OT.evaluative "역학조사인력이 부족한 경우" "L001792.A60_3.P3" w c) ∧ (∃ z : Entity, (((Quantity.denotes w z (.ref "L001792.A60_2.P3.I2")) ∨ (Quantity.denotes w z (.ref "L001792.A60_2.P3.I3"))) ∧ («대상자» w y z))))
     --| 행위: 역학조사관임명 (사건 e 는 기관 x 가 자 y 를 기간을 정하여 역학조사관으로 임명하는 행위), 역학조사직무 (x 는 역학조사에 관한 직무)
     act := fun w (x, y, c) => (∃ e : Entity, ((«역학조사관임명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («역학조사직무» w y))) }
 
@@ -6127,7 +6107,7 @@ def A71.N3 : NormB (Entity × Entity) :=
     --| 조건: 보상청구 (x 는 제71조에 따른 보상의 청구)
     cond := fun w (x, a) => («보상청구» w a)
     --| 행위: 보상결정 (질병관리청장 x 가 보상청구 a 에 대해 피해 해당 여부를 결정한다), 결정기한120일 (보상청구가 있은 날부터 120일 이내)
-    act := fun w (x, a) => (∃ e : Entity, ((«보상결정» w e x) ∧ (Sym.evaluative2 "보상청구가 있은 날부터 120일 이내" "L001792.A71.P3" w e a))) }
+    act := fun w (x, a) => (∃ e : Entity, ((«보상결정» w e x) ∧ («결정기한□» (.period { days := 120 }) w e a))) }
 
 --| 감염병의 예방 및 관리에 관한 법률 · L001792.A71.P3 · 규범 N4 (obligation)
 def A71.N4 : NormB (Entity × Entity) :=
@@ -6399,7 +6379,7 @@ def A76_4.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 질병관리청장 (x 는 질병관리청장)
     subject := fun w (x, i, a) => («질병관리청장» w x)
     --| 조건: -
-    cond := fun w (x, i, a) => ((«개인정보» w i) ∧ («이용» w x i) ∧ («제1항이용» w a) ∧ Sym.«행위자» w a x)
+    cond := fun w (x, i, a) => ((«개인정보» w i) ∧ («이용» w x i) ∧ («□이용» (.ref "L001792.A76_4.P1") w a) ∧ Sym.«행위자» w a x)
     --| 행위: -
     act := fun w (x, i, a) => (∃ e : Entity, ((«가명처리» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 긴급조치시간여유없음 (긴급한 조치가 필요하여 가명처리를 할 시간적 여유가 없는 경우), 원활업무곤란 (가명처리한 개인정보로는 원활한 업무 수행이 어려운 경우)
@@ -6413,7 +6393,7 @@ def A76_4.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: 질병관리청장 (x 는 질병관리청장)
     subject := fun w (x, i, e) => («질병관리청장» w x)
     --| 조건: -
-    cond := fun w (x, i, e) => ((«개인정보» w i) ∧ («이용» w x i) ∧ («제1항이용» w e))
+    cond := fun w (x, i, e) => ((«개인정보» w i) ∧ («이용» w x i) ∧ («□이용» (.ref "L001792.A76_4.P1") w e))
     --| 행위: 관보게재 (사건 e 는 개인정보 이용의 근거·목적·범위를 관보 또는 홈페이지에 게재함)
     act := fun w (x, i, e) => (∃ g : Entity, ((«관보게재» w g i) ∧ Sym.«행위자» w g x))
     --| 면제: -
@@ -6438,7 +6418,7 @@ def A79_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, i, k) => («사람» w x)
     --| 조건: 자료제출요구 (x 가 y 에게 자료제출을 요구함), 제18조의4제4항 (x 는 제18조의4제4항 의무 규정)
-    cond := fun w (x, i, k) => ((«자료제출요구» w i x) ∧ («제18조의4제4항» w x))
+    cond := fun w (x, i, k) => ((«자료제출요구» w i x) ∧ (Quantity.denotes w x (.ref "L001792.A18_4.P4")))
     --| 행위: 거부방해회피 (x 가 요구 y 를 거부·방해·회피함), 거짓자료제출 (x 가 거짓 자료 y 를 제출함), 고의누락은폐 (x 가 사실 y 를 고의로 누락·은폐함)
     act := fun w (x, i, k) => ((«거부방해회피» w x i) ∨ («거짓자료제출» w x i) ∨ («고의누락은폐» w x i)) }
 
@@ -6449,7 +6429,7 @@ def A79_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, i) => («사람» w x)
     --| 조건: 고위험병원체 (x 는 생물테러 목적 이용 또는 유출 시 국민 건강에 심각한 위험을 초래할 수 있는 감염병병원체로서 보건복지부령으로 정하는 것)
-    cond := fun w (x, i) => ((«고위험병원체» w i) ∧ («제23조의4제1항» w x))
+    cond := fun w (x, i) => ((«고위험병원체» w i) ∧ (Quantity.denotes w x (.ref "L001792.A23_4.P1")))
     --| 행위: 고위험병원체취급 (x 가 개체 i 인 고위험병원체를 취급한다)
     act := fun w (x, i) => («고위험병원체취급» w x i) }
 
@@ -6460,7 +6440,7 @@ def A79_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, y, i) => («사람» w x)
     --| 조건: 고위험병원체 (x 는 생물테러 목적 이용 또는 유출 시 국민 건강에 심각한 위험을 초래할 수 있는 감염병병원체로서 보건복지부령으로 정하는 것)
-    cond := fun w (x, y, i) => ((«고위험병원체» w i) ∧ («제23조의4제2항» w x))
+    cond := fun w (x, y, i) => ((«고위험병원체» w i) ∧ (Quantity.denotes w x (.ref "L001792.A23_4.P2")))
     --| 행위: 고위험병원체취급시킴 (x 가 y 에게 고위험병원체를 취급하게 함)
     act := fun w (x, y, i) => («고위험병원체취급시킴/3» w x y i) }
 
@@ -6471,7 +6451,7 @@ def A79_2.N4 : NormB (Entity × Entity) :=
     --| 주체: 의료기관약국법인단체개인 (x 는 의료기관·약국·법인·단체·개인 중 하나)
     subject := fun w (x, i) => («의료기관약국법인단체개인» w x)
     --| 조건: 제76조의2제1항 (x 는 제76조의2제1항 의무 규정)
-    cond := fun w (x, i) => («제76조의2제1항» w x)
+    cond := fun w (x, i) => (Quantity.denotes w x (.ref "L001792.A76_2.P1"))
     --| 행위: 요청거부거짓자료제공 (x 가 요청 y 를 거부하거나 거짓자료를 제공함)
     act := fun w (x, i) => («요청거부거짓자료제공» w x i) }
 
@@ -6482,7 +6462,7 @@ def A79_2.N5 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, i) => («사람» w x)
     --| 조건: 제76조의2제2항후단 (x 는 제76조의2제2항 후단 의무 규정)
-    cond := fun w (x, i) => («제76조의2제2항후단» w x)
+    cond := fun w (x, i) => («□후단» (.ref "L001792.A76_2.P2") w x)
     --| 행위: 경찰관서요청거부거짓자료 (x 가 경찰관서장 요청 y 를 거부하거나 거짓자료를 제공함)
     act := fun w (x, i) => («경찰관서요청거부거짓자료» w x i) }
 
@@ -6493,7 +6473,7 @@ def A81_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 단체다중위력범행 (x 는 단체나 다중의 위력을 통하여 조직적·계획적으로 죄를 범한 자)
     subject := fun w (x, e) => («단체다중위력범행» w x)
     --| 조건: 제79조1호죄 (x 는 제79조제1호의 죄를 범한 행위)
-    cond := fun w (x, e) => («제79조1호죄» w x)
+    cond := fun w (x, e) => («□죄» (.ref "L001792.A79.I1") w x)
     --| 행위: 형가중 (사건 e 는 죄 x 에 정해진 형을 2분의 1까지 가중하는 처분)
     act := fun w (x, e) => (∃ c : Entity, ((«형가중» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -6540,7 +6520,8 @@ def A81.I3 : SanctionB :=
     --| 부과 요건: 신고를게을리 (x 는 제12조제1항에 따른 신고를 게을리한 자)
     trigger := fun w x => («신고를게을리» w x)
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 감염병의 예방 및 관리에 관한 법률 · L001792.A81.I4 · 벌금 (필수, 법원)
 def A81.I4 : SanctionB :=
@@ -6550,7 +6531,8 @@ def A81.I4 : SanctionB :=
     --| 부과 요건: 신고하지않도록함 (x 는 세대주·관리인 등으로 하여금 제12조제1항 신고를 하지 아니하도록 한 자)
     trigger := fun w x => («신고하지않도록함» w x)
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 감염병의 예방 및 관리에 관한 법률 · L001792.A81.I6 · 벌금 (필수, 법원)
 def A81.I6 : SanctionB :=
@@ -6560,7 +6542,8 @@ def A81.I6 : SanctionB :=
     --| 부과 요건: 해부명령거부 (x 는 제20조에 따른 해부명령을 거부한 자)
     trigger := fun w x => («해부명령거부» w x)
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 감염병의 예방 및 관리에 관한 법률 · L001792.A81.I9 · 벌금 (필수, 법원)
 def A81.I9 : SanctionB :=
@@ -6570,7 +6553,8 @@ def A81.I9 : SanctionB :=
     --| 부과 요건: 건강진단미수검 (x 가 건강진단대상자 i 로서 건강진단을 받지 아니함)
     trigger := fun w x => (∃ i y : Entity, («건강진단미수검» w y i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 감염병의 예방 및 관리에 관한 법률 · L001792.A81.I10 · 벌금 (필수, 법원)
 def A81.I10 : SanctionB :=
@@ -6580,7 +6564,8 @@ def A81.I10 : SanctionB :=
     --| 부과 요건: 건강진단거부기피 (x 는 제46조 또는 제49조제1항제3호에 따른 건강진단을 거부하거나 기피한 자)
     trigger := fun w x => («건강진단거부기피» w x)
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 감염병의 예방 및 관리에 관한 법률 · L001792.A81.I11 · 벌금 (필수, 법원)
 def A81.I11 : SanctionB :=
@@ -6590,7 +6575,8 @@ def A81.I11 : SanctionB :=
     --| 부과 요건: 자료제공요청불응 (x 는 정당한 사유 없이 제74조의2제1항 자료 제공 요청에 따르지 아니하거나 거짓 자료를 제공한 자), 검사질문거부방해기피 (x 는 검사나 질문을 거부·방해 또는 기피한 자)
     trigger := fun w x => ((«자료제공요청불응» w x) ∨ («검사질문거부방해기피» w x))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 감염병의 예방 및 관리에 관한 법률 · L001792 · 간주 «소독업신고취소»
 def A52.P3 : Deeming :=

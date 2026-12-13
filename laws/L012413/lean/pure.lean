@@ -37,7 +37,6 @@ opaque Injeong : World → Entity → Prop
 opaque Inji3 : World → Entity → Entity → Entity → Prop
 opaque Jaejeongjiwon1 : World → Entity → Prop
 opaque Jeonmunuisuryeon : World → Entity → Prop
-opaque Je2ho : World → Entity → Prop
 opaque Josageomsa : World → Entity → Prop
 opaque Junsu3 : World → Entity → Entity → Entity → Prop
 opaque Jeungpyojesi1 : World → Entity → Prop
@@ -50,6 +49,8 @@ opaque Haedangsayu : World → Entity → Prop
 opaque Hyujiksincheong1 : World → Entity → Prop
 opaque Hyujikjongryo1 : World → Entity → Prop
 opaque Hyujikheoyong1 : World → Entity → Prop
+
+opaque ChwisoilrobuteoQGyeonggwa : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
 
@@ -811,7 +812,7 @@ def A12.N3 : NormB (Entity × Entity) :=
   { src := "L012413.A12.P3"
     kind := .prohibition
     subject := fun w (x, a) => (Saram w x)
-    cond := fun w (x, a) => (∃ a : Entity, ((Jijeongchwiso w a x) ∧ (OT.evaluative "지정이 취소된 날부터 3년이 지나지 아니한" "L012413.A12.P3" w a)))
+    cond := fun w (x, a) => (∃ a : Entity, ((Jijeongchwiso w a x) ∧ (ChwisoilrobuteoQGyeonggwa (.period { years := 3 }) w a)))
     act := fun w (x, a) => (∃ e : Entity, ((Jijeong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e x)) }
 
 def A12_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
@@ -820,7 +821,7 @@ def A12_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     subject := fun w (x, i, j, e) => (Bogeonbokjibujanggwan w x)
     cond := fun w (x, i, j, e) => ((Jidojeonmunui w i) ∧ (Sayuhaedang w i j))
     act := fun w (x, i, j, e) => (∃ c : Entity, ((Suryeonhwangyeongpyeonggawiwonhoesimui w e c) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ (Jijeongchwiso w e i)))
-    exempt := fun w (x, i, j, e) => (∃ k : Entity, ((Sayu w k) ∧ (Je2ho w k) ∧ (Sayuhaedang w i k) ∧ (Sayuhaedang w i j) ∧ ¬ (∃ l : Entity, ((Sayuhaedang w i l) ∧ ¬ (Je2ho w l)))))
+    exempt := fun w (x, i, j, e) => (∃ k : Entity, ((Sayu w k) ∧ (Quantity.denotes w k (.ref "L012413.A12_2.P1.I2")) ∧ (Sayuhaedang w i k) ∧ (Sayuhaedang w i j) ∧ ¬ (∃ l : Entity, ((Sayuhaedang w i l) ∧ ¬ (Quantity.denotes w l (.ref "L012413.A12_2.P1.I2"))))))
     alt := fun w (x, i, j, e) => (∃ b : Entity, (Eopmujeongjimyeongryeong w e i b)) }
 
 def A12_2.N2 : NormB (Entity × Entity × Entity) :=

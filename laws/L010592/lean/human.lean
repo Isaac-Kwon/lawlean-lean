@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010592
 open Lawlean Lawlean.Sym
 
-opaque «60개월» : World → Entity → Prop
 opaque «가산금부과/3» : World → Entity → Entity → Entity → Prop
 opaque «각각부과» : World → Entity → Entity → Prop
 opaque «각하결정/3» : World → Entity → Entity → Entity → Prop
@@ -19,7 +18,6 @@ opaque «과태료부과처분/2» : World → Entity → Entity → Prop
 opaque «과태료부과통지» : World → Entity → Entity → Entity → Prop
 opaque «과태료재판절차» : World → Entity → Prop
 opaque «관할법원/1» : World → Entity → Prop
-opaque «기간10일이상» : World → Entity → Prop
 opaque «기간이내» : World → Entity → Prop
 opaque «기간초과» : World → Entity → Entity → Prop
 opaque «납부/1» : World → Entity → Prop
@@ -57,7 +55,6 @@ opaque «작성» : World → Entity → Prop
 opaque «적용» : World → Entity → Prop
 opaque «적용가능» : World → Entity → Entity → Prop
 opaque «정해진과태료» : World → Entity → Entity → Prop
-opaque «제21조제3항통지/3» : World → Entity → Entity → Entity → Prop
 opaque «제공사실통보/1» : World → Entity → Prop
 opaque «종료/2» : World → Entity → Entity → Prop
 opaque «주무관청관할» : World → Entity → Entity → Prop
@@ -80,6 +77,12 @@ opaque «통지/1» : World → Entity → Prop
 opaque «통지/3» : World → Entity → Entity → Entity → Prop
 opaque «통지내용변경/1» : World → Entity → Prop
 opaque «특별규정/2» : World → Entity → Entity → Prop
+
+opaque «□□적용» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□경과전» : Quantity.Value → World → Entity → Prop
+opaque «□배제» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□통지» : Quantity.Value → World → Entity → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -157,10 +160,6 @@ opaque «자기유발» : World → Entity → Entity → Prop
 
 opaque «과태료감경» : World → Entity → Prop
 
-opaque «제1항배제» : World → Entity → Entity → Prop
-
-opaque «제2항배제» : World → Entity → Entity → Prop
-
 opaque «의무» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
@@ -180,8 +179,6 @@ opaque «위반» : World → Entity → Entity → Prop
 opaque «업무관련» : World → Entity → Entity → Prop
 
 opaque «고용주등» : World → Entity → Prop
-
-opaque «제7조제10조적용» : World → Entity → Prop
 
 opaque «각자» : World → Entity → Prop
 
@@ -232,8 +229,6 @@ opaque «시효» : World → Entity → Prop
 opaque «준용» : World → Entity → Entity → Prop
 
 opaque «소멸시효중단정지» : World → Entity → Prop
-
-opaque «국세기본법28조» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -325,8 +320,6 @@ opaque «지정운영사항» : World → Entity → Prop
 def «지정운영사항».delegated : Delegated Unit :=
   { src := "L010592.A17_2.P4", instrument := "대통령령", what := "과태료 납부대행기관의 지정 및 운영, 납부대행 수수료에 관한 사항" }
 
-opaque «제1항에따라신용카드등으로납부» : World → Entity → Entity → Prop
-
 opaque «자진납부» : World → Entity → Entity → Prop
 
 opaque «의견제출기한이내» : World → Entity → Entity → Prop
@@ -368,8 +361,6 @@ opaque «효력상실» : World → Entity → Prop
 opaque «통지받음» : World → Entity → Entity → Prop
 
 opaque «철회» : World → Entity → Entity → Prop
-
-opaque «제21조제3항통지» : World → Entity → Entity → Prop
 
 opaque «서면» : World → Entity → Prop
 
@@ -811,8 +802,6 @@ opaque «신용정보제공가능» : World → Entity → Entity → Prop
 
 opaque «결손처분자료» : World → Entity → Prop
 
-opaque «국세징수법110조준용» : World → Entity → Entity → Prop
-
 opaque «체납결손자료공급» : World → Entity → Entity → Prop
 
 opaque «신용정보집중기관» : World → Entity → Prop
@@ -1064,7 +1053,7 @@ def A10.N3 : NormB (Entity × Entity) :=
     --| 조건: 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐)), 자기유발 (x 는 스스로 심신장애 상태를 일으켜 행위 i 를 하였다)
     cond := fun w (x, i) => ((«행위» w i) ∧ Sym.«행위자» w i x ∧ («자기유발» w x i))
     --| 행위: 제1항배제 (x 에 대해 행위 i 에 제1항을 적용하지 아니한다), 제2항배제 (x 에 대해 행위 i 에 제2항을 적용하지 아니한다)
-    act := fun w (x, i) => ((«제1항배제» w x i) ∧ («제2항배제» w x i)) }
+    act := fun w (x, i) => ((«□배제» (.ref "L010592.A10.P1") w x i) ∧ («□배제» (.ref "L010592.A10.P2") w x i)) }
 
 --| 질서위반행위규제법 · L010592.A11.P1 · 규범 N1 (obligation)
 --| 대리인(y,x) 는 정의 후보 행정절차법 대리인, 여기서는 일반 대리 관계로 해석
@@ -1088,7 +1077,7 @@ def A11.N2 : NormB (Entity × Entity) :=
     --| 조건: 고용주등 (x 는 도로교통법 제56조제1항의 고용주등), 과태료 (x 는 과태료)
     cond := fun w (x, e) => ((«고용주등» w x) ∧ (∃ e : Entity, ((«과태료» w e) ∧ («부과» w e) ∧ Sym.«대상» w e x)))
     --| 행위: 제7조제10조적용 (제7조부터 제10조까지의 규정이 사건 x 에 적용됨)
-    act := fun w (x, e) => ¬ («제7조제10조적용» w e) }
+    act := fun w (x, e) => ¬ («□□적용» (.ref "L010592.A7") (.ref "L010592.A10") w e) }
 
 --| 질서위반행위규제법 · L010592.A12.P2 · 규범 N2 (declaration)
 def A12.N2 : NormB (Entity × Entity) :=
@@ -1221,7 +1210,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 과태료부과대상 (x 는 행정청 y 가 과태료를 부과하고자 하는 질서위반행위의 대상(사건))
     cond := fun w (x, y, a) => («과태료부과대상» w y x)
     --| 행위: 의견제출기간 (e 는 사건 a 에 대해 행정청이 정한 10일 이상의 의견 제출 기간)
-    act := fun w (x, y, a) => (∃ a : Entity, ((«의견제출기간» w a y) ∧ («기간10일이상» w a))) }
+    act := fun w (x, y, a) => (∃ a : Entity, ((«의견제출기간» w a y) ∧ («기간□» (.bound .ge (.period { days := 10 })) w a))) }
 
 --| 질서위반행위규제법 · L010592.A16.P2 · 규범 N4 (permission)
 --| 의견 제출 기한 이내
@@ -1329,7 +1318,7 @@ def A19.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 행정청 (행정청)
     subject := fun w (x, i, a) => («행정청» w x)
     --| 조건: 질서위반행위 (x 는 법률상 의무를 위반하여 과태료를 부과하는 행위), 종료 (절차 p 가 종료됨), 5년경과 (5년이 경과한 경우)
-    cond := fun w (x, i, a) => ((«질서위반행위» w i) ∧ («종료/2» w a i) ∧ (Sym.evaluative2 "5년이 경과한 경우" "L010592.A19.P1" w a i))
+    cond := fun w (x, i, a) => ((«질서위반행위» w i) ∧ («종료/2» w a i) ∧ (Quantity.span .ge ({ years := 5 }) w a i))
     --| 행위: 과태료부과 (a 는 행정청 x 가 사건 e 로 개인 y 에게 과태료를 부과하는 것)
     act := fun w (x, i, a) => ¬ (∃ e c : Entity, ((«과태료부과» w x i) ∧ Sym.«대상» w e i)) }
 
@@ -1341,7 +1330,7 @@ def A19.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 행정청 (행정청)
     subject := fun w (x, k, t) => («행정청» w x)
     --| 조건: 결정 (x 는 결정), 결정확정 (법원 결정 k 가 시점 t 에 확정됨), 1년경과전 (1년이 경과하기 전까지)
-    cond := fun w (x, k, t) => ((«결정» w k) ∧ («결정확정» w t k) ∧ (OT.evaluative "1년이 경과하기 전까지" "L010592.A19.P2" w t))
+    cond := fun w (x, k, t) => ((«결정» w k) ∧ («결정확정» w t k) ∧ («□경과전» (.period { years := 1 }) w t))
     --| 행위: 정정부과 (행정청 x 가 결정 k 에 따라 과태료를 정정하여 부과함), 필요처분 (행정청 x 가 결정 k 에 따라 필요한 처분을 함)
     act := fun w (x, k, t) => (∃ e c : Entity, ((«정정부과» w x k) ∨ («필요처분» w x k))) }
 
@@ -1376,7 +1365,7 @@ def A20.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자), 행정청 (행정청)
     subject := fun w (x, y, e) => ((«당사자/1» w x) ∧ («행정청» w y))
     --| 조건: 이의제기 (x 가 사건 e 로 과태료 부과에 이의를 제기한다), 제21조제3항통지 (행정청이 사건 e 로 x 에게 제21조제3항 통지를 했다)
-    cond := fun w (x, y, e) => ((«이의제기/1» w e) ∧ Sym.«행위자» w e x ∧ ¬ (∃ n : Entity, («제21조제3항통지/3» w n x y)))
+    cond := fun w (x, y, e) => ((«이의제기/1» w e) ∧ Sym.«행위자» w e x ∧ ¬ (∃ n : Entity, («□통지» (.ref "L010592.A21.P3") w n x y)))
     --| 행위: 철회 (x 가 사건 e 로 이의제기를 철회한다), 서면 (e 는 서면으로 이루어졌다)
     act := fun w (x, y, e) => (∃ f : Entity, ((«철회/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«대상» w f e ∧ («서면» w f))) }
 
@@ -1451,7 +1440,7 @@ def A24.N3 : NormB (Entity × Entity) :=
     --| 조건: 중가산금기간 (기간 a 는 중가산금을 가산하여 징수하는 기간이다)
     cond := fun w (x, a) => («중가산금기간/1» w a)
     --| 행위: -
-    act := fun w (x, a) => ¬ (∃ auto5 : Entity, ((«60개월» w auto5) ∧ («기간초과» w a auto5))) }
+    act := fun w (x, a) => ¬ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { months := 60 })) ∧ («기간초과» w a auto5))) }
 
 --| 질서위반행위규제법 · L010592.A24.P3 · 규범 N4 (obligation)
 --| 원문 '이의를 제기하지 아니하고' 는 이의제기 부정으로 표현

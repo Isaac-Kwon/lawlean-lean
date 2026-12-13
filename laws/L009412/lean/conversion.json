@@ -1,16 +1,28 @@
 {
  "entries": [
   {
-   "ident": "T1nyeonisang",
-   "term": "<<1년이상>>"
-  },
-  {
    "ident": "N1N10",
    "term": "<<N1-N10>>"
   },
   {
    "ident": "DelegatedGonggaesigibangbeop",
    "term": "<<delegated_공개시기방법>>"
+  },
+  {
+   "ident": "QGigan",
+   "term": "<<□기간>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHaengwi",
+   "term": "<<□행위>>"
+  },
+  {
+   "ident": "QHaengwi12",
+   "term": "<<□행위/1.2>>"
   },
   {
    "ident": "Gachisangsil",
@@ -461,12 +473,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan25il",
-   "term": "<<기한25일>>"
-  },
-  {
-   "ident": "Gihan7ilinae",
-   "term": "<<기한7일이내>>"
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
   },
   {
    "ident": "Gihangyeonggwamitongji",
@@ -1329,8 +1337,8 @@
    "term": "<<사업>>"
   },
   {
-   "ident": "Saeopgyeonggyebangyeong500mnaesojae",
-   "term": "<<사업경계반경500m내소재>>"
+   "ident": "SaeopgyeonggyebangyeongQSojae",
+   "term": "<<사업경계반경□소재>>"
   },
   {
    "ident": "Saeopmokrok",
@@ -2657,22 +2665,6 @@
    "term": "<<정부>>"
   },
   {
-   "ident": "Je10johaengwi",
-   "term": "<<제10조행위>>"
-  },
-  {
-   "ident": "Je1hangje3hohaedang",
-   "term": "<<제1항제3호해당>>"
-  },
-  {
-   "ident": "Je1hanghaedang",
-   "term": "<<제1항해당>>"
-  },
-  {
-   "ident": "Je47johaengwi",
-   "term": "<<제47조행위>>"
-  },
-  {
    "ident": "Jesi",
    "term": "<<제시>>"
   },
@@ -2857,8 +2849,8 @@
    "term": "<<중단>>"
   },
   {
-   "ident": "Jungdan1nyeonisang",
-   "term": "<<중단1년이상>>"
+   "ident": "JungdanQ",
+   "term": "<<중단□>>"
   },
   {
    "ident": "Jungdaesayu",
@@ -3309,12 +3301,8 @@
    "term": "<<통지기한>>"
   },
   {
-   "ident": "Tongjigihan10il",
-   "term": "<<통지기한10일>>"
-  },
-  {
-   "ident": "Tongjigihan25il",
-   "term": "<<통지기한25일>>"
+   "ident": "TongjigihanQ",
+   "term": "<<통지기한□>>"
   },
   {
    "ident": "Tongjibulneungsayu",

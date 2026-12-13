@@ -9,6 +9,8 @@ open Lawlean Lawlean.Sym
 
 opaque «등록/1» : World → Entity → Prop
 
+opaque «소멸시효□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «법률» : World → Entity → Prop
 
 opaque «통화안정증권» : World → Entity → Prop
@@ -60,8 +62,6 @@ opaque «소» : World → Entity → Prop
 opaque «소멸시효적용» : World → Entity → Prop
 
 opaque «만기상환일경과» : World → Entity → Entity → Prop
-
-opaque «소멸시효3년» : World → Entity → Entity → Prop
 
 opaque «시행사항» : World → Entity → Prop
 
@@ -153,7 +153,7 @@ def A6.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 소멸시효3년 (a 는 만기상환일이 지난 날부터 3년 기간 e)
-    act := fun w x => (∃ e : Entity, ((«소멸시효3년» w e x) ∧ Sym.«대상» w e x ∧ Sym.«내용» w e x)) }
+    act := fun w x => (∃ e : Entity, ((«소멸시효□» (.period { years := 3 }) w e x) ∧ Sym.«대상» w e x ∧ Sym.«내용» w e x)) }
 
 --| 한국은행 통화안정증권법 · L000577.A8 · 규범 N1 (declaration)
 --| 위임 선언: 내용은 금융통화위원회규정으로 정한다

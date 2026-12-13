@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010954
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «4월말» : World → Entity → Prop
 opaque «감독조치/1» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -56,6 +52,9 @@ opaque «포함/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Prop
 opaque «필요/2» : World → Entity → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
+
+opaque «□한정» : Quantity.Value → World → Entity → Prop
+opaque «사업연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
 
@@ -146,8 +145,6 @@ opaque «궐위» : World → Entity → Entity → Prop
 opaque «새선임» : World → Entity → Entity → Prop
 
 opaque «임기개시» : World → Entity → Entity → Prop
-
-opaque «1회한정» : World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -631,9 +628,9 @@ def A8.N1 : NormB (Entity × Entity) :=
     --| 주체: 원장 (국립중앙의료원장)
     subject := fun w (x, t) => («원장» w x)
     --| 조건: 임기 (x 의 임기 y)
-    cond := fun w (x, t) => ((«임기» w x t) ∧ (∃ auto2 : Entity, ((«3년» w auto2) ∧ («기간» w t auto2))))
+    cond := fun w (x, t) => ((«임기» w x t) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 3 })) ∧ («기간» w t auto2))))
     --| 행위: 연임 (x 가 임기 y 를 연임함)
-    act := fun w (x, t) => ((«연임» w x t) ∧ (∃ auto3 : Entity, ((«1년» w auto3) ∧ («단위» w t auto3)))) }
+    act := fun w (x, t) => ((«연임» w x t) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 1 })) ∧ («단위» w t auto3)))) }
 
 --| 국립중앙의료원의 설립 및 운영에 관한 법률 · L010954.A8.P2 · 규범 N2 (permission)
 --| 2년 임기, 1년 단위 연임 허용
@@ -643,9 +640,9 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 주체: 이사직 (이사)
     subject := fun w (x, t) => («이사직» w x)
     --| 조건: 임기 (x 의 임기 y)
-    cond := fun w (x, t) => ((«임기» w x t) ∧ (∃ auto4 : Entity, ((«2년» w auto4) ∧ («기간» w t auto4))))
+    cond := fun w (x, t) => ((«임기» w x t) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 2 })) ∧ («기간» w t auto4))))
     --| 행위: 연임 (x 가 임기 y 를 연임함)
-    act := fun w (x, t) => ((«연임» w x t) ∧ (∃ auto5 : Entity, ((«1년» w auto5) ∧ («단위» w t auto5)))) }
+    act := fun w (x, t) => ((«연임» w x t) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 1 })) ∧ («단위» w t auto5)))) }
 
 --| 국립중앙의료원의 설립 및 운영에 관한 법률 · L010954.A8.P3 · 규범 N3 (permission)
 --| 2년 임기, 1회에 한하여 연임 허용
@@ -655,9 +652,9 @@ def A8.N3 : NormB (Entity × Entity) :=
     --| 주체: 감사직 (감사)
     subject := fun w (x, t) => («감사직» w x)
     --| 조건: 임기 (x 의 임기 y)
-    cond := fun w (x, t) => ((«임기» w x t) ∧ (∃ auto6 : Entity, ((«2년» w auto6) ∧ («기간» w t auto6))))
+    cond := fun w (x, t) => ((«임기» w x t) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 2 })) ∧ («기간» w t auto6))))
     --| 행위: 연임 (x 가 임기 y 를 연임함), 1회한정 (연임 횟수가 1회로 한정됨)
-    act := fun w (x, t) => ((«연임» w x t) ∧ (∃ auto7 : Entity, ((«1회한정» w auto7) ∧ («연임횟수» w t auto7)))) }
+    act := fun w (x, t) => ((«연임» w x t) ∧ (∃ auto7 : Entity, ((«□한정» (.count 1 "회") w auto7) ∧ («연임횟수» w t auto7)))) }
 
 --| 국립중앙의료원의 설립 및 운영에 관한 법률 · L010954.A8.P4 · 규범 N4 (constitutive)
 --| 궐위 시 후임 임기는 새로 개시됨
@@ -827,7 +824,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 출연금예산요구서 (x 는 다음 연도의 출연금예산요구서)
     cond := fun w (x, d, s) => ((«출연금예산요구서» w d) ∧ («다음연도» w d))
     --| 행위: 제출 (사건 e 는 제출 행위), 보건복지부장관 (x 는 보건복지부장관), 제출기한 (매 사업연도의 4월 말까지), 제출방식
-    act := fun w (x, d, s) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e s ∧ Sym.«대상» w e d ∧ («보건복지부장관» w s) ∧ (∃ auto12 : Entity, ((«4월말» w auto12) ∧ (Sym.evaluative2 "매 사업연도의 4월 말까지" "L010954.A15.P2" w e auto12))) ∧ («제출방식» w e))) }
+    act := fun w (x, d, s) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e s ∧ Sym.«대상» w e d ∧ («보건복지부장관» w s) ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.dayOfYear 4 0)) ∧ (Sym.evaluative2 "매 사업연도의 4월 말까지" "L010954.A15.P2" w e auto12))) ∧ («제출방식» w e))) }
 
 --| 국립중앙의료원의 설립 및 운영에 관한 법률 · L010954.A15.P3 · 규범 N3 (permission)
 --| x 주체는 개인·법인·단체 중 어느 하나(선택적), 각자 독립적으로 출연 가능
@@ -948,7 +945,7 @@ def A19.N1 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 결산서 (x 는 매 사업연도의 수입·지출 결산서), 결산서방식
     cond := fun w (x, y, e, d, g, a) => ((«결산서» w y) ∧ («결산서방식» w y) ∧ («매사업연도» w y))
     --| 행위: 결산서작성 (사건 e 에서 개체 x 가 결산서 y 를 작성한다), 회계감사받다 (사건 e 에서 x 가 회계법인의 회계감사를 받는다), 회계법인 (공인회계사법 제23조에 따른 회계법인), 심의의결 (이사회가 결산서를 심의·의결한다), 이사회 (x 는 회사 y 의 이사회), 제출 (사건 e 는 제출 행위), 보건복지부장관 (x 는 보건복지부장관), 사업연도종료후2월이내 (사건 a 에서 e 가 다음 회계연도 개시 후 2개월 이내에 이루어진다)
-    act := fun w (x, y, e, d, g, a) => (∃ e1 e2 e3 : Entity, ((«결산서작성» w e1 y) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 y ∧ («회계감사받다» w e2 y) ∧ Sym.«행위자» w e2 x ∧ (∃ auto13 : Entity, ((«회계법인» w auto13) ∧ Sym.«상대방» w e2 auto13)) ∧ («심의의결» w e3 y) ∧ (∃ auto14 : Entity, ((«이사회/1» w auto14) ∧ Sym.«행위자» w e3 auto14)) ∧ Sym.«대상» w e3 y ∧ (∃ e4 : Entity, ((«제출/1» w e4) ∧ Sym.«행위자» w e4 x ∧ (∃ auto15 : Entity, ((«보건복지부장관» w auto15) ∧ Sym.«상대방» w e4 auto15)) ∧ Sym.«대상» w e4 y ∧ (Sym.timely "다음 회계연도 개시 후 2개월 이내" "L010954.A19" w a e4))))) }
+    act := fun w (x, y, e, d, g, a) => (∃ e1 e2 e3 : Entity, ((«결산서작성» w e1 y) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 y ∧ («회계감사받다» w e2 y) ∧ Sym.«행위자» w e2 x ∧ (∃ auto13 : Entity, ((«회계법인» w auto13) ∧ Sym.«상대방» w e2 auto13)) ∧ («심의의결» w e3 y) ∧ (∃ auto14 : Entity, ((«이사회/1» w auto14) ∧ Sym.«행위자» w e3 auto14)) ∧ Sym.«대상» w e3 y ∧ (∃ e4 : Entity, ((«제출/1» w e4) ∧ Sym.«행위자» w e4 x ∧ (∃ auto15 : Entity, ((«보건복지부장관» w auto15) ∧ Sym.«상대방» w e4 auto15)) ∧ Sym.«대상» w e4 y ∧ («사업연도종료후□» (.bound .le (.period { months := 2 })) w a e4))))) }
 
 --| 국립중앙의료원의 설립 및 운영에 관한 법률 · L010954.A20.P1 · 규범 N1 (permission)
 --| 원문은 협력 후 업무 추진을 허용하는 형태; 협력 자체도 수반됨
@@ -1054,7 +1051,8 @@ def A26.P1 : SanctionB :=
     --| 부과 요건: 위반 (x 가 법·명령·정관을 위반한 사실 k), 직무상알게됨 (x 가 직무상 i 를 알게 되었다)
     trigger := fun w x => (∃ a : Entity, ((«위반» w x a) ∧ («비밀누설» w a) ∧ («직무상알게됨/1» w a)))
     capOk := fun w x m => ((«징역형» w x) → m ≤ 36) ∧ ((«벌금형» w x) → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국립중앙의료원의 설립 및 운영에 관한 법률 · L010954.A25_2 · 간주 «공무원»
 def A25_2 : Deeming :=

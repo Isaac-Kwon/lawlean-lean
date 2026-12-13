@@ -31,6 +31,8 @@ opaque «통신선로행위/1» : World → Entity → Prop
 opaque «통지/1» : World → Entity → Prop
 opaque «해당유형» : World → Entity → Prop
 
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+
 opaque «군사행정» : World → Entity → Prop
 
 opaque «작전수행» : World → Entity → Prop
@@ -241,10 +243,6 @@ opaque «누설» : World → Entity → Entity → Prop
 
 opaque «군용통신비밀침해누설자» : World → Entity → Prop
 
-opaque «처벌5년징역3천만원벌금» : World → Entity → Prop
-
-opaque «처벌3년징역2천만원벌금» : World → Entity → Prop
-
 opaque «고의» : World → Entity → Entity → Prop
 
 opaque «군용전보» : World → Entity → Prop
@@ -296,8 +294,6 @@ opaque «수저선로설치수리중선박» : World → Entity → Entity → P
 opaque «지정거리내» : World → Entity → Entity → Prop
 
 opaque «항행» : World → Entity → Entity → Prop
-
-opaque «제2호행위» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -544,7 +540,7 @@ def A13.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 보상청구 (x 는 제11조제2항에 따른 손실보상 청구)
     cond := fun w (x, c, a, e, i) => ((«보상청구» w c) ∧ («받음» w a x c))
     --| 행위: 보상금액결정 (사건 e 는 청구 c 에 대한 보상금액 결정), 3개월이내 (사건 a 에서 사건 e 까지 3개월 이내), 서면통지 (e 는 서면으로 하는 통지)
-    act := fun w (x, c, a, e, i) => (∃ e : Entity, ((«보상금액결정» w e c) ∧ (Sym.timely "청구를 받은 날부터 3개월 이내에" "L000923.A13.P1" w a e) ∧ («서면통지» w e) ∧ (∃ y : Entity, ((«청구인» w y c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)))) }
+    act := fun w (x, c, a, e, i) => (∃ e : Entity, ((«보상금액결정» w e c) ∧ (Quantity.span .le ({ months := 3 }) w a e) ∧ («서면통지» w e) ∧ (∃ y : Entity, ((«청구인» w y c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)))) }
 
 --| 군용전기통신법 · L000923.A15.P1 · 규범 N1 (permission)
 def A15.N1 : NormB (Entity × Entity × Entity) :=
@@ -625,7 +621,8 @@ def A16 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A16.N1 w (x, y)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 군용전기통신법 · L000923.A18 · 형벌 (필수, 법원)
 def A18.N1 : SanctionB :=
@@ -635,7 +632,8 @@ def A18.N1 : SanctionB :=
     --| 부과 요건: 군용전보 (c 는 군용통신으로 받은 전보), 전보개봉 (사건 e 에서 행위자가 전보 c 를 개봉하다), 정당한사유 (정당한 사유), 전보훼손 (사건 e 에서 행위자가 전보 c 를 훼손하다), 전보은닉 (사건 e 에서 행위자가 전보 c 를 숨기다), 전보방기 (사건 e 에서 행위자가 전보 c 를 내버려 두다), 전보오교부 (사건 e 에서 행위자가 전보 c 를 수취인이 아닌 사람 y 에게 주다), 수취인 (y 는 전보 c 의 수취인), 고의 (x 는 행위 y 의 결과를 인식·의욕하였다 (고의). 형법 제13조와 같은 기호)
     trigger := fun w x => (∃ c : Entity, ((«군용전보» w c) ∧ ((∃ e : Entity, ((«전보개봉» w e c) ∧ Sym.«행위자» w e x ∧ ¬ (Sym.evaluative2 "정당한 사유" "L000923.A18" w e x))) ∨ (∃ e : Entity, ((«전보훼손» w e c) ∧ Sym.«행위자» w e x ∧ ¬ (Sym.evaluative2 "정당한 사유" "L000923.A18" w e x))) ∨ (∃ e : Entity, ((«전보은닉» w e c) ∧ Sym.«행위자» w e x ∧ ¬ (Sym.evaluative2 "정당한 사유" "L000923.A18" w e x))) ∨ (∃ e : Entity, ((«전보방기» w e c) ∧ Sym.«행위자» w e x ∧ ¬ (Sym.evaluative2 "정당한 사유" "L000923.A18" w e x))) ∨ (∃ e y : Entity, ((«전보오교부» w e c y) ∧ Sym.«행위자» w e x ∧ («수취인» w y c) ∧ («고의» w e x))))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 군용전기통신법 · L000923.A19 · 형벌 (필수, 법원)
 def A19.N1_2 : SanctionB :=
@@ -645,7 +643,8 @@ def A19.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A19.N1 w (x, e)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 군용전기통신법 · L000923.A20 · 형벌 (필수, 법원)
 def A20.P1 : SanctionB :=
@@ -655,7 +654,8 @@ def A20.P1 : SanctionB :=
     --| 부과 요건: 방해 (행위자 x 가 군용통신 y 를 방해한다), 통신선로행위 (y 는 군용통신 선로의 설치, 보수, 측량 또는 감시 행위)
     trigger := fun w x => (∃ e y : Entity, ((«방해» w e y) ∧ Sym.«행위자» w e x ∧ («통신선로행위/1» w y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 군용전기통신법 · L000923.A21 · 벌금 (필수, 법원)
 def A21 : SanctionB :=
@@ -663,7 +663,7 @@ def A21 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 부과 요건: 물품걸기 (사건 e 에서 x 가 군용통신설비 또는 그 표지에 물품 y 를 건다), 물품던지기 (사건 e 에서 x 가 군용통신설비 또는 그 표지에 물품 y 를 던진다), 동물배뗏목매기 (사건 e 에서 x 가 군용통신설비 또는 그 표지에 동물ㆍ배 또는 뗏목 y 를 맨다), 설비더럽히기손상 (사건 e 에서 x 가 군용통신설비 또는 그 표지를 더럽히거나 손상시킨다), 선박매어두기 (사건 e 에서 x 가 수저선로 구역에서 선박 y 를 매어 둔다), 고기잡기 (사건 e 에서 x 가 수저선로 구역에서 고기 y 를 잡는다), 수산물채집 (사건 e 에서 x 가 수저선로 구역에서 수산물 y 를 채집한다), 흙모래굴착 (사건 e 에서 x 가 수저선로 구역에서 흙과 모래 y 를 굴착한다), 제2호행위 (사건 e 가 제21조제1항제2호의 행위이다)
-    trigger := fun w x => (∃ y : Entity, (∃ e : Entity, ((((«물품걸기» w e y) ∨ («물품던지기» w e y) ∨ («동물배뗏목매기» w e y) ∨ («설비더럽히기손상» w e y)) ∧ Sym.«행위자» w e x) ∨ (∃ e : Entity, ((((«선박매어두기» w e y) ∨ («고기잡기» w e y) ∨ («수산물채집» w e y) ∨ («흙모래굴착» w e y)) ∧ Sym.«행위자» w e x) ∨ (∃ e : Entity, ((«제2호행위» w e) ∧ Sym.«행위자» w e x)))))))
+    trigger := fun w x => (∃ y : Entity, (∃ e : Entity, ((((«물품걸기» w e y) ∨ («물품던지기» w e y) ∨ («동물배뗏목매기» w e y) ∨ («설비더럽히기손상» w e y)) ∧ Sym.«행위자» w e x) ∨ (∃ e : Entity, ((((«선박매어두기» w e y) ∨ («고기잡기» w e y) ∨ («수산물채집» w e y) ∨ («흙모래굴착» w e y)) ∧ Sym.«행위자» w e x) ∨ (∃ e : Entity, ((«□행위» (.ref "L000923.A21.I2") w e) ∧ Sym.«행위자» w e x)))))))
     capOk := fun w x m => (True → m ≤ 3000000)
     violates := [] }
 

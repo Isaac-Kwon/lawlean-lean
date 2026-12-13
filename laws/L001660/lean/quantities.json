@@ -1,0 +1,62 @@
+{
+ "counts": {
+  "index": 2,
+  "ordinal": 1,
+  "typed": 1,
+  "typed_generic": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수150",
+   "owner": "A6.N1",
+   "src": "L001660.A6.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수19",
+   "owner": "A9.N5",
+   "src": "L001660.A9.P5",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제2장",
+   "owner": "A9.N5",
+   "src": "L001660.A9.P5",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "처분7호",
+   "owner": "A12.N2",
+   "reason": "digits not understood: '7'",
+   "src": "L001660.A12.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "소년법32조1항8호송치",
+   "owner": "A44.N1",
+   "src": "L001660.A44",
+   "status": "typed",
+   "stem": "□송치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001662.A32.P1.I8"
+    }
+   ]
+  }
+ ]
+}

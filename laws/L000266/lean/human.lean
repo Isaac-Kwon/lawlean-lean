@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000266
 open Lawlean Lawlean.Sym
 
-opaque «100분의5» : World → Entity → Prop
 opaque «가산금» : World → Entity → Prop
 opaque «감면주체» : World → Entity → Prop
 opaque «건축비» : World → Entity → Prop
@@ -32,13 +31,18 @@ opaque «수립/3» : World → Entity → Entity → Entity → Prop
 opaque «우선분양/1» : World → Entity → Prop
 opaque «입안» : World → Entity → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
-opaque «제1항에따른» : World → Entity → Prop
 opaque «제출/3» : World → Entity → Entity → Entity → Prop
 opaque «제한/1» : World → Entity → Prop
 opaque «조정» : World → Entity → Prop
 opaque «증설/1» : World → Entity → Prop
 opaque «징수지» : World → Entity → Entity → Prop
 opaque «허가등행위/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□결격해당» : Quantity.Value → World → Entity → Prop
+opaque «□에따른» : Quantity.Value → World → Entity → Prop
+opaque «독촉장발부일부터□» : Quantity.Value → World → Entity → Prop
+opaque «부과일부터□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
 
 opaque «과도집중» : World → Entity → Entity → Prop
 
@@ -252,13 +256,9 @@ opaque «사용승인일» : World → Entity → Prop
 
 opaque «사용승인필요없음» : World → Entity → Prop
 
-opaque «부과일부터6개월» : World → Entity → Prop
-
 opaque «독촉장발부» : World → Entity → Entity → Prop
 
 opaque «미납» : World → Entity → Entity → Prop
-
-opaque «독촉장발부일부터10일» : World → Entity → Prop
 
 opaque «준용국세징수법21» : World → Entity → Entity → Prop
 
@@ -422,8 +422,6 @@ opaque «수도권정책학식경험자» : World → Entity → Prop
 
 opaque «위촉» : World → Entity → Entity → Prop
 
-opaque «임기2년» : World → Entity → Prop
-
 opaque «연임» : World → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
@@ -467,8 +465,6 @@ opaque «유예기간중» : World → Entity → Prop
 opaque «결격» : World → Entity → Prop
 
 opaque «위원자격» : World → Entity → Entity → Prop
-
-opaque «제1항결격해당» : World → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
 
@@ -831,7 +827,7 @@ def A14.N1 : NormB (Entity × Entity) :=
     --| 조건: 지역여건고려 (x 는 지역별 여건 등을 고려하는 사정이고 i 는 그 대상 건축비이다)
     cond := fun w (x, i) => ((«건축비» w i) ∧ (∃ d : Entity, («지역여건고려» w d i)))
     --| 행위: -
-    act := fun w (x, i) => (∃ e c : Entity, ((«조정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ (∃ auto4 : Entity, ((«100분의5» w auto4) ∧ («상한» w c auto4))))) }
+    act := fun w (x, i) => (∃ e c : Entity, ((«조정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.ratio (mkRat 5 100))) ∧ («상한» w c auto4))))) }
 
 --| 수도권정비계획법 · L000266.A14.P2 · 규범 N2 (declaration)
 --| 제1항의 건축비 산정 기준. 고시 주체는 국토교통부장관
@@ -841,7 +837,7 @@ def A14.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, s) => («건축비» w x)
     --| 조건: -
-    cond := fun w (x, s) => (∃ b : Entity, ((«제1항에따른» w b) ∧ («건축비» w x)))
+    cond := fun w (x, s) => (∃ b : Entity, ((«□에따른» (.ref "L000266.A14.P1") w b) ∧ («건축비» w x)))
     --| 행위: 산정 (행위자 x 가 기준 c 에 따라 부담금을 산정한다), 건축비산정기준고시 (c 는 국토교통부장관이 고시한 표준건축비를 기준으로 산정되는 건축비이다)
     act := fun w (x, s) => (∃ e : Entity, ((«산정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (∃ auto5 : Entity, ((«건축비산정기준고시/1» w auto5) ∧ Sym.«내용» w e auto5)))) }
 
@@ -867,7 +863,7 @@ def A15.N2 : NormB (Entity × Entity) :=
     --| 조건: 부과대상건축물 (x 는 부과 대상 건축물이다)
     cond := fun w (x, i) => («부과대상건축물» w i)
     --| 행위: 납부기한 (기한 x 는 부담금 y 의 납부 기한이다), 사용승인일 (x 는 건축물의 사용승인일 또는 임시 사용승인일이다), 사용승인필요없음 (x 는 사용승인이 필요 없는 경우이다), 부과일부터6개월 (x 는 부과일부터 6개월이다)
-    act := fun w (x, i) => (∃ d : Entity, ((«납부기한» w d x) ∧ ((«사용승인일» w d) ∨ ((«사용승인필요없음» w i) ∧ («부과일부터6개월» w d))))) }
+    act := fun w (x, i) => (∃ d : Entity, ((«납부기한» w d x) ∧ ((«사용승인일» w d) ∨ ((«사용승인필요없음» w i) ∧ («부과일부터□» (.period { months := 6 }) w d))))) }
 
 --| 수도권정비계획법 · L000266.A15.P3 · 규범 N3 (obligation)
 def A15.N3 : NormB (Entity × Entity × Entity) :=
@@ -890,7 +886,7 @@ def A15.N4 : NormB (Entity × Entity) :=
     --| 조건: 독촉장발부 (행위자 x 가 개체 y 에 독촉장을 발부한다)
     cond := fun w (x, y) => («독촉장발부» w x y)
     --| 행위: 납부기한 (기한 x 는 부담금 y 의 납부 기한이다), 독촉장발부일부터10일 (x 는 독촉장 발부일부터 10일이다)
-    act := fun w (x, y) => ((«납부기한/1» w y) ∧ («독촉장발부일부터10일» w y)) }
+    act := fun w (x, y) => ((«납부기한/1» w y) ∧ («독촉장발부일부터□» (.period { days := 10 }) w y)) }
 
 --| 수도권정비계획법 · L000266.A15.P4 · 규범 N5 (obligation)
 --| 준용 + 가산금 징수 의무
@@ -1206,7 +1202,7 @@ def A22.N4 : NormB (Entity) :=
     --| 조건: 위촉위원 (제3항제3호에 해당하는 위원)
     cond := fun w x => («위촉위원» w x)
     --| 행위: 임기2년 (x 의 임기는 2년)
-    act := fun w x => («임기2년» w x) }
+    act := fun w x => («임기□» (.period { years := 2 }) w x) }
 
 --| 수도권정비계획법 · L000266.A22.P4 · 규범 N5 (permission)
 def A22.N5 : NormB (Entity) :=
@@ -1239,7 +1235,7 @@ def A22_2.N2 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 제1항결격해당 (x 가 제1항 각 호 중 어느 하나에 해당하게 됨)
-    cond := fun w x => («제1항결격해당» w x)
+    cond := fun w x => («□결격해당» (.ref "L000266.A22_2.P1") w x)
     --| 행위: 위원자격 (사람 x 가 위원 자격 y 를 가짐), 위촉위원 (제3항제3호에 해당하는 위원)
     act := fun w x => ¬ (∃ auto14 : Entity, ((«위촉위원» w auto14) ∧ («위원자격» w x auto14))) }
 

@@ -1,0 +1,98 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 3,
+  "typed_denotes": 2,
+  "typed_generic": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제2항1호2호방식",
+   "owner": "A40.N3",
+   "reason": "digits not understood: '2'",
+   "src": "L000751.A40.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "연2회이상",
+   "owner": "A41.N1",
+   "src": "L000751.A41.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "연2회이상",
+   "owner": "A41.N2",
+   "src": "L000751.A41.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "민법제80조처리",
+   "owner": "A70.N2",
+   "ref": {
+    "art": 80,
+    "law_unresolved": true
+   },
+   "src": "L000751.A70.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제76조위반",
+   "owner": "A77",
+   "src": "L000751",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000751.A76"
+    }
+   ]
+  }
+ ]
+}

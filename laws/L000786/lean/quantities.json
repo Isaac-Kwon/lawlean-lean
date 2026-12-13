@@ -1,0 +1,120 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 6,
+  "typed_denotes": 1,
+  "typed_generic": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수30",
+   "owner": "A4.N12",
+   "src": "L000786.A4.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "신분상실후3년미경과",
+   "owner": "A8.N1",
+   "src": "L000786.A8.P1",
+   "status": "typed",
+   "stem": "신분상실후□미경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "공직퇴직후3년미경과",
+   "owner": "A8.N1",
+   "src": "L000786.A8.P1",
+   "status": "typed",
+   "stem": "공직퇴직후□미경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "자문고문역할후3년미경과",
+   "owner": "A8.N1",
+   "src": "L000786.A8.P1",
+   "status": "typed",
+   "stem": "자문고문역할후□미경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "인수위원신분상실후3년미경과",
+   "owner": "A8.N1",
+   "src": "L000786.A8.P1",
+   "status": "typed",
+   "stem": "인수위원신분상실후□미경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A11.N3",
+   "src": "L000786.A11.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "회계연도종료후2개월이내",
+   "owner": "A15.N3",
+   "src": "L000786.A15.P2",
+   "status": "typed",
+   "stem": "회계연도종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 2,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

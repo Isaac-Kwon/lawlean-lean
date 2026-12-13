@@ -19,6 +19,10 @@ opaque «제시하지아니함/3» : World → Entity → Entity → Entity → 
 opaque «채권자/1» : World → Entity → Prop
 opaque «채무자/1» : World → Entity → Prop
 
+opaque «미이행□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «제시기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «통고기한□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «보증인» : World → Entity → Entity → Prop
 
 opaque «증인» : World → Entity → Entity → Prop
@@ -57,11 +61,7 @@ opaque «통지의무위반» : World → Entity → Prop
 
 opaque «통지의무» : World → Entity → Prop
 
-opaque «미이행3개월» : World → Entity → Entity → Prop
-
 opaque «이행불가예지» : World → Entity → Entity → Prop
-
-opaque «미이행1개월» : World → Entity → Entity → Prop
 
 opaque «금융기관보증계약자» : World → Entity → Prop
 
@@ -191,7 +191,7 @@ def A5.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 채권자 (x 는 채권 y 의 채권자)
     subject := fun w (x, i, k, a) => («채권자/1» w x)
     --| 조건: 주채무자 (x 는 보증된 채무 y 의 주채무자), 채무 (x 는 채무), 미이행3개월 (채무자 y 가 채무 c 를 3개월 이상 이행하지 아니한다), 이행불가예지 (채무자 y 가 이행기에 이행할 수 없음을 채권자 x 가 미리 안다)
-    cond := fun w (x, i, k, a) => (∃ y : Entity, (((«주채무자» w y i) ∧ («채무» w i) ∧ («미이행3개월» w i y)) ∨ («이행불가예지» w x y)))
+    cond := fun w (x, i, k, a) => (∃ y : Entity, (((«주채무자» w y i) ∧ («채무» w i) ∧ («미이행□» (.period { months := 3 }) w i y)) ∨ («이행불가예지» w x y)))
     --| 행위: 보증인 (x 는 주채무 y 의 보증인), 지체없이 (사건 a 로부터 사건 e 까지 지체 없이)
     act := fun w (x, i, k, a) => (∀ y : Entity, ((«보증인/1» w y) → (∃ e c : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Sym.timely "지체 없이" "L010717.A8.P1" w a e))))) }
 
@@ -203,7 +203,7 @@ def A5.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 금융기관보증계약자 (x 는 보증계약을 체결한 금융기관인 채권자이다)
     subject := fun w (x, i, k, a) => («금융기관보증계약자» w x)
     --| 조건: 미이행1개월 (채무자 y 가 채무 c 를 1개월 이상 이행하지 아니한다)
-    cond := fun w (x, i, k, a) => (∃ y : Entity, («미이행1개월» w i y))
+    cond := fun w (x, i, k, a) => (∃ y : Entity, («미이행□» (.period { months := 1 }) w i y))
     --| 행위: 보증인 (x 는 주채무 y 의 보증인), 지체없이 (사건 a 로부터 사건 e 까지 지체 없이)
     act := fun w (x, i, k, a) => (∀ y : Entity, ((«보증인/1» w y) → (∃ e c : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Sym.timely "지체 없이" "L010717.A8.P1" w a e))))) }
 
@@ -378,9 +378,9 @@ def A8.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보증인 (x 는 주채무 y 의 보증인)
     subject := fun w (x, e, a) => («보증인/1» w x)
     --| 조건: 제시요구 (사건 e 에서 보증인이 채무관련 신용정보의 제시를 요구한다), 제시기한7일이내 (사건 a 로부터 사건 e 까지 7일 이내), 제시응답 (사건 e 에서 금융기관이 제시요구에 응한다), 사실인지 (보증인 x 가 시점 a 에 제시요구 불응 사실을 안다)
-    cond := fun w (x, e, a) => (∃ y : Entity, ((«제시요구» w a x) ∧ (Sym.timely "7일 이내" "L010717.A8.P4" w a e) ∧ ¬ («제시응답» w e y) ∧ («사실인지» w x a)))
+    cond := fun w (x, e, a) => (∃ y : Entity, ((«제시요구» w a x) ∧ («제시기한□» (.bound .le (.period { days := 7 })) w a e) ∧ ¬ («제시응답» w e y) ∧ («사실인지» w x a)))
     --| 행위: 해지통고 (사건 e 에서 보증인이 보증계약 해지를 통고한다), 통고기한1개월이내 (사건 a 로부터 사건 e 까지 1개월 이내)
-    act := fun w (x, e, a) => (∃ f : Entity, ((«해지통고» w f x) ∧ Sym.«대상» w f e ∧ (Sym.timely "1개월 이내" "L010717.A8.P4" w a f))) }
+    act := fun w (x, e, a) => (∃ f : Entity, ((«해지통고» w f x) ∧ Sym.«대상» w f e ∧ («통고기한□» (.bound .le (.period { months := 1 })) w a f))) }
 
 --| 보증인 보호를 위한 특별법 · L010717.A8.P4 · 규범 N7 (declaration)
 --| 통고 후 1개월 경과 시 효력 발생

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001283
 open Lawlean Lawlean.Sym
 
-opaque «3분의1이하» : World → Entity → Prop
 opaque «각급기관장/2» : World → Entity → Entity → Prop
 opaque «감액/3» : World → Entity → Entity → Entity → Prop
 opaque «대표자» : World → Entity → Entity → Prop
@@ -23,7 +22,6 @@ opaque «연장복무/3» : World → Entity → Entity → Entity → Prop
 opaque «인원확정/1» : World → Entity → Prop
 opaque «인지» : World → Entity → Prop
 opaque «임용/1» : World → Entity → Prop
-opaque «제16조제4호» : World → Entity → Prop
 opaque «종사명령/1» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «직권선정/1» : World → Entity → Prop
@@ -531,7 +529,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 연장복무 (c 는 기간 e 에 해당하는 기간을 연장하여 복무하게 하는 조치)
     act := fun w (x, y, t) => («연장복무/3» w x y t)
     --| 면제: 신분박탈 (x 가 제16조제4호 사유로 신분을 박탈당함)
-    exempt := fun w (x, y, t) => (∃ s : Entity, ((«신분박탈» w y s) ∧ («제16조제4호» w s))) }
+    exempt := fun w (x, y, t) => (∃ s : Entity, ((«신분박탈» w y s) ∧ (Quantity.denotes w s (.ref "L001283.A16.I4")))) }
 
 --| 공익법무관에 관한 법률 · L001283.A17.P2 · 규범 N2 (permission)
 --| exempt 의 세부 사유는 제16조제2호·제3호·제5호·제6호 및 병역법 제35조의2제2항 참조
@@ -543,7 +541,7 @@ def A17.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 공익법무관 (x 는 병역법 제34조의6제1항에 따라 공익법무관에 편입된 사람으로서 법무부장관에 의하여 임용되어 법률구조업무나 국가소송 등의 사무에 종사하도록 명령을 받은 사람), 위반 (x 가 의무 i 를 위반하거나 게을리함), 사유상응 (그 사유에 상응하는 적절한 기간)
     cond := fun w (x, y, i, t) => ((«공익법무관» w y) ∧ («위반» w y i) ∧ (Sym.evaluative2 "그 사유에 상응하는 적절한 기간" "L001283.A17.P2" w y t))
     --| 행위: 연장복무 (c 는 기간 e 에 해당하는 기간을 연장하여 복무하게 하는 조치), 감액 (x 의 봉급을 3분의 1 이하 범위에서 감액함), 견책 (x 를 견책함)
-    act := fun w (x, y, i, t) => ((«연장복무/3» w x y t) ∨ (∃ w' : Entity, ((«감액/3» w x y w') ∧ («3분의1이하» w w'))) ∨ («견책» w x y))
+    act := fun w (x, y, i, t) => ((«연장복무/3» w x y t) ∨ (∃ w' : Entity, ((«감액/3» w x y w') ∧ (Quantity.denotes w w' (.bound .le (.ratio (mkRat 1 3)))))) ∨ («견책» w x y))
     --| 면제: 신분박탈 (x 가 제16조제4호 사유로 신분을 박탈당함)
     exempt := fun w (x, y, i, t) => ((«신분박탈» w y i) ∨ («직장이탈» w y i) ∨ («병역연장» w y i)) }
 

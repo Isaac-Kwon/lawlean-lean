@@ -1,18 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T19sedodal",
-   "term": "<<19세도달>>"
-  },
-  {
-   "ident": "T1myeong",
-   "term": "<<1명>>"
-  },
-  {
-   "ident": "T2myeongisang",
-   "term": "<<2명이상>>"
-  },
-  {
    "ident": "T419hyeokmyeongbusangja",
    "term": "<<4·19혁명부상자>>"
   },
@@ -29,8 +17,40 @@
    "term": "<<4ㆍ19혁명공로자>>"
   },
   {
-   "ident": "T90ilinae",
-   "term": "<<90일이내>>"
+   "ident": "QGakhohaedang",
+   "term": "<<□각호해당>>"
+  },
+  {
+   "ident": "QGyujeongjeokyong",
+   "term": "<<□규정적용>>"
+  },
+  {
+   "ident": "QBonmunjigeup",
+   "term": "<<□본문지급>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QWiban12",
+   "term": "<<□위반/1.2>>"
+  },
+  {
+   "ident": "QUiryogigwan",
+   "term": "<<□의료기관>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHaedang12",
+   "term": "<<□해당/1.2>>"
   },
   {
    "ident": "Gagyesobijichul",
@@ -1053,8 +1073,8 @@
    "term": "<<마련>>"
   },
   {
-   "ident": "Manjeom40peosenteumiman",
-   "term": "<<만점40퍼센트미만>>"
+   "ident": "ManjeomQ",
+   "term": "<<만점□>>"
   },
   {
    "ident": "Maegak",
@@ -1163,10 +1183,6 @@
   {
    "ident": "Misubeom",
    "term": "<<미수범>>"
-  },
-  {
-   "ident": "Minsajiphaengbeopje113jojeokyong",
-   "term": "<<민사집행법제113조적용>>"
   },
   {
    "ident": "Minsajiphaengjeolcha",
@@ -1833,12 +1849,8 @@
    "term": "<<사회복지정보시스템>>"
   },
   {
-   "ident": "Sanjeonginwon1myeongmiman",
-   "term": "<<산정인원1명미만>>"
-  },
-  {
-   "ident": "Sanjeonginwon1myeongisang",
-   "term": "<<산정인원1명이상>>"
+   "ident": "SanjeonginwonQ",
+   "term": "<<산정인원□>>"
   },
   {
    "ident": "Sanjeonginwonhwakjeong",
@@ -2489,8 +2501,8 @@
    "term": "<<연구기관재직>>"
   },
   {
-   "ident": "Yeonryeong60seisang",
-   "term": "<<연령60세이상>>"
+   "ident": "YeonryeongQ",
+   "term": "<<연령□>>"
   },
   {
    "ident": "Yeonsugyoyuk",
@@ -3221,80 +3233,16 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je13joje3hanghaedang",
-   "term": "<<제13조제3항해당>>"
-  },
-  {
-   "ident": "Je1hanggyujeongjeokyong",
-   "term": "<<제1항규정적용>>"
-  },
-  {
-   "ident": "Je1hanggyujeongjeokyong1",
-   "term": "<<제1항규정적용/1>>"
-  },
-  {
-   "ident": "Je1hangbonmunjigeup",
-   "term": "<<제1항본문지급>>"
-  },
-  {
-   "ident": "Je1hangjeokyong",
-   "term": "<<제1항적용>>"
-  },
-  {
    "ident": "Je1hohaedangja",
    "term": "<<제1호해당자>>"
-  },
-  {
-   "ident": "Je22joui2je1hohaedang",
-   "term": "<<제22조의2제1호해당>>"
-  },
-  {
-   "ident": "Je30joje2hohaedang",
-   "term": "<<제30조제2호해당>>"
-  },
-  {
-   "ident": "Je30joje3hohaedang",
-   "term": "<<제30조제3호해당>>"
   },
   {
    "ident": "Je3jajegong",
    "term": "<<제3자제공>>"
   },
   {
-   "ident": "Je3hanghaedang",
-   "term": "<<제3항해당>>"
-  },
-  {
    "ident": "Je3hanghaedangja",
    "term": "<<제3항해당자>>"
-  },
-  {
-   "ident": "Je42jouiryogigwan",
-   "term": "<<제42조의료기관>>"
-  },
-  {
-   "ident": "Je4hanggakhohaedang",
-   "term": "<<제4항각호해당>>"
-  },
-  {
-   "ident": "Je5hangwiban",
-   "term": "<<제5항위반>>"
-  },
-  {
-   "ident": "Je63josiseol",
-   "term": "<<제63조시설>>"
-  },
-  {
-   "ident": "Je64josiseol",
-   "term": "<<제64조시설>>"
-  },
-  {
-   "ident": "Je75joje1hangje2hohaedang",
-   "term": "<<제75조제1항제2호해당>>"
-  },
-  {
-   "ident": "Je80jowiban",
-   "term": "<<제80조위반>>"
   },
   {
    "ident": "Jegong",

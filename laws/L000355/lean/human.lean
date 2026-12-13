@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000355
 open Lawlean Lawlean.Sym
 
-opaque «5년경과» : World → Entity → Entity → Prop
-opaque «5천만원이하» : World → Entity → Prop
 opaque «가입» : World → Entity → Entity → Prop
 opaque «감독업무» : World → Entity → Prop
 opaque «거래질서확립소비자보호필요» : World → Entity → Prop
@@ -16,7 +14,6 @@ opaque «거절/1» : World → Entity → Prop
 opaque «계약서발급다툼» : World → Entity → Prop
 opaque «고려» : World → Entity → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
-opaque «공고기한14일/1» : World → Entity → Prop
 opaque «공정위시정명령/1» : World → Entity → Prop
 opaque «공제조합에가입한자» : World → Entity → Prop
 opaque «공표조치» : World → Entity → Prop
@@ -94,8 +91,6 @@ opaque «자본금변동등» : World → Entity → Prop
 opaque «재적임원찬성/1» : World → Entity → Prop
 opaque «접수» : World → Entity → Entity → Prop
 opaque «정한경우» : World → Entity → Entity → Entity → Prop
-opaque «제1항금액» : World → Entity → Prop
-opaque «제2항금액» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «제출받음» : World → Entity → Entity → Entity → Prop
@@ -141,6 +136,16 @@ opaque «환급» : World → Entity → Prop
 opaque «환급지연» : World → Entity → Prop
 opaque «회사분할/2» : World → Entity → Entity → Prop
 opaque «효력발생» : World → Entity → Prop
+
+opaque «□공개정보» : Quantity.Value → World → Entity → Prop
+opaque «□금액» : Quantity.Value → World → Entity → Prop
+opaque «□해당확인» : Quantity.Value → World → Entity → Entity → Prop
+opaque «공고기한□» : Quantity.Value → World → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «신고기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
+opaque «최소□» : Quantity.Value → World → Entity → Prop
+opaque «통지기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -496,8 +501,6 @@ opaque «서면발송» : World → Entity → Entity → Prop
 
 opaque «항변수령» : World → Entity → Entity → Prop
 
-opaque «제1항해당확인» : World → Entity → Entity → Prop
-
 opaque «수용불능통지» : World → Entity → Entity → Prop
 
 opaque «통지기한영업일» : World → Entity → Entity → Prop
@@ -589,8 +592,6 @@ opaque «미이행» : World → Entity → Prop
 opaque «최고» : World → Entity → Entity → Entity → Prop
 
 opaque «해제하기전기간» : World → Entity → Entity → Entity → Prop
-
-opaque «최소14일» : World → Entity → Prop
 
 opaque «선불식할부계약» : World → Entity → Prop
 
@@ -699,8 +700,6 @@ opaque «정보시스템» : World → Entity → Prop
 opaque «소비자권익보호정보» : World → Entity → Prop
 
 opaque «포함» : World → Entity → Entity → Prop
-
-opaque «제18조공개정보» : World → Entity → Prop
 
 opaque «계약세부정보» : World → Entity → Prop
 
@@ -1177,10 +1176,6 @@ opaque «징역» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «위반자» : World → Entity → Prop
-
-opaque «징역2년이하» : World → Entity → Prop
-
-opaque «벌금200만이하» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -1699,7 +1694,7 @@ def A12.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 할부금지급의무 (x 는 개체 y 에 관한 할부금 지급의무), 할부금이행불이행 (x 가 할부금 지급의무 y 를 이행하지 아니함)
     cond := fun w (x, i, a) => (∃ y : Entity, ((«할부금지급의무» w i y) ∧ («할부금이행불이행» w x i)))
     --| 행위: 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 위약금 (x 는 위약금 (손해배상액의 예정으로 추정))
-    act := fun w (x, i, a) => (∀ a : Entity, (((«청구» w a) ∧ Sym.«행위자» w a x) → ¬ ((«손해배상액예정» w a) ∨ («위약금» w a) ∨ ((«청구금액초과» w a x) ∧ («제1항금액» w x)) ∨ ((«청구금액초과» w a x) ∧ («제2항금액» w x))))) }
+    act := fun w (x, i, a) => (∀ a : Entity, (((«청구» w a) ∧ Sym.«행위자» w a x) → ¬ ((«손해배상액예정» w a) ∨ («위약금» w a) ∨ ((«청구금액초과» w a x) ∧ («□금액» (.ref "L000355.A12.P1") w x)) ∨ ((«청구금액초과» w a x) ∧ («□금액» (.ref "L000355.A12.P2") w x))))) }
 
 --| 할부거래에 관한 법률 · L000355.A12.P4 · 규범 N4 (obligation)
 --| 신의에 따라 성실히 해야 함
@@ -1846,7 +1841,7 @@ def A16.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 항변수령 (x 가 소비자의 항변을 서면으로 수령함)
     cond := fun w (x, e, i) => («항변수령» w e x)
     --| 행위: 제1항해당확인 (항변권 행사가 제1항에 해당하는지 확인됨), 지체없이 (지체 없이)
-    act := fun w (x, e, i) => ((«제1항해당확인» w e x) ∧ (Sym.timely "지체 없이" "L000355.A16.P5" w e e)) }
+    act := fun w (x, e, i) => ((«□해당확인» (.ref "L000355.A16.P1") w e x) ∧ (Sym.timely "지체 없이" "L000355.A16.P5" w e e)) }
 
 --| 할부거래에 관한 법률 · L000355.A16.P5 · 규범 N6 (obligation)
 def A16.N6 : NormB (Entity × Entity × Entity) :=
@@ -1855,7 +1850,7 @@ def A16.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 할부거래업자 (x 는 할부거래업자), 신용제공자 (x 는 신용제공자)
     subject := fun w (x, e, i) => ((«할부거래업자» w x) ∨ («신용제공자» w x))
     --| 조건: 항변수령 (x 가 소비자의 항변을 서면으로 수령함), 제1항해당확인 (항변권 행사가 제1항에 해당하는지 확인됨)
-    cond := fun w (x, e, i) => ((«항변수령» w e x) ∧ ¬ («제1항해당확인» w e x))
+    cond := fun w (x, e, i) => ((«항변수령» w e x) ∧ ¬ («□해당확인» (.ref "L000355.A16.P1") w e x))
     --| 행위: 수용불능통지 (사건 e 는 항변을 수용할 수 없다는 의사와 제1항 불해당 사실의 서면 통지), 소비자 (x 는 소비자), 통지기한영업일 (x 가 항변 수령일부터 n 영업일 이내 통지 기한)
     act := fun w (x, e, i) => (∃ f : Entity, ((«수용불능통지/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto8 : Entity, ((«소비자» w auto8) ∧ Sym.«상대방» w f auto8)) ∧ («통지기한영업일» w e x))) }
 
@@ -1916,7 +1911,7 @@ def A22.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 선불식할부거래업자 (x 는 선불식 할부거래업자), 사업전부양도 (사건 e 로 x 가 사업 전부 y 를 양도함)
     cond := fun w (x, i, e) => (∃ y : Entity, ((«선불식할부거래업자» w y) ∧ («사업전부양도» w y i)))
     --| 행위: 신고 (사건 e 에서 x 가 y 의 위반 사실 c 를 기관에 신고함), 시도지사 (시ㆍ도지사), 신고기한15일 (그 양도일, 합병일 또는 분할일부터 15일 이내)
-    act := fun w (x, i, e) => (∃ e0 c : Entity, ((«신고/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 i ∧ (∃ auto10 : Entity, ((«시도지사» w auto10) ∧ Sym.«상대방» w e0 auto10)) ∧ Sym.«내용» w e0 c ∧ (Sym.timely "그 양도일, 합병일 또는 분할일부터 15일 이내" "L000355.A22.P1" w e0 e)))
+    act := fun w (x, i, e) => (∃ e0 c : Entity, ((«신고/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 i ∧ (∃ auto10 : Entity, ((«시도지사» w auto10) ∧ Sym.«상대방» w e0 auto10)) ∧ Sym.«내용» w e0 c ∧ («신고기한□» (.period { days := 15 }) w e0 e)))
     --| 면제: -
     exempt := fun w (x, i, e) => False }
 
@@ -1930,7 +1925,7 @@ def A22.N2 : NormB (Entity × Entity) :=
     --| 조건: 합병 (x 는 회사의 합병), 회사분할 (x 는 회사의 분할·분할합병), 사업전부양도 (사건 e 로 x 가 사업 전부 y 를 양도함)
     cond := fun w (x, c) => (∃ y : Entity, ((«합병/2» w x y) ∨ («회사분할/2» w x y) ∨ («사업전부양도» w x y)))
     --| 행위: 공고 (e 는 사실 k 를 공고하는 행위), 공고사항 (c 는 공고할 사항), 공고기한14일 (대통령령으로 정하는 날부터 14일 이내)
-    act := fun w (x, c) => (∃ e : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («공고사항» w c) ∧ («공고기한14일/1» w e))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («공고사항» w c) ∧ («공고기한□» (.period { days := 14 }) w e))) }
 
 --| 할부거래에 관한 법률 · L000355.A22.P2.I2 · 규범 N3 (obligation)
 def A22.N3 : NormB (Entity × Entity) :=
@@ -1985,7 +1980,7 @@ def A22.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고 (사건 e 에서 x 가 y 의 위반 사실 c 를 기관에 신고함)
     cond := fun w (x, i, e) => (∃ e0 : Entity, ((«신고/1» w e0) ∧ Sym.«대상» w e0 i))
     --| 행위: 통지 (사건 e 는 소비자에게 통지하는 행위), 통지기한7일 (신고를 받은 날부터 7일 이내)
-    act := fun w (x, i, e) => (∃ e0 : Entity, (∃ e1 : Entity, ((«통지» w e1) ∧ Sym.«행위자» w e1 x ∧ (∃ auto11 : Entity, ((«신고인» w auto11) ∧ Sym.«상대방» w e1 auto11)) ∧ (Sym.timely "신고를 받은 날부터 7일 이내" "L000355.A22.P4" w e1 e0))))
+    act := fun w (x, i, e) => (∃ e0 : Entity, (∃ e1 : Entity, ((«통지» w e1) ∧ Sym.«행위자» w e1 x ∧ (∃ auto11 : Entity, ((«신고인» w auto11) ∧ Sym.«상대방» w e1 auto11)) ∧ («통지기한□» (.period { days := 7 }) w e1 e0))))
     --| 대체 이행: 처리기간연장 (c 는 민원 처리 관련 법령에 따른 처리기간 연장)
     alt := fun w (x, i, e) => (∃ c : Entity, («처리기간연장» w c)) }
 
@@ -2089,7 +2084,7 @@ def A26.N2 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 선불식할부계약 (x 는 선불식 할부계약), 해제권 (x 가 계약 k 를 해제할 수 있는 권능), 소비자 (x 는 소비자)
     cond := fun w (x, k, y, e, c, g) => ((«선불식할부계약» w k) ∧ («해제권» w x k) ∧ («소비자» w y) ∧ Sym.«대상» w e k)
     --| 행위: 해제하기전기간 (계약 k 를 해제하기 전 시점 a 에서 기간 g 를 정함), 최소14일 (기간 g 는 14일 이상), 최고 (사건 e 에서 x 가 y 에게 서면으로 이행을 최고(催告)함 (c 는 이행 요구 내용)), 서면 (x 는 서면(전자문서 포함))
-    act := fun w (x, k, y, e, c, g) => (∃ g : Entity, ((«해제하기전기간» w e k g) ∧ («최소14일» w g) ∧ (∃ c : Entity, ((«최고/4» w e x y c) ∧ («서면» w e))))) }
+    act := fun w (x, k, y, e, c, g) => (∃ g : Entity, ((«해제하기전기간» w e k g) ∧ («최소□» (.period { days := 14 }) w g) ∧ (∃ c : Entity, ((«최고/4» w e x y c) ∧ («서면» w e))))) }
 
 --| 할부거래에 관한 법률 · L000355.A27.P1 · 규범 N1 (obligation)
 --| 제18조 등록 전제
@@ -2313,7 +2308,7 @@ def A27_4.N2 : NormB (Entity × Entity) :=
     --| 주체: 정보시스템 (x 는 선불식 할부거래 정보시스템)
     subject := fun w (x, s) => («정보시스템» w x)
     --| 조건: 제18조공개정보 (x 는 제18조제6항 각 호에 따른 정보)
-    cond := fun w (x, s) => («제18조공개정보» w s)
+    cond := fun w (x, s) => («□공개정보» (.ref "L000355.A18") w s)
     --| 행위: 포함 (정보시스템 x 에 사항 c 가 포함된다)
     act := fun w (x, s) => («포함» w x s) }
 
@@ -2872,7 +2867,7 @@ def A35.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공정거래위원회 (x 는 공정거래위원회)
     subject := fun w (x, y, a) => («공정거래위원회» w x)
     --| 조건: 위반행위종료 (x 의 위반행위가 시점 a 에 끝남)
-    cond := fun w (x, y, a) => (∃ e : Entity, ((«위반행위종료» w y a) ∧ («5년경과» w a e)))
+    cond := fun w (x, y, a) => (∃ e : Entity, ((«위반행위종료» w y a) ∧ (Quantity.span .ge ({ years := 5 }) w a e)))
     --| 행위: 과징금면제 (x 에 대해 과징금 y 를 부과하지 않음)
     act := fun w (x, y, a) => ((«시정조치면제» w x y) ∧ («과징금면제» w x y))
     --| 면제: 판결취소 (x 처분이 판결 취지에 따라 취소됨), 새처분 (판결이유에 따라 새로운 처분을 함)
@@ -2971,7 +2966,7 @@ def A38.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 선불식할부거래업자 (x 는 선불식 할부거래업자)
     subject := fun w (x, e, a, f) => («선불식할부거래업자» w x)
     --| 조건: 시정권고 (사건 e 에서 행정청 x 가 선불식 할부거래업자 y 에게 시정 방안을 권고함), 통지기한10일 (사건 a 가 사건 e 로부터 10일 이내에 있음)
-    cond := fun w (x, e, a, f) => ((«시정권고» w e x) ∧ («통지받음» w a x) ∧ (Sym.evaluative2 "그 통지를 받은 날부터 10일 이내" "L000355.A38.P2" w f a))
+    cond := fun w (x, e, a, f) => ((«시정권고» w e x) ∧ («통지받음» w a x) ∧ («통지기한□» (.period { days := 10 }) w f a))
     --| 행위: 통지 (사건 e 는 소비자에게 통지하는 행위)
     act := fun w (x, e, a, f) => (∃ f : Entity, ((«통지» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto20 : Entity, ((«행정청» w auto20) ∧ Sym.«상대방» w f auto20)) ∧ (Sym.«내용» w f e ∧ («권고수락여부» w e)))) }
 
@@ -3050,7 +3045,7 @@ def A42.N2 : NormB (Entity × Entity) :=
     --| 조건: 영업정지불편 (영업정지가 소비자에게 심한 불편을 주는 정도 (불확정)), 공익해우려 (영업정지가 공익을 해할 우려 (불확정))
     cond := fun w (x, y) => ((«영업정지명령필요» w x y) ∧ (OT.evaluative "소비자에게 심한 불편" "L000355.A42.P1" w y) ∧ (OT.evaluative "공익을 해할 우려" "L000355.A42.P1" w y) ∧ ¬ («관련매출액존재» w y))
     --| 행위: 과징금 (x 를 행위자 y 에게 부과한 과징금)
-    act := fun w (x, y) => (∃ e : Entity, ((«과징금/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto22 : Entity, ((«5천만원이하» w auto22) ∧ Sym.«내용» w e auto22)))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«과징금/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.bound .le (.money 50000000))) ∧ Sym.«내용» w e auto22)))) }
 
 --| 할부거래에 관한 법률 · L000355.A42.P2.I1 · 규범 N3 (obligation)
 --| 고려 사항 1호
@@ -3318,7 +3313,8 @@ def A48_2 : SanctionB :=
     --| 부과 요건: 정보시스템업무자 (x 는 선불식 할부거래 정보시스템의 구축ㆍ운영에 관한 업무를 수행하는 자), 소비자자료 (x 는 제27조의4제4항에 따라 제공받은 소비자에 관한 자료 또는 정보)
     trigger := fun w x => (∀ x i k : Entity, (((«정보시스템업무자» w x) ∧ («소비자자료» w i)) → True))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 할부거래에 관한 법률 · L000355 · 형벌 (필수, 법원)
 def A49 : SanctionB :=
@@ -3327,7 +3323,7 @@ def A49 : SanctionB :=
     subject := fun w x => («위반자» w x)
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A47.N1 w (x))
-    capOk := fun w x m => ((«징역2년이하» w x) → m ≤ 0) ∧ ((«벌금200만이하» w x) → m ≤ 2000000)
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 2 })) w x) → m ≤ 0) ∧ ((«벌금□» (.bound .le (.money 2000000)) w x) → m ≤ 2000000)
     violates := [] }
 
 --| 할부거래에 관한 법률 · L000355 · 간주 «수용한 것»

@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013098
 open Lawlean Lawlean.Sym
 
-opaque «15일» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
-opaque «60개월» : World → Entity → Prop
 opaque «각호업무» : World → Entity → Prop
 opaque «강구» : World → Entity → Prop
 opaque «개선명령/1» : World → Entity → Prop
@@ -40,8 +37,6 @@ opaque «권고/1» : World → Entity → Prop
 opaque «권한위임/1» : World → Entity → Prop
 opaque «금지명령받은자» : World → Entity → Prop
 opaque «금지명령발령/1» : World → Entity → Prop
-opaque «금지후6개월/1» : World → Entity → Prop
-opaque «기간10년» : World → Entity → Prop
 opaque «기간연장한도» : World → Entity → Entity → Prop
 opaque «기기관» : World → Entity → Entity → Prop
 opaque «기록/1» : World → Entity → Prop
@@ -120,7 +115,6 @@ opaque «신고받음» : World → Entity → Entity → Prop
 opaque «신고자» : World → Entity → Prop
 opaque «신청/2» : World → Entity → Entity → Prop
 opaque «신청자» : World → Entity → Prop
-opaque «신청자료제출후15년경과» : World → Entity → Prop
 opaque «실시» : World → Entity → Prop
 opaque «실태조사/1» : World → Entity → Prop
 opaque «심의/1» : World → Entity → Prop
@@ -148,7 +142,6 @@ opaque «유통/2» : World → Entity → Entity → Prop
 opaque «유효기간만료» : World → Entity → Prop
 opaque «유효기간연장» : World → Entity → Entity → Prop
 opaque «유효기간종료/2» : World → Entity → Entity → Prop
-opaque «유효기간종료전1년» : World → Entity → Entity → Prop
 opaque «의견제출/1» : World → Entity → Prop
 opaque «의견제출기간연장/1» : World → Entity → Prop
 opaque «이전신청자료동일» : World → Entity → Entity → Prop
@@ -171,7 +164,6 @@ opaque «정보공개/1» : World → Entity → Prop
 opaque «정보제공요청/1» : World → Entity → Prop
 opaque «정보청구/1» : World → Entity → Prop
 opaque «정보청구자» : World → Entity → Prop
-opaque «제1항처분» : World → Entity → Prop
 opaque «제조또는수입» : World → Entity → Entity → Prop
 opaque «제조또는수입예정» : World → Entity → Entity → Prop
 opaque «제조또는수입하려는자» : World → Entity → Prop
@@ -193,7 +185,6 @@ opaque «조사» : World → Entity → Prop
 opaque «조사연구사항/1» : World → Entity → Prop
 opaque «조치명령/1» : World → Entity → Prop
 opaque «조치명령받은자» : World → Entity → Prop
-opaque «주기2년» : World → Entity → Prop
 opaque «주소/1» : World → Entity → Prop
 opaque «중개/1» : World → Entity → Prop
 opaque «증여행위/1» : World → Entity → Prop
@@ -225,6 +216,15 @@ opaque «확인» : World → Entity → Prop
 opaque «확인받다» : World → Entity → Prop
 opaque «환경부정영향» : World → Entity → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
+
+opaque «□공개대상자료» : Quantity.Value → World → Entity → Prop
+opaque «□위반대상제품» : Quantity.Value → World → Entity → Prop
+opaque «□처분» : Quantity.Value → World → Entity → Prop
+opaque «금지후□» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «신청자료제출후□경과» : Quantity.Value → World → Entity → Prop
+opaque «유효기간종료전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -517,8 +517,6 @@ opaque «표시기준위반제조» : World → Entity → Entity → Prop
 opaque «금지명령받음» : World → Entity → Entity → Prop
 
 opaque «확인승인신청» : World → Entity → Entity → Prop
-
-opaque «금지후6개월» : World → Entity → Entity → Prop
 
 opaque «살생물제품사용» : World → Entity → Entity → Prop
 
@@ -937,8 +935,6 @@ def «공개대상외자료».delegated : Delegated Unit :=
 
 opaque «이미공개된자료» : World → Entity → Prop
 
-opaque «제29조공개대상자료» : World → Entity → Prop
-
 opaque «보호기간경과» : World → Entity → Entity → Prop
 
 opaque «영업비밀자료» : World → Entity → Prop
@@ -1083,8 +1079,6 @@ opaque «제품승인등미취득» : World → Entity → Prop
 
 opaque «제품승인취소중지» : World → Entity → Prop
 
-opaque «제27조표시미이행» : World → Entity → Prop
-
 opaque «안전표시기준미준수» : World → Entity → Prop
 
 opaque «중개» : World → Entity → Entity → Prop
@@ -1092,8 +1086,6 @@ opaque «중개» : World → Entity → Entity → Prop
 opaque «구매대행» : World → Entity → Entity → Prop
 
 opaque «즉시삭제기술조치» : World → Entity → Prop
-
-opaque «제1항위반대상제품» : World → Entity → Prop
 
 opaque «교환» : World → Entity → Prop
 
@@ -2725,7 +2717,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, a) => («금지명령받은자» w x)
     --| 조건: 금지명령받음 (x 가 사건 a 로 제품 y 의 제조 또는 수입 금지 명령을 받음), 금지후6개월 (사건 a 가 금지명령을 받은 날부터 6개월이 지나기 전 기간에 속함)
-    cond := fun w (x, y, a) => (∃ e : Entity, ((«금지명령받음» w x y) ∧ («금지후6개월/1» w a)))
+    cond := fun w (x, y, a) => (∃ e : Entity, ((«금지명령받음» w x y) ∧ («금지후□» (.period { months := 6 }) w a)))
     --| 행위: 확인승인신청 (x 가 제품 y 에 대해 제10조제1항 확인 또는 제6항 승인을 신청함)
     act := fun w (x, y, a) => («확인승인신청» w x y) }
 
@@ -2801,7 +2793,7 @@ def A13.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 재승인신청대상 (x 가 제12조제5항에 따라 물질승인을 다시 받으려는 자이다)
     subject := fun w (x, i, k, a) => («재승인신청대상» w x)
     --| 조건: 살생물물질 (정의어: 유해생물 제거등 기능의 화학물질·천연물질·미생물), 재승인신청대상 (x 가 제12조제5항에 따라 물질승인을 다시 받으려는 자이다)
-    cond := fun w (x, i, k, a) => ((«살생물물질» w i) ∧ («재승인신청대상» w x) ∧ («유효기간종료전1년» w x i))
+    cond := fun w (x, i, k, a) => ((«살생물물질» w i) ∧ («재승인신청대상» w x) ∧ («유효기간종료전□» (.period { years := 1 }) w x i))
     --| 행위: 물질승인신청 (x 가 사건 e 로 물질승인을 신청한다), 기후에너지환경부장관 (x 는 기후에너지환경부장관), 자료구비 (x 가 자료 c 를 갖춘다)
     act := fun w (x, i, k, a) => (∃ e : Entity, ((«물질승인신청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto13 : Entity, ((«기후에너지환경부장관» w auto13) ∧ Sym.«상대방» w e auto13)) ∧ Sym.«대상» w e i ∧ (∃ c : Entity, ((«자료구비» w x c) ∧ Sym.«내용» w e c))))
     --| 면제: -
@@ -3362,7 +3354,7 @@ def A22.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 열람종료 (열람기간이 끝난 시점 a), 평가서초안 (y 는 사건 x 에서 작성된 평가서 초안)
     cond := fun w (x, i, a, e) => ((«열람종료» w a i) ∧ («평가서초안» w i i))
     --| 행위: 의견제출 (e 는 평가서 초안에 대한 의견 제출)
-    act := fun w (x, i, a, e) => (∃ e : Entity, ((«의견제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto34 : Entity, ((«30일» w auto34) ∧ («기한내/3» w e a auto34))))) }
+    act := fun w (x, i, a, e) => (∃ e : Entity, ((«의견제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.period { days := 30 })) ∧ («기한내/3» w e a auto34))))) }
 
 --| 생활화학제품 및 살생물제의 안전관리에 관한 법률 · L013098.A22.P3 · 규범 N7 (permission)
 --| 병렬 2/2; 부득이사유 미정의
@@ -3374,7 +3366,7 @@ def A22.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 평가서초안 (y 는 사건 x 에서 작성된 평가서 초안), 부득이사유 (부득이한 사유)
     cond := fun w (x, i, e) => ((«평가서초안» w i i) ∧ (Sym.evaluative2 "부득이한 사유" "L013098.A48_13.P3" w x i))
     --| 행위: 의견제출기간연장 (e 는 부득이한 사유로 의견 제출기간 연장을 요청)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«의견제출기간연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto35 : Entity, ((«30일» w auto35) ∧ («기한내» w e auto35))))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«의견제출기간연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto35 : Entity, ((Quantity.denotes w auto35 (.period { days := 30 })) ∧ («기한내» w e auto35))))) }
 
 --| 생활화학제품 및 살생물제의 안전관리에 관한 법률 · L013098.A22.P4 · 규범 N8 (obligation)
 def A22.N8 : NormB (Entity × Entity × Entity) :=
@@ -3385,7 +3377,7 @@ def A22.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 의견제출 (e 는 평가서 초안에 대한 의견 제출), 열람종료 (열람기간이 끝난 시점 a), 평가서초안 (y 는 사건 x 에서 작성된 평가서 초안)
     cond := fun w (x, i, a) => ((«의견제출» w a i) ∨ ((«열람종료» w a i) ∧ («평가서초안» w i i)))
     --| 행위: 심의 (e 는 관리위원회의 심의 사건), 제품승인여부결정 (e 는 제품승인 여부 결정)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«심의» w e i) ∧ («제품승인여부결정» w e i) ∧ (∃ auto36 : Entity, ((«30일» w auto36) ∧ («기한내/3» w e a auto36))))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«심의» w e i) ∧ («제품승인여부결정» w e i) ∧ (∃ auto36 : Entity, ((Quantity.denotes w auto36 (.period { days := 30 })) ∧ («기한내/3» w e a auto36))))) }
 
 --| 생활화학제품 및 살생물제의 안전관리에 관한 법률 · L013098.A22.P5 · 규범 N9 (power)
 def A22.N9 : NormB (Entity × Entity × Entity) :=
@@ -3458,7 +3450,7 @@ def A26.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, i, e) => («기후에너지환경부장관» w x)
     --| 조건: 기준살생물제품 (x 는 기준살생물제품), 제품유사성인정 (x 는 제25조제2항의 제품유사성 인정)
-    cond := fun w (x, i, e) => ((«기준살생물제품» w i) ∧ (∃ j : Entity, ((«제품유사성인정» w j) ∧ («유사» w j i) ∧ («제1항처분» w i))))
+    cond := fun w (x, i, e) => ((«기준살생물제품» w i) ∧ (∃ j : Entity, ((«제품유사성인정» w j) ∧ («유사» w j i) ∧ («□처분» (.ref "L013098.A26.P1") w i))))
     --| 행위: 심의 (e 는 관리위원회의 심의 사건), 제품유사성인정취소 (사건 e 에서 제품유사성 인정을 취소함), 중지명령 (사건 e 에서 대상 살생물제품의 제조 또는 수입 중지를 명함)
     act := fun w (x, i, e) => (∃ j : Entity, (∃ e : Entity, (((«심의» w e x) ∧ («제품유사성인정취소» w e j)) ∨ («중지명령» w e j))))
     --| 대체 이행: -
@@ -3781,7 +3773,7 @@ def A31.N1 : NormB (Entity × Entity) :=
     --| 행위: 자료공개 (x 가 자료 c 를 공개함)
     act := fun w (x, c) => («자료공개» w x c)
     --| 면제: 이미공개된자료 (국내외에 이미 공개된 자료), 제29조공개대상자료 (제29조제1항 또는 제2항에 따라 공개하여야 하는 자료), 공개대상외자료
-    exempt := fun w (x, c) => ((«이미공개된자료» w c) ∨ («제29조공개대상자료» w c) ∨ («공개대상외자료» w c)) }
+    exempt := fun w (x, c) => ((«이미공개된자료» w c) ∨ («□공개대상자료» (.ref "L013098.A29") w c) ∨ («공개대상외자료» w c)) }
 
 --| 생활화학제품 및 살생물제의 안전관리에 관한 법률 · L013098.A31.P2 · 규범 N2 (permission)
 --| 관리위원회 심의를 거쳐 공개하지 않을 수 있음
@@ -3894,7 +3886,7 @@ def A33.N4 : NormB (Entity × Entity × Entity) :=
     --| 행위: -
     act := fun w (x, i, y) => (∃ e : Entity, ((«사용동의받다» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ («동물실험최소화목적» w e)))
     --| 면제: -
-    exempt := fun w (x, i, y) => («신청자료제출후15년경과» w i) }
+    exempt := fun w (x, i, y) => («신청자료제출후□경과» (.period { years := 15 }) w i) }
 
 --| 생활화학제품 및 살생물제의 안전관리에 관한 법률 · L013098.A33.P4 · 규범 N5 (obligation)
 --| 정당한 사유 없으면 요청에 따라야 함
@@ -3981,7 +3973,7 @@ def A35.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («누구든지» w x)
     --| 조건: 제품 (x 는 제조·수입·판매·유통되는 제품), 제1항위반대상제품 (x 는 제35조제1항 각 호의 어느 하나에 해당하는 제품)
-    cond := fun w (x, y) => ((«제품» w y) ∧ («제1항위반대상제품» w y))
+    cond := fun w (x, y) => ((«제품» w y) ∧ («□위반대상제품» (.ref "L013098.A35.P1") w y))
     --| 행위: 판매 (x 가 개체 y 를 판매하는 행위(사건 e)), 증여행위 (x 가 y 를 증여하는 행위), 진열 (x 가 y 를 진열하는 행위), 보관 (x 가 y 를 보관하는 행위), 저장 (x 가 y 를 저장하는 행위), 판매목적 (행위 e 가 판매 또는 증여의 목적으로 이루어짐)
     act := fun w (x, y) => (∃ e : Entity, (((«판매/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ ((«증여행위/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ (((«진열/1» w e) ∨ («보관/1» w e) ∨ («저장/1» w e)) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («판매목적/1» w e)))) }
 
@@ -4115,7 +4107,7 @@ def A39.N2 : NormB (Entity × Entity) :=
     --| 조건: 가산금징수기간 (기간 p 는 가산금 g 의 징수기간)
     cond := fun w (g, p) => («가산금징수기간» w p g)
     --| 행위: 가산금징수 (사건 e 는 가산금을 징수하는 행위)
-    act := fun w (g, p) => ¬ (∃ e : Entity, ((«가산금징수» w e) ∧ Sym.«대상» w e g ∧ Sym.«내용» w e p ∧ (∃ auto50 : Entity, ((«60개월» w auto50) ∧ («초과» w p auto50))))) }
+    act := fun w (g, p) => ¬ (∃ e : Entity, ((«가산금징수» w e) ∧ Sym.«대상» w e g ∧ Sym.«내용» w e p ∧ (∃ auto50 : Entity, ((Quantity.denotes w auto50 (.period { months := 60 })) ∧ («초과» w p auto50))))) }
 
 --| 생활화학제품 및 살생물제의 안전관리에 관한 법률 · L013098.A39.P2 · 규범 N3 (declaration)
 --| 병렬 1/2: 기간을 정하여 독촉을 하고
@@ -4567,11 +4559,11 @@ def A48_7.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 구제급여지급결정 (c 는 구제급여 지급결정 (지급 대상 여부·피해등급)), 구제급여 (x 는 구제급여)
     cond := fun w (x, k, e) => ((«구제급여지급결정/2» w k e) ∧ («구제급여» w e))
     --| 행위: 지급 (e 는 구제급여 지급 행위)
-    act := fun w (x, k, e) => (∃ f : Entity, ((«지급/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f e ∧ (∃ auto57 : Entity, ((«30일» w auto57) ∧ («기한내/3» w f k auto57)))))
+    act := fun w (x, k, e) => (∃ f : Entity, ((«지급/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f e ∧ (∃ auto57 : Entity, ((Quantity.denotes w auto57 (.period { days := 30 })) ∧ («기한내/3» w f k auto57)))))
     --| 면제: -
     exempt := fun w (x, k, e) => False
     --| 대체 이행: 부득이사유 (부득이한 사유), 연장 (e 는 지급기간 연장 행위)
-    alt := fun w (x, k, e) => (∃ d : Entity, ((Sym.evaluative2 "부득이한 사유" "L013098.A48_13.P3" w d k) ∧ (∃ f : Entity, ((«연장/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f e ∧ (∃ auto58 : Entity, ((«15일» w auto58) ∧ («기간연장한도» w f auto58))) ∧ (∃ auto59 : Entity, ((«수1» w auto59) ∧ («연장횟수» w f auto59))))))) }
+    alt := fun w (x, k, e) => (∃ d : Entity, ((Sym.evaluative2 "부득이한 사유" "L013098.A48_13.P3" w d k) ∧ (∃ f : Entity, ((«연장/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f e ∧ (∃ auto58 : Entity, ((Quantity.denotes w auto58 (.period { days := 15 })) ∧ («기간연장한도» w f auto58))) ∧ (∃ auto59 : Entity, ((«수1» w auto59) ∧ («연장횟수» w f auto59))))))) }
 
 --| 생활화학제품 및 살생물제의 안전관리에 관한 법률 · L013098.A48_8.P1 · 규범 N1 (obligation)
 --| 유족 청구에 따른 지급
@@ -4846,7 +4838,7 @@ def A49.N1 : NormB (Entity × Entity) :=
     --| 조건: 안전확인대상생활화학제품 (x 는 안전확인대상생활화학제품), 제조 (x 가 살생물제품 i 를 제조함), 수입 (x 가 살생물제품 i 를 수입함)
     cond := fun w (x, k) => ((«안전확인대상생활화학제품» w k) ∧ ((«제조» w x k) ∨ («수입» w x k)))
     --| 행위: 기록 (e 는 사항 c 를 기록(전자문서 포함)하는 행위의 주체 x 에 의한 사건), 제품명과수량 (c 는 제조 또는 수입한 안전확인대상생활화학제품 k 의 제품명과 수량에 관한 기록 사항), 보존 (e 는 기록 c 를 10년간 보존하는 행위)
-    act := fun w (x, k) => (∃ e c : Entity, ((«기록/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («제품명과수량» w c k) ∧ («기후에너지환경부령대로» w e) ∧ (∃ e2 : Entity, ((«보존/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c ∧ («기간10년» w e2))))) }
+    act := fun w (x, k) => (∃ e c : Entity, ((«기록/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («제품명과수량» w c k) ∧ («기후에너지환경부령대로» w e) ∧ (∃ e2 : Entity, ((«보존/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c ∧ («기간□» (.period { years := 10 }) w e2))))) }
 
 --| 생활화학제품 및 살생물제의 안전관리에 관한 법률 · L013098.A49.P2 · 규범 N2 (obligation)
 --| 구분 제1호(살생물물질 제조수입자)·제2호(제품 제조수입자)에 따라 자료 내용이 다름; 항 본문 단일 의무로 처리. 살생물물질 대상은 정의어 살생물물질 참조
@@ -4858,7 +4850,7 @@ def A49.N2 : NormB (Entity × Entity) :=
     --| 조건: 안전확인대상생활화학제품 (x 는 안전확인대상생활화학제품), 살생물제 (x 는 살생물제), 제조 (x 가 살생물제품 i 를 제조함), 수입 (x 가 살생물제품 i 를 수입함)
     cond := fun w (x, k) => (((«안전확인대상생활화학제품» w k) ∨ («살생물제» w k)) ∧ ((«제조» w x k) ∨ («수입» w x k)))
     --| 행위: 보고 (사건 e 는 조치 결과 등을 보고하는 행위), 기후에너지환경부장관 (x 는 기후에너지환경부장관)
-    act := fun w (x, k) => (∃ e c : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto61 : Entity, ((«기후에너지환경부장관» w auto61) ∧ Sym.«상대방» w e auto61)) ∧ Sym.«내용» w e c ∧ («자료» w c k) ∧ («주기2년» w e))) }
+    act := fun w (x, k) => (∃ e c : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto61 : Entity, ((«기후에너지환경부장관» w auto61) ∧ Sym.«상대방» w e auto61)) ∧ Sym.«내용» w e c ∧ («자료» w c k) ∧ («주기□» (.period { years := 2 }) w e))) }
 
 --| 생활화학제품 및 살생물제의 안전관리에 관한 법률 · L013098.A49.P3 · 규범 N3 (permission)
 --| 면제 사유는 기후에너지환경부령 위임; 다른 법령에 따른 자료보고 여부 판단은 불확정
@@ -5365,7 +5357,8 @@ def A58.I1 : SanctionB :=
     --| 부과 요건: 신고위반제조 (x 가 신고를 하지 아니하거나 거짓·부정한 방법으로 신고하고 안전확인대상생활화학제품 c 를 제조 또는 수입함)
     trigger := fun w x => (∃ c : Entity, («신고위반제조» w x c))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 생활화학제품 및 살생물제의 안전관리에 관한 법률 · L013098.A58.I2 · 형벌 (필수, 법원)
 def A58.I2 : SanctionB :=
@@ -5375,7 +5368,8 @@ def A58.I2 : SanctionB :=
     --| 부과 요건: 명령불이행 (x 가 조치명령을 이행하지 아니함)
     trigger := fun w x => (∃ c : Entity, («명령불이행» w x c))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 생활화학제품 및 살생물제의 안전관리에 관한 법률 · L013098.A58.I3 · 형벌 (필수, 법원)
 def A58.I3 : SanctionB :=
@@ -5385,7 +5379,8 @@ def A58.I3 : SanctionB :=
     --| 부과 요건: 정보부당사용 (x 가 제공받거나 열람한 정보 c 를 부당한 목적으로 사용함)
     trigger := fun w x => (∃ c : Entity, («정보부당사용» w x c))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 생활화학제품 및 살생물제의 안전관리에 관한 법률 · L013098.A58.I4 · 형벌 (필수, 법원)
 def A58.I4 : SanctionB :=
@@ -5395,7 +5390,8 @@ def A58.I4 : SanctionB :=
     --| 부과 요건: 포장광고위반 (x 가 제품 c 의 포장 또는 광고에 관한 사항을 준수하지 아니함 (개선명령을 받은 경우 제외))
     trigger := fun w x => (∃ c : Entity, («포장광고위반» w x c))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 생활화학제품 및 살생물제의 안전관리에 관한 법률 · L013098.A58.I5 · 형벌 (필수, 법원)
 def A58.I5 : SanctionB :=
@@ -5405,7 +5401,8 @@ def A58.I5 : SanctionB :=
     --| 부과 요건: 표시광고위반 (x 가 제품 c 에 대해 제34조제2항을 위반하여 표시 또는 광고를 함)
     trigger := fun w x => (∃ c : Entity, («표시광고위반» w x c))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 생활화학제품 및 살생물제의 안전관리에 관한 법률 · L013098.A58.I5_2 · 형벌 (필수, 법원)
 def A58.I5_2 : SanctionB :=
@@ -5415,7 +5412,8 @@ def A58.I5_2 : SanctionB :=
     --| 부과 요건: 개선명령불이행 (x 가 제34조제3항 개선명령 c 를 이행하지 아니함)
     trigger := fun w x => (∃ c : Entity, («개선명령불이행» w x c))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 생활화학제품 및 살생물제의 안전관리에 관한 법률 · L013098.A58.I6 · 형벌 (필수, 법원)
 def A58.I6 : SanctionB :=
@@ -5425,7 +5423,8 @@ def A58.I6 : SanctionB :=
     --| 부과 요건: 금지물질판매등 (x 가 제35조제1항 각 호 제품 c 를 판매·증여하거나 그 목적으로 진열·보관·저장함)
     trigger := fun w x => (∃ c : Entity, («금지물질판매등» w x c))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 생활화학제품 및 살생물제의 안전관리에 관한 법률 · L013098.A58.I7 · 형벌 (필수, 법원)
 def A58.I7 : SanctionB :=
@@ -5435,7 +5434,8 @@ def A58.I7 : SanctionB :=
     --| 부과 요건: 출입검사거부 (x 가 제50조제1항에 따른 출입·검사·수거 등을 거부·방해 또는 기피함)
     trigger := fun w x => (∃ c : Entity, («출입검사거부» w x c))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 생활화학제품 및 살생물제의 안전관리에 관한 법률 · L013098.A58_2 · 형벌 (필수, 법원)
 def A58_2 : SanctionB :=
@@ -5445,7 +5445,8 @@ def A58_2 : SanctionB :=
     --| 부과 요건: 구제급여를받다 (x 가 사건 e 로 구제급여를 받음), 부정한방법 (사건 e 가 거짓이나 그 밖의 부정한 방법으로 이루어짐)
     trigger := fun w x => (∃ e : Entity, ((«구제급여를받다» w e x) ∧ («부정한방법» w e)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 생활화학제품 및 살생물제의 안전관리에 관한 법률 · L013098.A48_2.P3 · 간주 «민법상 손해배상금»
 def A48_2.P3 : Deeming :=

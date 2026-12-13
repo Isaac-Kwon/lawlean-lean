@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001754
 open Lawlean Lawlean.Sym
 
-opaque «180일이내» : World → Entity → Prop
-opaque «3개월» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «개선필요사항등/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -105,8 +103,6 @@ opaque «작성/1» : World → Entity → Prop
 opaque «재지정/1» : World → Entity → Prop
 opaque «전문가의견» : World → Entity → Prop
 opaque «접수/3» : World → Entity → Entity → Entity → Prop
-opaque «제1항보고된대행실적» : World → Entity → Prop
-opaque «제1항에따른수용사용» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출받음/3» : World → Entity → Entity → Entity → Prop
 opaque «제한기간/1» : World → Entity → Prop
@@ -132,6 +128,13 @@ opaque «협조요청가능» : World → Entity → Prop
 opaque «확대» : World → Entity → Prop
 opaque «확보» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
+
+opaque «□또는□해당» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□보고된대행실적» : Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□에따른수용사용» : Quantity.Value → World → Entity → Prop
+opaque «□취소제외» : Quantity.Value → World → Entity → Prop
+opaque «취소일□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «교통시설정비촉진» : World → Entity → Prop
 
@@ -635,13 +638,9 @@ opaque «피성년후견피한정후견» : World → Entity → Prop
 
 opaque «등록취소» : World → Entity → Entity → Prop
 
-opaque «제1호취소제외» : World → Entity → Prop
-
 opaque «실형집행완료» : World → Entity → Entity → Prop
 
 opaque «임원» : World → Entity → Entity → Prop
-
-opaque «제2호또는제3호해당» : World → Entity → Prop
 
 opaque «폐업» : World → Entity → Entity → Prop
 
@@ -678,8 +677,6 @@ opaque «업무완료» : World → Entity → Entity → Prop
 opaque «공고하다» : World → Entity → Entity → Prop
 
 opaque «행정처분내용» : World → Entity → Prop
-
-opaque «매년1회이상» : World → Entity → Prop
 
 opaque «대행업무» : World → Entity → Prop
 
@@ -743,8 +740,6 @@ opaque «업무정지명령» : World → Entity → Entity → Prop
 
 opaque «재지정» : World → Entity → Entity → Prop
 
-opaque «취소일2년이내» : World → Entity → Entity → Prop
-
 opaque «결격자» : World → Entity → Prop
 
 opaque «설립운영임원직원» : World → Entity → Entity → Prop
@@ -766,10 +761,6 @@ opaque «시행» : World → Entity → Entity → Prop
 opaque «공청회등» : World → Entity → Entity → Prop
 
 opaque «의견수렴» : World → Entity → Entity → Prop
-
-opaque «제1호사항» : World → Entity → Prop
-
-opaque «제2호사항» : World → Entity → Prop
 
 opaque «대통령령사항» : World → Entity → Prop
 def «대통령령사항».delegated : Delegated Unit :=
@@ -932,8 +923,6 @@ opaque «사용하지아니함» : World → Entity → Entity → Prop
 opaque «교통량감소프로그램» : World → Entity → Entity → Prop
 
 opaque «분할납부허가» : World → Entity → Entity → Prop
-
-opaque «300만원초과» : World → Entity → Prop
 
 opaque «분할납부조건» : World → Entity → Prop
 def «분할납부조건».delegated : Delegated Unit :=
@@ -1295,7 +1284,7 @@ def «보행자전거대중교통통합교통체계» : World → Entity → Pro
 
 --| 도시교통정비 촉진법 · L001754.A39 · 정의 «분할납부대상»
 def «분할납부대상» : World → Entity → Prop :=
-  fun w x => ((«부담금» w x) ∧ («300만원초과» w x))
+  fun w x => ((«부담금» w x) ∧ (Quantity.denotes w x (.bound .gt (.money 3000000))))
 
 --| 도시교통정비 촉진법 · L001754.A49.P1 · 정의 «특별회계»
 def «특별회계» : World → Entity → Prop :=
@@ -1671,7 +1660,7 @@ def A12.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 특별규정있음 (x 에 관하여 이 법에 특별한 규정이 있다)
-    cond := fun w x => (∃ c : Entity, ((«제1항에따른수용사용» w c) ∧ («특별규정있음» w c)))
+    cond := fun w x => (∃ c : Entity, ((«□에따른수용사용» (.ref "L001754.A12.P1") w c) ∧ («특별규정있음» w c)))
     --| 행위: 공익사업토지보상법적용 (x 에 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」이 적용된다)
     act := fun w x => («공익사업토지보상법적용» w x)
     --| 면제: 특별규정있음 (x 에 관하여 이 법에 특별한 규정이 있다)
@@ -1818,7 +1807,7 @@ def A16.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 교통영향평가서 (x 는 교통영향평가서), 접수 (사건 e 로 이의신청 c 를 접수한다)
     cond := fun w (x, e, a) => (∃ w' : Entity, ((«교통영향평가서» w w') ∧ («접수/3» w a x w')))
     --| 행위: -
-    act := fun w (x, e, a) => (∃ e : Entity, ((«통보» w e) ∧ Sym.«행위자» w e x ∧ («시기» w e a) ∧ (∃ auto2 : Entity, ((«3개월» w auto2) ∧ («이내» w e auto2)))))
+    act := fun w (x, e, a) => (∃ e : Entity, ((«통보» w e) ∧ Sym.«행위자» w e x ∧ («시기» w e a) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { months := 3 })) ∧ («이내» w e auto2)))))
     --| 면제: -
     exempt := fun w (x, e, a) => («관계기관협의기간» w a) }
 
@@ -2106,7 +2095,7 @@ def A24_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 변경신고 (사건 e 로 x 가 변경내용 c 를 승인관청에 사전 신고한다)
     cond := fun w (x, c) => (∃ e : Entity, ((«변경신고/1» w e) ∧ Sym.«대상» w e c ∧ Sym.«상대방» w e x))
     --| 행위: 변경신고수리결정 (승인관청 x 가 변경신고 c 에 대해 수리 여부를 결정한다), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, c) => (∃ e : Entity, ((«변경신고수리결정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto7 : Entity, ((«180일이내» w auto7) ∧ («기한» w e auto7))))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«변경신고수리결정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.bound .le (.period { days := 180 }))) ∧ («기한» w e auto7))))) }
 
 --| 도시교통정비 촉진법 · L001754.A24_2.P3 · 규범 N4 (obligation)
 --| 병렬 2/2: 통지 의무
@@ -2176,7 +2165,7 @@ def A26.N3 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («자» w x)
     --| 조건: 피성년후견피한정후견 (x 는 피성년후견인 또는 피한정후견인), 등록취소 (사건 e 로 x 의 등록이 제29조에 따라 취소됨), 제1호취소제외 (등록취소가 제29조 제1호에 해당하여 이루어진 경우), 2년경과 (날부터 2년이 지나지 아니한), 실형집행완료 (x 가 이 법 위반으로 징역 이상의 실형을 선고받고 그 집행이 끝나거나 집행이 면제됨(사건 e)), 법인대표자 (x 는 법인의 대표자), 임원 (x 는 법인 y 의 임원), 제2호또는제3호해당 (x 가 제3항 제2호 또는 제3호에 해당함)
-    cond := fun w x => ((«피성년후견피한정후견» w x) ∨ (∃ e : Entity, ((«등록취소» w e x) ∧ ¬ («제1호취소제외» w e) ∧ (Sym.evaluative2 "날부터 2년이 지나지 아니한" "L001754.A26.P3.I2" w e x))) ∨ (∃ e : Entity, ((«실형집행완료» w e x) ∧ (Sym.evaluative2 "날부터 2년이 지나지 아니한" "L001754.A26.P3.I2" w e x))) ∨ (∃ y : Entity, ((«법인대표자/2» w x y) ∧ («피성년후견피한정후견» w y))) ∨ (∃ y : Entity, ((«임원» w x y) ∧ («제2호또는제3호해당» w x))))
+    cond := fun w x => ((«피성년후견피한정후견» w x) ∨ (∃ e : Entity, ((«등록취소» w e x) ∧ ¬ («□취소제외» (.ref "L001754.A26.P3.I1") w e) ∧ (Quantity.span .ge ({ years := 2 }) w e x))) ∨ (∃ e : Entity, ((«실형집행완료» w e x) ∧ (Quantity.span .ge ({ years := 2 }) w e x))) ∨ (∃ y : Entity, ((«법인대표자/2» w x y) ∧ («피성년후견피한정후견» w y))) ∨ (∃ y : Entity, ((«임원» w x y) ∧ («□또는□해당» (.ref "L001754.A26.P3.I2") (.ref "L001754.A26.P3.I3") w x))))
     --| 행위: 등록 (사건 e 로 c 를 시스템에 등록), 국토교통부장관 (x 는 국토교통부장관), 교통영향평가대행자 (x 는 교통영향평가대행자)
     act := fun w x => ¬ (∃ e : Entity, ((«등록» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«국토교통부장관» w auto10) ∧ Sym.«상대방» w e auto10)) ∧ (∃ auto11 : Entity, ((«교통영향평가대행자» w auto11) ∧ Sym.«대상» w e auto11)))) }
 
@@ -2228,7 +2217,7 @@ def A31.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, e, c) => («국토교통부장관» w x)
     --| 조건: 매년1회이상 (x 는 매년 1회 이상의 주기로 행해지는 사건), 행정처분내용 (x 는 교통영향평가대행자에 대한 행정처분 내용)
-    cond := fun w (x, e, c) => ((«매년1회이상» w e) ∧ («행정처분내용» w c))
+    cond := fun w (x, e, c) => ((Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))) ∧ («행정처분내용» w c))
     --| 행위: 교통영향평가대행자 (x 는 교통영향평가대행자), 공고하다 (사건 e 로 c 를 공고한다)
     act := fun w (x, e, c) => (∃ b : Entity, ((«교통영향평가대행자» w b) ∧ («공고하다» w e c))) }
 
@@ -2366,7 +2355,7 @@ def A32_5.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 교육기관 (x 는 교통영향평가교육훈련기관), 지정취소 (사건 e 로 국토교통부장관이 기관 y 의 지정을 취소함)
     cond := fun w (x, y, a) => ((«교육기관» w y) ∧ (∃ a : Entity, ((«지정취소/1» w a) ∧ Sym.«대상» w a y)))
     --| 행위: 재지정 (사건 e 로 기관 y 를 교육훈련기관으로 다시 지정함), 취소일2년이내 (사건 e 가 지정취소 사건 a 로부터 2년 이내에 일어남)
-    act := fun w (x, y, a) => ¬ (∃ e : Entity, ((«재지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («취소일2년이내» w e a))) }
+    act := fun w (x, y, a) => ¬ (∃ e : Entity, ((«재지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («취소일□» (.bound .le (.period { years := 2 })) w e a))) }
 
 --| 도시교통정비 촉진법 · L001754.A32_5.P3 · 규범 N3 (prohibition)
 def A32_5.N3 : NormB (Entity × Entity) :=
@@ -2399,7 +2388,7 @@ def A33.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장 (x 는 시장)
     subject := fun w (x, e, c) => («시장» w x)
     --| 조건: 제1호사항 (x 는 제34조에 따른 자동차 운행제한에 관한 사항), 제2호사항 (x 는 제35조에 따른 혼잡통행료 부과ㆍ징수에 관한 사항)
-    cond := fun w (x, e, c) => ((«제1호사항» w c) ∨ («제2호사항» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L001754.A33.P1.I1") w c) ∨ («□사항» (.ref "L001754.A33.P1.I2") w c))
     --| 행위: 지방교통위원회심의 (사건 e 에서 지방교통위원회가 지역 i 에 대해 심의함)
     act := fun w (x, e, c) => (∃ e : Entity, ((«지방교통위원회심의» w e c) ∧ Sym.«행위자» w e x)) }
 
@@ -3148,7 +3137,7 @@ def A51_2.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, c, e, f, g) => («국토교통부장관» w x)
     --| 조건: 보고 (사건 e 로 x 가 y 에게 c 를 보고한다)
-    cond := fun w (x, c, e, f, g) => ((«보고/1» w f) ∧ Sym.«행위자» w f c ∧ Sym.«대상» w f c ∧ («제1항보고된대행실적» w c))
+    cond := fun w (x, c, e, f, g) => ((«보고/1» w f) ∧ Sym.«행위자» w f c ∧ Sym.«대상» w f c ∧ («□보고된대행실적» (.ref "L001754.A51_2.P1") w c))
     --| 행위: 관리 (사건 e 는 교통영향평가 업무 육성을 위한 대행실적의 관리), 체계적육성 (교통영향평가 업무를 체계적으로 육성하려는 목적), 공고 (사건 e 는 대행실적의 공고)
     act := fun w (x, c, e, f, g) => (∃ e : Entity, ((«관리/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (OT.evaluative "체계적으로 육성하기 위하여" "L001754.A51_2.P2" w e) ∧ (∃ d : Entity, ((«공고/1» w d) ∧ Sym.«행위자» w d x ∧ Sym.«대상» w d c)))) }
 
@@ -3327,7 +3316,8 @@ def A57.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A24.N1 w (x, i, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 도시교통정비 촉진법 · L001754.A59.P2 · 벌금 (필수, 법원)
 def A59.P2 : SanctionB :=

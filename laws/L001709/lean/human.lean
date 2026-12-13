@@ -11,9 +11,9 @@ opaque «설치/1» : World → Entity → Prop
 opaque «이» : World → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
 
-opaque «각급법원설치관할정함» : World → Entity → Entity → Prop
-
 opaque «법조직법제3조3항» : World → Entity → Prop
+
+opaque «각급법원설치관할정함» : World → Entity → Entity → Prop
 
 opaque «법원» : World → Entity → Prop
 
@@ -50,10 +50,6 @@ opaque «정함» : World → Entity → Entity → Prop
 opaque «각급법원» : World → Entity → Prop
 
 opaque «지방법원또는지원» : World → Entity → Prop
-
-opaque «제34조1항1호사건» : World → Entity → Prop
-
-opaque «제34조1항2호사건» : World → Entity → Prop
 
 opaque «시군법원설치» : World → Entity → Entity → Prop
 

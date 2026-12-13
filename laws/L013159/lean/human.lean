@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013159
 open Lawlean Lawlean.Sym
 
-opaque «3일전» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
 opaque «관계» : World → Entity → Entity → Prop
@@ -68,6 +67,11 @@ opaque «통보/1» : World → Entity → Prop
 opaque «파악/1» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
+
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «보고기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -463,8 +467,6 @@ opaque «정지중인증업무» : World → Entity → Prop
 
 opaque «지정기준미달» : World → Entity → Prop
 
-opaque «기간6개월이내» : World → Entity → Prop
-
 opaque «사용정지» : World → Entity → Prop
 
 opaque «보완재점검명령» : World → Entity → Entity → Prop
@@ -532,8 +534,6 @@ def «필요한사항규정».delegated : Delegated Unit :=
   { src := "L013159.A25_2.P4", instrument := "대통령령", what := "미세먼지연구ㆍ관리센터의 지정 및 운영 등에 필요한 사항" }
 
 opaque «국가지방자치단체» : World → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Prop
 
 opaque «지정» : World → Entity → Entity → Prop
 
@@ -1377,7 +1377,7 @@ def A20.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 비상저감조치발령 (x 는 비상저감조치를 발령한 사건 e 의 발령 주체 상황), 발령일 (e 는 사건 k 의 발령일)
     cond := fun w (x, k, e) => ((«비상저감조치발령» w x) ∧ («발령일» w e k))
     --| 행위: 보고 (e 는 주체 x 가 상대 y 에게 대상을 보고하는 사건), 조치결과 (c 는 비상저감조치의 조치결과), 기후에너지환경부장관 (x 는 기후에너지환경부장관), 보고기한30일 (그 발령일부터 30일 이내)
-    act := fun w (x, k, e) => (∃ b c : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e c ∧ («조치결과» w c) ∧ («기후에너지환경부장관» w b) ∧ (Sym.evaluative2 "그 발령일부터 30일 이내" "L013159.A20.P1" w e k))) }
+    act := fun w (x, k, e) => (∃ b c : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e c ∧ («조치결과» w c) ∧ («기후에너지환경부장관» w b) ∧ («보고기한□» (.period { days := 30 }) w e k))) }
 
 --| 미세먼지 저감 및 관리에 관한 특별법 · L013159.A20.P2 · 규범 N2 (declaration)
 def A20.N2 : NormB (Entity × Entity) :=
@@ -1647,7 +1647,7 @@ def A25.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 성능인증기관, 부정지정 (c 는 거짓이나 그 밖의 부정한 방법으로 지정을 받은 사건), 정지중인증업무 (x 는 업무정지 기간 중에 인증업무를 수행한 성능인증기관), 지정기준미달 (x 는 제24조제8항에 따른 성능인증기관 지정 기준에 맞지 아니한 기관)
     cond := fun w (x, y, p) => ((«성능인증기관» w y) ∧ ((«부정지정/1» w y) ∨ («정지중인증업무» w y) ∨ («지정기준미달» w y)))
     --| 행위: 지정취소 (e 는 기후에너지환경부장관이 미세먼지연구ㆍ관리센터의 지정을 취소하는 처분 사건), 업무정지명령 (기간 p 동안 성능인증기관 업무의 전부 또는 일부 정지를 명하는 처분), 기간6개월이내 (p 는 6개월 이내의 기간)
-    act := fun w (x, y, p) => ((«지정취소/1» w y) ∨ ((«업무정지명령» w y p) ∧ («기간6개월이내» w p)))
+    act := fun w (x, y, p) => ((«지정취소/1» w y) ∨ ((«업무정지명령» w y p) ∧ («기간□» (.bound .le (.period { months := 6 })) w p)))
     --| 면제: 부정지정 (c 는 거짓이나 그 밖의 부정한 방법으로 지정을 받은 사건), 정지중인증업무 (x 는 업무정지 기간 중에 인증업무를 수행한 성능인증기관), 지정취소 (e 는 기후에너지환경부장관이 미세먼지연구ㆍ관리센터의 지정을 취소하는 처분 사건)
     exempt := fun w (x, y, p) => (((«부정지정/1» w y) ∨ («정지중인증업무» w y)) ∧ («지정취소/1» w y)) }
 
@@ -1671,7 +1671,7 @@ def A25.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 성능점검기준미달 (x 는 기후에너지환경부령으로 정하는 기준에 맞지 아니한 성능점검 결과), 성능점검의무자 (x 는 제24조제7항에 따라 성능점검을 받아 간이측정기를 사용하여야 하는 자)
     cond := fun w (x, i, p) => ((«성능점검기준미달» w i) ∧ («성능점검의무자» w i))
     --| 행위: 보완재점검명령 (기간 p 내 보완 후 재점검을 명하는 처분), 기간6개월이내 (p 는 6개월 이내의 기간)
-    act := fun w (x, i, p) => ((«보완재점검명령» w i p) ∧ («기간6개월이내» w p))
+    act := fun w (x, i, p) => ((«보완재점검명령» w i p) ∧ («기간□» (.bound .le (.period { months := 6 })) w p))
     --| 면제: 거짓성능점검 (c 는 거짓이나 그 밖의 부정한 방법으로 성능점검을 받은 사건)
     exempt := fun w (x, i, p) => (∃ c : Entity, («거짓성능점검» w c i)) }
 
@@ -1708,11 +1708,11 @@ def A25_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, y, k) => («기후에너지환경부장관» w x)
     --| 조건: 미세먼지연구관리센터 (x 는 미세먼지로 인한 건강피해의 예방ㆍ관리 등을 위한 업무를 수행하는 미세먼지연구ㆍ관리센터), 부정지정 (c 는 거짓이나 그 밖의 부정한 방법으로 지정을 받은 사건), 지정요건부적합 (x 는 제1항의 지정 요건에 적합하지 아니하게 된 미세먼지연구ㆍ관리센터), 목적외사용 (c 는 제2항에 따라 지원받은 비용을 그 목적 외의 용도로 사용한 사건), 지정취소사유, 제1호해당 (x 는 제3항 제1호(부정한 방법 지정)에 해당하는 미세먼지연구ㆍ관리센터)
-    cond := fun w (x, y, k) => ((«미세먼지연구관리센터» w y) ∧ ((«부정지정» w k y) ∨ («지정요건부적합» w y) ∨ (∃ c : Entity, ((«목적외사용» w c y) ∨ («지정취소사유» w y)))) ∧ (¬ («제1호해당» w y) → True))
+    cond := fun w (x, y, k) => ((«미세먼지연구관리센터» w y) ∧ ((«부정지정» w k y) ∨ («지정요건부적합» w y) ∨ (∃ c : Entity, ((«목적외사용» w c y) ∨ («지정취소사유» w y)))) ∧ (¬ («□해당» (.ref "L013159.A25_2.P3.I1") w y) → True))
     --| 행위: 지정취소 (e 는 기후에너지환경부장관이 미세먼지연구ㆍ관리센터의 지정을 취소하는 처분 사건), 업무정지 (e 는 기후에너지환경부장관이 미세먼지연구ㆍ관리센터의 업무를 6개월의 범위에서 정지하는 처분 사건)
     act := fun w (x, y, k) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)))
     --| 면제: 제1호해당 (x 는 제3항 제1호(부정한 방법 지정)에 해당하는 미세먼지연구ㆍ관리센터), 부정지정 (c 는 거짓이나 그 밖의 부정한 방법으로 지정을 받은 사건), 지정취소 (e 는 기후에너지환경부장관이 미세먼지연구ㆍ관리센터의 지정을 취소하는 처분 사건)
-    exempt := fun w (x, y, k) => ((¬ («제1호해당» w y) ∧ («부정지정» w k y)) → («지정취소/1» w y)) }
+    exempt := fun w (x, y, k) => ((¬ («□해당» (.ref "L013159.A25_2.P3.I1") w y) ∧ («부정지정» w k y)) → («지정취소/1» w y)) }
 
 --| 미세먼지 저감 및 관리에 관한 특별법 · L013159.A26.P1 · 규범 N1 (permission)
 --| 주체는 기후에너지환경부장관 또는 시ㆍ도지사 중 하나(선택적). 대상 사업자 등은 대통령령 위임. 출입·검사도 같은 조항 병렬이나 별도 행위로 분해되지 않음
@@ -1736,7 +1736,7 @@ def A26.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 검사사업자 (x 는 검사대상 사업자), 검사계획 (x 는 검사의 일시ㆍ목적 및 내용 등을 포함한 검사계획)
     cond := fun w (x, y, e) => (∃ f : Entity, ((«검사사업자» w y) ∧ («검사계획» w f)))
     --| 행위: 사전통지 (사건 e 는 개체 x 에 대한 검사계획의 사전 통지 행위)
-    act := fun w (x, y, e) => (∃ f : Entity, (∃ e : Entity, ((«사전통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e f ∧ (∃ auto10 : Entity, ((«3일전» w auto10) ∧ («기한» w e auto10))))))
+    act := fun w (x, y, e) => (∃ f : Entity, (∃ e : Entity, ((«사전통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e f ∧ (∃ auto10 : Entity, ((«□전» (.period { days := 3 }) w auto10) ∧ («기한» w e auto10))))))
     --| 면제: 긴급검사필요 (검사를 긴급히 하여야 하거나 사전 통지 시 목적 달성이 불가능하다고 인정되는 경우)
     exempt := fun w (x, y, e) => (OT.evaluative "긴급히 검사하여야 하거나 사전에 알리면 검사목적을 달성할 수 없다고 인정하는 경우" "L013159.A26.P2" w e) }
 

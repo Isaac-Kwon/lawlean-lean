@@ -11,7 +11,6 @@ opaque «거짓부정승인/1» : World → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
 opaque «교역당사자/1» : World → Entity → Prop
 opaque «구분» : World → Entity → Entity → Prop
-opaque «기간이내5년» : World → Entity → Prop
 opaque «남북» : World → Entity → Prop
 opaque «남북교류협력» : World → Entity → Prop
 opaque «남북교류협력정책» : World → Entity → Prop
@@ -67,11 +66,6 @@ opaque «지원» : World → Entity → Prop
 opaque «지정/1» : World → Entity → Prop
 opaque «철도차량» : World → Entity → Prop
 opaque «추진» : World → Entity → Prop
-opaque «출입국관리법제69조» : World → Entity → Prop
-opaque «출입국관리법제73조» : World → Entity → Prop
-opaque «출입국관리법제73조의2» : World → Entity → Prop
-opaque «출입국관리법제74조» : World → Entity → Prop
-opaque «출입국관리법제76조» : World → Entity → Prop
 opaque «필요하다고인정» : World → Entity → Prop
 opaque «한차례방문증명서» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
@@ -79,6 +73,8 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «횟수제한없이방문/1» : World → Entity → Prop
+
+opaque «기간이내□» : Quantity.Value → World → Entity → Prop
 
 opaque «상호» : World → Entity → Entity → Prop
 
@@ -437,8 +433,6 @@ opaque «수리조건» : World → Entity → Entity → Prop
 opaque «통일부장관» : World → Entity → Prop
 
 opaque «협력사업자» : World → Entity → Prop
-
-opaque «제17조1항요건» : World → Entity → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -1099,7 +1093,7 @@ def A9.N5 : NormB (Entity × Entity) :=
     --| 조건: 복수방문증명서 (x 는 유효기간 끝까지 여러 차례 사용할 수 있는 방문증명서)
     cond := fun w (d, f) => («복수방문증명서» w d)
     --| 행위: 유효기간 (승인 e 의 유효기간이 기간 d 로 정해짐)
-    act := fun w (d, f) => ((«유효기간» w d f) → («기간이내5년» w f)) }
+    act := fun w (d, f) => ((«유효기간» w d f) → («기간이내□» (.period { years := 5 }) w f)) }
 
 --| 남북교류협력에 관한 법률 · L001434.A9.P3 · 규범 N6 (permission)
 def A9.N6 : NormB (Entity × Entity) :=
@@ -1552,7 +1546,7 @@ def A21.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 출입장소 (x 는 군사분계선 이남지역의 항구·비행장 등으로서 대통령령으로 정하는 곳이다), 드나듦 (사건 e: 수송장비 x 또는 승무원 y 가 출입장소 z 에 드나든다)
     cond := fun w (x, y, z, e) => ((«출입장소» w z) ∧ («드나듦» w e x z))
     --| 행위: 준용규정 (규정 r 이 이 조문 상황에 맞게 준용된다 (출입국관리법 제69·73·73의2·74~76조))
-    act := fun w (x, y, z, e) => ((∃ auto13 : Entity, ((«출입국관리법제69조» w auto13) ∧ («준용규정» w auto13 e))) ∧ (∃ auto14 : Entity, ((«출입국관리법제73조» w auto14) ∧ («준용규정» w auto14 e))) ∧ (∃ auto15 : Entity, ((«출입국관리법제73조의2» w auto15) ∧ («준용규정» w auto15 e))) ∧ (∃ auto16 : Entity, ((«출입국관리법제74조» w auto16) ∧ («준용규정» w auto16 e))) ∧ (∃ auto17 : Entity, ((«출입국관리법제76조» w auto17) ∧ («준용규정» w auto17 e)))) }
+    act := fun w (x, y, z, e) => ((∃ auto13 : Entity, ((Quantity.denotes w auto13 (.ref "L001707.A69")) ∧ («준용규정» w auto13 e))) ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.ref "L001707.A73")) ∧ («준용규정» w auto14 e))) ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.ref "L001707.A73_2")) ∧ («준용규정» w auto15 e))) ∧ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.ref "L001707.A74")) ∧ («준용규정» w auto16 e))) ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.ref "L001707.A76")) ∧ («준용규정» w auto17 e)))) }
 
 --| 남북교류협력에 관한 법률 · L001434.A22.P1 · 규범 N1 (permission)
 --| 주체는 원문에 명시되지 않음; 행정청으로 가정한 암묵적 결속

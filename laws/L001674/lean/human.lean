@@ -11,7 +11,6 @@ opaque «가산납부/1» : World → Entity → Prop
 opaque «경찰서장» : World → Entity → Prop
 opaque «국가기관» : World → Entity → Prop
 opaque «근거» : World → Entity → Entity → Prop
-opaque «기한20일내» : World → Entity → Entity → Prop
 opaque «납부/1» : World → Entity → Prop
 opaque «납부대행수수료받음/1» : World → Entity → Prop
 opaque «납부자» : World → Entity → Prop
@@ -26,11 +25,6 @@ opaque «서류» : World → Entity → Prop
 opaque «서류송부/1» : World → Entity → Prop
 opaque «승인일» : World → Entity → Prop
 opaque «위하여» : World → Entity → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제1항각호해당» : World → Entity → Prop
-opaque «제3항» : World → Entity → Prop
-opaque «제7조제1항해당» : World → Entity → Prop
-opaque «제8조제2항해당» : World → Entity → Prop
 opaque «제주특별자치도지사» : World → Entity → Prop
 opaque «즉결심판청구/1» : World → Entity → Prop
 opaque «즉결심판청구됨» : World → Entity → Prop
@@ -44,6 +38,11 @@ opaque «통고받음» : World → Entity → Entity → Prop
 opaque «통보받음» : World → Entity → Prop
 opaque «피고인/1» : World → Entity → Prop
 opaque «해양경찰서장» : World → Entity → Prop
+
+opaque «□각호» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□각호해당» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -187,8 +186,6 @@ opaque «거짓신고» : World → Entity → Prop
 
 opaque «처벌형» : World → Entity → Prop
 
-opaque «제3조죄» : World → Entity → Prop
-
 opaque «죄를짓도록시키다» : World → Entity → Entity → Entity → Prop
 
 opaque «죄를짓도록돕다» : World → Entity → Entity → Entity → Prop
@@ -216,10 +213,6 @@ opaque «금고» : World → Entity → Prop
 opaque «구류» : World → Entity → Prop
 
 opaque «위반행위» : World → Entity → Prop
-
-opaque «제3조1항각호» : World → Entity → Entity → Prop
-
-opaque «제3조2항각호» : World → Entity → Entity → Prop
 
 opaque «범칙범위» : World → Entity → Prop
 def «범칙범위».delegated : Delegated Unit :=
@@ -307,7 +300,7 @@ opaque «처리» : World → Entity → Entity → Prop
 
 --| 경범죄 처벌법 · L001674.A6.P1 · 정의 «범칙행위»
 def «범칙행위» : World → Entity → Prop :=
-  fun w x => (((«위반행위» w x) ∧ (∃ c : Entity, («제3조1항각호» w c x))) ∨ (∃ c : Entity, («제3조2항각호» w c x)))
+  fun w x => (((«위반행위» w x) ∧ (∃ c : Entity, («□각호» (.ref "L001674.A3.P1") w c x))) ∨ (∃ c : Entity, («□각호» (.ref "L001674.A3.P2") w c x)))
 
 --| 경범죄 처벌법 · L001674.A6.P2 · 정의 «범칙자»
 def «범칙자» : World → Entity → Prop :=
@@ -397,7 +390,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, y, c) => («사람» w x)
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 제3조죄 (x 는 경범죄처벌법 제3조의 죄 (L001674.A3 에 규정된 행위)), 죄를짓도록시키다 (사람 x 가 사람 y 로 하여금 죄 c 를 짓게 함 (교사))
-    cond := fun w (x, y, c) => ((«사람» w y) ∧ («제3조죄» w c) ∧ («죄를짓도록시키다» w x y c))
+    cond := fun w (x, y, c) => ((«사람» w y) ∧ («□죄» (.ref "L001674.A3") w c) ∧ («죄를짓도록시키다» w x y c))
     --| 행위: 준용벌 (x 를 죄 c 를 지은 사람에 준하여 벌함)
     act := fun w (x, y, c) => («준용벌» w x c) }
 
@@ -437,7 +430,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 범칙금 (m 은 범칙자 x 가 통고처분에 따라 국고 또는 제주특별자치도의 금고에 납부할 금전)
     cond := fun w (x, c, a) => ((«범칙금/1» w c) ∧ («통고받음» w x c))
     --| 행위: 가산납부 (사건 e 는 통고받은 범칙금에 100분의 20을 더한 금액의 납부)
-    act := fun w (x, c, a) => (∃ e : Entity, ((«가산납부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기한20일내» w e a))) }
+    act := fun w (x, c, a) => (∃ e : Entity, ((«가산납부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ days := 20 }) w e a))) }
 
 --| 경범죄 처벌법 · L001674.A7.P3 · 규범 N3 (constitutive)
 --| 제1항 또는 제2항에 따른 범칙금 납부가 이중처벌 금지의 조건
@@ -483,7 +476,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => ((«경찰서장» w x) ∨ («해양경찰서장» w x) ∨ («제주특별자치도지사» w x))
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
-    cond := fun w (x, e) => (∃ y : Entity, (((«사람» w y) ∧ («제7조제1항해당» w y)) ∨ («제8조제2항해당» w y)))
+    cond := fun w (x, e) => (∃ y : Entity, (((«사람» w y) ∧ («□해당» (.ref "L001674.A7.P1") w y)) ∨ («□해당» (.ref "L001674.A8.P2") w y)))
     --| 행위: 즉결심판청구 (사건 e 로 사람 x 에 대해 즉결심판을 청구한다)
     act := fun w (x, e) => (∃ y : Entity, (∃ e : Entity, ((«즉결심판청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («지체없이» w e))))
     --| 면제: 범칙금납부 (사람 x 가 범칙금 금액의 100분의 50을 더한 금액을 즉결심판 청구 전까지 납부)
@@ -518,7 +511,7 @@ def A9.N4 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («철도특별사법경찰대장» w x)
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
-    cond := fun w (x, e) => (∃ y : Entity, ((«사람» w y) ∧ («제1항각호해당» w y)))
+    cond := fun w (x, e) => (∃ y : Entity, ((«사람» w y) ∧ («□각호해당» (.ref "L001674.A9.P1") w y)))
     --| 행위: 사실통보 (철도특별사법경찰대장이 관할 경찰서장에게 사실을 통보)
     act := fun w (x, e) => (∃ y : Entity, (∃ e : Entity, ((«사실통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«경찰서장» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ Sym.«대상» w e y))) }
 
@@ -529,7 +522,7 @@ def A9.N5 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («철도특별사법경찰대장» w x)
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
-    cond := fun w (x, e) => (∃ y : Entity, ((«사람» w y) ∧ («제1항각호해당» w y)))
+    cond := fun w (x, e) => (∃ y : Entity, ((«사람» w y) ∧ («□각호해당» (.ref "L001674.A9.P1") w y)))
     --| 행위: 서류송부 (철도특별사법경찰대장이 관련 서류를 넘긴다)
     act := fun w (x, e) => (∃ e : Entity, ((«서류송부/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«서류» w auto4) ∧ Sym.«대상» w e auto4)))) }
 
@@ -542,7 +535,7 @@ def A9.N6 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => («통보받음» w x)
     --| 행위: 처리 (통보받은 경찰서장이 제1항부터 제3항까지에 따라 처리)
-    act := fun w (x, e) => (∃ e : Entity, ((«처리/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«제1항» w auto5) ∧ («근거» w e auto5))) ∧ (∃ auto6 : Entity, ((«제3항» w auto6) ∧ («근거» w e auto6))))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«처리/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L001674.A9.P1")) ∧ («근거» w e auto5))) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.ref "L001674.A9.P3")) ∧ («근거» w e auto6))))) }
 
 --| 경범죄 처벌법 · L001674.A8_2.P2 · 간주 «납부일»
 def A8_2.P2 : Deeming :=

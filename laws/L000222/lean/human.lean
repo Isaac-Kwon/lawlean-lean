@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000222
 open Lawlean Lawlean.Sym
 
-opaque «2개월마다» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «개최/1» : World → Entity → Prop
 opaque «거부/3» : World → Entity → Entity → Entity → Prop
@@ -32,7 +31,6 @@ opaque «권리행사에필요» : World → Entity → Prop
 opaque «권역» : World → Entity → Prop
 opaque «권역협력체계구축» : World → Entity → Prop
 opaque «급성기정신질환» : World → Entity → Prop
-opaque «기간2개월마다» : World → Entity → Entity → Prop
 opaque «기간연장통지» : World → Entity → Prop
 opaque «기관간협력체계구축» : World → Entity → Prop
 opaque «기분장애» : World → Entity → Prop
@@ -212,6 +210,16 @@ opaque «확인요청/1» : World → Entity → Prop
 opaque «환각» : World → Entity → Prop
 opaque «회부/1» : World → Entity → Prop
 opaque «회피/1» : World → Entity → Prop
+
+opaque «□개최» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□요건» : Quantity.Value → World → Entity → Prop
+opaque «거부기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간□마다» : Quantity.Value → World → Entity → Entity → Prop
+opaque «위탁기간□» : Quantity.Value → World → Entity → Prop
+opaque «유효기간□» : Quantity.Value → World → Entity → Prop
+opaque «임기□연임가능» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -409,8 +417,6 @@ def «대통령령지정기관».delegated : Delegated Unit :=
 opaque «대통령령지정학교» : World → Entity → Prop
 def «대통령령지정학교».delegated : Delegated Unit :=
   { src := "L000222.A13.P1.I2", instrument := "대통령령", what := "제13조제1항제2호 학교의 범위" }
-
-opaque «근로자300명이상사용사업장» : World → Entity → Prop
 
 opaque «대통령령지정기관단체» : World → Entity → Prop
 def «대통령령지정기관단체».delegated : Delegated Unit :=
@@ -774,8 +780,6 @@ opaque «기부채납재산» : World → Entity → Prop
 def «기부채납재산».delegated : Delegated Unit :=
   { src := "L000222.A21_2.P3", instrument := "보건복지부령", what := "기부채납 대상 재산의 범위" }
 
-opaque «위탁기간5년» : World → Entity → Prop
-
 opaque «위탁계약갱신» : World → Entity → Entity → Prop
 
 opaque «시정요구» : World → Entity → Entity → Prop
@@ -1018,8 +1022,6 @@ opaque «절차조력알림» : World → Entity → Prop
 
 opaque «명시적위임» : World → Entity → Prop
 
-opaque «의료법21조3항2호요건» : World → Entity → Prop
-
 opaque «법원» : World → Entity → Prop
 
 opaque «성년인정신질환자등» : World → Entity → Prop
@@ -1107,8 +1109,6 @@ opaque «문서» : World → Entity → Prop
 opaque «동의받다» : World → Entity → Entity → Prop
 
 opaque «동의없음» : World → Entity → Prop
-
-opaque «거부기간72시간» : World → Entity → Entity → Prop
 
 opaque «전환» : World → Entity → Entity → Entity → Prop
 
@@ -1224,11 +1224,7 @@ opaque «전문직위원포함» : World → Entity → Entity → Prop
 
 opaque «입원심사소위원구성» : World → Entity → Entity → Prop
 
-opaque «월1회이상개최» : World → Entity → Entity → Prop
-
 opaque «심사사항없음» : World → Entity → Prop
-
-opaque «임기2년연임가능» : World → Entity → Prop
 
 opaque «간사지명» : World → Entity → Entity → Prop
 
@@ -1490,8 +1486,6 @@ opaque «집행절차위임» : World → Prop
 def «집행절차위임».delegated : Delegated Unit :=
   { src := "L000222.A64.P10", instrument := "보건복지부령", what := "외래치료 지원 청구절차·방법 및 결정 집행절차" }
 
-opaque «기간1년이내» : World → Entity → Prop
-
 opaque «소관심사» : World → Entity → Entity → Prop
 
 opaque «인도» : World → Entity → Prop
@@ -1517,8 +1511,6 @@ opaque «입원등기간연장» : World → Entity → Entity → Prop
 opaque «진단유효» : World → Entity → Entity → Prop
 
 opaque «진단서발급일» : World → Entity → Entity → Prop
-
-opaque «유효기간30일» : World → Entity → Prop
 
 opaque «교육받다» : World → Entity → Entity → Prop
 
@@ -1748,11 +1740,7 @@ opaque «퇴원명령불이행» : World → Entity → Entity → Prop
 
 opaque «심사위원회미신고» : World → Entity → Entity → Prop
 
-opaque «제59조명령불이행» : World → Entity → Entity → Prop
-
 opaque «후단퇴원미실시» : World → Entity → Entity → Prop
-
-opaque «제66조명령불이행» : World → Entity → Entity → Prop
 
 opaque «정보부당처리» : World → Entity → Entity → Prop
 
@@ -3127,7 +3115,7 @@ def A21_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지방자치단체장 (x 는 지방자치단체의 장)
     subject := fun w (x, y, e) => («지방자치단체장» w x)
     --| 조건: 위탁기간5년 (x 는 위탁을 받은 날부터 5년인 위탁기간)
-    cond := fun w (x, y, e) => (∃ t : Entity, («위탁기간5년» w t))
+    cond := fun w (x, y, e) => (∃ t : Entity, («위탁기간□» (.period { years := 5 }) w t))
     --| 행위: 위탁계약갱신 (사건 e 로 행위자 x 가 위탁계약 y 를 5년 단위로 갱신한다)
     act := fun w (x, y, e) => (∃ e : Entity, ((«위탁계약갱신» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -3625,7 +3613,7 @@ def A38_2.N6 : NormB (Entity × Entity × Entity) :=
     --| 행위: 신상자료열람수령 (x 는 정신질환자등의 의료·신상 자료 열람 및 수령 행위)
     act := fun w (x, i, e) => ((«신상자료열람수령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)
     --| 면제: 의료법21조3항2호요건 (x 는 의료법 제21조제3항제2호의 요건에 해당하는 경우)
-    exempt := fun w (x, i, e) => ¬ («의료법21조3항2호요건» w e) }
+    exempt := fun w (x, i, e) => ¬ («□요건» (.ref "L001788.A21.P3.I2") w e) }
 
 --| 정신건강증진 및 정신질환자 복지서비스 지원에 관한 법률 · L000222.A38_2.P2.I6 · 규범 N7 (permission)
 def A38_2.N7 : NormB (Entity × Entity × Entity) :=
@@ -3827,7 +3815,7 @@ def A41.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 자의입원등 (사람 i 가 정신의료기관등 기관 b 에 자의입원등을 받음), 입원등일 (c 는 입원등 k 의 일자)
     cond := fun w (x, i, b, d, e) => ((«자의입원등» w i b) ∧ («입원등일» w i d))
     --| 행위: 의사확인 (사람 i 에 대해 퇴원등할 의사가 있는지 확인한 사건 e)
-    act := fun w (x, i, b, d, e) => (∃ e : Entity, ((«의사확인/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간2개월마다» w d e))) }
+    act := fun w (x, i, b, d, e) => (∃ e : Entity, ((«의사확인/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간□마다» (.period { months := 2 }) w d e))) }
 
 --| 정신건강증진 및 정신질환자 복지서비스 지원에 관한 법률 · L000222.A42.P1 · 규범 N1 (permission)
 --| 보건복지부령 서식 요구 및 제출 대상 정신의료기관등의 장은 암묵적 결속; 장 는 정신의료기관등의 장
@@ -3853,7 +3841,7 @@ def A42.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 퇴원등 (x 는 퇴원등 행위), 지체없이 (사건 a 로부터 사건 e 까지 지체 없이)
     act := fun w (x, e, a) => (∃ y : Entity, (∃ f : Entity, ((«퇴원등» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y ∧ (Sym.timely "지체 없이" "L000222" w e f))))
     --| 면제: 동의없음 (x 는 보호의무자의 동의를 받지 아니한 퇴원등 신청 사건), 정신건강의학과전문의진단 (g 는 치료와 보호 필요성이 인정된 진단), 거부 (x 가 퇴원등 사실 통보를 거부한다), 거부기간72시간 (사건 e 가 신청을 받은 때부터 72시간 이내)
-    exempt := fun w (x, e, a) => (∃ y : Entity, (∃ g : Entity, ((«동의없음» w e) ∧ (Sym.evaluative2 "정신건강의학과전문의 진단 결과 치료와 보호 필요성이 있다고 인정되는 경우" "L000222.A42.P2" w g y) ∧ («거부/3» w g x e) ∧ («거부기간72시간» w g e)))) }
+    exempt := fun w (x, e, a) => (∃ y : Entity, (∃ g : Entity, ((«동의없음» w e) ∧ (Sym.evaluative2 "정신건강의학과전문의 진단 결과 치료와 보호 필요성이 있다고 인정되는 경우" "L000222.A42.P2" w g y) ∧ («거부/3» w g x e) ∧ («거부기간□» (.period { hours := 72 }) w g e)))) }
 
 --| 정신건강증진 및 정신질환자 복지서비스 지원에 관한 법률 · L000222.A42.P3 · 규범 N3 (obligation)
 --| 상대방 y 는 환자 및 보호의무자
@@ -3877,7 +3865,7 @@ def A42.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정신질환자 (x 는 정신질환자), 입원등 (x 는 입원등 행위(정신건강증진시설 입원·입소 등))
     cond := fun w (x, y, a) => (∃ y : Entity, ((«정신질환자» w y) ∧ («입원등/2» w a y)))
     --| 행위: 확인 (e 는 확인 행위), 퇴원등 (x 는 퇴원등 행위), 입원등기간 (x 가 입원등을 한 날부터 y 기간)
-    act := fun w (x, y, a) => (∃ e : Entity, ((«확인/3» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto30 : Entity, ((«퇴원등» w auto30) ∧ Sym.«대상» w e auto30)) ∧ (∃ auto31 : Entity, ((«2개월마다» w auto31) ∧ («입원등기간» w a auto31))))) }
+    act := fun w (x, y, a) => (∃ e : Entity, ((«확인/3» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto30 : Entity, ((«퇴원등» w auto30) ∧ Sym.«대상» w e auto30)) ∧ (∃ auto31 : Entity, ((«□마다» (.period { months := 2 }) w auto31) ∧ («입원등기간» w a auto31))))) }
 
 --| 정신건강증진 및 정신질환자 복지서비스 지원에 관한 법률 · L000222.A44.P1 · 규범 N1 (permission)
 --| 방법은 대통령령(진단신청위임)
@@ -4006,7 +3994,7 @@ def A45.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 입원등시킴 (x 가 사람 i 를 입원등 시키고 있음), 입원등 (x 는 입원등 행위(정신건강증진시설 입원·입소 등))
     cond := fun w (x, i, k, a) => ((«입원등시킴» w x i) ∧ («입원등» w k) ∧ Sym.«대상» w k i)
     --| 행위: 신고 (x 가 y 를 관할 기관에 신고하는 행위), 입원적합성심사위원회 (x 는 입원적합성심사위원회), 인적사항 (c 는 입원등을 한 사람 i 의 주민등록번호 포함 인적사항), 입원등일 (c 는 입원등 k 의 일자), 진단명 (c 는 입원등 k 에 관한 진단명), 입원등필요성 (c 는 입원등 k 의 필요성), 대면조사신청여부 (c 는 입원등 k 의 대면조사 신청 여부), 3일이내 (입원등 날부터 사건 e 까지 3일 이내), 대통령령사항 (c 는 대통령령으로 정하는 신고 사항)
-    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto32 : Entity, ((«입원적합성심사위원회» w auto32) ∧ Sym.«상대방» w e auto32)) ∧ Sym.«내용» w e c ∧ («인적사항» w c i) ∧ («입원등일» w c k) ∧ («진단명» w c k) ∧ («입원등필요성» w c k) ∧ («대면조사신청여부» w c k) ∧ (Sym.timely "3일 이내" "L000222.A45.P2" w a e) ∧ («대통령령사항» w c k))) }
+    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto32 : Entity, ((«입원적합성심사위원회» w auto32) ∧ Sym.«상대방» w e auto32)) ∧ Sym.«내용» w e c ∧ («인적사항» w c i) ∧ («입원등일» w c k) ∧ («진단명» w c k) ∧ («입원등필요성» w c k) ∧ («대면조사신청여부» w c k) ∧ (Quantity.span .le ({ days := 3 }) w a e) ∧ («대통령령사항» w c k))) }
 
 --| 정신건강증진 및 정신질환자 복지서비스 지원에 관한 법률 · L000222.A46.P1 · 규범 N1 (declaration)
 --| 국립정신병원등 안에 설치; 기관 범위는 대통령령
@@ -4097,7 +4085,7 @@ def A46.N9 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, m) => («달» w m)
     --| 행위: 월1회이상개최 (위원회 x 가 달 y 에 회의를 개최한다)
-    act := fun w (x, m) => («월1회이상개최» w x m)
+    act := fun w (x, m) => («□개최» (.bound .ge (.freq 1 { months := 1 })) w x m)
     --| 면제: 심사사항없음 (x 달에 심사 사항이 없다)
     exempt := fun w (x, m) => («심사사항없음» w m) }
 
@@ -4110,7 +4098,7 @@ def A46.N10 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기2년연임가능 (x 위원의 임기는 2년이며 연임할 수 있다)
-    act := fun w x => («임기2년연임가능» w x) }
+    act := fun w x => («임기□연임가능» (.period { years := 2 }) w x) }
 
 --| 정신건강증진 및 정신질환자 복지서비스 지원에 관한 법률 · L000222.A46.P7 · 규범 N11 (declaration)
 def A46.N11 : NormB (Entity × Entity) :=
@@ -4616,7 +4604,7 @@ def A64.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 특별자치시장등 (x 는 특별자치시장·특별자치도지사·시장·군수·구청장)
     subject := fun w (x, y, a) => («특별자치시장등» w x)
     --| 조건: 외래치료지원청구 (x 가 개체 y 에 대해 외래치료 지원을 청구함), 소관심사 (x 를 소관 정신건강심사위원회가 y 에 대해 심사함), 기간1년이내 (x 는 1년의 범위 안에서 정한 기간)
-    cond := fun w (x, y, a) => ((«외래치료지원청구» w a y) ∧ («소관심사» w x y) ∧ («기간1년이내» w y))
+    cond := fun w (x, y, a) => ((«외래치료지원청구» w a y) ∧ («소관심사» w x y) ∧ («기간□» (.bound .le (.period { years := 1 })) w y))
     --| 행위: 외래치료지원결정 (x 가 y 에 대해 외래치료 지원 결정을 함)
     act := fun w (x, y, a) => («외래치료지원결정» w x y) }
 
@@ -4809,7 +4797,7 @@ def A68.N2 : NormB (Entity × Entity) :=
     --| 조건: 진단서발급일 (진단 d 의 진단서 발급일이 t)
     cond := fun w (d, t) => («진단서발급일» w d t)
     --| 행위: 유효기간30일 (x 의 유효기간이 발급일부터 30일까지)
-    act := fun w (d, t) => («유효기간30일» w d) }
+    act := fun w (d, t) => («유효기간□» (.period { days := 30 }) w d) }
 
 --| 정신건강증진 및 정신질환자 복지서비스 지원에 관한 법률 · L000222.A70.P1 · 규범 N1 (obligation)
 def A70.N1 : NormB (Entity) :=
@@ -5250,7 +5238,8 @@ def A84.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A40.N4 w (x, y)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 정신건강증진 및 정신질환자 복지서비스 지원에 관한 법률 · L000222.A87 · 벌금 (필수, 법원)
 def A87 : SanctionB :=
@@ -5260,6 +5249,7 @@ def A87 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ k : Entity, (Sym.NormB.violatedBy A22.N1 w (x, k)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L000222

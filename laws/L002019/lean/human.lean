@@ -50,11 +50,6 @@ opaque «자료요청/1» : World → Entity → Prop
 opaque «재정행정지원/1» : World → Entity → Prop
 opaque «재정행정지원교육/1» : World → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
-opaque «제13조» : World → Entity → Prop
-opaque «제14조» : World → Entity → Prop
-opaque «제2조제4호라목에» : World → Entity → Prop
-opaque «제8조» : World → Entity → Prop
-opaque «제9조» : World → Entity → Prop
 opaque «지방자치단체기부» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «지정/1» : World → Entity → Prop
@@ -68,6 +63,9 @@ opaque «행정청» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «협약체결/1» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
+
+opaque «□명령» : Quantity.Value → World → Entity → Prop
+opaque «□에» : Quantity.Value → World → Entity → Prop
 
 opaque «공공보건의료사항» : World → Entity → Prop
 
@@ -474,8 +472,6 @@ def «중대위해예상».delegated : Delegated Unit :=
   { src := "L002019.A17.P3", instrument := "대통령령", what := "국민건강에 중대한 위해(危害)가 예상되는 경우" }
 
 opaque «위해억제명령» : World → Entity → Entity → Entity → Prop
-
-opaque «제3항명령» : World → Entity → Prop
 
 opaque «명령수령» : World → Entity → Entity → Prop
 
@@ -1285,7 +1281,7 @@ def A11.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 적용 (c 규정이 기관 x 에 적용된다)
-    act := fun w x => ¬ ((∃ auto5 : Entity, ((«제8조» w auto5) ∧ («적용» w x auto5))) ∧ (∃ auto6 : Entity, ((«제9조» w auto6) ∧ («적용» w x auto6))) ∧ (∃ auto7 : Entity, ((«제13조» w auto7) ∧ («적용» w x auto7))) ∧ (∃ auto8 : Entity, ((«제14조» w auto8) ∧ («적용» w x auto8)))) }
+    act := fun w x => ¬ ((∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L002019.A8")) ∧ («적용» w x auto5))) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.ref "L002019.A9")) ∧ («적용» w x auto6))) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ref "L002019.A13")) ∧ («적용» w x auto7))) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.ref "L002019.A14")) ∧ («적용» w x auto8)))) }
 
 --| 공공보건의료에 관한 법률 · L002019.A12.P1.I1 · 규범 N1 (obligation)
 --| 주기적 수행; 항 본문 평가·분석 의무의 한 호
@@ -1713,7 +1709,7 @@ def A17.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 준수원칙 (x 는 제2항 각 호의 원칙), 준수 (사건 e 는 기관 x 가 원칙 p 를 준수하는 행위)
     act := fun w (x, p, e) => (∀ p : Entity, ((«준수원칙» w p) → («준수» w e x p)))
     --| 면제: 협약체결 (사건 e 는 주체 x 가 상대 y 와 협약을 체결하는 행위)
-    exempt := fun w (x, p, e) => (∃ b : Entity, ((«제2조제4호라목에» w b) ∧ («협약체결/1» w b) ∧ Sym.«행위자» w b x)) }
+    exempt := fun w (x, p, e) => (∃ b : Entity, ((«□에» (.ref "L002019.A2.I4.S4") w b) ∧ («협약체결/1» w b) ∧ Sym.«행위자» w b x)) }
 
 --| 공공보건의료에 관한 법률 · L002019.A17.P3 · 규범 N3 (permission)
 --| 우선적으로 명령할 수 있음
@@ -1735,7 +1731,7 @@ def A17.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c, e) => («공공보건의료수행기관장» w x)
     --| 조건: 명령수령 (x 는 명령 c 를 받은 공공보건의료 수행기관의 장), 제3항명령 (x 는 제3항에 따른 명령)
-    cond := fun w (x, c, e) => ((«명령수령» w x c) ∧ («제3항명령» w c))
+    cond := fun w (x, c, e) => ((«명령수령» w x c) ∧ («□명령» (.ref "L002019.A17.P3") w c))
     --| 행위: 명령거부 (사건 e 는 기관장 x 가 명령 c 를 거부하는 행위), 정당사유 (정당한 사유)
     act := fun w (x, c, e) => ¬ (∃ e : Entity, ((«명령거부/3» w e x c) ∧ ¬ (OT.evaluative "정당한 사유" "L002019.A17.P4" w e))) }
 
@@ -1911,6 +1907,7 @@ def A25.P1 : SanctionB :=
     --| 부과 요건: 조사검사기피거부방해 (x 는 제24조제1항에 따른 조사 또는 검사를 기피하거나 거부·방해한 자)
     trigger := fun w x => («조사검사기피거부방해» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 end Lawlean.Sym.L002019

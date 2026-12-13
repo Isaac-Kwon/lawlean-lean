@@ -26,7 +26,6 @@ opaque «관리» : World → Entity → Prop
 opaque «관할구역지하수사업필요» : World → Entity → Prop
 opaque «구축운영/3» : World → Entity → Entity → Entity → Prop
 opaque «굴착목적행위» : World → Entity → Entity → Prop
-opaque «기간값5년» : World → Entity → Prop
 opaque «기술행정재정지원» : World → Entity → Prop
 opaque «기한전» : World → Entity → Prop
 opaque «기후에너지환경부장관또는지방자치단체장» : World → Entity → Prop
@@ -90,9 +89,7 @@ opaque «신고이용계획/1» : World → Entity → Prop
 opaque «신고접수» : World → Entity → Entity → Prop
 opaque «신고한자» : World → Entity → Prop
 opaque «신고효력상실/2» : World → Entity → Entity → Prop
-opaque «신청기한30일/1» : World → Entity → Prop
 opaque «신청자» : World → Entity → Prop
-opaque «심의기한15일/1» : World → Entity → Prop
 opaque «업무대행/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «연장허가/1» : World → Entity → Prop
 opaque «예치/1» : World → Entity → Prop
@@ -126,9 +123,6 @@ opaque «장애물변경제거예정» : World → Entity → Entity → Prop
 opaque «전입금/1» : World → Entity → Prop
 opaque «정화기준이내감소/1» : World → Entity → Prop
 opaque «정화업무» : World → Entity → Prop
-opaque «제14조예치» : World → Entity → Prop
-opaque «제1항행위» : World → Entity → Prop
-opaque «제7조제3항각호해당» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제출» : World → Entity → Entity → Entity → Prop
 opaque «제출받은자료/1» : World → Entity → Prop
@@ -176,6 +170,17 @@ opaque «허가받은자/1» : World → Entity → Prop
 opaque «허가신청자» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의불능» : World → Entity → Prop
+
+opaque «□□적용배제» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□각호해당» : Quantity.Value → World → Entity → Prop
+opaque «□결격사유» : Quantity.Value → World → Entity → Prop
+opaque «□공사» : Quantity.Value → World → Entity → Prop
+opaque «□예치» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+opaque «□허가보유» : Quantity.Value → World → Entity → Prop
+opaque «기간값□» : Quantity.Value → World → Entity → Prop
+opaque «신청기한□» : Quantity.Value → World → Entity → Prop
+opaque «심의기한□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -256,8 +261,6 @@ opaque «다른법률규정» : World → Entity → Entity → Prop
 opaque «지하수조사개발이용보전» : World → Entity → Prop
 
 opaque «적용우선» : World → Entity → Entity → Prop
-
-opaque «제14조제16조적용배제» : World → Entity → Prop
 
 opaque «기초조사» : World → Entity → Entity → Prop
 
@@ -346,8 +349,6 @@ opaque «자연유출지하수» : World → Entity → Prop
 opaque «부수적발생지하수» : World → Entity → Prop
 
 opaque «가정용공동우물이용» : World → Entity → Prop
-
-opaque «제13조허가보유» : World → Entity → Prop
 
 opaque «영향조사받음» : World → Entity → Entity → Prop
 
@@ -895,8 +896,6 @@ opaque «오염시키다» : World → Entity → Entity → Prop
 
 opaque «명령이행» : World → Entity → Entity → Prop
 
-opaque «제2항명령» : World → Entity → Entity → Prop
-
 opaque «정화기준이내감소» : World → Entity → Entity → Prop
 
 opaque «운영사용» : World → Entity → Entity → Prop
@@ -1031,8 +1030,6 @@ opaque «경미한공사» : World → Entity → Prop
 def «경미한공사».delegated : Delegated Unit :=
   { src := "L000262.A22.P2.I2", instrument := "대통령령", what := "경미한 공사의 범위" }
 
-opaque «제7조제1항제2호공사» : World → Entity → Prop
-
 opaque «허가신고완료» : World → Entity → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
@@ -1138,12 +1135,6 @@ opaque «등록취소» : World → Entity → Entity → Prop
 opaque «취소후경과» : World → Entity → Entity → Prop
 
 opaque «임원» : World → Entity → Entity → Prop
-
-opaque «제23조제1호결격» : World → Entity → Prop
-
-opaque «제23조제2호결격» : World → Entity → Prop
-
-opaque «제23조결격사유» : World → Entity → Prop
 
 opaque «해당» : World → Entity → Entity → Prop
 
@@ -1275,27 +1266,19 @@ opaque «기후에너지환경부령정함» : World → Entity → Prop
 def «기후에너지환경부령정함».delegated : Delegated Unit :=
   { src := "L000262.A30_3.P4", instrument := "기후에너지환경부령", what := "계측 결과 제출 방법 등" }
 
-opaque «제8조신고개발» : World → Entity → Prop
-
 opaque «이의신청가능» : World → Entity → Entity → Prop
 
 opaque «부과받음» : World → Entity → Entity → Prop
 
 opaque «이의있음» : World → Entity → Entity → Prop
 
-opaque «신청기한30일» : World → Entity → Entity → Prop
-
 opaque «심의결과서면통지» : World → Entity → Entity → Entity → Prop
 
 opaque «신청받음» : World → Entity → Entity → Prop
 
-opaque «심의기한15일» : World → Entity → Entity → Prop
-
 opaque «이의신청절차» : World → Entity → Prop
 def «이의신청절차».delegated : Delegated Unit :=
   { src := "L000262.A30_4.P3", instrument := "기후에너지환경부령", what := "이의신청의 방법, 심의 및 결과 통지 등 필요한 사항" }
-
-opaque «행정기본법36조준용» : World → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
 
@@ -1657,7 +1640,7 @@ def «수질기준부적합» : World → Entity → Entity → Prop :=
 
 --| 지하수법 · L000262.A28.I1 · 정의 «결격자»
 def «결격자» : World → Entity → Prop :=
-  fun w x => (∃ y : Entity, ((«제23조결격사유» w y) ∧ («해당» w x y)))
+  fun w x => (∃ y : Entity, ((«□결격사유» (.ref "L000262.A23") w y) ∧ («해당» w x y)))
 
 --| 지하수법 · L000262.A31.P1 · 정의 «조사정화측정업자»
 def «조사정화측정업자» : World → Entity → Prop :=
@@ -1828,9 +1811,9 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 조건: 지하수조사개발이용보전 (x 는 지하수의 조사, 개발ㆍ이용 및 보전ㆍ관리에 관한 사항이다), 특별규정있음 (x 에 관하여 다른 법률에 특별한 규정이 있다), 다른법률규정 (법률 l 이 사안 x 에 관하여 정한 규정)
     cond := fun w (x, l) => ((«지하수조사개발이용보전» w x) ∧ («특별규정있음» w x) ∧ («다른법률규정» w x l))
     --| 행위: 적용우선 (법률 l 이 사안 x 에 관하여 이 법보다 우선 적용된다), 제14조제16조적용배제 (규정 r 은 제4조 단서에 의하여 다른 법률 우선 적용에서 배제된다)
-    act := fun w (x, l) => ((«적용우선» w x l) ∧ ¬ («제14조제16조적용배제» w x))
+    act := fun w (x, l) => ((«적용우선» w x l) ∧ ¬ («□□적용배제» (.ref "L000262.A14") (.ref "L000262.A16") w x))
     --| 면제: 제14조제16조적용배제 (규정 r 은 제4조 단서에 의하여 다른 법률 우선 적용에서 배제된다)
-    exempt := fun w (x, l) => («제14조제16조적용배제» w x) }
+    exempt := fun w (x, l) => («□□적용배제» (.ref "L000262.A14") (.ref "L000262.A16") w x) }
 
 --| 지하수법 · L000262.A5.P1 · 규범 N1 (obligation)
 def A5.N1 : NormB (Entity × Entity) :=
@@ -2083,11 +2066,11 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 주체: 지하수개발 (x 는 지하수를 개발ㆍ이용하는 행위)
     subject := fun w (x, y) => («지하수개발» w x)
     --| 조건: 자연유출지하수 (x 는 자연히 흘러나오는 지하수), 부수적발생지하수 (x 는 다른 법률에 따른 허가ㆍ인가 등을 받거나 신고를 하고 시행하는 사업으로 인하여 부수적으로 발생한 지하수), 가정용공동우물이용 (x 는 동력장치를 사용하지 아니하고 가정용 우물 또는 공동우물을 개발ㆍ이용하는 행위), 제13조허가보유 (x 는 제13조제1항제1호에 따른 허가를 받은 자)
-    cond := fun w (x, y) => ¬ ((«자연유출지하수» w x) ∨ («부수적발생지하수» w x) ∨ («가정용공동우물이용» w x) ∨ («제13조허가보유» w x))
+    cond := fun w (x, y) => ¬ ((«자연유출지하수» w x) ∨ («부수적발생지하수» w x) ∨ («가정용공동우물이용» w x) ∨ («□허가보유» (.ref "L000262.A13") w x))
     --| 행위: 시장군수구청장 (x 는 시장·군수·구청장), 허가받음 (x 가 개체 i 에 관해 허가를 받았다)
     act := fun w (x, y) => (∃ y : Entity, ((«시장군수구청장» w y) ∧ («허가받음» w x y)))
     --| 면제: 자연유출지하수 (x 는 자연히 흘러나오는 지하수), 부수적발생지하수 (x 는 다른 법률에 따른 허가ㆍ인가 등을 받거나 신고를 하고 시행하는 사업으로 인하여 부수적으로 발생한 지하수), 가정용공동우물이용 (x 는 동력장치를 사용하지 아니하고 가정용 우물 또는 공동우물을 개발ㆍ이용하는 행위), 제13조허가보유 (x 는 제13조제1항제1호에 따른 허가를 받은 자)
-    exempt := fun w (x, y) => ((«자연유출지하수» w x) ∨ («부수적발생지하수» w x) ∨ («가정용공동우물이용» w x) ∨ («제13조허가보유» w x)) }
+    exempt := fun w (x, y) => ((«자연유출지하수» w x) ∨ («부수적발생지하수» w x) ∨ («가정용공동우물이용» w x) ∨ («□허가보유» (.ref "L000262.A13") w x)) }
 
 --| 지하수법 · L000262.A7.P2 · 규범 N2 (obligation)
 --| 허가를 신청하려는 자로 주체 해석
@@ -2202,7 +2185,7 @@ def A7_3.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 유효기간 (c 는 허가 x 의 유효기간), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, c) => ((«유효기간» w x c) ∧ («기간» w c) ∧ («기간값5년» w c)) }
+    act := fun w (x, c) => ((«유효기간» w x c) ∧ («기간» w c) ∧ («기간값□» (.period { years := 5 }) w c)) }
 
 --| 지하수법 · L000262.A7_3.P2 · 규범 N2 (permission)
 --| 시장ㆍ군수ㆍ구청장은 지하수개발ㆍ이용허가를 받은 자의 신청이 있으면 허가할 수 있음
@@ -2226,7 +2209,7 @@ def A7_3.N3 : NormB (Entity × Entity) :=
     --| 조건: 연장허가 (e 는 허가 x 의 유효기간 연장을 허가하는 사건)
     cond := fun w (e, c) => («연장허가/1» w e)
     --| 행위: 연장기간 (c 는 연장 e 의 연장기간)
-    act := fun w (e, c) => ((«연장기간» w c e) ∧ («기간값5년» w c)) }
+    act := fun w (e, c) => ((«연장기간» w c e) ∧ («기간값□» (.period { years := 5 }) w c)) }
 
 --| 지하수법 · L000262.A8.P1 · 규범 N1 (permission)
 --| 제7조에도 불구하고 — 허가 대신 신고로 가능
@@ -2278,7 +2261,7 @@ def A8.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장·군수·구청장)
     subject := fun w (x, i, j) => («시장군수구청장» w x)
     --| 조건: 지하수개발이용 (g 는 지하수의 개발ㆍ이용), 영향조사 (지하수영향조사기관 x 가 지하수개발이용 y 에 대해 지하수영향조사를 실시함)
-    cond := fun w (x, i, j) => (∃ e : Entity, ((«지하수개발이용/2» w e i) ∧ («제7조제3항각호해당» w i) ∧ («영향조사» w j i)))
+    cond := fun w (x, i, j) => (∃ e : Entity, ((«지하수개발이용/2» w e i) ∧ («□각호해당» (.ref "L000262.A7.P3") w i) ∧ («영향조사» w j i)))
     --| 행위: 취수제한 (시장·군수·구청장 x 가 y 의 취수량 및 취수기간을 제한함)
     act := fun w (x, i, j) => (∃ e : Entity, ((«취수제한/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -2290,7 +2273,7 @@ def A8.N5 : NormB (Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장·군수·구청장)
     subject := fun w (x, i) => («시장군수구청장» w x)
     --| 조건: 지하수개발이용 (g 는 지하수의 개발ㆍ이용)
-    cond := fun w (x, i) => (∃ e : Entity, ((«지하수개발이용/2» w e i) ∧ («제7조제3항각호해당» w i)))
+    cond := fun w (x, i) => (∃ e : Entity, ((«지하수개발이용/2» w e i) ∧ («□각호해당» (.ref "L000262.A7.P3") w i)))
     --| 행위: 필요조치 (시장·군수·구청장 x 가 y 에 대해 시정명령·이용중지명령·공동이용명령 등 필요한 조치를 함)
     act := fun w (x, i) => (∃ e : Entity, ((«필요조치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -2302,7 +2285,7 @@ def A8.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장·군수·구청장)
     subject := fun w (x, y, i) => («시장군수구청장» w x)
     --| 조건: 지하수개발이용 (g 는 지하수의 개발ㆍ이용), 정당한사유없음 (x 가 이행하지 아니함에 정당한 사유가 없음)
-    cond := fun w (x, y, i) => (∃ e : Entity, ((«지하수개발이용/2» w e i) ∧ («제7조제3항각호해당» w i) ∧ («자» w y) ∧ (OT.evaluative "정당한 사유 없이" "L000262.A8.P4" w y)))
+    cond := fun w (x, y, i) => (∃ e : Entity, ((«지하수개발이용/2» w e i) ∧ («□각호해당» (.ref "L000262.A7.P3") w i) ∧ («자» w y) ∧ (OT.evaluative "정당한 사유 없이" "L000262.A8.P4" w y)))
     --| 행위: 폐쇄명령 (시장·군수·구청장 x 가 y 에게 해당 개발·이용시설의 폐쇄를 명함)
     act := fun w (x, y, i) => (∃ e : Entity, ((«폐쇄명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i)) }
 
@@ -3412,7 +3395,7 @@ def A22.N3 : NormB (Entity × Entity) :=
     --| 행위: 시설공사 (x 가 지하수개발ㆍ이용시설 c 의 공사를 한다), 허가신고완료 (시설 c 의 공사에 대해 이 법 또는 다른 법률에 따른 허가ㆍ인가 등을 받거나 신고가 되어 있다)
     act := fun w (x, c) => (∃ e : Entity, ((«시설공사» w x c) ∧ ¬ (∃ e : Entity, («허가신고완료» w c x))))
     --| 면제: 제7조제1항제2호공사 (c 는 제7조제1항제2호에 해당하는 공사이다), 경미한공사
-    exempt := fun w (x, c) => ((«제7조제1항제2호공사» w c) ∨ («경미한공사» w c)) }
+    exempt := fun w (x, c) => ((«□공사» (.ref "L000262.A7.P1.I2") w c) ∨ («경미한공사» w c)) }
 
 --| 지하수법 · L000262.A22.P3 · 규범 N4 (prohibition)
 def A22.N4 : NormB (Entity × Entity) :=
@@ -3652,7 +3635,7 @@ def A30_2.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k) => True
     --| 조건: 현금이행보증금 (x 는 현금으로 예치된 이행보증금)
-    cond := fun w (x, k) => ((«현금이행보증금» w x) ∧ («제14조예치» w x))
+    cond := fun w (x, k) => ((«현금이행보증금» w x) ∧ («□예치» (.ref "L000262.A14") w x))
     --| 행위: 예탁 (e 는 현금 이행보증금을 특별회계에 예탁하는 사건)
     act := fun w (x, k) => (∃ e : Entity, ((«예탁/1» w e) ∧ Sym.«대상» w e k ∧ Sym.«내용» w e x)) }
 
@@ -3810,7 +3793,7 @@ def A30_4.N1 : NormB (Entity × Entity) :=
     --| 조건: 부과받음 (x 가 금액 c 를 부과받았다), 이의있음 (x 가 부과된 c 에 대하여 이의가 있다)
     cond := fun w (x, c) => ((«부과받음» w x c) ∧ («이의있음» w x c))
     --| 행위: 이의신청가능 (x 가 지하수이용부담금 c 에 대하여 이의를 신청할 수 있다), 신청기한30일 (사건 a 가 부과받은 날로부터 30일 이내에 있다)
-    act := fun w (x, c) => (∃ e : Entity, ((«이의신청가능» w x c) ∧ («신청기한30일/1» w e))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«이의신청가능» w x c) ∧ («신청기한□» (.period { days := 30 }) w e))) }
 
 --| 지하수법 · L000262.A30_4.P2 · 규범 N2 (obligation)
 --| 시ㆍ도지사 또는 시장ㆍ군수ㆍ구청장 — 신청 y 를 vars 에 포함
@@ -3822,7 +3805,7 @@ def A30_4.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신청받음 (기관 x 가 이의신청 y 를 받았다)
     cond := fun w (x, y, e) => (∃ c : Entity, («신청받음» w x c))
     --| 행위: 심의결과서면통지 (사건 e 에서 기관 x 가 신청 y 의 심의 결과를 서면으로 신청인에게 알림), 심의기한15일 (사건 a 가 신청을 받은 날로부터 15일 이내에 있다)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«심의결과서면통지» w e x y) ∧ («심의기한15일/1» w e))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«심의결과서면통지» w e x y) ∧ («심의기한□» (.period { days := 15 }) w e))) }
 
 --| 지하수법 · L000262.A30_5.P1 · 규범 N1 (permission)
 --| 주체 선택적 여부 불명
@@ -3938,7 +3921,7 @@ def A31.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 조사정화측정업자 (제31조 제1항의 수범자 집합)
     subject := fun w (x, e, i) => («조사정화측정업자» w x)
     --| 조건: 권한증표허가증 (y 가 x 의 권한을 표시하는 증표 또는 허가증이다)
-    cond := fun w (x, e, i) => ((«제1항행위» w e) ∧ Sym.«행위자» w e x ∧ («권한증표허가증» w i x))
+    cond := fun w (x, e, i) => ((«□행위» (.ref "L000262.A31.P1") w e) ∧ Sym.«행위자» w e x ∧ («권한증표허가증» w i x))
     --| 행위: 제시 (사건 e 로 x 가 y(관계인)에게 증표·허가증을 보여 준다)
     act := fun w (x, e, i) => (∃ e2 : Entity, ((«제시/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 i)) }
 
@@ -4301,7 +4284,8 @@ def A37_2.I1 : SanctionB :=
     --| 부과 요건: 지하수영향조사서거짓작성 (x 가 지하수영향조사서를 거짓으로 작성함)
     trigger := fun w x => («지하수영향조사서거짓작성» w x)
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 지하수법 · L000262.A37_2.I2 · 형벌 (필수, 법원)
 def A37_2.I2 : SanctionB :=
@@ -4311,7 +4295,8 @@ def A37_2.I2 : SanctionB :=
     --| 부과 요건: 오염방지조치불이행 (x 가 지하수 오염방지조치를 하지 아니함)
     trigger := fun w x => («오염방지조치불이행» w x)
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 지하수법 · L000262.A37_2.I3 · 형벌 (필수, 법원)
 def A37_2.I3 : SanctionB :=
@@ -4321,7 +4306,8 @@ def A37_2.I3 : SanctionB :=
     --| 부과 요건: 오염방지조치관측정수질측정불이행 (x 가 오염방지조치·관측정 설치·수질측정을 하지 아니함)
     trigger := fun w x => («오염방지조치관측정수질측정불이행» w x)
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 지하수법 · L000262.A37_2.I4 · 형벌 (필수, 법원)
 def A37_2.I4 : SanctionB :=
@@ -4331,7 +4317,8 @@ def A37_2.I4 : SanctionB :=
     --| 부과 요건: 오염발생신고조치불이행 (x 가 오염발생 신고 또는 오염방지조치를 하지 아니함)
     trigger := fun w x => («오염발생신고조치불이행» w x)
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 지하수법 · L000262.A37_3 · 형벌 (필수, 법원)
 def A37_3 : SanctionB :=
@@ -4351,7 +4338,8 @@ def A39.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 지하수법 · L000262.A39.I2 · 과태료 (필수, 시장ㆍ군수ㆍ구청장)
 def A39.I2 : SanctionB :=
@@ -4361,7 +4349,8 @@ def A39.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 지하수법 · L000262.A39.I3 · 과태료 (필수, 시장ㆍ군수ㆍ구청장)
 def A39.I3 : SanctionB :=
@@ -4371,7 +4360,8 @@ def A39.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 지하수법 · L000262.A39.I4 · 과태료 (필수, 시장ㆍ군수ㆍ구청장)
 def A39.I4 : SanctionB :=
@@ -4381,7 +4371,8 @@ def A39.I4 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 지하수법 · L000262.A39.I5 · 과태료 (필수, 시장ㆍ군수ㆍ구청장)
 def A39.I5 : SanctionB :=
@@ -4391,7 +4382,8 @@ def A39.I5 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 지하수법 · L000262.A39.I6 · 과태료 (필수, 시장ㆍ군수ㆍ구청장)
 def A39.I6 : SanctionB :=
@@ -4401,7 +4393,8 @@ def A39.I6 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 지하수법 · L000262.A39.I7 · 과태료 (필수, 시장ㆍ군수ㆍ구청장)
 def A39.I7 : SanctionB :=
@@ -4411,7 +4404,8 @@ def A39.I7 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 지하수법 · L000262.A39.I8 · 과태료 (필수, 시장ㆍ군수ㆍ구청장)
 def A39.I8 : SanctionB :=
@@ -4421,7 +4415,8 @@ def A39.I8 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 지하수법 · L000262 · 과태료 (필수, 시장ㆍ군수ㆍ구청장)
 def A40 : SanctionB :=

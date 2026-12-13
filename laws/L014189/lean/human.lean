@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014189
 open Lawlean Lawlean.Sym
 
-opaque «1년이하» : World → Entity → Prop
 opaque «감독/1» : World → Entity → Prop
 opaque «강습교육/1» : World → Entity → Prop
 opaque «결과제출/1» : World → Entity → Prop
@@ -91,15 +90,6 @@ opaque «재난발생» : World → Entity → Prop
 opaque «재발급» : World → Entity → Prop
 opaque «재발급받음» : World → Entity → Entity → Prop
 opaque «정기적» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제24조제3항에따라선임» : World → Entity → Prop
-opaque «제26조제1항» : World → Entity → Prop
-opaque «제26조제2항» : World → Entity → Prop
-opaque «제29조제1항» : World → Entity → Prop
-opaque «제30조제1항제1호» : World → Entity → Prop
-opaque «제30조제2항제3항» : World → Entity → Prop
-opaque «제33조» : World → Entity → Prop
-opaque «제34조» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공/3» : World → Entity → Entity → Entity → Prop
 opaque «제공누설/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -139,6 +129,10 @@ opaque «화재안전조사참여/1» : World → Entity → Prop
 opaque «활동» : World → Entity → Prop
 opaque «효율적» : World → Entity → Prop
 opaque «훼손» : World → Entity → Entity → Prop
+
+opaque «□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□에따라선임» : Quantity.Value → World → Entity → Prop
+opaque «□적용대상» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -880,8 +874,6 @@ opaque «소방서장» : World → Entity → Prop
 
 opaque «특정소방대상물» : World → Entity → Prop
 
-opaque «제37조적용대상» : World → Entity → Prop
-
 opaque «교육대상자범위» : World → Entity → Entity → Prop
 def «교육대상자범위».delegated : Delegated Unit :=
   { src := "L014189.A38.P2", instrument := "행정안전부령", what := "교육대상자 및 특정소방대상물의 범위 등 필요한 사항" }
@@ -895,8 +887,6 @@ opaque «화재보호» : World → Entity → Entity → Prop
 opaque «공공기관규정» : World → Entity → Entity → Prop
 def «공공기관규정».delegated : Delegated Unit :=
   { src := "L014189.A39.P2", instrument := "대통령령", what := "제39조제2항 각 호 사항(자격·책임·선임, 업무대행, 자위소방대 구성·운영·교육, 소방훈련, 그 밖의 사항)의 구체 내용" }
-
-opaque «제24조내지제38조규정» : World → Entity → Prop
 
 opaque «관할» : World → Entity → Entity → Prop
 
@@ -2044,7 +2034,7 @@ def A25.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소방안전관리자 (x 는 소방안전관리자 (제24조에 따라 선임되는 자))
     subject := fun w (x, b, e) => («소방안전관리자» w x)
     --| 조건: -
-    cond := fun w (x, b, e) => ((«제24조제3항에따라선임» w x) ∧ («대행업무수행감독» w x))
+    cond := fun w (x, b, e) => ((«□에따라선임» (.ref "L014189.A24.P3") w x) ∧ («대행업무수행감독» w x))
     --| 행위: 감독 (x 가 대상 b(대행업무 수행)을 감독하는 행위), 대행업무 (x 는 관리업자에게 대행하게 하는 소방안전관리업무 중 대통령령으로 정하는 업무), 수행 (x 가 업무 b 를 직접 수행하는 행위)
     act := fun w (x, b, e) => (∃ e : Entity, ((«감독/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («대행업무» w b) ∧ («수행» w e b))) }
 
@@ -2246,7 +2236,7 @@ def A31.N1 : NormB (Entity × Entity) :=
     --| 면제: -
     exempt := fun w (x, y) => False
     --| 대체 이행: 자격정지처분 (소방청장 x 가 자격 y 를 정지시키는 처분), 기간 (x 는 기간 (시점에서 시점까지))
-    alt := fun w (x, y) => (∃ f : Entity, ((«자격정지처분» w x f) ∧ Sym.«대상» w f y ∧ (∃ auto21 : Entity, ((«1년이하» w auto21) ∧ («기간/2» w f auto21))))) }
+    alt := fun w (x, y) => (∃ f : Entity, ((«자격정지처분» w x f) ∧ Sym.«대상» w f y ∧ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.bound .le (.period { years := 1 }))) ∧ («기간/2» w f auto21))))) }
 
 --| 화재의 예방 및 안전관리에 관한 법률 · L014189.A31.P2 · 규범 N2 (declaration)
 --| 취소일로부터 2년간 발급 불가 — 기간 t 의 범위 정의는 Lean 에서 별도 필요
@@ -2308,7 +2298,7 @@ def A35.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 관리권원분리 (x 는 관리의 권원이 분리되어 있는 특정소방대상물)
     cond := fun w (x, y, z) => ((«관리권원분리» w y) ∧ («상호협의» w x))
     --| 행위: 선임 (x 가 대상 y 를 선임함), 총괄소방안전관리자 (x 는 특정소방대상물 전체의 소방안전관리를 총괄하는 소방안전관리자), 소방안전관리자 (x 는 소방안전관리자 (제24조에 따라 선임되는 자))
-    act := fun w (x, y, z) => (∃ e s : Entity, ((«선임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ («총괄소방안전관리자» w s) ∧ (((«소방안전관리자» w s) ∧ (∃ auto22 : Entity, ((«제1항» w auto22) ∧ («선임된» w s auto22)))) ∨ («별도» w s)))) }
+    act := fun w (x, y, z) => (∃ e s : Entity, ((«선임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ («총괄소방안전관리자» w s) ∧ (((«소방안전관리자» w s) ∧ (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.ref "L014189.A35.P1")) ∧ («선임된» w s auto22)))) ∨ («별도» w s)))) }
 
 --| 화재의 예방 및 안전관리에 관한 법률 · L014189.A35.P4 · 규범 N5 (declaration)
 --| 의무 구조 중 구성 부분 (N5/N6 병렬)
@@ -2474,7 +2464,7 @@ def A38.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소방본부장 (x 는 소방본부장), 소방서장 (x 는 소방서장)
     subject := fun w (x, y, k) => ((«소방본부장» w x) ∨ («소방서장» w x))
     --| 조건: 특정소방대상물 (x 는 특정소방대상물), 제37조적용대상 (x 는 제37조를 적용받는 특정소방대상물), 관계인 (x 는 소방대상물의 소유자·관리자 또는 점유자(관계인))
-    cond := fun w (x, y, k) => ((«특정소방대상물» w y) ∧ ¬ («제37조적용대상» w y) ∧ («관계인» w y))
+    cond := fun w (x, y, k) => ((«특정소방대상물» w y) ∧ ¬ («□적용대상» (.ref "L014189.A37") w y) ∧ («관계인» w y))
     --| 행위: 소방안전교육 (c 는 사건 k 로 이루어지는 소방안전교육의 내용)
     act := fun w (x, y, k) => (∃ e c : Entity, ((«소방안전교육» w c k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c)) }
 
@@ -2719,7 +2709,7 @@ def A48.N2 : NormB (Entity × Entity) :=
     --| 주체: 소방관서장 (x 는 소방관서장)
     subject := fun w (x, y) => («소방관서장» w x)
     --| 조건: 업무 (x 는 위탁 대상 업무)
-    cond := fun w (x, y) => ((«업무» w y) ∧ (∃ auto29 : Entity, ((«제26조제1항» w auto29) ∧ («해당» w y auto29))))
+    cond := fun w (x, y) => ((«업무» w y) ∧ (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.ref "L014189.A26.P1")) ∧ («해당» w y auto29))))
     --| 행위: 위탁가능 (x 는 업무 y 를 안전원에 위탁할 수 있다), 안전원 (x 는 안전원)
     act := fun w (x, y) => (∃ auto30 : Entity, ((«안전원» w auto30) ∧ («위탁가능» w y auto30))) }
 
@@ -2730,7 +2720,7 @@ def A48.N3 : NormB (Entity × Entity) :=
     --| 주체: 소방관서장 (x 는 소방관서장)
     subject := fun w (x, y) => («소방관서장» w x)
     --| 조건: 업무 (x 는 위탁 대상 업무)
-    cond := fun w (x, y) => ((«업무» w y) ∧ (∃ auto31 : Entity, ((«제26조제2항» w auto31) ∧ («해당» w y auto31))))
+    cond := fun w (x, y) => ((«업무» w y) ∧ (∃ auto31 : Entity, ((Quantity.denotes w auto31 (.ref "L014189.A26.P2")) ∧ («해당» w y auto31))))
     --| 행위: 위탁가능 (x 는 업무 y 를 안전원에 위탁할 수 있다), 안전원 (x 는 안전원)
     act := fun w (x, y) => (∃ auto32 : Entity, ((«안전원» w auto32) ∧ («위탁가능» w y auto32))) }
 
@@ -2741,7 +2731,7 @@ def A48.N4 : NormB (Entity × Entity) :=
     --| 주체: 소방관서장 (x 는 소방관서장)
     subject := fun w (x, y) => («소방관서장» w x)
     --| 조건: 업무 (x 는 위탁 대상 업무)
-    cond := fun w (x, y) => ((«업무» w y) ∧ (∃ auto33 : Entity, ((«제29조제1항» w auto33) ∧ («해당» w y auto33))))
+    cond := fun w (x, y) => ((«업무» w y) ∧ (∃ auto33 : Entity, ((Quantity.denotes w auto33 (.ref "L014189.A29.P1")) ∧ («해당» w y auto33))))
     --| 행위: 위탁가능 (x 는 업무 y 를 안전원에 위탁할 수 있다), 안전원 (x 는 안전원)
     act := fun w (x, y) => (∃ auto34 : Entity, ((«안전원» w auto34) ∧ («위탁가능» w y auto34))) }
 
@@ -2752,7 +2742,7 @@ def A48.N5 : NormB (Entity × Entity) :=
     --| 주체: 소방관서장 (x 는 소방관서장)
     subject := fun w (x, y) => («소방관서장» w x)
     --| 조건: 업무 (x 는 위탁 대상 업무)
-    cond := fun w (x, y) => ((«업무» w y) ∧ (∃ auto35 : Entity, ((«제30조제1항제1호» w auto35) ∧ («해당» w y auto35))))
+    cond := fun w (x, y) => ((«업무» w y) ∧ (∃ auto35 : Entity, ((Quantity.denotes w auto35 (.ref "L014189.A30.P1.I1")) ∧ («해당» w y auto35))))
     --| 행위: 위탁가능 (x 는 업무 y 를 안전원에 위탁할 수 있다), 안전원 (x 는 안전원)
     act := fun w (x, y) => (∃ auto36 : Entity, ((«안전원» w auto36) ∧ («위탁가능» w y auto36))) }
 
@@ -2763,7 +2753,7 @@ def A48.N6 : NormB (Entity × Entity) :=
     --| 주체: 소방관서장 (x 는 소방관서장)
     subject := fun w (x, y) => («소방관서장» w x)
     --| 조건: 업무 (x 는 위탁 대상 업무)
-    cond := fun w (x, y) => ((«업무» w y) ∧ (∃ auto37 : Entity, ((«제30조제2항제3항» w auto37) ∧ («해당» w y auto37))))
+    cond := fun w (x, y) => ((«업무» w y) ∧ (∃ auto37 : Entity, ((«□□» (.ref "L014189.A30.P2") (.ref "L014189.A30.P3") w auto37) ∧ («해당» w y auto37))))
     --| 행위: 위탁가능 (x 는 업무 y 를 안전원에 위탁할 수 있다), 안전원 (x 는 안전원)
     act := fun w (x, y) => (∃ auto38 : Entity, ((«안전원» w auto38) ∧ («위탁가능» w y auto38))) }
 
@@ -2774,7 +2764,7 @@ def A48.N7 : NormB (Entity × Entity) :=
     --| 주체: 소방관서장 (x 는 소방관서장)
     subject := fun w (x, y) => («소방관서장» w x)
     --| 조건: 업무 (x 는 위탁 대상 업무)
-    cond := fun w (x, y) => ((«업무» w y) ∧ (∃ auto39 : Entity, ((«제33조» w auto39) ∧ («해당» w y auto39))))
+    cond := fun w (x, y) => ((«업무» w y) ∧ (∃ auto39 : Entity, ((Quantity.denotes w auto39 (.ref "L014189.A33")) ∧ («해당» w y auto39))))
     --| 행위: 위탁가능 (x 는 업무 y 를 안전원에 위탁할 수 있다), 안전원 (x 는 안전원)
     act := fun w (x, y) => (∃ auto40 : Entity, ((«안전원» w auto40) ∧ («위탁가능» w y auto40))) }
 
@@ -2785,7 +2775,7 @@ def A48.N8 : NormB (Entity × Entity) :=
     --| 주체: 소방관서장 (x 는 소방관서장)
     subject := fun w (x, y) => («소방관서장» w x)
     --| 조건: 업무 (x 는 위탁 대상 업무)
-    cond := fun w (x, y) => ((«업무» w y) ∧ (∃ auto41 : Entity, ((«제34조» w auto41) ∧ («해당» w y auto41))))
+    cond := fun w (x, y) => ((«업무» w y) ∧ (∃ auto41 : Entity, ((Quantity.denotes w auto41 (.ref "L014189.A34")) ∧ («해당» w y auto41))))
     --| 행위: 위탁가능 (x 는 업무 y 를 안전원에 위탁할 수 있다), 안전원 (x 는 안전원)
     act := fun w (x, y) => (∃ auto42 : Entity, ((«안전원» w auto42) ∧ («위탁가능» w y auto42))) }
 

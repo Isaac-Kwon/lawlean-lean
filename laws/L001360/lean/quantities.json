@@ -1,0 +1,173 @@
+{
+ "counts": {
+  "typed": 9,
+  "typed_denotes": 1,
+  "typed_generic": 7,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항방식",
+   "owner": "A5_2.N2",
+   "src": "L001360.A5_2.P2",
+   "status": "typed",
+   "stem": "□방식",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001360.A5_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6월말일",
+   "owner": "A6.N3",
+   "src": "L001360.A6.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "day": 0,
+     "month": 6,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "원칙5년초과",
+   "owner": "A8.N3",
+   "src": "L001360.A8.P2",
+   "status": "typed",
+   "stem": "원칙□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제출기한6개월전",
+   "owner": "A8.N4",
+   "src": "L001360.A8.P3",
+   "status": "typed",
+   "stem": "제출기한□전",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제출기한3개월전",
+   "owner": "A8.N6",
+   "src": "L001360.A8.P5",
+   "status": "typed",
+   "stem": "제출기한□전",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "제1항적용부적절",
+   "owner": "A8_3.N2",
+   "src": "L001360.A8_3.P2",
+   "status": "typed",
+   "stem": "□적용부적절",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001360.A8_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "45일이내",
+   "owner": "A12.N1",
+   "src": "L001360.A12.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 45,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "통보일60일내",
+   "owner": "A13.N5",
+   "src": "L001360.A13.P2",
+   "status": "typed",
+   "stem": "통보일□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "요청일10일내",
+   "owner": "A13.N6",
+   "src": "L001360.A13.P3",
+   "status": "typed",
+   "stem": "요청일□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

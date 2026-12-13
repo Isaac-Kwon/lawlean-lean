@@ -57,6 +57,10 @@ opaque «차입/1» : World → Entity → Prop
 opaque «해임» : World → Entity → Entity → Prop
 opaque «효력유지/1» : World → Entity → Prop
 
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□징계종류» : Quantity.Value → World → Entity → Prop
+opaque «사업연도□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
@@ -253,8 +257,6 @@ opaque «성실수행» : World → Entity → Entity → Prop
 
 opaque «변호사법의무» : World → Entity → Entity → Prop
 
-opaque «변호사법27조적용» : World → Entity → Prop
-
 opaque «공단규칙» : World → Entity → Prop
 def «공단규칙».delegated : Delegated Unit :=
   { src := "L010355.A13.P3", instrument := "공단의 규칙", what := "공단 변호사의 임면·보수 그 밖의 운영" }
@@ -379,8 +381,6 @@ opaque «수행» : World → Entity → Entity → Prop
 
 opaque «징계» : World → Entity → Entity → Prop
 
-opaque «변호사법제90조징계종류» : World → Entity → Prop
-
 opaque «위반» : World → Entity → Entity → Prop
 
 opaque «자금조달» : World → Entity → Entity → Prop
@@ -438,8 +438,6 @@ opaque «재정경제부장관» : World → Entity → Prop
 opaque «사업실적» : World → Entity → Prop
 
 opaque «사업연도» : World → Entity → Entity → Prop
-
-opaque «사업연도3월말» : World → Entity → Entity → Prop
 
 opaque «세입세출결산서» : World → Entity → Prop
 
@@ -1004,7 +1002,7 @@ def A13.N3 : NormB (Entity) :=
     --| 행위: 변호사법의무 (x 가 변호사법 의무 y 를 준수함), 의무 (x 는 의무 (법이 요구하는 작위·부작위의 구속))
     act := fun w x => (∃ auto5 : Entity, ((«의무» w auto5) ∧ («변호사법의무» w x auto5)))
     --| 면제: 변호사법27조적용 (변호사법 제27조가 x 에 적용됨 (단서에 의해 배제))
-    exempt := fun w x => («변호사법27조적용» w x) }
+    exempt := fun w x => («□적용» (.ref "L001708.A27") w x) }
 
 --| 정부법무공단법 · L010355.A14.P1 · 규범 N1 (prohibition)
 --| 승인 주체는 직원이면 이사장, 이사장이면 법무부장관; 승인 주체 구분은 조건의 존재 술어로 처리
@@ -1148,7 +1146,7 @@ def A20.N2 : NormB (Entity × Entity) :=
     --| 조건: 위반 (행위자 x 가 규범 N1 을 위반한 행위 e)
     cond := fun w (x, e) => («위반» w e x)
     --| 행위: 징계 (사건 e 는 징계이다, 대상 y 에 대한 징계), 변호사법제90조징계종류 (변호사법 제90조제1항제2호 내지 제5호에 규정된 징계 종류)
-    act := fun w (x, e) => (∃ e : Entity, ((«징계/1» w e) ∧ Sym.«대상» w e x ∧ («변호사법제90조징계종류» w e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«징계/1» w e) ∧ Sym.«대상» w e x ∧ («□징계종류» (.ref "L001708.A90") w e))) }
 
 --| 정부법무공단법 · L010355.A21 · 규범 N1 (declaration)
 --| 자금 조달 방법을 열거하는 선언 조문; 각 호는 열거된 방법들의 OR
@@ -1243,7 +1241,7 @@ def A26.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업실적 (x 는 매 사업연도의 사업실적 문서이다), 사업연도 (a 는 사업연도 x 에 속한다)
     cond := fun w (x, y, e) => ((«사업실적» w y) ∧ («사업연도» w e y))
     --| 행위: 법무부장관 (x 는 법무부장관), 사업연도3월말 (e 는 사업연도 x 의 다음 사업연도 3월 말일이다)
-    act := fun w (x, y, e) => (∃ z : Entity, (∃ f : Entity, ((«제출» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y ∧ Sym.«상대방» w f z ∧ («법무부장관» w z) ∧ («사업연도3월말» w f y)))) }
+    act := fun w (x, y, e) => (∃ z : Entity, (∃ f : Entity, ((«제출» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y ∧ Sym.«상대방» w f z ∧ («법무부장관» w z) ∧ («사업연도□» (.dayOfYear 3 0) w f y)))) }
 
 --| 정부법무공단법 · L010355.A26.P2 · 규범 N2 (obligation)
 --| 회계감사 받은 결산서를 두 기관에 제출
@@ -1255,7 +1253,7 @@ def A26.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 세입세출결산서 (x 는 매 사업연도의 세입ㆍ세출결산서이다), 사업연도 (a 는 사업연도 x 에 속한다), 회계감사 (x 는 공인회계사의 회계감사이다), 회계감사받음 (사건 e 에서 x 가 y 에 대해 회계감사를 받는다)
     cond := fun w (x, y, e, f, z) => ((«세입세출결산서» w y) ∧ («사업연도» w e y) ∧ («회계감사» w z) ∧ («회계감사받음» w f y))
     --| 행위: 법무부장관 (x 는 법무부장관), 재정경제부장관 (x 는 재정경제부장관이다), 사업연도3월말 (e 는 사업연도 x 의 다음 사업연도 3월 말일이다)
-    act := fun w (x, y, e, f, z) => (∃ m : Entity, (∃ g h : Entity, ((«제출» w g) ∧ Sym.«행위자» w g x ∧ Sym.«대상» w g y ∧ Sym.«상대방» w g h ∧ («법무부장관» w h) ∧ («제출» w g) ∧ Sym.«상대방» w g m ∧ («재정경제부장관» w m) ∧ («사업연도3월말» w g y)))) }
+    act := fun w (x, y, e, f, z) => (∃ m : Entity, (∃ g h : Entity, ((«제출» w g) ∧ Sym.«행위자» w g x ∧ Sym.«대상» w g y ∧ Sym.«상대방» w g h ∧ («법무부장관» w h) ∧ («제출» w g) ∧ Sym.«상대방» w g m ∧ («재정경제부장관» w m) ∧ («사업연도□» (.dayOfYear 3 0) w g y)))) }
 
 --| 정부법무공단법 · L010355.A27.P1 · 규범 N1 (declaration)
 --| 우선 순서 규정 — 선언적 성격
@@ -1384,7 +1382,8 @@ def A34.P1 : SanctionB :=
     --| 부과 요건: 검사거부방해기피 (x 가 사건 e 에서 제31조제2항 검사를 거부·방해 또는 기피한다), 허위보고 (x 가 사건 e 에서 허위의 보고를 한다)
     trigger := fun w x => (∃ e : Entity, ((«검사거부방해기피» w x e) ∨ («허위보고» w x e)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 정부법무공단법 · L010355 · 간주 «공무원»
 def A29 : Deeming :=

@@ -7,10 +7,8 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001459
 open Lawlean Lawlean.Sym
 
-opaque «1년이내» : World → Entity → Prop
 opaque «개선명령/3» : World → Entity → Entity → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
-opaque «검사7일전» : World → Entity → Entity → Prop
 opaque «검사내용/1» : World → Entity → Prop
 opaque «검사이유/1» : World → Entity → Prop
 opaque «검사일시/1» : World → Entity → Prop
@@ -98,6 +96,15 @@ opaque «판매중개업자/2» : World → Entity → Entity → Prop
 opaque «판매하다/1» : World → Entity → Prop
 opaque «표시/2» : World → Entity → Entity → Prop
 opaque «표시하다/1» : World → Entity → Prop
+
+opaque «□대상자» : Quantity.Value → World → Entity → Prop
+opaque «□부적용» : Quantity.Value → World → Entity → Prop
+opaque «□부터□자» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□인증» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당자» : Quantity.Value → World → Entity → Prop
+opaque «검사□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «명령기한□» : Quantity.Value → World → Entity → Prop
+opaque «처분후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -230,8 +237,6 @@ opaque «고시안전기준적용가능» : World → Entity → Entity → Prop
 opaque «부당한의무» : World → Entity → Entity → Prop
 
 opaque «조건부인증» : World → Entity → Entity → Prop
-
-opaque «제3항인증» : World → Entity → Entity → Prop
 
 opaque «통상부령정함» : World → Entity → Prop
 
@@ -467,8 +472,6 @@ opaque «목적» : World → Entity → Entity → Prop
 
 opaque «통신판매중개자제외» : World → Entity → Prop
 
-opaque «제18조제3항해당자» : World → Entity → Prop
-
 opaque «명령» : World → Entity → Prop
 
 opaque «안전확인신고» : World → Entity → Entity → Prop
@@ -478,10 +481,6 @@ opaque «신고효력상실처분» : World → Entity → Entity → Prop
 opaque «사용금지명령» : World → Entity → Entity → Prop
 
 opaque «개선명령» : World → Entity → Entity → Prop
-
-opaque «명령기한6개월이내» : World → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Entity → Prop
 
 opaque «안전기준부적합» : World → Entity → Prop
 
@@ -496,8 +495,6 @@ opaque «안전확인시험기관» : World → Entity → Prop
 opaque «안전확인시험» : World → Entity → Entity → Prop
 
 opaque «동일모델» : World → Entity → Entity → Prop
-
-opaque «처분후1년이내» : World → Entity → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
 
@@ -560,8 +557,6 @@ opaque «공급자적합성확인표시등» : World → Entity → Entity → P
 opaque «판매목적» : World → Entity → Entity → Prop
 
 opaque «통신판매중개자이면서즉시삭제조치» : World → Entity → Entity → Prop
-
-opaque «제25조제3항제4호부터제6호자» : World → Entity → Prop
 
 opaque «사용금지명령대상» : World → Entity → Entity → Prop
 
@@ -705,8 +700,6 @@ opaque «소비자정보확인조치» : World → Entity → Entity → Prop
 
 opaque «재사용» : World → Entity → Prop
 
-opaque «제34조의4제3항대상자» : World → Entity → Prop
-
 opaque «정당» : World → Entity → Prop
 
 opaque «정지명령» : World → Entity → Entity → Prop
@@ -772,10 +765,6 @@ opaque «안전확인대상생활용품» : World → Entity → Prop
 opaque «용도위해도고려부령제품» : World → Entity → Prop
 def «용도위해도고려부령제품».delegated : Delegated Unit :=
   { src := "L001459.A35.I1", instrument := "산업통상부령", what := "제품의 용도 및 위해도 등을 고려하여 정하는 제품" }
-
-opaque «제10조2항부적용» : World → Entity → Prop
-
-opaque «제19조2항부적용» : World → Entity → Prop
 
 opaque «구매대행고지» : World → Entity → Entity → Prop
 
@@ -1169,7 +1158,7 @@ def A5.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 안전인증기관 (x 는 안전인증기관)
     subject := fun w (g, a, c) => («안전인증기관» w g)
     --| 조건: 제3항인증 (사건 a 가 제3항에 따른 안전인증)
-    cond := fun w (g, a, c) => («제3항인증» w a g)
+    cond := fun w (g, a, c) => («□인증» (.ref "L001459.A5.P3") w a g)
     --| 행위: 조건부인증 (사건 e 에서 안전인증에 조건 c 를 붙임)
     act := fun w (g, a, c) => (∃ e : Entity, ((«조건부인증» w e g) ∧ Sym.«대상» w e c ∧ Sym.«행위자» w e g)) }
 
@@ -1544,7 +1533,7 @@ def A19.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L001459.A19.P3"
     kind := .prohibition
     --| 주체: 제18조제3항해당자 (x 는 제18조제3항제4호부터 제6호까지 중 하나에 해당하는 자)
-    subject := fun w (x, i, e) => («제18조제3항해당자» w x)
+    subject := fun w (x, i, e) => («□해당자» (.ref "L001459.A18.P3") w x)
     --| 조건: 안전확인대상제품 (x 는 안전확인대상제품), 안전확인표시등 (x 는 안전확인표시등이 붙은 상태에 있는 제품)
     cond := fun w (x, i, e) => ((«안전확인대상제품» w i) ∧ ¬ («안전확인표시등» w i))
     --| 행위: 사용 (사건 e 는 개체 i 의 사용 행위)
@@ -1564,7 +1553,7 @@ def A20.N1 : NormB (Entity × Entity) :=
     --| 면제: -
     exempt := fun w (x, i) => False
     --| 대체 이행: 사용금지명령 (x 가 표시등 y 의 사용금지를 명령하는 처분), 명령기한6개월이내 (명령 x 의 기간이 6개월 이내)
-    alt := fun w (x, i) => (∃ e : Entity, ((«사용금지명령/1» w e) ∧ Sym.«행위자» w e x ∧ («명령기한6개월이내» w e))) }
+    alt := fun w (x, i) => (∃ e : Entity, ((«사용금지명령/1» w e) ∧ Sym.«행위자» w e x ∧ («명령기한□» (.bound .le (.period { months := 6 })) w e))) }
 
 --| 전기용품 및 생활용품 안전관리법 · L001459.A20.P2 · 규범 N2 (obligation)
 --| 산업통상부령으로 정하는 바에 따라; 사용금지명령·개선명령 포함 조건은 cond 에서 생략 (원문: 제1항에 따라 … 한 경우)
@@ -1586,7 +1575,7 @@ def A20.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 안전확인시험기관 (x 는 안전확인시험기관)
     subject := fun w (x, i, e1) => («안전확인시험기관» w x)
     --| 조건: 신고효력상실처분 (행정청 x 가 신고 y 의 효력을 상실시키는 처분 (사건 e 로 표현)), 처분후1년이내 (사건 a 에서 1년 이내에 사건 e 가 일어남)
-    cond := fun w (x, i, e1) => (∃ e2 : Entity, (∃ e1 : Entity, ((«신고효력상실처분/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 i ∧ («처분후1년이내» w e1 e2))))
+    cond := fun w (x, i, e1) => (∃ e2 : Entity, (∃ e1 : Entity, ((«신고효력상실처분/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 i ∧ («처분후□» (.bound .le (.period { years := 1 })) w e1 e2))))
     --| 행위: 안전확인시험 (기관 x 가 제품 y 에 대해 안전확인시험을 함), 동일모델 (제품 x 와 y 가 같은 모델)
     act := fun w (x, i, e1) => (∃ y : Entity, (∃ e2 : Entity, ((«안전확인시험/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 i ∧ («동일모델» w i y)))) }
 
@@ -1757,7 +1746,7 @@ def A26.N3 : NormB (Entity × Entity) :=
   { src := "L001459.A26.P3"
     kind := .prohibition
     --| 주체: 제25조제3항제4호부터제6호자 (x 는 제25조제3항제4호부터 제6호까지의 어느 하나에 해당하는 자)
-    subject := fun w (x, p) => («제25조제3항제4호부터제6호자» w x)
+    subject := fun w (x, p) => («□부터□자» (.ref "L001459.A25.P3.I4") (.ref "L001459.A25.P3.I6") w x)
     --| 조건: 표시등없음
     cond := fun w (x, p) => («표시등없음» w p)
     --| 행위: 사용 (사건 e 는 개체 i 의 사용 행위)
@@ -1773,7 +1762,7 @@ def A27.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공급자적합성확인대상제품 (x 는 공급자적합성확인대상제품), 제조업자 (x 는 안전인증대상제품의 제조업자(외국 제조 수출자 포함)), 수입업자 (x 는 안전인증대상제품의 수입업자)
     cond := fun w (x, i, e) => (((«공급자적합성확인대상제품» w i) ∧ («제조업자» w i)) ∨ («수입업자» w i))
     --| 행위: 사용금지명령 (x 가 표시등 y 의 사용금지를 명령하는 처분), 개선명령 (x 가 제품 y 에 대해 개선을 명령하는 처분), 6개월이내 (6개월 이내의 범위에서)
-    act := fun w (x, i, e) => (∃ e : Entity, (((«사용금지명령» w e i) ∨ («개선명령» w e i)) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "6개월 이내의 범위에서" "L001459.A27.P1" w e)))
+    act := fun w (x, i, e) => (∃ e : Entity, (((«사용금지명령» w e i) ∨ («개선명령» w e i)) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .le (.period { months := 6 })))))
     --| 면제: -
     exempt := fun w (x, i, e) => ¬ True
     --| 대체 이행: -
@@ -2121,7 +2110,7 @@ def A34_5.N3 : NormB (Entity × Entity) :=
   { src := "L001459.A34_5.P3"
     kind := .prohibition
     --| 주체: 제34조의4제3항대상자 (x 는 제34조의4제3항제2호부터 제4호까지의 어느 하나에 해당하는 자이다)
-    subject := fun w (x, i) => («제34조의4제3항대상자» w x)
+    subject := fun w (x, i) => («□대상자» (.ref "L001459.A34_4.P3") w x)
     --| 조건: 안전성검사대상전기용품 (x 는 재사용 전기용품으로서 안전성검사대상인 것), 안전성검사표시등없음 (i 에 안전성검사표시등이 없다)
     cond := fun w (x, i) => ((«안전성검사대상전기용품» w i) ∧ («안전성검사표시등없음» w i))
     --| 행위: 사용 (사건 e 는 개체 i 의 사용 행위)
@@ -2150,7 +2139,7 @@ def A34_6.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지정취소 (행위자 x 가 개체 i(지정) 를 취소한다)
     cond := fun w (x, i, d) => ((«지정취소/1» w i) ∧ («지정취소일» w i d))
     --| 행위: 지정 (e 는 x 가 y 를 안전성검사기관으로 지정하는 행위), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i, d) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto7 : Entity, ((«1년이내» w auto7) ∧ («기간/3» w e d auto7))))) }
+    act := fun w (x, i, d) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.bound .le (.period { years := 1 }))) ∧ («기간/3» w e d auto7))))) }
 
 --| 전기용품 및 생활용품 안전관리법 · L001459.A34_8 · 규범 N1 (permission)
 --| 안정적이고 효율적인 안전성검사 수행을 위한 목적 조건은 open_texture 로 취급 가능
@@ -2200,7 +2189,7 @@ def A35.N1 : NormB (Entity × Entity) :=
     --| 행위: 구매대행 (사건 e 는 개인 사용목적 해외 제품의 주문·대금지급 등을 대행하여 해외 판매자가 국내 소비자에게 직접 발송하게 하는 용역)
     act := fun w (x, i) => («구매대행» w x i)
     --| 면제: 제10조2항부적용 (i 가 제10조제2항의 적용 대상이 됨), 제19조2항부적용 (i 가 제19조제2항의 적용 대상이 됨)
-    exempt := fun w (x, i) => ¬ ((«제10조2항부적용» w i) ∨ («제19조2항부적용» w i)) }
+    exempt := fun w (x, i) => ¬ ((«□부적용» (.ref "L001459.A10.P2") w i) ∨ («□부적용» (.ref "L001459.A19.P2") w i)) }
 
 --| 전기용품 및 생활용품 안전관리법 · L001459.A36.P1 · 규범 N1 (obligation)
 --| 산업통상부령에 따른 방법(인터넷이면 홈페이지 게시) 포함; 고지 대상 호 1~4는 vocab으로 분기
@@ -2439,7 +2428,7 @@ def A41.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 검사 (x 는 검사)
     cond := fun w (x, y, a, c) => ((«검사» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a c)
     --| 행위: 통지 (사건 e 가 검사계획의 관계인 통지), 검사계획 (c 는 검사계획 (일시·이유·내용 포함)), 검사일시 (c 는 검사 일시를 담음), 검사이유 (c 는 검사 이유를 담음), 검사내용 (c 는 검사 내용을 담음)
-    act := fun w (x, y, a, c) => (∃ e d : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e d ∧ («검사계획» w d) ∧ («검사일시/1» w d) ∧ («검사이유/1» w d) ∧ («검사내용/1» w d) ∧ («검사7일전» w e a)))
+    act := fun w (x, y, a, c) => (∃ e d : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e d ∧ («검사계획» w d) ∧ («검사일시/1» w d) ∧ («검사이유/1» w d) ∧ («검사내용/1» w d) ∧ («검사□전» (.period { days := 7 }) w e a)))
     --| 면제: 긴급또는증거인멸우려 (사건 a 가 긴급 또는 증거인멸 우려)
     exempt := fun w (x, y, a, c) => (OT.evaluative "긴급한 경우나 증거인멸 등으로 검사의 목적을 달성할 수 없다고 인정되는 경우" "L001459.A41.P2" w a) }
 

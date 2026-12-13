@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009156
 open Lawlean Lawlean.Sym
 
-opaque «2회이상» : World → Entity → Prop
 opaque «경비지급/1» : World → Entity → Prop
 opaque «공적자금지원/3» : World → Entity → Entity → Entity → Prop
 opaque «공적자금지원금융회사등» : World → Entity → Prop
@@ -31,7 +30,6 @@ opaque «임기기산» : World → Entity → Entity → Prop
 opaque «임기만료» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «전제» : World → Entity → Entity → Prop
-opaque «제6조» : World → Entity → Prop
 opaque «직무대행/1» : World → Entity → Prop
 opaque «직무수행불능/1» : World → Entity → Prop
 opaque «찬성/1» : World → Entity → Prop
@@ -45,6 +43,9 @@ opaque «한국산업은행» : World → Entity → Prop
 opaque «한국산업은행지원/3» : World → Entity → Entity → Entity → Prop
 opaque «한국자산관리공사» : World → Entity → Prop
 opaque «해임면직됨/1» : World → Entity → Prop
+
+opaque «□보고서» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -134,8 +135,6 @@ opaque «미리정함» : World → Entity → Entity → Prop
 
 opaque «위원회소집업무» : World → Entity → Prop
 
-opaque «임기2년» : World → Entity → Entity → Prop
-
 opaque «연임가능» : World → Entity → Prop
 
 opaque «결원» : World → Entity → Prop
@@ -169,8 +168,6 @@ opaque «공무원결격» : World → Entity → Prop
 opaque «벌금형선고받음» : World → Entity → Entity → Prop
 
 opaque «해임면직됨» : World → Entity → Entity → Prop
-
-opaque «5년경과» : World → Entity → Entity → Prop
 
 opaque «금융관계법률» : World → Entity → Prop
 def «금융관계법률».delegated : Delegated Unit :=
@@ -307,8 +304,6 @@ opaque «국회제출» : World → Entity → Entity → Prop
 opaque «출석요구» : World → Entity → Entity → Prop
 
 opaque «답변» : World → Entity → Entity → Prop
-
-opaque «제1항보고서» : World → Entity → Prop
 
 opaque «감사원» : World → Entity → Prop
 
@@ -711,7 +706,7 @@ def A6.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기2년 (x 의 임기는 2년이다 (사건 기준 기간 대신 기간 속성으로 둠))
-    act := fun w x => (∃ auto2 : Entity, ((«제6조» w auto2) ∧ («임기2년» w x auto2))) }
+    act := fun w x => (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ref "L009156.A6")) ∧ («임기□» (.period { years := 2 }) w x auto2))) }
 
 --| 공적자금관리 특별법 · L009156.A6.P1 · 규범 N2 (permission)
 --| 한 차례만 가능 — 연임 횟수 상한은 연임가능 정의에 반영
@@ -721,7 +716,7 @@ def A6.N2 : NormB (Entity) :=
     --| 주체: 민간위원 (x 는 공적자금관리위원회의 민간위원)
     subject := fun w x => («민간위원» w x)
     --| 조건: 임기2년 (x 의 임기는 2년이다 (사건 기준 기간 대신 기간 속성으로 둠))
-    cond := fun w x => ((∃ auto3 : Entity, ((«제6조» w auto3) ∧ («임기2년» w x auto3))) ∧ («임기만료» w x))
+    cond := fun w x => ((∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L009156.A6")) ∧ («임기□» (.period { years := 2 }) w x auto3))) ∧ («임기만료» w x))
     --| 행위: 연임가능 (x 는 임기 만료 후 한 차례 연임할 수 있다)
     act := fun w x => («연임가능» w x) }
 
@@ -902,7 +897,7 @@ def A14.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 공적자금 (x 는 다음 각 목의 기금 또는 재산 등에서 금융회사등 또는 기업의 구조조정에 지원되는 자금), 공적자금지원 (x 가 공적자금 i 를 지원하는 행위 사건 e)
     cond := fun w (x, i, e, f) => ((«공적자금» w i) ∧ («공적자금지원» w e x) ∧ Sym.«대상» w e i)
     --| 행위: 분할지원 (사건 e 가 2회 이상으로 나누어 지원하는 행위)
-    act := fun w (x, i, e, f) => (∃ f : Entity, ((«분할지원» w f x) ∧ («2회이상» w f)))
+    act := fun w (x, i, e, f) => (∃ f : Entity, ((«분할지원» w f x) ∧ (Quantity.denotes w f (.bound .ge (.count 2 "회")))))
     --| 면제: 예금대지급등
     exempt := fun w (x, i, e, f) => («예금대지급등» w i) }
 
@@ -950,7 +945,7 @@ def A15.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공적자금관리위원회위원장 (x 는 공적자금관리위원회 위원장)
     subject := fun w (x, r, e, o) => («공적자금관리위원회위원장» w x)
     --| 조건: 제1항보고서 (x 는 제1항에 따라 제출된 보고서), 출석요구 (e 는 국회가 보고서와 관련하여 출석을 요구하는 사건)
-    cond := fun w (x, r, e, o) => ((«제1항보고서» w r) ∧ (∃ e : Entity, ((«출석요구» w e x) ∧ Sym.«대상» w e r)))
+    cond := fun w (x, r, e, o) => ((«□보고서» (.ref "L009156.A15.P1") w r) ∧ (∃ e : Entity, ((«출석요구» w e x) ∧ Sym.«대상» w e r)))
     --| 행위: 답변 (e 는 출석하여 답변하는 사건)
     act := fun w (x, r, e, o) => (∃ a : Entity, ((«답변» w a x) ∧ Sym.«행위자» w a x)) }
 

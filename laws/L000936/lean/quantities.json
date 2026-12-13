@@ -1,0 +1,47 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "물품관리법28조적용",
+   "owner": "A11.N1",
+   "src": "L000936.A11",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001595.A28"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "연도2월20일까지",
+   "owner": "A31.N1",
+   "src": "L000936.A31",
+   "status": "typed",
+   "stem": "연도□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 20,
+      "month": 2,
+      "t": "day"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -29,6 +29,8 @@ opaque «청구인» : World → Entity → Prop
 opaque «최고/1» : World → Entity → Prop
 opaque «허용» : World → Entity → Entity → Prop
 
+opaque «유효기간경과후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «취급» : World → Entity → Entity → Prop
@@ -236,8 +238,6 @@ opaque «고의» : World → Entity → Entity → Prop
 opaque «권리소멸» : World → Entity → Prop
 
 opaque «지급등청구가능자» : World → Entity → Prop
-
-opaque «유효기간경과후3년내» : World → Entity → Entity → Prop
 
 opaque «국고귀속» : World → Entity → Prop
 
@@ -595,7 +595,7 @@ def A16.N1 : NormB (Entity × Entity) :=
     --| 주체: 지급등청구가능자 (x 는 우편환의 지급등을 청구할 수 있는 자)
     subject := fun w (x, a) => («지급등청구가능자» w x)
     --| 조건: 유효기간경과후3년내 (사건 a 가 제15조 유효기간이 지난 날부터 3년 이내에 있다), 지급등청구 (x 는 권리 i 의 지급등을 청구하는 상속인)
-    cond := fun w (x, a) => ((«유효기간경과후3년내» w a x) ∧ ¬ («지급등청구» w a x))
+    cond := fun w (x, a) => ((«유효기간경과후□» (.bound .le (.period { years := 3 })) w a x) ∧ ¬ («지급등청구» w a x))
     --| 행위: 권리소멸 (x 에 관한 권리가 소멸한다)
     act := fun w (x, a) => («권리소멸» w x) }
 

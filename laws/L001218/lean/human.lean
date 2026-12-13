@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001218
 open Lawlean Lawlean.Sym
 
-opaque «60일» : World → Entity → Prop
 opaque «각하/1» : World → Entity → Prop
 opaque «결정예정» : World → Entity → Entity → Prop
 opaque «기간초과» : World → Entity → Entity → Prop
@@ -29,9 +28,6 @@ opaque «재심청구제기/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «전속» : World → Entity → Entity → Prop
 opaque «제1심수소법원» : World → Entity → Prop
-opaque «제2항기간» : World → Entity → Prop
-opaque «제2항사유» : World → Entity → Entity → Prop
-opaque «제3항사유» : World → Entity → Entity → Prop
 opaque «제기/1» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «준용/1» : World → Entity → Prop
@@ -48,6 +44,13 @@ opaque «취소소송제기/2» : World → Entity → Entity → Prop
 opaque «판단/1» : World → Entity → Prop
 opaque «피고경정/1» : World → Entity → Prop
 opaque «회복곤란손해» : World → Entity → Prop
+
+opaque «□결정» : Quantity.Value → World → Entity → Prop
+opaque «□규정소송» : Quantity.Value → World → Entity → Prop
+opaque «□기간» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□사유/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
 
 opaque «구제» : World → Entity → Entity → Prop
 
@@ -130,8 +133,6 @@ opaque «과실» : World → Entity → Entity → Prop
 opaque «고의» : World → Entity → Entity → Prop
 
 opaque «원고» : World → Entity → Entity → Prop
-
-opaque «민사소송법제34조제1항적용» : World → Entity → Prop
 
 opaque «고의없음» : World → Entity → Prop
 
@@ -221,8 +222,6 @@ opaque «당사자신청» : World → Entity → Entity → Prop
 
 opaque «직권결정» : World → Entity → Entity → Prop
 
-opaque «제13조사유» : World → Entity → Prop
-
 opaque «공동소송인» : World → Entity → Entity → Prop
 
 opaque «수인청구관련» : World → Entity → Prop
@@ -248,8 +247,6 @@ opaque «각하» : World → Entity → Entity → Prop
 opaque «결정으로» : World → Entity → Prop
 
 opaque «신청직권» : World → Entity → Entity → Prop
-
-opaque «제1항결정» : World → Entity → Prop
 
 opaque «민사소송준용» : World → Entity → Entity → Prop
 def «민사소송준용».delegated : Delegated Unit :=
@@ -366,8 +363,6 @@ opaque «기각결정» : World → Entity → Prop
 opaque «즉시항고가능» : World → Entity → Prop
 
 opaque «집행정지효력없음» : World → Entity → Prop
-
-opaque «제30조제1항» : World → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Prop
 
@@ -539,8 +534,6 @@ opaque «무효등확인소송규정» : World → Entity → Prop
 
 opaque «부작위위법확인소송규정» : World → Entity → Prop
 
-opaque «제1항규정소송» : World → Entity → Prop
-
 opaque «당사자소송규정» : World → Entity → Prop
 
 --| 행정소송법 · L001218.A2.P1.I2 · 정의 «부작위»
@@ -645,7 +638,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 행정소송 (x 는 행정소송 (행정청의 처분 등을 다투는 소송)), 심급을달리하는법원 (x 는 소가 제기된 법원과 심급을 달리하는 법원이다), 잘못제기됨 (소 k 가 법원 y 에 잘못 제기되었다), 소 (x 는 소 (원고가 법원에 심판을 구하는 신청)), 원고 (x 는 소송 y 의 원고), 고의없음, 중대한과실없음 (중대한 과실)
     cond := fun w (k, y, x) => ((«행정소송» w k) ∧ («심급을달리하는법원» w y) ∧ («잘못제기됨» w k y) ∧ («소» w x) ∧ («원고» w x k) ∧ ¬ ((«고의없음» w x) ∧ (OT.evaluative "중대한 과실" "L001218.A7" w x)))
     --| 행위: 민사소송법제34조제1항적용 (x 에게 민사소송법 제34조제1항이 적용된다)
-    act := fun w (k, y, x) => («민사소송법제34조제1항적용» w k) }
+    act := fun w (k, y, x) => («□적용» (.ref "L001700.A34.P1") w k) }
 
 --| 행정소송법 · L001218.A8.P1 · 규범 N1 (declaration)
 --| 정의되지 않은 적용 술어 사용; 예외는 다른 법률 특별규정 존재 시 면제
@@ -801,7 +794,7 @@ def A14.N6 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, k) => («법원» w x)
     --| 조건: 사유발생 (k 는 취소소송 후 제13조제1항 단서 또는 제2항 사유가 생긴 사건이다), 제13조사유 (제13조제1항 단서 또는 제2항 해당 사유)
-    cond := fun w (x, k) => ((«사유발생» w k x) ∧ («제13조사유» w k))
+    cond := fun w (x, k) => ((«사유발생» w k x) ∧ («□사유» (.ref "L001218.A13") w k))
     --| 행위: 피고경정 (사건 e 는 법원 x 가 피고를 경정하는 결정이다), 당사자신청 (사건 e 는 당사자 x 의 신청이다), 직권결정 (사건 e 는 법원 x 의 직권 행위이다)
     act := fun w (x, k) => (∃ e : Entity, ((«피고경정/1» w e) ∧ Sym.«행위자» w e x ∧ ((«당사자신청/1» w e) ∨ («직권결정/1» w e)))) }
 
@@ -873,7 +866,7 @@ def A17.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, i, k) => («법원» w x)
     --| 조건: 제1항결정 (e 는 제17조 제1항의 결정 행위)
-    cond := fun w (x, i, k) => ((«제1항결정» w k) ∧ Sym.«행위자» w k x)
+    cond := fun w (x, i, k) => ((«□결정» (.ref "L001218.A17.P1") w k) ∧ Sym.«행위자» w k x)
     --| 행위: 의견청취 (사건 e 로 y 의 의견을 듣는다)
     act := fun w (x, i, k) => (∃ e : Entity, ((«의견청취/2» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i)) }
 
@@ -920,7 +913,7 @@ def A18.N4 : NormB (Entity × Entity) :=
     --| 주체: 행정소송당사자 (x 는 행정소송의 당사자(원고 자격자))
     subject := fun w (x, y) => («행정소송당사자» w x)
     --| 조건: 사유 (x 는 위반 확정의 사유)
-    cond := fun w (x, y) => ((«사유» w y) ∧ (∃ s : Entity, ((«제2항사유» w s y) ∨ («제3항사유» w s y))))
+    cond := fun w (x, y) => ((«사유» w y) ∧ (∃ s : Entity, ((«□사유/1.2» (.ref "L001218.A18.P2") w s y) ∨ («□사유/1.2» (.ref "L001218.A18.P3") w s y))))
     --| 행위: 사유소명 (x 가 사유 y 를 소명함)
     act := fun w (x, y) => («사유소명» w x y) }
 
@@ -1037,7 +1030,7 @@ def A22.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 처분변경 (x 는 소송의 대상인 처분을 소 제기 후 행정청이 변경한 사건), 변경인지 (a 는 원고 x 가 처분 변경이 있음을 안 사건)
     cond := fun w (x, a, e) => ((«처분변경» w a) ∧ («변경인지» w a x))
     --| 행위: 변경신청 (e 는 원고 x 가 법원에 제1항 신청을 하는 사건)
-    act := fun w (x, a, e) => (∃ e : Entity, ((«변경신청» w e x) ∧ (∃ auto1 : Entity, ((«60일» w auto1) ∧ («이내» w a e auto1))))) }
+    act := fun w (x, a, e) => (∃ e : Entity, ((«변경신청» w e x) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { days := 60 })) ∧ («이내» w a e auto1))))) }
 
 --| 행정소송법 · L001218.A23.P1 · 규범 N1 (constitutive)
 --| 효과 규정: 제기가 효력·집행·속행에 영향을 주지 않음
@@ -1120,7 +1113,7 @@ def A23.N7 : NormB (Entity × Entity) :=
     --| 조건: 집행정지결정 (e 는 집행정지의 결정 사건)
     cond := fun w (r, c) => («집행정지결정» w c)
     --| 행위: 준용 (규정 x 가 대상 y 에 준용된다), 제30조제1항
-    act := fun w (r, c) => (∃ auto2 : Entity, ((«제30조제1항» w auto2) ∧ («준용» w auto2 c))) }
+    act := fun w (r, c) => (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ref "L001218.A30.P1")) ∧ («준용» w auto2 c))) }
 
 --| 행정소송법 · L001218.A24.P1 · 규범 N1 (permission)
 --| 당사자 신청 또는 직권은 행위 근거이므로 cond 에 넣지 않음
@@ -1307,7 +1300,7 @@ def A31.N3 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: -
-    cond := fun w x => («제2항기간» w x)
+    cond := fun w x => («□기간» (.ref "L001218.A31.P2") w x)
     --| 행위: 불변기간 (x 는 불변기간)
     act := fun w x => («불변기간» w x) }
 
@@ -1523,7 +1516,7 @@ def A46.N3 : NormB (Entity × Entity) :=
     --| 주체: 민중소송 (x 는 국가 또는 공공단체의 기관이 법률에 위반되는 행위를 한 때에 자기의 법률상 이익과 관계없이 그 시정을 구하기 위하여 제기하는 소송), 기관소송 (x 는 국가 또는 공공단체의 기관 상호간 권한의 존부 또는 행사에 관한 다툼으로 제기하는 소송 (헌법재판소 관장사항 제외))
     subject := fun w (x, y) => ((«민중소송» w x) ∨ («기관소송» w x))
     --| 조건: 제1항규정소송 (x 는 제1항 및 제2항에 규정된 소송)
-    cond := fun w (x, y) => ((«제1항규정소송» w y) ∧ Sym.«대상» w y x)
+    cond := fun w (x, y) => ((«□규정소송» (.ref "L001218.A46.P1") w y) ∧ Sym.«대상» w y x)
     --| 행위: 준용 (규정 x 가 대상 y 에 준용된다)
     act := fun w (x, y) => («준용/1» w y)
     --| 면제: 성질반함 (준용이 소송의 성질에 반하지 않는 경우)

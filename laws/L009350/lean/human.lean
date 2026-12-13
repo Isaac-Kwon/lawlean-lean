@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009350
 open Lawlean Lawlean.Sym
 
-opaque «10명이상» : World → Entity → Prop
-opaque «20명이하» : World → Entity → Prop
 opaque «가격할인상한» : World → Entity → Entity → Prop
 opaque «가격할인제공» : World → Entity → Entity → Prop
 opaque «간행물책임» : World → Entity → Entity → Prop
@@ -32,7 +30,6 @@ opaque «문의/1» : World → Entity → Prop
 opaque «문화산업» : World → Entity → Prop
 opaque «발행인/1» : World → Entity → Prop
 opaque «발행자» : World → Entity → Prop
-opaque «발행후12개월경과» : World → Entity → Prop
 opaque «번역지원» : World → Entity → Prop
 opaque «법» : World → Entity → Prop
 opaque «보고» : World → Entity → Prop
@@ -84,6 +81,16 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
 opaque «홈페이지게시/1» : World → Entity → Prop
 opaque «화보집» : World → Entity → Prop
+
+opaque «□간행물» : Quantity.Value → World → Entity → Prop
+opaque «□표준계약서제정» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+opaque «발행후□경과» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+
+opaque «제1호간행물» : World → Entity → Prop
+
+opaque «제2호간행물» : World → Entity → Prop
 
 opaque «출판에관한사항» : World → Entity → Prop
 
@@ -155,8 +162,6 @@ opaque «출판문화산업관련단체» : World → Entity → Prop
 
 opaque «시도지사» : World → Entity → Prop
 
-opaque «5년주기» : World → Entity → Entity → Prop
-
 opaque «전문인력양성지원» : World → Entity → Entity → Prop
 
 opaque «출판문화산업진흥» : World → Entity → Prop
@@ -164,10 +169,6 @@ opaque «출판문화산업진흥» : World → Entity → Prop
 opaque «관련분야전문인력» : World → Entity → Prop
 
 opaque «준용대상전문인력양성» : World → Entity → Prop
-
-opaque «문화산업진흥기본법제16조준용» : World → Entity → Entity → Prop
-
-opaque «제1항전문인력양성» : World → Entity → Prop
 
 opaque «진흥» : World → Entity → Entity → Prop
 
@@ -264,8 +265,6 @@ opaque «보급» : World → Entity → Entity → Prop
 opaque «제정또는개정» : World → Entity → Entity → Prop
 
 opaque «공정거래위원회» : World → Entity → Prop
-
-opaque «제1항표준계약서제정» : World → Entity → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -378,8 +377,6 @@ opaque «비상임» : World → Entity → Prop
 opaque «임원» : World → Entity → Entity → Prop
 
 opaque «장관임면» : World → Entity → Entity → Prop
-
-opaque «임기3년» : World → Entity → Prop
 
 opaque «대행가능» : World → Entity → Entity → Prop
 
@@ -497,10 +494,6 @@ opaque «수입자» : World → Entity → Entity → Prop
 
 opaque «유해여부불명» : World → Entity → Entity → Prop
 
-opaque «제1호간행물» : World → Entity → Prop
-
-opaque «제2호간행물» : World → Entity → Prop
-
 opaque «세관장» : World → Entity → Prop
 
 opaque «통관보류의문» : World → Entity → Entity → Prop
@@ -592,8 +585,6 @@ opaque «고발» : World → Entity → Prop
 opaque «신고행위» : World → Entity → Entity → Prop
 
 opaque «고발행위» : World → Entity → Entity → Prop
-
-opaque «제23조1항1호행위» : World → Entity → Prop
 
 opaque «포상금지급» : World → Entity → Entity → Prop
 
@@ -815,7 +806,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, p, e) => ((«기본계획» w p) ∧ («출판문화산업진흥위한» w p))
     --| 행위: 수립 (사건 e 로 개체 c 를 수립·시행하는 행위), 5년주기 (사건 e 가 5년마다 반복되는 기한 안에 있음)
-    act := fun w (x, p, e) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («5년주기» w e p))) }
+    act := fun w (x, p, e) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (Quantity.span .le ({ years := 5 }) w e p))) }
 
 --| 출판문화산업 진흥법 · L009350.A4.P2.I1 · 규범 N2 (obligation)
 def A4.N2 : NormB (Entity × Entity × Entity) :=
@@ -1113,7 +1104,7 @@ def A8_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관이다)
     subject := fun w (x, e, y) => («문화체육관광부장관» w x)
     --| 조건: 제1항표준계약서제정 (e 는 제1항에 따른 표준계약서 y 의 제정 또는 개정 사건 (조건 원자))
-    cond := fun w (x, e, y) => («제1항표준계약서제정» w e y)
+    cond := fun w (x, e, y) => («□표준계약서제정» (.ref "L009350.A8_2.P1") w e y)
     --| 행위: 협의 (사건 e 로 진흥계획을 관계 중앙행정기관의 장과 협의함), 공정거래위원회 (x 는 공정거래위원회)
     act := fun w (x, e, y) => (∃ f : Entity, ((«협의/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («공정거래위원회» w y))) }
 
@@ -1125,7 +1116,7 @@ def A8_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관이다)
     subject := fun w (x, e, y) => («문화체육관광부장관» w x)
     --| 조건: 제1항표준계약서제정 (e 는 제1항에 따른 표준계약서 y 의 제정 또는 개정 사건 (조건 원자))
-    cond := fun w (x, e, y) => («제1항표준계약서제정» w e y)
+    cond := fun w (x, e, y) => («□표준계약서제정» (.ref "L009350.A8_2.P1") w e y)
     --| 행위: 이해관계자 (x 는 관련 사업자단체 등 이해관계자), 전문가 (x 는 전문가), 의견청취 (사건 e 로 출판문화산업 관련 단체의 의견을 들음)
     act := fun w (x, e, y) => (∀ z : Entity, (((OT.evaluative "이해관계자" "L009350.A8_2.P2" w z) ∨ (OT.evaluative "전문가" "L009350.A8_2.P2" w z)) → (∃ f : Entity, ((«의견청취/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f z ∧ Sym.«대상» w f y)))) }
 
@@ -1400,7 +1391,7 @@ def A16_3.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년 (x 의 임기는 3년이다)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 출판문화산업 진흥법 · L009350.A16_3.P4 · 규범 N5 (power)
 def A16_3.N5 : NormB (Entity × Entity) :=
@@ -1591,7 +1582,7 @@ def A17.N3 : NormB (Entity × Entity) :=
     --| 조건: 위원회 (x 는 위원회 (출판문화산업 진흥법상 기능 주체))
     cond := fun w (x, z) => («위원회» w z)
     --| 행위: -
-    act := fun w (x, z) => ((«위원구성» w x z) ∧ («10명이상» w z) ∧ («20명이하» w z)) }
+    act := fun w (x, z) => ((«위원구성» w x z) ∧ (Quantity.denotes w z (.bound .ge (.count 10 "명"))) ∧ (Quantity.denotes w z (.bound .le (.count 20 "명")))) }
 
 --| 출판문화산업 진흥법 · L009350.A17.P3 · 규범 N4 (declaration)
 def A17.N4 : NormB (Entity × Entity) :=
@@ -1776,7 +1767,7 @@ def A19_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 발행인 (x 는 y 간행물의 발행인), 수입자 (x 는 간행물 y 를 수입하는 자)
     subject := fun w (x, y, c) => ((«발행인» w x c) ∨ («수입자» w x c))
     --| 조건: 제1호간행물 (x 는 소설·만화·사진집·화보집·잡지 등 제1호 간행물), 제2호간행물 (x 는 북한·반국가단체가 출판한 제2호 간행물), 외국간행물 (x 는 외국(북한 포함)에서 출판된 간행물)
-    cond := fun w (x, y, c) => ((((«제1호간행물» w c) ∨ («제2호간행물» w c)) ∧ («외국간행물» w c)) ∨ («제1호간행물» w c))
+    cond := fun w (x, y, c) => ((((«□간행물» (.ref "L009350.A19_3.P1.I1") w c) ∨ («□간행물» (.ref "L009350.A19_3.P1.I2") w c)) ∧ («외국간행물» w c)) ∨ («□간행물» (.ref "L009350.A19_3.P1.I1") w c))
     --| 행위: 문의 (사건 e 에서 개체 x 가 위원회에 간행물 c 의 유해 여부를 문의한다)
     act := fun w (x, y, c) => (∃ e : Entity, ((«문의/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 면제: 유해여부불명 (간행물 y 가 유해간행물 등에 해당하는지 알 수 없다)
@@ -1864,7 +1855,7 @@ def A22.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, c) => («발행자» w x)
     --| 조건: 간행물 (x 는 저자ㆍ발행인ㆍ발행일 등 기록 사항을 표시하여 읽거나 보거나 들을 수 있게 만든 것)
-    cond := fun w (x, i, c) => ((«간행물» w i) ∧ («발행후12개월경과» w i))
+    cond := fun w (x, i, c) => ((«간행물» w i) ∧ («발행후□경과» (.period { months := 12 }) w i))
     --| 행위: 정가변경 (발행일부터 12개월이 지난 간행물 y 의 정가 c 를 변경함)
     act := fun w (x, i, c) => (∃ e : Entity, ((«정가변경» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1952,7 +1943,7 @@ def A25_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관이다)
     subject := fun w (x, i, y, c) => («문화체육관광부장관» w x)
     --| 조건: 제23조1항1호행위 (i 는 제23조제1항제1호의 행위 (간행물 부당구입 등)), 신고행위 (c 는 행위자 x 가 행위 i 를 관계 행정기관 또는 수사기관에 신고한 사건), 고발행위 (c 는 행위자 x 가 행위 i 를 수사기관에 고발한 사건), 관계행정기관 (x 는 관계 행정기관), 수사기관 (x 는 수사기관 (검사·사법경찰관리))
-    cond := fun w (x, i, y, c) => ((«제23조1항1호행위» w i) ∧ (∃ e : Entity, ((((«신고행위/3» w e y i) ∨ («고발행위/3» w e y i)) ∧ («관계행정기관» w y)) ∨ («수사기관» w y))))
+    cond := fun w (x, i, y, c) => ((«□행위» (.ref "L009350.A23.P1.I1") w i) ∧ (∃ e : Entity, ((((«신고행위/3» w e y i) ∨ («고발행위/3» w e y i)) ∧ («관계행정기관» w y)) ∨ («수사기관» w y))))
     --| 행위: 포상금지급 (e 는 장관 x 가 상대 y 에게 예산 범위에서 포상금을 지급하는 사건), 예산범위 (예산의 범위에서)
     act := fun w (x, i, y, c) => (∃ e : Entity, ((«포상금지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ (OT.evaluative "예산의 범위에서" "L009350.A25_2.P1" w e))) }
 

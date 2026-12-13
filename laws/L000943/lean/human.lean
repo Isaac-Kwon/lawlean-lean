@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000943
 open Lawlean Lawlean.Sym
 
-opaque «20년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «과태료» : World → Entity → Prop
 opaque «과태료부과/1» : World → Entity → Prop
@@ -32,6 +31,8 @@ opaque «제출/1» : World → Entity → Prop
 opaque «제출/2» : World → Entity → Entity → Prop
 opaque «지장없음» : World → Entity → Entity → Prop
 opaque «필요인정» : World → Entity → Prop
+
+opaque «다음해□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «설립» : World → Entity → Entity → Prop
 
@@ -184,8 +185,6 @@ opaque «사업직무» : World → Entity → Entity → Prop
 opaque «소장허가» : World → Entity → Entity → Prop
 
 opaque «겸직허용» : World → Entity → Entity → Prop
-
-opaque «국가공무원법64조배제» : World → Entity → Prop
 
 opaque «임직원» : World → Entity → Prop
 
@@ -344,10 +343,6 @@ opaque «징역» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «비밀엄수위반» : World → Entity → Prop
-
-opaque «징역5년이하» : World → Entity → Prop
-
-opaque «벌금5천만이하» : World → Entity → Prop
 
 opaque «유사명칭사용» : World → Entity → Entity → Prop
 
@@ -752,7 +747,7 @@ def A17.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업연도결산서 (x 는 매 사업연도의 결산서)
     cond := fun w (x, k, a) => («사업연도결산서» w k)
     --| 행위: 회계검사 (사건 e 가 개체 k 에 대한 공인회계사 회계 검사임), 공인회계사 (x 는 공인회계사), 다음해3월말 (사건 a 가 다음 해 3월 말까지 이루어짐), 제출 (행위자 x 가 상대 y 에게 대상 c 를 제출함), 국방부장관 (x 는 국방부장관)
-    act := fun w (x, k, a) => (∃ e : Entity, ((«회계검사» w e k) ∧ (∃ auto5 : Entity, ((«공인회계사» w auto5) ∧ Sym.«행위자» w e auto5)) ∧ (Sym.evaluative2 "다음 해 3월 말까지" "L000943.A17.P2" w a e) ∧ («제출/2» w e k) ∧ (∃ auto6 : Entity, ((«국방부장관» w auto6) ∧ Sym.«상대방» w e auto6)))) }
+    act := fun w (x, k, a) => (∃ e : Entity, ((«회계검사» w e k) ∧ (∃ auto5 : Entity, ((«공인회계사» w auto5) ∧ Sym.«행위자» w e auto5)) ∧ («다음해□» (.dayOfYear 3 0) w a e) ∧ («제출/2» w e k) ∧ (∃ auto6 : Entity, ((«국방부장관» w auto6) ∧ Sym.«상대방» w e auto6)))) }
 
 --| 국방과학연구소법 · L000943.A18 · 규범 N1 (constitutive)
 --| 소유 관계를 법률이 직접 창설하는 constitutive 규정; 발명(x,r) 은 원문 '연구소가 발명한'을 옮긴 것으로 vocab 에 없어 새로 쓰면 안 되므로 추가 선언 필요할 수 있음
@@ -837,7 +832,7 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공유재산 (공유재산 및 물품 관리법상 공유재산), 사용대부 (x 가 y 재산을 사용하게 하거나 대부한다)
     cond := fun w (x, y, i) => ((«공유재산» w y) ∧ («사용대부» w x y))
     --| 행위: 기간이내 (기간 x 가 y 이내이다)
-    act := fun w (x, y, i) => (∃ auto9 : Entity, ((«20년» w auto9) ∧ («기간이내» w i auto9))) }
+    act := fun w (x, y, i) => (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 20 })) ∧ («기간이내» w i auto9))) }
 
 --| 국방과학연구소법 · L000943.A21.P2 · 규범 N3 (permission)
 --| 갱신 가능
@@ -847,7 +842,7 @@ def A21.N3 : NormB (Entity × Entity) :=
     --| 주체: 연구소 (x 는 국방과학연구소)
     subject := fun w (x, i) => («연구소» w x)
     --| 조건: 기간이내 (기간 x 가 y 이내이다)
-    cond := fun w (x, i) => (∃ auto10 : Entity, ((«20년» w auto10) ∧ («기간이내» w i auto10)))
+    cond := fun w (x, i) => (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 20 })) ∧ («기간이내» w i auto10)))
     --| 행위: 기간갱신 (기간 x 를 갱신한다)
     act := fun w (x, i) => («기간갱신» w i) }
 
@@ -908,7 +903,8 @@ def A22.N1 : SanctionB :=
     --| 부과 요건: 비밀엄수위반 (x 는 제15조에 따른 비밀 엄수 의무를 위반한 사람)
     trigger := fun w x => («비밀엄수위반» w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 국방과학연구소법 · L000943 · 과태료 (필수, 국방부장관)
 def A23.P1 : SanctionB :=

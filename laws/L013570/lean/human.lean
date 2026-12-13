@@ -59,6 +59,8 @@ opaque «포함사항/1» : World → Entity → Prop
 opaque «해외수출홍보방안» : World → Entity → Prop
 opaque «현황과전망» : World → Entity → Prop
 
+opaque «□단위» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «공익가치» : World → Entity → Prop
@@ -124,8 +126,6 @@ opaque «추진실적» : World → Entity → Entity → Prop
 opaque «자료» : World → Entity → Entity → Prop
 
 opaque «관계기관장» : World → Entity → Prop
-
-opaque «5년단위» : World → Entity → Prop
 
 opaque «매년» : World → Entity → Prop
 
@@ -488,7 +488,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, c, e) => («농림축산식품부장관» w x)
     --| 조건: 5년단위 (e 는 5년마다 반복되는 주기), 종합계획 (c 는 농림축산식품부장관이 수립하는 양봉산업의 육성 및 지원에 관한 5년 단위 종합계획)
-    cond := fun w (x, c, e) => ((«5년단위» w e) ∧ («수립» w e x c) ∧ («종합계획/1» w c))
+    cond := fun w (x, c, e) => ((«□단위» (.period { years := 5 }) w e) ∧ («수립» w e x c) ∧ («종합계획/1» w c))
     --| 행위: -
     act := fun w (x, c, e) => («수립» w e x c) }
 

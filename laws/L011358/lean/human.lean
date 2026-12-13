@@ -98,6 +98,12 @@ opaque «행정소송제기/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «환수대상» : World → Entity → Prop
 
+opaque «□기관» : Quantity.Value → World → Entity → Prop
+opaque «□자목» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+
+opaque «형법127조» : World → Entity → Prop
+
 opaque «국가» : World → Entity → Prop
 
 opaque «지방자치단체» : World → Entity → Prop
@@ -316,8 +322,6 @@ opaque «제공요청» : World → Entity → Entity → Prop
 
 opaque «보유이용» : World → Entity → Entity → Prop
 
-opaque «제6조기관» : World → Entity → Prop
-
 opaque «법정대리인» : World → Entity → Entity → Prop
 
 opaque «친족» : World → Entity → Entity → Prop
@@ -410,8 +414,6 @@ opaque «신청각하» : World → Entity → Prop
 
 opaque «대리인자격» : World → Entity → Entity → Prop
 
-opaque «제10조2항해당» : World → Entity → Prop
-
 opaque «신청기간경과» : World → Entity → Prop
 
 opaque «동일불이익재신청» : World → Entity → Entity → Prop
@@ -433,8 +435,6 @@ opaque «권고» : World → Entity → Entity → Prop
 opaque «조사결과인정» : World → Entity → Entity → Prop
 
 opaque «보호조치요구» : World → Entity → Prop
-
-opaque «제2조제6호아목자목» : World → Entity → Prop
 
 opaque «서면» : World → Entity → Prop
 
@@ -583,10 +583,6 @@ def «이의제기절차».delegated : Delegated Unit :=
 opaque «이의제기절차완료» : World → Entity → Prop
 
 opaque «공익목적수사신고» : World → Entity → Entity → Prop
-
-opaque «형법127조» : World → Entity → Prop
-
-opaque «군형법80조» : World → Entity → Prop
 
 opaque «적용배제» : World → Entity → Entity → Prop
 
@@ -1189,7 +1185,7 @@ def A10_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 공익신고자 보호 위원회 (정의어 L011358.A4.P1))
     subject := fun w (x, y, i) => («위원회» w x)
     --| 조건: 필요 (x 의 필요성 (불확정)), 통합정보시스템 (공익신고의 접수·처리 현황 등을 관리하는 통합정보시스템), 구축운영 (x 가 사건(대상) y 를 구축·운영하는 행위의 상태), 제6조기관 (제6조 각 호의 어느 하나에 해당하는 기관), 제공요청 (사건 e 에서 x 가 y 에게 자료·정보의 제공을 요청함)
-    cond := fun w (x, y, i) => ((OT.evaluative "필요한 경우" "L011358.A10_2.P2" w x) ∧ (∃ s : Entity, ((«통합정보시스템» w s) ∧ («구축운영» w x s) ∧ («제6조기관» w y) ∧ (∃ e : Entity, ((«제공요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e i)))))
+    cond := fun w (x, y, i) => ((OT.evaluative "필요한 경우" "L011358.A10_2.P2" w x) ∧ (∃ s : Entity, ((«통합정보시스템» w s) ∧ («구축운영» w x s) ∧ («□기관» (.ref "L011358.A6") w y) ∧ (∃ e : Entity, ((«제공요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e i)))))
     --| 행위: 자료정보 (x 는 공익신고의 접수 및 처리 등에 관한 자료·정보), 보유이용 (x 가 자료 y 를 보유·이용함), 제공받은목적범위 (x 의 보유·이용이 제공받은 목적의 범위 안에 있음)
     act := fun w (x, y, i) => (∃ d : Entity, ((«자료정보» w d) ∧ («보유이용» w x d) ∧ (Sym.evaluative2 "제공받은 목적의 범위에서" "L011358.A10_2.P2" w x d))) }
 
@@ -1198,7 +1194,7 @@ def A10_2.N3 : NormB (Entity × Entity) :=
   { src := "L011358.A10_2.P2"
     kind := .obligation
     --| 주체: 제6조기관 (제6조 각 호의 어느 하나에 해당하는 기관)
-    subject := fun w (y, e) => («제6조기관» w y)
+    subject := fun w (y, e) => («□기관» (.ref "L011358.A6") w y)
     --| 조건: 제공요청 (사건 e 에서 x 가 y 에게 자료·정보의 제공을 요청함), 특별사유 (기관이 요청에 응하지 않아도 되는 특별한 사유)
     cond := fun w (y, e) => (∃ e : Entity, ((«제공요청/1» w e) ∧ Sym.«상대방» w e y ∧ ¬ (OT.evaluative "특별한 사유" "L011358" w y)))
     --| 행위: 자료정보 (x 는 공익신고의 접수 및 처리 등에 관한 자료·정보), 협조 (사건 e 는 기관 y 가 요청에 응하는 행위)
@@ -1422,7 +1418,7 @@ def A18.N1 : NormB (Entity × Entity) :=
     --| 주체: 위원회 (x 는 공익신고자 보호 위원회 (정의어 L011358.A4.P1))
     subject := fun w (x, i) => («위원회» w x)
     --| 조건: 신청 (x 는 법원에 대한 신청), 보호조치 (x 는 원상회복 등 보호조치), 제10조2항해당, 신청기간경과, 동일불이익재신청 (x 의 신청이 이미 결정된 동일한 불이익조치에 대한 재신청), 권고사항재신청 (x 의 신청이 권고된 사항에 대한 재신청), 다른구제절차신청 (x 의 신청이 다른 법령에 따른 구제절차를 신청한 것), 기구제 (x 가 다른 법령 구제절차로 이미 구제받은 것)
-    cond := fun w (x, i) => ((«신청» w i) ∧ (∃ auto8 : Entity, ((«보호조치» w auto8) ∧ Sym.«대상» w i auto8)) ∧ (¬ («신청자격» w i) ∨ («제10조2항해당» w i) ∨ («신청기간경과» w i) ∨ («동일불이익재신청» w i x) ∨ («권고사항재신청» w i x) ∨ («다른구제절차신청» w i x) ∨ («기구제» w i x)))
+    cond := fun w (x, i) => ((«신청» w i) ∧ (∃ auto8 : Entity, ((«보호조치» w auto8) ∧ Sym.«대상» w i auto8)) ∧ (¬ («신청자격» w i) ∨ («□해당» (.ref "L011358.A10.P2") w i) ∨ («신청기간경과» w i) ∨ («동일불이익재신청» w i x) ∨ («권고사항재신청» w i x) ∨ («다른구제절차신청» w i x) ∨ («기구제» w i x)))
     --| 행위: 각하결정 (e 는 신청을 각하하는 결정)
     act := fun w (x, i) => (∃ e : Entity, ((«각하결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1471,7 +1467,7 @@ def A20.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 공익신고자 보호 위원회 (정의어 L011358.A4.P1))
     subject := fun w (x, k, i) => («위원회» w x)
     --| 조건: 조사결과인정 (사건 k 의 조사 결과 개체 i 가 불이익조치를 받았다고 인정됨), 제2조제6호아목자목 (x 는 제2조제6호아목 또는 자목에 해당하는 불이익조치), 불이익조치 (x 는 공익신고등을 이유로 한 불이익조치)
-    cond := fun w (x, k, i) => ((«사건» w k) ∧ («조사결과인정» w k i) ∧ (∃ b : Entity, ((«제2조제6호아목자목» w b) ∧ («불이익조치» w b))))
+    cond := fun w (x, k, i) => ((«사건» w k) ∧ («조사결과인정» w k i) ∧ (∃ b : Entity, ((«□자목» (.ref "L011358.A2.I6.S8") w b) ∧ («불이익조치» w b))))
     --| 행위: 권고 (c 는 사건 k 에 대한 권고)
     act := fun w (x, k, i) => (∃ e : Entity, ((«권고» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -1763,7 +1759,7 @@ def A25_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 정치운동지시 (c 는 공무원 x 가 지시받은 정치 운동·정치 관여 행위(각 호)이다), 공익목적수사신고 (사건 e 로 x 가 오로지 공익을 목적으로 정치운동 지시 사실을 수사기관에 신고함), 이의제기절차완료 (사건 e 로 이의제기 절차가 거쳐졌다), 시정 (사건 e 의 이의제기에 대해 시정이 이루어짐)
     cond := fun w (x, k) => (∃ c : Entity, ((«정치운동지시» w c x) ∧ («공익목적수사신고» w k x) ∧ («이의제기절차완료» w k) ∧ ¬ («시정» w k)))
     --| 행위: 적용배제 (법 b 를 사건 상황 k 에 적용하지 아니함), 형법127조, 군형법80조
-    act := fun w (x, k) => ((∃ auto13 : Entity, ((«형법127조» w auto13) ∧ («적용배제» w auto13 k))) ∧ (∃ auto14 : Entity, ((«군형법80조» w auto14) ∧ («적용배제» w auto14 k)))) }
+    act := fun w (x, k) => ((∃ auto13 : Entity, ((«형법127조» w auto13) ∧ («적용배제» w auto13 k))) ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.ref "L001624.A80")) ∧ («적용배제» w auto14 k)))) }
 
 --| 공익신고자 보호법 · L011358.A25_2.P3 · 규범 N4 (prohibition)
 def A25_2.N4 : NormB (Entity × Entity) :=
@@ -1827,7 +1823,7 @@ def A26.N4 : NormB (Entity × Entity) :=
     --| 조건: 신청접수 (위원회가 보상금 지급신청을 받았다), 특별사유 (기관이 요청에 응하지 않아도 되는 특별한 사유)
     cond := fun w (e, x) => ((«신청접수» w e x) ∧ ¬ (OT.evaluative "특별한 사유" "L011358" w e))
     --| 행위: 지급결정 (사건 e 로 위원회가 지급 여부 및 지급금액을 결정한다), 90일이내 (신청일부터 90일 이내)
-    act := fun w (e, x) => (∃ g : Entity, ((«지급결정/1» w g) ∧ Sym.«행위자» w g x ∧ Sym.«대상» w g e ∧ (Sym.timely "신청일부터 90일 이내" "L011358.A26.P4" w e g))) }
+    act := fun w (e, x) => (∃ g : Entity, ((«지급결정/1» w g) ∧ Sym.«행위자» w g x ∧ Sym.«대상» w g e ∧ (Quantity.span .le ({ days := 90 }) w e g))) }
 
 --| 공익신고자 보호법 · L011358.A26.P5 · 규범 N5 (permission)
 def A26.N5 : NormB (Entity × Entity) :=

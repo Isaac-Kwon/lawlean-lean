@@ -1,0 +1,125 @@
+{
+ "counts": {
+  "index": 3,
+  "typed": 5,
+  "typed_denotes": 1,
+  "typed_generic": 2,
+  "typed_span": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "비율50",
+   "owner": "A4.N1",
+   "src": "L001829.A4.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "비율50",
+   "owner": "A4.N3",
+   "src": "L001829.A4.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수20",
+   "owner": "A13.N2",
+   "src": "L001829.A13.I2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A17.N1",
+   "src": "L001829.A17.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조3항단서",
+   "owner": "A24.N1",
+   "src": "L001829.A24",
+   "status": "typed",
+   "stem": "□단서",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001829.A9.P3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "15일이내",
+   "owner": "A25.N1",
+   "src": "L001829.A25.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 15,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "15일이내",
+   "owner": "A25.N2",
+   "src": "L001829.A25.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 15,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "행정심판법제6조적용배제",
+   "owner": "A26.N2",
+   "src": "L001829.A26.P2",
+   "status": "typed",
+   "stem": "□적용배제",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001363.A6"
+    }
+   ]
+  }
+ ]
+}

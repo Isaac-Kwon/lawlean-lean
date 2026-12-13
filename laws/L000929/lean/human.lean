@@ -55,8 +55,6 @@ opaque «관리전환» : World → Entity → Entity → Prop
 
 opaque «무상» : World → Entity → Prop
 
-opaque «국유재산법17조» : World → Entity → Prop
-
 opaque «대여» : World → Entity → Entity → Prop
 
 opaque «지자체재산» : World → Entity → Prop

@@ -42,7 +42,6 @@ opaque «저장취급기준» : World → Entity → Prop
 opaque «전문지식자» : World → Entity → Prop
 opaque «정기검사/1» : World → Entity → Prop
 opaque «정기점검/1» : World → Entity → Prop
-opaque «제12조각호사유» : World → Entity → Prop
 opaque «제거조치/1» : World → Entity → Prop
 opaque «제조소» : World → Entity → Prop
 opaque «제조소등관계인» : World → Entity → Prop
@@ -61,6 +60,16 @@ opaque «폐지신고/1» : World → Entity → Prop
 opaque «행위자처벌/1» : World → Entity → Prop
 opaque «행정안전부령에의» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
+
+opaque «□각호사유» : Quantity.Value → World → Entity → Prop
+opaque «□규정예적용» : Quantity.Value → World → Entity → Prop
+opaque «□면제» : Quantity.Value → World → Entity → Prop
+opaque «□신고» : Quantity.Value → World → Entity → Prop
+opaque «□정의» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기한□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «위반행위□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «방지목적» : World → Entity → Prop
 
@@ -97,8 +106,6 @@ def «대통령령취급장소».delegated : Delegated Unit :=
   { src := "L009502.A2.P1.I5", instrument := "대통령령", what := "취급소에 해당하는 장소의 범위" }
 
 opaque «지정수량이상제조외취급» : World → Entity → Entity → Prop
-
-opaque «제1항정의» : World → Entity → Prop
 
 opaque «정의준용» : World → Entity → Entity → Prop
 
@@ -329,10 +336,6 @@ opaque «사용중지신고» : World → Entity → Entity → Prop
 opaque «직무수행» : World → Entity → Entity → Prop
 
 opaque «중지기간» : World → Entity → Entity → Prop
-
-opaque «제2항신고» : World → Entity → Prop
-
-opaque «기한14일전» : World → Entity → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
 
@@ -616,8 +619,6 @@ opaque «시설» : World → Entity → Prop
 
 opaque «지정수량이상저장취급» : World → Entity → Entity → Prop
 
-opaque «제6조제3항면제» : World → Entity → Prop
-
 opaque «사용일시정지» : World → Entity → Entity → Prop
 
 opaque «사용제한» : World → Entity → Entity → Prop
@@ -651,8 +652,6 @@ opaque «이동탱크관계인» : World → Entity → Entity → Prop
 opaque «관할구역» : World → Entity → Entity → Prop
 
 opaque «소방본부장서장» : World → Entity → Prop
-
-opaque «제3항규정예적용» : World → Entity → Prop
 
 opaque «청문실시» : World → Entity → Entity → Prop
 
@@ -722,13 +721,9 @@ opaque «상해에이르게하다» : World → Entity → Entity → Prop
 
 opaque «사망에이르게하다» : World → Entity → Entity → Prop
 
-opaque «제1항죄» : World → Entity → Entity → Prop
-
 opaque «과실» : World → Entity → Entity → Prop
 
 opaque «업무과실» : World → Entity → Prop
-
-opaque «제33조1항죄» : World → Entity → Entity → Prop
 
 opaque «사상» : World → Entity → Entity → Prop
 
@@ -772,8 +767,6 @@ opaque «긴급정지제한명령» : World → Entity → Entity → Prop
 
 opaque «긴급명령위반» : World → Entity → Entity → Prop
 
-opaque «징역1년이하벌금1천만원이하» : World → Entity → Prop
-
 opaque «행위» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
@@ -790,17 +783,9 @@ opaque «종업원» : World → Entity → Prop
 
 opaque «업무관련» : World → Entity → Entity → Prop
 
-opaque «위반행위33조1항» : World → Entity → Entity → Prop
-
-opaque «위반행위33조2항» : World → Entity → Entity → Prop
-
 opaque «위반행위34부터37조» : World → Entity → Entity → Prop
 
 opaque «행위자처벌» : World → Entity → Entity → Prop
-
-opaque «벌금5천만원이하» : World → Entity → Prop
-
-opaque «벌금1억원이하» : World → Entity → Prop
 
 opaque «벌금형과» : World → Entity → Entity → Prop
 
@@ -912,7 +897,7 @@ def A2.N7 : NormB (Entity) :=
     --| 주체: -
     subject := fun w u => True
     --| 조건: 제1항정의 (용어 u 가 제1항에서 정의된다)
-    cond := fun w u => ¬ («제1항정의» w u)
+    cond := fun w u => ¬ («□정의» (.ref "L009502.A2.P1") w u)
     --| 행위: 정의준용 (용어 u 는 제1항에서 정하지 않은 경우 다른 법령의 정의를 따른다), 소방기본법 (소방기본법 (다른 법령의 정의 출처))
     act := fun w u => (∃ auto1 : Entity, ((«소방기본법» w auto1) ∧ («정의준용» w u auto1))) }
 
@@ -1144,7 +1129,7 @@ def A11.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 제조소등 (x 는 제조소등 (위험물 제조소·저장소·취급소)), 용도폐지 (사건 e 에서 제조소등 c 의 용도를 폐지함(장래 위험물시설 기능 완전 상실)), 폐지일 (사건 a 의 날짜 (제조소등 용도를 폐지한 날))
     cond := fun w (x, c, a, e) => ((«제조소등» w c) ∧ («관계» w x c) ∧ («용도폐지» w a c) ∧ («폐지일» w a c))
     --| 행위: 시도지사 (시ㆍ도지사 약칭 정의), 폐지신고 (사건 e 에서 x 가 시·도지사에게 용도폐지를 신고함), 14일이내 (사건 e 가 사건 a 로부터 14일 이내에 이루어짐)
-    act := fun w (x, c, a, e) => (∃ b : Entity, ((«시도지사» w b) ∧ (∃ e : Entity, ((«폐지신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e c ∧ (Sym.timely "폐지한 날부터 14일 이내" "L009502.A11" w e a))))) }
+    act := fun w (x, c, a, e) => (∃ b : Entity, ((«시도지사» w b) ∧ (∃ e : Entity, ((«폐지신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ days := 14 }) w e a))))) }
 
 --| 위험물안전관리법 · L009502.A11_2.P1 · 규범 N1 (obligation)
 --| 단서: 중지 기간에도 안전관리자가 계속 직무를 수행하면 면제. 안전조치의 구체 내용은 행정안전부령(위임)
@@ -1170,7 +1155,7 @@ def A11_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 제조소등 (x 는 제조소등 (위험물 제조소·저장소·취급소)), 사용중지 (사건 e 는 제조소등 c 의 사용 중지 (3개월 이상 위험물을 저장·취급하지 않는 것)), 사용재개 (사건 e 는 중지한 제조소등 c 의 사용 재개)
     cond := fun w (x, c, e, d) => ((«제조소등» w c) ∧ ((«사용중지» w e c) ∨ («사용재개» w e c)))
     --| 행위: 신고 (사건 e 가 시도지사에게 하는 신고 (내용 y)), 시도지사 (시ㆍ도지사 약칭 정의), 기한14일전 (사건 n 이 사건 e 의 14일 전까지 이루어짐)
-    act := fun w (x, c, e, d) => (∃ n : Entity, (((«신고/4» w n x d e) ∧ («시도지사» w d)) ∧ («기한14일전» w n e))) }
+    act := fun w (x, c, e, d) => (∃ n : Entity, (((«신고/4» w n x d e) ∧ («시도지사» w d)) ∧ («기한□전» (.period { days := 14 }) w n e))) }
 
 --| 위험물안전관리법 · L009502.A11_2.P3 · 규범 N3 (power)
 def A11_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1179,7 +1164,7 @@ def A11_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 시도지사 (시ㆍ도지사 약칭 정의)
     subject := fun w (d, x, c, n) => («시도지사» w d)
     --| 조건: 제2항신고 (사건 e 는 제2항에 따른 신고), 관계인 (x 는 제조소등의 관계인)
-    cond := fun w (d, x, c, n) => ((«제2항신고» w n) ∧ Sym.«대상» w n c ∧ («관계인/2» w x c))
+    cond := fun w (d, x, c, n) => ((«□신고» (.ref "L009502.A11_2.P2") w n) ∧ Sym.«대상» w n c ∧ («관계인/2» w x c))
     --| 행위: 안전조치이행 (사건 e 는 제조소등 c 에 대한 안전조치의 이행), 명령 (x 는 명령 (재판장·수명법관 등의 재판)), 위해방지필요 (위해 방지를 위하여 필요한)
     act := fun w (d, x, c, n) => (∃ m : Entity, ((«안전조치이행» w m c) ∧ («명령/3» w d m x) ∧ (OT.evaluative "위해 방지를 위하여 필요한" "L009502.A11_2.P3" w m))) }
 
@@ -1215,7 +1200,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사 (시ㆍ도지사 약칭 정의)
     subject := fun w (x, e, s) => («시도지사» w x)
     --| 조건: 심한불편 (심한 불편을 주거나 그 밖에 공익을 해칠 우려가 있는 때)
-    cond := fun w (x, e, s) => ((«제12조각호사유» w s) ∧ (OT.evaluative "심한 불편을 주거나 그 밖에 공익을 해칠 우려가 있는 때" "L009502.A13.P1" w s))
+    cond := fun w (x, e, s) => ((«□각호사유» (.ref "L009502.A12") w s) ∧ (OT.evaluative "심한 불편을 주거나 그 밖에 공익을 해칠 우려가 있는 때" "L009502.A13.P1" w s))
     --| 행위: 과징금부과가능 (x 가 사건 e 에서 과징금을 부과할 수 있다), 사용정지갈음 (사건 e 의 과징금 부과는 제조소등 사용정지처분에 갈음한다), 과징금 (x 는 과징금)
     act := fun w (x, e, s) => (∃ e f : Entity, ((«과징금부과가능» w x e) ∧ («사용정지갈음» w e s) ∧ («과징금» w f) ∧ Sym.«대상» w e f)) }
 
@@ -1602,7 +1587,7 @@ def A24.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 제거조치 (e 는 위험물 및 시설의 제거 등 필요한 조치이다)
     act := fun w (x, i, a) => (∃ e : Entity, ((«제거조치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«대상» w e i))
     --| 면제: 제6조제3항면제 (x 는 제6조제3항에 따라 허가를 받지 아니하는 자이다)
-    exempt := fun w (x, i, a) => ¬ («제6조제3항면제» w i) }
+    exempt := fun w (x, i, a) => ¬ («□면제» (.ref "L009502.A6.P3") w i) }
 
 --| 위험물안전관리법 · L009502.A25 · 규범 N1 (power)
 --| 명할 수 있다 — 권한(power); 상대방 y 는 제조소등 s 의 관계인
@@ -1699,7 +1684,7 @@ def A27.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 명령 (x 는 명령 (재판장·수명법관 등의 재판))
     act := fun w (x, y, k, e) => (∃ e : Entity, ((«명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k))
     --| 면제: 제3항규정예적용 (사건 e 는 제3항의 규정의 예에 따라 명하는 행위)
-    exempt := fun w (x, y, k, e) => ¬ («제3항규정예적용» w e) }
+    exempt := fun w (x, y, k, e) => ¬ («□규정예적용» (.ref "L009502.A27.P3") w e) }
 
 --| 위험물안전관리법 · L009502.A29 · 규범 N1 (obligation)
 --| 처분 p 가 제12조 허가취소 또는 제16조제5항 등록취소인 경우에 한정
@@ -1757,9 +1742,9 @@ def A38.N1 : NormB (Entity × Entity) :=
     --| 주체: 법인대표자 (x 는 법인의 대표자), 개인대리인 (x 는 개인 또는 법인의 대리인 (대리인 L001362.A12 참조)), 사용인 (x 는 법인 또는 개인의 사용인), 종업원 (x 는 법인 또는 개인의 그 밖의 종업원)
     subject := fun w (x, e) => ((«법인대표자» w x) ∨ («개인대리인» w x) ∨ («사용인» w x) ∨ («종업원» w x))
     --| 조건: 업무관련 (행위 e 가 법인 또는 개인 y 의 업무에 관한 것이다), 위반행위33조1항 (행위 e 가 제33조제1항의 위반행위이다 (행위자 x))
-    cond := fun w (x, e) => ((«업무관련» w e x) ∧ («위반행위33조1항» w e x))
+    cond := fun w (x, e) => ((«업무관련» w e x) ∧ («위반행위□» (.ref "L009502.A33.P1") w e x))
     --| 행위: 행위자처벌 (행위자 x 를 벌한다 (양벌 외)), 벌금5천만원이하 (x 는 5천만원 이하의 벌금)
-    act := fun w (x, e) => ((«행위자처벌/1» w x) ∧ (∃ p : Entity, ((«벌금5천만원이하» w p) ∧ Sym.«내용» w e p))) }
+    act := fun w (x, e) => ((«행위자처벌/1» w x) ∧ (∃ p : Entity, ((«벌금□» (.bound .le (.money 50000000)) w p) ∧ Sym.«내용» w e p))) }
 
 --| 위험물안전관리법 · L009502.A38.P1 · 규범 N2 (obligation)
 --| 처하다 판정 — 제1항 단서의 면제
@@ -1769,9 +1754,9 @@ def A38.N2 : NormB (Entity × Entity) :=
     --| 주체: 법인대표자 (x 는 법인의 대표자), 개인대리인 (x 는 개인 또는 법인의 대리인 (대리인 L001362.A12 참조)), 사용인 (x 는 법인 또는 개인의 사용인), 종업원 (x 는 법인 또는 개인의 그 밖의 종업원)
     subject := fun w (x, e) => ((«법인대표자» w x) ∨ («개인대리인» w x) ∨ («사용인» w x) ∨ («종업원» w x))
     --| 조건: 업무관련 (행위 e 가 법인 또는 개인 y 의 업무에 관한 것이다), 위반행위33조2항 (행위 e 가 제33조제2항의 위반행위이다 (행위자 x))
-    cond := fun w (x, e) => ((«업무관련» w e x) ∧ («위반행위33조2항» w e x))
+    cond := fun w (x, e) => ((«업무관련» w e x) ∧ («위반행위□» (.ref "L009502.A33.P2") w e x))
     --| 행위: 행위자처벌 (행위자 x 를 벌한다 (양벌 외)), 벌금1억원이하 (x 는 1억원 이하의 벌금)
-    act := fun w (x, e) => ((«행위자처벌/1» w x) ∧ (∃ p : Entity, ((«벌금1억원이하» w p) ∧ Sym.«내용» w e p)))
+    act := fun w (x, e) => ((«행위자처벌/1» w x) ∧ (∃ p : Entity, ((«벌금□» (.bound .le (.money 100000000)) w p) ∧ Sym.«내용» w e p)))
     --| 면제: 방지상당주의감독 (법인 또는 개인 y 가 위반행위 방지를 위해 상당한 주의와 감독을 게을리하지 아니함)
     exempt := fun w (x, e) => (Sym.evaluative2 "상당한 주의와 감독을 게을리하지 아니한" "L009502.A38.P1" w x e) }
 
@@ -1797,7 +1782,8 @@ def A33.P1 : SanctionB :=
     --| 부과 요건: 제조소등설치허가없음 (x 가 허가 없이 개체 y 를 설치·저장·취급함), 위험발생 (사건 e 로 사람의 생명·신체 또는 재산에 위험이 발생함), 위험물 (x 는 위험물)
     trigger := fun w x => (∃ k c : Entity, ((«제조소등설치허가없음» w x k) ∧ («위험발생» w k c) ∧ («위험물» w c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 위험물안전관리법 · L009502.A33.P2 · 형벌 (필수, 법원)
 def A33.P2.«상해» : SanctionB :=
@@ -1805,9 +1791,10 @@ def A33.P2.«상해» : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => (∀ x : Entity, ((«사람» w x) → True))
     --| 부과 요건: 제1항죄 (x 가 행위 k 로 제33조제1항의 죄를 범함), 상해에이르게하다 (x 의 행위 k 로 사람 y 를 상해에 이르게 함)
-    trigger := fun w x => (∃ k y : Entity, ((«제1항죄» w x k) ∧ («상해에이르게하다» w x y)))
+    trigger := fun w x => (∃ k y : Entity, ((«□죄» (.ref "L009502.A33.P1") w x k) ∧ («상해에이르게하다» w x y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 위험물안전관리법 · L009502.A33.P2 · 형벌 (필수, 법원)
 def A33.P2.«사망» : SanctionB :=
@@ -1815,9 +1802,10 @@ def A33.P2.«사망» : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => (∀ x : Entity, ((«사람» w x) → True))
     --| 부과 요건: 제1항죄 (x 가 행위 k 로 제33조제1항의 죄를 범함), 사망에이르게하다 (x 의 행위 k 로 사람 y 를 사망에 이르게 함)
-    trigger := fun w x => (∃ k y : Entity, ((«제1항죄» w x k) ∧ («사망에이르게하다» w x y)))
+    trigger := fun w x => (∃ k y : Entity, ((«□죄» (.ref "L009502.A33.P1") w x k) ∧ («사망에이르게하다» w x y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 위험물안전관리법 · L009502.A34.P2 · 형벌 (필수, 법원)
 def A34.P2 : SanctionB :=
@@ -1825,9 +1813,10 @@ def A34.P2 : SanctionB :=
     --| 주체: 사상 (x 의 행위로 사람 y 가 사상(死傷)에 이름)
     subject := fun w x => (∃ y : Entity, (∀ x : Entity, («사상» w x y)))
     --| 부과 요건: 제33조1항죄 (x 가 행위 i 로 제33조제1항의 죄를 범함), 사상 (x 의 행위로 사람 y 가 사상(死傷)에 이름)
-    trigger := fun w x => (∃ y : Entity, (∃ i : Entity, ((«제33조1항죄» w x i) ∧ («사상» w x y))))
+    trigger := fun w x => (∃ y : Entity, (∃ i : Entity, ((«□죄» (.ref "L009502.A33.P1") w x i) ∧ («사상» w x y))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 위험물안전관리법 · L009502.A35.I3 · 형벌 (필수, 법원)
 def A35.I3 : SanctionB :=
@@ -1837,7 +1826,8 @@ def A35.I3 : SanctionB :=
     --| 부과 요건: 탱크시험자등록 (x 는 제16조제2항의 탱크시험자 등록)
     trigger := fun w x => (∀ x : Entity, (((«탱크시험자등록» w x) ∧ ¬ («탱크시험자등록» w x)) → True))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 위험물안전관리법 · L009502.A35.I4 · 형벌 (필수, 법원)
 def A35.I4 : SanctionB :=
@@ -1847,7 +1837,8 @@ def A35.I4 : SanctionB :=
     --| 부과 요건: 정기점검의무자 (x 는 제18조제1항의 정기점검 대상 제조소등의 관계인), 정기점검수행 (사건 e 는 개체 i 에 대한 정기점검 실시 및 점검기록 작성), 허위점검기록 (사건 e 는 허위로 작성된 점검기록)
     trigger := fun w x => (∃ e i : Entity, (∀ x : Entity, (((«정기점검의무자» w x) ∧ ¬ («정기점검수행» w x i) ∧ («허위점검기록» w e)) → True)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 위험물안전관리법 · L009502.A35.I5 · 형벌 (필수, 법원)
 def A35.I5 : SanctionB :=
@@ -1857,7 +1848,8 @@ def A35.I5 : SanctionB :=
     --| 부과 요건: 정기검사대상, 정기검사 (사건 e 는 개체 i 에 대한 소방본부장·소방서장의 정기검사)
     trigger := fun w x => (∃ i : Entity, (∀ x : Entity, (((«정기검사대상» w x) ∧ ¬ («정기검사» w x i)) → True)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 위험물안전관리법 · L009502.A35.I6 · 형벌 (필수, 법원)
 def A35.I6 : SanctionB :=
@@ -1867,7 +1859,8 @@ def A35.I6 : SanctionB :=
     --| 부과 요건: 자체소방대설치의무자 (x 는 제19조에 따라 자체소방대를 설치할 사업소의 관계인), 자체소방대설치 (관계인 x 가 사업소 y 에 자체소방대를 설치한다)
     trigger := fun w x => (∀ x : Entity, ((«자체소방대설치의무자» w x) ∧ ¬ (∃ b : Entity, ((«자체소방대설치» w x b) → True))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 위험물안전관리법 · L009502.A35.I7 · 형벌 (필수, 법원)
 def A35.I7 : SanctionB :=
@@ -1877,7 +1870,8 @@ def A35.I7 : SanctionB :=
     --| 부과 요건: 운반용기사용유통 (사건 e 는 운반용기 c 를 사용하거나 유통시킴), 운반용기검사 (x 는 제20조제3항의 운반용기 검사)
     trigger := fun w x => (∃ e : Entity, (∀ x c : Entity, (((«운반용기사용유통» w e c) ∧ ¬ («운반용기검사/2» w e c)) → True)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 위험물안전관리법 · L009502.A35.I8 · 형벌 (필수, 법원)
 def A35.I8 : SanctionB :=
@@ -1887,7 +1881,8 @@ def A35.I8 : SanctionB :=
     --| 부과 요건: 명령이행의무 (x 는 제22조제1항(제22조의2제2항 준용 포함)의 보고·자료제출 명령 대상), 허위보고자료 (사건 e 는 허위의 보고 또는 자료제출), 보고자료제출 (사건 e 는 개체 y 에 대한 보고 또는 자료제출), 출입검사수거방해 (사건 e 는 관계공무원의 출입·검사·수거를 거부·방해·기피함)
     trigger := fun w x => (∃ e : Entity, (∀ x : Entity, (((«명령이행의무» w x) ∧ ((«허위보고자료» w e) ∨ ¬ («보고자료제출» w e x) ∨ («출입검사수거방해» w e x))) → True)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 위험물안전관리법 · L009502.A35.I9 · 형벌 (필수, 법원)
 def A35.I9 : SanctionB :=
@@ -1897,7 +1892,8 @@ def A35.I9 : SanctionB :=
     --| 부과 요건: 긴급정지제한명령 (명령 c 는 제25조에 따른 긴급 사용정지·제한명령), 긴급명령위반 (사건 e 는 긴급 사용정지·제한명령 c 의 위반)
     trigger := fun w x => (∃ e : Entity, (∀ x c : Entity, (((«긴급정지제한명령» w c x) ∧ («긴급명령위반» w e c)) → True)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 위험물안전관리법 · L009502 · 간주 «지정수량이상의위험물»
 def A5.P5 : Deeming :=

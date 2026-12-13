@@ -23,6 +23,8 @@ opaque «준수» : World → Entity → Entity → Entity → Prop
 opaque «직위지정/1» : World → Entity → Prop
 opaque «총괄명세서작성/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□명세서» : Quantity.Value → World → Entity → Prop
+
 opaque «국가회계» : World → Entity → Prop
 
 opaque «투명처리» : World → Entity → Prop
@@ -92,10 +94,6 @@ opaque «회계연도» : World → Entity → Prop
 opaque «시작» : World → Entity → Entity → Prop
 
 opaque «종료» : World → Entity → Entity → Prop
-
-opaque «1월1일» : World → Entity → Prop
-
-opaque «12월31일» : World → Entity → Prop
 
 opaque «법령» : World → Entity → Prop
 
@@ -295,8 +293,6 @@ opaque «예비비총괄명세서» : World → Entity → Prop
 
 opaque «총괄명세서작성» : World → Entity → Entity → Prop
 
-opaque «제1항명세서» : World → Entity → Prop
-
 opaque «회계처리적정» : World → Entity → Prop
 
 opaque «결산보고서신뢰» : World → Entity → Prop
@@ -483,7 +479,7 @@ def A5.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 시작 (사건 e 로 개체 x 가 시작된다), 1월1일 (x 는 1월 1일 시점), 종료 (사건 e 로 개체 x 가 종료된다), 12월31일 (x 는 12월 31일 시점)
-    act := fun w x => (∃ s e : Entity, ((«시작» w s x) ∧ («1월1일» w s) ∧ («종료» w e x) ∧ («12월31일» w e))) }
+    act := fun w x => (∃ s e : Entity, ((«시작» w s x) ∧ (Quantity.denotes w s (.dayOfYear 1 1)) ∧ («종료» w e x) ∧ (Quantity.denotes w e (.dayOfYear 12 31)))) }
 
 --| 국가회계법 · L010538.A6.P1 · 규범 N1 (power)
 def A6.N1 : NormB (Entity × Entity) :=
@@ -1070,7 +1066,7 @@ def A16.N2 : NormB (Entity × Entity) :=
     --| 주체: 재정경제부장관 (x 는 재정경제부장관)
     subject := fun w (x, y) => («재정경제부장관» w x)
     --| 조건: 제1항명세서 (y 는 제16조 제1항에 따라 작성된 예비비 사용명세서)
-    cond := fun w (x, y) => («제1항명세서» w y)
+    cond := fun w (x, y) => («□명세서» (.ref "L010538.A16.P1") w y)
     --| 행위: 예비비사용명세서통합 (사건 e 에서 x 가 제1항 명세서들을 통합한다), 총괄명세서작성 (사건 e 에서 x 가 총괄명세서 y 를 작성한다)
     act := fun w (x, y) => (∃ e : Entity, ((«예비비사용명세서통합» w e x) ∧ (∃ e2 : Entity, («총괄명세서작성/3» w e2 x y)))) }
 

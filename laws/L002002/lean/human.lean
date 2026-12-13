@@ -7,12 +7,10 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L002002
 open Lawlean Lawlean.Sym
 
-opaque «4월15일» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «국무총리인가/1» : World → Entity → Prop
 opaque «국회소관상임위원회» : World → Entity → Prop
 opaque «날현재» : World → Entity → Entity → Prop
-opaque «다음연도5월31일까지/1» : World → Entity → Prop
 opaque «대표» : World → Entity → Prop
 opaque «대행» : World → Entity → Prop
 opaque «두다» : World → Entity → Prop
@@ -39,6 +37,11 @@ opaque «책임» : World → Entity → Prop
 opaque «출연자» : World → Entity → Prop
 opaque «통보» : World → Entity → Prop
 opaque «해임/1» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «재적이사□찬성» : Quantity.Value → World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
 
@@ -158,8 +161,6 @@ opaque «재선임기준» : World → Entity → Entity → Prop
 def «재선임기준».delegated : Delegated Unit :=
   { src := "L002002.A12.P6", instrument := "대통령령", what := "연구 실적 및 경영 내용의 재선임 기준" }
 
-opaque «재적이사3분의2찬성» : World → Entity → Prop
-
 opaque «재직이사» : World → Entity → Entity → Prop
 
 opaque «원장선임방법의결» : World → Entity → Entity → Prop
@@ -267,8 +268,6 @@ opaque «재무제표부속서류» : World → Entity → Prop
 opaque «결산내용명확서류» : World → Entity → Prop
 
 opaque «총괄결산서» : World → Entity → Entity → Prop
-
-opaque «다음연도5월31일까지» : World → Entity → Entity → Prop
 
 opaque «회계감사» : World → Entity → Entity → Entity → Prop
 
@@ -389,8 +388,6 @@ def «추천필요사항».delegated : Delegated Unit :=
   { src := "L002002.A23.P3", instrument := "대통령령", what := "이사장·이사의 추천에 필요한 사항" }
 
 opaque «임면» : World → Entity → Entity → Prop
-
-opaque «임기3년» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -581,8 +578,6 @@ def «대통령령직원».delegated : Delegated Unit :=
   { src := "L002002.A33", instrument := "대통령령", what := "공무원으로 보는 직원의 범위" }
 
 opaque «형법적용» : World → Entity → Prop
-
-opaque «제31조위반» : World → Entity → Prop
 
 opaque «위반» : World → Entity → Entity → Prop
 
@@ -990,7 +985,7 @@ def A12.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 임기3년 (x 의 임기는 3년이다)
-    act := fun w y => («임기3년» w y) }
+    act := fun w y => («임기□» (.period { years := 3 }) w y) }
 
 --| 정부출연연구기관 등의 설립ㆍ운영 및 육성에 관한 법률 · L002002.A12.P4 · 규범 N5 (constitutive)
 def A12.N5 : NormB (Entity) :=
@@ -1001,7 +996,7 @@ def A12.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w z => True
     --| 행위: 임기3년 (x 의 임기는 3년이다)
-    act := fun w z => («임기3년» w z) }
+    act := fun w z => («임기□» (.period { years := 3 }) w z) }
 
 --| 정부출연연구기관 등의 설립ㆍ운영 및 육성에 관한 법률 · L002002.A12.P6 · 규범 N7 (permission)
 --| 제2항 임명 요건에도 불구하고 재선임 가능
@@ -1023,7 +1018,7 @@ def A12.N8 : NormB (Entity) :=
     --| 주체: 이사회 (x 는 회사 y 의 이사회)
     subject := fun w b => («이사회/1» w b)
     --| 조건: 재적이사3분의2찬성 (x 의 의결이 재적이사 3분의 2 이상 찬성으로 이루어짐)
-    cond := fun w b => («재적이사3분의2찬성» w b)
+    cond := fun w b => («재적이사□찬성» (.ratio (mkRat 2 3)) w b)
     --| 행위: 재선임 (x 가 y 를 원장으로 재선임할 수 있다)
     act := fun w b => («재선임» w b b) }
 
@@ -1064,7 +1059,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 의견서제출 (x 가 사건 e 로 의견서를 국무총리에게 제출한다)
     cond := fun w (x, e, c) => (∃ y : Entity, (∃ e0 : Entity, ((«의견서제출» w e0 y) ∧ («제출된의견서» w c))))
     --| 행위: 예산요구기준통보 (국무총리가 사건 e 로 예산요구기준을 연구회에 통보한다), 연구회 (x 는 연구회 (이 법 제4조 정의)), 예산요구기준 (x 는 다음 사업연도의 예산 요구 시 적용되는 사항에 관한 기준이다), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e, c) => (∃ e c : Entity, ((«예산요구기준통보» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«연구회» w auto5) ∧ Sym.«상대방» w e auto5)) ∧ Sym.«내용» w e c ∧ («예산요구기준» w c) ∧ (∃ auto6 : Entity, ((«4월15일» w auto6) ∧ («기한» w e auto6))))) }
+    act := fun w (x, e, c) => (∃ e c : Entity, ((«예산요구기준통보» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«연구회» w auto5) ∧ Sym.«상대방» w e auto5)) ∧ Sym.«내용» w e c ∧ («예산요구기준» w c) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.dayOfYear 4 15)) ∧ («기한» w e auto6))))) }
 
 --| 정부출연연구기관 등의 설립ㆍ운영 및 육성에 관한 법률 · L002002.A13.P2 · 규범 N3 (obligation)
 def A13.N3 : NormB (Entity × Entity × Entity) :=
@@ -1267,7 +1262,7 @@ def A15.N6 : NormB (Entity × Entity) :=
     --| 조건: 결산서 (x 는 연구기관의 전 사업연도 결산서)
     cond := fun w (x, c) => («결산서» w c)
     --| 행위: 제출 (사건 e 는 출연금예산요구서 c 의 제출 행위), 국회 (x 는 국회), 다음연도5월31일까지 (사건 e 는 시점 t(다음 연도 5월 31일) 이전에 일어난다)
-    act := fun w (x, c) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«국회» w auto16) ∧ Sym.«상대방» w e auto16)) ∧ Sym.«내용» w e c ∧ («다음연도5월31일까지/1» w e))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«국회» w auto16) ∧ Sym.«상대방» w e auto16)) ∧ Sym.«내용» w e c ∧ («다음연도□» (.bound .le (.dayOfYear 5 31)) w e))) }
 
 --| 정부출연연구기관 등의 설립ㆍ운영 및 육성에 관한 법률 · L002002.A16 · 규범 N1 (obligation)
 --| 회계감사를 받는 주체는 연구기관, 감사인은 연구회가 지정한 공인회계사(회계법인 포함)
@@ -1632,7 +1627,7 @@ def A23.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년 (x 의 임기는 3년이다)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 정부출연연구기관 등의 설립ㆍ운영 및 육성에 관한 법률 · L002002.A23_2 · 규범 N1 (power)
 --| 당연직 이사 제외. 각 호는 OR. I1 질환·I5 자질부족 등 불확정 개념은 ot 로 둠
@@ -1976,11 +1971,12 @@ def A32.N1 : NormB (Entity) :=
 def A34 : SanctionB :=
   { src := "L002002.A34", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 제31조위반 (x 는 L002002.A31 을 위반한 자)
-    subject := fun w x => («제31조위반» w x)
+    subject := fun w x => («□위반» (.ref "L002002.A31") w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A31.N1 w (x, i, k, a)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 정부출연연구기관 등의 설립ㆍ운영 및 육성에 관한 법률 · L002002.A35 · 과태료 (필수, 행정청)
 def A35.P1 : SanctionB :=
@@ -1990,7 +1986,8 @@ def A35.P1 : SanctionB :=
     --| 부과 요건: 위반 (x 가 의무 규범 i 를 위반하였다)
     trigger := fun w x => (∃ r : Entity, («위반» w x r))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 정부출연연구기관 등의 설립ㆍ운영 및 육성에 관한 법률 · L002002 · 간주 «공무원»
 def A33 : Deeming :=

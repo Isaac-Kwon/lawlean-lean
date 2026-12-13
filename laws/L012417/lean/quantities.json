@@ -1,0 +1,194 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ref_unresolved": 1,
+  "typed": 7,
+  "typed_denotes": 2,
+  "typed_generic": 5,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A30.P2",
+   "model_won": [
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L012417.A30.P2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "독점규제법제45조1항6호",
+   "owner": "A4.N1",
+   "ref": {
+    "art": 45,
+    "item": 6,
+    "law_unresolved": true,
+    "para": 1
+   },
+   "src": "L012417.A4",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A5.N4",
+   "src": "L012417.A5.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "제6조8조외방법",
+   "owner": "A9.N1",
+   "src": "L012417.A9.P1",
+   "status": "typed",
+   "stem": "□□외방법",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012417.A6"
+    },
+    {
+     "t": "ref",
+     "uid": "L012417.A8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "일당200만원이하",
+   "owner": "A24_3.N1",
+   "src": "L012417.A24_3.P1",
+   "status": "typed",
+   "stem": "일당□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 2000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A26_2.N4",
+   "src": "L012417.A26_2.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제30조1항죄",
+   "owner": "A33.N1",
+   "src": "L012417.A33.P1",
+   "status": "typed",
+   "stem": "□죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012417.A30.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제30조1항죄",
+   "owner": "A33.N2",
+   "src": "L012417.A33.P2",
+   "status": "typed",
+   "stem": "□죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012417.A30.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "위반제6_7_12조",
+   "owner": "A34.N2",
+   "reason": "digits not understood: '6_7_12'",
+   "src": "L012417.A34.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "손해3배한도",
+   "owner": "A34.N2",
+   "src": "L012417.A34.P2",
+   "status": "typed",
+   "stem": "손해□한도",
+   "values": [
+    {
+     "den": 1,
+     "num": 3,
+     "t": "times"
+    }
+   ]
+  }
+ ]
+}

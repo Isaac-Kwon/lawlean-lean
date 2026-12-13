@@ -44,9 +44,6 @@ opaque «이법» : World → Entity → Prop
 opaque «임직원/1» : World → Entity → Prop
 opaque «임직원해임징계요구/1» : World → Entity → Prop
 opaque «재교부신청» : World → Entity → Entity → Prop
-opaque «제11조제6항후단양도의무» : World → Entity → Entity → Entity → Prop
-opaque «제24조제1항제1호위반» : World → Entity → Prop
-opaque «제24조제1항제4호위반» : World → Entity → Prop
 opaque «제공/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «제공정보» : World → Entity → Prop
 opaque «제출/2» : World → Entity → Entity → Prop
@@ -61,6 +58,9 @@ opaque «통지/1» : World → Entity → Prop
 opaque «폐업신고/1» : World → Entity → Prop
 opaque «행정기관» : World → Entity → Prop
 opaque «협회» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□후단양도의무» : Quantity.Value → World → Entity → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -859,7 +859,7 @@ def A14.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 양도 (x 가 사건 e 로 부동산개발업 c 를 타인에게 양도한다)
     act := fun w (x, c, i) => (∃ e : Entity, ((«양도/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 면제: -
-    exempt := fun w (x, c, i) => (∃ j : Entity, («제11조제6항후단양도의무» w x c j)) }
+    exempt := fun w (x, c, i) => (∃ j : Entity, («□후단양도의무» (.ref "L010446.A11.P6") w x c j)) }
 
 --| 부동산개발업의 관리 및 육성에 관한 법률 · L010446.A15.P1 · 규범 N1 (obligation)
 def A15.N1 : NormB (Entity × Entity × Entity) :=
@@ -1084,7 +1084,7 @@ def A24_2.N1 : NormB (Entity × Entity) :=
     --| 행위: 과징금부과가능 (x 는 영업정지를 갈음하여 과징금을 부과할 수 있는 사안(심한 불편, 제24조제1항 1호·4호 제외))
     act := fun w (x, e) => (∃ f : Entity, ((«과징금부과가능» w f) ∧ Sym.«대상» w f e))
     --| 면제: -
-    exempt := fun w (x, e) => (∃ f : Entity, ((«제24조제1항제1호위반» w f) ∨ («제24조제1항제4호위반» w f))) }
+    exempt := fun w (x, e) => (∃ f : Entity, ((«□위반» (.ref "L010446.A24.P1.I1") w f) ∨ («□위반» (.ref "L010446.A24.P1.I4") w f))) }
 
 --| 부동산개발업의 관리 및 육성에 관한 법률 · L010446.A24_2.P3 · 규범 N3 (obligation)
 --| 「지방행정제재ㆍ부과금의 징수 등에 관한 법률」에 따라 징수
@@ -1354,7 +1354,8 @@ def A37 : SanctionB :=
     --| 부과 요건: 영업정지위반 (x 가 처분 i 에 위반하여 영업을 한 상태)
     trigger := fun w x => (∃ i : Entity, («영업정지위반» w x i))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 부동산개발업의 관리 및 육성에 관한 법률 · L010446.A38.I1 · 형벌 (필수, 법원)
 def A38.I1 : SanctionB :=
@@ -1364,7 +1365,8 @@ def A38.I1 : SanctionB :=
     --| 부과 요건: 이중등록 (x 는 이중으로 부동산개발업 등록을 한 상태)
     trigger := fun w x => («이중등록» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 부동산개발업의 관리 및 육성에 관한 법률 · L010446.A38.I2 · 형벌 (필수, 법원)
 def A38.I2 : SanctionB :=
@@ -1374,7 +1376,8 @@ def A38.I2 : SanctionB :=
     --| 부과 요건: 성명상호사용 (x 가 y 에게 자기의 성명 또는 상호를 사용하여 부동산개발을 하게 함), 등록증양도대여 (x 가 타인에게 성명·상호 사용 또는 등록증 양도·대여한 행위)
     trigger := fun w x => (∃ y : Entity, ((«성명상호사용» w x y) ∨ («등록증양도대여/1» w x)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 부동산개발업의 관리 및 육성에 관한 법률 · L010446.A38.I3 · 형벌 (필수, 법원)
 def A38.I3 : SanctionB :=
@@ -1384,7 +1387,8 @@ def A38.I3 : SanctionB :=
     --| 부과 요건: 타인성명상호사용 (x 가 타인의 성명 또는 상호를 사용하여 부동산개발업을 함), 타인등록증양수대여 (x 가 타인의 부동산개발업등록증을 양수·대여받아 사용함)
     trigger := fun w x => ((«타인성명상호사용» w x) ∨ («타인등록증양수대여» w x))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 부동산개발업의 관리 및 육성에 관한 법률 · L010446.A38.I4 · 형벌 (필수, 법원)
 def A38.I4 : SanctionB :=
@@ -1394,7 +1398,8 @@ def A38.I4 : SanctionB :=
     --| 부과 요건: 거짓정보유포 (x 가 타인으로 하여금 그릇된 판단을 하게 하여 부동산등을 공급받도록 유인할 목적으로 부동산개발에 대한 거짓 정보를 불특정다수인에게 퍼뜨림)
     trigger := fun w x => («거짓정보유포» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 부동산개발업의 관리 및 육성에 관한 법률 · L010446 · 벌금 (필수, 법원)
 def A39.N1_2 : SanctionB :=

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000117
 open Lawlean Lawlean.Sym
 
-opaque «5년이내» : World → Entity → Prop
 opaque «각종학교» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «검토/1» : World → Entity → Prop
@@ -106,10 +105,6 @@ opaque «재원» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «전문대학규정» : World → Entity → Prop
 opaque «정부회계연도» : World → Entity → Prop
-opaque «제2항교원» : World → Entity → Prop
-opaque «제2호» : World → Entity → Prop
-opaque «제3조제4항해당» : World → Entity → Prop
-opaque «제3호» : World → Entity → Prop
 opaque «제공/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «제공받음/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -150,6 +145,16 @@ opaque «훈련생/1» : World → Entity → Prop
 opaque «훈련자격연계/1» : World → Entity → Prop
 opaque «훈련정지/1» : World → Entity → Prop
 opaque «훈련중» : World → Entity → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□교원» : Quantity.Value → World → Entity → Prop
+opaque «□사람» : Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□후단위반» : Quantity.Value → World → Entity → Prop
+opaque «□훈련중단» : Quantity.Value → World → Entity → Prop
+opaque «귀속일□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «보존기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «직업능력개발촉진» : World → Entity → Prop
 
@@ -366,8 +371,6 @@ opaque «산업재해보상보험적용» : World → Entity → Prop
 opaque «재해위로금기준절차» : World → Entity → Prop
 def «재해위로금기준절차».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "재해 위로금 지급의 기준 및 절차" }
-
-opaque «제12조1항사람» : World → Entity → Prop
 
 opaque «국가기간전략산업직종» : World → Entity → Prop
 
@@ -639,8 +642,6 @@ opaque «직업능력개발비용수령자» : World → Entity → Prop
 
 opaque «보존» : World → Entity → Entity → Prop
 
-opaque «보존기간3년» : World → Entity → Prop
-
 opaque «시설장비서류» : World → Entity → Prop
 
 opaque «전자문서서류» : World → Entity → Prop
@@ -755,8 +756,6 @@ opaque «승인취소» : World → Entity → Entity → Prop
 
 opaque «고용노동부장관» : World → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «부정승인» : World → Entity → Prop
 
 opaque «훈련미실시» : World → Entity → Entity → Prop
@@ -798,8 +797,6 @@ def «대통령령사항».delegated : Delegated Unit :=
   { src := "L000117.A28.P2", instrument := "대통령령", what := "제28조제2항 변경지정 대상 사항" }
 
 opaque «신고» : World → Entity → Entity → Prop
-
-opaque «3개월이상훈련중단» : World → Entity → Prop
 
 opaque «폐업» : World → Entity → Prop
 
@@ -913,15 +910,11 @@ opaque «동의받다» : World → Entity → Entity → Prop
 
 opaque «잔여재산귀속» : World → Entity → Entity → Entity → Prop
 
-opaque «귀속일10년이내» : World → Entity → Entity → Prop
-
 opaque «훈련외처분변경» : World → Entity → Entity → Prop
 
 opaque «징수명령» : World → Entity → Entity → Entity → Prop
 
 opaque «원상회복명령» : World → Entity → Entity → Prop
-
-opaque «제4항후단위반» : World → Entity → Prop
 
 opaque «징수명받음» : World → Entity → Entity → Prop
 
@@ -1207,8 +1200,6 @@ opaque «회계연도따름» : World → Entity → Entity → Prop
 
 opaque «수입지출» : World → Entity → Prop
 
-opaque «제40조3항사업» : World → Entity → Prop
-
 opaque «구분회계처리» : World → Entity → Entity → Prop
 
 opaque «징수금받다» : World → Entity → Entity → Prop
@@ -1226,8 +1217,6 @@ opaque «설립기준미달» : World → Entity → Entity → Prop
 opaque «수업중단» : World → Entity → Entity → Prop
 
 opaque «휴가기간» : World → Entity → Prop
-
-opaque «2개월이상» : World → Entity → Prop
 
 opaque «설립인가취소» : World → Entity → Entity → Prop
 
@@ -1319,11 +1308,7 @@ opaque «위탁계약해지» : World → Entity → Entity → Prop
 
 opaque «공모» : World → Entity → Entity → Prop
 
-opaque «제16조제2항행위» : World → Entity → Entity → Prop
-
 opaque «비용지원융자받다» : World → Entity → Entity → Prop
-
-opaque «제19조24조행위» : World → Entity → Entity → Prop
 
 opaque «경제적이익제공받다» : World → Entity → Entity → Prop
 
@@ -1365,8 +1350,6 @@ opaque «추가징수기준» : World → Entity → Prop
 def «추가징수기준».delegated : Delegated Unit :=
   { src := "L000117.A56.P3", instrument := "고용노동부령", what := "부정수급액의 5배 이하 추가징수의 기준 및 세부기준 (제3항·제6항)" }
 
-opaque «5배이하» : World → Entity → Entity → Prop
-
 opaque «국가지방자치단체» : World → Entity → Prop
 
 opaque «주소» : World → Entity → Entity → Prop
@@ -1376,8 +1359,6 @@ opaque «결정» : World → Entity → Prop
 opaque «공표» : World → Entity → Entity → Prop
 
 opaque «부정지원» : World → Entity → Entity → Prop
-
-opaque «공표기준일이전3년내» : World → Entity → Entity → Prop
 
 opaque «소명기회» : World → Entity → Entity → Prop
 
@@ -1537,13 +1518,13 @@ def «직업능력개발훈련» : World → Entity → Prop :=
 def «직업능력개발사업» : World → Entity → Prop :=
   fun w x => ((«직업능력개발훈련» w x) ∨ («상담지원» w x) ∨ («과정매체개발» w x) ∨ («조사연구» w x))
 
---| 국민 평생 직업능력 개발법 · L000117.A2.I3.S2 · 정의 «지정직업훈련시설»
-def «지정직업훈련시설» : World → Entity → Prop :=
-  fun w x => ((«설립설치» w x) ∧ («직업능력개발훈련» w x) ∧ («지정됨» w x))
-
 --| 국민 평생 직업능력 개발법 · L000117.A2.I3.S1 · 정의 «공공직업훈련시설»
 def «공공직업훈련시설» : World → Entity → Prop :=
   fun w x => (∃ g : Entity, ((«설치» w g x) ∧ («직업능력개발훈련» w x) ∧ ((«국가» w g) ∨ («지방자치단체» w g) ∨ («공공단체» w g)) ∧ («승인등» w x)))
+
+--| 국민 평생 직업능력 개발법 · L000117.A2.I3.S2 · 정의 «지정직업훈련시설»
+def «지정직업훈련시설» : World → Entity → Prop :=
+  fun w x => ((«설립설치» w x) ∧ («직업능력개발훈련» w x) ∧ («지정됨» w x))
 
 --| 국민 평생 직업능력 개발법 · L000117.A2.I3 · 정의 «직업능력개발훈련시설»
 def «직업능력개발훈련시설» : World → Entity → Prop :=
@@ -2160,7 +2141,7 @@ def A11_2.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 사업 (x 는 직업능력개발사업), 제12조1항사람 (x 는 제12조제1항 각 호의 사람), 국가기간전략산업직종 (x 는 제15조에 따른 국가기간ㆍ전략산업직종), 직업능력개발사업 (x 는 직업능력개발훈련, 상담 및 경력개발 지원, 훈련 과정·매체 개발, 조사·연구 등을 하는 사업이다), 직업능력개발담당양성 (사건 e 가 직업능력개발훈련교사 및 인력개발담당자의 양성 및 능력개발사업임), 대통령령사업 (x 는 대통령령으로 정하는 사업)
-    act := fun w (x, e) => (∃ b : Entity, ((«사업/2» w e b) ∧ Sym.«행위자» w e x ∧ ((«제12조1항사람» w b) ∨ («국가기간전략산업직종» w b) ∨ («직업능력개발사업/2» w e b) ∨ («직업능력개발담당양성» w e b) ∨ («대통령령사업» w b)))) }
+    act := fun w (x, e) => (∃ b : Entity, ((«사업/2» w e b) ∧ Sym.«행위자» w e x ∧ ((«□사람» (.ref "L000117.A12.P1") w b) ∨ («국가기간전략산업직종» w b) ∨ («직업능력개발사업/2» w e b) ∨ («직업능력개발담당양성» w e b) ∨ («대통령령사업» w b)))) }
 
 --| 국민 평생 직업능력 개발법 · L000117.A11_3 · 규범 N1 (declaration)
 --| 재원은 일반회계 또는 고용보험기금 등에 의한다는 선언. '등'의 범위는 원문에 없음
@@ -2220,7 +2201,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, y, e) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 비용지원 (사건 e 는 개체 x 가 개체 y 에게 직업능력개발훈련 비용을 지원하는 것)
-    cond := fun w (x, y, e) => ((«제3조제4항해당» w y) ∧ («비용지원» w e x y))
+    cond := fun w (x, y, e) => ((«□해당» (.ref "L000117.A3.P4") w y) ∧ («비용지원» w e x y))
     --| 행위: 우선지원대상 (y 는 제3조제4항 각 호에 해당하는 사람으로서 우선 지원 대상이다), 우선지원 (사건 e 는 개체 x 가 대상 y 에게 우선적으로 비용을 지원하는 것)
     act := fun w (x, y, e) => ((«우선지원대상/1» w y) → («우선지원» w e x y)) }
 
@@ -2522,7 +2503,7 @@ def A23_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 관련서류 (x 는 고용노동부령으로 정하는 관련 서류)
     cond := fun w (x, i) => («관련서류» w i)
     --| 행위: 보존 (x 가 서류 i 를 보존하는 행위), 보존기간3년 (서류 i 의 보존기간이 3년임)
-    act := fun w (x, i) => ((«보존» w x i) ∧ («보존기간3년» w i))
+    act := fun w (x, i) => ((«보존» w x i) ∧ («보존기간□» (.period { years := 3 }) w i))
     --| 면제: 시설장비서류 (x 는 직업능력개발훈련 실시를 위한 시설(기숙사 포함) 및 장비·기자재 설치·보수에 쓰인 비용의 지원·융자에 관한 서류)
     exempt := fun w (x, i) => («시설장비서류» w i) }
 
@@ -2576,7 +2557,7 @@ def A24.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 인정취소 (사건 e 가 인정 i 의 취소), 비용미만 (x 는 비용이 대통령령으로 정하는 금액 미만인 경우)
     cond := fun w (x, y, e) => (∃ e0 : Entity, (∃ y : Entity, ((«인정취소» w e0 y) ∧ Sym.«행위자» w e0 x ∧ ¬ («비용미만» w y))))
     --| 행위: 제한기간 (사건 e 가 인정취소 이후 인정 제한 (5년 이내)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, e) => (∃ e : Entity, ((«제한기간/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto14 : Entity, ((«5년이내» w auto14) ∧ («기간/2» w e auto14))))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«제한기간/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.bound .le (.period { years := 5 }))) ∧ («기간/2» w e auto14))))) }
 
 --| 국민 평생 직업능력 개발법 · L000117.A25.P1 · 규범 N1 (permission)
 --| 신청 주체 국민 암묵 결속
@@ -2746,7 +2727,7 @@ def A28.N1 : NormB (Entity × Entity) :=
     --| 행위: 고용노동부장관 (x 는 고용노동부장관), 지정받음 (x 가 기관 y 로부터 지정을 받음), 지정요건 (c 는 제28조제1항 각 호의 지정 요건 중 하나), 요건충족 (x 가 요건 c 를 갖추고 있음)
     act := fun w (x, y) => (∃ g : Entity, ((«고용노동부장관» w g) ∧ («지정받음» w x g) ∧ (∀ c : Entity, ((«지정요건» w c x) → («요건충족» w x c)))))
     --| 면제: 전용시설사업주 (x 는 소속 근로자 등의 직업능력개발훈련을 위한 전용시설을 운영하는 사업주 또는 사업주단체등), 지정요건 (c 는 제28조제1항 각 호의 지정 요건 중 하나)
-    exempt := fun w (x, y) => (∃ c2 c3 : Entity, (((«전용시설사업주» w x) ∧ (((«지정요건» w c2 x) ∧ («제2호» w c2)) ∨ ((«지정요건» w c3 x) ∧ («제3호» w c3)))) → True)) }
+    exempt := fun w (x, y) => (∃ c2 c3 : Entity, (((«전용시설사업주» w x) ∧ (((«지정요건» w c2 x) ∧ (Quantity.denotes w c2 (.ref "L000117.A28.P1.I2"))) ∨ ((«지정요건» w c3 x) ∧ (Quantity.denotes w c3 (.ref "L000117.A28.P1.I3"))))) → True)) }
 
 --| 국민 평생 직업능력 개발법 · L000117.A28.P2 · 규범 N2 (obligation)
 --| 제1항에 따라 지정받은 내용 중 대통령령 사항 변경 시 변경지정 필요
@@ -2767,7 +2748,7 @@ def A28.N3 : NormB (Entity × Entity) :=
     --| 주체: 지정받음 (x 가 기관 y 로부터 지정을 받음), 설립운영자 (x 는 지정직업훈련시설을 설립·설치하여 운영하려는 자)
     subject := fun w (x, g) => ((«지정받음» w x g) ∧ («설립운영자» w x))
     --| 조건: 3개월이상훈련중단 (x 가 해당 시설에서 3개월 이상 직업능력개발훈련을 실시하지 아니함), 폐업 (x 가 폐업을 하려 함), 지정요건내용변경 (x 가 지정 요건 c 의 내용을 변경하려 함(변경지정 대상 제외)), 변경지정 (x 가 지정받은 내용 중 사항 c 를 변경하려 함)
-    cond := fun w (x, g) => ((«3개월이상훈련중단» w x) ∨ («폐업» w x) ∨ (∃ c : Entity, ((«지정요건내용변경» w x c) ∧ ¬ («변경지정» w x c))))
+    cond := fun w (x, g) => ((«□훈련중단» (.bound .ge (.period { months := 3 })) w x) ∨ («폐업» w x) ∨ (∃ c : Entity, ((«지정요건내용변경» w x c) ∧ ¬ («변경지정» w x c))))
     --| 행위: 신고 (x 가 고용노동부장관에게 사항 c 를 신고함), 고용노동부장관 (x 는 고용노동부장관)
     act := fun w (x, g) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e g ∧ («고용노동부장관» w g))) }
 
@@ -2902,7 +2883,7 @@ def A32_2.N5 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c) => («귀속받은자» w x)
     --| 조건: 귀속일10년이내 (재산 c 의 귀속일로부터 10년 이내 기간 a)
-    cond := fun w (x, c) => (∃ a : Entity, («귀속일10년이내» w a c))
+    cond := fun w (x, c) => (∃ a : Entity, («귀속일□» (.bound .le (.period { years := 10 })) w a c))
     --| 행위: 훈련외처분변경 (x 가 재산 c 를 직업능력개발훈련 외의 목적으로 처분하거나 변경한다)
     act := fun w (x, c) => («훈련외처분변경» w x c) }
 
@@ -2913,7 +2894,7 @@ def A32_2.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관)
     subject := fun w (x, y, c) => («고용노동부장관» w x)
     --| 조건: 제4항후단위반 (x 가 제4항 후단을 위반하였다)
-    cond := fun w (x, y, c) => («제4항후단위반» w y)
+    cond := fun w (x, y, c) => («□후단위반» (.ref "L000117.A32_2.P4") w y)
     --| 행위: 징수명령 (고용노동부장관 x 가 y 에게 금액 c 의 징수를 명한다), 원상회복명령 (고용노동부장관 x 가 y 에게 원상회복을 명한다)
     act := fun w (x, y, c) => ((«징수명령» w x y c) ∨ («원상회복명령» w x y)) }
 
@@ -3392,7 +3373,7 @@ def A43.N3 : NormB (Entity × Entity) :=
     --| 주체: 기능대학 (고등교육법 제2조제4호 전문대학으로서 학위과정을 운영하면서 직업훈련과정을 병설운영하는 교육·훈련기관)
     subject := fun w (x, p) => («기능대학» w x)
     --| 조건: -
-    cond := fun w (x, p) => (∃ q : Entity, ((«제2항교원» w q) ∧ («소속» w q x)))
+    cond := fun w (x, p) => (∃ q : Entity, ((«□교원» (.ref "L000117.A43.P2") w q) ∧ («소속» w q x)))
     --| 행위: 직업능력개발훈련교사 (x 는 제33조에 따른 직업능력개발훈련교사), 산학겸임교원 (x 는 관련 분야 전문지식이 있는 사람으로서 기능대학 교원으로 겸임된 사람), 초빙교원 (x 는 산업체·연구기관 등에서 근무한 경력이 있어 제44조에 따라 임용된 사람), 시간강사 (x 는 시간강사), 조교 (x 는 조교), 겸임방식정함
     act := fun w (x, p) => (∃ p : Entity, (((«직업능력개발훈련교사» w p) ∨ («산학겸임교원» w p) ∨ («초빙교원» w p) ∨ («시간강사» w p) ∨ («조교» w p)) ∧ («소속» w p x) ∧ («겸임방식정함» w x))) }
 
@@ -3476,7 +3457,7 @@ def A46.N3 : NormB (Entity × Entity) :=
     --| 주체: 기능대학 (고등교육법 제2조제4호 전문대학으로서 학위과정을 운영하면서 직업훈련과정을 병설운영하는 교육·훈련기관)
     subject := fun w (x, i) => («기능대학» w x)
     --| 조건: 수입지출 (x 는 수입ㆍ지출), 제40조3항사업 (x 는 제40조제3항제1호부터 제3호까지의 사업)
-    cond := fun w (x, i) => ((«수입지출» w i) ∧ («제40조3항사업» w i))
+    cond := fun w (x, i) => ((«수입지출» w i) ∧ («□사업» (.ref "L000117.A40.P3") w i))
     --| 행위: 구분회계처리 (사건 e 에서 x 가 개체 y 를 다른 사업과 구분하여 회계처리함)
     act := fun w (x, i) => (∃ e : Entity, ((«구분회계처리/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -3500,7 +3481,7 @@ def A49.N1 : NormB (Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관)
     subject := fun w (x, u) => («교육부장관» w x)
     --| 조건: 기능대학 (고등교육법 제2조제4호 전문대학으로서 학위과정을 운영하면서 직업훈련과정을 병설운영하는 교육·훈련기관), 부정인가 (사건 e 는 거짓이나 그 밖의 부정한 방법으로 받은 인가), 설립기준미달 (기능대학 x 가 시점 e 에 제39조제4항 설립기준에 미달하게 된 상태), 수업중단 (기능대학 x 가 기간 e 동안 수업을 하지 아니함), 휴가기간 (x 는 정하여진 휴가기간), 정당사유없음 (정당한 사유 없이), 2개월이상 (기간 e 가 2개월 이상)
-    cond := fun w (x, u) => ((«기능대학» w u) ∧ (∃ e : Entity, ((«부정인가» w u e) ∨ (∃ e : Entity, ((«설립기준미달» w u e) ∨ (∃ e g : Entity, ((«수업중단» w u g) ∧ ¬ («휴가기간» w g) ∧ (OT.evaluative "정당한 사유 없이" "L000117.A49" w g) ∧ («2개월이상» w g))))))))
+    cond := fun w (x, u) => ((«기능대학» w u) ∧ (∃ e : Entity, ((«부정인가» w u e) ∨ (∃ e : Entity, ((«설립기준미달» w u e) ∨ (∃ e g : Entity, ((«수업중단» w u g) ∧ ¬ («휴가기간» w g) ∧ (OT.evaluative "정당한 사유 없이" "L000117.A49" w g) ∧ (Quantity.denotes w g (.bound .ge (.period { months := 2 }))))))))))
     --| 행위: 설립인가취소 (사건 e 로 기능대학 x 의 설립인가를 취소함)
     act := fun w (x, u) => (∃ e : Entity, ((«설립인가취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e u)) }
 
@@ -3727,7 +3708,7 @@ def A56.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 반환명령 (x 가 금액 c 에 대해 반환을 명하는 사건), 부정수급 (x 가 거짓이나 그 밖의 부정한 방법으로 지원·융자를 받은 사건 i), 부정수급액 (c 는 사건 i 의 거짓이나 부정한 방법으로 받은 금액)
     cond := fun w (x, c, i) => (∃ e : Entity, ((«반환명령/1» w e) ∧ Sym.«대상» w e i ∧ («부정수급/1» w i) ∧ («부정수급액» w c i)))
     --| 행위: 추가징수 (x 가 부정수급액 c 에 대해 추가징수하는 사건), 5배이하 (c 는 부정수급액 i 의 5배 이하), 추가징수기준
-    act := fun w (x, c, i) => (∃ e : Entity, ((«추가징수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («5배이하» w c i) ∧ («추가징수기준» w c))) }
+    act := fun w (x, c, i) => (∃ e : Entity, ((«추가징수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («□» (.bound .le (.times (mkRat 5 1))) w c i) ∧ («추가징수기준» w c))) }
 
 --| 국민 평생 직업능력 개발법 · L000117.A56.P4 · 규범 N4 (declaration)
 --| 연대책임 선언
@@ -3920,7 +3901,8 @@ def A62_3.P1 : SanctionB :=
     --| 부과 요건: 공모 (x 가 y 와 공모하였다)
     trigger := fun w x => (∃ y : Entity, («공모» w x y))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 국민 평생 직업능력 개발법 · L000117.A62_4.I1 · 형벌 (필수, 법원)
 def A62_4.I1 : SanctionB :=
@@ -3930,7 +3912,8 @@ def A62_4.I1 : SanctionB :=
     --| 부과 요건: 부정지원수령 (x 는 거짓이나 그 밖의 부정한 방법으로 이 법에 따른 지원 또는 융자를 받은 자), 지원융자 (c 는 이 법에 따른 지원 또는 융자 (x 가 받은))
     trigger := fun w x => (∃ c : Entity, ((«부정지원수령» w x) ∧ («지원융자» w c x)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국민 평생 직업능력 개발법 · L000117.A62_4.I2 · 형벌 (필수, 법원)
 def A62_4.I2 : SanctionB :=
@@ -3940,7 +3923,8 @@ def A62_4.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a c y : Entity, ((Sym.NormB.violatedBy A21.N1 w (x, y, c, a)) ∨ (Sym.NormB.violatedBy A21.N2 w (x, y, c, a))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국민 평생 직업능력 개발법 · L000117 · 간주 «전공심화과정»
 def A40_2.P3 : Deeming :=

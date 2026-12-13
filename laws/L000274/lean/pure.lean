@@ -64,6 +64,8 @@ opaque Haeoedorosaeop : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hyoyongjeungjinbujisiseol : World → Entity → Prop
 
+opaque QWibanja : Quantity.Value → World → Entity → Prop
+
 opaque Dorosaeop : World → Entity → Prop
 
 opaque Dorojeongbichokjin : World → Entity → Prop
@@ -501,8 +503,6 @@ opaque Wibanja : World → Entity → Prop
 opaque Gwataeryobugwa : World → Entity → Entity → Prop
 
 opaque Gwataeryojingsu : World → Entity → Entity → Prop
-
-opaque Je8jowibanja : World → Entity → Prop
 
 opaque Gwataeryo : World → Entity → Prop
 
@@ -1034,10 +1034,11 @@ def A21.N2 : NormB (Entity × Entity) :=
 
 def A21.P1 : SanctionB :=
   { src := "L000274.A21.P1", sort := "과태료", imposer := "국토교통부장관", mandatory := true
-    subject := fun w x => (∃ b : Entity, ((Je8jowibanja w b) ∧ Sym.Object w b x))
+    subject := fun w x => (∃ b : Entity, ((QWibanja (.ref "L000274.A8") w b) ∧ Sym.Object w b x))
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A8.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A13.P2 : Deeming :=
   { src := "L000274"

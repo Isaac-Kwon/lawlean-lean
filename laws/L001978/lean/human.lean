@@ -7,11 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001978
 open Lawlean Lawlean.Sym
 
-opaque «14일이내» : World → Entity → Entity → Prop
-opaque «1년» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «갱신/1» : World → Entity → Prop
 opaque «거래활성화목적» : World → Entity → Prop
 opaque «거짓부정/1» : World → Entity → Prop
@@ -50,7 +45,6 @@ opaque «구분» : World → Entity → Prop
 opaque «구축/1» : World → Entity → Prop
 opaque «국가검역·검사기관장» : World → Entity → Prop
 opaque «규격화» : World → Entity → Prop
-opaque «기간6개월이내» : World → Entity → Prop
 opaque «기술정보» : World → Entity → Prop
 opaque «기준» : World → Entity → Prop
 opaque «농산물검사기관장» : World → Entity → Prop
@@ -103,7 +97,6 @@ opaque «시·도지사» : World → Entity → Prop
 opaque «시설» : World → Entity → Prop
 opaque «시설인력구비/1» : World → Entity → Prop
 opaque «시장·군수·구청장» : World → Entity → Prop
-opaque «시점후3년» : World → Entity → Prop
 opaque «시정명령/1» : World → Entity → Prop
 opaque «시책대상/1» : World → Entity → Prop
 opaque «시행/1» : World → Entity → Prop
@@ -237,6 +230,21 @@ opaque «협약·위생기준준수필요» : World → Entity → Prop
 opaque «협의» : World → Entity → Prop
 opaque «혼합판매보관진열/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□검사» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□요청» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□의경우» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «시점후□» : Quantity.Value → World → Entity → Prop
+opaque «위원임기□» : Quantity.Value → World → Entity → Prop
+opaque «유효기간□» : Quantity.Value → World → Entity → Prop
+opaque «자격취소후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «정지기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «준용□» : Quantity.Value → World → Entity → Prop
+
 opaque «안전성확보» : World → Entity → Prop
 
 opaque «상품성향상» : World → Entity → Prop
@@ -288,8 +296,6 @@ opaque «심의회구성» : World → Entity → Prop
 opaque «부위원장» : World → Entity → Entity → Prop
 
 opaque «위원» : World → Entity → Entity → Prop
-
-opaque «위원임기3년» : World → Entity → Prop
 
 opaque «지리적표시등록심의분과위원회» : World → Entity → Prop
 
@@ -537,8 +543,6 @@ opaque «관계인» : World → Entity → Prop
 
 opaque «점검조사대상자» : World → Entity → Prop
 
-opaque «제1항요청» : World → Entity → Entity → Prop
-
 opaque «점검조사요구» : World → Entity → Entity → Prop
 
 opaque «우수관리시설지정취소» : World → Entity → Entity → Prop
@@ -552,10 +556,6 @@ opaque «처분보고» : World → Entity → Entity → Prop
 opaque «지정미지정» : World → Entity → Prop
 
 opaque «업무정지중» : World → Entity → Prop
-
-opaque «제1항의경우» : World → Entity → Prop
-
-opaque «정지기간6개월이내» : World → Entity → Entity → Prop
 
 opaque «우수관리시설» : World → Entity → Prop
 
@@ -677,8 +677,6 @@ opaque «준용대상공무원» : World → Entity → Prop
 
 opaque «제13조2항3항» : World → Entity → Prop
 
-opaque «제13조4항» : World → Entity → Prop
-
 opaque «이력추적관리등록자» : World → Entity → Prop
 
 opaque «등록대상자» : World → Entity → Prop
@@ -714,8 +712,6 @@ opaque «이력정보공개» : World → Entity → Prop
 opaque «이력정보접근용이» : World → Entity → Prop
 
 opaque «이력추적관리등록» : World → Entity → Prop
-
-opaque «유효기간3년» : World → Entity → Prop
 
 opaque «유효기간만료전» : World → Entity → Entity → Prop
 
@@ -800,8 +796,6 @@ opaque «표시적합성조사» : World → Entity → Entity → Prop
 opaque «장부서류열람» : World → Entity → Entity → Prop
 
 opaque «준용제13조2항3항» : World → Entity → Entity → Prop
-
-opaque «준용제13조4항» : World → Entity → Prop
 
 opaque «권장품질표시기준» : World → Entity → Prop
 
@@ -1006,8 +1000,6 @@ opaque «특허관청을농림해양장관으로» : World → Prop
 opaque «특허심판원을지리적표시심판위원회로» : World → Prop
 
 opaque «총리령을부령으로» : World → Prop
-
-opaque «제132조의17심판» : World → Entity → Prop
 
 opaque «농수산물심판» : World → Entity → Prop
 
@@ -1371,8 +1363,6 @@ opaque «거짓성적서» : World → Entity → Entity → Prop
 
 opaque «총리령규정위반» : World → Entity → Entity → Prop
 
-opaque «6개월이내» : World → Entity → Prop
-
 opaque «생산자» : World → Entity → Prop
 
 opaque «유통종사자» : World → Entity → Prop
@@ -1622,8 +1612,6 @@ opaque «국립농산물품질관리원장» : World → Entity → Prop
 
 opaque «농산물검사관» : World → Entity → Prop
 
-opaque «제79조검사» : World → Entity → Entity → Prop
-
 opaque «검사결과표시» : World → Entity → Entity → Prop
 
 opaque «검사증명서발급» : World → Entity → Entity → Prop
@@ -1651,8 +1639,6 @@ opaque «재검사결과상이» : World → Entity → Prop
 opaque «표시교체» : World → Entity → Entity → Prop
 
 opaque «검사증명서재발급» : World → Entity → Entity → Prop
-
-opaque «제84조준용» : World → Entity → Entity → Entity → Prop
 
 opaque «검사판정» : World → Entity → Prop
 
@@ -1740,8 +1726,6 @@ opaque «전형시험면제» : World → Entity → Prop
 def «전형시험면제».delegated : Delegated Unit :=
   { src := "L001978.A91.P1", instrument := "대통령령", what := "수산물 검사 관련 자격·학위 보유자에 대한 전형시험 전부 또는 일부 면제" }
 
-opaque «자격취소후1년미경과» : World → Entity → Prop
-
 opaque «응시» : World → Entity → Entity → Prop
 
 opaque «검사기술자질향상교육» : World → Entity → Entity → Prop
@@ -1807,8 +1791,6 @@ opaque «재검사결과» : World → Entity → Prop
 opaque «동일사유» : World → Entity → Entity → Prop
 
 opaque «검사판정취소가능» : World → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Prop
 
 opaque «표시증명위변조» : World → Entity → Entity → Prop
 
@@ -2000,10 +1982,6 @@ opaque «자격증대여» : World → Entity → Entity → Prop
 
 opaque «명의대여알선» : World → Entity → Entity → Prop
 
-opaque «제108조제2항위반» : World → Entity → Prop
-
-opaque «제108조제3항위반» : World → Entity → Prop
-
 opaque «고용» : World → Entity → Prop
 
 opaque «지원» : World → Entity → Entity → Entity → Prop
@@ -2177,8 +2155,6 @@ opaque «징역» : World → Entity → Prop
 opaque «사망처벌형벌» : World → Entity → Prop
 
 opaque «과실행위» : World → Entity → Prop
-
-opaque «제118조죄» : World → Entity → Entity → Prop
 
 opaque «위반행위» : World → Entity → Prop
 
@@ -2424,7 +2400,7 @@ def A3.N5 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, s) => True
     --| 행위: 위원임기3년 (x 는 임기가 3년인 위원)
-    act := fun w (x, s) => («위원임기3년» w x) }
+    act := fun w (x, s) => («위원임기□» (.period { years := 3 }) w x) }
 
 --| 농수산물 품질관리법 · L001978.A3.P6 · 규범 N6 (constitutive)
 def A3.N6 : NormB (Entity) :=
@@ -2517,7 +2493,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 조건: 받은날 (사건 a 는 x 가 우수관리인증을 받은 날)
     cond := fun w (x, a) => («받은날» w a x)
     --| 행위: 유효기간 (c 는 품질인증 x 의 유효기간)
-    act := fun w (x, a) => (∃ auto9 : Entity, ((«2년» w auto9) ∧ («유효기간» w auto9 x)))
+    act := fun w (x, a) => (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 2 })) ∧ («유효기간» w auto9 x)))
     --| 면제: 품목특성별도적용 (품목 x 에 달리 적용할 필요가 있는 상태), 유효기간달리정함 (해양수산부령으로 달리 정한 유효기간)
     exempt := fun w (x, a) => ((OT.evaluative "품목의 특성상 달리 적용할 필요가 있는 경우" "L001978.A15.P1" w x) ∧ («유효기간달리정함» w x)) }
 
@@ -2716,7 +2692,7 @@ def A9.N7 : NormB (Entity × Entity) :=
     --| 조건: 지정받음 (x 가 방법 y 로 품질인증기관 지정을 받음)
     cond := fun w (x, a) => («지정받음» w x a)
     --| 행위: 지정유효기간 (c 는 기관 x 지정의 유효기간)
-    act := fun w (x, a) => (∃ auto11 : Entity, ((«5년» w auto11) ∧ («지정유효기간» w x auto11))) }
+    act := fun w (x, a) => (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { years := 5 })) ∧ («지정유효기간» w x auto11))) }
 
 --| 농수산물 품질관리법 · L001978.A9.P5 · 규범 N8 (obligation)
 --| 기한은 유효기간 만료 전
@@ -2859,7 +2835,7 @@ def A13.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 우수관리인증대상자 (x 는 우수관리인증기관·우수관리시설 운영자·우수관리인증 받은 자 중 하나)
     subject := fun w (x, i, k) => («우수관리인증대상자» w x)
     --| 조건: 제1항요청 (사건 e 는 제1항에 따른 보고·자료제출·점검·조사 요청이다), 정당한사유 (불확정 개념)
-    cond := fun w (x, i, k) => ((«제1항요청» w k x) ∧ ¬ (OT.evaluative "정당한 사유" "L001978.A13.P2" w x))
+    cond := fun w (x, i, k) => ((«□요청» (.ref "L001978.A13.P1") w k x) ∧ ¬ (OT.evaluative "정당한 사유" "L001978.A13.P2" w x))
     --| 행위: 거부방해기피 (x 가 보고·자료제출·점검·조사를 정당한 사유 없이 거부·방해·기피한다)
     act := fun w (x, i, k) => («거부방해기피» w x k) }
 
@@ -2870,7 +2846,7 @@ def A13.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관계공무원 (x 는 점검·조사를 하는 관계 공무원)
     subject := fun w (x, i, e) => («관계공무원» w x)
     --| 조건: 점검조사대상자 (x 는 점검 또는 조사 대상자), 제1항요청 (사건 e 는 제1항에 따른 보고·자료제출·점검·조사 요청이다)
-    cond := fun w (x, i, e) => ((«점검조사대상자» w i) ∧ («제1항요청» w e i))
+    cond := fun w (x, i, e) => ((«점검조사대상자» w i) ∧ («□요청» (.ref "L001978.A13.P1") w e i))
     --| 행위: 사전고지 (사건 e 로 점검·조사 일시·목적·대상을 대상자에게 미리 알린다)
     act := fun w (x, i, e) => (∃ e2 : Entity, ((«사전고지/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 i ∧ Sym.«대상» w e2 e))
     --| 면제: 긴급또는목적달성불가 (고지 면제 사유)
@@ -2885,7 +2861,7 @@ def A13.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관계공무원 (x 는 점검·조사를 하는 관계 공무원)
     subject := fun w (x, i, e) => («관계공무원» w x)
     --| 조건: 관계인 (x 는 점검·조사 상대방인 관계인), 제1항요청 (사건 e 는 제1항에 따른 보고·자료제출·점검·조사 요청이다)
-    cond := fun w (x, i, e) => ((«관계인» w i) ∧ («제1항요청» w e i))
+    cond := fun w (x, i, e) => ((«관계인» w i) ∧ («□요청» (.ref "L001978.A13.P1") w e i))
     --| 행위: 증표제시 (사건 e 로 권한 증표를 관계인에게 보여준다)
     act := fun w (x, i, e) => (∃ e2 : Entity, ((«증표제시/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 i)) }
 
@@ -2896,7 +2872,7 @@ def A13.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관계공무원 (x 는 점검·조사를 하는 관계 공무원)
     subject := fun w (x, i, e) => («관계공무원» w x)
     --| 조건: 관계인 (x 는 점검·조사 상대방인 관계인), 제1항요청 (사건 e 는 제1항에 따른 보고·자료제출·점검·조사 요청이다)
-    cond := fun w (x, i, e) => ((«관계인» w i) ∧ («제1항요청» w e i))
+    cond := fun w (x, i, e) => ((«관계인» w i) ∧ («□요청» (.ref "L001978.A13.P1") w e i))
     --| 행위: 문서교부 (사건 e 로 성명·출입시간·출입목적이 적힌 문서를 관계인에게 준다)
     act := fun w (x, i, e) => (∃ e2 d : Entity, ((«문서교부/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 i ∧ Sym.«내용» w e2 d)) }
 
@@ -2942,9 +2918,9 @@ def A13_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, i, e) => («농림축산식품부장관» w x)
     --| 조건: 제1항의경우 (c 가 제13조의2제1항의 요구가 있는 경우에 해당함), 지정미지정 (x 우수관리인증기관 지정 취소 후 새 기관이 지정되지 않은 상태), 업무정지중 (x 우수관리인증기관이 업무정지 기간 중에 있음), 우수관리인증기관 (x 는 우수관리인증기관)
-    cond := fun w (x, i, e) => (∃ y : Entity, ((«제1항의경우» w i) ∧ ((«지정미지정» w y) ∨ («업무정지중» w y)) ∧ («우수관리인증기관» w y)))
+    cond := fun w (x, i, e) => (∃ y : Entity, ((«□의경우» (.ref "L001978.A13_2.P1") w i) ∧ ((«지정미지정» w y) ∨ («업무정지중» w y)) ∧ («우수관리인증기관» w y)))
     --| 행위: 우수관리시설지정취소 (e 는 x 에 대해 우수관리시설 지정을 취소하는 처분 사건), 정지기간6개월이내 (e 의 정지 기간이 6개월 이내로 정해짐), 농산물우수관리업무정지 (e 는 x 에 대해 우수관리인증 대상 농산물 업무를 정지하는 처분 사건), 시정명령 (사건 e 로 시정을 명령)
-    act := fun w (x, i, e) => (∃ e : Entity, (((«우수관리시설지정취소» w e i) ∨ (∃ d : Entity, ((«정지기간6개월이내» w d e) ∧ («농산물우수관리업무정지» w e i))) ∨ («시정명령» w e i)) ∧ Sym.«행위자» w e x))
+    act := fun w (x, i, e) => (∃ e : Entity, (((«우수관리시설지정취소» w e i) ∨ (∃ d : Entity, ((«정지기간□» (.bound .le (.period { months := 6 })) w d e) ∧ («농산물우수관리업무정지» w e i))) ∨ («시정명령» w e i)) ∧ Sym.«행위자» w e x))
     --| 면제: -
     exempt := fun w (x, i, e) => False }
 
@@ -3220,7 +3196,7 @@ def A25.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 유효기간3년 (x 의 유효기간은 등록한 날부터 3년)
-    act := fun w x => («유효기간3년» w x)
+    act := fun w x => («유효기간□» (.period { years := 3 }) w x)
     --| 면제: 품목특성연장가능 (품목의 특성상 달리 적용할 필요가 있는 경우), 유효기간달리정함 (해양수산부령으로 달리 정한 유효기간)
     exempt := fun w x => ((OT.evaluative "품목의 특성상 달리 적용할 필요가 있는 경우" "L001978.A25.P1" w x) ∧ (∃ r : Entity, ((«유효기간달리정함» w r) ∧ Sym.«대상» w r x))) }
 
@@ -3284,7 +3260,7 @@ def A27.N1 : NormB (Entity × Entity) :=
     --| 조건: 등록자 (y 는 x 가 제24조에 따라 이력추적관리 등록을 한 자), 위반해당 (x 의 행위·상태 c 가 제27조제1항 각 호 중 하나에 해당함)
     cond := fun w (x, c) => (∃ y : Entity, ((«등록자» w x y) ∧ («위반해당» w y c)))
     --| 행위: 등록취소 (x 의 이력추적관리 등록을 취소함), 표시정지 (x 에 대해 이력추적관리 표시를 6개월 이내 정지하도록 명함), 시정명령 (사건 e 로 시정을 명령)
-    act := fun w (x, c) => (∃ y : Entity, ((«등록취소» w y) ∨ ((«표시정지» w y) ∧ («기간6개월이내» w y)) ∨ («시정명령/1» w y)))
+    act := fun w (x, c) => (∃ y : Entity, ((«등록취소» w y) ∨ ((«표시정지» w y) ∧ («기간□» (.bound .le (.period { months := 6 })) w y)) ∨ («시정명령/1» w y)))
     --| 면제: -
     exempt := fun w (x, c) => False
     --| 대체 이행: -
@@ -3411,7 +3387,7 @@ def A30.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용제13조4항 (x 에 제13조제4항이 준용됨)
-    act := fun w x => («준용제13조4항» w x) }
+    act := fun w x => («준용□» (.ref "L001978.A13.P4") w x) }
 
 --| 농수산물 품질관리법 · L001978.A30_2.P1 · 규범 N1 (power)
 --| 관계 공무원 y 가 조사를 하게 하는 권한; 제1항 각 호 조사 내용 포함. 정착필요(x)는 정착·유통질서 목적 판단
@@ -3976,7 +3952,7 @@ def A44.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k, a) => («누구» w x)
     --| 조건: 사실소멸 (취소 사유에 해당하는 사실 k 가 시점 a 에 없어졌다)
-    cond := fun w (x, k, a) => ((«사실소멸» w k a) ∧ («시점후3년» w a))
+    cond := fun w (x, k, a) => ((«사실소멸» w k a) ∧ («시점후□» (.period { years := 3 }) w a))
     --| 행위: 청구 (x 는 청구 (청구취지·청구원인으로 특정))
     act := fun w (x, k, a) => (∃ e : Entity, ((«청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -4555,7 +4531,7 @@ def A64.N5 : NormB (Entity × Entity) :=
     --| 조건: 안전성검사기관지정 (x 는 안전성검사기관으로 지정하는 행위 또는 그 지정)
     cond := fun w (x, c) => («안전성검사기관지정» w c)
     --| 행위: 유효기간 (c 는 품질인증 x 의 유효기간)
-    act := fun w (x, c) => (∃ auto27 : Entity, ((«3년» w auto27) ∧ («유효기간» w c auto27)))
+    act := fun w (x, c) => (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.period { years := 3 })) ∧ («유효기간» w c auto27)))
     --| 면제: 유효기간연장 (e 는 지정 c 의 유효기간을 1년 이하 범위에서 한 차례 연장하는 사건)
     exempt := fun w (x, c) => (∃ e : Entity, («유효기간연장» w e c)) }
 
@@ -4597,7 +4573,7 @@ def A65.N1 : NormB (Entity × Entity) :=
     --| 면제: -
     exempt := fun w (x, i) => False
     --| 대체 이행: 업무정지 (x 는 품질인증 업무의 정지 처분), 6개월이내 (e 의 기간이 6개월 이내)
-    alt := fun w (x, i) => (∃ e : Entity, ((«업무정지» w e) ∧ Sym.«대상» w e i ∧ («6개월이내» w e))) }
+    alt := fun w (x, i) => (∃ e : Entity, ((«업무정지» w e) ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .le (.period { months := 6 }))))) }
 
 --| 농수산물 품질관리법 · L001978.A66.P1 · 규범 N1 (obligation)
 --| 생산자ㆍ유통종사자ㆍ소비자ㆍ관계공무원 등 상대방 나열; 주체의 선택 관계(각자 또는 누구든)는 원문상 불명확
@@ -5093,7 +5069,7 @@ def A82.N3 : NormB (Entity) :=
     --| 주체: 자격취소 (x 가 y 의 자격을 취소한다)
     subject := fun w x => («자격취소/1» w x)
     --| 조건: 자격취소후기간 (x 의 자격취소일부터 y 기간이 지나지 아니함)
-    cond := fun w x => (∃ auto41 : Entity, ((«1년» w auto41) ∧ («자격취소후기간» w x auto41)))
+    cond := fun w x => (∃ auto41 : Entity, ((Quantity.denotes w auto41 (.period { years := 1 })) ∧ («자격취소후기간» w x auto41)))
     --| 행위: 응시자격 (x 가 y 전형시험에 응시하거나 자격을 취득하는 것), 자격취득 (x 가 y 의 자격을 취득함), 농산물검사관 (x 는 농산물검사관)
     act := fun w x => ((∃ auto42 : Entity, ((«전형시험» w auto42) ∧ («응시자격» w x auto42))) ∨ (∃ auto43 : Entity, ((«농산물검사관» w auto43) ∧ («자격취득» w x auto43)))) }
 
@@ -5188,7 +5164,7 @@ def A84.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 농산물검사관 (x 는 농산물검사관)
     subject := fun w (x, k, i, e) => («농산물검사관» w x)
     --| 조건: 제79조검사 (e 는 x 가 제79조제1항에 따라 수행한 검사), 농산물 (x 는 농산물)
-    cond := fun w (x, k, i, e) => (∃ k : Entity, ((«제79조검사» w k x) ∧ («농산물» w i)))
+    cond := fun w (x, k, i, e) => (∃ k : Entity, ((«□검사» (.ref "L001978.A79") w k x) ∧ («농산물» w i)))
     --| 행위: 검사결과표시 (e 는 x 가 농산물의 포장·용기·꼬리표에 검사날짜·등급 등 검사 결과를 표시하는 사건), 검사날짜등급 (x 는 검사날짜·등급 등 검사 결과), 부령표시방법
     act := fun w (x, k, i, e) => (∃ e : Entity, ((«검사결과표시» w e x) ∧ Sym.«대상» w e i ∧ (∃ auto50 : Entity, ((«검사날짜등급» w auto50) ∧ Sym.«내용» w e auto50)) ∧ («부령표시방법» w e x)))
     --| 대체 이행: 검사받은자 (y 는 사건 k 의 검사를 받은 자), 검사증명서발급 (e 는 x 가 검사를 받은 자에게 검사증명서를 발급하는 사건), 검사증명서 (x 는 검사증명서)
@@ -5254,7 +5230,7 @@ def A85.N5 : NormB (Entity × Entity × Entity) :=
     --| 행위: 표시교체 (사건 e 로 검사결과 표시를 교체함), 검사결과표시 (e 는 x 가 농산물의 포장·용기·꼬리표에 검사날짜·등급 등 검사 결과를 표시하는 사건), 검사증명서재발급 (사건 e 로 검사증명서를 새로 발급함), 검사증명서 (x 는 검사증명서)
     act := fun w (d, k, e) => ((∃ e : Entity, ((«표시교체» w e d) ∧ (∃ auto55 : Entity, ((«검사결과표시/1» w auto55) ∧ Sym.«대상» w e auto55)))) ∨ (∃ e2 : Entity, ((«검사증명서재발급» w e2 d) ∧ (∃ auto56 : Entity, ((«검사증명서» w auto56) ∧ Sym.«대상» w e2 auto56)))))
     --| 대체 이행: 제84조준용, 검사결과표시 (e 는 x 가 농산물의 포장·용기·꼬리표에 검사날짜·등급 등 검사 결과를 표시하는 사건)
-    alt := fun w (d, k, e) => (∃ auto57 : Entity, ((«검사결과표시/1» w auto57) ∧ («제84조준용» w d k auto57))) }
+    alt := fun w (d, k, e) => (∃ auto57 : Entity, ((«검사결과표시/1» w auto57) ∧ («□준용» (.ref "L001978.A84") w d k auto57))) }
 
 --| 농수산물 품질관리법 · L001978.A86 · 규범 N1 (constitutive)
 --| 효력 상실은 행위자 없는 자동 효과. 제1호는 시행규칙 위임 기간에, 제2호는 제84조 표시 상태에 의존
@@ -5367,7 +5343,7 @@ def A91.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, a, e) => («사람» w x)
     --| 조건: 자격취소후1년미경과 (x 는 제92조에 따라 수산물검사관 자격이 취소된 날부터 1년이 지나지 아니함)
-    cond := fun w (x, a, e) => («자격취소후1년미경과» w x)
+    cond := fun w (x, a, e) => («자격취소후□미경과» (.period { years := 1 }) w x)
     --| 행위: 응시 (사건 e 는 x 가 전형시험에 응시하는 행위), 자격취득 (x 가 y 의 자격을 취득함)
     act := fun w (x, a, e) => ((«응시» w e x) ∨ («자격취득» w e x)) }
 
@@ -5463,7 +5439,7 @@ def A96.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, d, e) => («검사결과불복자» w x)
     --| 조건: 검사결과 (x 에 대해 제88조에 따른 검사 결과 y), 통지받음 (x 가 검사 결과를 통지받음 (a 는 통지 사건))
-    cond := fun w (x, d, e) => ((«검사결과» w x d) ∧ (∃ a : Entity, ((«통지받음» w a x) ∧ («14일이내» w a e))))
+    cond := fun w (x, d, e) => ((«검사결과» w x d) ∧ (∃ a : Entity, ((«통지받음» w a x) ∧ (Quantity.span .le ({ days := 14 }) w a e))))
     --| 행위: 재검사신청 (x 는 y 의 재검사를 신청하는 자), 해양수산부장관 (x 는 해양수산부장관)
     act := fun w (x, d, e) => (∃ e : Entity, ((«재검사신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ auto61 : Entity, ((«해양수산부장관» w auto61) ∧ Sym.«상대방» w e auto61)))) }
 
@@ -5513,7 +5489,7 @@ def A97.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, i, k) => («해양수산부장관» w x)
     --| 조건: 검사판정취소가능 (x 의 검사판정을 취소할 수 있는 사유가 있다), 제1호해당 (x 가 제1호에 해당한다)
-    cond := fun w (x, i, k) => ((«수산물또는수산가공품» w i) ∧ («검사또는재검사» w k i) ∧ ((«검사판정취소가능» w i) ∨ («제1호해당» w i)))
+    cond := fun w (x, i, k) => ((«수산물또는수산가공품» w i) ∧ («검사또는재검사» w k i) ∧ ((«검사판정취소가능» w i) ∨ («□해당» (.ref "L001978.A97.I1") w i)))
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, i, k) => (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: -
@@ -5818,9 +5794,9 @@ def A107.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 처분받음 (x 가 처분 y 를 받음)
     subject := fun w (x, i, d) => («처분받음» w x i)
     --| 조건: 처분받음 (x 가 처분 y 를 받음)
-    cond := fun w (x, i, d) => ((«처분받음» w x i) ∧ (∃ auto62 : Entity, ((«2년» w auto62) ∧ («처분후경과» w d auto62))))
+    cond := fun w (x, i, d) => ((«처분받음» w x i) ∧ (∃ auto62 : Entity, ((Quantity.denotes w auto62 (.period { years := 2 })) ∧ («처분후경과» w d auto62))))
     --| 행위: 응시제한 (x 가 기간 y 동안 자격시험에 응시하지 못함)
-    act := fun w (x, i, d) => (∃ auto63 : Entity, ((«2년» w auto63) ∧ («응시제한» w x auto63))) }
+    act := fun w (x, i, d) => (∃ auto63 : Entity, ((Quantity.denotes w auto63 (.period { years := 2 })) ∧ («응시제한» w x auto63))) }
 
 --| 농수산물 품질관리법 · L001978.A107_2.P1 · 규범 N1 (obligation)
 --| 주체는 농림축산식품부령 또는 해양수산부령으로 정하는 자로 한정됨; 해당 범위는 위임 규정에 의존
@@ -5890,7 +5866,7 @@ def A109.N1 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관), 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, y) => ((«농림축산식품부장관» w x) ∨ («해양수산부장관» w x))
     --| 조건: 자격취득 (x 가 y 의 자격을 취득함), 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 거짓부정방법 (e 가 거짓 또는 부정한 방법에 의함), 제108조제2항위반 (x 가 제108조제2항을 위반함), 제108조제3항위반 (x 가 제108조제3항을 위반함)
-    cond := fun w (x, y) => (∃ z : Entity, ((«자격취득» w z y) ∧ («사람» w z) ∧ ((«거짓부정방법» w y) ∨ («제108조제2항위반» w z) ∨ («제108조제3항위반» w z))))
+    cond := fun w (x, y) => (∃ z : Entity, ((«자격취득» w z y) ∧ («사람» w z) ∧ ((«거짓부정방법» w y) ∨ («□위반» (.ref "L001978.A108.P2") w z) ∨ («□위반» (.ref "L001978.A108.P3") w z))))
     --| 행위: 자격취소 (x 가 y 의 자격을 취소한다)
     act := fun w (x, y) => («자격취소/1» w y) }
 
@@ -6059,7 +6035,7 @@ def A121.N1 : NormB (Entity × Entity) :=
     --| 주체: 과실행위 (x 가 과실로 제118조의 죄를 저지른 행위 (사건 e 의 주체 x))
     subject := fun w (x, e) => («과실행위» w x)
     --| 조건: 과실 (x 는 행위 y 에서 주의의무를 게을리하였다 (과실). 형법 제14조와 같은 기호), 제118조죄 (사건 e 는 x 가 저지른 제118조의 죄에 해당하는 행위)
-    cond := fun w (x, e) => ((«과실» w e x) ∧ («제118조죄» w e x))
+    cond := fun w (x, e) => ((«과실» w e x) ∧ («□죄» (.ref "L001978.A118") w e x))
     --| 행위: -
     act := fun w (x, e) => True }
 
@@ -6095,7 +6071,8 @@ def A117.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A57.N1 w (x, i, k, a)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 농수산물 품질관리법 · L001978.A117.I2 · 형벌 (필수, 법원)
 def A117.I2 : SanctionB :=
@@ -6105,7 +6082,8 @@ def A117.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A57.N2 w (x, i, k, a)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 농수산물 품질관리법 · L001978.A117.I3 · 형벌 (필수, 법원)
 def A117.I3 : SanctionB :=
@@ -6115,7 +6093,8 @@ def A117.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A57.N3 w (x, i, k, a)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 농수산물 품질관리법 · L001978.A118 · 형벌 (필수, 법원)
 def A118 : SanctionB :=
@@ -6125,7 +6104,8 @@ def A118 : SanctionB :=
     --| 부과 요건: 위반오염배출 (개체 x 가 사건 e 로 제73조제1항제1호 또는 제2호에 해당하는 행위를 하였다)
     trigger := fun w x => (∃ e : Entity, («위반오염배출» w x e))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 농수산물 품질관리법 · L001978 · 형벌 (필수, 법원)
 def A119 : SanctionB :=
@@ -6143,7 +6123,7 @@ def A121.P1 : SanctionB :=
     --| 주체: 과실행위 (x 가 과실로 제118조의 죄를 저지른 행위 (사건 e 의 주체 x))
     subject := fun w x => («과실행위» w x)
     --| 부과 요건: 과실 (x 는 행위 y 에서 주의의무를 게을리하였다 (과실). 형법 제14조와 같은 기호), 제118조죄 (사건 e 는 x 가 저지른 제118조의 죄에 해당하는 행위)
-    trigger := fun w x => (∃ e : Entity, ((«과실» w e x) ∧ («제118조죄» w e x)))
+    trigger := fun w x => (∃ e : Entity, ((«과실» w e x) ∧ («□죄» (.ref "L001978.A118") w e x)))
     capOk := fun w x m => (True → m ≤ 0)
     violates := [] }
 

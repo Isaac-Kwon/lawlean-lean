@@ -13,7 +13,6 @@ opaque «관계중앙행정기관장» : World → Entity → Prop
 opaque «국제회의복합지구국제회의시설지역» : World → Entity → Prop
 opaque «국제회의산업육성» : World → Entity → Prop
 opaque «국제회의업무추진» : World → Entity → Prop
-opaque «기간15일이내» : World → Entity → Entity → Prop
 opaque «비용» : World → Entity → Prop
 opaque «사업시행기관추진/1» : World → Entity → Prop
 opaque «사업지원/3» : World → Entity → Entity → Entity → Prop
@@ -284,8 +283,6 @@ opaque «기반조성사업» : World → Entity → Prop
 opaque «복합지구육성사업» : World → Entity → Prop
 
 opaque «집적시설지원사업» : World → Entity → Prop
-
-opaque «제10조제13조사업» : World → Entity → Prop
 
 opaque «지원받으려는자» : World → Entity → Prop
 
@@ -755,7 +752,7 @@ def A17.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 협의요청 (사건 e 에서 행정기관 장 x 가 협의를 요청받음)
     cond := fun w (x, a, e) => («협의요청/3» w e x a)
     --| 행위: 의견제출 (사건 e 에서 의견을 제출함), 요청일 (사건 e 는 a 에 관한 요청을 받은 날)
-    act := fun w (x, a, e) => (∃ e2 c : Entity, ((«의견제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ («요청일» w e a) ∧ («기간15일이내» w e2 e))) }
+    act := fun w (x, a, e) => (∃ e2 c : Entity, ((«의견제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ («요청일» w e a) ∧ (Quantity.span .le ({ days := 15 }) w e2 e))) }
 
 --| 국제회의산업 육성에 관한 법률 · L000080.A17.P4 · 규범 N4 (declaration)
 def A17.N4 : NormB (Entity × Entity) :=

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000308
 open Lawlean Lawlean.Sym
 
-opaque «2주/1» : World → Entity → Prop
 opaque «계속중» : World → Entity → Prop
 opaque «고려» : World → Entity → Entity → Prop
 opaque «고의우려인식» : World → Entity → Prop
@@ -69,11 +68,6 @@ opaque «전문성있음» : World → Entity → Prop
 opaque «전자문서» : World → Entity → Prop
 opaque «정» : World → Entity → Entity → Prop
 opaque «정당권원없는자» : World → Entity → Prop
-opaque «제10조» : World → Entity → Prop
-opaque «제12조» : World → Entity → Prop
-opaque «제18조제1항» : World → Entity → Prop
-opaque «제2조내지제6조제18조4항» : World → Entity → Prop
-opaque «제2조제1호라목바목_등» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
@@ -84,7 +78,6 @@ opaque «지식재산처장지정기관» : World → Entity → Prop
 opaque «지원업무/2» : World → Entity → Entity → Prop
 opaque «지정/2» : World → Entity → Entity → Prop
 opaque «지정취소/1» : World → Entity → Prop
-opaque «지정취소된날부터3개월이내» : World → Entity → Prop
 opaque «징수» : World → Entity → Prop
 opaque «청문실시/1» : World → Entity → Prop
 opaque «초과» : World → Entity → Entity → Prop
@@ -95,6 +88,23 @@ opaque «침해행위/1» : World → Entity → Prop
 opaque «타인» : World → Entity → Prop
 opaque «포상금지급/1» : World → Entity → Prop
 opaque «포함» : World → Entity → Entity → Prop
+
+opaque «□내지□□» : Quantity.Value → Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□바목_등» : Quantity.Value → World → Entity → Prop
+opaque «□시정명령불이행» : Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□위반행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□조사» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «□죄미수» : Quantity.Value → World → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Prop
+opaque «지정취소된날부터□» : Quantity.Value → World → Entity → Prop
+
+opaque «제2조가목자격» : World → Entity → Prop
+
+opaque «제2조나목자격» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -137,8 +147,6 @@ opaque «관계중앙행정기관장» : World → Entity → Prop
 opaque «자료제출요청» : World → Entity → Entity → Prop
 
 opaque «자료제출» : World → Entity → Entity → Prop
-
-opaque «5년마다» : World → Entity → Prop
 
 opaque «협의» : World → Entity → Entity → Prop
 
@@ -240,10 +248,6 @@ opaque «타인상품표지» : World → Entity → Entity → Prop
 
 opaque «타인영업표지» : World → Entity → Entity → Prop
 
-opaque «제2조가목자격» : World → Entity → Prop
-
-opaque «제2조나목자격» : World → Entity → Prop
-
 opaque «법원» : World → Entity → Prop
 
 opaque «물건» : World → Entity → Prop
@@ -280,8 +284,6 @@ opaque «고의» : World → Entity → Entity → Prop
 
 opaque «영업상이익» : World → Entity → Entity → Prop
 
-opaque «제3조의2위반» : World → Entity → Prop
-
 opaque «손해입힘» : World → Entity → Entity → Prop
 
 opaque «손해배상병행» : World → Entity → Entity → Prop
@@ -317,8 +319,6 @@ def «조사절차».delegated : Delegated Unit :=
 opaque «자료열람요구» : World → Entity → Entity → Prop
 
 opaque «관련자료» : World → Entity → Entity → Prop
-
-opaque «제7조조사» : World → Entity → Prop
 
 opaque «조사당사자» : World → Entity → Entity → Prop
 
@@ -357,8 +357,6 @@ def «절차방법».delegated : Delegated Unit :=
 opaque «시정권고이행하지아니한다» : World → Entity → Entity → Prop
 
 opaque «요청» : World → Entity → Entity → Prop
-
-opaque «제3항준용» : World → Entity → Prop
 
 opaque «당사자» : World → Entity → Entity → Prop
 
@@ -638,8 +636,6 @@ opaque «제3자신청당사자» : World → Entity → Entity → Prop
 
 opaque «동의» : World → Entity → Entity → Prop
 
-opaque «2주» : World → Prop
-
 opaque «비밀유지명령신청» : World → Entity → Entity → Prop
 
 opaque «신청재판확정» : World → Entity → Entity → Prop
@@ -738,10 +734,6 @@ def «산업재산권업무관련법인».delegated : Delegated Unit :=
 
 opaque «위탁업무» : World → Entity → Entity → Prop
 
-opaque «제7조업무» : World → Entity → Prop
-
-opaque «제8조업무» : World → Entity → Prop
-
 opaque «비용지원» : World → Entity → Entity → Prop
 
 opaque «비용» : World → Entity → Prop
@@ -750,10 +742,6 @@ opaque «지원업무» : World → Entity → Prop
 
 opaque «미수범» : World → Entity → Prop
 
-opaque «제18조1항죄미수» : World → Entity → Prop
-
-opaque «제18조2항죄미수» : World → Entity → Prop
-
 opaque «처벌» : World → Entity → Prop
 
 opaque «예비» : World → Entity → Prop
@@ -761,10 +749,6 @@ opaque «예비» : World → Entity → Prop
 opaque «음모» : World → Entity → Prop
 
 opaque «목적예비음모» : World → Entity → Prop
-
-opaque «제18조1항죄» : World → Entity → Prop
-
-opaque «제18조2항죄» : World → Entity → Prop
 
 opaque «몰수» : World → Entity → Prop
 
@@ -780,8 +764,6 @@ opaque «공소시효완성기간» : World → Entity → Entity → Prop
 
 opaque «행위자적용특례» : World → Entity → Prop
 
-opaque «제18조위반행위» : World → Entity → Entity → Prop
-
 opaque «기피» : World → Entity → Entity → Prop
 
 opaque «과태료» : World → Entity → Prop
@@ -789,8 +771,6 @@ opaque «과태료» : World → Entity → Prop
 opaque «관계공무원조사수거거부방해기피» : World → Entity → Prop
 
 opaque «정당한사유없이시정명령불이행» : World → Entity → Prop
-
-opaque «제9조의4제5항시정명령불이행» : World → Entity → Prop
 
 opaque «과태료부과징수» : World → Entity → Entity → Prop
 
@@ -830,7 +810,7 @@ def A2_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지식재산처장 (x 는 지식재산처장)
     subject := fun w (x, e, c) => («지식재산처장» w x)
     --| 조건: 5년마다 (주기 5년 (시점 e)), 기본계획 (x 는 기본계획 (지식재산처장이 수립하는 계획, 정의어))
-    cond := fun w (x, e, c) => ((«5년마다» w e) ∧ («기본계획» w c))
+    cond := fun w (x, e, c) => ((«□마다» (.period { years := 5 }) w e) ∧ («기본계획» w c))
     --| 행위: 기본계획수립 (사건 e 로 x 가 기본계획 c 를 세움), 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장), 협의 (사건 e 에서 x 가 y 와 협의함)
     act := fun w (x, e, c) => ((«기본계획수립» w e c) ∧ Sym.«행위자» w e x ∧ (∃ y : Entity, ((«관계중앙행정기관장» w y) ∧ («협의» w e y)))) }
 
@@ -1161,7 +1141,7 @@ def A4.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 안날 (사람 x 가 사건 y 및 행위자 z 를 안 시점 a)
     cond := fun w (x, y, a) => ((«계속중» w x) ∧ (∃ a : Entity, («안날» w y x a)))
     --| 행위: 청구권소멸 (청구권 c 가 사람 x 에 대하여 소멸한다), 3년경과 (시점 a 로부터 3년이 경과하였다)
-    act := fun w (x, y, a) => (∃ c : Entity, ((«청구권소멸» w c y) ∧ (Sym.timely "3년간 행사하지 아니하면" "L000308.A4.P3" w a a))) }
+    act := fun w (x, y, a) => (∃ c : Entity, ((«청구권소멸» w c y) ∧ (Quantity.span .ge ({ years := 3 }) w a a))) }
 
 --| 부정경쟁방지 및 영업비밀보호에 관한 법률 · L000308.A4.P3 · 규범 N7 (declaration)
 --| 시작일부터 10년 경과 시 소멸, 제6호와 같음
@@ -1171,7 +1151,7 @@ def A4.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, y, a) => («사람» w y)
     --| 조건: 10년경과 (부정경쟁행위 시작 시점 a 로부터 10년이 경과하였다)
-    cond := fun w (x, y, a) => ((«계속중» w x) ∧ (Sym.timely "10년이 지난 때" "L000308.A4.P3" w a x))
+    cond := fun w (x, y, a) => ((«계속중» w x) ∧ (Quantity.span .ge ({ years := 10 }) w a x))
     --| 행위: 청구권소멸 (청구권 c 가 사람 x 에 대하여 소멸한다)
     act := fun w (x, y, a) => (∃ c : Entity, («청구권소멸» w c y)) }
 
@@ -1183,7 +1163,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => (x = x)
     --| 조건: 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐)), 고의 (x 는 행위 y 의 결과를 인식·의욕하였다 (고의). 형법 제13조와 같은 기호), 과실 (x 는 행위 y 에서 주의의무를 게을리하였다 (과실). 형법 제14조와 같은 기호), 제3조의2위반 (행위 x 가 제3조의2제1항 또는 제2항을 위반함), 손해입힘 (행위 y 로 x 가 손해를 입힘)
-    cond := fun w (x, y) => ((«행위» w y) ∧ ((«고의» w x y) ∨ («과실» w x y) ∨ («제3조의2위반» w y)) ∧ («손해입힘» w x y))
+    cond := fun w (x, y) => ((«행위» w y) ∧ ((«고의» w x y) ∨ («과실» w x y) ∨ («□위반» (.ref "L000308.A3_2") w y)) ∧ («손해입힘» w x y))
     --| 행위: -
     act := fun w (x, y) => («배상책임» w x y) }
 
@@ -1195,7 +1175,7 @@ def A6.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, y, i, c) => («법원» w x)
     --| 조건: 부정경쟁행위 (x 는 부정경쟁행위), 신용실추 (행위 y 가 영업비밀 보유자의 영업상 신용을 실추시킴), 제3조의2위반 (행위 x 가 제3조의2제1항 또는 제2항을 위반함), 영업상이익침해 (행위 x 가 사람 y 의 영업상 이익을 침해한다), 청구함 (x 는 사건 y 에서 영업비밀 보유자의 청구를 함)
-    cond := fun w (x, y, i, c) => (∃ e : Entity, ((∃ e : Entity, ((«부정경쟁행위» w i) ∧ Sym.«행위자» w e y ∧ («신용실추» w i y))) ∨ ((∃ e : Entity, ((«제3조의2위반» w i) ∧ Sym.«행위자» w e y ∧ («신용실추» w i y))) ∧ («영업상이익침해» w i y) ∧ («청구함» w e y))))
+    cond := fun w (x, y, i, c) => (∃ e : Entity, ((∃ e : Entity, ((«부정경쟁행위» w i) ∧ Sym.«행위자» w e y ∧ («신용실추» w i y))) ∨ ((∃ e : Entity, ((«□위반» (.ref "L000308.A3_2") w i) ∧ Sym.«행위자» w e y ∧ («신용실추» w i y))) ∧ («영업상이익침해» w i y) ∧ («청구함» w e y))))
     --| 행위: 신용회복조치명령 (c 는 사건 k 에서 법원이 명한 영업상 신용 회복 조치), 신용회복필요 (필요한 조치), 손해배상갈음 (c 는 제11조 손해배상을 갈음하는 조치임), 손해배상병행 (c 는 손해배상과 함께 명하는 조치이다)
     act := fun w (x, y, i, c) => (∃ e c : Entity, ((«신용회복조치명령» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (OT.evaluative "필요한 조치" "L000308.A12" w c) ∧ ((«손해배상갈음» w c y) ∨ («손해배상병행» w c y)))) }
 
@@ -1263,7 +1243,7 @@ def A7_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 조사당사자 (x 는 조사 j 의 양 당사자 또는 대리인 등 대통령령으로 정하는 자)
     subject := fun w (x, j, e, c) => («조사당사자» w x j)
     --| 조건: 제7조조사 (j 는 부정경쟁행위 등에 관한 제7조 조사), 관련자료 (c 는 조사 j 와 관련된 자료)
-    cond := fun w (x, j, e, c) => ((«제7조조사» w j) ∧ («관련자료» w c j))
+    cond := fun w (x, j, e, c) => ((«□조사» (.ref "L000308.A7") w j) ∧ («관련자료» w c j))
     --| 행위: 자료열람요구 (사건 e 에서 자료 c 의 열람 또는 복사를 요구함)
     act := fun w (x, j, e, c) => (∃ e : Entity, ((«자료열람요구» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -1340,7 +1320,7 @@ def A8.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제3항준용 (x 는 제3항 (절차·방법 규정)을 준용받는 행위), 절차방법
-    act := fun w x => (∃ auto2 : Entity, ((«절차방법» w auto2) ∧ («제3항준용» w auto2))) }
+    act := fun w x => (∃ auto2 : Entity, ((«절차방법» w auto2) ∧ («□준용» (.ref "L000308.A8.P3") w auto2))) }
 
 --| 부정경쟁방지 및 영업비밀보호에 관한 법률 · L000308.A8.P5 · 규범 N7 (permission)
 def A8.N7 : NormB (Entity × Entity × Entity) :=
@@ -1481,7 +1461,7 @@ def A9_4.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 원본증명기관 (x 는 지식재산처장의 지정을 받은 원본증명기관)
     subject := fun w (x, y, k) => («원본증명기관» w x)
     --| 조건: 지정취소 (사건 e 는 개체 x 의 지정 취소), 기록 (x 는 원본증명업무에 관한 기록 (전자지문 등록 기록 포함))
-    cond := fun w (x, y, k) => (∃ c : Entity, ((«지정취소» w k x) ∧ («기록» w c) ∧ («지정취소된날부터3개월이내» w k)))
+    cond := fun w (x, y, k) => (∃ c : Entity, ((«지정취소» w k x) ∧ («기록» w c) ∧ («지정취소된날부터□» (.bound .le (.period { months := 3 })) w k)))
     --| 행위: 인계 (사건 e 는 x 가 y 에게 기록 c 를 인계함)
     act := fun w (x, y, k) => (∃ c : Entity, (∃ e : Entity, ((«인계/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («지식재산처장지정기관» w y))))
     --| 면제: 지식재산처장 (x 는 지식재산처장), 지체없이 (사건 a 로부터 사건 e 까지 지체 없이), 인수거부등 (x 는 인수 거부 등 기록을 인계할 수 없는 부득이한 사유)
@@ -1583,7 +1563,7 @@ def A10.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 금지예방청구권 (x 가 y 에 대해 금지 또는 예방을 청구할 수 있는 권리), 침해행위계속 (e 는 행위자 y 의 계속되는 영업비밀 침해행위), 침해인지 (x 가 침해로 영업상 이익이 침해되거나 우려됨 및 침해행위자 y 를 안 사건 a)
     cond := fun w (x, y, e, a) => ((«금지예방청구권» w x y) ∧ («침해행위계속» w e y) ∧ («침해인지/3» w a x y))
     --| 행위: 시효소멸 (권리 x 가 시효로 소멸함), 금지예방청구권 (x 가 y 에 대해 금지 또는 예방을 청구할 수 있는 권리), 행사 (b 는 x 가 y 에 대한 금지예방청구권을 행사하는 사건), 3년경과 (시점 a 로부터 3년이 경과하였다)
-    act := fun w (x, y, e, a) => (((«시효소멸» w y) ∧ («금지예방청구권» w x y)) ↔ ¬ (∃ b : Entity, ((«행사» w b x y) ∧ (Sym.timely "3년간 행사하지 아니하면" "L000308.A4.P3" w a b)))) }
+    act := fun w (x, y, e, a) => (((«시효소멸» w y) ∧ («금지예방청구권» w x y)) ↔ ¬ (∃ b : Entity, ((«행사» w b x y) ∧ (Quantity.span .ge ({ years := 3 }) w a b)))) }
 
 --| 부정경쟁방지 및 영업비밀보호에 관한 법률 · L000308.A10.P2 · 규범 N2 (declaration)
 --| '또한 같다'는 N1 과 같은 소멸 효과를 침해행위 시작일 기준 10년으로 추가; 인지 여부와 무관하게 적용
@@ -1595,7 +1575,7 @@ def A10.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 금지예방청구권 (x 가 y 에 대해 금지 또는 예방을 청구할 수 있는 권리), 침해행위계속 (e 는 행위자 y 의 계속되는 영업비밀 침해행위), 시작 (사건 e 의 시작)
     cond := fun w (x, y, e, b) => ((«금지예방청구권» w x y) ∧ («침해행위계속» w e y) ∧ («시작» w e y))
     --| 행위: 시효소멸 (권리 x 가 시효로 소멸함), 금지예방청구권 (x 가 y 에 대해 금지 또는 예방을 청구할 수 있는 권리), 10년경과 (부정경쟁행위 시작 시점 a 로부터 10년이 경과하였다)
-    act := fun w (x, y, e, b) => (((«시효소멸» w y) ∧ («금지예방청구권» w x y)) ↔ (Sym.timely "10년이 지난 때" "L000308.A4.P3" w e b)) }
+    act := fun w (x, y, e, b) => (((«시효소멸» w y) ∧ («금지예방청구권» w x y)) ↔ (Quantity.span .ge ({ years := 10 }) w e b)) }
 
 --| 부정경쟁방지 및 영업비밀보호에 관한 법률 · L000308.A12 · 규범 N1 (power)
 --| 명할 수 있다 — 법원의 재량; 손해배상 갈음 또는 병과 선택
@@ -1619,7 +1599,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 영업비밀 (x 는 영업비밀), 허용범위 (사건 e 가 거래에 의하여 허용된 범위 안에 있다), 사용 (x 가 영업비밀 i 를 사용하는 행위 e), 공개 (x 가 영업비밀 i 를 공개하는 행위 e)
     cond := fun w (x, e, i) => ((«영업비밀» w i) ∧ (Sym.evaluative2 "거래에 의하여 허용된 범위" "L000308.A13.P1" w e x) ∧ ((«사용/3» w e x i) ∨ («공개/3» w e x i)))
     --| 행위: 적용배제 (사건 e 에 제10조부터 제12조까지의 규정을 적용하지 않는다)
-    act := fun w (x, e, i) => ((∃ auto9 : Entity, ((«제10조» w auto9) ∧ («적용배제» w e auto9))) ∧ (∃ auto10 : Entity, ((«제12조» w auto10) ∧ («적용배제» w e auto10)))) }
+    act := fun w (x, e, i) => ((∃ auto9 : Entity, ((Quantity.denotes w auto9 (.ref "L000308.A10")) ∧ («적용배제» w e auto9))) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.ref "L000308.A12")) ∧ («적용배제» w e auto10)))) }
 
 --| 부정경쟁방지 및 영업비밀보호에 관한 법률 · L000308.A14_2.P1 · 규범 N1 (permission)
 --| 제1항 본문은 '할 수 있다' 허용 규범으로, 금액 합계 산정식은 vocab 기호로 대체
@@ -1823,7 +1803,7 @@ def A14_6.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법원사무관등 (x 는 법원사무관·법원주사·법원주사보·법원서기)
     subject := fun w (x, y, k, e) => («법원사무관등» w x)
     --| 조건: 열람등청구 (e 는 소송 k 의 비밀 기재 부분 열람 등 청구 행위), 열람등청구자 (x 는 소송 y 에서 비밀유지명령을 받지 아니한 채 열람 등 청구절차를 밟은 자), 2주 (청구가 있었던 날부터 2주일의 기한)
-    cond := fun w (x, y, k, e) => ((«열람등청구» w e k) ∧ («열람등청구자» w y k) ∧ («2주/1» w e))
+    cond := fun w (x, y, k, e) => ((«열람등청구» w e k) ∧ («열람등청구자» w y k) ∧ (Quantity.denotes w e (.period { weeks := 2 })))
     --| 행위: 열람등하게함 (사건 e: 법원사무관등 x 가 청구자 y 에게 비밀 기재 부분 열람 등을 하게 함)
     act := fun w (x, y, k, e) => (∃ f : Entity, ((«열람등하게함/3» w f x y) ∧ Sym.«대상» w f k))
     --| 면제: 비밀유지명령신청 (사건 e: 청구자 x 에 대한 비밀유지명령신청이 행하여짐), 신청재판확정 (사건 e: 그 신청에 대한 재판이 확정됨)
@@ -1953,7 +1933,7 @@ def A15.N1 : NormB (Entity × Entity) :=
     --| 주체: 특별법 (x 는 이 조의 특별법 목록에 드는 법률)
     subject := fun w (x, y) => («특별법» w x)
     --| 조건: 다른규정존재 (법률 x 에 조문 y 와 다른 규정이 있다)
-    cond := fun w (x, y) => (∃ y : Entity, ((«제2조내지제6조제18조4항» w y) ∧ («다른규정존재» w x y)))
+    cond := fun w (x, y) => (∃ y : Entity, ((«□내지□□» (.ref "L000308.A2") (.ref "L000308.A6") (.ref "L000308.A18.P4") w y) ∧ («다른규정존재» w x y)))
     --| 행위: 따르다 (x 는 y 에 따른다 (법률 관계의 우선 적용))
     act := fun w (x, y) => («따르다» w x y) }
 
@@ -1965,7 +1945,7 @@ def A15.N2 : NormB (Entity × Entity) :=
     --| 주체: 특별법 (x 는 이 조의 특별법 목록에 드는 법률)
     subject := fun w (x, y) => («특별법» w x)
     --| 조건: 다른규정존재 (법률 x 에 조문 y 와 다른 규정이 있다)
-    cond := fun w (x, y) => (∃ y : Entity, ((«제2조제1호라목바목_등» w y) ∧ («다른규정존재» w x y)))
+    cond := fun w (x, y) => (∃ y : Entity, ((«□바목_등» (.ref "L000308.A2.I1.S4") w y) ∧ («다른규정존재» w x y)))
     --| 행위: 따르다 (x 는 y 에 따른다 (법률 관계의 우선 적용))
     act := fun w (x, y) => («따르다» w x y) }
 
@@ -2017,7 +1997,7 @@ def A17.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지식재산처장 (x 는 지식재산처장), 시도지사 (x 는 시ㆍ도지사 (L000308.A2_2.P4)), 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, y, u) => ((«지식재산처장» w x) ∨ («시도지사» w x) ∨ («시장군수구청장» w x))
     --| 조건: 필요인정 (x 가 e 를 하기 위하여 필요하다고 인정함), 제7조업무 (u 는 제7조에 따른 업무), 제8조업무 (u 는 제8조에 따른 업무), 전문단체 (x 는 제17조제2항에 따라 위탁 또는 지원을 받는 법인이나 단체)
-    cond := fun w (x, y, u) => (∃ e : Entity, ((Sym.evaluative2 "필요하다고 인정하면" "L000308.A9" w e x) ∧ ((«제7조업무» w u) ∨ («제8조업무» w u)) ∧ («전문단체» w y)))
+    cond := fun w (x, y, u) => (∃ e : Entity, ((Sym.evaluative2 "필요하다고 인정하면" "L000308.A9" w e x) ∧ ((«□업무» (.ref "L000308.A7") w u) ∨ («□업무» (.ref "L000308.A8") w u)) ∧ («전문단체» w y)))
     --| 행위: 지원업무 (x 는 제17조제3항에 따른 지원업무에 종사하는 자)
     act := fun w (x, y, u) => (∃ e : Entity, ((«지원업무/2» w e u) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x)) }
 
@@ -2039,9 +2019,9 @@ def A18_2.N1 : NormB (Entity) :=
   { src := "L000308.A18_2"
     kind := .declaration
     --| 주체: 미수범 (x 는 실행에 착수하여 결과가 발생하지 아니한 범죄)
-    subject := fun w x => (∃ b : Entity, ((«제18조제1항» w b) ∧ («미수범» w x)))
+    subject := fun w x => (∃ b : Entity, ((Quantity.denotes w b (.ref "L000308.A18.P1")) ∧ («미수범» w x)))
     --| 조건: 제18조1항죄미수 (x 는 제18조제1항의 죄의 미수범), 제18조2항죄미수 (x 는 제18조제2항의 죄의 미수범)
-    cond := fun w x => ((«제18조1항죄미수» w x) ∨ («제18조2항죄미수» w x))
+    cond := fun w x => ((«□죄미수» (.ref "L000308.A18.P1") w x) ∨ («□죄미수» (.ref "L000308.A18.P2") w x))
     --| 행위: 처벌 (x 는 처벌 대상이다)
     act := fun w x => («처벌» w x) }
 
@@ -2065,7 +2045,7 @@ def A19_2.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (k, x) => («양벌규정법인» w x)
     --| 조건: 행위자적용특례 (x 는 제18조제1항 또는 제2항의 적용을 받는 제19조에 따른 행위자), 제18조위반행위 (사건 e 가 제18조제1항 또는 제2항의 위반행위임)
-    cond := fun w (k, x) => (∃ b : Entity, ((«행위자적용특례» w b) ∧ («제18조위반행위» w k b)))
+    cond := fun w (k, x) => (∃ b : Entity, ((«행위자적용특례» w b) ∧ («□위반행위» (.ref "L000308.A18") w k b)))
     --| 행위: 공소시효완성기간 (c 는 사건 k 의 공소시효 완성에 필요한 기간이 10년임)
     act := fun w (k, x) => («공소시효완성기간» w k x) }
 
@@ -2087,9 +2067,10 @@ def A18_3.P1 : SanctionB :=
     --| 주체: 목적예비음모 (x 는 제18조제1항의 죄를 범할 목적으로 예비 또는 음모한 자)
     subject := fun w x => («목적예비음모» w x)
     --| 부과 요건: 제18조1항죄 (e 는 제18조제1항의 죄(영업비밀 외국 사용 등))
-    trigger := fun w x => (∃ e : Entity, ((«제18조1항죄» w e) ∧ Sym.«행위자» w e x))
+    trigger := fun w x => (∃ e : Entity, ((«□죄» (.ref "L000308.A18.P1") w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 3000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 부정경쟁방지 및 영업비밀보호에 관한 법률 · L000308.A18_3.P2 · 형벌 (필수, 법원)
 def A18_3.P2 : SanctionB :=
@@ -2097,15 +2078,16 @@ def A18_3.P2 : SanctionB :=
     --| 주체: 목적예비음모 (x 는 제18조제1항의 죄를 범할 목적으로 예비 또는 음모한 자)
     subject := fun w x => («목적예비음모» w x)
     --| 부과 요건: 제18조2항죄 (e 는 제18조제2항의 죄(영업비밀 외국 사용 등, 가중 전 단계))
-    trigger := fun w x => (∃ e : Entity, ((«제18조2항죄» w e) ∧ Sym.«행위자» w e x))
+    trigger := fun w x => (∃ e : Entity, ((«□죄» (.ref "L000308.A18.P2") w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 2000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 부정경쟁방지 및 영업비밀보호에 관한 법률 · L000308.A20.P1 · 과태료 (필수, 지식재산처장 또는 시도지사 또는 시장군수구청장)
 def A20.P1 : SanctionB :=
   { src := "L000308.A20.P1", sort := "과태료", imposer := "지식재산처장 또는 시도지사 또는 시장군수구청장", mandatory := true
     --| 주체: 관계공무원조사수거거부방해기피 (x 는 제7조제1항에 따른 관계 공무원의 조사나 수거를 거부·방해 또는 기피한 자), 정당한사유없이시정명령불이행 (x 는 제8조제1항에 따른 시정명령을 정당한 사유 없이 이행하지 아니한 자), 제9조의4제5항시정명령불이행 (x 는 제9조의4제5항을 위반하여 시정명령을 이행하지 아니한 자)
-    subject := fun w x => ((«관계공무원조사수거거부방해기피» w x) ∨ («정당한사유없이시정명령불이행» w x) ∨ («제9조의4제5항시정명령불이행» w x))
+    subject := fun w x => ((«관계공무원조사수거거부방해기피» w x) ∨ («정당한사유없이시정명령불이행» w x) ∨ («□시정명령불이행» (.ref "L000308.A9_4.P5") w x))
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => (True → m ≤ 20000000)

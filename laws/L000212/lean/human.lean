@@ -48,6 +48,13 @@ opaque «행정청» : World → Entity → Prop
 opaque «허가기관장» : World → Entity → Prop
 opaque «허가받음» : World → Entity → Entity → Prop
 
+opaque «□해부» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+
+opaque «제2항행위» : World → Entity → Prop
+
+opaque «제3항행위» : World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
@@ -131,8 +138,6 @@ def «해부자격».delegated : Delegated Unit :=
 opaque «서면» : World → Entity → Entity → Prop
 
 opaque «동의» : World → Entity → Prop
-
-opaque «제2조제3호해부» : World → Entity → Prop
 
 opaque «법률» : World → Entity → Prop
 
@@ -380,10 +385,6 @@ opaque «반대급부목적취득이용» : World → Entity → Entity → Prop
 
 opaque «알선» : World → Entity → Entity → Prop
 
-opaque «제2항행위» : World → Entity → Prop
-
-opaque «제3항행위» : World → Entity → Prop
-
 opaque «범죄» : World → Entity → Prop
 
 opaque «개인정보» : World → Entity → Prop
@@ -564,7 +565,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 동의 (x 는 유족의 동의 (의사표시)), 동의받다 (x 가 사건 e 에서 개인 y 의 동의를 받는다), 유족 (y 는 시체 i 의 유족)
     act := fun w (x, i, y) => (∃ a : Entity, ((«동의» w a) ∧ («동의받다» w a y) ∧ («유족» w y i) ∧ Sym.«행위자» w a y ∧ Sym.«대상» w a i))
     --| 면제: 유언있음 (시체 i 의 해부에 관하여 민법 제1060조 유언이 있음), 본인동의문서 (본인이 자서ㆍ날인한 시체 해부 동의 문서가 있음), 사인조사해부필요 (x 가 시체 i 의 사인 조사를 위해 해부가 특히 필요하다고 인정함), 유족소재불명 (유족이 있는 곳을 알 수 없음), 동의판명대기불가 (대기 시 해부 목적 달성 불가), 제2조제3호해부
-    exempt := fun w (x, i, y) => ((«유언있음» w i) ∨ («본인동의문서» w i) ∨ ((Sym.evaluative2 "사인을 조사하기 위하여 특히 해부가 필요하다고 인정" "L000212.A4.P1.I3" w x i) ∧ («유족소재불명» w i) ∧ (OT.evaluative "유족의 동의 여부가 판명될 때까지 기다려서는 해부의 목적을 달성할 수 없음" "L000212.A4.P1.I3" w i)) ∨ («제2조제3호해부» w x)) }
+    exempt := fun w (x, i, y) => ((«유언있음» w i) ∨ («본인동의문서» w i) ∨ ((Sym.evaluative2 "사인을 조사하기 위하여 특히 해부가 필요하다고 인정" "L000212.A4.P1.I3" w x i) ∧ («유족소재불명» w i) ∧ (OT.evaluative "유족의 동의 여부가 판명될 때까지 기다려서는 해부의 목적을 달성할 수 없음" "L000212.A4.P1.I3" w i)) ∨ («□해부» (.ref "L000212.A2.I3") w x)) }
 
 --| 시체 해부 및 보존 등에 관한 법률 · L000212.A4.P2 · 규범 N2 (obligation)
 --| 제1항 본문의 동의를 대상으로 함; 제1항 면제에 해당하는 경우 적용 대상이 달라질 수 있으나 원문에 명시되지 않음
@@ -989,7 +990,7 @@ def A10.N4 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => True
     --| 조건: 제2항행위 (사건 e 가 제2항의 행위), 제3항행위 (사건 e 가 제3항의 행위)
-    cond := fun w (x, e) => ((«제2항행위» w e) ∨ («제3항행위» w e))
+    cond := fun w (x, e) => ((«□행위» (.ref "L000212.A10.P2") w e) ∨ («□행위» (.ref "L000212.A10.P3") w e))
     --| 행위: 알선 (x 가 행위 e 를 알선함)
     act := fun w (x, e) => («알선» w x e) }
 
@@ -1380,7 +1381,8 @@ def A20.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ k y : Entity, (Sym.NormB.violatedBy A6.N1 w (x, y, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 --| 시체 해부 및 보존 등에 관한 법률 · L000212.A20.I2 · 형벌 (필수, 법원)
 def A20.I2 : SanctionB :=
@@ -1390,7 +1392,8 @@ def A20.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A11.N1 w (x, i, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 --| 시체 해부 및 보존 등에 관한 법률 · L000212.A9_3.P3 · 간주 «제1항의 동의를 받은 것»
 def A9_3.P3 : Deeming :=

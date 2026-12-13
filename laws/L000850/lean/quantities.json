@@ -1,0 +1,138 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 7,
+  "typed_generic": 7
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "등록말소후1년이내",
+   "owner": "A6.N7",
+   "src": "L000850.A6.P6",
+   "status": "typed",
+   "stem": "등록말소후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제4호벌금면제",
+   "owner": "A9.N2",
+   "ref": {
+    "item": 4
+   },
+   "src": "L000850.A9.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임원교체3개월",
+   "owner": "A9.N2",
+   "src": "L000850.A9.P2",
+   "status": "typed",
+   "stem": "임원교체□",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4조제3항적용",
+   "owner": "A24.N1",
+   "src": "L000850.A24",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000850.A4.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조적용",
+   "owner": "A24.N1",
+   "src": "L000850.A24",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000850.A5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제7조적용",
+   "owner": "A24.N1",
+   "src": "L000850.A24",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000850.A7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조적용",
+   "owner": "A24.N1",
+   "src": "L000850.A24",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000850.A8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제16조제2항적용",
+   "owner": "A24.N1",
+   "src": "L000850.A24",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000850.A16.P2"
+    }
+   ]
+  }
+ ]
+}

@@ -22,6 +22,8 @@ opaque Udae1 : World → Entity → Prop
 opaque Ibeop : World → Entity → Prop
 opaque Jeokyong1 : World → Entity → Prop
 
+opaque QSihaengja : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeokseoneon : World → Entity → Prop
 
 opaque Ibaji : World → Entity → Entity → Prop
@@ -131,8 +133,6 @@ opaque Gukgacheoldogongdan : World → Entity → Prop
 opaque Mingantujacheoldogeonseol : World → Entity → Entity → Prop
 
 opaque Gonggonggigwan : World → Entity → Prop
-
-opaque Je1hangsihaengja : World → Entity → Prop
 
 opaque Saeopwiim : World → Entity → Entity → Entity → Prop
 
@@ -514,7 +514,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     kind := .permission
     subject := fun w (x, i, y) => (∃ e : Entity, (∃ b : Entity, ((Guktogyotongbujanggwan w b) ∧ Sym.Actor w e b)))
     cond := fun w (x, i, y) => ((Dalbitcheoldogeonseolsaeop w i) ∧ (Sym.evaluative2 "효율적으로 시행하기 위하여 필요하다고 인정하면" "L014621.A9.P2" w x i) ∧ (Daetongryeongryeongwiimsahang w x i))
-    act := fun w (x, i, y) => (∃ e : Entity, ((Saeopwiim4 w e x i y) ∧ (Gonggonggigwan w y) ∧ ¬ (Je1hangsihaengja w y))) }
+    act := fun w (x, i, y) => (∃ e : Entity, ((Saeopwiim4 w e x i y) ∧ (Gonggonggigwan w y) ∧ ¬ (QSihaengja (.ref "L014621.A9.P1") w y))) }
 
 def A10.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L014621.A10.P1"
@@ -628,7 +628,8 @@ def A19 : SanctionB :=
     subject := fun w x => (∃ k : Entity, ((Myeongryeong w k) ∧ (Myeongryeongwiban w x k) ∧ (Sym.evaluative2 "정당한 사유 없이" "L014621.A19" w x k)))
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A16.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 def A8.P4 : Deeming :=
   { src := "L014621"

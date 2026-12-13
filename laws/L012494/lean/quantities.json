@@ -1,0 +1,105 @@
+{
+ "counts": {
+  "typed": 5,
+  "typed_generic": 4,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항권한",
+   "owner": "A6.N11",
+   "src": "L012494.A6.P6",
+   "status": "typed",
+   "stem": "□권한",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012494.A6.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "직선거리200미터이내",
+   "owner": "A8.N1",
+   "src": "L012494.A8.P1",
+   "status": "typed",
+   "stem": "직선거리□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 200,
+      "t": "amount",
+      "unit": "m"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기한30일이내",
+   "owner": "A8.N3",
+   "src": "L012494.A8.P3",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "요청일이후2일이내",
+   "owner": "A9_2.N5",
+   "src": "L012494.A9_2.P4",
+   "status": "typed",
+   "stem": "요청일이후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 2,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항요청",
+   "owner": "A11.N2",
+   "src": "L012494.A11.P2",
+   "status": "typed",
+   "stem": "□요청",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012494.A11.P1"
+    }
+   ]
+  }
+ ]
+}

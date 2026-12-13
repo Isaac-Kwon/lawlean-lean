@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001755
 open Lawlean Lawlean.Sym
 
-opaque «7일전» : World → Entity → Prop
 opaque «N15'» : World → Entity → Prop
 opaque «N16'» : World → Entity → Prop
 opaque «N19'» : World → Entity → Prop
@@ -129,6 +128,11 @@ opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
+
+opaque «□단위» : Quantity.Value → World → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «□출입검사자» : Quantity.Value → World → Entity → Prop
+opaque «자격취소후□미경과» : Quantity.Value → World → Entity → Prop
 
 opaque «교통안전» : World → Entity → Prop
 
@@ -285,8 +289,6 @@ opaque «지방자치단체조례» : World → Entity → Prop
 opaque «요청받음» : World → Entity → Entity → Prop
 
 opaque «국가교통안전기본계획» : World → Entity → Prop
-
-opaque «5년단위» : World → Entity → Prop
 
 opaque «계획안» : World → Entity → Prop
 
@@ -545,8 +547,6 @@ opaque «관련자료» : World → Entity → Prop
 opaque «관계인» : World → Entity → Prop
 
 opaque «소속공무원» : World → Entity → Prop
-
-opaque «제3항출입검사자» : World → Entity → Prop
 
 opaque «사업장출입검사계획» : World → Entity → Prop
 
@@ -883,8 +883,6 @@ opaque «자격증명서» : World → Entity → Prop
 opaque «실형확정자» : World → Entity → Prop
 
 opaque «집행유예중» : World → Entity → Prop
-
-opaque «자격취소후2년미경과» : World → Entity → Prop
 
 opaque «시험일부면제» : World → Entity → Entity → Prop
 
@@ -1342,7 +1340,7 @@ def «중대사유» : World → Entity → Prop :=
 
 --| 교통안전법 · L001755.A53.P3 · 정의 «자격결격»
 def «자격결격» : World → Entity → Prop :=
-  fun w x => ((«피성년후견인» w x) ∨ («피한정후견인» w x) ∨ («실형확정자» w x) ∨ («집행유예중» w x) ∨ («자격취소후2년미경과» w x))
+  fun w x => ((«피성년후견인» w x) ∨ («피한정후견인» w x) ∨ («실형확정자» w x) ∨ («집행유예중» w x) ∨ («자격취소후□미경과» (.period { years := 2 }) w x))
 
 def «장착의무자» : World → Entity → Prop :=
   fun w x => ((«여객자동차운송사업자» w x) ∨ («화물자동차운송사업자» w x) ∨ («어린이통학버스운영자» w x))
@@ -1609,7 +1607,7 @@ def A15.N1 : NormB (Entity × Entity) :=
     --| 조건: 국가교통안전기본계획 (x 는 국가교통안전기본계획)
     cond := fun w (x, p) => («국가교통안전기본계획» w p)
     --| 행위: 수립 (e 는 개체 y(계획)를 수립하는 사건), 5년단위 (x 는 5년 단위로 수립되는 것)
-    act := fun w (x, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («5년단위» w p))) }
+    act := fun w (x, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («□단위» (.period { years := 5 }) w p))) }
 
 --| 교통안전법 · L001755.A15.P2.I1 · 규범 N2 (obligation)
 def A15.N2 : NormB (Entity × Entity) :=
@@ -2340,7 +2338,7 @@ def A33.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사업장출입검사계획 (사건 a 는 제3항에 따라 사업장을 출입하여 검사하려는 것), 교통수단운영자 (x 는 교통수단운영자)
     cond := fun w (x, y, a, c) => ((«사업장출입검사계획» w a) ∧ Sym.«행위자» w a x ∧ Sym.«상대방» w a y ∧ («교통수단운영자» w y))
     --| 행위: 검사계획 (c 는 검사일시·검사이유·검사내용 등을 포함한 검사계획)
-    act := fun w (x, y, a, c) => (∃ e : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («검사계획/1» w c) ∧ (∃ auto11 : Entity, ((«7일전» w auto11) ∧ («기한» w e auto11)))))
+    act := fun w (x, y, a, c) => (∃ e : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («검사계획/1» w c) ∧ (∃ auto11 : Entity, ((«□전» (.period { days := 7 }) w auto11) ∧ («기한» w e auto11)))))
     --| 면제: 증거인멸등 (x 는 증거인멸 등으로 검사 목적 달성이 불가능한 상황)
     exempt := fun w (x, y, a, c) => (∃ e : Entity, ((«증거인멸등» w x) ∧ («검사일통지» w e)))
     --| 대체 이행: 증거인멸등 (x 는 증거인멸 등으로 검사 목적 달성이 불가능한 상황)
@@ -2351,7 +2349,7 @@ def A33.N7 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001755.A33.P5"
     kind := .obligation
     --| 주체: 제3항출입검사자 (x 는 제3항에 따라 출입·검사를 하는 공무원)
-    subject := fun w (x, y, v, d) => («제3항출입검사자» w x)
+    subject := fun w (x, y, v, d) => («□출입검사자» (.ref "L001755.A33.P3") w x)
     --| 조건: -
     cond := fun w (x, y, v, d) => ((«출입검사» w x) ∧ True)
     --| 행위: 증표 (c 는 권한을 표시하는 증표), 출입문서 (c 는 성명·출입시간·출입목적 등이 표시된 문서)
@@ -2715,7 +2713,7 @@ def A40.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 교통안전진단기관 (x 는 제39조제1항에 따라 등록한 교통안전진단기관)
     subject := fun w (x, e, a, s) => («교통안전진단기관» w x)
     --| 조건: 휴업 (x 가 기간 a 동안 휴업한다), 6개월이상 (계속하여 6개월 이상)
-    cond := fun w (x, e, a, s) => ((«휴업» w x a) ∧ (OT.evaluative "계속하여 6개월 이상" "L001755.A40.P2" w a))
+    cond := fun w (x, e, a, s) => ((«휴업» w x a) ∧ (Quantity.denotes w a (.bound .ge (.period { months := 6 }))))
     --| 행위: 시도지사 (x 는 시ㆍ도지사), 신고 (e 는 신고 행위)
     act := fun w (x, e, a, s) => (∃ s : Entity, ((«시도지사» w s) ∧ («신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e s)) }
 
@@ -2934,7 +2932,7 @@ def A49.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 권고수령 (y 가 사건 e 의 권고를 받았다)
     cond := fun w (y, e, x, a) => («권고수령» w y e)
     --| 행위: 이행계획서 (x 는 이행계획서), 작성 (e 는 개체 y 를 작성하는 사건), 제출 (e 는 계획 y 를 제출하는 사건), 기한30일이내 (30일 이내)
-    act := fun w (y, e, x, a) => (∃ c e2 e3 : Entity, ((«이행계획서» w c) ∧ («작성» w e2 c) ∧ Sym.«행위자» w e2 y ∧ («제출/4» w e3 y x c) ∧ Sym.«행위자» w e3 y ∧ (Sym.timely "30일 이내" "L001755.A49.P3" w a e3))) }
+    act := fun w (y, e, x, a) => (∃ c e2 e3 : Entity, ((«이행계획서» w c) ∧ («작성» w e2 c) ∧ Sym.«행위자» w e2 y ∧ («제출/4» w e3 y x c) ∧ Sym.«행위자» w e3 y ∧ (Quantity.span .le ({ days := 30 }) w a e3))) }
 
 --| 교통안전법 · L001755.A49.P4 · 규범 N6 (obligation)
 def A49.N6 : NormB (Entity × Entity) :=
@@ -2957,7 +2955,7 @@ def A49.N7 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 권고수령 (y 가 사건 e 의 권고를 받았다), 이행필요없음판단 (y 가 권고 e 의 내용을 이행할 필요가 없다고 판단하였다)
     cond := fun w (y, x, e, a) => ((«권고수령» w y e) ∧ («이행필요없음판단» w y e))
     --| 행위: 통보이유 (x 는 권고 내용을 이행할 필요가 없다는 이유), 통보 (e 는 개체 y 를 통보하는 사건), 기한30일이내 (30일 이내)
-    act := fun w (y, x, e, a) => (∃ c e5 : Entity, ((«통보이유» w c) ∧ («통보/4» w e5 y x c) ∧ Sym.«행위자» w e5 y ∧ (Sym.timely "30일 이내" "L001755.A49.P3" w a e5)))
+    act := fun w (y, x, e, a) => (∃ c e5 : Entity, ((«통보이유» w c) ∧ («통보/4» w e5 y x c) ∧ Sym.«행위자» w e5 y ∧ (Quantity.span .le ({ days := 30 }) w a e5)))
     --| 대체 이행: -
     alt := fun w (y, x, e, a) => True }
 

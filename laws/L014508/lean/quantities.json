@@ -1,0 +1,36 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "수립후5년",
+   "owner": "A6.N3",
+   "src": "L014508.A6.P2",
+   "status": "typed",
+   "stem": "수립후□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "undeclared",
+   "name": "N1실시근거",
+   "owner": "A15.N2",
+   "reason": "digits not understood: '1'",
+   "src": "L014508.A15.P2",
+   "status": "unparsed"
+  }
+ ]
+}

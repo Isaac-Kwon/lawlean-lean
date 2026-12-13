@@ -1,6 +1,18 @@
 {
  "entries": [
   {
+   "ident": "QQJunyong",
+   "term": "<<□ㆍ□준용>>"
+  },
+  {
+   "ident": "QGyeolgyeok",
+   "term": "<<□결격>>"
+  },
+  {
+   "ident": "QJunyong",
+   "term": "<<□준용>>"
+  },
+  {
    "ident": "Ganseop",
    "term": "<<간섭>>"
   },
@@ -809,8 +821,8 @@
    "term": "<<부대사업외사업>>"
   },
   {
-   "ident": "Budeukisayujongryohu3ilnaedeungrok",
-   "term": "<<부득이사유종료후3일내등록>>"
+   "ident": "BudeukisayujongryohuQDeungrok",
+   "term": "<<부득이사유종료후□등록>>"
   },
   {
    "ident": "Buryeong",
@@ -1253,8 +1265,8 @@
    "term": "<<신고수리>>"
   },
   {
-   "ident": "Singojugi3nyeon",
-   "term": "<<신고주기3년>>"
+   "ident": "SingojugiQ",
+   "term": "<<신고주기□>>"
   },
   {
    "ident": "Singojinryogigwan",
@@ -1389,16 +1401,16 @@
    "term": "<<위반/1>>"
   },
   {
+   "ident": "WibanQ",
+   "term": "<<위반□>>"
+  },
+  {
+   "ident": "WibanQ4",
+   "term": "<<위반□_4>>"
+  },
+  {
    "ident": "Wibansayu",
    "term": "<<위반사유>>"
-  },
-  {
-   "ident": "Wibanje17joui34",
-   "term": "<<위반제17조의3_4>>"
-  },
-  {
-   "ident": "Wibanje20jo",
-   "term": "<<위반제20조>>"
   },
   {
    "ident": "Wiim",
@@ -1665,52 +1677,8 @@
    "term": "<<정책목표추진방향>>"
   },
   {
-   "ident": "Je14jojunyong",
-   "term": "<<제14조준용>>"
-  },
-  {
    "ident": "Je1hoyogeonchungjok",
    "term": "<<제1호요건충족>>"
-  },
-  {
-   "ident": "Je32joje1hangje1hoJe3hojunyong",
-   "term": "<<제32조제1항제1호ㆍ제3호준용>>"
-  },
-  {
-   "ident": "Je32joje3hangjunyong",
-   "term": "<<제32조제3항준용>>"
-  },
-  {
-   "ident": "Je34jojunyong",
-   "term": "<<제34조준용>>"
-  },
-  {
-   "ident": "Je36joje3hojunyong",
-   "term": "<<제36조제3호준용>>"
-  },
-  {
-   "ident": "Je3ho",
-   "term": "<<제3호>>"
-  },
-  {
-   "ident": "Je5jogyeolgyeok",
-   "term": "<<제5조결격>>"
-  },
-  {
-   "ident": "Je5jojunyong",
-   "term": "<<제5조준용>>"
-  },
-  {
-   "ident": "Je6jojunyong",
-   "term": "<<제6조준용>>"
-  },
-  {
-   "ident": "Je6ho",
-   "term": "<<제6호>>"
-  },
-  {
-   "ident": "Je9joui2junyong",
-   "term": "<<제9조의2준용>>"
   },
   {
    "ident": "Jechulseoryu",
@@ -2295,6 +2263,10 @@
   {
    "ident": "Hyueop3",
    "term": "<<휴업/3>>"
+  },
+  {
+   "ident": "HyueopgiganQ",
+   "term": "<<휴업기간□>>"
   }
  ],
  "schema": "lawlean.conversion/v1"

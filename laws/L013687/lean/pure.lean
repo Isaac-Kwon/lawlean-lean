@@ -84,6 +84,8 @@ opaque Haenghaeng : World → Entity → Entity → Prop
 opaque Hwakinbateum3 : World → Entity → Entity → Entity → Prop
 opaque Hyoyonghweson : World → Entity → Entity → Prop
 
+opaque PyeeopgiganQ : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeok : World → Entity → Prop
 
 opaque Gukga : World → Entity → Prop
@@ -1754,7 +1756,7 @@ def A37.N3 : NormB (Entity × Entity) :=
     subject := fun w (x, a) => (Jaedeungrokja w x)
     cond := fun w (x, a) => ((Jaedeungrokja w x) ∧ (Wibanhaengwi w a x))
     act := fun w (x, a) => (Cheobunganeung w x a x)
-    exempt := fun w (x, a) => (∃ e : Entity, ((OT.evaluative "2년을 초과한 경우" "L013687.A37.P3.I1" w e) ∨ ((Yeongeopjeongjihaedang w a) ∧ (OT.evaluative "1년을 초과한 경우" "L013687.A37.P3.I2" w e)))) }
+    exempt := fun w (x, a) => (∃ e : Entity, ((PyeeopgiganQ (.bound .gt (.period { years := 2 })) w e) ∨ ((Yeongeopjeongjihaedang w a) ∧ (PyeeopgiganQ (.bound .gt (.period { years := 1 })) w e)))) }
 
 def A37.N4 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L013687.A37.P4"
@@ -2013,14 +2015,16 @@ def A63.I1 : SanctionB :=
     subject := fun w x => (∃ p : Entity, ((Ja w p) ∧ Sym.Actor w x p))
     trigger := fun w x => (∃ e c : Entity, (Sym.Content w e c ∧ (Haeyangjeongbo w c) ∧ (Sym.evaluative2 "사실과 다르게" "L013687.A63.I1" w e c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A63.I3 : SanctionB :=
   { src := "L013687.A63.I3", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∃ p : Entity, ((Ja w p) ∧ Sym.Actor w x p))
     trigger := fun w x => (∃ i : Entity, ((Eopmujeongji w x i) ∧ (Haeyangjosaeopmu w i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A61 : Deeming :=
   { src := "L013687.A61"

@@ -92,6 +92,8 @@ opaque «형사사법정보제공/3» : World → Entity → Entity → Entity �
 opaque «확정/1» : World → Entity → Prop
 opaque «환경조성/1» : World → Entity → Prop
 
+opaque «□자살자자료» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «보호» : World → Entity → Entity → Prop
@@ -355,8 +357,6 @@ opaque «유족지인» : World → Entity → Entity → Prop
 opaque «한국생명존중희망재단» : World → Entity → Prop
 
 opaque «요청» : World → Entity → Entity → Prop
-
-opaque «19세미만자살자자료» : World → Entity → Prop
 
 opaque «사용» : World → Entity → Entity → Entity → Prop
 
@@ -1462,7 +1462,7 @@ def A11_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 심리부검수행기관
     subject := fun w (x, c, y) => («심리부검수행기관» w x)
     --| 조건: 자살자 (x 는 자살자), 19세미만자살자자료 (c 는 19세 미만 자살자 관련 자료 또는 정보), 대통령령심리부검자료제출
-    cond := fun w (x, c, y) => ((«자살자» w y) ∧ («19세미만자살자자료» w c) ∧ («대통령령심리부검자료제출» w y c))
+    cond := fun w (x, c, y) => ((«자살자» w y) ∧ («□자살자자료» (.bound .lt (.age 19)) w c) ∧ («대통령령심리부검자료제출» w y c))
     --| 행위: 요청 (x 가 y 에게 자료 또는 정보의 제출을 요청한다)
     act := fun w (x, c, y) => (∃ e : Entity, ((«요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c)) }
 
@@ -1486,7 +1486,7 @@ def A11_2.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 심리부검업무종사자 (x 는 심리부검 업무에 종사하는 자)
     subject := fun w (x, c, y) => («심리부검업무종사자» w x)
     --| 조건: 19세미만자살자자료 (c 는 19세 미만 자살자 관련 자료 또는 정보)
-    cond := fun w (x, c, y) => («19세미만자살자자료» w c)
+    cond := fun w (x, c, y) => («□자살자자료» (.bound .lt (.age 19)) w c)
     --| 행위: 사용 (x 가 정보 c 를 목적 외 용도로 사용한다), 제공누설 (x 가 정보 c 를 제3자 y 에게 제공·누설한다)
     act := fun w (x, c, y) => ¬ ((∃ auto6 : Entity, ((«목적외» w auto6) ∧ («사용» w x c auto6))) ∨ («제공누설» w x c y)) }
 
@@ -2348,7 +2348,8 @@ def A25.P2 : SanctionB :=
     --| 부과 요건: 비밀누설발표 (x 가 직무 수행 관련 알게 된 타인 비밀 b 를 누설하거나 발표함)
     trigger := fun w x => (∃ c : Entity, («비밀누설발표» w x c))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 자살예방 및 생명존중문화 조성을 위한 법률 · L011365.A25.P3 · 징역 (필수, 법원)
 def A25.P3 : SanctionB :=
@@ -2358,7 +2359,8 @@ def A25.P3 : SanctionB :=
     --| 부과 요건: 자살유발정보유통 (x 가 정보통신망을 통해 자살유발정보 i 를 유통함)
     trigger := fun w x => (∃ i : Entity, («자살유발정보유통» w x i))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 자살예방 및 생명존중문화 조성을 위한 법률 · L011365.A25.P4 · 징역 (필수, 법원)
 def A25.P4 : SanctionB :=
@@ -2368,7 +2370,8 @@ def A25.P4 : SanctionB :=
     --| 부과 요건: 자료제공요청거부 (x 가 제19조의3제1항 자료제공요청을 거부함)
     trigger := fun w x => (∃ e : Entity, («자료제공요청거부» w x e))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 자살예방 및 생명존중문화 조성을 위한 법률 · L011365.A12_3.P8 · 간주 «보건복지부장관»
 def A12_3.P8.deem : Deeming :=

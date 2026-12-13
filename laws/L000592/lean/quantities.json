@@ -1,0 +1,200 @@
+{
+ "counts": {
+  "index": 1,
+  "kept_kind": 2,
+  "typed": 9,
+  "typed_denotes": 4,
+  "typed_generic": 4,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ext",
+   "name": "제23조1항",
+   "owner": "def:제23조죄",
+   "src": "L000592.A23_3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000592.A23.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ext",
+   "name": "제23조2항",
+   "owner": "def:제23조죄",
+   "src": "L000592.A23_3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000592.A23.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제23조위반",
+   "owner": "A6.N7",
+   "src": "L000592.A6.P5",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000592.A23"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "일괄납부기간말익월15일",
+   "owner": "A7.N4",
+   "reason": "digits not understood: '15'",
+   "src": "L000592.A7.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "10일내",
+   "owner": "A8.N4",
+   "src": "L000592.A8.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "3년이내소급",
+   "owner": "A9.N1",
+   "src": "L000592.A9.P1",
+   "status": "typed",
+   "stem": "□소급",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A10_2.N3",
+   "src": "L000592.A10_2.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년",
+   "owner": "A10_2.N6",
+   "src": "L000592.A10_2.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조제3항적용",
+   "owner": "A12.N1",
+   "src": "L000592.A12.P1",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000592.A5.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "A14.N1",
+   "src": "L000592.A14.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제23조죄",
+   "owner": "A23_3.N1",
+   "src": "L000592.A23_3",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제23조해당자",
+   "owner": "A24.N1",
+   "src": "L000592.A24",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4조제3호용도제공",
+   "owner": "A18.P2",
+   "src": "L000592.A18.P2",
+   "status": "typed",
+   "stem": "□용도제공",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000592.A4.I3"
+    }
+   ]
+  }
+ ]
+}

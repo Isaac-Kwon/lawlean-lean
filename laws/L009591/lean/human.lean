@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009591
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «60일이내» : World → Entity → Prop
 opaque «감독요청/1» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «거부/1» : World → Entity → Prop
@@ -119,12 +117,7 @@ opaque «정보주체» : World → Entity → Entity → Prop
 opaque «정보체계» : World → Entity → Prop
 opaque «정보통신망이용/1» : World → Entity → Prop
 opaque «정부보전/3» : World → Entity → Entity → Entity → Prop
-opaque «제2항제4호» : World → Entity → Prop
-opaque «제2항제5호» : World → Entity → Prop
-opaque «제39조» : World → Entity → Prop
 opaque «제3자우선변제/1» : World → Entity → Prop
-opaque «제40조» : World → Entity → Prop
-opaque «제42조» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출자» : World → Entity → Entity → Prop
@@ -161,6 +154,10 @@ opaque «해임/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «회계연도경과» : World → Entity → Entity → Prop
 opaque «회계연도따름/1» : World → Entity → Prop
+
+opaque «연□» : Quantity.Value → World → Entity → Prop
+
+opaque «제9호의2업무» : World → Entity → Prop
 
 opaque «설립» : World → Entity → Entity → Prop
 
@@ -441,8 +438,6 @@ opaque «약정체결» : World → Entity → Entity → Prop
 opaque «양수약정» : World → Entity → Entity → Prop
 
 opaque «상환기간» : World → Entity → Entity → Prop
-
-opaque «10년이상» : World → Entity → Prop
 
 opaque «법령» : World → Entity → Prop
 
@@ -957,8 +952,6 @@ opaque «목적물로됨» : World → Entity → Prop
 
 opaque «업무수행» : World → Entity → Entity → Prop
 
-opaque «제9호의2업무» : World → Entity → Prop
-
 opaque «초기보증료받다» : World → Entity → Entity → Prop
 
 opaque «초기보증료» : World → Entity → Prop
@@ -1230,8 +1223,6 @@ def «대통령령자금».delegated : Delegated Unit :=
 opaque «대출금» : World → Entity → Prop
 
 opaque «출연요율금액» : World → Entity → Entity → Prop
-
-opaque «연1천분의3이하» : World → Entity → Prop
 
 opaque «요율» : World → Entity → Prop
 def «요율».delegated : Delegated Unit :=
@@ -2085,9 +2076,9 @@ def A10.N3 : NormB (Entity) :=
     --| 주체: 위원회 (x 는 주택금융운영위원회)
     subject := fun w x => («위원회» w x)
     --| 조건: 위원 (x 는 제10조제2항제4호 및 제5호에 따른 위원), 위촉 (기관 x 가 사람 y 를 위원으로 위촉)
-    cond := fun w x => (((«위원» w x) ∧ (∃ b : Entity, ((«제2항제4호» w b) ∧ («위촉» w b x)))) ∨ (∃ b : Entity, ((«제2항제5호» w b) ∧ («위촉» w b x))))
+    cond := fun w x => (((«위원» w x) ∧ (∃ b : Entity, ((Quantity.denotes w b (.ref "L009591.A10.P2.I4")) ∧ («위촉» w b x)))) ∨ (∃ b : Entity, ((Quantity.denotes w b (.ref "L009591.A10.P2.I5")) ∧ («위촉» w b x))))
     --| 행위: 위원임기 (위원 x 의 임기는 기간 y)
-    act := fun w x => (∃ auto28 : Entity, ((«2년» w auto28) ∧ («위원임기» w x auto28)))
+    act := fun w x => (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.period { years := 2 })) ∧ («위원임기» w x auto28)))
     --| 면제: 사임위촉새로 (x 는 사임 등으로 새로 위촉된 위원), 위원임기 (위원 x 의 임기는 기간 y), 전임위원잔여기간 (x 는 전임위원 임기의 남은 기간)
     exempt := fun w x => ((«사임위촉새로» w x) ∧ (∃ auto29 : Entity, ((«전임위원잔여기간» w auto29) ∧ («위원임기» w x auto29)))) }
 
@@ -2268,7 +2259,7 @@ def A22_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 주택저당채권 (x 는 주택저당채권), 양수약정 (c 는 금융기관 k 로부터 주택저당채권을 양수하기로 하는 약정)
     cond := fun w (x, i, e) => ((«주택저당채권» w i) ∧ («양수약정» w e i) ∧ Sym.«행위자» w e x)
     --| 행위: 상환기간 (c 는 주택저당채권 i 의 상환기간), 10년이상 (x 는 10년 이상의 기간)
-    act := fun w (x, i, e) => ((«상환기간» w e i) ∧ («10년이상» w i)) }
+    act := fun w (x, i, e) => ((«상환기간» w e i) ∧ (Quantity.denotes w i (.bound .ge (.period { years := 10 })))) }
 
 --| 한국주택금융공사법 · L009591.A23.P1 · 규범 N1 (obligation)
 --| 서류 준비 + 금융위원회 등록을 한 규범으로 묶음
@@ -2993,7 +2984,7 @@ def A43_2.N9 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, a, e) => («주택담보노후연금보증관계» w x)
     --| 조건: 통지결정 (공사가 주택담보노후연금보증을 하기로 결정한 사건), 공사 (x 는 한국주택금융공사이다), 통지 (사건 e 로 채권 c 의 전부를 양도하겠다는 의사 통지), 주된채권채무관계성립 (주된 채권채무관계가 두 당사자 사이에 성립), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, a, e) => ((∃ auto49 : Entity, ((«공사» w auto49) ∧ («통지결정» w a auto49))) ∧ («통지/1» w e) ∧ Sym.«대상» w e a ∧ ¬ (∃ c : Entity, ((«주된채권채무관계성립» w c x) ∧ (∃ auto50 : Entity, ((«60일이내» w auto50) ∧ («기간/2» w e auto50))))))
+    cond := fun w (x, a, e) => ((∃ auto49 : Entity, ((«공사» w auto49) ∧ («통지결정» w a auto49))) ∧ («통지/1» w e) ∧ Sym.«대상» w e a ∧ ¬ (∃ c : Entity, ((«주된채권채무관계성립» w c x) ∧ (∃ auto50 : Entity, ((Quantity.denotes w auto50 (.bound .le (.period { days := 60 }))) ∧ («기간/2» w e auto50))))))
     --| 행위: 보증관계성립 (x 는 주택담보노후연금보증관계가 성립한 상태)
     act := fun w (x, a, e) => ¬ («보증관계성립» w x) }
 
@@ -3216,7 +3207,7 @@ def A43_10.N1 : NormB (Entity) :=
     --| 조건: 주택담보노후연금보증업무 (x 는 주택담보노후연금보증 업무 (이 조가 준용 대상으로 삼는 업무))
     cond := fun w x => («주택담보노후연금보증업무» w x)
     --| 행위: 준용규정 (x 는 준용되는 규정 (제39조·제40조·제42조 중 하나))
-    act := fun w x => ((∃ auto56 : Entity, ((«제39조» w auto56) ∧ («준용규정» w auto56))) ∧ (∃ auto57 : Entity, ((«제40조» w auto57) ∧ («준용규정» w auto57))) ∧ (∃ auto58 : Entity, ((«제42조» w auto58) ∧ («준용규정» w auto58)))) }
+    act := fun w x => ((∃ auto56 : Entity, ((Quantity.denotes w auto56 (.ref "L009591.A39")) ∧ («준용규정» w auto56))) ∧ (∃ auto57 : Entity, ((Quantity.denotes w auto57 (.ref "L009591.A40")) ∧ («준용규정» w auto57))) ∧ (∃ auto58 : Entity, ((Quantity.denotes w auto58 (.ref "L009591.A42")) ∧ («준용규정» w auto58)))) }
 
 --| 한국주택금융공사법 · L009591.A43_11.P1 · 규범 N1 (declaration)
 --| 제2조제8호의2·제9조제4항·제43조의2·제43조의4·제43조의5·제43조의7 및 제43조의8의 주택에 포함되는 범위를 확장하는 선언; 가격 기준은 공시가격 또는 위원회정함 가격으로 제한
@@ -3622,7 +3613,7 @@ def A56.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 금융기관 (x 는 금융기관)
     subject := fun w (x, i, e, c) => («금융기관» w x)
     --| 조건: 대출금 (x 는 금융기관의 대출금), 연1천분의3이하 (x 는 연 1천분의 3 을 초과하지 않는 요율), 요율
-    cond := fun w (x, i, e, c) => ((«대출금» w i) ∧ (∃ auto64 : Entity, ((«요율» w auto64) ∧ («연1천분의3이하» w auto64))))
+    cond := fun w (x, i, e, c) => ((«대출금» w i) ∧ (∃ auto64 : Entity, ((«요율» w auto64) ∧ («연□» (.bound .le (.ratio (mkRat 3 1000))) w auto64))))
     --| 행위: 출연 (사건 e 에서 x 가 y 에게 c 를 출연함), 기금 (x 는 기금), 출연요율금액 (c 는 대출금 d 에 연 1천분의 3 이하 총리령 요율을 곱한 출연 금액)
     act := fun w (x, i, e, c) => (∃ e c : Entity, ((∃ auto65 : Entity, ((«기금» w auto65) ∧ («출연» w e x auto65))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e c ∧ («출연요율금액» w c i)))
     --| 면제: -
@@ -3706,7 +3697,7 @@ def A59.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 회계연도 (x 는 회계연도 기간을 가진다)
     cond := fun w (x, a, c) => ((«회계연도» w a) ∧ («결산서» w c))
     --| 행위: 결산서작성 (사건 e 는 결산서ㆍ재무상태표 및 손익계산서의 작성), 3개월이내 (매 회계연도 경과 후 3개월 이내에), 결산서제출 (사건 e 는 금융위원회에 결산서 등을 제출), 금융위원회 (x 는 금융위원회)
-    act := fun w (x, a, c) => (∃ e : Entity, ((«결산서작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Sym.timely "매 회계연도 경과 후 3개월 이내에" "L009591.A59.P3" w e a) ∧ (∃ f : Entity, ((«결산서제출/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto66 : Entity, ((«금융위원회» w auto66) ∧ Sym.«상대방» w f auto66)) ∧ Sym.«내용» w f c)))) }
+    act := fun w (x, a, c) => (∃ e : Entity, ((«결산서작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ months := 3 }) w e a) ∧ (∃ f : Entity, ((«결산서제출/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto66 : Entity, ((«금융위원회» w auto66) ∧ Sym.«상대방» w f auto66)) ∧ Sym.«내용» w f c)))) }
 
 --| 한국주택금융공사법 · L009591.A59.P4 · 규범 N5 (obligation)
 def A59.N5 : NormB (Entity × Entity) :=
@@ -4070,7 +4061,8 @@ def A68.P1.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.unlicensed A8.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 한국주택금융공사법 · L009591.A68.P1.I3 · 과태료 (필수, 금융위원회)
 def A68.P1.I3 : SanctionB :=
@@ -4080,7 +4072,8 @@ def A68.P1.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A45.N3 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 한국주택금융공사법 · L009591.A68.P1.I4 · 과태료 (필수, 금융위원회)
 def A68.P1.I4 : SanctionB :=
@@ -4090,7 +4083,8 @@ def A68.P1.I4 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ r : Entity, (Sym.NormB.violatedBy A61.N1 w (x, r)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 한국주택금융공사법 · L009591 · 간주 «확정된 것»
 def A27.P1 : Deeming :=

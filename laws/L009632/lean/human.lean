@@ -56,6 +56,13 @@ opaque «판매금액한도초과/1» : World → Entity → Prop
 opaque «표시» : World → Entity → Entity → Prop
 opaque «행사/1» : World → Entity → Prop
 
+opaque «□위원» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Prop
+opaque «보존기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «제출기한□» : Quantity.Value → World → Entity → Prop
+opaque «통보기한□» : Quantity.Value → World → Entity → Prop
+
 opaque «복권사업발전» : World → Entity → Prop
 
 opaque «복지증진» : World → Entity → Prop
@@ -92,10 +99,6 @@ opaque «정함» : World → Entity → Entity → Prop
 
 opaque «연간복권발행계획서» : World → Entity → Prop
 
-opaque «제출기한3월31일» : World → Entity → Prop
-
-opaque «통보기한4월30일» : World → Entity → Prop
-
 opaque «변경요청» : World → Entity → Entity → Prop
 
 opaque «예외사유» : World → Entity → Prop
@@ -107,8 +110,6 @@ def «계획서포함사항».delegated : Delegated Unit :=
   { src := "L009632.A4.P3", instrument := "대통령령", what := "연간복권발행계획서에 포함되는 사항" }
 
 opaque «변경요청받음» : World → Entity → Prop
-
-opaque «통보기한30일» : World → Entity → Prop
 
 opaque «영리목적» : World → Entity → Prop
 
@@ -424,8 +425,6 @@ opaque «금고» : World → Entity → Prop
 
 opaque «간섭받다» : World → Entity → Prop
 
-opaque «제14조위원» : World → Entity → Prop
-
 opaque «면직» : World → Entity → Entity → Prop
 
 opaque «해촉» : World → Entity → Entity → Prop
@@ -646,8 +645,6 @@ opaque «작성또는보유» : World → Entity → Entity → Prop
 
 opaque «보존» : World → Entity → Entity → Prop
 
-opaque «보존기간5년» : World → Entity → Entity → Prop
-
 opaque «위임» : World → Entity → Prop
 
 opaque «복권위원회권한» : World → Entity → Entity → Prop
@@ -809,7 +806,7 @@ def A4.N3 : NormB (Entity × Entity) :=
     --| 조건: 연간복권발행계획서 (x 는 다음 연도 복권 발행에 관한 계획서), 계획서포함사항
     cond := fun w (x, d) => (∃ d : Entity, ((«연간복권발행계획서» w d) ∧ («계획서포함사항» w d)))
     --| 행위: 제출 (사건 e 로 x 가 d 를 제출함), 복권위원회 (복권 사무를 관장하는 위원회), 제출기한3월31일 (사건 e 는 매년 3월 31일까지 이루어짐)
-    act := fun w (x, d) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ auto3 : Entity, ((«복권위원회» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ («제출기한3월31일» w e))) }
+    act := fun w (x, d) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ auto3 : Entity, ((«복권위원회» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ («제출기한□» (.dayOfYear 3 31) w e))) }
 
 --| 복권 및 복권기금법 · L009632.A4.P4 · 규범 N4 (obligation)
 def A4.N4 : NormB (Entity × Entity) :=
@@ -820,7 +817,7 @@ def A4.N4 : NormB (Entity × Entity) :=
     --| 조건: 연간복권발행계획서 (x 는 다음 연도 복권 발행에 관한 계획서)
     cond := fun w (x, d) => (∃ d : Entity, («연간복권발행계획서» w d))
     --| 행위: 심의조정 (사건 e 로 x 가 계획서 d 를 심의·조정함), 통보 (사건 e 로 x 가 결과를 알림), 통보기한4월30일 (사건 e 는 해당 연도 4월 30일까지 이루어짐)
-    act := fun w (x, d) => (∃ e : Entity, ((«심의조정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ f : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f d ∧ («통보기한4월30일» w f))))) }
+    act := fun w (x, d) => (∃ e : Entity, ((«심의조정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ f : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f d ∧ («통보기한□» (.dayOfYear 4 30) w f))))) }
 
 --| 복권 및 복권기금법 · L009632.A4.P5 · 규범 N5 (permission)
 def A4.N5 : NormB (Entity × Entity) :=
@@ -842,7 +839,7 @@ def A4.N6 : NormB (Entity × Entity) :=
     --| 조건: 변경요청받음 (x 는 제5항에 따라 계획서 변경을 요청받은 상태), 연간복권발행계획서 (x 는 다음 연도 복권 발행에 관한 계획서)
     cond := fun w (x, d) => ((«변경요청받음» w x) ∧ (∃ d : Entity, («연간복권발행계획서» w d)))
     --| 행위: 심의조정 (사건 e 로 x 가 계획서 d 를 심의·조정함), 통보 (사건 e 로 x 가 결과를 알림), 통보기한30일 (사건 e 는 변경 요청을 받은 날부터 30일 이내에 이루어짐)
-    act := fun w (x, d) => (∃ e : Entity, ((«심의조정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ f : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ («통보기한30일» w f))))) }
+    act := fun w (x, d) => (∃ e : Entity, ((«심의조정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ f : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ («통보기한□» (.period { days := 30 }) w f))))) }
 
 --| 복권 및 복권기금법 · L009632.A5.P1 · 규범 N1 (prohibition)
 --| 복권판매자 주체는 원문 '누구든지'를 수범자 x 로 해석
@@ -1506,7 +1503,7 @@ def A17.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L009632.A17.P2"
     kind := .prohibition
     --| 주체: 제14조위원 (x 는 제14조제2항제2호에 따라 임명되거나 위촉된 위원)
-    subject := fun w (x, y, e) => («제14조위원» w x)
+    subject := fun w (x, y, e) => («□위원» (.ref "L009632.A14") w x)
     --| 조건: 금고이상형확정 (x 가 금고 이상의 형을 확정받은 경우), 직무수행불능 (위원장이 직무를 수행할 수 없는 상태 x)
     cond := fun w (x, y, e) => ¬ ((«금고이상형확정» w x) ∨ («직무수행불능» w x))
     --| 행위: 면직 (x 를 의사에 반하여 면직하는 행위 e (대상 y)), 해촉 (x 를 의사에 반하여 해촉하는 행위 e (대상 y)), 의사반대 (y 의 의사에 반함을 나타내는 조건 (x 기준))
@@ -1660,7 +1657,7 @@ def A24.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 복권수익금사용계획서 (x 는 다음 연도 복권수익금 사용에 관한 계획서), 작성 (사건 e 로 x 가 계획서 d 를 작성함)
     cond := fun w (x, d, e) => ((«복권수익금사용계획서» w d) ∧ («작성» w e x))
     --| 행위: 제출 (사건 e 로 x 가 d 를 제출함), 기한3월31일 (매년 3월 31일까지)
-    act := fun w (x, d, e) => (∃ e2 : Entity, ((«제출» w e2 x) ∧ Sym.«대상» w e2 d ∧ (Sym.timely "매년 3월 31일까지" "L009632.A24.P1" w e2 d))) }
+    act := fun w (x, d, e) => (∃ e2 : Entity, ((«제출» w e2 x) ∧ Sym.«대상» w e2 d ∧ («기한□» (.dayOfYear 3 31) w e2 d))) }
 
 --| 복권 및 복권기금법 · L009632.A24.P2 · 규범 N3 (obligation)
 def A24.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1671,7 +1668,7 @@ def A24.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 복권수익금사용계획서 (x 는 다음 연도 복권수익금 사용에 관한 계획서)
     cond := fun w (x, d, y, e) => («복권수익금사용계획서» w d)
     --| 행위: 통보 (사건 e 로 x 가 결과를 알림), 기한4월30일 (해당 연도 4월 30일까지)
-    act := fun w (x, d, y, e) => (∃ e : Entity, ((«통보» w e x) ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e d ∧ (Sym.timely "해당 연도 4월 30일까지" "L009632.A24.P2" w e d))) }
+    act := fun w (x, d, y, e) => (∃ e : Entity, ((«통보» w e x) ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e d ∧ («기한□» (.dayOfYear 4 30) w e d))) }
 
 --| 복권 및 복권기금법 · L009632.A25 · 규범 N1 (obligation)
 --| 기관의장등 정의는 원문 괄호 약칭; 복권위원회는 L009632.A4.P1 의 기관으로 취급
@@ -1683,7 +1680,7 @@ def A25.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 결산명세서 (x 는 결산명세서), 집행명세 (c 는 x 가 배분받은 복권수익금의 집행명세 등 결산명세서 내용)
     cond := fun w (x, i, c) => ((«결산명세서» w c) ∧ («집행명세» w c x))
     --| 행위: 제출 (사건 e 로 x 가 d 를 제출함), 복권위원회 (복권 사무를 관장하는 위원회), 다음연도1월31일까지 (사건 e 가 다음 연도 1월 31일까지 이루어짐)
-    act := fun w (x, i, c) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«복권위원회» w auto8) ∧ Sym.«상대방» w e auto8)) ∧ Sym.«대상» w e c ∧ (OT.evaluative "다음 연도 1월 31일까지" "L009632.A25" w e))) }
+    act := fun w (x, i, c) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«복권위원회» w auto8) ∧ Sym.«상대방» w e auto8)) ∧ Sym.«대상» w e c ∧ («다음연도□» (.bound .le (.dayOfYear 1 31)) w e))) }
 
 --| 복권 및 복권기금법 · L009632.A26.P1 · 규범 N1 (obligation)
 --| 사업 i 는 A23.P3 사업 전체; 다음 연도 기준; 대통령령사항은 위임 세부
@@ -1838,7 +1835,7 @@ def A33.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 복권관련서류 (x 는 복권의 발행ㆍ관리 및 판매에 관한 서류ㆍ장부 등(전자적 형태 포함)), 작성또는보유 (사건 a: 개체 x 가 서류 d 를 작성 또는 보유함)
     cond := fun w (x, d, a) => ((«복권관련서류» w d) ∧ («작성또는보유» w a d) ∧ Sym.«행위자» w a x)
     --| 행위: 보존 (사건 e: 행위자 x 가 서류 d 를 보존함), 보존기간5년 (사건 e 의 보존 기간이 사건 a 로부터 5년임)
-    act := fun w (x, d, a) => (∃ e : Entity, ((«보존/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («보존기간5년» w e a))) }
+    act := fun w (x, d, a) => (∃ e : Entity, ((«보존/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («보존기간□» (.period { years := 5 }) w e a))) }
 
 --| 복권 및 복권기금법 · L009632.A33_3.P1 · 규범 N1 (permission)
 --| 대상 위반행위는 제5조·제6조제1항·제3항~제5항으로 한정

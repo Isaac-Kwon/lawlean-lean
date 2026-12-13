@@ -93,6 +93,10 @@ opaque «학생교육지장없음» : World → Entity → Entity → Prop
 opaque «행정지원/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 
+opaque «□승인받음» : Quantity.Value → World → Entity → Prop
+opaque «□지정기관» : Quantity.Value → World → Entity → Prop
+opaque «임대기간□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -304,8 +308,6 @@ opaque «정보수사기관» : World → Entity → Prop
 opaque «조사결과보고» : World → Entity → Entity → Prop
 
 opaque «국가핵심기술수출승인» : World → Entity → Entity → Prop
-
-opaque «제1항승인받음» : World → Entity → Prop
 
 opaque «사전협의» : World → Entity → Prop
 
@@ -862,8 +864,6 @@ opaque «부령» : World → Entity → Prop
 opaque «지정» : World → Entity → Entity → Prop
 
 opaque «전략산업종합교육센터» : World → Entity → Prop
-
-opaque «제1항지정기관» : World → Entity → Prop
 
 opaque «연구기관» : World → Entity → Prop
 
@@ -1655,7 +1655,7 @@ def A12.N3 : NormB (Entity × Entity) :=
     --| 주체: 전략기술보유자 (x 는 전략기술보유자)
     subject := fun w (x, k) => («전략기술보유자» w x)
     --| 조건: 전략기술 (x 는 전략기술(정의어)), 제1항승인받음 (x 는 제1항에 따라 수출 승인을 받은 전략기술)
-    cond := fun w (x, k) => ((«전략기술» w k) ∧ («제1항승인받음» w k) ∧ Sym.«행위자» w k x)
+    cond := fun w (x, k) => ((«전략기술» w k) ∧ («□승인받음» (.ref "L014238.A12.P1") w k) ∧ Sym.«행위자» w k x)
     --| 행위: 허가간주 (x 는 승인받은 전략기술 k 에 대해 관련 법령상 허가를 받은 것으로 간주됨)
     act := fun w (x, k) => («허가간주» w x k) }
 
@@ -2006,7 +2006,7 @@ def A21.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 국유공유재산 (x 는 국유·공유 재산)
     cond := fun w (x, y, c) => («국유공유재산» w c)
     --| 행위: 임대 (사건 e 로 대상 c 를 임대함), 임대기간20년이내 (20년 이내)
-    act := fun w (x, y, c) => (∃ e : Entity, ((«임대» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Sym.evaluative2 "20년 이내" "L014238.A21.P3" w e c))) }
+    act := fun w (x, y, c) => (∃ e : Entity, ((«임대» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («임대기간□» (.bound .le (.period { years := 20 })) w e c))) }
 
 --| 국가첨단전략산업 경쟁력 강화 및 보호에 관한 특별조치법 · L014238.A21.P3 · 규범 N4 (permission)
 def A21.N4 : NormB (Entity × Entity × Entity) :=
@@ -2578,7 +2578,7 @@ def A38.N1 : NormB (Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, y) => («정부» w x)
     --| 조건: 기관 (x 는 국가·지방자치단체 등의 기관), 제1항지정기관 (x 는 제1항 각 호에 해당하는 기관)
-    cond := fun w (x, y) => ((«기관» w y) ∧ («제1항지정기관» w y))
+    cond := fun w (x, y) => ((«기관» w y) ∧ («□지정기관» (.ref "L014238.A38.P1") w y))
     --| 행위: 지정 (x 가 기관 y 를 전략산업종합교육센터로 지정한다)
     act := fun w (x, y) => («지정» w x y)
     --| 대체 이행: -

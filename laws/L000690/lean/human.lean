@@ -11,7 +11,6 @@ opaque «결의/1» : World → Entity → Prop
 opaque «결의참여» : World → Entity → Entity → Entity → Prop
 opaque «동의/1» : World → Entity → Prop
 opaque «매각/3» : World → Entity → Entity → Entity → Prop
-opaque «발행주식100분의51이상» : World → Entity → Entity → Entity → Prop
 opaque «보고» : World → Entity → Prop
 opaque «상임이사후보추천/3» : World → Entity → Entity → Entity → Prop
 opaque «선임/1» : World → Entity → Prop
@@ -25,11 +24,12 @@ opaque «재적이사요구/1» : World → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제18조» : World → Entity → Prop
-opaque «제19조» : World → Entity → Prop
 opaque «주주총회/1» : World → Entity → Prop
 opaque «초과» : World → Entity → Entity → Prop
 opaque «한국중공업주식/1» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «발행주식□» : Quantity.Value → World → Entity → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -108,10 +108,6 @@ opaque «선임» : World → Entity → Entity → Prop
 opaque «임기» : World → Entity → Entity → Prop
 
 opaque «해임» : World → Entity → Entity → Prop
-
-opaque «제13조3항사유» : World → Entity → Prop
-
-opaque «3년» : World → Entity → Prop
 
 opaque «상법대표이사간주» : World → Entity → Prop
 
@@ -439,7 +435,7 @@ def A4.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 임기 (개체 x 의 임기는 기간 c 이다), 3년 (기간 c 가 3년이다)
-    act := fun w (x, c) => ((«임기» w x c) ∧ («3년» w c)) }
+    act := fun w (x, c) => ((«임기» w x c) ∧ (Quantity.denotes w c (.period { years := 3 }))) }
 
 --| 공기업의 경영구조개선 및 민영화에 관한 법률 · L000690.A4.P2 · 규범 N3 (constitutive)
 --| 제13조제3항 경우를 제외하고 정당한 사유 없이 임기 중 해임 금지 (금지형으로 표현)
@@ -449,11 +445,11 @@ def A4.N3 : NormB (Entity × Entity) :=
     --| 주체: 사장 (x 는 공기업의 사장)
     subject := fun w (x, e) => («사장» w x)
     --| 조건: 제13조3항사유 (x 에 대해 제13조제3항의 이사회 해임 건의 절차가 진행된 경우), 정당한사유 (불확정 개념: 정당한 사유 존재)
-    cond := fun w (x, e) => (¬ («제13조3항사유» w x) ∧ ¬ (OT.evaluative "정당한 사유" "L000690.A4.P2" w x))
+    cond := fun w (x, e) => (¬ («□사유» (.ref "L000690.A13.P3") w x) ∧ ¬ (OT.evaluative "정당한 사유" "L000690.A4.P2" w x))
     --| 행위: 해임 (사건 e 로 x 가 해임된다)
     act := fun w (x, e) => ¬ (∃ e : Entity, («해임» w e x))
     --| 면제: 제13조3항사유 (x 에 대해 제13조제3항의 이사회 해임 건의 절차가 진행된 경우)
-    exempt := fun w (x, e) => («제13조3항사유» w x) }
+    exempt := fun w (x, e) => («□사유» (.ref "L000690.A13.P3") w x) }
 
 --| 공기업의 경영구조개선 및 민영화에 관한 법률 · L000690.A5.P4 · 규범 N4 (obligation)
 def A5.N4 : NormB (Entity × Entity × Entity) :=
@@ -840,7 +836,7 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 한국중공업주식 (주식 i 는 한국중공업주식회사의 주식 중 정부등이 보유하는 주식), 매각입찰취득 (x 가 매각입찰을 통하여 주식 i 를 취득함)
     cond := fun w (x, i, y) => ((«한국중공업주식/1» w i) ∧ («매각입찰취득» w y i x))
     --| 행위: 적용 (법 x 가 개체 y 에 적용된다)
-    act := fun w (x, i, y) => (¬ (∃ auto7 : Entity, ((«제18조» w auto7) ∧ («적용» w auto7 y))) ∧ ¬ (∃ auto8 : Entity, ((«제19조» w auto8) ∧ («적용» w auto8 y)))) }
+    act := fun w (x, i, y) => (¬ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ref "L000690.A18")) ∧ («적용» w auto7 y))) ∧ ¬ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.ref "L000690.A19")) ∧ («적용» w auto8 y)))) }
 
 --| 공기업의 경영구조개선 및 민영화에 관한 법률 · L000690.A21.P2 · 규범 N3 (constitutive)
 --| 동일인과 제1호 자와 특수관계인이 소유하는 의결권 주식 합계가 발행주식총수의 100분의 51 이상이라는 조건; 발행주식100분의51이상 는 measure 로 처리
@@ -850,7 +846,7 @@ def A21.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 한국중공업주식회사 (x 는 한국중공업주식회사)
     subject := fun w (x, e, y) => («한국중공업주식회사» w x)
     --| 조건: 동일인 (x 는 주주 1인 및 그와 대통령령이 정하는 특수관계에 있는 자 (동일인)), 자본참가경영계약 (x 와 y 는 계약에 의하여 공동의 자본참가 및 경영을 목적으로 하는 관계), 특수관계인, 최초주주총회이후 (사건 e 는 회사 x 의 최초로 소집되는 주주총회일 이후 시점)
-    cond := fun w (x, e, y) => (∃ y : Entity, ((«동일인» w y) ∧ (∃ z : Entity, ((«자본참가경영계약» w y z) ∧ («특수관계인» w z y) ∧ («발행주식100분의51이상» w y z x) ∧ («최초주주총회이후» w e x)))))
+    cond := fun w (x, e, y) => (∃ y : Entity, ((«동일인» w y) ∧ (∃ z : Entity, ((«자본참가경영계약» w y z) ∧ («특수관계인» w z y) ∧ («발행주식□» (.bound .ge (.ratio (mkRat 51 100))) w y z x) ∧ («최초주주총회이후» w e x)))))
     --| 행위: 적용 (법 x 가 개체 y 에 적용된다), 이법 (x 는 공기업의 경영구조개선 및 민영화에 관한 법률)
     act := fun w (x, e, y) => ¬ (∃ auto9 : Entity, ((«이법» w auto9) ∧ («적용» w auto9 x))) }
 
@@ -864,7 +860,7 @@ def A21.N4 : NormB (Entity × Entity) :=
     --| 조건: 현물출자수령 (기관 x 가 정부로부터 국유재산법에 의하여 현물출자 i 를 받음)
     cond := fun w (x, i) => («현물출자수령» w x i)
     --| 행위: 적용 (법 x 가 개체 y 에 적용된다)
-    act := fun w (x, i) => ¬ (∃ auto10 : Entity, ((«제18조» w auto10) ∧ («적용» w auto10 x))) }
+    act := fun w (x, i) => ¬ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.ref "L000690.A18")) ∧ («적용» w auto10 x))) }
 
 --| 공기업의 경영구조개선 및 민영화에 관한 법률 · L000690 · 간주 «대표이사»
 def A4.P3 : Deeming :=

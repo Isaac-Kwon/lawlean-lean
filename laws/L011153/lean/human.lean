@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011153
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «결격» : World → Entity → Prop
 opaque «경비지원/1» : World → Entity → Prop
@@ -64,7 +62,6 @@ opaque «전통주원료» : World → Entity → Prop
 opaque «전통주제조주원료확보» : World → Entity → Prop
 opaque «전통주홍보/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제1호해당» : World → Entity → Prop
 opaque «제25조3호6호위반/1» : World → Entity → Prop
 opaque «제공요청받은자» : World → Entity → Prop
 opaque «조사결과부적합/1» : World → Entity → Prop
@@ -86,6 +83,10 @@ opaque «품질향상/1» : World → Entity → Prop
 opaque «해당» : World → Entity → Entity → Prop
 opaque «행정기관» : World → Entity → Prop
 opaque «홍보» : World → Entity → Prop
+
+opaque «□단체» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «정하다» : World → Entity → Prop
 
@@ -161,8 +162,6 @@ opaque «지역생산농산물» : World → Entity → Prop
 
 opaque «지역농업연계강화사업» : World → Entity → Prop
 
-opaque «제17조단체» : World → Entity → Prop
-
 opaque «기관» : World → Entity → Prop
 
 opaque «전문연구기관» : World → Entity → Prop
@@ -210,8 +209,6 @@ opaque «추천요건위반» : World → Entity → Entity → Prop
 opaque «위반사실통지» : World → Entity → Prop
 
 opaque «저촉여부확인» : World → Entity → Entity → Prop
-
-opaque «연1회» : World → Entity → Prop
 
 opaque «보고» : World → Entity → Entity → Prop
 
@@ -423,8 +420,6 @@ opaque «인증기관변경신고» : World → Entity → Entity → Prop
 
 opaque «내용변경» : World → Entity → Prop
 
-opaque «지정취소후2년미경과» : World → Entity → Prop
-
 opaque «지정유효기간» : World → Entity → Entity → Prop
 
 opaque «만료» : World → Entity → Prop
@@ -616,8 +611,6 @@ opaque «대리» : World → Entity → Prop
 
 opaque «양벌대상» : World → Entity → Prop
 
-opaque «제36조위반» : World → Entity → Entity → Prop
-
 opaque «벌금형부과» : World → Entity → Entity → Prop
 
 opaque «주의감독해태» : World → Entity → Entity → Prop
@@ -709,7 +702,7 @@ def A6.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관이다)
     subject := fun w (x, y, e, g) => («농림축산식품부장관» w x)
     --| 조건: 생산자단체 (x 는 생산자단체 (정의어)), 제17조단체 (x 는 제17조에 따라 설립된 단체), 지역농업연계강화사업 (x 는 공동구매·계약재배 등 지역농업과의 연계강화 사업)
-    cond := fun w (x, y, e, g) => (((«생산자단체» w y) ∨ («제17조단체» w y)) ∧ («전통주제조주원료확보» w y) ∧ («지역농업연계강화사업» w g) ∧ («추진» w y g))
+    cond := fun w (x, y, e, g) => (((«생산자단체» w y) ∨ («□단체» (.ref "L011153.A17") w y)) ∧ («전통주제조주원료확보» w y) ∧ («지역농업연계강화사업» w g) ∧ («추진» w y g))
     --| 행위: 지원 (사건 e 로 x 가 자에게 필요한 지원을 한다)
     act := fun w (x, y, e, g) => (∃ e : Entity, ((«지원» w e x) ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e g)) }
 
@@ -793,7 +786,7 @@ def A8.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 연1회 (사건 e 는 연 1회 보고 행위이다), 보고 (사건 e 는 추천 결과 보고 행위이다), 농림축산식품부장관 (x 는 농림축산식품부장관이다)
-    act := fun w x => (∃ e : Entity, ((«연1회» w e) ∧ («보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«농림축산식품부장관» w auto7) ∧ Sym.«상대방» w e auto7)) ∧ (∃ auto8 : Entity, ((«주류제조면허추천결과» w auto8) ∧ Sym.«내용» w e auto8)))) }
+    act := fun w x => (∃ e : Entity, ((Quantity.denotes w e (.freq 1 { years := 1 })) ∧ («보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«농림축산식품부장관» w auto7) ∧ Sym.«상대방» w e auto7)) ∧ (∃ auto8 : Entity, ((«주류제조면허추천결과» w auto8) ∧ Sym.«내용» w e auto8)))) }
 
 --| 전통주 등의 산업진흥에 관한 법률 · L011153.A9.P1 · 규범 N1 (permission)
 --| 효율적 수단 조건은 효율수립 불확정 개념으로 원문 그대로 둠
@@ -886,7 +879,7 @@ def A11.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, z) => («행정기관» w x)
     --| 조건: 부정지정교육 (기관 y 가 거짓이나 부정한 방법으로 지정을 받았다), 무단교육중단 (정당한 사유 없이 1년 이상 교육훈련을 하지 아니함), 교육과정극불량 (교육훈련 과정 또는 내용이 극히 불량함)
-    cond := fun w (x, y, z) => ((«지정받은교육훈련기관» w y) ∧ ((«부정지정교육/1» w y) ∨ (OT.evaluative "정당한 사유 없이 1년 이상 교육훈련을 하지 아니함" "L011153.A11.P4.I2" w y) ∨ (OT.evaluative "교육훈련 과정 또는 내용이 극히 불량함" "L011153.A11.P4.I3" w y)) ∧ ¬ («제1호해당» w y))
+    cond := fun w (x, y, z) => ((«지정받은교육훈련기관» w y) ∧ ((«부정지정교육/1» w y) ∨ (OT.evaluative "정당한 사유 없이 1년 이상 교육훈련을 하지 아니함" "L011153.A11.P4.I2" w y) ∨ (OT.evaluative "교육훈련 과정 또는 내용이 극히 불량함" "L011153.A11.P4.I3" w y)) ∧ ¬ («□해당» (.ref "L011153.A11.P4.I1") w y))
     --| 행위: 지정취소정지명령 (장관 x 가 교육훈련기관 y 에 지정 취소 또는 업무 z 의 정지를 명한다)
     act := fun w (x, y, z) => («지정취소정지명령» w x y z)
     --| 면제: -
@@ -1128,7 +1121,7 @@ def A22.N3 : NormB (Entity) :=
     --| 조건: 품질인증 (x 는 농림축산식품부장관이 실시하는 품질인증)
     cond := fun w c => («품질인증» w c)
     --| 행위: 품질인증유효기간 (i 는 품질인증 c 의 유효기간)
-    act := fun w c => (∃ auto10 : Entity, ((«3년» w auto10) ∧ («품질인증유효기간» w c auto10))) }
+    act := fun w c => (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 3 })) ∧ («품질인증유효기간» w c auto10))) }
 
 --| 전통주 등의 산업진흥에 관한 법률 · L011153.A22.P4 · 규범 N4 (obligation)
 def A22.N4 : NormB (Entity × Entity) :=
@@ -1200,7 +1193,7 @@ def A23.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w c => (∃ b : Entity, («인증기관지정» w c b))
     --| 행위: 지정유효기간 (i 는 인증기관 지정 c 의 유효기간이며 5년이다)
-    act := fun w c => (∃ auto12 : Entity, ((«5년» w auto12) ∧ («지정유효기간» w c auto12))) }
+    act := fun w c => (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { years := 5 })) ∧ («지정유효기간» w c auto12))) }
 
 --| 전통주 등의 산업진흥에 관한 법률 · L011153.A23.P3 · 규범 N5 (obligation)
 --| 유효기간 만료 전 재지정을 받아야 함
@@ -1208,7 +1201,7 @@ def A23.N5 : NormB (Entity × Entity) :=
   { src := "L011153.A23.P3"
     kind := .obligation
     --| 주체: 지정유효기간 (i 는 인증기관 지정 c 의 유효기간이며 5년이다), 인증업무계속 (x 는 만료 후 인증업무를 계속하려는 자이다)
-    subject := fun w (x, e) => (∃ c : Entity, ((∃ auto13 : Entity, ((«5년» w auto13) ∧ («지정유효기간» w c auto13))) ∧ («인증업무계속» w x)))
+    subject := fun w (x, e) => (∃ c : Entity, ((∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { years := 5 })) ∧ («지정유효기간» w c auto13))) ∧ («인증업무계속» w x)))
     --| 조건: 만료 (x 는 인증기관 지정 유효기간이 만료된 상태이다)
     cond := fun w (x, e) => (∃ c : Entity, («만료» w c))
     --| 행위: 재지정 (사건 e 는 유효기간 만료 전 인증기관 재지정을 받는 것이다), 농림축산식품부장관 (x 는 농림축산식품부장관이다)
@@ -1431,7 +1424,7 @@ def A37.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조))
     subject := fun w (x, y, i) => ((«법인» w x) ∨ («개인» w x))
     --| 조건: 양벌대상 (x 는 제36조 위반행위를 한 법인 대표자·대리인·사용인·종업원 또는 법인·개인 자신), 제36조위반 (행위자 x 가 업무 관련하여 제36조 위반행위 i 를 함)
-    cond := fun w (x, y, i) => ((«양벌대상» w y) ∧ («제36조위반» w y i) ∧ («업무관련» w y x))
+    cond := fun w (x, y, i) => ((«양벌대상» w y) ∧ («□위반» (.ref "L011153.A36") w y i) ∧ («업무관련» w y x))
     --| 행위: 벌금형부과 (법인·개인 x 에게 해당 조문의 벌금형 i 를 과함)
     act := fun w (x, y, i) => («벌금형부과» w x i)
     --| 면제: 주의감독해태 (x 가 위반행위 방지를 위해 업무에 관하여 상당한 주의와 감독을 게을리함), 상당한주의감독 (위반 방지 위한 주의·감독이 상당했는지 여부)

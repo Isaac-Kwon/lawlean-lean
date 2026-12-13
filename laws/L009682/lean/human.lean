@@ -7,16 +7,12 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009682
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «가족/1» : World → Entity → Prop
 opaque «가족구성원/2» : World → Entity → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
 opaque «강화/1» : World → Entity → Prop
 opaque «결속력증진목적» : World → Entity → Prop
 opaque «고취/1» : World → Entity → Prop
-opaque «기간1년범위» : World → Entity → Prop
-opaque «기간1년이내» : World → Entity → Prop
-opaque «기간3년이내» : World → Entity → Prop
 opaque «노력/1» : World → Entity → Prop
 opaque «마련» : World → Entity → Prop
 opaque «민간위탁/3» : World → Entity → Entity → Entity → Prop
@@ -42,6 +38,9 @@ opaque «평가결과반영/1» : World → Entity → Prop
 opaque «평가주기» : World → Entity → Entity → Prop
 opaque «확대/1» : World → Entity → Prop
 opaque «확보/1» : World → Entity → Prop
+
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간□범위» : Quantity.Value → World → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -1096,11 +1095,11 @@ def A21_2.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, p) => True
     --| 행위: 지원기간 (기간 p 는 지원 k 의 지원기간)
-    act := fun w (x, p) => (∃ g : Entity, ((«지원기간» w g p) ∧ («기간1년이내» w g)))
+    act := fun w (x, p) => (∃ g : Entity, ((«지원기간» w g p) ∧ («기간□» (.bound .le (.period { years := 1 })) w g)))
     --| 면제: 심리정서지원 (x 는 제2항제2호의 심리ㆍ정서지원), 지원기간 (기간 p 는 지원 k 의 지원기간)
-    exempt := fun w (x, p) => ((«심리정서지원» w p) ∧ (∃ g : Entity, ((«지원기간» w g p) ∧ («기간3년이내» w g))))
+    exempt := fun w (x, p) => ((«심리정서지원» w p) ∧ (∃ g : Entity, ((«지원기간» w g p) ∧ («기간□» (.bound .le (.period { years := 3 })) w g))))
     --| 대체 이행: 연장 (사건 e 로 지원기간 p 를 연장함)
-    alt := fun w (x, p) => (∃ e : Entity, ((«연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («기간1년범위» w e))) }
+    alt := fun w (x, p) => (∃ e : Entity, ((«연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («기간□범위» (.period { years := 1 }) w e))) }
 
 --| 건강가정기본법 · L009682.A21_2.P5 · 규범 N4 (permission)
 --| 제5항 본문은 지원하지 아니한다는 부정 규범(negation) 으로 kind 를 prohibition 에 가깝게 해석; 'permission' 으로 잘못 찍힌 경우 수정 필요
@@ -1571,7 +1570,7 @@ def A35_4.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, y) => True
     --| 행위: 사업수행실적평가 (사건 e 가 센터·가족센터의 사업수행실적을 3년마다 평가하는 행위), 사업수행실적 (x 는 센터·가족센터의 사업수행실적)
-    act := fun w (x, e, y) => (∃ e : Entity, ((«사업수행실적평가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («사업수행실적» w y) ∧ (∃ auto2 : Entity, ((«3년» w auto2) ∧ («평가주기» w e auto2))))) }
+    act := fun w (x, e, y) => (∃ e : Entity, ((«사업수행실적평가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («사업수행실적» w y) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 3 })) ∧ («평가주기» w e auto2))))) }
 
 --| 건강가정기본법 · L009682.A35_4.P1 · 규범 N2 (permission)
 --| 공표 자체는 N1 의 '공표하고' 부분; 반영은 재량(may)

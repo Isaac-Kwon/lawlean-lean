@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001784
 open Lawlean Lawlean.Sym
 
-opaque «5년마다» : World → Entity → Prop
 opaque «개설허가/2» : World → Entity → Entity → Prop
 opaque «개설허가취소/1» : World → Entity → Prop
 opaque «개설후업무미개시/1» : World → Entity → Prop
@@ -100,6 +99,9 @@ opaque «혈액원아님» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□해당자개설혈액원» : Quantity.Value → World → Entity → Prop
 
 opaque «보호» : World → Entity → Entity → Prop
 
@@ -734,8 +736,6 @@ opaque «의료기관» : World → Entity → Prop
 
 opaque «수혈관리위반» : World → Entity → Prop
 
-opaque «제6조제1항제1호해당자개설혈액원» : World → Entity → Prop
-
 opaque «자체소비공급» : World → Entity → Entity → Prop
 
 opaque «적용배제대상» : World → Entity → Prop
@@ -1022,7 +1022,7 @@ def A4_5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c, a) => (∃ e : Entity, ((«심의/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 행위: 기본계획수립 (e 는 x 가 기본계획 c 를 5년마다 수립하는 사건)
-    act := fun w (x, c, a) => (∃ e : Entity, ((«기본계획수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto5 : Entity, ((«5년마다» w auto5) ∧ («기한» w a auto5))))) }
+    act := fun w (x, c, a) => (∃ e : Entity, ((«기본계획수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto5 : Entity, ((«□마다» (.period { years := 5 }) w auto5) ∧ («기한» w a auto5))))) }
 
 --| 혈액관리법 · L001784.A4_5.P2.I1 · 규범 N2 (obligation)
 def A4_5.N2 : NormB (Entity × Entity) :=
@@ -2148,7 +2148,7 @@ def A17_4.N1 : NormB (Entity) :=
   { src := "L001784.A17_4"
     kind := .constitutive
     --| 주체: 제6조제1항제1호해당자개설혈액원 (x 는 제6조제1항제1호에 해당하는 자가 개설한 혈액원)
-    subject := fun w x => («제6조제1항제1호해당자개설혈액원» w x)
+    subject := fun w x => («□해당자개설혈액원» (.ref "L001784.A6.P1.I1") w x)
     --| 조건: 자체소비공급 (x 가 혈액제제를 자체에서 소비할 목적으로 혈액 i 를 공급함)
     cond := fun w x => («자체소비공급/1» w x)
     --| 행위: 적용배제대상 (x 는 같은 조 제4항, 제6조의3, 제13조의2제1항 및 제17조의2를 적용받지 않는 대상)
@@ -2187,7 +2187,8 @@ def A18.I2 : SanctionB :=
     --| 부과 요건: 혈액관리업무자격 (x 는 제6조제1항에 따라 혈액관리업무를 할 수 있는 자 (의료기관·대한적십자사·혈액제제 제조업자)), 혈액관리업무수행 (x 가 사건 e 로 혈액관리업무 (채혈·검사·제조·보존·공급·품질관리)를 수행함)
     trigger := fun w x => (∃ e : Entity, (¬ («혈액관리업무자격» w x) ∧ («혈액관리업무수행» w x e)))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 혈액관리법 · L001784.A18.I2 · 벌금 (필수, 법원)
 def A18.I2.fine : SanctionB :=
@@ -2197,7 +2198,8 @@ def A18.I2.fine : SanctionB :=
     --| 부과 요건: 혈액관리업무자격 (x 는 제6조제1항에 따라 혈액관리업무를 할 수 있는 자 (의료기관·대한적십자사·혈액제제 제조업자)), 혈액관리업무수행 (x 가 사건 e 로 혈액관리업무 (채혈·검사·제조·보존·공급·품질관리)를 수행함)
     trigger := fun w x => (∃ e : Entity, (¬ («혈액관리업무자격» w x) ∧ («혈액관리업무수행» w x e)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 혈액관리법 · L001784.A18.I4 · 징역 (필수, 법원)
 def A18.I4 : SanctionB :=
@@ -2207,7 +2209,8 @@ def A18.I4 : SanctionB :=
     --| 부과 요건: 의약품제조허가 (x 가 약사법 제31조에 따른 의약품 제조업 허가를 받음 (y 대상)), 혈액관리업무수행 (x 가 사건 e 로 혈액관리업무 (채혈·검사·제조·보존·공급·품질관리)를 수행함), 품목허가신고 (x 가 품목별로 품목허가를 받거나 품목신고를 함 (y 대상))
     trigger := fun w x => (∃ e y : Entity, ((¬ («의약품제조허가» w x y) ∧ («혈액관리업무수행» w x e)) ∨ (¬ («품목허가신고» w x y) ∧ («혈액관리업무수행» w x e))))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 혈액관리법 · L001784.A18.I4 · 벌금 (필수, 법원)
 def A18.I4.fine : SanctionB :=
@@ -2217,7 +2220,8 @@ def A18.I4.fine : SanctionB :=
     --| 부과 요건: 의약품제조허가 (x 가 약사법 제31조에 따른 의약품 제조업 허가를 받음 (y 대상)), 혈액관리업무수행 (x 가 사건 e 로 혈액관리업무 (채혈·검사·제조·보존·공급·품질관리)를 수행함), 품목허가신고 (x 가 품목별로 품목허가를 받거나 품목신고를 함 (y 대상))
     trigger := fun w x => (∃ e y : Entity, ((¬ («의약품제조허가» w x y) ∧ («혈액관리업무수행» w x e)) ∨ (¬ («품목허가신고» w x y) ∧ («혈액관리업무수행» w x e))))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 혈액관리법 · L001784.A18.I5 · 징역 (필수, 법원)
 def A18.I5 : SanctionB :=
@@ -2227,7 +2231,8 @@ def A18.I5 : SanctionB :=
     --| 부과 요건: 혈액관리업무허가 (c 는 혈액관리업무 수행을 위한 허가), 혈액관리업무수행 (x 가 사건 e 로 혈액관리업무 (채혈·검사·제조·보존·공급·품질관리)를 수행함)
     trigger := fun w x => (∃ e : Entity, (¬ («혈액관리업무허가» w x) ∧ («혈액관리업무수행» w x e)))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 혈액관리법 · L001784.A18.I5 · 벌금 (필수, 법원)
 def A18.I5.fine : SanctionB :=
@@ -2237,7 +2242,8 @@ def A18.I5.fine : SanctionB :=
     --| 부과 요건: 혈액관리업무허가 (c 는 혈액관리업무 수행을 위한 허가), 혈액관리업무수행 (x 가 사건 e 로 혈액관리업무 (채혈·검사·제조·보존·공급·품질관리)를 수행함)
     trigger := fun w x => (∃ e : Entity, (¬ («혈액관리업무허가» w x) ∧ («혈액관리업무수행» w x e)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 혈액관리법 · L001784.A20.I1 · 형벌 (필수, 법원)
 def A20.I1 : SanctionB :=
@@ -2247,7 +2253,8 @@ def A20.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c y : Entity, (Sym.NormB.violatedBy A14.N1 w (x, y, c)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 혈액관리법 · L001784.A20.I2 · 형벌 (필수, 법원)
 def A20.I2 : SanctionB :=
@@ -2257,7 +2264,8 @@ def A20.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c d e y : Entity, (Sym.NormB.violatedBy A15.N1 w (x, y, c, d, e)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 혈액관리법 · L001784.A21.P2.I2 · 벌금 (필수, 법원)
 def A21.P2.I2 : SanctionB :=
@@ -2267,7 +2275,8 @@ def A21.P2.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A11.N1 w (x))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 1000000)))] }
 
 --| 혈액관리법 · L001784 · 간주 «제3항 및 제4항에 따라 제출한 것»
 def A17_2.P5 : Deeming :=

@@ -1,0 +1,25 @@
+{
+ "counts": {
+  "ordinal": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5급이상",
+   "owner": "A7.N1",
+   "src": "L014972.A7",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5급이상",
+   "owner": "A7.N2",
+   "src": "L014972.A7",
+   "status": "ordinal"
+  }
+ ]
+}

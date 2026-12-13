@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009174
 open Lawlean Lawlean.Sym
 
-opaque «5년주기/1» : World → Entity → Prop
 opaque «개발사업시행필요토지/1» : World → Entity → Prop
 opaque «공공시설설치/1» : World → Entity → Prop
 opaque «공공시설점용허가권자분리» : World → Entity → Prop
@@ -39,6 +38,9 @@ opaque «포함사항/1» : World → Entity → Prop
 opaque «협의응함/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «해제» : World → Entity → Prop
@@ -62,8 +64,6 @@ opaque «관할자» : World → Entity → Entity → Prop
 opaque «반영» : World → Entity → Entity → Prop
 
 opaque «실태조사결과» : World → Entity → Entity → Prop
-
-opaque «5년주기» : World → Entity → Entity → Prop
 
 opaque «시행규정» : World → Entity → Prop
 def «시행규정».delegated : Delegated Unit :=
@@ -179,8 +179,6 @@ opaque «의견제출» : World → Entity → Entity → Prop
 
 opaque «협의간주» : World → Entity → Prop
 
-opaque «20일이내» : World → Entity → Entity → Prop
-
 opaque «관계행정기관장» : World → Entity → Prop
 
 opaque «건물» : World → Entity → Prop
@@ -236,8 +234,6 @@ opaque «지방도로» : World → Entity → Prop
 opaque «지방자치단체추진» : World → Entity → Entity → Prop
 
 opaque «사업» : World → Entity → Prop
-
-opaque «도로법85조1항» : World → Entity → Entity → Prop
 
 opaque «건설비용일부» : World → Entity → Entity → Prop
 
@@ -460,7 +456,7 @@ def A3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지역 (x 는 지역)
     cond := fun w (x, i, k) => («지역» w i)
     --| 행위: 실태조사 (e 는 지역 c 에 대한 실태조사 사건), 5년주기 (사건 e 가 5년마다 반복됨), 시행규정
-    act := fun w (x, i, k) => (∃ e : Entity, ((«실태조사» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («5년주기/1» w e) ∧ («시행규정» w e))) }
+    act := fun w (x, i, k) => (∃ e : Entity, ((«실태조사» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («□주기» (.period { years := 5 }) w e) ∧ («시행규정» w e))) }
 
 --| 지방소도읍 육성 지원법 · L009174.A3.P2 · 규범 N2 (permission)
 def A3.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -694,7 +690,7 @@ def A9.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, e) => (∃ e : Entity, («사전협의요청» w e y x))
     --| 행위: 의견제출 (관계 기관의 장 x 가 협의요청 y 에 대해 의견을 제출한다), 20일이내 (사건 e 가 요청 받은 날부터 20일 이내에 일어난다)
-    act := fun w (x, y, e) => (∃ e2 : Entity, ((«의견제출/3» w e2 x e) ∧ («20일이내» w e2 e))) }
+    act := fun w (x, y, e) => (∃ e2 : Entity, ((«의견제출/3» w e2 x e) ∧ (Quantity.span .le ({ days := 20 }) w e2 e))) }
 
 --| 지방소도읍 육성 지원법 · L009174.A10.P1 · 규범 N1 (permission)
 --| 단서는 사업시행자가 민간개발사업자인 경우 수용·사용의 조건을 부과
@@ -768,7 +764,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 건설비용일부 (사건 e 의 건설 비용 중 일부 e)
     act := fun w (x, e, i) => (∃ c : Entity, ((«건설비용일부» w c e) ∧ («지원» w c) ∧ Sym.«행위자» w c x))
     --| 면제: 도로법85조1항 (사건 e 는 도로법 제85조제1항이 정한 비용 부담 규율의 적용 대상)
-    exempt := fun w (x, e, i) => («도로법85조1항» w e x) }
+    exempt := fun w (x, e, i) => («□» (.ref "L001821.A85.P1") w e x) }
 
 --| 지방소도읍 육성 지원법 · L009174.A13.P1 · 규범 N1 (obligation)
 --| 세제지원받음과 특례받음은 선택 조건으로 읽음(∨ 대신 ∧ 사용은 원문 '받았거나' 의 OR 을 반영하지 않음)

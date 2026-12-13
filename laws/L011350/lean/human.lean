@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011350
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «감시경비지급/1» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
 opaque «게시/1» : World → Entity → Prop
@@ -95,7 +94,6 @@ opaque «전자문서» : World → Entity → Prop
 opaque «점검/1» : World → Entity → Prop
 opaque «정당한사유없음» : World → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
-opaque «제2항조치» : World → Entity → Prop
 opaque «제공함» : World → Entity → Prop
 opaque «조종/1» : World → Entity → Prop
 opaque «조치/1» : World → Entity → Prop
@@ -121,6 +119,11 @@ opaque «표지판준수사항/1» : World → Entity → Prop
 opaque «허가신청/2» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
+
+opaque «□조치» : Quantity.Value → World → Entity → Prop
+opaque «연장기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «영업정지기간□» : Quantity.Value → World → Entity → Prop
+opaque «유효□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -421,10 +424,6 @@ opaque «등록신청내용» : World → Entity → Entity → Prop
 opaque «등록가능» : World → Entity → Entity → Prop
 
 opaque «등록유효기간» : World → Entity → Entity → Prop
-
-opaque «유효10년» : World → Entity → Prop
-
-opaque «연장기간10년이내» : World → Entity → Entity → Prop
 
 opaque «절차세칙» : World → Entity → Prop
 def «절차세칙».delegated : Delegated Unit :=
@@ -810,8 +809,6 @@ opaque «명함» : World → Entity → Prop
 
 opaque «지시조치» : World → Entity → Entity → Prop
 
-opaque «제25조신고» : World → Entity → Prop
-
 opaque «수질수산자원보호사항» : World → Entity → Prop
 
 opaque «준수조치» : World → Entity → Entity → Prop
@@ -834,8 +831,6 @@ opaque «영업정지사유» : World → Entity → Prop
 
 opaque «영업폐쇄사유» : World → Entity → Prop
 
-opaque «영업정지기간3개월이내» : World → Entity → Prop
-
 opaque «신고없이영업» : World → Entity → Entity → Prop
 
 opaque «부정신고» : World → Entity → Entity → Prop
@@ -857,8 +852,6 @@ opaque «승선약물조종» : World → Entity → Entity → Prop
 opaque «보험공제미가입» : World → Entity → Prop
 
 opaque «폐쇄명령받음» : World → Entity → Prop
-
-opaque «기간2년이내» : World → Entity → Entity → Prop
 
 opaque «처분기준» : World → Entity → Prop
 def «처분기준».delegated : Delegated Unit :=
@@ -1171,10 +1164,6 @@ opaque «출항제한위반» : World → Entity → Prop
 opaque «명령거부기피2» : World → Entity → Prop
 
 opaque «폐쇄후영업계속» : World → Entity → Prop
-
-opaque «징역1년» : World → Entity → Prop
-
-opaque «징역6개월» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
 
@@ -1712,7 +1701,7 @@ def A18.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w c => True
     --| 행위: 유효10년 (x 의 유효기간이 10년이다)
-    act := fun w c => («유효10년» w c)
+    act := fun w c => («유효□» (.period { years := 10 }) w c)
     --| 면제: 공익필요 (공익사업을 위하여 필요한 경우)
     exempt := fun w c => (OT.evaluative "공익사업을 위하여 필요한 경우" "L011350.A18.P1" w c) }
 
@@ -1726,7 +1715,7 @@ def A18.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 등록 (e 는 낚시터업 등록 행위), 만료 (x 의 유효기간이 만료됨), 낚시터업자 (x 는 낚시터업을 경영하고 제10조에 따라 허가를 받거나 제16조에 따라 등록한 자), 연장신청 (사건 e 로 낚시터업자 x 가 허가 c 의 유효기간 연장을 신청)
     cond := fun w (x, c, e, g) => ((«등록» w c) ∧ («만료» w c) ∧ (∃ y : Entity, ((«낚시터업자» w y) ∧ («연장신청» w e y) ∧ Sym.«대상» w e c)))
     --| 행위: 연장기간10년이내 (기간 g 은 매회 10년 이내의 연장 기간이다)
-    act := fun w (x, c, e, g) => (∃ g : Entity, ((«연장기간10년이내» w g c) ∧ Sym.«행위자» w e x)) }
+    act := fun w (x, c, e, g) => (∃ g : Entity, ((«연장기간□» (.bound .le (.period { years := 10 })) w g c) ∧ Sym.«행위자» w e x)) }
 
 --| 낚시 관리 및 육성법 · L011350.A20.P1.I1 · 규범 N1 (obligation)
 --| 방류 금지 어종 정의를 조건으로 사용; 주체 x 는 낚시터업자 또는 종사자
@@ -1832,7 +1821,7 @@ def A21.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지위승계 (사건 e 로 y 가 x 의 낚시터업 지위를 승계함)
     cond := fun w (x, i, e) => (∃ y : Entity, («지위승계» w i x y))
     --| 행위: 승계신고 (x 는 제21조제3항에 따라 낚시터업 승계 사실을 신고하는 자), 1개월이내 (1개월 이내), 해양수산부령신고방법
-    act := fun w (x, i, e) => (∃ a : Entity, ((«승계신고/2» w e x) ∧ (Sym.timely "1개월 이내" "L011350.A21" w a e) ∧ («해양수산부령신고방법» w e)))
+    act := fun w (x, i, e) => (∃ a : Entity, ((«승계신고/2» w e x) ∧ (Quantity.span .le ({ months := 1 }) w a e) ∧ («해양수산부령신고방법» w e)))
     --| 대체 이행: -
     alt := fun w (x, i, e) => False }
 
@@ -1964,7 +1953,7 @@ def A23.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장·군수·구청장)
     subject := fun w (x, c, i) => («시장군수구청장» w x)
     --| 조건: 낚시터 (x 는 낚시가 이루어지는 바다·바닷가·내수면 등의 장소)
-    cond := fun w (x, c, i) => ((«낚시터» w i) ∧ («제2항조치» w c))
+    cond := fun w (x, c, i) => ((«낚시터» w i) ∧ («□조치» (.ref "L011350.A23.P2") w c))
     --| 행위: 최소범위 (필요한 최소한의 범위)
     act := fun w (x, c, i) => (Sym.evaluative2 "필요한 최소한의 범위" "L011350.A23.P5" w c i) }
 
@@ -2037,7 +2026,7 @@ def A25.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고 (c 는 사건 e 의 신고 내용), 보험공제계약기간 (c 는 신고 유효기간으로 쓰이는 보험·공제 계약기간)
     cond := fun w (x, i, t) => ((«신고/1» w i) ∧ («보험공제계약기간» w t i))
     --| 행위: 신고유효기간 (c 는 낚시어선업 신고의 유효기간)
-    act := fun w (x, i, t) => ¬ ((«신고유효기간» w i t) ∧ (∃ auto6 : Entity, ((«3년» w auto6) ∧ («기간초과» w t auto6)))) }
+    act := fun w (x, i, t) => ¬ ((«신고유효기간» w i t) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 3 })) ∧ («기간초과» w t auto6)))) }
 
 --| 낚시 관리 및 육성법 · L011350.A25_2.P1 · 규범 N1 (obligation)
 --| 매년 안전성 검사 의무; 「어선법」 어선검사 수검 시 생략 가능 (exempt 로 표현). 소유 관계는 원문에 없으므로 note 에 보충 필요.
@@ -2624,7 +2613,7 @@ def A38.N1 : NormB (Entity × Entity) :=
     --| 조건: 영업폐쇄사유 (y 에 제1항 제1호부터 제4호까지의 사유가 있음), 영업정지사유 (y 에 제1항 각 호 중 영업정지를 할 수 있는 사유가 있음)
     cond := fun w (x, y) => ((«영업폐쇄사유» w y) ∨ («영업정지사유» w y))
     --| 행위: 영업폐쇄사유 (y 에 제1항 제1호부터 제4호까지의 사유가 있음), 영업폐쇄명령 (x 는 제38조에 따른 낚시어선업의 영업폐쇄명령 처분), 영업정지사유 (y 에 제1항 각 호 중 영업정지를 할 수 있는 사유가 있음), 영업정지명령 (x 가 낚시어선업자 y 의 영업 정지를 명함), 영업정지기간3개월이내 (c 는 3개월 이내의 영업 정지 기간)
-    act := fun w (x, y) => (((«영업폐쇄사유» w y) → (∃ e : Entity, ((«영업폐쇄명령/2» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))) ∧ ((«영업정지사유» w y) → (∃ e c : Entity, ((«영업정지명령» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («영업정지기간3개월이내» w c))))) }
+    act := fun w (x, y) => (((«영업폐쇄사유» w y) → (∃ e : Entity, ((«영업폐쇄명령/2» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))) ∧ ((«영업정지사유» w y) → (∃ e c : Entity, ((«영업정지명령» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («영업정지기간□» (.bound .le (.period { months := 3 })) w c))))) }
 
 --| 낚시 관리 및 육성법 · L011350.A38.P2 · 규범 N2 (prohibition)
 --| 영업이 폐쇄된 날(e) 기준 2년 이내 신고 금지
@@ -2636,7 +2625,7 @@ def A38.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 낚시어선업신고 (사건 e 는 제25조에 따른 낚시어선업 신고), 기간2년이내 (사건 a 로부터 사건 e 까지 2년 이내)
-    act := fun w (x, e) => ¬ (∃ f : Entity, ((«낚시어선업신고/1» w f) ∧ Sym.«행위자» w f x ∧ («기간2년이내» w e f))) }
+    act := fun w (x, e) => ¬ (∃ f : Entity, ((«낚시어선업신고/1» w f) ∧ Sym.«행위자» w f x ∧ (Quantity.span .le ({ years := 2 }) w e f))) }
 
 --| 낚시 관리 및 육성법 · L011350.A39.P1 · 규범 N1 (obligation)
 --| 해양수산부령 위임에 따른 방법 제한은 규칙판정(delegation)으로 별도 처리

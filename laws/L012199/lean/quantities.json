@@ -1,0 +1,107 @@
+{
+ "counts": {
+  "index": 4,
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A5.N2",
+   "src": "L012199.A5.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A5.N2",
+   "src": "L012199.A5.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A5.N2",
+   "src": "L012199.A5.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수4",
+   "owner": "A5.N2",
+   "src": "L012199.A5.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조3항해당",
+   "owner": "A9.N1",
+   "src": "L012199.A9.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012199.A8.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조3항해당",
+   "owner": "A9.N2",
+   "src": "L012199.A9.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012199.A8.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조3항해당",
+   "owner": "A9.N3",
+   "src": "L012199.A9.P3",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012199.A8.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조3항해당",
+   "owner": "A9.N4",
+   "src": "L012199.A9.P4",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012199.A8.P3"
+    }
+   ]
+  }
+ ]
+}

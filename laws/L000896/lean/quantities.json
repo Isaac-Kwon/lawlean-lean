@@ -1,0 +1,42 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1조목적",
+   "owner": "A11.N1",
+   "src": "L000896.A11",
+   "status": "typed",
+   "stem": "□목적",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000896.A1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "시작전20일",
+   "owner": "A14.N1",
+   "src": "L000896.A14",
+   "status": "typed",
+   "stem": "시작전□",
+   "values": [
+    {
+     "days": 20,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

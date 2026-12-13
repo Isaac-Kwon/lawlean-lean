@@ -1,12 +1,16 @@
 {
  "entries": [
   {
-   "ident": "T5nyeongyeonggwa",
-   "term": "<<5년경과>>"
+   "ident": "QGonggaejeongbo",
+   "term": "<<□공개정보>>"
   },
   {
-   "ident": "T5cheonmanwoniha",
-   "term": "<<5천만원이하>>"
+   "ident": "QGeumaek",
+   "term": "<<□금액>>"
+  },
+  {
+   "ident": "QHaedanghwakin",
+   "term": "<<□해당확인>>"
   },
   {
    "ident": "Gaip",
@@ -161,8 +165,8 @@
    "term": "<<공고/1>>"
   },
   {
-   "ident": "Gonggogihan14il1",
-   "term": "<<공고기한14일/1>>"
+   "ident": "GonggogihanQ",
+   "term": "<<공고기한□>>"
   },
   {
    "ident": "Gonggobangbeop",
@@ -661,8 +665,8 @@
    "term": "<<벌금>>"
   },
   {
-   "ident": "Beolgeum200maniha",
-   "term": "<<벌금200만이하>>"
+   "ident": "BeolgeumQ",
+   "term": "<<벌금□>>"
   },
   {
    "ident": "Beolgeumhyeonggwa",
@@ -1231,6 +1235,10 @@
   {
    "ident": "Singogeojit",
    "term": "<<신고거짓>>"
+  },
+  {
+   "ident": "SingogihanQ",
+   "term": "<<신고기한□>>"
   },
   {
    "ident": "Singobangbeop",
@@ -1809,24 +1817,8 @@
    "term": "<<정할수있음>>"
   },
   {
-   "ident": "Je18jogonggaejeongbo",
-   "term": "<<제18조공개정보>>"
-  },
-  {
-   "ident": "Je1hanggeumaek",
-   "term": "<<제1항금액>>"
-  },
-  {
-   "ident": "Je1hanghaedanghwakin",
-   "term": "<<제1항해당확인>>"
-  },
-  {
    "ident": "Je1hohaedang",
    "term": "<<제1호해당>>"
-  },
-  {
-   "ident": "Je2hanggeumaek",
-   "term": "<<제2항금액>>"
   },
   {
    "ident": "Jegong",
@@ -2085,8 +2077,8 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok2nyeoniha",
-   "term": "<<징역2년이하>>"
+   "ident": "JingyeokQ",
+   "term": "<<징역□>>"
   },
   {
    "ident": "Chaegwon",
@@ -2233,8 +2225,8 @@
    "term": "<<최고한도>>"
   },
   {
-   "ident": "Choeso14il",
-   "term": "<<최소14일>>"
+   "ident": "ChoesoQ",
+   "term": "<<최소□>>"
   },
   {
    "ident": "Chulyeonbojo",
@@ -2279,6 +2271,10 @@
   {
    "ident": "Tongji3",
    "term": "<<통지/3>>"
+  },
+  {
+   "ident": "TongjigihanQ",
+   "term": "<<통지기한□>>"
   },
   {
    "ident": "Tongjigihanyeongeopil",

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011536
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
 opaque «개발/1» : World → Entity → Prop
 opaque «개선명령발령/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -59,6 +58,8 @@ opaque «평가/1» : World → Entity → Prop
 opaque «평가/3» : World → Entity → Entity → Entity → Prop
 opaque «필요인정» : World → Entity → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
+
+opaque «□지정» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -256,8 +257,6 @@ opaque «지정변경» : World → Entity → Entity → Prop
 
 opaque «심의» : World → Entity → Entity → Prop
 
-opaque «제9조1항지정» : World → Entity → Entity → Prop
-
 opaque «해제변경시도» : World → Entity → Prop
 
 opaque «방법절차필요사항» : World → Entity → Prop
@@ -301,8 +300,6 @@ opaque «준수기준» : World → Entity → Entity → Prop
 opaque «초과» : World → Entity → Entity → Prop
 
 opaque «구역기간» : World → Entity → Entity → Prop
-
-opaque «사용기한3년» : World → Entity → Prop
 
 opaque «적합조치» : World → Entity → Entity → Prop
 
@@ -361,8 +358,6 @@ def «기준사항».delegated : Delegated Unit :=
 opaque «정하다» : World → Entity → Entity → Prop
 
 opaque «고시» : World → Entity → Entity → Prop
-
-opaque «주기5년» : World → Entity → Entity → Prop
 
 opaque «빛환경영향» : World → Entity → Entity → Prop
 
@@ -966,7 +961,7 @@ def A10.N1 : NormB (Entity × Entity) :=
     --| 주체: 시도지사 (x 는 특별시장·광역시장·특별자치시장·도지사 또는 특별자치도지사(시ㆍ도지사)이다)
     subject := fun w (x, y) => («시도지사» w x)
     --| 조건: 제9조1항지정 (x 가 y 를 제9조제1항에 따라 지정한 상태), 지정목적상실 (x 의 조명환경관리구역 지정목적이 상실된 상태), 변경필요 (x 가 개체 y 를 변경할 필요가 있는 상태)
-    cond := fun w (x, y) => ((«제9조1항지정» w x y) ∧ ((«지정목적상실» w y) ∨ («변경필요» w x y)))
+    cond := fun w (x, y) => ((«□지정» (.ref "L011536.A9.P1") w x y) ∧ ((«지정목적상실» w y) ∨ («변경필요» w x y)))
     --| 행위: 지정해제 (x 가 개체 y 의 지정을 해제한 사건), 지정변경 (x 가 개체 y 의 지정을 변경한 사건)
     act := fun w (x, y) => (∃ e : Entity, (((«지정해제/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ (∃ e : Entity, ((«지정변경/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)))) }
 
@@ -1039,7 +1034,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소유자등 (x 는 소유자등 (조명기구의 소유자·점유자 등))
     subject := fun w (x, i, k) => («소유자등/2» w x i)
     --| 조건: 조명환경관리구역지정 (x 가 구역 y 를 조명환경관리구역으로 지정한 상태), 지정변경됨 (x 구역의 지정이 제10조제1항에 따라 변경된 상태), 설치됨 (x 가 조명기구 y 를 설치한 상태), 초과 (조명기구 x 가 빛방사허용기준 y 를 초과함), 빛방사허용기준 (x 는 조명환경관리구역에서 허용되는 빛방사허용기준), 구역기간 (x 구역의 지정 또는 변경일로부터 기간 y 가 지남)
-    cond := fun w (x, i, k) => (((«조명환경관리구역지정» w k i) ∨ («지정변경됨» w k i)) ∧ («설치됨» w x i) ∧ (∃ auto21 : Entity, ((«빛방사허용기준» w auto21) ∧ («초과» w i auto21))) ∧ (∃ auto22 : Entity, ((«3년» w auto22) ∧ («구역기간» w k auto22))))
+    cond := fun w (x, i, k) => (((«조명환경관리구역지정» w k i) ∨ («지정변경됨» w k i)) ∧ («설치됨» w x i) ∧ (∃ auto21 : Entity, ((«빛방사허용기준» w auto21) ∧ («초과» w i auto21))) ∧ (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.period { years := 3 })) ∧ («구역기간» w k auto22))))
     --| 행위: 적합조치 (x 가 y 를 빛방사허용기준에 적합하도록 조치함), 빛방사허용기준 (x 는 조명환경관리구역에서 허용되는 빛방사허용기준)
     act := fun w (x, i, k) => (∃ e : Entity, ((«적합조치» w e x) ∧ Sym.«대상» w e i ∧ (∃ auto23 : Entity, ((«빛방사허용기준» w auto23) ∧ («적합조치기준» w e auto23))))) }
 
@@ -1167,7 +1162,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 관할지역 (지역 y 는 시ㆍ도지사 x 의 관할 지역이다)
     cond := fun w (x, y, e) => («관할지역» w x y)
     --| 행위: 빛환경영향 (c 는 지역 y 의 빛환경이 주변지역에 미치는 환경상 영향이다), 평가 (사건 e 에서 x 가 대상 c 를 평가한다), 주기5년 (사건 e 가 5년마다 1회 이상 반복되어야 함을 나타내는 시간 조건 (기한 개체 y))
-    act := fun w (x, y, e) => (∃ c : Entity, ((«빛환경영향» w c y) ∧ («평가/3» w e x c) ∧ («주기5년» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
+    act := fun w (x, y, e) => (∃ c : Entity, ((«빛환경영향» w c y) ∧ («평가/3» w e x c) ∧ (Quantity.span .le ({ years := 5 }) w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
 --| 인공조명에 의한 빛공해 방지법 · L011536.A16 · 규범 N2 (obligation)
 --| 상대방 기후에너지환경부장관은 기관 개체
@@ -1325,7 +1320,8 @@ def A18.P1 : SanctionB :=
     --| 부과 요건: 명령불이행 (x 가 y 의 사용중지 또는 사용제한 명령을 따르지 아니함)
     trigger := fun w x => (∃ y : Entity, («명령불이행» w x y))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 인공조명에 의한 빛공해 방지법 · L011536.A18.P2.I1 · 과태료 (필수, 시도지사)
 def A18.P2.I1 : SanctionB :=
@@ -1335,7 +1331,8 @@ def A18.P2.I1 : SanctionB :=
     --| 부과 요건: 기한내조치위반 (x 가 y 에 대해 제12조제2항에 따른 빛방사허용기준 적합 조치를 하지 아니함)
     trigger := fun w x => (∃ i k : Entity, ((Sym.NormB.violatedBy A12.N1 w (x, i, k)) ∨ («기한내조치위반» w x i)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 인공조명에 의한 빛공해 방지법 · L011536.A18.P2.I2 · 과태료 (필수, 시도지사)
 def A18.P2.I2 : SanctionB :=
@@ -1345,7 +1342,8 @@ def A18.P2.I2 : SanctionB :=
     --| 부과 요건: 준수사항위반 (x 가 제16조의2제5항 준수사항을 지키지 아니함)
     trigger := fun w x => (∃ i : Entity, («준수사항위반» w x i))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 인공조명에 의한 빛공해 방지법 · L011536.A18.P3.I1 · 과태료 (필수, 시도지사)
 def A18.P3.I1 : SanctionB :=
@@ -1355,7 +1353,8 @@ def A18.P3.I1 : SanctionB :=
     --| 부과 요건: 보고자료미이행 (x 가 제17조제1항·제2항에 따른 보고 또는 자료제출을 이행하지 아니하거나 거짓으로 함)
     trigger := fun w x => (∃ i : Entity, («보고자료미이행» w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 인공조명에 의한 빛공해 방지법 · L011536.A18.P3.I2 · 과태료 (필수, 시도지사)
 def A18.P3.I2 : SanctionB :=
@@ -1365,7 +1364,8 @@ def A18.P3.I2 : SanctionB :=
     --| 부과 요건: 출입검사방해 (x 가 제17조제1항·제2항에 따른 관계 공무원의 출입·검사를 거부·방해하거나 기피함)
     trigger := fun w x => (∃ i : Entity, («출입검사방해» w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 인공조명에 의한 빛공해 방지법 · L011536.A17_3 · 간주 «공무원»
 def A17_3.P1 : Deeming :=

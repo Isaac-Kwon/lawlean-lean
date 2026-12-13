@@ -62,9 +62,6 @@ opaque «입지선정위원회미설치» : World → Entity → Prop
 opaque «입지협의/1» : World → Entity → Prop
 opaque «입지후보지» : World → Entity → Prop
 opaque «재정지원/1» : World → Entity → Prop
-opaque «제1항각호사항» : World → Entity → Prop
-opaque «제5조대상설치» : World → Entity → Entity → Prop
-opaque «제6조1항설치» : World → Entity → Entity → Prop
 opaque «조례기준/1» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
 opaque «종합/1» : World → Entity → Prop
@@ -89,6 +86,10 @@ opaque «포함조치/1» : World → Entity → Prop
 opaque «허가받은사항» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «환경상영향/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□각호사항» : Quantity.Value → World → Entity → Prop
+opaque «□대상설치» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□설치» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «수도권매립지관리공사장» : World → Entity → Prop
 
@@ -957,7 +958,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 행위: 입지선정계획 (x 는 폐기물처리시설의 입지선정계획), 입지선정계획공고 (사건 e 에서 x 가 입지선정계획을 결정·공고함)
     act := fun w (x, e) => (∃ p : Entity, ((«입지선정계획» w p) ∧ («입지선정계획공고» w e p)))
     --| 면제: -
-    exempt := fun w (x, e) => (∃ g : Entity, ((«제5조대상설치» w g x) ∨ («제6조1항설치» w g x))) }
+    exempt := fun w (x, e) => (∃ g : Entity, ((«□대상설치» (.ref "L000156.A5") w g x) ∨ («□설치» (.ref "L000156.A6.P1") w g x))) }
 
 --| 폐기물처리시설 설치촉진 및 주변지역지원 등에 관한 법률 · L000156.A9.P2.I1 · 규범 N2 (obligation)
 def A9.N2 : NormB (Entity × Entity) :=
@@ -1291,7 +1292,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, e, p) => («기후에너지환경부장관» w x)
     --| 조건: -
-    cond := fun w (x, e, p) => ((«폐기물처리시설설치계획» w p) ∧ («결정또는승인예정» w x p) ∧ (∃ auto8 : Entity, ((«제1항각호사항» w auto8) ∧ («포함» w p auto8))))
+    cond := fun w (x, e, p) => ((«폐기물처리시설설치계획» w p) ∧ («결정또는승인예정» w x p) ∧ (∃ auto8 : Entity, ((«□각호사항» (.ref "L000156.A12.P1") w auto8) ∧ («포함» w p auto8))))
     --| 행위: 협의 (사건 e 에서 행위자가 상대방과 협의함)
     act := fun w (x, e, p) => (∃ b : Entity, ((«관계행정기관장» w b) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ («협의/1» w e))) }
 
@@ -1797,7 +1798,8 @@ def A31 : SanctionB :=
     --| 부과 요건: 허가대상행위 (행위 e 가 제11조의2제1항 각 호에 해당하는 행위이다), 허가받다 (x 가 사건 a 에 대해 허가를 받은 것 (허가 대상 a)), 원상회복명령 (기관 b 가 개인 x 에게 원상회복을 명한 처분 c), 위반원상회복 (x 가 원상회복명령 c 를 위반함)
     trigger := fun w x => (∃ e : Entity, (((«허가대상행위» w e x) ∧ ¬ («허가받다» w x e)) ∨ (∃ c : Entity, ((«원상회복명령» w c x) ∧ («위반원상회복» w x c)))))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 폐기물처리시설 설치촉진 및 주변지역지원 등에 관한 법률 · L000156 · 간주 «계획관리지역 지정 및 도시군계획시설 결정»
 def A11 : Deeming :=

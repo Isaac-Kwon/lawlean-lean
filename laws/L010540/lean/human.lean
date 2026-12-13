@@ -427,7 +427,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기간 (x 는 기간 (시점에서 시점까지)), 기간종료 (기간 g 가 종료된 사건 e)
     cond := fun w (x, g, e) => ((«기간» w g) ∧ («기간종료» w e g))
     --| 행위: 진상조사보고서 (x 는 한센인피해사건진상조사보고서), 작성 (e 는 개체 y 를 작성하는 사건), 6개월이내 (6개월 이내)
-    act := fun w (x, g, e) => (∃ r : Entity, ((«진상조사보고서» w r) ∧ («작성» w e r) ∧ Sym.«행위자» w e x ∧ (Sym.evaluative2 "6개월 이내" "L010540.A7" w e g))) }
+    act := fun w (x, g, e) => (∃ r : Entity, ((«진상조사보고서» w r) ∧ («작성» w e r) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ months := 6 }) w e g))) }
 
 --| 한센인피해사건의 진상규명 및 피해자 지원 등에 관한 법률 · L010540.A8.P1 · 규범 N1 (permission)
 --| 기념 목적이 조문의 입법 목적이며 세부 사업은 각 호로 열거된다
@@ -548,7 +548,8 @@ def A14.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A12.N1 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 한센인피해사건의 진상규명 및 피해자 지원 등에 관한 법률 · L010540.A14.P2 · 형벌 (필수, 법원)
 def A14.P2 : SanctionB :=
@@ -558,7 +559,8 @@ def A14.P2 : SanctionB :=
     --| 부과 요건: 의료지원금등 (x 는 의료지원금등 (이 법에서 정의된 의료지원금 및 그 밖의 지원금)), 부정지급 (x 가 거짓 또는 부정한 방법으로 의료지원금등 i 를 지급받거나 지급받게 함)
     trigger := fun w x => (∃ i : Entity, ((«의료지원금등» w i) ∧ («부정지급» w x i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 한센인피해사건의 진상규명 및 피해자 지원 등에 관한 법률 · L010540.A13 · 간주 «공무원»
 def A13 : Deeming :=

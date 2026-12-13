@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000186
 open Lawlean Lawlean.Sym
 
-opaque «5년마다1회전수조사» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «검사요구/1» : World → Entity → Prop
 opaque «결정» : World → Entity → Prop
@@ -22,7 +21,6 @@ opaque «누구든지» : World → Entity → Prop
 opaque «대행/1» : World → Entity → Prop
 opaque «동등» : World → Entity → Prop
 opaque «따름/2» : World → Entity → Entity → Prop
-opaque «매년4월10일» : World → Entity → Prop
 opaque «명령/3» : World → Entity → Entity → Entity → Prop
 opaque «모니터링/3» : World → Entity → Entity → Entity → Prop
 opaque «모니터링결과» : World → Entity → Entity → Prop
@@ -79,6 +77,10 @@ opaque «편의용품갖춤/1» : World → Entity → Prop
 opaque «편의제공/1» : World → Entity → Prop
 opaque «편의제공/2» : World → Entity → Entity → Prop
 opaque «필요범위» : World → Entity → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□전수조사» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -588,8 +590,6 @@ opaque «단속» : World → Entity → Entity → Prop
 
 opaque «소속공무원» : World → Entity → Entity → Prop
 
-opaque «제4항위반» : World → Entity → Entity → Prop
-
 opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
   { src := "L000186.A17.P7", instrument := "대통령령", what := "주차표지 발급 대상ㆍ절차, 회수 및 재발급 제한 기준ㆍ절차, 주차 방해 행위 기준" }
@@ -682,7 +682,7 @@ def «통신시설» : World → Entity → Prop :=
 
 --| 장애인ㆍ노인ㆍ임산부 등의 편의증진 보장에 관한 법률 · L000186 · 정의 «편의증진일»
 def «편의증진일» : World → Entity → Prop :=
-  fun w x => ((«날» w x) ∧ («매년4월10일» w x))
+  fun w x => ((«날» w x) ∧ («매년□» (.dayOfYear 4 10) w x))
 
 --| 장애인ㆍ노인ㆍ임산부 등의 편의증진 보장에 관한 법률 · L000186.A8 · 정의 «편의시설기준적합»
 def «편의시설기준적합» : World → Entity → Prop :=
@@ -1233,7 +1233,7 @@ def A11.N3 : NormB (Entity × Entity) :=
     --| 조건: 실태조사 (c 는 행위자 x 가 실시하는 편의시설 설치에 관한 실태조사 사건 e)
     cond := fun w (x, e) => ((«실태조사/1» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 전수조사 (x 는 실태조사의 전수조사 방법), 표본조사 (x 는 실태조사의 표본조사 방법)
-    act := fun w (x, e) => (((«전수조사» w e) ∨ («표본조사» w e)) ∧ (∃ auto5 : Entity, ((«5년마다1회전수조사» w auto5) ∧ («주기» w e auto5)))) }
+    act := fun w (x, e) => (((«전수조사» w e) ∨ («표본조사» w e)) ∧ (∃ auto5 : Entity, ((«□전수조사» (.freq 1 { years := 5 }) w auto5) ∧ («주기» w e auto5)))) }
 
 --| 장애인ㆍ노인ㆍ임산부 등의 편의증진 보장에 관한 법률 · L000186.A11.P4 · 규범 N5 (power)
 def A11.N5 : NormB (Entity × Entity × Entity) :=
@@ -1574,7 +1574,7 @@ def A17.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시설주관기관 (x 는 편의시설 설치·운영을 지도·감독하는 중앙행정기관의 장, 시·도지사, 시장·군수·구청장, 교육감)
     subject := fun w (x, y, z) => («시설주관기관» w x)
     --| 조건: 공무원 (x 는 공무원), 소속공무원 (y 는 x 소속 공무원), 제4항위반 (x 가 제4항을 위반하여 주차한 상태)
-    cond := fun w (x, y, z) => (∃ w' : Entity, ((«공무원» w w') ∧ («소속공무원» w w' x) ∧ («제4항위반» w y z)))
+    cond := fun w (x, y, z) => (∃ w' : Entity, ((«공무원» w w') ∧ («소속공무원» w w' x) ∧ («□위반» (.ref "L000186.A17.P4") w y z)))
     --| 행위: 단속 (x 가 공무원 y 로 하여금 단속하게 한다)
     act := fun w (x, y, z) => (∃ w' : Entity, («단속» w x w')) }
 

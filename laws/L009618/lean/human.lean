@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009618
 open Lawlean Lawlean.Sym
 
-opaque «3년경과» : World → Entity → Prop
 opaque «고려» : World → Entity → Entity → Prop
 opaque «고지» : World → Entity → Prop
 opaque «공로금지급/1» : World → Entity → Prop
@@ -29,6 +28,8 @@ opaque «추모목적설립/1» : World → Entity → Prop
 opaque «특별공로금지급/1» : World → Entity → Prop
 opaque «특별위로금지급/1» : World → Entity → Prop
 opaque «특수임무수행자보상심의위원회» : World → Entity → Prop
+
+opaque «□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -273,8 +274,6 @@ opaque «위원회기각결정» : World → Entity → Entity → Prop
 
 opaque «지급신청일» : World → Entity → Entity → Prop
 
-opaque «5월경과» : World → Entity → Entity → Prop
-
 opaque «재심의결정서정본» : World → Entity → Prop
 
 opaque «제기» : World → Entity → Entity → Prop
@@ -415,7 +414,7 @@ def A2_2.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => (∃ b : Entity, ((«특수임무수행자보상심의위원회» w b) ∧ Sym.«행위자» w e b))
     --| 조건: 적용배제 (x 는 이 법 적용대상에서 제외됨), 집행종료 (x 에 대한 형의 집행이 종료됨 또는 집행을 받지 아니하기로 확정됨), 뉘우침현저 (그의 뉘우친 정도가 현저하다고 인정되는 경우)
-    cond := fun w (x, e) => ((«적용배제» w x) ∧ (∃ f : Entity, ((«집행종료» w f) ∧ Sym.«대상» w f x ∧ («3년경과» w f))) ∧ (OT.evaluative "그의 뉘우친 정도가 현저하다고 인정되는 경우" "L009618.A2_2.P2" w x))
+    cond := fun w (x, e) => ((«적용배제» w x) ∧ (∃ f : Entity, ((«집행종료» w f) ∧ Sym.«대상» w f x ∧ («□경과» (.period { years := 3 }) w f))) ∧ (OT.evaluative "그의 뉘우친 정도가 현저하다고 인정되는 경우" "L009618.A2_2.P2" w x))
     --| 행위: 재결정 (위원회 사건 e 에서 x 를 다시 적용대상자로 결정), 보상행위 (위원회가 x 에게 보상을 행함)
     act := fun w (x, e) => ((«재결정» w e x) ∧ («보상행위» w e x)) }
 
@@ -615,7 +614,7 @@ def A11.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 지급신청 (x 는 보상금등의 지급신청)
     cond := fun w (x, i, k, a) => ((«지급신청» w i) ∧ («접수» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i)
     --| 행위: 지급결정 (사건 e 는 위원회가 지급여부와 금액을 결정하는 행위), 5월이내 (5월 이내)
-    act := fun w (x, i, k, a) => (∃ e : Entity, ((«지급결정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "5월 이내" "L009618.A11" w a e)))
+    act := fun w (x, i, k, a) => (∃ e : Entity, ((«지급결정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ months := 5 }) w a e)))
     --| 면제: 기간내결정불능 (이 기간 이내에 결정할 수 없는 상당한 이유가 있는 경우)
     exempt := fun w (x, i, k, a) => (OT.evaluative "이 기간 이내에 결정할 수 없는 상당한 이유가 있는 경우" "L009618.A11" w i) }
 
@@ -679,7 +678,7 @@ def A17.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 제기 (e 는 소의 제기 사건, c 는 그 소송)
     act := fun w (x, e, c, d) => ((«제기» w e c) ∧ Sym.«행위자» w e x)
     --| 면제: 지급신청 (x 는 보상금등의 지급신청), 지급신청일 (d 는 지급신청 x 가 있는 날), 5월경과 (기간 d 부터 5월이 경과된 시점 t)
-    exempt := fun w (x, e, c, d) => (∃ s d t : Entity, ((«지급신청» w s) ∧ («지급신청일» w d s) ∧ («5월경과» w d t))) }
+    exempt := fun w (x, e, c, d) => (∃ s d t : Entity, ((«지급신청» w s) ∧ («지급신청일» w d s) ∧ (Quantity.span .ge ({ months := 5 }) w d t))) }
 
 --| 특수임무수행자 보상에 관한 법률 · L009618.A17.P2 · 규범 N2 (obligation)
 --| 기한: 결정서정본 송달일부터 60일 이내 (기한 술어는 ot/timely 로 취급하지 않고 원문 숫자 그대로 후속 검토)

@@ -52,6 +52,12 @@ opaque «특별검사직무경비» : World → Entity → Prop
 opaque «해임» : World → Entity → Prop
 opaque «후임특별검사» : World → Entity → Prop
 
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□사건» : Quantity.Value → World → Entity → Prop
+opaque «보고기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «보고기한□/1.1» : Quantity.Value → World → Entity → Prop
+opaque «인계기한□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적규정» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
@@ -69,8 +75,6 @@ opaque «수사» : World → Entity → Prop
 opaque «수사대상» : World → Entity → Prop
 
 opaque «여론조작행위» : World → Entity → Prop
-
-opaque «제1호사건» : World → Entity → Prop
 
 opaque «범죄혐의자관련불법행위» : World → Entity → Prop
 
@@ -184,10 +188,6 @@ opaque «재직중» : World → Entity → Prop
 
 opaque «퇴직후» : World → Entity → Prop
 
-opaque «제9조제3항경우» : World → Entity → Prop
-
-opaque «제11조경우» : World → Entity → Prop
-
 opaque «준용대상» : World → Entity → Prop
 
 opaque «본법» : World → Entity → Prop
@@ -209,8 +209,6 @@ opaque «준비» : World → Entity → Entity → Prop
 opaque «준비기간만료» : World → Entity → Prop
 
 opaque «수사완료» : World → Entity → Entity → Prop
-
-opaque «제2조사건» : World → Entity → Prop
 
 opaque «공소결정» : World → Entity → Entity → Prop
 
@@ -313,8 +311,6 @@ opaque «활동내역» : World → Entity → Entity → Prop
 opaque «업무서류» : World → Entity → Entity → Prop
 
 opaque «공소제기일까지» : World → Entity → Entity → Prop
-
-opaque «인계기한10일» : World → Entity → Prop
 
 opaque «법원» : World → Entity → Prop
 
@@ -558,11 +554,11 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 주체: 특별검사등, 파견공무원 (x 는 제6조제4항에 따라 파견된 공무원), 직무보조원 (x 는 특별검사의 직무보조를 위하여 채용된 사람)
     subject := fun w (x, c) => ((«특별검사등» w x) ∨ («파견공무원» w x) ∨ («직무보조원» w x))
     --| 조건: 수사내용 (x 는 특별검사의 수사 내용), 제9조제3항경우 (x 는 제9조제3항 및 제4항에 따른 경우), 제11조경우 (x 는 제11조에 따른 경우)
-    cond := fun w (x, c) => ((«수사내용» w c) ∧ ¬ («제9조제3항경우» w c) ∧ ¬ («제11조경우» w c))
+    cond := fun w (x, c) => ((«수사내용» w c) ∧ ¬ («□경우» (.ref "L013128.A9.P3") w c) ∧ ¬ («□경우» (.ref "L013128.A11") w c))
     --| 행위: -
     act := fun w (x, c) => (∃ e : Entity, (((«공표» w e) ∨ («누설» w e)) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c))
     --| 면제: 제9조제3항경우 (x 는 제9조제3항 및 제4항에 따른 경우), 제11조경우 (x 는 제11조에 따른 경우)
-    exempt := fun w (x, c) => ((«제9조제3항경우» w c) ∨ («제11조경우» w c)) }
+    exempt := fun w (x, c) => ((«□경우» (.ref "L013128.A9.P3") w c) ∨ («□경우» (.ref "L013128.A11") w c)) }
 
 --| 드루킹의 인터넷상 불법 댓글 조작 사건과 관련된 진상규명을 위한 특별검사의 임명 등에 관한 법률 · L013128.A8.P3 · 규범 N3 (prohibition)
 def A8.N3 : NormB (Entity × Entity) :=
@@ -619,7 +615,7 @@ def A9.N3 : NormB (Entity × Entity) :=
     --| 주체: 특별검사 (x 는 이 법에 따라 임명된 특별검사)
     subject := fun w (x, k) => («특별검사» w x)
     --| 조건: 준비기간만료 (x 는 준비기간이 만료된 날), 제2조사건 (x 는 제2조 각 호의 사건)
-    cond := fun w (x, k) => ((«준비기간만료» w k) ∧ («제2조사건» w k))
+    cond := fun w (x, k) => ((«준비기간만료» w k) ∧ («□사건» (.ref "L013128.A2") w k))
     --| 행위: 공소결정 (x 가 사건 y 에 대해 공소제기 여부를 결정함)
     act := fun w (x, k) => (∃ c : Entity, («공소결정» w x c)) }
 
@@ -741,7 +737,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 처리보고대상사건 (x 는 제2조 각 호의 사건 (특별검사의 수사대상 사건)), 불기소결정 (사건 k 에 대하여 특별검사가 공소를 제기하지 아니하는 결정을 함 (x 는 특별검사, k 는 사건)), 공소제기 (x 는 공소의 제기), 판결확정 (사건 k 의 판결이 확정됨)
     cond := fun w (x, k, a) => ((«처리보고대상사건» w k) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k ∧ ((«불기소결정» w x k) ∨ («공소제기/2» w x k) ∨ («판결확정» w k)))
     --| 행위: 보고 (x 가 y 에게 사유 z 를 보고함), 대통령 (x 는 대통령), 국회 (x 는 국회), 보고기한10일 (사건 k 의 사유 발생 시점 a 로부터 10일 이내에 보고 사건 e 가 이루어짐)
-    act := fun w (x, k, a) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto13 : Entity, ((«대통령» w auto13) ∧ Sym.«상대방» w e auto13)) ∧ (∃ auto14 : Entity, ((«국회» w auto14) ∧ Sym.«상대방» w e auto14)) ∧ Sym.«내용» w e k ∧ (Sym.evaluative2 "10일 이내" "L013128.A11" w k e))) }
+    act := fun w (x, k, a) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto13 : Entity, ((«대통령» w auto13) ∧ Sym.«상대방» w e auto13)) ∧ (∃ auto14 : Entity, ((«국회» w auto14) ∧ Sym.«상대방» w e auto14)) ∧ Sym.«내용» w e k ∧ («보고기한□» (.period { days := 10 }) w k e))) }
 
 --| 드루킹의 인터넷상 불법 댓글 조작 사건과 관련된 진상규명을 위한 특별검사의 임명 등에 관한 법률 · L013128.A12 · 규범 N1 (permission)
 --| '특별검사의 명을 받은 특별검사보'는 특별검사보명받은(x) 로 표기; 수사중(x,k) 은 암묵적 결속(권한 범위)
@@ -906,7 +902,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사건 (x 는 소송·수사 사건), 특별검사 (x 는 이 법에 따라 임명된 특별검사), 공소불제기결정 (e 는 특별검사가 공소를 제기하지 아니하는 결정을 한 사건), 판결확정 (사건 k 의 판결이 확정됨)
     cond := fun w (x, k, a) => ((«사건» w k) ∧ («특별검사» w x) ∧ ((«공소불제기결정» w k) ∨ («판결확정» w k)))
     --| 행위: 보고 (x 가 y 에게 사유 z 를 보고함), 대통령 (x 는 대통령), 활동내역 (c 는 사건 k 에 관한 비용지출 및 활동내역 등에 관한 사항), 보고기한10일 (사건 k 의 사유 발생 시점 a 로부터 10일 이내에 보고 사건 e 가 이루어짐)
-    act := fun w (x, k, a) => (∃ e c : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto20 : Entity, ((«대통령» w auto20) ∧ Sym.«상대방» w e auto20)) ∧ Sym.«내용» w e c ∧ («활동내역» w c k) ∧ (OT.evaluative "10일 이내" "L013128.A11" w e) ∧ («서면» w e))) }
+    act := fun w (x, k, a) => (∃ e c : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto20 : Entity, ((«대통령» w auto20) ∧ Sym.«상대방» w e auto20)) ∧ Sym.«내용» w e c ∧ («활동내역» w c k) ∧ («보고기한□/1.1» (.period { days := 10 }) w e) ∧ («서면» w e))) }
 
 --| 드루킹의 인터넷상 불법 댓글 조작 사건과 관련된 진상규명을 위한 특별검사의 임명 등에 관한 법률 · L013128.A17 · 규범 N2 (obligation)
 --| 단서(공소제기 시 중간보고)는 N1 과 짝을 이루는 별도 의무이므로 exempt 로 처리하지 않고 아래 N2 를 보완하는 규범으로 취급할 수 없어 설명을 issues 에 대신 적는다. 검찰총장 은 '검찰총장'(1) 기호로 둔다
@@ -918,7 +914,7 @@ def A17.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사건 (x 는 소송·수사 사건), 특별검사 (x 는 이 법에 따라 임명된 특별검사), 공소불제기결정 (e 는 특별검사가 공소를 제기하지 아니하는 결정을 한 사건), 판결확정 (사건 k 의 판결이 확정됨)
     cond := fun w (x, k, d) => ((«사건» w k) ∧ («특별검사» w x) ∧ ((«공소불제기결정» w k) ∨ («판결확정» w k)))
     --| 행위: 인계 (x 가 사건 y 를 z 에게 인계함), 업무서류 (c 는 특별검사가 보관하는 업무 관련 서류 등), 인계기한10일 (e 는 10일 이내에 이루어지는 인계)
-    act := fun w (x, k, d) => (∃ e c : Entity, ((«인계/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto21 : Entity, ((«검찰총장» w auto21) ∧ Sym.«상대방» w e auto21)) ∧ Sym.«내용» w e c ∧ («업무서류» w c k) ∧ («인계기한10일» w e)))
+    act := fun w (x, k, d) => (∃ e c : Entity, ((«인계/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto21 : Entity, ((«검찰총장» w auto21) ∧ Sym.«상대방» w e auto21)) ∧ Sym.«내용» w e c ∧ («업무서류» w c k) ∧ («인계기한□» (.period { days := 10 }) w e)))
     --| 면제: 공소제기 (x 는 공소의 제기)
     exempt := fun w (x, k, d) => ((«공소제기» w k) ∧ False) }
 
@@ -975,7 +971,8 @@ def A20 : SanctionB :=
     --| 부과 요건: 위계위력방해 (x 가 사건 e 로 특별검사 등의 직무수행 k 를 위계 또는 위력으로 방해함), 특별검사직무수행 (k 는 특별검사 등의 직무수행)
     trigger := fun w x => (∃ e k : Entity, ((«위계위력방해» w e k) ∧ («특별검사직무수행» w k) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 드루킹의 인터넷상 불법 댓글 조작 사건과 관련된 진상규명을 위한 특별검사의 임명 등에 관한 법률 · L013128.A22 · 간주 «공무원»
 def A22 : Deeming :=

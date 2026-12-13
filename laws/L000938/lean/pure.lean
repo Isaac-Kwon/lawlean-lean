@@ -50,6 +50,8 @@ opaque Jikwon2 : World → Entity → Entity → Prop
 opaque Poham : World → Entity → Entity → Prop
 opaque Pilyohadagoinjeong : World → Entity → Prop
 
+opaque QJeongbo : Quantity.Value → World → Entity → Prop
+
 opaque Guningongjehoeseolrip : World → Entity → Prop
 
 opaque Gongjejedohwakrip : World → Entity → Prop
@@ -364,8 +366,6 @@ opaque Mingamgoyupoham : World → Entity → Prop
 
 opaque Bohojochi : World → Entity → Entity → Prop
 
-opaque Je1hangjeongbo : World → Entity → Prop
-
 opaque Yugajok : World → Entity → Entity → Prop
 
 opaque Jeongbu : World → Entity → Prop
@@ -427,8 +427,6 @@ opaque Geupyeosugeupgwon : World → Entity → Prop
 opaque Sayubalsaeng : World → Entity → Entity → Prop
 
 opaque Haengsaeopeum : World → Entity → Entity → Prop
-
-opaque T5nyeongyeonggwa : World → Entity → Entity → Prop
 
 opaque Sadanbeopin : World → Entity → Prop
 
@@ -976,7 +974,7 @@ def A14_2.N2 : NormB (Entity × Entity) :=
   { src := "L000938.A14_2.P2"
     kind := .obligation
     subject := fun w (x, i) => (Gongjehoe w x)
-    cond := fun w (x, i) => (∃ c : Entity, ((Je1hangjeongbo w c) ∧ (Jaryocheori w x c) ∧ (Jeongbo w i) ∧ (Poham w c i)))
+    cond := fun w (x, i) => (∃ c : Entity, ((QJeongbo (.ref "L000938.A14_2.P1") w c) ∧ (Jaryocheori w x c) ∧ (Jeongbo w i) ∧ (Poham w c i)))
     act := fun w (x, i) => (Bohojochi w x i) }
 
 def A15.N1 : NormB (Entity) :=
@@ -1083,7 +1081,7 @@ def A18.N1 : NormB (Entity × Entity) :=
   { src := "L000938.A18"
     kind := .declaration
     subject := fun w (x, a) => (Hoewon w x)
-    cond := fun w (x, a) => (((Geupyeosugeupgwon w x) ∨ (Banhwancheonggugwon1 w x)) ∧ (Sayubalsaeng w a x) ∧ (Haengsaeopeum w x a) ∧ (T5nyeongyeonggwa w a x))
+    cond := fun w (x, a) => (((Geupyeosugeupgwon w x) ∨ (Banhwancheonggugwon1 w x)) ∧ (Sayubalsaeng w a x) ∧ (Haengsaeopeum w x a) ∧ (Quantity.span .ge ({ years := 5 }) w a x))
     act := fun w (x, a) => (Somyeol w x) }
 
 def A21.P1 : SanctionB :=

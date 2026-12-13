@@ -82,6 +82,9 @@ opaque «행정청» : World → Entity → Prop
 opaque «협회» : World → Entity → Prop
 opaque «홍보교육/1» : World → Entity → Prop
 
+opaque «□결격» : Quantity.Value → World → Entity → Prop
+opaque «기간상한□» : Quantity.Value → World → Entity → Prop
+
 opaque «재난발생» : World → Entity → Prop
 
 opaque «기업활동중단» : World → Entity → Prop
@@ -390,8 +393,6 @@ opaque «결격기간경과» : World → Entity → Entity → Prop
 
 opaque «임원» : World → Entity → Entity → Prop
 
-opaque «제3호결격» : World → Entity → Prop
-
 opaque «사람» : World → Entity → Prop
 
 opaque «복제» : World → Entity → Entity → Prop
@@ -460,8 +461,6 @@ opaque «처분사유행위» : World → Entity → Prop
 
 opaque «영업정지명령» : World → Entity → Entity → Prop
 
-opaque «기간상한6개월» : World → Entity → Prop
-
 opaque «계약» : World → Entity → Prop
 
 opaque «영업» : World → Entity → Entity → Prop
@@ -473,8 +472,6 @@ opaque «영업정지처분» : World → Entity → Prop
 opaque «처분이전계약» : World → Entity → Entity → Prop
 
 opaque «대행업무» : World → Entity → Entity → Prop
-
-opaque «제17조1항2호» : World → Entity → Prop
 
 opaque «대행비용반납» : World → Entity → Entity → Prop
 
@@ -1352,7 +1349,7 @@ def A14.N1 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («자» w x)
     --| 조건: 제3호결격 (x 가 제14조 제3호에 해당하는 자 (무관 항의 결합용)), 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조)), 임원 (법인 x 의 임원 y)
-    cond := fun w x => ((«제3호결격» w x) ∨ ((«법인» w x) ∧ (∃ y : Entity, ((«임원» w x y) ∧ («제3호결격» w y)))))
+    cond := fun w x => ((«□결격» (.ref "L010485.A14.I3") w x) ∨ ((«법인» w x) ∧ (∃ y : Entity, ((«임원» w x y) ∧ («□결격» (.ref "L010485.A14.I3") w y)))))
     --| 행위: 등록 (e 는 x 가 행정안전부장관에게 한 등록 사건)
     act := fun w x => («등록/1» w x) }
 
@@ -1440,7 +1437,7 @@ def A17.N2 : NormB (Entity × Entity) :=
     --| 조건: 대행자 (x 는 대행자 (재해경감 우수기업 인증 대행 업무를 맡은 자)), 등록요건미달 (x 가 제12조 제1항 등록요건에 미달하게 된 상태), 영업정지처분 (x 는 제17조에 따라 영업정지 처분을 받은 자), 처분사유행위 (x 가 영업정지 처분사유에 해당하는 행위를 함), 명의대여 (x 가 자기 명의를 다른 사람에게 사용하게 하거나 등록증을 대여함), 재해경감활동계획거짓작성 (x 가 재해경감활동계획을 거짓으로 작성함), 재해경감활동계획부실작성 (x 가 고의 또는 중대한 과실로 재해경감활동계획을 부실하게 작성함), 이법위반 (x 가 이 법 또는 이 법에 따른 명령을 위반함)
     cond := fun w (x, y) => ((«대행자» w y) ∧ ((«등록요건미달» w y) ∨ (∃ s : Entity, ((«영업정지처분/2» w y s) ∧ («처분사유행위» w y))) ∨ («명의대여» w y) ∨ («재해경감활동계획거짓작성» w y) ∨ («재해경감활동계획부실작성» w y) ∨ («이법위반» w y)))
     --| 행위: 등록취소 (행정안전부장관 x 가 대행자 y 의 등록을 취소함), 영업정지명령 (행정안전부장관 x 가 대행자 y 에 대하여 영업의 전부 또는 일부 정지를 명함), 기간상한6개월 (x 는 6개월 이내의 기간)
-    act := fun w (x, y) => ((∃ e : Entity, ((«등록취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e s : Entity, ((«영업정지명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간상한6개월» w s)))) }
+    act := fun w (x, y) => ((∃ e : Entity, ((«등록취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e s : Entity, ((«영업정지명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간상한□» (.period { months := 6 }) w s)))) }
 
 --| 재해경감을 위한 기업의 자율활동 지원에 관한 법률 · L010485.A18.P1 · 규범 N1 (permission)
 --| 제17조 처분을 받은 자의 허용; 다만 제17조제1항제2호 등록취소자는 대행업무를 중단하고 대행비용을 반납해야 함 (반납 의무는 별도 norm 으로 취급 필요)
@@ -1454,7 +1451,7 @@ def A18.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 대행업무 (e 는 x 가 계속하는 재해경감활동계획 수립 대행업무)
     act := fun w (x, y, e) => (∃ e : Entity, ((«대행업무» w e x) ∧ Sym.«대상» w e y))
     --| 면제: 등록취소처분 (x 는 제17조에 따라 등록취소 처분을 받은 자), 제17조1항2호 (x 는 거짓이나 그 밖의 부정한 방법으로 등록을 하여 제17조제1항제2호에 따라 등록취소 처분을 받은 자)
-    exempt := fun w (x, y, e) => ((«등록취소처분» w x) ∧ («제17조1항2호» w x)) }
+    exempt := fun w (x, y, e) => ((«등록취소처분» w x) ∧ (Quantity.denotes w x (.ref "L010485.A17.P1.I2"))) }
 
 --| 재해경감을 위한 기업의 자율활동 지원에 관한 법률 · L010485.A19.P1 · 규범 N1 (obligation)
 --| 원활한 추진과 실효성 확보 목적
@@ -2069,7 +2066,8 @@ def A37.P1 : SanctionB :=
     --| 부과 요건: 제출거부 (x 가 보고 또는 자료 제출을 하지 아니하거나 거짓으로 한 행위), 검사거부방해기피 (x 가 공무원의 검사를 거부·방해 또는 기피한 행위)
     trigger := fun w x => ((«제출거부» w x) ∨ («검사거부방해기피» w x))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 재해경감을 위한 기업의 자율활동 지원에 관한 법률 · L010485 · 간주 «대행자»
 def A18.P2 : Deeming :=

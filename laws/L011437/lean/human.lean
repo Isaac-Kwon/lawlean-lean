@@ -59,6 +59,8 @@ opaque «특례적용» : World → Entity → Prop
 opaque «함양» : World → Entity → Entity → Entity → Prop
 opaque «효율적실시» : World → Entity → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+
 opaque «국가» : World → Entity → Prop
 
 opaque «산림교육활성화사항» : World → Entity → Prop
@@ -260,8 +262,6 @@ opaque «유효기간» : World → Entity → Entity → Prop
 opaque «연장» : World → Entity → Entity → Prop
 
 opaque «인증취소» : World → Entity → Prop
-
-opaque «제5항위반» : World → Entity → Prop
 
 opaque «농림축산식품부령» : World → Entity → Prop
 def «농림축산식품부령».delegated : Delegated Unit :=
@@ -990,7 +990,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 양성기관 (x 는 산림교육전문가 양성기관으로 지정된 기관 또는 단체), 위반사유 (y 가 사유 i 에 해당함 (호 중 하나))
     cond := fun w (x, y, e) => ((«양성기관» w y) ∧ («위반사유/1» w y))
     --| 행위: 지정취소 (사건 e 로 기관 x 의 양성기관 지정을 취소함), 시정명령 (사건 e 로 기관 x 에게 6개월 이내의 기간을 정한 시정을 명함), 6개월이내 (6개월 이내의 기간)
-    act := fun w (x, y, e) => (∃ e : Entity, (((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ (∃ f : Entity, ((«시정명령/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y ∧ (OT.evaluative "6개월 이내의 기간" "L011437.A7.P2" w f)))))
+    act := fun w (x, y, e) => (∃ e : Entity, (((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ (∃ f : Entity, ((«시정명령/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y ∧ (Quantity.denotes w f (.bound .le (.period { months := 6 })))))))
     --| 면제: -
     exempt := fun w (x, y, e) => False }
 
@@ -1002,7 +1002,7 @@ def A7.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산림청장 (x 는 산림청장)
     subject := fun w (x, y, e) => («산림청장» w x)
     --| 조건: 지정취소자 (x 는 제2항에 따라 지정이 취소된 자(법인이면 그 대표자 포함)), 지정취소일 (사건 e 는 x 의 지정이 취소된 날), 1년이내 (1년 이내)
-    cond := fun w (x, y, e) => ((«지정취소자» w y) ∧ (∃ e : Entity, ((«지정취소일» w e y) ∧ (OT.evaluative "1년 이내" "L011437.A7.P3" w e))))
+    cond := fun w (x, y, e) => ((«지정취소자» w y) ∧ (∃ e : Entity, ((«지정취소일» w e y) ∧ (Quantity.denotes w e (.bound .le (.period { years := 1 }))))))
     --| 행위: 지정 (사건 e 로 기관을 산림교육센터로 지정한다), 양성기관 (x 는 산림교육전문가 양성기관으로 지정된 기관 또는 단체)
     act := fun w (x, y, e) => (∃ f : Entity, ((«지정/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y ∧ («양성기관» w y))) }
 
@@ -1029,7 +1029,7 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 행위: 인증신청 (사건 e 에서 x 가 산림교육프로그램 i 의 인증을 산림청장에게 신청함), 산림청장 (x 는 산림청장)
     act := fun w (x, i) => (∃ e b : Entity, ((«인증신청» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ («산림청장» w b)))
     --| 면제: 제5항위반 (x 가 제5항을 위반함), 인증취소 (x 의 인증이 제9조제2항에 따라 취소됨)
-    exempt := fun w (x, i) => (∃ y : Entity, (((«제5항위반» w y) ∧ Sym.«행위자» w y x) ∨ («인증취소» w x))) }
+    exempt := fun w (x, i) => (∃ y : Entity, (((«□위반» (.ref "L011437.A8.P5") w y) ∧ Sym.«행위자» w y x) ∨ («인증취소» w x))) }
 
 --| 산림교육의 활성화에 관한 법률 · L011437.A8.P3 · 규범 N3 (obligation)
 def A8.N3 : NormB (Entity × Entity) :=
@@ -1515,7 +1515,8 @@ def A24.I1 : SanctionB :=
     --| 부과 요건: 부정지정받음 (x 가 거짓이나 그 밖의 부정한 방법으로 산림교육전문가 양성기관 지정을 받음 (사건 e))
     trigger := fun w x => (∃ e : Entity, («부정지정받음» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 산림교육의 활성화에 관한 법률 · L011437.A24.I2 · 형벌 (필수, 법원)
 def A24.I2 : SanctionB :=
@@ -1525,7 +1526,8 @@ def A24.I2 : SanctionB :=
     --| 부과 요건: 부정인증받음 (x 가 거짓이나 그 밖의 부정한 방법으로 산림교육프로그램 인증을 받음 (사건 e))
     trigger := fun w x => (∃ e : Entity, («부정인증받음» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 산림교육의 활성화에 관한 법률 · L011437.A24.I3 · 형벌 (필수, 법원)
 def A24.I3 : SanctionB :=
@@ -1535,7 +1537,8 @@ def A24.I3 : SanctionB :=
     --| 부과 요건: 부정자격취득 (x 가 거짓이나 그 밖의 부정한 방법으로 산림교육전문가 자격을 취득함 (사건 e))
     trigger := fun w x => (∃ e : Entity, («부정자격취득» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 산림교육의 활성화에 관한 법률 · L011437.A24.I4 · 형벌 (필수, 법원)
 def A24.I4 : SanctionB :=
@@ -1545,7 +1548,8 @@ def A24.I4 : SanctionB :=
     --| 부과 요건: 명의사용허락또는자격증대여 (x 가 다른 사람에게 산림교육전문가 명의 사용을 허락하거나 자격증을 대여함 (사건 e))
     trigger := fun w x => (∃ e : Entity, («명의사용허락또는자격증대여» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 산림교육의 활성화에 관한 법률 · L011437.A24.I5 · 형벌 (필수, 법원)
 def A24.I5 : SanctionB :=
@@ -1555,7 +1559,8 @@ def A24.I5 : SanctionB :=
     --| 부과 요건: 명의사용또는자격증대여받음 (x 가 산림교육전문가 명의를 사용하거나 자격증을 대여받거나 그 사용·대여를 알선함 (사건 e))
     trigger := fun w x => (∃ e : Entity, («명의사용또는자격증대여받음» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 산림교육의 활성화에 관한 법률 · L011437.A24.I6 · 형벌 (필수, 법원)
 def A24.I6 : SanctionB :=
@@ -1565,7 +1570,8 @@ def A24.I6 : SanctionB :=
     --| 부과 요건: 미등록운영또는부정등록 (x 가 등록하지 아니하고 유아숲체험원을 조성·운영하거나 거짓·부정한 방법으로 등록함 (사건 e))
     trigger := fun w x => (∃ e : Entity, («미등록운영또는부정등록» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 산림교육의 활성화에 관한 법률 · L011437.A24.I7 · 형벌 (필수, 법원)
 def A24.I7 : SanctionB :=
@@ -1575,7 +1581,8 @@ def A24.I7 : SanctionB :=
     --| 부과 요건: 부정센터지정받음 (x 가 거짓이나 그 밖의 부정한 방법으로 산림교육센터 지정을 받음 (사건 e))
     trigger := fun w x => (∃ e : Entity, («부정센터지정받음» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 산림교육의 활성화에 관한 법률 · L011437.A25 · 벌금 (필수, 법원)
 def A25.P1 : SanctionB :=

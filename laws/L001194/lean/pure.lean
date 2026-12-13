@@ -165,8 +165,6 @@ opaque Gongsisayu : World → Entity → Entity → Prop
 
 opaque Gongsigesi : World → Entity → Prop
 
-opaque Junyongje6jo : World → Prop
-
 opaque Jangso : World → Entity → Prop
 
 opaque Juso : World → Entity → Entity → Prop

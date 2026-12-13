@@ -1,0 +1,75 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_denotes": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "지정취소후2년경과",
+   "owner": "A31.N2",
+   "src": "L013683.A31.P2",
+   "status": "typed",
+   "stem": "지정취소후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "지정취소후2년경과",
+   "owner": "A31.N2",
+   "src": "L013683.A31.P2",
+   "status": "typed",
+   "stem": "지정취소후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A45.P1",
+   "src": "L013683",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년",
+   "owner": "A45.P2",
+   "src": "L013683",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  }
+ ]
+}

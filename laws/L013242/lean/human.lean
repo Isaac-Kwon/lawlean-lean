@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013242
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «거부/1» : World → Entity → Prop
 opaque «거주» : World → Entity → Entity → Prop
 opaque «관할구역/1» : World → Entity → Prop
@@ -31,7 +30,6 @@ opaque «요청» : World → Entity → Prop
 opaque «위촉» : World → Entity → Entity → Prop
 opaque «이법» : World → Entity → Prop
 opaque «임명» : World → Entity → Entity → Prop
-opaque «제3조제1항책무» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공됨» : World → Entity → Entity → Prop
 opaque «제공자» : World → Entity → Entity → Prop
@@ -43,6 +41,8 @@ opaque «통지/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Prop
 opaque «해외송금지원/1» : World → Entity → Prop
 opaque «확보» : World → Entity → Prop
+
+opaque «□책무» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -587,7 +587,7 @@ def A3.N3 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, w') => («국가» w x)
     --| 조건: 책무 (x 는 제3조제1항의 국가 책무)
-    cond := fun w (x, w') => ((«책무» w w') ∧ («제3조제1항책무» w w'))
+    cond := fun w (x, w') => ((«책무» w w') ∧ («□책무» (.ref "L013242.A3.P1") w w'))
     --| 행위: -
     act := fun w (x, w') => (∃ r : Entity, ((«확보» w r) ∧ Sym.«행위자» w r x ∧ Sym.«대상» w r w')) }
 
@@ -727,7 +727,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 외교부장관 (x 는 외교부장관)
     subject := fun w (x, p, e) => («외교부장관» w x)
     --| 조건: 외교부장관 (x 는 외교부장관)
-    cond := fun w (x, p, e) => (∃ t : Entity, ((«외교부장관» w x) ∧ (∃ auto8 : Entity, ((«5년» w auto8) ∧ («기간» w t auto8)))))
+    cond := fun w (x, p, e) => (∃ t : Entity, ((«외교부장관» w x) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 5 })) ∧ («기간» w t auto8)))))
     --| 행위: 기본계획 (x 는 재외국민보호기본계획), 수립 (행위자 x 가 계획·통계 p 를 수립·작성함)
     act := fun w (x, p, e) => (∃ p : Entity, ((«기본계획» w p) ∧ (∃ e : Entity, ((«수립» w e p) ∧ Sym.«행위자» w e x)))) }
 

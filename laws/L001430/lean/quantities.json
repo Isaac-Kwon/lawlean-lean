@@ -1,0 +1,51 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항번호",
+   "owner": "A10.N2",
+   "src": "L001430.A10.P2",
+   "status": "typed",
+   "stem": "□번호",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001430.A10.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "국회법98조3항전단",
+   "owner": "A11.N2",
+   "src": "L001430.A11.P2",
+   "status": "typed",
+   "stem": "□전단",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001416.A98.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수30",
+   "owner": "A13_2.N1",
+   "src": "L001430.A13_2",
+   "status": "index"
+  }
+ ]
+}

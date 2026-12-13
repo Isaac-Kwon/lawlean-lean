@@ -7,11 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009589
 open Lawlean Lawlean.Sym
 
-opaque «100분의30» : World → Entity → Prop
-opaque «14일» : World → Entity → Prop
-opaque «15일» : World → Entity → Prop
-opaque «1년» : World → Entity → Prop
-opaque «20배» : World → Entity → Prop
 opaque «가산금/2» : World → Entity → Entity → Prop
 opaque «가산금경감/1» : World → Entity → Prop
 opaque «감면/3» : World → Entity → Entity → Entity → Prop
@@ -38,7 +33,6 @@ opaque «구분» : World → Entity → Prop
 opaque «규모대통령령» : World → Entity → Prop
 opaque «근로자사용» : World → Entity → Entity → Prop
 opaque «금액납부기한» : World → Entity → Prop
-opaque «기간3년/1» : World → Entity → Prop
 opaque «기록/1» : World → Entity → Prop
 opaque «기록보관/1» : World → Entity → Prop
 opaque «기한/1» : World → Entity → Prop
@@ -136,9 +130,6 @@ opaque «재심의/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «정보통신망게시» : World → Entity → Prop
 opaque «정보통신망신고/1» : World → Entity → Prop
-opaque «제13조보험료» : World → Entity → Prop
-opaque «제18조제2항의» : World → Entity → Prop
-opaque «제41조적용» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공요청/1» : World → Entity → Prop
 opaque «조사계획통지/1» : World → Entity → Prop
@@ -165,6 +156,18 @@ opaque «합산» : World → Entity → Prop
 opaque «확정보험료» : World → Entity → Prop
 opaque «확정보험료산정» : World → Entity → Entity → Prop
 
+opaque «□보험료» : Quantity.Value → World → Entity → Prop
+opaque «□의» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□징수금» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□해지발생» : Quantity.Value → World → Entity → Prop
+opaque «고용개시□이후» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «납부기한다음날□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «성립후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «총액□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적달성» : World → Entity → Prop
 
 opaque «고용보험» : World → Entity → Prop
@@ -186,8 +189,6 @@ opaque «도급받음» : World → Entity → Entity → Prop
 opaque «정보통신망» : World → Entity → Prop
 
 opaque «체납처분비» : World → Entity → Prop
-
-opaque «제26조징수금» : World → Entity → Prop
 
 opaque «발주자» : World → Entity → Prop
 
@@ -315,8 +316,6 @@ opaque «사업종류동일» : World → Entity → Entity → Prop
 
 opaque «공단» : World → Entity → Prop
 
-opaque «제3항해지발생» : World → Entity → Prop
-
 opaque «도급» : World → Entity → Prop
 
 opaque «수급인» : World → Entity → Entity → Prop
@@ -350,8 +349,6 @@ opaque «사업폐업» : World → Entity → Entity → Prop
 opaque «해지승인» : World → Entity → Entity → Prop
 
 opaque «소멸결정통지» : World → Entity → Entity → Prop
-
-opaque «미사용첫날1년» : World → Entity → Entity → Prop
 
 opaque «다음날» : World → Entity → Entity → Prop
 
@@ -409,8 +406,6 @@ opaque «보수지급미수령» : World → Entity → Prop
 
 opaque «보수로보는금품» : World → Entity → Prop
 
-opaque «고용개시65세이후» : World → Entity → Prop
-
 opaque «자영업개시» : World → Entity → Prop
 
 opaque «개인별보수» : World → Entity → Entity → Prop
@@ -418,8 +413,6 @@ opaque «개인별보수» : World → Entity → Entity → Prop
 opaque «사업주보험료납부» : World → Entity → Entity → Prop
 
 opaque «사업주산재보험료» : World → Entity → Entity → Prop
-
-opaque «산업재해보상보험법제37조제4항해당» : World → Entity → Prop
 
 opaque «보수총액추정» : World → Entity → Entity → Prop
 
@@ -458,8 +451,6 @@ opaque «특정종류산재보험료율» : World → Entity → Entity → Prop
 opaque «산재보험료율인상» : World → Entity → Entity → Prop
 
 opaque «산재보험료율인하» : World → Entity → Entity → Prop
-
-opaque «성립후3년미경과» : World → Entity → Prop
 
 opaque «산업재해보상보험및예방심의위원회심의» : World → Entity → Entity → Prop
 
@@ -506,8 +497,6 @@ opaque «징수» : World → Entity → Entity → Prop
 opaque «건설업등사업» : World → Entity → Prop
 def «건설업등사업».delegated : Delegated Unit :=
   { src := "L009589.A16_2.P2", instrument := "대통령령", what := "건설업 등 대통령령으로 정하는 사업" }
-
-opaque «제17조등따름» : World → Entity → Entity → Prop
 
 opaque «보험료» : World → Entity → Entity → Prop
 
@@ -1213,10 +1202,6 @@ def «일부납부등사유».delegated : Delegated Unit :=
 
 opaque «계류중» : World → Entity → Prop
 
-opaque «총액5천만원이상» : World → Entity → Prop
-
-opaque «납부기한다음날1년경과» : World → Entity → Entity → Prop
-
 opaque «공개대상» : World → Entity → Prop
 
 opaque «방법» : World → Entity → Entity → Prop
@@ -1280,8 +1265,6 @@ opaque «행정쟁송계류» : World → Entity → Entity → Prop
 opaque «납부기한경과» : World → Entity → Entity → Entity → Prop
 
 opaque «체납총액500만원이상» : World → Entity → Entity → Nat
-
-opaque «체납횟수3회이상» : World → Entity → Entity → Prop
 
 opaque «결손처분금액500만원이상» : World → Entity → Entity → Nat
 
@@ -1554,8 +1537,6 @@ opaque «반환청구권» : World → Entity → Prop
 opaque «행사» : World → Entity → Entity → Prop
 
 opaque «시효소멸» : World → Entity → Prop
-
-opaque «기간3년» : World → Entity → Entity → Prop
 
 opaque «민법준용» : World → Entity → Entity → Prop
 
@@ -2076,7 +2057,7 @@ def A2.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 보험료등 (x 는 보험료, 가산금·연체금·체납처분비 및 징수금을 포함하는 보험료등), 보험료 (x 는 보험계약 y 의 보험료), 가산금 (i 는 제24조에 따른 가산금), 연체금 (i 는 제25조에 따른 연체금), 체납처분비 (x 는 이 법에 따른 체납처분비), 제26조징수금 (x 는 제26조에 따른 징수금)
-    act := fun w x => ((«보험료등» w x) ↔ ((«보험료/1» w x) ∨ («가산금» w x) ∨ («연체금» w x) ∨ («체납처분비» w x) ∨ («제26조징수금» w x))) }
+    act := fun w x => ((«보험료등» w x) ↔ ((«보험료/1» w x) ∨ («가산금» w x) ∨ («연체금» w x) ∨ («체납처분비» w x) ∨ («□징수금» (.ref "L009589.A26") w x))) }
 
 --| 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 · L009589.A3.P1 · 규범 N1 (permission)
 --| 조건 i 는 사유(폐업도산등) 또는 소득기준 충족 예술인·노무제공자 보수액 미달 경우
@@ -2160,7 +2141,7 @@ def A8.N4 : NormB (Entity × Entity) :=
     --| 주체: 사업주 (x 는 사업주)
     subject := fun w (x, c) => («사업주» w x)
     --| 조건: 일괄적용관계 (사업주 x 의 일괄적용관계), 제3항해지발생 (일괄적용관계가 제3항에 따라 해지됨)
-    cond := fun w (x, c) => ((«일괄적용관계» w x c) ∧ ¬ («제3항해지발생» w x))
+    cond := fun w (x, c) => ((«일괄적용관계» w x c) ∧ ¬ («□해지발생» (.ref "L009589.A8.P3") w x))
     --| 행위: 일괄적용 (사업 c 가 사업주 x 에 대해 하나의 사업으로 보아 법을 적용받음)
     act := fun w (x, c) => («일괄적용» w c x) }
 
@@ -2306,7 +2287,7 @@ def A13.N3 : NormB (Entity × Entity) :=
     --| 주체: 공단 (x 는 공단)
     subject := fun w (x, f) => («공단» w x)
     --| 조건: 고용개시65세이후 (x 는 「고용보험법」 제10조제3항에 따라 65세 이후에 고용되거나 자영업을 개시한 자)
-    cond := fun w (x, f) => ((«고용개시65세이후» w f) ∧ Sym.«행위자» w f x)
+    cond := fun w (x, f) => ((«고용개시□이후» (.age 65) w f) ∧ Sym.«행위자» w f x)
     --| 행위: 징수 (x 가 c 를 징수함)
     act := fun w (x, f) => ¬ (∃ c : Entity, ((«징수» w x c) ∧ («실업급여보험료» w c))) }
 
@@ -2332,7 +2313,7 @@ def A13.N5 : NormB (Entity) :=
     --| 행위: 사업주산재보험료 (사업주 x 가 부담하는 산재보험료 y), 산재보험료 (x 는 산재보험료)
     act := fun w x => (∃ c : Entity, ((«사업주산재보험료» w x c) ∧ («산재보험료» w c)))
     --| 면제: 산업재해보상보험법제37조제4항해당 (x 는 「산업재해보상보험법」 제37조제4항에 해당하는 경우)
-    exempt := fun w x => («산업재해보상보험법제37조제4항해당» w x)
+    exempt := fun w x => («□해당» (.ref "L001760.A37.P4") w x)
     --| 대체 이행: -
     alt := fun w x => False }
 
@@ -2376,7 +2357,7 @@ def A14.N5 : NormB (Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관)
     subject := fun w (x, b) => («고용노동부장관» w x)
     --| 조건: 보험관계성립 (x 의 사업 y 에 보험관계가 성립하였다), 성립후3년미경과 (사업 b 의 보험관계 성립 후 3년이 지나지 아니함)
-    cond := fun w (x, b) => ((«보험관계성립/1» w b) ∧ («성립후3년미경과» w b))
+    cond := fun w (x, b) => ((«보험관계성립/1» w b) ∧ («성립후□미경과» (.period { years := 3 }) w b))
     --| 행위: 산업재해보상보험및예방심의위원회심의 (사건 e 가 산업재해보상보험및예방심의위원회의 심의를 거침)
     act := fun w (x, b) => (∃ e : Entity, ((«산업재해보상보험및예방심의위원회심의» w e b) ∧ Sym.«행위자» w e x)) }
 
@@ -2389,7 +2370,7 @@ def A14.N6 : NormB (Entity × Entity) :=
     --| 조건: 산재보험료율 (x 는 산재보험료율), 평균산재보험료율 (x 는 전체 사업의 평균 산재보험료율)
     cond := fun w (x, k) => ((«산재보험료율» w x) ∧ («평균산재보험료율» w x))
     --| 행위: 특정종류산재보험료율 (x 는 사업 종류 k 의 산재보험료율)
-    act := fun w (x, k) => (∀ k : Entity, ((«특정종류산재보험료율» w k x) → (∃ auto10 : Entity, ((«20배» w auto10) ∧ («수량비교» w k x auto10))))) }
+    act := fun w (x, k) => (∀ k : Entity, ((«특정종류산재보험료율» w k x) → (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.times (mkRat 20 1))) ∧ («수량비교» w k x auto10))))) }
 
 --| 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 · L009589.A14.P6 · 규범 N7 (obligation)
 def A14.N7 : NormB (Entity × Entity) :=
@@ -2400,7 +2381,7 @@ def A14.N7 : NormB (Entity × Entity) :=
     --| 조건: 특정종류산재보험료율 (x 는 사업 종류 k 의 산재보험료율), 산재보험료율인상 (x 가 직전 연도보다 인상됨), 산재보험료율인하 (x 가 직전 연도보다 인하됨)
     cond := fun w (x, k) => ((«특정종류산재보험료율» w k x) ∧ ((«산재보험료율인상» w x k) ∨ («산재보험료율인하» w x k)))
     --| 행위: -
-    act := fun w (x, k) => (∃ auto11 : Entity, ((«100분의30» w auto11) ∧ («수량범위조정» w x auto11))) }
+    act := fun w (x, k) => (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.ratio (mkRat 30 100))) ∧ («수량범위조정» w x auto11))) }
 
 --| 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 · L009589.A16.P1 · 규범 N1 (power)
 --| 원천공제 권한 부여. 방식은 대통령령에 위임
@@ -2457,7 +2438,7 @@ def A16_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 공단 (x 는 공단)
     subject := fun w (x, i) => («공단» w x)
     --| 조건: 보험료 (x 는 보험계약 y 의 보험료)
-    cond := fun w (x, i) => ((«보험료» w i x) ∧ («제13조보험료» w i))
+    cond := fun w (x, i) => ((«보험료» w i x) ∧ («□보험료» (.ref "L009589.A13") w i))
     --| 행위: 부과 (x 가 c 를 매월 부과함)
     act := fun w (x, i) => («부과» w x i) }
 
@@ -2468,7 +2449,7 @@ def A16_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 건강보험공단
     subject := fun w (x, i) => («건강보험공단» w x)
     --| 조건: 보험료 (x 는 보험계약 y 의 보험료)
-    cond := fun w (x, i) => ((«보험료» w i x) ∧ («제13조보험료» w i))
+    cond := fun w (x, i) => ((«보험료» w i x) ∧ («□보험료» (.ref "L009589.A13") w i))
     --| 행위: 징수 (x 가 c 를 징수함)
     act := fun w (x, i) => («징수» w x i) }
 
@@ -2666,7 +2647,7 @@ def A16_10.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 고용개시신고 (사건 e 로 사업주 x 가 근로자 y 를 새로 고용함), 문화예술계약체결 (사건 e 로 사업주 x 가 예술인 y 와 문화예술용역 관련 계약을 체결함), 노무계약체결 (사건 e 로 사업주 x 가 노무제공자 y 와 노무제공계약을 체결함)
     cond := fun w (x, y, a) => (∃ e1 : Entity, ((«고용개시신고/3» w e1 x y) ∨ («문화예술계약체결/3» w e1 x y) ∨ («노무계약체결/3» w e1 x y)))
     --| 행위: 신고 (e 는 공단에 대한 신고 행위)
-    act := fun w (x, y, a) => (∃ e c : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («성명주소» w c y) ∧ (∃ auto12 : Entity, ((«15일» w auto12) ∧ («기한내» w e a auto12)))))
+    act := fun w (x, y, a) => (∃ e c : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («성명주소» w c y) ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { days := 15 })) ∧ («기한내» w e a auto12)))))
     --| 면제: 신고생략대상 (x 는 소득기준 미만 근로자 등 신고를 생략할 수 있는 근로자), 소득기준근로자정함
     exempt := fun w (x, y, a) => ((«신고생략대상» w y) ∧ («소득기준근로자정함» w y)) }
 
@@ -2680,7 +2661,7 @@ def A16_10.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 고용관계종료 (사건 e 로 사업주 x 와 근로자 y 의 고용관계가 종료됨), 예술인계약종료 (사건 e 로 사업주 x 와 예술인 y 의 문화예술용역 관련 계약이 종료됨), 노무계약종료 (사건 e 로 사업주 x 와 노무제공자 y 의 노무제공계약이 종료됨)
     cond := fun w (x, y, a) => (∃ e1 : Entity, ((«고용관계종료/3» w e1 x y) ∨ («예술인계약종료/3» w e1 x y) ∨ («노무계약종료/3» w e1 x y)))
     --| 행위: 신고 (e 는 공단에 대한 신고 행위), 월보수액 (c 는 노무제공자 y 의 월 보수액), 종료일 (날 e 는 사업 y 의 종료일이다)
-    act := fun w (x, y, a) => (∃ e1 : Entity, (∃ e c : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («월보수액» w c y) ∧ («종료일» w c e1) ∧ (∃ auto13 : Entity, ((«15일» w auto13) ∧ («기한내» w e a auto13)))))) }
+    act := fun w (x, y, a) => (∃ e1 : Entity, (∃ e c : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («월보수액» w c y) ∧ («종료일» w c e1) ∧ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { days := 15 })) ∧ («기한내» w e a auto13)))))) }
 
 --| 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 · L009589.A16_10.P5 · 규범 N5 (obligation)
 --| 사유 발생일부터 14일 이내; 대통령령 사유 (사유대통령령정함 위임)
@@ -2692,7 +2673,7 @@ def A16_10.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고사유발생 (사건 e 로 근로자·예술인·노무제공자 y 에게 휴직·전보 등 대통령령 사유가 발생함), 대통령령사유
     cond := fun w (x, y, e1) => ((«신고사유발생» w e1 y) ∧ («대통령령사유» w e1))
     --| 행위: 신고 (e 는 공단에 대한 신고 행위), 사실 (c 는 징수 결정의 사실)
-    act := fun w (x, y, e1) => (∃ e c : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («사실/2» w c e1) ∧ (∃ auto14 : Entity, ((«14일» w auto14) ∧ («기한내» w e e1 auto14))))) }
+    act := fun w (x, y, e1) => (∃ e c : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («사실/2» w c e1) ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { days := 14 })) ∧ («기한내» w e e1 auto14))))) }
 
 --| 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 · L009589.A16_10.P7 · 규범 N7 (permission)
 --| 사업주가 고용노동부장관에게 신고한 경우 공단 신고 생략 가능 (생략 가능성)
@@ -2817,9 +2798,9 @@ def A17.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기한내신고 (사업주 x 가 제1항 기한까지 확정보험료를 신고함), 초과신고 (이미 신고한 개산보험료가 신고하여야 할 금액을 초과함)
     cond := fun w (x, i, e) => ((«기한내신고» w x i) ∧ («초과신고» w x i))
     --| 행위: 경정청구 (사업주가 개산보험료 경정을 청구하는 사건), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, e) => (∃ e : Entity, ((«경정청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto15 : Entity, ((«1년» w auto15) ∧ («기한» w e auto15)))))
+    act := fun w (x, i, e) => (∃ e : Entity, ((«경정청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { years := 1 })) ∧ («기한» w e auto15)))))
     --| 면제: -
-    exempt := fun w (x, i, e) => (∃ b : Entity, ((«제18조제2항의» w b) ∧ («감액대상» w b i))) }
+    exempt := fun w (x, i, e) => (∃ b : Entity, ((«□의» (.ref "L009589.A18.P2") w b) ∧ («감액대상» w b i))) }
 
 --| 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 · L009589.A18.P1 · 규범 N1 (declaration)
 --| 병렬 1/2
@@ -3614,7 +3595,7 @@ def A28_6.N1 : NormB (Entity × Entity) :=
     --| 주체: 건강보험공단
     subject := fun w (x, i) => («건강보험공단» w x)
     --| 조건: 체납자 (x 는 체납자), 체납 (c 는 사업주 x 가 납부기한까지 내지 않은 상태의 보험료등), 납부기한다음날1년경과 (보험료 c 에 대해 납부기한 다음날부터 1년이 지남), 총액5천만원이상 (체납 보험료등 총액이 5천만원 이상인 상태), 납부능력있음 (납부능력이 있음)
-    cond := fun w (x, i) => ((«체납자» w i) ∧ («체납» w x i) ∧ («납부기한다음날1년경과» w x i) ∧ («총액5천만원이상» w i) ∧ ¬ (OT.evaluative "납부능력이 있음" "L009589.A28_6.P1" w i))
+    cond := fun w (x, i) => ((«체납자» w i) ∧ («체납» w x i) ∧ («납부기한다음날□경과» (.period { years := 1 }) w x i) ∧ («총액□» (.bound .ge (.money 50000000)) w i) ∧ ¬ (OT.evaluative "납부능력이 있음" "L009589.A28_6.P1" w i))
     --| 행위: 공개 (c 는 행위자 x 가 체납자의 인적사항등을 공개함), 인적사항등 (c 는 체납자 i 의 인적사항 및 체납액 등)
     act := fun w (x, i) => (∃ e c : Entity, ((«공개/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («인적사항등» w c i)))
     --| 면제: 계류중 (행정심판 또는 행정소송이 계류 중), 일부납부등사유
@@ -3651,7 +3632,7 @@ def A28_6.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 건강보험공단
     subject := fun w (x, i, e) => («건강보험공단» w x)
     --| 조건: 공개대상자 (x 는 인적사항등 공개대상자), 납부기한다음날1년경과 (보험료 c 에 대해 납부기한 다음날부터 1년이 지남)
-    cond := fun w (x, i, e) => ((«공개대상자» w i) ∧ («납부기한다음날1년경과» w e i))
+    cond := fun w (x, i, e) => ((«공개대상자» w i) ∧ («납부기한다음날□경과» (.period { years := 1 }) w e i))
     --| 행위: 재심의 (위원회가 공개 여부를 재심의함)
     act := fun w (x, i, e) => (∃ r : Entity, ((«재심의/1» w r) ∧ Sym.«행위자» w r x ∧ Sym.«대상» w r i)) }
 
@@ -4144,7 +4125,7 @@ def A41.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, r, a) => True
     --| 조건: 징수금 (x 는 보험료와 이 법에 따른 그 밖의 징수금), 반환청구권 (x 는 반환받을 수 있는 권리), 권리 (x 는 권리 (법이 인정하는 이익을 누릴 힘)), 행사 (x 가 권리 y 를 행사함), 기간3년 (사건 a 가 3년 기간 안에서 일어남)
-    cond := fun w (x, r, a) => ((«징수금» w r) ∧ («반환청구권» w r) ∧ («권리» w r) ∧ («행사» w x r) ∧ («기간3년/1» w a))
+    cond := fun w (x, r, a) => ((«징수금» w r) ∧ («반환청구권» w r) ∧ («권리» w r) ∧ («행사» w x r) ∧ («기간□» (.period { years := 3 }) w a))
     --| 행위: 시효소멸 (x 권리가 3년 행사 부재로 소멸함)
     act := fun w (x, r, a) => («시효소멸» w r) }
 
@@ -4156,7 +4137,7 @@ def A42.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (e, x) => («시효» w x)
     --| 조건: 소멸시효 (x 는 소멸시효)
-    cond := fun w (e, x) => ((«소멸시효» w x) ∧ («제41조적용» w x))
+    cond := fun w (e, x) => ((«소멸시효» w x) ∧ («□적용» (.ref "L009589.A41") w x))
     --| 행위: 소멸시효중단사유 (c 는 시효 e 를 중단시키는 사유 (사건 e 에 대해)), 중단된소멸시효 (x 는 제1항에 따라 중단된 소멸시효)
     act := fun w (e, x) => (∃ c : Entity, ((«소멸시효중단사유» w c x) ∧ («중단된소멸시효» w x))) }
 
@@ -5090,7 +5071,8 @@ def A50.P1.I1 : SanctionB :=
     --| 부과 요건: 허위신고 (x 가 한 신고가 거짓임)
     trigger := fun w x => («허위신고» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 · L009589.A50.P1.I2 · 과태료 (필수, 고용노동부장관)
 def A50.P1.I2 : SanctionB :=
@@ -5100,7 +5082,8 @@ def A50.P1.I2 : SanctionB :=
     --| 부과 요건: 금융거래정보제공거부 (x 가 금융거래정보 제공 요청을 받고 정당한 사유 없이 제공을 거부함)
     trigger := fun w x => («금융거래정보제공거부» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 · L009589.A50.P1.I3 · 과태료 (필수, 고용노동부장관)
 def A50.P1.I3 : SanctionB :=
@@ -5110,7 +5093,8 @@ def A50.P1.I3 : SanctionB :=
     --| 부과 요건: 자료제공불응 (x 가 제40조제2항에 따른 자료 또는 정보 제공 요청에 따르지 아니함)
     trigger := fun w x => («자료제공불응» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 · L009589.A50.P1.I4 · 과태료 (필수, 고용노동부장관)
 def A50.P1.I4 : SanctionB :=
@@ -5120,7 +5104,8 @@ def A50.P1.I4 : SanctionB :=
     --| 부과 요건: 보고불응 (x 가 보고 요구에 불응하여 보고하지 않거나 거짓 보고하거나 관계 서류를 제출하지 않거나 거짓으로 제출함)
     trigger := fun w x => («보고불응» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 · L009589.A50.P1.I5 · 과태료 (필수, 고용노동부장관)
 def A50.P1.I5 : SanctionB :=
@@ -5130,7 +5115,8 @@ def A50.P1.I5 : SanctionB :=
     --| 부과 요건: 질문조사방해 (x 가 질문에 거짓 답변하거나 조사를 거부·방해 또는 기피함)
     trigger := fun w x => («질문조사방해» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 · L009589.A50.P1.I6 · 과태료 (필수, 고용노동부장관)
 def A50.P1.I6 : SanctionB :=
@@ -5140,7 +5126,8 @@ def A50.P1.I6 : SanctionB :=
     --| 부과 요건: 월보수신고불이행 (x 가 월 보수액 등 신고를 하지 않거나 거짓 신고를 함)
     trigger := fun w x => («월보수신고불이행» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 · L009589.A50.P1.I7 · 과태료 (필수, 고용노동부장관)
 def A50.P1.I7 : SanctionB :=
@@ -5150,7 +5137,8 @@ def A50.P1.I7 : SanctionB :=
     --| 부과 요건: 전용계좌미개설 (x 가 산재보험료 원천공제 및 납부용 전용 계좌를 개설하지 않음)
     trigger := fun w x => («전용계좌미개설» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 · L009589.A50.P1.I8 · 과태료 (필수, 고용노동부장관)
 def A50.P1.I8 : SanctionB :=
@@ -5160,7 +5148,8 @@ def A50.P1.I8 : SanctionB :=
     --| 부과 요건: 신고정보미보관 (x 가 플랫폼 종사자 월 보수액 등 신고 관련 정보를 보관하지 않음)
     trigger := fun w x => («신고정보미보관» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 · L009589.A50.P2 · 과태료 (필수, 고용노동부장관)
 def A50.P2 : SanctionB :=
@@ -5170,7 +5159,8 @@ def A50.P2 : SanctionB :=
     --| 부과 요건: 장부서류미비 (x 가 장부 또는 그 밖의 서류를 갖추어 두지 않거나 거짓으로 적음)
     trigger := fun w x => («장부서류미비» w x)
     capOk := fun w x m => (True → m ≤ 500000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 500000)))] }
 
 --| 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 · L009589.A2.I3 · 간주 «보수»
 def A2.I3.deem : Deeming :=

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011527
 open Lawlean Lawlean.Sym
 
-opaque «3월31일» : World → Entity → Prop
 opaque «건강체력상태측정목적» : World → Entity → Prop
 opaque «경비집행/1» : World → Entity → Prop
 opaque «계약해지/1» : World → Entity → Prop
@@ -59,6 +58,9 @@ opaque «해지철회/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «확보» : World → Entity → Prop
 
+opaque «□계획» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+
 opaque «목적선언» : World → Entity → Prop
 
 opaque «학교운동부구성» : World → Entity → Prop
@@ -90,8 +92,6 @@ opaque «기초교육감» : World → Entity → Prop
 opaque «진흥계획» : World → Entity → Prop
 
 opaque «해당지자체» : World → Entity → Entity → Prop
-
-opaque «5년주기» : World → Entity → Prop
 
 opaque «기본시책반영» : World → Entity → Entity → Prop
 
@@ -379,8 +379,6 @@ opaque «교육부령» : World → Entity → Prop
 
 opaque «따름» : World → Entity → Entity → Prop
 
-opaque «제1항계획» : World → Entity → Prop
-
 opaque «평가방법항목» : World → Entity → Prop
 
 opaque «유치원체육프로그램» : World → Entity → Prop
@@ -500,7 +498,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => True
     --| 행위: 수립 (e 는 x 가 대상 c 를 세우는 사건), 기본시책 (x 는 학교체육 진흥에 관한 기본 시책), 5년주기 (x 는 5년마다 주기로 행해지는 것)
-    act := fun w (x, i) => (∃ e : Entity, ((«수립» w e x) ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e i ∧ («기본시책» w i) ∧ («5년주기» w e) ∧ Sym.«행위자» w e x)) }
+    act := fun w (x, i) => (∃ e : Entity, ((«수립» w e x) ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e i ∧ («기본시책» w i) ∧ («□주기» (.period { years := 5 }) w e) ∧ Sym.«행위자» w e x)) }
 
 --| 학교체육 진흥법 · L011527.A4.P2 · 규범 N2 (obligation)
 def A4.N2 : NormB (Entity × Entity × Entity) :=
@@ -722,7 +720,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 학생 (x 는 학생)
     cond := fun w (x, i, e) => ((«학생» w i) ∧ («건강체력상태측정목적» w e))
     --| 행위: 학생건강체력평가실시계획수립 (e 는 국가 x 가 학생건강체력평가 실시계획 c 를 수립하는 사건)
-    act := fun w (x, i, e) => (∃ e c : Entity, ((«학생건강체력평가실시계획수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto3 : Entity, ((«3월31일» w auto3) ∧ («기한» w e auto3))))) }
+    act := fun w (x, i, e) => (∃ e c : Entity, ((«학생건강체력평가실시계획수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.dayOfYear 3 31)) ∧ («기한» w e auto3))))) }
 
 --| 학교체육 진흥법 · L011527.A8.P1 · 규범 N2 (obligation)
 def A8.N2 : NormB (Entity × Entity × Entity) :=
@@ -1078,7 +1076,7 @@ def A13_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관)
     subject := fun w (x, y, c, e) => («교육부장관» w x)
     --| 조건: 제1항계획 (x 는 제1항에 따른 계획), 평가 (e 는 x 가 계획의 수립·시행을 평가하는 사건)
-    cond := fun w (x, y, c, e) => (∃ p : Entity, ((«제1항계획» w p) ∧ («평가» w e x) ∧ Sym.«대상» w e p))
+    cond := fun w (x, y, c, e) => (∃ p : Entity, ((«□계획» (.ref "L011527.A13_2.P1") w p) ∧ («평가» w e x) ∧ Sym.«대상» w e p))
     --| 행위: 특별지원 (e 는 x 가 교부금 c 를 특별히 지원하는 사건), 교부금 (x 는 지방교육재정교부금법에 따른 교부금)
     act := fun w (x, y, c, e) => (∃ e2 b : Entity, ((«특별지원/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 b ∧ («교부금» w b) ∧ («대통령령으로정하는바에따름» w e2)))
     --| 면제: -

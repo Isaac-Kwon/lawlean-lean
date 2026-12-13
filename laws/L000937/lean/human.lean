@@ -9,15 +9,16 @@ open Lawlean Lawlean.Sym
 
 opaque «목적/1» : World → Entity → Prop
 opaque «설치» : World → Entity → Prop
-opaque «제1항의» : World → Entity → Prop
 
-opaque «목적» : World → Entity → Entity → Prop
-
-opaque «군인복지기본법» : World → Entity → Prop
+opaque «□의» : Quantity.Value → World → Entity → Prop
 
 opaque «제2조제3호에따름» : World → Entity → Entity → Prop
 
 opaque «제2조제4호에따름» : World → Entity → Entity → Prop
+
+opaque «목적» : World → Entity → Entity → Prop
+
+opaque «군인복지기본법» : World → Entity → Prop
 
 opaque «정부» : World → Entity → Prop
 
@@ -311,7 +312,7 @@ def A9.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관이다)
     subject := fun w (x, e, f, d) => («국방부장관» w x)
     --| 조건: 임명 (e 는 임명 행위이다)
-    cond := fun w (x, e, f, d) => (∃ g : Entity, ((«임명» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f g ∧ («제1항의» w f)))
+    cond := fun w (x, e, f, d) => (∃ g : Entity, ((«임명» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f g ∧ («□의» (.ref "L000937.A9.P1") w f)))
     --| 행위: 직위지정 (e 는 직위를 지정하는 행위이다), 설치직위 (d 는 소속 관서에 설치된 직위이다), 소속관서 (d 는 기관 x 의 소속 관서이다), 임명갈음 (사건 e 가 임명 f 를 갈음한다)
     act := fun w (x, e, f, d) => (∃ e d : Entity, ((«직위지정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («설치직위» w d) ∧ («소속관서» w d x) ∧ («임명갈음» w e f)))
     --| 대체 이행: -

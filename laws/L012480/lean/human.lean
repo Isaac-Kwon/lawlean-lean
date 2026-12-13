@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012480
 open Lawlean Lawlean.Sym
 
-opaque «1개월이내» : World → Entity → Entity → Prop
-opaque «30일이내» : World → Entity → Prop
 opaque «가짐» : World → Entity → Entity → Prop
 opaque «같은계약당사자» : World → Entity → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -79,6 +77,10 @@ opaque «허가여부결정/1» : World → Entity → Prop
 opaque «확인표시/1» : World → Entity → Prop
 opaque «활용» : World → Entity → Prop
 
+opaque «□변경» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□신고» : Quantity.Value → World → Entity → Entity → Prop
+opaque «처분일부터□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «신고허가사항» : World → Entity → Prop
 
 opaque «정함» : World → Entity → Entity → Prop
@@ -130,8 +132,6 @@ opaque «해제등확정» : World → Entity → Prop
 opaque «매수인» : World → Entity → Entity → Prop
 
 opaque «매도인» : World → Entity → Entity → Prop
-
-opaque «제3조신고» : World → Entity → Entity → Prop
 
 opaque «국토교통부령» : World → Entity → Prop
 def «국토교통부령».delegated : Delegated Unit :=
@@ -709,7 +709,7 @@ def A3_2.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 거래당사자
     subject := fun w (x, i, k, a, e) => («거래당사자» w x)
     --| 조건: 해제등확정 (x 거래계약이 해제·무효·취소되어 그 해제등이 확정되었다), 거래당사자, 신고관청 (신고관청: 관할 시장·군수·구청장), 기한30일이내 (사건 a 가 확정된 날부터 사건 e 까지 30일 이내)
-    cond := fun w (x, i, k, a, e) => ((«해제등확정» w i) ∧ («거래당사자» w x) ∧ («신고관청» w k) ∧ (Sym.timely "확정된 날부터 30일 이내" "L012480.A3_2.P1" w a e))
+    cond := fun w (x, i, k, a, e) => ((«해제등확정» w i) ∧ («거래당사자» w x) ∧ («신고관청» w k) ∧ (Quantity.span .le ({ days := 30 }) w a e))
     --| 행위: 신고 (x 가 신고관청에 신고 사건 e 를 한다)
     act := fun w (x, i, k, a, e) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«상대방» w e k))
     --| 면제: 신고거부 (x 가 신고를 거부하는 상태)
@@ -723,7 +723,7 @@ def A3_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 개업공인중개사 (정의어: 개업공인중개사)
     subject := fun w (x, i, k, e) => («개업공인중개사» w x)
     --| 조건: 개업공인중개사 (정의어: 개업공인중개사), 제3조신고 (x 가 제3조제3항에 따라 거래 y 에 대해 신고를 한 상태)
-    cond := fun w (x, i, k, e) => ((«개업공인중개사» w x) ∧ («제3조신고» w x i))
+    cond := fun w (x, i, k, e) => ((«개업공인중개사» w x) ∧ («□신고» (.ref "L012480.A3") w x i))
     --| 행위: 신고 (x 가 신고관청에 신고 사건 e 를 한다)
     act := fun w (x, i, k, e) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«상대방» w e k)) }
 
@@ -879,7 +879,7 @@ def A6_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 금액초과임대차, 임대차계약체결일 (사건 a 가 임대차 계약 c 의 체결일)
     cond := fun w (x, y, c, a) => ((«주택» w c) ∧ («임대차계약체결» w x c) ∧ («금액초과임대차» w c) ∧ («임대차계약체결일» w a c))
     --| 행위: 신고 (x 가 신고관청에 신고 사건 e 를 한다), 보증금차임등 (x 는 보증금 또는 차임 등 국토교통부령으로 정하는 사항), 기간내 (사건 e 가 이용기간 g 내에 일어남)
-    act := fun w (x, y, c, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e c ∧ (∃ auto4 : Entity, ((«보증금차임등» w auto4) ∧ Sym.«내용» w e auto4)) ∧ ((Sym.timely "그 기간에" "L012480.A17.P1" w e a) ∧ («30일이내» w a))))
+    act := fun w (x, y, c, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e c ∧ (∃ auto4 : Entity, ((«보증금차임등» w auto4) ∧ Sym.«내용» w e auto4)) ∧ ((Sym.timely "그 기간에" "L012480.A17.P1" w e a) ∧ (Quantity.denotes w a (.bound .le (.period { days := 30 }))))))
     --| 면제: 신고 (x 가 신고관청에 신고 사건 e 를 한다)
     exempt := fun w (x, y, c, a) => (∃ e : Entity, (∃ s : Entity, ((«국가등» w s) ∧ («임대차계약당사자» w s) ∧ («신고/1» w e) ∧ Sym.«행위자» w e s))) }
 
@@ -954,7 +954,7 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 부동산등 (부동산등: 부동산 또는 부동산을 취득할 수 있는 권리), 취득계약 (c 는 부동산등 i 를 취득하는 계약), 제외계약 (c 는 제3조제1항 각 호에 따른 계약), 계약체결 (x 가 계약 c 를 체결함), 계약체결일 (사건 a 가 계약 c 의 체결일)
     cond := fun w (x, i, c, a) => ((«부동산등» w i) ∧ («취득계약» w c i) ∧ ¬ («제외계약» w c) ∧ («계약체결» w x c) ∧ («계약체결일» w a c))
     --| 행위: 신고 (x 가 신고관청에 신고 사건 e 를 한다), 60일이내 (계약체결일부터 60일 이내)
-    act := fun w (x, i, c, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Sym.timely "계약체결일부터 60일 이내" "L012480.A8.P1" w a e))) }
+    act := fun w (x, i, c, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ days := 60 }) w a e))) }
 
 --| 부동산 거래신고 등에 관한 법률 · L012480.A8.P2 · 규범 N2 (obligation)
 --| 원인이 상속·경매 등 법정원인이 아닌 경우
@@ -966,7 +966,7 @@ def A8.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 부동산등 (부동산등: 부동산 또는 부동산을 취득할 수 있는 권리), 원인취득 (x 가 원인 c 로 부동산등 i 를 취득함), 법정원인, 취득일 (사건 a 가 부동산등 i 를 취득한 날)
     cond := fun w (x, i, c, a) => ((«부동산등» w i) ∧ («원인취득» w x i c) ∧ ¬ («법정원인» w c) ∧ («취득일» w a i))
     --| 행위: 신고 (x 가 신고관청에 신고 사건 e 를 한다), 6개월이내 (취득한 날부터 6개월 이내)
-    act := fun w (x, i, c, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "취득한 날부터 6개월 이내" "L012480.A8.P2" w a e))) }
+    act := fun w (x, i, c, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ months := 6 }) w a e))) }
 
 --| 부동산 거래신고 등에 관한 법률 · L012480.A8.P3 · 규범 N3 (obligation)
 --| 대한민국국민·법인·단체가 외국인등으로 변경된 경우 포함
@@ -978,7 +978,7 @@ def A8.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 부동산등 (부동산등: 부동산 또는 부동산을 취득할 수 있는 권리), 변경 (x 가 y 에서 외국인등으로 변경됨 (사건 a)), 계속보유 (x 가 부동산등 i 를 계속 보유하려 함), 변경일 (사건 a 가 외국인등으로 변경된 날)
     cond := fun w (x, i, a) => ((«부동산등» w i) ∧ («변경» w a x i) ∧ («계속보유» w x i) ∧ («변경일» w a x))
     --| 행위: 신고 (x 가 신고관청에 신고 사건 e 를 한다), 6개월이내변경 (외국인등으로 변경된 날부터 6개월 이내)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "외국인등으로 변경된 날부터 6개월 이내" "L012480.A8.P3" w a e))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («□변경» (.bound .le (.period { months := 6 })) w a e))) }
 
 --| 부동산 거래신고 등에 관한 법률 · L012480.A9.P1 · 규범 N1 (obligation)
 --| '대통령령으로 정하는 바에 따라' 절차는 delegated 대통령령절차로 위임; 구역 목록은 I1 국방 지역 포함 여부를 대통령령지역 으로 위임
@@ -1039,7 +1039,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 이의있음 (x 는 제11조 처분에 이의가 있는 자), 처분받음 (x 가 처분 i 를 받음)
     subject := fun w (x, i, e) => ((«이의있음» w x) ∧ («처분받음» w x i))
     --| 조건: 처분 (x 는 제11조에 따른 처분), 처분일부터1개월이내 (사건 e 가 처분 i 를 받은 날부터 1개월 이내)
-    cond := fun w (x, i, e) => ((«처분» w i) ∧ (Sym.evaluative2 "그 처분을 받은 날부터 1개월 이내에" "L012480.A13.P1" w i e))
+    cond := fun w (x, i, e) => ((«처분» w i) ∧ («처분일부터□» (.bound .le (.period { months := 1 })) w i e))
     --| 행위: 시도권한자 (x 는 시장·군수 또는 구청장), 이의신청 (사건 e: 이의신청 행위)
     act := fun w (x, i, e) => (∃ b : Entity, ((«시도권한자» w b) ∧ («이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e i)) }
 
@@ -1121,7 +1121,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k, a) => («불허가처분수령자» w x)
     --| 조건: 허가불허 (e 는 허가신청에 대한 불허가처분이고 x 가 그 상대방), 통지 (e 는 불허가처분 통지 사건), 토지 (x 는 토지), 권리 (x 는 권리 (법이 인정하는 이익을 누릴 힘)), 기간내 (사건 e 가 이용기간 g 내에 일어남)
-    cond := fun w (x, k, a) => (∃ e : Entity, ((«허가불허» w e x) ∧ («통지/1» w e) ∧ («토지» w k) ∧ («권리» w k) ∧ (Sym.timely "그 기간에" "L012480.A17.P1" w e a) ∧ («1개월이내» w e a)))
+    cond := fun w (x, k, a) => (∃ e : Entity, ((«허가불허» w e x) ∧ («통지/1» w e) ∧ («토지» w k) ∧ («권리» w k) ∧ (Sym.timely "그 기간에" "L012480.A17.P1" w e a) ∧ (Quantity.span .le ({ months := 1 }) w e a)))
     --| 행위: 매수청구 (c 는 개체 x 가 y 의 권리에 대해 한 매수 청구)
     act := fun w (x, k, a) => (∃ c : Entity, ((«매수청구» w c x) ∧ Sym.«대상» w c k ∧ (∃ auto6 : Entity, ((«구청장» w auto6) ∧ Sym.«상대방» w c auto6)))) }
 

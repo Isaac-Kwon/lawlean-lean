@@ -35,7 +35,6 @@ opaque «자료제공협조/1» : World → Entity → Prop
 opaque «장» : World → Entity → Entity → Prop
 opaque «점검/1» : World → Entity → Prop
 opaque «점검대행/1» : World → Entity → Prop
-opaque «제12조지원» : World → Entity → Prop
 opaque «제정/1» : World → Entity → Prop
 opaque «준용지원/1» : World → Entity → Prop
 opaque «지도감독/1» : World → Entity → Prop
@@ -45,6 +44,8 @@ opaque «지정취소/1» : World → Entity → Prop
 opaque «청문실시/1» : World → Entity → Prop
 opaque «합작수주권고/1» : World → Entity → Prop
 opaque «합작수주하려함» : World → Entity → Prop
+
+opaque «□지원» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -609,7 +610,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 합작수주권고 (x 가 사건 e 에서 합작수주를 권고할 수 있다)
     cond := fun w (x, e, y) => (∃ e1 : Entity, ((«합작수주권고/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 y ∧ («합작수주하려함» w y)))
     --| 행위: 준용지원 (x 가 사건 e 에서 대상자 y 에게 제12조에 준하여 지원할 수 있다 (제12조 지원 목록의 준용))
-    act := fun w (x, e, y) => (∃ e3 : Entity, ((«준용지원/1» w e3) ∧ Sym.«행위자» w e3 x ∧ Sym.«상대방» w e3 y ∧ (∃ auto5 : Entity, ((«제12조지원» w auto5) ∧ Sym.«내용» w e3 auto5)))) }
+    act := fun w (x, e, y) => (∃ e3 : Entity, ((«준용지원/1» w e3) ∧ Sym.«행위자» w e3 x ∧ Sym.«상대방» w e3 y ∧ (∃ auto5 : Entity, ((«□지원» (.ref "L011552.A12") w auto5) ∧ Sym.«내용» w e3 auto5)))) }
 
 --| 선박관리산업발전법 · L011552.A8.P1 · 규범 N1 (permission)
 --| 목적(육성)은 조건에 넣지 않음

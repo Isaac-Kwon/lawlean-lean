@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014862
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «가족돌봄요건» : World → Entity → Entity → Prop
 opaque «가족돌봄지원대상자» : World → Entity → Prop
 opaque «개발/1» : World → Entity → Prop
@@ -66,6 +65,8 @@ opaque «현장방문결과해당/1» : World → Entity → Prop
 opaque «현장방문요청/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□심리상담제공» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -291,8 +292,6 @@ opaque «지원실시» : World → Entity → Entity → Prop
 
 opaque «그가족» : World → Entity → Entity → Prop
 
-opaque «제1항심리상담제공» : World → Entity → Entity → Prop
-
 opaque «건강관리서비스제공노력» : World → Entity → Entity → Prop
 
 opaque «서비스제공결과필요» : World → Entity → Entity → Prop
@@ -471,8 +470,6 @@ def «위임사항».delegated : Delegated Unit :=
 
 opaque «기관단체법인» : World → Entity → Prop
 
-opaque «34세이하» : World → Entity → Prop
-
 opaque «인증» : World → Entity → Entity → Prop
 
 opaque «인증신청» : World → Entity → Entity → Prop
@@ -591,7 +588,7 @@ def «기관등» : World → Entity → Prop :=
 
 --| 가족돌봄 등 위기아동ㆍ청년 지원에 관한 법률 · L014862.A2.I1 · 정의 «위기아동청년»
 def «위기아동청년» : World → Entity → Prop :=
-  fun w x => (∃ g : Entity, ((«34세이하» w x) ∧ («가족돌봄아동청년» w x)))
+  fun w x => (∃ g : Entity, ((Quantity.ageIs .le 34 w x) ∧ («가족돌봄아동청년» w x)))
 
 --| 가족돌봄 등 위기아동ㆍ청년 지원에 관한 법률 · L014862.A26.P3 · 정의 «전문기관»
 def «전문기관» : World → Entity → Prop :=
@@ -1091,7 +1088,7 @@ def A15.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 전담조직의장 (x 는 전담조직의 장)
     subject := fun w (x, y, e) => («전담조직의장» w x)
     --| 조건: 지원대상자 (x 는 제13조에 따라 사례관리 대상자로 선정된 지원대상자), 제1항심리상담제공 (사건 e 가 제1항에 따른 심리상담 서비스 제공임)
-    cond := fun w (x, y, e) => ((«지원대상자» w y) ∧ («제1항심리상담제공» w e x) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, y, e) => ((«지원대상자» w y) ∧ («□심리상담제공» (.ref "L014862.A15.P1") w e x) ∧ Sym.«행위자» w e x)
     --| 행위: 연계 (사건 e 로 서비스 간 연계함), 그가족 (y 는 지원대상자 x 의 가족(민법 가족 범위))
     act := fun w (x, y, e) => (∃ f : Entity, ((«연계/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ z : Entity, ((«그가족» w z y) ∧ Sym.«상대방» w f z)) ∧ Sym.«상대방» w f y)) }
 
@@ -1547,7 +1544,7 @@ def A27.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 인증 (e 는 주체 x 가 개체 y 를 위기아동ㆍ청년 지원 전문기관으로 인증하는 행위)
     cond := fun w (a, x, t) => ((«인증/1» w a) ∧ («인증받은날» w a t))
     --| 행위: 인증유효기간 (c 는 인증 a 의 유효기간이다), 경과 (시점 t 부터 시점 s 까지 기간이 3년 미만이다)
-    act := fun w (a, x, t) => (∃ s : Entity, ((«인증유효기간» w s a) ∧ (∃ auto6 : Entity, ((«3년» w auto6) ∧ («경과/3» w t s auto6))))) }
+    act := fun w (a, x, t) => (∃ s : Entity, ((«인증유효기간» w s a) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 3 })) ∧ («경과/3» w t s auto6))))) }
 
 --| 가족돌봄 등 위기아동ㆍ청년 지원에 관한 법률 · L014862.A27.P2 · 규범 N3 (power)
 --| 제2호에 해당하면 취소가 재량이며 제1호는 취소 의무이다; 보건복지부령 절차는 delegated 로 처리
@@ -1571,7 +1568,7 @@ def A27.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, a, d, t) => («보건복지부장관» w x)
     --| 조건: 인증취소대상 (x 는 제2항제1호에 따라 인증이 취소된 법인ㆍ기관ㆍ단체), 부정인증 (법인 x 가 거짓이나 그 밖의 부정한 방법으로 인증 a 를 받았다), 취소일 (시점 t 는 인증 a 가 취소된 날이다), 경과 (시점 t 부터 시점 s 까지 기간이 3년 미만이다)
-    cond := fun w (x, a, d, t) => ((«인증취소대상» w d) ∧ («부정인증» w d a) ∧ («취소일» w a t) ∧ (∃ auto7 : Entity, ((«3년» w auto7) ∧ («경과/3» w t t auto7))))
+    cond := fun w (x, a, d, t) => ((«인증취소대상» w d) ∧ («부정인증» w d a) ∧ («취소일» w a t) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 3 })) ∧ («경과/3» w t t auto7))))
     --| 행위: 인증 (e 는 주체 x 가 개체 y 를 위기아동ㆍ청년 지원 전문기관으로 인증하는 행위)
     act := fun w (x, a, d, t) => (∃ e : Entity, ((«인증/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e d)) }
 

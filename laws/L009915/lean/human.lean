@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009915
 open Lawlean Lawlean.Sym
 
-opaque «14일» : World → Entity → Prop
-opaque «20일» : World → Entity → Prop
-opaque «60일» : World → Entity → Prop
 opaque «갈음» : World → Entity → Prop
 opaque «감면» : World → Entity → Prop
 opaque «개발방향세부계획/3» : World → Entity → Entity → Entity → Prop
@@ -91,7 +88,6 @@ opaque «원활추진필요» : World → Entity → Prop
 opaque «위원/2» : World → Entity → Entity → Prop
 opaque «위원심의/1» : World → Entity → Prop
 opaque «위원장/2» : World → Entity → Entity → Prop
-opaque «위원장2명포함30명이내» : World → Entity → Prop
 opaque «위원회심의/1» : World → Entity → Prop
 opaque «위임하다/1» : World → Entity → Prop
 opaque «위치면적» : World → Entity → Prop
@@ -113,7 +109,6 @@ opaque «장기차입/1» : World → Entity → Prop
 opaque «재결» : World → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제2항절차준용» : World → Entity → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «제외계획» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
@@ -152,6 +147,12 @@ opaque «환매권자» : World → Entity → Entity → Prop
 opaque «환매권행사가능» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 opaque «회계연도내/1» : World → Entity → Prop
+
+opaque «□위원» : Quantity.Value → World → Entity → Prop
+opaque «□적용배제» : Quantity.Value → World → Entity → Prop
+opaque «□절차준용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «위원장□포함□» : Quantity.Value → Quantity.Value → World → Entity → Prop
 
 opaque «목적규정» : World → Entity → Entity → Prop
 
@@ -257,8 +258,6 @@ opaque «활용» : World → Entity → Entity → Prop
 
 opaque «의뢰» : World → Entity → Entity → Entity → Prop
 
-opaque «제1항조사» : World → Entity → Prop
-
 opaque «장소» : World → Entity → Prop
 
 opaque «지방자치단체» : World → Entity → Prop
@@ -322,8 +321,6 @@ opaque «공사완료공고일» : World → Entity → Entity → Prop
 opaque «다음날» : World → Entity → Entity → Prop
 
 opaque «만료일» : World → Entity → Entity → Prop
-
-opaque «10년경과무고시» : World → Entity → Entity → Prop
 
 opaque «주변도시관리계획» : World → Entity → Prop
 
@@ -620,8 +617,6 @@ opaque «광역교통개선대책사항» : World → Entity → Prop
 opaque «위원회심의규정사항» : World → Entity → Prop
 
 opaque «위원회구성원수» : World → Entity → Entity → Prop
-
-opaque «제2항제2호위원» : World → Entity → Prop
 
 opaque «위촉» : World → Entity → Entity → Prop
 
@@ -1041,8 +1036,6 @@ opaque «허가받은자» : World → Entity → Entity → Prop
 
 opaque «손실입음» : World → Entity → Prop
 
-opaque «제55조행위» : World → Entity → Entity → Prop
-
 opaque «손실보상» : World → Entity → Entity → Prop
 
 opaque «손실보상재결» : World → Entity → Prop
@@ -1233,8 +1226,6 @@ opaque «광역교통개선대책사업» : World → Entity → Prop
 
 opaque «건설공사현장점검» : World → Entity → Entity → Prop
 
-opaque «건설기술진흥법54조적용배제» : World → Entity → Prop
-
 opaque «법인» : World → Entity → Prop
 
 opaque «외국학교법인» : World → Entity → Prop
@@ -1244,8 +1235,6 @@ opaque «외국교육기관» : World → Entity → Prop
 opaque «교육부장관승인» : World → Entity → Entity → Prop
 
 opaque «외국교육기관설립» : World → Entity → Entity → Entity → Prop
-
-opaque «사립학교법제3조» : World → Entity → Prop
 
 opaque «지식산업센터설립» : World → Entity → Entity → Prop
 
@@ -1724,7 +1713,7 @@ def A11.N5 : NormB (Entity × Entity) :=
     --| 조건: 공청회 (x 는 공청회)
     cond := fun w (x, e) => ((«공청회» w e) ∧ Sym.«행위자» w e x ∧ («예정지역등지정» w e))
     --| 행위: 공고 (e 는 신문 공고 사건), 공청회개최목적 (c 는 공청회 개최 목적)
-    act := fun w (x, e) => (∃ e2 c : Entity, ((«공고» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ («공청회개최목적» w c) ∧ (∃ auto3 : Entity, ((«14일» w auto3) ∧ («기한전» w e2 e auto3))))) }
+    act := fun w (x, e) => (∃ e2 c : Entity, ((«공고» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ («공청회개최목적» w c) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { days := 14 })) ∧ («기한전» w e2 e auto3))))) }
 
 --| 신행정수도 후속대책을 위한 연기ㆍ공주지역 행정중심복합도시 건설을 위한 특별법 · L009915.A11.P5.I2 · 규범 N6 (obligation)
 def A11.N6 : NormB (Entity × Entity) :=
@@ -1735,7 +1724,7 @@ def A11.N6 : NormB (Entity × Entity) :=
     --| 조건: 공청회 (x 는 공청회)
     cond := fun w (x, e) => ((«공청회» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 공고 (e 는 신문 공고 사건), 공청회개최일시장소 (c 는 공청회 개최 예정 일시 및 장소)
-    act := fun w (x, e) => (∃ e2 c : Entity, ((«공고» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ («공청회개최일시장소» w c) ∧ (∃ auto4 : Entity, ((«14일» w auto4) ∧ («기한전» w e2 e auto4))))) }
+    act := fun w (x, e) => (∃ e2 c : Entity, ((«공고» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ («공청회개최일시장소» w c) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { days := 14 })) ∧ («기한전» w e2 e auto4))))) }
 
 --| 신행정수도 후속대책을 위한 연기ㆍ공주지역 행정중심복합도시 건설을 위한 특별법 · L009915.A11.P5.I3 · 규범 N7 (obligation)
 def A11.N7 : NormB (Entity × Entity) :=
@@ -1746,7 +1735,7 @@ def A11.N7 : NormB (Entity × Entity) :=
     --| 조건: 공청회 (x 는 공청회)
     cond := fun w (x, e) => ((«공청회» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 공고 (e 는 신문 공고 사건), 지정안개요 (c 는 예정지역등 지정안의 개요)
-    act := fun w (x, e) => (∃ e2 c : Entity, ((«공고» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ («지정안개요» w c) ∧ (∃ auto5 : Entity, ((«14일» w auto5) ∧ («기한전» w e2 e auto5))))) }
+    act := fun w (x, e) => (∃ e2 c : Entity, ((«공고» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ («지정안개요» w c) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { days := 14 })) ∧ («기한전» w e2 e auto5))))) }
 
 --| 신행정수도 후속대책을 위한 연기ㆍ공주지역 행정중심복합도시 건설을 위한 특별법 · L009915.A11.P7 · 규범 N9 (constitutive)
 def A11.N9 : NormB (Entity × Entity) :=
@@ -1902,7 +1891,7 @@ def A15_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 특별관리구역 (x 는 제15조의2에 따라 지정된 특별관리구역)
     cond := fun w (x, z) => ((«특별관리구역» w z) ∧ («변경또는해제» w x z))
     --| 행위: -
-    act := fun w (x, z) => («제2항절차준용» w x z)
+    act := fun w (x, z) => («□절차준용» (.ref "L009915.A15_2.P2") w x z)
     --| 면제: 경미변경
     exempt := fun w (x, z) => («경미변경» w z) }
 
@@ -2475,7 +2464,7 @@ def A22.N5 : NormB (Entity × Entity) :=
     --| 조건: 협의요청 (사건 e 로 개체 x 가 기관 y 에 협의 요청)
     cond := fun w (y, e) => («협의요청» w e y)
     --| 행위: 의견제출 (사건 e 로 기관 x 가 의견 c 를 제출), 기간내 (사건 e 가 시점 a 부터 기간 d 이내에 있음)
-    act := fun w (y, e) => (∃ c : Entity, ((«의견제출» w c y) ∧ Sym.«행위자» w c y ∧ (∃ auto16 : Entity, ((«20일» w auto16) ∧ («기간내» w c e auto16))))) }
+    act := fun w (y, e) => (∃ c : Entity, ((«의견제출» w c y) ∧ Sym.«행위자» w c y ∧ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.period { days := 20 })) ∧ («기간내» w c e auto16))))) }
 
 --| 신행정수도 후속대책을 위한 연기ㆍ공주지역 행정중심복합도시 건설을 위한 특별법 · L009915.A24.P1 · 규범 N1 (permission)
 --| 수용 또는 사용 모두 포함
@@ -2874,7 +2863,7 @@ def A31.N1 : NormB (Unit) :=
     --| 조건: -
     cond := fun w () => True
     --| 행위: 위원회 (x 는 이 법의 위원회)
-    act := fun w () => (∃ auto22 : Entity, ((«위원회» w auto22) ∧ (∃ auto23 : Entity, ((«위원장2명포함30명이내» w auto23) ∧ («구성» w auto22 auto23))))) }
+    act := fun w () => (∃ auto22 : Entity, ((«위원회» w auto22) ∧ (∃ auto23 : Entity, ((«위원장□포함□» (.count 2 "명") (.bound .le (.count 30 "명")) w auto23) ∧ («구성» w auto22 auto23))))) }
 
 --| 신행정수도 후속대책을 위한 연기ㆍ공주지역 행정중심복합도시 건설을 위한 특별법 · L009915.A31.P2 · 규범 N2 (constitutive)
 --| 각 호의 사람이 위원이 됨 (호 열거는 별도 조문)
@@ -2896,7 +2885,7 @@ def A31.N3 : NormB (Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y) => («국토교통부장관» w x)
     --| 조건: 제2항제2호위원 (x 는 제2항제2호에 따른 위원)
-    cond := fun w (x, y) => («제2항제2호위원» w y)
+    cond := fun w (x, y) => («□위원» (.ref "L009915.A31.P2.I2") w y)
     --| 행위: 위촉 (사건 e 로 y 를 위촉함)
     act := fun w (x, y) => (∃ e : Entity, ((«위촉» w e y) ∧ Sym.«행위자» w e x)) }
 
@@ -2916,7 +2905,7 @@ def A31.N5 : NormB (Entity) :=
   { src := "L009915.A31.P5"
     kind := .constitutive
     --| 주체: 제2항제2호위원 (x 는 제2항제2호에 따른 위원)
-    subject := fun w x => («제2항제2호위원» w x)
+    subject := fun w x => («□위원» (.ref "L009915.A31.P2.I2") w x)
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 는 제2항제2호 위원의 임기(2년))
@@ -2927,7 +2916,7 @@ def A31.N6 : NormB (Entity × Entity) :=
   { src := "L009915.A31.P5"
     kind := .power
     --| 주체: 제2항제2호위원 (x 는 제2항제2호에 따른 위원)
-    subject := fun w (x, e) => («제2항제2호위원» w x)
+    subject := fun w (x, e) => («□위원» (.ref "L009915.A31.P2.I2") w x)
     --| 조건: 임기 (x 는 제2항제2호 위원의 임기(2년))
     cond := fun w (x, e) => («임기» w x)
     --| 행위: 연임 (사건 e 로 x 가 연임됨(세 차례 한정))
@@ -3798,7 +3787,7 @@ def A56.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업시행자 (x 는 사업시행자), 국토교통부장관 (x 는 국토교통부장관), 건설청장 (x 는 건설청장)
     subject := fun w (x, i, e) => ((«사업시행자» w x) ∨ («국토교통부장관» w x) ∨ («건설청장» w x))
     --| 조건: 손실입음 (x 는 제55조제1항 및 제3항에 따른 행위로 인하여 손실을 입은 자이다), 제55조행위 (a 는 행위자 x 가 제55조제1항·제3항에 따라 한 행위(출입·임시사용·장애물 변경·제거)이다)
-    cond := fun w (x, i, e) => ((«손실입음» w i) ∧ (∃ a : Entity, ((«제55조행위» w a i) ∧ Sym.«행위자» w a x)))
+    cond := fun w (x, i, e) => ((«손실입음» w i) ∧ (∃ a : Entity, ((«□행위» (.ref "L009915.A55") w a i) ∧ Sym.«행위자» w a x)))
     --| 행위: 손실보상 (사건 e 에서 개체 y 의 손실을 보상한다)
     act := fun w (x, i, e) => (∃ e : Entity, ((«손실보상» w e i) ∧ Sym.«행위자» w e x)) }
 
@@ -3859,7 +3848,7 @@ def A57.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 협의요청 (사건 e 로 개체 x 가 기관 y 에 협의 요청), 요청일 (사건 e 의 요청일이 시점 a)
     cond := fun w (x, e, a) => (∃ e0 : Entity, ((«협의요청» w e0 x) ∧ («요청일» w e0 a)))
     --| 행위: 조치 (사건 e 는 협의에 필요한 조치), 기간내 (사건 e 가 시점 a 부터 기간 d 이내에 있음)
-    act := fun w (x, e, a) => (∃ e : Entity, ((«조치» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto29 : Entity, ((«60일» w auto29) ∧ («기간내» w e a auto29))))) }
+    act := fun w (x, e, a) => (∃ e : Entity, ((«조치» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.period { days := 60 })) ∧ («기간내» w e a auto29))))) }
 
 --| 신행정수도 후속대책을 위한 연기ㆍ공주지역 행정중심복합도시 건설을 위한 특별법 · L009915.A57.P4 · 규범 N5 (declaration)
 --| 다른 법률 불구하고 재정경제부장관이 관리·처분
@@ -4176,7 +4165,7 @@ def A63_5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 예정지역 (x 는 제16조 이전계획에 따른 중앙행정기관등의 이전과 시가지 조성을 위하여 제11조 및 제12조에 따라 지정·고시된 지역), 건설공사 (x 는 건설공사), 광역교통개선대책사업 (x 는 제63조에 따른 광역교통개선대책 사업)
     cond := fun w (x, i, c) => (((«예정지역» w i) ∧ («건설공사» w i)) ∨ («광역교통개선대책사업» w i))
     --| 행위: 건설공사현장점검 (c 는 건설공사 현장 등에 대한 점검업무 (x 가 수행)), 건설기술진흥법54조적용배제 (x 에 대해 건설기술 진흥법 제54조가 적용되지 않음 (특칙))
-    act := fun w (x, i, c) => ((«건설공사현장점검» w c x) ∧ («건설기술진흥법54조적용배제» w i)) }
+    act := fun w (x, i, c) => ((«건설공사현장점검» w c x) ∧ («□적용배제» (.ref "L001807.A54") w i)) }
 
 --| 신행정수도 후속대책을 위한 연기ㆍ공주지역 행정중심복합도시 건설을 위한 특별법 · L009915.A63_6.P1 · 규범 N1 (permission)
 --| 사립학교법 제3조에도 불구하고 — 배제되는 규정 L000888.A3; 승인 주체 교육부장관은 비교 명시
@@ -4190,7 +4179,7 @@ def A63_6.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 외국교육기관설립 (사건 e 는 x 가 지역 y 에 외국교육기관 c 를 설립한 것)
     act := fun w (x, y, e) => (∃ e c : Entity, ((«외국교육기관설립» w e x y) ∧ Sym.«대상» w e c ∧ Sym.«내용» w e c))
     --| 면제: 사립학교법제3조 (x 는 사립학교법 제3조가 정한 학교법인 설치 제한의 대상)
-    exempt := fun w (x, y, e) => («사립학교법제3조» w x) }
+    exempt := fun w (x, y, e) => (Quantity.denotes w x (.ref "L000888.A3")) }
 
 --| 신행정수도 후속대책을 위한 연기ㆍ공주지역 행정중심복합도시 건설을 위한 특별법 · L009915.A63_7.P1 · 규범 N1 (permission)
 --| 설립 후 분양 또는 임대 가능 (분양임대 술어 별도 사건)
@@ -4499,7 +4488,8 @@ def A69.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A36.N1 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 신행정수도 후속대책을 위한 연기ㆍ공주지역 행정중심복합도시 건설을 위한 특별법 · L009915 · 간주 «해제된 것»
 def A15.N1 : Deeming :=

@@ -43,6 +43,8 @@ opaque «해제/2» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «확산» : World → Entity → Prop
 
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «진흥목적» : World → Entity → Prop
@@ -344,8 +346,6 @@ opaque «이스포츠진흥설립» : World → Entity → Prop
 opaque «해외홍보사업» : World → Entity → Prop
 
 opaque «사업추진» : World → Entity → Entity → Prop
-
-opaque «제1항사업» : World → Entity → Prop
 
 opaque «효율적지원» : World → Entity → Prop
 
@@ -1004,7 +1004,7 @@ def A14.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관이다)
     subject := fun w (m, i, j) => («문화체육관광부장관» w m)
     --| 조건: 제1항사업 (e 는 제14조제1항에 따른 사업), 효율적지원 (e 는 제1항 사업을 효율적으로 지원하기 위한 목적을 가짐), 관련기관단체
-    cond := fun w (m, i, j) => ((«제1항사업» w i) ∧ («효율적지원» w i) ∧ («관련기관단체» w j))
+    cond := fun w (m, i, j) => ((«□사업» (.ref "L011548.A14.P1") w i) ∧ («효율적지원» w i) ∧ («관련기관단체» w j))
     --| 행위: 위탁가능 (x 는 사건 e 의 사업을 y 에게 위탁하게 할 수 있다)
     act := fun w (m, i, j) => (∃ e : Entity, ((«위탁가능» w e j) ∧ Sym.«행위자» w e m ∧ Sym.«대상» w e i)) }
 
@@ -1016,7 +1016,7 @@ def A14.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관이다)
     subject := fun w (m, i, j) => («문화체육관광부장관» w m)
     --| 조건: 제1항사업 (e 는 제14조제1항에 따른 사업), 효율적지원 (e 는 제1항 사업을 효율적으로 지원하기 위한 목적을 가짐), 관련기관단체
-    cond := fun w (m, i, j) => ((«제1항사업» w i) ∧ («효율적지원» w i) ∧ («관련기관단체» w j))
+    cond := fun w (m, i, j) => ((«□사업» (.ref "L011548.A14.P1") w i) ∧ («효율적지원» w i) ∧ («관련기관단체» w j))
     --| 행위: 대행가능 (x 는 사건 e 의 사업을 y 에게 대행하게 할 수 있다)
     act := fun w (m, i, j) => (∃ e : Entity, ((«대행가능» w e j) ∧ Sym.«행위자» w e m ∧ Sym.«대상» w e i)) }
 

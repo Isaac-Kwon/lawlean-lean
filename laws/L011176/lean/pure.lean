@@ -10,7 +10,6 @@ open Lawlean Lawlean.Sym
 opaque Gongpyo1 : World → Entity → Prop
 opaque Giganjongryo : World → Entity → Prop
 opaque Gigihannae : World → Entity → Entity → Prop
-opaque Maenyeon6wol28il : World → Entity → Prop
 opaque Beop : World → Entity → Prop
 opaque Bogo1 : World → Entity → Prop
 opaque Bogoseonaeyong : World → Entity → Prop
@@ -36,6 +35,8 @@ opaque Cheori : World → Entity → Entity → Prop
 opaque Chujin1 : World → Entity → Prop
 opaque Pagyeon1 : World → Entity → Prop
 opaque Poham : World → Entity → Entity → Prop
+
+opaque MaenyeonQ : Quantity.Value → World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -461,7 +462,7 @@ def A11_2.N1 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w d => True
     cond := fun w d => True
-    act := fun w d => (∃ y : Entity, ((Maenyeon6wol28il w y) ∧ (Jijeong w d y) ∧ (Gieokuinal w d))) }
+    act := fun w d => (∃ y : Entity, ((MaenyeonQ (.dayOfYear 6 28) w y) ∧ (Jijeong w d y) ∧ (Gieokuinal w d))) }
 
 def A11_2.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L011176.A11_2.P2"
@@ -526,7 +527,8 @@ def A18.N1 : SanctionB :=
     subject := fun w x => (∀ x : Entity, ((Bimilnuseolja w x) → True))
     trigger := fun w x => (∀ x i k : Entity, ((Wiban w x i) → True))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A17 : Deeming :=
   { src := "L011176"

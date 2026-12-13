@@ -313,8 +313,6 @@ opaque «제출기한내» : World → Entity → Entity → Prop
 
 opaque «분기별보고» : World → Entity → Entity → Prop
 
-opaque «2개월이내» : World → Entity → Entity → Prop
-
 opaque «명칭사용» : World → Entity → Entity → Prop
 
 opaque «임직원» : World → Entity → Prop
@@ -865,7 +863,7 @@ def A18.N5 : NormB (Entity × Entity) :=
     --| 조건: 회계연도종료 (x 회계연도가 종료됨), 결산서 (x 는 결산서)
     cond := fun w (x, f) => ((«회계연도종료» w f) ∧ («결산서» w f))
     --| 행위: 제출 (e 는 사업계획·예산안을 제출하는 행위), 결산서 (x 는 결산서), 2개월이내 (사건 e 가 회계연도 종료 후 2개월 이내에 이루어짐)
-    act := fun w (x, f) => (∃ e g : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e g ∧ («결산서» w g) ∧ («2개월이내» w e f))) }
+    act := fun w (x, f) => (∃ e g : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e g ∧ («결산서» w g) ∧ (Quantity.span .le ({ months := 2 }) w e f))) }
 
 --| 한국원자력안전기술원법 · L000765.A18.P3 · 규범 N6 (obligation)
 def A18.N6 : NormB (Entity × Entity) :=
@@ -935,7 +933,8 @@ def A23.S1 : SanctionB :=
     --| 부과 요건: 누설 (사건 e 에서 x 가 비밀 i 를 외부에 알림으로써 누설함), 도용 (사건 e 에서 x 가 비밀 i 를 부당하게 이용함)
     trigger := fun w x => (∃ b i : Entity, ((«누설/2» w b i) ∨ («도용/2» w b i)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 한국원자력안전기술원법 · L000765 · 간주 «공무원»
 def A22_2 : Deeming :=

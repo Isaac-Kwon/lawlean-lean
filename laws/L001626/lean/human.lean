@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001626
 open Lawlean Lawlean.Sym
 
-opaque «1개월이상» : World → Entity → Prop
-opaque «3개월이하» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «감액» : World → Entity → Entity → Prop
 opaque «강임/3» : World → Entity → Entity → Entity → Prop
 opaque «결격사유/2» : World → Entity → Entity → Prop
@@ -22,9 +19,6 @@ opaque «군무원임용계획» : World → Entity → Prop
 opaque «군무원징계위원회의결» : World → Entity → Prop
 opaque «권한위임/1» : World → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기간15일이내» : World → Entity → Entity → Prop
-opaque «기간30일범위» : World → Entity → Prop
-opaque «기간30일이내» : World → Entity → Entity → Prop
 opaque «기간연장» : World → Entity → Prop
 opaque «기술» : World → Entity → Prop
 opaque «노력/1» : World → Entity → Prop
@@ -61,14 +55,7 @@ opaque «인사» : World → Entity → Prop
 opaque «인사소청청구/1» : World → Entity → Prop
 opaque «임용/1» : World → Entity → Prop
 opaque «재심청구/1» : World → Entity → Prop
-opaque «제15조» : World → Entity → Prop
-opaque «제18조» : World → Entity → Prop
-opaque «제1항사유» : World → Entity → Prop
-opaque «제30조» : World → Entity → Prop
-opaque «제31조» : World → Entity → Prop
-opaque «제32조» : World → Entity → Prop
 opaque «제6호의2» : World → Entity → Prop
-opaque «제7조제2항각호해당» : World → Entity → Prop
 opaque «제7호» : World → Entity → Prop
 opaque «지역균형» : World → Entity → Prop
 opaque «직» : World → Entity → Prop
@@ -94,6 +81,19 @@ opaque «행정소송제기/3» : World → Entity → Entity → Entity → Pro
 opaque «허용» : World → Entity → Entity → Prop
 opaque «확인요청/1» : World → Entity → Prop
 opaque «훈계» : World → Entity → Entity → Prop
+
+opaque «□각호해당» : Quantity.Value → World → Entity → Prop
+opaque «□비위» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□에도불구» : Quantity.Value → World → Entity → Prop
+opaque «□징계위원회» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간□범위» : Quantity.Value → World → Entity → Prop
+opaque «시효□재요구» : Quantity.Value → World → Entity → Entity → Prop
+opaque «잔여시효□» : Quantity.Value → World → Entity → Prop
+opaque «정년□» : Quantity.Value → World → Entity → Prop
+opaque «체납일경과□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «통보기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -240,8 +240,6 @@ opaque «공개경쟁시험» : World → Entity → Prop
 opaque «다른국가기관» : World → Entity → Prop
 
 opaque «위탁하다» : World → Entity → Entity → Entity → Prop
-
-opaque «제1항에도불구» : World → Entity → Prop
 
 opaque «응시에필요한최소한도자격» : World → Entity → Prop
 
@@ -499,8 +497,6 @@ opaque «선고유예_금고이상» : World → Entity → Prop
 
 opaque «범죄_직무관련» : World → Entity → Entity → Prop
 
-opaque «국가공무원법33조5호» : World → Entity → Prop
-
 opaque «직권면직» : World → Entity → Entity → Prop
 
 opaque «면직사유» : World → Entity → Entity → Prop
@@ -549,8 +545,6 @@ opaque «형사기소» : World → Entity → Prop
 
 opaque «약식명령청구» : World → Entity → Prop
 
-opaque «국가공무원법73조의3비위» : World → Entity → Prop
-
 opaque «대기명령» : World → Entity → Entity → Prop
 
 opaque «교육훈련실시» : World → Entity → Entity → Prop
@@ -588,8 +582,6 @@ opaque «우선승진임용» : World → Entity → Entity → Prop
 opaque «인력사정고려» : World → Entity → Prop
 
 opaque «정년» : World → Entity → Prop
-
-opaque «정년60세» : World → Entity → Prop
 
 opaque «정년도달» : World → Entity → Prop
 
@@ -785,8 +777,6 @@ opaque «감면의결요청» : World → Entity → Entity → Prop
 
 opaque «군무원징계위원회의결요구» : World → Entity → Entity → Prop
 
-opaque «제39조의2제1항징계위원회» : World → Entity → Prop
-
 opaque «징계사유해당» : World → Entity → Prop
 
 opaque «군무원징계사유» : World → Entity → Prop
@@ -909,8 +899,6 @@ opaque «징계사유» : World → Entity → Prop
 
 opaque «징계사유발생» : World → Entity → Entity → Prop
 
-opaque «시효3개월이내재요구» : World → Entity → Entity → Prop
-
 opaque «무효취소결정판결» : World → Entity → Entity → Prop
 
 opaque «절차상흠등사유» : World → Entity → Prop
@@ -918,8 +906,6 @@ opaque «절차상흠등사유» : World → Entity → Prop
 opaque «조사수사종료통보» : World → Entity → Entity → Prop
 
 opaque «징계절차진행불가» : World → Entity → Prop
-
-opaque «잔여시효1개월미만» : World → Entity → Prop
 
 opaque «항고심사위원회두기» : World → Entity → Entity → Prop
 
@@ -1087,7 +1073,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, y, e) => («국가» w x)
     --| 조건: 응시요건 (c 는 사람 y 에 대해 정한 경력 등 응시요건)
-    cond := fun w (x, y, e) => (∃ c : Entity, ((«응시요건» w c y) ∧ («제7조제2항각호해당» w y)))
+    cond := fun w (x, y, e) => (∃ c : Entity, ((«응시요건» w c y) ∧ («□각호해당» (.ref "L001626.A7.P2") w y)))
     --| 행위: 경력경쟁채용시험 (같은 사유에 해당하는 다수인을 대상으로 경쟁의 방법으로 하는 채용 시험), 채용 (e 는 x 가 사람 y 를 군무원으로 채용하는 사건), 군무원 (x 는 군무원)
     act := fun w (x, y, e) => (∃ e : Entity, ((«경력경쟁채용시험» w e x) ∧ («채용» w e x) ∧ Sym.«대상» w e y ∧ («군무원» w y)))
     --| 면제: 공개경쟁시험 (x 는 공개경쟁시험)
@@ -1104,7 +1090,7 @@ def A7.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 경력경쟁채용시험등 (경력경쟁채용시험 및 비다수인 시험), 채용 (e 는 x 가 사람 y 를 군무원으로 채용하는 사건)
     cond := fun w (x, y, e) => (∃ e0 : Entity, ((«경력경쟁채용시험등» w e0 x) ∧ («채용» w e0 x) ∧ Sym.«대상» w e0 y ∧ ((«제6호의2» w e0) ∨ («제7호» w e0))))
     --| 행위: 전직 (사건 e 로 사람 y 가 직렬을 달리하여 전직됨), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, e) => ¬ (∃ e : Entity, ((«전직» w e y) ∧ (∃ auto13 : Entity, ((«5년» w auto13) ∧ («기간/2» w e auto13))) ∧ Sym.«행위자» w e x)) }
+    act := fun w (x, y, e) => ¬ (∃ e : Entity, ((«전직» w e y) ∧ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { years := 5 })) ∧ («기간/2» w e auto13))) ∧ Sym.«행위자» w e x)) }
 
 --| 군무원인사법 · L001626.A7.P5 · 규범 N5 (constitutive)
 def A7.N5 : NormB (Entity × Entity × Entity) :=
@@ -1223,7 +1209,7 @@ def A8.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관)
     subject := fun w (x, t, e0, e1) => («국방부장관» w x)
     --| 조건: 공개경쟁시험 (x 는 공개경쟁시험), 제1항에도불구 (x 는 제1항에도 불구하고 적용되는 특칙 (제1항 규범을 배제)), 필요인정 (x 가 사건 e 의 필요를 인정함)
-    cond := fun w (x, t, e0, e1) => ((«공개경쟁시험» w t) ∧ (∃ b : Entity, ((«제1항에도불구» w b) ∧ (Sym.evaluative2 "필요하다고 인정하면" "" w e0 x))))
+    cond := fun w (x, t, e0, e1) => ((«공개경쟁시험» w t) ∧ (∃ b : Entity, ((«□에도불구» (.ref "L001626.A8.P1") w b) ∧ (Sym.evaluative2 "필요하다고 인정하면" "" w e0 x))))
     --| 행위: 위탁하다 (사건 e 에서 x 가 y 에게 w 를 위탁함), 다른국가기관 (x 는 다른 국가기관)
     act := fun w (x, t, e0, e1) => (∃ e y : Entity, ((«위탁하다/4» w e x y t) ∧ («다른국가기관» w y))) }
 
@@ -1552,7 +1538,7 @@ def A27.N1 : NormB (Entity × Entity) :=
     --| 행위: 당연퇴직 (사건 e 로 x 가 날짜 d 에 당연히 퇴직한다)
     act := fun w (x, c) => («당연퇴직/1» w x)
     --| 면제: 범죄_직무관련 (x 가 죄 c 를 범함 (형법 제129~132조 및 직무관련 제355·356조에 규정된 죄)), 선고유예_금고이상 (x 가 금고 이상의 형의 선고유예를 받음 (단서의 요건)), 국가공무원법33조5호 (결격사유 판단을 국가공무원법 제33조제5호에 위임한다 (단서 본문))
-    exempt := fun w (x, c) => (¬ ((«범죄_직무관련» w x c) ∧ («선고유예_금고이상» w x)) ∧ («국가공무원법33조5호» w x)) }
+    exempt := fun w (x, c) => (¬ ((«범죄_직무관련» w x c) ∧ («선고유예_금고이상» w x)) ∧ (Quantity.denotes w x (.ref "L001719.A33.I5"))) }
 
 --| 군무원인사법 · L001626.A28.P1 · 규범 N1 (power)
 --| 각 호는 ∨ 로 결합된 원자 조건. 제4호의 ‘휴직기간 끝남’ 은 cond 에 명시 생략
@@ -1574,7 +1560,7 @@ def A28.N2 : NormB (Entity × Entity) :=
     --| 주체: 임용권자 (x 는 군무원의 임용권자)
     subject := fun w (e, k) => (∃ x : Entity, («임용권자» w x))
     --| 조건: 직권면직 (임용권자 x 가 군무원 y 를 직권으로 면직시킴)
-    cond := fun w (e, k) => (∃ x y : Entity, ((«직권면직» w x y) ∧ («제1항사유» w k)))
+    cond := fun w (e, k) => (∃ x y : Entity, ((«직권면직» w x y) ∧ («□사유» (.ref "L001626.A28.P1") w k)))
     --| 행위: 인사위원회심의 (사건 e 에서 인사위원회가 면직 사건 k 를 심의함)
     act := fun w (e, k) => (∃ e : Entity, («인사위원회심의» w e k)) }
 
@@ -1586,7 +1572,7 @@ def A29.N1 : NormB (Entity × Entity) :=
     --| 주체: 임용권자 (x 는 군무원의 임용권자)
     subject := fun w (x, i) => («임용권자» w x)
     --| 조건: 군무원 (x 는 군무원), 직무수행능력부족 (직무수행 능력이 부족하거나 근무성적이 극히 나쁜), 징계의결요구중 (x 에 대해 파면·해임·강등 또는 정직에 해당하는 징계의결이 요구 중), 형사기소 (x 가 형사사건으로 기소됨 (약식명령이 청구된 경우 제외)), 약식명령청구 (x 에 대해 약식명령이 청구됨), 국가공무원법73조의3비위
-    cond := fun w (x, i) => ((«군무원» w i) ∧ ((OT.evaluative "직무수행 능력이 부족하거나 근무성적이 극히 나쁜" "L001626.A29.P1.I1" w i) ∨ («징계의결요구중» w i) ∨ ((«형사기소» w i) ∧ ¬ («약식명령청구» w i)) ∨ («국가공무원법73조의3비위» w i)))
+    cond := fun w (x, i) => ((«군무원» w i) ∧ ((OT.evaluative "직무수행 능력이 부족하거나 근무성적이 극히 나쁜" "L001626.A29.P1.I1" w i) ∨ («징계의결요구중» w i) ∨ ((«형사기소» w i) ∧ ¬ («약식명령청구» w i)) ∨ («□비위» (.ref "L001719.A73_3") w i)))
     --| 행위: 직위해제 (사건 e 로 군무원 x 의 직위 i 를 해제)
     act := fun w (x, i) => (∃ e : Entity, ((«직위해제/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1610,7 +1596,7 @@ def A29.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 임용권자 (x 는 군무원의 임용권자)
     subject := fun w (x, i, a) => («임용권자» w x)
     --| 조건: 직위해제 (사건 e 로 군무원 x 의 직위 i 를 해제), 직무수행능력부족 (직무수행 능력이 부족하거나 근무성적이 극히 나쁜), 기간3개월이내 (3개월 이내의 기간)
-    cond := fun w (x, i, a) => (∃ e : Entity, ((«직위해제/1» w e) ∧ (OT.evaluative "직무수행 능력이 부족하거나 근무성적이 극히 나쁜" "L001626.A29.P1.I1" w i) ∧ (OT.evaluative "3개월 이내의 기간" "L001626.A29.P2" w a)))
+    cond := fun w (x, i, a) => (∃ e : Entity, ((«직위해제/1» w e) ∧ (OT.evaluative "직무수행 능력이 부족하거나 근무성적이 극히 나쁜" "L001626.A29.P1.I1" w i) ∧ («기간□» (.bound .le (.period { months := 3 })) w a)))
     --| 행위: 대기명령 (사건 e 로 x 에게 기간 a 동안 대기를 명함), 교육훈련실시 (사건 e 로 x 에 대해 직무수행능력 회복 또는 근무성적 향상을 위한 교육훈련 실시), 필요조치 (필요한 조치)
     act := fun w (x, i, a) => (∃ e c : Entity, (((«대기명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«내용» w e c ∧ («교육훈련실시» w c i)) ∨ (Sym.evaluative2 "필요한 조치" "L001626.A29.P2" w c i))) }
 
@@ -1634,7 +1620,7 @@ def A29.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 임용권자 (x 는 군무원의 임용권자)
     subject := fun w (x, y, i) => («임용권자» w x)
     --| 조건: 형사기소 (x 가 형사사건으로 기소됨 (약식명령이 청구된 경우 제외)), 징계의결요구중 (x 에 대해 파면·해임·강등 또는 정직에 해당하는 징계의결이 요구 중), 국가공무원법73조의3비위
-    cond := fun w (x, y, i) => ((«형사기소» w i) ∨ («징계의결요구중» w i) ∨ («국가공무원법73조의3비위» w i))
+    cond := fun w (x, y, i) => ((«형사기소» w i) ∨ («징계의결요구중» w i) ∨ («□비위» (.ref "L001719.A73_3") w i))
     --| 행위: 권한위임 (사건 e 로 임용권자 x 가 권한을 y 에게 위임), 참모총장 (x 는 참모총장)
     act := fun w (x, y, i) => (∃ e : Entity, ((«권한위임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ («참모총장» w y))) }
 
@@ -1698,7 +1684,7 @@ def A31.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 정년60세 (x 의 정년은 60세이다)
-    act := fun w x => («정년60세» w x)
+    act := fun w x => («정년□» (.age 60) w x)
     --| 면제: 국가비상시 (전시ㆍ사변 등의 국가비상 시)
     exempt := fun w x => (OT.evaluative "전시ㆍ사변 등의 국가비상 시" "L001626.A31" w x) }
 
@@ -1762,7 +1748,7 @@ def A33_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 확인요청 (사건 e 로 y 가 x 에게 제한 대상 해당 여부 확인을 요청받음), 요청받은날 (시점 t 는 확인요청을 받은 날)
     cond := fun w (z, e, t) => (∃ e0 : Entity, ((«확인요청/1» w e0) ∧ Sym.«상대방» w e0 z ∧ («요청받은날» w t)))
     --| 행위: 통보 (사건 e 로 x 가 y 에게 해당 사실을 통보함), 통보기한10일 (사건 e 가 요청받은 날부터 10일 이내에 있다)
-    act := fun w (z, e, t) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e z ∧ (Sym.evaluative2 "10일 이내" "L001626.A33_2.P2" w e t))) }
+    act := fun w (z, e, t) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e z ∧ («통보기한□» (.period { days := 10 }) w e t))) }
 
 --| 군무원인사법 · L001626.A34 · 규범 N1 (permission)
 --| '판단하면'은 조건의 주관적 판단 요건으로 판단(x,c) 술어에 담았다. 청구 기한·절차는 원문에 없어 포함하지 않음.
@@ -1899,7 +1885,7 @@ def A37_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001626.A37_2.P2"
     kind := .obligation
     --| 주체: 제39조의2제1항징계위원회 (제39조의2제1항에 따른 군무원징계위원회)
-    subject := fun w (x, e, c, p) => («제39조의2제1항징계위원회» w x)
+    subject := fun w (x, e, c, p) => («□징계위원회» (.ref "L001626.A39_2.P1") w x)
     --| 조건: 징계부가금부과전 (징계부가금 부과 의결을 하기 전에), 형사처벌받다 (사람 x 가 사유 y 로 다른 법률에 따라 형사처벌을 받음), 변상책임이행 (사람 x 가 사유 y 로 변상책임 등을 이행함 (몰수·추징 포함)), 환수금납부 (사람 x 가 환수금 또는 가산징수금을 납부함)
     cond := fun w (x, e, c, p) => ((«징계부가금부과전/1» w e) ∧ ((«형사처벌받다» w p e) ∨ («변상책임이행» w p e) ∨ («환수금납부» w p e)))
     --| 행위: 징계부가금부과의결 (x 는 징계부가금 부과 의결), 조정범위
@@ -1910,7 +1896,7 @@ def A37_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001626.A37_2.P3"
     kind := .obligation
     --| 주체: 제39조의2제1항징계위원회 (제39조의2제1항에 따른 군무원징계위원회)
-    subject := fun w (x, e, c, p) => («제39조의2제1항징계위원회» w x)
+    subject := fun w (x, e, c, p) => («□징계위원회» (.ref "L001626.A39_2.P1") w x)
     --| 조건: 징계부가금부과후 (징계부가금 부과 의결을 한 후에), 형사처벌받다 (사람 x 가 사유 y 로 다른 법률에 따라 형사처벌을 받음), 변상책임이행 (사람 x 가 사유 y 로 변상책임 등을 이행함 (몰수·추징 포함)), 환수금납부 (사람 x 가 환수금 또는 가산징수금을 납부함)
     cond := fun w (x, e, c, p) => ((«징계부가금부과후/1» w e) ∧ ((«형사처벌받다» w p e) ∨ («변상책임이행» w p e) ∨ («환수금납부» w p e)))
     --| 행위: 감면조치 (사건 e 로 이미 의결된 징계부가금 c 에 대해 감면 조치가 이루어짐)
@@ -1937,7 +1923,7 @@ def A37_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 징계권자 (x 는 군무원에 대한 징계권을 가진 자)
     subject := fun w (x, c, e) => («징계권자» w x)
     --| 조건: 체납일경과5년 (체납일부터 5년이 지난 후), 징수불가능인정 (징수가 불가능하다고 인정되는 경우)
-    cond := fun w (x, c, e) => ((Sym.timely "체납일부터 5년이 지난 후" "L001626.A37_2.P5" w e c) ∧ (Sym.evaluative2 "징수가 불가능하다고 인정되는 경우" "L001626.A37_2.P5" w x c))
+    cond := fun w (x, c, e) => ((«체납일경과□» (.period { years := 5 }) w e c) ∧ (Sym.evaluative2 "징수가 불가능하다고 인정되는 경우" "L001626.A37_2.P5" w x c))
     --| 행위: 감면의결요청 (사건 e 로 징계권자 x 가 징계부가금 감면 의결을 요청함)
     act := fun w (x, c, e) => (∃ e2 : Entity, ((«감면의결요청» w e2 x) ∧ Sym.«행위자» w e2 x ∧ (∃ auto22 : Entity, ((«군무원징계위원회의결» w auto22) ∧ Sym.«대상» w e2 auto22)) ∧ (∃ auto23 : Entity, ((«징계부가금감면» w auto23) ∧ Sym.«내용» w e2 auto23)))) }
 
@@ -2032,7 +2018,7 @@ def A39.N4 : NormB (Entity × Entity) :=
     --| 조건: 징계처분 (x 가 i 에 대해 내린 징계처분)
     cond := fun w (x, i) => («징계처분» w x i)
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i) => ((«기간» w i) ∧ («1개월이상» w i) ∧ («3개월이하» w i)) }
+    act := fun w (x, i) => ((«기간» w i) ∧ (Quantity.denotes w i (.bound .ge (.period { months := 1 }))) ∧ (Quantity.denotes w i (.bound .le (.period { months := 3 })))) }
 
 --| 군무원인사법 · L001626.A39.P3 · 규범 N5 (declaration)
 def A39.N5 : NormB (Entity × Entity) :=
@@ -2065,7 +2051,7 @@ def A39.N7 : NormB (Entity × Entity) :=
     --| 조건: 징계처분 (x 가 i 에 대해 내린 징계처분)
     cond := fun w (x, i) => («징계처분» w x i)
     --| 행위: -
-    act := fun w (x, i) => ((«감액» w x i) ∧ («1개월이상» w i) ∧ («3개월이하» w i)) }
+    act := fun w (x, i) => ((«감액» w x i) ∧ (Quantity.denotes w i (.bound .ge (.period { months := 1 }))) ∧ (Quantity.denotes w i (.bound .le (.period { months := 3 })))) }
 
 --| 군무원인사법 · L001626.A39.P5 · 규범 N8 (declaration)
 def A39.N8 : NormB (Entity × Entity) :=
@@ -2153,9 +2139,9 @@ def A40.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 징계의결등요구 (사건 e 로 징계사유 x 에 대해 징계의결등을 요구함)
     cond := fun w (x, y, k, a) => («징계의결등요구/3» w y k a)
     --| 행위: 지체없이 (지체 없이)
-    act := fun w (x, y, k, a) => (∃ e : Entity, ((«심의의결» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Sym.timely "지체 없이" "L001626.A29.P5" w a e) ∧ («기간30일이내» w a e)))
+    act := fun w (x, y, k, a) => (∃ e : Entity, ((«심의의결» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Sym.timely "지체 없이" "L001626.A29.P5" w a e) ∧ (Quantity.span .le ({ days := 30 }) w a e)))
     --| 면제: -
-    exempt := fun w (x, y, k, a) => ((«부득이사유» w a) ∧ (∃ e2 : Entity, ((«기간연장» w e2) ∧ Sym.«행위자» w e2 x ∧ («기간30일범위» w e2)))) }
+    exempt := fun w (x, y, k, a) => ((«부득이사유» w a) ∧ (∃ e2 : Entity, ((«기간연장» w e2) ∧ Sym.«행위자» w e2 x ∧ («기간□범위» (.period { days := 30 }) w e2)))) }
 
 --| 군무원인사법 · L001626.A40.P4 · 규범 N4 (obligation)
 def A40.N4 : NormB (Entity × Entity × Entity) :=
@@ -2166,7 +2152,7 @@ def A40.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k, e) => ((«징계의결등송부» w e k) ∧ Sym.«행위자» w e x)
     --| 행위: 징계처분등 (x 는 징계처분 또는 징계부가금 부과처분)
-    act := fun w (x, k, e) => (∃ f : Entity, ((«징계처분등» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f k ∧ («기간15일이내» w e f))) }
+    act := fun w (x, k, e) => (∃ f : Entity, ((«징계처분등» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f k ∧ (Quantity.span .le ({ days := 15 }) w e f))) }
 
 --| 군무원인사법 · L001626.A40.P5 · 규범 N5 (permission)
 def A40.N5 : NormB (Entity × Entity) :=
@@ -2224,7 +2210,7 @@ def A41.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 무효취소결정판결 (사건 e 로 징계처분등에 대해 무효 또는 취소 결정·판결이 내려짐), 절차상흠등사유 (x 는 징계위원회 구성 등 절차상 흠, 징계 정도·징계부가금 과다 등의 사유), 시효기간경과 (x 는 징계사유 발생 후 제1항 기간이 지난 상태)
     cond := fun w (x, e, d) => ((«무효취소결정판결» w e d) ∧ («절차상흠등사유» w e) ∧ («시효기간경과» w d))
     --| 행위: 시효3개월이내재요구 (사건 e 로 확정일로부터 3개월 이내에 징계의결등을 다시 요구함), 징계의결등요구 (사건 e 로 징계사유 x 에 대해 징계의결등을 요구함)
-    act := fun w (x, e, d) => (∃ f : Entity, ((«시효3개월이내재요구» w f x) ∧ («징계의결등요구» w f e))) }
+    act := fun w (x, e, d) => (∃ f : Entity, ((«시효□재요구» (.bound .le (.period { months := 3 })) w f x) ∧ («징계의결등요구» w f e))) }
 
 --| 군무원인사법 · L001626.A43.P1 · 규범 N1 (constitutive)
 --| 단서(국방부 설치)는 별도 norm 으로 두는 것이 원문에 더 가깝다
@@ -2299,7 +2285,7 @@ def A45.N2 : NormB (Entity × Entity) :=
     --| 조건: 특별규정 (x 는 이 법 또는 다른 법률의 특별한 규정)
     cond := fun w (x, y) => ¬ («특별규정» w y)
     --| 행위: 적용 (x 에 규정 y 를 적용한다)
-    act := fun w (x, y) => (¬ (∃ auto27 : Entity, ((«제15조» w auto27) ∧ («적용» w y auto27))) ∧ ¬ (∃ auto28 : Entity, ((«제18조» w auto28) ∧ («적용» w y auto28))) ∧ ¬ (∃ auto29 : Entity, ((«제30조» w auto29) ∧ («적용» w y auto29))) ∧ ¬ (∃ auto30 : Entity, ((«제31조» w auto30) ∧ («적용» w y auto30))) ∧ ¬ (∃ auto31 : Entity, ((«제32조» w auto31) ∧ («적용» w y auto31))))
+    act := fun w (x, y) => (¬ (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.ref "L001626.A15")) ∧ («적용» w y auto27))) ∧ ¬ (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.ref "L001626.A18")) ∧ («적용» w y auto28))) ∧ ¬ (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.ref "L001626.A30")) ∧ («적용» w y auto29))) ∧ ¬ (∃ auto30 : Entity, ((Quantity.denotes w auto30 (.ref "L001626.A31")) ∧ («적용» w y auto30))) ∧ ¬ (∃ auto31 : Entity, ((Quantity.denotes w auto31 (.ref "L001626.A32")) ∧ («적용» w y auto31))))
     --| 면제: 특별규정 (x 는 이 법 또는 다른 법률의 특별한 규정)
     exempt := fun w (x, y) => («특별규정» w x) }
 
@@ -2321,7 +2307,7 @@ def A39.P8 : Deeming :=
 def A41.P3 : Deeming :=
   { src := "L001626.A41.P3"
     --| 간주 대상: 잔여시효1개월미만 (x 의 남은 시효기간이 1개월 미만임)
-    who := fun w x => («잔여시효1개월미만» w x)
+    who := fun w x => («잔여시효□» (.bound .lt (.period { months := 1 })) w x)
     scopeUids := ["L001626.A41.P1"] }
 
 --| 군무원인사법 · L001626 · 간주 «임기제공무원»

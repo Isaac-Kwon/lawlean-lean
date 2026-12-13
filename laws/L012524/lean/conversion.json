@@ -1,28 +1,44 @@
 {
  "entries": [
   {
-   "ident": "T10eokwon",
-   "term": "<<10억원>>"
-  },
-  {
-   "ident": "T10ilinae",
-   "term": "<<10일이내>>"
-  },
-  {
-   "ident": "T15gaewolisang",
-   "term": "<<15개월이상>>"
-  },
-  {
-   "ident": "T17semiman",
-   "term": "<<17세미만>>"
-  },
-  {
-   "ident": "T5nyeonihajingyeok",
-   "term": "<<5년이하징역>>"
-  },
-  {
    "ident": "ICAOanjeonpyeonggagyeolgwa",
    "term": "<<ICAO안전평가결과>>"
+  },
+  {
+   "ident": "QQJeokyongjeoe",
+   "term": "<<□□적용제외>>"
+  },
+  {
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJeokyongjeoe",
+   "term": "<<□적용제외>>"
+  },
+  {
+   "ident": "QJoe",
+   "term": "<<□죄>>"
+  },
+  {
+   "ident": "QJoe11",
+   "term": "<<□죄/1.1>>"
+  },
+  {
+   "ident": "QJingyeok",
+   "term": "<<□징역>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Ganhaengmulbalganganeung",
@@ -1181,20 +1197,16 @@
    "term": "<<기간/2>>"
   },
   {
-   "ident": "Gigan12gaewolinaemigaengsin",
-   "term": "<<기간12개월이내미갱신>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
-   "ident": "Gigan5nyeon",
-   "term": "<<기간5년>>"
+   "ident": "GiganQMigaengsin",
+   "term": "<<기간□미갱신>>"
   },
   {
-   "ident": "Gigan6gaewolinae",
-   "term": "<<기간6개월이내>>"
-  },
-  {
-   "ident": "Gigansanghan6gaewol",
-   "term": "<<기간상한6개월>>"
+   "ident": "GigansanghanQ",
+   "term": "<<기간상한□>>"
   },
   {
    "ident": "Gigwan",
@@ -1293,16 +1305,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan15ilinae",
-   "term": "<<기한15일이내>>"
-  },
-  {
-   "ident": "Gihan7ilisang",
-   "term": "<<기한7일이상>>"
-  },
-  {
-   "ident": "Gihan7ilisang1",
-   "term": "<<기한7일이상/1>>"
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
   },
   {
    "ident": "Gingeupeopmusuhaengunhang",
@@ -1901,8 +1905,8 @@
    "term": "<<발생시킴>>"
   },
   {
-   "ident": "Balsaengil10ilinaejayulbogo",
-   "term": "<<발생일10일이내자율보고>>"
+   "ident": "BalsaengilQJayulbogo",
+   "term": "<<발생일□자율보고>>"
   },
   {
    "ident": "Banghaeyoso",
@@ -4533,8 +4537,8 @@
    "term": "<<자격취소정지>>"
   },
   {
-   "ident": "Jagyeokchwisohu2nyeongyeonggwajeon",
-   "term": "<<자격취소후2년경과전>>"
+   "ident": "JagyeokchwisohuQGyeonggwajeon",
+   "term": "<<자격취소후□경과전>>"
   },
   {
    "ident": "Jagyeokhanjeongsimsa",
@@ -4933,8 +4937,8 @@
    "term": "<<정지/3>>"
   },
   {
-   "ident": "Jeongjigigan6gaewolinae",
-   "term": "<<정지기간6개월이내>>"
+   "ident": "JeongjigiganQ",
+   "term": "<<정지기간□>>"
   },
   {
    "ident": "Jeongjigigansanghan",
@@ -4973,44 +4977,8 @@
    "term": "<<정하다/1>>"
   },
   {
-   "ident": "Je109jojeokyong",
-   "term": "<<제109조적용>>"
-  },
-  {
-   "ident": "Je111jojeokyong",
-   "term": "<<제111조적용>>"
-  },
-  {
-   "ident": "Je129joje1hangjeokyongjeoe",
-   "term": "<<제129조제1항적용제외>>"
-  },
-  {
-   "ident": "Je129joje3hangjeokyong",
-   "term": "<<제129조제3항적용>>"
-  },
-  {
    "ident": "Je140joe",
    "term": "<<제140죄>>"
-  },
-  {
-   "ident": "Je149jo1hangjoe",
-   "term": "<<제149조1항죄>>"
-  },
-  {
-   "ident": "Je1hangjoe",
-   "term": "<<제1항죄>>"
-  },
-  {
-   "ident": "Je35johaedang",
-   "term": "<<제35조해당>>"
-  },
-  {
-   "ident": "Je36jojeokyong",
-   "term": "<<제36조적용>>"
-  },
-  {
-   "ident": "Je37jo2hangjeokyong",
-   "term": "<<제37조2항적용>>"
   },
   {
    "ident": "Je3jadaehang",
@@ -5023,82 +4991,6 @@
   {
    "ident": "Je3jajegong1",
    "term": "<<제3자제공/1>>"
-  },
-  {
-   "ident": "Je3ho",
-   "term": "<<제3호>>"
-  },
-  {
-   "ident": "Je44jo1hangjeokyong",
-   "term": "<<제44조1항적용>>"
-  },
-  {
-   "ident": "Je53jo",
-   "term": "<<제53조>>"
-  },
-  {
-   "ident": "Je61joje3hangwiban",
-   "term": "<<제61조제3항위반>>"
-  },
-  {
-   "ident": "Je66joje68jojeokyongjeoe",
-   "term": "<<제66조제68조적용제외>>"
-  },
-  {
-   "ident": "Je67jo",
-   "term": "<<제67조>>"
-  },
-  {
-   "ident": "Je68joje1ho",
-   "term": "<<제68조제1호>>"
-  },
-  {
-   "ident": "Je68joje2ho",
-   "term": "<<제68조제2호>>"
-  },
-  {
-   "ident": "Je68joje3ho",
-   "term": "<<제68조제3호>>"
-  },
-  {
-   "ident": "Je77joje1hangje7ho",
-   "term": "<<제77조제1항제7호>>"
-  },
-  {
-   "ident": "Je79jo",
-   "term": "<<제79조>>"
-  },
-  {
-   "ident": "Je84joje1hang",
-   "term": "<<제84조제1항>>"
-  },
-  {
-   "ident": "Je90jo",
-   "term": "<<제90조>>"
-  },
-  {
-   "ident": "Je90joui2",
-   "term": "<<제90조의2>>"
-  },
-  {
-   "ident": "Je90joui3",
-   "term": "<<제90조의3>>"
-  },
-  {
-   "ident": "Je91joje1hangsayu",
-   "term": "<<제91조제1항사유>>"
-  },
-  {
-   "ident": "Je91joje1hangje2hohaedang",
-   "term": "<<제91조제1항제2호해당>>"
-  },
-  {
-   "ident": "Je93jo",
-   "term": "<<제93조>>"
-  },
-  {
-   "ident": "Je94jo",
-   "term": "<<제94조>>"
   },
   {
    "ident": "Jegong",
@@ -5373,8 +5265,8 @@
    "term": "<<종사자>>"
   },
   {
-   "ident": "Jugi5nyeon",
-   "term": "<<주기5년>>"
+   "ident": "JugiQ",
+   "term": "<<주기□>>"
   },
   {
    "ident": "Juryudeung",
@@ -5817,18 +5709,6 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok10nyeon",
-   "term": "<<징역10년>>"
-  },
-  {
-   "ident": "Jingyeok2nyeon2cheonmanwon",
-   "term": "<<징역2년2천만원>>"
-  },
-  {
-   "ident": "Jingyeok3nyeon3cheonmanwon",
-   "term": "<<징역3년3천만원>>"
-  },
-  {
    "ident": "Jingyeokhyeong",
    "term": "<<징역형>>"
   },
@@ -5855,38 +5735,6 @@
   {
    "ident": "Cheorigiganyeonjang",
    "term": "<<처리기간연장>>"
-  },
-  {
-   "ident": "Cheobeolbeolgeum1cheonmanwon",
-   "term": "<<처벌벌금1천만원>>"
-  },
-  {
-   "ident": "Cheobeolbeolgeum2cheonmanwon",
-   "term": "<<처벌벌금2천만원>>"
-  },
-  {
-   "ident": "Cheobeolbeolgeum300manwon",
-   "term": "<<처벌벌금300만원>>"
-  },
-  {
-   "ident": "Cheobeolbeolgeum500manwon",
-   "term": "<<처벌벌금500만원>>"
-  },
-  {
-   "ident": "Cheobeoljingyeok1nyeon1cheonmanwon",
-   "term": "<<처벌징역1년1천만원>>"
-  },
-  {
-   "ident": "Cheobeoljingyeok2nyeon2cheonmanwon",
-   "term": "<<처벌징역2년2천만원>>"
-  },
-  {
-   "ident": "Cheobeoljingyeok3nyeon3cheonmanwon",
-   "term": "<<처벌징역3년3천만원>>"
-  },
-  {
-   "ident": "Cheobeoljingyeok6gaewol500manwon",
-   "term": "<<처벌징역6개월500만원>>"
   },
   {
    "ident": "Cheobun",
@@ -6073,8 +5921,8 @@
    "term": "<<취소처분받음>>"
   },
   {
-   "ident": "Chwisocheobunhu2nyeonmigyeonggwa",
-   "term": "<<취소처분후2년미경과>>"
+   "ident": "ChwisocheobunhuQMigyeonggwa",
+   "term": "<<취소처분후□미경과>>"
   },
   {
    "ident": "Cheukjeongbuleung",
@@ -6233,8 +6081,8 @@
    "term": "<<피로관리>>"
   },
   {
-   "ident": "Pirogwanrije1hangje1ho",
-   "term": "<<피로관리제1항제1호>>"
+   "ident": "PirogwanriQ",
+   "term": "<<피로관리□>>"
   },
   {
    "ident": "Pirowiheomgwanrisiseutem",
@@ -7217,12 +7065,12 @@
    "term": "<<효력정지취소>>"
   },
   {
-   "ident": "Hyoryeokjeongjihu12gaewol",
-   "term": "<<효력정지후12개월>>"
+   "ident": "HyoryeokjeongjihuQ",
+   "term": "<<효력정지후□>>"
   },
   {
-   "ident": "Hyoryeokjeongjihu12gaewolnaemigaengsin",
-   "term": "<<효력정지후12개월내미갱신>>"
+   "ident": "HyoryeokjeongjihuQMigaengsin",
+   "term": "<<효력정지후□미갱신>>"
   },
   {
    "ident": "Hyoryeokhoebok",

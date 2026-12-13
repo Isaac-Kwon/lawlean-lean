@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009621
 open Lawlean Lawlean.Sym
 
-opaque «2개월이내» : World → Entity → Prop
 opaque «개시/1» : World → Entity → Prop
 opaque «개시후» : World → Entity → Entity → Entity → Prop
 opaque «개정/3» : World → Entity → Entity → Entity → Prop
@@ -71,7 +70,6 @@ opaque «자문사항/1» : World → Entity → Prop
 opaque «전년도예산준용집행/3» : World → Entity → Entity → Entity → Prop
 opaque «정기적» : World → Entity → Prop
 opaque «정원사항/1» : World → Entity → Prop
-opaque «제3항» : World → Entity → Prop
 opaque «제정/3» : World → Entity → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «존재» : World → Entity → Entity → Prop
@@ -98,6 +96,8 @@ opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «휴업/1» : World → Entity → Prop
 opaque «휴업명령/1» : World → Entity → Prop
 opaque «휴원처분/1» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -859,8 +859,6 @@ opaque «벌금형선고» : World → Entity → Entity → Prop
 
 opaque «분리선고» : World → Entity → Prop
 
-opaque «제22조의2제3호해당» : World → Entity → Prop
-
 opaque «자격증» : World → Entity → Prop
 
 opaque «수여받음» : World → Entity → Entity → Prop
@@ -1381,7 +1379,7 @@ def A6_2.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 교육감 (x 는 교육감이다)
     subject := fun w (x, y, k) => («교육감» w x)
     --| 조건: -
-    cond := fun w (x, y, k) => (∃ b : Entity, ((«제3항» w b) ∧ («자료제출» w b)))
+    cond := fun w (x, y, k) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L009621.A6_2.P3")) ∧ («자료제출» w b)))
     --| 행위: 자료제출요청 (사건 e 로 상대 y 에게 자료 제출을 요청), 관할유치원교육행정기관장 (x 는 관할 유치원 및 교육행정기관의 장 등)
     act := fun w (x, y, k) => (∃ e : Entity, ((«자료제출요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («관할유치원교육행정기관장» w y))) }
 
@@ -2394,7 +2392,7 @@ def A19_9.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 결산서 (x 는 결산서), 회계연도 (x 는 유치원회계의 회계연도)
     cond := fun w (x, y, a) => ((«결산서» w y) ∧ («회계연도» w a))
     --| 행위: 결산서작성 (사건 e 로 결산서 y 를 작성함), 제출 (x 가 y 를 제출하다), 운영위원회 (x 는 제19조의3의 유치원운영위원회)
-    act := fun w (x, y, a) => (∃ e : Entity, ((«결산서작성/3» w e x y) ∧ (∃ e2 b : Entity, ((«제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto16 : Entity, ((«운영위원회» w auto16) ∧ Sym.«상대방» w e2 auto16)) ∧ Sym.«대상» w e2 y ∧ (∃ auto17 : Entity, ((«2개월이내» w auto17) ∧ («개시후» w b a auto17))))))) }
+    act := fun w (x, y, a) => (∃ e : Entity, ((«결산서작성/3» w e x y) ∧ (∃ e2 b : Entity, ((«제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto16 : Entity, ((«운영위원회» w auto16) ∧ Sym.«상대방» w e2 auto16)) ∧ Sym.«대상» w e2 y ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.bound .le (.period { months := 2 }))) ∧ («개시후» w b a auto17))))))) }
 
 --| 유아교육법 · L009621.A19_10.P1 · 규범 N1 (obligation)
 --| 각 호 사항의 포함 여부는 계획항목 술어로 표현, 일부 호는 생략
@@ -2778,7 +2776,7 @@ def A22_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c, e) => («법원» w x)
     --| 조건: 제22조의2제3호해당 (x 는 제22조의2제3호에 해당하는 죄), 경합범죄 (x 는 경합범 (형법 제37조)), 벌금형선고 (법원이 사건 e 에서 개체 c 에 대해 벌금형을 선고함)
-    cond := fun w (x, c, e) => ((«제22조의2제3호해당» w c) ∧ (∃ d : Entity, ((«경합범죄» w d) ∧ Sym.«대상» w e c ∧ («벌금형선고» w e c))))
+    cond := fun w (x, c, e) => ((«□해당» (.ref "L009621.A22_2.I3") w c) ∧ (∃ d : Entity, ((«경합범죄» w d) ∧ Sym.«대상» w e c ∧ («벌금형선고» w e c))))
     --| 행위: 분리선고 (e 는 벌금형의 분리 선고 행위)
     act := fun w (x, c, e) => (∃ e : Entity, ((«분리선고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 면제: -

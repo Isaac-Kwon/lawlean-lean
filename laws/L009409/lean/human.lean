@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009409
 open Lawlean Lawlean.Sym
 
-opaque «10원» : World → Entity → Prop
-opaque «1원» : World → Entity → Prop
 opaque «개산지급/1» : World → Entity → Prop
 opaque «계산대상/1» : World → Entity → Prop
 opaque «계약대가» : World → Entity → Prop
@@ -52,13 +50,6 @@ opaque «임명/1» : World → Entity → Prop
 opaque «자금소요사유소멸/1» : World → Entity → Prop
 opaque «장» : World → Entity → Entity → Prop
 opaque «재정증권발행/1» : World → Entity → Prop
-opaque «제18조» : World → Entity → Prop
-opaque «제28조» : World → Entity → Prop
-opaque «제30조» : World → Entity → Prop
-opaque «제31조» : World → Entity → Prop
-opaque «제32조» : World → Entity → Prop
-opaque «제33조» : World → Entity → Prop
-opaque «제7조» : World → Entity → Prop
 opaque «조정/1» : World → Entity → Prop
 opaque «주체» : World → Entity → Entity → Prop
 opaque «준용» : World → Entity → Prop
@@ -81,6 +72,9 @@ opaque «통합관리/1» : World → Entity → Prop
 opaque «통합관리하려는경우» : World → Entity → Entity → Prop
 opaque «편입/1» : World → Entity → Prop
 opaque «해당» : World → Entity → Entity → Prop
+
+opaque «□위임» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□이전» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -287,8 +281,6 @@ def «위임방식».delegated : Delegated Unit :=
   { src := "L009409.A21.P1", instrument := "대통령령", what := "공무원에게 위임하는 방식과 절차" }
 
 opaque «갈음하다» : World → Entity → Entity → Prop
-
-opaque «제1항위임» : World → Entity → Prop
 
 opaque «지출관임명» : World → Entity → Entity → Prop
 
@@ -840,7 +832,7 @@ def A3.N2 : NormB (Entity) :=
     --| 조건: 기금 (x 는 기금이다)
     cond := fun w x => («기금» w x)
     --| 행위: 적용 (법령 y 가 대상 x 에 적용된다)
-    act := fun w x => ¬ ((∃ auto2 : Entity, ((«제7조» w auto2) ∧ («적용» w auto2 x))) ∧ (∃ auto3 : Entity, ((«제18조» w auto3) ∧ («적용» w auto3 x))) ∧ (∃ auto4 : Entity, ((«제28조» w auto4) ∧ («적용» w auto4 x))) ∧ (∃ auto5 : Entity, ((«제30조» w auto5) ∧ («적용» w auto5 x))) ∧ (∃ auto6 : Entity, ((«제31조» w auto6) ∧ («적용» w auto6 x))) ∧ (∃ auto7 : Entity, ((«제32조» w auto7) ∧ («적용» w auto7 x))) ∧ (∃ auto8 : Entity, ((«제33조» w auto8) ∧ («적용» w auto8 x))))
+    act := fun w x => ¬ ((∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ref "L009409.A7")) ∧ («적용» w auto2 x))) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L009409.A18")) ∧ («적용» w auto3 x))) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.ref "L009409.A28")) ∧ («적용» w auto4 x))) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L009409.A30")) ∧ («적용» w auto5 x))) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.ref "L009409.A31")) ∧ («적용» w auto6 x))) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ref "L009409.A32")) ∧ («적용» w auto7 x))) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.ref "L009409.A33")) ∧ («적용» w auto8 x))))
     --| 면제: 국고금관리기금 (x 는 「공공자금관리기금법」 제2조의 공공자금관리기금)
     exempt := fun w x => («국고금관리기금» w x) }
 
@@ -865,7 +857,7 @@ def A4_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 세입세출출납 (x 는 한 회계연도에 속하는 세입세출의 출납에 관한 사무)
     cond := fun w (x, e, i) => («세입세출출납» w i)
     --| 행위: 출납완결 (연도 y 의 출납이 완결되었다), 다음연도2월10일이전 (사건 a 가 그 회계연도 다음 연도 2월 10일 이전에 일어남)
-    act := fun w (x, e, i) => (∃ e : Entity, ((«출납완결/2» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "다음 연도 2월 10일까지" "L009409.A4_2.P1" w e i))) }
+    act := fun w (x, e, i) => (∃ e : Entity, ((«출납완결/2» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («다음연도□이전» (.dayOfYear 2 10) w e i))) }
 
 --| 국고금 관리법 · L009409.A4_3.P1 · 규범 N1 (declaration)
 --| 주체 '위임을 받은 공무원'은 위임(x,·) 관계로 간략화
@@ -1206,7 +1198,7 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙관서장 (x 는 국가재정법 제6조에 따른 중앙관서의 장)
     subject := fun w (x, d, j) => («중앙관서장» w x)
     --| 조건: 제1항위임 (x 는 제1항에 따른 지출원인행위의 위임)
-    cond := fun w (x, d, j) => ((«제1항위임» w d) ∧ Sym.«행위자» w d x)
+    cond := fun w (x, d, j) => ((«□위임» (.ref "L009409.A21.P1") w d) ∧ Sym.«행위자» w d x)
     --| 행위: 직위지정 (x 가 소속 관서에 설치된 직위 y 를 사무 c 에 대해 지정), 갈음하다 (x 가 y 를 갈음하여 대신함)
     act := fun w (x, d, j) => (∃ j : Entity, ((«직위지정/2» w x j) ∧ («갈음하다» w x d))) }
 
@@ -2117,7 +2109,7 @@ def A47.N1 : NormB (Entity × Entity) :=
     --| 주체: 국고금수입지출 (x 는 국고금의 수입 또는 지출)
     subject := fun w (x, y) => («국고금수입지출» w x)
     --| 조건: 끝수 (x 는 10원 미만의 끝수 (또는 1원 미만의 끝수)), 미만끝수 (x 가 수량 y 미만의 끝수로 있음)
-    cond := fun w (x, y) => ((«끝수» w y) ∧ (∃ auto41 : Entity, ((«10원» w auto41) ∧ («미만끝수» w y auto41))))
+    cond := fun w (x, y) => ((«끝수» w y) ∧ (∃ auto41 : Entity, ((Quantity.denotes w auto41 (.money 10)) ∧ («미만끝수» w y auto41))))
     --| 행위: 계산대상 (x 는 계산에 넣어지는 금액)
     act := fun w (x, y) => ¬ («계산대상/1» w y) }
 
@@ -2129,7 +2121,7 @@ def A47.N2 : NormB (Entity × Entity) :=
     --| 주체: 국고금수입지출 (x 는 국고금의 수입 또는 지출)
     subject := fun w (x, y) => («국고금수입지출» w x)
     --| 조건: 전액 (x 는 전액 (끝수를 포함한 전체 금액)), 미만끝수 (x 가 수량 y 미만의 끝수로 있음)
-    cond := fun w (x, y) => ((«전액» w y) ∧ (∃ auto42 : Entity, ((«10원» w auto42) ∧ («미만끝수» w y auto42))))
+    cond := fun w (x, y) => ((«전액» w y) ∧ (∃ auto42 : Entity, ((Quantity.denotes w auto42 (.money 10)) ∧ («미만끝수» w y auto42))))
     --| 행위: 계산대상 (x 는 계산에 넣어지는 금액)
     act := fun w (x, y) => ¬ («계산대상/1» w y)
     --| 면제: 대통령령공공단체기관
@@ -2142,7 +2134,7 @@ def A47.N3 : NormB (Entity × Entity) :=
     --| 주체: 과세표준산정 (사건 e 는 국세의 과세표준액 산정)
     subject := fun w (x, y) => («과세표준산정» w x)
     --| 조건: 끝수 (x 는 10원 미만의 끝수 (또는 1원 미만의 끝수)), 미만끝수 (x 가 수량 y 미만의 끝수로 있음)
-    cond := fun w (x, y) => ((«끝수» w y) ∧ (∃ auto43 : Entity, ((«1원» w auto43) ∧ («미만끝수» w y auto43))))
+    cond := fun w (x, y) => ((«끝수» w y) ∧ (∃ auto43 : Entity, ((Quantity.denotes w auto43 (.money 1)) ∧ («미만끝수» w y auto43))))
     --| 행위: 계산대상 (x 는 계산에 넣어지는 금액)
     act := fun w (x, y) => ¬ («계산대상/1» w y) }
 

@@ -1,0 +1,190 @@
+{
+ "counts": {
+  "typed": 9,
+  "typed_denotes": 1,
+  "typed_generic": 7,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연간1톤이상",
+   "owner": "A10.N1",
+   "src": "L011857.A10.P1",
+   "status": "typed",
+   "stem": "연간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 1,
+      "t": "amount",
+      "unit": "t"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연간1톤미만",
+   "owner": "A10.N5",
+   "src": "L011857.A10.P4",
+   "status": "typed",
+   "stem": "연간□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 1,
+      "t": "amount",
+      "unit": "t"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록된지15년경과",
+   "owner": "A16.N1",
+   "src": "L011857.A16.P1",
+   "status": "typed",
+   "stem": "등록된지□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 15
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간1년이내",
+   "owner": "A16_4.N4",
+   "src": "L011857.A16_4.P3",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간1년이내",
+   "owner": "A16_4.N5",
+   "src": "L011857.A16_4.P4",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록된지15년경과",
+   "owner": "A17.N2",
+   "src": "L011857.A17.P2",
+   "status": "typed",
+   "stem": "등록된지□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 15
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "60개월초과",
+   "owner": "A17_3.N2",
+   "src": "L011857.A17_3.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "months": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "1개월이내",
+   "owner": "A29.N3",
+   "src": "L011857.A29.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연간량1톤이하",
+   "owner": "A33.N2",
+   "src": "L011857.A33.P2",
+   "status": "typed",
+   "stem": "연간량□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 1,
+      "t": "amount",
+      "unit": "t"
+     }
+    }
+   ]
+  }
+ ]
+}

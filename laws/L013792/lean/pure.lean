@@ -76,6 +76,8 @@ opaque Hyeopuihoeguseongwon : World → Entity → Prop
 opaque Hyeophoe : World → Entity → Prop
 opaque Hwakjeong1 : World → Entity → Prop
 
+opaque QHaedang : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeok : World → Entity → Entity → Prop
 
 opaque Mokjeoksangtae : World → Entity → Prop
@@ -292,8 +294,6 @@ opaque Jegonggyeoljeong : World → Entity → Entity → Prop
 
 opaque Geobugyeoljeong : World → Entity → Entity → Prop
 
-opaque Je11johaedang : World → Entity → Prop
-
 opaque Geobusayutongbo : World → Entity → Entity → Prop
 
 opaque Biyongbudamganeung : World → Entity → Entity → Entity → Prop
@@ -425,8 +425,6 @@ opaque Baechi : World → Entity → Entity → Prop
 opaque Maryeon : World → Entity → Entity → Prop
 
 opaque Jiwonmokjeok : World → Entity → Entity → Prop
-
-opaque Je11joje1hanghaedang : World → Entity → Prop
 
 opaque Daetongryeongryeongwiim : World → Entity → Prop
 def Daetongryeongryeongwiim.delegated : Delegated Unit :=
@@ -931,7 +929,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L013792.A8.P1"
     kind := .obligation
     subject := fun w (x, d, a) => (Gonggonggigwanuijang w x)
-    cond := fun w (x, d, a) => ((Gonggonggigwan w x) ∧ (OT.evaluative "공동활용할 필요가 있다고 인정하는" "L013792.A8.P1" w d) ∧ (Deiteo w d) ∧ ¬ (Je11joje1hanghaedang w d))
+    cond := fun w (x, d, a) => ((Gonggonggigwan w x) ∧ (OT.evaluative "공동활용할 필요가 있다고 인정하는" "L013792.A8.P1" w d) ∧ (Deiteo w d) ∧ ¬ (QHaedang (.ref "L013792.A11.P1") w d))
     act := fun w (x, d, a) => (∃ e : Entity, ((Deungrok1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e d)) }
 
 def A8.N2 : NormB (Entity × Entity) :=
@@ -1199,7 +1197,7 @@ def A20.N3 : NormB (Entity × Entity × Entity) :=
     subject := fun w (x, y, d) => (Haengjeonganjeonbujanggwan w x)
     cond := fun w (x, y, d) => (∃ j : Entity, ((OT.evaluative "각 호의 어느 하나에 해당하는 사항" "L013792.A20.P2" w j) ∧ (Jiwonmokjeok w d j) ∧ (Sogwandeiteo w d y)))
     act := fun w (x, y, d) => (∃ e : Entity, ((Yocheong1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e d))
-    exempt := fun w (x, y, d) => (Je11joje1hanghaedang w d) }
+    exempt := fun w (x, y, d) => (QHaedang (.ref "L013792.A11.P1") w d) }
 
 def A20.N4 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L013792.A20.P3"

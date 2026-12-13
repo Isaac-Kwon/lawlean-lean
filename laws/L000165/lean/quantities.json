@@ -1,0 +1,123 @@
+{
+ "counts": {
+  "typed": 7,
+  "typed_denotes": 2,
+  "typed_generic": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "유효기간5년",
+   "owner": "A12.N1",
+   "src": "L000165.A12.P1",
+   "status": "typed",
+   "stem": "유효기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "유효기간5년",
+   "owner": "A12.N3",
+   "src": "L000165.A12.P2",
+   "status": "typed",
+   "stem": "유효기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제53조지하수용도변경",
+   "owner": "A12_2.N2",
+   "src": "L000165.A12_2.P2",
+   "status": "typed",
+   "stem": "□지하수용도변경",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000165.A53"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6개월",
+   "owner": "A17.N1",
+   "src": "L000165.A17.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "지체없이기간25일",
+   "owner": "A26.N2",
+   "src": "L000165.A26.P2",
+   "status": "typed",
+   "stem": "지체없이기간□",
+   "values": [
+    {
+     "days": 25,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항",
+   "owner": "A38.N2",
+   "src": "L000165.A38.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000165.A38.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "정지기간1년범위",
+   "owner": "A43_2.N2",
+   "src": "L000165.A43_2.P2",
+   "status": "typed",
+   "stem": "정지기간□범위",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  }
+ ]
+}

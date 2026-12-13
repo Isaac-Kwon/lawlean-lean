@@ -22,13 +22,15 @@ opaque «자격검정연수실시» : World → Entity → Prop
 opaque «자료요청/1» : World → Entity → Prop
 opaque «자료제출/1» : World → Entity → Prop
 opaque «전통무예지도자» : World → Entity → Prop
-opaque «제1항사업» : World → Entity → Prop
 opaque «지도자파견/1» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «지정/1» : World → Entity → Prop
 opaque «취지내용/1» : World → Entity → Prop
 opaque «필요하다고인정» : World → Entity → Prop
 opaque «해외홍보/1» : World → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -70,8 +72,6 @@ opaque «방역관리사항» : World → Entity → Prop
 opaque «그밖의필요사항» : World → Entity → Prop
 def «그밖의필요사항».delegated : Delegated Unit :=
   { src := "L010727.A3.P2.I8", instrument := "대통령령", what := "전통무예진흥을 위하여 필요한 사항" }
-
-opaque «5년마다» : World → Entity → Prop
 
 opaque «시책» : World → Entity → Prop
 
@@ -267,7 +267,7 @@ def A3.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 전통무예진흥 (x 는 전통무예의 진흥이라는 목적)
     cond := fun w (x, p, e, f) => («전통무예진흥» w p)
     --| 행위: 수립 (사건 e 에서 행위자 x 가 대상 y 를 수립), 5년마다 (사건 e 가 5년 주기로 반복됨)
-    act := fun w (x, p, e, f) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («5년마다» w e))) }
+    act := fun w (x, p, e, f) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («□마다» (.period { years := 5 }) w e))) }
 
 --| 전통무예진흥법 · L010727.A3.P2.I1 · 규범 N2 (obligation)
 --| 목록 항목 I1: 기본계획에 포함되어야 하는 사항
@@ -596,7 +596,7 @@ def A13.N2 : NormB (Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, e) => («문화체육관광부장관» w x)
     --| 조건: -
-    cond := fun w (x, e) => (∃ j : Entity, ((«제1항사업» w j) ∧ Sym.«대상» w e j))
+    cond := fun w (x, e) => (∃ j : Entity, ((«□사업» (.ref "L010727.A13.P1") w j) ∧ Sym.«대상» w e j))
     --| 행위: 사업위탁대행권한 (x 가 사건 e 로 제1항 사업을 관련 기관·단체에 위탁 또는 대행하게 할 권한이 있다), 관련기관단체, 사업효율적추진 (위탁·대행의 목적이 되는 효율성 (불확정))
     act := fun w (x, e) => ((«사업위탁대행권한» w x e) ∧ Sym.«행위자» w e x ∧ (∃ y : Entity, ((«관련기관단체» w y) ∧ Sym.«상대방» w e y ∧ (OT.evaluative "효율적으로" "L010727.A13.P2" w e)))) }
 
@@ -608,7 +608,7 @@ def A13.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, e, c) => («문화체육관광부장관» w x)
     --| 조건: -
-    cond := fun w (x, e, c) => (∃ j : Entity, ((«제1항사업» w j) ∧ Sym.«대상» w e j))
+    cond := fun w (x, e, c) => (∃ j : Entity, ((«□사업» (.ref "L010727.A13.P1") w j) ∧ Sym.«대상» w e j))
     --| 행위: 경비보조권한 (x 가 사건 e 로 예산 범위에서 제1항 사업에 필요한 경비의 전부 또는 일부를 보조할 권한이 있다)
     act := fun w (x, e, c) => ((«경비보조권한» w x e) ∧ Sym.«행위자» w e x ∧ (∃ c : Entity, ((«경비» w c) ∧ Sym.«내용» w e c ∧ («예산범위내» w e)))) }
 

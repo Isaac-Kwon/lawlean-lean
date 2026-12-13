@@ -47,6 +47,8 @@ opaque Cheongmun1 : World → Entity → Prop
 opaque Tongbo1 : World → Entity → Prop
 opaque Hwakjeong1 : World → Entity → Prop
 
+opaque QBeomwi : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeokjomun : World → Entity → Prop
 
 opaque Jeongbu : World → Entity → Prop
@@ -328,8 +330,6 @@ opaque Bujeongjijeong : World → Entity → Prop
 opaque Jijeonggijunmichungjok : World → Entity → Prop
 
 opaque Cheongmun : World → Entity → Entity → Prop
-
-opaque T1nyeonbeomwi : World → Entity → Prop
 
 opaque Jiphaeng : World → Entity → Prop
 
@@ -749,7 +749,7 @@ def A10.N6 : NormB (Entity × Entity) :=
     kind := .permission
     subject := fun w (x, y) => (Bangwisaeopcheongjang w x)
     cond := fun w (x, y) => ((Gamhanginjeungjeonmungigwan w y) ∧ ((Bujeongjijeong w y) ∨ (Jijeonggijunmichungjok w y)))
-    act := fun w (x, y) => (∃ e : Entity, (((Chwiso w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y) ∨ ((Eopmujeongji1 w e) ∧ Sym.Object w e y ∧ (T1nyeonbeomwi w e))))
+    act := fun w (x, y) => (∃ e : Entity, (((Chwiso w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y) ∨ ((Eopmujeongji1 w e) ∧ Sym.Object w e y ∧ (QBeomwi (.period { years := 1 }) w e))))
     exempt := fun w (x, y) => False }
 
 def A10.N7 : NormB (Entity × Entity × Entity) :=

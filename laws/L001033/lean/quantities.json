@@ -1,0 +1,42 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2호재산",
+   "owner": "A6.N1",
+   "src": "L001033.A6.P1",
+   "status": "typed",
+   "stem": "□재산",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001033.A6.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2호재산",
+   "owner": "A6.N1",
+   "src": "L001033.A6.P1",
+   "status": "typed",
+   "stem": "□재산",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001033.A6.P1.I2"
+    }
+   ]
+  }
+ ]
+}

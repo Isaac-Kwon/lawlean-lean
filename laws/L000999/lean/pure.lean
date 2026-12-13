@@ -21,6 +21,8 @@ opaque Jigeup1 : World → Entity → Prop
 opaque Jiwonyukseongmokjeok : World → Entity → Entity → Prop
 opaque Chulyeon1 : World → Entity → Prop
 
+opaque HoegyeyeondojongryohuQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Bareugesalgiundong : World → Entity → Prop
 
 opaque Seondo : World → Entity → Entity → Prop
@@ -169,6 +171,6 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, i, c, e) => (Bareugesalgiundongjojik w x)
     cond := fun w (x, i, c, e) => ((Bojosaeop w i) ∧ (Sihaeng w x i) ∧ (Siljeokjeungmyeongjaryo w c i))
-    act := fun w (x, i, c, e) => (∃ y : Entity, (∃ e : Entity, ((Jechul1 w e) ∧ Sym.Actor w e x ∧ Sym.Content w e c ∧ ((Haengjeonganjeonbujanggwan w y) ∨ (Jibangjachidanchejang w y)) ∧ Sym.Recipient w e y ∧ (Sym.evaluative2 "해당 회계연도 종료 후 3개월 이내에" "L000999.A8" w e i)))) }
+    act := fun w (x, i, c, e) => (∃ y : Entity, (∃ e : Entity, ((Jechul1 w e) ∧ Sym.Actor w e x ∧ Sym.Content w e c ∧ ((Haengjeonganjeonbujanggwan w y) ∨ (Jibangjachidanchejang w y)) ∧ Sym.Recipient w e y ∧ (HoegyeyeondojongryohuQ (.bound .le (.period { months := 3 })) w e i)))) }
 
 end Lawlean.Sym.L000999

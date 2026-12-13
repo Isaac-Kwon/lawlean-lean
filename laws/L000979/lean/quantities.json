@@ -1,0 +1,103 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A11",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L000979.A11",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "나이60세",
+   "owner": "A10_6.N1",
+   "src": "L000979.A10_6",
+   "status": "typed",
+   "stem": "나이□",
+   "values": [
+    {
+     "t": "age",
+     "years": 60
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역1년이하",
+   "owner": "A11",
+   "src": "L000979.A11",
+   "status": "typed",
+   "stem": "징역□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "벌금1천만원이하",
+   "owner": "A11",
+   "src": "L000979.A11",
+   "status": "typed",
+   "stem": "벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 10000000
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -50,6 +50,10 @@ opaque «학업성취도기초자료» : World → Entity → Prop
 opaque «행정안전부장관» : World → Entity → Prop
 opaque «회계» : World → Entity → Prop
 
+opaque «□각호구분» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□자료» : Quantity.Value → World → Entity → Prop
+
 opaque «권리» : World → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
@@ -115,10 +119,6 @@ opaque «개별학교명칭공개제한» : World → Entity → Entity → Prop
 opaque «소재지공개범위정함» : World → Entity → Prop
 def «소재지공개범위정함».delegated : Delegated Unit :=
   { src := "L010452.A5.P2", instrument := "대통령령", what := "소재지 정보의 공개 범위" }
-
-opaque «제1항제4호자료» : World → Entity → Prop
-
-opaque «제1항제12호자료» : World → Entity → Prop
 
 opaque «교육관련기관공개» : World → Entity → Entity → Prop
 
@@ -272,8 +272,6 @@ opaque «거짓공개» : World → Entity → Prop
 
 opaque «장» : World → Entity → Prop
 
-opaque «제7조제4항각호구분» : World → Entity → Prop
-
 opaque «적용» : World → Entity → Entity → Prop
 
 opaque «지정기간» : World → Entity → Entity → Prop
@@ -318,8 +316,6 @@ opaque «필요사항정함» : World → Entity → Prop
 def «필요사항정함».delegated : Delegated Unit :=
   { src := "L010452.A10_2.P7", instrument := "대통령령", what := "자료제출 요청·제출·명령·조치·게시 등에 필요한 사항" }
 
-opaque «제8조2항위반» : World → Entity → Prop
-
 opaque «특례법적용» : World → Entity → Prop
 
 opaque «공공기관» : World → Entity → Prop
@@ -342,7 +338,7 @@ def «교육관련기관» : World → Entity → Prop :=
 
 --| 교육관련기관의 정보공개에 관한 특례법 · L010452.A10.P1 · 정의 «관할구분»
 def «관할구분» : World → Entity → Entity → Prop :=
-  fun w x k => (∃ c : Entity, ((«제7조제4항각호구분» w c) ∧ («적용» w c k) ∧ («관할» w x k)))
+  fun w x k => (∃ c : Entity, ((«□각호구분» (.ref "L010452.A7.P4") w c) ∧ («적용» w c k) ∧ («관할» w x k)))
 
 --| 교육관련기관의 정보공개에 관한 특례법 · L010452.A1 · 규범 N1 (constitutive)
 --| 목적 조항으로서 규범 내용보다 선언적 성격이 강함. 정보 보유·관리 주체는 교육관련기관으로 정의어를 따름
@@ -586,7 +582,7 @@ def A5.N18 : NormB (Entity × Entity × Entity) :=
     --| 주체: 교육감 (x 는 교육감), 교육부장관 (x 는 교육부장관)
     subject := fun w (x, c, y) => ((«교육감» w x) ∨ («교육부장관» w x))
     --| 조건: 공개 (사건 e 에서 정보를 열람·교부 등으로 공개), 제1항제4호자료 (c 는 제1항제4호 자료), 제1항제12호자료 (c 는 제1항제12호 자료)
-    cond := fun w (x, c, y) => (∃ e : Entity, (((«공개» w e c) ∧ Sym.«행위자» w e x ∧ («제1항제4호자료» w c)) ∨ («제1항제12호자료» w c)))
+    cond := fun w (x, c, y) => (∃ e : Entity, (((«공개» w e c) ∧ Sym.«행위자» w e x ∧ («□자료» (.ref "L010452.A5.P1.I4") w c)) ∨ («□자료» (.ref "L010452.A5.P1.I12") w c)))
     --| 행위: 공개 (사건 e 에서 정보를 열람·교부 등으로 공개), 개별학교명칭공개제한 (c 는 자료 공개 시 제공되지 않는 개별학교의 명칭이다)
     act := fun w (x, c, y) => ¬ (∃ e y : Entity, ((«공개/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«상대방» w e y ∧ («개별학교명칭공개제한» w y c))) }
 
@@ -711,7 +707,7 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 학교규칙 (x 는 학교규칙 등 학교운영에 관한 규정), 보유관리 (x 가 정보 i 를 보유·관리하고 있다)
     cond := fun w (x, i, e) => ((«학교규칙» w i) ∧ («보유관리» w x i))
     --| 행위: 공시 (x 가 정보 i 를 매년 1회 이상 공시한다), 매년1회이상 (e 가 매년 1회 이상 이루어짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "매년 1회 이상" "L010452.A6.P1" w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 교육관련기관의 정보공개에 관한 특례법 · L010452.A6.P1.I2 · 규범 N3 (obligation)
 def A6.N3 : NormB (Entity × Entity × Entity) :=
@@ -722,7 +718,7 @@ def A6.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정보 (x 는 정보), 보유관리 (x 가 정보 i 를 보유·관리하고 있다)
     cond := fun w (x, i, e) => ((«정보» w i) ∧ («보유관리» w x i))
     --| 행위: 공시 (x 가 정보 i 를 매년 1회 이상 공시한다), 매년1회이상 (e 가 매년 1회 이상 이루어짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "매년 1회 이상" "L010452.A6.P1" w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 교육관련기관의 정보공개에 관한 특례법 · L010452.A6.P1.I3 · 규범 N4 (obligation)
 def A6.N4 : NormB (Entity × Entity × Entity) :=
@@ -733,7 +729,7 @@ def A6.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정보 (x 는 정보), 보유관리 (x 가 정보 i 를 보유·관리하고 있다)
     cond := fun w (x, i, e) => ((«정보» w i) ∧ («보유관리» w x i))
     --| 행위: 공시 (x 가 정보 i 를 매년 1회 이상 공시한다), 매년1회이상 (e 가 매년 1회 이상 이루어짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "매년 1회 이상" "L010452.A6.P1" w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 교육관련기관의 정보공개에 관한 특례법 · L010452.A6.P1.I4 · 규범 N5 (obligation)
 def A6.N5 : NormB (Entity × Entity × Entity) :=
@@ -744,7 +740,7 @@ def A6.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정보 (x 는 정보), 보유관리 (x 가 정보 i 를 보유·관리하고 있다)
     cond := fun w (x, i, e) => ((«정보» w i) ∧ («보유관리» w x i))
     --| 행위: 공시 (x 가 정보 i 를 매년 1회 이상 공시한다), 매년1회이상 (e 가 매년 1회 이상 이루어짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "매년 1회 이상" "L010452.A6.P1" w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 교육관련기관의 정보공개에 관한 특례법 · L010452.A6.P1.I5 · 규범 N6 (obligation)
 def A6.N6 : NormB (Entity × Entity × Entity) :=
@@ -755,7 +751,7 @@ def A6.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정보 (x 는 정보), 보유관리 (x 가 정보 i 를 보유·관리하고 있다)
     cond := fun w (x, i, e) => ((«정보» w i) ∧ («보유관리» w x i))
     --| 행위: 공시 (x 가 정보 i 를 매년 1회 이상 공시한다), 매년1회이상 (e 가 매년 1회 이상 이루어짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "매년 1회 이상" "L010452.A6.P1" w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 교육관련기관의 정보공개에 관한 특례법 · L010452.A6.P1.I6 · 규범 N7 (obligation)
 def A6.N7 : NormB (Entity × Entity × Entity) :=
@@ -766,7 +762,7 @@ def A6.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정보 (x 는 정보), 보유관리 (x 가 정보 i 를 보유·관리하고 있다)
     cond := fun w (x, i, e) => ((«정보» w i) ∧ («보유관리» w x i))
     --| 행위: 공시 (x 가 정보 i 를 매년 1회 이상 공시한다), 매년1회이상 (e 가 매년 1회 이상 이루어짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "매년 1회 이상" "L010452.A6.P1" w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 교육관련기관의 정보공개에 관한 특례법 · L010452.A6.P1.I7 · 규범 N8 (obligation)
 def A6.N8 : NormB (Entity × Entity × Entity) :=
@@ -777,7 +773,7 @@ def A6.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정보 (x 는 정보), 보유관리 (x 가 정보 i 를 보유·관리하고 있다)
     cond := fun w (x, i, e) => ((«정보» w i) ∧ («보유관리» w x i))
     --| 행위: 공시 (x 가 정보 i 를 매년 1회 이상 공시한다), 매년1회이상 (e 가 매년 1회 이상 이루어짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "매년 1회 이상" "L010452.A6.P1" w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 교육관련기관의 정보공개에 관한 특례법 · L010452.A6.P1.I8 · 규범 N9 (obligation)
 def A6.N9 : NormB (Entity × Entity × Entity) :=
@@ -788,7 +784,7 @@ def A6.N9 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정보 (x 는 정보), 보유관리 (x 가 정보 i 를 보유·관리하고 있다)
     cond := fun w (x, i, e) => ((«정보» w i) ∧ («보유관리» w x i))
     --| 행위: 공시 (x 가 정보 i 를 매년 1회 이상 공시한다), 매년1회이상 (e 가 매년 1회 이상 이루어짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "매년 1회 이상" "L010452.A6.P1" w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 교육관련기관의 정보공개에 관한 특례법 · L010452.A6.P1.I8_2 · 규범 N10 (obligation)
 def A6.N10 : NormB (Entity × Entity × Entity) :=
@@ -799,7 +795,7 @@ def A6.N10 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정보 (x 는 정보), 보유관리 (x 가 정보 i 를 보유·관리하고 있다)
     cond := fun w (x, i, e) => ((«정보» w i) ∧ («보유관리» w x i))
     --| 행위: 공시 (x 가 정보 i 를 매년 1회 이상 공시한다), 매년1회이상 (e 가 매년 1회 이상 이루어짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "매년 1회 이상" "L010452.A6.P1" w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 교육관련기관의 정보공개에 관한 특례법 · L010452.A6.P1.I9 · 규범 N11 (obligation)
 def A6.N11 : NormB (Entity × Entity × Entity) :=
@@ -810,7 +806,7 @@ def A6.N11 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정보 (x 는 정보), 보유관리 (x 가 정보 i 를 보유·관리하고 있다), 시정명령등사항 (x 는 고등교육법 제60조~제62조의 시정명령 등에 관한 사항)
     cond := fun w (x, i, e) => ((«정보» w i) ∧ («보유관리» w x i) ∧ («시정명령등사항» w i))
     --| 행위: 공시 (x 가 정보 i 를 매년 1회 이상 공시한다), 매년1회이상 (e 가 매년 1회 이상 이루어짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "매년 1회 이상" "L010452.A6.P1" w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 교육관련기관의 정보공개에 관한 특례법 · L010452.A6.P1.I10 · 규범 N12 (obligation)
 def A6.N12 : NormB (Entity × Entity × Entity) :=
@@ -821,7 +817,7 @@ def A6.N12 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정보 (x 는 정보), 보유관리 (x 가 정보 i 를 보유·관리하고 있다)
     cond := fun w (x, i, e) => ((«정보» w i) ∧ («보유관리» w x i))
     --| 행위: 공시 (x 가 정보 i 를 매년 1회 이상 공시한다), 매년1회이상 (e 가 매년 1회 이상 이루어짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "매년 1회 이상" "L010452.A6.P1" w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 교육관련기관의 정보공개에 관한 특례법 · L010452.A6.P1.I11 · 규범 N13 (obligation)
 def A6.N13 : NormB (Entity × Entity × Entity) :=
@@ -832,7 +828,7 @@ def A6.N13 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정보 (x 는 정보), 보유관리 (x 가 정보 i 를 보유·관리하고 있다)
     cond := fun w (x, i, e) => ((«정보» w i) ∧ («보유관리» w x i))
     --| 행위: 공시 (x 가 정보 i 를 매년 1회 이상 공시한다), 매년1회이상 (e 가 매년 1회 이상 이루어짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "매년 1회 이상" "L010452.A6.P1" w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 교육관련기관의 정보공개에 관한 특례법 · L010452.A6.P1.I12 · 규범 N14 (obligation)
 def A6.N14 : NormB (Entity × Entity × Entity) :=
@@ -843,7 +839,7 @@ def A6.N14 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정보 (x 는 정보), 보유관리 (x 가 정보 i 를 보유·관리하고 있다)
     cond := fun w (x, i, e) => ((«정보» w i) ∧ («보유관리» w x i))
     --| 행위: 공시 (x 가 정보 i 를 매년 1회 이상 공시한다), 매년1회이상 (e 가 매년 1회 이상 이루어짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "매년 1회 이상" "L010452.A6.P1" w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 교육관련기관의 정보공개에 관한 특례법 · L010452.A6.P1.I13 · 규범 N15 (obligation)
 def A6.N15 : NormB (Entity × Entity × Entity) :=
@@ -854,7 +850,7 @@ def A6.N15 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정보 (x 는 정보), 보유관리 (x 가 정보 i 를 보유·관리하고 있다)
     cond := fun w (x, i, e) => ((«정보» w i) ∧ («보유관리» w x i))
     --| 행위: 공시 (x 가 정보 i 를 매년 1회 이상 공시한다), 매년1회이상 (e 가 매년 1회 이상 이루어짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "매년 1회 이상" "L010452.A6.P1" w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«공시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 교육관련기관의 정보공개에 관한 특례법 · L010452.A6.P2 · 규범 N16 (permission)
 --| 분류·공개 주체는 교육부장관으로 읽힘(원문은 제1항 학교의 장 표기)
@@ -1122,9 +1118,10 @@ def A11 : SanctionB :=
     --| 주체: 자료제공받음 (x 가 사건 e 로 자료 c 를 제공받았다)
     subject := fun w x => (∃ i : Entity, («자료제공받음» w x i))
     --| 부과 요건: 제8조2항위반 (x 가 본래 목적 외 부정사용 또는 누설로 제8조제2항 또는 제8조의2제4항을 위반했다)
-    trigger := fun w x => («제8조2항위반» w x)
+    trigger := fun w x => («□위반» (.ref "L010452.A8.P2") w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 교육관련기관의 정보공개에 관한 특례법 · L010452.A12.I1 · 간주 «교육관련기관»
 def A12.I1 : Deeming :=

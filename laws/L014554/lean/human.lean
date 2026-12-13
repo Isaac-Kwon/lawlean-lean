@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014554
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «개정» : World → Entity → Entity → Prop
 opaque «거침» : World → Entity → Prop
@@ -87,10 +86,6 @@ opaque «절차» : World → Entity → Prop
 opaque «절차거침/1» : World → Entity → Prop
 opaque «절차이행/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제18조의2제3항해당» : World → Entity → Prop
-opaque «제2항» : World → Entity → Prop
-opaque «제3항» : World → Entity → Prop
-opaque «제7조내용해당» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «제안/1» : World → Entity → Prop
 opaque «제안수용통보/1» : World → Entity → Prop
@@ -127,6 +122,13 @@ opaque «필요» : World → Entity → Entity → Prop
 opaque «필요한» : World → Entity → Prop
 opaque «필요함» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□내용해당» : Quantity.Value → World → Entity → Prop
+opaque «□요청» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «사용기간□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «도시정비법35조조합» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -480,8 +482,6 @@ opaque «고시일» : World → Entity → Prop
 
 opaque «계획항목» : World → Entity → Prop
 
-opaque «제3호이상계획» : World → Entity → Prop
-
 opaque «법정계획내용» : World → Entity → Entity → Prop
 
 opaque «정비구역지정» : World → Entity → Prop
@@ -640,8 +640,6 @@ opaque «구성설립고시» : World → Entity → Prop
 opaque «권리의무승계» : World → Entity → Entity → Entity → Prop
 
 opaque «재개발재건축» : World → Entity → Prop
-
-opaque «도시정비법35조조합» : World → Entity → Prop
 
 opaque «토지등소유자전체회의» : World → Entity → Prop
 
@@ -927,8 +925,6 @@ opaque «수의계약가능» : World → Entity → Entity → Prop
 
 opaque «사용허가가능» : World → Entity → Entity → Prop
 
-opaque «사용기간50년이내» : World → Entity → Entity → Prop
-
 opaque «행정재산» : World → Entity → Prop
 
 opaque «재정경제부장관협의» : World → Entity → Entity → Prop
@@ -954,8 +950,6 @@ opaque «수립» : World → Entity → Entity → Prop
 opaque «변경» : World → Entity → Entity → Prop
 
 opaque «정비사업지역» : World → Entity → Prop
-
-opaque «제9호사항포함» : World → Entity → Prop
 
 opaque «용도지역결정» : World → Entity → Entity → Prop
 
@@ -1140,8 +1134,6 @@ opaque «등기» : World → Entity → Prop
 opaque «관계자료» : World → Entity → Prop
 
 opaque «요청대상» : World → Entity → Entity → Prop
-
-opaque «제1항요청» : World → Entity → Prop
 
 opaque «요청받음» : World → Entity → Entity → Prop
 
@@ -1585,7 +1577,7 @@ def A6.N10 : NormB (Entity × Entity) :=
     --| 주체: 수립권자 (x 는 노후계획도시정비기본계획을 수립하는 권한을 가진 특별시장·광역시장·특별자치시장·특별자치도지사·시장 또는 군수)
     subject := fun w (x, p) => («수립권자» w x)
     --| 조건: 기본계획 (x 는 노후계획도시정비기본계획)
-    cond := fun w (x, p) => ((«기본계획» w p) ∧ («제7조내용해당» w p))
+    cond := fun w (x, p) => ((«기본계획» w p) ∧ («□내용해당» (.ref "L014554.A7") w p))
     --| 행위: -
     act := fun w (x, p) => (∃ e : Entity, ((«거침» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«절차» w auto9) ∧ Sym.«대상» w e auto9)))) }
 
@@ -1599,7 +1591,7 @@ def A6.N11 : NormB (Entity × Entity) :=
     --| 조건: 기본계획 (x 는 노후계획도시정비기본계획)
     cond := fun w (x, p) => ((«기본계획» w p) ∧ («변경함» w x p))
     --| 행위: 준용 (사건 e 는 준용 행위)
-    act := fun w (x, p) => (∃ b : Entity, ((«제2항» w b) ∧ («준용/3» w x b p) ∧ (∃ c : Entity, ((«제3항» w c) ∧ («준용/3» w x c p)))))
+    act := fun w (x, p) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L014554.A6.P2")) ∧ («준용/3» w x b p) ∧ (∃ c : Entity, ((Quantity.denotes w c (.ref "L014554.A6.P3")) ∧ («준용/3» w x c p)))))
     --| 면제: 경미변경 (경미한 사항을 변경하는 경우)
     exempt := fun w (x, p) => (OT.evaluative "경미한 사항을 변경하는 경우" "L014554.A12.P3" w p) }
 
@@ -1958,7 +1950,7 @@ def A8.N15 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => (∃ e : Entity, («시행일» w e))
     --| 행위: 존속기간 (특별위원회 x 가 존속하는 기간 y)
-    act := fun w x => (∃ auto10 : Entity, ((«5년» w auto10) ∧ («존속기간» w x auto10))) }
+    act := fun w x => (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 5 })) ∧ («존속기간» w x auto10))) }
 
 --| 노후계획도시 정비 및 지원에 관한 특별법 · L014554.A9.P1 · 규범 N1 (permission)
 --| 효율적 운영을 위한 설치 허용
@@ -2818,7 +2810,7 @@ def A18_4.N5 : NormB (Entity × Entity) :=
     --| 주체: 토지등소유자 (x 는 구역 내 토지 또는 건축물의 소유자 또는 지상권자)
     subject := fun w (x, d) => («토지등소유자» w x)
     --| 조건: 서면동의서 (x 는 서면동의서)
-    cond := fun w (x, d) => (∃ d0 : Entity, ((«서면동의서» w d) ∧ («동의서작성» w x d) ∧ («제18조의2제3항해당» w d)))
+    cond := fun w (x, d) => (∃ d0 : Entity, ((«서면동의서» w d) ∧ («동의서작성» w x d) ∧ («□해당» (.ref "L014554.A18_2.P3") w d)))
     --| 행위: 지정권자 (x 는 특별시장·광역시장·특별자치시장·특별자치도지사·시장 또는 군수), 대통령령방법, 검인확인 (x 는 검인 또는 확인을 받은 동의서)
     act := fun w (x, d) => (∃ g : Entity, ((«지정권자» w g) ∧ («대통령령방법» w d) ∧ («검인확인» w d))) }
 
@@ -3205,7 +3197,7 @@ def A28.N2 : NormB (Entity × Entity) :=
     --| 조건: 원활시행필요 (x 가 사업 y 의 원활한 시행을 위하여 필요함), 노후계획도시정비사업 (x 는 노후계획도시정비사업)
     cond := fun w (x, e) => (∃ auto23 : Entity, ((«노후계획도시정비사업» w auto23) ∧ (Sym.evaluative2 "원활한 시행을 위하여 필요한 경우" "" w x auto23)))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 사용기간50년이내 (사건 e 의 사용허가·대부 기간이 50년 이내임)
-    act := fun w (x, e) => (∃ i : Entity, (∃ e : Entity, ((«대부» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («수의계약» w e) ∧ (∀ c : Entity, ((«기간» w c) → («사용기간50년이내» w e c)))))) }
+    act := fun w (x, e) => (∃ i : Entity, (∃ e : Entity, ((«대부» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («수의계약» w e) ∧ (∀ c : Entity, ((«기간» w c) → («사용기간□» (.bound .le (.period { years := 50 })) w e c)))))) }
 
 --| 노후계획도시 정비 및 지원에 관한 특별법 · L014554.A28.P3 · 규범 N4 (permission)
 def A28.N4 : NormB (Entity × Entity × Entity) :=
@@ -3560,7 +3552,7 @@ def A36.N2 : NormB (Entity × Entity) :=
     --| 주체: 요청받음 (y 가 사건 e 의 요청을 받은 상대방)
     subject := fun w (y, e) => («요청받음» w e y)
     --| 조건: 제1항요청 (e 는 제1항에 따른 자료 교부 등 요청 사건), 요청받음 (y 가 사건 e 의 요청을 받은 상대방)
-    cond := fun w (y, e) => ((«제1항요청» w e) ∧ («요청받음» w e y))
+    cond := fun w (y, e) => ((«□요청» (.ref "L014554.A36.P1") w e) ∧ («요청받음» w e y))
     --| 행위: 따름 (y 가 사건 e 의 요청에 따르는 행위)
     act := fun w (y, e) => (∃ f : Entity, ((«따름/1» w f) ∧ Sym.«행위자» w f y ∧ Sym.«대상» w f e))
     --| 면제: 특별한사유 (특별한 사유)

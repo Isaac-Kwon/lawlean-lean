@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001566
 open Lawlean Lawlean.Sym
 
-opaque «100분의10» : World → Entity → Prop
 opaque «가산세납부자» : World → Entity → Prop
 opaque «감면가능/1» : World → Entity → Prop
 opaque «공제/1» : World → Entity → Prop
@@ -47,6 +46,8 @@ opaque «질문/1» : World → Entity → Prop
 opaque «징수/1» : World → Entity → Prop
 opaque «환급/1» : World → Entity → Prop
 opaque «환급/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Prop
 
 opaque «이행» : World → Entity → Entity → Prop
 
@@ -197,8 +198,6 @@ opaque «관세법신고서» : World → Entity → Prop
 
 opaque «제15조2호3호사유» : World → Entity → Prop
 
-opaque «제16조사유» : World → Entity → Prop
-
 opaque «세세율적용» : World → Entity → Entity → Prop
 
 opaque «세액산출» : World → Entity → Entity → Entity → Prop
@@ -308,8 +307,6 @@ opaque «제조장» : World → Entity → Prop
 opaque «보세구역» : World → Entity → Prop
 
 opaque «반입장소» : World → Entity → Entity → Prop
-
-opaque «제13조적용» : World → Entity → Entity → Prop
 
 opaque «본점» : World → Entity → Entity → Prop
 
@@ -675,7 +672,7 @@ def A8.N1 : NormB (Entity) :=
     --| 조건: 불휘발분 (x 의 불휘발분이 y 도 이상이다)
     cond := fun w x => (∃ auto1 : Entity, ((«수30» w auto1) ∧ («불휘발분» w x auto1)))
     --| 행위: 주세세율 (x 는 주류 y 에 적용되는 세율 (1킬로리터당 원 또는 과세가격 비율))
-    act := fun w x => (∃ auto2 : Entity, ((«100분의10» w auto2) ∧ («주세세율» w x auto2)))
+    act := fun w x => (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ratio (mkRat 10 100))) ∧ («주세세율» w x auto2)))
     --| 면제: 불휘발분 (x 의 불휘발분이 y 도 이상이다)
     exempt := fun w x => ¬ (∃ auto3 : Entity, ((«수30» w auto3) ∧ («불휘발분» w x auto3))) }
 
@@ -719,7 +716,7 @@ def A9.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
   { src := "L001566.A9.P2"
     kind := .obligation
     --| 주체: 주류제조자 (주류를 제조하는 자), 사유발생 (사유 s 가 발생했다), 제15조2호3호사유 (사유 s 는 제15조제2호 또는 제3호에 해당한다), 제16조사유 (사유 s 는 제16조에 해당한다)
-    subject := fun w (x, i, s, y, b) => ((«주류제조자» w x) ∧ («사유발생» w s i) ∧ ((«제15조2호3호사유» w s) ∨ («제16조사유» w s)))
+    subject := fun w (x, i, s, y, b) => ((«주류제조자» w x) ∧ («사유발생» w s i) ∧ ((«제15조2호3호사유» w s) ∨ («□사유» (.ref "L001566.A16") w s)))
     --| 조건: 신고서 (x 는 제9조 제1항 또는 제2항에 따른 신고서), 관할세무서장 (x 는 관할 세무서장)
     cond := fun w (x, i, s, y, b) => ((«신고서» w y) ∧ («관할세무서장» w b))
     --| 행위: 과세표준신고 (x 가 과세표준 등을 적은 신고서 y 를 제출한다)

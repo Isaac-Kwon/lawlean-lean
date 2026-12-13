@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000864
 open Lawlean Lawlean.Sym
 
-opaque T2nyeon : World → Entity → Prop
 opaque Goryeo : World → Entity → Entity → Prop
 opaque Gonggae : World → Entity → Prop
 opaque Gongdonghwalyong1 : World → Entity → Prop
@@ -206,8 +205,6 @@ opaque Jikeopgyoyukhunryeonhyeopuihoe : World → Entity → Prop
 opaque Hyeopjoyocheongbateum : World → Entity → Prop
 
 opaque Jiyeoksaneopche : World → Entity → Prop
-
-opaque Je2hanggoryeodaesang : World → Entity → Entity → Prop
 
 opaque Usuhyeonjangsilseupsaneopche : World → Entity → Prop
 
@@ -1062,7 +1059,7 @@ def A19.N4 : NormB (Entity) :=
     kind := .permission
     subject := fun w x => (Wiwon w x)
     cond := fun w x => True
-    act := fun w x => ((Yeonimganeung w x) ∧ (∃ auto4 : Entity, ((T2nyeon w auto4) ∧ (Imgi w x auto4))))
+    act := fun w x => ((Yeonimganeung w x) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 2 })) ∧ (Imgi w x auto4))))
     exempt := fun w x => (Dangyeonjikwiwon w x) }
 
 def A20.N1 : NormB (Entity × Entity) :=

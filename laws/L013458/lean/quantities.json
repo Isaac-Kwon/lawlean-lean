@@ -1,0 +1,45 @@
+{
+ "counts": {
+  "ordinal": 1,
+  "typed": 1,
+  "typed_generic": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "2004이전제작",
+   "owner": "def:특정건설기계",
+   "reason": "digits not understood: '2004'",
+   "src": "L013458.A2.I6",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "사업장3종",
+   "owner": "A19.N2",
+   "src": "L013458.A19.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제28조에도불구",
+   "owner": "A28_2.N1",
+   "src": "L013458.A28_2",
+   "status": "typed",
+   "stem": "□에도불구",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013458.A28"
+    }
+   ]
+  }
+ ]
+}

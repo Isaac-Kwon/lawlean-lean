@@ -30,7 +30,6 @@ opaque «승인취소요청/1» : World → Entity → Prop
 opaque «요청» : World → Entity → Prop
 opaque «원상회복반환/1» : World → Entity → Prop
 opaque «원장» : World → Entity → Prop
-opaque «이내20년» : World → Entity → Prop
 opaque «이사회/1» : World → Entity → Prop
 opaque «임대» : World → Entity → Prop
 opaque «임대계약» : World → Entity → Prop
@@ -51,6 +50,9 @@ opaque «특별자치도지사·시장·군수·구청장» : World → Entity �
 opaque «파견/1» : World → Entity → Prop
 opaque «회계기준고시/1» : World → Entity → Prop
 opaque «회계처리기준» : World → Entity → Prop
+
+opaque «□고시기준» : Quantity.Value → World → Entity → Prop
+opaque «이내□» : Quantity.Value → World → Entity → Prop
 
 opaque «지역혁신» : World → Entity → Prop
 
@@ -573,8 +575,6 @@ opaque «마련» : World → Entity → Entity → Prop
 opaque «준수» : World → Entity → Entity → Prop
 
 opaque «특별사유» : World → Entity → Prop
-
-opaque «제1항고시기준» : World → Entity → Prop
 
 opaque «위임» : World → Entity → Prop
 
@@ -1122,7 +1122,7 @@ def A10.N11 : NormB (Entity) :=
     --| 조건: 재산 (x 는 국유재산 또는 공유재산)
     cond := fun w p => («재산» w p)
     --| 행위: 임대기간 (x 는 임대기간)
-    act := fun w p => ((«임대기간» w p) ∧ («이내20년» w p)) }
+    act := fun w p => ((«임대기간» w p) ∧ («이내□» (.period { years := 20 }) w p)) }
 
 --| 산업기술단지 지원에 관한 특례법 · L000318.A10.P9 · 규범 N12 (permission)
 def A10.N12 : NormB (Entity × Entity × Entity) :=
@@ -1519,7 +1519,7 @@ def A22_6.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업시행자 (x 는 산업기술단지를 조성ㆍ운영하는 자 (정의: 조성ㆍ운영하는 자))
     subject := fun w (x, c, s) => («사업시행자» w x)
     --| 조건: 제1항고시기준 (c 는 제22조의6 제1항에 따라 고시된 기준), 특별사유 (x 는 준수 의무 면제 사유가 될 수 있는 특별한 사유)
-    cond := fun w (x, c, s) => (∃ c : Entity, ((«제1항고시기준» w c) ∧ ¬ (∃ s : Entity, («특별사유» w s))))
+    cond := fun w (x, c, s) => (∃ c : Entity, ((«□고시기준» (.ref "L000318.A22_6.P1") w c) ∧ ¬ (∃ s : Entity, («특별사유» w s))))
     --| 행위: 준수 (사건 e 에서 행위자가 고시된 기준 c 를 준수한다)
     act := fun w (x, c, s) => (∃ e : Entity, ((«준수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 면제: 특별사유 (x 는 준수 의무 면제 사유가 될 수 있는 특별한 사유)

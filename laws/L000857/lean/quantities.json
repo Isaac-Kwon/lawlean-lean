@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제19조사유",
+   "owner": "A20.N1",
+   "src": "L000857.A20.P1",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000857.A19"
+    }
+   ]
+  }
+ ]
+}

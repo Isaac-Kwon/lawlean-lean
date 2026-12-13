@@ -40,7 +40,6 @@ opaque «임기제공무원임용/1» : World → Entity → Prop
 opaque «자문» : World → Entity → Prop
 opaque «작성» : World → Entity → Prop
 opaque «적용기준» : World → Entity → Entity → Prop
-opaque «제3조» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «조화/3» : World → Entity → Entity → Entity → Prop
@@ -216,8 +215,6 @@ def «대통령령으로정함».delegated : Delegated Unit :=
 opaque «조례로정함» : World → Entity → Prop
 def «조례로정함».delegated : Delegated Unit :=
   { src := "L014217.A9.P4", instrument := "조례", what := "지방추진계획 심의 절차" }
-
-opaque «5년마다» : World → Entity → Prop
 
 opaque «상호» : World → Entity → Entity → Prop
 
@@ -856,7 +853,7 @@ def A5.N3 : NormB (Entity × Entity) :=
     --| 주체: 사업자 (x 는 사업자 (정의 원문 확인 필요))
     subject := fun w (x, a) => («사업자» w x)
     --| 조건: 기본원칙 (x 는 지속가능발전의 기본원칙으로서 따를 사항)
-    cond := fun w (x, a) => ((«기업활동» w a) ∧ Sym.«행위자» w a x ∧ (∃ auto5 : Entity, ((«제3조» w auto5) ∧ («기본원칙» w auto5))) ∧ («지속가능경영» w x))
+    cond := fun w (x, a) => ((«기업활동» w a) ∧ Sym.«행위자» w a x ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L014217.A3")) ∧ («기본원칙» w auto5))) ∧ («지속가능경영» w x))
     --| 행위: 책임다함 (x 가 사건 a 로 환경적·사회적·윤리적 책임을 다함)
     act := fun w (x, a) => (∃ e : Entity, ((«책임다함» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a)) }
 
@@ -1521,7 +1518,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지속가능발전지표 (x 는 지속가능발전지표)
     cond := fun w (x, a, e) => (∃ a : Entity, ((«지속가능발전지표» w a) ∧ («적용기준» w x a)))
     --| 행위: 평가 (사건 e 에서 행위자 x 가 개체 c 를 평가한다), 지속가능성 (x 는 지속가능성), 2년주기 (사건 a 와 사건 e 사이가 2년마다 이루어짐)
-    act := fun w (x, a, e) => (∃ c : Entity, (∃ e : Entity, ((«평가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («지속가능성» w c) ∧ (Sym.timely "2년마다" "L014217.A15.P2" w a e)))) }
+    act := fun w (x, a, e) => (∃ c : Entity, (∃ e : Entity, ((«평가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («지속가능성» w c) ∧ (Quantity.span .le ({ years := 2 }) w a e)))) }
 
 --| 지속가능발전 기본법 · L014217.A16.P1 · 규범 N1 (obligation)
 --| 2년마다 조건은 ot 기호로 처리하지 않고 생략함

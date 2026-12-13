@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001761
 open Lawlean Lawlean.Sym
 
-opaque «50일» : World → Entity → Prop
-opaque «65세전피보험자격유지» : World → Entity → Prop
 opaque «각하» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «계산개시/2» : World → Entity → Entity → Prop
@@ -40,7 +38,6 @@ opaque «기간/2» : World → Entity → Entity → Prop
 opaque «기간연장기한» : World → Entity → Entity → Prop
 opaque «기금부담/1» : World → Entity → Prop
 opaque «기금운용계획수립/1» : World → Entity → Prop
-opaque «기준기간이직전24개월» : World → Entity → Prop
 opaque «기준보수초과» : World → Entity → Entity → Prop
 opaque «기초일액/1» : World → Entity → Prop
 opaque «날까지» : World → Entity → Entity → Prop
@@ -202,6 +199,24 @@ opaque «확대» : World → Entity → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 opaque «휴가받음» : World → Entity → Prop
 
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□이후고용» : Quantity.Value → World → Entity → Prop
+opaque «□전피보험자격유지» : Quantity.Value → World → Entity → Prop
+opaque «계속근로□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기준기간이직전□» : Quantity.Value → World → Entity → Prop
+opaque «별표□수» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사유종료후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «연속근로내역없음□» : Quantity.Value → World → Entity → Prop
+opaque «일용근로□» : Quantity.Value → World → Entity → Prop
+opaque «짧은근로□» : Quantity.Value → World → Entity → Prop
+opaque «피보험단위기간통산□» : Quantity.Value → World → Entity → Prop
+opaque «피보험단위기간합□» : Quantity.Value → World → Entity → Prop
+opaque «피보험단위기간합산□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «피보험자격유지□» : Quantity.Value → World → Entity → Prop
+
+opaque «제45조제1항부터제3항까지및제5항경우» : World → Entity → Prop
+
 opaque «목적선언» : World → Entity → Prop
 
 opaque «관장» : World → Entity → Entity → Prop
@@ -286,8 +301,6 @@ opaque «본인의사고용보험가입» : World → Entity → Entity → Prop
 
 opaque «사립학교교직원연금적용» : World → Entity → Prop
 
-opaque «계속근로3개월이상» : World → Entity → Entity → Prop
-
 opaque «둘이상사업보수합산» : World → Entity → Entity → Prop
 
 opaque «보수합산신청» : World → Entity → Prop
@@ -295,8 +308,6 @@ def «보수합산신청».delegated : Delegated Unit :=
   { src := "L001761.A10.P2.I3", instrument := "대통령령", what := "보수 합산 신청 방법" }
 
 opaque «소득기준이상» : World → Entity → Prop
-
-opaque «65세이후고용» : World → Entity → Prop
 
 opaque «자영업개시» : World → Entity → Prop
 
@@ -586,8 +597,6 @@ def «위임경우».delegated : Delegated Unit :=
 
 opaque «사업주단체» : World → Entity → Prop
 
-opaque «제1항사업» : World → Entity → Prop
-
 opaque «정보제공» : World → Entity → Entity → Prop
 
 opaque «업무일부» : World → Entity → Prop
@@ -702,10 +711,6 @@ opaque «공과금부과» : World → Entity → Entity → Prop
 
 opaque «공과금부과면제» : World → Entity → Entity → Prop
 
-opaque «기준기간이직전18개월» : World → Entity → Prop
-
-opaque «피보험단위기간합180일이상» : World → Entity → Prop
-
 opaque «구직인정의사능력» : World → Entity → Prop
 
 opaque «미취업» : World → Entity → Prop
@@ -718,17 +723,11 @@ opaque «근로일수비율미만» : World → Entity → Prop
 
 opaque «건설일용근로자» : World → Entity → Prop
 
-opaque «연속근로내역없음14일» : World → Entity → Prop
-
-opaque «일용근로90일이상» : World → Entity → Prop
-
 opaque «다른사업제한사유이직» : World → Entity → Prop
 
 opaque «보수지급불가사유» : World → Entity → Prop
 
 opaque «짧은근로자» : World → Entity → Prop
-
-opaque «짧은근로90일이상» : World → Entity → Prop
 
 opaque «자격상실» : World → Entity → Prop
 
@@ -869,10 +868,6 @@ opaque «구직급여일액산정» : World → Entity → Entity → Prop
 opaque «기초일액» : World → Entity → Entity → Prop
 
 opaque «최저구직급여일액» : World → Entity → Prop
-
-opaque «제45조제1항부터제3항까지및제5항경우» : World → Entity → Prop
-
-opaque «제45조제4항경우» : World → Entity → Prop
 
 opaque «구직급여일액하회» : World → Entity → Entity → Prop
 
@@ -1304,8 +1299,6 @@ opaque «피보험자등록» : World → Entity → Prop
 
 opaque «육아휴직시작» : World → Entity → Entity → Prop
 
-opaque «피보험단위기간합산180일» : World → Entity → Entity → Prop
-
 opaque «육아휴직신청» : World → Entity → Entity → Prop
 
 opaque «신청서기재» : World → Entity → Entity → Prop
@@ -1367,10 +1360,6 @@ def «신청지급사항».delegated : Delegated Unit :=
   { src := "L001761.A73_2.P4", instrument := "고용노동부령", what := "육아기 근로시간 단축 급여의 신청 및 지급에 필요한 사항" }
 
 opaque «육아기근로시간단축급여» : World → Entity → Prop
-
-opaque «준용_제62조_육아휴직급여» : World → Prop
-
-opaque «준용_제62조제71조제73조_육아기근로시간단축급여» : World → Prop
 
 opaque «출산전후휴가급여등» : World → Entity → Prop
 
@@ -1435,10 +1424,6 @@ opaque «장적용» : World → Entity → Entity → Prop
 opaque «적용제외» : World → Entity → Entity → Prop
 
 opaque «노무제공계약체결» : World → Entity → Entity → Prop
-
-opaque «계약기간1개월미만» : World → Entity → Prop
-
-opaque «15세미만» : World → Entity → Prop
 
 opaque «자진가입» : World → Entity → Entity → Prop
 def «자진가입».delegated : Delegated Unit :=
@@ -1530,15 +1515,9 @@ def «대통령령위임신고방법».delegated : Delegated Unit :=
 
 opaque «노무제공계약종료» : World → Entity → Entity → Prop
 
-opaque «3년» : World → Entity → Prop
-
-opaque «피보험단위기간통산12개월이상» : World → Entity → Prop
-
 opaque «취업하지못함» : World → Entity → Prop
 
 opaque «수급자격제한해당아님» : World → Entity → Prop
-
-opaque «피보험자격유지3개월이상» : World → Entity → Prop
 
 opaque «노무제공일수요건충족» : World → Entity → Prop
 
@@ -2422,7 +2401,7 @@ def A10.N2 : NormB (Entity) :=
     --| 주체: 근로자 (x 는 사업주에게 고용된 근로자)
     subject := fun w x => («근로자» w x)
     --| 조건: 일용근로자 (1개월 미만 동안 고용되는 사람), 사업 (근로자를 사용하는 모든 사업 또는 사업장), 계속근로3개월이상 (x 가 사업 y 에서 3개월 이상 계속 근로를 제공함), 둘이상사업보수합산 (x 가 둘 이상 사업에 동시에 고용되어 같은 기간 보수를 합산함), 소득기준이상 (합산 합계액이 소득기준 이상이다)
-    cond := fun w x => (∃ y : Entity, ((«일용근로자» w x) ∨ (∃ y : Entity, ((«사업» w y) ∧ («계속근로3개월이상» w x y))) ∨ ((«둘이상사업보수합산» w x y) ∧ («소득기준이상» w x))))
+    cond := fun w x => (∃ y : Entity, ((«일용근로자» w x) ∨ (∃ y : Entity, ((«사업» w y) ∧ («계속근로□» (.bound .ge (.period { months := 3 })) w x y))) ∨ ((«둘이상사업보수합산» w x y) ∧ («소득기준이상» w x))))
     --| 행위: -
     act := fun w x => («적용» w x) }
 
@@ -2434,11 +2413,11 @@ def A10.N3 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 65세이후고용 (x 가 65세 이후에 고용됨 (65세 전부터 자격 유지하여 계속 고용된 경우 제외)), 자영업개시 (x 가 자영업을 개시함)
-    cond := fun w x => ((«65세이후고용» w x) ∨ («자영업개시» w x))
+    cond := fun w x => ((«□이후고용» (.age 65) w x) ∨ («자영업개시» w x))
     --| 행위: 제4장5장적용 (법 x 의 장 y(제4장·제5장)를 적용함)
     act := fun w x => ¬ («제4장5장적용/1» w x)
     --| 면제: 65세이후고용 (x 가 65세 이후에 고용됨 (65세 전부터 자격 유지하여 계속 고용된 경우 제외))
-    exempt := fun w x => ((«65세이후고용» w x) ∧ («65세전피보험자격유지» w x)) }
+    exempt := fun w x => ((«□이후고용» (.age 65) w x) ∧ («□전피보험자격유지» (.age 65) w x)) }
 
 --| 고용보험법 · L001761.A11.P1 · 규범 N1 (permission)
 --| 사업 등은 조사ㆍ연구 사업을 포함하는 열린 목록
@@ -2775,7 +2754,7 @@ def A24.N2 : NormB (Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관)
     subject := fun w (x, z) => («고용노동부장관» w x)
     --| 조건: 제1항사업 (x 는 제1항의 사업), 실시 (사건 e 로 고용안정ㆍ직업능력개발 사업을 실시한다), 단독고용안정곤란
-    cond := fun w (x, z) => (∃ e : Entity, ((«제1항사업» w e) ∧ («실시» w e z) ∧ («단독고용안정곤란» w z)))
+    cond := fun w (x, z) => (∃ e : Entity, ((«□사업» (.ref "L001761.A24.P1") w e) ∧ («실시» w e z) ∧ («단독고용안정곤란» w z)))
     --| 행위: 사업주단체 (x 는 사업주 단체), 지원 (x 가 사건 e 로 y 에게 필요한 지원을 하는 행위)
     act := fun w (x, z) => (∃ w' : Entity, ((«사업주단체» w w') ∧ («지원» w x w'))) }
 
@@ -2940,7 +2919,7 @@ def A32.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관)
     subject := fun w (x, y, e) => («고용노동부장관» w x)
     --| 조건: 제1항사업 (x 는 제1항의 사업), 단독실시곤란 (사업주가 단독으로 직업능력개발 사업을 실시하기 어려운 경우), 위임경우
-    cond := fun w (x, y, e) => (∃ i : Entity, ((«제1항사업» w i) ∧ (Sym.evaluative2 "사업주가 단독으로 직업능력개발 사업을 실시하기 어려운 경우" "L001761.A32.P2" w y i) ∧ («위임경우» w y)))
+    cond := fun w (x, y, e) => (∃ i : Entity, ((«□사업» (.ref "L001761.A32.P1") w i) ∧ (Sym.evaluative2 "사업주가 단독으로 직업능력개발 사업을 실시하기 어려운 경우" "L001761.A32.P2" w y i) ∧ («위임경우» w y)))
     --| 행위: 지원 (x 가 사건 e 로 y 에게 필요한 지원을 하는 행위), 사업주단체 (x 는 사업주 단체)
     act := fun w (x, y, e) => (∃ e2 : Entity, ((«지원/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ («사업주단체» w y))) }
 
@@ -3134,7 +3113,7 @@ def A40.N1 : NormB (Entity × Entity) :=
     --| 조건: 이직 (x 가 사건 e 로 이직하였다)
     cond := fun w (x, e) => ((«이직/1» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 구직급여지급 (사건 e 에서 개체 c 에 대해 구직급여가 지급됨), 피보험단위기간합180일이상 (x 의 기준기간 피보험 단위기간 합산이 180일 이상), 구직인정의사능력 (x 는 근로의 의사와 능력이 있음), 미취업 (x 는 취업하지 못한 상태에 있음), 수급자격제한사유해당 (x 의 이직사유가 제58조 수급자격 제한 사유에 해당함), 재취업노력적극 (x 가 재취업을 위한 노력을 적극적으로 함), 근로일수비율미만 (x 의 직전 달 초일부터 인정신청일까지 근로일 수 합이 총 일수의 3분의 1 미만), 건설일용근로자 (x 는 이직 당시 건설업 일용근로자), 연속근로내역없음14일 (x 는 인정신청일 이전 14일간 연속하여 근로내역이 없음), 다른사업제한사유이직 (x 는 다른 사업에서 수급자격 제한 사유로 이직한 사실이 있음), 일용근로90일이상 (x 는 기준기간 피보험 단위기간 중 90일 이상을 일용근로자로 근로함)
-    act := fun w (x, e) => ((«구직급여지급/1» w x) ∧ ((«피보험단위기간합180일이상» w x) ∧ («구직인정의사능력» w x) ∧ («미취업» w x) ∧ ¬ («수급자격제한사유해당» w x) ∧ («재취업노력적극» w x) ∧ ((«근로일수비율미만» w x) ∨ ((«건설일용근로자» w x) ∧ («연속근로내역없음14일» w x))) ∧ (¬ («다른사업제한사유이직» w x) ∨ («일용근로90일이상» w x)))) }
+    act := fun w (x, e) => ((«구직급여지급/1» w x) ∧ ((«피보험단위기간합□» (.bound .ge (.period { days := 180 })) w x) ∧ («구직인정의사능력» w x) ∧ («미취업» w x) ∧ ¬ («수급자격제한사유해당» w x) ∧ («재취업노력적극» w x) ∧ ((«근로일수비율미만» w x) ∨ ((«건설일용근로자» w x) ∧ («연속근로내역없음□» (.period { days := 14 }) w x))) ∧ (¬ («다른사업제한사유이직» w x) ∨ («일용근로□» (.bound .ge (.period { days := 90 })) w x)))) }
 
 --| 고용보험법 · L001761.A40.P2 · 규범 N2 (constitutive)
 --| 제1호는 18개월에 보수 미지급 일수를 가산(3년 한도)한 기간으로 확장; 제2호 요건 충족 시 24개월; 기준기간이직전24개월 술어 추가 필요하나 어휘 목록에 없어 생략된 것으로 간주함
@@ -3146,7 +3125,7 @@ def A40.N2 : NormB (Entity × Entity) :=
     --| 조건: 이직 (x 가 사건 e 로 이직하였다)
     cond := fun w (x, e) => ((«이직/1» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 기준기간이직전18개월 (x 기간은 이직일 이전 18개월 기간), 보수지급불가사유 (x 는 질병 부상 등 대통령령 사유로 계속 30일 이상 보수를 지급받을 수 없었음), 짧은근로자 (x 는 이직 당시 1주 소정근로시간 15시간 미만이고 1주 소정근로일수 2일 이하인 근로자), 짧은근로90일이상 (x 는 기준기간 피보험 단위기간 중 90일 이상을 짧은근로자로 근로함)
-    act := fun w (x, e) => ((«기준기간이직전18개월» w x) ∨ ((«보수지급불가사유» w x) ∧ («기준기간이직전18개월» w x)) ∨ ((«짧은근로자» w x) ∧ («짧은근로90일이상» w x) ∧ («기준기간이직전24개월» w x))) }
+    act := fun w (x, e) => ((«기준기간이직전□» (.period { months := 18 }) w x) ∨ ((«보수지급불가사유» w x) ∧ («기준기간이직전□» (.period { months := 18 }) w x)) ∨ ((«짧은근로자» w x) ∧ («짧은근로□» (.bound .ge (.period { days := 90 })) w x) ∧ («기준기간이직전□» (.period { months := 24 }) w x))) }
 
 --| 고용보험법 · L001761.A41.P1 · 규범 N1 (declaration)
 --| 자영업자인 피보험자 예외는 exempt 로 처리; 제50조제3항 단서·제4항 참조는 별도 법령 연결
@@ -3391,7 +3370,7 @@ def A46.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 수급자격자 (x 는 수급자격자), 기초일액 (x 의 기초일액은 금액 m 이다)
     cond := fun w (x, m, s) => ((«수급자격자» w x) ∧ («기초일액» w x m))
     --| 행위: 제45조제1항부터제3항까지및제5항경우 (x 는 제45조 제1항부터 제3항까지 및 제5항의 경우에 해당하는 상황), 구직급여일액산정 (개체 x 에 대해 금액 m 이 구직급여일액으로 산정된다), 구직급여일액 (x 는 구직급여일액), 제45조제4항경우 (x 는 제45조 제4항의 경우에 해당하는 상황), 최저구직급여일액 (x 는 최저구직급여일액 (기초일액의 100분의 80))
-    act := fun w (x, m, s) => (((«제45조제1항부터제3항까지및제5항경우» w x) → (∃ c : Entity, ((«구직급여일액산정» w x c) ∧ («구직급여일액» w c)))) ∧ ((«제45조제4항경우» w x) → (∃ c : Entity, ((«최저구직급여일액» w c) ∧ («구직급여일액산정» w x c))))) }
+    act := fun w (x, m, s) => (((«제45조제1항부터제3항까지및제5항경우» w x) → (∃ c : Entity, ((«구직급여일액산정» w x c) ∧ («구직급여일액» w c)))) ∧ ((«□경우» (.ref "L001761.A45.P4") w x) → (∃ c : Entity, ((«최저구직급여일액» w c) ∧ («구직급여일액산정» w x c))))) }
 
 --| 고용보험법 · L001761.A46.P2 · 규범 N2 (constitutive)
 def A46.N2 : NormB (Entity × Entity) :=
@@ -4021,7 +4000,7 @@ def A69_6.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 폐업수급자격자 (x 는 자영업자인 피보험자로서 폐업한 수급자격자)
     subject := fun w (x, t, s, d, e) => («폐업수급자격자» w x)
     --| 조건: 대기기간종료 (x 의 제49조 대기기간이 날 d 에 끝났다), 다음날 (d2 는 d1 의 다음 날), 피보험기간일수 (x 의 피보험기간이 일수 d 에 해당한다), 별표2일수 (피보험기간 d 에 대해 별표 2에서 정한 소정급여일수)
-    cond := fun w (x, t, s, d, e) => ((«대기기간종료» w x t) ∧ («다음날» w s t) ∧ («피보험기간일수» w x d) ∧ (Sym.evaluative2 "별표 2에서 정한 일수" "L001761.A69_6" w d e))
+    cond := fun w (x, t, s, d, e) => ((«대기기간종료» w x t) ∧ («다음날» w s t) ∧ («피보험기간일수» w x d) ∧ («별표□수» (.period { days := 2 }) w d e))
     --| 행위: 급여일수계산개시 (x 의 소정급여일수 계산이 날 s 부터 시작한다), 소정급여일수지급종료 (x 의 소정급여일수가 날 e 까지 계산된다)
     act := fun w (x, t, s, d, e) => ((«급여일수계산개시» w x s) ∧ («소정급여일수지급종료» w x e)) }
 
@@ -4045,7 +4024,7 @@ def A70.N1 : NormB (Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관)
     subject := fun w (x, i) => («고용노동부장관» w x)
     --| 조건: 육아휴직 (x 는 남녀고용평등법 제19조에 따른 육아휴직), 피보험자등록 (x 는 육아휴직 급여 대상 피보험자), 육아휴직시작 (사건 e 는 x 의 육아휴직 시작), 피보험단위기간합산180일 (x 의 육아휴직 시작 이전 피보험 단위기간 합산이 180일 이상)
-    cond := fun w (x, i) => ((«육아휴직» w i) ∧ («피보험자등록» w x) ∧ (∃ e : Entity, ((«육아휴직시작» w e x) ∧ («피보험단위기간합산180일» w e x))))
+    cond := fun w (x, i) => ((«육아휴직» w i) ∧ («피보험자등록» w x) ∧ (∃ e : Entity, ((«육아휴직시작» w e x) ∧ («피보험단위기간합산□» (.period { days := 180 }) w e x))))
     --| 행위: 지급 (사건 e 로 급여 c 를 지급하는 행위), 육아휴직급여 (x 는 육아휴직 급여)
     act := fun w (x, i) => (∃ e c : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («육아휴직급여» w c))) }
 
@@ -4172,7 +4151,7 @@ def A73_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 신청 (x 는 법원에 대한 신청), 신청기간 (사건 e 가 시작 후 1개월부터 끝난 날 후 12개월 이내에 있음)
     act := fun w (x, i, a, e) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («신청기간» w e a)))
     --| 면제: 신청불능사유, 사유종료후30일 (사건 a 로부터 사건 e 까지 30일 이내)
-    exempt := fun w (x, i, a, e) => (∃ s : Entity, ((«신청불능사유» w x s) ∧ (Sym.timely "그 사유가 끝난 후 30일 이내" "L001761.A73_2.P2" w s e))) }
+    exempt := fun w (x, i, a, e) => (∃ s : Entity, ((«신청불능사유» w x s) ∧ («사유종료후□» (.period { days := 30 }) w s e))) }
 
 --| 고용보험법 · L001761.A75 · 규범 N1 (obligation)
 --| 조건 휴가받음·요건충족은 두 호와 원문 참조 조문의 복합 요건을 묶은 것
@@ -4417,7 +4396,7 @@ def A77_7.N8 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 신고 (사건 e 는 신고), 노무제공계약종료 (계약 c 가 날 d 에 끝남)
     cond := fun w (x, e, c, d) => (∃ e0 : Entity, ((«신고/2» w e0 x) ∧ Sym.«대상» w e0 c ∧ («노무제공계약종료» w c d)))
     --| 행위: 보관 (사건 e 에서 x 가 정보 c 를 노무제공플랫폼에 보관한다), 3년 (기간 p 는 3년)
-    act := fun w (x, e, c, d) => (∃ e1 p : Entity, ((«보관/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 c ∧ («3년» w p))) }
+    act := fun w (x, e, c, d) => (∃ e1 p : Entity, ((«보관/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 c ∧ (Quantity.denotes w p (.period { years := 3 })))) }
 
 --| 고용보험법 · L001761.A77_8.P1 · 규범 N1 (obligation)
 --| 단서(제6호, 최종 이직 단기노무제공자 조건)는 별도 처리 필요
@@ -4427,7 +4406,7 @@ def A77_8.N1 : NormB (Entity) :=
     --| 주체: 노무제공자 (x 는 노무제공계약을 맺은 노무제공자)
     subject := fun w x => («노무제공자» w x)
     --| 조건: 피보험단위기간통산12개월이상 (x 의 이직일 이전 24개월 피보험 단위기간 통산이 12개월 이상), 취업하지못함 (x 가 근로·노무제공 의사와 능력이 있음에도 취업하지 못한 상태에 있음), 수급자격제한해당아님 (x 의 이직사유가 제58조 수급자격 제한 사유에 해당하지 아니함 (제77조의10제2항 준용)), 피보험자격유지3개월이상 (x 가 이직일 이전 24개월 중 3개월 이상 노무제공자인 피보험자로 피보험자격을 유지함), 재취업노력 (x 가 재취업을 위한 노력을 하였다)
-    cond := fun w x => ((«피보험단위기간통산12개월이상» w x) ∧ («취업하지못함» w x) ∧ («수급자격제한해당아님» w x) ∧ («피보험자격유지3개월이상» w x) ∧ («재취업노력» w x))
+    cond := fun w x => ((«피보험단위기간통산□» (.bound .ge (.period { months := 12 })) w x) ∧ («취업하지못함» w x) ∧ («수급자격제한해당아님» w x) ∧ («피보험자격유지□» (.bound .ge (.period { months := 3 })) w x) ∧ («재취업노력» w x))
     --| 행위: 구직급여지급 (사건 e 에서 개체 c 에 대해 구직급여가 지급됨)
     act := fun w x => («구직급여지급/1» w x) }
 
@@ -4848,7 +4827,7 @@ def A90.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 직업안정기관 (직업소개·직업지도 등 직업안정업무를 하는 기관)
     subject := fun w (x, y, z, a) => (∃ b : Entity, ((«직업안정기관» w b) ∧ Sym.«행위자» w a b))
     --| 조건: 심사청구서 (x 는 심사청구서), 수리 (x 가 심사청구서 y 를 받은 사건 a), 5일이내 (사건 a 에서 사건 e 까지 5일 이내)
-    cond := fun w (x, y, z, a) => (∃ e : Entity, (∃ s : Entity, ((«심사청구서» w s) ∧ («수리» w a s) ∧ (Sym.evaluative2 "5일 이내" "L001761.A90.P2" w a e))))
+    cond := fun w (x, y, z, a) => (∃ e : Entity, (∃ s : Entity, ((«심사청구서» w s) ∧ («수리» w a s) ∧ (Quantity.span .le ({ days := 5 }) w a e))))
     --| 행위: 의견첨부 (사건 e 에서 x 가 심사청구서 y 에 의견서 z 를 첨부한다)
     act := fun w (x, y, z, a) => (∃ s : Entity, (∃ e : Entity, ((«의견첨부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ Sym.«내용» w e z))) }
 
@@ -5059,7 +5038,7 @@ def A99.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재심사청구 (c 는 제99조 고용보험심사위원회에 대한 재심사청구)
     cond := fun w (c, a, e) => ((«재심사청구» w a) ∧ («청구받음» w c a))
     --| 행위: 재결 (x 는 재결 (재심사 청구에 대한 결정))
-    act := fun w (c, a, e) => (∃ e r : Entity, ((«재결» w e) ∧ Sym.«행위자» w e c ∧ Sym.«대상» w e a ∧ Sym.«내용» w e r ∧ (∃ auto42 : Entity, ((«50일» w auto42) ∧ («지체없이기한» w a e auto42))))) }
+    act := fun w (c, a, e) => (∃ e r : Entity, ((«재결» w e) ∧ Sym.«행위자» w e c ∧ Sym.«대상» w e a ∧ Sym.«내용» w e r ∧ (∃ auto42 : Entity, ((Quantity.denotes w auto42 (.period { days := 50 })) ∧ («지체없이기한» w a e auto42))))) }
 
 --| 고용보험법 · L001761.A99.P8 · 규범 N9 (constitutive)
 def A99.N9 : NormB (Unit) :=
@@ -5154,7 +5133,7 @@ def A107.N1 : NormB (Entity) :=
     --| 조건: 지원금지급반환권리 (x 는 제3장에 따른 지원금을 지급받거나 반환받을 권리), 취업촉진수당지급반환권리 (x 는 제4장에 따른 취업촉진 수당을 지급받거나 반환받을 권리), 구직급여반환권리 (x 는 제4장에 따른 구직급여를 반환받을 권리), 육아급여반환권리 (x 는 제5장에 따른 육아휴직 급여, 육아기 근로시간 단축 급여 및 출산전후휴가 급여등을 반환받을 권리)
     cond := fun w r => ((«지원금지급반환권리» w r) ∨ («취업촉진수당지급반환권리» w r) ∨ («구직급여반환권리» w r) ∨ («육아급여반환권리» w r))
     --| 행위: 시효소멸 (x 권리는 y 기간 행사하지 않으면 시효로 소멸한다), 3년 (기간 p 는 3년)
-    act := fun w r => (∃ auto45 : Entity, ((«3년» w auto45) ∧ («시효소멸» w r auto45))) }
+    act := fun w r => (∃ auto45 : Entity, ((Quantity.denotes w auto45 (.period { years := 3 })) ∧ («시효소멸» w r auto45))) }
 
 --| 고용보험법 · L001761.A108.P1 · 규범 N1 (permission)
 def A108.N1 : NormB (Entity × Entity × Entity) :=
@@ -5386,7 +5365,8 @@ def A116.P2.I1 : SanctionB :=
     --| 부과 요건: 근로자 (x 는 사업주에게 고용된 근로자), 해고불이익처우 (사건 e 로 사업주 x 가 근로자 y 를 해고하거나 불이익 처우를 함 (제105조 위반))
     trigger := fun w x => (∃ y e : Entity, ((«근로자» w y) ∧ («해고불이익처우» w e x y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 고용보험법 · L001761.A116.P2.I2 · 형벌 (필수, 법원)
 def A116.P2.I2 : SanctionB :=
@@ -5396,7 +5376,8 @@ def A116.P2.I2 : SanctionB :=
     --| 부과 요건: 지원금급여수령 (사건 e 로 x 가 지원금 또는 급여 c 를 받음), 지원금급여유형 (급여 c 는 제3장 지원금, 제4장 실업급여, 제5장 육아·출산급여, 제5장의2·5장의3 구직급여·출산전후급여등 중 하나)
     trigger := fun w x => (∃ e : Entity, (∃ c : Entity, ((«지원금급여수령/3» w e x c) ∧ («지원금급여유형/1» w c))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 고용보험법 · L001761.A118.P1 · 과태료 (필수, 고용노동부장관)
 def A118.P1 : SanctionB :=
@@ -5426,7 +5407,8 @@ def A118.P3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 고용보험법 · L001761.A48.P3 · 간주 «신고»
 def A48.P3 : Deeming :=

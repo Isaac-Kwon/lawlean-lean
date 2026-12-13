@@ -42,7 +42,6 @@ opaque «따름/1» : World → Entity → Prop
 opaque «마련/1» : World → Entity → Prop
 opaque «말소등록/1» : World → Entity → Prop
 opaque «말소등록요청/1» : World → Entity → Prop
-opaque «매년2회이상» : World → Entity → Prop
 opaque «미수금청구/3» : World → Entity → Entity → Entity → Prop
 opaque «발견/1» : World → Entity → Prop
 opaque «법률적지원/1» : World → Entity → Prop
@@ -158,8 +157,6 @@ opaque «적용» : World → Entity → Prop
 opaque «전문가의견청취/1» : World → Entity → Prop
 opaque «정보제공/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «정보제공요청/4» : World → Entity → Entity → Entity → Entity → Prop
-opaque «제1항이송» : World → Entity → Prop
-opaque «제44조제1항제2호부터제5호까지» : World → Entity → Prop
 opaque «제공» : World → Entity → Entity → Prop
 opaque «제시» : World → Entity → Entity → Prop
 opaque «제출» : World → Entity → Prop
@@ -173,7 +170,6 @@ opaque «지원대상선정/1» : World → Entity → Prop
 opaque «지정/1» : World → Entity → Prop
 opaque «지정/3» : World → Entity → Entity → Entity → Prop
 opaque «차등부여/1» : World → Entity → Prop
-opaque «처분받은날부터1년이내» : World → Entity → Prop
 opaque «청문실시/1» : World → Entity → Prop
 opaque «체납처분징수/3» : World → Entity → Entity → Entity → Prop
 opaque «출동/2» : World → Entity → Entity → Prop
@@ -200,6 +196,21 @@ opaque «협조/1» : World → Entity → Prop
 opaque «확보/1» : World → Entity → Prop
 opaque «환자인계점관리» : World → Entity → Prop
 opaque «휴업등/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□부터□까지» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□위반죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□응급처치제공의무자» : Quantity.Value → World → Entity → Prop
+opaque «□이송» : Quantity.Value → World → Entity → Prop
+opaque «□자» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «□체류» : Quantity.Value → World → Entity → Prop
+opaque «□출입자» : Quantity.Value → World → Entity → Prop
+opaque «신고주기□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «처분받은날부터□» : Quantity.Value → World → Entity → Prop
+opaque «총톤수□선박» : Quantity.Value → World → Entity → Prop
+
+opaque «형법제10조적용» : World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -1065,8 +1076,6 @@ opaque «출입권한증표» : World → Entity → Entity → Prop
 
 opaque «관계인» : World → Entity → Prop
 
-opaque «제4항출입자» : World → Entity → Prop
-
 opaque «이행» : World → Entity → Entity → Prop
 
 opaque «준비체계» : World → Entity → Prop
@@ -1118,8 +1127,6 @@ opaque «체류시간» : World → Entity → Entity → Prop
 opaque «최소화» : World → Entity → Entity → Prop
 
 opaque «신속입원» : World → Entity → Entity → Prop
-
-opaque «24시간초과체류» : World → Entity → Prop
 
 opaque «체류비율기준» : World → Entity → Prop
 def «체류비율기준».delegated : Delegated Unit :=
@@ -1273,8 +1280,6 @@ opaque «실태취업상황» : World → Entity → Prop
 
 opaque «최초자격» : World → Entity → Entity → Prop
 
-opaque «신고주기3년» : World → Entity → Entity → Prop
-
 opaque «신고반려» : World → Entity → Entity → Prop
 
 opaque «신고수리업무» : World → Entity → Prop
@@ -1391,8 +1396,6 @@ opaque «중앙위원회심의» : World → Entity → Entity → Prop
 
 opaque «업무범위조정조치» : World → Entity → Entity → Prop
 
-opaque «5년주기» : World → Entity → Prop
-
 opaque «업무지침» : World → Entity → Prop
 
 opaque «업무지침작성» : World → Entity → Entity → Prop
@@ -1456,8 +1459,6 @@ def «중요사항».delegated : Delegated Unit :=
 opaque «중요사항변경» : World → Entity → Entity → Prop
 
 opaque «국가지자체» : World → Entity → Prop
-
-opaque «제44조2항자» : World → Entity → Prop
 
 opaque «검토» : World → Entity → Entity → Prop
 
@@ -1572,8 +1573,6 @@ opaque «여객항공기» : World → Entity → Prop
 opaque «공항» : World → Entity → Prop
 
 opaque «객차» : World → Entity → Prop
-
-opaque «총톤수20톤이상선박» : World → Entity → Prop
 
 opaque «규모이상공동주택» : World → Entity → Prop
 def «규모이상공동주택».delegated : Delegated Unit :=
@@ -1785,31 +1784,15 @@ opaque «자격취소» : World → Entity → Entity → Prop
 
 opaque «자격정지» : World → Entity → Entity → Prop
 
-opaque «제6조제3항위반» : World → Entity → Prop
-
-opaque «제8조위반» : World → Entity → Prop
-
-opaque «제18조제2항위반» : World → Entity → Prop
-
-opaque «제39조위반» : World → Entity → Prop
-
-opaque «제40조위반» : World → Entity → Prop
-
-opaque «제49조제1항위반» : World → Entity → Prop
-
 opaque «이송처치료과다징수» : World → Entity → Prop
 
 opaque «이송처치료외비용징수» : World → Entity → Prop
 
 opaque «중대한불이익» : World → Entity → Prop
 
-opaque «제36조의2위반» : World → Entity → Prop
-
 opaque «명의대여업무수행» : World → Entity → Prop
 
 opaque «결격사유발생» : World → Entity → Prop
-
-opaque «제42조위반» : World → Entity → Prop
 
 opaque «무지시응급처치» : World → Entity → Prop
 
@@ -1929,13 +1912,7 @@ opaque «형면제» : World → Entity → Entity → Prop
 
 opaque «중증응급환자수용» : World → Entity → Entity → Prop
 
-opaque «제5조의2응급처치제공의무자» : World → Entity → Prop
-
 opaque «음주심신장애» : World → Entity → Prop
-
-opaque «제12조위반죄» : World → Entity → Entity → Prop
-
-opaque «형법제10조적용» : World → Entity → Prop
 
 --| 응급의료에 관한 법률 · L000218.A13_7.P1 · 정의 «응급의료실태조사»
 def «응급의료실태조사» : World → Entity → Prop :=
@@ -2126,7 +2103,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, e) => («의료기관의장» w x)
     --| 조건: 응급환자 (x 는 응급환자), 이송 (x 는 소송의 이송)
-    cond := fun w (x, i, e) => ((«응급환자» w i) ∧ («이송» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («제1항이송» w e))
+    cond := fun w (x, i, e) => ((«응급환자» w i) ∧ («이송» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («□이송» (.ref "L000218.A11.P1") w e))
     --| 행위: 안전이송지원 (c 는 응급환자의 안전한 이송에 필요한 의료기구와 인력)
     act := fun w (x, i, e) => (∃ c : Entity, ((«안전이송지원» w c) ∧ («제공» w c x))) }
 
@@ -2137,7 +2114,7 @@ def A11.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, e, y) => («의료기관의장» w x)
     --| 조건: 응급환자 (x 는 응급환자), 이송 (x 는 소송의 이송), 이송받는기관 (y 는 응급환자를 이송받는 의료기관 (사건 e 의 상대방))
-    cond := fun w (x, i, e, y) => ((«응급환자» w i) ∧ («이송» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («제1항이송» w e) ∧ («이송받는기관» w y e))
+    cond := fun w (x, i, e, y) => ((«응급환자» w i) ∧ («이송» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («□이송» (.ref "L000218.A11.P1") w e) ∧ («이송받는기관» w y e))
     --| 행위: 의무기록 (c 는 진료에 필요한 의무기록(醫務記錄))
     act := fun w (x, i, e, y) => (∃ c : Entity, ((«의무기록» w c) ∧ («제공» w c y) ∧ Sym.«대상» w e c)) }
 
@@ -2813,7 +2790,7 @@ def A13_6.N14 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 개최 (e 는 시ㆍ도위원회가 여는 개최 사건)
-    act := fun w (x, e) => (∃ e : Entity, ((«개최/1» w e) ∧ Sym.«행위자» w e x ∧ («매년2회이상» w e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«개최/1» w e) ∧ Sym.«행위자» w e x ∧ (Quantity.denotes w e (.bound .ge (.freq 2 { years := 1 }))))) }
 
 --| 응급의료에 관한 법률 · L000218.A13_7.P1 · 규범 N1 (declaration)
 --| 5년마다 실시; 병렬 1/2 는 선언적 목적 문장으로 처리
@@ -4259,7 +4236,7 @@ def A31_5.N6 : NormB (Entity × Entity) :=
   { src := "L000218.A31_5.P5"
     kind := .obligation
     --| 주체: 제4항출입자 (x 는 제4항에 따라 응급실을 출입하는 자)
-    subject := fun w (x, c) => («제4항출입자» w x)
+    subject := fun w (x, c) => («□출입자» (.ref "L000218.A31_5.P4") w x)
     --| 조건: 출입권한증표 (증표 c 는 사람 x 의 응급실 출입 권한을 표시하는 것)
     cond := fun w (x, c) => («출입권한증표» w c x)
     --| 행위: 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐)), 관계인 (x 는 관계인)
@@ -4410,7 +4387,7 @@ def A33_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 중증지역센터장 (x 는 중증응급의료센터 또는 지역응급의료센터의 장이다)
     subject := fun w (x, p) => («중증지역센터장» w x)
     --| 조건: 24시간초과체류 (x 는 24시간을 초과하여 응급실에 체류하는 환자이다)
-    cond := fun w (x, p) => («24시간초과체류» w p)
+    cond := fun w (x, p) => («□체류» (.bound .gt (.period { hours := 24 })) w p)
     --| 행위: 체류비율기준
     act := fun w (x, p) => (∃ r : Entity, ((«체류비율기준» w r) ∧ («유지» w x r))) }
 
@@ -4661,7 +4638,7 @@ def A36_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 응급구조사 (x 는 응급구조사)
     subject := fun w (x, a, e) => («응급구조사» w x)
     --| 조건: 최초자격 (a 는 응급구조사 x 가 최초로 자격을 받은 사건), 신고주기3년 (e 는 최초자격 이후 3년마다 돌아오는 신고 시점)
-    cond := fun w (x, a, e) => ((«최초자격» w a x) ∧ («신고주기3년» w e a))
+    cond := fun w (x, a, e) => ((«최초자격» w a x) ∧ («신고주기□» (.period { years := 3 }) w e a))
     --| 행위: 실태취업상황 (c 는 응급구조사의 실태와 취업상황), 신고 (사건 e 에서 x 가 y(시장·군수·구청장)에게 구급차등 i 의 운용을 신고하는 것), 보건복지부장관 (x 는 보건복지부장관)
     act := fun w (x, a, e) => (∃ c : Entity, ((«실태취업상황» w c) ∧ («신고/2» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«보건복지부장관» w auto8) ∧ Sym.«상대방» w e auto8)) ∧ Sym.«내용» w e c)) }
 
@@ -4844,7 +4821,7 @@ def A41.N3 : NormB (Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, i) => («보건복지부장관» w x)
     --| 조건: 5년주기 (주기 i 는 5년마다)
-    cond := fun w (x, i) => («5년주기» w i)
+    cond := fun w (x, i) => («□주기» (.period { years := 5 }) w i)
     --| 행위: 업무범위적절성조사 (보건복지부장관 x 가 주기 i 마다 응급구조사 업무범위의 적절성을 조사함)
     act := fun w (x, i) => («업무범위적절성조사» w x i) }
 
@@ -5006,7 +4983,7 @@ def A44_2.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L000218.A44_2.P2"
     kind := .obligation
     --| 주체: 제44조2항자 (x 는 제44조제1항제2호부터 제5호까지에 해당하는 자)
-    subject := fun w (x, i, a) => («제44조2항자» w x)
+    subject := fun w (x, i, a) => («□자» (.ref "L000218.A44.P2") w x)
     --| 조건: 구급차등, 운용 (x 가 구급차등 i 를 운용하는 것)
     cond := fun w (x, i, a) => ((«구급차등» w i) ∧ («운용» w x i))
     --| 행위: 신고 (사건 e 에서 x 가 y(시장·군수·구청장)에게 구급차등 i 의 운용을 신고하는 것), 시장군수구청장 (x 는 시장·군수·구청장), 지체없이 (지체 없이)
@@ -5018,7 +4995,7 @@ def A44_2.N4 : NormB (Entity × Entity) :=
   { src := "L000218.A44_2.P2"
     kind := .declaration
     --| 주체: 제44조2항자 (x 는 제44조제1항제2호부터 제5호까지에 해당하는 자)
-    subject := fun w (x, i) => («제44조2항자» w x)
+    subject := fun w (x, i) => («□자» (.ref "L000218.A44.P2") w x)
     --| 조건: 구급차등, 운용 (x 가 구급차등 i 를 운용하는 것)
     cond := fun w (x, i) => ((«구급차등» w i) ∧ («운용» w x i) ∧ («신고됨» w x i))
     --| 행위: 중요사항, 중요사항변경 (x 가 구급차등 i 의 중요사항을 변경하는 것), 신고 (사건 e 에서 x 가 y(시장·군수·구청장)에게 구급차등 i 의 운용을 신고하는 것)
@@ -5062,7 +5039,7 @@ def A44_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 시장군수구청장 (x 는 시장·군수·구청장), 말소신고 (e 는 구급차등의 말소 신고 행위)
     act := fun w (x, k, e) => (∃ y : Entity, ((«시장군수구청장» w y) ∧ («말소신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k))
     --| 면제: -
-    exempt := fun w (x, k, e) => ¬ (∃ c : Entity, («제44조제1항제2호부터제5호까지» w x)) }
+    exempt := fun w (x, k, e) => ¬ (∃ c : Entity, («□부터□까지» (.ref "L000218.A44.P1.I2") (.ref "L000218.A44.P1.I5") w x)) }
 
 --| 응급의료에 관한 법률 · L000218.A44_3.P3 · 규범 N3 (power)
 --| 직권 말소 권한; 통보·신고 의무자가 이행하지 않을 경우에 한함
@@ -5230,7 +5207,7 @@ def A47_2.N1 : NormB (Entity × Entity) :=
   { src := "L000218.A47_2.P1"
     kind := .obligation
     --| 주체: 시설소유자등 (x 는 시설 등 y 의 소유자·점유자 또는 관리자), 공공보건의료기관 (x 는 공공보건의료기관), 구급대 (x 는 119구급대), 구급차 (x 는 구급차), 여객항공기 (x 는 항공운송사업에 사용되는 여객 항공기), 공항 (x 는 공항), 객차 (x 는 철도차량 중 객차), 총톤수20톤이상선박 (x 는 총톤수 20톤 이상의 선박), 규모이상공동주택 (x 는 대통령령이 정하는 규모 이상의 공동주택), 보건관리자두는사업장 (x 는 보건관리자를 두어야 하는 상시근로자 300명 이상 사업장), 운영중관광시설 (x 는 실제 운영 중인 관광지·관광단지에 소재하는 대통령령이 정하는 시설), 다중이용시설 (x 는 대통령령이 정하는 다중이용시설)
-    subject := fun w (x, i) => (∃ b : Entity, ((«시설소유자등» w x b) ∧ ((«공공보건의료기관» w b) ∨ («구급대» w b) ∨ («구급차» w b) ∨ («여객항공기» w b) ∨ («공항» w b) ∨ («객차» w b) ∨ («총톤수20톤이상선박» w b) ∨ («규모이상공동주택» w b) ∨ («보건관리자두는사업장» w b) ∨ («운영중관광시설» w b) ∨ («다중이용시설» w b))))
+    subject := fun w (x, i) => (∃ b : Entity, ((«시설소유자등» w x b) ∧ ((«공공보건의료기관» w b) ∨ («구급대» w b) ∨ («구급차» w b) ∨ («여객항공기» w b) ∨ («공항» w b) ∨ («객차» w b) ∨ («총톤수□선박» (.bound .ge (.amount (mkRat 20 1) "t")) w b) ∨ («규모이상공동주택» w b) ∨ («보건관리자두는사업장» w b) ∨ («운영중관광시설» w b) ∨ («다중이용시설» w b))))
     --| 조건: -
     cond := fun w (x, i) => True
     --| 행위: 응급장비설치 (사건 e 로 x 가 응급장비 y 를 갖춤)
@@ -5270,7 +5247,7 @@ def A47_2.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 응급장비설치 (사건 e 로 x 가 응급장비 y 를 갖춤)
     cond := fun w (x, i, z, c) => (∃ e : Entity, («응급장비설치/3» w e x i))
     --| 행위: 점검 (사건 e 로 x 가 응급장비 y 를 점검), 매월1회이상 (사건 e 의 빈도가 매월 1회 이상), 통보 (사건 e 로 기본계획을 관계 기관에 알림)
-    act := fun w (x, i, z, c) => (∃ e2 : Entity, ((«점검» w e2 x i) ∧ (OT.evaluative "매월 1회 이상" "L000218.A47_2.P3" w e2) ∧ (∃ e3 : Entity, («통보/4» w e3 x z c)))) }
+    act := fun w (x, i, z, c) => (∃ e2 : Entity, ((«점검» w e2 x i) ∧ (Quantity.denotes w e2 (.bound .ge (.freq 1 { months := 1 }))) ∧ (∃ e3 : Entity, («통보/4» w e3 x z c)))) }
 
 --| 응급의료에 관한 법률 · L000218.A47_2.P4 · 규범 N5 (obligation)
 def A47_2.N5 : NormB (Entity × Entity) :=
@@ -5472,7 +5449,7 @@ def A50.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사시장군수구청장 (x 는 시ㆍ도지사 또는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, c, e) => («시도지사시장군수구청장» w x)
     --| 조건: 관할시설등 (시설 등 c 는 관할 구역 z 내에 있는 제47조의2제1항 각 호의 시설 등), 매년1회이상 (매년 한 번 이상)
-    cond := fun w (x, c, e) => (∃ z : Entity, ((«관할시설등» w c z) ∧ (OT.evaluative "매년 한 번 이상" "L000218.A50.P1" w e)))
+    cond := fun w (x, c, e) => (∃ z : Entity, ((«관할시설등» w c z) ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 })))))
     --| 행위: 응급장비구비관리점검 (x 가 사건 e 에서 시설 등 c 의 응급장비 구비현황과 관리실태를 점검함)
     act := fun w (x, c, e) => (∃ e : Entity, ((«응급장비구비관리점검/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -5611,7 +5588,7 @@ def A55.N1 : NormB (Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, c) => («보건복지부장관» w x)
     --| 조건: 응급의료종사자 (x 는 응급의료종사자), 제6조제3항위반 (x 가 제6조제3항을 위반함), 제8조위반 (x 가 제8조를 위반함), 제18조제2항위반 (x 가 제18조제2항을 위반함), 제39조위반 (x 가 제39조를 위반함), 제40조위반 (x 가 제40조를 위반함), 제49조제1항위반 (x 가 제49조제1항을 위반함), 이송처치료과다징수 (x 가 제24조제1항 이송처치료를 과다하게 징수함), 이송처치료외비용징수 (x 가 제24조제2항을 위반하여 별도 비용을 징수함), 중대한불이익 (x 가 제32조제5항 위반으로 응급환자에게 중대한 불이익을 끼침), 제36조의2위반 (x 가 제36조의2제3항 또는 제5항을 위반함), 명의대여업무수행 (x 가 자기 성명으로 다른 사람에게 응급구조사 업무를 수행하게 하거나 자격증을 빌려줌), 결격사유발생 (x 에게 제37조 결격사유가 발생함), 제42조위반 (x 가 제42조를 위반함), 무지시응급처치 (x 가 의사의 구체적 지시 없이 응급처치를 함), 보수교육미이수 (x 가 제43조제1항 보수교육을 받지 아니함), 법명령위반 (x 가 이 법 또는 이 법에 따른 명령을 위반함), 면허또는자격 (c 는 응급의료종사자 x 가 받은 면허 또는 자격)
-    cond := fun w (x, c) => ((«응급의료종사자» w x) ∧ ((«제6조제3항위반» w x) ∨ («제8조위반» w x) ∨ («제18조제2항위반» w x) ∨ («제39조위반» w x) ∨ («제40조위반» w x) ∨ («제49조제1항위반» w x) ∨ («이송처치료과다징수» w x) ∨ («이송처치료외비용징수» w x) ∨ («중대한불이익» w x) ∨ («제36조의2위반» w x) ∨ («명의대여업무수행» w x) ∨ («결격사유발생» w x) ∨ («제42조위반» w x) ∨ («무지시응급처치» w x) ∨ («보수교육미이수» w x) ∨ («법명령위반» w x)) ∧ («면허또는자격» w c x))
+    cond := fun w (x, c) => ((«응급의료종사자» w x) ∧ ((«□위반» (.ref "L000218.A6.P3") w x) ∨ («□위반» (.ref "L000218.A8") w x) ∨ («□위반» (.ref "L000218.A18.P2") w x) ∨ («□위반» (.ref "L000218.A39") w x) ∨ («□위반» (.ref "L000218.A40") w x) ∨ («□위반» (.ref "L000218.A49.P1") w x) ∨ («이송처치료과다징수» w x) ∨ («이송처치료외비용징수» w x) ∨ («중대한불이익» w x) ∨ («□위반» (.ref "L000218.A36_2") w x) ∨ («명의대여업무수행» w x) ∨ («결격사유발생» w x) ∨ («□위반» (.ref "L000218.A42") w x) ∨ («무지시응급처치» w x) ∨ («보수교육미이수» w x) ∨ («법명령위반» w x)) ∧ («면허또는자격» w c x))
     --| 행위: 자격취소 (e 는 사건 c 의 취소 처분), 자격정지 (e 는 사건 c 의 정지 처분), 기간 (x 는 기간 (시점에서 시점까지))
     act := fun w (x, c) => (∃ e : Entity, (((«자격취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) ∨ (∃ e : Entity, ((«자격정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기간» w c))))) }
 
@@ -5646,7 +5623,7 @@ def A55.N4 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => («영업허가취소처분자» w x)
     --| 조건: 영업허가취소 (e 는 사건 c 의 영업허가 취소 (신고대상이면 폐쇄))
-    cond := fun w (x, i) => ((«영업허가취소/1» w i) ∧ («처분받은날부터1년이내» w i))
+    cond := fun w (x, i) => ((«영업허가취소/1» w i) ∧ («처분받은날부터□» (.bound .le (.period { years := 1 })) w i))
     --| 행위: -
     act := fun w (x, i) => ¬ (∃ e : Entity, ((«개설ㆍ운영» w e) ∧ Sym.«행위자» w e x)) }
 
@@ -5720,7 +5697,7 @@ def A63.N2 : NormB (Entity × Entity) :=
   { src := "L000218.A63.P2"
     kind := .declaration
     --| 주체: 제5조의2응급처치제공의무자 (x 는 제5조의2제1호나목에 따른 응급처치 제공의무를 가진 자)
-    subject := fun w (x, e) => («제5조의2응급처치제공의무자» w x)
+    subject := fun w (x, e) => («□응급처치제공의무자» (.ref "L000218.A5_2") w x)
     --| 조건: 응급환자사상 (e 로 인하여 응급환자가 사상(死傷)에 이른 사건), 응급처치행위 (e 는 응급처치(자동심장충격기 사용 포함) 행위), 불가피 (불가피하였고), 중대한과실 (중대한 과실이 없는 경우)
     cond := fun w (x, e) => ((«응급환자사상» w e) ∧ («응급처치행위» w e) ∧ Sym.«행위자» w e x ∧ (OT.evaluative "불가피하였고" "L000218.A63.P1" w e) ∧ ¬ (Sym.evaluative2 "중대한 과실이 없는 경우" "L000218.A63.P1" w x e))
     --| 행위: 정상참작 (정상을 고려하여), 형감경 (x 에 대해 y 형을 감경함)
@@ -5748,7 +5725,7 @@ def A64.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k) => («법원» w x)
     --| 조건: 음주심신장애 (x 는 음주로 인한 심신장애 상태에 있다), 제12조위반죄 (x 가 사건 k 로 제12조제1항을 위반하는 죄를 범했다)
-    cond := fun w (x, k) => ((«음주심신장애» w x) ∧ («제12조위반죄» w x k))
+    cond := fun w (x, k) => ((«음주심신장애» w x) ∧ («□위반죄» (.ref "L000218.A12") w x k))
     --| 행위: 형법제10조적용 (x 에게 형법 제10조제1항이 적용된다 (심신장애 행위 불벌 규정))
     act := fun w (x, k) => ¬ («형법제10조적용» w x) }
 

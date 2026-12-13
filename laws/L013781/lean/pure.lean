@@ -14,9 +14,10 @@ opaque Saeop : World → Entity → Prop
 opaque Sayongryogammyeon1 : World → Entity → Prop
 opaque Useongoyongganeungbangan : World → Entity → Prop
 opaque Jeonggigukhoegaehoejeon : World → Entity → Prop
-opaque Je1hangettareun : World → Entity → Prop
 opaque Juminjiwonsaeop : World → Entity → Prop
 opaque Jibangjachidanchejang : World → Entity → Prop
+
+opaque QEttareun : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
 
@@ -380,7 +381,7 @@ def A10.N2 : NormB (Entity × Entity) :=
   { src := "L013781.A10.P2"
     kind := .obligation
     subject := fun w (x, j) => ((Gukga w x) ∨ (Jibangjachidanche w x))
-    cond := fun w (x, j) => (∃ y : Entity, ((Juminjiwonsaeop w j) ∧ (Je1hangettareun w j) ∧ (Bojongwanriguyeokjumin w y)))
+    cond := fun w (x, j) => (∃ y : Entity, ((Juminjiwonsaeop w j) ∧ (QEttareun (.ref "L013781.A10.P1") w j) ∧ (Bojongwanriguyeokjumin w y)))
     act := fun w (x, j) => (∃ e c : Entity, ((Maryeon w e) ∧ Sym.Actor w e x ∧ Sym.Content w e c ∧ (Useongoyongganeungbangan w c))) }
 
 def A11.N1 : NormB (Entity × Entity) :=

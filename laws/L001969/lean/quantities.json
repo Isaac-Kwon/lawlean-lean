@@ -1,0 +1,95 @@
+{
+ "counts": {
+  "index": 6,
+  "typed": 2,
+  "typed_denotes": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수25",
+   "owner": "A5.N12",
+   "src": "L001969.A5.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A5.N16",
+   "src": "L001969.A5.P6",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A7.N1",
+   "src": "L001969.A7.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A16.N3",
+   "src": "L001969.A16.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A16.N3",
+   "src": "L001969.A16.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수3",
+   "owner": "A16.N3",
+   "src": "L001969.A16.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수4",
+   "owner": "A16.N3",
+   "src": "L001969.A16.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "4년이상",
+   "owner": "A23.N5",
+   "src": "L001969.A23.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 4
+     }
+    }
+   ]
+  }
+ ]
+}

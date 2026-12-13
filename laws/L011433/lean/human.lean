@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011433
 open Lawlean Lawlean.Sym
 
-opaque «7일전» : World → Entity → Prop
 opaque «건강안전/1» : World → Entity → Prop
 opaque «건강영향조사실시/1» : World → Entity → Prop
 opaque «검사계획통지/1» : World → Entity → Prop
@@ -22,7 +21,6 @@ opaque «공항항만감시기» : World → Entity → Prop
 opaque «관계인» : World → Entity → Prop
 opaque «관리» : World → Entity → Entity → Prop
 opaque «기한» : World → Entity → Entity → Prop
-opaque «기한7일전» : World → Entity → Prop
 opaque «농도종류» : World → Entity → Prop
 opaque «대집행/1» : World → Entity → Prop
 opaque «마련/1» : World → Entity → Prop
@@ -56,8 +54,6 @@ opaque «일시장소» : World → Entity → Prop
 opaque «자료제공요구/1» : World → Entity → Prop
 opaque «자료제공요구/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «자료제출요청/1» : World → Entity → Prop
-opaque «제1항신고» : World → Entity → Prop
-opaque «제22조조치사항» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조사계획통지/1» : World → Entity → Prop
 opaque «조사예정» : World → Entity → Prop
@@ -85,6 +81,13 @@ opaque «허용» : World → Entity → Prop
 opaque «협약/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/4» : World → Entity → Entity → Entity → Entity → Prop
+
+opaque «□신고» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «□조치사항» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «기한□전» : Quantity.Value → World → Entity → Prop
 
 opaque «안전관리» : World → Entity → Entity → Prop
 
@@ -175,8 +178,6 @@ opaque «관계중앙행정기관장» : World → Entity → Prop
 opaque «협의» : World → Entity → Entity → Prop
 
 opaque «국민건강환경보호» : World → Entity → Prop
-
-opaque «5년주기» : World → Entity → Prop
 
 opaque «시행계획» : World → Entity → Prop
 
@@ -728,8 +729,6 @@ opaque «벌금형» : World → Entity → Prop
 
 opaque «등록위반» : World → Entity → Prop
 
-opaque «제15조위반» : World → Entity → Prop
-
 opaque «개인정보누설» : World → Entity → Prop
 
 opaque «감시기미설치» : World → Entity → Prop
@@ -958,7 +957,7 @@ def A5.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 원자력안전위원회 (x 는 원자력안전위원회)
     subject := fun w (x, k, e, c) => («원자력안전위원회» w x)
     --| 조건: 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장), 협의 (e 는 사건 행위(e)가 개체 y 와 협의하는 것), 5년주기 (e 는 5년마다 이루어지는 사건), 국민건강환경보호 (x 는 생활주변방사선으로부터 보호되는 국민의 건강과 환경)
-    cond := fun w (x, k, e, c) => (∃ w' y : Entity, ((«관계중앙행정기관장» w y) ∧ («협의» w e y) ∧ Sym.«행위자» w e x ∧ («5년주기» w e) ∧ («국민건강환경보호» w w')))
+    cond := fun w (x, k, e, c) => (∃ w' y : Entity, ((«관계중앙행정기관장» w y) ∧ («협의» w e y) ∧ Sym.«행위자» w e x ∧ («□주기» (.period { years := 5 }) w e) ∧ («국민건강환경보호» w w')))
     --| 행위: 수립 (e 는 사건 행위(e)가 종합계획 c 를 수립하는 것), 생활주변방사선방호종합계획 (x 는 생활주변방사선방호 종합계획(종합계획))
     act := fun w (x, k, e, c) => (∃ e c : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («생활주변방사선방호종합계획» w c))) }
 
@@ -1244,7 +1243,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 원자력안전위원회 (x 는 원자력안전위원회)
     subject := fun w (x, c, b) => («원자력안전위원회» w x)
     --| 조건: 신고 (사건 e 는 개체 y 에 관한 신고 행위)
-    cond := fun w (x, c, b) => ((«신고/1» w c) ∧ Sym.«상대방» w c x ∧ («제1항신고» w c))
+    cond := fun w (x, c, b) => ((«신고/1» w c) ∧ Sym.«상대방» w c x ∧ («□신고» (.ref "L011433.A11.P1") w c))
     --| 행위: 검토 (사건 e 는 신고 내용 y 를 검토하는 행위), 적합 (x 가 이 법에 적합하다는 불확정 개념), 신고수리 (사건 e 는 신고 y 를 수리하는 행위)
     act := fun w (x, c, b) => (∃ e : Entity, ((«검토/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ ((OT.evaluative "이 법에 적합하면" "L011433.A11.P2" w c) → (∃ s : Entity, ((«신고수리/1» w s) ∧ Sym.«행위자» w s x ∧ Sym.«대상» w s c))))) }
 
@@ -1831,7 +1830,7 @@ def A21.N9 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보고 (사건 e 는 원자력안전위원회에 보고하는 행위이고 c 는 그 보고 내용), 유의물질 (x 는 유의물질)
     cond := fun w (x, k, e) => ((«보고» w e k) ∧ Sym.«대상» w e k ∧ («유의물질» w k))
     --| 행위: 조사분석 (사건 e 에서 원자력안전위원회가 사항 c 를 조사·분석함)
-    act := fun w (x, k, e) => (∃ auto25 : Entity, ((«제22조조치사항» w auto25) ∧ («조사분석» w e auto25))) }
+    act := fun w (x, k, e) => (∃ auto25 : Entity, ((«□조치사항» (.ref "L011433.A22") w auto25) ∧ («조사분석» w e auto25))) }
 
 --| 생활주변방사선 안전관리법 · L011433.A21.P3 · 규범 N10 (power)
 def A21.N10 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1901,7 +1900,7 @@ def A23.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 조사대상선정자 (x 는 조사 대상으로 선정된 자 (취급자, 제조업자, 항공운송사업자, 감시기 운영자 등)), 생활주변방사선실태조사계획 (x 는 매년 수립·시행되는 생활주변방사선 안전관리 실태 조사계획)
     cond := fun w (x, k, y, e) => ((«조사대상선정자» w y) ∧ («생활주변방사선실태조사계획» w k) ∧ («조사예정» w k))
     --| 행위: 조사계획통지 (e 는 조사 7일 전까지 조사 일시·이유·내용을 포함한 계획을 대상자 y 에게 알리는 행위)
-    act := fun w (x, k, y, e) => (∃ e : Entity, ((«조사계획통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ («기한7일전» w e))) }
+    act := fun w (x, k, y, e) => (∃ e : Entity, ((«조사계획통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ («기한□전» (.period { days := 7 }) w e))) }
 
 --| 생활주변방사선 안전관리법 · L011433.A23.P3 · 규범 N3 (obligation)
 --| 문서 내용 항목 (조사일시 등)은 '등' 으로 열려 있음. 제28조 위탁 수탁자 포함
@@ -1986,7 +1985,7 @@ def A24.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 검사대상 (x 는 취급·관리 대상 원료물질, 공정부산물, 가공제품, 우주방사선 안전관리, 재활용고철 등 검사 대상)
     cond := fun w (x, y, e) => ((«검사대상» w y) ∧ («검사실시» w x y))
     --| 행위: 검사계획통지 (사건 e 는 검사계획을 검사받을 자에게 알리는 것), 검사계획 (x 는 검사일시, 검사 목적, 검사 내용 등을 담은 계획)
-    act := fun w (x, y, e) => (∃ e c : Entity, ((«검사계획통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («검사계획» w c) ∧ (∃ auto28 : Entity, ((«7일전» w auto28) ∧ («기한» w e auto28)))))
+    act := fun w (x, y, e) => (∃ e c : Entity, ((«검사계획통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («검사계획» w c) ∧ (∃ auto28 : Entity, ((«□전» (.period { days := 7 }) w auto28) ∧ («기한» w e auto28)))))
     --| 면제: 긴급상황 (긴급한 상황), 검사목적달성불가 (검사계획이 알려질 경우 검사 목적을 달성할 수 없다고 인정할 때)
     exempt := fun w (x, y, e) => ((OT.evaluative "긴급한 상황" "L011433.A24.P4" w x) ∨ (OT.evaluative "검사계획이 알려질 경우 검사 목적을 달성할 수 없다고 인정할 때" "L011433.A24.P4" w x)) }
 
@@ -2174,7 +2173,7 @@ def A29.N1 : NormB (Entity) :=
   { src := "L011433.A29"
     kind := .permission
     --| 주체: 등록위반 (x 가 제9조제1항에 따른 등록을 하지 아니하였거나 부정한 방법으로 등록을 한 자), 제15조위반 (x 가 제15조제2항을 위반한 자), 개인정보누설 (x 가 직무상 알게 된 개인정보 또는 비밀을 타인에게 누설하거나 목적 외로 사용한 자), 감시기미설치 (x 가 제20조제1항에 따른 감시기를 설치하지 아니한 재활용고철취급자)
-    subject := fun w x => ((«등록위반» w x) ∨ («제15조위반» w x) ∨ («개인정보누설» w x) ∨ («감시기미설치» w x))
+    subject := fun w x => ((«등록위반» w x) ∨ («□위반» (.ref "L011433.A15") w x) ∨ («개인정보누설» w x) ∨ («감시기미설치» w x))
     --| 조건: -
     cond := fun w x => True
     --| 행위: 징역형 (x 에게 3년 이하의 징역형을 부과할 수 있음), 벌금형 (x 에게 3천만원 이하의 벌금형을 부과할 수 있음)

@@ -1,0 +1,909 @@
+{
+ "counts": {
+  "index": 6,
+  "ordinal": 3,
+  "typed": 43,
+  "typed_age": 4,
+  "typed_denotes": 9,
+  "typed_generic": 29,
+  "typed_span": 1,
+  "unparsed": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "18세이상60세미만",
+   "owner": "A10.N1",
+   "src": "L001781.A10.P1",
+   "status": "typed",
+   "stem": "□□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 18
+     }
+    },
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 60
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "18세27세미만소득",
+   "owner": "A11.N2",
+   "src": "L001781.A11.P2",
+   "status": "typed",
+   "stem": "□□소득",
+   "values": [
+    {
+     "t": "age",
+     "years": 18
+    },
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 27
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "60세도달",
+   "owner": "A12.N1",
+   "src": "L001781.A12.P1",
+   "status": "typed",
+   "stem": "□도달",
+   "values": [
+    {
+     "t": "age",
+     "years": 60
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "60세도달",
+   "owner": "A12.N2",
+   "src": "L001781.A12.P2",
+   "status": "typed",
+   "stem": "□도달",
+   "values": [
+    {
+     "t": "age",
+     "years": 60
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "60세도달",
+   "owner": "A12.N3",
+   "src": "L001781.A12.P3",
+   "status": "typed",
+   "stem": "□도달",
+   "values": [
+    {
+     "t": "age",
+     "years": 60
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "65세도달전",
+   "owner": "A13.N1",
+   "src": "L001781.A13.P1",
+   "status": "typed",
+   "stem": "□도달전",
+   "values": [
+    {
+     "t": "age",
+     "years": 65
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "undeclared",
+   "name": "60세이상",
+   "owner": "A13.N1",
+   "src": "L001781.A13.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 60
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1개월미만",
+   "owner": "A17.N3",
+   "src": "L001781.A17.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "1개월산입",
+   "owner": "A17.N3",
+   "src": "L001781.A17.P2",
+   "status": "typed",
+   "stem": "□산입",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "10년경과납부",
+   "owner": "A17.N7",
+   "src": "L001781.A17.P4",
+   "status": "typed",
+   "stem": "□경과납부",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "18세이상60세미만",
+   "owner": "A19_2.N1",
+   "src": "L001781.A19_2.P1",
+   "status": "typed",
+   "stem": "□□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 18
+     }
+    },
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 60
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간길이초과1년",
+   "owner": "A19_2.N1",
+   "src": "L001781.A19_2.P1",
+   "status": "typed",
+   "stem": "기간길이초과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항통지받음",
+   "owner": "A23.N6",
+   "src": "L001781.A23.P4",
+   "status": "typed",
+   "stem": "□통지받음",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001781.A23.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A32.N1",
+   "src": "L001781.A32",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "5년이내",
+   "owner": "A55.N4",
+   "src": "L001781.A55.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "가입기간10년이상",
+   "owner": "A61.N1",
+   "src": "L001781.A61.P1",
+   "status": "typed",
+   "stem": "가입기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "만60세도달",
+   "owner": "A61.N1",
+   "src": "L001781.A61.P1",
+   "status": "typed",
+   "stem": "□도달",
+   "values": [
+    {
+     "t": "age",
+     "years": 60
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "가입기간10년이상",
+   "owner": "A61.N2",
+   "src": "L001781.A61.P2",
+   "status": "typed",
+   "stem": "가입기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "만55세도달",
+   "owner": "A61.N2",
+   "src": "L001781.A61.P2",
+   "status": "typed",
+   "stem": "□도달",
+   "values": [
+    {
+     "t": "age",
+     "years": 55
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "선청구일로부터3년내",
+   "owner": "A64_3.N2",
+   "src": "L001781.A64_3.P2",
+   "status": "typed",
+   "stem": "선청구일로부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "선청구취소횟수1회",
+   "owner": "A64_3.N4",
+   "src": "L001781.A64_3.P2",
+   "status": "typed",
+   "stem": "선청구취소횟수□",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "나이60미만",
+   "owner": "A66.N1",
+   "reason": "digits not understood: '60'",
+   "src": "L001781.A66.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "도달60세",
+   "owner": "A66.N2",
+   "src": "L001781.A66.P2",
+   "status": "typed",
+   "stem": "도달□",
+   "values": [
+    {
+     "t": "age",
+     "years": 60
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "지급정지유형1",
+   "owner": "A66.N2",
+   "src": "L001781.A66.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "장애등급4급",
+   "owner": "A68.N2",
+   "src": "L001781.A68.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "연령60세이상",
+   "owner": "A70.N6",
+   "src": "L001781.A70.P4",
+   "status": "typed",
+   "stem": "연령□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 60
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항적용",
+   "owner": "A70.N6",
+   "src": "L001781.A70.P4",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001781.A70.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항적용",
+   "owner": "A70.N6",
+   "src": "L001781.A70.P4",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001781.A70.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "가입기간10년미만",
+   "owner": "A74.N1",
+   "src": "L001781.A74",
+   "status": "typed",
+   "stem": "가입기간□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "천분의400",
+   "owner": "A74.N1",
+   "src": "L001781.A74",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "가입기간10년이상20년미만",
+   "owner": "A74.N1",
+   "src": "L001781.A74",
+   "status": "typed",
+   "stem": "가입기간□□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    },
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 20
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "천분의500",
+   "owner": "A74.N1",
+   "src": "L001781.A74",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "가입기간20년이상",
+   "owner": "A74.N1",
+   "src": "L001781.A74",
+   "status": "typed",
+   "stem": "가입기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 20
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "천분의600",
+   "owner": "A74.N1",
+   "src": "L001781.A74",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제73조제1항제2호4호수급권자",
+   "owner": "A81.N1",
+   "reason": "digits not understood: '4'",
+   "src": "L001781.A81",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일",
+   "owner": "A89.N1",
+   "src": "L001781.A89.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일",
+   "owner": "A89.N5",
+   "src": "L001781.A89.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1개월",
+   "owner": "A89.N5",
+   "src": "L001781.A89.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "10년미만",
+   "owner": "A92.N1",
+   "src": "L001781.A92.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "체납횟수2회이상",
+   "owner": "A95_3.N1",
+   "src": "L001781.A95_3.P1",
+   "status": "typed",
+   "stem": "체납횟수□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "체납횟수2회이상",
+   "owner": "A95_3.N2",
+   "src": "L001781.A95_3.P2",
+   "status": "typed",
+   "stem": "체납횟수□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항",
+   "owner": "A100.N4",
+   "src": "L001781.A100.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001781.A100.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제2항",
+   "owner": "A100.N4",
+   "src": "L001781.A100.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001781.A100.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "12개월",
+   "owner": "A100_4.N2",
+   "src": "L001781.A100_4.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 12,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "1회한정",
+   "owner": "A100_5.N1",
+   "src": "L001781.A100_5.P1",
+   "status": "typed",
+   "stem": "□한정",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 3,
+   "how": "generic",
+   "kind": "timely",
+   "name": "개최후4년경과",
+   "owner": "A103_2.N3",
+   "src": "L001781.A103_2.P2",
+   "status": "typed",
+   "stem": "개최후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 4
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "전년도10월말",
+   "owner": "A107.N2",
+   "src": "L001781.A107.P2",
+   "status": "typed",
+   "stem": "전년도□",
+   "values": [
+    {
+     "day": 0,
+     "month": 10,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "다음연도6월말",
+   "owner": "A107.N3",
+   "src": "L001781.A107.P3",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "day": 0,
+     "month": 6,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수90",
+   "owner": "A108.N2",
+   "src": "L001781.A108.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수20",
+   "owner": "A111.N2",
+   "src": "L001781.A111.P2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자행위",
+   "owner": "A114.N1",
+   "src": "L001781.A114.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자행위",
+   "owner": "A114.N2",
+   "src": "L001781.A114.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제77조제1항1호2호해당",
+   "owner": "A116.N1",
+   "reason": "digits not understood: '2'",
+   "src": "L001781.A116.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "신고기한1개월이내",
+   "owner": "A121.N2",
+   "src": "L001781.A121.P2",
+   "status": "typed",
+   "stem": "신고기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "신고기한1개월이내",
+   "owner": "A121.N2",
+   "src": "L001781.A121.P2",
+   "status": "typed",
+   "stem": "신고기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -56,7 +56,6 @@ opaque «작성/1» : World → Entity → Prop
 opaque «작성절차거침/1» : World → Entity → Prop
 opaque «장려/3» : World → Entity → Entity → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
-opaque «제9조·제10조» : World → Entity → Prop
 opaque «제고/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «증표제시/1» : World → Entity → Prop
@@ -78,6 +77,8 @@ opaque «협력관계유지/3» : World → Entity → Entity → Entity → Pro
 opaque «협의» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 opaque «활용» : World → Entity → Entity → Prop
+
+opaque «□·□» : Quantity.Value → Quantity.Value → World → Entity → Prop
 
 opaque «탄소흡수기능» : World → Entity → Prop
 
@@ -1937,7 +1938,7 @@ def A34.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: -
     act := fun w (x, e, i) => (∃ e : Entity, ((«마련» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («추진» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: -
-    exempt := fun w (x, e, i) => (∃ b : Entity, ((«제9조·제10조» w b) ∧ («해당» w i b))) }
+    exempt := fun w (x, e, i) => (∃ b : Entity, ((«□·□» (.ref "L011554.A9") (.ref "L011554.A10") w b) ∧ («해당» w i b))) }
 
 --| 탄소흡수원 유지 및 증진에 관한 법률 · L011554.A34.P1.I3 · 규범 N3 (obligation)
 --| 제32조제3항 참조
@@ -1951,7 +1952,7 @@ def A34.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: -
     act := fun w (x, e, i) => (∃ e : Entity, ((«마련» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («추진» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: -
-    exempt := fun w (x, e, i) => (∃ b : Entity, ((«제9조·제10조» w b) ∧ («해당» w i b))) }
+    exempt := fun w (x, e, i) => (∃ b : Entity, ((«□·□» (.ref "L011554.A9") (.ref "L011554.A10") w b) ∧ («해당» w i b))) }
 
 --| 탄소흡수원 유지 및 증진에 관한 법률 · L011554.A34.P1.I4 · 규범 N4 (obligation)
 --| 대통령령 위임 사항

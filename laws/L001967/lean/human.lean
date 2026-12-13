@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001967
 open Lawlean Lawlean.Sym
 
-opaque «3년마다» : World → Entity → Prop
 opaque «교섭요구/1» : World → Entity → Prop
 opaque «교섭창구단일화/1» : World → Entity → Prop
 opaque «교육감» : World → Entity → Prop
@@ -35,6 +34,11 @@ opaque «추천» : World → Entity → Entity → Prop
 opaque «학교장» : World → Entity → Prop
 opaque «행정소송제기/1» : World → Entity → Prop
 
+opaque «□·□에따른교원» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□에따른교원» : Quantity.Value → World → Entity → Prop
+opaque «□예외» : Quantity.Value → World → Entity → Prop
+
 opaque «국가» : World → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
@@ -52,10 +56,6 @@ opaque «정치활동» : World → Entity → Prop
 opaque «사람» : World → Entity → Prop
 
 opaque «고용» : World → Entity → Prop
-
-opaque «제2조제1호·제2호에따른교원» : World → Entity → Prop
-
-opaque «제2조제3호에따른교원» : World → Entity → Prop
 
 opaque «설립» : World → Entity → Entity → Prop
 
@@ -256,8 +256,6 @@ opaque «교원» : World → Entity → Prop
 
 opaque «노동조합법적용» : World → Entity → Entity → Prop
 
-opaque «제2항예외» : World → Entity → Prop
-
 opaque «준용변경» : World → Entity → Entity → Prop
 
 opaque «적용배제» : World → Entity → Entity → Prop
@@ -306,7 +304,7 @@ def A4.N1 : NormB (Entity × Entity) :=
   { src := "L001967.A4.P1"
     kind := .permission
     --| 주체: 교원 (x 는 이 법상 교원 (정의어)), 제2조제1호·제2호에따른교원 (x 는 유아교육법 제20조제1항 및 초·중등교육법 제19조제1항에 따른 교원)
-    subject := fun w (x, e) => ((«교원» w x) ∧ («제2조제1호·제2호에따른교원» w x))
+    subject := fun w (x, e) => ((«교원» w x) ∧ («□·□에따른교원» (.ref "L001967.A2.I1") (.ref "L001967.A2.I2") w x))
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 설립 (e 는 주체 x 가 노동조합을 설립하는 행위), 시도단위 (x 는 시·도 단위), 전국단위 (x 는 전국 단위)
@@ -317,7 +315,7 @@ def A4.N2 : NormB (Entity × Entity) :=
   { src := "L001967.A4.P2"
     kind := .permission
     --| 주체: 교원 (x 는 이 법상 교원 (정의어)), 제2조제3호에따른교원 (x 는 고등교육법 제14조제2항 및 제4항에 따른 교원 (강사 제외))
-    subject := fun w (x, e) => ((«교원» w x) ∧ («제2조제3호에따른교원» w x))
+    subject := fun w (x, e) => ((«교원» w x) ∧ («□에따른교원» (.ref "L001967.A2.I3") w x))
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 설립 (e 는 주체 x 가 노동조합을 설립하는 행위), 개별학교단위 (x 는 개별학교 단위), 시도단위 (x 는 시·도 단위), 전국단위 (x 는 전국 단위)
@@ -379,7 +377,7 @@ def A5_2.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => True
     --| 행위: 재심의 (심의위원회 x 가 y 의 적정성을 3년마다 재심의함)
-    act := fun w (x, i) => ((∃ auto2 : Entity, ((«적정성여부» w auto2) ∧ («재심의» w x auto2))) ∧ (∃ auto3 : Entity, ((«3년마다» w auto3) ∧ («기한» w auto3)))) }
+    act := fun w (x, i) => ((∃ auto2 : Entity, ((«적정성여부» w auto2) ∧ («재심의» w x auto2))) ∧ (∃ auto3 : Entity, ((«□마다» (.period { years := 3 }) w auto3) ∧ («기한» w auto3)))) }
 
 --| 교원의 노동조합 설립 및 운영 등에 관한 법률 · L001967.A5_2.P4 · 규범 N5 (constitutive)
 --| 무효는 해당 부분에 한정
@@ -682,7 +680,7 @@ def A14.N1 : NormB (Entity × Entity) :=
     --| 행위: 노동조합법적용 (x 에게 노동조합 및 노동관계조정법 중 이 법에서 정하지 않은 사항이 적용됨 (y 는 그 법 조문))
     act := fun w (x, y) => («노동조합법적용» w x y)
     --| 면제: 제2항예외 (x 가 제2항에서 정한 경우에 해당함)
-    exempt := fun w (x, y) => («제2항예외» w x) }
+    exempt := fun w (x, y) => («□예외» (.ref "L001967.A14.P2") w x) }
 
 --| 교원의 노동조합 설립 및 운영 등에 관한 법률 · L001967.A14.P2 · 규범 N3 (constitutive)
 --| 배제 조문 목록은 제2항 본문 참조; 준용 대상 ID 는 vocab 에서 개별 선언 가능

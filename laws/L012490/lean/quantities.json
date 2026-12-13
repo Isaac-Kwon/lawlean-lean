@@ -1,0 +1,110 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 5,
+  "typed_denotes": 3,
+  "typed_generic": 1,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A7.N8",
+   "src": "L012490.A7.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제23조사항",
+   "owner": "A22.N3",
+   "src": "L012490.A22.P3",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012490.A23"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "기한7일이내",
+   "owner": "A27.N2",
+   "src": "L012490.A27.P2",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 7,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "20일",
+   "owner": "A28.N1",
+   "src": "L012490.A28.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 20,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "7일",
+   "owner": "A28.N2",
+   "src": "L012490.A28.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "ext",
+   "name": "기부금품법5조2항본문특례",
+   "owner": "A30_3.N2",
+   "ref": {
+    "art": 5,
+    "law_unresolved": true,
+    "para": 2
+   },
+   "src": "L012490.A30_3.P2",
+   "status": "ref_unresolved"
+  }
+ ]
+}

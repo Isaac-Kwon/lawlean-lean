@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012067
 open Lawlean Lawlean.Sym
 
-opaque «50년» : World → Entity → Prop
 opaque «개발사업» : World → Entity → Prop
 opaque «개설허가신청자» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -62,7 +61,6 @@ opaque «부과» : World → Entity → Prop
 opaque «부과/3» : World → Entity → Entity → Entity → Prop
 opaque «부지중일부» : World → Entity → Prop
 opaque «분할/1» : World → Entity → Prop
-opaque «비율2분의1» : World → Entity → Prop
 opaque «사업추진/1» : World → Entity → Prop
 opaque «사용/1» : World → Entity → Prop
 opaque «생활근거상실» : World → Entity → Prop
@@ -122,13 +120,6 @@ opaque «자료제공요청받은기관의장» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «작성/3» : World → Entity → Entity → Entity → Prop
 opaque «재투자/1» : World → Entity → Prop
-opaque «제11조관련» : World → Entity → Prop
-opaque «제22조제24조관련» : World → Entity → Prop
-opaque «제42조관련» : World → Entity → Prop
-opaque «제45조관련» : World → Entity → Prop
-opaque «제57조관련» : World → Entity → Prop
-opaque «제66조관련» : World → Entity → Prop
-opaque «제7조관련» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출받음/1» : World → Entity → Prop
 opaque «제한완화/1» : World → Entity → Prop
@@ -179,6 +170,18 @@ opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «협의불가» : World → Entity → Prop
 opaque «협의완료/1» : World → Entity → Prop
 opaque «회계구분처리/1» : World → Entity → Prop
+
+opaque «□□관련» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□관련» : Quantity.Value → World → Entity → Prop
+opaque «□부터□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□특칙» : Quantity.Value → World → Entity → Prop
+opaque «□특칙/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당시행자» : Quantity.Value → World → Entity → Prop
+opaque «비율□» : Quantity.Value → World → Entity → Prop
+opaque «열람기간□» : Quantity.Value → World → Entity → Prop
+
+opaque «체육시설법제11조» : World → Entity → Entity → Prop
 
 opaque «지역개발» : World → Entity → Prop
 
@@ -418,10 +421,6 @@ opaque «세부기준절차» : World → Entity → Prop
 def «세부기준절차».delegated : Delegated Unit :=
   { src := "L012067.A11.P9", instrument := "대통령령", what := "지정 또는 변경의 세부 기준 및 절차" }
 
-opaque «제10호사항» : World → Entity → Prop
-
-opaque «제11호사항» : World → Entity → Prop
-
 opaque «지역개발사업계획» : World → Entity → Prop
 
 opaque «전문가자문» : World → Entity → Entity → Prop
@@ -507,8 +506,6 @@ opaque «환경영향평가법관련규정» : World → Entity → Prop
 opaque «결정» : World → Entity → Prop
 
 opaque «사본송부» : World → Entity → Entity → Entity → Prop
-
-opaque «열람기간14일이상» : World → Entity → Prop
 
 opaque «고시된내용» : World → Entity → Prop
 
@@ -758,8 +755,6 @@ opaque «발행방법등» : World → Entity → Prop
 def «발행방법등».delegated : Delegated Unit :=
   { src := "L012067.A30.P3", instrument := "대통령령", what := "토지상환채권 발행의 방법ㆍ절차ㆍ조건 및 그 밖에 필요한 사항" }
 
-opaque «제19조제1항제4호부터제6호» : World → Entity → Prop
-
 --| 지역 개발 및 지원에 관한 법률 · L012067.A31.P1 · 정의 «조성토지등»
 opaque «조성토지등» : World → Entity → Prop
 
@@ -862,8 +857,6 @@ opaque «사업시행기간만료» : World → Entity → Entity → Prop
 opaque «합동검사» : World → Entity → Entity → Prop
 
 opaque «행정청으로본다» : World → Entity → Prop
-
-opaque «제19조해당시행자» : World → Entity → Prop
 
 opaque «합동검사완료» : World → Entity → Prop
 
@@ -1067,8 +1060,6 @@ opaque «종사자주택» : World → Entity → Entity → Prop
 
 opaque «공급필요» : World → Entity → Entity → Prop
 
-opaque «주택법제54조특칙» : World → Entity → Prop
-
 opaque «주택우선공급가능» : World → Entity → Entity → Entity → Prop
 
 opaque «국토교통부령기준정함가능» : World → Entity → Entity → Prop
@@ -1233,8 +1224,6 @@ opaque «채무보증» : World → Entity → Entity → Prop
 
 opaque «채무보증절차방법» : World → Entity → Prop
 
-opaque «지방재정법13조» : World → Entity → Prop
-
 opaque «준용» : World → Entity → Entity → Prop
 
 opaque «지역개발통합정보망» : World → Entity → Prop
@@ -1276,8 +1265,6 @@ def «재투자대상범위».delegated : Delegated Unit :=
   { src := "L012067.A58.P3", instrument := "대통령령", what := "개발이익의 재투자 대상 및 범위, 그 밖에 필요한 사항" }
 
 opaque «실시계획정함» : World → Entity → Entity → Prop
-
-opaque «체육시설법제11조» : World → Entity → Entity → Prop
 
 opaque «학교설립계획» : World → Entity → Prop
 
@@ -1344,8 +1331,6 @@ opaque «의료법인» : World → Entity → Prop
 opaque «부대사업» : World → Entity → Prop
 
 opaque «구역내의료법인» : World → Entity → Entity → Prop
-
-opaque «의료법49조특칙» : World → Entity → Entity → Prop
 
 opaque «대통령령부대사업범위» : World → Entity → Prop
 def «대통령령부대사업범위».delegated : Delegated Unit :=
@@ -2117,9 +2102,9 @@ def A11.N12 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 계획마련 (사건 e 로 계획 c 를 마련함), 계획포함사항 (계획 c 에 사항 y 가 포함됨), 제10호사항 (보상계획 및 조성토지 공급에 관한 사항), 제11호사항 (수용·사용 세부 목록)
-    act := fun w (x, c) => (∃ e : Entity, ((«계획마련» w e c) ∧ Sym.«행위자» w e x ∧ (∃ y : Entity, (((«계획포함사항» w c y) ∧ («제10호사항» w y)) ∨ («제11호사항» w y)))))
+    act := fun w (x, c) => (∃ e : Entity, ((«계획마련» w e c) ∧ Sym.«행위자» w e x ∧ (∃ y : Entity, (((«계획포함사항» w c y) ∧ («□사항» (.ref "L012067.A11.P6.I10") w y)) ∨ («□사항» (.ref "L012067.A11.P6.I11") w y)))))
     --| 면제: 사후포함가능 (지정 후에 계획에 포함시킬 수 있는 사항), 제10호사항 (보상계획 및 조성토지 공급에 관한 사항), 제11호사항 (수용·사용 세부 목록)
-    exempt := fun w (x, c) => ((∃ auto12 : Entity, ((«제10호사항» w auto12) ∧ («사후포함가능» w auto12))) ∨ (∃ auto13 : Entity, ((«제11호사항» w auto13) ∧ («사후포함가능» w auto13)))) }
+    exempt := fun w (x, c) => ((∃ auto12 : Entity, ((«□사항» (.ref "L012067.A11.P6.I10") w auto12) ∧ («사후포함가능» w auto12))) ∨ (∃ auto13 : Entity, ((«□사항» (.ref "L012067.A11.P6.I11") w auto13) ∧ («사후포함가능» w auto13)))) }
 
 --| 지역 개발 및 지원에 관한 법률 · L012067.A11.P7 · 규범 N13 (obligation)
 def A11.N13 : NormB (Entity × Entity × Entity) :=
@@ -2316,7 +2301,7 @@ def A16.N3 : NormB (Entity × Entity) :=
     --| 조건: 고시된내용 (c 는 제1항에 따라 고시된 내용)
     cond := fun w (x, c) => («고시된내용» w c)
     --| 행위: 열람기간14일이상 (x 는 14일 이상의 열람 기간), 열람가능 (x 가 고시내용 y 를 일반인이 열람할 수 있도록 함)
-    act := fun w (x, c) => ((«열람기간14일이상» w x) ∧ («열람가능» w x c)) }
+    act := fun w (x, c) => ((«열람기간□» (.bound .ge (.period { days := 14 })) w x) ∧ («열람가능» w x c)) }
 
 --| 지역 개발 및 지원에 관한 법률 · L012067.A18.P2 · 규범 N2 (power)
 --| 심의 거침(국토정책위원회 또는 지역개발조정위원회) 요건 포함
@@ -2783,7 +2768,7 @@ def A30.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 발행 (e 는 주체 x 가 채권 y 를 발행하는 사건)
     act := fun w (x, y, e) => (∃ e : Entity, («발행/3» w e x y))
     --| 면제: 제19조제1항제4호부터제6호 (x 는 제19조제1항제4호부터 제6호까지에 해당하는 시행자), 지급보증 (e 는 금융회사 등 x 가 y 에 대하여 지급보증하는 사건), 금융회사등
-    exempt := fun w (x, y, e) => (¬ («제19조제1항제4호부터제6호» w x) ∨ (∃ e g : Entity, ((«지급보증/1» w e) ∧ Sym.«행위자» w e g ∧ Sym.«대상» w e x ∧ («금융회사등» w g)))) }
+    exempt := fun w (x, y, e) => (¬ («□부터□» (.ref "L012067.A19.P1.I4") (.ref "L012067.A19.P1.I6") w x) ∨ (∃ e g : Entity, ((«지급보증/1» w e) ∧ Sym.«행위자» w e g ∧ Sym.«대상» w e x ∧ («금융회사등» w g)))) }
 
 --| 지역 개발 및 지원에 관한 법률 · L012067.A30.P2 · 규범 N2 (obligation)
 --| '미리' 는 timely 선행 관계 처리; 지정권자 승인 주체는 원문 지정권자
@@ -3312,7 +3297,7 @@ def A44.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 지원 (x 는 행정적·재정적 지원)
-    act := fun w x => (∃ c : Entity, ((«지원/2» w x c) ∧ («제7조관련» w c))) }
+    act := fun w x => (∃ c : Entity, ((«지원/2» w x c) ∧ («□관련» (.ref "L012067.A7") w c))) }
 
 --| 지역 개발 및 지원에 관한 법률 · L012067.A44.P2.I2 · 규범 N4 (declaration)
 def A44.N4 : NormB (Entity) :=
@@ -3323,7 +3308,7 @@ def A44.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 지원 (x 는 행정적·재정적 지원)
-    act := fun w x => (∃ c : Entity, ((«지원/2» w x c) ∧ («제11조관련» w c))) }
+    act := fun w x => (∃ c : Entity, ((«지원/2» w x c) ∧ («□관련» (.ref "L012067.A11") w c))) }
 
 --| 지역 개발 및 지원에 관한 법률 · L012067.A44.P2.I3 · 규범 N5 (declaration)
 def A44.N5 : NormB (Entity) :=
@@ -3334,7 +3319,7 @@ def A44.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 지원 (x 는 행정적·재정적 지원)
-    act := fun w x => (∃ c : Entity, ((«지원/2» w x c) ∧ («제22조제24조관련» w c))) }
+    act := fun w x => (∃ c : Entity, ((«지원/2» w x c) ∧ («□□관련» (.ref "L012067.A22") (.ref "L012067.A24") w c))) }
 
 --| 지역 개발 및 지원에 관한 법률 · L012067.A44.P2.I4 · 규범 N6 (declaration)
 def A44.N6 : NormB (Entity) :=
@@ -3345,7 +3330,7 @@ def A44.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 지원 (x 는 행정적·재정적 지원)
-    act := fun w x => (∃ c : Entity, ((«지원/2» w x c) ∧ («제42조관련» w c))) }
+    act := fun w x => (∃ c : Entity, ((«지원/2» w x c) ∧ («□관련» (.ref "L012067.A42") w c))) }
 
 --| 지역 개발 및 지원에 관한 법률 · L012067.A44.P2.I5 · 규범 N7 (declaration)
 def A44.N7 : NormB (Entity) :=
@@ -3356,7 +3341,7 @@ def A44.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 지원 (x 는 행정적·재정적 지원)
-    act := fun w x => (∃ c : Entity, ((«지원/2» w x c) ∧ («제45조관련» w c))) }
+    act := fun w x => (∃ c : Entity, ((«지원/2» w x c) ∧ («□관련» (.ref "L012067.A45") w c))) }
 
 --| 지역 개발 및 지원에 관한 법률 · L012067.A44.P2.I6 · 규범 N8 (declaration)
 def A44.N8 : NormB (Entity) :=
@@ -3367,7 +3352,7 @@ def A44.N8 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 지원 (x 는 행정적·재정적 지원)
-    act := fun w x => (∃ c : Entity, ((«지원/2» w x c) ∧ («제57조관련» w c))) }
+    act := fun w x => (∃ c : Entity, ((«지원/2» w x c) ∧ («□관련» (.ref "L012067.A57") w c))) }
 
 --| 지역 개발 및 지원에 관한 법률 · L012067.A44.P2.I7 · 규범 N9 (declaration)
 def A44.N9 : NormB (Entity) :=
@@ -3378,7 +3363,7 @@ def A44.N9 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 지원 (x 는 행정적·재정적 지원)
-    act := fun w x => (∃ c : Entity, ((«지원/2» w x c) ∧ («제66조관련» w c))) }
+    act := fun w x => (∃ c : Entity, ((«지원/2» w x c) ∧ («□관련» (.ref "L012067.A66") w c))) }
 
 --| 지역 개발 및 지원에 관한 법률 · L012067.A44.P2.I8 · 규범 N10 (declaration)
 def A44.N10 : NormB (Entity) :=
@@ -3613,7 +3598,7 @@ def A49.N2 : NormB (Entity × Entity) :=
     --| 조건: 공급필요 (x 가 y 를 공급할 필요가 있음), 새로설립교육기관 (x 는 새로 설립된 교육기관), 새로설립의료기관 (x 는 새로 설립된 의료기관)
     cond := fun w (x, y) => ((«공급필요» w x y) ∧ ((«입주기업종사자» w y) ∨ («새로설립교육기관» w y) ∨ («새로설립의료기관» w y)))
     --| 행위: 주택우선공급가능 (x 가 y 를 z 에게 우선 공급할 수 있음), 주택법제54조특칙 (「주택법」 제54조에도 불구하고 적용되는 특칙)
-    act := fun w (x, y) => ((«주택우선공급가능» w x y y) ∧ («주택법제54조특칙» w x)) }
+    act := fun w (x, y) => ((«주택우선공급가능» w x y y) ∧ («□특칙» (.ref "L001809.A54") w x)) }
 
 --| 지역 개발 및 지원에 관한 법률 · L012067.A49.P2 · 규범 N3 (power)
 --| 이 경우(N2 의 경우) 국토교통부령으로 정할 수 있음
@@ -3712,7 +3697,7 @@ def A52.N3 : NormB (Entity × Entity) :=
     --| 조건: 임대 (국유ㆍ공유재산을 수의계약으로 사용ㆍ수익 또는 대부하는 것)
     cond := fun w (x, i) => (∃ e : Entity, («임대/3» w e x i))
     --| 행위: 임대기간 (c 는 재산 i 를 임대하는 기간), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i) => (∃ e : Entity, (∃ c : Entity, ((«임대기간» w c i) ∧ Sym.«내용» w e c ∧ (∃ auto25 : Entity, ((«50년» w auto25) ∧ («기한» w c auto25)))))) }
+    act := fun w (x, i) => (∃ e : Entity, (∃ c : Entity, ((«임대기간» w c i) ∧ Sym.«내용» w e c ∧ (∃ auto25 : Entity, ((Quantity.denotes w auto25 (.period { years := 50 })) ∧ («기한» w c auto25)))))) }
 
 --| 지역 개발 및 지원에 관한 법률 · L012067.A52.P3 · 규범 N4 (permission)
 --| 병렬 1/2
@@ -3736,7 +3721,7 @@ def A52.N5 : NormB (Entity × Entity) :=
     --| 조건: 갱신기간 (c 는 갱신된 기간)
     cond := fun w (x, c) => (∃ k : Entity, ((«갱신기간/1» w c) ∧ («갱신횟수» w c k)))
     --| 행위: -
-    act := fun w (x, c) => ¬ (∃ auto26 : Entity, ((«50년» w auto26) ∧ («기한초과» w c auto26))) }
+    act := fun w (x, c) => ¬ (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.period { years := 50 })) ∧ («기한초과» w c auto26))) }
 
 --| 지역 개발 및 지원에 관한 법률 · L012067.A52.P4 · 규범 N6 (permission)
 --| 명시적 적용 제외: 국유재산법 제18조제1항, 공유재산법 제13조
@@ -3887,7 +3872,7 @@ def A55_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 설치비용부담 (사건 e 로 x 가 설치비용 y 를 부담한다)
     act := fun w (x, i, j) => (∃ e : Entity, ((«설치비용부담» w e x) ∧ Sym.«대상» w e j ∧ True))
     --| 면제: 사업시행자 (x 는 시행자이다), 지중선로설치요청 (x 가 y 를 사업시행자가 지중선로로 설치할 것을 요청한다), 설치비용부담 (사건 e 로 x 가 설치비용 y 를 부담한다)
-    exempt := fun w (x, i, j) => (∃ y : Entity, ((«사업시행자» w y) ∧ («지중선로설치요청» w y i) ∧ («설치비용부담» w y j) ∧ («비율2분의1» w j))) }
+    exempt := fun w (x, i, j) => (∃ y : Entity, ((«사업시행자» w y) ∧ («지중선로설치요청» w y i) ∧ («설치비용부담» w y j) ∧ («비율□» (.ratio (mkRat 1 2)) w j))) }
 
 --| 지역 개발 및 지원에 관한 법률 · L012067.A56.P1 · 규범 N1 (permission)
 --| 권한 조문: 지방자치단체가 지방의회 의결을 받아 채무 일부를 보증할 수 있음. 주체 '해당 지역개발사업' 과 '관련하여 시행자' 는 원문상 명확하지 않아 조건 원자로만 둠
@@ -4123,7 +4108,7 @@ def A63.N5 : NormB (Entity × Entity) :=
     --| 행위: 부대사업 (x 는 부대사업), 대통령령부대사업범위
     act := fun w (x, y) => (∃ e : Entity, ((«부대사업» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («대통령령부대사업범위» w y)))
     --| 면제: 의료법49조특칙 (의료법 제49조 적용 배제 관계)
-    exempt := fun w (x, y) => («의료법49조특칙» w x y) }
+    exempt := fun w (x, y) => («□특칙/1.2» (.ref "L001788.A49") w x y) }
 
 --| 지역 개발 및 지원에 관한 법률 · L012067.A64 · 규범 N1 (obligation)
 --| 노력의무 — 결과가 아닌 노력 자체가 의무 대상이며, 지역주민 취업·물품 구매·산업 및 대학 연계는 예시적 열거이므로 act 식에 포함하지 않음
@@ -4533,7 +4518,7 @@ def A25.P3 : Deeming :=
 def A36.P1.deem : Deeming :=
   { src := "L012067.A36.P1"
     --| 간주 대상: 제19조해당시행자 (x 는 제19조제1항제1호부터 제3호까지에 해당하는 시행자)
-    who := fun w x => («제19조해당시행자» w x)
+    who := fun w x => («□해당시행자» (.ref "L012067.A19") w x)
     scopeUids := ["L012067.A19.P1"] }
 
 --| 지역 개발 및 지원에 관한 법률 · L012067 · 간주 «준공검사ㆍ준공인가 등을 받은 것»

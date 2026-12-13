@@ -34,6 +34,8 @@ opaque «청문/1» : World → Entity → Prop
 opaque «포상/1» : World → Entity → Prop
 opaque «품질향상대책/1» : World → Entity → Prop
 
+opaque «□지출가능» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «경개» : World → Entity → Prop
@@ -705,7 +707,7 @@ def A10.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 출연 (사건 e 에서 x 가 y 에게 출연한다 (c: 출연 내용))
     act := fun w (x, y, e) => (∃ c : Entity, ((«출연» w e x y) ∧ Sym.«내용» w e c ∧ Sym.«상대방» w e y ∧ Sym.«행위자» w e x))
     --| 면제: 지방재정법제17조제1항지출가능 (「지방재정법」 제17조제1항 및 제18조제1항에도 불구하고)
-    exempt := fun w (x, y, e) => ¬ (OT.evaluative "「지방재정법」 제17조제1항 및 제18조제1항에도 불구하고" "L012225.A10" w x)
+    exempt := fun w (x, y, e) => ¬ («□지출가능» (.ref "L001652.A17.P1") w x)
     --| 대체 이행: 출자 (사건 e 에서 x 가 y 에 출자한다 (c: 출자 내용))
     alt := fun w (x, y, e) => (∃ c : Entity, ((«출자» w e x y) ∧ Sym.«내용» w e c ∧ Sym.«상대방» w e y ∧ Sym.«행위자» w e x)) }
 

@@ -1328,7 +1328,8 @@ def A20.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A18.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국방과학기술혁신 촉진법 · L013716 · 간주 «방위사업청장»
 def A8.P9 : Deeming :=

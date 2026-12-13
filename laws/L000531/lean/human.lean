@@ -53,7 +53,6 @@ opaque «사채발행자» : World → Entity → Prop
 opaque «사채원부/2» : World → Entity → Entity → Prop
 opaque «사채이율/1» : World → Entity → Prop
 opaque «사채총액/1» : World → Entity → Prop
-opaque «사채총액10분의1사채권자/1» : World → Entity → Prop
 opaque «사채총액인수/1» : World → Entity → Prop
 opaque «사채총액인수자/1» : World → Entity → Prop
 opaque «상호/1» : World → Entity → Prop
@@ -94,8 +93,6 @@ opaque «장소지정» : World → Entity → Prop
 opaque «재무상태표» : World → Entity → Prop
 opaque «점유자» : World → Entity → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
-opaque «제13조사항/2» : World → Entity → Entity → Prop
-opaque «제17조사항/1» : World → Entity → Prop
 opaque «제1회이후발행/1» : World → Entity → Prop
 opaque «제habitat» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -122,6 +119,26 @@ opaque «하게함» : World → Entity → Entity → Entity → Prop
 opaque «해임/1» : World → Entity → Prop
 opaque «행사» : World → Entity → Prop
 opaque «효력있음/2» : World → Entity → Entity → Prop
+
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□단서해당» : Quantity.Value → World → Entity → Prop
+opaque «□무효적용» : Quantity.Value → World → Entity → Prop
+opaque «□문서수령» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사건» : Quantity.Value → World → Entity → Prop
+opaque «□사실» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사채» : Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사항/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□증명적용» : Quantity.Value → World → Entity → Prop
+opaque «□채권» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사채보유□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사채총액□사채권자» : Quantity.Value → World → Entity → Prop
+
+opaque «민법제336조» : World → Entity → Prop
+
+opaque «상법제59조» : World → Entity → Prop
+
+opaque «민법324조3항적용» : World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -277,8 +294,6 @@ opaque «채권표시사항» : World → Entity → Entity → Prop
 
 opaque «담보사항» : World → Entity → Entity → Prop
 
-opaque «제28조1항사채» : World → Entity → Prop
-
 opaque «회사부담부분» : World → Entity → Entity → Prop
 
 opaque «분할발행» : World → Entity → Prop
@@ -341,8 +356,6 @@ opaque «발행상환지급행위» : World → Entity → Prop
 
 opaque «공고» : World → Entity → Entity → Prop
 
-opaque «제18조사건» : World → Entity → Prop
-
 opaque «모집» : World → Entity → Entity → Prop
 
 opaque «뜻기재» : World → Entity → Entity → Prop
@@ -352,8 +365,6 @@ opaque «위탁회사갈음모집» : World → Entity → Entity → Prop
 opaque «인수가능» : World → Entity → Entity → Prop
 
 opaque «공고필요없음» : World → Entity → Prop
-
-opaque «제1항경우» : World → Entity → Prop
 
 opaque «청구» : World → Entity → Prop
 
@@ -394,8 +405,6 @@ opaque «권한보유» : World → Entity → Entity → Prop
 opaque «준용대상» : World → Entity → Prop
 
 opaque «담보가격조사표시» : World → Entity → Entity → Prop
-
-opaque «제17조사항» : World → Entity → Entity → Prop
 
 opaque «발급» : World → Entity → Entity → Prop
 
@@ -461,8 +470,6 @@ opaque «신탁업자이사» : World → Entity → Entity → Prop
 
 opaque «신탁업자대표사원» : World → Entity → Entity → Prop
 
-opaque «제1항증명» : World → Entity → Entity → Prop
-
 opaque «증명있음» : World → Entity → Prop
 
 opaque «효력있음» : World → Entity → Prop
@@ -472,10 +479,6 @@ opaque «뜻기재채권» : World → Entity → Entity → Prop
 opaque «위탁회사갈음발행» : World → Entity → Entity → Prop
 
 opaque «기명날인채권» : World → Entity → Entity → Prop
-
-opaque «제32조증명적용» : World → Entity → Prop
-
-opaque «제33조무효적용» : World → Entity → Prop
 
 opaque «신탁업자대행» : World → Entity → Entity → Prop
 
@@ -488,8 +491,6 @@ opaque «사채원부기재» : World → Entity → Entity → Prop
 opaque «물상담보부사채» : World → Entity → Prop
 
 opaque «기재사항» : World → Entity → Entity → Prop
-
-opaque «제13조사항» : World → Entity → Prop
 
 opaque «위임인수사실» : World → Entity → Entity → Prop
 
@@ -525,8 +526,6 @@ opaque «기명날인문서» : World → Entity → Prop
 
 opaque «다른쪽회사» : World → Entity → Entity → Prop
 
-opaque «제1항문서수령» : World → Entity → Entity → Prop
-
 opaque «등본첨부» : World → Entity → Entity → Prop
 
 opaque «보존» : World → Entity → Entity → Prop
@@ -545,8 +544,6 @@ opaque «소집청구» : World → Entity → Entity → Prop
 
 opaque «집회소집» : World → Entity → Entity → Prop
 
-opaque «사채총액10분의1사채권자» : World → Entity → Entity → Prop
-
 opaque «집회소집문서제출» : World → Entity → Entity → Entity → Prop
 
 opaque «청구받은자» : World → Entity → Entity → Prop
@@ -560,8 +557,6 @@ opaque «공탁집회» : World → Entity → Prop
 opaque «해임집회» : World → Entity → Prop
 
 opaque «소재지» : World → Entity → Entity → Prop
-
-opaque «사채보유10분의1이상» : World → Entity → Entity → Prop
 
 opaque «상법363준용» : World → Entity → Prop
 
@@ -639,15 +634,11 @@ opaque «뜻» : World → Entity → Prop
 
 opaque «통지대상» : World → Entity → Prop
 
-opaque «제54조단서해당» : World → Entity → Prop
-
 opaque «권한사항» : World → Entity → Entity → Prop
 
 opaque «해임» : World → Entity → Entity → Prop
 
 opaque «권한변경» : World → Entity → Entity → Prop
-
-opaque «제1항사실» : World → Entity → Entity → Prop
 
 opaque «차례» : World → Entity → Entity → Prop
 
@@ -692,10 +683,6 @@ opaque «사채성립이전» : World → Entity → Prop
 opaque «사채물상담보효력발생» : World → Entity → Entity → Prop
 
 opaque «적용» : World → Entity → Entity → Prop
-
-opaque «민법제336조» : World → Entity → Prop
-
-opaque «상법제59조» : World → Entity → Prop
 
 opaque «추가» : World → Entity → Entity → Prop
 
@@ -779,8 +766,6 @@ opaque «변제금수령거부» : World → Entity → Entity → Prop
 
 opaque «총액인수» : World → Entity → Entity → Prop
 
-opaque «민법685조준용» : World → Entity → Entity → Prop
-
 opaque «대리인» : World → Entity → Entity → Prop
 
 opaque «대리» : World → Entity → Prop
@@ -819,8 +804,6 @@ opaque «변제» : World → Entity → Entity → Prop
 
 opaque «우선변제권» : World → Entity → Entity → Entity → Prop
 
-opaque «제1항채권» : World → Entity → Entity → Prop
-
 opaque «채권» : World → Entity → Prop
 
 opaque «채권자» : World → Entity → Entity → Prop
@@ -841,8 +824,6 @@ opaque «위탁회사» : World → Entity → Prop
 
 opaque «대표자» : World → Entity → Prop
 
-opaque «사채총액10분의1이상사채권자» : World → Entity → Prop
-
 opaque «신탁업자» : World → Entity → Prop
 
 opaque «무기명식채권» : World → Entity → Prop
@@ -854,8 +835,6 @@ opaque «채권공탁» : World → Entity → Entity → Prop
 opaque «질권» : World → Entity → Prop
 
 opaque «질권설정» : World → Entity → Prop
-
-opaque «민법324조3항적용» : World → Entity → Prop
 
 opaque «국회» : World → Entity → Prop
 
@@ -888,10 +867,6 @@ opaque «이전신탁업자» : World → Entity → Prop
 opaque «새신탁업자» : World → Entity → Prop
 
 opaque «승계공고» : World → Entity → Entity → Prop
-
-opaque «제86조경우» : World → Entity → Prop
-
-opaque «제88조경우» : World → Entity → Prop
 
 opaque «승계사실» : World → Entity → Prop
 
@@ -1477,7 +1452,7 @@ def A13.N10 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위탁회사 (x 는 위탁회사), 신탁업자 (x 는 담보부사채에 관한 신탁업을 하는 자)
     subject := fun w (x, k, c) => ((«위탁회사» w x) ∨ («신탁업자» w x))
     --| 조건: 신탁증서 (x 는 신탁증서), 제28조1항사채 (x 는 제28조제1항에 따른 사채), 회사부담부분 (c 는 사채 k 에 관한 각 회사의 부담 부분)
-    cond := fun w (x, k, c) => ((«신탁증서» w k) ∧ («제28조1항사채» w k) ∧ («회사부담부분» w c k))
+    cond := fun w (x, k, c) => ((«신탁증서» w k) ∧ («□사채» (.ref "L000531.A28.P1") w k) ∧ («회사부담부분» w c k))
     --| 행위: 기명날인 (x 가 신탁증서 k 에 기명날인한다)
     act := fun w (x, k, c) => (∃ e : Entity, ((«기명날인/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -1570,7 +1545,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사채모집 (x 는 사채의 모집 행위), 물상담보사채 (x 는 신탁계약에 의하여 물상담보를 붙이는 사채)
     subject := fun w (x, i, c) => ((«사채모집» w x) ∧ («물상담보사채» w i))
     --| 조건: 제13조사항 (c 는 제13조제1호·제9호·제10호의 사항)
-    cond := fun w (x, i, c) => ((∃ auto18 : Entity, ((«수1» w auto18) ∧ («제13조사항/2» w c auto18))) ∨ (∃ auto19 : Entity, ((«수2» w auto19) ∧ («제13조사항/2» w c auto19))) ∨ (∃ auto20 : Entity, ((«수3» w auto20) ∧ («제13조사항/2» w c auto20))) ∨ (∃ auto21 : Entity, ((«수4» w auto21) ∧ («제13조사항/2» w c auto21))) ∨ (∃ auto22 : Entity, ((«수5» w auto22) ∧ («제13조사항/2» w c auto22))) ∨ (∃ auto23 : Entity, ((«수6» w auto23) ∧ («제13조사항/2» w c auto23))) ∨ (∃ auto24 : Entity, ((«수7» w auto24) ∧ («제13조사항/2» w c auto24))) ∨ (∃ auto25 : Entity, ((«수10» w auto25) ∧ («제13조사항/2» w c auto25))))
+    cond := fun w (x, i, c) => ((∃ auto18 : Entity, ((«수1» w auto18) ∧ («□사항» (.ref "L000531.A13") w c auto18))) ∨ (∃ auto19 : Entity, ((«수2» w auto19) ∧ («□사항» (.ref "L000531.A13") w c auto19))) ∨ (∃ auto20 : Entity, ((«수3» w auto20) ∧ («□사항» (.ref "L000531.A13") w c auto20))) ∨ (∃ auto21 : Entity, ((«수4» w auto21) ∧ («□사항» (.ref "L000531.A13") w c auto21))) ∨ (∃ auto22 : Entity, ((«수5» w auto22) ∧ («□사항» (.ref "L000531.A13") w c auto22))) ∨ (∃ auto23 : Entity, ((«수6» w auto23) ∧ («□사항» (.ref "L000531.A13") w c auto23))) ∨ (∃ auto24 : Entity, ((«수7» w auto24) ∧ («□사항» (.ref "L000531.A13") w c auto24))) ∨ (∃ auto25 : Entity, ((«수10» w auto25) ∧ («□사항» (.ref "L000531.A13") w c auto25))))
     --| 행위: 공고 (c 는 사건 e 로 공고된 사항)
     act := fun w (x, i, c) => (∃ e : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) }
 
@@ -1751,7 +1726,7 @@ def A19.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 신탁업자 (x 는 담보부사채에 관한 신탁업을 하는 자)
     subject := fun w (x, a, e, c) => («신탁업자» w x)
     --| 조건: 제18조사건 (a 는 제18조가 정하는 사채 모집의 위임 상황)
-    cond := fun w (x, a, e, c) => («제18조사건» w a)
+    cond := fun w (x, a, e, c) => («□사건» (.ref "L000531.A18") w a)
     --| 행위: 공고 (c 는 사건 e 로 공고된 사항)
     act := fun w (x, a, e, c) => (∃ e c : Entity, ((«공고» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ Sym.«대상» w e c)) }
 
@@ -1787,7 +1762,7 @@ def A20.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w a => True
     --| 조건: 제1항경우 (사건 a 가 제20조 제1항의 경우에 해당한다)
-    cond := fun w a => («제1항경우» w a)
+    cond := fun w a => («□경우» (.ref "L000531.A20.P1") w a)
     --| 행위: -
     act := fun w a => ¬ (∃ n : Entity, ((«공고필요» w n) ∧ Sym.«대상» w n a)) }
 
@@ -1885,7 +1860,7 @@ def A24.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사채총액인수 (x 가 사채 y 의 총액을 인수함), 사채 (x 는 회사 y 의 사채)
     cond := fun w (x, i, c) => ((«사채총액인수/1» w x) ∧ («사채/1» w i) ∧ Sym.«대상» w x i)
     --| 행위: 사채총액인수 (x 가 사채 y 의 총액을 인수함), 담보가격조사표시 (c 는 제3자 x 가 담보 가격을 조사한 결과의 표시), 제17조사항 (c 가 제17조제1항제5호 사항을 갈음함 (사건 e 와 개체))
-    act := fun w (x, i, c) => (∃ e : Entity, ((«사채총액인수/1» w x) ∧ («담보가격조사표시» w c x) ∧ («제17조사항» w e c) ∧ Sym.«행위자» w e x)) }
+    act := fun w (x, i, c) => (∃ e : Entity, ((«사채총액인수/1» w x) ∧ («담보가격조사표시» w c x) ∧ («□사항» (.ref "L000531.A17") w e c) ∧ Sym.«행위자» w e x)) }
 
 --| 담보부사채신탁법 · L000531.A25.P1 · 규범 N1 (obligation)
 --| 제23조제1항 인수 요건을 cond 로 옮김. 주체 위탁회사/신탁업자는 원문상 '또는' 으로 둘 중 하나 또는 각자 여부 불명확
@@ -2097,9 +2072,9 @@ def A34.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w a => True
     --| 조건: 제1항경우 (사건 a 가 제20조 제1항의 경우에 해당한다)
-    cond := fun w a => («제1항경우» w a)
+    cond := fun w a => («□경우» (.ref "L000531.A34.P1") w a)
     --| 행위: 제32조증명적용 (채권에 대해 제32조(증명)를 적용함), 제33조무효적용 (채권에 대해 제33조(무효)를 적용함)
-    act := fun w a => (¬ («제32조증명적용» w a) ∧ ¬ («제33조무효적용» w a)) }
+    act := fun w a => (¬ («□증명적용» (.ref "L000531.A32") w a) ∧ ¬ («□무효적용» (.ref "L000531.A33") w a)) }
 
 --| 담보부사채신탁법 · L000531.A35 · 규범 N1 (declaration)
 --| 준용규정 포함; 기재 내용 자체는 상법 제479조에 의해 정해짐
@@ -2133,7 +2108,7 @@ def A36.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 회사 (x 는 상행위나 그 밖의 영리를 목적으로 하여 설립한 법인)
     subject := fun w (x, i, c) => («회사» w x)
     --| 조건: 물상담보부사채 (x 는 물상담보를 붙여 발행된 사채), 사채발행 (사건 e 에서 회사 x 가 사채 i 를 발행), 제13조사항 (c 는 제13조제1호·제9호·제10호의 사항)
-    cond := fun w (x, i, c) => (∃ e : Entity, ((«물상담보부사채» w i) ∧ («사채발행» w e x i) ∧ («제13조사항» w c)))
+    cond := fun w (x, i, c) => (∃ e : Entity, ((«물상담보부사채» w i) ∧ («사채발행» w e x i) ∧ («□사항/1.1» (.ref "L000531.A13") w c)))
     --| 행위: 사채원부기재 (x 가 사채 y 에 대하여 사채원부에 기재사항을 적어야 함 (기재 대상 사항 개체))
     act := fun w (x, i, c) => («사채원부기재» w x c) }
 
@@ -2144,7 +2119,7 @@ def A36.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 회사 (x 는 상행위나 그 밖의 영리를 목적으로 하여 설립한 법인)
     subject := fun w (x, i, c) => («회사» w x)
     --| 조건: 물상담보부사채 (x 는 물상담보를 붙여 발행된 사채), 사채발행 (사건 e 에서 회사 x 가 사채 i 를 발행), 제17조사항 (c 가 제17조제1항제5호 사항을 갈음함 (사건 e 와 개체))
-    cond := fun w (x, i, c) => (∃ e : Entity, ((«물상담보부사채» w i) ∧ («사채발행» w e x i) ∧ («제17조사항/1» w c)))
+    cond := fun w (x, i, c) => (∃ e : Entity, ((«물상담보부사채» w i) ∧ («사채발행» w e x i) ∧ («□사항/1.1» (.ref "L000531.A17") w c)))
     --| 행위: 사채원부기재 (x 가 사채 y 에 대하여 사채원부에 기재사항을 적어야 함 (기재 대상 사항 개체))
     act := fun w (x, i, c) => («사채원부기재» w x c) }
 
@@ -2260,7 +2235,7 @@ def A39.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위탁회사 (x 는 위탁회사), 신탁업자 (x 는 담보부사채에 관한 신탁업을 하는 자)
     subject := fun w (x, c, e) => ((«위탁회사» w x) ∨ («신탁업자» w x))
     --| 조건: 제1항문서수령 (x 가 제1항의 문서를 받은 사건 a)
-    cond := fun w (x, c, e) => (∃ a : Entity, ((«제1항문서수령» w a x) ∧ Sym.«내용» w a c))
+    cond := fun w (x, c, e) => (∃ a : Entity, ((«□문서수령» (.ref "L000531.A39.P1") w a x) ∧ Sym.«내용» w a c))
     --| 행위: 등본첨부 (e 는 사채원부 등본에 문서를 첨부하는 사건), 보존 (e 는 보존 사건)
     act := fun w (x, c, e) => (∃ e1 e2 : Entity, ((«등본첨부/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 c ∧ («보존/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c)) }
 
@@ -2294,7 +2269,7 @@ def A42.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000531.A42.P1"
     kind := .power
     --| 주체: 위탁회사 (x 는 위탁회사), 사채총액10분의1사채권자 (x 는 회사 y 의 사채총액 10분의 1 에 해당하는 사채를 가진 사채권자)
-    subject := fun w (x, d, y) => ((«위탁회사» w x) ∨ («사채총액10분의1사채권자/1» w x))
+    subject := fun w (x, d, y) => ((«위탁회사» w x) ∨ («사채총액□사채권자» (.ratio (mkRat 1 10)) w x))
     --| 조건: -
     cond := fun w (x, d, y) => True
     --| 행위: 집회소집문서제출 (사건 e 는 x 가 문서 d 를 자 y 에게 제출하는 행위), 신탁업자 (x 는 담보부사채에 관한 신탁업을 하는 자), 사채총액인수자 (y 는 사채 i 의 총액을 인수한 자)
@@ -2320,7 +2295,7 @@ def A43.N1 : NormB (Entity × Entity) :=
     --| 주체: 사채권자 (x 는 사채 y 의 사채권자)
     subject := fun w (x, e) => («사채권자/1» w x)
     --| 조건: 특별대리인집회 (e 는 제78조에 규정된 집회), 공탁집회 (e 는 제83조에 규정된 집회), 해임집회 (e 는 제87조에 규정된 집회), 사채보유10분의1이상 (x 가 집회 e 의 대상 사채총액의 10분의 1 이상을 보유함)
-    cond := fun w (x, e) => (((«특별대리인집회» w e) ∨ («공탁집회» w e) ∨ («해임집회» w e)) ∧ («사채보유10분의1이상» w x e))
+    cond := fun w (x, e) => (((«특별대리인집회» w e) ∨ («공탁집회» w e) ∨ («해임집회» w e)) ∧ («사채보유□» (.bound .ge (.ratio (mkRat 1 10))) w x e))
     --| 행위: 소집 (사건 e 는 집회 c 의 소집)
     act := fun w (x, e) => (∃ b : Entity, ((«소집/1» w b) ∧ Sym.«행위자» w b x ∧ Sym.«대상» w b e)) }
 
@@ -2530,7 +2505,7 @@ def A56.N2 : NormB (Entity × Entity) :=
     --| 주체: 대표자 (x 는 제55조제1항에 따라 선임된 대표자)
     subject := fun w (x, c) => («대표자» w x)
     --| 조건: 제54조단서해당 (제54조 단서(집회 결의를 신탁업자가 집행할 것이 아닌 경우)에 해당하는 사건 상황), 권한사항 (x 의 권한에 속하는 사항 c)
-    cond := fun w (x, c) => ((«제54조단서해당» w x) ∧ («권한사항» w x c))
+    cond := fun w (x, c) => ((«□단서해당» (.ref "L000531.A54") w x) ∧ («권한사항» w x c))
     --| 행위: 집행 (x 는 재판의 집행)
     act := fun w (x, c) => (∃ e : Entity, ((«집행» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 대체 이행: 집행 (x 는 재판의 집행)
@@ -2558,7 +2533,7 @@ def A57.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 집회 (x 는 사채권자 집회 L000531.A41)
     subject := fun w (x, k, a, y, e) => («집회» w x)
     --| 조건: 제1항사실 (c 는 제57조제1항의 경우의 사실 k), 대표자 (x 는 제55조제1항에 따라 선임된 대표자)
-    cond := fun w (x, k, a, y, e) => ((«제1항사실» w k x) ∧ («대표자» w y))
+    cond := fun w (x, k, a, y, e) => ((«□사실» (.ref "L000531.A57.P1") w k x) ∧ («대표자» w y))
     --| 행위: 공고 (c 는 사건 e 로 공고된 사항), 위탁회사 (x 는 위탁회사), 사채총액인수자 (y 는 사채 i 의 총액을 인수한 자), 통지 (e 는 통지 사건)
     act := fun w (x, k, a, y, e) => (∃ e : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e k ∧ (∃ w' : Entity, ((«위탁회사» w w') ∧ (∃ z : Entity, ((«사채총액인수자/1» w z) ∧ (∀ u : Entity, (((u = w') ∨ (u = z)) → (∃ f : Entity, ((«통지/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f u ∧ Sym.«내용» w f k)))))))))) }
 
@@ -2774,7 +2749,7 @@ def A72.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 채권자 (x 는 채권 y 의 채권자)
     subject := fun w (x, e, y) => («채권자/1» w y)
     --| 조건: 제1항경우 (사건 a 가 제20조 제1항의 경우에 해당한다)
-    cond := fun w (x, e, y) => («제1항경우» w e)
+    cond := fun w (x, e, y) => («□경우» (.ref "L000531.A72.P1") w e)
     --| 행위: 이의 (사건 e 는 채권자 y 에 대한 이의), 주장 (사건 e 는 주장 행위)
     act := fun w (x, e, y) => (∃ f : Entity, ((«이의» w f y) ∧ («주장» w f) ∧ Sym.«행위자» w f y ∧ Sym.«상대방» w f x)) }
 
@@ -2954,7 +2929,7 @@ def A82.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 신탁업자 (x 는 담보부사채에 관한 신탁업을 하는 자)
     subject := fun w (x, y, z, d) => («신탁업자» w x)
     --| 조건: 제1항채권 (채권 y 는 제81조제1항에 따라 신탁업자 x 에게 생길 채권이다), 사채권자 (x 는 사채 y 의 사채권자), 물상담보 (x 는 물상담보(物上擔保))
-    cond := fun w (x, y, z, d) => ((«제1항채권» w y x) ∧ («사채권자/1» w z) ∧ («물상담보» w d))
+    cond := fun w (x, y, z, d) => ((«□채권» (.ref "L000531.A82.P1") w y x) ∧ («사채권자/1» w z) ∧ («물상담보» w d))
     --| 행위: 우선변제권 (x 는 채권 y 에 대하여 사채권자 z 에 우선하여 담보물로부터 변제받을 권리를 가진다)
     act := fun w (x, y, z, d) => («우선변제권» w x y z) }
 
@@ -2964,7 +2939,7 @@ def A84.N1 : NormB (Entity × Entity) :=
   { src := "L000531.A84.P1"
     kind := .permission
     --| 주체: 위탁회사 (x 는 위탁회사), 대표자 (x 는 제55조제1항에 따라 선임된 대표자), 사채총액10분의1이상사채권자 (x 는 사채총액의 10분의 1 이상에 해당하는 사채권자)
-    subject := fun w (x, y) => ((«위탁회사» w x) ∨ («대표자» w x) ∨ («사채총액10분의1이상사채권자» w x))
+    subject := fun w (x, y) => ((«위탁회사» w x) ∨ («대표자» w x) ∨ («사채총액□사채권자» (.bound .ge (.ratio (mkRat 1 10))) w x))
     --| 조건: 신탁업자 (x 는 담보부사채에 관한 신탁업을 하는 자)
     cond := fun w (x, y) => («신탁업자» w y)
     --| 행위: 담보물검사 (x 가 담보물 보관 상태를 y 에 대해 검사한다)
@@ -3065,7 +3040,7 @@ def A90.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위탁회사 (x 는 위탁회사), 이전신탁업자 (이전 신탁업자), 새신탁업자 (새로운 신탁업자)
     subject := fun w (x, a, e) => ((«위탁회사» w x) ∨ («이전신탁업자» w x) ∨ («새신탁업자» w x))
     --| 조건: 제86조경우 (a 는 제86조에 따른 신탁업무 승계 사건)
-    cond := fun w (x, a, e) => ((«제86조경우» w a) ∧ Sym.«행위자» w a x)
+    cond := fun w (x, a, e) => ((«□경우» (.ref "L000531.A86") w a) ∧ Sym.«행위자» w a x)
     --| 행위: 승계사실 (c 는 신탁업무 승계의 사실), 승계공고 (사건 e 로 x 가 신탁업무 승계 사실을 공고한다), 지체없이 (사건 a 가 사건 e 보다 지체 없이 뒤따른다)
     act := fun w (x, a, e) => (∃ c : Entity, ((«승계사실» w c) ∧ («승계공고» w e x) ∧ Sym.«대상» w e c ∧ (Sym.timely "지체 없이" "L000531.A70" w a e))) }
 
@@ -3199,7 +3174,8 @@ def A103.N1 : SanctionB :=
     --| 부과 요건: 신탁업위반 (x 가 제5조를 위반하여 신탁업을 함)
     trigger := fun w x => (∀ x : Entity, ((«신탁업위반» w x) → («벌금처분» w x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 담보부사채신탁법 · L000531.A104 · 벌금 (필수, 법원)
 def A104 : SanctionB :=
@@ -3209,7 +3185,8 @@ def A104 : SanctionB :=
     --| 부과 요건: 금융위원회명령 (c 는 이 법에 따른 금융위원회의 명령), 명령위반 (x 가 명령 c 를 위반함)
     trigger := fun w x => (∃ c : Entity, ((«금융위원회명령» w c) ∧ («명령위반» w x c)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 담보부사채신탁법 · L000531 · 과태료 (필수, 금융위원회)
 def A105.P1 : SanctionB :=

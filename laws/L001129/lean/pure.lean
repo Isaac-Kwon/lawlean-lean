@@ -38,6 +38,8 @@ opaque Pyegi1 : World → Entity → Prop
 opaque Hyeongseongo1 : World → Entity → Prop
 opaque Hoebosageon : World → Entity → Entity → Prop
 
+opaque QYongdooemokjeok : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Mokjeokseoneon : World → Entity → Prop
 
 opaque Jagyeokjeongji : World → Entity → Prop
@@ -163,8 +165,6 @@ opaque Nuseol : World → Entity → Entity → Prop
 opaque Susajaryopyogwanrija : World → Entity → Prop
 
 opaque Chwideuk : World → Entity → Entity → Prop
-
-opaque Je1hangyongdooemokjeok : World → Entity → Entity → Prop
 
 opaque Hoebobateum : World → Entity → Entity → Prop
 
@@ -329,7 +329,7 @@ def A6.N3 : NormB (Entity × Entity × Entity) :=
     kind := .prohibition
     subject := fun w (x, i, e) => (Nugudeunji w x)
     cond := fun w (x, i, e) => ((Beomjoegyeongryeokjaryo w i) ∨ (Susagyeongryeokjaryo w i))
-    act := fun w (x, i, e) => ((Chwideuk w x i) ∧ (Je1hangyongdooemokjeok w e x)) }
+    act := fun w (x, i, e) => ((Chwideuk w x i) ∧ (QYongdooemokjeok (.ref "L001129.A6.P1") w e x)) }
 
 def A6.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L001129.A6.P4"

@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010958
 open Lawlean Lawlean.Sym
 
-opaque «2주» : World → Entity → Prop
-opaque «3년이내» : World → Entity → Entity → Prop
 opaque «개별통지/1» : World → Entity → Prop
 opaque «건물표시변경등기» : World → Entity → Prop
 opaque «결의당시조합원» : World → Entity → Prop
@@ -17,7 +15,6 @@ opaque «과세정보요청문서/1» : World → Entity → Prop
 opaque «관리/1» : World → Entity → Prop
 opaque «교육기관단체» : World → Entity → Prop
 opaque «대통령령으로정하는자» : World → Entity → Prop
-opaque «등기후2년» : World → Entity → Prop
 opaque «등록/1» : World → Entity → Prop
 opaque «말소/1» : World → Entity → Prop
 opaque «발급» : World → Entity → Prop
@@ -84,6 +81,11 @@ opaque «통지기한내/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Entity → Prop
 opaque «해산/2» : World → Entity → Entity → Prop
 opaque «확인후» : World → Entity → Entity → Prop
+
+opaque «□에따른알게됨» : Quantity.Value → World → Entity → Entity → Prop
+opaque «등기후□» : Quantity.Value → World → Entity → Prop
+opaque «마지막등기후□경과» : Quantity.Value → World → Entity → Prop
+opaque «시정명령불응□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -245,8 +247,6 @@ opaque «해양수산부장관» : World → Entity → Prop
 
 opaque «통지» : World → Entity → Entity → Prop
 
-opaque «제2항에따른알게됨» : World → Entity → Entity → Prop
-
 opaque «다른사람» : World → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
@@ -334,8 +334,6 @@ def «중요사항범위».delegated : Delegated Unit :=
 opaque «신고방법» : World → Entity → Prop
 def «신고방법».delegated : Delegated Unit :=
   { src := "L010958.A16.P3", instrument := "대통령령", what := "신고 방법 및 절차" }
-
-opaque «5인이상» : World → Entity → Prop
 
 opaque «주된사무소» : World → Entity → Entity → Prop
 
@@ -489,8 +487,6 @@ opaque «결의» : World → Entity → Entity → Prop
 
 opaque «공고» : World → Entity → Prop
 
-opaque «마지막등기후5년경과» : World → Entity → Prop
-
 opaque «신고» : World → Entity → Entity → Prop
 
 opaque «영업폐지아님» : World → Entity → Prop
@@ -504,12 +500,6 @@ opaque «신고기간내등기» : World → Entity → Entity → Prop
 opaque «계속결의» : World → Entity → Entity → Prop
 
 opaque «청산종결» : World → Entity → Entity → Prop
-
-opaque «제4항불계속» : World → Entity → Prop
-
-opaque «출석조합원3분의2» : World → Entity → Prop
-
-opaque «출자좌수3분의1» : World → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Prop
 
@@ -628,8 +618,6 @@ opaque «조합원미달» : World → Entity → Prop
 opaque «출자한도초과경과» : World → Entity → Prop
 
 opaque «사업범위이탈» : World → Entity → Prop
-
-opaque «시정명령불응3회» : World → Entity → Prop
 
 opaque «상법해산사유» : World → Entity → Prop
 
@@ -784,8 +772,6 @@ opaque «무실적» : World → Entity → Entity → Prop
 opaque «지정요건» : World → Entity → Prop
 def «지정요건».delegated : Delegated Unit :=
   { src := "L010958.A27.P4", instrument := "대통령령", what := "농어업인재개발전문기관의 지정 요건 및 운영 등에 필요한 사항" }
-
-opaque «6개월이내» : World → Entity → Prop
 
 opaque «농어업경영체지원사업» : World → Entity → Prop
 
@@ -1130,7 +1116,7 @@ def A7.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 제공 (사건 e 는 정보 i 를 다른 사람에게 제공 또는 누설하는 행위)
     subject := fun w (x, i, e) => (∃ e : Entity, ((«제공» w e i) ∧ Sym.«행위자» w e x))
     --| 조건: 제2항에따른알게됨 (x 가 제2항에 따라 정보 i 를 알게 됨)
-    cond := fun w (x, i, e) => («제2항에따른알게됨» w x i)
+    cond := fun w (x, i, e) => («□에따른알게됨» (.ref "L010958.A7.P2") w x i)
     --| 행위: 다른사람 (x 는 다른 사람), 제공 (사건 e 는 정보 i 를 다른 사람에게 제공 또는 누설하는 행위)
     act := fun w (x, i, e) => (∀ y : Entity, ((«다른사람» w y) → ¬ (∃ e : Entity, ((«제공» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)))) }
 
@@ -1250,7 +1236,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농업인 (x 는 농업인 (농업ㆍ농촌 및 식품산업 기본법 제3조제2호에 따른)), 농업생산자단체 (x 는 농업생산자단체)
     subject := fun w (x, k, m) => ((«농업인» w x) ∨ («농업생산자단체» w x))
     --| 조건: 조합원 (x 는 조합 y 의 조합원), 5인이상 (x 는 5인 이상의 집합)
-    cond := fun w (x, k, m) => ((«조합원» w m k) ∧ («5인이상» w m))
+    cond := fun w (x, k, m) => ((«조합원» w m k) ∧ (Quantity.denotes w m (.bound .ge (.count 5 "인"))))
     --| 행위: 설립 (사건 e 에서 행위자가 법인 y 를 설립함), 영농조합법인 (x 는 영농조합법인 (제16조에 따라 설립된))
     act := fun w (x, k, m) => (∃ e : Entity, ((«설립» w e k) ∧ Sym.«행위자» w e x ∧ («영농조합법인» w k))) }
 
@@ -1261,7 +1247,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 어업인 (x 는 어업인 (수산업ㆍ어촌 발전 기본법 제3조제3호에 따른)), 어업생산자단체 (x 는 어업생산자단체)
     subject := fun w (x, k, m) => ((«어업인» w x) ∨ («어업생산자단체» w x))
     --| 조건: 조합원 (x 는 조합 y 의 조합원), 5인이상 (x 는 5인 이상의 집합)
-    cond := fun w (x, k, m) => ((«조합원» w m k) ∧ («5인이상» w m))
+    cond := fun w (x, k, m) => ((«조합원» w m k) ∧ (Quantity.denotes w m (.bound .ge (.count 5 "인"))))
     --| 행위: 설립 (사건 e 에서 행위자가 법인 y 를 설립함), 영어조합법인 (x 는 영어조합법인 (제16조에 따라 설립된))
     act := fun w (x, k, m) => (∃ e : Entity, ((«설립» w e k) ∧ Sym.«행위자» w e x ∧ («영어조합법인» w k))) }
 
@@ -1573,7 +1559,7 @@ def A18.N10 : NormB (Entity) :=
     --| 조건: 조직변경 (x 는 회사의 조직변경)
     cond := fun w x => («조직변경» w x)
     --| 행위: 본점등기이행 (사건 e 에서 본점 소재지 2주 내 해산등기 또는 설립등기를 함)
-    act := fun w x => (∃ e : Entity, ((«본점등기이행/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«2주» w auto9) ∧ («시한내» w e auto9))))) }
+    act := fun w x => (∃ e : Entity, ((«본점등기이행/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { weeks := 2 })) ∧ («시한내» w e auto9))))) }
 
 --| 농어업경영체 육성 및 지원에 관한 법률 · L010958.A18.P9 · 규범 N11 (declaration)
 --| 등기 전 채무에 대해 등기 후 2년까지 조합원으로서 책임
@@ -1585,7 +1571,7 @@ def A18.N11 : NormB (Entity × Entity) :=
     --| 조건: 등기후책임 (x 는 등기 전 생긴 채무 y 에 대해 등기 후 2년까지 조합원으로서 책임을 짐)
     cond := fun w (x, y) => («등기후책임» w x y)
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y) => ((«책임지속» w x y) ∧ (∃ auto10 : Entity, ((«등기후2년» w auto10) ∧ («기간» w auto10)))) }
+    act := fun w (x, y) => ((«책임지속» w x y) ∧ (∃ auto10 : Entity, ((«등기후□» (.period { years := 2 }) w auto10) ∧ («기간» w auto10)))) }
 
 --| 농어업경영체 육성 및 지원에 관한 법률 · L010958.A18_3.P1 · 규범 N1 (power)
 --| 법원행정처장은 공고할 수 있다(권한)
@@ -1595,7 +1581,7 @@ def A18_3.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («법원행정처장» w x)
     --| 조건: 마지막등기후5년경과 (x 는 마지막 등기 후 5년이 경과한 영농조합법인 또는 영어조합법인)
-    cond := fun w (x, y) => («마지막등기후5년경과» w y)
+    cond := fun w (x, y) => («마지막등기후□경과» (.period { years := 5 }) w y)
     --| 행위: 공고 (x 는 법원행정처장이 관보로 한 공고)
     act := fun w (x, y) => («공고» w y) }
 
@@ -1630,7 +1616,7 @@ def A18_3.N6 : NormB (Entity × Entity) :=
     --| 주체: 영농조합법인 (x 는 영농조합법인 (제16조에 따라 설립된))
     subject := fun w (x, e) => («영농조합법인» w x)
     --| 조건: 해산 (x 는 법인·회사의 해산)
-    cond := fun w (x, e) => (∃ t : Entity, ((«해산/2» w x t) ∧ («3년이내» w t e)))
+    cond := fun w (x, e) => (∃ t : Entity, ((«해산/2» w x t) ∧ (Quantity.span .le ({ years := 3 }) w t e)))
     --| 행위: 계속결의 (법인 x 가 총회 결의 e 로 법인을 계속하였다)
     act := fun w (x, e) => («계속결의» w x e) }
 
@@ -1922,7 +1908,7 @@ def A20_3.N2 : NormB (Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장·군수·구청장)
     subject := fun w (x, y) => («시장군수구청장» w x)
     --| 조건: 농업어업법인 (x 는 농업법인 또는 어업법인 (A2 정의)), 조합원미달 (x 영농·영어조합법인의 조합원이 5명 미만이 된 후 1년 내 5명 이상이 되지 않음), 출자한도초과경과 (x 회사법인의 비농어업인 출자지분이 출자한도를 초과한 후 1년 이상 경과), 사업범위이탈 (x 법인이 제19조의4 사업범위를 벗어난 사업을 함), 상법해산사유 (x 가 상법 제176조제1항 각 호 해산사유에 해당), 시정명령불응3회 (x 법인이 제20조의2제8항 시정명령에 3회 이상 불응)
-    cond := fun w (x, y) => ((«농업어업법인» w y) ∧ ((«조합원미달» w y) ∨ («출자한도초과경과» w y) ∨ («사업범위이탈» w y) ∨ («상법해산사유» w y) ∨ («시정명령불응3회» w y)))
+    cond := fun w (x, y) => ((«농업어업법인» w y) ∧ ((«조합원미달» w y) ∨ («출자한도초과경과» w y) ∨ («사업범위이탈» w y) ∨ («상법해산사유» w y) ∨ («시정명령불응□» (.count 3 "회") w y)))
     --| 행위: 해산청구 (x 가 y(법인)의 해산을 법원에 청구)
     act := fun w (x, y) => («해산청구» w x y) }
 
@@ -2290,7 +2276,7 @@ def A27.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 농어업인재개발전문기관 (x 는 농어업인재개발전문기관 (농어업경영체 교육·컨설팅 등을 담당하도록 지정된 전문기관)), 부정지정 (x 는 거짓이나 그 밖의 부정한 방법으로 지정받은 농어업인재개발전문기관), 지정요건미비 (x 는 농어업인재개발전문기관의 지정요건을 갖추지 못한 농어업인재개발전문기관), 무실적 (x 는 기간 i 동안 업무실적이 없는 농어업인재개발전문기관이다 (기간 i 는 1년 이상)), 정당사유 (사유 s 가 정당한 사유에 해당한다는 불확정 개념)
     cond := fun w (x, y, i, t) => (∃ s : Entity, ((«농어업인재개발전문기관» w y) ∧ (((«부정지정» w y) ∨ («지정요건미비» w y) ∨ ((«무실적» w y i) ∧ (OT.evaluative "정당한 사유" "L010958.A27.P3.I3" w s))) → ¬ (OT.evaluative "정당한 사유" "L010958.A27.P3.I3" w s))))
     --| 행위: 취소사건 (사건 e 는 개체 y 의 지정을 취소하는 행위), 업무정지명령 (사건 e 는 개체 y 에 6개월 이내 기간의 업무 정지를 명하는 행위), 6개월이내 (기간 t 가 6개월 이내이다)
-    act := fun w (x, y, i, t) => (∃ e : Entity, (((«취소사건» w e y) ∧ Sym.«행위자» w e x) ∨ (∃ e2 t : Entity, ((«업무정지명령» w e2 y) ∧ Sym.«행위자» w e2 x ∧ («6개월이내» w t) ∧ Sym.«내용» w e2 t))))
+    act := fun w (x, y, i, t) => (∃ e : Entity, (((«취소사건» w e y) ∧ Sym.«행위자» w e x) ∨ (∃ e2 t : Entity, ((«업무정지명령» w e2 y) ∧ Sym.«행위자» w e2 x ∧ (Quantity.denotes w t (.bound .le (.period { months := 6 }))) ∧ Sym.«내용» w e2 t))))
     --| 면제: 부정지정 (x 는 거짓이나 그 밖의 부정한 방법으로 지정받은 농어업인재개발전문기관), 취소사건 (사건 e 는 개체 y 의 지정을 취소하는 행위)
     exempt := fun w (x, y, i, t) => ((«부정지정» w y) → (∃ e : Entity, ((«취소사건» w e y) ∧ Sym.«행위자» w e x))) }
 
@@ -2518,7 +2504,8 @@ def A31.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a : Entity, («위반» w x a))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 농어업경영체 육성 및 지원에 관한 법률 · L010958 · 간주 «승인»
 def A18.P7 : Deeming :=

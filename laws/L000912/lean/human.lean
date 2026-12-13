@@ -7,11 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000912
 open Lawlean Lawlean.Sym
 
-opaque «15일» : World → Entity → Prop
-opaque «24시간» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «3일» : World → Entity → Prop
-opaque «5일» : World → Entity → Prop
 opaque «가석방허가/1» : World → Entity → Prop
 opaque «가족/1» : World → Entity → Prop
 opaque «강제력행사목적달성» : World → Entity → Entity → Prop
@@ -43,7 +38,6 @@ opaque «군수형자형집행사무» : World → Entity → Prop
 opaque «규율위반/3» : World → Entity → Entity → Entity → Prop
 opaque «근무» : World → Entity → Entity → Prop
 opaque «금지/1» : World → Entity → Prop
-opaque «기간1년경과» : World → Entity → Prop
 opaque «기록/1» : World → Entity → Prop
 opaque «기탁자/1» : World → Entity → Prop
 opaque «기피신청/3» : World → Entity → Entity → Entity → Prop
@@ -138,7 +132,6 @@ opaque «전자영상계호/1» : World → Entity → Prop
 opaque «전화통화» : World → Entity → Prop
 opaque «접견전화허용/1» : World → Entity → Prop
 opaque «접촉처우제한/3» : World → Entity → Entity → Entity → Prop
-opaque «제1항사유» : World → Entity → Prop
 opaque «제지불응» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제한» : World → Entity → Prop
@@ -184,6 +177,10 @@ opaque «허가/1» : World → Entity → Prop
 opaque «허가받다/3» : World → Entity → Entity → Entity → Prop
 opaque «허가신청/1» : World → Entity → Prop
 opaque «횟수제한» : World → Entity → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Prop
+opaque «기간□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -824,10 +821,6 @@ opaque «도화» : World → Entity → Prop
 
 opaque «질서» : World → Entity → Prop
 
-opaque «제26조준용» : World → Entity → Entity → Entity → Prop
-
-opaque «제44조제7항준용» : World → Entity → Entity → Entity → Prop
-
 opaque «집필용구관리사항» : World → Entity → Prop
 def «집필용구관리사항».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "집필용구의 관리, 집필의 시간·장소, 집필한 문서·도화의 외부반출 등" }
@@ -1098,10 +1091,6 @@ opaque «작업부과가능» : World → Entity → Entity → Prop
 
 opaque «형사사건수사재판» : World → Entity → Prop
 
-opaque «제73조준용» : World → Entity → Prop
-
-opaque «제74조준용» : World → Entity → Prop
-
 opaque «본인» : World → Entity → Entity → Prop
 
 opaque «사형» : World → Entity → Prop
@@ -1237,8 +1226,6 @@ def «사용절차».delegated : Delegated Unit :=
 opaque «규격사용방법» : World → Entity → Prop
 def «규격사용방법».delegated : Delegated Unit :=
   { src := "L000912.A85.P3", instrument := "국방부령", what := "보호장비의 규격 및 종류별 사용 방법" }
-
-opaque «제84조요건» : World → Entity → Entity → Prop
 
 opaque «보호장비사용» : World → Entity → Entity → Prop
 
@@ -2209,7 +2196,7 @@ def A28.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 행위: 교부 (x 가 y 를 교부함), 지체없이 (사건 a 로부터 e 까지 지체 없이)
     act := fun w (x, i, y, a, e) => (∃ e : Entity, ((«교부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ (Sym.timely "지체 없이" "L000912.A28" w a e)))
     --| 면제: 고지받음 (x 가 y 의 내용과 교부 청구절차를 고지받음), 국고귀속 (x 는 국고에 귀속됨)
-    exempt := fun w (x, i, y, a, e) => (∃ d : Entity, ((«고지받음» w y i) ∧ («기간1년경과» w d) ∧ («청구없음» w y i d) ∧ («국고귀속» w i))) }
+    exempt := fun w (x, i, y, a, e) => (∃ d : Entity, ((«고지받음» w y i) ∧ («기간□경과» (.period { years := 1 }) w d) ∧ («청구없음» w y i d) ∧ («국고귀속» w i))) }
 
 --| 군에서의 형의 집행 및 군수용자의 처우에 관한 법률 · L000912.A28.P3 · 규범 N3 (permission)
 --| 금품을 팔아 그 대가를 교부하는 수단; 제2항 본문 배제
@@ -2385,7 +2372,7 @@ def A38.N2 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w y => («사람» w y)
     --| 조건: 진료받음 (군수용자 y 가 사건 e 로 군병원·외부의료시설에서 진료를 받음)
-    cond := fun w y => (∃ e : Entity, ((«진료받음» w e y) ∧ («제1항사유» w e)))
+    cond := fun w y => (∃ e : Entity, ((«진료받음» w e y) ∧ («□사유» (.ref "L000912.A38.P1") w e)))
     --| 행위: 처우준용 (사람 y 를 군수용자에 준하여 처우한다), 군수용자 (x 는 군수형자·군미결수용자·사형확정자 등 군교정시설에 수용된 사람)
     act := fun w y => (∃ auto7 : Entity, ((«군수용자» w auto7) ∧ («처우준용» w y auto7))) }
 
@@ -3141,7 +3128,7 @@ def A66.N2 : NormB (Entity × Entity) :=
     --| 조건: 군수형자 (x 는 군수형자 (정의어)), 특별귀휴사유 (사유 i 가 x 에 대해 제2항 각 호 특별귀휴 사유에 해당함)
     cond := fun w (x, i) => ((«군수형자» w i) ∧ («특별귀휴사유» w i x))
     --| 행위: 귀휴허가 (i 는 귀휴허가 대상 귀휴), 기간 (x 는 기간 (시점에서 시점까지)), 이내 (기간 p 가 한도 n 이내이다)
-    act := fun w (x, i) => (∃ e : Entity, ((«귀휴허가» w x i) ∧ («기간» w e) ∧ (∃ auto10 : Entity, ((«5일» w auto10) ∧ («이내» w e auto10))))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«귀휴허가» w x i) ∧ («기간» w e) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { days := 5 })) ∧ («이내» w e auto10))))) }
 
 --| 군에서의 형의 집행 및 군수용자의 처우에 관한 법률 · L000912.A66.P3 · 규범 N3 (permission)
 --| 거소 제한 등 조건은 국방부령 위임 방식으로 정함
@@ -3309,7 +3296,7 @@ def A76.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제73조준용 (x 에게 L000912.A73 을 준용), 제74조준용 (x 에게 L000912.A74 을 준용)
-    act := fun w x => ((«제73조준용» w x) ∧ («제74조준용» w x)) }
+    act := fun w x => ((«□준용» (.ref "L000912.A73") w x) ∧ («□준용» (.ref "L000912.A74") w x)) }
 
 --| 군에서의 형의 집행 및 군수용자의 처우에 관한 법률 · L000912.A77.P1 · 규범 N1 (declaration)
 def A77.N1 : NormB (Entity × Entity) :=
@@ -3524,7 +3511,7 @@ def A82.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 군수용자 (x 는 군수형자·군미결수용자·사형확정자 등 군교정시설에 수용된 사람), 보호실수용 (사건 e 로 군수용자 y 를 보호실에 수용한 상태)
     cond := fun w (x, y, p) => ((«군수용자» w y) ∧ («보호실수용/1» w y))
     --| 행위: 수용기간 (기간 p 는 군수용자 y 의 보호실 수용기간), 이내 (기간 p 가 한도 n 이내이다)
-    act := fun w (x, y, p) => ((«수용기간» w p y) ∧ (∃ auto11 : Entity, ((«15일» w auto11) ∧ («이내» w p auto11))))
+    act := fun w (x, y, p) => ((«수용기간» w p y) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { days := 15 })) ∧ («이내» w p auto11))))
     --| 면제: 특별계속필요 (연장 요건 (불확정)), 연장 (소장 x 가 군수용자 y 의 보호실 수용기간을 연장함)
     exempt := fun w (x, y, p) => ((Sym.evaluative2 "특별히 계속하여 군수용자를 보호실에 수용할 필요가 있으면" "L000912.A82.P2" w x y) ∧ («연장» w x y)) }
 
@@ -3597,7 +3584,7 @@ def A83.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 수용 (사건 e 로 사람 x 를 장소 y 에 수용하는 행위)
     cond := fun w (y, e, p) => («수용» w e y)
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 이내 (기간 p 가 한도 n 이내이다)
-    act := fun w (y, e, p) => ((«기간» w p) ∧ (∃ auto12 : Entity, ((«24시간» w auto12) ∧ («이내» w p auto12))))
+    act := fun w (y, e, p) => ((«기간» w p) ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { hours := 24 })) ∧ («이내» w p auto12))))
     --| 면제: 연장 (소장 x 가 군수용자 y 의 보호실 수용기간을 연장함)
     exempt := fun w (y, e, p) => (∃ e2 : Entity, ((«연장/1» w e2) ∧ Sym.«대상» w e2 y)) }
 
@@ -3611,7 +3598,7 @@ def A83.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 연장 (소장 x 가 군수용자 y 의 보호실 수용기간을 연장함)
     cond := fun w (x, y, p) => ((«연장» w p y) ∧ («계속» w y))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, p) => ((«기간» w p) ∧ (∃ auto13 : Entity, ((«3일» w auto13) ∧ («초과» w p auto13)))) }
+    act := fun w (x, y, p) => ((«기간» w p) ∧ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { days := 3 })) ∧ («초과» w p auto13)))) }
 
 --| 군에서의 형의 집행 및 군수용자의 처우에 관한 법률 · L000912.A84.P1 · 규범 N1 (permission)
 --| 각 호는 사용 사유의 선택지
@@ -3910,7 +3897,7 @@ def A95.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, z) => («군수용자처우권한자» w x)
     --| 조건: 징벌사유 (x 는 징벌을 부과할 사유가 되는 행위), 사유발생 (사유 x 가 시점 y 에 발생함), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, y, z) => ((«징벌사유» w y) ∧ («사유발생» w y z) ∧ (∃ t : Entity, ((«기간» w t) ∧ (∃ auto15 : Entity, ((«2년» w auto15) ∧ («경과» w z t auto15))))))
+    cond := fun w (x, y, z) => ((«징벌사유» w y) ∧ («사유발생» w y z) ∧ (∃ t : Entity, ((«기간» w t) ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { years := 2 })) ∧ («경과» w z t auto15))))))
     --| 행위: 징벌부과 (x 가 군수용자 y 에게 징벌을 부과하는 사건)
     act := fun w (x, y, z) => («징벌부과» w x y) }
 
@@ -4328,7 +4315,7 @@ def A107.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 적격결정 (사건 e 에서 위원회가 대상 y 의 가석방 적격 여부를 결정함)
     cond := fun w (x, i, a) => ((«적격결정/1» w i) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i)
     --| 행위: 허가신청 (사건 e 는 x 의 가석방 허가신청 (대상 c)), 국방부장관 (x 는 국방부장관 L000912.A107.P1), 5일이내 (사건 a 로부터 사건 e 까지 5일 이내)
-    act := fun w (x, i, a) => (∃ e c : Entity, ((«허가신청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto17 : Entity, ((«국방부장관» w auto17) ∧ Sym.«상대방» w e auto17)) ∧ Sym.«내용» w e c ∧ (Sym.timely "5일 이내" "L000912.A107.P1" w a e))) }
+    act := fun w (x, i, a) => (∃ e c : Entity, ((«허가신청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto17 : Entity, ((«국방부장관» w auto17) ∧ Sym.«상대방» w e auto17)) ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 5 }) w a e))) }
 
 --| 군에서의 형의 집행 및 군수용자의 처우에 관한 법률 · L000912.A107.P2 · 규범 N2 (permission)
 --| 제1항의 신청을 가리키는 참조는 P1 의 허가신청 사건으로 해소; 적정 판단은 open_texture
@@ -4362,7 +4349,7 @@ def A109.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, a, e) => («사사건석방주체» w x)
     --| 조건: 사면석방 (x 는 사면·가석방·형의 집행면제·감형에 따른 석방), 석방서류 (x 는 석방을 명하는 서류), 서류도달 (e 는 서류 x 가 수용기관에 도달한 사건), 석방 (x 는 석방된 사람), 12시간이내 (사건 a(서류도달)에서 사건 e(석방)까지 12시간 이내)
-    cond := fun w (x, i, a, e) => ((«사면석방» w i) ∧ («석방서류» w a) ∧ («서류도달» w a x) ∧ («석방/2» w e i) ∧ Sym.«행위자» w e x ∧ (Sym.timely "12시간 이내" "L000912.A109.P1" w a e))
+    cond := fun w (x, i, a, e) => ((«사면석방» w i) ∧ («석방서류» w a) ∧ («서류도달» w a x) ∧ («석방/2» w e i) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ hours := 12 }) w a e))
     --| 행위: 석방 (x 는 석방된 사람)
     act := fun w (x, i, a, e) => (∃ e : Entity, ((«석방/2» w e i) ∧ Sym.«행위자» w e x))
     --| 면제: 석방일시지정 (서류 x 가 석방일시 e 를 지정한다), 석방 (x 는 석방된 사람)
@@ -4387,7 +4374,7 @@ def A109.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, a, e) => («사사건석방주체» w x)
     --| 조건: 권한명령석방 (x 는 권한 있는 사람의 명령에 따른 석방), 석방서류 (x 는 석방을 명하는 서류), 서류도달 (e 는 서류 x 가 수용기관에 도달한 사건), 석방 (x 는 석방된 사람), 5시간이내 (사건 a(서류도달)에서 사건 e(석방)까지 5시간 이내)
-    cond := fun w (x, i, a, e) => ((«권한명령석방» w i) ∧ («석방서류» w a) ∧ («서류도달» w a x) ∧ («석방/2» w e i) ∧ Sym.«행위자» w e x ∧ (Sym.timely "5시간 이내" "L000912.A109.P3" w a e))
+    cond := fun w (x, i, a, e) => ((«권한명령석방» w i) ∧ («석방서류» w a) ∧ («서류도달» w a x) ∧ («석방/2» w e i) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ hours := 5 }) w a e))
     --| 행위: 석방 (x 는 석방된 사람)
     act := fun w (x, i, a, e) => (∃ e : Entity, ((«석방/2» w e i) ∧ Sym.«행위자» w e x)) }
 

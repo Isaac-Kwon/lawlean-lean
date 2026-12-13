@@ -1,0 +1,78 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "한국보훈복지의료공단법제6조의사업비",
+   "owner": "def:보훈공단복지사업비",
+   "src": "L001712.A2.I6",
+   "status": "typed",
+   "stem": "□의사업비",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001337.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3조제2항제7호의재원으로서대한민국재향군인회법제4조의2에따른사업비",
+   "owner": "def:재향군인회사업비",
+   "src": "L001712.A2.I7",
+   "status": "typed",
+   "stem": "□의재원으로서□에따른사업비",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001712.A3.P2.I7"
+    },
+    {
+     "t": "ref",
+     "uid": "L000906.A4_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따른",
+   "owner": "A4_2.N3",
+   "src": "L001712.A4_2.P3",
+   "status": "typed",
+   "stem": "□에따른",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001712.A4_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제7조제3항금융기관",
+   "owner": "A18.N1",
+   "src": "L001712.A18.P1",
+   "status": "typed",
+   "stem": "□금융기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001712.A7.P3"
+    }
+   ]
+  }
+ ]
+}

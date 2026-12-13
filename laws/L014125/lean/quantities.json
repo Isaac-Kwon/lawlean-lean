@@ -1,0 +1,51 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항지정교육기관",
+   "owner": "A26.N2",
+   "src": "L014125.A26.P2",
+   "status": "typed",
+   "stem": "□지정교육기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014125.A26.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항제4호해당자",
+   "owner": "A31.N3",
+   "src": "L014125.A31.P3",
+   "status": "typed",
+   "stem": "□해당자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014125.A31.P1.I4"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "허위부정등록31",
+   "owner": "A36.P2.I5",
+   "src": "L014125",
+   "status": "index"
+  }
+ ]
+}

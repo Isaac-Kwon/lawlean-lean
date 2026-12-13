@@ -53,6 +53,9 @@ opaque «필요한경우» : World → Entity → Prop
 opaque «협의체설치/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 
+opaque «□금지» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+
 opaque «교육자주성» : World → Entity → Prop
 
 opaque «교육전문성» : World → Entity → Prop
@@ -104,8 +107,6 @@ opaque «한국대학교육협의회» : World → Entity → Prop
 opaque «한국전문대학교육협의회» : World → Entity → Prop
 
 opaque «시도지사협의체» : World → Entity → Prop
-
-opaque «10분의3초과금지» : World → Entity → Entity → Prop
 
 opaque «노력» : World → Entity → Entity → Prop
 
@@ -184,8 +185,6 @@ opaque «선거후보등록» : World → Entity → Entity → Prop
 opaque «당원» : World → Entity → Prop
 
 opaque «퇴직» : World → Entity → Prop
-
-opaque «제1항제1호사유» : World → Entity → Prop
 
 opaque «제69조제1호단서» : World → Entity → Prop
 def «제69조제1호단서».delegated : Delegated Unit :=
@@ -645,7 +644,7 @@ def A3.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 10분의3초과금지 (사건 e 에서 제2항 각 호 해당자가 y 의 10분의 3을 초과하지 않음)
-    act := fun w x => (∃ auto1 : Entity, ((«자격» w auto1) ∧ («10분의3초과금지» w x auto1))) }
+    act := fun w x => (∃ auto1 : Entity, ((«자격» w auto1) ∧ («□금지» (.bound .gt (.ratio (mkRat 3 10))) w x auto1))) }
 
 --| 국가교육위원회 설치 및 운영에 관한 법률 · L014118.A3.P4 · 규범 N6 (obligation)
 --| 다양한 사회계층으로부터 후보 추천 또는 의견 청취 노력 (국회·대통령 공통)
@@ -860,7 +859,7 @@ def A7.N2 : NormB (Entity) :=
     --| 행위: 퇴직 (x 는 그 직에서 당연히 퇴직한다)
     act := fun w x => («퇴직» w x)
     --| 면제: 제1항제1호사유 (x 가 제1항제1호(공무원결격)에 해당하게 된 경우), 제69조제1호단서
-    exempt := fun w x => ((«제1항제1호사유» w x) ∧ ¬ («제69조제1호단서» w x)) }
+    exempt := fun w x => ((«□사유» (.ref "L014118.A7.P1.I1") w x) ∧ ¬ («제69조제1호단서» w x)) }
 
 --| 국가교육위원회 설치 및 운영에 관한 법률 · L014118.A8 · 규범 N1 (obligation)
 --| 「형법」 제38조 적용 배제(에도 불구하고)는 overrides 로 처리; 'A 와 B 의 경합범' 의 B 는 d 로 표기

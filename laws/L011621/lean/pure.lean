@@ -71,6 +71,8 @@ opaque Teukhwaeochonwiwonhoewagongdong : World → Entity → Prop
 opaque Peurogeuraemunyeong1 : World → Entity → Prop
 opaque Heogasahangbyeongyeong : World → Entity → Entity → Prop
 
+opaque QJa : Quantity.Value → World → Entity → Prop
+
 opaque EochonbaljeongibonEochon : World → Entity → Prop
 
 opaque Saeop : World → Entity → Prop
@@ -673,8 +675,6 @@ opaque Jikjeopsuhaeng : World → Entity → Entity → Prop
 
 opaque Witak : World → Entity → Entity → Entity → Prop
 
-opaque Je12joje1hangja : World → Entity → Prop
-
 opaque Sogwansaeophwaldong : World → Entity → Entity → Prop
 
 opaque Witakyogeonjeolcha : World → Entity → Prop
@@ -750,8 +750,6 @@ opaque Jeomyongsayongja : World → Entity → Entity → Prop
 opaque Ihaenggangjegeumbugwajingsu : World → Entity → Entity → Prop
 
 opaque Ihaenggangjegeumaek : World → Entity → Entity → Nat
-
-opaque Je38jojunyong : World → Entity → Prop
 
 def Eochon : World → Entity → Prop :=
   fun w x => (EochonbaljeongibonEochon w x)
@@ -1376,14 +1374,14 @@ def A34.N1 : NormB (Entity × Entity × Entity) :=
     kind := .permission
     subject := fun w (x, k, y) => (Sijanggunsugucheongjang w x)
     cond := fun w (x, k, y) => ((Eochonteukhwasaeop w k) ∧ (Jikjeopsuhaeng w x k))
-    act := fun w (x, k, y) => (∃ y : Entity, ((Je12joje1hangja w y) ∧ (Witak w x k y))) }
+    act := fun w (x, k, y) => (∃ y : Entity, ((QJa (.ref "L011621.A12.P1") w y) ∧ (Witak w x k y))) }
 
 def A34.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L011621.A34.P2"
     kind := .permission
     subject := fun w (x, k, y) => (Teukhwaeochonwiwonhoe w x)
     cond := fun w (x, k, y) => (Sogwansaeophwaldong w x k)
-    act := fun w (x, k, y) => (∃ y : Entity, ((Je12joje1hangja w y) ∧ (Witak w x k y))) }
+    act := fun w (x, k, y) => (∃ y : Entity, ((QJa (.ref "L011621.A12.P1") w y) ∧ (Witak w x k y))) }
 
 def A35.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L011621.A35"

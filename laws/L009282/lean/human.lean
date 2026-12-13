@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009282
 open Lawlean Lawlean.Sym
 
-opaque «5년마다» : World → Entity → Prop
 opaque «가산금징수/1» : World → Entity → Prop
 opaque «가중» : World → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
@@ -62,7 +61,6 @@ opaque «유출차단시설설치운영자» : World → Entity → Prop
 opaque «의견청취/2» : World → Entity → Entity → Prop
 opaque «재정지원중단삭감/3» : World → Entity → Entity → Entity → Prop
 opaque «점용허가/1» : World → Entity → Prop
-opaque «제1항자료» : World → Entity → Prop
 opaque «제공받음» : World → Entity → Prop
 opaque «제외» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -84,6 +82,12 @@ opaque «하천유지용수사용» : World → Entity → Prop
 opaque «허가제한/3» : World → Entity → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «확보/1» : World → Entity → Prop
+
+opaque «□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□자료» : Quantity.Value → World → Entity → Prop
+opaque «□지역» : Quantity.Value → World → Entity → Prop
+opaque «□징수» : Quantity.Value → World → Entity → Prop
 
 opaque «수자원관리» : World → Entity → Prop
 
@@ -556,8 +560,6 @@ opaque «주민지원세부사항» : World → Entity → Prop
 def «주민지원세부사항».delegated : Delegated Unit :=
   { src := "L009282.A23.P3", instrument := "대통령령", what := "계획 수립·시행절차·세부내용·재원 배분 기준·지원대상 범위" }
 
-opaque «수도법제9조제10조» : World → Entity → Prop
-
 opaque «부동산» : World → Entity → Prop
 
 opaque «동산» : World → Entity → Prop
@@ -764,8 +766,6 @@ opaque «차입금» : World → Entity → Prop
 
 opaque «운용수익» : World → Entity → Prop
 
-opaque «제35조사업» : World → Entity → Prop
-
 opaque «예산편성사항» : World → Entity → Prop
 
 opaque «조례» : World → Entity → Prop
@@ -779,8 +779,6 @@ opaque «오염총량관리시행계획시행» : World → Entity → Entity �
 opaque «우선보조융자» : World → Entity → Entity → Prop
 
 opaque «수질개선비용» : World → Entity → Prop
-
-opaque «제23조지역» : World → Entity → Prop
 
 opaque «관할지방자치단체» : World → Entity → Entity → Prop
 
@@ -835,8 +833,6 @@ opaque «수도법적용제외» : World → Entity → Prop
 opaque «기후에너지환경부장관» : World → Entity → Prop
 
 opaque «관할지방자치단체장» : World → Entity → Entity → Prop
-
-opaque «제8항징수» : World → Entity → Prop
 
 opaque «기금설치» : World → Entity → Entity → Prop
 
@@ -1307,7 +1303,7 @@ def A4_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 수변구역 (제4조제1항에 따라 지정된 수변구역), 관리기본계획 (x 는 수변구역관리기본계획 (5년마다 수립·시행)), 중장기수변구역관리계획 (x 는 중·장기 수변구역 관리계획 항목), 수변생태벨트조성계획 (x 는 수변녹지 등 수변생태벨트 조성계획 항목), 토지매수현황계획 (x 는 수변구역의 토지매수 현황 및 계획 항목 (기후에너지환경부령 사항 포함))
     cond := fun w (x, p, e, k) => (∃ q1 q2 q3 s : Entity, ((«수변구역» w s) ∧ («지정» w s) ∧ («관리기본계획» w p) ∧ («중장기수변구역관리계획» w q1) ∧ («수변생태벨트조성계획» w q2) ∧ («토지매수현황계획» w q3)))
     --| 행위: 수변구역관리기본계획수립 (x 가 관리기본계획 p 를 수립·시행하는 사건 e 의 술어 (e 는 사건, x 는 기후에너지환경부장관)), 낙동강수계관리위원회심의 (e 가 위원회 k 의 심의를 거치는 사건)
-    act := fun w (x, p, e, k) => (∃ e : Entity, ((«수변구역관리기본계획수립» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (∃ k : Entity, ((«낙동강수계관리위원회심의» w k e) ∧ («5년마다» w e))))) }
+    act := fun w (x, p, e, k) => (∃ e : Entity, ((«수변구역관리기본계획수립» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (∃ k : Entity, ((«낙동강수계관리위원회심의» w k e) ∧ («□마다» (.period { years := 5 }) w e))))) }
 
 --| 낙동강수계 물관리 및 주민지원 등에 관한 법률 · L009282.A4_3.P1 · 규범 N1 (obligation)
 --| 시행계획 포함 사항 각 호는 P1.I1~I4 로 연결; 호별 내용은 조건 c 로 표시
@@ -1790,7 +1786,7 @@ def A23.N4 : NormB (Entity) :=
     --| 조건: 주민지원사업 (주민지원사업)
     cond := fun w x => («주민지원사업» w x)
     --| 행위: 적용 (x 에 대하여 법 y 가 적용된다), 수도법제9조제10조
-    act := fun w x => ¬ (∃ auto8 : Entity, ((«수도법제9조제10조» w auto8) ∧ («적용» w auto8 x))) }
+    act := fun w x => ¬ (∃ auto8 : Entity, ((«□□» (.ref "L001818.A9") (.ref "L001818.A10") w auto8) ∧ («적용» w auto8 x))) }
 
 --| 낙동강수계 물관리 및 주민지원 등에 관한 법률 · L009282.A23_2.P1 · 규범 N1 (prohibition)
 --| 동의는 시장ㆍ군수ㆍ구청장의 동의(동의없음 술어의 반대 조건)
@@ -1875,7 +1871,7 @@ def A23_3.N3 : NormB (Entity × Entity) :=
     --| 주체: 낙동강수계관리위원회 (x 는 제37조에 따른 낙동강수계관리위원회), 시장군수구청장 (x 는 시장·군수(광역시의 군수 포함) 또는 구청장)
     subject := fun w (x, i) => ((«낙동강수계관리위원회» w x) ∨ («시장군수구청장» w x))
     --| 조건: -
-    cond := fun w (x, i) => ((«주민지원사업업무» w i) ∧ («제공받음» w i) ∧ («제1항자료» w i))
+    cond := fun w (x, i) => ((«주민지원사업업무» w i) ∧ («제공받음» w i) ∧ («□자료» (.ref "L009282.A23_3.P1") w i))
     --| 행위: 처리 (x 가 y 를 처리한다)
     act := fun w (x, i) => («처리» w x i) }
 
@@ -2065,7 +2061,7 @@ def A31.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, r, y, c) => («국가» w x)
     --| 조건: 제23조지역 (x 는 제23조제1항제1호, 제2호 또는 제3호에 해당하는 지역), 관할지방자치단체 (y 는 지역 x 를 관할하는 지방자치단체), 수질개선비용 (x 는 수질개선사업에 필요한 비용)
-    cond := fun w (x, r, y, c) => ((«제23조지역» w r) ∧ («관할지방자치단체» w y r) ∧ («수질개선비용» w c))
+    cond := fun w (x, r, y, c) => ((«□지역» (.ref "L009282.A23") w r) ∧ («관할지방자치단체» w y r) ∧ («수질개선비용» w c))
     --| 행위: 우선보조융자 (c 는 지역 r 을 관할하는 지방자치단체에 대해 다른 지역에 우선하여 보조ㆍ융자ㆍ지원되는 수질개선사업 비용)
     act := fun w (x, r, y, c) => (∃ e : Entity, ((«우선보조융자» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c)) }
 
@@ -2173,7 +2169,7 @@ def A32.N10 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, i) => («기후에너지환경부장관» w x)
     --| 조건: 제8항징수 (제8항에 따른 징수 (체납 물이용부담금 징수))
-    cond := fun w (x, i) => («제8항징수» w i)
+    cond := fun w (x, i) => («□징수» (.ref "L009282.A32.P8") w i)
     --| 행위: 납부 (사건 e 로 대상 x 를 기금에 납부), 기금 (x 는 낙동강수계 물관리기금 (L009282.A8.P1))
     act := fun w (x, i) => (∃ e : Entity, ((«납부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto15 : Entity, ((«기금» w auto15) ∧ Sym.«상대방» w e auto15)))) }
 
@@ -2601,7 +2597,8 @@ def A44.P1.I3 : SanctionB :=
     --| 부과 요건: 조업정지폐쇄명령 (명령 m 은 제12조제8항(제18조제6항 준용 포함)에 따른 조업정지ㆍ폐쇄명령이고 x 가 그 명령의 상대방), 명령위반 (x 가 명령 m 을 이행하지 아니함)
     trigger := fun w x => (∃ m : Entity, ((«조업정지폐쇄명령» w m x) ∧ («명령위반» w x m)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 낙동강수계 물관리 및 주민지원 등에 관한 법률 · L009282.A44.P2.I1 · 형벌 (필수, 법원)
 def A44.P2.I1 : SanctionB :=
@@ -2611,7 +2608,8 @@ def A44.P2.I1 : SanctionB :=
     --| 부과 요건: 설치개선명령위반 (x 가 제18조제5항에 따른 설치ㆍ개선명령을 이행하지 아니함)
     trigger := fun w x => («설치개선명령위반» w x x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 낙동강수계 물관리 및 주민지원 등에 관한 법률 · L009282.A44.P2.I3 · 형벌 (필수, 법원)
 def A44.P2.I3 : SanctionB :=
@@ -2621,7 +2619,8 @@ def A44.P2.I3 : SanctionB :=
     --| 부과 요건: 개선명령등위반 (x 가 제20조제3항에 따른 시설의 개선명령 등을 이행하지 아니함)
     trigger := fun w x => («개선명령등위반» w x x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 낙동강수계 물관리 및 주민지원 등에 관한 법률 · L009282 · 간주 «수도법 제7조에 따라 지정ㆍ공고된 것»
 def A7.P5 : Deeming :=

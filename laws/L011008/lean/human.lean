@@ -37,6 +37,9 @@ opaque «추진/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «확산» : World → Entity → Prop
 
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «계획기간□» : Quantity.Value → World → Entity → Prop
+
 opaque «식생활인식증진필요» : World → Entity → Prop
 
 opaque «식생활개선» : World → Entity → Prop
@@ -224,8 +227,6 @@ opaque «시군구계획시행» : World → Entity → Entity → Prop
 opaque «위원회심의» : World → Entity → Entity → Prop
 
 opaque «계획변경» : World → Entity → Entity → Prop
-
-opaque «계획기간5년» : World → Entity → Prop
 
 opaque «대통령» : World → Entity → Prop
 
@@ -744,7 +745,7 @@ def A16.N1 : NormB (Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, c) => («시도지사» w x)
     --| 조건: 기본계획 (x 는 식생활 교육 기본계획), 계획기간5년 (계획 c 가 5년마다 수립되는 주기)
-    cond := fun w (x, c) => (∃ b : Entity, ((«기본계획» w b) ∧ («계획기간5년» w c)))
+    cond := fun w (x, c) => (∃ b : Entity, ((«기본계획» w b) ∧ («계획기간□» (.period { years := 5 }) w c)))
     --| 행위: 시도계획수립 (사건 e 로 x 가 시ㆍ도계획 c 를 수립함), 시도계획 (x 는 시ㆍ도 식생활 교육 계획)
     act := fun w (x, c) => (∃ e : Entity, ((«시도계획수립» w e x) ∧ Sym.«대상» w e c ∧ («시도계획» w c))) }
 
@@ -756,7 +757,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, d, c) => («시장군수구청장» w x)
     --| 조건: 시도계획 (x 는 시ㆍ도 식생활 교육 계획), 계획기간5년 (계획 c 가 5년마다 수립되는 주기)
-    cond := fun w (x, d, c) => ((«시도계획» w d) ∧ («계획기간5년» w c))
+    cond := fun w (x, d, c) => ((«시도계획» w d) ∧ («계획기간□» (.period { years := 5 }) w c))
     --| 행위: 시군구계획수립 (사건 e 로 x 가 시ㆍ군ㆍ구계획 c 를 수립함), 시군구계획 (x 는 시ㆍ군ㆍ구 식생활 교육 계획)
     act := fun w (x, d, c) => (∃ e : Entity, ((«시군구계획수립» w e x) ∧ Sym.«대상» w e c ∧ («시군구계획» w c))) }
 
@@ -795,7 +796,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 추진성과 (x 는 식생활 교육의 추진성과)
     cond := fun w (x, k, c) => («추진성과» w k)
     --| 행위: 평가 (c 는 사건 k 로 행해진 식생활 교육 추진성과의 평가), 5년마다 (5년마다)
-    act := fun w (x, k, c) => (∃ e : Entity, ((«평가» w e k) ∧ Sym.«행위자» w e x ∧ (OT.evaluative "5년마다" "L011008.A17.P1" w e))) }
+    act := fun w (x, k, c) => (∃ e : Entity, ((«평가» w e k) ∧ Sym.«행위자» w e x ∧ («□마다» (.period { years := 5 }) w e))) }
 
 --| 식생활교육지원법 · L011008.A17.P1 · 규범 N2 (obligation)
 --| N1 과 병렬, 같은 평가 결과

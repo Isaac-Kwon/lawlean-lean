@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009557
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «각급학교» : World → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
 opaque «고급인력확보» : World → Entity → Prop
@@ -74,6 +73,8 @@ opaque «협조» : World → Entity → Prop
 opaque «홍보/3» : World → Entity → Entity → Entity → Prop
 opaque «회수» : World → Entity → Prop
 
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «중소기업기본법중소기업» : World → Entity → Prop
@@ -131,8 +132,6 @@ opaque «시행» : World → Entity → Entity → Prop
 opaque «통보» : World → Entity → Entity → Prop
 
 opaque «연도» : World → Entity → Prop
-
-opaque «5년마다» : World → Entity → Prop
 
 opaque «매년» : World → Entity → Prop
 
@@ -842,7 +841,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c, a) => True
     --| 행위: 수립 (c 는 주체 x 가 수립하는 기본계획·시행계획), 중소기업인력지원기본계획 (x 는 중소기업 인력지원 기본계획), 5년마다 (사건 a 가 5년 주기로 반복됨)
-    act := fun w (x, c, a) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («중소기업인력지원기본계획» w c) ∧ («관계중앙행정기관장의의견청취» w e) ∧ («5년마다» w a))) }
+    act := fun w (x, c, a) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («중소기업인력지원기본계획» w c) ∧ («관계중앙행정기관장의의견청취» w e) ∧ («□마다» (.period { years := 5 }) w a))) }
 
 --| 중소기업 인력지원 특별법 · L009557.A5.P2 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity × Entity) :=
@@ -1284,7 +1283,7 @@ def A18_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지정일 (시점 y 가 지정 x 를 받은 날)
     cond := fun w (x, d, t) => (∃ d : Entity, («지정일» w x d))
     --| 행위: 유효기간 (기간 y 가 지정 x 의 유효기간), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, d, t) => (∃ t : Entity, ((«유효기간» w x t) ∧ («기간» w t) ∧ (∃ auto10 : Entity, ((«3년» w auto10) ∧ («기간길이» w t auto10))))) }
+    act := fun w (x, d, t) => (∃ t : Entity, ((«유효기간» w x t) ∧ («기간» w t) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 3 })) ∧ («기간길이» w t auto10))))) }
 
 --| 중소기업 인력지원 특별법 · L009557.A18_3.P1 · 규범 N1 (power)
 --| 제1호·제2호 해당 시 취소하여야 하는 의무 부분은 alt 로 표현, 제3호는 재량
@@ -1323,7 +1322,7 @@ def A18_3.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 취소 (x 는 취소의 의사표시)
     cond := fun w (x, i, k, t) => ((«취소/2» w x i) ∧ («취소일» w k i))
     --| 행위: 지정 (y 는 사건 e 에서 개체 x 가 지정하는 인재육성형 중소기업 (행위자=지정권자))
-    act := fun w (x, i, k, t) => (¬ («지정» w x i) ∧ (∃ auto11 : Entity, ((«3년» w auto11) ∧ («기간내» w t k auto11)))) }
+    act := fun w (x, i, k, t) => (¬ («지정» w x i) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { years := 3 })) ∧ («기간내» w t k auto11)))) }
 
 --| 중소기업 인력지원 특별법 · L009557.A19.P1.I1 · 규범 N1 (permission)
 --| N1~N5는 인력고도화계획의 내용 목록; 각 호는 독립 가능한 허용 사업

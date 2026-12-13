@@ -937,7 +937,8 @@ def A21.P1 : SanctionB :=
     --| 부과 요건: 신고미이행 (x 가 제11조제1항에 따른 신고를 하지 아니함 (y 는 유료화장실))
     trigger := fun w x => (∃ y : Entity, («신고미이행» w x y))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 공중화장실 등에 관한 법률 · L009625.A21.P2.I1 · 과태료 (필수, 시장군수구청장)
 def A21.P2.I1 : SanctionB :=
@@ -947,7 +948,8 @@ def A21.P2.I1 : SanctionB :=
     --| 부과 요건: 설치명령불이행 (x 가 제6조 또는 제10조제1항에 따른 설치 명령에 따르지 아니함)
     trigger := fun w x => (∃ y : Entity, («설치명령불이행» w x y))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 공중화장실 등에 관한 법률 · L009625.A21.P2.I2 · 과태료 (필수, 시장군수구청장)
 def A21.P2.I2 : SanctionB :=
@@ -957,7 +959,8 @@ def A21.P2.I2 : SanctionB :=
     --| 부과 요건: 표지설치기준위반 (x 가 제11조제4항 표지 부착 의무 또는 제11조제5항 설치·관리 기준을 위반함)
     trigger := fun w x => (∃ y : Entity, («표지설치기준위반» w x y))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 공중화장실 등에 관한 법률 · L009625.A21.P2.I3 · 과태료 (필수, 시장군수구청장)
 def A21.P2.I3 : SanctionB :=
@@ -967,7 +970,8 @@ def A21.P2.I3 : SanctionB :=
     --| 부과 요건: 명령이행불이행 (x 가 제13조에 따른 명령을 이행하지 아니함)
     trigger := fun w x => (∃ y : Entity, («명령이행불이행» w x y))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 공중화장실 등에 관한 법률 · L009625.A21.P2.I4 · 과태료 (필수, 시장군수구청장)
 def A21.P2.I4 : SanctionB :=
@@ -977,7 +981,8 @@ def A21.P2.I4 : SanctionB :=
     --| 부과 요건: 보고요구불응 (x 가 제19조에 따른 보고 등의 요구에 따르지 아니함)
     trigger := fun w x => (∃ y : Entity, («보고요구불응» w x y))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 공중화장실 등에 관한 법률 · L009625.A21.P3 · 과태료 (필수, 시장군수구청장)
 def A21.P3 : SanctionB :=
@@ -987,6 +992,7 @@ def A21.P3 : SanctionB :=
     --| 부과 요건: 금지행위위반 (x 가 제14조의 금지행위를 함)
     trigger := fun w x => (∃ y : Entity, («금지행위위반» w x y))
     capOk := fun w x m => (True → m ≤ 500000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 500000)))] }
 
 end Lawlean.Sym.L009625

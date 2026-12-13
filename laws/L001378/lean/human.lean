@@ -58,6 +58,10 @@ opaque «협조요청/1» : World → Entity → Prop
 opaque «회의록작성/2» : World → Entity → Entity → Prop
 opaque «휴회선포/1» : World → Entity → Prop
 
+opaque «□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «민주평화통일자문회의» : World → Entity → Prop
@@ -200,8 +204,6 @@ opaque «경합범» : World → Entity → Prop
 
 opaque «벌금형» : World → Entity → Prop
 
-opaque «제10조의2제6호죄» : World → Entity → Prop
-
 opaque «다른죄» : World → Entity → Prop
 
 opaque «경합» : World → Entity → Entity → Prop
@@ -277,10 +279,6 @@ opaque «구성» : World → Entity → Entity → Prop
 opaque «상임위원» : World → Entity → Prop
 
 opaque «개회» : World → Entity → Prop
-
-opaque «주기1년1회이상» : World → Entity → Prop
-
-opaque «300명이상500명이하» : World → Entity → Prop
 
 opaque «대통령령정바에따름» : World → Entity → Prop
 def «대통령령정바에따름».delegated : Delegated Unit :=
@@ -719,7 +717,7 @@ def A10_3.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, f, c, d) => («법원» w x)
     --| 조건: 벌금형 (x 는 벌금형(벌금을 과하는 형)), 제10조의2제6호죄 (x 는 제10조의2제6호의 죄), 다른죄 (x 는 제10조의2제6호의 죄와 다른 죄), 경합 (a 와 b 는 경합범 관계)
-    cond := fun w (x, f, c, d) => ((«벌금형» w f) ∧ («제10조의2제6호죄» w c) ∧ («다른죄» w d) ∧ («경합» w c d) ∧ («선고» w x f))
+    cond := fun w (x, f, c, d) => ((«벌금형» w f) ∧ («□죄» (.ref "L001378.A10_2.I6") w c) ∧ («다른죄» w d) ∧ («경합» w c d) ∧ («선고» w x f))
     --| 행위: 분리선고 (사건 e 에서 벌금형 f 를 죄 c 별로 분리하여 선고함)
     act := fun w (x, f, c, d) => (∃ e : Entity, ((«분리선고» w e f c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f))
     --| 면제: -
@@ -846,7 +844,7 @@ def A18.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w c => True
     --| 행위: 300명이상500명이하 (x 는 300명 이상 500명 이하의 인원수), 구성 (사건 e 로 개체 y 로 구성함)
-    act := fun w c => (∃ n : Entity, ((«300명이상500명이하» w n) ∧ («구성» w c n))) }
+    act := fun w c => (∃ n : Entity, ((«□□» (.bound .ge (.count 300 "명")) (.bound .le (.count 500 "명")) w n) ∧ («구성» w c n))) }
 
 --| 민주평화통일자문회의법 · L001378.A18.P3 · 규범 N3 (constitutive)
 def A18.N3 : NormB (Entity × Entity) :=
@@ -868,7 +866,7 @@ def A18.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w c => True
     --| 행위: 개회 (e 는 상임위원회의 개회 사건), 주기1년1회이상 (e 는 1년에 한 번 이상 반복되는 사건 (빈도 조건))
-    act := fun w c => (∃ e : Entity, ((«개회» w e) ∧ Sym.«행위자» w e c ∧ (∃ f : Entity, ((«주기1년1회이상» w f) ∧ Sym.«행위자» w f c)))) }
+    act := fun w c => (∃ e : Entity, ((«개회» w e) ∧ Sym.«행위자» w e c ∧ (∃ f : Entity, ((«주기□» (.bound .ge (.freq 1 { years := 1 })) w f) ∧ Sym.«행위자» w f c)))) }
 
 --| 민주평화통일자문회의법 · L001378.A18.P5 · 규범 N5 (permission)
 def A18.N5 : NormB (Entity) :=

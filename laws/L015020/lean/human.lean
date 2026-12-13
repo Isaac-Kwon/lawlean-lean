@@ -33,6 +33,8 @@ opaque «표시» : World → Entity → Prop
 opaque «피고인/1» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 
+opaque «□기준» : Quantity.Value → World → Entity → Prop
+
 opaque «중대성고려» : World → Entity → Prop
 
 opaque «특례목적» : World → Entity → Prop
@@ -180,8 +182,6 @@ opaque «사무분담의결» : World → Entity → Prop
 opaque «대법원예규» : World → Entity → Prop
 
 opaque «구성필요사항» : World → Entity → Prop
-
-opaque «제1항기준» : World → Entity → Prop
 
 opaque «마련시점» : World → Entity → Entity → Prop
 
@@ -450,9 +450,9 @@ def A8.N2 : NormB (Entity) :=
     --| 주체: 사무분담위원회 (x 는 해당 법원의 사무분담위원회)
     subject := fun w x => («사무분담위원회» w x)
     --| 조건: 제1항기준 (x 는 제1항의 기준)
-    cond := fun w x => («제1항기준» w x)
+    cond := fun w x => («□기준» (.ref "L015020.A8.P1") w x)
     --| 행위: 사무분담 (x 는 사무 분담), 1주내 (1주 내에)
-    act := fun w x => (∃ e : Entity, ((«사무분담» w e) ∧ Sym.«행위자» w e x ∧ (Sym.timely "1주 내에" "L015020.A8.P2" w e x))) }
+    act := fun w x => (∃ e : Entity, ((«사무분담» w e) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ weeks := 1 }) w e x))) }
 
 --| 내란ㆍ외환ㆍ반란 범죄 등의 형사절차에 관한 특례법 · L015020.A8.P2 · 규범 N3 (obligation)
 --| 병렬 2/2 의 보고와 의결을 한 조건-행위 쌍으로 묶음

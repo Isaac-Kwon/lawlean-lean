@@ -1,0 +1,31 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "3월말까지",
+   "owner": "A10.N1",
+   "src": "L001000.A10",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 0,
+      "month": 3,
+      "t": "day"
+     }
+    }
+   ]
+  }
+ ]
+}

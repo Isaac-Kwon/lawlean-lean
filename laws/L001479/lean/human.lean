@@ -18,7 +18,6 @@ opaque «남은기간/1» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «대항불가» : World → Entity → Entity → Prop
 opaque «두다» : World → Entity → Entity → Prop
-opaque «매년1회» : World → Entity → Prop
 opaque «명의/1» : World → Entity → Prop
 opaque «변경등기/1» : World → Entity → Prop
 opaque «변경등기함/1» : World → Entity → Prop
@@ -88,6 +87,18 @@ opaque «회계감사실시/3» : World → Entity → Entity → Entity → Pro
 opaque «회비/1» : World → Entity → Prop
 opaque «회비금액» : World → Entity → Entity → Prop
 opaque «회원대장작성관련» : World → Entity → Prop
+
+opaque «□대상» : Quantity.Value → World → Entity → Prop
+opaque «□선거» : Quantity.Value → World → Entity → Prop
+opaque «□절차» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «□회원» : Quantity.Value → World → Entity → Prop
+opaque «개회일□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «수입금액□» : Quantity.Value → World → Entity → Prop
+opaque «요구일□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «재적정원□동의» : Quantity.Value → World → Entity → Entity → Prop
+opaque «정원□결원» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -269,8 +280,6 @@ opaque «선거권보유» : World → Entity → Entity → Prop
 
 opaque «피선거권보유» : World → Entity → Entity → Prop
 
-opaque «제22조선거» : World → Entity → Prop
-
 opaque «조합» : World → Entity → Prop
 
 opaque «상공회의소운영참여» : World → Entity → Entity → Prop
@@ -287,8 +296,6 @@ def «정관회비규정».delegated : Delegated Unit :=
 
 opaque «중소기업협동조합가입회원» : World → Entity → Prop
 
-opaque «제10조제3항회원» : World → Entity → Prop
-
 opaque «회비감면» : World → Entity → Entity → Prop
 def «회비감면».delegated : Delegated Unit :=
   { src := "L001479.A14.P3", instrument := "대통령령", what := "회비의 일부 감면 기준 및 방법" }
@@ -298,8 +305,6 @@ opaque «사망» : World → Entity → Prop
 opaque «탈퇴의사알림» : World → Entity → Entity → Prop
 
 opaque «탈퇴» : World → Entity → Entity → Prop
-
-opaque «제10조제3항대상» : World → Entity → Prop
 
 opaque «자격상실» : World → Entity → Prop
 
@@ -340,8 +345,6 @@ opaque «도용» : World → Entity → Entity → Prop
 opaque «준회원» : World → Entity → Prop
 
 opaque «임시의원총회» : World → Entity → Prop
-
-opaque «재적정원3분의1동의» : World → Entity → Entity → Prop
 
 opaque «소집» : World → Entity → Entity → Prop
 
@@ -411,8 +414,6 @@ opaque «해임사유통지» : World → Entity → Entity → Prop
 
 opaque «의견진술기회» : World → Entity → Entity → Prop
 
-opaque «개회일10일전» : World → Entity → Entity → Prop
-
 opaque «대항불능» : World → Entity → Entity → Prop
 
 opaque «의원임기» : World → Entity → Entity → Prop
@@ -470,8 +471,6 @@ opaque «연임» : World → Entity → Entity → Prop
 opaque «정관으로정함» : World → Entity → Entity → Prop
 
 opaque «관할구역청소재» : World → Entity → Prop
-
-opaque «3년» : World → Entity → Prop
 
 opaque «남은기간» : World → Entity → Entity → Prop
 
@@ -532,10 +531,6 @@ opaque «합병절차진행» : World → Entity → Entity → Prop
 opaque «합병등기» : World → Entity → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Prop
-
-opaque «제6조절차» : World → Entity → Prop
-
-opaque «제8조절차» : World → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -663,13 +658,9 @@ def «특별의원수».delegated : Delegated Unit :=
 
 opaque «대의원정원» : World → Entity → Prop
 
-opaque «기간3년» : World → Entity → Prop
-
 opaque «보궐의원» : World → Entity → Prop
 
 opaque «대의원» : World → Entity → Prop
-
-opaque «준용제28조» : World → Entity → Prop
 
 opaque «정리» : World → Entity → Entity → Prop
 
@@ -737,8 +728,6 @@ opaque «주식» : World → Entity → Entity → Prop
 
 opaque «직전회계연도수입» : World → Entity → Prop
 
-opaque «수입금액10억이상» : World → Entity → Prop
-
 opaque «회계감사» : World → Entity → Entity → Prop
 
 opaque «감사인» : World → Entity → Prop
@@ -766,8 +755,6 @@ opaque «요구일» : World → Entity → Entity → Prop
 opaque «재신임미의결» : World → Entity → Entity → Prop
 
 opaque «면직» : World → Entity → Entity → Prop
-
-opaque «기간15일이내» : World → Entity → Entity → Prop
 
 opaque «재신임결의» : World → Entity → Entity → Prop
 
@@ -1079,7 +1066,7 @@ def A8.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 설립등기사항 (y 는 x 의 설립등기사항이다), 변경사항 (y 는 x 의 설립등기사항 중 변경된 것이다)
     cond := fun w (x, p, a) => ((«설립등기사항» w p x) ∧ («변경사항» w p x))
     --| 행위: 변경등기함 (x 가 사항 y 에 대해 변경등기를 한다), 3주이내 (사건 e 가 사건 a 로부터 3주 이내에 일어난다)
-    act := fun w (x, p, a) => (∃ e : Entity, ((«변경등기함/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (Sym.evaluative2 "3주 이내에" "L001479.A8.P3" w e a))) }
+    act := fun w (x, p, a) => (∃ e : Entity, ((«변경등기함/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (Quantity.span .le ({ weeks := 3 }) w e a))) }
 
 --| 상공회의소법 · L001479.A9 · 규범 N1 (declaration)
 --| 해산 사유 열거: 의원총회의결, 파산, 합병, 정관해산사유발생 중 하나
@@ -1135,7 +1122,7 @@ def A10.N4 : NormB (Entity) :=
     --| 주체: 대상기준
     subject := fun w x => («대상기준» w x)
     --| 조건: 경제상황 (물가상승률 및 그 밖의 경제상황), 3년주기 (3년 주기 기한)
-    cond := fun w x => ((OT.evaluative "물가상승률과 그 밖의 경제상황" "L001479.A10.P4" w x) ∧ (OT.evaluative "3년마다" "L001479.A10.P4" w x))
+    cond := fun w x => ((OT.evaluative "물가상승률과 그 밖의 경제상황" "L001479.A10.P4" w x) ∧ («□주기» (.period { years := 3 }) w x))
     --| 행위: -
     act := fun w x => («조정» w x) }
 
@@ -1235,7 +1222,7 @@ def A13.N2 : NormB (Entity × Entity) :=
     --| 주체: 회원 (x 는 상공회의소의 회원이다), 특별회원 (x 는 상공회의소의 특별회원)
     subject := fun w (x, i) => ((«회원» w x) ∨ («특별회원» w x))
     --| 조건: 정관정함 (x 를 정관(y)으로 정한다 (위임 대상 정관)), 제22조선거 (제22조에 따른 의원 및 특별의원 선출 방식 충족)
-    cond := fun w (x, i) => ((«정관정함/1» w i) ∧ («제22조선거» w i))
+    cond := fun w (x, i) => ((«정관정함/1» w i) ∧ («□선거» (.ref "L001479.A22") w i))
     --| 행위: 선거권보유 (x 가 의원 또는 특별의원 선거에 대한 선거권을 가짐 (i 는 의원·특별의원 직)), 피선거권보유 (x 가 의원 또는 특별의원 선거에 대한 피선거권을 가짐)
     act := fun w (x, i) => ((«선거권보유» w x i) ∧ («피선거권보유» w x i)) }
 
@@ -1271,7 +1258,7 @@ def A14.N3 : NormB (Entity × Entity) :=
     --| 주체: 상공회의소 (x 는 상공회의소)
     subject := fun w (x, i) => («상공회의소» w x)
     --| 조건: 중소기업협동조합가입회원, 제10조제3항회원
-    cond := fun w (x, i) => ((«중소기업협동조합가입회원» w x) ∧ («제10조제3항회원» w x))
+    cond := fun w (x, i) => ((«중소기업협동조합가입회원» w x) ∧ («□회원» (.ref "L001479.A10.P3") w x))
     --| 행위: 회비감면
     act := fun w (x, i) => (∃ e : Entity, ((«회비감면» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1283,11 +1270,11 @@ def A15.N1 : NormB (Entity × Entity) :=
     --| 주체: 회원 (x 는 상공회의소의 회원이다), 특별회원 (x 는 상공회의소의 특별회원)
     subject := fun w (x, e) => ((«회원» w x) ∨ («특별회원» w x))
     --| 조건: 제10조제3항대상 (x 는 제10조제3항에 따른 회원)
-    cond := fun w (x, e) => ¬ («제10조제3항대상» w x)
+    cond := fun w (x, e) => ¬ («□대상» (.ref "L001479.A10.P3") w x)
     --| 행위: 탈퇴의사알림 (e 는 개체 x 가 상공회의소에 탈퇴 의사를 알리는 사건), 상공회의소 (x 는 상공회의소)
     act := fun w (x, e) => (∃ e : Entity, ((«탈퇴의사알림/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«상공회의소» w auto16) ∧ Sym.«상대방» w e auto16)) ∧ (∃ auto17 : Entity, ((«탈퇴의사» w auto17) ∧ Sym.«내용» w e auto17))))
     --| 면제: 제10조제3항대상 (x 는 제10조제3항에 따른 회원)
-    exempt := fun w (x, e) => («제10조제3항대상» w x) }
+    exempt := fun w (x, e) => («□대상» (.ref "L001479.A10.P3") w x) }
 
 --| 상공회의소법 · L001479.A15.P2 · 규범 N2 (constitutive)
 --| 당연탈퇴: 각 호 사유 발생 시 자동 효과
@@ -1421,7 +1408,7 @@ def A18.N3 : NormB (Entity × Entity) :=
     --| 조건: 의원총회 (x 는 의원총회)
     cond := fun w (g, t) => («의원총회» w g)
     --| 행위: 정관시기
-    act := fun w (g, t) => ((«정관시기» w g t) ∧ («매년1회» w g)) }
+    act := fun w (g, t) => ((«정관시기» w g t) ∧ (Quantity.denotes w g (.freq 1 { years := 1 }))) }
 
 --| 상공회의소법 · L001479.A18.P4 · 규범 N4 (declaration)
 def A18.N4 : NormB (Entity × Entity × Entity) :=
@@ -1430,7 +1417,7 @@ def A18.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 임시의원총회 (x 는 임시 의원총회)
     subject := fun w (g, x, e) => («임시의원총회» w g)
     --| 조건: 회장 (x 는 회장 직위), 재적정원3분의1동의 (사건 e 에서 의원 및 특별의원이 재적정원 3분의 1 이상의 동의를 받음 (x 는 요구 주체))
-    cond := fun w (g, x, e) => ((∃ r : Entity, ((«회장» w r) ∧ («필요인정» w r g))) ∨ («재적정원3분의1동의» w e g))
+    cond := fun w (g, x, e) => ((∃ r : Entity, ((«회장» w r) ∧ («필요인정» w r g))) ∨ («재적정원□동의» (.ratio (mkRat 1 3)) w e g))
     --| 행위: 소집 (사건 e 로 x 가 의원총회 y 를 소집함), 회장 (x 는 회장 직위)
     act := fun w (g, x, e) => (∃ e : Entity, ((«소집/3» w e x g) ∧ («회장» w x))) }
 
@@ -1441,7 +1428,7 @@ def A18.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 의원총회 (x 는 의원총회)
     subject := fun w (g, y, e, a) => («의원총회» w g)
     --| 조건: 요구 (사건 e 가 자료 제출 요구인 것), 소집 (사건 e 로 x 가 의원총회 y 를 소집함), 회장 (x 는 회장 직위), 정당한사유 (정당한 사유), 요구일15일이내 (사건 a 로부터 사건 e 까지 15일 이내)
-    cond := fun w (g, y, e, a) => ((«요구/3» w a y g) ∧ ¬ (∃ auto19 : Entity, ((«회장» w auto19) ∧ («소집» w auto19 g))) ∧ (OT.evaluative "정당한 사유" "L001479.A11.P2" w e) ∧ (Sym.timely "그 요구가 있은 날부터 15일 이내" "L001479.A18.P4" w a e))
+    cond := fun w (g, y, e, a) => ((«요구/3» w a y g) ∧ ¬ (∃ auto19 : Entity, ((«회장» w auto19) ∧ («소집» w auto19 g))) ∧ (OT.evaluative "정당한 사유" "L001479.A11.P2" w e) ∧ («요구일□» (.bound .le (.period { days := 15 })) w a e))
     --| 행위: 소집 (사건 e 로 x 가 의원총회 y 를 소집함)
     act := fun w (g, y, e, a) => (∃ e2 : Entity, ((«소집/3» w e2 y g) ∧ («의원및특별의원대표» w y))) }
 
@@ -1624,11 +1611,11 @@ def A22.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (o, k) => True
     --| 조건: 정원5분의1이상결원 (기관 o 의 결원 k 가 정원의 5분의 1 이상임)
-    cond := fun w (o, k) => (Sym.evaluative2 "정원의 5분의 1 이상의 결원" "L001479.A22.P2" w o k)
+    cond := fun w (o, k) => («정원□결원» (.bound .ge (.ratio (mkRat 1 5))) w o k)
     --| 행위: 보궐선거실시 (기관 o 에 대해 보궐선거가 실시되는 사건 e)
     act := fun w (o, k) => (∃ e : Entity, («보궐선거실시» w e o))
     --| 면제: 정원5분의1미만결원 (기관 o 의 결원 k 가 정원의 5분의 1 미만임), 의원총회필요인정 (의원총회가 정원 미만 결원에 대해 보궐선거가 필요하다고 인정한 사건 a)
-    exempt := fun w (o, k) => (∃ a : Entity, ((Sym.evaluative2 "정원의 5분의 1 미만의 결원" "L001479.A22.P2" w o k) ∧ («의원총회필요인정» w a o))) }
+    exempt := fun w (o, k) => (∃ a : Entity, ((«정원□결원» (.bound .lt (.ratio (mkRat 1 5))) w o k) ∧ («의원총회필요인정» w a o))) }
 
 --| 상공회의소법 · L001479.A24.P1 · 규범 N1 (permission)
 --| 재적의원 5분의 1 이상 동의 요건을 cond 에 반영, y 는 의원 또는 특별의원
@@ -1650,9 +1637,9 @@ def A24.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 의원총회 (x 는 의원총회)
     subject := fun w (x, b, y, a, e) => («의원총회» w b)
     --| 조건: 해임의결 (사건 e 가 의원총회 b 의 해임 의결임), 개회일10일전 (사건 a 가 의원총회 개회일 10일 전에 이루어짐 (기한))
-    cond := fun w (x, b, y, a, e) => ((«해임의결» w e b) ∧ («개회일10일전» w a e))
+    cond := fun w (x, b, y, a, e) => ((«해임의결» w e b) ∧ («개회일□전» (.period { days := 10 }) w a e))
     --| 행위: 해임사유통지 (사건 e 가 대상자 y 에게 해임하려는 사유를 알리는 행위임), 개회일10일전 (사건 a 가 의원총회 개회일 10일 전에 이루어짐 (기한)), 의견진술기회 (사건 e 가 대상자 y 에게 의원총회에서 의견을 진술할 기회를 주는 행위임)
-    act := fun w (x, b, y, a, e) => (∃ s : Entity, ((«해임사유통지» w s y) ∧ Sym.«행위자» w s b ∧ Sym.«상대방» w s y ∧ («개회일10일전» w a s) ∧ (∃ f : Entity, ((«의견진술기회» w f y) ∧ Sym.«행위자» w f b ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f b)))) }
+    act := fun w (x, b, y, a, e) => (∃ s : Entity, ((«해임사유통지» w s y) ∧ Sym.«행위자» w s b ∧ Sym.«상대방» w s y ∧ («개회일□전» (.period { days := 10 }) w a s) ∧ (∃ f : Entity, ((«의견진술기회» w f y) ∧ Sym.«행위자» w f b ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f b)))) }
 
 --| 상공회의소법 · L001479.A24.P3 · 규범 N3 (prohibition)
 --| 법문은 대항하지 못한다이므로 금지 규범이 아니라 효력 제한이며 kind 는 constitutive 로 볼 여지가 있음
@@ -1676,7 +1663,7 @@ def A25.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 의원임기 (개체 x 가 의원 또는 특별의원으로서 가진 임기가 기간 e 임(3년)), 3년 (기간 x 는 3년)
-    act := fun w x => (∃ e : Entity, ((«기간» w e) ∧ («의원임기» w x e) ∧ («3년» w e))) }
+    act := fun w x => (∃ e : Entity, ((«기간» w e) ∧ («의원임기» w x e) ∧ (Quantity.denotes w e (.period { years := 3 })))) }
 
 --| 상공회의소법 · L001479.A25.P2 · 규범 N2 (constitutive)
 --| 전임자 임기의 남은 기간 e 는 조건으로 도입
@@ -1785,7 +1772,7 @@ def A27.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기는 y 기간), 3년 (기간 x 는 3년)
-    act := fun w x => (∃ auto22 : Entity, ((«3년» w auto22) ∧ («임기» w x auto22))) }
+    act := fun w x => (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.period { years := 3 })) ∧ («임기» w x auto22))) }
 
 --| 상공회의소법 · L001479.A27.P4 · 규범 N6 (constitutive)
 def A27.N6 : NormB (Entity × Entity) :=
@@ -2024,7 +2011,7 @@ def A32_3.N5 : NormB (Entity) :=
     --| 조건: 합병하려다 (x 가 상공회의소 y 와 합병하려 한다)
     cond := fun w x => (∃ y : Entity, («합병하려다» w y x))
     --| 행위: 성립절차 (절차 c 를 거쳐 상공회의소 x 가 성립한다), 제6조절차, 제8조절차
-    act := fun w x => ((∃ auto31 : Entity, ((«제6조절차» w auto31) ∧ («성립절차» w x auto31))) ∧ (∃ auto32 : Entity, ((«제8조절차» w auto32) ∧ («성립절차» w x auto32)))) }
+    act := fun w x => ((∃ auto31 : Entity, ((«□절차» (.ref "L001479.A6") w auto31) ∧ («성립절차» w x auto31))) ∧ (∃ auto32 : Entity, ((«□절차» (.ref "L001479.A8") w auto32) ∧ («성립절차» w x auto32)))) }
 
 --| 상공회의소법 · L001479.A32_3.P5 · 규범 N7 (constitutive)
 def A32_3.N7 : NormB (Entity × Entity) :=
@@ -2057,7 +2044,7 @@ def A32_3.N9 : NormB (Entity × Entity) :=
     --| 조건: 행정구역통합 (사건 e 는 행정구역 통합이다)
     cond := fun w (x, e) => («행정구역통합» w e)
     --| 행위: 합병등기 (사건 e 는 상공회의소 x 의 합병 등기이다), 1년이내 (1년 이내)
-    act := fun w (x, e) => (∃ f : Entity, ((«합병등기/1» w f) ∧ Sym.«행위자» w f x ∧ (Sym.timely "1년 이내" "L001479.A32_3.P6" w e f))) }
+    act := fun w (x, e) => (∃ f : Entity, ((«합병등기/1» w f) ∧ Sym.«행위자» w f x ∧ (Quantity.span .le ({ years := 1 }) w e f))) }
 
 --| 상공회의소법 · L001479.A32_3.P7 · 규범 N10 (declaration)
 def A32_3.N10 : NormB (Entity × Entity) :=
@@ -2442,7 +2429,7 @@ def A42.N5 : NormB (Entity) :=
     --| 조건: 보궐의원 (x 는 보궐의원)
     cond := fun w x => ¬ («보궐의원» w x)
     --| 행위: 기간3년 (기간 x 는 3년), 임기 (x 의 임기는 y 기간)
-    act := fun w x => ((«기간3년» w x) ∧ («임기/1» w x))
+    act := fun w x => ((«기간□» (.period { years := 3 }) w x) ∧ («임기/1» w x))
     --| 면제: 보궐의원 (x 는 보궐의원)
     exempt := fun w x => («보궐의원» w x) }
 
@@ -2685,7 +2672,7 @@ def A48_2.N1 : NormB (Entity × Entity) :=
   { src := "L001479.A48_2.P1"
     kind := .obligation
     --| 주체: 상공회의소 (x 는 상공회의소), 수입금액10억이상 (x 의 직전 회계연도 수입금액이 10억원 이상)
-    subject := fun w (x, e) => ((«상공회의소» w x) ∧ («수입금액10억이상» w x))
+    subject := fun w (x, e) => ((«상공회의소» w x) ∧ («수입금액□» (.bound .ge (.money 1000000000)) w x))
     --| 조건: 직전회계연도수입 (x 의 직전 회계연도 수입금액), 회계감사 (사건 e 는 회계연도 기준 감인인 y 가 대상 x 에 대해 행하는 회계감사), 감사인 (x 는 「주식회사의 외부감사에 관한 법률」 제3조에 따른 감사인)
     cond := fun w (x, e) => ((«직전회계연도수입» w x) ∧ (∃ f : Entity, ((«회계감사» w f x) ∧ («감사인» w e))))
     --| 행위: 회계감사 (사건 e 는 회계연도 기준 감인인 y 가 대상 x 에 대해 행하는 회계감사)
@@ -2737,7 +2724,7 @@ def A49.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 요구일 (개선 조치 요구가 있었던 날 a)
     cond := fun w (x, a, e) => («요구일/1» w a)
     --| 행위: 의원총회소집 (사건 e 로 의원총회를 소집하는 행위), 기간15일이내 (사건 e 가 요구일 a 로부터 15일 이내에 일어남)
-    act := fun w (x, a, e) => (∃ e : Entity, ((«의원총회소집/1» w e) ∧ Sym.«행위자» w e x ∧ («기간15일이내» w e a)))
+    act := fun w (x, a, e) => (∃ e : Entity, ((«의원총회소집/1» w e) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 15 }) w e a)))
     --| 면제: -
     exempt := fun w (x, a, e) => False
     --| 대체 이행: 의원 (x 는 상공회의소의 의원), 동의 (사건 e 로 상공회의소 y 가 대한상공회의소 x 의 설립에 동의함), 재적정원 (의원 및 특별의원의 재적정원)

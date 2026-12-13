@@ -26,6 +26,9 @@ opaque «총회/2» : World → Entity → Entity → Prop
 opaque «한국대학교육협의회» : World → Entity → Prop
 opaque «회원/1» : World → Entity → Prop
 
+opaque «□과태료» : Quantity.Value → World → Entity → Entity → Prop
+opaque «회계연도시작전□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «설립육성» : World → Entity → Prop
 
 opaque «기능» : World → Entity → Entity → Prop
@@ -267,8 +270,6 @@ opaque «과태료부과» : World → Entity → Entity → Prop
 opaque «부과징수» : World → Entity → Entity → Prop
 
 opaque «과태료» : World → Entity → Prop
-
-opaque «제1항과태료» : World → Entity → Entity → Prop
 
 --| 한국대학교육협의회법 · L000897.A1 · 규범 N1 (declaration)
 --| 목적 선언 조문, 규범적 의무 아님
@@ -721,7 +722,7 @@ def A14.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 회계연도 (x 는 회계연도 개념의 대상(협의회의 회계연도)), 사업계획서 (x 는 사업계획서이다), 예산서 (x 는 예산서이다), 작성 (사건 e 에서 행위자 x 가 문서 y 를 작성한다)
     cond := fun w (x, d, e, f, y) => ((«회계연도» w y) ∧ («사업계획서» w d) ∧ («예산서» w f) ∧ («작성/3» w e x d))
     --| 행위: 제출 (사건 e 에서 행위자 x 가 문서 y 를 제출한다), 교육부장관 (x 는 교육부장관이다), 회계연도시작전20일 (사건 e 가 회계연도 y 가 시작되기 20일 전에 일어났다)
-    act := fun w (x, d, e, f, y) => (∃ e2 g : Entity, ((«제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 g ∧ («교육부장관» w g) ∧ Sym.«내용» w e2 f ∧ (Sym.evaluative2 "회계연도가 시작되기 20일 전에" "L000897.A14" w e2 y))) }
+    act := fun w (x, d, e, f, y) => (∃ e2 g : Entity, ((«제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 g ∧ («교육부장관» w g) ∧ Sym.«내용» w e2 f ∧ («회계연도시작전□» (.period { days := 20 }) w e2 y))) }
 
 --| 한국대학교육협의회법 · L000897.A15 · 규범 N1 (obligation)
 --| 원문은 결산서 첨부 후 교육부장관에게 제출하는 의무를 한 문장으로 묶음
@@ -791,7 +792,7 @@ def A21.N2 : NormB (Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관이다)
     subject := fun w (x, f) => («교육부장관» w x)
     --| 조건: 과태료 (x 는 과태료이다), 제1항과태료 (f 는 제21조제1항에 따른 과태료이다)
-    cond := fun w (x, f) => (∃ g : Entity, ((«과태료» w g) ∧ («제1항과태료» w f g)))
+    cond := fun w (x, f) => (∃ g : Entity, ((«과태료» w g) ∧ («□과태료» (.ref "L000897.A21.P1") w f g)))
     --| 행위: 부과징수 (x 가 과태료를 부과ㆍ징수한다)
     act := fun w (x, f) => («부과징수» w x f) }
 
@@ -803,6 +804,7 @@ def A21.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ n : Entity, (Sym.NormB.violatedBy A19.N1 w (x, n)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L000897

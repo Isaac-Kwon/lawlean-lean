@@ -1,0 +1,76 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 3,
+  "typed_denotes": 1,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항대학별고사실시",
+   "owner": "A10.N2",
+   "src": "L012017.A10.P2",
+   "status": "typed",
+   "stem": "□대학별고사실시",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012017.A10.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항대학별고사실시",
+   "owner": "A10.N3",
+   "src": "L012017.A10.P2",
+   "status": "typed",
+   "stem": "□대학별고사실시",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012017.A10.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "15명이내",
+   "owner": "A12.N10",
+   "src": "L012017.A12.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 15,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3항조치",
+   "owner": "A15.N1",
+   "ref": {
+    "para": 3
+   },
+   "src": "L012017.A15",
+   "status": "ref_unresolved"
+  }
+ ]
+}

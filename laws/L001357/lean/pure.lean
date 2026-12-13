@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001357
 open Lawlean Lawlean.Sym
 
-opaque T30ilisang : World → Entity → Prop
-opaque T7ilinae : World → Entity → Prop
 opaque Gaechoe : World → Entity → Prop
 opaque Gouijiyeon1 : World → Entity → Prop
 opaque Gonggae1 : World → Entity → Prop
@@ -30,7 +28,6 @@ opaque Gigwanboyugwanri : World → Entity → Entity → Prop
 opaque Girokdoem : World → Entity → Prop
 opaque Gimyeongnalin1 : World → Entity → Prop
 opaque Gihan : World → Entity → Entity → Prop
-opaque Gihaninae3il : World → Entity → Prop
 opaque Naljja : World → Entity → Prop
 opaque Nugudeunji : World → Entity → Prop
 opaque Ttareum : World → Entity → Prop
@@ -89,6 +86,8 @@ opaque Pyeonggagyeolgwabogo1 : World → Entity → Prop
 opaque Pilyoham : World → Entity → Prop
 opaque Haengjeongsosong : World → Entity → Prop
 opaque Hyeopui : World → Entity → Entity → Prop
+
+opaque GihaninaeQ : Quantity.Value → World → Entity → Prop
 
 opaque Tumyeongseonghwakbo : World → Entity → Prop
 
@@ -355,8 +354,6 @@ opaque Wiwonjimyeongwichok : World → Entity → Entity → Prop
 opaque Oebujeonmungawichok : World → Entity → Entity → Prop
 
 opaque Wiwonjangjimyeong : World → Entity → Entity → Prop
-
-opaque Je23jojunyong : World → Entity → Prop
 
 opaque Unyeongsahangwiim : World → Entity → Prop
 def Unyeongsahangwiim.delegated : Delegated Unit :=
@@ -1038,7 +1035,7 @@ def A21.N1 : NormB (Entity × Entity) :=
     kind := .permission
     subject := fun w (y, i) => (Tongjibateum w y i)
     cond := fun w (y, i) => (Tongjibateum w y i)
-    act := fun w (y, i) => (∃ x : Entity, (∃ e : Entity, ((Yocheong w e) ∧ Sym.Actor w e y ∧ Sym.Recipient w e x ∧ Sym.Object w e i ∧ (Gihaninae3il w e)))) }
+    act := fun w (y, i) => (∃ x : Entity, (∃ e : Entity, ((Yocheong w e) ∧ Sym.Actor w e y ∧ Sym.Recipient w e x ∧ Sym.Object w e i ∧ (GihaninaeQ (.period { days := 3 }) w e)))) }
 
 def A21.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L001357.A21.P2"
@@ -1059,14 +1056,14 @@ def A21.N4 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (y, c) => ((Iuisincheong w c) ∧ Sym.Actor w c y)
     cond := fun w (y, c) => (∃ i : Entity, (Tongjibateum w y i))
-    act := fun w (y, c) => (∃ auto7 : Entity, ((T7ilinae w auto7) ∧ (Gihan w c auto7))) }
+    act := fun w (y, c) => (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.bound .le (.period { days := 7 }))) ∧ (Gihan w c auto7))) }
 
 def A21.N5 : NormB (Entity × Entity × Entity) :=
   { src := "L001357.A21.P3"
     kind := .obligation
     subject := fun w (x, e1, e2) => (Gonggonggigwan w x)
     cond := fun w (x, e1, e2) => (∃ d i : Entity, ((Gonggaegyeoljeong3 w e1 x i) ∧ (Gonggaesilsiil w e2 d)))
-    act := fun w (x, e1, e2) => (∃ auto8 : Entity, ((T30ilisang w auto8) ∧ (Gangyeok w e1 e2 auto8))) }
+    act := fun w (x, e1, e2) => (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.bound .ge (.period { days := 30 }))) ∧ (Gangyeok w e1 e2 auto8))) }
 
 def A22.N1 : NormB (Entity) :=
   { src := "L001357.A22.I1"

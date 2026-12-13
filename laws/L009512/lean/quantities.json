@@ -1,0 +1,302 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "kept_kind": 2,
+  "typed": 12,
+  "typed_denotes": 6,
+  "typed_generic": 6
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A43.P1",
+   "model_won": [
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L009512.A43",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A44",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L009512.A44",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "50년",
+   "owner": "def:50년이하",
+   "src": "L009512.A29.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 50
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연서2명이상",
+   "owner": "A11_2.N2",
+   "src": "L009512.A11_2.P2",
+   "status": "typed",
+   "stem": "연서□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간2년",
+   "owner": "A12.N1",
+   "src": "L009512.A12.P1",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제1항사유해당",
+   "owner": "A13.N2",
+   "src": "L009512.A13.P2",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A18.N1",
+   "src": "L009512.A18.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A18.N2",
+   "src": "L009512.A18.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A18.N3",
+   "src": "L009512.A18.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3일이내",
+   "owner": "A24.N6",
+   "src": "L009512.A24.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "국유재산법18조2항적용",
+   "owner": "A28_2.N2",
+   "src": "L009512.A28_2.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001598.A18.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "50년이하",
+   "owner": "A29.N2",
+   "src": "L009512.A29.P2",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "원금5년",
+   "owner": "A34.N5",
+   "src": "L009512.A34.P3",
+   "status": "typed",
+   "stem": "원금□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "이자2년",
+   "owner": "A34.N5",
+   "src": "L009512.A34.P3",
+   "status": "typed",
+   "stem": "이자□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "4배",
+   "owner": "A34.N6",
+   "src": "L009512.A34.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "den": 1,
+     "num": 4,
+     "t": "times"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항과태료",
+   "owner": "A45.N2",
+   "src": "L009512.A45.P2",
+   "status": "typed",
+   "stem": "□과태료",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009512.A45.P1"
+    }
+   ]
+  }
+ ]
+}

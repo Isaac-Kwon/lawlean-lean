@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000987
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «거짓공시» : World → Entity → Prop
 opaque «결산/1» : World → Entity → Prop
@@ -60,13 +59,15 @@ opaque «준비금/1» : World → Entity → Prop
 opaque «준비금계상/1» : World → Entity → Prop
 opaque «지원목적/1» : World → Entity → Prop
 opaque «지원사업재원/1» : World → Entity → Prop
-opaque «회계연도경과후3개월/1» : World → Entity → Prop
 opaque «회계처리/1» : World → Entity → Prop
 opaque «회원권리의무» : World → Entity → Prop
 opaque «회원급여» : World → Entity → Prop
 opaque «회원부담금/1» : World → Entity → Prop
 opaque «회원자격/1» : World → Entity → Prop
 opaque «회원자격가입탈퇴» : World → Entity → Prop
+
+opaque «□정보» : Quantity.Value → World → Entity → Prop
+opaque «회계연도경과후□» : Quantity.Value → World → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
 
@@ -358,8 +359,6 @@ opaque «결산보고» : World → Entity → Entity → Prop
 
 opaque «대의원회승인» : World → Entity → Entity → Prop
 
-opaque «회계연도경과후3개월» : World → Entity → Entity → Prop
-
 opaque «준비금» : World → Entity → Entity → Prop
 
 opaque «계상» : World → Entity → Entity → Prop
@@ -451,8 +450,6 @@ opaque «동의받음» : World → Entity → Entity → Entity → Prop
 opaque «처리정보» : World → Entity → Entity → Prop
 
 opaque «보호» : World → Entity → Entity → Prop
-
-opaque «제1항정보» : World → Entity → Prop
 
 opaque «사단법인» : World → Entity → Prop
 
@@ -1054,7 +1051,7 @@ def A13.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 임기 (x 는 y 의 임기를 가짐)
-    act := fun w (x, y) => ((«임기» w x y) ∧ (∃ auto1 : Entity, ((«2년» w auto1) ∧ («임기기간» w y auto1)))) }
+    act := fun w (x, y) => ((«임기» w x y) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 2 })) ∧ («임기기간» w y auto1)))) }
 
 --| 경찰공제회법 · L000987.A13.P3 · 규범 N4 (permission)
 --| 정관으로 정하는 바에 따라 한 차례 한정
@@ -1282,7 +1279,7 @@ def A18.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공제회 (x 는 경찰공제회이다)
     subject := fun w (x, e, c) => («공제회» w x)
     --| 조건: 회계연도경과후3개월 (a 는 회계연도 종료 후 3개월 이내의 기간 (시간 조건))
-    cond := fun w (x, e, c) => (∃ a : Entity, («회계연도경과후3개월/1» w a))
+    cond := fun w (x, e, c) => (∃ a : Entity, («회계연도경과후□» (.period { months := 3 }) w a))
     --| 행위: 결산보고서작성 (e 는 결산보고서·재산목록·재무상태표·손익계산서를 작성하는 사건, c 는 그 서류), 대의원회 (x 는 대의원회), 대의원회승인 (e 는 대의원회가 결산 서류를 승인하는 사건, c 는 결산 서류), 결산보고 (e 는 결산 서류를 경찰청장에게 보고하는 사건, c 는 결산 서류)
     act := fun w (x, e, c) => (∃ e c : Entity, ((«결산보고서작성» w e c) ∧ Sym.«행위자» w e x ∧ (∃ b : Entity, ((«대의원회» w b) ∧ («대의원회승인» w e b) ∧ (∃ g : Entity, ((«경찰청장» w g) ∧ («결산보고» w e g))))))) }
 
@@ -1416,7 +1413,7 @@ def A22_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 공제회 (x 는 경찰공제회이다)
     subject := fun w (x, i) => («공제회» w x)
     --| 조건: 제1항정보 (i 는 제1항의 민감정보 또는 고유식별정보), 처리정보 (x 가 제1항 정보 i 가 포함된 자료를 처리한다)
-    cond := fun w (x, i) => ((«제1항정보» w i) ∧ («처리정보» w x i))
+    cond := fun w (x, i) => ((«□정보» (.ref "L000987.A22_2.P1") w i) ∧ («처리정보» w x i))
     --| 행위: 보호 (x 가 정보 i 를 「개인정보 보호법」에 따라 보호한다)
     act := fun w (x, i) => («보호» w x i) }
 

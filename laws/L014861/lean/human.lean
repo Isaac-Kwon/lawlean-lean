@@ -105,6 +105,9 @@ opaque «협의요청/1» : World → Entity → Prop
 opaque «협의요청/3» : World → Entity → Entity → Entity → Prop
 opaque «확정» : World → Entity → Prop
 
+opaque «□위반행위» : Quantity.Value → World → Entity → Prop
+opaque «제출기한□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국가» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
@@ -498,8 +501,6 @@ opaque «접속비용» : World → Entity → Prop
 
 opaque «송전사업자» : World → Entity → Prop
 
-opaque «전기사업법제15조비용» : World → Entity → Prop
-
 opaque «목적달성» : World → Entity → Prop
 
 opaque «목적달성불가인정» : World → Entity → Prop
@@ -729,8 +730,6 @@ opaque «공구분할승인» : World → Entity → Prop
 opaque «기후에너지환경부장관» : World → Entity → Prop
 
 opaque «해상풍력발전사업자» : World → Entity → Prop
-
-opaque «제27조인허가의제» : World → Entity → Prop
 
 opaque «공구» : World → Entity → Prop
 
@@ -970,8 +969,6 @@ opaque «권한표시» : World → Entity → Entity → Prop
 
 opaque «해양자료» : World → Entity → Prop
 
-opaque «제13조자료» : World → Entity → Prop
-
 opaque «부정취득» : World → Entity → Entity → Prop
 
 opaque «부정이익목적» : World → Entity → Entity → Prop
@@ -1023,8 +1020,6 @@ opaque «위탁업무종사자» : World → Entity → Prop
 opaque «유출등» : World → Entity → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
-
-opaque «제49조위반행위» : World → Entity → Prop
 
 opaque «위반행위자» : World → Entity → Entity → Prop
 
@@ -2269,7 +2264,7 @@ def A27.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 협의요청 (사건 e 로 개체 x 가 협의를 요청받음)
     cond := fun w (r, d, e) => («협의요청/3» w e r d)
     --| 행위: 의견 (y 는 협의를 요청받은 해양수산부장관이 제출하는 의견), 제출기한30일 (사건 a 에서 사건 e 까지 30일 이내)
-    act := fun w (r, d, e) => (∃ e2 : Entity, ((«제출» w e2) ∧ Sym.«행위자» w e2 r ∧ (∃ auto13 : Entity, ((«의견» w auto13) ∧ Sym.«대상» w e2 auto13)) ∧ (Sym.timely "요청받은 날부터 30일 이내" "L014861.A27.P3" w e e2))) }
+    act := fun w (r, d, e) => (∃ e2 : Entity, ((«제출» w e2) ∧ Sym.«행위자» w e2 r ∧ (∃ auto13 : Entity, ((«의견» w auto13) ∧ Sym.«대상» w e2 auto13)) ∧ («제출기한□» (.period { days := 30 }) w e e2))) }
 
 --| 해상풍력 보급 촉진 및 산업 육성에 관한 특별법 · L014861.A27.P3 · 규범 N6 (obligation)
 def A27.N6 : NormB (Entity × Entity) :=
@@ -2949,7 +2944,7 @@ def A50.N1 : NormB (Entity × Entity) :=
     --| 주체: 법인또는개인 (x 는 법인 또는 개인 (업무 주체))
     subject := fun w (x, k) => («법인또는개인» w x)
     --| 조건: 위반행위자 (x 는 사건 k 의 행위자 (법인 대표자, 대리인, 사용인, 종업원)), 업무관련 (사건 k 가 법인 또는 개인 x 의 업무에 관한 것), 제49조위반행위 (x 는 제49조의 위반행위)
-    cond := fun w (x, k) => (∃ y : Entity, ((«위반행위자» w k y) ∧ («업무관련» w k x) ∧ («제49조위반행위» w k)))
+    cond := fun w (x, k) => (∃ y : Entity, ((«위반행위자» w k y) ∧ («업무관련» w k x) ∧ («□위반행위» (.ref "L014861.A49") w k)))
     --| 행위: -
     act := fun w (x, k) => («벌금형부과» w x)
     --| 면제: 상당한주의감독 (x 가 위반행위 방지를 위해 업무에 관하여 상당한 주의와 감독을 다한 상태)
@@ -2963,7 +2958,8 @@ def A49.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A45.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 200000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 200000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 해상풍력 보급 촉진 및 산업 육성에 관한 특별법 · L014861.A49.P2 · 형벌 (필수, 법원)
 def A49.P2 : SanctionB :=
@@ -2973,7 +2969,8 @@ def A49.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 해상풍력 보급 촉진 및 산업 육성에 관한 특별법 · L014861.A49.P3 · 형벌 (필수, 법원)
 def A49.P3 : SanctionB :=
@@ -2983,7 +2980,8 @@ def A49.P3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 해상풍력 보급 촉진 및 산업 육성에 관한 특별법 · L014861.A49.P4 · 형벌 (필수, 법원)
 def A49.P4 : SanctionB :=
@@ -2993,7 +2991,8 @@ def A49.P4 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A47.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 해상풍력 보급 촉진 및 산업 육성에 관한 특별법 · L014861.A49.P5 · 형벌 (필수, 법원)
 def A49.P5 : SanctionB :=
@@ -3003,7 +3002,8 @@ def A49.P5 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A30.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 해상풍력 보급 촉진 및 산업 육성에 관한 특별법 · L014861.A49.P6 · 과태료 (필수, 법원)
 def A49.P6 : SanctionB :=
@@ -3013,7 +3013,8 @@ def A49.P6 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A31.N5 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 해상풍력 보급 촉진 및 산업 육성에 관한 특별법 · L014861.A50 · 벌금 (필수, 법원)
 def A50.P1 : SanctionB :=
@@ -3033,7 +3034,8 @@ def A51.P1 : SanctionB :=
     --| 부과 요건: 검사거부 (x 는 제44조제1항에 따른 검사를 거부·방해 또는 기피한 자)
     trigger := fun w x => («검사거부» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 해상풍력 보급 촉진 및 산업 육성에 관한 특별법 · L014861.A51.P2 · 과태료 (필수, 기후에너지환경부장관)
 def A51.P2 : SanctionB :=
@@ -3043,7 +3045,8 @@ def A51.P2 : SanctionB :=
     --| 부과 요건: 보고불이행 (x 는 제44조제1항에 따른 보고 또는 자료 제출을 하지 아니하거나 거짓으로 한 자)
     trigger := fun w x => («보고불이행» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 해상풍력 보급 촉진 및 산업 육성에 관한 특별법 · L014861 · 간주 «위원회»
 def A7.P9 : Deeming :=

@@ -90,6 +90,8 @@ opaque Tongjiuimuja : World → Entity → Prop
 opaque Hando : World → Entity → Entity → Prop
 opaque Hwansuja : World → Entity → Entity → Prop
 
+opaque TongjihuQGyesok : Quantity.Value → World → Entity → Prop
+
 opaque Jogeon : World → Entity → Entity → Prop
 
 opaque Supyo : World → Entity → Prop
@@ -440,8 +442,6 @@ opaque Gisan : World → Entity → Entity → Prop
 
 opaque Balhaengil : World → Entity → Entity → Prop
 
-opaque Je1hangbuteoje3hanggigan : World → Entity → Prop
-
 opaque Seryeokdalri : World → Entity → Prop
 
 opaque Jigeupjiseryeok : World → Entity → Entity → Prop
@@ -638,13 +638,9 @@ opaque Gimyeongnalin : World → Entity → Entity → Prop
 
 opaque Seomyeong : World → Entity → Entity → Prop
 
-opaque Je41jojunyong : World → Entity → Prop
-
 opaque Bulgahangryeoksomyeol : World → Entity → Prop
 
 opaque Geojeoljeungseojakseongsikim : World → Entity → Entity → Prop
-
-opaque Tongjihu15ilgyesok : World → Entity → Prop
 
 opaque Sanghwancheonggugwonhaengsa : World → Entity → Entity → Prop
 
@@ -1586,7 +1582,7 @@ def A47.N6 : NormB (Entity × Entity × Entity) :=
   { src := "L001228.A47.P4"
     kind := .permission
     subject := fun w (x, i, e) => (OT.evaluative "10일 내에 / 20일 내에 / 70일 내에" "L001228.A29.P1" w x)
-    cond := fun w (x, i, e) => (∃ a : Entity, ((Tongjihu15ilgyesok w a) ∧ (Bulgahangryeok w a)))
+    cond := fun w (x, i, e) => (∃ a : Entity, ((TongjihuQGyesok (.period { days := 15 }) w a) ∧ (Bulgahangryeok w a)))
     act := fun w (x, i, e) => (∃ e : Entity, (Sanghwancheonggugwonhaengsa w e x))
     exempt := fun w (x, i, e) => (∃ e : Entity, ((Jesi1 w e) ∧ (∃ auto9 : Entity, ((Supyo w auto9) ∧ Sym.Object w e auto9)))) }
 

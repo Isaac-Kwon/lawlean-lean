@@ -115,6 +115,11 @@ opaque «협조/1» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□이용» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «권리» : World → Entity → Prop
 
 opaque «평생교육진흥책임» : World → Entity → Entity → Prop
@@ -215,8 +220,6 @@ opaque «이용관련법령정함» : World → Entity → Entity → Prop
 def «이용관련법령정함».delegated : Delegated Unit :=
   { src := "L000851", instrument := "관련 법령", what := "공공시설 이용의 방법·절차" }
 
-opaque «제1항이용» : World → Entity → Entity → Prop
-
 opaque «허용» : World → Entity → Entity → Prop
 
 opaque «학습휴가실시» : World → Entity → Entity → Prop
@@ -248,8 +251,6 @@ opaque «투자재원사항» : World → Entity → Prop
 opaque «분석평가사항» : World → Entity → Prop
 
 opaque «기타필요사항» : World → Entity → Prop
-
-opaque «5년마다» : World → Entity → Prop
 
 opaque «분석등» : World → Entity → Entity → Prop
 
@@ -1057,8 +1058,6 @@ opaque «진흥원» : World → Entity → Prop
 
 opaque «업무위탁가능» : World → Entity → Entity → Prop
 
-opaque «제2항업무» : World → Entity → Prop
-
 opaque «일부» : World → Entity → Prop
 
 opaque «위임내용» : World → Entity → Entity → Prop
@@ -1078,10 +1077,6 @@ opaque «징역» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «학력인정평생교육시설설치운영» : World → Entity → Prop
-
-opaque «사립학교법28조위반» : World → Entity → Entity → Prop
-
-opaque «사립학교법29조6항위반» : World → Entity → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
 
@@ -1296,7 +1291,7 @@ def A7.N2 : NormB (Entity × Entity) :=
     --| 주체: 공공시설관리자 (x 는 공공시설의 관리자)
     subject := fun w (x, i) => («공공시설관리자» w x)
     --| 조건: 공공시설 (x 는 공공시설), 제1항이용 (개체 x 가 개체 i 를 제1항의 이용 상황으로 이용함), 특별한사유 (x 는 특별한 사유가 있는 경우)
-    cond := fun w (x, i) => ((«공공시설» w i) ∧ (∃ y : Entity, ((«제1항이용» w y i) ∧ ¬ (OT.evaluative "특별한 사유" "L000851.A18_2.P2" w x))))
+    cond := fun w (x, i) => ((«공공시설» w i) ∧ (∃ y : Entity, ((«□이용» (.ref "L000851.A7.P1") w y i) ∧ ¬ (OT.evaluative "특별한 사유" "L000851.A18_2.P2" w x))))
     --| 행위: 허용 (x 가 개체 i 의 이용을 허용함)
     act := fun w (x, i) => («허용» w x i) }
 
@@ -1323,7 +1318,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관)
     subject := fun w (x, k, e) => («교육부장관» w x)
     --| 조건: 5년마다 (e 는 5년 주기로 이루어지는 사건)
-    cond := fun w (x, k, e) => ((«5년마다» w e) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, k, e) => ((«□마다» (.period { years := 5 }) w e) ∧ Sym.«행위자» w e x)
     --| 행위: 기본계획 (x 는 평생교육진흥기본계획(이 조문의 기본계획)), 수립 (e 는 사건 e 로 개체 k 를 세우는 행위(수립))
     act := fun w (x, k, e) => (∃ k : Entity, ((«기본계획» w k) ∧ («수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -3232,7 +3227,7 @@ def A44.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관)
     subject := fun w (x, y, e) => («교육부장관» w x)
     --| 조건: 제2항업무 (x 는 제2항 각 호에 따른 업무 (제24조·제25조·제16조의2·제16조의3·제18조의2·제30조제1항 관련 업무)), 위탁내용, 진흥원 (x 는 평생교육진흥원)
-    cond := fun w (x, y, e) => (∃ c : Entity, ((«제2항업무» w c) ∧ («위탁내용» w e c) ∧ («진흥원» w y)))
+    cond := fun w (x, y, e) => (∃ c : Entity, ((«□업무» (.ref "L000851.A44.P2") w c) ∧ («위탁내용» w e c) ∧ («진흥원» w y)))
     --| 행위: 위탁 (x 가 업무 w 를 기관 y 에 위탁한다)
     act := fun w (x, y, e) => (∃ c : Entity, (∃ e : Entity, ((«위탁/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c))) }
 
@@ -3268,7 +3263,7 @@ def A45_2 : SanctionB :=
     --| 주체: 학력인정평생교육시설설치운영 (x 는 제31조제2항에 따른 학력인정 평생교육시설을 설치·운영하는 자이다)
     subject := fun w x => («학력인정평생교육시설설치운영» w x)
     --| 부과 요건: 사립학교법28조위반 (x 가 사건 i 에서 준용되는 사립학교법 제28조를 위반하였다), 사립학교법29조6항위반 (x 가 사건 i 에서 준용되는 사립학교법 제29조제6항을 위반하였다)
-    trigger := fun w x => (∃ i : Entity, ((«사립학교법28조위반» w x i) ∨ («사립학교법29조6항위반» w x i)))
+    trigger := fun w x => (∃ i : Entity, ((«□위반» (.ref "L000888.A28") w x i) ∨ («□위반» (.ref "L000888.A29.P6") w x i)))
     capOk := fun w x m => (True → m ≤ 20000000)
     violates := [] }
 

@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009684
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «7일이내» : World → Entity → Entity → Prop
 opaque «갖추다» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
 opaque «거짓위탁계약체결» : World → Entity → Entity → Prop
@@ -32,7 +29,6 @@ opaque «두다/1» : World → Entity → Prop
 opaque «등록/1» : World → Entity → Prop
 opaque «따르다» : World → Entity → Prop
 opaque «마련/1» : World → Entity → Prop
-opaque «매년1회이상협의» : World → Entity → Prop
 opaque «목적외» : World → Entity → Prop
 opaque «목적외경비사용» : World → Entity → Prop
 opaque «반영» : World → Entity → Prop
@@ -136,6 +132,11 @@ opaque «협의요청받음» : World → Entity → Entity → Prop
 opaque «활동지원목적» : World → Entity → Entity → Prop
 opaque «활성화/1» : World → Entity → Prop
 opaque «휴지/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□이용» : Quantity.Value → World → Entity → Prop
+opaque «□협의» : Quantity.Value → World → Entity → Prop
+opaque «과태료□위반» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -255,8 +256,6 @@ opaque «회계감사» : World → Entity → Prop
 opaque «회계감사받다» : World → Entity → Entity → Prop
 
 opaque «감사원규칙위임» : World → Entity → Prop
-
-opaque «2개월이내» : World → Entity → Entity → Prop
 
 opaque «자료제공요청» : World → Entity → Entity → Prop
 
@@ -508,10 +507,6 @@ opaque «준용» : World → Entity → Entity → Entity → Prop
 
 opaque «수련시설대표자임원» : World → Entity → Prop
 
-opaque «제14조» : World → Entity → Prop
-
-opaque «제15조» : World → Entity → Prop
-
 opaque «조제» : World → Entity → Prop
 
 opaque «기피» : World → Entity → Entity → Prop
@@ -659,8 +654,6 @@ opaque «허가등록» : World → Entity → Entity → Prop
 
 opaque «부정취득» : World → Entity → Prop
 
-opaque «과태료2회위반» : World → Entity → Prop
-
 opaque «미착수» : World → Entity → Prop
 
 opaque «중지사유고과실» : World → Entity → Prop
@@ -778,8 +771,6 @@ def «이용범위».delegated : Delegated Unit :=
   { src := "", instrument := "성평등가족부령", what := "이용 범위" }
 
 opaque «범위초과» : World → Entity → Entity → Prop
-
-opaque «제2항이용» : World → Entity → Prop
 
 opaque «청소년이용시설» : World → Entity → Prop
 
@@ -1638,9 +1629,9 @@ def A6_3.N6 : NormB (Entity × Entity) :=
     --| 주체: 이사장 (x 는 활동진흥원의 이사장)
     subject := fun w (x, e) => («이사장» w x)
     --| 조건: 임기 (x 의 임기가 기간 y 임)
-    cond := fun w (x, e) => (∃ auto1 : Entity, ((«3년» w auto1) ∧ («임기» w x auto1)))
+    cond := fun w (x, e) => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 3 })) ∧ («임기» w x auto1)))
     --| 행위: 연임가능 (x 가 기간 y 단위로 연임할 수 있음)
-    act := fun w (x, e) => (∃ auto2 : Entity, ((«1년» w auto2) ∧ («연임가능» w x auto2))) }
+    act := fun w (x, e) => (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 1 })) ∧ («연임가능» w x auto2))) }
 
 --| 청소년활동 진흥법 · L009684.A6_4.P1 · 규범 N1 (obligation)
 --| 작성과 제출 두 절을 하나의 의무로 묶음; 사업연도 시작 전 시점 제약
@@ -1664,7 +1655,7 @@ def A6_4.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 회계연도종료 (사건 e 는 회계연도의 종료)
     cond := fun w (x, i, k, a) => ((«회계연도종료» w a) ∧ Sym.«행위자» w a x)
     --| 행위: 작성 (사건 e 는 문서 i 를 작성하는 행위), 결산서 (x 는 결산서), 지체없음 (지체 없이), 선정 (사건 e 는 회계법인·공인회계사를 선정하는 행위), 회계법인 (x 는 회계법인), 공인회계사 (x 는 공인회계사), 감사원규칙위임, 회계감사받다 (사건 e 는 회계감사를 받는 행위), 회계감사 (x 는 회계감사), 제출 (사건 e 로 개체가 결과를 제출), 성평등가족부장관 (x 는 성평등가족부장관), 2개월이내 (사건 a 로부터 2개월 이내 시점 e)
-    act := fun w (x, i, k, a) => (∃ j y : Entity, (∃ e : Entity, ((«작성» w e i) ∧ («결산서» w i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "지체 없이" "" w a e) ∧ (∃ f : Entity, ((«선정» w f j) ∧ Sym.«행위자» w f x ∧ ((«회계법인» w j) ∨ («공인회계사» w j)) ∧ («감사원규칙위임» w f) ∧ (∃ g : Entity, ((«회계감사받다» w g x) ∧ Sym.«행위자» w g x ∧ Sym.«대상» w g i ∧ («회계감사» w i) ∧ (∃ h : Entity, ((«제출» w h i) ∧ Sym.«행위자» w h x ∧ Sym.«상대방» w h y ∧ («성평등가족부장관» w y) ∧ («2개월이내» w a h)))))))))) }
+    act := fun w (x, i, k, a) => (∃ j y : Entity, (∃ e : Entity, ((«작성» w e i) ∧ («결산서» w i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "지체 없이" "" w a e) ∧ (∃ f : Entity, ((«선정» w f j) ∧ Sym.«행위자» w f x ∧ ((«회계법인» w j) ∨ («공인회계사» w j)) ∧ («감사원규칙위임» w f) ∧ (∃ g : Entity, ((«회계감사받다» w g x) ∧ Sym.«행위자» w g x ∧ Sym.«대상» w g i ∧ («회계감사» w i) ∧ (∃ h : Entity, ((«제출» w h i) ∧ Sym.«행위자» w h x ∧ Sym.«상대방» w h y ∧ («성평등가족부장관» w y) ∧ (Quantity.span .le ({ months := 2 }) w a h)))))))))) }
 
 --| 청소년활동 진흥법 · L009684.A6_5.P1 · 규범 N1 (permission)
 --| 상대방 y 는 공공기관 등
@@ -1875,7 +1866,7 @@ def A9.N4 : NormB (Entity × Entity) :=
     --| 주체: 활동진흥원 (x 는 청소년활동진흥원)
     subject := fun w (x, d) => ((«활동진흥원» w x) ∨ («지방청소년활동진흥센터» w x))
     --| 조건: 수련거리개발 (x 가 청소년수련거리 e 를 개발한다)
-    cond := fun w (x, d) => ((«매년1회이상협의» w x) ∧ («수련거리개발» w d x))
+    cond := fun w (x, d) => ((«□협의» (.bound .ge (.freq 1 { years := 1 })) w x) ∧ («수련거리개발» w d x))
     --| 행위: 수련거리보급 (x 가 수련거리 c 를 지역 수련시설에 보급한다)
     act := fun w (x, d) => (∃ e : Entity, ((«수련거리보급» w e x) ∧ Sym.«대상» w e d)) }
 
@@ -2249,7 +2240,7 @@ def A19.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 종사자 (y 는 시설 x 의 종사자), 교육 (c 는 운영ㆍ안전ㆍ위생 등에 관한 교육)
     cond := fun w (x, y, c, e) => (∃ s : Entity, ((«종사자» w s x) ∧ («교육» w c)))
     --| 행위: 실시 (사건 e 로 개체 x 가 대상 y 를 실시), 연1회이상 (연 1회 이상)
-    act := fun w (x, y, c, e) => (∃ e : Entity, ((«실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Sym.evaluative2 "연 1회 이상" "L009684.A19.P1" w e x))) }
+    act := fun w (x, y, c, e) => (∃ e : Entity, ((«실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («□» (.bound .ge (.freq 1 { years := 1 })) w e x))) }
 
 --| 청소년활동 진흥법 · L009684.A19.P2 · 규범 N2 (obligation)
 --| 제1항 교육 실시 후에 제출
@@ -2333,11 +2324,11 @@ def A22.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, e) => («특별자치시장·특별자치도지사·시장·군수·구청장» w x)
     --| 조건: 수련시설설치운영자 (x 는 수련시설 설치ㆍ운영자), 수련시설, 부정취득 (거짓이나 그 밖의 부정한 방법으로 허가 또는 등록을 받은 사건), 과태료2회위반 (최근 2년 이내 과태료처분을 2회 이상 받고 다시 같은 위반행위를 한 사건), 미착수 (허가·등록 후 1년 이내 설치 착수·운영 시작 또는 정해진 기간 내 등록을 하지 않은 사건), 정당한사유 (정당한 사유), 중지사유고과실 (고의 또는 중대한 과실로 제20조의2제1항 사유가 발생한 사건), 연속최하등급 (종합평가에서 가장 낮은 등급을 연속하여 3회 이상 받은 사건)
-    cond := fun w (x, y, e) => (∃ z : Entity, ((«수련시설설치운영자» w z) ∧ («수련시설» w y) ∧ («설치» w z y) ∧ ((«부정취득» w e) ∨ («과태료2회위반» w e) ∨ ((«미착수» w e) ∧ ¬ (OT.evaluative "정당한 사유" "L009684.A21.I1" w e)) ∨ («중지사유고과실» w e) ∨ («연속최하등급» w e))))
+    cond := fun w (x, y, e) => (∃ z : Entity, ((«수련시설설치운영자» w z) ∧ («수련시설» w y) ∧ («설치» w z y) ∧ ((«부정취득» w e) ∨ («과태료□위반» (.count 2 "회") w e) ∨ ((«미착수» w e) ∧ ¬ (OT.evaluative "정당한 사유" "L009684.A21.I1" w e)) ∨ («중지사유고과실» w e) ∨ («연속최하등급» w e))))
     --| 행위: 시설허가취소 (x 가 수련시설 y 의 허가 또는 등록을 취소함)
     act := fun w (x, y, e) => (∃ e2 : Entity, ((«시설허가취소/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y))
     --| 면제: 부정취득 (거짓이나 그 밖의 부정한 방법으로 허가 또는 등록을 받은 사건), 과태료2회위반 (최근 2년 이내 과태료처분을 2회 이상 받고 다시 같은 위반행위를 한 사건)
-    exempt := fun w (x, y, e) => ¬ ((«부정취득» w e) ∨ («과태료2회위반» w e)) }
+    exempt := fun w (x, y, e) => ¬ ((«부정취득» w e) ∨ («과태료□위반» (.count 2 "회") w e)) }
 
 --| 청소년활동 진흥법 · L009684.A23 · 규범 N1 (obligation)
 --| 행정청 = 특별자치시장·특별자치도지사·시장·군수·구청장; 청문 내용은 행정절차법 참조 가능하나 본 조문은 정의 없이 사용
@@ -2419,7 +2410,7 @@ def A27.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고 (사건 e 로 x 가 y 에게 신고한다)
     cond := fun w (y, e0, a) => (∃ e0 : Entity, ((«신고/1» w e0) ∧ («수리받음» w e0) ∧ («접수» w a e0)))
     --| 행위: 통지 (사건 e 로 x 가 y 에게 사항을 통지한다), 신고수리여부 (c 는 신고 수리 여부)
-    act := fun w (y, e0, a) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto5 : Entity, ((«신고인» w auto5) ∧ Sym.«상대방» w e auto5)) ∧ Sym.«내용» w e c ∧ («신고수리여부» w c) ∧ («7일이내» w a e))) }
+    act := fun w (y, e0, a) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto5 : Entity, ((«신고인» w auto5) ∧ Sym.«상대방» w e auto5)) ∧ Sym.«내용» w e c ∧ («신고수리여부» w c) ∧ (Quantity.span .le ({ days := 7 }) w a e))) }
 
 --| 청소년활동 진흥법 · L009684.A28.P1 · 규범 N1 (obligation)
 --| N1·N2 병렬
@@ -2529,7 +2520,7 @@ def A31.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 수련시설운영 (x 는 수련시설을 운영하는 자)
     subject := fun w (x, e, r) => («수련시설운영» w x)
     --| 조건: 제2항이용 (사건 e 는 제2항제1호부터 제3호까지에 따른 이용), 이용범위 (개체 r 는 이용 범위)
-    cond := fun w (x, e, r) => ((«제2항이용» w e) ∧ Sym.«행위자» w e x ∧ («이용범위» w r))
+    cond := fun w (x, e, r) => ((«□이용» (.ref "L009684.A31.P2") w e) ∧ Sym.«행위자» w e x ∧ («이용범위» w r))
     --| 행위: 범위초과 (사건 e 는 이용 범위를 초과하는 이용)
     act := fun w (x, e, r) => ¬ («범위초과» w e r) }
 

@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_denotes": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제17조제3항",
+   "owner": "A10.N5",
+   "src": "L012292.A10.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012292.A17.P3"
+    }
+   ]
+  }
+ ]
+}

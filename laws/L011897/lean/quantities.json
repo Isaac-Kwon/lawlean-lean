@@ -1,0 +1,156 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 8,
+  "typed_denotes": 1,
+  "typed_generic": 7
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항임대조건",
+   "owner": "A13_2.N2",
+   "src": "L011897.A13_2.P2",
+   "status": "typed",
+   "stem": "□임대조건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011897.A13_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호임대기간해당",
+   "owner": "A13_2.N2",
+   "src": "L011897.A13_2.P2",
+   "status": "typed",
+   "stem": "□임대기간해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011897.A13_2.P2.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임대기간50년이내",
+   "owner": "A13_2.N2",
+   "src": "L011897.A13_2.P2",
+   "status": "typed",
+   "stem": "임대기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 50
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항임대조건",
+   "owner": "A13_2.N5",
+   "src": "L011897.A13_2.P3",
+   "status": "typed",
+   "stem": "□임대조건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011897.A13_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ext",
+   "name": "국유재산법18조1항특례",
+   "owner": "A13_2.N5",
+   "src": "L011897.A13_2.P3",
+   "status": "typed",
+   "stem": "□특례",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001598.A18.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "ext",
+   "name": "공유재산법13조특례",
+   "owner": "A13_2.N5",
+   "ref": {
+    "art": 13,
+    "law_unresolved": true
+   },
+   "src": "L011897.A13_2.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제13조의2제1항",
+   "owner": "A13_3.N1",
+   "src": "L011897.A13_3.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011897.A13_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "50년",
+   "owner": "A13_3.N4",
+   "src": "L011897.A13_3.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 50
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제4항임대기간",
+   "owner": "A13_3.N5",
+   "src": "L011897.A13_3.P5",
+   "status": "typed",
+   "stem": "□임대기간",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011897.A13_3.P4"
+    }
+   ]
+  }
+ ]
+}

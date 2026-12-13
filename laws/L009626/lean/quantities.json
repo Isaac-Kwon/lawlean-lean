@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제5항위반",
+   "owner": "A25.N7",
+   "src": "L009626.A25.P6",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009626.A25.P5"
+    }
+   ]
+  }
+ ]
+}

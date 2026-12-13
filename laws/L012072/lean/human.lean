@@ -37,6 +37,12 @@ opaque «직무대행/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Prop
 opaque «협력사업/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «다음해□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «준용배제_□» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
+
 opaque «국방전직교육원» : World → Entity → Prop
 
 opaque «설립» : World → Entity → Prop
@@ -125,8 +131,6 @@ opaque «국민» : World → Entity → Prop
 
 opaque «대한민국국민아님» : World → Entity → Prop
 
-opaque «국가공무원법33조해당» : World → Entity → Prop
-
 opaque «정관결격» : World → Entity → Prop
 
 opaque «해당» : World → Entity → Entity → Prop
@@ -186,8 +190,6 @@ opaque «직원» : World → Entity → Prop
 opaque «준용_국가공무원법7장» : World → Entity → Prop
 
 opaque «공무원아님임원» : World → Entity → Prop
-
-opaque «준용배제_국가공무원법64조» : World → Entity → Prop
 
 opaque «정부» : World → Entity → Prop
 
@@ -367,10 +369,6 @@ opaque «징역» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
 
-opaque «징역2년이하» : World → Entity → Prop
-
-opaque «벌금2천만원이하» : World → Entity → Prop
-
 opaque «처벌» : World → Entity → Entity → Prop
 
 opaque «기피» : World → Entity → Entity → Prop
@@ -395,7 +393,7 @@ def «과태료위임».delegated : Delegated Unit :=
 
 --| 국방전직교육원법 · L012072.A8 · 정의 «결격사유»
 def «결격사유» : World → Entity → Prop :=
-  fun w x => ((«대한민국국민아님» w x) ∨ («국가공무원법33조해당» w x) ∨ («정관결격» w x))
+  fun w x => ((«대한민국국민아님» w x) ∨ («□해당» (.ref "L001719.A33") w x) ∨ («정관결격» w x))
 
 --| 국방전직교육원법 · L012072.A1 · 규범 N1 (constitutive)
 --| 설립 선언, 목적 항목
@@ -801,7 +799,7 @@ def A12.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용배제_국가공무원법64조 (x 에 대해 국가공무원법 제64조가 준용되지 않음)
-    act := fun w x => («준용배제_국가공무원법64조» w x) }
+    act := fun w x => («준용배제_□» (.ref "L001719.A64") w x) }
 
 --| 국방전직교육원법 · L012072.A13.P1 · 규범 N1 (declaration)
 --| 조달 방법 4개(정부보조금 ∨ 차입금 ∨ 수탁수입금 ∨ 그밖의수입금)는 자금조달방법으로 열거됨
@@ -896,7 +894,7 @@ def A18.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사업연도 (x 는 사업연도이다), 결산서 (x 는 매 사업연도의 결산서이다)
     cond := fun w (x, k, e, a) => ((«사업연도» w k) ∧ («결산서» w k))
     --| 행위: 보고 (e 는 보고 행위이다), 다음해2월말 (사건 a 가 사업연도 k 의 다음 해 2월 말일까지 이루어짐)
-    act := fun w (x, k, e, a) => (∃ y : Entity, (∃ e : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ (Sym.evaluative2 "다음 해 2월 말일까지" "L012072.A18" w a k)))) }
+    act := fun w (x, k, e, a) => (∃ y : Entity, (∃ e : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ («다음해□» (.dayOfYear 2 0) w a k)))) }
 
 --| 국방전직교육원법 · L012072.A19 · 규범 N1 (obligation)
 --| 손실금 보전 후 나머지 잉여금을 다음 연도 수입으로 넘기는 두 행위를 하나의 의무 슬롯으로 묶음
@@ -1054,11 +1052,12 @@ def A26.N1 : NormB (Entity × Entity) :=
 def A28.N1 : SanctionB :=
   { src := "L012072.A28", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 징역2년이하 (x 는 2년 이하의 징역 형), 벌금2천만원이하 (x 는 2천만원 이하의 벌금 형)
-    subject := fun w x => (∃ c : Entity, ((«징역2년이하» w c) ∨ («벌금2천만원이하» w c)))
+    subject := fun w x => (∃ c : Entity, ((«징역□» (.bound .le (.period { years := 2 })) w c) ∨ («벌금□» (.bound .le (.money 20000000)) w c)))
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A25.N1 w (x, i, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 국방전직교육원법 · L012072.A29.P1 · 과태료 (필수, 국방부장관)
 def A29.P1 : SanctionB :=
@@ -1068,7 +1067,8 @@ def A29.P1 : SanctionB :=
     --| 부과 요건: 검사거부방해기피 (x 가 사건 e 로 제20조제3항에 따른 검사를 거부·방해 또는 기피함)
     trigger := fun w x => (∃ e : Entity, («검사거부방해기피» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 국방전직교육원법 · L012072.A27 · 간주 «공무원»
 def A27 : Deeming :=

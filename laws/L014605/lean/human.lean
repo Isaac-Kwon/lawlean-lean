@@ -28,6 +28,10 @@ opaque «자» : World → Entity → Prop
 opaque «자금» : World → Entity → Prop
 opaque «전까지» : World → Entity → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
+
 opaque «설립» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -274,13 +278,7 @@ opaque «징역» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
 
-opaque «제11조위반» : World → Entity → Prop
-
 opaque «비밀누설도용» : World → Entity → Prop
-
-opaque «징역2년이하» : World → Entity → Prop
-
-opaque «벌금500만이하» : World → Entity → Prop
 
 opaque «공단아닌자» : World → Entity → Prop
 
@@ -692,9 +690,9 @@ def A21.N2 : NormB (Entity × Entity) :=
 def A20 : SanctionB :=
   { src := "L014605", sort := "형벌", imposer := "법원", mandatory := false
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 제11조위반 (x 는 제11조(비밀누설 등의 금지)를 위반했다), 비밀누설도용 (x 는 직무상 알게 된 비밀을 누설하거나 도용했다), 징역2년이하 (x 에게 2년 이하의 징역을 처한다), 벌금500만이하 (x 에게 500만원 이하의 벌금을 처한다)
-    subject := fun w x => (∀ x : Entity, ((«사람» w x) → (((«제11조위반» w x) ∧ («비밀누설도용» w x)) → ((«징역2년이하» w x) ∨ («벌금500만이하» w x)))))
+    subject := fun w x => (∀ x : Entity, ((«사람» w x) → (((«□위반» (.ref "L014605.A11") w x) ∧ («비밀누설도용» w x)) → ((«징역□» (.bound .le (.period { years := 2 })) w x) ∨ («벌금□» (.bound .le (.money 5000000)) w x)))))
     --| 부과 요건: 제11조위반 (x 는 제11조(비밀누설 등의 금지)를 위반했다), 비밀누설도용 (x 는 직무상 알게 된 비밀을 누설하거나 도용했다)
-    trigger := fun w x => ((«제11조위반» w x) ∧ («비밀누설도용» w x))
+    trigger := fun w x => ((«□위반» (.ref "L014605.A11") w x) ∧ («비밀누설도용» w x))
     capOk := fun w x m => (True → m ≤ 5000000)
     violates := [] }
 
@@ -706,7 +704,8 @@ def A21.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A18.N1 w (x, c, e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 한국도로교통공단법 · L014605 · 간주 «공무원»
 def A10 : Deeming :=

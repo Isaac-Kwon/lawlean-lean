@@ -54,6 +54,8 @@ opaque Hyeopuisahang1 : World → Entity → Prop
 opaque Hyeopuicheseolchi4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Hwakbo : World → Entity → Entity → Prop
 
+opaque QBeomjoe : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Jineunghyeonghaesanggyotongjeongboseobiseujegong : World → Entity → Prop
 
 opaque Gukga : World → Entity → Prop
@@ -468,8 +470,6 @@ def Witakbangbeop.delegated : Delegated Unit :=
 
 opaque Misubeom : World → Entity → Prop
 
-opaque Je29joje1hangbeomjoe : World → Entity → Entity → Prop
-
 opaque Misu : World → Entity → Entity → Prop
 
 def Haesanggyotongjeongbo : World → Entity → Prop :=
@@ -488,7 +488,7 @@ def Jineunghyeonghaesanggyotongjeongboseobiseuseolbi : World → Entity → Prop
   fun w x => ((Seolbi w x) ∧ ((Haesangmuseontongsinmangguseong w x) ∨ (Jineunghyeonghaesanggyotongjeongbosiseutemguseong w x)))
 
 def Misubeomcheobeol : World → Entity → Prop :=
-  fun w x => (∃ i : Entity, ((Je29joje1hangbeomjoe w x i) ∧ (Misu w x i)))
+  fun w x => (∃ i : Entity, ((QBeomjoe (.ref "L013662.A29.P1") w x i) ∧ (Misu w x i)))
 
 def A1.N1 : NormB (Entity) :=
   { src := "L013662.A1"

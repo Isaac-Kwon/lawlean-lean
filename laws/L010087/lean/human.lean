@@ -31,6 +31,8 @@ opaque «협조요청/1» : World → Entity → Prop
 opaque «활성화/1» : World → Entity → Prop
 opaque «효율적체계적투명» : World → Entity → Prop
 
+opaque «□임명» : Quantity.Value → World → Entity → Prop
+
 opaque «목적선언» : World → Entity → Prop
 
 opaque «평화통일추구» : World → Entity → Entity → Prop
@@ -262,8 +264,6 @@ opaque «대북특별사절» : World → Entity → Prop
 opaque «임명» : World → Entity → Entity → Prop
 
 opaque «남북회담대표임명경우» : World → Entity → Prop
-
-opaque «2인이상임명» : World → Entity → Prop
 
 opaque «서열» : World → Entity → Prop
 
@@ -873,7 +873,7 @@ def A15.N6 : NormB (Entity × Entity) :=
     --| 주체: 통일부장관 (x 는 통일부장관)
     subject := fun w (x, e) => («통일부장관» w x)
     --| 조건: 2인이상임명 (e 는 2인 이상의 남북회담대표 또는 대북특별사절을 임명하는 경우)
-    cond := fun w (x, e) => («2인이상임명» w e)
+    cond := fun w (x, e) => («□임명» (.bound .ge (.count 2 "인")) w e)
     --| 행위: 서열 (x 는 남북회담대표 또는 대북특별사절의 서열), 수석대표지정 (x 가 e 로 수석남북회담대표 또는 수석대북특별사절을 지정함)
     act := fun w (x, e) => (∃ c : Entity, ((«서열» w c) ∧ («수석대표지정» w e x) ∧ Sym.«내용» w e c)) }
 

@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조사업분야",
+   "owner": "A11.N1",
+   "src": "L013233.A11.P1",
+   "status": "typed",
+   "stem": "□사업분야",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013233.A9"
+    }
+   ]
+  }
+ ]
+}

@@ -45,7 +45,6 @@ opaque «위반자» : World → Entity → Prop
 opaque «이유명시/1» : World → Entity → Prop
 opaque «장부기록/1» : World → Entity → Prop
 opaque «재위탁/3» : World → Entity → Entity → Entity → Prop
-opaque «제3조제6항» : World → Entity → Prop
 opaque «제조면허처분/1» : World → Entity → Prop
 opaque «제조위탁/3» : World → Entity → Entity → Entity → Prop
 opaque «제조장/1» : World → Entity → Prop
@@ -62,6 +61,11 @@ opaque «판매장/1» : World → Entity → Prop
 opaque «폐기» : World → Entity → Entity → Prop
 opaque «표지» : World → Entity → Prop
 opaque «표지부착/1» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «사용개시□전까지» : Quantity.Value → World → Entity → Entity → Prop
+opaque «준용대상_□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -94,8 +98,6 @@ opaque «재료혼합» : World → Entity → Entity → Prop
 opaque «무상제공목적첨가» : World → Entity → Entity → Prop
 
 opaque «제조장방문자» : World → Entity → Entity → Prop
-
-opaque «주세법제15조제1호해당» : World → Entity → Prop
 
 opaque «용기주입제조장» : World → Entity → Prop
 
@@ -187,10 +189,6 @@ opaque «대통령령판매업면허» : World → Entity → Prop
 def «대통령령판매업면허».delegated : Delegated Unit :=
   { src := "L013931.A8.P1", instrument := "대통령령", what := "판매장 이전 시 허가가 필요한 주류 판매업면허의 종류" }
 
-opaque «제7조제11호장소» : World → Entity → Prop
-
-opaque «제7조제13호장소» : World → Entity → Prop
-
 opaque «수리» : World → Entity → Entity → Prop
 
 opaque «신고수리여부» : World → Entity → Prop
@@ -214,8 +212,6 @@ opaque «정지처분사유» : World → Entity → Entity → Prop
 opaque «정지처분» : World → Entity → Entity → Prop
 
 opaque «정지기간» : World → Entity → Entity → Prop
-
-opaque «기간3개월이내» : World → Entity → Prop
 
 opaque «원인제거기간» : World → Entity → Prop
 
@@ -284,10 +280,6 @@ opaque «술덧» : World → Entity → Prop
 opaque «밑술제조면허» : World → Entity → Prop
 
 opaque «보유» : World → Entity → Entity → Prop
-
-opaque «준용대상_제11조» : World → Entity → Prop
-
-opaque «준용대상_제13조» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -417,8 +409,6 @@ opaque «신규제조반출» : World → Entity → Entity → Prop
 opaque «상표» : World → Entity → Entity → Prop
 
 opaque «사용개시» : World → Entity → Entity → Prop
-
-opaque «사용개시2일전까지» : World → Entity → Entity → Prop
 
 opaque «주류제조위탁자» : World → Entity → Prop
 
@@ -558,8 +548,6 @@ opaque «수리여부» : World → Entity → Prop
 
 opaque «처리기간연장» : World → Entity → Prop
 
-opaque «제2항기간» : World → Entity → Prop
-
 opaque «처리기간» : World → Entity → Prop
 
 opaque «신고대상» : World → Entity → Prop
@@ -597,8 +585,6 @@ opaque «침해» : World → Entity → Entity → Prop
 opaque «처분취소변경» : World → Entity → Entity → Prop
 
 opaque «주류제조수탁자» : World → Entity → Prop
-
-opaque «제3장제17조적용» : World → Entity → Entity → Prop
 
 opaque «반출» : World → Entity → Prop
 
@@ -805,7 +791,7 @@ def A3.N3 : NormB (Entity × Entity) :=
     --| 행위: 주류제조행위 (사건 e 에서 x 가 주류 m 을 제조한다)
     act := fun w (x, e) => ¬ («주류제조행위» w e x)
     --| 면제: 주류희석 (사건 e 에서 x 가 제조장에서 주류를 물로 희석한다), 제조장 (c 는 x 가 밑술 또는 술덧을 제조하는 제조장이다), 재료혼합 (사건 e 에서 x 가 제조장에서 첨가 가능한 재료를 섞는다), 무상제공목적첨가 (사건 e 에서 x 가 판매 목적 없이 무상 제공을 위해 재료나 식품을 첨가한다), 제조장방문자 (y 는 주류 제조장을 방문한 사람이다), 제조장반출 (사건 e 에서 x 가 주정을 제조장에서 반출한다), 주세법제15조제1호해당 (주세법 제15조제1호(제조장에서 마신 경우)에 해당한다)
-    exempt := fun w (x, e) => (∃ c i y : Entity, (((«주류희석» w e x) ∧ («제조장» w c x)) ∨ ((«재료혼합» w e x) ∧ («제조장» w c x)) ∨ ((«무상제공목적첨가» w e x) ∧ («제조장방문자» w y e) ∧ ¬ ((«제조장반출» w e i) ∧ ¬ («주세법제15조제1호해당» w e))))) }
+    exempt := fun w (x, e) => (∃ c i y : Entity, (((«주류희석» w e x) ∧ («제조장» w c x)) ∨ ((«재료혼합» w e x) ∧ («제조장» w c x)) ∨ ((«무상제공목적첨가» w e x) ∧ («제조장방문자» w y e) ∧ ¬ ((«제조장반출» w e i) ∧ ¬ («□해당» (.ref "L001566.A15.I1") w e))))) }
 
 --| 주류 면허 등에 관한 법률 · L013931.A3.P3 · 규범 N4 (permission)
 def A3.N4 : NormB (Entity × Entity) :=
@@ -954,7 +940,7 @@ def A5.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용 (x 는 다른 법령 규정을 이 법 적용에 준용하는 조항)
-    act := fun w x => (∃ auto5 : Entity, ((«제3조제6항» w auto5) ∧ («준용/2» w x auto5))) }
+    act := fun w x => (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L013931.A3.P6")) ∧ («준용/2» w x auto5))) }
 
 --| 주류 면허 등에 관한 법률 · L013931.A6.P1 · 규범 N1 (permission)
 --| 조건 대상 c 는 기한·제조범위·판매범위·준수사항 등
@@ -1038,9 +1024,9 @@ def A11.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 관할세무서장 (y 는 사건 k 를 관할하는 세무서장이다), 주류제조면허자 (x 는 주류 제조면허를 받은 자이다)
     subject := fun w (x, k, e, t, y) => ((«관할세무서장/1» w x) ∧ («주류제조면허자» w y))
     --| 조건: 정지처분사유 (사건 k 는 x 에 대한 주류 제조·반출 정지처분 사유가 되는 사건이다 (호별 사유를 한데 묶은 원시 술어)), 기간3개월이내 (기간 t 는 3개월 이내이다), 원인제거기간 (기간 t 는 원인이 제거될 때까지의 기간이다 (제10호·제12호 한정))
-    cond := fun w (x, k, e, t, y) => ((«정지처분사유» w k y) ∧ Sym.«행위자» w k y ∧ ((«정지처분사유» w k y) → ((«기간3개월이내» w t) ∨ («원인제거기간» w t))))
+    cond := fun w (x, k, e, t, y) => ((«정지처분사유» w k y) ∧ Sym.«행위자» w k y ∧ ((«정지처분사유» w k y) → ((«기간□» (.bound .le (.period { months := 3 })) w t) ∨ («원인제거기간» w t))))
     --| 행위: 정지처분 (사건 e 는 x 에 대한 주류의 제조 또는 반출 정지처분이다), 정지기간 (기간 t 는 사건 e 의 정지 기간이다), 기간3개월이내 (기간 t 는 3개월 이내이다)
-    act := fun w (x, k, e, t, y) => (∃ e t : Entity, ((«정지처분» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ («정지기간» w e t) ∧ («기간3개월이내» w t))) }
+    act := fun w (x, k, e, t, y) => (∃ e t : Entity, ((«정지처분» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ («정지기간» w e t) ∧ («기간□» (.bound .le (.period { months := 3 })) w t))) }
 
 --| 주류 면허 등에 관한 법률 · L013931.A11.P2 · 규범 N2 (permission)
 --| 허용 권한(power). 정지처분 후 반제품이 있을 때에 한함
@@ -1088,7 +1074,7 @@ def A14.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용대상_제11조 (제11조(주류의 제조 또는 반출의 정지)가 준용되는 사건 관계 (mutatis)), 준용대상_제13조 (제13조(주류 제조면허의 취소)가 준용되는 사건 관계 (mutatis))
-    act := fun w x => ((«준용대상_제11조» w x) ∧ («준용대상_제13조» w x)) }
+    act := fun w x => ((«준용대상_□» (.ref "L013931.A11") w x) ∧ («준용대상_□» (.ref "L013931.A13") w x)) }
 
 --| 주류 면허 등에 관한 법률 · L013931.A14_2.P1 · 규범 N1 (obligation)
 --| 제2호 시설기준 미달은 보완명령 불이행 한정; 제5호 금액비율 기준은 세금계산서위반비율 measure 로 판정; 제8호 단순가공은 단순가공 위임에 의해 제외
@@ -1243,7 +1229,7 @@ def A18.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 주류 (x 는 주세법상 주류), 상표 (m 은 주류 i 의 상표), 사용개시 (사건 e 는 상표 m 의 사용 개시), 주류제조위탁자 (x 는 주류 제조 위탁자), 수입면허자 (x 는 제5조제1항에 따라 주류를 수입하는 업의 면허를 받은 자)
     cond := fun w (x, i, m, e) => ((«주류» w i) ∧ («상표» w m i) ∧ («사용개시» w e m) ∧ ((«주류제조위탁자» w x) ∨ («수입면허자» w x)))
     --| 행위: 신고 (사건 e 는 신고), 세무서장 (x 는 관할 세무서장), 사용개시2일전까지 (사건 e 는 사용개시 2일 전까지 이루어짐)
-    act := fun w (x, i, m, e) => (∃ y : Entity, (∃ f : Entity, ((«신고/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f m ∧ («세무서장» w y) ∧ («사용개시2일전까지» w f e))))
+    act := fun w (x, i, m, e) => (∃ y : Entity, (∃ f : Entity, ((«신고/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f m ∧ («세무서장» w y) ∧ («사용개시□전까지» (.period { days := 2 }) w f e))))
     --| 면제: 외국반출 (주류 i 는 외국으로 반출되는 주류), 단순변경 (상표 m 의 변경이 단순 변경), 수입주류 (주류 i 는 관세법에 따라 수입되는 주류)
     exempt := fun w (x, i, m, e) => (((«외국반출» w i) ∧ («단순변경» w m)) ∨ («수입주류» w i)) }
 

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001270
 open Lawlean Lawlean.Sym
 
-opaque «4월말» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «겸직근무/1» : World → Entity → Prop
 opaque «공단이사장» : World → Entity → Prop
@@ -1009,7 +1008,7 @@ def A29.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업실적 (x 는 사업실적), 결산서 (x 는 결산서(決算書))
     cond := fun w (x, r, k) => (∃ y z : Entity, ((«사업실적» w r) ∧ («결산서» w k) ∧ («사업연도종료» w y) ∧ («다음사업연도» w z y)))
     --| 행위: 법무부장관 (x 는 법무부장관)
-    act := fun w (x, r, k) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«법무부장관» w auto16) ∧ Sym.«상대방» w e auto16)) ∧ Sym.«대상» w e k ∧ Sym.«내용» w e r ∧ (∃ auto17 : Entity, ((«4월말» w auto17) ∧ («기한» w e auto17))))) }
+    act := fun w (x, r, k) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«법무부장관» w auto16) ∧ Sym.«상대방» w e auto16)) ∧ Sym.«대상» w e k ∧ Sym.«내용» w e r ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.dayOfYear 4 0)) ∧ («기한» w e auto17))))) }
 
 --| 법률구조법 · L001270.A30 · 규범 N1 (declaration)
 --| '충당하고'의 목적은 이월손실금의 보전; 선언적 표현으로 분류

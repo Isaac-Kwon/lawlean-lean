@@ -1,0 +1,146 @@
+{
+ "counts": {
+  "ordinal": 2,
+  "ref_unresolved": 1,
+  "typed": 6,
+  "typed_denotes": 1,
+  "typed_generic": 5,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년",
+   "owner": "A6_9.N4",
+   "src": "L000812.A6_9.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "무효일부터1년경과",
+   "owner": "A10.N6",
+   "src": "L000812.A10.P6",
+   "status": "typed",
+   "stem": "무효일부터□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1호사항",
+   "owner": "A24.N4",
+   "ref": {
+    "item": 1
+   },
+   "src": "L000812.A24.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "인원수15이내",
+   "owner": "A32_2.N2",
+   "reason": "digits not understood: '15'",
+   "src": "L000812.A32_2.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기2년",
+   "owner": "A44_2.N7",
+   "src": "L000812.A44_2.P5",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1·2항행위목적",
+   "owner": "A48.N3",
+   "src": "L000812.A48.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1·2항행위홍보",
+   "owner": "A48.N3",
+   "src": "L000812.A48.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제51조제1호행위",
+   "owner": "A51",
+   "src": "L000812",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000812.A51.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제48조제3항제3호위반",
+   "owner": "A53.I1",
+   "src": "L000812.A53",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000812.A48.P3.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제49조제1항위반",
+   "owner": "A53.I2",
+   "src": "L000812.A53",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000812.A49.P1"
+    }
+   ]
+  }
+ ]
+}

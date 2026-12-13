@@ -1,0 +1,138 @@
+{
+ "counts": {
+  "index": 1,
+  "ordinal": 5,
+  "typed": 4,
+  "typed_denotes": 1,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "통보불이행3회이상",
+   "owner": "A12_2.N2",
+   "src": "L009371.A12_2.P2",
+   "status": "typed",
+   "stem": "통보불이행□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 3,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자위탁업무",
+   "owner": "A21_5.N6",
+   "src": "L009371.A21_5.I6",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "ot",
+   "name": "산업발전특별필요2",
+   "owner": "A31.N2",
+   "src": "L009371.A31.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "근무일5일이내",
+   "owner": "A35_2.N4",
+   "src": "L009371.A35_2.P3",
+   "status": "typed",
+   "stem": "근무일□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 5,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "근무일20일이내",
+   "owner": "A35_2.N5",
+   "src": "L009371.A35_2.P4",
+   "status": "typed",
+   "stem": "근무일□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 20,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A35_4.N1",
+   "src": "L009371.A35_4.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A35_4.N2",
+   "src": "L009371.A35_4.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A35_4.N3",
+   "src": "L009371.A35_4.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A35_4.N4",
+   "src": "L009371.A35_4.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5000만원",
+   "owner": "A35_8.N1",
+   "src": "L009371.A35_8.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 50000000
+    }
+   ]
+  }
+ ]
+}

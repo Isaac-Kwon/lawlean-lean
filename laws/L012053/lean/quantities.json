@@ -1,0 +1,104 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 5,
+  "typed_denotes": 1,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일이내",
+   "owner": "A8_3.N1",
+   "src": "L012053.A8_3.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항지원필요",
+   "owner": "A9.N5",
+   "src": "L012053.A9.P3",
+   "status": "typed",
+   "stem": "□지원필요",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012053.A9.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항업무",
+   "owner": "A19.N2",
+   "src": "L012053.A19.P2",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012053.A19.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "A25.N1",
+   "src": "L012053.A25.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3항절차",
+   "owner": "A25.N5",
+   "src": "L012053.A25.P4",
+   "status": "typed",
+   "stem": "□절차",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012053.A25.P3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3항조정필요",
+   "owner": "A25.N6",
+   "src": "L012053.A25.P5",
+   "status": "typed",
+   "stem": "□조정필요",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012053.A25.P3"
+    }
+   ]
+  }
+ ]
+}

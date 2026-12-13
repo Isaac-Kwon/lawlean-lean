@@ -7,9 +7,7 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001546
 open Lawlean Lawlean.Sym
 
-opaque «10분의1이상» : World → Entity → Prop
 opaque «25조원» : World → Entity → Prop
-opaque «3개월» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «공고방법사항» : World → Entity → Prop
 opaque «공급» : World → Entity → Prop
@@ -66,6 +64,10 @@ opaque «편성/1» : World → Entity → Prop
 opaque «합계액» : World → Entity → Prop
 opaque «회계사항» : World → Entity → Prop
 opaque «회계연도» : World → Entity → Prop
+
+opaque «□검사» : Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «설립» : World → Entity → Prop
 
@@ -333,13 +335,9 @@ opaque «보증채무부담» : World → Entity → Entity → Prop
 
 opaque «국회동의» : World → Entity → Entity → Prop
 
-opaque «국가재정법92조» : World → Entity → Entity → Prop
-
 opaque «발행» : World → Entity → Entity → Prop
 
 opaque «수출입금융채권» : World → Entity → Prop
-
-opaque «국가재정법92조적용» : World → Entity → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -416,8 +414,6 @@ opaque «기능보완» : World → Entity → Entity → Prop
 opaque «기능장려» : World → Entity → Entity → Prop
 
 opaque «경쟁» : World → Entity → Entity → Prop
-
-opaque «제18조업무» : World → Entity → Prop
 
 opaque «이행» : World → Entity → Entity → Prop
 
@@ -568,8 +564,6 @@ opaque «업무상황» : World → Entity → Prop
 opaque «장부서류» : World → Entity → Prop
 
 opaque «필요사항» : World → Entity → Prop
-
-opaque «제1항검사» : World → Entity → Prop
 
 opaque «금융감독원직원» : World → Entity → Prop
 
@@ -1392,7 +1386,7 @@ def A20.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, i, k) => («정부» w x)
     --| 조건: 보증채무부담 (정부 x 가 보증 채무 y 를 부담하다), 국가재정법92조적용 (사건 k 는 국가재정법 제92조에 따른 절차이다 (인자 2: 사건, 개체))
-    cond := fun w (x, i, k) => ((«보증채무부담» w x i) ∧ («국가재정법92조적용» w k x))
+    cond := fun w (x, i, k) => ((«보증채무부담» w x i) ∧ («□적용» (.ref "L010301.A92") w k x))
     --| 행위: 국회동의 (사건 e 는 국회의 동의를 받는 것이다)
     act := fun w (x, i, k) => (∃ e : Entity, ((«국회동의» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e i)) }
 
@@ -1500,7 +1494,7 @@ def A24.N1 : NormB (Entity × Entity) :=
     --| 주체: 수출입은행 (수출입은행 (정의어))
     subject := fun w (x, e) => («수출입은행» w x)
     --| 조건: 제18조업무 (a 는 제18조에 따른 업무), 업무수행 (e 는 사건 e 에서 수출입은행 x 가 제18조에 따른 업무를 수행하는 행위)
-    cond := fun w (x, e) => (∃ b : Entity, ((«제18조업무» w b) ∧ («업무수행» w e x)))
+    cond := fun w (x, e) => (∃ b : Entity, ((«□업무» (.ref "L001546.A18") w b) ∧ («업무수행» w e x)))
     --| 행위: 금융기관 (x 는 다른 금융기관), 협력 (e 는 x 가 다른 금융기관과 협력하는 사건)
     act := fun w (x, e) => (∃ e1 y : Entity, ((«금융기관» w y) ∧ («협력» w e1 x) ∧ Sym.«상대방» w e1 y))
     --| 면제: -
@@ -1673,7 +1667,7 @@ def A35.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 수출입은행 (수출입은행 (정의어)), 사업연도종료 (사업연도 a 가 끝났다 (기한 기산점))
     cond := fun w (x, e, c, a) => ((«수출입은행» w x) ∧ («사업연도종료» w a x))
     --| 행위: 작성 (사건 e 에서 행위자가 결산서 c 를 작성한다), 결산서 (x 는 결산서이다)
-    act := fun w (x, e, c, a) => (∃ e c : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («결산서» w c) ∧ (∃ auto20 : Entity, ((«3개월» w auto20) ∧ («기한내» w e a auto20))))) }
+    act := fun w (x, e, c, a) => (∃ e c : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («결산서» w c) ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.period { months := 3 })) ∧ («기한내» w e a auto20))))) }
 
 --| 한국수출입은행법 · L001546.A36 · 규범 N1 (obligation)
 --| 각 호의 순위에 따른 처리 순서 적용
@@ -1696,7 +1690,7 @@ def A36.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이익금 (x 는 이익금), 자본금미달 (x 의 자본금에 아직 달하지 않음)
     cond := fun w (x, i, a) => ((«이익금» w i) ∧ («자본금미달» w a x))
     --| 행위: 적립 (e 는 이익금 적립 행위)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«적립» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto21 : Entity, ((«10분의1이상» w auto21) ∧ («수량» w e auto21))))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«적립» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.bound .ge (.ratio (mkRat 1 10)))) ∧ («수량» w e auto21))))) }
 
 --| 한국수출입은행법 · L001546.A36.I2 · 규범 N3 (power)
 --| 대통령령으로 정하는 바에 따라 승인을 받는 절차는 위임 대상이므로 승인 술어로만 표현
@@ -1801,7 +1795,7 @@ def A41.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 재정경제부장관 (x 는 재정경제부장관)
     subject := fun w (x, k, z) => («재정경제부장관» w x)
     --| 조건: 제1항검사 (x 는 제41조제1항에 따른 검사이다)
-    cond := fun w (x, k, z) => («제1항검사» w k)
+    cond := fun w (x, k, z) => («□검사» (.ref "L001546.A41.P1") w k)
     --| 행위: -
     act := fun w (x, k, z) => (∃ e : Entity, ((«위탁» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e k ∧ («금융감독원장» w z))) }
 

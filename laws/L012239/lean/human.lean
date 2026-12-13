@@ -26,7 +26,6 @@ opaque «운영평가기준» : World → Entity → Prop
 opaque «이법» : World → Entity → Prop
 opaque «이월/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «접수/1» : World → Entity → Prop
-opaque «주기5년» : World → Entity → Prop
 opaque «차입/1» : World → Entity → Prop
 opaque «출연또는보조/1» : World → Entity → Prop
 opaque «충당/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -40,6 +39,8 @@ opaque «협력/1» : World → Entity → Prop
 opaque «협약체결/1» : World → Entity → Prop
 opaque «활동» : World → Entity → Prop
 opaque «효율적운영» : World → Entity → Prop
+
+opaque «주기□» : Quantity.Value → World → Entity → Prop
 
 opaque «주권» : World → Entity → Prop
 
@@ -522,7 +523,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, e, y) => («기후에너지환경부장관» w x)
     --| 조건: 생물자원관 (x 는 생물자원관 (생물자원 보전을 위한 시설))
-    cond := fun w (x, e, y) => (∃ z : Entity, ((«생물자원관» w z) ∧ («효율적운영» w z) ∧ («주기5년» w e)))
+    cond := fun w (x, e, y) => (∃ z : Entity, ((«생물자원관» w z) ∧ («효율적운영» w z) ∧ («주기□» (.period { years := 5 }) w e)))
     --| 행위: 수립 (e 는 x 가 대상 y 를 수립하는 사건), 생물자원관기본계획 (x 는 생물자원관기본계획(약칭 기본계획))
     act := fun w (x, e, y) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («생물자원관기본계획» w y))) }
 
@@ -1197,7 +1198,8 @@ def A33.P1.I1 : SanctionB :=
     --| 부과 요건: 검사거부 (x 는 제25조제1항 검사를 거부·방해하거나 기피하거나 자료제출을 하지 않거나 거짓으로 제출한 자)
     trigger := fun w x => («검사거부» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 생물자원관의 설립 및 운영에 관한 법률 · L012239.A33.P1.I2 · 과태료 (필수, 기후에너지환경부장관)
 def A33.P1.I2 : SanctionB :=
@@ -1207,7 +1209,8 @@ def A33.P1.I2 : SanctionB :=
     --| 부과 요건: 명칭사용 (x 는 제29조를 위반하여 생물자원관법인의 명칭 또는 유사 명칭을 사용한 자)
     trigger := fun w x => («명칭사용» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 생물자원관의 설립 및 운영에 관한 법률 · L012239.A31 · 간주 «공무원»
 def A31 : Deeming :=

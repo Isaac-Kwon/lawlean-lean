@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001642
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
 opaque «가까운경찰관서에» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -22,7 +21,6 @@ opaque «계획서변경의사» : World → Entity → Entity → Prop
 opaque «관리자» : World → Entity → Entity → Prop
 opaque «구성» : World → Entity → Prop
 opaque «기간내» : World → Entity → Entity → Entity → Prop
-opaque «기간내6개월» : World → Entity → Prop
 opaque «기기» : World → Entity → Prop
 opaque «날짜» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
@@ -88,7 +86,6 @@ opaque «재발급신청» : World → Entity → Entity → Prop
 opaque «재해예방부적당» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «정기점검완료/3» : World → Entity → Entity → Entity → Prop
-opaque «제13조제2항» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제작/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -139,6 +136,12 @@ opaque «화약류폐기신고/1» : World → Entity → Prop
 opaque «화약류폐기자» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 opaque «휴업신고/1» : World → Entity → Prop
+
+opaque «□각호해당» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «기간내□» : Quantity.Value → World → Entity → Prop
+opaque «면허취소후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «취소후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «제조판매운반소지사용» : World → Entity → Entity → Prop
 
@@ -202,12 +205,6 @@ opaque «구조성능기준» : World → Entity → Prop
 opaque «안전기준적합» : World → Entity → Prop
 
 opaque «제조허가대상» : World → Entity → Prop
-
-opaque «제4조» : World → Entity → Prop
-
-opaque «제4조의2» : World → Entity → Prop
-
-opaque «제5조» : World → Entity → Prop
 
 opaque «수출입허가» : World → Entity → Entity → Prop
 
@@ -445,8 +442,6 @@ opaque «위장품» : World → Entity → Prop
 
 opaque «우려있음» : World → Entity → Entity → Prop
 
-opaque «제1항각호해당» : World → Entity → Prop
-
 opaque «기간» : World → Entity → Prop
 
 opaque «외국인» : World → Entity → Prop
@@ -578,12 +573,6 @@ def «기술기준준수».delegated : Delegated Unit :=
 opaque «결격사유준용» : World → Entity → Prop
 
 opaque «취급» : World → Entity → Entity → Prop
-
-opaque «18세미만» : World → Entity → Prop
-
-opaque «제5조해당» : World → Entity → Prop
-
-opaque «제13조해당» : World → Entity → Prop
 
 opaque «일시소지예외» : World → Entity → Entity → Prop
 
@@ -814,8 +803,6 @@ opaque «화약류보안책임자면허» : World → Entity → Prop
 opaque «연령미달» : World → Entity → Prop
 
 opaque «신체기능결여» : World → Entity → Prop
-
-opaque «면허취소후1년미경과» : World → Entity → Prop
 
 opaque «소지허가결격» : World → Entity → Prop
 
@@ -1523,7 +1510,7 @@ def A3.N2 : NormB (Entity) :=
     --| 조건: 인체보호가스발생기 (x 는 자동차에어백용 등 인체보호용 가스발생기로서 행정안전부령 안전기준에 해당하는 것), 안전기준적합 (x 는 행정안전부령으로 정하는 안전기준에 해당함)
     cond := fun w x => ((«인체보호가스발생기» w x) ∧ («안전기준적합» w x))
     --| 행위: 제4조 (b 는 제4조 (제조업의 허가) 조문), 제4조의2 (b 는 제4조의2 (제조업자의 지위승계) 조문), 제5조 (b 는 제5조 (제조업자의 결격사유) 조문), 적용배제 (c 는 법령 조문 k 가 사건 a 의 대상에 적용되지 않음)
-    act := fun w x => (∃ e : Entity, (∀ b : Entity, (¬ ((«제4조» w b) ∨ («제4조의2» w b) ∨ («제5조» w b)) → ¬ («적용배제» w e b)))) }
+    act := fun w x => (∃ e : Entity, (∀ b : Entity, (¬ ((Quantity.denotes w b (.ref "L001642.A4")) ∨ (Quantity.denotes w b (.ref "L001642.A4_2")) ∨ (Quantity.denotes w b (.ref "L001642.A5"))) → ¬ («적용배제» w e b)))) }
 
 --| 총포ㆍ도검ㆍ화약류 등의 안전관리에 관한 법률 · L001642.A3.P3 · 규범 N3 (constitutive)
 --| 군수용 총포·도검·화약류·분사기·전자충격기·석궁에 대해 이 법 전체 적용배제
@@ -1684,7 +1671,7 @@ def A6.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 시도경찰청장 (x 는 시ㆍ도경찰청장 (출입국항 소재지 관할))
     subject := fun w (x, i, e, l) => («시도경찰청장» w x)
     --| 조건: 허가취소 (사건 e 에서 허가관청 x 가 총포 i 의 소지허가를 취소한다), 같은종류영업 (x 가 취소된 영업과 같은 종류의 영업을 하려 한다), 영업장소 (x 가 장소 y 에서 영업하다)
-    cond := fun w (x, i, e, l) => (∃ e : Entity, ((«허가취소» w e i) ∧ («기간내6개월» w e) ∧ («같은종류영업» w i l) ∧ («영업장소» w i l)))
+    cond := fun w (x, i, e, l) => (∃ e : Entity, ((«허가취소» w e i) ∧ («기간내□» (.period { months := 6 }) w e) ∧ («같은종류영업» w i l) ∧ («영업장소» w i l)))
     --| 행위: 허가하다 (x 가 사건 i 에 대해 허가를 한다)
     act := fun w (x, i, e, l) => ¬ (∃ g : Entity, ((«허가하다» w x g) ∧ Sym.«대상» w g i)) }
 
@@ -1846,7 +1833,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도경찰청장 (x 는 시ㆍ도경찰청장 (출입국항 소재지 관할)), 경찰서장 (x 는 경찰서장)
     subject := fun w (x, y, u) => ((«시도경찰청장» w x) ∨ («경찰서장» w x))
     --| 조건: 우려있음 (x 가 개체 y 의 생명·재산·공공안전을 해칠 우려가 있다고 인정됨), 제1항각호해당 (x 는 제1항 각 호의 어느 하나에 해당함)
-    cond := fun w (x, y, u) => ((«우려있음» w x u) ∧ («제1항각호해당» w y))
+    cond := fun w (x, y, u) => ((«우려있음» w x u) ∧ («□각호해당» (.ref "L001642.A13.P1") w y))
     --| 행위: 소지허가받음 (x 가 개체 y 의 소지허가를 받음)
     act := fun w (x, y, u) => ¬ («소지허가받음» w y u) }
 
@@ -2101,7 +2088,7 @@ def A19.N1 : NormB (Entity × Entity) :=
   { src := "L001642.A19"
     kind := .prohibition
     --| 주체: 18세미만 (x 는 18세 미만인 자), 제5조해당 (x 는 제5조 각 호의 어느 하나(제4호 제외)에 해당하는 자), 제13조해당 (x 는 제13조제1항 각 호(제1호 제외)의 어느 하나에 해당하는 자)
-    subject := fun w (x, y) => ((«18세미만» w x) ∨ («제5조해당» w x) ∨ («제13조해당» w x))
+    subject := fun w (x, y) => ((Quantity.ageIs .lt 18 w x) ∨ («□해당» (.ref "L001642.A5") w x) ∨ («□해당» (.ref "L001642.A13") w x))
     --| 조건: 총포류 (i 는 총포·도검·화약류·분사기·전자충격기·석궁 중 하나)
     cond := fun w (x, y) => («총포류» w y)
     --| 행위: 취급 (x 가 물건 y(총포·도검·화약류·분사기·전자충격기·석궁)를 제조·판매·수수·적재·운반·저장·소지·사용·폐기 등으로 취급하는 행위)
@@ -2115,7 +2102,7 @@ def A19.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L001642.A19"
     kind := .prohibition
     --| 주체: 18세미만 (x 는 18세 미만인 자), 제5조해당 (x 는 제5조 각 호의 어느 하나(제4호 제외)에 해당하는 자), 제13조해당 (x 는 제13조제1항 각 호(제1호 제외)의 어느 하나에 해당하는 자)
-    subject := fun w (x, y, z) => ((«18세미만» w x) ∨ («제5조해당» w x) ∨ («제13조해당» w x))
+    subject := fun w (x, y, z) => ((Quantity.ageIs .lt 18 w x) ∨ («□해당» (.ref "L001642.A5") w x) ∨ («□해당» (.ref "L001642.A13") w x))
     --| 조건: 총포류 (i 는 총포·도검·화약류·분사기·전자충격기·석궁 중 하나), 취급 (x 가 물건 y(총포·도검·화약류·분사기·전자충격기·석궁)를 제조·판매·수수·적재·운반·저장·소지·사용·폐기 등으로 취급하는 행위)
     cond := fun w (x, y, z) => ((«총포류» w y) ∧ («취급» w x y))
     --| 행위: 취급 (x 가 물건 y(총포·도검·화약류·분사기·전자충격기·석궁)를 제조·판매·수수·적재·운반·저장·소지·사용·폐기 등으로 취급하는 행위)
@@ -2312,7 +2299,7 @@ def A23.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 물건 (x 는 물건 (유체물 및 전기 기타 관리할 수 있는 자연력)), 유실매몰물건 (x 는 유실·매몰되었거나 정당하게 관리되고 있지 아니하는 총포·도검·화약류·분사기·전자충격기·석궁으로 인정되는 물건), 발견 (x 가 물건 i 를 발견하는 사건 e (vars: e,x,i 중 술어는 발견(e,x,i) 이 아니라 2항 행위 술어)), 습득 (a 는 x 가 물건 i 를 습득한 사건)
     cond := fun w (x, i, a) => ((«물건» w i) ∧ («유실매몰물건» w i) ∧ («발견/3» w a x i) ∧ («습득/3» w a x i))
     --| 행위: 신고 (x 가 허가관청 y 에 선임·해임을 신고하는 사건), 24시간이내 (a 에서 e 까지 24시간 이내)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («가까운경찰관서에» w e) ∧ (Sym.timely "24시간 이내에" "L001642.A23" w a e))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («가까운경찰관서에» w e) ∧ (Quantity.span .le ({ hours := 24 }) w a e))) }
 
 --| 총포ㆍ도검ㆍ화약류 등의 안전관리에 관한 법률 · L001642.A23 · 규범 N2 (prohibition)
 --| 경찰공무원 지시 예외는 cond 에 부정으로 반영; 경찰공무원 지시 관계는 간략화
@@ -2406,7 +2393,7 @@ def A25.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 관할허가기관 (기관 x 는 장소 y 를 관할하는 시ㆍ도경찰청장 또는 경찰서장)
     subject := fun w (a, x, y, e) => («관할허가기관» w a y)
     --| 조건: 허가취소 (사건 e 에서 허가관청 x 가 총포 i 의 소지허가를 취소한다), 취소후6개월내 (사건 a 로부터 6개월 이내 시점 e), 설치하려는자 (x 가 장소 y 에 화약류저장소를 설치하려 함)
-    cond := fun w (a, x, y, e) => ((«허가취소» w e x) ∧ (Sym.timely "6개월 이내" "L001642.A25.P4" w e y) ∧ («설치하려는자» w x y))
+    cond := fun w (a, x, y, e) => ((«허가취소» w e x) ∧ («취소후□» (.bound .le (.period { months := 6 })) w e y) ∧ («설치하려는자» w x y))
     --| 행위: 설치허가 (h 는 x 가 화약류저장소 y 를 설치하기 위해 받은 시ㆍ도경찰청장 또는 경찰서장의 허가)
     act := fun w (a, x, y, e) => ¬ (∃ h : Entity, ((«설치허가» w h x) ∧ Sym.«대상» w h y)) }
 
@@ -2552,7 +2539,7 @@ def A29.N1 : NormB (Entity × Entity) :=
     --| 행위: 면허받다 (x 가 면허 i 를 받다)
     act := fun w (x, i) => ¬ («면허받다» w x i)
     --| 면제: 연령미달 (x 는 20세 미만인 사람), 신체기능결여 (x 는 색맹·색약·시각·청각·언어 기능 또는 팔다리 활동이 뚜렷하게 온전하지 못한 사람), 면허취소후1년미경과 (x 는 제30조제1항에 따라 면허가 취소된 날부터 1년이 지나지 아니한 사람(제28조제4항 위반 취소 제외)), 소지허가결격 (x 는 제13조제1항 각 호(제1호 제외)의 어느 하나에 해당하는 사람)
-    exempt := fun w (x, i) => ¬ ((«연령미달» w x) ∨ («신체기능결여» w x) ∨ («면허취소후1년미경과» w x) ∨ («소지허가결격» w x)) }
+    exempt := fun w (x, i) => ¬ ((«연령미달» w x) ∨ («신체기능결여» w x) ∨ («면허취소후□미경과» (.period { years := 1 }) w x) ∨ («소지허가결격» w x)) }
 
 --| 총포ㆍ도검ㆍ화약류 등의 안전관리에 관한 법률 · L001642.A29.P2 · 규범 N2 (declaration)
 def A29.N2 : NormB (Entity) :=
@@ -2563,7 +2550,7 @@ def A29.N2 : NormB (Entity) :=
     --| 조건: 화약류보안책임자면허 (i 는 화약류제조보안책임자 또는 화약류관리보안책임자의 면허)
     cond := fun w i => («화약류보안책임자면허» w i)
     --| 행위: 준용 (규정 i 를 이 조문 사안에 맞게 적용한다)
-    act := fun w i => (∃ auto15 : Entity, ((«제13조제2항» w auto15) ∧ («준용» w i auto15))) }
+    act := fun w i => (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.ref "L001642.A13.P2")) ∧ («준용» w i auto15))) }
 
 --| 총포ㆍ도검ㆍ화약류 등의 안전관리에 관한 법률 · L001642.A31.P1 · 규범 N1 (obligation)
 --| 화약류 제조 작업에 관한 사항을 주관
@@ -2657,7 +2644,7 @@ def A32.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기술기준미달, 시험결과통보 (x 가 시험 결과 e 를 통보받음)
     cond := fun w (x, i, a) => ((«기술기준미달» w i) ∧ (∃ e : Entity, ((«시험결과통보» w x e) ∧ («날짜» w a))))
     --| 행위: 폐기 (사건 e 는 화약류 i 의 폐기)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«폐기» w x i) ∧ (∃ auto16 : Entity, ((«30일» w auto16) ∧ («기간내» w e a auto16)))))
+    act := fun w (x, i, a) => (∃ e : Entity, ((«폐기» w x i) ∧ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.period { days := 30 })) ∧ («기간내» w e a auto16)))))
     --| 대체 이행: 폐기량다량 (폐기량이 많거나 그 밖에 부득이한 사유), 사유소명 (x 가 사유 k 를 시·도경찰청장에게 소명함), 폐기기간연장 (청장 x 가 폐기 기간 e 를 30일 범위에서 연장함)
     alt := fun w (x, i, a) => ((OT.evaluative "폐기량이 많거나 그 밖에 부득이한 사유" "L001642.A32.P4" w i) ∧ (∃ k : Entity, ((«사유소명» w x k) ∧ («폐기기간연장» w x i)))) }
 
@@ -3027,7 +3014,7 @@ def A44.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 총포판매등 (e 는 사업자 x 가 총포 c 를 제조·판매·임대 또는 수출입한 행위), 총포 (x 는 총포), 대통령령보고방법
     cond := fun w (x, c, e, a) => ((«총포판매등» w e x) ∧ («총포» w c) ∧ («대통령령보고방법» w c))
     --| 행위: 허가관청 (x 는 이 법에 따른 허가를 한 관청), 총포안전관리사항 (x 는 총포의 수량·종류·제조번호 등 안전관리에 필요한 사항), 7일이내 (사건 a 로부터 사건 e 까지 7일 이내)
-    act := fun w (x, c, e, a) => (∃ e2 a2 : Entity, ((«보고» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto22 : Entity, ((«허가관청» w auto22) ∧ Sym.«상대방» w e2 auto22)) ∧ Sym.«내용» w e2 c ∧ («총포안전관리사항» w c) ∧ (Sym.timely "7일 이내" "L001642.A44.P4" w e e2))) }
+    act := fun w (x, c, e, a) => (∃ e2 a2 : Entity, ((«보고» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto22 : Entity, ((«허가관청» w auto22) ∧ Sym.«상대방» w e2 auto22)) ∧ Sym.«내용» w e2 c ∧ («총포안전관리사항» w c) ∧ (Quantity.span .le ({ days := 7 }) w e e2))) }
 
 --| 총포ㆍ도검ㆍ화약류 등의 안전관리에 관한 법률 · L001642.A45.P1 · 규범 N1 (obligation)
 --| 다만 제6호부터 제8호 해당 시 취소 대신 6개월 이내 영업정지 명령 가능. 그 경우 act 는 영업정지명령(e)으로 대체되며, exempt 식의 영업정지가능(x,y)은 원문 '일정한 기간을 정하여 명할 수 있다' 의 재량 권한을 가리킴
@@ -3790,7 +3777,8 @@ def A72.I1 : SanctionB :=
     --| 부과 요건: 신고의무위반 (x 는 제6조의2 단서를 위반하여 신고를 하지 아니하거나 거짓으로 신고한 사람)
     trigger := fun w x => («신고의무위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 총포ㆍ도검ㆍ화약류 등의 안전관리에 관한 법률 · L001642.A72.I2 · 형벌 (필수, 법원)
 def A72.I2 : SanctionB :=
@@ -3800,7 +3788,8 @@ def A72.I2 : SanctionB :=
     --| 부과 요건: 열거의무위반 (x 가 규범 y 가 정한 의무를 위반함 (제8조·제19조 등 열거 규정))
     trigger := fun w x => (∃ y : Entity, («열거의무위반» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 총포ㆍ도검ㆍ화약류 등의 안전관리에 관한 법률 · L001642.A72.I3 · 형벌 (필수, 법원)
 def A72.I3 : SanctionB :=
@@ -3810,7 +3799,8 @@ def A72.I3 : SanctionB :=
     --| 부과 요건: 정보게시유포 (x 가 정보 i 를 정보통신망에 게시하거나 유포함)
     trigger := fun w x => (∃ i : Entity, («정보게시유포» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 총포ㆍ도검ㆍ화약류 등의 안전관리에 관한 법률 · L001642.A72.I4 · 형벌 (필수, 법원)
 def A72.I4 : SanctionB :=
@@ -3820,7 +3810,8 @@ def A72.I4 : SanctionB :=
     --| 부과 요건: 기준지시불이행 (x 가 제18조제4항·제26조제4항의 기술상의 기준이나 지시에 따르지 아니함)
     trigger := fun w x => («기준지시불이행» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 총포ㆍ도검ㆍ화약류 등의 안전관리에 관한 법률 · L001642.A72.I5 · 형벌 (필수, 법원)
 def A72.I5 : SanctionB :=
@@ -3830,7 +3821,8 @@ def A72.I5 : SanctionB :=
     --| 부과 요건: 명령위반2 (x 가 제27조제3항·제32조제3항에 따른 명령을 위반함)
     trigger := fun w x => («명령위반2» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 총포ㆍ도검ㆍ화약류 등의 안전관리에 관한 법률 · L001642.A72.I6 · 형벌 (필수, 법원)
 def A72.I6 : SanctionB :=
@@ -3840,7 +3832,8 @@ def A72.I6 : SanctionB :=
     --| 부과 요건: 보관명령위반 (x 가 제35조제3항·제6항의 총포 보관 명령을 위반함)
     trigger := fun w x => («보관명령위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 총포ㆍ도검ㆍ화약류 등의 안전관리에 관한 법률 · L001642.A72.I7 · 형벌 (필수, 법원)
 def A72.I7 : SanctionB :=
@@ -3850,7 +3843,8 @@ def A72.I7 : SanctionB :=
     --| 부과 요건: 검사위반 (x 가 제41조 또는 제42조제7항을 위반함)
     trigger := fun w x => («검사위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 총포ㆍ도검ㆍ화약류 등의 안전관리에 관한 법률 · L001642.A72.I8 · 형벌 (필수, 법원)
 def A72.I8 : SanctionB :=
@@ -3860,7 +3854,8 @@ def A72.I8 : SanctionB :=
     --| 부과 요건: 제조수입판매위반 (x 는 제42조제1항·제5항을 위반한 총포·분사기·전자충격기·석궁의 제조업자·수입자·판매업자)
     trigger := fun w x => («제조수입판매위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 총포ㆍ도검ㆍ화약류 등의 안전관리에 관한 법률 · L001642.A72.I9 · 형벌 (필수, 법원)
 def A72.I9 : SanctionB :=
@@ -3870,7 +3865,8 @@ def A72.I9 : SanctionB :=
     --| 부과 요건: 출입검사방해 (x 가 제44조제1항의 출입·검사를 거부·기피·방해하거나 거짓 진술을 함)
     trigger := fun w x => («출입검사방해» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 총포ㆍ도검ㆍ화약류 등의 안전관리에 관한 법률 · L001642.A72.I10 · 형벌 (필수, 법원)
 def A72.I10 : SanctionB :=
@@ -3880,7 +3876,8 @@ def A72.I10 : SanctionB :=
     --| 부과 요건: 부정허가 (x 가 거짓이나 옳지 못한 방법으로 이 법에 따른 허가 또는 면허를 받음)
     trigger := fun w x => («부정허가» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 총포ㆍ도검ㆍ화약류 등의 안전관리에 관한 법률 · L001642 · 과태료 (필수, 경찰청장|시ㆍ도경찰청장|경찰서장)
 def A74.P1 : SanctionB :=

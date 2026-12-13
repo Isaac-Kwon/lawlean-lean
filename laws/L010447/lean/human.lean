@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010447
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «건축하려는» : World → Entity → Entity → Prop
 opaque «건축하려는자» : World → Entity → Prop
 opaque «경관계획에따름» : World → Entity → Entity → Prop
@@ -41,13 +40,15 @@ opaque «인가/2» : World → Entity → Entity → Prop
 opaque «재검토/1» : World → Entity → Prop
 opaque «제안» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
-opaque «주기5년/1» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «지정» : World → Entity → Prop
 opaque «체결자와운영회성명명칭주소» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의체» : World → Entity → Prop
 opaque «협정체결자/2» : World → Entity → Entity → Prop
+
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
 
 opaque «경관관리목적» : World → Entity → Prop
 
@@ -397,8 +398,6 @@ opaque «권리» : World → Entity → Prop
 
 opaque «경관협정대상구역» : World → Entity → Entity → Prop
 
-opaque «제19조제4항사항» : World → Entity → Prop
-
 opaque «인가된경관협정» : World → Entity → Prop
 
 opaque «준수내용» : World → Entity → Entity → Prop
@@ -707,7 +706,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, p) => True
     --| 행위: 수립 (e 는 계획 c 를 수립하는 사건), 경관정책기본계획 (x 는 국토교통부장관이 수립하는 경관정책기본계획), 주기 (e 는 주기 c 로 행하는 행위)
-    act := fun w (x, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («경관정책기본계획» w p) ∧ (∃ auto1 : Entity, ((«5년» w auto1) ∧ («주기» w e auto1))))) }
+    act := fun w (x, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («경관정책기본계획» w p) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 5 })) ∧ («주기» w e auto1))))) }
 
 --| 경관법 · L010447.A6.P2.I1 · 규범 N2 (obligation)
 --| 목록 항목 i1
@@ -1090,7 +1089,7 @@ def A15.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 경관계획 (x 는 경관계획), 계획수립자 (x 는 제7조에 따라 경관계획을 수립한 자)
     cond := fun w (x, c, e, a) => ((«경관계획» w c) ∧ («계획수립자» w x) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a c)
     --| 행위: 재검토 (사건 e 에서 행위자가 계획 c 의 타당성을 재검토함), 타당성 (x 는 경관계획의 타당성), 주기5년 (사건 e 가 직전 재검토로부터 5년마다 있음)
-    act := fun w (x, c, e, a) => (∃ e : Entity, ((«재검토/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto4 : Entity, ((«타당성» w auto4) ∧ Sym.«내용» w e auto4)) ∧ («주기5년/1» w e))) }
+    act := fun w (x, c, e, a) => (∃ e : Entity, ((«재검토/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto4 : Entity, ((«타당성» w auto4) ∧ Sym.«내용» w e auto4)) ∧ («주기□» (.period { years := 5 }) w e))) }
 
 --| 경관법 · L010447.A16.P1 · 규범 N1 (permission)
 def A16.N1 : NormB (Entity × Entity) :=
@@ -1500,7 +1499,7 @@ def A24.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 협정체결자 (경관협정을 체결하는 자)
     subject := fun w (x, c, b) => («협정체결자» w x)
     --| 조건: 경관협정대상구역 (구역 g 는 경관협정 c 의 대상이 되는 구역), 제19조제4항사항 (행위 b 는 경관협정 제19조제4항 각 호의 사항에 해당하는 행위), 인가된경관협정 (c 는 제21조 및 제22조에 따라 인가된 경관협정)
-    cond := fun w (x, c, b) => (∃ g : Entity, ((«경관협정대상구역» w g c) ∧ («제19조제4항사항» w b) ∧ («인가된경관협정» w c)))
+    cond := fun w (x, c, b) => (∃ g : Entity, ((«경관협정대상구역» w g c) ∧ («□사항» (.ref "L010447.A19.P4") w b) ∧ («인가된경관협정» w c)))
     --| 행위: 준수내용 (행위 b 는 경관협정 c 의 내용을 준수하는 행위)
     act := fun w (x, c, b) => («준수내용» w b c) }
 

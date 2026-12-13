@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000311
 open Lawlean Lawlean.Sym
 
-opaque «1만원» : World → Entity → Prop
 opaque «감독/1» : World → Entity → Prop
 opaque «거부/1» : World → Entity → Prop
 opaque «거부사유통지/2» : World → Entity → Entity → Prop
@@ -71,6 +70,14 @@ opaque «탈퇴» : World → Entity → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «특허법인구성원/2» : World → Entity → Entity → Prop
 opaque «필요하다고인정» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□결격» : Quantity.Value → World → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «집행면제일이후□경과» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
+opaque «처분후□경과» : Quantity.Value → World → Entity → Prop
+opaque «취소후□경과» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «재산권» : World → Entity → Prop
 
@@ -183,13 +190,9 @@ opaque «지식재산처소속7급이상» : World → Entity → Prop
 
 opaque «지식재산행정경력» : World → Entity → Entity → Prop
 
-opaque «10년이상» : World → Entity → Prop
-
 opaque «지식재산처5급이상» : World → Entity → Prop
 
 opaque «고위공무원단일반직» : World → Entity → Prop
-
-opaque «5년이상» : World → Entity → Prop
 
 opaque «제1차시험합격» : World → Entity → Entity → Prop
 
@@ -248,8 +251,6 @@ opaque «공무원» : World → Entity → Prop
 opaque «형» : World → Entity → Prop
 
 opaque «등록신청» : World → Entity → Entity → Prop
-
-opaque «제4조결격» : World → Entity → Prop
 
 opaque «거부» : World → Entity → Entity → Prop
 
@@ -440,8 +441,6 @@ opaque «소속변리사변경» : World → Entity → Entity → Prop
 opaque «이사두기» : World → Entity → Entity → Prop
 
 opaque «이사자격없음» : World → Entity → Prop
-
-opaque «취소후3년경과» : World → Entity → Entity → Prop
 
 opaque «취소사유발생시이사» : World → Entity → Entity → Prop
 
@@ -761,10 +760,6 @@ opaque «누설» : World → Entity → Entity → Prop
 
 opaque «도용» : World → Entity → Entity → Prop
 
-opaque «징역5년이하» : World → Entity → Prop
-
-opaque «벌금5천만원이하» : World → Entity → Prop
-
 opaque «위반행위» : World → Entity → Prop
 
 opaque «벌금형» : World → Entity → Prop
@@ -863,7 +858,7 @@ def A4.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 실형선고 (x 는 금고 이상의 실형을 선고받은 사람), 형집행종료 (x 는 y 형의 집행이 끝났거나 집행이 면제된 상태 (집행 종료로 보는 경우 포함)), 집행면제일이후3년경과 (집행이 끝나거나 면제된 날부터 3년이 지나지 아니한), 집행유예선고 (x 는 금고 이상의 형의 집행유예를 선고받은 사람), 유예기간중 (x 는 집행유예 기간 중에 있음), 미성년자 (x 는 미성년자), 피한정후견인 (x 는 한정후견개시의 심판을 받은 사람), 피성년후견인 (x 는 성년후견개시의 심판을 받은 사람), 파산선고 (x 는 파산선고를 받은 사람), 복권, 탄핵파면해임 (x 는 탄핵 또는 징계처분에 따라 파면 또는 해임된 사람), 강등정직처분 (x 는 강등 또는 정직처분을 받은 사람), 처분후2년경과 (처분을 받은 후 2년이 지나지 아니한), 징계등록취소 (x 는 이 법에 따른 징계처분으로 등록취소된 사람), 변호사제명 (x 는 변호사법에 따라 제명된 사람)
-    cond := fun w x => ((∃ e : Entity, ((«실형선고» w x) ∧ («형집행종료» w x e) ∧ (OT.evaluative "집행이 끝나거나 면제된 날부터 3년이 지나지 아니한" "L000311.A4.I1" w x))) ∨ ((«집행유예선고» w x) ∧ («유예기간중» w x)) ∨ («미성년자» w x) ∨ («피한정후견인» w x) ∨ («피성년후견인» w x) ∨ ((«파산선고» w x) ∧ ¬ («복권» w x)) ∨ ((«탄핵파면해임» w x) ∨ ((«강등정직처분» w x) ∧ (OT.evaluative "처분을 받은 후 2년이 지나지 아니한" "L000311.A4.I5" w x)) ∨ ((«징계등록취소» w x) ∧ (OT.evaluative "처분을 받은 후 2년이 지나지 아니한" "L000311.A4.I5" w x)) ∨ ((«변호사제명» w x) ∧ (OT.evaluative "처분을 받은 후 2년이 지나지 아니한" "L000311.A4.I5" w x))))
+    cond := fun w x => ((∃ e : Entity, ((«실형선고» w x) ∧ («형집행종료» w x e) ∧ («집행면제일이후□경과» (.period { years := 3 }) w x))) ∨ ((«집행유예선고» w x) ∧ («유예기간중» w x)) ∨ («미성년자» w x) ∨ («피한정후견인» w x) ∨ («피성년후견인» w x) ∨ ((«파산선고» w x) ∧ ¬ («복권» w x)) ∨ ((«탄핵파면해임» w x) ∨ ((«강등정직처분» w x) ∧ («처분후□경과» (.period { years := 2 }) w x)) ∨ ((«징계등록취소» w x) ∧ («처분후□경과» (.period { years := 2 }) w x)) ∨ ((«변호사제명» w x) ∧ («처분후□경과» (.period { years := 2 }) w x))))
     --| 행위: 변리사 (x 는 변리사 자격을 가진 사람)
     act := fun w x => ¬ («변리사» w x) }
 
@@ -922,7 +917,7 @@ def A4_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, y, e) => («공무원» w x)
     --| 조건: 지식재산처소속7급이상 (x 는 지식재산처 소속 7급 이상 공무원), 지식재산행정경력 (x 는 기간 y 동안 지식재산 행정사무에 종사한 경력이 있는 사람), 10년이상 (x 는 10년 이상의 기간)
-    cond := fun w (x, y, e) => ((«지식재산처소속7급이상» w x) ∧ («지식재산행정경력» w x y) ∧ («10년이상» w y))
+    cond := fun w (x, y, e) => ((«지식재산처소속7급이상» w x) ∧ («지식재산행정경력» w x y) ∧ (Quantity.denotes w y (.bound .ge (.period { years := 10 }))))
     --| 행위: 면제 (x 는 채무의 면제)
     act := fun w (x, y, e) => (∃ z : Entity, («면제/3» w e x z)) }
 
@@ -933,7 +928,7 @@ def A4_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, y, e) => («공무원» w x)
     --| 조건: 지식재산처5급이상 (x 는 지식재산처의 5급 이상 공무원), 고위공무원단일반직 (x 는 고위공무원단에 속하는 일반직공무원), 지식재산행정경력 (x 는 기간 y 동안 지식재산 행정사무에 종사한 경력이 있는 사람), 5년이상 (x 는 5년 이상의 기간)
-    cond := fun w (x, y, e) => (((«지식재산처5급이상» w x) ∨ («고위공무원단일반직» w x)) ∧ («지식재산행정경력» w x y) ∧ («5년이상» w y))
+    cond := fun w (x, y, e) => (((«지식재산처5급이상» w x) ∨ («고위공무원단일반직» w x)) ∧ («지식재산행정경력» w x y) ∧ (Quantity.denotes w y (.bound .ge (.period { years := 5 }))))
     --| 행위: 전과목면제 (사건 e 로 x 가 제1차 시험 전과목을 면제받는다)
     act := fun w (x, y, e) => («전과목면제» w e x) }
 
@@ -992,7 +987,7 @@ def A4_5.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 부정행위자 (x 는 시험에서 부정한 행위를 한 사람 (I1)), 허위소명자 (x 는 시험에 관한 소명서류에 거짓으로 적은 사람 (I2)), 처분 (x 는 지식재산처장의 처분)
     cond := fun w (x, y, e, a) => (((«부정행위자» w y) ∨ («허위소명자» w y)) ∧ («처분» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 합격결정취소 (처분 e 가 사람 y 의 합격결정을 취소한다), 응시자격정지 (처분 e 가 사람 y 의 시험응시자격을 정지한다), 3년간 (처분 e 로부터 3년 동안 응시자격 정지 기간 a 가 이어진다)
-    act := fun w (x, y, e, a) => ((«합격결정취소» w e y) ∧ («응시자격정지» w e y) ∧ (Sym.timely "3년간" "L000311.A4_5" w e a)) }
+    act := fun w (x, y, e, a) => ((«합격결정취소» w e y) ∧ («응시자격정지» w e y) ∧ («□» (.period { years := 3 }) w e a)) }
 
 --| 변리사법 · L000311.A5.P1 · 규범 N1 (obligation)
 --| 주어는 원문상 변리사 자격자 전체이며 cond 에 결속; 변리사업무시작예정 은 원문 '시작하려는 때' 를 뜻하는 원시 술어로 쓰임
@@ -1014,7 +1009,7 @@ def A5_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 지식재산처장 (x 는 지식재산처장)
     subject := fun w (x, y) => («지식재산처장» w x)
     --| 조건: 등록신청 (x 가 변리사 등록을 신청한 사건 e 의 개체 관계 (x 는 신청인)), 제4조결격 (x 는 제4조 각 호의 결격사유 중 하나에 해당하는 사람)
-    cond := fun w (x, y) => (∃ e : Entity, ((«등록신청» w e y) ∧ Sym.«행위자» w e y ∧ («제4조결격» w y)))
+    cond := fun w (x, y) => (∃ e : Entity, ((«등록신청» w e y) ∧ Sym.«행위자» w e y ∧ («□결격» (.ref "L000311.A4") w y)))
     --| 행위: 거부 (사건 e 는 지식재산처장 등의 등록 거부 처분이다)
     act := fun w (x, y) => (∃ d : Entity, ((«거부/1» w d) ∧ Sym.«행위자» w d x ∧ Sym.«대상» w d y)) }
 
@@ -1452,7 +1447,7 @@ def A6_13.N5 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, y) => («사람» w x)
     --| 조건: 이사 (x 는 법인 y 의 이사), 이사자격없음 (x 는 구성원이 아니어서 이사가 될 수 없다), 설립인가취소 (c 는 특허법인 x 의 설립인가를 취소하는 처분), 취소사유발생시이사 (x 는 y 의 취소 사유 발생 당시 이사였다), 취소후3년경과 (사람 x 는 법인 y 의 설립인가 취소 후 3년이 지나지 아니하였다)
-    cond := fun w (x, y) => ((«이사» w x y) ∧ ((«이사자격없음» w x) ∨ ((«설립인가취소/1» w y) ∧ («취소사유발생시이사» w x y) ∧ ¬ («취소후3년경과» w x y))))
+    cond := fun w (x, y) => ((«이사» w x y) ∧ ((«이사자격없음» w x) ∨ ((«설립인가취소/1» w y) ∧ («취소사유발생시이사» w x y) ∧ ¬ («취소후□경과» (.period { years := 3 }) w x y))))
     --| 행위: -
     act := fun w (x, y) => False }
 
@@ -1569,7 +1564,7 @@ def A6_16.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 출자좌금액 (x 는 출자 1좌의 금액이 y 원인 상태 (1만원))
-    act := fun w x => (∃ auto14 : Entity, ((«1만원» w auto14) ∧ («출자좌금액» w x auto14))) }
+    act := fun w x => (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.money 10000)) ∧ («출자좌금액» w x auto14))) }
 
 --| 변리사법 · L000311.A6_16.P3 · 규범 N3 (obligation)
 def A6_16.N3 : NormB (Entity × Entity) :=
@@ -2184,7 +2179,7 @@ def A18.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 지식재산처장 (x 는 지식재산처장)
     subject := fun w (x, y, k, a) => («지식재산처장» w x)
     --| 조건: 자격정지사유발생 (사건 k 는 개체 y 에 대한 자격정지 사유가 발생한 것이다), 3년경과 (사건 k 로부터 3년이 지나 사건 a 가 된다)
-    cond := fun w (x, y, k, a) => ((«자격정지사유발생» w k y) ∧ (Sym.timely "그 사유가 발생한 날부터 3년이 지나면" "L000311.A18.P2" w k a))
+    cond := fun w (x, y, k, a) => ((«자격정지사유발생» w k y) ∧ (Quantity.span .ge ({ years := 3 }) w k a))
     --| 행위: 자격정지처분 (사건 a 는 지식재산처장이 y 에게 자격정지를 명하는 처분이다)
     act := fun w (x, y, k, a) => ¬ (∃ e : Entity, ((«자격정지처분» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -2341,8 +2336,9 @@ def A23 : SanctionB :=
     subject := fun w x => («변리사» w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A23.N1 w (x, c, e)))
-    capOk := fun w x m => ((«징역5년이하» w x) → m ≤ 0) ∧ ((«벌금5천만원이하» w x) → m ≤ 0)
-    violates := [] }
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 5 })) w x) → m ≤ 0) ∧ ((«벌금□» (.bound .le (.money 50000000)) w x) → m ≤ 0)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 변리사법 · L000311.A25 · 형벌 (필수, 법원)
 def A25.P1 : SanctionB :=
@@ -2352,7 +2348,8 @@ def A25.P1 : SanctionB :=
     --| 부과 요건: 변리사자격 (x 는 변리사의 자격을 가진다), 등록 (사건 e 로 x 가 y 에 등록함), 업무수행 (사건 e 에서 x 가 업무 y 를 수행한다)
     trigger := fun w x => ((«변리사자격» w x) ∧ ¬ («등록/1» w x) ∧ («업무수행/1» w x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 변리사법 · L000311.A26 · 벌금 (필수, 법원)
 def A26 : SanctionB :=

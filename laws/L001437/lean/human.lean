@@ -13,8 +13,6 @@ opaque «대륙변계» : World → Entity → Prop
 opaque «대한민국» : World → Entity → Prop
 opaque «불구하고적용됨» : World → Entity → Entity → Prop
 opaque «외국외국인» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제2항» : World → Entity → Prop
 opaque «협약» : World → Entity → Prop
 opaque «협약에따라정함» : World → Entity → Prop
 
@@ -134,7 +132,7 @@ def A2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 획정 (x 는 관계국과의 합의에 따라 국제법을 기초로 정해지는 경계이다)
     act := fun w (x, y, e, c) => (∃ e c : Entity, ((«획정» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e c))
     --| 면제: -
-    exempt := fun w (x, y, e, c) => (∃ b : Entity, ((«제1항» w b) ∧ (∃ d : Entity, ((«제2항» w d) ∧ («불구하고적용됨» w b d))))) }
+    exempt := fun w (x, y, e, c) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L001437.A2.P1")) ∧ (∃ d : Entity, ((Quantity.denotes w d (.ref "L001437.A2.P2")) ∧ («불구하고적용됨» w b d))))) }
 
 --| 배타적 경제수역 및 대륙붕에 관한 법률 · L001437.A3.P1 · 규범 N1 (right)
 --| 협약 제3조 근거로 대한민국이 가지는 권리 선언

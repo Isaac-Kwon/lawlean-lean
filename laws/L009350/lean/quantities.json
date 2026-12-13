@@ -1,0 +1,221 @@
+{
+ "counts": {
+  "ref_unresolved": 2,
+  "typed": 11,
+  "typed_denotes": 2,
+  "typed_generic": 8,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "5년주기",
+   "owner": "A4.N1",
+   "src": "L009350.A4.P1",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항표준계약서제정",
+   "owner": "A8_2.N3",
+   "src": "L009350.A8_2.P2",
+   "status": "typed",
+   "stem": "□표준계약서제정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009350.A8_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항표준계약서제정",
+   "owner": "A8_2.N4",
+   "src": "L009350.A8_2.P2",
+   "status": "typed",
+   "stem": "□표준계약서제정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009350.A8_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기3년",
+   "owner": "A16_3.N4",
+   "src": "L009350.A16_3.P3",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10명이상",
+   "owner": "A17.N3",
+   "src": "L009350.A17.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 10,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "20명이하",
+   "owner": "A17.N3",
+   "src": "L009350.A17.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 20,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호간행물",
+   "owner": "A19_3.N1",
+   "src": "L009350.A19_3.P1",
+   "status": "typed",
+   "stem": "□간행물",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009350.A19_3.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2호간행물",
+   "owner": "A19_3.N1",
+   "src": "L009350.A19_3.P1",
+   "status": "typed",
+   "stem": "□간행물",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009350.A19_3.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호간행물",
+   "owner": "A19_3.N1",
+   "src": "L009350.A19_3.P1",
+   "status": "typed",
+   "stem": "□간행물",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009350.A19_3.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1호간행물",
+   "owner": "A19_3.N2",
+   "ref": {
+    "item": 1
+   },
+   "src": "L009350.A19_3.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제2호간행물",
+   "owner": "A19_3.N2",
+   "ref": {
+    "item": 2
+   },
+   "src": "L009350.A19_3.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "발행후12개월경과",
+   "owner": "A22.N2",
+   "src": "L009350.A22.P2",
+   "status": "typed",
+   "stem": "발행후□경과",
+   "values": [
+    {
+     "months": 12,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제23조1항1호행위",
+   "owner": "A25_2.N1",
+   "src": "L009350.A25_2.P1",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009350.A23.P1.I1"
+    }
+   ]
+  }
+ ]
+}

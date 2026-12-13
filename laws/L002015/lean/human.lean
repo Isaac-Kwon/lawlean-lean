@@ -65,12 +65,6 @@ opaque «재교부/3» : World → Entity → Entity → Entity → Prop
 opaque «적용외» : World → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
-opaque «제1항단서수수료정하는경우» : World → Entity → Prop
-opaque «제1호» : World → Entity → Prop
-opaque «제3조의5» : World → Entity → Prop
-opaque «제3조의6» : World → Entity → Prop
-opaque «제3호» : World → Entity → Prop
-opaque «제4조» : World → Entity → Prop
 opaque «제공» : World → Entity → Entity → Prop
 opaque «제외» : World → Entity → Prop
 opaque «제출요구/1» : World → Entity → Prop
@@ -98,6 +92,12 @@ opaque «화장품책임판매업등록자» : World → Entity → Prop
 opaque «회수/1» : World → Entity → Prop
 opaque «회수조치/1» : World → Entity → Prop
 opaque «회수조치/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□단서수수료정하는경우» : Quantity.Value → World → Entity → Prop
+opaque «□어린이» : Quantity.Value → World → Entity → Prop
+opaque «□해당가능» : Quantity.Value → World → Entity → Prop
+opaque «□해당확인» : Quantity.Value → World → Entity → Prop
+opaque «자격취소후□미경과» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -138,8 +138,6 @@ def «단순소분제외화장품».delegated : Delegated Unit :=
 opaque «용기나포장» : World → Entity → Prop
 
 opaque «개봉곤란설계» : World → Entity → Entity → Prop
-
-opaque «만5세미만어린이» : World → Entity → Prop
 
 opaque «최소안정사용기한» : World → Entity → Entity → Prop
 
@@ -352,8 +350,6 @@ opaque «마약류중독자» : World → Entity → Prop
 opaque «위반유죄실형» : World → Entity → Prop
 
 opaque «위반유죄집행유예» : World → Entity → Prop
-
-opaque «자격취소후3년미경과» : World → Entity → Prop
 
 opaque «자격증대여» : World → Entity → Prop
 
@@ -801,10 +797,6 @@ opaque «부정방법» : World → Entity → Entity → Prop
 
 opaque «보고서제출» : World → Entity → Entity → Prop
 
-opaque «제4조심사» : World → Entity → Prop
-
-opaque «제4조보고서» : World → Entity → Prop
-
 opaque «승계됨» : World → Entity → Entity → Prop
 
 opaque «처분기간종료» : World → Entity → Prop
@@ -866,10 +858,6 @@ def «공표방법».delegated : Delegated Unit :=
   { src := "L002015.A28_2.P2", instrument := "대통령령", what := "공표방법 등 공표에 필요한 사항" }
 
 opaque «검사가능» : World → Entity → Prop
-
-opaque «제15조해당가능» : World → Entity → Prop
-
-opaque «제15조해당확인» : World → Entity → Prop
 
 opaque «검사실시» : World → Entity → Entity → Prop
 
@@ -1069,7 +1057,7 @@ def «맞춤형화장품» : World → Entity → Prop :=
 
 --| 화장품법 · L002015.A2.I4 · 정의 «안전용기포장»
 def «안전용기포장» : World → Entity → Prop :=
-  fun w x => ((«용기나포장» w x) ∧ (∃ c : Entity, ((«만5세미만어린이» w c) ∧ («개봉곤란설계» w x c))))
+  fun w x => ((«용기나포장» w x) ∧ (∃ c : Entity, ((«□어린이» (.bound .lt (.age 5)) w c) ∧ («개봉곤란설계» w x c))))
 
 --| 화장품법 · L002015.A2.I5 · 정의 «사용기한»
 def «사용기한» : World → Entity → Entity → Prop :=
@@ -1176,7 +1164,7 @@ def A2.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 안전용기포장, 용기나포장 (x 는 용기 또는 포장), 만5세미만어린이 (x 는 만 5세 미만의 어린이), 개봉곤란설계 (x 가 y(만 5세 미만 어린이)가 개봉하기 어렵게 설계·고안됨)
-    act := fun w x => ((«안전용기포장» w x) ↔ ((«용기나포장» w x) ∧ (∃ c : Entity, ((«만5세미만어린이» w c) ∧ («개봉곤란설계» w x c))))) }
+    act := fun w x => ((«안전용기포장» w x) ↔ ((«용기나포장» w x) ∧ (∃ c : Entity, ((«□어린이» (.bound .lt (.age 5)) w c) ∧ («개봉곤란설계» w x c))))) }
 
 --| 화장품법 · L002015.A2.I5 · 규범 N5 (declaration)
 def A2.N5 : NormB (Entity × Entity) :=
@@ -1583,7 +1571,7 @@ def A3_3.N1 : NormB (Entity × Entity) :=
     --| 행위: 신고 (사건 e: x 가 등록 또는 신고를 함), 등록 (x 는 화장품제조업·책임판매업 등록 또는 맞춤형판매업 신고)
     act := fun w (x, e) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«등록» w auto10) ∧ Sym.«대상» w e auto10))))
     --| 면제: 화장품제조업
-    exempt := fun w (x, e) => (∃ b : Entity, ((«화장품제조업» w b) ∧ ¬ ((«제1호» w x) ∨ («제3호» w x)) ∧ («적용외» w b))) }
+    exempt := fun w (x, e) => (∃ b : Entity, ((«화장품제조업» w b) ∧ ¬ ((Quantity.denotes w x (.ref "L002015.A3_3.I1")) ∨ (Quantity.denotes w x (.ref "L002015.A3_3.I3"))) ∧ («적용외» w b))) }
 
 --| 화장품법 · L002015.A3_4.P1 · 규범 N1 (obligation)
 --| 화장품과 원료 등에 대한 자격시험(e). 실시 주체 식품의약품안전처장은 조건 절이 아니라 e 의 속성으로 둠
@@ -1641,7 +1629,7 @@ def A3_5.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 정신질환자 (x 는 정신질환자), 전문의적합인정 (x 는 전문의가 맞춤형화장품조제관리사로서 적합하다고 인정한 사람), 피성년후견인 (x 는 성년후견개시의 심판을 받은 사람), 마약류중독자 (x 는 마약류의 중독자), 위반유죄실형 (x 는 이 법 또는 보건범죄 단속에 관한 특별조치법을 위반하여 금고 이상의 실형을 선고받고 집행이 끝나거나 면제되지 아니한 사람), 위반유죄집행유예 (x 는 이 법 또는 보건범죄 단속에 관한 특별조치법을 위반하여 금고 이상의 형의 집행유예를 선고받고 그 유예기간 중에 있는 사람), 자격취소후3년미경과 (x 는 제3조의8에 따라 맞춤형화장품조제관리사의 자격이 취소된 날부터 3년이 지나지 아니한 자)
-    cond := fun w x => (((«정신질환자» w x) ∧ ¬ («전문의적합인정» w x)) ∨ («피성년후견인» w x) ∨ («마약류중독자» w x) ∨ («위반유죄실형» w x) ∨ («위반유죄집행유예» w x) ∨ («자격취소후3년미경과» w x))
+    cond := fun w x => (((«정신질환자» w x) ∧ ¬ («전문의적합인정» w x)) ∨ («피성년후견인» w x) ∨ («마약류중독자» w x) ∨ («위반유죄실형» w x) ∨ («위반유죄집행유예» w x) ∨ («자격취소후□미경과» (.period { years := 3 }) w x))
     --| 행위: 맞춤형화장품조제관리사 (x 는 맞춤형화장품조제관리사)
     act := fun w x => ¬ («맞춤형화장품조제관리사» w x) }
 
@@ -1691,7 +1679,7 @@ def A3_8.N1 : NormB (Entity × Entity) :=
     --| 주체: 식품의약품안전처장 (x 는 식품의약품안전처장)
     subject := fun w (x, y) => («식품의약품안전처장» w x)
     --| 조건: 맞춤형화장품조제관리사 (x 는 맞춤형화장품조제관리사), 부정취득 (x 가 거짓이나 부정한 방법으로 자격 y 를 취득함), 자격결격사유 (x 가 제3조의5제1호부터 제4호까지 또는 제4호의2의 결격사유에 해당함), 자격증양도대여위반 (x 가 제3조의6제1항을 위반하여 성명 사용 업무위임 또는 자격증 양도·대여를 함)
-    cond := fun w (x, y) => ((«맞춤형화장품조제관리사» w y) ∧ ((∃ auto11 : Entity, ((«자격» w auto11) ∧ («부정취득» w y auto11))) ∨ (∃ auto12 : Entity, ((«제3조의5» w auto12) ∧ («자격결격사유» w y auto12))) ∨ (∃ auto13 : Entity, ((«제3조의6» w auto13) ∧ («자격증양도대여위반» w y auto13)))))
+    cond := fun w (x, y) => ((«맞춤형화장품조제관리사» w y) ∧ ((∃ auto11 : Entity, ((«자격» w auto11) ∧ («부정취득» w y auto11))) ∨ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.ref "L002015.A3_5")) ∧ («자격결격사유» w y auto12))) ∨ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.ref "L002015.A3_6")) ∧ («자격증양도대여위반» w y auto13)))))
     --| 행위: 자격취소 (식품의약품안전처장 x 가 맞춤형화장품조제관리사 y 의 자격을 취소하는 사건)
     act := fun w (x, y) => (∃ e : Entity, ((«자격취소» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -2589,7 +2577,7 @@ def A28_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 식품의약품안전처장 (x 는 식품의약품안전처장)
     subject := fun w (x, y, e) => («식품의약품안전처장» w x)
     --| 조건: 직접구매해외화장품, 제15조해당가능 (x 는 제15조제2호부터 제10호까지의 어느 하나에 해당될 가능성이 있는 것)
-    cond := fun w (x, y, e) => ((«직접구매해외화장품» w y) ∧ («제15조해당가능» w y))
+    cond := fun w (x, y, e) => ((«직접구매해외화장품» w y) ∧ («□해당가능» (.ref "L002015.A15") w y))
     --| 행위: 검사실시 (사건 e 는 개체 y 에 대해 검사를 실시하는 것)
     act := fun w (x, y, e) => (∃ e : Entity, ((«검사실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -2600,7 +2588,7 @@ def A28_3.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 식품의약품안전처장 (x 는 식품의약품안전처장)
     subject := fun w (x, y, z, e, a) => («식품의약품안전처장» w x)
     --| 조건: 직접구매해외화장품, 제15조해당확인 (x 는 검사 결과 제15조제2호부터 제10호까지의 어느 하나에 해당하는 것으로 확인된 것), 검사실시 (사건 e 는 개체 y 에 대해 검사를 실시하는 것), 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장)
-    cond := fun w (x, y, z, e, a) => ((«직접구매해외화장품» w y) ∧ («제15조해당확인» w y) ∧ (∃ a : Entity, ((«검사실시/1» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a y ∧ («관계중앙행정기관장» w z))))
+    cond := fun w (x, y, z, e, a) => ((«직접구매해외화장품» w y) ∧ («□해당확인» (.ref "L002015.A15") w y) ∧ (∃ a : Entity, ((«검사실시/1» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a y ∧ («관계중앙행정기관장» w z))))
     --| 행위: 정보제공 (사건 e 는 해당 화장품에 대한 정보를 상대에게 제공하는 것)
     act := fun w (x, y, z, e, a) => (∃ e : Entity, ((«정보제공/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e y)) }
 
@@ -2676,7 +2664,7 @@ def A30.N1 : NormB (Entity) :=
     --| 행위: 수입국규정
     act := fun w x => (∃ c : Entity, («수입국규정» w x c))
     --| 면제: 적용면제조항 (조항 r 이 제품 x 에 적용되지 아니함)
-    exempt := fun w x => (∃ r : Entity, ((«적용면제조항» w x r) ∧ («제4조» w r)))
+    exempt := fun w x => (∃ r : Entity, ((«적용면제조항» w x r) ∧ (Quantity.denotes w r (.ref "L002015.A4"))))
     --| 대체 이행: -
     alt := fun w x => False }
 
@@ -2713,7 +2701,7 @@ def A32.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, c) => («수탁기관» w x)
     --| 조건: 수수료정함 (수탁기관 x 가 사건 e 로 수수료 c 를 정한다)
-    cond := fun w (x, e, c) => ((«수수료정함/1» w e) ∧ Sym.«행위자» w e x ∧ («제1항단서수수료정하는경우» w x))
+    cond := fun w (x, e, c) => ((«수수료정함/1» w e) ∧ Sym.«행위자» w e x ∧ («□단서수수료정하는경우» (.ref "L002015.A32.P1") w x))
     --| 행위: 수수료기준 (c 는 수수료 정함에 관한 기준), 승인 (사건 e 에서 식품의약품안전처장이 대상 c 를 승인한다), 식품의약품안전처장 (x 는 식품의약품안전처장)
     act := fun w (x, e, c) => ((«수수료기준» w c) ∧ (∃ e : Entity, ((«승인/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto21 : Entity, ((«식품의약품안전처장» w auto21) ∧ Sym.«상대방» w e auto21)) ∧ Sym.«대상» w e c))) }
 
@@ -2902,6 +2890,7 @@ def A37.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A3_6.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L002015

@@ -67,7 +67,6 @@ opaque Jaegoryangbogo1 : World → Entity → Prop
 opaque Jaebaemyeonjeokjojeongjiwon3 : World → Entity → Entity → Entity → Prop
 opaque Jaebaemyeonjeokjojeonghageham3 : World → Entity → Entity → Entity → Prop
 opaque Jaejeongjiwon1 : World → Entity → Prop
-opaque Je7joje1hangettareunmaeip : World → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Jechulyogu1 : World → Entity → Prop
 opaque Jehan1 : World → Entity → Prop
@@ -99,6 +98,8 @@ opaque Hyeongsiksangyogeon : World → Entity → Prop
 opaque Honhap1 : World → Entity → Prop
 opaque Hwakjeong1 : World → Entity → Prop
 opaque Hwalyong1 : World → Entity → Prop
+
+opaque QEttareunmaeip : Quantity.Value → World → Entity → Prop
 
 opaque Sikryanghwakbo : World → Entity → Prop
 
@@ -643,8 +644,6 @@ opaque Myeongryeongwiban : World → Entity → Entity → Prop
 opaque Bujeongsingo : World → Entity → Entity → Prop
 
 opaque Bujeongbyeongyeongsingo : World → Entity → Entity → Prop
-
-opaque Je20jomyeongryeongwiban : World → Entity → Entity → Prop
 
 opaque Saengsanyeondomipyosi : World → Entity → Entity → Prop
 
@@ -1371,14 +1370,14 @@ def A8.N1 : NormB (Entity × Entity) :=
   { src := "L000474.A8.P1"
     kind := .declaration
     subject := fun w (x, k) => (Nongrimchuksansikpumbujanggwan w x)
-    cond := fun w (x, k) => (∃ e : Entity, ((Maeip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e k ∧ (Je7joje1hangettareunmaeip w e)))
+    cond := fun w (x, k) => (∃ e : Entity, ((Maeip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e k ∧ (QEttareunmaeip (.ref "L000474.A7.P1") w e)))
     act := fun w (x, k) => (∃ c : Entity, ((Maeipgagyeokgyeoljeong w k c) ∧ (Yanggokwiwonhoesimui w k) ∧ (Gukmuhoeuisimui w k) ∧ (Daetongryeongseungin w k))) }
 
 def A8.N2 : NormB (Entity × Entity) :=
   { src := "L000474.A8.P2"
     kind := .constitutive
     subject := fun w (x, i) => (Nongrimchuksansikpumbujanggwan w x)
-    cond := fun w (x, i) => (∃ e : Entity, ((Maeip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ (Je7joje1hangettareunmaeip w e) ∧ (Soyujarobuteo w e)))
+    cond := fun w (x, i) => (∃ e : Entity, ((Maeip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ (QEttareunmaeip (.ref "L000474.A7.P1") w e) ∧ (Soyujarobuteo w e)))
     act := fun w (x, i) => (∃ c : Entity, ((Geumaek w i c) ∧ (Maeipgagyeoksanjeong w i))) }
 
 def A9_2.N1 : NormB (Entity × Entity × Entity) :=
@@ -1956,62 +1955,71 @@ def A36.P1.I1 : SanctionB :=
     subject := fun w x => (Gwataeryobugwadaesang w x)
     trigger := fun w x => (∃ i : Entity, (Jaryojechulyocheongbuleung w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 def A36.P1.I2 : SanctionB :=
   { src := "L000474.A36.P1.I2", sort := "과태료", imposer := "농림축산식품부장관 또는 특별자치시장·특별자치도지사·시장·군수·구청장", mandatory := true
     subject := fun w x => (Gwataeryobugwadaesang w x)
     trigger := fun w x => (∃ i : Entity, (Jaryojechulyocheongbuleung w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 def A36.P1.I3 : SanctionB :=
   { src := "L000474.A36.P1.I3", sort := "과태료", imposer := "농림축산식품부장관 또는 특별자치시장·특별자치도지사·시장·군수·구청장", mandatory := true
     subject := fun w x => (Gwataeryobugwadaesang w x)
     trigger := fun w x => (∃ i : Entity, (Jaryojechulyocheongbuleung w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 def A36.P1.I4 : SanctionB :=
   { src := "L000474.A36.P1.I4", sort := "과태료", imposer := "농림축산식품부장관 또는 특별자치시장·특별자치도지사·시장·군수·구청장", mandatory := true
     subject := fun w x => (Gwataeryobugwadaesang w x)
     trigger := fun w x => (∃ i : Entity, (Byeongyeongsingomiihaengyeongeop w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 def A36.P1.I5 : SanctionB :=
   { src := "L000474.A36.P1.I5", sort := "과태료", imposer := "농림축산식품부장관 또는 특별자치시장·특별자치도지사·시장·군수·구청장", mandatory := true
     subject := fun w x => (Gwataeryobugwadaesang w x)
     trigger := fun w x => (∃ i : Entity, (Bujeongbyeongyeongsingoyeongeop w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 def A36.P1.I6 : SanctionB :=
   { src := "L000474.A36.P1.I6", sort := "과태료", imposer := "농림축산식품부장관 또는 특별자치시장·특별자치도지사·시장·군수·구청장", mandatory := true
     subject := fun w x => (Gwataeryobugwadaesang w x)
     trigger := fun w x => (∃ i : Entity, (Musingohyupyeeop w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 def A36.P1.I7 : SanctionB :=
   { src := "L000474.A36.P1.I7", sort := "과태료", imposer := "농림축산식품부장관 또는 특별자치시장·특별자치도지사·시장·군수·구청장", mandatory := true
     subject := fun w x => (Gwataeryobugwadaesang w x)
     trigger := fun w x => (∃ i : Entity, (Seunggyesingomiihaengyeongeop w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 def A36.P1.I8 : SanctionB :=
   { src := "L000474.A36.P1.I8", sort := "과태료", imposer := "농림축산식품부장관 또는 특별자치시장·특별자치도지사·시장·군수·구청장", mandatory := true
     subject := fun w x => (Gwataeryobugwadaesang w x)
     trigger := fun w x => (∃ i : Entity, (Myeongryeongbulihaeng w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 def A36.P1.I9 : SanctionB :=
   { src := "L000474.A36.P1.I9", sort := "과태료", imposer := "농림축산식품부장관 또는 특별자치시장·특별자치도지사·시장·군수·구청장", mandatory := true
     subject := fun w x => (Gwataeryobugwadaesang w x)
     trigger := fun w x => (∃ i : Entity, (Pyosibangbeopwiban w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 end Lawlean.Sym.L000474

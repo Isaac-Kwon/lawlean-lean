@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013679
 open Lawlean Lawlean.Sym
 
-opaque «1년이내» : World → Entity → Prop
 opaque «가입권유» : World → Entity → Prop
 opaque «갖추다» : World → Entity → Entity → Prop
 opaque «같은법조문» : World → Entity → Entity → Prop
@@ -25,7 +24,6 @@ opaque «공시/1» : World → Entity → Prop
 opaque «관리» : World → Entity → Prop
 opaque «구성» : World → Entity → Prop
 opaque «권유» : World → Entity → Prop
-opaque «금융법령위반벌금종료5년이내» : World → Entity → Prop
 opaque «금융법령위반집행유예중» : World → Entity → Prop
 opaque «금융위요구/1» : World → Entity → Prop
 opaque «금융위원회» : World → Entity → Prop
@@ -44,10 +42,8 @@ opaque «등록말소신청/1» : World → Entity → Prop
 opaque «등록사항» : World → Entity → Prop
 opaque «등록취소/1» : World → Entity → Prop
 opaque «등록취소조치» : World → Entity → Prop
-opaque «등록취소후5년이내» : World → Entity → Prop
 opaque «따른다» : World → Entity → Entity → Prop
 opaque «말소신청/1» : World → Entity → Prop
-opaque «면직해임5년이내» : World → Entity → Prop
 opaque «미리» : World → Entity → Entity → Prop
 opaque «법» : World → Entity → Prop
 opaque «벤처투자를하는개인» : World → Entity → Prop
@@ -67,7 +63,6 @@ opaque «성과보수지급/1» : World → Entity → Prop
 opaque «승인/1» : World → Entity → Prop
 opaque «시정명령조치/1» : World → Entity → Prop
 opaque «신고/1» : World → Entity → Prop
-opaque «실형종료후5년이내» : World → Entity → Prop
 opaque «업무» : World → Entity → Prop
 opaque «업무정지처분/1» : World → Entity → Prop
 opaque «업무집행정지조치/1» : World → Entity → Prop
@@ -94,15 +89,10 @@ opaque «자료요청/1» : World → Entity → Prop
 opaque «자료제출요구/1» : World → Entity → Prop
 opaque «자료제출요구/3» : World → Entity → Entity → Entity → Prop
 opaque «자료제출요구를받은자» : World → Entity → Prop
-opaque «재12조등록/1» : World → Entity → Prop
 opaque «재산사용/1» : World → Entity → Prop
 opaque «적용배제/3» : World → Entity → Entity → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
-opaque «제1호» : World → Entity → Prop
-opaque «제2호» : World → Entity → Prop
-opaque «제50조제4항» : World → Entity → Prop
-opaque «제60조제1항각호행위» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조치요구/1» : World → Entity → Prop
 opaque «조합규약/1» : World → Entity → Prop
@@ -137,6 +127,21 @@ opaque «해당사유» : World → Entity → Prop
 opaque «해소/1» : World → Entity → Prop
 opaque «행사» : World → Entity → Prop
 opaque «행정처분» : World → Entity → Prop
+
+opaque «□각호행위» : Quantity.Value → World → Entity → Prop
+opaque «□등록자» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□해당자» : Quantity.Value → World → Entity → Prop
+opaque «금융법령위반벌금종료□» : Quantity.Value → World → Entity → Prop
+opaque «등록됨□» : Quantity.Value → World → Entity → Prop
+opaque «등록취소후□» : Quantity.Value → World → Entity → Prop
+opaque «등록후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «면직해임□» : Quantity.Value → World → Entity → Prop
+opaque «사업연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «실형종료후□» : Quantity.Value → World → Entity → Prop
+opaque «재□등록» : Quantity.Value → World → Entity → Prop
+
+opaque «민법704조배제» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -195,18 +200,6 @@ opaque «초기창업기업» : World → Entity → Prop
 opaque «중소기업» : World → Entity → Prop
 
 opaque «벤처기업» : World → Entity → Prop
-
-opaque «등록됨9조» : World → Entity → Prop
-
-opaque «등록됨12조» : World → Entity → Prop
-
-opaque «등록됨24조» : World → Entity → Prop
-
-opaque «등록됨37조» : World → Entity → Prop
-
-opaque «등록됨50조» : World → Entity → Prop
-
-opaque «등록됨63조의2» : World → Entity → Prop
 
 opaque «출자대상» : World → Entity → Prop
 
@@ -325,8 +318,6 @@ opaque «등록요건미충족» : World → Entity → Entity → Prop
 opaque «투자의무위반» : World → Entity → Entity → Prop
 
 opaque «부정투자» : World → Entity → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Entity → Prop
 
 opaque «성년» : World → Entity → Prop
 
@@ -456,8 +447,6 @@ opaque «선임» : World → Entity → Entity → Entity → Prop
 
 opaque «가입» : World → Entity → Entity → Entity → Prop
 
-opaque «제12조등록자» : World → Entity → Prop
-
 opaque «계속» : World → Entity → Prop
 
 opaque «초과채무» : World → Entity → Entity → Prop
@@ -505,8 +494,6 @@ def «공시방법등».delegated : Delegated Unit :=
   { src := "L013679.A21_2.P2", instrument := "중소벤처기업부장관 고시", what := "공시의 시기 및 방법 등 필요한 사항" }
 
 opaque «처분사유» : World → Entity → Entity → Prop
-
-opaque «재12조등록» : World → Entity → Entity → Prop
 
 opaque «업무집행요건결여» : World → Entity → Entity → Prop
 
@@ -655,8 +642,6 @@ opaque «주요주주» : World → Entity → Entity → Prop
 opaque «직무관련정보» : World → Entity → Prop
 
 opaque «이용» : World → Entity → Entity → Prop
-
-opaque «제30조해당자» : World → Entity → Prop
 
 opaque «창업기획자임직원» : World → Entity → Entity → Prop
 
@@ -1160,8 +1145,6 @@ opaque «출자금액» : World → Entity → Entity → Prop
 
 opaque «출자범위» : World → Entity → Entity → Prop
 
-opaque «민법704조배제» : World → Entity → Prop
-
 opaque «출자자» : World → Entity → Entity → Prop
 
 opaque «손실보전» : World → Entity → Entity → Entity → Prop
@@ -1172,8 +1155,6 @@ opaque «투자손실» : World → Entity → Entity → Prop
 
 opaque «요청» : World → Entity → Entity → Entity → Prop
 
-opaque «제1항각호행위» : World → Entity → Prop
-
 opaque «정하여고시» : World → Entity → Entity → Prop
 
 opaque «공시시기방법» : World → Entity → Prop
@@ -1181,8 +1162,6 @@ def «공시시기방법».delegated : Delegated Unit :=
   { src := "L013679.A61.P2", instrument := "중소벤처기업부장관 고시", what := "공시의 시기 및 방법 등 필요한 사항" }
 
 opaque «업무정지처분» : World → Entity → Entity → Prop
-
-opaque «제1호사유» : World → Entity → Prop
 
 opaque «등록요건미비» : World → Entity → Prop
 
@@ -1428,27 +1407,27 @@ def «벤처투자» : World → Entity → Prop :=
 
 --| 벤처투자 촉진에 관한 법률 · L013679.A2.I7 · 정의 «전문개인투자자»
 def «전문개인투자자» : World → Entity → Prop :=
-  fun w x => ((«벤처투자» w x) ∧ («등록됨9조» w x))
+  fun w x => ((«벤처투자» w x) ∧ («등록됨□» (.ref "L013679.A9") w x))
 
 --| 벤처투자 촉진에 관한 법률 · L013679.A2.I8 · 정의 «개인투자조합»
 def «개인투자조합» : World → Entity → Prop :=
-  fun w x => ((«조합» w x) ∧ («등록됨12조» w x))
+  fun w x => ((«조합» w x) ∧ («등록됨□» (.ref "L013679.A12") w x))
 
 --| 벤처투자 촉진에 관한 법률 · L013679.A2.I9 · 정의 «창업기획자»
 def «창업기획자» : World → Entity → Prop :=
-  fun w x => (((«법인» w x) ∨ («비영리법인» w x)) ∧ («등록됨24조» w x))
+  fun w x => (((«법인» w x) ∨ («비영리법인» w x)) ∧ («등록됨□» (.ref "L013679.A24") w x))
 
 --| 벤처투자 촉진에 관한 법률 · L013679.A2.I10 · 정의 «벤처투자회사»
 def «벤처투자회사» : World → Entity → Prop :=
-  fun w x => ((«회사» w x) ∧ («등록됨37조» w x))
+  fun w x => ((«회사» w x) ∧ («등록됨□» (.ref "L013679.A37") w x))
 
 --| 벤처투자 촉진에 관한 법률 · L013679.A2.I11 · 정의 «벤처투자조합»
 def «벤처투자조합» : World → Entity → Prop :=
-  fun w x => ((«조합» w x) ∧ ((«등록됨50조» w x) ∨ («등록됨63조의2» w x)))
+  fun w x => ((«조합» w x) ∧ ((«등록됨□» (.ref "L013679.A50") w x) ∨ («등록됨□» (.ref "L013679.A63_2") w x)))
 
 --| 벤처투자 촉진에 관한 법률 · L013679.A2.I12 · 정의 «민간재간접벤처투자조합»
 def «민간재간접벤처투자조합» : World → Entity → Prop :=
-  fun w x => ((«벤처투자조합» w x) ∧ («등록됨63조의2» w x) ∧ («출자대상» w x))
+  fun w x => ((«벤처투자조합» w x) ∧ («등록됨□» (.ref "L013679.A63_2") w x) ∧ («출자대상» w x))
 
 --| 벤처투자 촉진에 관한 법률 · L013679.A2.I13 · 정의 «투자조건부융자»
 def «투자조건부융자» : World → Entity → Prop :=
@@ -1851,7 +1830,7 @@ def A12.N6 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («자» w x)
     --| 조건: 미성년자 (x 는 미성년자), 피성년후견인 (x 는 성년후견개시의 심판을 받은 사람), 피한정후견인 (x 는 한정후견개시의 심판을 받은 사람)
-    cond := fun w x => ((«미성년자» w x) ∨ («피성년후견인» w x) ∨ («피한정후견인» w x) ∨ ((«파산선고» w x) ∧ ¬ («복권» w x)) ∨ («실형종료후5년이내» w x) ∨ («집행유예중» w x) ∨ («금융법령위반벌금종료5년이내» w x) ∨ («금융법령위반집행유예중» w x) ∨ («등록취소후5년이내» w x) ∨ («면직해임5년이내» w x) ∨ («채무불이행» w x))
+    cond := fun w x => ((«미성년자» w x) ∨ («피성년후견인» w x) ∨ («피한정후견인» w x) ∨ ((«파산선고» w x) ∧ ¬ («복권» w x)) ∨ («실형종료후□» (.bound .le (.period { years := 5 })) w x) ∨ («집행유예중» w x) ∨ («금융법령위반벌금종료□» (.bound .le (.period { years := 5 })) w x) ∨ («금융법령위반집행유예중» w x) ∨ («등록취소후□» (.bound .le (.period { years := 5 })) w x) ∨ («면직해임□» (.bound .le (.period { years := 5 })) w x) ∨ («채무불이행» w x))
     --| 행위: 업무집행조합원 (x 는 조합 y 의 업무집행조합원)
     act := fun w x => («업무집행조합원/1» w x) }
 
@@ -1885,7 +1864,7 @@ def A13.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 개인투자조합 (x 는 제12조에 따라 등록한 개인투자조합)
     subject := fun w (x, k, i, c, m) => («개인투자조합» w x)
     --| 조건: 개인투자조합 (x 는 제12조에 따라 등록한 개인투자조합), 출자금액 (m 은 조합원 y 가 벤처투자조합에 출자한 금액), 등록후5년이내 (등록 후 5년이 지난 날까지)
-    cond := fun w (x, k, i, c, m) => (∃ a e : Entity, ((«개인투자조합» w x) ∧ («출자금액» w m x) ∧ (Sym.timely "등록 후 5년이 지난 날까지" "L013679.A13.P1" w a e)))
+    cond := fun w (x, k, i, c, m) => (∃ a e : Entity, ((«개인투자조합» w x) ∧ («출자금액» w m x) ∧ («등록후□» (.bound .le (.period { years := 5 })) w a e)))
     --| 행위: 사용 (x 가 명칭 n 을 사용하는 행위), 투자 (x 는 투자 (주식·사채·출자 인수, 지분 인수, 조건부 계약 등)), 투자비율 (c 는 투자 조합 y 에 적용되는 투자비율), 벤처기업 (x 는 벤처기업)
     act := fun w (x, k, i, c, m) => (∃ e : Entity, ((«사용» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («투자/2» w i k) ∧ («투자비율» w c x) ∧ («벤처기업» w k))) }
 
@@ -2004,7 +1983,7 @@ def A16.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 전년도투자실적변동없음 (x 의 전년도 투자실적에 변동이 없다), 소규모조합
     cond := fun w (x, k, a, y, c) => ¬ ((«전년도투자실적변동없음» w k) ∨ («소규모조합» w k))
     --| 행위: 결산서제출 (x 가 사건 e 로 결산서를 제출한다 (아래에서는 사건 술어로 씀)), 중소벤처기업부장관 (y 는 중소벤처기업부장관), 결산서 (c 는 결산서), 사업연도종료후3개월이내 (사건 a 가 사업연도 종료 후 3개월 이내에 이루어짐)
-    act := fun w (x, k, a, y, c) => (∃ e : Entity, ((«결산서제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («중소벤처기업부장관» w y) ∧ («결산서» w c) ∧ (Sym.timely "매 사업연도 종료 후 3개월 이내에" "L013679.A16" w a e)))
+    act := fun w (x, k, a, y, c) => (∃ e : Entity, ((«결산서제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («중소벤처기업부장관» w y) ∧ («결산서» w c) ∧ («사업연도종료후□» (.bound .le (.period { months := 3 })) w a e)))
     --| 면제: 전년도투자실적변동없음 (x 의 전년도 투자실적에 변동이 없다), 소규모조합
     exempt := fun w (x, k, a, y, c) => ((«전년도투자실적변동없음» w k) ∨ («소규모조합» w k))
     --| 대체 이행: 결산서대체자료 (c 는 결산서를 갈음하는 자료 (중소벤처기업부령으로 정하는 자료))
@@ -2032,9 +2011,9 @@ def A18.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 해산사유 (c 는 조합 x 에 대해 해산 사유가 발생했음을 나타내는 사건 중 하나), 존속기간만료 (c 는 존속기간의 만료), 유한책임조합원전원탈퇴 (c 는 유한책임조합원 전원의 탈퇴), 업무집행조합원전원탈퇴 (c 는 업무집행조합원 전원의 탈퇴), 업무지속불능 (사유 e 로 조합 x 가 업무를 지속할 수 없게 됨), 유한책임조합원전원동의 (사건 e 에서 조합 x 의 유한책임조합원 전원이 동의함)
     cond := fun w (x, e, y, z) => (∃ e : Entity, ((«해산사유» w e x) ∧ ((«존속기간만료» w e) ∨ («유한책임조합원전원탈퇴» w e) ∨ («업무집행조합원전원탈퇴» w e) ∨ («업무지속불능» w e x)) ∧ («유한책임조합원전원동의» w e x)))
     --| 행위: 유한책임조합원 (x 는 개인투자조합의 유한책임조합원), 선임 (x 가 y 를 z 의 업무집행조합원으로 선임함), 제12조등록자 (x 는 제12조제1항 각 호에 해당하는 자), 가입 (x 가 y 를 조합 z 의 업무집행조합원으로 가입하게 함), 계속 (개인투자조합 x 를 계속함)
-    act := fun w (x, e, y, z) => (∃ y : Entity, (((«유한책임조합원» w y) ∧ («선임» w x y x)) ∨ (∃ z : Entity, (((«제12조등록자» w z) ∧ («가입» w x z x)) ∨ («계속» w x)))))
+    act := fun w (x, e, y, z) => (∃ y : Entity, (((«유한책임조합원» w y) ∧ («선임» w x y x)) ∨ (∃ z : Entity, (((«□등록자» (.ref "L013679.A12") w z) ∧ («가입» w x z x)) ∨ («계속» w x)))))
     --| 대체 이행: 3개월이내 (그 사유가 발생한 날부터 3개월 이내에)
-    alt := fun w (x, e, y, z) => (Sym.timely "그 사유가 발생한 날부터 3개월 이내에" "L013679.A18.P2" w e e) }
+    alt := fun w (x, e, y, z) => (Quantity.span .le ({ months := 3 }) w e e) }
 
 --| 벤처투자 촉진에 관한 법률 · L013679.A18.P3 · 규범 N3 (constitutive)
 --| 단서: 규약 정함 시 업무집행조합원 외 자를 청산인으로 선임 가능
@@ -2134,7 +2113,7 @@ def A22.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (y 는 중소벤처기업부장관)
     subject := fun w (x, y, i) => («중소벤처기업부장관» w x)
     --| 조건: 개인투자조합 (x 는 제12조에 따라 등록한 개인투자조합), 처분사유 (x 가 사유 i 에 해당함 (제1항 각 호)), 재12조등록 (x 가 거짓·부정한 방법으로 등록 c 를 함)
-    cond := fun w (x, y, i) => ((«개인투자조합» w y) ∧ («처분사유» w y i) ∧ ¬ («재12조등록/1» w i))
+    cond := fun w (x, y, i) => ((«개인투자조합» w y) ∧ («처분사유» w y i) ∧ ¬ («재□등록» (.ref "L013679.A12") w i))
     --| 행위: 정지명령 (x 에 대한 6개월 이내 업무 전부 또는 일부 정지명령), 시정조치 (x 에 대한 시정명령), 경고조치업무집행 (x 에 대한 경고), 업무집행조합원 (x 는 조합 y 의 업무집행조합원)
     act := fun w (x, y, i) => (∃ e : Entity, ((«정지명령» w e) ∨ («시정조치» w e) ∨ ((«경고조치업무집행» w e) ∧ (Sym.«상대방» w e y ∧ («업무집행조합원/1» w y))))) }
 
@@ -2184,7 +2163,7 @@ def A26.N1 : NormB (Entity × Entity) :=
     --| 주체: 창업기획자 (x 는 제24조에 따라 등록한 창업기획자 (법인 또는 비영리법인))
     subject := fun w (x, y) => («창업기획자» w x)
     --| 조건: 등록 (x 가 y 의 등록을 마친 상태 (등록 시점 포함)), 5년경과 (사건 a 로부터 시점 e 까지 5년 경과)
-    cond := fun w (x, y) => (∃ e : Entity, ((«등록» w x y) ∧ (Sym.timely "등록 후 5년이 지난 날까지" "L013679.A26.P1" w y e)))
+    cond := fun w (x, y) => (∃ e : Entity, ((«등록» w x y) ∧ (Quantity.span .ge ({ years := 5 }) w y e)))
     --| 행위: 전체투자금액 (y 는 x 의 전체 투자금액), 투자의무이행 (x 가 y 시점에 투자의무를 이행 중임), 초기창업기업 (x 는 초기창업기업)
     act := fun w (x, y) => (∃ z : Entity, ((«전체투자금액» w x z) ∧ («투자의무이행» w x y) ∧ («초기창업기업» w y)))
     --| 면제: 겸영 (y 가 x 를 겸영하는 자 (제50조제1항제2호·제4호·제5호 해당)), 벤처투자조합결성운용 (x 가 벤처투자조합을 결성 및 운용함)
@@ -2198,7 +2177,7 @@ def A26.N2 : NormB (Entity × Entity) :=
     --| 주체: 창업기획자 (x 는 제24조에 따라 등록한 창업기획자 (법인 또는 비영리법인))
     subject := fun w (x, y) => («창업기획자» w x)
     --| 조건: 등록 (x 가 y 의 등록을 마친 상태 (등록 시점 포함)), 5년경과 (사건 a 로부터 시점 e 까지 5년 경과)
-    cond := fun w (x, y) => (∃ e : Entity, ((«등록» w x y) ∧ (Sym.timely "등록 후 5년이 지난 날까지" "L013679.A26.P1" w y e)))
+    cond := fun w (x, y) => (∃ e : Entity, ((«등록» w x y) ∧ (Quantity.span .ge ({ years := 5 }) w y e)))
     --| 행위: 투자의무이행 (x 가 y 시점에 투자의무를 이행 중임)
     act := fun w (x, y) => (∃ e : Entity, («투자의무이행» w x e)) }
 
@@ -2316,7 +2295,7 @@ def A30.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L013679.A30"
     kind := .prohibition
     --| 주체: 제30조해당자 (x 는 제30조 각 호의 어느 하나에 해당하는 자 (제1호~제5호 해당 후 1년 이내 포함, 금융투자업자 제외))
-    subject := fun w (x, i, e) => («제30조해당자» w x)
+    subject := fun w (x, i, e) => («□해당자» (.ref "L013679.A30") w x)
     --| 조건: 직무관련정보 (x 는 투자자의 투자판단에 중대한 영향을 미칠 수 있고 공시되지 아니한 정보로서 직무 관련 정보), 직무정보획득 (x 가 정보 i 를 그 직무 수행 과정에서 알게 됨)
     cond := fun w (x, i, e) => ((«직무관련정보» w i) ∧ («직무정보획득» w x i))
     --| 행위: 이용 (x 가 정보 i 를 자기 또는 제3자의 이익을 위하여 이용함), 정당한사유 (정당한 사유), 제3자이익 (행위 e 가 x 자신 또는 제3자의 이익을 위한 것임)
@@ -2547,7 +2526,7 @@ def A38.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 벤처투자회사 (x 는 제37조에 따라 등록한 벤처투자회사), 투자비율미달 (x 가 사유 y 로 투자비율을 유지하지 못함), 인정사유 (투자회수ㆍ경영정상화 등 중소벤처기업부장관이 인정하는 사유)
     cond := fun w (m, x, r) => ((«벤처투자회사» w x) ∧ («투자비율미달» w x r) ∧ (OT.evaluative "투자회수ㆍ경영정상화 등 중소벤처기업부장관이 인정하는 사유" "L013679.A38.P2" w r))
     --| 행위: 유예기간 (x 에게 준 투자의무 이행 유예기간 (1년 이내))
-    act := fun w (m, x, r) => (∃ g : Entity, ((«유예기간» w g x) ∧ («1년이내» w g))) }
+    act := fun w (m, x, r) => (∃ g : Entity, ((«유예기간» w g x) ∧ (Quantity.denotes w g (.bound .le (.period { years := 1 }))))) }
 
 --| 벤처투자 촉진에 관한 법률 · L013679.A39.P1 · 규범 N1 (prohibition)
 --| 제1호 내지 제3호 중 하나에 해당하는 행위를 금지하는 것으로 본 요약 슬롯; 세부 호는 별도 규범 구조로 분해되지 않아 act 는 제1호(상호출자제한기업집단 투자)를 대표로 함
@@ -3224,7 +3203,7 @@ def A60.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 출자자 (x 는 조합 y 의 출자자)
     subject := fun w (y, x, e, c) => («출자자» w y x)
     --| 조건: 벤처투자조합 (x 는 제50조 또는 제63조의2에 따라 등록한 벤처투자조합), 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐))
-    cond := fun w (y, x, e, c) => ((«벤처투자조합» w x) ∧ («제60조제1항각호행위» w c) ∧ («행위» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x)
+    cond := fun w (y, x, e, c) => ((«벤처투자조합» w x) ∧ («□각호행위» (.ref "L013679.A60.P1") w c) ∧ («행위» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x)
     --| 행위: -
     act := fun w (y, x, e, c) => False }
 
@@ -3273,7 +3252,7 @@ def A62.N2 : NormB (Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (y 는 중소벤처기업부장관)
     subject := fun w (x, a) => («중소벤처기업부장관» w x)
     --| 조건: 업무집행조합원 (x 는 조합 y 의 업무집행조합원), 등록취소가능 (x 는 제49조제1항 각 호 사유에 해당해 처분 대상이 되는 벤처투자회사), 제1호사유 (x 는 거짓이나 부정한 방법으로 등록 또는 변경등록을 한 사유 (제1항 제1호))
-    cond := fun w (x, a) => ((«업무집행조합원/1» w a) ∧ («등록취소가능» w a) ∧ ¬ («제1호사유» w a))
+    cond := fun w (x, a) => ((«업무집행조합원/1» w a) ∧ («등록취소가능» w a) ∧ ¬ («□사유» (.ref "L013679.A62.P2.I1") w a))
     --| 행위: 업무집행정지조치 (사건 e 는 6개월 이내 업무의 전부 또는 일부 정지 조치), 시정명령조치 (사건 e 는 중소벤처기업부장관이 업무집행조합원에 하는 시정명령), 경고조치 (x 에 대한 경고조치)
     act := fun w (x, a) => (∃ e : Entity, (((«업무집행정지조치/1» w e) ∨ («시정명령조치/1» w e) ∨ («경고조치» w e)) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e a)) }
 
@@ -3331,7 +3310,7 @@ def A63.N3 : NormB (Entity) :=
     --| 조건: 등록 (x 가 y 의 등록을 마친 상태 (등록 시점 포함))
     cond := fun w y => (∃ e x : Entity, («등록/3» w e x y))
     --| 행위: 요건충족 (x 가 등록 요건 y 를 갖춘다)
-    act := fun w y => (∃ auto12 : Entity, ((«제50조제4항» w auto12) ∧ («요건충족» w y auto12))) }
+    act := fun w y => (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.ref "L013679.A50.P4")) ∧ («요건충족» w y auto12))) }
 
 --| 벤처투자 촉진에 관한 법률 · L013679.A63.P3 · 규범 N5 (power)
 def A63.N5 : NormB (Entity × Entity × Entity) :=
@@ -3663,7 +3642,7 @@ def A70_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, c) => («체결하려는» w x y c)
     --| 행위: -
-    act := fun w (x, y, c) => ((∃ auto18 : Entity, ((«제1호» w auto18) ∧ («충족» w c auto18))) ∧ (∃ auto19 : Entity, ((«제2호» w auto19) ∧ («충족» w c auto19))))
+    act := fun w (x, y, c) => ((∃ auto18 : Entity, ((Quantity.denotes w auto18 (.ref "L013679.A70_2.P2.I1")) ∧ («충족» w c auto18))) ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.ref "L013679.A70_2.P2.I2")) ∧ («충족» w c auto19))))
     --| 면제: -
     exempt := fun w (x, y, c) => False }
 

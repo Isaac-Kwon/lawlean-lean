@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001807
 open Lawlean Lawlean.Sym
 
-opaque «10년» : World → Entity → Prop
 opaque «가설구조물» : World → Entity → Prop
 opaque «가설구조물설치» : World → Entity → Entity → Prop
 opaque «개발» : World → Entity → Prop
@@ -281,6 +280,9 @@ opaque «환경성향상» : World → Entity → Prop
 opaque «활성화» : World → Entity → Prop
 opaque «효율적수행필요» : World → Entity → Entity → Prop
 opaque «효율적활용필요» : World → Entity → Entity → Prop
+
+opaque «□경과전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -1972,10 +1974,6 @@ opaque «업무상과실죄» : World → Entity → Prop
 
 opaque «사람상해사망» : World → Entity → Entity → Prop
 
-opaque «제85조1항죄» : World → Entity → Prop
-
-opaque «제85조2항죄» : World → Entity → Prop
-
 opaque «수요예측부실» : World → Entity → Entity → Prop
 
 opaque «이행안함» : World → Entity → Prop
@@ -2802,7 +2800,7 @@ def A20_4.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 대행취소일 (대행 취소 사건 k 가 날짜 a 에 있었다), 교육훈련기관 (x 는 교육ㆍ훈련기관), 취소 (x 는 취소의 의사표시)
     cond := fun w (x, k, a, e) => ((«대행취소일» w k a) ∧ (∃ b : Entity, ((«교육훈련기관» w b) ∧ («취소/2» w k x))))
     --| 행위: 대행신청 (사건 e 에서 x 가 교육ㆍ훈련 대행을 신청함), 3년경과전 (그 취소된 날부터 3년이 지나기 전)
-    act := fun w (x, k, a, e) => (∃ e : Entity, ((«대행신청» w e x) ∧ (Sym.evaluative2 "그 취소된 날부터 3년이 지나기 전" "L001807.A20_4.P2" w a e))) }
+    act := fun w (x, k, a, e) => (∃ e : Entity, ((«대행신청» w e x) ∧ («□경과전» (.period { years := 3 }) w a e))) }
 
 --| 건설기술 진흥법 · L001807.A20_5.I1 · 규범 N1 (permission)
 --| 주체의 권한 — 제20조제2항 전단에 따른 교육ㆍ훈련의 효과를 높이기 위하여
@@ -4288,7 +4286,7 @@ def A47.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보고받은자료 (x 는 발주청 y 가 제2항에 따라 보고받은 자료), 건설공사완료 (x 건설공사가 완료되었다)
     cond := fun w (x, i, y) => ((«보고받은자료» w i x) ∧ («건설공사완료» w y i))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i, y) => (∃ e : Entity, ((«보관» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto18 : Entity, ((«10년» w auto18) ∧ («기간/2» w e auto18))))) }
+    act := fun w (x, i, y) => (∃ e : Entity, ((«보관» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.period { years := 10 })) ∧ («기간/2» w e auto18))))) }
 
 --| 건설기술 진흥법 · L001807.A47.P4 · 규범 N4 (obligation)
 --| 근거는 제3항 자료
@@ -4821,7 +4819,7 @@ def A55.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 품질시험검사완료 (k 는 건설사업자 x 가 건설공사 i 의 품질시험 및 검사를 완료한 사건)
     cond := fun w (x, i, k, a) => ((«품질시험검사완료/3» w k x i) ∧ Sym.«행위자» w k x)
     --| 행위: 결과입력 (e 는 x 가 검사 결과와 증빙자료를 정보망 y 에 입력하는 사건), 7일이내 (사건 a 에서 e 까지 7일 이내)
-    act := fun w (x, i, k, a) => (∃ e : Entity, ((«결과입력/3» w e x i) ∧ (Sym.timely "7일 이내에" "L001807.A60.P3" w k e))) }
+    act := fun w (x, i, k, a) => (∃ e : Entity, ((«결과입력/3» w e x i) ∧ (Quantity.span .le ({ days := 7 }) w k e))) }
 
 --| 건설기술 진흥법 · L001807.A55.P4 · 규범 N7 (permission)
 def A55.N7 : NormB (Entity × Entity) :=
@@ -5033,7 +5031,7 @@ def A60.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 품질검사완료 (사건 a 에서 x 가 재료 y 에 대한 품질검사를 완료함)
     cond := fun w (x, a, e, c) => ((«품질검사완료» w a c) ∧ Sym.«행위자» w a x)
     --| 행위: 성적서입력 (사건 e 에서 x 가 품질검사 성적서 및 내용 y 를 종합정보망에 입력함), 7일이내 (사건 a 에서 e 까지 7일 이내)
-    act := fun w (x, a, e, c) => (∃ e : Entity, ((«성적서입력/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Sym.timely "7일 이내에" "L001807.A60.P3" w a e))) }
+    act := fun w (x, a, e, c) => (∃ e : Entity, ((«성적서입력/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 7 }) w a e))) }
 
 --| 건설기술 진흥법 · L001807.A60.P4 · 규범 N6 (power)
 --| 조사 결과 필요 시 시정 명령 등 조치
@@ -6201,7 +6199,7 @@ def A86.N1 : NormB (Entity × Entity) :=
     --| 주체: 업무상과실죄 (x 는 업무상 과실로 제85조 죄를 범한 자 (제85조 죄는 건설기술 진흥법 제85조 각 항의 죄))
     subject := fun w (x, c) => («업무상과실죄» w x)
     --| 조건: 제85조1항죄 (x 는 제85조제1항의 죄(중대한 손괴로 사람을 다치거나 죽게 한 죄)를 범한 자 (정의 참조)), 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 사람상해사망 (사건 c 가 사람을 다치게 하거나 죽음에 이르게 한 것 (c 의 대상 y 는 사람)), 과실 (x 는 행위 y 에서 주의의무를 게을리하였다 (과실). 형법 제14조와 같은 기호)
-    cond := fun w (x, c) => ((«제85조1항죄» w x) ∧ (∃ y : Entity, ((«사람» w y) ∧ («사람상해사망» w c y) ∧ («과실» w x c))))
+    cond := fun w (x, c) => ((«□죄» (.ref "L001807.A85.P1") w x) ∧ (∃ y : Entity, ((«사람» w y) ∧ («사람상해사망» w c y) ∧ («과실» w x c))))
     --| 행위: -
     act := fun w (x, c) => True }
 
@@ -6213,7 +6211,7 @@ def A86.N2 : NormB (Entity × Entity) :=
     --| 주체: 업무상과실죄 (x 는 업무상 과실로 제85조 죄를 범한 자 (제85조 죄는 건설기술 진흥법 제85조 각 항의 죄))
     subject := fun w (x, c) => («업무상과실죄» w x)
     --| 조건: 제85조2항죄 (x 는 제85조제2항의 죄(사람을 위험하게 한 죄)를 범한 자 (정의 참조)), 과실 (x 는 행위 y 에서 주의의무를 게을리하였다 (과실). 형법 제14조와 같은 기호)
-    cond := fun w (x, c) => ((«제85조2항죄» w x) ∧ («과실» w x c))
+    cond := fun w (x, c) => ((«□죄» (.ref "L001807.A85.P2") w x) ∧ («과실» w x c))
     --| 행위: -
     act := fun w (x, c) => True }
 
@@ -6352,7 +6350,8 @@ def A85.P1 : SanctionB :=
     --| 부과 요건: 위반 (x 는 제28조제1항을 위반한 행위), 손괴 (사건 e 에서 x 가 시설물 y 의 주요 부분에 중대한 손괴를 일으킴), 다침 (사건 e 로 사람 y 가 다침 또는 죽음)
     trigger := fun w x => (∃ i y : Entity, (∃ e : Entity, ((«위반» w e) ∧ («손괴» w e i) ∧ («다침» w e y))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 건설기술 진흥법 · L001807.A85.P2 · 형벌 (재량, 법원)
 def A85.P2 : SanctionB :=
@@ -6362,7 +6361,8 @@ def A85.P2 : SanctionB :=
     --| 부과 요건: 위반 (x 는 제28조제1항을 위반한 행위), 위험야기 (사건 e 로 사람 y 를 위험하게 함)
     trigger := fun w x => (∃ y : Entity, (∃ e : Entity, ((«위반» w e) ∧ («위험야기» w e y))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 건설기술 진흥법 · L001807.A87.P1 · 형벌 (필수, 법원)
 def A87.P1 : SanctionB :=
@@ -6372,7 +6372,8 @@ def A87.P1 : SanctionB :=
     --| 부과 요건: 타당성조사 (x 는 계획 수립 이전 적정성 검토용 타당성 조사), 수요예측부실 (x 가 타당성 조사에서 y 의 수요 예측을 부실하게 함), 손해발생 (x 행위로 발주청 y 에 손해가 발생했다)
     trigger := fun w x => (∃ e i : Entity, ((«타당성조사» w i) ∧ («수요예측부실» w x i) ∧ («손해발생» w e x)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 건설기술 진흥법 · L001807.A87.P2 · 형벌 (필수, 법원)
 def A87.P2 : SanctionB :=
@@ -6382,7 +6383,8 @@ def A87.P2 : SanctionB :=
     --| 부과 요건: 타당성조사 (x 는 계획 수립 이전 적정성 검토용 타당성 조사), 수요예측부실 (x 가 타당성 조사에서 y 의 수요 예측을 부실하게 함), 손해발생 (x 행위로 발주청 y 에 손해가 발생했다)
     trigger := fun w x => (∃ e i : Entity, ((«타당성조사» w i) ∧ («수요예측부실» w x i) ∧ («손해발생» w e x)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("금고", (.bound .le (.period { years := 3 })))] }
 
 --| 건설기술 진흥법 · L001807.A87_2 · 형벌 (필수, 법원)
 def A87_2 : SanctionB :=

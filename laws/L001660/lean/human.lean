@@ -99,6 +99,8 @@ opaque «허가/1» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «협조요청/2» : World → Entity → Entity → Prop
 
+opaque «□송치» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «소년» : World → Entity → Prop
@@ -795,8 +797,6 @@ opaque «위탁유치소년» : World → Entity → Prop
 opaque «법원소년부결정서» : World → Entity → Prop
 
 opaque «결정서의거» : World → Entity → Entity → Prop
-
-opaque «소년법32조1항8호송치» : World → Entity → Prop
 
 opaque «보호관찰심사위원회» : World → Entity → Prop
 
@@ -2384,7 +2384,7 @@ def A44.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 소년원장 (x 는 소년원장)
     subject := fun w (x, i, a, b) => («소년원장» w x)
     --| 조건: 보호소년 (x 는 가정법원소년부·지방법원소년부로부터 위탁되거나 송치된 소년), 교정성적양호 (x 는 교정성적이 양호한 자), 보호관찰필요 (개인 x 에게 보호관찰의 필요성이 있다고 인정됨 (판단자 a 가 인정)), 소년법32조1항8호송치 (x 는 「소년법」 제32조제1항제8호에 따라 송치된 보호소년), 보호관찰심사위원회 (b 는 보호관찰심사위원회)
-    cond := fun w (x, i, a, b) => ((«보호소년» w i) ∧ (OT.evaluative "교정성적이 양호한 자" "L001660.A44" w i) ∧ (Sym.evaluative2 "보호관찰의 필요성이 있다고 인정되는" "L001660.A44" w a i) ∧ ¬ («소년법32조1항8호송치» w i) ∧ («보호관찰심사위원회» w b))
+    cond := fun w (x, i, a, b) => ((«보호소년» w i) ∧ (OT.evaluative "교정성적이 양호한 자" "L001660.A44" w i) ∧ (Sym.evaluative2 "보호관찰의 필요성이 있다고 인정되는" "L001660.A44" w a i) ∧ ¬ («□송치» (.ref "L001662.A32.P1.I8") w i) ∧ («보호관찰심사위원회» w b))
     --| 행위: 임시퇴원신청 (사건 e 는 보호관찰심사위원회 b 에 대한 임시퇴원 신청 (대상 y))
     act := fun w (x, i, a, b) => (∃ e : Entity, ((«임시퇴원신청» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e i)) }
 

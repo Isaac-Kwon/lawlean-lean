@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011546
 open Lawlean Lawlean.Sym
 
-opaque «10일» : World → Entity → Prop
 opaque «교부/1» : World → Entity → Prop
 opaque «국적국보호불가» : World → Entity → Prop
 opaque «기초생활보호» : World → Entity → Entity → Prop
@@ -70,6 +69,13 @@ opaque «행정심판청구/1» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «회부/1» : World → Entity → Prop
 
+opaque «□조사필요» : Quantity.Value → World → Entity → Prop
+opaque «□처우» : Quantity.Value → World → Entity → Prop
+opaque «고문방지협약□» : Quantity.Value → World → Entity → Prop
+opaque «난민협약□» : Quantity.Value → World → Entity → Prop
+opaque «연속불출석□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «난민협약» : World → Entity → Prop
 
 opaque «난민의정서» : World → Entity → Prop
@@ -83,10 +89,6 @@ opaque «송환» : World → Entity → Entity → Prop
 opaque «강제» : World → Entity → Prop
 
 opaque «본인의사반대» : World → Entity → Prop
-
-opaque «난민협약제33조» : World → Entity → Prop
-
-opaque «고문방지협약제3조» : World → Entity → Prop
 
 opaque «지위처우사항» : World → Entity → Entity → Prop
 
@@ -217,8 +219,6 @@ opaque «재신청요건» : World → Entity → Prop
 opaque «장기체류임박신청» : World → Entity → Prop
 
 opaque «출석요구» : World → Entity → Entity → Prop
-
-opaque «연속불출석3회» : World → Entity → Prop
 
 opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
@@ -504,8 +504,6 @@ opaque «법학교원» : World → Entity → Prop
 
 opaque «난민업무공무원» : World → Entity → Prop
 
-opaque «임기3년» : World → Entity → Entity → Prop
-
 opaque «연임» : World → Entity → Entity → Prop
 
 opaque «난민조사관» : World → Entity → Prop
@@ -624,8 +622,6 @@ opaque «취업허가» : World → Entity → Entity → Prop
 
 opaque «난민인정신청일» : World → Entity → Entity → Prop
 
-opaque «6개월경과» : World → Entity → Entity → Prop
-
 opaque «생계비등» : World → Entity → Prop
 def «생계비등».delegated : Delegated Unit :=
   { src := "L011546.A40.P1", instrument := "대통령령", what := "생계비 등 지원의 구체적 내용과 방법" }
@@ -673,12 +669,6 @@ opaque «장기체류신청자» : World → Entity → Prop
 opaque «처우제한사유» : World → Entity → Prop
 
 opaque «처우제한» : World → Entity → Entity → Prop
-
-opaque «제40조처우» : World → Entity → Prop
-
-opaque «제41조처우» : World → Entity → Prop
-
-opaque «제43조처우» : World → Entity → Prop
 
 opaque «처우제한방법» : World → Entity → Prop
 def «처우제한방법».delegated : Delegated Unit :=
@@ -760,7 +750,7 @@ def A3.N1 : NormB (Entity × Entity) :=
     --| 주체: 난민인정자 (x 는 난민인정자), 인도적체류자 (x 는 인도적체류자 (난민법 제2조제3호 정의어)), 난민신청자 (x 는 난민신청자 (L011546.A2.I4))
     subject := fun w (x, e) => ((«난민인정자» w x) ∨ («인도적체류자» w x) ∨ («난민신청자» w x))
     --| 조건: 난민협약제33조 (x 는 난민협약 제33조 (강제송환 금지) 의 규율을 받는 대상), 고문방지협약제3조 (x 는 고문 및 그 밖의 잔혹하거나 비인도적 또는 굴욕적인 대우나 처벌의 방지에 관한 협약 제3조의 규율을 받는 대상), 본인의사반대 (개인 x 의 의사가 송환에 반함)
-    cond := fun w (x, e) => ((«난민협약제33조» w x) ∧ («고문방지협약제3조» w x) ∧ («본인의사반대» w x))
+    cond := fun w (x, e) => ((«난민협약□» (.ref "L011546.A33") w x) ∧ («고문방지협약□» (.ref "L011546.A3") w x) ∧ («본인의사반대» w x))
     --| 행위: 송환 (사건 e 로 개체 x 를 본국 등으로 송환함), 강제 (사건 e 가 본인의 의사에 반하여 강제로 이루어짐)
     act := fun w (x, e) => ¬ (∃ e : Entity, ((«송환» w e x) ∧ («강제» w e))) }
 
@@ -1037,7 +1027,7 @@ def A8.N9 : NormB (Entity × Entity) :=
     --| 주체: 법무부장관 (x 는 법무부장관)
     subject := fun w (x, e) => («법무부장관» w x)
     --| 조건: 출석요구 (사건 e 로 개체 y 에게 면접 등 출석을 요구함), 연속불출석3회 (x 가 출석요구에 3회 이상 연속 출석하지 아니함)
-    cond := fun w (x, e) => (∃ y : Entity, ((«출석요구» w e y) ∧ («연속불출석3회» w y)))
+    cond := fun w (x, e) => (∃ y : Entity, ((«출석요구» w e y) ∧ («연속불출석□» (.count 3 "회") w y)))
     --| 행위: 심사종료 (사건 e 로 난민인정 심사를 종료함)
     act := fun w (x, e) => (∃ f : Entity, ((«심사종료/1» w f) ∧ Sym.«행위자» w f x)) }
 
@@ -1073,7 +1063,7 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법무부장관 (x 는 법무부장관)
     subject := fun w (x, y, e) => («법무부장관» w x)
     --| 조건: 제1항조사필요 (제1항에 따른 조사를 하기 위하여 필요한 경우), 관계인 (x 는 난민신청자 그 밖의 관계인)
-    cond := fun w (x, y, e) => ((OT.evaluative "제1항에 따른 조사를 하기 위하여 필요한 경우" "L011546.A10.P2" w e) ∧ («관계인» w y))
+    cond := fun w (x, y, e) => ((«□조사필요» (.ref "L011546.A10.P1") w e) ∧ («관계인» w y))
     --| 행위: 출석 (사건 e 로 개체 y 를 출석하게 함)
     act := fun w (x, y, e) => (∃ e2 : Entity, ((«출석» w e2 y) ∧ Sym.«행위자» w e2 x)) }
 
@@ -1261,7 +1251,7 @@ def A20.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 신원파악 (x 에 대해 신원이 확인됨 (y 는 신원)), 신원확인불능 (10일 이내에 신원을 확인할 수 없는 경우), 보호해제 (즉시)
     act := fun w (x, i, d) => (((«신원파악» w i d) ∨ (OT.evaluative "10일 이내에 신원을 확인할 수 없는 경우" "L011546.A20.P2" w i)) → (∃ e : Entity, ((Sym.timely "즉시" "L011546.A20.P2" w e i) ∧ Sym.«행위자» w e x)))
     --| 면제: 신원확인지체 (부득이한 사정으로 신원 확인이 지체되는 경우), 보호연장 (x 가 y 의 보호를 10일의 범위에서 연장함), 지방출입국외국인관서장 (x 는 지방출입국ㆍ외국인관서의 장)
-    exempt := fun w (x, i, d) => ((OT.evaluative "부득이한 사정으로 신원 확인이 지체되는 경우" "L011546.A20.P2" w i) ∧ (∃ e : Entity, ((«보호연장» w e i) ∧ (∃ auto6 : Entity, ((«지방출입국외국인관서장» w auto6) ∧ Sym.«행위자» w e auto6)) ∧ (∃ auto7 : Entity, ((«10일» w auto7) ∧ («기한» w e auto7)))))) }
+    exempt := fun w (x, i, d) => ((OT.evaluative "부득이한 사정으로 신원 확인이 지체되는 경우" "L011546.A20.P2" w i) ∧ (∃ e : Entity, ((«보호연장» w e i) ∧ (∃ auto6 : Entity, ((«지방출입국외국인관서장» w auto6) ∧ Sym.«행위자» w e auto6)) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { days := 10 })) ∧ («기한» w e auto7)))))) }
 
 --| 난민법 · L011546.A21.P1 · 규범 N1 (permission)
 --| 통지받은 날부터 30일 이내; 제22조에 따라 취소·철회된 사람도 주체
@@ -1452,7 +1442,7 @@ def A26.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 임기3년 (위원 x 의 임기는 3년으로 한다)
-    act := fun w y => (∃ auto8 : Entity, ((«수3» w auto8) ∧ («임기3년» w y auto8))) }
+    act := fun w y => (∃ auto8 : Entity, ((«수3» w auto8) ∧ («임기□» (.period { years := 3 }) w y auto8))) }
 
 --| 난민법 · L011546.A26.P3 · 규범 N4 (permission)
 def A26.N4 : NormB (Entity × Entity) :=
@@ -1689,7 +1679,7 @@ def A40.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법무부장관 (x 는 법무부장관)
     subject := fun w (x, y, d, e) => («법무부장관» w x)
     --| 조건: 난민신청자 (x 는 난민신청자 (L011546.A2.I4)), 난민인정신청일 (사람 x 의 난민인정 신청일이 날짜 d 임), 6개월경과 (날짜 d 로부터 6개월이 지났음을 나타내는 관계(d, 기준일 e))
-    cond := fun w (x, y, d, e) => ((«난민신청자» w y) ∧ («난민인정신청일» w y d) ∧ («6개월경과» w d e))
+    cond := fun w (x, y, d, e) => ((«난민신청자» w y) ∧ («난민인정신청일» w y d) ∧ (Quantity.span .ge ({ months := 6 }) w d e))
     --| 행위: 취업허가 (x 는 난민신청자 y 에게 취업을 허가하는 것)
     act := fun w (x, y, d, e) => («취업허가» w x y) }
 
@@ -1739,7 +1729,7 @@ def A44.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 처우제한사유 (x 는 제2조제4호다목, 제8조제5항제2호 또는 제3호에 해당하는 난민신청자)
     cond := fun w (x, e, c) => («처우제한사유» w x)
     --| 행위: 처우제한 (사건 e 로 난민신청자 x 에 대해 처우 c 를 일부 제한함), 제40조처우 (c 는 제40조제1항에 정한 생계비 등 지원), 제41조처우 (c 는 제41조에 정한 주거시설 지원), 제43조처우 (c 는 제43조에 정한 교육 보장), 처우제한방법
-    act := fun w (x, e, c) => (∃ e : Entity, ((«처우제한» w e x) ∧ Sym.«행위자» w e x ∧ ((«제40조처우» w c) ∨ («제41조처우» w c) ∨ («제43조처우» w c)) ∧ Sym.«내용» w e c ∧ («처우제한방법» w c))) }
+    act := fun w (x, e, c) => (∃ e : Entity, ((«처우제한» w e x) ∧ Sym.«행위자» w e x ∧ ((«□처우» (.ref "L011546.A40") w c) ∨ («□처우» (.ref "L011546.A41") w c) ∨ («□처우» (.ref "L011546.A43") w c)) ∧ Sym.«내용» w e c ∧ («처우제한방법» w c))) }
 
 --| 난민법 · L011546.A45.P1 · 규범 N1 (permission)
 --| 제34조·제41조·제42조 업무를 수행하기 위한 설치·운영; 운영 허용 부분은 act 에 병기 필요 시 별도 규범으로 취급

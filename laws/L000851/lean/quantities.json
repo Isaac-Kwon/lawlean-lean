@@ -1,0 +1,107 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 5,
+  "typed_generic": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항이용",
+   "owner": "A7.N2",
+   "src": "L000851.A7.P2",
+   "status": "typed",
+   "stem": "□이용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000851.A7.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년마다",
+   "owner": "A9.N1",
+   "src": "L000851.A9.P1",
+   "status": "typed",
+   "stem": "□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수12",
+   "owner": "A14.N2",
+   "src": "L000851.A14.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "신고수리여부통지2",
+   "owner": "A38_3.N2",
+   "src": "L000851.A38_3.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항업무",
+   "owner": "A44.N2",
+   "src": "L000851.A44.P2",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000851.A44.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사립학교법28조위반",
+   "owner": "A45_2",
+   "src": "L000851",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000888.A28"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사립학교법29조6항위반",
+   "owner": "A45_2",
+   "src": "L000851",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000888.A29.P6"
+    }
+   ]
+  }
+ ]
+}

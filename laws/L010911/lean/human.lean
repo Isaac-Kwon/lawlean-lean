@@ -57,6 +57,11 @@ opaque «행사하지않음/1» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
 
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «국민연금가입기간미달□» : Quantity.Value → World → Entity → Prop
+opaque «시한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «시한□전» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «연계» : World → Entity → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
@@ -75,11 +80,7 @@ opaque «이법규율» : World → Entity → Entity → Prop
 
 opaque «반환일시금수급권자» : World → Entity → Prop
 
-opaque «국민연금가입기간미달1년» : World → Entity → Prop
-
 opaque «연계노령연금수급권발생» : World → Entity → Prop
-
-opaque «제11조적용배제» : World → Entity → Prop
 
 opaque «준용대상규정» : World → Entity → Prop
 
@@ -104,8 +105,6 @@ opaque «유족일시금» : World → Entity → Prop
 opaque «사망후연계수급» : World → Entity → Entity → Prop
 
 opaque «분할연금준용» : World → Entity → Entity → Prop
-
-opaque «직역재직1년이상미달» : World → Entity → Prop
 
 opaque «재원» : World → Entity → Entity → Prop
 
@@ -235,8 +234,6 @@ opaque «연계퇴직연금액» : World → Entity → Entity → Prop
 
 opaque «직역퇴직퇴역연금액» : World → Entity → Entity → Prop
 
-opaque «제1항해당» : World → Entity → Prop
-
 opaque «직역재직기간» : World → Entity → Entity → Prop
 
 opaque «산정방식» : World → Entity → Entity → Prop
@@ -286,8 +283,6 @@ opaque «유족연금액» : World → Entity → Entity → Prop
 opaque «사망자» : World → Entity → Entity → Prop
 
 opaque «연계노령연금노령형» : World → Entity → Prop
-
-opaque «가입기간10년미만» : World → Entity → Prop
 
 opaque «연계가입기간산정금액» : World → Entity → Entity → Prop
 
@@ -579,7 +574,7 @@ def A4.N2 : NormB (Entity) :=
     --| 주체: 기관 (x 는 국가·지방자치단체 등의 기관)
     subject := fun w x => («기관» w x)
     --| 조건: 국민연금가입기간미달1년 (x 의 국민연금가입기간이 1년 미만이다), 연계노령연금수급권발생 (x 가 연계를 통하여 연계노령연금의 수급권자가 되었다)
-    cond := fun w x => ((«국민연금가입기간미달1년» w x) ∧ («연계노령연금수급권발생» w x))
+    cond := fun w x => ((«국민연금가입기간미달□» (.period { years := 1 }) w x) ∧ («연계노령연금수급권발생» w x))
     --| 행위: 반환일시금지급 (사건 e 가 개체 x 에게 반환일시금 또는 퇴직일시금을 지급하는 사건)
     act := fun w x => («반환일시금지급/1» w x) }
 
@@ -741,7 +736,7 @@ def A8.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 반납금미납 (x 가 반납금 y 의 전부 또는 일부를 6개월 이상 내지 아니한 상태), 연계신청취하 (k 는 연계 신청 취하 사건)
     cond := fun w (x, k, e, y) => (∃ i : Entity, ((«반납금미납» w y i) ∧ («연계신청취하» w k)))
     --| 행위: 시한30일전 (사건 e 가 취하일 30일 전까지 이루어짐)
-    act := fun w (x, k, e, y) => (∃ e : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ (Sym.timely "그 취하일 30일 전까지" "L010911.A8.P4" w e k)))
+    act := fun w (x, k, e, y) => (∃ e : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ («시한□전» (.period { days := 30 }) w e k)))
     --| 대체 이행: 통지갈음 (e 는 신청인에게 알리는 행위를 갈음하는 조치)
     alt := fun w (x, k, e, y) => («통지갈음» w e) }
 
@@ -858,7 +853,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, m, c) => («사람» w x)
     --| 조건: 제1항해당 (x 의 경우가 제1항에 해당한다 (직역연금법상 퇴직·퇴역 수급권 발생 경우 외)), 직역연금수급권발생 (x 에 직역연금법에 따른 퇴직연금 또는 퇴역연금 수급권이 발생함), 산정방식 (m 는 수급권 발생 당시 직역연금법에서 정한 퇴직·퇴역연금액 산정방식이다), 직역재직기간 (d 는 x 의 직역재직기간이다), 연계산정금액 (c 는 산정방식에 직역재직기간을 반영하여 산정된 금액이다)
-    cond := fun w (x, m, c) => (∃ d : Entity, (¬ («제1항해당» w x) ∧ («직역연금수급권발생» w x) ∧ («산정방식/1» w m) ∧ («직역재직기간» w x d) ∧ («연계산정금액/1» w c)))
+    cond := fun w (x, m, c) => (∃ d : Entity, (¬ («□해당» (.ref "L010911.A12.P1") w x) ∧ («직역연금수급권발생» w x) ∧ («산정방식/1» w m) ∧ («직역재직기간» w x d) ∧ («연계산정금액/1» w c)))
     --| 행위: 연계퇴직연금액 (c 는 사람 x 의 연계퇴직연금액이다)
     act := fun w (x, m, c) => («연계퇴직연금액» w x c) }
 
@@ -1080,9 +1075,9 @@ def A24.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 수급권자, 사망 (x 는 사망 (사건)), 사망사실 (c 는 사건 k 의 사망 사실), 사망안날 (사망의 사실을 안 날)
     cond := fun w (x, i, k, a) => ((«수급권자» w i) ∧ («사망» w i) ∧ («사망사실/1» w k) ∧ (Sym.evaluative2 "사망의 사실을 안 날" "L010911.A24.P1" w a x))
     --| 행위: 사망신고 (사건 e 에서 x 가 사망 사실을 신고한다), 시한1개월이내 (1개월 이내), 보건복지부령정하는바
-    act := fun w (x, i, k, a) => (∃ e : Entity, ((«사망신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Sym.timely "1개월 이내" "L010911.A24.P1" w a e) ∧ («보건복지부령정하는바» w e)))
+    act := fun w (x, i, k, a) => (∃ e : Entity, ((«사망신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («시한□» (.bound .le (.period { months := 1 })) w a e) ∧ («보건복지부령정하는바» w e)))
     --| 면제: 사망등록완료 (사건 k 에 대해 가족관계등록법 제84조에 따른 사망신고가 이루어짐), 시한1개월이내 (1개월 이내)
-    exempt := fun w (x, i, k, a) => (∃ e : Entity, ((«사망등록완료» w k) ∧ Sym.«행위자» w e x ∧ (Sym.timely "1개월 이내" "L010911.A24.P1" w a e))) }
+    exempt := fun w (x, i, k, a) => (∃ e : Entity, ((«사망등록완료» w k) ∧ Sym.«행위자» w e x ∧ («시한□» (.bound .le (.period { months := 1 })) w a e))) }
 
 --| 국민연금과 직역연금의 연계에 관한 법률 · L010911.A24.P2 · 규범 N2 (declaration)
 def A24.N2 : NormB (Entity × Entity) :=

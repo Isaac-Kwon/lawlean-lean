@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001592
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
-opaque «3개월이상» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «감독» : World → Entity → Prop
 opaque «개설/1» : World → Entity → Prop
 opaque «갱신/1» : World → Entity → Prop
@@ -98,9 +95,6 @@ opaque «적립/3» : World → Entity → Entity → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «절차완료» : World → Entity → Prop
 opaque «제1차시험합격자» : World → Entity → Prop
-opaque «제23조설립» : World → Entity → Prop
-opaque «제48조제1항업무» : World → Entity → Prop
-opaque «제6조제1항각호해당» : World → Entity → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제정/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -137,6 +131,17 @@ opaque «회계법인에대한조치또는징계» : World → Entity → Prop
 opaque «회계법인의주사무소» : World → Entity → Entity → Prop
 opaque «회계법인이나공인회계사» : World → Entity → Prop
 opaque «회계처리/1» : World → Entity → Prop
+
+opaque «□각호해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□규율» : Quantity.Value → World → Entity → Prop
+opaque «□설립» : Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□직무수행» : Quantity.Value → World → Entity → Entity → Prop
+opaque «갱신기간□» : Quantity.Value → World → Entity → Prop
+opaque «사업연도말□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사업연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «처분후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «공인회계사제도» : World → Entity → Prop
 
@@ -234,8 +239,6 @@ opaque «제1차시험합격» : World → Entity → Prop
 
 opaque «다음회시험면제» : World → Entity → Prop
 
-opaque «제1항적용» : World → Entity → Prop
-
 opaque «공인회계사자격징계위원회» : World → Entity → Prop
 
 opaque «위원» : World → Entity → Entity → Prop
@@ -271,8 +274,6 @@ opaque «실무수습면제» : World → Entity → Prop
 opaque «실무수습지원» : World → Entity → Entity → Prop
 
 opaque «갱신» : World → Entity → Entity → Prop
-
-opaque «갱신기간3년이상» : World → Entity → Prop
 
 opaque «실무수습대상» : World → Entity → Prop
 
@@ -417,8 +418,6 @@ opaque «보전» : World → Entity → Entity → Entity → Prop
 opaque «증자» : World → Entity → Entity → Entity → Prop
 
 opaque «증여사원» : World → Entity → Entity → Prop
-
-opaque «사업연도말6월이내» : World → Entity → Entity → Prop
 
 opaque «대통령령기준» : World → Entity → Prop
 def «대통령령기준».delegated : Delegated Unit :=
@@ -750,8 +749,6 @@ opaque «표시» : World → Entity → Entity → Entity → Prop
 
 opaque «기명날인» : World → Entity → Entity → Prop
 
-opaque «제40조의3직무수행» : World → Entity → Entity → Prop
-
 opaque «외국공인회계사직무» : World → Entity → Entity → Prop
 
 opaque «의결권» : World → Entity → Entity → Prop
@@ -828,8 +825,6 @@ opaque «장소» : World → Entity → Prop
 
 opaque «징계가능» : World → Entity → Prop
 
-opaque «제40조의3위반» : World → Entity → Entity → Prop
-
 opaque «직무범위외업무» : World → Entity → Entity → Prop
 
 opaque «방식위반» : World → Entity → Entity → Prop
@@ -845,8 +840,6 @@ opaque «업무범위미고지» : World → Entity → Entity → Prop
 opaque «체류미달» : World → Entity → Entity → Prop
 
 opaque «비밀누설» : World → Entity → Entity → Prop
-
-opaque «제48조1항해당» : World → Entity → Prop
 
 opaque «사유발생» : World → Entity → Entity → Prop
 
@@ -1076,10 +1069,6 @@ opaque «기간연장» : World → Entity → Entity → Prop
 
 opaque «기간기산» : World → Entity → Entity → Prop
 
-opaque «제1항규율» : World → Entity → Prop
-
-opaque «행정기본법36조적용» : World → Entity → Prop
-
 opaque «집행» : World → Entity → Prop
 
 opaque «납부기한연기» : World → Entity → Entity → Prop
@@ -1172,8 +1161,6 @@ opaque «장부미작성미비치» : World → Entity → Entity → Prop
 
 opaque «경업수행» : World → Entity → Entity → Prop
 
-opaque «제50조위반» : World → Entity → Prop
-
 opaque «재무서류공표» : World → Entity → Entity → Prop
 
 opaque «직무상알게된비밀» : World → Entity → Prop
@@ -1232,7 +1219,7 @@ def «공무원의제» : World → Entity → Prop :=
 
 --| 공인회계사법 · L001592.A52_3.P2 · 정의 «이의신청사항»
 def «이의신청사항» : World → Entity → Prop :=
-  fun w x => ((«이의신청» w x) ∧ ¬ («제1항규율» w x))
+  fun w x => ((«이의신청» w x) ∧ ¬ («□규율» (.ref "L001592.A52_3.P1") w x))
 
 --| 공인회계사법 · L001592.A1 · 규범 N1 (declaration)
 --| 목적 선언 조항이므로 규율 대상이 아니라 법의 목적을 밝힌다.
@@ -1316,7 +1303,7 @@ def A5_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, e, a) => («사람» w x)
     --| 조건: 처분받음 (x 가 사건 e 의 처분을 받음), 처분후5년 (그 처분이 있은 날부터 5년간)
-    cond := fun w (x, e, a) => ((«처분받음» w x e) ∧ (Sym.evaluative2 "그 처분이 있은 날부터 5년간" "L001592.A5_2.P2" w a e))
+    cond := fun w (x, e, a) => ((«처분받음» w x e) ∧ («처분후□» (.period { years := 5 }) w a e))
     --| 행위: 시험응시 (x 가 사건 e 의 시험에 응시)
     act := fun w (x, e, a) => ¬ (∃ f : Entity, ((«시험응시/1» w f) ∧ Sym.«행위자» w f x)) }
 
@@ -1354,7 +1341,7 @@ def A6.N3 : NormB (Entity) :=
     --| 조건: 파면해임 (x 가 탄핵 또는 징계처분에 따라 파면 또는 해임됨), 금품향응수수징계 (x 가 복무 중 금품·향응 수수로 강등·정직 징계처분을 받음)
     cond := fun w x => ((«파면해임» w x) ∨ («금품향응수수징계» w x))
     --| 행위: 제1항적용 (제1항이 x 에게 적용됨)
-    act := fun w x => ¬ («제1항적용» w x) }
+    act := fun w x => ¬ («□적용» (.ref "L001592.A6.P1") w x) }
 
 --| 공인회계사법 · L001592.A6_2.P1.I1 · 규범 N1 (constitutive)
 --| 위원회 w 는 공인회계사자격ㆍ징계위원회; 두는 행위의 주체는 금융위원회
@@ -1415,7 +1402,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 행위: 실무수습받음 (x 가 실무수습 y 를 받음), 등록 (x 가 금융위원회에 등록함 e), 금융위원회 (x 는 금융위원회)
     act := fun w (x, s) => ((«실무수습받음» w x s) ∧ (∃ e : Entity, ((«등록/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«금융위원회» w auto8) ∧ Sym.«대상» w e auto8)))))
     --| 면제: -
-    exempt := fun w (x, s) => (∃ r : Entity, («제6조제1항각호해당» w x r)) }
+    exempt := fun w (x, s) => (∃ r : Entity, («□각호해당» (.ref "L001592.A6.P1") w x r)) }
 
 --| 공인회계사법 · L001592.A7.P2 · 규범 N2 (permission)
 def A7.N2 : NormB (Entity × Entity) :=
@@ -1448,7 +1435,7 @@ def A7.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 갱신기간3년이상 (갱신기간 x 는 3년 이상)
-    act := fun w x => («갱신기간3년이상» w x) }
+    act := fun w x => («갱신기간□» (.bound .ge (.period { years := 3 })) w x) }
 
 --| 공인회계사법 · L001592.A8.P1 · 규범 N1 (obligation)
 --| 제8조제1항 각 호의 조건을 선언; 제4조·제7조 해당 여부는 술어로 분리
@@ -1781,7 +1768,7 @@ def A27.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업연도 (x 는 사업연도), 미달금액 (x 의 직전 사업연도말 자산총액에서 부채총액을 뺀 금액이 대통령령 기준에 미달하고, 그 미달 금액이 c 이다)
     cond := fun w (x, k, c) => ((«사업연도» w k) ∧ («미달금액» w x c))
     --| 행위: 보전 (사건 e 에서 x 가 금액 c 를 사원의 증여로 보전한다), 증자 (사건 e 에서 x 가 금액 c 를 증자한다), 사업연도말6월이내 (사건 e 가 사업연도 k 종료 후 6월 이내에 일어난다)
-    act := fun w (x, k, c) => (∃ e : Entity, (((«보전» w e x c) ∨ («증자» w e x c)) ∧ Sym.«행위자» w e x ∧ («사업연도말6월이내» w k e)))
+    act := fun w (x, k, c) => (∃ e : Entity, (((«보전» w e x c) ∨ («증자» w e x c)) ∧ Sym.«행위자» w e x ∧ («사업연도말□» (.bound .le (.period { months := 6 })) w k e)))
     --| 대체 이행: 증여사원 (사건 e 는 사원이 회계법인에 증여하는 행위이다)
     alt := fun w (x, k, c) => (∃ e : Entity, ((«증여사원» w e x) ∧ Sym.«대상» w e c)) }
 
@@ -1855,7 +1842,7 @@ def A30.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 재무제표작성 (c 는 회계법인 x 가 작성한 재무제표)
     cond := fun w (x, c, a, e) => («재무제표작성» w c x)
     --| 행위: 제출 (사건 e 로 문서 y 를 제출 (행위자 e, 대상 y)), 금융위원회 (x 는 금융위원회), 사업연도종료후3월이내 (사건 a 에서 사건 e 까지 사업연도 종료 후 3월 이내)
-    act := fun w (x, c, a, e) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto10 : Entity, ((«금융위원회» w auto10) ∧ Sym.«상대방» w e auto10)) ∧ (Sym.timely "매 사업연도 종료후 3월이내에" "L001592.A30.P2" w a e))) }
+    act := fun w (x, c, a, e) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto10 : Entity, ((«금융위원회» w auto10) ∧ Sym.«상대방» w e auto10)) ∧ («사업연도종료후□» (.bound .le (.period { months := 3 })) w a e))) }
 
 --| 공인회계사법 · L001592.A30.P3 · 규범 N3 (permission)
 def A30.N3 : NormB (Entity × Entity) :=
@@ -2155,7 +2142,7 @@ def A40_4.N6 : NormB (Entity) :=
     --| 조건: 등록 (x 가 금융위원회에 등록함 e)
     cond := fun w r => (∃ x : Entity, («등록» w r x))
     --| 행위: 등록유효 (등록 r 의 유효기간은 5년이다)
-    act := fun w r => (∃ auto11 : Entity, ((«5년» w auto11) ∧ («등록유효» w r auto11))) }
+    act := fun w r => (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { years := 5 })) ∧ («등록유효» w r auto11))) }
 
 --| 공인회계사법 · L001592.A40_4.P5 · 규범 N7 (obligation)
 --| 유효기간 만료일 t 의 6개월 전부터 1개월 전까지 — 기간 구간은 기한구간 술어로 표현
@@ -2395,7 +2382,7 @@ def A40_11.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 대표이사 (x 는 회사 y 의 대표이사)
     subject := fun w (x, d, k) => («대표이사/1» w x)
     --| 조건: 제40조의3직무수행 (외국회계법인 x 가 제40조의3에 따른 직무를 수행함(사건 k)), 문서 (x 는 문서 (전자문서 포함 여부는 법령별 정의에 따름))
-    cond := fun w (x, d, k) => ((«제40조의3직무수행» w k x) ∧ («문서» w d))
+    cond := fun w (x, d, k) => ((«□직무수행» (.ref "L001592.A40_3") w k x) ∧ («문서» w d))
     --| 행위: 회계법인명의 (문서 y 에 표시되는 회계법인 x 의 명의), 표시 (사건 e 에서 x 가 문서 d 에 내용 c 를 표시함), 기명날인 (사건 e 에서 대표이사 x 가 문서 d 에 기명날인함)
     act := fun w (x, d, k) => (∃ e : Entity, (∃ m : Entity, ((«회계법인명의/1» w m) ∧ («표시/4» w e x d m) ∧ («기명날인/3» w e x d)))) }
 
@@ -2407,7 +2394,7 @@ def A40_12.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 외국공인회계사 (x 는 외국공인회계사)
     subject := fun w (x, y, c) => («외국공인회계사» w x)
     --| 조건: 회계법인 (x 는 회계법인)
-    cond := fun w (x, y, c) => (∃ e0 : Entity, ((«회계법인» w y) ∧ («설립» w e0 y) ∧ («제23조설립» w y)))
+    cond := fun w (x, y, c) => (∃ e0 : Entity, ((«회계법인» w y) ∧ («설립» w e0 y) ∧ («□설립» (.ref "L001592.A23") w y)))
     --| 행위: 출자지분비율초과 (x 의 출자가 회계법인 y 의 의결권 있는 출자지분 또는 자본금 총액의 100분의 50 미만 범위 안에 있음)
     act := fun w (x, y, c) => (∃ e : Entity, ((«출자» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ (Sym.evaluative2 "의결권 있는 출자지분 또는 자본금 총액의 100분의 50 미만의 범위" "L001592.A40_12" w c y))) }
 
@@ -2433,7 +2420,7 @@ def A40_13.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 총리령정함, 영업보고서 (x 는 총리령으로 정하는 영업보고서), 사업연도말 (사건 a 는 x 의 사업연도 종료), 영업보고서작성 (x 가 영업보고서 y 를 작성함)
     cond := fun w (x, y, a, e) => ((«총리령정함» w y) ∧ («영업보고서» w y) ∧ («사업연도말» w a x) ∧ («영업보고서작성» w x y))
     --| 행위: 영업보고서제출 (x 가 사업연도 말 이후 3개월 이내에 영업보고서 y 를 금융위원회에 제출함), 금융위원회 (x 는 금융위원회), 3개월이내 (사건 a 로부터 사건 e 까지 3개월 이내)
-    act := fun w (x, y, a, e) => (∃ g : Entity, (∃ e : Entity, ((«영업보고서제출» w e x y) ∧ («금융위원회» w g) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e g ∧ Sym.«내용» w e y ∧ (Sym.timely "3개월 이내에" "L001592.A40_13.P1" w a e)))) }
+    act := fun w (x, y, a, e) => (∃ g : Entity, (∃ e : Entity, ((«영업보고서제출» w e x y) ∧ («금융위원회» w g) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e g ∧ Sym.«내용» w e y ∧ (Quantity.span .le ({ months := 3 }) w a e)))) }
 
 --| 공인회계사법 · L001592.A40_13.P2 · 규범 N2 (obligation)
 def A40_13.N2 : NormB (Entity × Entity × Entity) :=
@@ -2819,7 +2806,7 @@ def A48_2.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => («통보받음» w x c)
     --| 행위: 공개 (사건 e 가 내용 c 를 3개월 이상 인터넷 홈페이지에 게재하는 방법으로 여는 행위), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, c) => (∃ e : Entity, ((«공개/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto20 : Entity, ((«3개월이상» w auto20) ∧ («기간/2» w e auto20))) ∧ (∃ auto21 : Entity, ((«인터넷홈페이지게재» w auto21) ∧ («수단» w e auto21))))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«공개/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.bound .ge (.period { months := 3 }))) ∧ («기간/2» w e auto20))) ∧ (∃ auto21 : Entity, ((«인터넷홈페이지게재» w auto21) ∧ («수단» w e auto21))))) }
 
 --| 공인회계사법 · L001592.A48_2.P3 · 규범 N4 (obligation)
 def A48_2.N4 : NormB (Entity × Entity × Entity) :=
@@ -2892,7 +2879,7 @@ def A52.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융위원회 (x 는 금융위원회)
     subject := fun w (x, c, g) => («금융위원회» w x)
     --| 조건: 위탁 (x 가 y 를 z 에게 위탁함)
-    cond := fun w (x, c, g) => (∃ e : Entity, ((«위탁/1» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («제48조제1항업무» w c)))
+    cond := fun w (x, c, g) => (∃ e : Entity, ((«위탁/1» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («□업무» (.ref "L001592.A48.P1") w c)))
     --| 행위: 의결기구지정 (e 는 위탁 시 x 가 공인회계사자격ㆍ징계위원회를 갈음하는 의결기구 y 를 지정하는 사건), 의결기구 (x 는 공인회계사자격ㆍ징계위원회를 갈음하는 의결기구)
     act := fun w (x, c, g) => (∃ e : Entity, ((«의결기구지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e g ∧ («의결기구» w g))) }
 
@@ -2989,7 +2976,7 @@ def A52_3.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 과징금부과처분 (x 는 제52조의2에 따른 과징금 부과처분), 이의신청 (x 는 과징금 부과처분에 대한 이의신청), 신청접수 (사건 a 는 개체 x 에 대한 이의신청을 받은 일), 신청일 (a 는 이의신청을 받은 날)
     cond := fun w (x, i, a, e) => ((«과징금부과처분» w i) ∧ («이의신청» w i) ∧ («신청접수» w a i) ∧ («신청일» w a i))
     --| 행위: 이의신청결과 (x 는 이의신청에 대한 결과), 신청인 (x 는 이의신청을 한 사람), 이의신청 (x 는 과징금 부과처분에 대한 이의신청), 통지 (e 는 통지 사건), 기한내 (사건 a 로부터 사건 e 가 30일 이내에 일어남)
-    act := fun w (x, i, a, e) => (∃ r : Entity, ((«이의신청결과» w r) ∧ (∀ y : Entity, (((«신청인» w y) ∧ («이의신청» w i)) → (∃ e c : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (∃ auto26 : Entity, ((«30일» w auto26) ∧ («기한내/3» w a e auto26)))))))))
+    act := fun w (x, i, a, e) => (∃ r : Entity, ((«이의신청결과» w r) ∧ (∀ y : Entity, (((«신청인» w y) ∧ («이의신청» w i)) → (∃ e c : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.period { days := 30 })) ∧ («기한내/3» w a e auto26)))))))))
     --| 면제: 통지불능사유 (개체 x 와 사건 a 에 대해 부득이한 사유로 기한 내 통지할 수 없음)
     exempt := fun w (x, i, a, e) => (∃ u : Entity, (Sym.evaluative2 "부득이한 사유로 30일 이내에 통지할 수 없는 경우" "L001592.A52_3.P1" w u a)) }
 
@@ -3109,7 +3096,8 @@ def A53.P1.I1 : SanctionB :=
     --| 부과 요건: 부정청탁수수 (x 가 제22조제4항의 부정한 청탁을 받고 금품·이익을 수수·요구·약속한 사건 e), 위촉인가담 (x 가 위촉인 y 의 부당한 금전상 이득 행위에 가담하거나 상담한 사건)
     trigger := fun w x => (∃ e : Entity, ((«부정청탁수수» w e x) ∧ («위촉인가담» w e x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 공인회계사법 · L001592.A53.P1.I2 · 형벌 (필수, 법원)
 def A53.P1.I2 : SanctionB :=
@@ -3119,7 +3107,8 @@ def A53.P1.I2 : SanctionB :=
     --| 부과 요건: 준비금무승인사용 (x 가 금융위원회 승인 없이 손해배상준비금 y 를 손해배상 외 용도에 사용한 사건)
     trigger := fun w x => (∃ e : Entity, («준비금무승인사용» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 공인회계사법 · L001592.A53.P2.I1 · 형벌 (필수, 법원)
 def A53.P2.I1 : SanctionB :=
@@ -3129,7 +3118,8 @@ def A53.P2.I1 : SanctionB :=
     --| 부과 요건: 진실은폐보고 (x 가 고의로 진실을 감추거나 거짓 보고를 한 사건 e)
     trigger := fun w x => (∃ e : Entity, («진실은폐보고» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공인회계사법 · L001592.A53.P2.I2 · 형벌 (필수, 법원)
 def A53.P2.I2 : SanctionB :=
@@ -3139,7 +3129,8 @@ def A53.P2.I2 : SanctionB :=
     --| 부과 요건: 직무비밀누설 (x 가 직무상 알게 된 비밀 i 를 누설한 사건 e)
     trigger := fun w x => (∃ e : Entity, («직무비밀누설» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공인회계사법 · L001592.A53.P2.I3 · 형벌 (필수, 법원)
 def A53.P2.I3 : SanctionB :=
@@ -3149,7 +3140,8 @@ def A53.P2.I3 : SanctionB :=
     --| 부과 요건: 등록공인회계사고용사건 (x 가 제7조제1항 등록 공인회계사 y 를 고용한 사건 e)
     trigger := fun w x => (∃ e : Entity, («등록공인회계사고용사건» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공인회계사법 · L001592.A53.P2.I4 · 형벌 (필수, 법원)
 def A53.P2.I4 : SanctionB :=
@@ -3159,7 +3151,8 @@ def A53.P2.I4 : SanctionB :=
     --| 부과 요건: 공동수행분배사건 (x 가 공인회계사·회계법인 y 와 제40조의3 직무를 공동 수행하거나 보수·수익을 분배한 사건 e)
     trigger := fun w x => (∃ e : Entity, («공동수행분배사건» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공인회계사법 · L001592.A53.P2.I5 · 형벌 (필수, 법원)
 def A53.P2.I5 : SanctionB :=
@@ -3169,7 +3162,8 @@ def A53.P2.I5 : SanctionB :=
     --| 부과 요건: 공동회계법인설립사건 (x 가 공인회계사·회계법인 y 와 회계법인을 공동 설립·운영한 사건 e)
     trigger := fun w x => (∃ e : Entity, («공동회계법인설립사건» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공인회계사법 · L001592.A53.P3.I1 · 형벌 (필수, 법원)
 def A53.P3.I1 : SanctionB :=
@@ -3179,7 +3173,8 @@ def A53.P3.I1 : SanctionB :=
     --| 부과 요건: 감사증명무자격수행 (x 가 제21조·제33조 제한을 위반하여 재무제표 y 를 감사·증명한 사건 e)
     trigger := fun w x => (∃ e : Entity, («감사증명무자격수행» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공인회계사법 · L001592.A53.P3.I2 · 형벌 (필수, 법원)
 def A53.P3.I2 : SanctionB :=
@@ -3189,7 +3184,8 @@ def A53.P3.I2 : SanctionB :=
     --| 부과 요건: 성명상호대여 (x 가 다른 사람 y 에게 성명·상호를 사용하게 하거나 등록증을 빌려준 사건 e)
     trigger := fun w x => (∃ e : Entity, («성명상호대여» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공인회계사법 · L001592.A53.P3.I2_2 · 형벌 (필수, 법원)
 def A53.P3.I2_2 : SanctionB :=
@@ -3199,7 +3195,8 @@ def A53.P3.I2_2 : SanctionB :=
     --| 부과 요건: 등록증대여알선 (x 가 등록증 대여 행위를 알선한 사건 e)
     trigger := fun w x => (∃ e : Entity, («등록증대여알선» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공인회계사법 · L001592.A53.P3.I3 · 형벌 (필수, 법원)
 def A53.P3.I3 : SanctionB :=
@@ -3209,7 +3206,8 @@ def A53.P3.I3 : SanctionB :=
     --| 부과 요건: 직무정지중직무수행 (x 가 직무정지처분 기간 중 직무 y 를 수행한 사건 e)
     trigger := fun w x => (∃ e : Entity, («직무정지중직무수행» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공인회계사법 · L001592.A53.P4 · 형벌 (필수, 법원)
 def A53.P4 : SanctionB :=
@@ -3219,7 +3217,8 @@ def A53.P4 : SanctionB :=
     --| 부과 요건: 준비금미예치 (회계법인 x 가 해산 시 손해배상준비금 y 를 예치하지 않은 사건 e)
     trigger := fun w x => (∃ e : Entity, («준비금미예치» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공인회계사법 · L001592.A53.P5 · 형벌 (필수, 법원)
 def A53.P5 : SanctionB :=
@@ -3229,7 +3228,8 @@ def A53.P5 : SanctionB :=
     --| 부과 요건: 등록미갱신직무수행 (x 가 등록 또는 갱신을 하지 않고 직무 y 를 수행한 사건 e)
     trigger := fun w x => (∃ e : Entity, («등록미갱신직무수행» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 공인회계사법 · L001592.A53.P6.I1 · 형벌 (필수, 법원)
 def A53.P6.I1 : SanctionB :=
@@ -3239,7 +3239,8 @@ def A53.P6.I1 : SanctionB :=
     --| 부과 요건: 둘이상사무소 (x 가 둘 이상의 사무소를 둔 사건 e)
     trigger := fun w x => (∃ e : Entity, («둘이상사무소» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 공인회계사법 · L001592.A53.P6.I2 · 형벌 (필수, 법원)
 def A53.P6.I2 : SanctionB :=
@@ -3249,7 +3250,8 @@ def A53.P6.I2 : SanctionB :=
     --| 부과 요건: 장부미작성미비치 (x 가 장부 y 를 작성하지 않거나 사무소에 비치하지 않은 사건 e)
     trigger := fun w x => (∃ e : Entity, («장부미작성미비치» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 공인회계사법 · L001592.A53.P6.I3 · 형벌 (필수, 법원)
 def A53.P6.I3 : SanctionB :=
@@ -3259,7 +3261,8 @@ def A53.P6.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, («계쟁권리양수» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 공인회계사법 · L001592.A53.P6.I4 · 형벌 (필수, 법원)
 def A53.P6.I4 : SanctionB :=
@@ -3269,7 +3272,8 @@ def A53.P6.I4 : SanctionB :=
     --| 부과 요건: 경업수행 (x 가 경업금지 규정에 반하여 업무 y 를 행한 사건 e)
     trigger := fun w x => (∃ e : Entity, («경업수행» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 공인회계사법 · L001592.A54.P1 · 형벌 (필수, 법원)
 def A54.P1 : SanctionB :=
@@ -3279,7 +3283,8 @@ def A54.P1 : SanctionB :=
     --| 부과 요건: 직무수행 (x 가 직무 d 를 수행함 (제2조 직무범위))
     trigger := fun w x => (∃ y : Entity, («직무수행» w x y))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공인회계사법 · L001592 · 간주 «대한민국에 체류한 것»
 def A40_14.P2 : Deeming :=

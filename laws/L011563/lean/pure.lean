@@ -33,6 +33,8 @@ opaque Cheryeokdanryeonsiseol : World → Entity → Prop
 opaque Tongbo1 : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 
+opaque QUiryojiwon : Quantity.Value → World → Entity → Prop
+
 opaque Bogeonanjeonjeongchaek : World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
@@ -172,8 +174,6 @@ def Chaekimjajagyeokeopmusahang.delegated : Delegated Unit :=
 opaque Sobanggwanseo : World → Entity → Prop
 
 opaque Uiryogigwan : World → Entity → Prop
-
-opaque Je1hanguiryojiwon : World → Entity → Prop
 
 opaque Gukga : World → Entity → Prop
 
@@ -332,8 +332,6 @@ opaque Silsi : World → Entity → Prop
 opaque Yeokhakjosabangbeopjeongham : World → Entity → Prop
 
 opaque Jeongham : World → Entity → Prop
-
-opaque Je4hangbonmunjeokyong : World → Entity → Prop
 
 opaque Daetongryeongryeongwiim : World → Entity → Prop
 def Daetongryeongryeongwiim.delegated : Delegated Unit :=
@@ -615,7 +613,7 @@ def A10.N2 : NormB (Entity × Entity) :=
   { src := "L011563.A10.P2"
     kind := .permission
     subject := fun w (x, c) => (Gukga w x)
-    cond := fun w (x, c) => (∃ b : Entity, ((Je1hanguiryojiwon w b) ∧ (Uiryojiwoneulwihan w c b)))
+    cond := fun w (x, c) => (∃ b : Entity, ((QUiryojiwon (.ref "L011563.A10.P1") w b) ∧ (Uiryojiwoneulwihan w c b)))
     act := fun w (x, c) => (∃ e : Entity, ((Seolchiunyeonguiryogigwan3 w e x c) ∧ Sym.Actor w e x ∧ Sym.Object w e c)) }
 
 def A10.N3 : NormB (Entity × Entity) :=

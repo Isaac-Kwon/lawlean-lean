@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013070
 open Lawlean Lawlean.Sym
 
-opaque «180일경과/1» : World → Entity → Prop
 opaque «고지/1» : World → Entity → Prop
 opaque «공단처분이의» : World → Entity → Entity → Prop
 opaque «과태료/1» : World → Entity → Prop
@@ -57,6 +56,8 @@ opaque «통보/1» : World → Entity → Prop
 opaque «통보생략/1» : World → Entity → Prop
 opaque «한도» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
+
+opaque «□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -304,8 +305,6 @@ opaque «지원신청지급권» : World → Entity → Entity → Prop
 
 opaque «지정계좌입금» : World → Entity → Entity → Prop
 
-opaque «제14조제1항» : World → Entity → Prop
-
 opaque «상속인승계» : World → Entity → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
@@ -478,8 +477,6 @@ opaque «처분일» : World → Entity → Entity → Prop
 
 opaque «제기» : World → Entity → Entity → Prop
 
-opaque «180일경과» : World → Entity → Entity → Prop
-
 opaque «기간내신청불능소명» : World → Entity → Entity → Prop
 
 opaque «이의신청방법결정통지사항» : World → Entity → Prop
@@ -501,10 +498,6 @@ opaque «부당이득금징수권» : World → Entity → Entity → Prop
 opaque «행사» : World → Entity → Entity → Prop
 
 opaque «시효완성소멸» : World → Entity → Prop
-
-opaque «1년» : World → Entity → Prop
-
-opaque «3년» : World → Entity → Prop
 
 opaque «시효중단» : World → Entity → Entity → Prop
 
@@ -910,11 +903,11 @@ def A12.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지급신청접수 (사건 e 는 제10조에 따른 재난적의료비 지급신청의 접수)
     cond := fun w (x, k, e) => ((«지급신청접수» w k x) ∧ Sym.«행위자» w k x)
     --| 행위: 30일이내 (사건 a 로부터 e 가 30일 이내), 통보 (사건 e 는 금융정보등 제공 사실을 명의인에게 알리는 행위)
-    act := fun w (x, k, e) => ((Sym.evaluative2 "30일 이내" "L013070.A12.P2" w e k) ∧ (∃ t : Entity, ((«통보/1» w t) ∧ Sym.«행위자» w t x ∧ Sym.«대상» w t k)))
+    act := fun w (x, k, e) => ((Quantity.span .le ({ days := 30 }) w e k) ∧ (∃ t : Entity, ((«통보/1» w t) ∧ Sym.«행위자» w t x ∧ Sym.«대상» w t k)))
     --| 면제: 60일이내 (사건 a 로부터 e 가 60일 이내), 서류미비등사유 (x 는 조사에 시일이 걸리게 하는 사유), 지원대상자인정 (x 는 제9조제2항에 따라 지원대상자로 인정된 사람)
-    exempt := fun w (x, k, e) => (∃ p s : Entity, ((Sym.evaluative2 "60일 이내" "L013070.A12.P2" w e k) ∧ ((OT.evaluative "서류의 미비 등 보건복지부장관이 정하는 사유" "L013070.A12.P2.I1" w s) ∨ («지원대상자인정» w p))))
+    exempt := fun w (x, k, e) => (∃ p s : Entity, ((Quantity.span .le ({ days := 60 }) w e k) ∧ ((OT.evaluative "서류의 미비 등 보건복지부장관이 정하는 사유" "L013070.A12.P2.I1" w s) ∨ («지원대상자인정» w p))))
     --| 대체 이행: 60일이내 (사건 a 로부터 e 가 60일 이내), 서류미비등사유 (x 는 조사에 시일이 걸리게 하는 사유), 지원대상자인정 (x 는 제9조제2항에 따라 지원대상자로 인정된 사람)
-    alt := fun w (x, k, e) => (∃ p s : Entity, ((Sym.evaluative2 "60일 이내" "L013070.A12.P2" w e k) ∧ ((OT.evaluative "서류의 미비 등 보건복지부장관이 정하는 사유" "L013070.A12.P2.I1" w s) ∨ («지원대상자인정» w p)))) }
+    alt := fun w (x, k, e) => (∃ p s : Entity, ((Quantity.span .le ({ days := 60 }) w e k) ∧ ((OT.evaluative "서류의 미비 등 보건복지부장관이 정하는 사유" "L013070.A12.P2.I1" w s) ∨ («지원대상자인정» w p)))) }
 
 --| 재난적의료비 지원에 관한 법률 · L013070.A13.P1 · 규범 N1 (obligation)
 --| '대상'·'내용' 역할 중복 사용; 지급기준은 대통령령 위임
@@ -1300,7 +1293,7 @@ def A23.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 처분 (c 는 공단이 한 지급결정 등 처분), 처분있음을안날 (x 가 사건 c 의 처분이 있음을 안 시점 a), 처분일 (처분 c 가 있은 날 d)
     cond := fun w (x, c, a, d) => ((«처분/1» w c) ∧ («처분있음을안날/3» w x c a) ∧ («처분일» w c d))
     --| 행위: 제기 (사건 e 에서 이의신청을 제기함 (x 가 c 에 대해)), 90일이내 (처분이 있음을 안 날부터 90일 이내), 문서 (x 는 문서 (전자문서 포함 여부는 법령별 정의에 따름)), 180일경과 (처분일 d 로부터 180일이 지남)
-    act := fun w (x, c, a, d) => ¬ (∃ e : Entity, ((«제기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (((Sym.evaluative2 "처분이 있음을 안 날부터 90일 이내" "L013070.A23.P2" w a e) ∧ («문서» w e)) ∨ («180일경과/1» w d))))
+    act := fun w (x, c, a, d) => ¬ (∃ e : Entity, ((«제기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (((Quantity.span .le ({ days := 90 }) w a e) ∧ («문서» w e)) ∨ («□경과» (.period { days := 180 }) w d))))
     --| 면제: 정당한사유 (정당한 사유), 기간내신청불능소명 (정당한 사유로 그 기간에 이의신청을 할 수 없었음을 소명함)
     exempt := fun w (x, c, a, d) => ((Sym.evaluative2 "정당한 사유" "L013070.A23.P2" w x c) ∧ («기간내신청불능소명» w x c)) }
 
@@ -1314,7 +1307,7 @@ def A24.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지급결정 (x 는 제12조에 따른 지원금액 지급결정), 지원금액받을권리 (c 는 지원금액을 받을 권리이고 x 가 그 권리자이다)
     cond := fun w (x, c, e) => ((«지급결정» w c) ∧ («지원금액받을권리» w x c))
     --| 행위: 행사 (x 가 권리 c 를 행사하다), 1년 (기간 e 가 1년이다)
-    act := fun w (x, c, e) => ((«행사» w x c) ∧ («1년» w e)) }
+    act := fun w (x, c, e) => ((«행사» w x c) ∧ (Quantity.denotes w e (.period { years := 1 }))) }
 
 --| 재난적의료비 지원에 관한 법률 · L013070.A24.P2 · 규범 N2 (declaration)
 --| 3년간 행사하지 아니하면 소멸; 선언적 문장
@@ -1326,7 +1319,7 @@ def A24.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 부당이득금징수권 (c 는 제17조에 따른 부당이득금을 징수할 수 있는 권리이고 x 가 그 권리자이다)
     cond := fun w (x, c, e) => («부당이득금징수권» w x c)
     --| 행위: 행사 (x 가 권리 c 를 행사하다), 3년 (기간 e 가 3년이다)
-    act := fun w (x, c, e) => ((«행사» w x c) ∧ («3년» w e)) }
+    act := fun w (x, c, e) => ((«행사» w x c) ∧ (Quantity.denotes w e (.period { years := 3 }))) }
 
 --| 재난적의료비 지원에 관한 법률 · L013070.A24.P3 · 규범 N3 (constitutive)
 --| 제2항 시효는 제17조제5항 독촉으로 중단된다

@@ -201,8 +201,6 @@ opaque «의견수렴» : World → Entity → Entity → Prop
 
 opaque «관계중앙행정기관» : World → Entity → Prop
 
-opaque «5년주기» : World → Entity → Entity → Prop
-
 opaque «기본계획포함사항» : World → Entity → Entity → Prop
 
 opaque «연간시행계획» : World → Entity → Prop
@@ -386,8 +384,6 @@ opaque «기여» : World → Entity → Entity → Prop
 opaque «가산점부여» : World → Entity → Entity → Prop
 
 opaque «교육실시» : World → Entity → Entity → Prop
-
-opaque «제12조심의위원회» : World → Entity → Prop
 
 opaque «징계위원회» : World → Entity → Prop
 

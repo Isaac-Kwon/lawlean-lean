@@ -1,0 +1,52 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 3000000
+      }
+     }
+    ]
+   ],
+   "id": "A31.P1",
+   "model_won": [
+    3000000
+   ],
+   "rule_won": [
+    3000000
+   ],
+   "src": "L013032.A31.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항과태료",
+   "owner": "A31.N2",
+   "src": "L013032.A31.P2",
+   "status": "typed",
+   "stem": "□과태료",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013032.A31.P1"
+    }
+   ]
+  }
+ ]
+}

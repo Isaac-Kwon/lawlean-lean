@@ -14,7 +14,6 @@ opaque «공시/1» : World → Entity → Prop
 opaque «교부/1» : World → Entity → Prop
 opaque «권장/1» : World → Entity → Prop
 opaque «근로관계법령» : World → Entity → Prop
-opaque «근로기준법제55조제60조» : World → Entity → Prop
 opaque «누설/1» : World → Entity → Prop
 opaque «따름/1» : World → Entity → Prop
 opaque «마련/1» : World → Entity → Prop
@@ -56,6 +55,10 @@ opaque «제출요구됨» : World → Entity → Entity → Prop
 opaque «준수/1» : World → Entity → Prop
 opaque «지원가능/1» : World → Entity → Prop
 opaque «체결/1» : World → Entity → Prop
+
+opaque «□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□아동서비스» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «정함» : World → Entity → Entity → Prop
 
@@ -247,10 +250,6 @@ opaque «인증취소임원» : World → Entity → Prop
 
 opaque «기간경과» : World → Entity → Entity → Prop
 
-opaque «2년» : World → Entity → Prop
-
-opaque «1년» : World → Entity → Prop
-
 opaque «계약» : World → Entity → Prop
 
 opaque «인증받음» : World → Entity → Entity → Prop
@@ -329,8 +328,6 @@ opaque «범죄» : World → Entity → Prop
 
 opaque «관할» : World → Entity → Entity → Prop
 
-opaque «만12세이하아동서비스» : World → Entity → Prop
-
 opaque «결격사유» : World → Entity → Entity → Prop
 
 opaque «본인동의» : World → Entity → Entity → Prop
@@ -398,8 +395,6 @@ def «경영상불가피».delegated : Delegated Unit :=
   { src := "L014099.A15.P1", instrument := "대통령령", what := "대통령령으로 정하는 경영상 불가피한 경우" }
 
 opaque «미만최소근로» : World → Entity → Prop
-
-opaque «제16조적용» : World → Entity → Entity → Prop
 
 opaque «근로시간» : World → Entity → Entity → Prop
 
@@ -991,7 +986,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 가사서비스제공기관 (x 는 가사서비스 제공기관)
     subject := fun w (x, y, z) => («가사서비스제공기관» w x)
     --| 조건: 만12세이하아동서비스 (x 는 만 12세 이하 아동의 보호ㆍ양육 서비스), 가사근로자 (가사서비스 제공기관의 사용자와 근로계약을 체결하고 이용자에게 가사서비스를 제공하는 사람), 결격사유 (x 가 제12조제4호부터 제9호까지의 결격사유에 해당함)
-    cond := fun w (x, y, z) => ((«만12세이하아동서비스» w z) ∧ (∃ w' : Entity, ((«가사근로자» w w') ∧ («결격사유» w w' z))))
+    cond := fun w (x, y, z) => ((«□아동서비스» (.bound .le (.age 12)) w z) ∧ (∃ w' : Entity, ((«가사근로자» w w') ∧ («결격사유» w w' z))))
     --| 행위: 본인동의 (y 가 x 에게 본인으로서 동의함), 소재지관할 (기관 y 가 소재지 x 를 관할함), 시도경찰청장또는경찰서장 (x 는 시ㆍ도경찰청장 또는 경찰서장)
     act := fun w (x, y, z) => (∃ e : Entity, ((«요청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e z ∧ («본인동의» w y x) ∧ («소재지관할» w y x) ∧ («시도경찰청장또는경찰서장» w y)))
     --| 면제: 가사근로자 (가사서비스 제공기관의 사용자와 근로계약을 체결하고 이용자에게 가사서비스를 제공하는 사람), 회신서직접제출 (가사근로자 y 가 범죄경력조회 회신서를 제공기관 x 에 직접 제출함)
@@ -1150,7 +1145,7 @@ def A15.N2 : NormB (Entity × Entity) :=
     --| 조건: 가사근로자 (가사서비스 제공기관의 사용자와 근로계약을 체결하고 이용자에게 가사서비스를 제공하는 사람), 미만최소근로 (x 는 1주간 최소근로시간이 15시간 미만인 가사근로자)
     cond := fun w (x, i) => ((«가사근로자» w i) ∧ («미만최소근로» w i))
     --| 행위: 제16조적용 (제16조가 개체 x 에 적용됨)
-    act := fun w (x, i) => ¬ («제16조적용» w x i) }
+    act := fun w (x, i) => ¬ («□적용» (.ref "L014099.A16") w x i) }
 
 --| 가사근로자의 고용개선 등에 관한 법률 · L014099.A16.P1 · 규범 N1 (obligation)
 --| 근로기준법 제55조·제60조 준용 수준; 주는 행위의 상대는 가사근로자
@@ -1162,7 +1157,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 가사근로자 (가사서비스 제공기관의 사용자와 근로계약을 체결하고 이용자에게 가사서비스를 제공하는 사람)
     cond := fun w (x, y, g) => («가사근로자» w y)
     --| 행위: 유급휴가 (x 는 유급휴일 또는 연차 유급휴가), 근로기준법준용수준 (x 가 근로기준법 제55조·제60조에 준하는 수준을 갖춘 것)
-    act := fun w (x, y, g) => (∃ v : Entity, ((«유급휴가» w v) ∧ (∃ auto17 : Entity, ((«근로기준법제55조제60조» w auto17) ∧ (Sym.evaluative2 "근로기준법 제55조 및 제60조에 준하는 수준" "L014099.A16.P1" w v auto17))) ∧ (∃ e : Entity, (Sym.«대상» w e v ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)))) }
+    act := fun w (x, y, g) => (∃ v : Entity, ((«유급휴가» w v) ∧ (∃ auto17 : Entity, ((«□□» (.ref "L001872.A55") (.ref "L001872.A60") w auto17) ∧ (Sym.evaluative2 "근로기준법 제55조 및 제60조에 준하는 수준" "L014099.A16.P1" w v auto17))) ∧ (∃ e : Entity, (Sym.«대상» w e v ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)))) }
 
 --| 가사근로자의 고용개선 등에 관한 법률 · L014099.A16.P3 · 규범 N3 (obligation)
 --| 단서: 막대한 지장 시 시기 변경 가능 (exempt 로 표현)

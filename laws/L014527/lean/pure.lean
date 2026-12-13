@@ -25,7 +25,6 @@ opaque Sihaenggyehoekjeomgeom3 : World → Entity → Entity → Entity → Prop
 opaque Sihaenggyehoekjechul3 : World → Entity → Entity → Entity → Prop
 opaque Sihaenggyehoekjojeongyocheong3 : World → Entity → Entity → Entity → Prop
 opaque Silsi1 : World → Entity → Prop
-opaque Wibanhaengwije29jo1 : World → Entity → Prop
 opaque Witakganeung : World → Entity → Entity → Prop
 opaque Jaryocheori : World → Entity → Prop
 opaque Jeonmungajamun1 : World → Entity → Prop
@@ -39,6 +38,8 @@ opaque Poham : World → Entity → Entity → Prop
 opaque Pohamsilsi : World → Entity → Prop
 opaque Hyeonjangjeokeungjikmusuhaengyeokryangpilyo : World → Entity → Prop
 opaque Hyeopui : World → Entity → Entity → Prop
+
+opaque WibanhaengwiQ : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Entity → Prop
 
@@ -437,8 +438,6 @@ opaque Beopindanchedaepyoja : World → Entity → Prop
 opaque Sayonginjongeopwon : World → Entity → Prop
 
 opaque Gaeindaeriin : World → Entity → Prop
-
-opaque Wibanhaengwije29jo : World → Entity → Entity → Prop
 
 opaque Eopmugwanryeon : World → Entity → Entity → Prop
 
@@ -951,7 +950,7 @@ def A30.N1 : NormB (Entity × Entity) :=
   { src := "L014527.A30"
     kind := .obligation
     subject := fun w (x, e) => ((Beopindanchedaepyoja w x) ∨ (Gaeindaeriin w x) ∨ (Sayonginjongeopwon w x))
-    cond := fun w (x, e) => ((Wibanhaengwije29jo1 w e) ∧ (Eopmugwanryeon w e x))
+    cond := fun w (x, e) => ((WibanhaengwiQ (.ref "L014527.A29") w e) ∧ (Eopmugwanryeon w e x))
     act := fun w (x, e) => True
     exempt := fun w (x, e) => (Sym.evaluative2 "상당한 주의와 감독을 게을리 하지 아니한" "L014527.A30" w x e) }
 

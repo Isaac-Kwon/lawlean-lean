@@ -1,0 +1,75 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_denotes": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제25조4항조치",
+   "owner": "A34.N1",
+   "src": "L001790.A34",
+   "status": "typed",
+   "stem": "□조치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001790.A25.P4"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제27제28조조치",
+   "owner": "A34.N1",
+   "src": "L001790.A34",
+   "status": "typed",
+   "stem": "제27□조치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001790.A28"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ext",
+   "name": "정부조직법제3조",
+   "owner": "A36.N1",
+   "src": "L001790.A36",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001720.A3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ext",
+   "name": "정부조직법제4조",
+   "owner": "A36.N1",
+   "src": "L001790.A36",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001720.A4"
+    }
+   ]
+  }
+ ]
+}

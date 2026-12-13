@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012267
 open Lawlean Lawlean.Sym
 
-opaque «3개월전» : World → Entity → Entity → Prop
 opaque «개설/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «거래참가방해/1» : World → Entity → Prop
@@ -115,7 +114,6 @@ opaque «자격시험» : World → Entity → Prop
 opaque «자료요청받은» : World → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제2항등록» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출서류와다른운영/1» : World → Entity → Prop
 opaque «즉시결제위반/1» : World → Entity → Prop
@@ -153,6 +151,9 @@ opaque «허가미취득개설/1» : World → Entity → Prop
 opaque «허가미취득변경/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
 opaque «효율적실시» : World → Entity → Prop
+
+opaque «□등록» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -1609,7 +1610,7 @@ def A10.N4 : NormB (Entity × Entity) :=
     --| 조건: 위판장 (x 는 위판장 (수산물산지위판장)), 폐쇄 (e 는 위판장 c 를 폐쇄하는 행위)
     cond := fun w (x, e) => (∃ b : Entity, ((«위판장» w b) ∧ Sym.«행위자» w e x ∧ («폐쇄/1» w e) ∧ Sym.«대상» w e b))
     --| 행위: 허가 (e 는 시장ㆍ군수ㆍ구청장이 개설·변경·폐쇄를 허가하는 행정 처분 (허가 사건)), 공고 (e 는 위판장 폐쇄를 공고하는 행위)
-    act := fun w (x, e) => (∃ h : Entity, ((«허가/1» w h) ∧ Sym.«상대방» w h x ∧ Sym.«대상» w h e ∧ (∃ p : Entity, ((«공고/1» w p) ∧ Sym.«행위자» w p x ∧ Sym.«대상» w p e ∧ («3개월전» w p e))))) }
+    act := fun w (x, e) => (∃ h : Entity, ((«허가/1» w h) ∧ Sym.«상대방» w h x ∧ Sym.«대상» w h e ∧ (∃ p : Entity, ((«공고/1» w p) ∧ Sym.«행위자» w p x ∧ Sym.«대상» w p e ∧ («□전» (.period { months := 3 }) w p e))))) }
 
 --| 수산물 유통의 관리 및 지원에 관한 법률 · L012267.A11 · 규범 N1 (permission)
 --| 개설 주체는 원문상 명시되지 않음; 허용 규범으로 처리
@@ -2096,7 +2097,7 @@ def A27.N5 : NormB (Entity × Entity) :=
     --| 주체: 등록 (x 는 이력추적관리 등록)
     subject := fun w (x, i) => (∃ r : Entity, («등록/2» w r x))
     --| 조건: -
-    cond := fun w (x, i) => («제2항등록» w x i)
+    cond := fun w (x, i) => («□등록» (.ref "L012267.A27.P2") w x i)
     --| 행위: 표시 (x 가 대상 y 에 이력표시 또는 이와 비슷한 표시를 하는 행위)
     act := fun w (x, i) => (∃ e : Entity, ((«표시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -3238,7 +3239,8 @@ def A59.I2 : SanctionB :=
     --| 부과 요건: 혼합판매 (e 는 이력표시수산물 x 에 등록 또는 신고를 하지 아니한 수산물을 혼합하여 판매하는 사건이다)
     trigger := fun w x => (∃ y : Entity, («혼합판매» w x y))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 수산물 유통의 관리 및 지원에 관한 법률 · L012267.A59.I3 · 형벌 (필수, 법원)
 def A59.I3 : SanctionB :=
@@ -3248,7 +3250,8 @@ def A59.I3 : SanctionB :=
     --| 부과 요건: 광고 (x 가 y 를 이력표시수산물로 광고하거나 잘못 인식할 수 있도록 광고하는 행위), 이력표시수산물 (x 는 이력표시수산물)
     trigger := fun w x => (∃ y : Entity, ((«광고» w x y) ∧ ¬ («이력표시수산물» w y)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 수산물 유통의 관리 및 지원에 관한 법률 · L012267.A60 · 형벌 (필수, 법원)
 def A60 : SanctionB :=

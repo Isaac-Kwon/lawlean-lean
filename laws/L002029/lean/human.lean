@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L002029
 open Lawlean Lawlean.Sym
 
-opaque «1명» : World → Entity → Prop
-opaque «25명이내» : World → Entity → Prop
 opaque «가짐» : World → Entity → Entity → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
 opaque «개정/1» : World → Entity → Prop
@@ -97,11 +95,6 @@ opaque «전담기관» : World → Entity → Prop
 opaque «전담기관지정/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제2항제1호또는제2호사항» : World → Entity → Prop
-opaque «제5항제1호단체추천과반수» : World → Entity → Prop
-opaque «제5항제1호위원과반수» : World → Entity → Prop
-opaque «제5항제4호위원» : World → Entity → Prop
-opaque «제5항해당» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제정/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -126,6 +119,13 @@ opaque «협조요청/1» : World → Entity → Prop
 opaque «호선/3» : World → Entity → Entity → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 opaque «환경보건시책/1» : World → Entity → Prop
+
+opaque «□단체추천□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□또는□사항» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□위원» : Quantity.Value → World → Entity → Prop
+opaque «□위원□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
 
@@ -285,8 +285,6 @@ opaque «보건복지부장관» : World → Entity → Prop
 
 opaque «수립» : World → Entity → Entity → Prop
 
-opaque «5년주기» : World → Entity → Entity → Prop
-
 opaque «보건의료정책심의위원회» : World → Entity → Prop
 
 opaque «심의» : World → Entity → Entity → Prop
@@ -444,8 +442,6 @@ opaque «수요자단체» : World → Entity → Prop
 opaque «학회연구기관» : World → Entity → Prop
 
 opaque «전문가» : World → Entity → Prop
-
-opaque «기간7일이상» : World → Entity → Prop
 
 opaque «의료인력수급추계센터» : World → Entity → Prop
 
@@ -1190,7 +1186,7 @@ def A15.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 보건의료발전계획 (x 는 보건의료발전계획), 보건의료정책심의위원회 (x 는 보건의료정책심의위원회), 심의 (사건 e 는 대상 c 를 심의하는 행위)
     cond := fun w (x, p, c, e, a) => ((«보건의료발전계획» w p) ∧ («관계기관협의» w x) ∧ (∃ d : Entity, ((«보건의료정책심의위원회» w d) ∧ («심의» w e d))))
     --| 행위: 수립 (사건 e 는 계획 c 를 수립하는 행위), 5년주기 (사건 a 가 5년마다 반복되는 주기임)
-    act := fun w (x, p, c, e, a) => (∃ e c : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («5년주기» w a e))) }
+    act := fun w (x, p, c, e, a) => (∃ e c : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (Quantity.span .le ({ years := 5 }) w a e))) }
 
 --| 보건의료기본법 · L002029.A15.P3 · 규범 N2 (declaration)
 def A15.N2 : NormB (Entity × Entity × Entity) :=
@@ -1581,7 +1577,7 @@ def A23_2.N10 : NormB (Entity × Entity) :=
     --| 행위: 위촉 (e 는 x 가 y 를 위원으로 위촉하는 행위)
     act := fun w (x, e) => (∃ y : Entity, (∃ e : Entity, («위촉» w e y)))
     --| 면제: 추천요청 (e 는 x 가 y 에게 위원 추천을 요청한 행위), 기간7일이상 (x 는 7일 이상의 기간), 추천없음 (x 로부터 추천이 없음), 추천받은위원 (x 는 단체 y 가 추천한 위원)
-    exempt := fun w (x, e) => (∃ y z : Entity, ((«추천요청» w e y) ∧ («기간7일이상» w z) ∧ («추천없음» w y) ∧ («추천받은위원» w y z))) }
+    exempt := fun w (x, e) => (∃ y z : Entity, ((«추천요청» w e y) ∧ («기간□» (.bound .ge (.period { days := 7 })) w z) ∧ («추천없음» w y) ∧ («추천받은위원» w y z))) }
 
 --| 보건의료기본법 · L002029.A23_2.P7 · 규범 N11 (declaration)
 def A23_2.N11 : NormB (Entity × Entity) :=
@@ -1797,7 +1793,7 @@ def A26_2.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 구성 (사건 e: 위원회를 위원으로 구성), 위원장 (x 는 위원회 y 의 위원장)
-    act := fun w x => (∃ e : Entity, (∃ y : Entity, ((«구성» w e x) ∧ («위원장» w y x) ∧ («1명» w y) ∧ (∃ auto7 : Entity, ((«수50» w auto7) ∧ (∃ auto8 : Entity, ((«수100» w auto8) ∧ («위원수» w x auto7 auto8)))))))) }
+    act := fun w x => (∃ e : Entity, (∃ y : Entity, ((«구성» w e x) ∧ («위원장» w y x) ∧ (Quantity.denotes w y (.count 1 "명")) ∧ (∃ auto7 : Entity, ((«수50» w auto7) ∧ (∃ auto8 : Entity, ((«수100» w auto8) ∧ («위원수» w x auto7 auto8)))))))) }
 
 --| 보건의료기본법 · L002029.A26_2.P4 · 규범 N7 (constitutive)
 def A26_2.N7 : NormB (Entity × Entity) :=
@@ -1819,7 +1815,7 @@ def A26_2.N8 : NormB (Entity × Entity) :=
     --| 조건: 부위원장 (y 는 업무조정위원회 부위원장)
     cond := fun w (x, y) => («부위원장» w y x)
     --| 행위: 호선 (위원들이 y 를 부위원장으로 호선)
-    act := fun w (x, y) => (∃ e : Entity, (∃ z : Entity, ((«호선/3» w e z y) ∧ («제5항제4호위원» w y)))) }
+    act := fun w (x, y) => (∃ e : Entity, (∃ z : Entity, ((«호선/3» w e z y) ∧ («□위원» (.ref "L002029.A26_2.P5.I4") w y)))) }
 
 --| 보건의료기본법 · L002029.A26_2.P5 · 규범 N9 (constitutive)
 def A26_2.N9 : NormB (Entity × Entity) :=
@@ -1830,7 +1826,7 @@ def A26_2.N9 : NormB (Entity × Entity) :=
     --| 조건: 위원 (x 는 위원회 y 의 위원), 업무조정위원회 (x 는 보건의료인력 업무조정위원회)
     cond := fun w (x, y) => (∃ auto9 : Entity, ((«업무조정위원회» w auto9) ∧ («위원» w y auto9)))
     --| 행위: 임명위촉 (사건 e 에서 x 가 y 를 위원으로 임명 또는 위촉한다)
-    act := fun w (x, y) => (∃ e : Entity, ((«임명위촉» w e x y) ∧ («제5항해당» w y))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«임명위촉» w e x y) ∧ («□해당» (.ref "L002029.A26_2.P5") w y))) }
 
 --| 보건의료기본법 · L002029.A26_2.P6 · 규범 N10 (obligation)
 def A26_2.N10 : NormB (Entity × Entity) :=
@@ -1839,9 +1835,9 @@ def A26_2.N10 : NormB (Entity × Entity) :=
     --| 주체: 업무조정위원회 (x 는 보건의료인력 업무조정위원회)
     subject := fun w (x, c) => («업무조정위원회» w x)
     --| 조건: 심의 (사건 e 는 대상 c 를 심의하는 행위)
-    cond := fun w (x, c) => (∃ e : Entity, ((«심의/3» w e x c) ∧ («제2항제1호또는제2호사항» w c)))
+    cond := fun w (x, c) => (∃ e : Entity, ((«심의/3» w e x c) ∧ («□또는□사항» (.ref "L002029.A26_2.P2.I1") (.ref "L002029.A26_2.P2.I2") w c)))
     --| 행위: 구성 (사건 e: 위원회를 위원으로 구성)
-    act := fun w (x, c) => (∃ g : Entity, ((«구성» w g x) ∧ («25명이내» w g) ∧ («제5항제1호위원과반수» w g))) }
+    act := fun w (x, c) => (∃ g : Entity, ((«구성» w g x) ∧ (Quantity.denotes w g (.bound .le (.count 25 "명"))) ∧ («□위원□» (.ref "L002029.A26_2.P5.I1") (.bound .gt (.ratio (mkRat 1 2))) w g))) }
 
 --| 보건의료기본법 · L002029.A26_2.P7 · 규범 N11 (power)
 def A26_2.N11 : NormB (Entity) :=
@@ -1865,7 +1861,7 @@ def A26_2.N12 : NormB (Entity × Entity) :=
     --| 조건: 분과위원회 (x 는 위원회 y 의 분야별 분과위원회), 설치 (사건 e: 보건복지부장관 소속으로 위원회를 둠)
     cond := fun w (x, y) => (∃ e : Entity, ((«분과위원회/1» w y) ∧ («설치/3» w e x y)))
     --| 행위: 구성 (사건 e: 위원회를 위원으로 구성)
-    act := fun w (x, y) => (∃ e2 : Entity, ((«구성» w e2 y) ∧ («제5항제1호단체추천과반수» w y))) }
+    act := fun w (x, y) => (∃ e2 : Entity, ((«구성» w e2 y) ∧ («□단체추천□» (.ref "L002029.A26_2.P5.I1") (.bound .gt (.ratio (mkRat 1 2))) w y))) }
 
 --| 보건의료기본법 · L002029.A26_2.P8 · 규범 N13 (obligation)
 def A26_2.N13 : NormB (Entity × Entity) :=

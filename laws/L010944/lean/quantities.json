@@ -1,0 +1,173 @@
+{
+ "counts": {
+  "ordinal": 1,
+  "typed": 8,
+  "typed_denotes": 2,
+  "typed_generic": 3,
+  "typed_span": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "7일",
+   "owner": "A5.N4",
+   "src": "L010944.A5.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "허가기한14일",
+   "owner": "A6.N1",
+   "src": "L010944.A6.P1",
+   "status": "typed",
+   "stem": "허가기한□",
+   "values": [
+    {
+     "days": 14,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 3,
+   "kind": "prim",
+   "name": "제3자자료요구",
+   "owner": "A6.N3",
+   "src": "L010944.A6.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "1시간미만집행제외",
+   "owner": "A6.N4",
+   "src": "L010944.A6.P4",
+   "status": "typed",
+   "stem": "□집행제외",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "hours": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기간15일이내",
+   "owner": "A6.N5",
+   "src": "L010944.A6.P5",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 15,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간15일이내",
+   "owner": "A6.N6",
+   "src": "L010944.A6.P5",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 15,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기한3일이내",
+   "owner": "A7.N2",
+   "src": "L010944.A7.P2",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "6개월이내",
+   "owner": "A11.N1",
+   "src": "L010944.A11",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "7일이내",
+   "owner": "A14.N7",
+   "src": "L010944.A14.P7",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 7,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1654,7 +1654,8 @@ def A30.I1 : SanctionB :=
     --| 부과 요건: 항만운송사업 (영리 목적 여부와 무관하게 항만운송을 하는 사업), 등록하다 (x 가 사업 y 를 관리청에 등록한다)
     trigger := fun w x => (∃ i : Entity, ((«항만운송사업» w i) ∧ ¬ («등록하다» w x i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 항만운송사업법 · L000062.A30.I1_2 · 형벌 (필수, 법원)
 def A30.I1_2 : SanctionB :=
@@ -1664,7 +1665,8 @@ def A30.I1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c y : Entity, (Sym.NormB.violatedBy A8_2.N1 w (x, y, c)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 항만운송사업법 · L000062.A30.I2 · 형벌 (필수, 법원)
 def A30.I2 : SanctionB :=
@@ -1674,7 +1676,8 @@ def A30.I2 : SanctionB :=
     --| 부과 요건: 항만운송관련사업 (x 가 항만에서 선박에 물품이나 역무를 제공하는 항만용역업·선용품공급업·선박연료공급업·선박수리업·컨테이너수리업을 행하는 것), 등록또는신고하다 (x 가 사업 y 를 관리청에 등록 또는 신고한다)
     trigger := fun w x => (∃ i : Entity, ((«항만운송관련사업/1» w i) ∧ ¬ («등록또는신고하다» w x i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 항만운송사업법 · L000062.A31.I1 · 벌금 (필수, 법원)
 def A31.I1 : SanctionB :=
@@ -1684,7 +1687,8 @@ def A31.I1 : SanctionB :=
     --| 부과 요건: 항만운송사업 (영리 목적 여부와 무관하게 항만운송을 하는 사업), 항만운송관련사업 (x 가 항만에서 선박에 물품이나 역무를 제공하는 항만용역업·선용품공급업·선박연료공급업·선박수리업·컨테이너수리업을 행하는 것)
     trigger := fun w x => (∃ e : Entity, ((«항만운송사업/2» w x e) ∨ («항만운송관련사업» w x e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 항만운송사업법 · L000062.A31.I1_2 · 벌금 (필수, 법원)
 def A31.I1_2 : SanctionB :=
@@ -1694,7 +1698,8 @@ def A31.I1_2 : SanctionB :=
     --| 부과 요건: 장비추가변경 (사건 e 는 장비를 추가 또는 변경한 행위이고 행위자는 x), 선박연료공급업 (사건 e 가 항만에서 선박에 연료를 공급하는 업을 행하는 것)
     trigger := fun w x => (∃ e : Entity, ((«장비추가변경» w e x) ∧ («선박연료공급업» w x e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 항만운송사업법 · L000062.A31.I2 · 벌금 (필수, 법원)
 def A31.I2 : SanctionB :=
@@ -1704,7 +1709,8 @@ def A31.I2 : SanctionB :=
     --| 부과 요건: 일시적영업행위 (사건 e 는 미등록 항만에서 일시적으로 영업행위를 한 것이고 행위자는 x)
     trigger := fun w x => (∃ e : Entity, («일시적영업행위» w e x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 항만운송사업법 · L000062.A32.I1 · 벌금 (필수, 법원)
 def A32.I1 : SanctionB :=
@@ -1714,7 +1720,8 @@ def A32.I1 : SanctionB :=
     --| 부과 요건: 검수업무종사 (x 는 검수·감정·검량 업무에 종사한다), 미등록 (x 가 제7조에 따른 등록을 하지 아니하였다)
     trigger := fun w x => ((«검수업무종사» w x) ∧ («미등록» w x))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 항만운송사업법 · L000062.A32.I1_2 · 벌금 (필수, 법원)
 def A32.I1_2 : SanctionB :=
@@ -1724,7 +1731,8 @@ def A32.I1_2 : SanctionB :=
     --| 부과 요건: 부정자격취득 (x 가 거짓이나 부정한 방법으로 검수사등 자격시험에 합격하였다)
     trigger := fun w x => («부정자격취득» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 항만운송사업법 · L000062.A32.I2 · 벌금 (필수, 법원)
 def A32.I2 : SanctionB :=
@@ -1734,7 +1742,8 @@ def A32.I2 : SanctionB :=
     --| 부과 요건: 인가미수 (x 가 제10조제1항·제3항에 따른 인가·변경인가를 받지 아니하였다), 신고미수 (x 가 신고 또는 변경신고를 하지 아니하였다), 허위신고 (x 가 거짓으로 신고를 하였다)
     trigger := fun w x => ((«인가미수» w x) ∨ («신고미수» w x) ∨ («허위신고» w x))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 항만운송사업법 · L000062.A32.I3 · 벌금 (필수, 법원)
 def A32.I3 : SanctionB :=
@@ -1744,7 +1753,8 @@ def A32.I3 : SanctionB :=
     --| 부과 요건: 사업정지위반 (x 가 제26조 또는 제26조의5에 따른 사업정지처분을 위반하였다)
     trigger := fun w x => («사업정지위반» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 항만운송사업법 · L000062.A34.P1.I1 · 과태료 (필수, 관리청)
 def A34.N1 : SanctionB :=
@@ -1754,7 +1764,8 @@ def A34.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A28_2.N1 w (x, i, k, a)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 항만운송사업법 · L000062.A34.P1.I2 · 과태료 (필수, 관리청)
 def A34.N2 : SanctionB :=
@@ -1764,7 +1775,8 @@ def A34.N2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A28_2.N1 w (x, i, k, a)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 항만운송사업법 · L000062 · 간주 «신고수리»
 def A27_2.P3 : Deeming :=

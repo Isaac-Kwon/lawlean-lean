@@ -103,6 +103,10 @@ opaque «활용/3» : World → Entity → Entity → Entity → Prop
 opaque «활용하게함/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «휴식년제실시/1» : World → Entity → Prop
 
+opaque «□외자연휴양림» : Quantity.Value → World → Entity → Prop
+opaque «사업중단□» : Quantity.Value → World → Entity → Prop
+opaque «시행전□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «산림휴양자원» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
@@ -439,13 +443,9 @@ opaque «국유공유자연휴양림» : World → Entity → Prop
 
 opaque «일부구역출입제한» : World → Entity → Entity → Prop
 
-opaque «제1항외자연휴양림» : World → Entity → Prop
-
 opaque «소유자신청» : World → Entity → Entity → Prop
 
 opaque «시장군수구청장휴식년제» : World → Entity → Entity → Prop
-
-opaque «시행전1년» : World → Entity → Entity → Prop
 
 opaque «출입허가» : World → Entity → Entity → Prop
 
@@ -487,8 +487,6 @@ opaque «승인위반» : World → Entity → Entity → Prop
 opaque «부정승인» : World → Entity → Prop
 
 opaque «사업미개시» : World → Entity → Prop
-
-opaque «사업중단1년» : World → Entity → Prop
 
 opaque «계획불이행» : World → Entity → Prop
 
@@ -986,11 +984,7 @@ opaque «미수» : World → Entity → Prop
 
 opaque «과태료부과» : World → Entity → Prop
 
-opaque «제11조의2제5항위반» : World → Entity → Prop
-
 opaque «자격없이명칭사용» : World → Entity → Prop
-
-opaque «제12조제4항위반» : World → Entity → Prop
 
 opaque «자격없이레포츠명칭사용» : World → Entity → Prop
 
@@ -999,8 +993,6 @@ opaque «보고자료미제출» : World → Entity → Prop
 opaque «검사방해거부» : World → Entity → Prop
 
 opaque «지정장소외취사흡연» : World → Entity → Prop
-
-opaque «제18조제5항위반» : World → Entity → Prop
 
 opaque «무허가휴식년제출입» : World → Entity → Prop
 
@@ -1276,9 +1268,9 @@ def A11_4.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 지정취소자 (x 는 제4항에 따라 지정이 취소된 자 (법인이면 대표자 포함)), 취소일 (사건 e 는 지정 취소 사건)
     cond := fun w (x, y, a, e) => ((«지정취소자» w y) ∧ («취소일» w a y))
     --| 행위: 지정 (x 가 산림문화자산 y 를 국가 또는 시·도 산림문화자산으로 지정함), 1년이내 (그 지정이 취소된 날부터 1년 이내에)
-    act := fun w (x, y, a, e) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Sym.timely "그 지정이 취소된 날부터 1년 이내에" "L010004.A11_4.P5" w a e)))
+    act := fun w (x, y, a, e) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Quantity.span .le ({ years := 1 }) w a e)))
     --| 면제: 중대사유취소 (지정취소가 제4항제1호 사유로 이루어짐), 지정 (x 가 산림문화자산 y 를 국가 또는 시·도 산림문화자산으로 지정함), 3년이내 (그 지정이 취소된 날부터 3년 이내에)
-    exempt := fun w (x, y, a, e) => ((«중대사유취소» w y) ∧ (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Sym.timely "그 지정이 취소된 날부터 3년 이내에" "L010004.A11_4.P5" w a e)))) }
+    exempt := fun w (x, y, a, e) => ((«중대사유취소» w y) ∧ (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Quantity.span .le ({ years := 3 }) w a e)))) }
 
 --| 산림문화ㆍ휴양에 관한 법률 · L010004.A11_5 · 규범 N1 (power)
 --| 취소와 정지 중 택일 또는 병과 여부는 원문상 불분명; 정지기간 3년 범위 한정. 하위 호의 조건은 vocab 참조
@@ -1520,7 +1512,7 @@ def A16.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => («시·도지사» w x)
     --| 조건: 승인받음 (x 가 자연휴양림조성계획 c 의 승인을 받음), 부정승인 (x 가 거짓이나 부정한 방법으로 승인을 받음), 정당한사유없음 (정당한 사유 없이), 사업미개시 (x 가 승인일부터 1년 이내 사업을 시작하지 아니함), 사업중단1년 (x 가 1년 이상 사업을 중단함), 계획불이행 (x 가 승인된 계획대로 사업을 이행하지 아니함), 자진취소신청 (x 가 스스로 승인의 취소를 신청함)
-    cond := fun w (x, i) => ((«승인받음» w i x) ∧ ((«부정승인» w i) ∨ ((OT.evaluative "정당한 사유 없이" "L010004.A11_4.P4.I3" w i) ∧ («사업미개시» w i)) ∨ («사업중단1년» w i) ∨ («계획불이행» w i) ∨ («자진취소신청» w i)))
+    cond := fun w (x, i) => ((«승인받음» w i x) ∧ ((«부정승인» w i) ∨ ((OT.evaluative "정당한 사유 없이" "L010004.A11_4.P4.I3" w i) ∧ («사업미개시» w i)) ∨ («사업중단□» (.period { years := 1 }) w i) ∨ («계획불이행» w i) ∨ («자진취소신청» w i)))
     --| 행위: 승인취소가능 (사건 e 가 승인 c 를 취소할 수 있는 처분)
     act := fun w (x, i) => («승인취소가능» w x i) }
 
@@ -1623,7 +1615,7 @@ def A18.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k, s) => («시장·군수·구청장» w x)
     --| 조건: 제1항외자연휴양림 (x 는 제1항 외의 자연휴양림), 소유자신청 (사건 e 가 소유자 y 의 신청인 것)
-    cond := fun w (x, k, s) => ((«제1항외자연휴양림» w k) ∧ («소유자신청» w s k))
+    cond := fun w (x, k, s) => ((«□외자연휴양림» (.ref "L010004.A18.P1") w k) ∧ («소유자신청» w s k))
     --| 행위: 시장군수구청장휴식년제 (사건 e 로 x 가 자연휴양림 y 에 휴식년제를 실시함(시장·군수·구청장))
     act := fun w (x, k, s) => (∃ e : Entity, ((«시장군수구청장휴식년제/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -1649,7 +1641,7 @@ def A18.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 휴식년제실시 (사건 e 가 자연휴양림 k 에 휴식년제를 실시하는 행위)
     cond := fun w (x, k, a) => (∃ e : Entity, ((«휴식년제실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k))
     --| 행위: 인터넷알림 (사건 e 가 내용 c 를 인터넷 홈페이지 등을 통하여 알리는 것), 시행전1년 (사건 e 가 사건 a 의 시행 1년 전에 있는 것)
-    act := fun w (x, k, a) => (∃ e c : Entity, ((«인터넷알림» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («시행전1년» w e a)))
+    act := fun w (x, k, a) => (∃ e c : Entity, ((«인터넷알림» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («시행전□» (.period { years := 1 }) w e a)))
     --| 면제: 재해안전특별사유 (재해 또는 안전 등에 관련된 특별한 사유)
     exempt := fun w (x, k, a) => (OT.evaluative "재해 또는 안전 등에 관련된 특별한 사유" "L010004.A25.P3" w a) }
 
@@ -1701,7 +1693,7 @@ def A21.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시·도지사)
     subject := fun w (x, i, j) => («시도지사» w x)
     --| 조건: 승인자 (x 는 개체 y 의 승인을 받은 자), 부정승인 (x 가 거짓이나 부정한 방법으로 승인을 받음), 사업미개시 (x 가 승인일부터 1년 이내 사업을 시작하지 아니함), 사업중단1년 (x 가 1년 이상 사업을 중단함), 계획불이행 (x 가 승인된 계획대로 사업을 이행하지 아니함), 자진취소신청 (x 가 스스로 승인의 취소를 신청함)
-    cond := fun w (x, i, j) => ((«승인자» w i j) ∧ ((«부정승인» w i) ∨ («사업미개시» w i) ∨ («사업중단1년» w i) ∨ («계획불이행» w i) ∨ («자진취소신청» w i)))
+    cond := fun w (x, i, j) => ((«승인자» w i j) ∧ ((«부정승인» w i) ∨ («사업미개시» w i) ∨ («사업중단□» (.period { years := 1 }) w i) ∨ («계획불이행» w i) ∨ («자진취소신청» w i)))
     --| 행위: 승인취소 (x 는 산림욕장등조성계획 승인의 취소 처분)
     act := fun w (x, i, j) => («승인취소» w i)
     --| 면제: -
@@ -2828,7 +2820,8 @@ def A35.P2 : SanctionB :=
     --| 부과 요건: 절취 (사건 e 에서 x 가 대상 i 를 절취함)
     trigger := fun w x => (∃ i : Entity, («절취» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 산림문화ㆍ휴양에 관한 법률 · L010004.A35.P3 · 형벌 (필수, 법원)
 def A35.P3 : SanctionB :=
@@ -2838,7 +2831,8 @@ def A35.P3 : SanctionB :=
     --| 부과 요건: 손상은닉 (사건 e 에서 x 가 대상 i 를 손상·은닉하거나 그 밖의 방법으로 가치를 해함)
     trigger := fun w x => (∃ i : Entity, («손상은닉» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 산림문화ㆍ휴양에 관한 법률 · L010004.A35.P4.I1 · 형벌 (필수, 법원)
 def A35.P4.I1 : SanctionB :=
@@ -2848,7 +2842,8 @@ def A35.P4.I1 : SanctionB :=
     --| 부과 요건: 과실연소 (x 가 과실로 대상 i 를 불에 타게 함)
     trigger := fun w x => (∃ i : Entity, («과실연소» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 산림문화ㆍ휴양에 관한 법률 · L010004.A35.P4.I2 · 형벌 (필수, 법원)
 def A35.P4.I2 : SanctionB :=
@@ -2858,7 +2853,8 @@ def A35.P4.I2 : SanctionB :=
     --| 부과 요건: 숲길훼손 (x 가 제23조의5제1호·제2호 위반으로 숲길 i 를 훼손하거나 재물을 손괴함)
     trigger := fun w x => (∃ i : Entity, («숲길훼손» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 산림문화ㆍ휴양에 관한 법률 · L010004.A35.P5.I1 · 형벌 (필수, 법원)
 def A35.P5.I1 : SanctionB :=
@@ -2868,7 +2864,8 @@ def A35.P5.I1 : SanctionB :=
     --| 부과 요건: 보호관리방해 (x 가 정당한 사유 없이 보호·관리 시설 설치 또는 관리행위를 방해함)
     trigger := fun w x => (∃ i : Entity, («보호관리방해» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 산림문화ㆍ휴양에 관한 법률 · L010004.A35.P5.I2 · 형벌 (필수, 법원)
 def A35.P5.I2 : SanctionB :=
@@ -2878,7 +2875,8 @@ def A35.P5.I2 : SanctionB :=
     --| 부과 요건: 표지식별불능 (x 가 표지 등을 손상·이동·제거 등으로 식별할 수 없게 함)
     trigger := fun w x => (∃ i : Entity, («표지식별불능» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 산림문화ㆍ휴양에 관한 법률 · L010004.A35.P5.I3 · 형벌 (필수, 법원)
 def A35.P5.I3 : SanctionB :=
@@ -2888,7 +2886,8 @@ def A35.P5.I3 : SanctionB :=
     --| 부과 요건: 부정취득 (x 가 거짓·부정한 방법으로 제11조의2제1항에 따라 산림치유지도사 자격을 취득함)
     trigger := fun w x => (∃ i : Entity, («부정취득» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 산림문화ㆍ휴양에 관한 법률 · L010004.A35.P5.I4 · 형벌 (필수, 법원)
 def A35.P5.I4 : SanctionB :=
@@ -2898,7 +2897,8 @@ def A35.P5.I4 : SanctionB :=
     --| 부과 요건: 명의대여 (x 가 제11조의2제6항을 위반하여 명의 사용을 허락하거나 자격증을 대여함)
     trigger := fun w x => (∃ i : Entity, («명의대여» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 산림문화ㆍ휴양에 관한 법률 · L010004.A35.P5.I5 · 형벌 (필수, 법원)
 def A35.P5.I5 : SanctionB :=
@@ -2908,7 +2908,8 @@ def A35.P5.I5 : SanctionB :=
     --| 부과 요건: 명의차용알선 (x 가 제11조의2제7항을 위반하여 명의를 사용하거나 대여받거나 알선함)
     trigger := fun w x => (∃ i : Entity, («명의차용알선» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 산림문화ㆍ휴양에 관한 법률 · L010004.A35.P5.I6 · 형벌 (필수, 법원)
 def A35.P5.I6 : SanctionB :=
@@ -2918,7 +2919,8 @@ def A35.P5.I6 : SanctionB :=
     --| 부과 요건: 양성기관부정지정 (x 가 거짓·부정한 방법으로 제11조의4제1항에 따라 양성기관으로 지정받음)
     trigger := fun w x => (∃ i : Entity, («양성기관부정지정» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 산림문화ㆍ휴양에 관한 법률 · L010004 · 간주 «산림»
 def A13.P3 : Deeming :=

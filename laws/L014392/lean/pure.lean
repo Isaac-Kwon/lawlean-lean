@@ -717,20 +717,23 @@ def A16.P1 : SanctionB :=
     subject := fun w x => (∀ y : Entity, ((Pihaeja1 w y) → (x = x)))
     trigger := fun w x => (∃ y : Entity, ((Wiban w x y) ∧ (Buliikjochi w x y)))
     capOk := fun w x m => (True → m ≤ 3000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A16.P2.I1 : SanctionB :=
   { src := "L014392.A16.P2.I1", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => True
     trigger := fun w x => (∃ y : Entity, ((Hyeonjangjosageobu w x y) ∧ ¬ (OT.evaluative "정당한 사유" "L014392.A16.P2.I1" w x)))
     capOk := fun w x m => (True → m ≤ 1000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 def A16.P2.I2 : SanctionB :=
   { src := "L014392.A16.P2.I2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => True
     trigger := fun w x => (∃ y : Entity, (Bimilnuseol w x y))
     capOk := fun w x m => (True → m ≤ 1000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L014392

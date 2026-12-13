@@ -45,6 +45,9 @@ opaque Tasosokgongmuwon1 : World → Entity → Prop
 opaque Tongbo : World → Entity → Prop
 opaque Pyegi1 : World → Entity → Prop
 
+opaque QJeokyong : Quantity.Value → World → Entity → Prop
+opaque YeondoQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Mokjeok : World → Entity → Entity → Prop
 
 opaque Gunsupumgwanrigibonsahang : World → Entity → Prop
@@ -139,11 +142,7 @@ opaque Nappumwanryo : World → Entity → Entity → Prop
 
 opaque Junganggwanseo : World → Entity → Prop
 
-opaque Junyongmulpumgwanribeop22jo2hang : World → Entity → Entity → Prop
-
 opaque Gunsupumhoekdeuk : World → Entity → Prop
-
-opaque Mulpumgwanribeop28jojeokyong : World → Entity → Prop
 
 opaque Daetongryeongryeongwiimsahang : World → Entity → Prop
 def Daetongryeongryeongwiimsahang.delegated : Delegated Unit :=
@@ -573,7 +572,7 @@ def A11.N1 : NormB (Entity) :=
     kind := .declaration
     subject := fun w x => (Gunsupumhoekdeuk w x)
     cond := fun w x => True
-    act := fun w x => ((Mulpumgwanribeop28jojeokyong w x) ∧ (Daetongryeongryeongwiimsahang w x)) }
+    act := fun w x => ((QJeokyong (.ref "L001595.A28") w x) ∧ (Daetongryeongryeongwiimsahang w x)) }
 
 def A12.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000936.A12.P1"
@@ -852,7 +851,7 @@ def A31.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, r, e, y, a) => (Gukbangbujanggwan w x)
     cond := fun w (x, r, e, y, a) => (Tongsangpumjakseongdaesang w r)
-    act := fun w (x, r, e, y, a) => (∃ e : Entity, ((Jakseong w e x r) ∧ (Mulpumgwanriunyongbogoseo w r) ∧ (Gakgunbyeol w e r) ∧ Sym.Object w e r ∧ (∃ f : Entity, ((Jechul w f x r) ∧ Sym.Recipient w f y ∧ (Jaejeonggyeongjebujanggwan w y) ∧ (Sym.timely "다음 연도 2월 20일까지" "L000936.A31" w a f))))) }
+    act := fun w (x, r, e, y, a) => (∃ e : Entity, ((Jakseong w e x r) ∧ (Mulpumgwanriunyongbogoseo w r) ∧ (Gakgunbyeol w e r) ∧ Sym.Object w e r ∧ (∃ f : Entity, ((Jechul w f x r) ∧ Sym.Recipient w f y ∧ (Jaejeonggyeongjebujanggwan w y) ∧ (YeondoQ (.bound .le (.dayOfYear 2 20)) w a f))))) }
 
 def A32.N1 : NormB (Entity × Entity) :=
   { src := "L000936.A32"

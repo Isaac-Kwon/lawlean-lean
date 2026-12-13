@@ -1,0 +1,131 @@
+{
+ "counts": {
+  "typed": 7,
+  "typed_generic": 5,
+  "typed_span": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "체납일부터5년경과",
+   "owner": "A7_2.N5",
+   "src": "L001293.A7_2.P5",
+   "status": "typed",
+   "stem": "체납일부터□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3호사유",
+   "owner": "A7_3.N1",
+   "src": "L001293.A7_3.P1",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001293.A7_3.P1.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따른청구",
+   "owner": "A7_3.N2",
+   "src": "L001293.A7_3.P2",
+   "status": "typed",
+   "stem": "□에따른청구",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001293.A7_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "3개월이내",
+   "owner": "A7_3.N2",
+   "src": "L001293.A7_3.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따른청구",
+   "owner": "A7_3.N3",
+   "src": "L001293.A7_3.P2",
+   "status": "typed",
+   "stem": "□에따른청구",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001293.A7_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제24조결정",
+   "owner": "A25.N1",
+   "src": "L001293.A25.P1",
+   "status": "typed",
+   "stem": "□결정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001293.A24"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기한14일이내",
+   "owner": "A27.N1",
+   "src": "L001293.A27.P1",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

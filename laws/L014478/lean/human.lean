@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014478
 open Lawlean Lawlean.Sym
 
-opaque «6개월이내» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «경비지원/1» : World → Entity → Prop
 opaque «계약서» : World → Entity → Prop
@@ -51,7 +50,6 @@ opaque «접수/1» : World → Entity → Prop
 opaque «정보요청/1» : World → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
 opaque «정책수립/1» : World → Entity → Prop
-opaque «제15조위반/1» : World → Entity → Prop
 opaque «제도개선협조/1» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «지원사항/1» : World → Entity → Prop
@@ -63,6 +61,8 @@ opaque «필요한경우» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «협조요청받음/1» : World → Entity → Prop
 opaque «활성화/1» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
 
 opaque «미술진흥필요사항» : World → Entity → Prop
 
@@ -363,8 +363,6 @@ opaque «영업계속» : World → Entity → Entity → Prop
 opaque «임원개임» : World → Entity → Entity → Prop
 
 opaque «등록부적법» : World → Entity → Prop
-
-opaque «제15조위반» : World → Entity → Entity → Prop
 
 opaque «청문» : World → Entity → Prop
 
@@ -1267,9 +1265,9 @@ def A19.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 미술서비스업 (x 를 업으로 하는 자 y (미술 서비스업을 하는 사람)), 신고 (x 는 미술 서비스업 신고(또는 변경신고)), 미술서비스업자
     cond := fun w (x, i, e) => (∃ y : Entity, (((«미술서비스업» w y i) ∧ ¬ («신고» w i)) ∨ («미술서비스업자» w i)))
     --| 행위: 명령 (x 는 명령 (재판장·수명법관 등의 재판)), 영업정지명령 (x 는 6개월 이내 영업정지 처분), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i, e) => (∃ e : Entity, ((«명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ (∃ auto1 : Entity, ((«영업정지명령» w auto1) ∧ Sym.«대상» w e auto1)) ∧ (∃ auto2 : Entity, ((«6개월이내» w auto2) ∧ («기간/2» w e auto2)))))
+    act := fun w (x, i, e) => (∃ e : Entity, ((«명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ (∃ auto1 : Entity, ((«영업정지명령» w auto1) ∧ Sym.«대상» w e auto1)) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.bound .le (.period { months := 6 }))) ∧ («기간/2» w e auto2)))))
     --| 면제: 허위부정신고 (e 는 거짓이나 부정한 방법으로 신고한 사건), 영업계속 (사건 e: 개체 x 가 영업정지명령 뒤에도 영업을 계속함), 등록부적법 (x 는 제18조제4항 결격 사유에 해당하는 자), 제15조위반 (사건 e: 개체 x 가 제15조제3항·제5항·제6항을 위반함)
-    exempt := fun w (x, i, e) => ¬ ((«허위부정신고» w i) ∨ («영업계속/1» w i) ∨ («등록부적법» w i) ∨ («제15조위반/1» w i))
+    exempt := fun w (x, i, e) => ¬ ((«허위부정신고» w i) ∨ («영업계속/1» w i) ∨ («등록부적법» w i) ∨ («□위반» (.ref "L014478.A15") w i))
     --| 대체 이행: 명령 (x 는 명령 (재판장·수명법관 등의 재판)), 영업폐쇄명령 (x 는 영업폐쇄 처분)
     alt := fun w (x, i, e) => (∃ e : Entity, ((«명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ (∃ auto3 : Entity, ((«영업폐쇄명령» w auto3) ∧ Sym.«대상» w e auto3)))) }
 

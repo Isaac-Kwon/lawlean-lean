@@ -1,0 +1,95 @@
+{
+ "counts": {
+  "typed": 5,
+  "typed_denotes": 2,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년주기",
+   "owner": "A7.N1",
+   "src": "L013688.A7.P1",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "14일이상",
+   "owner": "A11.N6",
+   "src": "L013688.A11.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A14.N12",
+   "src": "L013688.A14.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항업무수행경비",
+   "owner": "A22.N8",
+   "src": "L013688.A22.P3",
+   "status": "typed",
+   "stem": "□업무수행경비",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013688.A22.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항지원시",
+   "owner": "A26_2.N2",
+   "src": "L013688.A26_2.P2",
+   "status": "typed",
+   "stem": "□지원시",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013688.A26_2.P1"
+    }
+   ]
+  }
+ ]
+}

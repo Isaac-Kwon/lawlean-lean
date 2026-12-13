@@ -19,6 +19,10 @@ opaque «이전» : World → Entity → Entity → Prop
 opaque «피고인/1» : World → Entity → Prop
 opaque «피의자/1» : World → Entity → Prop
 
+opaque «□요건충족» : Quantity.Value → World → Entity → Prop
+opaque «□처분» : Quantity.Value → World → Entity → Prop
+opaque «위원장포함□» : Quantity.Value → World → Entity → Prop
+
 opaque «권리» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
@@ -157,8 +161,6 @@ opaque «신상정보공개청구» : World → Entity → Entity → Prop
 
 opaque «공소사실변경» : World → Entity → Entity → Prop
 
-opaque «제4조요건충족» : World → Entity → Prop
-
 opaque «미성년피고인» : World → Entity → Prop
 
 opaque «항소심변론종결» : World → Entity → Entity → Prop
@@ -184,8 +186,6 @@ opaque «불기소처분받음» : World → Entity → Entity → Prop
 opaque «불송치결정받음» : World → Entity → Entity → Prop
 
 opaque «종국적불기소» : World → Entity → Prop
-
-opaque «형사소송법247조처분» : World → Entity → Prop
 
 opaque «공개후불기소사유» : World → Entity → Entity → Prop
 
@@ -240,8 +240,6 @@ opaque «둘수있음» : World → Entity → Entity → Prop
 opaque «신상정보공개여부사항» : World → Entity → Prop
 
 opaque «신상정보공개심의위원회» : World → Entity → Prop
-
-opaque «위원장포함10인이내» : World → Entity → Prop
 
 opaque «심의» : World → Entity → Entity → Prop
 
@@ -429,7 +427,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 검사 (x 는 검사)
     subject := fun w (x, k, i) => («검사» w x)
     --| 조건: 피고인 (x 는 사건 y 의 피고인), 공소사실변경 (사건 k 가 재판 과정에서 특정중대범죄사건으로 공소사실이 변경됨 (시점 a)), 제4조요건충족 (x 피고인이 제4조제1항 각 호의 요건을 모두 갖춤), 미성년피고인 (x 피고인이 미성년자)
-    cond := fun w (x, k, i) => (∃ a : Entity, ((«피고인» w i k) ∧ («공소사실변경» w a k) ∧ («제4조요건충족» w i) ∧ ¬ («미성년피고인» w i)))
+    cond := fun w (x, k, i) => (∃ a : Entity, ((«피고인» w i k) ∧ («공소사실변경» w a k) ∧ («□요건충족» (.ref "L014514.A4") w i) ∧ ¬ («미성년피고인» w i)))
     --| 행위: 신상정보공개청구 (c 는 사건 k 의 피고인에 대한 신상정보 공개 청구의 내용)
     act := fun w (x, k, i) => (∃ e c : Entity, ((«신상정보공개청구» w c k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c)) }
 
@@ -497,11 +495,11 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 주체: 피의자 (x 는 사건 y 의 피의자)
     subject := fun w (x, k) => («피의자/1» w x)
     --| 조건: 신상공개됨 (x 의 신상정보가 이 법에 따라 공개되었다 (i 관련)), 불기소처분받음 (x 가 사건 k 에 대해 검사로부터 불기소처분을 받았다), 불송치결정받음 (x 가 사건 k 에 대해 사법경찰관으로부터 불송치결정을 받았다), 공개후불기소사유 (신상정보 공개 이후 사건 k 에 대해 불기소처분 또는 불송치결정의 사유가 있다), 종국적불기소 (사건 k 의 불기소처분 또는 불송치결정이 종국적인 것이다), 형사소송법247조처분 (사건 k 의 불기소가 형사소송법 제247조에 따른 것이다)
-    cond := fun w (x, k) => ((«신상공개됨» w x k) ∧ ((«불기소처분받음» w x k) ∨ («불송치결정받음» w x k)) ∧ ¬ ((«공개후불기소사유» w x k) ∨ ¬ («종국적불기소» w k) ∨ («형사소송법247조처분» w k)))
+    cond := fun w (x, k) => ((«신상공개됨» w x k) ∧ ((«불기소처분받음» w x k) ∨ («불송치결정받음» w x k)) ∧ ¬ ((«공개후불기소사유» w x k) ∨ ¬ («종국적불기소» w k) ∨ («□처분» (.ref "L001671.A247") w k)))
     --| 행위: 국가 (x 는 국가 (대한민국))
     act := fun w (x, k) => (∃ b : Entity, ((«국가» w b) ∧ (∃ e : Entity, ((«보상청구가능» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«상대방» w e b))))
     --| 면제: 공개후불기소사유 (신상정보 공개 이후 사건 k 에 대해 불기소처분 또는 불송치결정의 사유가 있다), 종국적불기소 (사건 k 의 불기소처분 또는 불송치결정이 종국적인 것이다), 형사소송법247조처분 (사건 k 의 불기소가 형사소송법 제247조에 따른 것이다)
-    exempt := fun w (x, k) => ((«공개후불기소사유» w x k) ∨ ¬ («종국적불기소» w k) ∨ («형사소송법247조처분» w k)) }
+    exempt := fun w (x, k) => ((«공개후불기소사유» w x k) ∨ ¬ («종국적불기소» w k) ∨ («□처분» (.ref "L001671.A247") w k)) }
 
 --| 특정중대범죄 피의자 등 신상정보 공개에 관한 법률 · L014514.A6.P2 · 규범 N2 (permission)
 --| 각 호 사유 중 하나에 해당하면 지급하지 않을 수 있다 (재량)
@@ -605,7 +603,7 @@ def A8.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w w' => True
     --| 행위: 위원장포함10인이내 (x 위원회는 위원장을 포함하여 10인 이내의 위원으로 구성된다)
-    act := fun w w' => («위원장포함10인이내» w w') }
+    act := fun w w' => («위원장포함□» (.bound .le (.count 10 "인")) w w') }
 
 --| 특정중대범죄 피의자 등 신상정보 공개에 관한 법률 · L014514.A8.P3 · 규범 N3 (obligation)
 def A8.N3 : NormB (Entity × Entity × Entity) :=

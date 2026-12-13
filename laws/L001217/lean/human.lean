@@ -13,10 +13,9 @@ opaque «법» : World → Entity → Entity → Prop
 opaque «상고인» : World → Entity → Prop
 opaque «이» : World → Entity → Prop
 opaque «이법» : World → Entity → Prop
-opaque «제4조» : World → Entity → Prop
-opaque «제4조판결» : World → Entity → Prop
-opaque «제5조» : World → Entity → Prop
 opaque «주장» : World → Entity → Prop
+
+opaque «□판결» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -217,7 +216,7 @@ def A5.N1 : NormB (Entity × Entity) :=
   { src := "L001217.A5.P1"
     kind := .permission
     --| 주체: 재판 (x 는 재판 (판결·결정·명령))
-    subject := fun w (x, j) => ((«재판» w x) ∧ («제4조판결» w x))
+    subject := fun w (x, j) => ((«재판» w x) ∧ («□판결» (.ref "L001217.A4") w x))
     --| 조건: 판결 (x 는 판결)
     cond := fun w (x, j) => ((«판결» w j) ∧ Sym.«대상» w j x)
     --| 행위: 이유기재생략 (x 는 판결에 이유를 적지 않는 것)
@@ -293,7 +292,7 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 상고기록수령 (a 는 법원이 원심법원으로부터 상고기록을 받은 사건 (상고기록을 받은 날 a)), 기한경과 (사건 a 로부터 4개월 기간이 경과함), 판결원본교부 (k 의 제5조에 따른 판결 원본이 법원사무관등에게 교부된 사건)
     cond := fun w (x, k, a) => ((«상고기록수령» w a k) ∧ Sym.«행위자» w a x ∧ (Sym.timely "4개월 이내" "L001217.A6.P2" w a k) ∧ ¬ (∃ c : Entity, («판결원본교부» w c k)))
     --| 행위: 적용 (규정 x 를 사안 e 에 적용한다)
-    act := fun w (x, k, a) => (¬ (∃ auto2 : Entity, ((«제4조» w auto2) ∧ («적용» w auto2 k))) ∧ ¬ (∃ auto3 : Entity, ((«제5조» w auto3) ∧ («적용» w auto3 k)))) }
+    act := fun w (x, k, a) => (¬ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ref "L001217.A4")) ∧ («적용» w auto2 k))) ∧ ¬ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L001217.A5")) ∧ («적용» w auto3 k)))) }
 
 --| 상고심절차에 관한 특례법 · L001217.A7 · 규범 N1 (declaration)
 --| 준용 대상 조문 j 는 제3조, 제4조제2항·제3항, 제5조제1항·제3항, 제6조 중 하나; 필요한 읽기 변경은 원문에 없음

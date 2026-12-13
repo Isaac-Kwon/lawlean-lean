@@ -1,0 +1,155 @@
+{
+ "counts": {
+  "typed": 9,
+  "typed_denotes": 2,
+  "typed_generic": 7
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년주기",
+   "owner": "A3.N1",
+   "src": "L000579.A3.P1",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따른",
+   "owner": "A8.N2",
+   "src": "L000579.A8.P2",
+   "status": "typed",
+   "stem": "□에따른",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000579.A8.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년근이상",
+   "owner": "A9.N1",
+   "src": "L000579.A9.P1",
+   "status": "typed",
+   "stem": "□근이상",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제6항신고",
+   "owner": "A12.N8",
+   "src": "L000579.A12.P7",
+   "status": "typed",
+   "stem": "□신고",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000579.A12.P6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "식품위생법36조1항1호",
+   "owner": "A12.N8",
+   "src": "L000579.A12.P7",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001805.A36.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제6항신고접수",
+   "owner": "A12.N9",
+   "src": "L000579.A12.P8",
+   "status": "typed",
+   "stem": "□신고접수",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000579.A12.P6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제12조제1항단서",
+   "owner": "A17.N1",
+   "src": "L000579.A17.P1",
+   "status": "typed",
+   "stem": "□단서",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000579.A12.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A17_3.N2",
+   "src": "L000579.A17_3.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항수입",
+   "owner": "A20.N2",
+   "src": "L000579.A20.P3",
+   "status": "typed",
+   "stem": "□수입",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000579.A20.P2"
+    }
+   ]
+  }
+ ]
+}

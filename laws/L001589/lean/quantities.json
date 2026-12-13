@@ -1,0 +1,259 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 13,
+  "typed_denotes": 1,
+  "typed_generic": 12,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항사항",
+   "owner": "A10.N2",
+   "src": "L001589.A10.P2",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001589.A10.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기한10월31일",
+   "owner": "A22.N1",
+   "src": "L001589.A22.P1",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "day": 31,
+     "month": 10,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기한11월30일",
+   "owner": "A22.N2",
+   "src": "L001589.A22.P2",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "day": 30,
+     "month": 11,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기한12월31일",
+   "owner": "A22.N3",
+   "src": "L001589.A22.P3",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "day": 31,
+     "month": 12,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기3년",
+   "owner": "A24.N4",
+   "src": "L001589.A24.P4",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제19조조치",
+   "owner": "A45.N2",
+   "src": "L001589.A45.P2",
+   "status": "typed",
+   "stem": "□조치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001589.A19"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "소장1인",
+   "owner": "A51.N2",
+   "src": "L001589.A51.P2",
+   "status": "typed",
+   "stem": "소장□",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "인"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "60일이내",
+   "owner": "A58.N2",
+   "src": "L001589.A58.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기3년",
+   "owner": "A61.N8",
+   "src": "L001589.A61.P5",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기3년",
+   "owner": "A61.N9",
+   "src": "L001589.A61.P5",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수30",
+   "owner": "A66.N1",
+   "src": "L001589.A66.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수30",
+   "owner": "A66.N2",
+   "src": "L001589.A66.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "수량3명이하",
+   "owner": "A68_2.N1",
+   "src": "L001589.A68_2.P1",
+   "status": "typed",
+   "stem": "수량□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 3,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항적용",
+   "owner": "A71.N2",
+   "src": "L001589.A71.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001589.A71.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "규정1항",
+   "owner": "A73.N2",
+   "reason": "digits not understood: '1'",
+   "src": "L001589.A73.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제50조1항단서",
+   "owner": "A82.N1",
+   "src": "L001589.A82",
+   "status": "typed",
+   "stem": "□단서",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001589.A50.P1"
+    }
+   ]
+  }
+ ]
+}

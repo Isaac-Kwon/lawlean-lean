@@ -1,0 +1,54 @@
+{
+ "counts": {
+  "ref_unresolved": 2,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "독점규제법제40조1항9호",
+   "owner": "A9.N3",
+   "ref": {
+    "art": 40,
+    "item": 9,
+    "law_unresolved": true,
+    "para": 1
+   },
+   "src": "L015005.A9.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "독점규제법제40조5항",
+   "owner": "A9.N3",
+   "ref": {
+    "art": 40,
+    "law_unresolved": true,
+    "para": 5
+   },
+   "src": "L015005.A9.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "집단에너지사업법9조2항4호적용",
+   "owner": "A10.N1",
+   "src": "L015005.A10",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001866.A9.P2.I4"
+    }
+   ]
+  }
+ ]
+}

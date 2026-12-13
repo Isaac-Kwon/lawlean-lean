@@ -1,0 +1,45 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "호1사업",
+   "owner": "A6.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L000895.A6",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "호2사업",
+   "owner": "A6.N1",
+   "reason": "digits not understood: '2'",
+   "src": "L000895.A6",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조행위",
+   "owner": "A9.N1",
+   "src": "L000895.A9.P1",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000895.A8"
+    }
+   ]
+  }
+ ]
+}

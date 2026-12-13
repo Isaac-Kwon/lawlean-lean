@@ -1,0 +1,59 @@
+{
+ "counts": {
+  "ordinal": 2,
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "제1종근린생활시설",
+   "owner": "A8_3.N1",
+   "src": "L012069.A8_3.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "제2종근린생활시설",
+   "owner": "A8_3.N1",
+   "src": "L012069.A8_3.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "승인후1년미시작",
+   "owner": "A8_4.N1",
+   "src": "L012069.A8_4.P1",
+   "status": "typed",
+   "stem": "승인후□미시작",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항사유",
+   "owner": "A33.N1",
+   "src": "L012069.A33.P1",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012069.A33.P1"
+    }
+   ]
+  }
+ ]
+}

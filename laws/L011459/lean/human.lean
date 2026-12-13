@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011459
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
 opaque «검토의견통보/1» : World → Entity → Prop
 opaque «권고/1» : World → Entity → Prop
 opaque «기본방향» : World → Entity → Prop
@@ -232,8 +231,6 @@ opaque «국무회의보고» : World → Entity → Prop
 opaque «국회제출» : World → Entity → Prop
 
 opaque «공표» : World → Entity → Entity → Prop
-
-opaque «연1회이상» : World → Entity → Prop
 
 opaque «보고» : World → Entity → Prop
 
@@ -726,7 +723,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 권고수령 (x 가 사건 k 로 개선 권고 또는 의견 표명을 받음)
     cond := fun w (x, e, k) => («권고수령» w x k)
     --| 행위: 제출 (e 는 대상 개체 c 를 상대방에게 제출하는 행위), 성평등가족부장관 (x 는 성평등가족부장관), 개선계획 (c 는 정책 등의 개선 계획)
-    act := fun w (x, e, k) => (∃ e c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«성평등가족부장관» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ Sym.«내용» w e c ∧ («개선계획» w c k) ∧ (∃ auto4 : Entity, ((«30일» w auto4) ∧ («기한내» w e auto4)))))
+    act := fun w (x, e, k) => (∃ e c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«성평등가족부장관» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ Sym.«내용» w e c ∧ («개선계획» w c k) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { days := 30 })) ∧ («기한내» w e auto4)))))
     --| 면제: 이행불이행정당사유 (x 가 권고 사항을 이행하지 않는 정당한 사유 c)
     exempt := fun w (x, e, k) => (∃ c : Entity, (Sym.evaluative2 "이행하지 아니하는 정당한 사유" "L011459.A11.P2" w c k))
     --| 대체 이행: 제출 (e 는 대상 개체 c 를 상대방에게 제출하는 행위), 성평등가족부장관 (x 는 성평등가족부장관), 이행불이행정당사유 (x 가 권고 사항을 이행하지 않는 정당한 사유 c)
@@ -741,7 +738,7 @@ def A11.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 개선계획 (c 는 정책 등의 개선 계획), 조치기한경과 (사건 k 의 조치기한이 지남)
     cond := fun w (x, a, k) => ((«개선계획» w k x) ∧ (Sym.evaluative2 "개선 조치기한이 지난 후" "L011459.A11.P3" w a k))
     --| 행위: 제출 (e 는 대상 개체 c 를 상대방에게 제출하는 행위), 성평등가족부장관 (x 는 성평등가족부장관), 개선결과 (c 는 개선 조치의 결과)
-    act := fun w (x, a, k) => (∃ e c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«성평등가족부장관» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ Sym.«내용» w e c ∧ («개선결과» w c k) ∧ (∃ auto7 : Entity, ((«30일» w auto7) ∧ («기한내» w e auto7))))) }
+    act := fun w (x, a, k) => (∃ e c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«성평등가족부장관» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ Sym.«내용» w e c ∧ («개선결과» w c k) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { days := 30 })) ∧ («기한내» w e auto7))))) }
 
 --| 성별영향평가법 · L011459.A12.P1 · 규범 N1 (obligation)
 --| 국무회의 보고와 국회 제출을 하나의 연 1회 이상 의무로 묶음
@@ -753,7 +750,7 @@ def A12.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 성별영향평가실적 (x 는 중앙행정기관 및 지방자치단체의 성별영향평가 추진 실적 및 정책개선 실적), 점검종합분석 (사건 e 에서 실적 y 를 점검하고 종합 분석한다)
     cond := fun w (x, a, b) => ((«성별영향평가실적» w a) ∧ («점검종합분석» w b a))
     --| 행위: 종합분석보고서 (x 는 중앙행정기관 및 지방자치단체의 성별영향평가 추진 실적 및 정책개선 실적을 점검하고 종합 분석한 결과보고서), 보고 (e 는 국무회의 보고 사건), 연1회이상 (사건이 연 1회 이상 반복되는 기간 조건)
-    act := fun w (x, a, b) => (∃ e : Entity, ((«종합분석보고서» w e) ∧ («보고» w e) ∧ («연1회이상» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e a)) }
+    act := fun w (x, a, b) => (∃ e : Entity, ((«종합분석보고서» w e) ∧ («보고» w e) ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e a)) }
 
 --| 성별영향평가법 · L011459.A12.P2 · 규범 N2 (obligation)
 --| 대통령령 위임으로 공표 방법을 정함

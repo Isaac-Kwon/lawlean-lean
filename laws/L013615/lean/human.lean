@@ -28,7 +28,6 @@ opaque «요청/1» : World → Entity → Prop
 opaque «위촉/1» : World → Entity → Prop
 opaque «이용자권익보호» : World → Entity → Prop
 opaque «인정» : World → Entity → Entity → Prop
-opaque «임기기간2년» : World → Entity → Prop
 opaque «자료제공요청받은관계기관장» : World → Entity → Prop
 opaque «자문/1» : World → Entity → Prop
 opaque «작성» : World → Entity → Entity → Prop
@@ -50,6 +49,11 @@ opaque «한국콘텐츠진흥원» : World → Entity → Prop
 opaque «행정관청» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «효과적수립시행» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□위반/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□후단위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임기기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -179,8 +183,6 @@ opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
   { src := "L013615.A6.P2", instrument := "대통령령", what := "지정 절차 및 기준" }
 
-opaque «제1호사유» : World → Entity → Prop
-
 opaque «애니메이션산업관련기술» : World → Entity → Prop
 
 opaque «기술개발사업» : World → Entity → Prop
@@ -276,8 +278,6 @@ opaque «조합» : World → Entity → Prop
 opaque «임금체불» : World → Entity → Entity → Prop
 
 opaque «체불사업주명단공개» : World → Entity → Prop
-
-opaque «제9조의3위반» : World → Entity → Prop
 
 opaque «애니메이션제작기간» : World → Entity → Entity → Prop
 
@@ -466,10 +466,6 @@ opaque «신고» : World → Entity → Entity → Prop
 opaque «변경신고» : World → Entity → Entity → Prop
 
 opaque «애니메이션업영위» : World → Entity → Entity → Prop
-
-opaque «제17조위반» : World → Entity → Entity → Prop
-
-opaque «제17조후단위반» : World → Entity → Entity → Prop
 
 opaque «과태료부과» : World → Entity → Entity → Prop
 
@@ -934,7 +930,7 @@ def A10_2.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, y, i, j, p) => («문화체육관광부장관» w x)
     --| 조건: 애니메이션업자 (x 는 영리를 목적으로 애니메이션제작·수출입·배급 중 하나를 업으로 하는 자), 애니메이션제작기간 (기간 p 는 개체 i 의 애니메이션 제작기간), 임금체불 (c 는 개체 x 가 애니메이션근로자에게 임금을 체불한 행위), 체불사업주명단공개 (x 는 근로기준법 제43조의2제1항에 따라 체불사업주로 명단이 공개된 자), 제9조의3위반 (x 는 근로조건 명시 의무(제9조의3)를 위반한 자), 재정지원사업 (사업 j 는 제5조제2항에 따른 재정지원으로 수행되는 사업 (문화산업진흥 기본법 제8조·제9조 상의 지원 및 투자조합 투자 포함))
-    cond := fun w (x, y, i, j, p) => ((«애니메이션업자» w y) ∧ («애니메이션제작기간» w p i) ∧ (((«임금체불» w y i) ∧ («체불사업주명단공개» w y)) ∨ («제9조의3위반» w y)) ∧ («재정지원사업» w j i))
+    cond := fun w (x, y, i, j, p) => ((«애니메이션업자» w y) ∧ («애니메이션제작기간» w p i) ∧ (((«임금체불» w y i) ∧ («체불사업주명단공개» w y)) ∨ («□위반» (.ref "L013615.A9_3") w y)) ∧ («재정지원사업» w j i))
     --| 행위: 배제 (x 가 기간 p 동안 사업 j 에서 배제됨)
     act := fun w (x, y, i, j, p) => («배제/4» w x y p j) }
 
@@ -1162,7 +1158,7 @@ def A16.N7 : NormB (Entity × Entity) :=
     --| 주체: 위원 (x 는 위원회의 위원)
     subject := fun w (x, p) => («위원» w x)
     --| 조건: 임기 (위원 x 의 임기가 기간 p 임)
-    cond := fun w (x, p) => ((«임기» w x p) ∧ («임기기간2년» w p))
+    cond := fun w (x, p) => ((«임기» w x p) ∧ («임기기간□» (.period { years := 2 }) w p))
     --| 행위: 연임 (사건 e 에서 위원 x 가 임기를 연임함)
     act := fun w (x, p) => (∃ e : Entity, ((«연임/1» w e) ∧ Sym.«행위자» w e x)) }
 
@@ -1261,7 +1257,8 @@ def A19 : SanctionB :=
     --| 부과 요건: 근로계약 (근로자가 사용자에게 근로를 제공하고 임금을 받기로 하는 계약)
     trigger := fun w x => (∃ k : Entity, ((«근로계약» w k) ∧ Sym.«행위자» w k x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 애니메이션산업 진흥에 관한 법률 · L013615 · 과태료 (필수, 특별자치시장ㆍ특별자치도지사 또는 시장ㆍ군수ㆍ구청장)
 def A20.P1 : SanctionB :=
@@ -1269,7 +1266,7 @@ def A20.P1 : SanctionB :=
     --| 주체: 애니메이션업영위 (x 가 y 에 해당하는 애니메이션 제작ㆍ수입ㆍ배급 또는 상영업을 영위한다)
     subject := fun w x => (∃ y : Entity, («애니메이션업영위» w x y))
     --| 부과 요건: 제17조위반 (x 가 i 에서 제17조제1항 전단의 신고 의무를 위반한다), 신고 (사건 e 에서 x 가 행정청에 신고를 한다 (y 는 신고 대상))
-    trigger := fun w x => (∃ i : Entity, ((«제17조위반» w x i) ∧ ¬ («신고» w x i)))
+    trigger := fun w x => (∃ i : Entity, ((«□위반/1.2» (.ref "L013615.A17") w x i) ∧ ¬ («신고» w x i)))
     capOk := fun w x m => (True → m ≤ 10000000)
     violates := [] }
 
@@ -1279,7 +1276,7 @@ def A20.P2 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제17조후단위반 (x 가 i 에서 제17조제1항 후단의 변경신고 의무를 위반한다)
-    trigger := fun w x => (∃ i : Entity, («제17조후단위반» w x i))
+    trigger := fun w x => (∃ i : Entity, («□후단위반» (.ref "L013615.A17") w x i))
     capOk := fun w x m => (True → m ≤ 3000000)
     violates := [] }
 

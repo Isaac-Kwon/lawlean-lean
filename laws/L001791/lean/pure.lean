@@ -29,7 +29,6 @@ opaque Yocheongbateunja : World → Entity → Prop
 opaque Uiryosuryeongja1 : World → Entity → Prop
 opaque Jaryojechulyogu1 : World → Entity → Prop
 opaque Jeondamuiryoin1 : World → Entity → Prop
-opaque Je11joje1hang : World → Entity → Prop
 opaque Junsu : World → Entity → Prop
 opaque Teukbyeoljachisijangteukbyeoljachidojisadosijanggunsugucheongjang : World → Entity → Prop
 
@@ -665,8 +664,8 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
 def A11_2.N1 : NormB (Entity × Entity) :=
   { src := "L001791.A11_2"
     kind := .obligation
-    subject := fun w (x, e) => (∃ b : Entity, ((Je11joje1hang w b) ∧ (Jongsaja w x)))
-    cond := fun w (x, e) => (∃ b : Entity, ((Je11joje1hang w b) ∧ (Jongsaja w x)))
+    subject := fun w (x, e) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L001791.A11.P1")) ∧ (Jongsaja w x)))
+    cond := fun w (x, e) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L001791.A11.P1")) ∧ (Jongsaja w x)))
     act := fun w (x, e) => (∃ e : Entity, ((Junsu w e) ∧ Sym.Actor w e x ∧ (∃ auto3 : Entity, ((Gyeolhaekgamyeomgwanrigijun w auto3) ∧ Sym.Content w e auto3)))) }
 
 def A12.N1 : NormB (Entity) :=
@@ -930,6 +929,7 @@ def A33.I2 : SanctionB :=
     subject := fun w x => (Gyeokrichiryomyeongryeongbulihaeng w x)
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A15_2.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L001791

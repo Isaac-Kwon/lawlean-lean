@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013463
 open Lawlean Lawlean.Sym
 
-opaque «10일» : World → Entity → Prop
 opaque «가산금체납처분/1» : World → Entity → Prop
 opaque «감면조치» : World → Entity → Prop
 opaque «경제적행정적불이익» : World → Entity → Entity → Prop
@@ -58,7 +57,6 @@ opaque «조사결과타당» : World → Entity → Entity → Prop
 opaque «조치요구받은자» : World → Entity → Prop
 opaque «조치요구받음» : World → Entity → Entity → Prop
 opaque «지급중단/1» : World → Entity → Prop
-opaque «직전연도부터과거3년간요건충족» : World → Entity → Prop
 opaque «징계요구/1» : World → Entity → Prop
 opaque «처분사실/1» : World → Entity → Prop
 opaque «출석의견진술요구/1» : World → Entity → Prop
@@ -72,6 +70,10 @@ opaque «포상금지급/1» : World → Entity → Prop
 opaque «포상추천/1» : World → Entity → Prop
 opaque «행정처분권자/1» : World → Entity → Prop
 opaque «환수대상/1» : World → Entity → Prop
+
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «직전연도부터과거□요건충족» : Quantity.Value → World → Entity → Prop
+opaque «처분부터□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «부정청구» : World → Entity → Prop
 
@@ -249,15 +251,11 @@ opaque «통지불가» : World → Entity → Prop
 
 opaque «신청일» : World → Entity → Entity → Prop
 
-opaque «처분부터30일내» : World → Entity → Entity → Prop
-
 opaque «기간연장» : World → Entity → Entity → Prop
 
 opaque «연장사유» : World → Entity → Entity → Prop
 
 opaque «방법절차사항» : World → Entity → Prop
-
-opaque «행정기본법36조» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -493,10 +491,6 @@ opaque «부정청구방지» : World → Entity → Prop
 
 opaque «자체추진» : World → Entity → Entity → Prop
 
-opaque «제25조업무» : World → Entity → Prop
-
-opaque «제26조업무» : World → Entity → Prop
-
 opaque «국회ㆍ법원ㆍ헌법재판소ㆍ중앙선거관리위원회ㆍ감사원ㆍ고위공직자범죄수사처» : World → Entity → Prop
 
 opaque «신고방해» : World → Entity → Prop
@@ -511,7 +505,7 @@ opaque «조치요구불이행» : World → Entity → Entity → Prop
 
 --| 공공재정 부정청구 금지 및 부정이익 환수 등에 관한 법률 · L013463.A16.P1 · 정의 «고액부정청구등행위자»
 def «고액부정청구등행위자» : World → Entity → Entity → Prop :=
-  fun w x i => ((«부정수익자» w x) ∧ («직전연도부터과거3년간요건충족» w x))
+  fun w x i => ((«부정수익자» w x) ∧ («직전연도부터과거□요건충족» (.period { years := 3 }) w x))
 
 --| 공공재정 부정청구 금지 및 부정이익 환수 등에 관한 법률 · L013463.A1 · 규범 N1 (declaration)
 --| 목적조항의 금지 규정은 선언이므로 declaration으로 둠; 실질 금지는 본문 규범에서 처리
@@ -792,7 +786,7 @@ def A15.N1 : NormB (Entity × Entity) :=
     --| 주체: 처분불복자 (x 는 제1항 각 호의 처분에 불복하는 자)
     subject := fun w (x, e) => («처분불복자» w x)
     --| 조건: 처분고지 (e 는 제1항 각 호의 처분을 고지받은 사건), 처분부터30일내 (e 는 처분 고지일로부터 30일 이내의 기한 안의 사건)
-    cond := fun w (x, e) => ((«처분고지» w e) ∧ Sym.«행위자» w e x ∧ («처분부터30일내» w e e))
+    cond := fun w (x, e) => ((«처분고지» w e) ∧ Sym.«행위자» w e x ∧ («처분부터□» (.bound .le (.period { days := 30 })) w e e))
     --| 행위: 이의신청 (e 는 문서로 행정청에 제기된 이의신청 사건), 행정청 (x 는 행정청)
     act := fun w (x, e) => (∃ f : Entity, ((«이의신청» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto1 : Entity, ((«행정청» w auto1) ∧ Sym.«상대방» w f auto1)) ∧ Sym.«내용» w f e)) }
 
@@ -806,7 +800,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이의신청 (e 는 문서로 행정청에 제기된 이의신청 사건)
     cond := fun w (a, e, c) => ((«이의신청» w e) ∧ Sym.«행위자» w e a)
     --| 행위: 이의신청결과 (c 는 이의신청에 대한 결과), 신청일 (a 는 이의신청을 받은 사건, e 는 그 신청을 받은 날), 처분부터30일내 (e 는 처분 고지일로부터 30일 이내의 기한 안의 사건)
-    act := fun w (a, e, c) => (∃ f c : Entity, ((«이의신청결과» w c) ∧ Sym.«행위자» w f a ∧ (∃ auto2 : Entity, ((«신청인» w auto2) ∧ Sym.«상대방» w f auto2)) ∧ Sym.«내용» w f c ∧ («신청일» w e e) ∧ («처분부터30일내» w f f)))
+    act := fun w (a, e, c) => (∃ f c : Entity, ((«이의신청결과» w c) ∧ Sym.«행위자» w f a ∧ (∃ auto2 : Entity, ((«신청인» w auto2) ∧ Sym.«상대방» w f auto2)) ∧ Sym.«내용» w f c ∧ («신청일» w e e) ∧ («처분부터□» (.bound .le (.period { days := 30 })) w f f)))
     --| 면제: 부득이사유 (제2항 단서의 부득이한 사유), 통지불가 (x 는 30일 이내에 통지할 수 없는 경우)
     exempt := fun w (a, e, c) => (∃ b : Entity, ((OT.evaluative "부득이한 사유" "L013463.A15.P2" w b) ∧ («통지불가» w e)))
     --| 대체 이행: 기간연장 (c 는 만료일 다음 날부터 기산하여 10일 범위에서 연장한 기간), 연장사유 (c 는 기간 연장의 사유)
@@ -1257,7 +1251,7 @@ def A24_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사건인지 (사건 k 에 대해 수사기관이 부정청구등에 따른 범죄혐의가 있다고 인지함 (제1호)), 수사신고 (사건 k 가 제17조에 따라 수사기관에 신고됨 (제2호)), 부정청구등인정 (사건 k 에 부정청구등이 있다고 인정됨), 공소제기결정 (e 는 사건 k 에 대한 공소 제기 또는 기소유예 결정)
     cond := fun w (x, k, e, a) => (((«사건인지» w a k) ∨ («수사신고» w a k)) ∧ (OT.evaluative "해당 사건에 부정청구등이 있다고 인정되는 경우" "L013463.A24_2" w k) ∧ («공소제기결정» w e k))
     --| 행위: 환수행정청 (x 는 제8조제1항에 따라 부정이익등을 환수하여야 할 행정청), 통보사실 (c 는 사건 k 에 관한 통보 내용)
-    act := fun w (x, k, e, a) => (∃ f y c : Entity, ((«통보» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («환수행정청» w y) ∧ Sym.«대상» w f k ∧ Sym.«내용» w f c ∧ («통보사실» w c k) ∧ (∃ auto5 : Entity, ((«10일» w auto5) ∧ («기한내» w f e auto5))))) }
+    act := fun w (x, k, e, a) => (∃ f y c : Entity, ((«통보» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («환수행정청» w y) ∧ Sym.«대상» w f k ∧ Sym.«내용» w f c ∧ («통보사실» w c k) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { days := 10 })) ∧ («기한내» w f e auto5))))) }
 
 --| 공공재정 부정청구 금지 및 부정이익 환수 등에 관한 법률 · L013463.A24_2 · 규범 N2 (declaration)
 --| 통보 내용을 환수에 필요한 부분으로 한정하는 선언
@@ -1292,7 +1286,7 @@ def A27.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 부정청구방지 (x 는 부정청구등의 방지를 위하여 자체적으로 추진하는 업무), 자체추진 (x 는 사건 e 로 제25조·제26조의 업무를 자체적으로 성실히 추진하는 것), 성실 (성실히 추진하는 정도 (불확정 개념)), 제25조업무 (제재부가금 부과 등 기록·관리 업무), 제26조업무 (이행실태의 점검 등 업무)
-    act := fun w (x, e) => (∃ b : Entity, ((«부정청구방지» w b) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («자체추진» w e x) ∧ (OT.evaluative "성실히" "L013463.A27" w e) ∧ ((«제25조업무» w e) ∨ («제26조업무» w e)))) }
+    act := fun w (x, e) => (∃ b : Entity, ((«부정청구방지» w b) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («자체추진» w e x) ∧ (OT.evaluative "성실히" "L013463.A27" w e) ∧ ((«□업무» (.ref "L013463.A25") w e) ∨ («□업무» (.ref "L013463.A26") w e)))) }
 
 --| 공공재정 부정청구 금지 및 부정이익 환수 등에 관한 법률 · L013463.A29 · 형벌 (필수, 법원)
 def A29.N1 : SanctionB :=
@@ -1302,7 +1296,8 @@ def A29.N1 : SanctionB :=
     --| 부과 요건: 신고방해 (x 는 제18조의 신고등을 하지 못하도록 방해한 자), 신고취소강요 (x 는 신고자등에게 신고등을 취소하도록 강요한 자)
     trigger := fun w x => (∃ i k : Entity, (∀ x : Entity, (((«신고방해» w x) ∨ («신고취소강요» w x)) → (Sym.NormB.violatedBy A18.N1 w (x, i, k)))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공공재정 부정청구 금지 및 부정이익 환수 등에 관한 법률 · L013463.A30 · 형벌 (필수, 법원)
 def A30.N1 : SanctionB :=
@@ -1312,7 +1307,8 @@ def A30.N1 : SanctionB :=
     --| 부과 요건: 신분상불이익주다 (x 가 사람 y 에게 제19조제1항의 신분상 불이익이나 근무조건상의 차별을 한다), 조치요구불이행 (x 가 사람 y 에 관해 같은 조 제7항에 따른 조치 요구를 이행하지 아니한다)
     trigger := fun w x => (∃ e y : Entity, ((«신분상불이익주다» w x y) ∧ («조치요구불이행» w x y) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공공재정 부정청구 금지 및 부정이익 환수 등에 관한 법률 · L013463 · 간주 «환수»
 def A5.P2 : Deeming :=

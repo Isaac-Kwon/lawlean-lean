@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010365
 open Lawlean Lawlean.Sym
 
-opaque «3년미경과» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
 opaque «공제계약내용» : World → Entity → Prop
@@ -52,6 +51,9 @@ opaque «진흥원임직원» : World → Entity → Prop
 opaque «촉진/1» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «평가/1» : World → Entity → Prop
+
+opaque «□미경과» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
 
 opaque «사회적기업육성목적» : World → Entity → Prop
 
@@ -813,7 +815,7 @@ def A6.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사회적기업 (x 는 제7조에 따라 인증받은 사회적기업)
     cond := fun w (x, a, y) => («사회적기업» w y)
     --| 행위: 조사 (사건 a 는 개체 y 의 활동실태를 조사하는 행위), 5년주기 (a 는 5년 주기 기한 안의 사건)
-    act := fun w (x, a, y) => (∃ a : Entity, ((«조사» w a y) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a y ∧ (OT.evaluative "5년마다" "L010365.A6" w a))) }
+    act := fun w (x, a, y) => (∃ a : Entity, ((«조사» w a y) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a y ∧ («□주기» (.period { years := 5 }) w a))) }
 
 --| 사회적기업 육성법 · L010365.A6 · 규범 N2 (obligation)
 --| 상대방 역할 인자로 고용정책심의회 기호 사용 — 상수 인자 금지 원칙상 고용정책심의회 술어를 별도로 두는 것이 바람직하나 기존 어휘 유지
@@ -1003,7 +1005,7 @@ def A9.N11 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 정관등 (x 는 사회적기업 인증 신청자가 갖추는 정관이나 규약 등), 변경 (사건 e 는 정관등 y 의 변경), 변경일 (사건 a 의 기산일 e)
     cond := fun w (x, y, a, e) => ((«정관등» w y) ∧ («변경» w a y) ∧ («변경일» w e a))
     --| 행위: 보고 (사건 e 는 고용노동부장관에게 하는 보고), 고용노동부장관 (x 는 고용노동부장관), 14일이내 (사건 e 는 사건 a 로부터 14일 이내)
-    act := fun w (x, y, a, e) => (∃ e c : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«고용노동부장관» w auto10) ∧ Sym.«상대방» w e auto10)) ∧ Sym.«대상» w e y ∧ (Sym.timely "변경일부터 14일 이내에" "L010365.A9.P2" w e a))) }
+    act := fun w (x, y, a, e) => (∃ e c : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«고용노동부장관» w auto10) ∧ Sym.«상대방» w e auto10)) ∧ Sym.«대상» w e y ∧ (Quantity.span .le ({ days := 14 }) w e a))) }
 
 --| 사회적기업 육성법 · L010365.A10.P1 · 규범 N1 (permission)
 --| 지원의 구체 분야(경영·기술·세무·노무·회계 등 및 자문·정보 제공)는 열거 예시로 보며 불확정 개념을 두지 않음
@@ -1463,7 +1465,7 @@ def A18.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관)
     subject := fun w (x, i, a) => («고용노동부장관» w x)
     --| 조건: 인증취소 (c 는 행정청 x 가 사회적기업 i 의 인증을 취소하는 처분), 취소일 (사건 a 가 기업 i 의 인증 취소 날짜)
-    cond := fun w (x, i, a) => ((«인증취소» w a i) ∧ («취소일» w a i) ∧ («3년미경과» w i))
+    cond := fun w (x, i, a) => ((«인증취소» w a i) ∧ («취소일» w a i) ∧ («□미경과» (.period { years := 3 }) w i))
     --| 행위: 인증 (x 는 고용노동부장관의 인증을 받은 자)
     act := fun w (x, i, a) => (∃ e : Entity, ((«인증» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1678,7 +1680,8 @@ def A22.P1 : SanctionB :=
     --| 부과 요건: 위반 (x 가 규범 ID 제20조제9항 을 위반한 행위 e)
     trigger := fun w x => (∃ i : Entity, (∃ e : Entity, ((«위반/3» w e x i) ∧ Sym.«행위자» w e x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 사회적기업 육성법 · L010365 · 간주 «공무원»
 def A20.P8 : Deeming :=

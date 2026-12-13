@@ -1,0 +1,358 @@
+{
+ "counts": {
+  "index": 3,
+  "ordinal": 4,
+  "ref_other_law": 1,
+  "typed": 15,
+  "typed_denotes": 6,
+  "typed_generic": 8,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3명",
+   "owner": "A6.N5",
+   "src": "L013622.A6.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "n": 3,
+     "t": "count",
+     "unit": "명"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "ext",
+   "name": "군인연금15조",
+   "owner": "A14.N1",
+   "ref": {
+    "art": 15
+   },
+   "src": "L013622.A14",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2분의1",
+   "owner": "A16.N1",
+   "src": "L013622.A16.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "den": 2,
+     "num": 1,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2분의1",
+   "owner": "A16.N2",
+   "src": "L013622.A16.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "den": 2,
+     "num": 1,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2분의1",
+   "owner": "A18.N4",
+   "src": "L013622.A18.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "den": 2,
+     "num": 1,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자행위급여사유",
+   "owner": "A19.N1",
+   "src": "L013622.A19.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A19.N1",
+   "src": "L013622.A19.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자배우자직계",
+   "owner": "A19.N1",
+   "src": "L013622.A19.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A19.N2",
+   "src": "L013622.A19.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "요양기간2년초과",
+   "owner": "A20.N2",
+   "src": "L013622.A20.P2",
+   "status": "typed",
+   "stem": "요양기간□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "복무기간20년미만",
+   "owner": "A28.N6",
+   "src": "L013622.A28.P4",
+   "status": "typed",
+   "stem": "복무기간□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 20
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간경과3년소재불명",
+   "owner": "A31.N3",
+   "src": "L013622.A31.P2",
+   "status": "typed",
+   "stem": "기간경과□소재불명",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "사망날3년이내",
+   "owner": "A31.N4",
+   "src": "L013622.A31.P3",
+   "status": "typed",
+   "stem": "사망날□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "60퍼센트지급",
+   "owner": "A31.N6",
+   "src": "L013622.A31.P4",
+   "status": "typed",
+   "stem": "□지급",
+   "values": [
+    {
+     "den": 100,
+     "num": 60,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "6개월이내",
+   "owner": "A33.N1",
+   "src": "L013622.A33.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "등급4",
+   "owner": "A33.N1",
+   "src": "L013622.A33.P1",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "퇴직후6개월경과",
+   "owner": "A33.N2",
+   "src": "L013622.A33.P2",
+   "status": "typed",
+   "stem": "퇴직후□경과",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "비율60",
+   "owner": "A34.N2",
+   "src": "L013622.A34.P2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "비율70",
+   "owner": "A34.N3",
+   "src": "L013622.A34.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ext",
+   "name": "군인연금법34조",
+   "owner": "A36.N2",
+   "src": "L013622.A36.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001627.A34"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "장해해소25세",
+   "owner": "A37.N1",
+   "src": "L013622.A37.P1",
+   "status": "typed",
+   "stem": "장해해소□",
+   "values": [
+    {
+     "t": "age",
+     "years": 25
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기준소득평균액의4배이하",
+   "owner": "A40.N1",
+   "src": "L013622.A40.P1",
+   "status": "typed",
+   "stem": "기준소득평균액의□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 4,
+      "t": "times"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ot",
+   "name": "나이18이후",
+   "owner": "A41_4.N1",
+   "reason": "digits not understood: '18'",
+   "src": "L013622.A41_4",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A48.N6",
+   "src": "L013622.A48.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  }
+ ]
+}

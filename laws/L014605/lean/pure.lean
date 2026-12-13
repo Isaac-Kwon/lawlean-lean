@@ -28,6 +28,10 @@ opaque Ja : World → Entity → Prop
 opaque Jageum : World → Entity → Prop
 opaque Jeonkkaji : World → Entity → Entity → Prop
 
+opaque QWiban : Quantity.Value → World → Entity → Prop
+opaque BeolgeumQ : Quantity.Value → World → Entity → Prop
+opaque JingyeokQ : Quantity.Value → World → Entity → Prop
+
 opaque Seolrip : World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
@@ -274,13 +278,7 @@ opaque Jingyeok : World → Entity → Prop
 
 opaque Beolgeum : World → Entity → Prop
 
-opaque Je11jowiban : World → Entity → Prop
-
 opaque Bimilnuseoldoyong : World → Entity → Prop
-
-opaque Jingyeok2nyeoniha : World → Entity → Prop
-
-opaque Beolgeum500maniha : World → Entity → Prop
 
 opaque Gongdananinja : World → Entity → Prop
 
@@ -530,8 +528,8 @@ def A21.N2 : NormB (Entity × Entity) :=
 
 def A20 : SanctionB :=
   { src := "L014605", sort := "형벌", imposer := "법원", mandatory := false
-    subject := fun w x => (∀ x : Entity, ((Saram w x) → (((Je11jowiban w x) ∧ (Bimilnuseoldoyong w x)) → ((Jingyeok2nyeoniha w x) ∨ (Beolgeum500maniha w x)))))
-    trigger := fun w x => ((Je11jowiban w x) ∧ (Bimilnuseoldoyong w x))
+    subject := fun w x => (∀ x : Entity, ((Saram w x) → (((QWiban (.ref "L014605.A11") w x) ∧ (Bimilnuseoldoyong w x)) → ((JingyeokQ (.bound .le (.period { years := 2 })) w x) ∨ (BeolgeumQ (.bound .le (.money 5000000)) w x)))))
+    trigger := fun w x => ((QWiban (.ref "L014605.A11") w x) ∧ (Bimilnuseoldoyong w x))
     capOk := fun w x m => (True → m ≤ 5000000)
     violates := [] }
 
@@ -540,7 +538,8 @@ def A21.P1 : SanctionB :=
     subject := fun w x => (Ja w x)
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A18.N1 w (x, c, e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A10 : Deeming :=
   { src := "L014605"

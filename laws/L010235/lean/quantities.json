@@ -1,0 +1,113 @@
+{
+ "counts": {
+  "typed": 6,
+  "typed_denotes": 1,
+  "typed_generic": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항정의",
+   "owner": "A2.N7",
+   "src": "L010235.A2.P2",
+   "status": "typed",
+   "stem": "□정의",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010235.A2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조제1항설치",
+   "owner": "A9_2.N1",
+   "src": "L010235.A9_2",
+   "status": "typed",
+   "stem": "□설치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010235.A9.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "너비10cm이하",
+   "owner": "A10.N1",
+   "src": "L010235.A10.P1",
+   "status": "typed",
+   "stem": "너비□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 10,
+      "t": "amount",
+      "unit": "cm"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년",
+   "owner": "A13.N2",
+   "src": "L010235.A13.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록취소후2년경과",
+   "owner": "A16.N3",
+   "src": "L010235.A16.P2",
+   "status": "typed",
+   "stem": "등록취소후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "형확정후2년경과",
+   "owner": "A16.N3",
+   "src": "L010235.A16.P2",
+   "status": "typed",
+   "stem": "형확정후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  }
+ ]
+}

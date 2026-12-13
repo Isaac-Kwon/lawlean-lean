@@ -50,6 +50,8 @@ opaque Haengjeongcheong : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
 opaque Hwakinpilyo : World → Entity → Prop
 
+opaque QJiwon : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Hyeong : World → Entity → Prop
@@ -232,8 +234,6 @@ opaque Nappumgieop : World → Entity → Prop
 
 opaque Mijijeonggieop : World → Entity → Prop
 
-opaque Sincheongilijeon2nyeonsiljik : World → Entity → Prop
-
 opaque Daetongryeongryeongwiimsahang : World → Entity → Prop
 def Daetongryeongryeongwiimsahang.delegated : Delegated Unit :=
   { src := "L010198.A11.P4", instrument := "대통령령", what := "신청권자, 신청·지정의 방법·절차, 납품기업의 범위 등 필요한 사항" }
@@ -269,10 +269,6 @@ opaque Saeopja : World → Entity → Prop
 opaque Tongsangdaeeungjiwoneopjongyeongwi : World → Entity → Prop
 
 opaque Sangsigeunroja : World → Entity → Prop
-
-opaque Je12jojiwon : World → Entity → Entity → Prop
-
-opaque Je13jojiwon : World → Entity → Entity → Prop
 
 opaque Uimu : World → Entity → Prop
 
@@ -706,7 +702,7 @@ def A13_2.N1 : NormB (Entity × Entity) :=
     kind := .permission
     subject := fun w (x, y) => (Goyongnodongbujanggwan w x)
     cond := fun w (x, y) => ((Tongsangyeonghyangpyeeop w y) ∧ (T1insaeopju w y))
-    act := fun w (x, y) => ((Jiwon w x y) ∧ ((Je12jojiwon w x y) ∨ (Je13jojiwon w x y))) }
+    act := fun w (x, y) => ((Jiwon w x y) ∧ ((QJiwon (.ref "L010198.A12") w x y) ∨ (QJiwon (.ref "L010198.A13") w x y))) }
 
 def A14.N1 : NormB (Entity × Entity) :=
   { src := "L010198.A14.P1"

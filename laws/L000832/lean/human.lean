@@ -22,7 +22,6 @@ opaque «업무협조» : World → Entity → Prop
 opaque «유지관리/1» : World → Entity → Prop
 opaque «인가/1» : World → Entity → Prop
 opaque «자료제출요청/1» : World → Entity → Prop
-opaque «제8조사업» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «지방문화원육성지원» : World → Entity → Prop
 opaque «지방의회의원» : World → Entity → Prop
@@ -33,6 +32,8 @@ opaque «협력» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «활동» : World → Entity → Prop
 opaque «효율수행» : World → Entity → Prop
+
+opaque «□사업» : Quantity.Value → World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -273,7 +274,7 @@ def A3.N3 : NormB (Entity × Entity) :=
     --| 주체: 지방문화원 (x 는 이 법에 따라 설립된 지방문화원 법인)
     subject := fun w (x, y) => («지방문화원» w x)
     --| 조건: 지역문화사업 (x 는 지역문화의 진흥을 위한 사업)
-    cond := fun w (x, y) => ((«지역문화사업» w y) ∧ («제8조사업» w y))
+    cond := fun w (x, y) => ((«지역문화사업» w y) ∧ («□사업» (.ref "L000832.A8") w y))
     --| 행위: 수행 (x 가 사업 c 를 수행한다)
     act := fun w (x, y) => («수행» w x y) }
 

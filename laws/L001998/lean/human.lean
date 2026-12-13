@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001998
 open Lawlean Lawlean.Sym
 
-opaque «10년이하» : World → Entity → Prop
 opaque «간장·말초혈·골수·폐» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
@@ -86,10 +85,6 @@ opaque «적출이식» : World → Entity → Entity → Prop
 opaque «적출이식적정/2» : World → Entity → Entity → Prop
 opaque «적합» : World → Entity → Prop
 opaque «정보제공및교육» : World → Entity → Prop
-opaque «제28조제1항해당» : World → Entity → Prop
-opaque «제36조제1항» : World → Entity → Prop
-opaque «제36조제3항» : World → Entity → Prop
-opaque «제36조제4항» : World → Entity → Prop
 opaque «제도확립사항» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출대상/1» : World → Entity → Prop
@@ -104,6 +99,14 @@ opaque «출석» : World → Entity → Prop
 opaque «통보받음» : World → Entity → Entity → Entity → Prop
 opaque «통보전» : World → Entity → Prop
 opaque «활성화방안» : World → Entity → Prop
+
+opaque «□미성년자» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «□친족» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «보존기간□» : Quantity.Value → World → Entity → Prop
+opaque «신장정상□중□» : Quantity.Value → Quantity.Value → World → Entity → Prop
 
 opaque «장기등정의» : World → Entity → Prop
 
@@ -155,11 +158,7 @@ opaque «장기등이식윤리위원회심의결정» : World → Entity → Pro
 
 opaque «뇌전체기능정지판정» : World → Entity → Prop
 
-opaque «14세미만» : World → Entity → Prop
-
 opaque «형제자매» : World → Entity → Entity → Prop
-
-opaque «4촌이내친족» : World → Entity → Entity → Prop
 
 opaque «적용범위» : World → Entity → Entity → Prop
 
@@ -226,8 +225,6 @@ opaque «종합계획» : World → Entity → Prop
 opaque «장기등이식윤리위원회심의» : World → Entity → Entity → Prop
 
 opaque «중앙행정기관협의» : World → Entity → Entity → Prop
-
-opaque «5년주기» : World → Entity → Prop
 
 opaque «종합계획포함사항» : World → Entity → Entity → Prop
 
@@ -335,8 +332,6 @@ opaque «장기후이식가능» : World → Entity → Prop
 def «장기후이식가능».delegated : Delegated Unit :=
   { src := "L001998.A11.P2", instrument := "대통령령", what := "상당한 기간이 지난 후에도 이식이 가능한 장기등(안구 등)의 범위" }
 
-opaque «16세미만» : World → Entity → Prop
-
 opaque «임신해산» : World → Entity → Prop
 
 opaque «정신질환지적장애» : World → Entity → Prop
@@ -345,13 +340,9 @@ opaque «본인동의능력인정» : World → Entity → Prop
 
 opaque «약물중독» : World → Entity → Prop
 
-opaque «16세이상미성년자» : World → Entity → Prop
-
 opaque «허용친족» : World → Entity → Entity → Prop
 
 opaque «적출가능장기등» : World → Entity → Entity → Prop
-
-opaque «신장정상2개중1개» : World → Entity → Prop
 
 opaque «일부적출가능» : World → Entity → Entity → Prop
 
@@ -693,11 +684,7 @@ opaque «작성방식» : World → Entity → Prop
 def «작성방식».delegated : Delegated Unit :=
   { src := "L001998.A28.P1", instrument := "보건복지부령", what := "사후 경과 기록의 작성 방식" }
 
-opaque «보존기간15년» : World → Entity → Prop
-
 opaque «뇌사판정자료» : World → Entity → Prop
-
-opaque «제18조제4항해당» : World → Entity → Prop
 
 opaque «보건복지부령자료» : World → Entity → Prop
 def «보건복지부령자료».delegated : Delegated Unit :=
@@ -1016,8 +1003,6 @@ opaque «뇌사판정» : World → Entity → Entity → Prop
 
 opaque «뇌사자아님» : World → Entity → Prop
 
-opaque «제1항죄» : World → Entity → Entity → Prop
-
 opaque «상해에이름» : World → Entity → Entity → Prop
 
 opaque «사망에이름» : World → Entity → Entity → Prop
@@ -1128,7 +1113,7 @@ def «과태료위임».delegated : Delegated Unit :=
 
 --| 장기등 이식에 관한 법률 · L001998.A4.I6 · 정의 «가족유족»
 def «가족유족» : World → Entity → Entity → Prop :=
-  fun w x y => ((«사람» w x) ∧ ¬ («14세미만» w x) ∧ ((«배우자» w x y) ∨ («직계비속» w x y) ∨ («직계존속» w x y) ∨ («형제자매» w x y) ∨ («4촌이내친족» w x y)))
+  fun w x y => ((«사람» w x) ∧ ¬ (Quantity.ageIs .lt 14 w x) ∧ ((«배우자» w x y) ∨ («직계비속» w x y) ∨ («직계존속» w x y) ∨ («형제자매» w x y) ∨ («□친족» (.bound .le (.count 4 "촌")) w x y)))
 
 --| 장기등 이식에 관한 법률 · L001998.A16.P4 · 정의 «뇌사판정기관»
 def «뇌사판정기관» : World → Entity → Prop :=
@@ -1287,9 +1272,9 @@ def A4.N7 : NormB (Entity × Entity) :=
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 살아있는사람 (뇌사자를 제외한 사람), 뇌사자 (x 는 이 법의 뇌사판정을 받은 사람이다), 사망 (x 는 사망 (사건))
     cond := fun w (x, y) => ((«사람» w y) ∧ ((«살아있는사람» w y) ∨ («뇌사자» w y) ∨ («사망» w y)))
     --| 행위: 가족유족, 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 14세미만 (x 는 14세 미만인 사람), 배우자 (x 는 y 의 배우자), 직계비속 (x 는 y 의 직계비속), 직계존속 (x 는 y 의 직계존속), 형제자매 (x 는 y 의 형제자매), 가족유족순위부재 (가목부터 라목까지에 해당하는 가족 또는 유족이 없는 경우), 4촌이내친족 (x 는 y 의 4촌 이내 친족)
-    act := fun w (x, y) => ((«가족유족» w x y) ↔ ((«사람» w x) ∧ ¬ («14세미만» w x) ∧ ((«배우자» w x y) ∨ («직계비속» w x y) ∨ («직계존속» w x y) ∨ («형제자매» w x y) ∨ ((OT.evaluative "가목부터 라목까지에 해당하는 가족 또는 유족이 없는 경우" "L001998.A4.I6.S5" w y) ∧ («4촌이내친족» w x y)))))
+    act := fun w (x, y) => ((«가족유족» w x y) ↔ ((«사람» w x) ∧ ¬ (Quantity.ageIs .lt 14 w x) ∧ ((«배우자» w x y) ∨ («직계비속» w x y) ∨ («직계존속» w x y) ∨ («형제자매» w x y) ∨ ((OT.evaluative "가목부터 라목까지에 해당하는 가족 또는 유족이 없는 경우" "L001998.A4.I6.S5" w y) ∧ («□친족» (.bound .le (.count 4 "촌")) w x y)))))
     --| 면제: 14세미만 (x 는 14세 미만인 사람)
-    exempt := fun w (x, y) => («14세미만» w x) }
+    exempt := fun w (x, y) => (Quantity.ageIs .lt 14 w x) }
 
 --| 장기등 이식에 관한 법률 · L001998.A5 · 규범 N1 (declaration)
 --| 적용 대상은 살아있는 사람 등으로부터 적출·이식되는 장기등; 이식 쪽은 같은 조 내 별도 절로 기재되었으나 이 슬롯 원문 범위 기준으로 기술
@@ -1434,7 +1419,7 @@ def A7_2.N2 : NormB (Entity × Entity) :=
     --| 조건: 장기등이식윤리위원회심의 (사건 e 는 장기등이식윤리위원회의 심의 행위)
     cond := fun w (x, e) => (∃ e0 : Entity, («장기등이식윤리위원회심의» w e0 x))
     --| 행위: 종합계획수립 (x 가 사건 e 로 종합계획을 수립·추진한다), 5년주기 (c 는 5년마다라는 주기)
-    act := fun w (x, e) => (∃ e : Entity, ((«종합계획수립» w e x) ∧ («5년주기» w e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«종합계획수립» w e x) ∧ («□주기» (.period { years := 5 }) w e))) }
 
 --| 장기등 이식에 관한 법률 · L001998.A7_2.P2.I1 · 규범 N3 (obligation)
 def A7_2.N3 : NormB (Entity) :=
@@ -1501,7 +1486,7 @@ def A7_2.N8 : NormB (Entity × Entity) :=
     --| 조건: 종합계획 (x 는 장기등의 기증 및 이식에 관한 종합계획)
     cond := fun w (x, e) => (∃ y : Entity, («종합계획» w y))
     --| 행위: 종합계획수립 (x 가 사건 e 로 종합계획을 수립·추진한다), 5년주기 (c 는 5년마다라는 주기)
-    act := fun w (x, e) => (∃ e : Entity, ((«종합계획수립» w e x) ∧ («5년주기» w e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«종합계획수립» w e x) ∧ («□주기» (.period { years := 5 }) w e))) }
 
 --| 장기등 이식에 관한 법률 · L001998.A7_2.P3 · 규범 N9 (obligation)
 --| 병렬 2/2
@@ -1678,11 +1663,11 @@ def A11.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, i) => («개인» w x)
     --| 조건: 살아있는사람 (뇌사자를 제외한 사람), 16세미만 (x 는 16세 미만인 사람), 임신해산 (x 는 임신한 여성 또는 해산한 날부터 3개월이 지나지 아니한 사람), 정신질환지적장애 (x 는 정신질환자 또는 지적장애인), 본인동의능력인정 (x 는 정신건강의학과전문의가 본인 동의 능력을 갖춘 것으로 인정한 사람), 약물중독 (x 는 마약·대마 또는 향정신성 의약품에 중독된 사람), 장기등 (사람의 내장 등 이식이 필요한 조직)
-    cond := fun w (x, y, i) => ((«살아있는사람» w y) ∧ ((«16세미만» w y) ∨ («임신해산» w y) ∨ ((«정신질환지적장애» w y) ∧ ¬ («본인동의능력인정» w y)) ∨ («약물중독» w y)) ∧ («장기등» w i) ∧ («소유» w y i))
+    cond := fun w (x, y, i) => ((«살아있는사람» w y) ∧ ((Quantity.ageIs .lt 16 w y) ∨ («임신해산» w y) ∨ ((«정신질환지적장애» w y) ∧ ¬ («본인동의능력인정» w y)) ∨ («약물중독» w y)) ∧ («장기등» w i) ∧ («소유» w y i))
     --| 행위: 적출 (y 로부터 장기등 c 를 적출함)
     act := fun w (x, y, i) => ¬ («적출» w x i)
     --| 대체 이행: 16세미만 (x 는 16세 미만인 사람), 말초혈골수 (x 는 말초혈 또는 골수)
-    alt := fun w (x, y, i) => ((«16세미만» w y) ∧ («말초혈골수» w i)) }
+    alt := fun w (x, y, i) => ((Quantity.ageIs .lt 16 w y) ∧ («말초혈골수» w i)) }
 
 --| 장기등 이식에 관한 법률 · L001998.A11.P4 · 규범 N4 (prohibition)
 --| '이식하는 경우' 의 수혜자 연결은 원문 암묵 결속; 제안
@@ -1692,7 +1677,7 @@ def A11.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, i) => («개인» w x)
     --| 조건: 살아있는사람 (뇌사자를 제외한 사람), 16세이상미성년자 (x 는 살아있는 16세 이상인 미성년자), 장기등 (사람의 내장 등 이식이 필요한 조직), 말초혈골수 (x 는 말초혈 또는 골수)
-    cond := fun w (x, y, i) => ((«살아있는사람» w y) ∧ («16세이상미성년자» w y) ∧ («장기등» w i) ∧ ¬ («말초혈골수» w i) ∧ («소유» w y i))
+    cond := fun w (x, y, i) => ((«살아있는사람» w y) ∧ («□미성년자» (.bound .ge (.age 16)) w y) ∧ («장기등» w i) ∧ ¬ («말초혈골수» w i) ∧ («소유» w y i))
     --| 행위: 적출 (y 로부터 장기등 c 를 적출함)
     act := fun w (x, y, i) => ¬ («적출» w x i)
     --| 면제: 허용친족 (y 는 x 의 배우자·직계존비속·형제자매 또는 4촌 이내의 친족)
@@ -1708,7 +1693,7 @@ def A11.N5 : NormB (Entity × Entity) :=
     --| 조건: 장기등 (사람의 내장 등 이식이 필요한 조직)
     cond := fun w (x, i) => («장기등» w i)
     --| 행위: 적출가능장기등 (c 는 살아있는 사람 x 로부터 적출할 수 있는 장기등), 신장정상2개중1개 (x 는 정상인 신장 2개 중 1개), 일부적출가능 (c 는 의학적으로 인정되는 범위에서 일부만 적출할 수 있는 장기등), 대통령령장기등
-    act := fun w (x, i) => (∀ i : Entity, ((«적출가능장기등» w i x) ↔ ((«신장정상2개중1개» w i) ∨ (∃ b : Entity, ((«간장·말초혈·골수·폐» w b) ∧ («일부적출가능» w i x))) ∨ («대통령령장기등» w i)))) }
+    act := fun w (x, i) => (∀ i : Entity, ((«적출가능장기등» w i x) ↔ ((«신장정상□중□» (.count 2 "개") (.count 1 "개") w i) ∨ (∃ b : Entity, ((«간장·말초혈·골수·폐» w b) ∧ («일부적출가능» w i x))) ∨ («대통령령장기등» w i)))) }
 
 --| 장기등 이식에 관한 법률 · L001998.A13.P1 · 규범 N1 (obligation)
 --| x 는 지정을 받기 위해 시설·인력 요건을 갖춘 자; 지정은 보건복지부장관이 행위자
@@ -2190,9 +2175,9 @@ def A29.N1 : NormB (Entity × Entity) :=
     --| 주체: 뇌사판정기관장 (x 는 뇌사판정기관의 장)
     subject := fun w (x, i) => («뇌사판정기관장» w x)
     --| 조건: 뇌사판정자료 (x 는 뇌사판정서·회의록 및 보건복지부령으로 정하는 뇌사판정 관련 자료), 제18조제4항해당 (x 는 제18조제4항에 따른 뇌사판정서 및 회의록), 보건복지부령자료
-    cond := fun w (x, i) => ((«뇌사판정자료» w i) ∧ ((«제18조제4항해당» w i) ∨ («보건복지부령자료» w i)))
+    cond := fun w (x, i) => ((«뇌사판정자료» w i) ∧ ((«□해당» (.ref "L001998.A18.P4") w i) ∨ («보건복지부령자료» w i)))
     --| 행위: 보존 (x 가 자료 i 를 보존함), 보존기간15년 (x 는 15년 동안 보존되어야 하는 자료)
-    act := fun w (x, i) => ((«보존» w x i) ∧ («보존기간15년» w i)) }
+    act := fun w (x, i) => ((«보존» w x i) ∧ («보존기간□» (.period { years := 15 }) w i)) }
 
 --| 장기등 이식에 관한 법률 · L001998.A29.P2 · 규범 N2 (obligation)
 --| 보건복지부령으로 정하는 바에 따라 — 규칙판정 대상 (delegation)
@@ -2202,7 +2187,7 @@ def A29.N2 : NormB (Entity × Entity) :=
     --| 주체: 의료기관장 (x 는 의료기관의 장)
     subject := fun w (x, i) => («의료기관장» w x)
     --| 조건: 적출이식기록 (x 는 제28조제1항에 따른 장기등의 적출·이식 및 사후 경과 기록)
-    cond := fun w (x, i) => ((«적출이식기록» w i) ∧ («제28조제1항해당» w i))
+    cond := fun w (x, i) => ((«적출이식기록» w i) ∧ («□해당» (.ref "L001998.A28.P1") w i))
     --| 행위: 보존 (x 가 자료 i 를 보존함), 보건복지부령방식
     act := fun w (x, i) => ((«보존» w x i) ∧ («보건복지부령방식» w x i)) }
 
@@ -2670,7 +2655,7 @@ def A41.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관), 국립장기이식관리기관장 (x 는 국립장기이식관리기관의 장)
     subject := fun w (x, e, c) => ((«보건복지부장관» w x) ∨ («국립장기이식관리기관장» w x))
     --| 조건: 취소처분 (사건 e 가 개체 c 에 대한 취소처분(제36조제1항·제3항·제4항에 따른)임)
-    cond := fun w (x, e, c) => (∃ t : Entity, (((«취소처분» w t c) ∧ Sym.«행위자» w t x ∧ (∃ auto27 : Entity, ((«제36조제1항» w auto27) ∧ («근거» w t auto27)))) ∨ (∃ auto28 : Entity, ((«제36조제3항» w auto28) ∧ («근거» w t auto28))) ∨ (∃ auto29 : Entity, ((«제36조제4항» w auto29) ∧ («근거» w t auto29)))))
+    cond := fun w (x, e, c) => (∃ t : Entity, (((«취소처분» w t c) ∧ Sym.«행위자» w t x ∧ (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.ref "L001998.A36.P1")) ∧ («근거» w t auto27)))) ∨ (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.ref "L001998.A36.P3")) ∧ («근거» w t auto28))) ∨ (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.ref "L001998.A36.P4")) ∧ («근거» w t auto29)))))
     --| 행위: 청문실시 (사건 e 가 처분 c 에 앞서 행해지는 청문임), 처분사전 (사건 a 가 사건 e 보다 먼저 일어남 (청문이 처분에 앞섬))
     act := fun w (x, e, c) => (∃ t : Entity, (∃ e : Entity, ((«청문실시» w e c) ∧ Sym.«행위자» w e x ∧ («처분사전» w e t)))) }
 
@@ -2726,7 +2711,7 @@ def A51.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 법위반자 (x 는 이 법을 위반한 자이다), 유기징역처벌 (x 가 위반 행위로 사건 k 에 대해 유기징역에 처해진다)
     cond := fun w (x, k, e) => ((«법위반자» w x) ∧ («유기징역처벌» w x k))
     --| 행위: 자격정지병과 (사건 e 에서 x 에게 자격정지를 병과한다)
-    act := fun w (x, k, e) => (∃ e : Entity, ((«자격정지병과» w e x) ∧ (∃ auto30 : Entity, ((«10년이하» w auto30) ∧ («기한» w e auto30))))) }
+    act := fun w (x, k, e) => (∃ e : Entity, ((«자격정지병과» w e x) ∧ (∃ auto30 : Entity, ((Quantity.denotes w auto30 (.bound .le (.period { years := 10 }))) ∧ («기한» w e auto30))))) }
 
 --| 장기등 이식에 관한 법률 · L001998.A52 · 규범 N1 (declaration)
 --| 행위자(y)는 같은 조에 따라 별도로 벌함; 본 규범은 법인·개인에 벌금형을 과하는 양벌규정
@@ -2762,7 +2747,8 @@ def A47.P1 : SanctionB :=
     --| 부과 요건: 업무상과실 (x 는 행위 y 에서 업무상 과실을 저질렀다), 뇌사조사서작성 (x 는 뇌사자 y 의 뇌사조사서를 작성하였다), 뇌사판정 (행위 e 로 사람 y 에게 뇌사판정이 내려진 사실), 뇌사자아님 (x 는 뇌사자가 아닌 사람)
     trigger := fun w x => (∃ e y : Entity, ((«업무상과실» w x e) ∧ («뇌사조사서작성» w e x) ∧ («뇌사판정» w e y) ∧ («뇌사자아님» w y)))
     capOk := fun w x m => (True → m ≤ 5000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("금고", (.bound .le (.period { years := 5 })))] }
 
 --| 장기등 이식에 관한 법률 · L001998.A47.P2 · 형벌 (필수, 법원)
 def A47.P2 : SanctionB :=
@@ -2770,9 +2756,10 @@ def A47.P2 : SanctionB :=
     --| 주체: 전문의사 (x 는 전문의사)
     subject := fun w x => («전문의사» w x)
     --| 부과 요건: 제1항죄 (행위 e 가 제1항의 죄에 해당한다), 상해에이름 (행위 e 로 사람 y 가 상해에 이르렀다)
-    trigger := fun w x => (∃ e y : Entity, ((«제1항죄» w e x) ∧ («상해에이름» w e y)))
+    trigger := fun w x => (∃ e y : Entity, ((«□죄» (.ref "L001998.A47.P1") w e x) ∧ («상해에이름» w e y)))
     capOk := fun w x m => (True → m ≤ 7000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("금고", (.bound .le (.period { years := 7 })))] }
 
 --| 장기등 이식에 관한 법률 · L001998.A47.P3 · 형벌 (필수, 법원)
 def A47.P3 : SanctionB :=
@@ -2780,9 +2767,10 @@ def A47.P3 : SanctionB :=
     --| 주체: 전문의사 (x 는 전문의사)
     subject := fun w x => («전문의사» w x)
     --| 부과 요건: 제1항죄 (행위 e 가 제1항의 죄에 해당한다), 사망에이름 (행위 e 로 사람 y 가 사망에 이르렀다)
-    trigger := fun w x => (∃ e y : Entity, ((«제1항죄» w e x) ∧ («사망에이름» w e y)))
+    trigger := fun w x => (∃ e y : Entity, ((«□죄» (.ref "L001998.A47.P1") w e x) ∧ («사망에이름» w e y)))
     capOk := fun w x m => (True → m ≤ 10000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("금고", (.bound .le (.period { years := 10 })))] }
 
 --| 장기등 이식에 관한 법률 · L001998.A49.I1 · 형벌 (필수, 법원)
 def A49.I1 : SanctionB :=
@@ -2792,7 +2780,8 @@ def A49.I1 : SanctionB :=
     --| 부과 요건: 선정사유알림 (사건 e 가 이식대상자 선정 사유 및 선정결과를 국립장기이식관리기관의 장에게 알리는 행위이다 (개체 x 는 알린 자)), 국립장기이식관리기관장 (x 는 국립장기이식관리기관의 장)
     trigger := fun w x => ¬ (∃ e c : Entity, ((«선정사유알림/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto31 : Entity, ((«국립장기이식관리기관장» w auto31) ∧ Sym.«대상» w e auto31)) ∧ Sym.«내용» w e c))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 장기등 이식에 관한 법률 · L001998.A49.I3 · 형벌 (필수, 법원)
 def A49.I3 : SanctionB :=
@@ -2802,6 +2791,7 @@ def A49.I3 : SanctionB :=
     --| 부과 요건: 비밀유지의무위반행위 (x 가 개체 i 에 대해 제31조 제1항 각 호의 행위 중 하나를 한 행위)
     trigger := fun w x => (∃ i : Entity, («비밀유지의무위반행위» w x i))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 end Lawlean.Sym.L001998

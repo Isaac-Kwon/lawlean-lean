@@ -190,8 +190,6 @@ opaque Chamyeo : World → Entity → Entity → Prop
 
 opaque Jeonghada : World → Entity → Entity → Prop
 
-opaque T100bunui30isang : World → Entity → Prop
-
 opaque Yeoseongeoeopinyukseongjeongchaek : World → Entity → Prop
 
 opaque Sihaenggyehoekchujinsiljeokpyeongga : World → Entity → Entity → Prop
@@ -608,7 +606,7 @@ def A7.N5 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y) => (Simuihoe w x)
     cond := fun w (x, y) => (Simuihoe w x)
-    act := fun w (x, y) => ((T100bunui30isang w y) ∧ (Wiwon w y x) ∧ (Yeoseongnongeopin w y)) }
+    act := fun w (x, y) => ((Quantity.denotes w y (.bound .ge (.ratio (mkRat 30 100)))) ∧ (Wiwon w y x) ∧ (Yeoseongnongeopin w y)) }
 
 def A7_2.N1 : NormB (Entity × Entity) :=
   { src := "L009269.A7_2.I1"

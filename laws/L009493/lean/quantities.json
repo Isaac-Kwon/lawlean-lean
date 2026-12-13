@@ -1,0 +1,121 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "typed": 5,
+  "typed_generic": 4,
+  "typed_span": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A24.P1",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L009493.A24.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "14일이내",
+   "owner": "A9.N11",
+   "src": "L009493.A9.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기3년",
+   "owner": "A12.N3",
+   "src": "L009493.A12.P3",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기3년",
+   "owner": "A12.N4",
+   "src": "L009493.A12.P3",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "다음회계연도시작1개월전",
+   "owner": "A19.N2",
+   "src": "L009493.A19.P2",
+   "status": "typed",
+   "stem": "다음회계연도시작□전",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "회계연도종료후3개월",
+   "owner": "A19.N3",
+   "src": "L009493.A19.P3",
+   "status": "typed",
+   "stem": "회계연도종료후□",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

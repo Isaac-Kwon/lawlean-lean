@@ -1,0 +1,120 @@
+{
+ "counts": {
+  "index": 2,
+  "ref_unresolved": 1,
+  "typed": 5,
+  "typed_generic": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "허가취소후2년미경과",
+   "owner": "A6.N1",
+   "src": "L000096.A6",
+   "status": "typed",
+   "stem": "허가취소후□미경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제12조6호취소",
+   "owner": "A6.N1",
+   "ref": {
+    "art": 12,
+    "item": 6
+   },
+   "src": "L000096.A6",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역이상집행종료2년미경과",
+   "owner": "A6.N1",
+   "src": "L000096.A6",
+   "status": "typed",
+   "stem": "징역이상집행종료□미경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항시설개선명령",
+   "owner": "A23.N2",
+   "src": "L000096.A23.P2",
+   "status": "typed",
+   "stem": "□시설개선명령",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000096.A23.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항사항",
+   "owner": "A26_2.N4",
+   "src": "L000096.A26_2.P3",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000096.A26_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "검사일전7일",
+   "owner": "A30.N2",
+   "src": "L000096.A30.P2",
+   "status": "typed",
+   "stem": "검사일전□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "위반행위32",
+   "owner": "A33.N1",
+   "src": "L000096.A33",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "벌금형33",
+   "owner": "A33.N1",
+   "src": "L000096.A33",
+   "status": "index"
+  }
+ ]
+}

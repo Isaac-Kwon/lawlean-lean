@@ -1,24 +1,24 @@
 {
  "entries": [
   {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
-  },
-  {
-   "ident": "T1wolmalkkaji",
-   "term": "<<1월말까지>>"
-  },
-  {
-   "ident": "T3wolmalkkaji",
-   "term": "<<3월말까지>>"
-  },
-  {
    "ident": "T5",
    "term": "<<5>>"
   },
   {
-   "ident": "T90ilinae",
-   "term": "<<90일이내>>"
+   "ident": "Q",
+   "term": "<<□>>"
+  },
+  {
+   "ident": "QDeungrokchulipgwonhan",
+   "term": "<<□등록출입권한>>"
+  },
+  {
+   "ident": "QBogomyeongryeonggwonhan",
+   "term": "<<□보고명령권한>>"
+  },
+  {
+   "ident": "QHaedangja",
+   "term": "<<□해당자>>"
   },
   {
    "ident": "Gagyeokpyeongga",
@@ -589,12 +589,8 @@
    "term": "<<기간내구비>>"
   },
   {
-   "ident": "Giganbeomwi3nyeon5nyeon",
-   "term": "<<기간범위3년5년>>"
-  },
-  {
-   "ident": "Giganbeomwi5nyeon10nyeon",
-   "term": "<<기간범위5년10년>>"
+   "ident": "GiganbeomwiQQ",
+   "term": "<<기간범위□□>>"
   },
   {
    "ident": "Gigwan",
@@ -653,8 +649,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan90iljeon",
-   "term": "<<기한90일전>>"
+   "ident": "GihanQJeon",
+   "term": "<<기한□전>>"
   },
   {
    "ident": "Gihannaeminap",
@@ -869,8 +865,8 @@
    "term": "<<다수비율>>"
   },
   {
-   "ident": "Daeumyeondo2wolmal",
-   "term": "<<다음연도2월말>>"
+   "ident": "DaeumyeondoQ",
+   "term": "<<다음연도□>>"
   },
   {
    "ident": "Dansokgipi",
@@ -1881,10 +1877,6 @@
    "term": "<<수단>>"
   },
   {
-   "ident": "Sudogwonjeongbigyehoekbeop12jo",
-   "term": "<<수도권정비계획법12조>>"
-  },
-  {
    "ident": "Suryeom",
    "term": "<<수렴>>"
   },
@@ -2609,8 +2601,8 @@
    "term": "<<위원장판단사항>>"
   },
   {
-   "ident": "Wiwonjeongwon15myeonginae",
-   "term": "<<위원정원15명이내>>"
+   "ident": "WiwonjeongwonQ",
+   "term": "<<위원정원□>>"
   },
   {
    "ident": "Wiwonhoe",
@@ -3245,30 +3237,6 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je29jodeungrokchulipgwonhan",
-   "term": "<<제29조등록출입권한>>"
-  },
-  {
-   "ident": "Je2hohaedangja",
-   "term": "<<제2호해당자>>"
-  },
-  {
-   "ident": "Je74joje3hang",
-   "term": "<<제74조제3항>>"
-  },
-  {
-   "ident": "Je79joje2hangbogomyeongryeonggwonhan",
-   "term": "<<제79조제2항보고명령권한>>"
-  },
-  {
-   "ident": "Je82joje2hang",
-   "term": "<<제82조제2항>>"
-  },
-  {
-   "ident": "Je82joje5hang",
-   "term": "<<제82조제5항>>"
-  },
-  {
    "ident": "Jejae",
    "term": "<<제재>>"
   },
@@ -3743,14 +3711,6 @@
   {
    "ident": "Cheorigiganyeonjang",
    "term": "<<처리기간연장>>"
-  },
-  {
-   "ident": "Cheobeol2nyeonjingyeok",
-   "term": "<<처벌2년징역>>"
-  },
-  {
-   "ident": "Cheobeol2cheonmanwonbeolgeum",
-   "term": "<<처벌2천만원벌금>>"
   },
   {
    "ident": "Cheobeoldaesang",
@@ -4395,10 +4355,6 @@
   {
    "ident": "Heogachwisocheobun",
    "term": "<<허가취소처분>>"
-  },
-  {
-   "ident": "Heogachwisohu2nyeonmigyeonggwa",
-   "term": "<<허가취소후2년미경과>>"
   },
   {
    "ident": "Hyeopdongjohapseolrip",

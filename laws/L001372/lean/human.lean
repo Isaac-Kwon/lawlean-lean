@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001372
 open Lawlean Lawlean.Sym
 
-opaque «10일이내» : World → Entity → Prop
-opaque «4년» : World → Entity → Prop
-opaque «65세» : World → Entity → Prop
-opaque «70세» : World → Entity → Prop
 opaque «간접관련직원직무» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «감사대상/1» : World → Entity → Prop
@@ -102,6 +98,9 @@ opaque «판정오류/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Prop
 opaque «해석» : World → Entity → Prop
 opaque «협의/4» : World → Entity → Entity → Entity → Entity → Prop
+
+opaque «□기간» : Quantity.Value → World → Entity → Prop
+opaque «도달후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -983,8 +982,6 @@ opaque «행위있음인지» : World → Entity → Entity → Prop
 
 opaque «불변기간» : World → Entity → Prop
 
-opaque «제1항기간» : World → Entity → Prop
-
 opaque «심리» : World → Entity → Prop
 
 opaque «심사청구서와문서» : World → Entity → Prop
@@ -1218,7 +1215,7 @@ def A6.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 는 감사위원 y 의 임기 (4년으로 정해짐))
-    act := fun w x => (∃ auto4 : Entity, ((«4년» w auto4) ∧ («임기» w x auto4))) }
+    act := fun w x => (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 4 })) ∧ («임기» w x auto4))) }
 
 --| 감사원법 · L001372.A6.P2 · 규범 N2 (constitutive)
 --| 원장인 감사위원은 단서에 따라 정년 70세
@@ -1230,11 +1227,11 @@ def A6.N2 : NormB (Entity) :=
     --| 조건: 원장 (x 는 감사원장)
     cond := fun w x => ¬ («원장» w x)
     --| 행위: 정년 (x 는 감사위원 y 의 정년 (65세, 원장인 경우 70세))
-    act := fun w x => (∃ auto5 : Entity, ((«65세» w auto5) ∧ («정년» w x auto5)))
+    act := fun w x => (∃ auto5 : Entity, ((Quantity.ageIs .eq 65 w auto5) ∧ («정년» w x auto5)))
     --| 면제: 원장 (x 는 감사원장)
     exempt := fun w x => («원장» w x)
     --| 대체 이행: 원장 (x 는 감사원장), 정년 (x 는 감사위원 y 의 정년 (65세, 원장인 경우 70세))
-    alt := fun w x => ((«원장» w x) ∧ (∃ auto6 : Entity, ((«70세» w auto6) ∧ («정년» w x auto6)))) }
+    alt := fun w x => ((«원장» w x) ∧ (∃ auto6 : Entity, ((Quantity.ageIs .eq 70 w auto6) ∧ («정년» w x auto6)))) }
 
 --| 감사원법 · L001372.A7 · 규범 N1 (declaration)
 def A7.N1 : NormB (Entity × Entity) :=
@@ -2585,7 +2582,7 @@ def A32_2.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 조사시작시점 (e 는 사건 k 의 조사를 시작한 사건), 조사종료시점 (e 는 사건 k 의 조사를 마친 사건), 사실 (x 는 특정 사건의 조사 시작·종료 사실)
     cond := fun w (x, y, k, a, e) => (∃ a b : Entity, ((«조사시작시점» w a k) ∧ («조사종료시점» w b k) ∧ («사실» w k)))
     --| 행위: 통보 (사건 e 는 개체 x 가 내용 c 를 상대에게 알리는 것), 소속기관장 (x 는 소속 기관의 장)
-    act := fun w (x, y, k, a, e) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ («소속기관장» w y) ∧ («10일이내» w e))) }
+    act := fun w (x, y, k, a, e) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ («소속기관장» w y) ∧ (Quantity.denotes w e (.bound .le (.period { days := 10 }))))) }
 
 --| 감사원법 · L001372.A34.P1 · 규범 N1 (permission)
 --| 상대 기관은 국무총리·소속 장관·감독기관의 장·해당 기관의 장
@@ -2669,7 +2666,7 @@ def A36.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 변상판정 (x 는 제31조에 따른 변상 판정), 변상판정서도달 (y 가 x 에게 도달한 변상판정서), 위법부당인정 (x 가 대상 y 를 위법 또는 부당하다고 인정함)
     cond := fun w (x, e, y) => ((«변상판정» w y) ∧ («변상판정서도달» w y x) ∧ («위법부당인정» w x y))
     --| 행위: 재심의청구 (x 가 사건 e 로 재심의를 청구하는 행위), 도달후3개월이내 (변상판정서가 도달한 날부터 3개월 이내)
-    act := fun w (x, e, y) => (∃ e : Entity, ((«재심의청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Sym.timely "변상판정서가 도달한 날부터 3개월 이내" "L001372.A36.P1" w y e))) }
+    act := fun w (x, e, y) => (∃ e : Entity, ((«재심의청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («도달후□» (.bound .le (.period { months := 3 })) w y e))) }
 
 --| 감사원법 · L001372.A36.P2 · 규범 N2 (power)
 def A36.N2 : NormB (Entity × Entity × Entity) :=
@@ -2680,7 +2677,7 @@ def A36.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 위법부당인정 (x 가 대상 y 를 위법 또는 부당하다고 인정함)
     cond := fun w (x, e, y) => («위법부당인정» w x y)
     --| 행위: 재심의청구 (x 가 사건 e 로 재심의를 청구하는 행위), 도달후1개월이내 (그 처분 요구나 권고ㆍ통보를 받은 날부터 1개월 이내)
-    act := fun w (x, e, y) => (∃ e : Entity, ((«재심의청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Sym.timely "그 처분 요구나 권고ㆍ통보를 받은 날부터 1개월 이내" "L001372.A36.P2" w y e))) }
+    act := fun w (x, e, y) => (∃ e : Entity, ((«재심의청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («도달후□» (.bound .le (.period { months := 1 })) w y e))) }
 
 --| 감사원법 · L001372.A36.P3 · 규범 N3 (declaration)
 --| 제1항 변상 판정에 대한 재심의 청구는 집행정지 효력이 없다는 선언
@@ -2760,7 +2757,7 @@ def A38.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 재심의청구 (x 가 사건 e 로 재심의를 청구하는 행위), 수리 (x 가 재심의 청구 y 를 수리함)
     cond := fun w (x, i, a, e) => ((«재심의청구/1» w i) ∧ («수리» w x i) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i)
     --| 행위: 처리 (x 가 재심의 청구 y 를 처리함), 2개월이내 (사건 a 로부터 사건 e 까지 2개월 이내), 특별사유 (특별한 사유 (불확정 개념))
-    act := fun w (x, i, a, e) => (∃ e : Entity, ((«처리» w x i) ∧ (Sym.timely "수리한 날부터 2개월 이내" "L001372.A38.P3" w a e) ∧ ¬ (OT.evaluative "특별한 사유" "L001372.A38.P3" w x)))
+    act := fun w (x, i, a, e) => (∃ e : Entity, ((«처리» w x i) ∧ (Quantity.span .le ({ months := 2 }) w a e) ∧ ¬ (OT.evaluative "특별한 사유" "L001372.A38.P3" w x)))
     --| 면제: 특별사유 (특별한 사유 (불확정 개념))
     exempt := fun w (x, i, a, e) => (OT.evaluative "특별한 사유" "L001372.A38.P3" w x) }
 
@@ -3006,7 +3003,7 @@ def A44.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 원인행위 (행위 a 는 심사청구의 원인이 되는 행위 (사건 개체)), 행위있음인지 (x 가 사건 a 가 있음을 안 사건 (인지))
     cond := fun w (y, a, e) => ((«원인행위/1» w a) ∧ («행위있음인지» w e y))
     --| 행위: 심사청구 (i 는 사항 x 에 대한 심사 청구 사건이다), 90일이내 (시점 d 부터 기간 안), 180일이내 (행위일 d 부터 180일 이내)
-    act := fun w (y, a, e) => (∃ c : Entity, ((«심사청구/1» w c) ∧ Sym.«행위자» w c y ∧ Sym.«대상» w c a ∧ (Sym.evaluative2 "90일 이내" "L001372.A44.P1" w e c) ∧ (Sym.evaluative2 "180일 이내" "L001372.A44.P1" w a c))) }
+    act := fun w (y, a, e) => (∃ c : Entity, ((«심사청구/1» w c) ∧ Sym.«행위자» w c y ∧ Sym.«대상» w c a ∧ (Quantity.span .le ({ days := 90 }) w e c) ∧ (Quantity.span .le ({ days := 180 }) w a c))) }
 
 --| 감사원법 · L001372.A44.P2 · 규범 N2 (constitutive)
 --| 불변기간 성질 부여 (선언적 표현이나 효과 규정)
@@ -3014,7 +3011,7 @@ def A44.N2 : NormB (Entity) :=
   { src := "L001372.A44.P2"
     kind := .constitutive
     --| 주체: 제1항기간 (기간 g 는 L001372.A44.P1 의 기간)
-    subject := fun w g => («제1항기간» w g)
+    subject := fun w g => («□기간» (.ref "L001372.A44.P1") w g)
     --| 조건: -
     cond := fun w g => True
     --| 행위: 불변기간 (기간 g 는 불변기간 (법정 연장·단축 불가))

@@ -18,9 +18,10 @@ opaque «위임/3» : World → Entity → Entity → Entity → Prop
 opaque «임명/1» : World → Entity → Prop
 opaque «임명/3» : World → Entity → Entity → Entity → Prop
 opaque «입학희망» : World → Entity → Prop
-opaque «제2항에따른» : World → Entity → Prop
 opaque «제청/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «특정직공무원» : World → Entity → Prop
+
+opaque «□에따른» : Quantity.Value → World → Entity → Prop
 
 opaque «간호장교» : World → Entity → Prop
 
@@ -318,7 +319,7 @@ def A7.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 대통령 (x 는 대통령)
     subject := fun w (x, y, e) => («대통령» w x)
     --| 조건: 임명권 (x 는 제2항에 따른 교수 및 부교수의 임명권)
-    cond := fun w (x, y, e) => (∃ b : Entity, ((«제2항에따른» w b) ∧ («임명권» w y) ∧ («관련» w y b)))
+    cond := fun w (x, y, e) => (∃ b : Entity, ((«□에따른» (.ref "L000946.A7.P2") w b) ∧ («임명권» w y) ∧ («관련» w y b)))
     --| 행위: 위임 (x 는 위임계약), 대통령령위임정함
     act := fun w (x, y, e) => ((«위임/3» w e x y) ∧ («대통령령위임정함» w e)) }
 

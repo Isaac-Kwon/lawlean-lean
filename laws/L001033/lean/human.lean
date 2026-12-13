@@ -12,6 +12,8 @@ opaque «내무부장관» : World → Entity → Prop
 opaque «소속» : World → Entity → Entity → Prop
 opaque «이» : World → Entity → Prop
 
+opaque «□재산» : Quantity.Value → World → Entity → Prop
+
 opaque «형» : World → Entity → Prop
 
 opaque «울산광역시설치목적» : World → Entity → Prop
@@ -49,10 +51,6 @@ opaque «승계» : World → Entity → Entity → Prop
 opaque «울산시소속재산» : World → Entity → Prop
 
 opaque «관할구역내재산» : World → Entity → Prop
-
-opaque «제1호재산» : World → Entity → Prop
-
-opaque «제2호재산» : World → Entity → Prop
 
 opaque «설치목적관할국한» : World → Entity → Prop
 
@@ -138,11 +136,11 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 주체: 울산광역시 (x 는 울산광역시)
     subject := fun w (x, y) => («울산광역시» w x)
     --| 조건: 울산시소속재산 (x 는 이 법 시행 당시 울산시의 공공시설 및 재산이다), 관할구역내재산 (x 는 제3조 관할구역 안에 있는 공공시설 및 재산이다), 제2호재산 (x 는 제1호 외의 경상남도 공공시설 및 재산이다), 설치목적관할국한 (x 의 설치목적이 제3조 관할구역에 국한되어 있지 아니하다), 승계부적당 (성질상 울산광역시가 승계함이 부적당하다고 인정), 내무부장관지정 (x 는 내무부장관이 지정한 것이다)
-    cond := fun w (x, y) => ((«공공시설재산» w y) ∧ ((«울산시소속재산» w y) ∨ («관할구역내재산» w y)) ∧ ¬ ((«제2호재산» w y) ∧ («설치목적관할국한» w y) ∧ (OT.evaluative "성질상 울산광역시가 승계함이 부적당하다고 인정" "L001033.A6.P1" w y) ∧ («내무부장관지정» w y)))
+    cond := fun w (x, y) => ((«공공시설재산» w y) ∧ ((«울산시소속재산» w y) ∨ («관할구역내재산» w y)) ∧ ¬ ((«□재산» (.ref "L001033.A6.P1.I2") w y) ∧ («설치목적관할국한» w y) ∧ (OT.evaluative "성질상 울산광역시가 승계함이 부적당하다고 인정" "L001033.A6.P1" w y) ∧ («내무부장관지정» w y)))
     --| 행위: 승계 (x 가 y(공공시설 및 재산)를 승계한다)
     act := fun w (x, y) => («승계» w x y)
     --| 면제: 제2호재산 (x 는 제1호 외의 경상남도 공공시설 및 재산이다), 설치목적관할국한 (x 의 설치목적이 제3조 관할구역에 국한되어 있지 아니하다), 승계부적당 (성질상 울산광역시가 승계함이 부적당하다고 인정), 내무부장관지정 (x 는 내무부장관이 지정한 것이다)
-    exempt := fun w (x, y) => ((«제2호재산» w y) ∧ («설치목적관할국한» w y) ∧ (OT.evaluative "성질상 울산광역시가 승계함이 부적당하다고 인정" "L001033.A6.P1" w y) ∧ («내무부장관지정» w y)) }
+    exempt := fun w (x, y) => ((«□재산» (.ref "L001033.A6.P1.I2") w y) ∧ («설치목적관할국한» w y) ∧ (OT.evaluative "성질상 울산광역시가 승계함이 부적당하다고 인정" "L001033.A6.P1" w y) ∧ («내무부장관지정» w y)) }
 
 --| 울산광역시설치등에관한법률 · L001033.A6.P2 · 규범 N2 (declaration)
 --| 제1항에 불구하고 구·읍·면·동 행정목적 직접 사용 재산은 구 또는 군이 승계

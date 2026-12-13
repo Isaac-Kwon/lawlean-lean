@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001589
 open Lawlean Lawlean.Sym
 
-opaque «60일이내» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개발하다/1» : World → Entity → Prop
 opaque «개인정보» : World → Entity → Prop
@@ -80,7 +79,6 @@ opaque «소장/1» : World → Entity → Prop
 opaque «소제기/1» : World → Entity → Prop
 opaque «수30» : World → Entity → Prop
 opaque «수락/1» : World → Entity → Prop
-opaque «수량3명이하» : World → Entity → Prop
 opaque «수립/1» : World → Entity → Prop
 opaque «수입» : World → Entity → Entity → Prop
 opaque «시료수거/1» : World → Entity → Prop
@@ -135,7 +133,6 @@ opaque «정관기재/1» : World → Entity → Prop
 opaque «정관변경» : World → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
-opaque «제1항적용» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제기» : World → Entity → Entity → Prop
 opaque «제기/1» : World → Entity → Prop
@@ -178,6 +175,15 @@ opaque «합의권고/1» : World → Entity → Prop
 opaque «해촉/3» : World → Entity → Entity → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□단서» : Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «소장□» : Quantity.Value → World → Entity → Prop
+opaque «수량□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -320,8 +326,6 @@ opaque «시책마련» : World → Entity → Entity → Prop
 opaque «주소» : World → Entity → Entity → Prop
 
 opaque «표시기준» : World → Entity → Entity → Prop
-
-opaque «제1항사항» : World → Entity → Entity → Prop
 
 opaque «변경전후표시» : World → Entity → Entity → Prop
 
@@ -595,12 +599,6 @@ opaque «집행실적평가사항» : World → Entity → Prop
 def «집행실적평가사항».delegated : Delegated Unit :=
   { src := "L001589.A22.P5", instrument := "대통령령", what := "종합시행계획의 수립 및 그 집행실적의 평가 등에 관한 사항" }
 
-opaque «기한10월31일» : World → Entity → Prop
-
-opaque «기한11월30일» : World → Entity → Prop
-
-opaque «기한12월31일» : World → Entity → Prop
-
 opaque «국무총리» : World → Entity → Prop
 
 opaque «소비자정책» : World → Entity → Prop
@@ -634,8 +632,6 @@ opaque «사무국» : World → Entity → Prop
 opaque «사무국조직» : World → Entity → Prop
 def «사무국조직».delegated : Delegated Unit :=
   { src := "L001589.A24.P7", instrument := "대통령령", what := "사무국의 조직·구성 및 운영 등" }
-
-opaque «임기3년» : World → Entity → Prop
 
 opaque «이행» : World → Entity → Entity → Prop
 
@@ -931,8 +927,6 @@ opaque «예방조치취함» : World → Entity → Entity → Prop
 
 opaque «위해발생» : World → Entity → Entity → Prop
 
-opaque «제19조조치» : World → Entity → Entity → Prop
-
 opaque «취약계층» : World → Entity → Prop
 
 opaque «물품위해발생우려» : World → Entity → Entity → Prop
@@ -1034,8 +1028,6 @@ opaque «소장» : World → Entity → Entity → Prop
 opaque «소비자안전센터» : World → Entity → Prop
 
 opaque «소비자안전시책» : World → Entity → Prop
-
-opaque «소장1인» : World → Entity → Prop
 
 opaque «조직사항» : World → Entity → Entity → Prop
 
@@ -1651,8 +1643,6 @@ opaque «명령등조치» : World → Entity → Prop
 
 opaque «조치수행의도» : World → Entity → Entity → Prop
 
-opaque «제50조1항단서» : World → Entity → Prop
-
 opaque «청문실시» : World → Entity → Prop
 
 opaque «위임» : World → Entity → Prop
@@ -1940,7 +1930,7 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, i, c) => («국가» w x)
     --| 조건: 물품등 (x 는 물품등 (정의어)), 사업자 (x 는 물품을 제조·수입·판매하거나 용역을 제공하는 자), 제1항사항 (c 는 제10조제1항 각 호의 표시 사항 중 하나)
-    cond := fun w (x, i, c) => (∃ y : Entity, ((«물품등» w i) ∧ («사업자» w y) ∧ («제1항사항» w c i)))
+    cond := fun w (x, i, c) => (∃ y : Entity, ((«물품등» w i) ∧ («사업자» w y) ∧ («□사항» (.ref "L001589.A10.P1") w c i)))
     --| 행위: 정하다 (원장 x 가 소송지원 관련 사항 p 를 정함), 변경전후표시 (c 는 사업자가 사항을 변경할 때 그 변경 전후를 표시하는 내용)
     act := fun w (x, i, c) => (∃ e : Entity, ((«정하다/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («변경전후표시» w c i))) }
 
@@ -2534,7 +2524,7 @@ def A22.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 기본계획 (x 는 소비자정책에 관한 기본계획), 소관업무 (사항 c 는 주체 x 의 소관 업무)
     cond := fun w (x, p, e, y) => ((«기본계획» w p) ∧ («소관업무» w y x))
     --| 행위: 수립 (사건 e 에서 x 가 대상 y 를 수립함), 중앙행정기관별시행계획, 기본계획준거 (계획 x 는 기본계획 y 에 따름), 기한10월31일 (x 는 매년 10월 31일)
-    act := fun w (x, p, e, y) => (∃ e c : Entity, ((«수립» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («중앙행정기관별시행계획» w c) ∧ («기본계획준거» w c p) ∧ («기한10월31일» w e))) }
+    act := fun w (x, p, e, y) => (∃ e c : Entity, ((«수립» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («중앙행정기관별시행계획» w c) ∧ («기본계획준거» w c p) ∧ («기한□» (.dayOfYear 10 31) w e))) }
 
 --| 소비자기본법 · L001589.A22.P2 · 규범 N2 (obligation)
 def A22.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2545,7 +2535,7 @@ def A22.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 기본계획 (x 는 소비자정책에 관한 기본계획), 중앙행정기관별시행계획
     cond := fun w (x, p, c0, e) => ((«기본계획» w p) ∧ («중앙행정기관별시행계획» w c0))
     --| 행위: 수립 (사건 e 에서 x 가 대상 y 를 수립함), 시도별시행계획, 기본계획준거 (계획 x 는 기본계획 y 에 따름), 기한11월30일 (x 는 매년 11월 30일)
-    act := fun w (x, p, c0, e) => (∃ e c : Entity, ((«수립» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («시도별시행계획» w c) ∧ («기본계획준거» w c p) ∧ («기한11월30일» w e))) }
+    act := fun w (x, p, c0, e) => (∃ e c : Entity, ((«수립» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («시도별시행계획» w c) ∧ («기본계획준거» w c p) ∧ («기한□» (.dayOfYear 11 30) w e))) }
 
 --| 소비자기본법 · L001589.A22.P3 · 규범 N3 (obligation)
 def A22.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2556,7 +2546,7 @@ def A22.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 중앙행정기관별시행계획, 시도별시행계획
     cond := fun w (x, c1, c2, e) => ((«중앙행정기관별시행계획» w c1) ∧ («시도별시행계획» w c2))
     --| 행위: 취합조정 (사건 e 에서 x 가 계획 y 를 취합ㆍ조정함), 기한12월31일 (x 는 매년 12월 31일)
-    act := fun w (x, c1, c2, e) => (∃ e : Entity, ((«취합조정» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c1 ∧ Sym.«대상» w e c2 ∧ («기한12월31일» w e))) }
+    act := fun w (x, c1, c2, e) => (∃ e : Entity, ((«취합조정» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c1 ∧ Sym.«대상» w e c2 ∧ («기한□» (.dayOfYear 12 31) w e))) }
 
 --| 소비자기본법 · L001589.A22.P4 · 규범 N4 (obligation)
 --| 시ㆍ도지사도 같은 주체로 취급: 원문 '및'의 복수 주체를 관계중앙행정기관(x) 로 축약
@@ -2637,7 +2627,7 @@ def A24.N4 : NormB (Entity) :=
     --| 조건: 위촉위원 (x 는 제3항에 따라 위촉된 위원)
     cond := fun w x => («위촉위원» w x)
     --| 행위: 임기3년 (x 의 임기는 3년)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 소비자기본법 · L001589.A24.P5 · 규범 N5 (declaration)
 def A24.N5 : NormB (Entity) :=
@@ -3506,7 +3496,7 @@ def A45.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 물품등 (x 는 물품등 (정의어)), 취약계층 (y 는 어린이·노약자·장애인·결혼이민자 등 안전취약계층에 속하는 자), 판매광고제공 (사업자 x 가 물품등 i 를 판매·광고 또는 제공함)
     cond := fun w (x, i, y, e) => ((«물품등» w i) ∧ («취약계층» w y) ∧ («판매광고제공» w x i) ∧ Sym.«대상» w e y)
     --| 행위: 예방조치취함 (사업자 x 가 사건 e 로 취약계층 대상 필요한 예방조치를 취함), 제19조조치 (사업자 x 가 물품등 i 에 대해 제19조제1항의 조치를 함)
-    act := fun w (x, i, y, e) => (∃ e : Entity, ((«예방조치취함» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («제19조조치» w x i)))
+    act := fun w (x, i, y, e) => (∃ e : Entity, ((«예방조치취함» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («□조치» (.ref "L001589.A19") w x i)))
     --| 대체 이행: 위해발생 (물품등 i 로 인해 y 에게 생명·신체·재산 위해가 발생함)
     alt := fun w (x, i, y, e) => ¬ («위해발생» w i y) }
 
@@ -3729,7 +3719,7 @@ def A51.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => True
     --| 행위: 소장1인 (x 는 소비자안전센터에 두는 소장 1인), 업무 (c 는 기관 x 가 수행하는 업무 항목)
-    act := fun w (x, i) => (∃ y : Entity, ((«소장1인» w y) ∧ («업무» w y x))) }
+    act := fun w (x, i) => (∃ y : Entity, ((«소장□» (.count 1 "인") w y) ∧ («업무» w y x))) }
 
 --| 소비자기본법 · L001589.A53.P1 · 규범 N1 (declaration)
 --| 병렬 1/2; 사업자단체 동일 구조
@@ -3883,7 +3873,7 @@ def A58.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 소비자분쟁신청 (x 는 피해구제 신청을 받은 사건(제55조 신청)), 원인규명필요 (x 는 피해의 원인규명 등에 상당한 시일이 요구되는 사건), 연장사건, 처리기간 (x 는 피해구제 처리기간)
     cond := fun w (x, i, a) => ((«소비자분쟁신청» w i) ∧ («원인규명필요» w i) ∧ («연장사건» w i) ∧ («처리기간» w a) ∧ Sym.«대상» w a i)
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i, a) => (∃ e : Entity, ((«연장» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ («기간» w a) ∧ («60일이내» w a))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«연장» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ («기간» w a) ∧ (Quantity.denotes w a (.bound .le (.period { days := 60 }))))) }
 
 --| 소비자기본법 · L001589.A58.P2 · 규범 N3 (obligation)
 --| 사유와 기한 명시를 내용 술어에 묶음
@@ -4067,7 +4057,7 @@ def A61.N8 : NormB (Entity × Entity) :=
     --| 조건: 구성원 (y 는 조정위원회 x 의 구성원)
     cond := fun w (x, y) => («구성원» w x y)
     --| 행위: 임기3년 (x 의 임기는 3년)
-    act := fun w (x, y) => («임기3년» w y) }
+    act := fun w (x, y) => («임기□» (.period { years := 3 }) w y) }
 
 --| 소비자기본법 · L001589.A61.P5 · 규범 N9 (permission)
 def A61.N9 : NormB (Entity) :=
@@ -4076,7 +4066,7 @@ def A61.N9 : NormB (Entity) :=
     --| 주체: 위원 (x 는 정책위원회의 위원)
     subject := fun w y => («위원» w y)
     --| 조건: 임기3년 (x 의 임기는 3년)
-    cond := fun w y => («임기3년» w y)
+    cond := fun w y => («임기□» (.period { years := 3 }) w y)
     --| 행위: 연임가능 (x 는 연임할 수 있는 위원)
     act := fun w y => («연임가능» w y) }
 
@@ -4473,7 +4463,7 @@ def A68_2.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 선임 (x 가 y(대표당사자)를 선임한다), 대표당사자 (x 는 대표당사자이다)
-    act := fun w (x, y) => (∃ z : Entity, ((«선임» w x y) ∧ («대표당사자» w y) ∧ («수량3명이하» w z))) }
+    act := fun w (x, y) => (∃ z : Entity, ((«선임» w x y) ∧ («대표당사자» w y) ∧ («수량□» (.bound .le (.count 3 "명")) w z))) }
 
 --| 소비자기본법 · L001589.A68_2.P2 · 규범 N2 (permission)
 --| 제1항 참조 해소
@@ -4663,7 +4653,7 @@ def A71.N2 : NormB (Entity × Entity) :=
     --| 주체: 외국사업자 (x 는 외국사업자)
     subject := fun w (x, y) => («외국사업자» w x)
     --| 조건: -
-    cond := fun w (x, y) => («제1항적용» w x)
+    cond := fun w (x, y) => («□적용» (.ref "L001589.A71.P1") w x)
     --| 행위: 정하다 (원장 x 가 소송지원 관련 사항 p 를 정함), 대한민국내 (x 는 대한민국에 있는 y), 주된사무소 (x 는 사업자 y 의 주된 사무소 또는 영업소), 주된업무담당자 (x 는 사업자 y 의 주된 업무담당자)
     act := fun w (x, y) => ((«정하다/1» w y) ∧ Sym.«대상» w y x ∧ (∃ z : Entity, ((«대한민국내» w z x) ∧ ((«주된사무소» w z x) ∨ («주된업무담당자» w z x))))) }
 
@@ -5010,7 +5000,7 @@ def A82.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 청문실시 (e 는 청문을 실시하는 사건)
     act := fun w (x, a, e) => (∃ c : Entity, (∃ e : Entity, ((«청문실시» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)))
     --| 면제: 제50조1항단서 (x 에 관한 조치가 제50조제1항 단서의 경우에 해당)
-    exempt := fun w (x, a, e) => (∃ c : Entity, («제50조1항단서» w c)) }
+    exempt := fun w (x, a, e) => (∃ c : Entity, («□단서» (.ref "L001589.A50.P1") w c)) }
 
 --| 소비자기본법 · L001589.A83.P1 · 규범 N1 (permission)
 --| 대통령령이 정하는 바에 따름 (위임 방식은 하위법령 위임)

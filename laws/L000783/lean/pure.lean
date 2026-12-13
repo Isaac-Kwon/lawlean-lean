@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000783
 open Lawlean Lawlean.Sym
 
-opaque T100bunui10 : World → Entity → Prop
-opaque T100bunui80inae : World → Entity → Prop
 opaque Gwangyeoksi : World → Entity → Prop
 opaque Gyohwasaeopsayong3 : World → Entity → Entity → Entity → Prop
 opaque Do : World → Entity → Prop
@@ -261,13 +259,13 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e, y) => (Hyanggyojaedan w x)
     cond := fun w (x, e, y) => ((Yeonsuipchongaek w y x) ∧ True)
-    act := fun w (x, e, y) => (∃ e2 : Entity, ((Seonggyungwannapbu3 w e2 x y) ∧ (∃ auto1 : Entity, ((T100bunui10 w auto1) ∧ (Suryang w y auto1))))) }
+    act := fun w (x, e, y) => (∃ e2 : Entity, ((Seonggyungwannapbu3 w e2 x y) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.ratio (mkRat 10 100))) ∧ (Suryang w y auto1))))) }
 
 def A6.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L000783.A6.P3"
     kind := .obligation
     subject := fun w (x, e, y) => (Hyanggyojaedan w x)
-    cond := fun w (x, e, y) => ((Sunsuip w y) ∧ (∃ auto2 : Entity, ((T100bunui80inae w auto2) ∧ (Suryang w y auto2))) ∧ True)
+    cond := fun w (x, e, y) => ((Sunsuip w y) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.bound .le (.ratio (mkRat 80 100)))) ∧ (Suryang w y auto2))) ∧ True)
     act := fun w (x, e, y) => (∃ e2 : Entity, (Gyohwasaeopsayong3 w e2 x y)) }
 
 def A8.N1 : NormB (Entity × Entity × Entity) :=
@@ -326,6 +324,7 @@ def A12 : SanctionB :=
     subject := fun w x => True
     trigger := fun w x => (∃ i : Entity, ((Wiban w x i) ∨ (∃ k : Entity, (Heogabateum w x k))))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 end Lawlean.Sym.L000783

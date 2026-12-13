@@ -1,0 +1,443 @@
+{
+ "counts": {
+  "ordinal": 4,
+  "typed": 21,
+  "typed_age": 1,
+  "typed_denotes": 6,
+  "typed_generic": 13,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "5년이상",
+   "owner": "def:배우자였던자",
+   "src": "L001717.A49.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A8.N2",
+   "src": "L001717.A8.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제17조사업",
+   "owner": "A20.N3",
+   "src": "L001717.A20.P3",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001717.A17"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6개월이상",
+   "owner": "A26.N5",
+   "src": "L001717.A26.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제43조해당",
+   "owner": "A34.N1",
+   "src": "L001717.A34.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001717.A43"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "1월부터12월까지",
+   "owner": "A35.N2",
+   "reason": "digits not understood: '1'",
+   "src": "L001717.A35.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10년이상",
+   "owner": "A41.N5",
+   "src": "L001717.A41.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10년이상",
+   "owner": "A41.N6",
+   "src": "L001717.A41.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자행위사유",
+   "owner": "A42.N1",
+   "src": "L001717.A42.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A42.N1",
+   "src": "L001717.A42.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자특수유형",
+   "owner": "A42.N1",
+   "src": "L001717.A42.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자배상수령",
+   "owner": "A42.N2",
+   "src": "L001717.A42.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재직기간1년당",
+   "owner": "A43.N4",
+   "src": "L001717.A43.P4",
+   "status": "typed",
+   "stem": "재직기간□당",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "65세도달",
+   "owner": "A45.N1",
+   "src": "L001717.A45.P1",
+   "status": "typed",
+   "stem": "□도달",
+   "values": [
+    {
+     "t": "age",
+     "years": 65
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "선청구1회",
+   "owner": "A48.N5",
+   "src": "L001717.A48.P3",
+   "status": "typed",
+   "stem": "선청구□",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재직기간10년이상",
+   "owner": "A54.N2",
+   "src": "L001717.A54.P2",
+   "status": "typed",
+   "stem": "재직기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재직기간10년이상",
+   "owner": "A54.N4",
+   "src": "L001717.A54.P4",
+   "status": "typed",
+   "stem": "재직기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연령19세도달",
+   "owner": "A57.N1",
+   "src": "L001717.A57.P1",
+   "status": "typed",
+   "stem": "연령□도달",
+   "values": [
+    {
+     "t": "age",
+     "years": 19
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재직10년미만",
+   "owner": "A58.N1",
+   "src": "L001717.A58.P1",
+   "status": "typed",
+   "stem": "재직□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "1년이상",
+   "owner": "A62.N1",
+   "src": "L001717.A62.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "기간5년마다",
+   "owner": "A66.N2",
+   "src": "L001717.A66.P1",
+   "status": "typed",
+   "stem": "기간□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "3일이내",
+   "owner": "A68.N1",
+   "src": "L001717.A68",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "15명이상20명이하",
+   "owner": "A79.N2",
+   "src": "L001717.A79.P2",
+   "status": "typed",
+   "stem": "□□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 15,
+      "t": "count",
+      "unit": "명"
+     }
+    },
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 20,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "시효기간5년",
+   "owner": "A88.N1",
+   "src": "L001717.A88.P1",
+   "status": "typed",
+   "stem": "시효기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "시효기간5년",
+   "owner": "A88.N2",
+   "src": "L001717.A88.P2",
+   "status": "typed",
+   "stem": "시효기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "시효기간5년",
+   "owner": "A88.N3",
+   "src": "L001717.A88.P3",
+   "status": "typed",
+   "stem": "시효기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  }
+ ]
+}

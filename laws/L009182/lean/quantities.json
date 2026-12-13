@@ -1,0 +1,95 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 100000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 10
+      }
+     }
+    ]
+   ],
+   "id": "A28.P1",
+   "model_won": [
+    100000000
+   ],
+   "rule_won": [
+    100000000
+   ],
+   "src": "L009182.A28.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4항기관",
+   "owner": "A9.N4",
+   "src": "L009182.A9.P4",
+   "status": "typed",
+   "stem": "□기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009182.A9.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항에따른명령",
+   "owner": "A10.N2",
+   "src": "L009182.A10.P2",
+   "status": "typed",
+   "stem": "□에따른명령",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009182.A10.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제12조위반",
+   "owner": "A28.P1",
+   "src": "L009182.A28.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009182.A12"
+    }
+   ]
+  }
+ ]
+}

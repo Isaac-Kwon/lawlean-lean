@@ -1,0 +1,91 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항부터",
+   "owner": "A10.N9",
+   "src": "L014474.A10.P6",
+   "status": "typed",
+   "stem": "□부터",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014474.A10.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제10조위반사항",
+   "owner": "A14.N5",
+   "src": "L014474.A14.P3.I1",
+   "status": "typed",
+   "stem": "□위반사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014474.A10"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제10조위반사항",
+   "owner": "A14.N6",
+   "src": "L014474.A14.P3.I2",
+   "status": "typed",
+   "stem": "□위반사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014474.A10"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3항제2호에따라조사",
+   "owner": "A14.N8",
+   "src": "L014474.A14.P5",
+   "status": "typed",
+   "stem": "□에따라조사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014474.A14.P3.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "위반행위19",
+   "owner": "A21.N1",
+   "src": "L014474.A21",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "위반행위19",
+   "owner": "A21.N1",
+   "src": "L014474.A21",
+   "status": "index"
+  }
+ ]
+}

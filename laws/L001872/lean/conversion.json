@@ -5,38 +5,6 @@
    "term": "<<100분의60>>"
   },
   {
-   "ident": "T14ilinae",
-   "term": "<<14일이내>>"
-  },
-  {
-   "ident": "T15semiman18semiman",
-   "term": "<<15세미만18세미만>>"
-  },
-  {
-   "ident": "T15seisang18semimaninsaramgeunrosigan",
-   "term": "<<15세이상18세미만인사람근로시간>>"
-  },
-  {
-   "ident": "T18semiman",
-   "term": "<<18세미만>>"
-  },
-  {
-   "ident": "T18semimanja",
-   "term": "<<18세미만자>>"
-  },
-  {
-   "ident": "T1gaewol",
-   "term": "<<1개월>>"
-  },
-  {
-   "ident": "T1il1siganyeonjang",
-   "term": "<<1일1시간연장>>"
-  },
-  {
-   "ident": "T1il7sigan",
-   "term": "<<1일7시간>>"
-  },
-  {
    "ident": "T1ilsigan",
    "term": "<<1일시간>>"
   },
@@ -53,32 +21,80 @@
    "term": "<<1주시간>>"
   },
   {
-   "ident": "T1hoegamaekhando",
-   "term": "<<1회감액한도>>"
-  },
-  {
-   "ident": "T30il",
-   "term": "<<30일>>"
-  },
-  {
-   "ident": "T30ilbun",
-   "term": "<<30일분>>"
-  },
-  {
-   "ident": "T3gaewolbunimgeumisangchebul",
-   "term": "<<3개월분임금이상체불>>"
-  },
-  {
-   "ident": "T3nyeoninae",
-   "term": "<<3년이내>>"
-  },
-  {
    "ident": "T4jupyeonggyunsojeonggeunro15miman",
    "term": "<<4주평균소정근로15미만>>"
   },
   {
    "ident": "Delegatedchulgukjeolcha",
    "term": "<<delegated출국절차>>"
+  },
+  {
+   "ident": "QQ",
+   "term": "<<□□>>"
+  },
+  {
+   "ident": "QQYeonjang",
+   "term": "<<□□연장>>"
+  },
+  {
+   "ident": "QQInsaramgeunrosigan",
+   "term": "<<□□인사람근로시간>>"
+  },
+  {
+   "ident": "QGamaekhando",
+   "term": "<<□감액한도>>"
+  },
+  {
+   "ident": "QMihaengsa",
+   "term": "<<□미행사>>"
+  },
+  {
+   "ident": "QBosangdaesang",
+   "term": "<<□보상대상>>"
+  },
+  {
+   "ident": "QButeoQJeokyong",
+   "term": "<<□부터□적용>>"
+  },
+  {
+   "ident": "QBun",
+   "term": "<<□분>>"
+  },
+  {
+   "ident": "QBunimgeumisangchebul",
+   "term": "<<□분임금이상체불>>"
+  },
+  {
+   "ident": "QEttareunju",
+   "term": "<<□에따른주>>"
+  },
+  {
+   "ident": "QYeonjang",
+   "term": "<<□연장>>"
+  },
+  {
+   "ident": "QYoyang",
+   "term": "<<□요양>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QJa",
+   "term": "<<□자>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QTongji",
+   "term": "<<□통지>>"
+  },
+  {
+   "ident": "QHapui",
+   "term": "<<□합의>>"
   },
   {
    "ident": "Gasasayongin",
@@ -225,8 +241,8 @@
    "term": "<<경영악화방지>>"
   },
   {
-   "ident": "Gyesokgeunro3gaewolmiman",
-   "term": "<<계속근로3개월미만>>"
+   "ident": "GyesokgeunroQ",
+   "term": "<<계속근로□>>"
   },
   {
    "ident": "Gyeyak",
@@ -481,12 +497,8 @@
    "term": "<<근로시간/2>>"
   },
   {
-   "ident": "Geunrosigan4sigan",
-   "term": "<<근로시간4시간>>"
-  },
-  {
-   "ident": "Geunrosigan8sigan",
-   "term": "<<근로시간8시간>>"
+   "ident": "GeunrosiganQ",
+   "term": "<<근로시간□>>"
   },
   {
    "ident": "Geunrosiganettareunimgeum",
@@ -509,8 +521,8 @@
    "term": "<<근로시킴/3>>"
   },
   {
-   "ident": "Geunroilgaesi2jujeon",
-   "term": "<<근로일개시2주전>>"
+   "ident": "GeunroilgaesiQJeon",
+   "term": "<<근로일개시□전>>"
   },
   {
    "ident": "Geunroilbyeolsiganbyeongyeong",
@@ -633,8 +645,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan30ilinae",
-   "term": "<<기간30일이내>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigannae",
@@ -757,8 +769,8 @@
    "term": "<<내용>>"
   },
   {
-   "ident": "Nyeon150siganchogwa",
-   "term": "<<년150시간초과>>"
+   "ident": "NyeonQ",
+   "term": "<<년□>>"
   },
   {
    "ident": "Nodonggamdokgwan",
@@ -1129,8 +1141,8 @@
    "term": "<<미성년자>>"
   },
   {
-   "ident": "Miseongnyeonja18semiman",
-   "term": "<<미성년자18세미만>>"
+   "ident": "MiseongnyeonjaQ",
+   "term": "<<미성년자□>>"
   },
   {
    "ident": "Miihaengsasil",
@@ -1261,8 +1273,8 @@
    "term": "<<보존>>"
   },
   {
-   "ident": "Bojongigan3nyeon",
-   "term": "<<보존기간3년>>"
+   "ident": "BojongiganQ",
+   "term": "<<보존기간□>>"
   },
   {
    "ident": "Boheomja",
@@ -1313,8 +1325,8 @@
    "term": "<<부정취직인허증발급>>"
   },
   {
-   "ident": "Bunhalgigan1nyeon",
-   "term": "<<분할기간1년>>"
+   "ident": "BunhalgiganQ",
+   "term": "<<분할기간□>>"
   },
   {
    "ident": "Bunhalbosang",
@@ -1489,12 +1501,12 @@
    "term": "<<산출금액>>"
   },
   {
-   "ident": "Sanhu1nyeongyeonggwa",
-   "term": "<<산후1년경과>>"
+   "ident": "SanhuQGyeonggwa",
+   "term": "<<산후□경과>>"
   },
   {
-   "ident": "Sanhu1nyeonmigyeonggwayeoseong",
-   "term": "<<산후1년미경과여성>>"
+   "ident": "SanhuQMigyeonggwayeoseong",
+   "term": "<<산후□미경과여성>>"
   },
   {
    "ident": "Sanggye",
@@ -1521,16 +1533,12 @@
    "term": "<<상습체불사업주>>"
   },
   {
-   "ident": "Sangsi10myeongisanggeunrojasayong",
-   "term": "<<상시10명이상근로자사용>>"
+   "ident": "SangsiQ",
+   "term": "<<상시□>>"
   },
   {
-   "ident": "Sangsi30myeongmiman",
-   "term": "<<상시30명미만>>"
-  },
-  {
-   "ident": "Sangsi4myeongiha",
-   "term": "<<상시4명이하>>"
+   "ident": "SangsiQGeunrojasayong",
+   "term": "<<상시□근로자사용>>"
   },
   {
    "ident": "Sangwisugeupin",
@@ -1829,8 +1837,8 @@
    "term": "<<여성>>"
   },
   {
-   "ident": "Yeoseong18seisang",
-   "term": "<<여성18세이상>>"
+   "ident": "YeoseongQ",
+   "term": "<<여성□>>"
   },
   {
    "ident": "Yeoseonggeunroja",
@@ -1853,8 +1861,8 @@
    "term": "<<연소근로자>>"
   },
   {
-   "ident": "Yeonsokhyusik11sigan",
-   "term": "<<연속휴식11시간>>"
+   "ident": "YeonsokhyusikQ",
+   "term": "<<연속휴식□>>"
   },
   {
    "ident": "Yeonsokhyusikbuyeo",
@@ -1941,8 +1949,8 @@
    "term": "<<요양비부담>>"
   },
   {
-   "ident": "Yoyangsijakhu2nyeongyeonggwa",
-   "term": "<<요양시작후2년경과>>"
+   "ident": "YoyangsijakhuQGyeonggwa",
+   "term": "<<요양시작후□경과>>"
   },
   {
    "ident": "Yoyangjunggeunroja",
@@ -2197,8 +2205,8 @@
    "term": "<<일용근로자명부예외>>"
   },
   {
-   "ident": "Ilil2siganchogwa",
-   "term": "<<일일2시간초과>>"
+   "ident": "IlilQ",
+   "term": "<<일일□>>"
   },
   {
    "ident": "Iljeongaek",
@@ -2589,66 +2597,6 @@
    "term": "<<정함/1>>"
   },
   {
-   "ident": "Je111jowiban",
-   "term": "<<제111조위반>>"
-  },
-  {
-   "ident": "Je111jowiban1",
-   "term": "<<제111조위반/1>>"
-  },
-  {
-   "ident": "Je1hanggyujeong",
-   "term": "<<제1항규정>>"
-  },
-  {
-   "ident": "Je1hangbuteoje5hangjeokyong",
-   "term": "<<제1항부터제5항적용>>"
-  },
-  {
-   "ident": "Je1hangjeokyong",
-   "term": "<<제1항적용>>"
-  },
-  {
-   "ident": "Je1hangje3hoettareunju",
-   "term": "<<제1항제3호에따른주>>"
-  },
-  {
-   "ident": "Je1hangtongji",
-   "term": "<<제1항통지>>"
-  },
-  {
-   "ident": "Je3hangjeokyong",
-   "term": "<<제3항적용>>"
-  },
-  {
-   "ident": "Je3hanghapui",
-   "term": "<<제3항합의>>"
-  },
-  {
-   "ident": "Je4hangyeonjang",
-   "term": "<<제4항연장>>"
-  },
-  {
-   "ident": "Je55jo",
-   "term": "<<제55조>>"
-  },
-  {
-   "ident": "Je56joje1hangjeokyong",
-   "term": "<<제56조제1항적용>>"
-  },
-  {
-   "ident": "Je60jo",
-   "term": "<<제60조>>"
-  },
-  {
-   "ident": "Je78jobosangdaesang",
-   "term": "<<제78조보상대상>>"
-  },
-  {
-   "ident": "Je78joyoyang",
-   "term": "<<제78조요양>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -2729,8 +2677,8 @@
    "term": "<<종사시킴/4>>"
   },
   {
-   "ident": "Ju6siganchogwa",
-   "term": "<<주6시간초과>>"
+   "ident": "JuQ",
+   "term": "<<주□>>"
   },
   {
    "ident": "Junyong",
@@ -3045,8 +2993,8 @@
    "term": "<<체불총액>>"
   },
   {
-   "ident": "Chebulchongaek3cheonmanisang",
-   "term": "<<체불총액3천만이상>>"
+   "ident": "ChebulchongaekQ",
+   "term": "<<체불총액□>>"
   },
   {
    "ident": "Chebulhoetsu5isang",
@@ -3081,8 +3029,8 @@
    "term": "<<최저기준>>"
   },
   {
-   "ident": "Choejong3gaewolimgeum",
-   "term": "<<최종3개월임금>>"
+   "ident": "ChoejongQImgeum",
+   "term": "<<최종□임금>>"
   },
   {
    "ident": "Choehawigeonseolsaeopja",
@@ -3149,8 +3097,8 @@
    "term": "<<취업방해목적>>"
   },
   {
-   "ident": "Chwieophu3gaewolmiman",
-   "term": "<<취업후3개월미만>>"
+   "ident": "ChwieophuQ",
+   "term": "<<취업후□>>"
   },
   {
    "ident": "Chwijikinheojeungsoji",
@@ -3297,16 +3245,16 @@
    "term": "<<특정근로일대체>>"
   },
   {
-   "ident": "Teukjeongil12siganhando",
-   "term": "<<특정일12시간한도>>"
+   "ident": "TeukjeongilQHando",
+   "term": "<<특정일□한도>>"
   },
   {
    "ident": "Teukjeongilgeunrohando",
    "term": "<<특정일근로한도>>"
   },
   {
-   "ident": "Teukjeongju52siganhando",
-   "term": "<<특정주52시간한도>>"
+   "ident": "TeukjeongjuQHando",
+   "term": "<<특정주□한도>>"
   },
   {
    "ident": "Teukjeongjugeunrohando",
@@ -3333,8 +3281,8 @@
    "term": "<<평균임금70이상>>"
   },
   {
-   "ident": "Pyeonggyunimgeum90ilbun",
-   "term": "<<평균임금90일분>>"
+   "ident": "PyeonggyunimgeumQBun",
+   "term": "<<평균임금□분>>"
   },
   {
    "ident": "Pyeonggyunimgeumsanjeong",

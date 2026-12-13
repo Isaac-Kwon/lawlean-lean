@@ -1,0 +1,351 @@
+{
+ "counts": {
+  "ceilings_agree": 4,
+  "ordinal": 11,
+  "typed": 6,
+  "typed_generic": 6,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A27.I1",
+   "model_won": [
+    50000000
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L000317.A27.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A27.I2",
+   "model_won": [
+    50000000
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L000317.A27.I2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A27.I3",
+   "model_won": [
+    50000000
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L000317.A27.I3",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A27.I4",
+   "model_won": [
+    50000000
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L000317.A27.I4",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "1종화학물질제조자",
+   "owner": "A5.N1",
+   "src": "L000317.A5.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1종화학물질",
+   "owner": "A5.N1",
+   "src": "L000317.A5.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항적용배제",
+   "owner": "A8.N1",
+   "src": "L000317.A8.P1",
+   "status": "typed",
+   "stem": "□적용배제",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000317.A8.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항적용배제",
+   "owner": "A8.N1",
+   "src": "L000317.A8.P1",
+   "status": "typed",
+   "stem": "□적용배제",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000317.A8.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항적용배제",
+   "owner": "A8.N2",
+   "src": "L000317.A8.P2",
+   "status": "typed",
+   "stem": "□적용배제",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000317.A8.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "정지기간3개월이내",
+   "owner": "A8_2.N1",
+   "src": "L000317.A8_2.P1",
+   "status": "typed",
+   "stem": "정지기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1종화학물질",
+   "owner": "A9.N1",
+   "src": "L000317.A9.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1종화학물질",
+   "owner": "A12.N1",
+   "src": "L000317.A12.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "인수40일전",
+   "owner": "A12.N3",
+   "src": "L000317.A12.P2",
+   "status": "typed",
+   "stem": "인수□전",
+   "values": [
+    {
+     "days": 40,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1종화학물질",
+   "owner": "A12.N4",
+   "src": "L000317.A12.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "제1종화학물질",
+   "owner": "A12.N4",
+   "src": "L000317.A12.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "인수40일전",
+   "owner": "A12.N4",
+   "src": "L000317.A12.P2",
+   "status": "typed",
+   "stem": "인수□전",
+   "values": [
+    {
+     "days": 40,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "2종화학물질",
+   "owner": "A12.N7",
+   "src": "L000317.A12.P5",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "2종화학물질",
+   "owner": "A12.N7",
+   "src": "L000317.A12.P5",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1항2항신고수리",
+   "owner": "A13.N3",
+   "reason": "digits not understood: '2'",
+   "src": "L000317.A13.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1종화학물질",
+   "owner": "A19.N1",
+   "src": "L000317.A19",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1종화학물질",
+   "owner": "A26.N2",
+   "src": "L000317.A26.P1.I2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1종화학물질",
+   "owner": "A27.I2",
+   "src": "L000317.A27.I2",
+   "status": "ordinal"
+  }
+ ]
+}

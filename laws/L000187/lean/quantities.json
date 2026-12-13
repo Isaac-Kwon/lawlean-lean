@@ -1,0 +1,243 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "ceilings_differ": 1,
+  "typed": 7,
+  "typed_denotes": 4,
+  "typed_generic": 3,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 100000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 10
+      }
+     }
+    ]
+   ],
+   "id": "A86.P1",
+   "model_won": [
+    1000000000
+   ],
+   "rule_won": [
+    100000000
+   ],
+   "src": "L000187.A86.P1",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A86.P5",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L000187.A86.P5",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A88.I1",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L000187.A88.I1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제34조수혜자",
+   "owner": "A43.N1",
+   "src": "L000187.A43.P1",
+   "status": "typed",
+   "stem": "□수혜자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000187.A34"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제34조수혜자",
+   "owner": "A43.N2",
+   "src": "L000187.A43.P1",
+   "status": "typed",
+   "stem": "□수혜자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000187.A34"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6개월",
+   "owner": "A60_5.N2",
+   "src": "L000187.A60_5.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "사회복지사업법제23조1항",
+   "owner": "A64.N2",
+   "src": "L000187.A64.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000202.A23.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "6개월이내",
+   "owner": "A69.N4",
+   "src": "L000187.A69.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "영업정지처분횟수3회이상",
+   "owner": "A70.N1",
+   "src": "L000187.A70.P1",
+   "status": "typed",
+   "stem": "영업정지처분횟수□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 3,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "6개월이내",
+   "owner": "A77.N1",
+   "src": "L000187.A77",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "불이익조치2호이상7호이하",
+   "owner": "A86_2.N3",
+   "reason": "digits not understood: '2호이상7'",
+   "src": "L000187.A86_2.P2",
+   "status": "unparsed"
+  }
+ ]
+}

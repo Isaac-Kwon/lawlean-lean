@@ -52,6 +52,9 @@ opaque «특별변호인/1» : World → Entity → Prop
 opaque «판결확정/1» : World → Entity → Prop
 opaque «필요인정» : World → Entity → Prop
 
+opaque «□부터□까지의위원» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
@@ -128,8 +131,6 @@ opaque «직무대리지정» : World → Entity → Entity → Prop
 
 opaque «직무대리지명» : World → Entity → Entity → Prop
 
-opaque «제2항제3호부터제5호까지의위원» : World → Entity → Entity → Prop
-
 opaque «공무원» : World → Entity → Prop
 
 opaque «간사» : World → Entity → Prop
@@ -191,8 +192,6 @@ opaque «징계등청구» : World → Entity → Entity → Prop
 opaque «판결무효취소» : World → Entity → Entity → Prop
 
 opaque «판결사유» : World → Entity → Entity → Prop
-
-opaque «제3호사유» : World → Entity → Prop
 
 opaque «감봉견책처분» : World → Entity → Prop
 
@@ -505,7 +504,7 @@ def A5.N4 : NormB (Entity × Entity) :=
     --| 주체: 위원 (y 는 위원회 x 의 위원)
     subject := fun w (x, y) => («위원» w x y)
     --| 조건: 제2항제3호부터제5호까지의위원 (사건 p 의 위원 x 는 제2항제3호부터 제5호까지의 위원이다)
-    cond := fun w (x, y) => (∃ p : Entity, («제2항제3호부터제5호까지의위원» w x p))
+    cond := fun w (x, y) => (∃ p : Entity, («□부터□까지의위원» (.ref "L001281.A5.P2.I3") (.ref "L001281.A5.P2.I5") w x p))
     --| 행위: 임기 (사건 e 는 위원 x 의 임기 (1년)), 연임가능 (위원 x 는 임기를 y 차례 연임할 수 있다 (두 차례 한도))
     act := fun w (x, y) => (∃ e : Entity, ((«임기» w e x) ∧ (∃ auto1 : Entity, ((«수2» w auto1) ∧ («연임가능» w x auto1)))))
     --| 면제: 임기만료 (x 의 임기가 끝났다), 후임자위촉 (x 의 후임자 y 가 위촉되었다)
@@ -683,7 +682,7 @@ def A7_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 징계등청구 (x 가 사건 e 로 징계등을 청구한다)
     act := fun w (x, j, e) => (∃ e : Entity, ((«징계등청구/1» w e) ∧ Sym.«행위자» w e x))
     --| 면제: 감봉견책처분 (j 는 감봉 또는 견책 처분에 대한 판결), 판결사유 (판결 j 는 사유 i 에 의한 것이다), 제3호사유 (i 는 징계양정 및 징계부가금이 과다한 사유 (제3호)), 재량청구면제 (징계등을 청구하지 아니할 수 있는 단서 상황 (재량))
-    exempt := fun w (x, j, e) => ((«감봉견책처분» w j) ∧ (∃ i : Entity, ((«판결사유» w j i) ∧ («제3호사유» w i) ∧ («재량청구면제» w j)))) }
+    exempt := fun w (x, j, e) => ((«감봉견책처분» w j) ∧ (∃ i : Entity, ((«판결사유» w j i) ∧ («□사유» (.ref "L001281.A7_3.P1.I3") w i) ∧ («재량청구면제» w j)))) }
 
 --| 검사징계법 · L001281.A7_3.P2 · 규범 N2 (obligation)
 --| 제1항에 따른 청구에 한함; 3개월 이내 기한은 timely 로 표시

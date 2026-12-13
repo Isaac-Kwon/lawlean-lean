@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013736
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «거짓부정지정/1» : World → Entity → Prop
 opaque «관보공고/1» : World → Entity → Prop
@@ -59,6 +58,11 @@ opaque «취소후기간/1» : World → Entity → Prop
 opaque «통보» : World → Entity → Prop
 opaque «확립» : World → Entity → Prop
 
+opaque «□사유발생» : Quantity.Value → World → Entity → Entity → Prop
+opaque «실형확정후□미경과» : Quantity.Value → World → Entity → Prop
+
+opaque «제3호사망» : World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «제도» : World → Entity → Prop
@@ -106,8 +110,6 @@ opaque «집행유예» : World → Entity → Prop
 opaque «집행» : World → Entity → Prop
 
 opaque «파산미복권» : World → Entity → Prop
-
-opaque «실형확정후2년미경과» : World → Entity → Prop
 
 opaque «집행유예중» : World → Entity → Prop
 
@@ -228,10 +230,6 @@ opaque «사망» : World → Entity → Prop
 opaque «등록취소사유» : World → Entity → Entity → Prop
 
 opaque «등록반납» : World → Entity → Entity → Prop
-
-opaque «제3호사망» : World → Entity → Prop
-
-opaque «2년이내» : World → Entity → Prop
 
 opaque «등록증» : World → Entity → Prop
 
@@ -527,8 +525,6 @@ opaque «파산» : World → Entity → Prop
 
 opaque «법원명령판결» : World → Entity → Prop
 
-opaque «제1항사유발생» : World → Entity → Entity → Prop
-
 opaque «통보사실» : World → Entity → Entity → Prop
 
 opaque «정관변경사항» : World → Entity → Entity → Prop
@@ -629,7 +625,7 @@ opaque «벌금형부과» : World → Entity → Entity → Prop
 
 --| 경영지도사 및 기술지도사에 관한 법률 · L013736.A4 · 정의 «결격자»
 def «결격자» : World → Entity → Prop :=
-  fun w x => ((«피성년후견인» w x) ∨ («파산미복권» w x) ∨ («실형확정후2년미경과» w x) ∨ («집행유예중» w x))
+  fun w x => ((«피성년후견인» w x) ∨ («파산미복권» w x) ∨ («실형확정후□미경과» (.period { years := 2 }) w x) ∨ («집행유예중» w x))
 
 --| 경영지도사 및 기술지도사에 관한 법률 · L013736.A4.I1 · 정의 «피성년후견인결격»
 def «피성년후견인결격» : World → Entity → Prop :=
@@ -833,7 +829,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 처분 (x 는 등록취소 또는 업무정지 처분 행위)
     cond := fun w (x, y, e) => ((«처분» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 응시자격정지 (사건 e 는 사람 y 에 대한 지도사자격시험 응시자격 정지), 정지기간 (사건 e 의 정지 기간 (처분일로부터 5년))
-    act := fun w (x, y, e) => (∃ f : Entity, ((«응시자격정지/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ (∃ auto6 : Entity, ((«5년» w auto6) ∧ («정지기간» w f auto6))))) }
+    act := fun w (x, y, e) => (∃ f : Entity, ((«응시자격정지/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 5 })) ∧ («정지기간» w f auto6))))) }
 
 --| 경영지도사 및 기술지도사에 관한 법률 · L013736.A9.P1 · 규범 N1 (obligation)
 --| 전체 조건 집합은 OR 로 묶음; 세 호 중 하나라도 해당하면 거부; 등록신청 사건 변수 e 를 행위 밖 조건으로 끌어올림 — 재검토 필요
@@ -869,7 +865,7 @@ def A10.N1 : NormB (Entity × Entity) :=
     --| 조건: 등록지도사 (x 는 제8조제1항에 따라 등록을 한 지도사), 등록취소사유 (x 에 대해 y 가 제10조제1항 각 호의 사유 중 하나에 해당한다)
     cond := fun w (x, i) => ((«등록지도사» w i) ∧ (∃ a : Entity, («등록취소사유» w i a)))
     --| 행위: 등록취소 (x 가 제10조에 따라 y 의 등록을 취소당한 사건), 업무정지 (x 가 y 에게 기간 c 의 업무 전부 또는 일부 정지를 명할 수 있다), 2년이내 (x 는 2년 이내의 기간이다)
-    act := fun w (x, i) => (∃ e : Entity, ((«등록취소/3» w e x i) ∨ (∃ e b : Entity, ((«업무정지/4» w e x i b) ∧ («2년이내» w b))))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«등록취소/3» w e x i) ∨ (∃ e b : Entity, ((«업무정지/4» w e x i b) ∧ (Quantity.denotes w b (.bound .le (.period { years := 2 }))))))) }
 
 --| 경영지도사 및 기술지도사에 관한 법률 · L013736.A10.P2 · 규범 N2 (obligation)
 --| 제3호(사망) 경우 반납 면제. 등록취소된 지도사 x 가 행위자이므로 x 를 vars 에 묶음
@@ -1314,7 +1310,7 @@ def A34.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 지도법인 (x 는 경영기술지도법인(지도법인))
     subject := fun w (x, c, e, m) => («지도법인» w x)
     --| 조건: 지도법인 (x 는 경영기술지도법인(지도법인)), 제1항사유발생 (c 는 제34조제1항 각 호(제4호 제외)의 사유 중 하나로서 x 에게 발생한 사유이다), 등록취소 (x 가 제10조에 따라 y 의 등록을 취소당한 사건)
-    cond := fun w (x, c, e, m) => ((«지도법인» w x) ∧ («제1항사유발생» w c x) ∧ ¬ («등록취소/1» w c))
+    cond := fun w (x, c, e, m) => ((«지도법인» w x) ∧ («□사유발생» (.ref "L013736.A34.P1") w c x) ∧ ¬ («등록취소/1» w c))
     --| 행위: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     act := fun w (x, c, e, m) => (∃ e m : Entity, ((«통보» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e m ∧ («중소벤처기업부장관» w m) ∧ Sym.«내용» w e c)) }
 

@@ -439,8 +439,6 @@ opaque «민간투자촉진제도개선» : World → Entity → Prop
 
 opaque «기타필요사항» : World → Entity → Prop
 
-opaque «제1항시책» : World → Entity → Entity → Prop
-
 opaque «기업» : World → Entity → Prop
 
 opaque «사회문제해결» : World → Entity → Entity → Prop

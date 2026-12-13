@@ -12,7 +12,6 @@ opaque «강원특별자치도» : World → Entity → Prop
 opaque «개최지» : World → Entity → Entity → Prop
 opaque «거래당사자» : World → Entity → Entity → Prop
 opaque «검사의뢰/1» : World → Entity → Prop
-opaque «경과기간10년/1» : World → Entity → Prop
 opaque «경기장사업/1» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
 opaque «고용/2» : World → Entity → Entity → Prop
@@ -28,7 +27,6 @@ opaque «국가또는지방자치단체» : World → Entity → Prop
 opaque «국가발전기여목적» : World → Entity → Entity → Prop
 opaque «국제회의산업육성지원목적» : World → Entity → Prop
 opaque «규제완화규정» : World → Entity → Entity → Prop
-opaque «기간30일이내» : World → Entity → Entity → Prop
 opaque «기념우표발행/1» : World → Entity → Prop
 opaque «기념화폐발행요청/1» : World → Entity → Prop
 opaque «기념화폐인수/1» : World → Entity → Prop
@@ -37,7 +35,6 @@ opaque «기부금품접수/1» : World → Entity → Prop
 opaque «기한내2018/1» : World → Entity → Prop
 opaque «남북합의/1» : World → Entity → Prop
 opaque «남북협의/1» : World → Entity → Prop
-opaque «다음연도3월말까지» : World → Entity → Entity → Prop
 opaque «대여» : World → Entity → Prop
 opaque «대집행/3» : World → Entity → Entity → Entity → Prop
 opaque «대통령령위임방식» : World → Entity → Prop
@@ -103,7 +100,6 @@ opaque «재산사용/4» : World → Entity → Entity → Entity → Entity �
 opaque «재원» : World → Entity → Prop
 opaque «적용/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제2항사무» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조건부과/1» : World → Entity → Prop
@@ -137,6 +133,17 @@ opaque «허가변경/3» : World → Entity → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의요청/1» : World → Entity → Prop
 opaque «협의요청받은날/1» : World → Entity → Prop
+
+opaque «□내용» : Quantity.Value → World → Entity → Prop
+opaque «□사무» : Quantity.Value → World → Entity → Prop
+opaque «□시설» : Quantity.Value → World → Entity → Prop
+opaque «□의무» : Quantity.Value → World → Entity → Prop
+opaque «개시전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «경과기간□» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «열람기간□» : Quantity.Value → World → Entity → Prop
+
+opaque «제1항시행자사업» : World → Entity → Prop
 
 opaque «동계올림픽개최» : World → Entity → Prop
 
@@ -213,8 +220,6 @@ opaque «기부금품접수» : World → Entity → Entity → Prop
 opaque «자발기탁» : World → Entity → Prop
 
 opaque «사업목적부합» : World → Entity → Prop
-
-opaque «기부금품모집법5조2항» : World → Entity → Prop
 
 opaque «접수절차» : World → Entity → Prop
 def «접수절차».delegated : Delegated Unit :=
@@ -650,8 +655,6 @@ opaque «재정투자사업심사» : World → Entity → Entity → Prop
 
 opaque «시설설치이용사업» : World → Entity → Entity → Prop
 
-opaque «제2조제3호가목시설» : World → Entity → Prop
-
 opaque «시행자지정» : World → Entity → Entity → Entity → Prop
 
 opaque «대통령령공공기관» : World → Entity → Prop
@@ -672,8 +675,6 @@ opaque «신청서류» : World → Entity → Entity → Prop
 def «신청서류».delegated : Delegated Unit :=
   { src := "L011532.A30.P2", instrument := "대통령령", what := "시행자 지정 신청 시 갖출 서류 (x 는 신청자, d 는 서류)" }
 
-opaque «제1항시행자사업» : World → Entity → Prop
-
 opaque «시행자사업계획서» : World → Entity → Prop
 
 opaque «승인있음» : World → Entity → Prop
@@ -681,8 +682,6 @@ opaque «승인있음» : World → Entity → Prop
 opaque «사본송부» : World → Entity → Entity → Entity → Prop
 
 opaque «사본송부받음» : World → Entity → Entity → Prop
-
-opaque «14일이상» : World → Entity → Prop
 
 opaque «경미한변경» : World → Entity → Prop
 def «경미한변경».delegated : Delegated Unit :=
@@ -880,8 +879,6 @@ opaque «특구지정신청» : World → Entity → Prop
 
 opaque «시기이전» : World → Entity → Entity → Prop
 
-opaque «제1항내용» : World → Entity → Prop
-
 opaque «관련지방자치단체장» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
@@ -1049,8 +1046,6 @@ opaque «시장군수» : World → Entity → Prop
 opaque «열람» : World → Entity → Entity → Prop
 
 opaque «일반인» : World → Entity → Prop
-
-opaque «열람기간14일이상» : World → Entity → Prop
 
 opaque «특구지역관할» : World → Entity → Entity → Prop
 
@@ -1450,8 +1445,6 @@ opaque «임대개시일» : World → Entity → Prop
 
 opaque «매각» : World → Entity → Entity → Prop
 
-opaque «경과기간10년» : World → Entity → Entity → Prop
-
 opaque «임차인선정방법» : World → Entity → Prop
 def «임차인선정방법».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "외국인 전용 임대주택의 임차인 선정방법, 임대보증금, 임대료, 우선 분양전환" }
@@ -1530,8 +1523,6 @@ opaque «파견임직원» : World → Entity → Prop
 
 opaque «형법벌칙» : World → Entity → Prop
 
-opaque «제25조위반» : World → Entity → Prop
-
 opaque «벌금» : World → Entity → Prop
 
 opaque «법인대표자» : World → Entity → Prop
@@ -1547,10 +1538,6 @@ opaque «업무관련» : World → Entity → Entity → Prop
 opaque «과태료부과» : World → Entity → Entity → Prop
 
 opaque «위반» : World → Entity → Entity → Prop
-
-opaque «제24조의무» : World → Entity → Prop
-
-opaque «제25조의2의무» : World → Entity → Prop
 
 --| 2018 평창 동계올림픽대회 및 동계패럴림픽대회 지원 등에 관한 특별법 · L011532.A37.P1 · 정의 «토지등»
 def «토지등» : World → Entity → Prop :=
@@ -1815,7 +1802,7 @@ def A7_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 조직위원회 (x 는 2018 평창 동계올림픽대회 조직위원회)
     subject := fun w (x, e, y) => («조직위원회» w x)
     --| 조건: 사무수행 (조직위원회 x 가 제2항 사무를 수행함), 불가피 (제2항 사무 수행을 위한 주민등록번호 처리가 불가피한 상황), 주민등록번호자료 (x 는 주민등록번호가 포함된 자료)
-    cond := fun w (x, e, y) => ((∃ auto3 : Entity, ((«제2항사무» w auto3) ∧ («사무수행» w x auto3))) ∧ (OT.evaluative "불가피한 경우" "L011532.A7_2.P3" w e) ∧ («주민등록번호자료» w y))
+    cond := fun w (x, e, y) => ((∃ auto3 : Entity, ((«□사무» (.ref "L011532.A7_2.P2") w auto3) ∧ («사무수행» w x auto3))) ∧ (OT.evaluative "불가피한 경우" "L011532.A7_2.P3" w e) ∧ («주민등록번호자료» w y))
     --| 행위: 자료처리 (사건 e 는 주체 x 가 자료 y 를 처리하는 행위)
     act := fun w (x, e, y) => (∃ e : Entity, ((«자료처리/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -2144,7 +2131,7 @@ def A21.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 다음연도 (사건 e 가 다음 연도 사업계획 대상 기간에 속함)
     cond := fun w (x, c, k) => ((«사업계획서» w c) ∧ («예산서» w c) ∧ («다음연도» w k) ∧ Sym.«행위자» w k x ∧ Sym.«대상» w k c)
     --| 행위: 승인 (e 는 사건 a 에 대한 문화체육관광부장관의 승인 사건), 문화체육관광부장관 (x 는 문화체육관광부장관), 개시전1개월 (다음 연도 개시 1개월 전까지)
-    act := fun w (x, c, k) => (∃ e a : Entity, ((«승인/1» w e) ∧ (∃ auto7 : Entity, ((«문화체육관광부장관» w auto7) ∧ Sym.«행위자» w e auto7)) ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e c ∧ (Sym.timely "다음 연도 개시 1개월 전까지" "L011532.A21" w a e))) }
+    act := fun w (x, c, k) => (∃ e a : Entity, ((«승인/1» w e) ∧ (∃ auto7 : Entity, ((«문화체육관광부장관» w auto7) ∧ Sym.«행위자» w e auto7)) ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e c ∧ («개시전□» (.period { months := 1 }) w a e))) }
 
 --| 2018 평창 동계올림픽대회 및 동계패럴림픽대회 지원 등에 관한 특별법 · L011532.A21 · 규범 N2 (declaration)
 --| 동일한 승인 요건이 적용됨(준용 관계)을 나타내는 선언적 규범
@@ -2168,7 +2155,7 @@ def A22.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 결산보고서 (x 는 매 회계연도의 세입세출결산보고서이다), 사업실적 (i 는 연도 y 의 사업실적이다)
     cond := fun w (x, d, i, y, a) => ((«결산보고서» w d) ∧ («사업실적» w i y) ∧ («매회계연도결산» w d y))
     --| 행위: 제출 (x 가 보고서 d 를 기관 y 에 제출한다), 첨부 (x 가 보고서 d 에 사업실적 i 를 첨부한다)
-    act := fun w (x, d, i, y, a) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e d ∧ («첨부» w x d i) ∧ («다음연도3월말까지» w a e))) }
+    act := fun w (x, d, i, y, a) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e d ∧ («첨부» w x d i) ∧ («다음연도□» (.bound .le (.dayOfYear 3 0)) w a e))) }
 
 --| 2018 평창 동계올림픽대회 및 동계패럴림픽대회 지원 등에 관한 특별법 · L011532.A23 · 규범 N1 (declaration)
 --| 준용 규정: 「공익법인의 설립ㆍ운영에 관한 법률」 제13조를 준용. 필요한 읽기 변경 미정
@@ -2451,7 +2438,7 @@ def A30.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 도지사
     subject := fun w (x, y, i) => («도지사» w x)
     --| 조건: 대회관련시설 (x 는 대회관련시설), 제2조제3호가목시설 (x 는 제2조제3호가목의 시설(대회운영 및 대회 접근망 구축을 위한 간선도로·철도·공항 등 교통시설))
-    cond := fun w (x, y, i) => ((«대회관련시설» w i) ∧ ¬ («제2조제3호가목시설» w i))
+    cond := fun w (x, y, i) => ((«대회관련시설» w i) ∧ ¬ («□시설» (.ref "L011532.A2.I3.S1") w i))
     --| 행위: 시설설치이용사업 (e 는 x 가 대상 시설의 설치ㆍ이용 등에 관한 사업(대회관련시설사업)을 시행하는 사건), 시행자지정 (e 는 x 가 y 를 시행자로 지정하는 사건)
     act := fun w (x, y, i) => (∃ e : Entity, (((«시설설치이용사업» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i) ∨ (∃ e y : Entity, («시행자지정» w e x y)))) }
 
@@ -2500,7 +2487,7 @@ def A31.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사본송부받음 (x(지방자치단체장)가 사본 y 를 송부받음)
     cond := fun w (x, y, z) => («사본송부받음» w x y)
     --| 행위: 열람 (사건 e 로 일반인이 내용 c 를 열람할 수 있게 한다), 14일이상 (사건 e 의 열람 기간이 14일 이상이다)
-    act := fun w (x, y, z) => (∃ e : Entity, ((«열람» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («14일이상» w e))) }
+    act := fun w (x, y, z) => (∃ e : Entity, ((«열람» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Quantity.denotes w e (.bound .ge (.period { days := 14 }))))) }
 
 --| 2018 평창 동계올림픽대회 및 동계패럴림픽대회 지원 등에 관한 특별법 · L011532.A32 · 규범 N1 (prohibition)
 --| 슬롯 N1 은 개발행위허가·건축허가신고 금지를 하나의 규범으로 묶음. 면제 식은 단서(시장·군수가 지장 없다고 판단하여 허가·신고를 받는 경우)를 옮긴 것. 규칙판정이 붙은 힌트 항목은 이 슬롯 안에 함께 반영됨.
@@ -2897,7 +2884,7 @@ def A41.N14 : NormB (Entity × Entity × Entity) :=
     --| 조건: 특구지정신청 (사건 e 는 특구 지정을 신청하는 것), 시기이전 (사건 a 가 사건 e 보다 앞선다)
     cond := fun w (x, a, e) => ((«특구지정신청» w e) ∧ Sym.«행위자» w e x ∧ («시기이전» w a e))
     --| 행위: 특구종합계획안 (x 는 특구종합계획안), 제1항내용 (x 는 제1항의 내용)
-    act := fun w (x, a, e) => (∃ p : Entity, ((«특구종합계획안» w p) ∧ («제1항내용» w p) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a p)) }
+    act := fun w (x, a, e) => (∃ p : Entity, ((«특구종합계획안» w p) ∧ («□내용» (.ref "L011532.A41.P1") w p) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a p)) }
 
 --| 2018 평창 동계올림픽대회 및 동계패럴림픽대회 지원 등에 관한 특별법 · L011532.A41.P2 · 규범 N15 (obligation)
 --| 20일 이상 기간 조건 생략
@@ -3135,7 +3122,7 @@ def A50.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사본 (x 는 관계 서류의 사본이다), 송부 (x 가 사건 e 로 사본을 상대방에게 송부한다)
     cond := fun w (y, s, e) => ((«사본» w s) ∧ (∃ e1 : Entity, ((«송부» w e1 s) ∧ Sym.«상대방» w e1 y)))
     --| 행위: 열람 (사건 e 로 일반인이 내용 c 를 열람할 수 있게 한다), 일반인 (x 는 일반인이다), 열람기간14일이상 (사건 e 의 열람 기간이 14일 이상이다)
-    act := fun w (y, s, e) => (∃ e c : Entity, ((«열람» w e c) ∧ Sym.«행위자» w e y ∧ Sym.«내용» w e c ∧ (∀ p : Entity, ((«일반인» w p) → (Sym.«상대방» w e p ∧ («열람기간14일이상» w e)))))) }
+    act := fun w (y, s, e) => (∃ e c : Entity, ((«열람» w e c) ∧ Sym.«행위자» w e y ∧ Sym.«내용» w e c ∧ (∀ p : Entity, ((«일반인» w p) → (Sym.«상대방» w e p ∧ («열람기간□» (.bound .ge (.period { days := 14 })) w e)))))) }
 
 --| 2018 평창 동계올림픽대회 및 동계패럴림픽대회 지원 등에 관한 특별법 · L011532.A51 · 규범 N1 (power)
 --| 「국토의 계획 및 이용에 관한 법률」 제77조·제78조에 대한 특례: 위 두 조문의 기준 적용을 배제하고 조례로 정할 수 있음 (원 규범은 override 로 처리)
@@ -3272,7 +3259,7 @@ def A57.N4 : NormB (Entity × Entity) :=
     --| 조건: 협의요청받은날 (시점 a 는 협의 요청을 받은 날)
     cond := fun w (y, a) => (∃ a : Entity, («협의요청받은날/1» w a))
     --| 행위: 의견제출 (사건 e 는 협의 요청을 받은 날부터 30일 이내의 의견 제출)
-    act := fun w (y, a) => (∃ e c : Entity, ((«의견제출/3» w e y c) ∧ («기간30일이내» w a e))) }
+    act := fun w (y, a) => (∃ e c : Entity, ((«의견제출/3» w e y c) ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 2018 평창 동계올림픽대회 및 동계패럴림픽대회 지원 등에 관한 특별법 · L011532.A59.P1 · 규범 N1 (obligation)
 def A59.N1 : NormB (Entity × Entity × Entity) :=
@@ -3816,11 +3803,11 @@ def A82.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 특구사업시행자 (x 는 특구사업시행자이다)
     subject := fun w (x, y, a) => («특구사업시행자» w x)
     --| 조건: 외국인전용임대주택, 임대개시일 (x 는 임대개시일), 경과기간10년 (개체 y 에 대해 임대개시일부터 10년이 지남)
-    cond := fun w (x, y, a) => ((«외국인전용임대주택» w y) ∧ («임대개시일» w a) ∧ ¬ («경과기간10년/1» w y))
+    cond := fun w (x, y, a) => ((«외국인전용임대주택» w y) ∧ («임대개시일» w a) ∧ ¬ («경과기간□» (.period { years := 10 }) w y))
     --| 행위: 매각 (사건 e 는 개체 y 의 매각)
     act := fun w (x, y, a) => (∃ e : Entity, ((«매각/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 면제: 경과기간10년 (개체 y 에 대해 임대개시일부터 10년이 지남)
-    exempt := fun w (x, y, a) => («경과기간10년/1» w y) }
+    exempt := fun w (x, y, a) => («경과기간□» (.period { years := 10 }) w y) }
 
 --| 2018 평창 동계올림픽대회 및 동계패럴림픽대회 지원 등에 관한 특별법 · L011532.A82.P4 · 규범 N4 (declaration)
 --| 준용 대상 법령 4개(민간임대주택법·공공주택법·주택법·공동주택관리법·주택임대차보호법)는 참조 목록 참고
@@ -4020,7 +4007,7 @@ def A92.P1 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 과태료부과 (c 는 사건 e 로 부과된 과태료)
     subject := fun w x => (∀ x : Entity, ((«사람» w x) → («과태료부과/1» w x)))
     --| 부과 요건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 위반 (x 가 규정 y 를 위반함), 제24조의무 (x 는 제24조의 규율 대상(유사명칭 사용 금지)), 제25조의2의무 (x 는 제25조의2의 규율 대상(입장권 부정판매 금지))
-    trigger := fun w x => (∀ x : Entity, ((«사람» w x) → ((∃ auto21 : Entity, ((«제24조의무» w auto21) ∧ («위반» w x auto21))) ∨ (∃ auto22 : Entity, ((«제25조의2의무» w auto22) ∧ («위반» w x auto22))))))
+    trigger := fun w x => (∀ x : Entity, ((«사람» w x) → ((∃ auto21 : Entity, ((«□의무» (.ref "L011532.A24") w auto21) ∧ («위반» w x auto21))) ∨ (∃ auto22 : Entity, ((«□의무» (.ref "L011532.A25_2") w auto22) ∧ («위반» w x auto22))))))
     capOk := fun w x m => (True → m ≤ 5000000)
     violates := [] }
 

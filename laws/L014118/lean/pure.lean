@@ -53,6 +53,9 @@ opaque Pilyohangyeongu : World → Entity → Prop
 opaque Hyeopuicheseolchi1 : World → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
 
+opaque QGeumji : Quantity.Value → World → Entity → Entity → Prop
+opaque QSayu : Quantity.Value → World → Entity → Prop
+
 opaque Gyoyukjajuseong : World → Entity → Prop
 
 opaque Gyoyukjeonmunseong : World → Entity → Prop
@@ -104,8 +107,6 @@ opaque Hangukdaehakgyoyukhyeopuihoe : World → Entity → Prop
 opaque Hangukjeonmundaehakgyoyukhyeopuihoe : World → Entity → Prop
 
 opaque Sidojisahyeopuiche : World → Entity → Prop
-
-opaque T10bunui3chogwageumji : World → Entity → Entity → Prop
 
 opaque Noryeok : World → Entity → Entity → Prop
 
@@ -184,8 +185,6 @@ opaque Seongeohubodeungrok : World → Entity → Entity → Prop
 opaque Dangwon : World → Entity → Prop
 
 opaque Toejik : World → Entity → Prop
-
-opaque Je1hangje1hosayu : World → Entity → Prop
 
 opaque Je69joje1hodanseo : World → Entity → Prop
 def Je69joje1hodanseo.delegated : Delegated Unit :=
@@ -608,7 +607,7 @@ def A3.N5 : NormB (Entity) :=
     kind := .obligation
     subject := fun w x => (Daetongryeong w x)
     cond := fun w x => True
-    act := fun w x => (∃ auto1 : Entity, ((Jagyeok w auto1) ∧ (T10bunui3chogwageumji w x auto1))) }
+    act := fun w x => (∃ auto1 : Entity, ((Jagyeok w auto1) ∧ (QGeumji (.bound .gt (.ratio (mkRat 3 10))) w x auto1))) }
 
 def A3.N6 : NormB (Entity) :=
   { src := "L014118.A3.P4"
@@ -737,7 +736,7 @@ def A7.N2 : NormB (Entity) :=
     subject := fun w x => (Wiwon w x)
     cond := fun w x => ((Gongmuwongyeolgyeok w x) ∨ (Seongeohubodeungrok1 w x) ∨ (Dangwon w x))
     act := fun w x => (Toejik w x)
-    exempt := fun w x => ((Je1hangje1hosayu w x) ∧ ¬ (Je69joje1hodanseo w x)) }
+    exempt := fun w x => ((QSayu (.ref "L014118.A7.P1.I1") w x) ∧ ¬ (Je69joje1hodanseo w x)) }
 
 def A8.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L014118.A8"

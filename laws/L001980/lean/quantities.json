@@ -1,0 +1,249 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "index": 1,
+  "ordinal": 2,
+  "typed": 11,
+  "typed_denotes": 3,
+  "typed_generic": 8
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 2000000
+      }
+     }
+    ]
+   ],
+   "id": "A52.P1",
+   "model_won": [
+    2000000
+   ],
+   "rule_won": [
+    2000000
+   ],
+   "src": "L001980.A52.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "정관정함2",
+   "owner": "A5.N5",
+   "src": "L001980.A5.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "20일이상",
+   "owner": "A11.N2",
+   "src": "L001980.A11.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 20,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자임대",
+   "owner": "A21.N2",
+   "src": "L001980.A21.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "3년마다",
+   "owner": "A23.N2",
+   "src": "L001980.A23.P2",
+   "status": "typed",
+   "stem": "□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A24_3.N2",
+   "src": "L001980.A24_3.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "2배초과금지",
+   "owner": "A27.N2",
+   "src": "L001980.A27.P2",
+   "status": "typed",
+   "stem": "□금지",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 2,
+      "t": "times"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "다음연도2월말",
+   "owner": "A39.N1",
+   "src": "L001980.A39",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제18조사업",
+   "owner": "A42.N1",
+   "src": "L001980.A42",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001980.A18"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제19조사업",
+   "owner": "A42.N1",
+   "src": "L001980.A42",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001980.A19"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제24조사업",
+   "owner": "A42.N1",
+   "src": "L001980.A42",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001980.A24"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제24조의2사업",
+   "owner": "A42.N1",
+   "src": "L001980.A42",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001980.A24_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제24조의3사업",
+   "owner": "A42.N1",
+   "src": "L001980.A42",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001980.A24_3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ext",
+   "name": "농지법제9조",
+   "owner": "A42.N1",
+   "src": "L001980.A42",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000479.A9"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ext",
+   "name": "농지법제25조",
+   "owner": "A42.N1",
+   "src": "L001980.A42",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000479.A25"
+    }
+   ]
+  }
+ ]
+}

@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L002018
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «2년이내» : World → Entity → Prop
 opaque «개발사업자» : World → Entity → Prop
 opaque «개발제한구역토지등» : World → Entity → Prop
 opaque «검토결과» : World → Entity → Prop
@@ -32,7 +30,6 @@ opaque «도시계획시설사업» : World → Entity → Prop
 opaque «도시공원부지» : World → Entity → Prop
 opaque «매수/1» : World → Entity → Prop
 opaque «매수/3» : World → Entity → Entity → Entity → Prop
-opaque «면적100분의5이내» : World → Entity → Prop
 opaque «목적달성필요» : World → Entity → Entity → Prop
 opaque «벌금형부과/1» : World → Entity → Prop
 opaque «변경/1» : World → Entity → Prop
@@ -93,6 +90,9 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의를» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 opaque «훼손지» : World → Entity → Prop
+
+opaque «□□적용배제» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «면적□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -183,8 +183,6 @@ opaque «재검토정비» : World → Entity → Entity → Prop
 opaque «조정요구불이행» : World → Entity → Entity → Prop
 
 opaque «직접입안» : World → Entity → Prop
-
-opaque «제6조7조적용배제» : World → Entity → Prop
 
 opaque «도시용지공급등사유» : World → Entity → Prop
 def «도시용지공급등사유».delegated : Delegated Unit :=
@@ -861,7 +859,7 @@ def A4_2.N2 : NormB (Entity × Entity) :=
     --| 행위: 공원녹지조성 (x 가 정비사업 부지 y 에 도시공원 또는 녹지를 조성하는 사건), 공원관리청 (x 는 도시공원법 제20조에 따른 공원관리청)
     act := fun w (x, e) => (∃ g y : Entity, ((«녹지» w g) ∧ («공원녹지조성» w e g) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («공원관리청» w y) ∧ («기부채납» w e g)))
     --| 면제: 도로개설필요 (정비사업 시행을 위한 도시ㆍ군관리계획상 도로 개설이 필요함)
-    exempt := fun w (x, e) => (∃ b : Entity, ((«도로개설필요» w b) ∧ ¬ («면적100분의5이내» w b)))
+    exempt := fun w (x, e) => (∃ b : Entity, ((«도로개설필요» w b) ∧ ¬ («면적□» (.bound .le (.ratio (mkRat 5 100))) w b)))
     --| 대체 이행: 도로개설필요 (정비사업 시행을 위한 도시ㆍ군관리계획상 도로 개설이 필요함)
     alt := fun w (x, e) => (∃ b : Entity, («도로개설필요» w b)) }
 
@@ -978,7 +976,7 @@ def A5.N4 : NormB (Entity) :=
     --| 조건: 직접입안 (e 는 국토교통부장관이 해제지역을 개발제한구역으로 지정하는 도시ㆍ군관리계획을 직접 입안하는 사건)
     cond := fun w a => («직접입안» w a)
     --| 행위: 제6조7조적용배제 (사건 a 에서 제6조 및 제7조가 적용되지 않음)
-    act := fun w a => («제6조7조적용배제» w a) }
+    act := fun w a => («□□적용배제» (.ref "L002018.A6") (.ref "L002018.A7") w a) }
 
 --| 개발제한구역의 지정 및 관리에 관한 특별조치법 · L002018.A5.P5 · 규범 N8 (obligation)
 def A5.N8 : NormB (Entity × Entity × Entity) :=
@@ -1442,9 +1440,9 @@ def A12_2.N3 : NormB (Entity) :=
     --| 조건: 행위허가제한 (x(시ㆍ도지사)가 사건 e 로 행위허가를 제한한다)
     cond := fun w p => («행위허가제한/1» w p)
     --| 행위: 제한기간 (x 는 행위허가 제한기간), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w p => (∃ g : Entity, ((«제한기간» w g) ∧ (∃ auto10 : Entity, ((«2년이내» w auto10) ∧ («기한» w g auto10)))))
+    act := fun w p => (∃ g : Entity, ((«제한기간» w g) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.bound .le (.period { years := 2 }))) ∧ («기한» w g auto10)))))
     --| 면제: 제한기간 (x 는 행위허가 제한기간), 연장 (사건 e 에서 제한기간을 연장한다)
-    exempt := fun w p => (∃ g : Entity, ((«제한기간» w g) ∧ (∃ auto11 : Entity, ((«1년» w auto11) ∧ («연장» w g auto11))) ∧ (∃ auto12 : Entity, ((«수1» w auto12) ∧ («연장횟수» w g auto12))))) }
+    exempt := fun w p => (∃ g : Entity, ((«제한기간» w g) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { years := 1 })) ∧ («연장» w g auto11))) ∧ (∃ auto12 : Entity, ((«수1» w auto12) ∧ («연장횟수» w g auto12))))) }
 
 --| 개발제한구역의 지정 및 관리에 관한 특별조치법 · L002018.A12_2.P4 · 규범 N4 (obligation)
 def A12_2.N4 : NormB (Entity × Entity × Entity) :=
@@ -1922,7 +1920,8 @@ def A32.I1 : SanctionB :=
     --| 부과 요건: 개발제한구역행위허가대상 (x 는 제12조제1항 단서 또는 제13조에 따른 허가 대상이 되는 행위(건축·용도변경·설치·형질변경·벌채·분할·적치·도시군계획사업 시행)), 허가 (x 는 제12조제1항 단서 또는 제13조에 따른 허가)
     trigger := fun w x => (∃ e : Entity, ((«개발제한구역행위허가대상» w e) ∧ Sym.«행위자» w e x ∧ ¬ («허가/2» w e x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 개발제한구역의 지정 및 관리에 관한 특별조치법 · L002018.A32.I2 · 형벌 (필수, 법원)
 def A32.I2 : SanctionB :=
@@ -1932,7 +1931,8 @@ def A32.I2 : SanctionB :=
     --| 부과 요건: 시정명령 (x 는 제30조제1항에 따른 시정명령), 시정명령불이행 (행위자 x 가 시정명령 m 을 이행하지 아니함)
     trigger := fun w x => (∃ m : Entity, ((«시정명령» w m) ∧ («시정명령불이행» w x m)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 개발제한구역의 지정 및 관리에 관한 특별조치법 · L002018.A12.P10 · 간주 «허가받은 것»
 def A12.P10 : Deeming :=

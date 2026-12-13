@@ -34,6 +34,8 @@ opaque Cheongmun1 : World → Entity → Prop
 opaque Posang1 : World → Entity → Prop
 opaque Pumjilhyangsangdaechaek1 : World → Entity → Prop
 
+opaque QJichulganeung : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Gyeonggae : World → Entity → Prop
@@ -552,7 +554,7 @@ def A10.N1 : NormB (Entity × Entity × Entity) :=
     subject := fun w (x, y, e) => (Jibangjachidanche w x)
     cond := fun w (x, y, e) => ((Jogyeongbunyajinheungpilyo w x) ∧ ((Jinheungsiseol w y) ∨ (Jinheungdanji w y)) ∧ (Jinheungsiseoljoseongja w y))
     act := fun w (x, y, e) => (∃ c : Entity, ((Chulyeon w e x y) ∧ Sym.Content w e c ∧ Sym.Recipient w e y ∧ Sym.Actor w e x))
-    exempt := fun w (x, y, e) => ¬ (OT.evaluative "「지방재정법」 제17조제1항 및 제18조제1항에도 불구하고" "L012225.A10" w x)
+    exempt := fun w (x, y, e) => ¬ (QJichulganeung (.ref "L001652.A17.P1") w x)
     alt := fun w (x, y, e) => (∃ c : Entity, ((Chulja w e x y) ∧ Sym.Content w e c ∧ Sym.Recipient w e y ∧ Sym.Actor w e x)) }
 
 def A11.N1 : NormB (Entity × Entity) :=

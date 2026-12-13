@@ -45,6 +45,8 @@ opaque «합동평가위원회설치운영/3» : World → Entity → Entity →
 opaque «확인점검/1» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 
+opaque «제출기한□» : Quantity.Value → World → Entity → Prop
+
 opaque «정부업무평가» : World → Entity → Prop
 
 opaque «성과관리체제» : World → Entity → Prop
@@ -281,13 +283,9 @@ opaque «기초함» : World → Entity → Entity → Prop
 
 opaque «당해연도정책등» : World → Entity → Prop
 
-opaque «제출기한4월말» : World → Entity → Prop
-
 opaque «요청» : World → Entity → Entity → Prop
 
 opaque «추진실적» : World → Entity → Prop
-
-opaque «제출기한3월말» : World → Entity → Prop
 
 opaque «자체평가절차사항» : World → Entity → Prop
 def «자체평가절차사항».delegated : Delegated Unit :=
@@ -783,7 +781,7 @@ def A5.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 성과관리전략계획 (x 는 중앙행정기관의 장이 소속기관을 포함한 당해 기관의 전략목표를 달성하기 위하여 수립하는 중ㆍ장기계획)
     cond := fun w (x, p, a) => ((«성과관리전략계획» w p) ∧ Sym.«행위자» w p x)
     --| 행위: 임무전략목표 (계획 x 에 기관의 임무ㆍ전략목표 등이 포함됨), 3년마다 (사건 a 와 e 사이가 3년 이내 주기 (최소 주기)), 타당성검토 (사건 e 로 계획 y 의 타당성을 검토함), 수정보완 (사건 e 로 계획 y 를 수정ㆍ보완 등 조치함)
-    act := fun w (x, p, a) => (∃ e f : Entity, ((«임무전략목표» w p f) ∧ (Sym.timely "최소한 3년마다" "L010181.A5.P2" w a e) ∧ («타당성검토» w e p) ∧ («수정보완» w e p))) }
+    act := fun w (x, p, a) => (∃ e f : Entity, ((«임무전략목표» w p f) ∧ (Quantity.span .le ({ years := 3 }) w a e) ∧ («타당성검토» w e p) ∧ («수정보완» w e p))) }
 
 --| 정부업무평가 기본법 · L010181.A5.P3 · 규범 N4 (obligation)
 --| 「국가재정법」 제7조 참조
@@ -1299,7 +1297,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 당해연도정책등 (x 는 당해연도의 주요 정책등)
     cond := fun w (x, e, c) => («당해연도정책등» w c)
     --| 행위: 자체평가계획수립 (x 가 제15조 각 호 사항이 포함된 자체평가계획을 매년 수립한다), 제출 (사건 e 는 결과를 위원회에 제출하는 행위), 제출기한4월말 (사건 e 가 매년 4월말까지 이루어짐)
-    act := fun w (x, e, c) => (∃ e c : Entity, ((«자체평가계획수립» w e c) ∧ Sym.«행위자» w e x ∧ («제출/2» w e c) ∧ («제출기한4월말» w e))) }
+    act := fun w (x, e, c) => (∃ e c : Entity, ((«자체평가계획수립» w e c) ∧ Sym.«행위자» w e x ∧ («제출/2» w e c) ∧ («제출기한□» (.dayOfYear 4 0) w e))) }
 
 --| 정부업무평가 기본법 · L010181.A16.P2 · 규범 N2 (power)
 def A16.N2 : NormB (Entity × Entity × Entity) :=
@@ -1334,7 +1332,7 @@ def A16.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 평가결과 (c 는 평가 k 의 결과)
     cond := fun w (x, e, c) => («평가결과/1» w c)
     --| 행위: 제출 (사건 e 는 결과를 위원회에 제출하는 행위), 위원회 (x 는 위원회), 제출기한3월말 (사건 e 가 매년 3월말까지 이루어짐)
-    act := fun w (x, e, c) => (∃ e c : Entity, ((«제출/2» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«위원회» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ («제출기한3월말» w e))) }
+    act := fun w (x, e, c) => (∃ e c : Entity, ((«제출/2» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«위원회» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ («제출기한□» (.dayOfYear 3 0) w e))) }
 
 --| 정부업무평가 기본법 · L010181.A17 · 규범 N1 (power)
 --| 주체 x 는 국무총리 한정. 위원회 심의·의결은 조건으로 처리. 원문상 확인·점검 후라는 순서 조건은 사건 a0 로 표현

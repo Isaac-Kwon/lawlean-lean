@@ -89,6 +89,8 @@ opaque «협의» : World → Entity → Entity → Prop
 opaque «확인가능» : World → Entity → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 
+opaque «보존기간□» : Quantity.Value → World → Entity → Prop
+
 opaque «보호» : World → Entity → Entity → Prop
 
 opaque «증진» : World → Entity → Entity → Prop
@@ -286,8 +288,6 @@ def «필요사항».delegated : Delegated Unit :=
 opaque «계약서» : World → Entity → Prop
 
 opaque «보존» : World → Entity → Entity → Prop
-
-opaque «보존기간3년» : World → Entity → Prop
 
 opaque «계약체결» : World → Entity → Entity → Prop
 
@@ -1175,7 +1175,7 @@ def A5_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 계약서 (x 는 제4조의4제2항에 따라 서명 또는 기명날인한 계약서이다), 서명등 (계약서 d 에 서명 또는 기명날인이 되어 있다), 계약체결 (x 가 계약서 d 에 관한 계약을 체결한다)
     cond := fun w (x, d, e) => ((«계약서» w d) ∧ («서명등» w d) ∧ («계약체결» w x d))
     --| 행위: 보존 (사건 e 로 행위자 x 가 대상 d 를 보존한다), 보존기간3년 (x 의 보존기간은 3년이다)
-    act := fun w (x, d, e) => (∃ c : Entity, ((«보존» w e d) ∧ («보존기간3년» w d) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d)) }
+    act := fun w (x, d, e) => (∃ c : Entity, ((«보존» w e d) ∧ («보존기간□» (.period { years := 3 }) w d) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d)) }
 
 --| 예술인 복지법 · L011492.A6.P1 · 규범 N1 (obligation)
 --| 불리처우 목적 조건은 open_texture

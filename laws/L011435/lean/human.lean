@@ -186,14 +186,6 @@ opaque «정관변경/1» : World → Entity → Prop
 opaque «정련을위함» : World → Entity → Prop
 opaque «정지명령/1» : World → Entity → Prop
 opaque «정지처분/3» : World → Entity → Entity → Entity → Prop
-opaque «제106조위반/1» : World → Entity → Prop
-opaque «제14조» : World → Entity → Prop
-opaque «제15조» : World → Entity → Prop
-opaque «제19조» : World → Entity → Prop
-opaque «제1항단서» : World → Entity → Prop
-opaque «제1항에따른등록을하려는자» : World → Entity → Prop
-opaque «제1항의» : World → Entity → Prop
-opaque «제1항조사» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제외» : World → Entity → Entity → Prop
 opaque «제작/1» : World → Entity → Prop
@@ -280,6 +272,16 @@ opaque «확인/3» : World → Entity → Entity → Entity → Prop
 opaque «확인목적» : World → Entity → Prop
 opaque «활동» : World → Entity → Prop
 opaque «활동지원목적» : World → Entity → Prop
+
+opaque «□단서» : Quantity.Value → World → Entity → Prop
+opaque «□에따른등록을하려는자» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□의» : Quantity.Value → World → Entity → Prop
+opaque «□조사» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Prop
+opaque «계약체결후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «신고기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «재해방지목적» : World → Entity → Prop
 
@@ -665,10 +667,6 @@ opaque «형집행종료» : World → Entity → Prop
 
 opaque «집행유예기간중» : World → Entity → Prop
 
-opaque «제14조1호해당취소» : World → Entity → Prop
-
-opaque «경과2년» : World → Entity → Prop
-
 opaque «결격사유해당» : World → Entity → Prop
 
 opaque «계량관리규정» : World → Entity → Prop
@@ -690,8 +688,6 @@ opaque «도급» : World → Entity → Prop
 opaque «안전관련설비계약» : World → Entity → Entity → Prop
 
 opaque «신고사항변경» : World → Entity → Entity → Prop
-
-opaque «계약체결후30일이내» : World → Entity → Entity → Prop
 
 opaque «부적합발견» : World → Entity → Entity → Prop
 
@@ -941,10 +937,6 @@ opaque «변경» : World → Entity → Entity → Prop
 
 opaque «허가신청서» : World → Entity → Prop
 
-opaque «제14조준용» : World → Entity → Prop
-
-opaque «제21조준용» : World → Entity → Prop
-
 opaque «정당» : World → Entity → Prop
 
 opaque «연구용원자로등설치자» : World → Entity → Prop
@@ -970,8 +962,6 @@ opaque «폐지» : World → Entity → Entity → Prop
 opaque «재개» : World → Entity → Entity → Prop
 
 opaque «사업일부» : World → Entity → Prop
-
-opaque «신고기한30일» : World → Entity → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
 
@@ -1113,8 +1103,6 @@ opaque «허가신청서제출» : World → Entity → Entity → Entity → Pr
 
 opaque «신고수리검토» : World → Entity → Entity → Prop
 
-opaque «제14조제3호치환» : World → Prop
-
 opaque «핵연료물질사용소지허가대상» : World → Entity → Prop
 
 opaque «대통령령종류수량핵연료물질» : World → Entity → Prop
@@ -1206,8 +1194,6 @@ opaque «사용금지명령» : World → Entity → Entity → Prop
 opaque «허위신고» : World → Entity → Entity → Prop
 
 opaque «결격발생» : World → Entity → Entity → Prop
-
-opaque «제106조위반» : World → Entity → Entity → Prop
 
 opaque «사용금지절차준용» : World → Entity → Prop
 
@@ -1454,8 +1440,6 @@ opaque «허가부정» : World → Entity → Entity → Prop
 opaque «변경허가누락» : World → Entity → Entity → Prop
 
 opaque «방법부정» : World → Entity → Entity → Prop
-
-opaque «제14조사유» : World → Entity → Entity → Prop
 
 opaque «개시기간» : World → Entity → Entity → Prop
 def «개시기간».delegated : Delegated Unit :=
@@ -2375,8 +2359,6 @@ opaque «공공안전문란» : World → Entity → Entity → Prop
 
 opaque «전쟁천재지변비상사태» : World → Entity → Prop
 
-opaque «제113조1항죄» : World → Entity → Entity → Prop
-
 opaque «미수» : World → Entity → Entity → Prop
 
 opaque «예비음모선동» : World → Entity → Entity → Prop
@@ -3248,7 +3230,7 @@ def A15_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 안전관련설비계약 (x 가 안전관련설비에 대해 계약 c 를 체결함)
     cond := fun w (x, c, a) => ((«안전관련설비계약» w x c) ∧ («계약체결» w a x c))
     --| 행위: 신고 (x 가 사항 i 를 위원회에 신고함), 계약체결후30일이내 (사건 a 로부터 사건 e 까지 30일 이내에 일어남)
-    act := fun w (x, c, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («계약체결후30일이내» w a e))) }
+    act := fun w (x, c, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («계약체결후□» (.bound .le (.period { days := 30 })) w a e))) }
 
 --| 원자력안전법 · L011435.A15_2 · 규범 N2 (declaration)
 --| 변경 신고도 동일 절차
@@ -3391,7 +3373,7 @@ def A20.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용 (규정 x 를 대상 y 에 준용함)
-    act := fun w x => (∃ z : Entity, (∃ auto34 : Entity, ((«제14조» w auto34) ∧ («준용» w z auto34)))) }
+    act := fun w x => (∃ z : Entity, (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.ref "L011435.A14")) ∧ («준용» w z auto34)))) }
 
 --| 원자력안전법 · L011435.A21.P2 · 규범 N1 (obligation)
 --| 제20조제1항 허가 사항 변경을 영구정지 맥락에서 요구
@@ -3846,7 +3828,7 @@ def A30_2.N4 : NormB (Entity × Entity) :=
     --| 주체: 위원회 (x 는 원자력안전위원회)
     subject := fun w (a, c) => («위원회» w a)
     --| 조건: 신고 (x 가 사항 i 를 위원회에 신고함)
-    cond := fun w (a, c) => ((«신고/1» w c) ∧ («제1항단서» w c))
+    cond := fun w (a, c) => ((«신고/1» w c) ∧ («□단서» (.ref "L011435.A30_2.P1") w c))
     --| 행위: 신고수리 (위원회가 신고 i 를 수리함), 적합 (사항 i 는 이 법에 적합함)
     act := fun w (a, c) => ((«신고수리/1» w c) ∧ («적합» w c)) }
 
@@ -3860,7 +3842,7 @@ def A30_2.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제14조준용 (제14조(결격사유)가 허가 및 변경허가에 준용됨), 제21조준용 (제21조(허가기준)가 허가 및 변경허가에 준용됨)
-    act := fun w x => ((«제14조준용» w x) ∧ («제21조준용» w x)) }
+    act := fun w x => ((«□준용» (.ref "L011435.A14") w x) ∧ («□준용» (.ref "L011435.A21") w x)) }
 
 --| 원자력안전법 · L011435.A32.P1 · 규범 N1 (power)
 --| 1년 이내 기간 정하는 부분 생략; 1호·4호 해당시 취소 의무는 별도 규범 필요
@@ -3888,7 +3870,7 @@ def A33.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사업일부 (x 는 사업의 일부), 중단 (x 가 y 건설공사를 중단함), 폐지 (x 가 사업 y 를 폐지함), 재개 (x 가 중단한 사업 y 를 재개함)
     cond := fun w (x, i, a, e) => ((«사업일부» w i) ∧ ((«중단» w x i) ∨ («폐지» w x i) ∨ («재개» w x i)) ∧ («사건» w a))
     --| 행위: 신고 (x 가 사항 i 를 위원회에 신고함), 위원회 (x 는 원자력안전위원회), 신고기한30일 (사건 a 로부터 사건 e 까지 30일 이내)
-    act := fun w (x, i, a, e) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto46 : Entity, ((«위원회» w auto46) ∧ Sym.«상대방» w e auto46)) ∧ Sym.«내용» w e c ∧ («신고기한30일» w a e))) }
+    act := fun w (x, i, a, e) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto46 : Entity, ((«위원회» w auto46) ∧ Sym.«상대방» w e auto46)) ∧ Sym.«내용» w e c ∧ («신고기한□» (.period { days := 30 }) w a e))) }
 
 --| 원자력안전법 · L011435.A33.P2 · 규범 N2 (obligation)
 --| 조건 문장 '제1항에 따른 신고를 받은 경우' 를 cond 로 옮김
@@ -4090,7 +4072,7 @@ def A39_3.N1 : NormB (Entity) :=
     --| 조건: 계량관리규정승인 (x 가 계량관리규정의 승인ㆍ신고를 받는 대상이다), 지위승계 (x 의 지위 승계가 문제 된다)
     cond := fun w x => ((«계량관리규정승인» w x) ∨ («지위승계» w x))
     --| 행위: 준용규정 (c 는 제17조제2항부터 제4항까지의 준용 대상)
-    act := fun w x => ((∃ auto47 : Entity, ((«제15조» w auto47) ∧ («준용규정/2» w auto47 x))) ∧ (∃ auto48 : Entity, ((«제19조» w auto48) ∧ («준용규정/2» w auto48 x)))) }
+    act := fun w x => ((∃ auto47 : Entity, ((Quantity.denotes w auto47 (.ref "L011435.A15")) ∧ («준용규정/2» w auto47 x))) ∧ (∃ auto48 : Entity, ((Quantity.denotes w auto48 (.ref "L011435.A19")) ∧ («준용규정/2» w auto48 x)))) }
 
 --| 원자력안전법 · L011435.A39_5.P2 · 규범 N1 (permission)
 --| 제39조의4제5항에 따른 영구정지 변경허가를 하려는 경우에 한함; 허가기준은 제1항 각 호
@@ -4583,7 +4565,7 @@ def A52.N7 : NormB (Entity × Entity) :=
     --| 주체: 위원회 (x 는 원자력안전위원회)
     subject := fun w (x, i) => («위원회» w x)
     --| 조건: 신고자 (x 는 제1항에 따라 신고한 자 (핵원료물질사용자)), 허위신고 (x 가 거짓이나 부정한 방법으로 신고한 사건), 미신고변경 (x 가 제78조제2항에 따른 신고 없이 등록 사항을 변경함 (사건 a)), 결격발생 (x 에게 제14조 제1·2·4호 사유가 발생함 (법인 대표자 3개월 교체 특례 적용)), 명령위반 (x 는 제118조 제1호에 열거된 명령을 위반한 자), 제106조위반 (x 가 제106조제1항을 위반함)
-    cond := fun w (x, i) => ((«신고자» w i) ∧ ((«허위신고/1» w i) ∨ («미신고변경/1» w i) ∨ («결격발생/1» w i) ∨ («명령위반» w i) ∨ («제106조위반/1» w i)))
+    cond := fun w (x, i) => ((«신고자» w i) ∧ ((«허위신고/1» w i) ∨ («미신고변경/1» w i) ∨ («결격발생/1» w i) ∨ («명령위반» w i) ∨ («□위반» (.ref "L011435.A106") w i)))
     --| 행위: 사용금지명령 (사건 e 에서 위원회가 x 에게 기간 내 사용금지를 명함)
     act := fun w (x, i) => (∃ e : Entity, ((«사용금지명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i)) }
 
@@ -4663,7 +4645,7 @@ def A54.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L011435.A54.P3"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, e, s) => (∃ z : Entity, («제1항에따른등록을하려는자» w x))
+    subject := fun w (x, e, s) => (∃ z : Entity, («□에따른등록을하려는자» (.ref "L011435.A54.P1") w x))
     --| 조건: 업무대행규정 (제54조제3항의 업무대행규정), 총리령서류
     cond := fun w (x, e, s) => ((«업무대행규정» w s) ∨ («총리령서류» w s))
     --| 행위: 위원회 (x 는 원자력안전위원회), 제출 (e 는 서류 k 를 위원회에 제출하는 행위)
@@ -6384,7 +6366,7 @@ def A99.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w c => True
     --| 조건: 허가지정조건 (c 는 허가 또는 지정 x 에 붙은 조건)
-    cond := fun w c => (∃ b : Entity, ((«제1항의» w b) ∧ («허가지정조건» w b c)))
+    cond := fun w c => (∃ b : Entity, ((«□의» (.ref "L011435.A99.P1") w b) ∧ («허가지정조건» w b c)))
     --| 행위: 필요최소 (c 가 이 법 시행을 위한 필요한 최소한의 것임)
     act := fun w c => (OT.evaluative "필요한 최소한의 것" "L011435.A99.P2" w c) }
 
@@ -6395,7 +6377,7 @@ def A99.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (c, y) => True
     --| 조건: 허가지정조건 (c 는 허가 또는 지정 x 에 붙은 조건)
-    cond := fun w (c, y) => (∃ b : Entity, ((«제1항의» w b) ∧ («허가지정조건» w b c)))
+    cond := fun w (c, y) => (∃ b : Entity, ((«□의» (.ref "L011435.A99.P1") w b) ∧ («허가지정조건» w b c)))
     --| 행위: 부당의무 (c 는 자 y 에게 지워지는 부당한 의무)
     act := fun w (c, y) => («부당의무» w c y) }
 
@@ -6798,7 +6780,7 @@ def A105_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 원자력안전위원회)
     subject := fun w (x, y, e) => («위원회» w x)
     --| 조건: -
-    cond := fun w (x, y, e) => (∃ i : Entity, ((«제1항조사» w i) ∧ («필요» w i)))
+    cond := fun w (x, y, e) => (∃ i : Entity, ((«□조사» (.ref "L011435.A105_3.P1") w i) ∧ («필요» w i)))
     --| 행위: 협조요청 (사건 e 는 협조를 요청하는 행위), 관계기관장 (x 는 관계 중앙행정기관·지방자치단체·그 밖의 관계 기관의 장)
     act := fun w (x, y, e) => (∃ e : Entity, ((«협조요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («관계기관장» w y))) }
 
@@ -6821,7 +6803,7 @@ def A105_3.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 원자력안전위원회)
     subject := fun w (x, y, e) => («위원회» w x)
     --| 조건: 유해물질오염가능성 (방사성물질이 아닌 유해물질 등에 의한 오염 가능성이 있다고 판단되는 경우)
-    cond := fun w (x, y, e) => (∃ i : Entity, ((«제1항조사» w i) ∧ (OT.evaluative "방사성물질이 아닌 유해물질 등에 의한 오염 가능성이 있다고 판단되는 경우" "L011435.A105_3.P3" w i)))
+    cond := fun w (x, y, e) => (∃ i : Entity, ((«□조사» (.ref "L011435.A105_3.P1") w i) ∧ (OT.evaluative "방사성물질이 아닌 유해물질 등에 의한 오염 가능성이 있다고 판단되는 경우" "L011435.A105_3.P3" w i)))
     --| 행위: 통보 (e 는 서면 통보 사건), 관계기관장 (x 는 관계 중앙행정기관·지방자치단체·그 밖의 관계 기관의 장)
     act := fun w (x, y, e) => (∃ e : Entity, ((«통보» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («관계기관장» w y))) }
 
@@ -7233,7 +7215,7 @@ def A113.P2 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 부과 요건: 전쟁천재지변비상사태 (b 는 전쟁·천재지변 또는 이에 준하는 비상사태), 제113조1항죄 (사건 k 가 제113조제1항의 죄에 해당함 (x 가 범함))
-    trigger := fun w x => (∃ b : Entity, ((«전쟁천재지변비상사태» w b) ∧ (∃ k : Entity, («제113조1항죄» w k x))))
+    trigger := fun w x => (∃ b : Entity, ((«전쟁천재지변비상사태» w b) ∧ (∃ k : Entity, («□죄» (.ref "L011435.A113.P1") w k x))))
     capOk := fun w x m => True
     violates := [] }
 
@@ -7275,7 +7257,8 @@ def A115.P1 : SanctionB :=
     --| 부과 요건: 위반 (x 가 법 i 를 위반함)
     trigger := fun w x => (∃ i : Entity, («위반» w x i))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 원자력안전법 · L011435.A120 · 과태료 (필수, 법원)
 def A120.P1 : SanctionB :=

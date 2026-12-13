@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011999
 open Lawlean Lawlean.Sym
 
-opaque «6개월이내» : World → Entity → Prop
-opaque «7일이내» : World → Entity → Entity → Prop
 opaque «강제징수/1» : World → Entity → Prop
 opaque «결격자» : World → Entity → Prop
 opaque «과징금납부의무자» : World → Entity → Prop
@@ -70,9 +68,6 @@ opaque «자료제출요구/1» : World → Entity → Prop
 opaque «자료제출요구받은자» : World → Entity → Prop
 opaque «재정지원/1» : World → Entity → Prop
 opaque «점검필요» : World → Entity → Prop
-opaque «제16조위반» : World → Entity → Prop
-opaque «제1항등록예정» : World → Entity → Prop
-opaque «제20조위반» : World → Entity → Prop
 opaque «제공» : World → Entity → Entity → Prop
 opaque «제공받다/1» : World → Entity → Prop
 opaque «제작» : World → Entity → Entity → Entity → Prop
@@ -90,6 +85,12 @@ opaque «행위/2» : World → Entity → Entity → Prop
 opaque «확인서류발급/3» : World → Entity → Entity → Entity → Prop
 opaque «회계내역제공/1» : World → Entity → Prop
 opaque «후견인/1» : World → Entity → Prop
+
+opaque «□결격» : Quantity.Value → World → Entity → Prop
+opaque «□등록예정» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «수령일로부터□» : Quantity.Value → World → Entity → Prop
+opaque «주당□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -299,8 +300,6 @@ opaque «수령» : World → Entity → Entity → Prop
 
 opaque «보수» : World → Entity → Prop
 
-opaque «수령일로부터45일이내» : World → Entity → Prop
-
 opaque «대통령령위임회계제공» : World → Entity → Entity → Prop
 def «대통령령위임회계제공».delegated : Delegated Unit :=
   { src := "L011999.A14.P2", instrument := "대통령령", what := "소속 대중문화예술인에게 회계 내역을 제공하는 방법·절차" }
@@ -435,8 +434,6 @@ def «방법절차사항».delegated : Delegated Unit :=
 
 opaque «시간용역제공» : World → Entity → Entity → Prop
 
-opaque «주당35시간초과» : World → Entity → Prop
-
 opaque «야간시간» : World → Entity → Prop
 
 opaque «학교휴일다음날» : World → Entity → Prop
@@ -531,8 +528,6 @@ opaque «파산선고복권미필» : World → Entity → Prop
 
 opaque «아동학대관련범죄형확정» : World → Entity → Entity → Prop
 
-opaque «등록취소후3년경과» : World → Entity → Prop
-
 opaque «임원결격인지유지» : World → Entity → Entity → Prop
 
 opaque «대중문화예술기획업운영» : World → Entity → Entity → Prop
@@ -626,8 +621,6 @@ opaque «등록» : World → Entity → Entity → Prop
 opaque «취소처분» : World → Entity → Entity → Prop
 
 opaque «등록요건충족» : World → Entity → Prop
-
-opaque «제27조결격» : World → Entity → Prop
 
 opaque «거짓부정등록» : World → Entity → Entity → Prop
 
@@ -1118,7 +1111,7 @@ def A14.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 수령 (x 가 제3자로부터 대가 c 를 수령함), 소속 (y 는 x 에 소속된 대중문화예술인)
     cond := fun w (x, y, c, e) => ((«수령» w x c) ∧ («소속» w y x))
     --| 행위: 보수지급 (x 가 보수 i 를 대중문화예술인 y 에게 지급함), 수령일로부터45일이내 (사건 e 가 수령 후 45일 이내)
-    act := fun w (x, y, c, e) => (∃ e : Entity, ((«보수지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («수령일로부터45일이내» w e)))
+    act := fun w (x, y, c, e) => (∃ e : Entity, ((«보수지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («수령일로부터□» (.bound .le (.period { days := 45 })) w e)))
     --| 면제: 정당한사유 (정당한 사유)
     exempt := fun w (x, y, c, e) => (OT.evaluative "정당한 사유" "L011999.A14.P3" w x) }
 
@@ -1481,7 +1474,7 @@ def A22.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 청소년대중문화예술인 (x 는 만 19세 미만 대중문화예술인 (정의 L011999.A2.I10 를 따름)), 시간용역제공 (사건 a 에서 청소년 대중문화예술인 y 가 용역을 제공하는 시간 c)
     cond := fun w (x, y, a, c) => ((«청소년대중문화예술인» w y) ∧ («시간용역제공/3» w a y c))
     --| 행위: 주당35시간초과 (c 는 1주일에 35시간을 초과하는 시간)
-    act := fun w (x, y, a, c) => ¬ («주당35시간초과» w c) }
+    act := fun w (x, y, a, c) => ¬ («주당□» (.bound .gt (.period { hours := 35 })) w c) }
 
 --| 대중문화예술산업발전법 · L011999.A22.P2 · 규범 N2 (prohibition)
 --| 단서: 학교 휴일 다음날이면서 동의를 받고 자정까지 제공하는 경우 허용
@@ -1604,7 +1597,7 @@ def A26.N3 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («등록하려는자» w x)
     --| 조건: -
-    cond := fun w x => («제1항등록예정» w x)
+    cond := fun w x => («□등록예정» (.ref "L011999.A26.P1") w x)
     --| 행위: 등록요건구비 (x 가 제2항 요건 c 를 갖춤)
     act := fun w x => (∀ r : Entity, ((«요건» w r) → («등록요건구비» w x r)))
     --| 면제: -
@@ -1818,7 +1811,7 @@ def A33.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (문화체육관광부장관)
     subject := fun w (x, y, i) => («문화체육관광부장관» w x)
     --| 조건: 기획업등록자 (x 는 대중문화예술기획업의 등록을 한 자), 등록 (사건 e 는 개체 y 의 대중문화예술기획업 등록), 거짓부정등록 (사건 e 는 거짓 또는 부정한 방법에 의한 등록), 영업정지명령위반 (x 가 영업정지명령을 위반하여 영업을 계속함), 위반정도중대 (그 위반의 정도가 중한 경우), 등록요건충족 (x 는 제26조제2항 등록요건을 갖춘 상태), 제27조결격 (x 는 제27조제1호부터 제5호 중 어느 하나에 해당)
-    cond := fun w (x, y, i) => ((«기획업등록자» w y) ∧ (∃ e : Entity, ((«등록/1» w e) ∧ Sym.«행위자» w e y)) ∧ ((«거짓부정등록» w i y) ∨ ((«영업정지명령위반» w i y) ∧ (OT.evaluative "그 위반의 정도가 중한 경우" "L011999.A33.P1.I2" w i)) ∨ ¬ («등록요건충족» w y) ∨ («제27조결격» w y)))
+    cond := fun w (x, y, i) => ((«기획업등록자» w y) ∧ (∃ e : Entity, ((«등록/1» w e) ∧ Sym.«행위자» w e y)) ∧ ((«거짓부정등록» w i y) ∨ ((«영업정지명령위반» w i y) ∧ (OT.evaluative "그 위반의 정도가 중한 경우" "L011999.A33.P1.I2" w i)) ∨ ¬ («등록요건충족» w y) ∨ («□결격» (.ref "L011999.A27") w y)))
     --| 행위: 취소처분 (사건 e 는 개체 y 의 등록에 대한 취소 처분)
     act := fun w (x, y, i) => (∃ e : Entity, ((«취소처분/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -1830,9 +1823,9 @@ def A33.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (문화체육관광부장관)
     subject := fun w (x, y, p) => («문화체육관광부장관» w x)
     --| 조건: 기획업등록자 (x 는 대중문화예술기획업의 등록을 한 자), 변경등록미이행 (x 가 제26조제1항 변경등록을 하지 아니함), 영업정지명령위반 (x 가 영업정지명령을 위반하여 영업을 계속함)
-    cond := fun w (x, y, p) => ((«기획업등록자» w y) ∧ ((«변경등록미이행» w y) ∨ («영업정지명령위반» w y y) ∨ («제16조위반» w y) ∨ («제20조위반» w y)))
+    cond := fun w (x, y, p) => ((«기획업등록자» w y) ∧ ((«변경등록미이행» w y) ∨ («영업정지명령위반» w y y) ∨ («□위반» (.ref "L011999.A16") w y) ∨ («□위반» (.ref "L011999.A20") w y)))
     --| 행위: 영업정지 (사건 e 는 개체 y 에 대한 영업정지 명령), 영업정지기간 (기간 p 는 영업정지 기간 (6개월 이내)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, p) => (∃ e : Entity, ((«영업정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («영업정지기간» w p y) ∧ («기간» w p) ∧ («6개월이내» w p))) }
+    act := fun w (x, y, p) => (∃ e : Entity, ((«영업정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («영업정지기간» w p y) ∧ («기간» w p) ∧ (Quantity.denotes w p (.bound .le (.period { months := 6 }))))) }
 
 --| 대중문화예술산업발전법 · L011999.A33.P3 · 규범 N3 (obligation)
 --| 등록취소처분수령자 술어는 vocab 에 없음 — 기호 누락 가능
@@ -1844,7 +1837,7 @@ def A33.N3 : NormB (Entity × Entity) :=
     --| 조건: 취소처분 (사건 e 는 개체 y 의 등록에 대한 취소 처분), 등록취소통지 (사건 e 는 개체 y 에 대한 등록취소 처분의 통지)
     cond := fun w (y, e) => (∃ e0 : Entity, ((«취소처분/1» w e0) ∧ Sym.«대상» w e0 y ∧ (∃ e1 : Entity, ((«등록취소통지/1» w e1) ∧ Sym.«대상» w e1 y))))
     --| 행위: 등록증반납 (사건 e 는 x 가 등록증을 반납하는 행위)
-    act := fun w (y, e) => (∃ e1 : Entity, (∃ c : Entity, ((«등록증반납/1» w c) ∧ Sym.«행위자» w c y ∧ («7일이내» w c e1)))) }
+    act := fun w (y, e) => (∃ e1 : Entity, (∃ c : Entity, ((«등록증반납/1» w c) ∧ Sym.«행위자» w c y ∧ (Quantity.span .le ({ days := 7 }) w c e1)))) }
 
 --| 대중문화예술산업발전법 · L011999.A34.P1 · 규범 N1 (permission)
 --| 대통령령에 따른 방식 및 5천만원 이하 상한; 위임 내용은 대통령령위임과징금

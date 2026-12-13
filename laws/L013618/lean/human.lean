@@ -41,6 +41,8 @@ opaque «필요» : World → Entity → Prop
 opaque «호선» : World → Entity → Prop
 opaque «후원금받기/4» : World → Entity → Entity → Entity → Entity → Prop
 
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «법인» : World → Entity → Prop
 
 opaque «설립» : World → Entity → Entity → Prop
@@ -1044,7 +1046,7 @@ def A13.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 보고 (사건 e 에서 x 가 y 에게 z 를 보고한다), 사업실적보고서 (x 는 매 회계연도의 사업실적을 적은 보고서), 결산서 (x 는 이사회 의결을 받은 수입·지출의 결산서), 해양수산부장관 (x 는 해양수산부장관), 회계연도종료후2개월이내 (회계연도 종료 후 2개월 이내)
-    act := fun w (x, e) => (∃ e : Entity, ((∃ auto22 : Entity, ((«사업실적보고서» w auto22) ∧ (∃ auto23 : Entity, ((«결산서» w auto23) ∧ («보고» w e auto22 auto23))))) ∧ Sym.«행위자» w e x ∧ (∃ auto24 : Entity, ((«해양수산부장관» w auto24) ∧ Sym.«상대방» w e auto24)) ∧ (Sym.timely "회계연도 종료 후 2개월 이내" "L013618.A13.P3" w x e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((∃ auto22 : Entity, ((«사업실적보고서» w auto22) ∧ (∃ auto23 : Entity, ((«결산서» w auto23) ∧ («보고» w e auto22 auto23))))) ∧ Sym.«행위자» w e x ∧ (∃ auto24 : Entity, ((«해양수산부장관» w auto24) ∧ Sym.«상대방» w e auto24)) ∧ («회계연도종료후□» (.bound .le (.period { months := 2 })) w x e))) }
 
 --| 국립해양과학관의 설립 및 운영에 관한 법률 · L013618.A14 · 규범 N1 (permission)
 --| 승인은 차입 사건 e 의 선행 요건으로 act 에 포함
@@ -1199,7 +1201,8 @@ def A25 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A21.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 국립해양과학관의 설립 및 운영에 관한 법률 · L013618.A26.P1 · 과태료 (필수, 해양수산부장관)
 def A26.P1 : SanctionB :=
@@ -1209,7 +1212,8 @@ def A26.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A22.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 국립해양과학관의 설립 및 운영에 관한 법률 · L013618.A24 · 간주 «공무원»
 def A24 : Deeming :=

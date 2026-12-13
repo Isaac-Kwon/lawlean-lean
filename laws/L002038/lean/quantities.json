@@ -1,0 +1,107 @@
+{
+ "counts": {
+  "typed": 6,
+  "typed_denotes": 2,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조수립",
+   "owner": "def:접경지역발전종합계획",
+   "src": "L002038.A2.I2",
+   "status": "typed",
+   "stem": "□수립",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002038.A5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제17조지정고시",
+   "owner": "def:접경특화발전지구",
+   "src": "L002038.A2.I3",
+   "status": "typed",
+   "stem": "□지정고시",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002038.A17"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A17.N3",
+   "src": "L002038.A17.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제13조사업시행승인일",
+   "owner": "A17.N3",
+   "src": "L002038.A17.P3",
+   "status": "typed",
+   "stem": "□사업시행승인일",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002038.A13"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A17.N3",
+   "src": "L002038.A17.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따른",
+   "owner": "A31.N3",
+   "src": "L002038.A31.P2",
+   "status": "typed",
+   "stem": "□에따른",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002038.A31.P1"
+    }
+   ]
+  }
+ ]
+}

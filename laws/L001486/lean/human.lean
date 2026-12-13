@@ -7,13 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001486
 open Lawlean Lawlean.Sym
 
-opaque «15일이내» : World → Entity → Prop
-opaque «16조2항» : World → Entity → Prop
-opaque «19조1항» : World → Entity → Prop
-opaque «1억원» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
-opaque «88조1항» : World → Entity → Prop
-opaque «90일» : World → Entity → Prop
 opaque «강제징수/1» : World → Entity → Prop
 opaque «갖춤없음» : World → Entity → Prop
 opaque «검사공무원» : World → Entity → Prop
@@ -23,7 +16,6 @@ opaque «경매신청/1» : World → Entity → Prop
 opaque «경합범관계» : World → Entity → Entity → Prop
 opaque «계속/1» : World → Entity → Prop
 opaque «계속휴업» : World → Entity → Entity → Prop
-opaque «계속휴업2년이상» : World → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
 opaque «공공용수면» : World → Entity → Prop
 opaque «공동면허허가신청자» : World → Entity → Prop
@@ -40,7 +32,6 @@ opaque «구입» : World → Entity → Entity → Prop
 opaque «국세강제징수/1» : World → Entity → Prop
 opaque «근해어업허가대상» : World → Entity → Prop
 opaque «금액하한» : World → Entity → Entity → Prop
-opaque «기간1년이상» : World → Entity → Prop
 opaque «기간정함» : World → Entity → Prop
 opaque «기간지정» : World → Entity → Prop
 opaque «기준자격갖춤» : World → Entity → Prop
@@ -178,29 +169,6 @@ opaque «전산정보공동이용/1» : World → Entity → Prop
 opaque «정지처분» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
-opaque «제11조» : World → Entity → Prop
-opaque «제12조» : World → Entity → Prop
-opaque «제1항조건» : World → Entity → Prop
-opaque «제29조제1항» : World → Entity → Prop
-opaque «제29조제2항» : World → Entity → Prop
-opaque «제29조제3항» : World → Entity → Prop
-opaque «제30조제1항» : World → Entity → Prop
-opaque «제30조제3항» : World → Entity → Prop
-opaque «제31조» : World → Entity → Prop
-opaque «제33조제1항제2호» : World → Entity → Prop
-opaque «제33조제1항제3호» : World → Entity → Prop
-opaque «제33조제1항제7호» : World → Entity → Prop
-opaque «제34조제1호» : World → Entity → Prop
-opaque «제34조제3호» : World → Entity → Prop
-opaque «제34조제4호» : World → Entity → Prop
-opaque «제40조제4항제2호허가정수» : World → Entity → Prop
-opaque «제40조제5항» : World → Entity → Prop
-opaque «제43조» : World → Entity → Prop
-opaque «제44조» : World → Entity → Prop
-opaque «제48조제5항» : World → Entity → Prop
-opaque «제49조제1항» : World → Entity → Prop
-opaque «제49조제3항» : World → Entity → Prop
-opaque «제49조제4항» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제한/1» : World → Entity → Prop
 opaque «제한금지/1» : World → Entity → Prop
@@ -256,6 +224,22 @@ opaque «환급문구» : World → Entity → Prop
 opaque «휴업기간미종료» : World → Entity → Prop
 opaque «휴업신고/1» : World → Entity → Prop
 opaque «휴업신고자» : World → Entity → Prop
+
+opaque «□등위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□사유해당» : Quantity.Value → World → Entity → Prop
+opaque «□설치표지» : Quantity.Value → World → Entity → Prop
+opaque «□에따른방류곤란» : Quantity.Value → World → Entity → Prop
+opaque «□의경우» : Quantity.Value → World → Entity → Prop
+opaque «□조건» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□허가정수» : Quantity.Value → World → Entity → Prop
+opaque «계속휴업□» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «취소횟수□» : Quantity.Value → World → Entity → Prop
+
+opaque «공유수면제46조» : World → Entity → Entity → Prop
 
 opaque «기본제도» : World → Entity → Prop
 
@@ -457,10 +441,6 @@ opaque «경합범» : World → Entity → Prop
 
 opaque «분리선고» : World → Entity → Entity → Prop
 
-opaque «제9조제3호죄» : World → Entity → Prop
-
-opaque «제9조제4·5호죄» : World → Entity → Prop
-
 opaque «경합범분리» : World → Entity → Entity → Prop
 
 opaque «어업면허» : World → Entity → Prop
@@ -469,27 +449,17 @@ opaque «제한» : World → Entity → Entity → Prop
 
 opaque «조건부과» : World → Entity → Entity → Prop
 
-opaque «제33조해당» : World → Entity → Prop
-
 opaque «우선순위적용» : World → Entity → Entity → Prop
 
 opaque «수산기술자경영» : World → Entity → Entity → Prop
 
 opaque «수산기술자경영또는종사» : World → Entity → Entity → Prop
 
-opaque «신청어업경영5년» : World → Entity → Entity → Prop
-
-opaque «제40조해당어업경영5년» : World → Entity → Entity → Prop
-
 opaque «어업면허우선순위» : World → Entity → Entity → Prop
 
 opaque «어장유효기간만료» : World → Entity → Entity → Prop
 
 opaque «어장경영» : World → Entity → Entity → Prop
-
-opaque «주소거주1년» : World → Entity → Entity → Prop
-
-opaque «인접주소1년» : World → Entity → Entity → Prop
 
 opaque «우선배제» : World → Entity → Entity → Prop
 
@@ -574,10 +544,6 @@ opaque «어업권원부사항» : World → Entity → Prop
 opaque «공유수면행위» : World → Entity → Prop
 
 opaque «면허받음» : World → Entity → Entity → Prop
-
-opaque «제1항의경우» : World → Entity → Prop
-
-opaque «공유수면제46조» : World → Entity → Entity → Prop
 
 opaque «상호» : World → Entity → Entity → Prop
 
@@ -921,8 +887,6 @@ opaque «경영지배위반» : World → Entity → Prop
 
 opaque «임대위반» : World → Entity → Prop
 
-opaque «제33조사유해당» : World → Entity → Prop
-
 opaque «면허취소» : World → Entity → Entity → Prop
 
 opaque «면허» : World → Entity → Prop
@@ -1015,10 +979,6 @@ opaque «재허가금지기간» : World → Entity → Entity → Prop
 
 opaque «교육이수» : World → Entity → Prop
 
-opaque «제34조사유» : World → Entity → Prop
-
-opaque «제33조제1항사유» : World → Entity → Prop
-
 opaque «허가신청자» : World → Entity → Prop
 
 opaque «대통령령위임어업종류» : World → Entity → Prop
@@ -1054,8 +1014,6 @@ opaque «동종어업» : World → Entity → Entity → Prop
 opaque «폐업신고» : World → Entity → Entity → Prop
 
 opaque «유예만료또는사유해소» : World → Entity → Prop
-
-opaque «취소횟수2회이상» : World → Entity → Prop
 
 opaque «우선순위제외» : World → Entity → Prop
 
@@ -1373,8 +1331,6 @@ opaque «불법포획채취운반» : World → Entity → Entity → Prop
 
 opaque «관세법위반금고확정» : World → Entity → Prop
 
-opaque «제51조등위반» : World → Entity → Entity → Prop
-
 opaque «제한조건위반» : World → Entity → Entity → Prop
 
 opaque «조치명령위반» : World → Entity → Entity → Prop
@@ -1555,8 +1511,6 @@ def «보관처리반환귀속».delegated : Delegated Unit :=
 
 opaque «어획물» : World → Entity → Prop
 
-opaque «제1항에따른방류곤란» : World → Entity → Prop
-
 opaque «방류» : World → Entity → Entity → Prop
 
 opaque «일시보관» : World → Entity → Entity → Prop
@@ -1564,8 +1518,6 @@ opaque «일시보관» : World → Entity → Entity → Prop
 opaque «표지설치명령» : World → Entity → Entity → Prop
 
 opaque «표지설치» : World → Entity → Entity → Prop
-
-opaque «제1항설치표지» : World → Entity → Prop
 
 opaque «표지훼손행위» : World → Entity → Entity → Prop
 
@@ -2544,7 +2496,7 @@ def A10.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, c1, c2) => («법원» w x)
     --| 조건: 경합범 (x 는 경합범), 제9조제3호죄 (x 는 L001486.A9.I3 에 규정된 죄 (수산업법 위반으로 금고 이상 형을 확정받고 2년이 지나지 않은 자 관련 범죄))
-    cond := fun w (x, e, c1, c2) => ((«경합범» w c1) ∧ («경합범» w c2) ∧ («제9조제3호죄» w c1) ∧ («다른죄» w c2) ∧ («경합범관계» w c1 c2))
+    cond := fun w (x, e, c1, c2) => ((«경합범» w c1) ∧ («경합범» w c2) ∧ («□죄» (.ref "L001486.A9.I3") w c1) ∧ («다른죄» w c2) ∧ («경합범관계» w c1 c2))
     --| 행위: 분리선고 (사건 e 에서 개체 c 의 형을 다른 죄와 분리하여 선고한다)
     act := fun w (x, e, c1, c2) => (∃ e : Entity, ((«분리선고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c1 ∧ Sym.«내용» w e c2))
     --| 면제: -
@@ -2558,7 +2510,7 @@ def A12.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, i, e) => («시장군수구청장» w x)
     --| 조건: 어업면허 (x 는 어업면허), 어업조정필요 (어업조정(漁業調整)을 위하여 필요한 경우), 제33조해당 (면허 x 가 제33조제1항제1호부터 제7호까지의 어느 하나에 해당하는 경우)
-    cond := fun w (x, i, e) => ((«어업면허» w i) ∧ Sym.«행위자» w e x ∧ ((OT.evaluative "어업조정을 위하여 필요한" "L001486.A12" w i) ∨ («제33조해당» w i)))
+    cond := fun w (x, i, e) => ((«어업면허» w i) ∧ Sym.«행위자» w e x ∧ ((OT.evaluative "어업조정을 위하여 필요한" "L001486.A12" w i) ∨ («□해당» (.ref "L001486.A33") w i)))
     --| 행위: 제한 (사건 e 로 면허 x 를 제한함)
     act := fun w (x, i, e) => (∃ e2 : Entity, ((«제한» w e2 i) ∧ Sym.«행위자» w e2 x))
     --| 대체 이행: 조건부과 (사건 e 로 면허 x 에 조건 c 를 붙임)
@@ -2726,7 +2678,7 @@ def A15.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 적용 (법 a 가 수면 x 에 대하여 적용된다)
-    act := fun w x => ¬ (∃ auto3 : Entity, ((«16조2항» w auto3) ∧ (∃ auto4 : Entity, ((«19조1항» w auto4) ∧ (∃ auto5 : Entity, ((«88조1항» w auto5) ∧ («적용/3» w auto3 auto4 auto5))))))) }
+    act := fun w x => ¬ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L001486.A16.P2")) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.ref "L001486.A19.P1")) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L001486.A88.P1")) ∧ («적용/3» w auto3 auto4 auto5))))))) }
 
 --| 수산업법 · L001486.A15.P3 · 규범 N3 (obligation)
 def A15.N3 : NormB (Entity × Entity × Entity) :=
@@ -2839,7 +2791,7 @@ def A18.N2 : NormB (Entity × Entity) :=
     --| 주체: 어업권자 (x 는 어업권을 가진 자)
     subject := fun w (x, k) => («어업권자» w x)
     --| 조건: 공유수면행위 (m 은 어업권자가 그 어업에 필요한 범위에서 하는 공유수면 관리 및 매립에 관한 법률에 따른 행위), 제1항의경우 (x 에 대한 사건이 제1항(행위 허용)의 경우에 해당함)
-    cond := fun w (x, k) => (∃ m : Entity, ((«공유수면행위» w m) ∧ Sym.«행위자» w m x ∧ («제1항의경우» w x)))
+    cond := fun w (x, k) => (∃ m : Entity, ((«공유수면행위» w m) ∧ Sym.«행위자» w m x ∧ («□의경우» (.ref "L001486.A18.P1") w x)))
     --| 행위: 공유수면제46조 (x 가 y 에 관하여 공유수면 관리 및 매립에 관한 법률 제46조를 적용받는다)
     act := fun w (x, k) => ¬ («공유수면제46조» w x k) }
 
@@ -3149,11 +3101,11 @@ def A29.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 어업권자 (x 는 어업권을 가진 자)
     subject := fun w (x, k, a) => («어업권자» w x)
     --| 조건: 어업권취득 (x 는 어업권을 취득한 자)
-    cond := fun w (x, k, a) => ((«어업권취득» w x) ∧ («계속휴업» w k x) ∧ («기간1년이상» w k))
+    cond := fun w (x, k, a) => ((«어업권취득» w x) ∧ («계속휴업» w k x) ∧ («기간□» (.bound .ge (.period { years := 1 })) w k))
     --| 행위: 휴업신고 (x 가 휴업 k 를 시장·군수·구청장에게 신고한다)
     act := fun w (x, k, a) => (∃ e : Entity, ((«휴업신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«상대방» w e a ∧ («기간정함» w k) ∧ («미리» w e)))
     --| 면제: -
-    exempt := fun w (x, k, a) => ((«어업시작전» w x) ∨ («계속휴업2년이상» w x)) }
+    exempt := fun w (x, k, a) => ((«어업시작전» w x) ∨ («계속휴업□» (.bound .ge (.period { years := 2 })) w x)) }
 
 --| 수산업법 · L001486.A29.P2 · 규범 N2 (obligation)
 def A29.N2 : NormB (Entity × Entity × Entity) :=
@@ -3273,7 +3225,7 @@ def A34.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («시장·군수·구청장» w x)
     --| 조건: 면허자 (x 는 어업면허를 받은 자), 부정면허취득 (x 가 거짓이나 부정한 방법으로 어업면허를 받았다), 결격사유해당 (x 가 제9조제1호 결격 사유에 해당하게 되었다), 어업권의무위반 (어업권자 x 가 제29조제1항·제2항 또는 제30조제1항을 위반하였다), 경영지배위반 (어업권자 x 가 제31조를 위반하여 경영을 사실상 지배하게 하였다), 임대위반 (어업권자 x 가 제32조를 위반하여 어업권을 임대하였다), 제33조사유해당 (x 가 제1호~제5호 외에 제33조제1항 각 호 사유에 해당하게 되었다)
-    cond := fun w (x, y) => ((«면허자» w y) ∧ ((«부정면허취득» w y) ∨ («결격사유해당» w y) ∨ («어업권의무위반» w y) ∨ («경영지배위반» w y) ∨ («임대위반» w y) ∨ («제33조사유해당» w y)))
+    cond := fun w (x, y) => ((«면허자» w y) ∧ ((«부정면허취득» w y) ∨ («결격사유해당» w y) ∨ («어업권의무위반» w y) ∨ («경영지배위반» w y) ∨ («임대위반» w y) ∨ («□사유해당» (.ref "L001486.A33") w y)))
     --| 행위: 면허취소가능 (시장ㆍ군수ㆍ구청장 x 가 면허 y 를 해양수산부령에 따라 취소할 수 있다)
     act := fun w (x, y) => («면허취소가능» w x y)
     --| 면제: -
@@ -3431,7 +3383,7 @@ def A40.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 행정관청 (x 는 행정관청)
     subject := fun w (x, e, k) => («행정관청» w x)
     --| 조건: 제34조사유 (사유 x 가 제34조제1호·제3호·제4호·제6호에 해당함), 허가취소 (x 가 y 의 어업허가를 취소당함), 제33조제1항사유 (사유 x 가 제33조제1항제1호~제7호에 해당함)
-    cond := fun w (x, e, k) => (∃ b : Entity, ((«제34조사유» w b) ∧ («허가취소» w e k) ∧ ¬ («제33조제1항사유» w b)))
+    cond := fun w (x, e, k) => (∃ b : Entity, ((«□사유» (.ref "L001486.A34") w b) ∧ («허가취소» w e k) ∧ ¬ («□사유» (.ref "L001486.A33.P1") w b)))
     --| 행위: 허가대상어업 (x 는 허가를 받아야 하는 어업), 재허가금지기간 (사건 e 에서 개체 x 에게 취소일로부터 2년 범위에서 허가하지 않음)
     act := fun w (x, e, k) => (∃ z : Entity, ((«허가대상어업» w z) ∧ («재허가금지기간» w z k))) }
 
@@ -3443,7 +3395,7 @@ def A40.N7 : NormB (Entity) :=
     --| 주체: 허가신청자 (x 는 어업허가를 신청하려는 자)
     subject := fun w x => («허가신청자» w x)
     --| 조건: 제34조사유 (사유 x 가 제34조제1호·제3호·제4호·제6호에 해당함), 허가취소 (x 가 y 의 어업허가를 취소당함)
-    cond := fun w x => (∃ e : Entity, (∃ b : Entity, ((«제34조사유» w b) ∧ («허가취소» w e x))))
+    cond := fun w x => (∃ e : Entity, (∃ b : Entity, ((«□사유» (.ref "L001486.A34") w b) ∧ («허가취소» w e x))))
     --| 행위: 교육이수 (x 가 해양수산부령으로 정하는 교육을 받아야 함)
     act := fun w x => («교육이수» w x) }
 
@@ -3455,7 +3407,7 @@ def A41.N1 : NormB (Entity × Entity) :=
     --| 주체: 행정관청 (x 는 행정관청)
     subject := fun w (x, y) => («행정관청» w x)
     --| 조건: 허가정수 (x 는 허가의 정수(定數)가 있는 어업)
-    cond := fun w (x, y) => ((«허가정수» w y) ∧ («제40조제4항제2호허가정수» w y))
+    cond := fun w (x, y) => ((«허가정수» w y) ∧ («□허가정수» (.ref "L001486.A40.P4.I2") w y))
     --| 행위: 허가신청 (x 가 허가 y 를 신청함), 우선 (x 가 y 에게 우선하여 허가함)
     act := fun w (x, y) => (∀ z : Entity, (((«우선대상» w z) ∧ («허가신청» w z y)) → («우선» w x z))) }
 
@@ -3467,7 +3419,7 @@ def A41.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («자» w x)
     --| 조건: 취소횟수2회이상 (x 는 유효기간에 2회 이상 어업허가가 취소된 자)
-    cond := fun w x => («취소횟수2회이상» w x)
+    cond := fun w x => («취소횟수□» (.bound .ge (.count 2 "회")) w x)
     --| 행위: 우선순위제외 (x 는 허가 우선순위에서 제외됨)
     act := fun w x => («우선순위제외» w x) }
 
@@ -3645,7 +3597,7 @@ def A44.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 추가조건필요 (필요하다고 인정되는 경우), 공익보호어업조정수산자원보호목적 (공익의 보호, 어업조정 또는 수산자원의 번식ㆍ보호를 위하여)
     cond := fun w (x, e, c) => ((Sym.evaluative2 "필요하다고 인정되는 경우" "L001486.A44.P2" w x e) ∧ (OT.evaluative "공익의 보호, 어업조정 또는 수산자원의 번식ㆍ보호를 위하여" "L001486.A44.P2" w e))
     --| 행위: 어업허가 (x 는 제40조에 따른 어업허가), 허가조건 (c 는 허가 e 에 붙는 제한 또는 조건)
-    act := fun w (x, e, c) => (∃ e c : Entity, ((«어업허가» w e) ∧ Sym.«행위자» w e x ∧ («허가조건» w c e) ∧ ¬ («제1항조건» w c))) }
+    act := fun w (x, e, c) => (∃ e c : Entity, ((«어업허가» w e) ∧ Sym.«행위자» w e x ∧ («허가조건» w c e) ∧ ¬ («□조건» (.ref "L001486.A44.P1") w c))) }
 
 --| 수산업법 · L001486.A45.P2 · 규범 N1 (obligation)
 --| [병렬 1/2] 신고 기한 30일(상속 60일)은 기한 조건으로 별도 처리 필요, 신고 절차는 해양수산부령 위임
@@ -3669,7 +3621,7 @@ def A45.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 어업허가어선 (x 는 제40조·제43조에 따라 어업허가를 받은 어선·어구·시설물(어선등)), 기준자격미충족 (x 가 개체 i 에 관하여 기준자격을 갖추지 아니함)
     cond := fun w (x, i, a) => ((«어업허가어선» w i) ∧ («승계» w a x i) ∧ («기준자격미충족» w x i))
     --| 행위: -
-    act := fun w (x, i, a) => (∃ e : Entity, ((«기준자격갖춤» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto16 : Entity, ((«90일» w auto16) ∧ («지체없이기한내» w a e auto16))))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«기준자격갖춤» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.period { days := 90 })) ∧ («지체없이기한내» w a e auto16))))) }
 
 --| 수산업법 · L001486.A45.P3 · 규범 N3 (obligation)
 --| 적합(e): 이 법에 적합 — 불확정 개념 open_texture
@@ -3802,7 +3754,7 @@ def A48.N4 : NormB (Entity) :=
     --| 조건: 신고수리 (x 가 신고 y 를 수리한다)
     cond := fun w e => («신고수리/1» w e)
     --| 행위: 유효기간 (신고 y 의 유효기간이 5년이다), 예외유효기간단축 (유효기간 단축 사유가 있다), 단축 (사건 e 로 개체 y 의 기간을 줄임)
-    act := fun w e => ((∃ auto17 : Entity, ((«5년» w auto17) ∧ («유효기간» w e auto17))) ∨ ((«예외유효기간단축» w e) ∧ (∃ auto18 : Entity, ((«단축/1» w auto18) ∧ («유효기간» w e auto18)))))
+    act := fun w e => ((∃ auto17 : Entity, ((Quantity.denotes w auto17 (.period { years := 5 })) ∧ («유효기간» w e auto17))) ∨ ((«예외유효기간단축» w e) ∧ (∃ auto18 : Entity, ((«단축/1» w auto18) ∧ («유효기간» w e auto18)))))
     --| 면제: 예외유효기간단축 (유효기간 단축 사유가 있다)
     exempt := fun w e => («예외유효기간단축» w e) }
 
@@ -3974,7 +3926,7 @@ def A52.N1 : NormB (Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, r) => («시장군수구청장» w x)
     --| 조건: 어획물운반업등록 (x 가 어획물운반업의 등록을 한 자이다), 외국법령협정위반 (x 가 외국 어업 법령 또는 협정 i 를 위반하였다), 불법포획채취운반 (x 가 목 i 를 위반하여 포획·채취하거나 양식한 수산동식물을 운반하였다), 관세법위반금고확정 (x 가 관세법 위반으로 금고 이상 형이 확정되었고 관세청장이 정지·취소를 요청하였다), 제51조등위반 (x 가 등록 조항 i 를 위반하였다), 제한조건위반 (x 가 제한 또는 조건 i 를 위반하였다), 조치명령위반 (x 가 대통령령 조치 또는 명령 i 를 위반하였다)
-    cond := fun w (x, r) => ((«어획물운반업등록» w r) ∧ (∃ i : Entity, ((«외국법령협정위반» w r i) ∨ («불법포획채취운반» w r i) ∨ («관세법위반금고확정» w r) ∨ («제51조등위반» w r i) ∨ («제한조건위반» w r i) ∨ («조치명령위반» w r i))))
+    cond := fun w (x, r) => ((«어획물운반업등록» w r) ∧ (∃ i : Entity, ((«외국법령협정위반» w r i) ∨ («불법포획채취운반» w r i) ∨ («관세법위반금고확정» w r) ∨ («□등위반» (.ref "L001486.A51") w r i) ∨ («제한조건위반» w r i) ∨ («조치명령위반» w r i))))
     --| 행위: 등록제한가능 (x 의 등록 어획물운반업을 제한할 수 있다), 영업정지가능 (x 에 6개월 이내의 영업 정지를 명할 수 있다), 등록취소가능 (x 의 등록을 취소할 수 있다)
     act := fun w (x, r) => ((«등록제한가능» w r) ∨ («영업정지가능» w r) ∨ («등록취소가능» w r)) }
 
@@ -4000,7 +3952,7 @@ def A54.N1 : NormB (Unit) :=
     --| 조건: -
     cond := fun w () => True
     --| 행위: 어획물운반업 (어업현장에서 양륙지까지 어획물이나 그 제품을 운반하는 사업)
-    act := fun w () => ((∃ auto20 : Entity, ((«어획물운반업» w auto20) ∧ (∃ auto21 : Entity, ((«제11조» w auto21) ∧ («준용» w auto20 auto21))))) ∧ (∃ auto22 : Entity, ((«어획물운반업» w auto22) ∧ (∃ auto23 : Entity, ((«제12조» w auto23) ∧ («준용» w auto22 auto23))))) ∧ (∃ auto24 : Entity, ((«어획물운반업» w auto24) ∧ (∃ auto25 : Entity, ((«제29조제1항» w auto25) ∧ («준용» w auto24 auto25))))) ∧ (∃ auto26 : Entity, ((«어획물운반업» w auto26) ∧ (∃ auto27 : Entity, ((«제29조제2항» w auto27) ∧ («준용» w auto26 auto27))))) ∧ (∃ auto28 : Entity, ((«어획물운반업» w auto28) ∧ (∃ auto29 : Entity, ((«제29조제3항» w auto29) ∧ («준용» w auto28 auto29))))) ∧ (∃ auto30 : Entity, ((«어획물운반업» w auto30) ∧ (∃ auto31 : Entity, ((«제30조제1항» w auto31) ∧ («준용» w auto30 auto31))))) ∧ (∃ auto32 : Entity, ((«어획물운반업» w auto32) ∧ (∃ auto33 : Entity, ((«제30조제3항» w auto33) ∧ («준용» w auto32 auto33))))) ∧ (∃ auto34 : Entity, ((«어획물운반업» w auto34) ∧ (∃ auto35 : Entity, ((«제31조» w auto35) ∧ («준용» w auto34 auto35))))) ∧ (∃ auto36 : Entity, ((«어획물운반업» w auto36) ∧ (∃ auto37 : Entity, ((«제33조제1항제2호» w auto37) ∧ («준용» w auto36 auto37))))) ∧ (∃ auto38 : Entity, ((«어획물운반업» w auto38) ∧ (∃ auto39 : Entity, ((«제33조제1항제3호» w auto39) ∧ («준용» w auto38 auto39))))) ∧ (∃ auto40 : Entity, ((«어획물운반업» w auto40) ∧ (∃ auto41 : Entity, ((«제33조제1항제7호» w auto41) ∧ («준용» w auto40 auto41))))) ∧ (∃ auto42 : Entity, ((«어획물운반업» w auto42) ∧ (∃ auto43 : Entity, ((«제34조제1호» w auto43) ∧ («준용» w auto42 auto43))))) ∧ (∃ auto44 : Entity, ((«어획물운반업» w auto44) ∧ (∃ auto45 : Entity, ((«제34조제3호» w auto45) ∧ («준용» w auto44 auto45))))) ∧ (∃ auto46 : Entity, ((«어획물운반업» w auto46) ∧ (∃ auto47 : Entity, ((«제34조제4호» w auto47) ∧ («준용» w auto46 auto47))))) ∧ (∃ auto48 : Entity, ((«어획물운반업» w auto48) ∧ (∃ auto49 : Entity, ((«제40조제5항» w auto49) ∧ («준용» w auto48 auto49))))) ∧ (∃ auto50 : Entity, ((«어획물운반업» w auto50) ∧ (∃ auto51 : Entity, ((«제43조» w auto51) ∧ («준용» w auto50 auto51))))) ∧ (∃ auto52 : Entity, ((«어획물운반업» w auto52) ∧ (∃ auto53 : Entity, ((«제44조» w auto53) ∧ («준용» w auto52 auto53))))) ∧ (∃ auto54 : Entity, ((«어획물운반업» w auto54) ∧ (∃ auto55 : Entity, ((«제48조제5항» w auto55) ∧ («준용» w auto54 auto55))))) ∧ (∃ auto56 : Entity, ((«어획물운반업» w auto56) ∧ (∃ auto57 : Entity, ((«제49조제1항» w auto57) ∧ («준용» w auto56 auto57))))) ∧ (∃ auto58 : Entity, ((«어획물운반업» w auto58) ∧ (∃ auto59 : Entity, ((«제49조제3항» w auto59) ∧ («준용» w auto58 auto59))))) ∧ (∃ auto60 : Entity, ((«어획물운반업» w auto60) ∧ (∃ auto61 : Entity, ((«제49조제4항» w auto61) ∧ («준용» w auto60 auto61)))))) }
+    act := fun w () => ((∃ auto20 : Entity, ((«어획물운반업» w auto20) ∧ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.ref "L001486.A11")) ∧ («준용» w auto20 auto21))))) ∧ (∃ auto22 : Entity, ((«어획물운반업» w auto22) ∧ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.ref "L001486.A12")) ∧ («준용» w auto22 auto23))))) ∧ (∃ auto24 : Entity, ((«어획물운반업» w auto24) ∧ (∃ auto25 : Entity, ((Quantity.denotes w auto25 (.ref "L001486.A29.P1")) ∧ («준용» w auto24 auto25))))) ∧ (∃ auto26 : Entity, ((«어획물운반업» w auto26) ∧ (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.ref "L001486.A29.P2")) ∧ («준용» w auto26 auto27))))) ∧ (∃ auto28 : Entity, ((«어획물운반업» w auto28) ∧ (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.ref "L001486.A29.P3")) ∧ («준용» w auto28 auto29))))) ∧ (∃ auto30 : Entity, ((«어획물운반업» w auto30) ∧ (∃ auto31 : Entity, ((Quantity.denotes w auto31 (.ref "L001486.A30.P1")) ∧ («준용» w auto30 auto31))))) ∧ (∃ auto32 : Entity, ((«어획물운반업» w auto32) ∧ (∃ auto33 : Entity, ((Quantity.denotes w auto33 (.ref "L001486.A30.P3")) ∧ («준용» w auto32 auto33))))) ∧ (∃ auto34 : Entity, ((«어획물운반업» w auto34) ∧ (∃ auto35 : Entity, ((Quantity.denotes w auto35 (.ref "L001486.A31")) ∧ («준용» w auto34 auto35))))) ∧ (∃ auto36 : Entity, ((«어획물운반업» w auto36) ∧ (∃ auto37 : Entity, ((Quantity.denotes w auto37 (.ref "L001486.A33.P1.I2")) ∧ («준용» w auto36 auto37))))) ∧ (∃ auto38 : Entity, ((«어획물운반업» w auto38) ∧ (∃ auto39 : Entity, ((Quantity.denotes w auto39 (.ref "L001486.A33.P1.I3")) ∧ («준용» w auto38 auto39))))) ∧ (∃ auto40 : Entity, ((«어획물운반업» w auto40) ∧ (∃ auto41 : Entity, ((Quantity.denotes w auto41 (.ref "L001486.A33.P1.I7")) ∧ («준용» w auto40 auto41))))) ∧ (∃ auto42 : Entity, ((«어획물운반업» w auto42) ∧ (∃ auto43 : Entity, ((Quantity.denotes w auto43 (.ref "L001486.A34.I1")) ∧ («준용» w auto42 auto43))))) ∧ (∃ auto44 : Entity, ((«어획물운반업» w auto44) ∧ (∃ auto45 : Entity, ((Quantity.denotes w auto45 (.ref "L001486.A34.I3")) ∧ («준용» w auto44 auto45))))) ∧ (∃ auto46 : Entity, ((«어획물운반업» w auto46) ∧ (∃ auto47 : Entity, ((Quantity.denotes w auto47 (.ref "L001486.A34.I4")) ∧ («준용» w auto46 auto47))))) ∧ (∃ auto48 : Entity, ((«어획물운반업» w auto48) ∧ (∃ auto49 : Entity, ((Quantity.denotes w auto49 (.ref "L001486.A40.P5")) ∧ («준용» w auto48 auto49))))) ∧ (∃ auto50 : Entity, ((«어획물운반업» w auto50) ∧ (∃ auto51 : Entity, ((Quantity.denotes w auto51 (.ref "L001486.A43")) ∧ («준용» w auto50 auto51))))) ∧ (∃ auto52 : Entity, ((«어획물운반업» w auto52) ∧ (∃ auto53 : Entity, ((Quantity.denotes w auto53 (.ref "L001486.A44")) ∧ («준용» w auto52 auto53))))) ∧ (∃ auto54 : Entity, ((«어획물운반업» w auto54) ∧ (∃ auto55 : Entity, ((Quantity.denotes w auto55 (.ref "L001486.A48.P5")) ∧ («준용» w auto54 auto55))))) ∧ (∃ auto56 : Entity, ((«어획물운반업» w auto56) ∧ (∃ auto57 : Entity, ((Quantity.denotes w auto57 (.ref "L001486.A49.P1")) ∧ («준용» w auto56 auto57))))) ∧ (∃ auto58 : Entity, ((«어획물운반업» w auto58) ∧ (∃ auto59 : Entity, ((Quantity.denotes w auto59 (.ref "L001486.A49.P3")) ∧ («준용» w auto58 auto59))))) ∧ (∃ auto60 : Entity, ((«어획물운반업» w auto60) ∧ (∃ auto61 : Entity, ((Quantity.denotes w auto61 (.ref "L001486.A49.P4")) ∧ («준용» w auto60 auto61)))))) }
 
 --| 수산업법 · L001486.A55.P1.I1 · 규범 N1 (power)
 --| N1-N7 은 같은 명령 권한의 나열(호); 각 호 사항을 개별 명령 내용으로 본다
@@ -4339,7 +4291,7 @@ def A65_3.N2 : NormB (Entity × Entity) :=
     --| 주체: 행정관청 (x 는 행정관청)
     subject := fun w (x, i) => («행정관청» w x)
     --| 조건: 어획물 (x 는 어획물이다), 제1항에따른방류곤란 (x 는 제1항에 따라 어획물을 즉시 방류하기 어려운 경우다)
-    cond := fun w (x, i) => ((«어획물» w i) ∧ («제1항에따른방류곤란» w i))
+    cond := fun w (x, i) => ((«어획물» w i) ∧ («□에따른방류곤란» (.ref "L001486.A65_3.P1") w i))
     --| 행위: 필요조치 (c 는 행위 e 로 취해지는 필요한 조치)
     act := fun w (x, i) => (∃ e : Entity, ((OT.evaluative "필요한 조치" "L001486.A67.P2" w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -4363,7 +4315,7 @@ def A66.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, e) => («누구든지» w x)
     --| 조건: 제1항설치표지 (i 는 제66조제1항에 따라 설치된 표지), 표지훼손행위 (사건 e 는 표지 i 를 이전·손괴·변조 또는 은폐한 행위)
-    cond := fun w (x, i, e) => ((«제1항설치표지» w i) ∧ («표지훼손행위» w e i) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, i, e) => ((«□설치표지» (.ref "L001486.A66.P1") w i) ∧ («표지훼손행위» w e i) ∧ Sym.«행위자» w e x)
     --| 행위: -
     act := fun w (x, i, e) => False }
 
@@ -4637,7 +4589,7 @@ def A77.N4 : NormB (Entity × Entity) :=
     --| 행위: 수거기간 (x 는 제1항에 따른 어구 수거 기간)
     act := fun w (x, g) => ¬ (∃ d : Entity, ((«수거기간» w d) ∧ («초과» w g d)))
     --| 면제: 수거기간연장 (사건 e 는 어구 수거 기간의 연장이다 (대상 기간 x)), 천재지변등 (x 는 연장이 필요한 해역 여건 또는 천재지변 등)
-    exempt := fun w (x, g) => (∃ r : Entity, ((«수거기간연장» w r g) ∧ (OT.evaluative "천재지변 등" "L001486.A77.P4" w r) ∧ («15일이내» w r))) }
+    exempt := fun w (x, g) => (∃ r : Entity, ((«수거기간연장» w r g) ∧ (OT.evaluative "천재지변 등" "L001486.A77.P4" w r) ∧ (Quantity.denotes w r (.bound .le (.period { days := 15 }))))) }
 
 --| 수산업법 · L001486.A77.P5 · 규범 N5 (power)
 --| 제78조제1항에 따른 수거·처리
@@ -5252,7 +5204,7 @@ def A99.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사유해당 (사건 k 가 제33조제1항제8·9호 또는 제52조제1항제3~5호 사유에 해당한다)
     cond := fun w (x, k, m) => ((«사유해당/1» w k) ∧ («정지처분» w m) ∧ Sym.«대상» w m k)
     --| 행위: 과징금부과 (사건 e 에서 행정관청 x 가 과징금을 부과한다)
-    act := fun w (x, k, m) => (∃ e f : Entity, ((«과징금부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f ∧ Sym.«내용» w e f ∧ (∃ auto76 : Entity, ((«1억원» w auto76) ∧ («금액하한» w f auto76))))) }
+    act := fun w (x, k, m) => (∃ e f : Entity, ((«과징금부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f ∧ Sym.«내용» w e f ∧ (∃ auto76 : Entity, ((Quantity.denotes w auto76 (.money 100000000)) ∧ («금액하한» w f auto76))))) }
 
 --| 수산업법 · L001486.A99.P3 · 규범 N3 (obligation)
 def A99.N3 : NormB (Entity × Entity) :=
@@ -5438,7 +5390,8 @@ def A108.I1 : SanctionB :=
     --| 부과 요건: 시설훼손방해행위 (c 는 사람 x 가 보호구역의 시설물을 훼손하거나 어업권 행사를 방해하는 행위)
     trigger := fun w x => (∃ i : Entity, («시설훼손방해행위» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 수산업법 · L001486.A108.I2 · 형벌 (필수, 법원)
 def A108.I2 : SanctionB :=
@@ -5448,7 +5401,8 @@ def A108.I2 : SanctionB :=
     --| 부과 요건: 보호구역어업행위 (c 는 사람 x 가 보호구역에서 제28조제4항 각 호의 어업행위를 하는 것)
     trigger := fun w x => (∃ i : Entity, («보호구역어업행위» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 수산업법 · L001486.A108.I3 · 형벌 (필수, 법원)
 def A108.I3 : SanctionB :=
@@ -5458,7 +5412,8 @@ def A108.I3 : SanctionB :=
     --| 부과 요건: 제한정지계류위반 (c 는 제33조제1항 등에 따른 제한·정지 또는 어선 계류처분을 위반한 행위)
     trigger := fun w x => (∃ i : Entity, («제한정지계류위반» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 수산업법 · L001486.A108.I4 · 형벌 (필수, 법원)
 def A108.I4 : SanctionB :=
@@ -5468,7 +5423,8 @@ def A108.I4 : SanctionB :=
     --| 부과 요건: 무허가외국어업도주 (c 는 어업허가 없이 대통령령 외국 배타적 경제수역에서 포획·채취하다 정선·회항명령에 따르지 않고 국내로 도주한 행위)
     trigger := fun w x => (∃ i : Entity, («무허가외국어업도주» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 수산업법 · L001486.A108.I5 · 형벌 (필수, 법원)
 def A108.I5 : SanctionB :=
@@ -5478,7 +5434,8 @@ def A108.I5 : SanctionB :=
     --| 부과 요건: 어선표지미설치 (c 는 제66조를 위반하여 어선에 표지를 설치하지 아니한 행위)
     trigger := fun w x => (∃ i : Entity, («어선표지미설치» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 수산업법 · L001486.A108.I6 · 형벌 (필수, 법원)
 def A108.I6 : SanctionB :=
@@ -5488,7 +5445,8 @@ def A108.I6 : SanctionB :=
     --| 부과 요건: 검사정선회항불응 (c 는 제69조제1항의 장부·서류 검사 또는 정선·회항명령에 따르지 아니한 행위)
     trigger := fun w x => (∃ i : Entity, («검사정선회항불응» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 수산업법 · L001486.A109.I1 · 벌금 (필수, 법원)
 def A109.I1 : SanctionB :=
@@ -5498,7 +5456,8 @@ def A109.I1 : SanctionB :=
     --| 부과 요건: 혼획저감장치부착위반 (x 가 제42조제3항에 따른 혼획저감장치를 어구에 부착하지 아니하고 어구를 사용함)
     trigger := fun w x => («혼획저감장치부착위반» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 수산업법 · L001486.A109.I2 · 벌금 (필수, 법원)
 def A109.I2 : SanctionB :=
@@ -5508,7 +5467,8 @@ def A109.I2 : SanctionB :=
     --| 부과 요건: 혼획어획물부정매매 (x 가 제42조제4항을 위반하여 혼획 어획물을 지정 매매장소 외에서 매매 또는 교환함)
     trigger := fun w x => («혼획어획물부정매매» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 수산업법 · L001486.A109.I3 · 벌금 (필수, 법원)
 def A109.I3 : SanctionB :=
@@ -5518,7 +5478,8 @@ def A109.I3 : SanctionB :=
     --| 부과 요건: 선복량제한위반 (x 가 제58조에 따른 선복량 제한을 위반함)
     trigger := fun w x => («선복량제한위반» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 수산업법 · L001486.A109.I4 · 벌금 (필수, 법원)
 def A109.I4 : SanctionB :=
@@ -5528,7 +5489,8 @@ def A109.I4 : SanctionB :=
     --| 부과 요건: 어구규모제한위반 (x 가 제60조제1항에 따른 어구의 규모등 제한을 위반함)
     trigger := fun w x => («어구규모제한위반» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 수산업법 · L001486.A109.I5 · 벌금 (필수, 법원)
 def A109.I5 : SanctionB :=
@@ -5538,7 +5500,8 @@ def A109.I5 : SanctionB :=
     --| 부과 요건: 어구표시위반 (x 가 제76조제1항을 위반하여 어구에 표시를 하지 아니함)
     trigger := fun w x => («어구표시위반» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 수산업법 · L001486.A14.P5 · 간주 «허가»
 def A14.P5 : Deeming :=

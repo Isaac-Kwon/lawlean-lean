@@ -42,6 +42,9 @@ opaque Chulyeongeum : World → Entity → Prop
 opaque Haekyunghapeneojibeop : World → Entity → Prop
 opaque Hyeopyak : World → Entity → Prop
 
+opaque QWiban : Quantity.Value → World → Entity → Prop
+opaque QJugi : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Haekyunghapgiban : World → Entity → Prop
@@ -111,8 +114,6 @@ opaque Gukgahaekyunghapwiwonhoesimui : World → Entity → Entity → Prop
 opaque Hwakjeong : World → Entity → Entity → Prop
 
 opaque Yeongugaebal : World → Entity → Prop
-
-opaque T5nyeonjugi : World → Entity → Prop
 
 opaque Sihaenggyehoek : World → Entity → Prop
 
@@ -282,8 +283,6 @@ opaque Wiwonhoewiwon : World → Entity → Prop
 
 opaque Wiwonhoesilmuwiwon : World → Entity → Prop
 
-opaque Je15jowiban : World → Entity → Prop
-
 def Haekyunghap : World → Entity → Prop :=
   fun w x => (∃ e : Entity, (∃ a b c : Entity, ((Gabyeounwonjahaek w a) ∧ (Gabyeounwonjahaek w b) ∧ (Yunghapbaneung w e a b) ∧ (Mugeounwonjahaek w c) ∧ (Saengseong w e c) ∧ (Baneungjeonbodamugeoum w c a b))))
 
@@ -336,7 +335,7 @@ def A4.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L010357.A4.P2"
     kind := .obligation
     subject := fun w (x, e1, c) => (Gwahakgisuljeongbotongsinbujanggwan w x)
-    cond := fun w (x, e1, c) => ((T5nyeonjugi w e1) ∧ (Gibongyehoek w c))
+    cond := fun w (x, e1, c) => ((QJugi (.period { years := 5 }) w e1) ∧ (Gibongyehoek w c))
     act := fun w (x, e1, c) => (∃ e2 c2 : Entity, ((Hyeopui w e2 x) ∧ (Gibongyehoek w c2) ∧ (Surip w e2 c2))) }
 
 def A4.N3 : NormB (Entity × Entity) :=
@@ -569,10 +568,11 @@ def A15.N1 : NormB (Entity × Entity × Entity) :=
 
 def A16.P1 : SanctionB :=
   { src := "L010357.A16", sort := "형벌", imposer := "법원", mandatory := true
-    subject := fun w x => (Je15jowiban w x)
+    subject := fun w x => (QWiban (.ref "L010357.A15") w x)
     trigger := fun w x => (∃ i k a : Entity, ((Jikmusangchwideuk w x i) ∧ (Bimil w i) ∧ (Bimilnuseol w a i) ∧ Sym.Actor w a x ∧ Sym.Object w a k))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A15_2 : Deeming :=
   { src := "L010357"

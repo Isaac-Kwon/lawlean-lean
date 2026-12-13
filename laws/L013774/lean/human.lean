@@ -34,8 +34,6 @@ opaque «국가과학기술자문회의심의» : World → Entity → Prop
 opaque «권고/1» : World → Entity → Prop
 opaque «권고내용» : World → Entity → Prop
 opaque «권고받은기관» : World → Entity → Prop
-opaque «기간20일이내» : World → Entity → Entity → Prop
-opaque «기간30일이내» : World → Entity → Entity → Prop
 opaque «기관부담비» : World → Entity → Prop
 opaque «기술료징수/1» : World → Entity → Prop
 opaque «기여» : World → Entity → Entity → Prop
@@ -115,8 +113,6 @@ opaque «정부지원비» : World → Entity → Prop
 opaque «정산/1» : World → Entity → Prop
 opaque «정산결과» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제2항제1호전문기관» : World → Entity → Prop
-opaque «제3호부터제5호사항» : World → Entity → Prop
 opaque «제재대상자소속기관장» : World → Entity → Prop
 opaque «제재부가금대상» : World → Entity → Prop
 opaque «제재처분대상» : World → Entity → Entity → Prop
@@ -159,6 +155,14 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «확인점검/1» : World → Entity → Prop
 opaque «회수/1» : World → Entity → Prop
+
+opaque «□부터□사항» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□전문기관» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «이의신청수리후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
+opaque «통보받은날부터□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -711,8 +715,6 @@ opaque «징수액» : World → Entity → Prop
 
 opaque «사용기관» : World → Entity → Prop
 
-opaque «제11조협약» : World → Entity → Prop
-
 opaque «처리» : World → Entity → Entity → Prop
 
 opaque «정보처리기준» : World → Entity → Prop
@@ -1147,8 +1149,6 @@ opaque «누설» : World → Entity → Entity → Entity → Prop
 
 opaque «이용» : World → Entity → Entity → Entity → Prop
 
-opaque «제39조해당» : World → Entity → Prop
-
 opaque «징역» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
@@ -1156,10 +1156,6 @@ opaque «벌금» : World → Entity → Prop
 opaque «목적외이용» : World → Entity → Entity → Prop
 
 opaque «비밀취급자» : World → Entity → Prop
-
-opaque «징역2년이하» : World → Entity → Prop
-
-opaque «벌금2천만원이하» : World → Entity → Prop
 
 --| 국가연구개발혁신법 · L013774.A2.I4 · 정의 «전문기관»
 def «전문기관» : World → Entity → Prop :=
@@ -1509,7 +1505,7 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 선정평가 (선정평가 (약칭 정의)), 평가 (사건 e 에서 x 가 사항 c 에 관해 평가한다)
     act := fun w (x, k, e) => (∃ e c : Entity, ((«선정평가» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («평가» w e c)))
     --| 면제: -
-    exempt := fun w (x, k, e) => (∃ c : Entity, ((«제3호부터제5호사항» w c) ∧ («목적성격고려» w x c))) }
+    exempt := fun w (x, k, e) => (∃ c : Entity, ((«□부터□사항» (.ref "L013774.A10.P2.I3") (.ref "L013774.A10.P2.I5") w c) ∧ («목적성격고려» w x c))) }
 
 --| 국가연구개발혁신법 · L013774.A11.P1 · 규범 N1 (obligation)
 --| 협약 사항 1~4호는 협약사항 술어로 묶음
@@ -1866,7 +1862,7 @@ def A14.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 평가결과통보받은자 (x 는 평가 결과를 통보받은 자)
     subject := fun w (x, c, a) => («평가결과통보받은자» w x)
     --| 조건: 평가결과통보 (e 는 주체 x 가 상대방 y 에게 평가 결과 c 를 통보하는 사건), 통보받은날부터10일이내 (사건 a 로부터 e 까지 10일 이내)
-    cond := fun w (x, c, a) => (∃ e : Entity, (∃ a0 y : Entity, ((«평가결과통보» w a0 y x c) ∧ (Sym.timely "10일 이내" "L013774.A14.P6" w a0 e))))
+    cond := fun w (x, c, a) => (∃ e : Entity, (∃ a0 y : Entity, ((«평가결과통보» w a0 y x c) ∧ («통보받은날부터□» (.bound .le (.period { days := 10 })) w a0 e))))
     --| 행위: 이의신청 (e 는 주체 x 가 평가 결과 c 에 대해 이의신청하는 사건)
     act := fun w (x, c, a) => (∃ e : Entity, («이의신청» w e x c)) }
 
@@ -1877,7 +1873,7 @@ def A14.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙행정기관의장 (x 는 중앙행정기관의 장)
     subject := fun w (x, c, a) => («중앙행정기관의장» w x)
     --| 조건: 이의신청 (e 는 주체 x 가 평가 결과 c 에 대해 이의신청하는 사건), 이의신청수리후30일이내 (이의신청 접수 a 로부터 조치 e 까지 30일 이내)
-    cond := fun w (x, c, a) => (∃ e : Entity, (∃ a0 w' : Entity, ((«이의신청» w a0 w' c) ∧ (Sym.timely "30일 이내" "L013774.A14.P7" w a0 e))))
+    cond := fun w (x, c, a) => (∃ e : Entity, (∃ a0 w' : Entity, ((«이의신청» w a0 w' c) ∧ («이의신청수리후□» (.bound .le (.period { days := 30 })) w a0 e))))
     --| 행위: 관계자의견청취조치 (e 는 주체 x 가 관계자 의견을 듣고 c 에 필요한 조치를 하는 사건)
     act := fun w (x, c, a) => (∃ e : Entity, («관계자의견청취조치» w e x c)) }
 
@@ -2478,7 +2474,7 @@ def A22.N6 : NormB (Entity × Entity × Entity) :=
     --| 행위: 지정해제 (사건 e 로 x 가 f 의 전문기관 지정을 해제함), 추가지원 (사건 e 로 x 가 f 에 추가 지원을 함), 필요조치 (사건 e 로 x 가 f 에 필요한 조치를 함)
     act := fun w (x, f, e) => ((∃ e1 : Entity, («지정해제/3» w e1 x f)) ∨ (∃ e2 : Entity, («추가지원/3» w e2 x f)) ∨ (∃ e3 : Entity, («필요조치/3» w e3 x f)))
     --| 면제: 지정해제대상제외 (x 는 제2항제1호 전문기관으로서 지정 해제 대상에서 제외됨)
-    exempt := fun w (x, f, e) => ((«제2항제1호전문기관» w f) ∧ («지정해제대상제외» w f)) }
+    exempt := fun w (x, f, e) => ((«□전문기관» (.ref "L013774.A22.P2.I1") w f) ∧ («지정해제대상제외» w f)) }
 
 --| 국가연구개발혁신법 · L013774.A22.P6 · 규범 N7 (obligation)
 def A22.N7 : NormB (Entity × Entity × Entity) :=
@@ -2865,7 +2861,7 @@ def A33.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 제재대상자 (x 는 제재처분의 대상자)
     subject := fun w (x, e, c) => («제재대상자» w x)
     --| 조건: 통지 (x 는 행정절차법 제21조제1항 각 호 사항을 담은 제재처분 사전통지), 이의 (x 는 통지내용에 대한 이의)
-    cond := fun w (x, e, c) => (∃ d : Entity, ((«통지» w c) ∧ Sym.«상대방» w c x ∧ («이의/2» w x c) ∧ («통지수령» w x c d) ∧ («기간20일이내» w c e)))
+    cond := fun w (x, e, c) => (∃ d : Entity, ((«통지» w c) ∧ Sym.«상대방» w c x ∧ («이의/2» w x c) ∧ («통지수령» w x c d) ∧ (Quantity.span .le ({ days := 20 }) w c e)))
     --| 행위: 재검토의견 (x 는 통지내용의 재검토를 요청하는 의견)
     act := fun w (x, e, c) => (∃ e2 r : Entity, ((«재검토의견» w r) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 r ∧ (∃ auto21 : Entity, ((«소관중앙행정기관장» w auto21) ∧ Sym.«상대방» w e2 auto21)))) }
 
@@ -2891,7 +2887,7 @@ def A33.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 재검토의견 (x 는 통지내용의 재검토를 요청하는 의견)
     cond := fun w (x, e, r, c) => ((«재검토의견» w r) ∧ («수령» w x r) ∧ («위원회검토결과» w e) ∧ («참고» w x e))
     --| 행위: 제재처분결정 (x 는 제재처분의 종류와 수준에 관한 결정), 지체없이 (지체 없이)
-    act := fun w (x, e, r, c) => (∃ d : Entity, ((«제재처분결정» w d) ∧ Sym.«행위자» w d x ∧ Sym.«대상» w d c ∧ (Sym.timely "지체 없이" "L013774.A33.P6" w r d) ∧ («기간30일이내» w r d))) }
+    act := fun w (x, e, r, c) => (∃ d : Entity, ((«제재처분결정» w d) ∧ Sym.«행위자» w d x ∧ Sym.«대상» w d c ∧ (Sym.timely "지체 없이" "L013774.A33.P6" w r d) ∧ (Quantity.span .le ({ days := 30 }) w r d))) }
 
 --| 국가연구개발혁신법 · L013774.A33.P6 · 규범 N6 (obligation)
 def A33.N6 : NormB (Entity × Entity × Entity) :=
@@ -3044,7 +3040,7 @@ def A40.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L013774.A40"
     kind := .prohibition
     --| 주체: 제39조해당 (x 는 제39조 각 호의 어느 하나에 해당하거나 해당하였던 사람)
-    subject := fun w (x, e, c, y) => («제39조해당» w x)
+    subject := fun w (x, e, c, y) => («□해당» (.ref "L013774.A39") w x)
     --| 조건: 비밀 (x 는 업무 수행 과정에서 알게 된 비밀)
     cond := fun w (x, e, c, y) => (∃ k : Entity, ((«비밀» w c) ∧ Sym.«행위자» w k x))
     --| 행위: 누설 (사건 e: 행위자 x 가 상대방 y 에게 내용 c 를 알려 줌)
@@ -3059,8 +3055,9 @@ def A41 : SanctionB :=
     subject := fun w x => (∀ x : Entity, ((«비밀취급자» w x) → True))
     --| 부과 요건: 누설 (사건 e: 행위자 x 가 상대방 y 에게 내용 c 를 알려 줌), 목적외이용 (사건 e 는 사람 x 가 비밀 c 를 직무상 목적 외의 용도로 이용한 것)
     trigger := fun w x => (∃ e c : Entity, (((«누설/2» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) ∨ ((«목적외이용» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)))
-    capOk := fun w x m => ((«징역2년이하» w x) → m ≤ 0) ∧ ((«벌금2천만원이하» w x) → m ≤ 20000000)
-    violates := [] }
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 2 })) w x) → m ≤ 0) ∧ ((«벌금□» (.bound .le (.money 20000000)) w x) → m ≤ 20000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 국가연구개발혁신법 · L013774 · 간주 «협약 변경»
 def A11.P3 : Deeming :=

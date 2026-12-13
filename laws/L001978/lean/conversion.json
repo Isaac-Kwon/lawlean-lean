@@ -1,30 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T14ilinae",
-   "term": "<<14일이내>>"
-  },
-  {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
-  },
-  {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
-  },
-  {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
-  },
-  {
-   "ident": "T6gaewolinae",
-   "term": "<<6개월이내>>"
-  },
-  {
    "ident": "I12",
    "term": "<<I1-2>>"
   },
@@ -35,6 +11,34 @@
   {
    "ident": "DelegatedJeolcha",
    "term": "<<delegated_절차>>"
+  },
+  {
+   "ident": "QGeomsa",
+   "term": "<<□검사>>"
+  },
+  {
+   "ident": "QYocheong",
+   "term": "<<□요청>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QUigyeongu",
+   "term": "<<□의경우>>"
+  },
+  {
+   "ident": "QJoe",
+   "term": "<<□죄>>"
+  },
+  {
+   "ident": "QJunyong",
+   "term": "<<□준용>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gaipgeumjijogeon",
@@ -705,8 +709,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan6gaewolinae",
-   "term": "<<기간6개월이내>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigwan",
@@ -1945,8 +1949,8 @@
    "term": "<<시장군수구청장>>"
   },
   {
-   "ident": "Sijeomhu3nyeon",
-   "term": "<<시점후3년>>"
+   "ident": "SijeomhuQ",
+   "term": "<<시점후□>>"
   },
   {
    "ident": "Sijeonggwongo",
@@ -2617,8 +2621,8 @@
    "term": "<<위원>>"
   },
   {
-   "ident": "Wiwonimgi3nyeon",
-   "term": "<<위원임기3년>>"
+   "ident": "WiwonimgiQ",
+   "term": "<<위원임기□>>"
   },
   {
    "ident": "Wiwonjang",
@@ -2789,8 +2793,8 @@
    "term": "<<유효기간>>"
   },
   {
-   "ident": "Yuhyogigan3nyeon",
-   "term": "<<유효기간3년>>"
+   "ident": "YuhyogiganQ",
+   "term": "<<유효기간□>>"
   },
   {
    "ident": "Yuhyogigangyeonggwa",
@@ -2985,8 +2989,8 @@
    "term": "<<자격취소세부>>"
   },
   {
-   "ident": "Jagyeokchwisohu1nyeonmigyeonggwa",
-   "term": "<<자격취소후1년미경과>>"
+   "ident": "JagyeokchwisohuQMigyeonggwa",
+   "term": "<<자격취소후□미경과>>"
   },
   {
    "ident": "Jagyeokchwisohugigan",
@@ -3293,8 +3297,8 @@
    "term": "<<정지기간>>"
   },
   {
-   "ident": "Jeongjigigan6gaewolinae",
-   "term": "<<정지기간6개월이내>>"
+   "ident": "JeongjigiganQ",
+   "term": "<<정지기간□>>"
   },
   {
    "ident": "Jeongjigigansanghan",
@@ -3337,52 +3341,12 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je108joje2hangwiban",
-   "term": "<<제108조제2항위반>>"
-  },
-  {
-   "ident": "Je108joje3hangwiban",
-   "term": "<<제108조제3항위반>>"
-  },
-  {
-   "ident": "Je118jojoe",
-   "term": "<<제118조죄>>"
-  },
-  {
-   "ident": "Je132joui17simpan",
-   "term": "<<제132조의17심판>>"
-  },
-  {
    "ident": "Je13jo2hang3hang",
    "term": "<<제13조2항3항>>"
   },
   {
-   "ident": "Je13jo4hang",
-   "term": "<<제13조4항>>"
-  },
-  {
-   "ident": "Je1hangyocheong",
-   "term": "<<제1항요청>>"
-  },
-  {
-   "ident": "Je1hanguigyeongu",
-   "term": "<<제1항의경우>>"
-  },
-  {
-   "ident": "Je1hohaedang",
-   "term": "<<제1호해당>>"
-  },
-  {
    "ident": "Je3ja",
    "term": "<<제3자>>"
-  },
-  {
-   "ident": "Je79jogeomsa",
-   "term": "<<제79조검사>>"
-  },
-  {
-   "ident": "Je84jojunyong",
-   "term": "<<제84조준용>>"
   },
   {
    "ident": "Jegong",
@@ -3513,6 +3477,10 @@
    "term": "<<준용>>"
   },
   {
+   "ident": "JunyongQ",
+   "term": "<<준용□>>"
+  },
+  {
    "ident": "Junyongdaesang",
    "term": "<<준용대상>>"
   },
@@ -3543,10 +3511,6 @@
   {
    "ident": "Junyongje13jo2hang3hang1",
    "term": "<<준용제13조2항3항/1>>"
-  },
-  {
-   "ident": "Junyongje13jo4hang",
-   "term": "<<준용제13조4항>>"
   },
   {
    "ident": "Jungdaewiban",

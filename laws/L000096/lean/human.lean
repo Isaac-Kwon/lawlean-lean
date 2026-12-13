@@ -69,6 +69,14 @@ opaque «특별시장_광역시장» : World → Entity → Prop
 opaque «행정지원/1» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□시설개선명령» : Quantity.Value → World → Entity → Prop
+opaque «검사일전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «징역이상집행종료□미경과» : Quantity.Value → World → Entity → Prop
+opaque «허가취소후□미경과» : Quantity.Value → World → Entity → Prop
+
+opaque «제12조6호취소» : World → Entity → Prop
+
 opaque «목적선언» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
@@ -213,10 +221,6 @@ opaque «피성년후견인또는피한정후견인» : World → Entity → Pro
 
 opaque «파산선고복권미필» : World → Entity → Prop
 
-opaque «허가취소후2년미경과» : World → Entity → Prop
-
-opaque «징역이상집행종료2년미경과» : World → Entity → Prop
-
 opaque «집행유예중» : World → Entity → Prop
 
 opaque «결격임원» : World → Entity → Entity → Prop
@@ -224,8 +228,6 @@ opaque «결격임원» : World → Entity → Entity → Prop
 opaque «허가승인» : World → Entity → Prop
 
 opaque «제1호2호결격» : World → Entity → Prop
-
-opaque «제12조6호취소» : World → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
 
@@ -585,8 +587,6 @@ opaque «사용정지명령» : World → Entity → Entity → Prop
 
 opaque «기간정함» : World → Entity → Entity → Prop
 
-opaque «제1항시설개선명령» : World → Entity → Prop
-
 opaque «운송중운행장애또는궤도운송사고발생» : World → Entity → Prop
 
 opaque «이용객안전확보조치» : World → Entity → Entity → Prop
@@ -628,8 +628,6 @@ opaque «정보제공요청» : World → Entity → Entity → Prop
 opaque «업무» : World → Entity → Prop
 
 opaque «정보» : World → Entity → Prop
-
-opaque «제1항사항» : World → Entity → Prop
 
 opaque «도모» : World → Entity → Entity → Prop
 
@@ -971,7 +969,7 @@ def A6.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조))
     subject := fun w x => ((«사람» w x) ∨ («법인» w x))
     --| 조건: 피성년후견인또는피한정후견인 (x 는 피성년후견인 또는 피한정후견인), 파산선고복권미필 (x 는 파산선고를 받고 복권되지 아니한 사람), 허가취소후2년미경과 (x 는 이 법에 따라 허가 또는 승인이 취소된 후 2년이 지나지 아니한 사람), 제12조6호취소 (x 는 제12조제1항제6호에 따라 허가 또는 승인이 취소된 경우), 징역이상집행종료2년미경과 (x 는 이 법 위반으로 징역 이상의 형을 선고받고 그 집행이 끝난 날 또는 집행을 받지 아니하기로 확정된 날부터 2년이 지나지 아니한 사람), 집행유예중 (x 는 이 법 위반으로 징역 이상의 형의 집행유예를 선고받고 그 유예기간 중에 있는 사람), 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조)), 결격임원 (y 는 법인 x 의 임원 중 제1호부터 제5호의 결격사유에 해당하는 사람)
-    cond := fun w x => ((«피성년후견인또는피한정후견인» w x) ∨ («파산선고복권미필» w x) ∨ ((«허가취소후2년미경과» w x) ∧ ¬ («제12조6호취소» w x)) ∨ («징역이상집행종료2년미경과» w x) ∨ («집행유예중» w x) ∨ ((«법인» w x) ∧ (∃ y : Entity, («결격임원» w x y))))
+    cond := fun w x => ((«피성년후견인또는피한정후견인» w x) ∨ («파산선고복권미필» w x) ∨ ((«허가취소후□미경과» (.period { years := 2 }) w x) ∧ ¬ («제12조6호취소» w x)) ∨ («징역이상집행종료□미경과» (.period { years := 2 }) w x) ∨ («집행유예중» w x) ∨ ((«법인» w x) ∧ (∃ y : Entity, («결격임원» w x y))))
     --| 행위: 허가승인 (x 는 궤도사업의 허가 또는 전용궤도의 승인)
     act := fun w x => (∃ e : Entity, ((«허가승인» w e) ∧ Sym.«행위자» w e x)) }
 
@@ -1455,7 +1453,7 @@ def A23.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관), 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장), 특별시장광역시장 (x 는 특별시장ㆍ광역시장)
     subject := fun w (x, i, e) => ((«국토교통부장관» w x) ∨ («시장군수구청장» w x) ∨ («특별시장광역시장» w x))
     --| 조건: 제1항시설개선명령 (사건 e 는 제23조제1항에 따른 시설개선명령), 궤도시설 (x 는 궤도시설)
-    cond := fun w (x, i, e) => (∃ e0 : Entity, ((«제1항시설개선명령» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 i ∧ («궤도시설» w i)))
+    cond := fun w (x, i, e) => (∃ e0 : Entity, ((«□시설개선명령» (.ref "L000096.A23.P1") w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 i ∧ («궤도시설» w i)))
     --| 행위: 기간정함 (사건 e 는 사용정지 기간을 정하는 행위), 사용정지명령 (사건 e 는 궤도시설 i 의 사용정지를 명하는 행위)
     act := fun w (x, i, e) => (∃ e1 f : Entity, ((«기간정함» w e1 f) ∧ Sym.«행위자» w e1 x ∧ («사용정지명령» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1549,7 +1547,7 @@ def A26_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, b, c) => («국토교통부장관» w x)
     --| 조건: 제1항사항 (x 는 제1항 각 호의 사항(포함 정보))
-    cond := fun w (x, b, c) => («제1항사항» w c)
+    cond := fun w (x, b, c) => («□사항» (.ref "L000096.A26_2.P1") w c)
     --| 행위: 정보제공요청 (e 는 개체 c(정보)의 제공 요청), 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장), 궤도사업자 (x 는 제4조에 따라 궤도사업 허가를 받은 자), 전용궤도운영자 (x 는 제5조에 따라 전용궤도 승인을 받거나 신고를 한 자), 안전검사전문기관 (x 는 제20조에 따른 안전검사전문기관)
     act := fun w (x, b, c) => (∃ e : Entity, ((«정보제공요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e c ∧ ((«시장군수구청장» w b) ∨ («궤도사업자» w b) ∨ («전용궤도운영자» w b) ∨ («안전검사전문기관» w b)))) }
 
@@ -1684,7 +1682,7 @@ def A30.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 검사를하다 (x 가 y 에 대해 검사를 함(조건 술어)), 궤도사업자 (x 는 제4조에 따라 궤도사업 허가를 받은 자), 전용궤도운영자 (x 는 제5조에 따라 전용궤도 승인을 받거나 신고를 한 자)
     cond := fun w (x, i, y, e) => (((«검사를하다» w x i) ∧ («궤도사업자» w y)) ∨ («전용궤도운영자» w y))
     --| 행위: 검사계획통지 (사건 e 는 개체 y 에게 검사계획(일시·이유·내용 포함)을 알린 것), 검사일전7일 (사건 e 가 검사 시작 7일 전까지 이루어짐)
-    act := fun w (x, i, y, e) => (∃ e : Entity, ((«검사계획통지» w e y i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Sym.evaluative2 "검사일 7일 전까지" "L000096.A30.P2" w e i)))
+    act := fun w (x, i, y, e) => (∃ e : Entity, ((«검사계획통지» w e y i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («검사일전□» (.period { days := 7 }) w e i)))
     --| 면제: 긴급또는증거인멸우려 (x 에 대한 사전통지가 검사 목적을 해칠 것으로 인정되는 상황)
     exempt := fun w (x, i, y, e) => (OT.evaluative "긴급한 경우나 사전에 알리면 증거인멸 등으로 검사의 목적을 달성할 수 없다고 인정하는 경우" "L000096.A30.P2" w i) }
 

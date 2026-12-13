@@ -42,7 +42,6 @@ opaque «이러닝산업거래질서확립목적» : World → Entity → Prop
 opaque «이러닝콘텐츠제작» : World → Entity → Prop
 opaque «적용권장/1» : World → Entity → Prop
 opaque «점검/1» : World → Entity → Prop
-opaque «제5항위반» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제정/1» : World → Entity → Prop
 opaque «중앙행정기관의장» : World → Entity → Prop
@@ -62,6 +61,8 @@ opaque «해소» : World → Entity → Prop
 opaque «행동규범채택» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «활성화/1» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -1659,7 +1660,7 @@ def A25.N7 : NormB (Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, y) => («산업통상부장관» w x)
     --| 조건: 위반적발 (x 는 제5항 위반 행위를 적발한 사건)
-    cond := fun w (x, y) => ((«위반적발» w y) ∧ («제5항위반» w y))
+    cond := fun w (x, y) => ((«위반적발» w y) ∧ («□위반» (.ref "L009626.A25.P5") w y))
     --| 행위: 요청 (사건 e 로 개체 y 에 요청함), 필요조치 (x 는 관계 기관의 장이 취할 필요한 조치)
     act := fun w (x, y) => (∃ e : Entity, ((«요청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto13 : Entity, ((«관계기관장» w auto13) ∧ Sym.«상대방» w e auto13)) ∧ (∃ auto14 : Entity, ((«필요조치» w auto14) ∧ Sym.«내용» w e auto14)))) }
 

@@ -7,11 +7,13 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001135
 open Lawlean Lawlean.Sym
 
-opaque T2ju : World → Entity → Prop
 opaque Guseongwon : World → Entity → Entity → Prop
 opaque Gihan : World → Entity → Entity → Prop
 opaque Jeokyong : World → Entity → Prop
 opaque Hyeonggamgyeong : World → Entity → Prop
+
+opaque QDanche : Quantity.Value → World → Entity → Prop
+opaque YugijingyeokQ : Quantity.Value → World → Entity → Prop
 
 opaque Haengwi : World → Entity → Prop
 
@@ -65,10 +67,6 @@ opaque Hyeongjangdangigajung : World → Entity → Entity → Prop
 
 opaque Jageumjegong : World → Entity → Entity → Entity → Prop
 
-opaque Je4jodanche : World → Entity → Prop
-
-opaque Yugijingyeok3nyeonisang : World → Entity → Prop
-
 opaque Misubeomcheobeol : World → Entity → Prop
 
 opaque Jeoebeomjoe : World → Entity → Prop
@@ -112,8 +110,6 @@ opaque Jeongbonuseol : World → Entity → Entity → Prop
 opaque Dojuyongi : World → Entity → Entity → Entity → Prop
 
 opaque Susuyoguyaksok : World → Entity → Entity → Prop
-
-opaque Je1hangjoe : World → Entity → Entity → Prop
 
 opaque Gwanhal : World → Entity → Entity → Prop
 
@@ -176,15 +172,15 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001135.A5.P1"
     kind := .declaration
     subject := fun w (x, c, k) => (Saram w x)
-    cond := fun w (x, c, k) => ((Je4jodanche w k) ∧ (Dancheiyongbeomjoe w x c) ∧ (Beomjoe w c))
+    cond := fun w (x, c, k) => ((QDanche (.ref "L001135.A4") w k) ∧ (Dancheiyongbeomjoe w x c) ∧ (Beomjoe w c))
     act := fun w (x, c, k) => (∃ e : Entity, ((Hyeongjangdangigajung w e c) ∧ Sym.Actor w e x)) }
 
 def A5.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001135.A5.P2"
     kind := .obligation
     subject := fun w (x, g, m, e) => (Saram w x)
-    cond := fun w (x, g, m, e) => ((Je4jodanche w g) ∧ ¬ (Guseongwon w x g) ∧ (Jageumjegong w e x g) ∧ Sym.Object w e m)
-    act := fun w (x, g, m, e) => (∃ h : Entity, ((Yugijingyeok3nyeonisang w h) ∧ Sym.Actor w e x)) }
+    cond := fun w (x, g, m, e) => ((QDanche (.ref "L001135.A4") w g) ∧ ¬ (Guseongwon w x g) ∧ (Jageumjegong w e x g) ∧ Sym.Object w e m)
+    act := fun w (x, g, m, e) => (∃ h : Entity, ((YugijingyeokQ (.bound .ge (.period { years := 3 })) w h) ∧ Sym.Actor w e x)) }
 
 def A6.N1 : NormB (Entity) :=
   { src := "L001135.A6"
@@ -227,7 +223,7 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (y, z, e) => (∃ w' : Entity, (Yogujeopsu w y w'))
     cond := fun w (y, z, e) => (∃ w' : Entity, (Yogujeopsu w y w'))
-    act := fun w (y, z, e) => (∃ c f : Entity, ((Haengjeongcheobun w y z) ∧ (Tongbo w f y c) ∧ (∃ auto1 : Entity, ((T2ju w auto1) ∧ (Gihan w f auto1))))) }
+    act := fun w (y, z, e) => (∃ c f : Entity, ((Haengjeongcheobun w y z) ∧ (Tongbo w f y c) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { weeks := 2 })) ∧ (Gihan w f auto1))))) }
 
 def A5.P2 : SanctionB :=
   { src := "L001135", sort := "형벌", imposer := "법원", mandatory := true

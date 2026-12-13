@@ -1,0 +1,121 @@
+{
+ "counts": {
+  "typed": 6,
+  "typed_denotes": 1,
+  "typed_generic": 4,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "1명당",
+   "owner": "A6.N3",
+   "src": "L011559.A6.P2",
+   "status": "typed",
+   "stem": "□당",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "명"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "최고5천만원초과",
+   "owner": "A6.N3",
+   "src": "L011559.A6.P2",
+   "status": "typed",
+   "stem": "최고□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 50000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A9.N1",
+   "src": "L011559.A9.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "신청일로부터60일이내",
+   "owner": "A11.N2",
+   "src": "L011559.A11.P2",
+   "status": "typed",
+   "stem": "신청일로부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "경과90일",
+   "owner": "A14.N1",
+   "src": "L011559.A14.P1",
+   "status": "typed",
+   "stem": "경과□",
+   "values": [
+    {
+     "days": 90,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기한60일이내",
+   "owner": "A14.N2",
+   "src": "L011559.A14.P2",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

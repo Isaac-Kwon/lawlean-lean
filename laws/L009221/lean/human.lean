@@ -37,7 +37,6 @@ opaque «권고/1» : World → Entity → Prop
 opaque «권고또는의견표명/1» : World → Entity → Prop
 opaque «권고의견이행/1» : World → Entity → Prop
 opaque «권익위원회의» : World → Entity → Prop
-opaque «기한30일이내» : World → Entity → Entity → Prop
 opaque «기한내/3» : World → Entity → Entity → Entity → Prop
 opaque «납부/1» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
@@ -140,6 +139,14 @@ opaque «협조요청/1» : World → Entity → Prop
 opaque «형사소송법적용» : World → Entity → Prop
 opaque «활동지원/1» : World → Entity → Prop
 opaque «후임» : World → Entity → Prop
+
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□에따른» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당/1.1» : Quantity.Value → World → Entity → Prop
+opaque «날짜이내□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «신청일로부터□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «설치» : World → Entity → Entity → Prop
 
@@ -306,8 +313,6 @@ opaque «출석위원» : World → Entity → Entity → Prop
 opaque «재적위원» : World → Entity → Entity → Prop
 
 opaque «찬성» : World → Entity → Entity → Prop
-
-opaque «제20조1항4호사항» : World → Entity → Prop
 
 opaque «심의의결관여불가위원» : World → Entity → Prop
 
@@ -515,8 +520,6 @@ opaque «지방의회동의» : World → Entity → Entity → Prop
 
 opaque «연속임기» : World → Entity → Prop
 
-opaque «임기4년» : World → Entity → Prop
-
 opaque «결원» : World → Entity → Entity → Prop
 
 opaque «임기만료된» : World → Entity → Prop
@@ -556,8 +559,6 @@ opaque «조사중단» : World → Entity → Entity → Prop
 opaque «사유통보» : World → Entity → Entity → Prop
 
 opaque «조사미실시사유» : World → Entity → Entity → Prop
-
-opaque «제43조해당» : World → Entity → Entity → Prop
 
 opaque «고충민원내용거짓» : World → Entity → Prop
 
@@ -768,8 +769,6 @@ opaque «관계» : World → Entity → Entity → Prop
 opaque «신고내용특정사항» : World → Entity → Prop
 
 opaque «확인가능사항» : World → Entity → Entity → Prop
-
-opaque «제29조제2항해당» : World → Entity → Prop
 
 opaque «요구» : World → Entity → Entity → Prop
 
@@ -1109,21 +1108,13 @@ opaque «감사실시여부결정» : World → Entity → Entity → Entity →
 
 opaque «감사청구됨» : World → Entity → Prop
 
-opaque «제72조제1항본문» : World → Entity → Prop
-
 opaque «감사청구접수» : World → Entity → Entity → Prop
-
-opaque «제72조제1항단서» : World → Entity → Prop
-
-opaque «접수일30일이내» : World → Entity → Prop
 
 opaque «기각» : World → Entity → Entity → Entity → Prop
 
 opaque «기각결정» : World → Entity → Entity → Prop
 
 opaque «기각결정날짜» : World → Entity → Prop
-
-opaque «날짜이내10일» : World → Entity → Entity → Prop
 
 opaque «감사원규칙» : World → Prop
 def «감사원규칙».delegated : Delegated Unit :=
@@ -1295,8 +1286,6 @@ opaque «범죄» : World → Entity → Prop
 
 opaque «업무추진» : World → Entity → Entity → Prop
 
-opaque «제12조업무» : World → Entity → Prop
-
 opaque «고위공직자범죄수사처» : World → Entity → Prop
 
 opaque «행정심판사항» : World → Entity → Prop
@@ -1314,8 +1303,6 @@ opaque «위반한자» : World → Entity → Prop
 opaque «인적사항공개금지위반» : World → Entity → Entity → Prop
 
 opaque «자료위반» : World → Entity → Prop
-
-opaque «제1항에따른» : World → Entity → Prop
 
 opaque «취업제한기관» : World → Entity → Prop
 
@@ -1415,7 +1402,7 @@ def «개인또는단체» : World → Entity → Prop :=
 
 --| 부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 · L009221.A82.P2 · 정의 «비위면직자등»
 def «비위면직자등» : World → Entity → Prop :=
-  fun w x => (∃ b : Entity, ((«제1항에따른» w b) ∧ («비위면직자» w x)))
+  fun w x => (∃ b : Entity, ((«□에따른» (.ref "L009221.A82.P1") w b) ∧ («비위면직자» w x)))
 
 --| 부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 · L009221.A1 · 규범 N1 (constitutive)
 --| 조문 전체가 목적 선언 문장이므로 하위 절들은 declarative 로 vocab 에 기록하지 않고 N1 의 목적 기술로 대체
@@ -1701,7 +1688,7 @@ def A19.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 찬성 (y 가 사건 e 의 안건에 찬성함), 의결 (사건 e 는 개체 x 에 대한 의결)
     act := fun w (x, e, m) => (∃ y : Entity, ((«찬성» w y e) ∧ («의결/1» w e)))
     --| 면제: 제20조1항4호사항 (x 는 제20조제1항제4호의 사항)
-    exempt := fun w (x, e, m) => (∃ c : Entity, ((«제20조1항4호사항» w c) ∧ («안건» w e c) ∧ False))
+    exempt := fun w (x, e, m) => (∃ c : Entity, ((«□사항» (.ref "L009221.A20.P1.I4") w c) ∧ («안건» w e c) ∧ False))
     --| 대체 이행: -
     alt := fun w (x, e, m) => False }
 
@@ -2264,7 +2251,7 @@ def A41.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 조사 (사건 e 는 x 가 고충민원 k 에 대해 조사를 실시하는 것), 지체없이 (지체 없이)
     act := fun w (x, k, a) => (∃ e : Entity, ((«조사/3» w e x k) ∧ (Sym.timely "지체 없이" "L009221.A56" w a e)))
     --| 면제: 제43조해당 (사건 k 가 제43조제1항 각 호 중 하나에 해당함), 고충민원내용거짓 (x 는 고충민원 내용이 거짓인 것), 정당한사유없음 (행위에 정당한 사유가 없음), 고충민원아님 (x 는 고충민원에 해당하지 아니함), 조사부적절 (조사하는 것이 적절하지 아니하다고 인정하는 사항)
-    exempt := fun w (x, k, a) => ((∃ j : Entity, («제43조해당» w k j)) ∨ («고충민원내용거짓» w k) ∨ (OT.evaluative "정당한 사유 없이" "L009221.A90.P3" w k) ∨ («고충민원아님» w k) ∨ (OT.evaluative "조사하는 것이 적절하지 아니하다고 인정하는 사항" "L009221.A41.P1.I3" w k)) }
+    exempt := fun w (x, k, a) => ((∃ j : Entity, («□해당» (.ref "L009221.A43") w k j)) ∨ («고충민원내용거짓» w k) ∨ (OT.evaluative "정당한 사유 없이" "L009221.A90.P3" w k) ∨ («고충민원아님» w k) ∨ (OT.evaluative "조사하는 것이 적절하지 아니하다고 인정하는 사항" "L009221.A41.P1.I3" w k)) }
 
 --| 부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 · L009221.A41.P2 · 규범 N2 (permission)
 --| 조사를 개시한 후 계속 필요 없다고 인정하는 경우 중지·중단 가능
@@ -2449,7 +2436,7 @@ def A50.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 권고또는의견표명 (e 는 권익위원회가 관계 행정기관등의 장에게 하는 권고 또는 의견표명 사건)
     cond := fun w (x, e, c) => («권고또는의견표명» w e c)
     --| 행위: 처리결과통보 (사건 e 로 행위자가 처리결과 c 를 권익위원회에 통보함), 권익위원회 (x 는 국민권익위원회(위원회))
-    act := fun w (x, e, c) => (∃ e2 : Entity, ((«처리결과통보» w e2 c) ∧ Sym.«행위자» w e2 x ∧ (∃ auto5 : Entity, ((«권익위원회» w auto5) ∧ Sym.«상대방» w e2 auto5)) ∧ Sym.«내용» w e2 c ∧ («기한30일이내» w e e2))) }
+    act := fun w (x, e, c) => (∃ e2 : Entity, ((«처리결과통보» w e2 c) ∧ Sym.«행위자» w e2 x ∧ (∃ auto5 : Entity, ((«권익위원회» w auto5) ∧ Sym.«상대방» w e2 auto5)) ∧ Sym.«내용» w e2 c ∧ (Quantity.span .le ({ days := 30 }) w e e2))) }
 
 --| 부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 · L009221.A50.P2 · 규범 N3 (obligation)
 def A50.N3 : NormB (Entity × Entity × Entity) :=
@@ -2750,7 +2737,7 @@ def A59.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 신고사항 (x 는 위원회에 접수된 부패행위 신고사항), 접수 (사건 e 로 위원회 x 가 신고사항 k 를 접수함), 관계 (y 는 신고사항 k 와 관계된 신고자이다), 신고자 (x 는 부패행위를 신고하는 자)
     cond := fun w (x, k, y, c) => ((«신고사항» w k) ∧ («접수» w x k) ∧ («관계» w y k) ∧ («신고자» w y))
     --| 행위: 확인가능사항 (사건 e 에서 위원회가 신고자 y 에게 사항 c 를 확인할 수 있다), 제29조제2항해당 (c 는 신고내용이 제29조제2항 각 호 중 하나에 해당하는지 여부에 관한 사항)
-    act := fun w (x, k, y, c) => (∃ e : Entity, ((«확인가능사항» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («제29조제2항해당» w c))) }
+    act := fun w (x, k, y, c) => (∃ e : Entity, ((«확인가능사항» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («□해당/1.1» (.ref "L009221.A29.P2") w c))) }
 
 --| 부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 · L009221.A59.P2 · 규범 N3 (permission)
 def A59.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -3262,7 +3249,7 @@ def A70.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 국민권익위원회)
     subject := fun w (x, i, a, s) => («위원회» w x)
     --| 조건: 보상금지급신청 (x 는 제68조에 따른 보상금의 지급신청(사건 또는 대상) — 사용 시 x 는 신청을 한 신청인), 신청일로부터90일이내 (신청일부터 90일 이내), 특별사유 (특별한 사유)
-    cond := fun w (x, i, a, s) => ((«보상금지급신청» w i) ∧ Sym.«행위자» w a x ∧ (Sym.timely "신청일부터 90일 이내" "L009221.A70.P1" w s a) ∧ ¬ (OT.evaluative "특별한 사유" "L009221.A70.P1" w x))
+    cond := fun w (x, i, a, s) => ((«보상금지급신청» w i) ∧ Sym.«행위자» w a x ∧ («신청일로부터□» (.bound .le (.period { days := 90 })) w s a) ∧ ¬ (OT.evaluative "특별한 사유" "L009221.A70.P1" w x))
     --| 행위: 지급여부결정 (사건 e 는 개체 i(보상금)에 대한 지급여부 및 지급금액을 정하는 결정 행위)
     act := fun w (x, i, a, s) => (∃ e : Entity, ((«지급여부결정» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 특별사유 (특별한 사유)
@@ -3485,7 +3472,7 @@ def A72.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L009221.A72.P1"
     kind := .permission
     --| 주체: 국민 (x 는 대한민국 국민), 18세이상 (x 는 18세 이상의 국민)
-    subject := fun w (x, y, e) => ((«국민» w x) ∧ (OT.evaluative "18세 이상의 국민" "L009221.A72.P1" w x))
+    subject := fun w (x, y, e) => ((«국민» w x) ∧ (Quantity.ageIs .ge 18 w x))
     --| 조건: 사무처리 (기관 y 의 사무처리 k), 공익현저침해 (사무처리 k 가 법령위반 또는 부패행위로 공익을 현저히 해함)
     cond := fun w (x, y, e) => (∃ k : Entity, ((«사무처리» w k y) ∧ (Sym.evaluative2 "공익을 현저히 해하는" "L009221.A72.P1" w k y)))
     --| 행위: 감사청구 (사건 e 가 기관 y 에 대한 감사청구 행위이다), 국민연서 (x 는 감사청구에 필요한 일정 수 이상의 국민 연서), 인구요건
@@ -3548,7 +3535,7 @@ def A74.N4 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 기각결정 (x 가 감사청구 k 를 기각하는 결정을 함), 기각결정날짜 (r 은 기각을 결정한 날짜이다)
     cond := fun w (x, k, e, r, y) => ((«기각결정» w x k) ∧ («기각결정날짜» w r))
     --| 행위: 통보 (사건 e 는 처리결과를 상대방에게 알리는 통보), 감사청구인 (감사를 청구한 자 y), 날짜이내10일 (사건 e 는 날짜 r 로부터 10일 이내에 이루어짐)
-    act := fun w (x, k, e, r, y) => (∃ e : Entity, ((«통보/3» w e x y) ∧ («감사청구인» w y) ∧ Sym.«내용» w e k ∧ («날짜이내10일» w e r))) }
+    act := fun w (x, k, e, r, y) => (∃ e : Entity, ((«통보/3» w e x y) ∧ («감사청구인» w y) ∧ Sym.«내용» w e k ∧ («날짜이내□» (.period { days := 10 }) w e r))) }
 
 --| 부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 · L009221.A75.P1 · 규범 N1 (obligation)
 --| 60일 기한은 결정일 기준; 단서는 기간 연장을 허용하는 예외
@@ -3852,7 +3839,7 @@ def A84.N1 : NormB (Entity × Entity) :=
     --| 주체: 국회 (x 는 국회), 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부)), 헌법재판소 (x 는 헌법재판소), 선거관리위원회 (x 는 선거관리위원회), 감사원 (x 는 감사원), 고위공직자범죄수사처 (x 는 고위공직자범죄수사처)
     subject := fun w (x, y) => ((«국회» w x) ∨ («법원» w x) ∨ («헌법재판소» w x) ∨ («선거관리위원회» w x) ∨ («감사원» w x) ∨ («고위공직자범죄수사처» w x))
     --| 조건: 부패방지 (사건 e 는 x 가 일체의 부패를 방지하는 행위다), 제12조업무 (x 는 제12조제5호부터 제8호까지의 업무 (시책·실태조사·단체 협력 등))
-    cond := fun w (x, y) => ((«부패방지/1» w x) ∧ («제12조업무» w y))
+    cond := fun w (x, y) => ((«부패방지/1» w x) ∧ («□업무» (.ref "L009221.A12") w y))
     --| 행위: 업무추진 (x 가 업무 y 를 성실히 추진한다), 자체적 (x 가 y 를 자체적으로 수행한다)
     act := fun w (x, y) => ((«업무추진» w x y) ∧ (Sym.evaluative2 "자체적으로" "L009221.A84" w x y)) }
 
@@ -3990,7 +3977,8 @@ def A87.P1 : SanctionB :=
     --| 부과 요건: 위반 (x 가 제30조의 비밀누설 금지를 위반하였다), 비밀누설 (x 가 부패방지 업무처리 중 알게 된 비밀을 누설하였다)
     trigger := fun w x => ((«위반» w x) ∧ («비밀누설» w x))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 · L009221.A88 · 형벌 (필수, 법원)
 def A88.N1 : SanctionB :=
@@ -4000,7 +3988,8 @@ def A88.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i : Entity, (Sym.NormB.violatedBy A64.N1 w (x, i, a)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 · L009221.A88_2 · 형벌 (필수, 법원)
 def A88_2 : SanctionB :=
@@ -4010,7 +3999,8 @@ def A88_2 : SanctionB :=
     --| 부과 요건: 자료위반 (x 가 제68조의2제3항을 위반하여 자료 또는 정보를 사용·제공 또는 누설함)
     trigger := fun w x => («자료위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 · L009221.A89 · 징역 (필수, 법원)
 def A89 : SanctionB :=
@@ -4020,7 +4010,8 @@ def A89 : SanctionB :=
     --| 부과 요건: 취업제한위반 (사건 e 는 x 가 제82조제2항 및 제3항을 위반하여 기관 y 에 취업한 것이다)
     trigger := fun w x => (∃ e y : Entity, ((«취업제한위반» w e y) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 2)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 · L009221.A89 · 벌금 (필수, 법원)
 def «A89-벌금» : SanctionB :=
@@ -4030,7 +4021,8 @@ def «A89-벌금» : SanctionB :=
     --| 부과 요건: 취업제한위반 (사건 e 는 x 가 제82조제2항 및 제3항을 위반하여 기관 y 에 취업한 것이다)
     trigger := fun w x => (∃ e y : Entity, ((«취업제한위반» w e y) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 · L009221 · 간주 «통보가 있는 것»
 def A61.P3 : Deeming :=

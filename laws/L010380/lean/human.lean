@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010380
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «90일» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «감사행위/1» : World → Entity → Prop
 opaque «감정진단요구/1» : World → Entity → Prop
@@ -100,8 +97,6 @@ opaque «장» : World → Entity → Entity → Prop
 opaque «재심사청구인» : World → Entity → Prop
 opaque «재정충당/3» : World → Entity → Entity → Entity → Prop
 opaque «정관인가/1» : World → Entity → Prop
-opaque «제15조에따라설립» : World → Entity → Entity → Prop
-opaque «제57조심사청구» : World → Entity → Prop
 opaque «제기/1» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «제출요구/1» : World → Entity → Prop
@@ -138,6 +133,16 @@ opaque «행정청» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «환수» : World → Entity → Entity → Prop
+
+opaque «□심사청구» : Quantity.Value → World → Entity → Prop
+opaque «□에따라설립» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «사업연도개시전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «시효기간□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «종료후□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «국가공무원법33조1항사유» : World → Entity → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -618,8 +623,6 @@ opaque «자격» : World → Entity → Entity → Prop
 
 opaque «추천» : World → Entity → Entity → Prop
 
-opaque «국가공무원법33조1항사유» : World → Entity → Entity → Prop
-
 opaque «퇴임» : World → Entity → Entity → Prop
 
 opaque «장애인정» : World → Entity → Entity → Prop
@@ -650,8 +653,6 @@ opaque «이사회소집» : World → Entity → Entity → Prop
 
 opaque «심의의결» : World → Entity → Entity → Prop
 
-opaque «7일이내» : World → Entity → Entity → Prop
-
 opaque «이사회운영사항» : World → Entity → Prop
 
 opaque «정관정함» : World → Entity → Entity → Prop
@@ -672,11 +673,7 @@ opaque «기타수입» : World → Entity → Prop
 
 opaque «사업계획서예산서제출» : World → Entity → Entity → Prop
 
-opaque «사업연도개시전1개월» : World → Entity → Entity → Prop
-
 opaque «사업연도결산서» : World → Entity → Entity → Prop
-
-opaque «종료후3개월이내» : World → Entity → Entity → Prop
 
 opaque «작성» : World → Entity → Prop
 
@@ -1314,17 +1311,11 @@ opaque «변호사자격» : World → Entity → Prop
 
 opaque «전문의자격» : World → Entity → Prop
 
-opaque «보험실무경력10년» : World → Entity → Prop
-
-opaque «교육경력15년» : World → Entity → Prop
-
 opaque «부교수이상재직» : World → Entity → Prop
 
 opaque «준하는자격» : World → Entity → Prop
 def «준하는자격».delegated : Delegated Unit :=
   { src := "L010380.A62.P3.I8", instrument := "교육부령", what := "제1호부터 제5호까지에 준하는 자격이 있는 사람" }
-
-opaque «임기2년» : World → Entity → Prop
 
 opaque «재심사준용» : World → Entity → Prop
 def «재심사준용».delegated : Delegated Unit :=
@@ -1345,8 +1336,6 @@ opaque «소멸시효» : World → Entity → Prop
 opaque «공제료징수» : World → Entity → Prop
 
 opaque «공제급여수급» : World → Entity → Prop
-
-opaque «시효기간3년» : World → Entity → Prop
 
 opaque «행사» : World → Entity → Entity → Prop
 
@@ -1381,8 +1370,6 @@ opaque «임원또는직원» : World → Entity → Entity → Prop
 opaque «징역» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
-
-opaque «제69조위반» : World → Entity → Prop
 
 opaque «공제급여부정수급» : World → Entity → Prop
 
@@ -2109,7 +2096,7 @@ def A11.N3 : NormB (Entity) :=
   { src := "L010380.A11.P3"
     kind := .constitutive
     --| 주체: -
-    subject := fun w z => (∃ b : Entity, ((«학교안전공제회» w z) ∧ («제15조에따라설립» w b z)))
+    subject := fun w z => (∃ b : Entity, ((«학교안전공제회» w z) ∧ («□에따라설립» (.ref "L010380.A15") w b z)))
     --| 조건: -
     cond := fun w z => True
     --| 행위: 학교안전공제사업자 (x 는 학교안전공제 사업의 사업자)
@@ -2487,7 +2474,7 @@ def A20.N5 : NormB (Entity) :=
     --| 주체: 이사장 (x 는 공제중앙회의 이사장이다), 이사 (x 는 법인 y 의 이사), 감사직 (x 는 공제회의 감사이다)
     subject := fun w x => ((«이사장» w x) ∨ («이사/1» w x) ∨ («감사직» w x))
     --| 조건: 임기 (x 의 임기는 3년이다)
-    cond := fun w x => (∃ auto12 : Entity, ((«3년» w auto12) ∧ («임기» w x auto12)))
+    cond := fun w x => (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { years := 3 })) ∧ («임기» w x auto12)))
     --| 행위: 연임가능 (x 는 연임할 수 있다)
     act := fun w x => («연임가능» w x) }
 
@@ -2607,7 +2594,7 @@ def A22.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 소집요구 (사건 e: x 가 y 에게 이사회 소집을 요구함)
     cond := fun w (x, e, a) => («소집요구» w a x)
     --| 행위: 이사회소집 (사건 e: x 가 이사회를 소집함), 7일이내 (사건 e 가 발견 시점 a 로부터 7일 이내에 행해짐)
-    act := fun w (x, e, a) => (∃ e : Entity, ((«이사회소집/1» w e) ∧ Sym.«행위자» w e x ∧ («7일이내» w a e))) }
+    act := fun w (x, e, a) => (∃ e : Entity, ((«이사회소집/1» w e) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 7 }) w a e))) }
 
 --| 학교안전사고 예방 및 보상에 관한 법률 · L010380.A23 · 규범 N1 (declaration)
 --| 정관으로 정하는 바에 따라 직원을 임면하는 권한의 근거 조문; 정관 내용은 하위에서 정해짐
@@ -2640,7 +2627,7 @@ def A25.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공제회 (x 는 공제회)
     subject := fun w (x, e, c) => («공제회» w x)
     --| 조건: 사업연도 (c 는 사업연도다), 사업연도개시전1개월 (사건 e 가 사업연도 c 개시 1개월 전에 이루어진다)
-    cond := fun w (x, e, c) => ((«사업연도» w c) ∧ («사업연도개시전1개월» w e c))
+    cond := fun w (x, e, c) => ((«사업연도» w c) ∧ («사업연도개시전□» (.period { months := 1 }) w e c))
     --| 행위: 사업계획서예산서제출 (사건 e 에서 공제회가 사업계획서·예산서를 교육감에게 제출한다), 교육감 (x 는 교육감)
     act := fun w (x, e, c) => (∃ e2 : Entity, ((«사업계획서예산서제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto13 : Entity, ((«교육감» w auto13) ∧ Sym.«상대방» w e2 auto13)) ∧ Sym.«내용» w e2 c)) }
 
@@ -2653,7 +2640,7 @@ def A25.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업연도 (c 는 사업연도다), 사업연도결산서 (k 는 사업연도 c 의 결산서이다)
     cond := fun w (x, c, k) => ((«사업연도» w c) ∧ («사업연도결산서/1» w k) ∧ Sym.«내용» w k c)
     --| 행위: 작성 (사건 e 는 결산서를 작성하는 것이다), 종료후3개월이내 (사건 e 가 사업연도 c 종료일부터 3개월 이내에 이루어진다), 교육감 (x 는 교육감)
-    act := fun w (x, c, k) => (∃ e : Entity, ((«작성» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e k ∧ («종료후3개월이내» w e c) ∧ (∃ e2 : Entity, ((«제출» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto14 : Entity, ((«교육감» w auto14) ∧ Sym.«상대방» w e2 auto14)) ∧ Sym.«내용» w e2 k)))) }
+    act := fun w (x, c, k) => (∃ e : Entity, ((«작성» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e k ∧ («종료후□» (.bound .le (.period { months := 3 })) w e c) ∧ (∃ e2 : Entity, ((«제출» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto14 : Entity, ((«교육감» w auto14) ∧ Sym.«상대방» w e2 auto14)) ∧ Sym.«내용» w e2 k)))) }
 
 --| 학교안전사고 예방 및 보상에 관한 법률 · L010380.A25.P3 · 규범 N3 (permission)
 def A25.N3 : NormB (Entity × Entity × Entity) :=
@@ -2802,7 +2789,7 @@ def A31.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기는 3년이다), 연임가능 (x 는 연임할 수 있다)
-    act := fun w x => ((∃ auto18 : Entity, ((«3년» w auto18) ∧ («임기» w x auto18))) ∧ («연임가능» w x)) }
+    act := fun w x => ((∃ auto18 : Entity, ((Quantity.denotes w auto18 (.period { years := 3 })) ∧ («임기» w x auto18))) ∧ («연임가능» w x)) }
 
 --| 학교안전사고 예방 및 보상에 관한 법률 · L010380.A32.P1 · 규범 N1 (declaration)
 --| 수입 그 밖의 수입은 별도 기호로 두지 않음
@@ -3498,7 +3485,7 @@ def A58.N1 : NormB (Entity × Entity) :=
     --| 주체: 공제회 (x 는 공제회)
     subject := fun w (e, c) => («공제회» w c)
     --| 조건: -
-    cond := fun w (e, c) => («제57조심사청구» w e)
+    cond := fun w (e, c) => («□심사청구» (.ref "L010380.A57") w e)
     --| 행위: 심사위원회 (x 는 학교안전공제보상심사위원회(제58조))
     act := fun w (e, c) => (∃ d : Entity, ((«심사위원회» w d) ∧ Sym.«행위자» w e c ∧ Sym.«대상» w e d)) }
 
@@ -3546,7 +3533,7 @@ def A58.N5 : NormB (Entity) :=
     --| 주체: 위원 (x 는 학교안전사고예방위원회의 위원)
     subject := fun w y => (∃ d : Entity, («위원/2» w y d))
     --| 조건: 임기 (x 의 임기는 3년이다)
-    cond := fun w y => (∃ auto32 : Entity, ((«2년» w auto32) ∧ («임기» w y auto32)))
+    cond := fun w y => (∃ auto32 : Entity, ((Quantity.denotes w auto32 (.period { years := 2 })) ∧ («임기» w y auto32)))
     --| 행위: 연임가능 (x 는 연임할 수 있다)
     act := fun w y => («연임가능» w y) }
 
@@ -3622,7 +3609,7 @@ def A61.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 재심사청구 (x 는 재심사청구 (제59조제1항 심사청구 결정에 불복하여 제62조 위원회에 제기하는 청구)), 결정서정본 (x 는 심사청구에 대한 결정서 정본), 송달됨 (사건 e 로 결정서 정본 d 가 심사청구인에게 송달됨)
     cond := fun w (x, c, d, a) => ((«재심사청구» w c) ∧ («결정서정본» w d) ∧ («송달됨» w a d) ∧ Sym.«대상» w a x ∧ Sym.«행위자» w c x)
     --| 행위: 제기 (사건 e 로 재심사청구 c 를 제기함)
-    act := fun w (x, c, d, a) => (∃ e : Entity, ((«제기» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto34 : Entity, ((«90일» w auto34) ∧ («지난기간» w e a auto34))))) }
+    act := fun w (x, c, d, a) => (∃ e : Entity, ((«제기» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.period { days := 90 })) ∧ («지난기간» w e a auto34))))) }
 
 --| 학교안전사고 예방 및 보상에 관한 법률 · L010380.A61.P2 · 규범 N3 (declaration)
 --| 제외 효과를 선언적으로 표기; 기간제외 술어 미선언
@@ -3698,7 +3685,7 @@ def A62.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 연임가능 (x 는 연임할 수 있다), 임기2년 (위원 x 의 임기는 2년)
-    act := fun w x => ((«연임가능» w x) ∧ («임기2년» w x)) }
+    act := fun w x => ((«연임가능» w x) ∧ («임기□» (.period { years := 2 }) w x)) }
 
 --| 학교안전사고 예방 및 보상에 관한 법률 · L010380.A63 · 규범 N1 (constitutive)
 --| 준용 규정. 치환 목록은 치환읽기 기호로 별도 표시
@@ -3720,7 +3707,7 @@ def A65.N1 : NormB (Entity × Entity) :=
     --| 주체: 권리 (x 는 권리 (법이 인정하는 이익을 누릴 힘))
     subject := fun w (r, x) => («권리» w r)
     --| 조건: 권리 (x 는 권리 (법이 인정하는 이익을 누릴 힘)), 시효기간3년 (x 는 3년간 행사하지 아니한 기간)
-    cond := fun w (r, x) => ((«권리» w r) ∧ («행사하지않음» w r x) ∧ («시효기간3년» w x))
+    cond := fun w (r, x) => ((«권리» w r) ∧ («행사하지않음» w r x) ∧ («시효기간□» (.period { years := 3 }) w x))
     --| 행위: 소멸시효 (x 는 소멸시효)
     act := fun w (r, x) => («소멸시효» w r) }
 
@@ -3763,11 +3750,12 @@ def A69.N1 : NormB (Entity × Entity × Entity) :=
 def A71.P1 : SanctionB :=
   { src := "L010380.A71.P1", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 제69조위반 (x 는 제69조의 규정을 위반한 자)
-    subject := fun w x => («제69조위반» w x)
+    subject := fun w x => («□위반» (.ref "L010380.A69") w x)
     --| 부과 요건: 제69조위반 (x 는 제69조의 규정을 위반한 자)
-    trigger := fun w x => («제69조위반» w x)
+    trigger := fun w x => («□위반» (.ref "L010380.A69") w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 학교안전사고 예방 및 보상에 관한 법률 · L010380.A71.P2 · 형벌 (필수, 법원)
 def A71.P2 : SanctionB :=
@@ -3777,7 +3765,8 @@ def A71.P2 : SanctionB :=
     --| 부과 요건: 공제급여부정수급 (x 는 거짓이나 그 밖의 부정한 방법으로 제41조에 따라 공제급여를 받은 자)
     trigger := fun w x => («공제급여부정수급» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 학교안전사고 예방 및 보상에 관한 법률 · L010380.A60 · 간주 «합의 성립»
 def A60 : Deeming :=

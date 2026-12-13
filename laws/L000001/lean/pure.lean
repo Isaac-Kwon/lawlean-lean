@@ -7,13 +7,14 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000001
 open Lawlean Lawlean.Sym
 
-opaque T90ilinae2 : World → Entity → Entity → Prop
 opaque Deungrokgonggwangatchum1 : World → Entity → Prop
 opaque Deungrokdaesangja : World → Entity → Prop
 opaque Singo : World → Entity → Prop
 opaque Yocheong : World → Entity → Prop
 opaque Ibeop : World → Entity → Prop
 opaque Jicheeopi : World → Entity → Entity → Prop
+
+opaque QCheryu : Quantity.Value → World → Entity → Entity → Prop
 
 opaque Oegukegeojuttoneuncheryu : World → Entity → Entity → Prop
 
@@ -93,8 +94,6 @@ opaque Gigan : World → Entity → Prop
 
 opaque Deungrokja : World → Entity → Prop
 
-opaque T90ilchogwacheryu : World → Entity → Entity → Prop
-
 opaque Gwiguk : World → Entity → Entity → Prop
 
 opaque Guknaegeojuuisa : World → Entity → Prop
@@ -104,8 +103,6 @@ opaque Gwigukil : World → Entity → Entity → Prop
 opaque Jaeoedongpocheongjang : World → Entity → Prop
 
 opaque Singosasil : World → Entity → Entity → Prop
-
-opaque T90ilinae : World → Entity → Entity → Entity → Prop
 
 opaque Jaeoegukmindeungrokbupail : World → Entity → Prop
 
@@ -157,7 +154,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, d, e) => (Deungrokdaesangja w x)
     cond := fun w (x, d, e) => ((Oegukiljeongjiyeokgeoju w x d) ∧ (Jusojeonghannal w x d))
-    act := fun w (x, d, e) => (∃ b : Entity, ((Deungrokgonggwan w b) ∧ (∃ e : Entity, ((Deungrok w e) ∧ Sym.Actor w e x ∧ Sym.Object w e b ∧ (T90ilinae2 w e d))))) }
+    act := fun w (x, d, e) => (∃ b : Entity, ((Deungrokgonggwan w b) ∧ (∃ e : Entity, ((Deungrok w e) ∧ Sym.Actor w e x ∧ Sym.Object w e b ∧ (Quantity.span .le ({ days := 90 }) w e d))))) }
 
 def A5.N1 : NormB (Entity × Entity) :=
   { src := "L000001.A5"
@@ -198,8 +195,8 @@ def A9_2.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
   { src := "L000001.A9_2"
     kind := .obligation
     subject := fun w (x, i, e, c, t) => (Deungrokja w x)
-    cond := fun w (x, i, e, c, t) => ((T90ilchogwacheryu w x i) ∧ (Guknaegeojuuisa w x) ∧ (Gwiguk w i x) ∧ (Gwigukil w t x))
-    act := fun w (x, i, e, c, t) => (∃ y : Entity, (∃ e c : Entity, ((Singo w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e c ∧ (Singosasil w c x) ∧ (T90ilinae2 w e t)))) }
+    cond := fun w (x, i, e, c, t) => ((QCheryu (.bound .gt (.period { days := 90 })) w x i) ∧ (Guknaegeojuuisa w x) ∧ (Gwiguk w i x) ∧ (Gwigukil w t x))
+    act := fun w (x, i, e, c, t) => (∃ y : Entity, (∃ e c : Entity, ((Singo w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e c ∧ (Singosasil w c x) ∧ (Quantity.span .le ({ days := 90 }) w e t)))) }
 
 def A12.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000001.A12.P1"

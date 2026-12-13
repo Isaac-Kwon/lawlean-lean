@@ -1,0 +1,43 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "국유재산법제17조적용",
+   "owner": "A7_2.N1",
+   "src": "L010361.A7_2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001598.A17"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "매년5월31일",
+   "owner": "A9.N1",
+   "src": "L010361.A9",
+   "status": "typed",
+   "stem": "매년□",
+   "values": [
+    {
+     "day": 31,
+     "month": 5,
+     "t": "day"
+    }
+   ]
+  }
+ ]
+}

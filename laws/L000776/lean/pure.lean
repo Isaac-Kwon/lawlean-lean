@@ -29,6 +29,8 @@ opaque Chulseokyogu1 : World → Entity → Prop
 opaque Haedang : World → Entity → Entity → Prop
 opaque Hoeui : World → Entity → Prop
 
+opaque QGineung : Quantity.Value → World → Entity → Prop
+
 opaque Gukga : World → Entity → Prop
 
 opaque Gukgagwahakgisuljamunhoeuiseolchi : World → Entity → Prop
@@ -122,10 +124,6 @@ opaque Chulseokyogu : World → Entity → Entity → Prop
 opaque Baleonheoyong : World → Entity → Prop
 
 opaque Gineungsuhaeng : World → Entity → Prop
-
-opaque Je2joje1hogineung : World → Entity → Prop
-
-opaque Je2joje2hogineung : World → Entity → Prop
 
 opaque Hoeuirok : World → Entity → Prop
 
@@ -397,7 +395,7 @@ def A5.N6 : NormB (Entity) :=
     kind := .power
     subject := fun w x => (Jamunhoeui w x)
     cond := fun w x => True
-    act := fun w x => (∃ e : Entity, ((Gineungsuhaeng w e) ∧ Sym.Actor w e x ∧ (∃ auto3 : Entity, ((Je2joje1hogineung w auto3) ∧ Sym.Content w e auto3)))) }
+    act := fun w x => (∃ e : Entity, ((Gineungsuhaeng w e) ∧ Sym.Actor w e x ∧ (∃ auto3 : Entity, ((QGineung (.ref "L000776.A2.I1") w auto3) ∧ Sym.Content w e auto3)))) }
 
 def A5.N7 : NormB (Entity) :=
   { src := "L000776.A5.P4"
@@ -411,7 +409,7 @@ def A5.N8 : NormB (Entity) :=
     kind := .power
     subject := fun w x => (Simuihoeui w x)
     cond := fun w x => True
-    act := fun w x => (∃ e : Entity, ((Gineungsuhaeng w e) ∧ Sym.Actor w e x ∧ (∃ auto4 : Entity, ((Je2joje2hogineung w auto4) ∧ Sym.Content w e auto4)))) }
+    act := fun w x => (∃ e : Entity, ((Gineungsuhaeng w e) ∧ Sym.Actor w e x ∧ (∃ auto4 : Entity, ((QGineung (.ref "L000776.A2.I2") w auto4) ∧ Sym.Content w e auto4)))) }
 
 def A5.N9 : NormB (Entity × Entity) :=
   { src := "L000776.A5.P5"

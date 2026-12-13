@@ -1164,20 +1164,23 @@ def A33.P2.I1 : SanctionB :=
     subject := fun w x => (Heowisingo w x)
     trigger := fun w x => (Heowisingo w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 def A33.P2.I2 : SanctionB :=
   { src := "L001785.A33.P2.I2", sort := "과태료", imposer := "행정청", mandatory := true
     subject := fun w x => (Pyeeopsingouimu w x)
     trigger := fun w x => (Pyeeopsingouimu w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 def A33.P2.I3 : SanctionB :=
   { src := "L001785.A33.P2.I3", sort := "과태료", imposer := "행정청", mandatory := true
     subject := fun w x => (Bogogeomsageobu w x)
     trigger := fun w x => (Bogogeomsageobu w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 end Lawlean.Sym.L001785

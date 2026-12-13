@@ -1,16 +1,20 @@
 {
  "entries": [
   {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
+   "ident": "QGeungeo",
+   "term": "<<□근거>>"
   },
   {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
+   "ident": "QDanseohaedang",
+   "term": "<<□단서해당>>"
   },
   {
-   "ident": "T6gaewolinae",
-   "term": "<<6개월이내>>"
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gasangeum",
@@ -195,6 +199,10 @@
   {
    "ident": "Gyeonggo",
    "term": "<<경고>>"
+  },
+  {
+   "ident": "GyeonggwagiganQ",
+   "term": "<<경과기간□>>"
   },
   {
    "ident": "Gyeongmibyeongyeong",
@@ -715,6 +723,10 @@
   {
    "ident": "Ttareum1",
    "term": "<<따름/1>>"
+  },
+  {
+   "ident": "MaenyeonihaengyeondojongryoQ",
+   "term": "<<매년이행연도종료□>>"
   },
   {
    "ident": "Maemae",
@@ -1797,8 +1809,8 @@
    "term": "<<의무>>"
   },
   {
-   "ident": "Isanhwatanso1ton",
-   "term": "<<이산화탄소1톤>>"
+   "ident": "IsanhwatansoQ",
+   "term": "<<이산화탄소□>>"
   },
   {
    "ident": "Isanhwatansosangdangryangton",
@@ -1867,6 +1879,10 @@
   {
    "ident": "Ihaengyeondo",
    "term": "<<이행연도>>"
+  },
+  {
+   "ident": "IhaengyeondoQ",
+   "term": "<<이행연도□>>"
   },
   {
    "ident": "Ingachwiso",
@@ -2043,30 +2059,6 @@
   {
    "ident": "Jeonghada",
    "term": "<<정하다>>"
-  },
-  {
-   "ident": "Je1hangdanseohaedang",
-   "term": "<<제1항단서해당>>"
-  },
-  {
-   "ident": "Je1hangje2hosayu",
-   "term": "<<제1항제2호사유>>"
-  },
-  {
-   "ident": "Je1hangje3hosayu",
-   "term": "<<제1항제3호사유>>"
-  },
-  {
-   "ident": "Je2hanggeungeo",
-   "term": "<<제2항근거>>"
-  },
-  {
-   "ident": "Je4hang",
-   "term": "<<제4항>>"
-  },
-  {
-   "ident": "Je8joje1hangje1hohaedang",
-   "term": "<<제8조제1항제1호해당>>"
   },
   {
    "ident": "Jechul",
@@ -2615,10 +2607,6 @@
   {
    "ident": "Actor",
    "term": "<<행위자>>"
-  },
-  {
-   "ident": "Haengjeonggibonbeop36jojeokyong",
-   "term": "<<행정기본법36조적용>>"
   },
   {
    "ident": "Heowibogo",

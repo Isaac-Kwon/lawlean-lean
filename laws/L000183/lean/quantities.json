@@ -1,0 +1,334 @@
+{
+ "counts": {
+  "ceilings_agree": 3,
+  "ref_unresolved": 3,
+  "typed": 9,
+  "typed_denotes": 3,
+  "typed_generic": 6
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A26.P1.I1",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L000183.A26.P1.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A26.P1.I3",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L000183.A26.P1.I3",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A26.P1.I4",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L000183.A26.P1.I4",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "분만후6개월미만",
+   "owner": "def:임산부",
+   "src": "L000183.A2.I1",
+   "status": "typed",
+   "stem": "분만후□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "출생후6년미만",
+   "owner": "def:영유아",
+   "src": "L000183.A2.I3",
+   "status": "typed",
+   "stem": "출생후□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 6
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "출생후28일이내",
+   "owner": "def:신생아",
+   "src": "L000183.A2.I4",
+   "status": "typed",
+   "stem": "출생후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 28,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임신안됨1년이상",
+   "owner": "def:난임",
+   "src": "L000183.A2.I11",
+   "status": "typed",
+   "stem": "임신안됨□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항조건",
+   "owner": "A14.N3",
+   "src": "L000183.A14.P3",
+   "status": "typed",
+   "stem": "□조건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000183.A14.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "6개월이내",
+   "owner": "A15_9.N1",
+   "src": "L000183.A15_9.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "3개월이내",
+   "owner": "A15_9.N2",
+   "src": "L000183.A15_9.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "3개월이내",
+   "owner": "A15_9.N2",
+   "src": "L000183.A15_9.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "폐쇄명령경과6개월미만",
+   "owner": "A15_9.N6",
+   "src": "L000183.A15_9.P4",
+   "status": "typed",
+   "stem": "폐쇄명령경과□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "형법제269조1항대상",
+   "owner": "A28.N1",
+   "ref": {
+    "art": 269,
+    "law_unresolved": true,
+    "para": 1
+   },
+   "src": "L000183.A28",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "형법제269조2항대상",
+   "owner": "A28.N1",
+   "ref": {
+    "art": 269,
+    "law_unresolved": true,
+    "para": 2
+   },
+   "src": "L000183.A28",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "형법제270조1항대상",
+   "owner": "A28.N1",
+   "ref": {
+    "art": 270,
+    "law_unresolved": true,
+    "para": 1
+   },
+   "src": "L000183.A28",
+   "status": "ref_unresolved"
+  }
+ ]
+}

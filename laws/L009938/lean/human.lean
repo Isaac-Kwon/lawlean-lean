@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009938
 open Lawlean Lawlean.Sym
 
-opaque «180일이내» : World → Entity → Prop
-opaque «5년마다» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «개최/1» : World → Entity → Prop
 opaque «경제활동» : World → Entity → Prop
@@ -64,7 +62,6 @@ opaque «안전관리이상/1» : World → Entity → Prop
 opaque «암석» : World → Entity → Prop
 opaque «연구활동» : World → Entity → Prop
 opaque «연장/1» : World → Entity → Prop
-opaque «연장1회한정» : World → Entity → Prop
 opaque «연장사유명시/1» : World → Entity → Prop
 opaque «요구/1» : World → Entity → Prop
 opaque «요청/1» : World → Entity → Prop
@@ -127,6 +124,11 @@ opaque «확정/1» : World → Entity → Prop
 opaque «활성화/1» : World → Entity → Prop
 opaque «활용» : World → Entity → Entity → Prop
 opaque «획득사항» : World → Entity → Prop
+
+opaque «□각호행위» : Quantity.Value → World → Entity → Prop
+opaque «□계약» : Quantity.Value → World → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «연장□한정» : Quantity.Value → World → Entity → Prop
 
 opaque «진흥목적» : World → Entity → Entity → Prop
 
@@ -626,8 +628,6 @@ opaque «지체상금부과» : World → Entity → Entity → Prop
 
 opaque «국가계약법적용» : World → Entity → Prop
 
-opaque «제5항계약» : World → Entity → Prop
-
 opaque «대통령령위임사항» : World → Entity → Prop
 def «대통령령위임사항».delegated : Delegated Unit :=
   { src := "L009938.A18_3.P7", instrument := "대통령령", what := "우주개발사업의 추진 절차 등에 관하여 필요한 사항" }
@@ -773,8 +773,6 @@ def «협의절차기준».delegated : Delegated Unit :=
   { src := "L009938.A19_2.P1", instrument := "대통령령", what := "관계 행정기관의 장이 발사안전구역 처분 시 우주항공청장과 협의하는 절차와 기준" }
 
 opaque «발사안전구역처분» : World → Entity → Entity → Prop
-
-opaque «제1항각호행위» : World → Entity → Prop
 
 opaque «대통령령사항지정» : World → Entity → Prop
 def «대통령령사항지정».delegated : Delegated Unit :=
@@ -1391,7 +1389,7 @@ def A5_3.N1 : NormB (Entity × Entity) :=
     --| 조건: 위성정보 (x 는 인공위성으로 획득한 영상·음성·음향·데이터 등으로 처리된 정보 (가공·활용물 포함))
     cond := fun w (x, p) => (∃ i : Entity, ((«위성정보» w i) ∧ («보급촉진필요» w x i)))
     --| 행위: 수립 (e 는 계획 c 를 수립하는 사건), 위성정보활용종합계획 (5년마다 정부가 수립하는 위성정보 보급·활용 계획), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («위성정보활용종합계획» w p) ∧ (∃ auto3 : Entity, ((«5년마다» w auto3) ∧ («기간/2» w e auto3))))) }
+    act := fun w (x, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («위성정보활용종합계획» w p) ∧ (∃ auto3 : Entity, ((«□마다» (.period { years := 5 }) w auto3) ∧ («기간/2» w e auto3))))) }
 
 --| 우주개발 진흥법 · L009938.A5_3.P2.I1 · 규범 N2 (obligation)
 def A5_3.N2 : NormB (Entity × Entity) :=
@@ -2203,7 +2201,7 @@ def A18_3.N5 : NormB (Entity × Entity) :=
   { src := "L009938.A18_3.P5"
     kind := .declaration
     --| 주체: 제5항계약 (x 는 제5항 각 호의 계약)
-    subject := fun w (x, c) => («제5항계약» w c)
+    subject := fun w (x, c) => («□계약» (.ref "L009938.A18_3.P5") w c)
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 국가계약법적용 (x 계약에 국가를 당사자로 하는 계약에 관한 법률이 적용됨)
@@ -2219,7 +2217,7 @@ def A18_3.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부)), 우주개발사업시행기관
     subject := fun w (x, c, k, e) => ((«정부» w x) ∨ («우주개발사업시행기관» w x))
     --| 조건: 제5항계약 (x 는 제5항 각 호의 계약), 계약상대방 (x 는 계약의 상대방), 정당한이유 (정당한 이유 없이), 이행지체 (x 가 계약 c 의 이행을 지체함)
-    cond := fun w (x, c, k, e) => ((«제5항계약» w c) ∧ («계약체결» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («계약상대방» w k) ∧ Sym.«상대방» w e k ∧ ¬ (OT.evaluative "정당한 이유 없이" "L009938.A18_3.P6" w k) ∧ («이행지체» w k c))
+    cond := fun w (x, c, k, e) => ((«□계약» (.ref "L009938.A18_3.P5") w c) ∧ («계약체결» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («계약상대방» w k) ∧ Sym.«상대방» w e k ∧ ¬ (OT.evaluative "정당한 이유 없이" "L009938.A18_3.P6" w k) ∧ («이행지체» w k c))
     --| 행위: 지체상금부과 (e 는 계약상대방에게 지체상금을 내도록 하는 사건), 대통령령위임사항
     act := fun w (x, c, k, e) => (∃ e2 : Entity, ((«지체상금부과» w e2 k) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 k ∧ («대통령령위임사항» w e2))) }
 
@@ -2423,7 +2421,7 @@ def A19_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 관계행정기관장
     subject := fun w (x, c) => («관계행정기관장» w x)
     --| 조건: 발사안전구역처분 (c 는 행정기관 x 가 발사안전구역에서 하는 허가등 또는 제1항 각 호 행위), 제1항각호행위 (x 는 제1항 각 호(건축·도로·매립·해안굴착·토지변경·해저시설·해상구조물·통신·총포발사·표지 등)에 해당하는 행위), 협의절차기준
-    cond := fun w (x, c) => ((«발사안전구역처분» w c x) ∧ («제1항각호행위» w c) ∧ («협의절차기준» w c))
+    cond := fun w (x, c) => ((«발사안전구역처분» w c x) ∧ («□각호행위» (.ref "L009938.A19_2.P1") w c) ∧ («협의절차기준» w c))
     --| 행위: 협의 (e 는 관계 중앙행정기관의 장(국가정보원장 포함)과의 협의), 우주항공청장 (x 는 우주항공청장)
     act := fun w (x, c) => (∃ e : Entity, ((«협의/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto15 : Entity, ((«우주항공청장» w auto15) ∧ Sym.«상대방» w e auto15)) ∧ Sym.«대상» w e c)) }
 
@@ -2434,7 +2432,7 @@ def A19_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 국가지방행위 (x 는 국가기관 또는 지방자치단체가 발사안전구역에서 제1항 각 호 행위를 하려는 경우)
     subject := fun w (x, c) => («국가지방행위» w x)
     --| 조건: 발사안전구역처분 (c 는 행정기관 x 가 발사안전구역에서 하는 허가등 또는 제1항 각 호 행위), 제1항각호행위 (x 는 제1항 각 호(건축·도로·매립·해안굴착·토지변경·해저시설·해상구조물·통신·총포발사·표지 등)에 해당하는 행위)
-    cond := fun w (x, c) => ((«발사안전구역처분» w c x) ∧ («제1항각호행위» w c))
+    cond := fun w (x, c) => ((«발사안전구역처분» w c x) ∧ («□각호행위» (.ref "L009938.A19_2.P1") w c))
     --| 행위: 협의 (e 는 관계 중앙행정기관의 장(국가정보원장 포함)과의 협의), 우주항공청장 (x 는 우주항공청장)
     act := fun w (x, c) => (∃ e : Entity, ((«협의/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«우주항공청장» w auto16) ∧ Sym.«상대방» w e auto16)) ∧ Sym.«대상» w e c)) }
 
@@ -2504,9 +2502,9 @@ def A19_2.N8 : NormB (Entity × Entity) :=
     --| 주체: 우주항공청장 (x 는 우주항공청장)
     subject := fun w (x, c) => («우주항공청장» w x)
     --| 조건: 통보기한 (60일 또는 30일 이내)
-    cond := fun w (x, c) => ((OT.evaluative "60일 또는 30일 이내" "L009938.A19_2.P5" w c) ∧ («연장1회한정» w c))
+    cond := fun w (x, c) => ((OT.evaluative "60일 또는 30일 이내" "L009938.A19_2.P5" w c) ∧ («연장□한정» (.count 1 "회") w c))
     --| 행위: 기한연장 (사건 e: 우주항공청장이 통보기한 c 를 180일 범위에서 1회 연장함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, c) => (∃ e : Entity, ((«기한연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto20 : Entity, ((«180일이내» w auto20) ∧ («기간/2» w c auto20))))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«기한연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.bound .le (.period { days := 180 }))) ∧ («기간/2» w c auto20))))) }
 
 --| 우주개발 진흥법 · L009938.A19_2.P6 · 규범 N9 (obligation)
 def A19_2.N9 : NormB (Entity × Entity) :=
@@ -2560,7 +2558,7 @@ def A19_2.N14 : NormB (Entity × Entity × Entity) :=
     --| 주체: 우주항공청장 (x 는 우주항공청장)
     subject := fun w (x, c, y) => («우주항공청장» w x)
     --| 조건: 발사안전구역처분 (c 는 행정기관 x 가 발사안전구역에서 하는 허가등 또는 제1항 각 호 행위), 제1항각호행위 (x 는 제1항 각 호(건축·도로·매립·해안굴착·토지변경·해저시설·해상구조물·통신·총포발사·표지 등)에 해당하는 행위)
-    cond := fun w (x, c, y) => ((«발사안전구역처분» w c y) ∧ («협의거치지않음» w y c) ∧ («제1항각호행위» w c))
+    cond := fun w (x, c, y) => ((«발사안전구역처분» w c y) ∧ («협의거치지않음» w y c) ∧ («□각호행위» (.ref "L009938.A19_2.P1") w c))
     --| 행위: 시정원상회복요청 (사건 e: 우주항공청장이 행정기관 장에게 허가등 취소·행위 중지·시설 철거 등 원상회복 조치를 요청함)
     act := fun w (x, c, y) => (∃ e : Entity, ((«시정원상회복요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c)) }
 

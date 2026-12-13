@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000219
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «3년마다» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «경비» : World → Entity → Prop
 opaque «국립치의학연구원의임직원» : World → Entity → Prop
@@ -73,6 +69,9 @@ opaque «하부조직/1» : World → Entity → Prop
 opaque «한국보건의료연구원의임직원» : World → Entity → Prop
 opaque «협동연구개발지원/1» : World → Entity → Prop
 opaque «협동연구개발지원대상» : World → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «취소후□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -402,8 +401,6 @@ opaque «의료기술협력단해산» : World → Entity → Entity → Prop
 opaque «인증취소후» : World → Entity → Entity → Prop
 
 opaque «인증불가» : World → Entity → Entity → Prop
-
-opaque «취소후3년» : World → Entity → Prop
 
 opaque «위원회» : World → Entity → Prop
 
@@ -1363,7 +1360,7 @@ def A15.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, i, e) => («보건복지부장관» w x)
     --| 조건: 인증 (e 는 사건 c 로서 병원 y 를 연구중심병원으로 인증함), 평가 (e 는 보건의료기술 및 그 제품에 대한 분석 및 평가 (식품·화장품 제외))
-    cond := fun w (x, i, e) => ((«인증» w e i) ∧ (∃ auto2 : Entity, ((«3년» w auto2) ∧ («유효기간» w i auto2))) ∧ («평가» w e i))
+    cond := fun w (x, i, e) => ((«인증» w e i) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 3 })) ∧ («유효기간» w i auto2))) ∧ («평가» w e i))
     --| 행위: 재인증 (e 는 사건 c 로서 인증을 3년마다 평가를 거쳐 재인증함), 인증취소 (e 는 사건 c 로서 인증 y 를 취소함)
     act := fun w (x, i, e) => (∃ e1 c : Entity, ((«재인증» w e1 i) ∨ ((«인증취소» w e1 i) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 i)))
     --| 대체 이행: -
@@ -1403,7 +1400,7 @@ def A15_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 연구중심병원인증 (x 는 제15조에 따라 연구중심병원으로 인증받거나 재인증받은 의료기관), 인증취소 (e 는 사건 c 로서 인증 y 를 취소함)
     cond := fun w (x, i, a, e) => ((«연구중심병원인증» w i) ∧ Sym.«행위자» w i x ∧ («인증취소» w a x) ∧ Sym.«대상» w a i)
     --| 행위: 의료기술협력단해산 (x 는 기관 y 의 의료기술협력단 해산 (사건)), 인증취소후 (사건 a 가 기관 y 의 인증 취소 처분 이후에 있음)
-    act := fun w (x, i, a, e) => (∃ e : Entity, ((«의료기술협력단해산» w e x) ∧ Sym.«행위자» w e x ∧ («인증취소후» w e a) ∧ (∃ auto4 : Entity, ((«1년» w auto4) ∧ («시간내» w e a auto4))))) }
+    act := fun w (x, i, a, e) => (∃ e : Entity, ((«의료기술협력단해산» w e x) ∧ Sym.«행위자» w e x ∧ («인증취소후» w e a) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 1 })) ∧ («시간내» w e a auto4))))) }
 
 --| 보건의료기술 진흥법 · L000219.A15_2.P3 · 규범 N3 (prohibition)
 --| 취소된 날부터 3년 경과 전까지 금지
@@ -1413,7 +1410,7 @@ def A15_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, i, y, a) => («보건복지부장관» w x)
     --| 조건: 연구중심병원인증 (x 는 제15조에 따라 연구중심병원으로 인증받거나 재인증받은 의료기관), 인증취소 (e 는 사건 c 로서 인증 y 를 취소함), 취소후3년 (x 는 취소된 날부터 3년이 지난 기관)
-    cond := fun w (x, i, y, a) => ((«연구중심병원인증» w i) ∧ («인증취소» w a y) ∧ Sym.«대상» w a i ∧ («취소후3년» w i))
+    cond := fun w (x, i, y, a) => ((«연구중심병원인증» w i) ∧ («인증취소» w a y) ∧ Sym.«대상» w a i ∧ («취소후□» (.period { years := 3 }) w i))
     --| 행위: 인증불가 (x 는 기관 y 에 대하여 인증을 하지 않는 상태)
     act := fun w (x, i, y, a) => (∃ e : Entity, ((«인증불가» w e i) ∧ Sym.«행위자» w e x)) }
 
@@ -1449,7 +1446,7 @@ def A16.N2 : NormB (Entity × Entity) :=
     --| 주체: 인증받음 (x 가 연구중심병원으로 인증받은 의료기관의 장이다)
     subject := fun w (x, p) => («인증받음/1» w x)
     --| 조건: 발전계획 (x 는 연구개발사업 발전계획)
-    cond := fun w (x, p) => ((«발전계획» w p) ∧ («3년마다» w p))
+    cond := fun w (x, p) => ((«발전계획» w p) ∧ («□마다» (.period { years := 3 }) w p))
     --| 행위: 발전계획수립 (x 가 발전계획 p 를 수립한다)
     act := fun w (x, p) => («발전계획수립» w x p) }
 
@@ -2600,7 +2597,7 @@ def A28_17.N2 : NormB (Entity × Entity) :=
     --| 조건: 원장 (x 는 한국보건의료연구원의 원장)
     cond := fun w (x, p) => («원장» w p)
     --| 행위: 임기 (x 의 임기가 y 년이다)
-    act := fun w (x, p) => (∃ auto10 : Entity, ((«3년» w auto10) ∧ («임기» w p auto10))) }
+    act := fun w (x, p) => (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 3 })) ∧ («임기» w p auto10))) }
 
 --| 보건의료기술 진흥법 · L000219.A28_17.P2 · 규범 N3 (constitutive)
 def A28_17.N3 : NormB (Entity × Entity) :=
@@ -2611,7 +2608,7 @@ def A28_17.N3 : NormB (Entity × Entity) :=
     --| 조건: 임원 (x 는 한국보건의료연구원의 임원), 원장 (x 는 한국보건의료연구원의 원장)
     cond := fun w (x, q) => ((«임원» w q) ∧ ¬ («원장» w q))
     --| 행위: 임기 (x 의 임기가 y 년이다)
-    act := fun w (x, q) => (∃ auto11 : Entity, ((«2년» w auto11) ∧ («임기» w q auto11))) }
+    act := fun w (x, q) => (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { years := 2 })) ∧ («임기» w q auto11))) }
 
 --| 보건의료기술 진흥법 · L000219.A28_17.P3 · 규범 N4 (constitutive)
 --| 2명 이내 수량 제한은 술어로 표현되지 않음
@@ -2680,6 +2677,7 @@ def A29.P1 : SanctionB :=
     --| 부과 요건: 위반 (x 는 기관 y 가 중대한 연구윤리를 위반한 상태), 비밀준수의무 (제28조의 비밀 누설·도용 금지 의무 (제28조의19 준용 포함)), 징역 (x 는 징역), 벌금 (x 는 벌금)
     trigger := fun w x => (∀ x : Entity, ((∃ auto12 : Entity, ((«비밀준수의무» w auto12) ∧ («위반» w x auto12))) → ((«징역» w x) ∧ («벌금» w x))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 end Lawlean.Sym.L000219

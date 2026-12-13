@@ -1,12 +1,16 @@
 {
  "entries": [
   {
-   "ident": "T16seisang",
-   "term": "<<16세이상>>"
+   "ident": "QGyubeom",
+   "term": "<<□규범>>"
   },
   {
-   "ident": "T1cheoninisang",
-   "term": "<<1천인이상>>"
+   "ident": "QHeoyong",
+   "term": "<<□허용>>"
+  },
+  {
+   "ident": "QHyeonjae",
+   "term": "<<□현재>>"
   },
   {
    "ident": "Gaaek",
@@ -689,6 +693,10 @@
    "term": "<<보완가능/3>>"
   },
   {
+   "ident": "BowangihanQ",
+   "term": "<<보완기한□>>"
+  },
+  {
    "ident": "Bowanmyeongryeong",
    "term": "<<보완명령>>"
   },
@@ -699,10 +707,6 @@
   {
    "ident": "Bowanmiihaeng",
    "term": "<<보완미이행>>"
-  },
-  {
-   "ident": "Bowanhoetsu2hoeisang",
-   "term": "<<보완횟수2회이상>>"
   },
   {
    "ident": "Bojogeumbaebundaesang",
@@ -1177,10 +1181,6 @@
    "term": "<<전산통합관리/3>>"
   },
   {
-   "ident": "Jeonwon2bunui1isang",
-   "term": "<<전원2분의1이상>>"
-  },
-  {
    "ident": "Jeonjamaechebogwan",
    "term": "<<전자매체보관>>"
   },
@@ -1205,8 +1205,20 @@
    "term": "<<접수>>"
   },
   {
+   "ident": "JeopsuQGyeonggwa",
+   "term": "<<접수□경과>>"
+  },
+  {
+   "ident": "JeopsugihanQ",
+   "term": "<<접수기한□>>"
+  },
+  {
    "ident": "Jeopsubulga",
    "term": "<<접수불가>>"
+  },
+  {
+   "ident": "JeopsuilQ",
+   "term": "<<접수일□>>"
   },
   {
    "ident": "Jeongdang",
@@ -1307,18 +1319,6 @@
   {
    "ident": "Je12jo1hang7ho8hosahang",
    "term": "<<제12조1항7호8호사항>>"
-  },
-  {
-   "ident": "Je1hangheoyong",
-   "term": "<<제1항허용>>"
-  },
-  {
-   "ident": "Je2hang",
-   "term": "<<제2항>>"
-  },
-  {
-   "ident": "Je42jo1hanggyubeom",
-   "term": "<<제42조1항규범>>"
   },
   {
    "ident": "Jegong",
@@ -1791,6 +1791,10 @@
   {
    "ident": "Heumgyeolbalsaeng",
    "term": "<<흠결발생>>"
+  },
+  {
+   "ident": "HeumgyeolhuQ",
+   "term": "<<흠결후□>>"
   },
   {
    "ident": "Heupsuhapdangjonsokjeongdanguidaepyoja",

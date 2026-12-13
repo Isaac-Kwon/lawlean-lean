@@ -62,7 +62,6 @@ opaque «적절한조치/1» : World → Entity → Prop
 opaque «전송저장/1» : World → Entity → Prop
 opaque «접근통행제한/1» : World → Entity → Prop
 opaque «정지/3» : World → Entity → Entity → Entity → Prop
-opaque «제10조의5제1항각호해당» : World → Entity → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «제지/1» : World → Entity → Prop
 opaque «조회/1» : World → Entity → Prop
@@ -83,6 +82,10 @@ opaque «해당» : World → Entity → Entity → Prop
 opaque «현장책임자» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «흉기조사/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□각호해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□보고» : Quantity.Value → World → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Prop
 
 opaque «규정함» : World → Entity → Prop
 
@@ -188,17 +191,11 @@ opaque «국가중요시설» : World → Entity → Prop
 
 opaque «사실보고» : World → Entity → Entity → Prop
 
-opaque «제1항조치» : World → Entity → Prop
-
 opaque «협조요청» : World → Entity → Entity → Prop
 
 opaque «적절한조치» : World → Entity → Entity → Prop
 
 opaque «관계기관» : World → Entity → Prop
-
-opaque «제2항조치» : World → Entity → Prop
-
-opaque «제3항보고» : World → Entity → Prop
 
 opaque «손해» : World → Entity → Prop
 
@@ -1024,7 +1021,7 @@ def A5.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 경찰관 (x 는 경찰관)
     subject := fun w (x, a, e2) => («경찰관» w x)
     --| 조건: 제1항조치 (x 는 제1항의 조치를 한 사건)
-    cond := fun w (x, a, e2) => ((«제1항조치» w a) ∧ Sym.«행위자» w a x)
+    cond := fun w (x, a, e2) => ((«□조치» (.ref "L000985.A5.P1") w a) ∧ Sym.«행위자» w a x)
     --| 행위: 사실보고 (사건 e 는 제1항 조치 사실을 소속 경찰관서장에게 보고함), 경찰관서장 (x 는 경찰관서의 장), 지체없이 (사건 a 로부터 사건 e 까지 시간적으로 지체 없음)
     act := fun w (x, a, e2) => (∃ y : Entity, (∃ e : Entity, ((«사실보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («경찰관서장» w y) ∧ (Sym.timely "지체 없이" "L000985.A5.P3" w a e)))) }
 
@@ -1036,7 +1033,7 @@ def A5.N7 : NormB (Entity × Entity) :=
     --| 주체: 경찰관서장 (x 는 경찰관서의 장)
     subject := fun w (x, k) => («경찰관서장» w x)
     --| 조건: 위험사태 (x 는 제5조제1항·제2항 및 제6조에 따른 위험한 사태), 제2항조치 (x 는 제2항의 조치), 제3항보고 (x 는 제3항의 보고)
-    cond := fun w (x, k) => ((«위험사태» w k) ∧ ((«제2항조치» w k) ∨ («제3항보고» w k)))
+    cond := fun w (x, k) => ((«위험사태» w k) ∧ ((«□조치» (.ref "L000985.A5.P2") w k) ∨ («□보고» (.ref "L000985.A5.P3") w k)))
     --| 행위: 협조요청 (사건 e 는 관계 기관에 협조를 구함), 관계기관 (x 는 관계 기관), 적절한조치 (사건 e 는 적절한 조치를 함)
     act := fun w (x, k) => (∃ y : Entity, ((∃ e : Entity, ((«협조요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («관계기관» w y))) ∨ (∃ e : Entity, ((«적절한조치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)))) }
 
@@ -1395,7 +1392,7 @@ def A10_6.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 경찰관 (x 는 경찰관)
     subject := fun w (x, i, k) => («경찰관» w x)
     --| 조건: 고지곤란 (불가피하게 고지가 곤란한 경우)
-    cond := fun w (x, i, k) => ((«제10조의5제1항각호해당» w x k) ∧ (OT.evaluative "불가피하게 고지가 곤란한 경우" "L000985.A10_6.P2" w k))
+    cond := fun w (x, i, k) => ((«□각호해당» (.ref "L000985.A10_5.P1") w x k) ∧ (OT.evaluative "불가피하게 고지가 곤란한 경우" "L000985.A10_6.P2" w k))
     --| 행위: 고지불이행사유기록 (e 는 고지를 못한 사유를 기록하는 사건 (고지 갈음))
     act := fun w (x, i, k) => (∃ e : Entity, ((«고지불이행사유기록/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 대체 이행: 고지불이행사유기록 (e 는 고지를 못한 사유를 기록하는 사건 (고지 갈음))
@@ -1656,6 +1653,7 @@ def A12.N1 : SanctionB :=
     --| 부과 요건: 경찰관의무 (x 는 이 법에 규정된 경찰관의 의무), 위반 (x 가 의무 o 를 위반함), 직권남용 (x 가 직권 p 를 남용함), 해끼침 (x 의 행위 a 가 사람 y 에게 해를 끼침)
     trigger := fun w x => (∃ o : Entity, (((«경찰관의무» w o) ∧ («위반» w x o)) ∨ (∃ p : Entity, ((«직권남용» w x p) ∧ (∃ y a : Entity, («해끼침» w a x y))))))
     capOk := fun w x m => (((«징역» w x) ∨ («금고» w x)) → m ≤ 0) ∧ ((«벌금» w x) → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L000985

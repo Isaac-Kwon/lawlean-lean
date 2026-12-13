@@ -76,8 +76,6 @@ opaque Jagyeokjeunggyobubateunja : World → Entity → Prop
 opaque Jaryoyocheong1 : World → Entity → Prop
 opaque Jangso2 : World → Entity → Entity → Prop
 opaque Jaewonhwakbopilyo : World → Entity → Prop
-opaque Je1hangyogusuryeong : World → Entity → Entity → Prop
-opaque Je1hangjaryoyocheong : World → Entity → Entity → Prop
 opaque Jegongbateum : World → Entity → Entity → Prop
 opaque Jepumpojanggwanggo1 : World → Entity → Prop
 opaque Juryuyonggihadan : World → Entity → Prop
@@ -109,6 +107,13 @@ opaque Haenghada : World → Entity → Prop
 opaque Hoegyecheori1 : World → Entity → Prop
 opaque Hunryeon1 : World → Entity → Prop
 opaque Heupyeon1 : World → Entity → Prop
+
+opaque QEopmusuhaeng : Quantity.Value → World → Entity → Entity → Prop
+opaque QYogusuryeong : Quantity.Value → World → Entity → Entity → Prop
+opaque QJaryoyocheong : Quantity.Value → World → Entity → Entity → Prop
+opaque EorinijipgyeonggyeQGuyeok : Quantity.Value → World → Entity → Prop
+opaque YuchiwongyeonggyeQGuyeok : Quantity.Value → World → Entity → Prop
+opaque HakgyogyeonggyeQGuyeok : Quantity.Value → World → Entity → Prop
 
 opaque Geonganggachichaekimuisik : World → Entity → Prop
 
@@ -453,12 +458,6 @@ opaque Gongdongjutaekgeumyeonguyeoksincheong : World → Entity → Entity → P
 opaque Gongdongjutaekgeumyeonguyeokannaepyojiseolchibangbeop : World → Entity → Prop
 def Gongdongjutaekgeumyeonguyeokannaepyojiseolchibangbeop.delegated : Delegated Unit :=
   { src := "L000223.A9.P5", instrument := "보건복지부령", what := "금연구역 지정 절차 및 안내표지 설치 방법" }
-
-opaque Yuchiwongyeonggye30mguyeok : World → Entity → Prop
-
-opaque Eorinijipgyeonggye30mguyeok : World → Entity → Prop
-
-opaque Hakgyogyeonggye30mguyeok : World → Entity → Prop
 
 opaque Dasuinjiphapjangso : World → Entity → Prop
 
@@ -829,8 +828,6 @@ opaque Saeopsilsi : World → Entity → Entity → Prop
 opaque Saeopmokrok : World → Entity → Entity → Prop
 
 opaque Gaeinbyeolgeongangsangtae : World → Entity → Entity → Prop
-
-opaque Je2hangeopmusuhaeng : World → Entity → Entity → Prop
 
 opaque Girokyujigwanriuimu : World → Entity → Entity → Prop
 
@@ -1558,7 +1555,7 @@ def A9.N11 : NormB (Entity × Entity) :=
   { src := "L000223.A9.P6"
     kind := .obligation
     subject := fun w (x, i) => (Teukbyeoljachisijangdeung w x)
-    cond := fun w (x, i) => ((Yuchiwongyeonggye30mguyeok w i) ∨ (Eorinijipgyeonggye30mguyeok w i) ∨ (Hakgyogyeonggye30mguyeok w i))
+    cond := fun w (x, i) => ((YuchiwongyeonggyeQGuyeok (.amount (mkRat 30 1) "m") w i) ∨ (EorinijipgyeonggyeQGuyeok (.amount (mkRat 30 1) "m") w i) ∨ (HakgyogyeonggyeQGuyeok (.amount (mkRat 30 1) "m") w i))
     act := fun w (x, i) => (∃ e s : Entity, ((Jijeong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ (Geumyeonguyeok w i) ∧ (Pyoji w s) ∧ (Seolchi w e s))) }
 
 def A9.N13 : NormB (Entity × Entity) :=
@@ -1977,7 +1974,7 @@ def A19.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L000223.A19.P3"
     kind := .obligation
     subject := fun w (x, y, c) => (Bogeonsojang w x)
-    cond := fun w (x, y, c) => ((Je2hangeopmusuhaeng w x y) ∧ (Gaeinbyeolgeongangsangtae w c y))
+    cond := fun w (x, y, c) => ((QEopmusuhaeng (.ref "L000223.A19.P2") w x y) ∧ (Gaeinbyeolgeongangsangtae w c y))
     act := fun w (x, y, c) => (Girokyujigwanriuimu w x y) }
 
 def A19_2.N1 : NormB (Entity × Entity) :=
@@ -2083,7 +2080,7 @@ def A23_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L000223.A23_2.P2"
     kind := .permission
     subject := fun w (x, y, e, c) => (Bogeonbokjibujanggwan w x)
-    cond := fun w (x, y, e, c) => (∃ z : Entity, ((Je1hangyogusuryeong w z y) ∧ (¬ (Dambojegong1 w z) ∨ (Ilbumanjegong w z))))
+    cond := fun w (x, y, e, c) => (∃ z : Entity, ((QYogusuryeong (.ref "L000223.A23_2.P1") w z y) ∧ (¬ (Dambojegong1 w z) ∨ (Ilbumanjegong w z))))
     act := fun w (x, y, e, c) => (∃ e c : Entity, ((Banchulgeumjiyogu w e c) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e c)) }
 
 def A23_2.N3 : NormB (Entity × Entity) :=
@@ -2204,7 +2201,7 @@ def A30_2.N3 : NormB (Entity × Entity) :=
   { src := "L000223.A30_2.P3"
     kind := .obligation
     subject := fun w (x, i) => ((Bogeonbokjibujanggwan w x) ∨ (Jilbyeonggwanricheongjang w x))
-    cond := fun w (x, i) => ((Jaryo w i) ∧ (Je1hangjaryoyocheong w x i))
+    cond := fun w (x, i) => ((Jaryo w i) ∧ (QJaryoyocheong (.ref "L000223.A30_2.P1") w x i))
     act := fun w (x, i) => (Sym.evaluative2 "목적에 필요한 최소한의 범위" "L000223.A30_2.P3" w x i) }
 
 def A30_2.N4 : NormB (Entity × Entity × Entity) :=

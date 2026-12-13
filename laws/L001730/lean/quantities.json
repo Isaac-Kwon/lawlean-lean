@@ -1,0 +1,147 @@
+{
+ "counts": {
+  "ceilings_no_model_cap": 3,
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A15.P1.I1",
+   "model_won": [],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L001730.A15.P1.I1",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A15.P1.I2",
+   "model_won": [],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L001730.A15.P1.I2",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A15.P2",
+   "model_won": [],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L001730.A15.P2",
+   "status": "no_model_cap"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록취소후3년미경과",
+   "owner": "A10_2.N2",
+   "src": "L001730.A10_2.P2",
+   "status": "typed",
+   "stem": "등록취소후□미경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "timely",
+   "name": "처분기간6개월이내",
+   "owner": "A10_5.N2",
+   "src": "L001730.A10_5.P2",
+   "status": "typed",
+   "stem": "처분기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

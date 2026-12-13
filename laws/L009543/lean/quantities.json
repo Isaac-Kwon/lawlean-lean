@@ -1,0 +1,58 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_denotes": 1,
+  "typed_generic": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "위원장1명부위원장1명",
+   "owner": "A6.N10",
+   "reason": "digits not understood: '1'",
+   "src": "L009543.A6.P4",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "20명이내",
+   "owner": "A6.N10",
+   "src": "L009543.A6.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 20,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제10조제3항해당",
+   "owner": "A11.N1",
+   "src": "L009543.A11.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009543.A10.P3"
+    }
+   ]
+  }
+ ]
+}

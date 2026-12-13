@@ -31,6 +31,8 @@ opaque «지원» : World → Entity → Entity → Prop
 opaque «직무수행/1» : World → Entity → Prop
 opaque «활용» : World → Entity → Entity → Prop
 
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+
 opaque «형» : World → Entity → Prop
 
 opaque «주주» : World → Entity → Entity → Prop
@@ -150,8 +152,6 @@ opaque «연임» : World → Entity → Entity → Prop
 opaque «임기» : World → Entity → Entity → Prop
 
 opaque «결원» : World → Entity → Prop
-
-opaque «기한30일이내» : World → Entity → Prop
 
 opaque «전임자임기» : World → Entity → Entity → Prop
 
@@ -456,7 +456,7 @@ def A10.N6 : NormB (Entity × Entity) :=
     --| 주체: 방송미디어통신위원회위원장 (x 는 방송미디어통신위원회 위원장)
     subject := fun w (x, y) => («방송미디어통신위원회위원장» w x)
     --| 조건: 결원 (x 에 결원이 생긴 상황), 기한30일이내 (결원된 날부터 30일 이내)
-    cond := fun w (x, y) => ((«결원» w y) ∧ («기한30일이내» w y))
+    cond := fun w (x, y) => ((«결원» w y) ∧ («기한□» (.bound .le (.period { days := 30 })) w y))
     --| 행위: 위촉 (x 가 y 를 위촉한다)
     act := fun w (x, y) => («위촉» w x y) }
 

@@ -7,10 +7,8 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000855
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
 opaque «가입/1» : World → Entity → Prop
 opaque «과태료» : World → Entity → Prop
-opaque «기간2년» : World → Entity → Prop
 opaque «대한민국학술원» : World → Entity → Prop
 opaque «분과설치/1» : World → Entity → Prop
 opaque «분과소속/1» : World → Entity → Prop
@@ -25,6 +23,10 @@ opaque «학술원상수여/3» : World → Entity → Entity → Entity → Pro
 opaque «호선/2» : World → Entity → Entity → Prop
 opaque «회원심사/1» : World → Entity → Prop
 opaque «회원정원/1» : World → Entity → Prop
+
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «학술연구경력□» : Quantity.Value → World → Entity → Prop
 
 opaque «설치» : World → Entity → Prop
 
@@ -75,10 +77,6 @@ opaque «국민» : World → Entity → Prop
 opaque «학교졸업» : World → Entity → Entity → Prop
 
 opaque «고등교육학교» : World → Entity → Prop
-
-opaque «학술연구경력20년이상» : World → Entity → Prop
-
-opaque «학술연구경력30년이상» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
 
@@ -157,8 +155,6 @@ opaque «부» : World → Entity → Prop
 opaque «부소속» : World → Entity → Entity → Prop
 
 opaque «호선» : World → Entity → Entity → Entity → Prop
-
-opaque «임기1년» : World → Entity → Prop
 
 opaque «사무처리» : World → Entity → Entity → Prop
 
@@ -334,7 +330,7 @@ def A4.N1 : NormB (Entity) :=
     --| 주체: 국민 (x 는 대한민국 국민)
     subject := fun w x => («국민» w x)
     --| 조건: 고등교육학교 (고등교육법 제2조 각 호의 학교 또는 이와 같은 수준 이상의 학교), 학교졸업 (x 가 학교 f 를 졸업함), 학술연구경력20년이상 (x 의 학술 연구 경력이 20년 이상), 학술공적 (x 가 학술 발전에 현저한 공적이 있음 (불확정 개념)), 학술연구경력30년이상 (x 의 학술 연구 경력이 30년 이상)
-    cond := fun w x => (∃ f : Entity, (((«고등교육학교» w f) ∧ («학교졸업» w x f) ∧ («학술연구경력20년이상» w x) ∧ (OT.evaluative "학술 발전에 현저한 공적이 있는" "L000855.A4.I1" w x)) ∨ ((«학술연구경력30년이상» w x) ∧ (OT.evaluative "학술 발전에 현저한 공적이 있는" "L000855.A4.I1" w x))))
+    cond := fun w x => (∃ f : Entity, (((«고등교육학교» w f) ∧ («학교졸업» w x f) ∧ («학술연구경력□» (.bound .ge (.period { years := 20 })) w x) ∧ (OT.evaluative "학술 발전에 현저한 공적이 있는" "L000855.A4.I1" w x)) ∨ ((«학술연구경력□» (.bound .ge (.period { years := 30 })) w x) ∧ (OT.evaluative "학술 발전에 현저한 공적이 있는" "L000855.A4.I1" w x))))
     --| 행위: 회원자격 (x 는 회원 자격을 가진다)
     act := fun w x => («회원자격» w x) }
 
@@ -485,7 +481,7 @@ def A8.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 회장 (x 는 학술원의 회장), 부회장 (x 는 학술원의 부회장), 임기 (x 의 임기가 기간 y 이다)
-    act := fun w x => (∀ y : Entity, (((«회장» w y) ∨ («부회장» w y)) → (∃ auto6 : Entity, ((«기간2년» w auto6) ∧ («임기» w y auto6))))) }
+    act := fun w x => (∀ y : Entity, (((«회장» w y) ∨ («부회장» w y)) → (∃ auto6 : Entity, ((«기간□» (.period { years := 2 }) w auto6) ∧ («임기» w y auto6))))) }
 
 --| 대한민국학술원법 · L000855.A8.P3 · 규범 N4 (permission)
 --| 각각 한 차례만 연임할 수 있음; 두 번째 이상 연임은 허용되지 않는 것으로 exempt 처리
@@ -567,7 +563,7 @@ def A10.N2 : NormB (Entity) :=
     --| 조건: 부회장 (x 는 학술원의 부회장)
     cond := fun w x => («부회장» w x)
     --| 행위: 임기1년 (x 의 부회장 임기는 1년이다)
-    act := fun w x => («임기1년» w x) }
+    act := fun w x => («임기□» (.period { years := 1 }) w x) }
 
 --| 대한민국학술원법 · L000855.A10.P2 · 규범 N3 (permission)
 def A10.N3 : NormB (Entity) :=
@@ -576,7 +572,7 @@ def A10.N3 : NormB (Entity) :=
     --| 주체: 부회장 (x 는 학술원의 부회장)
     subject := fun w x => («부회장» w x)
     --| 조건: 임기1년 (x 의 부회장 임기는 1년이다)
-    cond := fun w x => («임기1년» w x)
+    cond := fun w x => («임기□» (.period { years := 1 }) w x)
     --| 행위: -
     act := fun w x => True }
 
@@ -613,7 +609,7 @@ def A11.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 기간 y 이다)
-    act := fun w x => (∃ auto8 : Entity, ((«1년» w auto8) ∧ («임기» w x auto8))) }
+    act := fun w x => (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 1 })) ∧ («임기» w x auto8))) }
 
 --| 대한민국학술원법 · L000855.A11.P2 · 규범 N3 (permission)
 --| 임기 만료 후 연임 허용 (병렬 2/2)
@@ -813,6 +809,7 @@ def A21.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ n : Entity, (Sym.NormB.violatedBy A20.N1 w (x, n)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L000855

@@ -54,6 +54,9 @@ opaque «해당기관장» : World → Entity → Prop
 opaque «활용» : World → Entity → Entity → Prop
 opaque «회복자립필요» : World → Entity → Prop
 
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+
 opaque «사람» : World → Entity → Prop
 
 --| 성매매방지 및 피해자보호 등에 관한 법률 · L009679.A2.I1 · 정의 «성매매»
@@ -419,8 +422,6 @@ opaque «고지연계» : World → Entity → Prop
 
 opaque «피해자구조» : World → Entity → Prop
 
-opaque «제11조업무» : World → Entity → Prop
-
 opaque «예방교육» : World → Entity → Prop
 
 opaque «위탁업무» : World → Entity → Prop
@@ -500,8 +501,6 @@ opaque «성매매피해자의의사» : World → Entity → Entity → Prop
 opaque «의사반함» : World → Entity → Entity → Prop
 
 opaque «지원시설입소» : World → Entity → Entity → Prop
-
-opaque «제17조4항보호» : World → Entity → Entity → Prop
 
 opaque «의료비지원» : World → Entity → Entity → Prop
 
@@ -600,8 +599,6 @@ opaque «명령» : World → Entity → Prop
 opaque «설치기준미달» : World → Entity → Entity → Prop
 
 opaque «보고불이행» : World → Entity → Entity → Prop
-
-opaque «제29조위반» : World → Entity → Prop
 
 opaque «성폭력범죄행위» : World → Entity → Entity → Prop
 
@@ -1618,7 +1615,7 @@ def A18.N4 : NormB (Entity × Entity) :=
     --| 조건: 상담업무 (x 는 상담소가 수행하는 업무의 하나)
     cond := fun w (x, u) => («상담업무» w u)
     --| 행위: 제11조업무 (x 는 제11조제1항제3호부터 제5호까지의 업무)
-    act := fun w (x, u) => ((«수행» w x u) ∧ («제11조업무» w u)) }
+    act := fun w (x, u) => ((«수행» w x u) ∧ («□업무» (.ref "L009679.A11") w u)) }
 
 --| 성매매방지 및 피해자보호 등에 관한 법률 · L009679.A18.I5 · 규범 N5 (power)
 def A18.N5 : NormB (Entity × Entity) :=
@@ -2002,7 +1999,7 @@ def A31.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 행정청 (x 는 성평등가족부장관, 시ㆍ도지사 또는 시장ㆍ군수ㆍ구청장 중 하나인 행정청)
     subject := fun w (x, y, k) => («행정청» w x)
     --| 조건: 상담소등 (x 는 상담소등), 설치기준미달 (사건 k 에서 상담소등 y 가 설치기준에 미달하게 됨), 보고불이행 (상담소등 y 가 정당한 사유 없이 보고를 하지 아니하거나 거짓으로 보고함), 제29조위반 (상담소등 x 가 제29조(영리목적 운영 금지)를 위반함), 성폭력범죄행위 (사건 e 에서 상담소등의 장 또는 종사자가 입소자ㆍ이용자에 대해 성폭력범죄를 범함), 사회복지사업법사유 (x 가 사회복지사업법 제40조제1항제3호 또는 제4호에 해당함), 법명령위반 (x 가 이 법 또는 이 법에 따른 명령을 위반함)
-    cond := fun w (x, y, k) => ((«상담소등» w y) ∧ (∃ k : Entity, ((«설치기준미달» w k y) ∨ («보고불이행» w k y) ∨ («제29조위반» w y) ∨ (∃ e : Entity, («성폭력범죄행위» w e y)) ∨ («사회복지사업법사유» w y) ∨ («법명령위반» w y))))
+    cond := fun w (x, y, k) => ((«상담소등» w y) ∧ (∃ k : Entity, ((«설치기준미달» w k y) ∨ («보고불이행» w k y) ∨ («□위반» (.ref "L009679.A29") w y) ∨ (∃ e : Entity, («성폭력범죄행위» w e y)) ∨ («사회복지사업법사유» w y) ∨ («법명령위반» w y))))
     --| 행위: 업무폐지처분 (사건 e 로 상담소등 y 의 업무를 폐지함), 업무정지처분 (사건 e 로 상담소등 y 의 업무를 기간을 정하여 정지함), 폐쇄처분 (사건 e 로 상담소등 y 를 폐쇄함)
     act := fun w (x, y, k) => (∃ e : Entity, ((«업무폐지처분» w e y) ∨ (∃ e2 : Entity, ((«업무정지처분» w e2 y) ∨ (∃ e3 : Entity, («폐쇄처분» w e3 y))))))
     --| 면제: -
@@ -2213,7 +2210,8 @@ def A38.P1.I1 : SanctionB :=
     --| 부과 요건: 출입검사거부 (x 가 관계 공무원의 출입·검사를 거부·방해 또는 기피함)
     trigger := fun w x => («출입검사거부» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 성매매방지 및 피해자보호 등에 관한 법률 · L009679.A38.P1.I2 · 과태료 (필수, 과태료부과권자)
 def A38.P1.I2 : SanctionB :=
@@ -2223,7 +2221,8 @@ def A38.P1.I2 : SanctionB :=
     --| 부과 요건: 게시의무위반 (x 가 제32조 또는 제33조에 따른 게시물을 게시하지 아니함)
     trigger := fun w x => («게시의무위반» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 성매매방지 및 피해자보호 등에 관한 법률 · L009679.A38.P2 · 과태료 (필수, 과태료부과권자)
 def A38.P2 : SanctionB :=
@@ -2233,6 +2232,7 @@ def A38.P2 : SanctionB :=
     --| 부과 요건: 신고의무위반 (x 가 제28조제1항에 따른 신고를 하지 아니함)
     trigger := fun w x => («신고의무위반» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 end Lawlean.Sym.L009679

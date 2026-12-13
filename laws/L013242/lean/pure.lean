@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013242
 open Lawlean Lawlean.Sym
 
-opaque T5nyeon : World → Entity → Prop
 opaque Geobu1 : World → Entity → Prop
 opaque Geoju : World → Entity → Entity → Prop
 opaque Gwanhalguyeok1 : World → Entity → Prop
@@ -31,7 +30,6 @@ opaque Yocheong : World → Entity → Prop
 opaque Wichok : World → Entity → Entity → Prop
 opaque Ibeop : World → Entity → Prop
 opaque Immyeong : World → Entity → Entity → Prop
-opaque Je3joje1hangchaekmu : World → Entity → Prop
 opaque Jegong1 : World → Entity → Prop
 opaque Jegongdoem : World → Entity → Entity → Prop
 opaque Jegongja : World → Entity → Entity → Prop
@@ -43,6 +41,8 @@ opaque Tongji1 : World → Entity → Prop
 opaque Pilyo : World → Entity → Prop
 opaque Haeoesonggeumjiwon1 : World → Entity → Prop
 opaque Hwakbo : World → Entity → Prop
+
+opaque QChaekmu : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Entity → Prop
 
@@ -560,7 +560,7 @@ def A3.N3 : NormB (Entity × Entity) :=
   { src := "L013242.A3.P2"
     kind := .obligation
     subject := fun w (x, w') => (Gukga w x)
-    cond := fun w (x, w') => ((Chaekmu w w') ∧ (Je3joje1hangchaekmu w w'))
+    cond := fun w (x, w') => ((Chaekmu w w') ∧ (QChaekmu (.ref "L013242.A3.P1") w w'))
     act := fun w (x, w') => (∃ r : Entity, ((Hwakbo w r) ∧ Sym.Actor w r x ∧ Sym.Object w r w')) }
 
 def A4.N1 : NormB (Entity × Entity) :=
@@ -646,7 +646,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L013242.A7.P1"
     kind := .obligation
     subject := fun w (x, p, e) => (Oegyobujanggwan w x)
-    cond := fun w (x, p, e) => (∃ t : Entity, ((Oegyobujanggwan w x) ∧ (∃ auto8 : Entity, ((T5nyeon w auto8) ∧ (Gigan w t auto8)))))
+    cond := fun w (x, p, e) => (∃ t : Entity, ((Oegyobujanggwan w x) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 5 })) ∧ (Gigan w t auto8)))))
     act := fun w (x, p, e) => (∃ p : Entity, ((Gibongyehoek w p) ∧ (∃ e : Entity, ((Surip w e p) ∧ Sym.Actor w e x)))) }
 
 def A7.N2 : NormB (Entity × Entity) :=

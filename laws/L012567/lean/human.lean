@@ -149,6 +149,8 @@ opaque «해당» : World → Entity → Entity → Prop
 opaque «허가등받다/1» : World → Entity → Prop
 opaque «회신기간» : World → Entity → Prop
 
+opaque «만료□전» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «자원이용» : World → Entity → Entity → Prop
 
 opaque «폐기물발생억제» : World → Entity → Prop
@@ -2429,7 +2431,7 @@ def A33.N4 : NormB (Entity × Entity × Entity) :=
     --| 행위: 회신 (사건 e 에서 행위자 x 가 검토결과 c 를 장관 y 에게 문서로 회신한다), 회신기간내 (사건 a 에서 e 가 30일 이내에 이루어졌다)
     act := fun w (z, e, c) => (∃ a : Entity, (∃ e : Entity, ((«회신» w e z c) ∧ Sym.«행위자» w e z ∧ (∃ auto24 : Entity, ((«장관» w auto24) ∧ Sym.«상대방» w e auto24)) ∧ (Sym.timely "30일 이내" "L012567.A33.P3" w a e))))
     --| 면제: 자료보완요구 (관계기관장 x 가 신청자 y 에게 자료 보완을 요구하였다), 90일내 (사건 a 에서 e 가 90일 이내에 이루어졌다)
-    exempt := fun w (z, e, c) => (∃ a : Entity, ((«자료보완요구» w z c) ∧ (Sym.timely "90일 이내" "L012567.A33.P4" w a e))) }
+    exempt := fun w (z, e, c) => (∃ a : Entity, ((«자료보완요구» w z c) ∧ (Quantity.span .le ({ days := 90 }) w a e))) }
 
 --| 순환경제사회 전환 촉진법 · L012567.A33.P4 · 규범 N5 (constitutive)
 def A33.N5 : NormB (Entity × Entity) :=
@@ -2561,7 +2563,7 @@ def A33.N16 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, e) => True
     --| 행위: 연장신청 (사건 e 에서 자 x 가 장관 y 에게 기간 연장을 신청한다), 만료2개월전 (사건 a 에서 e 가 만료 2개월 전에 이루어졌다)
-    act := fun w (x, y, e) => (∃ a : Entity, (∃ e : Entity, ((«연장신청» w e x y) ∧ Sym.«행위자» w e x ∧ (∃ auto26 : Entity, ((«장관» w auto26) ∧ Sym.«상대방» w e auto26)) ∧ (Sym.timely "유효기간 만료 2개월 전" "L012567.A33.P10" w a e)))) }
+    act := fun w (x, y, e) => (∃ a : Entity, (∃ e : Entity, ((«연장신청» w e x y) ∧ Sym.«행위자» w e x ∧ (∃ auto26 : Entity, ((«장관» w auto26) ∧ Sym.«상대방» w e auto26)) ∧ («만료□전» (.period { months := 2 }) w a e)))) }
 
 --| 순환경제사회 전환 촉진법 · L012567.A33.P11 · 규범 N17 (declaration)
 def A33.N17 : NormB (Entity × Entity) :=

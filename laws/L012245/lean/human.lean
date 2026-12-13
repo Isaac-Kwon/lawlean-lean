@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012245
 open Lawlean Lawlean.Sym
 
-opaque «120일» : World → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
 opaque «개발/1» : World → Entity → Prop
 opaque «결정서정본송달/1» : World → Entity → Prop
@@ -42,7 +41,6 @@ opaque «응함/1» : World → Entity → Prop
 opaque «의견청취/1» : World → Entity → Prop
 opaque «의견청취반영/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «자료제출요구/1» : World → Entity → Prop
-opaque «제12조» : World → Entity → Prop
 opaque «제공누설» : World → Entity → Prop
 opaque «조성건립» : World → Entity → Prop
 opaque «지급/1» : World → Entity → Prop
@@ -63,6 +61,9 @@ opaque «협력» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «형제자매» : World → Entity → Prop
 opaque «회의참석발언/1» : World → Entity → Prop
+
+opaque «설립후□» : Quantity.Value → World → Entity → Prop
+opaque «송달후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -356,8 +357,6 @@ opaque «검사» : World → Entity → Prop
 
 opaque «의료검사치료비용» : World → Entity → Entity → Prop
 
-opaque «발생일2029년4월15일이전» : World → Entity → Prop
-
 opaque «의료기관검사치료» : World → Entity → Prop
 
 opaque «지원내용방법(위임)» : World → Entity → Prop
@@ -411,8 +410,6 @@ def «대통령령정의사람».delegated : Delegated Unit :=
   { src := "L012245.A29.P1", instrument := "대통령령", what := "피해자 중 긴급지원대상자로 보는 사람의 범위" }
 
 opaque «긴급지원대상자» : World → Entity → Prop
-
-opaque «긴급복지지원법제5조지원» : World → Entity → Prop
 
 opaque «돌봄공백발생» : World → Entity → Entity → Prop
 
@@ -651,8 +648,6 @@ opaque «위탁» : World → Entity → Entity → Entity → Prop
 opaque «출연보조» : World → Entity → Entity → Entity → Prop
 
 opaque «사업수행» : World → Entity → Entity → Prop
-
-opaque «설립후10년» : World → Entity → Prop
 
 opaque «부합» : World → Entity → Prop
 
@@ -1102,7 +1097,7 @@ def A14.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 신청인
     subject := fun w (x, y, d, e) => («신청인» w x)
     --| 조건: 결정사항 (x 는 제12조에 따라 심의위원회가 결정한 사항), 이의제기 (x 가 결정 사항 y 에 대해 이의가 있음), 결정서정본송달 (x 가 결정서정본을 송달받음 (제13조 결정서 송달)), 송달후30일이내 (송달받은 날부터 30일 이내)
-    cond := fun w (x, y, d, e) => ((«결정사항» w y) ∧ («이의제기» w x y) ∧ («결정서정본송달» w x d) ∧ (Sym.evaluative2 "송달받은 날부터 30일 이내" "L012245.A14.P1" w x d))
+    cond := fun w (x, y, d, e) => ((«결정사항» w y) ∧ («이의제기» w x y) ∧ («결정서정본송달» w x d) ∧ («송달후□» (.bound .le (.period { days := 30 })) w x d))
     --| 행위: 재심의신청 (신청인 x 가 심의위원회에 사항 y 의 재심의를 신청하는 사건 e), 심의위원회 (x 는 4ㆍ16세월호참사 배상 및 보상 심의위원회 (심의위원회))
     act := fun w (x, y, d, e) => (∃ b : Entity, (∃ e : Entity, ((«재심의신청» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ («심의위원회» w b)))) }
 
@@ -1747,7 +1742,7 @@ def A40.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, y, z) => («국가» w x)
     --| 조건: 재단 (x 는 4ㆍ16재단으로 선정된 비영리법인), 설립후10년 (재단 설립 후 10년 이내 기간 e 임)
-    cond := fun w (x, y, z) => ((«재단» w y) ∧ («설립후10년» w y))
+    cond := fun w (x, y, z) => ((«재단» w y) ∧ («설립후□» (.period { years := 10 }) w y))
     --| 행위: 출연보조 (주체 x 가 대상 y 에게 출연 또는 보조함)
     act := fun w (x, y, z) => («출연보조» w x y z) }
 
@@ -1892,7 +1887,8 @@ def A47.P1 : SanctionB :=
     --| 부과 요건: 생활지원금등받다 (x 가 사건 e 로 생활지원금등을 받음), 부정수단 (사건 e 가 거짓 또는 그 밖의 부정한 방법으로 이루어짐)
     trigger := fun w x => (∃ i : Entity, (∃ e : Entity, ((«생활지원금등받다» w x i) ∧ («부정수단/1» w e))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 4ㆍ16세월호참사 피해구제 및 지원 등을 위한 특별법 · L012245.A47.P2 · 형벌 (필수, 법원)
 def A47.P2 : SanctionB :=
@@ -1908,7 +1904,7 @@ def A47.P2 : SanctionB :=
 def A14.P2.«120to30» : Deeming :=
   { src := "L012245.A14.P2"
     --| 간주 대상: 기간 (x 는 기간 (시점에서 시점까지))
-    who := fun w x => (∃ b : Entity, ((«제12조» w b) ∧ (∃ auto7 : Entity, ((«120일» w auto7) ∧ («기간/2» w b auto7)))))
+    who := fun w x => (∃ b : Entity, ((Quantity.denotes w b (.ref "L012245.A12")) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { days := 120 })) ∧ («기간/2» w b auto7)))))
     scopeUids := ["L012245.A12"] }
 
 --| 4ㆍ16세월호참사 피해구제 및 지원 등을 위한 특별법 · L012245.A15.P3 · 간주 «철회»

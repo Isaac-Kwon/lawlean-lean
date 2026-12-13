@@ -7,14 +7,11 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000942
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «공고» : World → Entity → Prop
 opaque «구성원» : World → Entity → Entity → Prop
 opaque «규정» : World → Entity → Entity → Prop
-opaque «기한60일이내» : World → Entity → Entity → Prop
 opaque «단체» : World → Entity → Prop
 opaque «대가지급/1» : World → Entity → Prop
 opaque «명칭» : World → Entity → Prop
@@ -38,11 +35,12 @@ opaque «임원/2» : World → Entity → Entity → Prop
 opaque «임원직원» : World → Entity → Prop
 opaque «자산회계» : World → Entity → Prop
 opaque «정관변경/1» : World → Entity → Prop
-opaque «제1항» : World → Entity → Entity → Entity → Prop
 opaque «조직» : World → Entity → Prop
 opaque «주된사무소소재지» : World → Entity → Prop
 opaque «호선» : World → Entity → Prop
 opaque «회장/2» : World → Entity → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Entity → Prop
 
 opaque «전쟁기념사업회» : World → Entity → Prop
 
@@ -557,7 +555,7 @@ def A7.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 y 이다 (기간 표현))
-    act := fun w x => (∃ auto12 : Entity, ((«3년» w auto12) ∧ («임기» w x auto12))) }
+    act := fun w x => (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { years := 3 })) ∧ («임기» w x auto12))) }
 
 --| 전쟁기념사업회법 · L000942.A7.P1 · 규범 N2 (constitutive)
 --| 감사의 임기를 2년으로 정함
@@ -569,7 +567,7 @@ def A7.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 y 이다 (기간 표현))
-    act := fun w x => (∃ auto13 : Entity, ((«2년» w auto13) ∧ («임기» w x auto13))) }
+    act := fun w x => (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { years := 2 })) ∧ («임기» w x auto13))) }
 
 --| 전쟁기념사업회법 · L000942.A7.P1 · 규범 N3 (permission)
 --| 각각 연임할 수 있음
@@ -946,7 +944,7 @@ def A17.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 세입세출결산서 (x 는 매 회계연도의 세입ㆍ세출결산서), 회계연도종료 (a 는 해당 회계연도가 끝난 시점의 사건), 지정공인회계사 (x 는 국방부장관이 지정하는 공인회계사)
     cond := fun w (x, e, d, a) => (∃ c : Entity, ((«세입세출결산서» w d) ∧ («회계연도종료» w a d) ∧ («지정공인회계사» w c)))
     --| 행위: 국방부장관 (x 는 국방부장관), 지체없이 (사건 a 로부터 사건 e 가 지체 없이 이루어짐)
-    act := fun w (x, e, d, a) => (∃ e2 b : Entity, ((«국방부장관» w b) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 b ∧ Sym.«내용» w e2 d ∧ (Sym.timely "지체 없이" "L000942.A10.P5" w a e2) ∧ («기한60일이내» w a e2))) }
+    act := fun w (x, e, d, a) => (∃ e2 b : Entity, ((«국방부장관» w b) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 b ∧ Sym.«내용» w e2 d ∧ (Sym.timely "지체 없이" "L000942.A10.P5" w a e2) ∧ (Quantity.span .le ({ days := 60 }) w a e2))) }
 
 --| 전쟁기념사업회법 · L000942.A18.P1 · 규범 N1 (permission)
 def A18.N1 : NormB (Entity × Entity × Entity × Entity) :=
@@ -967,7 +965,7 @@ def A18.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 기관 (x 는 국가·지방자치단체 등의 기관)
     subject := fun w (x, y, b, e) => («기관» w x)
     --| 조건: 자료소장자 (x 는 자료를 소장한 자), 국가지방자치단체 (x 는 국가 또는 지방자치단체), 자료 (x 는 기념사업회가 열람·복사·대여·위탁 전시를 요청할 수 있는 자료)
-    cond := fun w (x, y, b, e) => ((«제1항» w x y b) ∧ («자료소장자» w y) ∧ ¬ («국가지방자치단체» w y) ∧ («자료» w b))
+    cond := fun w (x, y, b, e) => ((«□» (.ref "L000942.A18.P1") w x y b) ∧ («자료소장자» w y) ∧ ¬ («국가지방자치단체» w y) ∧ («자료» w b))
     --| 행위: 대가지급 (사건 e 는 자료 소장자에게 정당한 대가를 지급하는 행위), 대통령령정바
     act := fun w (x, y, b, e) => (∃ e : Entity, ((«대가지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e b ∧ («대통령령정바» w e))) }
 

@@ -1,0 +1,43 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_denotes": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기본단위1년",
+   "owner": "A9.N1",
+   "src": "L010168.A9",
+   "status": "typed",
+   "stem": "기본단위□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항",
+   "owner": "A30.N2",
+   "src": "L010168.A30.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010168.A30.P1"
+    }
+   ]
+  }
+ ]
+}

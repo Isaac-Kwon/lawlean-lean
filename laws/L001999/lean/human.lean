@@ -13,7 +13,6 @@ opaque «반납/1» : World → Entity → Prop
 opaque «발급/2» : World → Entity → Entity → Prop
 opaque «발급신청» : World → Entity → Prop
 opaque «보존/2» : World → Entity → Entity → Prop
-opaque «부동산거래신고등에관한법률제9조제1항제1호해당» : World → Entity → Entity → Prop
 opaque «수3» : World → Entity → Prop
 opaque «수5» : World → Entity → Prop
 opaque «신고» : World → Entity → Prop
@@ -31,6 +30,14 @@ opaque «지급수단수출/3» : World → Entity → Entity → Entity → Pro
 opaque «직계비속관계» : World → Entity → Entity → Prop
 opaque «처리/2» : World → Entity → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
+
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□해» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□해당/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «신고기한□» : Quantity.Value → World → Entity → Prop
+opaque «체류기간□» : Quantity.Value → World → Entity → Prop
+opaque «최장□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -75,10 +82,6 @@ opaque «재외동포체류자격부여» : World → Entity → Entity → Prop
 opaque «활동하려는» : World → Entity → Prop
 
 opaque «사유있음» : World → Entity → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Prop
-
-opaque «41세해» : World → Entity → Prop
 
 opaque «협의» : World → Entity → Prop
 
@@ -196,8 +199,6 @@ opaque «체류기간» : World → Entity → Prop
 
 opaque «재외동포체류자격» : World → Entity → Prop
 
-opaque «최장3년» : World → Entity → Entity → Prop
-
 opaque «체류초과» : World → Entity → Entity → Prop
 
 opaque «연장허가» : World → Entity → Entity → Prop
@@ -248,8 +249,6 @@ opaque «기간내» : World → Entity → Entity → Prop
 
 opaque «동등권리» : World → Entity → Entity → Prop
 
-opaque «제12조적용» : World → Entity → Prop
-
 opaque «기관» : World → Entity → Prop
 
 opaque «주민등록» : World → Entity → Prop
@@ -279,8 +278,6 @@ opaque «외국환거래규정» : World → Entity → Prop
 opaque «체류» : World → Entity → Entity → Prop
 
 opaque «건강보험적용» : World → Entity → Entity → Prop
-
-opaque «체류기간90일이상» : World → Entity → Prop
 
 opaque «건강보험관계법령» : World → Prop
 def «건강보험관계법령».delegated : Delegated Unit :=
@@ -370,7 +367,7 @@ def A5.N2 : NormB (Entity × Entity) :=
     --| 행위: 재외동포체류자격부여 (사건 x 가 외국국적동포 y 에게 재외동포체류자격을 부여함)
     act := fun w (x, y) => (∃ e : Entity, ¬ ((«재외동포체류자격부여/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))
     --| 면제: 필요인정 (필요하다고 인정하는 경우), 제1호해당 (외국국적동포 x 가 제2항 제1호에 해당함), 41세해 (41세가 되는 해 1월 1일 이후 시점)
-    exempt := fun w (x, y) => ((OT.evaluative "필요하다고 인정하는 경우" "L001999.A5.P2" w x) ∧ («제1호해당» w y) ∧ («41세해» w y)) }
+    exempt := fun w (x, y) => ((OT.evaluative "필요하다고 인정하는 경우" "L001999.A5.P2" w x) ∧ («□해당» (.ref "L001999.A5.P2.I1") w y) ∧ («□해» (.age 41) w y)) }
 
 --| 재외동포의 출입국과 법적 지위에 관한 법률 · L001999.A5.P3 · 규범 N3 (obligation)
 def A5.N3 : NormB (Entity × Entity) :=
@@ -405,7 +402,7 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 거소이전 (사건 e 는 개체 x 가 국내거소를 이전하는 행위이다), 국내거소신고 (사건 e 는 개체 x 가 국내거소를 신고하는 행위이다), 신거소 (y 는 x 의 이전 후 신거소이다)
     cond := fun w (x, y, e) => (∃ i : Entity, ((«거소이전» w e x) ∧ Sym.«행위자» w e x ∧ («국내거소신고/1» w i) ∧ («신거소» w y x)))
     --| 행위: 신고기한14일 (14일 이내)
-    act := fun w (x, y, e) => (∃ e2 c : Entity, ((«신고» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 c ∧ (OT.evaluative "14일 이내" "L001999.A6.P2" w e2))) }
+    act := fun w (x, y, e) => (∃ e2 c : Entity, ((«신고» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 c ∧ («신고기한□» (.period { days := 14 }) w e2))) }
 
 --| 재외동포의 출입국과 법적 지위에 관한 법률 · L001999.A6.P3 · 규범 N3 (obligation)
 --| 시ㆍ군ㆍ구 또는 읍ㆍ면ㆍ동의 장 및 관할 관서장 상호 통보 의무 포함
@@ -632,7 +629,7 @@ def A10.N1 : NormB (Entity) :=
     --| 조건: 재외동포체류자격 (x 는 재외동포체류자격)
     cond := fun w x => («재외동포체류자격» w x)
     --| 행위: 체류기간 (x 는 체류기간), 최장3년 (x 체류기간은 y 까지 최장 3년 이내)
-    act := fun w x => (∀ r : Entity, (((«체류기간» w r) ∧ («적용/2» w r x)) → (∃ auto2 : Entity, ((«수3» w auto2) ∧ («최장3년» w r auto2))))) }
+    act := fun w x => (∀ r : Entity, (((«체류기간» w r) ∧ («적용/2» w r x)) → (∃ auto2 : Entity, ((«수3» w auto2) ∧ («최장□» (.period { years := 3 }) w r auto2))))) }
 
 --| 재외동포의 출입국과 법적 지위에 관한 법률 · L001999.A10.P2 · 규범 N2 (permission)
 --| 제5조제2항 사유는 단서 예외
@@ -683,7 +680,7 @@ def A11.N1 : NormB (Entity × Entity) :=
     --| 행위: 동등권리 (x 가 대한민국 국민과 동등한 권리를 가짐 (대상 i))
     act := fun w (x, i) => («동등권리» w x i)
     --| 면제: -
-    exempt := fun w (x, i) => («부동산거래신고등에관한법률제9조제1항제1호해당» w x i) }
+    exempt := fun w (x, i) => («□해당/1.2» (.ref "L012480.A9.P1.I1") w x i) }
 
 --| 재외동포의 출입국과 법적 지위에 관한 법률 · L001999.A11.P2 · 규범 N2 (constitutive)
 --| 실명등기 요건은 제11조제1항·제2항을 가리키며 실명등기 또는 매각처분 등을 포함; 1년 기간은 기간내 술어로 처리
@@ -695,7 +692,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 물권 (x 는 물권 (법률 또는 관습법에 의해서만 창설)), 명의신탁약정 (x 가 y 와 명의신탁 약정을 맺음), 명의신탁등기 (개체 i(물권)가 명의수탁자 명의로 등기되어 있음), 기간내 (사건 a 가 이 법 시행 후 1년 이내에 일어남), 실명등기 (x 가 i 를 부동산 실권리자명의 등기에 관한 법률 제11조에 따라 실명으로 등기 또는 매각처분 등을 함)
     cond := fun w (x, i, a) => ((«물권» w i) ∧ («명의신탁약정» w x i) ∧ («명의신탁등기» w x i) ∧ («기간내» w a i) ∧ («실명등기» w x i))
     --| 행위: 제12조적용 (명의신탁 약정 효력에 관한 제4조 등 적용 대상 (제12조제1항·제2항 적용))
-    act := fun w (x, i, a) => ¬ («제12조적용» w i) }
+    act := fun w (x, i, a) => ¬ («□적용» (.ref "L001999.A12") w i) }
 
 --| 재외동포의 출입국과 법적 지위에 관한 법률 · L001999.A12 · 규범 N1 (declaration)
 --| '대한민국 국민' 은 국민 정의를 따르며 비교 기준으로만 쓰임; 규범 종류는 권리 선언
@@ -731,7 +728,7 @@ def A14.N1 : NormB (Entity) :=
     --| 주체: 재외국민 (x 는 대한민국 국민으로서 외국 영주권을 취득한 자 또는 영주할 목적으로 외국에 거주하는 자), 외국국적동포 (x 는 대한민국 국적을 보유하였던 자 또는 그 직계비속으로서 외국국적을 취득한 자 중 대통령령으로 정하는 자)
     subject := fun w x => ((«재외국민» w x) ∨ («외국국적동포» w x))
     --| 조건: 재외국민 (x 는 대한민국 국민으로서 외국 영주권을 취득한 자 또는 영주할 목적으로 외국에 거주하는 자), 주민등록 (x 는 주민등록을 한 자), 외국국적동포 (x 는 대한민국 국적을 보유하였던 자 또는 그 직계비속으로서 외국국적을 취득한 자 중 대통령령으로 정하는 자), 국내거소신고 (사건 e 는 개체 x 가 국내거소를 신고하는 행위이다), 체류기간90일이상 (x 의 대한민국 안 체류가 90일 이상)
-    cond := fun w x => (((«재외국민» w x) ∧ («주민등록/2» w x x)) ∨ (((«외국국적동포» w x) ∧ («국내거소신고» w x x)) ∧ («체류기간90일이상» w x)))
+    cond := fun w x => (((«재외국민» w x) ∧ («주민등록/2» w x x)) ∨ (((«외국국적동포» w x) ∧ («국내거소신고» w x x)) ∧ («체류기간□» (.bound .ge (.period { days := 90 })) w x)))
     --| 행위: 건강보험적용 (x 가 건강보험을 적용받는 상태 (법령 정하는 바에 따름))
     act := fun w x => («건강보험적용» w x x) }
 

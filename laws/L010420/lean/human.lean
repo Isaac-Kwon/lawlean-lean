@@ -122,6 +122,8 @@ opaque «필요한경우» : World → Entity → Prop
 opaque «학업시수위반/3» : World → Entity → Entity → Entity → Prop
 opaque «행위자등» : World → Entity → Prop
 
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+
 opaque «차별금지» : World → Entity → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
@@ -855,8 +857,6 @@ opaque «의견진술기회» : World → Entity → Entity → Prop
 opaque «차별행위자» : World → Entity → Prop
 
 opaque «진술» : World → Entity → Entity → Prop
-
-opaque «제1항경우» : World → Entity → Prop
 
 opaque «피해자진정인이해관계인» : World → Entity → Prop
 
@@ -2610,7 +2610,7 @@ def A43_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 피해자진정인이해관계인 (x 는 피해자, 진정인 또는 이해관계인)
     subject := fun w (x, e) => («피해자진정인이해관계인» w x)
     --| 조건: 제1항경우 (제43조의2 제1항의 경우에 해당함)
-    cond := fun w (x, e) => («제1항경우» w e)
+    cond := fun w (x, e) => («□경우» (.ref "L010420.A43_2.P1") w e)
     --| 행위: 진술 (e 는 x 가 의견을 진술하는 사건)
     act := fun w (x, e) => (∃ e2 y : Entity, ((«진술/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«대상» w e2 y))
     --| 대체 이행: 자료제출 (x 는 자료 제출 또는 의견 진술 대상 자료)

@@ -37,6 +37,8 @@ opaque Chimaehyeonhwangpaak : World → Entity → Prop
 opaque Pilyoinjeong : World → Entity → Entity → Prop
 opaque Hwakchung1 : World → Entity → Prop
 
+opaque JugiQ : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Chimaeyebang : World → Entity → Prop
@@ -256,8 +258,6 @@ opaque Jeongdang : World → Entity → Prop
 opaque Siltaejosa : World → Entity → Prop
 
 opaque Siltaejosasilsi : World → Entity → Entity → Prop
-
-opaque Jugi5nyeon : World → Entity → Prop
 
 opaque Gyeolgwagongpyo : World → Entity → Entity → Prop
 
@@ -716,7 +716,7 @@ def A14_2.N1 : NormB (Entity × Entity) :=
     kind := .declaration
     subject := fun w (x, i) => (Bogeonbokjibujanggwan w x)
     cond := fun w (x, i) => (Chimaehyeonhwangpaak w i)
-    act := fun w (x, i) => (∃ e : Entity, ((Jugi5nyeon w e) ∧ (Siltaejosasilsi w e i) ∧ Sym.Actor w e x)) }
+    act := fun w (x, i) => (∃ e : Entity, ((JugiQ (.period { years := 5 }) w e) ∧ (Siltaejosasilsi w e i) ∧ Sym.Actor w e x)) }
 
 def A14_2.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L011442.A14_2.P1"

@@ -28,6 +28,8 @@ opaque «폐쇄/1» : World → Entity → Prop
 opaque «표시/1» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 
+opaque «□표시» : Quantity.Value → World → Entity → Prop
+
 opaque «목적규정» : World → Entity → Prop
 
 opaque «대통령» : World → Entity → Prop
@@ -228,8 +230,6 @@ opaque «표시» : World → Entity → Entity → Prop
 
 opaque «폐쇄» : World → Entity → Entity → Prop
 
-opaque «제1항표시» : World → Entity → Prop
-
 opaque «등기기록» : World → Entity → Prop
 
 opaque «표제부» : World → Entity → Prop
@@ -253,8 +253,6 @@ opaque «소유권보존등기됨» : World → Entity → Prop
 opaque «입목저당권설정등기» : World → Entity → Entity → Prop
 
 opaque «시업방법» : World → Entity → Prop
-
-opaque «부동산등기법제75조사항» : World → Entity → Prop
 
 opaque «기록» : World → Entity → Entity → Prop
 
@@ -595,7 +593,7 @@ def A19.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 입목등기기록 (x 는 1개의 입목에 관한 등기정보자료), 폐쇄 (사건 e: 등기관이 입목등기기록 k 를 폐쇄함)
     cond := fun w (x, k, e) => ((«입목등기기록» w k) ∧ (∃ e1 : Entity, ((«폐쇄/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 k)))
     --| 행위: 말소 (x 는 입목 등록의 말소), 제1항표시 (x 는 제19조제1항에 따른 표시)
-    act := fun w (x, k, e) => (∃ s : Entity, (∃ e : Entity, ((«말소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ («제1항표시» w s)))) }
+    act := fun w (x, k, e) => (∃ s : Entity, (∃ e : Entity, ((«말소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ («□표시» (.ref "L001258.A19.P1") w s)))) }
 
 --| 입목에 관한 법률 · L001258.A20.P1 · 규범 N1 (obligation)
 --| 지체 없이: 시간 불확정 개념 — 별도 timely 어휘 필요; 단서는 exempt 로 처리

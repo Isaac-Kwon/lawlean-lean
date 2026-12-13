@@ -1,0 +1,27 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "출석3분의2찬성",
+   "owner": "A9.N1",
+   "src": "L000988.A9",
+   "status": "typed",
+   "stem": "출석□찬성",
+   "values": [
+    {
+     "den": 3,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  }
+ ]
+}

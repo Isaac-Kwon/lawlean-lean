@@ -1,0 +1,368 @@
+{
+ "counts": {
+  "index": 2,
+  "kept_kind": 3,
+  "typed": 18,
+  "typed_denotes": 6,
+  "typed_generic": 9,
+  "typed_span": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "4년",
+   "owner": "def:수업연한4년",
+   "src": "L000899.A50_3.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 4
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임용기간1년이상",
+   "owner": "A14_2.N2",
+   "src": "L000899.A14_2.P1",
+   "status": "typed",
+   "stem": "임용기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2조종류다름",
+   "owner": "A18.N4",
+   "src": "L000899.A18.P2",
+   "status": "typed",
+   "stem": "□종류다름",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000899.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3월1일",
+   "owner": "A20.N1",
+   "src": "L000899.A20.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "day": 1,
+     "month": 3,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "다음연도2월말일",
+   "owner": "A20.N1",
+   "src": "L000899.A20.P1",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6년이상",
+   "owner": "A31.N2",
+   "src": "L000899.A31.P1.I2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 6
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항자격인정",
+   "owner": "A33.N2",
+   "src": "L000899.A33.P2",
+   "status": "typed",
+   "stem": "□자격인정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000899.A33.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "3년이내",
+   "owner": "A34_3.N1",
+   "src": "L000899.A34_3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "3년이내",
+   "owner": "A34_3.N2",
+   "src": "L000899.A34_3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수4",
+   "owner": "A42.N2",
+   "src": "L000899.A42.P2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항각호",
+   "owner": "A46.N2",
+   "src": "L000899.A46.P2",
+   "status": "typed",
+   "stem": "□각호",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000899.A46.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "수업연한4년",
+   "owner": "A50_3.N1",
+   "src": "L000899.A50_3.P1",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "수업연한4년",
+   "owner": "A50_3.N2",
+   "src": "L000899.A50_3.P2",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "학칙4년과정이수",
+   "owner": "A50_3.N4",
+   "src": "L000899.A50_3.P4",
+   "status": "typed",
+   "stem": "학칙□과정이수",
+   "values": [
+    {
+     "t": "period",
+     "years": 4
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항전문기술석사과정입학가능",
+   "owner": "A50_4.N3",
+   "src": "L000899.A50_4.P3",
+   "status": "typed",
+   "stem": "□전문기술석사과정입학가능",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000899.A50_4.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A53.N2",
+   "src": "L000899.A53.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "4년",
+   "owner": "A53.N3",
+   "src": "L000899.A53.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 4
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제1항과정",
+   "owner": "A56.N2",
+   "src": "L000899.A56.P2",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A56.N2",
+   "src": "L000899.A56.P2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "수업연한2년",
+   "owner": "A56.N2",
+   "src": "L000899.A56.P2",
+   "status": "typed",
+   "stem": "수업연한□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A59_7.N7",
+   "src": "L000899.A59_7.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기한30일이내",
+   "owner": "A59_10.N3",
+   "src": "L000899.A59_10.P2",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "90일이내회신",
+   "owner": "A59_10.N4",
+   "src": "L000899.A59_10.P3",
+   "status": "typed",
+   "stem": "□회신",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

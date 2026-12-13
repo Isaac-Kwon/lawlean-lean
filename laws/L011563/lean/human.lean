@@ -33,6 +33,8 @@ opaque «체력단련시설» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «□의료지원» : Quantity.Value → World → Entity → Prop
+
 opaque «보건안전정책» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -173,8 +175,6 @@ def «책임자자격업무사항».delegated : Delegated Unit :=
 opaque «소방관서» : World → Entity → Prop
 
 opaque «의료기관» : World → Entity → Prop
-
-opaque «제1항의료지원» : World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -333,8 +333,6 @@ opaque «실시» : World → Entity → Prop
 opaque «역학조사방법정함» : World → Entity → Prop
 
 opaque «정함» : World → Entity → Prop
-
-opaque «제4항본문적용» : World → Entity → Prop
 
 opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
@@ -787,7 +785,7 @@ def A10.N2 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, c) => («국가» w x)
     --| 조건: 제1항의료지원 (x 는 제1항에 따른 의료지원)
-    cond := fun w (x, c) => (∃ b : Entity, ((«제1항의료지원» w b) ∧ («의료지원을위한» w c b)))
+    cond := fun w (x, c) => (∃ b : Entity, ((«□의료지원» (.ref "L011563.A10.P1") w b) ∧ («의료지원을위한» w c b)))
     --| 행위: 설치운영의료기관 (사건 e 에서 x 가 소방전문 의료기관 c 를 설치·운영함)
     act := fun w (x, c) => (∃ e : Entity, ((«설치운영의료기관/3» w e x c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 

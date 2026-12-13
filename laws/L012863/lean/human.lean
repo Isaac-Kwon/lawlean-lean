@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012863
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «건전발전» : World → Entity → Prop
 opaque «경매» : World → Entity → Prop
@@ -61,6 +59,10 @@ opaque «행정주체» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
 opaque «환가» : World → Entity → Prop
 opaque «효율적수행» : World → Entity → Prop
+
+opaque «□검사수검» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□신고» : Quantity.Value → World → Entity → Prop
 
 opaque «장소» : World → Entity → Prop
 
@@ -264,8 +266,6 @@ opaque «확인검사요청» : World → Entity → Entity → Entity → Prop
 
 opaque «확인검사기관수» : World → Entity → Entity → Prop
 
-opaque «식품위생법31조의3» : World → Entity → Prop
-
 opaque «확인검사_준용» : World → Entity → Entity → Prop
 
 opaque «출입» : World → Entity → Entity → Prop
@@ -303,8 +303,6 @@ opaque «의무» : World → Entity → Prop
 opaque «영업정지명령» : World → Entity → Prop
 
 opaque «위반사유» : World → Entity → Entity → Prop
-
-opaque «제12호사유» : World → Entity → Prop
 
 opaque «세부기준» : World → Entity → Prop
 def «세부기준».delegated : Delegated Unit :=
@@ -528,10 +526,6 @@ opaque «수수료납부» : World → Entity → Prop
 
 opaque «신고또는변경신고» : World → Entity → Prop
 
-opaque «제6조신고» : World → Entity → Prop
-
-opaque «제8조검사수검» : World → Entity → Prop
-
 opaque «수수료» : World → Entity → Prop
 
 opaque «위탁업무종사» : World → Entity → Prop
@@ -616,7 +610,7 @@ def A6.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 승계 (x 가 y 의 영업자 지위를 승계한다)
     cond := fun w (x, y, a) => ((«승계» w x y) ∧ («승계일» w a))
     --| 행위: 신고 (x 가 사실을 y 에게 신고한다)
-    act := fun w (x, y, a) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (∃ auto1 : Entity, ((«30일» w auto1) ∧ («기한내» w e a auto1))))) }
+    act := fun w (x, y, a) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { days := 30 })) ∧ («기한내» w e a auto1))))) }
 
 --| 위생용품 관리법 · L012863.A6.P4 · 규범 N5 (obligation)
 def A6.N5 : NormB (Entity × Entity × Entity) :=
@@ -804,7 +798,7 @@ def A13_2.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (e, x) => («영업자» w x)
     --| 조건: 확인검사요청 (사건 e: 영업자 x 가 기관 y 에 대하여 검사 k 의 확인검사를 요청한다), 식품위생법31조의3 (식품위생법 제31조의3 (자가품질검사의 확인검사) 의 규정)
-    cond := fun w (e, x) => (∃ k : Entity, ((«확인검사요청» w e x k) ∧ («식품위생법31조의3» w e)))
+    cond := fun w (e, x) => (∃ k : Entity, ((«확인검사요청» w e x k) ∧ (Quantity.denotes w e (.ref "L001805.A31_3"))))
     --| 행위: 확인검사_준용 (사건 e 의 확인검사에 대해 식품위생법 제31조의3 이 준용된다)
     act := fun w (e, x) => («확인검사_준용» w e x) }
 
@@ -880,7 +874,7 @@ def A17.N1 : NormB (Entity × Entity) :=
     --| 행위: 영업정지명령 (x 는 영업의 전부 또는 일부 정지 명령), 영업소폐쇄명령 (x 는 제17조제1항에 따른 영업소 폐쇄명령을 받은 영업소)
     act := fun w (x, y) => (∃ e : Entity, ((«영업정지명령» w e) ∨ («영업소폐쇄명령» w e)))
     --| 면제: 위반사유 (사람 y 에게 사건 k 로 제17조제1항 각 호 중 하나의 위반 사유가 있음), 제12호사유 (k 는 영업정지 명령을 위반하여 계속 영업하는 사유 (제12호))
-    exempt := fun w (x, y) => ¬ (∃ k : Entity, ((«위반사유» w k y) ∧ («제12호사유» w k))) }
+    exempt := fun w (x, y) => ¬ (∃ k : Entity, ((«위반사유» w k y) ∧ («□사유» (.ref "L012863.A17.P1.I12") w k))) }
 
 --| 위생용품 관리법 · L012863.A18.P1 · 규범 N1 (power)
 --| 행정청은 특별자치시장ㆍ특별자치도지사ㆍ시장ㆍ군수ㆍ구청장; 기간은 6개월 이내
@@ -980,7 +974,7 @@ def A20.N1 : NormB (Entity × Entity) :=
     --| 조건: 제재처분효과 (c 는 제17조에 따른 행정 제재처분의 효과)
     cond := fun w (x, e) => (∃ c : Entity, ((«제재처분효과» w c) ∧ («기간종료» w e)))
     --| 행위: 승계 (x 가 y 의 영업자 지위를 승계한다), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e) => (∃ c : Entity, (∃ f : Entity, ((«승계» w f c) ∧ Sym.«행위자» w f x ∧ (∃ auto2 : Entity, ((«1년» w auto2) ∧ («기한» w f auto2)))))) }
+    act := fun w (x, e) => (∃ c : Entity, (∃ f : Entity, ((«승계» w f c) ∧ Sym.«행위자» w f x ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 1 })) ∧ («기한» w f auto2)))))) }
 
 --| 위생용품 관리법 · L012863.A20 · 규범 N2 (permission)
 --| 새로운 영업자가 처분이나 위반 사실을 알지 못하였음을 증명하면 면제
@@ -1194,7 +1188,7 @@ def A30.N1 : NormB (Entity) :=
   { src := "L012863.A30"
     kind := .obligation
     --| 주체: 신고또는변경신고 (x 는 제3조제1항 또는 제2항에 따른 신고 또는 변경신고를 한다), 제6조신고 (x 는 제6조제3항에 따른 신고를 한다), 제8조검사수검 (x 는 제8조제2항에 따른 검사를 받는다)
-    subject := fun w x => ((«신고또는변경신고» w x) ∨ («제6조신고» w x) ∨ («제8조검사수검» w x))
+    subject := fun w x => ((«신고또는변경신고» w x) ∨ («□신고» (.ref "L012863.A6") w x) ∨ («□검사수검» (.ref "L012863.A8") w x))
     --| 조건: -
     cond := fun w x => True
     --| 행위: 수수료납부 (x 는 총리령으로 정하는 바에 따라 수수료를 내야 한다), 수수료 (총리령으로 정하는 수수료)

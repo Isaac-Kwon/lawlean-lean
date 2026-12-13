@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012522
 open Lawlean Lawlean.Sym
 
-opaque «15일» : World → Entity → Prop
-opaque «15일이내» : World → Entity → Prop
 opaque «감경» : World → Entity → Prop
 opaque «개발사업시행자» : World → Entity → Prop
 opaque «개발사업종료» : World → Entity → Prop
@@ -108,7 +106,6 @@ opaque «위원회/1» : World → Entity → Prop
 opaque «위탁» : World → Entity → Prop
 opaque «위험관리계획심의/1» : World → Entity → Prop
 opaque «위험도점검/1» : World → Entity → Prop
-opaque «위험물안전관리법5조4항» : World → Entity → Prop
 opaque «유지/1» : World → Entity → Prop
 opaque «이법시행필요» : World → Entity → Prop
 opaque «이의제기/1» : World → Entity → Prop
@@ -131,9 +128,6 @@ opaque «적합조치이행» : World → Entity → Entity → Prop
 opaque «접수» : World → Entity → Prop
 opaque «정기검사/1» : World → Entity → Prop
 opaque «정지» : World → Entity → Prop
-opaque «제1항에따라검사하는공무원» : World → Entity → Prop
-opaque «제43조제2항설치자» : World → Entity → Prop
-opaque «제43조제2항허가» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «조류충돌위험평가/1» : World → Entity → Prop
 opaque «조류충돌정보수집/1» : World → Entity → Prop
@@ -170,6 +164,17 @@ opaque «허가받다/1» : World → Entity → Prop
 opaque «허가받아야하는행위» : World → Entity → Prop
 opaque «허가조건/1» : World → Entity → Prop
 opaque «허가취소/1» : World → Entity → Prop
+
+opaque «□각호소속자» : Quantity.Value → World → Entity → Prop
+opaque «□또는□자» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□설정» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□설치자» : Quantity.Value → World → Entity → Prop
+opaque «□에따라검사하는공무원» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□이전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□허가» : Quantity.Value → World → Entity → Prop
+opaque «사유소멸후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -323,8 +328,6 @@ opaque «고시공고» : World → Entity → Entity → Prop
 
 opaque «실시계획고시» : World → Entity → Prop
 
-opaque «제1항호법률» : World → Entity → Entity → Prop
-
 opaque «적합» : World → Entity → Entity → Prop
 
 opaque «준용인허가의제» : World → Entity → Prop
@@ -352,8 +355,6 @@ opaque «고시당시허가완료» : World → Entity → Prop
 opaque «사업착수» : World → Entity → Entity → Prop
 
 opaque «원상회복명령» : World → Entity → Entity → Prop
-
-opaque «제1항위반» : World → Entity → Entity → Prop
 
 opaque «의무불이행» : World → Entity → Entity → Prop
 
@@ -432,8 +433,6 @@ opaque «고시당시소유» : World → Entity → Entity → Prop
 opaque «사용수익불가전취득» : World → Entity → Entity → Prop
 
 opaque «상속받음» : World → Entity → Entity → Entity → Prop
-
-opaque «제1호또는제2호자» : World → Entity → Prop
 
 opaque «판정기준» : World → Entity → Prop
 def «판정기준».delegated : Delegated Unit :=
@@ -596,8 +595,6 @@ opaque «공항시설관리권» : World → Entity → Prop
 opaque «중요공항시설» : World → Entity → Prop
 def «중요공항시설».delegated : Delegated Unit :=
   { src := "L012522.A27.P2", instrument := "대통령령", what := "활주로 등 대통령령으로 정하는 중요 공항시설" }
-
-opaque «제26조설정» : World → Entity → Entity → Prop
 
 opaque «설정불가» : World → Entity → Entity → Prop
 
@@ -1165,8 +1162,6 @@ opaque «비행검사합격» : World → Entity → Entity → Prop
 
 opaque «사용개시예정일» : World → Entity → Entity → Prop
 
-opaque «15일이전» : World → Entity → Entity → Prop
-
 opaque «항행안전시설관리기준검사» : World → Entity → Entity → Prop
 
 opaque «휴지폐지재개사항» : World → Entity → Prop
@@ -1352,8 +1347,6 @@ opaque «고의» : World → Entity → Entity → Prop
 opaque «면제» : World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
-
-opaque «제56조3항각호소속자» : World → Entity → Prop
 
 opaque «퇴치행위» : World → Entity → Entity → Prop
 
@@ -1624,8 +1617,6 @@ opaque «주관부과징수» : World → Entity → Entity → Prop
 opaque «대통령령부과방법» : World → Prop
 def «대통령령부과방법».delegated : Delegated Unit :=
   { src := "L012522.A69.P6", instrument := "대통령령", what := "과태료 부과·징수 방법" }
-
-opaque «제67조의2해당» : World → Entity → Prop
 
 opaque «중첩위반자» : World → Entity → Prop
 
@@ -2167,7 +2158,7 @@ def A10.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y, a) => («국토교통부장관» w x)
     --| 조건: 제1항위반 (y 가 행위 a 에 대해 제1항을 위반함)
-    cond := fun w (x, y, a) => ((«자» w y) ∧ («제1항위반» w y a))
+    cond := fun w (x, y, a) => ((«자» w y) ∧ («□위반» (.ref "L012522.A10.P1") w y a))
     --| 행위: 원상회복명령 (e 는 자 y 에게 한 원상회복 명령)
     act := fun w (x, y, a) => (∃ e : Entity, ((«원상회복명령» w e y) ∧ Sym.«행위자» w e x)) }
 
@@ -2287,7 +2278,7 @@ def A14.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 매수청구자격 (x 는 토지 y 의 매수를 청구할 수 있는 소유자 자격 (제1호~제3호 중 하나))
     subject := fun w (x, y, z) => («매수청구자격» w x z)
     --| 조건: 매수대상토지 (x 는 공항ㆍ비행장개발예정지역 안에서 종래 용도로 사용할 수 없어 효용이 현저히 감소하거나 사용ㆍ수익이 사실상 불가능한 토지), 소유자 (x 는 물건 y 의 소유자), 고시당시소유 (x 가 공항ㆍ비행장개발예정지역 고시 당시부터 토지 y 를 계속 소유), 사용수익불가전취득 (x 가 토지 y 의 사용ㆍ수익이 불가능하게 되기 전에 취득하여 계속 소유), 제1호또는제2호자 (x 는 제1호 또는 제2호에 해당하는 자), 상속받음 (x 가 y 로부터 토지 z 를 상속받아 계속 소유)
-    cond := fun w (x, y, z) => ((«매수대상토지» w z) ∧ («소유자» w x z) ∧ ((«고시당시소유» w x z) ∨ («사용수익불가전취득» w x z) ∨ (∃ w' : Entity, ((«제1호또는제2호자» w w') ∧ («상속받음» w x w' z)))))
+    cond := fun w (x, y, z) => ((«매수대상토지» w z) ∧ («소유자» w x z) ∧ ((«고시당시소유» w x z) ∨ («사용수익불가전취득» w x z) ∨ (∃ w' : Entity, ((«□또는□자» (.ref "L012522.A14.P1.I1") (.ref "L012522.A14.P1.I2") w w') ∧ («상속받음» w x w' z)))))
     --| 행위: 매수청구 (e 는 매수를 청구하는 사건)
     act := fun w (x, y, z) => (∃ e : Entity, ((«매수청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e z)) }
 
@@ -2408,7 +2399,7 @@ def A19.N1 : NormB (Entity × Entity) :=
     --| 조건: 개발사업 (개발사업 (정의어)), 특수기술인정 (x 는 기술심의위원회 심의를 거쳐 국토교통부장관이 인정한 특수기술 또는 특수장치를 이용한 개발사업), 고수준시설 (x 는 소방·방재·방화·대피 기준보다 높은 수준의 구조·형태를 가진 개발사업으로 국토교통부장관이 심의를 거쳐 인정한 것)
     cond := fun w (x, d) => ((«개발사업» w d) ∧ ((«특수기술인정» w d) ∨ («고수준시설» w d)))
     --| 행위: 적용배제 (c 는 개발사업 k 에 대해 건축법 제49·50·53조, 위험물안전관리법 제5조제4항, 소방시설법 제12조제1항의 적용이 배제되는 관계)
-    act := fun w (x, d) => ((∃ auto3 : Entity, ((«건축법49_50_53» w auto3) ∧ («적용배제» w d auto3))) ∧ (∃ auto4 : Entity, ((«위험물안전관리법5조4항» w auto4) ∧ («적용배제» w d auto4))) ∧ (∃ auto5 : Entity, ((«소방시설법12조1항» w auto5) ∧ («적용배제» w d auto5)))) }
+    act := fun w (x, d) => ((∃ auto3 : Entity, ((«건축법49_50_53» w auto3) ∧ («적용배제» w d auto3))) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.ref "L009502.A5.P4")) ∧ («적용배제» w d auto4))) ∧ (∃ auto5 : Entity, ((«소방시설법12조1항» w auto5) ∧ («적용배제» w d auto5)))) }
 
 --| 공항시설법 · L012522.A19.P2 · 규범 N2 (permission)
 def A19.N2 : NormB (Entity × Entity) :=
@@ -2640,7 +2631,7 @@ def A27.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L012522.A27.P2"
     kind := .prohibition
     --| 주체: 제26조설정 (x 는 제26조제1항에 따라 설정된 공항시설관리권으로, y 는 그 공항시설)
-    subject := fun w (x, y, e) => («제26조설정» w x y)
+    subject := fun w (x, y, e) => («□설정» (.ref "L012522.A26") w x y)
     --| 조건: 중요공항시설
     cond := fun w (x, y, e) => («중요공항시설» w y)
     --| 행위: 설정불가 (사건 e 로 x 가 y 에 저당권을 설정하는 것이 허용되지 않는다)
@@ -3562,7 +3553,7 @@ def A44.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 항행안전시설설치자 (제43조제2항에 따른 항행안전시설 설치자 및 그 시설을 관리·운영하는 자)
     subject := fun w (x, p, i) => («항행안전시설설치자» w x)
     --| 조건: 허가받다 (x 가 사건 e 에서 국토교통부장관의 허가를 받는다 (국토교통부령 정하는 바에 따라)), 실시계획수립 (x 가 실시계획 y 를 수립한다)
-    cond := fun w (x, p, i) => (∃ e : Entity, ((«허가받다» w x e) ∧ («제43조제2항허가» w e) ∧ (∃ p : Entity, ((«실시계획수립» w x p) ∧ Sym.«대상» w e p))))
+    cond := fun w (x, p, i) => (∃ e : Entity, ((«허가받다» w x e) ∧ («□허가» (.ref "L012522.A43.P2") w e) ∧ (∃ p : Entity, ((«실시계획수립» w x p) ∧ Sym.«대상» w e p))))
     --| 행위: 승인받음 (x 가 실시계획 y 에 대해 국토교통부장관의 승인을 받는다), 국토교통부장관 (x 는 국토교통부장관)
     act := fun w (x, p, i) => (∃ e2 : Entity, ((«승인받음» w e2 x) ∧ Sym.«대상» w e2 p ∧ (∃ auto24 : Entity, ((«국토교통부장관» w auto24) ∧ Sym.«행위자» w e2 auto24)))) }
 
@@ -3586,7 +3577,7 @@ def A44.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: 항행안전시설설치자 (제43조제2항에 따른 항행안전시설 설치자 및 그 시설을 관리·운영하는 자)
     subject := fun w (x, y, e) => («항행안전시설설치자» w x)
     --| 조건: 경미변경, 구조변경수반 (x 는 구조의 변경을 수반하는 변경)
-    cond := fun w (x, y, e) => ((«제43조제2항설치자» w x) ∧ («경미변경» w y) ∧ ¬ («구조변경수반» w y))
+    cond := fun w (x, y, e) => ((«□설치자» (.ref "L012522.A43.P2") w x) ∧ («경미변경» w y) ∧ ¬ («구조변경수반» w y))
     --| 행위: 한꺼번에신고 (사건 e 로 x 가 경미변경 y 를 완성검사 신청 시 한꺼번에 신고한다), 완성검사신청 (사건 e 로 x 가 완성검사를 신청한다 (제45조))
     act := fun w (x, y, e) => (∃ e : Entity, ((«한꺼번에신고/3» w e x y) ∧ («완성검사신청» w e x)))
     --| 면제: 구조변경수반 (x 는 구조의 변경을 수반하는 변경)
@@ -3711,7 +3702,7 @@ def A49.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 항행안전시설 (x 는 유선·무선통신·인공위성·불빛·색채·전파를 이용해 항공기 항행을 돕는 시설(국토교통부령 정함)), 사용재개 (사건 e 는 휴지 또는 폐지한 항행안전시설 i 의 사용을 재개하는 행위), 비행검사합격 (사건 e 에서 x 가 항행안전시설 i 의 비행검사에 합격함), 국토교통부장관 (x 는 국토교통부장관)
     cond := fun w (x, i, e, a) => ((«항행안전시설» w i) ∧ Sym.«행위자» w e x ∧ («사용재개» w e i) ∧ («비행검사합격» w a i) ∧ ¬ («국토교통부장관» w x))
     --| 행위: 국토교통부장관 (x 는 국토교통부장관), 승인 (e 는 승인 행위), 사용개시예정일 (d 는 항행안전시설 i 의 사용 개시 예정일), 15일이전 (사건 a 는 날짜 d 보다 15일 이전에 있음)
-    act := fun w (x, i, e, a) => (∃ b d : Entity, ((«국토교통부장관» w b) ∧ («승인» w e) ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e i ∧ («사용개시예정일» w d i) ∧ («15일이전» w e d))) }
+    act := fun w (x, i, e, a) => (∃ b d : Entity, ((«국토교통부장관» w b) ∧ («승인» w e) ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e i ∧ («사용개시예정일» w d i) ∧ («□이전» (.period { days := 15 }) w e d))) }
 
 --| 공항시설법 · L012522.A49.P2 · 규범 N3 (obligation)
 --| 제2항 후단 검사 의무
@@ -3802,9 +3793,9 @@ def A51.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, a, e) => («국토교통부장관» w x)
     --| 조건: 신고받음 (x 가 사고 i 에 대하여 신고를 받았다), 신고수리 (e 는 신고를 수리한 것)
-    cond := fun w (x, a, e) => ((«신고받음» w x a) ∧ («신고수리» w a) ∧ (∃ auto26 : Entity, ((«15일» w auto26) ∧ («수리기간» w a auto26))))
+    cond := fun w (x, a, e) => ((«신고받음» w x a) ∧ («신고수리» w a) ∧ (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.period { days := 15 })) ∧ («수리기간» w a auto26))))
     --| 행위: 신고수리여부통지 (e 는 신고 e0 에 대한 수리 여부 통지), 신고인 (y 는 신고 e 의 신고인), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, a, e) => (∃ e c : Entity, ((«신고수리여부통지/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto27 : Entity, ((«신고인/1» w auto27) ∧ Sym.«상대방» w e auto27)) ∧ Sym.«내용» w e c ∧ (∃ auto28 : Entity, ((«15일이내» w auto28) ∧ («기한/3» w e a auto28))))) }
+    act := fun w (x, a, e) => (∃ e c : Entity, ((«신고수리여부통지/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto27 : Entity, ((«신고인/1» w auto27) ∧ Sym.«상대방» w e auto27)) ∧ Sym.«내용» w e c ∧ (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.bound .le (.period { days := 15 }))) ∧ («기한/3» w e a auto28))))) }
 
 --| 공항시설법 · L012522.A53.P1 · 규범 N1 (constitutive)
 --| 병렬 1/2: 목적절 — 항공교통업무가 효율적으로 수행되도록 하는 취지
@@ -3860,7 +3851,7 @@ def A55.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L012522.A55.P2"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, y, k) => (∃ b : Entity, ((«제1항에따라검사하는공무원» w b) ∧ («검사수행» w x b)))
+    subject := fun w (x, y, k) => (∃ b : Entity, ((«□에따라검사하는공무원» (.ref "L012522.A55.P1") w b) ∧ («검사수행» w x b)))
     --| 조건: -
     cond := fun w (x, y, k) => (∃ b : Entity, («검사수행» w x b))
     --| 행위: 증표보여줌 (사건 e 에서 x 가 증표 y 를 관계인에게 보여준다), 증표지님 (x 가 권한을 표시하는 증표 y 를 지닌다)
@@ -4039,7 +4030,7 @@ def A56_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, k, y) => ((«공무원» w x) ∨ («임직원» w x))
     --| 조건: 제56조3항각호소속자 (x 는 제56조제3항 각 호의 자에 소속된 공무원 또는 임직원이다), 퇴치행위 (x 가 y 를 퇴치하는 행위), 사상에이름 (사건 k 의 행위로 타인 y 가 사상(死傷)에 이르렀다), 퇴치불가피 (x 의 사건 k 퇴치등이 불가피하다), 고의 (x 는 행위 y 의 결과를 인식·의욕하였다 (고의). 형법 제13조와 같은 기호), 과실 (x 는 행위 y 에서 주의의무를 게을리하였다 (과실). 형법 제14조와 같은 기호), 중과실없음 (x 에게 중과실이 없다)
-    cond := fun w (x, k, y) => ((«제56조3항각호소속자» w x) ∧ («퇴치행위» w x y) ∧ («사상에이름» w k y) ∧ (Sym.evaluative2 "불가피" "L012522.A56_2" w x k) ∧ ¬ ((«고의» w x k) ∨ («과실» w x k)) ∧ (OT.evaluative "중과실이 없는" "L012522.A56_2" w x))
+    cond := fun w (x, k, y) => ((«□각호소속자» (.ref "L012522.A56.P3") w x) ∧ («퇴치행위» w x y) ∧ («사상에이름» w k y) ∧ (Sym.evaluative2 "불가피" "L012522.A56_2" w x k) ∧ ¬ ((«고의» w x k) ∨ («과실» w x k)) ∧ (OT.evaluative "중과실이 없는" "L012522.A56_2" w x))
     --| 행위: 정상참작 (x 에 관하여 정상을 참작한다)
     act := fun w (x, k, y) => (∃ e : Entity, ((«감경» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Sym.evaluative2 "그 정상을 참작하여" "L012522.A56_2" w x k)))
     --| 면제: -
@@ -4536,7 +4527,7 @@ def A71.N1 : NormB (Entity) :=
     --| 주체: -
     subject := fun w k => True
     --| 조건: 제67조의2해당 (x 는 제67조의2에 해당하는 위반행위이다)
-    cond := fun w k => («제67조의2해당» w k)
+    cond := fun w k => («□해당» (.ref "L012522.A67_2") w k)
     --| 행위: 범칙행위 (c 는 사람 x 의 범칙행위)
     act := fun w k => («범칙행위/1» w k) }
 
@@ -4590,7 +4581,7 @@ def A73.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 범칙금납부 (x 가 y 를 금액 z 만큼 납부함), 납부기한내 (사건 e 가 통고 후 10일 이내에 이루어짐)
     act := fun w (x, i, k) => (∃ e : Entity, ((«범칙금납부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («납부기한내» w e k)))
     --| 면제: 부득이사유 (천재지변이나 그 밖의 부득이한 사유), 범칙금납부 (x 가 y 를 금액 z 만큼 납부함), 사유소멸후5일내 (그 부득이한 사유가 없어지게 된 날부터 5일 이내)
-    exempt := fun w (x, i, k) => ((Sym.evaluative2 "천재지변이나 그 밖의 부득이한 사유" "L012522.A73.P1" w x i) ∧ (∃ e : Entity, ((«범칙금납부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "그 부득이한 사유가 없어지게 된 날부터 5일 이내" "L012522.A73.P1" w e x)))) }
+    exempt := fun w (x, i, k) => ((Sym.evaluative2 "천재지변이나 그 밖의 부득이한 사유" "L012522.A73.P1" w x i) ∧ (∃ e : Entity, ((«범칙금납부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («사유소멸후□» (.bound .le (.period { days := 5 })) w e x)))) }
 
 --| 공항시설법 · L012522.A73.P2 · 규범 N2 (obligation)
 --| 납부기간 종료 다음 날부터 20일 이내
@@ -4662,7 +4653,8 @@ def A64.P1 : SanctionB :=
     --| 부과 요건: 공항 (x 는 공항(공항시설을 갖춘 공공용 비행장으로 국토교통부장관이 지정·고시한 것)), 공항운영 (x 가 공항 i 를 운영한다), 공항운영증명받다 (x 가 공항 i 에 대해 공항운영증명을 받았다 (제38조)), 유효성검사받다 (x 가 공항 i 에 대해 공항운영증명 유효성 검사를 받았다 (제38조의2제1항))
     trigger := fun w x => (∃ i : Entity, ((«공항» w i) ∧ («공항운영» w x i) ∧ (¬ («공항운영증명받다» w x i) ∨ ¬ («유효성검사받다» w x i))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공항시설법 · L012522.A64.P2.I1 · 형벌 (필수, 법원)
 def A64.P2.I1 : SanctionB :=
@@ -4672,7 +4664,8 @@ def A64.P2.I1 : SanctionB :=
     --| 부과 요건: 명의사용업무수행 (x 가 y 에게 자기 명의로 공항운영증명에 따른 업무를 수행하게 한다 (i 는 그 업무의 공항)), 증명서대여 (x 가 y 에게 공항운영증명서를 빌려준다)
     trigger := fun w x => (∃ y i : Entity, ((«명의사용업무수행» w x y i) ∨ («증명서대여» w x y)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 공항시설법 · L012522.A64.P2.I2 · 형벌 (필수, 법원)
 def A64.P2.I2 : SanctionB :=
@@ -4682,7 +4675,8 @@ def A64.P2.I2 : SanctionB :=
     --| 부과 요건: 증명명의사용업무수행 (x 가 증명을 받은 자 y 의 명의를 사용하여 공항운영증명에 따른 업무를 수행한다), 증명서차용 (x 가 y 로부터 공항운영증명서를 빌린다)
     trigger := fun w x => (∃ y i : Entity, ((«증명명의사용업무수행» w x y i) ∨ («증명서차용» w x y)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 공항시설법 · L012522.A64.P2.I3 · 형벌 (필수, 법원)
 def A64.P2.I3 : SanctionB :=
@@ -4692,7 +4686,8 @@ def A64.P2.I3 : SanctionB :=
     --| 부과 요건: 알선 (x 가 금지행위 e 를 알선함)
     trigger := fun w x => (∃ y c : Entity, («알선/3» w x y c))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 공항시설법 · L012522.A64_2 · 형벌 (필수, 법원)
 def A64_2.N1 : SanctionB :=
@@ -4702,7 +4697,8 @@ def A64_2.N1 : SanctionB :=
     --| 부과 요건: 대체안전수단위반 (x 가 제55조의2를 위반하여 거짓이나 부정한 방법으로 대체안전수단을 인정받은 사건)
     trigger := fun w x => («대체안전수단위반» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공항시설법 · L012522.A65.I4 · 형벌 (필수, 법원)
 def A65.I4 : SanctionB :=
@@ -4712,7 +4708,8 @@ def A65.I4 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A56.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000)))] }
 
 --| 공항시설법 · L012522.A65.I5 · 형벌 (필수, 법원)
 def A65.I5 : SanctionB :=
@@ -4722,7 +4719,8 @@ def A65.I5 : SanctionB :=
     --| 부과 요건: 사용 (x 가 시설 i 를 사용한다), 시설 (x 는 공항시설), 허가취소 (x 가 y 의 허가를 취소하는 사건), 허가 (x 는 사업의 시행 및 관리에 관한 허가)
     trigger := fun w x => (∃ e : Entity, (∃ i k : Entity, ((«사용» w x i) ∧ («시설» w i) ∧ («허가취소» w k i) ∧ Sym.«행위자» w k x ∧ («허가/2» w e i) ∧ Sym.«대상» w e i)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000)))] }
 
 --| 공항시설법 · L012522.A66.I1 · 징역 (필수, 법원)
 def A66.I1 : SanctionB :=
@@ -4732,7 +4730,8 @@ def A66.I1 : SanctionB :=
     --| 부과 요건: 건축행위 (x 가 건축물 건축 등의 행위 i 를 하였다), 허가없는행위 (x 가 허가 또는 변경허가를 받지 아니하고 행위 i 를 하였다)
     trigger := fun w x => (∃ i : Entity, ((«건축행위» w x i) ∧ («허가없는행위» w x i)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공항시설법 · L012522.A66.I1 · 징역 (필수, 법원)
 def A66.I1b : SanctionB :=
@@ -4742,7 +4741,8 @@ def A66.I1b : SanctionB :=
     --| 부과 요건: 부정허가 (x 가 거짓 또는 부정한 방법으로 허가 i 를 받았다)
     trigger := fun w x => (∃ i : Entity, («부정허가» w x i))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공항시설법 · L012522.A66.I2 · 징역 (필수, 법원)
 def A66.I2 : SanctionB :=
@@ -4752,7 +4752,8 @@ def A66.I2 : SanctionB :=
     --| 부과 요건: 행위방해 (x 가 제11조제1항 행위 i 를 방해하였다), 정당사유 (정당한 사유)
     trigger := fun w x => (∃ i : Entity, ((«행위방해» w x i) ∧ ¬ (OT.evaluative "정당한 사유" "L012522.A66.I2" w i)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공항시설법 · L012522.A66.I2 · 징역 (필수, 법원)
 def A66.I2b : SanctionB :=
@@ -4762,7 +4763,8 @@ def A66.I2b : SanctionB :=
     --| 부과 요건: 행위거부 (x 가 제11조제1항 행위 i 를 거부하였다), 정당사유 (정당한 사유)
     trigger := fun w x => (∃ i : Entity, ((«행위거부» w x i) ∧ ¬ (OT.evaluative "정당한 사유" "L012522.A66.I2" w i)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공항시설법 · L012522.A66.I3 · 징역 (필수, 법원)
 def A66.I3 : SanctionB :=
@@ -4772,7 +4774,8 @@ def A66.I3 : SanctionB :=
     --| 부과 요건: 명령위반 (x 가 제25조제8항 명령 i 를 위반하였다)
     trigger := fun w x => (∃ i : Entity, («명령위반» w x i))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공항시설법 · L012522.A66.I4 · 징역 (필수, 법원)
 def A66.I4 : SanctionB :=
@@ -4782,7 +4785,8 @@ def A66.I4 : SanctionB :=
     --| 부과 요건: 장관처분위반 (x 가 국토교통부장관의 제57조·제58조제1항 명령 또는 처분 i 를 위반하였다), 정당사유 (정당한 사유)
     trigger := fun w x => (∃ i : Entity, ((«장관처분위반» w x i) ∧ ¬ (OT.evaluative "정당한 사유" "L012522.A66.I2" w i)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공항시설법 · L012522.A67_2 · 형벌 (필수, 법원)
 def A67_2 : SanctionB :=
@@ -4792,7 +4796,8 @@ def A67_2 : SanctionB :=
     --| 부과 요건: 명령불이행 (x 는 시정조치 등의 명령 i 를 이행하지 아니함)
     trigger := fun w x => («명령불이행/1» w x)
     capOk := fun w x m => (True → m ≤ 200000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 200000)))] }
 
 --| 공항시설법 · L012522 · 과태료 (필수, 국토교통부장관)
 def A69.P1 : SanctionB :=

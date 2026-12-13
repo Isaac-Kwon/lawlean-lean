@@ -1,0 +1,47 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조위반",
+   "owner": "A13.N1",
+   "src": "L013135.A13",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013135.A5"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "다음연도5월31일까지",
+   "owner": "A14.N1",
+   "src": "L013135.A14",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 31,
+      "month": 5,
+      "t": "day"
+     }
+    }
+   ]
+  }
+ ]
+}

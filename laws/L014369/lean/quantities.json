@@ -1,0 +1,57 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_denotes": 1,
+  "typed_generic": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "지정받은날부터60일이내",
+   "owner": "A8.N15",
+   "src": "L014369.A8.P6",
+   "status": "typed",
+   "stem": "지정받은날부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A8.N17",
+   "src": "L014369.A8.P7",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "N2에의해검사질문하는자",
+   "owner": "A13.N3",
+   "reason": "digits not understood: '2'",
+   "src": "L014369.A13.P3",
+   "status": "unparsed"
+  }
+ ]
+}

@@ -1352,14 +1352,16 @@ def A24.P1 : SanctionB :=
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ i : Entity, ((Chulipgeumji w i) ∧ (Wiban w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 def A24.P2 : SanctionB :=
   { src := "L000920.A24.P2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ i : Entity, ((Daepimyeongryeong w i) ∧ (Wiban w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 def A11.P3 : Deeming :=
   { src := "L000920"

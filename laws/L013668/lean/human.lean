@@ -64,8 +64,6 @@ opaque «인수합병/1» : World → Entity → Prop
 opaque «일시정지/1» : World → Entity → Prop
 opaque «전문인력양성기관지정/1» : World → Entity → Prop
 opaque «점검평가/1» : World → Entity → Prop
-opaque «제21조제1항제1호» : World → Entity → Prop
-opaque «제21조제1항제2호부터제4호» : World → Entity → Prop
 opaque «조성» : World → Entity → Entity → Prop
 opaque «조합원/1» : World → Entity → Prop
 opaque «조합원이었던자/2» : World → Entity → Entity → Prop
@@ -82,6 +80,9 @@ opaque «취득» : World → Entity → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «특별정함» : World → Entity → Prop
 opaque «효율적지원» : World → Entity → Entity → Prop
+
+opaque «□부터□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□정의» : Quantity.Value → World → Entity → Prop
 
 opaque «방위산업발전기반» : World → Entity → Prop
 
@@ -114,8 +115,6 @@ opaque «영위» : World → Entity → Entity → Prop
 opaque «협력관계» : World → Entity → Prop
 
 opaque «반대급부제공» : World → Entity → Prop
-
-opaque «방위사업법제3조정의» : World → Entity → Prop
 
 opaque «정의됨» : World → Entity → Entity → Prop
 
@@ -953,7 +952,7 @@ def A2.N6 : NormB (Entity) :=
     --| 조건: 정의됨 (용어 t 가 법 f 에서 정의됨), 이법 (x 는 이 법(방위산업 발전 및 지원에 관한 법률))
     cond := fun w t => ¬ (∃ auto9 : Entity, ((«이법» w auto9) ∧ («정의됨» w t auto9)))
     --| 행위: 용어예준용 (용어 t 의 뜻은 방위사업법 제3조의 예에 따른다), 방위사업법제3조정의 (x 는 방위사업법 제3조에 따른 용어 정의의 대상)
-    act := fun w t => (∀ t : Entity, ((«용어예준용» w t) ↔ («방위사업법제3조정의» w t)))
+    act := fun w t => (∀ t : Entity, ((«용어예준용» w t) ↔ («□정의» (.ref "L010107.A3") w t)))
     --| 면제: 이법 (x 는 이 법(방위산업 발전 및 지원에 관한 법률))
     exempt := fun w t => (∃ b : Entity, ((«이법» w b) ∧ («특별정함» w b))) }
 
@@ -1868,7 +1867,7 @@ def A22.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, z, e) => («공제조합» w x)
     --| 조건: 보증사업 (x 는 조합원의 방위사업 수행 및 수출에 필요한 보증 사업), 수행 (기업 y 가 사업 x 를 수행함), 보증규정 (x 는 공제조합이 정한 보증규정), 정함 (x 가 대상 규정 y 를 정함)
-    cond := fun w (x, y, z, e) => ((«보증사업» w y) ∧ («수행» w x y) ∧ («제21조제1항제1호» w y) ∧ («보증규정» w z) ∧ («정함» w x z))
+    cond := fun w (x, y, z, e) => ((«보증사업» w y) ∧ («수행» w x y) ∧ (Quantity.denotes w y (.ref "L013668.A21.P1.I1")) ∧ («보증규정» w z) ∧ («정함» w x z))
     --| 행위: 제출 (사건 e 는 기본계획 및 시행계획을 국회 소관 상임위원회에 제출하는 것), 방위사업청장 (방위사업청장)
     act := fun w (x, y, z, e) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto30 : Entity, ((«방위사업청장» w auto30) ∧ Sym.«상대방» w e auto30)) ∧ Sym.«대상» w e z)) }
 
@@ -1891,7 +1890,7 @@ def A22.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, z, e) => («공제조합» w x)
     --| 조건: 공제사업 (x 는 공제조합이 수행하는 공제 사업), 수행 (기업 y 가 사업 x 를 수행함), 공제규정 (x 는 공제조합이 정한 공제규정), 정함 (x 가 대상 규정 y 를 정함)
-    cond := fun w (x, y, z, e) => ((«공제사업» w y) ∧ («수행» w x y) ∧ («제21조제1항제2호부터제4호» w y) ∧ («공제규정» w z) ∧ («정함» w x z))
+    cond := fun w (x, y, z, e) => ((«공제사업» w y) ∧ («수행» w x y) ∧ («□부터□» (.ref "L013668.A21.P1.I2") (.ref "L013668.A21.P1.I4") w y) ∧ («공제규정» w z) ∧ («정함» w x z))
     --| 행위: 제출 (사건 e 는 기본계획 및 시행계획을 국회 소관 상임위원회에 제출하는 것), 방위사업청장 (방위사업청장)
     act := fun w (x, y, z, e) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto31 : Entity, ((«방위사업청장» w auto31) ∧ Sym.«상대방» w e auto31)) ∧ Sym.«대상» w e z)) }
 
@@ -2098,7 +2097,8 @@ def A27.P1 : SanctionB :=
     --| 부과 요건: 거짓부정수령 (x 가 거짓 또는 부정한 방법으로 제12조제1항 또는 제13조제1항에 따른 융자금·보조금을 받음), 용도외사용 (x 가 융자금 또는 보조금을 그 용도 외에 사용함)
     trigger := fun w x => (∃ i : Entity, ((«거짓부정수령» w x) ∨ (∃ i : Entity, («용도외사용» w x))))
     capOk := fun w x m => (True → m ≤ 0) ∧ (True → m * 1 ≤ 10 * «융자보조금액» w x)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 }))), ("형벌", (.bound .le (.times (mkRat 10 1))))] }
 
 --| 방위산업 발전 및 지원에 관한 법률 · L013668.A27.P2 · 징역|벌금 (필수, 법원)
 def A27.P2 : SanctionB :=
@@ -2108,6 +2108,7 @@ def A27.P2 : SanctionB :=
     --| 부과 요건: 승인없이양도교환대부 (x 가 방위사업청장의 승인을 받지 아니하고 보조취득재산을 양도·교환 또는 대부함)
     trigger := fun w x => («승인없이양도교환대부» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 end Lawlean.Sym.L013668

@@ -7,10 +7,7 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013099
 open Lawlean Lawlean.Sym
 
-opaque «2배» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «4년분연금상당» : World → Entity → Prop
-opaque «65퍼센트» : World → Entity → Prop
 opaque «감독조치/1» : World → Entity → Prop
 opaque «같은순위자/1» : World → Entity → Prop
 opaque «개선필요» : World → Entity → Prop
@@ -72,13 +69,9 @@ opaque «요구불응» : World → Entity → Prop
 opaque «요양/3» : World → Entity → Entity → Entity → Prop
 opaque «요양급여지급/3» : World → Entity → Entity → Entity → Prop
 opaque «요양재활간병급여» : World → Entity → Prop
-opaque «요양종료후3개월이내/1» : World → Entity → Prop
 opaque «요청» : World → Entity → Prop
 opaque «위원/1» : World → Entity → Prop
-opaque «위원100명이내» : World → Entity → Prop
-opaque «위원11명이상15명이하» : World → Entity → Prop
 opaque «위원장/1» : World → Entity → Prop
-opaque «위원장1명포함50명이내위원» : World → Entity → Prop
 opaque «위촉/1» : World → Entity → Prop
 opaque «위탁/1» : World → Entity → Prop
 opaque «위험직무순직유족보상금» : World → Entity → Prop
@@ -105,9 +98,6 @@ opaque «재해보상제도운영/1» : World → Entity → Prop
 opaque «재해예방재해예방시책» : World → Entity → Prop
 opaque «재활운동지급/1» : World → Entity → Prop
 opaque «전문성강화» : World → Entity → Prop
-opaque «제2항각호급여» : World → Entity → Prop
-opaque «제2호해당» : World → Entity → Prop
-opaque «제3항제1호위원» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «준수/1» : World → Entity → Prop
 opaque «중지» : World → Entity → Prop
@@ -125,11 +115,25 @@ opaque «통보» : World → Entity → Prop
 opaque «퇴직유족연금관련채무» : World → Entity → Entity → Prop
 opaque «파견» : World → Entity → Prop
 opaque «판결확정/1» : World → Entity → Prop
-opaque «평균액24배/1» : World → Entity → Prop
 opaque «함께갖게됨» : World → Entity → Prop
 opaque «해당공무원» : World → Entity → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
+
+opaque «□각호급여» : Quantity.Value → World → Entity → Prop
+opaque «□금액» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□급여» : Quantity.Value → World → Entity → Prop
+opaque «□단서» : Quantity.Value → World → Entity → Prop
+opaque «□위원» : Quantity.Value → World → Entity → Prop
+opaque «□이후» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «사망조위금□» : Quantity.Value → World → Entity → Prop
+opaque «요양종료후□» : Quantity.Value → World → Entity → Prop
+opaque «위원□» : Quantity.Value → World → Entity → Prop
+opaque «위원□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «위원장□포함□위원» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «장해연금상당□» : Quantity.Value → World → Entity → Prop
+opaque «평균액□» : Quantity.Value → World → Entity → Prop
 
 opaque «보상» : World → Entity → Prop
 
@@ -257,10 +261,6 @@ opaque «급여청구받음» : World → Entity → Entity → Prop
 
 opaque «지방자치단체공무원» : World → Entity → Prop
 
-opaque «제6조2항해당» : World → Entity → Prop
-
-opaque «제8조급여» : World → Entity → Prop
-
 opaque «대통령령급여» : World → Entity → Prop
 
 opaque «청구대상급여» : World → Entity → Prop
@@ -322,8 +322,6 @@ def «지급한도금액».delegated : Delegated Unit :=
 opaque «사용가능» : World → Entity → Entity → Prop
 
 opaque «직계존비속다수» : World → Entity → Prop
-
-opaque «제11조준용» : World → Entity → Prop
 
 opaque «연금인급여» : World → Entity → Prop
 
@@ -487,8 +485,6 @@ opaque «요양금액» : World → Entity → Entity → Prop
 
 opaque «실제요양기간» : World → Entity → Entity → Prop
 
-opaque «3년초과» : World → Entity → Prop
-
 opaque «요양기간연장» : World → Entity → Entity → Prop
 
 opaque «연장방법» : World → Entity → Prop
@@ -541,8 +537,6 @@ opaque «공무상요양중» : World → Entity → Prop
 
 opaque «공무상요양종료» : World → Entity → Entity → Prop
 
-opaque «요양종료후3개월이내» : World → Entity → Entity → Prop
-
 opaque «장해소견» : World → Entity → Entity → Prop
 
 opaque «재활운동지급» : World → Entity → Entity → Prop
@@ -594,8 +588,6 @@ opaque «등급비율» : World → Entity → Entity → Prop
 opaque «장해연금수령의사» : World → Entity → Entity → Prop
 
 opaque «지급대상금» : World → Entity → Entity → Prop
-
-opaque «장해연금상당5년» : World → Entity → Prop
 
 opaque «장해연금수급권» : World → Entity → Prop
 
@@ -689,17 +681,11 @@ opaque «기준소득월액» : World → Entity → Entity → Prop
 
 opaque «사망당시» : World → Entity → Entity → Prop
 
-opaque «38퍼센트금액» : World → Entity → Entity → Prop
-
-opaque «5퍼센트금액» : World → Entity → Entity → Prop
-
 opaque «합산한도초과» : World → Entity → Entity → Prop
 
 opaque «순직공무원» : World → Entity → Prop
 
 opaque «심의회심의지급» : World → Entity → Entity → Entity → Prop
-
-opaque «평균액24배» : World → Entity → Entity → Prop
 
 opaque «위험직무순직유족연금» : World → Entity → Prop
 
@@ -813,8 +799,6 @@ opaque «등급기준» : World → Entity → Entity → Prop
 
 opaque «장해급여산정준용» : World → Entity → Prop
 
-opaque «사망조위금2배» : World → Entity → Prop
-
 opaque «사람» : World → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
@@ -830,8 +814,6 @@ opaque «고의» : World → Entity → Entity → Prop
 opaque «급여받다» : World → Entity → Prop
 
 opaque «고의발생» : World → Entity → Entity → Prop
-
-opaque «제4조2항단서» : World → Entity → Prop
 
 opaque «재해유족급여받다» : World → Entity → Prop
 
@@ -1526,7 +1508,7 @@ def A7.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 구성 (주체 x 가 대상 y 로 구성된다)
-    act := fun w x => (∃ auto1 : Entity, ((«위원100명이내» w auto1) ∧ («구성» w x auto1))) }
+    act := fun w x => (∃ auto1 : Entity, ((«위원□» (.bound .le (.count 100 "명")) w auto1) ∧ («구성» w x auto1))) }
 
 --| 공무원 재해보상법 · L013099.A7.P2 · 규범 N2 (declaration)
 def A7.N2 : NormB (Entity × Entity) :=
@@ -1573,7 +1555,7 @@ def A7.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 y 기간이다)
-    act := fun w x => (∃ auto5 : Entity, ((«3년» w auto5) ∧ («임기» w x auto5))) }
+    act := fun w x => (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 3 })) ∧ («임기» w x auto5))) }
 
 --| 공무원 재해보상법 · L013099.A7.P4 · 규범 N6 (permission)
 def A7.N6 : NormB (Entity) :=
@@ -1586,7 +1568,7 @@ def A7.N6 : NormB (Entity) :=
     --| 행위: 연임가능 (x 는 대통령령 방식으로 연임할 수 있다)
     act := fun w x => («연임가능» w x)
     --| 면제: 당연직위원 (x 는 위원회의 당연직 위원)
-    exempt := fun w x => ((«당연직위원» w x) ∨ («제3항제1호위원» w x)) }
+    exempt := fun w x => ((«당연직위원» w x) ∨ («□위원» (.ref "L013099.A7.P3.I1") w x)) }
 
 --| 공무원 재해보상법 · L013099.A7.P5 · 규범 N7 (declaration)
 def A7.N7 : NormB (Entity) :=
@@ -1597,7 +1579,7 @@ def A7.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 회의구성 (회의 c 가 위원 x 를 포함하여 구성된다)
-    act := fun w x => (∃ c : Entity, (∃ auto6 : Entity, ((«위원11명이상15명이하» w auto6) ∧ («회의구성» w c auto6)))) }
+    act := fun w x => (∃ c : Entity, (∃ auto6 : Entity, ((«위원□□» (.bound .ge (.count 11 "명")) (.bound .le (.count 15 "명")) w auto6) ∧ («회의구성» w c auto6)))) }
 
 --| 공무원 재해보상법 · L013099.A7.P6.I1 · 규범 N8 (permission)
 def A7.N8 : NormB (Entity × Entity) :=
@@ -1627,7 +1609,7 @@ def A9.N1 : NormB (Entity × Entity) :=
   { src := "L013099.A9.P1"
     kind := .obligation
     --| 주체: 제8조급여 (x 는 제8조에 따른 급여), 청구인 (x 는 급여 청구인)
-    subject := fun w (x, g) => ((«제8조급여» w g) ∧ («청구인» w x))
+    subject := fun w (x, g) => ((«□급여» (.ref "L013099.A8") w g) ∧ («청구인» w x))
     --| 조건: -
     cond := fun w (x, g) => True
     --| 행위: 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 인사혁신처장 (x 는 인사혁신처장)
@@ -1664,7 +1646,7 @@ def A9.N4 : NormB (Entity × Entity) :=
     --| 주체: 인사혁신처장 (x 는 인사혁신처장)
     subject := fun w (x, g) => («인사혁신처장» w x)
     --| 조건: 제6조2항해당 (x 는 제6조제2항에 해당하는 경우)
-    cond := fun w (x, g) => ((«제2항각호급여» w g) ∧ ¬ («제6조2항해당» w g))
+    cond := fun w (x, g) => ((«□각호급여» (.ref "L013099.A9.P2") w g) ∧ ¬ («□해당» (.ref "L013099.A6.P2") w g))
     --| 행위: 심의거침 (사건 e 가 심의회 심의를 거치는 행위)
     act := fun w (x, g) => (∃ e : Entity, ((«심의거침» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e g)) }
 
@@ -2094,7 +2076,7 @@ def A22.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 요양금액 (c 는 질병 k 에 대한 요양에 필요한 금액), 실제요양기간 (d 는 질병 k 에 대한 실제 요양기간)
     cond := fun w (k, c, d) => ((«요양금액» w c k) ∧ («실제요양기간» w d k))
     --| 행위: 3년초과 (기간 d 가 3년을 넘음), 요양금액 (c 는 질병 k 에 대한 요양에 필요한 금액)
-    act := fun w (k, c, d) => (¬ («3년초과» w d) ∨ («요양금액» w c k))
+    act := fun w (k, c, d) => (¬ (Quantity.denotes w d (.bound .gt (.period { years := 3 }))) ∨ («요양금액» w c k))
     --| 면제: 계속치료필요 (실제요양기간이 3년을 넘은 후에도 계속 치료가 필요하다는 의학적 소견), 요양기간연장 (사건 e 로 요양기간을 1년 이하 단위로 연장함)
     exempt := fun w (k, c, d) => (∃ e : Entity, ((OT.evaluative "실제요양기간이 3년을 넘은 후에도 계속 치료가 필요하다는 의학적 소견" "L013099.A22.P2" w k) ∧ («요양기간연장» w e k))) }
 
@@ -2154,7 +2136,7 @@ def A26.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, i, a) => («공무원» w x)
     --| 조건: 장해소견 (x 에게 y 장해가 남을 것이라는 의학적 소견이 있음), 재활운동 (x 가 개체 y 에 대해 재활운동을 함), 공무상요양중 (x 는 공무상 요양 중인 공무원), 공무상요양종료 (x 는 개체 e 의 공무상 요양을 마친 공무원), 요양종료후3개월이내 (사건 e 가 요양 종료 후 3개월 이내에 있음)
-    cond := fun w (x, i, a) => (∃ y : Entity, ((«장해소견» w x y) ∧ («재활운동» w x i) ∧ ((«공무상요양중» w x) ∨ (∃ e : Entity, ((«공무상요양종료» w x e) ∧ («요양종료후3개월이내/1» w e))))))
+    cond := fun w (x, i, a) => (∃ y : Entity, ((«장해소견» w x y) ∧ («재활운동» w x i) ∧ ((«공무상요양중» w x) ∨ (∃ e : Entity, ((«공무상요양종료» w x e) ∧ («요양종료후□» (.bound .le (.period { months := 3 })) w e))))))
     --| 행위: 재활운동지급 (사건 e 는 재활운동비 지급)
     act := fun w (x, i, a) => (∃ e : Entity, ((«재활운동지급/1» w e) ∧ Sym.«행위자» w e a ∧ Sym.«대상» w e x ∧ Sym.«내용» w e i)) }
 
@@ -2228,7 +2210,7 @@ def A29.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 장해연금수령의사 (x 가 장해연금 대신 장해일시금을 받으려는 의사를 가짐 (i 는 장해))
     cond := fun w (x, i, e, c) => («장해연금수령의사» w x i)
     --| 행위: 지급 (연금인 급여 g 의 급여분 p 를 지급하다), 지급대상금 (c 는 지급 사건 e 의 금액 (5년분 장해연금 상당)), 장해연금상당5년 (c 는 5년분의 장해연금에 상당하는 금액)
-    act := fun w (x, i, e, c) => (∃ e c : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («지급대상금» w e c) ∧ («장해연금상당5년» w c))) }
+    act := fun w (x, i, e, c) => (∃ e c : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («지급대상금» w e c) ∧ («장해연금상당□» (.period { years := 5 }) w c))) }
 
 --| 공무원 재해보상법 · L013099.A30.P1 · 규범 N1 (declaration)
 --| 등급 재정의 방법은 대통령령 위임(등급정함방법)
@@ -2363,7 +2345,7 @@ def A36.N2 : NormB (Entity × Entity) :=
     --| 조건: 공무원 (x 는 공무원)
     cond := fun w (u, y) => («공무원» w y)
     --| 행위: 순직유족연금금액 (m 은 사건 u 의 순직유족연금 금액 구성 요소이다), 38퍼센트금액 (m 은 기준소득월액의 38퍼센트에 해당하는 금액이다), 5퍼센트금액 (m 은 유족 1명당 기준소득월액의 5퍼센트에 해당하는 금액이다)
-    act := fun w (u, y) => (∃ m1 m2 : Entity, ((«순직유족연금금액» w m1 u) ∧ («순직유족연금금액» w m2 u) ∧ («38퍼센트금액» w m1 y) ∧ («5퍼센트금액» w m2 y))) }
+    act := fun w (u, y) => (∃ m1 m2 : Entity, ((«순직유족연금금액» w m1 u) ∧ («순직유족연금금액» w m2 u) ∧ («□금액» (.ratio (mkRat 38 100)) w m1 y) ∧ («□금액» (.ratio (mkRat 5 100)) w m2 y))) }
 
 --| 공무원 재해보상법 · L013099.A37.P1 · 규범 N1 (obligation)
 --| 심의회 심의 후 지급; 행위자 명시 생략, 상대방 유족으로 해석
@@ -2386,7 +2368,7 @@ def A37.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w m => True
     --| 행위: 평균액24배 (m 은 공무원 전체 기준소득월액 평균액의 24배 금액이다 (순직유족보상금 산정 기준))
-    act := fun w m => («평균액24배/1» w m) }
+    act := fun w m => («평균액□» (.times (mkRat 24 1)) w m) }
 
 --| 공무원 재해보상법 · L013099.A38.P1 · 규범 N1 (obligation)
 def A38.N1 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2561,7 +2543,7 @@ def A43.N4 : NormB (Entity × Entity) :=
     --| 조건: 기준소득월액평균 (x 는 공무원 전체의 기준소득월액 평균액)
     cond := fun w (x, k) => («기준소득월액평균» w x)
     --| 행위: 사망조위금액기준 (사건 k 의 사망조위금 액수 산정 기준)
-    act := fun w (x, k) => (∃ auto15 : Entity, ((«65퍼센트» w auto15) ∧ («사망조위금액기준» w k auto15))) }
+    act := fun w (x, k) => (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.ratio (mkRat 65 100))) ∧ («사망조위금액기준» w k auto15))) }
 
 --| 공무원 재해보상법 · L013099.A43.P3 · 규범 N5 (constitutive)
 def A43.N5 : NormB (Entity × Entity) :=
@@ -2572,7 +2554,7 @@ def A43.N5 : NormB (Entity × Entity) :=
     --| 조건: 배우자관계 (x 는 y 의 배우자), 장례제사자 (x 는 y 의 장례를 치르고 제사를 모시는 사람)
     cond := fun w (x, k) => (∃ y : Entity, ((«배우자관계» w y x) ∨ («장례제사자» w y x)))
     --| 행위: 사망조위금액기준 (사건 k 의 사망조위금 액수 산정 기준)
-    act := fun w (x, k) => (∃ auto16 : Entity, ((«2배» w auto16) ∧ («사망조위금액기준» w k auto16))) }
+    act := fun w (x, k) => (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.times (mkRat 2 1))) ∧ («사망조위금액기준» w k auto16))) }
 
 --| 공무원 재해보상법 · L013099.A43_3 · 규범 N1 (obligation)
 --| 제28조 적용 배제(overrides L013099.A28); 등급 결정은 대통령령 위임
@@ -2582,7 +2564,7 @@ def A43_3.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 건강손상자녀 (x 는 건강손상자녀)
     subject := fun w (x, e, c, g) => («건강손상자녀» w x)
     --| 조건: 건강손상자녀 (x 는 건강손상자녀), 18세이후 (사건 a 가 개체 x 의 18세 이후 시점에 일어남), 심의회심의 (사건 k 에 관하여 심의회의 심의를 거친 사실), 장해등급
-    cond := fun w (x, e, c, g) => (∃ a s : Entity, ((«건강손상자녀» w x) ∧ (Sym.timely "건강손상자녀가 18세가 된 이후" "L013099.A43_3" w a x) ∧ («심의회심의» w s x) ∧ («장해등급» w g x)))
+    cond := fun w (x, e, c, g) => (∃ a s : Entity, ((«건강손상자녀» w x) ∧ («□이후» (.age 18) w a x) ∧ («심의회심의» w s x) ∧ («장해등급» w g x)))
     --| 행위: 장해급여지급 (사건 e 가 x 에게 금액 c 의 장해급여(연금 또는 일시금)를 지급함), 등급기준 (사건 e 의 지급액은 개체 g 의 장해등급을 기준으로 함)
     act := fun w (x, e, c, g) => (∃ e c : Entity, ((«장해급여지급» w e x c) ∧ («등급기준» w e g))) }
 
@@ -2608,7 +2590,7 @@ def A43_4.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 사망조위금2배 (x 에게 지급하는 사망조위금은 공무원 전체의 기준소득월액 평균액의 2배)
-    act := fun w x => («사망조위금2배» w x) }
+    act := fun w x => («사망조위금□» (.times (mkRat 2 1)) w x) }
 
 --| 공무원 재해보상법 · L013099.A44.P1 · 규범 N1 (constitutive)
 def A44.N1 : NormB (Entity × Entity) :=
@@ -2617,11 +2599,11 @@ def A44.N1 : NormB (Entity × Entity) :=
     --| 주체: 급여받다 (x 는 이 법에 따른 급여를 받을 수 있는 사람)
     subject := fun w (x, e) => («급여받다» w x)
     --| 조건: 고의발생 (x 가 사건 e(부상·질병·장해·사망·재난)를 고의로 발생하게 함), 제4조2항단서 (x 의 행위가 제4조제2항 단서의 경우에 해당)
-    cond := fun w (x, e) => ((«고의발생» w x e) ∧ ¬ («제4조2항단서» w x))
+    cond := fun w (x, e) => ((«고의발생» w x e) ∧ ¬ («□단서» (.ref "L013099.A4.P2") w x))
     --| 행위: 지급 (연금인 급여 g 의 급여분 p 를 지급하다)
     act := fun w (x, e) => ¬ («지급/1» w x)
     --| 면제: 제4조2항단서 (x 의 행위가 제4조제2항 단서의 경우에 해당)
-    exempt := fun w (x, e) => («제4조2항단서» w x) }
+    exempt := fun w (x, e) => («□단서» (.ref "L013099.A4.P2") w x) }
 
 --| 공무원 재해보상법 · L013099.A44.P2 · 규범 N2 (constitutive)
 def A44.N2 : NormB (Entity × Entity) :=
@@ -2645,7 +2627,7 @@ def A44.N4 : NormB (Entity) :=
     --| 행위: 급여제한사유
     act := fun w x => (∃ g : Entity, ((«급여제한사유» w g x) ∧ («지급제한» w g x)))
     --| 면제: -
-    exempt := fun w x => ((«제2호해당» w x) ∧ («요양재활간병급여» w x)) }
+    exempt := fun w x => ((«□해당» (.ref "L013099.A44.P3.I2") w x) ∧ («요양재활간병급여» w x)) }
 
 --| 공무원 재해보상법 · L013099.A44.P4 · 규범 N5 (power)
 def A44.N5 : NormB (Entity × Entity) :=
@@ -3322,7 +3304,7 @@ def A53.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 구성 (주체 x 가 대상 y 로 구성된다)
-    act := fun w x => (∃ auto18 : Entity, ((«위원장1명포함50명이내위원» w auto18) ∧ («구성» w x auto18))) }
+    act := fun w x => (∃ auto18 : Entity, ((«위원장□포함□위원» (.count 1 "명") (.bound .le (.count 50 "명")) w auto18) ∧ («구성» w x auto18))) }
 
 --| 공무원 재해보상법 · L013099.A53.P1 · 규범 N2 (constitutive)
 def A53.N2 : NormB (Entity × Entity) :=

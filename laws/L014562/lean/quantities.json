@@ -1,0 +1,74 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "2년이",
+   "owner": "def:휴업기간상한",
+   "src": "L014562.A37",
+   "status": "typed",
+   "stem": "□이",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항요청",
+   "owner": "A11.N3",
+   "src": "L014562.A11.P2",
+   "status": "typed",
+   "stem": "□요청",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014562.A11.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항요청",
+   "owner": "A11.N4",
+   "src": "L014562.A11.P3",
+   "status": "typed",
+   "stem": "□요청",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014562.A11.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항통보수령",
+   "owner": "A22.N6",
+   "src": "L014562.A22.P3",
+   "status": "typed",
+   "stem": "□통보수령",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014562.A22.P2"
+    }
+   ]
+  }
+ ]
+}

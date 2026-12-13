@@ -1,14 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T5nyeondanwi",
-   "term": "<<5년단위>>"
-  },
-  {
-   "ident": "T7iljeon",
-   "term": "<<7일전>>"
-  },
-  {
    "ident": "N15",
    "term": "<<N15'>>"
   },
@@ -19,6 +11,18 @@
   {
    "ident": "N19",
    "term": "<<N19'>>"
+  },
+  {
+   "ident": "QDanwi",
+   "term": "<<□단위>>"
+  },
+  {
+   "ident": "QJeon",
+   "term": "<<□전>>"
+  },
+  {
+   "ident": "QChulipgeomsaja",
+   "term": "<<□출입검사자>>"
   },
   {
    "ident": "Ganggu",
@@ -1909,8 +1913,8 @@
    "term": "<<자격취소처분>>"
   },
   {
-   "ident": "Jagyeokchwisohu2nyeonmigyeonggwa",
-   "term": "<<자격취소후2년미경과>>"
+   "ident": "JagyeokchwisohuQMigyeonggwa",
+   "term": "<<자격취소후□미경과>>"
   },
   {
    "ident": "Jaryo",
@@ -2079,10 +2083,6 @@
   {
    "ident": "Jeonghaejim",
    "term": "<<정해짐>>"
-  },
-  {
-   "ident": "Je3hangchulipgeomsaja",
-   "term": "<<제3항출입검사자>>"
   },
   {
    "ident": "Jegong",

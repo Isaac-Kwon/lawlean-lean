@@ -8,7 +8,6 @@ namespace Lawlean.Sym.L010297
 open Lawlean Lawlean.Sym
 
 opaque «1억» : World → Entity → Prop
-opaque «2년마다» : World → Entity → Prop
 opaque «가축분뇨고체연료사용자» : World → Entity → Prop
 opaque «가축을사육하는자» : World → Entity → Entity → Prop
 opaque «갈음» : World → Entity → Entity → Prop
@@ -32,7 +31,6 @@ opaque «구축/1» : World → Entity → Prop
 opaque «국가재정지원받음» : World → Entity → Entity → Prop
 opaque «금지행위/1» : World → Entity → Prop
 opaque «금지행위이행미준수» : World → Entity → Entity → Prop
-opaque «기간1년이상» : World → Entity → Prop
 opaque «기록보존/1» : World → Entity → Prop
 opaque «기술적재정적지원/1» : World → Entity → Prop
 opaque «기술진단/1» : World → Entity → Prop
@@ -104,7 +102,6 @@ opaque «전부인수자» : World → Entity → Prop
 opaque «접수» : World → Entity → Entity → Prop
 opaque «정당한보상/3» : World → Entity → Entity → Entity → Prop
 opaque «정화시설설치자» : World → Entity → Prop
-opaque «제2항절차» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «조건부과/1» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
@@ -143,6 +140,13 @@ opaque «확인/1» : World → Entity → Prop
 opaque «환경기술인선임/1» : World → Entity → Prop
 opaque «환경보전사업» : World → Entity → Prop
 opaque «환경보전사업용도/1» : World → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□절차» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간□/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «의뢰받은날부터□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -1159,8 +1163,6 @@ opaque «유입» : World → Entity → Entity → Prop
 
 opaque «유입우려행위» : World → Entity → Entity → Prop
 
-opaque «제17조행위» : World → Entity → Entity → Prop
-
 opaque «폐쇄명령» : World → Entity → Entity → Prop
 
 opaque «폐쇄명령이행» : World → Entity → Entity → Prop
@@ -1411,7 +1413,7 @@ def A8.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이전명령 (사건 e 로 시장·군수·구청장 x 가 자 y 에게 축사 이전 등 조치를 명함)
     cond := fun w (x, y, e) => («이전명령» w e x y)
     --| 행위: 유예기간 (사건 e 에서 개체 y 에 기간 x 의 유예를 줌)
-    act := fun w (x, y, e) => (∃ d : Entity, ((«유예기간» w d y) ∧ («기간1년이상» w d))) }
+    act := fun w (x, y, e) => (∃ d : Entity, ((«유예기간» w d y) ∧ («기간□» (.bound .ge (.period { years := 1 })) w d))) }
 
 --| 가축분뇨의 관리 및 이용에 관한 법률 · L010297.A8.P4 · 규범 N5 (obligation)
 def A8.N5 : NormB (Entity × Entity × Entity) :=
@@ -1693,7 +1695,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, e) => («전부인수자» w y)
     --| 조건: 전부인수 (사건 e 로 y 가 배출시설 또는 처리시설 전부를 인수한다)
-    cond := fun w (x, y, e) => ((«제2항절차» w e) ∧ («전부인수» w e y) ∧ Sym.«행위자» w e y)
+    cond := fun w (x, y, e) => ((«□절차» (.ref "L010297.A14.P2") w e) ∧ («전부인수» w e y) ∧ Sym.«행위자» w e y)
     --| 행위: 지위승계 (사건 e 로 y 가 x 의 배출시설설치자 또는 처리시설설치자 지위를 승계한다)
     act := fun w (x, y, e) => («지위승계» w e y) }
 
@@ -1951,7 +1953,7 @@ def A18_3.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 검사의뢰받음 (기관 x 가 시료 s 의 검사를 의뢰받았다), 검사결과 (x 는 시료 검사 결과)
     cond := fun w (y, s, a) => (∃ c : Entity, ((«검사의뢰받음» w y s) ∧ («검사결과» w c) ∧ («의뢰» w a s)))
     --| 행위: 통보 (사건 e 에서 기관 x 가 시장ㆍ군수ㆍ구청장에게 검사 결과를 통보한다), 시장군수구청장 (x 는 시장·군수·구청장), 의뢰받은날부터1개월이내 (사건 a(의뢰)에서 사건 e(통보)까지 1개월 이내)
-    act := fun w (y, s, a) => (∃ c x : Entity, (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e c ∧ («시장군수구청장» w x) ∧ (Sym.timely "검사를 의뢰받은 날부터 1개월 내에" "L010297.A18_3.P3" w a e)))) }
+    act := fun w (y, s, a) => (∃ c x : Entity, (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e c ∧ («시장군수구청장» w x) ∧ («의뢰받은날부터□» (.bound .le (.period { months := 1 })) w a e)))) }
 
 --| 가축분뇨의 관리 및 이용에 관한 법률 · L010297.A19.P1 · 규범 N1 (obligation)
 --| 농림축산식품부령 위임 부분은 skip 대상이 아니라 방법 한정; 기한은 2년마다
@@ -1963,7 +1965,7 @@ def A19.N1 : NormB (Entity × Entity) :=
     --| 조건: 퇴비액비 (x 는 퇴비 또는 액비)
     cond := fun w (x, y) => («퇴비액비» w y)
     --| 행위: 이용촉진계획 (x 가 수립한 퇴비ㆍ액비 이용촉진계획 y), 연계체계 (계획 y 가 구성하는 생산자와 경작농가의 연계체계 x), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, y) => (∃ e : Entity, ((«수립» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («이용촉진계획» w x y) ∧ («연계체계/1» w y) ∧ (∃ auto4 : Entity, ((«2년마다» w auto4) ∧ («기한» w e auto4))))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«수립» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («이용촉진계획» w x y) ∧ («연계체계/1» w y) ∧ (∃ auto4 : Entity, ((«□마다» (.period { years := 2 }) w auto4) ∧ («기한» w e auto4))))) }
 
 --| 가축분뇨의 관리 및 이용에 관한 법률 · L010297.A19.P2 · 규범 N2 (permission)
 --| 주체 선택적(any_of): 농림축산식품부장관 또는 시도지사; 필요한 지원의 정도는 open_texture
@@ -2564,7 +2566,7 @@ def A37_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 입력기록 (x 는 제37조의3제1항 또는 제2항에 따라 입력된 기록)
     cond := fun w (x, c, a) => ((«입력기록» w c) ∧ («입력된날» w a))
     --| 행위: 보존 (사건 e 로 개체 c 를 보존하는 행위), 기간3년 (사건 a(입력)에서 사건 e(보존 종료)까지 3년)
-    act := fun w (x, c, a) => (∃ e : Entity, ((«보존/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Sym.timely "입력된 날부터 3년간" "L010297.A37_2.P3" w a e))) }
+    act := fun w (x, c, a) => (∃ e : Entity, ((«보존/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기간□/1.2» (.period { years := 3 }) w a e))) }
 
 --| 가축분뇨의 관리 및 이용에 관한 법률 · L010297.A37_2.P4 · 규범 N4 (obligation)
 --| 기후에너지환경부장관이 검색ㆍ확인ㆍ출력할 수 있도록 하여야 한다는 의무; 이용 주체는 배출자등 및 관계기관
@@ -2896,9 +2898,10 @@ def A48.I1 : SanctionB :=
     --| 주체: 무허가 (x 가 허가를 받지 아니함), 부정허가 (x 가 거짓 그 밖의 부정한 방법으로 허가를 받음)
     subject := fun w x => ((«무허가» w x) ∨ («부정허가» w x))
     --| 부과 요건: 무허가 (x 가 허가를 받지 아니함), 유입 (x 가 가축분뇨 또는 퇴비ㆍ액비를 공공수역에 유입시킴), 제17조행위 (x 가 제17조제1항 각 호의 어느 하나에 해당하는 행위를 함), 부정허가 (x 가 거짓 그 밖의 부정한 방법으로 허가를 받음)
-    trigger := fun w x => (∃ c : Entity, (((«무허가» w x) ∧ ((«유입» w x c) ∨ («제17조행위» w x c))) ∨ ((«부정허가» w x) ∧ ((«유입» w x c) ∨ («제17조행위» w x c)))))
+    trigger := fun w x => (∃ c : Entity, (((«무허가» w x) ∧ ((«유입» w x c) ∨ («□행위» (.ref "L010297.A17") w x c))) ∨ ((«부정허가» w x) ∧ ((«유입» w x c) ∨ («□행위» (.ref "L010297.A17") w x c)))))
     capOk := fun w x m => (True → m ≤ 50000000) ∧ (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 가축분뇨의 관리 및 이용에 관한 법률 · L010297.A48.I2 · 형벌 (필수, 법원)
 def A48.I2 : SanctionB :=
@@ -2908,7 +2911,8 @@ def A48.I2 : SanctionB :=
     --| 부과 요건: 폐쇄명령 (사건 y 에서 x 에게 내려진 폐쇄명령(제18조 또는 제27조제6항)), 폐쇄명령이행 (x 가 폐쇄명령 y 를 이행함)
     trigger := fun w x => (∃ y : Entity, ((«폐쇄명령» w x y) ∧ ¬ («폐쇄명령이행» w x y)))
     capOk := fun w x m => (True → m ≤ 50000000) ∧ (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 가축분뇨의 관리 및 이용에 관한 법률 · L010297.A48.I3 · 형벌 (필수, 법원)
 def A48.I3 : SanctionB :=
@@ -2918,7 +2922,8 @@ def A48.I3 : SanctionB :=
     --| 부과 요건: 공공처리시설파손 (x 가 제24조에 따라 설치된 공공처리시설 y 를 파손함), 처리방해 (x 가 공공처리시설 y 의 기능에 장해를 주어 가축분뇨 처리를 방해함)
     trigger := fun w x => (∃ c : Entity, ((«공공처리시설파손» w x c) ∨ («처리방해» w x c)))
     capOk := fun w x m => (True → m ≤ 50000000) ∧ (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 가축분뇨의 관리 및 이용에 관한 법률 · L010297.A48.I4 · 형벌 (필수, 법원)
 def A48.I4 : SanctionB :=
@@ -2928,7 +2933,8 @@ def A48.I4 : SanctionB :=
     --| 부과 요건: 공공처리시설설치자등 (x 는 공공처리시설설치자등), 금지중간배출 (x 가 제25조제9항제4호~제7호에 해당하는 행위를 함 (y: 행위))
     trigger := fun w x => ((«공공처리시설설치자등» w x) ∧ (∃ y : Entity, («금지중간배출» w x y)))
     capOk := fun w x m => (True → m ≤ 50000000) ∧ (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 가축분뇨의 관리 및 이용에 관한 법률 · L010297.A48.I5 · 형벌 (필수, 법원)
 def A48.I5 : SanctionB :=
@@ -2938,7 +2944,8 @@ def A48.I5 : SanctionB :=
     --| 부과 요건: 재활용신고자 (x 는 가축분뇨 재활용을 신고한 자), 폐쇄명령이행재활용 (재활용신고자 x 가 제27조제6항에 따른 폐쇄명령 y 를 이행함)
     trigger := fun w x => ((«재활용신고자» w x) ∧ (∃ y : Entity, ((«폐쇄명령이행재활용» w x y) ∧ ¬ («폐쇄명령이행재활용» w x y))))
     capOk := fun w x m => (True → m ≤ 50000000) ∧ (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 가축분뇨의 관리 및 이용에 관한 법률 · L010297.A48.I6 · 형벌 (필수, 법원)
 def A48.I6 : SanctionB :=
@@ -2946,9 +2953,10 @@ def A48.I6 : SanctionB :=
     --| 주체: 무허가영업 (x 가 가축분뇨관련영업의 허가를 받지 아니함)
     subject := fun w x => («무허가영업» w x)
     --| 부과 요건: 무허가영업 (x 가 가축분뇨관련영업의 허가를 받지 아니함), 유입 (x 가 가축분뇨 또는 퇴비ㆍ액비를 공공수역에 유입시킴), 제17조행위 (x 가 제17조제1항 각 호의 어느 하나에 해당하는 행위를 함)
-    trigger := fun w x => (∃ c : Entity, ((«무허가영업» w x) ∧ ((«유입» w x c) ∨ («제17조행위» w x c))))
+    trigger := fun w x => (∃ c : Entity, ((«무허가영업» w x) ∧ ((«유입» w x c) ∨ («□행위» (.ref "L010297.A17") w x c))))
     capOk := fun w x m => (True → m ≤ 50000000) ∧ (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 가축분뇨의 관리 및 이용에 관한 법률 · L010297 · 징역 (재량, 법원)
 def A49 : SanctionB :=

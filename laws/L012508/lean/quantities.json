@@ -1,0 +1,137 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ceilings_no_rule_amount": 2,
+  "index": 1,
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 100000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 10
+      }
+     }
+    ]
+   ],
+   "id": "A17.P2",
+   "model_won": [
+    100000000
+   ],
+   "rule_won": [
+    100000000
+   ],
+   "src": "L012508.A17.P2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A17.P3",
+   "model_won": [
+    0
+   ],
+   "rule_won": [],
+   "src": "L012508.A17.P3",
+   "status": "no_rule_amount"
+  },
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A17.P5",
+   "model_won": [
+    0
+   ],
+   "rule_won": [],
+   "src": "L012508.A17.P5",
+   "status": "no_rule_amount"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수90",
+   "owner": "A13.N2",
+   "src": "L012508.A13.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "법정형최저2년",
+   "owner": "A18.N2",
+   "src": "L012508.A18.P2",
+   "status": "typed",
+   "stem": "법정형최저□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "최저형2년미만",
+   "owner": "A18.N2",
+   "src": "L012508.A18.P2",
+   "status": "typed",
+   "stem": "최저형□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  }
+ ]
+}

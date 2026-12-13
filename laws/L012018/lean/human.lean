@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012018
 open Lawlean Lawlean.Sym
 
-opaque «3년이내» : World → Entity → Prop
 opaque «감사보고/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «결과통지/1» : World → Entity → Prop
@@ -32,7 +31,6 @@ opaque «수70» : World → Entity → Prop
 opaque «수탁자/2» : World → Entity → Entity → Prop
 opaque «승인/1» : World → Entity → Prop
 opaque «신고/1» : World → Entity → Prop
-opaque «신탁법제34조행위/1» : World → Entity → Prop
 opaque «신탁재산/1» : World → Entity → Prop
 opaque «열람복사청구/1» : World → Entity → Prop
 opaque «요청/1» : World → Entity → Prop
@@ -46,8 +44,6 @@ opaque «인가취소예정» : World → Entity → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
-opaque «제1항감사/1» : World → Entity → Prop
-opaque «제2항경우» : World → Entity → Prop
 opaque «제출/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «조건변경신청/1» : World → Entity → Prop
 opaque «조건부여/1» : World → Entity → Prop
@@ -56,6 +52,12 @@ opaque «최종계산/1» : World → Entity → Prop
 opaque «출연/1» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «회계/1» : World → Entity → Prop
+
+opaque «□□적용» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□감사» : Quantity.Value → World → Entity → Prop
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□승인» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
 
 opaque «공익증진» : World → Entity → Prop
 
@@ -297,8 +299,6 @@ opaque «수익증권발행» : World → Entity → Entity → Prop
 
 opaque «신탁사채발행» : World → Entity → Entity → Prop
 
-opaque «신탁법78조87조적용» : World → Entity → Prop
-
 opaque «운용소득» : World → Entity → Entity → Prop
 
 opaque «운용소득사용» : World → Entity → Entity → Entity → Prop
@@ -445,8 +445,6 @@ opaque «유한책임신탁인공익신탁» : World → Entity → Prop
 
 opaque «청산종결» : World → Entity → Prop
 
-opaque «제2항승인» : World → Entity → Prop
-
 opaque «준용» : World → Entity → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
@@ -486,8 +484,6 @@ opaque «관계자료» : World → Entity → Prop
 opaque «사무재산상황» : World → Entity → Entity → Prop
 
 opaque «적정유지» : World → Entity → Entity → Prop
-
-opaque «제1항감사» : World → Entity → Entity → Prop
 
 opaque «사무재산검사» : World → Entity → Entity → Prop
 
@@ -584,8 +580,6 @@ opaque «벌금» : World → Entity → Prop
 opaque «재산범죄» : World → Entity → Prop
 
 opaque «징역형선고» : World → Entity → Prop
-
-opaque «신탁법제34조행위» : World → Entity → Entity → Prop
 
 opaque «공익사업수익사업외용도사용» : World → Entity → Entity → Prop
 
@@ -733,7 +727,7 @@ def A5.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 인가신청 (사건 e 는 인가신청서 제출 행위이다 (개체 i 에 대한 인가 신청))
     cond := fun w (x, i, k, a) => ((«인가신청/1» w i) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i)
     --| 행위: 인가여부 (c 는 사건 k 에 대한 인가 여부 결정 내용), 결정 (x 는 결정), 3개월이내 (사건 a 로부터 사건 e 까지 3개월 이내)
-    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«인가여부» w c k) ∧ («결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "3개월 이내" "L012018.A5.P1" w a e))) }
+    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«인가여부» w c k) ∧ («결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ months := 3 }) w a e))) }
 
 --| 공익신탁법 · L012018.A5.P1 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
@@ -1068,7 +1062,7 @@ def A11.N5 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 공익신탁 (x 는 공익사업을 목적으로 하는 신탁법상 신탁으로서 법무부장관 인가를 받은 신탁), 신탁재산 (c 는 신탁 k 의 신탁재산), 수탁일 (재산 c 를 신탁 k 로 수탁받은 시점 a)
     cond := fun w (x, k, c, a, e) => ((«공익신탁» w k) ∧ («신탁재산» w c k) ∧ («수탁일» w c a))
     --| 행위: 사용용도 (사건 e 가 재산 c 를 용도 u 로 사용함), 공익사업등 (공익사업 및 수익사업 (이 조에서 공익사업등)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, k, c, a, e) => (∃ e : Entity, ((«사용용도» w e c) ∧ Sym.«행위자» w e x ∧ («공익사업등» w e) ∧ (∃ auto7 : Entity, ((«3년이내» w auto7) ∧ («기간/3» w a e auto7)))))
+    act := fun w (x, k, c, a, e) => (∃ e : Entity, ((«사용용도» w e c) ∧ Sym.«행위자» w e x ∧ («공익사업등» w e) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.bound .le (.period { years := 3 }))) ∧ («기간/3» w a e auto7)))))
     --| 대체 이행: 부득이사유 (사용 기간 연장이 필요한 부득이한 사유), 기간연장 (승인 e 로 기간 d 를 연장함), 승인 (기관 y 가 사건 e 를 승인함 (법무부장관)), 법무부장관
     alt := fun w (x, k, c, a, e) => (∃ e2 d : Entity, ((OT.evaluative "공익사업등에 사용하는 데 장기간이 걸리는 등 부득이한 사유가 있는 경우" "L012018.A11.P5" w e2) ∧ («기간연장» w e2 d) ∧ (∃ auto8 : Entity, ((«법무부장관» w auto8) ∧ («승인» w e2 auto8))))) }
 
@@ -1091,7 +1085,7 @@ def A11.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 수탁자 (x 는 수탁자이다)
     subject := fun w (x, k, s) => («수탁자/2» w x k)
     --| 조건: 공익신탁 (x 는 공익사업을 목적으로 하는 신탁법상 신탁으로서 법무부장관 인가를 받은 신탁), 신탁법78조87조적용 (신탁법 제78조·제87조 규정 적용 여부 (불구하고))
-    cond := fun w (x, k, s) => ((«공익신탁» w k) ∧ («신탁법78조87조적용» w x))
+    cond := fun w (x, k, s) => ((«공익신탁» w k) ∧ («□□적용» (.ref "L001246.A78") (.ref "L001246.A87") w x))
     --| 행위: 수익증권발행 (사건 e 로 수익증권 s 를 발행함), 신탁사채발행 (사건 e 로 신탁사채 s 를 발행함)
     act := fun w (x, k, s) => (∃ e : Entity, ((«수익증권발행» w e s) ∨ («신탁사채발행» w e s))) }
 
@@ -1414,7 +1408,7 @@ def A23.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법무부장관
     subject := fun w (x, i, a) => («법무부장관» w x)
     --| 조건: 제2항승인 (법무부장관이 제2항에 따라 최종 계산의 승인을 한 경우)
-    cond := fun w (x, i, a) => («제2항승인» w i)
+    cond := fun w (x, i, a) => («□승인» (.ref "L012018.A23.P2") w i)
     --| 행위: 등기촉탁 (x 가 y(관할 등기소)에 변경등기를 촉탁함), 관할등기소, 지체없이 (사건 a 에서 e 까지 지체 없이)
     act := fun w (x, i, a) => (∃ e : Entity, ((«등기촉탁/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ y : Entity, ((«관할등기소» w y) ∧ Sym.«상대방» w e y ∧ (Sym.timely "지체 없이" "L012018.A6.P2" w a e))))) }
 
@@ -1437,7 +1431,7 @@ def A24.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법무부장관
     subject := fun w (x, i, b) => («법무부장관» w x)
     --| 조건: 법무부장관
-    cond := fun w (x, i, b) => (∃ e : Entity, ((«법무부장관» w x) ∧ Sym.«행위자» w e x ∧ («제2항경우» w e)))
+    cond := fun w (x, i, b) => (∃ e : Entity, ((«법무부장관» w x) ∧ Sym.«행위자» w e x ∧ («□경우» (.ref "L012018.A24.P2") w e)))
     --| 행위: 선임 (사건 e 로 x 가 y 를 선임한다), 보관수탁관리인 (x 는 보관수탁관리인)
     act := fun w (x, i, b) => (∃ e : Entity, ((«선임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («보관수탁관리인» w b) ∧ («증여또는대부하게» w e i)))
     --| 대체 이행: -
@@ -1474,7 +1468,7 @@ def A25.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법무부장관
     subject := fun w (x, i, e) => («법무부장관» w x)
     --| 조건: 공익신탁 (x 는 공익사업을 목적으로 하는 신탁법상 신탁으로서 법무부장관 인가를 받은 신탁), 제1항감사 (사건 e 는 제1항에 따른 감사)
-    cond := fun w (x, i, e) => ((«공익신탁» w i) ∧ («제1항감사/1» w e) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, i, e) => ((«공익신탁» w i) ∧ («□감사» (.ref "L012018.A25.P1") w e) ∧ Sym.«행위자» w e x)
     --| 행위: 관계자료 (x 는 관계 서류·장부·그 밖의 참고자료), 수탁자 (x 는 수탁자이다)
     act := fun w (x, i, e) => (∃ y : Entity, (∃ d : Entity, ((«관계자료» w d) ∧ Sym.«상대방» w e y ∧ («수탁자» w y) ∧ Sym.«내용» w e d)))
     --| 대체 이행: 사무재산검사 (사건 e 는 공익신탁 i 의 사무 및 재산상황 검사), 공무원 (x 는 공무원)
@@ -1633,7 +1627,7 @@ def A30.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 신탁법제34조행위 (사건 e 는 신탁법 제34조제1항 각 호의 행위에 해당하는 행위), 법무부장관승인 (x 에 대해 법무부장관의 승인이 있었다)
-    act := fun w (x, e) => (∃ e : Entity, ((«신탁법제34조행위/1» w e) ∧ Sym.«행위자» w e x ∧ ¬ («법무부장관승인» w e)))
+    act := fun w (x, e) => (∃ e : Entity, ((«□행위» (.ref "L001246.A34") w e) ∧ Sym.«행위자» w e x ∧ ¬ («법무부장관승인» w e)))
     --| 면제: 신탁행위별도정함 (신탁행위로 달리 정한 경우)
     exempt := fun w (x, e) => («신탁행위별도정함» w x) }
 

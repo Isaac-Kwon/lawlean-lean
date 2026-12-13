@@ -1,0 +1,53 @@
+{
+ "counts": {
+  "ordinal": 3,
+  "typed": 1,
+  "typed_denotes": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2002년6월29일",
+   "owner": "def:제2연평해전",
+   "src": "L013069",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "day": 29,
+     "month": 6,
+     "t": "date",
+     "year": 2002
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제2연평해전사망",
+   "owner": "def:제2연평해전전사자",
+   "src": "L013069.A2.I2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제2연평해전전사자",
+   "owner": "A3.N1",
+   "src": "L013069.A3.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제2연평해전전사자의유족",
+   "owner": "A4.N1",
+   "src": "L013069.A4",
+   "status": "ordinal"
+  }
+ ]
+}

@@ -1018,7 +1018,8 @@ def A23.P1 : SanctionB :=
     subject := fun w x => ((Jaryojechulwiban w x) ∨ (Josajilmunbanghae w x))
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A18.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 def A21_2.P0 : Deeming :=
   { src := "L010710.A21_2"

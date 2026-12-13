@@ -1,0 +1,57 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 1,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "15일이내",
+   "owner": "A8.N3",
+   "src": "L011894.A8.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 15,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수량5이상",
+   "owner": "A10.N2",
+   "reason": "digits not understood: '5'",
+   "src": "L011894.A10.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제15조제2항적용",
+   "owner": "A16.N1",
+   "src": "L011894.A16",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011894.A15.P2"
+    }
+   ]
+  }
+ ]
+}

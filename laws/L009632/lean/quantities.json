@@ -1,0 +1,166 @@
+{
+ "counts": {
+  "typed": 8,
+  "typed_generic": 8,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제출기한3월31일",
+   "owner": "A4.N3",
+   "src": "L009632.A4.P3",
+   "status": "typed",
+   "stem": "제출기한□",
+   "values": [
+    {
+     "day": 31,
+     "month": 3,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "통보기한4월30일",
+   "owner": "A4.N4",
+   "src": "L009632.A4.P4",
+   "status": "typed",
+   "stem": "통보기한□",
+   "values": [
+    {
+     "day": 30,
+     "month": 4,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "통보기한30일",
+   "owner": "A4.N6",
+   "src": "L009632.A4.P6",
+   "status": "typed",
+   "stem": "통보기한□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "온라인복권1등무당첨",
+   "owner": "A8.N4",
+   "reason": "digits not understood: '1'",
+   "src": "L009632.A8.P4",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "2번째연임",
+   "owner": "A16.N2",
+   "reason": "digits not understood: '2'",
+   "src": "L009632.A16.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제14조위원",
+   "owner": "A17.N2",
+   "src": "L009632.A17.P2",
+   "status": "typed",
+   "stem": "□위원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009632.A14"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "기한3월31일",
+   "owner": "A24.N1",
+   "src": "L009632.A24.P1",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "day": 31,
+     "month": 3,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "기한4월30일",
+   "owner": "A24.N3",
+   "src": "L009632.A24.P2",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "day": 30,
+     "month": 4,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "다음연도1월31일까지",
+   "owner": "A25.N1",
+   "src": "L009632.A25",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 31,
+      "month": 1,
+      "t": "day"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "보존기간5년",
+   "owner": "A33.N1",
+   "src": "L009632.A33",
+   "status": "typed",
+   "stem": "보존기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  }
+ ]
+}

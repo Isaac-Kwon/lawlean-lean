@@ -1,0 +1,143 @@
+{
+ "counts": {
+  "ceilings_no_rule_amount": 3,
+  "ref_unresolved": 1,
+  "typed": 3,
+  "typed_denotes": 1,
+  "typed_generic": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "ge",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 7
+      }
+     }
+    ]
+   ],
+   "id": "A10.P1",
+   "model_won": [
+    0,
+    7
+   ],
+   "rule_won": [],
+   "src": "L010590.A10.P1",
+   "status": "no_rule_amount"
+  },
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "ge",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A10.P4",
+   "model_won": [
+    1
+   ],
+   "rule_won": [],
+   "src": "L010590.A10.P4",
+   "status": "no_rule_amount"
+  },
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "ge",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 7
+      }
+     }
+    ]
+   ],
+   "id": "A10.P6",
+   "model_won": [
+    0,
+    7
+   ],
+   "rule_won": [],
+   "src": "L010590.A10.P6",
+   "status": "no_rule_amount"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항",
+   "owner": "A16.N2",
+   "src": "L010590.A16.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010590.A16.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "형법제155조제4항",
+   "owner": "A16.N4",
+   "ref": {
+    "art": 155,
+    "law_unresolved": true,
+    "para": 4
+   },
+   "src": "L010590.A16.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제13조제1항각호행위",
+   "owner": "A13.P1",
+   "src": "L010590",
+   "status": "typed",
+   "stem": "□각호행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010590.A13.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제14조1항죄",
+   "owner": "A14.P2",
+   "src": "L010590",
+   "status": "typed",
+   "stem": "□죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010590.A14.P1"
+    }
+   ]
+  }
+ ]
+}

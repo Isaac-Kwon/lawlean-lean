@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001248
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
-opaque «60일» : World → Entity → Prop
 opaque «각하결정/1» : World → Entity → Prop
 opaque «구성/1» : World → Entity → Prop
 opaque «내보임/1» : World → Entity → Prop
@@ -35,8 +33,6 @@ opaque «자료요청/1» : World → Entity → Prop
 opaque «전입신고» : World → Entity → Prop
 opaque «접수/1» : World → Entity → Prop
 opaque «정보제시/1» : World → Entity → Prop
-opaque «제14조제2항해당/1» : World → Entity → Prop
-opaque «제16조제3항제2호사람» : World → Entity → Prop
 opaque «조정신청서송달/1» : World → Entity → Prop
 opaque «조정을위한필요인정» : World → Entity → Prop
 opaque «조정절차개시/1» : World → Entity → Prop
@@ -53,6 +49,18 @@ opaque «해촉/1» : World → Entity → Prop
 opaque «회피/1» : World → Entity → Prop
 opaque «효력» : World → Entity → Prop
 opaque «후임차인» : World → Entity → Prop
+
+opaque «□대상» : Quantity.Value → World → Entity → Prop
+opaque «□사람» : Quantity.Value → World → Entity → Prop
+opaque «□위원□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당/1.1» : Quantity.Value → World → Entity → Prop
+opaque «호별위원□» : Quantity.Value → World → Entity → Prop
+
+opaque «위원장또는제2호위원포함» : World → Entity → Prop
+
+opaque «제44조제2항적용» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -244,8 +252,6 @@ opaque «연체» : World → Entity → Entity → Prop
 
 opaque «의무위반» : World → Entity → Entity → Prop
 
-opaque «제1항적용» : World → Entity → Prop
-
 opaque «해지» : World → Entity → Prop
 
 opaque «갱신» : World → Entity → Prop
@@ -341,14 +347,6 @@ opaque «법무부차관» : World → Entity → Prop
 opaque «법무부» : World → Entity → Prop
 
 opaque «임명위촉» : World → Entity → Entity → Entity → Prop
-
-opaque «제1호대상» : World → Entity → Prop
-
-opaque «제2호대상» : World → Entity → Prop
-
-opaque «제5호대상» : World → Entity → Prop
-
-opaque «제6호대상» : World → Entity → Prop
 
 opaque «구성» : World → Entity → Entity → Prop
 
@@ -468,13 +466,7 @@ opaque «이사» : World → Entity → Entity → Prop
 
 opaque «구성원수적정» : World → Entity → Prop
 
-opaque «제3항해당» : World → Entity → Entity → Prop
-
 opaque «호요건충족» : World → Entity → Entity → Prop
-
-opaque «호별위원1명이상» : World → Entity → Prop
-
-opaque «제2호위원5분의2이상» : World → Entity → Prop
 
 opaque «호선» : World → Entity → Entity → Prop
 
@@ -501,8 +493,6 @@ opaque «의결» : World → Entity → Entity → Prop
 opaque «재적과반출석» : World → Entity → Prop
 
 opaque «출석과반찬성» : World → Entity → Prop
-
-opaque «위원장또는제2호위원포함» : World → Entity → Prop
 
 opaque «조정위원회위원» : World → Entity → Prop
 
@@ -617,8 +607,6 @@ opaque «관할» : World → Entity → Entity → Prop
 
 opaque «분쟁당사자» : World → Entity → Prop
 
-opaque «제14조제2항해당» : World → Entity → Entity → Prop
-
 opaque «관할조정위원회» : World → Entity → Entity → Prop
 
 opaque «사항안내» : World → Entity → Entity → Prop
@@ -648,18 +636,6 @@ opaque «조사불응» : World → Entity → Entity → Prop
 opaque «출석요구불응» : World → Entity → Entity → Prop
 
 opaque «각하결정» : World → Entity → Entity → Prop
-
-opaque «제1호» : World → Entity → Prop
-
-opaque «제2호» : World → Entity → Prop
-
-opaque «제3호» : World → Entity → Prop
-
-opaque «제4호» : World → Entity → Prop
-
-opaque «제5호» : World → Entity → Prop
-
-opaque «제6호» : World → Entity → Prop
 
 opaque «송달» : World → Entity → Prop
 
@@ -780,8 +756,6 @@ opaque «강제집행승낙조정서» : World → Entity → Prop
 opaque «집행권원» : World → Entity → Prop
 
 opaque «청구이의주장» : World → Entity → Entity → Prop
-
-opaque «제44조제2항적용» : World → Entity → Prop
 
 opaque «법률» : World → Entity → Prop
 
@@ -1098,7 +1072,7 @@ def A6.N4 : NormB (Entity × Entity) :=
     --| 조건: 연체 (임차인 x 가 임대차 y 의 차임을 2기 이상 연체한다), 의무위반 (임차인 x 가 임대차 y 에서 임차인으로서의 의무를 현저히 위반한다)
     cond := fun w (x, m) => ((«연체» w x m) ∨ («의무위반» w x m))
     --| 행위: 제1항적용 (x 에 대해 제6조 제1항이 적용된다)
-    act := fun w (x, m) => ¬ («제1항적용» w x) }
+    act := fun w (x, m) => ¬ («□적용» (.ref "L001248.A6.P1") w x) }
 
 --| 주택임대차보호법 · L001248.A6_2.P1 · 규범 N1 (permission)
 --| 제2항 적용 배제(에도 불구하고): 임차인은 묵시적 갱신 중에도 언제든지 해지 통지 가능
@@ -1122,7 +1096,7 @@ def A6_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통지 (사건 e 는 조정안 c 의 통지), 통지수령 (사건 e 의 통지를 임대인이 받음)
     cond := fun w (e, a, b) => ((«통지/1» w e) ∧ («통지수령» w a e))
     --| 행위: 3개월경과 (사건 a 에서 e 까지 3개월이 지남), 효력발생 (사건 e 로 한 해지의 효력이 발생함)
-    act := fun w (e, a, b) => (∃ b : Entity, ((Sym.timely "3개월이 지나면" "L001248.A6_2.P2" w e b) ∧ («효력발생» w e b))) }
+    act := fun w (e, a, b) => (∃ b : Entity, ((Quantity.span .ge ({ months := 3 }) w e b) ∧ («효력발생» w e b))) }
 
 --| 주택임대차보호법 · L001248.A7.P1 · 규범 N1 (permission)
 --| 장래에 대하여만
@@ -1242,7 +1216,7 @@ def A8_2.N4 : NormB (Entity × Entity) :=
     --| 조건: 위원회위원 (x 는 위원 y 로서 위원회 위원)
     cond := fun w (x, y) => (∃ c : Entity, («위원회위원» w y c))
     --| 행위: 임명위촉 (사건 e 에서 x 가 y 를 임명 또는 위촉), 제1호대상 (x 는 제1호 요건(연구기관 조교수 이상 5년 이상 재직 등)을 갖춘 사람), 제2호대상 (x 는 제2호 요건(변호사 등 5년 이상 종사)을 갖춘 사람), 제5호대상 (x 는 제5호 요건(국토교통부 고위공무원단 공무원 등)을 갖춘 사람), 제6호대상 (x 는 제6호 요건(대통령령으로 정하는 학식·경험자)을 갖춘 사람), 위원회위원 (x 는 위원 y 로서 위원회 위원)
-    act := fun w (x, y) => (∃ c : Entity, (∃ e : Entity, ((«임명위촉/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∀ n : Entity, (((«제1호대상» w n) ∨ («제2호대상» w n) ∨ («제5호대상» w n) ∨ («제6호대상» w n)) → («위원회위원» w y c)))))) }
+    act := fun w (x, y) => (∃ c : Entity, (∃ e : Entity, ((«임명위촉/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∀ n : Entity, (((«□대상» (.ref "L001248.A8_2.P4.I1") w n) ∨ («□대상» (.ref "L001248.A8_2.P4.I2") w n) ∨ («□대상» (.ref "L001248.A8_2.P4.I5") w n) ∨ («□대상» (.ref "L001248.A8_2.P4.I6") w n)) → («위원회위원» w y c)))))) }
 
 --| 주택임대차보호법 · L001248.A8_2.P4 · 규범 N5 (obligation)
 --| 위원 중 2분의 1 이상이 제1·2·6호 대상자여야 함. 병렬 2/2
@@ -1486,7 +1460,7 @@ def A16.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 제3항해당 (y 는 주택임대차 관련 학식과 경험이 풍부한 사람으로서 제3항 각 호 중 하나에 해당함)
-    act := fun w (x, y) => («제3항해당» w x y) }
+    act := fun w (x, y) => («□해당» (.ref "L001248.A16.P3") w x y) }
 
 --| 주택임대차보호법 · L001248.A16.P3 · 규범 N4 (obligation)
 def A16.N4 : NormB (Entity) :=
@@ -1497,7 +1471,7 @@ def A16.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 호별위원1명이상 (x 는 제1호부터 제4호까지 각 호에 해당하는 위원이 1명 이상 위촉된 상태)
-    act := fun w x => («호별위원1명이상» w x) }
+    act := fun w x => («호별위원□» (.bound .ge (.count 1 "명")) w x) }
 
 --| 주택임대차보호법 · L001248.A16.P3 · 규범 N5 (obligation)
 def A16.N5 : NormB (Entity) :=
@@ -1508,7 +1482,7 @@ def A16.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제2호위원5분의2이상 (x 는 위원 중 5분의 2 이상이 제2호에 해당하는 상태)
-    act := fun w x => («제2호위원5분의2이상» w x) }
+    act := fun w x => («□위원□» (.ref "L001248.A16.P3.I2") (.bound .ge (.ratio (mkRat 2 5))) w x) }
 
 --| 주택임대차보호법 · L001248.A16.P4 · 규범 N6 (declaration)
 def A16.N6 : NormB (Entity × Entity × Entity) :=
@@ -1552,7 +1526,7 @@ def A16.N9 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 y 기간이다), 연임가능 (x 는 연임할 수 있다)
-    act := fun w x => ((∃ auto4 : Entity, ((«3년» w auto4) ∧ («임기» w x auto4))) ∧ («연임가능» w x)) }
+    act := fun w x => ((∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 3 })) ∧ («임기» w x auto4))) ∧ («연임가능» w x)) }
 
 --| 주택임대차보호법 · L001248.A16.P7 · 규범 N10 (constitutive)
 def A16.N10 : NormB (Entity × Entity) :=
@@ -1597,7 +1571,7 @@ def A17.N2 : NormB (Entity × Entity) :=
     --| 조건: 조정부 (x 는 조정위원회가 두는 3명 조정위원 구성의 조정부), 조정부구성 (x 로 구성된 조정부 y)
     cond := fun w (x, b) => ((«조정부» w b) ∧ («조정부구성» w x b))
     --| 행위: 조정부구성원 (y 는 조정부 x 의 구성원으로 제16조제3항제2호 사람)
-    act := fun w (x, b) => (∃ y : Entity, ((«조정부구성원» w b y) ∧ («제16조제3항제2호사람» w y))) }
+    act := fun w (x, b) => (∃ y : Entity, ((«조정부구성원» w b y) ∧ («□사람» (.ref "L001248.A16.P3.I2") w y))) }
 
 --| 주택임대차보호법 · L001248.A17.P2 · 규범 N3 (power)
 def A17.N3 : NormB (Entity × Entity × Entity) :=
@@ -1606,7 +1580,7 @@ def A17.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 조정위원회위원장 (x 는 조정위원회위원장)
     subject := fun w (x, b, z) => («조정위원회위원장» w x)
     --| 조건: 조정부 (x 는 조정위원회가 두는 3명 조정위원 구성의 조정부), 조정부구성원 (y 는 조정부 x 의 구성원으로 제16조제3항제2호 사람)
-    cond := fun w (x, b, z) => ((«조정부» w b) ∧ («조정부구성원» w b z) ∧ («제16조제3항제2호사람» w z))
+    cond := fun w (x, b, z) => ((«조정부» w b) ∧ («조정부구성원» w b z) ∧ («□사람» (.ref "L001248.A16.P3.I2") w z))
     --| 행위: 위원장지명 (조정위원회위원장 x 가 조정부 y 의 장으로 z 를 지명함)
     act := fun w (x, b, z) => («위원장지명» w x b z) }
 
@@ -1773,7 +1747,7 @@ def A21.N1 : NormB (Entity × Entity) :=
     --| 주체: 분쟁당사자 (x 는 주택임대차분쟁의 당사자)
     subject := fun w (x, k) => («분쟁당사자» w x)
     --| 조건: 주택임대차분쟁 (x 는 주택임대차분쟁), 분쟁당사자 (x 는 주택임대차분쟁의 당사자), 제14조제2항해당 (분쟁 k 가 제14조제2항 각 호의 어느 하나에 해당한다)
-    cond := fun w (x, k) => ((«주택임대차분쟁» w k) ∧ («분쟁당사자» w x) ∧ («제14조제2항해당/1» w k))
+    cond := fun w (x, k) => ((«주택임대차분쟁» w k) ∧ («분쟁당사자» w x) ∧ («□해당/1.1» (.ref "L001248.A14.P2") w k))
     --| 행위: 조정신청 (x 는 조정신청), 관할조정위원회 (y 는 분쟁 x 가 소재하는 지역을 관할하는 조정위원회)
     act := fun w (x, k) => (∃ e : Entity, ((«조정신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («관할조정위원회» w e k))) }
 
@@ -1784,7 +1758,7 @@ def A21.N3 : NormB (Entity × Entity) :=
     --| 주체: 위원장 (x 는 위원회 y 의 위원장)
     subject := fun w (x, k) => («위원장/1» w x)
     --| 조건: 각하사유 (사건 k 에 각 호의 사유 c 가 해당한다), 제1호 (각하사유 제1호), 제2호 (각하사유 제2호), 제3호 (각하사유 제3호), 제4호 (각하사유 제4호), 제5호 (각하사유 제5호), 제6호 (각하사유 제6호)
-    cond := fun w (x, k) => (∃ c : Entity, (((«각하사유» w k c) ∧ (∃ b : Entity, ((«제1호» w b) ∧ Sym.«내용» w c b))) ∨ (∃ b : Entity, ((«제2호» w b) ∧ Sym.«내용» w c b)) ∨ (∃ b : Entity, ((«제3호» w b) ∧ Sym.«내용» w c b)) ∨ (∃ b : Entity, ((«제4호» w b) ∧ Sym.«내용» w c b)) ∨ (∃ b : Entity, ((«제5호» w b) ∧ Sym.«내용» w c b)) ∨ (∃ b : Entity, ((«제6호» w b) ∧ Sym.«내용» w c b))))
+    cond := fun w (x, k) => (∃ c : Entity, (((«각하사유» w k c) ∧ (∃ b : Entity, ((Quantity.denotes w b (.ref "L001248.A21.P3.I1")) ∧ Sym.«내용» w c b))) ∨ (∃ b : Entity, ((Quantity.denotes w b (.ref "L001248.A21.P3.I2")) ∧ Sym.«내용» w c b)) ∨ (∃ b : Entity, ((Quantity.denotes w b (.ref "L001248.A21.P3.I3")) ∧ Sym.«내용» w c b)) ∨ (∃ b : Entity, ((Quantity.denotes w b (.ref "L001248.A21.P3.I4")) ∧ Sym.«내용» w c b)) ∨ (∃ b : Entity, ((Quantity.denotes w b (.ref "L001248.A21.P3.I5")) ∧ Sym.«내용» w c b)) ∨ (∃ b : Entity, ((Quantity.denotes w b (.ref "L001248.A21.P3.I6")) ∧ Sym.«내용» w c b))))
     --| 행위: 각하결정 (위원장 x 가 사건 k 에 대해 각하 결정을 한다)
     act := fun w (x, k) => (∃ d : Entity, ((«각하결정/1» w d) ∧ Sym.«행위자» w d x ∧ Sym.«대상» w d k)) }
 
@@ -1834,7 +1808,7 @@ def A23.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 조정신청접수 (사건 e 로 개체 k 조정신청을 접수함)
     cond := fun w (x, k, a) => ((«분쟁조정신청» w k) ∧ («조정신청접수» w a k) ∧ Sym.«행위자» w a x)
     --| 행위: 분쟁조정완료 (e 는 사건 k 의 분쟁조정을 마친 사건)
-    act := fun w (x, k, a) => (∃ e : Entity, ((«분쟁조정완료» w e k) ∧ Sym.«행위자» w e x ∧ («지체없이» w a e) ∧ (∃ auto6 : Entity, ((«60일» w auto6) ∧ («처리기간이내» w a e auto6)))))
+    act := fun w (x, k, a) => (∃ e : Entity, ((«분쟁조정완료» w e k) ∧ Sym.«행위자» w e x ∧ («지체없이» w a e) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { days := 60 })) ∧ («처리기간이내» w a e auto6)))))
     --| 면제: 기간연장 (e 는 사건 k 의 처리기간을 30일 범위에서 연장한 사건)
     exempt := fun w (x, k, a) => (∃ e : Entity, ((«기간연장» w e k) ∧ Sym.«행위자» w e x)) }
 

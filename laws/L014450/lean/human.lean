@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014450
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
-opaque «90일» : World → Entity → Prop
 opaque «강제징수나경매나환가나임의매각» : World → Entity → Prop
 opaque «건축법위반조치면제/1» : World → Entity → Prop
 opaque «결정취소철회» : World → Entity → Prop
@@ -126,9 +123,6 @@ opaque «전세사기피해자또는임차인» : World → Entity → Prop
 opaque «절차완료/1» : World → Entity → Prop
 opaque «절차준수» : World → Entity → Entity → Prop
 opaque «정산/1» : World → Entity → Prop
-opaque «제25조·제25조의2·제25조의3» : World → Entity → Prop
-opaque «제25조에따름» : World → Entity → Prop
-opaque «제2조제6호다목건축물» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
 opaque «조치/1» : World → Entity → Prop
@@ -148,7 +142,6 @@ opaque «최고가매수신청인» : World → Entity → Prop
 opaque «최고액입찰자» : World → Entity → Entity → Prop
 opaque «최소지원금신청/1» : World → Entity → Prop
 opaque «최소지원금지급/1» : World → Entity → Prop
-opaque «최장10년» : World → Entity → Prop
 opaque «출석» : World → Entity → Entity → Prop
 opaque «취득/1» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
@@ -157,6 +150,18 @@ opaque «파견요청/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «활용» : World → Entity → Entity → Prop
 opaque «회피/1» : World → Entity → Prop
+
+opaque «□·□·□» : Quantity.Value → Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□건축물» : Quantity.Value → World → Entity → Prop
+opaque «□근거» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□단서적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□배제» : Quantity.Value → World → Entity → Prop
+opaque «□신고있음» : Quantity.Value → World → Entity → Prop
+opaque «□에따름» : Quantity.Value → World → Entity → Prop
+opaque «송달후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «유예기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «이의신청후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «최장□» : Quantity.Value → World → Entity → Prop
 
 opaque «대리인» : World → Entity → Entity → Prop
 
@@ -465,8 +470,6 @@ opaque «이의있음» : World → Entity → Entity → Prop
 
 opaque «재심의결정안» : World → Entity → Entity → Prop
 
-opaque «행정기본법제36조적용» : World → Entity → Prop
-
 opaque «부동산» : World → Entity → Prop
 
 opaque «동산» : World → Entity → Prop
@@ -497,11 +500,7 @@ opaque «매각기일보류» : World → Entity → Prop
 
 opaque «신청되다» : World → Entity → Prop
 
-opaque «유예기간1년이내» : World → Entity → Entity → Prop
-
 opaque «통보» : World → Entity → Entity → Prop
-
-opaque «민사집행법104조배제» : World → Entity → Prop
 
 opaque «채무» : World → Entity → Prop
 
@@ -551,10 +550,6 @@ opaque «심의의결요청사유» : World → Entity → Entity → Prop
 
 opaque «심의의결받음» : World → Entity → Entity → Prop
 
-opaque «지방세징수법제83조» : World → Entity → Prop
-
-opaque «지방세징수법제105조» : World → Entity → Prop
-
 opaque «경매» : World → Entity → Prop
 
 opaque «매각기일까지» : World → Entity → Entity → Prop
@@ -584,8 +579,6 @@ opaque «절차완료» : World → Entity → Entity → Prop
 opaque «특별협의» : World → Entity → Prop
 
 opaque «임차보증금비율매수» : World → Entity → Entity → Entity → Prop
-
-opaque «제1항신고있음» : World → Entity → Prop
 
 opaque «공매보증제공» : World → Entity → Entity → Prop
 
@@ -638,10 +631,6 @@ opaque «임대료지원액총합한도» : World → Entity → Entity → Prop
 opaque «사전협의요청» : World → Entity → Entity → Prop
 
 opaque «매입» : World → Entity → Entity → Entity → Prop
-
-opaque «제25조근거» : World → Entity → Entity → Prop
-
-opaque «제25조의3근거» : World → Entity → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
 
@@ -696,8 +685,6 @@ opaque «소유권보유기간» : World → Entity → Entity → Prop
 opaque «부설주차장설치기준미달» : World → Entity → Prop
 
 opaque «취득» : World → Entity → Entity → Prop
-
-opaque «주택임대차보호법제3조의5단서적용» : World → Entity → Entity → Prop
 
 opaque «차감» : World → Entity → Entity → Prop
 
@@ -1268,7 +1255,7 @@ def A6.N11 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 위원임기 (위원 x 의 임기는 y 이다)
-    act := fun w x => (∃ auto1 : Entity, ((«2년» w auto1) ∧ («위원임기» w x auto1)))
+    act := fun w x => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 2 })) ∧ («위원임기» w x auto1)))
     --| 면제: 공무원 (x 는 공무원)
     exempt := fun w x => (∃ p : Entity, ((«공무원» w x) ∧ («재직» w x p))) }
 
@@ -1626,7 +1613,7 @@ def A15.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 전세사기피해자등결정 (x 가 사건 y 에 대해 전세사기피해자등 결정을 받다), 결정송달 (결정 y 가 x 에게 송달된 사건 e), 이의있음 (x 가 결정 y 에 대해 이의가 있음)
     cond := fun w (x, d, e) => (∃ d : Entity, ((«전세사기피해자등결정/1» w d) ∧ («결정송달» w x d) ∧ («이의있음» w x d)))
     --| 행위: 이의신청 (x 가 사건 e 로 결정 y 에 대해 이의를 신청하는 행위), 국토교통부장관 (x 는 국토교통부장관), 송달후30일이내 (사건 e 가 송달일로부터 30일 안에 이루어짐)
-    act := fun w (x, d, e) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«국토교통부장관» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ Sym.«대상» w e d ∧ (Sym.evaluative2 "30일 이내" "L014450.A15.P1" w e d))) }
+    act := fun w (x, d, e) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«국토교통부장관» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ Sym.«대상» w e d ∧ («송달후□» (.bound .le (.period { days := 30 })) w e d))) }
 
 --| 전세사기피해자 지원 및 주거안정에 관한 특별법 · L014450.A15.P2 · 규범 N2 (obligation)
 def A15.N2 : NormB (Entity × Entity × Entity) :=
@@ -1637,7 +1624,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이의신청 (x 가 사건 e 로 결정 y 에 대해 이의를 신청하는 행위)
     cond := fun w (x, e, r) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«상대방» w e x))
     --| 행위: 결정 (x 는 결정), 이의신청후20일이내 (사건 e 의 결정이 이의신청일로부터 20일 안에 이루어짐)
-    act := fun w (x, e, r) => (∃ r : Entity, ((«결정» w r) ∧ Sym.«행위자» w r x ∧ Sym.«대상» w r e ∧ (Sym.evaluative2 "20일 이내" "L014450.A15.P2" w r e))) }
+    act := fun w (x, e, r) => (∃ r : Entity, ((«결정» w r) ∧ Sym.«행위자» w r x ∧ Sym.«대상» w r e ∧ («이의신청후□» (.bound .le (.period { days := 20 })) w r e))) }
 
 --| 전세사기피해자 지원 및 주거안정에 관한 특별법 · L014450.A15.P2 · 규범 N3 (declaration)
 def A15.N3 : NormB (Entity × Entity) :=
@@ -1754,7 +1741,7 @@ def A17.N4 : NormB (Entity × Entity × Entity) :=
     --| 행위: 경매유예등 (e 는 사건 k 에 대한 경매유예·정지(또는 그 신청·결정)), 생활형편고려 (채권자·채무자의 생활형편 등을 고려한 판단)
     act := fun w (x, i, e) => (∃ e : Entity, ((«경매유예등» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "채권자 및 채무자의 생활형편 등을 고려하여" "L014450.A19.P3" w e)))
     --| 면제: 민사집행법104조배제 (x 에 대해 민사집행법 제104조가 배제됨)
-    exempt := fun w (x, i, e) => («민사집행법104조배제» w x) }
+    exempt := fun w (x, i, e) => («□배제» (.ref "L009290.A104") w x) }
 
 --| 전세사기피해자 지원 및 주거안정에 관한 특별법 · L014450.A17.P4 · 규범 N5 (constitutive)
 def A17.N5 : NormB (Entity × Entity × Entity) :=
@@ -1765,7 +1752,7 @@ def A17.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 경매유예등 (e 는 사건 k 에 대한 경매유예·정지(또는 그 신청·결정))
     cond := fun w (x, e, y) => (∃ e0 : Entity, ((«경매유예등» w e0 y) ∧ Sym.«대상» w e0 y))
     --| 행위: 유예기간1년이내 (기간 y 는 유예 또는 정지한 날의 다음 날부터 1년 이내)
-    act := fun w (x, e, y) => («유예기간1년이내» w x e)
+    act := fun w (x, e, y) => («유예기간□» (.bound .le (.period { years := 1 })) w x e)
     --| 면제: 사유해소 (매각유예등의 사유가 해소되지 아니하였다고 인정되는 경우), 기간연장 (x 가 기간 y 를 30일 이내 한 차례 연장함)
     exempt := fun w (x, e, y) => ((OT.evaluative "매각유예등의 사유가 해소되지 아니하였다고 인정되는 경우" "L014450.A18.P4" w x) ∧ (∃ e2 : Entity, («기간연장/3» w e2 x e))) }
 
@@ -1971,7 +1958,7 @@ def A20.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, y, k) => («법원» w x)
     --| 조건: 제1항신고있음 (제1항에 따른 우선매수 신고가 있음)
-    cond := fun w (x, y, k) => ((«제1항신고있음» w k) ∧ Sym.«행위자» w y x)
+    cond := fun w (x, y, k) => ((«□신고있음» (.ref "L014450.A20.P1") w k) ∧ Sym.«행위자» w y x)
     --| 행위: 매각허가 (사건 e 는 법원 x 가 매각을 허가하는 행위)
     act := fun w (x, y, k) => (∃ e : Entity, ((«매각허가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 
@@ -2200,7 +2187,7 @@ def A25_2.N5 : NormB (Entity × Entity) :=
     --| 조건: 거주 (x 가 대상 y 에 거주함), 공공임대주택 (x 는 「공공주택 특별법」상 공공임대주택)
     cond := fun w (x, y) => (∃ auto22 : Entity, ((«공공임대주택» w auto22) ∧ («거주» w y auto22)))
     --| 행위: 거주기간연장 (x 가 거주기간 y 를 연장함)
-    act := fun w (x, y) => (∃ auto23 : Entity, ((«최장10년» w auto23) ∧ («거주기간연장» w y auto23))) }
+    act := fun w (x, y) => (∃ auto23 : Entity, ((«최장□» (.period { years := 10 }) w auto23) ∧ («거주기간연장» w y auto23))) }
 
 --| 전세사기피해자 지원 및 주거안정에 관한 특별법 · L014450.A25_2.P4 · 규범 N6 (declaration)
 def A25_2.N6 : NormB (Entity) :=
@@ -2223,7 +2210,7 @@ def A25_4.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 전세사기피해자 (x 는 제3조 요건을 갖추고 국토교통부장관이 결정한 임차인), 신탁사기피해자 (x 는 수탁자에게 신탁된 주택을 적법한 임대권한 없는 자와 임대차계약한 임차인), 사전협의요청 (e 는 개인 x 가 공공주택사업자 y 에게 사전 협의를 요청한 사건)
     cond := fun w (x, y, i, e) => (((«전세사기피해자» w y) ∨ («신탁사기피해자» w y)) ∧ (∃ e0 : Entity, ((«사전협의요청/1» w e0) ∧ Sym.«행위자» w e0 y ∧ Sym.«상대방» w e0 x)))
     --| 행위: 매입 (e 는 공공주택사업자 x 가 주택 c 를 매입하는 행위(제25조 또는 제25조의3에 따름)), 전세사기피해주택 (x 는 전세사기피해자가 임차인인 임대차계약의 목적물인 주택), 신탁사기피해주택 (c 는 신탁사기피해자가 임차인인 임대차계약의 목적물인 주택), 제25조근거 (e 는 제25조에 따른 매입 절차), 제25조의3근거 (e 는 제25조의3에 따른 매입 절차), 적극노력 (x 가 y 를 위해 적극 노력하는 상태)
-    act := fun w (x, y, i, e) => (∃ e1 c : Entity, ((«매입/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 c ∧ ((«전세사기피해주택» w c) ∨ («신탁사기피해주택» w c)) ∧ ((«제25조근거» w e1 c) ∨ («제25조의3근거» w e1 c)) ∧ (Sym.evaluative2 "적극 노력하여야 한다" "L014450.A25_4" w x c))) }
+    act := fun w (x, y, i, e) => (∃ e1 c : Entity, ((«매입/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 c ∧ ((«전세사기피해주택» w c) ∨ («신탁사기피해주택» w c)) ∧ ((«□근거» (.ref "L014450.A25") w e1 c) ∨ («□근거» (.ref "L014450.A25_3") w e1 c)) ∧ (Sym.evaluative2 "적극 노력하여야 한다" "L014450.A25_4" w x c))) }
 
 --| 전세사기피해자 지원 및 주거안정에 관한 특별법 · L014450.A25_5.P1 · 규범 N1 (permission)
 --| 우선 매각 허용; 신탁사기피해자(제25조의3)도 동일 구조이나 조문상 상대방 열거는 본문 ‘전세사기피해자 또는 신탁사기피해자’가 아닌 N1 상대방 정의에 따름
@@ -2295,7 +2282,7 @@ def A25_6.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사), 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, k, a) => ((«시도지사» w x) ∨ («시장군수구청장» w x))
     --| 조건: 사전심의신청 (사건 e 로 공공주택사업자 x 가 대상건축물 y 의 사전심의를 신청함), 요건충족 (x 가 요건 y 를 갖춤)
-    cond := fun w (x, k, a) => ((«사전심의신청/1» w a) ∧ Sym.«대상» w a k ∧ («제2조제6호다목건축물» w k) ∧ (∃ auto26 : Entity, ((«수1» w auto26) ∧ («요건충족» w k auto26))) ∧ (∃ auto27 : Entity, ((«수2» w auto27) ∧ («요건충족» w k auto27))))
+    cond := fun w (x, k, a) => ((«사전심의신청/1» w a) ∧ Sym.«대상» w a k ∧ («□건축물» (.ref "L014450.A2.I6.S3") w k) ∧ (∃ auto26 : Entity, ((«수1» w auto26) ∧ («요건충족» w k auto26))) ∧ (∃ auto27 : Entity, ((«수2» w auto27) ∧ («요건충족» w k auto27))))
     --| 행위: 사전심의결과통보 (사건 e 로 행정청 x 가 공공주택사업자 y 에게 사전심의 결과 c 를 통보함), 용도변경신고수리판단 (c 는 용도변경 신고 수리 판단), 기간 (x 는 기간 (시점에서 시점까지))
     act := fun w (x, k, a) => (∃ e c : Entity, ((«사전심의결과통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («용도변경신고수리판단» w c) ∧ («기간» w e))) }
 
@@ -2393,9 +2380,9 @@ def A25_7.N1 : NormB (Entity × Entity) :=
     --| 주체: 공공주택사업자 (x 는 공공주택사업자)
     subject := fun w (x, y) => («공공주택사업자» w x)
     --| 조건: 전세사기피해주택 (x 는 전세사기피해자가 임차인인 임대차계약의 목적물인 주택), 취득 (x 가 개체 y(주택)를 취득하는 사건)
-    cond := fun w (x, y) => ((«전세사기피해주택» w y) ∧ (∃ e : Entity, ((«취득/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («제25조에따름» w e))))
+    cond := fun w (x, y) => ((«전세사기피해주택» w y) ∧ (∃ e : Entity, ((«취득/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («□에따름» (.ref "L014450.A25") w e))))
     --| 행위: 주택임대차보호법제3조의5단서적용 (x 에게 주택임대차보호법 제3조의5 단서가 적용되는 관계 (y 는 그 단서 문맥의 임대차))
-    act := fun w (x, y) => ¬ («주택임대차보호법제3조의5단서적용» w x y) }
+    act := fun w (x, y) => ¬ («□단서적용» (.ref "L001248.A3_5") w x y) }
 
 --| 전세사기피해자 지원 및 주거안정에 관한 특별법 · L014450.A25_8.P1 · 규범 N1 (prohibition)
 --| 차감 후 남은 금액을 압류 대상으로 금지
@@ -2535,9 +2522,9 @@ def A25_10.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신청접수 (사건 a 로 선지급금 지급 신청을 받음), 선지급금 (선지급금 (약칭 정의 참조))
     cond := fun w (y, a, e) => ((«신청접수» w a y) ∧ (∃ auto36 : Entity, ((«선지급금» w auto36) ∧ Sym.«대상» w a auto36)))
     --| 행위: 선지급결정 (사건 e 로 국토교통부장관이 선지급금 지급 여부와 지원금을 결정함), 기간내 (사건 e 가 사건 a 시점부터 기간 y 이내에 이루어짐)
-    act := fun w (y, a, e) => (∃ e : Entity, ((«선지급결정/1» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto37 : Entity, ((«90일» w auto37) ∧ («기간내» w e a auto37))) ∧ (∃ auto38 : Entity, ((«지급여부» w auto38) ∧ Sym.«내용» w e auto38)) ∧ (∃ auto39 : Entity, ((«지원금» w auto39) ∧ Sym.«내용» w e auto39))))
+    act := fun w (y, a, e) => (∃ e : Entity, ((«선지급결정/1» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto37 : Entity, ((Quantity.denotes w auto37 (.period { days := 90 })) ∧ («기간내» w e a auto37))) ∧ (∃ auto38 : Entity, ((«지급여부» w auto38) ∧ Sym.«내용» w e auto38)) ∧ (∃ auto39 : Entity, ((«지원금» w auto39) ∧ Sym.«내용» w e auto39))))
     --| 면제: 부득이사유 (x 가 기간 내 신청을 할 수 없게 한 부득이한 사유), 기간연장 (x 가 기간 y 를 30일 이내 한 차례 연장함), 기간내 (사건 e 가 사건 a 시점부터 기간 y 이내에 이루어짐)
-    exempt := fun w (y, a, e) => (∃ f : Entity, ((OT.evaluative "부득이한 사유" "L014450.A14_2" w e) ∧ («기간연장» w f e) ∧ (∃ auto40 : Entity, ((«30일» w auto40) ∧ («기간내» w f e auto40))))) }
+    exempt := fun w (y, a, e) => (∃ f : Entity, ((OT.evaluative "부득이한 사유" "L014450.A14_2" w e) ∧ («기간연장» w f e) ∧ (∃ auto40 : Entity, ((Quantity.denotes w auto40 (.period { days := 30 })) ∧ («기간내» w f e auto40))))) }
 
 --| 전세사기피해자 지원 및 주거안정에 관한 특별법 · L014450.A25_10.P3 · 규범 N4 (declaration)
 def A25_10.N4 : NormB (Entity × Entity) :=
@@ -2570,7 +2557,7 @@ def A25_10.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 공공임대지원수령 (x 가 제25조·제25조의2·제25조의3에 따른 공공임대주택 지원을 받음)
-    act := fun w x => ¬ (∃ auto43 : Entity, ((«제25조·제25조의2·제25조의3» w auto43) ∧ («공공임대지원수령» w x auto43))) }
+    act := fun w x => ¬ (∃ auto43 : Entity, ((«□·□·□» (.ref "L014450.A25") (.ref "L014450.A25_2") (.ref "L014450.A25_3") w auto43) ∧ («공공임대지원수령» w x auto43))) }
 
 --| 전세사기피해자 지원 및 주거안정에 관한 특별법 · L014450.A25_10.P5 · 규범 N7 (declaration)
 def A25_10.N7 : NormB (Entity × Entity) :=
@@ -2928,7 +2915,8 @@ def A33.P1.I1 : SanctionB :=
     --| 부과 요건: 지원받음 (사람 x 가 이 법에 의한 지원을 사건 e 로 받음), 부정방법 (사건 e 의 방법이 거짓이나 그 밖의 부정한 방법임)
     trigger := fun w x => (∀ x e : Entity, (((«지원받음» w x e) ∧ (Sym.evaluative2 "거짓이나 그 밖의 부정한 방법" "L014450.A33.P1.I1" w e e)) → True))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 전세사기피해자 지원 및 주거안정에 관한 특별법 · L014450.A33.P1.I2 · 형벌 (필수, 법원)
 def A33.P1.I2 : SanctionB :=
@@ -2938,7 +2926,8 @@ def A33.P1.I2 : SanctionB :=
     --| 부과 요건: 자료정보사용제공누설 (사람 x 가 자료 또는 정보 c 를 사용·제공·누설함)
     trigger := fun w x => (∀ x c : Entity, ((«자료정보사용제공누설» w x c) → True))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 전세사기피해자 지원 및 주거안정에 관한 특별법 · L014450.A33.P2 · 형벌 (필수, 법원)
 def A33.P2 : SanctionB :=
@@ -2948,7 +2937,8 @@ def A33.P2 : SanctionB :=
     --| 부과 요건: 직무비밀누설 (사건 e 는 직무상 비밀 c 를 누설하는 행위), 직무외목적이용 (사람 x 가 직무수행 이외의 목적으로 정보 c 를 이용함)
     trigger := fun w x => (∀ x c : Entity, (((«직무비밀누설» w x c) ∨ («직무외목적이용» w x c)) → True))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 전세사기피해자 지원 및 주거안정에 관한 특별법 · L014450 · 간주 «위원회 회의 규정 준용»
 def A9.P6 : Deeming :=

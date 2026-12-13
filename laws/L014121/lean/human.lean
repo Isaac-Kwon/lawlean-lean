@@ -27,8 +27,6 @@ opaque «이법» : World → Entity → Prop
 opaque «이행명령/1» : World → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «잔재물/1» : World → Entity → Prop
-opaque «제1항에따름» : World → Entity → Prop
-opaque «제2항따라제출받음» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출받음» : World → Entity → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
@@ -46,6 +44,9 @@ opaque «허가취소사유» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «혼합/1» : World → Entity → Prop
 opaque «효율이용/1» : World → Entity → Prop
+
+opaque «□따라제출받음» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□에따름» : Quantity.Value → World → Entity → Prop
 
 opaque «촉진» : World → Entity → Entity → Prop
 
@@ -306,8 +307,6 @@ opaque «영업정지» : World → Entity → Entity → Prop
 opaque «처리업자허가취소사유» : World → Entity → Entity → Prop
 
 opaque «중대취소사유» : World → Entity → Entity → Prop
-
-opaque «제1호부터제3호» : World → Entity → Prop
 
 opaque «허가취소처분» : World → Entity → Prop
 
@@ -660,7 +659,7 @@ def A6.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 특별자치시장도지사 (x 는 특별자치시장ㆍ특별자치도지사), 시도지사 (x 는 시ㆍ도지사(특별자치시장ㆍ특별자치도지사 제외))
     subject := fun w (x, e, c, y) => ((«특별자치시장도지사» w x) ∨ («시도지사» w x))
     --| 조건: 조사결과 (c 는 제1항에 따른 조사결과)
-    cond := fun w (x, e, c, y) => ((«조사결과» w c) ∧ («제1항에따름» w c))
+    cond := fun w (x, e, c, y) => ((«조사결과» w c) ∧ («□에따름» (.ref "L014121.A6.P1") w c))
     --| 행위: 종합 (x 가 사건 e 로 조사결과 c 를 종합한다), 해양수산부장관 (x 는 해양수산부장관)
     act := fun w (x, e, c, y) => (∃ e : Entity, ((«종합/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ z : Entity, ((«해양수산부장관» w z) ∧ Sym.«상대방» w e z)))) }
 
@@ -671,7 +670,7 @@ def A6.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 특별자치시장도지사 (x 는 특별자치시장ㆍ특별자치도지사), 시도지사 (x 는 시ㆍ도지사(특별자치시장ㆍ특별자치도지사 제외))
     subject := fun w (x, e, c, z) => ((«특별자치시장도지사» w x) ∨ («시도지사» w x))
     --| 조건: 조사결과 (c 는 제1항에 따른 조사결과)
-    cond := fun w (x, e, c, z) => ((«조사결과» w c) ∧ («제1항에따름» w c) ∧ («제출받음» w x c))
+    cond := fun w (x, e, c, z) => ((«조사결과» w c) ∧ («□에따름» (.ref "L014121.A6.P1") w c) ∧ («제출받음» w x c))
     --| 행위: 제출 (사건 e 로 자료 c 가 상대방에게 제출된다), 해양수산부장관 (x 는 해양수산부장관)
     act := fun w (x, e, c, z) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ («해양수산부장관» w z) ∧ Sym.«내용» w e c)) }
 
@@ -682,7 +681,7 @@ def A6.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (z, e, c, w') => («해양수산부장관» w z)
     --| 조건: -
-    cond := fun w (z, e, c, w') => ((«통계조사결과» w c) ∧ («제2항따라제출받음» w z c))
+    cond := fun w (z, e, c, w') => ((«통계조사결과» w c) ∧ («□따라제출받음» (.ref "L014121.A6.P2") w z c))
     --| 행위: 통보 (x 가 사건 e 로 통계조사 결과 c 를 상대방에게 통보한다), 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     act := fun w (z, e, c, w') => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e z ∧ Sym.«내용» w e c ∧ Sym.«상대방» w e w' ∧ («기후에너지환경부장관» w w'))) }
 

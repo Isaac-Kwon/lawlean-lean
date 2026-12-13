@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009999
 open Lawlean Lawlean.Sym
 
-opaque «5년이내» : World → Entity → Prop
 opaque «강제징수/3» : World → Entity → Entity → Entity → Prop
 opaque «경비산정조달» : World → Entity → Prop
 opaque «경영관리현황» : World → Entity → Prop
@@ -112,6 +111,9 @@ opaque «필요한경우» : World → Entity → Prop
 opaque «행위/2» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «효율성고려» : World → Entity → Entity → Prop
+
+opaque «대부기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «신고기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «증진» : World → Entity → Entity → Prop
 
@@ -244,8 +246,6 @@ opaque «수립» : World → Entity → Entity → Prop
 opaque «시행» : World → Entity → Entity → Prop
 
 opaque «구분» : World → Entity → Entity → Prop
-
-opaque «10년주기» : World → Entity → Entity → Prop
 
 opaque «농림축산식품부령» : World → Entity → Prop
 
@@ -540,8 +540,6 @@ opaque «매각교환요청» : World → Entity → Entity → Prop
 opaque «재구분» : World → Entity → Prop
 
 opaque «대부받음» : World → Entity → Entity → Prop
-
-opaque «대부기간5년이상» : World → Entity → Entity → Prop
 
 opaque «공유림등교환하려함» : World → Entity → Entity → Prop
 
@@ -1248,7 +1246,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 국유림 (x 는 국유림), 경영계획구, 구분 (사건 e 에서 x 가 y 를 경영계획구 단위로 구분한다)
     cond := fun w (x, k, e) => ((«국유림» w k) ∧ («분포상황고려» w e k) ∧ («효율성고려» w e k) ∧ (∃ g : Entity, ((«경영계획구» w g) ∧ («구분» w e g))))
     --| 행위: 국유림경영계획 (x 는 소관 국유림에 대한 국유림경영계획), 수립 (사건 e 에서 x 가 y 를 수립한다), 10년주기 (사건 e 가 10년마다 반복되는 주기임), 시행 (사건 e 에서 x 가 y 를 시행한다)
-    act := fun w (x, k, e) => (∃ p : Entity, ((«국유림경영계획» w p) ∧ («수립» w e p) ∧ («10년주기» w e p) ∧ («시행» w e p))) }
+    act := fun w (x, k, e) => (∃ p : Entity, ((«국유림경영계획» w p) ∧ («수립» w e p) ∧ (Quantity.span .le ({ years := 10 }) w e p) ∧ («시행» w e p))) }
 
 --| 국유림의 경영 및 관리에 관한 법률 · L009999.A9.P1 · 규범 N1 (permission)
 --| 농림축산식품부령 위임; 동의 신청은 권한
@@ -1298,7 +1296,7 @@ def A9.N5 : NormB (Entity × Entity) :=
     --| 조건: 신고 (e 는 x 가 산림청장에게 산림사업 시행을 신고하는 사건), 신고인 (x 는 신고인)
     cond := fun w (s, f) => ((«신고/1» w f) ∧ («신고인» w s))
     --| 행위: 통지 (e 는 산림청장이 신고인에게 수리 여부를 통지하는 사건), 신고기한7일 (사건 a 로부터 e 가 7일 이내)
-    act := fun w (s, f) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e s ∧ Sym.«대상» w e f ∧ (Sym.timely "신고를 받은 날부터 7일 이내에" "L009999.A9.P4" w f e))) }
+    act := fun w (s, f) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e s ∧ Sym.«대상» w e f ∧ («신고기한□» (.period { days := 7 }) w f e))) }
 
 --| 국유림의 경영 및 관리에 관한 법률 · L009999.A9.P6 · 규범 N7 (obligation)
 --| 변경·폐지 시 산림청장 동의·승인 필요
@@ -1547,7 +1545,7 @@ def A18.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산림청장 (x 는 산림청장)
     subject := fun w (x, i, k) => («산림청장» w x)
     --| 조건: 공유림등 (공유림 또는 사유림 그 밖의 토지 (약칭 정의 A18.P2)), 국가보조산림사업 (x 는 국가의 보조를 받아 실행된 산림사업), 산림사업준공일 (개체 i 의 산림사업 준공일), 계약체결 (사건 e 로 매수 계약이 체결됨)
-    cond := fun w (x, i, k) => (∃ e : Entity, ((«공유림등» w i) ∧ («매수가격» w k i) ∧ («국가보조산림사업» w i) ∧ (∃ a : Entity, ((«산림사업준공일» w a i) ∧ («계약체결» w e i) ∧ (∃ auto7 : Entity, ((«5년이내» w auto7) ∧ («시점» w e a auto7)))))))
+    cond := fun w (x, i, k) => (∃ e : Entity, ((«공유림등» w i) ∧ («매수가격» w k i) ∧ («국가보조산림사업» w i) ∧ (∃ a : Entity, ((«산림사업준공일» w a i) ∧ («계약체결» w e i) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.bound .le (.period { years := 5 }))) ∧ («시점» w e a auto7)))))))
     --| 행위: 결정 (x 는 결정), 보조금공제 (매수가격에서 국가 보조금의 전부 또는 일부 상당액을 공제함)
     act := fun w (x, i, k) => (∃ e : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ auto8 : Entity, ((«보조금공제/1» w auto8) ∧ Sym.«내용» w e auto8)))) }
 
@@ -1571,7 +1569,7 @@ def A20.N1 : NormB (Entity × Entity) :=
     --| 주체: 산림청장 (x 는 산림청장)
     subject := fun w (x, i) => («산림청장» w x)
     --| 조건: 준보전국유림 (x 는 준보전국유림 (보전국유림 외의 국유림)), 공익사업 (x 는 공익사업), 매각교환필요 (x 에 대해 매각 또는 교환이 필요함), 매각교환요청 (지방자치단체 x 가 y 에 대해 공용·공공용 목적의 매각 또는 교환을 요청함), 재구분 (x 가 제16조제4항 제10호 또는 제11호에 따라 준보전국유림으로 재구분됨), 대부받음 (y 가 제21조제1항에 따라 5만제곱미터 이내로 국유림 x 를 대부받음), 대부기간5년이상 (y 가 국유림 x 를 5년 이상 사용함), 공유림등교환하려함 (사건 e 로 x 를 공유림등과 교환하려 함), 확대집단화필요 (x 에 대해 국유림 확대·집단화 등 효율적 경영관리를 위한 매각·교환 필요가 인정됨)
-    cond := fun w (x, i) => ((«준보전국유림» w i) ∧ ((∃ e : Entity, ((«공익사업» w i) ∧ («매각교환필요» w i))) ∨ (∃ e : Entity, («매각교환요청» w e i)) ∨ («재구분» w i) ∨ (∃ y : Entity, ((«대부받음» w y i) ∧ («대부기간5년이상» w y i) ∧ («공유림등교환하려함» w y i))) ∨ («확대집단화필요» w i)))
+    cond := fun w (x, i) => ((«준보전국유림» w i) ∧ ((∃ e : Entity, ((«공익사업» w i) ∧ («매각교환필요» w i))) ∨ (∃ e : Entity, («매각교환요청» w e i)) ∨ («재구분» w i) ∨ (∃ y : Entity, ((«대부받음» w y i) ∧ («대부기간□» (.bound .ge (.period { years := 5 })) w y i) ∧ («공유림등교환하려함» w y i))) ∨ («확대집단화필요» w i)))
     --| 행위: 매각 (사건 e 로 개체 x 를 매각), 교환 (x 는 교환계약)
     act := fun w (x, i) => (∃ e : Entity, ((«매각/3» w e x i) ∨ (∃ f : Entity, («교환/3» w f x i))))
     --| 면제: 대부받음 (y 가 제21조제1항에 따라 5만제곱미터 이내로 국유림 x 를 대부받음), 공유림등교환하려함 (사건 e 로 x 를 공유림등과 교환하려 함), 대부등취소사유 (x 에 제26조제1항 각 호의 취소사유가 있음)

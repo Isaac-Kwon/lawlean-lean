@@ -27,7 +27,6 @@ opaque «구청장» : World → Entity → Prop
 opaque «군수» : World → Entity → Prop
 opaque «금지/1» : World → Entity → Prop
 opaque «기계식주차장치보수업을하려는자» : World → Entity → Prop
-opaque «기한4년마다» : World → Entity → Entity → Prop
 opaque «내주기» : World → Entity → Prop
 opaque «노상주차장관련» : World → Entity → Prop
 opaque «노상주차장설치» : World → Entity → Prop
@@ -38,8 +37,6 @@ opaque «단지조성사업등» : World → Entity → Prop
 opaque «대상구역» : World → Entity → Prop
 opaque «대통령령으로정함» : World → Entity → Prop
 opaque «대행/3» : World → Entity → Entity → Entity → Prop
-opaque «도로교통법제35조제3항부터제7항까지» : World → Entity → Prop
-opaque «도로교통법제36조» : World → Entity → Prop
 opaque «두다» : World → Entity → Entity → Prop
 opaque «등록/2» : World → Entity → Entity → Prop
 opaque «매년» : World → Entity → Prop
@@ -110,7 +107,6 @@ opaque «정보망입력/1» : World → Entity → Prop
 opaque «정보요청/1» : World → Entity → Prop
 opaque «정보제공» : World → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
-opaque «제8조의2제2항조치» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
@@ -146,6 +142,17 @@ opaque «협조/1» : World → Entity → Prop
 opaque «확보비용납부/1» : World → Entity → Prop
 opaque «확인후운행» : World → Entity → Entity → Entity → Prop
 opaque «훼손방지» : World → Entity → Prop
+
+opaque «□각호해당» : Quantity.Value → World → Entity → Prop
+opaque «□부터□까지» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□사유/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기한□마다» : Quantity.Value → World → Entity → Entity → Prop
+opaque «설치후□경과» : Quantity.Value → World → Entity → Prop
+
+opaque «형법제129조제132조적용» : World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -391,8 +398,6 @@ def «자격조례정함».delegated : Delegated Unit :=
 
 opaque «직접관리담당» : World → Entity → Entity → Prop
 
-opaque «형법제129조제132조적용» : World → Entity → Prop
-
 opaque «주차위반» : World → Entity → Prop
 
 opaque «현장부재» : World → Entity → Entity → Prop
@@ -410,8 +415,6 @@ opaque «경형환경친화적자동차» : World → Entity → Prop
 opaque «이용시간별차등» : World → Entity → Entity → Prop
 
 opaque «가산금받음» : World → Entity → Entity → Prop
-
-opaque «제8조의2각호해당» : World → Entity → Prop
 
 opaque «해당자동차관리책임» : World → Entity → Entity → Prop
 
@@ -525,8 +528,6 @@ opaque «강제징수가능» : World → Entity → Entity → Prop
 
 opaque «주차요금등» : World → Entity → Prop
 
-opaque «제15조2항해당» : World → Entity → Entity → Prop
-
 opaque «준용됨» : World → Entity → Entity → Prop
 
 opaque «지방자치단체장설치» : World → Entity → Entity → Prop
@@ -540,8 +541,6 @@ opaque «주차요금미납» : World → Entity → Entity → Prop
 opaque «목적외이용» : World → Entity → Entity → Prop
 
 opaque «구획외주차» : World → Entity → Entity → Prop
-
-opaque «제6조의3제2항위반» : World → Entity → Entity → Prop
 
 opaque «주차방법변경권고» : World → Entity → Entity → Prop
 
@@ -889,18 +888,6 @@ opaque «영업정지» : World → Entity → Entity → Prop
 
 opaque «정지기간» : World → Entity → Entity → Prop
 
-opaque «제1호사유» : World → Entity → Prop
-
-opaque «제2호사유» : World → Entity → Entity → Prop
-
-opaque «제3호사유» : World → Entity → Prop
-
-opaque «제4호사유» : World → Entity → Prop
-
-opaque «제5호사유» : World → Entity → Entity → Prop
-
-opaque «제6호사유» : World → Entity → Prop
-
 opaque «시장등» : World → Entity → Prop
 
 opaque «등록취소·영업정지기준» : World → Prop
@@ -964,8 +951,6 @@ opaque «정밀안전검사받다» : World → Entity → Entity → Prop
 opaque «사고발생» : World → Entity → Prop
 
 opaque «결함원인불명» : World → Entity → Prop
-
-opaque «설치후10년경과» : World → Entity → Prop
 
 opaque «불합격» : World → Entity → Entity → Prop
 
@@ -1877,7 +1862,7 @@ def A9.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 노상주차장관리자 (x 는 노상주차장관리자)
     subject := fun w (x, y, e, k) => («노상주차장관리자» w x)
     --| 조건: 제8조의2각호해당 (사건 k 가 제8조의2제1항 각 호 중 하나에 해당한다), 해당자동차관리책임 (y 가 사건 k 에 관한 해당 자동차의 운전자 또는 관리책임이 있는 자이다)
-    cond := fun w (x, y, e, k) => (∃ k : Entity, ((«제8조의2각호해당» w k) ∧ («해당자동차관리책임» w y k)))
+    cond := fun w (x, y, e, k) => (∃ k : Entity, ((«□각호해당» (.ref "L001814.A8_2") w k) ∧ («해당자동차관리책임» w y k)))
     --| 행위: 가산금받음 (사건 e 에서 x 가 y 로부터 가산금을 받는다)
     act := fun w (x, y, e, k) => (∃ e : Entity, («가산금받음/3» w e x y)) }
 
@@ -2143,7 +2128,7 @@ def A14.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 지방자치단체장 (x 는 특별시장ㆍ광역시장, 시장ㆍ군수 또는 구청장), 지방자치단체장설치 (x 가 노외주차장 l 을 설치함 (특별시장·광역시장·시장·군수·구청장)), 노외주차장 (x 는 노외주차장)
     subject := fun w (x, c, k, a) => ((«지방자치단체장» w x) ∧ (∃ l : Entity, ((«지방자치단체장설치» w x l) ∧ («노외주차장» w l))))
     --| 조건: 제15조2항해당 (사건 k 가 제15조제2항 각 호 중 하나에 해당함)
-    cond := fun w (x, c, k, a) => (∃ k : Entity, («제15조2항해당» w k x))
+    cond := fun w (x, c, k, a) => (∃ k : Entity, («□해당» (.ref "L001814.A15.P2") w k x))
     --| 행위: 강제징수가능 (x 가 주차요금등 c 를 강제징수함), 주차요금등 (주차요금등 (제9조제4항 정의))
     act := fun w (x, c, k, a) => (∃ e : Entity, ((«강제징수가능/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («주차요금등» w c))) }
 
@@ -2167,7 +2152,7 @@ def A15.N4 : NormB (Entity × Entity) :=
     --| 조건: 권고불이행 (x 가 제3항의 권고에 따르지 아니한다)
     cond := fun w (x, y) => («권고불이행» w x)
     --| 행위: 조치요청 (노외주차장관리자 x 가 장 y 에게 제8조의2제2항 조치를 요청한다)
-    act := fun w (x, y) => (∃ e : Entity, ((«조치요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto5 : Entity, ((«제8조의2제2항조치» w auto5) ∧ Sym.«대상» w e auto5)))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«조치요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto5 : Entity, ((«□조치» (.ref "L001814.A8_2.P2") w auto5) ∧ Sym.«대상» w e auto5)))) }
 
 --| 주차장법 · L001814.A15.P5 · 규범 N5 (permission)
 def A15.N5 : NormB (Entity × Entity × Entity) :=
@@ -2178,7 +2163,7 @@ def A15.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 조치요청 (노외주차장관리자 x 가 장 y 에게 제8조의2제2항 조치를 요청한다)
     cond := fun w (x, y, c) => (∃ e : Entity, ((«조치요청/1» w e) ∧ Sym.«상대방» w e y))
     --| 행위: 조치 (장 x 가 요청에 따라 제8조의2제2항 조치 c 를 취한다), 차량이동 (c 는 자동차를 이동시키는 경우이다), 준용 (사건 e 에서 규정 y 가 상황에 맞게 준용됨)
-    act := fun w (x, y, c) => ((«조치» w y c) ∧ ((«차량이동» w c) → ((∃ auto6 : Entity, ((«도로교통법제35조제3항부터제7항까지» w auto6) ∧ («준용» w auto6 c))) ∧ (∃ auto7 : Entity, ((«도로교통법제36조» w auto7) ∧ («준용» w auto7 c)))))) }
+    act := fun w (x, y, c) => ((«조치» w y c) ∧ ((«차량이동» w c) → ((∃ auto6 : Entity, ((«□부터□까지» (.ref "L001638.A35.P3") (.ref "L001638.A35.P7") w auto6) ∧ («준용» w auto6 c))) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ref "L001638.A36")) ∧ («준용» w auto7 c)))))) }
 
 --| 주차장법 · L001814.A17.P1 · 규범 N1 (obligation)
 def A17.N1 : NormB (Entity × Entity) :=
@@ -2682,7 +2667,7 @@ def A19_19.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 시장등 (x 는 시장·군수 또는 구청장)
     subject := fun w (x, i, c, e) => («시장등» w x)
     --| 조건: 보수업자 (x 는 보수업자), 등록 (사건 e 는 시장·군수·구청장에 대한 등록), 제1호사유 (x 는 거짓이나 부정한 방법으로 등록한 사유), 제2호사유 (x 는 제19조의15 결격사유에 해당하는 사유(같은 조 제6호 법인의 3개월 내 임원 교체 예외 제외)), 제3호사유 (x 는 제19조의17에 따른 신고를 하지 아니한 사유), 제4호사유 (x 는 제19조의18에 따른 시정명령을 이행하지 아니한 사유), 제5호사유 (x 의 보수의 흠으로 이용자를 사망·부상시키거나 자동차를 파손시킨 사유), 제6호사유 (x 는 영업정지명령을 위반하여 정지기간에 영업을 한 사유)
-    cond := fun w (x, i, c, e) => ((«보수업자» w i) ∧ («등록/2» w i c) ∧ ((«제1호사유» w i) ∨ («제2호사유» w i e) ∨ («제3호사유» w i) ∨ («제4호사유» w i) ∨ («제5호사유» w i e) ∨ («제6호사유» w i)))
+    cond := fun w (x, i, c, e) => ((«보수업자» w i) ∧ («등록/2» w i c) ∧ ((«□사유» (.ref "L001814.A19_19.P1.I1") w i) ∨ («□사유/1.2» (.ref "L001814.A19_19.P1.I2") w i e) ∨ («□사유» (.ref "L001814.A19_19.P1.I3") w i) ∨ («□사유» (.ref "L001814.A19_19.P1.I4") w i) ∨ («□사유/1.2» (.ref "L001814.A19_19.P1.I5") w i e) ∨ («□사유» (.ref "L001814.A19_19.P1.I6") w i)))
     --| 행위: 등록취소 (e 는 시장등이 개체 c 의 등록을 취소하는 처분), 영업정지 (e 는 시장등이 개체 x 에게 영업정지를 명하는 처분)
     act := fun w (x, i, c, e) => ((«등록취소» w e c) ∨ («영업정지» w e i))
     --| 면제: -
@@ -2880,7 +2865,7 @@ def A19_23.N1 : NormB (Entity × Entity) :=
     --| 주체: 기계식주차장관리자등 (x 는 기계식주차장관리자등 (노외주차장·부설주차장의 기계식주차장치를 관리하는 자))
     subject := fun w (x, y) => («기계식주차장관리자등» w x)
     --| 조건: 기계식주차장 (기계식주차장치를 설치한 노외주차장 및 부설주차장), 정밀안전검사필요인정 (검사 k 의 결과 결함원인 불명확하여 정밀안전검사가 필요하다고 인정됨), 사고발생 (x 는 이용자가 죽거나 다치는 국토교통부령 정의의 중대한 사고), 설치후10년경과 (x 기계식주차장이 설치된 날부터 10년이 지남), 성능저하우려 (x 기계식주차장치의 성능 저하로 이용자 안전 침해 우려가 있다고 국토교통부장관이 정함)
-    cond := fun w (x, y) => ((«기계식주차장» w y) ∧ ((OT.evaluative "정밀안전검사가 필요하다고 인정된 경우" "L001814.A19_23.P1.I1" w y) ∨ («사고발생» w y) ∨ («설치후10년경과» w y) ∨ (OT.evaluative "이용자의 안전을 침해할 우려" "L001814.A19_23.P1.I4" w y)))
+    cond := fun w (x, y) => ((«기계식주차장» w y) ∧ ((OT.evaluative "정밀안전검사가 필요하다고 인정된 경우" "L001814.A19_23.P1.I1" w y) ∨ («사고발생» w y) ∨ («설치후□경과» (.period { years := 10 }) w y) ∨ (OT.evaluative "이용자의 안전을 침해할 우려" "L001814.A19_23.P1.I4" w y)))
     --| 행위: 정밀안전검사받다 (x 가 기계식주차장 y 에 대해 정밀안전검사를 받는다)
     act := fun w (x, y) => (∃ e : Entity, («정밀안전검사받다» w x y)) }
 
@@ -2892,9 +2877,9 @@ def A19_23.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기계식주차장관리자등 (x 는 기계식주차장관리자등 (노외주차장·부설주차장의 기계식주차장치를 관리하는 자))
     subject := fun w (x, y, e0) => («기계식주차장관리자등» w x)
     --| 조건: 기계식주차장 (기계식주차장치를 설치한 노외주차장 및 부설주차장), 설치후10년경과 (x 기계식주차장이 설치된 날부터 10년이 지남)
-    cond := fun w (x, y, e0) => ((«기계식주차장» w y) ∧ («설치후10년경과» w y) ∧ («정밀안전검사받음» w y e0))
+    cond := fun w (x, y, e0) => ((«기계식주차장» w y) ∧ («설치후□경과» (.period { years := 10 }) w y) ∧ («정밀안전검사받음» w y e0))
     --| 행위: 정밀안전검사받다 (x 가 기계식주차장 y 에 대해 정밀안전검사를 받는다)
-    act := fun w (x, y, e0) => (∃ e : Entity, ((«정밀안전검사받다» w x y) ∧ («기한4년마다» w e0 e))) }
+    act := fun w (x, y, e0) => (∃ e : Entity, ((«정밀안전검사받다» w x y) ∧ («기한□마다» (.period { years := 4 }) w e0 e))) }
 
 --| 주차장법 · L001814.A19_23.P2 · 규범 N3 (declaration)
 def A19_23.N3 : NormB (Entity × Entity × Entity) :=
@@ -3417,7 +3402,8 @@ def A29.P1.I1 : SanctionB :=
     --| 부과 요건: 부설주차장미설치 (x 가 시설물 y 를 건축·설치하면서 부설주차장을 설치하지 아니함)
     trigger := fun w x => (∃ y : Entity, («부설주차장미설치» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 주차장법 · L001814.A29.P1.I2 · 징역 (필수, 법원)
 def A29.P1.I2 : SanctionB :=
@@ -3427,7 +3413,8 @@ def A29.P1.I2 : SanctionB :=
     --| 부과 요건: 부설주차장외용도사용 (x 가 부설주차장 y 를 주차장 외의 용도로 사용함)
     trigger := fun w x => (∃ y : Entity, («부설주차장외용도사용» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 주차장법 · L001814.A29.P1.I3 · 징역 (필수, 법원)
 def A29.P1.I3 : SanctionB :=
@@ -3437,7 +3424,8 @@ def A29.P1.I3 : SanctionB :=
     --| 부과 요건: 정밀안전검사불합격운영 (x 가 정밀안전검사에 불합격한 기계식주차장 y 를 사용에 제공함)
     trigger := fun w x => (∃ y : Entity, («정밀안전검사불합격운영» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 주차장법 · L001814.A29.P1.I4 · 징역 (필수, 법원)
 def A29.P1.I4 : SanctionB :=
@@ -3447,7 +3435,8 @@ def A29.P1.I4 : SanctionB :=
     --| 부과 요건: 운행중지명령위반 (x 가 기계식주차장치 y 에 대한 운행중지명령을 위반함)
     trigger := fun w x => (∃ y : Entity, («운행중지명령위반» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 주차장법 · L001814.A29.P2.I1 · 징역 (필수, 법원)
 def A29.P2.I1 : SanctionB :=
@@ -3457,7 +3446,8 @@ def A29.P2.I1 : SanctionB :=
     --| 부과 요건: 사용비율위반 (x 가 주차전용건축물 y 를 주차장 사용 비율을 위반하여 사용함)
     trigger := fun w x => (∃ y : Entity, («사용비율위반» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 주차장법 · L001814.A29.P2.I2 · 징역 (필수, 법원)
 def A29.P2.I2 : SanctionB :=
@@ -3467,7 +3457,8 @@ def A29.P2.I2 : SanctionB :=
     --| 부과 요건: 부설주차장기능미유지 (x 가 정당한 사유 없이 부설주차장 y 의 본래 기능을 유지하지 아니함)
     trigger := fun w x => (∃ y : Entity, («부설주차장기능미유지» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 주차장법 · L001814.A29.P2.I3 · 징역 (필수, 법원)
 def A29.P2.I3 : SanctionB :=
@@ -3477,7 +3468,8 @@ def A29.P2.I3 : SanctionB :=
     --| 부과 요건: 부정안전도인증 (x 가 거짓·부정한 방법으로 안전도인증 y 를 받음)
     trigger := fun w x => (∃ y : Entity, («부정안전도인증» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 주차장법 · L001814.A29.P2.I4 · 징역 (필수, 법원)
 def A29.P2.I4 : SanctionB :=
@@ -3487,7 +3479,8 @@ def A29.P2.I4 : SanctionB :=
     --| 부과 요건: 무인증제작설치 (x 가 안전도인증 없이 기계식주차장치 y 를 제작·조립·수입하여 양도·대여 또는 설치함)
     trigger := fun w x => (∃ y : Entity, («무인증제작설치» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 주차장법 · L001814.A29.P2.I5 · 징역 (필수, 법원)
 def A29.P2.I5 : SanctionB :=
@@ -3497,7 +3490,8 @@ def A29.P2.I5 : SanctionB :=
     --| 부과 요건: 부정심사 (x 가 기계식주차장치 y 의 안전도 심사를 부정하게 함)
     trigger := fun w x => (∃ y : Entity, («부정심사» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 주차장법 · L001814.A29.P2.I6 · 징역 (필수, 법원)
 def A29.P2.I6 : SanctionB :=
@@ -3507,7 +3501,8 @@ def A29.P2.I6 : SanctionB :=
     --| 부과 요건: 부정검사수검 (x 가 거짓·부정한 방법으로 검사 y 를 받음)
     trigger := fun w x => (∃ y : Entity, («부정검사수검» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 주차장법 · L001814.A29.P2.I7 · 징역 (필수, 법원)
 def A29.P2.I7 : SanctionB :=
@@ -3517,7 +3512,8 @@ def A29.P2.I7 : SanctionB :=
     --| 부과 요건: 검사미수검운영 (x 가 검사 y 를 받지 아니하고 기계식주차장 z 를 사용에 제공함)
     trigger := fun w x => (∃ y z : Entity, («검사미수검운영» w x y z))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 주차장법 · L001814.A29.P2.I8 · 징역 (필수, 법원)
 def A29.P2.I8 : SanctionB :=
@@ -3527,7 +3523,8 @@ def A29.P2.I8 : SanctionB :=
     --| 부과 요건: 검사불합격운영 (x 가 검사에 불합격한 기계식주차장 y 를 사용에 제공함)
     trigger := fun w x => (∃ y : Entity, («검사불합격운영» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 주차장법 · L001814.A29.P2.I9 · 징역 (필수, 법원)
 def A29.P2.I9 : SanctionB :=
@@ -3537,7 +3534,8 @@ def A29.P2.I9 : SanctionB :=
     --| 부과 요건: 부정검사대행 (x 가 검사대행 지정을 받은 자 또는 그 종사원으로서 부정한 검사를 함)
     trigger := fun w x => (∃ y : Entity, («부정검사대행» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 주차장법 · L001814.A29.P2.I10 · 징역 (필수, 법원)
 def A29.P2.I10 : SanctionB :=
@@ -3547,7 +3545,8 @@ def A29.P2.I10 : SanctionB :=
     --| 부과 요건: 미등록보수업 (x 가 등록 없이 보수업 y 를 함)
     trigger := fun w x => (∃ y : Entity, («미등록보수업» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 주차장법 · L001814.A29.P2.I11 · 징역 (필수, 법원)
 def A29.P2.I11 : SanctionB :=
@@ -3557,7 +3556,8 @@ def A29.P2.I11 : SanctionB :=
     --| 부과 요건: 부정등록 (x 가 거짓·부정한 방법으로 보수업 등록 y 를 함)
     trigger := fun w x => (∃ y : Entity, («부정등록» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 주차장법 · L001814.A29.P2.I11_2 · 징역 (필수, 법원)
 def A29.P2.I11_2 : SanctionB :=
@@ -3567,7 +3567,8 @@ def A29.P2.I11_2 : SanctionB :=
     --| 부과 요건: 관리인미배치 (x 는 제19조의20 기계식주차장치 관리인을 두지 아니한 기계식주차장치)
     trigger := fun w x => (∃ y : Entity, («관리인미배치/2» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 주차장법 · L001814.A29.P2.I11_3 · 징역 (필수, 법원)
 def A29.P2.I11_3 : SanctionB :=
@@ -3577,7 +3578,8 @@ def A29.P2.I11_3 : SanctionB :=
     --| 부과 요건: 정밀검사미수검운영 (x 가 정밀안전검사를 받지 아니하고 기계식주차장 y 를 사용에 제공함)
     trigger := fun w x => (∃ y : Entity, («정밀검사미수검운영» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 주차장법 · L001814.A29.P2.I12 · 징역 (필수, 법원)
 def A29.P2.I12 : SanctionB :=
@@ -3587,7 +3589,8 @@ def A29.P2.I12 : SanctionB :=
     --| 부과 요건: 금지기간일반이용제공 (x 가 제24조 금지기간 중 주차장 y 를 일반의 이용에 제공함)
     trigger := fun w x => (∃ y : Entity, («금지기간일반이용제공» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 주차장법 · L001814 · 간주 «공무원»
 def A8.P3 : Deeming :=

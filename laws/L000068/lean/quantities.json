@@ -1,0 +1,232 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ceilings_no_model_cap": 2,
+  "kept_kind": 1,
+  "typed": 3,
+  "typed_generic": 2,
+  "typed_span": 1,
+  "unparsed": 6
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A32.P1",
+   "model_won": [],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L000068.A32.P1",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A32.P1.fine",
+   "model_won": [],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L000068.A32.P1",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 2000000
+      }
+     }
+    ]
+   ],
+   "id": "A35.P1",
+   "model_won": [
+    2000000
+   ],
+   "rule_won": [
+    2000000
+   ],
+   "src": "L000068.A35.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "총톤수20미만",
+   "owner": "def:소형선박",
+   "reason": "digits not understood: '20'",
+   "src": "L000068.A1_2.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "총톤수20미만",
+   "owner": "def:소형선박",
+   "reason": "digits not understood: '20'",
+   "src": "L000068.A1_2.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "총톤수100미만",
+   "owner": "def:소형선박",
+   "reason": "digits not understood: '100'",
+   "src": "L000068.A1_2.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "총톤수20미만",
+   "owner": "A1_2.N1",
+   "reason": "digits not understood: '20'",
+   "src": "L000068.A1_2.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "총톤수20미만",
+   "owner": "A1_2.N1",
+   "reason": "digits not understood: '20'",
+   "src": "L000068.A1_2.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "총톤수100미만",
+   "owner": "A1_2.N1",
+   "reason": "digits not understood: '100'",
+   "src": "L000068.A1_2.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "길이24미터이상",
+   "owner": "A13.N2",
+   "src": "L000068.A13.P1",
+   "status": "typed",
+   "stem": "길이□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 24,
+      "t": "amount",
+      "unit": "m"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기한30일이내",
+   "owner": "A13.N4",
+   "src": "L000068.A13.P4",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "길이24미터미만",
+   "owner": "A13.N6",
+   "src": "L000068.A13.P5",
+   "status": "typed",
+   "stem": "길이□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 24,
+      "t": "amount",
+      "unit": "m"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제32조33조죄",
+   "owner": "A39.N1",
+   "src": "L000068.A39",
+   "status": "kept_kind"
+  }
+ ]
+}

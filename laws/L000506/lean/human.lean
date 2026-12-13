@@ -40,7 +40,6 @@ opaque «수행/1» : World → Entity → Prop
 opaque «업무/2» : World → Entity → Entity → Prop
 opaque «업무수탁/1» : World → Entity → Prop
 opaque «연대보증채무자» : World → Entity → Prop
-opaque «연도시작전1개월/1» : World → Entity → Prop
 opaque «요구/1» : World → Entity → Prop
 opaque «요청금융위원회/1» : World → Entity → Prop
 opaque «운영위원회» : World → Entity → Prop
@@ -82,6 +81,11 @@ opaque «통보/1» : World → Entity → Prop
 opaque «통지/1» : World → Entity → Prop
 opaque «통지받음» : World → Entity → Prop
 opaque «포함» : World → Entity → Entity → Prop
+
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «연도시작전□» : Quantity.Value → World → Entity → Prop
+opaque «총보증금액□기술보증» : Quantity.Value → World → Entity → Entity → Prop
+opaque «통지후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -499,8 +503,6 @@ opaque «조사» : World → Entity → Entity → Prop
 
 opaque «사업전망경영능력» : World → Entity → Prop
 
-opaque «총보증금액4분의3이상기술보증» : World → Entity → Entity → Prop
-
 opaque «보증한도» : World → Entity → Prop
 
 opaque «기본재산합계» : World → Entity → Prop
@@ -541,8 +543,6 @@ opaque «수수료받다» : World → Entity → Entity → Prop
 
 opaque «수행업무» : World → Entity → Entity → Prop
 
-opaque «제28조업무» : World → Entity → Prop
-
 opaque «수수료정함» : World → Entity → Prop
 def «수수료정함».delegated : Delegated Unit :=
   { src := "L000506.A33_2", instrument := "대통령령", what := "수수료를 받는 바에 관한 사항" }
@@ -562,8 +562,6 @@ opaque «유동화증권발행부담보증» : World → Entity → Entity → P
 opaque «통지» : World → Entity → Entity → Prop
 
 opaque «보증관계» : World → Entity → Entity → Prop
-
-opaque «통지후60일내» : World → Entity → Entity → Prop
 
 opaque «채권자» : World → Entity → Entity → Prop
 
@@ -691,8 +689,6 @@ opaque «예산편성» : World → Entity → Entity → Prop
 
 opaque «예산서제출» : World → Entity → Entity → Prop
 
-opaque «연도시작전1개월» : World → Entity → Entity → Prop
-
 opaque «예산변경» : World → Entity → Entity → Prop
 
 opaque «결산보고서» : World → Entity → Prop
@@ -807,10 +803,6 @@ opaque «징역» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «누설» : World → Entity → Entity → Prop
-
-opaque «2년이하징역» : World → Entity → Prop
-
-opaque «2천만원이하벌금» : World → Entity → Prop
 
 opaque «유사명칭사용» : World → Entity → Prop
 
@@ -1870,7 +1862,7 @@ def A30.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, m) => True
     --| 행위: 총보증금액4분의3이상기술보증 (기금 x 의 총보증금액 중 기술보증이 4분의 3 이상이다)
-    act := fun w (x, m) => («총보증금액4분의3이상기술보증» w x m) }
+    act := fun w (x, m) => («총보증금액□기술보증» (.bound .ge (.ratio (mkRat 3 4))) w x m) }
 
 --| 기술보증기금법 · L000506.A31.P3 · 규범 N3 (permission)
 --| 신기술사업자 y 는 cond 에서 암묵 도입; 원문 '해당 한도 금액' 결속 추정
@@ -1928,7 +1920,7 @@ def A33_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 기금 (x 는 기술보증기금이다)
     subject := fun w (x, y) => («기금» w x)
     --| 조건: 수행업무 (x 가 업무 y 를 수행한다 (제28조제1항 각 호 업무)), 제28조업무 (x 는 제28조제1항제4호·제4호의2·제5호·제6호·제9호·제10호 중 하나의 업무)
-    cond := fun w (x, y) => (∃ e : Entity, ((«수행업무» w e x) ∧ («제28조업무» w e) ∧ Sym.«대상» w e y))
+    cond := fun w (x, y) => (∃ e : Entity, ((«수행업무» w e x) ∧ («□업무» (.ref "L000506.A28") w e) ∧ Sym.«대상» w e y))
     --| 행위: 수수료받다 (x 가 y 에 대해 수수료를 받는다), 수수료정함
     act := fun w (x, y) => ((«수수료받다» w x y) ∧ («수수료정함» w y)) }
 
@@ -1977,7 +1969,7 @@ def A35.N3 : NormB (Entity × Entity) :=
     --| 주체: 보증관계 (보증관계 g 가 기업 x 와 채권 c 에 관하여 성립한다)
     subject := fun w (x, e) => («보증관계/1» w x)
     --| 조건: 통지후60일내 (사건 e 로부터 60일 이내 시점에 있는 기간 관계), 주된채권채무관계성립 (x 는 주된 채권채무관계가 성립한 사실)
-    cond := fun w (x, e) => ((«통지후60일내» w e x) ∧ ¬ («주된채권채무관계성립» w x))
+    cond := fun w (x, e) => ((«통지후□» (.bound .le (.period { days := 60 })) w e x) ∧ ¬ («주된채권채무관계성립» w x))
     --| 행위: 보증관계 (보증관계 g 가 기업 x 와 채권 c 에 관하여 성립한다)
     act := fun w (x, e) => ¬ («보증관계/1» w x) }
 
@@ -2186,7 +2178,7 @@ def A42.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 승인 (x 에 대해 승인기관 y 가 승인하는 행위), 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     cond := fun w (x, e, y) => (∃ e0 : Entity, ((«승인» w e0 y) ∧ (∃ auto11 : Entity, ((«중소벤처기업부장관» w auto11) ∧ Sym.«행위자» w e0 auto11))))
     --| 행위: 예산서제출 (x 가 사건 e 로 예산서를 중소벤처기업부장관에게 제출한다), 중소벤처기업부장관 (x 는 중소벤처기업부장관), 연도시작전1개월 (사건 e 가 해당 연도 시작 1개월 전에 해당한다)
-    act := fun w (x, e, y) => (∃ e : Entity, ((«예산서제출» w e x) ∧ (∃ auto12 : Entity, ((«중소벤처기업부장관» w auto12) ∧ Sym.«상대방» w e auto12)) ∧ Sym.«대상» w e y ∧ («연도시작전1개월/1» w e))) }
+    act := fun w (x, e, y) => (∃ e : Entity, ((«예산서제출» w e x) ∧ (∃ auto12 : Entity, ((«중소벤처기업부장관» w auto12) ∧ Sym.«상대방» w e auto12)) ∧ Sym.«대상» w e y ∧ («연도시작전□» (.period { months := 1 }) w e))) }
 
 --| 기술보증기금법 · L000506.A42.P3 · 규범 N3 (obligation)
 --| 예산 변경 시 의결과 승인 필요
@@ -2422,7 +2414,8 @@ def A51 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A24.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 기술보증기금법 · L000506.A52.P1 · 과태료 (필수, 중소벤처기업부장관)
 def A52.P1 : SanctionB :=
@@ -2432,7 +2425,8 @@ def A52.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A49.N1 w (x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 기술보증기금법 · L000506 · 간주 «공무원»
 def A25 : Deeming :=

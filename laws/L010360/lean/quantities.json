@@ -1,0 +1,43 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 1,
+  "typed_denotes": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ot",
+   "name": "매년1회이상",
+   "owner": "A9.N3",
+   "src": "L010360.A9.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A10.N6",
+   "src": "L010360.A10.P5",
+   "status": "index"
+  }
+ ]
+}

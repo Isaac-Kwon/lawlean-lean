@@ -518,8 +518,6 @@ opaque «공무원» : World → Entity → Prop
 
 opaque «감정» : World → Entity → Prop
 
-opaque «형법제129조제132조적용» : World → Entity → Prop
-
 opaque «공무원의제» : World → Entity → Prop
 
 opaque «의뢰받은자» : World → Entity → Prop

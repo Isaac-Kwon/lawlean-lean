@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010941
 open Lawlean Lawlean.Sym
 
-opaque «3000만원» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «개의/1» : World → Entity → Prop
 opaque «관리/1» : World → Entity → Prop
 opaque «두기» : World → Entity → Prop
@@ -900,8 +898,9 @@ def A22.N1 : SanctionB :=
     subject := fun w x => («사람» w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A18.N1 w (x, i, k)))
-    capOk := fun w x m => ((∃ auto12 : Entity, ((«3년» w auto12) ∧ («징역기간» w auto12))) → m ≤ 0) ∧ ((∃ auto13 : Entity, ((«3000만원» w auto13) ∧ («벌금액» w auto13))) → m ≤ 30000000)
-    violates := [] }
+    capOk := fun w x m => ((∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { years := 3 })) ∧ («징역기간» w auto12))) → m ≤ 0) ∧ ((∃ auto13 : Entity, ((Quantity.denotes w auto13 (.money 30000000)) ∧ («벌금액» w auto13))) → m ≤ 30000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 한국연구재단법 · L010941 · 과태료 (필수, 과학기술정보통신부장관)
 def A23.P1 : SanctionB :=

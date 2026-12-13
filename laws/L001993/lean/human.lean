@@ -32,7 +32,6 @@ opaque «우대/1» : World → Entity → Prop
 opaque «유효기간명시» : World → Entity → Prop
 opaque «이법» : World → Entity → Prop
 opaque «자료제출/1» : World → Entity → Prop
-opaque «제1항근거» : World → Entity → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «증표제시/1» : World → Entity → Prop
 opaque «지니다» : World → Entity → Entity → Prop
@@ -43,6 +42,8 @@ opaque «통보/1» : World → Entity → Prop
 opaque «포함/1» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
 opaque «확인취소/1» : World → Entity → Prop
+
+opaque «□근거» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «기준충족» : World → Entity → Prop
 def «기준충족».delegated : Delegated Unit :=
@@ -1152,7 +1153,7 @@ def A20_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (y, e, c) => («중소벤처기업부장관» w y)
     --| 조건: 신청 (x 는 법원에 대한 신청), 조사검토 (e 는 기업 y 가 여성기업에 해당하는지에 대한 조사·검토 사건)
-    cond := fun w (y, e, c) => (∃ x : Entity, (∃ n : Entity, ((«신청» w n) ∧ Sym.«행위자» w n x ∧ Sym.«상대방» w n y ∧ («조사검토» w e c) ∧ («제1항근거» w e n))))
+    cond := fun w (y, e, c) => (∃ x : Entity, (∃ n : Entity, ((«신청» w n) ∧ Sym.«행위자» w n x ∧ Sym.«상대방» w n y ∧ («조사검토» w e c) ∧ («□근거» (.ref "L001993.A20_2.P1") w e n))))
     --| 행위: 여성기업확인 (c 는 기업 y 에 대한 여성기업의 확인), 여성기업 (x 는 여성이 소유하고 경영하는 기업으로서 대통령령 기준에 해당하는 기업)
     act := fun w (y, e, c) => (∃ f : Entity, ((«여성기업확인» w f c) ∧ («여성기업» w c))) }
 

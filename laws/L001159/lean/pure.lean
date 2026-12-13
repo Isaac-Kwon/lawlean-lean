@@ -17,6 +17,8 @@ opaque Jaesimcheonggu : World → Entity → Prop
 opaque Cheongguin : World → Entity → Prop
 opaque Chujin1 : World → Entity → Prop
 
+opaque QJoe : Quantity.Value → World → Entity → Prop
+
 opaque Indo : World → Entity → Prop
 
 opaque Beomjoe : World → Entity → Prop
@@ -101,8 +103,6 @@ opaque Gunbeophoeui : World → Entity → Prop
 
 opaque Teukryejeokyongdaesang : World → Entity → Prop
 
-opaque Je2jojoe : World → Entity → Prop
-
 opaque Jikgwonjosa : World → Entity → Entity → Prop
 
 opaque Hyeonghwakjeong : World → Entity → Entity → Prop
@@ -150,14 +150,14 @@ def A3.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
   { src := "L001159.A3.P1"
     kind := .power
     subject := fun w (x, c, e, f, y) => (Jaejeongsincheongganeung w x)
-    cond := fun w (x, c, e, f, y) => ((Je2jojoe w c) ∧ (∃ e : Entity, ((Gongsobuljegitongji w e c) ∧ Sym.Recipient w e x)))
+    cond := fun w (x, c, e, f, y) => ((QJoe (.ref "L001159.A2") w c) ∧ (∃ e : Entity, ((Gongsobuljegitongji w e c) ∧ Sym.Recipient w e x)))
     act := fun w (x, c, e, f, y) => (∃ f : Entity, ((Sincheong w f) ∧ Sym.Actor w f x ∧ (∃ auto1 : Entity, ((Jaejeong w auto1) ∧ Sym.Object w f auto1)) ∧ (∃ y : Entity, ((Jaejeonggwanhalbeopwon w y) ∧ Sym.Recipient w f y)))) }
 
 def A3.N2 : NormB (Entity × Entity) :=
   { src := "L001159.A3.P1"
     kind := .declaration
     subject := fun w (c, k) => True
-    cond := fun w (c, k) => ((Je2jojoe w c) ∧ (Gongsobuljegigyeoljeong w k c))
+    cond := fun w (c, k) => ((QJoe (.ref "L001159.A2") w c) ∧ (Gongsobuljegigyeoljeong w k c))
     act := fun w (c, k) => (Jaejeongsincheongganeung w c) }
 
 def A3.N3 : NormB (Entity) :=
@@ -187,7 +187,7 @@ def A4.N3 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001159.A4.P3"
     kind := .obligation
     subject := fun w (x, i, k, a) => (Jaesimgwanhalbeopwon w x)
-    cond := fun w (x, i, k, a) => ((Je2jojoe w k) ∧ (Hyeonghwakjeong w i k))
+    cond := fun w (x, i, k, a) => ((QJoe (.ref "L001159.A2") w k) ∧ (Hyeonghwakjeong w i k))
     act := fun w (x, i, k, a) => (Jikgwonjosa w x i) }
 
 def A4.N4 : NormB (Entity × Entity) :=

@@ -7,11 +7,9 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011418
 open Lawlean Lawlean.Sym
 
-opaque T2nyeon : World → Entity → Prop
 opaque Gaejeong1 : World → Entity → Prop
 opaque Gongpyo : World → Entity → Prop
 opaque Gukhoe : World → Entity → Prop
-opaque Gihan5nyeon : World → Entity → Prop
 opaque Maryeon : World → Entity → Prop
 opaque Seolchi1 : World → Entity → Prop
 opaque Su15 : World → Entity → Prop
@@ -28,6 +26,8 @@ opaque Ibeop : World → Entity → Prop
 opaque Jaeimgigan : World → Entity → Prop
 opaque Juche : World → Entity → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
+
+opaque GihanQ : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeokseoneon : World → Entity → Prop
 
@@ -250,7 +250,7 @@ def A5_2.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011418.A5_2.P1"
     kind := .obligation
     subject := fun w (x, k, a) => (Bogeonbokjibujanggwan w x)
-    cond := fun w (x, k, a) => (∃ i : Entity, ((Bingonadong w i) ∧ (Siltaejosadaesang w k i) ∧ (Siltaejosa1 w k) ∧ (Gihan5nyeon w k)))
+    cond := fun w (x, k, a) => (∃ i : Entity, ((Bingonadong w i) ∧ (Siltaejosadaesang w k i) ∧ (Siltaejosa1 w k) ∧ (GihanQ (.period { years := 5 }) w k)))
     act := fun w (x, k, a) => (∃ e : Entity, ((Gongpyo w e) ∧ Sym.Actor w e x ∧ Sym.Object w e k)) }
 
 def A5_2.N2 : NormB (Entity × Entity × Entity) :=
@@ -322,7 +322,7 @@ def A9.N3 : NormB (Entity × Entity) :=
     kind := .constitutive
     subject := fun w (y, x) => (Wiwon1 w y)
     cond := fun w (y, x) => (Wiwon w x y)
-    act := fun w (y, x) => ((∃ auto5 : Entity, ((T2nyeon w auto5) ∧ (Jaejikgigan w auto5 y))) ∨ ((Gongmuwonwiwon w y) ∧ (∃ auto6 : Entity, ((Jaeimgigan w auto6) ∧ (Jaejikgigan w auto6 y)))))
+    act := fun w (y, x) => ((∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 2 })) ∧ (Jaejikgigan w auto5 y))) ∨ ((Gongmuwonwiwon w y) ∧ (∃ auto6 : Entity, ((Jaeimgigan w auto6) ∧ (Jaejikgigan w auto6 y)))))
     exempt := fun w (y, x) => (Gongmuwonwiwon w y) }
 
 def A10.N1 : NormB (Entity) :=

@@ -43,6 +43,8 @@ opaque «직무집행» : World → Entity → Entity → Prop
 opaque «차감» : World → Entity → Entity → Prop
 opaque «피해자/1» : World → Entity → Prop
 
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+
 opaque «목적규정» : World → Entity → Prop
 
 opaque «국가책임» : World → Entity → Prop
@@ -131,8 +133,6 @@ opaque «이익얻음» : World → Entity → Entity → Prop
 
 opaque «이익상당금액» : World → Entity → Entity → Prop
 
-opaque «제2조제1항적용» : World → Entity → Prop
-
 opaque «중간이자» : World → Entity → Entity → Prop
 
 opaque «한꺼번에신청» : World → Entity → Prop
@@ -168,8 +168,6 @@ opaque «배상하다» : World → Entity → Entity → Prop
 opaque «구상하다» : World → Entity → Entity → Prop
 
 opaque «손해원인책임자» : World → Entity → Entity → Prop
-
-opaque «제1항적용» : World → Entity → Prop
 
 opaque «배상책임있음» : World → Entity → Prop
 
@@ -485,7 +483,7 @@ def A3_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 피해자 (x 는 범죄·불법행위 y 의 피해자)
     subject := fun w (x, a, k, c) => («피해자/1» w x)
     --| 조건: 손해 (x 는 손해), 이익얻음 (x 가 사건 a 로 이익을 얻음 (동시에 손해를 입은 경우의 이익)), 제2조제1항적용 (사건 e 에 제2조제1항이 적용되는 경우)
-    cond := fun w (x, a, k, c) => ((«손해» w a) ∧ («이익얻음» w x k) ∧ («제2조제1항적용» w a))
+    cond := fun w (x, a, k, c) => ((«손해» w a) ∧ («이익얻음» w x k) ∧ («□적용» (.ref "L001242.A2.P1") w a))
     --| 행위: 이익상당금액 (c 는 이익 k 에 상당하는 금액)
     act := fun w (x, a, k, c) => (∃ c : Entity, ((«이익상당금액» w c k) ∧ («차감» w c a))) }
 
@@ -533,7 +531,7 @@ def A5.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, e) => («국가배상책임자» w x)
     --| 조건: 제1항적용 (제1항이 적용되는 상황 x), 손해원인책임자 (y 는 손해의 원인에 대하여 책임을 질 자)
-    cond := fun w (x, y, e) => ((«제1항적용» w x) ∧ («손해원인책임자/1» w y))
+    cond := fun w (x, y, e) => ((«□적용» (.ref "L001242.A5.P1") w x) ∧ («손해원인책임자/1» w y))
     --| 행위: 구상하다 (사건 e 는 주체 x 가 원인책임자 y 에게 구상하는 행위)
     act := fun w (x, y, e) => (∃ e2 : Entity, ((«구상하다/3» w e2 x y) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y)) }
 
@@ -770,7 +768,7 @@ def A14.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 배상결정 (심의회가 배상을 인정하여 한 결정), 결정정본 (x 는 결정의 정본(決定正本)), 결정한날 (시각 t 가 결정 d 를 한 날), 신청인 (x 는 배상을 신청한 사람)
     cond := fun w (x, d, c, y, t) => ((«배상결정» w d) ∧ Sym.«행위자» w d x ∧ («결정정본» w c) ∧ Sym.«내용» w d c ∧ («결정한날» w t d) ∧ («신청인» w y))
     --| 행위: 송달됨 (사건 e 가 문서 c 를 상대 y 에게 송달하는 행위), 1주이내 (시각 a 가 기준 시각 b 로부터 1주일 이내)
-    act := fun w (x, d, c, y, t) => (∃ e a : Entity, ((«송달됨/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Sym.evaluative2 "1주일 이내에" "L001242.A14.P1" w a t) ∧ («시각» w a) ∧ («시점» w a e))) }
+    act := fun w (x, d, c, y, t) => (∃ e a : Entity, ((«송달됨/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ weeks := 1 }) w a t) ∧ («시각» w a) ∧ («시점» w a e))) }
 
 --| 국가배상법 · L001242.A15.P1 · 규범 N1 (obligation)
 --| '지체 없이'는 불확정 개념 timely로 취급

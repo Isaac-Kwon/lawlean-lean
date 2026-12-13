@@ -25,6 +25,8 @@ opaque Chonggwaljojeong1 : World → Entity → Prop
 opaque Hyeopjottareum1 : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
 
+opaque QBalhaeng : Quantity.Value → World → Entity → Prop
+
 opaque Gukga : World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
@@ -203,8 +205,6 @@ opaque Hangukeunhaeng : World → Entity → Prop
 
 opaque Biyongchungdangmokjeok : World → Entity → Entity → Prop
 
-opaque Je1hangbalhaeng : World → Entity → Prop
-
 opaque Jiwondanguseongganeung : World → Entity → Entity → Prop
 
 opaque Gukjemunhwahaengsajiwon : World → Entity → Prop
@@ -381,7 +381,7 @@ def A15.N2 : NormB (Entity × Entity) :=
   { src := "L015113.A15.P2"
     kind := .permission
     subject := fun w (x, m) => (Jojikwiwonhoe w x)
-    cond := fun w (x, m) => ((Ginyeomjuhwa w m) ∧ (Je1hangbalhaeng w m))
+    cond := fun w (x, m) => ((Ginyeomjuhwa w m) ∧ (QBalhaeng (.ref "L015113.A15.P1") w m))
     act := fun w (x, m) => (∃ e : Entity, ((Insu w e) ∧ Sym.Actor w e x ∧ Sym.Object w e m ∧ (Dokjeomjeok w e))) }
 
 def A16.N1 : NormB (Entity × Entity) :=

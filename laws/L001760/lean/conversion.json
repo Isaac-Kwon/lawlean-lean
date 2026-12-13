@@ -13,60 +13,68 @@
    "term": "<<100분의90>>"
   },
   {
-   "ident": "T12gaewolinae",
-   "term": "<<12개월이내>>"
-  },
-  {
    "ident": "T12deungbun",
    "term": "<<12등분>>"
-  },
-  {
-   "ident": "T1ildangjanghaejinpyeyeongeumaek",
-   "term": "<<1일당장해진폐연금액>>"
-  },
-  {
-   "ident": "T1ildangjigeupaekchagam",
-   "term": "<<1일당지급액차감>>"
-  },
-  {
-   "ident": "T1iljanghaeyeongeumaek",
-   "term": "<<1일장해연금액>>"
-  },
-  {
-   "ident": "T1ilhyueopjigeupaeksanjeong",
-   "term": "<<1일휴업지급액산정>>"
   },
   {
    "ident": "T1hoebujeongsugeupaek2eokisang",
    "term": "<<1회부정수급액2억이상>>"
   },
   {
-   "ident": "T3ilinae",
-   "term": "<<3일이내>>"
+   "ident": "QGyeonggwa",
+   "term": "<<□경과>>"
   },
   {
-   "ident": "T5nyeongyeonggwa",
-   "term": "<<5년경과>>"
+   "ident": "QDangjigeupaekchagam",
+   "term": "<<□당지급액차감>>"
   },
   {
-   "ident": "T5ilinae",
-   "term": "<<5일이내>>"
+   "ident": "QDodal",
+   "term": "<<□도달>>"
   },
   {
-   "ident": "T61sedodal",
-   "term": "<<61세도달>>"
+   "ident": "QDodalhu",
+   "term": "<<□도달후>>"
   },
   {
-   "ident": "T61sedodalhu",
-   "term": "<<61세도달후>>"
+   "ident": "QSayu",
+   "term": "<<□사유>>"
   },
   {
-   "ident": "T61seisang",
-   "term": "<<61세이상>>"
+   "ident": "QSanjeonghyueopgeupyeo",
+   "term": "<<□산정휴업급여>>"
   },
   {
-   "ident": "T61seihu",
-   "term": "<<61세이후>>"
+   "ident": "QEttareunsuryeong",
+   "term": "<<□에따른수령>>"
+  },
+  {
+   "ident": "QYogeon",
+   "term": "<<□요건>>"
+  },
+  {
+   "ident": "QIhu",
+   "term": "<<□이후>>"
+  },
+  {
+   "ident": "QIhu11",
+   "term": "<<□이후/1.1>>"
+  },
+  {
+   "ident": "QJanghaeyeongeumaek",
+   "term": "<<□장해연금액>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QHudan",
+   "term": "<<□후단>>"
+  },
+  {
+   "ident": "QHyueopjigeupaeksanjeong",
+   "term": "<<□휴업지급액산정>>"
   },
   {
    "ident": "Gajok",
@@ -267,10 +275,6 @@
   {
    "ident": "Gonggonggigwanbeopgyeolgyeok",
    "term": "<<공공기관법결격>>"
-  },
-  {
-   "ident": "Gonggonggigwanbeopje26jo",
-   "term": "<<공공기관법제26조>>"
   },
   {
    "ident": "Gonggwageum",
@@ -957,10 +961,6 @@
    "term": "<<따름/1>>"
   },
   {
-   "ident": "Maenyeon1hoeisang",
-   "term": "<<매년1회이상>>"
-  },
-  {
    "ident": "Myeonje",
    "term": "<<면제>>"
   },
@@ -1449,8 +1449,8 @@
    "term": "<<부정수급자>>"
   },
   {
-   "ident": "Bujeongsugeuphoetsu2hoeisang",
-   "term": "<<부정수급횟수2회이상>>"
+   "ident": "BujeongsugeuphoetsuQ",
+   "term": "<<부정수급횟수□>>"
   },
   {
    "ident": "Bujeongjigeupboheomgeupyeo",
@@ -2633,8 +2633,8 @@
    "term": "<<요양비/1>>"
   },
   {
-   "ident": "Yoyangsijakhu2nyeongyeonggwa",
-   "term": "<<요양시작후2년경과>>"
+   "ident": "YoyangsijakhuQGyeonggwa",
+   "term": "<<요양시작후□경과>>"
   },
   {
    "ident": "Yoyangsincheong",
@@ -2873,8 +2873,8 @@
    "term": "<<의학적소견/1>>"
   },
   {
-   "ident": "Inae90il",
-   "term": "<<이내90일>>"
+   "ident": "InaeQ",
+   "term": "<<이내□>>"
   },
   {
    "ident": "Ibeopboheomgeupyeo",
@@ -3209,8 +3209,8 @@
    "term": "<<장해보상연금>>"
   },
   {
-   "ident": "Janghaebosangyeongeum1ilaek",
-   "term": "<<장해보상연금1일액>>"
+   "ident": "JanghaebosangyeongeumQAek",
+   "term": "<<장해보상연금□액>>"
   },
   {
    "ident": "Janghaebosangyeongeumnomujegongjajaeyoyang",
@@ -3377,12 +3377,8 @@
    "term": "<<재요양수령>>"
   },
   {
-   "ident": "Jaeyoyangsijakhu2nyeongyeonggwa",
-   "term": "<<재요양시작후2년경과>>"
-  },
-  {
-   "ident": "Jaeyoyangsijakhu2nyeongyeonggwa1",
-   "term": "<<재요양시작후2년경과/1>>"
+   "ident": "JaeyoyangsijakhuQGyeonggwa",
+   "term": "<<재요양시작후□경과>>"
   },
   {
    "ident": "Jaeyoyangyogeonjeolcha",
@@ -3629,48 +3625,12 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je1hangyogeon",
-   "term": "<<제1항요건>>"
-  },
-  {
-   "ident": "Je2jojeokyongjeoe",
-   "term": "<<제2조적용제외>>"
-  },
-  {
    "ident": "Je3jahaengwi",
    "term": "<<제3자행위>>"
   },
   {
-   "ident": "Je3hosayu",
-   "term": "<<제3호사유>>"
-  },
-  {
-   "ident": "Je4hosayu",
-   "term": "<<제4호사유>>"
-  },
-  {
-   "ident": "Je52josanjeonghyueopgeupyeo",
-   "term": "<<제52조산정휴업급여>>"
-  },
-  {
-   "ident": "Je54jojeokyong",
-   "term": "<<제54조적용>>"
-  },
-  {
    "ident": "Je5ui2hosaeop",
    "term": "<<제5의2호사업>>"
-  },
-  {
-   "ident": "Je67jojeokyong",
-   "term": "<<제67조적용>>"
-  },
-  {
-   "ident": "Je91joui4je2hanghudan",
-   "term": "<<제91조의4제2항후단>>"
-  },
-  {
-   "ident": "Je91joui6ettareunsuryeong",
-   "term": "<<제91조의6에따른수령>>"
   },
   {
    "ident": "Jegong",
@@ -3679,6 +3639,10 @@
   {
    "ident": "Jegi",
    "term": "<<제기>>"
+  },
+  {
+   "ident": "JegigihanQ",
+   "term": "<<제기기한□>>"
   },
   {
    "ident": "Jeoesayu",
@@ -3753,6 +3717,10 @@
    "term": "<<종결요양대상업무상질병>>"
   },
   {
+   "ident": "JonggyeolhuQ",
+   "term": "<<종결후□>>"
+  },
+  {
    "ident": "Jongryumitjehanbeomwi",
    "term": "<<종류및제한범위>>"
   },
@@ -3793,8 +3761,8 @@
    "term": "<<준용/1>>"
   },
   {
-   "ident": "Junyong105jo",
-   "term": "<<준용105조>>"
+   "ident": "JunyongQ",
+   "term": "<<준용□>>"
   },
   {
    "ident": "Junyonggyujeong",
@@ -4593,16 +4561,12 @@
    "term": "<<최저보상기준금액>>"
   },
   {
-   "ident": "Choejeoimgeum70bunui100",
-   "term": "<<최저임금70분의100>>"
+   "ident": "ChoejeoimgeumQ",
+   "term": "<<최저임금□>>"
   },
   {
-   "ident": "Choejeoimgeum70bunui1001",
-   "term": "<<최저임금70분의100/1>>"
-  },
-  {
-   "ident": "Choejeoimgeum70bunui100bodajeokeum",
-   "term": "<<최저임금70분의100보다적음>>"
+   "ident": "ChoejeoimgeumQBodajeokeum",
+   "term": "<<최저임금□보다적음>>"
   },
   {
    "ident": "Choejeoimgeummidal",
@@ -5037,8 +5001,8 @@
    "term": "<<해지>>"
   },
   {
-   "ident": "Haengbangbulmyeong3gaewolisang",
-   "term": "<<행방불명3개월이상>>"
+   "ident": "HaengbangbulmyeongQ",
+   "term": "<<행방불명□>>"
   },
   {
    "ident": "Haengbangbulmyeongdeungsayu",
@@ -5169,8 +5133,8 @@
    "term": "<<후순위>>"
   },
   {
-   "ident": "Hunryeongigan12gaewolinae",
-   "term": "<<훈련기간12개월이내>>"
+   "ident": "HunryeongiganQ",
+   "term": "<<훈련기간□>>"
   },
   {
    "ident": "Hunryeondaesangja",
@@ -5185,8 +5149,8 @@
    "term": "<<휴업급여>>"
   },
   {
-   "ident": "Hyueopgeupyeo1iljigeupaek",
-   "term": "<<휴업급여1일지급액>>"
+   "ident": "HyueopgeupyeoQJigeupaek",
+   "term": "<<휴업급여□지급액>>"
   },
   {
    "ident": "Hyueopgeupyeodaeche",

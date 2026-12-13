@@ -86,7 +86,6 @@ opaque «저탄소철강협력모델선정» : World → Entity → Prop
 opaque «전문인력양성지원/1» : World → Entity → Prop
 opaque «점검/1» : World → Entity → Prop
 opaque «정책수립추진/1» : World → Entity → Prop
-opaque «제14조지원/1» : World → Entity → Prop
 opaque «제도개선요청/1» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -127,6 +126,11 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «협조요청받은자» : World → Entity → Prop
 opaque «홍보/1» : World → Entity → Prop
+
+opaque «□내지□해당» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□지원» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «지정취소후□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -337,8 +341,6 @@ opaque «협력추진» : World → Entity → Entity → Prop
 
 opaque «개방운영구매계획이행» : World → Entity → Entity → Prop
 
-opaque «제14조지원» : World → Entity → Entity → Prop
-
 opaque «대통령령사항» : World → Entity → Prop
 def «대통령령사항».delegated : Delegated Unit :=
   { src := "L014990.A13.P3", instrument := "대통령령", what := "지원 내용과 절차, 개방·운영 계획, 구매의향 등 사항" }
@@ -479,15 +481,9 @@ opaque «공고방법» : World → Entity → Prop
 def «공고방법».delegated : Delegated Unit :=
   { src := "L014990.A18.P2", instrument := "대통령령", what := "공고 방법" }
 
-opaque «제1호해당» : World → Entity → Prop
-
-opaque «제2호내지제4호해당» : World → Entity → Prop
-
 opaque «인증기관지정» : World → Entity → Prop
 
 opaque «인증기관지정신청» : World → Entity → Entity → Prop
-
-opaque «지정취소후2년경과» : World → Entity → Prop
 
 opaque «경비지원» : World → Entity → Entity → Prop
 
@@ -1655,7 +1651,7 @@ def A13.N2 : NormB (Entity × Entity) :=
     --| 조건: 수요기업 (x 는 철강산업 분야의 수요기업), 개방운영구매계획이행 (x 는 y 설비의 개방·운영 계획, 구매의향 등 대통령령 사항을 이행한 수요기업), 대통령령사항
     cond := fun w (x, i) => (∃ y : Entity, ((«수요기업» w y) ∧ («개방운영구매계획이행» w y i) ∧ («대통령령사항» w i)))
     --| 행위: 제14조지원 (사건 e 는 제14조제2항에 따른 지원)
-    act := fun w (x, i) => (∃ y : Entity, (∃ e : Entity, ((«제14조지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))) }
+    act := fun w (x, i) => (∃ y : Entity, (∃ e : Entity, ((«□지원» (.ref "L014990.A14") w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))) }
 
 --| 철강산업 경쟁력 강화 및 탄소중립 전환을 위한 특별법 · L014990.A14.P1 · 규범 N1 (permission)
 --| 제1항 각 호는 사업 내용 목록(시설 구축, 지원, 기술료 감면 등)을 포함; 세부는 act 의 구성으로 간주
@@ -1794,11 +1790,11 @@ def A18.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, i, c) => («통상부장관» w x)
     --| 조건: 생산자수입자 (x 는 저탄소철강의 생산자 또는 수입자), 제1호해당 (사업자 x 가 제1항 제1호(부정인증)에 해당함), 인증기준적합 (사업자 x 가 인증 c 의 인증기준에 적합함), 업무개시 (사업자 x 가 인증 c 를 받은 날부터 1년 이내에 저탄소철강 생산ㆍ수입 업무를 시작함), 점검거부 (사업자 x 가 점검 c 를 거부·방해 또는 기피함), 제2호내지제4호해당 (사업자 x 가 제2호부터 제4호까지 중 하나에 해당함), 개선명령이행 (사업자 x 가 개선명령 c 를 이행함)
-    cond := fun w (x, i, c) => ((«생산자수입자» w i) ∧ ((«제1호해당» w i) ∨ («인증기준적합» w i c) ∨ («업무개시» w i c) ∨ («점검거부» w i c) ∨ ((«제2호내지제4호해당» w i) ∧ («개선명령이행» w i c))))
+    cond := fun w (x, i, c) => ((«생산자수입자» w i) ∧ ((«□해당» (.ref "L014990.A18.P1.I1") w i) ∨ («인증기준적합» w i c) ∨ («업무개시» w i c) ∨ («점검거부» w i c) ∨ ((«□내지□해당» (.ref "L014990.A18.P1.I2") (.ref "L014990.A18.P1.I4") w i) ∧ («개선명령이행» w i c))))
     --| 행위: 인증취소 (c 는 제18조제1항에 따른 저탄소철강 인증의 취소 처분), 상당기간 (사용금지명령·개선명령 이행을 위해 정하는 상당한 기간), 사용금지명령 (인증표시 사용금지명령 c 를 사업자 x 에게 함), 개선명령 (인증표시 개선명령 c 를 사업자 x 에게 함)
     act := fun w (x, i, c) => ((«인증취소» w c i) ∨ ((Sym.evaluative2 "상당한 기간" "L014990.A18.P1" w c i) ∧ ((«사용금지명령» w c i) ∨ («개선명령» w c i))))
     --| 면제: 제1호해당 (사업자 x 가 제1항 제1호(부정인증)에 해당함), 인증취소 (c 는 제18조제1항에 따른 저탄소철강 인증의 취소 처분)
-    exempt := fun w (x, i, c) => ((«제1호해당» w i) ∧ ¬ («인증취소» w c i)) }
+    exempt := fun w (x, i, c) => ((«□해당» (.ref "L014990.A18.P1.I1") w i) ∧ ¬ («인증취소» w c i)) }
 
 --| 철강산업 경쟁력 강화 및 탄소중립 전환을 위한 특별법 · L014990.A18.P2 · 규범 N2 (obligation)
 def A18.N2 : NormB (Entity × Entity) :=
@@ -1846,7 +1842,7 @@ def A19.N2 : NormB (Entity × Entity) :=
     --| 행위: 인증기관지정신청 (x 가 사건 e 로 인증기관 지정을 신청함)
     act := fun w (y, x) => (∃ e : Entity, ((«인증기관지정신청/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e x))
     --| 면제: 지정취소후2년경과 (x 의 인증기관 지정이 취소된 후 2년이 지나지 아니함)
-    exempt := fun w (y, x) => («지정취소후2년경과» w y) }
+    exempt := fun w (y, x) => («지정취소후□경과» (.period { years := 2 }) w y) }
 
 --| 철강산업 경쟁력 강화 및 탄소중립 전환을 위한 특별법 · L014990.A19.P3 · 규범 N3 (power)
 --| 예산의 범위에서 지원
@@ -2448,7 +2444,8 @@ def A45.I1 : SanctionB :=
     --| 부과 요건: 저탄소철강인증받음 (x 가 사건 e 에서 제17조제1항 저탄소철강 인증을 받음), 부정수단 (e 가 거짓이나 그 밖의 부정한 방법에 의함)
     trigger := fun w x => (∃ e : Entity, ((«저탄소철강인증받음» w x e) ∧ («부정수단» w e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 철강산업 경쟁력 강화 및 탄소중립 전환을 위한 특별법 · L014990.A45.I2 · 징역 (필수, 법원)
 def A45.I2 : SanctionB :=
@@ -2458,7 +2455,8 @@ def A45.I2 : SanctionB :=
     --| 부과 요건: 점검거부방해기피 (x 가 사건 e 에서 제18조제3항 점검을 거부·방해 또는 기피함)
     trigger := fun w x => (∃ e : Entity, («점검거부방해기피» w x e))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 철강산업 경쟁력 강화 및 탄소중립 전환을 위한 특별법 · L014990.A45.I3 · 징역 (필수, 법원)
 def A45.I3 : SanctionB :=
@@ -2468,7 +2466,8 @@ def A45.I3 : SanctionB :=
     --| 부과 요건: 인증기관지정받음 (x 가 사건 e 에서 제19조제1항 인증기관 지정을 받음), 부정수단 (e 가 거짓이나 그 밖의 부정한 방법에 의함)
     trigger := fun w x => (∃ e : Entity, ((«인증기관지정받음» w x e) ∧ («부정수단» w e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 철강산업 경쟁력 강화 및 탄소중립 전환을 위한 특별법 · L014990.A45.I4 · 징역 (필수, 법원)
 def A45.I4 : SanctionB :=
@@ -2478,7 +2477,8 @@ def A45.I4 : SanctionB :=
     --| 부과 요건: 인증기관미지정인증 (x 가 인증기관으로 지정받지 않고 저탄소철강 인증을 함)
     trigger := fun w x => (∃ e : Entity, («인증기관미지정인증» w x e))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 철강산업 경쟁력 강화 및 탄소중립 전환을 위한 특별법 · L014990 · 간주 «인가»
 def A38.P1 : Deeming :=

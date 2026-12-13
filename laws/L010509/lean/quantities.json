@@ -1,0 +1,45 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_denotes": 1,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "10월",
+   "owner": "def:효의달",
+   "reason": "digits not understood: '10'",
+   "src": "L010509.A9",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A4.N1",
+   "src": "L010509.A4.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "10월",
+   "owner": "A9.N1",
+   "reason": "digits not understood: '10'",
+   "src": "L010509.A9",
+   "status": "unparsed"
+  }
+ ]
+}

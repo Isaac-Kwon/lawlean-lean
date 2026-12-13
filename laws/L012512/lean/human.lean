@@ -31,6 +31,10 @@ opaque «체계적관리편의제고목적» : World → Entity → Prop
 opaque «추진» : World → Entity → Entity → Prop
 opaque «포장» : World → Entity → Prop
 
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□사업추진시» : Quantity.Value → World → Entity → Entity → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «철도물류산업육성» : World → Entity → Prop
@@ -93,8 +97,6 @@ opaque «계획포함항목» : World → Entity → Entity → Prop
 
 opaque «철도물류계획항목» : World → Entity → Prop
 
-opaque «주기5년» : World → Entity → Entity → Prop
-
 opaque «시행» : World → Entity → Entity → Prop
 
 opaque «중장기목표» : World → Entity → Prop
@@ -138,8 +140,6 @@ opaque «기간» : World → Entity → Prop
 opaque «다른계획» : World → Entity → Prop
 
 opaque «철도물류시설확보노력» : World → Entity → Prop
-
-opaque «제5조사항» : World → Entity → Prop
 
 opaque «시책» : World → Entity → Entity → Prop
 
@@ -265,8 +265,6 @@ opaque «철도물류사업자» : World → Entity → Prop
 
 opaque «필요비용지원» : World → Entity → Entity → Prop
 
-opaque «제2항사업추진시» : World → Entity → Entity → Entity → Prop
-
 opaque «국토교통부령사업» : World → Entity → Prop
 def «국토교통부령사업».delegated : Delegated Unit :=
   { src := "L012512.A15.P2.I5", instrument := "국토교통부령", what := "정보화를 촉진하기 위한 그 밖의 사업" }
@@ -294,8 +292,6 @@ opaque «보조가능» : World → Entity → Entity → Prop
 opaque «사업대상» : World → Entity → Entity → Prop
 
 opaque «부담금감면가능» : World → Entity → Entity → Prop
-
-opaque «제1항제1호사업» : World → Entity → Prop
 
 opaque «부담금» : World → Entity → Prop
 
@@ -344,8 +340,6 @@ opaque «과태료부과» : World → Entity → Entity → Prop
 opaque «과태료기준» : World → Entity → Prop
 def «과태료기준».delegated : Delegated Unit :=
   { src := "L012512.A21", instrument := "대통령령", what := "과태료 부과 기준" }
-
-opaque «1천만원이하» : World → Entity → Prop
 
 --| 철도물류산업의 육성 및 지원에 관한 법률 · L012512.A2.I1 · 정의 «철도물류»
 def «철도물류» : World → Entity → Prop :=
@@ -447,7 +441,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, p) => ((«철도물류경쟁력향상목적» w x) ∧ («철도물류산업활성화목적» w x))
     --| 행위: 육성계획수립 (x 가 기간 e 에 철도물류산업 육성계획을 수립하는 사건), 철도물류계획 (철도물류산업 육성계획(철도물류계획)), 주기5년 (수립 주기가 5년 단위임)
-    act := fun w (x, p) => (∃ e : Entity, ((«육성계획수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («철도물류계획» w p) ∧ («주기5년» w e p))) }
+    act := fun w (x, p) => (∃ e : Entity, ((«육성계획수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («철도물류계획» w p) ∧ (Quantity.span .le ({ years := 5 }) w e p))) }
 
 --| 철도물류산업의 육성 및 지원에 관한 법률 · L012512.A5.P2.I1 · 규범 N2 (obligation)
 --| 목록 항목 ①
@@ -639,7 +633,7 @@ def A8.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, c, i) => («국토교통부장관» w x)
     --| 조건: 철도물류계획 (철도물류산업 육성계획(철도물류계획)), 제5조사항 (x 는 제5조제2항제4호에 따른 철도물류시설 투자 및 재원 확보 사항)
-    cond := fun w (x, c, i) => ((«철도물류계획» w i) ∧ («제5조사항» w i))
+    cond := fun w (x, c, i) => ((«철도물류계획» w i) ∧ («□사항» (.ref "L012512.A5") w i))
     --| 행위: 마련 (사건 e 에서 x 가 대상 기준을 마련한다), 시책 (c 는 개체 i 에 대한 시책 (마련·추진 대상))
     act := fun w (x, c, i) => (∃ e : Entity, ((«마련/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («시책» w c i) ∧ («추진» w e c))) }
 
@@ -820,7 +814,7 @@ def A15.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y, i) => («국토교통부장관» w x)
     --| 조건: 철도물류사업자 (철도물류사업을 영위하는 자), 제2항사업추진시 (철도물류사업자 y 가 사업 i 를 추진하는 때 (arity 3: 국토교통부장관 x, 사업자 y, 사업 i))
-    cond := fun w (x, y, i) => ((«철도물류사업자» w y) ∧ («제2항사업추진시» w x y i))
+    cond := fun w (x, y, i) => ((«철도물류사업자» w y) ∧ («□사업추진시» (.ref "L012512.A15.P2") w x y i))
     --| 행위: 필요비용지원 (x 가 사업 i 에 드는 비용 일부 또는 전부를 지원함 (arity 2: 행위자, 사업))
     act := fun w (x, y, i) => («필요비용지원» w x i) }
 
@@ -870,7 +864,7 @@ def A17.N2 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, i) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 철도물류사업자 (철도물류사업을 영위하는 자), 제1항제1호사업 (i 는 제1항제1호 또는 제2호에 해당하는 사업), 철도물류사업 (x 는 화주의 수요에 따라 유상으로 물류활동을 수행하는 철도물류사업(운송·시설운영·서비스업))
-    cond := fun w (x, i) => (∃ y : Entity, ((«철도물류사업자» w y) ∧ («제1항제1호사업» w i) ∧ («철도물류사업/2» w y i)))
+    cond := fun w (x, i) => (∃ y : Entity, ((«철도물류사업자» w y) ∧ («□사업» (.ref "L012512.A17.P1.I1") w i) ∧ («철도물류사업/2» w y i)))
     --| 행위: 부담금감면가능 (x 는 개체 i(부담금)를 감면할 수 있는 상태)
     act := fun w (x, i) => («부담금감면가능» w x i) }
 
@@ -951,6 +945,7 @@ def A21 : SanctionB :=
     --| 부과 요건: 부정방법지정 (x 가 거짓이나 부정한 방법으로 y 를 국제철도화물운송사업자로 지정받음)
     trigger := fun w x => (∃ e : Entity, ((«부정방법지정» w e x) ∧ («국제철도화물운송사업자» w x) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => ((«과태료기준» w x) → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 end Lawlean.Sym.L012512

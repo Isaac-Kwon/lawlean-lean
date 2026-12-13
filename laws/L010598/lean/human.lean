@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010598
 open Lawlean Lawlean.Sym
 
-opaque «14일» : World → Entity → Prop
 opaque «개선명령/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «건강상위해요인» : World → Entity → Prop
 opaque «게시/1» : World → Entity → Prop
@@ -70,8 +69,6 @@ opaque «자료요청을받은자» : World → Entity → Prop
 opaque «자료제출» : World → Entity → Entity → Prop
 opaque «장» : World → Entity → Entity → Prop
 opaque «전문인력선발/1» : World → Entity → Prop
-opaque «제1항제6호사항» : World → Entity → Prop
-opaque «제1항제8호사항» : World → Entity → Prop
 opaque «준농어촌» : World → Entity → Prop
 opaque «준수» : World → Entity → Entity → Prop
 opaque «지방자치단체의» : World → Entity → Prop
@@ -99,6 +96,10 @@ opaque «폐업신고/1» : World → Entity → Prop
 opaque «포함/3» : World → Entity → Entity → Entity → Prop
 opaque «표시위반/1» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
+
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «등록후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «폐업후□경과» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «교류촉진» : World → Entity → Prop
 
@@ -1341,7 +1342,7 @@ def A11_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신청 (x 는 법원에 대한 신청)
     cond := fun w (x, e, a) => ((«신청» w e) ∧ («등록또는변경등록신청» w e))
     --| 행위: 신청인통지 (사건 e 는 등록 여부를 신청인에게 통지하는 행위)
-    act := fun w (x, e, a) => (∃ f : Entity, ((«신청인통지» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto4 : Entity, ((«14일» w auto4) ∧ («기한내» w f e auto4))))) }
+    act := fun w (x, e, a) => (∃ f : Entity, ((«신청인통지» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { days := 14 })) ∧ («기한내» w f e auto4))))) }
 
 --| 도시와 농어촌 간의 교류촉진에 관한 법률 · L010598.A11_2.P4 · 규범 N5 (obligation)
 def A11_2.N5 : NormB (Entity × Entity) :=
@@ -1429,7 +1430,7 @@ def A11_5.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, p, e, f) => («누구든지» w x)
     --| 조건: 사업장 (x 는 농어촌민박사업의 사업장), 등록사업장 (사업장 p 는 x 가 제11조의2제1항에 따라 등록한 농어촌민박사업장), 폐업 (x 가 농어촌민박사업을 폐업하려는 상태), 등록후6개월이내 (6개월 이내에), 폐업후1년경과 (폐업일부터 1년이 지나지 아니한)
-    cond := fun w (x, p, e, f) => ((«사업장» w p) ∧ («등록사업장» w p x) ∧ («폐업/2» w f p) ∧ (Sym.evaluative2 "6개월 이내에" "L010598.A11_5" w f p) ∧ (Sym.evaluative2 "폐업일부터 1년이 지나지 아니한" "L010598.A11_5" w f p))
+    cond := fun w (x, p, e, f) => ((«사업장» w p) ∧ («등록사업장» w p x) ∧ («폐업/2» w f p) ∧ («등록후□» (.bound .le (.period { months := 6 })) w f p) ∧ («폐업후□경과» (.period { years := 1 }) w f p))
     --| 행위: 등록 (사건 e 는 x 가 사업장 y 에 대해 등록하는 행위)
     act := fun w (x, p, e, f) => (∃ e : Entity, ((«등록» w e p) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ Sym.«내용» w e p)) }
 
@@ -1538,7 +1539,7 @@ def A11_6.N9 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: -
-    act := fun w x => (∃ auto8 : Entity, ((«제1항제6호사항» w auto8) ∧ («준수» w x auto8))) }
+    act := fun w x => (∃ auto8 : Entity, ((«□사항» (.ref "L010598.A11_6.P1.I6") w auto8) ∧ («준수» w x auto8))) }
 
 --| 도시와 농어촌 간의 교류촉진에 관한 법률 · L010598.A11_6.P3 · 규범 N10 (obligation)
 --| 제1항제8호 가목 경우 면제
@@ -1550,7 +1551,7 @@ def A11_6.N10 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통신판매중개의뢰받음 (x 가 y 로부터 통신판매중개를 의뢰받음)
     cond := fun w (x, y, e) => («통신판매중개의뢰받음» w x y)
     --| 행위: -
-    act := fun w (x, y, e) => (∃ auto9 : Entity, ((«제1항제8호사항» w auto9) ∧ («준수» w x auto9)))
+    act := fun w (x, y, e) => (∃ auto9 : Entity, ((«□사항» (.ref "L010598.A11_6.P1.I8") w auto9) ∧ («준수» w x auto9)))
     --| 면제: 표시준수예외 (x 는 제1항제8호 가목의 경우)
     exempt := fun w (x, y, e) => (∃ c : Entity, («표시준수예외» w c))
     --| 대체 이행: -

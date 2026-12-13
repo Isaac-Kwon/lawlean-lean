@@ -24,6 +24,8 @@ opaque «징계요청/1» : World → Entity → Prop
 opaque «청원자/2» : World → Entity → Entity → Prop
 opaque «혐의자진술기회/1» : World → Entity → Prop
 
+opaque «나이□도달» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «청원산림보호직원배치» : World → Entity → Entity → Prop
@@ -143,8 +145,6 @@ opaque «배치폐지» : World → Entity → Entity → Prop
 opaque «배치중지» : World → Entity → Entity → Prop
 
 opaque «배치인원감축과원» : World → Entity → Entity → Prop
-
-opaque «나이60세도달» : World → Entity → Prop
 
 opaque «산림» : World → Entity → Prop
 
@@ -316,7 +316,7 @@ def A7.N1 : NormB (Entity) :=
     --| 주체: 산림보호직원 (배치 대상 직원)
     subject := fun w x => («산림보호직원» w x)
     --| 조건: 결격사유 (국가공무원법 제33조 각 호의 어느 하나에 해당하는 사람), 산림 (x 는 산림 (배치 대상이 되는 산림)), 배치폐지 (산림 i 에 대한 산림보호직원 배치가 폐지되었다), 나이60세도달 (x 의 나이가 60세가 되었다)
-    cond := fun w x => ((OT.evaluative "국가공무원법 제33조 각 호의 어느 하나에 해당하는 사람" "L000394.A5.P2" w x) ∨ (∃ i : Entity, ((«산림» w i) ∧ («배치폐지» w i x))) ∨ («나이60세도달» w x))
+    cond := fun w x => ((OT.evaluative "국가공무원법 제33조 각 호의 어느 하나에 해당하는 사람" "L000394.A5.P2" w x) ∨ (∃ i : Entity, ((«산림» w i) ∧ («배치폐지» w i x))) ∨ («나이□도달» (.age 60) w x))
     --| 행위: 당연퇴직 (x 는 산림보호직원 자격에서 당연히 퇴직한다)
     act := fun w x => («당연퇴직» w x) }
 

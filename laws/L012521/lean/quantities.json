@@ -1,0 +1,133 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "index": 1,
+  "ref_unresolved": 1,
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A14.N1",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L012521.A14",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조위반",
+   "owner": "def:보험사기죄",
+   "src": "L012521.A8",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012521.A8"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조위반",
+   "owner": "A9.N1",
+   "src": "L012521.A9",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012521.A8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "미수범8",
+   "owner": "A10.N1",
+   "src": "L012521.A10",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11조위반처벌",
+   "owner": "A16.N1",
+   "src": "L012521.A16",
+   "status": "typed",
+   "stem": "□위반처벌",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012521.A11"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11조위반처벌",
+   "owner": "A16.N1",
+   "src": "L012521.A16",
+   "status": "typed",
+   "stem": "□위반처벌",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012521.A11"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "특경법14조준용",
+   "owner": "A16.N1",
+   "ref": {
+    "art": 14,
+    "law_unresolved": true
+   },
+   "src": "L012521.A16",
+   "status": "ref_unresolved"
+  }
+ ]
+}

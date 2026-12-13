@@ -149,6 +149,8 @@ opaque Haedang : World → Entity → Entity → Prop
 opaque Heogadeungbatda1 : World → Entity → Prop
 opaque Hoesingigan : World → Entity → Prop
 
+opaque ManryoQJeon : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Jawoniyong : World → Entity → Entity → Prop
 
 opaque Pyegimulbalsaengeokje : World → Entity → Prop
@@ -1912,7 +1914,7 @@ def A33.N4 : NormB (Entity × Entity × Entity) :=
     subject := fun w (z, e, c) => (Gwangyegigwanjang w z)
     cond := fun w (z, e, c) => (OT.evaluative "제1항에 따른 신청이 있는 경우" "L012567.A33.P3" w c)
     act := fun w (z, e, c) => (∃ a : Entity, (∃ e : Entity, ((Hoesin w e z c) ∧ Sym.Actor w e z ∧ (∃ auto24 : Entity, ((Janggwan w auto24) ∧ Sym.Recipient w e auto24)) ∧ (Sym.timely "30일 이내" "L012567.A33.P3" w a e))))
-    exempt := fun w (z, e, c) => (∃ a : Entity, ((Jaryobowanyogu w z c) ∧ (Sym.timely "90일 이내" "L012567.A33.P4" w a e))) }
+    exempt := fun w (z, e, c) => (∃ a : Entity, ((Jaryobowanyogu w z c) ∧ (Quantity.span .le ({ days := 90 }) w a e))) }
 
 def A33.N5 : NormB (Entity × Entity) :=
   { src := "L012567.A33.P4"
@@ -1996,7 +1998,7 @@ def A33.N16 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y, e) => (Ja w x)
     cond := fun w (x, y, e) => True
-    act := fun w (x, y, e) => (∃ a : Entity, (∃ e : Entity, ((Yeonjangsincheong w e x y) ∧ Sym.Actor w e x ∧ (∃ auto26 : Entity, ((Janggwan w auto26) ∧ Sym.Recipient w e auto26)) ∧ (Sym.timely "유효기간 만료 2개월 전" "L012567.A33.P10" w a e)))) }
+    act := fun w (x, y, e) => (∃ a : Entity, (∃ e : Entity, ((Yeonjangsincheong w e x y) ∧ Sym.Actor w e x ∧ (∃ auto26 : Entity, ((Janggwan w auto26) ∧ Sym.Recipient w e auto26)) ∧ (ManryoQJeon (.period { months := 2 }) w a e)))) }
 
 def A33.N17 : NormB (Entity × Entity) :=
   { src := "L012567.A33.P11"

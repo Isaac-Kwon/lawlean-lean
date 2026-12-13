@@ -84,6 +84,9 @@ opaque «협조» : World → Entity → Prop
 opaque «환경보전계획» : World → Entity → Prop
 opaque «환매/3» : World → Entity → Entity → Entity → Prop
 
+opaque «공람기간□» : Quantity.Value → World → Entity → Prop
+opaque «지정후□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «살기좋은농어촌마을» : World → Entity → Prop
@@ -214,11 +217,7 @@ opaque «정비구역해제요청» : World → Entity → Entity → Prop
 
 opaque «사업미개시» : World → Entity → Entity → Prop
 
-opaque «지정후3년» : World → Entity → Prop
-
 opaque «동의해제요청» : World → Entity → Entity → Prop
-
-opaque «공람기간30일이상» : World → Entity → Prop
 
 opaque «사전» : World → Entity → Entity → Prop
 
@@ -1110,7 +1109,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장·군수·구청장)
     subject := fun w (x, k) => («시장군수구청장» w x)
     --| 조건: 정비구역 (x 는 농어촌마을 정비를 위하여 제6조에 따라 지정·고시된 구역), 지정후3년 (기간 t 는 정비구역 지정일로부터 3년이다), 사업미개시 (정비구역 k 에 대해 기간 t 안에 사업시행자가 정비사업을 시작하지 않음), 토지등소유자 (정비구역 소재 토지·건축물의 소유자 또는 지상권자), 동의해제요청 (토지등소유자 y 가 정비구역 k 의 해제를 요청함 (3분의 2 이상 집단))
-    cond := fun w (x, k) => ((«정비구역» w k) ∧ ((∃ t : Entity, ((«지정후3년» w t) ∧ («사업미개시» w k t))) ∨ (∃ y : Entity, ((«토지등소유자» w y) ∧ («동의해제요청» w y k)))))
+    cond := fun w (x, k) => ((«정비구역» w k) ∧ ((∃ t : Entity, ((«지정후□» (.period { years := 3 }) w t) ∧ («사업미개시» w k t))) ∨ (∃ y : Entity, ((«토지등소유자» w y) ∧ («동의해제요청» w y k)))))
     --| 행위: 정비구역해제요청 (사건 e 는 정비구역 k 의 해제 요청이다), 시도지사 (x 는 광역시장·특별자치시장·도지사·특별자치도지사)
     act := fun w (x, k) => (∃ e : Entity, ((«정비구역해제요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ b : Entity, ((«시도지사» w b) ∧ Sym.«상대방» w e b)))) }
 
@@ -1124,7 +1123,7 @@ def A9.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 정비구역 (x 는 농어촌마을 정비를 위하여 제6조에 따라 지정·고시된 구역), 정비구역해제요청 (사건 e 는 정비구역 k 의 해제 요청이다)
     cond := fun w (x, k, e0, c) => ((«정비구역» w k) ∧ («정비구역해제요청/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 k)
     --| 행위: 공람 (사건 e 로 x 가 주민에게 30일 이상 공람시킴), 사전 (사건 a 가 사건 e 보다 앞선다), 공람기간30일이상 (공람 기간이 30일 이상이다), 주민 (x 는 정비구역 주민)
-    act := fun w (x, k, e0, c) => (∃ e : Entity, ((«공람/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («사전» w e e0) ∧ («공람기간30일이상» w e) ∧ Sym.«내용» w e c ∧ (∃ y : Entity, ((«주민» w y) ∧ Sym.«상대방» w e y)))) }
+    act := fun w (x, k, e0, c) => (∃ e : Entity, ((«공람/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («사전» w e e0) ∧ («공람기간□» (.bound .ge (.period { days := 30 })) w e) ∧ Sym.«내용» w e c ∧ (∃ y : Entity, ((«주민» w y) ∧ Sym.«상대방» w e y)))) }
 
 --| 농어촌마을 주거환경 개선 및 리모델링 촉진을 위한 특별법 · L011872.A11.P1 · 규범 N1 (power)
 --| 허용 권한: 지정하여 시행하게 할 수 있음

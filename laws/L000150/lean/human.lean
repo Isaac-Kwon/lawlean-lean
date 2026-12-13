@@ -30,6 +30,9 @@ opaque «지도감독/1» : World → Entity → Prop
 opaque «직무상알게됨» : World → Entity → Entity → Prop
 opaque «회계감사사건/1» : World → Entity → Prop
 
+opaque «공단소속근로자재직□» : Quantity.Value → World → Entity → Prop
+opaque «사업연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «설립» : World → Entity → Prop
@@ -117,8 +120,6 @@ opaque «사업주대표» : World → Entity → Prop
 opaque «근로자대표» : World → Entity → Prop
 
 opaque «전문학식경험자» : World → Entity → Prop
-
-opaque «공단소속근로자재직3년» : World → Entity → Prop
 
 opaque «정관선임비상임이사» : World → Entity → Prop
 
@@ -490,7 +491,7 @@ def A7.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 전문학식경험자 (x 는 산업안전ㆍ보건에 관한 전문적 학식과 경험이 있는 사람), 사업주대표 (x 는 사업주대표), 근로자대표 (x 는 근로자대표), 공단소속근로자재직3년 (x 는 3년 이상 재직한 공단 소속 근로자)
-    act := fun w x => (∃ p : Entity, ((«전문학식경험자» w p) ∨ («사업주대표» w p) ∨ («근로자대표» w p) ∨ («공단소속근로자재직3년» w p))) }
+    act := fun w x => (∃ p : Entity, ((«전문학식경험자» w p) ∨ («사업주대표» w p) ∨ («근로자대표» w p) ∨ («공단소속근로자재직□» (.period { years := 3 }) w p))) }
 
 --| 한국산업안전보건공단법 · L000150.A7.P5 · 규범 N7 (declaration)
 def A7.N7 : NormB (Entity × Entity) :=
@@ -682,7 +683,7 @@ def A17.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 예산확정 (예산 i 가 확정된다 (확정 행위 e 의 대상))
     cond := fun w (x, i, a) => (∃ e : Entity, ((«예산확정» w x i) ∧ («예산확정» w e i)))
     --| 행위: 이사회의결 (이사회 의결 e 가 있다), 지체없이 (사건 a 에서 사건 e 까지 지체 없이 이루어짐), 운영계획수립 (x 가 예산에 따른 운영계획 i 를 수립한다), 운영계획제출 (운영계획 i 가 제출된다 (제출 행위 e 의 대상)), 고용노동부장관 (x 는 고용노동부장관), 2개월이내 (사건 a 에서 사건 e 까지 2개월 이내)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«이사회의결» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "지체 없이" "L000150.A17.P2" w a e) ∧ («운영계획수립» w x i) ∧ (∃ f : Entity, ((«운영계획제출/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto10 : Entity, ((«고용노동부장관» w auto10) ∧ Sym.«상대방» w f auto10)) ∧ (Sym.evaluative2 "2개월 이내에" "L000150.A17.P2" w a f))))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«이사회의결» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "지체 없이" "L000150.A17.P2" w a e) ∧ («운영계획수립» w x i) ∧ (∃ f : Entity, ((«운영계획제출/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto10 : Entity, ((«고용노동부장관» w auto10) ∧ Sym.«상대방» w f auto10)) ∧ (Quantity.span .le ({ months := 2 }) w a f))))) }
 
 --| 한국산업안전보건공단법 · L000150.A17.P2 · 규범 N5 (declaration)
 --| 예산 변경으로 운영계획을 변경하는 경우에도 같다 (N4 준용)
@@ -718,7 +719,7 @@ def A18.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 세입세출결산서 (x 는 매 사업연도의 세입ㆍ세출결산서)
     cond := fun w (x, c, a, e) => ((«세입세출결산서» w c) ∧ Sym.«행위자» w x c)
     --| 행위: 선정사건 (사건 e 로 개체 y(회계법인 등)를 선정), 공인회계사 (x 는 공인회계사), 회계법인 (x 는 공인회계사법에 따라 설립된 회계법인), 회계감사사건 (사건 e 로 개체 c(결산서)에 대해 회계감사를 받음), 제출사건 (사건 e 로 개체 c 를 제출), 고용노동부장관 (x 는 고용노동부장관), 사업연도종료후2개월이내 (사건 a 에서 사건 e 까지 기한 내)
-    act := fun w (x, c, a, e) => (∃ y z : Entity, (∃ s : Entity, ((«선정사건/1» w s) ∧ Sym.«행위자» w s x ∧ Sym.«대상» w s y ∧ ((«공인회계사» w y) ∨ («회계법인» w y)) ∧ (∃ f : Entity, ((«회계감사사건/1» w f) ∧ Sym.«행위자» w f y ∧ Sym.«대상» w f c ∧ (∃ g : Entity, ((«제출사건/1» w g) ∧ Sym.«행위자» w g x ∧ Sym.«상대방» w g z ∧ («고용노동부장관» w z) ∧ Sym.«대상» w g c ∧ (Sym.timely "매 회계연도 종료 후 2개월 이내에" "L000150.A18" w a g)))))))) }
+    act := fun w (x, c, a, e) => (∃ y z : Entity, (∃ s : Entity, ((«선정사건/1» w s) ∧ Sym.«행위자» w s x ∧ Sym.«대상» w s y ∧ ((«공인회계사» w y) ∨ («회계법인» w y)) ∧ (∃ f : Entity, ((«회계감사사건/1» w f) ∧ Sym.«행위자» w f y ∧ Sym.«대상» w f c ∧ (∃ g : Entity, ((«제출사건/1» w g) ∧ Sym.«행위자» w g x ∧ Sym.«상대방» w g z ∧ («고용노동부장관» w z) ∧ Sym.«대상» w g c ∧ («사업연도종료후□» (.bound .le (.period { months := 2 })) w a g)))))))) }
 
 --| 한국산업안전보건공단법 · L000150.A19 · 규범 N1 (declaration)
 --| 병렬 1/2: 보전 조건부 규정, 규범 종류 선언적으로 분류
@@ -873,7 +874,8 @@ def A27 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e b : Entity, ((«누설» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («비밀» w b)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한국산업안전보건공단법 · L000150.A28.P1 · 과태료 (필수, 고용노동부장관)
 def A28.P1 : SanctionB :=
@@ -883,6 +885,7 @@ def A28.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A23.N1 w (x, c)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L000150

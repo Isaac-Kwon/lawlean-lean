@@ -118,8 +118,6 @@ opaque «정비검토/1» : World → Entity → Prop
 opaque «정비시작/1» : World → Entity → Prop
 opaque «정비요청/1» : World → Entity → Prop
 opaque «정비요청검토대상» : World → Entity → Prop
-opaque «제14조» : World → Entity → Prop
-opaque «제1항근거» : World → Entity → Prop
 opaque «제안/1» : World → Entity → Prop
 opaque «제안함» : World → Entity → Entity → Prop
 opaque «제정고시/1» : World → Entity → Prop
@@ -163,6 +161,14 @@ opaque «협의회» : World → Entity → Prop
 opaque «홍보/1» : World → Entity → Prop
 opaque «회신/1» : World → Entity → Prop
 opaque «회신/2» : World → Entity → Entity → Prop
+
+opaque «□근거» : Quantity.Value → World → Entity → Prop
+opaque «□부터□해당» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□승인» : Quantity.Value → World → Entity → Prop
+opaque «□임시승인» : Quantity.Value → World → Entity → Prop
+opaque «□적용제외» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용제외/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□지정» : Quantity.Value → World → Entity → Prop
 
 opaque «스마트도시조성» : World → Entity → Prop
 
@@ -213,12 +219,6 @@ opaque «산업» : World → Entity → Prop
 opaque «부가가치창출» : World → Entity → Prop
 
 opaque «구역» : World → Entity → Prop
-
-opaque «제43조지정» : World → Entity → Prop
-
-opaque «제49조임시승인» : World → Entity → Prop
-
-opaque «제50조승인» : World → Entity → Prop
 
 opaque «규제일부면제» : World → Entity → Prop
 
@@ -378,8 +378,6 @@ def «공동출자법인».delegated : Delegated Unit :=
 opaque «실시계획승인지정» : World → Entity → Entity → Prop
 
 opaque «공동시행» : World → Entity → Entity → Prop
-
-opaque «제1항제2호부터제6호해당» : World → Entity → Prop
 
 opaque «기반시설고도화사업시행자» : World → Entity → Prop
 
@@ -616,8 +614,6 @@ opaque «주요정보통신기반시설» : World → Entity → Prop
 opaque «대통령령시설» : World → Entity → Prop
 def «대통령령시설».delegated : Delegated Unit :=
   { src := "L010730.A22.P1", instrument := "대통령령", what := "주요정보통신기반시설로 지정할 스마트도시기반시설의 범위" }
-
-opaque «제12조제1항제1호부터제3호해당» : World → Entity → Prop
 
 opaque «정보통신망법인증» : World → Entity → Entity → Prop
 
@@ -985,8 +981,6 @@ opaque «자율주행자동차» : World → Entity → Prop
 
 opaque «교통위험발생» : World → Entity → Entity → Prop
 
-opaque «도로교통법제49조1항적용제외» : World → Entity → Entity → Prop
-
 opaque «사기» : World → Entity → Entity → Prop
 
 opaque «무인비행장치사용» : World → Entity → Prop
@@ -1020,8 +1014,6 @@ opaque «소프트웨어사업자» : World → Entity → Prop
 opaque «공동수급체구성» : World → Entity → Entity → Prop
 
 opaque «입찰참여» : World → Entity → Entity → Prop
-
-opaque «제48조적용제외» : World → Entity → Prop
 
 opaque «대통령령위임기업» : World → Entity → Prop
 def «대통령령위임기업».delegated : Delegated Unit :=
@@ -1069,8 +1061,6 @@ def «무인예약배치시스템갖춤».delegated : Delegated Unit :=
 
 opaque «차고면적영업소기준변경» : World → Entity → Entity → Prop
 
-opaque «여객자동차법제29조» : World → Entity → Prop
-
 opaque «차고면적영업소기준» : World → Entity → Prop
 def «차고면적영업소기준».delegated : Delegated Unit :=
   { src := "L010846", instrument := "대통령령", what := "보유 차고 면적과 영업소의 기준을 정하는 방법" }
@@ -1096,8 +1086,6 @@ opaque «혁신성장진흥구역지정» : World → Entity → Prop
 opaque «도시혁신구역지정» : World → Entity → Prop
 
 opaque «도시혁신구역계획수립기준변경» : World → Entity → Prop
-
-opaque «제40조의3준용» : World → Entity → Prop
 
 opaque «지정하려는경우» : World → Entity → Entity → Prop
 
@@ -1335,7 +1323,7 @@ def «스마트도시산업» : World → Entity → Prop :=
 
 --| 스마트도시 조성 및 산업진흥 등에 관한 법률 · L010730.A2.I8 · 정의 «혁신성장진흥구역»
 def «혁신성장진흥구역» : World → Entity → Prop :=
-  fun w x => ((«구역» w x) ∧ («제43조지정» w x))
+  fun w x => ((«구역» w x) ∧ («□지정» (.ref "L010730.A43") w x))
 
 --| 스마트도시 조성 및 산업진흥 등에 관한 법률 · L010730.A2.I9 · 정의 «스마트혁신기술서비스»
 def «스마트혁신기술서비스» : World → Entity → Prop :=
@@ -1343,11 +1331,11 @@ def «스마트혁신기술서비스» : World → Entity → Prop :=
 
 --| 스마트도시 조성 및 산업진흥 등에 관한 법률 · L010730.A2.I10 · 정의 «스마트혁신사업»
 def «스마트혁신사업» : World → Entity → Prop :=
-  fun w x => ((«사업» w x) ∧ («제49조임시승인» w x))
+  fun w x => ((«사업» w x) ∧ («□임시승인» (.ref "L010730.A49") w x))
 
 --| 스마트도시 조성 및 산업진흥 등에 관한 법률 · L010730.A2.I11 · 정의 «스마트실증사업»
 def «스마트실증사업» : World → Entity → Prop :=
-  fun w x => ((«사업» w x) ∧ («제50조승인» w x) ∧ («규제일부면제» w x))
+  fun w x => ((«사업» w x) ∧ («□승인» (.ref "L010730.A50") w x) ∧ («규제일부면제» w x))
 
 --| 스마트도시 조성 및 산업진흥 등에 관한 법률 · L010730.A9_2.P2 · 정의 «민간제안사업»
 def «민간제안사업» : World → Entity → Prop :=
@@ -1772,7 +1760,7 @@ def A9_2.N5 : NormB (Entity × Entity) :=
     --| 조건: 사업시행자 (x 는 스마트도시건설사업을 시행하는 자), 민간기업등 (x 는 민간기업·개인·단체·법인(공공기관 포함))
     cond := fun w (x, y) => ((«사업시행자» w y) ∧ («민간기업등» w y))
     --| 행위: 준용 (규정 y 를 실시계획 변경에 준용한다)
-    act := fun w (x, y) => (∃ e : Entity, ((«준용/1» w e) ∧ Sym.«대상» w e y ∧ (∃ auto2 : Entity, ((«제14조» w auto2) ∧ Sym.«내용» w e auto2)))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«준용/1» w e) ∧ Sym.«대상» w e y ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ref "L010730.A14")) ∧ Sym.«내용» w e auto2)))) }
 
 --| 스마트도시 조성 및 산업진흥 등에 관한 법률 · L010730.A9_2.P4 · 규범 N6 (permission)
 def A9_2.N6 : NormB (Entity × Entity) :=
@@ -1844,7 +1832,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, y, i) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 제1항제2호부터제6호해당 (y 는 제1항제2호부터 제6호까지의 어느 하나에 해당하는 자)
-    cond := fun w (x, y, i) => («제1항제2호부터제6호해당» w y)
+    cond := fun w (x, y, i) => («□부터□해당» (.ref "L010730.A12.P1.I2") (.ref "L010730.A12.P1.I6") w y)
     --| 행위: 공동시행 (x 가 y 와 공동으로 스마트도시건설사업을 시행함)
     act := fun w (x, y, i) => (∃ e : Entity, ((«공동시행» w e x) ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i)) }
 
@@ -2078,7 +2066,7 @@ def A19_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리청 (x 가 시설 y 의 관리청)
     subject := fun w (x, i, e) => («관리청/1» w x)
     --| 조건: 제공 (사건 e 는 개체 i 를 제공하는 행위)
-    cond := fun w (x, i, e) => (∃ p : Entity, ((«제공» w p i) ∧ Sym.«행위자» w p x ∧ («제1항근거» w p)))
+    cond := fun w (x, i, e) => (∃ p : Entity, ((«제공» w p i) ∧ Sym.«행위자» w p x ∧ («□근거» (.ref "L010730.A19_2.P1") w p)))
     --| 행위: 수수료수령 (사건 e 는 수수료를 받는 행위)
     act := fun w (x, i, e) => (∃ f : Entity, ((«수수료수령/1» w f) ∧ Sym.«행위자» w f x)) }
 
@@ -2347,7 +2335,7 @@ def A22.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L010730.A22.P2"
     kind := .permission
     --| 주체: 민간사업자 (x 는 민간사업자), 제12조제1항제1호부터제3호해당 (x 는 제12조제1항제1호부터 제3호까지에 해당하는 자)
-    subject := fun w (x, i, e) => ((«민간사업자» w x) ∧ ¬ («제12조제1항제1호부터제3호해당» w x))
+    subject := fun w (x, i, e) => ((«민간사업자» w x) ∧ ¬ («□부터□해당» (.ref "L010730.A12.P1.I1") (.ref "L010730.A12.P1.I3") w x))
     --| 조건: 스마트도시기반시설 (x 는 다음 각 목 중 하나에 해당하는 시설)
     cond := fun w (x, i, e) => («스마트도시기반시설» w i)
     --| 행위: 정보통신망법인증 (사건 e 가 개체 y 에 대한 정보통신망법 제47조제1항 인증 취득이다), 인증받음 (사건 e 에서 행위자 x 가 개체 y 에 대한 인증을 받는다)
@@ -3313,7 +3301,7 @@ def A39.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 국가시범도시 (x 는 지능형 도시관리·혁신산업 육성을 위해 스마트도시서비스·기술을 접목하고 제35조에 따라 지정·조성된 스마트도시), 자율주행자동차 (x 는 운전자 또는 승객의 조작 없이 스스로 운행이 가능한 자동차), 자율주행차운행 (x 가 국가시범도시에서 연구·개발 목적으로 자율주행자동차 i 를 운행함)
     cond := fun w (x, i, e) => (∃ c : Entity, ((«국가시범도시» w c) ∧ («자율주행자동차» w i) ∧ («운행목적연구개발» w e) ∧ («자율주행차운행» w x i)))
     --| 행위: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 위해발생 (x 에 건강·안전·환경·개인정보 위해가 발생하거나 우려가 있음), 도로교통법제49조1항적용제외 (행위 e 에 대해 도로교통법 제49조제1항제10호·제11호·제11호의2가 적용되지 않는다)
-    act := fun w (x, i, e) => ¬ (∃ y : Entity, ((«사람» w y) ∧ («위해발생/2» w e y) ∧ («도로교통법제49조1항적용제외» w e e)))
+    act := fun w (x, i, e) => ¬ (∃ y : Entity, ((«사람» w y) ∧ («위해발생/2» w e y) ∧ («□적용제외» (.ref "L001638.A49.P1") w e e)))
     --| 면제: 위해발생 (x 에 건강·안전·환경·개인정보 위해가 발생하거나 우려가 있음)
     exempt := fun w (x, i, e) => (∃ y : Entity, («위해발생/2» w e y)) }
 
@@ -3327,7 +3315,7 @@ def A41.N1 : NormB (Entity × Entity) :=
     --| 조건: 시행 (e 는 사업 k 의 시행), 발주 (e 는 사업 k 의 발주), 소프트웨어사업 (x 는 소프트웨어사업)
     cond := fun w (x, k) => ((«시행» w x k) ∧ («발주» w x k) ∧ («소프트웨어사업» w k))
     --| 행위: 제48조적용제외 (사건 k 에서 소프트웨어 진흥법 제48조제2항부터 제5항까지가 적용되지 않음)
-    act := fun w (x, k) => («제48조적용제외» w k) }
+    act := fun w (x, k) => («□적용제외/1.1» (.ref "L010730.A48") w k) }
 
 --| 스마트도시 조성 및 산업진흥 등에 관한 법률 · L010730.A41.P2 · 규범 N2 (prohibition)
 --| 본문 각 호 사업자 단독 또는 공동수급체 구성 참여 금지; 단서는 대통령령 정함 경우 예외
@@ -3337,7 +3325,7 @@ def A41.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가기관등 (x 는 국가기관등 (국가·지방자치단체·공공기관))
     subject := fun w (x, k, y) => («국가기관등» w x)
     --| 조건: 제48조적용제외 (사건 k 에서 소프트웨어 진흥법 제48조제2항부터 제5항까지가 적용되지 않음), 발주 (e 는 사업 k 의 발주), 소프트웨어사업자 (x 는 소프트웨어사업자), 상호출자제한기업집단소속회사 (x 는 상호출자제한기업집단에 속하는 회사), 대통령령위임기업 (x 는 대통령령이 정하는 기업)
-    cond := fun w (x, k, y) => ((«제48조적용제외» w k) ∧ («발주» w x k) ∧ («소프트웨어사업자» w y) ∧ ((«상호출자제한기업집단소속회사» w y) ∨ (∃ z : Entity, ((«기업» w z) ∧ («대통령령위임기업» w y)))))
+    cond := fun w (x, k, y) => ((«□적용제외/1.1» (.ref "L010730.A48") w k) ∧ («발주» w x k) ∧ («소프트웨어사업자» w y) ∧ ((«상호출자제한기업집단소속회사» w y) ∨ (∃ z : Entity, ((«기업» w z) ∧ («대통령령위임기업» w y)))))
     --| 행위: 입찰참여 (사업자 y 가 입찰 e 에 참여함)
     act := fun w (x, k, y) => (∃ e : Entity, ((«입찰참여/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e k))
     --| 면제: 불가피참여 (본문 각 호 사업자의 참여가 불가피함), 대통령령정함
@@ -3899,7 +3887,8 @@ def A54.I1 : SanctionB :=
     --| 부과 요건: 거짓부정승인 (x 가 거짓이나 그 밖의 부정한 방법으로 승인을 받음)
     trigger := fun w x => («거짓부정승인» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 스마트도시 조성 및 산업진흥 등에 관한 법률 · L010730.A54.I2 · 징역 (필수, 법원)
 def A54.I2 : SanctionB :=
@@ -3909,7 +3898,8 @@ def A54.I2 : SanctionB :=
     --| 부과 요건: 거짓부정승인 (x 가 거짓이나 그 밖의 부정한 방법으로 승인을 받음)
     trigger := fun w x => («거짓부정승인» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 스마트도시 조성 및 산업진흥 등에 관한 법률 · L010730 · 간주 «인ㆍ허가등 받은 것»
 def A15.P1 : Deeming :=

@@ -1,0 +1,81 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_denotes": 2,
+  "typed_generic": 1,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "매년9월4일",
+   "owner": "def:태권도의날",
+   "src": "L010597.A7.P1",
+   "status": "typed",
+   "stem": "매년□",
+   "values": [
+    {
+     "day": 4,
+     "month": 9,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "5년주기",
+   "owner": "A5.N1",
+   "src": "L010597.A5.P1",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "20년이내",
+   "owner": "A17.N4",
+   "src": "L010597.A17.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 20
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "20년",
+   "owner": "A17.N6",
+   "src": "L010597.A17.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 20
+    }
+   ]
+  }
+ ]
+}

@@ -66,6 +66,8 @@ opaque Haedangjunganggwanseojang : World → Entity → Prop
 opaque Heoyongganeung1 : World → Entity → Prop
 opaque Hwakin1 : World → Entity → Prop
 
+opaque GongsayejeonggagyeokQ : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Jeongbu : World → Entity → Prop
@@ -236,8 +238,6 @@ opaque Daetongryeongryeonggijunjeongham : World → Entity → Prop
 def Daetongryeongryeonggijunjeongham.delegated : Delegated Unit :=
   { src := "L000695.A10.P1", instrument := "대통령령", what := "계약의 목적, 입찰 가격과 수량 등을 고려한 낙찰 기준" }
 
-opaque Gongsayejeonggagyeok100eokmiman : World → Entity → Prop
-
 opaque Biyonghapgye : World → Entity → Entity → Prop
 
 opaque Nateungagyeokipchal : World → Entity → Entity → Prop
@@ -368,8 +368,6 @@ opaque Dambochaekimjonsokgiganjeongham : World → Entity → Entity → Prop
 
 opaque Dambojonsokgigan : World → Entity → Prop
 
-opaque Minbeop671jogigan : World → Entity → Entity → Prop
-
 opaque Giganchogwa : World → Entity → Entity → Prop
 
 opaque Haja : World → Entity → Entity → Prop
@@ -395,8 +393,6 @@ opaque Jungdanbulgagyeyak : World → Entity → Prop
 opaque Hwakjeongyesanbeomwi : World → Entity → Entity → Prop
 
 opaque Mirichegyeol : World → Entity → Entity → Prop
-
-opaque Gukgogeumgwanribeop20jobaeje : World → Entity → Prop
 
 opaque Daetongryeongryeongwiim : World → Prop
 def Daetongryeongryeongwiim.delegated : Delegated Unit :=
@@ -772,7 +768,7 @@ def A10.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L000695.A10.P3"
     kind := .prohibition
     subject := fun w (x, i, k) => (∃ b : Entity, (((Gakjunganggwanseouijang w b) ∧ Sym.Actor w b x) ∨ (Gyeyakdamdanggongmuwon w x)))
-    cond := fun w (x, i, k) => ((Gongsayejeonggagyeok100eokmiman w k) ∧ (Nateungagyeokipchal w i k))
+    cond := fun w (x, i, k) => ((GongsayejeonggagyeokQ (.bound .lt (.money 10000000000)) w k) ∧ (Nateungagyeokipchal w i k))
     act := fun w (x, i, k) => (∃ e : Entity, ((Nakchal w e i) ∧ Sym.Actor w e x ∧ Sym.Object w e i)) }
 
 def A10.N4 : NormB (Entity × Entity) :=

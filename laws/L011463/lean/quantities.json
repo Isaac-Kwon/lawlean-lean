@@ -1,0 +1,375 @@
+{
+ "counts": {
+  "index": 3,
+  "typed": 18,
+  "typed_denotes": 4,
+  "typed_generic": 13,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "20일이내",
+   "owner": "A4.N5",
+   "src": "L011463.A4.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 20,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "30일이내",
+   "owner": "A4.N6",
+   "src": "L011463.A4.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년경과",
+   "owner": "A4.N12",
+   "src": "L011463.A4.P7",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년경과",
+   "owner": "A4.N13",
+   "src": "L011463.A4.P7",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기간14일이내",
+   "owner": "A4_2.N3",
+   "src": "L011463.A4_2.P3",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "수립후5년",
+   "owner": "A4_2.N8",
+   "src": "L011463.A4_2.P6",
+   "status": "typed",
+   "stem": "수립후□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "토지소유자총수3분의2이상동의",
+   "owner": "A7.N2",
+   "src": "L011463.A7.P2",
+   "status": "typed",
+   "stem": "토지소유자총수□동의",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 3,
+      "num": 2,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "토지소유자총수4분의3이상동의",
+   "owner": "A7.N3",
+   "src": "L011463.A7.P3",
+   "status": "typed",
+   "stem": "토지소유자총수□동의",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 4,
+      "num": 3,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "A13.N2",
+   "src": "L011463.A13.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수20",
+   "owner": "A13.N2",
+   "src": "L011463.A13.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "30일이내",
+   "owner": "A16.N3",
+   "src": "L011463.A16.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "30일범위",
+   "owner": "A16.N4",
+   "src": "L011463.A16.P3",
+   "status": "typed",
+   "stem": "□범위",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "면적10분의1이하",
+   "owner": "A23.N2",
+   "src": "L011463.A23.P2",
+   "status": "typed",
+   "stem": "면적□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "den": 10,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "소유자수10분의1이하",
+   "owner": "A23.N2",
+   "src": "L011463.A23.P2",
+   "status": "typed",
+   "stem": "소유자수□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "den": 10,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기2년",
+   "owner": "A28.N9",
+   "src": "L011463.A28.P6",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기2년",
+   "owner": "A29.N11",
+   "src": "L011463.A29.P6",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기2년",
+   "owner": "A30.N11",
+   "src": "L011463.A30.P6",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수11",
+   "owner": "A31.N3",
+   "src": "L011463.A31.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3호·제4호위원",
+   "owner": "A31.N6",
+   "src": "L011463.A31.P4",
+   "status": "typed",
+   "stem": "□·□위원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011463.A31.P4.I3"
+    },
+    {
+     "t": "ref",
+     "uid": "L011463.A31.P4.I4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A31.N8",
+   "src": "L011463.A31.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "경과2개월",
+   "owner": "A35.N1",
+   "src": "L011463.A35",
+   "status": "typed",
+   "stem": "경과□",
+   "values": [
+    {
+     "months": 2,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "도시개발법28to49",
+   "owner": "A42.N1",
+   "reason": "digits not understood: '28to49'",
+   "src": "L011463.A42",
+   "status": "unparsed"
+  }
+ ]
+}

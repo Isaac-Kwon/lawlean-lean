@@ -94,8 +94,6 @@ opaque «실형선고종료» : World → Entity → Entity → Prop
 
 opaque «집행유예선고유예중» : World → Entity → Prop
 
-opaque «성범죄처벌후10년미경과» : World → Entity → Prop
-
 opaque «청소년출입고용금지업소종사» : World → Entity → Prop
 
 opaque «범죄경력조회» : World → Entity → Entity → Prop

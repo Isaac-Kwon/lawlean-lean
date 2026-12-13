@@ -33,7 +33,6 @@ opaque «적용» : World → Entity → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정관으로정함» : World → Entity → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제1항정보» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «주된사무소/1» : World → Entity → Prop
 opaque «지급/1» : World → Entity → Prop
@@ -42,6 +41,10 @@ opaque «행사/1» : World → Entity → Prop
 opaque «회계연도마다» : World → Entity → Prop
 opaque «회원/1» : World → Entity → Prop
 opaque «회원자격취득/1» : World → Entity → Prop
+
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□정보» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
 
@@ -174,8 +177,6 @@ opaque «대의원» : World → Entity → Prop
 opaque «대의원수정함» : World → Entity → Prop
 def «대의원수정함».delegated : Delegated Unit :=
   { src := "L012347.A8.P2", instrument := "정관", what := "대의원의 수를 70명의 범위에서 정함" }
-
-opaque «임기3년» : World → Entity → Prop
 
 opaque «정관변경사항» : World → Entity → Prop
 
@@ -312,8 +313,6 @@ opaque «손실보전» : World → Entity → Entity → Prop
 opaque «손실금» : World → Entity → Prop
 
 opaque «사업시행» : World → Entity → Entity → Prop
-
-opaque «제15조사업» : World → Entity → Prop
 
 opaque «사용» : World → Entity → Entity → Prop
 
@@ -707,7 +706,7 @@ def A8.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년 (x 의 임기는 3년이다)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 교정공제회법 · L012347.A9.P1 · 규범 N1 (declaration)
 --| 선출 근거는 제8조 참조
@@ -1065,7 +1064,7 @@ def A15_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 공제회 (x 는 교정공제회)
     subject := fun w (x, i) => («공제회» w x)
     --| 조건: 처리 (x 가 y 를 처리(수집·생성·연계·연동·기록 등)함)
-    cond := fun w (x, i) => ((«자료» w i) ∧ («제1항정보» w i) ∧ («처리» w x i))
+    cond := fun w (x, i) => ((«자료» w i) ∧ («□정보» (.ref "L012347.A15_2.P1") w i) ∧ («처리» w x i))
     --| 행위: 보호조치 (x 가 정보 i 에 대해 개인정보 보호법에 따른 보호조치를 하는 사건)
     act := fun w (x, i) => (∃ e : Entity, ((«보호조치» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1151,7 +1150,7 @@ def A20.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 사용 (사건 e 로 적립금 c 를 사용한다)
     act := fun w (x, e, c) => (∃ e : Entity, ((«사용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c))
     --| 면제: 손실보전 (사건 e 에서 적립금 c 로 손실금을 보전한다), 사업시행 (사건 e 로 사업 b 를 시행한다, 제15조제1항의 사업), 제15조사업 (x 는 제15조제1항 각 호의 사업이다)
-    exempt := fun w (x, e, c) => ((∃ e : Entity, ((«손실보전/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) ∨ (∃ e b : Entity, ((«사업시행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («제15조사업» w b)))) }
+    exempt := fun w (x, e, c) => ((∃ e : Entity, ((«손실보전/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) ∨ (∃ e b : Entity, ((«사업시행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («□사업» (.ref "L012347.A15") w b)))) }
 
 --| 교정공제회법 · L012347.A21 · 규범 N1 (power)
 --| 필요한 조치는 시정조치의 내용에 포함

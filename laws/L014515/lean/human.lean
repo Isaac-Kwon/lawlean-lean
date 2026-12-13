@@ -55,6 +55,8 @@ opaque «활용실태» : World → Entity → Entity → Prop
 opaque «활용촉진» : World → Entity → Prop
 opaque «효율추진필요» : World → Entity → Entity → Prop
 
+opaque «집행면제후□미경과» : Quantity.Value → World → Entity → Prop
+
 opaque «감시예측사항» : World → Entity → Prop
 
 opaque «보호대상» : World → Entity → Prop
@@ -515,8 +517,6 @@ opaque «교육과정이수» : World → Entity → Entity → Prop
 opaque «기후변화과학교육사» : World → Entity → Prop
 
 opaque «실형집행완료» : World → Entity → Entity → Prop
-
-opaque «집행면제후2년미경과» : World → Entity → Prop
 
 opaque «집행유예기간중» : World → Entity → Prop
 
@@ -1639,7 +1639,7 @@ def A23.N2 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 피성년후견인 (x 는 성년후견개시의 심판을 받은 사람), 실형집행완료 (사건 s 에서 y 가 금고 이상 실형의 집행을 마치거나 면제받음), 집행면제후2년미경과 (x 에 대해 실형 집행 종료 또는 면제일부터 2년이 지나지 아니함), 집행유예기간중 (x 가 금고 이상 형의 집행유예 선고를 받고 그 유예기간 중에 있음), 자격상실정지 (법원의 판결 또는 다른 법률에 따라 자격이 상실되거나 정지된 사람)
-    cond := fun w x => ((«피성년후견인» w x) ∨ (∃ s : Entity, ((«실형집행완료» w s x) ∧ («집행면제후2년미경과» w x))) ∨ («집행유예기간중» w x) ∨ (OT.evaluative "법원의 판결 또는 다른 법률에 따라 자격이 상실되거나 정지된 사람" "L014515.A23.P2.I4" w x))
+    cond := fun w x => ((«피성년후견인» w x) ∨ (∃ s : Entity, ((«실형집행완료» w s x) ∧ («집행면제후□미경과» (.period { years := 2 }) w x))) ∨ («집행유예기간중» w x) ∨ (OT.evaluative "법원의 판결 또는 다른 법률에 따라 자격이 상실되거나 정지된 사람" "L014515.A23.P2.I4" w x))
     --| 행위: 기후변화과학교육사 (x 는 기후변화과학교육사 자격을 가진 사람)
     act := fun w x => ¬ («기후변화과학교육사» w x) }
 

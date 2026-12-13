@@ -1,28 +1,48 @@
 {
  "entries": [
   {
-   "ident": "T1nyeonmimangyeonggwa",
-   "term": "<<1년미만경과>>"
+   "ident": "QGakhohaedangsahang",
+   "term": "<<□각호해당사항>>"
   },
   {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
+   "ident": "QGyeonggwa",
+   "term": "<<□경과>>"
   },
   {
-   "ident": "T30ilinae",
-   "term": "<<30일이내>>"
+   "ident": "QSaeop",
+   "term": "<<□사업>>"
   },
   {
-   "ident": "T6gaewolinae",
-   "term": "<<6개월이내>>"
+   "ident": "QSayu",
+   "term": "<<□사유>>"
   },
   {
-   "ident": "T7iljeon",
-   "term": "<<7일전>>"
+   "ident": "QSingo",
+   "term": "<<□신고>>"
   },
   {
-   "ident": "T90ilinae",
-   "term": "<<90일이내>>"
+   "ident": "QEttareunjoryereuljeonghaneungyeongu",
+   "term": "<<□에따른조례를정하는경우>>"
+  },
+  {
+   "ident": "QYogeon",
+   "term": "<<□요건>>"
+  },
+  {
+   "ident": "QJeon",
+   "term": "<<□전>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHaedangpandan",
+   "term": "<<□해당판단>>"
+  },
+  {
+   "ident": "QHaengwi",
+   "term": "<<□행위>>"
   },
   {
    "ident": "Garim",
@@ -897,10 +917,6 @@
    "term": "<<국가안보치안특별필요>>"
   },
   {
-   "ident": "Gukgongyujijeoetojimyeonjeok3bunui2isang",
-   "term": "<<국공유지제외토지면적3분의2이상>>"
-  },
-  {
    "ident": "Guknaeunhaeng",
    "term": "<<국내운행>>"
   },
@@ -1181,8 +1197,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan6gaewolinae",
-   "term": "<<기간6개월이내>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigangyeonggwa",
@@ -1833,10 +1849,6 @@
    "term": "<<등록취소의무>>"
   },
   {
-   "ident": "Deungrokchwisohu1nyeonmigyeonggwa",
-   "term": "<<등록취소후1년미경과>>"
-  },
-  {
    "ident": "Ttareum",
    "term": "<<따름>>"
   },
@@ -1975,6 +1987,10 @@
   {
    "ident": "Myeongryeongbulihaeng1",
    "term": "<<명령불이행/1>>"
+  },
+  {
+   "ident": "MyeongryeongbulihaengQ",
+   "term": "<<명령불이행□>>"
   },
   {
    "ident": "Myeongryeongsebugijunjeolcha",
@@ -2231,10 +2247,6 @@
   {
    "ident": "Beopwon",
    "term": "<<법원>>"
-  },
-  {
-   "ident": "Beopwibansilhyeongjiphaengjongryohu2nyeonmigyeonggwa",
-   "term": "<<법위반실형집행종료후2년미경과>>"
   },
   {
    "ident": "Beopwibanjiphaengyuyegiganjung",
@@ -4661,6 +4673,10 @@
    "term": "<<이전등록신청/3>>"
   },
   {
+   "ident": "IjeondeungroksincheongilihuQ",
+   "term": "<<이전등록신청일이후□>>"
+  },
+  {
    "ident": "Ijeondeungrokiteum",
    "term": "<<이전등록있음>>"
   },
@@ -4705,8 +4721,8 @@
    "term": "<<인도/2>>"
   },
   {
-   "ident": "Indohu1nyeoninae",
-   "term": "<<인도후1년이내>>"
+   "ident": "IndohuQ",
+   "term": "<<인도후□>>"
   },
   {
    "ident": "Indohugigannae",
@@ -4851,6 +4867,10 @@
   {
    "ident": "Imwongyeolgyeok",
    "term": "<<임원결격>>"
+  },
+  {
+   "ident": "ImwongyocheQ",
+   "term": "<<임원교체□>>"
   },
   {
    "ident": "Imjikwon",
@@ -5825,8 +5845,8 @@
    "term": "<<정기검사종합검사미필>>"
   },
   {
-   "ident": "Jeonggigeomsahu6gaewolinae",
-   "term": "<<정기검사후6개월이내>>"
+   "ident": "JeonggigeomsahuQ",
+   "term": "<<정기검사후□>>"
   },
   {
    "ident": "Jeonggianjeongeomsabateum",
@@ -5985,68 +6005,12 @@
    "term": "<<제1요건>>"
   },
   {
-   "ident": "Je1hanggakhohaedangsahang",
-   "term": "<<제1항각호해당사항>>"
-  },
-  {
-   "ident": "Je1hangsaeop",
-   "term": "<<제1항사업>>"
-  },
-  {
-   "ident": "Je1hangsingo",
-   "term": "<<제1항신고>>"
-  },
-  {
-   "ident": "Je1hanghaedangpandan",
-   "term": "<<제1항해당판단>>"
-  },
-  {
-   "ident": "Je1hosayu",
-   "term": "<<제1호사유>>"
-  },
-  {
-   "ident": "Je1hoyogeon",
-   "term": "<<제1호요건>>"
-  },
-  {
-   "ident": "Je1hoje10hohaedang",
-   "term": "<<제1호제10호해당>>"
-  },
-  {
-   "ident": "Je1hohaengwi",
-   "term": "<<제1호행위>>"
-  },
-  {
-   "ident": "Je2hoyogeon",
-   "term": "<<제2호요건>>"
-  },
-  {
    "ident": "Je2houi2sayu",
    "term": "<<제2호의2사유>>"
   },
   {
-   "ident": "Je3hangettareunjoryereuljeonghaneungyeongu",
-   "term": "<<제3항에따른조례를정하는경우>>"
-  },
-  {
-   "ident": "Je3hoyogeon",
-   "term": "<<제3호요건>>"
-  },
-  {
    "ident": "Je45jo4hang8hangjunyong",
    "term": "<<제45조4항8항준용>>"
-  },
-  {
-   "ident": "Je79joje13hohaedang",
-   "term": "<<제79조제13호해당>>"
-  },
-  {
-   "ident": "Je80joje1hohaedang",
-   "term": "<<제80조제1호해당>>"
-  },
-  {
-   "ident": "Je81joje8hohaedang",
-   "term": "<<제81조제8호해당>>"
   },
   {
    "ident": "Jegong",
@@ -6425,10 +6389,6 @@
    "term": "<<준용>>"
   },
   {
-   "ident": "JunyongJe72joje4hang",
-   "term": "<<준용_제72조제4항>>"
-  },
-  {
    "ident": "Junyonggyujeong",
    "term": "<<준용규정>>"
   },
@@ -6709,16 +6669,20 @@
    "term": "<<지정취소처분>>"
   },
   {
-   "ident": "Jijeongchwisocheobunhu5nyeon",
-   "term": "<<지정취소처분후5년>>"
+   "ident": "JijeongchwisocheobunhuQ",
+   "term": "<<지정취소처분후□>>"
   },
   {
-   "ident": "Jijeongchwisohu5nyeongyeonggwa",
-   "term": "<<지정취소후5년경과>>"
+   "ident": "JijeongchwisohuQGyeonggwa",
+   "term": "<<지정취소후□경과>>"
   },
   {
    "ident": "Jijeonghaeje",
    "term": "<<지정해제>>"
+  },
+  {
+   "ident": "JijeonghaejeilbuteoQJeon",
+   "term": "<<지정해제일부터□전>>"
   },
   {
    "ident": "Jijeonghaejeharyeoneun",
@@ -6799,10 +6763,6 @@
   {
    "ident": "Jinggyehaeimyogu1",
    "term": "<<징계해임요구/1>>"
-  },
-  {
-   "ident": "Jinggyehaeimhu3nyeonmigyeonggwa",
-   "term": "<<징계해임후3년미경과>>"
   },
   {
    "ident": "Jingsu",
@@ -7021,8 +6981,8 @@
    "term": "<<출석과반찬성>>"
   },
   {
-   "ident": "Chulseokwiwon3bunui2chanseong",
-   "term": "<<출석위원3분의2찬성>>"
+   "ident": "ChulseokwiwonQChanseong",
+   "term": "<<출석위원□찬성>>"
   },
   {
    "ident": "Chulyeon",
@@ -7149,8 +7109,8 @@
    "term": "<<타인토지방치>>"
   },
   {
-   "ident": "Taltoehu2nyeongyeonggwa",
-   "term": "<<탈퇴후2년경과>>"
+   "ident": "TaltoehuQGyeonggwa",
+   "term": "<<탈퇴후□경과>>"
   },
   {
    "ident": "Taeksimiteo",

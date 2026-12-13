@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000760
 open Lawlean Lawlean.Sym
 
-opaque «6개월이내» : World → Entity → Prop
 opaque «기한» : World → Entity → Entity → Prop
 opaque «신청/2» : World → Entity → Entity → Prop
 opaque «알게됨» : World → Entity → Entity → Prop
@@ -17,6 +16,8 @@ opaque «우선지원/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
 opaque «지원기관지정희망자» : World → Entity → Prop
 opaque «지원기관후보» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -276,15 +277,13 @@ opaque «지원감액가능» : World → Entity → Entity → Prop
 
 opaque «법위반기관» : World → Entity → Prop
 
-opaque «제14조위반» : World → Entity → Entity → Entity → Prop
+--| 협동연구개발촉진법 · L000760.A2.I4 · 정의 «연구소»
+def «연구소» : World → Entity → Prop :=
+  fun w x => ((«특정연구기관» w x) ∨ («국공립연구기관» w x) ∨ («생산기술연구원» w x) ∨ («과학기술법인연구기관» w x))
 
 --| 협동연구개발촉진법 · L000760.A2.I3 · 정의 «기업»
 def «기업» : World → Entity → Prop :=
   fun w x => (((«사업체» w x) ∧ ¬ («공공기관» w x)) ∨ («기업부설연구소» w x) ∨ («산업기술연구조합» w x) ∨ («과학기술인협동조합» w x))
-
---| 협동연구개발촉진법 · L000760.A2.I4 · 정의 «연구소»
-def «연구소» : World → Entity → Prop :=
-  fun w x => ((«특정연구기관» w x) ∨ («국공립연구기관» w x) ∨ («생산기술연구원» w x) ∨ («과학기술법인연구기관» w x))
 
 --| 협동연구개발촉진법 · L000760.A2.I2 · 정의 «대학»
 def «대학» : World → Entity → Prop :=
@@ -580,7 +579,7 @@ def A12.N4 : NormB (Entity × Entity × Entity) :=
     --| 면제: -
     exempt := fun w (x, y, e) => False
     --| 대체 이행: 업무정지 (국가 x 가 지원기관 i 의 업무의 전부 또는 일부 정지를 명하는 행위 e)
-    alt := fun w (x, y, e) => (∃ e3 : Entity, ((«업무정지» w e3 y) ∧ Sym.«행위자» w e3 x ∧ Sym.«대상» w e3 y ∧ (∃ auto1 : Entity, ((«6개월이내» w auto1) ∧ («기한» w e3 auto1))))) }
+    alt := fun w (x, y, e) => (∃ e3 : Entity, ((«업무정지» w e3 y) ∧ Sym.«행위자» w e3 x ∧ Sym.«대상» w e3 y ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.bound .le (.period { months := 6 }))) ∧ («기한» w e3 auto1))))) }
 
 --| 협동연구개발촉진법 · L000760.A13.P1 · 규범 N1 (permission)
 --| '무상으로 중소기업이 일정기간 사용할 수 있도록 허용할 것' 을 권고하는 내용으로 기록; 수단 무상은 내용 k 에 포함
@@ -674,8 +673,9 @@ def A16.P1 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제14조위반 (x 가 사건 e 에서 기밀 c 를 누설하여 제14조를 위반함)
-    trigger := fun w x => (∀ x c e : Entity, ((«제14조위반» w x c e) → (Sym.NormB.violatedBy A14.N1 w (x, c, e))))
+    trigger := fun w x => (∀ x c e : Entity, ((«□위반» (.ref "L000760.A14") w x c e) → (Sym.NormB.violatedBy A14.N1 w (x, c, e))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 end Lawlean.Sym.L000760

@@ -1,0 +1,485 @@
+{
+ "counts": {
+  "ordinal": 1,
+  "ref_unresolved": 1,
+  "typed": 25,
+  "typed_denotes": 4,
+  "typed_generic": 18,
+  "typed_span": 3,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록됨9조",
+   "owner": "def:전문개인투자자",
+   "src": "L013679.A2.I7",
+   "status": "typed",
+   "stem": "등록됨□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013679.A9"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록됨12조",
+   "owner": "def:개인투자조합",
+   "src": "L013679.A2.I8",
+   "status": "typed",
+   "stem": "등록됨□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013679.A12"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록됨24조",
+   "owner": "def:창업기획자",
+   "src": "L013679.A2.I9",
+   "status": "typed",
+   "stem": "등록됨□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013679.A24"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록됨37조",
+   "owner": "def:벤처투자회사",
+   "src": "L013679.A2.I10",
+   "status": "typed",
+   "stem": "등록됨□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013679.A37"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록됨50조",
+   "owner": "def:벤처투자조합",
+   "src": "L013679.A2.I11",
+   "status": "typed",
+   "stem": "등록됨□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013679.A50"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록됨63조의2",
+   "owner": "def:벤처투자조합",
+   "src": "L013679.A2.I11",
+   "status": "typed",
+   "stem": "등록됨□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013679.A63_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록됨63조의2",
+   "owner": "def:민간재간접벤처투자조합",
+   "src": "L013679.A2.I12",
+   "status": "typed",
+   "stem": "등록됨□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013679.A63_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "실형종료후5년이내",
+   "owner": "A12.N6",
+   "src": "L013679.A12.P4",
+   "status": "typed",
+   "stem": "실형종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "금융법령위반벌금종료5년이내",
+   "owner": "A12.N6",
+   "src": "L013679.A12.P4",
+   "status": "typed",
+   "stem": "금융법령위반벌금종료□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "등록취소후5년이내",
+   "owner": "A12.N6",
+   "src": "L013679.A12.P4",
+   "status": "typed",
+   "stem": "등록취소후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "면직해임5년이내",
+   "owner": "A12.N6",
+   "src": "L013679.A12.P4",
+   "status": "typed",
+   "stem": "면직해임□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "등록후5년이내",
+   "owner": "A13.N1",
+   "src": "L013679.A13.P1",
+   "status": "typed",
+   "stem": "등록후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "사업연도종료후3개월이내",
+   "owner": "A16.N1",
+   "src": "L013679.A16",
+   "status": "typed",
+   "stem": "사업연도종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제12조등록자",
+   "owner": "A18.N2",
+   "src": "L013679.A18.P2",
+   "status": "typed",
+   "stem": "□등록자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013679.A12"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3개월이내",
+   "owner": "A18.N2",
+   "src": "L013679.A18.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재12조등록",
+   "owner": "A22.N2",
+   "src": "L013679.A22.P2",
+   "status": "typed",
+   "stem": "재□등록",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013679.A12"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "5년경과",
+   "owner": "A26.N1",
+   "src": "L013679.A26.P1",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "5년경과",
+   "owner": "A26.N2",
+   "src": "L013679.A26.P2",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "상법466권리",
+   "owner": "A28.N1",
+   "reason": "digits not understood: '466'",
+   "src": "L013679.A28.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제30조해당자",
+   "owner": "A30.N1",
+   "src": "L013679.A30",
+   "status": "typed",
+   "stem": "□해당자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013679.A30"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자이익",
+   "owner": "A30.N1",
+   "src": "L013679.A30",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년이내",
+   "owner": "A38.N3",
+   "src": "L013679.A38.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "상법466권리행사",
+   "owner": "A40.N1",
+   "reason": "digits not understood: '466'",
+   "src": "L013679.A40.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "민법704조배제",
+   "owner": "A58.N1",
+   "ref": {
+    "art": 704,
+    "law_unresolved": true
+   },
+   "src": "L013679.A58",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제60조제1항각호행위",
+   "owner": "A60.N3",
+   "src": "L013679.A60.P2",
+   "status": "typed",
+   "stem": "□각호행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013679.A60.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호사유",
+   "owner": "A62.N2",
+   "src": "L013679.A62.P2",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013679.A62.P2.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제50조제4항",
+   "owner": "A63.N3",
+   "src": "L013679.A63.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013679.A50.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1호",
+   "owner": "A70_2.N2",
+   "src": "L013679.A70_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013679.A70_2.P2.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제2호",
+   "owner": "A70_2.N2",
+   "src": "L013679.A70_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013679.A70_2.P2.I2"
+    }
+   ]
+  }
+ ]
+}

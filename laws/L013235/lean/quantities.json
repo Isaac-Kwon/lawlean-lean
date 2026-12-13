@@ -1,0 +1,162 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 8,
+  "typed_denotes": 2,
+  "typed_generic": 4,
+  "typed_span": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "기한30일이내",
+   "owner": "A5.N8",
+   "src": "L013235.A5.P5",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제18조위반",
+   "owner": "A7.N1",
+   "src": "L013235.A7.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013235.A18"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조준용",
+   "owner": "A11.N6",
+   "src": "L013235.A11.P5",
+   "status": "typed",
+   "stem": "□준용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013235.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "위원수이내25",
+   "owner": "A13.N2",
+   "src": "L013235.A13.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연장1회",
+   "owner": "A14.N3",
+   "src": "L013235.A14.P3",
+   "status": "typed",
+   "stem": "연장□",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기한10일전",
+   "owner": "A15.N4",
+   "src": "L013235.A15.P2",
+   "status": "typed",
+   "stem": "기한□전",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기한5일이내",
+   "owner": "A15.N7",
+   "src": "L013235.A15.P3",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 5,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년이내",
+   "owner": "A25.N9",
+   "src": "L013235.A25.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제3항",
+   "owner": "A29.N7",
+   "src": "L013235.A29.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013235.A29.P3"
+    }
+   ]
+  }
+ ]
+}

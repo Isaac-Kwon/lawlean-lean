@@ -1,8 +1,40 @@
 {
  "entries": [
   {
-   "ident": "T14ilinae",
-   "term": "<<14일이내>>"
+   "ident": "QQGyeongu",
+   "term": "<<□□경우>>"
+  },
+  {
+   "ident": "QGyeoljeong",
+   "term": "<<□결정>>"
+  },
+  {
+   "ident": "QTtoneunQSingoseo",
+   "term": "<<□또는□신고서>>"
+  },
+  {
+   "ident": "QButeoQKkajijeokyong",
+   "term": "<<□부터□까지적용>>"
+  },
+  {
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QSayu12",
+   "term": "<<□사유/1.2>>"
+  },
+  {
+   "ident": "QSo",
+   "term": "<<□소>>"
+  },
+  {
+   "ident": "QSincheong",
+   "term": "<<□신청>>"
+  },
+  {
+   "ident": "QUigyeongu",
+   "term": "<<□의경우>>"
   },
   {
    "ident": "Gakha",
@@ -563,10 +595,6 @@
   {
    "ident": "Minsajiphaengbeop",
    "term": "<<민사집행법>>"
-  },
-  {
-   "ident": "Minsajiphaengbeop44jojunyong",
-   "term": "<<민사집행법44조준용>>"
   },
   {
    "ident": "Minsajiphaengbeop4647",
@@ -1489,8 +1517,8 @@
    "term": "<<이의기간>>"
   },
   {
-   "ident": "Iuigigan14il",
-   "term": "<<이의기간14일>>"
+   "ident": "IuigiganQ",
+   "term": "<<이의기간□>>"
   },
   {
    "ident": "Iuigigangyeonggwa",
@@ -1557,8 +1585,8 @@
    "term": "<<이자/1>>"
   },
   {
-   "ident": "Ijaiyul6peosenteu",
-   "term": "<<이자이율6퍼센트>>"
+   "ident": "IjaiyulQ",
+   "term": "<<이자이율□>>"
   },
   {
    "ident": "Ihaegwangyein",
@@ -1713,36 +1741,8 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je12jojunyong",
-   "term": "<<제12조준용>>"
-  },
-  {
-   "ident": "Je16jo",
-   "term": "<<제16조>>"
-  },
-  {
    "ident": "Je1simbeopwon",
    "term": "<<제1심법원>>"
-  },
-  {
-   "ident": "Je1hanggyeoljeong",
-   "term": "<<제1항결정>>"
-  },
-  {
-   "ident": "Je1hangso",
-   "term": "<<제1항소>>"
-  },
-  {
-   "ident": "Je1hangsincheong",
-   "term": "<<제1항신청>>"
-  },
-  {
-   "ident": "Je1hanguigyeongu",
-   "term": "<<제1항의경우>>"
-  },
-  {
-   "ident": "Je1hangje2hanggyeongu",
-   "term": "<<제1항제2항경우>>"
   },
   {
    "ident": "Je1hangjikmu",
@@ -1753,64 +1753,8 @@
    "term": "<<제1호채권>>"
   },
   {
-   "ident": "Je27jo2hangsayu",
-   "term": "<<제27조2항사유>>"
-  },
-  {
-   "ident": "Je27joje2hangsayu",
-   "term": "<<제27조제2항사유>>"
-  },
-  {
-   "ident": "Je2hanggyeoljeong",
-   "term": "<<제2항결정>>"
-  },
-  {
-   "ident": "Je2hangttoneunje3hangsingoseo",
-   "term": "<<제2항또는제3항신고서>>"
-  },
-  {
-   "ident": "Je2hangjunyong",
-   "term": "<<제2항준용>>"
-  },
-  {
    "ident": "Je2hochaegwon",
    "term": "<<제2호채권>>"
-  },
-  {
-   "ident": "Je32jogyeoljeong",
-   "term": "<<제32조결정>>"
-  },
-  {
-   "ident": "Je3hangdanseo",
-   "term": "<<제3항단서>>"
-  },
-  {
-   "ident": "Je3hangjunyong",
-   "term": "<<제3항준용>>"
-  },
-  {
-   "ident": "Je42joje2hangbuteoje4hangkkajijeokyong",
-   "term": "<<제42조제2항부터제4항까지적용>>"
-  },
-  {
-   "ident": "Je71jo1hochaegwon",
-   "term": "<<제71조1호채권>>"
-  },
-  {
-   "ident": "Je71jo2hochaegwon",
-   "term": "<<제71조2호채권>>"
-  },
-  {
-   "ident": "Je71jo3hochaegwon",
-   "term": "<<제71조3호채권>>"
-  },
-  {
-   "ident": "Je80joje2hosayu",
-   "term": "<<제80조제2호사유>>"
-  },
-  {
-   "ident": "Je91joje5hangjunyong",
-   "term": "<<제91조제5항준용>>"
   },
   {
    "ident": "Jegi",
@@ -2003,14 +1947,6 @@
   {
    "ident": "Junyongdaesang",
    "term": "<<준용대상>>"
-  },
-  {
-   "ident": "Junyongdoeneunje21joje1hangdanseo",
-   "term": "<<준용되는제21조제1항단서>>"
-  },
-  {
-   "ident": "Junyongdoeneunje25joje2hang",
-   "term": "<<준용되는제25조제2항>>"
   },
   {
    "ident": "Jungji",

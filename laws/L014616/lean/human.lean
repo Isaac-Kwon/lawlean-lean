@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014616
 open Lawlean Lawlean.Sym
 
-opaque «14일이상» : World → Entity → Prop
-opaque «30일이상» : World → Entity → Prop
-opaque «60일이내» : World → Entity → Prop
 opaque «감정평가법인등» : World → Entity → Prop
 opaque «개의» : World → Entity → Prop
 opaque «건축물또는토지소유» : World → Entity → Prop
@@ -102,9 +99,6 @@ opaque «적용» : World → Entity → Entity → Prop
 opaque «적용배제» : World → Entity → Entity → Prop
 opaque «전체회의개최/1» : World → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
-opaque «제1항에도불구하고» : World → Entity → Prop
-opaque «제21조제1항» : World → Entity → Prop
-opaque «제42조» : World → Entity → Prop
 opaque «제기» : World → Entity → Entity → Entity → Prop
 opaque «제안» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
@@ -138,6 +132,18 @@ opaque «협의성립되지아니함» : World → Entity → Prop
 opaque «환지» : World → Entity → Prop
 opaque «활용» : World → Entity → Entity → Prop
 
+opaque «□에도불구하고» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «사업시행자가□철거시도» : Quantity.Value → World → Entity → Prop
+opaque «이내□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «인정기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «최대□» : Quantity.Value → World → Entity → Prop
+opaque «최소□» : Quantity.Value → World → Entity → Prop
+opaque «최소□통지» : Quantity.Value → World → Entity → Prop
+opaque «토지등소유자□» : Quantity.Value → World → Entity → Prop
+opaque «토지면적□» : Quantity.Value → World → Entity → Prop
+opaque «토지면적□토지소유자» : Quantity.Value → World → Entity → Prop
+
 opaque «도시지역» : World → Entity → Prop
 
 opaque «지정고시» : World → Entity → Prop
@@ -159,10 +165,6 @@ opaque «토지등소유자동의서» : World → Entity → Prop
 opaque «동의포함» : World → Entity → Entity → Prop
 
 opaque «지정동의기한내» : World → Entity → Entity → Prop
-
-opaque «토지등소유자3분의2이상» : World → Entity → Prop
-
-opaque «토지면적2분의1이상토지소유자» : World → Entity → Prop
 
 opaque «지정신청등필요사항» : World → Entity → Prop
 def «지정신청등필요사항».delegated : Delegated Unit :=
@@ -458,8 +460,6 @@ opaque «상속» : World → Entity → Prop
 
 opaque «공유자» : World → Entity → Entity → Prop
 
-opaque «1세대구성» : World → Entity → Entity → Prop
-
 opaque «여러토지등소유자» : World → Entity → Prop
 
 opaque «양도인» : World → Entity → Entity → Prop
@@ -509,10 +509,6 @@ opaque «찬성» : World → Entity → Entity → Prop
 opaque «출석» : World → Entity → Entity → Prop
 
 opaque «과반수» : World → Entity → Prop
-
-opaque «3분의2이상» : World → Entity → Prop
-
-opaque «토지면적2분의1이상» : World → Entity → Prop
 
 opaque «사업시행계획서작성변경» : World → Entity → Prop
 
@@ -838,18 +834,6 @@ opaque «분양받으려는자» : World → Entity → Prop
 
 opaque «관계서류사본» : World → Entity → Prop
 
-opaque «제13조제2호해당» : World → Entity → Prop
-
-opaque «최소30일» : World → Entity → Prop
-
-opaque «최소30일통지» : World → Entity → Prop
-
-opaque «최대60일» : World → Entity → Prop
-
-opaque «이내120일» : World → Entity → Entity → Prop
-
-opaque «이내30일» : World → Entity → Entity → Prop
-
 opaque «공보» : World → Entity → Prop
 
 opaque «통보» : World → Entity → Prop
@@ -960,8 +944,6 @@ opaque «특보발표» : World → Entity → Prop
 
 opaque «관리처분계획인가받음» : World → Entity → Entity → Prop
 
-opaque «사업시행자가제2항철거시도» : World → Entity → Prop
-
 opaque «토지등소유자권리의무» : World → Entity → Prop
 
 opaque «영향» : World → Entity → Entity → Prop
@@ -1067,8 +1049,6 @@ opaque «분양자» : World → Entity → Entity → Prop
 opaque «이전된대지건물» : World → Entity → Entity → Prop
 
 opaque «토지등소유자분양» : World → Entity → Entity → Prop
-
-opaque «복합개발방식13조1호» : World → Entity → Prop
 
 opaque «관리처분계획준용» : World → Entity → Prop
 
@@ -1312,7 +1292,7 @@ def A2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업시행예정자 (사업시행자가 되려는 자 (제6조 제1항에 따라 결정))
     subject := fun w (x, i, e) => («사업시행예정자» w x)
     --| 조건: 도심복합개발혁신지구 (x 는 도심복합개발혁신지구 (제9조에 따라 지정·고시된 지구)), 토지등소유자3분의2이상 (x 는 토지등소유자 3분의 2 이상 동의 요건), 토지면적2분의1이상토지소유자 (x 는 토지면적 2분의 1 이상 토지소유자 동의 요건)
-    cond := fun w (x, i, e) => ((«도심복합개발혁신지구» w i) ∧ («지정신청전» w e) ∧ («토지등소유자3분의2이상» w i) ∧ («토지면적2분의1이상토지소유자» w i))
+    cond := fun w (x, i, e) => ((«도심복합개발혁신지구» w i) ∧ («지정신청전» w e) ∧ («토지등소유자□» (.bound .ge (.ratio (mkRat 2 3))) w i) ∧ («토지면적□토지소유자» (.bound .ge (.ratio (mkRat 1 2))) w i))
     --| 행위: 동의서제출 (사건 e 로 x 가 동의서 y 를 시장ㆍ군수등에게 제출한다)
     act := fun w (x, i, e) => (∃ e : Entity, ((«동의서제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«상대방» w e i)) }
 
@@ -1476,7 +1456,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 복합개발계획 (x 는 복합개발계획), 입안 (x 가 복합개발계획 y 를 입안한다)
     cond := fun w (x, p, y) => ((«복합개발계획» w p) ∧ («입안» w x p))
     --| 행위: 주민공람 (사건 e 로 x 가 주민 y 에게 30일 이상 공람한다), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, p, y) => (∃ e : Entity, ((«주민공람» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto10 : Entity, ((«30일이상» w auto10) ∧ («기한» w e auto10))))) }
+    act := fun w (x, p, y) => (∃ e : Entity, ((«주민공람» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.bound .ge (.period { days := 30 }))) ∧ («기한» w e auto10))))) }
 
 --| 도심 복합개발 지원에 관한 법률 · L014616.A7.P1 · 규범 N2 (obligation)
 --| 병렬 2/2 - 타당하다고 인정되면 계획에 반영
@@ -1512,7 +1492,7 @@ def A7.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (l, p, k) => («복합개발계획통지» w k p)
     --| 행위: 지방의회의견제시 (사건 e 로 지방의회 x 가 y 에 대해 60일 이내 의견을 제시한다), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (l, p, k) => (∃ e : Entity, ((«지방의회의견제시» w e p) ∧ Sym.«행위자» w e l ∧ (∃ auto11 : Entity, ((«60일이내» w auto11) ∧ («기한» w e auto11))))) }
+    act := fun w (l, p, k) => (∃ e : Entity, ((«지방의회의견제시» w e p) ∧ Sym.«행위자» w e l ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.bound .le (.period { days := 60 }))) ∧ («기한» w e auto11))))) }
 
 --| 도심 복합개발 지원에 관한 법률 · L014616.A7.P3 · 규범 N6 (permission)
 --| 제1항·제2항에도 불구하고; 대통령령 위임 기준은 경미변경
@@ -1534,7 +1514,7 @@ def A7.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수등 (x 는 시장·군수 등)
     subject := fun w (x, p, m) => («시장군수등» w x)
     --| 조건: 복합개발계획 (x 는 복합개발계획), 입안 (x 가 복합개발계획 y 를 입안한다), 귀속처분사항포함 (x 는 기반시설·국유공유재산의 귀속 및 처분 사항이 포함된 계획)
-    cond := fun w (x, p, m) => ((«복합개발계획» w p) ∧ («입안» w x p) ∧ («귀속처분사항포함» w p) ∧ (∃ auto12 : Entity, ((«제42조» w auto12) ∧ («참조» w p auto12))))
+    cond := fun w (x, p, m) => ((«복합개발계획» w p) ∧ («입안» w x p) ∧ («귀속처분사항포함» w p) ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.ref "L014616.A42")) ∧ («참조» w p auto12))))
     --| 행위: 관리청의견청취 (사건 e 로 x 가 y 관리청의 의견을 듣는다)
     act := fun w (x, p, m) => (∃ e : Entity, ((«관리청의견청취» w e m) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e m ∧ (∃ auto13 : Entity, ((«미리» w auto13) ∧ («시기» w e auto13))))) }
 
@@ -1633,7 +1613,7 @@ def A9.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지구 (도심복합개발혁신지구), 고시 (사건 e 로 공사완료가 공보에 고시됨)
     cond := fun w (x, i, s) => ((«지구» w i) ∧ («고시» w x i))
     --| 행위: 공람 (사건 e 로 서류 s 를 일반인이 공람할 수 있게 한다), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i, s) => (∃ e : Entity, ((«공람/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (∃ auto14 : Entity, ((«14일이상» w auto14) ∧ («기간/2» w e auto14))))) }
+    act := fun w (x, i, s) => (∃ e : Entity, ((«공람/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.bound .ge (.period { days := 14 }))) ∧ («기간/2» w e auto14))))) }
 
 --| 도심 복합개발 지원에 관한 법률 · L014616.A9.P6 · 규범 N7 (declaration)
 def A9.N7 : NormB (Entity × Entity × Entity) :=
@@ -1677,7 +1657,7 @@ def A10.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («자» w x)
     --| 조건: 개발행위 (x 는 개발행위 (국토계획법 제56조)), 재난수습응급조치 (x 는 재해 복구 또는 재난 수습에 필요한 응급조치), 안전조치 (x 는 기존 건축물 안전사고 우려에 대한 안전조치), 대통령령경미행위
-    cond := fun w (x, y) => (((«제1항에도불구하고» w x) ∧ («개발행위» w y) ∧ («재난수습응급조치» w y)) ∨ («안전조치» w y) ∨ («대통령령경미행위» w y))
+    cond := fun w (x, y) => (((«□에도불구하고» (.ref "L014616.A10.P1") w x) ∧ («개발행위» w y) ∧ («재난수습응급조치» w y)) ∨ («안전조치» w y) ∨ («대통령령경미행위» w y))
     --| 행위: 허가없이개발행위 (x 가 허가 없이 행위 y 를 함)
     act := fun w (x, y) => («허가없이개발행위» w x y)
     --| 면제: 재난수습응급조치 (x 는 재해 복구 또는 재난 수습에 필요한 응급조치), 안전조치 (x 는 기존 건축물 안전사고 우려에 대한 안전조치), 대통령령경미행위
@@ -1851,7 +1831,7 @@ def A16.N3 : NormB (Entity × Entity) :=
     --| 면제: -
     exempt := fun w (x, e) => False
     --| 대체 이행: 3분의2이상 (x 는 3분의 2 이상 요건), 토지면적2분의1이상 (x 는 토지면적의 2분의 1 이상 요건), 사업시행계획서작성변경 (x 는 제19조에 따른 사업시행계획서의 작성 또는 변경 사건)
-    alt := fun w (x, e) => ((«3분의2이상» w x) ∧ («토지면적2분의1이상» w x) ∧ («사업시행계획서작성변경» w e)) }
+    alt := fun w (x, e) => ((Quantity.denotes w x (.bound .ge (.ratio (mkRat 2 3)))) ∧ («토지면적□» (.bound .ge (.ratio (mkRat 1 2))) w x) ∧ («사업시행계획서작성변경» w e)) }
 
 --| 도심 복합개발 지원에 관한 법률 · L014616.A17.P1 · 규범 N1 (obligation)
 --| y 는 건설산업기본법 제9조 건설사업자 또는 주택법 제7조제1항 등록사업자
@@ -2052,7 +2032,7 @@ def A22.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지방자치단체장 (x 는 지방자치단체의 장), 사업시행자 (x 는 복합개발사업의 사업시행자 (L014616.A2.I4))
     subject := fun w (x, d, e) => (∃ g : Entity, ((«지방자치단체장» w x) ∨ («사업시행자» w x)))
     --| 조건: 통합심의신청 (사건 e 로 x 가 통합심의를 신청한다), 관련 (서류 d 가 조문 c 와 관련된다)
-    cond := fun w (x, d, e) => ((«통합심의신청» w e x) ∧ (∃ auto20 : Entity, ((«제21조제1항» w auto20) ∧ («관련» w d auto20))))
+    cond := fun w (x, d, e) => ((«통합심의신청» w e x) ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.ref "L014616.A21.P1")) ∧ («관련» w d auto20))))
     --| 행위: 서류첨부 (사건 e 로 서류 d 가 첨부된다)
     act := fun w (x, d, e) => (∃ f : Entity, («서류첨부» w f d)) }
 
@@ -2356,7 +2336,7 @@ def A29.N1 : NormB (Entity × Entity) :=
     --| 조건: 사업시행계획인가고시 (x 는 사업시행계획인가의 고시가 있은 사건)
     cond := fun w (x, d) => («사업시행계획인가고시» w d)
     --| 행위: 통지 (사건 e 는 사항 c 의 통지), 토지등소유자 (x 는 도심복합개발혁신지구 내 토지등소유자), 이내120일 (사건 e 는 기준 a 로부터 120일 이내에 일어남)
-    act := fun w (x, d) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto21 : Entity, ((«토지등소유자» w auto21) ∧ Sym.«상대방» w e auto21)) ∧ Sym.«내용» w e c ∧ («이내120일» w e d))) }
+    act := fun w (x, d) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto21 : Entity, ((«토지등소유자» w auto21) ∧ Sym.«상대방» w e auto21)) ∧ Sym.«내용» w e c ∧ («이내□» (.period { days := 120 }) w e d))) }
 
 --| 도심 복합개발 지원에 관한 법률 · L014616.A29.P1 · 규범 N2 (obligation)
 --| 해당 지역 일간신문 공고
@@ -2382,7 +2362,7 @@ def A29.N3 : NormB (Entity × Entity) :=
     --| 조건: 분양신청기간 (x 는 분양신청을 할 수 있는 기간)
     cond := fun w (x, d) => («분양신청기간» w d)
     --| 행위: 최소30일통지 (x 는 통지한 날부터 30일 이상의 기간), 최대60일 (x 는 통지한 날부터 60일 이내의 기간)
-    act := fun w (x, d) => ((«최소30일통지» w d) ∧ («최대60일» w d)) }
+    act := fun w (x, d) => ((«최소□통지» (.period { days := 30 }) w d) ∧ («최대□» (.period { days := 60 }) w d)) }
 
 --| 도심 복합개발 지원에 관한 법률 · L014616.A29.P3 · 규범 N4 (obligation)
 --| 방법·절차는 대통령령 위임
@@ -2406,9 +2386,9 @@ def A29.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 관리처분계획인가신청 (x 는 제26조에 따른 관리처분계획인가 신청)
     cond := fun w (x, e, d) => ((«관리처분계획인가신청» w e) ∧ Sym.«대상» w e d)
     --| 행위: 공람 (사건 e 로 서류 s 를 일반인이 공람할 수 있게 한다), 토지등소유자 (x 는 도심복합개발혁신지구 내 토지등소유자), 관계서류사본 (x 는 관리처분계획인가 신청 전 공람할 관계 서류의 사본), 최소30일 (x 는 30일 이상의 기간), 의견청취 (사건 e 로 x 가 y 에 대한 주민 의견을 듣는다)
-    act := fun w (x, e, d) => (∃ e2 c : Entity, ((«공람/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto24 : Entity, ((«토지등소유자» w auto24) ∧ Sym.«상대방» w e2 auto24)) ∧ (∃ auto25 : Entity, ((«관계서류사본» w auto25) ∧ Sym.«대상» w e2 auto25)) ∧ («최소30일» w e2) ∧ (∃ e3 : Entity, ((«의견청취/1» w e3) ∧ Sym.«행위자» w e3 x))))
+    act := fun w (x, e, d) => (∃ e2 c : Entity, ((«공람/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto24 : Entity, ((«토지등소유자» w auto24) ∧ Sym.«상대방» w e2 auto24)) ∧ (∃ auto25 : Entity, ((«관계서류사본» w auto25) ∧ Sym.«대상» w e2 auto25)) ∧ («최소□» (.period { days := 30 }) w e2) ∧ (∃ e3 : Entity, ((«의견청취/1» w e3) ∧ Sym.«행위자» w e3 x))))
     --| 면제: 제13조제2호해당 (x 는 제13조제2호에 해당하는 시행방식), 경미변경 (제7조제3항에 따른 경미한 사항 변경 사건)
-    exempt := fun w (x, e, d) => ((«제13조제2호해당» w d) ∨ («경미변경» w d)) }
+    exempt := fun w (x, e, d) => ((«□해당» (.ref "L014616.A13.I2") w d) ∨ («경미변경» w d)) }
 
 --| 도심 복합개발 지원에 관한 법률 · L014616.A29.P5 · 규범 N6 (obligation)
 --| 결정 후 사업시행자에게 통보
@@ -2420,7 +2400,7 @@ def A29.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 관리처분계획인가신청 (x 는 제26조에 따른 관리처분계획인가 신청)
     cond := fun w (x, e, d) => ((«관리처분계획인가신청» w e) ∧ Sym.«대상» w e d)
     --| 행위: 결정 (x 는 결정), 인가여부 (x 는 관리처분계획 인가 여부), 이내30일 (사건 e 는 기준 a 로부터 30일 이내에 일어남), 통보 (x 는 사업시행자에게 알리는 행위), 사업시행자 (x 는 복합개발사업의 사업시행자 (L014616.A2.I4))
-    act := fun w (x, e, d) => (∃ e2 c : Entity, ((«결정» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ («인가여부» w c) ∧ («이내30일» w e2 e) ∧ (∃ e3 : Entity, ((«통보» w e3) ∧ Sym.«행위자» w e3 x ∧ (∃ auto26 : Entity, ((«사업시행자» w auto26) ∧ Sym.«상대방» w e3 auto26)) ∧ Sym.«내용» w e3 c)))) }
+    act := fun w (x, e, d) => (∃ e2 c : Entity, ((«결정» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ («인가여부» w c) ∧ («이내□» (.period { days := 30 }) w e2 e) ∧ (∃ e3 : Entity, ((«통보» w e3) ∧ Sym.«행위자» w e3 x ∧ (∃ auto26 : Entity, ((«사업시행자» w auto26) ∧ Sym.«상대방» w e3 auto26)) ∧ Sym.«내용» w e3 c)))) }
 
 --| 도심 복합개발 지원에 관한 법률 · L014616.A29.P6 · 규범 N7 (obligation)
 --| 해당 지방자치단체 공보 고시
@@ -2542,7 +2522,7 @@ def A31.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수등 (x 는 시장·군수 등)
     subject := fun w (x, i, e) => («시장군수등» w x)
     --| 조건: 사업시행자가제2항철거시도 (i 는 사업시행자가 제2항에 따라 철거하거나 점유자를 퇴거시키려는 건축물), 시기제한 (e 는 제4항 각 호의 어느 하나에 해당하는 시기에 해당한다), 준하는시기 (제1호부터 제3호까지에 준하는 시기)
-    cond := fun w (x, i, e) => ((«사업시행자가제2항철거시도» w i) ∧ ((«시기제한» w e) ∨ (OT.evaluative "제1호부터 제3호까지에 준하는 시기" "L014616.A31.P4.I4" w e)))
+    cond := fun w (x, i, e) => ((«사업시행자가□철거시도» (.ref "L014616.A31.P2") w i) ∧ ((«시기제한» w e) ∨ (OT.evaluative "제1호부터 제3호까지에 준하는 시기" "L014616.A31.P4.I4" w e)))
     --| 행위: 철거 (e 는 건축물 y 를 철거하는 사건), 퇴거 (e 는 점유자 y 를 퇴거시키는 사건)
     act := fun w (x, i, e) => (¬ («철거» w e i) ∧ ¬ («퇴거» w e i)) }
 
@@ -2864,7 +2844,7 @@ def A43.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 사업시행자 (x 는 복합개발사업의 사업시행자 (L014616.A2.I4))
     subject := fun w (x, i, k, a) => («사업시행자» w x)
     --| 조건: 도심복합개발혁신지구 (x 는 도심복합개발혁신지구 (제9조에 따라 지정·고시된 지구)), 지정고시일당시 (사건 a 는 개체 y 의 지정ㆍ고시일 당시 시점), 거주 (x 가 개체 y 에서 거주한다), 영업활동 (x 가 개체 y 에서 영업활동을 한다), 인정기간3개월이상 (x 가 개체 y 에서 3개월 이상 머묾)
-    cond := fun w (x, i, k, a) => ((«도심복합개발혁신지구» w i) ∧ («지정고시일당시» w a i) ∧ ((«거주» w k i) ∨ («영업활동» w k i)) ∧ (Sym.evaluative2 "3개월 이상" "L014616.A43.P1" w k i))
+    cond := fun w (x, i, k, a) => ((«도심복합개발혁신지구» w i) ∧ («지정고시일당시» w a i) ∧ ((«거주» w k i) ∨ («영업활동» w k i)) ∧ («인정기간□» (.bound .ge (.period { months := 3 })) w k i))
     --| 행위: 소유자 (x 는 물건 y 의 소유자), 주거이전비 (x 는 주거이전비 등 보상금)
     act := fun w (x, i, k, a) => (∀ y : Entity, (((«소유자» w y i) ∨ («세입자» w y i)) → (∃ e c : Entity, ((«보상» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («주거이전비» w c))))) }
 

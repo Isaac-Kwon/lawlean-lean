@@ -1,22 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T2bae",
-   "term": "<<2배>>"
-  },
-  {
-   "ident": "T38peosenteugeumaek",
-   "term": "<<38퍼센트금액>>"
-  },
-  {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T3nyeonchogwa",
-   "term": "<<3년초과>>"
-  },
-  {
    "ident": "T43peosenteugeumaek",
    "term": "<<43퍼센트금액>>"
   },
@@ -25,12 +9,32 @@
    "term": "<<4년분연금상당>>"
   },
   {
-   "ident": "T5peosenteugeumaek",
-   "term": "<<5퍼센트금액>>"
+   "ident": "QGakhogeupyeo",
+   "term": "<<□각호급여>>"
   },
   {
-   "ident": "T65peosenteu",
-   "term": "<<65퍼센트>>"
+   "ident": "QGeumaek",
+   "term": "<<□금액>>"
+  },
+  {
+   "ident": "QGeupyeo",
+   "term": "<<□급여>>"
+  },
+  {
+   "ident": "QDanseo",
+   "term": "<<□단서>>"
+  },
+  {
+   "ident": "QWiwon",
+   "term": "<<□위원>>"
+  },
+  {
+   "ident": "QIhu",
+   "term": "<<□이후>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gajoksamang",
@@ -949,8 +953,8 @@
    "term": "<<사망조위금>>"
   },
   {
-   "ident": "Samangjowigeum2bae",
-   "term": "<<사망조위금2배>>"
+   "ident": "SamangjowigeumQ",
+   "term": "<<사망조위금□>>"
   },
   {
    "ident": "Samangjowigeumaekgijun",
@@ -1541,12 +1545,8 @@
    "term": "<<요양종료>>"
   },
   {
-   "ident": "Yoyangjongryohu3gaewolinae",
-   "term": "<<요양종료후3개월이내>>"
-  },
-  {
-   "ident": "Yoyangjongryohu3gaewolinae1",
-   "term": "<<요양종료후3개월이내/1>>"
+   "ident": "YoyangjongryohuQ",
+   "term": "<<요양종료후□>>"
   },
   {
    "ident": "Yoyangjisibulihaeng",
@@ -1589,12 +1589,12 @@
    "term": "<<위원/1>>"
   },
   {
-   "ident": "Wiwon100myeonginae",
-   "term": "<<위원100명이내>>"
+   "ident": "WiwonQ",
+   "term": "<<위원□>>"
   },
   {
-   "ident": "Wiwon11myeongisang15myeongiha",
-   "term": "<<위원11명이상15명이하>>"
+   "ident": "WiwonQQ",
+   "term": "<<위원□□>>"
   },
   {
    "ident": "Wiwonjagyeokgigwan",
@@ -1609,8 +1609,8 @@
    "term": "<<위원장/1>>"
   },
   {
-   "ident": "Wiwonjang1myeongpoham50myeonginaewiwon",
-   "term": "<<위원장1명포함50명이내위원>>"
+   "ident": "WiwonjangQPohamQWiwon",
+   "term": "<<위원장□포함□위원>>"
   },
   {
    "ident": "Wiwonhoe",
@@ -1953,8 +1953,8 @@
    "term": "<<장해연금금액/2>>"
   },
   {
-   "ident": "Janghaeyeongeumsangdang5nyeon",
-   "term": "<<장해연금상당5년>>"
+   "ident": "JanghaeyeongeumsangdangQ",
+   "term": "<<장해연금상당□>>"
   },
   {
    "ident": "Janghaeyeongeumsugeupgwon",
@@ -2241,18 +2241,6 @@
    "term": "<<정지전금액>>"
   },
   {
-   "ident": "Je11jojunyong",
-   "term": "<<제11조준용>>"
-  },
-  {
-   "ident": "Je2hanggakhogeupyeo",
-   "term": "<<제2항각호급여>>"
-  },
-  {
-   "ident": "Je2hohaedang",
-   "term": "<<제2호해당>>"
-  },
-  {
    "ident": "Je3ja",
    "term": "<<제3자>>"
   },
@@ -2263,22 +2251,6 @@
   {
    "ident": "Je3jahaengwisayu",
    "term": "<<제3자행위사유>>"
-  },
-  {
-   "ident": "Je3hangje1howiwon",
-   "term": "<<제3항제1호위원>>"
-  },
-  {
-   "ident": "Je4jo2hangdanseo",
-   "term": "<<제4조2항단서>>"
-  },
-  {
-   "ident": "Je6jo2hanghaedang",
-   "term": "<<제6조2항해당>>"
-  },
-  {
-   "ident": "Je8jogeupyeo",
-   "term": "<<제8조급여>>"
   },
   {
    "ident": "Jecheong",
@@ -2613,12 +2585,8 @@
    "term": "<<판결확정/1>>"
   },
   {
-   "ident": "Pyeonggyunaek24bae",
-   "term": "<<평균액24배>>"
-  },
-  {
-   "ident": "Pyeonggyunaek24bae1",
-   "term": "<<평균액24배/1>>"
+   "ident": "PyeonggyunaekQ",
+   "term": "<<평균액□>>"
   },
   {
    "ident": "Poham",

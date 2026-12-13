@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000815
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «감정의뢰/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «건의반영/1» : World → Entity → Prop
@@ -109,6 +108,17 @@ opaque «협조/2» : World → Entity → Entity → Prop
 opaque «협조의뢰/1» : World → Entity → Prop
 opaque «효력유지» : World → Entity → Prop
 
+opaque «□벌금» : Quantity.Value → World → Entity → Prop
+opaque «□범위연장» : Quantity.Value → World → Entity → Prop
+opaque «□죄범함» : Quantity.Value → World → Entity → Prop
+opaque «□처분» : Quantity.Value → World → Entity → Prop
+opaque «□청소년회원가입자» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Entity → Prop
+opaque «검사기간□» : Quantity.Value → World → Entity → Prop
+opaque «재직□» : Quantity.Value → World → Entity → Prop
+opaque «청소년업무□» : Quantity.Value → World → Entity → Prop
+opaque «치료재활기간□» : Quantity.Value → World → Entity → Prop
+
 opaque «청소년보호목적» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
@@ -132,8 +142,6 @@ opaque «영업» : World → Entity → Entity → Prop
 opaque «소» : World → Entity → Prop
 
 opaque «결정» : World → Entity → Prop
-
-opaque «19세미만» : World → Entity → Prop
 
 opaque «영화비디오물» : World → Entity → Prop
 
@@ -501,15 +509,11 @@ opaque «인터넷게임제공자» : World → Entity → Prop
 
 opaque «회원가입» : World → Entity → Entity → Prop
 
-opaque «16세미만» : World → Entity → Prop
-
 opaque «동의받음» : World → Entity → Entity → Entity → Prop
 
 opaque «동의필요사항» : World → Entity → Prop
 def «동의필요사항».delegated : Delegated Unit :=
   { src := "L000815.A24.P2", instrument := "게임산업진흥에 관한 법률", what := "친권자등의 동의에 필요한 사항 (제24조제2항)" }
-
-opaque «16세미만청소년회원가입자» : World → Entity → Prop
 
 opaque «회원가입자친권자등» : World → Entity → Entity → Prop
 
@@ -606,8 +610,6 @@ opaque «무효» : World → Entity → Prop
 opaque «채권» : World → Entity → Prop
 
 opaque «계약» : World → Entity → Prop
-
-opaque «제30조행위» : World → Entity → Entity → Entity → Prop
 
 opaque «채권발생» : World → Entity → Entity → Entity → Prop
 
@@ -733,13 +735,9 @@ def «법률위임사항».delegated : Delegated Unit :=
 
 opaque «변호사» : World → Entity → Prop
 
-opaque «재직5년이상» : World → Entity → Prop
-
 opaque «청소년분야교수» : World → Entity → Prop
 
 opaque «고위공무원실무» : World → Entity → Prop
-
-opaque «청소년업무10년이상» : World → Entity → Prop
 
 opaque «임명» : World → Entity → Entity → Prop
 
@@ -939,10 +937,6 @@ opaque «대통령령에따른방식» : World → Entity → Prop
 def «대통령령에따른방식».delegated : Delegated Unit :=
   { src := "L000815.A46", instrument := "대통령령", what := "처분 이유를 밝히는 방식(바에 따라)" }
 
-opaque «제44조처분» : World → Entity → Prop
-
-opaque «제45조처분» : World → Entity → Prop
-
 opaque «시행인정» : World → Entity → Entity → Prop
 
 opaque «의견청취» : World → Entity → Entity → Prop
@@ -1039,11 +1033,7 @@ opaque «직원» : World → Entity → Prop
 
 opaque «위반행위자벌» : World → Entity → Prop
 
-opaque «징역10년이하» : World → Entity → Prop
-
 opaque «위반행위자» : World → Entity → Prop
-
-opaque «징역5년이하» : World → Entity → Prop
 
 opaque «고용행위» : World → Entity → Entity → Prop
 
@@ -1091,10 +1081,6 @@ opaque «법인벌금과료» : World → Entity → Entity → Prop
 
 opaque «벌금형» : World → Entity → Prop
 
-opaque «5천만원이하벌금» : World → Entity → Prop
-
-opaque «제59조죄범함» : World → Entity → Prop
-
 opaque «시정명령받음» : World → Entity → Entity → Prop
 
 opaque «시정명령이행» : World → Entity → Entity → Prop
@@ -1103,7 +1089,7 @@ opaque «형감경» : World → Entity → Entity → Prop
 
 --| 청소년 보호법 · L000815.A2.I1 · 정의 «청소년»
 def «청소년» : World → Entity → Prop :=
-  fun w x => ((«사람» w x) ∧ («19세미만» w x))
+  fun w x => ((«사람» w x) ∧ (Quantity.ageIs .lt 19 w x))
 
 --| 청소년 보호법 · L000815.A2.I2 · 정의 «매체물»
 def «매체물» : World → Entity → Prop :=
@@ -1147,7 +1133,7 @@ def «인터넷게임» : World → Entity → Prop :=
 
 --| 청소년 보호법 · L000815.A24.P1 · 정의 «16세미만청소년»
 def «16세미만청소년» : World → Entity → Prop :=
-  fun w x => ((«청소년» w x) ∧ («16세미만» w x))
+  fun w x => ((«청소년» w x) ∧ (Quantity.ageIs .lt 16 w x))
 
 --| 청소년 보호법 · L000815.A3.P1 · 정의 «친권자등»
 def «친권자등» : World → Entity → Entity → Prop :=
@@ -1801,7 +1787,7 @@ def A25.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 인터넷게임제공자 (x 는 인터넷게임의 제공자 (부가통신사업자로 신고한 자))
     subject := fun w (x, k, y, c) => («인터넷게임제공자» w x)
     --| 조건: 16세미만청소년회원가입자 (x 는 16세 미만 청소년으로서 인터넷게임 회원가입자), 회원가입자친권자등 (y 는 회원가입자 k 의 친권자등), 게임특성등급유료화 (c 는 제공되는 게임의 특성·등급·유료화정책 등에 관한 기본적인 사항)
-    cond := fun w (x, k, y, c) => ((«16세미만청소년회원가입자» w k) ∧ («회원가입자친권자등» w y k) ∧ («게임특성등급유료화» w c))
+    cond := fun w (x, k, y, c) => ((«□청소년회원가입자» (.bound .lt (.age 16)) w k) ∧ («회원가입자친권자등» w y k) ∧ («게임특성등급유료화» w c))
     --| 행위: -
     act := fun w (x, k, y, c) => (∃ e : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c)) }
 
@@ -1812,7 +1798,7 @@ def A25.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 인터넷게임제공자 (x 는 인터넷게임의 제공자 (부가통신사업자로 신고한 자))
     subject := fun w (x, k, y, c) => («인터넷게임제공자» w x)
     --| 조건: 16세미만청소년회원가입자 (x 는 16세 미만 청소년으로서 인터넷게임 회원가입자), 회원가입자친권자등 (y 는 회원가입자 k 의 친권자등), 결제정보 (c 는 인터넷게임 이용 등에 따른 결제정보)
-    cond := fun w (x, k, y, c) => ((«16세미만청소년회원가입자» w k) ∧ («회원가입자친권자등» w y k) ∧ («결제정보» w c))
+    cond := fun w (x, k, y, c) => ((«□청소년회원가입자» (.bound .lt (.age 16)) w k) ∧ («회원가입자친권자등» w y k) ∧ («결제정보» w c))
     --| 행위: -
     act := fun w (x, k, y, c) => (∃ e : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c)) }
 
@@ -1998,7 +1984,7 @@ def A32.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L000815.A32.P1"
     kind := .constitutive
     --| 주체: 제30조행위 (x 가 사건 e 의 자리에서 제30조 각 호의 행위(청소년에게 성적접대·접객행위 등)를 함, 상대는 y)
-    subject := fun w (x, e, y, c) => (Sym.«행위자» w e x ∧ («제30조행위» w x e y))
+    subject := fun w (x, e, y, c) => (Sym.«행위자» w e x ∧ («□행위» (.ref "L000815.A30") w x e y))
     --| 조건: 채권발생 (x 가 사건 e 와 관련하여 y 에 대해 채권 c 를 가짐), 청소년 (19세 미만인 사람 (해당 해 1월 1일 기준 나이 예외))
     cond := fun w (x, e, y, c) => ((«채권발생/4» w x c e y) ∧ («청소년» w y))
     --| 행위: 무효 (x (법률행위) 는 무효)
@@ -2194,7 +2180,7 @@ def A34_2.N5 : NormB (Entity) :=
     --| 조건: 중독여부판별검사 (사건 e 에서 y 가 청소년 전문 치료기관에서 중독 여부를 판별하기 위한 검사를 받음)
     cond := fun w e => (∃ y : Entity, («중독여부판별검사» w e y))
     --| 행위: 검사기간1개월이내 (검사 기간이 1개월 이내임)
-    act := fun w e => (OT.evaluative "1개월 이내" "L000815.A34_2.P2" w e) }
+    act := fun w e => («검사기간□» (.bound .le (.period { months := 1 })) w e) }
 
 --| 청소년 보호법 · L000815.A34_2.P3 · 규범 N6 (permission)
 --| 신청 주체와 보호처분등은 원문 '대통령령으로 정하는 사람'·'소년법' 에 의존
@@ -2217,7 +2203,7 @@ def A34_2.N7 : NormB (Entity × Entity) :=
     --| 조건: 치료재활 (사건 e 에서 y 가 청소년 전문 치료기관에서 치료와 재활을 받음)
     cond := fun w (x, e) => (∃ y : Entity, («치료재활» w e y))
     --| 행위: 치료재활기간6개월이내 (치료 및 재활 기간이 6개월 이내임), 3개월범위연장 (치료 및 재활 기간을 3개월 범위에서 연장함)
-    act := fun w (x, e) => ((OT.evaluative "6개월 이내" "L000815.A34_2.P3" w e) ∧ (OT.evaluative "3개월의 범위에서 연장" "L000815.A34_2.P3" w e)) }
+    act := fun w (x, e) => ((«치료재활기간□» (.bound .le (.period { months := 6 })) w e) ∧ («□범위연장» (.period { months := 3 }) w e)) }
 
 --| 청소년 보호법 · L000815.A34_2.P4 · 규범 N8 (permission)
 --| 제2항·제3항 결정을 하는 경우에 한함
@@ -2351,7 +2337,7 @@ def A37.N3 : NormB (Entity × Entity) :=
     --| 주체: 위원장 (x 는 청소년보호위원회의 위원장)
     subject := fun w (x, y) => («위원장» w x)
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 재직5년이상 (x 는 판사·검사 또는 변호사로 5년 이상 재직한 사람), 청소년분야교수 (x 는 대학이나 공인된 연구기관에서 부교수 이상 또는 상당직에 있거나 있었던 사람으로서 청소년 관련 분야를 전공한 사람), 고위공무원실무 (x 는 3급 이상 공무원 또는 고위공무원단 소속 공무원, 공공기관 상당직에 있거나 있었던 사람으로서 청소년 관련 업무 실무 경험이 있는 사람), 청소년업무10년이상 (x 는 청소년 시설·단체·각급 교육기관 등에서 청소년 관련 업무를 10년 이상 담당한 사람), 추천 (사건 e 에서 행위자가 상대방을 추천한다)
-    cond := fun w (x, y) => ((«사람» w y) ∧ ((«재직5년이상» w y) ∨ («청소년분야교수» w y) ∨ («고위공무원실무» w y) ∨ («청소년업무10년이상» w y)) ∧ («추천» w x y))
+    cond := fun w (x, y) => ((«사람» w y) ∧ ((«재직□» (.bound .ge (.period { years := 5 })) w y) ∨ («청소년분야교수» w y) ∨ («고위공무원실무» w y) ∨ («청소년업무□» (.bound .ge (.period { years := 10 })) w y)) ∧ («추천» w x y))
     --| 행위: 제청 (사건 e 에서 행위자가 상대방의 임명·위촉을 제청한다), 성평등가족부장관 (x 는 성평등가족부장관), 임명 (사건 e 에서 행위자가 상대방을 임명한다), 위촉 (사건 e 에서 행위자가 상대방을 위촉한다)
     act := fun w (x, y) => (∃ e : Entity, ((«제청/1» w e) ∧ (∃ auto8 : Entity, ((«성평등가족부장관» w auto8) ∧ Sym.«행위자» w e auto8)) ∧ Sym.«상대방» w e y ∧ (∃ b : Entity, (((«임명/1» w b) ∨ («위촉/1» w b)) ∧ Sym.«내용» w e b))))
     --| 대체 이행: 위촉 (사건 e 에서 행위자가 상대방을 위촉한다)
@@ -2436,7 +2422,7 @@ def A39.N1 : NormB (Entity) :=
     --| 조건: 위원임기 (x 는 위원의 임기)
     cond := fun w x => («위원임기» w x)
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w x => (∃ auto9 : Entity, ((«2년» w auto9) ∧ («기간/2» w x auto9))) }
+    act := fun w x => (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 2 })) ∧ («기간/2» w x auto9))) }
 
 --| 청소년 보호법 · L000815.A39.P1 · 규범 N2 (permission)
 --| 단서: 당연직 위원의 임기는 재임기간으로 함(예외 처리)
@@ -2645,7 +2631,7 @@ def A46.N1 : NormB (Entity × Entity) :=
     --| 주체: 성평등가족부장관 (x 는 성평등가족부장관), 시장군수구청장 (x 는 시장·군수·구청장)
     subject := fun w (x, e) => ((«성평등가족부장관» w x) ∨ («시장군수구청장» w x))
     --| 조건: 처분 (x 가 사건 e 로 제44조·제45조에 따른 처분을 함), 제44조처분 (e 가 제44조에 따른 수거·파기 처분임), 제45조처분 (e 가 제45조에 따른 시정명령 처분임)
-    cond := fun w (x, e) => (∃ p : Entity, ((«처분» w e x) ∧ Sym.«대상» w e p ∧ ((«제44조처분» w e) ∨ («제45조처분» w e))))
+    cond := fun w (x, e) => (∃ p : Entity, ((«처분» w e x) ∧ Sym.«대상» w e p ∧ ((«□처분» (.ref "L000815.A44") w e) ∨ («□처분» (.ref "L000815.A45") w e))))
     --| 행위: 처분이유명시 (사건 e 에서 x 가 처분 y 의 이유를 밝힘), 구체적으로 (이유 명시의 구체성 정도 — 불확정 개념), 대통령령에따른방식
     act := fun w (x, e) => (∃ f : Entity, ((«처분이유명시» w f x) ∧ Sym.«대상» w f e ∧ (OT.evaluative "구체적으로" "L000815.A46" w f) ∧ («대통령령에따른방식» w f))) }
 
@@ -2808,7 +2794,7 @@ def A62.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 종업원 (x 는 법인 또는 개인 y 의 대표자, 대리인, 사용인, 그 밖의 종업원 중 하나), 업무관련 (행위 x 는 법인 또는 개인 y 의 업무에 관하여 이루어진 행위), 제재대상행위 (x 는 제55조부터 제57조까지의 어느 하나에 해당하는 위반행위), 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐))
     cond := fun w (y, i, x) => ((«종업원» w x y) ∧ («업무관련» w i y) ∧ («제재대상행위» w i) ∧ («행위» w i))
     --| 행위: 법인벌금과료 (법인 또는 개인 y 에 대하여 벌금형을 과함), 5천만원이하벌금 (x 는 5천만원 이하의 벌금)
-    act := fun w (y, i, x) => ((«법인벌금과료» w i y) ∧ («5천만원이하벌금» w y)) }
+    act := fun w (y, i, x) => ((«법인벌금과료» w i y) ∧ («□벌금» (.bound .le (.money 50000000)) w y)) }
 
 --| 청소년 보호법 · L000815.A62 · 규범 N2 (declaration)
 --| 과(科)한다 선언; 단서는 상당주의감독 시 면제 (그러하지 아니하다)
@@ -2830,7 +2816,7 @@ def A63.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000815.A63"
     kind := .power
     --| 주체: 제59조죄범함 (x 는 제59조의 죄를 범한 자)
-    subject := fun w (x, e, f) => («제59조죄범함» w x)
+    subject := fun w (x, e, f) => («□죄범함» (.ref "L000815.A59") w x)
     --| 조건: 시정명령받음 (x 가 사건 e 로 제45조에 따른 시정명령을 받음), 시정명령이행 (x 가 시정명령 e 를 이행함), 이행 (x 는 채무 y 의 이행 행위)
     cond := fun w (x, e, f) => ((«시정명령받음» w e x) ∧ («시정명령이행» w f x) ∧ («이행» w f e))
     --| 행위: 형 (x 는 형 (형법 제41조의 형의 종류)), 형감경 (사건 e 로 형 y 를 감경함)
@@ -2844,7 +2830,8 @@ def A57 : SanctionB :=
     --| 부과 요건: 위반행위자 (x 는 제30조제4호부터 제6호까지의 위반행위를 한 자)
     trigger := fun w x => («위반행위자» w x)
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 청소년 보호법 · L000815.A58 · 형벌 (필수, 법원)
 def A58 : SanctionB :=
@@ -2874,7 +2861,8 @@ def A61.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A34_2.N1 w (x, c)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 청소년 보호법 · L000815.A61.P2 · 형벌 (필수, 법원)
 def A61.P2 : SanctionB :=
@@ -2884,7 +2872,8 @@ def A61.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ k : Entity, (Sym.NormB.violatedBy A43.N1 w (x, k)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 청소년 보호법 · L000815.A53 · 간주 «공무원»
 def A53 : Deeming :=

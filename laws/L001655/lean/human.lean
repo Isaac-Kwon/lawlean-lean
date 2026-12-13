@@ -82,6 +82,10 @@ opaque «통지/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «통지기한/3» : World → Entity → Entity → Entity → Prop
 opaque «해외체류자구분등록/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «국내□거주목적입국» : Quantity.Value → World → Entity → Prop
+opaque «국외□거주목적출국» : Quantity.Value → World → Entity → Prop
+
 opaque «인구동태파악» : World → Entity → Entity → Prop
 
 opaque «주민생활편익증진» : World → Entity → Prop
@@ -413,8 +417,6 @@ opaque «해외이주신고완료» : World → Entity → Prop
 
 opaque «재외국민신고» : World → Entity → Prop
 
-opaque «국외30일이상거주목적출국» : World → Entity → Prop
-
 opaque «재외국민등록신고» : World → Entity → Prop
 
 opaque «관할구청장» : World → Entity → Entity → Prop
@@ -547,8 +549,6 @@ opaque «최고» : World → Entity → Entity → Prop
 
 opaque «주민등록증발급재외국민해외체류자» : World → Entity → Prop
 
-opaque «국내30일이상거주목적입국» : World → Entity → Prop
-
 opaque «갱신» : World → Entity → Entity → Prop
 
 opaque «검인» : World → Entity → Entity → Prop
@@ -559,11 +559,7 @@ opaque «공과금» : World → Entity → Prop
 
 opaque «이유» : World → Entity → Entity → Prop
 
-opaque «제27조해당» : World → Entity → Prop
-
 opaque «주민등록증» : World → Entity → Prop
-
-opaque «17세이상» : World → Entity → Prop
 
 opaque «체포» : World → Entity → Prop
 
@@ -1554,7 +1550,7 @@ def A19.N3 : NormB (Entity × Entity) :=
     --| 주체: 재외국민신고 (x 는 제10조의2제1항에 따라 신고한 재외국민), 관할구청장 (x 는 사람 y 의 현 거주지를 관할하는 시장·군수 또는 구청장)
     subject := fun w (x, y) => ((«재외국민신고» w y) ∧ («관할구청장» w x y))
     --| 조건: 국외30일이상거주목적출국 (x 가 국외에 30일 이상 거주할 목적으로 출국하려 함)
-    cond := fun w (x, y) => («국외30일이상거주목적출국» w y)
+    cond := fun w (x, y) => («국외□거주목적출국» (.bound .ge (.period { days := 30 })) w y)
     --| 행위: 국외이주신고 (사건 e 는 x 가 대상 c 에 관해 시장·군수·구청장에게 하는 국외이주 신고)
     act := fun w (x, y) => (∃ e : Entity, ((«국외이주신고» w e y) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ («선행» w e))) }
 
@@ -1812,7 +1808,7 @@ def A24.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장ㆍ군수 또는 구청장)
     subject := fun w (e, x, y) => («시장군수구청장» w x)
     --| 조건: 관할구역주민 (y 는 x 의 관할구역에 주민등록이 된 자), 17세이상 (x 는 17세 이상인 자)
-    cond := fun w (e, x, y) => ((«관할구역주민» w y x) ∧ («17세이상» w y))
+    cond := fun w (e, x, y) => ((«관할구역주민» w y x) ∧ (Quantity.ageIs .ge 17 w y))
     --| 행위: 주민등록증 (x 는 주민등록증), 발급 (사건 e 로 주민등록증 c 를 발급하는 행위)
     act := fun w (e, x, y) => (∃ c : Entity, ((«주민등록증» w c) ∧ («발급» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))
     --| 면제: 시각장애인점자증 (x 는 시각장애인용 점자 주민등록증)
@@ -1872,7 +1868,7 @@ def A24.N6 : NormB (Entity × Entity) :=
     --| 주체: 주민등록증발급재외국민해외체류자 (x 는 주민등록증을 발급받지 아니한 17세 이상의 재외국민 또는 해외체류자)
     subject := fun w (y, e) => («주민등록증발급재외국민해외체류자» w y)
     --| 조건: 국내30일이상거주목적입국 (x 가 국내에 30일 이상 거주할 목적으로 입국함)
-    cond := fun w (y, e) => («국내30일이상거주목적입국» w y)
+    cond := fun w (y, e) => («국내□거주목적입국» (.bound .ge (.period { days := 30 })) w y)
     --| 행위: 신청 (x 는 법원에 대한 신청), 시장군수구청장 (x 는 시장ㆍ군수 또는 구청장), 발급 (사건 e 로 주민등록증 c 를 발급하는 행위)
     act := fun w (y, e) => (∃ e z : Entity, ((«신청» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e z ∧ («시장군수구청장» w z) ∧ (∃ auto13 : Entity, ((«발급/1» w auto13) ∧ Sym.«대상» w e auto13)))) }
 
@@ -1897,7 +1893,7 @@ def A24.N9 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장ㆍ군수 또는 구청장)
     subject := fun w (x, e, c) => («시장군수구청장» w x)
     --| 조건: 주민등록증발급 (x 가 y 에게 주민등록증을 발급·재발급함), 제27조해당 (x 는 제27조에 따른 경우에 해당함)
-    cond := fun w (x, e, c) => ((«주민등록증발급/1» w e) ∧ ¬ («제27조해당» w e))
+    cond := fun w (x, e, c) => ((«주민등록증발급/1» w e) ∧ ¬ («□해당» (.ref "L001655.A27") w e))
     --| 행위: 징수 (사건 e 로 c 를 징수함), 수수료
     act := fun w (x, e, c) => (¬ («징수» w e c) ∧ («수수료» w c)) }
 

@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000006
 open Lawlean Lawlean.Sym
 
-opaque T1hoe : World → Entity → Prop
-opaque T30il : World → Entity → Prop
 opaque Gajunggamgyeong : World → Entity → Entity → Prop
 opaque Gajunggamgyeongdaesanggigan : World → Entity → Prop
 opaque Geobu2 : World → Entity → Entity → Prop
@@ -55,6 +53,10 @@ opaque Hyeopjoyocheong1 : World → Entity → Prop
 opaque Hwakingigan1 : World → Entity → Prop
 opaque Hoesu1 : World → Entity → Prop
 opaque Hyoyuljeokchujin : World → Entity → Prop
+
+opaque YeogwonbalgeupgeungeoQ : Quantity.Value → World → Entity → Prop
+opaque YeogwonbalgeupgeungeoQDanseo : Quantity.Value → World → Entity → Prop
+opaque YuhyogiganQ : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
 
@@ -162,17 +164,11 @@ def Josapilyosahang.delegated : Delegated Unit :=
 
 opaque Gwanryeongigwanjang : World → Entity → Prop
 
-opaque Yuhyogigan1nyeoninae : World → Entity → Prop
-
 opaque Yeogwonbalgeupsincheongin : World → Entity → Prop
 
 opaque Yocheong : World → Entity → Entity → Prop
 
 opaque Jaebalgeuphwakingigannaegukoeyeohaengpilyo : World → Entity → Prop
-
-opaque YeogwonbalgeupgeungeoJe12joui3 : World → Entity → Prop
-
-opaque YeogwonbalgeupgeungeoJe9joje4hangdanseo : World → Entity → Prop
 
 opaque Sebusahang : World → Entity → Prop
 def Sebusahang.delegated : Delegated Unit :=
@@ -371,12 +367,6 @@ opaque Jiphaengyuyeyuyegigangyeonggwa : World → Entity → Prop
 opaque Wibeophaengwiyujoehwakjeong : World → Entity → Entity → Prop
 
 opaque Oegukgangjejochi : World → Entity → Entity → Prop
-
-opaque Beopjeonghyeongdangi1nyeonisang : World → Entity → Entity → Prop
-
-opaque Beopjeonghyeongdangimimanjanggi3nyeonisang : World → Entity → Entity → Prop
-
-opaque Beopjeonghyeongdangimimanjanggi3nyeonmiman : World → Entity → Entity → Prop
 
 opaque Indo : World → Entity → Prop
 
@@ -657,7 +647,7 @@ opaque Yeogwondambojegongsuryeong : World → Entity → Entity → Prop
 opaque Yeogwondeung : World → Entity → Prop
 
 def Dansuyeogwon : World → Entity → Prop :=
-  fun w x => ((Yeogwon w x) ∧ (∃ auto1 : Entity, ((T1hoe w auto1) ∧ (Oegukyeohaengganeunghoetsu w x auto1))))
+  fun w x => ((Yeogwon w x) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.count 1 "회")) ∧ (Oegukyeohaengganeunghoetsu w x auto1))))
 
 def Boksuyeogwon : World → Entity → Prop :=
   fun w x => ((Yeogwon w x) ∧ (Oegukyeohaenghoetsumujehan w x))
@@ -745,8 +735,8 @@ def A6.N1 : NormB (Entity × Entity) :=
   { src := "L000006.A6.P1"
     kind := .permission
     subject := fun w (x, i) => (Oegyobujanggwan w x)
-    cond := fun w (x, i) => (((Yeogwonbalgeupsincheongin w i) ∧ (Yocheong1 w i)) ∨ (YeogwonbalgeupgeungeoJe12joui3 w i) ∨ (Jaebalgeuphwakingigannaegukoeyeohaengpilyo w i) ∨ (Gingeupyeogwon w i) ∨ (YeogwonbalgeupgeungeoJe9joje4hangdanseo w i))
-    act := fun w (x, i) => ((Balgeup w x i) ∧ (Dansuyeogwon w i) ∧ (Yuhyogigan1nyeoninae w i)) }
+    cond := fun w (x, i) => (((Yeogwonbalgeupsincheongin w i) ∧ (Yocheong1 w i)) ∨ (YeogwonbalgeupgeungeoQ (.ref "L000006.A12_3") w i) ∨ (Jaebalgeuphwakingigannaegukoeyeohaengpilyo w i) ∨ (Gingeupyeogwon w i) ∨ (YeogwonbalgeupgeungeoQDanseo (.ref "L000006.A9.P4") w i))
+    act := fun w (x, i) => ((Balgeup w x i) ∧ (Dansuyeogwon w i) ∧ (YuhyogiganQ (.bound .le (.period { years := 1 })) w i)) }
 
 def A7.N1 : NormB (Entity × Entity) :=
   { src := "L000006.A7.P2"
@@ -859,7 +849,7 @@ def A11.N3 : NormB (Entity × Entity) :=
     kind := .constitutive
     subject := fun w (e, c) => True
     cond := fun w (e, c) => ((Hwakingigan1 w c) ∧ (Jaebalgeupsincheong1 w e))
-    act := fun w (e, c) => (∃ auto7 : Entity, ((T30il w auto7) ∧ (Giganinae w c auto7))) }
+    act := fun w (e, c) => (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { days := 30 })) ∧ (Giganinae w c auto7))) }
 
 def A12.N1 : NormB (Entity × Entity) :=
   { src := "L000006.A12.P1"

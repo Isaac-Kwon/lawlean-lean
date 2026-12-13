@@ -7,15 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001719
 open Lawlean Lawlean.Sym
 
-opaque «1개월이상3개월이하» : World → Entity → Prop
-opaque «1년» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «3개월» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «3분의1» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
-opaque «6개월이상» : World → Entity → Prop
-opaque «6월30일» : World → Entity → Prop
 opaque «감봉징계/1» : World → Entity → Prop
 opaque «강등징계/1» : World → Entity → Prop
 opaque «강임/1» : World → Entity → Prop
@@ -313,8 +304,16 @@ opaque «환수/1» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 opaque «휴직» : World → Entity → Prop
 opaque «휴직기간/2» : World → Entity → Entity → Prop
-opaque «휴직기간6개월이상» : World → Entity → Prop
 opaque «휴직사유/1» : World → Entity → Prop
+
+opaque «□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□등불구» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□행정소송제기» : Quantity.Value → World → Entity → Prop
+opaque «공소시효□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «근속□» : Quantity.Value → World → Entity → Prop
+opaque «직위해제기간□경과» : Quantity.Value → World → Entity → Prop
+opaque «파견잔여기간□» : Quantity.Value → World → Entity → Prop
+opaque «휴직기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «인사행정기준» : World → Entity → Prop
 
@@ -593,8 +592,6 @@ opaque «행정소송» : World → Entity → Prop
 opaque «소청심사위원회» : World → Entity → Prop
 
 opaque «피고지정» : World → Entity → Entity → Prop
-
-opaque «제1항행정소송제기» : World → Entity → Prop
 
 opaque «대통령처분부작위» : World → Entity → Prop
 
@@ -1228,11 +1225,7 @@ opaque «휴가휴직시작결원보충» : World → Entity → Entity → Prop
 
 opaque «파견결원보충» : World → Entity → Entity → Prop
 
-opaque «파견잔여기간2개월이하» : World → Entity → Prop
-
 opaque «처분무효취소결정» : World → Entity → Entity → Prop
-
-opaque «직위해제기간6개월경과» : World → Entity → Prop
 
 opaque «정원소멸» : World → Entity → Entity → Prop
 
@@ -1756,8 +1749,6 @@ opaque «강임된공무원» : World → Entity → Prop
 
 opaque «상위결원» : World → Entity → Prop
 
-opaque «제40조등불구» : World → Entity → Entity → Prop
-
 opaque «정년» : World → Entity → Prop
 
 opaque «정년도달» : World → Entity → Entity → Prop
@@ -1775,10 +1766,6 @@ opaque «선고유예» : World → Entity → Prop
 opaque «명예퇴직수당지급» : World → Entity → Entity → Prop
 
 opaque «스스로퇴직» : World → Entity → Entity → Prop
-
-opaque «근속20년이상» : World → Entity → Prop
-
-opaque «근속20년미만» : World → Entity → Prop
 
 opaque «환수» : World → Entity → Entity → Prop
 
@@ -1897,8 +1884,6 @@ def «준용위원회심사».delegated : Delegated Unit :=
   { src := "L001719.A76_2.P6", instrument := "대통령령등", what := "다른 법률 적용자와 관련된 고충을 설치된 고충심사위원회가 심사하는 바" }
 
 opaque «준용근거» : World → Entity → Prop
-
-opaque «제76조의2준용» : World → Entity → Entity → Prop
 
 opaque «사망» : World → Entity → Prop
 
@@ -2070,8 +2055,6 @@ opaque «확인기관» : World → Entity → Prop
 
 opaque «퇴직허용» : World → Entity → Entity → Prop
 
-opaque «제2항해당» : World → Entity → Prop
-
 opaque «형사기소» : World → Entity → Prop
 
 opaque «징계의결계류» : World → Entity → Prop
@@ -2155,8 +2138,6 @@ def «징계위원회종류구성권한심의절차».delegated : Delegated Unit
 --| 국가공무원법 · L001719.A78_3.P1 · 정의 «징계의결등»
 opaque «징계의결등» : World → Entity → Prop
 
-opaque «제13조제2항준용» : World → Entity → Entity → Prop
-
 opaque «청구» : World → Entity → Prop
 
 opaque «징계위원회의결» : World → Entity → Entity → Prop
@@ -2188,12 +2169,6 @@ opaque «징역» : World → Entity → Prop
 opaque «자격정지» : World → Entity → Prop
 
 opaque «공소시효» : World → Entity → Prop
-
-opaque «징역3년이하» : World → Entity → Prop
-
-opaque «자격정지3년이하» : World → Entity → Prop
-
-opaque «공소시효10년» : World → Entity → Entity → Prop
 
 opaque «응시자» : World → Entity → Prop
 
@@ -2596,7 +2571,7 @@ def A10.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w x => (∃ t : Entity, ((«임기» w t x) ∧ (∃ auto42 : Entity, ((«3년» w auto42) ∧ («기간/2» w t auto42))))) }
+    act := fun w x => (∃ t : Entity, ((«임기» w t x) ∧ (∃ auto42 : Entity, ((Quantity.denotes w auto42 (.period { years := 3 })) ∧ («기간/2» w t auto42))))) }
 
 --| 국가공무원법 · L001719.A10.P2 · 규범 N5 (permission)
 def A10.N5 : NormB (Entity) :=
@@ -2796,7 +2771,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소속장관 (x 는 소속 장관임), 중앙선관위사무총장 (x 는 중앙선거관리위원회사무총장)
     subject := fun w (x, y, k) => ((«소속장관» w x) ∨ («중앙선관위사무총장» w x))
     --| 조건: 제1항행정소송제기 (사건 e 는 제1항에 따른 행정소송 제기이다), 대통령처분부작위 (사건 k 는 대통령의 처분 또는 부작위이다), 중앙선관위원장처분부작위 (사건 k 는 중앙선거관리위원회위원장의 처분 또는 부작위이다)
-    cond := fun w (x, y, k) => ((«제1항행정소송제기» w k) ∧ ((«대통령처분부작위» w k) ∨ («중앙선관위원장처분부작위» w k)))
+    cond := fun w (x, y, k) => ((«□행정소송제기» (.ref "L001719.A16.P1") w k) ∧ ((«대통령처분부작위» w k) ∨ («중앙선관위원장처분부작위» w k)))
     --| 행위: 피고지정 (x 를 y 의 행정소송 피고로 한다)
     act := fun w (x, y, k) => («피고지정» w x y) }
 
@@ -3343,7 +3318,7 @@ def A28.N6 : NormB (Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, k) => («공무원» w x)
     --| 조건: 퇴직 (x 가 날짜 d 에 당연히 퇴직됨)
-    cond := fun w (x, k) => (∃ b : Entity, ((«5년» w b) ∧ («퇴직» w x b)))
+    cond := fun w (x, k) => (∃ b : Entity, ((Quantity.denotes w b (.period { years := 5 })) ∧ («퇴직» w x b)))
     --| 행위: 근무경력산입 (기간 k 의 근무경력을 경력경쟁채용시험 응시 실적에 넣어 계산함)
     act := fun w (x, k) => ¬ («근무경력산입» w k x) }
 
@@ -4135,11 +4110,11 @@ def A43.N1 : NormB (Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, y) => («공무원» w y)
     --| 조건: 휴직사유 (개인 y 에게 휴직사유 c 가 있다)
-    cond := fun w (x, y) => ((«휴직» w y) ∧ ((«6개월이상» w y) ∧ («휴직사유/1» w y)))
+    cond := fun w (x, y) => ((«휴직» w y) ∧ ((Quantity.denotes w y (.bound .ge (.period { months := 6 }))) ∧ («휴직사유/1» w y)))
     --| 행위: 휴직결원보충가능 (x 는 공무원 y 의 휴직에 따른 결원을 보충할 수 있는 상태(정원 따로 있는 것으로 봄))
     act := fun w (x, y) => («휴직결원보충가능» w x y)
     --| 면제: 휴직기간연장명령 (사건 e 는 휴직기간 연장을 명한 사건 (사건 e, 휴직 y))
-    exempt := fun w (x, y) => (∃ e : Entity, ((«휴직기간연장명령» w e y) ∧ («휴직기간6개월이상» w y))) }
+    exempt := fun w (x, y) => (∃ e : Entity, ((«휴직기간연장명령» w e y) ∧ («휴직기간□» (.bound .ge (.period { months := 6 })) w y))) }
 
 --| 국가공무원법 · L001719.A43.P2 · 규범 N2 (permission)
 --| 대통령령으로 정하는 경우에 한정
@@ -4164,7 +4139,7 @@ def A43.N3 : NormB (Entity × Entity) :=
     --| 행위: 파견결원보충 (x 가 공무원 y 를 파견하는 기간 중 결원을 보충함)
     act := fun w (x, y) => («파견결원보충» w x y)
     --| 면제: 파견잔여기간2개월이하 (x 의 남은 파견기간이 2개월 이하임)
-    exempt := fun w (x, y) => («파견잔여기간2개월이하» w y) }
+    exempt := fun w (x, y) => («파견잔여기간□» (.bound .le (.period { months := 2 })) w y) }
 
 --| 국가공무원법 · L001719.A43.P5 · 규범 N5 (permission)
 def A43.N5 : NormB (Entity × Entity) :=
@@ -4173,11 +4148,11 @@ def A43.N5 : NormB (Entity × Entity) :=
     --| 주체: 임용권자 (x 는 임용권자 또는 임용제청권자)
     subject := fun w (x, y) => («임용권자» w x)
     --| 조건: 직위해제기간6개월경과 (x 의 직위해제 기간이 6개월을 경과함)
-    cond := fun w (x, y) => ((«직위해제» w y) ∧ («직위해제기간6개월경과» w y))
+    cond := fun w (x, y) => ((«직위해제» w y) ∧ («직위해제기간□경과» (.period { months := 6 }) w y))
     --| 행위: 휴직결원보충가능 (x 는 공무원 y 의 휴직에 따른 결원을 보충할 수 있는 상태(정원 따로 있는 것으로 봄))
     act := fun w (x, y) => («휴직결원보충가능» w x y)
     --| 면제: 직위해제기간6개월경과 (x 의 직위해제 기간이 6개월을 경과함), 징계의결요구 (x 는 징계 의결 요구 (징계 의결을 요구하는 행위))
-    exempt := fun w (x, y) => ((«직위해제기간6개월경과» w y) ∧ ¬ («징계의결요구» w y)) }
+    exempt := fun w (x, y) => ((«직위해제기간□경과» (.period { months := 6 }) w y) ∧ ¬ («징계의결요구» w y)) }
 
 --| 국가공무원법 · L001719.A44 · 규범 N1 (prohibition)
 --| 금지 규범: 고의로 방해하거나 부당한 영향을 주는 행위를 하는 것이 금지됨. 부당한 영향은 open texture 개념 '부당한영향'으로 둠
@@ -5094,7 +5069,7 @@ def A72.N1 : NormB (Entity × Entity) :=
     --| 조건: 휴직기간 (x 는 휴직한 기간)
     cond := fun w (x, i) => («휴직기간/2» w x i)
     --| 행위: 휴직연장가능 (휴직 기간 i 를 연장할 수 있다), 연장상한 (휴직 기간 i 는 상한 기간 내에서 연장됨)
-    act := fun w (x, i) => ((«휴직연장가능» w i) ∧ (∃ auto71 : Entity, ((«1년» w auto71) ∧ («연장상한» w i auto71))))
+    act := fun w (x, i) => ((«휴직연장가능» w i) ∧ (∃ auto71 : Entity, ((Quantity.denotes w auto71 (.period { years := 1 })) ∧ («연장상한» w i auto71))))
     --| 면제: 부득이한경우 (부득이한 사정이 있는 상태)
     exempt := fun w (x, i) => ¬ (OT.evaluative "부득이한 경우" "L001719.A72.I1" w x) }
 
@@ -5120,7 +5095,7 @@ def A72.N3 : NormB (Entity × Entity) :=
     --| 조건: 휴직기간 (x 는 휴직한 기간)
     cond := fun w (x, i) => («휴직기간/2» w x i)
     --| 행위: 휴직기간 (x 는 휴직한 기간)
-    act := fun w (x, i) => ((«휴직기간/2» w x i) ∧ (∃ auto73 : Entity, ((«3개월» w auto73) ∧ («기간상한» w i auto73)))) }
+    act := fun w (x, i) => ((«휴직기간/2» w x i) ∧ (∃ auto73 : Entity, ((Quantity.denotes w auto73 (.period { months := 3 })) ∧ («기간상한» w i auto73)))) }
 
 --| 국가공무원법 · L001719.A72.I4 · 규범 N4 (constitutive)
 --| 제71조제2항제1호 휴직 기간은 채용 기간, 민간기업 채용 시 3년 이내
@@ -5132,7 +5107,7 @@ def A72.N4 : NormB (Entity × Entity) :=
     --| 조건: 휴직기간 (x 는 휴직한 기간)
     cond := fun w (x, i) => («휴직기간/2» w x i)
     --| 행위: 채용기간 (휴직 기간 i 는 채용 기간으로 함), 민간기업채용 (x 가 민간기업이나 그 밖의 기관에 채용됨)
-    act := fun w (x, i) => ((«채용기간/1» w i) ∧ ((«민간기업채용» w x) → (∃ auto74 : Entity, ((«3년» w auto74) ∧ («기간상한» w i auto74))))) }
+    act := fun w (x, i) => ((«채용기간/1» w i) ∧ ((«민간기업채용» w x) → (∃ auto74 : Entity, ((Quantity.denotes w auto74 (.period { years := 3 })) ∧ («기간상한» w i auto74))))) }
 
 --| 국가공무원법 · L001719.A72.I5 · 규범 N5 (permission)
 --| 제71조제2항제2호·제6호 휴직 기간 3년 이내, 부득이한 경우 2년 범위 연장
@@ -5144,7 +5119,7 @@ def A72.N5 : NormB (Entity × Entity) :=
     --| 조건: 휴직기간 (x 는 휴직한 기간)
     cond := fun w (x, i) => («휴직기간/2» w x i)
     --| 행위: 휴직연장가능 (휴직 기간 i 를 연장할 수 있다), 연장상한 (휴직 기간 i 는 상한 기간 내에서 연장됨)
-    act := fun w (x, i) => ((«휴직연장가능» w i) ∧ (∃ auto75 : Entity, ((«2년» w auto75) ∧ («연장상한» w i auto75))))
+    act := fun w (x, i) => ((«휴직연장가능» w i) ∧ (∃ auto75 : Entity, ((Quantity.denotes w auto75 (.period { years := 2 })) ∧ («연장상한» w i auto75))))
     --| 면제: 부득이한경우 (부득이한 사정이 있는 상태)
     exempt := fun w (x, i) => ¬ (OT.evaluative "부득이한 경우" "L001719.A72.I1" w x) }
 
@@ -5158,7 +5133,7 @@ def A72.N6 : NormB (Entity × Entity) :=
     --| 조건: 휴직기간 (x 는 휴직한 기간)
     cond := fun w (x, i) => («휴직기간/2» w x i)
     --| 행위: -
-    act := fun w (x, i) => (∃ auto76 : Entity, ((«2년» w auto76) ∧ («기간상한» w i auto76))) }
+    act := fun w (x, i) => (∃ auto76 : Entity, ((Quantity.denotes w auto76 (.period { years := 2 })) ∧ («기간상한» w i auto76))) }
 
 --| 국가공무원법 · L001719.A72.I7 · 규범 N7 (constitutive)
 --| 제71조제2항제4호 휴직 기간은 자녀 1명에 대하여 3년 이내
@@ -5170,7 +5145,7 @@ def A72.N7 : NormB (Entity × Entity) :=
     --| 조건: 휴직기간 (x 는 휴직한 기간)
     cond := fun w (x, i) => («휴직기간/2» w x i)
     --| 행위: -
-    act := fun w (x, i) => (∃ auto77 : Entity, ((«3년» w auto77) ∧ («기간상한» w i auto77))) }
+    act := fun w (x, i) => (∃ auto77 : Entity, ((Quantity.denotes w auto77 (.period { years := 3 })) ∧ («기간상한» w i auto77))) }
 
 --| 국가공무원법 · L001719.A72.I7_2 · 규범 N8 (permission)
 --| 제71조제2항제4호의2 휴직 기간 1년 이내, 부득이한 경우 1년 범위 연장
@@ -5182,7 +5157,7 @@ def A72.N8 : NormB (Entity × Entity) :=
     --| 조건: 휴직기간 (x 는 휴직한 기간)
     cond := fun w (x, i) => («휴직기간/2» w x i)
     --| 행위: 휴직연장가능 (휴직 기간 i 를 연장할 수 있다), 연장상한 (휴직 기간 i 는 상한 기간 내에서 연장됨)
-    act := fun w (x, i) => ((«휴직연장가능» w i) ∧ (∃ auto78 : Entity, ((«1년» w auto78) ∧ («연장상한» w i auto78))))
+    act := fun w (x, i) => ((«휴직연장가능» w i) ∧ (∃ auto78 : Entity, ((Quantity.denotes w auto78 (.period { years := 1 })) ∧ («연장상한» w i auto78))))
     --| 면제: 부득이한경우 (부득이한 사정이 있는 상태)
     exempt := fun w (x, i) => ¬ (OT.evaluative "부득이한 경우" "L001719.A72.I1" w x) }
 
@@ -5196,7 +5171,7 @@ def A72.N9 : NormB (Entity × Entity) :=
     --| 조건: 휴직기간 (x 는 휴직한 기간)
     cond := fun w (x, i) => («휴직기간/2» w x i)
     --| 행위: 재직중총휴직상한 (재직 중 총 휴직 기간이 3년을 넘지 않음)
-    act := fun w (x, i) => ((∃ auto79 : Entity, ((«1년» w auto79) ∧ («기간상한» w i auto79))) ∧ («재직중총휴직상한» w x)) }
+    act := fun w (x, i) => ((∃ auto79 : Entity, ((Quantity.denotes w auto79 (.period { years := 1 })) ∧ («기간상한» w i auto79))) ∧ («재직중총휴직상한» w x)) }
 
 --| 국가공무원법 · L001719.A72.I9 · 규범 N10 (constitutive)
 --| 제71조제1항제6호 휴직 기간은 전임 기간
@@ -5220,7 +5195,7 @@ def A72.N11 : NormB (Entity × Entity) :=
     --| 조건: 휴직기간 (x 는 휴직한 기간)
     cond := fun w (x, i) => («휴직기간/2» w x i)
     --| 행위: -
-    act := fun w (x, i) => (∃ auto80 : Entity, ((«1년» w auto80) ∧ («기간상한» w i auto80))) }
+    act := fun w (x, i) => (∃ auto80 : Entity, ((Quantity.denotes w auto80 (.period { years := 1 })) ∧ («기간상한» w i auto80))) }
 
 --| 국가공무원법 · L001719.A73.P1 · 규범 N1 (prohibition)
 --| 신분은 보유(휴직 중 신분보유는 원문 명시)
@@ -5243,7 +5218,7 @@ def A73.N2 : NormB (Entity × Entity) :=
     --| 조건: 휴직사유소멸 (사건 e 시점에 x 의 휴직 사유가 소멸함)
     cond := fun w (x, e) => («휴직사유소멸» w e x)
     --| 행위: 복귀신고 (사건 e 에서 x 가 휴직 기간 종료 후 복귀 신고를 함), 임용권자 (x 는 임용권자 또는 임용제청권자), 30일이내 (사건 e2 가 사건 e 로부터 30일 이내에 이루어짐)
-    act := fun w (x, e) => (∃ e2 : Entity, ((«복귀신고» w e2 x) ∧ Sym.«행위자» w e2 x ∧ (∃ auto81 : Entity, ((«임용권자» w auto81) ∧ Sym.«상대방» w e2 auto81)) ∧ (Sym.evaluative2 "30일 이내" "L001719.A73" w e2 e))) }
+    act := fun w (x, e) => (∃ e2 : Entity, ((«복귀신고» w e2 x) ∧ Sym.«행위자» w e2 x ∧ (∃ auto81 : Entity, ((«임용권자» w auto81) ∧ Sym.«상대방» w e2 auto81)) ∧ (Quantity.span .le ({ days := 30 }) w e2 e))) }
 
 --| 국가공무원법 · L001719.A73.P2 · 규범 N3 (obligation)
 def A73.N3 : NormB (Entity × Entity × Entity) :=
@@ -5264,7 +5239,7 @@ def A73.N4 : NormB (Entity × Entity) :=
     --| 주체: 휴직기간종료 (x 의 휴직 기간이 끝남)
     subject := fun w (x, e) => («휴직기간종료» w x)
     --| 조건: 복귀신고 (사건 e 에서 x 가 휴직 기간 종료 후 복귀 신고를 함), 30일이내 (사건 e2 가 사건 e 로부터 30일 이내에 이루어짐)
-    cond := fun w (x, e) => (∃ e2 : Entity, ((«복귀신고» w e2 x) ∧ Sym.«행위자» w e2 x ∧ (Sym.evaluative2 "30일 이내" "L001719.A73" w e2 e)))
+    cond := fun w (x, e) => (∃ e2 : Entity, ((«복귀신고» w e2 x) ∧ Sym.«행위자» w e2 x ∧ (Quantity.span .le ({ days := 30 }) w e2 e)))
     --| 행위: 복직됨 (x 가 복직된 상태)
     act := fun w (x, e) => («복직됨» w x) }
 
@@ -5316,7 +5291,7 @@ def A73_4.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 우선임용 (사건 e 가 국가유공자 y 를 우선하여 임용하는 것)
     act := fun w (x, e, k) => (∃ e : Entity, ((«우선임용» w e x) ∧ Sym.«행위자» w e x))
     --| 면제: 제40조등불구 (제40조·제40조의2·제40조의4·제41조의 임용 규정 적용 배제)
-    exempt := fun w (x, e, k) => («제40조등불구» w x k) }
+    exempt := fun w (x, e, k) => («□등불구» (.ref "L001719.A40") w x k) }
 
 --| 국가공무원법 · L001719.A74.P1 · 규범 N1 (constitutive)
 --| 60세로 한다는 자동 효과; 원문 ①
@@ -5342,7 +5317,7 @@ def A74.N2 : NormB (Entity × Entity) :=
     --| 조건: 정년도달 (x 가 날짜 d 에 정년에 이름)
     cond := fun w (x, d) => ((«정년도달» w x d) ∧ («상반기» w d))
     --| 행위: 퇴직 (x 가 날짜 d 에 당연히 퇴직됨)
-    act := fun w (x, d) => (∃ d1 : Entity, ((«퇴직» w x d1) ∧ (∃ auto82 : Entity, ((«6월30일» w auto82) ∧ («날짜» w d1 auto82))))) }
+    act := fun w (x, d) => (∃ d1 : Entity, ((«퇴직» w x d1) ∧ (∃ auto82 : Entity, ((Quantity.denotes w auto82 (.dayOfYear 6 30)) ∧ («날짜» w d1 auto82))))) }
 
 --| 국가공무원법 · L001719.A74_2.P1 · 규범 N1 (permission)
 --| '정년 전' 조건과 대통령령 임기제 전환 경우는 cond 에 포함 필요, 위임 내용은 명예퇴직수당지급기준정함 참조
@@ -5352,7 +5327,7 @@ def A74_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, a, e) => («공무원» w x)
     --| 조건: 근속20년이상 (x 는 공무원으로 20년 이상 근속한 자), 스스로퇴직 (사건 e 는 x 가 정년 전에 스스로 퇴직하는 사건)
-    cond := fun w (x, a, e) => ((«근속20년이상» w x) ∧ («스스로퇴직» w a x))
+    cond := fun w (x, a, e) => ((«근속□» (.bound .ge (.period { years := 20 })) w x) ∧ («스스로퇴직» w a x))
     --| 행위: 명예퇴직수당지급 (e 는 기관이 사람 x 에게 명예퇴직 수당 y 를 지급하는 사건)
     act := fun w (x, a, e) => (∃ e : Entity, ((«명예퇴직수당지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a)) }
 
@@ -5363,7 +5338,7 @@ def A74_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, a, e) => («공무원» w x)
     --| 조건: 폐직과원 (k 는 x 가 폐직 또는 과원이 된 사건), 근속20년미만 (x 는 공무원으로 20년 미만 근속한 자), 스스로퇴직 (사건 e 는 x 가 정년 전에 스스로 퇴직하는 사건)
-    cond := fun w (x, a, e) => ((«폐직과원/1» w x) ∧ («근속20년미만» w x) ∧ («스스로퇴직» w a x))
+    cond := fun w (x, a, e) => ((«폐직과원/1» w x) ∧ («근속□» (.bound .lt (.period { years := 20 })) w x) ∧ («스스로퇴직» w a x))
     --| 행위: 수당지급 (e 는 금액 c 를 수당으로 지급하는 행위)
     act := fun w (x, a, e) => (∃ e : Entity, ((«수당지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a)) }
 
@@ -5790,7 +5765,7 @@ def A78_3.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 징계의결등요구 (e 는 사건 k 에 대해 징계의결등을 요구하는 행위), 확정일 (사건 k 의 결정 또는 판결이 확정된 날 d)
     cond := fun w (x, k, e, d) => ((«징계의결등요구» w e k) ∧ Sym.«행위자» w e x ∧ («확정일» w d k))
     --| 행위: 징계의결등요구 (e 는 사건 k 에 대해 징계의결등을 요구하는 행위), 3개월이내 (사건 e 가 확정일 d 로부터 3개월 이내에 이루어짐), 관할징계위원회 (x 는 관할 징계위원회)
-    act := fun w (x, k, e, d) => (∃ e2 : Entity, ((«징계의결등요구» w e2 k) ∧ Sym.«행위자» w e2 x ∧ (Sym.evaluative2 "3개월 이내" "L001719.A78_3.P2" w e2 d) ∧ («관할징계위원회» w x))) }
+    act := fun w (x, k, e, d) => (∃ e2 : Entity, ((«징계의결등요구» w e2 k) ∧ Sym.«행위자» w e2 x ∧ (Quantity.span .le ({ months := 3 }) w e2 d) ∧ («관할징계위원회» w x))) }
 
 --| 국가공무원법 · L001719.A78_3.P2 · 규범 N3 (obligation)
 --| [병렬 2/2] 관할 징계위원회의 우선 처리 의무. 징계의결등을 하여야 한다는 부분은 act 에 포함
@@ -5906,7 +5881,7 @@ def A80.N3 : NormB (Entity × Entity) :=
     --| 조건: 교육공무원강등 (사건 e 로 교육공무원 x 가 동종 직무 내 하위 직위에 임명됨)
     cond := fun w (x, e) => («교육공무원강등» w e x)
     --| 행위: 신분보유 (공무원 x 가 사건 e 후에도 공무원 신분을 보유함), 직무정지 (사건 e 로 공무원 x 가 기간 t 동안 직무에 종사하지 못함), 보수감액 (사건 e 로 공무원 x 의 보수가 비율 r 만큼 감액됨)
-    act := fun w (x, e) => ((«신분보유» w e x) ∧ (∃ auto90 : Entity, ((«3개월» w auto90) ∧ («직무정지» w e x auto90))) ∧ (∃ auto91 : Entity, ((«전액» w auto91) ∧ («보수감액» w e x auto91)))) }
+    act := fun w (x, e) => ((«신분보유» w e x) ∧ (∃ auto90 : Entity, ((Quantity.denotes w auto90 (.period { months := 3 })) ∧ («직무정지» w e x auto90))) ∧ (∃ auto91 : Entity, ((«전액» w auto91) ∧ («보수감액» w e x auto91)))) }
 
 --| 국가공무원법 · L001719.A80.P2.I2 · 규범 N4 (prohibition)
 --| 교원·조교에 대해 강등을 적용하지 아니함
@@ -5929,7 +5904,7 @@ def A80.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정직징계 (사건 e 로 x 에게 정직 징계가 부과됨)
     cond := fun w (x, e, t) => («정직징계» w e x)
     --| 행위: 직무정지 (사건 e 로 공무원 x 가 기간 t 동안 직무에 종사하지 못함), 신분보유 (공무원 x 가 사건 e 후에도 공무원 신분을 보유함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, e, t) => ((«직무정지» w e x t) ∧ («신분보유» w e x) ∧ (∃ auto92 : Entity, ((«1개월이상3개월이하» w auto92) ∧ («기간/2» w t auto92)))) }
+    act := fun w (x, e, t) => ((«직무정지» w e x t) ∧ («신분보유» w e x) ∧ (∃ auto92 : Entity, ((«□□» (.bound .ge (.period { months := 1 })) (.bound .le (.period { months := 3 })) w auto92) ∧ («기간/2» w t auto92)))) }
 
 --| 국가공무원법 · L001719.A80.P3 · 규범 N6 (declaration)
 def A80.N6 : NormB (Entity × Entity) :=
@@ -5949,9 +5924,9 @@ def A80.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, e, t) => («공무원» w x)
     --| 조건: 감봉징계 (사건 e 로 x 에게 감봉 징계가 부과됨), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, e, t) => ((«감봉징계» w e x) ∧ (∃ auto94 : Entity, ((«1개월이상3개월이하» w auto94) ∧ («기간/2» w t auto94))))
+    cond := fun w (x, e, t) => ((«감봉징계» w e x) ∧ (∃ auto94 : Entity, ((«□□» (.bound .ge (.period { months := 1 })) (.bound .le (.period { months := 3 })) w auto94) ∧ («기간/2» w t auto94))))
     --| 행위: 보수감액 (사건 e 로 공무원 x 의 보수가 비율 r 만큼 감액됨)
-    act := fun w (x, e, t) => (∃ auto95 : Entity, ((«3분의1» w auto95) ∧ («보수감액» w e x auto95))) }
+    act := fun w (x, e, t) => (∃ auto95 : Entity, ((Quantity.denotes w auto95 (.ratio (mkRat 1 3))) ∧ («보수감액» w e x auto95))) }
 
 --| 국가공무원법 · L001719.A80.P5 · 규범 N8 (declaration)
 def A80.N8 : NormB (Entity × Entity × Entity) :=
@@ -6087,7 +6062,7 @@ def A84.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w c => True
     --| 행위: 공소시효10년 (죄 c 에 대한 공소시효 기간이 10년임)
-    act := fun w c => (∀ c : Entity, ((«공소시효10년» w c c) → (∃ t : Entity, («공소시효10년» w c t)))) }
+    act := fun w c => (∀ c : Entity, ((«공소시효□» (.period { years := 10 }) w c c) → (∃ t : Entity, («공소시효□» (.period { years := 10 }) w c t)))) }
 
 --| 국가공무원법 · L001719.A85_2.P1 · 규범 N1 (obligation)
 --| 납부 방법은 대통령령등 위임
@@ -6145,7 +6120,8 @@ def A84.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A65.N1 w (x, x, x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국가공무원법 · L001719 · 간주 «공무원»
 def A10.P5 : Deeming :=

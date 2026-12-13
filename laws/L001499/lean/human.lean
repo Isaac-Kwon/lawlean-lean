@@ -8,8 +8,6 @@ namespace Lawlean.Sym.L001499
 open Lawlean Lawlean.Sym
 
 opaque «14조제1항제1호위반» : World → Entity → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «3회이상» : World → Entity → Prop
 opaque «검정대체/1» : World → Entity → Prop
 opaque «검정실시/1» : World → Entity → Prop
 opaque «검정항목조정/1» : World → Entity → Prop
@@ -61,9 +59,6 @@ opaque «재지정신청/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Prop
 opaque «정지기간/1» : World → Entity → Prop
 opaque «정지명령/1» : World → Entity → Prop
-opaque «제1항또는제2항» : World → Entity → Prop
-opaque «제1항추천업무» : World → Entity → Prop
-opaque «제24조해당/1» : World → Entity → Prop
 opaque «제조업등록/1» : World → Entity → Prop
 opaque «준수/1» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
@@ -81,6 +76,16 @@ opaque «함량혼합제한사항/1» : World → Entity → Prop
 opaque «해당» : World → Entity → Entity → Prop
 opaque «혼합제한/1» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
+
+opaque «□또는□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반사료» : Quantity.Value → World → Entity → Prop
+opaque «□추천업무» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□해당/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «등록취소후□» : Quantity.Value → World → Entity → Prop
+opaque «벌금확정후□» : Quantity.Value → World → Entity → Prop
+opaque «실형선고후□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -181,8 +186,6 @@ opaque «직접생산사료제품» : World → Entity → Entity → Prop
 
 opaque «신고수리» : World → Entity → Prop
 
-opaque «제4항기간» : World → Entity → Entity → Prop
-
 opaque «처리기간연장» : World → Entity → Entity → Prop
 
 opaque «농림축산식품부령» : World → Entity → Prop
@@ -203,15 +206,9 @@ opaque «벌금» : World → Entity → Prop
 
 opaque «집행유예» : World → Entity → Prop
 
-opaque «등록취소후2년내» : World → Entity → Prop
-
 opaque «영업정지처분중» : World → Entity → Prop
 
-opaque «실형선고후2년내» : World → Entity → Prop
-
 opaque «집행유예중» : World → Entity → Prop
-
-opaque «벌금확정후2년내» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -541,8 +538,6 @@ opaque «세부기준» : World → Entity → Prop
 def «세부기준».delegated : Delegated Unit :=
   { src := "L001499.A20_3.P4", instrument := "농림축산식품부령", what := "지정취소·업무정지·시정명령의 세부기준" }
 
-opaque «제1호해당» : World → Entity → Entity → Prop
-
 opaque «사료시험검사기관지정취소» : World → Entity → Entity → Prop
 
 opaque «처분사실» : World → Entity → Entity → Prop
@@ -625,8 +620,6 @@ opaque «사료검사결과» : World → Entity → Prop
 
 opaque «사료결함» : World → Entity → Prop
 
-opaque «제14조위반사료» : World → Entity → Prop
-
 opaque «사료» : World → Entity → Prop
 
 opaque «조치» : World → Entity → Prop
@@ -636,8 +629,6 @@ opaque «관계공무원» : World → Entity → Prop
 opaque «공표» : World → Entity → Entity → Prop
 
 opaque «회수폐기명령» : World → Entity → Entity → Entity → Prop
-
-opaque «제24조해당» : World → Entity → Entity → Prop
 
 opaque «공표내용방법» : World → Entity → Prop
 def «공표내용방법».delegated : Delegated Unit :=
@@ -781,10 +772,6 @@ opaque «사료검정업무종사» : World → Entity → Prop
 
 opaque «처벌대상» : World → Entity → Prop
 
-opaque «제14조제1항위반» : World → Entity → Entity → Prop
-
-opaque «제14조제2항위반» : World → Entity → Entity → Prop
-
 opaque «대리인» : World → Entity → Entity → Prop
 
 opaque «법인업무» : World → Entity → Entity → Prop
@@ -919,7 +906,7 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관 직위)
     subject := fun w (x, c, y) => («농림축산식품부장관» w x)
     --| 조건: 추천업무 (c 는 제1항에 따른 사료 수입 추천업무)
-    cond := fun w (x, c, y) => ((«추천업무» w c) ∧ («제1항추천업무» w c))
+    cond := fun w (x, c, y) => ((«추천업무» w c) ∧ («□추천업무» (.ref "L001499.A6.P1") w c))
     --| 행위: 대행위임 (x 가 추천업무를 y 로 하여금 대행하게 함), 대행사 (x 는 농협경제지주회사를 포함한 중앙회 또는 사료관련 단체)
     act := fun w (x, c, y) => (∃ e : Entity, ((«대행위임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («대행사» w y)))
     --| 면제: -
@@ -1042,7 +1029,7 @@ def A8_2.N1 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 등록취소후2년내 (x 또는 x 의 대표자가 제조업 등록 취소 후 2년이 지나지 아니함), 영업정지처분중 (x 또는 x 의 대표자가 제25조제1항에 따른 영업정지 처분을 받고 그 정지 기간이 지나지 아니함), 실형선고후2년내 (x 또는 x 의 대표자가 이 법 위반으로 금고 이상 실형을 선고받아 집행이 끝나거나 면제된 날부터 2년이 지나지 아니함), 집행유예중 (x 또는 x 의 대표자가 이 법 위반으로 금고 이상 형의 집행유예를 선고받고 그 유예기간 중에 있음), 벌금확정후2년내 (x 또는 x 의 대표자가 이 법 위반으로 벌금형을 선고받고 그 형이 확정된 날부터 2년이 지나지 아니함)
-    cond := fun w x => ((«등록취소후2년내» w x) ∨ («영업정지처분중» w x) ∨ («실형선고후2년내» w x) ∨ («집행유예중» w x) ∨ («벌금확정후2년내» w x))
+    cond := fun w x => ((«등록취소후□» (.bound .le (.period { years := 2 })) w x) ∨ («영업정지처분중» w x) ∨ («실형선고후□» (.bound .le (.period { years := 2 })) w x) ∨ («집행유예중» w x) ∨ («벌금확정후□» (.bound .le (.period { years := 2 })) w x))
     --| 행위: 등록 (x 가 y 의 제조업 등록을 한 사실)
     act := fun w x => (∃ e : Entity, ((«등록/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«등록/1» w auto3) ∧ Sym.«대상» w e auto3)))) }
 
@@ -1077,7 +1064,7 @@ def A9.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, t) => («승계자» w x)
     --| 조건: 승계 (사건 e 로 제조업자 x 의 지위를 y 가 승계)
-    cond := fun w (x, e, t) => (∃ z : Entity, ((«승계» w t z x) ∧ («제1항또는제2항» w t)))
+    cond := fun w (x, e, t) => (∃ z : Entity, ((«승계» w t z x) ∧ («□또는□» (.ref "L001499.A9.P1") (.ref "L001499.A9.P2") w t)))
     --| 행위: 신고 (사건 e 로 x 가 y 에게 신고), 시도지사 (x 는 시ㆍ도지사), 지체없이 (지체 없이)
     act := fun w (x, e, t) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«시도지사» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ (Sym.timely "지체 없이" "L001499.A10.P3" w t e)))
     --| 대체 이행: -
@@ -1622,7 +1609,7 @@ def A20_2.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w i => («지정받은날» w i)
     --| 행위: 지정유효기간 (기관 x 의 지정 유효기간이 지정일로부터 3년)
-    act := fun w i => (∃ auto9 : Entity, ((«3년» w auto9) ∧ («지정유효기간» w i auto9))) }
+    act := fun w i => (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 3 })) ∧ («지정유효기간» w i auto9))) }
 
 --| 사료관리법 · L001499.A20_2.P4 · 규범 N5 (obligation)
 --| 만료 2개월 전까지 기한 조건은 act 술어에 포함
@@ -1632,7 +1619,7 @@ def A20_2.N5 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => («사료검사업무계속» w x)
     --| 조건: 지정유효기간 (기관 x 의 지정 유효기간이 지정일로부터 3년)
-    cond := fun w (x, i) => (∃ auto10 : Entity, ((«3년» w auto10) ∧ («지정유효기간» w x auto10)))
+    cond := fun w (x, i) => (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 3 })) ∧ («지정유효기간» w x auto10)))
     --| 행위: 재지정신청 (기관 x 가 유효기간 만료 2개월 전까지 다시 지정을 신청함)
     act := fun w (x, i) => (∃ e : Entity, ((«재지정신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1731,7 +1718,7 @@ def A23.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관 직위), 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, k, e, y) => ((«농림축산식품부장관» w x) ∨ («시도지사» w x))
     --| 조건: 사료검사결과 (x 는 제21조에 따른 사료검사 결과 또는 제23조에 따른 재검사 결과로서 해당 사료가 다음 각 호 중 하나에 해당함을 보여주는 것), 제24조해당 (사료 i 가 제24조 각 호 중 하나에 해당한다)
-    cond := fun w (x, k, e, y) => (((«사료검사결과» w k) ∧ («사료공정위반» w k)) ∨ («제24조해당/1» w k))
+    cond := fun w (x, k, e, y) => (((«사료검사결과» w k) ∧ («사료공정위반» w k)) ∨ («□해당» (.ref "L001499.A24") w k))
     --| 행위: 사료검사통보 (사건 e 에서 검사 결과 k 를 제조업자·수입업자 y 에게 통보함), 제조업자 (x 는 제조업을 영위하는 자 (정의 L001499.A2.I7)), 수입업자 (x 는 수입업을 영위하는 자)
     act := fun w (x, k, e, y) => (∃ e : Entity, ((«사료검사통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ ((«제조업자» w y) ∨ («수입업자» w y)))) }
 
@@ -1791,7 +1778,7 @@ def A24.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관 직위), 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, f, s) => ((«농림축산식품부장관» w x) ∨ («시도지사» w x))
     --| 조건: 사료 (x 는 사료), 사료검사결과 (x 는 제21조에 따른 사료검사 결과 또는 제23조에 따른 재검사 결과로서 해당 사료가 다음 각 호 중 하나에 해당함을 보여주는 것), 사료결함 (x 는 성분등록된 사항과 농림축산식품부령으로 정하는 기준 이상으로 차이가 나는 사료), 제14조위반사료 (x 는 제14조제1항 각 호의 어느 하나에 해당하는 사료)
-    cond := fun w (x, f, s) => ((«사료» w s) ∧ («사료검사결과» w f) ∧ («해당» w f s) ∧ ((«사료결함» w s) ∨ («제14조위반사료» w s)))
+    cond := fun w (x, f, s) => ((«사료» w s) ∧ («사료검사결과» w f) ∧ («해당» w f s) ∧ ((«사료결함» w s) ∨ («□위반사료» (.ref "L001499.A14") w s)))
     --| 행위: 조치 (x 는 제조·수입·판매 또는 공급의 금지, 회수·폐기, 용도·처리방법 지정 등 사료의 위해 제거를 위한 조치)
     act := fun w (x, f, s) => (∃ e c : Entity, ((«조치» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -1803,7 +1790,7 @@ def A24_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관 직위), 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, i, y, c) => ((«농림축산식품부장관» w x) ∨ («시도지사» w x))
     --| 조건: 사료 (x 는 사료), 제24조해당 (사료 i 가 제24조 각 호 중 하나에 해당한다), 회수폐기명령 (x 가 y 에게 사료 i 의 회수 또는 폐기를 명한다)
-    cond := fun w (x, i, y, c) => ((«사료» w i) ∧ («제24조해당» w x i) ∧ («회수폐기명령» w x y i))
+    cond := fun w (x, i, y, c) => ((«사료» w i) ∧ («□해당/1.2» (.ref "L001499.A24") w x i) ∧ («회수폐기명령» w x y i))
     --| 행위: 공표 (x 가 사실 c 를 공표한다)
     act := fun w (x, i, y, c) => («공표» w x c) }
 
@@ -1835,7 +1822,7 @@ def A26.N1 : NormB (Entity × Entity) :=
     --| 행위: 과징금부과가능 (x 는 위반자 i 에 대해 과징금을 부과할 수 있는 시·도지사)
     act := fun w (x, i) => («과징금부과가능» w x i)
     --| 면제: -
-    exempt := fun w (x, i) => (∃ y : Entity, (∃ j : Entity, ((«14조제1항제1호위반» w j y) ∧ («3회이상» w j)))) }
+    exempt := fun w (x, i) => (∃ y : Entity, (∃ j : Entity, ((«14조제1항제1호위반» w j y) ∧ (Quantity.denotes w j (.bound .ge (.count 3 "회")))))) }
 
 --| 사료관리법 · L001499.A26.P3 · 규범 N3 (obligation)
 --| 「지방행정제재·부과금의 징수 등에 관한 법률」에 따라 징수
@@ -2124,9 +2111,10 @@ def A33.I1 : SanctionB :=
     --| 주체: 처벌대상 (x 는 제33조 각 호에 해당하여 벌을 받는 자)
     subject := fun w x => («처벌대상» w x)
     --| 부과 요건: 사료 (x 는 사료), 제14조제1항위반 (x 가 i(사료)에 대해 제14조제1항을 위반하여 제조·수입·판매·원료사용한 행위)
-    trigger := fun w x => (∃ i : Entity, ((«사료» w i) ∧ («제14조제1항위반» w x i)))
+    trigger := fun w x => (∃ i : Entity, ((«사료» w i) ∧ («□위반» (.ref "L001499.A14.P1") w x i)))
     capOk := fun w x m => (True → m ≤ 3000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 사료관리법 · L001499.A33.I2 · 형벌 (필수, 법원)
 def A33.I2 : SanctionB :=
@@ -2134,9 +2122,10 @@ def A33.I2 : SanctionB :=
     --| 주체: 처벌대상 (x 는 제33조 각 호에 해당하여 벌을 받는 자)
     subject := fun w x => («처벌대상» w x)
     --| 부과 요건: 사료 (x 는 사료), 제14조제2항위반 (x 가 i(사료)에 대해 제14조제2항을 위반하여 사용한 행위)
-    trigger := fun w x => (∃ i : Entity, ((«사료» w i) ∧ («제14조제2항위반» w x i)))
+    trigger := fun w x => (∃ i : Entity, ((«사료» w i) ∧ («□위반» (.ref "L001499.A14.P2") w x i)))
     capOk := fun w x m => (True → m ≤ 3000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 사료관리법 · L001499 · 과태료 (필수, 부과권자)
 def A36.P1 : SanctionB :=

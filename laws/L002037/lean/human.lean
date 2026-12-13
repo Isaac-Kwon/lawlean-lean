@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L002037
 open Lawlean Lawlean.Sym
 
-opaque «5일» : World → Entity → Prop
 opaque «거부» : World → Entity → Prop
 opaque «경고/1» : World → Entity → Prop
 opaque «누설/1» : World → Entity → Prop
@@ -35,6 +34,11 @@ opaque «청취/1» : World → Entity → Prop
 opaque «협의» : World → Entity → Entity → Prop
 opaque «호선/1» : World → Entity → Prop
 opaque «회부» : World → Entity → Entity → Prop
+
+opaque «□□해당» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «출석요구일전□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «국회에서의증언감정등에관한법률제4조제1항단서해당» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -297,10 +301,6 @@ opaque «소송» : World → Entity → Prop
 opaque «소» : World → Entity → Prop
 
 opaque «감정» : World → Entity → Prop
-
-opaque «국회에서의증언감정등에관한법률제4조제1항단서해당» : World → Entity → Prop
-
-opaque «형사소송법제148조제149조해당» : World → Entity → Prop
 
 opaque «거부이유» : World → Entity → Entity → Prop
 
@@ -595,7 +595,7 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 위원회출석요구 (x 는 위원회의 출석요구 행위 사건), 증인출석요구 (x 는 증인ㆍ감정인ㆍ참고인에 대한 출석요구 사건), 출석요구서 (x 는 출석요구서), 출석요구 (사건 e 로 위원회가 개체 x 에게 출석을 요구함)
     cond := fun w (x, k, s, e) => ((«위원회출석요구» w k) ∧ Sym.«행위자» w k x ∧ («증인출석요구» w k) ∧ («출석요구서» w s) ∧ («출석요구» w k s))
     --| 행위: 출석요구서송달 (사건 e 로 출석요구서 y 가 송달됨), 출석요구일전5일 (사건 a 로부터 사건 e 까지 늦어도 출석요구일 5일 전)
-    act := fun w (x, k, s, e) => (∃ e : Entity, ((«출석요구서송달» w e s) ∧ (Sym.timely "늦어도 출석요구일 5일전에" "L002037.A8" w e k))) }
+    act := fun w (x, k, s, e) => (∃ e : Entity, ((«출석요구서송달» w e s) ∧ («출석요구일전□» (.period { days := 5 }) w e k))) }
 
 --| 인사청문회법 · L002037.A9.P1 · 규범 N1 (constitutive)
 --| 단서 부분 생략; 연장 기간 내 마침 의무는 별도 규범
@@ -694,7 +694,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 자료요구받음 (기관 x 가 사건 k 에 대해 자료 제출 요구를 받음), 기간별도정함 (기간을 따로 정한 경우)
     cond := fun w (x, k, c) => ((«자료요구받음» w x k) ∧ ¬ («기간별도정함» w k))
     --| 행위: 기한내제출 (기관 x 가 사건 k 의 자료를 5일 이내에 제출), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, k, c) => (∃ e : Entity, ((«기한내제출» w e x) ∧ Sym.«대상» w e c ∧ (∃ auto9 : Entity, ((«5일» w auto9) ∧ («기한» w e auto9))))) }
+    act := fun w (x, k, c) => (∃ e : Entity, ((«기한내제출» w e x) ∧ Sym.«대상» w e c ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { days := 5 })) ∧ («기한» w e auto9))))) }
 
 --| 인사청문회법 · L002037.A12.P3 · 규범 N3 (obligation)
 def A12.N3 : NormB (Entity × Entity × Entity) :=
@@ -799,7 +799,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공직후보자 (x 는 국회의 동의 또는 인사청문을 요하거나 국회에서 선출되는 공직후보자)
     subject := fun w (x, e, y) => («공직후보자» w x)
     --| 조건: 형사소송법제148조제149조해당 (x 가 형사소송법 제148조 또는 제149조의 규정에 해당함)
-    cond := fun w (x, e, y) => («형사소송법제148조제149조해당» w x)
+    cond := fun w (x, e, y) => («□□해당» (.ref "L001671.A148") (.ref "L001671.A149") w x)
     --| 행위: 답변 (사건 e 는 x 가 하는 답변 행위), 자료제출 (사건 e 는 x 가 하는 자료제출 행위)
     act := fun w (x, e, y) => (∃ e : Entity, ((«거부» w e) ∧ Sym.«행위자» w e x ∧ ((«답변» w e x) ∨ («자료제출» w e x)))) }
 
@@ -811,7 +811,7 @@ def A16.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공직후보자 (x 는 국회의 동의 또는 인사청문을 요하거나 국회에서 선출되는 공직후보자)
     subject := fun w (x, e, c) => («공직후보자» w x)
     --| 조건: 형사소송법제148조제149조해당 (x 가 형사소송법 제148조 또는 제149조의 규정에 해당함)
-    cond := fun w (x, e, c) => ((«형사소송법제148조제149조해당» w x) ∧ (∃ e0 : Entity, ((«거부» w e0) ∧ Sym.«행위자» w e0 x)))
+    cond := fun w (x, e, c) => ((«□□해당» (.ref "L001671.A148") (.ref "L001671.A149") w x) ∧ (∃ e0 : Entity, ((«거부» w e0) ∧ Sym.«행위자» w e0 x)))
     --| 행위: 소명 (사건 e 에서 거부이유 c 를 소명함), 거부이유 (c 는 사건 e 에서 제시된 답변·자료제출 거부의 이유)
     act := fun w (x, e, c) => (∃ e0 : Entity, (∃ e c : Entity, ((«소명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («거부이유» w c e0)))) }
 

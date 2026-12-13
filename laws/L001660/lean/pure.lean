@@ -99,6 +99,8 @@ opaque Heoga1 : World → Entity → Prop
 opaque Hyeopryeok1 : World → Entity → Prop
 opaque Hyeopjoyocheong2 : World → Entity → Entity → Prop
 
+opaque QSongchi : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeok : World → Entity → Prop
 
 opaque Sonyeon : World → Entity → Prop
@@ -794,8 +796,6 @@ opaque Witakyuchisonyeon : World → Entity → Prop
 opaque Beopwonsonyeonbugyeoljeongseo : World → Entity → Prop
 
 opaque Gyeoljeongseouigeo : World → Entity → Entity → Prop
-
-opaque Sonyeonbeop32jo1hang8hosongchi : World → Entity → Prop
 
 opaque Bohogwanchalsimsawiwonhoe : World → Entity → Prop
 
@@ -1818,7 +1818,7 @@ def A44.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001660.A44"
     kind := .obligation
     subject := fun w (x, i, a, b) => (Sonyeonwonjang w x)
-    cond := fun w (x, i, a, b) => ((Bohosonyeon w i) ∧ (OT.evaluative "교정성적이 양호한 자" "L001660.A44" w i) ∧ (Sym.evaluative2 "보호관찰의 필요성이 있다고 인정되는" "L001660.A44" w a i) ∧ ¬ (Sonyeonbeop32jo1hang8hosongchi w i) ∧ (Bohogwanchalsimsawiwonhoe w b))
+    cond := fun w (x, i, a, b) => ((Bohosonyeon w i) ∧ (OT.evaluative "교정성적이 양호한 자" "L001660.A44" w i) ∧ (Sym.evaluative2 "보호관찰의 필요성이 있다고 인정되는" "L001660.A44" w a i) ∧ ¬ (QSongchi (.ref "L001662.A32.P1.I8") w i) ∧ (Bohogwanchalsimsawiwonhoe w b))
     act := fun w (x, i, a, b) => (∃ e : Entity, ((Imsitoewonsincheong w e i) ∧ Sym.Actor w e x ∧ Sym.Recipient w e b ∧ Sym.Object w e i)) }
 
 def A44_2.N1 : NormB (Entity × Entity × Entity × Entity) :=

@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4항단서기간",
+   "owner": "A11.N5",
+   "src": "L011173.A11.P5",
+   "status": "typed",
+   "stem": "□단서기간",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011173.A11.P4"
+    }
+   ]
+  }
+ ]
+}

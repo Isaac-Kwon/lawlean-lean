@@ -24,6 +24,8 @@ opaque «지원» : World → Entity → Prop
 opaque «지원/2» : World → Entity → Entity → Prop
 opaque «확보» : World → Entity → Prop
 
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+
 opaque «정주섬» : World → Entity → Prop
 
 opaque «제주본도» : World → Entity → Prop
@@ -103,8 +105,6 @@ opaque «수립시행» : World → Entity → Prop
 opaque «수립» : World → Entity → Prop
 
 opaque «시행» : World → Entity → Prop
-
-opaque «기한5년» : World → Entity → Prop
 
 opaque «행정안전부장관» : World → Entity → Prop
 
@@ -345,7 +345,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: 국토외곽먼섬 (x 는 사람이 정주하는 섬으로서 제주특별자치도 본도를 제외한 것)
     cond := fun w (x, e) => (∃ z : Entity, («국토외곽먼섬» w z))
     --| 행위: 종합발전계획 (x 는 국토외곽 먼섬의 정주환경 개선 및 지속가능한 섬 발전을 위한 종합발전계획), 수립시행 (사건 e 가 종합발전계획의 수립·시행 행위), 기한5년 (사건 e 가 5년 주기로 이루어짐)
-    act := fun w (x, e) => (∃ p : Entity, ((«종합발전계획» w p) ∧ («수립시행» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («기한5년» w e))) }
+    act := fun w (x, e) => (∃ p : Entity, ((«종합발전계획» w p) ∧ («수립시행» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («기한□» (.period { years := 5 }) w e))) }
 
 --| 울릉도ㆍ흑산도 등 국토외곽 먼섬 지원 특별법 · L014589.A5.P2.I1 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity × Entity × Entity) :=

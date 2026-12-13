@@ -1,0 +1,100 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 5,
+  "typed_generic": 4,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "주기5년",
+   "owner": "A7.N1",
+   "src": "L013608.A7.P1",
+   "status": "typed",
+   "stem": "주기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "이의신청기한60일",
+   "owner": "A15.N1",
+   "src": "L013608.A15.P1",
+   "status": "typed",
+   "stem": "이의신청기한□",
+   "values": [
+    {
+     "days": 60,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "이의신청결정기한30일",
+   "owner": "A15.N3",
+   "src": "L013608.A15.P2",
+   "status": "typed",
+   "stem": "이의신청결정기한□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재심의신청기한30일",
+   "owner": "A15.N5",
+   "src": "L013608.A15.P3",
+   "status": "typed",
+   "stem": "재심의신청기한□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "경과5년",
+   "owner": "A17.N1",
+   "src": "L013608.A17",
+   "status": "typed",
+   "stem": "경과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수9",
+   "owner": "A20.N6",
+   "src": "L013608.A20.P2",
+   "status": "index"
+  }
+ ]
+}

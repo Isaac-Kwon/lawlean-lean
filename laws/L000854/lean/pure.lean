@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000854
 open Lawlean Lawlean.Sym
 
-opaque T1nyeon : World → Entity → Prop
 opaque Gyoryuhaengsa1 : World → Entity → Prop
 opaque Guseong1 : World → Entity → Prop
 opaque Dum3 : World → Entity → Entity → Entity → Prop
@@ -24,6 +23,9 @@ opaque Jinheungsahang1 : World → Entity → Prop
 opaque Changjakjiwon1 : World → Entity → Prop
 opaque Changjakhwaldong : World → Entity → Prop
 opaque Hoewon : World → Entity → Prop
+
+opaque YesulgyeongryeokQ : Quantity.Value → World → Entity → Prop
+opaque ImgiQ : Quantity.Value → World → Entity → Entity → Prop
 
 opaque Seolchi : World → Entity → Prop
 
@@ -60,8 +62,6 @@ opaque Saram : World → Entity → Prop
 opaque Gukmin : World → Entity → Prop
 
 opaque Yesulgyeongryeok : World → Entity → Prop
-
-opaque Yesulgyeongryeok30nyeonisang : World → Entity → Prop
 
 opaque Gongmuwon : World → Entity → Prop
 
@@ -130,8 +130,6 @@ opaque Bungwa : World → Entity → Prop
 opaque Bungwasosok : World → Entity → Entity → Prop
 
 opaque Hoseon : World → Entity → Entity → Entity → Prop
-
-opaque Imgi1nyeon : World → Entity → Entity → Prop
 
 opaque Samucheori : World → Entity → Entity → Entity → Prop
 
@@ -204,7 +202,7 @@ opaque Unyeongsechik : World → Entity → Prop
 opaque Jeonghada : World → Entity → Entity → Prop
 
 def Hoewonjagyeok : World → Entity → Prop :=
-  fun w x => ((Gukmin w x) ∧ (Yesulgyeongryeok30nyeonisang w x) ∧ (OT.evaluative "예술 발전에 공적이 현저한" "L000854" w x) ∧ (Saram w x))
+  fun w x => ((Gukmin w x) ∧ (YesulgyeongryeokQ (.bound .ge (.period { years := 30 })) w x) ∧ (OT.evaluative "예술 발전에 공적이 현저한" "L000854" w x) ∧ (Saram w x))
 
 def A1.N1 : NormB (Entity) :=
   { src := "L000854.A1"
@@ -273,7 +271,7 @@ def A4.N1 : NormB (Entity) :=
   { src := "L000854.A4"
     kind := .constitutive
     subject := fun w x => (Saram w x)
-    cond := fun w x => ((Gukmin w x) ∧ (Yesulgyeongryeok30nyeonisang w x) ∧ (OT.evaluative "예술 발전에 공적이 현저한" "L000854" w x))
+    cond := fun w x => ((Gukmin w x) ∧ (YesulgyeongryeokQ (.bound .ge (.period { years := 30 })) w x) ∧ (OT.evaluative "예술 발전에 공적이 현저한" "L000854" w x))
     act := fun w x => (Hoewonjagyeok w x) }
 
 def A4_2.N1 : NormB (Entity) :=
@@ -401,7 +399,7 @@ def A10.N2 : NormB (Entity) :=
     kind := .permission
     subject := fun w x => (Bungwahoejang w x)
     cond := fun w x => True
-    act := fun w x => ((∃ auto4 : Entity, ((T1nyeon w auto4) ∧ (Imgi1nyeon w x auto4))) ∧ (Yeonim w x x)) }
+    act := fun w x => ((∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 1 })) ∧ (ImgiQ (.period { years := 1 }) w x auto4))) ∧ (Yeonim w x x)) }
 
 def A10.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L000854.A10.P3"

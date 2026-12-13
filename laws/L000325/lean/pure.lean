@@ -205,8 +205,6 @@ opaque Susuryonapbubangbeop : World → Entity → Prop
 def Susuryonapbubangbeop.delegated : Delegated Unit :=
   { src := "L000325.A20", instrument := "부령", what := "과학기술정보통신부령이 정하는 바에 의한 수수료 납부 방법" }
 
-opaque Je10jogeomsabateum : World → Entity → Prop
-
 opaque Gwataeryo : World → Entity → Prop
 
 opaque Gwataeryobugwa : World → Entity → Entity → Prop

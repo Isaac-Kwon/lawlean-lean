@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014457
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «감독/1» : World → Entity → Prop
 opaque «개선명령» : World → Entity → Prop
 opaque «개진» : World → Entity → Prop
@@ -32,7 +30,6 @@ opaque «구축/1» : World → Entity → Prop
 opaque «권고/1» : World → Entity → Prop
 opaque «규제특례» : World → Entity → Prop
 opaque «기관장» : World → Entity → Prop
-opaque «기한7일전» : World → Entity → Entity → Prop
 opaque «기후에너지환경부령사항» : World → Entity → Prop
 opaque «노력부족» : World → Entity → Prop
 opaque «두다» : World → Entity → Entity → Prop
@@ -98,8 +95,6 @@ opaque «작성» : World → Entity → Prop
 opaque «적합성정도» : World → Entity → Prop
 opaque «전력계통영향평가실시/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제1항각호사업» : World → Entity → Prop
-opaque «제1항사업» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제도기반조성/1» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
@@ -143,6 +138,14 @@ opaque «협의/2» : World → Entity → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
 opaque «회신/1» : World → Entity → Prop
+
+opaque «□각호사업» : Quantity.Value → World → Entity → Prop
+opaque «□과태료» : Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «공고기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기한□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «지체없이_□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «분산에너지활성화목적» : World → Entity → Prop
 
@@ -295,8 +298,6 @@ opaque «승계일» : World → Entity → Entity → Prop
 opaque «기후에너지환경부령» : World → Entity → Prop
 def «기후에너지환경부령».delegated : Delegated Unit :=
   { src := "", instrument := "기후에너지환경부령", what := "승계 신고의 방법 등" }
-
-opaque «제11조준용» : World → Entity → Prop
 
 opaque «개선명령가능» : World → Entity → Entity → Prop
 
@@ -650,8 +651,6 @@ opaque «제안» : World → Entity → Entity → Prop
 
 opaque «포함항목» : World → Entity → Entity → Prop
 
-opaque «제35조제1항사항» : World → Entity → Prop
-
 opaque «분산에너지특화지역계획» : World → Entity → Prop
 
 opaque «지정신청» : World → Entity → Prop
@@ -677,8 +676,6 @@ opaque «공고» : World → Entity → Entity → Entity → Prop
 opaque «의견청취» : World → Entity → Entity → Entity → Prop
 
 opaque «주민기업» : World → Entity → Prop
-
-opaque «공고기간30일이상» : World → Entity → Entity → Prop
 
 opaque «토지» : World → Entity → Prop
 
@@ -1086,8 +1083,6 @@ opaque «피해예방사업» : World → Entity → Prop
 
 opaque «보급사업» : World → Entity → Prop
 
-opaque «3년마다» : World → Entity → Prop
-
 opaque «지원필요사항» : World → Entity → Prop
 def «지원필요사항».delegated : Delegated Unit :=
   { src := "L014457.A56.P3", instrument := "대통령령", what := "수익금 지원에 필요한 사항" }
@@ -1217,10 +1212,6 @@ opaque «과태료» : World → Entity → Prop
 opaque «과태료사안» : World → Entity → Prop
 
 opaque «다음각호해당자» : World → Entity → Prop
-
-opaque «제1항과태료» : World → Entity → Prop
-
-opaque «제2항과태료» : World → Entity → Prop
 
 --| 분산에너지 활성화 특별법 · L014457.A2.I1 · 정의 «분산에너지»
 def «분산에너지» : World → Entity → Prop :=
@@ -1769,7 +1760,7 @@ def A14.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 산정결과 (x 는 의무설치량의 산정결과), 조정보완요청 (x 는 의무설치량 산정결과에 대한 조정ㆍ보완 요청)
     cond := fun w (x, a, c) => (∃ e0 : Entity, ((«산정결과» w c) ∧ («조정보완요청/2» w e0 c) ∧ Sym.«상대방» w e0 x ∧ («이의» w x c)))
     --| 행위: 이의신청 (x 가 사건 a 에 대해 이의신청한다 (c 는 대상 산정결과)), 기후에너지환경부장관 (y 는 기후에너지환경부장관), 기한내 (30일 이내)
-    act := fun w (x, a, c) => (∃ e : Entity, ((«이의신청» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«기후에너지환경부장관» w auto14) ∧ Sym.«상대방» w e auto14)) ∧ (∃ auto15 : Entity, ((«30일» w auto15) ∧ (Sym.evaluative2 "30일 이내" "L014457.A14.P1" w e auto15))))) }
+    act := fun w (x, a, c) => (∃ e : Entity, ((«이의신청» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«기후에너지환경부장관» w auto14) ∧ Sym.«상대방» w e auto14)) ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { days := 30 })) ∧ (Sym.evaluative2 "30일 이내" "L014457.A14.P1" w e auto15))))) }
 
 --| 분산에너지 활성화 특별법 · L014457.A14.P2 · 규범 N2 (declaration)
 def A14.N2 : NormB (Entity × Entity) :=
@@ -1780,7 +1771,7 @@ def A14.N2 : NormB (Entity × Entity) :=
     --| 조건: 이의신청 (x 가 사건 a 에 대해 이의신청한다 (c 는 대상 산정결과))
     cond := fun w (x, a) => (∃ c : Entity, ((«이의신청» w a c) ∧ Sym.«행위자» w a x))
     --| 행위: 결정 (x 는 결정), 기한내 (30일 이내)
-    act := fun w (x, a) => (∃ e : Entity, ((«결정/2» w e a) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«30일» w auto16) ∧ (Sym.evaluative2 "30일 이내" "L014457.A14.P1" w e auto16))))) }
+    act := fun w (x, a) => (∃ e : Entity, ((«결정/2» w e a) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.period { days := 30 })) ∧ (Sym.evaluative2 "30일 이내" "L014457.A14.P1" w e auto16))))) }
 
 --| 분산에너지 활성화 특별법 · L014457.A14.P2 · 규범 N3 (obligation)
 def A14.N3 : NormB (Entity × Entity × Entity) :=
@@ -2071,7 +2062,7 @@ def A24.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통보 (e 는 x 가 y 에게 개선필요사항 c 를 통보하는 사건), 전력계통영향평가서 (x 는 사업자가 전력계통에 미치는 영향을 평가한 결과서), 접수 (e 는 전력계통영향평가서를 접수하는 사건)
     cond := fun w (y, f, e) => ((«통보/1» w f) ∧ Sym.«행위자» w f y ∧ (∃ c : Entity, ((«전력계통영향평가서» w c) ∧ («접수» w e) ∧ Sym.«대상» w e c)))
     --| 행위: 지체없이_3개월이내 (사건 a 로부터 사건 e 까지 3개월 이내)
-    act := fun w (y, f, e) => (Sym.timely "3개월 이내" "" w e f) }
+    act := fun w (y, f, e) => («지체없이_□» (.bound .le (.period { months := 3 })) w e f) }
 
 --| 분산에너지 활성화 특별법 · L014457.A25.P1 · 규범 N1 (permission)
 --| 상대방 y 는 기후에너지환경부장관 (∃ y. 기후에너지환경부장관(y))
@@ -2216,7 +2207,7 @@ def A29.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 계통영향사업자 (x 는 전력계통영향평가 대상 지역에서 일정 규모 이상의 전기를 사용하려는 사업자), 조사대상자 (x 는 조사계획의 통지 상대방)
     cond := fun w (x, i, k, y) => ((«확인» w k) ∧ Sym.«행위자» w k x ∧ Sym.«대상» w k i ∧ («계통영향사업자» w i) ∧ («조사대상자» w y))
     --| 행위: 조사계획 (x 는 조사일시·목적·내용을 적은 조사계획)
-    act := fun w (x, i, k, y) => (∃ e c : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («조사계획» w c) ∧ («기한7일전» w e k))) }
+    act := fun w (x, i, k, y) => (∃ e c : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («조사계획» w c) ∧ («기한□전» (.period { days := 7 }) w e k))) }
 
 --| 분산에너지 활성화 특별법 · L014457.A29.P3 · 규범 N5 (obligation)
 --| 기후에너지환경부령 위임 부분은 별도 처리
@@ -2323,7 +2314,7 @@ def A34.N2 : NormB (Entity × Entity) :=
     --| 조건: 분산에너지특화지역계획 (x 는 분산에너지특화지역계획), 제안 (사건 e 에서 x 가 y 를 제안한다)
     cond := fun w (x, p) => ((«분산에너지특화지역계획» w p) ∧ (∃ e0 : Entity, ((«제안/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«내용» w e0 p)))
     --| 행위: 제35조제1항사항 (c 는 제35조제1항 각 호의 사항이다), 포함항목 (계획 p 에 항목 c 가 포함된다)
-    act := fun w (x, p) => (∀ c : Entity, ((«제35조제1항사항» w c) → («포함항목» w p c))) }
+    act := fun w (x, p) => (∀ c : Entity, ((«□사항» (.ref "L014457.A35.P1") w c) → («포함항목» w p c))) }
 
 --| 분산에너지 활성화 특별법 · L014457.A35.P1.I1 · 규범 N1 (obligation)
 --| 계획 p 의 수립 주체가 x 인 것을 암묵 결속으로 둠
@@ -2406,7 +2397,7 @@ def A35.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 분산에너지특화지역계획 (x 는 분산에너지특화지역계획)
     cond := fun w (x, p, e) => («분산에너지특화지역계획» w p)
     --| 행위: 공고 (사건 e 에서 주체 x 가 계획 p 를 30일 이상 공고한다), 공고기간30일이상 (사건 e 의 공고 기간이 30일 이상이다)
-    act := fun w (x, p, e) => ((«공고» w e x p) ∧ («공고기간30일이상» w e p)) }
+    act := fun w (x, p, e) => ((«공고» w e x p) ∧ («공고기간□» (.bound .ge (.period { days := 30 })) w e p)) }
 
 --| 분산에너지 활성화 특별법 · L014457.A35.P2 · 규범 N8 (obligation)
 def A35.N8 : NormB (Entity × Entity × Entity) :=
@@ -2439,7 +2430,7 @@ def A36.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통보 (e 는 x 가 y 에게 개선필요사항 c 를 통보하는 사건), 기후에너지환경부장관 (y 는 기후에너지환경부장관)
     cond := fun w (y, e, c) => (∃ e0 : Entity, ((«통보/1» w e0) ∧ (∃ auto28 : Entity, ((«기후에너지환경부장관» w auto28) ∧ Sym.«행위자» w e0 auto28)) ∧ Sym.«상대방» w e0 y))
     --| 행위: 회신 (e 는 사건 문서로 검토 결과를 회신하는 행위), 기후에너지환경부장관 (y 는 기후에너지환경부장관), 30일이내 (a 는 사건 e 가 통보 후 30일 이내에 있음)
-    act := fun w (y, e, c) => (∃ e2 r : Entity, ((«회신/1» w e2) ∧ Sym.«행위자» w e2 y ∧ (∃ auto29 : Entity, ((«기후에너지환경부장관» w auto29) ∧ Sym.«상대방» w e2 auto29)) ∧ Sym.«내용» w e2 r ∧ (OT.evaluative "30일 이내" "L014457.A36.P2" w e2))) }
+    act := fun w (y, e, c) => (∃ e2 r : Entity, ((«회신/1» w e2) ∧ Sym.«행위자» w e2 y ∧ (∃ auto29 : Entity, ((«기후에너지환경부장관» w auto29) ∧ Sym.«상대방» w e2 auto29)) ∧ Sym.«내용» w e2 r ∧ (Quantity.denotes w e2 (.bound .le (.period { days := 30 }))))) }
 
 --| 분산에너지 활성화 특별법 · L014457.A36.P2 · 규범 N3 (permission)
 def A36.N3 : NormB (Entity × Entity × Entity) :=
@@ -2879,7 +2870,7 @@ def A49.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, e, y, c) => («정부» w x)
     --| 조건: 사업수행 (사건 e: 센터가 사업 c 를 수행함)
-    cond := fun w (x, e, y, c) => ((«사업수행» w y c) ∧ («제1항각호사업» w c))
+    cond := fun w (x, e, y, c) => ((«사업수행» w y c) ∧ («□각호사업» (.ref "L014457.A49.P1") w c))
     --| 행위: 지원 (x 가 사건 e 에서 사업 수행자에게 비용을 지원하는 행위), 예산범위 (예산의 범위에서), 비용전부일부 (비용의 전부 또는 일부)
     act := fun w (x, e, y, c) => (∃ e : Entity, ((«지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ (OT.evaluative "예산의 범위에서" "L014457.A49.P2" w e) ∧ (OT.evaluative "비용의 전부 또는 일부" "L014457.A49.P2" w e))) }
 
@@ -2963,7 +2954,7 @@ def A51.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (y 는 기후에너지환경부장관)
     subject := fun w (x, y, k) => («기후에너지환경부장관» w x)
     --| 조건: -
-    cond := fun w (x, y, k) => ((«사업수행자» w y k) ∧ («제1항사업» w k))
+    cond := fun w (x, y, k) => ((«사업수행자» w y k) ∧ («□사업» (.ref "L014457.A51.P1") w k))
     --| 행위: 비용지원 (x 가 y 의 업무 j 수행 비용의 전부 또는 일부를 지원하는 행위), 예산범위 (예산의 범위에서)
     act := fun w (x, y, k) => (∃ c : Entity, ((«비용지원» w x y k) ∧ (Sym.evaluative2 "예산의 범위에서" "L014457.A49.P2" w x c)))
     --| 면제: -
@@ -3126,7 +3117,7 @@ def A56.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (y 는 기후에너지환경부장관)
     subject := fun w (x, y, c, t) => («기후에너지환경부장관» w x)
     --| 조건: 금융위원회 (x 는 금융위원회), 협의 (기관 x 가 기관 y 와 사업 z 에 관해 협의함), 보험수익금 (c 는 제1항 보험의 수익금), 보험사업자 (x 는 보험사업자)
-    cond := fun w (x, y, c, t) => (∃ z : Entity, ((«금융위원회» w z) ∧ («협의/2» w x z) ∧ (∃ auto38 : Entity, ((«3년» w auto38) ∧ («주기» w t auto38))) ∧ («보험수익금» w c t) ∧ («보험사업자» w y)))
+    cond := fun w (x, y, c, t) => (∃ z : Entity, ((«금융위원회» w z) ∧ («협의/2» w x z) ∧ (∃ auto38 : Entity, ((Quantity.denotes w auto38 (.period { years := 3 })) ∧ («주기» w t auto38))) ∧ («보험수익금» w c t) ∧ («보험사업자» w y)))
     --| 행위: 지원 (x 가 사건 e 에서 사업 수행자에게 비용을 지원하는 행위)
     act := fun w (x, y, c, t) => (∃ e : Entity, ((«지원/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e c ∧ Sym.«상대방» w e y)) }
 
@@ -3307,7 +3298,7 @@ def A66.N7 : NormB (Entity) :=
     --| 주체: 기후에너지환경부장관 (y 는 기후에너지환경부장관)
     subject := fun w x => («기후에너지환경부장관» w x)
     --| 조건: 제1항과태료 (x 는 제1항에 따른 과태료), 제2항과태료 (x 는 제2항에 따른 과태료)
-    cond := fun w x => ((«제1항과태료» w x) ∨ («제2항과태료» w x))
+    cond := fun w x => ((«□과태료» (.ref "L014457.A66.P1") w x) ∨ («□과태료» (.ref "L014457.A66.P2") w x))
     --| 행위: 부과 (기관 x 가 과태료 y 를 부과함), 징수 (기관 x 가 과태료 y 를 징수함)
     act := fun w x => (∃ e : Entity, ((«부과» w e x) ∧ («징수» w e x)))
     --| 대체 이행: 대통령령위임

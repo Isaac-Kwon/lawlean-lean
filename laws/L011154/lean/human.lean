@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011154
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «2년이내» : World → Entity → Prop
-opaque «6개월» : World → Entity → Prop
 opaque «거래» : World → Entity → Prop
 opaque «거부방해기피/1» : World → Entity → Prop
 opaque «과벌금» : World → Entity → Entity → Prop
@@ -69,7 +66,6 @@ opaque «자료» : World → Entity → Prop
 opaque «자체계획수립/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Prop
 opaque «정당사유없음» : World → Entity → Prop
-opaque «제6조위반/1» : World → Entity → Prop
 opaque «제시» : World → Entity → Entity → Entity → Prop
 opaque «조리판매제공자» : World → Entity → Prop
 opaque «조사시필요» : World → Entity → Entity → Prop
@@ -77,7 +73,6 @@ opaque «지니다» : World → Entity → Prop
 opaque «집단급식소설치운영자» : World → Entity → Prop
 opaque «처함» : World → Entity → Prop
 opaque «체납처분/1» : World → Entity → Prop
-opaque «최대4개월이내» : World → Entity → Prop
 opaque «축산물위생관리법» : World → Entity → Prop
 opaque «출입/1» : World → Entity → Prop
 opaque «통신판매/1» : World → Entity → Prop
@@ -87,6 +82,11 @@ opaque «필요» : World → Entity → Entity → Prop
 opaque «필요/1» : World → Entity → Prop
 opaque «해양수산부장관» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□위반/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «재위반□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «최대□» : Quantity.Value → World → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -223,8 +223,6 @@ opaque «기한» : World → Entity → Entity → Prop
 opaque «과징금부과» : World → Entity → Entity → Prop
 
 opaque «위반횟수» : World → Entity → Entity → Prop
-
-opaque «제6조위반» : World → Entity → Entity → Prop
 
 opaque «판매금액» : World → Entity → Entity → Prop
 
@@ -479,8 +477,6 @@ opaque «징역» : World → Entity → Prop
 opaque «위반자14» : World → Entity → Prop
 
 opaque «형선고확정» : World → Entity → Entity → Prop
-
-opaque «재위반5년이내» : World → Entity → Entity → Prop
 
 opaque «처분이행» : World → Entity → Entity → Prop
 
@@ -787,7 +783,7 @@ def A6_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 과징금부과자 (x 는 농림축산식품부장관·해양수산부장관·관세청장·시도지사·시장군수구청장 중 하나이다)
     subject := fun w (x, y, i, k) => («과징금부과자» w x)
     --| 조건: 위반횟수 (x 가 조문 제6조제1항 또는 제2항을 2년 이내에 위반한 횟수가 y 이다), 제6조위반 (행위 i 가 제6조제1항 또는 제2항의 위반행위이다)
-    cond := fun w (x, y, i, k) => ((«위반횟수» w y i) ∧ («제6조위반/1» w i) ∧ («2년이내» w i))
+    cond := fun w (x, y, i, k) => ((«위반횟수» w y i) ∧ («□위반» (.ref "L011154.A6") w i) ∧ (Quantity.denotes w i (.bound .le (.period { years := 2 }))))
     --| 행위: 과징금부과 (x 가 사건 e 로 y 에게 과징금을 부과·징수한다)
     act := fun w (x, y, i, k) => (∃ e : Entity, ((«과징금부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k))
     --| 면제: -
@@ -801,7 +797,7 @@ def A6_2.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => True
     --| 조건: 제6조위반 (행위 i 가 제6조제1항 또는 제2항의 위반행위이다)
-    cond := fun w (x, i) => («제6조위반/1» w i)
+    cond := fun w (x, i) => («□위반» (.ref "L011154.A6") w i)
     --| 행위: -
     act := fun w (x, i) => True }
 
@@ -934,7 +930,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 발급영수증 (c 는 다른 법률에 따라 발급받은 원산지 등이 기재된 영수증이나 거래명세서 등), 매입일 (a 는 c 를 매입한 날(기산점))
     cond := fun w (x, c, a) => ((«발급영수증» w c x) ∧ («매입일» w a c))
     --| 행위: 비치보관 (e 는 사건: 주체가 c 를 비치ㆍ보관함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, c, a) => (∃ e : Entity, ((«비치보관/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto7 : Entity, ((«6개월» w auto7) ∧ («기간/3» w e auto7 a))))) }
+    act := fun w (x, c, a) => (∃ e : Entity, ((«비치보관/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { months := 6 })) ∧ («기간/3» w e auto7 a))))) }
 
 --| 농수산물의 원산지 표시 등에 관한 법률 · L011154.A9_2.P1 · 규범 N1 (obligation)
 def A9_2.N1 : NormB (Entity × Entity × Entity) :=
@@ -956,7 +952,7 @@ def A9_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이수명령 (명령 x 가 개체 y 에게 교육 이수를 명하는 처분), 통지받음 (개체 x 가 명령 e 를 통지받은 사건)
     cond := fun w (e, y, t) => ((«이수명령» w e y) ∧ («통지받음» w y e))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 이행기간 (기간 y 가 이수명령 x 의 이행기간으로 정해짐)
-    act := fun w (e, y, t) => (∃ t : Entity, ((«기간» w t) ∧ («이행기간» w e t) ∧ («최대4개월이내» w t))) }
+    act := fun w (e, y, t) => (∃ t : Entity, ((«기간» w t) ∧ («이행기간» w e t) ∧ («최대□» (.bound .le (.period { months := 4 })) w t))) }
 
 --| 농수산물의 원산지 표시 등에 관한 법률 · L011154.A9_2.P3 · 규범 N3 (obligation)
 def A9_2.N3 : NormB (Entity) :=
@@ -1041,7 +1037,7 @@ def A10_2.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, d) => ((«자료» w d) ∧ («거래» w d))
     --| 행위: 자료보관 (x 가 자료 y 를 거래일부터 1년간 보관함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, d) => ((«자료보관» w x d) ∧ (∃ auto9 : Entity, ((«1년» w auto9) ∧ («기간/2» w d auto9)))) }
+    act := fun w (x, d) => ((«자료보관» w x d) ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 1 })) ∧ («기간/2» w d auto9)))) }
 
 --| 농수산물의 원산지 표시 등에 관한 법률 · L011154.A10_2.P3 · 규범 N4 (obligation)
 --| 알림의 방법은 농림축산식품부령에 위임
@@ -1233,7 +1229,7 @@ def A14.N1 : NormB (Entity × Entity) :=
     --| 주체: 위반자14 (x 는 제6조제1항 또는 제2항을 위반한 자)
     subject := fun w (x, i) => («위반자14» w x)
     --| 조건: 제6조위반 (행위 i 가 제6조제1항 또는 제2항의 위반행위이다)
-    cond := fun w (x, i) => («제6조위반» w i x)
+    cond := fun w (x, i) => («□위반/1.2» (.ref "L011154.A6") w i x)
     --| 행위: 징역 (x 는 징역), 벌금 (x 는 벌금)
     act := fun w (x, i) => (∃ e : Entity, ((«처함» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («징역» w e) ∧ («벌금» w e))) }
 
@@ -1245,7 +1241,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위반자14 (x 는 제6조제1항 또는 제2항을 위반한 자)
     subject := fun w (x, k, b) => («위반자14» w x)
     --| 조건: 형선고확정 (x 가 사건 k 의 죄로 형을 선고받고 그 형이 확정됨), 재위반5년이내 (x 가 형 확정 후 5년 이내에 다시 제6조제1항 또는 제2항을 위반함 (사건 b))
-    cond := fun w (x, k, b) => ((«형선고확정» w x k) ∧ («재위반5년이내» w x b))
+    cond := fun w (x, k, b) => ((«형선고확정» w x k) ∧ («재위반□» (.bound .le (.period { years := 5 })) w x b))
     --| 행위: 징역 (x 는 징역), 벌금 (x 는 벌금)
     act := fun w (x, k, b) => (∃ e : Entity, ((«처함» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («징역» w e) ∧ («벌금» w e))) }
 

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001566
 open Lawlean Lawlean.Sym
 
-opaque T100bunui10 : World → Entity → Prop
 opaque Gasansenapbuja : World → Entity → Prop
 opaque Gammyeonganeung1 : World → Entity → Prop
 opaque Gongje1 : World → Entity → Prop
@@ -47,6 +46,8 @@ opaque Jilmun1 : World → Entity → Prop
 opaque Jingsu1 : World → Entity → Prop
 opaque Hwangeup1 : World → Entity → Prop
 opaque Hwangeup3 : World → Entity → Entity → Entity → Prop
+
+opaque QSayu : Quantity.Value → World → Entity → Prop
 
 opaque Ihaeng : World → Entity → Entity → Prop
 
@@ -194,8 +195,6 @@ opaque Gwansebeopsingoseo : World → Entity → Prop
 
 opaque Je15jo2ho3hosayu : World → Entity → Prop
 
-opaque Je16josayu : World → Entity → Prop
-
 opaque Seseyuljeokyong : World → Entity → Entity → Prop
 
 opaque Seaeksanchul : World → Entity → Entity → Entity → Prop
@@ -305,8 +304,6 @@ opaque Jejojang : World → Entity → Prop
 opaque Boseguyeok : World → Entity → Prop
 
 opaque Banipjangso : World → Entity → Entity → Prop
-
-opaque Je13jojeokyong : World → Entity → Entity → Prop
 
 opaque Bonjeom : World → Entity → Entity → Prop
 
@@ -610,7 +607,7 @@ def A8.N1 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w x => ((Jujeong w x) ∨ (Balhyojuryu w x) ∨ (Jeungryujuryu w x))
     cond := fun w x => (∃ auto1 : Entity, ((Su30 w auto1) ∧ (Bulhwibalbun w x auto1)))
-    act := fun w x => (∃ auto2 : Entity, ((T100bunui10 w auto2) ∧ (Juseseyul w x auto2)))
+    act := fun w x => (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ratio (mkRat 10 100))) ∧ (Juseseyul w x auto2)))
     exempt := fun w x => ¬ (∃ auto3 : Entity, ((Su30 w auto3) ∧ (Bulhwibalbun w x auto3))) }
 
 def A8.N2 : NormB (Entity × Entity) :=
@@ -637,7 +634,7 @@ def A9.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
 def A9.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
   { src := "L001566.A9.P2"
     kind := .obligation
-    subject := fun w (x, i, s, y, b) => ((Juryujejoja w x) ∧ (Sayubalsaeng w s i) ∧ ((Je15jo2ho3hosayu w s) ∨ (Je16josayu w s)))
+    subject := fun w (x, i, s, y, b) => ((Juryujejoja w x) ∧ (Sayubalsaeng w s i) ∧ ((Je15jo2ho3hosayu w s) ∨ (QSayu (.ref "L001566.A16") w s)))
     cond := fun w (x, i, s, y, b) => ((Singoseo w y) ∧ (Gwanhalsemuseojang w b))
     act := fun w (x, i, s, y, b) => ((Gwasepyojunsingo w x y) ∧ (Jechul w x y b)) }
 

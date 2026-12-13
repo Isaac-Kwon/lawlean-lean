@@ -617,7 +617,7 @@ def A6_3.N2 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, k, y, e) => (Boryuwonseojechulja w x)
     cond := fun w (x, k, y, e) => (Boryusayusomyeol w k x)
-    act := fun w (x, k, y, e) => (∃ e c : Entity, ((Singo1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e c ∧ (Singosasil w c k) ∧ (Geojujijiyeokyebigunjungdaejang w y) ∧ (Sym.evaluative2 "그 날부터 14일 이내" "L001619.A6_3.P2" w k e))) }
+    act := fun w (x, k, y, e) => (∃ e c : Entity, ((Singo1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e c ∧ (Singosasil w c k) ∧ (Geojujijiyeokyebigunjungdaejang w y) ∧ (Quantity.span .le ({ days := 14 }) w k e))) }
 
 def A7.N1 : NormB (Entity) :=
   { src := "L001619.A7.P1"

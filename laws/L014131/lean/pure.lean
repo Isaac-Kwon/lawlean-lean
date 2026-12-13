@@ -38,6 +38,8 @@ opaque Chulipjeomgeom1 : World → Entity → Prop
 opaque Hangmanhayeok : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
 
+opaque QBeolgeumhyeonghwakjeong : Quantity.Value → World → Entity → Prop
+
 opaque Hangmananjeonsagoyebangmokjeok : World → Entity → Prop
 
 opaque Haengwi : World → Entity → Prop
@@ -339,8 +341,6 @@ opaque Jungdaejaehaewiban : World → Entity → Entity → Prop
 opaque Hangmananjeonsagobalsaeng : World → Entity → Entity → Prop
 
 opaque Beolgeumhyeongisanghwakjeong : World → Entity → Entity → Prop
-
-opaque Je15jobeolgeumhyeonghwakjeong : World → Entity → Prop
 
 opaque Gingeupsayu : World → Entity → Prop
 def Gingeupsayu.delegated : Delegated Unit :=
@@ -850,7 +850,7 @@ def A12.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L014131.A12.P1"
     kind := .permission
     subject := fun w (x, y, k) => (Gwanricheong w x)
-    cond := fun w (x, y, k) => (((Hangmanunsongchamyeoja w y) ∧ (∃ k : Entity, ((Jungdaejaehaewiban w y k) ∧ (Hangmananjeonsagobalsaeng w y k)))) ∨ (∃ k : Entity, (Beolgeumhyeongisanghwakjeong w y k)) ∨ (Je15jobeolgeumhyeonghwakjeong w y))
+    cond := fun w (x, y, k) => (((Hangmanunsongchamyeoja w y) ∧ (∃ k : Entity, ((Jungdaejaehaewiban w y k) ∧ (Hangmananjeonsagobalsaeng w y k)))) ∨ (∃ k : Entity, (Beolgeumhyeongisanghwakjeong w y k)) ∨ (QBeolgeumhyeonghwakjeong (.ref "L014131.A15") w y))
     act := fun w (x, y, k) => ((Deungrokchwiso w x y) ∨ (∃ e : Entity, (Saeopjeongjimyeongryeong w x y e)))
     exempt := fun w (x, y, k) => ((Gingeupsayu w y) ∧ (Jakeopjeongjimyeongryeong w x y)) }
 
@@ -896,6 +896,7 @@ def A17.P1.I2 : SanctionB :=
     subject := fun w x => (∃ b : Entity, (Hangmanunsongchamyeoja w b))
     trigger := fun w x => (∃ b y : Entity, (Chulipgeomsageobu w b y))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 end Lawlean.Sym.L014131

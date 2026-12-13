@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013021
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
 opaque «감리» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «고용/2» : World → Entity → Entity → Prop
@@ -73,7 +72,6 @@ opaque «전문교육지원/1» : World → Entity → Prop
 opaque «전문인력시설기관» : World → Entity → Prop
 opaque «정보제공지원/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제1호다목또는라목해당자» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출받다» : World → Entity → Entity → Prop
 opaque «지급» : World → Entity → Entity → Entity → Prop
@@ -88,6 +86,9 @@ opaque «폐업» : World → Entity → Prop
 opaque «필요한경우» : World → Entity → Prop
 opaque «효율추진필요» : World → Entity → Entity → Prop
 opaque «휴업» : World → Entity → Prop
+
+opaque «□또는라목해당자» : Quantity.Value → World → Entity → Prop
+opaque «취소사유□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -357,8 +358,6 @@ opaque «서류조사» : World → Entity → Entity → Prop
 
 opaque «산림기술자격증대여조사» : World → Entity → Prop
 
-opaque «국가기술자격법15조의3» : World → Entity → Prop
-
 opaque «사단법인» : World → Entity → Prop
 
 opaque «정관» : World → Entity → Entity → Prop
@@ -484,8 +483,6 @@ opaque «파산선고수령» : World → Entity → Prop
 opaque «복권» : World → Entity → Prop
 
 opaque «등록취소» : World → Entity → Entity → Prop
-
-opaque «취소사유제1호» : World → Entity → Prop
 
 opaque «실형선고» : World → Entity → Entity → Prop
 
@@ -1478,7 +1475,7 @@ def A15.N2 : NormB (Entity) :=
   { src := "L013021.A15.P1"
     kind := .declaration
     --| 주체: -
-    subject := fun w x => («제1호다목또는라목해당자» w x)
+    subject := fun w x => («□또는라목해당자» (.ref "L013021.A15.P1.I1.S3") w x)
     --| 조건: -
     cond := fun w x => True
     --| 행위: 등록가능 (x 는 제15조제1항에 따라 산림기술용역업 등록을 할 수 있는 자), 산림사업 (산림자원의 조성 및 관리에 관한 법률 제2조제3호에 따른 사업), 대통령령산림사업
@@ -1515,7 +1512,7 @@ def A15.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 중요사항변경
     cond := fun w (x, i, e) => ((«중요사항변경» w x i) ∨ («휴업» w x) ∨ («폐업» w x))
     --| 행위: 신고사실 (x 가 y 를 산림청장에게 신고 (변경·휴업·폐업)), 산림청장 (산림청장 (등록·신고·발급 기관))
-    act := fun w (x, i, e) => (∃ e : Entity, ((«신고사실/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«산림청장» w auto5) ∧ Sym.«상대방» w e auto5)) ∧ Sym.«대상» w e i ∧ (∃ auto6 : Entity, ((«30일» w auto6) ∧ («기한» w e auto6))))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«신고사실/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«산림청장» w auto5) ∧ Sym.«상대방» w e auto5)) ∧ Sym.«대상» w e i ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { days := 30 })) ∧ («기한» w e auto6))))) }
 
 --| 산림기술 진흥 및 관리에 관한 법률 · L013021.A15.P5 · 규범 N6 (prohibition)
 def A15.N6 : NormB (Entity × Entity × Entity) :=
@@ -1551,7 +1548,7 @@ def A16.N1 : NormB (Entity) :=
     --| 행위: 등록가능 (x 는 제15조제1항에 따라 산림기술용역업 등록을 할 수 있는 자)
     act := fun w x => («등록가능» w x)
     --| 면제: 등록취소 (x 가 사건 k 로 산림기술용역업 등록이 취소됨), 취소사유제1호 (사건 k 의 취소 사유가 제1호 해당(파산선고))
-    exempt := fun w x => (∃ k : Entity, ((«등록취소» w k x) ∧ ¬ («취소사유제1호» w k))) }
+    exempt := fun w x => (∃ k : Entity, ((«등록취소» w k x) ∧ ¬ («취소사유□» (.ref "L013021.A16.I1") w k))) }
 
 --| 산림기술 진흥 및 관리에 관한 법률 · L013021.A19.P1 · 규범 N1 (declaration)
 --| 양수인등 y 의 승계를 선언

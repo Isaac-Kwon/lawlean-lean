@@ -7,13 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001654
 open Lawlean Lawlean.Sym
 
-opaque «1년이내» : World → Entity → Entity → Prop
-opaque «1년이내소속고용신고» : World → Entity → Entity → Prop
-opaque «1년이내재고용신고» : World → Entity → Entity → Prop
-opaque «1년이내재신청» : World → Entity → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «3개월이내» : World → Entity → Prop
-opaque «3개월초과» : World → Entity → Prop
 opaque «개설등록/2» : World → Entity → Entity → Prop
 opaque «개설등록/3» : World → Entity → Entity → Entity → Prop
 opaque «개설등록없이중개업» : World → Entity → Prop
@@ -36,8 +29,6 @@ opaque «군수» : World → Entity → Prop
 opaque «권고/1» : World → Entity → Prop
 opaque «금지행위/2» : World → Entity → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기간초과1년» : World → Entity → Prop
-opaque «기간초과3년» : World → Entity → Prop
 opaque «기한» : World → Entity → Entity → Prop
 opaque «누설/1» : World → Entity → Prop
 opaque «누설가능» : World → Entity → Prop
@@ -109,8 +100,6 @@ opaque «잔금» : World → Entity → Prop
 opaque «장부서류» : World → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정관으로정하는바에따름» : World → Entity → Prop
-opaque «제1항금지» : World → Entity → Prop
-opaque «제2항금지» : World → Entity → Prop
 opaque «제정또는변경» : World → Entity → Entity → Prop
 opaque «조회» : World → Entity → Entity → Prop
 opaque «주의감독» : World → Entity → Entity → Prop
@@ -156,6 +145,13 @@ opaque «확인설명/1» : World → Entity → Prop
 opaque «확인설명서작성/1» : World → Entity → Prop
 opaque «회계일반» : World → Entity → Prop
 opaque «후» : World → Entity → Entity → Entity → Prop
+
+opaque «□금지» : Quantity.Value → World → Entity → Prop
+opaque «□소속고용신고» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□재고용신고» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□재신청» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간초과□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -1172,10 +1168,6 @@ opaque «부정개설등록» : World → Entity → Entity → Prop
 
 opaque «자격증양도대여» : World → Entity → Entity → Entity → Prop
 
-opaque «제18조의2위반광고» : World → Entity → Entity → Prop
-
-opaque «제33조위반행위» : World → Entity → Entity → Prop
-
 opaque «업무방해» : World → Entity → Entity → Prop
 
 opaque «포상금보조» : World → Entity → Entity → Prop
@@ -1233,8 +1225,6 @@ opaque «징역» : World → Entity → Prop
 opaque «중개사무소개설등록» : World → Entity → Prop
 
 opaque «부정등록» : World → Entity → Prop
-
-opaque «제33조위반» : World → Entity → Prop
 
 --| 공인중개사법 · L001654.A4_3 · 정의 «다른시험시행기관장»
 def «다른시험시행기관장» : World → Entity → Prop :=
@@ -1476,7 +1466,7 @@ def A7.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 누구든지 (x 는 누구든지 (수범자 제한 없음))
     subject := fun w (x, a, e) => («누구든지» w x)
     --| 조건: 금지행위 (x 는 제1항 및 제2항에서 금지한 행위)
-    cond := fun w (x, a, e) => (∃ b : Entity, (((«금지행위» w b) ∧ («제1항금지» w b)) ∨ («제2항금지» w b)))
+    cond := fun w (x, a, e) => (∃ b : Entity, (((«금지행위» w b) ∧ («□금지» (.ref "L001654.A7.P1") w b)) ∨ («□금지» (.ref "L001654.A7.P2") w b)))
     --| 행위: 금지행위알선 (x 가 사건 e 에서 제1항 및 제2항의 금지행위를 알선한다)
     act := fun w (x, a, e) => (∃ e : Entity, («금지행위알선» w e x)) }
 
@@ -1863,7 +1853,7 @@ def A21.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 개업공인중개사 (x 는 개업공인중개사)
     subject := fun w (x, i, k) => («개업공인중개사» w x)
     --| 조건: 휴업 (x 는 3개월을 초과하는 휴업(개설등록 후 업무 미개시 포함) 또는 휴업한 중개업), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, i, k) => ((«휴업» w i) ∧ Sym.«행위자» w i x ∧ («기간» w k) ∧ («3개월초과» w k))
+    cond := fun w (x, i, k) => ((«휴업» w i) ∧ Sym.«행위자» w i x ∧ («기간» w k) ∧ (Quantity.denotes w k (.bound .gt (.period { months := 3 }))))
     --| 행위: 신고 (사건 e 는 등록관청 또는 이전후 등록관청에 이전사실을 신고하는 사건), 사실 (c 는 휴업·폐업·재개·기간변경의 사실)
     act := fun w (x, i, k) => (∃ y : Entity, (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («사실» w c)))) }
 
@@ -2010,7 +2000,7 @@ def A24.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => («지정받음» w x)
     --| 행위: 운영규정 (x 는 부동산거래정보망의 이용 및 정보제공방법 등에 관한 운영규정), 지체없이 (사건 a 에서 사건 e 까지 지체 없이 이루어짐), 승인 (국토교통부장관 x 가 사건 e 의 대상 y 를 승인함)
-    act := fun w (x, e) => (∃ e : Entity, ((«운영규정» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«지정받은날» w auto4) ∧ (Sym.timely "지체없이" "L001654.A20.P2" w auto4 e))) ∧ («승인/1» w e) ∧ (∃ auto5 : Entity, ((«3개월이내» w auto5) ∧ («기한» w e auto5))))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«운영규정» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«지정받은날» w auto4) ∧ (Sym.timely "지체없이" "L001654.A20.P2" w auto4 e))) ∧ («승인/1» w e) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.bound .le (.period { months := 3 }))) ∧ («기한» w e auto5))))) }
 
 --| 공인중개사법 · L001654.A24.P4 · 규범 N5 (obligation)
 def A24.N5 : NormB (Entity × Entity) :=
@@ -2421,7 +2411,7 @@ def A34.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 실무교육받다 (x 가 사건/시기 y 에 시·도지사가 실시하는 실무교육을 받는다)
     act := fun w (x, y, a) => (∃ e c : Entity, ((«실무교육받다» w x e) ∧ Sym.«행위자» w e x))
     --| 면제: 폐업신고 (x 가 y 를 폐업신고하다), 고용관계종료신고 (x 가 고용관계 종료를 신고하다)
-    exempt := fun w (x, y, a) => (((«폐업신고» w x y) ∧ («1년이내재신청» w x y)) ∨ ((«고용관계종료신고» w x y) ∧ («1년이내재신청» w x y))) }
+    exempt := fun w (x, y, a) => (((«폐업신고» w x y) ∧ («□재신청» (.bound .le (.period { years := 1 })) w x y)) ∨ ((«고용관계종료신고» w x y) ∧ («□재신청» (.bound .le (.period { years := 1 })) w x y))) }
 
 --| 공인중개사법 · L001654.A34.P2 · 규범 N2 (obligation)
 def A34.N2 : NormB (Entity × Entity × Entity) :=
@@ -2434,7 +2424,7 @@ def A34.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 실무교육받다 (x 가 사건/시기 y 에 시·도지사가 실시하는 실무교육을 받는다)
     act := fun w (x, y, a) => (∃ e c : Entity, ((«실무교육받다» w x e) ∧ Sym.«행위자» w e x))
     --| 면제: 고용관계종료신고 (x 가 고용관계 종료를 신고하다), 폐업신고 (x 가 y 를 폐업신고하다)
-    exempt := fun w (x, y, a) => (((«고용관계종료신고» w x y) ∧ («1년이내재고용신고» w x y)) ∨ ((«폐업신고» w x y) ∧ («1년이내소속고용신고» w x y))) }
+    exempt := fun w (x, y, a) => (((«고용관계종료신고» w x y) ∧ («□재고용신고» (.bound .le (.period { years := 1 })) w x y)) ∨ ((«폐업신고» w x y) ∧ («□소속고용신고» (.bound .le (.period { years := 1 })) w x y))) }
 
 --| 공인중개사법 · L001654.A34.P3 · 규범 N3 (obligation)
 def A34.N3 : NormB (Entity × Entity) :=
@@ -2447,7 +2437,7 @@ def A34.N3 : NormB (Entity × Entity) :=
     --| 행위: 직무교육받다 (x 가 시·도지사 또는 등록관청이 실시하는 직무교육을 받는다)
     act := fun w (x, y) => (∃ e c : Entity, ((«직무교육받다» w x e) ∧ Sym.«행위자» w e x))
     --| 면제: 고용관계종료신고 (x 가 고용관계 종료를 신고하다)
-    exempt := fun w (x, y) => ((«고용관계종료신고» w x y) ∧ («1년이내재고용신고» w x y)) }
+    exempt := fun w (x, y) => ((«고용관계종료신고» w x y) ∧ («□재고용신고» (.bound .le (.period { years := 1 })) w x y)) }
 
 --| 공인중개사법 · L001654.A34.P4 · 규범 N4 (obligation)
 def A34.N4 : NormB (Entity × Entity) :=
@@ -2458,7 +2448,7 @@ def A34.N4 : NormB (Entity × Entity) :=
     --| 조건: 실무교육받다 (x 가 사건/시기 y 에 시·도지사가 실시하는 실무교육을 받는다)
     cond := fun w (x, e0) => («실무교육받다» w x e0)
     --| 행위: 연수교육받다 (x 가 실무교육 후 2년마다 시·도지사가 실시하는 연수교육을 받는다)
-    act := fun w (x, e0) => (∃ e c : Entity, ((«연수교육받다» w x e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«2년» w auto8) ∧ («후» w e e0 auto8))))) }
+    act := fun w (x, e0) => (∃ e c : Entity, ((«연수교육받다» w x e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 2 })) ∧ («후» w e e0 auto8))))) }
 
 --| 공인중개사법 · L001654.A34.P5 · 규범 N5 (power)
 --| 마련과 시행 모두 권한으로 표현됨
@@ -2661,7 +2651,7 @@ def A40.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 재등록 (x 가 폐업 후 다시 개설등록을 했다)
     subject := fun w (x, y, k) => («재등록» w y)
     --| 조건: 재등록 (x 가 폐업 후 다시 개설등록을 했다), 위반행위 (행위 k 가 x 의 위반행위이다), 행정처분 (사건 e 는 이전후 등록관청이 개업공인중개사 x 에 대하여 행하는 행정처분), 처분일 (사건 a 의 날짜가 기준일 d 로부터 5년 기간의 시작)
-    cond := fun w (x, y, k) => (∃ d e : Entity, ((«재등록» w y) ∧ («위반행위» w k x) ∧ («행정처분» w e x) ∧ («사유» w e k) ∧ («처분일» w e d) ∧ («1년이내» w d y)))
+    cond := fun w (x, y, k) => (∃ d e : Entity, ((«재등록» w y) ∧ («위반행위» w k x) ∧ («행정처분» w e x) ∧ («사유» w e k) ∧ («처분일» w e d) ∧ (Quantity.span .le ({ years := 1 }) w d y)))
     --| 행위: 승계 (x 가 y 의 지위·효과를 이어받는다)
     act := fun w (x, y, k) => (∃ e : Entity, («승계» w y e)) }
 
@@ -2677,7 +2667,7 @@ def A40.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 행정처분 (사건 e 는 이전후 등록관청이 개업공인중개사 x 에 대하여 행하는 행정처분)
     act := fun w (x, i, k) => (∃ e : Entity, ((«행정처분» w e i) ∧ Sym.«행위자» w e x ∧ («사유» w e k)))
     --| 면제: 폐업기간 (g 는 x 의 폐업신고일부터 재등록일까지의 기간)
-    exempt := fun w (x, i, k) => (∃ g : Entity, ((«폐업기간» w i g) ∧ ((«기간초과3년» w g) ∨ ((«업무정지» w k) ∧ («기간초과1년» w g))))) }
+    exempt := fun w (x, i, k) => (∃ g : Entity, ((«폐업기간» w i g) ∧ ((«기간초과□» (.period { years := 3 }) w g) ∨ ((«업무정지» w k) ∧ («기간초과□» (.period { years := 1 }) w g))))) }
 
 --| 공인중개사법 · L001654.A40.P4 · 규범 N4 (obligation)
 def A40.N4 : NormB (Entity × Entity × Entity × Entity) :=
@@ -3277,7 +3267,8 @@ def A48.I1 : SanctionB :=
     --| 부과 요건: 중개업 (사건 e: 주체 x 가 중개업을 함), 중개사무소개설등록 (x 가 중개사무소의 개설등록을 받은 상태 (제9조))
     trigger := fun w x => (∀ x : Entity, (((«중개업/1» w x) ∧ ¬ («중개사무소개설등록» w x)) → True))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공인중개사법 · L001654.A48.I2 · 징역 (재량, 법원)
 def A48.I2 : SanctionB :=
@@ -3287,27 +3278,30 @@ def A48.I2 : SanctionB :=
     --| 부과 요건: 부정등록 (x 가 거짓이나 그 밖의 부정한 방법으로 개설등록을 받은 것)
     trigger := fun w x => («부정등록» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공인중개사법 · L001654.A48.I3 · 징역 (재량, 법원)
 def A48.I3 : SanctionB :=
   { src := "L001654.A48.I3", sort := "징역", imposer := "법원", mandatory := false
     --| 주체: 제33조위반 (x 가 제33조 제1항 제5호 내지 제9호 또는 제2항 각 호의 금지 행위를 한 것)
-    subject := fun w x => («제33조위반» w x)
+    subject := fun w x => («□위반» (.ref "L001654.A33") w x)
     --| 부과 요건: 제33조위반 (x 가 제33조 제1항 제5호 내지 제9호 또는 제2항 각 호의 금지 행위를 한 것)
-    trigger := fun w x => («제33조위반» w x)
+    trigger := fun w x => («□위반» (.ref "L001654.A33") w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공인중개사법 · L001654.A48.I4 · 징역 (재량, 법원)
 def A48.I4 : SanctionB :=
   { src := "L001654.A48.I4", sort := "징역", imposer := "법원", mandatory := false
     --| 주체: 제33조위반 (x 가 제33조 제1항 제5호 내지 제9호 또는 제2항 각 호의 금지 행위를 한 것)
-    subject := fun w x => («제33조위반» w x)
+    subject := fun w x => («□위반» (.ref "L001654.A33") w x)
     --| 부과 요건: 제33조위반 (x 가 제33조 제1항 제5호 내지 제9호 또는 제2항 각 호의 금지 행위를 한 것)
-    trigger := fun w x => («제33조위반» w x)
+    trigger := fun w x => («□위반» (.ref "L001654.A33") w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공인중개사법 · L001654 · 간주 «법인의 대표자»
 def A40.P5 : Deeming :=

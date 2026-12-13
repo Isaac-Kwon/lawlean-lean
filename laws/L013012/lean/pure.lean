@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013012
 open Lawlean Lawlean.Sym
 
-opaque T2000manwon : World → Entity → Prop
-opaque T2nyeon : World → Entity → Prop
 opaque Gamsa1 : World → Entity → Prop
 opaque Gonggo : World → Entity → Prop
 opaque Naebugyujeong : World → Entity → Prop
@@ -636,15 +634,17 @@ def A25 : SanctionB :=
   { src := "L013012.A25", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∀ x : Entity, ((Saram w x) → (Saram w x)))
     trigger := fun w x => (∃ e : Entity, ((Wiban w e) ∧ (Nuseolhaengwi w e x)))
-    capOk := fun w x m => ((∃ f : Entity, ((Jingyeok w f) ∧ (∃ auto6 : Entity, ((T2nyeon w auto6) ∧ (Jingyeokgigansanghan w f auto6))))) → m ≤ 0) ∧ ((∃ f : Entity, ((Beolgeum w f) ∧ (∃ auto7 : Entity, ((T2000manwon w auto7) ∧ (Beolgeumgeumaeksanghan w f auto7))))) → m ≤ 0)
-    violates := [] }
+    capOk := fun w x m => ((∃ f : Entity, ((Jingyeok w f) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 2 })) ∧ (Jingyeokgigansanghan w f auto6))))) → m ≤ 0) ∧ ((∃ f : Entity, ((Beolgeum w f) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.money 20000000)) ∧ (Beolgeumgeumaeksanghan w f auto7))))) → m ≤ 0)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A26.P1 : SanctionB :=
   { src := "L013012.A26.P1", sort := "과태료", imposer := "외교부장관", mandatory := true
     subject := fun w x => (Ja w x)
     trigger := fun w x => (Jaedanwibanmyeongchingsayong w x)
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 def A24 : Deeming :=
   { src := "L013012.A24"

@@ -1,0 +1,52 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 2,
+  "typed_denotes": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3조제1항책무",
+   "owner": "A3.N3",
+   "src": "L013242.A3.P2",
+   "status": "typed",
+   "stem": "□책무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013242.A3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수20",
+   "owner": "A6.N5",
+   "src": "L013242.A6.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A7.N1",
+   "src": "L013242.A7.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  }
+ ]
+}

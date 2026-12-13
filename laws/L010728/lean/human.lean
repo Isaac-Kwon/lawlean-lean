@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010728
 open Lawlean Lawlean.Sym
 
-opaque «30일이내» : World → Entity → Entity → Prop
 opaque «가입/1» : World → Entity → Prop
 opaque «감독필요» : World → Entity → Prop
 opaque «개선명령/1» : World → Entity → Prop
@@ -399,8 +398,6 @@ opaque «수의계약» : World → Entity → Entity → Prop
 
 opaque «재산처분» : World → Entity → Entity → Prop
 
-opaque «제1항내용» : World → Entity → Prop
-
 opaque «개별법정함» : World → Entity → Prop
 def «개별법정함».delegated : Delegated Unit :=
   { src := "L010728.A35.P2", instrument := "국유재산법·공유재산 및 물품 관리법", what := "제1항 처분의 내용 및 조건" }
@@ -516,8 +513,6 @@ opaque «취소사유» : World → Entity → Entity → Prop
 opaque «사용금지사유» : World → Entity → Entity → Prop
 
 opaque «개선명령사유» : World → Entity → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Entity → Prop
 
 opaque «사용금지기간» : World → Entity → Entity → Prop
 
@@ -1400,7 +1395,7 @@ def A36.N4 : NormB (Entity × Entity) :=
     --| 조건: 협의요청 (e 는 관계 행정기관장에게 조성실행계획에 대한 협의 요청)
     cond := fun w (y, e2) => («협의요청» w e2 y)
     --| 행위: 의견 (c 는 관계 행정기관장이 제출하는 의견)
-    act := fun w (y, e2) => (∃ c : Entity, ((«의견» w c) ∧ («30일이내» w e2 c))) }
+    act := fun w (y, e2) => (∃ c : Entity, ((«의견» w c) ∧ (Quantity.span .le ({ days := 30 }) w e2 c))) }
 
 --| 지능형 로봇 개발 및 보급 촉진법 · L010728.A36.P3 · 규범 N5 (obligation)
 def A36.N5 : NormB (Entity × Entity) :=

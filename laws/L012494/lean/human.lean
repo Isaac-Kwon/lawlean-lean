@@ -14,7 +14,6 @@ opaque «구축/1» : World → Entity → Prop
 opaque «구축운영주체» : World → Entity → Entity → Prop
 opaque «국민참여확보목적» : World → Entity → Entity → Prop
 opaque «권고받다» : World → Entity → Entity → Prop
-opaque «기한30일이내» : World → Entity → Entity → Prop
 opaque «노력/1» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «다음» : World → Entity → Prop
@@ -31,7 +30,6 @@ opaque «이행/1» : World → Entity → Prop
 opaque «자» : World → Entity → Entity → Prop
 opaque «자료» : World → Entity → Prop
 opaque «전문성확보목적» : World → Entity → Entity → Prop
-opaque «제1항권한» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출요구» : World → Entity → Prop
@@ -43,6 +41,11 @@ opaque «학교경계등» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
+
+opaque «□권한» : Quantity.Value → World → Entity → Prop
+opaque «□요청» : Quantity.Value → World → Entity → Prop
+opaque «요청일이후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «직선거리□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «교육환경보호목적» : World → Entity → Prop
 
@@ -232,8 +235,6 @@ opaque «설정» : World → Entity → Entity → Prop
 
 opaque «고시» : World → Entity → Entity → Prop
 
-opaque «직선거리200미터이내» : World → Entity → Entity → Prop
-
 opaque «구분지정» : World → Entity → Entity → Prop
 
 opaque «절대보호구역» : World → Entity → Prop
@@ -326,13 +327,9 @@ opaque «조치» : World → Entity → Prop
 
 opaque «조치결과통지» : World → Entity → Prop
 
-opaque «요청일이후2일이내» : World → Entity → Entity → Prop
-
 opaque «도시군관리계획입안권자» : World → Entity → Prop
 
 opaque «교육환경보호협의요청» : World → Entity → Entity → Prop
-
-opaque «제1항요청» : World → Entity → Prop
 
 opaque «따름» : World → Entity → Entity → Prop
 
@@ -823,7 +820,7 @@ def A6.N11 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 교육감 (x 는 교육감)
     subject := fun w (g, x, e, l) => («교육감» w g)
     --| 조건: 권한 (x 는 이 법에 따른 권한의 일부)
-    cond := fun w (g, x, e, l) => ((«권한» w x) ∧ («제1항권한» w x))
+    cond := fun w (g, x, e, l) => ((«권한» w x) ∧ («□권한» (.ref "L012494.A6.P1") w x))
     --| 행위: 위임 (x 는 위임계약), 교육장 (x 는 교육장)
     act := fun w (g, x, e, l) => ((«위임/2» w e x) ∧ Sym.«행위자» w e g ∧ («교육장» w l) ∧ Sym.«상대방» w e l) }
 
@@ -933,7 +930,7 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, i, k) => («학교경계등» w e)
     --| 행위: 설정 (사건 e 로 개체 c 를 설정함), 교육환경보호구역 (x 는 교육환경보호구역), 직선거리200미터이내 (지역 y 는 경계 x 로부터 직선거리 200미터 범위 안에 있음), 구분지정 (지역 y 는 구분 x 에 따라 지정됨)
-    act := fun w (x, e, i, k) => (∃ e2 c : Entity, ((«설정» w e2 c) ∧ Sym.«행위자» w e2 x ∧ («교육환경보호구역» w c) ∧ («직선거리200미터이내» w e c) ∧ («구분지정» w i c))) }
+    act := fun w (x, e, i, k) => (∃ e2 c : Entity, ((«설정» w e2 c) ∧ Sym.«행위자» w e2 x ∧ («교육환경보호구역» w c) ∧ («직선거리□» (.bound .le (.amount (mkRat 200 1) "m")) w e c) ∧ («구분지정» w i c))) }
 
 --| 교육환경 보호에 관한 법률 · L012494.A8.P2 · 규범 N2 (obligation)
 def A8.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -955,7 +952,7 @@ def A8.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통보된날 (사건 a(통보) 가 있었던 날), 학교설립예정지 (x 는 목 가~라 중 어느 하나에 해당하는 용지)
     cond := fun w (x, a, c) => ((«통보된날/1» w a) ∧ («학교설립예정지» w c))
     --| 행위: 설정 (사건 e 로 개체 c 를 설정함), 교육환경보호구역 (x 는 교육환경보호구역)
-    act := fun w (x, a, c) => (∃ e c2 : Entity, ((«설정» w e c2) ∧ Sym.«행위자» w e x ∧ («교육환경보호구역» w c2) ∧ («기한30일이내» w a e))) }
+    act := fun w (x, a, c) => (∃ e c2 : Entity, ((«설정» w e c2) ∧ Sym.«행위자» w e x ∧ («교육환경보호구역» w c2) ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 교육환경 보호에 관한 법률 · L012494.A8.P4 · 규범 N4 (declaration)
 --| 구역 설정 효력 상실은 선언적 효과
@@ -1061,7 +1058,7 @@ def A9_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 요청 (e 는 질서유지 조치 요청 사건), 조치결과통지 (e 는 조치 결과를 학교의 장에게 알리는 사건)
     cond := fun w (y, e, a) => ((«요청» w e) ∧ Sym.«상대방» w e y ∧ («조치결과통지» w a))
     --| 행위: 조치결과통지 (e 는 조치 결과를 학교의 장에게 알리는 사건), 요청일이후2일이내 (사건 a(요청) 로부터 사건 e 까지 2일 이내)
-    act := fun w (y, e, a) => (∃ c z : Entity, (∃ e2 : Entity, ((«조치결과통지» w e2) ∧ Sym.«행위자» w e2 y ∧ Sym.«상대방» w e2 z ∧ Sym.«내용» w e2 c ∧ («요청일이후2일이내» w e e2)))) }
+    act := fun w (y, e, a) => (∃ c z : Entity, (∃ e2 : Entity, ((«조치결과통지» w e2) ∧ Sym.«행위자» w e2 y ∧ Sym.«상대방» w e2 z ∧ Sym.«내용» w e2 c ∧ («요청일이후□» (.bound .le (.period { days := 2 })) w e e2)))) }
 
 --| 교육환경 보호에 관한 법률 · L012494.A11.P1 · 규범 N1 (permission)
 --| 입안권자 또는 결정권자는 y 로 취급
@@ -1083,7 +1080,7 @@ def A11.N2 : NormB (Entity × Entity) :=
     --| 주체: 도시군관리계획입안권자 (x 는 도시ㆍ군관리계획의 입안권자 또는 결정권자)
     subject := fun w (x, e) => («도시군관리계획입안권자» w x)
     --| 조건: 특별한사유 (c 는 특별한 사유), 제1항요청 (e 는 제11조 제1항에 따른 요청)
-    cond := fun w (x, e) => (∃ c : Entity, (¬ (OT.evaluative "특별한 사유" "L012494" w c) ∧ («제1항요청» w e)))
+    cond := fun w (x, e) => (∃ c : Entity, (¬ (OT.evaluative "특별한 사유" "L012494" w c) ∧ («□요청» (.ref "L012494.A11.P1") w e)))
     --| 행위: 따름 (x 가 사건 e 의 요청에 따름)
     act := fun w (x, e) => («따름» w x e) }
 

@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009295
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «감정평가법인등» : World → Entity → Prop
 opaque «개선요구/1» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
@@ -44,10 +42,8 @@ opaque «매수청구/4» : World → Entity → Entity → Entity → Entity �
 opaque «목적» : World → Entity → Entity → Prop
 opaque «반영/1» : World → Entity → Prop
 opaque «보상/1» : World → Entity → Prop
-opaque «보상계약체결후1년경과» : World → Entity → Prop
 opaque «보상계획» : World → Entity → Prop
 opaque «보상계획공고/1» : World → Entity → Prop
-opaque «보상계획공고_제2항/1» : World → Entity → Prop
 opaque «보상금지급/1» : World → Entity → Prop
 opaque «보상액산정/2» : World → Entity → Entity → Prop
 opaque «보상주체» : World → Entity → Prop
@@ -126,9 +122,6 @@ opaque «재결정보체계구축운영업무» : World → Entity → Prop
 opaque «재결취득» : World → Entity → Prop
 opaque «전문기관» : World → Entity → Prop
 opaque «절차이행/1» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제26조절차» : World → Entity → Prop
-opaque «제44조제2항비용» : World → Entity → Entity → Prop
 opaque «조건9» : World → Entity → Prop
 opaque «중앙토지수용위원회심의/1» : World → Entity → Prop
 opaque «지급» : World → Entity → Entity → Prop
@@ -180,6 +173,18 @@ opaque «환매권행사가능/3» : World → Entity → Entity → Entity → 
 opaque «회의/1» : World → Entity → Prop
 opaque «회피가능/2» : World → Entity → Entity → Prop
 
+opaque «□발급서류» : Quantity.Value → World → Entity → Prop
+opaque «□비용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□절차» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기한□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «벌금형선고후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «보상계약체결후□경과» : Quantity.Value → World → Entity → Prop
+opaque «보상계획공고_□» : Quantity.Value → World → Entity → Prop
+opaque «사용기간□» : Quantity.Value → World → Entity → Prop
+
 opaque «재산권» : World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
@@ -195,8 +200,6 @@ opaque «저당권» : World → Entity → Prop
 opaque «사용대차» : World → Entity → Prop
 
 opaque «임대차» : World → Entity → Prop
-
-opaque «제4조해당» : World → Entity → Prop
 
 opaque «취득사용대상» : World → Entity → Prop
 
@@ -309,8 +312,6 @@ opaque «서류» : World → Entity → Prop
 opaque «국가또는지방자치단체» : World → Entity → Prop
 
 opaque «부과» : World → Entity → Entity → Prop
-
-opaque «제1항발급서류» : World → Entity → Prop
 
 opaque «대통령령에의한바» : World → Entity → Entity → Prop
 def «대통령령에의한바».delegated : Delegated Unit :=
@@ -570,8 +571,6 @@ opaque «측량조사» : World → Entity → Entity → Prop
 
 opaque «출입예정일» : World → Entity → Entity → Prop
 
-opaque «기한5일전» : World → Entity → Entity → Prop
-
 opaque «준비조서필요» : World → Entity → Prop
 
 opaque «감정평가필요» : World → Entity → Prop
@@ -633,8 +632,6 @@ opaque «재결보상금» : World → Entity → Entity → Prop
 opaque «사업시행자청구» : World → Entity → Entity → Prop
 
 opaque «수수료준용» : World → Entity → Prop
-
-opaque «기간60일» : World → Entity → Entity → Prop
 
 opaque «재결신청접수» : World → Entity → Prop
 
@@ -749,8 +746,6 @@ def «대통령령사항».delegated : Delegated Unit :=
 opaque «대통령령허가방식» : World → Entity → Prop
 def «대통령령허가방식».delegated : Delegated Unit :=
   { src := "L009295.A38.P1", instrument := "대통령령", what := "허가를 받는 방식에 관한 사항" }
-
-opaque «6개월초과» : World → Entity → Prop
 
 opaque «재결신청받음» : World → Entity → Entity → Prop
 
@@ -914,12 +909,6 @@ opaque «상임정수위임» : World → Entity → Prop
 def «상임정수위임».delegated : Delegated Unit :=
   { src := "L009295.A52.P1", instrument := "대통령령", what := "위원 중 상임으로 하는 수" }
 
-opaque «판사검사변호사15년» : World → Entity → Prop
-
-opaque «법률학행정학부교수5년» : World → Entity → Prop
-
-opaque «고위공무원2년» : World → Entity → Prop
-
 opaque «구성» : World → Entity → Entity → Prop
 
 opaque «위원장직무대행» : World → Entity → Entity → Prop
@@ -956,11 +945,7 @@ opaque «금고이상실형» : World → Entity → Prop
 
 opaque «실형집행종료» : World → Entity → Entity → Prop
 
-opaque «집행종료후2년경과» : World → Entity → Entity → Prop
-
 opaque «금고이상집행유예중» : World → Entity → Prop
-
-opaque «벌금형선고후2년미경과» : World → Entity → Prop
 
 opaque «당연퇴직» : World → Entity → Entity → Prop
 
@@ -1279,8 +1264,6 @@ opaque «상인» : World → Entity → Prop
 
 opaque «사업인정고시됨» : World → Entity → Prop
 
-opaque «사용기간3년이상» : World → Entity → Prop
-
 opaque «형질변경» : World → Entity → Prop
 
 opaque «건축물있음» : World → Entity → Entity → Prop
@@ -1304,8 +1287,6 @@ opaque «사업완료일» : World → Entity → Prop
 opaque «잔여지물건권리보유» : World → Entity → Entity → Prop
 
 opaque «매수수용청구있음» : World → Entity → Prop
-
-opaque «제73조제3항취득» : World → Entity → Prop
 
 opaque «잔여지보상산정» : World → Entity → Prop
 
@@ -1433,17 +1414,9 @@ opaque «보상계획공고» : World → Entity → Entity → Prop
 
 opaque «보상청구고지» : World → Entity → Prop
 
-opaque «보상계획공고_제2항» : World → Entity → Entity → Prop
-
 opaque «보상기준» : World → Entity → Entity → Prop
 
 opaque «비용보상» : World → Entity → Entity → Prop
-
-opaque «제1항단서취득» : World → Entity → Prop
-
-opaque «제73조제2항적용» : World → Entity → Prop
-
-opaque «제73조제3항적용» : World → Entity → Prop
 
 opaque «협의성립되지않음» : World → Entity → Prop
 
@@ -1504,8 +1477,6 @@ opaque «보상금증액» : World → Entity → Entity → Prop
 opaque «재결서정본수령» : World → Entity → Entity → Prop
 
 opaque «보상금수령자» : World → Entity → Entity → Prop
-
-opaque «제40조2항사유» : World → Entity → Prop
 
 opaque «공탁가능» : World → Entity → Entity → Prop
 
@@ -1583,8 +1554,6 @@ opaque «부과통지» : World → Entity → Entity → Prop
 
 opaque «반복부과» : World → Entity → Entity → Prop
 
-opaque «연2회이내» : World → Entity → Prop
-
 opaque «행정기본법준용» : World → Entity → Prop
 
 opaque «비용미납» : World → Entity → Prop
@@ -1651,7 +1620,7 @@ opaque «벌금형과» : World → Entity → Entity → Prop
 
 --| 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 · L009295.A2.I2 · 정의 «공익사업대상»
 def «공익사업대상» : World → Entity → Prop :=
-  fun w x => ((«사업» w x) ∧ («제4조해당» w x))
+  fun w x => ((«사업» w x) ∧ («□해당» (.ref "L009295.A4") w x))
 
 --| 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 · L009295.A2.I7 · 정의 «사업인정행위»
 def «사업인정행위» : World → Entity → Prop :=
@@ -1667,7 +1636,7 @@ def «피성년후견인결격» : World → Entity → Prop :=
 
 --| 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 · L009295.A54.P1 · 정의 «결격사유해당»
 def «결격사유해당» : World → Entity → Prop :=
-  fun w x => ((«피성년후견인결격» w x) ∨ («금고이상실형» w x) ∨ («금고이상집행유예중» w x) ∨ («벌금형선고후2년미경과» w x))
+  fun w x => ((«피성년후견인결격» w x) ∨ («금고이상실형» w x) ∨ («금고이상집행유예중» w x) ∨ («벌금형선고후□미경과» (.period { years := 2 }) w x))
 
 --| 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 · L009295.A56 · 정의 «해임사유»
 def «해임사유» : World → Entity → Entity → Prop :=
@@ -1869,7 +1838,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업시행자 (x 는 공익사업을 수행하는 자)
     subject := fun w (x, i, y) => («사업시행자» w x)
     --| 조건: 공익사업수행필요 (해당 공익사업의 수행을 위하여 필요한), 서류 (x 는 공익사업 수행에 필요한 서류), 제1항발급서류 (x 는 제8조제1항에 따라 발급되는 서류), 대통령령에의한바
-    cond := fun w (x, i, y) => ((Sym.evaluative2 "해당 공익사업의 수행을 위하여 필요한" "L009295.A8.P1" w i x) ∧ («서류» w y) ∧ («제1항발급서류» w y) ∧ («대통령령에의한바» w x y))
+    cond := fun w (x, i, y) => ((Sym.evaluative2 "해당 공익사업의 수행을 위하여 필요한" "L009295.A8.P1" w i x) ∧ («서류» w y) ∧ («□발급서류» (.ref "L009295.A8.P1") w y) ∧ («대통령령에의한바» w x y))
     --| 행위: 신청 (x 는 법원에 대한 신청), 발급 (x 가 y 서류를 발급한다)
     act := fun w (x, i, y) => ((«신청» w x) ∧ («발급» w y y)) }
 
@@ -1893,7 +1862,7 @@ def A8.N3 : NormB (Entity × Entity) :=
     --| 주체: 국가또는지방자치단체 (x 는 국가 또는 지방자치단체)
     subject := fun w (x, y) => («국가또는지방자치단체» w x)
     --| 조건: 제1항발급서류 (x 는 제8조제1항에 따라 발급되는 서류)
-    cond := fun w (x, y) => («제1항발급서류» w y)
+    cond := fun w (x, y) => («□발급서류» (.ref "L009295.A8.P1") w y)
     --| 행위: 부과 (x 가 y 에 수수료를 부과한다)
     act := fun w (x, y) => ¬ («부과» w x y) }
 
@@ -2434,7 +2403,7 @@ def A27.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업인정고시후 (사업인정고시가 된 후 협의가 성립되지 아니한 상태), 출입예정일 (출입하려는 날 y 에 대한 사건 e 의 관계 (5일 전 통지 기준))
     cond := fun w (x, y, e) => ((«사업인정고시후» w e) ∧ («출입예정일» w y e))
     --| 행위: 통지 (사건 e 에서 x 가 y 에게 사용 사실을 통지한다), 토지점유자 (x 는 토지를 점유하는 자), 기한5일전 (사건 e 가 출입예정일 y 의 5일 전까지 이루어짐)
-    act := fun w (x, y, e) => (∃ f c : Entity, ((«통지/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto15 : Entity, ((«토지점유자» w auto15) ∧ Sym.«상대방» w f auto15)) ∧ Sym.«내용» w f c ∧ («기한5일전» w f y))) }
+    act := fun w (x, y, e) => (∃ f c : Entity, ((«통지/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto15 : Entity, ((«토지점유자» w auto15) ∧ Sym.«상대방» w f auto15)) ∧ Sym.«내용» w f c ∧ («기한□전» (.period { days := 5 }) w f y))) }
 
 --| 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 · L009295.A27.P3 · 규범 N4 (prohibition)
 def A27.N4 : NormB (Entity × Entity) :=
@@ -2493,7 +2462,7 @@ def A29.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업시행자 (x 는 공익사업을 수행하는 자)
     subject := fun w (x, y, e) => (∃ b : Entity, ((«사업시행자» w b) ∧ (b = x)))
     --| 조건: 협의성립 (x 와의 협의가 성립하였다), 토지소유자 (x 는 공익사업에 필요한 토지의 소유자), 재결신청기간내 (사건 e 가 제28조제1항 재결 신청기간 이내에 일어남)
-    cond := fun w (x, y, e) => ((«협의성립» w e) ∧ («제26조절차» w e) ∧ Sym.«상대방» w e y ∧ («토지소유자» w y) ∧ («재결신청기간내» w e))
+    cond := fun w (x, y, e) => ((«협의성립» w e) ∧ («□절차» (.ref "L009295.A26") w e) ∧ Sym.«상대방» w e y ∧ («토지소유자» w y) ∧ («재결신청기간내» w e))
     --| 행위: 확인신청 (사건 e 에서 x 가 관할 토지수용위원회에 협의 성립의 확인을 신청함), 동의 (사건 e 에서 토지소유자 및 관계인 y 가 신청에 동의함)
     act := fun w (x, y, e) => (∃ c : Entity, ((«확인신청» w c x) ∧ («동의» w c y))) }
 
@@ -2502,7 +2471,7 @@ def A29.N4 : NormB (Entity) :=
   { src := "L009295.A29.P4"
     kind := .declaration
     --| 주체: -
-    subject := fun w c => (∃ b : Entity, ((«제1항» w b) ∧ («확인» w c b)))
+    subject := fun w c => (∃ b : Entity, ((Quantity.denotes w b (.ref "L009295.A29.P1")) ∧ («확인» w c b)))
     --| 조건: -
     cond := fun w c => True
     --| 행위: 재결 (사건 a 는 재결에 의한 보상이다)
@@ -2541,7 +2510,7 @@ def A30.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 청구접수 (사업시행자 x 가 제1항 청구를 받은 사건 a)
     cond := fun w (x, e, a) => (∃ e0 : Entity, ((«청구» w e0) ∧ Sym.«상대방» w e0 x ∧ («청구접수» w x a)))
     --| 행위: 재결신청 (사건 e 로 사업시행자 x 가 재결을 관할 토지수용위원회에 신청함), 기간60일 (사건 a 로부터 e 까지 60일 이내), 관할토지수용위원회 (x 는 관할 토지수용위원회)
-    act := fun w (x, e, a) => (∃ e : Entity, ((«재결신청» w e x) ∧ («기간60일» w a e) ∧ (∃ auto19 : Entity, ((«관할토지수용위원회» w auto19) ∧ Sym.«대상» w e auto19)))) }
+    act := fun w (x, e, a) => (∃ e : Entity, ((«재결신청» w e x) ∧ («기간□» (.period { days := 60 }) w a e) ∧ (∃ auto19 : Entity, ((«관할토지수용위원회» w auto19) ∧ Sym.«대상» w e auto19)))) }
 
 --| 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 · L009295.A30.P3 · 규범 N4 (obligation)
 --| 지연된 기간에 법정이율 적용 산정
@@ -2737,7 +2706,7 @@ def A38.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 타인토지 (토지 i 는 사업시행자 x 가 아닌 자의 토지), 사용기간 (사건 e 가 사용 기간 중에 일어남)
     cond := fun w (x, i, k) => ((«타인토지» w i x) ∧ («사용기간» w k i))
     --| 행위: 6개월초과 (기간 k 가 6개월을 넘는다)
-    act := fun w (x, i, k) => ¬ («6개월초과» w k) }
+    act := fun w (x, i, k) => ¬ (Quantity.denotes w k (.bound .gt (.period { months := 6 }))) }
 
 --| 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 · L009295.A38.P4 · 규범 N4 (obligation)
 def A38.N4 : NormB (Entity × Entity × Entity × Entity) :=
@@ -3244,7 +3213,7 @@ def A55.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기기간 (c 는 위원 x 의 임기로 정해진 기간(3년))
-    act := fun w x => (∃ auto28 : Entity, ((«3년» w auto28) ∧ («임기기간» w x auto28))) }
+    act := fun w x => (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.period { years := 3 })) ∧ («임기기간» w x auto28))) }
 
 --| 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 · L009295.A55 · 규범 N2 (permission)
 --| 임기 만료 후 연임 허용
@@ -3461,7 +3430,7 @@ def A63.N12 : NormB (Entity × Entity) :=
     --| 주체: 토지소유자 (x 는 공익사업에 필요한 토지의 소유자)
     subject := fun w (x, c) => («토지소유자» w x)
     --| 조건: 토지보상 (사건 e 로 개체 c 를 토지로 보상)
-    cond := fun w (x, c) => ((«토지보상/1» w c) ∧ («보상계약체결후1년경과» w c))
+    cond := fun w (x, c) => ((«토지보상/1» w c) ∧ («보상계약체결후□경과» (.period { years := 1 }) w c))
     --| 행위: 전환요청 (토지소유자 x 가 시점 a 에 현금 전환 보상을 요청)
     act := fun w (x, c) => (∃ e : Entity, ((«전환요청» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -3794,7 +3763,7 @@ def A72.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 토지소유자 (x 는 공익사업에 필요한 토지의 소유자)
     subject := fun w (x, i, e) => («토지소유자/2» w x i)
     --| 조건: 사업인정고시됨 (x 는 사업인정고시가 된 사업), 사용기간3년이상 (x 는 토지를 사용하는 기간이 3년 이상인 토지), 형질변경 (x 는 토지의 사용으로 형질이 변경되는 토지), 건축물있음 (토지 i 에 그 토지소유자 x 의 건축물이 있다)
-    cond := fun w (x, i, e) => ((«사업인정고시됨» w i) ∧ ((«사용기간3년이상» w i) ∨ («형질변경» w i) ∨ («건축물있음» w i x)))
+    cond := fun w (x, i, e) => ((«사업인정고시됨» w i) ∧ ((«사용기간□» (.bound .ge (.period { years := 3 })) w i) ∨ («형질변경» w i) ∨ («건축물있음» w i x)))
     --| 행위: 사업시행자 (x 는 공익사업을 수행하는 자), 매수청구 (사업시행자에게 토지 매수를 청구하는 사건), 관할토지수용위원회 (x 는 관할 토지수용위원회), 수용청구 (관할 토지수용위원회에 토지 수용을 청구하는 사건)
     act := fun w (x, i, e) => (∃ b : Entity, (((«사업시행자» w b) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e i ∧ («매수청구» w e)) ∨ (∃ t : Entity, ((«관할토지수용위원회» w t) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e t ∧ Sym.«대상» w e i ∧ («수용청구» w e))))) }
 
@@ -3806,7 +3775,7 @@ def A72.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관계인 (x 는 사업시행자가 취득·사용할 토지에 관하여 권리를 가진 자)
     subject := fun w (z, i, e) => («관계인/2» w z i)
     --| 조건: 사업인정고시됨 (x 는 사업인정고시가 된 사업), 사용기간3년이상 (x 는 토지를 사용하는 기간이 3년 이상인 토지), 형질변경 (x 는 토지의 사용으로 형질이 변경되는 토지), 건축물있음 (토지 i 에 그 토지소유자 x 의 건축물이 있다)
-    cond := fun w (z, i, e) => ((«사업인정고시됨» w i) ∧ ((«사용기간3년이상» w i) ∨ («형질변경» w i) ∨ («건축물있음» w i z)))
+    cond := fun w (z, i, e) => ((«사업인정고시됨» w i) ∧ ((«사용기간□» (.bound .ge (.period { years := 3 })) w i) ∨ («형질변경» w i) ∨ («건축물있음» w i z)))
     --| 행위: 사업시행자 (x 는 공익사업을 수행하는 자), 관할토지수용위원회 (x 는 관할 토지수용위원회), 존속청구 (사업시행자 또는 관할 토지수용위원회에 권리 존속을 청구하는 사건)
     act := fun w (z, i, e) => (∃ b : Entity, (((«사업시행자» w b) ∨ («관할토지수용위원회» w b)) ∧ Sym.«행위자» w e z ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e i ∧ («존속청구» w e))) }
 
@@ -4075,7 +4044,7 @@ def A79.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공익사업 (x 는 제4조 각 호의 사업)
     cond := fun w (x, i, e) => ((«공익사업» w i) ∧ Sym.«행위자» w e x ∧ («손실보상필요» w e))
     --| 행위: 보상계획공고 (사건 e 는 보상계획의 공고 (제15조)), 보상청구고지 (공고에 보상을 청구할 수 있다는 내용이 포함됨), 보상계획공고_제2항 (사건 e 는 제2항 보상에 관한 계획의 공고 (대통령령에 따름))
-    act := fun w (x, i, e) => (((«보상계획공고/1» w e) ∧ («보상청구고지» w e)) ∨ («보상계획공고_제2항/1» w e)) }
+    act := fun w (x, i, e) => (((«보상계획공고/1» w e) ∧ («보상청구고지» w e)) ∨ («보상계획공고_□» (.ref "L009295.A79.P2") w e)) }
 
 --| 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 · L009295.A80.P1 · 규범 N1 (declaration)
 --| 협의에 의한 결정 원칙 선언
@@ -4207,7 +4176,7 @@ def A83.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 재결서정본 (x 는 재결서 정본), 정본수령 (x 가 재결서 정본 c 를 받았다), 정본수령일 (d 는 재결서 정본 c 를 받은 날)
     cond := fun w (x, i, d, e) => ((«재결서정본» w i) ∧ («정본수령» w x i) ∧ («정본수령일» w d i))
     --| 행위: 이의신청 (e 는 x 가 제83조에 따라 중앙토지수용위원회에 제기한 이의신청 사건), 기간이내 (사건 e 가 기간 p(30일) 이내에 이루어짐)
-    act := fun w (x, i, d, e) => (∃ e2 : Entity, ((«이의신청» w e2 i) ∧ Sym.«행위자» w e2 x ∧ (∃ auto39 : Entity, ((«30일» w auto39) ∧ («기간이내» w e2 auto39))))) }
+    act := fun w (x, i, d, e) => (∃ e2 : Entity, ((«이의신청» w e2 i) ∧ Sym.«행위자» w e2 x ∧ (∃ auto39 : Entity, ((Quantity.denotes w auto39 (.period { days := 30 })) ∧ («기간이내» w e2 auto39))))) }
 
 --| 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 · L009295.A84.P1 · 규범 N1 (permission)
 --| 주체 재결은 제34조 재결; 취소 대상은 재결의 전부 또는 일부
@@ -4231,9 +4200,9 @@ def A84.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 보상금증액 (c 는 재결 취소 또는 변경으로 늘어난 보상금 (사건 k)), 재결서정본수령 (사업시행자 x 가 재결의 취소 또는 변경의 재결서 정본을 받은 사건 a)
     cond := fun w (x, c, y, a) => ((«보상금증액» w c a) ∧ («재결서정본수령» w x a))
     --| 행위: 보상금지급 (e 는 사업시행자 x 가 개시일까지 보상금 c 를 지급한 사건), 보상금수령자 (y 는 보상금 c 를 받을 자), 30일이내 (30일 이내)
-    act := fun w (x, c, y, a) => (∃ e : Entity, ((«보상금지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«상대방» w e y ∧ («보상금수령자» w y c) ∧ (Sym.timely "30일 이내" "L009295.A84.P2" w a e)))
+    act := fun w (x, c, y, a) => (∃ e : Entity, ((«보상금지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«상대방» w e y ∧ («보상금수령자» w y c) ∧ (Quantity.span .le ({ days := 30 }) w a e)))
     --| 면제: 제40조2항사유 (제40조제2항제1호ㆍ제2호 또는 제4호 중 하나에 해당함)
-    exempt := fun w (x, c, y, a) => («제40조2항사유» w c)
+    exempt := fun w (x, c, y, a) => («□사유» (.ref "L009295.A40.P2") w c)
     --| 대체 이행: 공탁가능 (사업시행자 x 가 금액 c 를 공탁할 수 있는 사건)
     alt := fun w (x, c, y, a) => («공탁가능» w x c) }
 
@@ -4386,7 +4355,7 @@ def A89_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이행기한 (a 가 정한 이행기한 e)
     cond := fun w (x, i, a) => ((«이행기한» w a i) ∧ ¬ («인도이전완료» w i))
     --| 행위: 반복부과 (a 는 이행기한을 기준으로 이행강제금을 반복 부과하는 행위), 연2회이내 (1년에 2회 이내)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«반복부과» w e a) ∧ Sym.«행위자» w e x ∧ («연2회이내» w e) ∧ Sym.«대상» w e i)) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«반복부과» w e a) ∧ Sym.«행위자» w e x ∧ (Quantity.denotes w e (.bound .le (.freq 2 { years := 1 }))) ∧ Sym.«대상» w e i)) }
 
 --| 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 · L009295.A89_2.P4 · 규범 N5 (declaration)
 def A89_2.N5 : NormB (Entity) :=
@@ -4407,7 +4376,7 @@ def A90.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 특별자치도지사 (x 는 특별자치도지사), 시장군수구청장 (x 는 관계 시장ㆍ군수 및 구청장)
     subject := fun w (x, y, c) => ((«특별자치도지사» w x) ∨ («시장군수구청장» w x))
     --| 조건: 의무자 (x 는 개체 y 를 인도 또는 이전할 의무가 있는 자), 비용미납 (x 는 제44조제2항에 따른 비용을 내지 아니한 의무자)
-    cond := fun w (x, y, c) => ((«의무자/1» w y) ∧ («비용미납» w y) ∧ («제44조제2항비용» w c y))
+    cond := fun w (x, y, c) => ((«의무자/1» w y) ∧ («비용미납» w y) ∧ («□비용» (.ref "L009295.A44.P2") w c y))
     --| 행위: 징수 (x 가 대상 c 를 징수할 수 있다는 권한 행위), 지방세체납처분 (c 를 지방세 체납처분의 예에 따라 징수하는 행위)
     act := fun w (x, y, c) => (∃ e : Entity, ((«징수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («지방세체납처분» w e c))) }
 
@@ -4473,7 +4442,8 @@ def A93.P1 : SanctionB :=
     --| 부과 요건: 제93조1항죄 (제1항에 규정된 죄)
     trigger := fun w x => (∃ k : Entity, («제93조1항죄» w x k))
     capOk := fun w x m => ((«징역» w x) → m ≤ 5) ∧ ((«벌금» w x) → m ≤ 3000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 · L009295.A95 · 형벌 (필수, 법원)
 def A95.P1 : SanctionB :=
@@ -4483,7 +4453,8 @@ def A95.P1 : SanctionB :=
     --| 부과 요건: 거짓부정감정 (x 가 거짓이나 그 밖의 부정한 방법으로 감정평가를 하였다)
     trigger := fun w x => («거짓부정감정» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 · L009295.A95_2.I1 · 형벌 (필수, 법원)
 def A95_2.I1 : SanctionB :=
@@ -4493,7 +4464,8 @@ def A95_2.I1 : SanctionB :=
     --| 부과 요건: 위반장해물제거 (x 는 제12조제1항의 동의 절차를 거치지 않고 장해물 제거등을 한 자)
     trigger := fun w x => («위반장해물제거» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 · L009295.A95_2.I2 · 형벌 (필수, 법원)
 def A95_2.I2 : SanctionB :=
@@ -4503,7 +4475,8 @@ def A95_2.I2 : SanctionB :=
     --| 부과 요건: 위반인도이전불이행 (x 는 제43조에 따른 토지 또는 물건의 인도·이전 의무를 이행하지 아니한 자)
     trigger := fun w x => («위반인도이전불이행» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 · L009295 · 간주 «협의가 완료된 것»
 def A21.P7 : Deeming :=

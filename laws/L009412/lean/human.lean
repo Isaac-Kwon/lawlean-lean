@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009412
 open Lawlean Lawlean.Sym
 
-opaque «1년이상» : World → Entity → Prop
 opaque «감리» : World → Entity → Prop
 opaque «감리자» : World → Entity → Prop
 opaque «감면기간연장» : World → Entity → Entity → Entity → Prop
@@ -23,7 +22,6 @@ opaque «광물분매대금공제/1» : World → Entity → Prop
 opaque «구분됨» : World → Entity → Prop
 opaque «권리의무승계/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기한7일이내» : World → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Prop
 opaque «납부» : World → Entity → Prop
 opaque «납부기한경과» : World → Entity → Prop
@@ -126,8 +124,6 @@ opaque «전력거래/1» : World → Entity → Prop
 opaque «전문기관지정/1» : World → Entity → Prop
 opaque «점유승낙» : World → Entity → Entity → Prop
 opaque «접수» : World → Entity → Entity → Prop
-opaque «제1항제3호해당» : World → Entity → Prop
-opaque «제1항해당» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조사결과/1» : World → Entity → Prop
@@ -176,6 +172,15 @@ opaque «허용근거» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «후행» : World → Entity → Entity → Prop
+
+opaque «□기간» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+opaque «□행위/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «사업경계반경□소재» : Quantity.Value → World → Entity → Entity → Prop
+opaque «중단□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «통지기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -483,8 +488,6 @@ opaque «제한지역계속필요없음» : World → Entity → Prop
 
 opaque «산지전용허가» : World → Entity → Entity → Prop
 
-opaque «제10조행위» : World → Entity → Prop
-
 opaque «가치상실» : World → Entity → Prop
 
 opaque «재해방지시설설치» : World → Entity → Entity → Prop
@@ -559,8 +562,6 @@ opaque «산지전용허가기준» : World → Entity → Prop
 
 opaque «의제행정처분» : World → Entity → Entity → Prop
 
-opaque «기한25일» : World → Entity → Entity → Prop
-
 opaque «신고대상용도» : World → Entity → Entity → Prop
 
 opaque «산지전용신고대상» : World → Entity → Prop
@@ -610,10 +611,6 @@ opaque «허가신고없이가능» : World → Entity → Entity → Prop
 opaque «경미사항변경» : World → Entity → Entity → Prop
 
 opaque «신고대상사항변경» : World → Entity → Entity → Prop
-
-opaque «통지기한25일» : World → Entity → Entity → Prop
-
-opaque «통지기한10일» : World → Entity → Entity → Prop
 
 opaque «기한경과미통지» : World → Entity → Entity → Prop
 
@@ -818,8 +815,6 @@ opaque «공고» : World → Entity → Entity → Prop
 opaque «열람가능» : World → Entity → Entity → Prop
 
 opaque «허가협의» : World → Entity → Entity → Prop
-
-opaque «사업경계반경500m내소재» : World → Entity → Entity → Prop
 
 opaque «제출» : World → Entity → Entity → Prop
 
@@ -1184,8 +1179,6 @@ opaque «명령불이행» : World → Entity → Entity → Prop
 opaque «부정취득» : World → Entity → Entity → Prop
 
 opaque «착수기한내미시작» : World → Entity → Entity → Prop
-
-opaque «중단1년이상» : World → Entity → Entity → Prop
 
 opaque «매각조건위반» : World → Entity → Entity → Prop
 
@@ -1635,8 +1628,6 @@ opaque «손실» : World → Entity → Prop
 
 opaque «손실입은자» : World → Entity → Prop
 
-opaque «제47조행위» : World → Entity → Entity → Prop
-
 opaque «손실보상» : World → Entity → Entity → Prop
 
 opaque «협의» : World → Entity → Entity → Entity → Prop
@@ -1841,7 +1832,7 @@ def «산지일시사용허가신고없이할수있는행위» : World → Entit
 
 --| 산지관리법 · L009412.A18_5.P2 · 정의 «이의신청가능자»
 def «이의신청가능자» : World → Entity → Entity → Prop :=
-  fun w y k => (∃ a : Entity, ((«허가협의» w a k) ∧ («사업경계반경500m내소재» w y k)))
+  fun w y k => (∃ a : Entity, ((«허가협의» w a k) ∧ («사업경계반경□소재» (.bound .le (.amount (mkRat 500 1) "m")) w y k)))
 
 --| 산지관리법 · L009412.A39.P3 · 정의 «복구대상산지»
 def «복구대상산지» : World → Entity → Prop :=
@@ -2381,7 +2372,7 @@ def A11.N1 : NormB (Entity × Entity) :=
     --| 주체: 산림청장 (x 는 산림청장)
     subject := fun w (x, i) => («산림청장» w x)
     --| 조건: 산지전용일시사용제한지역 (x 는 산지전용ㆍ일시사용제한지역), 지정목적상실 (x 는 산지전용ㆍ일시사용제한지역의 지정목적이 상실된 상태이다), 제한지역계속필요없음 (x 는 산지전용ㆍ일시사용제한지역으로 계속 둘 필요가 없다고 인정되는 상태이다), 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐)), 제10조행위 (x 는 제10조 각 호에 해당하는 행위이다), 산지전용허가 (사건 e 로 개체 y 에 대해 산지전용허가를 받다), 가치상실 (x 는 천재지변 등으로 산지전용ㆍ일시사용제한지역으로서의 가치를 상실한 상태이다), 재해방지시설설치 (사건 e 로 재해방지시설 y 를 설치하다), 산사태위험제거 (x 는 산사태 발생 위험이 없어진 상태이다), 기타사유대통령령
-    cond := fun w (x, i) => (∃ e : Entity, ((«산지전용일시사용제한지역» w i) ∧ ((«지정목적상실» w i) ∨ («제한지역계속필요없음» w i)) ∧ ((∃ e : Entity, ((«행위» w e) ∧ («제10조행위» w e) ∧ («산지전용허가» w e i))) ∨ («가치상실» w i) ∨ ((«재해방지시설설치» w e i) ∧ («산사태위험제거» w i)) ∨ («기타사유대통령령» w i))))
+    cond := fun w (x, i) => (∃ e : Entity, ((«산지전용일시사용제한지역» w i) ∧ ((«지정목적상실» w i) ∨ («제한지역계속필요없음» w i)) ∧ ((∃ e : Entity, ((«행위» w e) ∧ («□행위» (.ref "L009412.A10") w e) ∧ («산지전용허가» w e i))) ∨ («가치상실» w i) ∨ ((«재해방지시설설치» w e i) ∧ («산사태위험제거» w i)) ∨ («기타사유대통령령» w i))))
     --| 행위: 해제 (x 는 계약의 해제)
     act := fun w (x, i) => (∃ e : Entity, ((«해제» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -2472,7 +2463,7 @@ def A14.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 변경신고 (e 는 사건 x 의 산지전용기간 변경신고), 지체없이 (지체 없이)
     cond := fun w (x, e0, a, y) => ((«변경신고/1» w e0) ∧ («신고인» w y) ∧ (Sym.timely "지체 없이" "L009412.A12.P1" w a e0))
     --| 행위: 신고수리여부통지 (사건 e 는 변경신고에 대한 수리 여부 통지), 기한25일 (사건 a 에서 사건 e 까지 25일 이내)
-    act := fun w (x, e0, a, y) => (∃ e : Entity, ((«신고수리여부통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («기한25일» w a e))) }
+    act := fun w (x, e0, a, y) => (∃ e : Entity, ((«신고수리여부통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Quantity.span .le ({ days := 25 }) w a e))) }
 
 --| 산지관리법 · L009412.A14.P4 · 규범 N5 (obligation)
 --| 제출 방식은 대통령령 위임
@@ -2569,7 +2560,7 @@ def A15_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 변경신고 (e 는 사건 x 의 산지전용기간 변경신고)
     cond := fun w (x, e, a) => (∃ a : Entity, («변경신고» w a x))
     --| 행위: 신고수리여부통지 (사건 e 는 변경신고에 대한 수리 여부 통지), 통지기한25일 (사건 a 로부터 25일 이내에 사건 e 가 있다)
-    act := fun w (x, e, a) => (∃ e : Entity, ((«신고수리여부통지» w e x) ∧ («통지기한25일» w a e)))
+    act := fun w (x, e, a) => (∃ e : Entity, ((«신고수리여부통지» w e x) ∧ («통지기한□» (.period { days := 25 }) w a e)))
     --| 대체 이행: 처리기간연장 (e 는 민원 처리 관련 법령에 따른 처리기간 연장 통지)
     alt := fun w (x, e, a) => («처리기간연장/2» w e x) }
 
@@ -2607,7 +2598,7 @@ def A15_2.N8 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, a) => («산지일시사용신고또는변경신고접수» w x a)
     --| 행위: 신고수리 (e 는 변경신고 k 에 대한 신고수리 여부 통지), 통지기한10일 (사건 a 로부터 10일 이내에 사건 e 가 있다)
-    act := fun w (x, a) => (∃ e : Entity, ((«신고수리» w e x) ∧ Sym.«대상» w e a ∧ («통지기한10일» w a e))) }
+    act := fun w (x, a) => (∃ e : Entity, ((«신고수리» w e x) ∧ Sym.«대상» w e a ∧ («통지기한□» (.period { days := 10 }) w a e))) }
 
 --| 산지관리법 · L009412.A15_2.P9 · 규범 N11 (obligation)
 --| 사면 안정성 검토 결과 포함
@@ -3012,7 +3003,7 @@ def A20.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산림청장등 (산림청장등 해당 기관)
     subject := fun w (x, i, e) => («산림청장등» w x)
     --| 조건: 의제처분 (x 가 다른 법률에 따라 산지전용허가 등이 의제되는 행정처분을 받은 사실)
-    cond := fun w (x, i, e) => (∃ b : Entity, ((«의제처분» w b i) ∧ Sym.«행위자» w b i ∧ («제1항제3호해당» w i)))
+    cond := fun w (x, i, e) => (∃ b : Entity, ((«의제처분» w b i) ∧ Sym.«행위자» w b i ∧ («□해당» (.ref "L009412.A20.P1.I3") w i)))
     --| 행위: 승인허가취소요청 (x 가 관계 행정기관장에게 목적사업 관련 승인·허가 취소를 요청한 사건)
     act := fun w (x, i, e) => (∃ e : Entity, ((«승인허가취소요청» w e x) ∧ Sym.«대상» w e i)) }
 
@@ -3223,7 +3214,7 @@ def A36.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산림청장 (x 는 산림청장)
     subject := fun w (x, e, y) => («산림청장» w x)
     --| 조건: 부정취득 (x 가 거짓이나 부정한 방법으로 y 를 매입하거나 양여받음), 대금미납 (x 가 지정기간 내 y 대금을 내지 아니함), 장비기준미충족 (x 가 제28조제1항제5호 본문 또는 제30조제5항 본문의 장비 기준을 충족하지 못하게 되었다), 명령불이행 (x 가 제37조제7항 명령 y 를 이행하지 아니함), 복구비미예치 (x 가 제38조(제37조제9항 포함)의 복구비를 예치하지 않은 사실), 착수기한내미시작 (x 가 취득일로부터 6개월 이내 토석채취를 시작하지 아니함 (y 는 토석)), 중단1년이상 (x 가 토석채취를 1년 이상 중단함 (y 는 토석)), 매각조건위반 (x 가 매각조건 또는 무상양여조건 y 를 위반함)
-    cond := fun w (x, e, y) => ((«부정취득» w e y) ∨ («대금미납» w e y) ∨ («토석외채취» w e y) ∨ («장비기준미충족» w e y) ∨ («명령불이행» w e y) ∨ («복구비미예치/1» w e) ∨ («착수기한내미시작» w e y) ∨ («중단1년이상» w e y) ∨ («매각조건위반» w e y))
+    cond := fun w (x, e, y) => ((«부정취득» w e y) ∨ («대금미납» w e y) ∨ («토석외채취» w e y) ∨ («장비기준미충족» w e y) ∨ («명령불이행» w e y) ∨ («복구비미예치/1» w e) ∨ («착수기한내미시작» w e y) ∨ («중단□» (.bound .ge (.period { years := 1 })) w e y) ∨ («매각조건위반» w e y))
     --| 행위: 해제 (x 는 계약의 해제), 취소 (x 는 취소의 의사표시)
     act := fun w (x, e, y) => (∃ c : Entity, (((«해제» w c) ∧ Sym.«대상» w c y) ∨ ((«취소» w c) ∧ Sym.«대상» w c y))) }
 
@@ -3235,7 +3226,7 @@ def A36.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산림청장 (x 는 산림청장)
     subject := fun w (x, e, y) => («산림청장» w x)
     --| 조건: 부정취득 (x 가 거짓이나 부정한 방법으로 y 를 매입하거나 양여받음), 대금미납 (x 가 지정기간 내 y 대금을 내지 아니함), 장비기준미충족 (x 가 제28조제1항제5호 본문 또는 제30조제5항 본문의 장비 기준을 충족하지 못하게 되었다), 명령불이행 (x 가 제37조제7항 명령 y 를 이행하지 아니함), 복구비미예치 (x 가 제38조(제37조제9항 포함)의 복구비를 예치하지 않은 사실), 착수기한내미시작 (x 가 취득일로부터 6개월 이내 토석채취를 시작하지 아니함 (y 는 토석)), 중단1년이상 (x 가 토석채취를 1년 이상 중단함 (y 는 토석)), 매각조건위반 (x 가 매각조건 또는 무상양여조건 y 를 위반함)
-    cond := fun w (x, e, y) => ((«부정취득» w e y) ∨ («대금미납» w e y) ∨ («토석외채취» w e y) ∨ («장비기준미충족» w e y) ∨ («명령불이행» w e y) ∨ («복구비미예치/1» w e) ∨ («착수기한내미시작» w e y) ∨ («중단1년이상» w e y) ∨ («매각조건위반» w e y))
+    cond := fun w (x, e, y) => ((«부정취득» w e y) ∨ («대금미납» w e y) ∨ («토석외채취» w e y) ∨ («장비기준미충족» w e y) ∨ («명령불이행» w e y) ∨ («복구비미예치/1» w e) ∨ («착수기한내미시작» w e y) ∨ («중단□» (.bound .ge (.period { years := 1 })) w e y) ∨ («매각조건위반» w e y))
     --| 행위: 중지명령 (x 가 대상 목적사업·산지전용 중지를 명하는 처분)
     act := fun w (x, e, y) => (∃ e2 c : Entity, ((«중지명령» w e2 c) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y))
     --| 면제: -
@@ -3473,7 +3464,7 @@ def A38.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산림청장등 (산림청장등 해당 기관)
     subject := fun w (x, k, b) => («산림청장등» w x)
     --| 조건: 예치기간 (x 의 산지전용 등 기간이 1년 이상인 경우 (k))
-    cond := fun w (x, k, b) => ((«예치기간» w k x) ∧ («1년이상» w k))
+    cond := fun w (x, k, b) => ((«예치기간» w k x) ∧ (Quantity.denotes w k (.bound .ge (.period { years := 1 }))))
     --| 행위: 재산정 (산림청장등이 대통령령에 따라 복구비 b 를 재산정함), 차액추가예치 (예치 복구비가 재산정 복구비보다 적을 때 차액을 추가 예치하게 함)
     act := fun w (x, k, b) => (∃ e : Entity, ((«재산정» w e b) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ (∃ d : Entity, ((«차액추가예치» w d b) ∧ Sym.«행위자» w d x)))) }
 
@@ -3625,7 +3616,7 @@ def A40_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 설계서불이행 (승인된 복구설계서대로 공사가 되지 않은 상태 c)
     cond := fun w (y, x, i, e) => ((«복구의무자» w x) ∧ («설계서불이행/1» w i))
     --| 행위: 보고 (사건 e 는 산림청장등에 대한 보고이다), 산림청장등 (산림청장등 해당 기관)
-    act := fun w (y, x, i, e) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto33 : Entity, ((«산림청장등» w auto33) ∧ Sym.«상대방» w e auto33)) ∧ («기한7일이내» w e))) }
+    act := fun w (y, x, i, e) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto33 : Entity, ((«산림청장등» w auto33) ∧ Sym.«상대방» w e auto33)) ∧ («기한□» (.bound .le (.period { days := 7 })) w e))) }
 
 --| 산지관리법 · L009412.A40_2.P3 · 규범 N4 (obligation)
 def A40_2.N4 : NormB (Entity × Entity) :=
@@ -3668,7 +3659,7 @@ def A41.N1 : NormB (Entity × Entity) :=
     --| 주체: 산림청장등 (산림청장등 해당 기관)
     subject := fun w (x, i) => («산림청장등» w x)
     --| 조건: 복구설계서제출 (e 는 개체 x 가 복구설계서를 제출하는 사건), 제40조기간 (대통령령으로 정하는 기간)
-    cond := fun w (x, i) => ((«복구의무자» w i) ∧ ¬ (∃ e : Entity, ((«복구설계서제출» w e i) ∧ Sym.«행위자» w e i ∧ Sym.«상대방» w e x)) ∧ (OT.evaluative "대통령령으로 정하는 기간" "L009412.A40.P1" w x))
+    cond := fun w (x, i) => ((«복구의무자» w i) ∧ ¬ (∃ e : Entity, ((«복구설계서제출» w e i) ∧ Sym.«행위자» w e i ∧ Sym.«상대방» w e x)) ∧ («□기간» (.ref "L009412.A40") w x))
     --| 행위: -
     act := fun w (x, i) => (∃ e : Entity, (Sym.«대상» w e i ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e i))
     --| 대체 이행: -
@@ -4053,7 +4044,7 @@ def A48.N1 : NormB (Entity × Entity) :=
     --| 주체: 산림청장등 (산림청장등 해당 기관)
     subject := fun w (x, i) => («산림청장등» w x)
     --| 조건: 손실입은자 (x 는 제47조제1항 행위로 손실을 입은 자), 제47조행위 (사건 a 는 제47조제1항에 따른 행위이고 x 가 그 행위로 손실을 입었다)
-    cond := fun w (x, i) => (∃ a : Entity, ((«손실입은자» w i) ∧ («제47조행위» w a i)))
+    cond := fun w (x, i) => (∃ a : Entity, ((«손실입은자» w i) ∧ («□행위/1.2» (.ref "L009412.A47") w a i)))
     --| 행위: 손실보상 (사건 e 는 개체 x 에 대한 손실보상 지급 사건이다)
     act := fun w (x, i) => (∃ e : Entity, ((«손실보상/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«내용» w e i)) }
 
@@ -4124,7 +4115,7 @@ def A51.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, c) => True
     --| 조건: 허가취소철회 (허가 등 c 가 취소 또는 철회된 것으로 봄)
-    cond := fun w (x, y, c) => (¬ («제1항해당» w x) ∨ («허가취소철회» w c x))
+    cond := fun w (x, y, c) => (¬ («□해당» (.ref "L009412.A51.P1") w x) ∨ («허가취소철회» w c x))
     --| 행위: 산지소유자 (x 는 산지 y 의 소유자), 정당한권원사용수익 (y 는 정당한 권원에 의하여 산지 x 를 사용·수익할 수 있는 자), 승계인 (y 는 산지 x 의 소유자·점유자의 승계인), 효력있음 (사항 c 에 대해 대상 y 에게 효력이 있음)
     act := fun w (x, y, c) => (∀ y : Entity, (((«산지소유자/1» w y) ∨ («정당한권원사용수익» w x y) ∨ («승계인» w x y)) → («효력있음» w c y))) }
 

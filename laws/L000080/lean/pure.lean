@@ -13,7 +13,6 @@ opaque Gwangyejunganghaengjeonggigwanjang : World → Entity → Prop
 opaque Gukjehoeuibokhapjigugukjehoeuisiseoljiyeok : World → Entity → Prop
 opaque Gukjehoeuisaneopyukseong : World → Entity → Prop
 opaque Gukjehoeuieopmuchujin : World → Entity → Prop
-opaque Gigan15ilinae : World → Entity → Entity → Prop
 opaque Biyong : World → Entity → Prop
 opaque Saeopsihaenggigwanchujin1 : World → Entity → Prop
 opaque Saeopjiwon3 : World → Entity → Entity → Entity → Prop
@@ -284,8 +283,6 @@ opaque Gibanjoseongsaeop : World → Entity → Prop
 opaque Bokhapjiguyukseongsaeop : World → Entity → Prop
 
 opaque Jipjeoksiseoljiwonsaeop : World → Entity → Prop
-
-opaque Je10joje13josaeop : World → Entity → Prop
 
 opaque Jiwonbateuryeoneunja : World → Entity → Prop
 
@@ -582,7 +579,7 @@ def A17.N3 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, a, e) => (Gukjehoeuisiseolseolchija w x)
     cond := fun w (x, a, e) => (Hyeopuiyocheong3 w e x a)
-    act := fun w (x, a, e) => (∃ e2 c : Entity, ((Uigyeonjechul1 w e2) ∧ Sym.Actor w e2 x ∧ (Yocheongil w e a) ∧ (Gigan15ilinae w e2 e))) }
+    act := fun w (x, a, e) => (∃ e2 c : Entity, ((Uigyeonjechul1 w e2) ∧ Sym.Actor w e2 x ∧ (Yocheongil w e a) ∧ (Quantity.span .le ({ days := 15 }) w e2 e))) }
 
 def A17.N4 : NormB (Entity × Entity) :=
   { src := "L000080.A17.P4"

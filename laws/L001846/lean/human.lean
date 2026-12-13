@@ -62,6 +62,8 @@ opaque «협조내용/1» : World → Entity → Prop
 opaque «협조요청/2» : World → Entity → Entity → Prop
 opaque «활용» : World → Entity → Entity → Entity → Prop
 
+opaque «□하천관리» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «한국수자원공사설립» : World → Entity → Prop
@@ -480,8 +482,6 @@ opaque «승인범위» : World → Entity → Entity → Prop
 opaque «하천관리권한» : World → Entity → Prop
 
 opaque «하천관리청권한행사» : World → Entity → Entity → Prop
-
-opaque «제1항하천관리» : World → Entity → Entity → Prop
 
 opaque «측정망설치» : World → Entity → Prop
 
@@ -1236,7 +1236,7 @@ def A26.N2 : NormB (Entity × Entity) :=
     --| 주체: 공사 (x 는 한국수자원공사)
     subject := fun w (x, y) => («공사» w x)
     --| 조건: 제1항하천관리 (x 가 제1항에 따라 하천관리·하천공사를 하고 있는 상태)
-    cond := fun w (x, y) => («제1항하천관리» w x y)
+    cond := fun w (x, y) => («□하천관리» (.ref "L001846.A26.P1") w x y)
     --| 행위: 하천관리청권한행사 (x 가 y 에 해당하는 하천관리청의 권한을 행사하는 상태)
     act := fun w (x, y) => («하천관리청권한행사» w x y) }
 
@@ -1427,7 +1427,8 @@ def A41.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.unlicensed A5_2.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 한국수자원공사법 · L001846 · 간주 «인허가등을 받은 것»
 def A18.P1 : Deeming :=

@@ -87,6 +87,8 @@ opaque Hyeopui1 : World → Entity → Prop
 opaque Hwalyong1 : World → Entity → Prop
 opaque Hwalyongchokjin1 : World → Entity → Prop
 
+opaque HoegyeyeondogyeonggwahuQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Changchulbalgyeonmuhyeongjaesan : World → Entity → Prop
 
 opaque Jeongchaek : World → Entity → Prop
@@ -661,8 +663,6 @@ opaque Nuseol : World → Entity → Entity → Entity → Prop
 
 opaque Samugigujikwon : World → Entity → Prop
 
-opaque Hyeongbeop129jojeokyong : World → Entity → Prop
-
 def Jisikjaesan : World → Entity → Prop :=
   fun w x => ((Changchul w x) ∨ (Pyosi w x) ∨ (Muhyeongjaesan w x))
 
@@ -1135,7 +1135,7 @@ def A15.N1 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y, e) => (Jeongbu w x)
     cond := fun w (x, y, e) => ((Yeonchabogoseo w y) ∧ (Sihaenggyehoekchujinsiljeok w y))
-    act := fun w (x, y, e) => (∃ e : Entity, ((Jakseong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ (Sym.evaluative2 "매 회계연도 경과 후 3개월 이내" "L011390.A15.P1" w e y))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((Jakseong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ (HoegyeyeondogyeonggwahuQ (.bound .le (.period { months := 3 })) w e y))) }
 
 def A15.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L011390.A15.P2"

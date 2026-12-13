@@ -7,11 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001432
 open Lawlean Lawlean.Sym
 
-opaque «10년초과» : World → Entity → Prop
-opaque «2개월» : World → Entity → Prop
-opaque «2년이내» : World → Entity → Entity → Prop
-opaque «3개월이상» : World → Entity → Prop
-opaque «50세이상60세미만» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «감액/3» : World → Entity → Entity → Entity → Prop
 opaque «거주지/1» : World → Entity → Prop
@@ -96,9 +91,6 @@ opaque «정착지원시설보호받음» : World → Entity → Prop
 opaque «정착지원시설설치운영기관장» : World → Entity → Prop
 opaque «정착필요» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제1항과태료» : World → Entity → Prop
-opaque «제1항적용» : World → Entity → Prop
-opaque «제4항기간» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조사및임시보호조치수행» : World → Entity → Entity → Prop
 opaque «즉시알림» : World → Entity → Prop
@@ -126,6 +118,11 @@ opaque «허가여부결정/3» : World → Entity → Entity → Entity → Pro
 opaque «협의/1» : World → Entity → Prop
 opaque «협조요청받음» : World → Entity → Prop
 opaque «협조의무/1» : World → Entity → Prop
+
+opaque «□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□과태료» : Quantity.Value → World → Entity → Prop
+opaque «□기간» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
 
 opaque «보호및지원사항» : World → Entity → Prop
 
@@ -1963,7 +1960,7 @@ def A16.N6 : NormB (Entity × Entity) :=
     --| 조건: 직업훈련실시 (사건 e 로 통일부장관이 개체 y 에게 직업훈련을 실시함)
     cond := fun w (x, y) => («직업훈련실시» w x y)
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 직업훈련 (x 는 직업훈련)
-    act := fun w (x, y) => (∃ t : Entity, ((«기간» w t) ∧ (∃ auto18 : Entity, ((«직업훈련» w auto18) ∧ Sym.«대상» w t auto18)) ∧ («3개월이상» w t))) }
+    act := fun w (x, y) => (∃ t : Entity, ((«기간» w t) ∧ (∃ auto18 : Entity, ((«직업훈련» w auto18) ∧ Sym.«대상» w t auto18)) ∧ (Quantity.denotes w t (.bound .ge (.period { months := 3 }))))) }
 
 --| 북한이탈주민의 보호 및 정착지원에 관한 법률 · L001432.A17.P1 · 규범 N1 (declaration)
 --| 단서 연장은 N1 내부 예외로 처리; 3년 기한은 보호기간(e) 으로 기술
@@ -2336,7 +2333,7 @@ def A19_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 첫공시송달 (c 는 당사자 y 에 대한 첫 번째 공시송달)
     cond := fun w (c, a, e) => (∃ y : Entity, («첫공시송달» w c y))
     --| 행위: 효력발생 (송달 c 가 효력을 가짐 (시점 a 기준)), 공시송달기간 (c 가 실시된 날 a 에서 e 까지 경과한 기간이 2개월), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (c, a, e) => ((«효력발생» w c a) ↔ ((«공시송달기간» w c a e) ∧ (∃ auto25 : Entity, ((«2개월» w auto25) ∧ («기간» w auto25)))))
+    act := fun w (c, a, e) => ((«효력발생» w c a) ↔ ((«공시송달기간» w c a e) ∧ (∃ auto25 : Entity, ((Quantity.denotes w auto25 (.period { months := 2 })) ∧ («기간» w auto25)))))
     --| 면제: -
     exempt := fun w (c, a, e) => False }
 
@@ -2350,7 +2347,7 @@ def A19_2.N6 : NormB (Unit) :=
     --| 조건: -
     cond := fun w () => True
     --| 행위: 기간단축불가 (제4항의 기간은 줄일 수 없음)
-    act := fun w () => (∃ auto26 : Entity, ((«제4항기간» w auto26) ∧ («기간단축불가» w auto26))) }
+    act := fun w () => (∃ auto26 : Entity, ((«□기간» (.ref "L001432.A19_2.P4") w auto26) ∧ («기간단축불가» w auto26))) }
 
 --| 북한이탈주민의 보호 및 정착지원에 관한 법률 · L001432.A19_3.P1 · 규범 N1 (permission)
 --| 거주지의 시장·군수·구청장 또는 특별자치도지사에게 신청; 상대방 관계는 비고 생략
@@ -2398,7 +2395,7 @@ def A20.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 보호대상자 (x 는 이 법에 따라 보호 및 지원을 받는 북한이탈주민), 주거지원수급 (x 는 y 가 제1항에 따라 주거지원을 받은 상태)
     subject := fun w (y, a, b, c) => ((«보호대상자» w y) ∧ («주거지원수급» w y c))
     --| 조건: 전입신고 (x 가 y 의 주민등록 전입신고를 한 사건)
-    cond := fun w (y, a, b, c) => (∃ t : Entity, ((«전입신고» w t y) ∧ («2년이내» w t a)))
+    cond := fun w (y, a, b, c) => (∃ t : Entity, ((«전입신고» w t y) ∧ (Quantity.span .le ({ years := 2 }) w t a)))
     --| 행위: 해지 (x 는 계속적 계약의 해지)
     act := fun w (y, a, b, c) => (¬ ((«해지» w a) ∨ («양도» w a)) ∨ ¬ («설정» w b))
     --| 면제: 허가 (통일부장관 x 가 y 행위에 대해 허가를 한 사건), 통일부장관 (x 는 통일부장관)
@@ -2895,7 +2892,7 @@ def A24_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, c, t) => («지방자치단체» w x)
     --| 조건: 대부 (사건 e 는 공유재산 c 의 대부 행위), 사용수익허가 (사건 e 는 공유재산 c 의 사용ㆍ수익을 하게 하는 행위)
-    cond := fun w (x, c, t) => (∃ e : Entity, (((«대부» w e c) ∨ («사용수익허가» w e c)) ∧ Sym.«행위자» w e x ∧ («제1항적용» w e)))
+    cond := fun w (x, c, t) => (∃ e : Entity, (((«대부» w e c) ∨ («사용수익허가» w e c)) ∧ Sym.«행위자» w e x ∧ («□적용» (.ref "L001432.A24_3.P1") w e)))
     --| 행위: 특례기간 (기간 t 는 공유재산 c 의 대부 또는 사용ㆍ수익 기간으로 10년 이내)
     act := fun w (x, c, t) => («특례기간» w t c)
     --| 면제: 공유재산관리법적용배제 (공유재산 및 물품 관리법의 적용이 배제되는 상태)
@@ -2921,7 +2918,7 @@ def A24_3.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 갱신 (사건 e 는 기간 t 를 갱신하는 행위)
     cond := fun w (x, t, g, e) => ((«갱신» w e t) ∧ Sym.«행위자» w e x)
     --| 행위: 갱신기간 (기간 g 는 갱신 사건 e 에 따른 갱신기간)
-    act := fun w (x, t, g, e) => ((«갱신기간» w g e) → ¬ («10년초과» w g)) }
+    act := fun w (x, t, g, e) => ((«갱신기간» w g e) → ¬ (Quantity.denotes w g (.bound .gt (.period { years := 10 })))) }
 
 --| 북한이탈주민의 보호 및 정착지원에 관한 법률 · L001432.A25.P1 · 규범 N1 (permission)
 --| 보호대상자와 그 가족에게 실시; 가족 관계는 민법 정의 차용
@@ -2967,7 +2964,7 @@ def A26_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호대상자 (x 는 이 법에 따라 보호 및 지원을 받는 북한이탈주민)
     subject := fun w (x, e, d) => («보호대상자» w x)
     --| 조건: 보호결정 (x 가 y 를 보호하기로 결정함 (제8조제1항 단서)), 연령 (x 의 나이가 값 y 의 구간에 있음 (50세 이상 60세 미만)), 구분날 (날 d 는 x 의 가입기간 구분 호 i 에 따른 수급 개시일)
-    cond := fun w (x, e, d) => (∃ i : Entity, (∃ k : Entity, ((«보호결정» w k x) ∧ (∃ auto39 : Entity, ((«50세이상60세미만» w auto39) ∧ («연령» w x auto39))) ∧ («구분날» w x d i))))
+    cond := fun w (x, e, d) => (∃ i : Entity, (∃ k : Entity, ((«보호결정» w k x) ∧ (∃ auto39 : Entity, ((«□□» (.bound .ge (.age 50)) (.bound .lt (.age 60)) w auto39) ∧ («연령» w x auto39))) ∧ («구분날» w x d i))))
     --| 행위: 국민연금수급 (사건 e 에서 x 가 국민연금을 받는 것)
     act := fun w (x, e, d) => (∃ e : Entity, ((«국민연금수급» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d))
     --| 면제: -
@@ -3115,7 +3112,7 @@ def A34.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 통일부장관 (x 는 통일부장관)
     subject := fun w (x, c, e) => («통일부장관» w x)
     --| 조건: -
-    cond := fun w (x, c, e) => ((«과태료» w c) ∧ («제1항과태료» w c))
+    cond := fun w (x, c, e) => ((«과태료» w c) ∧ («□과태료» (.ref "L001432.A34.P1") w c))
     --| 행위: 과태료부과 (사건 e 로 자 x 에게 과태료 c 를 부과함), 과태료징수 (사건 e 로 과태료 c 를 징수함)
     act := fun w (x, c, e) => (∃ e : Entity, ((«과태료부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («과태료징수/1» w e) ∧ Sym.«행위자» w e x)) }
 

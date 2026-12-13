@@ -58,8 +58,6 @@ opaque «입지여건» : World → Entity → Prop
 opaque «재배정보열람/1» : World → Entity → Prop
 opaque «정당사유» : World → Entity → Prop
 opaque «제14조5행위/1» : World → Entity → Prop
-opaque «제14조행위/1» : World → Entity → Prop
-opaque «제33조검사/1» : World → Entity → Prop
 opaque «종합계획수립변경» : World → Entity → Prop
 opaque «준공검사/2» : World → Entity → Entity → Prop
 opaque «즉시/1» : World → Entity → Prop
@@ -80,6 +78,9 @@ opaque «허가등» : World → Entity → Prop
 opaque «허가변경» : World → Entity → Prop
 opaque «허가신청/3» : World → Entity → Entity → Entity → Prop
 opaque «허위보고/1» : World → Entity → Prop
+
+opaque «□검사» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
 
 opaque «제고» : World → Entity → Entity → Prop
 
@@ -475,8 +476,6 @@ opaque «관계기관장» : World → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Entity → Prop
 
-opaque «양식산업발전법53조» : World → Entity → Prop
-
 opaque «농림축산식품부장관» : World → Entity → Prop
 
 opaque «농림축산식품부령» : World → Entity → Prop
@@ -639,8 +638,6 @@ opaque «이용자» : World → Entity → Prop
 
 opaque «지원금수령» : World → Entity → Entity → Prop
 
-opaque «제27조지원» : World → Entity → Entity → Prop
-
 opaque «과오지급» : World → Entity → Prop
 
 opaque «돌려받을수있다» : World → Entity → Entity → Prop
@@ -763,8 +760,6 @@ opaque «위탁업무종사» : World → Entity → Entity → Prop
 
 opaque «해지» : World → Entity → Prop
 
-opaque «제13조행위» : World → Entity → Entity → Prop
-
 opaque «준공전농어업사용» : World → Entity → Entity → Prop
 
 opaque «사용승인» : World → Entity → Entity → Prop
@@ -793,8 +788,6 @@ opaque «기피» : World → Entity → Entity → Prop
 
 opaque «방해거부» : World → Entity → Entity → Prop
 
-opaque «제14조행위» : World → Entity → Entity → Prop
-
 opaque «제14조5행위» : World → Entity → Entity → Prop
 
 opaque «가로막음방해» : World → Entity → Entity → Prop
@@ -804,8 +797,6 @@ opaque «보고자료제출» : World → Entity → Entity → Prop
 opaque «허위보고» : World → Entity → Entity → Prop
 
 opaque «검사거부» : World → Entity → Entity → Prop
-
-opaque «제33조검사» : World → Entity → Entity → Prop
 
 opaque «통지불응» : World → Entity → Entity → Prop
 
@@ -2114,9 +2105,10 @@ def A40.P1.I1 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 방해거부 (x 가 사건 e 로 제14조제1항 행위를 방해하거나 거부함), 제14조행위 (e 가 제14조제1항에 따른 조사·측량 출입·일시사용 행위임)
-    trigger := fun w x => (∃ e : Entity, ((«방해거부/1» w e) ∧ Sym.«행위자» w e x ∧ ¬ («정당사유» w x) ∧ («제14조행위/1» w e)))
+    trigger := fun w x => (∃ e : Entity, ((«방해거부/1» w e) ∧ Sym.«행위자» w e x ∧ ¬ («정당사유» w x) ∧ («□행위» (.ref "L011522.A14") w e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 간척지의 농어업적 이용 및 관리에 관한 법률 · L011522.A40.P1.I2 · 과태료 (필수, 농림축산식품부장관)
 def A40.P1.I2 : SanctionB :=
@@ -2126,7 +2118,8 @@ def A40.P1.I2 : SanctionB :=
     --| 부과 요건: 가로막음방해 (x 가 사건 e 로 제14조제5항 행위를 가로막거나 방해함), 제14조5행위 (e 가 제14조제5항에 따른 공유수면 출입·일시사용 행위임)
     trigger := fun w x => (∃ e : Entity, ((«가로막음방해/1» w e) ∧ Sym.«행위자» w e x ∧ ¬ («정당사유» w x) ∧ («제14조5행위/1» w e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 간척지의 농어업적 이용 및 관리에 관한 법률 · L011522.A40.P1.I3 · 과태료 (필수, 농림축산식품부장관)
 def A40.P1.I3 : SanctionB :=
@@ -2136,7 +2129,8 @@ def A40.P1.I3 : SanctionB :=
     --| 부과 요건: 허위보고 (x 가 사건 e 로 거짓으로 보고 또는 자료를 제출함), 보고자료제출 (x 가 제33조제1항에 따른 보고 또는 자료 제출을 함 (act))
     trigger := fun w x => (∃ e : Entity, ((«허위보고/1» w e) ∧ Sym.«행위자» w e x ∧ ¬ («보고자료제출/1» w e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 간척지의 농어업적 이용 및 관리에 관한 법률 · L011522.A40.P1.I4 · 과태료 (필수, 농림축산식품부장관)
 def A40.P1.I4 : SanctionB :=
@@ -2144,9 +2138,10 @@ def A40.P1.I4 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 검사거부 (x 가 사건 e 로 제33조제1항 검사를 거부·방해·기피함), 제33조검사 (e 가 제33조제1항에 따른 사업장 출입·장부 검사임)
-    trigger := fun w x => (∃ e : Entity, ((«검사거부/1» w e) ∧ Sym.«행위자» w e x ∧ ¬ («정당사유» w x) ∧ («제33조검사/1» w e)))
+    trigger := fun w x => (∃ e : Entity, ((«검사거부/1» w e) ∧ Sym.«행위자» w e x ∧ ¬ («정당사유» w x) ∧ («□검사» (.ref "L011522.A33") w e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 간척지의 농어업적 이용 및 관리에 관한 법률 · L011522 · 간주 «허가»
 def A13.P7 : Deeming :=

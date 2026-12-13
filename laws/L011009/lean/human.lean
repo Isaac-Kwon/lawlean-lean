@@ -8,7 +8,6 @@ namespace Lawlean.Sym.L011009
 open Lawlean Lawlean.Sym
 
 opaque «공개» : World → Entity → Prop
-opaque «기간2년» : World → Entity → Prop
 opaque «논술형만실시/1» : World → Entity → Prop
 opaque «대통령령정함» : World → Entity → Prop
 opaque «따름» : World → Entity → Prop
@@ -39,6 +38,12 @@ opaque «합격공고일/1» : World → Entity → Prop
 opaque «합격자결정» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «변호사법제명후□» : Quantity.Value → World → Entity → Prop
+opaque «유예기간경과□» : Quantity.Value → World → Entity → Prop
+opaque «징계해임후□» : Quantity.Value → World → Entity → Prop
+opaque «파면후□» : Quantity.Value → World → Entity → Prop
 
 opaque «변호사» : World → Entity → Prop
 
@@ -112,21 +117,11 @@ opaque «실형선고» : World → Entity → Prop
 
 opaque «실형집행종료» : World → Entity → Prop
 
-opaque «경과5년» : World → Entity → Entity → Prop
-
 opaque «집행유예선고» : World → Entity → Prop
-
-opaque «유예기간경과2년» : World → Entity → Prop
 
 opaque «선고유예중» : World → Entity → Prop
 
 opaque «징계파면» : World → Entity → Prop
-
-opaque «파면후5년» : World → Entity → Prop
-
-opaque «변호사법제명후5년» : World → Entity → Prop
-
-opaque «징계해임후3년» : World → Entity → Prop
 
 opaque «변호사법영구제명» : World → Entity → Prop
 
@@ -520,7 +515,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, i) => («사람» w x)
     --| 조건: 시험기간 (x 는 제4조에 따라 공고된 시험기간), 피성년후견인 (x 는 성년후견개시의 심판을 받은 사람), 실형선고 (x 는 금고 이상의 실형을 선고받음), 실형집행종료 (x 의 실형 집행이 끝났거나(간주 포함) 집행을 받지 아니하기로 확정됨), 경과5년 (사건 e 로부터 5년이 지나지 아니함), 집행유예선고 (x 는 금고 이상의 형의 집행유예를 선고받음), 유예기간경과2년 (x 의 집행유예 유예기간이 지난 후 2년이 지나지 아니함), 선고유예중 (x 는 금고 이상의 형의 선고유예를 받고 그 유예기간 중에 있음), 징계파면 (x 는 탄핵이나 징계처분을 받아 파면됨), 파면후5년 (x 가 파면된 후 5년이 지나지 아니함), 변호사법제명후5년 (x 는 변호사법에 따라 제명된 후 5년이 지나지 아니함), 징계해임후3년 (x 는 징계처분으로 해임된 후 3년이 지나지 아니함), 변호사법영구제명 (x 는 변호사법에 따라 영구 제명된 사람)
-    cond := fun w (x, i) => ((«시험기간» w i) ∧ ((«피성년후견인» w x) ∨ (((«실형선고» w x) ∧ ((«실형집행종료» w x) ∧ ¬ («경과5년» w i x))) ∨ ¬ («실형집행종료» w x)) ∨ ((«집행유예선고» w x) ∧ ¬ («유예기간경과2년» w x)) ∨ («선고유예중» w x) ∨ ((«징계파면» w x) ∧ ¬ («파면후5년» w x)) ∨ («변호사법제명후5년» w x) ∨ («징계해임후3년» w x) ∨ («변호사법영구제명» w x)))
+    cond := fun w (x, i) => ((«시험기간» w i) ∧ ((«피성년후견인» w x) ∨ (((«실형선고» w x) ∧ ((«실형집행종료» w x) ∧ ¬ (Quantity.span .ge ({ years := 5 }) w i x))) ∨ ¬ («실형집행종료» w x)) ∨ ((«집행유예선고» w x) ∧ ¬ («유예기간경과□» (.period { years := 2 }) w x)) ∨ («선고유예중» w x) ∨ ((«징계파면» w x) ∧ ¬ («파면후□» (.period { years := 5 }) w x)) ∨ («변호사법제명후□» (.period { years := 5 }) w x) ∨ («징계해임후□» (.period { years := 3 }) w x) ∨ («변호사법영구제명» w x)))
     --| 행위: 응시 (x 가 사건 e 로 시험 y 에 응시한다)
     act := fun w (x, i) => ¬ («응시» w x i) }
 
@@ -797,7 +792,7 @@ def A14.N4 : NormB (Entity) :=
     --| 조건: 위원 (x 는 위원회의 위원)
     cond := fun w x => («위원» w x)
     --| 행위: 위원임기 (사람 x 의 위원 임기는 기간 y (2년))
-    act := fun w x => (∃ auto3 : Entity, ((«기간2년» w auto3) ∧ («위원임기» w x auto3)))
+    act := fun w x => (∃ auto3 : Entity, ((«기간□» (.period { years := 2 }) w auto3) ∧ («위원임기» w x auto3)))
     --| 면제: 해촉간주 (x 는 직위를 사임하여 임기 만료 전에 해촉된 것으로 본다)
     exempt := fun w x => («해촉간주» w x) }
 
@@ -943,7 +938,7 @@ def A17.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 부정행위 (x 는 시험에서 대통령령으로 정하는 부정한 행위), 거짓기록 (x 는 제5조제3항 소명서류에 거짓으로 기록한 행위)
     cond := fun w (x, i, e, b) => ((«사람» w i) ∧ ((«부정행위» w i) ∨ («거짓기록» w i)))
     --| 행위: 응시자격정지 (사건 e 는 응시자격 정지 처분, 대상 사람 i), 처분기간 (사건 e 의 정지 기간 b 는 처분일로부터 5년 이내), 5년이내 (합격자 공고일부터 5년 이내)
-    act := fun w (x, i, e, b) => (∃ e b : Entity, ((«응시자격정지» w e i) ∧ (∃ auto8 : Entity, ((OT.evaluative "합격자 공고일부터 5년 이내" "L011009.A18.P1" w auto8) ∧ («처분기간» w e b auto8))))) }
+    act := fun w (x, i, e, b) => (∃ e b : Entity, ((«응시자격정지» w e i) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.bound .le (.period { years := 5 }))) ∧ («처분기간» w e b auto8))))) }
 
 --| 변호사시험법 · L011009.A17.P2 · 규범 N3 (obligation)
 def A17.N3 : NormB (Entity × Entity × Entity) :=
@@ -976,7 +971,7 @@ def A18.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법무부장관 (x 는 법무부장관)
     subject := fun w (x, y, e, c) => («법무부장관» w x)
     --| 조건: 시험응시자 (x 는 이 법의 시험에 응시한 사람), 본인성적 (c 는 y 본인의 성적 정보 (y 는 청구인)), 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 5년이내 (합격자 공고일부터 5년 이내), 합격공고일 (사건 e 가 합격자 공고 일자 a 에 해당), 성적석차 (c 는 시험 k 에 대한 응시자 y 의 성적 및 석차 (총득점 순위로 한정))
-    cond := fun w (x, y, e, c) => (∃ k : Entity, ((«시험응시자» w y) ∧ («본인성적» w c y) ∧ («청구» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e c ∧ ((Sym.evaluative2 "합격자 공고일부터 5년 이내" "L011009.A18.P1" w e e) ∧ («합격공고일/1» w e) ∧ («합격공고일/1» w e)) ∧ («성적석차» w c k)))
+    cond := fun w (x, y, e, c) => (∃ k : Entity, ((«시험응시자» w y) ∧ («본인성적» w c y) ∧ («청구» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e c ∧ ((Quantity.span .le ({ years := 5 }) w e e) ∧ («합격공고일/1» w e) ∧ («합격공고일/1» w e)) ∧ («성적석차» w c k)))
     --| 행위: -
     act := fun w (x, y, e, c) => (∃ f : Entity, ((«공개» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f c)) }
 

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001425
 open Lawlean Lawlean.Sym
 
-opaque T5il : World → Entity → Prop
 opaque Gukgajanggyeoljeong1 : World → Entity → Prop
 opaque Gigannae : World → Entity → Entity → Prop
 opaque Duda : World → Entity → Prop
@@ -140,7 +139,7 @@ def A4.N3 : NormB (Entity × Entity) :=
     kind := .constitutive
     subject := fun w (k, a) => True
     cond := fun w (k, a) => True
-    act := fun w (k, a) => ((Jangryegigan w k) ∧ (∃ auto1 : Entity, ((T5il w auto1) ∧ (Gigannae w k auto1))))
+    act := fun w (k, a) => ((Jangryegigan w k) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { days := 5 })) ∧ (Gigannae w k auto1))))
     exempt := fun w (k, a) => ((OT.evaluative "천재지변 등 불가피한 사유" "L001425.A4.P3" w a) ∧ (∃ c : Entity, ((Gukmuhoeui w c) ∧ (Simui w c k))))
     alt := fun w (k, a) => (∃ e : Entity, ((Jangryegiganyeonjang1 w e) ∧ Sym.Object w e k)) }
 

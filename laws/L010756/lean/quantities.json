@@ -1,0 +1,78 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "위탁제1항",
+   "owner": "A11.N2",
+   "src": "L010756.A11.P2",
+   "status": "typed",
+   "stem": "위탁□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010756.A11.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "위탁제1항",
+   "owner": "A11.N3",
+   "src": "L010756.A11.P3",
+   "status": "typed",
+   "stem": "위탁□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010756.A11.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "고시일부터1년이내",
+   "owner": "A14.N1",
+   "src": "L010756.A14.P1",
+   "status": "typed",
+   "stem": "고시일부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "재검토주기5년",
+   "owner": "A22_2.N2",
+   "src": "L010756.A22_2.P2",
+   "status": "typed",
+   "stem": "재검토주기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  }
+ ]
+}

@@ -24,10 +24,12 @@ opaque «재결신청/1» : World → Entity → Prop
 opaque «재해대책명령서집행/1» : World → Entity → Prop
 opaque «재해를입은농가어가» : World → Entity → Prop
 opaque «재해복구필요» : World → Entity → Prop
-opaque «제1항에따른보조지원» : World → Entity → Entity → Prop
 opaque «종사/1» : World → Entity → Prop
 opaque «지역물건» : World → Entity → Prop
 opaque «지원수행/1» : World → Entity → Prop
+
+opaque «□에따른보조지원» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
 
 opaque «예방» : World → Entity → Entity → Prop
 
@@ -112,8 +114,6 @@ opaque «농림축산식품부장관» : World → Entity → Prop
 opaque «해양수산부장관» : World → Entity → Prop
 
 opaque «재난관리기본법기본계획» : World → Entity → Prop
-
-opaque «5년주기» : World → Entity → Prop
 
 opaque «사항포함» : World → Entity → Entity → Prop
 
@@ -425,7 +425,7 @@ def A2_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재해대책작성조건 (제1항에 따라 기본계획을 작성하는 경우)
     cond := fun w (x, e, c) => ((«재해대책작성조건» w x) ∨ True)
     --| 행위: 작성 (사건 e 에서 행위자가 기본계획 대상 c 를 작성), 기본계획 (x 는 재해·안전관리에 관한 기본계획), 5년주기 (e 가 5년마다 반복되는 기한), 재난관리기본법기본계획 (재난 및 안전관리 기본법 제22조제3항의 기본계획)
-    act := fun w (x, e, c) => (∃ e c : Entity, ((«작성» w e c) ∧ Sym.«행위자» w e x ∧ («기본계획» w c) ∧ («5년주기» w e) ∧ («재난관리기본법기본계획» w c))) }
+    act := fun w (x, e, c) => (∃ e c : Entity, ((«작성» w e c) ∧ Sym.«행위자» w e x ∧ («기본계획» w c) ∧ («□주기» (.period { years := 5 }) w e) ∧ («재난관리기본법기본계획» w c))) }
 
 --| 농어업재해대책법 · L000446.A2_3.P2 · 규범 N2 (obligation)
 --| 제1항 기본계획 작성 시 의견청취 의무, 의견 제공 주체는 농가·어가·관련 전문가 등
@@ -623,7 +623,7 @@ def A4.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («국가와지방자치단체» w x)
     --| 조건: 재해입은농가 (x 는 재해를 입은 농가)
-    cond := fun w (x, y) => ((«재해입은농가» w y) ∧ («제1항에따른보조지원» w x y))
+    cond := fun w (x, y) => ((«재해입은농가» w y) ∧ («□에따른보조지원» (.ref "L000446.A4.P1") w x y))
     --| 행위: 보조지원구분 (사건 e 의 보조·지원 방식이 항 p 의 각 호에 따름), 재해대책사유 (개체 y 에 대해 재해 사유 r 에 따른 보조 대상 비용 항목)
     act := fun w (x, y) => (∃ e p : Entity, ((«보조지원구분» w e p) ∧ («재해대책사유» w y p))) }
 
@@ -635,7 +635,7 @@ def A4.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («국가와지방자치단체» w x)
     --| 조건: 재해입은어가 (x 는 재해를 입은 어가)
-    cond := fun w (x, y) => ((«재해입은어가» w y) ∧ («제1항에따른보조지원» w x y))
+    cond := fun w (x, y) => ((«재해입은어가» w y) ∧ («□에따른보조지원» (.ref "L000446.A4.P1") w x y))
     --| 행위: 보조지원구분 (사건 e 의 보조·지원 방식이 항 p 의 각 호에 따름), 재해대책사유 (개체 y 에 대해 재해 사유 r 에 따른 보조 대상 비용 항목)
     act := fun w (x, y) => (∃ e p : Entity, ((«보조지원구분» w e p) ∧ («재해대책사유» w y p))) }
 

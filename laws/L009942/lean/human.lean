@@ -74,7 +74,6 @@ opaque «정보연계시스템구축운영/1» : World → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
 opaque «정보제공요청/1» : World → Entity → Prop
 opaque «정보제공요청대상» : World → Entity → Entity → Prop
-opaque «제2항요청받은자» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제공받음» : World → Entity → Entity → Prop
 opaque «제출» : World → Entity → Prop
@@ -95,6 +94,8 @@ opaque «필요사항» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «협조요청받은기관장» : World → Entity → Prop
 opaque «후견인» : World → Entity → Prop
+
+opaque «□요청받은자» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -566,8 +567,6 @@ opaque «위반보호» : World → Entity → Prop
 opaque «위반이용» : World → Entity → Entity → Prop
 
 opaque «위반이용정보» : World → Entity → Entity → Prop
-
-opaque «제9조의2제1항위반» : World → Entity → Prop
 
 opaque «요청거부» : World → Entity → Entity → Prop
 
@@ -1205,7 +1204,7 @@ def A9.N4 : NormB (Entity × Entity) :=
   { src := "L009942.A9.P3"
     kind := .permission
     --| 주체: -
-    subject := fun w (y, i) => («제2항요청받은자» w y)
+    subject := fun w (y, i) => («□요청받은자» (.ref "L009942.A9.P2") w y)
     --| 조건: 실종아동등 (x 는 약취·유인·유기·사고·가출·길 잃음 등으로 보호자로부터 이탈된 아동등)
     cond := fun w (y, i) => ((«실종아동등» w i) ∧ («요청받음» w y i))
     --| 행위: 동의없이수집 (e 는 실종아동등 i 의 동의 없이 개인위치정보등을 수집하는 행위), 개인위치정보등 (x 는 개인위치정보·인터넷주소·통신사실확인자료 (약칭 정의 L009942.A9.P2))
@@ -1216,7 +1215,7 @@ def A9.N5 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L009942.A9.P3"
     kind := .prohibition
     --| 주체: -
-    subject := fun w (y, x, i, e0) => («제2항요청받은자» w y)
+    subject := fun w (y, x, i, e0) => («□요청받은자» (.ref "L009942.A9.P2") w y)
     --| 조건: 실종아동등 (x 는 약취·유인·유기·사고·가출·길 잃음 등으로 보호자로부터 이탈된 아동등), 요청 (사건 e: x 가 y 에게 조치를 요청함)
     cond := fun w (y, x, i, e0) => ((«실종아동등» w i) ∧ («요청/3» w e0 x y) ∧ («동의없음» w i))
     --| 행위: 동의부재요청거부 (e 는 동의 없음을 이유로 한 요청 거부)
@@ -1736,7 +1735,8 @@ def A17.I1 : SanctionB :=
     --| 부과 요건: 위반보호 (x 가 제7조를 위반하여 정당한 사유 없이 실종아동등을 보호함)
     trigger := fun w x => («위반보호» w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 실종아동등의 보호 및 지원에 관한 법률 · L009942.A17.I2 · 징역 (필수, 법원)
 def A17.I2 : SanctionB :=
@@ -1746,7 +1746,8 @@ def A17.I2 : SanctionB :=
     --| 부과 요건: 위반이용 (x 가 제9조제4항을 위반하여 개인위치정보등 i 를 찾기 목적 외로 이용함)
     trigger := fun w x => (∃ i : Entity, («위반이용» w x i))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 실종아동등의 보호 및 지원에 관한 법률 · L009942.A17.I3 · 징역 (필수, 법원)
 def A17.I3 : SanctionB :=
@@ -1756,7 +1757,8 @@ def A17.I3 : SanctionB :=
     --| 부과 요건: 위반이용정보 (x 가 제9조의2제2항을 위반하여 제공받은 정보 i 를 찾기 목적 외로 이용함)
     trigger := fun w x => (∃ i : Entity, («위반이용정보» w x i))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 실종아동등의 보호 및 지원에 관한 법률 · L009942.A18_2 · 형벌 (필수, 법원)
 def A18_2 : SanctionB :=
@@ -1766,6 +1768,7 @@ def A18_2 : SanctionB :=
     --| 부과 요건: 경찰관서요청 (i 는 경찰관서의 장의 정보 제공 요청), 요청거부 (x 가 경찰관서의 장의 요청 i 를 거부함), 정당사유 (정당한 사유)
     trigger := fun w x => (∃ i : Entity, ((«경찰관서요청» w i) ∧ («요청거부» w x i) ∧ ¬ (OT.evaluative "정당한 사유" "L009942.A18_2" w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L009942

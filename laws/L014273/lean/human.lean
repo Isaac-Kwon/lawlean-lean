@@ -29,7 +29,6 @@ opaque «승인요청/1» : World → Entity → Prop
 opaque «요청» : World → Entity → Prop
 opaque «임명/1» : World → Entity → Prop
 opaque «정치적중립/1» : World → Entity → Prop
-opaque «제2조사건» : World → Entity → Prop
 opaque «지휘감독/1» : World → Entity → Prop
 opaque «직무독립수행/1» : World → Entity → Prop
 opaque «직무수행» : World → Entity → Prop
@@ -50,6 +49,14 @@ opaque «후보자추천/1» : World → Entity → Prop
 opaque «후보자추천의뢰/1» : World → Entity → Prop
 opaque «후임대상» : World → Entity → Prop
 opaque «후임임명» : World → Entity → Prop
+
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□사건» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «직위이탈□» : Quantity.Value → World → Entity → Prop
+
+opaque «국공무원법33조해당» : World → Entity → Prop
 
 opaque «사건» : World → Entity → Prop
 
@@ -101,8 +108,6 @@ opaque «교섭단체» : World → Entity → Prop
 
 opaque «특별검사후보자» : World → Entity → Prop
 
-opaque «변호사자격15년이상» : World → Entity → Prop
-
 opaque «국회의장» : World → Entity → Prop
 
 opaque «교섭단체후보추천권자» : World → Entity → Prop
@@ -115,13 +120,9 @@ opaque «국민아님» : World → Entity → Prop
 
 opaque «공무원해당» : World → Entity → Prop
 
-opaque «직위이탈1년이내» : World → Entity → Prop
-
 opaque «정당당적» : World → Entity → Prop
 
 opaque «선거후보등록» : World → Entity → Prop
-
-opaque «국공무원법33조해당» : World → Entity → Prop
 
 opaque «정치적중립» : World → Entity → Entity → Prop
 
@@ -210,14 +211,6 @@ opaque «검사의무규정» : World → Entity → Prop
 opaque «준용» : World → Entity → Entity → Prop
 
 opaque «위반하지않음» : World → Entity → Prop
-
-opaque «제9조제3항적용» : World → Entity → Prop
-
-opaque «제9조제4항적용» : World → Entity → Prop
-
-opaque «제11조적용» : World → Entity → Prop
-
-opaque «제12조적용» : World → Entity → Prop
 
 opaque «적용대상» : World → Entity → Entity → Entity → Prop
 
@@ -313,8 +306,6 @@ opaque «결격사유발견» : World → Entity → Prop
 
 opaque «특별검사보해임요청» : World → Entity → Entity → Prop
 
-opaque «제8조위반» : World → Entity → Prop
-
 opaque «준용의무위반» : World → Entity → Prop
 
 opaque «국회통보» : World → Entity → Entity → Prop
@@ -322,8 +313,6 @@ opaque «국회통보» : World → Entity → Entity → Prop
 opaque «특별검사해임» : World → Entity → Prop
 
 opaque «특별검사보사망또는해임» : World → Entity → Entity → Prop
-
-opaque «제7조제6항경우» : World → Entity → Prop
 
 opaque «교체요청» : World → Entity → Entity → Prop
 
@@ -406,7 +395,7 @@ opaque «벌칙적용» : World → Entity → Prop
 
 --| 공군 20전투비행단 이예람 중사 사망 사건 관련 군 내 성폭력 및 2차 피해 등의 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014273.A4 · 정의 «결격자»
 def «결격자» : World → Entity → Prop :=
-  fun w x => ((«국민아님» w x) ∨ («공무원해당» w x) ∨ («직위이탈1년이내» w x) ∨ («정당당적» w x) ∨ («선거후보등록» w x) ∨ («국공무원법33조해당» w x))
+  fun w x => ((«국민아님» w x) ∨ («공무원해당» w x) ∨ («직위이탈□» (.bound .le (.period { years := 1 })) w x) ∨ («정당당적» w x) ∨ («선거후보등록» w x) ∨ («국공무원법33조해당» w x))
 
 --| 공군 20전투비행단 이예람 중사 사망 사건 관련 군 내 성폭력 및 2차 피해 등의 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014273.A2 · 정의 «수사대상사건»
 def «수사대상사건» : World → Entity → Prop :=
@@ -653,11 +642,11 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 주체: 특별검사등, 파견공무원 (x 는 제6조제4항에 따라 파견된 공무원), 직무보조자 (x 는 특별검사의 직무보조를 위하여 채용된 자)
     subject := fun w (x, i) => ((«특별검사등» w x) ∨ («파견공무원» w x) ∨ («직무보조자» w x))
     --| 조건: 수사내용 (x 는 수사내용), 제9조제3항적용 (x 는 제9조제3항의 적용 사건), 적용대상 (사건 n 이 주체 x 와 개체 i 에 적용됨), 제9조제4항적용 (x 는 제9조제4항의 적용 사건), 제11조적용 (x 는 제11조의 적용 사건), 제12조적용 (x 는 제12조의 적용 사건)
-    cond := fun w (x, i) => ((«수사내용» w i) ∧ ¬ (∃ n : Entity, ((«제9조제3항적용» w n) ∧ («적용대상» w n x i))) ∧ ¬ (∃ n : Entity, ((«제9조제4항적용» w n) ∧ («적용대상» w n x i))) ∧ ¬ (∃ n : Entity, ((«제11조적용» w n) ∧ («적용대상» w n x i))) ∧ ¬ (∃ n : Entity, ((«제12조적용» w n) ∧ («적용대상» w n x i))))
+    cond := fun w (x, i) => ((«수사내용» w i) ∧ ¬ (∃ n : Entity, ((«□적용» (.ref "L014273.A9.P3") w n) ∧ («적용대상» w n x i))) ∧ ¬ (∃ n : Entity, ((«□적용» (.ref "L014273.A9.P4") w n) ∧ («적용대상» w n x i))) ∧ ¬ (∃ n : Entity, ((«□적용» (.ref "L014273.A11") w n) ∧ («적용대상» w n x i))) ∧ ¬ (∃ n : Entity, ((«□적용» (.ref "L014273.A12") w n) ∧ («적용대상» w n x i))))
     --| 행위: 공표 (e 는 개체 i 를 공표하는 행위), 누설 (e 는 개체 i 를 누설하는 행위)
     act := fun w (x, i) => (∃ e : Entity, (((«공표» w e i) ∨ («누설» w e i)) ∧ Sym.«행위자» w e x))
     --| 면제: 제9조제3항적용 (x 는 제9조제3항의 적용 사건), 제9조제4항적용 (x 는 제9조제4항의 적용 사건), 제11조적용 (x 는 제11조의 적용 사건), 제12조적용 (x 는 제12조의 적용 사건), 적용대상 (사건 n 이 주체 x 와 개체 i 에 적용됨)
-    exempt := fun w (x, i) => (∃ n : Entity, (((«제9조제3항적용» w n) ∨ («제9조제4항적용» w n) ∨ («제11조적용» w n) ∨ («제12조적용» w n)) ∧ («적용대상» w n x i))) }
+    exempt := fun w (x, i) => (∃ n : Entity, (((«□적용» (.ref "L014273.A9.P3") w n) ∨ («□적용» (.ref "L014273.A9.P4") w n) ∨ («□적용» (.ref "L014273.A11") w n) ∨ («□적용» (.ref "L014273.A12") w n)) ∧ («적용대상» w n x i))) }
 
 --| 공군 20전투비행단 이예람 중사 사망 사건 관련 군 내 성폭력 및 2차 피해 등의 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014273.A8.P3 · 규범 N3 (prohibition)
 def A8.N3 : NormB (Entity × Entity × Entity) :=
@@ -702,7 +691,7 @@ def A9.N2 : NormB (Entity × Entity) :=
     --| 주체: 특별검사 (x 는 특별검사)
     subject := fun w (x, k) => («특별검사» w x)
     --| 조건: 사건 (x 는 소송·수사 사건)
-    cond := fun w (x, k) => ((«사건» w k) ∧ («제2조사건» w k))
+    cond := fun w (x, k) => ((«사건» w k) ∧ («□사건» (.ref "L014273.A2") w k))
     --| 행위: -
     act := fun w (x, k) => True }
 
@@ -714,7 +703,7 @@ def A9.N3 : NormB (Entity × Entity) :=
     --| 주체: 특별검사 (x 는 특별검사)
     subject := fun w (x, k) => («특별검사» w x)
     --| 조건: 사건 (x 는 소송·수사 사건)
-    cond := fun w (x, k) => ((«사건» w k) ∧ («제2조사건» w k))
+    cond := fun w (x, k) => ((«사건» w k) ∧ («□사건» (.ref "L014273.A2") w k))
     --| 행위: 수사완료 (사건 e 로 x 가 사건 k 의 수사를 완료한다), 결정 (x 는 결정)
     act := fun w (x, k) => (∃ e : Entity, ((«수사완료/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («결정/2» w e k))) }
 
@@ -988,7 +977,7 @@ def A15.N1 : NormB (Entity × Entity) :=
     --| 행위: 해임 (e 는 사람 y 를 해임하는 행위)
     act := fun w (x, p) => ¬ (∃ e : Entity, ((«해임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p))
     --| 면제: 결격사유발견 (x 에 대해 제4조 각 호의 결격사유가 발견된 경우), 직무수행곤란 (직무수행이 현저히 곤란한 신체적ㆍ정신적 질환이 있다고 인정되는 경우), 특별검사보해임요청 (e 는 특별검사 x 가 대통령에게 특별검사보 y 의 해임을 요청하는 행위), 제8조위반 (x 가 제8조 제1항 또는 제4항을 위반함), 준용의무위반 (x 가 제8조제5항에 따라 준용되는 검사의 의무에 관한 규정을 위반함)
-    exempt := fun w (x, p) => ((«결격사유발견» w p) ∨ (OT.evaluative "직무수행이 현저히 곤란한 신체적ㆍ정신적 질환이 있다고 인정되는 경우" "L014273.A15.P1.I2" w p) ∨ (∃ e : Entity, ((«특별검사보해임요청/1» w e) ∧ Sym.«대상» w e p)) ∨ («제8조위반» w p) ∨ («준용의무위반» w p)) }
+    exempt := fun w (x, p) => ((«결격사유발견» w p) ∨ (OT.evaluative "직무수행이 현저히 곤란한 신체적ㆍ정신적 질환이 있다고 인정되는 경우" "L014273.A15.P1.I2" w p) ∨ (∃ e : Entity, ((«특별검사보해임요청/1» w e) ∧ Sym.«대상» w e p)) ∨ («□위반» (.ref "L014273.A8") w p) ∨ («준용의무위반» w p)) }
 
 --| 공군 20전투비행단 이예람 중사 사망 사건 관련 군 내 성폭력 및 2차 피해 등의 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014273.A15.P2 · 규범 N2 (declaration)
 --| 병렬 1/2
@@ -1026,7 +1015,7 @@ def A15.N5 : NormB (Entity × Entity) :=
     --| 행위: 임명 (e 는 사람 y 를 특별검사로 임명하는 사건)
     act := fun w (x, q) => (∃ e : Entity, ((«임명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e q))
     --| 면제: 제7조제6항경우 (x 가 제7조제6항에 따른 경우에 해당함)
-    exempt := fun w (x, q) => («제7조제6항경우» w x) }
+    exempt := fun w (x, q) => («□경우» (.ref "L014273.A7.P6") w x) }
 
 --| 공군 20전투비행단 이예람 중사 사망 사건 관련 군 내 성폭력 및 2차 피해 등의 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014273.A15.P4 · 규범 N6 (permission)
 --| 특별수사관 해임은 별도 권한으로 alt 처리
@@ -1113,7 +1102,8 @@ def A20.N1 : SanctionB :=
     --| 부과 요건: 위계위력방해 (x 는 위계 또는 위력으로써 특별검사등의 직무수행을 방해한 자)
     trigger := fun w x => («위계위력방해» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 공군 20전투비행단 이예람 중사 사망 사건 관련 군 내 성폭력 및 2차 피해 등의 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014273.A21.P1 · 징역·자격정지·벌금 (필수, 법원)
 def A21.P1 : SanctionB :=
@@ -1123,7 +1113,8 @@ def A21.P1 : SanctionB :=
     --| 부과 요건: 비밀이탈 (x 가 제8조제1항 위반으로 직무상 알게 된 비밀을 누설한 상태)
     trigger := fun w x => («비밀이탈» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공군 20전투비행단 이예람 중사 사망 사건 관련 군 내 성폭력 및 2차 피해 등의 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014273.A21.P2 · 징역·자격정지·벌금 (필수, 법원)
 def A21.P2 : SanctionB :=
@@ -1133,7 +1124,8 @@ def A21.P2 : SanctionB :=
     --| 부과 요건: 수사내용공표누설 (사건 e 로 주체가 수사내용을 공표하거나 누설함)
     trigger := fun w x => (∃ e : Entity, («수사내용공표누설» w e x))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공군 20전투비행단 이예람 중사 사망 사건 관련 군 내 성폭력 및 2차 피해 등의 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014273.A21.P3 · 징역·자격정지·벌금 (필수, 법원)
 def A21.P3 : SanctionB :=
@@ -1143,7 +1135,8 @@ def A21.P3 : SanctionB :=
     --| 부과 요건: 지득정보보고 (사건 e 로 파견 공무원이 파견 중 지득한 정보를 소속 기관에 보고함)
     trigger := fun w x => (∃ e : Entity, («지득정보보고» w e x))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공군 20전투비행단 이예람 중사 사망 사건 관련 군 내 성폭력 및 2차 피해 등의 진상규명을 위한 특별검사 임명 등에 관한 법률 · L014273 · 간주 «공무원»
 def A22 : Deeming :=

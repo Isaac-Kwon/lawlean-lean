@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L015132
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «객관적사유» : World → Entity → Prop
 opaque «교원소청심사위원회» : World → Entity → Prop
@@ -72,6 +71,8 @@ opaque «학위수여/1» : World → Entity → Prop
 opaque «행정재정지원/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□부터□까지해당» : Quantity.Value → Quantity.Value → World → Entity → Prop
 
 opaque «공공보건의료인력양성» : World → Entity → Prop
 
@@ -1271,7 +1272,7 @@ def A8.N1 : NormB (Entity × Entity) :=
     --| 행위: 선임 (x 가 y 를 선임한다 (이사회에서)), 승인 (e 는 보건복지부장관이 개체 y 에 대해 한 제8조제1항 및 제10조제1항에 따른 승인 (제8조제1항 단서로 승인으로 보는 경우 포함)), 보건복지부장관 (x 는 보건복지부장관)
     act := fun w (x, e) => (∃ e : Entity, ((«선임/1» w e) ∧ Sym.«행위자» w e x ∧ («승인/1» w e) ∧ («보건복지부장관» w e)))
     --| 면제: -
-    exempt := fun w (x, e) => (∀ y : Entity, ((«제2항제1호부터제4호까지해당» w y) → («이사로본다» w y))) }
+    exempt := fun w (x, e) => (∀ y : Entity, ((«□부터□까지해당» (.ref "L015132.A8.P2.I1") (.ref "L015132.A8.P2.I4") w y) → («이사로본다» w y))) }
 
 --| 국립의학전문대학원 설립 및 운영에 관한 법률 · L015132.A8.P3 · 규범 N3 (constitutive)
 def A8.N3 : NormB (Entity) :=
@@ -1282,7 +1283,7 @@ def A8.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 는 y 의 임기이다)
-    act := fun w x => (∃ auto6 : Entity, ((«2년» w auto6) ∧ («임기» w x auto6))) }
+    act := fun w x => (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 2 })) ∧ («임기» w x auto6))) }
 
 --| 국립의학전문대학원 설립 및 운영에 관한 법률 · L015132.A9.P1.I1 · 규범 N1 (constitutive)
 def A9.N1 : NormB (Entity × Entity) :=
@@ -2703,7 +2704,8 @@ def A49.P1 : SanctionB :=
     --| 부과 요건: 보고 (사건 e 는 교육부장관에게 하는 보고 행위), 거짓보고 (x 가 거짓으로 보고함)
     trigger := fun w x => (∃ e : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (¬ («보고» w e) ∨ («거짓보고» w x))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 국립의학전문대학원 설립 및 운영에 관한 법률 · L015132.A49.P2 · 과태료 (필수, 보건복지부장관)
 def A49.P2 : SanctionB :=
@@ -2713,7 +2715,8 @@ def A49.P2 : SanctionB :=
     --| 부과 요건: 시정명령 (c 는 시정명령 처분), 이행하지않음 (x 가 시정명령 c 를 이행하지 아니함), 명칭사용 (x 가 명칭 n 을 사용한다), 유사명칭 (n 은 국립의학전문대학원 또는 이와 유사한 명칭이다), 국립의학전문대학원사항 (x 는 국립의학전문대학원에 관한 사항)
     trigger := fun w x => (∃ c : Entity, (((«시정명령» w c) ∧ («이행하지않음» w x c)) ∨ (∃ n : Entity, ((«명칭사용» w x n) ∧ («유사명칭» w n) ∧ ¬ («국립의학전문대학원사항» w x)))))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 국립의학전문대학원 설립 및 운영에 관한 법률 · L015132 · 간주 «이사»
 def A8.P1 : Deeming :=

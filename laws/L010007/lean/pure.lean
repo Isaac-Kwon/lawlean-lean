@@ -16,6 +16,8 @@ opaque Jaesimsacheonggu1 : World → Entity → Prop
 opaque Jaeimyongtalrak2 : World → Entity → Entity → Prop
 opaque Jaejaesimsa : World → Entity → Prop
 
+opaque JaesimsaQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Giganimyongje : World → Entity → Prop
 
 opaque Jaesimsagihoe : World → Entity → Entity → Prop
@@ -306,7 +308,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, k, a) => (Wiwonhoe w x)
     cond := fun w (x, k, a) => ((Jaeimyongjaesimsacheonggu w k) ∧ (Jeopsu w a k))
-    act := fun w (x, k, a) => (∃ e c : Entity, ((Gyeoljeong w e) ∧ Sym.Actor w e x ∧ Sym.Object w e k ∧ Sym.Content w e c ∧ (Jaeimyongtalraktadangseongyeobu w c k) ∧ (Sym.timely "접수한 날부터 180일 이내에" "L010007.A8.P1" w a e)))
+    act := fun w (x, k, a) => (∃ e c : Entity, ((Gyeoljeong w e) ∧ Sym.Actor w e x ∧ Sym.Object w e k ∧ Sym.Content w e c ∧ (Jaeimyongtalraktadangseongyeobu w c k) ∧ (JaesimsaQ (.period { days := 180 }) w a e)))
     exempt := fun w (x, k, a) => (∃ e d : Entity, ((Yeonjang1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e d ∧ (Sym.evaluative2 "부득이한 사유" "L010007.A8.P1" w x k) ∧ (Sym.evaluative2 "재임용 탈락의 타당성 판단에 필요한 자료가 없는 경우" "L010007.A8.P1" w x k))) }
 
 def A9.N1 : NormB (Entity × Entity × Entity × Entity) :=

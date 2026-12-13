@@ -1,0 +1,149 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ceilings_differ": 1,
+  "ref_unresolved": 1,
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A19",
+   "model_won": [
+    0
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L012483.A19",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A21.P1",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L012483.A21.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "금액500억원",
+   "owner": "A4.N1",
+   "src": "L012483.A4.P1",
+   "status": "typed",
+   "stem": "금액□",
+   "values": [
+    {
+     "t": "money",
+     "won": 50000000000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제12조업무수행",
+   "owner": "A13.N1",
+   "src": "L012483.A13.P1",
+   "status": "typed",
+   "stem": "□업무수행",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012483.A12"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제12조업무수행필요경비",
+   "owner": "A13.N3",
+   "src": "L012483.A13.P3",
+   "status": "typed",
+   "stem": "□업무수행필요경비",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012483.A12"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "상법제292조",
+   "owner": "A18.N1",
+   "ref": {
+    "art": 292,
+    "law_unresolved": true
+   },
+   "src": "L012483.A18",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항에따른과태료",
+   "owner": "A21.N2",
+   "src": "L012483.A21.P2",
+   "status": "typed",
+   "stem": "□에따른과태료",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012483.A21.P1"
+    }
+   ]
+  }
+ ]
+}

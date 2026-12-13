@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L002006
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «거침» : World → Entity → Entity → Prop
 opaque «결산» : World → Entity → Prop
 opaque «결손의일부» : World → Entity → Entity → Prop
@@ -67,8 +66,6 @@ opaque «적립» : World → Entity → Prop
 opaque «전입/1» : World → Entity → Prop
 opaque «접수» : World → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
-opaque «제1항경우» : World → Entity → Prop
-opaque «제3항제2호위원» : World → Entity → Prop
 opaque «제정/1» : World → Entity → Prop
 opaque «제정예정» : World → Entity → Entity → Prop
 opaque «제출» : World → Entity → Prop
@@ -85,6 +82,13 @@ opaque «포함/1» : World → Entity → Prop
 opaque «해당회계연도» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «회전자금공동사용/1» : World → Entity → Prop
+
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□위원» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Prop
+opaque «□채용» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -125,8 +129,6 @@ opaque «사업목표» : World → Entity → Prop
 opaque «경영혁신조치» : World → Entity → Entity → Prop
 
 opaque «성실이행» : World → Entity → Entity → Prop
-
-opaque «제2항조치» : World → Entity → Prop
 
 opaque «해제» : World → Entity → Prop
 
@@ -272,8 +274,6 @@ opaque «위원구성» : World → Entity → Entity → Prop
 
 opaque «비영리민간단체추천» : World → Entity → Prop
 
-opaque «임기2년» : World → Entity → Prop
-
 opaque «평가절차방법정함» : World → Entity → Entity → Prop
 
 opaque «구성운영사항» : World → Entity → Prop
@@ -336,8 +336,6 @@ opaque «대통령령정함» : World → Entity → Entity → Prop
 def «대통령령정함».delegated : Delegated Unit :=
   { src := "L002006.A18", instrument := "대통령령", what := "임용권 일부 위임의 방법 (바에 따라)" }
 
-opaque «국가공무원법32조» : World → Entity → Prop
-
 opaque «장소» : World → Entity → Prop
 
 opaque «소속책임운영기관소속공무원임용시험» : World → Entity → Prop
@@ -380,15 +378,11 @@ opaque «임용예정직급» : World → Entity → Prop
 
 opaque «개별정함» : World → Entity → Entity → Prop
 
-opaque «제19조채용» : World → Entity → Prop
-
 opaque «다른법률임용» : World → Entity → Prop
 
 opaque «소속책임운영기관전보경력경쟁채용» : World → Entity → Prop
 
 opaque «다른행정기관경력직전보» : World → Entity → Prop
-
-opaque «제2항적용» : World → Entity → Prop
 
 opaque «휴직» : World → Entity → Prop
 
@@ -932,7 +926,7 @@ def A3.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소속중앙행정기관장 (x 는 소속중앙행정기관의 장)
     subject := fun w (x, y, c) => («소속중앙행정기관장» w x)
     --| 조건: 기관장 (x 는 책임운영기관의 기관장), 제2항조치 (c 는 제3조제2항에 따른 조치)
-    cond := fun w (x, y, c) => ((«기관장» w y) ∧ («제2항조치» w c) ∧ Sym.«행위자» w c y)
+    cond := fun w (x, y, c) => ((«기관장» w y) ∧ («□조치» (.ref "L002006.A3.P2") w c) ∧ Sym.«행위자» w c y)
     --| 행위: 지원 (x 는 행정상ㆍ재정상 지원)
     act := fun w (x, y, c) => (∃ e : Entity, ((«지원» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c)) }
 
@@ -1289,7 +1283,7 @@ def A12.N9 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 임기2년 (x 는 위원의 임기 2년)
-    act := fun w y => («임기2년» w y) }
+    act := fun w y => («임기□» (.period { years := 2 }) w y) }
 
 --| 책임운영기관의 설치ㆍ운영에 관한 법률 · L002006.A12.P6 · 규범 N10 (declaration)
 --| 제49조 참조; 주체는 제1항 평가 관련 사항
@@ -1477,9 +1471,9 @@ def A20.N2 : NormB (Entity × Entity) :=
   { src := "L002006.A20.P2"
     kind := .obligation
     --| 주체: 제19조채용 (x 는 제19조에 따라 채용된 소속책임운영기관 소속 경력직공무원)
-    subject := fun w (x, e) => («제19조채용» w x)
+    subject := fun w (x, e) => («□채용» (.ref "L002006.A19") w x)
     --| 조건: 다른행정기관경력직전보 (x 가 다른 행정기관의 경력직공무원으로 전보 또는 경력경쟁채용됨), 인사관계법령절차임용 (x 는 해당 인사 관계 법령에서 정한 절차에 따라 임용된 공무원)
-    cond := fun w (x, e) => (∃ e1 : Entity, ((«다른행정기관경력직전보» w x) ∧ ¬ («제1항경우» w e1) ∧ ¬ («인사관계법령절차임용» w x)))
+    cond := fun w (x, e) => (∃ e1 : Entity, ((«다른행정기관경력직전보» w x) ∧ ¬ («□경우» (.ref "L002006.A20.P1") w e1) ∧ ¬ («인사관계법령절차임용» w x)))
     --| 행위: 경력경쟁채용시험 (x 는 해당 인사 관계 법령에서 정하는 경력경쟁채용시험)
     act := fun w (x, e) => (∃ e : Entity, ((«경력경쟁채용시험» w e) ∧ («거침» w x e))) }
 
@@ -1504,7 +1498,7 @@ def A20.N4 : NormB (Entity) :=
     --| 조건: 소속책임운영기관전보경력경쟁채용 (x 는 소속책임운영기관으로 전보 또는 경력경쟁채용된 사람)
     cond := fun w x => («소속책임운영기관전보경력경쟁채용» w x)
     --| 행위: 제2항적용 (제2항을 x 에 적용함)
-    act := fun w x => ¬ («제2항적용» w x)
+    act := fun w x => ¬ («□적용» (.ref "L002006.A20.P2") w x)
     --| 면제: 승진임용 (사건 e 는 개체 y 에 대한 승진 임용이다)
     exempt := fun w x => («승진임용/1» w x) }
 
@@ -1901,7 +1895,7 @@ def A40.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 는 중앙책임운영기관의 장의 임기), 임기2년 (x 는 위원의 임기 2년), 연임가능 (x 는 한 차례 연임할 수 있는 장)
-    act := fun w x => ((«임기» w x) ∧ («임기2년» w x) ∧ («연임가능» w x)) }
+    act := fun w x => ((«임기» w x) ∧ («임기□» (.period { years := 2 }) w x) ∧ («연임가능» w x)) }
 
 --| 책임운영기관의 설치ㆍ운영에 관한 법률 · L002006.A41 · 규범 N1 (obligation)
 --| 목표 부여 주체는 국무총리 (L001444.A86) 로 원문 참조 해소됨
@@ -2163,7 +2157,7 @@ def A50.N3 : NormB (Entity × Entity) :=
     --| 주체: 행정안전부장관 (x 는 행정안전부장관)
     subject := fun w (x, y) => («행정안전부장관» w x)
     --| 조건: 위원 (x 는 위원회 e 의 위원)
-    cond := fun w (x, y) => ((«위원» w y x) ∧ («제3항제2호위원» w y))
+    cond := fun w (x, y) => ((«위원» w y x) ∧ («□위원» (.ref "L002006.A50.P3.I2") w y))
     --| 행위: 위촉 (행위 e 로 x 가 y 를 위촉한다)
     act := fun w (x, y) => (∃ e : Entity, ((«위촉/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e y)) }
 
@@ -2187,7 +2181,7 @@ def A50.N5 : NormB (Entity) :=
     --| 조건: 위원 (x 는 위원회 e 의 위원), 학식경험자 (x 는 책임운영기관의 업무와 관련된 학식과 경험이 풍부한 사람)
     cond := fun w y => (∃ x : Entity, ((«위원» w y x) ∧ (OT.evaluative "학식과 경험이 풍부한" "L002006.A50.P3.I2" w y)))
     --| 행위: 위원임기 (위원 y 의 임기는 기간 e 이다)
-    act := fun w y => (∃ auto14 : Entity, ((«2년» w auto14) ∧ («위원임기» w y auto14))) }
+    act := fun w y => (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { years := 2 })) ∧ («위원임기» w y auto14))) }
 
 --| 책임운영기관의 설치ㆍ운영에 관한 법률 · L002006.A51.P1 · 규범 N1 (declaration)
 --| 단서는 유예 가능성을 두는 예외로 exempt 에 넣음; 판단 등을 위하여 목적 조건은 cond 에 흡수

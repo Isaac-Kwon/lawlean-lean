@@ -7,18 +7,16 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000593
 open Lawlean Lawlean.Sym
 
-opaque «개별소비세법제8조» : World → Entity → Prop
 opaque «관세» : World → Entity → Prop
 opaque «기재» : World → Entity → Prop
 opaque «기한지정» : World → Entity → Prop
 opaque «반입명령/1» : World → Entity → Prop
-opaque «부가가치세법제13조» : World → Entity → Prop
 opaque «수입자/1» : World → Entity → Prop
 opaque «알림» : World → Entity → Prop
-opaque «제9조대상» : World → Entity → Prop
-opaque «주세법제21조» : World → Entity → Prop
 opaque «즉시» : World → Entity → Prop
 opaque «징수/1» : World → Entity → Prop
+
+opaque «□대상» : Quantity.Value → World → Entity → Prop
 
 opaque «소» : World → Entity → Prop
 
@@ -429,8 +427,8 @@ def A12.N1 : NormB (Entity × Entity) :=
     --| 주체: 과세표준 (x 는 부가가치세·개별소비세·주세의 과세표준(징수 기준이 되는 금액·수량))
     subject := fun w (x, k) => («과세표준» w x)
     --| 조건: 징수 (e 는 사건 e 에서 세액 i 를 징수하는 행위)
-    cond := fun w (x, k) => ((«징수» w k x) ∧ («제9조대상» w k))
+    cond := fun w (x, k) => ((«징수» w k x) ∧ («□대상» (.ref "L000593.A9") w k))
     --| 행위: 따르는법규 (c 의 과세표준은 법규 r 에 따라 정해진다)
-    act := fun w (x, k) => ((∃ auto1 : Entity, ((«부가가치세법제13조» w auto1) ∧ («따르는법규» w x auto1))) ∧ (∃ auto2 : Entity, ((«개별소비세법제8조» w auto2) ∧ («따르는법규» w x auto2))) ∧ (∃ auto3 : Entity, ((«주세법제21조» w auto3) ∧ («따르는법규» w x auto3)))) }
+    act := fun w (x, k) => ((∃ auto1 : Entity, ((Quantity.denotes w auto1 (.ref "L001571.A13")) ∧ («따르는법규» w x auto1))) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ref "L001570.A8")) ∧ («따르는법규» w x auto2))) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L001566.A21")) ∧ («따르는법규» w x auto3)))) }
 
 end Lawlean.Sym.L000593

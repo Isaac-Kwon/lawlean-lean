@@ -15,14 +15,16 @@ opaque «소속공무원» : World → Entity → Prop
 opaque «위탁/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «임명/1» : World → Entity → Prop
 opaque «임명갈음/1» : World → Entity → Prop
-opaque «제1항에따른» : World → Entity → Prop
-opaque «제3조제2항제7호의재원으로서대한민국재향군인회법제4조의2에따른사업비» : World → Entity → Prop
 opaque «지급/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «지정» : World → Entity → Prop
 opaque «지출/1» : World → Entity → Prop
 opaque «직위지정/1» : World → Entity → Prop
 opaque «차입/1» : World → Entity → Prop
-opaque «한국보훈복지의료공단법제6조의사업비» : World → Entity → Prop
+
+opaque «□금융기관» : Quantity.Value → World → Entity → Prop
+opaque «□에따른» : Quantity.Value → World → Entity → Prop
+opaque «□의사업비» : Quantity.Value → World → Entity → Prop
+opaque «□의재원으로서□에따른사업비» : Quantity.Value → Quantity.Value → World → Entity → Prop
 
 opaque «적용대상자» : World → Entity → Prop
 
@@ -189,8 +191,6 @@ opaque «위탁» : World → Entity → Entity → Entity → Prop
 
 opaque «체신관서» : World → Entity → Prop
 
-opaque «제7조제3항금융기관» : World → Entity → Prop
-
 opaque «지급» : World → Entity → Entity → Entity → Prop
 
 opaque «대부금지급위탁» : World → Entity → Entity → Prop
@@ -205,11 +205,11 @@ def «국가유공자등» : World → Entity → Prop :=
 
 --| 보훈기금법 · L001712.A2.I6 · 정의 «보훈공단복지사업비»
 def «보훈공단복지사업비» : World → Entity → Prop :=
-  fun w x => («한국보훈복지의료공단법제6조의사업비» w x)
+  fun w x => («□의사업비» (.ref "L001337.A6") w x)
 
 --| 보훈기금법 · L001712.A2.I7 · 정의 «재향군인회사업비»
 def «재향군인회사업비» : World → Entity → Prop :=
-  fun w x => («제3조제2항제7호의재원으로서대한민국재향군인회법제4조의2에따른사업비» w x)
+  fun w x => («□의재원으로서□에따른사업비» (.ref "L001712.A3.P2.I7") (.ref "L000906.A4_2") w x)
 
 --| 보훈기금법 · L001712.A4_2.P1 · 정의 «모집기관»
 def «모집기관» : World → Entity → Prop :=
@@ -287,7 +287,7 @@ def A4_2.N3 : NormB (Entity × Entity) :=
     --| 주체: 기부금품모집 (x 는 제3조제2항제2호·제3호에 따른 기부금품의 모집 행위)
     subject := fun w (i, x) => («기부금품모집» w i)
     --| 조건: -
-    cond := fun w (i, x) => («제1항에따른» w i)
+    cond := fun w (i, x) => («□에따른» (.ref "L001712.A4_2.P1") w i)
     --| 행위: 기부금품법적용 (x 에 「기부금품의 모집 및 사용에 관한 법률」이 적용되는 상태)
     act := fun w (i, x) => ¬ («기부금품법적용» w i) }
 
@@ -399,7 +399,7 @@ def A18.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국가보훈부장관 (x 는 국가보훈부장관)
     subject := fun w (x, e, y, z) => («국가보훈부장관» w x)
     --| 조건: 지급사무 (x 는 기금의 지급사무 중 대부금 지급사무), 기금의지급사무중대부금 (x 는 기금의 지급사무 중 대부금 지급사무), 체신관서 (x 는 체신관서), 제7조제3항금융기관 (x 는 제7조제3항의 금융기관 (대통령령으로 정하는 금융기관))
-    cond := fun w (x, e, y, z) => ((«지급사무» w y) ∧ («기금의지급사무중대부금» w y) ∧ ((«체신관서» w z) ∨ («제7조제3항금융기관» w z)))
+    cond := fun w (x, e, y, z) => ((«지급사무» w y) ∧ («기금의지급사무중대부금» w y) ∧ ((«체신관서» w z) ∨ («□금융기관» (.ref "L001712.A7.P3") w z)))
     --| 행위: 위탁 (사건 e 에서 행위자 x 가 대상 y 를 수탁자 z 에게 위탁함)
     act := fun w (x, e, y, z) => ((«위탁/4» w e x y z) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«상대방» w e z) }
 

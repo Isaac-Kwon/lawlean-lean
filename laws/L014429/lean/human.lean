@@ -29,6 +29,8 @@ opaque «지체없이» : World → Entity → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «체육시설법제11조2항적용» : World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «해지» : World → Entity → Prop
@@ -305,8 +307,6 @@ opaque «이전사업필요» : World → Entity → Entity → Prop
 
 opaque «개발사업» : World → Entity → Prop
 
-opaque «체육시설법제11조2항적용» : World → Entity → Prop
-
 opaque «요청» : World → Entity → Entity → Prop
 
 opaque «활성화목적» : World → Entity → Entity → Prop
@@ -314,8 +314,6 @@ opaque «활성화목적» : World → Entity → Entity → Prop
 opaque «기능변경» : World → Entity → Entity → Prop
 
 opaque «종류전환» : World → Entity → Entity → Prop
-
-opaque «산업입지법13조의2적용» : World → Entity → Prop
 
 opaque «광역지방자치단체장» : World → Entity → Prop
 

@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항과태료",
+   "owner": "A29.N3",
+   "src": "L014568.A29.P2",
+   "status": "typed",
+   "stem": "□과태료",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014568.A29.P1"
+    }
+   ]
+  }
+ ]
+}

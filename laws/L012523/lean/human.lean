@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012523
 open Lawlean Lawlean.Sym
 
-opaque «10억원» : World → Entity → Prop
-opaque «20억원이하» : World → Entity → Prop
-opaque «50억원이하» : World → Entity → Prop
-opaque «6개월» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «결격사유해당/1» : World → Entity → Prop
 opaque «계상/1» : World → Entity → Prop
@@ -26,7 +22,6 @@ opaque «국토교통부령준수» : World → Entity → Prop
 opaque «국토교통부장관인가» : World → Entity → Prop
 opaque «금액» : World → Entity → Entity → Prop
 opaque «기종제한» : World → Entity → Prop
-opaque «기한7일전» : World → Entity → Entity → Prop
 opaque «납부» : World → Entity → Entity → Prop
 opaque «노선허가신청» : World → Entity → Entity → Prop
 opaque «노선허가신청서등재» : World → Entity → Entity → Prop
@@ -92,7 +87,6 @@ opaque «양수인/1» : World → Entity → Prop
 opaque «여신전문금융업법» : World → Entity → Prop
 opaque «연기승인/1» : World → Entity → Prop
 opaque «영업계속불가/1» : World → Entity → Prop
-opaque «외국인임원비율2분의1이상» : World → Entity → Prop
 opaque «요금표약관비치/3» : World → Entity → Entity → Entity → Prop
 opaque «운수권활용도향상목적» : World → Entity → Prop
 opaque «운임요금변경/1» : World → Entity → Prop
@@ -116,10 +110,6 @@ opaque «재무구조개선/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «점검결과공개/3» : World → Entity → Entity → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
-opaque «제1항단서해당» : World → Entity → Prop
-opaque «제1항수수료» : World → Entity → Prop
-opaque «제1항에따른» : World → Entity → Prop
-opaque «제41조제1항의» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조건또기한붙임» : World → Entity → Entity → Prop
@@ -129,7 +119,6 @@ opaque «조사결과» : World → Entity → Entity → Prop
 opaque «조치/1» : World → Entity → Prop
 opaque «조합재무건전성유지» : World → Entity → Prop
 opaque «지님» : World → Entity → Entity → Prop
-opaque «지분2분의1이상» : World → Entity → Entity → Prop
 opaque «지위/2» : World → Entity → Entity → Prop
 opaque «징수» : World → Entity → Prop
 opaque «초경량비행장치사용사업» : World → Entity → Prop
@@ -153,6 +142,24 @@ opaque «허가/1» : World → Entity → Prop
 opaque «휴업/1» : World → Entity → Prop
 opaque «휴업기간/3» : World → Entity → Entity → Entity → Prop
 opaque «휴업신고/1» : World → Entity → Prop
+
+opaque «□결격» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□단서해당» : Quantity.Value → World → Entity → Prop
+opaque «□수수료» : Quantity.Value → World → Entity → Prop
+opaque «□에따른» : Quantity.Value → World → Entity → Prop
+opaque «□의» : Quantity.Value → World → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□취소» : Quantity.Value → World → Entity → Prop
+opaque «□항행» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «기한□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «등록취소처분후□» : Quantity.Value → World → Entity → Prop
+opaque «등록취소후□» : Quantity.Value → World → Entity → Prop
+opaque «등록취소후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «외국인임원비율□» : Quantity.Value → World → Entity → Prop
+opaque «위원정원□» : Quantity.Value → World → Entity → Prop
+opaque «지분□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «처분기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -342,8 +349,6 @@ opaque «국토교통부령전담조사반» : World → Entity → Prop
 def «국토교통부령전담조사반».delegated : Delegated Unit :=
   { src := "L012523.A13.P3", instrument := "국토교통부령", what := "전담조사반을 두는 방법 및 절차" }
 
-opaque «준용제73조» : World → Entity → Entity → Prop
-
 opaque «정하다» : World → Entity → Entity → Prop
 
 opaque «예고» : World → Entity → Entity → Prop
@@ -355,8 +360,6 @@ opaque «국제정기편» : World → Entity → Prop
 opaque «국내정기편» : World → Entity → Prop
 
 opaque «변경하려는경우» : World → Entity → Prop
-
-opaque «20일이상전» : World → Entity → Entity → Prop
 
 opaque «인가기준충족» : World → Entity → Entity → Prop
 
@@ -598,8 +601,6 @@ opaque «사망일» : World → Entity → Entity → Prop
 
 opaque «사업계속» : World → Entity → Entity → Prop
 
-opaque «제9조해당» : World → Entity → Prop
-
 opaque «양도» : World → Entity → Entity → Prop
 
 opaque «신고행위» : World → Entity → Prop
@@ -673,8 +674,6 @@ opaque «사업정지명령» : World → Entity → Entity → Entity → Prop
 opaque «해당사유» : World → Entity → Entity → Prop
 
 opaque «중대사유» : World → Entity → Prop
-
-opaque «처분기간6개월이내» : World → Entity → Prop
 
 opaque «정지처분대상» : World → Entity → Prop
 
@@ -792,8 +791,6 @@ def «delegated_국토교통부령».delegated : Delegated Unit :=
 
 opaque «상속인지위» : World → Entity → Prop
 
-opaque «제9조결격» : World → Entity → Entity → Prop
-
 opaque «휴업하려는» : World → Entity → Entity → Prop
 
 opaque «휴업신고» : World → Entity → Entity → Prop
@@ -894,10 +891,6 @@ opaque «사업수행요건충족» : World → Entity → Prop
 def «사업수행요건충족».delegated : Delegated Unit :=
   { src := "L012523.A42.P2.I3", instrument := "국토교통부령", what := "사업 수행에 필요한 요건" }
 
-opaque «등록취소후2년내» : World → Entity → Prop
-
-opaque «제43조제7항취소» : World → Entity → Prop
-
 opaque «명의대여등금지» : World → Entity → Prop
 
 opaque «휴업폐업» : World → Entity → Prop
@@ -911,8 +904,6 @@ opaque «항공기대여업경영» : World → Entity → Prop
 opaque «등록신청서제출» : World → Entity → Entity → Prop
 
 opaque «사업계획서첨부» : World → Entity → Entity → Prop
-
-opaque «제9조제2호취소» : World → Entity → Prop
 
 opaque «자본금자산평가액기준» : World → Entity → Prop
 def «자본금자산평가액기준».delegated : Delegated Unit :=
@@ -949,10 +940,6 @@ opaque «최대이륙중량경량무인» : World → Entity → Prop
 opaque «무인비행장치만사용» : World → Entity → Entity → Prop
 
 opaque «장치기준충족» : World → Entity → Prop
-
-opaque «등록취소후2년미경과» : World → Entity → Prop
-
-opaque «제49조8항취소» : World → Entity → Prop
 
 opaque «대통령령장치기준» : World → Prop
 def «대통령령장치기준».delegated : Delegated Unit :=
@@ -1080,8 +1067,6 @@ opaque «기간길이» : World → Entity → Entity → Prop
 
 opaque «외국인국제항공운송사업자» : World → Entity → Prop
 
-opaque «항공안전법제100조항행» : World → Entity → Prop
-
 opaque «군수품» : World → Entity → Prop
 def «군수품».delegated : Delegated Unit :=
   { src := "L012523.A58", instrument := "국토교통부령", what := "수송이 금지되는 군수품의 범위" }
@@ -1133,8 +1118,6 @@ opaque «여행업자» : World → Entity → Prop
 opaque «여행업» : World → Entity → Prop
 
 opaque «구청장등치환» : World → Entity → Prop
-
-opaque «제28조제19호해당» : World → Entity → Prop
 
 opaque «운임표» : World → Entity → Prop
 
@@ -1303,8 +1286,6 @@ opaque «업무집행» : World → Entity → Prop
 opaque «위원» : World → Entity → Entity → Prop
 
 opaque «조합원인운영위원» : World → Entity → Entity → Prop
-
-opaque «위원정원15명이내» : World → Entity → Prop
 
 opaque «조합원인위원비율미만» : World → Entity → Prop
 
@@ -1670,15 +1651,15 @@ def «비행훈련업자» : World → Entity → Prop :=
 
 --| 항공사업법 · L012523.A54.P1.I4 · 정의 «외국지배법인»
 def «외국지배법인» : World → Entity → Prop :=
-  fun w x => ((«법인» w x) ∧ (∃ y : Entity, (((«외국인» w y) ∨ («외국정부» w y) ∨ («외국법인» w y)) ∧ («지분» w y x) ∧ («지분2분의1이상» w y x))))
+  fun w x => ((«법인» w x) ∧ (∃ y : Entity, (((«외국인» w y) ∨ («외국정부» w y) ∨ («외국법인» w y)) ∧ («지분» w y x) ∧ («지분□» (.bound .ge (.ratio (mkRat 1 2))) w y x))))
 
 --| 항공사업법 · L012523.A54.P1.I5 · 정의 «외국인대표임원법인»
 def «외국인대표임원법인» : World → Entity → Prop :=
-  fun w x => ((«법인» w x) ∧ (∃ y : Entity, (((«외국인» w y) ∧ («법인대표자» w y x)) ∨ («외국인임원비율2분의1이상» w x))))
+  fun w x => ((«법인» w x) ∧ (∃ y : Entity, (((«외국인» w y) ∧ («법인대표자» w y x)) ∨ («외국인임원비율□» (.bound .ge (.ratio (mkRat 1 2))) w x))))
 
 --| 항공사업법 · L012523.A57.P2 · 정의 «최대휴업기간»
 def «최대휴업기간» : World → Entity → Prop :=
-  fun w p => ((«기간» w p) ∧ (∃ auto2 : Entity, ((«6개월» w auto2) ∧ («기간길이» w p auto2))))
+  fun w p => ((«기간» w p) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { months := 6 })) ∧ («기간길이» w p auto2))))
 
 --| 항공사업법 · L012523.A65.P1 · 정의 «항공사업자»
 def «항공사업자» : World → Entity → Prop :=
@@ -2178,7 +2159,7 @@ def A12.N2 : NormB (Entity × Entity) :=
     --| 주체: 항공운송사업자 (x 는 항공운송사업자 (외국인 국제항공운송사업자 포함))
     subject := fun w (x, i) => («항공운송사업자» w x)
     --| 조건: -
-    cond := fun w (x, i) => («제1항단서해당» w x)
+    cond := fun w (x, i) => («□단서해당» (.ref "L012523.A12.P1") w x)
     --| 행위: 신고 (x 가 y 를 신고함), 국토교통부장관 (x 는 국토교통부장관)
     act := fun w (x, i) => (∃ e c : Entity, ((∃ auto4 : Entity, ((«국토교통부장관» w auto4) ∧ («신고/4» w e x auto4 c))) ∧ («국토교통부령방식» w e))) }
 
@@ -2265,7 +2246,7 @@ def A14.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 국내정기편 (e 는 국내 정기편 운항), 정하다 (x 가 사건 e 에서 운임 및 요금을 정한다), 변경하려는경우 (e 는 운임 및 요금을 변경하려는 경우)
     cond := fun w (x, e, a) => ((«국내정기편» w e) ∧ Sym.«행위자» w e x ∧ ((«정하다» w e x) ∨ («변경하려는경우» w e)))
     --| 행위: 예고 (x 가 사건 e 로 운임 및 요금의 정하거나 변경을 예고한다), 요금 (c 는 운임 및 요금), 20일이상전 (사건 a 는 사건 e 보다 20일 이상 앞선다)
-    act := fun w (x, e, a) => (∃ c : Entity, ((«예고» w a x) ∧ («요금» w c) ∧ Sym.«대상» w a c ∧ («20일이상전» w a e))) }
+    act := fun w (x, e, a) => (∃ c : Entity, ((«예고» w a x) ∧ («요금» w c) ∧ Sym.«대상» w a c ∧ («□전» (.bound .ge (.period { days := 20 })) w a e))) }
 
 --| 항공사업법 · L012523.A15.P1 · 규범 N1 (obligation)
 --| 인가받은 사항의 변경도 동일 의무 (동일 규범 후단 적용)
@@ -2686,7 +2667,7 @@ def A23.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 항공운송사업자사망 (x 는 항공운송사업자로서 사망한 자 (상속 개시의 조건)), 사망일 (사건 a 가 피상속인 y 의 사망일 이후 일자에 있음), 사업계속 (x 가 피상속인의 항공운송사업을 계속하기로 함 (사건 y))
     cond := fun w (x, y, a, e) => ((«항공운송사업자사망» w y) ∧ («사망일» w a y) ∧ («사업계속» w e x))
     --| 행위: 국토교통부장관 (x 는 국토교통부장관), 신고행위 (e 는 국토교통부장관에게 하는 신고 사건), 30일이내 (30일 이내)
-    act := fun w (x, y, a, e) => (∃ b : Entity, ((«국토교통부장관» w b) ∧ («신고행위» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e y ∧ (Sym.timely "30일 이내" "L012523.A23.P2" w a e))) }
+    act := fun w (x, y, a, e) => (∃ b : Entity, ((«국토교통부장관» w b) ∧ («신고행위» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e y ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 항공사업법 · L012523.A23.P3 · 규범 N3 (permission)
 --| 3개월 기한 기준 사건은 제9조해당 발생 시점으로 해석; 원문 기준시점 불명확
@@ -2696,9 +2677,9 @@ def A23.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지위승계 (x 가 y 의 이 법에 따른 지위를 승계함)
     subject := fun w (x, y, e) => («지위승계» w x y)
     --| 조건: 제9조해당 (x 가 제9조 각 호의 어느 하나에 해당함)
-    cond := fun w (x, y, e) => («제9조해당» w x)
+    cond := fun w (x, y, e) => («□해당» (.ref "L012523.A9") w x)
     --| 행위: 양도 (사건 e 로 항공운송사업을 타인에게 양도함), 타인 (x 는 양도 상대방인 타인), 3개월이내 (3개월 이내)
-    act := fun w (x, y, e) => (∃ e z : Entity, ((«양도/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e y ∧ («타인» w z) ∧ (Sym.timely "3개월 이내" "L012523.A23.P3" w e e))) }
+    act := fun w (x, y, e) => (∃ e z : Entity, ((«양도/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e y ∧ («타인» w z) ∧ (Quantity.span .le ({ months := 3 }) w e e))) }
 
 --| 항공사업법 · L012523.A25.P1 · 규범 N1 (obligation)
 def A25.N1 : NormB (Entity × Entity × Entity) :=
@@ -2873,7 +2854,7 @@ def A28.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 항공운송사업자 (x 는 항공운송사업자 (외국인 국제항공운송사업자 포함)), 해당사유 (y 가 제28조제1항 각 호의 사유 k 에 해당함)
     cond := fun w (x, y, k, e) => ((«항공운송사업자» w y) ∧ («해당사유» w y k))
     --| 행위: 중대사유 (사유 k 가 제1호·제2호·제4호·제21호 중 하나 (취소 의무 사유)), 면허또는등록취소 (사건 e 로 y 의 면허 또는 등록을 취소함), 처분기간6개월이내 (정지 기간 p 가 6개월 이내임), 사업정지명령 (사건 e 로 y 에게 기간 p 동안 사업의 전부 또는 일부 정지를 명함)
-    act := fun w (x, y, k, e) => (((«중대사유» w k) → («면허또는등록취소» w e y)) ∧ (¬ («중대사유» w k) → ((«면허또는등록취소» w e y) ∨ (∃ p : Entity, ((«처분기간6개월이내» w p) ∧ («사업정지명령» w e y p)))))) }
+    act := fun w (x, y, k, e) => (((«중대사유» w k) → («면허또는등록취소» w e y)) ∧ (¬ («중대사유» w k) → ((«면허또는등록취소» w e y) ∨ (∃ p : Entity, ((«처분기간□» (.bound .le (.period { months := 6 })) w p) ∧ («사업정지명령» w e y p)))))) }
 
 --| 항공사업법 · L012523.A29.P1 · 규범 N1 (permission)
 --| 부과 주체 국토교통부장관(행정청)의 권한 규정; 상한 50억원, 소형 20억원
@@ -2885,11 +2866,11 @@ def A29.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정지처분대상 (x 는 제28조제1항제3호 또는 제5호부터 제20호까지의 어느 하나에 해당하여 사업정지를 명하여야 하는 항공운송사업자 위반사유), 사업 (x 는 사업), 이용자불편 (사업 k 의 정지가 이용자 등 y 에게 심한 불편을 주는 상황 e), 공익침해우려 (사업 k 의 정지가 공익을 해칠 우려가 있는 상황 e)
     cond := fun w (x, k, e) => (∃ y : Entity, ((«정지처분대상» w x) ∧ («사업» w k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ ((«이용자불편» w e y) ∨ («공익침해우려» w e k))))
     --| 행위: 과징금 (x 는 과징금 (금전적 제재 처분)), 사업정지처분 (x 는 사업정지처분)
-    act := fun w (x, k, e) => (∃ m : Entity, ((«과징금» w m) ∧ («부과» w e m) ∧ (∃ auto10 : Entity, ((«사업정지처분» w auto10) ∧ («대체» w m auto10))) ∧ (∃ auto11 : Entity, ((«50억원이하» w auto11) ∧ («금액» w m auto11)))))
+    act := fun w (x, k, e) => (∃ m : Entity, ((«과징금» w m) ∧ («부과» w e m) ∧ (∃ auto10 : Entity, ((«사업정지처분» w auto10) ∧ («대체» w m auto10))) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.bound .le (.money 5000000000))) ∧ («금액» w m auto11)))))
     --| 면제: -
     exempt := fun w (x, k, e) => False
     --| 대체 이행: 소형항공운송사업자 (소형항공운송사업자)
-    alt := fun w (x, k, e) => (∃ m : Entity, ((«소형항공운송사업자» w x) → (∃ auto12 : Entity, ((«20억원이하» w auto12) ∧ («금액» w m auto12))))) }
+    alt := fun w (x, k, e) => (∃ m : Entity, ((«소형항공운송사업자» w x) → (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.bound .le (.money 2000000000))) ∧ («금액» w m auto12))))) }
 
 --| 항공사업법 · L012523.A29.P2 · 규범 N2 (obligation)
 --| 위임 슬롯
@@ -3112,7 +3093,7 @@ def A36.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 상속인지위 (x 는 피상속인의 항공기사용사업자 지위를 승계한 상속인)
     subject := fun w (x, a, e) => («상속인지위» w x)
     --| 조건: 승계 (사건 e 로 지위 g 를 법인 p 가 승계), 제9조결격 (x 가 제9조 각 호의 결격사유 중 하나에 해당함 (c 는 해당 결격사유 사건))
-    cond := fun w (x, a, e) => ((«승계/1» w a) ∧ Sym.«행위자» w a x ∧ (∃ c : Entity, («제9조결격» w x c)))
+    cond := fun w (x, a, e) => ((«승계/1» w a) ∧ Sym.«행위자» w a x ∧ (∃ c : Entity, («□결격» (.ref "L012523.A9") w x c)))
     --| 행위: 양도 (사건 e 로 항공운송사업을 타인에게 양도함), 항공기사용사업, 양도기한 (승계 사건 a 로부터 양도 사건 e 까지 3개월 이내)
     act := fun w (x, a, e) => (∃ t : Entity, ((«양도/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e t ∧ (∃ auto18 : Entity, ((«항공기사용사업» w auto18) ∧ Sym.«대상» w e auto18)) ∧ (Sym.timely "3개월 이내" "L012523.A36.P3" w a e))) }
 
@@ -3289,13 +3270,13 @@ def A42.N4 : NormB (Entity × Entity) :=
   { src := "L012523.A42.P3"
     kind := .prohibition
     --| 주체: 결격 (x 가 제9조 각 호의 결격사유에 해당함), 등록취소후2년내 (x 는 항공기정비업 등록취소처분을 받은 후 2년이 지나지 아니하였다)
-    subject := fun w (x, e) => ((«결격» w x) ∨ («등록취소후2년내» w x))
+    subject := fun w (x, e) => ((«결격» w x) ∨ («등록취소후□» (.bound .le (.period { years := 2 })) w x))
     --| 조건: 제43조제7항취소 (x 의 등록은 제9조제2호 해당으로 제43조제7항에 따라 취소되었다)
-    cond := fun w (x, e) => ¬ («제43조제7항취소» w x)
+    cond := fun w (x, e) => ¬ («□취소» (.ref "L012523.A43.P7") w x)
     --| 행위: 등록 (c 는 사업자 x 의 항공기사용사업 등록)
     act := fun w (x, e) => ¬ (∃ e : Entity, ((«등록/1» w e) ∧ Sym.«행위자» w e x))
     --| 면제: 제43조제7항취소 (x 의 등록은 제9조제2호 해당으로 제43조제7항에 따라 취소되었다)
-    exempt := fun w (x, e) => («제43조제7항취소» w x) }
+    exempt := fun w (x, e) => («□취소» (.ref "L012523.A43.P7") w x) }
 
 --| 항공사업법 · L012523.A46.P1 · 규범 N1 (obligation)
 --| 첨부 서류 범위는 국토교통부령 위임(신청서첨부서류)
@@ -3341,7 +3322,7 @@ def A46.N4 : NormB (Entity × Entity) :=
     --| 주체: 등록불가 (x 는 항공레저스포츠사업 등록을 할 수 없는 자)
     subject := fun w (x, e) => («등록불가» w x)
     --| 조건: 결격사유해당 (x 가 제9조 각 호의 결격사유에 해당하게 된 사실), 등록취소처분후2년내 (등록 취소처분을 받은 후 2년이 지나지 아니함), 제9조제2호취소 (x 의 등록이 제9조제2호에 해당하여 제47조제8항에 따라 취소됨)
-    cond := fun w (x, e) => ((«결격사유해당/1» w x) ∨ ((OT.evaluative "등록 취소처분을 받은 후 2년이 지나지 아니함" "L012523.A46.P3.I2" w x) ∧ ¬ («제9조제2호취소» w x)))
+    cond := fun w (x, e) => ((«결격사유해당/1» w x) ∨ ((«등록취소처분후□» (.bound .le (.period { years := 2 })) w x) ∧ ¬ («□취소» (.ref "L012523.A9.I2") w x)))
     --| 행위: 등록신청서제출 (사건 e 로 x 가 국토교통부령 서류를 첨부한 신청서를 제출함)
     act := fun w (x, e) => ¬ (∃ e : Entity, ((«등록신청서제출» w e x) ∧ Sym.«행위자» w e x)) }
 
@@ -3393,11 +3374,11 @@ def A48.N4 : NormB (Entity × Entity) :=
     --| 주체: 등록불가 (x 는 항공레저스포츠사업 등록을 할 수 없는 자)
     subject := fun w (x, e) => («등록불가» w x)
     --| 조건: 결격사유해당 (x 가 제9조 각 호의 결격사유에 해당하게 된 사실), 등록취소후2년미경과 (x 가 초경량비행장치사용사업 등록취소처분을 받은 후 2년이 지나지 아니함)
-    cond := fun w (x, e) => ((«결격사유해당/1» w x) ∨ («등록취소후2년미경과» w x))
+    cond := fun w (x, e) => ((«결격사유해당/1» w x) ∨ («등록취소후□미경과» (.period { years := 2 }) w x))
     --| 행위: 등록신청 (사건 e 로 x 가 국토교통부장관에게 사업계획서와 서류를 첨부하여 등록을 신청함)
     act := fun w (x, e) => ¬ (∃ e : Entity, ((«등록신청» w e x) ∧ Sym.«행위자» w e x))
     --| 면제: 제49조8항취소 (x 의 등록이 제9조제2호 해당으로 제49조제8항에 따라 취소됨 (제외 사유))
-    exempt := fun w (x, e) => («제49조8항취소» w x) }
+    exempt := fun w (x, e) => («□취소» (.ref "L012523.A49.P8") w x) }
 
 --| 항공사업법 · L012523.A50.P1 · 규범 N1 (obligation)
 --| 국토교통부장관 상대; 방식은 국토교통부령
@@ -3541,9 +3522,9 @@ def A57.N2 : NormB (Entity × Entity) :=
     --| 주체: 외국인국제항공운송사업자 (허가받은 외국인 국제항공운송사업자)
     subject := fun w (x, p) => («외국인국제항공운송사업자» w x)
     --| 조건: 휴업기간 (기간 p 는 사업자 x 의 휴업기간)
-    cond := fun w (x, p) => (∃ e : Entity, ((«휴업기간/3» w p x e) ∧ («제1항에따른» w e)))
+    cond := fun w (x, p) => (∃ e : Entity, ((«휴업기간/3» w p x e) ∧ («□에따른» (.ref "L012523.A57.P1") w e)))
     --| 행위: 기간길이 (기간 p 의 길이가 측정값 m)
-    act := fun w (x, p) => (∃ m : Entity, ((«기간길이» w p m) ∧ ¬ (∃ auto34 : Entity, ((«6개월» w auto34) ∧ («초과» w m auto34))))) }
+    act := fun w (x, p) => (∃ m : Entity, ((«기간길이» w p m) ∧ ¬ (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.period { months := 6 })) ∧ («초과» w m auto34))))) }
 
 --| 항공사업법 · L012523.A58 · 규범 N1 (prohibition)
 --| 단서는 국토교통부령에 따른 국토교통부장관 허가를 면제 사유로 둠. 아메리카합중국정부 사용 항공기 제외 부분은 subject 의 정의에 포함
@@ -3553,7 +3534,7 @@ def A58.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 외국항공기 (x 는 외국 국적을 가진 항공기)
     subject := fun w (x, e, k) => («외국항공기» w x)
     --| 조건: 항공안전법제100조항행 (e 는 항공안전법 제100조제1항 각 호의 어느 하나에 해당하는 항행), 군수품, 수송 (사건 e 는 군수품 k 의 수송으로, 행위자는 x)
-    cond := fun w (x, e, k) => ((«항공안전법제100조항행» w e) ∧ Sym.«행위자» w e x ∧ («군수품» w k) ∧ («수송» w e k))
+    cond := fun w (x, e, k) => ((«□항행» (.ref "L012524.A100") w e) ∧ Sym.«행위자» w e x ∧ («군수품» w k) ∧ («수송» w e k))
     --| 행위: -
     act := fun w (x, e, k) => False
     --| 면제: 허가 (e 는 x 가 국토교통부장관으로부터 받는 허가), 국토교통부장관 (x 는 국토교통부장관)
@@ -4037,7 +4018,7 @@ def A69_6.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 위원정원15명이내 (x 는 15명 이내로 구성되는 운영위원회)
-    act := fun w x => («위원정원15명이내» w x) }
+    act := fun w x => («위원정원□» (.bound .le (.count 15 "명")) w x) }
 
 --| 항공사업법 · L012523.A69_6.P2 · 규범 N4 (constitutive)
 def A69_6.N4 : NormB (Entity) :=
@@ -4205,7 +4186,7 @@ def A72.N4 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, f) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 수수료 (x 는 수수료)
-    cond := fun w (x, f) => ((«수수료» w f) ∧ («제1항수수료» w f))
+    cond := fun w (x, f) => ((«수수료» w f) ∧ («□수수료» (.ref "L012523.A72.P1") w f))
     --| 행위: 수수료면제 (c 는 자 x 에게 수수료가 면제됨)
     act := fun w (x, f) => («수수료면제» w f x)
     --| 면제: -
@@ -4257,7 +4238,7 @@ def A73.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 검사질문 (k 는 제2항 또는 제3항에 따른 검사 또는 질문)
     cond := fun w (x, k, c, y) => («검사질문» w k)
     --| 행위: 피검사자 (x 는 피검사자 또는 피질문자), 검사질문계획 (c 는 검사 또는 질문 k 의 일시·사유·내용 등 계획)
-    act := fun w (x, k, c, y) => (∀ y : Entity, ((«피검사자» w y) → (∃ e c : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («검사질문계획» w c k) ∧ («기한7일전» w e k)))))
+    act := fun w (x, k, c, y) => (∀ y : Entity, ((«피검사자» w y) → (∃ e c : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («검사질문계획» w c k) ∧ («기한□전» (.period { days := 7 }) w e k)))))
     --| 면제: 긴급한경우 (긴급한 경우), 목적달성불가 (사전에 알리면 증거인멸 등으로 검사 또는 질문의 목적을 달성할 수 없다고 인정하는 경우)
     exempt := fun w (x, k, c, y) => (∃ b : Entity, ((OT.evaluative "긴급한 경우" "L012523.A73.P4" w b) ∨ (∃ b : Entity, (OT.evaluative "사전에 알리면 증거인멸 등으로 검사 또는 질문의 목적을 달성할 수 없다고 인정하는 경우" "L012523.A73.P4" w b)))) }
 
@@ -4446,7 +4427,8 @@ def A77 : SanctionB :=
     --| 부과 요건: 부정교부 (x 는 제65조에 따른 보조금·융자금을 거짓이나 그 밖의 부정한 방법으로 교부받은 자이다)
     trigger := fun w x => («부정교부» w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 항공사업법 · L012523.A79.P2.I1 · 과태료 (필수, 법원)
 def A79.P2.I1 : SanctionB :=
@@ -4456,7 +4438,8 @@ def A79.P2.I1 : SanctionB :=
     --| 부과 요건: 운항제한위반 (x 가 제54조제1항 후단의 운항 횟수·기종 제한을 위반했다)
     trigger := fun w x => (∃ k : Entity, («운항제한위반» w x k))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000)))] }
 
 --| 항공사업법 · L012523.A79.P3 · 과태료 (필수, 법원)
 def A79.P3 : SanctionB :=
@@ -4476,7 +4459,8 @@ def A81 : SanctionB :=
     --| 부과 요건: 검사거부 (x 는 제73조제2항 또는 제3항에 따른 검사 또는 출입을 거부·방해하거나 기피한 자)
     trigger := fun w x => («검사거부» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 항공사업법 · L012523.A82 · 벌금 (필수, 법원)
 def A82.P1 : SanctionB :=
@@ -4499,7 +4483,7 @@ def A12.P4 : Deeming :=
 def A43.P8.«치환» : Deeming :=
   { src := "L012523.A43.P8"
     --| 간주 대상: -
-    who := fun w x => (∃ b : Entity, ((«제41조제1항의» w b) ∧ (∃ auto41 : Entity, ((«10억원» w auto41) ∧ («금액» w b auto41)))))
+    who := fun w x => (∃ b : Entity, ((«□의» (.ref "L012523.A41.P1") w b) ∧ (∃ auto41 : Entity, ((Quantity.denotes w auto41 (.money 1000000000)) ∧ («금액» w b auto41)))))
     scopeUids := ["L012523.A41.P1"] }
 
 --| 항공사업법 · L012523.A57.P3 · 간주 «폐업»

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001371
 open Lawlean Lawlean.Sym
 
-opaque «10년» : World → Entity → Prop
 opaque «계상/1» : World → Entity → Prop
 opaque «공개/1» : World → Entity → Prop
 opaque «기간값» : World → Entity → Entity → Prop
@@ -33,6 +32,9 @@ opaque «처벌» : World → Entity → Prop
 opaque «첨부» : World → Entity → Prop
 opaque «회계검사/1» : World → Entity → Prop
 opaque «휴대/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «재적위원□찬성» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -210,8 +212,6 @@ opaque «직무집행거부» : World → Entity → Entity → Prop
 
 opaque «공익목적신고» : World → Entity → Entity → Prop
 
-opaque «국가정보원직원법17조적용» : World → Entity → Prop
-
 opaque «수사기관신고» : World → Entity → Entity → Prop
 
 opaque «정보위보고» : World → Entity → Entity → Prop
@@ -271,8 +271,6 @@ opaque «국가안전중대상황» : World → Entity → Prop
 opaque «발생» : World → Entity → Entity → Prop
 
 opaque «정보위원회» : World → Entity → Prop
-
-opaque «재적위원3분의2찬성» : World → Entity → Prop
 
 opaque «특정사안» : World → Entity → Prop
 
@@ -386,7 +384,7 @@ def «정치활동관여행위» : World → Entity → Entity → Prop :=
 
 --| 국가정보원법 · L001371.A24 · 정의 «특례공소시효»
 def «특례공소시효» : World → Entity → Entity → Prop :=
-  fun w x t => ((«공소시효» w x) ∧ («기간» w t) ∧ (∃ auto1 : Entity, ((«10년» w auto1) ∧ («기간값» w t auto1))))
+  fun w x t => ((«공소시효» w x) ∧ («기간» w t) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 10 })) ∧ («기간값» w t auto1))))
 
 --| 국가정보원법 · L001371.A1 · 규범 N1 (declaration)
 --| 목적 선언 조문으로, 규범적 행위를 담지 않는 선언적 규정
@@ -769,7 +767,7 @@ def A11.N5 : NormB (Entity × Entity) :=
     --| 조건: 공익목적신고 (직원 x 가 오로지 공익 목적으로 집행지시 사실을 수사기관에 신고함), 수사기관신고 (직원 x 가 사건 e 를 수사기관에 신고함)
     cond := fun w (x, e) => ((«공익목적신고» w e x) ∧ («수사기관신고» w e x))
     --| 행위: 국가정보원직원법17조적용 (국가정보원직원법 제17조의 적용 (배제 대상))
-    act := fun w (x, e) => ¬ («국가정보원직원법17조적용» w x) }
+    act := fun w (x, e) => ¬ («□적용» (.ref "L001351.A17") w x) }
 
 --| 국가정보원법 · L001371.A11.P5 · 규범 N6 (obligation)
 def A11.N6 : NormB (Entity × Entity × Entity × Entity) :=
@@ -839,7 +837,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 원장 (x 는 국가정보원의 원장)
     subject := fun w (x, g, e) => («원장» w x)
     --| 조건: 정보위원회 (x 는 국회 정보위원회), 재적위원3분의2찬성 (x 요구는 정보위원회 재적위원 3분의 2 이상의 찬성으로 이루어짐), 보고요구 (사건 e 로 개체 x 에 대한 보고 요구)
-    cond := fun w (x, g, e) => ((«정보위원회» w g) ∧ («재적위원3분의2찬성» w g) ∧ («보고요구» w e g))
+    cond := fun w (x, g, e) => ((«정보위원회» w g) ∧ («재적위원□찬성» (.ratio (mkRat 2 3)) w g) ∧ («보고요구» w e g))
     --| 행위: 보고 (사건 e: 행위자가 대상을 상대방에게 분기별로 보고함), 보고상황 (x 는 해당 내용 보고 대상 내용 y), 지체없이 (지체 없이)
     act := fun w (x, g, e) => (∃ y : Entity, (∃ e2 c : Entity, ((«보고/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 g ∧ Sym.«내용» w e2 c ∧ («보고상황» w c y) ∧ (Sym.timely "지체 없이" "L001371.A11.P5" w e e2)))) }
 
@@ -1065,7 +1063,8 @@ def A21.P1 : SanctionB :=
     --| 부과 요건: 정치관여행위 (e 는 제11조가 금지하는 정당·정치단체 가입 또는 정치활동 관여 행위)
     trigger := fun w x => (∃ e : Entity, ((«정치관여행위» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 국가정보원법 · L001371 · 형벌 (필수, 법원)
 def A22.P1 : SanctionB :=
@@ -1085,7 +1084,8 @@ def A23.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A14.N1 w (x, i, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 국가정보원법 · L001371.A23.P2 · 형벌 (필수, 법원)
 def A23.P2 : SanctionB :=
@@ -1095,6 +1095,7 @@ def A23.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A14.N1 w (x, i, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 end Lawlean.Sym.L001371

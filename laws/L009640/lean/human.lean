@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009640
 open Lawlean Lawlean.Sym
 
-opaque «1명» : World → Entity → Prop
-opaque «2개월이내» : World → Entity → Prop
 opaque «가입요청거부/1» : World → Entity → Prop
 opaque «가족/1» : World → Entity → Prop
 opaque «간사/1» : World → Entity → Prop
@@ -281,10 +279,6 @@ opaque «정기훈련/1» : World → Entity → Prop
 opaque «정보요청/1» : World → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
 opaque «정비계획수립/1» : World → Entity → Prop
-opaque «제1항부터제10항까지» : World → Entity → Prop
-opaque «제1항제2호» : World → Entity → Prop
-opaque «제3항» : World → Entity → Prop
-opaque «제4항» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -381,6 +375,12 @@ opaque «활용/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «효율수행필요» : World → Entity → Prop
 opaque «효율적통합관제» : World → Entity → Prop
 opaque «훈련과정» : World → Entity → Prop
+
+opaque «□과태료» : Quantity.Value → World → Entity → Prop
+opaque «□부터□까지» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□점검수행» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Prop
+opaque «재적위원□소집요청» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국토보존» : World → Entity → Prop
 
@@ -587,8 +587,6 @@ opaque «중앙민관협력위원회회의» : World → Entity → Prop
 opaque «공동위원장» : World → Entity → Prop
 
 opaque «대규모재난발생민관협력필요» : World → Entity → Prop
-
-opaque «재적위원4분의1이상소집요청» : World → Entity → Entity → Prop
 
 opaque «재난긴급대응단» : World → Entity → Prop
 
@@ -1013,8 +1011,6 @@ opaque «사법경찰관» : World → Entity → Prop
 opaque «사법경찰관리» : World → Entity → Prop
 
 opaque «긴급안전점검» : World → Entity → Prop
-
-opaque «제30조점검수행» : World → Entity → Prop
 
 opaque «재난범죄» : World → Entity → Prop
 
@@ -1931,8 +1927,6 @@ opaque «추진활동» : World → Entity → Prop
 
 opaque «날» : World → Entity → Prop
 
-opaque «매년4월16일» : World → Entity → Prop
-
 opaque «안전의식수준향상» : World → Entity → Prop
 
 opaque «행사등» : World → Entity → Prop
@@ -2627,10 +2621,6 @@ opaque «부과자» : World → Entity → Prop
 
 opaque «과태료부과» : World → Entity → Prop
 
-opaque «제1항과태료» : World → Entity → Prop
-
-opaque «제2항과태료» : World → Entity → Prop
-
 opaque «허가인가등록신고업무처리» : World → Entity → Prop
 
 --| 재난 및 안전관리 기본법 · L009640.A14_2.P3 · 정의 «지원실시기관»
@@ -2687,7 +2677,7 @@ def «복구비등» : World → Entity → Prop :=
 
 --| 재난 및 안전관리 기본법 · L009640 · 정의 «국민안전의날»
 def «국민안전의날» : World → Entity → Prop :=
-  fun w x => ((«날» w x) ∧ («매년4월16일» w x))
+  fun w x => ((«날» w x) ∧ («매년□» (.dayOfYear 4 16) w x))
 
 --| 재난 및 안전관리 기본법 · L009640.A66_10.P1 · 정의 «안전지수»
 def «안전지수» : World → Entity → Prop :=
@@ -3081,7 +3071,7 @@ def A9.N17 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 간사 (x 는 중앙위원회 y 의 간사)
-    act := fun w (x, y) => ((«간사» w y x) ∧ («1명» w y)) }
+    act := fun w (x, y) => ((«간사» w y x) ∧ (Quantity.denotes w y (.count 1 "명"))) }
 
 --| 재난 및 안전관리 기본법 · L009640.A9.P4 · 규범 N18 (constitutive)
 def A9.N18 : NormB (Entity × Entity) :=
@@ -3421,7 +3411,7 @@ def A10_4.N5 : NormB (Entity × Entity) :=
     --| 조건: 예산확정 (지방자치단체 x 의 예산 k 가 확정되다)
     cond := fun w (x, k) => («예산확정» w x k)
     --| 행위: 제출 (사건 e 가 훈련결과를 제출하는 행위), 행정안전부장관 (x 는 행정안전부장관), 예산현황 (x 는 재난 및 안전관리 사업의 예산 현황), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, k) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto19 : Entity, ((«행정안전부장관» w auto19) ∧ Sym.«상대방» w e auto19)) ∧ (∃ auto20 : Entity, ((«예산현황» w auto20) ∧ Sym.«내용» w e auto20)) ∧ (∃ auto21 : Entity, ((«2개월이내» w auto21) ∧ («기한» w e auto21))))) }
+    act := fun w (x, k) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto19 : Entity, ((«행정안전부장관» w auto19) ∧ Sym.«상대방» w e auto19)) ∧ (∃ auto20 : Entity, ((«예산현황» w auto20) ∧ Sym.«내용» w e auto20)) ∧ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.bound .le (.period { months := 2 }))) ∧ («기한» w e auto21))))) }
 
 --| 재난 및 안전관리 기본법 · L009640.A10_4.P3 · 규범 N6 (obligation)
 --| 제외 대상 행정시장 포함 여부는 참조 법령 정의 의존
@@ -3444,7 +3434,7 @@ def A10_4.N7 : NormB (Entity × Entity) :=
     --| 조건: 결산승인 (지방자치단체 x 의 결산 k 가 승인되다)
     cond := fun w (x, k) => («결산승인» w x k)
     --| 행위: 제출 (사건 e 가 훈련결과를 제출하는 행위), 행정안전부장관 (x 는 행정안전부장관), 결산현황 (x 는 재난 및 안전관리 사업의 결산 현황), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, k) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto23 : Entity, ((«행정안전부장관» w auto23) ∧ Sym.«상대방» w e auto23)) ∧ (∃ auto24 : Entity, ((«결산현황» w auto24) ∧ Sym.«내용» w e auto24)) ∧ (∃ auto25 : Entity, ((«2개월이내» w auto25) ∧ («기한» w e auto25))))) }
+    act := fun w (x, k) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto23 : Entity, ((«행정안전부장관» w auto23) ∧ Sym.«상대방» w e auto23)) ∧ (∃ auto24 : Entity, ((«결산현황» w auto24) ∧ Sym.«내용» w e auto24)) ∧ (∃ auto25 : Entity, ((Quantity.denotes w auto25 (.bound .le (.period { months := 2 }))) ∧ («기한» w e auto25))))) }
 
 --| 재난 및 안전관리 기본법 · L009640.A10_4.P4 · 규범 N8 (obligation)
 def A10_4.N8 : NormB (Entity) :=
@@ -3579,7 +3569,7 @@ def A12_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공동위원장 (x 는 중앙민관협력위원회의 공동위원장)
     subject := fun w (x, e, c) => («공동위원장» w x)
     --| 조건: 중앙민관협력위원회회의 (x 는 중앙민관협력위원회의 회의), 대규모재난발생민관협력필요 (x 는 대규모 재난 발생으로 민관협력 대응이 필요한 상태), 재적위원4분의1이상소집요청 (y 회의 소집을 재적위원 4분의 1 이상이 요청함), 소집필요인정 (회의 소집이 필요하다고 인정하는 경우)
-    cond := fun w (x, e, c) => ((«중앙민관협력위원회회의» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ ((«대규모재난발생민관협력필요» w c) ∨ (∃ y : Entity, («재적위원4분의1이상소집요청» w y c)) ∨ (OT.evaluative "회의 소집이 필요하다고 인정하는 경우" "L009640.A12_3.P2.I3" w x)))
+    cond := fun w (x, e, c) => ((«중앙민관협력위원회회의» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ ((«대규모재난발생민관협력필요» w c) ∨ (∃ y : Entity, («재적위원□소집요청» (.bound .ge (.ratio (mkRat 1 4))) w y c)) ∨ (OT.evaluative "회의 소집이 필요하다고 인정하는 경우" "L009640.A12_3.P2.I3" w x)))
     --| 행위: 소집 (e 는 사건 c 에 대한 회의 소집 행위)
     act := fun w (x, e, c) => («소집» w e c) }
 
@@ -4189,7 +4179,7 @@ def A18.N4 : NormB (Entity × Entity) :=
     --| 주체: 재난안전상황실 (x 는 제18조 제1항의 재난안전상황실)
     subject := fun w (x, i) => («재난안전상황실» w x)
     --| 조건: 재난안전상황실 (x 는 제18조 제1항의 재난안전상황실), 따름 (x 가 사건 e 의 요청에 따른다)
-    cond := fun w (x, i) => (∃ b : Entity, (((«제1항제2호» w b) ∨ («제3항» w b) ∨ («제4항» w b)) ∧ («재난안전상황실» w x) ∧ («따름» w x b)))
+    cond := fun w (x, i) => (∃ b : Entity, (((Quantity.denotes w b (.ref "L009640.A18.P1.I2")) ∨ (Quantity.denotes w b (.ref "L009640.A18.P3")) ∨ (Quantity.denotes w b (.ref "L009640.A18.P4"))) ∧ («재난안전상황실» w x) ∧ («따름» w x b)))
     --| 행위: 협조체제유지 (x 와 y 사이에 유기적 협조체제가 유지됨)
     act := fun w (x, i) => («협조체제유지» w x i) }
 
@@ -5052,7 +5042,7 @@ def A32_2.N1 : NormB (Entity × Entity) :=
   { src := "L009640.A32_2"
     kind := .power
     --| 주체: 제30조점검수행 (x 는 제30조에 따라 긴급안전점검을 하는 공무원)
-    subject := fun w (x, c) => («제30조점검수행» w x)
+    subject := fun w (x, c) => («□점검수행» (.ref "L009640.A30") w x)
     --| 조건: 재난범죄 (c 는 이 법에 규정된 범죄)
     cond := fun w (x, c) => («재난범죄» w c)
     --| 행위: 사법경찰관리직무 (x 가 범죄 c 에 관하여 사법경찰관리의 직무를 수행함)
@@ -6664,7 +6654,7 @@ def A52.N20 : NormB (Entity × Entity) :=
     --| 조건: 해양재난 (x 는 해양에서 발생한 재난)
     cond := fun w (x, y) => («해양재난» w x)
     --| 행위: 준용규정 (x 규정을 y 에 준용한다)
-    act := fun w (x, y) => (∃ auto61 : Entity, ((«제1항부터제10항까지» w auto61) ∧ («준용규정» w x auto61))) }
+    act := fun w (x, y) => (∃ auto61 : Entity, ((«□부터□까지» (.ref "L009640.A52.P1") (.ref "L009640.A52.P10") w auto61) ∧ («준용규정» w x auto61))) }
 
 --| 재난 및 안전관리 기본법 · L009640.A52_2 · 규범 N1 (power)
 --| 상대방 y 는 긴급구조지원기관의 장. 지정·운영 방법은 대통령령 위임. 업무 ①②는 원문에 명시되어 있으나 위임 집합으로 처리
@@ -9255,7 +9245,7 @@ def A82.N4 : NormB (Entity) :=
     --| 주체: 부과자 (x 는 과태료를 부과·징수하는 자)
     subject := fun w x => («부과자» w x)
     --| 조건: 제1항과태료 (x 는 제1항에 따른 과태료), 제2항과태료 (x 는 제2항에 따른 과태료)
-    cond := fun w x => ((«제1항과태료» w x) ∨ («제2항과태료» w x))
+    cond := fun w x => ((«□과태료» (.ref "L009640.A82.P1") w x) ∨ («□과태료» (.ref "L009640.A82.P2") w x))
     --| 행위: -
     act := fun w x => (∃ e : Entity, ((«부과» w e) ∧ Sym.«행위자» w e x)) }
 
@@ -9267,7 +9257,8 @@ def A79.I2 : SanctionB :=
     --| 부과 요건: 긴급안전점검거부 (x 는 긴급안전점검을 정당한 사유 없이 거부·기피·방해한 자)
     trigger := fun w x => («긴급안전점검거부» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 재난 및 안전관리 기본법 · L009640.A79.I4 · 징역 (필수, 법원)
 def A79.I4 : SanctionB :=
@@ -9277,7 +9268,8 @@ def A79.I4 : SanctionB :=
     --| 부과 요건: 위험구역금지위반 (x 는 위험구역 출입 등 금지·제한명령을 정당한 사유 없이 위반한 자)
     trigger := fun w x => («위험구역금지위반» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 재난 및 안전관리 기본법 · L009640.A79.I5 · 징역 (필수, 법원)
 def A79.I5 : SanctionB :=
@@ -9287,7 +9279,8 @@ def A79.I5 : SanctionB :=
     --| 부과 요건: 재난요청불응 (x 는 제74조의3제1항 요청에 정당한 사유 없이 따르지 아니한 자)
     trigger := fun w x => («재난요청불응» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 재난 및 안전관리 기본법 · L009640.A79.I6 · 징역 (필수, 법원)
 def A79.I6 : SanctionB :=
@@ -9297,7 +9290,8 @@ def A79.I6 : SanctionB :=
     --| 부과 요건: 개인위치요청불응 (x 는 제74조의3제2항 요청에 정당한 사유 없이 따르지 아니한 자)
     trigger := fun w x => («개인위치요청불응» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 재난 및 안전관리 기본법 · L009640.A79.I6_2 · 징역 (필수, 법원)
 def A79.I6_2 : SanctionB :=
@@ -9307,7 +9301,8 @@ def A79.I6_2 : SanctionB :=
     --| 부과 요건: 자격증대여알선 (x 는 제75조의3제7항을 위반하여 자격증을 빌려주거나 빌리거나 알선한 자)
     trigger := fun w x => («자격증대여알선» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 재난 및 안전관리 기본법 · L009640.A79.I7 · 징역 (필수, 법원)
 def A79.I7 : SanctionB :=
@@ -9317,7 +9312,8 @@ def A79.I7 : SanctionB :=
     --| 부과 요건: 보험자료부당사용 (x 는 제76조의4제4항을 위반하여 재난안전의무보험 자료를 누설·부당 사용한 자)
     trigger := fun w x => («보험자료부당사용» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 재난 및 안전관리 기본법 · L009640.A80.I1 · 벌금 (필수, 법원)
 def A80.I1 : SanctionB :=
@@ -9327,7 +9323,8 @@ def A80.I1 : SanctionB :=
     --| 부과 요건: 거부방해 (x 가 대상 y 의 일시 사용 또는 장애물 변경·제거를 거부 또는 방해함)
     trigger := fun w x => (∃ y : Entity, («거부방해» w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 재난 및 안전관리 기본법 · L009640.A80.I2 · 벌금 (필수, 법원)
 def A80.I2 : SanctionB :=
@@ -9337,7 +9334,8 @@ def A80.I2 : SanctionB :=
     --| 부과 요건: 재난관리정보누설사용 (x 가 정보 y 를 누설하거나 권한 없이 이용하게 제공하는 등 부당한 목적으로 사용함)
     trigger := fun w x => (∃ y : Entity, («재난관리정보누설사용» w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 재난 및 안전관리 기본법 · L009640.A80.I3 · 벌금 (필수, 법원)
 def A80.I3 : SanctionB :=
@@ -9347,7 +9345,8 @@ def A80.I3 : SanctionB :=
     --| 부과 요건: 요청불응 (x 가 요청 y 에 정당한 사유 없이 따르지 아니함)
     trigger := fun w x => (∃ y : Entity, («요청불응» w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 재난 및 안전관리 기본법 · L009640 · 과태료 (필수, 시ㆍ도지사 또는 시장ㆍ군수ㆍ구청장)
 def A82.P1 : SanctionB :=

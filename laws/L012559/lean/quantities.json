@@ -1,0 +1,88 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_denotes": 1,
+  "typed_generic": 2,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6개월이내",
+   "owner": "A13.N3",
+   "src": "L012559.A13.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "5일이내",
+   "owner": "A14.N5",
+   "src": "L012559.A14.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 5,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제15조결산서",
+   "owner": "A18.N2",
+   "src": "L012559.A18.P2",
+   "status": "typed",
+   "stem": "□결산서",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012559.A15"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "전액10원미만",
+   "owner": "A55.N2",
+   "src": "L012559.A55",
+   "status": "typed",
+   "stem": "전액□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 10
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -21,6 +21,8 @@ opaque «지급/1» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 
+opaque «□추천인중» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «선출재직» : World → Entity → Entity → Prop
@@ -104,8 +106,6 @@ opaque «교통통신사무실지원» : World → Entity → Entity → Prop
 opaque «치료» : World → Entity → Entity → Prop
 
 opaque «전직대통령필요예우» : World → Entity → Entity → Prop
-
-opaque «제1항추천인중» : World → Entity → Entity → Prop
 
 opaque «정부» : World → Entity → Prop
 
@@ -261,7 +261,7 @@ def A6.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, e) => («둘수있는» w x y)
     --| 행위: 임명 (사건 e 에서 x 가 y 를 임명함), 제1항추천인중 (x 는 전직대통령 추천인 중 y 와 관련된 선택 대상)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«임명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («제1항추천인중» w x y))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«임명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («□추천인중» (.ref "L001426.A6.P1") w x y))) }
 
 --| 전직대통령 예우에 관한 법률 · L001426.A6.P2 · 규범 N4 (constitutive)
 --| 고위공무원단에 속하는 별정직공무원

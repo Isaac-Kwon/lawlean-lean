@@ -75,6 +75,15 @@ opaque «해임/1» : World → Entity → Prop
 opaque «협조의뢰/1» : World → Entity → Prop
 opaque «확인수정정지/1» : World → Entity → Prop
 
+opaque «□검사자» : Quantity.Value → World → Entity → Prop
+opaque «□결격» : Quantity.Value → World → Entity → Prop
+opaque «□기관» : Quantity.Value → World → Entity → Prop
+opaque «□사유해임» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□업무처분» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «회계연도개시□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «확립» : World → Entity → Entity → Prop
@@ -132,8 +141,6 @@ opaque «주재» : World → Entity → Entity → Prop
 opaque «총괄» : World → Entity → Entity → Prop
 
 opaque «직무대행» : World → Entity → Entity → Prop
-
-opaque «임기3년이상» : World → Entity → Prop
 
 opaque «한차례연임» : World → Entity → Prop
 
@@ -199,8 +206,6 @@ opaque «임기전해임» : World → Entity → Entity → Prop
 
 opaque «의사반대» : World → Entity → Entity → Prop
 
-opaque «제8조결격» : World → Entity → Prop
-
 opaque «심신장애직무불능» : World → Entity → Prop
 
 opaque «직무상의무위반부적당» : World → Entity → Prop
@@ -208,8 +213,6 @@ opaque «직무상의무위반부적당» : World → Entity → Prop
 opaque «위원행위» : World → Entity → Entity → Prop
 
 opaque «해임선행» : World → Entity → Entity → Prop
-
-opaque «제1항사유해임» : World → Entity → Entity → Prop
 
 opaque «효력유지» : World → Entity → Prop
 
@@ -431,8 +434,6 @@ opaque «의결» : World → Entity → Entity → Prop
 
 opaque «연임» : World → Entity → Prop
 
-opaque «임기3년» : World → Entity → Prop
-
 opaque «결원» : World → Entity → Prop
 
 opaque «기산» : World → Entity → Entity → Prop
@@ -565,8 +566,6 @@ opaque «보고자료요구» : World → Entity → Entity → Prop
 
 opaque «검사권한증표» : World → Entity → Entity → Prop
 
-opaque «제37조검사자» : World → Entity → Prop
-
 opaque «관계인» : World → Entity → Prop
 
 opaque «증표제시» : World → Entity → Prop
@@ -600,8 +599,6 @@ opaque «임면권자» : World → Entity → Prop
 opaque «영업» : World → Entity → Entity → Prop
 
 opaque «명령» : World → Entity → Prop
-
-opaque «제38조기관» : World → Entity → Prop
 
 opaque «위법영업» : World → Entity → Entity → Prop
 
@@ -716,8 +713,6 @@ opaque «위법처분» : World → Entity → Prop
 opaque «매우부당처분» : World → Entity → Prop
 
 opaque «금감원처분» : World → Entity → Prop
-
-opaque «제19조업무처분» : World → Entity → Prop
 
 opaque «집행정지» : World → Entity → Entity → Prop
 
@@ -959,7 +954,7 @@ def A6.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년이상 (x 의 임기는 3년으로 한다)
-    act := fun w x => («임기3년이상» w x) }
+    act := fun w x => («임기□» (.bound .ge (.period { years := 3 })) w x) }
 
 --| 금융위원회의 설치 등에 관한 법률 · L000552.A6.P1 · 규범 N2 (permission)
 --| 한 차례에 한정된 연임 허용
@@ -1035,7 +1030,7 @@ def A10.N1 : NormB (Entity × Entity) :=
     --| 행위: -
     act := fun w (x, e) => False
     --| 면제: 제8조결격 (x 는 제8조 각 호의 결격사유에 해당한다), 심신장애직무불능 (x 는 심신의 장애로 직무를 수행할 수 없게 되었다), 직무상의무위반부적당 (x 는 이 법에 따른 직무상 의무를 위반하여 금융위원회 위원으로서의 직무 수행이 부적당하게 되었다), 의사반대 (사건 e 는 위원 x 의 의사에 반하는 사건이다)
-    exempt := fun w (x, e) => ((«제8조결격» w x) ∨ («심신장애직무불능» w x) ∨ («직무상의무위반부적당» w x) ∨ (∃ r : Entity, («의사반대» w r x))) }
+    exempt := fun w (x, e) => ((«□결격» (.ref "L000552.A8") w x) ∨ («심신장애직무불능» w x) ∨ («직무상의무위반부적당» w x) ∨ (∃ r : Entity, («의사반대» w r x))) }
 
 --| 금융위원회의 설치 등에 관한 법률 · L000552.A10.P2 · 규범 N2 (constitutive)
 --| '그 효력을 잃지 아니한다'를 효력 유지로 옮김
@@ -1045,7 +1040,7 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 임명직위원 (x 는 임명직 위원)
     subject := fun w (x, a, e) => («임명직위원» w x)
     --| 조건: 위원행위 (행위 a 는 개체 x 가 위원으로서 한 행위이다), 해임선행 (사건 a 가 사건 e (해임) 보다 먼저 일어났다), 제1항사유해임 (사건 e 는 위원 x 가 제10조제1항의 사유로 해임되는 사건이다)
-    cond := fun w (x, a, e) => ((«위원행위» w a x) ∧ («해임선행» w a e) ∧ («제1항사유해임» w e x))
+    cond := fun w (x, a, e) => ((«위원행위» w a x) ∧ («해임선행» w a e) ∧ («□사유해임» (.ref "L000552.A10.P1") w e x))
     --| 행위: 효력유지 (행위 a 의 효력이 잃어지지 않고 유지된다)
     act := fun w (x, a, e) => («효력유지» w a) }
 
@@ -1688,7 +1683,7 @@ def A29.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년 (x 의 임기는 3년이다)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 금융위원회의 설치 등에 관한 법률 · L000552.A29.P5 · 규범 N7 (permission)
 def A29.N7 : NormB (Entity) :=
@@ -2017,7 +2012,7 @@ def A40.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L000552.A40.P2"
     kind := .obligation
     --| 주체: 제37조검사자 (x 는 제37조제1호에 따라 검사를 하는 자)
-    subject := fun w (x, c, y) => («제37조검사자» w x)
+    subject := fun w (x, c, y) => («□검사자» (.ref "L000552.A37") w x)
     --| 조건: 검사권한증표 (c 는 검사를 하는 자 x 의 권한을 표시하는 증표)
     cond := fun w (x, c, y) => («검사권한증표» w c x)
     --| 행위: 증표제시 (사건 e 는 증표를 관계인에게 내보이는 행위), 관계인 (x 는 검사 과정의 관계인)
@@ -2068,7 +2063,7 @@ def A43.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 원장 (x 는 금융감독원장)
     subject := fun w (x, e, y, c, i) => («원장» w x)
     --| 조건: 제38조기관 (x 는 금융감독원의 검사 대상 기관(제38조 각 호)이다), 계속위반 (x 는 이 법 또는 이 법에 따른 규정·명령·지시를 계속 위반한다 (y 는 그 위반 대상)), 위법영업 (x 는 개체 y 에 대해 위법 또는 불건전한 방법으로 영업한다)
-    cond := fun w (x, e, y, c, i) => ((«제38조기관» w y) ∧ («계속위반» w y i) ∧ («위법영업» w y i))
+    cond := fun w (x, e, y, c, i) => ((«□기관» (.ref "L000552.A38") w y) ∧ («계속위반» w y i) ∧ («위법영업» w y i))
     --| 행위: 건의 (x 가 사건 e 에서 기관 y 에 대해 조치 c 를 명할 것을 금융위원회에 건의한다), 중지조치 (c 는 해당 기관의 위법행위 또는 비행의 중지를 명하는 조치다), 업무정지조치 (c 는 기관 y 의 업무 전부 또는 일부를 6개월 범위에서 정지하는 조치다), 정지기간제한 (c 의 정지 기간은 6개월 범위 안이다)
     act := fun w (x, e, y, c, i) => (∃ e : Entity, ((«건의/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ ((«중지조치» w c) ∨ ((«업무정지조치» w c y) ∧ («정지기간제한» w c))))) }
 
@@ -2104,7 +2099,7 @@ def A45.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 예산서 (x 는 예산서)
     cond := fun w (x, y, e, a) => ((«예산서» w y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)
     --| 행위: 금융위원회 (x 는 금융위원회), 회계연도개시90일전 (사건 e 가 회계연도 개시 90일 전까지 이루어짐 (대상 a))
-    act := fun w (x, y, e, a) => (∃ z : Entity, ((«금융위원회» w z) ∧ Sym.«상대방» w e z ∧ (Sym.evaluative2 "회계연도 개시 90일 전까지" "L000552.A45.P2" w e a))) }
+    act := fun w (x, y, e, a) => (∃ z : Entity, ((«금융위원회» w z) ∧ Sym.«상대방» w e z ∧ («회계연도개시□전» (.period { days := 90 }) w e a))) }
 
 --| 금융위원회의 설치 등에 관한 법률 · L000552.A45.P3 · 규범 N3 (obligation)
 def A45.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2115,7 +2110,7 @@ def A45.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 결산서 (x 는 외부 감사를 받은 해당 연도의 결산서)
     cond := fun w (x, y, e, a) => ((«결산서» w y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)
     --| 행위: 금융위원회 (x 는 금융위원회), 회계연도종료후2개월이내 (사건 e 가 회계연도 종료 후 2개월 이내에 이루어짐 (대상 a))
-    act := fun w (x, y, e, a) => (∃ z : Entity, ((«금융위원회» w z) ∧ Sym.«상대방» w e z ∧ (Sym.evaluative2 "회계연도 종료 후 2개월 이내에" "L000552.A45.P3" w e a))) }
+    act := fun w (x, y, e, a) => (∃ z : Entity, ((«금융위원회» w z) ∧ Sym.«상대방» w e z ∧ («회계연도종료후□» (.bound .le (.period { months := 2 })) w e a))) }
 
 --| 금융위원회의 설치 등에 관한 법률 · L000552.A45.P4 · 규범 N4 (obligation)
 --| 제1항의 승인 대상을 가리키는 암묵 결속
@@ -2269,7 +2264,7 @@ def A61.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 증권선물위원회 (x 는 금융위원회에 둔 증권선물위원회)
     subject := fun w (x, p, e) => («증권선물위원회» w x)
     --| 조건: 제19조업무처분 (처분 p 가 제19조 각 호의 업무에 관한 처분이다), 위법처분 (처분 p 가 위법하다), 매우부당처분 (처분 p 가 매우 부당하다)
-    cond := fun w (x, p, e) => ((«제19조업무처분» w p) ∧ ((«위법처분» w p) ∨ («매우부당처분» w p)))
+    cond := fun w (x, p, e) => ((«□업무처분» (.ref "L000552.A19") w p) ∧ ((«위법처분» w p) ∨ («매우부당처분» w p)))
     --| 행위: 일부취소 (사건 e 가 처분 p 의 전부 또는 일부를 취소하는 행위이다)
     act := fun w (x, p, e) => ((«일부취소» w e p) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p)
     --| 대체 이행: 집행정지 (사건 e 가 처분 p 의 집행을 정지시키는 행위이다)
@@ -2503,7 +2498,8 @@ def A68 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A68.N1 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 금융위원회의 설치 등에 관한 법률 · L000552 · 과태료 (필수, 금융위원회)
 def A68_2.P1 : SanctionB :=

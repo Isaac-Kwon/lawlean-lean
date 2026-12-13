@@ -1801,7 +1801,8 @@ def A32.I1 : SanctionB :=
     --| 부과 요건: 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐)), 부정한방법 (사건 e 가 거짓이나 그 밖의 부정한 방법으로 이루어짐), 지정받음 (x 가 개체 i 에 대해 제21조에 따른 지정을 받음)
     trigger := fun w x => (∃ i : Entity, (∃ e : Entity, ((«행위» w e) ∧ Sym.«행위자» w e x ∧ (Sym.evaluative2 "거짓이나 그 밖의 부정한 방법" "L012317.A32.I1" w e i) ∧ («지정받음» w x i))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 지역농산물 이용촉진 등 농산물 직거래 활성화에 관한 법률 · L012317.A32.I2 · 징역 (필수, 법원)
 def A32.I2 : SanctionB :=
@@ -1811,7 +1812,8 @@ def A32.I2 : SanctionB :=
     --| 부과 요건: 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐)), 지정표시 (x 는 지정표시), 지정오인표시 (사건 e 에서 x 가 지정된 것으로 잘못 인식할 우려가 있는 표시 c 를 함), 지정받음 (x 가 개체 i 에 대해 제21조에 따른 지정을 받음)
     trigger := fun w x => (∃ e c : Entity, ((«행위» w e) ∧ Sym.«행위자» w e x ∧ («지정표시» w c) ∧ («지정오인표시» w e c) ∧ ¬ («지정받음» w x c)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 지역농산물 이용촉진 등 농산물 직거래 활성화에 관한 법률 · L012317.A34.P2.I1 · 과태료 (필수, 농림축산식품부장관)
 def A34.P2.I1 : SanctionB :=
@@ -1821,7 +1823,8 @@ def A34.P2.I1 : SanctionB :=
     --| 부과 요건: 조사요구거부 (x 가 제26조제1항에 따른 조사 또는 자료 제출 요구를 정당한 사유 없이 거부ㆍ방해하거나 기피함)
     trigger := fun w x => («조사요구거부» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 지역농산물 이용촉진 등 농산물 직거래 활성화에 관한 법률 · L012317.A34.P2.I2 · 과태료 (필수, 농림축산식품부장관)
 def A34.P2.I2 : SanctionB :=
@@ -1831,7 +1834,8 @@ def A34.P2.I2 : SanctionB :=
     --| 부과 요건: 서류보관의무위반 (x 가 제27조제1항에 따른 서류 보관 의무를 위반함)
     trigger := fun w x => («서류보관의무위반» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 지역농산물 이용촉진 등 농산물 직거래 활성화에 관한 법률 · L012317.A31 · 간주 «공무원»
 def A31 : Deeming :=

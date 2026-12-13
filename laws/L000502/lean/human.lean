@@ -42,6 +42,8 @@ opaque «환수/1» : World → Entity → Prop
 opaque «회계연도결산» : World → Entity → Entity → Prop
 opaque «회계연도별» : World → Entity → Entity → Prop
 
+opaque «다음회계연도□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «형» : World → Entity → Prop
 
 opaque «재산형성» : World → Entity → Prop
@@ -619,7 +621,7 @@ def A12.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 기금 (x 는 기금)
     cond := fun w (x, c, e, g) => ((«기금» w g) ∧ («회계연도결산» w x g))
     --| 행위: 결산보고서작성 (사건 e 에서 x 가 회계연도 결산보고서 c 를 작성한다), 심의 (사건 e 에서 국무회의가 결산보고서 c 를 심의한다), 승인 (사건 e 에서 대통령이 결산보고서 c 를 승인한다), 다음회계연도3월31일까지 (사건 a 에서 e 가 다음 회계연도 3월 31일 이내에 이루어진다)
-    act := fun w (x, c, e, g) => (∃ e2 e3 : Entity, (∃ e : Entity, ((«결산보고서작성» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e g ∧ («심의» w e2 c) ∧ («승인» w e3 c) ∧ (Sym.timely "다음 회계연도 3월 31일까지" "L000502.A12.P1" w e3 e)))) }
+    act := fun w (x, c, e, g) => (∃ e2 e3 : Entity, (∃ e : Entity, ((«결산보고서작성» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e g ∧ («심의» w e2 c) ∧ («승인» w e3 c) ∧ («다음회계연도□» (.bound .le (.dayOfYear 3 31)) w e3 e)))) }
 
 --| 농어가목돈마련저축에 관한 법률 · L000502.A12.P2 · 규범 N2 (declaration)
 def A12.N2 : NormB (Entity) :=

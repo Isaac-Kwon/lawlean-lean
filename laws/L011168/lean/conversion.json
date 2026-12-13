@@ -1,8 +1,8 @@
 {
  "entries": [
   {
-   "ident": "T30ilinae",
-   "term": "<<30일이내>>"
+   "ident": "QDaesangsamangja",
+   "term": "<<□대상사망자>>"
   },
   {
    "ident": "Gajok",
@@ -269,8 +269,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan30iliha",
-   "term": "<<기간30일이하>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigangyesangyujeong",
@@ -609,6 +609,10 @@
    "term": "<<사망>>"
   },
   {
+   "ident": "SamangQGyeonggwa",
+   "term": "<<사망□경과>>"
+  },
+  {
    "ident": "Samangdangsisaenggyegongdong",
    "term": "<<사망당시생계공동>>"
   },
@@ -621,16 +625,12 @@
    "term": "<<사망신고의무자>>"
   },
   {
-   "ident": "Samangilrobuteo3nyeongyeonggwa",
-   "term": "<<사망일로부터3년경과>>"
+   "ident": "SamangilrobuteoQGyeonggwa",
+   "term": "<<사망일로부터□경과>>"
   },
   {
-   "ident": "Samangilrobuteo3nyeongyeonggwa1",
-   "term": "<<사망일로부터3년경과/1>>"
-  },
-  {
-   "ident": "Samanghu3nyeongyeonggwa",
-   "term": "<<사망후3년경과>>"
+   "ident": "SamanghuQGyeonggwa",
+   "term": "<<사망후□경과>>"
   },
   {
    "ident": "Saeopjang",
@@ -657,8 +657,8 @@
    "term": "<<상대방>>"
   },
   {
-   "ident": "Sangsigeunroja20myeongmiman",
-   "term": "<<상시근로자20명미만>>"
+   "ident": "SangsigeunrojaQ",
+   "term": "<<상시근로자□>>"
   },
   {
    "ident": "Sangsigeunrojasusanjeong",
@@ -705,8 +705,8 @@
    "term": "<<석면노출피해비용>>"
   },
   {
-   "ident": "Seokmyeonryangnugye1mantonisang",
-   "term": "<<석면량누계1만톤이상>>"
+   "ident": "SeokmyeonryangnugyeQ",
+   "term": "<<석면량누계□>>"
   },
   {
    "ident": "Seokmyeonjilbyeong",
@@ -1413,14 +1413,6 @@
    "term": "<<정부출연금액>>"
   },
   {
-   "ident": "Je12jodaesangsamangja",
-   "term": "<<제12조대상사망자>>"
-  },
-  {
-   "ident": "Je12jodaesangsamangja1",
-   "term": "<<제12조대상사망자/1>>"
-  },
-  {
    "ident": "Je1hohaedang",
    "term": "<<제1호해당>>"
   },
@@ -1591,6 +1583,10 @@
   {
    "ident": "Jijeongchwisoyejeong",
    "term": "<<지정취소예정>>"
+  },
+  {
+   "ident": "JicheeopiQ",
+   "term": "<<지체없이□>>"
   },
   {
    "ident": "Jikgwon",

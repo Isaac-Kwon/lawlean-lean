@@ -964,7 +964,8 @@ def A26 : SanctionB :=
     subject := fun w x => (∀ x : Entity, ((Mingungisulhyeopryeoksaeopchamyeoja w x) → True))
     trigger := fun w x => (∃ x e : Entity, ((Mingungisulhyeopryeoksaeopchamyeoja w x) ∧ (Wiban w e x)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A25_2.P1 : Deeming :=
   { src := "L000759.A25_2"

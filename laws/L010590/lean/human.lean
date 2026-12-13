@@ -30,13 +30,15 @@ opaque «유인» : World → Entity → Entity → Prop
 opaque «이» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «적용/1» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
 opaque «지휘관등» : World → Entity → Prop
 opaque «집단살해죄등을범하다» : World → Entity → Entity → Prop
 opaque «처벌/1» : World → Entity → Prop
 opaque «처벌한다» : World → Entity → Prop
 opaque «체포/2» : World → Entity → Entity → Prop
 opaque «형법제155조제4항» : World → Entity → Prop
+
+opaque «□각호행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
 
 opaque «관할» : World → Entity → Entity → Prop
 
@@ -101,10 +103,6 @@ opaque «명백불법» : World → Entity → Prop
 opaque «집단살해죄등범행» : World → Entity → Entity → Prop
 
 opaque «처벌» : World → Entity → Entity → Prop
-
-opaque «제8조죄» : World → Entity → Prop
-
-opaque «제9조죄» : World → Entity → Prop
 
 opaque «범행유도명령» : World → Entity → Entity → Prop
 
@@ -255,10 +253,6 @@ opaque «적국국민권리소송행위폐지정지» : World → Entity → Ent
 
 opaque «적국국민» : World → Entity → Prop
 
-opaque «무기또는유기징역3년이상» : World → Entity → Prop
-
-opaque «유기징역3년이상» : World → Entity → Prop
-
 opaque «미수범처벌» : World → Entity → Prop
 
 opaque «건물» : World → Entity → Prop
@@ -299,8 +293,6 @@ opaque «살해협박지시» : World → Entity → Entity → Entity → Prop
 
 opaque «배신살상» : World → Entity → Entity → Entity → Prop
 
-opaque «제13조제1항각호행위» : World → Entity → Entity → Prop
-
 opaque «사망상해에이르게함» : World → Entity → Entity → Entity → Prop
 
 opaque «중대한상해» : World → Entity → Prop
@@ -314,8 +306,6 @@ opaque «무기사용» : World → Entity → Entity → Prop
 opaque «금지무기» : World → Entity → Prop
 
 opaque «생명신체재산침해» : World → Entity → Entity → Prop
-
-opaque «제14조1항죄» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
 
@@ -763,7 +753,7 @@ def A16.N2 : NormB (Unit) :=
     --| 조건: -
     cond := fun w () => True
     --| 행위: -
-    act := fun w () => (∃ auto1 : Entity, ((«제1항» w auto1) ∧ (∃ auto2 : Entity, ((«대한민국내절차» w auto2) ∧ («적용» w auto1 auto2))))) }
+    act := fun w () => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.ref "L010590.A16.P1")) ∧ (∃ auto2 : Entity, ((«대한민국내절차» w auto2) ∧ («적용» w auto1 auto2))))) }
 
 --| 국제형사재판소 관할 범죄의 처벌 등에 관한 법률 · L010590.A16.P3 · 규범 N3 (declaration)
 --| 각 해당 규정에서 정한 형으로 처벌
@@ -887,7 +877,8 @@ def A10.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A10.N1 w (x, y, e)))
     capOk := fun w x m => ((«사형» w x) → m ≤ 0) ∧ ((«징역» w x) → m ≤ 7)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 7 })))] }
 
 --| 국제형사재판소 관할 범죄의 처벌 등에 관한 법률 · L010590.A10.P2 · 형벌 (필수, 법원)
 def A10.P2 : SanctionB :=
@@ -917,7 +908,8 @@ def A10.P4 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A10.N4 w (x, y, e)))
     capOk := fun w x m => ((«징역» w x) → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 })))] }
 
 --| 국제형사재판소 관할 범죄의 처벌 등에 관한 법률 · L010590.A10.P5 · 형벌 (필수, 법원)
 def A10.P5 : SanctionB :=
@@ -937,7 +929,8 @@ def A10.P6 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A10.N6 w (x, y, e)))
     capOk := fun w x m => ((«사형» w x) → m ≤ 0) ∧ ((«징역» w x) → m ≤ 7)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 7 })))] }
 
 --| 국제형사재판소 관할 범죄의 처벌 등에 관한 법률 · L010590 · 형벌 (필수, 법원)
 def A11.P1 : SanctionB :=
@@ -995,7 +988,7 @@ def A13.P1 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 부과 요건: 제13조제1항각호행위 (x 가 i 번 호에 해당하는 행위를 함 (국제적 또는 비국제적 무력충돌과 관련하여))
-    trigger := fun w x => (∃ i : Entity, («제13조제1항각호행위» w x i))
+    trigger := fun w x => (∃ i : Entity, («□각호행위» (.ref "L010590.A13.P1") w x i))
     capOk := fun w x m => True
     violates := [] }
 
@@ -1045,7 +1038,7 @@ def A14.P2 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 부과 요건: 제14조1항죄 (x 는 제14조 제1항의 죄), 생명신체재산침해 (e 는 x 가 y 의 생명·신체 또는 재산을 침해하는 행위)
-    trigger := fun w x => (∃ e y : Entity, ((«제14조1항죄» w x) ∧ («생명신체재산침해/3» w e x y)))
+    trigger := fun w x => (∃ e y : Entity, ((«□죄» (.ref "L010590.A14.P1") w x) ∧ («생명신체재산침해/3» w e x y)))
     capOk := fun w x m => True
     violates := [] }
 

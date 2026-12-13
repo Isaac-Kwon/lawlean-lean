@@ -5,104 +5,8 @@
    "term": "<<1000만>>"
   },
   {
-   "ident": "T10nyeon",
-   "term": "<<10년>>"
-  },
-  {
-   "ident": "T10nyeonisangjingyeokgeumgo",
-   "term": "<<10년이상징역금고>>"
-  },
-  {
-   "ident": "T10nyeoniha",
-   "term": "<<10년이하>>"
-  },
-  {
-   "ident": "T14semiman",
-   "term": "<<14세미만>>"
-  },
-  {
-   "ident": "T1500manwon",
-   "term": "<<1500만원>>"
-  },
-  {
-   "ident": "T19seisang",
-   "term": "<<19세이상>>"
-  },
-  {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
-  },
-  {
-   "ident": "T1nyeonisang",
-   "term": "<<1년이상>>"
-  },
-  {
-   "ident": "T1nyeonisangyugijingyeok",
-   "term": "<<1년이상유기징역>>"
-  },
-  {
-   "ident": "T1cheonmanwon",
-   "term": "<<1천만원>>"
-  },
-  {
-   "ident": "T2nyeonisang",
-   "term": "<<2년이상>>"
-  },
-  {
    "ident": "T2bunui1kkajigajung",
    "term": "<<2분의1까지가중>>"
-  },
-  {
-   "ident": "T2cheonmanwon",
-   "term": "<<2천만원>>"
-  },
-  {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T3nyeonmimanjingyeokgeumgojagyeokjeongji",
-   "term": "<<3년미만징역금고자격정지>>"
-  },
-  {
-   "ident": "T3nyeonisang",
-   "term": "<<3년이상>>"
-  },
-  {
-   "ident": "T3nyeonisangjingyeokgeumgojagyeokjeongji",
-   "term": "<<3년이상징역금고자격정지>>"
-  },
-  {
-   "ident": "T3nyeonisangjingyeokhyeong",
-   "term": "<<3년이상징역형>>"
-  },
-  {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
-  },
-  {
-   "ident": "T5nyeonmimanjagyeokjeongjibeolgeummolsuchujing",
-   "term": "<<5년미만자격정지벌금몰수추징>>"
-  },
-  {
-   "ident": "T5nyeonisang",
-   "term": "<<5년이상>>"
-  },
-  {
-   "ident": "T5nyeonisangjingyeok",
-   "term": "<<5년이상징역>>"
-  },
-  {
-   "ident": "T5nyeonihajingyeok",
-   "term": "<<5년이하징역>>"
-  },
-  {
-   "ident": "T7nyeon",
-   "term": "<<7년>>"
-  },
-  {
-   "ident": "T7nyeonisangjingyeok",
-   "term": "<<7년이상징역>>"
   },
   {
    "ident": "P1Beolgeum",
@@ -111,6 +15,62 @@
   {
    "ident": "P2Beolgeum",
    "term": "<<P2-벌금>>"
+  },
+  {
+   "ident": "QQGyeongu",
+   "term": "<<□_□_경우>>"
+  },
+  {
+   "ident": "QTtoneunQJoe",
+   "term": "<<□_또는_□_죄>>"
+  },
+  {
+   "ident": "QQIoe",
+   "term": "<<□□이외>>"
+  },
+  {
+   "ident": "QNaejiQBeomjoe",
+   "term": "<<□내지□범죄>>"
+  },
+  {
+   "ident": "QMisu",
+   "term": "<<□미수>>"
+  },
+  {
+   "ident": "QBangbeop",
+   "term": "<<□방법>>"
+  },
+  {
+   "ident": "QYugijingyeok",
+   "term": "<<□유기징역>>"
+  },
+  {
+   "ident": "QJoe",
+   "term": "<<□죄>>"
+  },
+  {
+   "ident": "QJoebeomham",
+   "term": "<<□죄범함>>"
+  },
+  {
+   "ident": "QJoebeomhaeng",
+   "term": "<<□죄범행>>"
+  },
+  {
+   "ident": "QJingyeok",
+   "term": "<<□징역>>"
+  },
+  {
+   "ident": "QJingyeokgeumgo",
+   "term": "<<□징역금고>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHyeong",
+   "term": "<<□형>>"
   },
   {
    "ident": "Gadam",
@@ -209,8 +169,8 @@
    "term": "<<가중형>>"
   },
   {
-   "ident": "Gajunghyeonggi50nyeonkkaji",
-   "term": "<<가중형기50년까지>>"
+   "ident": "GajunghyeonggiQ",
+   "term": "<<가중형기□>>"
   },
   {
    "ident": "Gakchikgajung",
@@ -455,10 +415,6 @@
   {
    "ident": "Gyeonggam",
    "term": "<<경감>>"
-  },
-  {
-   "ident": "Gyeonggwa2nyeon",
-   "term": "<<경과2년>>"
   },
   {
    "ident": "Gyeonggwagigan",
@@ -877,8 +833,8 @@
    "term": "<<구금일수>>"
   },
   {
-   "ident": "Gugeumilsu1il",
-   "term": "<<구금일수1일>>"
+   "ident": "GugeumilsuQ",
+   "term": "<<구금일수□>>"
   },
   {
    "ident": "Gugeumja",
@@ -1017,8 +973,8 @@
    "term": "<<금고>>"
   },
   {
-   "ident": "Geumgo3nyeoniha",
-   "term": "<<금고3년이하>>"
+   "ident": "GeumgoQ",
+   "term": "<<금고□>>"
   },
   {
    "ident": "Geumgowaguryu",
@@ -1077,16 +1033,12 @@
    "term": "<<기간/2>>"
   },
   {
-   "ident": "Gigan10nyeon",
-   "term": "<<기간10년>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
-   "ident": "Gigan1nyeonisang5nyeoniha",
-   "term": "<<기간1년이상5년이하>>"
-  },
-  {
-   "ident": "Gigan3nyeoniha",
-   "term": "<<기간3년이하>>"
+   "ident": "GiganQQ",
+   "term": "<<기간□□>>"
   },
   {
    "ident": "Gigannae",
@@ -1861,16 +1813,8 @@
    "term": "<<벌금'>>"
   },
   {
-   "ident": "Beolgeum1cheonmanwoniha",
-   "term": "<<벌금1천만원이하>>"
-  },
-  {
-   "ident": "Beolgeum300manwoniha",
-   "term": "<<벌금300만원이하>>"
-  },
-  {
-   "ident": "Beolgeum500manwoniha",
-   "term": "<<벌금500만원이하>>"
+   "ident": "BeolgeumQ",
+   "term": "<<벌금□>>"
   },
   {
    "ident": "Beolgeumgwaryoseongo",
@@ -3217,8 +3161,8 @@
    "term": "<<예비음모목적>>"
   },
   {
-   "ident": "Yebieummomokjeokje186joje187jo",
-   "term": "<<예비음모목적제186조제187조>>"
+   "ident": "YebieummomokjeokQQ",
+   "term": "<<예비음모목적□□>>"
   },
   {
    "ident": "Yebieummomokjeokjoe",
@@ -3449,8 +3393,8 @@
    "term": "<<유기금고>>"
   },
   {
-   "ident": "Yugigigan1gaewolisang30nyeoniha",
-   "term": "<<유기기간1개월이상30년이하>>"
+   "ident": "YugigiganQQ",
+   "term": "<<유기기간□□>>"
   },
   {
    "ident": "Yugideungjoe",
@@ -3461,12 +3405,8 @@
    "term": "<<유기징역>>"
   },
   {
-   "ident": "Yugijingyeok1nyeonisang",
-   "term": "<<유기징역1년이상>>"
-  },
-  {
-   "ident": "Yugijingyeok2nyeonisang",
-   "term": "<<유기징역2년이상>>"
+   "ident": "YugijingyeokQ",
+   "term": "<<유기징역□>>"
   },
   {
    "ident": "Yugijingyeokseongo",
@@ -3769,12 +3709,8 @@
    "term": "<<자격정지/2>>"
   },
   {
-   "ident": "Jagyeokjeongji10nyeoniha",
-   "term": "<<자격정지10년이하>>"
-  },
-  {
-   "ident": "Jagyeokjeongji7nyeonisang",
-   "term": "<<자격정지7년이상>>"
+   "ident": "JagyeokjeongjiQ",
+   "term": "<<자격정지□>>"
   },
   {
    "ident": "Jagyeokjeongjigigan",
@@ -3789,8 +3725,8 @@
    "term": "<<자격정지병과가능>>"
   },
   {
-   "ident": "Jagyeokjeongjisanghan10nyeon",
-   "term": "<<자격정지상한10년>>"
+   "ident": "JagyeokjeongjisanghanQ",
+   "term": "<<자격정지상한□>>"
   },
   {
    "ident": "Jagyeokjeongjiseongobateum",
@@ -4057,22 +3993,6 @@
    "term": "<<적용순서>>"
   },
   {
-   "ident": "Jeon2jobeomjoe",
-   "term": "<<전2조범죄>>"
-  },
-  {
-   "ident": "Jeon2joyogeon",
-   "term": "<<전2조요건>>"
-  },
-  {
-   "ident": "Jeon2jojoe",
-   "term": "<<전2조죄>>"
-  },
-  {
-   "ident": "Jeon2jojoe1",
-   "term": "<<전2조죄/1>>"
-  },
-  {
    "ident": "Jeon3jouijoe",
    "term": "<<전3조의죄>>"
   },
@@ -4081,8 +4001,20 @@
    "term": "<<전3항경우>>"
   },
   {
-   "ident": "Jeon4jobeomjoe",
-   "term": "<<전4조범죄>>"
+   "ident": "JeonQBeomjoe",
+   "term": "<<전□범죄>>"
+  },
+  {
+   "ident": "JeonQYogeon",
+   "term": "<<전□요건>>"
+  },
+  {
+   "ident": "JeonQJoe",
+   "term": "<<전□죄>>"
+  },
+  {
+   "ident": "JeonQJoe12",
+   "term": "<<전□죄/1.2>>"
   },
   {
    "ident": "Jeongwa",
@@ -4261,10 +4193,6 @@
    "term": "<<정하다>>"
   },
   {
-   "ident": "Je101johaedang",
-   "term": "<<제101조해당>>"
-  },
-  {
    "ident": "Je107109joe",
    "term": "<<제107_109죄>>"
   },
@@ -4273,48 +4201,8 @@
    "term": "<<제129조_132조_뇌물>>"
   },
   {
-   "ident": "Je185jomisu",
-   "term": "<<제185조미수>>"
-  },
-  {
-   "ident": "Je186jomisu",
-   "term": "<<제186조미수>>"
-  },
-  {
-   "ident": "Je187jomisu",
-   "term": "<<제187조미수>>"
-  },
-  {
-   "ident": "Je192jo2hangjoe",
-   "term": "<<제192조2항죄>>"
-  },
-  {
-   "ident": "Je193jo2hangjoe",
-   "term": "<<제193조2항죄>>"
-  },
-  {
-   "ident": "Je195jojoe",
-   "term": "<<제195조죄>>"
-  },
-  {
-   "ident": "Je1hangbangbeop",
-   "term": "<<제1항방법>>"
-  },
-  {
    "ident": "Je1hangjoe",
    "term": "<<제1항죄>>"
-  },
-  {
-   "ident": "Je1hangjoebeomham",
-   "term": "<<제1항죄범함>>"
-  },
-  {
-   "ident": "Je1hangjoebeomhaeng",
-   "term": "<<제1항죄범행>>"
-  },
-  {
-   "ident": "Je1hanghyeong",
-   "term": "<<제1항형>>"
   },
   {
    "ident": "Je207joe",
@@ -4323,94 +4211,6 @@
   {
    "ident": "Je208joe",
    "term": "<<제208죄>>"
-  },
-  {
-   "ident": "Je214jojoe",
-   "term": "<<제214조죄>>"
-  },
-  {
-   "ident": "Je214johaedang",
-   "term": "<<제214조해당>>"
-  },
-  {
-   "ident": "Je215jojoe",
-   "term": "<<제215조죄>>"
-  },
-  {
-   "ident": "Je218jo1hangjoe",
-   "term": "<<제218조1항죄>>"
-  },
-  {
-   "ident": "Je219johaedang",
-   "term": "<<제219조해당>>"
-  },
-  {
-   "ident": "Je225johaedang",
-   "term": "<<제225조해당>>"
-  },
-  {
-   "ident": "Je227joui2haedang",
-   "term": "<<제227조의2해당>>"
-  },
-  {
-   "ident": "Je250jojoe",
-   "term": "<<제250조죄>>"
-  },
-  {
-   "ident": "Je253jojoe",
-   "term": "<<제253조죄>>"
-  },
-  {
-   "ident": "Je257joje2hang",
-   "term": "<<제257조제2항>>"
-  },
-  {
-   "ident": "Je258jo",
-   "term": "<<제258조>>"
-  },
-  {
-   "ident": "Je258joui2",
-   "term": "<<제258조의2>>"
-  },
-  {
-   "ident": "Je260joTtoneunJe261joJoe",
-   "term": "<<제260조_또는_제261조_죄>>"
-  },
-  {
-   "ident": "Je260joje2hang",
-   "term": "<<제260조제2항>>"
-  },
-  {
-   "ident": "Je261jo",
-   "term": "<<제261조>>"
-  },
-  {
-   "ident": "Je324joui2joebeomhaeng",
-   "term": "<<제324조의2죄범행>>"
-  },
-  {
-   "ident": "Je324jojoe",
-   "term": "<<제324조죄>>"
-  },
-  {
-   "ident": "Je325jojoe",
-   "term": "<<제325조죄>>"
-  },
-  {
-   "ident": "Je329jonaejije341jobeomjoe",
-   "term": "<<제329조내지제341조범죄>>"
-  },
-  {
-   "ident": "Je355jojoebeomhaeng",
-   "term": "<<제355조죄범행>>"
-  },
-  {
-   "ident": "Je362jojoe",
-   "term": "<<제362조죄>>"
-  },
-  {
-   "ident": "Je364jojoe",
-   "term": "<<제364조죄>>"
   },
   {
    "ident": "Je366je367beomjoe",
@@ -4427,26 +4227,6 @@
   {
    "ident": "Je3jachwideuk",
    "term": "<<제3자취득>>"
-  },
-  {
-   "ident": "Je3hangdongilhyeong",
-   "term": "<<제3항동일형>>"
-  },
-  {
-   "ident": "Je92jo98joioe",
-   "term": "<<제92조98조이외>>"
-  },
-  {
-   "ident": "Je93johaedang",
-   "term": "<<제93조해당>>"
-  },
-  {
-   "ident": "Je98johaedang",
-   "term": "<<제98조해당>>"
-  },
-  {
-   "ident": "Je99johaedang",
-   "term": "<<제99조해당>>"
   },
   {
    "ident": "Jegongmokjeok",
@@ -4853,8 +4633,8 @@
    "term": "<<집행종료>>"
   },
   {
-   "ident": "Jiphaengjongryottoneunmyeonjehu3nyeoninaebeomjoe",
-   "term": "<<집행종료또는면제후3년이내범죄>>"
+   "ident": "JiphaengjongryottoneunmyeonjehuQBeomjoe",
+   "term": "<<집행종료또는면제후□범죄>>"
   },
   {
    "ident": "Jiphaengjung",
@@ -4873,24 +4653,8 @@
    "term": "<<징역'>>"
   },
   {
-   "ident": "Jingyeok1nyeonisang10nyeoniha",
-   "term": "<<징역1년이상10년이하>>"
-  },
-  {
-   "ident": "Jingyeok1nyeoniha",
-   "term": "<<징역1년이하>>"
-  },
-  {
-   "ident": "Jingyeok2nyeonisang15nyeoniha",
-   "term": "<<징역2년이상15년이하>>"
-  },
-  {
-   "ident": "Jingyeok3nyeoniha",
-   "term": "<<징역3년이하>>"
-  },
-  {
-   "ident": "Jingyeok7nyeoniha",
-   "term": "<<징역7년이하>>"
+   "ident": "JingyeokQQ",
+   "term": "<<징역□□>>"
   },
   {
    "ident": "Jingyeokgeumgodongilcheori",
@@ -4959,10 +4723,6 @@
   {
    "ident": "Cheobeol2",
    "term": "<<처벌/2>>"
-  },
-  {
-   "ident": "Cheobeol3nyeonihajingyeok",
-   "term": "<<처벌3년이하징역>>"
   },
   {
    "ident": "Cheobeoldaesang",
@@ -5279,6 +5039,10 @@
   {
    "ident": "Pangyeolhwakjeongjoe",
    "term": "<<판결확정죄>>"
+  },
+  {
+   "ident": "PangyeolhwakjeonghuQ",
+   "term": "<<판결확정후□>>"
   },
   {
    "ident": "Panmae",
@@ -5641,8 +5405,8 @@
    "term": "<<형기/1>>"
   },
   {
-   "ident": "Hyeonggi1il",
-   "term": "<<형기1일>>"
+   "ident": "HyeonggiQ",
+   "term": "<<형기□>>"
   },
   {
    "ident": "Hyeonggigisan",

@@ -1,0 +1,64 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 2,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "기간30일이내",
+   "owner": "A10.N5",
+   "src": "L013094.A10.P4",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "각호최소1명포함",
+   "owner": "A11.N3",
+   "src": "L013094.A11",
+   "status": "typed",
+   "stem": "각호최소□포함",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "명"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제19조제3항해당",
+   "owner": "A20.N5",
+   "src": "L013094.A20.P3",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013094.A19.P3"
+    }
+   ]
+  }
+ ]
+}

@@ -57,6 +57,9 @@ opaque Hyeopjo1 : World → Entity → Prop
 opaque Hyeopjottareum1 : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
 
+opaque YocheongbateunnalbuteoQ : Quantity.Value → World → Entity → Entity → Prop
+opaque WiwonjangpohamQ : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
@@ -190,8 +193,6 @@ def Daetongryeongryeongjeolchabyeongyeong.delegated : Delegated Unit :=
 opaque Segyeyusanmokroksakje : World → Entity → Prop
 
 opaque Uigyeonjesi : World → Entity → Entity → Prop
-
-opaque Yocheongbateunnalbuteo30ilinae : World → Entity → Entity → Prop
 
 opaque Gosidaetongryeongryeongbangbeop : World → Entity → Prop
 def Gosidaetongryeongryeongbangbeop.delegated : Delegated Unit :=
@@ -515,8 +516,6 @@ opaque Gwangyegongmuwon : World → Entity → Prop
 
 opaque Jiyeokhyeopuihoeguseongunyeong : World → Entity → Entity → Prop
 
-opaque Wiwonjangpoham10myeonginae : World → Entity → Prop
-
 opaque Gwanhalsidojisa : World → Entity → Prop
 
 opaque Jaedanbeopin : World → Entity → Prop
@@ -803,7 +802,7 @@ def A10.N6 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (y, e0) => (Hyeopuiyocheongbateungigwanjang w y)
     cond := fun w (y, e0) => (∃ e0 : Entity, ((Hyeopui1 w e0) ∧ Sym.Recipient w e0 y))
-    act := fun w (y, e0) => (∃ e : Entity, ((Uigyeonjesi1 w e) ∧ Sym.Actor w e y ∧ (Yocheongbateunnalbuteo30ilinae w e0 e))) }
+    act := fun w (y, e0) => (∃ e : Entity, ((Uigyeonjesi1 w e) ∧ Sym.Actor w e y ∧ (YocheongbateunnalbuteoQ (.bound .le (.period { days := 30 })) w e0 e))) }
 
 def A10.N8 : NormB (Entity × Entity × Entity) :=
   { src := "L013669.A10.P6"
@@ -1167,7 +1166,7 @@ def A18.N5 : NormB (Entity × Entity) :=
   { src := "L013669.A18.P2"
     kind := .declaration
     subject := fun w (x, y) => (Hyeopuihoe w x)
-    cond := fun w (x, y) => (Wiwonjangpoham10myeonginae w x)
+    cond := fun w (x, y) => (WiwonjangpohamQ (.bound .le (.count 10 "명")) w x)
     act := fun w (x, y) => (∀ z : Entity, ((Wiwon w z x) → ((Jiyeokjumindaepyo w z) ∨ (OT.evaluative "건축·도시계획·관광·환경 분야의 업무에 종사한 사람으로서 세계유산에 관한 지식과 경험이 풍부한 전문가" "L013669.A18.P2.I2" w z) ∨ (Gwangyegongmuwon w z)))) }
 
 def A18.N6 : NormB (Entity × Entity) :=

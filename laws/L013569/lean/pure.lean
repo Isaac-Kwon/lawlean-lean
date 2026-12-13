@@ -37,6 +37,8 @@ opaque Teukbyeolsajeong : World → Entity → Prop
 opaque Hyeopui : World → Entity → Prop
 opaque Hyeopjo : World → Entity → Prop
 
+opaque QDanche : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeok : World → Entity → Entity → Prop
 
 opaque Byeogwamilsoksikmul : World → Entity → Prop
@@ -152,8 +154,6 @@ opaque Chujin : World → Entity → Entity → Prop
 opaque Uiroe : World → Entity → Entity → Prop
 
 opaque Jeonmunyeongugigwan : World → Entity → Prop
-
-opaque Je15jodanche : World → Entity → Prop
 
 opaque Bogeupsaneophwa : World → Entity → Prop
 
@@ -598,7 +598,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     kind := .permission
     subject := fun w (x, c, y) => (Gigwan w x)
     cond := fun w (x, c, y) => (Yeongugisulgaebal w c)
-    act := fun w (x, c, y) => (∃ e : Entity, ((Uiroe w e c) ∧ Sym.Actor w e x ∧ ((Jeonmunyeongugigwan w y) ∨ (Je15jodanche w y)) ∧ Sym.Recipient w e y)) }
+    act := fun w (x, c, y) => (∃ e : Entity, ((Uiroe w e c) ∧ Sym.Actor w e x ∧ ((Jeonmunyeongugigwan w y) ∨ (QDanche (.ref "L013569.A15") w y)) ∧ Sym.Recipient w e y)) }
 
 def A7.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L013569.A7.P3"

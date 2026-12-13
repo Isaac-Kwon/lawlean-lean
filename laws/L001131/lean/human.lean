@@ -18,6 +18,8 @@ opaque «위반행위/1» : World → Entity → Prop
 opaque «차의운전자» : World → Entity → Prop
 opaque «피해자/1» : World → Entity → Prop
 
+opaque «□서면» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
@@ -147,8 +149,6 @@ opaque «정황인지행사» : World → Entity → Entity → Entity → Prop
 
 opaque «보험회사또는공제기관» : World → Entity → Prop
 
-opaque «제4조제3항서면» : World → Entity → Prop
-
 opaque «행위» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
@@ -245,9 +245,10 @@ def A5.P1 : SanctionB :=
     --| 주체: 보험회사또는공제기관 (x 는 보험회사, 공제조합 또는 공제사업자), 사무처리 (사람 x 가 기관 y 의 사무를 처리함), 거짓작성 (사람 x 가 서면 y 를 거짓으로 작성함)
     subject := fun w x => (∃ s : Entity, (∃ b : Entity, ((«보험회사또는공제기관» w b) ∧ («사무처리» w x b) ∧ («거짓작성» w x s))))
     --| 부과 요건: 제4조제3항서면, 사무처리 (사람 x 가 기관 y 의 사무를 처리함)
-    trigger := fun w x => (∃ b s : Entity, ((«제4조제3항서면» w s) ∧ («사무처리» w x b)))
+    trigger := fun w x => (∃ b s : Entity, ((«□서면» (.ref "L001131.A4.P3") w s) ∧ («사무처리» w x b)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 교통사고처리 특례법 · L001131.A5.P2 · 형벌 (필수, 법원)
 def A5.P2 : SanctionB :=
@@ -267,6 +268,7 @@ def A5.P3 : SanctionB :=
     --| 부과 요건: 서면발급 (기관 x 가 서면 y 를 발급함), 정당사유 (정당한 사유)
     trigger := fun w x => (∃ s : Entity, (¬ («서면발급» w x s) ∧ ¬ (OT.evaluative "정당한 사유" "L001131.A5.P3" w x)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L001131

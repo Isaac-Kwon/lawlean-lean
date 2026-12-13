@@ -38,6 +38,8 @@ opaque «탑재/1» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «해양경찰장비재원» : World → Entity → Prop
 
+opaque «□설치대상경광등» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
@@ -374,8 +376,6 @@ opaque «해양경찰청장» : World → Entity → Prop
 opaque «공공기관» : World → Entity → Prop
 
 opaque «운용» : World → Entity → Entity → Prop
-
-opaque «제1항설치대상경광등» : World → Entity → Entity → Prop
 
 opaque «설치기준사항» : World → Entity → Prop
 def «설치기준사항».delegated : Delegated Unit :=
@@ -1055,7 +1055,7 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 선박 (x 는 선박 (상법상: 상행위나 그 밖의 영리를 목적으로 항해에 사용하는 선박)), 해양경찰장비 (x 는 해양경찰장비 (정의어)), 경광등 (x 는 경광등)
     cond := fun w (x, y, z) => ((«선박» w y) ∧ ¬ («해양경찰장비» w y) ∧ («경광등» w z))
     --| 행위: 설치 (e 는 개체 y 를 설치하는 사건), 제1항설치대상경광등 (x 는 제1항에 따른 경광등(i 기준) 설치 대상)
-    act := fun w (x, y, z) => (∃ e : Entity, ((«설치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z ∧ («제1항설치대상경광등» w z y)))
+    act := fun w (x, y, z) => (∃ e : Entity, ((«설치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z ∧ («□설치대상경광등» (.ref "L014064.A21.P1") w z y)))
     --| 면제: 공공기관 (x 는 공공기관), 운용 (e 는 개체 y 를 운용하는 사건)
     exempt := fun w (x, y, z) => (∃ g : Entity, ((«공공기관» w g) ∧ («운용» w g y))) }
 
@@ -1091,6 +1091,7 @@ def A24.P1.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A21.N2 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L014064

@@ -1,0 +1,114 @@
+{
+ "counts": {
+  "ceilings_no_model_cap": 1,
+  "typed": 4,
+  "typed_denotes": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A47.P1",
+   "model_won": [],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L012245.A47.P1",
+   "status": "no_model_cap"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "송달후30일이내",
+   "owner": "A14.N1",
+   "src": "L012245.A14.P1",
+   "status": "typed",
+   "stem": "송달후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "설립후10년",
+   "owner": "A40.N1",
+   "src": "L012245.A40.P1",
+   "status": "typed",
+   "stem": "설립후□",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제12조",
+   "owner": "L012245.A14.P2.120to30",
+   "src": "L012245.A14.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012245.A12"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "120일",
+   "owner": "L012245.A14.P2.120to30",
+   "src": "L012245.A14.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 120,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

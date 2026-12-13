@@ -42,6 +42,8 @@ opaque «통보» : World → Entity → Prop
 opaque «특별자치도지사» : World → Entity → Prop
 opaque «특별자치시장» : World → Entity → Prop
 
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «사전통보» : World → Entity → Entity → Prop
@@ -215,8 +217,6 @@ opaque «잔여부분» : World → Entity → Prop
 opaque «잔여부분선정방법» : World → Entity → Prop
 def «잔여부분선정방법».delegated : Delegated Unit :=
   { src := "L009760.A6.P5", instrument := "대통령령", what := "잔여 부분에 대한 분양받을 자 선정 방법" }
-
-opaque «제4항적용» : World → Entity → Prop
 
 opaque «공개모집절차» : World → Entity → Prop
 def «공개모집절차».delegated : Delegated Unit :=
@@ -672,7 +672,7 @@ def A6.N8 : NormB (Entity) :=
     --| 조건: 잔여부분 (x 는 분양받을 자 선정 또는 분양계약 체결 후 남은 부분)
     cond := fun w x => («잔여부분» w x)
     --| 행위: 제4항적용 (잔여 부분 분양계약 체결에 제4항이 적용됨)
-    act := fun w x => («제4항적용» w x) }
+    act := fun w x => («□적용» (.ref "L009760.A6.P4") w x) }
 
 --| 건축물의 분양에 관한 법률 · L009760.A6_4 · 규범 N1 (permission)
 --| ‘다음 각 호의 어느 하나’는 (부정분양 ∨ 전매위반)로 옮김; 분양계약당사자 기호는 정의상 분양받은 자와 분양사업자의 결속
@@ -914,7 +914,8 @@ def A12.P1.I1 : SanctionB :=
     --| 부과 요건: 분양대금수령 (x 가 분양받은 자로부터 분양대금을 받음)
     trigger := fun w x => (∃ i : Entity, («분양대금수령» w x i))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 100000000)))] }
 
 --| 건축물의 분양에 관한 법률 · L009760.A12.P1.I2 · 과태료 (필수, 국토교통부장관 또는 허가권자)
 def A12.P1.I2 : SanctionB :=
@@ -924,7 +925,8 @@ def A12.P1.I2 : SanctionB :=
     --| 부과 요건: 공표미이행 (x 가 공표 또는 공표 내용 통지를 하지 아니함)
     trigger := fun w x => (∃ i : Entity, («공표미이행» w x i))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 100000000)))] }
 
 --| 건축물의 분양에 관한 법률 · L009760.A12.P2 · 과태료 (필수, 국토교통부장관 또는 허가권자)
 def A12.P2 : SanctionB :=
@@ -934,6 +936,7 @@ def A12.P2 : SanctionB :=
     --| 부과 요건: 자료미제출 (x 가 자료 제출·보고를 하지 않거나 거짓으로 하거나 조사·검사를 거부·방해·기피함)
     trigger := fun w x => (∃ i : Entity, («자료미제출» w x i))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L009760

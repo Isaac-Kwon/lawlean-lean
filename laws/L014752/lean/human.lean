@@ -29,7 +29,6 @@ opaque «우선지원/1» : World → Entity → Prop
 opaque «유치/1» : World → Entity → Prop
 opaque «일자리제공/1» : World → Entity → Prop
 opaque «전담기관후보» : World → Entity → Prop
-opaque «제4항에따라» : World → Entity → Prop
 opaque «제도협조요청/3» : World → Entity → Entity → Entity → Prop
 opaque «조성» : World → Entity → Prop
 opaque «지식재산권보호시책/1» : World → Entity → Prop
@@ -48,6 +47,10 @@ opaque «해외진출법제데이터/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조요청대상/1» : World → Entity → Prop
 opaque «협회설립/1» : World → Entity → Prop
+
+opaque «□과태료» : Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□에따라» : Quantity.Value → World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -242,8 +245,6 @@ opaque «추진» : World → Entity → Entity → Prop
 
 opaque «한류사업자지원사업» : World → Entity → Entity → Prop
 
-opaque «제1항사업» : World → Entity → Prop
-
 opaque «효율적지원» : World → Entity → Entity → Prop
 
 opaque «재산권» : World → Entity → Prop
@@ -404,8 +405,6 @@ opaque «과태료» : World → Entity → Prop
 
 opaque «부과징수» : World → Entity → Entity → Prop
 
-opaque «제1항과태료» : World → Entity → Prop
-
 --| 한류산업진흥 기본법 · L014752.A3.I1 · 정의 «한류»
 def «한류» : World → Entity → Prop :=
   fun w x => («현상» w x)
@@ -428,7 +427,7 @@ def «시행계획» : World → Entity → Prop :=
 
 --| 한류산업진흥 기본법 · L014752.A20.P4 · 정의 «거점기관»
 def «거점기관» : World → Entity → Prop :=
-  fun w x => (∃ b : Entity, ((«한류산업진흥» w b) ∧ («지정되거나지원받는» w x b) ∧ («제4항에따라» w x)))
+  fun w x => (∃ b : Entity, ((«한류산업진흥» w b) ∧ («지정되거나지원받는» w x b) ∧ («□에따라» (.ref "L014752.A20.P4") w x)))
 
 --| 한류산업진흥 기본법 · L014752.A24 · 정의 «위탁업무종사자»
 def «위탁업무종사자» : World → Entity → Prop :=
@@ -780,7 +779,7 @@ def A13.N2 : NormB (Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, a) => («문화체육관광부장관» w x)
     --| 조건: 제1항사업 (사업 a 는 제13조제1항 각 호의 사업이다), 효율적지원 (사건 e 는 사업 a 를 효율적으로 지원하기 위한 것이다)
-    cond := fun w (x, a) => ((«제1항사업» w a) ∧ (∃ e : Entity, («효율적지원» w e a)))
+    cond := fun w (x, a) => ((«□사업» (.ref "L014752.A13.P1") w a) ∧ (∃ e : Entity, («효율적지원» w e a)))
     --| 행위: 요청 (사건 e 는 개체에 대한 협조 요청), 협조요청대상 (y 는 실태조사 협조를 요청받을 수 있는 중앙행정기관의 장, 지방자치단체의 장, 관련 기관 또는 단체 등)
     act := fun w (x, a) => (∃ e y : Entity, ((«요청/4» w e x y a) ∧ («협조요청대상/1» w y))) }
 
@@ -1054,7 +1053,7 @@ def A25.N2 : NormB (Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, e) => (∃ b : Entity, ((«문화체육관광부장관» w b) ∧ Sym.«행위자» w x b))
     --| 조건: 제1항과태료 (제25조제1항에 따른 과태료), 대통령령 (x 는 대통령령)
-    cond := fun w (x, e) => ((«제1항과태료» w e) ∧ (∃ z : Entity, («대통령령» w z)))
+    cond := fun w (x, e) => ((«□과태료» (.ref "L014752.A25.P1") w e) ∧ (∃ z : Entity, («대통령령» w z)))
     --| 행위: 과태료 (x 는 과태료 처분), 부과징수 (x 가 과태료 처분 e 를 부과ㆍ징수한다)
     act := fun w (x, e) => (∃ b : Entity, ((«과태료» w b) ∧ («부과징수» w x b))) }
 

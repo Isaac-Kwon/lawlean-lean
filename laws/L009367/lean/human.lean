@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009367
 open Lawlean Lawlean.Sym
 
-opaque «10일이내» : World → Entity → Prop
-opaque «3배» : World → Entity → Prop
-opaque «5년마다» : World → Entity → Prop
 opaque «가맹거래사명칭» : World → Entity → Prop
 opaque «가맹거래사자격» : World → Entity → Prop
 opaque «가맹거래사자격자» : World → Entity → Prop
@@ -119,7 +116,6 @@ opaque «접수사실» : World → Entity → Prop
 opaque «정보» : World → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
 opaque «정정기회/1» : World → Entity → Prop
-opaque «제4호» : World → Entity → Entity → Prop
 opaque «제보/1» : World → Entity → Prop
 opaque «제출» : World → Entity → Entity → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
@@ -151,6 +147,16 @@ opaque «합의/3» : World → Entity → Entity → Entity → Prop
 opaque «해촉/3» : World → Entity → Entity → Entity → Prop
 opaque «협약체결/1» : World → Entity → Prop
 opaque «협의회회의» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□서면실태조사실시» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□자료» : Quantity.Value → World → Entity → Prop
+opaque «□자료요구» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «시한내□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -254,18 +260,6 @@ def «계약가맹점수충족».delegated : Delegated Unit :=
 
 opaque «가맹계약보유» : World → Entity → Entity → Prop
 
-opaque «제6조의2적용» : World → Entity → Prop
-
-opaque «제6조의5적용» : World → Entity → Prop
-
-opaque «제7조적용» : World → Entity → Prop
-
-opaque «제9조적용» : World → Entity → Prop
-
-opaque «제10조적용» : World → Entity → Prop
-
-opaque «제15조의2적용» : World → Entity → Prop
-
 opaque «신의성실수행» : World → Entity → Entity → Prop
 
 opaque «업무» : World → Entity → Prop
@@ -344,8 +338,6 @@ opaque «공개명단» : World → Entity → Entity → Prop
 
 opaque «거짓부정등록» : World → Entity → Prop
 
-opaque «제6조의3제1항제2호해당» : World → Entity → Prop
-
 opaque «중요사항누락» : World → Entity → Prop
 def «중요사항누락».delegated : Delegated Unit :=
   { src := "L009367.A6_4.P1.I3", instrument := "대통령령", what := "제2조제10호 각 목의 기재사항 중 중요사항이 누락된 정보공개서" }
@@ -377,8 +369,6 @@ opaque «변경요구» : World → Entity → Prop
 opaque «반환» : World → Entity → Prop
 
 opaque «영업개시» : World → Entity → Prop
-
-opaque «계약체결후2개월경과» : World → Entity → Prop
 
 opaque «조치통보» : World → Entity → Prop
 
@@ -487,10 +477,6 @@ opaque «보관» : World → Entity → Entity → Prop
 opaque «표준양식제정» : World → Entity → Entity → Prop
 
 opaque «사용권장» : World → Entity → Entity → Prop
-
-opaque «제7조제3항위반» : World → Entity → Prop
-
-opaque «제9조제1항위반» : World → Entity → Prop
 
 opaque «중요정보누락허위» : World → Entity → Entity → Prop
 
@@ -852,8 +838,6 @@ opaque «연임» : World → Entity → Prop
 
 opaque «동수» : World → Entity → Prop
 
-opaque «공공기관운영법37조3항업무» : World → Entity → Prop
-
 opaque «고위4급이상공무원직» : World → Entity → Prop
 
 opaque «판사검사직» : World → Entity → Prop
@@ -1092,8 +1076,6 @@ opaque «신고조사개시» : World → Entity → Entity → Prop
 
 opaque «직권조사개시» : World → Entity → Entity → Prop
 
-opaque «3년경과» : World → Entity → Entity → Prop
-
 opaque «서면실태조사» : World → Entity → Prop
 
 opaque «실시» : World → Entity → Entity → Prop
@@ -1105,12 +1087,6 @@ opaque «자료요구» : World → Entity → Entity → Prop
 opaque «자료미제출요구» : World → Entity → Entity → Prop
 
 opaque «조사대상자» : World → Entity → Prop
-
-opaque «제1항서면실태조사실시» : World → Entity → Entity → Prop
-
-opaque «제2항자료요구» : World → Entity → Entity → Prop
-
-opaque «제2항자료» : World → Entity → Prop
 
 opaque «자료미제출» : World → Entity → Entity → Prop
 
@@ -1240,10 +1216,6 @@ opaque «청구» : World → Entity → Prop
 opaque «이법위반» : World → Entity → Entity → Prop
 
 opaque «손해발생» : World → Entity → Entity → Entity → Prop
-
-opaque «제9조1항위반» : World → Entity → Prop
-
-opaque «제12조1항1호위반» : World → Entity → Prop
 
 opaque «제12조5위반» : World → Entity → Prop
 
@@ -1439,7 +1411,7 @@ def A3.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w c => True
     --| 행위: 제6조의2적용 (x 에 제6조의2(정보공개서 등록 등)가 적용됨), 제6조의5적용 (x 에 제6조의5(가맹금 예치 등)가 적용됨), 제7조적용 (x 에 제7조(정보공개서 제공의무 등)가 적용됨), 제9조적용 (x 에 제9조(허위·과장 정보제공 금지 등)가 적용됨), 제10조적용 (x 에 제10조(가맹금의 반환)가 적용됨), 제15조의2적용 (x 에 제15조의2(가맹점사업자피해보상보험계약 등)가 적용됨)
-    act := fun w c => ((«제6조의2적용» w c) ∧ («제6조의5적용» w c) ∧ («제7조적용» w c) ∧ («제9조적용» w c) ∧ («제10조적용» w c) ∧ («제15조의2적용» w c))
+    act := fun w c => ((«□적용» (.ref "L009367.A6_2") w c) ∧ («□적용» (.ref "L009367.A6_5") w c) ∧ («□적용» (.ref "L009367.A7") w c) ∧ («□적용» (.ref "L009367.A9") w c) ∧ («□적용» (.ref "L009367.A10") w c) ∧ («□적용» (.ref "L009367.A15_2") w c))
     --| 면제: -
     exempt := fun w c => False }
 
@@ -1589,7 +1561,7 @@ def A6_4.N1 : NormB (Entity × Entity) :=
     --| 주체: 공정위 (x 는 공정거래위원회), 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, y) => ((«공정위» w x) ∨ («시도지사» w x))
     --| 조건: 정보공개서 (x 는 대통령령으로 정하는 사항을 수록한 문서), 거짓부정등록 (x 는 거짓이나 그 밖의 부정한 방법으로 등록된 정보공개서), 제6조의3제1항제2호해당 (x 는 제6조의3제1항제2호에 해당하는 정보공개서), 중요사항누락, 폐업신고 (x 가 폐업 신고를 함 (대상 y)), 등록취소요청 (x 가 정보공개서 y 의 등록취소를 요청함)
-    cond := fun w (x, y) => ((«정보공개서» w y) ∧ ((«거짓부정등록» w y) ∨ («제6조의3제1항제2호해당» w y) ∨ («중요사항누락» w y) ∨ (∃ e : Entity, («폐업신고» w e y)) ∨ (∃ e : Entity, («등록취소요청» w e y))))
+    cond := fun w (x, y) => ((«정보공개서» w y) ∧ ((«거짓부정등록» w y) ∨ («□해당» (.ref "L009367.A6_3.P1.I2") w y) ∨ («중요사항누락» w y) ∨ (∃ e : Entity, («폐업신고» w e y)) ∨ (∃ e : Entity, («등록취소요청» w e y))))
     --| 행위: 등록취소 (x 가 정보공개서 y 의 등록을 취소함)
     act := fun w (x, y) => (∃ e : Entity, («등록취소» w e y)) }
 
@@ -1650,7 +1622,7 @@ def A6_5.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 예치가맹금 (x 는 예치기관에 예치된 가맹금)
     cond := fun w (x, i, e, a) => ((«가맹본부지급요청» w a x) ∧ («예치가맹금» w i) ∧ («지급요청시» w a))
     --| 행위: 지급 (e 는 예치기관이 예치가맹금을 지급하는 사건), 가맹본부 (x 는 가맹사업과 관련하여 가맹점운영권을 부여하는 사업자), 시한내10일 (요청 사건 a 에서 지급 사건 e 까지 10일 이내)
-    act := fun w (x, i, e, a) => (∃ e : Entity, ((«지급» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«가맹본부» w auto7) ∧ Sym.«상대방» w e auto7)) ∧ Sym.«대상» w e i ∧ (Sym.timely "10일 이내" "L009367.A6_5.P3" w a e))) }
+    act := fun w (x, i, e, a) => (∃ e : Entity, ((«지급» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«가맹본부» w auto7) ∧ Sym.«상대방» w e auto7)) ∧ Sym.«대상» w e i ∧ («시한내□» (.period { days := 10 }) w a e))) }
 
 --| 가맹사업거래의 공정화에 관한 법률 · L009367.A6_5.P4 · 규범 N5 (prohibition)
 def A6_5.N5 : NormB (Entity × Entity × Entity) :=
@@ -1681,7 +1653,7 @@ def A6_5.N7 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 예치기관장 (x 는 예치기관의 장)
     subject := fun w (x, i, a, e) => («예치기관장» w x)
     --| 조건: 부정지급요청 (가맹본부가 제4항을 위반하여 부정한 방법으로 지급을 요청함)
-    cond := fun w (x, i, a, e) => ((«제4호» w x i) ∧ («부정지급요청» w a))
+    cond := fun w (x, i, a, e) => ((«□» (.ref "L009367.A6_5.P5.I4") w x i) ∧ («부정지급요청» w a))
     --| 행위: 거부 (e 는 지급요청을 거부하는 사건), 변경요구 (e 는 가맹본부에 내용 변경을 요구하는 사건), 가맹본부 (x 는 가맹사업과 관련하여 가맹점운영권을 부여하는 사업자)
     act := fun w (x, i, a, e) => ((∃ e : Entity, ((«거부» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) ∨ (∃ e : Entity, ((«변경요구» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«가맹본부» w auto8) ∧ Sym.«상대방» w e auto8)) ∧ Sym.«대상» w e i))) }
 
@@ -1694,7 +1666,7 @@ def A6_5.N8 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 예치가맹금 (x 는 예치기관에 예치된 가맹금), 요청 (y 는 조정을 요청하는 주체(공정거래위원회 또는 분쟁당사자)이다)
     cond := fun w (x, i, a, e) => ((«예치가맹금» w i) ∧ («요청» w a x) ∧ («분쟁조정결과첨부» w a))
     --| 행위: 지급 (e 는 예치기관이 예치가맹금을 지급하는 사건), 가맹본부 (x 는 가맹사업과 관련하여 가맹점운영권을 부여하는 사업자), 시한내30일 (요청 사건 a 에서 지급·반환 사건 e 까지 30일 이내), 반환 (e 는 예치가맹금을 가맹점사업자에게 반환하는 사건), 가맹점사업자 (x 는 가맹본부로부터 가맹점운영권을 부여받은 사업자)
-    act := fun w (x, i, a, e) => ((∃ e : Entity, ((«지급» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«가맹본부» w auto9) ∧ Sym.«상대방» w e auto9)) ∧ Sym.«대상» w e i ∧ (Sym.timely "30일 이내" "L009367.A6_5.P6" w a e))) ∨ (∃ e : Entity, ((«반환» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«가맹점사업자» w auto10) ∧ Sym.«상대방» w e auto10)) ∧ Sym.«대상» w e i ∧ (Sym.timely "30일 이내" "L009367.A6_5.P6" w a e)))) }
+    act := fun w (x, i, a, e) => ((∃ e : Entity, ((«지급» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«가맹본부» w auto9) ∧ Sym.«상대방» w e auto9)) ∧ Sym.«대상» w e i ∧ («시한내□» (.period { days := 30 }) w a e))) ∨ (∃ e : Entity, ((«반환» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«가맹점사업자» w auto10) ∧ Sym.«상대방» w e auto10)) ∧ Sym.«대상» w e i ∧ («시한내□» (.period { days := 30 }) w a e)))) }
 
 --| 가맹사업거래의 공정화에 관한 법률 · L009367.A6_5.P7 · 규범 N9 (obligation)
 def A6_5.N9 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1858,7 +1830,7 @@ def A10.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 가맹본부 (x 는 가맹사업과 관련하여 가맹점운영권을 부여하는 사업자)
     subject := fun w (x, y, c, e) => («가맹본부» w x)
     --| 조건: 반환요구 (사건 e 에서 x 가 y 에게 가맹금의 반환을 서면으로 요구함), 제7조제3항위반 (x 는 제7조제3항을 위반한 가맹본부), 제9조제1항위반 (x 는 제9조제1항을 위반한 가맹본부), 중단일방적 (사건 e 에서 가맹본부가 정당한 사유 없이 가맹사업을 일방적으로 중단함)
-    cond := fun w (x, y, c, e) => (∃ r : Entity, ((«반환요구» w r y) ∧ Sym.«행위자» w r y ∧ Sym.«대상» w r c ∧ ((«제7조제3항위반» w x) ∨ («제9조제1항위반» w x) ∨ («중단일방적» w e x))))
+    cond := fun w (x, y, c, e) => (∃ r : Entity, ((«반환요구» w r y) ∧ Sym.«행위자» w r y ∧ Sym.«대상» w r c ∧ ((«□위반» (.ref "L009367.A7.P3") w x) ∨ («□위반» (.ref "L009367.A9.P1") w x) ∨ («중단일방적» w e x))))
     --| 행위: 반환기한 (사건 e 로부터 1개월 이내에 반환이 이루어짐), 가맹금반환 (사건 e 에서 가맹본부 x 가 가맹금 c 를 반환함)
     act := fun w (x, y, c, e) => (∃ r : Entity, ((«반환기한» w e r) ∧ («가맹금반환» w e x))) }
 
@@ -2186,7 +2158,7 @@ def A15.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 자율규약 (x 는 자율적으로 정한 규약), 심사요청받음 (x 가 사건 a 로 심사를 요청받음), 신청인 (y 는 심사를 신청한 자)
     cond := fun w (x, e, a, y, c) => (∃ k : Entity, ((«자율규약» w k) ∧ («심사요청받음» w x a) ∧ Sym.«대상» w a k ∧ (∃ z : Entity, ((«신청인» w z k) ∧ Sym.«상대방» w a z))))
     --| 행위: 통보 (x 가 사건 e 로 심사결과 c 를 신청인 y 에게 통보), 신청인 (y 는 심사를 신청한 자), 심사결과 (c 는 심사결과), 60일이내 (사건 a 로부터 사건 e 까지 60일 이내)
-    act := fun w (x, e, a, y, c) => (∃ k : Entity, ((«통보» w e x c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («신청인» w y k) ∧ Sym.«내용» w e c ∧ («심사결과» w c) ∧ (Sym.timely "그 요청을 받은 날부터 60일 이내" "L009367.A15.P3" w a e))) }
+    act := fun w (x, e, a, y, c) => (∃ k : Entity, ((«통보» w e x c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («신청인» w y k) ∧ Sym.«내용» w e c ∧ («심사결과» w c) ∧ (Quantity.span .le ({ days := 60 }) w a e))) }
 
 --| 가맹사업거래의 공정화에 관한 법률 · L009367.A15_4.P1 · 규범 N1 (permission)
 --| 권장 상대방은 가맹본부와 가맹점사업자이며 y 로 표기
@@ -2707,7 +2679,7 @@ def A29.N2 : NormB (Entity × Entity) :=
     --| 조건: 등록 (x 가 정보공개서 y 를 공정거래위원회 또는 시ㆍ도지사에게 등록한다)
     cond := fun w (x, e) => («등록/1» w x)
     --| 행위: 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e) => (∃ e : Entity, ((«갱신» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto30 : Entity, ((«5년마다» w auto30) ∧ («기한» w e auto30))))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«갱신» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto30 : Entity, ((«□마다» (.period { years := 5 }) w auto30) ∧ («기한» w e auto30))))) }
 
 --| 가맹사업거래의 공정화에 관한 법률 · L009367.A29.P3 · 규범 N3 (obligation)
 def A29.N3 : NormB (Entity × Entity) :=
@@ -2925,7 +2897,7 @@ def A32.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w g => True
     --| 행위: 조사개시대상 (x 는 이 법에 따라 공정거래위원회의 조사개시대상이 되는 가맹사업거래), 거래종료 (사건 e 는 거래 x 의 종료 (그 날짜)), 3년경과 (사건 e 로부터 3년이 경과함 (기준 사건 기간)), 조정신청 (x 는 분쟁당사자의 조정 신청), 신고 (x 가 정보공개서 y 의 경미한 사항 변경을 신고한다)
-    act := fun w g => ((«조사개시대상» w g) ↔ (∃ e : Entity, (((«거래종료» w e g) ∧ ¬ («3년경과» w e g)) ∨ (∃ e2 : Entity, («조정신청/2» w e2 g)) ∨ (∃ e3 : Entity, («신고» w e3 g)))))
+    act := fun w g => ((«조사개시대상» w g) ↔ (∃ e : Entity, (((«거래종료» w e g) ∧ ¬ (Quantity.span .ge ({ years := 3 }) w e g)) ∨ (∃ e2 : Entity, («조정신청/2» w e2 g)) ∨ (∃ e3 : Entity, («신고» w e3 g)))))
     --| 면제: 조정신청 (x 는 분쟁당사자의 조정 신청), 신고 (x 가 정보공개서 y 의 경미한 사항 변경을 신고한다)
     exempt := fun w g => (∃ e : Entity, ((«조정신청/2» w e g) ∨ («신고» w e g))) }
 
@@ -2962,7 +2934,7 @@ def A32_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공정거래위원회 (x 는 공정거래위원회이다)
     subject := fun w (x, e, c) => («공정거래위원회» w x)
     --| 조건: 제1항서면실태조사실시 (x 가 제1항에 따른 서면실태조사를 실시하려는 경우 (y 는 그 사건))
-    cond := fun w (x, e, c) => (∃ f : Entity, («제1항서면실태조사실시» w x f))
+    cond := fun w (x, e, c) => (∃ f : Entity, («□서면실태조사실시» (.ref "L009367.A32_2.P1") w x f))
     --| 행위: 계획수립 (사건 e 로 x 가 조사계획 c 를 수립)
     act := fun w (x, e, c) => (∃ e : Entity, ((«계획수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) }
 
@@ -2973,7 +2945,7 @@ def A32_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공정거래위원회 (x 는 공정거래위원회이다)
     subject := fun w (x, y, c) => («공정거래위원회» w x)
     --| 조건: 제1항서면실태조사실시 (x 가 제1항에 따른 서면실태조사를 실시하려는 경우 (y 는 그 사건)), 조사대상자 (x 는 서면실태조사 조사대상자)
-    cond := fun w (x, y, c) => (∃ f : Entity, ((«제1항서면실태조사실시» w x f) ∧ («조사대상자» w y)))
+    cond := fun w (x, y, c) => (∃ f : Entity, ((«□서면실태조사실시» (.ref "L009367.A32_2.P1") w x f) ∧ («조사대상자» w y)))
     --| 행위: 자료요구 (사건 e 로 x 가 조사대상자 y 에게 자료 c 제출을 요구)
     act := fun w (x, y, c) => (∃ e : Entity, ((«자료요구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c)) }
 
@@ -2984,7 +2956,7 @@ def A32_2.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공정거래위원회 (x 는 공정거래위원회이다)
     subject := fun w (x, y, e, c) => («공정거래위원회» w x)
     --| 조건: 제2항자료요구 (x 가 제2항에 따라 자료 제출을 요구하는 경우 (y 는 그 사건)), 조사대상자 (x 는 서면실태조사 조사대상자)
-    cond := fun w (x, y, e, c) => (∃ g : Entity, ((«제2항자료요구» w x g) ∧ («조사대상자» w y)))
+    cond := fun w (x, y, e, c) => (∃ g : Entity, ((«□자료요구» (.ref "L009367.A32_2.P2") w x g) ∧ («조사대상자» w y)))
     --| 행위: 서면통지 (e 는 서면으로 한 통지)
     act := fun w (x, y, e, c) => (∃ e : Entity, ((«서면통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c)) }
 
@@ -2996,7 +2968,7 @@ def A32_2.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 가맹본부 (x 는 가맹사업과 관련하여 가맹점운영권을 부여하는 사업자)
     subject := fun w (x, y, e, c) => («가맹본부» w x)
     --| 조건: 가맹점사업자 (x 는 가맹본부로부터 가맹점운영권을 부여받은 사업자), 제2항자료 (x 는 제2항에 따른 자료)
-    cond := fun w (x, y, e, c) => (∃ z : Entity, ((«가맹점사업자» w y) ∧ («제2항자료» w c)))
+    cond := fun w (x, y, e, c) => (∃ z : Entity, ((«가맹점사업자» w y) ∧ («□자료» (.ref "L009367.A32_2.P2") w c)))
     --| 행위: 자료미제출요구 (사건 e 로 가맹본부 x 가 가맹점사업자 y 에게 자료 미제출 또는 거짓 자료 제출을 요구)
     act := fun w (x, y, e, c) => ¬ (∃ e : Entity, ((«자료미제출요구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c)) }
 
@@ -3103,7 +3075,7 @@ def A34.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 가맹본부 (x 는 가맹사업과 관련하여 가맹점운영권을 부여하는 사업자)
     subject := fun w (x, i, r) => («가맹본부» w x)
     --| 조건: 가맹본부 (x 는 가맹사업과 관련하여 가맹점운영권을 부여하는 사업자), 기간경과 (사건 e 로부터 14일(자문 시 7일) 경과 (기간 산정은 y 의 자문 여부에 따름))
-    cond := fun w (x, i, r) => ((«가맹본부» w x) ∧ («권고받음/2» w x r) ∧ (∃ auto38 : Entity, ((«10일이내» w auto38) ∧ («기간경과» w r auto38))))
+    cond := fun w (x, i, r) => ((«가맹본부» w x) ∧ («권고받음/2» w x r) ∧ (∃ auto38 : Entity, ((Quantity.denotes w auto38 (.bound .le (.period { days := 10 }))) ∧ («기간경과» w r auto38))))
     --| 행위: 수락여부통지 (가맹본부 x 가 사건 e 로 수락 여부를 공정거래위원회 y 에 통지함), 공정거래위원회 (x 는 공정거래위원회이다)
     act := fun w (x, i, r) => (∃ e : Entity, ((∃ auto39 : Entity, ((«공정거래위원회» w auto39) ∧ («수락여부통지» w e x auto39))) ∧ Sym.«행위자» w e x)) }
 
@@ -3236,9 +3208,9 @@ def A37_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 가맹본부 (x 는 가맹사업과 관련하여 가맹점운영권을 부여하는 사업자)
     subject := fun w (x, y, a) => («가맹본부» w x)
     --| 조건: 제9조1항위반 (x 가 제9조제1항 위반), 제12조1항1호위반 (x 가 제12조제1항제1호 위반), 제12조5위반 (x 가 제12조의5 위반), 손해발생 (행위 a 로 인해 주체 x 가 상대 y 에게 손해를 입혔다)
-    cond := fun w (x, y, a) => (((«제9조1항위반» w y) ∨ («제12조1항1호위반» w y) ∨ («제12조5위반» w y)) ∧ («손해발생» w a x y))
+    cond := fun w (x, y, a) => (((«□위반» (.ref "L009367.A9.P1") w y) ∨ («□위반» (.ref "L009367.A12.P1.I1") w y) ∨ («제12조5위반» w y)) ∧ («손해발생» w a x y))
     --| 행위: 손해배상 (x 는 손해 y 의 배상 (배상 행위·채무))
-    act := fun w (x, y, a) => (∃ b : Entity, ((«손해배상» w b a) ∧ (∃ auto41 : Entity, ((«3배» w auto41) ∧ («책임상한» w b auto41)))))
+    act := fun w (x, y, a) => (∃ b : Entity, ((«손해배상» w b a) ∧ (∃ auto41 : Entity, ((Quantity.denotes w auto41 (.times (mkRat 3 1))) ∧ («책임상한» w b auto41)))))
     --| 면제: 입증 (입증한 경우)
     exempt := fun w (x, y, a) => (∃ auto42 : Entity, ((«고의또는과실없음» w auto42) ∧ (Sym.evaluative2 "입증한 경우" "L009367.A37_2.P1" w x auto42))) }
 

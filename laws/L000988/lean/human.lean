@@ -25,6 +25,8 @@ opaque «정회원» : World → Entity → Prop
 opaque «총회선출» : World → Entity → Prop
 opaque «회원» : World → Entity → Prop
 
+opaque «출석□찬성» : Quantity.Value → World → Entity → Prop
+
 opaque «설립» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -544,7 +546,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 조건: 의결사항 (x 는 총회가 특례 의결로 처리하는 사항 (정관변경, 예산결산, 해산청산, 중요자산처분))
     cond := fun w (x, y) => («의결사항» w y)
     --| 행위: 재적과반출석 (재적 대의원 과반수의 출석), 출석3분의2찬성 (출석 대의원 3분의 2 이상의 찬성), 의결 (사건 e 로 총회가 c 를 의결함)
-    act := fun w (x, y) => (∃ b : Entity, ((OT.evaluative "재적 대의원 과반수의 출석" "L000988.A9" w b) ∧ (OT.evaluative "출석 대의원 3분의 2 이상의 찬성" "L000988.A9" w b) ∧ («의결» w x y))) }
+    act := fun w (x, y) => (∃ b : Entity, ((OT.evaluative "재적 대의원 과반수의 출석" "L000988.A9" w b) ∧ («출석□찬성» (.ratio (mkRat 2 3)) w b) ∧ («의결» w x y))) }
 
 --| 대한민국재향경찰회법 · L000988.A10.P1 · 규범 N1 (obligation)
 def A10.N1 : NormB (Entity × Entity) :=

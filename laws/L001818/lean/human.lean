@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001818
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
-opaque «3년마다» : World → Entity → Prop
 opaque «가벼운변경» : World → Entity → Prop
 opaque «각호해당처분/1» : World → Entity → Prop
 opaque «감독» : World → Entity → Prop
@@ -25,7 +23,6 @@ opaque «검사기준부적합/1» : World → Entity → Prop
 opaque «검사자» : World → Entity → Prop
 opaque «결정집행/3» : World → Entity → Entity → Entity → Prop
 opaque «경과» : World → Entity → Prop
-opaque «경과5년» : World → Entity → Prop
 opaque «고려» : World → Entity → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
@@ -104,7 +101,6 @@ opaque «보유» : World → Entity → Entity → Prop
 opaque «보조/1» : World → Entity → Prop
 opaque «부과징수/1» : World → Entity → Prop
 opaque «부담하게» : World → Entity → Prop
-opaque «부동산등기법제99조» : World → Entity → Prop
 opaque «부정등록/1» : World → Entity → Prop
 opaque «불이행» : World → Entity → Entity → Prop
 opaque «비슷» : World → Entity → Entity → Prop
@@ -232,11 +228,6 @@ opaque «적정/1» : World → Entity → Prop
 opaque «정수장위생안전인증받으려» : World → Entity → Prop
 opaque «정수처리기준위반/1» : World → Entity → Prop
 opaque «정하여고시/1» : World → Entity → Prop
-opaque «제1항제3호해당» : World → Entity → Prop
-opaque «제21조제6항» : World → Entity → Prop
-opaque «제2항요금체계» : World → Entity → Prop
-opaque «제52조» : World → Entity → Prop
-opaque «제61조» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제작사용» : World → Entity → Entity → Prop
 opaque «제조/3» : World → Entity → Entity → Entity → Prop
@@ -290,6 +281,14 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «확립» : World → Entity → Entity → Prop
 opaque «효율적운영필요» : World → Entity → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□요금체계» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «경과□» : Quantity.Value → World → Entity → Prop
+opaque «부지면적□» : Quantity.Value → World → Entity → Prop
+opaque «자격취소후□» : Quantity.Value → World → Entity → Prop
+opaque «정지기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «관로» : World → Entity → Prop
 
@@ -1248,8 +1247,6 @@ opaque «응시자» : World → Entity → Entity → Prop
 
 opaque «시험응시자격정지» : World → Entity → Entity → Prop
 
-opaque «정지기간3년» : World → Entity → Prop
-
 opaque «과실» : World → Entity → Entity → Prop
 
 opaque «고의» : World → Entity → Entity → Prop
@@ -1299,8 +1296,6 @@ opaque «파산복권미완료» : World → Entity → Prop
 opaque «관련법위반실형» : World → Entity → Prop
 
 opaque «관련법위반집행유예» : World → Entity → Prop
-
-opaque «자격취소후3년내» : World → Entity → Prop
 
 opaque «자격증교부» : World → Entity → Entity → Prop
 
@@ -1841,8 +1836,6 @@ opaque «공업용수도시설» : World → Entity → Prop
 opaque «공업용수» : World → Entity → Prop
 
 opaque «수도공급구역» : World → Entity → Prop
-
-opaque «부지면적30만제곱미터이상» : World → Entity → Prop
 
 opaque «인가(x,y)» : World → Entity → Entity → Prop
 
@@ -2716,7 +2709,7 @@ def A4.N24 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, e, c) => («기후에너지환경부장관» w x)
     --| 조건: 국가수도기본계획 (x 는 국가수도기본계획)
-    cond := fun w (x, e, c) => (∃ c : Entity, ((«국가수도기본계획» w c) ∧ («수립됨» w c) ∧ («경과5년» w c)))
+    cond := fun w (x, e, c) => (∃ c : Entity, ((«국가수도기본계획» w c) ∧ («수립됨» w c) ∧ («경과□» (.period { years := 5 }) w c)))
     --| 행위: 재검토 (사건 e 로 수도정비계획의 타당성을 재검토함), 변경 (사건 e 로 대상을 변경)
     act := fun w (x, e, c) => (∃ e2 : Entity, (∃ e c2 : Entity, ((«재검토» w e c) ∧ Sym.«행위자» w e x ∧ («변경» w e2 c)))) }
 
@@ -3328,7 +3321,7 @@ def A12.N4 : NormB (Entity × Entity) :=
     --| 주체: 수도사업자 (x 는 일반수도사업자 또는 공업용수도사업자)
     subject := fun w (x, e) => («수도사업자» w x)
     --| 조건: -
-    cond := fun w (x, e) => (∃ c : Entity, ((«제2항요금체계» w c) ∧ («확립» w x c)))
+    cond := fun w (x, e) => (∃ c : Entity, ((«□요금체계» (.ref "L001818.A12.P2") w c) ∧ («확립» w x c)))
     --| 행위: 절약유도 (x 가 요금체계 확립 시 수요자의 물 절약을 유도함), 재원확보노력 (x 가 비용 및 사업 계속성 유지에 필요한 재원을 요금수입으로 확보하도록 노력함)
     act := fun w (x, e) => ((«절약유도» w x e) ∧ («재원확보노력» w x e)) }
 
@@ -3718,7 +3711,7 @@ def A14_8.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 불복 (x 가 권고 또는 명령에 불복한다), 통지인지 (a 시점에 x 가 권고 또는 명령 y 가 있음을 알게 됨)
     cond := fun w (x, i, a) => ((«수거등권고명령» w i) ∧ («받음» w x i) ∧ («불복» w x) ∧ («통지인지» w a x i))
     --| 행위: 해제신청 (사건 e 는 권고 또는 명령 y 의 전부 또는 일부 해제를 신청하는 행위), 기후에너지환경부장관 (x 는 기후에너지환경부장관)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«해제신청» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto18 : Entity, ((«기후에너지환경부장관» w auto18) ∧ Sym.«상대방» w e auto18)) ∧ (∃ auto19 : Entity, ((«30일» w auto19) ∧ («기한내» w a e auto19))))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«해제신청» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto18 : Entity, ((«기후에너지환경부장관» w auto18) ∧ Sym.«상대방» w e auto18)) ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.period { days := 30 })) ∧ («기한내» w a e auto19))))) }
 
 --| 수도법 · L001818.A14_8.P2 · 규범 N2 (obligation)
 --| 단서는 30일 범위 내 기간 연장을 허용하는 예외
@@ -3730,7 +3723,7 @@ def A14_8.N2 : NormB (Entity × Entity) :=
     --| 조건: 해제신청 (사건 e 는 권고 또는 명령 y 의 전부 또는 일부 해제를 신청하는 행위)
     cond := fun w (k, x) => (∃ f : Entity, ((«해제신청» w f k) ∧ Sym.«상대방» w f x))
     --| 행위: 해제여부결정 (사건 e 는 신청 k 에 대해 권고·명령 해제 여부를 결정하는 행위)
-    act := fun w (k, x) => (∃ d : Entity, ((«해제여부결정» w d k) ∧ Sym.«행위자» w d x ∧ (∃ auto20 : Entity, ((«30일» w auto20) ∧ («기한내» w k d auto20)))))
+    act := fun w (k, x) => (∃ d : Entity, ((«해제여부결정» w d k) ∧ Sym.«행위자» w d x ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.period { days := 30 })) ∧ («기한내» w k d auto20)))))
     --| 면제: 부득이사정 (기간 내 결정이 불가능한 부득이한 사정), 기간연장 (사건 e 는 결정 기간 a 를 연장하는 행위)
     exempt := fun w (k, x) => ((OT.evaluative "부득이한 사정" "L001818.A14_8.P2" w k) ∧ (∃ g : Entity, ((«기간연장» w g k) ∧ Sym.«행위자» w g x))) }
 
@@ -3894,7 +3887,7 @@ def A17.N3 : NormB (Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, y) => («시도지사» w x)
     --| 조건: 인가 (c 는 전용상수도 설치에 관한 인가 행위(사건 e 의 내용))
-    cond := fun w (x, y) => ((«인가» w x y) ∧ («관할구역도시» w y) ∧ («제1항제3호해당» w y))
+    cond := fun w (x, y) => ((«인가» w x y) ∧ («관할구역도시» w y) ∧ («□해당» (.ref "L001818.A17.P1.I3") w y))
     --| 행위: 협의 (사건 e 로 기본계획을 미리 협의), 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     act := fun w (x, y) => (∃ e : Entity, ((«협의/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto24 : Entity, ((«기후에너지환경부장관» w auto24) ∧ Sym.«상대방» w e auto24)) ∧ Sym.«대상» w e y)) }
 
@@ -4566,7 +4559,7 @@ def A24_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 시험부정행위 (사람 x 가 시험 y 에서 부정한 행위를 함), 시험정지 (x 는 정수시설운영관리사 자격시험을 정지한 것), 시험무효 (x 는 정수시설운영관리사 자격시험을 무효로 한 것), 합격결정취소 (x 는 정수시설운영관리사 자격시험의 합격결정을 취소한 것)
     cond := fun w (x, k, d) => ((«시험부정행위» w k x) ∧ ((«시험정지» w k) ∨ («시험무효» w k) ∨ («합격결정취소» w k)))
     --| 행위: 시험응시자격정지 (x 에게 기간 y 동안 시험응시 자격을 정지함), 정지기간3년 (x 는 정지 기간 3년)
-    act := fun w (x, k, d) => ((«시험응시자격정지» w x d) ∧ («정지기간3년» w d)) }
+    act := fun w (x, k, d) => ((«시험응시자격정지» w x d) ∧ («정지기간□» (.period { years := 3 }) w d)) }
 
 --| 수도법 · L001818.A25.P1 · 규범 N1 (permission)
 --| 단서 제1호·제2호 해당 시 취소 의무 (N1 단서는 별도 규범화 필요)
@@ -4601,7 +4594,7 @@ def A25_2.N2 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 성년후견피선고 (x 는 피성년후견인), 파산복권미완료 (x 는 파산선고를 받고 복권되지 아니한 사람), 관련법위반실형 (x 는 관련 법률을 위반하여 금고 이상의 실형이 집행 종료·면제되고 2년이 지나지 아니함), 관련법위반집행유예 (x 는 관련 법률 위반으로 금고 이상 형의 집행유예 기간 중에 있음), 자격취소후3년내 (x 는 제25조의3에 따라 자격이 취소된 날부터 3년이 지나지 아니함 (제25조의2제2항제1·2호 사유 제외))
-    cond := fun w x => ((«성년후견피선고» w x) ∨ («파산복권미완료» w x) ∨ («관련법위반실형» w x) ∨ («관련법위반집행유예» w x) ∨ («자격취소후3년내» w x))
+    cond := fun w x => ((«성년후견피선고» w x) ∨ («파산복권미완료» w x) ∨ («관련법위반실형» w x) ∨ («관련법위반집행유예» w x) ∨ («자격취소후□» (.bound .le (.period { years := 3 })) w x))
     --| 행위: -
     act := fun w x => («상수도관망시설운영관리사되다» w x) }
 
@@ -5010,7 +5003,7 @@ def A29_2.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 실태조사실시 (e 는 실태조사를 실시하는 사건), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, c) => (∃ e c : Entity, ((«실태조사실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto44 : Entity, ((«3년마다» w auto44) ∧ («기간/2» w e auto44))))) }
+    act := fun w (x, c) => (∃ e c : Entity, ((«실태조사실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto44 : Entity, ((«□마다» (.period { years := 3 }) w auto44) ∧ («기간/2» w e auto44))))) }
 
 --| 수도법 · L001818.A29_2.P2 · 규범 N3 (power)
 def A29_2.N3 : NormB (Entity × Entity × Entity) :=
@@ -5760,7 +5753,7 @@ def A48.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, f, e) => («국가» w x)
     --| 조건: 공장 (x 는 산업집적활성화 및 공장설립에 관한 법률상 공장), 수도공급구역 (x 는 국가수도기본계획의 수도공급구역), 부지면적30만제곱미터이상 (x 의 부지면적이 30만제곱미터 이상이다)
-    cond := fun w (x, f, e) => ((«공장» w f) ∧ («수도공급구역» w f) ∧ («부지면적30만제곱미터이상» w f))
+    cond := fun w (x, f, e) => ((«공장» w f) ∧ («수도공급구역» w f) ∧ («부지면적□» (.bound .ge (.amount (mkRat 300000 1) "㎡")) w f))
     --| 행위: 설치 (행위자 x 가 대상 i(소화전)를 설치한다), 공업용수도시설 (x 는 공업용수도시설)
     act := fun w (x, f, e) => (∃ e : Entity, ((«설치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f ∧ (∃ auto55 : Entity, ((«공업용수도시설» w auto55) ∧ Sym.«내용» w e auto55)))) }
 
@@ -5883,7 +5876,7 @@ def A54.N1 : NormB (Entity) :=
     --| 조건: 전용공업용수도 (x 는 수도사업 외에 원수·정수를 공업용으로 처리해 사용하는 수도)
     cond := fun w x => («전용공업용수도» w x)
     --| 행위: 준용대상2 (조문 c 가 전용공업용수도 x 에 준용됨)
-    act := fun w x => ((∃ auto56 : Entity, ((«제21조제6항» w auto56) ∧ («준용대상2» w x auto56))) ∧ (∃ auto57 : Entity, ((«제52조» w auto57) ∧ («준용대상2» w x auto57))) ∧ (∃ auto58 : Entity, ((«제61조» w auto58) ∧ («준용대상2» w x auto58)))) }
+    act := fun w x => ((∃ auto56 : Entity, ((Quantity.denotes w auto56 (.ref "L001818.A21.P6")) ∧ («준용대상2» w x auto56))) ∧ (∃ auto57 : Entity, ((Quantity.denotes w auto57 (.ref "L001818.A52")) ∧ («준용대상2» w x auto57))) ∧ (∃ auto58 : Entity, ((Quantity.denotes w auto58 (.ref "L001818.A61")) ∧ («준용대상2» w x auto58)))) }
 
 --| 수도법 · L001818.A55.P1 · 규범 N1 (obligation)
 --| 기후에너지환경부령에 따른 방법·절차는 위임
@@ -6085,7 +6078,7 @@ def A60_3.N2 : NormB (Entity × Entity) :=
     --| 조건: 재결 (사건 e 는 수용 또는 사용의 재결)
     cond := fun w (x, e) => (∃ e : Entity, ((«재결/1» w e) ∧ Sym.«행위자» w e x))
     --| 행위: 설정등기신청 (사건 e 는 개체 r 의 설정등기 또는 이전등기 신청), 단독신청 (사건 e 는 등기권리자 단독의 신청), 준용 (사건 e 는 부동산등기법 제99조의 준용)
-    act := fun w (x, e) => (∃ r : Entity, (∃ f : Entity, ((«설정등기신청» w f r) ∧ Sym.«행위자» w f x ∧ («단독신청/1» w f) ∧ (∃ auto61 : Entity, ((«부동산등기법제99조» w auto61) ∧ («준용» w f auto61)))))) }
+    act := fun w (x, e) => (∃ r : Entity, (∃ f : Entity, ((«설정등기신청» w f r) ∧ Sym.«행위자» w f x ∧ («단독신청/1» w f) ∧ (∃ auto61 : Entity, ((Quantity.denotes w auto61 (.ref "L001697.A99")) ∧ («준용» w f auto61)))))) }
 
 --| 수도법 · L001818.A60_3.P4 · 규범 N4 (constitutive)
 --| 민법 제280조·제281조 적용 배제 (overrides)
@@ -7022,7 +7015,8 @@ def A81.I1 : SanctionB :=
     --| 부과 요건: 수도사업인가 (x 가 사건 e 로 수도사업 인가를 받음), 경영 (x 가 수도사업 c 를 경영함)
     trigger := fun w x => (∃ e c : Entity, ((«수도사업인가/1» w e) ∧ Sym.«행위자» w e x ∧ («경영» w e c)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 수도법 · L001818.A83.I1_2 · 형벌 (필수, 법원)
 def A83.I1_2 : SanctionB :=
@@ -7032,7 +7026,8 @@ def A83.I1_2 : SanctionB :=
     --| 부과 요건: 인증부정취득 (x 가 거짓이나 그 밖의 부정한 방법으로 인증 i 를 취득함)
     trigger := fun w x => (∃ i : Entity, («인증부정취득» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수도법 · L001818.A83.I1_3 · 형벌 (필수, 법원)
 def A83.I1_3 : SanctionB :=
@@ -7042,7 +7037,8 @@ def A83.I1_3 : SanctionB :=
     --| 부과 요건: 인증미취득제품공급 (x 가 제14조제8항 기준에 맞지 않거나 인증을 받지 아니한 제품등 i 를 제조·수입·공급·판매함)
     trigger := fun w x => (∃ i : Entity, («인증미취득제품공급» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수도법 · L001818.A83.I1_4 · 형벌 (필수, 법원)
 def A83.I1_4 : SanctionB :=
@@ -7052,7 +7048,8 @@ def A83.I1_4 : SanctionB :=
     --| 부과 요건: 인증미취득자재사용 (x 가 인증을 받지 아니하거나 기준에 맞지 아니한 수도용 자재·제품 i 를 사용함)
     trigger := fun w x => (∃ i : Entity, («인증미취득자재사용» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수도법 · L001818.A83.I1_5 · 형벌 (필수, 법원)
 def A83.I1_5 : SanctionB :=
@@ -7062,7 +7059,8 @@ def A83.I1_5 : SanctionB :=
     --| 부과 요건: 인증표시위반 (x 가 인증표시를 하지 않거나 인증 내용과 다르게 표시함)
     trigger := fun w x => (∃ i : Entity, («인증표시위반/2» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수도법 · L001818.A83.I2 · 형벌 (필수, 법원)
 def A83.I2 : SanctionB :=
@@ -7072,7 +7070,8 @@ def A83.I2 : SanctionB :=
     --| 부과 요건: 무인가변경 (x 가 인가를 받지 아니하고 인가된 사항 i 를 변경함)
     trigger := fun w x => (∃ i : Entity, («무인가변경» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수도법 · L001818.A83.I3 · 형벌 (필수, 법원)
 def A83.I3 : SanctionB :=
@@ -7082,7 +7081,8 @@ def A83.I3 : SanctionB :=
     --| 부과 요건: 저수조기준위반설치 (x 가 기준에 맞지 아니하게 저수조 i 를 설치함)
     trigger := fun w x => (∃ i : Entity, («저수조기준위반설치» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수도법 · L001818.A83.I4 · 형벌 (필수, 법원)
 def A83.I4 : SanctionB :=
@@ -7092,7 +7092,8 @@ def A83.I4 : SanctionB :=
     --| 부과 요건: 수도시설침해 (x 가 사전 동의 없이 기존 수도관으로부터 분기하거나 수도시설 i 를 변조·손괴함)
     trigger := fun w x => (∃ i : Entity, («수도시설침해» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수도법 · L001818.A83.I5 · 형벌 (필수, 법원)
 def A83.I5 : SanctionB :=
@@ -7102,7 +7103,8 @@ def A83.I5 : SanctionB :=
     --| 부과 요건: 자격증대여 (x 가 자격증을 다른 사람 y 에게 대여함)
     trigger := fun w x => (∃ i : Entity, («자격증대여» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수도법 · L001818.A83.I5_2 · 형벌 (필수, 법원)
 def A83.I5_2 : SanctionB :=
@@ -7112,7 +7114,8 @@ def A83.I5_2 : SanctionB :=
     --| 부과 요건: 자격증대여받음알선 (x 가 자격증 i 를 대여받거나 그 대여를 알선함)
     trigger := fun w x => (∃ i : Entity, («자격증대여받음알선» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수도법 · L001818.A83.I6 · 형벌 (필수, 법원)
 def A83.I6 : SanctionB :=
@@ -7122,7 +7125,8 @@ def A83.I6 : SanctionB :=
     --| 부과 요건: 위생조치미이행 (x 가 제33조 소독등위생조치 또는 지도·감독을 하지 아니함)
     trigger := fun w x => (∃ i : Entity, («위생조치미이행» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수도법 · L001818.A83.I7 · 형벌 (필수, 법원)
 def A83.I7 : SanctionB :=
@@ -7132,7 +7136,8 @@ def A83.I7 : SanctionB :=
     --| 부과 요건: 주민상황미고지 (x 가 수돗물 공급 정지 시 주민에게 상황을 알리지 아니하거나 필요한 조치를 강구하지 아니함)
     trigger := fun w x => (∃ i : Entity, («주민상황미고지» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수도법 · L001818.A83.I8 · 형벌 (필수, 법원)
 def A83.I8 : SanctionB :=
@@ -7142,7 +7147,8 @@ def A83.I8 : SanctionB :=
     --| 부과 요건: 공급규정미승인 (x 가 인가관청의 승인을 받지 아니하거나 승인 사항을 변경함)
     trigger := fun w x => (∃ i : Entity, («공급규정미승인» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수도법 · L001818.A83.I9 · 형벌 (필수, 법원)
 def A83.I9 : SanctionB :=
@@ -7152,7 +7158,8 @@ def A83.I9 : SanctionB :=
     --| 부과 요건: 긴급급수명령위반 (x 가 긴급 급수 지원 명령 i 를 위반함)
     trigger := fun w x => (∃ i : Entity, («긴급급수명령위반» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수도법 · L001818.A83.I10 · 형벌 (필수, 법원)
 def A83.I10 : SanctionB :=
@@ -7162,7 +7169,8 @@ def A83.I10 : SanctionB :=
     --| 부과 요건: 무허가폐업휴업 (x 가 허가 없이 수도사업의 전부 또는 일부 i 를 폐업하거나 휴업함)
     trigger := fun w x => (∃ i : Entity, («무허가폐업휴업» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수도법 · L001818.A83.I11 · 형벌 (필수, 법원)
 def A83.I11 : SanctionB :=
@@ -7172,7 +7180,8 @@ def A83.I11 : SanctionB :=
     --| 부과 요건: 기술진단미실시 (x 가 수도시설 i 에 대한 기술진단을 실시하지 아니함)
     trigger := fun w x => (∃ i : Entity, («기술진단미실시» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수도법 · L001818.A84.I1 · 벌금 (필수, 법원)
 def A84.N1 : SanctionB :=
@@ -7182,7 +7191,8 @@ def A84.N1 : SanctionB :=
     --| 부과 요건: 상수도관망관리대행 (사건 e 에서 x 가 상수도관망관리대행업을 함), 등록안함 (x 는 제21조의4제1항에 따라 등록을 하지 않음), 부정등록 (x 가 거짓이나 그 밖의 부정한 방법으로 등록 i 를 한 상태)
     trigger := fun w x => (∃ e : Entity, ((«상수도관망관리대행/1» w e) ∧ Sym.«행위자» w e x ∧ ((«등록안함» w x) ∨ («부정등록/1» w x))))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 수도법 · L001818.A84.I1_2 · 벌금 (필수, 법원)
 def A84.N2 : SanctionB :=
@@ -7192,7 +7202,8 @@ def A84.N2 : SanctionB :=
     --| 부과 요건: 저수조청소업경영 (사건 e 에서 x 가 저수조청소업을 경영함), 신고안함 (x 는 제34조제1항에 따른 신고를 하지 않음), 부정신고 (x 는 거짓이나 그 밖의 부정한 방법으로 신고함)
     trigger := fun w x => (∃ e : Entity, ((«저수조청소업경영» w e x) ∧ ((«신고안함» w x) ∨ («부정신고» w x))))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 수도법 · L001818.A84.I2 · 벌금 (필수, 법원)
 def A84.N3 : SanctionB :=
@@ -7202,7 +7213,8 @@ def A84.N3 : SanctionB :=
     --| 부과 요건: 폐쇄명령받음 (x 는 제35조에 따른 사업장 폐쇄 명령을 받음), 계속경영 (사건 e 에서 x 가 저수조청소업을 계속함)
     trigger := fun w x => ((«폐쇄명령받음» w x) ∧ (∃ e : Entity, («계속경영» w e x)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 수도법 · L001818.A84.I4 · 벌금 (필수, 법원)
 def A84.N4 : SanctionB :=
@@ -7212,7 +7224,8 @@ def A84.N4 : SanctionB :=
     --| 부과 요건: 준용출입행위 (사건 e 는 x 가 제61조제1항에 따른 타인 토지 출입·일시사용 행위를 함), 허가동의없음 (x 는 준용되는 국토계획법 제130조제2항부터 제4항에 따른 허가 또는 동의를 받지 않음)
     trigger := fun w x => (∃ e : Entity, ((«준용출입행위» w e x) ∧ («허가동의없음» w x)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 수도법 · L001818.A86 · 벌금 (필수, 법원)
 def A86.N1_2 : SanctionB :=

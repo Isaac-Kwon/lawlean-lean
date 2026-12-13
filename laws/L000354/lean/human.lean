@@ -102,15 +102,6 @@ opaque «적용/3» : World → Entity → Entity → Entity → Prop
 opaque «전화권유판매자» : World → Entity → Prop
 opaque «정지조치/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제16조» : World → Entity → Prop
-opaque «제17조» : World → Entity → Prop
-opaque «제18조» : World → Entity → Prop
-opaque «제30조» : World → Entity → Prop
-opaque «제37조» : World → Entity → Prop
-opaque «제43조제8항» : World → Entity → Prop
-opaque «제7조» : World → Entity → Prop
-opaque «제8조» : World → Entity → Prop
-opaque «제9조» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «주체» : World → Entity → Entity → Prop
 opaque «준용/1» : World → Entity → Prop
@@ -139,6 +130,17 @@ opaque «협의/1» : World → Entity → Prop
 opaque «효력발생» : World → Entity → Prop
 opaque «후원방문판매자» : World → Entity → Prop
 opaque «후원수당기준» : World → Entity → Prop
+
+opaque «□계약» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «거래기간□» : Quantity.Value → World → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «보존기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «준용□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
+
+opaque «제1호취소» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -193,8 +195,6 @@ opaque «계약서발급규정» : World → Entity → Entity → Prop
 opaque «계속거래규율» : World → Entity → Entity → Prop
 
 opaque «선불식할부거래» : World → Entity → Prop
-
-opaque «제7조제1항계약» : World → Entity → Prop
 
 opaque «전화권유판매에관한» : World → Entity → Prop
 
@@ -376,8 +376,6 @@ opaque «자료제출요구» : World → Entity → Entity → Prop
 
 opaque «다단계판매계약» : World → Entity → Prop
 
-opaque «준용제7조» : World → Entity → Entity → Prop
-
 opaque «문서» : World → Entity → Prop
 
 opaque «방문판매자등» : World → Entity → Prop
@@ -434,8 +432,6 @@ opaque «백분의삼십오» : World → Entity → Entity → Nat
 opaque «출고제공시점» : World → Entity → Entity → Prop
 
 opaque «지급사유발생시점» : World → Entity → Entity → Prop
-
-opaque «산정단위1년» : World → Entity → Entity → Prop
 
 opaque «위탁공급가격» : World → Entity → Entity → Prop
 
@@ -597,13 +593,9 @@ opaque «용역자동갱신계약» : World → Entity → Prop
 
 opaque «종료임박통지» : World → Entity → Entity → Prop
 
-opaque «거래기간2개월이내» : World → Entity → Prop
-
 opaque «재계약의사표시» : World → Entity → Entity → Prop
 
 opaque «미성년자계약» : World → Entity → Entity → Prop
-
-opaque «준용제7조3항» : World → Entity → Entity → Prop
 
 opaque «거래조건이행» : World → Entity → Entity → Prop
 
@@ -1079,8 +1071,6 @@ opaque «재신청» : World → Entity → Entity → Prop
 
 opaque «재동의의결가능» : World → Entity → Prop
 
-opaque «제1호취소» : World → Entity → Entity → Prop
-
 opaque «심의절차계속» : World → Entity → Entity → Prop
 
 opaque «제2_3호취소» : World → Entity → Entity → Prop
@@ -1175,10 +1165,6 @@ opaque «징역» : World → Entity → Prop
 
 opaque «위반자» : World → Entity → Prop
 
-opaque «징역2년이하» : World → Entity → Prop
-
-opaque «벌금200만원이하» : World → Entity → Prop
-
 opaque «법인» : World → Entity → Prop
 
 opaque «대리인» : World → Entity → Entity → Prop
@@ -1251,11 +1237,9 @@ opaque «과징금부과행위» : World → Entity → Prop
 
 opaque «과태료부과» : World → Entity → Entity → Prop
 
-opaque «제66조적용» : World → Entity → Prop
-
 --| 방문판매 등에 관한 법률 · L000354.A7_2.P1 · 정의 «전화권유계약»
 def «전화권유계약» : World → Entity → Prop :=
-  fun w k => ((«계약» w k) ∧ («제7조제1항계약» w k) ∧ («전화권유판매에관한» w k))
+  fun w k => ((«계약» w k) ∧ («□계약» (.ref "L000354.A7.P1") w k) ∧ («전화권유판매에관한» w k))
 
 --| 방문판매 등에 관한 법률 · L000354.A37.P1 · 정의 «소비자피해보상계약»
 def «소비자피해보상계약» : World → Entity → Prop :=
@@ -1323,7 +1307,7 @@ def A4.N2 : NormB (Entity × Entity) :=
     --| 조건: 계약서발급규정 (법률 x 에 이 법과 다른 방법의 계약서 발급의무가 규정되어 있음 (거래 k))
     cond := fun w (x, k) => («계약서발급규정» w x k)
     --| 행위: 적용 (x 는 이 법이 규율하는 거래)
-    act := fun w (x, k) => (∃ e : Entity, (¬ (∃ auto1 : Entity, ((«제7조» w auto1) ∧ («적용/3» w e auto1 k))) ∧ ¬ (∃ auto2 : Entity, ((«제16조» w auto2) ∧ («적용/3» w e auto2 k))) ∧ ¬ (∃ auto3 : Entity, ((«제30조» w auto3) ∧ («적용/3» w e auto3 k))))) }
+    act := fun w (x, k) => (∃ e : Entity, (¬ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.ref "L000354.A7")) ∧ («적용/3» w e auto1 k))) ∧ ¬ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ref "L000354.A16")) ∧ («적용/3» w e auto2 k))) ∧ ¬ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L000354.A30")) ∧ («적용/3» w e auto3 k))))) }
 
 --| 방문판매 등에 관한 법률 · L000354.A4.P3 · 규범 N3 (declaration)
 --| 이 법의 계속거래 규정 대신 다른 법률을 적용
@@ -1347,7 +1331,7 @@ def A4.N4 : NormB (Entity) :=
     --| 조건: 선불식할부거래 (할부거래에 관한 법률 제2조제4호의 선불식 할부거래 및 선불식 할부거래업자 x)
     cond := fun w k => («선불식할부거래» w k)
     --| 행위: 적용 (x 는 이 법이 규율하는 거래)
-    act := fun w k => (∃ e : Entity, (¬ (∃ auto4 : Entity, ((«제8조» w auto4) ∧ («적용/3» w e auto4 k))) ∧ ¬ (∃ auto5 : Entity, ((«제9조» w auto5) ∧ («적용/3» w e auto5 k))) ∧ ¬ (∃ auto6 : Entity, ((«제17조» w auto6) ∧ («적용/3» w e auto6 k))) ∧ ¬ (∃ auto7 : Entity, ((«제18조» w auto7) ∧ («적용/3» w e auto7 k))) ∧ ¬ (∃ auto8 : Entity, ((«제37조» w auto8) ∧ («적용/3» w e auto8 k))))) }
+    act := fun w k => (∃ e : Entity, (¬ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.ref "L000354.A8")) ∧ («적용/3» w e auto4 k))) ∧ ¬ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L000354.A9")) ∧ («적용/3» w e auto5 k))) ∧ ¬ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.ref "L000354.A17")) ∧ («적용/3» w e auto6 k))) ∧ ¬ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ref "L000354.A18")) ∧ («적용/3» w e auto7 k))) ∧ ¬ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.ref "L000354.A37")) ∧ («적용/3» w e auto8 k))))) }
 
 --| 방문판매 등에 관한 법률 · L000354.A7_2.P1 · 규범 N1 (obligation)
 --| 동의 주체 y 는 소비자; 보존 기간 기산점은 계약일
@@ -1359,7 +1343,7 @@ def A7_2.N1 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :
     --| 조건: 전화권유계약 (제7조제1항에 따른 계약 중 전화권유판매에 관한 계약), 통화내용 (c 는 사건 k 에 관한 통화내용)
     cond := fun w (x, y, k, c, a, t) => ((«전화권유계약» w k) ∧ («계약사항» w c k) ∧ («통화내용» w c k))
     --| 행위: 계약일 (시점 t 는 계약 k 의 계약일), 보존대상 (c 는 보존 의무의 대상인 통화내용 중 계약사항), 보존기간3개월이상 (3개월 이상)
-    act := fun w (x, y, k, c, a, t) => (∃ a : Entity, ((«동의받음» w a x y) ∧ Sym.«행위자» w a x ∧ Sym.«상대방» w a y ∧ (∀ t : Entity, ((«계약일» w t k) → ((«보존대상» w c k) ∧ (Sym.evaluative2 "3개월 이상" "L000354.A7_2.P1" w t t)))))) }
+    act := fun w (x, y, k, c, a, t) => (∃ a : Entity, ((«동의받음» w a x y) ∧ Sym.«행위자» w a x ∧ Sym.«상대방» w a y ∧ (∀ t : Entity, ((«계약일» w t k) → ((«보존대상» w c k) ∧ («보존기간□» (.bound .ge (.period { months := 3 })) w t t)))))) }
 
 --| 방문판매 등에 관한 법률 · L000354.A7_2.P2 · 규범 N2 (permission)
 --| 병렬 1/2 — 방법은 방문·전화·팩스·전자우편 등
@@ -1681,7 +1665,7 @@ def A16.N1 : NormB (Entity × Entity) :=
     --| 조건: 다단계판매계약 (x 는 다단계판매의 방법으로 체결된 재화등 판매 계약), 재화판매계약 (x 는 재화등 판매에 관한 계약)
     cond := fun w (x, c) => ((«다단계판매계약» w c) ∧ («재화판매계약» w c))
     --| 행위: 준용제7조 (계약 c 에 대해 제7조를 다단계판매자 용어 치환 아래 준용함)
-    act := fun w (x, c) => («준용제7조» w x c) }
+    act := fun w (x, c) => («준용□» (.ref "L000354.A7") w x c) }
 
 --| 방문판매 등에 관한 법률 · L000354.A17.P2 · 규범 N3 (permission)
 --| 면제 조건 중 1호 재고과다보유는 x 가 다단계판매업자에게 거짓 보고한 경우로 한정하는 해석은 원문만으로 확정되지 않음; 2호 '재화훼손' 은 open texture
@@ -1965,7 +1949,7 @@ def A28.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 다단계판매업자 (x 는 다단계판매업자)
     subject := fun w (x, y, z, c) => («다단계판매업자» w x)
     --| 조건: 고지의무불이행 (다단계판매업자 x 가 제1항 고지의무를 게을리 함), 다단계판매원 (x 는 다단계판매원이다), 제23조위반 (제23조 위반), 제24조위반 (제24조 위반), 재산상손해 (사건 e 로 y 에게 발생한 재산상 손해 (가해자 x))
-    cond := fun w (x, y, z, c) => ((«고지의무불이행» w x) ∧ («다단계판매원» w y) ∧ ((OT.evaluative "제23조 위반" "L000354.A28.P1" w y) ∨ (OT.evaluative "제24조 위반" "L000354.A28.P1" w y)) ∧ («재산상손해» w c z y))
+    cond := fun w (x, y, z, c) => ((«고지의무불이행» w x) ∧ («다단계판매원» w y) ∧ ((«□위반» (.ref "L000354.A23") w y) ∨ («□위반» (.ref "L000354.A24") w y)) ∧ («재산상손해» w c z y))
     --| 행위: 배상책임 (x 가 손해 c 에 대해 배상 책임을 짐)
     act := fun w (x, y, z, c) => («배상책임» w x c) }
 
@@ -2138,7 +2122,7 @@ def A30.N11 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 종료임박통지 (사건 e 로 계약 y 의 종료 임박 사실을 서면 또는 전자우편으로 통지함)
     act := fun w (x, y, i, e) => (∃ e : Entity, ((«종료임박통지» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i))
     --| 면제: 거래기간2개월이내 (계약 x 의 거래기간이 2개월 이내), 재계약의사표시 (소비자 y 가 재계약 체결 또는 갱신 의사를 표시함)
-    exempt := fun w (x, y, i, e) => ((«거래기간2개월이내» w y) ∨ («재계약의사표시» w i y)) }
+    exempt := fun w (x, y, i, e) => ((«거래기간□» (.bound .le (.period { months := 2 })) w y) ∨ («재계약의사표시» w i y)) }
 
 --| 방문판매 등에 관한 법률 · L000354.A30.P5 · 규범 N13 (obligation)
 --| 신의에 좇아 성실하게
@@ -2741,7 +2725,7 @@ def A48.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통지수령일 (시점 d 는 시정권고 통지를 받은 날)
     cond := fun w (x, e, d) => («통지수령일» w x d)
     --| 행위: 수락여부통지 (사건 e 로 사업자 x 가 시정권고 y 의 수락 여부를 행정청 z 에게 통지함), 10일이내 (시점 d 부터 기간 10일 이내)
-    act := fun w (x, e, d) => (∃ y : Entity, (∃ e2 : Entity, ((«수락여부통지» w e2 x y) ∧ (Sym.evaluative2 "통지를 받은 날부터 10일 이내에" "L000354.A48.P2" w d e2)))) }
+    act := fun w (x, e, d) => (∃ y : Entity, (∃ e2 : Entity, ((«수락여부통지» w e2 x y) ∧ (Quantity.span .le ({ days := 10 }) w d e2)))) }
 
 --| 방문판매 등에 관한 법률 · L000354.A50.P1 · 규범 N1 (permission)
 --| 시정권고·시정조치 전 의뢰가능; 기구는 대통령령 위임
@@ -2784,7 +2768,7 @@ def A50.N4 : NormB (Entity × Entity) :=
   { src := "L000354.A50.P3"
     kind := .constitutive
     --| 주체: -
-    subject := fun w (x, k) => («제43조제8항» w x)
+    subject := fun w (x, k) => (Quantity.denotes w x (.ref "L000354.A43.P8"))
     --| 조건: 시정조치면제 (e 는 사건 k 에 대해 제49조 시정조치를 하지 않는 처분)
     cond := fun w (x, k) => («시정조치면제» w k x)
     --| 행위: -
@@ -3308,7 +3292,7 @@ def A67.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (e, x) => True
     --| 조건: 제66조적용 (사건 e 는 제66조의 과태료 규정을 적용하는 사건이다), 과징금부과행위 (x 는 제51조에 따라 과징금을 부과한 행위이다)
-    cond := fun w (e, x) => ((«제66조적용» w e) ∧ («과징금부과행위» w x) ∧ Sym.«행위자» w e x)
+    cond := fun w (e, x) => ((«□적용» (.ref "L000354.A66") w e) ∧ («과징금부과행위» w x) ∧ Sym.«행위자» w e x)
     --| 행위: 과태료부과 (사건 e 는 개체 x 에 대한 과태료 부과이다)
     act := fun w (e, x) => ¬ (∃ f : Entity, ((«과태료부과/1» w f) ∧ Sym.«대상» w f x)) }
 
@@ -3326,11 +3310,12 @@ def A63 : SanctionB :=
 def A64 : SanctionB :=
   { src := "L000354.A64", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 위반자 (x 는 제57조제5항에 따라 준용되는 「독점규제 및 공정거래에 관한 법률」 제119조를 위반한 자), 징역2년이하 (x 에게 부과되는 2년 이하의 징역), 벌금200만원이하 (x 에게 부과되는 200만원 이하의 벌금)
-    subject := fun w x => (∀ x : Entity, ((«위반자» w x) → ((«징역2년이하» w x) ∨ («벌금200만원이하» w x))))
+    subject := fun w x => (∀ x : Entity, ((«위반자» w x) → ((«징역□» (.bound .le (.period { years := 2 })) w x) ∨ («벌금□» (.bound .le (.money 2000000)) w x))))
     --| 부과 요건: 위반자 (x 는 제57조제5항에 따라 준용되는 「독점규제 및 공정거래에 관한 법률」 제119조를 위반한 자)
     trigger := fun w x => (∃ x : Entity, («위반자» w x))
-    capOk := fun w x m => ((«징역2년이하» w x) → m ≤ 0) ∧ ((«벌금200만원이하» w x) → m ≤ 2000000)
-    violates := [] }
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 2 })) w x) → m ≤ 0) ∧ ((«벌금□» (.bound .le (.money 2000000)) w x) → m ≤ 2000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 방문판매 등에 관한 법률 · L000354 · 간주 «시정조치가 내려진 것»
 def A48.P3 : Deeming :=

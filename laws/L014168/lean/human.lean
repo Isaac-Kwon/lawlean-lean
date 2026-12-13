@@ -2850,7 +2850,8 @@ def A47.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A41.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 데이터 산업진흥 및 이용촉진에 관한 기본법 · L014168.A47 · 벌금 (필수, 법원)
 def A47.N1_2 : SanctionB :=
@@ -2860,7 +2861,8 @@ def A47.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A41.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 데이터 산업진흥 및 이용촉진에 관한 기본법 · L014168.A45 · 간주 «공무원»
 def A45 : Deeming :=

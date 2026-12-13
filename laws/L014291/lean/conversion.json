@@ -1,12 +1,28 @@
 {
  "entries": [
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
    "ident": "T7geupihagongmuwonimyong",
    "term": "<<7급이하공무원임용>>"
+  },
+  {
+   "ident": "QGakhosahang",
+   "term": "<<□각호사항>>"
+  },
+  {
+   "ident": "QTeukrye",
+   "term": "<<□특례>>"
+  },
+  {
+   "ident": "QPyeongga",
+   "term": "<<□평가>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHyeopui",
+   "term": "<<□협의>>"
   },
   {
    "ident": "Gachukgaeryangchonggwalgigwanjang",
@@ -61,8 +77,8 @@
    "term": "<<감사수행전>>"
   },
   {
-   "ident": "Gamsayejeongil30ilijeon",
-   "term": "<<감사예정일30일이전>>"
+   "ident": "GamsayejeongilQIjeon",
+   "term": "<<감사예정일□이전>>"
   },
   {
    "ident": "Gamsawon",
@@ -905,8 +921,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan14ilisang",
-   "term": "<<기간14일이상>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigwan",
@@ -2277,8 +2293,8 @@
    "term": "<<시행규정>>"
   },
   {
-   "ident": "Sihaengilhu3nyeon",
-   "term": "<<시행일후3년>>"
+   "ident": "SihaengilhuQ",
+   "term": "<<시행일후□>>"
   },
   {
    "ident": "Siheomyangsikeop",
@@ -3033,8 +3049,8 @@
    "term": "<<재원항목>>"
   },
   {
-   "ident": "Jaejeokwiwon3bunui2uigyeol",
-   "term": "<<재적위원3분의2의결>>"
+   "ident": "JaejeokwiwonQUigyeol",
+   "term": "<<재적위원□의결>>"
   },
   {
    "ident": "Jaejeonggeonjeonunyeong",
@@ -3173,36 +3189,12 @@
    "term": "<<정화기준적용/1>>"
   },
   {
-   "ident": "Je1hanggakhosahang",
-   "term": "<<제1항각호사항>>"
-  },
-  {
-   "ident": "Je1hangteukrye",
-   "term": "<<제1항특례>>"
-  },
-  {
-   "ident": "Je1hanghyeopui",
-   "term": "<<제1항협의>>"
-  },
-  {
-   "ident": "Je1hohaedang",
-   "term": "<<제1호해당>>"
-  },
-  {
-   "ident": "Je2hangpyeongga",
-   "term": "<<제2항평가>>"
-  },
-  {
    "ident": "Je31joje2hang",
    "term": "<<제31조제2항>>"
   },
   {
    "ident": "Je31joje3hang",
    "term": "<<제31조제3항>>"
-  },
-  {
-   "ident": "Je64joje1hanghaedang",
-   "term": "<<제64조제1항해당>>"
   },
   {
    "ident": "Je8jo",
@@ -3957,8 +3949,8 @@
    "term": "<<통보/4>>"
   },
   {
-   "ident": "Tongbo2juinae",
-   "term": "<<통보2주이내>>"
+   "ident": "TongboQ",
+   "term": "<<통보□>>"
   },
   {
    "ident": "Tongbobateum",
@@ -4171,10 +4163,6 @@
   {
    "ident": "Hangmanbaehudanjigaebaljonghapgyehoek",
    "term": "<<항만배후단지개발종합계획>>"
-  },
-  {
-   "ident": "Hangmanbeopje5jo",
-   "term": "<<항만법제5조>>"
   },
   {
    "ident": "Haedangbeopryeong",

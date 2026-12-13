@@ -1,0 +1,657 @@
+{
+ "counts": {
+  "index": 1,
+  "ordinal": 2,
+  "typed": 32,
+  "typed_denotes": 3,
+  "typed_generic": 29
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년주기",
+   "owner": "A7.N1",
+   "src": "L000190.A7.P1",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연령18세도달",
+   "owner": "A16_3.N1",
+   "src": "L000190.A16_3.P1",
+   "status": "typed",
+   "stem": "연령□도달",
+   "values": [
+    {
+     "t": "age",
+     "years": 18
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "보호기간25세까지",
+   "owner": "A16_3.N1",
+   "src": "L000190.A16_3.P1",
+   "status": "typed",
+   "stem": "보호기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 25
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "대통령령정함2",
+   "owner": "A16_3.N2",
+   "src": "L000190.A16_3.P2",
+   "status": "index"
+  },
+  {
+   "arity": 4,
+   "kind": "prim",
+   "name": "제3자인도",
+   "owner": "A17.N1",
+   "src": "L000190.A17",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따름",
+   "owner": "A22_3.N3",
+   "src": "L000190.A22_3.P2",
+   "status": "typed",
+   "stem": "□에따름",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000190.A22_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ot",
+   "name": "연1회이상",
+   "owner": "A26_2.N1",
+   "src": "L000190.A26_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항교육대상",
+   "owner": "A26_2.N3",
+   "src": "L000190.A26_2.P2",
+   "status": "typed",
+   "stem": "□교육대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000190.A26_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 4,
+   "kind": "prim",
+   "name": "제3자제공누설",
+   "owner": "A28_2.N8",
+   "src": "L000190.A28_2.P5",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제29조의3제1항",
+   "owner": "A29_5.N1",
+   "src": "L000190.A29_5.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000190.A29_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제29조의3제1항",
+   "owner": "A29_5.N2",
+   "src": "L000190.A29_5.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000190.A29_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "보호조치종료후5년내",
+   "owner": "A38.N9",
+   "src": "L000190.A38.P2",
+   "status": "typed",
+   "stem": "보호조치종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제15조보호조치",
+   "owner": "A60.N1",
+   "src": "L000190.A60",
+   "status": "typed",
+   "stem": "□보호조치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000190.A15"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제26조권한",
+   "owner": "A68.N1",
+   "src": "L000190.A68.P1",
+   "status": "typed",
+   "stem": "□권한",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000190.A26"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제29조의4권한",
+   "owner": "A68.N1",
+   "src": "L000190.A68.P1",
+   "status": "typed",
+   "stem": "□권한",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000190.A29_4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제29조의5권한",
+   "owner": "A68.N1",
+   "src": "L000190.A68.P1",
+   "status": "typed",
+   "stem": "□권한",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000190.A29_5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제75조권한",
+   "owner": "A68.N1",
+   "src": "L000190.A68.P1",
+   "status": "typed",
+   "stem": "□권한",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000190.A75"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제17조위반",
+   "owner": "A71.N1",
+   "src": "L000190.A71.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000190.A17"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제17조위반",
+   "owner": "A71.N2",
+   "src": "L000190.A71.P1.I1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000190.A17"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역10년이하",
+   "owner": "A71.N2",
+   "src": "L000190.A71.P1.I1",
+   "status": "typed",
+   "stem": "징역□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제17조위반",
+   "owner": "A71.N3",
+   "src": "L000190.A71.P1.I1_2",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000190.A17"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역10년이하벌금1억",
+   "owner": "A71.N3",
+   "src": "L000190.A71.P1.I1_2",
+   "status": "typed",
+   "stem": "징역□벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    },
+    {
+     "t": "money",
+     "won": 100000000
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제17조위반",
+   "owner": "A71.N4",
+   "src": "L000190.A71.P1.I2",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000190.A17"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역5년이하벌금5천만",
+   "owner": "A71.N4",
+   "src": "L000190.A71.P1.I2",
+   "status": "typed",
+   "stem": "징역□벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    },
+    {
+     "t": "money",
+     "won": 50000000
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제17조위반",
+   "owner": "A71.N5",
+   "src": "L000190.A71.P1.I3",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000190.A17"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역3년이하벌금3천만",
+   "owner": "A71.N5",
+   "src": "L000190.A71.P1.I3",
+   "status": "typed",
+   "stem": "징역□벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    },
+    {
+     "t": "money",
+     "won": 30000000
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제17조위반",
+   "owner": "A71.N6",
+   "src": "L000190.A71.P1.I4",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000190.A17"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역1년이하벌금1천만",
+   "owner": "A71.N6",
+   "src": "L000190.A71.P1.I4",
+   "status": "typed",
+   "stem": "징역□벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    },
+    {
+     "t": "money",
+     "won": 10000000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역3년이하벌금3천만",
+   "owner": "A71.N7",
+   "src": "L000190.A71.P2",
+   "status": "typed",
+   "stem": "징역□벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    },
+    {
+     "t": "money",
+     "won": 30000000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역1년이하벌금1천만",
+   "owner": "A71.N8",
+   "src": "L000190.A71.P3.I1",
+   "status": "typed",
+   "stem": "징역□벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    },
+    {
+     "t": "money",
+     "won": 10000000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역1년이하벌금1천만",
+   "owner": "A71.N9",
+   "src": "L000190.A71.P3.I2",
+   "status": "typed",
+   "stem": "징역□벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    },
+    {
+     "t": "money",
+     "won": 10000000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역1년이하벌금1천만",
+   "owner": "A71.N10",
+   "src": "L000190.A71.P3.I3",
+   "status": "typed",
+   "stem": "징역□벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    },
+    {
+     "t": "money",
+     "won": 10000000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역1년이하벌금1천만",
+   "owner": "A71.N11",
+   "src": "L000190.A71.P3.I4",
+   "status": "typed",
+   "stem": "징역□벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    },
+    {
+     "t": "money",
+     "won": 10000000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역1년이하벌금1천만",
+   "owner": "A71.N12",
+   "src": "L000190.A71.P3.I5",
+   "status": "typed",
+   "stem": "징역□벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    },
+    {
+     "t": "money",
+     "won": 10000000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역1년이하벌금1천만",
+   "owner": "A71.N13",
+   "src": "L000190.A71.P3.I7",
+   "status": "typed",
+   "stem": "징역□벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    },
+    {
+     "t": "money",
+     "won": 10000000
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "counts": {
+  "kept_kind": 1,
+  "ordinal": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "공사예정가격100억미만",
+   "owner": "A10.N3",
+   "src": "L000695.A10.P3",
+   "status": "typed",
+   "stem": "공사예정가격□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 10000000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제1항감독자",
+   "owner": "A13.N2",
+   "src": "L000695.A13.P2",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제2년경과",
+   "owner": "A27_5.N1",
+   "src": "L000695.A27_5.P1",
+   "status": "ordinal"
+  }
+ ]
+}

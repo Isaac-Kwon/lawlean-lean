@@ -3,16 +3,16 @@
   {
    "article": "L000698.A1",
    "human": {
-    "end": 106,
+    "end": 105,
     "file": "laws/L000698/lean/human.lean",
-    "start": 94
+    "start": 93
    },
    "name": "Lawlean.Sym.L000698.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 100,
+    "end": 99,
     "file": "laws/L000698/lean/pure.lean",
-    "start": 94
+    "start": 93
    }
   },
   {
@@ -22,16 +22,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 118,
+    "end": 117,
     "file": "laws/L000698/lean/human.lean",
-    "start": 108
+    "start": 107
    },
    "name": "Lawlean.Sym.L000698.A2.N2",
    "norm_id": "A2.N2",
    "pure": {
-    "end": 107,
+    "end": 106,
     "file": "laws/L000698/lean/pure.lean",
-    "start": 102
+    "start": 101
    }
   },
   {
@@ -40,16 +40,16 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 174,
+    "end": 173,
     "file": "laws/L000698/lean/human.lean",
-    "start": 169
+    "start": 168
    },
    "name": "Lawlean.Sym.L000698.A2.P1",
    "norm_id": "L000698.A2.P1",
    "pure": {
-    "end": 141,
+    "end": 140,
     "file": "laws/L000698/lean/pure.lean",
-    "start": 138
+    "start": 137
    }
   },
   {
@@ -59,16 +59,16 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 130,
+    "end": 129,
     "file": "laws/L000698/lean/human.lean",
-    "start": 120
+    "start": 119
    },
    "name": "Lawlean.Sym.L000698.A3.N1",
    "norm_id": "A3.N1",
    "pure": {
-    "end": 114,
+    "end": 113,
     "file": "laws/L000698/lean/pure.lean",
-    "start": 109
+    "start": 108
    }
   },
   {
@@ -77,16 +77,16 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 143,
+    "end": 142,
     "file": "laws/L000698/lean/human.lean",
-    "start": 132
+    "start": 131
    },
    "name": "Lawlean.Sym.L000698.A3.N2",
    "norm_id": "A3.N2",
    "pure": {
-    "end": 122,
+    "end": 121,
     "file": "laws/L000698/lean/pure.lean",
-    "start": 116
+    "start": 115
    }
   },
   {
@@ -95,33 +95,300 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 155,
+    "end": 154,
     "file": "laws/L000698/lean/human.lean",
-    "start": 145
+    "start": 144
    },
    "name": "Lawlean.Sym.L000698.A3.N3",
    "norm_id": "A3.N3",
    "pure": {
-    "end": 129,
+    "end": 128,
     "file": "laws/L000698/lean/pure.lean",
-    "start": 124
+    "start": 123
    }
   },
   {
    "article": "L000698.A5",
    "human": {
-    "end": 167,
+    "end": 166,
     "file": "laws/L000698/lean/human.lean",
-    "start": 157
+    "start": 156
    },
    "name": "Lawlean.Sym.L000698.A5.N1",
    "norm_id": "A5.N1",
    "pure": {
-    "end": 136,
+    "end": 135,
     "file": "laws/L000698/lean/pure.lean",
-    "start": 131
+    "start": 130
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "□경우": {
+   "decl": "18 18",
+   "uses": [
+    "A3.N1 cond 112 127"
+   ]
+  },
+  "거소": {
+   "decl": "67 67",
+   "uses": []
+  },
+  "거소/1": {
+   "decl": "10 10",
+   "uses": [
+    "A3.N2 cond 119 138"
+   ]
+  },
+  "고의": {
+   "decl": "25 25",
+   "uses": []
+  },
+  "공고": {
+   "decl": "81 81",
+   "uses": [
+    "A3.N2 act 120 140"
+   ]
+  },
+  "공무원": {
+   "decl": "63 63",
+   "uses": []
+  },
+  "관세": {
+   "decl": "55 55",
+   "uses": [
+    "A2.N2 subject 104 113"
+   ]
+  },
+  "기간": {
+   "decl": "37 37",
+   "uses": []
+  },
+  "기간경과1년": {
+   "decl": "19 19",
+   "uses": [
+    "A3.N3 cond 127 152"
+   ]
+  },
+  "기간경과□": {
+   "decl": "19 19",
+   "uses": [
+    "A3.N3 cond 127 152"
+   ]
+  },
+  "납부": {
+   "decl": "11 11",
+   "uses": [
+    "A2.N2 cond 105 115"
+   ]
+  },
+  "납부받음": {
+   "decl": "43 43",
+   "uses": []
+  },
+  "납부자": {
+   "decl": "71 71",
+   "uses": [
+    "A3.N1 act 113 129",
+    "A3.N3 subject 126 150"
+   ]
+  },
+  "내용": {
+   "uses": [
+    "A3.N1 act 113 129",
+    "A3.N2 act 120 140"
+   ]
+  },
+  "대통령": {
+   "decl": "21 21",
+   "uses": []
+  },
+  "대통령령": {
+   "decl": "23 23",
+   "uses": []
+  },
+  "문서": {
+   "decl": "61 61",
+   "uses": [
+    "A3.N1 act 113 129"
+   ]
+  },
+  "미납부": {
+   "decl": "53 53",
+   "uses": []
+  },
+  "미납부/1": {
+   "decl": "12 12",
+   "uses": [
+    "A2.N2 cond 105 115"
+   ]
+  },
+  "반환청구": {
+   "decl": "75 75",
+   "uses": [
+    "A3.N1 act 113 129",
+    "A3.N3 act 128 154"
+   ]
+  },
+  "발신": {
+   "decl": "83 83",
+   "uses": []
+  },
+  "법령": {
+   "decl": "87 87",
+   "uses": []
+  },
+  "상대방": {
+   "uses": [
+    "A3.N1 act 113 129"
+   ]
+  },
+  "세입": {
+   "decl": "27 27",
+   "uses": [
+    "A1.N1 subject 96 99",
+    "A1.N1 cond 97 101"
+   ]
+  },
+  "소": {
+   "decl": "69 69",
+   "uses": []
+  },
+  "수입금출납공무원": {
+   "decl": "13 13",
+   "uses": [
+    "A3.N1 subject 111 125",
+    "A3.N2 subject 118 136"
+   ]
+  },
+  "인지우표납부대상": {
+   "decl": "31 31",
+   "uses": [
+    "A1.N1 subject 96 99",
+    "A1.N1 exempt 99 105"
+   ]
+  },
+  "재징수": {
+   "decl": "57 57",
+   "uses": [
+    "A2.N2 cond 105 115"
+   ]
+  },
+  "제2조제1항경우": {
+   "decl": "18 18",
+   "uses": [
+    "A3.N1 cond 112 127"
+   ]
+  },
+  "제시": {
+   "decl": "47 47",
+   "uses": []
+  },
+  "제시기간내": {
+   "decl": "51 51",
+   "uses": []
+  },
+  "주소": {
+   "decl": "65 65",
+   "uses": []
+  },
+  "주소/1": {
+   "decl": "14 14",
+   "uses": [
+    "A3.N2 cond 119 138"
+   ]
+  },
+  "준용대상": {
+   "decl": "89 89",
+   "uses": [
+    "A5.N1 cond 134 164"
+   ]
+  },
+  "증권": {
+   "decl": "41 41",
+   "uses": [
+    "L000698.A2.P1 who 139 172",
+    "A3.N1 cond 112 127"
+   ]
+  },
+  "증권납부": {
+   "decl": "29 29",
+   "uses": []
+  },
+  "증권납부방법": {
+   "decl": "33 33",
+   "uses": [
+    "A1.N1 act 98 103"
+   ]
+  },
+  "지급거절": {
+   "decl": "49 49",
+   "uses": []
+  },
+  "지급불이행": {
+   "decl": "73 73",
+   "uses": [
+    "A3.N1 cond 112 127"
+   ]
+  },
+  "지급청구": {
+   "decl": "45 45",
+   "uses": []
+  },
+  "지방자치단체": {
+   "decl": "15 15",
+   "uses": [
+    "A3.N1 subject 111 125",
+    "A3.N2 subject 118 136"
+   ]
+  },
+  "징수책임자": {
+   "decl": "91 91",
+   "uses": [
+    "A5.N1 subject 133 162"
+   ]
+  },
+  "청구": {
+   "decl": "39 39",
+   "uses": []
+  },
+  "체납규정": {
+   "decl": "59 59",
+   "uses": [
+    "A2.N2 act 106 117"
+   ]
+  },
+  "통지": {
+   "decl": "85 85",
+   "uses": [
+    "A3.N1 act 113 129",
+    "A3.N3 cond 127 152"
+   ]
+  },
+  "통지불능": {
+   "decl": "79 79",
+   "uses": [
+    "A3.N2 cond 119 138"
+   ]
+  },
+  "통지서": {
+   "decl": "77 77",
+   "uses": []
+  },
+  "한국은행": {
+   "decl": "16 16",
+   "uses": [
+    "A3.N1 subject 111 125",
+    "A3.N2 subject 118 136"
+   ]
+  },
+  "행위자": {
+   "uses": [
+    "A3.N1 act 113 129",
+    "A3.N2 act 120 140",
+    "A3.N3 act 128 154"
+   ]
+  }
+ }
 }

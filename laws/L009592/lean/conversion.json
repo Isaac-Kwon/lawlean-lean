@@ -1,16 +1,24 @@
 {
  "entries": [
   {
-   "ident": "T20il",
-   "term": "<<20일>>"
-  },
-  {
-   "ident": "T2eokwon",
-   "term": "<<2억원>>"
-  },
-  {
    "ident": "T5tonisang",
    "term": "<<5톤이상>>"
+  },
+  {
+   "ident": "QGeomsa",
+   "term": "<<□검사>>"
+  },
+  {
+   "ident": "QSahangpoham",
+   "term": "<<□사항포함>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QChulipgeomsa",
+   "term": "<<□출입검사>>"
   },
   {
    "ident": "Gadonggaesisingo",
@@ -145,8 +153,8 @@
    "term": "<<검사일시검사목적검사내용포함>>"
   },
   {
-   "ident": "Geomsajeon3ilkkaji",
-   "term": "<<검사전3일까지>>"
+   "ident": "GeomsajeonQ",
+   "term": "<<검사전□>>"
   },
   {
    "ident": "Geomsaekhwakinganeung",
@@ -921,8 +929,8 @@
    "term": "<<분별해체발주/1>>"
   },
   {
-   "ident": "Bulgapijoeopjungdan90ilisang",
-   "term": "<<불가피조업중단90일이상>>"
+   "ident": "BulgapijoeopjungdanQ",
+   "term": "<<불가피조업중단□>>"
   },
   {
    "ident": "Bisanbangjisiseol",
@@ -1717,12 +1725,8 @@
    "term": "<<자본금>>"
   },
   {
-   "ident": "Jakseongilbuteo3nyeon",
-   "term": "<<작성일부터3년>>"
-  },
-  {
-   "ident": "Jakseongilbuteo3nyeon1",
-   "term": "<<작성일부터3년/1>>"
+   "ident": "JakseongilbuteoQ",
+   "term": "<<작성일부터□>>"
   },
   {
    "ident": "Jangbu",
@@ -1915,22 +1919,6 @@
   {
    "ident": "Jeongbuchulyeonyeongugigwan",
    "term": "<<정부출연연구기관>>"
-  },
-  {
-   "ident": "Je1hanggeomsa",
-   "term": "<<제1항검사>>"
-  },
-  {
-   "ident": "Je1hangsahangpoham",
-   "term": "<<제1항사항포함>>"
-  },
-  {
-   "ident": "Je1hangchulipgeomsa",
-   "term": "<<제1항출입검사>>"
-  },
-  {
-   "ident": "Je2hangwiban",
-   "term": "<<제2항위반>>"
   },
   {
    "ident": "Jejeong",

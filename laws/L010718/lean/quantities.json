@@ -1,0 +1,35 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수24",
+   "owner": "def:아동청소년",
+   "src": "L010718.A2.I3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "주기3년",
+   "owner": "A4.N2",
+   "src": "L010718.A4.P1",
+   "status": "typed",
+   "stem": "주기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  }
+ ]
+}

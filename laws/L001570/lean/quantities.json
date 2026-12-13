@@ -1,0 +1,147 @@
+{
+ "counts": {
+  "typed": 8,
+  "typed_denotes": 1,
+  "typed_generic": 7
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제9조적용배제",
+   "owner": "A12.N1",
+   "src": "L001570.A12",
+   "status": "typed",
+   "stem": "□적용배제",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001570.A9"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "승인5년내양도",
+   "owner": "A15.N4",
+   "src": "L001570.A15.P4",
+   "status": "typed",
+   "stem": "승인□양도",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "승인5년내소지",
+   "owner": "A15.N4",
+   "src": "L001570.A15.P4",
+   "status": "typed",
+   "stem": "승인□소지",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "과세기간시작20일전",
+   "owner": "A21.N4",
+   "src": "L001570.A21.P3",
+   "status": "typed",
+   "stem": "과세기간시작□전",
+   "values": [
+    {
+     "days": 20,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제23조의3제1항경영자",
+   "owner": "A23.N3",
+   "src": "L001570.A23.P3",
+   "status": "typed",
+   "stem": "□경영자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001570.A23_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제14조제1항사유",
+   "owner": "A24.N2",
+   "src": "L001570.A24.P2",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001570.A14.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제18조제1항사유",
+   "owner": "A24.N2",
+   "src": "L001570.A24.P2",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001570.A18.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제24조제1항",
+   "owner": "A24.N2",
+   "src": "L001570.A24.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001570.A24.P1"
+    }
+   ]
+  }
+ ]
+}

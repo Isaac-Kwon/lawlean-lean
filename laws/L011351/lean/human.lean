@@ -68,6 +68,8 @@ opaque «포함» : World → Entity → Entity → Prop
 opaque «합격/3» : World → Entity → Entity → Entity → Prop
 opaque «협회설립/1» : World → Entity → Prop
 
+opaque «□대상» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «말산업발전기반» : World → Entity → Prop
@@ -449,8 +451,6 @@ opaque «수익» : World → Entity → Entity → Entity → Prop
 opaque «매각» : World → Entity → Entity → Entity → Prop
 
 opaque «따름» : World → Entity → Entity → Prop
-
-opaque «제1항대상» : World → Entity → Prop
 
 opaque «평가» : World → Entity → Entity → Prop
 
@@ -1268,7 +1268,7 @@ def A24.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w c => True
     --| 조건: 제1항대상 (c 는 제1항에 따른 대부·사용·수익·매각 등 거래)
-    cond := fun w c => («제1항대상» w c)
+    cond := fun w c => («□대상» (.ref "L011351.A24.P1") w c)
     --| 행위: 따름 (c 는 조건·내용이 다른 법령(국유재산법·공유재산 및 물품 관리법)에 따름)
     act := fun w c => («따름/1» w c) }
 
@@ -1476,7 +1476,8 @@ def A30.I1 : SanctionB :=
     --| 부과 요건: 자격 (c 는 말조련사·장제사·재활승마지도사 중 하나의 자격), 부정취득 (사람 x 가 거짓이나 그 밖의 부정한 방법으로 자격 c 를 취득함)
     trigger := fun w x => (∃ c : Entity, ((«자격» w c) ∧ («부정취득» w x c)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 말산업 육성법 · L011351.A30.I2 · 징역 (필수, 법원)
 def A30.I2 : SanctionB :=
@@ -1486,7 +1487,8 @@ def A30.I2 : SanctionB :=
     --| 부과 요건: 명의사용허락 (x 가 사건 e 로 다른 사람에게 명의를 사용하게 하거나 자격증을 대여함)
     trigger := fun w x => (∃ e : Entity, («명의사용허락» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 말산업 육성법 · L011351.A30.I3 · 징역 (필수, 법원)
 def A30.I3 : SanctionB :=
@@ -1496,7 +1498,8 @@ def A30.I3 : SanctionB :=
     --| 부과 요건: 명의사용 (x 가 사건 e 로 명의를 사용하거나 자격증을 대여받음), 알선행위 (x 가 사건 e 로 명의 사용 또는 자격증 대여를 알선함)
     trigger := fun w x => (∃ e : Entity, ((«명의사용» w e x) ∨ («알선행위» w e x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 말산업 육성법 · L011351 · 과태료 (필수, 농림축산식품부장관·특별자치시장·특별자치도지사·시장·군수·구청장)
 def A31.P1 : SanctionB :=

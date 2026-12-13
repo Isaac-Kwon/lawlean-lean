@@ -8,7 +8,6 @@ namespace Lawlean.Sym.L012226
 open Lawlean Lawlean.Sym
 
 opaque «10조원» : World → Entity → Prop
-opaque «2분의1이상» : World → Entity → Prop
 opaque «감독/1» : World → Entity → Prop
 opaque «감독지시/1» : World → Entity → Prop
 opaque «검사결과통보/1» : World → Entity → Prop
@@ -76,8 +75,6 @@ opaque «적립금사용/1» : World → Entity → Prop
 opaque «전액/1» : World → Entity → Prop
 opaque «정부보전/1» : World → Entity → Prop
 opaque «정지» : World → Entity → Entity → Prop
-opaque «제1항제2호적립» : World → Entity → Prop
-opaque «제1항제3호적립» : World → Entity → Prop
 opaque «제공사실및이유» : World → Entity → Prop
 opaque «제정변경» : World → Entity → Entity → Prop
 opaque «준주택구입» : World → Entity → Prop
@@ -88,6 +85,10 @@ opaque «해당» : World → Entity → Entity → Prop
 opaque «협의/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 opaque «효율처리목적» : World → Entity → Entity → Prop
+
+opaque «□적립» : Quantity.Value → World → Entity → Prop
+
+opaque «상법제292조» : World → Entity → Prop
 
 opaque «주택도시보증공사» : World → Entity → Prop
 
@@ -624,8 +625,6 @@ opaque «상법주식회사규정» : World → Entity → Prop
 
 opaque «이법및공운법규정» : World → Entity → Prop
 
-opaque «상법제292조» : World → Entity → Prop
-
 opaque «명령» : World → Entity → Prop
 
 opaque «감독» : World → Entity → Entity → Prop
@@ -730,10 +729,6 @@ opaque «위탁» : World → Entity → Entity → Prop
 
 opaque «업무» : World → Entity → Prop
 
-opaque «제33조» : World → Entity → Prop
-
-opaque «제34조의2» : World → Entity → Prop
-
 opaque «관련» : World → Entity → Entity → Prop
 
 opaque «보건복지부장관» : World → Entity → Prop
@@ -761,12 +756,6 @@ opaque «벌금» : World → Entity → Prop
 opaque «자료정보사용제공누설» : World → Entity → Entity → Prop
 
 opaque «비밀누설» : World → Entity → Entity → Prop
-
-opaque «제33조제5항위반» : World → Entity → Entity → Prop
-
-opaque «제34조의2제6항위반» : World → Entity → Entity → Prop
-
-opaque «제25조위반» : World → Entity → Entity → Prop
 
 opaque «유사명칭사용» : World → Entity → Prop
 
@@ -810,11 +799,11 @@ def «보험정보» : World → Entity → Prop :=
 
 --| 주택도시기금법 · L012226.A34_4.I1 · 정의 «자료제공요청업무»
 def «자료제공요청업무» : World → Entity → Prop :=
-  fun w x => ((«업무» w x) ∧ (∃ y : Entity, ((«제33조» w y) ∧ («관련» w x y))))
+  fun w x => ((«업무» w x) ∧ (∃ y : Entity, ((Quantity.denotes w y (.ref "L012226.A33")) ∧ («관련» w x y))))
 
 --| 주택도시기금법 · L012226.A34_4.I2 · 정의 «금융정보요청업무»
 def «금융정보요청업무» : World → Entity → Prop :=
-  fun w x => ((«업무» w x) ∧ (∃ y : Entity, ((«제34조의2» w y) ∧ («관련» w x y))))
+  fun w x => ((«업무» w x) ∧ (∃ y : Entity, ((Quantity.denotes w y (.ref "L012226.A34_2")) ∧ («관련» w x y))))
 
 --| 주택도시기금법 · L012226.A1 · 규범 N1 (constitutive)
 --| 설치 행위의 주체는 이 법 자체로 표현되는 법적 효과; 원문 '설치한다'를 구성적 효과로 옮김
@@ -1350,7 +1339,7 @@ def A19.N2 : NormB (Entity × Entity) :=
     --| 조건: 자본금 (x 는 회사 y 의 자본금), 공사 (x 는 한국토지주택공사)
     cond := fun w (x, c) => (∃ auto8 : Entity, ((«공사» w auto8) ∧ («자본금» w c auto8)))
     --| 행위: 출자 (사건 e 에서 x 가 대상 y 를 출자함)
-    act := fun w (x, c) => (∃ e : Entity, ((«출자/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto9 : Entity, ((«2분의1이상» w auto9) ∧ («비율» w e auto9))))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«출자/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.bound .ge (.ratio (mkRat 1 2)))) ∧ («비율» w e auto9))))) }
 
 --| 주택도시기금법 · L012226.A19.P2 · 규범 N3 (power)
 def A19.N3 : NormB (Entity × Entity) :=
@@ -1736,7 +1725,7 @@ def A29.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공사 (x 는 한국토지주택공사)
     subject := fun w (x, c, e) => («공사» w x)
     --| 조건: 적립금 (x 는 기금에 적립된 금액)
-    cond := fun w (x, c, e) => (((«적립금» w c) ∧ («제1항제2호적립» w c)) ∨ («제1항제3호적립» w c))
+    cond := fun w (x, c, e) => (((«적립금» w c) ∧ («□적립» (.ref "L012226.A29.P1.I2") w c)) ∨ («□적립» (.ref "L012226.A29.P1.I3") w c))
     --| 행위: 적립금사용 (사건 e 에서 제1항제2호·제3호 적립금을 사용)
     act := fun w (x, c, e) => ¬ (∃ e : Entity, ((«적립금사용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c))
     --| 면제: 결손보전충당 (적립금 c 를 결손 보전에 충당), 자본금전입 (적립금 c 를 자본금에 전입)
@@ -2073,6 +2062,7 @@ def A36.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ n : Entity, (Sym.NormB.violatedBy A21.N1 w (x, n)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 end Lawlean.Sym.L012226

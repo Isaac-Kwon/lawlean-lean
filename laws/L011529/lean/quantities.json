@@ -1,0 +1,30 @@
+{
+ "counts": {
+  "index": 1,
+  "ref_unresolved": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수15",
+   "owner": "A9.N4",
+   "src": "L011529.A9.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "초중등교육법제23조적용",
+   "owner": "A10.N1",
+   "ref": {
+    "art": 23,
+    "law_unresolved": true
+   },
+   "src": "L011529.A10",
+   "status": "ref_unresolved"
+  }
+ ]
+}

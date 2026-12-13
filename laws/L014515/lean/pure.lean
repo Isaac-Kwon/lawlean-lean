@@ -55,6 +55,8 @@ opaque Hwalyongsiltae : World → Entity → Entity → Prop
 opaque Hwalyongchokjin : World → Entity → Prop
 opaque Hyoyulchujinpilyo : World → Entity → Entity → Prop
 
+opaque JiphaengmyeonjehuQMigyeonggwa : Quantity.Value → World → Entity → Prop
+
 opaque Gamsiyecheuksahang : World → Entity → Prop
 
 opaque Bohodaesang : World → Entity → Prop
@@ -508,8 +510,6 @@ opaque Gyoyukgwajeongisu : World → Entity → Entity → Prop
 opaque Gihubyeonhwagwahakgyoyuksa : World → Entity → Prop
 
 opaque Silhyeongjiphaengwanryo : World → Entity → Entity → Prop
-
-opaque Jiphaengmyeonjehu2nyeonmigyeonggwa : World → Entity → Prop
 
 opaque Jiphaengyuyegiganjung : World → Entity → Prop
 
@@ -1225,7 +1225,7 @@ def A23.N2 : NormB (Entity) :=
   { src := "L014515.A23.P2"
     kind := .declaration
     subject := fun w x => (Saram w x)
-    cond := fun w x => ((Piseongnyeonhugyeonin w x) ∨ (∃ s : Entity, ((Silhyeongjiphaengwanryo w s x) ∧ (Jiphaengmyeonjehu2nyeonmigyeonggwa w x))) ∨ (Jiphaengyuyegiganjung w x) ∨ (OT.evaluative "법원의 판결 또는 다른 법률에 따라 자격이 상실되거나 정지된 사람" "L014515.A23.P2.I4" w x))
+    cond := fun w x => ((Piseongnyeonhugyeonin w x) ∨ (∃ s : Entity, ((Silhyeongjiphaengwanryo w s x) ∧ (JiphaengmyeonjehuQMigyeonggwa (.period { years := 2 }) w x))) ∨ (Jiphaengyuyegiganjung w x) ∨ (OT.evaluative "법원의 판결 또는 다른 법률에 따라 자격이 상실되거나 정지된 사람" "L014515.A23.P2.I4" w x))
     act := fun w x => ¬ (Gihubyeonhwagwahakgyoyuksa w x) }
 
 def A23.N3 : NormB (Entity × Entity) :=

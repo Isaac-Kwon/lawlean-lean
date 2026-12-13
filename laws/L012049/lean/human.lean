@@ -40,8 +40,6 @@ opaque «자료요청/1» : World → Entity → Prop
 opaque «자료요청받은자» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «적극» : World → Entity → Prop
-opaque «제1항에따른안전점검을하는경찰공무원» : World → Entity → Prop
-opaque «제2항에따른요청» : World → Entity → Prop
 opaque «존재» : World → Entity → Prop
 opaque «준수/1» : World → Entity → Prop
 opaque «지니다» : World → Entity → Entity → Prop
@@ -52,6 +50,10 @@ opaque «해양경찰청장및지방자치단체장» : World → Entity → Pro
 opaque «해제/2» : World → Entity → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «확인필요» : World → Entity → Prop
+
+opaque «□에따른안전점검을하는경찰공무원» : Quantity.Value → World → Entity → Prop
+opaque «□에따른요청» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «연안사고예방필요사항규정» : World → Entity → Prop
 
@@ -110,8 +112,6 @@ opaque «추진» : World → Entity → Entity → Prop
 opaque «연안사고예방» : World → Entity → Prop
 
 opaque «해양경찰청장» : World → Entity → Prop
-
-opaque «기간5년» : World → Entity → Prop
 
 opaque «의견청취» : World → Entity → Entity → Prop
 
@@ -554,7 +554,7 @@ def A5.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 연안사고예방기본계획 (x 는 연안사고 예방 기본계획), 수립 (x 가 대상 y 를 수립한다), 기간5년 (e 는 5년 주기로 이루어지는 행위)
-    act := fun w x => (∃ p : Entity, ((«연안사고예방기본계획» w p) ∧ («수립» w x p) ∧ («기간5년» w p))) }
+    act := fun w x => (∃ p : Entity, ((«연안사고예방기본계획» w p) ∧ («수립» w x p) ∧ («기간□» (.period { years := 5 }) w p))) }
 
 --| 연안사고 예방에 관한 법률 · L012049.A5.P2 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity × Entity) :=
@@ -870,7 +870,7 @@ def A13_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보험회사등 (x 는 보험회사 또는 공제사업자)
     subject := fun w (x, c, e) => («보험회사등» w x)
     --| 조건: 자료요청 (x 가 y 에게 관련 자료 제출을 요청한다)
-    cond := fun w (x, c, e) => (∃ e0 : Entity, ((«자료요청/1» w e0) ∧ Sym.«대상» w e0 x ∧ («제2항에따른요청» w e0)))
+    cond := fun w (x, c, e) => (∃ e0 : Entity, ((«자료요청/1» w e0) ∧ Sym.«대상» w e0 x ∧ («□에따른요청» (.ref "L012049.A13_2.P2") w e0)))
     --| 행위: 제공 (e 는 자료 또는 정보를 제공하는 사건), 보험협회등 (x 는 보험협회, 보험요율 산출기관, 보험 관계 단체 중 하나)
     act := fun w (x, c, e) => (∃ e : Entity, ((«제공» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto1 : Entity, ((«보험협회등» w auto1) ∧ Sym.«상대방» w e auto1)))) }
 
@@ -915,7 +915,7 @@ def A15.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L012049.A15.P3"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, c, e) => («제1항에따른안전점검을하는경찰공무원» w x)
+    subject := fun w (x, c, e) => («□에따른안전점검을하는경찰공무원» (.ref "L012049.A15.P1") w x)
     --| 조건: 신분증표 (c 는 신분을 나타내는 증표)
     cond := fun w (x, c, e) => ((«신분증표» w c) ∧ («지니다» w x c))
     --| 행위: 내보임 (사건 e 에서 증표 c 를 관계인에게 내보인다), 관계인 (x 는 관계인)
@@ -1170,7 +1170,8 @@ def A23.I2 : SanctionB :=
     --| 부과 요건: 신고불이행실시 (x 가 계획서를 신고하지 않거나 부정한 방법으로 신고하고 연안체험활동 k 를 실시함)
     trigger := fun w x => (∃ k : Entity, («신고불이행실시» w x k))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 연안사고 예방에 관한 법률 · L012049.A23.I3 · 징역 (필수, 법원)
 def A23.I3 : SanctionB :=
@@ -1180,7 +1181,8 @@ def A23.I3 : SanctionB :=
     --| 부과 요건: 조치불복 (x 가 제14조제1항에 따른 금지·제한 조치 k 를 따르지 아니함)
     trigger := fun w x => (∃ k : Entity, («조치불복» w x k))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 연안사고 예방에 관한 법률 · L012049.A23.I4 · 징역 (필수, 법원)
 def A23.I4 : SanctionB :=
@@ -1190,7 +1192,8 @@ def A23.I4 : SanctionB :=
     --| 부과 요건: 출입방해 (x 가 제15조제1항에 따른 공무원의 출입 e 를 거부·방해 또는 기피함)
     trigger := fun w x => (∃ e : Entity, («출입방해» w x e))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 연안사고 예방에 관한 법률 · L012049.A22_2 · 간주 «공무원»
 def A22_2 : Deeming :=

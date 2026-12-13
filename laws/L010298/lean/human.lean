@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010298
 open Lawlean Lawlean.Sym
 
-opaque «14일이상» : World → Entity → Prop
-opaque «2년주기» : World → Entity → Prop
-opaque «3개월» : World → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
 opaque «개발행위등/2» : World → Entity → Entity → Prop
 opaque «개선조치/1» : World → Entity → Prop
@@ -27,7 +24,6 @@ opaque «국가해양생태공원지정/1» : World → Entity → Prop
 opaque «권고/1» : World → Entity → Prop
 opaque «권고/3» : World → Entity → Entity → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기간30일이상» : World → Entity → Prop
 opaque «기관지원/1» : World → Entity → Prop
 opaque «긴급보호필요» : World → Entity → Prop
 opaque «납부기한» : World → Entity → Prop
@@ -94,8 +90,6 @@ opaque «자연공원법적용» : World → Entity → Prop
 opaque «작성된» : World → Entity → Prop
 opaque «재산손실자» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
-opaque «제61조제2호죄» : World → Entity → Prop
-opaque «제62조제1호죄» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
 opaque «조사보고/1» : World → Entity → Prop
@@ -145,6 +139,18 @@ opaque «협조요청/1» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 opaque «훼손/1» : World → Entity → Prop
 opaque «훼손방지조치/1» : World → Entity → Prop
+
+opaque «□납부» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□사업추진» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사유/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «□준하는지역» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «정지기간□» : Quantity.Value → World → Entity → Prop
+opaque «통보기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «보전» : World → Entity → Entity → Prop
 
@@ -313,8 +319,6 @@ opaque «해양생태축관리계획수립» : World → Entity → Entity → P
 opaque «해양생태축관리계획시행» : World → Entity → Entity → Prop
 
 opaque «기본계획에따름» : World → Entity → Entity → Prop
-
-opaque «5년마다» : World → Entity → Prop
 
 opaque «해당행위» : World → Entity → Entity → Prop
 
@@ -547,8 +551,6 @@ opaque «허가» : World → Entity → Prop
 opaque «허가받음» : World → Entity → Entity → Prop
 
 opaque «허가취소사유» : World → Entity → Entity → Prop
-
-opaque «제1호사유» : World → Entity → Entity → Prop
 
 opaque «허가내용위반» : World → Entity → Entity → Prop
 
@@ -912,8 +914,6 @@ def «계약체결절차사항».delegated : Delegated Unit :=
 
 opaque «계약해지의사» : World → Entity → Entity → Prop
 
-opaque «통보기한3개월» : World → Entity → Entity → Prop
-
 opaque «습지보호지역» : World → Entity → Prop
 
 opaque «국가해양생태공원지정» : World → Entity → Entity → Prop
@@ -1009,8 +1009,6 @@ opaque «복원대책수립시행» : World → Entity → Entity → Prop
 opaque «생태적가치높음» : World → Entity → Prop
 
 opaque «훼손방지조치» : World → Entity → Entity → Prop
-
-opaque «제2항사유» : World → Entity → Prop
 
 opaque «시책수립시행» : World → Entity → Entity → Prop
 
@@ -1121,8 +1119,6 @@ opaque «서식지외보전기관지원» : World → Entity → Prop
 opaque «해양보호구역관리계획시행» : World → Entity → Prop
 
 opaque «토지등매수» : World → Entity → Prop
-
-opaque «제34조사업추진» : World → Entity → Prop
 
 opaque «시설설치운영» : World → Entity → Prop
 
@@ -1705,7 +1701,7 @@ def A9_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기본계획 (x 는 기본계획), 기본계획에따름 (관리계획 m 이 기본계획 b 에 따름), 관리계획 (x 는 해양생태축의 보전·관리를 위한 관리계획)
     cond := fun w (x, m, b) => ((«기본계획» w b) ∧ («기본계획에따름» w m b) ∧ («관리계획» w m))
     --| 행위: 해양생태축관리계획수립 (사건 e 로 관리계획 m 을 수립하는 행위), 협의 (x 가 y 와 협의함), 5년마다 (사건 e 가 5년마다 이루어지는 주기 조건)
-    act := fun w (x, m, b) => (∃ e c : Entity, ((«해양생태축관리계획수립» w e m) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ («협의» w c x) ∧ Sym.«행위자» w c x ∧ («5년마다» w e))) }
+    act := fun w (x, m, b) => (∃ e c : Entity, ((«해양생태축관리계획수립» w e m) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ («협의» w c x) ∧ Sym.«행위자» w c x ∧ («□마다» (.period { years := 5 }) w e))) }
 
 --| 해양생태계의 보전 및 관리에 관한 법률 · L010298.A9_3.P2 · 규범 N2 (obligation)
 --| 제2항 각 호 행위(제19조제1항·제25조제1항·제32조제1항·제43조의2·제43조의3·제44조제1항·제45조제1항·제2항·제46조제3항에 따른 행위)를 해당행위 술어로 묶음
@@ -1873,7 +1869,7 @@ def A12.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 해양생태도작성 (x 가 사건 e 로 해양생태도를 작성함)
     cond := fun w (x, e, y) => ((«해양생태도작성/1» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 열람 (국민이 해양생태도를 열람함 (14일 이상)), 국민 (x 는 대한민국 국민), 기간 (x 는 기간 (시점에서 시점까지)), 협의 (x 가 y 와 협의함), 중앙행정기관장 (x 는 관계 중앙행정기관의 장)
-    act := fun w (x, e, y) => (∃ e3 z : Entity, (∃ e2 : Entity, ((«열람/1» w e2) ∧ Sym.«대상» w e2 e ∧ Sym.«상대방» w e2 y ∧ («국민» w y) ∧ (∃ auto5 : Entity, ((«14일이상» w auto5) ∧ («기간/2» w e2 auto5))) ∧ («협의/1» w e3) ∧ Sym.«행위자» w e3 x ∧ Sym.«상대방» w e3 z ∧ («중앙행정기관장» w z)))) }
+    act := fun w (x, e, y) => (∃ e3 z : Entity, (∃ e2 : Entity, ((«열람/1» w e2) ∧ Sym.«대상» w e2 e ∧ Sym.«상대방» w e2 y ∧ («국민» w y) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.bound .ge (.period { days := 14 }))) ∧ («기간/2» w e2 auto5))) ∧ («협의/1» w e3) ∧ Sym.«행위자» w e3 x ∧ Sym.«상대방» w e3 z ∧ («중앙행정기관장» w z)))) }
 
 --| 해양생태계의 보전 및 관리에 관한 법률 · L010298.A12.P5 · 규범 N8 (obligation)
 --| 관계 중앙행정기관장 및 지방자치단체장에게 통보 후 고시
@@ -2031,7 +2027,7 @@ def A17.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 서식지외보전기관 (해양생물의 서식지외보전기관으로 지정된 기관), 사유 (기관 y 가 사유 c 에 해당함)
     cond := fun w (x, k, a) => (∃ c1 c2 c3 c4 c5 : Entity, ((«서식지외보전기관» w k) ∧ ((«사유» w k c1) ∨ («사유» w k c2) ∨ («사유» w k c3) ∨ («사유» w k c4) ∨ («사유» w k c5))))
     --| 행위: 지정취소 (e 는 행위자 x 가 y 의 지정을 취소하는 처분 사건), 업무정지 (e 는 행위자 x 가 y 에게 업무의 전부 또는 일부 정지(6개월 이내)를 명하는 처분 사건), 정지기간6개월이내 (업무정지 기간이 6개월 이내)
-    act := fun w (x, k, a) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (OT.evaluative "6개월 이내의 기간" "L010298.A17.P3" w e))))
+    act := fun w (x, k, a) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («정지기간□» (.bound .le (.period { months := 6 })) w e))))
     --| 면제: 사유 (기관 y 가 사유 c 에 해당함), 지정취소 (e 는 행위자 x 가 y 의 지정을 취소하는 처분 사건)
     exempt := fun w (x, k, a) => (∃ c1 : Entity, ((«사유» w k c1) → (∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)))) }
 
@@ -2228,7 +2224,7 @@ def A21.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, i, a) => (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 제1호사유 (허가 i 가 거짓이나 부정한 방법으로 받아진 경우)
-    exempt := fun w (x, i, a) => («제1호사유» w a i)
+    exempt := fun w (x, i, a) => («□사유» (.ref "L010298.A21.P1.I1") w a i)
     --| 대체 이행: -
     alt := fun w (x, i, a) => False }
 
@@ -2973,7 +2969,7 @@ def A41.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 계약해지의사 (x 가 계약 y 를 해지하고자 함), 해양생물다양성관리계약 (x 는 공유수면 또는 토지의 점용자등과 체결하는 보전 계약 (포획·채취방식 변경, 화학물질 사용감소, 습지 조성, 관리방법 등을 내용으로 함)), 당사자 (x 는 계약·소송 등 y 의 당사자)
     cond := fun w (x, y, e) => ((∃ auto18 : Entity, ((«해양생물다양성관리계약» w auto18) ∧ («계약해지의사» w x auto18))) ∧ (∃ auto19 : Entity, ((«해양생물다양성관리계약» w auto19) ∧ («당사자» w x auto19))))
     --| 행위: 통보 (x 가 y 에게 해양생태도를 통보함), 해지 (x 는 계속적 계약의 해지), 통보기한3개월 (사건 e 가 해지의 상대방에게 3개월 이전에 이루어짐 (기한 조건))
-    act := fun w (x, y, e) => (∃ f : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ (∃ auto20 : Entity, ((«해지» w auto20) ∧ Sym.«내용» w f auto20)) ∧ («통보기한3개월» w f e))) }
+    act := fun w (x, y, e) => (∃ f : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ (∃ auto20 : Entity, ((«해지» w auto20) ∧ Sym.«내용» w f auto20)) ∧ («통보기한□» (.period { months := 3 }) w f e))) }
 
 --| 해양생태계의 보전 및 관리에 관한 법률 · L010298.A43.P1 · 규범 N1 (permission)
 --| 시설 종류 나열은 cond 의 정의로 대체
@@ -3194,7 +3190,7 @@ def A46.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, y, c) => («해양수산부장관» w x)
     --| 조건: 제2항사유 (x 는 제2항 각 호(주된 서식지·취약 해양생태계·특이 자연·대통령령 지역) 중 하나에 해당하는 경우)
-    cond := fun w (x, y, c) => («제2항사유» w c)
+    cond := fun w (x, y, c) => («□사유/1.1» (.ref "L010298.A46.P2") w c)
     --| 행위: 복원대책수립시행 (사건 e 에서 행위자 x 가 해양생태계 y 의 보전·관리대책을 마련·추진하는 것 (제2항)), 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장), 지방자치단체장 (x 는 지방자치단체의 장)
     act := fun w (x, y, c) => (∃ e z : Entity, (((«복원대책수립시행/3» w e x c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z ∧ («관계중앙행정기관장» w z)) ∨ («지방자치단체장» w z))) }
 
@@ -3242,7 +3238,7 @@ def A47.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관), 지방자치단체장 (x 는 지방자치단체의 장)
     subject := fun w (x, i, e) => ((«해양수산부장관» w x) ∨ («지방자치단체장» w x))
     --| 조건: 공유수면 (x 는 공유수면), 공공용이용장소 (x 는 바닷가·갯벌 등 공공용으로 이용되고 있는 장소), 해양생태계크게훼손 (x 의 해양생태계가 크게 훼손된 상태 (불확정)), 해양생물자원감소뚜렷 (x 의 해양생물자원 감소가 뚜렷한 상태 (불확정)), 제1호준하는지역 (x 는 제1호에 준하는 지역 또는 해역), 기준해당
-    cond := fun w (x, i, e) => ((«공유수면» w i) ∧ (((«공공용이용장소» w i) ∧ (OT.evaluative "해양생태계가 크게 훼손되거나" "L010298.A47.I1" w i)) ∨ (OT.evaluative "해양생물자원의 감소가 뚜렷한 경우" "L010298.A47.I1" w i) ∨ ((OT.evaluative "제1호에 준하는 지역 또는 해역" "L010298.A47.I2" w i) ∧ («기준해당» w i))))
+    cond := fun w (x, i, e) => ((«공유수면» w i) ∧ (((«공공용이용장소» w i) ∧ (OT.evaluative "해양생태계가 크게 훼손되거나" "L010298.A47.I1" w i)) ∨ (OT.evaluative "해양생물자원의 감소가 뚜렷한 경우" "L010298.A47.I1" w i) ∨ ((«□준하는지역» (.ref "L010298.A47.I1") w i) ∧ («기준해당» w i))))
     --| 행위: 형질변경제한 (사건 e 로 공유수면 i 의 형질변경을 제한함), 훼손방지 (사건 e 의 목적: 생태적·경관적 가치 훼손 방지 (대상 i)), 출입취사야영제한 (사건 e 로 공유수면 i 에서의 출입·취사·야영행위를 제한함)
     act := fun w (x, i, e) => (∃ e : Entity, (((«형질변경제한» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («훼손방지» w e i)) ∨ (∃ e : Entity, ((«출입취사야영제한» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («훼손방지» w e i))))) }
 
@@ -3359,7 +3355,7 @@ def A49_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 가산금부과대상 (x 는 제49조제1항의 부담금 및 제51조제1항의 가산금 재원)
     cond := fun w (x, i) => («가산금부과대상» w i)
     --| 행위: 용도사용 (c 는 재원 i 를 용도로 사용하는 사건), 보전복원사업 (x 는 해양생태계와 생물종의 보전 및 복원 사업), 서식지외보전기관지원 (x 는 서식지외보전기관의 지원 사업), 해양보호구역관리계획시행 (x 는 제28조의 해양보호구역관리계획의 시행), 토지등매수 (x 는 제33조에 따른 토지등의 매수), 제34조사업추진 (x 는 제34조제1항 각 호 사업의 추진), 시설설치운영 (x 는 제43조의 해양생태계보전ㆍ이용시설의 설치ㆍ운영), 해양생태계복원 (x 는 제46조의 해양생태계 복원), 기타보전관리사업 (x 는 제1호~제7호 외에 해양생태계 보전관리를 위하여 필요한 사업)
-    act := fun w (x, i) => (∃ c : Entity, ((«용도사용» w c i) ∧ ((«보전복원사업» w c) ∨ («서식지외보전기관지원» w c) ∨ («해양보호구역관리계획시행» w c) ∨ («토지등매수» w c) ∨ («제34조사업추진» w c) ∨ («시설설치운영» w c) ∨ («해양생태계복원» w c) ∨ («기타보전관리사업» w c)))) }
+    act := fun w (x, i) => (∃ c : Entity, ((«용도사용» w c i) ∧ ((«보전복원사업» w c) ∨ («서식지외보전기관지원» w c) ∨ («해양보호구역관리계획시행» w c) ∨ («토지등매수» w c) ∨ («□사업추진» (.ref "L010298.A34") w c) ∨ («시설설치운영» w c) ∨ («해양생태계복원» w c) ∨ («기타보전관리사업» w c)))) }
 
 --| 해양생태계의 보전 및 관리에 관한 법률 · L010298.A50.P1 · 규범 N1 (obligation)
 --| 시한: 인허가일로부터 20일 이내; 상대 y 는 해양수산부장관
@@ -3394,7 +3390,7 @@ def A50.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => («부과» w i)
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i) => ((«납부기한» w x) ∧ (∃ auto25 : Entity, ((«3개월» w auto25) ∧ («기간/2» w x auto25)))) }
+    act := fun w (x, i) => ((«납부기한» w x) ∧ (∃ auto25 : Entity, ((Quantity.denotes w auto25 (.period { months := 3 })) ∧ («기간/2» w x auto25)))) }
 
 --| 해양생태계의 보전 및 관리에 관한 법률 · L010298.A51.P1 · 규범 N1 (obligation)
 --| 기간30일이상 은 독촉 e 에 대한 기한 제약으로 vocab 에 선언 필요
@@ -3406,7 +3402,7 @@ def A51.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 납부의무자 (x 는 부담금 y 를 납부하여야 할 자), 납부기한경과 (y 가 부담금 k 의 납부기한 이내에 납부하지 아니함)
     cond := fun w (x, y, k, e) => ((«납부의무자» w y k) ∧ («납부기한경과» w y k))
     --| 행위: 독촉 (사건 e 로 x 가 y 에게 부담금 k 의 납부를 독촉함)
-    act := fun w (x, y, k, e) => (∃ e : Entity, ((«독촉/4» w e x y k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ («기간30일이상» w e))) }
+    act := fun w (x, y, k, e) => (∃ e : Entity, ((«독촉/4» w e x y k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ («기간□» (.bound .ge (.period { days := 30 })) w e))) }
 
 --| 해양생태계의 보전 및 관리에 관한 법률 · L010298.A51.P1 · 규범 N2 (declaration)
 --| 가산금 비율 분기는 호의 구분에 따름
@@ -3418,7 +3414,7 @@ def A51.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 체납 (y 의 부담금 k 가 체납된 상태), 해양생태계보전부담금 (x 는 해양생태계보전부담금의 부과대상이 되는 사업)
     cond := fun w (x, y, k, e) => ((«체납» w y k) ∧ («해양생태계보전부담금» w k))
     --| 행위: 가산금부과 (사건 e 로 가산금 c 가 체납자 y 의 부담금 k 에 부과됨), 1주이내납부 (납부기한 경과 후 1주일 이내에 부담금 k 를 납부함), 가산금비율1 (가산금 c 가 부담금 k 의 100분의 1 에 해당함), 가산금비율3 (가산금 c 가 부담금 k 의 100분의 3 에 해당함)
-    act := fun w (x, y, k, e) => (∃ e c : Entity, ((«가산금부과» w e c k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ ((Sym.evaluative2 "납부기한이 지난 후 1주일 이내에 납부" "" w y k) → («가산금비율1» w c k)) ∧ (¬ (Sym.evaluative2 "납부기한이 지난 후 1주일 이내에 납부" "" w y k) → («가산금비율3» w c k)))) }
+    act := fun w (x, y, k, e) => (∃ e c : Entity, ((«가산금부과» w e c k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ ((«□납부» (.bound .le (.period { weeks := 1 })) w y k) → («가산금비율1» w c k)) ∧ (¬ («□납부» (.bound .le (.period { weeks := 1 })) w y k) → («가산금비율3» w c k)))) }
 
 --| 해양생태계의 보전 및 관리에 관한 법률 · L010298.A51.P2 · 규범 N3 (power)
 --| 기한내미납 은 기한까지 부담금과 가산금을 납부하지 아니한 경우
@@ -3613,7 +3609,7 @@ def A58.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, d, r, e) => («해양수산부장관» w x)
     --| 조건: 보고서 (x 는 2년마다 작성되는 보고서), 해양생태계보전계획 (x 는 해양생태계 보전과 관련한 주요 계획)
-    cond := fun w (x, d, r, e) => ((«보고서» w r) ∧ (∃ p : Entity, ((«해양생태계보전계획» w p) ∧ («포함» w r p) ∧ («2년주기» w r))))
+    cond := fun w (x, d, r, e) => ((«보고서» w r) ∧ (∃ p : Entity, ((«해양생태계보전계획» w p) ∧ («포함» w r p) ∧ («□주기» (.period { years := 2 }) w r))))
     --| 행위: 국회 (x 는 국회), 해당연도정기국회 (해당연도 정기국회 개시 전까지)
     act := fun w (x, d, r, e) => (∃ e c : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e d ∧ Sym.«대상» w e r ∧ Sym.«내용» w e c ∧ («국회» w d) ∧ (OT.evaluative "해당연도 정기국회 개시 전까지" "L010298.A58" w e))) }
 
@@ -3685,7 +3681,7 @@ def A63_3.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («법원» w x)
     --| 조건: 소유소지 (x 가 물건 y 를 소유하거나 소지함), 몰수대상 (x 는 몰수할 수 있는 물건(해양보호생물, 폭발물·그물·함정어구, 인체급성·만성 유해성물질, 생태유해성물질))
-    cond := fun w (x, y) => (∃ k : Entity, ((«죄» w k) ∧ Sym.«행위자» w k x ∧ ((«제61조제2호죄» w k) ∨ («제62조제1호죄» w k)) ∧ («소유소지» w x y) ∧ («몰수대상» w y)))
+    cond := fun w (x, y) => (∃ k : Entity, ((«죄» w k) ∧ Sym.«행위자» w k x ∧ ((«□죄» (.ref "L010298.A61.I2") w k) ∨ («□죄» (.ref "L010298.A62.I1") w k)) ∧ («소유소지» w x y) ∧ («몰수대상» w y)))
     --| 행위: 몰수 (x 는 몰수 (부가형))
     act := fun w (x, y) => («몰수» w y) }
 
@@ -3697,7 +3693,7 @@ def A63_3.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («법원» w x)
     --| 조건: 소유소지 (x 가 물건 y 를 소유하거나 소지함), 몰수대상 (x 는 몰수할 수 있는 물건(해양보호생물, 폭발물·그물·함정어구, 인체급성·만성 유해성물질, 생태유해성물질)), 몰수가능물건 (x 의 전부 또는 일부를 몰수할 수 없는 상태)
-    cond := fun w (x, y) => (∃ k : Entity, ((«죄» w k) ∧ Sym.«행위자» w k x ∧ ((«제61조제2호죄» w k) ∨ («제62조제1호죄» w k)) ∧ («소유소지» w x y) ∧ («몰수대상» w y) ∧ ¬ («몰수가능물건» w y)))
+    cond := fun w (x, y) => (∃ k : Entity, ((«죄» w k) ∧ Sym.«행위자» w k x ∧ ((«□죄» (.ref "L010298.A61.I2") w k) ∨ («□죄» (.ref "L010298.A62.I1") w k)) ∧ («소유소지» w x y) ∧ («몰수대상» w y) ∧ ¬ («몰수가능물건» w y)))
     --| 행위: 추징 (x 는 몰수할 수 없을 때의 추징)
     act := fun w (x, y) => («추징» w y) }
 
@@ -3735,7 +3731,8 @@ def A61.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A16.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 해양생태계의 보전 및 관리에 관한 법률 · L010298.A63 · 형벌 (필수, 법원)
 def A63 : SanctionB :=

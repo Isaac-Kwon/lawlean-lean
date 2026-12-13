@@ -1,0 +1,85 @@
+{
+ "counts": {
+  "index": 1,
+  "ref_unresolved": 1,
+  "typed": 3,
+  "typed_denotes": 1,
+  "typed_generic": 1,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A4.N3",
+   "src": "L009996.A4.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "80일이내",
+   "owner": "A8.N2",
+   "src": "L009996.A8.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 80,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제8조적용",
+   "owner": "A8_2.N2",
+   "src": "L009996.A8_2.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009996.A8"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제5호용도사용",
+   "owner": "A18.N2",
+   "ref": {
+    "item": 5
+   },
+   "src": "L009996.A18.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수23",
+   "owner": "A26.N2",
+   "src": "L009996.A26.P2",
+   "status": "index"
+  }
+ ]
+}

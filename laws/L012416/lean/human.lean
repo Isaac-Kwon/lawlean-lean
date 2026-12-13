@@ -30,6 +30,8 @@ opaque «제출/1» : World → Entity → Prop
 opaque «제출/3» : World → Entity → Entity → Entity → Prop
 opaque «회계연도/1» : World → Entity → Prop
 
+opaque «다음연도□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국가» : World → Entity → Prop
 
 opaque «소» : World → Entity → Prop
@@ -102,8 +104,6 @@ opaque «작성» : World → Entity → Entity → Prop
 opaque «제출» : World → Entity → Entity → Prop
 
 opaque «회계연도» : World → Entity → Entity → Prop
-
-opaque «다음연도3월말» : World → Entity → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
 
@@ -248,7 +248,7 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 회계연도 (a 는 회계연도 k 에 속하는 기간), 결산보고서 (x 는 세입ㆍ세출결산보고서), 사업실적보고서 (x 는 사업실적 보고서)
     cond := fun w (x, k, c, e1, e2, y) => ((«회계연도/1» w k) ∧ ((«결산보고서» w c) ∨ («사업실적보고서» w c)))
     --| 행위: 작성 (사건 e 에서 행위자 x 가 보고서 c 를 작성한다), 기간 (x 는 기간 (시점에서 시점까지)), 제출 (사건 e 에서 행위자 x 가 보고서 c 를 상대 y 에게 제출한다), 우주항공청장 (x 는 우주항공청장), 다음연도3월말 (사건 e 가 회계연도 k 의 다음 연도 3월말까지 이루어진다)
-    act := fun w (x, k, c, e1, e2, y) => (∃ e1 : Entity, ((«작성/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«내용» w e1 c ∧ («기간/2» w e1 k) ∧ (∃ e2 y : Entity, ((«제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ («우주항공청장» w y) ∧ Sym.«내용» w e2 c ∧ («다음연도3월말» w e2 k))))) }
+    act := fun w (x, k, c, e1, e2, y) => (∃ e1 : Entity, ((«작성/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«내용» w e1 c ∧ («기간/2» w e1 k) ∧ (∃ e2 y : Entity, ((«제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ («우주항공청장» w y) ∧ Sym.«내용» w e2 c ∧ («다음연도□» (.dayOfYear 3 0) w e2 k))))) }
 
 --| 한국과학우주청소년단 육성에 관한 법률 · L012416.A9 · 규범 N1 (power)
 --| 제출 요구와 검사 수행이 선택지로 병치됨; 검사 행위는 소속공무원을 통해 별도 사건으로 표현됨
@@ -282,6 +282,7 @@ def A11.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A10.N1 w (x, e)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 end Lawlean.Sym.L012416

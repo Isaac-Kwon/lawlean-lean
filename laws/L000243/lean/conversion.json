@@ -1,40 +1,40 @@
 {
  "entries": [
   {
-   "ident": "T100sedaeisanggongdongjutaek",
-   "term": "<<100세대이상공동주택>>"
-  },
-  {
-   "ident": "T1nyeoninae",
-   "term": "<<1년이내>>"
-  },
-  {
-   "ident": "T2gaedanjiisanggonggeupgyehoek",
-   "term": "<<2개단지이상공급계획>>"
-  },
-  {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
-  },
-  {
    "ident": "T300sedaeisanggyumo",
    "term": "<<300세대이상규모>>"
   },
   {
-   "ident": "T30il",
-   "term": "<<30일>>"
+   "ident": "Q",
+   "term": "<<□>>"
   },
   {
-   "ident": "T50nyeon",
-   "term": "<<50년>>"
+   "ident": "QGongdongjutaek",
+   "term": "<<□공동주택>>"
   },
   {
-   "ident": "T6myeongisang",
-   "term": "<<6명이상>>"
+   "ident": "QGwanryeoneopmu",
+   "term": "<<□관련업무>>"
   },
   {
-   "ident": "T7iljeon",
-   "term": "<<7일전>>"
+   "ident": "QDanjiisanggonggeupgyehoek",
+   "term": "<<□단지이상공급계획>>"
+  },
+  {
+   "ident": "QSihaengjajikjeopsuyong",
+   "term": "<<□시행자직접수용>>"
+  },
+  {
+   "ident": "QJa",
+   "term": "<<□자>>"
+  },
+  {
+   "ident": "QJaesan",
+   "term": "<<□재산>>"
+  },
+  {
+   "ident": "QJeon",
+   "term": "<<□전>>"
   },
   {
    "ident": "Gasangeumribugwa",
@@ -941,8 +941,8 @@
    "term": "<<말소정지기준위임>>"
   },
   {
-   "ident": "Malsohu2nyeonmigyeonggwa",
-   "term": "<<말소후2년미경과>>"
+   "ident": "MalsohuQMigyeonggwa",
+   "term": "<<말소후□미경과>>"
   },
   {
    "ident": "Malsohugyeonggwa",
@@ -981,8 +981,8 @@
    "term": "<<면제>>"
   },
   {
-   "ident": "Myeonjehu3nyeonmigyeonggwa",
-   "term": "<<면제후3년미경과>>"
+   "ident": "MyeonjehuQMigyeonggwa",
+   "term": "<<면제후□미경과>>"
   },
   {
    "ident": "Myeongryeong",
@@ -1669,16 +1669,16 @@
    "term": "<<시행자>>"
   },
   {
+   "ident": "SihaengjaQ",
+   "term": "<<시행자□>>"
+  },
+  {
    "ident": "Sihaengjabyeongyeong",
    "term": "<<시행자변경>>"
   },
   {
    "ident": "Sihaengjabudo",
    "term": "<<시행자부도>>"
-  },
-  {
-   "ident": "Sihaengjaje23jo1hang2ho",
-   "term": "<<시행자제23조1항2호>>"
   },
   {
    "ident": "Sihaengjajijeong",
@@ -2597,26 +2597,6 @@
    "term": "<<정하지아니한사항>>"
   },
   {
-   "ident": "Je11jogwanryeoneopmu",
-   "term": "<<제11조관련업무>>"
-  },
-  {
-   "ident": "Je1hangjaesan",
-   "term": "<<제1항재산>>"
-  },
-  {
-   "ident": "Je1hangje2hoja",
-   "term": "<<제1항제2호자>>"
-  },
-  {
-   "ident": "Je23josihaengjajikjeopsuyong",
-   "term": "<<제23조시행자직접수용>>"
-  },
-  {
-   "ident": "Je42jo",
-   "term": "<<제42조>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -3249,20 +3229,16 @@
    "term": "<<토지등>>"
   },
   {
-   "ident": "Tojimyeonjeok3bunui2isangsoyu",
-   "term": "<<토지면적3분의2이상소유>>"
-  },
-  {
-   "ident": "Tojimyeonjeok3bunui2isangsoyu1",
-   "term": "<<토지면적3분의2이상소유/1>>"
+   "ident": "TojimyeonjeokQSoyu",
+   "term": "<<토지면적□소유>>"
   },
   {
    "ident": "Tojisoyuimdaesaeopja",
    "term": "<<토지소유임대사업자>>"
   },
   {
-   "ident": "Tojisoyujachongsu2bunui1isangdongui",
-   "term": "<<토지소유자총수2분의1이상동의>>"
+   "ident": "TojisoyujachongsuQDongui",
+   "term": "<<토지소유자총수□동의>>"
   },
   {
    "ident": "Tojiilbu",
@@ -3473,8 +3449,8 @@
    "term": "<<협의/1>>"
   },
   {
-   "ident": "Hyeopuigigan30ilinae",
-   "term": "<<협의기간30일이내>>"
+   "ident": "HyeopuigiganQ",
+   "term": "<<협의기간□>>"
   },
   {
    "ident": "Hyeophoe",

@@ -13,7 +13,6 @@ opaque «결정서작성대상» : World → Entity → Prop
 opaque «공개» : World → Entity → Prop
 opaque «과반수출석» : World → Entity → Entity → Prop
 opaque «구술» : World → Entity → Prop
-opaque «기한14일이내» : World → Entity → Entity → Prop
 opaque «누설» : World → Entity → Entity → Prop
 opaque «단심» : World → Entity → Prop
 opaque «대법원장» : World → Entity → Prop
@@ -47,8 +46,6 @@ opaque «의뢰후» : World → Entity → Entity → Prop
 opaque «재청구/1» : World → Entity → Prop
 opaque «재청구/3» : World → Entity → Entity → Entity → Prop
 opaque «정직사유/1» : World → Entity → Prop
-opaque «제1항에따른청구» : World → Entity → Prop
-opaque «제24조결정» : World → Entity → Prop
 opaque «직무상인지» : World → Entity → Entity → Prop
 opaque «집행/2» : World → Entity → Entity → Prop
 opaque «징계등청구권자» : World → Entity → Prop
@@ -62,11 +59,15 @@ opaque «징수» : World → Entity → Prop
 opaque «징수의뢰/1» : World → Entity → Prop
 opaque «처분있음을안날/3» : World → Entity → Entity → Entity → Prop
 opaque «청구/2» : World → Entity → Entity → Prop
-opaque «체납일부터5년경과» : World → Entity → Prop
 opaque «출석요구/1» : World → Entity → Prop
 opaque «취소청구사건» : World → Entity → Prop
 opaque «취하/1» : World → Entity → Prop
 opaque «피청구인/1» : World → Entity → Prop
+
+opaque «□결정» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□에따른청구» : Quantity.Value → World → Entity → Prop
+opaque «체납일부터□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -216,13 +217,9 @@ opaque «사유» : World → Entity → Entity → Prop
 
 opaque «감봉견책» : World → Entity → Prop
 
-opaque «제3호사유» : World → Entity → Prop
-
 opaque «재청구» : World → Entity → Entity → Prop
 
 opaque «판결확정» : World → Entity → Entity → Prop
-
-opaque «3개월이내» : World → Entity → Entity → Prop
 
 opaque «징계의결우선» : World → Entity → Entity → Prop
 
@@ -255,16 +252,6 @@ opaque «절차완결» : World → Entity → Entity → Prop
 opaque «무효취소확정» : World → Entity → Entity → Entity → Prop
 
 opaque «재청구기한» : World → Entity → Entity → Prop
-
-opaque «10년» : World → Entity → Prop
-
-opaque «5년» : World → Entity → Prop
-
-opaque «3년» : World → Entity → Prop
-
-opaque «1개월» : World → Entity → Prop
-
-opaque «3개월» : World → Entity → Prop
 
 opaque «시효만료» : World → Entity → Entity → Prop
 
@@ -725,7 +712,7 @@ def A7_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k, a) => («대법원장» w x)
     --| 조건: 징수불가 (체납일부터 5년이 지난 후에도 징수가 불가능하다고 인정된다)
-    cond := fun w (x, k, a) => ((«의뢰후» w x k) ∧ («체납일부터5년경과» w a) ∧ (Sym.evaluative2 "징수가 불가능하다고 인정될 때" "L001293.A7_2.P5" w k a))
+    cond := fun w (x, k, a) => ((«의뢰후» w x k) ∧ («체납일부터□경과» (.period { years := 5 }) w a) ∧ (Sym.evaluative2 "징수가 불가능하다고 인정될 때" "L001293.A7_2.P5" w k a))
     --| 행위: 감면의결요청 (x 가 위원회에 징계부가금 감면의결을 요청한다), 위원회 (x 는 법관징계위원회)
     act := fun w (x, k, a) => (∃ e : Entity, ((«감면의결요청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«위원회» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ Sym.«대상» w e k)) }
 
@@ -741,7 +728,7 @@ def A7_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 재청구 (사건 e 는 징계청구권자 x 가 징계등 i 를 다시 청구하는 행위)
     act := fun w (x, i, j) => (∃ e : Entity, ((«재청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 사유 (u 는 판결 j 의 근거가 된 사유 (각 호 중 하나)), 제3호사유 (u 는 제3호(징계양정·부가금 과다) 사유), 감봉견책 (x 는 감봉 또는 견책 처분)
-    exempt := fun w (x, i, j) => (∃ u : Entity, ((«사유» w u j) ∧ («제3호사유» w u) ∧ (∃ i2 : Entity, ((«감봉견책» w i2) ∧ Sym.«대상» w j i2)))) }
+    exempt := fun w (x, i, j) => (∃ u : Entity, ((«사유» w u j) ∧ («□사유» (.ref "L001293.A7_3.P1.I3") w u) ∧ (∃ i2 : Entity, ((«감봉견책» w i2) ∧ Sym.«대상» w j i2)))) }
 
 --| 법관징계법 · L001293.A7_3.P2 · 규범 N2 (obligation)
 --| 대법원 판결 확정일로부터 3개월 이내에 위원회에 청구; 제1항에 따른 청구 조건
@@ -751,9 +738,9 @@ def A7_3.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 징계청구권자 (x 는 징계청구권을 가진 사람 (제1항 각 호))
     subject := fun w (x, i, j, d, e) => («징계청구권자» w x)
     --| 조건: 징계등 (징계 및 징계부가금 부과 처분을 아우르는 정의어 징계등), 판결확정 (판결 j 가 날짜 d 에 확정됨)
-    cond := fun w (x, i, j, d, e) => ((«징계등» w i) ∧ («판결확정» w j d) ∧ («제1항에따른청구» w i))
+    cond := fun w (x, i, j, d, e) => ((«징계등» w i) ∧ («판결확정» w j d) ∧ («□에따른청구» (.ref "L001293.A7_3.P1") w i))
     --| 행위: 재청구 (사건 e 는 징계청구권자 x 가 징계등 i 를 다시 청구하는 행위), 3개월이내 (사건 e 가 판결 확정일 d 부터 3개월 이내에 있음)
-    act := fun w (x, i, j, d, e) => (∃ e : Entity, ((«재청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («3개월이내» w e d))) }
+    act := fun w (x, i, j, d, e) => (∃ e : Entity, ((«재청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ months := 3 }) w e d))) }
 
 --| 법관징계법 · L001293.A7_3.P2 · 규범 N3 (obligation)
 --| 위원회는 다른 징계사건에 우선하여 징계등을 의결하여야 함
@@ -763,7 +750,7 @@ def A7_3.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 법관징계위원회)
     subject := fun w (y, i, e) => («위원회» w y)
     --| 조건: 징계등 (징계 및 징계부가금 부과 처분을 아우르는 정의어 징계등)
-    cond := fun w (y, i, e) => ((«징계등» w i) ∧ («제1항에따른청구» w i))
+    cond := fun w (y, i, e) => ((«징계등» w i) ∧ («□에따른청구» (.ref "L001293.A7_3.P1") w i))
     --| 행위: 징계의결우선 (사건 e 는 위원회가 다른 징계사건에 우선하여 징계등을 의결하는 행위)
     act := fun w (y, i, e) => (∃ e : Entity, ((«징계의결우선/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e i)) }
 
@@ -1123,7 +1110,7 @@ def A25.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 법관징계위원회)
     subject := fun w (x, i, k) => («위원회» w x)
     --| 조건: 결정 (x 는 결정), 위원회결정 (x 는 위원회가 징계사건에 관하여 하는 결정)
-    cond := fun w (x, i, k) => ((«결정» w i) ∧ («위원회결정/2» w i x) ∧ («제24조결정» w i))
+    cond := fun w (x, i, k) => ((«결정» w i) ∧ («위원회결정/2» w i x) ∧ («□결정» (.ref "L001293.A24") w i))
     --| 행위: 결정서작성 (x 가 사건 e 에서 결정 i 의 이유를 붙인 결정서를 작성함)
     act := fun w (x, i, k) => (∃ e : Entity, ((«결정서작성» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1196,7 +1183,7 @@ def A27.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 징계등처분 (x 는 징계등 처분), 불복 (x 가 처분 i 에 대하여 불복하려는 의사를 가짐), 처분있음을안날 (x 가 처분 i 가 있음을 알게 된 날 a)
     cond := fun w (x, i, a, k) => ((«징계등처분» w i) ∧ («불복» w x i) ∧ («처분있음을안날/3» w x i a))
     --| 행위: 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 취소 (x 는 취소의 의사표시), 전심절차 (x 는 전심(前審) 절차)
-    act := fun w (x, i, a, k) => (∃ e : Entity, ((«청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e i ∧ («취소» w k) ∧ ¬ («전심절차» w e) ∧ («기한14일이내» w a e))) }
+    act := fun w (x, i, a, k) => (∃ e : Entity, ((«청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e i ∧ («취소» w k) ∧ ¬ («전심절차» w e) ∧ (Quantity.span .le ({ days := 14 }) w a e))) }
 
 --| 법관징계법 · L001293.A27.P2 · 규범 N2 (declaration)
 --| 제1항 취소청구사건을 가리킴 (참조: A27.P1)

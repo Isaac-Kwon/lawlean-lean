@@ -7,14 +7,9 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012712
 open Lawlean Lawlean.Sym
 
-opaque «3000만원» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «500만원» : World → Entity → Prop
-opaque «5년마다/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «거짓부정인증/1» : World → Entity → Prop
 opaque «계획» : World → Entity → Prop
-opaque «기간제한5년이내» : World → Entity → Prop
 opaque «기본계획범위» : World → Entity → Entity → Prop
 opaque «기존기술혁신개량» : World → Entity → Prop
 opaque «두다/1» : World → Entity → Prop
@@ -40,9 +35,7 @@ opaque «실시/1» : World → Entity → Prop
 opaque «심의/1» : World → Entity → Prop
 opaque «연구역량강화/1» : World → Entity → Prop
 opaque «유효기간만료임박» : World → Entity → Prop
-opaque «인증일부터5년» : World → Entity → Prop
 opaque «인증취소/1» : World → Entity → Prop
-opaque «제27조위반행위/1» : World → Entity → Prop
 opaque «종합시책/1» : World → Entity → Prop
 opaque «중요변경/1» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
@@ -55,6 +48,11 @@ opaque «추진/1» : World → Entity → Prop
 opaque «출연/1» : World → Entity → Prop
 opaque «출연금지급/1» : World → Entity → Prop
 opaque «횟수제한» : World → Entity → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□위반행위» : Quantity.Value → World → Entity → Prop
+opaque «기간제한□» : Quantity.Value → World → Entity → Prop
+opaque «인증일부터□» : Quantity.Value → World → Entity → Prop
 
 opaque «해양수산과학기술발전기반» : World → Entity → Prop
 
@@ -120,8 +118,6 @@ def «대통령령으로정한사항».delegated : Delegated Unit :=
 opaque «중요사항» : World → Entity → Prop
 def «중요사항».delegated : Delegated Unit :=
   { src := "L012712.A5.P3", instrument := "대통령령", what := "기본계획 중 중요한 사항" }
-
-opaque «5년마다» : World → Entity → Entity → Prop
 
 opaque «재원» : World → Entity → Prop
 
@@ -521,8 +517,6 @@ opaque «법인대표자» : World → Entity → Prop
 
 opaque «사용인» : World → Entity → Prop
 
-opaque «제27조위반행위» : World → Entity → Entity → Prop
-
 opaque «업무관련» : World → Entity → Entity → Prop
 
 opaque «벌금형과» : World → Entity → Entity → Prop
@@ -599,7 +593,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, c, e) => («해양수산부장관» w x)
     --| 조건: 5년마다 (e 는 기간 주기 5년마다 이루어지는 행위)
-    cond := fun w (x, c, e) => ((«5년마다/1» w e) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, c, e) => ((«□마다» (.period { years := 5 }) w e) ∧ Sym.«행위자» w e x)
     --| 행위: 기본계획 (x 는 기본계획), 수립 (사건 e 에서 x 가 y 를 수립), 시행 (e 는 사건 c 를 시행하는 행위)
     act := fun w (x, c, e) => (∃ c : Entity, ((«기본계획» w c) ∧ («수립» w e c) ∧ («시행» w e c))) }
 
@@ -1113,7 +1107,7 @@ def A17.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w c => True
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 인증유효 (신기술 인증 c 의 유효기간이 기간 p 이다)
-    act := fun w c => (∃ p : Entity, ((«기간» w p) ∧ («인증유효» w c p) ∧ («인증일부터5년» w p))) }
+    act := fun w c => (∃ p : Entity, ((«기간» w p) ∧ («인증유효» w c p) ∧ («인증일부터□» (.period { years := 5 }) w p))) }
 
 --| 해양수산과학기술 육성법 · L012712.A17.P3 · 규범 N3 (permission)
 def A17.N3 : NormB (Entity × Entity) :=
@@ -1124,7 +1118,7 @@ def A17.N3 : NormB (Entity × Entity) :=
     --| 조건: 신기술인증 (x 는 해양수산신기술로 인증된 해양수산과학기술)
     cond := fun w (x, c) => ((«신기술인증» w c) ∧ («유효기간만료임박» w c))
     --| 행위: 연장 (사건 e 로 인증 c 의 유효기간을 연장한다)
-    act := fun w (x, c) => (∃ e : Entity, ((«연장» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto3 : Entity, ((«수1» w auto3) ∧ («횟수제한» w c auto3))) ∧ («기간제한5년이내» w e))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«연장» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto3 : Entity, ((«수1» w auto3) ∧ («횟수제한» w c auto3))) ∧ («기간제한□» (.bound .le (.period { years := 5 })) w e))) }
 
 --| 해양수산과학기술 육성법 · L012712.A17.P4 · 규범 N4 (obligation)
 def A17.N4 : NormB (Entity × Entity) :=
@@ -1390,7 +1384,7 @@ def A28.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법인대표자 (x 는 법인의 대표자), 사용인 (x 는 법인 또는 개인의 사용인 또는 종업원)
     subject := fun w (x, y, k) => ((«법인대표자» w x) ∨ («사용인» w x))
     --| 조건: 제27조위반행위 (행위 k 는 제27조의 위반행위), 업무관련 (행위 k 는 법인 또는 개인 y 의 업무에 관한 것)
-    cond := fun w (x, y, k) => ((«제27조위반행위/1» w k) ∧ («업무관련» w k y) ∧ Sym.«행위자» w k x)
+    cond := fun w (x, y, k) => ((«□위반행위» (.ref "L012712.A27") w k) ∧ («업무관련» w k y) ∧ Sym.«행위자» w k x)
     --| 행위: 벌금형과 (y 에게 해당 조문의 벌금형을 과함)
     act := fun w (x, y, k) => («벌금형과» w y k)
     --| 면제: 방지노력 (위반행위를 방지하기 위하여), 상당한주의감독 (상당한 주의와 감독을 게을리하지 아니한)
@@ -1403,7 +1397,7 @@ def A27.P1 : SanctionB :=
     subject := fun w x => («개인» w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A27.N1 w (x, e)))
-    capOk := fun w x m => ((∃ auto11 : Entity, ((«3년» w auto11) ∧ («징역» w auto11))) → m ≤ 0) ∧ ((∃ auto12 : Entity, ((«3000만원» w auto12) ∧ («벌금» w auto12))) → m ≤ 30000000)
+    capOk := fun w x m => ((∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { years := 3 })) ∧ («징역» w auto11))) → m ≤ 0) ∧ ((∃ auto12 : Entity, ((Quantity.denotes w auto12 (.money 30000000)) ∧ («벌금» w auto12))) → m ≤ 30000000)
     violates := [] }
 
 --| 해양수산과학기술 육성법 · L012712 · 형벌 (필수, 법원)
@@ -1413,7 +1407,7 @@ def A27.P2 : SanctionB :=
     subject := fun w x => («개인» w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A27.N2 w (x, e)))
-    capOk := fun w x m => ((∃ auto13 : Entity, ((«500만원» w auto13) ∧ («벌금» w auto13))) → m ≤ 5000000)
+    capOk := fun w x m => ((∃ auto13 : Entity, ((Quantity.denotes w auto13 (.money 5000000)) ∧ («벌금» w auto13))) → m ≤ 5000000)
     violates := [] }
 
 --| 해양수산과학기술 육성법 · L012712.A26 · 간주 «공무원»

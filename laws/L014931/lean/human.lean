@@ -36,7 +36,6 @@ opaque «서면의결/1» : World → Entity → Prop
 opaque «소집/1» : World → Entity → Prop
 opaque «수4» : World → Entity → Prop
 opaque «심의위원/1» : World → Entity → Prop
-opaque «심의위원9명» : World → Entity → Prop
 opaque «심의위원임» : World → Entity → Prop
 opaque «알게됨» : World → Entity → Entity → Prop
 opaque «위원/1» : World → Entity → Prop
@@ -74,6 +73,11 @@ opaque «퇴장명령/1» : World → Entity → Prop
 opaque «해촉자» : World → Entity → Prop
 opaque «호선/1» : World → Entity → Prop
 
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «심의위원□» : Quantity.Value → World → Entity → Prop
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «집행» : World → Entity → Prop
@@ -106,13 +110,9 @@ opaque «위원회» : World → Entity → Prop
 
 opaque «중앙행정기관» : World → Entity → Prop
 
-opaque «정부조직법제18조적용» : World → Entity → Prop
-
 opaque «방송미디어업무» : World → Entity → Prop
 
 opaque «통신규제업무» : World → Entity → Prop
-
-opaque «제12조사항» : World → Entity → Prop
 
 opaque «방송독립성보장사항» : World → Entity → Prop
 
@@ -674,9 +674,9 @@ def A3.N2 : NormB (Entity) :=
     --| 주체: 위원회 (x 는 방송미디어통신위원회(위원회))
     subject := fun w x => («위원회» w x)
     --| 조건: 제12조사항 (x 는 제12조 각 호 중 이 목록에서 지정된 사항)
-    cond := fun w x => («제12조사항» w x)
+    cond := fun w x => («□사항» (.ref "L014931.A12") w x)
     --| 행위: 정부조직법제18조적용 (x 에 「정부조직법」 제18조(국무총리의 행정감독권)가 적용됨)
-    act := fun w x => ¬ («정부조직법제18조적용» w x)
+    act := fun w x => ¬ («□적용» (.ref "L001720.A18") w x)
     --| 면제: -
     exempt := fun w x => False }
 
@@ -690,7 +690,7 @@ def A3.N3 : NormB (Entity) :=
     --| 조건: 방송독립성보장사항 (x 는 방송의 독립성 보장을 위하여 필요한 사항)
     cond := fun w x => («방송독립성보장사항» w x)
     --| 행위: 정부조직법제18조적용 (x 에 「정부조직법」 제18조(국무총리의 행정감독권)가 적용됨)
-    act := fun w x => ¬ («정부조직법제18조적용» w x) }
+    act := fun w x => ¬ («□적용» (.ref "L001720.A18") w x) }
 
 --| 방송미디어통신위원회의 설치 및 운영에 관한 법률 · L014931.A4.P1 · 규범 N1 (declaration)
 --| 위원장 1명, 부위원장 1명, 상임위원 1명을 포함한 7명의 위원으로 구성
@@ -1405,7 +1405,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 방송미디어통신위원회(위원회))
     subject := fun w (x, c, a) => («위원회» w x)
     --| 조건: 회계연도종료후3개월이내 (매 회계연도 종료일 이후 3개월 이내에), 위원회업무보고서 (c 는 해당 회계연도의 위원회 업무수행에 관한 보고서)
-    cond := fun w (x, c, a) => ((Sym.timely "매 회계연도 종료일 이후 3개월 이내에" "L014931.A16.P1" w a x) ∧ («위원회업무보고서» w c x))
+    cond := fun w (x, c, a) => ((«회계연도종료후□» (.bound .le (.period { months := 3 })) w a x) ∧ («위원회업무보고서» w c x))
     --| 행위: 제출 (사건 e 에서 보고서 c 를 국회에 제출한다), 국회 (x 는 국회)
     act := fun w (x, c, a) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto13 : Entity, ((«국회» w auto13) ∧ Sym.«상대방» w e auto13)) ∧ Sym.«내용» w e c)) }
 
@@ -1466,7 +1466,7 @@ def A18.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 구성 (x 로 구성되어 있음)
-    act := fun w x => (∃ auto14 : Entity, ((«심의위원9명» w auto14) ∧ («구성» w x auto14))) }
+    act := fun w x => (∃ auto14 : Entity, ((«심의위원□» (.count 9 "명") w auto14) ∧ («구성» w x auto14))) }
 
 --| 방송미디어통신위원회의 설치 및 운영에 관한 법률 · L014931.A18.P2 · 규범 N3 (constitutive)
 def A18.N3 : NormB (Entity) :=
@@ -1905,7 +1905,8 @@ def A31.P1 : SanctionB :=
     --| 부과 요건: 자료제출 (e 는 개체 x 가 제26조제4항에 따라 자료를 제출한 사건), 정당한사유 (정당한 사유)
     trigger := fun w x => (∃ e : Entity, ((«자료제출» w e x) ∧ ¬ (OT.evaluative "정당한 사유" "L014931.A31.P1" w x)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 30000000)))] }
 
 --| 방송미디어통신위원회의 설치 및 운영에 관한 법률 · L014931.A27.P4 · 간주 «공무원»
 def A27.P4 : Deeming :=

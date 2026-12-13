@@ -52,6 +52,8 @@ opaque «허가/1» : World → Entity → Prop
 opaque «허가취소/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «□사항포함» : Quantity.Value → World → Entity → Prop
+
 opaque «보존지원» : World → Entity → Entity → Prop
 
 opaque «민족문화유산» : World → Entity → Prop
@@ -167,8 +169,6 @@ opaque «허가받아야함» : World → Entity → Entity → Prop
 opaque «건조물행위» : World → Entity → Prop
 
 opaque «허가받은사항변경» : World → Entity → Entity → Prop
-
-opaque «제2항사항포함» : World → Entity → Prop
 
 opaque «허가행위» : World → Entity → Prop
 
@@ -375,8 +375,6 @@ opaque «벌금» : World → Entity → Prop
 opaque «위반한자» : World → Entity → Prop
 
 opaque «허가없이행위» : World → Entity → Entity → Prop
-
-opaque «제15조위반자» : World → Entity → Prop
 
 --| 전통사찰의 보존 및 지원에 관한 법률 · L000784.A2.I1 · 정의 «정의된사찰»
 def «정의된사찰» : World → Entity → Prop :=
@@ -729,7 +727,7 @@ def A9_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, p, c) => («시ㆍ도지사» w x)
     --| 조건: 허가행위 (p 는 시ㆍ도지사가 제1항에 따라 하는 허가 행위이다), 제2항사항포함 (허가 p 에 제2항 각 호의 사항이 포함되어 있다)
-    cond := fun w (x, p, c) => ((«허가행위» w p) ∧ Sym.«행위자» w p x ∧ («제2항사항포함» w p))
+    cond := fun w (x, p, c) => ((«허가행위» w p) ∧ Sym.«행위자» w p x ∧ («□사항포함» (.ref "L000784.A9_2.P2") w p))
     --| 행위: 관계기관협의 (사건 e: 관계 행정기관의 장과의 협의)
     act := fun w (x, p, c) => (∃ c : Entity, ((«관계기관협의/1» w c) ∧ Sym.«행위자» w c x ∧ Sym.«대상» w c p)) }
 

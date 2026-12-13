@@ -30,6 +30,8 @@ opaque Pilyo : World → Entity → Prop
 opaque Hangukgyoyukhaksuljeongbowon : World → Entity → Prop
 opaque Haedang : World → Entity → Entity → Prop
 
+opaque QWiban : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Seolrip : World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
@@ -212,8 +214,6 @@ opaque Beolgeum : World → Entity → Prop
 
 opaque Bimilnuseol : World → Entity → Entity → Prop
 
-opaque Je20jowiban : World → Entity → Entity → Prop
-
 opaque Hyeongbeoljingyeok : World → Entity → Prop
 
 opaque Hyeongbeolbeolgeum : World → Entity → Prop
@@ -388,9 +388,10 @@ def A21.N1 : NormB (Entity × Entity) :=
 def A24 : SanctionB :=
   { src := "L002012.A24", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∃ b : Entity, ((Imjikwon w b) ∧ Sym.Actor w b b))
-    trigger := fun w x => (∃ e : Entity, ((Bimilnuseol w e x) ∧ (Je20jowiban w e x)))
+    trigger := fun w x => (∃ e : Entity, ((Bimilnuseol w e x) ∧ (QWiban (.ref "L002012.A20") w e x)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A25.P1 : SanctionB :=
   { src := "L002012", sort := "과태료", imposer := "교육부장관", mandatory := true

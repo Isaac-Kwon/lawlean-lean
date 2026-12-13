@@ -1,0 +1,120 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 6,
+  "typed_generic": 5,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "예정일전6개월",
+   "owner": "A6.N2",
+   "src": "L000749.A6.P2",
+   "status": "typed",
+   "stem": "예정일전□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "예정일1개월전",
+   "owner": "A14.N2",
+   "src": "L000749.A14.P2",
+   "status": "typed",
+   "stem": "예정일□전",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "예정일2개월전",
+   "owner": "A15_2.N2",
+   "src": "L000749.A15_2.P2",
+   "status": "typed",
+   "stem": "예정일□전",
+   "values": [
+    {
+     "months": 2,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "1개월이내",
+   "owner": "A15_2.N3",
+   "src": "L000749.A15_2.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제20조의2의무",
+   "owner": "A23.N1",
+   "src": "L000749.A23",
+   "status": "typed",
+   "stem": "□의무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000749.A20_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제21조의무",
+   "owner": "A23.N1",
+   "src": "L000749.A23",
+   "status": "typed",
+   "stem": "□의무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000749.A21"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "위반행위25",
+   "owner": "A25.N1",
+   "src": "L000749.A25",
+   "status": "index"
+  }
+ ]
+}

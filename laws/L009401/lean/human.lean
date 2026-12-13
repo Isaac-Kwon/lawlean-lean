@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009401
 open Lawlean Lawlean.Sym
 
-opaque «1천분의25이하» : World → Entity → Entity → Prop
-opaque «3개월이내» : World → Entity → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «공시/1» : World → Entity → Prop
 opaque «공제회회원» : World → Entity → Prop
@@ -59,7 +56,6 @@ opaque «재원/1» : World → Entity → Prop
 opaque «적립/1» : World → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정원» : World → Entity → Entity → Prop
-opaque «제16조사업시행/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조직기구» : World → Entity → Prop
 opaque «준비금/1» : World → Entity → Prop
@@ -73,6 +69,10 @@ opaque «회계처리/3» : World → Entity → Entity → Entity → Prop
 opaque «회원권의무» : World → Entity → Prop
 opaque «회원별» : World → Entity → Prop
 opaque «회원자격/1» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사업시행» : Quantity.Value → World → Entity → Prop
+opaque «재적대의원□» : Quantity.Value → World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -289,8 +289,6 @@ opaque «소집» : World → Entity → Entity → Prop
 opaque «임시대의원회» : World → Entity → Prop
 
 opaque «소집요구» : World → Entity → Entity → Prop
-
-opaque «재적대의원3분의1이상» : World → Entity → Prop
 
 opaque «발견» : World → Entity → Entity → Prop
 
@@ -539,8 +537,6 @@ opaque «순이익금» : World → Entity → Entity → Prop
 opaque «적립금» : World → Entity → Prop
 
 opaque «손실금보전» : World → Entity → Entity → Prop
-
-opaque «제16조사업시행» : World → Entity → Entity → Prop
 
 opaque «공시» : World → Entity → Entity → Prop
 
@@ -1159,7 +1155,7 @@ def A10.N9 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 이사장 (x 는 이사장)
     subject := fun w (x, m, k, r) => («이사장» w x)
     --| 조건: 소집요구 (사건 e 로 x 가 y 의 소집을 요구한다), 재적대의원3분의1이상 (x 는 재적대의원 3분의 1 이상), 발견 (사건 e 로 x 가 사항 y 를 발견한다), 부정미비사항 (x 는 공제회의 회계 또는 업무집행에 관하여 부정하거나 제대로 갖추지 아니한 사항), 감사 (x 는 법인·회사 y 의 감사)
-    cond := fun w (x, m, k, r) => ((∃ r : Entity, ((«소집요구» w r m) ∧ («재적대의원3분의1이상» w r))) ∨ (∃ k : Entity, ((«발견» w k m) ∧ («부정미비사항» w m) ∧ («감사/1» w k))))
+    cond := fun w (x, m, k, r) => ((∃ r : Entity, ((«소집요구» w r m) ∧ («재적대의원□» (.bound .ge (.ratio (mkRat 1 3))) w r))) ∨ (∃ k : Entity, ((«발견» w k m) ∧ («부정미비사항» w m) ∧ («감사/1» w k))))
     --| 행위: 소집 (사건 e 로 x 가 대상 y 를 소집한다), 임시소집기한 (10일 이내에)
     act := fun w (x, m, k, r) => (∃ e : Entity, ((«소집» w e m) ∧ Sym.«행위자» w e x ∧ (Sym.timely "10일 이내에" "L009401.A10.P4" w e m))) }
 
@@ -1308,7 +1304,7 @@ def A13.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기는 기간 기)
-    act := fun w x => (∃ auto15 : Entity, ((«3년» w auto15) ∧ («임기» w x auto15))) }
+    act := fun w x => (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { years := 3 })) ∧ («임기» w x auto15))) }
 
 --| 과학기술인공제회법 · L009401.A13.P2 · 규범 N3 (permission)
 def A13.N3 : NormB (Entity) :=
@@ -1567,7 +1563,7 @@ def A16_6.N5 : NormB (Entity × Entity) :=
     --| 조건: 적립기준 (x 는 과학기술발전장려금의 적립기준), 연금심의 (x 는 제16조의7 연금심의위원회의 심의를 거친 것)
     cond := fun w (x, y) => ((«적립기준» w x) ∧ («연금심의» w x))
     --| 행위: 회원 (x 는 공제회의 회원), 적립액 (c 는 회원 x 의 회원별 적립액), 임금총액 (c 는 회원 x 의 연간 임금총액)
-    act := fun w (x, y) => (∀ y : Entity, ((«회원» w y) → ¬ (∃ c : Entity, ((«적립액» w c y) ∧ («임금총액» w c y) ∧ ¬ («1천분의25이하» w c y))))) }
+    act := fun w (x, y) => (∀ y : Entity, ((«회원» w y) → ¬ (∃ c : Entity, ((«적립액» w c y) ∧ («임금총액» w c y) ∧ ¬ («□» (.bound .le (.ratio (mkRat 25 1000))) w c y))))) }
 
 --| 과학기술인공제회법 · L009401.A16_6.P5 · 규범 N6 (obligation)
 def A16_6.N6 : NormB (Entity × Entity) :=
@@ -1590,7 +1586,7 @@ def A16_6.N7 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사업연도종료 (사건 a 로 사업연도가 끝났다 (개체 k 는 사업연도))
     cond := fun w (x, c, k, a) => («사업연도종료» w a k)
     --| 행위: 제출 (e 는 사건 행위자 x 가 상대에게 운영 실적 등을 제출하는 사건), 운영실적 (c 는 과학기술발전장려금 적립 및 지급 등 운영 실적), 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
-    act := fun w (x, c, k, a) => (∃ y : Entity, (∃ e c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («운영실적/1» w c) ∧ («과학기술정보통신부장관» w y) ∧ («3개월이내» w a e)))) }
+    act := fun w (x, c, k, a) => (∃ y : Entity, (∃ e c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («운영실적/1» w c) ∧ («과학기술정보통신부장관» w y) ∧ (Quantity.span .le ({ months := 3 }) w a e)))) }
 
 --| 과학기술인공제회법 · L009401.A16_8.P1 · 규범 N1 (permission)
 --| 당사자의 동의를 받아 처리 가능; 사무 j 는 제1항 각 호(부담금·급여·복지후생)
@@ -1728,7 +1724,7 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     --| 면제: 손실금보전 (사건 e 가 손실금을 보전하는 것)
     exempt := fun w (x, i, u) => (∃ u : Entity, ((«손실금보전/1» w u) ∧ Sym.«행위자» w u x ∧ Sym.«대상» w u i))
     --| 대체 이행: 제16조사업시행 (사건 e 가 제16조에 따른 사업을 시행하는 것)
-    alt := fun w (x, i, u) => (∃ u : Entity, ((«제16조사업시행/1» w u) ∧ Sym.«행위자» w u x ∧ Sym.«대상» w u i)) }
+    alt := fun w (x, i, u) => (∃ u : Entity, ((«□사업시행» (.ref "L009401.A16") w u) ∧ Sym.«행위자» w u x ∧ Sym.«대상» w u i)) }
 
 --| 과학기술인공제회법 · L009401.A21_2.P1 · 규범 N1 (obligation)
 --| 공시와 비치를 한 규범에 묶음; 홈페이지 공시 및 주된 사무소 비치 모두 요구

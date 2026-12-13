@@ -72,6 +72,13 @@ opaque «통보/1» : World → Entity → Prop
 opaque «확인/3» : World → Entity → Entity → Entity → Prop
 opaque «휴업재개업폐업신고/1» : World → Entity → Prop
 
+opaque «□□□위반» : Quantity.Value → Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□예외» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+
 opaque «전력기술연구» : World → Entity → Prop
 
 opaque «확인» : World → Entity → Entity → Prop
@@ -204,8 +211,6 @@ opaque «성명사용업무수행» : World → Entity → Entity → Entity →
 
 opaque «경력수첩대여» : World → Entity → Entity → Entity → Prop
 
-opaque «기한3년이내» : World → Entity → Prop
-
 opaque «부령» : World → Entity → Prop
 
 opaque «검사» : World → Entity → Prop
@@ -263,8 +268,6 @@ opaque «공사발주» : World → Entity → Entity → Prop
 opaque «공사감리업등록» : World → Entity → Prop
 
 opaque «전력시설물공사» : World → Entity → Prop
-
-opaque «제1항예외» : World → Entity → Prop
 
 opaque «감리원수첩소속직원» : World → Entity → Entity → Prop
 
@@ -428,19 +431,7 @@ opaque «임원» : World → Entity → Entity → Prop
 
 opaque «설계업자또는감리업자» : World → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
-opaque «제2호해당» : World → Entity → Prop
-
-opaque «제3호해당» : World → Entity → Prop
-
-opaque «제4호해당» : World → Entity → Prop
-
-opaque «제5호해당» : World → Entity → Prop
-
 opaque «영업정지명령» : World → Entity → Entity → Prop
-
-opaque «기간6개월이내» : World → Entity → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -475,8 +466,6 @@ opaque «시도지사» : World → Entity → Prop
 opaque «기후에너지환경부령신고방법» : World → Entity → Prop
 def «기후에너지환경부령신고방법».delegated : Delegated Unit :=
   { src := "", instrument := "기후에너지환경부령", what := "신고의 방법 및 절차 (제1항 바에 따라)" }
-
-opaque «제15조준용» : World → Entity → Prop
 
 opaque «휴업재개업폐업» : World → Entity → Entity → Prop
 
@@ -592,8 +581,6 @@ opaque «과실» : World → Entity → Entity → Prop
 
 opaque «업무상과실죄범» : World → Entity → Entity → Prop
 
-opaque «제27조의2죄» : World → Entity → Prop
-
 opaque «상해발생» : World → Entity → Entity → Prop
 
 opaque «사망발생» : World → Entity → Entity → Prop
@@ -613,10 +600,6 @@ opaque «법인또는개인» : World → Entity → Prop
 opaque «사용관계» : World → Entity → Entity → Prop
 
 opaque «업무관련» : World → Entity → Entity → Prop
-
-opaque «제27조의2위반» : World → Entity → Prop
-
-opaque «제27조의3제28조제29조위반» : World → Entity → Prop
 
 opaque «벌금과세» : World → Entity → Entity → Prop
 
@@ -954,7 +937,7 @@ def A8_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 전력기술인 (x 는 「국가기술자격법」에 따른 전기 분야 기술자격 취득자 또는 일정한 학력·경력이 있는 사람으로서 기후에너지환경부장관의 인정을 받은 사람), 성명사용업무수행 (x 가 y 에게 자기 성명을 사용하여 전력기술 용역업무 c 를 수행하게 함), 경력수첩대여 (x 가 y 에게 경력수첩 c 를 빌려 줌), 국가기술자격정지 (x 의 국가기술자격이 정지됨)
     cond := fun w (x, k, e) => ((«전력기술인» w k) ∧ ((∃ y c : Entity, («성명사용업무수행» w k y c)) ∨ (∃ y c : Entity, («경력수첩대여» w k y c)) ∨ («국가기술자격정지» w k)))
     --| 행위: 인정정지 (e 는 기후에너지환경부장관이 개체 x 의 인정을 정지하는 사건), 기한3년이내 (e 의 정지 기간이 3년의 범위 안에 있음)
-    act := fun w (x, k, e) => (∃ e : Entity, ((«인정정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («기한3년이내» w e))) }
+    act := fun w (x, k, e) => (∃ e : Entity, ((«인정정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («기한□» (.bound .le (.period { years := 3 })) w e))) }
 
 --| 전력기술관리법 · L000284.A10.P1 · 규범 N1 (obligation)
 --| 작성 대상 설계도서 c 는 설계 사건의 내용
@@ -1067,7 +1050,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 발주자 (x 는 발주자)
     subject := fun w (x, i, g) => («발주자» w x)
     --| 조건: 제1항예외 (공사 x 가 제2항 각 호의 어느 하나에 해당함), 발주자 (x 는 발주자)
-    cond := fun w (x, i, g) => ((«제1항예외» w i) ∧ («발주자/2» w x i))
+    cond := fun w (x, i, g) => ((«□예외» (.ref "L000284.A12.P1") w i) ∧ («발주자/2» w x i))
     --| 행위: 공사발주 (사건 e 에서 x 가 공사 y 를 발주함)
     act := fun w (x, i, g) => (∃ e : Entity, ((«공사발주/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e g ∧ Sym.«대상» w e i ∧ ¬ («공사감리발주» w e))) }
 
@@ -1325,7 +1308,7 @@ def A16.N1 : NormB (Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, i) => («시도지사» w x)
     --| 조건: 설계업자또는감리업자 (x 는 설계업자 또는 감리업자), 제1호해당 (x 가 거짓이나 그 밖의 부정한 방법으로 등록을 한 경우), 제2호해당 (x 가 제14조제2항에 따른 등록기준에 미달하게 된 경우), 제3호해당 (x 가 설계 또는 공사감리를 성실하게 하지 아니하여 일반인에게 위해를 끼치거나 전력시설물을 현저히 부실하게 시공하게 한 경우), 제4호해당 (x 가 제15조제1호부터 제4호까지 또는 제6호의 결격사유에 해당하게 된 경우), 제5호해당 (x 가 다른 사람에게 등록증을 빌려 준 경우)
-    cond := fun w (x, i) => ((«설계업자또는감리업자» w i) ∧ ((«제1호해당» w i) ∨ («제2호해당» w i) ∨ («제3호해당» w i) ∨ («제4호해당» w i) ∨ («제5호해당» w i)))
+    cond := fun w (x, i) => ((«설계업자또는감리업자» w i) ∧ ((«□해당» (.ref "L000284.A16.I1") w i) ∨ («□해당» (.ref "L000284.A16.I2") w i) ∨ («□해당» (.ref "L000284.A16.I3") w i) ∨ («□해당» (.ref "L000284.A16.I4") w i) ∨ («□해당» (.ref "L000284.A16.I5") w i)))
     --| 행위: 등록취소결정 (e 는 사건 e 로 x 가 등록을 취소함)
     act := fun w (x, i) => (∃ e : Entity, ((«등록취소결정/3» w e x i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: -
@@ -1521,7 +1504,7 @@ def A27_3.N1 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, i) => («사람» w x)
     --| 조건: 제27조의2죄 (제27조의2제1항의 죄 (설계·공사감리 위반으로 중대한 파손을 발생시켜 일반인을 위험하게 한 죄)), 업무상과실죄범 (x 가 업무상 과실로 i 번째 죄(제27조의2제1항의 죄)를 범함)
-    cond := fun w (x, i) => ((«제27조의2죄» w i) ∧ («업무상과실죄범» w x i))
+    cond := fun w (x, i) => ((«□죄» (.ref "L000284.A27_2") w i) ∧ («업무상과실죄범» w x i))
     --| 행위: -
     act := fun w (x, i) => True }
 
@@ -1533,7 +1516,7 @@ def A29_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법인또는개인 (x 는 법인 또는 개인 (양벌규정의 귀속 주체))
     subject := fun w (x, k, e) => («법인또는개인» w x)
     --| 조건: 사용관계 (y 가 x 의 대표자·대리인·사용인·종업원), 업무관련 (행위 k 가 x 의 업무에 관하여 이루어짐), 제27조의2위반 (k 는 제27조의2 위반행위)
-    cond := fun w (x, k, e) => (∃ y : Entity, ((«사용관계» w y x) ∧ Sym.«행위자» w k y ∧ («업무관련» w k x) ∧ («제27조의2위반» w k)))
+    cond := fun w (x, k, e) => (∃ y : Entity, ((«사용관계» w y x) ∧ Sym.«행위자» w k y ∧ («업무관련» w k x) ∧ («□위반» (.ref "L000284.A27_2") w k)))
     --| 행위: 벌금과세 (사건 e 로 x 에게 벌금 c 를 과함)
     act := fun w (x, k, e) => (∃ c : Entity, ((«벌금과세» w e c) ∧ Sym.«행위자» w e x))
     --| 면제: 상당한주의감독 (x 가 위반 방지를 위한 상당한 주의와 감독을 다함)
@@ -1547,7 +1530,7 @@ def A29_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법인또는개인 (x 는 법인 또는 개인 (양벌규정의 귀속 주체))
     subject := fun w (x, k, e) => («법인또는개인» w x)
     --| 조건: 사용관계 (y 가 x 의 대표자·대리인·사용인·종업원), 업무관련 (행위 k 가 x 의 업무에 관하여 이루어짐), 제27조의3제28조제29조위반 (k 는 제27조의3·제28조·제29조 중 하나의 위반행위)
-    cond := fun w (x, k, e) => (∃ y : Entity, ((«사용관계» w y x) ∧ Sym.«행위자» w k y ∧ («업무관련» w k x) ∧ («제27조의3제28조제29조위반» w k)))
+    cond := fun w (x, k, e) => (∃ y : Entity, ((«사용관계» w y x) ∧ Sym.«행위자» w k y ∧ («업무관련» w k x) ∧ («□□□위반» (.ref "L000284.A27_3") (.ref "L000284.A28") (.ref "L000284.A29") w k)))
     --| 행위: 벌금형과세 (사건 e 로 x 에게 해당 조문의 벌금형 c 를 과함)
     act := fun w (x, k, e) => (∃ c : Entity, ((«벌금형과세» w e c) ∧ Sym.«행위자» w e x))
     --| 면제: 상당한주의감독 (x 가 위반 방지를 위한 상당한 주의와 감독을 다함)
@@ -1561,7 +1544,8 @@ def A27_3.P2.«상해» : SanctionB :=
     --| 부과 요건: 상해발생 (사건 k 로 사람 y 가 상해를 입음), 업무상과실죄범 (x 가 업무상 과실로 i 번째 죄(제27조의2제1항의 죄)를 범함)
     trigger := fun w x => (∃ i : Entity, (∃ k y : Entity, ((«상해발생» w k y) ∧ («업무상과실죄범» w x i))))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("벌금", (.bound .le (.money 70000000))), ("금고", (.bound .le (.period { years := 5 }))), ("금고", (.bound .le (.period { years := 7 })))] }
 
 --| 전력기술관리법 · L000284.A27_3.P2 · 형벌 (필수, 법원)
 def A27_3.P2.«사망» : SanctionB :=
@@ -1571,7 +1555,8 @@ def A27_3.P2.«사망» : SanctionB :=
     --| 부과 요건: 사망발생 (사건 k 로 사람 y 가 사망에 이름), 업무상과실죄범 (x 가 업무상 과실로 i 번째 죄(제27조의2제1항의 죄)를 범함)
     trigger := fun w x => (∃ i : Entity, (∃ k y : Entity, ((«사망발생» w k y) ∧ («업무상과실죄범» w x i))))
     capOk := fun w x m => (True → m ≤ 70000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("벌금", (.bound .le (.money 70000000))), ("금고", (.bound .le (.period { years := 5 }))), ("금고", (.bound .le (.period { years := 7 })))] }
 
 --| 전력기술관리법 · L000284 · 간주 «공무원»
 def A32 : Deeming :=

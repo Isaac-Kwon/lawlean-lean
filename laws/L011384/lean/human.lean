@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011384
 open Lawlean Lawlean.Sym
 
-opaque «3일전» : World → Entity → Prop
 opaque «개시전» : World → Entity → Prop
 opaque «거짓부정등록» : World → Entity → Prop
 opaque «건설공사» : World → Entity → Prop
@@ -110,6 +109,11 @@ opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «협의가능» : World → Entity → Prop
 opaque «환경영향평가서류» : World → Entity → Prop
 opaque «회수판매금지명령/1» : World → Entity → Prop
+
+opaque «□검사» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «□조사» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -318,8 +322,6 @@ opaque «공고» : World → Entity → Prop
 opaque «조사결과» : World → Entity → Prop
 
 opaque «조사계획» : World → Entity → Prop
-
-opaque «제1항조사» : World → Entity → Entity → Prop
 
 opaque «보고» : World → Entity → Prop
 
@@ -671,8 +673,6 @@ opaque «피성년후견» : World → Entity → Prop
 
 opaque «파산복권미필» : World → Entity → Prop
 
-opaque «등록취소후2년미경과» : World → Entity → Entity → Prop
-
 opaque «임원결격법인» : World → Entity → Prop
 
 opaque «임원» : World → Entity → Entity → Prop
@@ -790,8 +790,6 @@ def «처분세부기준».delegated : Delegated Unit :=
 opaque «처분절차» : World → Entity → Prop
 def «처분절차».delegated : Delegated Unit :=
   { src := "L011384.A34.P3", instrument := "대통령령", what := "지정 취소 및 업무정지명령의 절차 등 필요한 사항 (제34조제3항)" }
-
-opaque «기간6개월이내» : World → Entity → Prop
 
 opaque «구축운영» : World → Entity → Entity → Prop
 
@@ -912,8 +910,6 @@ opaque «검사계획» : World → Entity → Prop
 opaque «검사계획통지» : World → Entity → Prop
 
 opaque «검사대상자» : World → Entity → Prop
-
-opaque «제1항검사» : World → Entity → Entity → Prop
 
 opaque «증표» : World → Entity → Prop
 
@@ -1364,7 +1360,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, e, c) => («시도지사» w x)
     --| 조건: 자연발생석면영향조사 (사건 e 는 지역 k 에 대한 자연발생석면영향조사), 제1항조사 (사건 e 가 제13조제1항에 따른 자연발생석면영향조사를 하는 것)
-    cond := fun w (x, e, c) => (∃ e0 k : Entity, ((«자연발생석면영향조사» w e0 k) ∧ Sym.«행위자» w e0 x ∧ («제1항조사» w e0 k)))
+    cond := fun w (x, e, c) => (∃ e0 k : Entity, ((«자연발생석면영향조사» w e0 k) ∧ Sym.«행위자» w e0 x ∧ («□조사» (.ref "L011384.A13.P1") w e0 k)))
     --| 행위: 보고 (사건 e 는 보고), 기후에너지환경부장관 (x 는 기후에너지환경부장관), 조사계획 (x 는 자연발생석면영향조사의 조사 계획), 조사결과 (x 는 자연발생석면영향조사의 조사 결과), 기후에너지환경부령
     act := fun w (x, e, c) => (∃ y : Entity, (∃ e c : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («기후에너지환경부장관» w y) ∧ ((«조사계획» w c) ∨ («조사결과» w c)) ∧ («기후에너지환경부령» w c)))) }
 
@@ -2063,7 +2059,7 @@ def A33.N1 : NormB (Entity × Entity × Entity) :=
     --| 면제: -
     exempt := fun w (x, y, k) => False
     --| 대체 이행: 업무정지 (e 는 기관 y 의 업무의 전부 또는 일부를 기간을 정하여 정지하는 처분), 기간6개월이내 (x 는 6개월 범위 안의 기간)
-    alt := fun w (x, y, k) => (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간6개월이내» w e))) }
+    alt := fun w (x, y, k) => (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간□» (.bound .le (.period { months := 6 })) w e))) }
 
 --| 석면안전관리법 · L011384.A33.P2 · 규범 N2 (obligation)
 --| 제1항 단서: 제1호에 해당하는 경우에는 지정을 취소하여야 한다
@@ -2087,7 +2083,7 @@ def A34.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 석면환경센터 (x 는 석면환경센터로 지정된 기관), 해당사유 (x 가 센터 y 에 관하여 제1항 각 호의 사유에 해당함)
     cond := fun w (x, y, k) => ((«석면환경센터» w y) ∧ («해당사유» w k y))
     --| 행위: 지정취소 (e 는 기관 y 의 석면환경센터 지정을 취소하는 처분), 업무정지 (e 는 기관 y 의 업무의 전부 또는 일부를 기간을 정하여 정지하는 처분), 기간6개월이내 (x 는 6개월 범위 안의 기간)
-    act := fun w (x, y, k) => (∃ e : Entity, (((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e k) ∨ (∃ f : Entity, ((«업무정지/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y ∧ («기간6개월이내» w f))))) }
+    act := fun w (x, y, k) => (∃ e : Entity, (((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e k) ∨ (∃ f : Entity, ((«업무정지/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y ∧ («기간□» (.bound .le (.period { months := 6 })) w f))))) }
 
 --| 석면안전관리법 · L011384.A34.P2 · 규범 N2 (obligation)
 --| 제1항 단서: 제1호에 해당하는 경우에는 지정을 취소하여야 한다
@@ -2303,9 +2299,9 @@ def A40.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, i, e, c) => («기후에너지환경부장관» w x)
     --| 조건: 제1항검사 (사건 e 는 제1항에 따른 검사 수행), 검사계획 (x 는 검사 일시·목적·내용 등을 담은 검사계획)
-    cond := fun w (x, i, e, c) => ((«제1항검사» w e x) ∧ («검사계획» w c))
+    cond := fun w (x, i, e, c) => ((«□검사» (.ref "L011384.A40.P1") w e x) ∧ («검사계획» w c))
     --| 행위: 검사계획통지 (e 는 검사계획을 검사대상자에게 알리는 사건), 검사대상자 (x 는 검사를 받는 자)
-    act := fun w (x, i, e, c) => (∃ e2 : Entity, ((«검사계획통지» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto13 : Entity, ((«검사대상자» w auto13) ∧ Sym.«상대방» w e2 auto13)) ∧ Sym.«내용» w e2 c ∧ (∃ auto14 : Entity, ((«3일전» w auto14) ∧ («기한» w e2 auto14)))))
+    act := fun w (x, i, e, c) => (∃ e2 : Entity, ((«검사계획통지» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto13 : Entity, ((«검사대상자» w auto13) ∧ Sym.«상대방» w e2 auto13)) ∧ Sym.«내용» w e2 c ∧ (∃ auto14 : Entity, ((«□전» (.period { days := 3 }) w auto14) ∧ («기한» w e2 auto14)))))
     --| 면제: 긴급검사 (긴급히 검사하여야 하는 경우), 검사목적달성불가 (사전에 알리면 증거인멸 등으로 검사목적을 달성할 수 없다고 인정하는 경우)
     exempt := fun w (x, i, e, c) => ((OT.evaluative "긴급히 검사하여야 하는 경우" "L011384.A40.P2" w e) ∨ (Sym.evaluative2 "사전에 알리면 증거인멸 등으로 검사목적을 달성할 수 없다고 인정하는 경우" "L011384.A40.P2" w e x)) }
 
@@ -2415,7 +2411,8 @@ def A44.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A8.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 석면안전관리법 · L011384.A45.I1 · 형벌 (필수, 법원)
 def A45.I1 : SanctionB :=
@@ -2425,7 +2422,8 @@ def A45.I1 : SanctionB :=
     --| 부과 요건: 회수판매금지명령불이행 (x 는 제8조제3항에 따른 제품의 회수 또는 판매금지 명령을 따르지 아니한 자)
     trigger := fun w x => («회수판매금지명령불이행» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 석면안전관리법 · L011384.A45.I2 · 형벌 (필수, 법원)
 def A45.I2 : SanctionB :=
@@ -2435,7 +2433,8 @@ def A45.I2 : SanctionB :=
     --| 부과 요건: 회수유통금지명령불이행 (x 는 제11조제8항에 따른 회수 또는 유통금지 명령을 따르지 아니한 자)
     trigger := fun w x => («회수유통금지명령불이행» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 석면안전관리법 · L011384.A45.I3 · 형벌 (필수, 법원)
 def A45.I3 : SanctionB :=
@@ -2445,7 +2444,8 @@ def A45.I3 : SanctionB :=
     --| 부과 요건: 승인없이개발사업 (x 는 제17조제1항의 승인을 받지 아니하고 개발사업을 한 자)
     trigger := fun w x => («승인없이개발사업» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 석면안전관리법 · L011384.A45.I4 · 형벌 (필수, 법원)
 def A45.I4 : SanctionB :=
@@ -2455,7 +2455,8 @@ def A45.I4 : SanctionB :=
     --| 부과 요건: 사용중지명령불이행 (x 는 제22조제5항에 따른 사용중지 명령을 따르지 아니한 자)
     trigger := fun w x => («사용중지명령불이행» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 석면안전관리법 · L011384.A45.I5 · 형벌 (필수, 법원)
 def A45.I5 : SanctionB :=
@@ -2465,7 +2466,8 @@ def A45.I5 : SanctionB :=
     --| 부과 요건: 작업중지명령불이행 (x 는 제11조제6항에 따른 작업중지 명령을 따르지 아니한 자이다)
     trigger := fun w x => («작업중지명령불이행» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 석면안전관리법 · L011384.A46 · 징역 (필수, 법원)
 def A46.N1 : SanctionB :=
@@ -2475,7 +2477,8 @@ def A46.N1 : SanctionB :=
     --| 부과 요건: 작업중지명령불이행 (x 는 제11조제6항에 따른 작업중지 명령을 따르지 아니한 자이다)
     trigger := fun w x => («작업중지명령불이행» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 석면안전관리법 · L011384.A47_2 · 벌금 (필수, 법원)
 def A47_2 : SanctionB :=
@@ -2485,7 +2488,8 @@ def A47_2 : SanctionB :=
     --| 부과 요건: 석면해체작업감리인 (x 는 석면해체작업감리인으로 등록된 자), 업무수행 (x 는 제30조의4제1항부터 제3항에 따른 업무를 수행한다)
     trigger := fun w x => ((«석면해체작업감리인» w x) ∧ ¬ («업무수행» w x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 석면안전관리법 · L011384 · 간주 «시ㆍ도지사»
 def A20.P3.deeming : Deeming :=

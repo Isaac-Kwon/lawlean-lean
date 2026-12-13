@@ -1,0 +1,58 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조2항위탁",
+   "owner": "A13.N2",
+   "src": "L000710.A13.P2",
+   "status": "typed",
+   "stem": "□위탁",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000710.A8.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조2항위탁",
+   "owner": "A13.N3",
+   "src": "L000710.A13.P2",
+   "status": "typed",
+   "stem": "□위탁",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000710.A8.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조2항위탁",
+   "owner": "A13.N4",
+   "src": "L000710.A13.P2",
+   "status": "typed",
+   "stem": "□위탁",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000710.A8.P2"
+    }
+   ]
+  }
+ ]
+}

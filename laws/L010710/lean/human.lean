@@ -1319,7 +1319,8 @@ def A23.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A18.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 중증장애인생산품 우선구매 특별법 · L010710.A21_2 · 간주 «공무원»
 def A21_2.P0 : Deeming :=

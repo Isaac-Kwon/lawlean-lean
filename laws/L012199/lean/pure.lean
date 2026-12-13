@@ -23,6 +23,8 @@ opaque Su4 : World → Entity → Prop
 opaque I : World → Entity → Prop
 opaque Jangbu1 : World → Entity → Prop
 
+opaque QHaedang : Quantity.Value → World → Entity → Prop
+
 opaque Uimu : World → Entity → Prop
 
 opaque Gyuje : World → Entity → Entity → Prop
@@ -130,8 +132,6 @@ opaque Hyudae : World → Entity → Entity → Prop
 opaque Sayong : World → Entity → Entity → Prop
 
 opaque Jeokyong : World → Entity → Entity → Prop
-
-opaque Je8jo3hanghaedang : World → Entity → Prop
 
 opaque Jangso : World → Entity → Prop
 
@@ -279,28 +279,28 @@ def A9.N1 : NormB (Entity × Entity) :=
   { src := "L012199.A9.P1"
     kind := .prohibition
     subject := fun w (x, i) => (Gyeongchalgongmuwonanim w x)
-    cond := fun w (x, i) => (((Gyeongchaljebok w i) ∨ (Gyeongchaljangbi w i)) ∧ ¬ (Je8jo3hanghaedang w x))
+    cond := fun w (x, i) => (((Gyeongchaljebok w i) ∨ (Gyeongchaljangbi w i)) ∧ ¬ (QHaedang (.ref "L012199.A8.P3") w x))
     act := fun w (x, i) => ¬ ((Chakyong w x i) ∨ (Sayong w x i) ∨ (Hyudae w x i)) }
 
 def A9.N2 : NormB (Entity × Entity) :=
   { src := "L012199.A9.P2"
     kind := .prohibition
     subject := fun w (x, i) => (∃ b : Entity, ((Nugudeunji w b) ∧ Sym.Actor w b x))
-    cond := fun w (x, i) => ((Yusagyeongchaljebok w i) ∧ (Chakyong w x i) ∧ ¬ (Je8jo3hanghaedang w x))
+    cond := fun w (x, i) => ((Yusagyeongchaljebok w i) ∧ (Chakyong w x i) ∧ ¬ (QHaedang (.ref "L012199.A8.P3") w x))
     act := fun w (x, i) => ¬ (Sym.evaluative2 "식별이 곤란하도록" "L012199.A9.P2" w x i) }
 
 def A9.N3 : NormB (Entity × Entity) :=
   { src := "L012199.A9.P3"
     kind := .prohibition
     subject := fun w (x, i) => (∃ b : Entity, ((Nugudeunji w b) ∧ Sym.Actor w b x))
-    cond := fun w (x, i) => ((Yusagyeongchaljangbi w i) ∧ ¬ (Je8jo3hanghaedang w x))
+    cond := fun w (x, i) => ((Yusagyeongchaljangbi w i) ∧ ¬ (QHaedang (.ref "L012199.A8.P3") w x))
     act := fun w (x, i) => ¬ ((Chakyong w x i) ∨ (Sayong w x i) ∨ (Hyudae w x i)) }
 
 def A9.N4 : NormB (Entity × Entity) :=
   { src := "L012199.A9.P4"
     kind := .constitutive
     subject := fun w (r, s) => True
-    cond := fun w (r, s) => (Je8jo3hanghaedang w s)
+    cond := fun w (r, s) => (QHaedang (.ref "L012199.A8.P3") w s)
     act := fun w (r, s) => ¬ (Jeokyong w r s) }
 
 def A10.N1 : NormB (Entity × Entity × Entity) :=

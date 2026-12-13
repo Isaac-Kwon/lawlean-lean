@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010945
 open Lawlean Lawlean.Sym
 
-opaque T30nyeonisang1 : World → Entity → Prop
-opaque T50nyeonisang1 : World → Entity → Prop
 opaque Gonggo1 : World → Entity → Prop
 opaque Gonggeup1 : World → Entity → Prop
 opaque Gwanridaesang : World → Entity → Entity → Prop
@@ -35,6 +33,9 @@ opaque Chaaek1 : World → Entity → Prop
 opaque Chamyeochokjin1 : World → Entity → Prop
 opaque Pyojunimdaejogeon1 : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
+
+opaque QMada : Quantity.Value → World → Entity → Prop
+opaque GibongyehoekQSurip : Quantity.Value → World → Entity → Prop
 
 opaque Gyeonggae : World → Entity → Prop
 
@@ -65,10 +66,6 @@ opaque Jutaekdosigigeum : World → Entity → Prop
 opaque Jiwonbateum : World → Entity → Entity → Prop
 
 opaque Imdaegigan : World → Entity → Entity → Prop
-
-opaque T30nyeonisang : World → Prop
-
-opaque T50nyeonisang : World → Prop
 
 opaque Janggigonggongimdaejutaekipjuja : World → Entity → Entity → Prop
 
@@ -129,10 +126,6 @@ opaque Gwangyejunganghaengjeonggigwanjang : World → Entity → Prop
 opaque Guktogyotongbujanggwan : World → Entity → Prop
 
 opaque Jibangjachidanchejang : World → Entity → Prop
-
-opaque Gibongyehoekje1hangsurip : World → Entity → Prop
-
-opaque T5nyeonmada : World → Entity → Prop
 
 opaque Gibongyehoek : World → Entity → Prop
 
@@ -341,7 +334,7 @@ opaque Gongdongjutaekgwanribeopjeokyong : World → Entity → Prop
 opaque Gonggongjutaekteukbyeolbeopjeokyong : World → Entity → Prop
 
 def Janggigonggongimdaejutaek : World → Entity → Prop :=
-  fun w x => ((Jutaek w x) ∧ ((∃ f : Entity, ((Jutaekdosigigeum w f) ∧ (Jiwonbateum w x f) ∧ (∃ auto1 : Entity, ((T30nyeonisang1 w auto1) ∧ (Imdaegigan w x auto1))))) ∨ (∃ f : Entity, ((Jutaekdosigigeum w f) ∧ (Jiwonbateum w x f) ∧ (∃ auto2 : Entity, ((T50nyeonisang1 w auto2) ∧ (Imdaegigan w x auto2)))))))
+  fun w x => ((Jutaek w x) ∧ ((∃ f : Entity, ((Jutaekdosigigeum w f) ∧ (Jiwonbateum w x f) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.bound .ge (.period { years := 30 }))) ∧ (Imdaegigan w x auto1))))) ∨ (∃ f : Entity, ((Jutaekdosigigeum w f) ∧ (Jiwonbateum w x f) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.bound .ge (.period { years := 50 }))) ∧ (Imdaegigan w x auto2)))))))
 
 def Saeopjuche : World → Entity → Prop :=
   fun w x => ((Gukga w x) ∨ (Jibangjachidanche w x) ∨ (Hanguktojijutaekgongsa w x) ∨ (Jibanggongsa w x))
@@ -361,7 +354,7 @@ def A3.N1 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e) => (Guktogyotongbujanggwan w x)
     cond := fun w (x, e) => (∃ b : Entity, ((Gwangyejunganghaengjeonggigwanjang w b) ∧ (Hyeopui w e b)))
-    act := fun w (x, e) => (∃ p : Entity, ((Ipjujasamjilhyangsanggibongyehoek w p) ∧ (Surip w e p) ∧ (T5nyeonmada w e))) }
+    act := fun w (x, e) => (∃ p : Entity, ((Ipjujasamjilhyangsanggibongyehoek w p) ∧ (Surip w e p) ∧ (QMada (.period { years := 5 }) w e))) }
 
 def A3.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L010945.A3.P2.I1"
@@ -409,7 +402,7 @@ def A3.N8 : NormB (Entity × Entity × Entity) :=
   { src := "L010945.A3.P3"
     kind := .obligation
     subject := fun w (x, e, p) => (Guktogyotongbujanggwan w x)
-    cond := fun w (x, e, p) => (∃ q : Entity, ((Ipjujasamjilhyangsanggibongyehoek w q) ∧ (Surip w e q) ∧ (Gibongyehoekje1hangsurip w x)))
+    cond := fun w (x, e, p) => (∃ q : Entity, ((Ipjujasamjilhyangsanggibongyehoek w q) ∧ (Surip w e q) ∧ (GibongyehoekQSurip (.ref "L010945.A3.P1") w x)))
     act := fun w (x, e, p) => (∃ b : Entity, ((Gukhoesogwansangimwiwonhoe w b) ∧ (Bogo w e b))) }
 
 def A3.N9 : NormB (Entity × Entity × Entity) :=

@@ -488,6 +488,7 @@ def A16.P1 : SanctionB :=
     --| 부과 요건: 사용금지위반 (x 가 방송통신대학교가 아닌 자로서 한국방송통신대학교 또는 유사 명칭·표장을 사용함)
     trigger := fun w x => («사용금지위반» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L013985

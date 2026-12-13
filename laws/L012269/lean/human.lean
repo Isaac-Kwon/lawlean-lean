@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012269
 open Lawlean Lawlean.Sym
 
-opaque «5년주기/1» : World → Entity → Prop
 opaque «검사거부/1» : World → Entity → Prop
 opaque «검사를하는» : World → Entity → Prop
 opaque «국유재산법» : World → Entity → Prop
@@ -25,6 +24,8 @@ opaque «장애인체육동호인조직» : World → Entity → Prop
 opaque «적용배제» : World → Entity → Entity → Prop
 opaque «중과실» : World → Entity → Entity → Prop
 opaque «허위보고/1» : World → Entity → Prop
+
+opaque «□주기» : Quantity.Value → World → Entity → Prop
 
 opaque «생활체육진흥목적» : World → Entity → Prop
 
@@ -403,7 +404,7 @@ def A6.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, c, a) => («문화체육관광부장관» w x)
     --| 조건: 기본계획 (x 는 생활체육 진흥을 위한 기본계획), 5년주기 (사건 a 가 5년마다 반복됨)
-    cond := fun w (x, c, a) => ((«기본계획» w c) ∧ («5년주기/1» w a))
+    cond := fun w (x, c, a) => ((«기본계획» w c) ∧ («□주기» (.period { years := 5 }) w a))
     --| 행위: 수립 (사건 e 로 개체 x 를 수립한다)
     act := fun w (x, c, a) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -414,7 +415,7 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, c, a) => («문화체육관광부장관» w x)
     --| 조건: 기본계획 (x 는 생활체육 진흥을 위한 기본계획), 5년주기 (사건 a 가 5년마다 반복됨)
-    cond := fun w (x, c, a) => ((«기본계획» w c) ∧ («5년주기/1» w a))
+    cond := fun w (x, c, a) => ((«기본계획» w c) ∧ («□주기» (.period { years := 5 }) w a))
     --| 행위: 시행 (사건 e 로 개체 x 를 시행한다)
     act := fun w (x, c, a) => (∃ e : Entity, ((«시행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 

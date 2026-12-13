@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000399
 open Lawlean Lawlean.Sym
 
-opaque «1년이내» : World → Entity → Prop
 opaque «가공시설자금지원/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «검사/2» : World → Entity → Entity → Prop
@@ -119,6 +118,9 @@ opaque «해제/2» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «확인/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «효율적실시» : World → Entity → Prop
+
+opaque «□개발보급장비» : Quantity.Value → World → Entity → Prop
+opaque «지정취소후□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -634,8 +636,6 @@ opaque «자금지원» : World → Entity → Prop
 
 opaque «지원대상자금» : World → Entity → Entity → Prop
 
-opaque «제1항개발보급장비» : World → Entity → Prop
-
 opaque «지역계획수립» : World → Entity → Entity → Prop
 
 opaque «품질인증» : World → Entity → Entity → Prop
@@ -664,13 +664,9 @@ opaque «품질인증을받음» : World → Entity → Prop
 
 opaque «다음각호해당» : World → Entity → Entity → Prop
 
-opaque «제1호» : World → Entity → Prop
-
 opaque «품질인증취소» : World → Entity → Entity → Prop
 
 opaque «중요사항변경» : World → Entity → Prop
-
-opaque «지정취소후2년경과» : World → Entity → Prop
 
 opaque «품질인증업무비용» : World → Entity → Prop
 
@@ -849,8 +845,6 @@ opaque «산촌» : World → Entity → Prop
 opaque «전국산촌» : World → Entity → Entity → Prop
 
 opaque «관할산촌» : World → Entity → Entity → Prop
-
-opaque «10년주기» : World → Entity → Entity → Prop
 
 opaque «기본계획수립필요» : World → Entity → Entity → Prop
 
@@ -1475,7 +1469,7 @@ def A9_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 전문교육기관지정 (x 는 전문교육기관으로 지정받은 자), 지정취소사유 (사건 e 가 x 의 지정취소 사유가 된 조항 (제1항제1호 여부 구분)), 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조)), 대표자 (y 는 법인 x 의 대표자)
     cond := fun w (x, y, e) => (∃ i : Entity, ((«전문교육기관지정» w i) ∧ («지정취소사유» w i e) ∧ («법인» w y) ∧ («대표자» w y i)))
     --| 행위: 지정 (사건 e 로 개체 c 를 품목·구역으로 지정함), 전문교육기관 (x 는 교육·훈련등을 전문적으로 실행하는 기관으로 산림청장이 지정한 자)
-    act := fun w (x, y, e) => (∃ e2 : Entity, ((«지정/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ (∃ auto7 : Entity, ((«전문교육기관» w auto7) ∧ («수단» w e2 auto7))) ∧ (∃ auto8 : Entity, ((«1년이내» w auto8) ∧ («기한» w e2 auto8))))) }
+    act := fun w (x, y, e) => (∃ e2 : Entity, ((«지정/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ (∃ auto7 : Entity, ((«전문교육기관» w auto7) ∧ («수단» w e2 auto7))) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.bound .le (.period { years := 1 }))) ∧ («기한» w e2 auto8))))) }
 
 --| 임업 및 산촌 진흥촉진에 관한 법률 · L000399.A10.P1 · 규범 N1 (power)
 --| 주체 선택적(산림청장 또는 시·도지사 각자); 지원 범위 '등 필요한 지원' 은 open-ended
@@ -2032,7 +2026,7 @@ def A18_11.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 산림청장 (x 는 산림청장)
     subject := fun w (x, y, e, c) => («산림청장» w x)
     --| 조건: 제1항개발보급장비 (x 는 제18조의11 제1항에 따라 개발·보급한 임업기계장비이다)
-    cond := fun w (x, y, e, c) => («제1항개발보급장비» w y)
+    cond := fun w (x, y, e, c) => («□개발보급장비» (.ref "L000399.A18_11.P1") w y)
     --| 행위: 자금지원 (사건 e 는 임업기계장비 유지보수·관리·부대시설 설치운영 등에 필요한 자금을 지원하는 것이다), 지원대상자금 (c 는 지원되는 자금(전부 또는 일부)이다)
     act := fun w (x, y, e, c) => (∃ e c : Entity, ((«자금지원» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ («지원대상자금» w c y)))
     --| 면제: -
@@ -2097,7 +2091,7 @@ def A18_14.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, y, c) => (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c))
     --| 면제: 제1호 (i 는 제1호 (거짓 기타 부정한 방법으로 인증받은 경우)), 다음각호해당 (x 가 조문의 호 i 에 해당함)
-    exempt := fun w (x, y, c) => (¬ (∃ i : Entity, ((«제1호» w i) ∧ («다음각호해당» w y i))) → False) }
+    exempt := fun w (x, y, c) => (¬ (∃ i : Entity, ((Quantity.denotes w i (.ref "L000399.A18_14.I1")) ∧ («다음각호해당» w y i))) → False) }
 
 --| 임업 및 산촌 진흥촉진에 관한 법률 · L000399.A18_15.P1 · 규범 N1 (power)
 def A18_15.N1 : NormB (Entity × Entity) :=
@@ -2121,7 +2115,7 @@ def A18_15.N2 : NormB (Entity × Entity) :=
     --| 행위: 변경신고 (x 는 변경신고), 산림청장 (x 는 산림청장)
     act := fun w (x, e) => (∃ f : Entity, ((«변경신고» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto24 : Entity, ((«산림청장» w auto24) ∧ Sym.«상대방» w f auto24))))
     --| 면제: 지정취소후2년경과 (x 는 제18조의16에 따라 지정이 취소된 후 2년이 지나지 않음)
-    exempt := fun w (x, e) => («지정취소후2년경과» w x) }
+    exempt := fun w (x, e) => («지정취소후□경과» (.period { years := 2 }) w x) }
 
 --| 임업 및 산촌 진흥촉진에 관한 법률 · L000399.A18_15.P3 · 규범 N3 (power)
 def A18_15.N3 : NormB (Entity × Entity × Entity) :=
@@ -2362,7 +2356,7 @@ def A24.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기본계획수립필요 (사건 e 가 기본계획 수립을 위한 것)
     cond := fun w (x, i, a) => ((«기본계획수립필요» w a i) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i)
     --| 행위: 실시 (사건 e 가 조사(y)를 실시하는 것), 10년주기 (사건 a 가 전 실시 이후 10년에 한 번씩 반복되는 주기), 산촌 (x 는 산촌), 전국산촌 (x 는 y 를 포함하는 전국의 산촌 범위에 속하는 산촌)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«실시» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («10년주기» w e a) ∧ (∀ y : Entity, ((«산촌» w y) → ((«전국산촌» w y i) → Sym.«내용» w e y))))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«실시» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ years := 10 }) w e a) ∧ (∀ y : Entity, ((«산촌» w y) → ((«전국산촌» w y i) → Sym.«내용» w e y))))) }
 
 --| 임업 및 산촌 진흥촉진에 관한 법률 · L000399.A24.P2 · 규범 N2 (obligation)
 --| 주체 선택적(any_of): 시도지사 또는 시장·군수·구청장 각자, 관할지역 산촌 대상
@@ -2762,7 +2756,8 @@ def A33.I4 : SanctionB :=
     --| 부과 요건: 신고미이행 (x 가 제18조의2제1항에 따른 신고를 하지 아니함), 신고미수리생산 (x 가 신고가 수리되지 아니한 상태에서 특별관리임산물을 생산함)
     trigger := fun w x => ((«신고미이행» w x) ∨ («신고미수리생산» w x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 임업 및 산촌 진흥촉진에 관한 법률 · L000399.A9_2.P6 · 간주 «신고 수리»
 def A9_2.P6 : Deeming :=

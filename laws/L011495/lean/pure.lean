@@ -7,12 +7,10 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011495
 open Lawlean Lawlean.Sym
 
-opaque T5nyeonmada : World → Entity → Prop
 opaque Gopumjilssalgagongpumanjeonggonggeuphwakdae : World → Entity → Prop
 opaque Gonggeupnoryeok1 : World → Entity → Prop
 opaque Gongpyo1 : World → Entity → Prop
 opaque Gyoyukhunryeongigwanjijeong3 : World → Entity → Entity → Entity → Prop
-opaque Gihan7iljeon : World → Entity → Entity → Prop
 opaque Byeongyeong : World → Entity → Entity → Prop
 opaque Bogojaryomyeongryeong1 : World → Entity → Prop
 opaque Sinsojaegaebal1 : World → Entity → Prop
@@ -33,6 +31,9 @@ opaque Jipjeokhwalseonghwanoryeok1 : World → Entity → Prop
 opaque Pojangjeojanggichogisulgaebal1 : World → Entity → Prop
 opaque Pumjiljejogisulgigigaebal1 : World → Entity → Prop
 opaque Pumjilhyangsang1 : World → Entity → Prop
+
+opaque QMada : Quantity.Value → World → Entity → Prop
+opaque GihanQJeon : Quantity.Value → World → Entity → Entity → Prop
 
 opaque Ssalsuyogaebal : World → Entity → Prop
 
@@ -472,7 +473,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011495.A5.P1"
     kind := .obligation
     subject := fun w (x, e, c) => (Nongrimchuksansikpumbujanggwan w x)
-    cond := fun w (x, e, c) => (T5nyeonmada w e)
+    cond := fun w (x, e, c) => (QMada (.period { years := 5 }) w e)
     act := fun w (x, e, c) => (∃ e c : Entity, ((Suripsihaeng w e x) ∧ Sym.Object w e c ∧ (Gibongyehoek w c))) }
 
 def A5.N2 : NormB (Entity × Entity) :=
@@ -807,7 +808,7 @@ def A25.N2 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y, a, e) => (Nongrimchuksansikpumbujanggwan w x)
     cond := fun w (x, y, a, e) => ((Josa1 w a) ∧ Sym.Actor w a x ∧ (Josadaesangja w y))
-    act := fun w (x, y, a, e) => (∃ e c : Entity, ((Josagyehoektongji1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e c ∧ (Josail1 w c) ∧ (Gihan7iljeon w e a)))
+    act := fun w (x, y, a, e) => (∃ e c : Entity, ((Josagyehoektongji1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e c ∧ (Josail1 w c) ∧ (GihanQJeon (.period { days := 7 }) w e a)))
     exempt := fun w (x, y, a, e) => ((OT.evaluative "긴급히 조사하여야 하거나" "L011495.A25.P2" w a) ∨ (Sajeontongjimyeonjeunggeoinmyeoldeung w a)) }
 
 def A25.N3 : NormB (Entity × Entity × Entity × Entity) :=

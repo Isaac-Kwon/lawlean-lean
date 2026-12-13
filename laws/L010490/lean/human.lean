@@ -11,7 +11,6 @@ opaque «갖춤» : World → Entity → Entity → Prop
 opaque «겸임교원환산/1» : World → Entity → Prop
 opaque «공립또는사립» : World → Entity → Prop
 opaque «관계자» : World → Entity → Prop
-opaque «교원수20인이상» : World → Entity → Prop
 opaque «교원확보/1» : World → Entity → Prop
 opaque «교육등/1» : World → Entity → Prop
 opaque «교육이념부합/1» : World → Entity → Prop
@@ -34,7 +33,6 @@ opaque «시정명령» : World → Entity → Prop
 opaque «시행/1» : World → Entity → Prop
 opaque «신분상실/1» : World → Entity → Prop
 opaque «실무경력교원수비율/1» : World → Entity → Prop
-opaque «실무종사경력5년이상» : World → Entity → Prop
 opaque «실시/1» : World → Entity → Prop
 opaque «심의/1» : World → Entity → Prop
 opaque «요청» : World → Entity → Prop
@@ -67,6 +65,12 @@ opaque «학생정원감축/1» : World → Entity → Prop
 opaque «학점인정/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «협력함/3» : World → Entity → Entity → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
+
+opaque «□위원» : Quantity.Value → World → Entity → Entity → Prop
+opaque «교원수□» : Quantity.Value → World → Entity → Prop
+opaque «수업연한□» : Quantity.Value → World → Entity → Prop
+opaque «실무종사경력□» : Quantity.Value → World → Entity → Prop
+opaque «위반횟수□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -298,8 +302,6 @@ opaque «교원확보» : World → Entity → Entity → Prop
 
 opaque «편제완성학생정원» : World → Entity → Entity → Prop
 
-opaque «교원1인당학생수» : World → Entity → Entity → Prop
-
 opaque «교원확보수» : World → Entity → Entity → Prop
 
 opaque «겸임교원환산» : World → Entity → Entity → Prop
@@ -369,8 +371,6 @@ opaque «수업연한» : World → Entity → Entity → Prop
 opaque «학위» : World → Entity → Prop
 
 opaque «정원입학자포함» : World → Entity → Prop
-
-opaque «수업연한3년이상» : World → Entity → Prop
 
 opaque «학칙» : World → Entity → Prop
 
@@ -488,8 +488,6 @@ opaque «설치대학외학사» : World → Entity → Prop
 
 opaque «비율» : World → Entity → Entity → Entity → Prop
 
-opaque «3분의1이상» : World → Entity → Prop
-
 opaque «법학전문대학원을둔대학» : World → Entity → Prop
 
 opaque «평가받음» : World → Entity → Entity → Prop
@@ -507,8 +505,6 @@ opaque «교육평가업무» : World → Entity → Prop
 opaque «교육등» : World → Entity → Entity → Prop
 
 opaque «평가기준» : World → Entity → Prop
-
-opaque «제3항위원» : World → Entity → Entity → Prop
 
 opaque «위촉자격» : World → Entity → Entity → Prop
 
@@ -642,15 +638,11 @@ opaque «시정명령사유» : World → Entity → Prop
 
 opaque «대학장설립경영자» : World → Entity → Prop
 
-opaque «위반횟수3회이상» : World → Entity → Entity → Prop
-
 opaque «교육관계법령명령» : World → Entity → Prop
 
 opaque «수업중단» : World → Entity → Entity → Prop
 
 opaque «휴가기간» : World → Entity → Prop
-
-opaque «3개월이상» : World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
 
@@ -718,7 +710,7 @@ def «제척사유» : World → Entity → Entity → Prop :=
 
 --| 법학전문대학원 설치ㆍ운영에 관한 법률 · L010490.A16.P4 · 정의 «실무경력교원»
 def «실무경력교원» : World → Entity → Prop :=
-  fun w x => ((«교원» w x) ∧ («변호사자격» w x) ∧ («실무종사경력5년이상» w x))
+  fun w x => ((«교원» w x) ∧ («변호사자격» w x) ∧ («실무종사경력□» (.bound .ge (.period { years := 5 })) w x))
 
 --| 법학전문대학원 설치ㆍ운영에 관한 법률 · L010490.A22 · 정의 «학사학위취득자»
 def «학사학위취득자» : World → Entity → Prop :=
@@ -1163,7 +1155,7 @@ def A16.N3 : NormB (Entity) :=
     --| 주체: 법학전문대학원 (x 는 법학전문대학원)
     subject := fun w x => («법학전문대학원» w x)
     --| 조건: 교원확보수 (c 는 확보하여야 하는 교원 수)
-    cond := fun w x => (∃ c : Entity, ((«교원확보수» w c x) ∧ ¬ («교원수20인이상» w c)))
+    cond := fun w x => (∃ c : Entity, ((«교원확보수» w c x) ∧ ¬ («교원수□» (.bound .ge (.count 20 "인")) w c)))
     --| 행위: 교원수20인기준 (x 의 확보 교원수를 20인으로 본다 (20인 미만인 경우))
     act := fun w x => («교원수20인기준» w x) }
 
@@ -1258,7 +1250,7 @@ def A18.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 수업연한3년이상 (x 의 수업연한이 3년 이상)
-    act := fun w x => («수업연한3년이상» w x) }
+    act := fun w x => («수업연한□» (.bound .ge (.period { years := 3 })) w x) }
 
 --| 법학전문대학원 설치ㆍ운영에 관한 법률 · L010490.A18.P3 · 규범 N4 (declaration)
 def A18.N4 : NormB (Entity × Entity) :=
@@ -1482,7 +1474,7 @@ def A26.N2 : NormB (Entity × Entity) :=
     --| 조건: 입학자 (사람 y 는 법학전문대학원 x 의 입학자)
     cond := fun w (x, c) => (∃ y : Entity, («입학자» w y x))
     --| 행위: 비율 (집합 c 가 기준 집합 b 에서 차지하는 비율 r), 법학외학사 (y 는 법학 외 분야에서 학사학위를 취득한 사람), 3분의1이상 (비율 r 이 3분의 1 이상)
-    act := fun w (x, c) => (∃ auto9 : Entity, ((«법학외학사» w auto9) ∧ (∃ auto10 : Entity, ((«3분의1이상» w auto10) ∧ («비율» w c auto9 auto10))))) }
+    act := fun w (x, c) => (∃ auto9 : Entity, ((«법학외학사» w auto9) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.bound .ge (.ratio (mkRat 1 3)))) ∧ («비율» w c auto9 auto10))))) }
 
 --| 법학전문대학원 설치ㆍ운영에 관한 법률 · L010490.A26.P3 · 규범 N3 (obligation)
 def A26.N3 : NormB (Entity × Entity) :=
@@ -1493,7 +1485,7 @@ def A26.N3 : NormB (Entity × Entity) :=
     --| 조건: 입학자 (사람 y 는 법학전문대학원 x 의 입학자)
     cond := fun w (x, c) => (∃ y : Entity, («입학자» w y x))
     --| 행위: 비율 (집합 c 가 기준 집합 b 에서 차지하는 비율 r), 설치대학외학사 (y 는 해당 법학전문대학원이 설치된 대학 외의 대학에서 학사학위를 취득한 사람), 3분의1이상 (비율 r 이 3분의 1 이상)
-    act := fun w (x, c) => (∃ auto11 : Entity, ((«설치대학외학사» w auto11) ∧ (∃ auto12 : Entity, ((«3분의1이상» w auto12) ∧ («비율» w c auto11 auto12))))) }
+    act := fun w (x, c) => (∃ auto11 : Entity, ((«설치대학외학사» w auto11) ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.bound .ge (.ratio (mkRat 1 3)))) ∧ («비율» w c auto11 auto12))))) }
 
 --| 법학전문대학원 설치ㆍ운영에 관한 법률 · L010490.A27 · 규범 N1 (obligation)
 --| 방법은 대통령령에 위임되어 있어 평가방법(x)으로 남김; 대통령령 조건은 act 에 포함하지 않음
@@ -1549,7 +1541,7 @@ def A29.N2 : NormB (Entity × Entity) :=
     --| 주체: 대한변호사협회장 (x 는 「변호사법」 제78조에 따른 대한변호사협회의 장)
     subject := fun w (x, y) => («대한변호사협회장» w x)
     --| 조건: 제3항위원 (y 는 제29조제3항에 따른 위원(후보) 중 한 사람), 위원장 (x 는 법학교육위원회의 위원장)
-    cond := fun w (x, y) => ((«제3항위원» w y x) ∧ («위원장/2» w y x))
+    cond := fun w (x, y) => ((«□위원» (.ref "L010490.A29.P3") w y x) ∧ («위원장/2» w y x))
     --| 행위: 임명 (e 는 교육부장관이 위원장을 임명하는 사건)
     act := fun w (x, y) => («임명» w x y) }
 
@@ -1842,7 +1834,7 @@ def A40.N1 : NormB (Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관)
     subject := fun w (x, y) => («교육부장관» w x)
     --| 조건: 법학전문대학원 (x 는 법학전문대학원), 정상학사운영불가 (x 는 법학전문대학원의 정상적인 학사운영이 불가능한 상태에 있다), 사유발생 (사유 k 가 대학의 장 또는 설립ㆍ경영자 x 에게서 고의 또는 중대한 과실로 발생했다), 대학장설립경영자 (x 는 대학의 장 또는 설립ㆍ경영자), 시정명령사유 (k 는 제38조에 따른 시정명령 사유에 해당한다), 위반횟수3회이상 (x 가 교육부장관 명령을 3회 이상 위반했다 (사건 k 들)), 교육관계법령명령 (c 는 이 법 또는 대학 관련 교육 관계 법령에 따른 교육부장관의 명령), 수업중단 (x 가 휴가기간을 제외하고 기간 g 동안 계속하여 수업을 하지 아니했다), 3개월이상 (g 는 3개월 이상의 기간)
-    cond := fun w (x, y) => (∃ c k z : Entity, ((«법학전문대학원» w y) ∧ (∃ g : Entity, (((OT.evaluative "정상적인 학사운영이 불가능한 경우" "L010490.A40" w y) ∧ ((«사유발생» w k z) ∧ («대학장설립경영자» w z) ∧ («시정명령사유» w k))) ∨ (∃ k : Entity, (((«위반횟수3회이상» w z k) ∧ («교육관계법령명령» w c)) ∨ ((«수업중단» w z g) ∧ («3개월이상» w g))))))))
+    cond := fun w (x, y) => (∃ c k z : Entity, ((«법학전문대학원» w y) ∧ (∃ g : Entity, (((OT.evaluative "정상적인 학사운영이 불가능한 경우" "L010490.A40" w y) ∧ ((«사유발생» w k z) ∧ («대학장설립경영자» w z) ∧ («시정명령사유» w k))) ∨ (∃ k : Entity, (((«위반횟수□» (.bound .ge (.count 3 "회")) w z k) ∧ («교육관계법령명령» w c)) ∨ ((«수업중단» w z g) ∧ (Quantity.denotes w g (.bound .ge (.period { months := 3 }))))))))))
     --| 행위: 인가취소 (사건 e 로 교육부장관 x 가 법학전문대학원 y 의 인가를 취소한다)
     act := fun w (x, y) => (∃ e : Entity, ((«인가취소» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 

@@ -113,7 +113,6 @@ opaque «정보제출요청받은자» : World → Entity → Prop
 opaque «정부·공공기관·대통령령기관» : World → Entity → Prop
 opaque «정부설치하려는계약학과등» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제1항지원» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출됨» : World → Entity → Prop
@@ -163,6 +162,13 @@ opaque «회수/1» : World → Entity → Prop
 opaque «휴직/1» : World → Entity → Prop
 opaque «휴직기간/1» : World → Entity → Prop
 
+opaque «□등록» : Quantity.Value → World → Entity → Prop
+opaque «□선정» : Quantity.Value → World → Entity → Prop
+opaque «□선정기업» : Quantity.Value → World → Entity → Prop
+opaque «□선정품목» : Quantity.Value → World → Entity → Prop
+opaque «□지원» : Quantity.Value → World → Entity → Prop
+opaque «□확인» : Quantity.Value → World → Entity → Prop
+
 opaque «발전기반» : World → Entity → Prop
 
 opaque «경쟁력강화» : World → Entity → Prop
@@ -209,19 +215,11 @@ def «대통령령정함장비».delegated : Delegated Unit :=
 
 opaque «산업가치사슬핵심기능기술» : World → Entity → Prop
 
-opaque «제12조선정» : World → Entity → Prop
-
 opaque «핵심전략기술역량생산능력성장유망» : World → Entity → Prop
-
-opaque «제13조선정기업» : World → Entity → Prop
 
 opaque «소재부품장비개발제조주사업» : World → Entity → Prop
 
-opaque «제14조확인» : World → Entity → Prop
-
 opaque «특화선도기업투자성과배분주목적» : World → Entity → Prop
-
-opaque «제18조등록» : World → Entity → Prop
 
 opaque «품질성능일정조건기간요구수준» : World → Entity → Prop
 
@@ -232,8 +230,6 @@ opaque «분야수평수직협력체계상호이익» : World → Entity → Pro
 opaque «대중소기업분업협력» : World → Entity → Prop
 
 opaque «소재부품장비중해외수입의존국내영향» : World → Entity → Prop
-
-opaque «제12조의2선정품목» : World → Entity → Prop
 
 opaque «기업공급망안정품목공급망안정화목적추진» : World → Entity → Prop
 
@@ -1393,8 +1389,6 @@ opaque «파견연구원» : World → Entity → Prop
 
 opaque «외부해당분야전문가» : World → Entity → Prop
 
-opaque «벤처기업육성법16조의3자» : World → Entity → Prop
-
 opaque «대학교원» : World → Entity → Prop
 
 opaque «연구원» : World → Entity → Prop
@@ -1408,10 +1402,6 @@ opaque «휴직기간» : World → Entity → Entity → Prop
 opaque «임용기간잔여» : World → Entity → Entity → Prop
 
 opaque «휴직자정원» : World → Entity → Entity → Prop
-
-opaque «6월이상휴직» : World → Entity → Prop
-
-opaque «3년이내» : World → Entity → Prop
 
 opaque «고용» : World → Entity → Prop
 
@@ -1605,10 +1595,6 @@ opaque «위탁사무종사자» : World → Entity → Prop
 
 opaque «공급망센터임직원» : World → Entity → Prop
 
-opaque «형법127조적용» : World → Entity → Prop
-
-opaque «형법129조적용» : World → Entity → Prop
-
 --| 소재ㆍ부품ㆍ장비산업 경쟁력 강화 및 공급망 안정화를 위한 특별조치법 · L009190.A2.I1 · 정의 «소재부품»
 def «소재부품» : World → Entity → Prop :=
   fun w x => ((«상품제조사용» w x) ∧ («원재료중간생산물» w x) ∧ («대통령령정함» w x))
@@ -1619,19 +1605,19 @@ def «장비» : World → Entity → Prop :=
 
 --| 소재ㆍ부품ㆍ장비산업 경쟁력 강화 및 공급망 안정화를 위한 특별조치법 · L009190.A2.I3 · 정의 «핵심전략기술»
 def «핵심전략기술» : World → Entity → Prop :=
-  fun w x => ((«소재부품장비중» w x) ∧ («산업가치사슬핵심기능기술» w x) ∧ («제12조선정» w x))
+  fun w x => ((«소재부품장비중» w x) ∧ («산업가치사슬핵심기능기술» w x) ∧ («□선정» (.ref "L009190.A12") w x))
 
 --| 소재ㆍ부품ㆍ장비산업 경쟁력 강화 및 공급망 안정화를 위한 특별조치법 · L009190.A2.I4 · 정의 «특화선도기업»
 def «특화선도기업» : World → Entity → Prop :=
-  fun w x => ((«핵심전략기술역량생산능력성장유망» w x) ∧ («제13조선정기업» w x))
+  fun w x => ((«핵심전략기술역량생산능력성장유망» w x) ∧ («□선정기업» (.ref "L009190.A13") w x))
 
 --| 소재ㆍ부품ㆍ장비산업 경쟁력 강화 및 공급망 안정화를 위한 특별조치법 · L009190.A2.I5 · 정의 «전문기업»
 def «전문기업» : World → Entity → Prop :=
-  fun w x => ((«소재부품장비개발제조주사업» w x) ∧ («제14조확인» w x))
+  fun w x => ((«소재부품장비개발제조주사업» w x) ∧ («□확인» (.ref "L009190.A14") w x))
 
 --| 소재ㆍ부품ㆍ장비산업 경쟁력 강화 및 공급망 안정화를 위한 특별조치법 · L009190.A2.I6 · 정의 «전문투자조합»
 def «전문투자조합» : World → Entity → Prop :=
-  fun w x => ((«특화선도기업투자성과배분주목적» w x) ∧ («조합» w x) ∧ («제18조등록» w x))
+  fun w x => ((«특화선도기업투자성과배분주목적» w x) ∧ («조합» w x) ∧ («□등록» (.ref "L009190.A18") w x))
 
 --| 소재ㆍ부품ㆍ장비산업 경쟁력 강화 및 공급망 안정화를 위한 특별조치법 · L009190.A2.I7 · 정의 «신뢰성»
 def «신뢰성» : World → Entity → Prop :=
@@ -1651,7 +1637,7 @@ def «상생모델» : World → Entity → Prop :=
 
 --| 소재ㆍ부품ㆍ장비산업 경쟁력 강화 및 공급망 안정화를 위한 특별조치법 · L009190.A2.I11 · 정의 «공급망안정품목»
 def «공급망안정품목» : World → Entity → Prop :=
-  fun w x => ((«소재부품장비중해외수입의존국내영향» w x) ∧ («제12조의2선정품목» w x))
+  fun w x => ((«소재부품장비중해외수입의존국내영향» w x) ∧ («□선정품목» (.ref "L009190.A12_2") w x))
 
 --| 소재ㆍ부품ㆍ장비산업 경쟁력 강화 및 공급망 안정화를 위한 특별조치법 · L009190.A2.I12 · 정의 «공급망안정사업»
 def «공급망안정사업» : World → Entity → Prop :=
@@ -2660,7 +2646,7 @@ def A20.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기업 (사업을 하는 개인 및 법인과 이들의 단체)
     subject := fun w (x, y, e) => («기업» w x)
     --| 조건: 인수합병등
-    cond := fun w (x, y, e) => ((«인수합병등» w y) ∧ («지원받으려는» w x) ∧ («제1항지원» w e))
+    cond := fun w (x, y, e) => ((«인수합병등» w y) ∧ («지원받으려는» w x) ∧ («□지원» (.ref "L009190.A20.P1") w e))
     --| 행위: 확인요청가능 (기업 x 가 정부 y 에 인수합병등 확인을 요청할 수 있다)
     act := fun w (x, y, e) => (∃ f : Entity, ((«확인요청가능» w x f) ∧ («확인대상» w f y))) }
 
@@ -3890,7 +3876,7 @@ def A57.N2 : NormB (Entity) :=
     --| 조건: 휴직 (e 는 x 가 휴직하는 사건)
     cond := fun w e => («휴직/1» w e)
     --| 행위: 3년이내 (x 가 3년 이내의 기간이다), 휴직기간 (사건 e 의 휴직기간)
-    act := fun w e => ((«3년이내» w e) ∧ («휴직기간/1» w e)) }
+    act := fun w e => ((Quantity.denotes w e (.bound .le (.period { years := 3 }))) ∧ («휴직기간/1» w e)) }
 
 --| 소재ㆍ부품ㆍ장비산업 경쟁력 강화 및 공급망 안정화를 위한 특별조치법 · L009190.A57.P2 · 규범 N3 (permission)
 --| 「교육공무원법」 제45조제2항에 불구하고 잔여기간 초과 가능
@@ -3900,7 +3886,7 @@ def A57.N3 : NormB (Entity × Entity) :=
     --| 주체: 대학교원 (x 는 대학의 교원(대학부설연구소의 연구원 포함))
     subject := fun w (x, e) => («대학교원» w x)
     --| 조건: 휴직 (e 는 x 가 휴직하는 사건), 3년이내 (x 가 3년 이내의 기간이다), 휴직기간 (사건 e 의 휴직기간)
-    cond := fun w (x, e) => ((«휴직/1» w e) ∧ Sym.«행위자» w e x ∧ ((«3년이내» w e) ∧ («휴직기간/1» w e)))
+    cond := fun w (x, e) => ((«휴직/1» w e) ∧ Sym.«행위자» w e x ∧ ((Quantity.denotes w e (.bound .le (.period { years := 3 }))) ∧ («휴직기간/1» w e)))
     --| 행위: 휴직기간 (사건 e 의 휴직기간), 임용기간잔여 (x 의 임용기간 중 잔여기간)
     act := fun w (x, e) => (∃ t : Entity, ((«휴직기간» w e t) ∧ («임용기간잔여» w x t))) }
 

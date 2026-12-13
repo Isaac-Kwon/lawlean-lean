@@ -31,6 +31,8 @@ opaque Posangdeung3 : World → Entity → Entity → Entity → Prop
 opaque Haeim1 : World → Entity → Prop
 opaque Haengjeongjuche : World → Entity → Prop
 
+opaque JaejeokhoewonQ : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeok : World → Entity → Prop
 
 opaque Seolchi : World → Entity → Entity → Prop
@@ -290,8 +292,6 @@ opaque Angeonsangjeongsahang : World → Entity → Entity → Prop
 opaque Sojip : World → Entity → Entity → Prop
 
 opaque Yogu : World → Entity → Entity → Prop
-
-opaque Jaejeokhoewon3bunui1isang : World → Entity → Prop
 
 opaque Hoeuiunyeongpilyosahang : World → Entity → Prop
 
@@ -576,7 +576,7 @@ def A20.N6 : NormB (Entity × Entity) :=
   { src := "L011998.A20.P3"
     kind := .declaration
     subject := fun w (x, e) => (Imsichonghoe w x)
-    cond := fun w (x, e) => (∃ y : Entity, ((Yogu w e y) ∧ (Jaejeokhoewon3bunui1isang w y)))
+    cond := fun w (x, e) => (∃ y : Entity, ((Yogu w e y) ∧ (JaejeokhoewonQ (.bound .ge (.ratio (mkRat 1 3))) w y)))
     act := fun w (x, e) => (∃ e2 : Entity, ((Sojip1 w e2) ∧ Sym.Actor w e2 x)) }
 
 def A21.N1 : NormB (Entity × Entity × Entity) :=

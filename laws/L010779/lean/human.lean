@@ -29,7 +29,6 @@ opaque «금지하고자함» : World → Entity → Entity → Prop
 opaque «기관상호협력/3» : World → Entity → Entity → Entity → Prop
 opaque «기록보관대상» : World → Entity → Prop
 opaque «기본계획수립/1» : World → Entity → Prop
-opaque «기한120일» : World → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Prop
 opaque «날» : World → Entity → Entity → Prop
 opaque «노력/1» : World → Entity → Prop
@@ -98,6 +97,13 @@ opaque «협력/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «회수/1» : World → Entity → Prop
 opaque «회의소집/1» : World → Entity → Prop
+
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+
+opaque «개인정보9조1항6호불구» : World → Entity → Prop
+
+opaque «개인정보9조1항5호불구» : World → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -202,8 +208,6 @@ opaque «인력재원확보노력» : World → Entity → Entity → Prop
 opaque «대통령령위임사항» : World → Entity → Prop
 def «대통령령위임사항».delegated : Delegated Unit :=
   { src := "L010779.A6.P6", instrument := "대통령령", what := "기본계획 및 시행계획의 수립·시행에 관하여 필요한 사항" }
-
-opaque «제6조사항» : World → Entity → Prop
 
 opaque «법령» : World → Entity → Prop
 
@@ -578,10 +582,6 @@ opaque «정책정보제공» : World → Entity → Entity → Entity → Prop
 opaque «식품안전법령위반판명» : World → Entity → Entity → Prop
 
 opaque «판명된식품등정보» : World → Entity → Entity → Prop
-
-opaque «개인정보9조1항6호불구» : World → Entity → Prop
-
-opaque «개인정보9조1항5호불구» : World → Entity → Prop
 
 opaque «정보공개요청소비자» : World → Entity → Entity → Prop
 
@@ -981,7 +981,7 @@ def A6.N3 : NormB (Entity × Entity) :=
     --| 주체: 기본계획 (x 는 식품안전관리기본계획)
     subject := fun w (x, k) => («기본계획» w x)
     --| 조건: 제6조사항 (x 는 기본계획에 포함되어야 할 사항 중 하나)
-    cond := fun w (x, k) => ((«사항» w k) ∧ («제6조사항» w k))
+    cond := fun w (x, k) => ((«사항» w k) ∧ («□사항» (.ref "L010779.A6") w k))
     --| 행위: 기본계획포함사항 (기본계획 c 가 사항 k 를 포함한다)
     act := fun w (x, k) => («기본계획포함사항» w x k) }
 
@@ -992,7 +992,7 @@ def A6.N4 : NormB (Entity × Entity) :=
     --| 주체: 기본계획 (x 는 식품안전관리기본계획)
     subject := fun w (x, k) => («기본계획» w x)
     --| 조건: 제6조사항 (x 는 기본계획에 포함되어야 할 사항 중 하나)
-    cond := fun w (x, k) => ((«사항» w k) ∧ («제6조사항» w k))
+    cond := fun w (x, k) => ((«사항» w k) ∧ («□사항» (.ref "L010779.A6") w k))
     --| 행위: 기본계획포함사항 (기본계획 c 가 사항 k 를 포함한다)
     act := fun w (x, k) => («기본계획포함사항» w x k) }
 
@@ -1003,7 +1003,7 @@ def A6.N5 : NormB (Entity × Entity) :=
     --| 주체: 기본계획 (x 는 식품안전관리기본계획)
     subject := fun w (x, k) => («기본계획» w x)
     --| 조건: 제6조사항 (x 는 기본계획에 포함되어야 할 사항 중 하나)
-    cond := fun w (x, k) => ((«사항» w k) ∧ («제6조사항» w k))
+    cond := fun w (x, k) => ((«사항» w k) ∧ («□사항» (.ref "L010779.A6") w k))
     --| 행위: 기본계획포함사항 (기본계획 c 가 사항 k 를 포함한다)
     act := fun w (x, k) => («기본계획포함사항» w x k) }
 
@@ -1014,7 +1014,7 @@ def A6.N6 : NormB (Entity × Entity) :=
     --| 주체: 기본계획 (x 는 식품안전관리기본계획)
     subject := fun w (x, k) => («기본계획» w x)
     --| 조건: 제6조사항 (x 는 기본계획에 포함되어야 할 사항 중 하나)
-    cond := fun w (x, k) => ((«사항» w k) ∧ («제6조사항» w k))
+    cond := fun w (x, k) => ((«사항» w k) ∧ («□사항» (.ref "L010779.A6") w k))
     --| 행위: 기본계획포함사항 (기본계획 c 가 사항 k 를 포함한다)
     act := fun w (x, k) => («기본계획포함사항» w x k) }
 
@@ -1025,7 +1025,7 @@ def A6.N7 : NormB (Entity × Entity) :=
     --| 주체: 기본계획 (x 는 식품안전관리기본계획)
     subject := fun w (x, k) => («기본계획» w x)
     --| 조건: 제6조사항 (x 는 기본계획에 포함되어야 할 사항 중 하나)
-    cond := fun w (x, k) => ((«사항» w k) ∧ («제6조사항» w k))
+    cond := fun w (x, k) => ((«사항» w k) ∧ («□사항» (.ref "L010779.A6") w k))
     --| 행위: 기본계획포함사항 (기본계획 c 가 사항 k 를 포함한다)
     act := fun w (x, k) => («기본계획포함사항» w x k) }
 
@@ -1036,7 +1036,7 @@ def A6.N8 : NormB (Entity × Entity) :=
     --| 주체: 기본계획 (x 는 식품안전관리기본계획)
     subject := fun w (x, k) => («기본계획» w x)
     --| 조건: 제6조사항 (x 는 기본계획에 포함되어야 할 사항 중 하나)
-    cond := fun w (x, k) => ((«사항» w k) ∧ («제6조사항» w k))
+    cond := fun w (x, k) => ((«사항» w k) ∧ («□사항» (.ref "L010779.A6") w k))
     --| 행위: 기본계획포함사항 (기본계획 c 가 사항 k 를 포함한다)
     act := fun w (x, k) => («기본계획포함사항» w x k) }
 
@@ -1047,7 +1047,7 @@ def A6.N9 : NormB (Entity × Entity) :=
     --| 주체: 기본계획 (x 는 식품안전관리기본계획)
     subject := fun w (x, k) => («기본계획» w x)
     --| 조건: 제6조사항 (x 는 기본계획에 포함되어야 할 사항 중 하나)
-    cond := fun w (x, k) => ((«사항» w k) ∧ («제6조사항» w k))
+    cond := fun w (x, k) => ((«사항» w k) ∧ («□사항» (.ref "L010779.A6") w k))
     --| 행위: 기본계획포함사항 (기본계획 c 가 사항 k 를 포함한다)
     act := fun w (x, k) => («기본계획포함사항» w x k) }
 
@@ -1976,7 +1976,7 @@ def A28.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 응답의무 (관계행정기관장 x 가 요청 e 에 응함), 시험분석요청 (사건 e 에서 소비자등 x 가 식품등 y 에 대한 시험·분석등을 요청함)
     cond := fun w (x, y, e) => ((«응답의무» w e x) ∧ («시험분석요청» w e y))
     --| 행위: 결과통보 (사건 e 에서 관계행정기관장 x 가 결과 c 를 소비자등 y 에게 통보함)
-    act := fun w (x, y, e) => (∃ f : Entity, ((«결과통보» w f x y) ∧ («기한120일» w f))) }
+    act := fun w (x, y, e) => (∃ f : Entity, ((«결과통보» w f x y) ∧ («기한□» (.period { days := 120 }) w f))) }
 
 --| 식품안전기본법 · L010779.A28.P3 · 규범 N4 (constitutive)
 --| 수수료 부담 주체 명시; 방법은 대통령령 위임

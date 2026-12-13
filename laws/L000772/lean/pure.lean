@@ -1392,7 +1392,8 @@ def A28.P1 : SanctionB :=
     subject := fun w x => (∃ x : Entity, (Jikmubimilja w x))
     trigger := fun w x => (∃ i e : Entity, ((Bimil w i) ∧ ((Nuseol w e i) ∨ (Doyong w e i))))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A29.P1 : SanctionB :=
   { src := "L000772", sort := "과태료", imposer := "과학기술정보통신부장관", mandatory := true

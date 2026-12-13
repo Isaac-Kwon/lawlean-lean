@@ -1,0 +1,521 @@
+{
+ "counts": {
+  "index": 1,
+  "ordinal": 3,
+  "ref_unresolved": 1,
+  "typed": 24,
+  "typed_denotes": 3,
+  "typed_generic": 21,
+  "unparsed": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항이송",
+   "owner": "A11.N2",
+   "src": "L000218.A11.P2",
+   "status": "typed",
+   "stem": "□이송",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000218.A11.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항이송",
+   "owner": "A11.N3",
+   "src": "L000218.A11.P2",
+   "status": "typed",
+   "stem": "□이송",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000218.A11.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ot",
+   "name": "연간횟수2이상",
+   "owner": "A13_5.N18",
+   "reason": "digits not understood: '2'",
+   "src": "L000218.A13_5.P8",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "매년2회이상",
+   "owner": "A13_6.N14",
+   "src": "L000218.A13_6.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "300병상초과종합병원",
+   "owner": "A26.N1",
+   "reason": "digits not understood: '300'",
+   "src": "L000218.A26.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "시간24",
+   "owner": "A31_2.N1",
+   "src": "L000218.A31_2.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "119구급상황센터",
+   "owner": "A31_4.N4",
+   "reason": "digits not understood: '119'",
+   "src": "L000218.A31_4.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "119구급상황센터",
+   "owner": "A31_4.N5",
+   "reason": "digits not understood: '119'",
+   "src": "L000218.A31_4.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4항출입자",
+   "owner": "A31_5.N6",
+   "src": "L000218.A31_5.P5",
+   "status": "typed",
+   "stem": "□출입자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000218.A31_5.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "24시간초과체류",
+   "owner": "A33_2.N2",
+   "src": "L000218.A33_2.P2",
+   "status": "typed",
+   "stem": "□체류",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "hours": 24,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1급응급구조사",
+   "owner": "A36.N1",
+   "src": "L000218.A36.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "2급응급구조사",
+   "owner": "A36.N1",
+   "src": "L000218.A36.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "2급응급구조사자격신청자",
+   "owner": "A36.N3",
+   "src": "L000218.A36.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "신고주기3년",
+   "owner": "A36_3.N1",
+   "src": "L000218.A36_3.P1",
+   "status": "typed",
+   "stem": "신고주기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년주기",
+   "owner": "A41.N3",
+   "src": "L000218.A41.P2",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제44조2항자",
+   "owner": "A44_2.N3",
+   "src": "L000218.A44_2.P2",
+   "status": "typed",
+   "stem": "□자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000218.A44.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제44조2항자",
+   "owner": "A44_2.N4",
+   "src": "L000218.A44_2.P2",
+   "status": "typed",
+   "stem": "□자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000218.A44.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제44조제1항제2호부터제5호까지",
+   "owner": "A44_3.N2",
+   "src": "L000218.A44_3.P2",
+   "status": "typed",
+   "stem": "□부터□까지",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000218.A44.P1.I2"
+    },
+    {
+     "t": "ref",
+     "uid": "L000218.A44.P1.I5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "총톤수20톤이상선박",
+   "owner": "A47_2.N1",
+   "src": "L000218.A47_2.P1",
+   "status": "typed",
+   "stem": "총톤수□선박",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 20,
+      "t": "amount",
+      "unit": "t"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ot",
+   "name": "매월1회이상",
+   "owner": "A47_2.N4",
+   "src": "L000218.A47_2.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "months": 1,
+       "t": "period"
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ot",
+   "name": "매년1회이상",
+   "owner": "A50.N3",
+   "src": "L000218.A50.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조제3항위반",
+   "owner": "A55.N1",
+   "src": "L000218.A55.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000218.A6.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조위반",
+   "owner": "A55.N1",
+   "src": "L000218.A55.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000218.A8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제18조제2항위반",
+   "owner": "A55.N1",
+   "src": "L000218.A55.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000218.A18.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제39조위반",
+   "owner": "A55.N1",
+   "src": "L000218.A55.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000218.A39"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제40조위반",
+   "owner": "A55.N1",
+   "src": "L000218.A55.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000218.A40"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제49조제1항위반",
+   "owner": "A55.N1",
+   "src": "L000218.A55.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000218.A49.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제36조의2위반",
+   "owner": "A55.N1",
+   "src": "L000218.A55.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000218.A36_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제42조위반",
+   "owner": "A55.N1",
+   "src": "L000218.A55.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000218.A42"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "처분받은날부터1년이내",
+   "owner": "A55.N4",
+   "src": "L000218.A55.P4",
+   "status": "typed",
+   "stem": "처분받은날부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조의2응급처치제공의무자",
+   "owner": "A63.N2",
+   "src": "L000218.A63.P2",
+   "status": "typed",
+   "stem": "□응급처치제공의무자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000218.A5_2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제12조위반죄",
+   "owner": "A64.N1",
+   "src": "L000218.A64",
+   "status": "typed",
+   "stem": "□위반죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000218.A12"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "형법제10조적용",
+   "owner": "A64.N1",
+   "ref": {
+    "art": 10,
+    "law_unresolved": true
+   },
+   "src": "L000218.A64",
+   "status": "ref_unresolved"
+  }
+ ]
+}

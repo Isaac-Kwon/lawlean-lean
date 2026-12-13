@@ -9,7 +9,6 @@ open Lawlean Lawlean.Sym
 
 opaque «경력» : World → Entity → Entity → Prop
 opaque «농림축산식품부장관» : World → Entity → Prop
-opaque «동물방역축산물위생8년» : World → Entity → Prop
 opaque «보조/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «비용» : World → Entity → Prop
 opaque «사업수행» : World → Entity → Prop
@@ -22,6 +21,8 @@ opaque «이» : World → Entity → Prop
 opaque «일부» : World → Entity → Prop
 opaque «필요» : World → Entity → Entity → Prop
 opaque «학식경험풍부» : World → Entity → Prop
+
+opaque «동물방역축산물위생□» : Quantity.Value → World → Entity → Prop
 
 opaque «설치필요» : World → Entity → Entity → Prop
 
@@ -268,7 +269,7 @@ def A6.N2 : NormB (Entity × Entity) :=
     --| 주체: 시도지사 (x 는 특별시장ㆍ광역시장ㆍ특별자치시장ㆍ도지사ㆍ특별자치도지사(시ㆍ도지사))
     subject := fun w (x, i) => («시도지사» w x)
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
-    cond := fun w (x, i) => ((«사람» w i) ∧ (∃ auto1 : Entity, ((«동물방역축산물위생8년» w auto1) ∧ («경력» w i auto1))) ∧ («학식경험풍부» w i))
+    cond := fun w (x, i) => ((«사람» w i) ∧ (∃ auto1 : Entity, ((«동물방역축산물위생□» (.period { years := 8 }) w auto1) ∧ («경력» w i auto1))) ∧ («학식경험풍부» w i))
     --| 행위: 임명 (x 가 y 를 임명한다)
     act := fun w (x, i) => («임명» w x i) }
 
@@ -363,6 +364,7 @@ def A11.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a : Entity, (Sym.NormB.violatedBy A4.N1 w (x, a)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 end Lawlean.Sym.L012313

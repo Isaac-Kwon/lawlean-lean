@@ -1,26 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T100myeongisangguseong",
-   "term": "<<100명이상구성>>"
-  },
-  {
-   "ident": "T10nyeondanwi1",
-   "term": "<<10년단위/1>>"
-  },
-  {
-   "ident": "T10ilinae",
-   "term": "<<10일이내>>"
-  },
-  {
-   "ident": "T15il",
-   "term": "<<15일>>"
-  },
-  {
-   "ident": "T1sedae",
-   "term": "<<1세대>>"
-  },
-  {
    "ident": "T1sedae1jutaeksoyu",
    "term": "<<1세대1주택소유>>"
   },
@@ -33,28 +13,72 @@
    "term": "<<2주택공급>>"
   },
   {
-   "ident": "T2hoeisanggyeongjaengipchalyuchal",
-   "term": "<<2회이상경쟁입찰유찰>>"
-  },
-  {
-   "ident": "T30il",
-   "term": "<<30일>>"
-  },
-  {
    "ident": "T3jutaekkkajigonggeup",
    "term": "<<3주택까지공급>>"
   },
   {
-   "ident": "T5nyeonmada1",
-   "term": "<<5년마다/1>>"
+   "ident": "Q",
+   "term": "<<□>>"
   },
   {
-   "ident": "T60ilgyeonggwa",
-   "term": "<<60일경과>>"
+   "ident": "QGyeonggwa",
+   "term": "<<□경과>>"
   },
   {
-   "ident": "T60jegopmiteoihajutaek",
-   "term": "<<60제곱미터이하주택>>"
+   "ident": "QGyeongjaengipchalyuchal",
+   "term": "<<□경쟁입찰유찰>>"
+  },
+  {
+   "ident": "QGuseong",
+   "term": "<<□구성>>"
+  },
+  {
+   "ident": "QGigangyeonggwa",
+   "term": "<<□기간경과>>"
+  },
+  {
+   "ident": "QDanwi",
+   "term": "<<□단위>>"
+  },
+  {
+   "ident": "QMada",
+   "term": "<<□마다>>"
+  },
+  {
+   "ident": "QButeoQMitQSeonjeongsigongja",
+   "term": "<<□부터□및□선정시공자>>"
+  },
+  {
+   "ident": "QButeoQBangbeop",
+   "term": "<<□부터□방법>>"
+  },
+  {
+   "ident": "QSeonjeong",
+   "term": "<<□선정>>"
+  },
+  {
+   "ident": "QYogeon",
+   "term": "<<□요건>>"
+  },
+  {
+   "ident": "QJugi",
+   "term": "<<□주기>>"
+  },
+  {
+   "ident": "QJutaek",
+   "term": "<<□주택>>"
+  },
+  {
+   "ident": "QJunyonghaejejeolcha",
+   "term": "<<□준용해제절차>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHaengwi",
+   "term": "<<□행위>>"
   },
   {
    "ident": "Gagyeokchai",
@@ -641,8 +665,8 @@
    "term": "<<공람/1>>"
   },
   {
-   "ident": "Gongram14ilisang",
-   "term": "<<공람14일이상>>"
+   "ident": "GongramQ",
+   "term": "<<공람□>>"
   },
   {
    "ident": "Gongramgonggoildongui",
@@ -1093,12 +1117,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan2nyeongyeonggwa",
-   "term": "<<기간2년경과>>"
-  },
-  {
-   "ident": "Gigan7iljeon",
-   "term": "<<기간7일전>>"
+   "ident": "GiganQJeon",
+   "term": "<<기간□전>>"
   },
   {
    "ident": "Gigannae",
@@ -2065,8 +2085,8 @@
    "term": "<<분양받은대지건축물>>"
   },
   {
-   "ident": "Bunyangbateulgeonchukmulje77johaedang",
-   "term": "<<분양받을건축물제77조해당>>"
+   "ident": "BunyangbateulgeonchukmulQHaedang",
+   "term": "<<분양받을건축물□해당>>"
   },
   {
    "ident": "Bunyangbateulgwonrisanjeong",
@@ -4861,72 +4881,20 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je10hangseonjeong",
-   "term": "<<제10항선정>>"
-  },
-  {
-   "ident": "Je132jo1hangwiban",
-   "term": "<<제132조1항위반>>"
-  },
-  {
-   "ident": "Je19joje7hanghaengwi",
-   "term": "<<제19조제7항행위>>"
-  },
-  {
    "ident": "Je1hangdanseobyeongyeong",
    "term": "<<제1항단서변경>>"
-  },
-  {
-   "ident": "Je1hohaedang",
-   "term": "<<제1호해당>>"
   },
   {
    "ident": "Je20jo",
    "term": "<<제20조>>"
   },
   {
-   "ident": "Je20jojunyonghaejejeolcha",
-   "term": "<<제20조준용해제절차>>"
-  },
-  {
-   "ident": "Je21jo1hang4ho",
-   "term": "<<제21조1항4호>>"
-  },
-  {
    "ident": "Je22josayongryo",
    "term": "<<제22조사용료>>"
   },
   {
-   "ident": "Je23joje1hangje2hobuteoje4hobangbeop",
-   "term": "<<제23조제1항제2호부터제4호방법>>"
-  },
-  {
-   "ident": "Je2hanggigangyeonggwa",
-   "term": "<<제2항기간경과>>"
-  },
-  {
-   "ident": "Je31joje1hang",
-   "term": "<<제31조제1항>>"
-  },
-  {
-   "ident": "Je32joje2hang",
-   "term": "<<제32조제2항>>"
-  },
-  {
-   "ident": "Je35joje2hang",
-   "term": "<<제35조제2항>>"
-  },
-  {
    "ident": "Je3jagyeongyu",
    "term": "<<제3자경유>>"
-  },
-  {
-   "ident": "Je4hangbuteoje7hangmitje10hangseonjeongsigongja",
-   "term": "<<제4항부터제7항및제10항선정시공자>>"
-  },
-  {
-   "ident": "Je8jo1hangyogeon",
-   "term": "<<제8조1항요건>>"
   },
   {
    "ident": "Jegongbateum",
@@ -5025,8 +4993,8 @@
    "term": "<<조사완료>>"
   },
   {
-   "ident": "Jojeonggigan1nyeoninae",
-   "term": "<<조정기간1년이내>>"
+   "ident": "JojeonggiganQ",
+   "term": "<<조정기간□>>"
   },
   {
    "ident": "Jojeongdaesangjiyeok",
@@ -5117,12 +5085,8 @@
    "term": "<<조합원/1>>"
   },
   {
-   "ident": "Johapwon10bunui1isang",
-   "term": "<<조합원10분의1이상>>"
-  },
-  {
-   "ident": "Johapwon3bunui2",
-   "term": "<<조합원3분의2>>"
+   "ident": "JohapwonQ",
+   "term": "<<조합원□>>"
   },
   {
    "ident": "Johapwongwabansu",
@@ -5253,8 +5217,8 @@
    "term": "<<주거환경개선사업>>"
   },
   {
-   "ident": "Jugeohwangyeonggaeseonsaeop10nyeongyeonggwa",
-   "term": "<<주거환경개선사업10년경과>>"
+   "ident": "JugeohwangyeonggaeseonsaeopQGyeonggwa",
+   "term": "<<주거환경개선사업□경과>>"
   },
   {
    "ident": "Jugeohwangyeonggaeseonsaeopsihaeng",
@@ -6005,28 +5969,16 @@
    "term": "<<토지등소유자>>"
   },
   {
-   "ident": "Tojideungsoyuja3bunui2dongui",
-   "term": "<<토지등소유자3분의2동의>>"
+   "ident": "TojideungsoyujaQ",
+   "term": "<<토지등소유자□>>"
   },
   {
-   "ident": "Tojideungsoyuja3bunui2dongui1",
-   "term": "<<토지등소유자3분의2동의/1>>"
+   "ident": "TojideungsoyujaQDongui",
+   "term": "<<토지등소유자□동의>>"
   },
   {
-   "ident": "Tojideungsoyuja3bunui2isang",
-   "term": "<<토지등소유자3분의2이상>>"
-  },
-  {
-   "ident": "Tojideungsoyuja5bunui4dongui",
-   "term": "<<토지등소유자5분의4동의>>"
-  },
-  {
-   "ident": "Tojideungsoyuja5bunui4dongui1",
-   "term": "<<토지등소유자5분의4동의/1>>"
-  },
-  {
-   "ident": "Tojideungsoyuja5bunui4yogu",
-   "term": "<<토지등소유자5분의4요구>>"
+   "ident": "TojideungsoyujaQYogu",
+   "term": "<<토지등소유자□요구>>"
   },
   {
    "ident": "Tojideungsoyujabunyang",
@@ -6049,16 +6001,12 @@
    "term": "<<토지등소유자협의>>"
   },
   {
-   "ident": "Tojimyeonjeok2bunui1isang",
-   "term": "<<토지면적2분의1이상>>"
+   "ident": "TojimyeonjeokQ",
+   "term": "<<토지면적□>>"
   },
   {
-   "ident": "Tojimyeonjeok3bunui2dongui",
-   "term": "<<토지면적3분의2동의>>"
-  },
-  {
-   "ident": "Tojimyeonjeok3bunui2dongui1",
-   "term": "<<토지면적3분의2동의/1>>"
+   "ident": "TojimyeonjeokQDongui",
+   "term": "<<토지면적□동의>>"
   },
   {
    "ident": "Tojibunhaljeolcha",

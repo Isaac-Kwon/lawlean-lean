@@ -18,7 +18,6 @@ opaque «등록자/1» : World → Entity → Prop
 opaque «면적위치조정/3» : World → Entity → Entity → Entity → Prop
 opaque «면허유효» : World → Entity → Entity → Prop
 opaque «면허유효기간중» : World → Entity → Entity → Prop
-opaque «면허이후2년휴식실시» : World → Entity → Prop
 opaque «면허처분/3» : World → Entity → Entity → Entity → Prop
 opaque «범인/1» : World → Entity → Prop
 opaque «변경» : World → Entity → Entity → Prop
@@ -56,6 +55,10 @@ opaque «협의/1» : World → Entity → Prop
 opaque «휴식실시/1» : World → Entity → Prop
 opaque «휴식실시대상» : World → Entity → Entity → Prop
 opaque «휴업재개업폐업/1» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «면허이후□휴식실시» : Quantity.Value → World → Entity → Prop
 
 opaque «어장관리목적» : World → Entity → Prop
 
@@ -423,8 +426,6 @@ opaque «영업정지명령» : World → Entity → Entity → Prop
 
 opaque «부정등록» : World → Entity → Entity → Prop
 
-opaque «제18조사유» : World → Entity → Prop
-
 opaque «등록기준미달» : World → Entity → Prop
 
 opaque «일시적미달» : World → Entity → Prop
@@ -536,8 +537,6 @@ opaque «소유» : World → Entity → Entity → Prop
 opaque «소지» : World → Entity → Entity → Prop
 
 opaque «수산동식물» : World → Entity → Prop
-
-opaque «제28조위반» : World → Entity → Entity → Prop
 
 opaque «가액» : World → Entity → Entity → Nat
 
@@ -1234,7 +1233,7 @@ def A9.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 어장 (x 는 어장), 휴식실시 (사건 e 에서 x 가 어장 y 에 어장휴식을 실시한다)
     cond := fun w (x, y, p, t) => ((«어장» w y) ∧ («면허유효» w y t) ∧ ¬ (∃ e : Entity, ((«휴식실시/1» w e) ∧ Sym.«대상» w e y ∧ («면허유효기간중» w e y))))
     --| 행위: 재면허 (사건 e 에서 x 가 y 에 새로운 면허를 한다)
-    act := fun w (x, y, p, t) => (∃ e : Entity, ((«재면허/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («면허이후2년휴식실시» w y)))
+    act := fun w (x, y, p, t) => (∃ e : Entity, ((«재면허/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («면허이후□휴식실시» (.period { years := 2 }) w y)))
     --| 면제: 대통령령예외어장
     exempt := fun w (x, y, p, t) => («대통령령예외어장» w y) }
 
@@ -1540,7 +1539,7 @@ def A20.N1 : NormB (Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, e) => («시도지사» w x)
     --| 조건: 등록자 (x 는 어장정화ㆍ정비업의 등록을 한 자, y 는 그 등록), 부정등록 (x 가 거짓이나 부정한 방법으로 등록 또는 변경등록 y 를 한 사실), 제18조사유 (x 가 제18조 각 호의 등록 제한 사유에 해당함), 등록기준미달 (x 가 제17조제1항 등록 기준에 미달하게 된 상태), 일시적미달 (x 가 소상공인ㆍ소기업으로서 등록 기준에 일시적으로 미달함), 사용선박불법 (선박 y 를 x 가 수산업법 등 준용규정을 위반하여 수산동식물 포획ㆍ채취 또는 양식에 사용함)
-    cond := fun w (x, e) => ((«등록자» w x e) ∧ ((«부정등록» w x e) ∨ («제18조사유» w x) ∨ ((«등록기준미달» w x) ∧ ¬ («일시적미달» w x)) ∨ (∃ s : Entity, («사용선박불법» w x s))))
+    cond := fun w (x, e) => ((«등록자» w x e) ∧ ((«부정등록» w x e) ∨ («□사유» (.ref "L002033.A18") w x) ∨ ((«등록기준미달» w x) ∧ ¬ («일시적미달» w x)) ∨ (∃ s : Entity, («사용선박불법» w x s))))
     --| 행위: 등록취소 (시ㆍ도지사 x 가 등록 y 를 취소하는 처분), 영업정지명령 (시ㆍ도지사 x 가 영업 y 에 대해 6개월 이내 정지를 명하는 처분)
     act := fun w (x, e) => ((«등록취소» w x e) ∨ («영업정지명령» w x e))
     --| 면제: 일시적미달 (x 가 소상공인ㆍ소기업으로서 등록 기준에 일시적으로 미달함), 등록기준대통령령
@@ -1662,7 +1661,7 @@ def A31.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 범인 (x 는 범죄 y 의 범인)
     subject := fun w (x, i, k) => («범인/1» w x)
     --| 조건: 제28조위반 (x 가 제28조의 경우에 해당하는 행위를 k 로 저지른 사건이다), 수산동식물 (i 는 수산동식물이다), 소유 (x 가 수산동식물 i 를 소유한다), 소지 (x 가 수산동식물 i 를 소지한다)
-    cond := fun w (x, i, k) => ((«제28조위반» w x k) ∧ («수산동식물» w i) ∧ ((«소유» w x i) ∨ («소지» w x i)))
+    cond := fun w (x, i, k) => ((«□위반» (.ref "L002033.A28") w x k) ∧ («수산동식물» w i) ∧ ((«소유» w x i) ∨ («소지» w x i)))
     --| 행위: 몰수 (x 는 몰수 (부가형))
     act := fun w (x, i, k) => («몰수» w i) }
 

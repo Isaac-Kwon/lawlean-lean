@@ -54,13 +54,13 @@ opaque Hyeopui1 : World → Entity → Prop
 opaque Hwakjeong : World → Entity → Prop
 opaque Hwalseonghwa : World → Entity → Prop
 
+opaque JijeongQ : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeok : World → Entity → Entity → Prop
 
 opaque Guyeok : World → Entity → Prop
 
 opaque Joseong : World → Entity → Prop
-
-opaque Jijeongje8jo : World → Entity → Prop
 
 opaque Saneop : World → Entity → Prop
 
@@ -78,13 +78,9 @@ def Daetongryeongryeongjeonghamyeongwan.delegated : Delegated Unit :=
 
 opaque Jungjeomyukseong : World → Entity → Prop
 
-opaque Jijeongje13jo : World → Entity → Prop
-
 opaque Gieop : World → Entity → Prop
 
 opaque Jungjeomsaneopgwanryeon : World → Entity → Prop
-
-opaque Jijeongje14jo : World → Entity → Prop
 
 opaque Eneojisaneopyukseong : World → Entity → Prop
 
@@ -465,7 +461,7 @@ def Wiimbangsik.delegated : Delegated Unit :=
   { src := "L013030.A22", instrument := "대통령령", what := "권한 위임의 방법과 범위" }
 
 def Eneojisaneopyungbokhapdanji : World → Entity → Prop :=
-  fun w x => ((Guyeok w x) ∧ (Joseong w x) ∧ (Jijeongje8jo w x))
+  fun w x => ((Guyeok w x) ∧ (Joseong w x) ∧ (JijeongQ (.ref "L013030.A8") w x))
 
 def Eneojisaneop : World → Entity → Prop :=
   fun w x => ((Saneop w x) ∧ (Eneojigwanryeon w x) ∧ (Daetongryeongryeongjeongham w x))
@@ -474,10 +470,10 @@ def Eneojiyeongwansaneop : World → Entity → Prop :=
   fun w x => ((Saneop w x) ∧ (Yeongwanhyogwanopeum w x) ∧ (Daetongryeongryeongjeonghamyeongwan w x))
 
 def Eneojijungjeomsaneop : World → Entity → Prop :=
-  fun w x => ((Saneop w x) ∧ (Jungjeomyukseong w x) ∧ (Jijeongje13jo w x))
+  fun w x => ((Saneop w x) ∧ (Jungjeomyukseong w x) ∧ (JijeongQ (.ref "L013030.A13") w x))
 
 def Eneojiteukhwagieop : World → Entity → Prop :=
-  fun w x => ((Gieop w x) ∧ (Jungjeomsaneopgwanryeon w x) ∧ (Jijeongje14jo w x))
+  fun w x => ((Gieop w x) ∧ (Jungjeomsaneopgwanryeon w x) ∧ (JijeongQ (.ref "L013030.A14") w x))
 
 def Gibongyehoek : World → Entity → Prop :=
   fun w x => (Eneojisaneopyungbokhapdanjigibongyehoek w x)

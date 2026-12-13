@@ -603,12 +603,6 @@ opaque «죄» : World → Entity → Prop
 
 opaque «미수범처벌» : World → Entity → Prop
 
-opaque «징역1년이상10년이하» : World → Entity → Prop
-
-opaque «사형무기7년이상징역» : World → Entity → Prop
-
-opaque «유기징역1년이상» : World → Entity → Prop
-
 opaque «벌금» : World → Entity → Prop
 
 opaque «변경승인위반» : World → Entity → Prop
@@ -1585,7 +1579,8 @@ def A39.P1 : SanctionB :=
     --| 부과 요건: 방사성폐기물관리시설 (x 는 방사성폐기물 관리를 위한 시설과 그 부대시설), 파괴 (사건 e 에서 행위자 x 가 개체 i 를 파괴한다), 생명신체해함 (사건 e 로 사람 y 의 생명 또는 신체를 해한다)
     trigger := fun w x => (∃ i : Entity, ((«방사성폐기물관리시설» w i) ∧ («파괴» w x i) ∧ («생명신체해함» w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 방사성폐기물 관리법 · L010722.A39.P2 · 형벌 (필수, 법원)
 def A39.P2 : SanctionB :=
@@ -1595,7 +1590,8 @@ def A39.P2 : SanctionB :=
     --| 부과 요건: 방사성폐기물관리시설 (x 는 방사성폐기물 관리를 위한 시설과 그 부대시설), 파괴 (사건 e 에서 행위자 x 가 개체 i 를 파괴한다), 사망야기 (사건 e 로 사람 y 를 사망하게 한다)
     trigger := fun w x => (∃ i : Entity, ((«방사성폐기물관리시설» w i) ∧ («파괴» w x i) ∧ («사망야기» w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 7 })))] }
 
 --| 방사성폐기물 관리법 · L010722.A39.P4 · 형벌 (필수, 법원)
 def A39.P4 : SanctionB :=
@@ -1605,7 +1601,8 @@ def A39.P4 : SanctionB :=
     --| 부과 요건: 예비음모선동 (x 가 죄 k 를 범할 목적으로 예비·음모 또는 선동한다)
     trigger := fun w x => (∃ k : Entity, («예비음모선동» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 })))] }
 
 --| 방사성폐기물 관리법 · L010722.A43 · 벌금 (필수, 법원)
 def A43 : SanctionB :=
@@ -1615,7 +1612,8 @@ def A43 : SanctionB :=
     --| 부과 요건: 시행계획 (시행계획 (정의어)), 시행계획시행 (x 가 시행계획 i 를 시행한 것)
     trigger := fun w x => (∃ i : Entity, ((«시행계획» w i) ∧ («시행계획시행» w x i)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 방사성폐기물 관리법 · L010722.A44.P1 · 벌금 (필수, 법원)
 def A44.P1 : SanctionB :=

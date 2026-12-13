@@ -1,0 +1,35 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제4항제1호해당",
+   "owner": "A36.N14",
+   "src": "L009933.A36.P5",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009933.A36.P4.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A36.N16",
+   "src": "L009933.A36.P7",
+   "status": "index"
+  }
+ ]
+}

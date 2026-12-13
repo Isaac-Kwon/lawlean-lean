@@ -1,44 +1,60 @@
 {
  "entries": [
   {
-   "ident": "T10ilinae",
-   "term": "<<10일이내>>"
+   "ident": "QGadoem",
+   "term": "<<□가됨>>"
   },
   {
-   "ident": "T10ilchogwageumji",
-   "term": "<<10일초과금지>>"
+   "ident": "QGeomsaek",
+   "term": "<<□검색>>"
   },
   {
-   "ident": "T17segadoem",
-   "term": "<<17세가됨>>"
+   "ident": "QGeumji",
+   "term": "<<□금지>>"
   },
   {
-   "ident": "T17semimanoegukin",
-   "term": "<<17세미만외국인>>"
+   "ident": "QBeomwi",
+   "term": "<<□범위>>"
   },
   {
-   "ident": "T1gaewolinae",
-   "term": "<<1개월이내>>"
+   "ident": "QBohogigansanghanchogwa",
+   "term": "<<□보호기간상한초과>>"
   },
   {
-   "ident": "T30ilbeomwi",
-   "term": "<<30일범위>>"
+   "ident": "QSageon",
+   "term": "<<□사건>>"
   },
   {
-   "ident": "T3gaewolinae",
-   "term": "<<3개월이내>>"
+   "ident": "QSayuhaedang",
+   "term": "<<□사유해당>>"
   },
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
+   "ident": "QOegukin",
+   "term": "<<□외국인>>"
   },
   {
-   "ident": "T3ilinae",
-   "term": "<<3일이내>>"
+   "ident": "QWiban",
+   "term": "<<□위반>>"
   },
   {
-   "ident": "T6gaewolinae",
-   "term": "<<6개월이내>>"
+   "ident": "QWiban11",
+   "term": "<<□위반/1.1>>"
+  },
+  {
+   "ident": "QWibanjoe",
+   "term": "<<□위반죄>>"
+  },
+  {
+   "ident": "QJeolcha",
+   "term": "<<□절차>>"
+  },
+  {
+   "ident": "QTongji",
+   "term": "<<□통지>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gajok",
@@ -307,6 +323,10 @@
   {
    "ident": "Gyeoljeong",
    "term": "<<결정>>"
+  },
+  {
+   "ident": "GyeoljeonggihanQ",
+   "term": "<<결정기한□>>"
   },
   {
    "ident": "Gyeoljeongtongji",
@@ -805,20 +825,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan14ilinae",
-   "term": "<<기간14일이내>>"
-  },
-  {
-   "ident": "Gigan15ilinae",
-   "term": "<<기간15일이내>>"
-  },
-  {
-   "ident": "Gigan90ilinae",
-   "term": "<<기간90일이내>>"
-  },
-  {
-   "ident": "Gigan90ilinae1",
-   "term": "<<기간90일이내/1>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigannaebeomchikgeumminap",
@@ -877,12 +885,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan12siganinae",
-   "term": "<<기한12시간이내>>"
-  },
-  {
-   "ident": "Gihan90ilinae",
-   "term": "<<기한90일이내>>"
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
   },
   {
    "ident": "Gihannae",
@@ -1681,18 +1685,6 @@
    "term": "<<벌금>>"
   },
   {
-   "ident": "Beolgeum100maniha",
-   "term": "<<벌금100만이하>>"
-  },
-  {
-   "ident": "Beolgeum5cheonmaniha",
-   "term": "<<벌금5천만이하>>"
-  },
-  {
-   "ident": "Beolgeum7cheonmaniha",
-   "term": "<<벌금7천만이하>>"
-  },
-  {
    "ident": "Beolgeumsangdanggeumaek",
    "term": "<<벌금상당금액>>"
   },
@@ -1889,6 +1881,10 @@
    "term": "<<변경신고/1>>"
   },
   {
+   "ident": "ByeongyeongsingogihanQ",
+   "term": "<<변경신고기한□>>"
+  },
+  {
    "ident": "Byeongyeongcheonggu",
    "term": "<<변경청구>>"
   },
@@ -1993,8 +1989,8 @@
    "term": "<<보호/1>>"
   },
   {
-   "ident": "Boho2gaewolgyeonggwa",
-   "term": "<<보호2개월경과>>"
+   "ident": "BohoQGyeonggwa",
+   "term": "<<보호□경과>>"
   },
   {
    "ident": "Bohogigan",
@@ -2541,8 +2537,8 @@
    "term": "<<사증체류허가처분>>"
   },
   {
-   "ident": "Sahang66joui5",
-   "term": "<<사항66조의5>>"
+   "ident": "SahangQ",
+   "term": "<<사항□>>"
   },
   {
    "ident": "Sahangsurok",
@@ -2557,8 +2553,8 @@
    "term": "<<사형>>"
   },
   {
-   "ident": "Sahyeongmugijanggi3nyeonisangjoe",
-   "term": "<<사형무기장기3년이상죄>>"
+   "ident": "SahyeongmugijanggiQJoe",
+   "term": "<<사형무기장기□죄>>"
   },
   {
    "ident": "Sahoejeokeungjiwon",
@@ -3185,6 +3181,10 @@
    "term": "<<신고가능사실>>"
   },
   {
+   "ident": "SingogihanQ",
+   "term": "<<신고기한□>>"
+  },
+  {
    "ident": "Singodaesangsayu",
    "term": "<<신고대상사유>>"
   },
@@ -3219,6 +3219,10 @@
   {
    "ident": "Sinbunbyeongyeong",
    "term": "<<신분변경>>"
+  },
+  {
+   "ident": "SinbunbyeongyeongilrobuteoQ",
+   "term": "<<신분변경일로부터□>>"
   },
   {
    "ident": "Sinyongkadeudeungnapbu",
@@ -3653,8 +3657,8 @@
    "term": "<<영주증발급받음>>"
   },
   {
-   "ident": "Yeongjujeungyuhyo10nyeon",
-   "term": "<<영주증유효10년>>"
+   "ident": "YeongjujeungyuhyoQ",
+   "term": "<<영주증유효□>>"
   },
   {
    "ident": "Yeongjujeungyuhyogiganmanryojeon",
@@ -3671,10 +3675,6 @@
   {
    "ident": "Yeyakjeongbosiseutem",
    "term": "<<예약정보시스템>>"
-  },
-  {
-   "ident": "Yeoe93joui2haedang",
-   "term": "<<예외93조의2해당>>"
   },
   {
    "ident": "Yejeongtongboseo",
@@ -4965,54 +4965,6 @@
    "term": "<<정확성유지>>"
   },
   {
-   "ident": "Je11joje1hanghaedang",
-   "term": "<<제11조제1항해당>>"
-  },
-  {
-   "ident": "Je12joui3wiban",
-   "term": "<<제12조의3위반>>"
-  },
-  {
-   "ident": "Je17jowiban",
-   "term": "<<제17조위반>>"
-  },
-  {
-   "ident": "Je1hanggeomsaek",
-   "term": "<<제1항검색>>"
-  },
-  {
-   "ident": "Je1hangsageon",
-   "term": "<<제1항사건>>"
-  },
-  {
-   "ident": "Je20jowiban",
-   "term": "<<제20조위반>>"
-  },
-  {
-   "ident": "Je2hangjeolcha",
-   "term": "<<제2항절차>>"
-  },
-  {
-   "ident": "Je5hangtongji",
-   "term": "<<제5항통지>>"
-  },
-  {
-   "ident": "Je61josayuhaedang",
-   "term": "<<제61조사유해당>>"
-  },
-  {
-   "ident": "Je61josayuhaedang1",
-   "term": "<<제61조사유해당/1>>"
-  },
-  {
-   "ident": "Je63jobohogigansanghanchogwa",
-   "term": "<<제63조보호기간상한초과>>"
-  },
-  {
-   "ident": "Je66joui14bungwawiwonhoe",
-   "term": "<<제66조의14분과위원회>>"
-  },
-  {
    "ident": "Je66joui6je2hangje3ho6howiwon",
    "term": "<<제66조의6제2항제3호6호위원>>"
   },
@@ -5025,20 +4977,8 @@
    "term": "<<제67조1항2호사유>>"
   },
   {
-   "ident": "Je73jowiban",
-   "term": "<<제73조위반>>"
-  },
-  {
-   "ident": "Je7joje2hanghaedang",
-   "term": "<<제7조제2항해당>>"
-  },
-  {
    "ident": "Je89jo2hang3hangjunyong",
    "term": "<<제89조2항3항준용>>"
-  },
-  {
-   "ident": "Je93joui2je2hangwibanjoe",
-   "term": "<<제93조의2제2항위반죄>>"
   },
   {
    "ident": "Jegong",
@@ -5281,32 +5221,8 @@
    "term": "<<준용>>"
   },
   {
-   "ident": "JunyongJe12joje6hang",
-   "term": "<<준용_제12조제6항>>"
-  },
-  {
    "ident": "JunyongJe14jo3hang5hang",
    "term": "<<준용_제14조3항5항>>"
-  },
-  {
-   "ident": "JunyongJe15jo3hang",
-   "term": "<<준용_제15조3항>>"
-  },
-  {
-   "ident": "JunyongJe3joje2hang",
-   "term": "<<준용_제3조제2항>>"
-  },
-  {
-   "ident": "JunyongJe53jo55jo56joui2deung",
-   "term": "<<준용_제53조55조56조의2등>>"
-  },
-  {
-   "ident": "JunyongJe56joui4je2hangJe5hang",
-   "term": "<<준용_제56조의4제2항_제5항>>"
-  },
-  {
-   "ident": "JunyongJe5jo",
-   "term": "<<준용_제5조>>"
   },
   {
    "ident": "JunyongJe7jangje8jang",
@@ -5581,14 +5497,6 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok5nyeoniha",
-   "term": "<<징역5년이하>>"
-  },
-  {
-   "ident": "Jingyeok7nyeoniha",
-   "term": "<<징역7년이하>>"
-  },
-  {
    "ident": "Chamgoin",
    "term": "<<참고인>>"
   },
@@ -5615,10 +5523,6 @@
   {
    "ident": "Cheobeol",
    "term": "<<처벌>>"
-  },
-  {
-   "ident": "Cheobeol1nyeonihajingyeokbeolgeumcheonmaniha",
-   "term": "<<처벌1년이하징역벌금천만이하>>"
   },
   {
    "ident": "Cheobunsebugijun",
@@ -5917,8 +5821,8 @@
    "term": "<<총기간삼개월초과>>"
   },
   {
-   "ident": "Choegeunwibanhapsan3nyeonisang",
-   "term": "<<최근위반합산3년이상>>"
+   "ident": "ChoegeunwibanhapsanQ",
+   "term": "<<최근위반합산□>>"
   },
   {
    "ident": "Chujing",
@@ -6185,8 +6089,8 @@
    "term": "<<출국제한>>"
   },
   {
-   "ident": "Chulgukhugyeonggwa5nyeoninae",
-   "term": "<<출국후경과5년이내>>"
+   "ident": "ChulgukhugyeonggwaQ",
+   "term": "<<출국후경과□>>"
   },
   {
    "ident": "Chulsaeng",
@@ -6219,6 +6123,10 @@
   {
    "ident": "Chulseokyogu3",
    "term": "<<출석요구/3>>"
+  },
+  {
+   "ident": "ChulseokilQJeon",
+   "term": "<<출석일□전>>"
   },
   {
    "ident": "Chulsogyeoljeong",

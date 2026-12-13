@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013717
 open Lawlean Lawlean.Sym
 
-opaque «15일이내» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «날인/1» : World → Entity → Prop
 opaque «대표/1» : World → Entity → Prop
@@ -37,6 +36,9 @@ opaque «처리/1» : World → Entity → Prop
 opaque «총괄/1» : World → Entity → Prop
 opaque «행정안전부장관» : World → Entity → Prop
 opaque «회원비» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
 
 opaque «지방행정동우회» : World → Entity → Prop
 
@@ -268,10 +270,6 @@ opaque «수입으로충당» : World → Entity → Entity → Prop
 opaque «사업실시» : World → Entity → Entity → Prop
 
 opaque «보조금» : World → Entity → Prop
-
-opaque «제6조2호사업» : World → Entity → Prop
-
-opaque «제6조3호사업» : World → Entity → Prop
 
 opaque «보조금지급» : World → Entity → Prop
 
@@ -573,7 +571,7 @@ def A8.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 회원 (x 는 동우회의 회원), 요청받음 (x 가 y 의 요청을 받는다), 소집요청 (x 가 y 의 소집을 요청한다)
     cond := fun w (x, m, r) => ((«회원» w m) ∧ («요청받음» w x r) ∧ («소집요청» w m r))
     --| 행위: 소집의무 (x 가 회의를 소집하여야 할 상태)
-    act := fun w (x, m, r) => (∃ e : Entity, ((«소집의무» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ («15일이내» w e))) }
+    act := fun w (x, m, r) => (∃ e : Entity, ((«소집의무» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ (Quantity.denotes w e (.bound .le (.period { days := 15 }))))) }
 
 --| 지방행정동우회법 · L013717.A8.P5 · 규범 N5 (declaration)
 --| 정관 위임; 내용은 정관에 위임됨
@@ -599,9 +597,9 @@ def A9.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 행위: 의결 (사건 e 에서 총회 x 가 사항 c 를 의결)
     act := fun w (m, e, c, x, y) => (∃ e : Entity, ((«의결/1» w e) ∧ Sym.«행위자» w e m ∧ Sym.«대상» w e c))
     --| 면제: 정관변경 (x 는 정관의 변경 안건), 3분의2이상 (집합 x 중 y 의 수가 3분의 2 이상을 이룬다)
-    exempt := fun w (m, e, c, x, y) => (∃ z : Entity, ((«정관변경» w c) ∧ (Sym.evaluative2 "3분의 2 이상" "L013717.A9" w y z)))
+    exempt := fun w (m, e, c, x, y) => (∃ z : Entity, ((«정관변경» w c) ∧ («□» (.bound .ge (.ratio (mkRat 2 3))) w y z)))
     --| 대체 이행: 정관변경 (x 는 정관의 변경 안건), 재적회원 (y 는 총회 x 의 재적회원), 출석회원 (y 는 총회 x 의 출석회원), 과반수 (집합 x 중 y 의 수가 과반수를 이룬다), 찬성 (y 가 안건 x 에 찬성한다), 3분의2이상 (집합 x 중 y 의 수가 3분의 2 이상을 이룬다)
-    alt := fun w (m, e, c, x, y) => (∃ z : Entity, ((«정관변경» w c) ∧ («재적회원» w m x) ∧ («출석회원» w m y) ∧ (Sym.evaluative2 "과반수" "L013717.A9" w x y) ∧ («찬성» w z c) ∧ (Sym.evaluative2 "3분의 2 이상" "L013717.A9" w z y))) }
+    alt := fun w (m, e, c, x, y) => (∃ z : Entity, ((«정관변경» w c) ∧ («재적회원» w m x) ∧ («출석회원» w m y) ∧ (Sym.evaluative2 "과반수" "L013717.A9" w x y) ∧ («찬성» w z c) ∧ («□» (.bound .ge (.ratio (mkRat 2 3))) w z y))) }
 
 --| 지방행정동우회법 · L013717.A10.P1 · 규범 N1 (obligation)
 --| 주체는 총회의 의사에 관한 자로 암묵적으로 한정
@@ -848,7 +846,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, e, c) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 제6조2호사업 (지방행정 발전을 위하여 필요한 사업), 제6조3호사업 (주민을 위한 공익 봉사 활동), 사업실시 (사업 e 는 제6조제2호 또는 제3호의 사업으로 실시된다), 필요인정 (x 가 y 를 필요하다고 인정하는 상태)
-    cond := fun w (x, e, c) => (((«제6조2호사업» w e) ∨ («제6조3호사업» w e)) ∧ («사업실시/1» w e) ∧ (Sym.evaluative2 "필요하다고 인정하는" "L013717.A8.P3" w x e))
+    cond := fun w (x, e, c) => (((«□사업» (.ref "L013717.A6.I2") w e) ∨ («□사업» (.ref "L013717.A6.I3") w e)) ∧ («사업실시/1» w e) ∧ (Sym.evaluative2 "필요하다고 인정하는" "L013717.A8.P3" w x e))
     --| 행위: 보조금 (c 는 보조금), 예산범위 (보조금 지급이 예산 한도 안에서 이루어짐)
     act := fun w (x, e, c) => (∃ c : Entity, ((«보조금» w c) ∧ (Sym.evaluative2 "예산의 범위에서" "L013717.A14.P2" w x c))) }
 

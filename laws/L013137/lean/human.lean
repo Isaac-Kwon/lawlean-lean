@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013137
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «강화/1» : World → Entity → Prop
 opaque «개발촉진/1» : World → Entity → Prop
 opaque «경과» : World → Entity → Prop
@@ -1005,7 +1004,7 @@ def A13.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, a) => («기후에너지환경부장관» w x)
     --| 조건: 취소 (x 는 취소의 의사표시), 혁신형물기업 (x 는 제13조제1항에 따라 지정된 혁신형 물기업), 취소후기간 (기업 y 에 대한 취소 이후 경과 기간 a), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, y, a) => (∃ e i : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («혁신형물기업» w i) ∧ («취소후기간» w a y) ∧ (∃ auto4 : Entity, ((«3년» w auto4) ∧ («기간/2» w a auto4))) ∧ ¬ ((∃ auto5 : Entity, ((«3년» w auto5) ∧ («기간/2» w a auto5))) → ¬ («경과» w a))))
+    cond := fun w (x, y, a) => (∃ e i : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («혁신형물기업» w i) ∧ («취소후기간» w a y) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 3 })) ∧ («기간/2» w a auto4))) ∧ ¬ ((∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 3 })) ∧ («기간/2» w a auto5))) → ¬ («경과» w a))))
     --| 행위: 지정 (e 는 개체 y 를 양성기관으로 지정하는 행위)
     act := fun w (x, y, a) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 

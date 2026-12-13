@@ -1,28 +1,32 @@
 {
  "entries": [
   {
-   "ident": "T19semiman",
-   "term": "<<19세미만>>"
+   "ident": "QGwonhan",
+   "term": "<<□권한>>"
   },
   {
-   "ident": "T30il",
-   "term": "<<30일>>"
+   "ident": "QEopmu",
+   "term": "<<□업무>>"
   },
   {
-   "ident": "T500sigan",
-   "term": "<<500시간>>"
+   "ident": "QYugijingyeok",
+   "term": "<<□유기징역>>"
   },
   {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
+   "ident": "QJoe",
+   "term": "<<□죄>>"
   },
   {
-   "ident": "T5nyeonisangyugijingyeok",
-   "term": "<<5년이상유기징역>>"
+   "ident": "QJoe12",
+   "term": "<<□죄/1.2>>"
   },
   {
-   "ident": "T6gaewol",
-   "term": "<<6개월>>"
+   "ident": "QJunsusahang",
+   "term": "<<□준수사항>>"
+  },
+  {
+   "ident": "QHaedanggigwan",
+   "term": "<<□해당기관>>"
   },
   {
    "ident": "Gaseokbang",
@@ -469,10 +473,6 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan14ilinae",
-   "term": "<<기한14일이내>>"
-  },
-  {
    "ident": "Naimiman19",
    "term": "<<나이미만19>>"
   },
@@ -633,8 +633,8 @@
    "term": "<<목적>>"
   },
   {
-   "ident": "Mugittoneun5nyeonisangjingyeok",
-   "term": "<<무기또는5년이상징역>>"
+   "ident": "MugittoneunQJingyeok",
+   "term": "<<무기또는□징역>>"
   },
   {
    "ident": "Mugijingyeok",
@@ -2013,18 +2013,6 @@
    "term": "<<유기징역>>"
   },
   {
-   "ident": "Yugijingyeok1nyeonisang",
-   "term": "<<유기징역1년이상>>"
-  },
-  {
-   "ident": "Yugijingyeok3nyeonisang",
-   "term": "<<유기징역3년이상>>"
-  },
-  {
-   "ident": "Yugijingyeok5nyeonisang",
-   "term": "<<유기징역5년이상>>"
-  },
-  {
    "ident": "Yuingwonyugangyo",
    "term": "<<유인권유강요>>"
   },
@@ -2279,46 +2267,6 @@
   {
    "ident": "Jeonghanhyeong",
    "term": "<<정한형>>"
-  },
-  {
-   "ident": "Je11jojoe",
-   "term": "<<제11조죄>>"
-  },
-  {
-   "ident": "Je13jojoe",
-   "term": "<<제13조죄>>"
-  },
-  {
-   "ident": "Je15joui2joe",
-   "term": "<<제15조의2죄>>"
-  },
-  {
-   "ident": "Je1hangjoe",
-   "term": "<<제1항죄>>"
-  },
-  {
-   "ident": "Je1hangjunsusahang",
-   "term": "<<제1항준수사항>>"
-  },
-  {
-   "ident": "Je2hanghaedanggigwan",
-   "term": "<<제2항해당기관>>"
-  },
-  {
-   "ident": "Je46joeopmu",
-   "term": "<<제46조업무>>"
-  },
-  {
-   "ident": "Je57jogwonhan",
-   "term": "<<제57조권한>>"
-  },
-  {
-   "ident": "Je58jogwonhan",
-   "term": "<<제58조권한>>"
-  },
-  {
-   "ident": "Je67jogwonhan",
-   "term": "<<제67조권한>>"
   },
   {
    "ident": "Jegong",
@@ -2583,10 +2531,6 @@
   {
    "ident": "Jingyeok",
    "term": "<<징역>>"
-  },
-  {
-   "ident": "Jingyeok5nyeonisang",
-   "term": "<<징역5년이상>>"
   },
   {
    "ident": "Chabyeol",
@@ -3029,8 +2973,8 @@
    "term": "<<형>>"
   },
   {
-   "ident": "Hyeong2bunui1gajung",
-   "term": "<<형2분의1가중>>"
+   "ident": "HyeongQGajung",
+   "term": "<<형□가중>>"
   },
   {
    "ident": "Hyeonggajung",

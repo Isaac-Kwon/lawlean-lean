@@ -1,0 +1,183 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "index": 3,
+  "typed": 3,
+  "typed_denotes": 2,
+  "typed_generic": 1,
+  "unparsed": 4
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 2000000
+      }
+     }
+    ]
+   ],
+   "id": "A10.P1.I1",
+   "model_won": [
+    2000000
+   ],
+   "rule_won": [
+    2000000
+   ],
+   "src": "L010600.A10.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 2000000
+      }
+     }
+    ]
+   ],
+   "id": "A10.P1.I2",
+   "model_won": [
+    2000000
+   ],
+   "rule_won": [
+    2000000
+   ],
+   "src": "L010600.A10.I2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "요건1",
+   "owner": "A4.N1",
+   "src": "L010600.A4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "요건2",
+   "owner": "A4.N1",
+   "src": "L010600.A4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "요건3",
+   "owner": "A4.N1",
+   "src": "L010600.A4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "4에이치단체",
+   "owner": "A5.N1",
+   "reason": "digits not understood: '4'",
+   "src": "L010600.A5.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "4에이치단체",
+   "owner": "A5.N2",
+   "reason": "digits not understood: '4'",
+   "src": "L010600.A5.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "4에이치활동단체",
+   "owner": "A5_2.N1",
+   "reason": "digits not understood: '4'",
+   "src": "L010600.A5_2.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "10년이내",
+   "owner": "A5_2.N2",
+   "src": "L010600.A5_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "10년이내",
+   "owner": "A5_2.N3",
+   "src": "L010600.A5_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "4에이치활동단체",
+   "owner": "A5_3.N1",
+   "reason": "digits not understood: '4'",
+   "src": "L010600.A5_3.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "회계연도종료후3개월이내",
+   "owner": "A7.N1",
+   "src": "L010600.A7",
+   "status": "typed",
+   "stem": "회계연도종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

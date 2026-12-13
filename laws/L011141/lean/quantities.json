@@ -1,0 +1,141 @@
+{
+ "counts": {
+  "ref_unresolved": 2,
+  "typed": 6,
+  "typed_denotes": 1,
+  "typed_generic": 4,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30년이내",
+   "owner": "A8.N2",
+   "src": "L011141.A8.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 30
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호해당",
+   "owner": "A11.N3",
+   "src": "L011141.A11.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011141.A11.P2.I1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3개월이내",
+   "owner": "A16.N1",
+   "src": "L011141.A16",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "민법제704조배제",
+   "owner": "A21.N1",
+   "ref": {
+    "art": 704,
+    "law_unresolved": true
+   },
+   "src": "L011141.A21",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "민법제712조배제",
+   "owner": "A21.N1",
+   "ref": {
+    "art": 712,
+    "law_unresolved": true
+   },
+   "src": "L011141.A21",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제14조제3항위반",
+   "owner": "A30.N1",
+   "src": "L011141.A30",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011141.A14.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제14조제5항위반",
+   "owner": "A30.N1",
+   "src": "L011141.A30",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011141.A14.P5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제15조위반",
+   "owner": "A30.N1",
+   "src": "L011141.A30",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011141.A15"
+    }
+   ]
+  }
+ ]
+}

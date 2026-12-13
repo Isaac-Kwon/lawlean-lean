@@ -1,16 +1,24 @@
 {
  "entries": [
   {
-   "ident": "T30il",
-   "term": "<<30일>>"
+   "ident": "QBalgeupseoryu",
+   "term": "<<□발급서류>>"
   },
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
+   "ident": "QBiyong",
+   "term": "<<□비용>>"
   },
   {
-   "ident": "T6gaewolchogwa",
-   "term": "<<6개월초과>>"
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QJeolcha",
+   "term": "<<□절차>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gagyeokgijun",
@@ -187,10 +195,6 @@
   {
    "ident": "Gosinaeyong",
    "term": "<<고시내용>>"
-  },
-  {
-   "ident": "Gowigongmuwon2nyeon",
-   "term": "<<고위공무원2년>>"
   },
   {
    "ident": "Goui",
@@ -533,8 +537,8 @@
    "term": "<<기간/2>>"
   },
   {
-   "ident": "Gigan60il",
-   "term": "<<기간60일>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigangyesanbeop",
@@ -605,8 +609,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan5iljeon",
-   "term": "<<기한5일전>>"
+   "ident": "GihanQJeon",
+   "term": "<<기한□전>>"
   },
   {
    "ident": "Gihoekyesancheojanggwan",
@@ -933,8 +937,8 @@
    "term": "<<벌금형과>>"
   },
   {
-   "ident": "Beolgeumhyeongseongohu2nyeonmigyeonggwa",
-   "term": "<<벌금형선고후2년미경과>>"
+   "ident": "BeolgeumhyeongseongohuQMigyeonggwa",
+   "term": "<<벌금형선고후□미경과>>"
   },
   {
    "ident": "Beolchikjeokyong",
@@ -943,10 +947,6 @@
   {
    "ident": "Beopryul",
    "term": "<<법률>>"
-  },
-  {
-   "ident": "Beopryulhakhaengjeonghakbugyosu5nyeon",
-   "term": "<<법률학행정학부교수5년>>"
   },
   {
    "ident": "Beopin",
@@ -1005,8 +1005,8 @@
    "term": "<<보상계약체결>>"
   },
   {
-   "ident": "Bosanggyeyakchegyeolhu1nyeongyeonggwa",
-   "term": "<<보상계약체결후1년경과>>"
+   "ident": "BosanggyeyakchegyeolhuQGyeonggwa",
+   "term": "<<보상계약체결후□경과>>"
   },
   {
    "ident": "Bosanggyehoek",
@@ -1021,12 +1021,8 @@
    "term": "<<보상계획공고/1>>"
   },
   {
-   "ident": "BosanggyehoekgonggoJe2hang",
-   "term": "<<보상계획공고_제2항>>"
-  },
-  {
-   "ident": "BosanggyehoekgonggoJe2hang1",
-   "term": "<<보상계획공고_제2항/1>>"
+   "ident": "BosanggyehoekgonggoQ",
+   "term": "<<보상계획공고_□>>"
   },
   {
    "ident": "Bosanggyehoekgonggotongjiyeolram",
@@ -1421,8 +1417,8 @@
    "term": "<<사용기간>>"
   },
   {
-   "ident": "Sayonggigan3nyeonisang",
-   "term": "<<사용기간3년이상>>"
+   "ident": "SayonggiganQ",
+   "term": "<<사용기간□>>"
   },
   {
    "ident": "Sayonggiganjongryo",
@@ -1851,10 +1847,6 @@
   {
    "ident": "Yeoreogaetojideung",
    "term": "<<여러개토지등>>"
-  },
-  {
-   "ident": "Yeon2hoeinae",
-   "term": "<<연2회이내>>"
   },
   {
    "ident": "Yeonimganeung",
@@ -2585,46 +2577,6 @@
    "term": "<<정지>>"
   },
   {
-   "ident": "Je1hang",
-   "term": "<<제1항>>"
-  },
-  {
-   "ident": "Je1hangdanseochwideuk",
-   "term": "<<제1항단서취득>>"
-  },
-  {
-   "ident": "Je1hangbalgeupseoryu",
-   "term": "<<제1항발급서류>>"
-  },
-  {
-   "ident": "Je26jojeolcha",
-   "term": "<<제26조절차>>"
-  },
-  {
-   "ident": "Je40jo2hangsayu",
-   "term": "<<제40조2항사유>>"
-  },
-  {
-   "ident": "Je44joje2hangbiyong",
-   "term": "<<제44조제2항비용>>"
-  },
-  {
-   "ident": "Je4johaedang",
-   "term": "<<제4조해당>>"
-  },
-  {
-   "ident": "Je73joje2hangjeokyong",
-   "term": "<<제73조제2항적용>>"
-  },
-  {
-   "ident": "Je73joje3hangjeokyong",
-   "term": "<<제73조제3항적용>>"
-  },
-  {
-   "ident": "Je73joje3hangchwideuk",
-   "term": "<<제73조제3항취득>>"
-  },
-  {
    "ident": "Je93jo1hangjoe",
    "term": "<<제93조1항죄>>"
   },
@@ -2883,10 +2835,6 @@
   {
    "ident": "Jiphaengyuye",
    "term": "<<집행유예>>"
-  },
-  {
-   "ident": "Jiphaengjongryohu2nyeongyeonggwa",
-   "term": "<<집행종료후2년경과>>"
   },
   {
    "ident": "Jingsu",
@@ -3203,10 +3151,6 @@
   {
    "ident": "Pangyeol",
    "term": "<<판결>>"
-  },
-  {
-   "ident": "Pansageomsabyeonhosa15nyeon",
-   "term": "<<판사검사변호사15년>>"
   },
   {
    "ident": "Pyeonggauiroe",

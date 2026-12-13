@@ -53,6 +53,8 @@ opaque «확인서발급/1» : World → Entity → Prop
 opaque «회계연도» : World → Entity → Entity → Prop
 opaque «회수완료» : World → Entity → Prop
 
+opaque «시효기간□» : Quantity.Value → World → Entity → Prop
+
 opaque «임금미지급퇴직» : World → Entity → Entity → Prop
 
 opaque «생활안정» : World → Entity → Prop
@@ -528,8 +530,6 @@ opaque «반환받을권리» : World → Entity → Entity → Prop
 opaque «행사» : World → Entity → Entity → Prop
 
 opaque «소멸» : World → Entity → Prop
-
-opaque «시효기간3년» : World → Entity → Prop
 
 opaque «민법적용» : World → Entity → Entity → Prop
 
@@ -1379,7 +1379,7 @@ def A26.N1 : NormB (Entity) :=
     --| 조건: 권리 (x 는 권리 (법이 인정하는 이익을 누릴 힘)), 반환받을권리 (x 가 y 를 반환받을 권리를 가진다 (y 는 대지급금 또는 부담금)), 대지급금 (x 는 이 법에 따라 고용노동부장관이 사업주 대신 지급하는 대지급금)
     cond := fun w r => ((«권리» w r) ∧ (∃ auto9 : Entity, ((«대지급금» w auto9) ∧ («반환받을권리» w r auto9))))
     --| 행위: 시효기간3년 (x 는 3년 기간 (시효 기간)), 소멸 (권리 x 가 소멸한다 (시효로)), 행사 (x 가 권리 y 를 행사한다)
-    act := fun w r => (∀ e : Entity, ((«시효기간3년» w e) → ((«소멸» w r) ↔ ¬ («행사» w e r)))) }
+    act := fun w r => (∀ e : Entity, ((«시효기간□» (.period { years := 3 }) w e) → ((«소멸» w r) ↔ ¬ («행사» w e r)))) }
 
 --| 임금채권보장법 · L000128.A26.P2 · 규범 N2 (declaration)
 --| 제2항 본문은 이 법에 규정 없는 사항에 민법 적용. cond 는 '이 법에 규정된 것 외에는' 을 나타내기 위한 자리 표시이며 정확한 식은 아님
@@ -1439,7 +1439,8 @@ def A28.P1.I1 : SanctionB :=
     --| 부과 요건: 부정수단취득 (행위자 x 가 거짓이나 부정한 방법으로 대지급금 또는 융자 c 를 받은 사건 e), 대지급금또는융자 (x 는 제7조·제7조의2에 따른 대지급금 또는 제7조의3에 따른 융자)
     trigger := fun w x => (∃ e c : Entity, ((«부정수단취득/3» w e x c) ∧ («대지급금또는융자» w c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 임금채권보장법 · L000128.A28.P1.I2 · 형벌 (필수, 법원)
 def A28.P1.I2 : SanctionB :=
@@ -1449,7 +1450,8 @@ def A28.P1.I2 : SanctionB :=
     --| 부과 요건: 부정수단취득유도 (x 가 다른 사람 y 로 하여금 거짓이나 부정한 방법으로 대지급금 또는 융자 c 를 받게 한 사건 e), 대지급금또는융자 (x 는 제7조·제7조의2에 따른 대지급금 또는 제7조의3에 따른 융자)
     trigger := fun w x => (∃ e c y : Entity, ((«부정수단취득유도/4» w e x y c) ∧ («대지급금또는융자» w c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 임금채권보장법 · L000128.A28.P2.I1 · 형벌 (필수, 법원)
 def A28.P2.I1 : SanctionB :=
@@ -1459,7 +1461,8 @@ def A28.P2.I1 : SanctionB :=
     --| 부과 요건: 부당수령서류제출 (x 가 부당하게 대지급금 또는 융자 c 를 받기 위하여 거짓 보고·증명·서류 i 를 제출한 사건 e), 대지급금또는융자 (x 는 제7조·제7조의2에 따른 대지급금 또는 제7조의3에 따른 융자)
     trigger := fun w x => (∃ e c i : Entity, ((«부당수령서류제출/4» w e x c i) ∧ («대지급금또는융자» w c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 임금채권보장법 · L000128.A28.P2.I2 · 형벌 (필수, 법원)
 def A28.P2.I2 : SanctionB :=
@@ -1469,7 +1472,8 @@ def A28.P2.I2 : SanctionB :=
     --| 부과 요건: 부당수령서류제출유도 (x 가 다른 사람 y 로 하여금 부당하게 대지급금 또는 융자 c 를 받게 하기 위하여 거짓 보고·증명·서류 i 를 제출한 사건 e), 대지급금또는융자 (x 는 제7조·제7조의2에 따른 대지급금 또는 제7조의3에 따른 융자)
     trigger := fun w x => (∃ e c y i : Entity, ((«부당수령서류제출유도/5» w e x y c i) ∧ («대지급금또는융자» w c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 임금채권보장법 · L000128 · 과태료 (필수, 고용노동부장관)
 def A30.P1 : SanctionB :=

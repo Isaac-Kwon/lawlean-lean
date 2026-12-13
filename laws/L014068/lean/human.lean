@@ -30,8 +30,6 @@ opaque «위탁/2» : World → Entity → Entity → Prop
 opaque «이법» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «전담기관» : World → Entity → Prop
-opaque «제2항사항» : World → Entity → Prop
-opaque «제3항사항» : World → Entity → Prop
 opaque «줄임» : World → Entity → Prop
 opaque «지원» : World → Entity → Prop
 opaque «지원시책마련/3» : World → Entity → Entity → Entity → Prop
@@ -47,6 +45,8 @@ opaque «투자방향설정» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «활동» : World → Entity → Prop
+
+opaque «□사항» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -641,7 +641,7 @@ def A8.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 과기정통부장관 (x 는 과학기술정보통신부장관), 중앙행정기관장 (x 는 관계 중앙행정기관의 장), 지방자치단체장 (x 는 지방자치단체의 장)
     subject := fun w (x, e, s) => ((«과기정통부장관» w x) ∨ («중앙행정기관장» w x) ∨ («지방자치단체장» w x))
     --| 조건: 추진 (e 는 개체 x 의 기술개발사업 추진 행위), 기술개발사업 (x 는 기후변화대응 기술개발사업), 사항 (x 는 제2항 및 제3항에 따른 사항)
-    cond := fun w (x, e, s) => ((«추진» w e x) ∧ («기술개발사업» w e) ∧ (∃ s : Entity, ((«사항» w s) ∧ ((«제2항사항» w s) ∨ («제3항사항» w s)))))
+    cond := fun w (x, e, s) => ((«추진» w e x) ∧ («기술개발사업» w e) ∧ (∃ s : Entity, ((«사항» w s) ∧ ((«□사항» (.ref "L014068.A8.P2") w s) ∨ («□사항» (.ref "L014068.A8.P3") w s)))))
     --| 행위: 반영 (e 는 개체 x 의 반영 행위), 적극 (적극), 핵심기술도출 (x 는 소관 분야 개발대상 핵심기술의 도출 등)
     act := fun w (x, e, s) => (∃ e2 : Entity, ((«반영/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 s ∧ (OT.evaluative "적극" "L014068.A8.P4" w e2) ∧ (∃ h : Entity, ((«핵심기술도출» w h) ∧ Sym.«대상» w e2 h)))) }
 

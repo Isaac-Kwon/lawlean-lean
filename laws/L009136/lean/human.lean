@@ -70,6 +70,9 @@ opaque «해제/2» : World → Entity → Entity → Prop
 opaque «해제절차적용» : World → Entity → Entity → Prop
 opaque «행위제한적용배제/1» : World → Entity → Prop
 
+opaque «□사항포함» : Quantity.Value → World → Entity → Prop
+opaque «□행위제한위반» : Quantity.Value → World → Entity → Prop
+
 opaque «한강수계상수원관리» : World → Entity → Prop
 
 opaque «상류지역수질개선» : World → Entity → Prop
@@ -619,8 +622,6 @@ opaque «인허가등» : World → Entity → Prop
 
 opaque «의제인허가» : World → Entity → Entity → Prop
 
-opaque «제1항사항포함» : World → Entity → Prop
-
 opaque «관계행정기관장» : World → Entity → Prop
 
 opaque «준용됨» : World → Entity → Prop
@@ -971,8 +972,6 @@ opaque «허가없이설치» : World → Entity → Entity → Prop
 
 opaque «명령위반» : World → Entity → Prop
 
-opaque «제6조행위제한위반» : World → Entity → Prop
-
 opaque «개선명령미이행» : World → Entity → Prop
 
 --| 한강수계 상수원수질개선 및 주민지원 등에 관한 법률 · L009136.A3.P1 · 정의 «수계바깥지역»
@@ -1093,7 +1092,7 @@ def A4_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 수변구역 (x 는 수변구역), 수변구역지정 (x 는 기후에너지환경부장관이 제4조제1항에 따라 지정·고시한 지역)
     cond := fun w (x, e, y) => ((«수변구역» w y) ∧ («수변구역지정» w y))
     --| 행위: 관리기본계획수립 (사건 e 에서 행위자가 개체 y 를 5년마다 수립·시행한다), 5년마다 (5년마다), 한강수계관리위원회심의 (사건 e 는 개체 y 에 대한 한강수계관리위원회의 심의 과정이다)
-    act := fun w (x, e, y) => (∃ e : Entity, ((«관리기본계획수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Sym.timely "5년마다" "L009136.A4_2.P1" w e y) ∧ («한강수계관리위원회심의» w e y))) }
+    act := fun w (x, e, y) => (∃ e : Entity, ((«관리기본계획수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Quantity.span .le ({ years := 5 }) w e y) ∧ («한강수계관리위원회심의» w e y))) }
 
 --| 한강수계 상수원수질개선 및 주민지원 등에 관한 법률 · L009136.A4_3.P1 · 규범 N1 (obligation)
 --| 다항 열거(I1~I4) 중 I4 는 대통령령 위임이므로 act 에서 기술 생략; 포함 사항 완전성은 I4 위임에 따른다
@@ -1848,7 +1847,7 @@ def A15.N2 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관이다)
     subject := fun w (x, y) => («기후에너지환경부장관» w x)
     --| 조건: 수질개선사업계획 (x 는 수질개선사업계획 (정의어)), 제1항사항포함 (x 는 계획에 제1항 각 호의 사항이 포함된 것)
-    cond := fun w (x, y) => (∃ p : Entity, ((«수질개선사업계획» w p) ∧ («제1항사항포함» w p)))
+    cond := fun w (x, y) => (∃ p : Entity, ((«수질개선사업계획» w p) ∧ («□사항포함» (.ref "L009136.A15.P1") w p)))
     --| 행위: 협의 (사건 e 로 대상 c 와 협의한다)
     act := fun w (x, y) => (∃ p : Entity, (∃ e : Entity, ((«협의» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e p))) }
 
@@ -2395,7 +2394,8 @@ def A30.P1.I1 : SanctionB :=
     --| 부과 요건: 행위제한위반 (x 는 제5조제1항의 행위제한을 위반한 자)
     trigger := fun w x => («행위제한위반» w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 한강수계 상수원수질개선 및 주민지원 등에 관한 법률 · L009136.A30.P1.I2 · 형벌 (필수, 법원)
 def A30.P1.I2 : SanctionB :=
@@ -2405,7 +2405,8 @@ def A30.P1.I2 : SanctionB :=
     --| 부과 요건: 허가없이설치 (x 는 제5조제2항의 허가를 받지 아니하고 시설 i 를 설치한 자)
     trigger := fun w x => (∃ i : Entity, («허가없이설치» w x i))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 한강수계 상수원수질개선 및 주민지원 등에 관한 법률 · L009136.A30.P1.I3 · 형벌 (필수, 법원)
 def A30.P1.I3 : SanctionB :=
@@ -2415,17 +2416,19 @@ def A30.P1.I3 : SanctionB :=
     --| 부과 요건: 명령위반 (x 는 제8조의4제8항에 따른 조업정지명령 또는 폐쇄명령을 위반한 자)
     trigger := fun w x => («명령위반» w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 한강수계 상수원수질개선 및 주민지원 등에 관한 법률 · L009136.A30.P2 · 형벌 (필수, 법원)
 def A30.P2 : SanctionB :=
   { src := "L009136.A30.P2", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 제6조행위제한위반 (x 는 제6조에 따른 행위제한을 위반한 자)
-    subject := fun w x => (∃ b : Entity, («제6조행위제한위반» w x))
+    subject := fun w x => (∃ b : Entity, («□행위제한위반» (.ref "L009136.A6") w x))
     --| 부과 요건: 제6조행위제한위반 (x 는 제6조에 따른 행위제한을 위반한 자)
-    trigger := fun w x => («제6조행위제한위반» w x)
+    trigger := fun w x => («□행위제한위반» (.ref "L009136.A6") w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한강수계 상수원수질개선 및 주민지원 등에 관한 법률 · L009136.A30.P3 · 형벌 (필수, 법원)
 def A30.P3 : SanctionB :=
@@ -2435,7 +2438,8 @@ def A30.P3 : SanctionB :=
     --| 부과 요건: 개선명령미이행 (x 는 제15조의3제3항에 따른 시설의 개선명령 등을 이행하지 아니한 자)
     trigger := fun w x => («개선명령미이행» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 한강수계 상수원수질개선 및 주민지원 등에 관한 법률 · L009136.A15.P1 · 간주 «허가를 받은 것»
 def A15.P1 : Deeming :=

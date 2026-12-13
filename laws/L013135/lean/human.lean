@@ -20,6 +20,9 @@ opaque «지원사용/1» : World → Entity → Prop
 opaque «징수/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «정부광고에관한사항» : World → Entity → Prop
 
 opaque «효율성공익성향상» : World → Entity → Prop
@@ -225,8 +228,6 @@ opaque «사유» : World → Entity → Prop
 opaque «처분의사» : World → Entity → Entity → Prop
 
 opaque «시정조치요구» : World → Entity → Entity → Prop
-
-opaque «제5조위반» : World → Entity → Prop
 
 opaque «시정조치» : World → Entity → Prop
 
@@ -526,7 +527,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (y 는 문화체육관광부장관이다)
     subject := fun w (x, y, e) => («문화체육관광부장관» w x)
     --| 조건: 정부기관등장 (x 는 정부기관등의 장이다), 제5조위반 (x 는 광고 관련 제5조를 위반한 정부기관등의 장)
-    cond := fun w (x, y, e) => ((«정부기관등장» w y) ∧ («제5조위반» w y))
+    cond := fun w (x, y, e) => ((«정부기관등장» w y) ∧ («□위반» (.ref "L013135.A5") w y))
     --| 행위: 시정조치요구 (사건 e 로 개체 c 에 대해 시정조치를 요구함), 시정조치 (x 는 시정조치)
     act := fun w (x, y, e) => (∃ e c : Entity, ((«시정조치요구» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («시정조치» w c))) }
 
@@ -551,7 +552,7 @@ def A14.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 문화체육관광부장관 (y 는 문화체육관광부장관이다)
     cond := fun w (x, e, a) => (∃ b : Entity, ((«문화체육관광부장관» w b) ∧ Sym.«행위자» w a x))
     --| 행위: 보고 (c 는 사건 e 로 국회에 보고되는 내용), 국회 (x 는 국회), 정부광고집행내용 (c 는 정부광고에 대한 집행내용), 위반현황 (c 는 제5조를 위반한 정부기관등의 현황), 시정조치현황 (c 는 제13조에 따른 시정조치 요구 현황과 그 결과), 다음연도5월31일까지 (사건 a 로부터 사건 e 까지 기한 내)
-    act := fun w (x, e, a) => (∃ c : Entity, ((«보고» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto1 : Entity, ((«국회» w auto1) ∧ Sym.«상대방» w e auto1)) ∧ Sym.«내용» w e c ∧ ((«정부광고집행내용» w c) ∨ («위반현황» w c) ∨ («시정조치현황» w c)) ∧ (Sym.timely "다음 연도 5월 31일까지" "L013135.A14" w a e))) }
+    act := fun w (x, e, a) => (∃ c : Entity, ((«보고» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto1 : Entity, ((«국회» w auto1) ∧ Sym.«상대방» w e auto1)) ∧ Sym.«내용» w e c ∧ ((«정부광고집행내용» w c) ∨ («위반현황» w c) ∨ («시정조치현황» w c)) ∧ («다음연도□» (.bound .le (.dayOfYear 5 31)) w a e))) }
 
 --| 정부기관 및 공공법인 등의 광고시행에 관한 법률 · L013135.A15 · 간주 «공무원»
 def A15 : Deeming :=

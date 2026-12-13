@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ext",
+   "name": "근로기준법제76조의3준용",
+   "owner": "A3_4.N6",
+   "src": "L011363.A3_4.P5",
+   "status": "typed",
+   "stem": "□준용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001872.A76_3"
+    }
+   ]
+  }
+ ]
+}

@@ -40,6 +40,8 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «확정시/1» : World → Entity → Prop
 
+opaque «□지원» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «도모» : World → Entity → Entity → Prop
@@ -339,8 +341,6 @@ opaque «형» : World → Entity → Prop
 opaque «지원가능» : World → Entity → Entity → Prop
 
 opaque «우선추진대상» : World → Entity → Entity → Prop
-
-opaque «제1항지원» : World → Entity → Entity → Prop
 
 opaque «연구개발결과» : World → Entity → Prop
 
@@ -1143,7 +1143,7 @@ def A18.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, y, e) => («정부» w x)
     --| 조건: 우선추진대상 (y 가 초고성능컴퓨팅 관련 기술집약형 중소기업 또는 신기술 창업 기업임), 제1항지원 (사건 e 가 제1항에 따른 지원임)
-    cond := fun w (x, y, e) => ((«우선추진대상/1» w y) ∧ («제1항지원» w e y))
+    cond := fun w (x, y, e) => ((«우선추진대상/1» w y) ∧ («□지원» (.ref "L011407.A18.P1") w e y))
     --| 행위: -
     act := fun w (x, y, e) => («우선추진» w x e) }
 

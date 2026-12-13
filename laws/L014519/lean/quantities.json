@@ -1,0 +1,128 @@
+{
+ "counts": {
+  "typed": 7,
+  "typed_denotes": 2,
+  "typed_generic": 3,
+  "typed_span": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "10년주기",
+   "owner": "A7.N1",
+   "src": "L014519.A7.P1",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "5년주기",
+   "owner": "A7.N6",
+   "src": "L014519.A7.P3",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항사항",
+   "owner": "A11.N2",
+   "src": "L014519.A11.P2",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014519.A11.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항",
+   "owner": "A12.N5",
+   "src": "L014519.A12.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014519.A12.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "14일이상",
+   "owner": "A15.N8",
+   "src": "L014519.A15.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제14조자",
+   "owner": "A16.N2",
+   "src": "L014519.A16.P2",
+   "status": "typed",
+   "stem": "□자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014519.A14"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항특례운영참여",
+   "owner": "A31.N3",
+   "src": "L014519.A31.P3",
+   "status": "typed",
+   "stem": "□특례운영참여",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014519.A31.P1"
+    }
+   ]
+  }
+ ]
+}

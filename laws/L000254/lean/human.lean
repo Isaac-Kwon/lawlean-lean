@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000254
 open Lawlean Lawlean.Sym
 
-opaque «3년경과» : World → Entity → Prop
 opaque «가입/1» : World → Entity → Prop
 opaque «갱신등록/1» : World → Entity → Prop
 opaque «거짓신고» : World → Entity → Prop
@@ -59,7 +58,6 @@ opaque «응시자» : World → Entity → Prop
 opaque «자격등록/1» : World → Entity → Prop
 opaque «자격시험합격/1» : World → Entity → Prop
 opaque «자격취소처분/2» : World → Entity → Entity → Prop
-opaque «제1항공제규정» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제정/1» : World → Entity → Prop
 opaque «조합원자격/1» : World → Entity → Prop
@@ -74,6 +72,13 @@ opaque «징계요청/1» : World → Entity → Prop
 opaque «포함/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «효력상실처분/2» : World → Entity → Entity → Prop
+
+opaque «□경과» : Quantity.Value → World → Entity → Prop
+opaque «□공제규정» : Quantity.Value → World → Entity → Prop
+opaque «□단서해당» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당자» : Quantity.Value → World → Entity → Prop
+opaque «등록취소후□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -173,8 +178,6 @@ opaque «집행유예기간중» : World → Entity → Entity → Prop
 
 opaque «자격취소» : World → Entity → Entity → Prop
 
-opaque «제1호해당취소» : World → Entity → Prop
-
 opaque «기간경과» : World → Entity → Entity → Prop
 
 opaque «명의사용» : World → Entity → Entity → Prop
@@ -190,8 +193,6 @@ opaque «반납» : World → Entity → Entity → Entity → Prop
 opaque «거짓부정취득» : World → Entity → Entity → Prop
 
 opaque «결격해당» : World → Entity → Entity → Prop
-
-opaque «제10조위반» : World → Entity → Entity → Prop
 
 opaque «효력상실후계속업» : World → Entity → Entity → Prop
 
@@ -260,8 +261,6 @@ opaque «건축사업무지식기술» : World → Entity → Prop
 opaque «검증목적» : World → Entity → Entity → Prop
 
 opaque «연간시행횟수하한» : World → Entity → Entity → Prop
-
-opaque «제13조단서해당» : World → Entity → Prop
 
 opaque «시험과목일부» : World → Entity → Prop
 
@@ -346,8 +345,6 @@ opaque «건축사업무수행자» : World → Entity → Prop
 opaque «자격등록신청» : World → Entity → Prop
 
 opaque «등록거부사유» : World → Entity → Entity → Prop
-
-opaque «자격취소후2년미경과» : World → Entity → Entity → Prop
 
 opaque «실무교육미이수» : World → Entity → Prop
 
@@ -443,8 +440,6 @@ opaque «공공기관» : World → Entity → Prop
 
 opaque «국토교통부장관» : World → Entity → Prop
 
-opaque «제1항해당자» : World → Entity → Prop
-
 opaque «손해» : World → Entity → Prop
 
 opaque «손해배상» : World → Entity → Entity → Prop
@@ -466,8 +461,6 @@ opaque «손해배상책임» : World → Entity → Entity → Prop
 opaque «손해배상보장보험가입» : World → Entity → Entity → Prop
 
 opaque «용역비용계상» : World → Entity → Entity → Prop
-
-opaque «제19조의3해당자» : World → Entity → Prop
 
 opaque «가입기준위임» : World → Entity → Prop
 def «가입기준위임».delegated : Delegated Unit :=
@@ -586,8 +579,6 @@ opaque «갱신등록» : World → Entity → Entity → Prop
 opaque «자격등록» : World → Entity → Entity → Prop
 
 opaque «효력상실» : World → Entity → Prop
-
-opaque «등록취소후3년경과» : World → Entity → Prop
 
 opaque «자격취득후미등록» : World → Entity → Prop
 
@@ -722,8 +713,6 @@ opaque «업무상황조사» : World → Entity → Entity → Prop
 opaque «서류검사» : World → Entity → Entity → Prop
 
 opaque «위탁업무» : World → Entity → Entity → Prop
-
-opaque «준용_제30조2항» : World → Entity → Prop
 
 opaque «정관» : World → Entity → Entity → Prop
 
@@ -1110,7 +1099,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, i, e) => («국토교통부장관» w x)
     --| 조건: 건축사 (x 는 국토교통부장관이 시행하는 자격시험에 합격하여 건축물의 설계와 공사감리 등 업무를 수행하는 사람), 거짓부정취득 (x 가 거짓이나 그 밖의 부정한 방법으로 자격을 취득한 사실이 드러남), 결격해당 (x 가 제9조제1호부터 제3호까지의 결격사유 중 하나에 해당하게 됨), 제10조위반 (x 가 제10조제1항을 위반함), 효력상실후계속업 (x 가 효력상실처분을 받고도 계속하여 건축사업을 함), 세차례효력상실처분 (x 가 책임 사유로 효력상실처분을 세 차례 받음), 중대과실설계감리위반 (x 가 고의 또는 중대한 과실로 건축법 제23조·제25조를 위반하여 설계·공사감리를 함 (사람 사상 결과 포함))
-    cond := fun w (x, i, e) => ((«건축사» w i) ∧ ((«거짓부정취득» w e i) ∨ («결격해당» w e i) ∨ («제10조위반» w e i) ∨ («효력상실후계속업» w e i) ∨ («세차례효력상실처분» w e i) ∨ («중대과실설계감리위반» w e i)))
+    cond := fun w (x, i, e) => ((«건축사» w i) ∧ ((«거짓부정취득» w e i) ∨ («결격해당» w e i) ∨ («□위반» (.ref "L000254.A10") w e i) ∨ («효력상실후계속업» w e i) ∨ («세차례효력상실처분» w e i) ∨ («중대과실설계감리위반» w e i)))
     --| 행위: 자격취소 (x 의 건축사 자격이 사유 c 로 취소처분을 받음(제1호 해당 취소 제외))
     act := fun w (x, i, e) => (∃ c : Entity, ((«자격취소» w c x) ∧ Sym.«대상» w c i)) }
 
@@ -1124,7 +1113,7 @@ def A11.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 자격취소처분 (x 는 제11조에 따른 건축사 자격의 취소 처분), 자격증 (x 는 건축사 자격증)
     cond := fun w (x, i, a, e) => ((«자격취소처분/2» w a x) ∧ («자격증» w i) ∧ («보유» w x i))
     --| 행위: 반납 (사건 e: 자격증 b 를 상대 y 에게 반납함), 국토교통부장관 (x 는 국토교통부장관), 15일내 (사건 a(취소)부터 사건 e(반납)까지 15일 이내)
-    act := fun w (x, i, a, e) => (∃ e2 : Entity, ((«반납/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto3 : Entity, ((«국토교통부장관» w auto3) ∧ Sym.«상대방» w e2 auto3)) ∧ Sym.«대상» w e2 i ∧ (Sym.timely "취소된 날부터 15일 내" "L000254.A11.P3" w a e2))) }
+    act := fun w (x, i, a, e) => (∃ e2 : Entity, ((«반납/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto3 : Entity, ((«국토교통부장관» w auto3) ∧ Sym.«상대방» w e2 auto3)) ∧ Sym.«대상» w e2 i ∧ (Quantity.span .le ({ days := 15 }) w a e2))) }
 
 --| 건축사법 · L000254.A12.P1 · 규범 N1 (prohibition)
 def A12.N1 : NormB (Entity × Entity) :=
@@ -1273,7 +1262,7 @@ def A14.N3 : NormB (Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, i) => («국토교통부장관» w x)
     --| 조건: 제13조단서해당 (x 는 제13조제1항 단서에 해당하는 사람), 시험과목일부 (x 는 건축사 자격시험과목의 일부)
-    cond := fun w (x, i) => ((«제13조단서해당» w i) ∧ («시험과목일부» w i))
+    cond := fun w (x, i) => ((«□단서해당» (.ref "L000254.A13") w i) ∧ («시험과목일부» w i))
     --| 행위: 면제 (x 는 채무의 면제), 대통령령정함
     act := fun w (x, i) => (∃ e : Entity, ((«면제» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («대통령령정함» w e))) }
 
@@ -1454,7 +1443,7 @@ def A18_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 신청 (x 는 법원에 대한 신청), 자격등록 (e 는 사건 x 가 하는 자격등록)
     act := fun w (y, a, e) => ¬ (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto10 : Entity, ((«자격등록/1» w auto10) ∧ Sym.«대상» w e auto10))))
     --| 면제: 2년경과 (사건 a 로부터 2년 이내)
-    exempt := fun w (y, a, e) => (Sym.timely "취소된 날부터 2년이 지날 때까지" "L000254.A18_3.P3" w a e) }
+    exempt := fun w (y, a, e) => (Quantity.span .ge ({ years := 2 }) w a e) }
 
 --| 건축사법 · L000254.A19.P1 · 규범 N1 (power)
 --| 건축물의 설계와 공사감리에 관한 업무
@@ -1617,7 +1606,7 @@ def A19_3.N2 : NormB (Entity × Entity) :=
   { src := "L000254.A19_3.P2"
     kind := .permission
     --| 주체: 제1항해당자 (x 는 제1항 각 호에 해당하지 아니하는 자)
-    subject := fun w (x, c) => («제1항해당자» w x)
+    subject := fun w (x, c) => («□해당자» (.ref "L000254.A19_3.P1") w x)
     --| 조건: 대가기준 (c 는 제3항에 따라 고시된 건축사 업무범위 및 그 대가 기준), 목적 (x 가 달성하려는 건전한 육성·품질보장·안전확보 목적 c)
     cond := fun w (x, c) => ((«대가기준» w c) ∧ («목적» w x c))
     --| 행위: 준용 (e 는 대가기준 c 를 적용 가능한 범위에서 준용하는 행위)
@@ -1677,9 +1666,9 @@ def A20.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L000254.A20.P3"
     kind := .obligation
     --| 주체: 제19조의3해당자 (x 는 제19조의3제1항 각 호 어느 하나에 해당하는 자)
-    subject := fun w (x, y, k) => («제19조의3해당자» w x)
+    subject := fun w (x, y, k) => («□해당자» (.ref "L000254.A19_3") w x)
     --| 조건: 제19조의3해당자 (x 는 제19조의3제1항 각 호 어느 하나에 해당하는 자), 손해배상보장보험가입 (x 가 손해배상책임 y 를 보장하기 위해 보험·공제에 가입함)
-    cond := fun w (x, y, k) => ((«제19조의3해당자» w x) ∧ («손해배상보장보험가입» w y k))
+    cond := fun w (x, y, k) => ((«□해당자» (.ref "L000254.A19_3") w x) ∧ («손해배상보장보험가입» w y k))
     --| 행위: 용역비용계상 (x 가 보험·공제 가입 비용을 용역비용에 계상함)
     act := fun w (x, y, k) => («용역비용계상» w x k) }
 
@@ -1832,7 +1821,7 @@ def A30_2.N2 : NormB (Entity × Entity) :=
   { src := "L000254.A30_2.P2"
     kind := .obligation
     --| 주체: 건축사 (x 는 국토교통부장관이 시행하는 자격시험에 합격하여 건축물의 설계와 공사감리 등 업무를 수행하는 사람), 효력상실 (x 는 갱신등록 미이행으로 자격등록의 효력이 상실된 건축사), 등록취소후3년경과 (x 는 제18조의3에 따라 자격등록이 취소된 후 3년이 지난 건축사), 자격취득후미등록 (x 는 제18조제1항에 따라 자격을 취득한 후 3년 이내에 등록하지 아니한 자)
-    subject := fun w (x, e) => ((«건축사» w x) ∧ ((«효력상실» w x) ∨ («등록취소후3년경과» w x) ∨ («자격취득후미등록» w x)))
+    subject := fun w (x, e) => ((«건축사» w x) ∧ ((«효력상실» w x) ∨ («등록취소후□경과» (.period { years := 3 }) w x) ∨ («자격취득후미등록» w x)))
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 실무교육 (e 는 사건 c 로서 x 가 받는 실무교육 (국토교통부장관 실시)), 대통령령에따라
@@ -1872,11 +1861,11 @@ def A30_3.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, a, e) => True
     --| 조건: 위반사유발생 (x 의 위반사유가 시점 a 에 발생)
-    cond := fun w (x, a, e) => ((«위반사유발생» w x a) ∧ ¬ («3년경과» w a))
+    cond := fun w (x, a, e) => ((«위반사유발생» w x a) ∧ ¬ («□경과» (.period { years := 3 }) w a))
     --| 행위: 징계의결요구 (e 는 국토교통부장관이 징계의결을 요구하는 행위)
     act := fun w (x, a, e) => (∃ e : Entity, ((«징계의결요구» w e) ∧ Sym.«대상» w e x))
     --| 면제: 위반사유발생 (x 의 위반사유가 시점 a 에 발생)
-    exempt := fun w (x, a, e) => ((«위반사유발생» w x a) ∧ («3년경과» w a)) }
+    exempt := fun w (x, a, e) => ((«위반사유발생» w x a) ∧ («□경과» (.period { years := 3 }) w a)) }
 
 --| 건축사법 · L000254.A30_4.P1 · 규범 N1 (constitutive)
 def A30_4.N1 : NormB (Entity × Entity) :=
@@ -2180,7 +2169,7 @@ def A38_7.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공제규정 (x 는 공제규정)
     subject := fun w (c, x, k) => («공제규정» w c)
     --| 조건: 공제규정 (x 는 공제규정), 공제조합 (x 는 공제조합 (건축사공제조합))
-    cond := fun w (c, x, k) => ((«공제규정» w c) ∧ («공제조합» w x) ∧ («제1항공제규정» w c))
+    cond := fun w (c, x, k) => ((«공제규정» w c) ∧ («공제조합» w x) ∧ («□공제규정» (.ref "L000254.A38_7.P1") w c))
     --| 행위: 공제규정필수사항 (x 는 공제규정에 포함되어야 하는 사항 (공제사업 범위, 공제계약 내용, 공제료, 공제금, 책임준비금 등 운영 필요 사항)), 포함 (사건 e: 공제규정 c 에 사항 k 가 포함되는 것)
     act := fun w (c, x, k) => (∀ k : Entity, ((«공제규정필수사항» w k) → (∃ e : Entity, ((«포함/1» w e) ∧ Sym.«대상» w e c ∧ Sym.«내용» w e k)))) }
 

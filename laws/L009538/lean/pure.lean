@@ -40,6 +40,8 @@ opaque Chulja1 : World → Entity → Prop
 opaque Heogabateum : World → Entity → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 
+opaque QWiban : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Seolripdoem : World → Entity → Prop
@@ -436,8 +438,6 @@ opaque Jaedanbeopingyujeong : World → Entity → Prop
 
 opaque Yeoegyujeong : World → Entity → Prop
 
-opaque Je36jowiban : World → Entity → Prop
-
 opaque Wibanja : World → Entity → Prop
 
 opaque Gwataeryo : World → Entity → Prop
@@ -775,16 +775,18 @@ def A37.N1 : NormB (Entity × Entity) :=
 
 def A39.P1 : SanctionB :=
   { src := "L009538.A39", sort := "형벌", imposer := "법원", mandatory := true
-    subject := fun w x => (Je36jowiban w x)
+    subject := fun w x => (QWiban (.ref "L009538.A36") w x)
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A36.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A40.P1 : SanctionB :=
   { src := "L009538.A40.P1", sort := "과태료", imposer := "국토교통부장관", mandatory := true
     subject := fun w x => (Wibanja w x)
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A36_2.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L009538

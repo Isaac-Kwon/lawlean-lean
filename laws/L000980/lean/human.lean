@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000980
 open Lawlean Lawlean.Sym
 
-opaque «10년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «가중처벌» : World → Entity → Entity → Prop
 opaque «갖춤» : World → Entity → Entity → Prop
 opaque «갱신허가/1» : World → Entity → Prop
@@ -101,6 +99,8 @@ opaque «허가관청신고/1» : World → Entity → Prop
 opaque «허가받음/1» : World → Entity → Prop
 opaque «허가취소/1» : World → Entity → Prop
 opaque «휴대/1» : World → Entity → Prop
+
+opaque «제7호사유» : World → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -273,12 +273,6 @@ opaque «피성년후견인결격» : World → Entity → Prop
 opaque «파산복권미필» : World → Entity → Prop
 
 opaque «형실효미필» : World → Entity → Prop
-
-opaque «벌금형선고후3년내» : World → Entity → Prop
-
-opaque «허가취소임원3년내» : World → Entity → Prop
-
-opaque «허가취소임원5년내» : World → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
 
@@ -610,8 +604,6 @@ opaque «은밀작전» : World → Entity → Prop
 
 opaque «다중위해우려» : World → Entity → Entity → Prop
 
-opaque «14세미만» : World → Entity → Prop
-
 opaque «임산부» : World → Entity → Prop
 
 opaque «대항» : World → Entity → Entity → Prop
@@ -669,8 +661,6 @@ def «대통령령행정처분기준».delegated : Delegated Unit :=
   { src := "L000980.A19.P2", instrument := "대통령령", what := "행정처분의 기준" }
 
 opaque «처분범위한정» : World → Entity → Entity → Prop
-
-opaque «제7호사유» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
 
@@ -963,7 +953,7 @@ def A4_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, a) => («누구든지» w x)
     --| 조건: 허가취소 (허가 x 가 사건 e 로 취소되다 (제19조제1항제7호 사유)), 취소경과기간 (취소일 a 로부터 기간 y 가 지나다 (10년 또는 5년)), 동일명칭 (x 의 명칭이 개체 y 의 명칭과 같다)
-    cond := fun w (x, i, a) => ((«허가취소» w a i) ∧ (∃ auto4 : Entity, ((«10년» w auto4) ∧ («취소경과기간» w a auto4))) ∧ («동일명칭» w x i))
+    cond := fun w (x, i, a) => ((«허가취소» w a i) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 10 })) ∧ («취소경과기간» w a auto4))) ∧ («동일명칭» w x i))
     --| 행위: 허가받다 (x 가 허가 y 를 받다), 허가 (소속상사가 x 에게 경비구역 이탈을 허가한 사건 e)
     act := fun w (x, i, a) => (∃ e : Entity, (∃ auto5 : Entity, ((«허가/1» w auto5) ∧ («허가받다» w x auto5)))) }
 
@@ -974,7 +964,7 @@ def A4_2.N3 : NormB (Entity × Entity) :=
     --| 주체: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조))
     subject := fun w (x, a) => («법인» w x)
     --| 조건: 허가취소 (허가 x 가 사건 e 로 취소되다 (제19조제1항제7호 사유)), 취소경과기간 (취소일 a 로부터 기간 y 가 지나다 (10년 또는 5년)), 임원변경 (법인 명칭 또는 임원이 변경되다)
-    cond := fun w (x, a) => ((«허가취소» w a x) ∧ (∃ auto6 : Entity, ((«5년» w auto6) ∧ («취소경과기간» w a auto6))) ∧ («임원변경» w x))
+    cond := fun w (x, a) => ((«허가취소» w a x) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 5 })) ∧ («취소경과기간» w a auto6))) ∧ («임원변경» w x))
     --| 행위: 허가받다 (x 가 허가 y 를 받다), 허가 (소속상사가 x 에게 경비구역 이탈을 허가한 사건 e)
     act := fun w (x, a) => (∃ e : Entity, (∃ auto7 : Entity, ((«허가/1» w auto7) ∧ («허가받다» w x auto7)))) }
 
@@ -1759,7 +1749,7 @@ def A15.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 특수경비원 (x 는 특수경비원이다)
     subject := fun w (x, y, e) => («특수경비원» w x)
     --| 조건: 14세미만 (x 는 14세 미만의 자), 임산부 (x 는 임산부), 발사 (x 가 사건 e 로 권총·소총을 발사함)
-    cond := fun w (x, y, e) => (∃ y : Entity, (((«14세미만» w y) ∨ («임산부» w y)) ∧ («발사» w e x) ∧ Sym.«대상» w e y))
+    cond := fun w (x, y, e) => (∃ y : Entity, (((Quantity.ageIs .lt 14 w y) ∨ («임산부» w y)) ∧ («발사» w e x) ∧ Sym.«대상» w e y))
     --| 행위: -
     act := fun w (x, y, e) => False
     --| 면제: 대항 (상대방 y 가 총기 또는 폭발물을 가지고 대항함)

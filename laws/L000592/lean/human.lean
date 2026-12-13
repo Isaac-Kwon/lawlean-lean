@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000592
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
-opaque «3년이내소급» : World → Entity → Entity → Prop
 opaque «간단제출» : World → Entity → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «경정» : World → Entity → Prop
@@ -69,6 +66,11 @@ opaque «환급금심사/1» : World → Entity → Prop
 opaque «환급신청/1» : World → Entity → Prop
 opaque «환급액과다과소/1» : World → Entity → Prop
 opaque «환급전심사/1» : World → Entity → Prop
+
+opaque «□소급» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□용도제공» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -167,8 +169,6 @@ opaque «담보제공» : World → Entity → Entity → Prop
 opaque «관세청장» : World → Entity → Prop
 
 opaque «일괄납부세액» : World → Entity → Entity → Prop
-
-opaque «제23조위반» : World → Entity → Entity → Prop
 
 opaque «실형후경과» : World → Entity → Entity → Prop
 
@@ -346,8 +346,6 @@ opaque «수입한자» : World → Entity → Prop
 
 opaque «수출등목적외수입» : World → Entity → Prop
 
-opaque «제12조매입» : World → Entity → Prop
-
 opaque «대통령령정함» : World → Entity → Prop
 def «대통령령정함».delegated : Delegated Unit :=
   { src := "L000592.A11.P1", instrument := "대통령령", what := "평균세액증명서 발행 절차" }
@@ -367,8 +365,6 @@ opaque «내국신용장등거래» : World → Entity → Prop
 opaque «제조가공후거래» : World → Entity → Prop
 
 opaque «수입상태거래» : World → Entity → Prop
-
-opaque «제5조제3항적용» : World → Entity → Prop
 
 opaque «납부세액증명» : World → Entity → Entity → Prop
 
@@ -510,8 +506,6 @@ opaque «멸실» : World → Entity → Prop
 
 opaque «폐기승인» : World → Entity → Entity → Prop
 
-opaque «제4조제3호용도제공» : World → Entity → Prop
-
 opaque «외국물품간주» : World → Entity → Prop
 
 opaque «세율인하가능» : World → Entity → Entity → Prop
@@ -626,10 +620,6 @@ opaque «대통령령이율» : World → Entity → Prop
 def «대통령령이율».delegated : Delegated Unit :=
   { src := "L000592.A22.P2", instrument := "대통령령", what := "제21조제2항에 따른 이율" }
 
-opaque «제23조1항» : World → Entity → Prop
-
-opaque «제23조2항» : World → Entity → Prop
-
 opaque «병과» : World → Entity → Entity → Prop
 
 opaque «벌칙해당행위» : World → Entity → Prop
@@ -682,7 +672,7 @@ def «가산이자» : World → Entity → Entity → Prop :=
 
 --| 수출용 원재료에 대한 관세 등 환급에 관한 특례법 · L000592.A23_3 · 정의 «제23조죄»
 def «제23조죄» : World → Entity → Prop :=
-  fun w x => ((«제23조1항» w x) ∨ («제23조2항» w x))
+  fun w x => ((Quantity.denotes w x (.ref "L000592.A23.P1")) ∨ (Quantity.denotes w x (.ref "L000592.A23.P2")))
 
 --| 수출용 원재료에 대한 관세 등 환급에 관한 특례법 · L000592.A24 · 정의 «제23조해당자»
 def «제23조해당자» : World → Entity → Prop :=
@@ -824,7 +814,7 @@ def A6.N7 : NormB (Entity × Entity) :=
     --| 주체: 세관장 (x 는 세관장이다)
     subject := fun w (x, y) => («세관장» w x)
     --| 조건: 일괄납부업체 (x 는 관세등의 일괄납부업체), 제23조위반 (x 가 제23조 또는 관세법을 위반하여 징역형 실형을 선고받고 집행 종료 또는 면제된 상태 (y 시점))
-    cond := fun w (x, y) => ((«일괄납부업체» w y) ∧ (∃ z : Entity, («제23조위반» w y z)))
+    cond := fun w (x, y) => ((«일괄납부업체» w y) ∧ (∃ z : Entity, («□위반» (.ref "L000592.A23") w y z)))
     --| 행위: 지정취소 (세관장 x 가 자 y 의 일괄납부업체 지정을 취소하다)
     act := fun w (x, y) => («지정취소» w x y) }
 
@@ -964,7 +954,7 @@ def A8.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 납세고지수령 (사건 a 로 납세고지를 받은 날 (x 가 납세고지를 받음))
     subject := fun w (x, i, k, a) => («납세고지수령/3» w x i a)
     --| 조건: 납세고지 (사건 e 로 개체 i 에 대해 관세법 제39조제3항에 따른 납세고지가 행해짐), 10일내 (납세고지 받은 날부터 10일 내 (사건 a→e))
-    cond := fun w (x, i, k, a) => ((«납세고지» w k i) ∧ (Sym.timely "10일 내" "L000592.A8.P3" w a k))
+    cond := fun w (x, i, k, a) => ((«납세고지» w k i) ∧ (Quantity.span .le ({ days := 10 }) w a k))
     --| 행위: 세관장 (x 는 세관장이다)
     act := fun w (x, i, k, a) => (∃ e : Entity, ((«납부/2» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«세관장» w auto3) ∧ Sym.«상대방» w e auto3)))) }
 
@@ -990,7 +980,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 환급대상관세등 (c 는 수입 물품 x 의 관세등(환급 대상)), 소급기간 (시점 a 부터 수입 시점까지의 소급 기간)
     act := fun w (x, i, t) => (∀ c : Entity, ((«환급대상관세등» w c i) → (Sym.evaluative2 "대통령령으로 정하는 날부터 소급하여 2년 이내" "L000592.A9.P1" w t i)))
     --| 면제: 장기간소요물품, 불가피지연사유, 환급대상관세등 (c 는 수입 물품 x 의 관세등(환급 대상))
-    exempt := fun w (x, i, t) => ((«장기간소요물품» w i) ∧ («불가피지연사유» w i t) ∧ (∀ c : Entity, ((«환급대상관세등» w c i) → («3년이내소급» w t i)))) }
+    exempt := fun w (x, i, t) => ((«장기간소요물품» w i) ∧ («불가피지연사유» w i t) ∧ (∀ c : Entity, ((«환급대상관세등» w c i) → («□소급» (.bound .le (.period { years := 3 })) w t i)))) }
 
 --| 수출용 원재료에 대한 관세 등 환급에 관한 특례법 · L000592.A9.P2 · 규범 N2 (constitutive)
 def A9.N2 : NormB (Entity × Entity × Entity) :=
@@ -1111,7 +1101,7 @@ def A10_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사전심사결과 (x 는 소요량 사전심사 결과), 통지이의 (사건 k 의 통지 결과에 대한 이의)
     cond := fun w (x, k, e) => (∃ r : Entity, ((«사전심사결과» w r) ∧ Sym.«대상» w r k ∧ (OT.evaluative "통지 결과에 이의가 있는 경우" "L000592.A10_2.P3" w k)))
     --| 행위: 재심사신청 (e 는 사건 k 에 대한 재심사 신청), 세관장 (x 는 세관장이다), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, k, e) => (∃ e : Entity, ((«재심사신청» w e k) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«세관장» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ (∃ auto5 : Entity, ((«30일» w auto5) ∧ («기한» w e auto5))))) }
+    act := fun w (x, k, e) => (∃ e : Entity, ((«재심사신청» w e k) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«세관장» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { days := 30 })) ∧ («기한» w e auto5))))) }
 
 --| 수출용 원재료에 대한 관세 등 환급에 관한 특례법 · L000592.A10_2.P4 · 규범 N5 (obligation)
 --| 통지된 사전심사 결과에 따라 소요량 계산
@@ -1135,7 +1125,7 @@ def A10_2.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w k => True
     --| 행위: 유효기간 (사건 k 의 소요량 사전심사 결과 유효 상태)
-    act := fun w k => (∃ auto8 : Entity, ((«1년» w auto8) ∧ («유효기간» w k auto8)))
+    act := fun w k => (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 1 })) ∧ («유효기간» w k auto8)))
     --| 면제: 효력상실사유 (사전심사 결과의 효력을 잃게 하는 사유)
     exempt := fun w k => (OT.evaluative "사실관계 또는 상황의 변경이 있는 등 대통령령으로 정하는 사유" "L000592.A10_2.P5" w k) }
 
@@ -1209,7 +1199,7 @@ def A12.N1 : NormB (Entity × Entity) :=
     --| 주체: 세관장 (x 는 세관장이다)
     subject := fun w (x, i) => («세관장» w x)
     --| 조건: 수출용원재료 (x 는 제3조 제1항 각 호의 어느 하나에 해당하는 원재료), 내국신용장등거래 (x 는 내국신용장등에 의하여 거래된 수출용원재료), 제5조제3항적용 (x 는 제5조제3항을 적용받는 거래), 환급업무효율수행 (발급이 환급업무를 효율적으로 수행하기 위한 것)
-    cond := fun w (x, i) => ((«수출용원재료» w i) ∧ ((«내국신용장등거래» w i) ∧ ¬ («제5조제3항적용» w i)) ∧ («환급업무효율수행» w i))
+    cond := fun w (x, i) => ((«수출용원재료» w i) ∧ ((«내국신용장등거래» w i) ∧ ¬ («□적용» (.ref "L000592.A5.P3") w i)) ∧ («환급업무효율수행» w i))
     --| 행위: 발급 (사건 e 는 평균세액증명서 발급), 기초원재료납세증명서 (c 는 기초원재료납세증명서), 수입세액분할증명서 (c 는 수입세액분할증명서), 납부세액증명 (c 는 수출용원재료 i 에 대한 납부세액을 증명하는 서류)
     act := fun w (x, i) => (∃ e c : Entity, ((«발급» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ ((«기초원재료납세증명서» w c) ∨ («수입세액분할증명서» w c)) ∧ («납부세액증명» w c i))) }
 
@@ -1650,7 +1640,7 @@ def A15.P3 : Deeming :=
 def A18.P2 : Deeming :=
   { src := "L000592.A18.P2"
     --| 간주 대상: 제4조제3호용도제공 (물품 x 가 제4조제3호의 용도에 제공되어 관세등을 환급받았다)
-    who := fun w x => («제4조제3호용도제공» w x)
+    who := fun w x => («□용도제공» (.ref "L000592.A4.I3") w x)
     scopeUids := ["L001556"] }
 
 end Lawlean.Sym.L000592

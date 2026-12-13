@@ -1,32 +1,48 @@
 {
  "entries": [
   {
-   "ident": "T10eokwon",
-   "term": "<<10억원>>"
-  },
-  {
-   "ident": "T20eokwoniha",
-   "term": "<<20억원이하>>"
-  },
-  {
-   "ident": "T20ilisangjeon",
-   "term": "<<20일이상전>>"
-  },
-  {
-   "ident": "T50eokwoniha",
-   "term": "<<50억원이하>>"
-  },
-  {
-   "ident": "T6gaewol",
-   "term": "<<6개월>>"
-  },
-  {
    "ident": "DelegatedGyesangsahang",
    "term": "<<delegated_계상사항>>"
   },
   {
    "ident": "DelegatedGuktogyotongburyeong",
    "term": "<<delegated_국토교통부령>>"
+  },
+  {
+   "ident": "QGyeolgyeok",
+   "term": "<<□결격>>"
+  },
+  {
+   "ident": "QDanseohaedang",
+   "term": "<<□단서해당>>"
+  },
+  {
+   "ident": "QSusuryo",
+   "term": "<<□수수료>>"
+  },
+  {
+   "ident": "QEttareun",
+   "term": "<<□에따른>>"
+  },
+  {
+   "ident": "QUi",
+   "term": "<<□의>>"
+  },
+  {
+   "ident": "QJeon",
+   "term": "<<□전>>"
+  },
+  {
+   "ident": "QChwiso",
+   "term": "<<□취소>>"
+  },
+  {
+   "ident": "QHanghaeng",
+   "term": "<<□항행>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gaiptaltoejehan",
@@ -533,8 +549,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan7iljeon",
-   "term": "<<기한7일전>>"
+   "ident": "GihanQJeon",
+   "term": "<<기한□전>>"
   },
   {
    "ident": "Napbu",
@@ -745,12 +761,16 @@
    "term": "<<등록취소처분중집행정지>>"
   },
   {
-   "ident": "Deungrokchwisohu2nyeonnae",
-   "term": "<<등록취소후2년내>>"
+   "ident": "DeungrokchwisocheobunhuQ",
+   "term": "<<등록취소처분후□>>"
   },
   {
-   "ident": "Deungrokchwisohu2nyeonmigyeonggwa",
-   "term": "<<등록취소후2년미경과>>"
+   "ident": "DeungrokchwisohuQ",
+   "term": "<<등록취소후□>>"
+  },
+  {
+   "ident": "DeungrokchwisohuQMigyeonggwa",
+   "term": "<<등록취소후□미경과>>"
   },
   {
    "ident": "Ttareum",
@@ -1897,8 +1917,8 @@
    "term": "<<외국인대표임원법인>>"
   },
   {
-   "ident": "Oegukinimwonbiyul2bunui1isang",
-   "term": "<<외국인임원비율2분의1이상>>"
+   "ident": "OegukinimwonbiyulQ",
+   "term": "<<외국인임원비율□>>"
   },
   {
    "ident": "Oegukjeongbu",
@@ -2097,8 +2117,8 @@
    "term": "<<위원>>"
   },
   {
-   "ident": "Wiwonjeongwon15myeonginae",
-   "term": "<<위원정원15명이내>>"
+   "ident": "WiwonjeongwonQ",
+   "term": "<<위원정원□>>"
   },
   {
    "ident": "Wiim",
@@ -2481,46 +2501,6 @@
    "term": "<<정하다/1>>"
   },
   {
-   "ident": "Je1hangdanseohaedang",
-   "term": "<<제1항단서해당>>"
-  },
-  {
-   "ident": "Je1hangsusuryo",
-   "term": "<<제1항수수료>>"
-  },
-  {
-   "ident": "Je1hangettareun",
-   "term": "<<제1항에따른>>"
-  },
-  {
-   "ident": "Je28joje19hohaedang",
-   "term": "<<제28조제19호해당>>"
-  },
-  {
-   "ident": "Je41joje1hangui",
-   "term": "<<제41조제1항의>>"
-  },
-  {
-   "ident": "Je43joje7hangchwiso",
-   "term": "<<제43조제7항취소>>"
-  },
-  {
-   "ident": "Je49jo8hangchwiso",
-   "term": "<<제49조8항취소>>"
-  },
-  {
-   "ident": "Je9jogyeolgyeok",
-   "term": "<<제9조결격>>"
-  },
-  {
-   "ident": "Je9joje2hochwiso",
-   "term": "<<제9조제2호취소>>"
-  },
-  {
-   "ident": "Je9johaedang",
-   "term": "<<제9조해당>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -2649,10 +2629,6 @@
    "term": "<<준용대상>>"
   },
   {
-   "ident": "Junyongje73jo",
-   "term": "<<준용제73조>>"
-  },
-  {
    "ident": "Junyongchwisocheobun",
    "term": "<<준용취소처분>>"
   },
@@ -2697,8 +2673,8 @@
    "term": "<<지분>>"
   },
   {
-   "ident": "Jibun2bunui1isang",
-   "term": "<<지분2분의1이상>>"
+   "ident": "JibunQ",
+   "term": "<<지분□>>"
   },
   {
    "ident": "Jiyeonsayutongjiwiban",
@@ -2777,8 +2753,8 @@
    "term": "<<처분>>"
   },
   {
-   "ident": "Cheobungigan6gaewolinae",
-   "term": "<<처분기간6개월이내>>"
+   "ident": "CheobungiganQ",
+   "term": "<<처분기간□>>"
   },
   {
    "ident": "Cheobungiganjung",
@@ -3187,10 +3163,6 @@
   {
    "ident": "Hanggongsaneopjinheung",
    "term": "<<항공산업진흥>>"
-  },
-  {
-   "ident": "Hanggonganjeonbeopje100johanghaeng",
-   "term": "<<항공안전법제100조항행>>"
   },
   {
    "ident": "Hanggongunsongsaeopgyeongyeong",

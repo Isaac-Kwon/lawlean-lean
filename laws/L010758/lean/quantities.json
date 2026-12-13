@@ -1,0 +1,33 @@
+{
+ "counts": {
+  "index": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "전문기관지정16",
+   "owner": "A16.N2",
+   "src": "L010758.A16.P2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "위탁16",
+   "owner": "A16.N2",
+   "src": "L010758.A16.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "예산지원16",
+   "owner": "A16.N3",
+   "src": "L010758.A16.P2",
+   "status": "index"
+  }
+ ]
+}

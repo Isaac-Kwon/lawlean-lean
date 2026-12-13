@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001983
 open Lawlean Lawlean.Sym
 
-opaque «10일이내» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
 opaque «가치평가를받으려는자» : World → Entity → Prop
 opaque «가치평가수행/1» : World → Entity → Prop
 opaque «가치평가정보통보/1» : World → Entity → Prop
@@ -31,7 +29,6 @@ opaque «기한» : World → Entity → Entity → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Entity → Prop
 opaque «기한내/2» : World → Entity → Entity → Prop
 opaque «노력/1» : World → Entity → Prop
-opaque «다음연도1월말» : World → Entity → Prop
 opaque «독립제작사가되고자하는자» : World → Entity → Prop
 opaque «등록/1» : World → Entity → Prop
 opaque «등록신청» : World → Entity → Prop
@@ -79,9 +76,6 @@ opaque «자산» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «전문기관/1» : World → Entity → Prop
 opaque «전문적효율적가치평가» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제1항의해당사유» : World → Entity → Prop
-opaque «제49조해당» : World → Entity → Prop
 opaque «제작/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «종합정보시스템구축운영/1» : World → Entity → Prop
@@ -124,6 +118,14 @@ opaque «협동연구» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «회계처리/1» : World → Entity → Prop
+
+opaque «□의해당사유» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Prop
+opaque «처분일□» : Quantity.Value → World → Entity → Prop
+opaque «폐업후□신고» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «상법제545조적용» : World → Entity → Prop
 
 opaque «콘텐츠» : World → Entity → Prop
 
@@ -329,8 +331,6 @@ opaque «승계» : World → Entity → Entity → Prop
 
 opaque «폐업신고말소» : World → Entity → Entity → Prop
 
-opaque «폐업후1년이내신고» : World → Entity → Entity → Prop
-
 opaque «신고방법절차» : World → Entity → Prop
 def «신고방법절차».delegated : Delegated Unit :=
   { src := "L001983.A11_3.P1", instrument := "대통령령", what := "제1항 신고의 방법·절차" }
@@ -463,8 +463,6 @@ opaque «연구개발사업촉진정책» : World → Entity → Entity → Prop
 
 --| 문화산업진흥 기본법 · L001983.A17.P2 · 정의 «전문기관»
 opaque «전문기관» : World → Entity → Entity → Prop
-
-opaque «제31조한국콘텐츠진흥원» : World → Entity → Prop
 
 opaque «문화산업관련기관» : World → Entity → Prop
 
@@ -840,8 +838,6 @@ opaque «특별정함» : World → Entity → Prop
 
 opaque «상법적용» : World → Entity → Prop
 
-opaque «상법제545조적용» : World → Entity → Prop
-
 opaque «사원수규정» : World → Entity → Prop
 
 opaque «결의» : World → Entity → Entity → Prop
@@ -952,8 +948,6 @@ opaque «유한회사또는주식회사» : World → Entity → Prop
 
 opaque «업무정지중» : World → Entity → Prop
 
-opaque «제51조적합» : World → Entity → Prop
-
 opaque «설립자본금» : World → Entity → Entity → Nat
 
 opaque «등록신청서류위반» : World → Entity → Prop
@@ -1062,10 +1056,6 @@ opaque «영업정지» : World → Entity → Prop
 
 opaque «영업폐쇄» : World → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
-opaque «제4호해당» : World → Entity → Prop
-
 opaque «청문» : World → Entity → Prop
 
 opaque «행정처분세부기준» : World → Entity → Prop
@@ -1095,8 +1085,6 @@ opaque «알지못함» : World → Entity → Entity → Prop
 opaque «위반사유처분» : World → Entity → Entity → Prop
 
 opaque «폐업신고전» : World → Entity → Entity → Prop
-
-opaque «처분일1년» : World → Entity → Prop
 
 opaque «유효기간» : World → Entity → Prop
 
@@ -1781,7 +1769,7 @@ def A11_3.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 독립제작사 (x 는 독립제작사), 양도 (x 가 영업 y 를 양도한다), 사망사건 (x 는 독립제작사의 사망 사건), 합병사건 (x 는 다른 법인과의 합병 사건)
     cond := fun w (x, y, k, e) => ((«독립제작사» w y) ∧ ((«양도» w y k) ∨ («사망사건» w k) ∨ («합병사건» w k)))
     --| 행위: 신고 (사건 e 로 x 가 기관 y 에 신고함), 문화체육관광부장관 (x 는 문화체육관광부장관)
-    act := fun w (x, y, k, e) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«문화체육관광부장관» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ Sym.«대상» w e y ∧ (∃ auto5 : Entity, ((«30일» w auto5) ∧ («기한내» w e k auto5))))) }
+    act := fun w (x, y, k, e) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«문화체육관광부장관» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ Sym.«대상» w e y ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { days := 30 })) ∧ («기한내» w e k auto5))))) }
 
 --| 문화산업진흥 기본법 · L001983.A11_3.P2 · 규범 N2 (obligation)
 def A11_3.N2 : NormB (Entity × Entity × Entity) :=
@@ -1812,7 +1800,7 @@ def A11_3.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 독립제작사 (x 는 독립제작사)
     subject := fun w (x, k, e) => («독립제작사» w x)
     --| 조건: 폐업신고말소 (x 의 폐업신고로 신고사항 c 가 말소된 상태), 폐업후1년이내신고 (x 가 폐업신고 후 1년 이내에 제10조의3제1항 신고를 한다)
-    cond := fun w (x, k, e) => ((«폐업신고말소» w x k) ∧ («폐업후1년이내신고» w x e))
+    cond := fun w (x, k, e) => ((«폐업신고말소» w x k) ∧ («폐업후□신고» (.bound .le (.period { years := 1 })) w x e))
     --| 행위: 승계 (x 가 대상 y 의 독립제작사 지위를 승계한다)
     act := fun w (x, k, e) => (∃ auto6 : Entity, ((«폐업전지위» w auto6) ∧ («승계» w x auto6))) }
 
@@ -1922,7 +1910,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관), 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (y, e0, a) => ((«문화체육관광부장관» w y) ∨ («시도지사» w y))
     --| 조건: 신고 (사건 e 로 x 가 기관 y 에 신고함), 신고수리여부 (x 는 신고 수리 여부)
-    cond := fun w (y, e0, a) => ((«신고/1» w e0) ∧ («신고수리여부» w e0) ∧ (∃ auto7 : Entity, ((«10일이내» w auto7) ∧ («기한» w a e0 auto7))))
+    cond := fun w (y, e0, a) => ((«신고/1» w e0) ∧ («신고수리여부» w e0) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.bound .le (.period { days := 10 }))) ∧ («기한» w a e0 auto7))))
     --| 행위: 통지 (placeholder), 신고수리여부 (x 는 신고 수리 여부)
     act := fun w (y, e0, a) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e c ∧ (∃ auto8 : Entity, ((«신고수리여부» w auto8) ∧ Sym.«내용» w e auto8)) ∧ («시간» w e a))) }
 
@@ -2003,7 +1991,7 @@ def A15_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, e, y) => («문화체육관광부장관» w x)
     --| 조건: 취소처분 (x 가 y 의 지정을 취소한 처분 (사건))
-    cond := fun w (x, e, y) => (∃ t : Entity, ((«취소처분/1» w t) ∧ Sym.«행위자» w t x ∧ Sym.«대상» w t y ∧ (∃ auto9 : Entity, ((«제1항» w auto9) ∧ («처분근거» w t auto9)))))
+    cond := fun w (x, e, y) => (∃ t : Entity, ((«취소처분/1» w t) ∧ Sym.«행위자» w t x ∧ Sym.«대상» w t y ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.ref "L001983.A15_3.P1")) ∧ («처분근거» w t auto9)))))
     --| 행위: 청문실시 (x 가 사건 e 로 청문을 실시함), 청문 (x 는 행정절차법 제2조제5호의 청문)
     act := fun w (x, e, y) => (∃ e : Entity, ((«청문실시/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«청문» w auto10) ∧ Sym.«대상» w e auto10)))) }
 
@@ -2053,7 +2041,7 @@ def A16_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 특별사유 (특별한 사유가 있는 상태 (불확정 개념))
     cond := fun w (x, k, c) => (∃ y : Entity, ((«평가정보» w c) ∧ («해당연도» w c k) ∧ ¬ (Sym.evaluative2 "특별한 사유" "L001983.A11.P4" w x k)))
     --| 행위: 가치평가정보통보 (사건 e 로 평가 정보 c 를 장관에게 통보함), 문화체육관광부장관 (x 는 문화체육관광부장관)
-    act := fun w (x, k, c) => (∃ e : Entity, ((«가치평가정보통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto13 : Entity, ((«문화체육관광부장관» w auto13) ∧ Sym.«상대방» w e auto13)) ∧ Sym.«내용» w e c ∧ (∃ auto14 : Entity, ((«다음연도1월말» w auto14) ∧ («기한내/2» w e auto14)))))
+    act := fun w (x, k, c) => (∃ e : Entity, ((«가치평가정보통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto13 : Entity, ((«문화체육관광부장관» w auto13) ∧ Sym.«상대방» w e auto13)) ∧ Sym.«내용» w e c ∧ (∃ auto14 : Entity, ((«다음연도□» (.dayOfYear 1 0) w auto14) ∧ («기한내/2» w e auto14)))))
     --| 면제: 특별사유 (특별한 사유가 있는 상태 (불확정 개념))
     exempt := fun w (x, k, c) => (Sym.evaluative2 "특별한 사유" "L001983.A11.P4" w x k) }
 
@@ -2970,7 +2958,7 @@ def A51.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화산업전문회사 (x 는 문화산업전문회사)
     subject := fun w (x, y, c) => («문화산업전문회사» w x)
     --| 조건: 업무 (x 는 문화산업전문회사가 수행하는 업무(목록 항목) 중 하나)
-    cond := fun w (x, y, c) => ((«업무» w c) ∧ («제49조해당» w c))
+    cond := fun w (x, y, c) => ((«업무» w c) ∧ («□해당» (.ref "L001983.A49") w c))
     --| 행위: 위탁 (x 가 사건 e 로 y 에게 사무를 위탁함), 사업관리자 (x 는 사업관리자), 사업위탁계약 (x 는 제49조 각 호의 업무를 위탁하는 사업위탁계약)
     act := fun w (x, y, c) => (∃ e : Entity, ((«위탁/3» w e x c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («사업관리자» w y) ∧ («사업위탁계약» w c))) }
 
@@ -3217,7 +3205,7 @@ def A58_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 장관 (x 는 문화체육관광부장관)
     subject := fun w (x, i, e) => («장관» w x)
     --| 조건: 신고자 (x 는 문화산업진흥 기본법 제10조의3에 따라 독립제작사의 신고를 한 자), 신고 (사건 e 로 x 가 기관 y 에 신고함), 제1호해당 (x 는 제58조의2제1항 제1호에 해당하는 사유), 제4호해당 (x 는 제58조의2제1항 제4호에 해당하는 사유)
-    cond := fun w (x, i, e) => (∃ y : Entity, ((«신고자» w y) ∧ («신고» w e y) ∧ ((«제1호해당» w i) ∨ («제4호해당» w i))))
+    cond := fun w (x, i, e) => (∃ y : Entity, ((«신고자» w y) ∧ («신고» w e y) ∧ ((«□해당» (.ref "L001983.A58_2.P1.I1") w i) ∨ («□해당» (.ref "L001983.A58_2.P1.I4") w i))))
     --| 행위: 영업정지명령 (x 는 제58조의2제1항에 따른 영업정지명령)
     act := fun w (x, i, e) => (∃ b : Entity, ((«영업정지명령» w b) ∧ Sym.«행위자» w b x))
     --| 대체 이행: 영업폐쇄명령 (x 가 영업폐쇄명령을 받음 (기관 y 로부터))
@@ -3231,7 +3219,7 @@ def A58_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 장관 (x 는 문화체육관광부장관)
     subject := fun w (x, b) => («장관» w x)
     --| 조건: 영업폐쇄명령 (x 가 영업폐쇄명령을 받음 (기관 y 로부터))
-    cond := fun w (x, b) => (∃ b : Entity, ((«영업폐쇄명령/1» w b) ∧ Sym.«행위자» w b x ∧ («제1항의해당사유» w b)))
+    cond := fun w (x, b) => (∃ b : Entity, ((«영업폐쇄명령/1» w b) ∧ Sym.«행위자» w b x ∧ («□의해당사유» (.ref "L001983.A58_2.P1") w b)))
     --| 행위: 청문 (x 는 행정절차법 제2조제5호의 청문)
     act := fun w (x, b) => (∃ e c : Entity, ((«청문» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -3245,7 +3233,7 @@ def A58_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고수리 (사건 e 로 기관 x 가 신고 y 를 수리함), 양수인등 (x 는 i 에 대한 양수인등(양수인·상속인·합병법인)), 지위승계 (x 가 y 의 독립제작사 지위를 승계함), 독립제작사 (x 는 독립제작사), 처분효과 (처분 p 의 효과 e 가 존재함), 위반사유처분 (처분 p 는 제58조의2제1항 각 호 위반을 사유로 한 것)
     cond := fun w (x, y, p) => ((«신고수리/1» w y) ∧ («양수인등» w x y) ∧ («지위승계» w x y) ∧ («독립제작사» w y) ∧ («처분효과» w p y) ∧ («위반사유처분» w p y))
     --| 행위: 처분효과승계 (처분 p 의 효과가 x 에게 승계됨), 처분일1년 (처분 효과 승계 기간 1년 (처분일부터))
-    act := fun w (x, y, p) => ((«처분효과승계» w p x) ∧ («처분일1년» w p))
+    act := fun w (x, y, p) => ((«처분효과승계» w p x) ∧ («처분일□» (.period { years := 1 }) w p))
     --| 면제: 알지못함 (x 가 양수 또는 합병 시 처분 p 또는 위반사실을 알지 못함)
     exempt := fun w (x, y, p) => ¬ («알지못함» w x p) }
 
@@ -3259,7 +3247,7 @@ def A58_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 폐업신고전 (처분 p 가 폐업신고 전에 행해짐), 위반사유처분 (처분 p 는 제58조의2제1항 각 호 위반을 사유로 한 것), 지위승계 (x 가 y 의 독립제작사 지위를 승계함), 독립제작사 (x 는 독립제작사)
     cond := fun w (x, y, p) => ((«폐업신고전» w p y) ∧ («위반사유처분» w p y) ∧ («지위승계» w x y) ∧ («독립제작사» w y))
     --| 행위: 처분효과승계 (처분 p 의 효과가 x 에게 승계됨), 처분일1년 (처분 효과 승계 기간 1년 (처분일부터))
-    act := fun w (x, y, p) => ((«처분효과승계» w p x) ∧ («처분일1년» w p)) }
+    act := fun w (x, y, p) => ((«처분효과승계» w p x) ∧ («처분일□» (.period { years := 1 }) w p)) }
 
 --| 문화산업진흥 기본법 · L001983.A59.P1.I1 · 과태료 (필수, 문화체육관광부장관 또는 시·도지사)
 def A59.P1.I1 : SanctionB :=
@@ -3269,7 +3257,8 @@ def A59.P1.I1 : SanctionB :=
     --| 부과 요건: 미등록명칭사용 (x 가 등록 없이 명칭 i 를 사용하여 업무를 하거나 투자자를 모집함)
     trigger := fun w x => (∃ i : Entity, («미등록명칭사용» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 문화산업진흥 기본법 · L001983.A59.P1.I2 · 과태료 (필수, 문화체육관광부장관 또는 시·도지사)
 def A59.P1.I2 : SanctionB :=
@@ -3279,7 +3268,8 @@ def A59.P1.I2 : SanctionB :=
     --| 부과 요건: 자산미구분관리 (x 가 제51조제3항을 위반하여 자산을 구분 관리하지 아니함)
     trigger := fun w x => («자산미구분관리» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 문화산업진흥 기본법 · L001983.A59.P2.I1 · 과태료 (필수, 문화체육관광부장관 또는 시·도지사)
 def A59.P2.I1 : SanctionB :=
@@ -3289,7 +3279,8 @@ def A59.P2.I1 : SanctionB :=
     --| 부과 요건: 거짓인정 (x 가 거짓으로 제8조제1항 인정을 받음)
     trigger := fun w x => («거짓인정» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 문화산업진흥 기본법 · L001983.A59.P2.I1_2 · 과태료 (필수, 문화체육관광부장관 또는 시·도지사)
 def A59.P2.I1_2 : SanctionB :=
@@ -3299,7 +3290,8 @@ def A59.P2.I1_2 : SanctionB :=
     --| 부과 요건: 신고미이행독립제작 (x 가 제10조의3제1항 신고 없이 독립제작사 사업을 하거나 변경신고를 하지 아니함)
     trigger := fun w x => («신고미이행독립제작» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 문화산업진흥 기본법 · L001983.A59.P2.I1_3 · 과태료 (필수, 문화체육관광부장관 또는 시·도지사)
 def A59.P2.I1_3 : SanctionB :=
@@ -3309,7 +3301,8 @@ def A59.P2.I1_3 : SanctionB :=
     --| 부과 요건: 계약금체불 (x 가 제10조의4제1항을 위반하여 계약금액을 체불함)
     trigger := fun w x => («계약금체불» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 문화산업진흥 기본법 · L001983.A59.P2.I1_4 · 과태료 (필수, 문화체육관광부장관 또는 시·도지사)
 def A59.P2.I1_4 : SanctionB :=
@@ -3319,7 +3312,8 @@ def A59.P2.I1_4 : SanctionB :=
     --| 부과 요건: 자료보고거부 (x 가 제10조의4제2항 요구에 특별한 사유 없이 응하지 않거나 거짓으로 함)
     trigger := fun w x => («자료보고거부» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 문화산업진흥 기본법 · L001983.A59.P2.I1_5 · 과태료 (필수, 문화체육관광부장관 또는 시·도지사)
 def A59.P2.I1_5 : SanctionB :=
@@ -3329,7 +3323,8 @@ def A59.P2.I1_5 : SanctionB :=
     --| 부과 요건: 영업승계미신고 (x 가 제11조의3제1항 영업승계 신고를 하지 아니함)
     trigger := fun w x => («영업승계미신고» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 문화산업진흥 기본법 · L001983.A59.P2.I2 · 과태료 (필수, 문화체육관광부장관 또는 시·도지사)
 def A59.P2.I2 : SanctionB :=
@@ -3339,7 +3334,8 @@ def A59.P2.I2 : SanctionB :=
     --| 부과 요건: 무지정표시 (x 가 제15조제1항 지정 없이 우수문화상품 표시를 함)
     trigger := fun w x => («무지정표시» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 문화산업진흥 기본법 · L001983.A59.P2.I3 · 과태료 (필수, 문화체육관광부장관 또는 시·도지사)
 def A59.P2.I3 : SanctionB :=
@@ -3349,7 +3345,8 @@ def A59.P2.I3 : SanctionB :=
     --| 부과 요건: 유사명칭사용 (x 가 제31조제11항 또는 제48조제2항을 위반하여 유사명칭을 사용함)
     trigger := fun w x => («유사명칭사용» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 문화산업진흥 기본법 · L001983.A59.P2.I4 · 과태료 (필수, 문화체육관광부장관 또는 시·도지사)
 def A59.P2.I4 : SanctionB :=
@@ -3359,7 +3356,8 @@ def A59.P2.I4 : SanctionB :=
     --| 부과 요건: 등록신청기한경과 (x 가 제52조제1항 등록기간 내에 등록신청을 하지 아니함)
     trigger := fun w x => («등록신청기한경과» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 문화산업진흥 기본법 · L001983.A59.P2.I5 · 과태료 (필수, 문화체육관광부장관 또는 시·도지사)
 def A59.P2.I5 : SanctionB :=
@@ -3369,7 +3367,8 @@ def A59.P2.I5 : SanctionB :=
     --| 부과 요건: 자료제출검사거부 (x 가 제55조 자료 제출·보고·검사를 거부·방해하거나 거짓으로 함)
     trigger := fun w x => («자료제출검사거부» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 문화산업진흥 기본법 · L001983 · 간주 «신고수리»
 def A14.P3 : Deeming :=

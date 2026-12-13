@@ -1,0 +1,188 @@
+{
+ "counts": {
+  "index": 1,
+  "ref_unresolved": 1,
+  "typed": 8,
+  "typed_denotes": 3,
+  "typed_generic": 3,
+  "typed_span": 2,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간3개월이상",
+   "owner": "A6_2.N1",
+   "src": "L000959.A6_2",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조의무",
+   "owner": "A6_3.N1",
+   "src": "L000959.A6_3.P1",
+   "status": "typed",
+   "stem": "□의무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000959.A6"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "30일이내",
+   "owner": "A40_2.N2",
+   "src": "L000959.A40_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일",
+   "owner": "A41.N2",
+   "src": "L000959.A41.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "사항14조의2제2항",
+   "owner": "A49.N2",
+   "reason": "digits not understood: '14조의2'",
+   "src": "L000959.A49.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "기한15일이내",
+   "owner": "A49.N3",
+   "src": "L000959.A49.P3",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 15,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ext",
+   "name": "국가재정법45조",
+   "owner": "A52.N1",
+   "src": "L000959.A52.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010301.A45"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ext",
+   "name": "국가재정법47조",
+   "owner": "A52.N1",
+   "src": "L000959.A52.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010301.A47"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "보조금예산관리법22조",
+   "owner": "A52.N1",
+   "ref": {
+    "art": 22,
+    "law_unresolved": true
+   },
+   "src": "L000959.A52.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항제2항교육",
+   "owner": "A65.N3",
+   "src": "L000959.A65.P3",
+   "status": "typed",
+   "stem": "□□교육",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000959.A65.P1"
+    },
+    {
+     "t": "ref",
+     "uid": "L000959.A65.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "ext",
+   "name": "위반행위77",
+   "owner": "A78.N1",
+   "src": "L000959.A78",
+   "status": "index"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "검사7일전",
+   "owner": "A18.N4",
+   "src": "L014377.A18.P3",
+   "status": "typed",
+   "stem": "검사□전",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

@@ -41,6 +41,10 @@ opaque «편성» : World → Entity → Entity → Prop
 opaque «행정승인/1» : World → Entity → Prop
 opaque «회계연도마다» : World → Entity → Prop
 
+opaque «다음회계연도시작□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «한국지방재정공제회» : World → Entity → Prop
 
 opaque «지방재정발전» : World → Entity → Prop
@@ -218,8 +222,6 @@ opaque «감사직» : World → Entity → Prop
 opaque «임면» : World → Entity → Entity → Prop
 
 opaque «이사직» : World → Entity → Prop
-
-opaque «임기3년» : World → Entity → Prop
 
 opaque «연임가능» : World → Entity → Prop
 
@@ -813,7 +815,7 @@ def A9.N11 : NormB (Entity × Entity) :=
     --| 조건: 임시총회소집사유 (사건 e 는 총회 x 의 소집을 요구하거나 감사가 발견한 사유에 따른 소집)
     cond := fun w (x, e) => («임시총회소집사유» w e x)
     --| 행위: 이사장 (x 는 공제회 이사장이다, 정원 n), 소집 (사건 e 는 총회 x 의 소집), 14일이내 (14일 이내)
-    act := fun w (x, e) => (∃ b : Entity, ((«이사장/1» w b) ∧ Sym.«행위자» w e b ∧ («소집» w e x) ∧ (Sym.timely "14일 이내" "L009493.A9.P5" w e e)))
+    act := fun w (x, e) => (∃ b : Entity, ((«이사장/1» w b) ∧ Sym.«행위자» w e b ∧ («소집» w e x) ∧ (Quantity.span .le ({ days := 14 }) w e e)))
     --| 면제: -
     exempt := fun w (x, e) => False }
 
@@ -951,7 +953,7 @@ def A12.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년 (x 의 임기는 3년이다)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 한국지방재정공제회법 · L009493.A12.P3 · 규범 N4 (permission)
 --| 한 차례만 연임 가능 — 연임 횟수 제한은 연임가능 술어에 함축
@@ -961,7 +963,7 @@ def A12.N4 : NormB (Entity) :=
     --| 주체: 이사장 (x 는 공제회 이사장이다, 정원 n), 이사직 (x 는 한국지방재정공제회의 이사이다), 감사직 (x 는 한국지방재정공제회의 감사이다)
     subject := fun w x => ((«이사장/1» w x) ∨ («이사직» w x) ∨ («감사직» w x))
     --| 조건: 임기3년 (x 의 임기는 3년이다)
-    cond := fun w x => («임기3년» w x)
+    cond := fun w x => («임기□» (.period { years := 3 }) w x)
     --| 행위: 연임가능 (x 는 한 차례 연임할 수 있다)
     act := fun w x => («연임가능» w x) }
 
@@ -1152,7 +1154,7 @@ def A19.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, e, a) => ((«예산» w i) ∧ («편성» w x i))
     --| 행위: 총회의결 (총회가 사건 e 로 의결을 한다), 행정승인 (행정안전부장관이 사건 e 로 승인을 한다), 행정안전부장관 (x 는 행정안전부장관), 다음회계연도시작1개월전 (사건 a 는 다음 회계연도 시작 1개월 전에 있다)
-    act := fun w (x, i, e, a) => (∃ e1 e2 : Entity, ((«총회의결/1» w e1) ∧ («행정승인/1» w e2) ∧ (∃ auto4 : Entity, ((«행정안전부장관» w auto4) ∧ Sym.«행위자» w e2 auto4)) ∧ Sym.«대상» w e2 i ∧ (Sym.timely "다음 회계연도가 시작되기 1개월 전" "L009493.A19.P2" w a e2))) }
+    act := fun w (x, i, e, a) => (∃ e1 e2 : Entity, ((«총회의결/1» w e1) ∧ («행정승인/1» w e2) ∧ (∃ auto4 : Entity, ((«행정안전부장관» w auto4) ∧ Sym.«행위자» w e2 auto4)) ∧ Sym.«대상» w e2 i ∧ («다음회계연도시작□전» (.period { months := 1 }) w a e2))) }
 
 --| 한국지방재정공제회법 · L009493.A19.P3 · 규범 N3 (obligation)
 def A19.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1161,7 +1163,7 @@ def A19.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공제회 (x 는 한국지방재정공제회 (공제회))
     subject := fun w (x, i, e, a) => («공제회» w x)
     --| 조건: 회계연도종료후3개월 (사건 a 는 회계연도 종료 후 3개월 이내에 있다)
-    cond := fun w (x, i, e, a) => ((«결산보고서» w i) ∧ («작성» w x i) ∧ (Sym.timely "회계연도가 끝난 후 3개월 이내" "L009493.A19.P3" w a e))
+    cond := fun w (x, i, e, a) => ((«결산보고서» w i) ∧ («작성» w x i) ∧ («회계연도종료후□» (.period { months := 3 }) w a e))
     --| 행위: 총회승인 (총회가 사건 e 로 승인을 한다), 보고 (사건 e 에서 x 가 y 에게 내용 c 를 보고한다), 행정안전부장관 (x 는 행정안전부장관)
     act := fun w (x, i, e, a) => (∃ e1 e2 : Entity, ((«총회승인/1» w e1) ∧ («보고/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto5 : Entity, ((«행정안전부장관» w auto5) ∧ Sym.«상대방» w e2 auto5)) ∧ Sym.«대상» w e2 i)) }
 
@@ -1270,6 +1272,7 @@ def A24.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a k : Entity, (Sym.NormB.violatedBy A5_2.N1 w (x, a, k)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L009493

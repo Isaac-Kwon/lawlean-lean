@@ -1,0 +1,42 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항전입금",
+   "owner": "A6.N3",
+   "src": "L000448.A6.P2",
+   "status": "typed",
+   "stem": "□전입금",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000448.A6.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "국가재정법제48조적용",
+   "owner": "A8.N1",
+   "src": "L000448.A8",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010301.A48"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,503 @@
+{
+ "counts": {
+  "ceilings_agree": 4,
+  "ref_other_law": 1,
+  "ref_unresolved": 9,
+  "typed": 14,
+  "typed_denotes": 3,
+  "typed_generic": 7,
+  "typed_span": 4,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ]
+   ],
+   "id": "A38.P1",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L012502.A38.P1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ]
+   ],
+   "id": "A38.P2",
+   "model_won": [
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L012502.A38.P2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A38.P3",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L012502.A38.P3",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A38.P4",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L012502.A38.P4",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간5년이내",
+   "owner": "A9.N3",
+   "src": "L012502.A9.P3",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항",
+   "owner": "A15.N2",
+   "src": "L012502.A15.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012502.A15.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "10일이내",
+   "owner": "A20.N1",
+   "src": "L012502.A20.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "6개월이내",
+   "owner": "A20.N2",
+   "src": "L012502.A20.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3개월이내",
+   "owner": "A20.N2",
+   "src": "L012502.A20.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제18조규정적용",
+   "owner": "A21.N1",
+   "src": "L012502.A21.P1",
+   "status": "typed",
+   "stem": "□규정적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012502.A18"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "독점18조3항1호",
+   "owner": "A22.N1",
+   "ref": {
+    "art": 18,
+    "item": 1,
+    "para": 3
+   },
+   "src": "L012502.A22.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "독점18조3항2호",
+   "owner": "A22.N2",
+   "ref": {
+    "art": 18,
+    "item": 2,
+    "para": 3
+   },
+   "src": "L012502.A22.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "소유승인기업2이하",
+   "owner": "A23.N1",
+   "reason": "digits not understood: '2'",
+   "src": "L012502.A23.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제18조4항적용제외",
+   "owner": "A23.N1",
+   "ref": {
+    "art": 18,
+    "para": 4
+   },
+   "src": "L012502.A23.P1",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "1년",
+   "owner": "A24.N1",
+   "src": "L012502.A24.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "규정24조",
+   "owner": "A24.N2",
+   "ref": {
+    "art": 24,
+    "law_unresolved": true
+   },
+   "src": "L012502.A24.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "규정31조3항2호",
+   "owner": "A24.N2",
+   "ref": {
+    "art": 31,
+    "item": 2,
+    "law_unresolved": true,
+    "para": 3
+   },
+   "src": "L012502.A24.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "3년",
+   "owner": "A24.N2",
+   "src": "L012502.A24.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "규정24조",
+   "owner": "A24.N3",
+   "ref": {
+    "art": 24,
+    "law_unresolved": true
+   },
+   "src": "L012502.A24.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "규정31조3항2호",
+   "owner": "A24.N3",
+   "ref": {
+    "art": 31,
+    "item": 2,
+    "law_unresolved": true,
+    "para": 3
+   },
+   "src": "L012502.A24.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "산업집적법제39조1항",
+   "owner": "A31_2.N1",
+   "ref": {
+    "art": 39,
+    "law_unresolved": true,
+    "para": 1
+   },
+   "src": "L012502.A31_2.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "산업집적법제39조3항절차",
+   "owner": "A31_2.N3",
+   "ref": {
+    "art": 39,
+    "law_unresolved": true,
+    "para": 3
+   },
+   "src": "L012502.A31_2.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기한60일이내",
+   "owner": "A31_2.N5",
+   "src": "L012502.A31_2.P4",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "산업집적법제39조1항",
+   "owner": "A31_2.N6",
+   "ref": {
+    "art": 39,
+    "law_unresolved": true,
+    "para": 1
+   },
+   "src": "L012502.A31_2.P5",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "요청받은날부터60일이내",
+   "owner": "A32.N3",
+   "src": "L012502.A32.P2.I1",
+   "status": "typed",
+   "stem": "요청받은날부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "통보받은날부터60일이내",
+   "owner": "A32.N5",
+   "src": "L012502.A32.P2.I2",
+   "status": "typed",
+   "stem": "통보받은날부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제32조2항준용",
+   "owner": "A33.N3",
+   "src": "L012502.A33.P2",
+   "status": "typed",
+   "stem": "□준용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012502.A32.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제37조해당자",
+   "owner": "A38.P4",
+   "src": "L012502.A38.P4",
+   "status": "typed",
+   "stem": "□해당자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012502.A37"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제37조해당자",
+   "owner": "A38.P4",
+   "src": "L012502.A38.P4",
+   "status": "typed",
+   "stem": "□해당자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012502.A37"
+    }
+   ]
+  }
+ ]
+}

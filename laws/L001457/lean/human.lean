@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001457
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
 opaque «가공» : World → Entity → Entity → Prop
 opaque «개선보고/1» : World → Entity → Prop
 opaque «검정기관의장» : World → Entity → Prop
@@ -124,6 +123,12 @@ opaque «협력/1» : World → Entity → Prop
 opaque «형식승인없음/1» : World → Entity → Prop
 opaque «형식승인취소/1» : World → Entity → Prop
 opaque «훼손/1» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «위반행위□» : Quantity.Value → World → Entity → Prop
+opaque «지정취소후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -683,8 +688,6 @@ opaque «행정처분세부기준» : World → Entity → Prop
 def «행정처분세부기준».delegated : Delegated Unit :=
   { src := "L001457.A28.P2", instrument := "대통령령", what := "제1항에 따른 행정처분의 세부기준" }
 
-opaque «기간1년이내» : World → Entity → Prop
-
 opaque «증인» : World → Entity → Entity → Prop
 
 opaque «자체검정사업자» : World → Entity → Prop
@@ -951,8 +954,6 @@ opaque «정량표시명령» : World → Entity → Entity → Prop
 
 opaque «정정요구» : World → Entity → Entity → Prop
 
-opaque «제41조1항위반» : World → Entity → Entity → Prop
-
 opaque «개선결과» : World → Entity → Entity → Prop
 
 opaque «산업통상부령사항» : World → Entity → Prop
@@ -1028,8 +1029,6 @@ opaque «사용중지표시증임의제거» : World → Entity → Entity → P
 opaque «제거후계량기사용» : World → Entity → Entity → Prop
 
 opaque «부정계량기처리사유» : World → Entity → Prop
-
-opaque «제4호해당» : World → Entity → Prop
 
 opaque «계량사용» : World → Entity → Entity → Prop
 
@@ -1317,8 +1316,6 @@ opaque «위탁업무임직원» : World → Entity → Prop
 
 opaque «처벌» : World → Entity → Prop
 
-opaque «위반행위제72조» : World → Entity → Prop
-
 opaque «징역형» : World → Entity → Entity → Prop
 
 opaque «벌금형» : World → Entity → Entity → Prop
@@ -1516,7 +1513,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 수입업자, 신고사항변경 (x 의 신고사항 c 가 변경된 상태)
     cond := fun w (x, e, c) => ((«수입업자» w x) ∧ («신고사항변경» w x c))
     --| 행위: 변경신고 (사건 e 에서 x 가 변경사항 c 를 시ㆍ도지사에게 신고하는 행위), 시도지사 (x 는 시ㆍ도지사)
-    act := fun w (x, e, c) => (∃ e : Entity, ((«변경신고» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«시도지사» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ Sym.«내용» w e c ∧ (∃ auto3 : Entity, ((«30일» w auto3) ∧ («기한내» w e auto3))))) }
+    act := fun w (x, e, c) => (∃ e : Entity, ((«변경신고» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«시도지사» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ Sym.«내용» w e c ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { days := 30 })) ∧ («기한내» w e auto3))))) }
 
 --| 계량에 관한 법률 · L001457.A10 · 규범 N1 (prohibition)
 --| 결격사유 열거 조건 ①~⑤ 중 하나에 해당하면 등록·지정·신고 불가. 세부 조건은 vocab 참조; 슬롯을 한 규범으로 단순화함
@@ -1689,7 +1686,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제조업자등 (x 는 제조업자, 수리업자, 계량증명업자, 자체수리자 또는 수입업자), 부정한방법등록지정신고 (y 가 거짓이나 부정한 방법으로 등록·지정 또는 신고를 한 사건 k), 업무정지기간업무수행 (y 가 업무정지기간 중에 업무를 한 사건 k), 등록기준불충족 (x 가 제7조제2항 등록기준에 맞지 아니함), 지정기준불충족 (x 가 제8조제2항 지정기준에 맞지 아니함), 신고사항위반영업 (x 가 제9조제1항 신고사항을 위반하여 영업을 한 사건 k), 결격사유 (x 가 제10조 각 호의 결격사유에 해당함)
     cond := fun w (x, y, k) => ((«제조업자등» w y) ∧ ((«부정한방법등록지정신고» w y k) ∨ («업무정지기간업무수행» w y k) ∨ («등록기준불충족» w y) ∨ («지정기준불충족» w y) ∨ («신고사항위반영업» w y k) ∨ («결격사유» w y)))
     --| 행위: 등록지정취소 (x 는 제13조 및 제33조제1항에 따른 등록ㆍ지정), 영업소폐쇄 (x 는 영업소의 폐쇄 명령의 대상), 기간1년이내 (k 는 1년 이내의 기간), 업무정지 (사건 e 로 형식승인기관 y 의 업무 전부 또는 일부가 정지됨)
-    act := fun w (x, y, k) => (∃ e : Entity, ((«등록지정취소/3» w e x y) ∨ («영업소폐쇄/3» w e x y) ∨ (∃ d : Entity, ((«기간1년이내» w d) ∧ («업무정지/4» w e x y d)))))
+    act := fun w (x, y, k) => (∃ e : Entity, ((«등록지정취소/3» w e x y) ∨ («영업소폐쇄/3» w e x y) ∨ (∃ d : Entity, ((«기간□» (.bound .le (.period { years := 1 })) w d) ∧ («업무정지/4» w e x y d)))))
     --| 면제: 사유해소 (x 가 결격사유 발생일부터 3개월 이내에 그 사유를 해소함)
     exempt := fun w (x, y, k) => ¬ (∃ e : Entity, («사유해소» w e y))
     --| 대체 이행: -
@@ -2167,7 +2164,7 @@ def A28.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 검정기관 (x 는 제26조에 따른 검정기관), 지정받음 (x 가 지정 i 를 받았다), 자체검정사업자 (x 는 자체검정사업자)
     cond := fun w (x, e, k) => (∃ y : Entity, (((«검정기관» w y) ∧ («지정받음/1» w y)) ∨ («자체검정사업자» w y)))
     --| 행위: 지정취소 (x 는 제18조제1항에 따라 형식승인기관 지정이 취소된 자), 기간1년이내 (k 는 1년 이내의 기간), 업무정지명령 (e 는 기간 k 동안 업무의 전부 또는 일부 정지를 명하는 처분)
-    act := fun w (x, e, k) => (∃ y : Entity, (((«지정취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ ((«기간1년이내» w k) ∧ («업무정지명령» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)))
+    act := fun w (x, e, k) => (∃ y : Entity, (((«지정취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ ((«기간□» (.bound .le (.period { years := 1 })) w k) ∧ («업무정지명령» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)))
     --| 면제: -
     exempt := fun w (x, e, k) => False
     --| 대체 이행: -
@@ -2333,7 +2330,7 @@ def A33.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지정취소결정 (지정 i 가 취소되었다 (취소 사유 사건 k)), 자체검사계량기 (계량기 c 는 x 가 자체적으로 검사한 계량기이다)
     cond := fun w (y, c, a) => ((«지정취소결정» w a y) ∧ («자체검사계량기» w c y))
     --| 행위: 정기검사동일검사 (계량기 c 에 대해 x 가 시도지사로부터 정기검사와 동일한 검사를 받는다), 지정취소후3개월이내 (지정이 취소된 날부터 3개월 이내에)
-    act := fun w (y, c, a) => (∃ e : Entity, ((«정기검사동일검사» w e c y) ∧ Sym.«행위자» w e y ∧ (Sym.timely "지정이 취소된 날부터 3개월 이내에" "L001457.A33.P2" w a e))) }
+    act := fun w (y, c, a) => (∃ e : Entity, ((«정기검사동일검사» w e c y) ∧ Sym.«행위자» w e y ∧ («지정취소후□» (.bound .le (.period { months := 3 })) w a e))) }
 
 --| 계량에 관한 법률 · L001457.A34.P1 · 규범 N1 (obligation)
 --| 주체 두 명은 선언상 ∨ 로 묶음; 조문 ID 참조는 L001457.A30.P1
@@ -2621,7 +2618,7 @@ def A42.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관), 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, i, k) => ((«산업통상부장관» w x) ∨ («시도지사» w x))
     --| 조건: 정량표시상품사업자 (x 는 정량표시상품을 제조·수입·가공·판매하는 자), 제41조1항위반 (사업자 x 가 제41조제1항(정량표시·허용오차·평균 의무)을 위반함 (i 는 그 표시 대상 상품))
-    cond := fun w (x, i, k) => ((«정량표시상품사업자» w x) ∧ («제41조1항위반» w x i) ∧ («제41조1항위반» w x k))
+    cond := fun w (x, i, k) => ((«정량표시상품사업자» w x) ∧ («□위반» (.ref "L001457.A41.P1") w x i) ∧ («□위반» (.ref "L001457.A41.P1") w x k))
     --| 행위: 정량표시명령 (c 는 사건 k 로 사업자 x 에게 명해진 정량 표시 명령)
     act := fun w (x, i, k) => (∃ e c : Entity, ((«명하다» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c ∧ («정량표시명령» w c k)))
     --| 대체 이행: 정정요구 (c 는 사건 k 로 사업자 x 에게 요구된 표시 정정)
@@ -2723,7 +2720,7 @@ def A52.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 검정검사증인표시제거 (사건 e 에서 행위자 x 가 계량기 y 의 검정증인 또는 검사증인 표시를 제거한다), 사용중지표시부착 (사건 e 에서 행위자 x 가 계량기 y 에 사용중지 표시증을 붙인다)
     act := fun w (x, i, e) => (∃ e : Entity, ((«검정검사증인표시제거» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («사용중지표시부착» w e i)))
     --| 면제: 제4호해당 (x 는 제38조 최대허용오차등 표시 의무를 위반한 계량기)
-    exempt := fun w (x, i, e) => ¬ («제4호해당» w i)
+    exempt := fun w (x, i, e) => ¬ («□해당» (.ref "L001457.A52.P1.I4") w i)
     --| 대체 이행: 표시개선기간 (x 는 표시 개선을 위해 정한 3개월 이내의 기간), 표시개선명령 (사건 e 에서 행위자 x 가 계량기 y 에 대해 표시의 개선을 명한다)
     alt := fun w (x, i, e) => (∃ c : Entity, ((«표시개선기간» w c) ∧ («표시개선명령» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) }
 
@@ -3127,7 +3124,7 @@ def A72.N1 : NormB (Entity) :=
   { src := "L001457.A72"
     kind := .permission
     --| 주체: 위반행위제72조 (x 는 제72조 각 호 중 하나에 해당하는 위반행위)
-    subject := fun w x => (∃ b : Entity, ((«다음» w b) ∧ («위반행위제72조» w x)))
+    subject := fun w x => (∃ b : Entity, ((«다음» w b) ∧ («위반행위□» (.ref "L001457.A72") w x)))
     --| 조건: -
     cond := fun w x => True
     --| 행위: 처벌 (x 는 2년 이하의 징역 또는 2천만원 이하의 벌금에 처해질 수 있는 행위자)

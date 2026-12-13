@@ -26,7 +26,6 @@ opaque «도시경관조성» : World → Entity → Prop
 opaque «등록/3» : World → Entity → Entity → Entity → Prop
 opaque «등록취소/1» : World → Entity → Prop
 opaque «명령이행/1» : World → Entity → Prop
-opaque «불구제3조제3항» : World → Entity → Prop
 opaque «불법광고» : World → Entity → Prop
 opaque «비용청구/1» : World → Entity → Prop
 opaque «사전» : World → Entity → Entity → Prop
@@ -59,7 +58,6 @@ opaque «자료요청/1» : World → Entity → Prop
 opaque «자유표시구역지정신청» : World → Entity → Entity → Prop
 opaque «자율정함/1» : World → Entity → Prop
 opaque «적용배제» : World → Entity → Entity → Prop
-opaque «제3조제3항» : World → Entity → Prop
 opaque «제출자» : World → Entity → Entity → Prop
 opaque «주민» : World → Entity → Prop
 opaque «주의하다/1» : World → Entity → Prop
@@ -87,6 +85,9 @@ opaque «허가신고/1» : World → Entity → Prop
 opaque «허가신고기준강화/3» : World → Entity → Entity → Entity → Prop
 opaque «허가취소/2» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «불구□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -558,8 +559,6 @@ opaque «이용정지요청» : World → Entity → Entity → Prop
 
 opaque «연락처없음» : World → Entity → Prop
 
-opaque «제5조해당» : World → Entity → Prop
-
 opaque «정보통신서비스제공자» : World → Entity → Prop
 
 opaque «요청따름» : World → Entity → Entity → Prop
@@ -800,8 +799,6 @@ opaque «광역수수료조례» : World → Entity → Entity → Prop
 def «광역수수료조례».delegated : Delegated Unit :=
   { src := "L001020.A17", instrument := "조례", what := "시·도 조례로 정하는 수수료(제2호 경우)" }
 
-opaque «제2호경우» : World → Entity → Prop
-
 opaque «검토» : World → Entity → Entity → Prop
 
 opaque «사항» : World → Entity → Prop
@@ -817,8 +814,6 @@ opaque «과태료규제» : World → Entity → Prop
 opaque «금지광고물» : World → Entity → Prop
 
 opaque «제작표시» : World → Entity → Entity → Prop
-
-opaque «제5조2항2호위반» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -1005,7 +1000,7 @@ def A4_2.N2 : NormB (Entity × Entity) :=
     --| 행위: 자율정함 (e 는 주민들이 협의를 통하여 광고물등의 모양·크기·색깔·표시 또는 설치의 방법을 자율적으로 정하는 행위)
     act := fun w (x, c) => (∃ e : Entity, ((«자율정함/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 면제: -
-    exempt := fun w (x, c) => (∃ b : Entity, ((«제3조제3항» w b) ∧ («적용배제» w b c))) }
+    exempt := fun w (x, c) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L001020.A3.P3")) ∧ («적용배제» w b c))) }
 
 --| 옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률 · L001020.A4_2.P3 · 규범 N3 (obligation)
 --| 구성·운영 의무, 세부 사항은 N4 위임
@@ -1062,7 +1057,7 @@ def A4_3.N2 : NormB (Entity × Entity) :=
     --| 주체: 시장등
     subject := fun w (x, m) => («시장등» w x)
     --| 조건: 정비시범구역 (x 는 광고물등 정비시범구역으로 지정된 지역), 광고물등 (x 는 광고물등)
-    cond := fun w (x, m) => (∃ z : Entity, ((«정비시범구역» w z) ∧ («광고물등» w m) ∧ («위치» w m z) ∧ («불구제3조제3항» w x)))
+    cond := fun w (x, m) => (∃ z : Entity, ((«정비시범구역» w z) ∧ («광고물등» w m) ∧ («위치» w m z) ∧ («불구□» (.ref "L001020.A3.P3") w x)))
     --| 행위: 고시 (e 는 광고물등의 모양·크기·색깔·표시 또는 설치의 방법을 정하여 공고하는 사건)
     act := fun w (x, m) => (∃ e : Entity, ((«고시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m)) }
 
@@ -1650,7 +1645,7 @@ def A10.N4 : NormB (Entity × Entity) :=
     --| 주체: 시장등
     subject := fun w (x, i) => («시장등» w x)
     --| 조건: 광고물등 (x 는 광고물등), 위반 (광고물등 m 이 제3조·제3조의2·제4조·제4조의2~4·제5조·제8조제1항제8호 단서 또는 제8조제2항을 위반함), 연락처없음 (광고물등 m 에 전화번호 외 연락처가 없음), 제5조해당 (광고물등 m 이 제5조에 해당함)
-    cond := fun w (x, i) => ((«광고물등» w i) ∧ («위반» w i) ∧ («연락처없음» w i) ∧ («제5조해당» w i))
+    cond := fun w (x, i) => ((«광고물등» w i) ∧ («위반» w i) ∧ («연락처없음» w i) ∧ («□해당» (.ref "L001020.A5") w i))
     --| 행위: 이용정지요청 (사건 e 에서 시장등이 정보통신서비스 제공자에게 전화번호 이용정지를 요청함), 정보통신서비스제공자 (x 는 정보통신서비스 제공자)
     act := fun w (x, i) => (∃ e y : Entity, ((«이용정지요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («정보통신서비스제공자» w y))) }
 
@@ -2156,7 +2151,8 @@ def A20.P1.I1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A5.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률 · L001020.A20.P1.I1_3 · 과태료 (필수, 시장등)
 def A20.P1.I1_3 : SanctionB :=
@@ -2166,7 +2162,8 @@ def A20.P1.I1_3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A10_4.N1 w (x, i, k, a)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률 · L001020.A20.P1.I2 · 과태료 (필수, 시장등)
 def A20.P1.I2 : SanctionB :=
@@ -2176,7 +2173,8 @@ def A20.P1.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A11.N2 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률 · L001020.A20.P1.I5 · 과태료 (필수, 시장등)
 def A20.P1.I5 : SanctionB :=
@@ -2186,7 +2184,8 @@ def A20.P1.I5 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A16.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률 · L001020 · 간주 «허가 또는 신고수리»
 def A3_2.P4 : Deeming :=

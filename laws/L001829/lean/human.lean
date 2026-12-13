@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001829
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «개발부담금납부의무자/1» : World → Entity → Prop
 opaque «개발부담금부과대상사업» : World → Entity → Prop
 opaque «개발부담금부과주체» : World → Entity → Prop
@@ -47,6 +46,9 @@ opaque «통보» : World → Entity → Prop
 opaque «통보사항/1» : World → Entity → Prop
 opaque «통지/1» : World → Entity → Prop
 opaque «포함» : World → Entity → Entity → Prop
+
+opaque «□단서» : Quantity.Value → World → Entity → Prop
+opaque «□적용배제» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -578,11 +580,7 @@ opaque «징수사건» : World → Entity → Entity → Prop
 
 opaque «시기이후» : World → Entity → Entity → Prop
 
-opaque «제15조_고지» : World → Entity → Entity → Prop
-
 opaque «지방행정제재징수법» : World → Prop
-
-opaque «제20조1항_분할납부» : World → Entity → Prop
 
 opaque «납부기간이후» : World → Entity → Entity → Prop
 
@@ -624,8 +622,6 @@ opaque «개발비용산정» : World → Entity → Prop
 
 opaque «국가지방자치단체준공인가» : World → Entity → Entity → Prop
 
-opaque «제9조3항단서» : World → Entity → Prop
-
 opaque «부령» : World → Entity → Prop
 
 opaque «상인» : World → Entity → Prop
@@ -665,8 +661,6 @@ opaque «행정심판청구» : World → Entity → Prop
 opaque «중앙토지수용위원회» : World → Entity → Prop
 
 opaque «심리의결재결» : World → Entity → Prop
-
-opaque «행정심판법제6조적용배제» : World → Entity → Prop
 
 --| 개발이익 환수에 관한 법률 · L001829.A2.I1 · 정의 «개발이익»
 def «개발이익» : World → Entity → Prop :=
@@ -1235,7 +1229,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 징수권 (x 는 개발부담금을 징수할 수 있는 권리), 환급권 (x 는 개발부담금의 과오납금을 환급받을 권리)
     subject := fun w (x, a, e) => ((«징수권» w x) ∨ («환급권» w x))
     --| 조건: 행사가능 (사건 e 시점부터 권리 x 를 행사할 수 있음), 미행사 (권리 x 를 기간 동안 행사하지 아니함), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, a, e) => ((«행사가능» w a x) ∧ («미행사» w x e) ∧ («기간» w e) ∧ («5년» w e))
+    cond := fun w (x, a, e) => ((«행사가능» w a x) ∧ («미행사» w x e) ∧ («기간» w e) ∧ (Quantity.denotes w e (.period { years := 5 })))
     --| 행위: 소멸시효 (x 는 소멸시효), 완성 (소멸시효 y 가 권리 x 에 대해 완성됨)
     act := fun w (x, a, e) => (∃ s : Entity, ((«소멸시효» w s) ∧ («완성» w s x))) }
 
@@ -1478,7 +1472,7 @@ def A24.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 납부의무자 (x 는 납부 의무자)
     subject := fun w (x, e, y, d) => («납부의무자» w x)
     --| 조건: 국가지방자치단체준공인가 (x 가 국가나 지방자치단체로부터 개발사업 준공인가 등을 받음 (I1 조건)), 제9조3항단서 (x 가 제9조제3항 단서 경우에 해당), 명세서 (x 는 개발비용 산정에 필요한 명세서), 개발비용산정 (제11조에 따른 개발비용 산정)
-    cond := fun w (x, e, y, d) => (((«국가지방자치단체준공인가» w x e) ∨ («제9조3항단서» w x)) ∧ («명세서» w d) ∧ («개발비용산정» w d))
+    cond := fun w (x, e, y, d) => (((«국가지방자치단체준공인가» w x e) ∨ («□단서» (.ref "L001829.A9.P3") w x)) ∧ («명세서» w d) ∧ («개발비용산정» w d))
     --| 행위: 제출 (e 는 명세서 제출 행위), 시장군수구청장 (제2조 제1항 등에 따른 시장ㆍ군수ㆍ구청장), 대통령령위임
     act := fun w (x, e, y, d) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e d ∧ («시장군수구청장» w y) ∧ («대통령령위임» w e))) }
 
@@ -1492,7 +1486,7 @@ def A25.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 개발부담금부과대상 (k 는 개발부담금의 부과 대상인 개발사업), 인가등 (c 는 사업 k 에 대해 행정청이 한 인가등), 인가등일 (a 는 인가등을 한 날)
     cond := fun w (x, k, a, e) => (∃ d : Entity, ((«개발부담금부과대상» w k) ∧ («인가등» w a k) ∧ Sym.«행위자» w a x ∧ («인가등일» w a d)))
     --| 행위: 사실 (e 는 인가등을 한 사실), 시장군수구청장 (제2조 제1항 등에 따른 시장ㆍ군수ㆍ구청장), 15일이내 (15일 이내)
-    act := fun w (x, k, a, e) => (∃ d y : Entity, (∃ e c : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («사실» w c) ∧ («시장군수구청장» w y) ∧ (Sym.timely "15일 이내" "L001829" w d e)))) }
+    act := fun w (x, k, a, e) => (∃ d y : Entity, (∃ e c : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («사실» w c) ∧ («시장군수구청장» w y) ∧ (Quantity.span .le ({ days := 15 }) w d e)))) }
 
 --| 개발이익 환수에 관한 법률 · L001829.A25.P2 · 규범 N2 (obligation)
 def A25.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1503,7 +1497,7 @@ def A25.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 부과 (x 가 개발부담금을 부과한다), 개발부담금부과대상 (k 는 개발부담금의 부과 대상인 개발사업), 부과일 (d 는 개발부담금 부과일)
     cond := fun w (x, k, d, e) => ((«부과» w x k) ∧ («개발부담금부과대상» w k) ∧ («부과일» w d k))
     --| 행위: 통보사항 (c 는 대상 사업·납부의무자·부과금액·사업기간·부과일 등에 관한 사항), 국토교통부장관 (x 는 국토교통부장관), 국세청장 (x 는 국세청장), 15일이내 (15일 이내), 국토교통부령규정
-    act := fun w (x, k, d, e) => (∃ e c : Entity, ((«통보» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («통보사항/1» w c) ∧ (∃ y : Entity, ((«국토교통부장관» w y) ∧ Sym.«상대방» w e y)) ∧ (∃ z : Entity, ((«국세청장» w z) ∧ Sym.«상대방» w e z)) ∧ (Sym.timely "15일 이내" "L001829" w d e) ∧ («국토교통부령규정» w c))) }
+    act := fun w (x, k, d, e) => (∃ e c : Entity, ((«통보» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («통보사항/1» w c) ∧ (∃ y : Entity, ((«국토교통부장관» w y) ∧ Sym.«상대방» w e y)) ∧ (∃ z : Entity, ((«국세청장» w z) ∧ Sym.«상대방» w e z)) ∧ (Quantity.span .le ({ days := 15 }) w d e) ∧ («국토교통부령규정» w c))) }
 
 --| 개발이익 환수에 관한 법률 · L001829.A26.P1 · 규범 N1 (permission)
 def A26.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
@@ -1526,7 +1520,7 @@ def A26.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 행정심판청구 (e 는 행정심판의 청구 행위)
     cond := fun w (e, y, k) => (∃ e : Entity, ((«행정심판청구» w e) ∧ Sym.«대상» w e k))
     --| 행위: 중앙토지수용위원회 (x 는 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률에 따른 중앙토지수용위원회), 심리의결재결 (e 는 심리ㆍ의결하여 재결하는 행위), 행정심판법제6조적용배제 (행정심판법 제6조가 이 사건에는 적용되지 않음)
-    act := fun w (e, y, k) => (∃ y : Entity, ((«중앙토지수용위원회» w y) ∧ Sym.«행위자» w e y ∧ («심리의결재결» w e) ∧ («행정심판법제6조적용배제» w k))) }
+    act := fun w (e, y, k) => (∃ y : Entity, ((«중앙토지수용위원회» w y) ∧ Sym.«행위자» w e y ∧ («심리의결재결» w e) ∧ («□적용배제» (.ref "L001363.A6") w k))) }
 
 --| 개발이익 환수에 관한 법률 · L001829.A5.P2 · 간주 «하나의 개발사업»
 def A5.P2 : Deeming :=

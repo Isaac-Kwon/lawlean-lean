@@ -1,0 +1,92 @@
+{
+ "counts": {
+  "kept_kind": 1,
+  "ref_unresolved": 1,
+  "typed": 2,
+  "typed_generic": 2,
+  "unparsed": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "공무원법69조사유",
+   "owner": "A4.N1",
+   "ref": {
+    "art": 69,
+    "law_unresolved": true
+   },
+   "src": "L001408.A4",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "국회법166조범죄확정벌금",
+   "owner": "A4.N1",
+   "src": "L001408.A4",
+   "status": "typed",
+   "stem": "□범죄확정벌금",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001416.A166"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제3조1항3호해당",
+   "owner": "A4.N1",
+   "src": "L001408.A4",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "별표2수당",
+   "owner": "A7.N1",
+   "reason": "digits not understood: '2'",
+   "src": "L001408.A7",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "매월20일지급",
+   "owner": "A8.N1",
+   "reason": "digits not understood: '20'",
+   "src": "L001408.A8",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "수당6개월분",
+   "owner": "A15.N2",
+   "src": "L001408.A15",
+   "status": "typed",
+   "stem": "수당□분",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수당1년분",
+   "owner": "A15.N2",
+   "reason": "digits not understood: '1'",
+   "src": "L001408.A15",
+   "status": "unparsed"
+  }
+ ]
+}

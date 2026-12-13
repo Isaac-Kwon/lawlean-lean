@@ -1,0 +1,310 @@
+{
+ "counts": {
+  "typed": 17,
+  "typed_denotes": 2,
+  "typed_generic": 15
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1조목적",
+   "owner": "A2.N1",
+   "src": "L001987.A2.I1",
+   "status": "typed",
+   "stem": "□목적",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001987.A1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항행위",
+   "owner": "A7.N2",
+   "src": "L001987.A7.P2",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001987.A7.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "1좌이상",
+   "owner": "A15.N1",
+   "src": "L001987.A15.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "t": "count",
+      "unit": "좌"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "출자좌수20퍼센트초과",
+   "owner": "A15.N2",
+   "src": "L001987.A15.P2",
+   "status": "typed",
+   "stem": "출자좌수□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "den": 100,
+      "num": 20,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "개최전10일",
+   "owner": "A19.N2",
+   "src": "L001987.A19.P2",
+   "status": "typed",
+   "stem": "개최전□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "출석찬성3분의2",
+   "owner": "A28.N1",
+   "src": "L001987.A28",
+   "status": "typed",
+   "stem": "출석찬성□",
+   "values": [
+    {
+     "den": 3,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5분의1이상",
+   "owner": "A39.N1",
+   "src": "L001987.A39.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 5,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "출석조합원3분의2찬성",
+   "owner": "A39.N4",
+   "src": "L001987.A39.P3",
+   "status": "typed",
+   "stem": "출석조합원□찬성",
+   "values": [
+    {
+     "den": 3,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제40조1항8호죄",
+   "owner": "A40_2.N1",
+   "src": "L001987.A40_2",
+   "status": "typed",
+   "stem": "□죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001987.A40.P1.I8"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "정기총회7일전",
+   "owner": "A44.N2",
+   "src": "L001987.A44.P2",
+   "status": "typed",
+   "stem": "정기총회□전",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "매회계연도경과후3개월이내",
+   "owner": "A48.N1",
+   "src": "L001987.A48.P1",
+   "status": "typed",
+   "stem": "매회계연도경과후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "100분의10",
+   "owner": "A49.N1",
+   "src": "L001987.A49.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "den": 100,
+     "num": 10,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "100분의50이상",
+   "owner": "A50.N5",
+   "src": "L001987.A50.P2.I1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 100,
+      "num": 50,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간내2주",
+   "owner": "A53.N2",
+   "src": "L001987.A53.P2",
+   "status": "typed",
+   "stem": "기간내□",
+   "values": [
+    {
+     "t": "period",
+     "weeks": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제65조사업",
+   "owner": "A77.N1",
+   "src": "L001987.A77.P1",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001987.A65"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "위반행위제85조",
+   "owner": "A87.N1",
+   "src": "L001987.A87",
+   "status": "typed",
+   "stem": "위반행위□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001987.A85"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제4조제2항위반",
+   "owner": "A88.N1",
+   "src": "L001987.A88.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001987.A4.P2"
+    }
+   ]
+  }
+ ]
+}

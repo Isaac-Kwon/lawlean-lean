@@ -27,6 +27,8 @@ opaque Chujinsiljeok1 : World → Entity → Prop
 opaque Teuksuoegukeogyoyukjinheungpilyosahang : World → Entity → Prop
 opaque Pyeongga1 : World → Entity → Prop
 
+opaque QJijeonghakgyo : Quantity.Value → World → Entity → Prop
+
 opaque Gyoyukgiban : World → Entity → Prop
 
 opaque Gyoyukgihoe : World → Entity → Prop
@@ -60,8 +62,6 @@ opaque Eohakjisikgyoyuk : World → Entity → Prop
 opaque Teuksuoegukeojeonmunjisikgusa : World → Entity → Prop
 
 opaque Hakgyo : World → Entity → Prop
-
-opaque Je8jojijeonghakgyo : World → Entity → Prop
 
 opaque Chojungdeunggyowonteuksuoegukeogyoyukdamdang : World → Entity → Prop
 
@@ -243,7 +243,7 @@ def Teuksuoegukeojeonmuninryeok : World → Entity → Prop :=
   fun w x => ((Saram w x) ∧ (Teuksuoegukeojeonmunjisikgusa w x))
 
 def Teuksuoegukeojeonmungyoyukgigwan : World → Entity → Prop :=
-  fun w x => ((Hakgyo w x) ∧ (Je8jojijeonghakgyo w x))
+  fun w x => ((Hakgyo w x) ∧ (QJijeonghakgyo (.ref "L012498.A8") w x))
 
 def Teuksuoegukeogyowon : World → Entity → Prop :=
   fun w x => ((Saram w x) ∧ ((Chojungdeunggyowonteuksuoegukeogyoyukdamdang w x) ∨ (Godeunggyowonteuksuoegukeogyoyukdamdang w x)))

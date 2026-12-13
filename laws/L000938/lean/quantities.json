@@ -1,0 +1,43 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 1,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항정보",
+   "owner": "A14_2.N2",
+   "src": "L000938.A14_2.P2",
+   "status": "typed",
+   "stem": "□정보",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000938.A14_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "5년경과",
+   "owner": "A18.N1",
+   "src": "L000938.A18",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  }
+ ]
+}

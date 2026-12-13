@@ -23,6 +23,8 @@ opaque «특별회계기준연도» : World → Entity → Prop
 opaque «특별회계사무» : World → Entity → Prop
 opaque «회계관계직원임명/1» : World → Entity → Prop
 
+opaque «□부터□사업관련연구개발부대사업» : Quantity.Value → Quantity.Value → World → Entity → Prop
+
 opaque «특별회계설치» : World → Entity → Entity → Prop
 
 opaque «하자» : World → Entity → Entity → Prop
@@ -36,8 +38,6 @@ opaque «에너지절약및신재생에너지사업» : World → Entity → Pro
 opaque «가스안전관리및유통개선사업» : World → Entity → Prop
 
 opaque «에너지복지사업» : World → Entity → Prop
-
-opaque «제1호부터제5호사업관련연구개발부대사업» : World → Entity → Prop
 
 opaque «에너지및자원사업특별회계» : World → Entity → Prop
 
@@ -179,7 +179,7 @@ opaque «감독공무원» : World → Entity → Entity → Entity → Prop
 
 --| 에너지 및 자원사업 특별회계법 · L000298.A2 · 정의 «에너지및자원관련사업»
 def «에너지및자원관련사업» : World → Entity → Prop :=
-  fun w x => ((«에너지및지하자원개발등사업» w x) ∨ («에너지및자원산업구조조정사업» w x) ∨ («에너지절약및신재생에너지사업» w x) ∨ («가스안전관리및유통개선사업» w x) ∨ («에너지복지사업» w x) ∨ («제1호부터제5호사업관련연구개발부대사업» w x))
+  fun w x => ((«에너지및지하자원개발등사업» w x) ∨ («에너지및자원산업구조조정사업» w x) ∨ («에너지절약및신재생에너지사업» w x) ∨ («가스안전관리및유통개선사업» w x) ∨ («에너지복지사업» w x) ∨ («□부터□사업관련연구개발부대사업» (.ref "L000298.A2.I1") (.ref "L000298.A2.I5") w x))
 
 --| 에너지 및 자원사업 특별회계법 · L000298.A1 · 규범 N1 (constitutive)
 --| 조문은 목적을 함께 선언하며, 설치를 구성적 효과로 읽음. 목적 부분은 별도 규범이 아님

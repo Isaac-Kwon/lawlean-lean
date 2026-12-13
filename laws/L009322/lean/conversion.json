@@ -5,32 +5,12 @@
    "term": "<<100분의5이상>>"
   },
   {
-   "ident": "T10bunui2ihabyeongyeong",
-   "term": "<<10분의2이하변경>>"
-  },
-  {
-   "ident": "T10bunui2ihabyeongyeong1",
-   "term": "<<10분의2이하변경/1>>"
-  },
-  {
-   "ident": "T17myeongisang",
-   "term": "<<17명이상>>"
-  },
-  {
-   "ident": "T25myeongiha",
-   "term": "<<25명이하>>"
-  },
-  {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
-  },
-  {
    "ident": "T3bunui2isang",
    "term": "<<3분의2이상>>"
   },
   {
-   "ident": "T4nyeon",
-   "term": "<<4년>>"
+   "ident": "QByeongyeong",
+   "term": "<<□변경>>"
   },
   {
    "ident": "Gachuk",
@@ -185,8 +165,12 @@
    "term": "<<기타수입금>>"
   },
   {
-   "ident": "Nalbuteo30ilinae",
-   "term": "<<날부터30일이내>>"
+   "ident": "NalbuteoQ",
+   "term": "<<날부터□>>"
+  },
+  {
+   "ident": "NameunimgiQ",
+   "term": "<<남은임기□>>"
   },
   {
    "ident": "Napbu",
@@ -477,8 +461,8 @@
    "term": "<<부위원장/1>>"
   },
   {
-   "ident": "Buwiwonjang2myeong",
-   "term": "<<부위원장2명>>"
+   "ident": "BuwiwonjangQ",
+   "term": "<<부위원장□>>"
   },
   {
    "ident": "Buuijang",
@@ -841,8 +825,8 @@
    "term": "<<위원장/2>>"
   },
   {
-   "ident": "Wiwonjang1myeong",
-   "term": "<<위원장1명>>"
+   "ident": "WiwonjangQ",
+   "term": "<<위원장□>>"
   },
   {
    "ident": "Wiwonjangjungyoinjeong",
@@ -941,12 +925,8 @@
    "term": "<<임기>>"
   },
   {
-   "ident": "Imgi2nyeon",
-   "term": "<<임기2년>>"
-  },
-  {
-   "ident": "Imgi4nyeon",
-   "term": "<<임기4년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
    "ident": "Imuigeochulgeum",
@@ -1029,6 +1009,10 @@
    "term": "<<재적위원>>"
   },
   {
+   "ident": "JaejeokwiwonQChulseok",
+   "term": "<<재적위원□출석>>"
+  },
+  {
    "ident": "Jaejeong",
    "term": "<<재정>>"
   },
@@ -1079,10 +1063,6 @@
   {
    "ident": "Jeot",
    "term": "<<젖>>"
-  },
-  {
-   "ident": "Je33jowibanhaengwi",
-   "term": "<<제33조위반행위>>"
   },
   {
    "ident": "Jechul",
@@ -1261,6 +1241,10 @@
    "term": "<<출석/1>>"
   },
   {
+   "ident": "ChulseokwiwonQChanseong",
+   "term": "<<출석위원□찬성>>"
+  },
+  {
    "ident": "Tupyo",
    "term": "<<투표>>"
   },
@@ -1275,6 +1259,10 @@
   {
    "ident": "Tupyogyeolgwattoneunpyeji",
    "term": "<<투표결과또는폐지>>"
+  },
+  {
+   "ident": "TupyoilQ",
+   "term": "<<투표일□>>"
   },
   {
    "ident": "Tupyojeolcha",

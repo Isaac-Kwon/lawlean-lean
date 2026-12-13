@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제29조제1항범죄",
+   "owner": "def:미수범처벌",
+   "src": "L013662.A30",
+   "status": "typed",
+   "stem": "□범죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013662.A29.P1"
+    }
+   ]
+  }
+ ]
+}

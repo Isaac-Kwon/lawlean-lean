@@ -34,8 +34,6 @@ opaque «수입금» : World → Entity → Prop
 
 opaque «관서운영경비잔액» : World → Entity → Prop
 
-opaque «국고금관리법제7조» : World → Entity → Prop
-
 opaque «재외공관직접사용허가» : World → Entity → Prop
 def «재외공관직접사용허가».delegated : Delegated Unit :=
   { src := "L000003.A2", instrument := "대통령령", what := "직접 사용의 방법·절차 등 세부 사항" }

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011175
 open Lawlean Lawlean.Sym
 
-opaque «3회이상» : World → Entity → Prop
 opaque «개발» : World → Entity → Prop
 opaque «개정/1» : World → Entity → Prop
 opaque «공표» : World → Entity → Prop
@@ -55,6 +54,10 @@ opaque «학교급식영양관리» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 opaque «효력정지/1» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «정지기간□» : Quantity.Value → World → Entity → Prop
+opaque «취소후□경과» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -175,8 +178,6 @@ opaque «영양식생활프로그램» : World → Entity → Prop
 opaque «건강» : World → Entity → Prop
 
 opaque «교육사항» : World → Entity → Entity → Prop
-
-opaque «제1항교육» : World → Entity → Prop
 
 opaque «영양관리사업실시» : World → Entity → Entity → Prop
 
@@ -382,8 +383,6 @@ opaque «면허취소» : World → Entity → Entity → Prop
 
 opaque «면허정지» : World → Entity → Entity → Prop
 
-opaque «제1호사유» : World → Entity → Prop
-
 opaque «정지기간업무» : World → Entity → Entity → Prop
 
 opaque «반복정지» : World → Entity → Prop
@@ -401,8 +400,6 @@ opaque «신고완료» : World → Entity → Prop
 opaque «행정처분기준» : World → Entity → Prop
 def «행정처분기준».delegated : Delegated Unit :=
   { src := "L011175.A21.P3", instrument := "대통령령", what := "행정처분의 세부 기준(위반 유형·정도 참작)" }
-
-opaque «정지기간6개월이내» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -443,8 +440,6 @@ opaque «자격증대여» : World → Entity → Entity → Entity → Prop
 opaque «자격정지처분이력» : World → Entity → Entity → Prop
 
 opaque «처분사유위반» : World → Entity → Entity → Prop
-
-opaque «제21조제3항준용» : World → Entity → Prop
 
 opaque «비용» : World → Entity → Prop
 
@@ -952,7 +947,7 @@ def A16.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 정신질환자 (x 는 정신질환자 (타 법령 정의)), 전문의적합인정 (전문의 y 가 x 를 영양사로서 적합하다고 인정), 감염병환자 (x 는 감염병환자 (타 법령 정의)), 보건복지부령감염자 (x 는 보건복지부령으로 정하는 감염병환자), 마약중독자 (x 는 마약·대마 또는 향정신성의약품 중독자), 면허취소처분 (사건 k 는 x 에 대한 영양사 면허 취소처분), 취소후1년경과 (사건 k 로부터 1년 이내 (정량 기간))
-    cond := fun w x => (((«정신질환자» w x) ∧ ¬ (∃ y : Entity, (Sym.evaluative2 "전문의가 영양사로서 적합하다고 인정하는" "" w y x))) ∨ ((«감염병환자» w x) ∧ («보건복지부령감염자» w x)) ∨ («마약중독자» w x) ∨ (∃ k : Entity, ((«면허취소처분» w k x) ∧ (Sym.timely "그 취소된 날부터 1년이 지나지 아니한" "" w k x))))
+    cond := fun w x => (((«정신질환자» w x) ∧ ¬ (∃ y : Entity, (Sym.evaluative2 "전문의가 영양사로서 적합하다고 인정하는" "" w y x))) ∨ ((«감염병환자» w x) ∧ («보건복지부령감염자» w x)) ∨ («마약중독자» w x) ∨ (∃ k : Entity, ((«면허취소처분» w k x) ∧ («취소후□경과» (.period { years := 1 }) w k x))))
     --| 행위: 면허받다 (x 가 면허 c 를 받은 상태)
     act := fun w x => (∃ c : Entity, ¬ («면허받다» w x c)) }
 
@@ -1150,7 +1145,7 @@ def A21.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, y, m, i) => («보건복지부장관» w x)
     --| 조건: 영양사 (x 는 영양사), 면허 (c 는 영양사 면허), 면허받다 (x 가 면허 c 를 받은 상태), 제1호사유 (x 가 제16조제1호부터 제3호까지의 어느 하나에 해당함)
-    cond := fun w (x, y, m, i) => ((«영양사» w y) ∧ («면허» w m) ∧ («면허받다» w y m) ∧ («제1호사유» w y) ∧ («제1호사유» w i))
+    cond := fun w (x, y, m, i) => ((«영양사» w y) ∧ («면허» w m) ∧ («면허받다» w y m) ∧ («□사유» (.ref "L011175.A21.P1.I1") w y) ∧ («□사유» (.ref "L011175.A21.P1.I1") w i))
     --| 행위: 면허취소 (사건 e 가 면허 y 의 취소 처분임)
     act := fun w (x, y, m, i) => (∃ e : Entity, ((«면허취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m)) }
 
@@ -1164,7 +1159,7 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 영양사 (x 는 영양사), 면허 (c 는 영양사 면허), 면허받다 (x 가 면허 c 를 받은 상태), 중대위생사고 (x 가 식중독 등 중대한 위생 사고 발생에 직무상 책임이 있음), 면허대여 (x 가 면허를 타인 y 에게 대여하여 사용하게 함)
     cond := fun w (x, y, m) => ((«영양사» w y) ∧ («면허» w m) ∧ («면허받다» w y m) ∧ ((∃ i : Entity, ((OT.evaluative "중대한 사고 발생에 직무상의 책임이 있는 경우" "L011175.A21.P2.I1" w i) ∧ Sym.«행위자» w i y)) ∨ (∃ k : Entity, («면허대여» w y k))))
     --| 행위: 면허정지 (사건 e 가 면허 y 의 정지 명령임), 기간 (x 는 기간 (시점에서 시점까지)), 정지기간6개월이내 (정지 기간 d 가 6개월 이내임)
-    act := fun w (x, y, m) => (∃ e d : Entity, ((«면허정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ («기간» w d) ∧ («정지기간6개월이내» w d))) }
+    act := fun w (x, y, m) => (∃ e d : Entity, ((«면허정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ («기간» w d) ∧ («정지기간□» (.bound .le (.period { months := 6 })) w d))) }
 
 --| 국민영양관리법 · L011175.A21.P4 · 규범 N4 (obligation)
 def A21.N4 : NormB (Entity × Entity) :=
@@ -1247,7 +1242,7 @@ def A23_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 자격증대여 (x 가 y 에게 자격증 z 를 빌려줌), 처분사유위반 (x 가 제23조제3항을 위반함 (k 는 위반 사건))
     cond := fun w (x, y, k) => (∃ w' z : Entity, ((«임상영양사» w y) ∧ («자격증대여» w y z w') ∧ («처분사유위반» w y k)))
     --| 행위: 자격정지처분 (사건 e 로 임상영양사 x 의 자격을 정지시킴 (y 는 자격)), 정지기간6개월이내 (정지 기간 d 가 6개월 이내임), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, k) => (∃ d : Entity, (∃ e : Entity, ((«자격정지처분/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ («정지기간6개월이내» w d) ∧ («기간» w d)))) }
+    act := fun w (x, y, k) => (∃ d : Entity, (∃ e : Entity, ((«자격정지처분/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ («정지기간□» (.bound .le (.period { months := 6 })) w d) ∧ («기간» w d)))) }
 
 --| 국민영양관리법 · L011175.A23_2.P2 · 규범 N2 (power)
 def A23_2.N2 : NormB (Entity × Entity × Entity) :=
@@ -1256,7 +1251,7 @@ def A23_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, y, k) => («보건복지부장관» w x)
     --| 조건: 자격정지처분이력 (x 가 사건 k 로 자격정지처분을 받은 이력 (3회 이상 판단용))
-    cond := fun w (x, y, k) => ((«임상영양사» w y) ∧ («자격정지처분이력» w y k) ∧ («3회이상» w k))
+    cond := fun w (x, y, k) => ((«임상영양사» w y) ∧ («자격정지처분이력» w y k) ∧ (Quantity.denotes w k (.bound .ge (.count 3 "회"))))
     --| 행위: 자격취소 (사건 e 로 임상영양사 x 의 자격 y 를 취소함)
     act := fun w (x, y, k) => (∃ e : Entity, ((«자격취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e y)) }
 

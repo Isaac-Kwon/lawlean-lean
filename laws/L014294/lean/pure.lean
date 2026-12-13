@@ -944,21 +944,24 @@ def A30.I1 : SanctionB :=
     subject := fun w x => True
     trigger := fun w x => (Deungrokdoejianeundongryeoksusangrejeogiguunhang w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 def A30.I2 : SanctionB :=
   { src := "L014294.A30.I2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => True
     trigger := fun w x => (Siheomunhangheogaeopiunhang w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 def A30.I3 : SanctionB :=
   { src := "L014294.A30.I3", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => True
     trigger := fun w x => (Anjeongeomsamisugeomttoneunbulhapgyeokunhang w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 def A32.P1.I1 : SanctionB :=
   { src := "L014294", sort := "과태료", imposer := "해양경찰청장 또는 시장ㆍ군수ㆍ구청장", mandatory := true

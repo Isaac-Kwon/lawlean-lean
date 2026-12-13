@@ -27,6 +27,11 @@ opaque «적용» : World → Entity → Entity → Prop
 opaque «피보험자/1» : World → Entity → Prop
 opaque «필요자료» : World → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반처벌» : Quantity.Value → World → Entity → Prop
+
+opaque «특경법14조준용» : World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
@@ -189,8 +194,6 @@ opaque «형» : World → Entity → Prop
 
 opaque «상습» : World → Entity → Prop
 
-opaque «제8조위반» : World → Entity → Entity → Prop
-
 opaque «가중형» : World → Entity → Entity → Prop
 
 opaque «미수범» : World → Entity → Prop
@@ -249,17 +252,13 @@ opaque «사람» : World → Entity → Prop
 
 opaque «범죄» : World → Entity → Prop
 
-opaque «제11조위반처벌» : World → Entity → Prop
-
-opaque «특경법14조준용» : World → Entity → Prop
-
 --| 보험사기방지 특별법 · L012521.A4 · 정의 «보험계약자등»
 def «보험계약자등» : World → Entity → Entity → Prop :=
   fun w y p => ((«보험계약자» w y p) ∨ («피보험자» w y p) ∨ («보험금취득자» w y p) ∨ («이해관계자» w y p))
 
 --| 보험사기방지 특별법 · L012521.A8 · 정의 «보험사기죄»
 def «보험사기죄» : World → Entity → Prop :=
-  fun w c => (∃ x : Entity, («제8조위반» w c x))
+  fun w c => (∃ x : Entity, («□위반» (.ref "L012521.A8") w c x))
 
 --| 보험사기방지 특별법 · L012521.A10 · 정의 «미수범8»
 def «미수범8» : World → Entity → Prop :=
@@ -469,7 +468,7 @@ def A9.N1 : NormB (Entity × Entity) :=
   { src := "L012521.A9"
     kind := .declaration
     --| 주체: 상습 (x 는 상습으로 범한 행위 (반복성)), 제8조위반 (c 는 사건 x 가 제8조의 죄를 범한 것)
-    subject := fun w (x, c) => ((«상습» w x) ∧ («제8조위반» w c x))
+    subject := fun w (x, c) => ((«상습» w x) ∧ («□위반» (.ref "L012521.A8") w c x))
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 가중형 (c 의 형이 가중됨 (기본 형의 2분의 1까지))
@@ -529,9 +528,9 @@ def A16.N1 : NormB (Entity) :=
   { src := "L012521.A16"
     kind := .declaration
     --| 주체: 제11조위반처벌 (x 는 보험사기방지 특별법 제11조를 위반하여 처벌받은 사람이다)
-    subject := fun w x => («제11조위반처벌» w x)
+    subject := fun w x => («□위반처벌» (.ref "L012521.A11") w x)
     --| 조건: 제11조위반처벌 (x 는 보험사기방지 특별법 제11조를 위반하여 처벌받은 사람이다)
-    cond := fun w x => («제11조위반처벌» w x)
+    cond := fun w x => («□위반처벌» (.ref "L012521.A11") w x)
     --| 행위: 특경법14조준용 (x 에 대하여 특정경제범죄 가중처벌 등에 관한 법률 제14조를 준용한다)
     act := fun w x => («특경법14조준용» w x) }
 
@@ -543,6 +542,7 @@ def A14.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i y : Entity, (Sym.NormB.violatedBy A12.N1 w (x, i, y, e)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 end Lawlean.Sym.L012521

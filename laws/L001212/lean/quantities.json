@@ -1,0 +1,76 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 3,
+  "typed_generic": 2,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "undeclared",
+   "name": "민법489조사유",
+   "owner": "A9.N2",
+   "ref": {
+    "art": 489,
+    "law_unresolved": true
+   },
+   "src": "L001212.A9.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조2항1호사유",
+   "owner": "A9_2.N1",
+   "src": "L001212.A9_2.P1",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001212.A9.P2.I1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조2항3호사유",
+   "owner": "A9_2.N1",
+   "src": "L001212.A9_2.P1",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001212.A9.P2.I3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "5일이내",
+   "owner": "A13.N2",
+   "src": "L001212.A13.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 5,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

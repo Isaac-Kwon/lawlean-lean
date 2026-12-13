@@ -28,7 +28,6 @@ opaque «자» : World → Entity → Prop
 opaque «재해예방» : World → Entity → Prop
 opaque «재해예방체계정비목적» : World → Entity → Prop
 opaque «정비보수조치/1» : World → Entity → Prop
-opaque «제15조행위/3» : World → Entity → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «준공검사받다/1» : World → Entity → Prop
 opaque «지체없이» : World → Entity → Entity → Prop
@@ -39,6 +38,10 @@ opaque «필요» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «협의/2» : World → Entity → Entity → Prop
 opaque «확인점검/1» : World → Entity → Prop
+
+opaque «□규정공사» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Entity → Prop
+opaque «□허가» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -80,8 +83,6 @@ opaque «관리기관» : World → Entity → Prop
 opaque «소규모공공시설관리» : World → Entity → Prop
 
 opaque «허가받은자» : World → Entity → Prop
-
-opaque «제12조허가» : World → Entity → Prop
 
 opaque «도급받은자» : World → Entity → Prop
 
@@ -319,8 +320,6 @@ opaque «준공고시사건» : World → Entity → Prop
 
 opaque «준공검사완료고시» : World → Entity → Prop
 
-opaque «제1항규정공사» : World → Entity → Prop
-
 opaque «공유수면점용허가» : World → Entity → Prop
 
 opaque «도시군계획결정» : World → Entity → Prop
@@ -384,8 +383,6 @@ opaque «협의» : World → Entity → Entity → Entity → Prop
 opaque «협의성립» : World → Entity → Prop
 
 opaque «관할토지수용위원회» : World → Entity → Prop
-
-opaque «제15조행위» : World → Entity → Entity → Prop
 
 opaque «공익사업토지준용» : World → Prop
 
@@ -481,7 +478,7 @@ def «위험도평가» : World → Entity → Entity → Prop :=
 
 --| 소규모 공공시설 안전관리 등에 관한 법률 · L012334.A2.I6 · 정의 «사업시행자»
 def «사업시행자» : World → Entity → Prop :=
-  fun w x => ((«관리청» w x) ∨ ((«허가받은자» w x) ∧ («제12조허가» w x)) ∨ («도급받은자» w x))
+  fun w x => ((«관리청» w x) ∨ ((«허가받은자» w x) ∧ («□허가» (.ref "L012334.A12") w x)) ∨ («도급받은자» w x))
 
 --| 소규모 공공시설 안전관리 등에 관한 법률 · L012334.A6.P1 · 정의 «관리기준»
 def «관리기준» : World → Entity → Prop :=
@@ -1005,7 +1002,7 @@ def A13.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리청이아닌자 (x 는 관리청이 아닌 자(국가·지방자치단체 제외))
     subject := fun w (x, e, c) => («관리청이아닌자» w x)
     --| 조건: 허가신청 (x 가 공사시행 허가 신청을 함), 의제인허가 (x 는 제13조제1항 각 호의 다른 법률에 따른 인ㆍ허가등 (의제 대상)), 제1항규정공사 (x 는 제13조제1항에 따라 의제되는 인ㆍ허가등 대상 사항)
-    cond := fun w (x, e, c) => (∃ h : Entity, ((«허가신청» w h x) ∧ («의제인허가» w c) ∧ («제1항규정공사» w c)))
+    cond := fun w (x, e, c) => (∃ h : Entity, ((«허가신청» w h x) ∧ («의제인허가» w c) ∧ («□규정공사» (.ref "L012334.A13.P1") w c)))
     --| 행위: 제출관련서류 (사건 e 로 x 가 신청에 관련서류 c 를 함께 제출함), 허가신청 (x 가 공사시행 허가 신청을 함)
     act := fun w (x, e, c) => (∃ e2 : Entity, ((«제출관련서류» w e2 x c) ∧ («허가신청» w e2 x))) }
 
@@ -1017,7 +1014,7 @@ def A13.N4 : NormB (Entity × Entity) :=
     --| 주체: 관리청 (x 는 소규모 공공시설을 관리하는 시장·군수·구청장 등)
     subject := fun w (x, e) => («관리청» w x)
     --| 조건: 공사시행허가 (관리청 x 가 사건 e 로 소규모 공공시설 공사 시행을 허가함), 제1항규정공사 (x 는 제13조제1항에 따라 의제되는 인ㆍ허가등 대상 사항), 협의사항 (사건 c 는 관계 행정기관장과 협의한 사항 (제13조 제1항 각 호 사항 포함))
-    cond := fun w (x, e) => (∃ c : Entity, ((«공사시행허가» w c x) ∧ («제1항규정공사» w c) ∧ (∃ z : Entity, ((«협의사항» w c z) ∧ («협의사항» w c z)))))
+    cond := fun w (x, e) => (∃ c : Entity, ((«공사시행허가» w c x) ∧ («□규정공사» (.ref "L012334.A13.P1") w c) ∧ (∃ z : Entity, ((«협의사항» w c z) ∧ («협의사항» w c z)))))
     --| 행위: 관계행정기관협의 (사건 e 는 관리청 x 가 관계 행정기관장과 미리 협의하는 행위)
     act := fun w (x, e) => (∃ e2 y : Entity, ((«관계행정기관협의/3» w e2 x y) ∧ («미리» w e2 e))) }
 
@@ -1029,7 +1026,7 @@ def A13.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리청이아닌자 (x 는 관리청이 아닌 자(국가·지방자치단체 제외))
     subject := fun w (x, e, c) => («관리청이아닌자» w x)
     --| 조건: 준공검사신청 (x 가 준공검사 신청을 함), 제1항규정공사 (x 는 제13조제1항에 따라 의제되는 인ㆍ허가등 대상 사항)
-    cond := fun w (x, e, c) => (∃ h : Entity, ((«준공검사신청» w h x) ∧ («제1항규정공사» w c)))
+    cond := fun w (x, e, c) => (∃ h : Entity, ((«준공검사신청» w h x) ∧ («□규정공사» (.ref "L012334.A13.P1") w c)))
     --| 행위: 제출관련서류 (사건 e 로 x 가 신청에 관련서류 c 를 함께 제출함), 준공검사신청 (x 가 준공검사 신청을 함)
     act := fun w (x, e, c) => (∃ e2 : Entity, ((«제출관련서류» w e2 x c) ∧ («준공검사신청» w e2 x))) }
 
@@ -1041,7 +1038,7 @@ def A13.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리청 (x 는 소규모 공공시설을 관리하는 시장·군수·구청장 등)
     subject := fun w (x, e, c) => («관리청» w x)
     --| 조건: 준공검사완료고시 (사건 e 는 제12조제4항에 따른 준공검사 완료 고시), 제1항규정공사 (x 는 제13조제1항에 따라 의제되는 인ㆍ허가등 대상 사항), 의제인허가 (x 는 제13조제1항 각 호의 다른 법률에 따른 인ㆍ허가등 (의제 대상))
-    cond := fun w (x, e, c) => (∃ k : Entity, ((«준공검사완료고시» w k) ∧ («제1항규정공사» w c) ∧ («의제인허가» w c)))
+    cond := fun w (x, e, c) => (∃ k : Entity, ((«준공검사완료고시» w k) ∧ («□규정공사» (.ref "L012334.A13.P1") w c) ∧ («의제인허가» w c)))
     --| 행위: 관계행정기관협의 (사건 e 는 관리청 x 가 관계 행정기관장과 미리 협의하는 행위)
     act := fun w (x, e, c) => (∃ e2 y : Entity, ((«관계행정기관협의/3» w e2 x y) ∧ («미리» w e2 e))) }
 
@@ -1091,7 +1088,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업시행자 (x 는 관리청, 제12조에 따라 관리청의 허가를 받은 자, 또는 관리청으로부터 사업을 도급 받은 자)
     subject := fun w (x, k, a) => («사업시행자» w x)
     --| 조건: 손실 (x 는 제15조 행위로 인해 받은 손실), 제15조행위 (행위 a 는 제15조에 따른 행위로 사람 x 에게 손실 k 를 발생시킴)
-    cond := fun w (x, k, a) => (∃ y : Entity, ((«손실» w k) ∧ («제15조행위/3» w a y k)))
+    cond := fun w (x, k, a) => (∃ y : Entity, ((«손실» w k) ∧ («□행위» (.ref "L012334.A15") w a y k)))
     --| 행위: 손실보상 (사건 e 는 손실 k 에 대한 보상 행위 (사건, 손실))
     act := fun w (x, k, a) => (∃ y : Entity, (∃ e : Entity, ((«손실보상» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))) }
 

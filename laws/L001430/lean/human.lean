@@ -9,7 +9,6 @@ open Lawlean Lawlean.Sym
 
 opaque «공포/1» : World → Entity → Prop
 opaque «공포일/2» : World → Entity → Entity → Prop
-opaque «국회법98조3항전단» : World → Entity → Prop
 opaque «내용해석적용시기» : World → Entity → Prop
 opaque «둘이상» : World → Entity → Prop
 opaque «법» : World → Entity → Prop
@@ -24,6 +23,9 @@ opaque «전문첨부/1» : World → Entity → Prop
 opaque «전자» : World → Entity → Prop
 opaque «종이» : World → Entity → Prop
 opaque «표시/1» : World → Entity → Prop
+
+opaque «□번호» : Quantity.Value → World → Entity → Prop
+opaque «□전단» : Quantity.Value → World → Entity → Prop
 
 opaque «법령» : World → Entity → Prop
 
@@ -134,8 +136,6 @@ opaque «표지» : World → Entity → Entity → Prop
 opaque «국회규칙» : World → Entity → Prop
 def «국회규칙».delegated : Delegated Unit :=
   { src := "L001430.A10.P2", instrument := "국회규칙", what := "국회의장 공포 법률 번호의 따로 표시 방식" }
-
-opaque «제1항번호» : World → Entity → Prop
 
 opaque «조약» : World → Entity → Prop
 
@@ -373,7 +373,7 @@ def A10.N2 : NormB (Entity × Entity) :=
     --| 주체: 법률 (x 는 국회가 의결한 법률), 대통령령 (x 는 대통령령), 총리령 (x 는 총리령), 부령 (x 는 부령)
     subject := fun w (x, c) => ((«법률» w x) ∨ («대통령령» w x) ∨ («총리령» w x) ∨ («부령» w x))
     --| 조건: 제1항번호 (x 는 제10조 제1항의 번호)
-    cond := fun w (x, c) => («제1항번호» w c)
+    cond := fun w (x, c) => («□번호» (.ref "L001430.A10.P1") w c)
     --| 행위: 표시 (e 는 번호를 법률·대통령령·총리령·각 부령별로 표시하는 행위, c 는 그 번호)
     act := fun w (x, c) => (∃ e : Entity, ((«표시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c))
     --| 면제: 국회의장공포 (x 는 국회의장이 공포하는 법률)
@@ -399,7 +399,7 @@ def A11.N2 : NormB (Entity × Entity) :=
     --| 주체: 국회의장 (x 는 국회의장)
     subject := fun w (e, m) => (∃ x : Entity, («국회의장» w x))
     --| 조건: 법률 (x 는 국회가 의결한 법률)
-    cond := fun w (e, m) => (∃ c x : Entity, ((«국회법98조3항전단» w e) ∧ Sym.«행위자» w e x ∧ («법률» w c) ∧ Sym.«내용» w e c))
+    cond := fun w (e, m) => (∃ c x : Entity, ((«□전단» (.ref "L001416.A98.P3") w e) ∧ Sym.«행위자» w e x ∧ («법률» w c) ∧ Sym.«내용» w e c))
     --| 행위: 일간신문 (x 는 서울특별시에서 발행되는 둘 이상의 일간신문), 게재 (x 가 사건 e 로 c 를 수단 m 에 게재한다)
     act := fun w (e, m) => (∃ c : Entity, (∃ n : Entity, ((«일간신문» w n) ∧ («서울특별시발행» w n) ∧ («둘이상» w n) ∧ («게재» w e c n)))) }
 

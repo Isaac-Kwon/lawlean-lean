@@ -1,16 +1,28 @@
 {
  "entries": [
   {
-   "ident": "T19seisang",
-   "term": "<<19세이상>>"
-  },
-  {
-   "ident": "T48siganinae",
-   "term": "<<48시간이내>>"
-  },
-  {
    "ident": "Timely",
    "term": "<<timely>>"
+  },
+  {
+   "ident": "QGakhosincheong",
+   "term": "<<□각호신청>>"
+  },
+  {
+   "ident": "QGigangyeonggwa",
+   "term": "<<□기간경과>>"
+  },
+  {
+   "ident": "QSincheongbateum",
+   "term": "<<□신청받음>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHudangigwan",
+   "term": "<<□후단기관>>"
   },
   {
    "ident": "Gaseokbang",
@@ -479,10 +491,6 @@
   {
    "ident": "Gunsabeopwon",
    "term": "<<군사법원>>"
-  },
-  {
-   "ident": "Gunsabeopwonbeopje2jo1hanghaedang",
-   "term": "<<군사법원법제2조1항해당>>"
   },
   {
    "ident": "Gwonhanpyosi",
@@ -1529,10 +1537,6 @@
    "term": "<<소년>>"
   },
   {
-   "ident": "Sonyeonbeop65jogigangyeonggwa",
-   "term": "<<소년법65조기간경과>>"
-  },
-  {
    "ident": "Sonyeonbeopgigangyeonggwa",
    "term": "<<소년법기간경과>>"
   },
@@ -1621,8 +1625,8 @@
    "term": "<<수사경력자료>>"
   },
   {
-   "ident": "Suyonggyeonggwa6gaewol",
-   "term": "<<수용경과6개월>>"
+   "ident": "SuyonggyeonggwaQ",
+   "term": "<<수용경과□>>"
   },
   {
    "ident": "Suyonggigwansuyong",
@@ -2161,8 +2165,8 @@
    "term": "<<인정/1>>"
   },
   {
-   "ident": "Imgi2nyeon",
-   "term": "<<임기2년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
    "ident": "Imgigigan",
@@ -2395,18 +2399,6 @@
   {
    "ident": "Jeonghada",
    "term": "<<정하다>>"
-  },
-  {
-   "ident": "Je14joje1hanghudangigwan",
-   "term": "<<제14조제1항후단기관>>"
-  },
-  {
-   "ident": "Je1hanggakhosincheong",
-   "term": "<<제1항각호신청>>"
-  },
-  {
-   "ident": "Je1hangje1hosincheongbateum",
-   "term": "<<제1항제1호신청받음>>"
   },
   {
    "ident": "Je66jogigangyeonggwa",
@@ -2769,8 +2761,8 @@
    "term": "<<집행종료면제가석방>>"
   },
   {
-   "ident": "Jiphaengjongryohu3nyeon",
-   "term": "<<집행종료후3년>>"
+   "ident": "JiphaengjongryohuQ",
+   "term": "<<집행종료후□>>"
   },
   {
    "ident": "Jiphaengchamgojaryo",

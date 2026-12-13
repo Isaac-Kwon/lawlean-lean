@@ -47,6 +47,8 @@ opaque «행정재정지원방안» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «확대요청/1» : World → Entity → Prop
 
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
@@ -174,8 +176,6 @@ opaque «특성화지정» : World → Entity → Prop
 opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
   { src := "L011996.A6_2.P5", instrument := "대통령령", what := "지원전략의 내용, 수립절차 등 필요 사항" }
-
-opaque «5년주기» : World → Entity → Prop
 
 opaque «세부지원전략» : World → Entity → Prop
 
@@ -701,7 +701,7 @@ def A6_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, e, c) => («정부» w x)
     --| 조건: 시도기본계획 (x 는 시ㆍ도 기본계획), 시도시행계획 (x 는 시ㆍ도 시행계획), 5년주기 (사건 e 가 5년마다 반복되는 주기)
-    cond := fun w (x, e, c) => (((«시도기본계획» w c) ∨ («시도시행계획» w c)) ∧ («5년주기» w e))
+    cond := fun w (x, e, c) => (((«시도기본계획» w c) ∨ («시도시행계획» w c)) ∧ («□주기» (.period { years := 5 }) w e))
     --| 행위: 수립 (e 는 개체 c 를 수립하는 사건), 지원전략 (x 는 대학과 지역의 동반성장을 위한 지원전략)
     act := fun w (x, e, c) => ((«수립» w e c) ∧ Sym.«행위자» w e x ∧ («지원전략» w c)) }
 

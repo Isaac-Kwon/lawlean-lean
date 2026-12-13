@@ -1,0 +1,104 @@
+{
+ "counts": {
+  "typed": 5,
+  "typed_denotes": 2,
+  "typed_generic": 2,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "경과5년",
+   "owner": "A5.N12",
+   "src": "L011209.A5.P6",
+   "status": "typed",
+   "stem": "경과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5일이내",
+   "owner": "A8.N4",
+   "src": "L011209.A8.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 5,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일이내",
+   "owner": "A9.N6",
+   "src": "L011209.A9.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사업계획제1항사항포함",
+   "owner": "A12.N2",
+   "src": "L011209.A12.P2",
+   "status": "typed",
+   "stem": "사업계획□사항포함",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011209.A12.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "30일이내",
+   "owner": "A12.N3",
+   "src": "L011209.A12.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

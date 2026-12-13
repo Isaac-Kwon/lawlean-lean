@@ -7,11 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001132
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «200시간» : World → Entity → Prop
-opaque «24시간내» : World → Entity → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «7일» : World → Entity → Prop
 opaque «가정법원미설치지역/1» : World → Entity → Prop
 opaque «가정폭력범죄경합/1» : World → Entity → Prop
 opaque «가정폭력범죄관련» : World → Entity → Entity → Prop
@@ -81,7 +76,6 @@ opaque «재신청/3» : World → Entity → Entity → Entity → Prop
 opaque «쟁송» : World → Entity → Prop
 opaque «정당한사유» : World → Entity → Prop
 opaque «제1심법원» : World → Entity → Entity → Prop
-opaque «제2호송치/1» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -109,6 +103,12 @@ opaque «행위개요기재/1» : World → Entity → Prop
 opaque «현장» : World → Entity → Prop
 opaque «형사소송법규정» : World → Entity → Prop
 opaque «형제자매» : World → Entity → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□송치» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□처분» : Quantity.Value → World → Entity → Prop
+opaque «동행영장미집행□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
 
@@ -204,8 +204,6 @@ opaque «고소요건범죄» : World → Entity → Prop
 
 opaque «피해자명시반대» : World → Entity → Prop
 
-opaque «제1항적용» : World → Entity → Entity → Prop
-
 opaque «조건» : World → Entity → Entity → Prop
 
 opaque «상담조건부기소유예» : World → Entity → Entity → Entity → Prop
@@ -288,8 +286,6 @@ opaque «통지받음» : World → Entity → Entity → Prop
 
 opaque «동일범죄사실공소» : World → Entity → Entity → Entity → Prop
 
-opaque «제46조송치» : World → Entity → Prop
-
 opaque «공범» : World → Entity → Entity → Prop
 
 opaque «공소시효» : World → Entity → Prop
@@ -301,8 +297,6 @@ opaque «가정보호사건송치» : World → Entity → Entity → Prop
 opaque «시효진행» : World → Entity → Entity → Prop
 
 opaque «처분불처분결정확정» : World → Entity → Prop
-
-opaque «제2호송치» : World → Entity → Entity → Prop
 
 opaque «공범시효정지효력» : World → Entity → Entity → Prop
 
@@ -400,8 +394,6 @@ opaque «집행하게함» : World → Entity → Entity → Entity → Prop
 
 opaque «동행영장집행» : World → Entity → Entity → Prop
 
-opaque «동행영장미집행1년» : World → Entity → Entity → Prop
-
 opaque «사건송치» : World → Entity → Entity → Entity → Prop
 
 opaque «집행사실통지» : World → Entity → Entity → Entity → Prop
@@ -425,8 +417,6 @@ opaque «이익» : World → Entity → Prop
 opaque «약속» : World → Entity → Entity → Prop
 
 opaque «직권선임» : World → Entity → Entity → Prop
-
-opaque «형사소송법33조1항사유» : World → Entity → Prop
 
 opaque «비용지급» : World → Entity → Entity → Prop
 
@@ -569,8 +559,6 @@ opaque «보호처분기간» : World → Entity → Prop
 opaque «기간초과» : World → Entity → Entity → Prop
 
 opaque «사회봉사수강시간» : World → Entity → Prop
-
-opaque «제40조처분» : World → Entity → Prop
 
 opaque «사회봉사수강처분» : World → Entity → Prop
 
@@ -844,8 +832,6 @@ opaque «집행정지» : World → Entity → Entity → Prop
 opaque «정하지아니함» : World → Entity → Entity → Prop
 
 opaque «준용대상» : World → Entity → Entity → Prop
-
-opaque «민사소송법162조2항» : World → Entity → Prop
 
 opaque «소송촉진특례법» : World → Entity → Prop
 
@@ -1148,7 +1134,7 @@ def A9.N3 : NormB (Entity × Entity) :=
     --| 조건: 고소요건범죄 (x 는 고소가 있어야 공소를 제기할 수 있는 가정폭력범죄), 고소없음또는취소 (사건 k 에서 고소가 없거나 취소되었다 (고소가 있어야 공소를 제기할 수 있는 가정폭력범죄)), 피해자명시반대 (x 는 피해자의 명시적인 의사에 반하여 공소를 제기할 수 없는 가정폭력범죄), 처벌불희망의사 (피해자 x 가 사건 k 에서 처벌을 희망하지 아니한다는 명시적 의사표시를 하였거나 처벌희망 의사표시를 철회함)
     cond := fun w (x, k) => (((«고소요건범죄» w k) ∧ («고소없음또는취소» w x k)) ∨ ((«피해자명시반대» w k) ∧ («처벌불희망의사» w x k)))
     --| 행위: 제1항적용 (사건 k 에 제9조제1항을 적용할 수 있다)
-    act := fun w (x, k) => («제1항적용» w x k) }
+    act := fun w (x, k) => («□적용» (.ref "L001132.A9.P1") w x k) }
 
 --| 가정폭력범죄의 처벌 등에 관한 특례법 · L001132.A9_2 · 규범 N1 (permission)
 --| may 양태: 할 수 있다(재량)
@@ -1245,7 +1231,7 @@ def A13.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 송치결정 (x 는 제11조제1항 또는 제12조에 따른 송치결정), 이송지휘 (e 는 검사가 사건 k 에 대해 내린 이송지휘), 가정폭력행위자 (x 는 가정폭력행위자)
     cond := fun w (x, i, k, e) => ((«송치결정» w k) ∧ («이송지휘» w e k) ∧ («가정폭력행위자» w i) ∧ («구금» w x i))
     --| 행위: 인도 (x 는 물건의 인도 (동산 물권양도의 효력요건)), 관할법원시군 (x 는 제10조에 따른 관할 법원이 있는 시(행정시 포함)·군)
-    act := fun w (x, i, k, e) => (∃ e2 : Entity, ((«인도» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 i ∧ («관할법원시군» w x) ∧ («24시간내» w e e2))) }
+    act := fun w (x, i, k, e) => (∃ e2 : Entity, ((«인도» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 i ∧ («관할법원시군» w x) ∧ (Quantity.span .le ({ hours := 24 }) w e e2))) }
 
 --| 가정폭력범죄의 처벌 등에 관한 특례법 · L001132.A13.P1 · 규범 N2 (obligation)
 def A13.N2 : NormB (Entity × Entity × Entity) :=
@@ -1301,7 +1287,7 @@ def A16.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 공소청 (x 는 공소청 (각급 공소청))
     subject := fun w (x, y, c, k, e) => («공소청» w x)
     --| 조건: 보호처분확정 (k 는 제40조제1항제4호~제8호의 보호처분이 확정된 사건), 가정폭력행위자 (x 는 가정폭력행위자), 범죄사실 (x 는 사건 y 의 범죄사실), 제46조송치 (k 는 제46조에 따라 송치된 사건)
-    cond := fun w (x, y, c, k, e) => ((«보호처분확정» w k) ∧ («가정폭력행위자» w y) ∧ («범죄사실» w c k) ∧ ¬ («제46조송치» w k))
+    cond := fun w (x, y, c, k, e) => ((«보호처분확정» w k) ∧ («가정폭력행위자» w y) ∧ («범죄사실» w c k) ∧ ¬ («□송치» (.ref "L001132.A46") w k))
     --| 행위: 동일범죄사실공소 (사건 e 에서 x 가 y 에 대해 범죄사실 c 로 다시 공소를 제기함)
     act := fun w (x, y, c, k, e) => (∃ e : Entity, («동일범죄사실공소/4» w e x y c)) }
 
@@ -1313,11 +1299,11 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 가정폭력범죄 (x 는 가정폭력으로서 법에 열거된 죄에 해당하는 것)
     subject := fun w (x, k, i) => («가정폭력범죄» w i)
     --| 조건: 가정보호사건 (가정폭력범죄로 인하여 보호처분의 대상이 되는 사건), 송치 (사건 y 를 기관 z 에 송치한다), 처분불처분결정확정 (a 는 제37조제1항 처분을 하지 아니한다는 제1호 사유 결정이 확정된 사건), 제2호송치 (k 가 제27조제2항, 제37조제2항 또는 제46조에 따라 송치된 사건)
-    cond := fun w (x, k, i) => ((«가정보호사건» w k) ∧ («가정폭력범죄관련» w k i) ∧ («송치/1» w k) ∧ ¬ ((«처분불처분결정확정» w k) ∨ («제2호송치/1» w k)))
+    cond := fun w (x, k, i) => ((«가정보호사건» w k) ∧ («가정폭력범죄관련» w k i) ∧ («송치/1» w k) ∧ ¬ ((«처분불처분결정확정» w k) ∨ («□송치» (.ref "L001132.A17.P1.I2") w k)))
     --| 행위: 시효정지 (x 는 공소시효 진행이 정지된 상태)
     act := fun w (x, k, i) => («시효정지» w i)
     --| 면제: 처분불처분결정확정 (a 는 제37조제1항 처분을 하지 아니한다는 제1호 사유 결정이 확정된 사건), 제2호송치 (k 가 제27조제2항, 제37조제2항 또는 제46조에 따라 송치된 사건)
-    exempt := fun w (x, k, i) => ((«처분불처분결정확정» w k) ∨ («제2호송치/1» w k)) }
+    exempt := fun w (x, k, i) => ((«처분불처분결정확정» w k) ∨ («□송치» (.ref "L001132.A17.P1.I2") w k)) }
 
 --| 가정폭력범죄의 처벌 등에 관한 특례법 · L001132.A17.P2 · 규범 N2 (declaration)
 def A17.N2 : NormB (Entity × Entity × Entity) :=
@@ -1485,7 +1471,7 @@ def A27.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, i, k, y) => («법원» w x)
     --| 조건: 소재불분명 (가정폭력행위자의 소재가 분명하지 않음), 동행영장미집행1년 (사건 e 에서 동행영장을 1년 이상 집행하지 못함), 지방공소청검사 (x 는 관할법원에 대응하는 지방공소청 검사)
-    cond := fun w (x, i, k, y) => ((OT.evaluative "가정폭력행위자의 소재가 분명하지 아니하여" "L001132.A27.P2" w i) ∧ («동행영장미집행1년» w k i) ∧ («지방공소청검사» w y))
+    cond := fun w (x, i, k, y) => ((OT.evaluative "가정폭력행위자의 소재가 분명하지 아니하여" "L001132.A27.P2" w i) ∧ («동행영장미집행□» (.period { years := 1 }) w k i) ∧ («지방공소청검사» w y))
     --| 행위: 사건송치 (법원 x 가 사건 y 를 z 에게 송치함)
     act := fun w (x, i, k, y) => («사건송치» w x k y) }
 
@@ -1544,7 +1530,7 @@ def A28.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, y, i) => («법원» w x)
     --| 조건: 가정폭력행위자 (x 는 가정폭력행위자), 형사소송법33조1항사유 (형사소송법 제33조제1항 각 호의 어느 하나에 해당하는 경우)
-    cond := fun w (x, y, i) => ((«가정폭력행위자» w y) ∧ («형사소송법33조1항사유» w y))
+    cond := fun w (x, y, i) => ((«가정폭력행위자» w y) ∧ («□사유» (.ref "L001671.A33.P1") w y))
     --| 행위: 직권선임 (법원이 직권으로 y 를 x 의 보조인으로 선임한다), 변호사 (x 는 변호사)
     act := fun w (x, y, i) => (∃ e : Entity, ((«직권선임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto1 : Entity, ((«변호사» w auto1) ∧ Sym.«내용» w e auto1)))) }
 
@@ -1833,7 +1819,7 @@ def A41.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, b) => True
     --| 조건: 제40조처분 (x 는 제40조제1항 제1호·제3호·제5호~제8호의 보호처분), 보호처분기간 (x 는 보호처분의 기간)
-    cond := fun w (x, b) => ((«제40조처분» w x) ∧ («보호처분기간» w x))
+    cond := fun w (x, b) => ((«□처분» (.ref "L001132.A40") w x) ∧ («보호처분기간» w x))
     --| 행위: 기간초과 (x 의 보호처분 기간이 y 를 초과함)
     act := fun w (x, b) => («기간초과» w x b) }
 
@@ -1847,7 +1833,7 @@ def A41.N2 : NormB (Entity × Entity) :=
     --| 조건: 사회봉사수강처분 (x 는 제40조제1항 제4호의 사회봉사·수강명령), 사회봉사수강시간 (x 는 사회봉사·수강명령의 시간)
     cond := fun w (x, t) => ((«사회봉사수강처분» w x) ∧ («사회봉사수강시간» w t))
     --| 행위: 기간초과 (x 의 보호처분 기간이 y 를 초과함)
-    act := fun w (x, t) => (∃ auto5 : Entity, ((«200시간» w auto5) ∧ («기간초과» w t auto5))) }
+    act := fun w (x, t) => (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { hours := 200 })) ∧ («기간초과» w t auto5))) }
 
 --| 가정폭력범죄의 처벌 등에 관한 특례법 · L001132.A43.P1 · 규범 N1 (power)
 --| 사법경찰관리는 형사소송법 정의 후보(L001671.A197) 이며 암묵정의로 둠
@@ -2089,7 +2075,7 @@ def A55_3.N1 : NormB (Entity × Entity) :=
     --| 조건: 피해자보호명령 (x 는 가정폭력행위자에게 내려지는 피해자보호명령)
     cond := fun w (x, e) => («피해자보호명령» w x)
     --| 행위: 보호기간 (e 는 피해자보호명령 x 의 기간), 초과 (e 의 합산 처분기간이 상한을 초과한다 (사건 k)), 연장결정 (e 는 피해자보호명령 x 의 기간을 2개월 단위로 연장하는 결정)
-    act := fun w (x, e) => (∃ g : Entity, ((«보호기간» w e x) ∧ (∃ auto10 : Entity, ((«1년» w auto10) ∧ («초과» w g auto10))) ∧ ¬ («연장결정» w e x)))
+    act := fun w (x, e) => (∃ g : Entity, ((«보호기간» w e x) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 1 })) ∧ («초과» w g auto10))) ∧ ¬ («연장결정» w e x)))
     --| 면제: 연장요건 (피해자의 보호를 위하여 그 기간의 연장이 필요하다고 인정하는 경우), 연장결정 (e 는 피해자보호명령 x 의 기간을 2개월 단위로 연장하는 결정)
     exempt := fun w (x, e) => ((OT.evaluative "피해자의 보호를 위하여 그 기간의 연장이 필요하다고 인정하는 경우" "L001132.A55_3.P1" w x) ∧ (∃ d : Entity, («연장결정» w d x))) }
 
@@ -2103,7 +2089,7 @@ def A55_3.N2 : NormB (Entity × Entity) :=
     --| 조건: 피해자보호명령 (x 는 가정폭력행위자에게 내려지는 피해자보호명령)
     cond := fun w (x, e) => («피해자보호명령» w x)
     --| 행위: 합산기간 (x 의 종전 처분기간과 연장·변경 후 기간의 합산 기간), 초과 (e 의 합산 처분기간이 상한을 초과한다 (사건 k))
-    act := fun w (x, e) => (∃ g : Entity, ((«합산기간» w e x) ∧ (∃ auto11 : Entity, ((«3년» w auto11) ∧ («초과» w g auto11))))) }
+    act := fun w (x, e) => (∃ g : Entity, ((«합산기간» w e x) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { years := 3 })) ∧ («초과» w g auto11))))) }
 
 --| 가정폭력범죄의 처벌 등에 관한 특례법 · L001132.A55_4.P1 · 규범 N1 (permission)
 --| 제55조의2제1항 각 호 내용은 참조 규범에서 상속
@@ -2343,7 +2329,7 @@ def A60.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 배상명령항고 (x 가 배상명령 y 에 대하여 항고함), 사건 (x 는 소송·수사 사건)
     cond := fun w (x, y, a, e) => ((«배상명령항고» w x y) ∧ («사건» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 지체없이 (사건 a 로부터 사건 e 까지 지체 없이), 기한내 (3개월 이내에)
-    act := fun w (x, y, a, e) => ((Sym.timely "지체 없이" "L001132.A54" w a e) ∧ (∃ auto12 : Entity, ((«7일» w auto12) ∧ («기한내/3» w a e auto12)))) }
+    act := fun w (x, y, a, e) => ((Sym.timely "지체 없이" "L001132.A54" w a e) ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { days := 7 })) ∧ («기한내/3» w a e auto12)))) }
 
 --| 가정폭력범죄의 처벌 등에 관한 특례법 · L001132.A60.P4 · 규범 N6 (power)
 --| 대법원에 7일 이내에 재항고
@@ -2391,7 +2377,7 @@ def A62.N1 : NormB (Entity) :=
     --| 조건: 정하지아니함 (c 는 사건 k 에서 이 장에서 정하지 않은 사항)
     cond := fun w c => (∃ k : Entity, («정하지아니함» w c k))
     --| 행위: 소송촉진특례법 (x 는 소송촉진 등에 관한 특례법 규정), 민사소송법규정 (x 는 민사소송법 관련 규정), 민사소송법162조2항 (x 는 민사소송법 제162조제2항 (준용에서 제외)), 준용대상 (c 는 준용 대상 규정 r 의 관련 규정)
-    act := fun w c => (∀ r : Entity, (((«소송촉진특례법» w r) ∨ ((«민사소송법규정» w r) ∧ ¬ («민사소송법162조2항» w r))) → («준용대상» w c r))) }
+    act := fun w c => (∀ r : Entity, (((«소송촉진특례법» w r) ∨ ((«민사소송법규정» w r) ∧ ¬ (Quantity.denotes w r (.ref "L001700.A162.P2")))) → («준용대상» w c r))) }
 
 --| 가정폭력범죄의 처벌 등에 관한 특례법 · L001132.A66 · 규범 N1 (obligation)
 --| N1 은 sanction 슬롯이므로 규범 본문이 아니라 제재로 처리; 아래 sanctions 참조

@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010508
 open Lawlean Lawlean.Sym
 
-opaque «18개월» : World → Entity → Prop
-opaque «3개월» : World → Entity → Prop
-opaque «7일이내» : World → Entity → Prop
 opaque «개별국제항해선박/1» : World → Entity → Prop
 opaque «개선명령불이행/2» : World → Entity → Entity → Prop
 opaque «개선시정명령/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -87,7 +84,6 @@ opaque «인지» : World → Entity → Prop
 opaque «장관» : World → Entity → Prop
 opaque «재심사신청/1» : World → Entity → Prop
 opaque «재평가실시/3» : World → Entity → Entity → Entity → Prop
-opaque «점검7일전/1» : World → Entity → Prop
 opaque «점검업무수행/3» : World → Entity → Entity → Entity → Prop
 opaque «정보제공/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «주기/1» : World → Entity → Prop
@@ -125,6 +121,10 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협정체결/1» : World → Entity → Prop
 opaque «확인목적» : World → Entity → Entity → Prop
 opaque «효력정지종료» : World → Entity → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «점검□전» : Quantity.Value → World → Entity → Prop
+opaque «지정후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -169,8 +169,6 @@ opaque «대한민국국적» : World → Entity → Prop
 opaque «여객선» : World → Entity → Prop
 
 opaque «화물선» : World → Entity → Prop
-
-opaque «총톤수500톤이상» : World → Entity → Prop
 
 opaque «이동식해상구조물» : World → Entity → Prop
 
@@ -410,10 +408,6 @@ opaque «보안확보조치» : World → Entity → Entity → Prop
 
 opaque «총톤수» : World → Entity → Entity → Nat
 
-opaque «100톤이상» : World → Entity → Prop
-
-opaque «300톤이상» : World → Entity → Prop
-
 opaque «표시방법정함» : World → Entity → Prop
 def «표시방법정함».delegated : Delegated Unit :=
   { src := "L010508.A18.P2", instrument := "해양수산부령", what := "선박식별번호의 표시방법 및 표시위치 등" }
@@ -465,8 +459,6 @@ opaque «통보시한연장» : World → Entity → Entity → Prop
 opaque «행정소송제기» : World → Entity → Entity → Prop
 
 opaque «재심절차완료» : World → Entity → Entity → Prop
-
-opaque «행정소송법18조해당» : World → Entity → Prop
 
 opaque «항만시설보안책임자지정» : World → Entity → Entity → Prop
 
@@ -1032,8 +1024,6 @@ opaque «행정처분세부기준» : World → Entity → Prop
 def «행정처분세부기준».delegated : Delegated Unit :=
   { src := "L010508.A40.P5", instrument := "해양수산부령", what := "행정처분의 세부기준 및 지도·감독 등" }
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «증거인멸» : World → Entity → Prop
 
 opaque «증거» : World → Entity → Prop
@@ -1059,8 +1049,6 @@ opaque «선박등» : World → Entity → Prop
 opaque «점검계획통보» : World → Entity → Entity → Entity → Prop
 
 opaque «점검계획» : World → Entity → Prop
-
-opaque «점검7일전» : World → Entity → Entity → Prop
 
 opaque «통보절차생략» : World → Entity → Entity → Prop
 
@@ -1542,7 +1530,7 @@ def A7.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 총괄보안책임자 (x 는 국제항해선박소유자가 지정한 총괄보안책임자), 지정 (x 가 y 를 총괄보안책임자로 지정하는 행위)
     cond := fun w (x, z, e) => (∃ z : Entity, ((«총괄보안책임자» w z) ∧ («지정» w x z)))
     --| 행위: 통보 (e 는 보안등급 c 를 대상 상대에게 알리는 사건), 해양수산부장관 (x 는 해양수산부장관), 지정사실 (c 는 총괄보안책임자 지정 사실)
-    act := fun w (x, z, e) => (∃ e c : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«해양수산부장관» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ Sym.«내용» w e c ∧ («지정사실» w c z) ∧ («7일이내» w e))) }
+    act := fun w (x, z, e) => (∃ e c : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«해양수산부장관» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ Sym.«내용» w e c ∧ («지정사실» w c z) ∧ (Quantity.denotes w e (.bound .le (.period { days := 7 }))))) }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A7.P2 · 규범 N5 (declaration)
 --| N4 준용 취지의 선언
@@ -1781,7 +1769,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 변경사항발생 (x 의 선박이력기록부 기재사항 중 변경사항 y 가 발생한다), 선박이력기록부 (x 는 선박이력기록부(선명·선박식별번호·소유자·선적지 등이 기재된 장부))
     cond := fun w (x, b, a) => ((«변경사항발생» w x b) ∧ («선박이력기록부» w b))
     --| 행위: 교부 (사건 e 에서 행위자가 상대방에게 대상을 교부함), 선박이력기록부 (x 는 선박이력기록부(선명·선박식별번호·소유자·선적지 등이 기재된 장부)), 비치 (사건 e 에서 원본을 주된 사무소에 비치함), 3개월이내 (3개월 이내)
-    act := fun w (x, b, a) => (∃ i : Entity, (∃ e c : Entity, ((«교부» w e c x) ∧ («선박이력기록부» w c) ∧ («비치/4» w e x i c) ∧ (Sym.timely "3개월 이내" "L010508.A16.P2" w a e)))) }
+    act := fun w (x, b, a) => (∃ i : Entity, (∃ e c : Entity, ((«교부» w e c x) ∧ («선박이력기록부» w c) ∧ («비치/4» w e x i c) ∧ (Quantity.span .le ({ months := 3 }) w a e)))) }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A16.P3 · 규범 N3 (obligation)
 def A16.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1870,7 +1858,7 @@ def A18.N1 : NormB (Entity × Entity) :=
   { src := "L010508.A18.P1"
     kind := .obligation
     --| 주체: 국제항해선박 (x 는 국제항해선박), 여객선 (x 는 여객선), 100톤이상 (x 의 총톤수가 100톤 이상이다), 화물선 (x 는 총톤수 500톤 이상의 화물선), 300톤이상 (x 의 총톤수가 300톤 이상이다)
-    subject := fun w (x, c) => ((«국제항해선박» w x) ∧ (((«여객선» w x) ∧ («100톤이상» w x)) ∨ ((«화물선» w x) ∧ («300톤이상» w x))))
+    subject := fun w (x, c) => ((«국제항해선박» w x) ∧ (((«여객선» w x) ∧ (Quantity.denotes w x (.bound .ge (.amount (mkRat 100 1) "t")))) ∨ ((«화물선» w x) ∧ (Quantity.denotes w x (.bound .ge (.amount (mkRat 300 1) "t"))))))
     --| 조건: 선박식별번호 (번호 y 는 선박 x 의 선박식별번호(제18조제1항))
     cond := fun w (x, c) => («선박식별번호/1» w c)
     --| 행위: -
@@ -1948,7 +1936,7 @@ def A21.N3 : NormB (Entity × Entity) :=
     --| 행위: 행정소송제기 (x 가 사건 e 로 행정소송을 제기함)
     act := fun w (x, e) => ¬ (∃ e : Entity, ((«행정소송제기/1» w e) ∧ Sym.«행위자» w e x))
     --| 면제: 행정소송법18조해당 (x 가 행정소송법 제18조제2항·제3항 사유에 해당)
-    exempt := fun w (x, e) => («행정소송법18조해당» w x) }
+    exempt := fun w (x, e) => («□해당» (.ref "L001218.A18") w x) }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A23.P1 · 규범 N1 (obligation)
 --| 자격요건은 해양수산부령 위임; 효율적 수행 목적절 포함
@@ -1984,7 +1972,7 @@ def A23.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 항만시설보안책임자지정 (x 가 y 를 항만시설보안책임자로 지정함)
     cond := fun w (x, z, i) => («항만시설보안책임자지정» w x z)
     --| 행위: 통보사실 (사건 e 로 사실 c 를 통보함), 해양수산부장관 (x 는 해양수산부장관), 지정후7일이내 (7일 이내)
-    act := fun w (x, z, i) => (∃ e c : Entity, ((«통보사실» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto17 : Entity, ((«해양수산부장관» w auto17) ∧ Sym.«상대방» w e auto17)) ∧ Sym.«내용» w e c ∧ (Sym.timely "7일 이내" "L010508.A23.P2" w z e))) }
+    act := fun w (x, z, i) => (∃ e c : Entity, ((«통보사실» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto17 : Entity, ((«해양수산부장관» w auto17) ∧ Sym.«상대방» w e auto17)) ∧ Sym.«내용» w e c ∧ («지정후□» (.bound .le (.period { days := 7 })) w z e))) }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A23.P3.I1 · 규범 N5 (power)
 --| 제25조 참조
@@ -2949,7 +2937,7 @@ def A39.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 종사자 (x 는 승무원·경비·검색인력을 포함한 보안업무 종사자)
     cond := fun w (x, b, y, k) => ((«소속보안책임자» w b x) ∧ («종사자» w y))
     --| 행위: 보안훈련실시 (사건 e 에서 책임자 b 가 종사자 y 에게 보안훈련을 실시함), 보안훈련주기 (사건 e 의 주기는 3개월 이내)
-    act := fun w (x, b, y, k) => (∃ e : Entity, ((«보안훈련실시» w e b y) ∧ Sym.«행위자» w e b ∧ Sym.«상대방» w e y ∧ («보안훈련주기» w e k) ∧ (∃ auto33 : Entity, ((«3개월» w auto33) ∧ («기간이내» w k auto33))))) }
+    act := fun w (x, b, y, k) => (∃ e : Entity, ((«보안훈련실시» w e b y) ∧ Sym.«행위자» w e b ∧ Sym.«상대방» w e y ∧ («보안훈련주기» w e k) ∧ (∃ auto33 : Entity, ((Quantity.denotes w auto33 (.period { months := 3 })) ∧ («기간이내» w k auto33))))) }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A39.P3 · 규범 N3 (obligation)
 --| 해양수산부령 위임 부분은 delegated 기호로 두었음
@@ -2974,7 +2962,7 @@ def A39.N4 : NormB (Entity) :=
     --| 조건: 합동보안훈련실시 (사건 e 에서 합동보안훈련이 매년 1회 이상 실시됨)
     cond := fun w e => («합동보안훈련실시» w e e)
     --| 행위: 보안훈련간격 (사건 e 의 간격은 18개월을 초과하지 않음)
-    act := fun w e => ¬ (∃ auto34 : Entity, ((«18개월» w auto34) ∧ («보안훈련간격» w e auto34))) }
+    act := fun w e => ¬ (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.period { months := 18 })) ∧ («보안훈련간격» w e auto34))) }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A39.P4 · 규범 N5 (obligation)
 def A39.N5 : NormB (Entity × Entity × Entity) :=
@@ -3013,7 +3001,7 @@ def A40.N3 : NormB (Entity × Entity × Entity) :=
     --| 면제: -
     exempt := fun w (x, y, e) => False
     --| 대체 이행: 제1호해당 (x 는 제3항 제1호에 해당하는 보안교육기관), 지정취소 (행위자 x 가 개체 i 의 지정을 취소함)
-    alt := fun w (x, y, e) => ((«제1호해당» w y) → (∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))) }
+    alt := fun w (x, y, e) => ((«□해당» (.ref "L010508.A40.P3.I1") w y) → (∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))) }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A40.P4 · 규범 N4 (obligation)
 def A40.N4 : NormB (Entity × Entity × Entity) :=
@@ -3070,7 +3058,7 @@ def A41.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, y) => («출입점검예정» w e x)
     --| 행위: 점검계획통보 (사건 e 에서 행위자 x 가 상대방 y 에게 점검계획 c 를 통보함), 점검7일전 (사건 e 가 점검 7일 전까지 이루어짐)
-    act := fun w (x, e, y) => (∃ c : Entity, ((«점검계획통보» w c x y) ∧ («점검7일전/1» w c)))
+    act := fun w (x, e, y) => (∃ c : Entity, ((«점검계획통보» w c x y) ∧ («점검□전» (.period { days := 7 }) w c)))
     --| 면제: 긴급필요 (x 에 긴급한 필요가 있다), 증거인멸우려 (x 에 증거인멸 등으로 점검 목적달성이 어렵다고 인정되는 사정 (불확정))
     exempt := fun w (x, e, y) => ((OT.evaluative "긴급한 필요가 있는 경우" "L010508.A6.P4" w e) ∨ (OT.evaluative "증거인멸 등으로 인하여 점검의 목적달성이 어렵다고 인정되는 경우" "L010508.A41.P4" w e)) }
 
@@ -3332,7 +3320,8 @@ def A47.N1 : SanctionB :=
     --| 부과 요건: 위법반입은닉 (행위 e 에서 행위자 x 가 대상 y 를 위법하게 반입ㆍ은닉한 행위), 항만시설, 항만내선박 (x 는 항만 내에 있는 선박)
     trigger := fun w x => (∃ y : Entity, (∃ e : Entity, ((«위법반입은닉» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ ((«항만시설» w y) ∨ («항만내선박» w y)))))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A48.I1 · 징역 (필수, 법원)
 def A48.I1 : SanctionB :=
@@ -3342,7 +3331,8 @@ def A48.I1 : SanctionB :=
     --| 부과 요건: 부정취득 (x 가 거짓이나 그 밖의 부정한 방법으로 증서 y 를 교부받음)
     trigger := fun w x => (∃ c : Entity, («부정취득» w x c))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A48.I2 · 징역 (필수, 법원)
 def A48.I2 : SanctionB :=
@@ -3352,7 +3342,8 @@ def A48.I2 : SanctionB :=
     --| 부과 요건: 무효증서비치항해 (x 가 효력이 정지되거나 상실된 증서 y 를 비치한 선박을 항해에 사용함)
     trigger := fun w x => (∃ c : Entity, («무효증서비치항해» w x c))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A48.I3 · 징역 (필수, 법원)
 def A48.I3 : SanctionB :=
@@ -3362,7 +3353,8 @@ def A48.I3 : SanctionB :=
     --| 부과 요건: 부정취득 (x 가 거짓이나 그 밖의 부정한 방법으로 증서 y 를 교부받음)
     trigger := fun w x => (∃ c : Entity, («부정취득» w x c))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A48.I4 · 징역 (필수, 법원)
 def A48.I4 : SanctionB :=
@@ -3372,7 +3364,8 @@ def A48.I4 : SanctionB :=
     --| 부과 요건: 무효확인서비치운영 (x 가 효력이 정지되거나 상실된 확인서 y 를 비치한 항만시설을 운영함)
     trigger := fun w x => (∃ c : Entity, («무효확인서비치운영» w x c))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A48.I4_2 · 징역 (필수, 법원)
 def A48.I4_2 : SanctionB :=
@@ -3382,7 +3375,8 @@ def A48.I4_2 : SanctionB :=
     --| 부과 요건: 부정지정받음 (x 가 거짓이나 그 밖의 부정한 방법으로 y 로 지정을 받음)
     trigger := fun w x => (∃ c : Entity, («부정지정받음» w x c))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A48.I5 · 징역 (필수, 법원)
 def A48.I5 : SanctionB :=
@@ -3392,7 +3386,8 @@ def A48.I5 : SanctionB :=
     --| 부과 요건: 부정지정받음 (x 가 거짓이나 그 밖의 부정한 방법으로 y 로 지정을 받음)
     trigger := fun w x => (∃ c : Entity, («부정지정받음» w x c))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A48.I6 · 징역 (필수, 법원)
 def A48.I6 : SanctionB :=
@@ -3402,7 +3397,8 @@ def A48.I6 : SanctionB :=
     --| 부과 요건: 부정지정받음 (x 가 거짓이나 그 밖의 부정한 방법으로 y 로 지정을 받음)
     trigger := fun w x => (∃ c : Entity, («부정지정받음» w x c))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A48.I7 · 징역 (필수, 법원)
 def A48.I7 : SanctionB :=
@@ -3412,7 +3408,8 @@ def A48.I7 : SanctionB :=
     --| 부과 요건: 개선명령불이행 (x 는 제41조제6항에 따른 개선명령·시정 조치를 이행하지 아니한 자)
     trigger := fun w x => (∃ c : Entity, («개선명령불이행/2» w x c))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A52.P1.I1 · 과태료 (필수, 해양수산부장관)
 def A52.P1.I1 : SanctionB :=
@@ -3422,7 +3419,8 @@ def A52.P1.I1 : SanctionB :=
     --| 부과 요건: 보안검색장비사용 (x 가 장비 i 를 보안검색에 사용함), 성능인증받음 (x 는 해양수산부장관의 성능 인증을 받은 보안검색장비)
     trigger := fun w x => (∃ i : Entity, ((«보안검색장비사용» w x i) ∧ ¬ («성능인증받음» w i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A52.P1.I2 · 과태료 (필수, 해양수산부장관)
 def A52.P1.I2 : SanctionB :=
@@ -3432,7 +3430,8 @@ def A52.P1.I2 : SanctionB :=
     --| 부과 요건: 기준절차위반 (x 가 사무 k 의 성능 인증 기준과 절차를 위반함)
     trigger := fun w x => (∃ k : Entity, («기준절차위반» w x k))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A52.P2.I1 · 과태료 (필수, 해양수산부장관)
 def A52.P2.I1 : SanctionB :=
@@ -3442,7 +3441,8 @@ def A52.P2.I1 : SanctionB :=
     --| 부과 요건: 총괄보안책임자지정 (x 가 y 를 총괄보안책임자로 지정함), 총괄보안책임자자격 (x 는 제7조제1항의 자격요건을 갖춘 자)
     trigger := fun w x => (∃ y : Entity, ((«총괄보안책임자지정» w x y) ∧ ¬ («총괄보안책임자자격» w y)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A52.P2.I2 · 과태료 (필수, 해양수산부장관)
 def A52.P2.I2 : SanctionB :=
@@ -3452,7 +3452,8 @@ def A52.P2.I2 : SanctionB :=
     --| 부과 요건: 통보의무이행 (x 가 사건 k 에 관한 제7조제2항 통보를 함)
     trigger := fun w x => (∃ k : Entity, ¬ («통보의무이행» w x k))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 국제항해선박 및 항만시설의 보안에 관한 법률 · L010508.A30_3.P1 · 간주 «성능인증을 받은 것»
 def A30_3.P1.dual : Deeming :=

@@ -33,11 +33,9 @@ opaque «구성원/1» : World → Entity → Prop
 opaque «군수» : World → Entity → Prop
 opaque «규정» : World → Entity → Prop
 opaque «근거» : World → Entity → Entity → Prop
-opaque «금액1천만이상» : World → Entity → Prop
 opaque «급여비용감액/1» : World → Entity → Prop
 opaque «급여중단/1» : World → Entity → Prop
 opaque «급여횟수기간제한/1» : World → Entity → Prop
-opaque «기간이내6개월» : World → Entity → Prop
 opaque «기록관리/1» : World → Entity → Prop
 opaque «노력/1» : World → Entity → Prop
 opaque «녹음저장/3» : World → Entity → Entity → Entity → Prop
@@ -142,7 +140,6 @@ opaque «지정갱신하지아니함» : World → Entity → Prop
 opaque «지정취소/1» : World → Entity → Prop
 opaque «징수/1» : World → Entity → Prop
 opaque «찬성/1» : World → Entity → Prop
-opaque «처분일경과180일» : World → Entity → Prop
 opaque «청문실시/1» : World → Entity → Prop
 opaque «체납처분징수/1» : World → Entity → Prop
 opaque «출석위원/1» : World → Entity → Prop
@@ -164,6 +161,12 @@ opaque «행정심판청구/1» : World → Entity → Prop
 opaque «행정심판청구자» : World → Entity → Prop
 opaque «확충/1» : World → Entity → Prop
 opaque «휴업직접보관허가/1» : World → Entity → Prop
+
+opaque «□전까지» : Quantity.Value → World → Entity → Entity → Prop
+opaque «금액□» : Quantity.Value → World → Entity → Prop
+opaque «기간이내□» : Quantity.Value → World → Entity → Prop
+opaque «유효기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «처분일경과□» : Quantity.Value → World → Entity → Prop
 
 opaque «노인등» : World → Entity → Prop
 
@@ -392,8 +395,6 @@ opaque «조사완료» : World → Entity → Prop
 opaque «제출자료» : World → Entity → Entity → Prop
 
 opaque «신청자격충족» : World → Entity → Entity → Prop
-
-opaque «6개월이상혼자생활곤란» : World → Entity → Prop
 
 opaque «등급판정기준» : World → Entity → Entity → Prop
 def «등급판정기준».delegated : Delegated Unit :=
@@ -717,8 +718,6 @@ opaque «장기요양기관지정» : World → Entity → Prop
 
 opaque «지정일» : World → Entity → Prop
 
-opaque «유효기간6년» : World → Entity → Entity → Prop
-
 opaque «지정유효» : World → Entity → Entity → Prop
 
 opaque «지정유효기간만료» : World → Entity → Entity → Prop
@@ -780,8 +779,6 @@ opaque «안전관리» : World → Entity → Entity → Prop
 opaque «사생활침해최소처리» : World → Entity → Entity → Prop
 
 opaque «보관» : World → Entity → Entity → Entity → Prop
-
-opaque «60일이상» : World → Entity → Prop
 
 opaque «설치비지원» : World → Entity → Entity → Prop
 
@@ -2605,7 +2602,7 @@ def A32_3.N1 : NormB (Entity × Entity) :=
     --| 조건: 장기요양기관지정 (x 는 제31조에 따른 장기요양기관 지정)
     cond := fun w (x, g) => ((«장기요양기관지정» w g) ∧ Sym.«행위자» w g x)
     --| 행위: 지정일 (x 는 지정을 받은 날), 유효기간6년 (기간 x 는 지정일부터 6년)
-    act := fun w (x, g) => (∃ e d : Entity, ((«지정일» w d) ∧ («유효기간6년» w d g) ∧ Sym.«대상» w e g ∧ Sym.«내용» w e d)) }
+    act := fun w (x, g) => (∃ e d : Entity, ((«지정일» w d) ∧ («유효기간□» (.period { years := 6 }) w d g) ∧ Sym.«대상» w e g ∧ Sym.«내용» w e d)) }
 
 --| 노인장기요양보험법 · L010436.A32_4.P1 · 규범 N1 (obligation)
 --| 지정 유효 여부 조건은 cond 에 명시
@@ -2617,7 +2614,7 @@ def A32_4.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 장기요양기관 (x 는 제31조에 따른 지정을 받은 기관으로서 장기요양급여를 제공하는 기관), 지정유효기간만료 (사건 a 에서 지정 b 의 유효기간이 끝났다), 갱신 (x 는 장기요양인정의 갱신)
     cond := fun w (x, i, k, a) => ((«장기요양기관» w i) ∧ («지정유효기간만료» w a i) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k ∧ («갱신» w k))
     --| 행위: 신청 (x 는 법원에 대한 신청), 90일전까지 (지정 유효기간이 끝나기 90일 전까지)
-    act := fun w (x, i, k, a) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Sym.timely "지정 유효기간이 끝나기 90일 전까지" "L010436.A32_4.P1" w a e))) }
+    act := fun w (x, i, k, a) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («□전까지» (.period { days := 90 }) w a e))) }
 
 --| 노인장기요양보험법 · L010436.A32_4.P2 · 규범 N2 (permission)
 def A32_4.N2 : NormB (Entity × Entity × Entity) :=
@@ -2735,7 +2732,7 @@ def A33_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 영상정보 (c 는 폐쇄회로 텔레비전으로 수집된 영상정보), 설치관리 (x 가 기기 y 를 설치·관리한다)
     cond := fun w (x, c, d) => ((«영상정보» w c) ∧ («설치관리» w x c))
     --| 행위: 보관 (x 가 영상정보 c 를 기간 d 동안 보관함), 60일이상 (기간 d 가 60일 이상임)
-    act := fun w (x, c, d) => ((«보관» w x c d) ∧ («60일이상» w d)) }
+    act := fun w (x, c, d) => ((«보관» w x c d) ∧ (Quantity.denotes w d (.bound .ge (.period { days := 60 })))) }
 
 --| 노인장기요양보험법 · L010436.A33_2.P4 · 규범 N6 (permission)
 def A33_2.N6 : NormB (Entity × Entity) :=
@@ -3116,7 +3113,7 @@ def A36_2.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 장기요양기관 (x 는 제31조에 따른 지정을 받은 기관으로서 장기요양급여를 제공하는 기관), 폐쇄회로위반 (r 은 제33조의2 폐쇄회로 텔레비전 설치·관리·영상정보 보관기준 위반), 재무회계위반 (r 은 제35조의2 장기요양기관 재무·회계기준 위반), 위반사유 (x 가 사유 r 에 해당하는 위반을 함 (r 은 1호 또는 2호))
     cond := fun w (x, y, r, p, e) => ((«장기요양기관» w y) ∧ ((«폐쇄회로위반» w r) ∨ («재무회계위반» w r)) ∧ («위반사유» w y r))
     --| 행위: 시정기간 (기간 p 는 장기요양기관 x 에 대해 정한 시정 기간으로 6개월 이내), 시정 (사건 e 는 장기요양기관 x 에 대한 시정 명령)
-    act := fun w (x, y, r, p, e) => (∃ p : Entity, ((«시정기간» w p y) ∧ («기간이내6개월» w p) ∧ (∃ e : Entity, ((«시정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e p)))) }
+    act := fun w (x, y, r, p, e) => (∃ p : Entity, ((«시정기간» w p y) ∧ («기간이내□» (.period { months := 6 }) w p) ∧ (∃ e : Entity, ((«시정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e p)))) }
 
 --| 노인장기요양보험법 · L010436.A37_2.P1 · 규범 N1 (permission)
 --| 업무정지명령을 갈음하여 2억원 이하의 과징금 부과 가능
@@ -3175,7 +3172,7 @@ def A37_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, i, k) => ((«보건복지부장관» w x) ∨ («특별자치시장» w x))
     --| 조건: 장기요양기관 (x 는 제31조에 따른 지정을 받은 기관으로서 장기요양급여를 제공하는 기관), 거짓청구 (x 가 거짓으로 급여비용을 청구함 (i 는 그 사건의 청구 금액)), 처분확정 (x 에 대한 제37조·제37조의2 처분이 확정됨 (k 는 그 처분 사건)), 공표실효없음 (공표 실효성 없는 경우 (불확정))
-    cond := fun w (x, i, k) => ((«장기요양기관» w i) ∧ («거짓청구» w i k) ∧ («처분확정» w i k) ∧ ((«금액1천만이상» w k) ∨ («비율10이상» w k)) ∧ ¬ (OT.evaluative "폐업 등으로 공표의 실효성이 없는 경우" "L010436.A37_3.P1" w i))
+    cond := fun w (x, i, k) => ((«장기요양기관» w i) ∧ («거짓청구» w i k) ∧ («처분확정» w i k) ∧ ((«금액□» (.bound .ge (.money 10000000)) w k) ∨ («비율10이상» w k)) ∧ ¬ (OT.evaluative "폐업 등으로 공표의 실효성이 없는 경우" "L010436.A37_3.P1" w i))
     --| 행위: 공표사항 (c 는 위반사실·처분내용·기관 명칭·주소·장의 성명 등 공표 항목)
     act := fun w (x, i, k) => (∃ e c : Entity, ((«공표» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («공표사항» w c)))
     --| 면제: 공표실효없음 (공표 실효성 없는 경우 (불확정))
@@ -3970,7 +3967,7 @@ def A55.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 처분이의자 (x 는 공단의 처분에 이의가 있는 자)
     subject := fun w (x, i, e) => («처분이의자» w x)
     --| 조건: 공단처분 (x 는 장기요양인정·등급·급여·부당이득·급여비용·보험료 등에 관한 공단의 처분), 심사청구 (사건 e 는 x 가 공단의 처분 i 에 대해 심사청구하는 것)
-    cond := fun w (x, i, e) => ((«공단처분» w i) ∧ («처분일경과180일» w i) ∧ («심사청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)
+    cond := fun w (x, i, e) => ((«공단처분» w i) ∧ («처분일경과□» (.period { days := 180 }) w i) ∧ («심사청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)
     --| 행위: -
     act := fun w (x, i, e) => True
     --| 면제: 정당사유 (x 에게 정당한 사유가 있다 (사건 e))

@@ -1,0 +1,65 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 2,
+  "typed_generic": 2,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "반환후1개월경과",
+   "owner": "A6.N1",
+   "src": "L001261.A6",
+   "status": "typed",
+   "stem": "반환후□경과",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항경우",
+   "owner": "A10.N2",
+   "src": "L001261.A10.P2",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001261.A10.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "민법253조적용",
+   "owner": "A10.N5",
+   "ref": {
+    "art": 253,
+    "law_unresolved": true
+   },
+   "src": "L001261.A10.P4",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "민법255물건",
+   "owner": "A13.N2",
+   "reason": "digits not understood: '255'",
+   "src": "L001261.A13.P2",
+   "status": "unparsed"
+  }
+ ]
+}

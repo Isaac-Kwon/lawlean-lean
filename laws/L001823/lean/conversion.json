@@ -1,24 +1,28 @@
 {
  "entries": [
   {
-   "ident": "T200jegopmiteoisangdaeji",
-   "term": "<<200제곱미터이상대지>>"
+   "ident": "QDaeji",
+   "term": "<<□대지>>"
   },
   {
-   "ident": "T20ilinaetongji",
-   "term": "<<20일이내통지>>"
+   "ident": "QBugwa",
+   "term": "<<□부과>>"
   },
   {
-   "ident": "T3gaeisangdaeji",
-   "term": "<<3개이상대지>>"
+   "ident": "QSincheong",
+   "term": "<<□신청>>"
   },
   {
-   "ident": "T4cheungisang",
-   "term": "<<4층이상>>"
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
   },
   {
-   "ident": "T5ilinae",
-   "term": "<<5일이내>>"
+   "ident": "QCheobun",
+   "term": "<<□처분>>"
+  },
+  {
+   "ident": "QTongji",
+   "term": "<<□통지>>"
   },
   {
    "ident": "Gaseolgeonchukmul",
@@ -1337,10 +1341,6 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan15ilinae",
-   "term": "<<기간15일이내>>"
-  },
-  {
    "ident": "Gigannae",
    "term": "<<기간내>>"
   },
@@ -1433,14 +1433,6 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan15ilinae",
-   "term": "<<기한15일이내>>"
-  },
-  {
-   "ident": "Gihan1gaewolinae",
-   "term": "<<기한1개월이내>>"
-  },
-  {
    "ident": "Gihubyeonhwa",
    "term": "<<기후변화>>"
   },
@@ -1509,8 +1501,8 @@
    "term": "<<녹지방화걸침>>"
   },
   {
-   "ident": "Nopi3miteoisang",
-   "term": "<<높이3미터이상>>"
+   "ident": "NopiQ",
+   "term": "<<높이□>>"
   },
   {
    "ident": "Nopiwanhwagijun",
@@ -1577,8 +1569,8 @@
    "term": "<<당사자/1>>"
   },
   {
-   "ident": "Dangsaja1myeongisang",
-   "term": "<<당사자1명이상>>"
+   "ident": "DangsajaQ",
+   "term": "<<당사자□>>"
   },
   {
    "ident": "Danghaegeonchukju",
@@ -1633,8 +1625,8 @@
    "term": "<<대지걸침>>"
   },
   {
-   "ident": "Daejigyeonggyeseon50cminae",
-   "term": "<<대지경계선50cm이내>>"
+   "ident": "DaejigyeonggyeseonQ",
+   "term": "<<대지경계선□>>"
   },
   {
    "ident": "Daejinageonchukmul",
@@ -2213,8 +2205,8 @@
    "term": "<<벌금>>"
   },
   {
-   "ident": "Beolgeum10eokiha",
-   "term": "<<벌금10억이하>>"
+   "ident": "BeolgeumQ",
+   "term": "<<벌금□>>"
   },
   {
    "ident": "Beolgeumhyeongbyeonggwa",
@@ -4329,102 +4321,6 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je11joje2hang",
-   "term": "<<제11조제2항>>"
-  },
-  {
-   "ident": "Je12jo",
-   "term": "<<제12조>>"
-  },
-  {
-   "ident": "Je14jo",
-   "term": "<<제14조>>"
-  },
-  {
-   "ident": "Je16jo",
-   "term": "<<제16조>>"
-  },
-  {
-   "ident": "Je18jo",
-   "term": "<<제18조>>"
-  },
-  {
-   "ident": "Je1hangsincheong",
-   "term": "<<제1항신청>>"
-  },
-  {
-   "ident": "Je1hangsincheong1",
-   "term": "<<제1항신청/1>>"
-  },
-  {
-   "ident": "Je20jo",
-   "term": "<<제20조>>"
-  },
-  {
-   "ident": "Je22jo",
-   "term": "<<제22조>>"
-  },
-  {
-   "ident": "Je23jo",
-   "term": "<<제23조>>"
-  },
-  {
-   "ident": "Je27jo",
-   "term": "<<제27조>>"
-  },
-  {
-   "ident": "Je29jo",
-   "term": "<<제29조>>"
-  },
-  {
-   "ident": "Je38jo",
-   "term": "<<제38조>>"
-  },
-  {
-   "ident": "Je3jo",
-   "term": "<<제3조>>"
-  },
-  {
-   "ident": "Je42jo",
-   "term": "<<제42조>>"
-  },
-  {
-   "ident": "Je44jo",
-   "term": "<<제44조>>"
-  },
-  {
-   "ident": "Je48jo",
-   "term": "<<제48조>>"
-  },
-  {
-   "ident": "Je5jo",
-   "term": "<<제5조>>"
-  },
-  {
-   "ident": "Je6jo",
-   "term": "<<제6조>>"
-  },
-  {
-   "ident": "Je79jo",
-   "term": "<<제79조>>"
-  },
-  {
-   "ident": "Je79jocheobun",
-   "term": "<<제79조처분>>"
-  },
-  {
-   "ident": "Je7jo",
-   "term": "<<제7조>>"
-  },
-  {
-   "ident": "Je80jo",
-   "term": "<<제80조>>"
-  },
-  {
-   "ident": "Je80jobugwa",
-   "term": "<<제80조부과>>"
-  },
-  {
    "ident": "Je89joje2hangje4hohaedang",
    "term": "<<제89조제2항제4호해당>>"
   },
@@ -5161,8 +5057,8 @@
    "term": "<<촉탁/1>>"
   },
   {
-   "ident": "Choedangeori100minae",
-   "term": "<<최단거리100m이내>>"
+   "ident": "ChoedangeoriQ",
+   "term": "<<최단거리□>>"
   },
   {
    "ident": "Choedaehando",
@@ -5237,12 +5133,8 @@
    "term": "<<층높이>>"
   },
   {
-   "ident": "Cheungsu2cheungisang",
-   "term": "<<층수2층이상>>"
-  },
-  {
-   "ident": "Cheungsu3cheungisang",
-   "term": "<<층수3층이상>>"
+   "ident": "CheungsuQ",
+   "term": "<<층수□>>"
   },
   {
    "ident": "Cheungsugocheung",
@@ -5273,8 +5165,8 @@
    "term": "<<토지굴착>>"
   },
   {
-   "ident": "Tojisoyu1in",
-   "term": "<<토지소유1인>>"
+   "ident": "TojisoyuQ",
+   "term": "<<토지소유□>>"
   },
   {
    "ident": "Tongro",
@@ -5297,8 +5189,8 @@
    "term": "<<통지>>"
   },
   {
-   "ident": "Tongjigihan10il",
-   "term": "<<통지기한10일>>"
+   "ident": "TongjigihanQ",
+   "term": "<<통지기한□>>"
   },
   {
    "ident": "Tongjibateum",
@@ -5409,8 +5301,8 @@
    "term": "<<판매납품>>"
   },
   {
-   "ident": "Pansageomsabyeonhosajik6nyeonisangjaejik",
-   "term": "<<판사검사변호사직6년이상재직>>"
+   "ident": "PansageomsabyeonhosajikQJaejik",
+   "term": "<<판사검사변호사직□재직>>"
   },
   {
    "ident": "Pyeoniptojisoyu",
@@ -5539,10 +5431,6 @@
   {
    "ident": "Pilyosahang",
    "term": "<<필요사항>>"
-  },
-  {
-   "ident": "Hasudobeop38jojeokyong",
-   "term": "<<하수도법38조적용>>"
   },
   {
    "ident": "Hacheonguyeoksumunjojaksil",
@@ -5705,8 +5593,8 @@
    "term": "<<협의간주>>"
   },
   {
-   "ident": "Hyeopuigigan3gaewolisang",
-   "term": "<<협의기간3개월이상>>"
+   "ident": "HyeopuigiganQ",
+   "term": "<<협의기간□>>"
   },
   {
    "ident": "Hyeopuiyocheong",

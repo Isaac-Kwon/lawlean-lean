@@ -1,88 +1,96 @@
 {
  "entries": [
   {
-   "ident": "T10myeongisangchanseong",
-   "term": "<<10명이상찬성>>"
-  },
-  {
-   "ident": "T10il",
-   "term": "<<10일>>"
-  },
-  {
-   "ident": "T10ilinae",
-   "term": "<<10일이내>>"
-  },
-  {
-   "ident": "T10ilisang",
-   "term": "<<10일이상>>"
-  },
-  {
-   "ident": "T12wol1il",
-   "term": "<<12월1일>>"
-  },
-  {
-   "ident": "T12wol1ilkkaji",
-   "term": "<<12월1일까지>>"
-  },
-  {
    "ident": "T12wol1ilbam12si",
    "term": "<<12월1일밤12시>>"
-  },
-  {
-   "ident": "T1sigan",
-   "term": "<<1시간>>"
-  },
-  {
-   "ident": "T1iljeon",
-   "term": "<<1일전>>"
-  },
-  {
-   "ident": "T24siganihu72siganinae",
-   "term": "<<24시간이후72시간이내>>"
-  },
-  {
-   "ident": "T2gaewolbeomwi",
-   "term": "<<2개월범위>>"
-  },
-  {
-   "ident": "T2myeongisangbaleonwonham",
-   "term": "<<2명이상발언원함>>"
-  },
-  {
-   "ident": "T30il",
-   "term": "<<30일>>"
-  },
-  {
-   "ident": "T3gaewolisang",
-   "term": "<<3개월이상>>"
-  },
-  {
-   "ident": "T3ilinae",
-   "term": "<<3일이내>>"
-  },
-  {
-   "ident": "T3iljeon",
-   "term": "<<3일전>>"
-  },
-  {
-   "ident": "T5bun",
-   "term": "<<5분>>"
-  },
-  {
-   "ident": "T5bunui1isang",
-   "term": "<<5분의1이상>>"
   },
   {
    "ident": "T5bunjayubaleon",
    "term": "<<5분자유발언>>"
   },
   {
-   "ident": "T60il",
-   "term": "<<60일>>"
+   "ident": "Q",
+   "term": "<<□>>"
   },
   {
-   "ident": "T6gaewolinae",
-   "term": "<<6개월이내>>"
+   "ident": "QGonggae",
+   "term": "<<□공개>>"
+  },
+  {
+   "ident": "QGigannaemijechul",
+   "term": "<<□기간내미제출>>"
+  },
+  {
+   "ident": "QDanseojeuidongui",
+   "term": "<<□단서제의동의>>"
+  },
+  {
+   "ident": "QDapbyeon",
+   "term": "<<□답변>>"
+  },
+  {
+   "ident": "QBeomwi",
+   "term": "<<□범위>>"
+  },
+  {
+   "ident": "QButeoQ",
+   "term": "<<□부터□>>"
+  },
+  {
+   "ident": "QSeongmyeonggijae",
+   "term": "<<□성명기재>>"
+  },
+  {
+   "ident": "QSongbu",
+   "term": "<<□송부>>"
+  },
+  {
+   "ident": "QAngeon",
+   "term": "<<□안건>>"
+  },
+  {
+   "ident": "QYogu",
+   "term": "<<□요구>>"
+  },
+  {
+   "ident": "QIhuQ",
+   "term": "<<□이후□>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJeon",
+   "term": "<<□전>>"
+  },
+  {
+   "ident": "QJejeonggaejeongbeopryulan",
+   "term": "<<□제정개정법률안>>"
+  },
+  {
+   "ident": "QJikhaedang",
+   "term": "<<□직해당>>"
+  },
+  {
+   "ident": "QJinggyehoebujeolcha",
+   "term": "<<□징계회부절차>>"
+  },
+  {
+   "ident": "QChanseong",
+   "term": "<<□찬성>>"
+  },
+  {
+   "ident": "QCheonggu",
+   "term": "<<□청구>>"
+  },
+  {
+   "ident": "QPyogyeolandoem",
+   "term": "<<□표결안됨>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gasangjasansoyu",
@@ -233,8 +241,8 @@
    "term": "<<개의시변경/3>>"
   },
   {
-   "ident": "Gaeuihu1sigangyeonggwa",
-   "term": "<<개의후1시간경과>>"
+   "ident": "GaeuihuQGyeonggwa",
+   "term": "<<개의후□경과>>"
   },
   {
    "ident": "Gaeche",
@@ -361,8 +369,8 @@
    "term": "<<결의>>"
   },
   {
-   "ident": "Gyeoluiil5il",
-   "term": "<<결의일5일>>"
+   "ident": "GyeoluiilQ",
+   "term": "<<결의일□>>"
   },
   {
    "ident": "Gyeoljeong",
@@ -753,12 +761,8 @@
    "term": "<<국무회의>>"
   },
   {
-   "ident": "Gukmuhoeui1iljeon",
-   "term": "<<국무회의1일전>>"
-  },
-  {
-   "ident": "Gukmuhoeui7iljeon",
-   "term": "<<국무회의7일전>>"
+   "ident": "GukmuhoeuiQJeon",
+   "term": "<<국무회의□전>>"
   },
   {
    "ident": "Gukmin",
@@ -957,32 +961,8 @@
    "term": "<<기간/3>>"
   },
   {
-   "ident": "Gigan15ilinae",
-   "term": "<<기간15일이내>>"
-  },
-  {
-   "ident": "Gigan15ilinae1",
-   "term": "<<기간15일이내/1>>"
-  },
-  {
-   "ident": "Gigan1gaewolinae",
-   "term": "<<기간1개월이내>>"
-  },
-  {
-   "ident": "Gigan20ilinae",
-   "term": "<<기간20일이내>>"
-  },
-  {
-   "ident": "Gigan30il",
-   "term": "<<기간30일>>"
-  },
-  {
-   "ident": "Gigan60il",
-   "term": "<<기간60일>>"
-  },
-  {
-   "ident": "Gigan7ilinae",
-   "term": "<<기간7일이내>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigangyesan",
@@ -1101,8 +1081,8 @@
    "term": "<<기재형식>>"
   },
   {
-   "ident": "Gijun6wol30il",
-   "term": "<<기준6월30일>>"
+   "ident": "GijunQ",
+   "term": "<<기준□>>"
   },
   {
    "ident": "Gijunilgyeonggwa",
@@ -1117,8 +1097,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan4siganjeon",
-   "term": "<<기한4시간전>>"
+   "ident": "GihanQJeon",
+   "term": "<<기한□전>>"
   },
   {
    "ident": "Gihannae",
@@ -1439,6 +1419,10 @@
   {
    "ident": "Donguija2",
    "term": "<<동의자/2>>"
+  },
+  {
+   "ident": "DonguijechulhuQ",
+   "term": "<<동의제출후□>>"
   },
   {
    "ident": "Dongilhoeuijangchulseokganju",
@@ -1781,8 +1765,8 @@
    "term": "<<발의의원>>"
   },
   {
-   "ident": "Baluiuiwon2bunui1isang",
-   "term": "<<발의의원2분의1이상>>"
+   "ident": "BaluiuiwonQ",
+   "term": "<<발의의원□>>"
   },
   {
    "ident": "Baluiuiwondasu",
@@ -2921,8 +2905,8 @@
    "term": "<<시점>>"
   },
   {
-   "ident": "Sijeom15iljeon",
-   "term": "<<시점15일전>>"
+   "ident": "SijeomQJeon",
+   "term": "<<시점□전>>"
   },
   {
    "ident": "Sihaengbiyongyesang",
@@ -3035,6 +3019,10 @@
   {
    "ident": "Simsagyeonggwagyeolgwa1",
    "term": "<<심사경과결과/1>>"
+  },
+  {
+   "ident": "SimsagiganQ",
+   "term": "<<심사기간□>>"
   },
   {
    "ident": "Simsagiganyeonjangyogu",
@@ -3199,6 +3187,10 @@
   {
    "ident": "Angeonpyogyeol",
    "term": "<<안건표결>>"
+  },
+  {
+   "ident": "AnnalbuteoQ",
+   "term": "<<안날부터□>>"
   },
   {
    "ident": "Yangsimettareum",
@@ -3617,8 +3609,8 @@
    "term": "<<위원선임후교섭단체의원수변동>>"
   },
   {
-   "ident": "Wiwonsu50myeong",
-   "term": "<<위원수50명>>"
+   "ident": "WiwonsuQ",
+   "term": "<<위원수□>>"
   },
   {
    "ident": "Wiwonjang",
@@ -3633,8 +3625,8 @@
    "term": "<<위원장간사합의>>"
   },
   {
-   "ident": "Wiwonjangttoneun5myeongisangyogu",
-   "term": "<<위원장또는5명이상요구>>"
+   "ident": "WiwonjangttoneunQYogu",
+   "term": "<<위원장또는□요구>>"
   },
   {
    "ident": "Wiwonjangmiseonchul",
@@ -4041,16 +4033,12 @@
    "term": "<<의원>>"
   },
   {
-   "ident": "Uiwon20myeongisang",
-   "term": "<<의원20명이상>>"
+   "ident": "UiwonQ",
+   "term": "<<의원□>>"
   },
   {
-   "ident": "Uiwon30myeongisangyogu",
-   "term": "<<의원30명이상요구>>"
-  },
-  {
-   "ident": "Uiwon50myeongisangchanseong",
-   "term": "<<의원50명이상찬성>>"
+   "ident": "UiwonQChanseong",
+   "term": "<<의원□찬성>>"
   },
   {
    "ident": "Uiwondangseonin",
@@ -4233,6 +4221,10 @@
    "term": "<<이익불이익영향>>"
   },
   {
+   "ident": "IjeonQ",
+   "term": "<<이전□>>"
+  },
+  {
    "ident": "Ichatupyo",
    "term": "<<이차투표>>"
   },
@@ -4341,28 +4333,16 @@
    "term": "<<임기/2>>"
   },
   {
-   "ident": "Imgi1nyeon",
-   "term": "<<임기1년>>"
-  },
-  {
-   "ident": "Imgi2nyeon",
-   "term": "<<임기2년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
    "ident": "Imgigaesiil",
    "term": "<<임기개시일>>"
   },
   {
-   "ident": "Imgigaesihu1gaewolinae",
-   "term": "<<임기개시후1개월이내>>"
-  },
-  {
-   "ident": "Imgigaesihu6gaewolinae",
-   "term": "<<임기개시후6개월이내>>"
-  },
-  {
-   "ident": "Imgigaesihu7il",
-   "term": "<<임기개시후7일>>"
+   "ident": "ImgigaesihuQ",
+   "term": "<<임기개시후□>>"
   },
   {
    "ident": "Imgigili",
@@ -4373,12 +4353,12 @@
    "term": "<<임기만료>>"
   },
   {
-   "ident": "Imgimanryo5iljeonseongeo",
-   "term": "<<임기만료5일전선거>>"
+   "ident": "ImgimanryoQJeon",
+   "term": "<<임기만료□전>>"
   },
   {
-   "ident": "Imgimanryo5iljeonseongeo1",
-   "term": "<<임기만료5일전선거/1>>"
+   "ident": "ImgimanryoQJeonseongeo",
+   "term": "<<임기만료□전선거>>"
   },
   {
    "ident": "Imgimanryogihan",
@@ -4393,12 +4373,12 @@
    "term": "<<임기만료일>>"
   },
   {
-   "ident": "Imgimanryoil5iljeon",
-   "term": "<<임기만료일5일전>>"
+   "ident": "ImgimanryoilQJeon",
+   "term": "<<임기만료일□전>>"
   },
   {
-   "ident": "Imgimanryoil5iljeonkkaji",
-   "term": "<<임기만료일5일전까지>>"
+   "ident": "ImgimanryoilQJeonkkaji",
+   "term": "<<임기만료일□전까지>>"
   },
   {
    "ident": "Imgimanryopyehoejung",
@@ -4645,16 +4625,12 @@
    "term": "<<재적위원>>"
   },
   {
-   "ident": "Jaejeokwiwon3bunui1yogu",
-   "term": "<<재적위원3분의1요구>>"
+   "ident": "JaejeokwiwonQ",
+   "term": "<<재적위원□>>"
   },
   {
-   "ident": "Jaejeokwiwon3bunui1yogu1",
-   "term": "<<재적위원3분의1요구/1>>"
-  },
-  {
-   "ident": "Jaejeokwiwon4bunui1isang",
-   "term": "<<재적위원4분의1이상>>"
+   "ident": "JaejeokwiwonQYogu",
+   "term": "<<재적위원□요구>>"
   },
   {
    "ident": "Jaejeokwiwonyogu",
@@ -4669,8 +4645,8 @@
    "term": "<<재적의원/1>>"
   },
   {
-   "ident": "Jaejeokuiwon4bunui1yogu",
-   "term": "<<재적의원4분의1요구>>"
+   "ident": "JaejeokuiwonQYogu",
+   "term": "<<재적의원□요구>>"
   },
   {
    "ident": "Jaejeokuiwongwabansudeukpyo",
@@ -4989,108 +4965,8 @@
    "term": "<<정함/1>>"
   },
   {
-   "ident": "Je10hohaedang",
-   "term": "<<제10호해당>>"
-  },
-  {
-   "ident": "Je10hohaengwi",
-   "term": "<<제10호행위>>"
-  },
-  {
-   "ident": "Je138jocheonggu",
-   "term": "<<제138조청구>>"
-  },
-  {
-   "ident": "Je155johaengwi",
-   "term": "<<제155조행위>>"
-  },
-  {
    "ident": "Je1geupgamyeombyeonghwaksan",
    "term": "<<제1급감염병확산>>"
-  },
-  {
-   "ident": "Je1hanggigannaemijechul",
-   "term": "<<제1항기간내미제출>>"
-  },
-  {
-   "ident": "Je1hangdanseojeuidongui",
-   "term": "<<제1항단서제의동의>>"
-  },
-  {
-   "ident": "Je1hangdanseojeuidongui1",
-   "term": "<<제1항단서제의동의/1>>"
-  },
-  {
-   "ident": "Je1hangbuteoje9hang",
-   "term": "<<제1항부터제9항>>"
-  },
-  {
-   "ident": "Je1hangsongbu",
-   "term": "<<제1항송부>>"
-  },
-  {
-   "ident": "Je1hangangeon",
-   "term": "<<제1항안건>>"
-  },
-  {
-   "ident": "Je1hangyogu",
-   "term": "<<제1항요구>>"
-  },
-  {
-   "ident": "Je1hangjikhaedang",
-   "term": "<<제1항직해당>>"
-  },
-  {
-   "ident": "Je1hangjinggyehoebujeolcha",
-   "term": "<<제1항징계회부절차>>"
-  },
-  {
-   "ident": "Je2hangbuteoje6hang",
-   "term": "<<제2항부터제6항>>"
-  },
-  {
-   "ident": "Je2hangsongbu",
-   "term": "<<제2항송부>>"
-  },
-  {
-   "ident": "Je3hangdapbyeon",
-   "term": "<<제3항답변>>"
-  },
-  {
-   "ident": "Je3hangseongmyeonggijae",
-   "term": "<<제3항성명기재>>"
-  },
-  {
-   "ident": "Je44joje2hang",
-   "term": "<<제44조제2항>>"
-  },
-  {
-   "ident": "Je4hang",
-   "term": "<<제4항>>"
-  },
-  {
-   "ident": "Je54joui2wiban",
-   "term": "<<제54조의2위반>>"
-  },
-  {
-   "ident": "Je58jo6hangjeokyong",
-   "term": "<<제58조6항적용>>"
-  },
-  {
-   "ident": "Je58joui2jejeonggaejeongbeopryulan",
-   "term": "<<제58조의2제정개정법률안>>"
-  },
-  {
-   "ident": "Je59jogigangyeonggwa",
-   "term": "<<제59조기간경과>>"
-  },
-  {
-   "ident": "Je64jojunyong",
-   "term": "<<제64조준용>>"
-  },
-  {
-   "ident": "Je8jogonggae",
-   "term": "<<제8조공개>>"
   },
   {
    "ident": "Jegong",
@@ -5693,8 +5569,8 @@
    "term": "<<찬성>>"
   },
   {
-   "ident": "Chanseong3bunui2",
-   "term": "<<찬성3분의2>>"
+   "ident": "ChanseongQ",
+   "term": "<<찬성□>>"
   },
   {
    "ident": "Chanseonguiwon",
@@ -6459,10 +6335,6 @@
   {
    "ident": "Heoyonggeungeo",
    "term": "<<허용근거>>"
-  },
-  {
-   "ident": "Heonbeop46jowiban",
-   "term": "<<헌법46조위반>>"
   },
   {
    "ident": "Heonbeopjaepanso",

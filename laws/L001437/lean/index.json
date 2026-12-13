@@ -6,31 +6,31 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 97,
+    "end": 95,
     "file": "laws/L001437/lean/human.lean",
-    "start": 87
+    "start": 85
    },
    "name": "Lawlean.Sym.L001437.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 92,
+    "end": 90,
     "file": "laws/L001437/lean/pure.lean",
-    "start": 87
+    "start": 85
    }
   },
   {
    "article": "L001437.A2",
    "human": {
-    "end": 109,
+    "end": 107,
     "file": "laws/L001437/lean/human.lean",
-    "start": 99
+    "start": 97
    },
    "name": "Lawlean.Sym.L001437.A2.N1",
    "norm_id": "A2.N1",
    "pure": {
-    "end": 99,
+    "end": 97,
     "file": "laws/L001437/lean/pure.lean",
-    "start": 94
+    "start": 92
    }
   },
   {
@@ -39,35 +39,35 @@
     "auto_declared": 3
    },
    "human": {
-    "end": 123,
+    "end": 121,
     "file": "laws/L001437/lean/human.lean",
-    "start": 111
+    "start": 109
    },
    "name": "Lawlean.Sym.L001437.A2.N2",
    "norm_id": "A2.N2",
    "pure": {
-    "end": 107,
+    "end": 105,
     "file": "laws/L001437/lean/pure.lean",
-    "start": 101
+    "start": 99
    }
   },
   {
    "article": "L001437.A2",
    "fixes": {
-    "auto_declared": 3,
+    "auto_declared": 1,
     "shadow": 2
    },
    "human": {
-    "end": 137,
+    "end": 135,
     "file": "laws/L001437/lean/human.lean",
-    "start": 125
+    "start": 123
    },
    "name": "Lawlean.Sym.L001437.A2.N3",
    "norm_id": "A2.N3",
    "pure": {
-    "end": 115,
+    "end": 113,
     "file": "laws/L001437/lean/pure.lean",
-    "start": 109
+    "start": 107
    }
   },
   {
@@ -76,31 +76,31 @@
     "auto_declared": 2
    },
    "human": {
-    "end": 149,
+    "end": 147,
     "file": "laws/L001437/lean/human.lean",
-    "start": 139
+    "start": 137
    },
    "name": "Lawlean.Sym.L001437.A3.N1",
    "norm_id": "A3.N1",
    "pure": {
-    "end": 122,
+    "end": 120,
     "file": "laws/L001437/lean/pure.lean",
-    "start": 117
+    "start": 115
    }
   },
   {
    "article": "L001437.A3",
    "human": {
-    "end": 161,
+    "end": 159,
     "file": "laws/L001437/lean/human.lean",
-    "start": 151
+    "start": 149
    },
    "name": "Lawlean.Sym.L001437.A3.N2",
    "norm_id": "A3.N2",
    "pure": {
-    "end": 129,
+    "end": 127,
     "file": "laws/L001437/lean/pure.lean",
-    "start": 124
+    "start": 122
    }
   },
   {
@@ -109,48 +109,310 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 173,
+    "end": 171,
     "file": "laws/L001437/lean/human.lean",
-    "start": 163
+    "start": 161
    },
    "name": "Lawlean.Sym.L001437.A4.N1",
    "norm_id": "A4.N1",
    "pure": {
-    "end": 136,
+    "end": 134,
     "file": "laws/L001437/lean/pure.lean",
-    "start": 131
+    "start": 129
    }
   },
   {
    "article": "L001437.A4",
    "human": {
-    "end": 185,
+    "end": 183,
     "file": "laws/L001437/lean/human.lean",
-    "start": 175
+    "start": 173
    },
    "name": "Lawlean.Sym.L001437.A4.N2",
    "norm_id": "A4.N2",
    "pure": {
-    "end": 143,
+    "end": 141,
     "file": "laws/L001437/lean/pure.lean",
-    "start": 138
+    "start": 136
    }
   },
   {
    "article": "L001437.A4",
    "human": {
-    "end": 197,
+    "end": 195,
     "file": "laws/L001437/lean/human.lean",
-    "start": 187
+    "start": 185
    },
    "name": "Lawlean.Sym.L001437.A4.N3",
    "norm_id": "A4.N3",
    "pure": {
-    "end": 150,
+    "end": 148,
     "file": "laws/L001437/lean/pure.lean",
-    "start": 145
+    "start": 143
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "관계국": {
+   "decl": "49 49",
+   "uses": [
+    "A2.N3 cond 111 131"
+   ]
+  },
+  "관할": {
+   "decl": "23 23",
+   "uses": []
+  },
+  "관할권": {
+   "decl": "29 29",
+   "uses": [
+    "A1.N1 act 90 95"
+   ]
+  },
+  "국가": {
+   "decl": "39 39",
+   "uses": [
+    "A2.N1 subject 95 103",
+    "A2.N2 subject 102 115",
+    "A2.N3 subject 110 129"
+   ]
+  },
+  "국제해양질서": {
+   "decl": "35 35",
+   "uses": []
+  },
+  "권리": {
+   "decl": "19 19",
+   "uses": []
+  },
+  "권리의무고려": {
+   "decl": "79 79",
+   "uses": [
+    "A4.N2 act 141 183"
+   ]
+  },
+  "규정": {
+   "decl": "10 10",
+   "uses": [
+    "A1.N1 act 90 95"
+   ]
+  },
+  "기선으로부터200해리밖까지확장": {
+   "decl": "11 11",
+   "uses": [
+    "A2.N2 exempt 105 121"
+   ]
+  },
+  "기선으로부터200해리이내": {
+   "decl": "45 45",
+   "uses": [
+    "A2.N1 act 97 107"
+   ]
+  },
+  "내용": {
+   "uses": [
+    "A2.N3 act 112 133"
+   ]
+  },
+  "대륙변계": {
+   "decl": "12 12",
+   "uses": [
+    "A2.N2 exempt 105 121"
+   ]
+  },
+  "대륙붕": {
+   "decl": "33 33",
+   "uses": [
+    "A1.N1 act 90 95",
+    "A2.N2 act 104 119",
+    "A3.N2 cond 126 157"
+   ]
+  },
+  "대륙붕권리": {
+   "decl": "57 57",
+   "uses": [
+    "A3.N2 act 127 159"
+   ]
+  },
+  "대상": {
+   "uses": [
+    "A1.N1 act 90 95",
+    "A2.N3 act 112 133",
+    "A4.N2 act 141 183"
+   ]
+  },
+  "대한민국": {
+   "decl": "13 13",
+   "uses": [
+    "A3.N1 subject 118 143",
+    "A3.N2 subject 125 155"
+   ]
+  },
+  "대한민국법령": {
+   "decl": "83 83",
+   "uses": [
+    "A4.N3 act 148 195"
+   ]
+  },
+  "마주보거나인접": {
+   "decl": "51 51",
+   "uses": [
+    "A2.N3 cond 111 131"
+   ]
+  },
+  "배타적경제수역": {
+   "decl": "31 31",
+   "uses": [
+    "A1.N1 act 90 95",
+    "A2.N1 act 97 107",
+    "A3.N1 cond 119 145"
+   ]
+  },
+  "배타적경제수역권리": {
+   "decl": "55 55",
+   "uses": [
+    "A3.N1 act 120 147"
+   ]
+  },
+  "법령": {
+   "decl": "63 63",
+   "uses": []
+  },
+  "법령준수": {
+   "decl": "81 81",
+   "uses": [
+    "A4.N3 act 148 195"
+   ]
+  },
+  "불구하고적용됨": {
+   "decl": "14 14",
+   "uses": [
+    "A2.N3 exempt 113 135"
+   ]
+  },
+  "수역": {
+   "decl": "41 41",
+   "uses": []
+  },
+  "영해": {
+   "decl": "43 43",
+   "uses": [
+    "A2.N1 act 97 107"
+   ]
+  },
+  "외국외국인": {
+   "decl": "15 15",
+   "uses": [
+    "A4.N1 subject 132 167",
+    "A4.N2 subject 139 179",
+    "A4.N3 subject 146 191"
+   ]
+  },
+  "외국인": {
+   "decl": "65 65",
+   "uses": []
+  },
+  "의무": {
+   "decl": "61 61",
+   "uses": []
+  },
+  "의무이행": {
+   "decl": "77 77",
+   "uses": []
+  },
+  "이행": {
+   "decl": "69 69",
+   "uses": []
+  },
+  "제1항": {
+   "uses": [
+    "A2.N3 exempt 113 135"
+   ]
+  },
+  "제2항": {
+   "uses": [
+    "A2.N3 exempt 113 135"
+   ]
+  },
+  "조건": {
+   "decl": "67 67",
+   "uses": []
+  },
+  "주권": {
+   "decl": "21 21",
+   "uses": []
+  },
+  "주권적권리": {
+   "decl": "27 27",
+   "uses": [
+    "A1.N1 act 90 95"
+   ]
+  },
+  "주권적권리행사": {
+   "decl": "75 75",
+   "uses": [
+    "A4.N2 act 141 183",
+    "A4.N3 cond 147 193"
+   ]
+  },
+  "천연자원": {
+   "decl": "59 59",
+   "uses": []
+  },
+  "항행자유": {
+   "decl": "71 71",
+   "uses": [
+    "A4.N1 act 134 171"
+   ]
+  },
+  "해양권익": {
+   "decl": "25 25",
+   "uses": []
+  },
+  "해양법협약": {
+   "decl": "37 37",
+   "uses": []
+  },
+  "해저": {
+   "decl": "47 47",
+   "uses": [
+    "A2.N2 act 104 119"
+   ]
+  },
+  "행위자": {
+   "uses": [
+    "A1.N1 act 90 95",
+    "A2.N3 act 112 133",
+    "A4.N1 act 134 171",
+    "A4.N2 act 141 183",
+    "A4.N3 cond 147 193"
+   ]
+  },
+  "협약": {
+   "decl": "16 16",
+   "uses": [
+    "A3.N1 cond 119 145",
+    "A3.N2 cond 126 157"
+   ]
+  },
+  "협약관련규정준수": {
+   "decl": "73 73",
+   "uses": [
+    "A4.N1 cond 133 169"
+   ]
+  },
+  "협약에따라정함": {
+   "decl": "17 17",
+   "uses": [
+    "A2.N2 exempt 105 121"
+   ]
+  },
+  "획정": {
+   "decl": "53 53",
+   "uses": [
+    "A2.N3 act 112 133"
+   ]
+  }
+ }
 }

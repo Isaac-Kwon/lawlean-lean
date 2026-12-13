@@ -1,0 +1,61 @@
+{
+ "counts": {
+  "ordinal": 1,
+  "typed": 2,
+  "typed_generic": 2,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자계약체결",
+   "owner": "A2.N2",
+   "src": "L001185.A2.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "검인사본2통",
+   "owner": "A3.N3",
+   "reason": "digits not understood: '2'",
+   "src": "L001185.A3.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2조위반",
+   "owner": "A8.N1",
+   "src": "L001185.A8",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001185.A2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조위반",
+   "owner": "A8.N1",
+   "src": "L001185.A8",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001185.A6"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "counts": {
+  "index": 4,
+  "typed": 6,
+  "typed_generic": 6
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수12",
+   "owner": "def:계절관리기간",
+   "src": "L013159.A21.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "def:계절관리기간",
+   "src": "L013159.A21.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "def:계절관리기간",
+   "src": "L013159.A21.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수31",
+   "owner": "def:계절관리기간",
+   "src": "L013159.A21.P1",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "보고기한30일",
+   "owner": "A20.N1",
+   "src": "L013159.A20.P1",
+   "status": "typed",
+   "stem": "보고기한□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간6개월이내",
+   "owner": "A25.N3",
+   "src": "L013159.A25.P3",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간6개월이내",
+   "owner": "A25.N5",
+   "src": "L013159.A25.P4",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호해당",
+   "owner": "A25_2.N3",
+   "src": "L013159.A25_2.P3",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013159.A25_2.P3.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호해당",
+   "owner": "A25_2.N3",
+   "src": "L013159.A25_2.P3",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013159.A25_2.P3.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "3일전",
+   "owner": "A26.N2",
+   "src": "L013159.A26.P2",
+   "status": "typed",
+   "stem": "□전",
+   "values": [
+    {
+     "days": 3,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

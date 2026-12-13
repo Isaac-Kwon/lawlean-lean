@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011444
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
 opaque «갖춤» : World → Entity → Entity → Prop
 opaque «개발/1» : World → Entity → Prop
 opaque «거부/1» : World → Entity → Prop
@@ -122,6 +121,12 @@ opaque «형법죄유가증권/1» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 opaque «활성화/1» : World → Entity → Prop
 opaque «횟수» : World → Entity → Entity → Prop
+
+opaque «□결정» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «자격정지처분횟수□» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -314,8 +319,6 @@ def «보건복지부령정함».delegated : Delegated Unit :=
 opaque «결정결과통지» : World → Entity → Entity → Prop
 
 opaque «이의제기» : World → Entity → Entity → Prop
-
-opaque «제11조결정» : World → Entity → Prop
 
 opaque «이의신청접수» : World → Entity → Entity → Prop
 
@@ -645,8 +648,6 @@ opaque «결격사유» : World → Entity → Prop
 
 opaque «중대과실손해형확정» : World → Entity → Entity → Prop
 
-opaque «자격정지처분횟수3회이상» : World → Entity → Prop
-
 opaque «자격정지중제공» : World → Entity → Prop
 
 opaque «자격취소처분» : World → Entity → Entity → Prop
@@ -654,8 +655,6 @@ opaque «자격취소처분» : World → Entity → Entity → Prop
 opaque «목적외사용» : World → Entity → Entity → Prop
 
 opaque «유치행위» : World → Entity → Prop
-
-opaque «제23조1항6호행위» : World → Entity → Prop
 
 opaque «부정비용수령» : World → Entity → Prop
 
@@ -898,10 +897,6 @@ opaque «사용» : World → Entity → Entity → Prop
 opaque «위반행위» : World → Entity → Entity → Prop
 
 opaque «형법죄유가증권» : World → Entity → Entity → Prop
-
-opaque «징역5년이하» : World → Entity → Prop
-
-opaque «벌금5천만원이하» : World → Entity → Prop
 
 opaque «그죄정한형» : World → Entity → Entity → Prop
 
@@ -1255,7 +1250,7 @@ def A12.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k, e) => («결정결과통지받은자» w x)
     --| 조건: 제11조결정 (x 는 제11조제1항에 따른 결정), 결정결과통지 (c 는 사건 e 로 통지된 제11조제1항 결정결과)
-    cond := fun w (x, k, e) => ((«제11조결정» w k) ∧ («결정결과통지» w e k) ∧ («기간내» w e) ∧ («이의있음» w x k))
+    cond := fun w (x, k, e) => ((«□결정» (.ref "L011444.A11") w k) ∧ («결정결과통지» w e k) ∧ («기간내» w e) ∧ («이의있음» w x k))
     --| 행위: 이의제기 (사건 e 는 이의제기 행위, 결정 k 에 대한 이의), 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     act := fun w (x, k, e) => (∃ y : Entity, ((«이의제기» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («시장군수구청장» w y)))
     --| 면제: 정당한사유소명 (x 가 기간 내 신청 불능의 정당한 사유를 소명함)
@@ -1909,7 +1904,7 @@ def A23.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, p, e) => («시장·군수·구청장» w x)
     --| 조건: 제공인력 (x 는 사회서비스 제공 업무에 종사하는 사람 (약칭 정의)), 결격사유 (x 가 제17조의2 각 호의 결격사유에 해당함), 부정취득 (c 는 거짓 또는 그 밖의 부정한 방법으로 알아낸 정보 i), 중대과실손해형확정 (x 가 업무수행 중 고의 또는 중대한 과실로 이용자 등에게 손해를 입혀 금고 이상의 형 판결이 확정됨 (y 는 피해 이용자 또는 보호자)), 자격정지처분횟수3회이상 (x 가 제2항에 따른 자격정지 처분을 3회 이상 받음), 자격정지중제공 (x 가 자격정지 기간 중 사회서비스를 제공함)
-    cond := fun w (x, p, e) => (∃ m : Entity, ((«제공인력» w p) ∧ ((«결격사유» w p) ∨ («부정취득/1» w p) ∨ («중대과실손해형확정» w p m) ∨ («자격정지처분횟수3회이상» w p) ∨ («자격정지중제공» w p))))
+    cond := fun w (x, p, e) => (∃ m : Entity, ((«제공인력» w p) ∧ ((«결격사유» w p) ∨ («부정취득/1» w p) ∨ («중대과실손해형확정» w p m) ∨ («자격정지처분횟수□» (.bound .ge (.count 3 "회")) w p) ∨ («자격정지중제공» w p))))
     --| 행위: 자격취소처분 (사건 e 로 제공인력 x 의 자격을 취소함)
     act := fun w (x, p, e) => (∃ e : Entity, («자격취소처분» w e p)) }
 
@@ -1921,7 +1916,7 @@ def A23.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, p, e) => («시장·군수·구청장» w x)
     --| 조건: 제공인력 (x 는 사회서비스 제공 업무에 종사하는 사람 (약칭 정의)), 목적외사용 (x 가 이용자에게 발급된 이용권 v 를 목적 외 용도로 사용하게 함), 유치행위 (x 가 금품 등으로 이용자를 유치·알선·유인하거나 이를 조장함), 제23조1항6호행위 (x 가 이용자에 대해 폭행·상해·성희롱·성폭력 행위를 함), 부정비용수령 (x 가 거짓이나 부정한 방법으로 사회서비스 제공 비용을 지급받음)
-    cond := fun w (x, p, e) => (∃ v : Entity, ((«제공인력» w p) ∧ ((«목적외사용» w p v) ∨ («유치행위» w p) ∨ («제23조1항6호행위» w p) ∨ («부정비용수령» w p))))
+    cond := fun w (x, p, e) => (∃ v : Entity, ((«제공인력» w p) ∧ ((«목적외사용» w p v) ∨ («유치행위» w p) ∨ («□행위» (.ref "L011444.A23.P1.I6") w p) ∨ («부정비용수령» w p))))
     --| 행위: 자격정지처분 (사건 e 로 제공인력 x 에게 자격정지 처분을 함), 자격정지기간 (e 의 자격정지 기간)
     act := fun w (x, p, e) => (∃ e : Entity, ((«자격정지처분» w e p) ∧ («자격정지기간» w e)))
     --| 면제: 일년이내
@@ -1935,7 +1930,7 @@ def A23_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, y) => («시장군수구청장» w x)
     --| 조건: 제공인력 (x 는 사회서비스 제공 업무에 종사하는 사람 (약칭 정의)), 결격사유해당 (x 가 제17조의2 각 호 결격사유에 해당하게 됨), 부정방법제공인력 (x 가 거짓이나 부정한 방법으로 제공인력이 됨), 업무중고의중과실손해 (x 가 업무수행 중 고의 또는 중대한 과실로 손해를 입혀 금고 이상 형의 판결이 확정됨), 자격정지처분횟수3회이상 (x 가 제2항에 따른 자격정지 처분을 3회 이상 받음), 자격정지기간중제공 (x 가 자격정지 기간 중 사회서비스를 제공함)
-    cond := fun w (x, y) => (∃ z : Entity, ((«제공인력» w y) ∧ ((«결격사유해당» w y) ∨ («부정방법제공인력» w y) ∨ («업무중고의중과실손해» w y z) ∨ («자격정지처분횟수3회이상» w y) ∨ («자격정지기간중제공» w y))))
+    cond := fun w (x, y) => (∃ z : Entity, ((«제공인력» w y) ∧ ((«결격사유해당» w y) ∨ («부정방법제공인력» w y) ∨ («업무중고의중과실손해» w y z) ∨ («자격정지처분횟수□» (.bound .ge (.count 3 "회")) w y) ∨ («자격정지기간중제공» w y))))
     --| 행위: 자격취소 (x 는 제공인력 y 의 자격을 취소하는 사건)
     act := fun w (x, y) => ((«자격취소» w x y) ∧ («사회서비스종사금지» w y)) }
 
@@ -1947,7 +1942,7 @@ def A23_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, y) => («시장군수구청장» w x)
     --| 조건: 제공인력 (x 는 사회서비스 제공 업무에 종사하는 사람 (약칭 정의)), 목적외이용권사용 (x 가 이용자 y 에게 발급된 이용권을 목적 외 용도로 사용하게 함), 금품유치행위 (x 가 금품 등으로 이용자를 유치·알선·유인하거나 이를 조장함), 제23조1항6호행위 (x 가 이용자에 대해 폭행·상해·성희롱·성폭력 행위를 함), 부정방법비용지급 (x 가 거짓이나 부정한 방법으로 사회서비스 제공 비용을 지급받음)
-    cond := fun w (x, y) => (∃ z : Entity, ((«제공인력» w y) ∧ ((«목적외이용권사용» w y z) ∨ («금품유치행위» w y z) ∨ («제23조1항6호행위» w y) ∨ («부정방법비용지급» w y))))
+    cond := fun w (x, y) => (∃ z : Entity, ((«제공인력» w y) ∧ ((«목적외이용권사용» w y z) ∨ («금품유치행위» w y z) ∨ («□행위» (.ref "L011444.A23.P1.I6") w y) ∨ («부정방법비용지급» w y))))
     --| 행위: 자격정지처분 (사건 e 로 제공인력 x 에게 자격정지 처분을 함)
     act := fun w (x, y) => («자격정지처분» w x y) }
 
@@ -2009,7 +2004,7 @@ def A26.N1 : NormB (Entity × Entity) :=
     --| 조건: 처분 (x 는 행정처분), 지위승계 (x 가 사건 e 로 종전 제공자의 지위를 승계한다 (인자 e, x 가 아니라 주체 개체))
     cond := fun w (p, x) => ((«처분» w p) ∧ (∃ e : Entity, ((«지위승계» w e x) ∧ Sym.«대상» w e p)))
     --| 행위: 행정처분효과승계 (처분 p 의 효과가 기간 1년 안에 양수인·상속인·합병법인 x 에게 승계된다)
-    act := fun w (p, x) => (∃ auto12 : Entity, ((«1년» w auto12) ∧ («행정처분효과승계» w p x auto12))) }
+    act := fun w (p, x) => (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { years := 1 })) ∧ («행정처분효과승계» w p x auto12))) }
 
 --| 사회서비스 이용 및 이용권 관리에 관한 법률 · L011444.A26 · 규범 N2 (permission)
 --| 단서: 새로운 제공자가 영업을 승계할 때 처분 또는 위반사실을 알지 못한 경우 속행하지 않음 (상속 승계자는 단서 대상 아님)
@@ -2307,7 +2302,7 @@ def A35.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사회서비스이용권정보 (x 는 사회서비스이용권 정보), 부정취득 (c 는 거짓 또는 그 밖의 부정한 방법으로 알아낸 정보 i), 보유 (사건 e 는 사람 x 가 정보 i 를 보유하는 행위)
     cond := fun w (x, i, e) => (∃ c : Entity, ((«사회서비스이용권정보» w i) ∧ («부정취득» w c i) ∧ («보유/3» w e x i)))
     --| 행위: 징역5년이하 (형 x 는 5년 이하의 징역), 벌금5천만원이하 (형 x 는 5천만원 이하의 벌금)
-    act := fun w (x, i, e) => (∃ f g : Entity, ((«징역5년이하» w f) ∨ («벌금5천만원이하» w g))) }
+    act := fun w (x, i, e) => (∃ f g : Entity, ((«징역□» (.bound .le (.period { years := 5 })) w f) ∨ («벌금□» (.bound .le (.money 50000000)) w g))) }
 
 --| 사회서비스 이용 및 이용권 관리에 관한 법률 · L011444.A35.P2 · 규범 N2 (declaration)
 --| 「형법」 제214·215·217·220·223·224조 죄 목록은 형법죄유가증권으로 집약
@@ -2343,7 +2338,8 @@ def A36.I1 : SanctionB :=
     --| 부과 요건: 정보 (x 는 제10조제1항·제2항에 따라 얻은 정보 또는 자료), 정보사용 (x 가 정보 i 를 목적 외 용도로 사용하거나 다른 사람·기관에 제공하는 행위 (L011444.A10.P6 위반))
     trigger := fun w x => (∃ i : Entity, ((«정보» w i) ∧ («정보사용» w x i)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 사회서비스 이용 및 이용권 관리에 관한 법률 · L011444.A36.I2 · 징역 (필수, 법원)
 def A36.I2 : SanctionB :=
@@ -2353,7 +2349,8 @@ def A36.I2 : SanctionB :=
     --| 부과 요건: 제공자등록 (x 가 사건 e 에서 제공자 등록을 하는 행위), 사회서비스제공 (x 가 이용자에게 사회서비스를 제공하는 행위)
     trigger := fun w x => (∃ e : Entity, (((«제공자등록/1» w e) ∧ Sym.«행위자» w e x) ∨ (∃ e : Entity, («사회서비스제공» w x e))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 사회서비스 이용 및 이용권 관리에 관한 법률 · L011444.A36.I3 · 징역 (필수, 법원)
 def A36.I3 : SanctionB :=
@@ -2363,7 +2360,8 @@ def A36.I3 : SanctionB :=
     --| 부과 요건: 중개알선 (x 가 제19조제7항제1호·제2호 행위를 중개·알선하는 행위), 부정청구 (x 가 제19조제7항제1호·제2호에 따른 행위 (제공 없이 청구·부정청구)를 하는 행위)
     trigger := fun w x => (∃ e : Entity, ((«중개알선» w x e) ∨ («부정청구» w x e)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 사회서비스 이용 및 이용권 관리에 관한 법률 · L011444.A37 · 형벌 (필수, 법원)
 def A37.P1 : SanctionB :=
@@ -2373,7 +2371,8 @@ def A37.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c k : Entity, (Sym.NormB.violatedBy A33.N1 w (x, c, k)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 사회서비스 이용 및 이용권 관리에 관한 법률 · L011444 · 간주 «형법상 유가증권»
 def A35.P2 : Deeming :=

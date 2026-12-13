@@ -36,6 +36,8 @@ opaque Poham : World → Entity → Prop
 opaque Pyojunhwa1 : World → Entity → Prop
 opaque Pilyojochi : World → Entity → Prop
 
+opaque SuriphuQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Mokjeok : World → Entity → Entity → Prop
 
 opaque Mokjeoknaeyong : World → Entity → Entity → Prop
@@ -459,7 +461,7 @@ def A6.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L014508.A6.P2"
     kind := .obligation
     subject := fun w (x, p, a) => (Gihueneojihwangyeongbujanggwan w x)
-    cond := fun w (x, p, a) => ((Gibongyehoek w p) ∧ (Sym.timely "5년마다" "L014508.A6.P2" w a p) ∧ (OT.evaluative "필요한 경우" "L014508.A6.P2" w a))
+    cond := fun w (x, p, a) => ((Gibongyehoek w p) ∧ (SuriphuQ (.period { years := 5 }) w a p) ∧ (OT.evaluative "필요한 경우" "L014508.A6.P2" w a))
     act := fun w (x, p, a) => (∃ e : Entity, ((Gyehoekbyeongyeong w e p) ∧ Sym.Actor w e x))
     exempt := fun w (x, p, a) => ¬ (OT.evaluative "필요한 경우" "L014508.A6.P2" w a) }
 

@@ -34,8 +34,6 @@ opaque «자금» : World → Entity → Prop
 opaque «자발적협약을체결한자» : World → Entity → Entity → Prop
 opaque «전문인력양성» : World → Entity → Prop
 opaque «정보제공» : World → Entity → Prop
-opaque «제18조제1항사업자» : World → Entity → Prop
-opaque «제1항에따른출입검사» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출요청/1» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
@@ -55,6 +53,12 @@ opaque «협조/3» : World → Entity → Entity → Entity → Prop
 opaque «홍보교육» : World → Entity → Prop
 opaque «환경보조금/1» : World → Entity → Prop
 opaque «환경친화소비/1» : World → Entity → Prop
+
+opaque «□사업자» : Quantity.Value → World → Entity → Prop
+opaque «□에따른출입검사» : Quantity.Value → World → Entity → Prop
+opaque «요청후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «회계연도시작후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -147,8 +151,6 @@ def «대통령령정한바».delegated : Delegated Unit :=
   { src := "L009845.A7", instrument := "대통령령", what := "구매지침 수립·통보의 방법과 절차" }
 
 opaque «녹색구매지침» : World → Entity → Prop
-
-opaque «회계연도시작후2개월내» : World → Entity → Entity → Prop
 
 opaque «구매이행계획수립» : World → Entity → Entity → Prop
 
@@ -440,8 +442,6 @@ opaque «출입검사하다» : World → Entity → Entity → Prop
 
 opaque «판매장소설치여부» : World → Entity → Prop
 
-opaque «제18조1항사업자» : World → Entity → Prop
-
 opaque «관계서류시설» : World → Entity → Prop
 
 opaque «증표» : World → Entity → Prop
@@ -624,7 +624,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공공기관 (x 는 공공기관)
     subject := fun w (x, y, a) => («공공기관» w x)
     --| 조건: 녹색구매지침 (x 는 녹색제품 구매지침), 회계연도시작후2개월내 (사건 a 가 회계연도 시작 후 2개월 이내에 일어남)
-    cond := fun w (x, y, a) => (∃ z : Entity, ((«녹색구매지침» w z) ∧ («회계연도시작후2개월내» w a y)))
+    cond := fun w (x, y, a) => (∃ z : Entity, ((«녹색구매지침» w z) ∧ («회계연도시작후□» (.bound .le (.period { months := 2 })) w a y)))
     --| 행위: 구매이행계획수립 (사건 e 로 x 가 회계연도 y 의 녹색제품 구매이행계획을 수립함), 구매이행계획공표 (사건 e 로 x 가 이행계획을 공표함)
     act := fun w (x, y, a) => (∃ e : Entity, ((«구매이행계획수립» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («구매이행계획공표» w e x))) }
 
@@ -652,7 +652,7 @@ def A9.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공공기관 (x 는 공공기관)
     subject := fun w (x, i, p, a) => («공공기관» w x)
     --| 조건: 공공기관 (x 는 공공기관), 구매실적 (x 는 녹색제품 구매실적), 이행계획 (x 는 이행계획), 이행계획에따름 (구매실적 i 가 이행계획 p 에 따른 것임), 회계연도종료후3개월내 (사건 a 가 회계연도 종료 후 3개월 이내에 일어남)
-    cond := fun w (x, i, p, a) => ((«공공기관» w x) ∧ («구매실적» w i) ∧ («이행계획» w p) ∧ («이행계획에따름» w i p) ∧ (Sym.evaluative2 "매 회계연도가 끝난 후 3개월 이내" "L009845.A9.P1" w a i))
+    cond := fun w (x, i, p, a) => ((«공공기관» w x) ∧ («구매실적» w i) ∧ («이행계획» w p) ∧ («이행계획에따름» w i p) ∧ («회계연도종료후□» (.bound .le (.period { months := 3 })) w a i))
     --| 행위: 집계 (사건 e 로 개체 i(구매실적)를 집계함), 기후에너지환경부장관 (x 는 기후에너지환경부장관), 제출 (사건 e 로 개체 i 를 제출함)
     act := fun w (x, i, p, a) => (∃ e : Entity, ((«집계/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ y : Entity, ((«기후에너지환경부장관» w y) ∧ (∃ f : Entity, ((«제출/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«대상» w f i))))))
     --| 면제: 시장군수구청장 (x 는 시장·군수·구청장)
@@ -687,7 +687,7 @@ def A9.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공공기관 (x 는 공공기관)
     subject := fun w (x, e, a) => («공공기관» w x)
     --| 조건: 요청받음 (x 가 사건 e 의 요청을 받음), 요청후15일내 (사건 a 가 요청 수령 후 15일 이내에 일어남)
-    cond := fun w (x, e, a) => ((«요청받음» w x e) ∧ (Sym.evaluative2 "요청을 받은 날부터 15일 이내에" "L009845.A9.P3" w a e))
+    cond := fun w (x, e, a) => ((«요청받음» w x e) ∧ («요청후□» (.bound .le (.period { days := 15 })) w a e))
     --| 행위: 통보 (사건 e 로 x 가 y 에게 개체 i 의 결과를 통보함), 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     act := fun w (x, e, a) => (∃ f : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ y : Entity, ((«기후에너지환경부장관» w y) ∧ Sym.«상대방» w f y ∧ Sym.«대상» w f e)))) }
 
@@ -1087,7 +1087,7 @@ def A18_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, c) => («특별자치도지사_또는_시장군수구청장» w x)
     --| 조건: 판매장소설치여부 (c 는 녹색제품 판매장소의 설치 및 운영 여부)
-    cond := fun w (x, y, c) => ((«제18조제1항사업자» w y) ∧ («판매장소설치여부» w c))
+    cond := fun w (x, y, c) => ((«□사업자» (.ref "L009845.A18.P1") w y) ∧ («판매장소설치여부» w c))
     --| 행위: 보고받다 (x 는 사업자 y 에게 보고를 요구할 수 있음)
     act := fun w (x, y, c) => ((«보고받다» w x y) ∧ Sym.«내용» w c c) }
 
@@ -1099,7 +1099,7 @@ def A18_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, c) => («특별자치도지사_또는_시장군수구청장» w x)
     --| 조건: 관계서류시설 (c 는 사업장의 관계 서류나 시설 등)
-    cond := fun w (x, y, c) => ((«제18조제1항사업자» w y) ∧ («관계서류시설» w c))
+    cond := fun w (x, y, c) => ((«□사업자» (.ref "L009845.A18.P1") w y) ∧ («관계서류시설» w c))
     --| 행위: 출입검사하다 (x 는 공무원으로 하여금 사업장에 출입하여 서류·시설 등을 검사하게 할 수 있음)
     act := fun w (x, y, c) => ((«출입검사하다» w x c) ∧ Sym.«대상» w c y) }
 
@@ -1111,7 +1111,7 @@ def A18_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (z, c, y) => («출입검사공무원» w z)
     --| 조건: 증표 (c 는 출입·검사 공무원의 권한을 나타내는 증표), 관계인 (사업장 관계인)
-    cond := fun w (z, c, y) => ((«제1항에따른출입검사» w z) ∧ («증표» w c) ∧ («권한» w c z) ∧ («관계인» w y))
+    cond := fun w (z, c, y) => ((«□에따른출입검사» (.ref "L009845.A18_2.P1") w z) ∧ («증표» w c) ∧ («권한» w c z) ∧ («관계인» w y))
     --| 행위: -
     act := fun w (z, c, y) => (∃ e : Entity, ((«내보임» w e) ∧ Sym.«행위자» w e z ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c)) }
 

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010088
 open Lawlean Lawlean.Sym
 
-opaque «50년» : World → Entity → Prop
 opaque «건축물높이제한완화» : World → Entity → Prop
 opaque «건폐율예외/1» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
@@ -35,7 +34,6 @@ opaque «사실통보/1» : World → Entity → Prop
 opaque «사업시행계획반영/1» : World → Entity → Prop
 opaque «사업시행자우선지정/2» : World → Entity → Entity → Prop
 opaque «사업추진효율» : World → Entity → Entity → Prop
-opaque «사업협의회위원의2분의1이상요청» : World → Entity → Prop
 opaque «사전통지/1» : World → Entity → Prop
 opaque «사항요청/1» : World → Entity → Prop
 opaque «선행» : World → Entity → Entity → Prop
@@ -74,8 +72,6 @@ opaque «재정비촉진사업활성화필요» : World → Entity → Prop
 opaque «재정비촉진지구밖기반시설/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제19조적용/1» : World → Entity → Prop
-opaque «제20조적용/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조사결과» : World → Entity → Prop
 opaque «종합고려수립/1» : World → Entity → Prop
@@ -101,6 +97,12 @@ opaque «학교시설기준완화» : World → Entity → Prop
 opaque «해당지방자치단체관계공무원» : World → Entity → Prop
 opaque «허가» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□관련규정» : Quantity.Value → World → Entity → Prop
+opaque «□기간» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□증가용적률» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사업협의회위원의□요청» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -163,10 +165,6 @@ opaque «재건축사업» : World → Entity → Prop
 opaque «소규모재건축사업» : World → Entity → Prop
 
 opaque «시행중» : World → Entity → Prop
-
-opaque «제19조적용» : World → Entity → Entity → Prop
-
-opaque «제20조적용» : World → Entity → Entity → Prop
 
 opaque «재정비촉진구역에서재건축» : World → Entity → Prop
 
@@ -464,8 +462,6 @@ opaque «시기도래» : World → Entity → Entity → Prop
 
 opaque «재정비촉진사업가능시기» : World → Entity → Entity → Prop
 
-opaque «제1항기간» : World → Entity → Entity → Prop
-
 opaque «재정비촉진계획변경고시» : World → Entity → Entity → Prop
 
 opaque «위임» : World → Entity → Prop
@@ -522,8 +518,6 @@ def «달리정하다».delegated : Delegated Unit :=
 
 opaque «용도지역기준» : World → Entity → Entity → Prop
 
-opaque «제19조증가용적률» : World → Entity → Entity → Prop
-
 opaque «기반시설부지제공대가» : World → Entity → Entity → Prop
 
 opaque «산정대상» : World → Entity → Prop
@@ -535,8 +529,6 @@ opaque «입체환지계획» : World → Entity → Entity → Prop
 opaque «입체환지대상» : World → Entity → Prop
 
 opaque «체비지등아님» : World → Entity → Prop
-
-opaque «도시개발법제32조관련규정» : World → Entity → Prop
 
 opaque «건물» : World → Entity → Prop
 
@@ -906,7 +898,7 @@ def «토지등소유자» : World → Entity → Entity → Prop :=
 
 --| 도시재정비 촉진을 위한 특별법 · L010088.A20_2 · 정의 «증가용적률정의»
 def «증가용적률정의» : World → Entity → Prop :=
-  fun w c => (∃ g : Entity, ((«고밀복합형지구» w g) ∧ («용도지역기준» w c g) ∧ («제19조증가용적률» w c g)))
+  fun w c => (∃ g : Entity, ((«고밀복합형지구» w g) ∧ («용도지역기준» w c g) ∧ («□증가용적률» (.ref "L010088.A19") w c g)))
 
 --| 도시재정비 촉진을 위한 특별법 · L010088.A1 · 규범 N1 (constitutive)
 --| 목적 조항 선언; 조문 텍스트상 목적 진술이므로 constitutive 로 분류
@@ -1055,7 +1047,7 @@ def A3.N3 : NormB (Entity × Entity) :=
     --| 조건: 재정비촉진구역 (x 는 재정비촉진사업의 해당 사업별로 결정된 구역), 재정비촉진구역에서재건축 (구역 g 에서 재건축사업 또는 소규모재건축사업이 시행됨)
     cond := fun w (x, g) => ((«재정비촉진구역» w g) ∧ («재정비촉진구역에서재건축» w g))
     --| 행위: 제19조적용 (구역 g 에 제19조(제2항제3호 제외)가 적용됨), 제20조적용 (구역 g 에 제20조가 적용됨)
-    act := fun w (x, g) => (¬ («제19조적용/1» w g) ∧ ¬ («제20조적용/1» w g))
+    act := fun w (x, g) => (¬ («□적용» (.ref "L010088.A19") w g) ∧ ¬ («□적용» (.ref "L010088.A20") w g))
     --| 면제: -
     exempt := fun w (x, g) => False }
 
@@ -1224,7 +1216,7 @@ def A7.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 요청일 (a 는 의견 요청을 받은 시점)
     cond := fun w (x, a, e) => («요청일» w a x)
     --| 행위: 의견제시 (e 는 지방의회가 의견을 제시하는 행위), 60일이내 (의견을 요청받은 날부터 60일 이내)
-    act := fun w (x, a, e) => (∃ e : Entity, ((«의견제시/1» w e) ∧ Sym.«행위자» w e x ∧ (Sym.timely "의견을 요청받은 날부터 60일 이내" "L010088.A7.P3" w a e))) }
+    act := fun w (x, a, e) => (∃ e : Entity, ((«의견제시/1» w e) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 60 }) w a e))) }
 
 --| 도시재정비 촉진을 위한 특별법 · L010088.A7.P4 · 규범 N7 (power)
 --| 대상 y 는 시장ㆍ군수ㆍ구청장
@@ -1638,7 +1630,7 @@ def A17.N4 : NormB (Entity × Entity) :=
     --| 주체: 재정비촉진계획수립권자 (x 는 재정비촉진계획을 수립할 권한자)
     subject := fun w (x, y) => («재정비촉진계획수립권자» w x)
     --| 조건: -
-    cond := fun w (x, y) => (∃ y : Entity, ((«사업협의회위원의2분의1이상요청» w y) ∨ («필요판단» w x)))
+    cond := fun w (x, y) => (∃ y : Entity, ((«사업협의회위원의□요청» (.bound .ge (.ratio (mkRat 1 2))) w y) ∨ («필요판단» w x)))
     --| 행위: 개최 (x 가 사업협의회를 개최함)
     act := fun w (x, y) => («개최» w x y) }
 
@@ -1666,7 +1658,7 @@ def A18.N2 : NormB (Entity × Entity) :=
     --| 조건: 존치지역 (x 는 재정비촉진사업의 필요성이 적어 재정비촉진계획에 따라 존치하는 지역)
     cond := fun w (x, y) => («존치지역» w x)
     --| 행위: 재정비촉진사업가능시기 (시기 y 는 재정비촉진계획에서 정한 재정비촉진사업 가능시기 (지구 x)), 제1항기간 (개체 x 에 대해 제18조제1항의 기간이 시작되는 기산점 y)
-    act := fun w (x, y) => (∀ y : Entity, ((«재정비촉진사업가능시기» w x y) → («제1항기간» w x y))) }
+    act := fun w (x, y) => (∀ y : Entity, ((«재정비촉진사업가능시기» w x y) → («□기간» (.ref "L010088.A18.P1") w x y))) }
 
 --| 도시재정비 촉진을 위한 특별법 · L010088.A18.P2 · 규범 N3 (declaration)
 --| 시기 도래 후 계획 변경ㆍ고시 시 고시일을 기산점으로 함 (N2 의 후속 기산 규정)
@@ -1678,7 +1670,7 @@ def A18.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 시기도래 (사건 e 에서 시기 y 가 도래함), 재정비촉진계획변경고시 (사건 e 에서 재정비촉진계획을 변경ㆍ고시함 (계획 x))
     cond := fun w (x, y, e) => ((«시기도래» w e y) ∧ («재정비촉진계획변경고시» w e x))
     --| 행위: 고시일 (e 는 x 의 고시일에 해당하는 시점 사건), 제1항기간 (개체 x 에 대해 제18조제1항의 기간이 시작되는 기산점 y)
-    act := fun w (x, y, e) => (∀ y : Entity, ((«고시일» w e y) → («제1항기간» w x y))) }
+    act := fun w (x, y, e) => (∀ y : Entity, ((«고시일» w e y) → («□기간» (.ref "L010088.A18.P1") w x y))) }
 
 --| 도시재정비 촉진을 위한 특별법 · L010088.A19.P1 · 규범 N1 (permission)
 --| 참조 「국토의 계획 및 이용에 관한 법률」 제36조 용도지역 변경
@@ -1801,11 +1793,11 @@ def A21.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 재정비촉진지구시행자 (x 는 재정비촉진지구에서 도시개발사업을 시행하는 자)
     subject := fun w (x, y, c, b) => («재정비촉진지구시행자» w x)
     --| 조건: 입체환지대상 (y 는 주택 등 건축물을 소유한 자 또는 토지소유자로서 입체 환지의 대상이 되는 자), 도시개발법제32조관련규정 (x 는 도시개발법 제32조의 관련 규정 (입체 환지))
-    cond := fun w (x, y, c, b) => ((«입체환지대상» w y) ∧ (∃ b : Entity, («도시개발법제32조관련규정» w b)))
+    cond := fun w (x, y, c, b) => ((«입체환지대상» w y) ∧ (∃ b : Entity, («□관련규정» (.ref "L002024.A32") w b)))
     --| 행위: 입체환지계획 (c 는 시행자 x 가 수립하는 입체 환지(立體 換地) 계획)
     act := fun w (x, y, c, b) => (∃ c : Entity, ((«입체환지계획» w c x) ∧ Sym.«대상» w c y))
     --| 면제: 도시개발법제32조관련규정 (x 는 도시개발법 제32조의 관련 규정 (입체 환지))
-    exempt := fun w (x, y, c, b) => (∃ b : Entity, ((«도시개발법제32조관련규정» w b) ∧ («배제» w b x))) }
+    exempt := fun w (x, y, c, b) => (∃ b : Entity, ((«□관련규정» (.ref "L002024.A32") w b) ∧ («배제» w b x))) }
 
 --| 도시재정비 촉진을 위한 특별법 · L010088.A21.P2 · 규범 N2 (permission)
 --| 제1항에 따른 입체 환지 계획을 대상으로 한다는 조건
@@ -1926,7 +1918,7 @@ def A25_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 임대 (사건 e 에서 x 가 개체 y 를 임대한다)
     cond := fun w (x, e, b) => (∃ y : Entity, ((«임대» w e y) ∧ Sym.«행위자» w e x))
     --| 행위: 임대기간 (사건 e 의 임대기간이 기간 b 이다)
-    act := fun w (x, e, b) => ((«임대기간» w e b) ∧ (∃ auto11 : Entity, ((«50년» w auto11) ∧ («이내» w b auto11)))) }
+    act := fun w (x, e, b) => ((«임대기간» w e b) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { years := 50 })) ∧ («이내» w b auto11)))) }
 
 --| 도시재정비 촉진을 위한 특별법 · L010088.A25_2.P2 · 규범 N3 (permission)
 def A25_2.N3 : NormB (Entity × Entity × Entity) :=

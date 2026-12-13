@@ -12,7 +12,6 @@ opaque «검사수행» : World → Entity → Entity → Prop
 opaque «검토» : World → Entity → Entity → Prop
 opaque «공공기관» : World → Entity → Prop
 opaque «관리/1» : World → Entity → Prop
-opaque «기간7일이내» : World → Entity → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «대상관계» : World → Entity → Entity → Prop
 opaque «반납/1» : World → Entity → Prop
@@ -1001,7 +1000,7 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 허가취소 (사건 e 가 허가 c 를 취소하는 처분이다), 취소일 (허가 c 의 취소일이 시점 a 이다)
     cond := fun w (y, c, a) => (∃ e : Entity, ((«허가취소/1» w e) ∧ Sym.«대상» w e c ∧ Sym.«상대방» w e y ∧ («취소일» w c a)))
     --| 행위: 반납 (사건 e 에서 x 가 허가증 c 를 허가권자에게 반납한다), 허가권자 (x 는 기후에너지환경부장관, 해양수산부장관 또는 시ㆍ도지사이다)
-    act := fun w (y, c, a) => (∃ e z : Entity, ((«반납/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e z ∧ (∃ auto6 : Entity, ((«허가권자» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ («기간7일이내» w a e))) }
+    act := fun w (y, c, a) => (∃ e z : Entity, ((«반납/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e z ∧ (∃ auto6 : Entity, ((«허가권자» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ (Quantity.span .le ({ days := 7 }) w a e))) }
 
 --| 동물원 및 수족관의 관리에 관한 법률 · L012566.A11.P1 · 규범 N1 (permission)
 --| 영업정지를 갈음하는 처분으로 대통령령 절차에 따름
@@ -1539,7 +1538,8 @@ def A30.P1 : SanctionB :=
     --| 부과 요건: 이동전시 (x 가 보유동물 y 를 해당 시설 이외 장소로 이동하여 전시함), 보유동물 (x 는 보유동물)
     trigger := fun w x => (∃ i : Entity, (∃ x : Entity, ((«이동전시» w x i) ∧ («보유동물» w i))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .ge (.money 3000000))), ("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 동물원 및 수족관의 관리에 관한 법률 · L012566.A30.P2 · 형벌 (필수, 법원)
 def A30.P2 : SanctionB :=

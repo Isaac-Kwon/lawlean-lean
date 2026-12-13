@@ -15,11 +15,12 @@ opaque Bogo4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Bogogihan1 : World → Entity → Prop
 opaque Bojo1 : World → Entity → Prop
 opaque Yesanbeomwinae : World → Entity → Entity → Prop
-opaque JeN1jojeokyong : World → Entity → Prop
 opaque Jojikhwaldong1 : World → Entity → Prop
 opaque Jiwon1 : World → Entity → Prop
 opaque Jijache : World → Entity → Prop
 opaque Haengjeongcheong : World → Entity → Prop
+
+opaque JeNQJeokyong : Quantity.Value → World → Entity → Prop
 
 opaque Sadanbeopin : World → Entity → Prop
 
@@ -256,7 +257,7 @@ def A8.N2 : NormB (Entity × Entity) :=
   { src := "L011362.A8.P2"
     kind := .constitutive
     subject := fun w (r, z) => True
-    cond := fun w (r, z) => ((Gyeolsanbogoseo w r) ∧ (JeN1jojeokyong w r))
+    cond := fun w (r, z) => ((Gyeolsanbogoseo w r) ∧ (JeNQJeokyong (.ref "L011362.A1") w r))
     act := fun w (r, z) => (∃ z : Entity, ((Gamsabogoseo w z) ∧ (Jijeonggonginhoegyesa w z) ∧ (Cheombu w r z))) }
 
 end Lawlean.Sym.L011362

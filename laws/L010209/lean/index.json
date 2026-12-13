@@ -3,16 +3,16 @@
   {
    "article": "L010209.A1",
    "human": {
-    "end": 486,
+    "end": 487,
     "file": "laws/L010209/lean/human.lean",
-    "start": 476
+    "start": 477
    },
    "name": "Lawlean.Sym.L010209.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 479,
+    "end": 480,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 474
+    "start": 475
    }
   },
   {
@@ -22,16 +22,16 @@
     "implicit_exists": 2
    },
    "human": {
-    "end": 585,
+    "end": 586,
     "file": "laws/L010209/lean/human.lean",
-    "start": 575
+    "start": 576
    },
    "name": "Lawlean.Sym.L010209.A10.N1",
    "norm_id": "A10.N1",
    "pure": {
-    "end": 537,
+    "end": 538,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 532
+    "start": 533
    }
   },
   {
@@ -43,16 +43,16 @@
     "implicit_exists": 2
    },
    "human": {
-    "end": 599,
+    "end": 600,
     "file": "laws/L010209/lean/human.lean",
-    "start": 587
+    "start": 588
    },
    "name": "Lawlean.Sym.L010209.A10.N2",
    "norm_id": "A10.N2",
    "pure": {
-    "end": 545,
+    "end": 546,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 539
+    "start": 540
    }
   },
   {
@@ -61,16 +61,16 @@
     "auto_declared": 2
    },
    "human": {
-    "end": 611,
+    "end": 612,
     "file": "laws/L010209/lean/human.lean",
-    "start": 601
+    "start": 602
    },
    "name": "Lawlean.Sym.L010209.A11.N1",
    "norm_id": "A11.N1",
    "pure": {
-    "end": 552,
+    "end": 553,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 547
+    "start": 548
    }
   },
   {
@@ -79,36 +79,36 @@
     "implicit_exists": 2
    },
    "human": {
-    "end": 623,
+    "end": 624,
     "file": "laws/L010209/lean/human.lean",
-    "start": 613
+    "start": 614
    },
    "name": "Lawlean.Sym.L010209.A12.N1",
    "norm_id": "A12.N1",
    "pure": {
-    "end": 559,
+    "end": 560,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 554
+    "start": 555
    }
   },
   {
    "article": "L010209.A13",
    "fixes": {
     "arity_variant": 1,
-    "auto_declared": 2,
+    "auto_declared": 1,
     "shadow": 1
    },
    "human": {
-    "end": 637,
+    "end": 638,
     "file": "laws/L010209/lean/human.lean",
-    "start": 625
+    "start": 626
    },
    "name": "Lawlean.Sym.L010209.A13.N1",
    "norm_id": "A13.N1",
    "pure": {
-    "end": 567,
+    "end": 568,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 561
+    "start": 562
    }
   },
   {
@@ -118,16 +118,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 649,
+    "end": 650,
     "file": "laws/L010209/lean/human.lean",
-    "start": 639
+    "start": 640
    },
    "name": "Lawlean.Sym.L010209.A13.N2",
    "norm_id": "A13.N2",
    "pure": {
-    "end": 574,
+    "end": 575,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 569
+    "start": 570
    }
   },
   {
@@ -137,16 +137,16 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 662,
+    "end": 663,
     "file": "laws/L010209/lean/human.lean",
-    "start": 651
+    "start": 652
    },
    "name": "Lawlean.Sym.L010209.A14.N1",
    "norm_id": "A14.N1",
    "pure": {
-    "end": 582,
+    "end": 583,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 576
+    "start": 577
    }
   },
   {
@@ -155,16 +155,16 @@
     "nested_arg": 1
    },
    "human": {
-    "end": 673,
+    "end": 674,
     "file": "laws/L010209/lean/human.lean",
-    "start": 664
+    "start": 665
    },
    "name": "Lawlean.Sym.L010209.A14.N2",
    "norm_id": "A14.N2",
    "pure": {
-    "end": 589,
+    "end": 590,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 584
+    "start": 585
    }
   },
   {
@@ -173,16 +173,16 @@
     "nested_arg": 1
    },
    "human": {
-    "end": 684,
+    "end": 685,
     "file": "laws/L010209/lean/human.lean",
-    "start": 675
+    "start": 676
    },
    "name": "Lawlean.Sym.L010209.A14.N3",
    "norm_id": "A14.N3",
    "pure": {
-    "end": 596,
+    "end": 597,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 591
+    "start": 592
    }
   },
   {
@@ -192,46 +192,46 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 696,
+    "end": 697,
     "file": "laws/L010209/lean/human.lean",
-    "start": 686
+    "start": 687
    },
    "name": "Lawlean.Sym.L010209.A14_2.N1",
    "norm_id": "A14_2.N1",
    "pure": {
-    "end": 603,
+    "end": 604,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 598
+    "start": 599
    }
   },
   {
    "article": "L010209.A14_2",
    "human": {
-    "end": 708,
+    "end": 709,
     "file": "laws/L010209/lean/human.lean",
-    "start": 698
+    "start": 699
    },
    "name": "Lawlean.Sym.L010209.A14_2.N2",
    "norm_id": "A14_2.N2",
    "pure": {
-    "end": 610,
+    "end": 611,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 605
+    "start": 606
    }
   },
   {
    "article": "L010209.A14_2",
    "human": {
-    "end": 720,
+    "end": 721,
     "file": "laws/L010209/lean/human.lean",
-    "start": 710
+    "start": 711
    },
    "name": "Lawlean.Sym.L010209.A14_2.N3",
    "norm_id": "A14_2.N3",
    "pure": {
-    "end": 617,
+    "end": 618,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 612
+    "start": 613
    }
   },
   {
@@ -243,16 +243,16 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 732,
+    "end": 733,
     "file": "laws/L010209/lean/human.lean",
-    "start": 722
+    "start": 723
    },
    "name": "Lawlean.Sym.L010209.A14_2.N4",
    "norm_id": "A14_2.N4",
    "pure": {
-    "end": 624,
+    "end": 625,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 619
+    "start": 620
    }
   },
   {
@@ -262,16 +262,16 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 746,
+    "end": 747,
     "file": "laws/L010209/lean/human.lean",
-    "start": 734
+    "start": 735
    },
    "name": "Lawlean.Sym.L010209.A15.N1",
    "norm_id": "A15.N1",
    "pure": {
-    "end": 632,
+    "end": 633,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 626
+    "start": 627
    }
   },
   {
@@ -280,16 +280,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 758,
+    "end": 759,
     "file": "laws/L010209/lean/human.lean",
-    "start": 748
+    "start": 749
    },
    "name": "Lawlean.Sym.L010209.A15.N2",
    "norm_id": "A15.N2",
    "pure": {
-    "end": 639,
+    "end": 640,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 634
+    "start": 635
    }
   },
   {
@@ -300,16 +300,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 769,
+    "end": 770,
     "file": "laws/L010209/lean/human.lean",
-    "start": 760
+    "start": 761
    },
    "name": "Lawlean.Sym.L010209.A15.N3",
    "norm_id": "A15.N3",
    "pure": {
-    "end": 646,
+    "end": 647,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 641
+    "start": 642
    }
   },
   {
@@ -319,16 +319,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 780,
+    "end": 781,
     "file": "laws/L010209/lean/human.lean",
-    "start": 771
+    "start": 772
    },
    "name": "Lawlean.Sym.L010209.A15.N4",
    "norm_id": "A15.N4",
    "pure": {
-    "end": 653,
+    "end": 654,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 648
+    "start": 649
    }
   },
   {
@@ -338,16 +338,16 @@
     "constant_arg": 2
    },
    "human": {
-    "end": 792,
+    "end": 793,
     "file": "laws/L010209/lean/human.lean",
-    "start": 782
+    "start": 783
    },
    "name": "Lawlean.Sym.L010209.A16.N1",
    "norm_id": "A16.N1",
    "pure": {
-    "end": 660,
+    "end": 661,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 655
+    "start": 656
    }
   },
   {
@@ -356,16 +356,16 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 803,
+    "end": 804,
     "file": "laws/L010209/lean/human.lean",
-    "start": 794
+    "start": 795
    },
    "name": "Lawlean.Sym.L010209.A16.N2",
    "norm_id": "A16.N2",
    "pure": {
-    "end": 667,
+    "end": 668,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 662
+    "start": 663
    }
   },
   {
@@ -374,16 +374,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 815,
+    "end": 816,
     "file": "laws/L010209/lean/human.lean",
-    "start": 805
+    "start": 806
    },
    "name": "Lawlean.Sym.L010209.A16.N3",
    "norm_id": "A16.N3",
    "pure": {
-    "end": 674,
+    "end": 675,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 669
+    "start": 670
    }
   },
   {
@@ -392,16 +392,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 829,
+    "end": 830,
     "file": "laws/L010209/lean/human.lean",
-    "start": 817
+    "start": 818
    },
    "name": "Lawlean.Sym.L010209.A16.N4",
    "norm_id": "A16.N4",
    "pure": {
-    "end": 682,
+    "end": 683,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 676
+    "start": 677
    }
   },
   {
@@ -412,16 +412,16 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 841,
+    "end": 842,
     "file": "laws/L010209/lean/human.lean",
-    "start": 831
+    "start": 832
    },
    "name": "Lawlean.Sym.L010209.A16.N5",
    "norm_id": "A16.N5",
    "pure": {
-    "end": 689,
+    "end": 690,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 684
+    "start": 685
    }
   },
   {
@@ -430,16 +430,16 @@
     "auto_declared": 2
    },
    "human": {
-    "end": 855,
+    "end": 856,
     "file": "laws/L010209/lean/human.lean",
-    "start": 843
+    "start": 844
    },
    "name": "Lawlean.Sym.L010209.A18.N1",
    "norm_id": "A18.N1",
    "pure": {
-    "end": 697,
+    "end": 698,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 691
+    "start": 692
    }
   },
   {
@@ -449,16 +449,16 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 867,
+    "end": 868,
     "file": "laws/L010209/lean/human.lean",
-    "start": 857
+    "start": 858
    },
    "name": "Lawlean.Sym.L010209.A19.N1",
    "norm_id": "A19.N1",
    "pure": {
-    "end": 704,
+    "end": 705,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 699
+    "start": 700
    }
   },
   {
@@ -467,16 +467,16 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 879,
+    "end": 880,
     "file": "laws/L010209/lean/human.lean",
-    "start": 869
+    "start": 870
    },
    "name": "Lawlean.Sym.L010209.A19.N2",
    "norm_id": "A19.N2",
    "pure": {
-    "end": 711,
+    "end": 712,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 706
+    "start": 707
    }
   },
   {
@@ -487,16 +487,16 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 890,
+    "end": 891,
     "file": "laws/L010209/lean/human.lean",
-    "start": 881
+    "start": 882
    },
    "name": "Lawlean.Sym.L010209.A19.N4",
    "norm_id": "A19.N4",
    "pure": {
-    "end": 718,
+    "end": 719,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 713
+    "start": 714
    }
   },
   {
@@ -505,16 +505,16 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 902,
+    "end": 903,
     "file": "laws/L010209/lean/human.lean",
-    "start": 892
+    "start": 893
    },
    "name": "Lawlean.Sym.L010209.A19.N5",
    "norm_id": "A19.N5",
    "pure": {
-    "end": 725,
+    "end": 726,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 720
+    "start": 721
    }
   },
   {
@@ -523,16 +523,16 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 914,
+    "end": 915,
     "file": "laws/L010209/lean/human.lean",
-    "start": 904
+    "start": 905
    },
    "name": "Lawlean.Sym.L010209.A20.N1",
    "norm_id": "A20.N1",
    "pure": {
-    "end": 732,
+    "end": 733,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 727
+    "start": 728
    }
   },
   {
@@ -541,16 +541,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 926,
+    "end": 927,
     "file": "laws/L010209/lean/human.lean",
-    "start": 916
+    "start": 917
    },
    "name": "Lawlean.Sym.L010209.A21.N1",
    "norm_id": "A21.N1",
    "pure": {
-    "end": 739,
+    "end": 740,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 734
+    "start": 735
    }
   },
   {
@@ -559,16 +559,16 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 938,
+    "end": 939,
     "file": "laws/L010209/lean/human.lean",
-    "start": 928
+    "start": 929
    },
    "name": "Lawlean.Sym.L010209.A21.N2",
    "norm_id": "A21.N2",
    "pure": {
-    "end": 746,
+    "end": 747,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 741
+    "start": 742
    }
   },
   {
@@ -577,76 +577,76 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 498,
+    "end": 499,
     "file": "laws/L010209/lean/human.lean",
-    "start": 488
+    "start": 489
    },
    "name": "Lawlean.Sym.L010209.A3.N1",
    "norm_id": "A3.N1",
    "pure": {
-    "end": 486,
+    "end": 487,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 481
+    "start": 482
    }
   },
   {
    "article": "L010209.A3_2",
    "human": {
-    "end": 510,
+    "end": 511,
     "file": "laws/L010209/lean/human.lean",
-    "start": 500
+    "start": 501
    },
    "name": "Lawlean.Sym.L010209.A3_2.N1",
    "norm_id": "A3_2.N1",
    "pure": {
-    "end": 493,
+    "end": 494,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 488
+    "start": 489
    }
   },
   {
    "article": "L010209.A5",
    "human": {
-    "end": 522,
+    "end": 523,
     "file": "laws/L010209/lean/human.lean",
-    "start": 512
+    "start": 513
    },
    "name": "Lawlean.Sym.L010209.A5.N1",
    "norm_id": "A5.N1",
    "pure": {
-    "end": 500,
+    "end": 501,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 495
+    "start": 496
    }
   },
   {
    "article": "L010209.A6",
    "human": {
-    "end": 536,
+    "end": 537,
     "file": "laws/L010209/lean/human.lean",
-    "start": 524
+    "start": 525
    },
    "name": "Lawlean.Sym.L010209.A6.N1",
    "norm_id": "A6.N1",
    "pure": {
-    "end": 508,
+    "end": 509,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 502
+    "start": 503
    }
   },
   {
    "article": "L010209.A6",
    "human": {
-    "end": 548,
+    "end": 549,
     "file": "laws/L010209/lean/human.lean",
-    "start": 538
+    "start": 539
    },
    "name": "Lawlean.Sym.L010209.A6.N2",
    "norm_id": "A6.N2",
    "pure": {
-    "end": 515,
+    "end": 516,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 510
+    "start": 511
    }
   },
   {
@@ -656,61 +656,1464 @@
     "implicit_exists": 2
    },
    "human": {
-    "end": 559,
+    "end": 560,
     "file": "laws/L010209/lean/human.lean",
-    "start": 550
+    "start": 551
    },
    "name": "Lawlean.Sym.L010209.A6.N4",
    "norm_id": "A6.N4",
    "pure": {
-    "end": 522,
+    "end": 523,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 517
+    "start": 518
    }
   },
   {
    "article": "L010209.A7",
    "human": {
-    "end": 573,
+    "end": 574,
     "file": "laws/L010209/lean/human.lean",
-    "start": 561
+    "start": 562
    },
    "name": "Lawlean.Sym.L010209.A7.N1",
    "norm_id": "A7.N1",
    "pure": {
-    "end": 530,
+    "end": 531,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 524
+    "start": 525
    }
   },
   {
    "article": "L010209.A7",
    "human": {
-    "end": 474,
+    "end": 475,
     "file": "laws/L010209/lean/human.lean",
-    "start": 472
+    "start": 473
    },
    "name": "Lawlean.Sym.L010209.개발비용",
    "pure": {
-    "end": 472,
+    "end": 473,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 471
+    "start": 472
    }
   },
   {
    "article": "L010209.A7",
    "human": {
-    "end": 128,
+    "end": 129,
     "file": "laws/L010209/lean/human.lean",
-    "start": 127
+    "start": 128
    },
    "name": "Lawlean.Sym.L010209.종료시점주택가액",
    "pure": {
-    "end": 127,
+    "end": 128,
     "file": "laws/L010209/lean/pure.lean",
-    "start": 127
+    "start": 128
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "1세대1주택기간": {
+   "decl": "290 291",
+   "uses": [
+    "A14_2.N1 cond 603 695"
+   ]
+  },
+  "1세대1주택자": {
+   "decl": "10 10",
+   "uses": [
+    "A14_2.N1 subject 602 693",
+    "A14_2.N2 act 611 709"
+   ]
+  },
+  "1세대1주택자증명서류": {
+   "decl": "434 435",
+   "uses": [
+    "A20.N1 act 733 915"
+   ]
+  },
+  "2차납부의무자": {
+   "decl": "92 92",
+   "uses": [
+    "A6.N1 exempt 509 537",
+    "A6.N4 cond 522 558"
+   ]
+  },
+  "□적용": {
+   "decl": "54 54",
+   "uses": [
+    "A13.N1 exempt 568 638"
+   ]
+  },
+  "감경금액": {
+   "decl": "338 339",
+   "uses": [
+    "A15.N4 cond 653 779"
+   ]
+  },
+  "감경기준": {
+   "decl": "318 319",
+   "uses": []
+  },
+  "감경대상": {
+   "decl": "326 327",
+   "uses": [
+    "A15.N1 exempt 633 747",
+    "A15.N3 cond 646 768"
+   ]
+  },
+  "감경받은조합원": {
+   "decl": "11 11",
+   "uses": [
+    "A15.N4 cond 653 779"
+   ]
+  },
+  "감경비율": {
+   "decl": "292 293",
+   "uses": []
+  },
+  "개발비용": {
+   "decl": "472 474",
+   "uses": [
+    "A11.N1 subject 551 608"
+   ]
+  },
+  "개발비용산정기한": {
+   "uses": [
+    "A20.N1 act 733 915"
+   ]
+  },
+  "개발비용산정내역": {
+   "decl": "430 431",
+   "uses": [
+    "A20.N1 act 733 915"
+   ]
+  },
+  "개시시점부과대상주택": {
+   "decl": "12 12",
+   "uses": [
+    "A13.N1 cond 566 634"
+   ]
+  },
+  "개시시점주택가액": {
+   "decl": "184 185",
+   "uses": [
+    "A10.N1 cond 537 584"
+   ]
+  },
+  "거주목적보유": {
+   "decl": "300 301",
+   "uses": [
+    "A14_2.N4 subject 623 729"
+   ]
+  },
+  "거주목적주택": {
+   "decl": "310 311",
+   "uses": []
+  },
+  "검증": {
+   "decl": "250 251",
+   "uses": [
+    "A16.N4 act 682 828"
+   ]
+  },
+  "검증의뢰": {
+   "decl": "266 267",
+   "uses": []
+  },
+  "결정": {
+   "decl": "152 153",
+   "uses": []
+  },
+  "계약": {
+   "decl": "248 249",
+   "uses": []
+  },
+  "계약체결": {
+   "decl": "258 259",
+   "uses": [
+    "A14.N1 exempt 583 663"
+   ]
+  },
+  "계좌사항": {
+   "decl": "404 405",
+   "uses": []
+  },
+  "고시": {
+   "decl": "162 163",
+   "uses": []
+  },
+  "고지전심사청구": {
+   "decl": "350 351",
+   "uses": [
+    "A16.N1 act 661 793",
+    "A16.N2 cond 667 802",
+    "A16.N3 cond 674 814",
+    "A16.N4 cond 681 826",
+    "A16.N5 cond 689 840"
+   ]
+  },
+  "곱하다": {
+   "decl": "13 13",
+   "uses": [
+    "A10.N1 act 538 586"
+   ]
+  },
+  "공공시행자": {
+   "decl": "114 114",
+   "uses": []
+  },
+  "공사비": {
+   "decl": "202 203",
+   "uses": []
+  },
+  "공제금액": {
+   "decl": "130 131",
+   "uses": [
+    "A7.N1 act 530 572"
+   ]
+  },
+  "관리처분계획": {
+   "decl": "398 399",
+   "uses": [
+    "A19.N1 cond 704 866"
+   ]
+  },
+  "관리처분계획인가신청": {
+   "decl": "74 74",
+   "uses": [
+    "A3_2.N1 cond 493 509"
+   ]
+  },
+  "광역지역주택가격상승률": {
+   "decl": "172 173",
+   "uses": []
+  },
+  "국가": {
+   "decl": "136 137",
+   "uses": []
+  },
+  "국세청장": {
+   "decl": "458 459",
+   "uses": [
+    "A21.N2 act 747 939"
+   ]
+  },
+  "국토교통부령": {
+   "decl": "468 469",
+   "uses": []
+  },
+  "국토교통부령에따른방식": {
+   "decl": "450 451",
+   "uses": []
+  },
+  "국토교통부장관": {
+   "decl": "438 439",
+   "uses": [
+    "A14.N1 act 582 661",
+    "A14.N2 subject 588 670",
+    "A14.N3 subject 595 681",
+    "A15.N1 subject 630 741",
+    "A15.N2 subject 638 755",
+    "A15.N3 subject 645 766",
+    "A15.N4 subject 652 777",
+    "A16.N1 act 661 793",
+    "A16.N2 act 668 804",
+    "A16.N3 subject 673 812",
+    "A16.N4 subject 680 824",
+    "A16.N5 subject 688 838",
+    "A19.N5 subject 724 899",
+    "A20.N1 act 733 915",
+    "A21.N1 act 740 927",
+    "A21.N2 subject 745 935",
+    "A21.N2 cond 746 937",
+    "A3.N1 subject 485 495"
+   ]
+  },
+  "기간": {
+   "decl": "134 135",
+   "uses": []
+  },
+  "기간내": {
+   "decl": "14 14",
+   "uses": [
+    "A14_2.N4 act 625 733"
+   ]
+  },
+  "기관": {
+   "decl": "132 133",
+   "uses": []
+  },
+  "기재대상사항": {
+   "decl": "360 361",
+   "uses": [
+    "A16.N3 act 675 816"
+   ]
+  },
+  "기준시가변동률": {
+   "decl": "170 171",
+   "uses": []
+  },
+  "기한": {
+   "decl": "246 247",
+   "uses": []
+  },
+  "기한경과": {
+   "decl": "260 261",
+   "uses": [
+    "A14.N1 exempt 583 663"
+   ]
+  },
+  "기한내": {
+   "decl": "15 15",
+   "uses": [
+    "A16.N1 act 661 793",
+    "A16.N5 act 690 842"
+   ]
+  },
+  "납무의무자": {
+   "decl": "16 16",
+   "uses": [
+    "A16.N1 subject 659 789",
+    "A16.N2 subject 666 800"
+   ]
+  },
+  "납부고지서": {
+   "decl": "412 413",
+   "uses": [
+    "A19.N4 act 719 891"
+   ]
+  },
+  "납부의무자": {
+   "decl": "424 425",
+   "uses": [
+    "A12.N1 subject 558 620",
+    "A13.N1 subject 565 632",
+    "A13.N2 subject 573 646",
+    "A14.N1 subject 580 657",
+    "A14.N2 act 590 674",
+    "A14.N3 act 597 685",
+    "A15.N2 act 640 759",
+    "A19.N1 subject 703 864",
+    "A19.N2 subject 710 876",
+    "A19.N4 subject 717 887",
+    "A20.N1 subject 731 911"
+   ]
+  },
+  "내용": {
+   "uses": [
+    "A14.N2 act 590 674",
+    "A14.N3 act 597 685",
+    "A15.N2 act 640 759",
+    "A15.N3 act 647 770",
+    "A16.N1 act 661 793",
+    "A16.N2 act 668 804",
+    "A16.N3 act 675 816",
+    "A19.N1 act 705 868",
+    "A19.N4 act 719 891",
+    "A19.N5 act 726 903",
+    "A20.N1 act 733 915",
+    "A21.N1 act 740 927",
+    "A21.N2 act 747 939",
+    "A3.N1 act 487 499"
+   ]
+  },
+  "다른주택": {
+   "decl": "284 285",
+   "uses": [
+    "A14_2.N3 cond 617 719",
+    "A14_2.N3 act 618 721"
+   ]
+  },
+  "대상": {
+   "uses": [
+    "A13.N1 act 567 636",
+    "A14.N1 act 582 661",
+    "A14_2.N4 act 625 733",
+    "A15.N1 act 632 745",
+    "A15.N4 act 654 781",
+    "A16.N3 act 675 816",
+    "A16.N4 act 682 828",
+    "A19.N2 act 712 880",
+    "A21.N1 act 740 927",
+    "A21.N2 act 747 939"
+   ]
+  },
+  "대통령": {
+   "decl": "138 139",
+   "uses": []
+  },
+  "대통령령": {
+   "decl": "140 141",
+   "uses": []
+  },
+  "대통령령사항": {
+   "decl": "120 120",
+   "uses": []
+  },
+  "대통령령위임": {
+   "decl": "190 191",
+   "uses": []
+  },
+  "대통령령정함": {
+   "decl": "210 211",
+   "uses": []
+  },
+  "도시정비법준공인가": {
+   "decl": "444 445",
+   "uses": []
+  },
+  "동산": {
+   "decl": "146 147",
+   "uses": []
+  },
+  "매년통지": {
+   "decl": "268 269",
+   "uses": [
+    "A14.N3 act 597 685"
+   ]
+  },
+  "면제": {
+   "decl": "68 68",
+   "uses": []
+  },
+  "명시": {
+   "decl": "106 106",
+   "uses": []
+  },
+  "목적": {
+   "decl": "58 58",
+   "uses": [
+    "A1.N1 act 480 487"
+   ]
+  },
+  "법률": {
+   "decl": "194 195",
+   "uses": []
+  },
+  "보유": {
+   "decl": "286 287",
+   "uses": [
+    "A14_2.N4 subject 623 729"
+   ]
+  },
+  "부과개시이후양도": {
+   "decl": "230 231",
+   "uses": [
+    "A13.N1 cond 566 634"
+   ]
+  },
+  "부과기준": {
+   "decl": "126 126",
+   "uses": [
+    "A7.N1 subject 528 568"
+   ]
+  },
+  "부과기준통지": {
+   "decl": "330 331",
+   "uses": [
+    "A15.N2 act 640 759"
+   ]
+  },
+  "부과예정": {
+   "decl": "17 17",
+   "uses": [
+    "A15.N2 cond 639 757"
+   ]
+  },
+  "부과율구간": {
+   "decl": "226 227",
+   "uses": [
+    "A12.N1 act 560 624"
+   ]
+  },
+  "부과종료사유": {
+   "decl": "448 449",
+   "uses": []
+  },
+  "부과종료시점": {
+   "decl": "428 429",
+   "uses": [
+    "A14_2.N2 cond 610 707",
+    "A15.N1 cond 631 743",
+    "A20.N1 cond 732 913"
+   ]
+  },
+  "부과종료전": {
+   "decl": "272 273",
+   "uses": [
+    "A14.N3 cond 596 683"
+   ]
+  },
+  "부담금감경": {
+   "decl": "294 295",
+   "uses": [
+    "A14_2.N1 act 604 697",
+    "A14_2.N4 cond 624 731"
+   ]
+  },
+  "부담금공제내역": {
+   "decl": "432 433",
+   "uses": [
+    "A20.N1 act 733 915"
+   ]
+  },
+  "부담금부과대상사업": {
+   "decl": "78 78",
+   "uses": [
+    "A3_2.N1 cond 493 509"
+   ]
+  },
+  "부담금액": {
+   "decl": "218 219",
+   "uses": [
+    "A12.N1 act 560 624",
+    "A14_2.N1 cond 603 695"
+   ]
+  },
+  "부동산": {
+   "decl": "144 145",
+   "uses": []
+  },
+  "부득이사유보유": {
+   "decl": "298 299",
+   "uses": [
+    "A14_2.N4 subject 623 729"
+   ]
+  },
+  "부득이사유주택": {
+   "decl": "306 307",
+   "uses": []
+  },
+  "부령": {
+   "decl": "422 423",
+   "uses": []
+  },
+  "분담비율적용액": {
+   "decl": "108 108",
+   "uses": [
+    "A6.N4 act 523 560"
+   ]
+  },
+  "사기": {
+   "decl": "346 347",
+   "uses": []
+  },
+  "사업시행계획인가신청": {
+   "decl": "76 76",
+   "uses": [
+    "A3_2.N1 cond 493 509"
+   ]
+  },
+  "사업장소재지": {
+   "decl": "160 161",
+   "uses": [
+    "A10.N1 cond 537 584"
+   ]
+  },
+  "사전징수": {
+   "decl": "394 395",
+   "uses": []
+  },
+  "사전징수/1": {
+   "decl": "18 18",
+   "uses": [
+    "A19.N1 act 705 868",
+    "A19.N2 cond 711 878",
+    "A19.N4 cond 718 889"
+   ]
+  },
+  "사전통지받은날": {
+   "decl": "372 373",
+   "uses": [
+    "A16.N1 cond 660 791"
+   ]
+  },
+  "사회적형평": {
+   "uses": [
+    "A1.N1 act 480 487"
+   ]
+  },
+  "사회통합": {
+   "uses": [
+    "A1.N1 act 480 487"
+   ]
+  },
+  "산정": {
+   "decl": "19 19",
+   "uses": [
+    "A10.N1 act 538 586",
+    "A10.N2 act 545 598"
+   ]
+  },
+  "산정방법": {
+   "decl": "214 215",
+   "uses": []
+  },
+  "산정방법위임": {
+   "decl": "240 241",
+   "uses": []
+  },
+  "산출": {
+   "decl": "20 20",
+   "uses": [
+    "A11.N1 act 553 612"
+   ]
+  },
+  "산출근거포함": {
+   "decl": "238 239",
+   "uses": []
+  },
+  "산출근거포함/1": {
+   "decl": "21 21",
+   "uses": [
+    "A13.N2 act 575 650"
+   ]
+  },
+  "상대방": {
+   "uses": [
+    "A14.N1 act 582 661",
+    "A14.N2 act 590 674",
+    "A14.N3 act 597 685",
+    "A15.N2 act 640 759",
+    "A15.N3 act 647 770",
+    "A15.N4 act 654 781",
+    "A16.N1 act 661 793",
+    "A16.N2 act 668 804",
+    "A16.N3 cond 674 814",
+    "A19.N1 act 705 868",
+    "A19.N4 act 719 891",
+    "A20.N1 act 733 915",
+    "A21.N1 act 740 927",
+    "A21.N2 act 747 939"
+   ]
+  },
+  "상속": {
+   "decl": "280 281",
+   "uses": []
+  },
+  "세금공과금": {
+   "decl": "204 205",
+   "uses": []
+  },
+  "세대구성원": {
+   "decl": "288 289",
+   "uses": []
+  },
+  "소": {
+   "decl": "150 151",
+   "uses": []
+  },
+  "소규모재건축사업": {
+   "decl": "60 60",
+   "uses": []
+  },
+  "소규모특례법준공인가": {
+   "decl": "446 447",
+   "uses": []
+  },
+  "수50": {
+   "decl": "22 22",
+   "uses": [
+    "A16.N1 act 661 793"
+   ]
+  },
+  "수6": {
+   "decl": "23 23",
+   "uses": [
+    "A14_2.N1 cond 603 695"
+   ]
+  },
+  "수60": {
+   "decl": "24 24",
+   "uses": [
+    "A16.N5 act 690 842"
+   ]
+  },
+  "시점경과": {
+   "decl": "25 25",
+   "uses": [
+    "A15.N1 cond 631 743"
+   ]
+  },
+  "시행": {
+   "decl": "124 124",
+   "uses": [
+    "A6.N1 cond 507 533",
+    "A6.N2 cond 515 547"
+   ]
+  },
+  "시행인가고시": {
+   "decl": "256 257",
+   "uses": []
+  },
+  "신속": {
+   "uses": [
+    "A16.N3 act 675 816"
+   ]
+  },
+  "신청": {
+   "decl": "70 70",
+   "uses": []
+  },
+  "신탁업자": {
+   "decl": "112 112",
+   "uses": [
+    "A6.N2 subject 514 545"
+   ]
+  },
+  "신탁재산범위": {
+   "decl": "102 102",
+   "uses": [
+    "A6.N2 act 516 549"
+   ]
+  },
+  "신탁종료": {
+   "decl": "96 96",
+   "uses": []
+  },
+  "심사": {
+   "decl": "374 375",
+   "uses": [
+    "A16.N3 act 675 816"
+   ]
+  },
+  "심사결과서면통지": {
+   "decl": "328 329",
+   "uses": []
+  },
+  "심사결과통지": {
+   "decl": "378 379",
+   "uses": []
+  },
+  "심사결과통지/1": {
+   "decl": "26 26",
+   "uses": [
+    "A16.N3 act 675 816"
+   ]
+  },
+  "심사기간": {
+   "decl": "27 27",
+   "uses": [
+    "A16.N5 cond 689 840"
+   ]
+  },
+  "심사기간연장": {
+   "decl": "368 369",
+   "uses": []
+  },
+  "심사기간연장/1": {
+   "decl": "28 28",
+   "uses": [
+    "A16.N5 act 690 842"
+   ]
+  },
+  "심사요건사항": {
+   "decl": "364 365",
+   "uses": [
+    "A16.N4 cond 681 826",
+    "A16.N5 cond 689 840"
+   ]
+  },
+  "심사청구일": {
+   "decl": "376 377",
+   "uses": [
+    "A16.N3 cond 674 814"
+   ]
+  },
+  "심의": {
+   "decl": "380 381",
+   "uses": []
+  },
+  "심의/1": {
+   "decl": "29 29",
+   "uses": [
+    "A16.N4 act 682 828"
+   ]
+  },
+  "심의결정": {
+   "decl": "178 179",
+   "uses": [
+    "A10.N2 exempt 546 600"
+   ]
+  },
+  "양도세액계상": {
+   "decl": "234 235",
+   "uses": []
+  },
+  "양도세액계상/1": {
+   "decl": "30 30",
+   "uses": [
+    "A13.N1 act 567 636",
+    "A13.N2 cond 574 648"
+   ]
+  },
+  "양도소득세부과": {
+   "decl": "232 233",
+   "uses": [
+    "A13.N1 cond 566 634"
+   ]
+  },
+  "열거주택": {
+   "decl": "296 297",
+   "uses": [
+    "A14_2.N3 act 618 721"
+   ]
+  },
+  "예정액": {
+   "decl": "396 397",
+   "uses": [
+    "A19.N1 cond 704 866"
+   ]
+  },
+  "예정액통지": {
+   "decl": "262 263",
+   "uses": [
+    "A14.N2 act 590 674"
+   ]
+  },
+  "예정액통지완료": {
+   "decl": "270 271",
+   "uses": [
+    "A14.N3 cond 596 683"
+   ]
+  },
+  "예치": {
+   "decl": "400 401",
+   "uses": []
+  },
+  "예치/1": {
+   "decl": "31 31",
+   "uses": [
+    "A19.N2 act 712 880"
+   ]
+  },
+  "예치금이자": {
+   "decl": "420 421",
+   "uses": []
+  },
+  "예치금이자/1": {
+   "decl": "32 32",
+   "uses": [
+    "A19.N5 cond 725 901"
+   ]
+  },
+  "용적률완화": {
+   "decl": "208 209",
+   "uses": []
+  },
+  "위원회": {
+   "decl": "180 181",
+   "uses": [
+    "A10.N2 exempt 546 600"
+   ]
+  },
+  "위탁받은자": {
+   "decl": "33 33",
+   "uses": [
+    "A10.N2 cond 544 596"
+   ]
+  },
+  "의뢰": {
+   "decl": "174 175",
+   "uses": [
+    "A10.N2 exempt 546 600"
+   ]
+  },
+  "의무": {
+   "decl": "244 245",
+   "uses": []
+  },
+  "이법시행일전": {
+   "decl": "228 229",
+   "uses": [
+    "A13.N1 cond 566 634"
+   ]
+  },
+  "이의있음": {
+   "decl": "354 355",
+   "uses": [
+    "A16.N1 cond 660 791"
+   ]
+  },
+  "이자": {
+   "decl": "148 149",
+   "uses": []
+  },
+  "이자가산": {
+   "decl": "336 337",
+   "uses": [
+    "A15.N4 act 654 781"
+   ]
+  },
+  "이자계산": {
+   "decl": "414 415",
+   "uses": []
+  },
+  "이차납부의무조합원": {
+   "decl": "390 391",
+   "uses": []
+  },
+  "인가등": {
+   "decl": "456 457",
+   "uses": [
+    "A21.N1 cond 739 925"
+   ]
+  },
+  "자료제출": {
+   "decl": "252 253",
+   "uses": [
+    "A14.N1 act 582 661"
+   ]
+  },
+  "자료제출일": {
+   "decl": "264 265",
+   "uses": [
+    "A14.N2 cond 589 672"
+   ]
+  },
+  "재건축대상주택": {
+   "decl": "282 283",
+   "uses": []
+  },
+  "재건축대상주택외주택보유": {
+   "decl": "34 34",
+   "uses": [
+    "A15.N3 cond 646 768"
+   ]
+  },
+  "재건축부담금": {
+   "decl": "188 189",
+   "uses": [
+    "A15.N1 cond 631 743",
+    "A15.N2 cond 639 757",
+    "A16.N4 cond 681 826"
+   ]
+  },
+  "재건축부담금/2": {
+   "decl": "35 35",
+   "uses": [
+    "A3.N1 cond 486 497"
+   ]
+  },
+  "재건축부담금결정": {
+   "decl": "324 325",
+   "uses": [
+    "A15.N1 act 632 745"
+   ]
+  },
+  "재건축부담금납부": {
+   "decl": "86 86",
+   "uses": [
+    "A6.N1 act 508 535",
+    "A6.N2 cond 515 547"
+   ]
+  },
+  "재건축부담금납부징수규정": {
+   "decl": "36 36",
+   "uses": [
+    "A18.N1 cond 696 852",
+    "A18.N1 exempt 698 856"
+   ]
+  },
+  "재건축부담금면제": {
+   "decl": "72 72",
+   "uses": [
+    "A3_2.N1 act 494 511"
+   ]
+  },
+  "재건축부담금부과": {
+   "decl": "460 461",
+   "uses": []
+  },
+  "재건축부담금부과/3": {
+   "decl": "37 37",
+   "uses": [
+    "A21.N2 cond 746 937"
+   ]
+  },
+  "재건축부담금부과대상": {
+   "decl": "82 82",
+   "uses": [
+    "A5.N1 act 501 523"
+   ]
+  },
+  "재건축부담금산정자료": {
+   "decl": "254 255",
+   "uses": [
+    "A14.N1 cond 581 659"
+   ]
+  },
+  "재건축부담금예정액": {
+   "decl": "274 275",
+   "uses": [
+    "A14.N2 act 590 674",
+    "A14.N3 act 597 685"
+   ]
+  },
+  "재건축부담금절차위임": {
+   "decl": "342 343",
+   "uses": []
+  },
+  "재건축부담금통지": {
+   "decl": "38 38",
+   "uses": [
+    "A16.N1 cond 660 791"
+   ]
+  },
+  "재건축사업": {
+   "decl": "442 443",
+   "uses": [
+    "A20.N1 cond 732 913",
+    "A21.N1 cond 739 925",
+    "A21.N2 cond 746 937",
+    "A3.N1 cond 486 497",
+    "A3_2.N1 cond 493 509",
+    "A5.N1 act 501 523",
+    "A6.N1 cond 507 533",
+    "A6.N2 cond 515 547"
+   ]
+  },
+  "재건축사업시행": {
+   "decl": "200 201",
+   "uses": []
+  },
+  "재건축사업장": {
+   "decl": "186 187",
+   "uses": [
+    "A10.N1 cond 537 584"
+   ]
+  },
+  "재건축초과이익": {
+   "decl": "66 66",
+   "uses": [
+    "A3.N1 cond 486 497"
+   ]
+  },
+  "재건축초과이익산정": {
+   "decl": "220 221",
+   "uses": [
+    "A12.N1 cond 559 622"
+   ]
+  },
+  "재산": {
+   "decl": "118 118",
+   "uses": []
+  },
+  "재산정": {
+   "decl": "366 367",
+   "uses": [
+    "A16.N4 act 682 828"
+   ]
+  },
+  "재산충당부족": {
+   "decl": "100 100",
+   "uses": []
+  },
+  "저가주택": {
+   "decl": "302 303",
+   "uses": []
+  },
+  "적용": {
+   "decl": "39 39",
+   "uses": [
+    "A18.N1 act 697 854"
+   ]
+  },
+  "전문기관": {
+   "decl": "182 183",
+   "uses": [
+    "A10.N2 exempt 546 600"
+   ]
+  },
+  "정기예금이자율": {
+   "decl": "156 157",
+   "uses": [
+    "A10.N1 cond 537 584"
+   ]
+  },
+  "정상주택가격상승분": {
+   "decl": "154 155",
+   "uses": [
+    "A10.N1 subject 536 582"
+   ]
+  },
+  "제11조적용": {
+   "decl": "54 54",
+   "uses": [
+    "A13.N1 exempt 568 638"
+   ]
+  },
+  "제공기부": {
+   "decl": "206 207",
+   "uses": []
+  },
+  "제출": {
+   "decl": "426 427",
+   "uses": [
+    "A16.N2 act 668 804",
+    "A20.N1 act 733 915"
+   ]
+  },
+  "제출내역서": {
+   "decl": "236 237",
+   "uses": []
+  },
+  "제출내역서/1": {
+   "decl": "40 40",
+   "uses": [
+    "A13.N2 act 575 650"
+   ]
+  },
+  "제출대상사항": {
+   "decl": "356 357",
+   "uses": [
+    "A16.N2 cond 667 802"
+   ]
+  },
+  "조사산정": {
+   "decl": "176 177",
+   "uses": []
+  },
+  "조사산정/2": {
+   "decl": "41 41",
+   "uses": [
+    "A10.N2 exempt 546 600"
+   ]
+  },
+  "조합": {
+   "decl": "382 383",
+   "uses": [
+    "A12.N1 cond 559 622"
+   ]
+  },
+  "조합등": {
+   "decl": "88 88",
+   "uses": [
+    "A6.N1 subject 506 531"
+   ]
+  },
+  "조합원": {
+   "decl": "384 385",
+   "uses": [
+    "A14_2.N1 cond 603 695",
+    "A14_2.N2 subject 609 705"
+   ]
+  },
+  "조합원/1": {
+   "decl": "42 42",
+   "uses": [
+    "A15.N3 cond 646 768",
+    "A6.N4 subject 521 556"
+   ]
+  },
+  "조합원별분담기준": {
+   "decl": "104 104",
+   "uses": []
+  },
+  "조합원수": {
+   "decl": "222 223",
+   "uses": [
+    "A12.N1 cond 559 622"
+   ]
+  },
+  "조합해산": {
+   "decl": "94 94",
+   "uses": []
+  },
+  "종료시점조합원": {
+   "decl": "90 90",
+   "uses": []
+  },
+  "종료시점주택가액": {
+   "decl": "128 129",
+   "uses": [
+    "A7.N1 act 530 572"
+   ]
+  },
+  "주민합의체": {
+   "decl": "116 116",
+   "uses": []
+  },
+  "주민합의체해산": {
+   "decl": "98 98",
+   "uses": []
+  },
+  "주택가격안정": {
+   "uses": [
+    "A1.N1 act 480 487"
+   ]
+  },
+  "주택가격통계": {
+   "decl": "164 165",
+   "uses": [
+    "A10.N2 cond 544 596"
+   ]
+  },
+  "주택소유현황확인서류": {
+   "decl": "436 437",
+   "uses": [
+    "A20.N1 act 733 915"
+   ]
+  },
+  "준공인가": {
+   "decl": "440 441",
+   "uses": [
+    "A20.N1 cond 732 913"
+   ]
+  },
+  "준용": {
+   "decl": "110 110",
+   "uses": []
+  },
+  "준용규정": {
+   "decl": "388 389",
+   "uses": []
+  },
+  "준용대상": {
+   "decl": "386 387",
+   "uses": [
+    "A18.N1 act 697 854"
+   ]
+  },
+  "지방자치단체": {
+   "decl": "142 143",
+   "uses": []
+  },
+  "지정계좌": {
+   "decl": "402 403",
+   "uses": [
+    "A19.N2 cond 711 878"
+   ]
+  },
+  "지출": {
+   "decl": "198 199",
+   "uses": [
+    "A11.N1 cond 552 610"
+   ]
+  },
+  "지출/1": {
+   "decl": "43 43",
+   "uses": [
+    "개발비용 - 473 475"
+   ]
+  },
+  "징수": {
+   "decl": "340 341",
+   "uses": []
+  },
+  "징수/1": {
+   "decl": "44 44",
+   "uses": [
+    "A15.N4 act 654 781"
+   ]
+  },
+  "징수/3": {
+   "decl": "45 45",
+   "uses": [
+    "A3.N1 act 487 499"
+   ]
+  },
+  "징수가능": {
+   "decl": "392 393",
+   "uses": []
+  },
+  "차감부과": {
+   "decl": "418 419",
+   "uses": []
+  },
+  "차감부과/1": {
+   "decl": "46 46",
+   "uses": [
+    "A19.N5 act 726 903"
+   ]
+  },
+  "처분": {
+   "decl": "322 323",
+   "uses": []
+  },
+  "처분/1": {
+   "decl": "47 47",
+   "uses": [
+    "A14_2.N4 act 625 733"
+   ]
+  },
+  "처분기간": {
+   "decl": "314 315",
+   "uses": [
+    "A14_2.N4 act 625 733"
+   ]
+  },
+  "처분기한위반": {
+   "decl": "334 335",
+   "uses": [
+    "A15.N4 cond 653 779"
+   ]
+  },
+  "처분기한통지": {
+   "decl": "332 333",
+   "uses": []
+  },
+  "처분기한통지/1": {
+   "decl": "48 48",
+   "uses": [
+    "A15.N3 act 647 770"
+   ]
+  },
+  "청구": {
+   "decl": "348 349",
+   "uses": []
+  },
+  "청구일부터": {
+   "decl": "370 371",
+   "uses": [
+    "A16.N1 act 661 793"
+   ]
+  },
+  "초과이익": {
+   "decl": "62 62",
+   "uses": []
+  },
+  "토지": {
+   "decl": "196 197",
+   "uses": []
+  },
+  "통계생산이전": {
+   "decl": "168 169",
+   "uses": [
+    "A10.N2 exempt 546 600"
+   ]
+  },
+  "통계작성": {
+   "decl": "166 167",
+   "uses": []
+  },
+  "통계작성/2": {
+   "decl": "49 49",
+   "uses": [
+    "A10.N2 cond 544 596"
+   ]
+  },
+  "통보": {
+   "decl": "454 455",
+   "uses": []
+  },
+  "통보/1": {
+   "decl": "50 50",
+   "uses": [
+    "A21.N1 act 740 927",
+    "A21.N2 act 747 939"
+   ]
+  },
+  "통보사실": {
+   "decl": "462 463",
+   "uses": [
+    "A21.N1 act 740 927"
+   ]
+  },
+  "통보사항": {
+   "decl": "464 465",
+   "uses": [
+    "A21.N2 act 747 939"
+   ]
+  },
+  "통지": {
+   "decl": "51 51",
+   "uses": [
+    "A19.N4 act 719 891"
+   ]
+  },
+  "통지갈음조치": {
+   "decl": "276 277",
+   "uses": []
+  },
+  "통지받음": {
+   "decl": "352 353",
+   "uses": [
+    "A16.N1 cond 660 791"
+   ]
+  },
+  "통지사항": {
+   "decl": "408 409",
+   "uses": [
+    "A19.N4 cond 718 889"
+   ]
+  },
+  "평균이익": {
+   "decl": "224 225",
+   "uses": []
+  },
+  "평균주택가격상승률": {
+   "decl": "158 159",
+   "uses": [
+    "A10.N1 cond 537 584",
+    "A10.N2 subject 543 594"
+   ]
+  },
+  "합산": {
+   "decl": "52 52",
+   "uses": [
+    "A11.N1 act 553 612"
+   ]
+  },
+  "해산": {
+   "decl": "84 84",
+   "uses": []
+  },
+  "행위": {
+   "decl": "80 80",
+   "uses": []
+  },
+  "행위자": {
+   "uses": [
+    "A13.N1 act 567 636",
+    "A13.N2 cond 574 648",
+    "A13.N2 act 575 650",
+    "A14.N1 act 582 661",
+    "A14.N2 act 590 674",
+    "A14.N3 act 597 685",
+    "A14_2.N4 act 625 733",
+    "A15.N1 act 632 745",
+    "A15.N2 act 640 759",
+    "A15.N3 act 647 770",
+    "A15.N4 act 654 781",
+    "A16.N1 act 661 793",
+    "A16.N2 cond 667 802",
+    "A16.N2 act 668 804",
+    "A16.N3 act 675 816",
+    "A19.N1 cond 704 866",
+    "A19.N1 act 705 868",
+    "A19.N2 cond 711 878",
+    "A19.N2 act 712 880",
+    "A19.N4 cond 718 889",
+    "A19.N4 act 719 891",
+    "A19.N5 act 726 903",
+    "A20.N1 act 733 915",
+    "A21.N1 cond 739 925",
+    "A21.N1 act 740 927",
+    "A21.N2 act 747 939",
+    "개발비용 - 473 475"
+   ]
+  },
+  "행정청": {
+   "decl": "466 467",
+   "uses": [
+    "A21.N1 subject 738 923",
+    "A21.N1 cond 739 925"
+   ]
+  },
+  "형": {
+   "decl": "56 56",
+   "uses": []
+  },
+  "혼인": {
+   "decl": "278 279",
+   "uses": []
+  },
+  "환수": {
+   "decl": "64 64",
+   "uses": []
+  }
+ }
 }

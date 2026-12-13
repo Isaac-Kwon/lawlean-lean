@@ -17,7 +17,6 @@ opaque «개의/1» : World → Entity → Prop
 opaque «거래행위» : World → Entity → Prop
 opaque «거부» : World → Entity → Prop
 opaque «건설» : World → Entity → Entity → Prop
-opaque «검사7일전통지/1» : World → Entity → Prop
 opaque «검사를하는공무원» : World → Entity → Prop
 opaque «검사실시/1» : World → Entity → Prop
 opaque «검토/1» : World → Entity → Prop
@@ -164,7 +163,6 @@ opaque «전과목총득점고득점순» : World → Entity → Prop
 opaque «전자보관/3» : World → Entity → Entity → Entity → Prop
 opaque «전자입찰/1» : World → Entity → Prop
 opaque «정산/1» : World → Entity → Prop
-opaque «제1항교육» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제외신고/3» : World → Entity → Entity → Entity → Prop
@@ -220,6 +218,21 @@ opaque «협조/1» : World → Entity → Prop
 opaque «확인가능/1» : World → Entity → Prop
 opaque «회의소집/1» : World → Entity → Prop
 opaque «효율관리지장/1» : World → Entity → Prop
+
+opaque «□교육» : Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «검사□전통지» : Quantity.Value → World → Entity → Prop
+opaque «실형집행종료후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «자격취소후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «최근□발주용역» : Quantity.Value → World → Entity → Entity → Prop
+opaque «최근□소속용역» : Quantity.Value → World → Entity → Entity → Prop
+opaque «최근□임원직원» : Quantity.Value → World → Entity → Entity → Prop
+opaque «출석□찬성» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «민간임대52조4항사항» : World → Entity → Prop
+
+opaque «제3호해당» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -340,8 +353,6 @@ opaque «임차인대표회의구성» : World → Entity → Entity → Prop
 opaque «관리사항» : World → Entity → Entity → Prop
 
 opaque «공동결정» : World → Entity → Entity → Entity → Prop
-
-opaque «민간임대52조4항사항» : World → Entity → Prop
 
 opaque «사전협의» : World → Entity → Entity → Entity → Prop
 
@@ -1105,12 +1116,6 @@ opaque «당사자대리관여» : World → Entity → Entity → Prop
 
 opaque «원인처분관여» : World → Entity → Entity → Prop
 
-opaque «최근3년임원직원» : World → Entity → Entity → Prop
-
-opaque «최근3년소속용역» : World → Entity → Entity → Prop
-
-opaque «최근3년발주용역» : World → Entity → Entity → Prop
-
 opaque «제척결정» : World → Entity → Entity → Prop
 
 opaque «기피신청» : World → Entity → Entity → Entity → Prop
@@ -1208,8 +1213,6 @@ opaque «재심의확정» : World → Entity → Prop
 opaque «이의신청» : World → Entity → Entity → Prop
 
 opaque «재적과반수» : World → Entity → Entity → Prop
-
-opaque «출석3분의2찬성» : World → Entity → Entity → Prop
 
 opaque «보수결과통보» : World → Entity → Entity → Prop
 
@@ -1573,11 +1576,7 @@ opaque «자격시험합격» : World → Entity → Prop
 
 opaque «파산선고복권미필» : World → Entity → Prop
 
-opaque «실형집행종료후2년미경과» : World → Entity → Prop
-
 opaque «집행유예기간중» : World → Entity → Prop
-
-opaque «자격취소후3년미경과» : World → Entity → Prop
 
 opaque «선발예정인원정함» : World → Entity → Entity → Prop
 
@@ -1698,8 +1697,6 @@ opaque «회피» : World → Entity → Entity → Prop
 opaque «변호사» : World → Entity → Prop
 
 opaque «임위» : World → Entity → Entity → Prop
-
-opaque «제3호해당» : World → Entity → Prop
 
 opaque «포함» : World → Entity → Entity → Prop
 
@@ -1880,8 +1877,6 @@ opaque «지방자치단체장» : World → Entity → Prop
 
 opaque «지원업무» : World → Entity → Prop
 
-opaque «제86조1항업무» : World → Entity → Prop
-
 opaque «소규모관리지원» : World → Entity → Prop
 
 opaque «조례업무» : World → Entity → Prop
@@ -1965,8 +1960,6 @@ opaque «사업장출입검사» : World → Entity → Entity → Prop
 opaque «관계공무원» : World → Entity → Prop
 
 opaque «검사계획» : World → Entity → Prop
-
-opaque «검사7일전통지» : World → Entity → Entity → Prop
 
 opaque «검사권한증표» : World → Entity → Prop
 
@@ -2224,7 +2217,7 @@ def «조정등» : World → Entity → Prop :=
 
 --| 공동주택관리법 · L012345.A41.P1 · 정의 «제척원인»
 def «제척원인» : World → Entity → Entity → Prop :=
-  fun w x k => (∃ y : Entity, (((«사건당사자» w y k) ∧ («배우자관계» w x y)) ∨ («친족관계» w x y) ∨ («사건관여증언감정» w x k) ∨ («당사자대리관여» w x k) ∨ («원인처분관여» w x k) ∨ («최근3년임원직원» w x k) ∨ («최근3년소속용역» w x k) ∨ («최근3년발주용역» w x k)))
+  fun w x k => (∃ y : Entity, (((«사건당사자» w y k) ∧ («배우자관계» w x y)) ∨ («친족관계» w x y) ∨ («사건관여증언감정» w x k) ∨ («당사자대리관여» w x k) ∨ («원인처분관여» w x k) ∨ («최근□임원직원» (.period { years := 3 }) w x k) ∨ («최근□소속용역» (.period { years := 3 }) w x k) ∨ («최근□발주용역» (.period { years := 3 }) w x k)))
 
 --| 공동주택관리법 · L012345.A2.P1.I12 · 정의 «주택관리사»
 def «주택관리사» : World → Entity → Prop :=
@@ -2526,7 +2519,7 @@ def A10_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 의무관리대상전환 (x 는 의무관리대상 공동주택으로 전환되는 공동주택), 관리규약제정신고수리 (공동주택 y 에 대해 관리규약 제정 신고가 수리되었다 (기산점 a))
     cond := fun w (x, y, a) => ((«의무관리대상전환» w y) ∧ («관리규약제정신고수리» w a y))
     --| 행위: 구성 (사건 e 로 관리기구 c 를 구성함), 3개월이내 (3개월 이내)
-    act := fun w (x, y, a) => (∃ e : Entity, ((«구성/3» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Sym.timely "3개월 이내" "L012345.A10_2.P2" w a e))) }
+    act := fun w (x, y, a) => (∃ e : Entity, ((«구성/3» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Quantity.span .le ({ months := 3 }) w a e))) }
 
 --| 공동주택관리법 · L012345.A10_2.P2 · 규범 N3 (obligation)
 --| 제5조 관리방법 결정 의무; 기산점은 입주자대표회의 구성 신고 수리일
@@ -2538,7 +2531,7 @@ def A10_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 의무관리대상전환 (x 는 의무관리대상 공동주택으로 전환되는 공동주택), 입주자대표회의구성신고수리 (공동주택 y 에 대해 입주자대표회의 구성 신고가 수리되었다 (기산점 a))
     cond := fun w (x, y, a) => ((«의무관리대상전환» w y) ∧ («입주자대표회의구성신고수리» w a y))
     --| 행위: 관리방법결정 (x 가 y 의 관리방법을 결정한다), 3개월이내 (3개월 이내)
-    act := fun w (x, y, a) => (∃ e : Entity, ((«관리방법결정/3» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Sym.timely "3개월 이내" "L012345.A10_2.P2" w a e))) }
+    act := fun w (x, y, a) => (∃ e : Entity, ((«관리방법결정/3» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Quantity.span .le ({ months := 3 }) w a e))) }
 
 --| 공동주택관리법 · L012345.A10_2.P3 · 규범 N4 (obligation)
 --| 기산점 a 는 입주자대표회의 구성 신고 수리일
@@ -2550,7 +2543,7 @@ def A10_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 위탁관리결정 (입주자등이 공동주택 x 를 위탁관리하기로 결정했다), 입주자대표회의구성신고수리 (공동주택 y 에 대해 입주자대표회의 구성 신고가 수리되었다 (기산점 a))
     cond := fun w (x, y, a) => ((«위탁관리결정» w y) ∧ («입주자대표회의구성신고수리» w a y))
     --| 행위: 주택관리업자선정 (c 는 제12조에 따라 주택관리업자가 선정된 것), 6개월이내 (6개월 이내)
-    act := fun w (x, y, a) => (∃ e z : Entity, ((«주택관리업자선정/3» w e x z) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z ∧ (Sym.timely "6개월 이내" "L012345.A10_2.P3" w a e))) }
+    act := fun w (x, y, a) => (∃ e z : Entity, ((«주택관리업자선정/3» w e x z) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z ∧ (Quantity.span .le ({ months := 6 }) w a e))) }
 
 --| 공동주택관리법 · L012345.A10_2.P4 · 규범 N5 (permission)
 --| 제2조제1항제2호마목 기준에 따른 제외 결정 허용
@@ -2586,7 +2579,7 @@ def A10_2.N7 : NormB (Entity × Entity) :=
     --| 조건: 신고대상 (신고 a 가 신고수리 여부 통지의 대상이다)
     cond := fun w (x, a) => («신고대상/1» w a)
     --| 행위: 통지 (사건 e 는 x 가 대상 i 의 사실을 입주자대표회의에 통보하는 것), 10일이내 (10일 이내)
-    act := fun w (x, a) => (∃ e y : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Sym.timely "10일 이내" "L012345.A10_2.P5" w a e))) }
+    act := fun w (x, a) => (∃ e y : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Quantity.span .le ({ days := 10 }) w a e))) }
 
 --| 공동주택관리법 · L012345.A11.P1 · 규범 N1 (obligation)
 --| 입주예정자 과반수 입주 시까지의 관리 의무
@@ -2797,7 +2790,7 @@ def A17.N3 : NormB (Entity) :=
     --| 주체: 교육 (x 는 간접흡연 예방·분쟁조정 등을 위한 교육)
     subject := fun w e => («교육» w e)
     --| 조건: -
-    cond := fun w e => («제1항교육» w e)
+    cond := fun w e => («□교육» (.ref "L012345.A17.P1") w e)
     --| 행위: 관리법령준칙 (c 는 공동주택 관리 관계 법령 및 관리규약 준칙에 관한 사항)
     act := fun w e => («관리법령준칙» w e) }
 
@@ -2809,7 +2802,7 @@ def A17.N4 : NormB (Entity) :=
     --| 주체: 교육 (x 는 간접흡연 예방·분쟁조정 등을 위한 교육)
     subject := fun w e => («교육» w e)
     --| 조건: -
-    cond := fun w e => («제1항교육» w e)
+    cond := fun w e => («□교육» (.ref "L012345.A17.P1") w e)
     --| 행위: 구성원직무소양 (c 는 입주자대표회의 구성원의 직무·소양 및 윤리에 관한 사항)
     act := fun w e => («구성원직무소양» w e) }
 
@@ -2821,7 +2814,7 @@ def A17.N5 : NormB (Entity) :=
     --| 주체: 교육 (x 는 간접흡연 예방·분쟁조정 등을 위한 교육)
     subject := fun w e => («교육» w e)
     --| 조건: -
-    cond := fun w e => («제1항교육» w e)
+    cond := fun w e => («□교육» (.ref "L012345.A17.P1") w e)
     --| 행위: 단지공동체 (c 는 공동주택단지 공동체 활성화에 관한 사항)
     act := fun w e => («단지공동체» w e) }
 
@@ -2833,7 +2826,7 @@ def A17.N6 : NormB (Entity) :=
     --| 주체: 교육 (x 는 간접흡연 예방·분쟁조정 등을 위한 교육)
     subject := fun w e => («교육» w e)
     --| 조건: -
-    cond := fun w e => («제1항교육» w e)
+    cond := fun w e => («□교육» (.ref "L012345.A17.P1") w e)
     --| 행위: 관리비사용료 (c 는 관리비·사용료 및 장기수선충당금에 관한 사항)
     act := fun w e => («관리비사용료» w e) }
 
@@ -2845,7 +2838,7 @@ def A17.N7 : NormB (Entity) :=
     --| 주체: 교육 (x 는 간접흡연 예방·분쟁조정 등을 위한 교육)
     subject := fun w e => («교육» w e)
     --| 조건: -
-    cond := fun w e => («제1항교육» w e)
+    cond := fun w e => («□교육» (.ref "L012345.A17.P1") w e)
     --| 행위: 회계처리 (c 는 공동주택 회계처리에 관한 사항)
     act := fun w e => («회계처리» w e) }
 
@@ -2857,7 +2850,7 @@ def A17.N8 : NormB (Entity) :=
     --| 주체: 교육 (x 는 간접흡연 예방·분쟁조정 등을 위한 교육)
     subject := fun w e => («교육» w e)
     --| 조건: -
-    cond := fun w e => («제1항교육» w e)
+    cond := fun w e => («□교육» (.ref "L012345.A17.P1") w e)
     --| 행위: 층간소음분쟁 (c 는 층간소음 예방 및 입주민 간 분쟁 조정에 관한 사항)
     act := fun w e => («층간소음분쟁» w e) }
 
@@ -2869,7 +2862,7 @@ def A17.N9 : NormB (Entity) :=
     --| 주체: 교육 (x 는 간접흡연 예방·분쟁조정 등을 위한 교육)
     subject := fun w e => («교육» w e)
     --| 조건: -
-    cond := fun w e => («제1항교육» w e)
+    cond := fun w e => («□교육» (.ref "L012345.A17.P1") w e)
     --| 행위: 하자보수 (x 는 y 의 하자보수 대상)
     act := fun w e => («하자보수/1» w e) }
 
@@ -2881,7 +2874,7 @@ def A17.N10 : NormB (Entity) :=
     --| 주체: 교육 (x 는 간접흡연 예방·분쟁조정 등을 위한 교육)
     subject := fun w e => («교육» w e)
     --| 조건: -
-    cond := fun w e => («제1항교육» w e)
+    cond := fun w e => («□교육» (.ref "L012345.A17.P1") w e)
     --| 행위: 운영필요사항 (c 는 입주자대표회의 운영에 필요한 사항)
     act := fun w e => («운영필요사항» w e) }
 
@@ -3774,7 +3767,7 @@ def A38.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 입주자대표회의등 (x 는 입주자대표회의 등)
     subject := fun w (x, m, e, u) => («입주자대표회의등» w x)
     --| 조건: 하자보수보증금 (x 는 하자보수보증금), 사용내역 (x 는 y 의 사용내역), 의무관리대상 (x 는 의무관리대상 공동주택), 30일이내 (사용 후 30일 이내)
-    cond := fun w (x, m, e, u) => (∃ a : Entity, ((«하자보수보증금» w m) ∧ («사용내역» w u m) ∧ («의무관리대상» w m) ∧ (Sym.timely "사용 후 30일 이내" "L012345.A38.P2" w a e)))
+    cond := fun w (x, m, e, u) => (∃ a : Entity, ((«하자보수보증금» w m) ∧ («사용내역» w u m) ∧ («의무관리대상» w m) ∧ (Quantity.span .le ({ days := 30 }) w a e)))
     --| 행위: 신고 (신고 a 는 행위 k 에 대한 시장·군수·구청장에게 한 신고), 시장군수구청장 (x 는 시장·군수·구청장)
     act := fun w (x, m, e, u) => (∃ y : Entity, (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e u ∧ («시장군수구청장» w y)))) }
 
@@ -3944,7 +3937,7 @@ def A40.N10 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제3호해당 (x 는 제3호(판사·검사·변호사 6년 이상)에 해당하는 사람)
-    act := fun w x => (∃ y : Entity, («제3호해당» w y)) }
+    act := fun w x => (∃ y : Entity, («□해당» (.ref "L012345.A40.P7.I3") w y)) }
 
 --| 공동주택관리법 · L012345.A40.P8 · 규범 N11 (permission)
 def A40.N11 : NormB (Entity) :=
@@ -4351,7 +4344,7 @@ def A43.N11 : NormB (Entity × Entity) :=
     --| 주체: 분과위원회 (x 는 하자 여부 판정·분쟁조정을 담당하는 분과위원회)
     subject := fun w (x, y) => («분과위원회» w x)
     --| 조건: 재심의 (x 는 다른 분과위원회의 재심의), 재적과반수 (출석 x 가 재적위원 과반수에 해당), 출석 (x 는 기일 k 에 출석), 출석3분의2찬성 (찬성 x 가 출석위원 3분의 2 이상)
-    cond := fun w (x, y) => ((«재심의» w y) ∧ (∃ auto11 : Entity, ((«출석/1» w auto11) ∧ («재적과반수» w auto11 y))) ∧ (∃ auto12 : Entity, ((«찬성» w auto12) ∧ («출석3분의2찬성» w auto12 y))))
+    cond := fun w (x, y) => ((«재심의» w y) ∧ (∃ auto11 : Entity, ((«출석/1» w auto11) ∧ («재적과반수» w auto11 y))) ∧ (∃ auto12 : Entity, ((«찬성» w auto12) ∧ («출석□찬성» (.ratio (mkRat 2 3)) w auto12 y))))
     --| 행위: 의결 (회의 x 가 의결한다 (찬성 y))
     act := fun w (x, y) => (∃ e : Entity, ((«의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -4459,7 +4452,7 @@ def A46.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 특별한사정 (특별한 사정이 있음)
     cond := fun w (x, e, a) => ¬ (OT.evaluative "특별한 사정" "" w e)
     --| 행위: 답변서제출 (사건 e 는 x 가 신청내용에 대한 답변서를 하자분쟁조정위원회에 제출하는 행위), 10일이내 (10일 이내)
-    act := fun w (x, e, a) => (∃ f : Entity, ((«답변서제출» w f x) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f e ∧ (Sym.timely "10일 이내" "L012345.A10_2.P5" w a f)))
+    act := fun w (x, e, a) => (∃ f : Entity, ((«답변서제출» w f x) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f e ∧ (Quantity.span .le ({ days := 10 }) w a f)))
     --| 면제: 특별한사정 (특별한 사정이 있음)
     exempt := fun w (x, e, a) => (OT.evaluative "특별한 사정" "" w e) }
 
@@ -5025,7 +5018,7 @@ def A67.N5 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 피성년후견인또는피한정후견인, 파산선고복권미필 (x 는 파산선고를 받고 복권되지 아니한 사람), 실형집행종료후2년미경과 (x 는 금고 이상 실형의 집행이 끝나거나 면제된 날부터 2년이 지나지 아니한 사람), 집행유예기간중 (x 는 금고 이상 형의 집행유예를 선고받고 유예기간 중에 있는 사람), 자격취소후3년미경과 (x 는 주택관리사등 자격이 취소된 후 3년이 지나지 아니한 사람(제1호·제2호 사유 취소 제외))
-    cond := fun w x => ((«피성년후견인또는피한정후견인» w x) ∨ («파산선고복권미필» w x) ∨ («실형집행종료후2년미경과» w x) ∨ («집행유예기간중» w x) ∨ («자격취소후3년미경과» w x))
+    cond := fun w x => ((«피성년후견인또는피한정후견인» w x) ∨ («파산선고복권미필» w x) ∨ («실형집행종료후□미경과» (.period { years := 2 }) w x) ∨ («집행유예기간중» w x) ∨ («자격취소후□미경과» (.period { years := 3 }) w x))
     --| 행위: 주택관리사등 (주택관리사보와 주택관리사)
     act := fun w x => ¬ («주택관리사등» w x) }
 
@@ -5347,7 +5340,7 @@ def A73.N2 : NormB (Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y) => («국토교통부장관» w x)
     --| 조건: 공동주택관리학식경험 (x 는 공동주택관리에 관한 학식과 경험이 풍부한 사람), 제3호해당 (x 는 제3호(판사·검사·변호사 6년 이상)에 해당하는 사람), 전문지식
-    cond := fun w (x, y) => (∃ z : Entity, (((OT.evaluative "공동주택관리에 관한 학식과 경험이 풍부한" "L012345.A73.P2" w z) ∧ («제3호해당» w z)) ∨ («전문지식» w z)))
+    cond := fun w (x, y) => (∃ z : Entity, (((OT.evaluative "공동주택관리에 관한 학식과 경험이 풍부한" "L012345.A73.P2" w z) ∧ («□해당» (.ref "L012345.A73.P2.I3") w z)) ∨ («전문지식» w z)))
     --| 행위: 임위 (x 가 y 를 임명 또는 위촉한다)
     act := fun w (x, y) => («임위» w x y) }
 
@@ -5361,7 +5354,7 @@ def A73.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제3호해당 (x 는 제3호(판사·검사·변호사 6년 이상)에 해당하는 사람), 포함 (x 집단에 y 가 포함되어 있다)
-    act := fun w x => (∃ y : Entity, ((«제3호해당» w y) ∧ («포함» w x y))) }
+    act := fun w x => (∃ y : Entity, ((«□해당» (.ref "L012345.A73.P2.I3") w y) ∧ («포함» w x y))) }
 
 --| 공동주택관리법 · L012345.A73.P6 · 규범 N7 (power)
 def A73.N7 : NormB (Entity) :=
@@ -5775,7 +5768,7 @@ def A86_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 지역센터 (x 는 지역공동주택관리지원센터(지정된 지역센터))
     subject := fun w (x, u) => («지역센터» w x)
     --| 조건: 제86조1항업무 (x 는 제86조제1항 각 호에 따른 업무)
-    cond := fun w (x, u) => («제86조1항업무» w u)
+    cond := fun w (x, u) => («□업무» (.ref "L012345.A86.P1") w u)
     --| 행위: 지원업무 (x 는 지역센터가 수행하는 업무)
     act := fun w (x, u) => ((«지원업무» w u) ∧ Sym.«행위자» w u x) }
 
@@ -6012,7 +6005,7 @@ def A92.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 검사 (x 는 검사), 검사계획 (c 는 검사 일시·이유·내용 등을 담은 검사계획)
     cond := fun w (x, e0, y, c) => ((«검사» w e0) ∧ Sym.«행위자» w e0 x ∧ («검사계획» w c) ∧ Sym.«내용» w e0 c)
     --| 행위: 검사7일전통지 (사건 e 는 검사 7일 전까지 검사계획을 알리는 행위)
-    act := fun w (x, e0, y, c) => (∃ e : Entity, ((«검사7일전통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («선행» w e e0)))
+    act := fun w (x, e0, y, c) => (∃ e : Entity, ((«검사□전통지» (.period { days := 7 }) w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («선행» w e e0)))
     --| 면제: 긴급또는증거인멸우려 (긴급한 경우 또는 사전통지 시 증거인멸 등으로 검사 목적 달성 불가)
     exempt := fun w (x, e0, y, c) => (OT.evaluative "긴급한 경우나 사전에 통지하면 증거인멸 등으로 검사 목적을 달성할 수 없다고 인정하는 경우" "L012345.A92.P2" w e0) }
 
@@ -6319,7 +6312,8 @@ def A98.I1 : SanctionB :=
     --| 부과 요건: 등록하지않고운영 (x 는 제52조제1항에 따른 등록 없이 주택관리업을 운영한 자), 부정등록 (x 는 거짓이나 그 밖의 부정한 방법으로 등록한 자)
     trigger := fun w x => ((«등록하지않고운영» w x) ∨ («부정등록» w x))
     capOk := fun w x m => (¬ («위반이익과다» w x) → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 공동주택관리법 · L012345.A99 · 형벌 (필수, 법원)
 def A99 : SanctionB :=

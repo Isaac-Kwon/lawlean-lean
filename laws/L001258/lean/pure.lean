@@ -28,6 +28,8 @@ opaque Pyeswae1 : World → Entity → Prop
 opaque Pyosi1 : World → Entity → Prop
 opaque Haengjeongcheong : World → Entity → Prop
 
+opaque QPyosi : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeokgyujeong : World → Entity → Prop
 
 opaque Daetongryeong : World → Entity → Prop
@@ -228,8 +230,6 @@ opaque Pyosi : World → Entity → Entity → Prop
 
 opaque Pyeswae : World → Entity → Entity → Prop
 
-opaque Je1hangpyosi : World → Entity → Prop
-
 opaque Deunggigirok : World → Entity → Prop
 
 opaque Pyojebu : World → Entity → Prop
@@ -253,8 +253,6 @@ opaque Soyugwonbojondeunggidoem : World → Entity → Prop
 opaque Ipmokjeodanggwonseoljeongdeunggi : World → Entity → Entity → Prop
 
 opaque Sieopbangbeop : World → Entity → Prop
-
-opaque Budongsandeunggibeopje75josahang : World → Entity → Prop
 
 opaque Girok : World → Entity → Entity → Prop
 
@@ -467,7 +465,7 @@ def A19.N2 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, k, e) => (Deunggigwan w x)
     cond := fun w (x, k, e) => ((Ipmokdeunggigirok w k) ∧ (∃ e1 : Entity, ((Pyeswae1 w e1) ∧ Sym.Actor w e1 x ∧ Sym.Object w e1 k)))
-    act := fun w (x, k, e) => (∃ s : Entity, (∃ e : Entity, ((Malso w e) ∧ Sym.Actor w e x ∧ Sym.Object w e s ∧ (Je1hangpyosi w s)))) }
+    act := fun w (x, k, e) => (∃ s : Entity, (∃ e : Entity, ((Malso w e) ∧ Sym.Actor w e x ∧ Sym.Object w e s ∧ (QPyosi (.ref "L001258.A19.P1") w s)))) }
 
 def A20.N1 : NormB (Entity × Entity) :=
   { src := "L001258.A20.P1"

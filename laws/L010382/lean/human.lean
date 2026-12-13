@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010382
 open Lawlean Lawlean.Sym
 
-opaque «10일» : World → Entity → Prop
-opaque «30일이내» : World → Entity → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «도박예방교육실시/1» : World → Entity → Prop
 opaque «두다» : World → Entity → Prop
@@ -504,8 +502,6 @@ opaque «각급학교장» : World → Entity → Prop
 
 opaque «도박예방교육실시» : World → Entity → Entity → Prop
 
-opaque «연2회이상» : World → Entity → Prop
-
 opaque «학생» : World → Entity → Prop
 
 opaque «부작용예방치유» : World → Entity → Entity → Prop
@@ -884,7 +880,7 @@ def A8.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 당연직위원 (x 는 당연직 위원이 아닌 위원이다), 결원 (사건 e 는 위원 x 의 결원 발생이다), 기간 (x 는 기간 (시점에서 시점까지))
     cond := fun w (x, e, y) => ((«당연직위원» w x) ∧ («결원» w e x) ∧ («기간» w e))
     --| 행위: 보궐위원임명 (사건 e 에서 x 가 보궐위원 y 를 임명하거나 위촉한다)
-    act := fun w (x, e, y) => (∃ f : Entity, ((«보궐위원임명» w f x y) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y ∧ («지체없이» w e f) ∧ («30일이내» w e f))) }
+    act := fun w (x, e, y) => (∃ f : Entity, ((«보궐위원임명» w f x y) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y ∧ («지체없이» w e f) ∧ (Quantity.span .le ({ days := 30 }) w e f))) }
 
 --| 사행산업통합감독위원회법 · L010382.A8.P2 · 규범 N3 (constitutive)
 --| 보궐위원의 임기는 전임자의 남은 기간
@@ -1240,7 +1236,7 @@ def A14_2.N7 : NormB (Entity × Entity) :=
     --| 조건: 독촉장발부 (위원회 x 가 납부기한 미납자 y 에게 독촉장을 발부한다)
     cond := fun w (x, d) => («독촉장발부» w x d)
     --| 행위: 부담금기한이내 (기한 이내)
-    act := fun w (x, d) => (∃ auto17 : Entity, ((«10일» w auto17) ∧ (Sym.evaluative2 "기한 이내" "L010382.A14_2.P5" w d auto17))) }
+    act := fun w (x, d) => (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.period { days := 10 })) ∧ (Sym.evaluative2 "기한 이내" "L010382.A14_2.P5" w d auto17))) }
 
 --| 사행산업통합감독위원회법 · L010382.A14_2.P6 · 규범 N8 (permission)
 --| 체납금액 100분의 3 이하 대통령령 범위
@@ -1621,7 +1617,7 @@ def A18_4.N5 : NormB (Entity × Entity) :=
     --| 조건: 연계시책 (c 는 청소년 도박예방교육과 학교교육을 연계할 수 있도록 하는 시책), 시책시행 (c 는 위원회 x 가 시행하는 연계 시책)
     cond := fun w (x, s) => ((«연계시책» w s) ∧ («시책시행» w s x))
     --| 행위: 도박예방교육실시 (사건 e 는 학교장이 학생을 대상으로 청소년 도박예방교육을 실시하는 행위), 연2회이상 (실시 횟수가 연 2회 이상)
-    act := fun w (x, s) => (∃ e : Entity, ((«도박예방교육실시/1» w e) ∧ Sym.«행위자» w e x ∧ («연2회이상» w e))) }
+    act := fun w (x, s) => (∃ e : Entity, ((«도박예방교육실시/1» w e) ∧ Sym.«행위자» w e x ∧ (Quantity.denotes w e (.bound .ge (.freq 2 { years := 1 }))))) }
 
 --| 사행산업통합감독위원회법 · L010382.A19.P1 · 규범 N1 (obligation)
 --| [병렬 1/2]
@@ -1735,7 +1731,8 @@ def A25 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i y : Entity, (Sym.NormB.violatedBy A23.N1 w (x, i, y)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 사행산업통합감독위원회법 · L010382.A25 · 형벌 (필수, 법원)
 def A25.N1 : SanctionB :=
@@ -1745,7 +1742,8 @@ def A25.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, («비밀누설» w x c))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 사행산업통합감독위원회법 · L010382 · 간주 «공무원»
 def A24 : Deeming :=

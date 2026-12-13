@@ -7,11 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000047
 open Lawlean Lawlean.Sym
 
-opaque «1개월이상» : World → Entity → Prop
-opaque «1년이하» : World → Entity → Prop
-opaque «1회이상» : World → Entity → Prop
-opaque «2명이상» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «5이상» : World → Entity → Prop
 opaque «개인정보보호조치/1» : World → Entity → Prop
 opaque «결정대상» : World → Entity → Entity → Prop
@@ -124,8 +119,6 @@ opaque «재결자» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «정함/3» : World → Entity → Entity → Entity → Prop
 opaque «제2심청구/1» : World → Entity → Prop
-opaque «제2항적용» : World → Entity → Entity → Entity → Prop
-opaque «제5조제2항해당» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제출/3» : World → Entity → Entity → Entity → Prop
 opaque «제출자» : World → Entity → Prop
@@ -177,6 +170,21 @@ opaque «허가받은이해관계인» : World → Entity → Prop
 opaque «허가취소/1» : World → Entity → Prop
 opaque «형제자매» : World → Entity → Prop
 opaque «회수/1» : World → Entity → Prop
+
+opaque «□경우» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사건» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□자격» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□해당자» : Quantity.Value → World → Entity → Prop
+opaque «제기기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «직전심판기일이후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «합산경력□» : Quantity.Value → World → Entity → Prop
+
+opaque «제1호처분수령» : World → Entity → Prop
+
+opaque «제2호처분» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -239,8 +247,6 @@ opaque «징계» : World → Entity → Entity → Prop
 opaque «시정개선권고명령» : World → Entity → Entity → Prop
 
 opaque «행정기관» : World → Entity → Prop
-
-opaque «제2항해당자» : World → Entity → Prop
 
 opaque «시정개선사항» : World → Entity → Entity → Prop
 
@@ -466,21 +472,9 @@ def «정원».delegated : Delegated Unit :=
 
 opaque «상인» : World → Entity → Prop
 
-opaque «제9조의2제2항제1호자격» : World → Entity → Prop
-
-opaque «제9조의2제2항제2호자격» : World → Entity → Prop
-
 opaque «자격대상» : World → Entity → Entity → Prop
 
-opaque «해양수산행정근무3년» : World → Entity → Prop
-
 opaque «3급이상일반직국가공무원» : World → Entity → Prop
-
-opaque «합산경력4년이상» : World → Entity → Prop
-
-opaque «제9조의2제3항제1호자격» : World → Entity → Prop
-
-opaque «제9조의2제3항제4호자격» : World → Entity → Prop
 
 opaque «지방심판원조사관자격결정» : World → Entity → Prop
 def «지방심판원조사관자격결정».delegated : Delegated Unit :=
@@ -549,8 +543,6 @@ def «경미사건».delegated : Delegated Unit :=
   { src := "L000047.A22", instrument := "대통령령", what := "심판관 1명이 심판하는 경미한 사건의 기준" }
 
 opaque «약식심판사건» : World → Entity → Prop
-
-opaque «제14조2항사건» : World → Entity → Prop
 
 opaque «의결» : World → Entity → Entity → Prop
 
@@ -670,8 +662,6 @@ opaque «변론» : World → Entity → Prop
 
 opaque «심판변론인자격» : World → Entity → Prop
 
-opaque «제9조의2제3항제1호해당» : World → Entity → Prop
-
 opaque «심판관조사관경력» : World → Entity → Prop
 
 opaque «해기사면허해사법률자문» : World → Entity → Prop
@@ -719,8 +709,6 @@ opaque «성실수행» : World → Entity → Entity → Prop
 opaque «취소사유» : World → Entity → Prop
 
 opaque «자격없음» : World → Entity → Prop
-
-opaque «제29조위반» : World → Entity → Prop
 
 opaque «등록취소방법» : World → Entity → Prop
 def «등록취소방법».delegated : Delegated Unit :=
@@ -902,19 +890,13 @@ opaque «처분» : World → Entity → Entity → Entity → Prop
 
 opaque «하선조치» : World → Entity → Entity → Prop
 
-opaque «제1호처분수령» : World → Entity → Prop
-
 opaque «해양수산관서» : World → Entity → Prop
 
 opaque «증표» : World → Entity → Prop
 
-opaque «제2호처분» : World → Entity → Entity → Prop
-
 opaque «내보임» : World → Entity → Entity → Entity → Prop
 
 opaque «지님» : World → Entity → Entity → Prop
-
-opaque «72시간이내» : World → Entity → Prop
 
 opaque «사망» : World → Entity → Prop
 
@@ -1252,10 +1234,6 @@ opaque «재결기각» : World → Entity → Entity → Prop
 
 opaque «본안» : World → Entity → Prop
 
-opaque «제62조경우» : World → Entity → Entity → Prop
-
-opaque «제64조경우» : World → Entity → Entity → Prop
-
 opaque «제1심재결징계» : World → Entity → Entity → Prop
 
 opaque «징계보다무거움» : World → Entity → Entity → Prop
@@ -1279,8 +1257,6 @@ opaque «경정» : World → Entity → Entity → Prop
 opaque «수리» : World → Entity → Entity → Prop
 
 opaque «수리일» : World → Entity → Prop
-
-opaque «3일이내» : World → Entity → Entity → Prop
 
 opaque «이의신청» : World → Entity → Prop
 
@@ -1323,8 +1299,6 @@ opaque «중앙심판원재결소송» : World → Entity → Prop
 opaque «중앙심판원소재지고등법원» : World → Entity → Entity → Prop
 
 opaque «전속관할» : World → Entity → Entity → Prop
-
-opaque «제기기한30일» : World → Entity → Entity → Prop
 
 opaque «제기» : World → Entity → Prop
 
@@ -1534,10 +1508,6 @@ opaque «불이익처우» : World → Entity → Entity → Entity → Prop
 
 opaque «시정개선명재결불이행» : World → Entity → Prop
 
-opaque «제35조3항위반» : World → Entity → Prop
-
-opaque «제35조4항위반» : World → Entity → Prop
-
 opaque «조사관처분불응» : World → Entity → Prop
 
 opaque «심판원검사거부» : World → Entity → Prop
@@ -1566,11 +1536,11 @@ def «자격요건» : World → Entity → Prop :=
 
 --| 해양사고의 조사 및 심판에 관한 법률 · L000047.A16_2.P1 · 정의 «중앙수석조사관자격»
 def «중앙수석조사관자격» : World → Entity → Prop :=
-  fun w x => (((«사람» w x) ∧ (∃ y : Entity, ((«제9조의2제2항제1호자격» w y) ∧ («자격대상» w x y)))) ∨ (∃ y : Entity, ((«제9조의2제2항제2호자격» w y) ∧ («자격대상» w x y))) ∨ («합산경력4년이상» w x))
+  fun w x => (((«사람» w x) ∧ (∃ y : Entity, ((«□자격» (.ref "L000047.A9_2.P2.I1") w y) ∧ («자격대상» w x y)))) ∨ (∃ y : Entity, ((«□자격» (.ref "L000047.A9_2.P2.I2") w y) ∧ («자격대상» w x y))) ∨ («합산경력□» (.bound .ge (.period { years := 4 })) w x))
 
 --| 해양사고의 조사 및 심판에 관한 법률 · L000047.A16_2.P2 · 정의 «지방심판원조사관자격»
 def «지방심판원조사관자격» : World → Entity → Prop :=
-  fun w x => (((«사람» w x) ∧ (∃ y : Entity, ((«제9조의2제3항제1호자격» w y) ∧ («자격대상» w x y)))) ∨ (∃ y : Entity, ((«제9조의2제3항제4호자격» w y) ∧ («자격대상» w x y))))
+  fun w x => (((«사람» w x) ∧ (∃ y : Entity, ((«□자격» (.ref "L000047.A9_2.P3.I1") w y) ∧ («자격대상» w x y)))) ∨ (∃ y : Entity, ((«□자격» (.ref "L000047.A9_2.P3.I4") w y) ∧ («자격대상» w x y))))
 
 --| 해양사고의 조사 및 심판에 관한 법률 · L000047.A88_2 · 정의 «공무원의제»
 def «공무원의제» : World → Entity → Prop :=
@@ -1619,7 +1589,7 @@ def A4.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 심판원 (x 는 해양사고 심판을 하는 심판원)
     subject := fun w (x, k, a, c) => («심판원» w x)
     --| 조건: 해양사고 (x 는 해양 및 내수면에서 발생한 해양사고), 관련자 (x 는 해양사고 k 의 발생에 관련된 사람(2명 이상)), 원인 (c 는 해양사고 k 의 원인으로 밝혀진 사항)
-    cond := fun w (x, k, a, c) => ((«해양사고» w k) ∧ («관련자» w a k) ∧ («2명이상» w k) ∧ (∃ e : Entity, ((«원인/3» w e k c) ∧ Sym.«행위자» w e x)))
+    cond := fun w (x, k, a, c) => ((«해양사고» w k) ∧ («관련자» w a k) ∧ (Quantity.denotes w k (.bound .ge (.count 2 "명"))) ∧ (∃ e : Entity, ((«원인/3» w e k c) ∧ Sym.«행위자» w e x)))
     --| 행위: 제공정도 (c 는 해양사고 k 에서 관련자 a 의 원인 제공 정도)
     act := fun w (x, k, a, c) => (∃ e : Entity, ((«제공정도» w e k a) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e a ∧ Sym.«대상» w e k)) }
 
@@ -1668,7 +1638,7 @@ def A5.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 심판원 (x 는 해양사고 심판을 하는 심판원)
     subject := fun w (x, k, y, e) => («심판원» w x)
     --| 조건: 필요 (재결의 필요성 (불확정 개념)), 해양사고 (x 는 해양 및 내수면에서 발생한 해양사고), 해양사고관련자 (x 는 해양사고의 원인과 관련되어 제39조에 따라 지정된 자), 제2항해당자 (x 는 제2항에 규정된 사람)
-    cond := fun w (x, k, y, e) => ((OT.evaluative "필요하면" "L000047.A5.P3" w x) ∧ («해양사고» w k) ∧ («해양사고관련자» w y) ∧ ¬ («제2항해당자» w y))
+    cond := fun w (x, k, y, e) => ((OT.evaluative "필요하면" "L000047.A5.P3" w x) ∧ («해양사고» w k) ∧ («해양사고관련자» w y) ∧ ¬ («□해당자» (.ref "L000047.A5.P2") w y))
     --| 행위: 재결 (사건 e 는 심판원 x 의 재결), 시정개선권고명령 (재결 e 가 해양사고관련자에게 시정·개선을 권고하거나 명함)
     act := fun w (x, k, y, e) => (∃ e : Entity, ((«재결» w e x) ∧ («시정개선권고명령» w e y) ∧ Sym.«대상» w e y))
     --| 면제: 행정기관 (x 는 행정기관)
@@ -1694,7 +1664,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 주체: 심판원 (x 는 해양사고 심판을 하는 심판원)
     subject := fun w (x, k) => («심판원» w x)
     --| 조건: 징계 (재결 e 가 해당자 y 를 징계함)
-    cond := fun w (x, k) => ((«징계/1» w k) ∧ («제5조제2항해당» w k))
+    cond := fun w (x, k) => ((«징계/1» w k) ∧ («□해당» (.ref "L000047.A5.P2") w k))
     --| 행위: 징계종류 (c 는 징계 사건 k 에 대해 정해진 징계의 종류 중 하나다), 면허취소 (x 는 면허의 취소 처분이다), 업무정지 (x 는 업무정지 처분이다), 견책 (x 는 견책 처분이다)
     act := fun w (x, k) => (∃ c : Entity, ((«징계종류» w c k) ∧ ((«면허취소» w c) ∨ («업무정지» w c) ∨ («견책» w c)))) }
 
@@ -1706,7 +1676,7 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 심판원 (x 는 해양사고 심판을 하는 심판원)
     subject := fun w (x, k, e) => («심판원» w x)
     --| 조건: 징계 (재결 e 가 해당자 y 를 징계함)
-    cond := fun w (x, k, e) => ((«징계/1» w k) ∧ («제5조제2항해당» w k))
+    cond := fun w (x, k, e) => ((«징계/1» w k) ∧ («□해당» (.ref "L000047.A5.P2") w k))
     --| 행위: 행위경중 (행위 e 의 경중 정도 (심판원이 종류를 정할 때 고려하는 요소))
     act := fun w (x, k, e) => (∃ e : Entity, ((«행위경중» w e k) ∧ («종류결정» w x e))) }
 
@@ -1720,7 +1690,7 @@ def A6.N3 : NormB (Entity × Entity) :=
     --| 조건: 징계종류 (c 는 징계 사건 k 에 대해 정해진 징계의 종류 중 하나다)
     cond := fun w (k, c) => («징계종류» w c k)
     --| 행위: 업무정지기간 (c 는 업무정지 처분 k 의 기간이다)
-    act := fun w (k, c) => (∃ d : Entity, ((«업무정지기간» w d c) ∧ («1개월이상» w d) ∧ («1년이하» w d))) }
+    act := fun w (k, c) => (∃ d : Entity, ((«업무정지기간» w d c) ∧ (Quantity.denotes w d (.bound .ge (.period { months := 1 }))) ∧ (Quantity.denotes w d (.bound .le (.period { years := 1 }))))) }
 
 --| 해양사고의 조사 및 심판에 관한 법률 · L000047.A6.P3 · 규범 N4 (permission)
 --| 심판원의 재량적 감면 권한
@@ -1730,7 +1700,7 @@ def A6.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 심판원 (x 는 해양사고 심판을 하는 심판원)
     subject := fun w (x, k, e) => («심판원» w x)
     --| 조건: 징계 (재결 e 가 해당자 y 를 징계함), 정상참작 (정상 c 가 징계 감면을 정당화하는지 여부 (불확정 개념))
-    cond := fun w (x, k, e) => ((«징계/1» w k) ∧ («제5조제2항해당» w k) ∧ (Sym.evaluative2 "그 밖의 정상(情狀)" "L000047.A6.P3" w e k) ∧ («행위자상황» w e) ∧ («행위자경력» w e))
+    cond := fun w (x, k, e) => ((«징계/1» w k) ∧ («□해당» (.ref "L000047.A5.P2") w k) ∧ (Sym.evaluative2 "그 밖의 정상(情狀)" "L000047.A6.P3" w e k) ∧ («행위자상황» w e) ∧ («행위자경력» w e))
     --| 행위: 감면가능 (심판원 x 가 징계 k 를 감면할 수 있는 상황 e)
     act := fun w (x, k, e) => (∃ e2 : Entity, ((«감면가능» w e2 k) ∧ Sym.«행위자» w e2 x)) }
 
@@ -2092,7 +2062,7 @@ def A13.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (사람 x 의 임기는 기간 c)
-    act := fun w x => (∃ auto8 : Entity, ((«3년» w auto8) ∧ («임기» w x auto8))) }
+    act := fun w x => (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 3 })) ∧ («임기» w x auto8))) }
 
 --| 해양사고의 조사 및 심판에 관한 법률 · L000047.A13.P2 · 규범 N3 (permission)
 def A13.N3 : NormB (Entity) :=
@@ -2101,7 +2071,7 @@ def A13.N3 : NormB (Entity) :=
     --| 주체: 심판원장 (x 는 각급 심판원장 (중앙·지방)), 심판관 (y 는 심판원 x 에 속하는 심판관)
     subject := fun w x => ((«심판원장» w x) ∨ («심판관/1» w x))
     --| 조건: 임기 (사람 x 의 임기는 기간 c)
-    cond := fun w x => (∃ auto9 : Entity, ((«3년» w auto9) ∧ («임기» w x auto9)))
+    cond := fun w x => (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 3 })) ∧ («임기» w x auto9)))
     --| 행위: 연임 (x 를 연임할 수 있다)
     act := fun w x => («연임» w x) }
 
@@ -2405,7 +2375,7 @@ def A22.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 각급심판원 (x 는 중앙심판원 또는 지방심판원)
     subject := fun w (x, k, y) => («각급심판원» w x)
     --| 조건: 제14조2항사건 (x 는 해양사고 원인규명이 특히 곤란한 사건)
-    cond := fun w (x, k, y) => ((«제14조2항사건» w k) ∧ Sym.«대상» w k x)
+    cond := fun w (x, k, y) => ((«□사건» (.ref "L000047.A14.P2") w k) ∧ Sym.«대상» w k x)
     --| 행위: 지명 (원장이 y 를 지명함), 원장 (y 는 심판원 x 의 원장), 비상임심판관 (x 는 비상임심판관), 참여 (e 는 비상임심판관 y 를 사건 x 에 참여시킴)
     act := fun w (x, k, y) => (∃ e : Entity, ((«지명/1» w e) ∧ (∃ auto16 : Entity, ((«원장/1» w auto16) ∧ Sym.«행위자» w e auto16)) ∧ Sym.«대상» w e y ∧ («비상임심판관» w y) ∧ («참여» w e y))) }
 
@@ -2597,7 +2567,7 @@ def A27.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양사고관련자 (x 는 해양사고의 원인과 관련되어 제39조에 따라 지정된 자), 이해관계인 (x 는 이해관계인)
     subject := fun w (x, y, z) => ((«해양사고관련자» w x) ∨ («이해관계인» w x))
     --| 조건: 같은이해관계 (x 와 y 가 심판의 결과에 대해 같은 이해관계를 가진다), 선임 (사건 e 에서 행위자 x 가 대상 y 를 심판변론인으로 선임함), 심판변론인 (x 는 심판변론인)
-    cond := fun w (x, y, z) => (∃ w' : Entity, ((Sym.evaluative2 "같은 이해관계를 가지는" "L000047.A27.P4" w x w') ∧ (∃ e : Entity, ((«선임/1» w e) ∧ Sym.«행위자» w e w' ∧ Sym.«대상» w e z ∧ («심판변론인» w z) ∧ («2명이상» w z)))))
+    cond := fun w (x, y, z) => (∃ w' : Entity, ((Sym.evaluative2 "같은 이해관계를 가지는" "L000047.A27.P4" w x w') ∧ (∃ e : Entity, ((«선임/1» w e) ∧ Sym.«행위자» w e w' ∧ Sym.«대상» w e z ∧ («심판변론인» w z) ∧ (Quantity.denotes w z (.bound .ge (.count 2 "명")))))))
     --| 행위: 선임 (사건 e 에서 행위자 x 가 대상 y 를 심판변론인으로 선임함), 대표심판변론인 (x 는 같은 이해관계를 가진 심판변론인들의 대표)
     act := fun w (x, y, z) => (∃ e : Entity, ((«선임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («대표심판변론인» w y))) }
 
@@ -2610,7 +2580,7 @@ def A28.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 심판변론인자격 (x 는 심판변론인이 될 수 있는 사람), 제9조의2제3항제1호해당 (x 는 제9조의2제3항제1호부터 제4호까지에 해당하는 사람), 심판관조사관경력 (x 는 심판관 및 조사관으로 근무한 경력이 있는 사람), 해기사면허해사법률자문 (x 는 1급 해기사 면허를 받고 5년 이상 해사 관련 법률자문업무에 종사하였거나 해양수산부령으로 정하는 해사 분야 법학박사 학위를 취득한 사람), 변호사자격 (x 는 변호사 자격이 있는 사람)
-    act := fun w x => ((«심판변론인자격» w x) ↔ ((«제9조의2제3항제1호해당» w x) ∨ («심판관조사관경력» w x) ∨ («해기사면허해사법률자문» w x) ∨ («변호사자격» w x))) }
+    act := fun w x => ((«심판변론인자격» w x) ↔ ((«□해당» (.ref "L000047.A9_2.P3.I1") w x) ∨ («심판관조사관경력» w x) ∨ («해기사면허해사법률자문» w x) ∨ («변호사자격» w x))) }
 
 --| 해양사고의 조사 및 심판에 관한 법률 · L000047.A28.P2 · 규범 N2 (obligation)
 def A28.N2 : NormB (Entity × Entity) :=
@@ -2690,7 +2660,7 @@ def A29_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙심판원장 (x 는 중앙심판원장)
     subject := fun w (x, y, e) => («중앙심판원장» w x)
     --| 조건: 심판변론인 (x 는 심판변론인), 취소사유 (x 는 심판변론인 등록 취소 사유 중 하나에 해당하는 심판변론인), 자격없음 (x 는 제28조제1항에 따른 자격이 없거나 그 자격을 상실하게 된 심판변론인), 결격사유해당 (x 는 국가공무원법 제33조 각 호 중 하나에 해당하는 사람), 제29조위반 (x 는 제29조제2항 또는 제3항을 위반한 심판변론인), 사망 (x 는 사망 (사건))
-    cond := fun w (x, y, e) => ((«심판변론인» w y) ∧ ((«취소사유» w y) ∨ («자격없음» w y) ∨ (OT.evaluative "「국가공무원법」 제33조 각 호의 어느 하나에 해당하는 사람" "L000047.A10" w y) ∨ («제29조위반» w y) ∨ («사망» w y)))
+    cond := fun w (x, y, e) => ((«심판변론인» w y) ∧ ((«취소사유» w y) ∨ («자격없음» w y) ∨ (OT.evaluative "「국가공무원법」 제33조 각 호의 어느 하나에 해당하는 사람" "L000047.A10" w y) ∨ («□위반» (.ref "L000047.A29") w y) ∨ («사망» w y)))
     --| 행위: 등록취소 (사건 e 에서 행위자 x 가 심판변론인 등록을 취소한다)
     act := fun w (x, y, e) => (∃ e : Entity, ((«등록취소» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -2966,7 +2936,7 @@ def A37.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 특히필요인정 (특히 필요하다고 인정하면), 제1호처분수령 (y 는 제1항제1호 처분을 받은 사람)
     cond := fun w (x, y, e) => ((Sym.evaluative2 "특히 필요하다고 인정하면" "L000047.A37.P2" w x y) ∧ («제1호처분수령» w y))
     --| 행위: 요구 (사건 e 로 상대에게 자료 송부를 요구함), 해양수산관서 (x 는 해양수산관서), 하선조치 (e 는 해당자 y 에 대한 하선조치 (72시간 이내 기간)), 72시간이내 (e 의 기간이 72시간 이내)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«요구» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto22 : Entity, ((«해양수산관서» w auto22) ∧ Sym.«상대방» w e auto22)) ∧ Sym.«대상» w e y ∧ («하선조치» w e y) ∧ («72시간이내» w e))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«요구» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto22 : Entity, ((«해양수산관서» w auto22) ∧ Sym.«상대방» w e auto22)) ∧ Sym.«대상» w e y ∧ («하선조치» w e y) ∧ (Quantity.denotes w e (.bound .le (.period { hours := 72 }))))) }
 
 --| 해양사고의 조사 및 심판에 관한 법률 · L000047.A37.P3 · 규범 N3 (obligation)
 --| 제2호처분 시 증표 소지·제시 의무; 관계인 z 는 관계인 중 상대방
@@ -3210,7 +3180,7 @@ def A43.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 소환필요사항 (사건 e 에서 해양사고관련자 y 를 심판기일에 소환한다), 심판기일 (x 는 심판기일)
     act := fun w (x, k, y) => (∃ e d : Entity, ((«소환필요사항/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («심판기일» w d) ∧ Sym.«대상» w e d))
     --| 면제: 출석 (y 가 기일에 출석함)
-    exempt := fun w (x, k, y) => (∃ d : Entity, ((«출석» w y d) ∧ («1회이상» w y))) }
+    exempt := fun w (x, k, y) => (∃ d : Entity, ((«출석» w y d) ∧ (Quantity.denotes w y (.bound .ge (.count 1 "회"))))) }
 
 --| 해양사고의 조사 및 심판에 관한 법률 · L000047.A43.P3 · 규범 N3 (obligation)
 def A43.N3 : NormB (Entity × Entity × Entity) :=
@@ -3255,7 +3225,7 @@ def A43_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사정없음 (특별한 사정이 없다), 심판기일 (x 는 심판기일)
     cond := fun w (x, k, a) => (¬ (OT.evaluative "특별한 사정이 없으면" "L000047.A43_2.P2" w k) ∧ («심판기일» w a))
     --| 행위: 지정 (x 가 사건 k 에 관해 y 를 해양사고관련자로 지정한다), 심판기일 (x 는 심판기일), 직전심판기일이후10일이내 (사건 a(직전 심판기일)에서 사건 e 까지 10일 이내)
-    act := fun w (x, k, a) => (∃ e d : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («심판기일» w d) ∧ (Sym.timely "직전 심판기일부터 10일 이내" "L000047.A43_2.P2" w a e)))
+    act := fun w (x, k, a) => (∃ e d : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («심판기일» w d) ∧ («직전심판기일이후□» (.bound .le (.period { days := 10 })) w a e)))
     --| 면제: 사정없음 (특별한 사정이 없다)
     exempt := fun w (x, k, a) => (OT.evaluative "특별한 사정이 없으면" "L000047.A43_2.P2" w k) }
 
@@ -3672,7 +3642,7 @@ def A59.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k, s) => («심판청구자» w x)
     --| 조건: -
-    cond := fun w (x, k, s) => (∃ s : Entity, ((«사유소명대상» w s k) ∧ («제2항적용» w x k s)))
+    cond := fun w (x, k, s) => (∃ s : Entity, ((«사유소명대상» w s k) ∧ («□적용» (.ref "L000047.A59.P2") w x k s)))
     --| 행위: 사유소명 (x 가 사유 s 를 소명함)
     act := fun w (x, k, s) => (∃ e : Entity, ((«사유소명» w e s) ∧ Sym.«행위자» w e x)) }
 
@@ -3744,7 +3714,7 @@ def A65.N1 : NormB (Entity × Entity) :=
     --| 주체: 중앙심판원 (x 는 중앙해양안전심판원)
     subject := fun w (x, c) => («중앙심판원» w x)
     --| 조건: 심판청구 (청구 x 가 심판원 y 에 접수되었다), 제62조경우 (x 에 대해 제62조의 청구기각 사유가 성립한다), 제64조경우 (x 에 대해 제64조의 청구기각 사유가 성립한다), 본안 (x 는 심판청구의 본안 사건이다)
-    cond := fun w (x, c) => ((«심판청구/1» w c) ∧ ¬ («제62조경우» w x c) ∧ ¬ («제64조경우» w x c) ∧ («본안» w c))
+    cond := fun w (x, c) => ((«심판청구/1» w c) ∧ ¬ («□경우» (.ref "L000047.A62") w x c) ∧ ¬ («□경우» (.ref "L000047.A64") w x c) ∧ («본안» w c))
     --| 행위: 재결 (사건 e 는 심판원 x 의 재결)
     act := fun w (x, c) => (∃ e : Entity, ((«재결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -3829,7 +3799,7 @@ def A68.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 신청서 (x 는 이의신청서), 이유없음 (이의신청 i 에 이유가 없음), 수리 (x 가 신청서 y 를 수리한다), 수리일 (x 는 신청서 수리의 날)
     cond := fun w (x, e, s, a, y) => ((«신청서» w s) ∧ (OT.evaluative "그 이유가 없을 때" "L000047.A71.P2" w s) ∧ («수리/3» w a x s) ∧ («수리일» w a))
     --| 행위: 송부 (사건 e 는 송부 행위이다), 중앙심판원 (x 는 중앙해양안전심판원), 3일이내 (사건 a 에서 사건 e 까지 3일 이내)
-    act := fun w (x, e, s, a, y) => (∃ e : Entity, ((«송부/3» w e x s) ∧ («중앙심판원» w y) ∧ («3일이내» w a e))) }
+    act := fun w (x, e, s, a, y) => (∃ e : Entity, ((«송부/3» w e x s) ∧ («중앙심판원» w y) ∧ (Quantity.span .le ({ days := 3 }) w a e))) }
 
 --| 해양사고의 조사 및 심판에 관한 법률 · L000047.A68.P4 · 규범 N4 (constitutive)
 --| 단서는 exempt 로 처리
@@ -3962,7 +3932,7 @@ def A74.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재결서정본송달 (x 가 재결서 정본(사건 k)을 송달받음)
     cond := fun w (s, y, d) => («재결서정본송달» w y d)
     --| 행위: 제기 (x 는 소송을 법원에 제기하는 행위), 제기기한30일 (사건 e 의 제기가 송달일 y 부터 30일 이내에 이루어짐)
-    act := fun w (s, y, d) => (∃ e : Entity, ((«제기» w e) ∧ Sym.«대상» w e s ∧ («제기기한30일» w e d))) }
+    act := fun w (s, y, d) => (∃ e : Entity, ((«제기» w e) ∧ Sym.«대상» w e s ∧ («제기기한□» (.period { days := 30 }) w e d))) }
 
 --| 해양사고의 조사 및 심판에 관한 법률 · L000047.A74.P3 · 규범 N3 (constitutive)
 def A74.N3 : NormB (Entity) :=
@@ -4092,7 +4062,7 @@ def A81_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 해기사 (x 는 해기사), 도선사 (x 는 도선사)
     subject := fun w (x, c, r, e) => ((«해기사» w x) ∨ («도선사» w x))
     --| 조건: 징계 (재결 e 가 해당자 y 를 징계함), 징계근거 (징계 c 가 근거 조문 y 에 따른 징계이다), 집행대상 (r 는 징계 c 의 집행 재결), 집행완료 (r 의 집행이 끝났다), 집행완료후 (사건 e 는 재결 r 의 집행 완료 이후), 무사고운항 (e 는 사람 x 의 무사고 운항), 5년이상 (5년 이상)
-    cond := fun w (x, c, r, e) => ((«징계/1» w c) ∧ Sym.«대상» w c x ∧ (∃ y : Entity, ((«징계근거» w c y) ∧ («집행대상» w r c) ∧ («집행완료» w r) ∧ («집행완료후» w e r) ∧ («무사고운항» w e x) ∧ (OT.evaluative "5년 이상" "L000047.A81_2" w e))))
+    cond := fun w (x, c, r, e) => ((«징계/1» w c) ∧ Sym.«대상» w c x ∧ (∃ y : Entity, ((«징계근거» w c y) ∧ («집행대상» w r c) ∧ («집행완료» w r) ∧ («집행완료후» w e r) ∧ («무사고운항» w e x) ∧ (Quantity.denotes w e (.bound .ge (.period { years := 5 }))))))
     --| 행위: 징계실효 (c 는 실효된 징계)
     act := fun w (x, c, r, e) => («징계실효» w c) }
 
@@ -4289,7 +4259,8 @@ def A89 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A29.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 해양사고의 조사 및 심판에 관한 법률 · L000047 · 간주 «공무원»
 def A88_2 : Deeming :=

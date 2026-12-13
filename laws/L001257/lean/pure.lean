@@ -31,6 +31,8 @@ opaque Tongji1 : World → Entity → Prop
 opaque Teukyak : World → Entity → Prop
 opaque Hyoryeok : World → Entity → Prop
 
+opaque ByeonjegidogwaQ : Quantity.Value → World → Entity → Prop
+
 opaque Jaesangwon : World → Entity → Prop
 
 opaque Deunggi : World → Entity → Prop
@@ -202,8 +204,6 @@ opaque Malsocheonggu : World → Entity → Entity → Prop
 opaque Cheongsangeumbyeonjewanryo : World → Entity → Prop
 
 opaque Chaemuaekjigeup : World → Entity → Entity → Prop
-
-opaque Byeonjegidogwa10nyeon : World → Entity → Prop
 
 opaque Seonuijesamjasoyuchwideuk : World → Entity → Prop
 
@@ -473,9 +473,9 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001257.A11"
     kind := .permission
     subject := fun w (x, i, e) => (Chaemujadeung w x)
-    cond := fun w (x, i, e) => ((Dambomokjeoksoyuijeondeunggi w i) ∧ (Cheongsangeumbyeonjewanryo w x) ∧ ¬ ((Byeonjegidogwa10nyeon w i) ∨ (∃ y : Entity, ((Seonuijesamjasoyuchwideuk w y) ∧ Sym.Object w e i))))
+    cond := fun w (x, i, e) => ((Dambomokjeoksoyuijeondeunggi w i) ∧ (Cheongsangeumbyeonjewanryo w x) ∧ ¬ ((ByeonjegidogwaQ (.period { years := 10 }) w i) ∨ (∃ y : Entity, ((Seonuijesamjasoyuchwideuk w y) ∧ Sym.Object w e i))))
     act := fun w (x, i, e) => (∃ e : Entity, ((Malsocheonggu1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i))
-    exempt := fun w (x, i, e) => ((Byeonjegidogwa10nyeon w i) ∨ (∃ y : Entity, ((Seonuijesamjasoyuchwideuk w y) ∧ Sym.Object w e i))) }
+    exempt := fun w (x, i, e) => ((ByeonjegidogwaQ (.period { years := 10 }) w i) ∨ (∃ y : Entity, ((Seonuijesamjasoyuchwideuk w y) ∧ Sym.Object w e i))) }
 
 def A12.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001257.A12.P1"

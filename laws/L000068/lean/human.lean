@@ -14,7 +14,6 @@ opaque «국제톤수증서발급/3» : World → Entity → Entity → Entity �
 opaque «국제톤수측정/3» : World → Entity → Entity → Entity → Prop
 opaque «국제톤수확인서발급» : World → Entity → Entity → Entity → Prop
 opaque «국제항해종사/3» : World → Entity → Entity → Entity → Prop
-opaque «기한30일이내» : World → Entity → Entity → Prop
 opaque «등기완료» : World → Entity → Entity → Prop
 opaque «등록하게함/2» : World → Entity → Entity → Prop
 opaque «발급신청/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -39,6 +38,8 @@ opaque «해당» : World → Entity → Entity → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 opaque «후행» : World → Entity → Entity → Prop
+
+opaque «길이□» : Quantity.Value → World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -312,10 +313,6 @@ opaque «국제톤수증서비치» : World → Entity → Entity → Prop
 
 opaque «국제톤수확인서» : World → Entity → Prop
 
-opaque «길이24미터이상» : World → Entity → Prop
-
-opaque «길이24미터미만» : World → Entity → Prop
-
 opaque «선박관리인» : World → Entity → Prop
 
 opaque «선박임차인» : World → Entity → Entity → Prop
@@ -469,8 +466,6 @@ def «위임됨».delegated : Delegated Unit :=
 opaque «공무원» : World → Entity → Prop
 
 opaque «대행기관임직원» : World → Entity → Prop
-
-opaque «형법제129조제132조적용» : World → Entity → Prop
 
 opaque «몰수» : World → Entity → Prop
 
@@ -789,7 +784,7 @@ def A13.N2 : NormB (Entity × Entity) :=
     --| 주체: 선박소유자 (x 는 선박 y 의 소유자)
     subject := fun w (x, y) => («선박소유자/1» w x)
     --| 조건: 한국선박 (x 는 한국선박 (정의: L000068.A2)), 길이24미터이상 (x 는 길이 24미터 이상인 선박)
-    cond := fun w (x, y) => ((«한국선박» w y) ∧ («소유» w x y) ∧ («길이24미터이상» w y))
+    cond := fun w (x, y) => ((«한국선박» w y) ∧ («소유» w x y) ∧ («길이□» (.bound .ge (.amount (mkRat 24 1) "m")) w y))
     --| 행위: 국제항해종사 (사건 e 에서 x 가 선박 y 를 국제항해에 종사하게 함), 국제톤수증서비치 (x 가 선박 y 안에 국제톤수증서를 갖추고 있음), 국제톤수증서발급 (c 는 선박 k 에 대한 국제톤수증서 발급을 받는 사건)
     act := fun w (x, y) => (∃ e : Entity, ((«국제항해종사/3» w e x y) ∧ ¬ (∃ c : Entity, ((«국제톤수증서비치» w c y) ∧ ¬ (∃ d : Entity, («국제톤수증서발급/3» w d x y)))))) }
 
@@ -815,7 +810,7 @@ def A13.N4 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 한국선박 (x 는 한국선박 (정의: L000068.A2)), 신고필요사유 (x 는 한국선박이 제22조제1항 말소사유 또는 국제항해 미종사·길이 미만이 된 사유), 사실안날 (x 가 사건 y 의 사실을 안 날)
     cond := fun w (x, y, i, a, e) => ((«한국선박» w y) ∧ («신고필요사유» w i) ∧ («사실안날» w a i))
     --| 행위: 신고 (사건 e 에서 x 가 y 에게 사실 z 를 신고함), 지방해양수산청장 (x 는 지방해양수산청장 (지방해양수산청 해양수산사무소장 포함)), 선적항관할 (x 는 y 항을 관할하는 지방해양수산청장 (관할 2항 참조: L001362.A6))
-    act := fun w (x, y, i, a, e) => (∃ e : Entity, ((∃ auto6 : Entity, ((«지방해양수산청장» w auto6) ∧ («신고/4» w e x auto6 i))) ∧ (∃ auto7 : Entity, ((«지방해양수산청장» w auto7) ∧ («선적항관할» w auto7 y))) ∧ («기한30일이내» w a e))) }
+    act := fun w (x, y, i, a, e) => (∃ e : Entity, ((∃ auto6 : Entity, ((«지방해양수산청장» w auto6) ∧ («신고/4» w e x auto6 i))) ∧ (∃ auto7 : Entity, ((«지방해양수산청장» w auto7) ∧ («선적항관할» w auto7 y))) ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 선박법 · L000068.A13.P5 · 규범 N6 (permission)
 def A13.N6 : NormB (Entity × Entity) :=
@@ -824,7 +819,7 @@ def A13.N6 : NormB (Entity × Entity) :=
     --| 주체: 선박소유자 (x 는 선박 y 의 소유자)
     subject := fun w (x, y) => («선박소유자/1» w x)
     --| 조건: 길이24미터미만 (x 는 길이 24미터 미만인 선박), 한국선박 (x 는 한국선박 (정의: L000068.A2))
-    cond := fun w (x, y) => ((«길이24미터미만» w y) ∧ («한국선박» w y) ∧ («소유» w x y))
+    cond := fun w (x, y) => ((«길이□» (.bound .lt (.amount (mkRat 24 1) "m")) w y) ∧ («한국선박» w y) ∧ («소유» w x y))
     --| 행위: 국제항해종사 (사건 e 에서 x 가 선박 y 를 국제항해에 종사하게 함)
     act := fun w (x, y) => (∃ e : Entity, ((«국제항해종사/3» w e x y) ∧ (∃ d : Entity, («국제톤수확인서발급» w d x y)))) }
 
@@ -1117,7 +1112,8 @@ def A32.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A32.N1 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 선박법 · L000068.A32.P1 · 형벌 (필수, 법원)
 def A32.P1.fine : SanctionB :=
@@ -1127,7 +1123,8 @@ def A32.P1.fine : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A32.N1 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 선박법 · L000068.A32.P2 · 형벌 (필수, 법원)
 def A32.P2 : SanctionB :=
@@ -1157,7 +1154,8 @@ def A35.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A11.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 선박법 · L000068.A35.P2 · 과태료 (필수, 해양수산부장관 또는 지방해양수산청장)
 def A35.P2 : SanctionB :=

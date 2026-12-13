@@ -1,0 +1,388 @@
+{
+ "counts": {
+  "kept_kind": 1,
+  "typed": 20,
+  "typed_denotes": 4,
+  "typed_generic": 11,
+  "typed_span": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "2009년12월31일까지",
+   "owner": "A8_2.N1",
+   "src": "L011136.A8_2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 31,
+      "month": 12,
+      "t": "date",
+      "year": 2009
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "상환기한5년",
+   "owner": "A11.N3",
+   "src": "L011136.A11.P2",
+   "status": "typed",
+   "stem": "상환기한□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "시작직전3년",
+   "owner": "A11.N3",
+   "src": "L011136.A11.P2",
+   "status": "typed",
+   "stem": "시작직전□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항대출신청자",
+   "owner": "A12.N2",
+   "src": "L011136.A12.P2",
+   "status": "typed",
+   "stem": "□대출신청자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011136.A12.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제9조",
+   "owner": "A14.N1",
+   "src": "L011136.A14",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011136.A9"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "timely",
+   "name": "연1회이상",
+   "owner": "A15.N1",
+   "src": "L011136.A15.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "중위소득100분의130이하",
+   "owner": "A16_2.N2",
+   "src": "L011136.A16_2.P2",
+   "status": "typed",
+   "stem": "중위소득□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "den": 100,
+      "num": 130,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "출국전3개월신고",
+   "owner": "A20.N1",
+   "src": "L011136.A20.P1",
+   "status": "typed",
+   "stem": "출국전□신고",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "출국전1개월상환",
+   "owner": "A20.N2",
+   "src": "L011136.A20.P2",
+   "status": "typed",
+   "stem": "출국전□상환",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "출국후1년미귀국",
+   "owner": "A20.N3",
+   "src": "L011136.A20.P3",
+   "status": "typed",
+   "stem": "출국후□미귀국",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일이내",
+   "owner": "A20.N7",
+   "src": "L011136.A20.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3개월이내",
+   "owner": "A23.N1",
+   "src": "L011136.A23.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3개월이내",
+   "owner": "A23.N2",
+   "src": "L011136.A23.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "delegated",
+   "name": "준용_제24조",
+   "owner": "A25.N1",
+   "src": "L011136.A25",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "준용제24조",
+   "owner": "A26.N1",
+   "src": "L011136.A26",
+   "status": "typed",
+   "stem": "준용□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011136.A24"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3개월이내",
+   "owner": "A27.N1",
+   "src": "L011136.A27.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3개월이내",
+   "owner": "A27.N2",
+   "src": "L011136.A27.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "고지일로부터30일이내",
+   "owner": "A27.N5",
+   "src": "L011136.A27.P4",
+   "status": "typed",
+   "stem": "고지일로부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "30일이내",
+   "owner": "A28.N5",
+   "src": "L011136.A28.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "1개월경과",
+   "owner": "A30.N2",
+   "src": "L011136.A30.P2",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항이의신청",
+   "owner": "A35.N2",
+   "src": "L011136.A35.P2",
+   "status": "typed",
+   "stem": "□이의신청",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011136.A35.P1"
+    }
+   ]
+  }
+ ]
+}

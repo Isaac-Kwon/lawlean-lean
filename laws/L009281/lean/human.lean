@@ -44,7 +44,6 @@ opaque «의견청취/1» : World → Entity → Prop
 opaque «이법» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «재정지원확대/2» : World → Entity → Entity → Prop
-opaque «제1항사항포함» : World → Entity → Prop
 opaque «제2장부터제4장» : World → Entity → Prop
 opaque «제외/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -54,6 +53,10 @@ opaque «지정해제조건부설치/1» : World → Entity → Prop
 opaque «징수주체» : World → Entity → Entity → Prop
 opaque «필요하다고인정» : World → Entity → Entity → Prop
 opaque «협의» : World → Entity → Prop
+
+opaque «□계획» : Quantity.Value → World → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□사항포함» : Quantity.Value → World → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -330,8 +333,6 @@ opaque «의견청취» : World → Entity → Entity → Prop
 opaque «승인기준» : World → Entity → Prop
 def «승인기준».delegated : Delegated Unit :=
   { src := "", instrument := "기후에너지환경부령", what := "오염총량관리기본계획의 승인기준" }
-
-opaque «제1항계획» : World → Entity → Prop
 
 opaque «오염총량관리시행계획» : World → Entity → Prop
 
@@ -777,8 +778,6 @@ opaque «운용관리사항» : World → Entity → Prop
 def «운용관리사항».delegated : Delegated Unit :=
   { src := "L009281.A34.P4", instrument := "대통령령", what := "기금의 운용과 관리 등에 필요한 사항" }
 
-opaque «5년마다» : World → Entity → Prop
-
 opaque «명령» : World → Entity → Prop
 
 opaque «기금출납명령관» : World → Entity → Prop
@@ -1175,7 +1174,7 @@ def A10.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사 (x 는 관할 광역시장·특별자치시장 및 도지사(시·도지사))
     subject := fun w (x, y, e) => («시도지사» w x)
     --| 조건: 제1항계획 (계획 x 는 제10조제1항에 따라 수립 또는 변경된 계획이다)
-    cond := fun w (x, y, e) => («제1항계획» w y)
+    cond := fun w (x, y, e) => («□계획» (.ref "L009281.A10.P1") w y)
     --| 행위: 의견청취 (사건 e 로 x 가 이해관계자 y 의 의견을 듣는다), 공청회등 (e 는 공청회 등 의견을 듣는 절차이다)
     act := fun w (x, y, e) => (∃ e : Entity, ((«의견청취» w e y) ∧ Sym.«행위자» w e x ∧ (OT.evaluative "공청회 등" "" w e))) }
 
@@ -1585,7 +1584,7 @@ def A26.N2 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, c) => («기후에너지환경부장관» w x)
     --| 조건: 계획 (x 는 주민지원사업에 관한 계획)
-    cond := fun w (x, c) => ((«계획» w c) ∧ («제1항사항포함» w c))
+    cond := fun w (x, c) => ((«계획» w c) ∧ («□사항포함» (.ref "L009281.A26.P1") w c))
     --| 행위: 사전협의 (기후에너지환경부장관 x 가 관계 행정기관의 장과 계획 c 의 제1항 사항에 대해 미리 협의한 사건 e 이다)
     act := fun w (x, c) => (∃ e : Entity, ((«사전협의/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -1796,7 +1795,7 @@ def A34.N2 : NormB (Entity × Entity) :=
     --| 조건: 기금운용 (x 는 기금 운용 행위의 대상 (운용ㆍ관리))
     cond := fun w (x, e) => (∃ f : Entity, ((«기금운용» w f) ∧ Sym.«대상» w e f))
     --| 행위: 기금운용계획 (x 는 기금 운용계획), 수립 (사건 e 로 x 가 계획 y 를 수립한다), 시행 (e 는 x 에 의한 계획 시행 사건), 5년마다 (e 가 5년 주기로 이루어짐을 나타내는 기한 표지)
-    act := fun w (x, e) => (∃ p : Entity, ((«기금운용계획» w p) ∧ («수립» w e x) ∧ Sym.«대상» w e p ∧ («시행» w e x) ∧ («5년마다» w e))) }
+    act := fun w (x, e) => (∃ p : Entity, ((«기금운용계획» w p) ∧ («수립» w e x) ∧ Sym.«대상» w e p ∧ («시행» w e x) ∧ («□마다» (.period { years := 5 }) w e))) }
 
 --| 금강수계 물관리 및 주민지원 등에 관한 법률 · L009281.A34.P3 · 규범 N3 (obligation)
 def A34.N3 : NormB (Entity × Entity × Entity) :=
@@ -1901,7 +1900,8 @@ def A43.P1.I1 : SanctionB :=
     --| 부과 요건: 농약비료사용 (x 가 농약이나 비료 y 를 제6조제1항에 위반하여 사용한다)
     trigger := fun w x => (∃ y : Entity, («농약비료사용» w x y))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 금강수계 물관리 및 주민지원 등에 관한 법률 · L009281.A43.P1.I2 · 과태료 (필수, 기후에너지환경부장관 또는 광역시장·특별자치시장·시장·군수)
 def A43.P1.I2 : SanctionB :=
@@ -1911,7 +1911,8 @@ def A43.P1.I2 : SanctionB :=
     --| 부과 요건: 측정기기미부착 (x 가 제12조제4항의 측정기기 y 를 부착하지 않거나 가동하지 않는다)
     trigger := fun w x => (∃ y : Entity, («측정기기미부착» w x y))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 금강수계 물관리 및 주민지원 등에 관한 법률 · L009281.A43.P1.I3 · 과태료 (필수, 기후에너지환경부장관 또는 광역시장·특별자치시장·시장·군수)
 def A43.P1.I3 : SanctionB :=
@@ -1921,7 +1922,8 @@ def A43.P1.I3 : SanctionB :=
     --| 부과 요건: 측정결과기록위반 (x 가 제12조제4항의 측정 결과 y 를 기록·보존하지 않거나 거짓으로 기록·보존한다)
     trigger := fun w x => (∃ y : Entity, («측정결과기록위반» w x y))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 금강수계 물관리 및 주민지원 등에 관한 법률 · L009281.A43.P2.I1 · 과태료 (필수, 기후에너지환경부장관 또는 광역시장·특별자치시장·시장·군수)
 def A43.P2.I1 : SanctionB :=
@@ -1931,7 +1933,8 @@ def A43.P2.I1 : SanctionB :=
     --| 부과 요건: 자료제출위반 (x 가 제12조제7항의 자료 y 를 제출·보고하지 않거나 거짓으로 제출·보고한다)
     trigger := fun w x => (∃ y : Entity, («자료제출위반» w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 금강수계 물관리 및 주민지원 등에 관한 법률 · L009281.A43.P2.I4 · 과태료 (필수, 기후에너지환경부장관 또는 광역시장·특별자치시장·시장·군수)
 def A43.P2.I4 : SanctionB :=
@@ -1941,7 +1944,8 @@ def A43.P2.I4 : SanctionB :=
     --| 부과 요건: 조치기록위반 (x 가 제19조제1항의 조치 y 를 하지 않거나 기록을 보존하지 않거나 거짓으로 기록한다)
     trigger := fun w x => (∃ y : Entity, («조치기록위반» w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 금강수계 물관리 및 주민지원 등에 관한 법률 · L009281.A43.P2.I5 · 과태료 (필수, 기후에너지환경부장관 또는 광역시장·특별자치시장·시장·군수)
 def A43.P2.I5 : SanctionB :=
@@ -1951,7 +1955,8 @@ def A43.P2.I5 : SanctionB :=
     --| 부과 요건: 검사자료제출위반 (x 가 제19조제2항의 자료 y 를 제출하지 않거나 거짓으로 제출한다)
     trigger := fun w x => (∃ y : Entity, («검사자료제출위반» w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 금강수계 물관리 및 주민지원 등에 관한 법률 · L009281.A43.P2.I6 · 과태료 (필수, 기후에너지환경부장관 또는 광역시장·특별자치시장·시장·군수)
 def A43.P2.I6 : SanctionB :=
@@ -1961,7 +1966,8 @@ def A43.P2.I6 : SanctionB :=
     --| 부과 요건: 부기등기위반 (x 가 제21조의2제2항의 부기등기 y 를 하지 않거나 거짓·부정한 방법으로 한다)
     trigger := fun w x => (∃ y : Entity, («부기등기위반» w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 금강수계 물관리 및 주민지원 등에 관한 법률 · L009281 · 간주 «수질개선사업계획시행»
 def A24.P2 : Deeming :=

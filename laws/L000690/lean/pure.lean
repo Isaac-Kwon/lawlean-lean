@@ -11,7 +11,6 @@ opaque Gyeolui1 : World → Entity → Prop
 opaque Gyeoluichamyeo : World → Entity → Entity → Entity → Prop
 opaque Dongui1 : World → Entity → Prop
 opaque Maegak3 : World → Entity → Entity → Entity → Prop
-opaque Balhaengjusik100bunui51isang : World → Entity → Entity → Entity → Prop
 opaque Bogo : World → Entity → Prop
 opaque Sangimisahubochucheon3 : World → Entity → Entity → Entity → Prop
 opaque Seonim1 : World → Entity → Prop
@@ -25,11 +24,12 @@ opaque Jaejeokisayogu1 : World → Entity → Prop
 opaque Jeonggwan1 : World → Entity → Prop
 opaque Jeonghada : World → Entity → Prop
 opaque Jeongham : World → Entity → Entity → Prop
-opaque Je18jo : World → Entity → Prop
-opaque Je19jo : World → Entity → Prop
 opaque Jujuchonghoe1 : World → Entity → Prop
 opaque Chogwa : World → Entity → Entity → Prop
 opaque Hangukjunggongeopjusik1 : World → Entity → Prop
+
+opaque QSayu : Quantity.Value → World → Entity → Prop
+opaque BalhaengjusikQ : Quantity.Value → World → Entity → Entity → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -108,10 +108,6 @@ opaque Seonim : World → Entity → Entity → Prop
 opaque Imgi : World → Entity → Entity → Prop
 
 opaque Haeim : World → Entity → Entity → Prop
-
-opaque Je13jo3hangsayu : World → Entity → Prop
-
-opaque T3nyeon : World → Entity → Prop
 
 opaque Sangbeopdaepyoisaganju : World → Entity → Prop
 
@@ -400,15 +396,15 @@ def A4.N2 : NormB (Entity × Entity) :=
     kind := .constitutive
     subject := fun w (x, c) => (Sajang w x)
     cond := fun w (x, c) => True
-    act := fun w (x, c) => ((Imgi w x c) ∧ (T3nyeon w c)) }
+    act := fun w (x, c) => ((Imgi w x c) ∧ (Quantity.denotes w c (.period { years := 3 }))) }
 
 def A4.N3 : NormB (Entity × Entity) :=
   { src := "L000690.A4.P2"
     kind := .constitutive
     subject := fun w (x, e) => (Sajang w x)
-    cond := fun w (x, e) => (¬ (Je13jo3hangsayu w x) ∧ ¬ (OT.evaluative "정당한 사유" "L000690.A4.P2" w x))
+    cond := fun w (x, e) => (¬ (QSayu (.ref "L000690.A13.P3") w x) ∧ ¬ (OT.evaluative "정당한 사유" "L000690.A4.P2" w x))
     act := fun w (x, e) => ¬ (∃ e : Entity, (Haeim w e x))
-    exempt := fun w (x, e) => (Je13jo3hangsayu w x) }
+    exempt := fun w (x, e) => (QSayu (.ref "L000690.A13.P3") w x) }
 
 def A5.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L000690.A5.P4"
@@ -635,13 +631,13 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     kind := .constitutive
     subject := fun w (x, i, y) => (Jeongbudeung w x)
     cond := fun w (x, i, y) => ((Hangukjunggongeopjusik1 w i) ∧ (Maegakipchalchwideuk w y i x))
-    act := fun w (x, i, y) => (¬ (∃ auto7 : Entity, ((Je18jo w auto7) ∧ (Jeokyong w auto7 y))) ∧ ¬ (∃ auto8 : Entity, ((Je19jo w auto8) ∧ (Jeokyong w auto8 y)))) }
+    act := fun w (x, i, y) => (¬ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ref "L000690.A18")) ∧ (Jeokyong w auto7 y))) ∧ ¬ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.ref "L000690.A19")) ∧ (Jeokyong w auto8 y)))) }
 
 def A21.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L000690.A21.P2"
     kind := .constitutive
     subject := fun w (x, e, y) => (Hangukjunggongeopjusikhoesa w x)
-    cond := fun w (x, e, y) => (∃ y : Entity, ((Dongilin w y) ∧ (∃ z : Entity, ((Jabonchamgagyeongyeonggyeyak w y z) ∧ (Teuksugwangyein w z y) ∧ (Balhaengjusik100bunui51isang w y z x) ∧ (Choechojujuchonghoeihu w e x)))))
+    cond := fun w (x, e, y) => (∃ y : Entity, ((Dongilin w y) ∧ (∃ z : Entity, ((Jabonchamgagyeongyeonggyeyak w y z) ∧ (Teuksugwangyein w z y) ∧ (BalhaengjusikQ (.bound .ge (.ratio (mkRat 51 100))) w y z x) ∧ (Choechojujuchonghoeihu w e x)))))
     act := fun w (x, e, y) => ¬ (∃ auto9 : Entity, ((Ibeop w auto9) ∧ (Jeokyong w auto9 x))) }
 
 def A21.N4 : NormB (Entity × Entity) :=
@@ -649,7 +645,7 @@ def A21.N4 : NormB (Entity × Entity) :=
     kind := .constitutive
     subject := fun w (x, i) => (Gigwan w x)
     cond := fun w (x, i) => (Hyeonmulchuljasuryeong w x i)
-    act := fun w (x, i) => ¬ (∃ auto10 : Entity, ((Je18jo w auto10) ∧ (Jeokyong w auto10 x))) }
+    act := fun w (x, i) => ¬ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.ref "L000690.A18")) ∧ (Jeokyong w auto10 x))) }
 
 def A4.P3 : Deeming :=
   { src := "L000690"

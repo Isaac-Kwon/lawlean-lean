@@ -93,7 +93,6 @@ opaque «자료제공요청/1» : World → Entity → Prop
 opaque «장» : World → Entity → Entity → Prop
 opaque «재화서비스» : World → Entity → Prop
 opaque «전입» : World → Entity → Prop
-opaque «제7조에_따라_혁신도시개발사업을_위해_지정_고시된_지구» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «준공검사/1» : World → Entity → Prop
 opaque «준공검사인정» : World → Entity → Entity → Entity → Prop
@@ -132,6 +131,9 @@ opaque «활용계획수립» : World → Entity → Entity → Prop
 opaque «회계속함» : World → Entity → Entity → Prop
 opaque «효율성저해» : World → Entity → Prop
 opaque «효율적관리» : World → Entity → Prop
+
+opaque «□대상자» : Quantity.Value → World → Entity → Prop
+opaque «□에_따라_혁신도시개발사업을_위해_지정_고시된_지구» : Quantity.Value → World → Entity → Prop
 
 opaque «공공기관지방이전» : World → Entity → Prop
 
@@ -316,8 +318,6 @@ opaque «영업허가» : World → Entity → Prop
 opaque «지정» : World → Entity → Entity → Prop
 
 opaque «제안» : World → Entity → Entity → Prop
-
-opaque «제10조대상자» : World → Entity → Prop
 
 opaque «장관» : World → Entity → Prop
 
@@ -1133,8 +1133,6 @@ opaque «관계시도» : World → Entity → Prop
 
 opaque «공동기금설치운용» : World → Entity → Entity → Prop
 
-opaque «제2항» : World → Prop
-
 opaque «부동산가격안정조치» : World → Entity → Entity → Prop
 
 opaque «투기과열지구지정요청» : World → Entity → Entity → Prop
@@ -1245,8 +1243,6 @@ opaque «허가받다» : World → Entity → Entity → Prop
 
 opaque «거짓부정방법» : World → Entity → Entity → Prop
 
-opaque «제9조행위» : World → Entity → Entity → Prop
-
 opaque «징역처함» : World → Entity → Entity → Prop
 
 opaque «벌금처함» : World → Entity → Entity → Prop
@@ -1277,7 +1273,7 @@ def «혁신도시» : World → Entity → Prop :=
 
 --| 혁신도시 조성 및 발전에 관한 특별법 · L010372.A2.I4 · 정의 «혁신도시개발예정지구»
 def «혁신도시개발예정지구» : World → Entity → Prop :=
-  fun w x => («제7조에_따라_혁신도시개발사업을_위해_지정_고시된_지구» w x)
+  fun w x => («□에_따라_혁신도시개발사업을_위해_지정_고시된_지구» (.ref "L010372.A7") w x)
 
 --| 혁신도시 조성 및 발전에 관한 특별법 · L010372.A2.I5 · 정의 «혁신도시개발사업»
 def «혁신도시개발사업» : World → Entity → Prop :=
@@ -1585,7 +1581,7 @@ def A6.N2 : NormB (Entity × Entity) :=
   { src := "L010372.A6.P2"
     kind := .permission
     --| 주체: 제10조대상자 (x 는 제10조제1항 각 호의 자)
-    subject := fun w (x, c) => («제10조대상자» w x)
+    subject := fun w (x, c) => («□대상자» (.ref "L010372.A10") w x)
     --| 조건: 혁신도시개발예정지구 (x 는 혁신도시개발예정지구)
     cond := fun w (x, c) => («혁신도시개발예정지구» w c)
     --| 행위: 제안 (e 는 개체 c 의 지정을 제안하는 사건), 장관 (x 는 국토교통부장관)
@@ -3506,7 +3502,8 @@ def A58.P1.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A5_3.N1 w (x, c)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 혁신도시 조성 및 발전에 관한 특별법 · L010372.A59 · 형벌 (필수, 법원)
 def A59 : SanctionB :=

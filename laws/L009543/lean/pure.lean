@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009543
 open Lawlean Lawlean.Sym
 
-opaque T20myeonginae : World → Entity → Prop
 opaque Gwahakhwajeongbohwachokjin1 : World → Entity → Prop
 opaque Gwangyejunganghaengjeonggigwanjang : World → Entity → Prop
 opaque Gitajunganghaengjeonggigwan : World → Entity → Prop
@@ -23,7 +22,6 @@ opaque Simui1 : World → Entity → Prop
 opaque Wiwonsu : World → Entity → Entity → Prop
 opaque Wiwonjang1myeongbuwiwonjang1myeong : World → Entity → Prop
 opaque Jeongchaekgaebaljiphaenggwajeong : World → Entity → Prop
-opaque Je10joje3hanghaedang : World → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Jijeong1 : World → Entity → Prop
 opaque Hanbanguiryohaengwi : World → Entity → Prop
@@ -31,6 +29,8 @@ opaque Hanyakgwanrigijunmaryeon1 : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
+
+opaque QHaedang : Quantity.Value → World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -368,7 +368,7 @@ def A6.N10 : NormB (Entity) :=
     kind := .declaration
     subject := fun w c => (Hanuiyakyukseongbaljeonsimuiwiwonhoe w c)
     cond := fun w c => True
-    act := fun w c => ((∃ auto13 : Entity, ((Wiwonjang1myeongbuwiwonjang1myeong w auto13) ∧ (Guseong w c auto13))) ∧ (∃ auto14 : Entity, ((T20myeonginae w auto14) ∧ (Wiwonsu w c auto14)))) }
+    act := fun w c => ((∃ auto13 : Entity, ((Wiwonjang1myeongbuwiwonjang1myeong w auto13) ∧ (Guseong w c auto13))) ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.bound .le (.count 20 "명"))) ∧ (Wiwonsu w c auto14)))) }
 
 def A6.N11 : NormB (Entity × Entity) :=
   { src := "L009543.A6.P4"
@@ -467,7 +467,7 @@ def A11.N1 : NormB (Entity × Entity) :=
   { src := "L009543.A11.P1"
     kind := .permission
     subject := fun w (x, e) => (Bogeonbokjibujanggwan w x)
-    cond := fun w (x, e) => ((Imsangsiheom w e) ∧ (Je10joje3hanghaedang w e))
+    cond := fun w (x, e) => ((Imsangsiheom w e) ∧ (QHaedang (.ref "L009543.A10.P3") w e))
     act := fun w (x, e) => (∃ c : Entity, ((Hanbangimsangsenteo w c) ∧ (Seolchi w e x) ∧ Sym.Object w e c)) }
 
 def A11.N2 : NormB (Entity × Entity × Entity) :=

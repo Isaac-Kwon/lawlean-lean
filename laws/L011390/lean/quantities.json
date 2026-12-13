@@ -1,0 +1,30 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "회계연도경과후3개월이내",
+   "owner": "A15.N1",
+   "src": "L011390.A15.P1",
+   "status": "typed",
+   "stem": "회계연도경과후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

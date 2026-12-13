@@ -1,36 +1,32 @@
 {
  "entries": [
   {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
-  },
-  {
-   "ident": "T3nyeoninae",
-   "term": "<<3년이내>>"
-  },
-  {
-   "ident": "T3wol1il",
-   "term": "<<3월1일>>"
-  },
-  {
-   "ident": "T4nyeon",
-   "term": "<<4년>>"
-  },
-  {
-   "ident": "T6nyeonisang",
-   "term": "<<6년이상>>"
-  },
-  {
-   "ident": "T90ilinaehoesin",
-   "term": "<<90일이내회신>>"
-  },
-  {
    "ident": "DelegatedGyoyuktonggyejosagyujeong",
    "term": "<<delegated_교육통계조사규정>>"
   },
   {
    "ident": "DelegatedSenteojijeong",
    "term": "<<delegated_센터지정>>"
+  },
+  {
+   "ident": "QGakho",
+   "term": "<<□각호>>"
+  },
+  {
+   "ident": "QJagyeokinjeong",
+   "term": "<<□자격인정>>"
+  },
+  {
+   "ident": "QJeonmungisulseoksagwajeongiphakganeung",
+   "term": "<<□전문기술석사과정입학가능>>"
+  },
+  {
+   "ident": "QJongryudareum",
+   "term": "<<□종류다름>>"
+  },
+  {
+   "ident": "QHoesin",
+   "term": "<<□회신>>"
   },
   {
    "ident": "Gareuchim",
@@ -697,10 +693,6 @@
    "term": "<<기업>>"
   },
   {
-   "ident": "Gihan30ilinae",
-   "term": "<<기한30일이내>>"
-  },
-  {
    "ident": "Gihoegyunhyeongseonbalbiyuljeongham",
    "term": "<<기회균형선발비율정함>>"
   },
@@ -745,8 +737,8 @@
    "term": "<<노력/1>>"
   },
   {
-   "ident": "Daeumyeondo2wolmalil",
-   "term": "<<다음연도2월말일>>"
+   "ident": "DaeumyeondoQ",
+   "term": "<<다음연도□>>"
   },
   {
    "ident": "Danchuk",
@@ -1557,12 +1549,12 @@
    "term": "<<수업연한>>"
   },
   {
-   "ident": "Sueopyeonhan2nyeon",
-   "term": "<<수업연한2년>>"
-  },
-  {
    "ident": "Sueopyeonhan4nyeon",
    "term": "<<수업연한4년>>"
+  },
+  {
+   "ident": "SueopyeonhanQ",
+   "term": "<<수업연한□>>"
   },
   {
    "ident": "Sueopyeonhangigan",
@@ -2189,8 +2181,8 @@
    "term": "<<임용계약>>"
   },
   {
-   "ident": "Imyonggigan1nyeonisang",
-   "term": "<<임용기간1년이상>>"
+   "ident": "ImyonggiganQ",
+   "term": "<<임용기간□>>"
   },
   {
    "ident": "Imyonggijunjeolcha",
@@ -2675,22 +2667,6 @@
   {
    "ident": "Je1hanggwajeong",
    "term": "<<제1항과정>>"
-  },
-  {
-   "ident": "Je1hangjagyeokinjeong",
-   "term": "<<제1항자격인정>>"
-  },
-  {
-   "ident": "Je1hangjeonmungisulseoksagwajeongiphakganeung",
-   "term": "<<제1항전문기술석사과정입학가능>>"
-  },
-  {
-   "ident": "Je2jojongryudareum",
-   "term": "<<제2조종류다름>>"
-  },
-  {
-   "ident": "Je2hanggakho",
-   "term": "<<제2항각호>>"
   },
   {
    "ident": "Jegong",
@@ -3489,8 +3465,8 @@
    "term": "<<학칙>>"
   },
   {
-   "ident": "Hakchik4nyeongwajeongisu",
-   "term": "<<학칙4년과정이수>>"
+   "ident": "HakchikQGwajeongisu",
+   "term": "<<학칙□과정이수>>"
   },
   {
    "ident": "Hakchikgaejeong",

@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012002
 open Lawlean Lawlean.Sym
 
-opaque «20명이내» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
 opaque «개인또는법인» : World → Entity → Prop
 opaque «거치다/1» : World → Entity → Prop
@@ -33,7 +31,6 @@ opaque «장» : World → Entity → Entity → Prop
 opaque «정보요청/1» : World → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
 opaque «정보제공받음» : World → Entity → Entity → Prop
-opaque «제1항에따른과태료» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제정/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -54,6 +51,13 @@ opaque «협의/1» : World → Entity → Prop
 opaque «확충/1» : World → Entity → Prop
 opaque «환경변화이행곤란/1» : World → Entity → Prop
 
+opaque «□에따른과태료» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+
+opaque «법제15조지정» : World → Entity → Prop
+
+opaque «법제18조지정» : World → Entity → Prop
+
 opaque «지역문화진흥사항» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
@@ -71,10 +75,6 @@ def «생활문화시설».delegated : Delegated Unit :=
 opaque «문화산업» : World → Entity → Prop
 
 opaque «지정» : World → Entity → Entity → Prop
-
-opaque «법제15조지정» : World → Entity → Prop
-
-opaque «법제18조지정» : World → Entity → Prop
 
 opaque «지역문화업무» : World → Entity → Prop
 
@@ -393,8 +393,6 @@ opaque «이행» : World → Entity → Entity → Prop
 opaque «심의» : World → Entity → Entity → Prop
 
 opaque «심의위원회» : World → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Prop
 
 opaque «조성계획미이행» : World → Entity → Entity → Prop
 
@@ -752,7 +750,7 @@ def A6_2.N8 : NormB (Entity) :=
     --| 조건: -
     cond := fun w g => True
     --| 행위: 위원 (x 는 기관 y 의 위원)
-    act := fun w g => (∃ n : Entity, ((«위원» w n g) ∧ («20명이내» w n))) }
+    act := fun w g => (∃ n : Entity, ((«위원» w n g) ∧ (Quantity.denotes w n (.bound .le (.count 20 "명"))))) }
 
 --| 지역문화진흥법 · L012002.A6_2.P4 · 규범 N9 (declaration)
 --| 위원장 1명은 제1호의 위원 중 호선
@@ -789,7 +787,7 @@ def A6_2.N11 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (y 는 위촉위원 x 의 임기)
-    act := fun w x => (∃ p : Entity, ((«임기» w p x) ∧ («2년» w p))) }
+    act := fun w x => (∃ p : Entity, ((«임기» w p x) ∧ (Quantity.denotes w p (.period { years := 2 })))) }
 
 --| 지역문화진흥법 · L012002.A7.P1 · 규범 N1 (permission)
 def A7.N1 : NormB (Entity × Entity × Entity) :=
@@ -1376,7 +1374,7 @@ def A16.N1 : NormB (Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, k) => («문화체육관광부장관» w x)
     --| 조건: 지정취소 (x 가 사건 e 에서 대상 y 의 지정을 취소하다), 제1호해당 (사건 k 가 거짓 등 부정한 방법으로 지정된 경우에 해당함), 조성계획미이행 (사건 k 에서 지방자치단체의 장이 정당한 사유 없이 승인받은 조성계획을 이행하지 아니함), 자발취소요청 (사건 k 에서 지방자치단체의 장이 이행 불가 판단으로 자발적 취소를 요청함), 환경변화이행곤란 (사건 k 에서 지역여건 등 환경변화로 지정 도시가 조성계획을 이행하기 곤란함)
-    cond := fun w (x, k) => (∃ c : Entity, ((«지정취소» w c k) ∧ ((«제1호해당» w k) ∨ («조성계획미이행/1» w k) ∨ («자발취소요청/1» w k) ∨ («환경변화이행곤란/1» w k))))
+    cond := fun w (x, k) => (∃ c : Entity, ((«지정취소» w c k) ∧ ((«□해당» (.ref "L012002.A16.P1.I1") w k) ∨ («조성계획미이행/1» w k) ∨ («자발취소요청/1» w k) ∨ («환경변화이행곤란/1» w k))))
     --| 행위: 심의 (사건 e 에서 심의위원회가 대상을 심의함)
     act := fun w (x, k) => (∃ e d : Entity, ((«심의/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ Sym.«내용» w e k))
     --| 면제: -
@@ -1521,7 +1519,7 @@ def A24.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사또는대도시시장 (x 는 시ㆍ도지사 또는 대도시 시장)
     subject := fun w (x, e, y) => («시도지사또는대도시시장» w x)
     --| 조건: 과태료 (x 는 과태료)
-    cond := fun w (x, e, y) => ((«과태료» w y) ∧ («제1항에따른과태료» w y))
+    cond := fun w (x, e, y) => ((«과태료» w y) ∧ («□에따른과태료» (.ref "L012002.A24.P1") w y))
     --| 행위: 부과징수 (사건 e 에서 x 가 과태료 y 를 부과·징수함)
     act := fun w (x, e, y) => (∃ e : Entity, ((«부과징수» w e y) ∧ Sym.«행위자» w e x)) }
 

@@ -7,12 +7,7 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001717
 open Lawlean Lawlean.Sym
 
-opaque «10년이상» : World → Entity → Prop
-opaque «15명이상20명이하» : World → Entity → Prop
 opaque «1월부터12월까지» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «3일이내» : World → Entity → Entity → Prop
-opaque «6개월이상» : World → Entity → Prop
 opaque «가산» : World → Entity → Entity → Prop
 opaque «감독조치/1» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
@@ -64,7 +59,6 @@ opaque «수급권소유» : World → Entity → Entity → Prop
 opaque «순위자/1» : World → Entity → Prop
 opaque «승인/1» : World → Entity → Prop
 opaque «시책/1» : World → Entity → Prop
-opaque «시효기간5년/1» : World → Entity → Prop
 opaque «실현목적압류/1» : World → Entity → Prop
 opaque «아버지없음» : World → Entity → Prop
 opaque «연금공단납부/1» : World → Entity → Prop
@@ -136,6 +130,17 @@ opaque «행방불명/2» : World → Entity → Entity → Prop
 opaque «행방불명되었던사람» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «휴직기간뺌/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «기간□마다» : Quantity.Value → World → Entity → Prop
+opaque «선청구□» : Quantity.Value → World → Entity → Prop
+opaque «시효기간□» : Quantity.Value → World → Entity → Prop
+opaque «연령□도달» : Quantity.Value → World → Entity → Prop
+opaque «재직□» : Quantity.Value → World → Entity → Prop
+opaque «재직기간□» : Quantity.Value → World → Entity → Prop
+opaque «재직기간□당» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «장해» : World → Entity → Prop
 
@@ -342,8 +347,6 @@ opaque «회계연도» : World → Entity → Entity → Prop
 opaque «정부회계연도» : World → Entity → Prop
 
 opaque «회계규정» : World → Entity → Prop
-
-opaque «제17조사업» : World → Entity → Entity → Prop
 
 opaque «특정분야사업» : World → Entity → Entity → Prop
 def «특정분야사업».delegated : Delegated Unit :=
@@ -619,8 +622,6 @@ opaque «퇴직연금지급개시» : World → Entity → Entity → Prop
 
 opaque «재직기간산입» : World → Entity → Prop
 
-opaque «제43조해당» : World → Entity → Prop
-
 opaque «급여분» : World → Entity → Entity → Prop
 
 opaque «지급» : World → Entity → Entity → Prop
@@ -684,8 +685,6 @@ opaque «소멸시효완성» : World → Entity → Prop
 opaque «징수가능성없음» : World → Entity → Prop
 
 opaque «임직원» : World → Entity → Prop
-
-opaque «제1항요건» : World → Entity → Prop
 
 opaque «위임_이자» : World → Entity → Prop
 def «위임_이자».delegated : Delegated Unit :=
@@ -829,8 +828,6 @@ opaque «원하는기간» : World → Entity → Entity → Prop
 
 opaque «사망까지» : World → Entity → Entity → Prop
 
-opaque «재직기간1년당» : World → Entity → Entity → Prop
-
 opaque «재직기간상한» : World → Entity → Prop
 
 opaque «계산식적용» : World → Entity → Entity → Prop
@@ -872,8 +869,6 @@ opaque «혼인기간인정» : World → Entity → Entity → Prop
 opaque «이혼함» : World → Entity → Entity → Prop
 
 opaque «퇴직연금수급» : World → Entity → Prop
-
-opaque «65세도달» : World → Entity → Prop
 
 opaque «요건충족» : World → Entity → Entity → Prop
 
@@ -937,8 +932,6 @@ opaque «청구충족» : World → Entity → Entity → Prop
 
 opaque «연령전» : World → Entity → Entity → Prop
 
-opaque «선청구1회» : World → Entity → Prop
-
 opaque «방법절차» : World → Entity → Prop
 def «방법절차».delegated : Delegated Unit :=
   { src := "L001717.A48.P5", instrument := "대통령령", what := "분할연금 선청구와 그 취소의 방법 및 절차 등에 필요한 사항" }
@@ -946,8 +939,6 @@ def «방법절차».delegated : Delegated Unit :=
 opaque «분할급여청구» : World → Entity → Entity → Prop
 
 opaque «혼인기간» : World → Entity → Entity → Prop
-
-opaque «5년이상» : World → Entity → Prop
 
 opaque «퇴직일시금청구» : World → Entity → Entity → Prop
 
@@ -1063,8 +1054,6 @@ opaque «퇴직연금수급권» : World → Entity → Prop
 
 opaque «재직중사망» : World → Entity → Prop
 
-opaque «재직기간10년이상» : World → Entity → Prop
-
 opaque «퇴직후사망» : World → Entity → Prop
 
 opaque «유족선택» : World → Entity → Prop
@@ -1107,15 +1096,11 @@ opaque «장해상태» : World → Entity → Prop
 def «장해상태».delegated : Delegated Unit :=
   { src := "L001717.A57", instrument := "대통령령", what := "장해 상태의 정도" }
 
-opaque «연령19세도달» : World → Entity → Prop
-
 opaque «장해상태해소» : World → Entity → Prop
 
 opaque «동순위» : World → Entity → Entity → Prop
 
 opaque «이전» : World → Entity → Entity → Entity → Prop
-
-opaque «재직10년미만» : World → Entity → Prop
 
 opaque «퇴직유족일시금지급» : World → Entity → Entity → Prop
 
@@ -1128,8 +1113,6 @@ opaque «재직» : World → Entity → Entity → Prop
 opaque «사망자» : World → Entity → Prop
 
 opaque «퇴직수당» : World → Entity → Prop
-
-opaque «1년이상» : World → Entity → Prop
 
 opaque «퇴직수당산출» : World → Entity → Entity → Prop
 
@@ -1314,8 +1297,6 @@ opaque «준용규정» : World → Entity → Prop
 opaque «회계연도말실제비용대비부족» : World → Entity → Prop
 
 opaque «정산» : World → Entity → Entity → Prop
-
-opaque «다음해1월31일» : World → Entity → Prop
 
 opaque «이자가산금액» : World → Entity → Prop
 
@@ -1536,8 +1517,6 @@ opaque «행사» : World → Entity → Entity → Prop
 
 opaque «소멸» : World → Entity → Prop
 
-opaque «시효기간5년» : World → Entity → Entity → Prop
-
 opaque «반환권리» : World → Entity → Prop
 
 opaque «지급결정일» : World → Entity → Entity → Prop
@@ -1638,8 +1617,6 @@ opaque «응함» : World → Entity → Entity → Prop
 
 opaque «권리자» : World → Entity → Prop
 
-opaque «제50조소득조사» : World → Entity → Prop
-
 opaque «위임기관» : World → Entity → Prop
 def «위임기관».delegated : Delegated Unit :=
   { src := "L001717.A93.P3", instrument := "대통령령", what := "자료 요청 대상 기관·법인·단체 및 요청 자료의 범위" }
@@ -1678,7 +1655,7 @@ def «분할연금액» : World → Entity → Entity → Prop :=
 
 --| 공무원연금법 · L001717.A49.P1 · 정의 «배우자였던자»
 def «배우자였던자» : World → Entity → Entity → Prop :=
-  fun w y x => ((«혼인기간» w y x) ∧ («5년이상» w y) ∧ («배우자» w x y) ∧ («이혼» w y))
+  fun w y x => ((«혼인기간» w y x) ∧ (Quantity.denotes w y (.bound .ge (.period { years := 5 }))) ∧ («배우자» w x y) ∧ («이혼» w y))
 
 --| 공무원연금법 · L001717.A73.P1 · 정의 «퇴직수당부담금»
 def «퇴직수당부담금» : World → Entity → Prop :=
@@ -1903,7 +1880,7 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 조건: 이사장 (x 는 공단 y 의 이사장)
     cond := fun w (x, y) => («이사장» w y x)
     --| 행위: 임기 (x 의 임기는 y 이고 기간은 z)
-    act := fun w (x, y) => (∃ auto1 : Entity, ((«3년» w auto1) ∧ («임기» w y x auto1))) }
+    act := fun w (x, y) => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 3 })) ∧ («임기» w y x auto1))) }
 
 --| 공무원연금법 · L001717.A8.P2 · 규범 N3 (permission)
 --| 상임이사·비상임이사·감사의 임기 2년, 1년 단위 연임 가능
@@ -2292,7 +2269,7 @@ def A20.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공단 (x 는 공무원연금공단(이하 공단)이다)
     subject := fun w (x, a, c) => («공단» w x)
     --| 조건: 효율적수행필요 (x 가 사업 a 를 효율적으로 수행하기 위하여 필요한 경우), 제17조사업 (a 는 공단이 제17조에 따라 수행하는 사업), 특정분야사업 (a 는 회계규정이 정하는 특정 분야 사업), 수입지출 (c 는 수입ㆍ지출)
-    cond := fun w (x, a, c) => ((Sym.evaluative2 "효율적으로 수행하기 위하여 필요한 경우" "L001717.A20.P3" w x a) ∧ («제17조사업» w a x) ∧ («특정분야사업» w a c) ∧ («수입지출» w c))
+    cond := fun w (x, a, c) => ((Sym.evaluative2 "효율적으로 수행하기 위하여 필요한 경우" "L001717.A20.P3" w x a) ∧ («□사업» (.ref "L001717.A17") w a x) ∧ («특정분야사업» w a c) ∧ («수입지출» w c))
     --| 행위: 구분회계 (사건 e 는 수입ㆍ지출을 구분하여 회계 처리한 것)
     act := fun w (x, a, c) => (∃ e : Entity, ((«구분회계/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -2474,7 +2451,7 @@ def A26.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공단 (x 는 공무원연금공단(이하 공단)이다)
     subject := fun w (x, p, k) => («공단» w x)
     --| 조건: 재직기간합산인정 (x 는 재직기간 합산을 인정받은 사람), 합산제외신청 (x 가 재직기간 y 의 합산 제외를 신청함), 체납 (x 가 y 를 6개월 이상 체납함)
-    cond := fun w (x, p, k) => ((«재직기간합산인정» w p) ∧ ((«합산제외신청» w p k) ∨ ((«체납» w p k) ∧ («6개월이상» w p))))
+    cond := fun w (x, p, k) => ((«재직기간합산인정» w p) ∧ ((«합산제외신청» w p k) ∨ ((«체납» w p k) ∧ (Quantity.denotes w p (.bound .ge (.period { months := 6 }))))))
     --| 행위: 합산제외 (공단이 재직기간 y 를 합산에서 제외함), 공제 (재직기간 y 를 이미 낸 반납금에 상당하는 만큼 공제함)
     act := fun w (x, p, k) => (∃ e : Entity, ((«합산제외/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∀ j : Entity, ((«공제» w j k) → («합산제외» w e j)))))
     --| 면제: -
@@ -2570,7 +2547,7 @@ def A34.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 지급 (사건 e 로 급여분 c 를 지급함)
     act := fun w (x, a, b, c) => (∃ e : Entity, ((«지급» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c))
     --| 면제: 제43조해당 (x 는 제43조제1항제1호부터 제4호까지 및 같은 조 제2항에 해당하는 경우), 퇴직연금지급개시 (사건 a 로 퇴직연금 지급이 시작되는 시점이 됨)
-    exempt := fun w (x, a, b, c) => ((«제43조해당» w x) ∧ («퇴직연금지급개시» w a b)) }
+    exempt := fun w (x, a, b, c) => ((«□해당» (.ref "L001717.A43") w x) ∧ («퇴직연금지급개시» w a b)) }
 
 --| 공무원연금법 · L001717.A34.P2 · 규범 N2 (prohibition)
 --| 정지사유 발생일과 소멸일이 같은 달이면 정지하지 아니함
@@ -2900,7 +2877,7 @@ def A41.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (y, x, n, g) => («사람» w y)
     --| 조건: 재직 (x 가 기간 y 동안 재직한다), 사망재직 (공무원 x 가 재직 중 사망 (재직기간 y)), 일시금선택 (x 가 사건 e 와 관련하여 일시금을 선택함 (본인 의사에 따름)), 순직유족연금수급권 (유족 y 가 공무원 x 의 사망으로 순직유족연금 수급권을 가짐), 위험직무순직유족연금수급권 (유족 y 가 공무원 x 의 사망으로 위험직무순직유족연금 수급권을 가짐)
-    cond := fun w (y, x, n, g) => ((«재직» w x n) ∧ («10년이상» w n) ∧ («사망재직» w x n) ∧ («일시금선택» w x y) ∧ ((«순직유족연금수급권» w x y) ∨ («위험직무순직유족연금수급권» w x y)))
+    cond := fun w (y, x, n, g) => ((«재직» w x n) ∧ (Quantity.denotes w n (.bound .ge (.period { years := 10 }))) ∧ («사망재직» w x n) ∧ («일시금선택» w x y) ∧ ((«순직유족연금수급권» w x y) ∨ («위험직무순직유족연금수급권» w x y)))
     --| 행위: 하나선택 (사람 x 가 대안 중 하나 y 를 선택)
     act := fun w (y, x, n, g) => (∃ g : Entity, ((«퇴직유족연금일시금» w g) ∧ («하나선택» w y g))) }
 
@@ -2911,7 +2888,7 @@ def A41.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (y, x, n, g) => («사람» w y)
     --| 조건: 재직 (x 가 기간 y 동안 재직한다), 사망재직 (공무원 x 가 재직 중 사망 (재직기간 y)), 순직유족연금수급권 (유족 y 가 공무원 x 의 사망으로 순직유족연금 수급권을 가짐), 위험직무순직유족연금수급권 (유족 y 가 공무원 x 의 사망으로 위험직무순직유족연금 수급권을 가짐)
-    cond := fun w (y, x, n, g) => ((«재직» w x n) ∧ ¬ («10년이상» w n) ∧ («사망재직» w x n) ∧ ((«순직유족연금수급권» w x y) ∨ («위험직무순직유족연금수급권» w x y)))
+    cond := fun w (y, x, n, g) => ((«재직» w x n) ∧ ¬ (Quantity.denotes w n (.bound .ge (.period { years := 10 }))) ∧ («사망재직» w x n) ∧ ((«순직유족연금수급권» w x y) ∨ («위험직무순직유족연금수급권» w x y)))
     --| 행위: 퇴직유족일시금 (x 는 제58조제1항에 따른 퇴직유족일시금), 하나선택 (사람 x 가 대안 중 하나 y 를 선택)
     act := fun w (y, x, n, g) => (∃ g : Entity, ((«퇴직유족일시금» w g) ∧ («하나선택» w y g))) }
 
@@ -2985,7 +2962,7 @@ def A43.N4 : NormB (Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, y) => («공무원» w x)
     --| 조건: 퇴직연금산정기준 (x 는 퇴직연금 금액 산정 기준이 적용되는 공무원), 재직기간1년당 (x 의 재직기간 1년당 평균기준소득월액 1.7퍼센트 산정 기준)
-    cond := fun w (x, y) => ((«퇴직연금산정기준» w x) ∧ («재직기간1년당» w x y))
+    cond := fun w (x, y) => ((«퇴직연금산정기준» w x) ∧ («재직기간□당» (.period { years := 1 }) w x y))
     --| 행위: 재직기간상한 (재직기간 x 는 36년을 초과할 수 없음)
     act := fun w (x, y) => («재직기간상한» w x) }
 
@@ -3099,7 +3076,7 @@ def A45.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 혼인기간인정 (x 와 y 사이의 혼인기간이 5년 이상 인정됨), 배우자 (x 는 y 의 배우자), 이혼함 (x 가 y 와 이혼하였음), 퇴직연금수급 (x 가 퇴직연금 또는 조기퇴직연금 수급권자임), 65세도달 (x 가 65세가 되었음)
-    cond := fun w x => (∃ y : Entity, ((«혼인기간인정» w x y) ∧ («배우자» w x y) ∧ («이혼함» w x y) ∧ («퇴직연금수급» w y) ∧ («65세도달» w x)))
+    cond := fun w x => (∃ y : Entity, ((«혼인기간인정» w x y) ∧ («배우자» w x y) ∧ («이혼함» w x y) ∧ («퇴직연금수급» w y) ∧ (Quantity.ageIs .ge 65 w x)))
     --| 행위: 분할연금 (x 는 혼인기간 중 배우자의 퇴직연금을 나눈 연금)
     act := fun w x => («분할연금» w x) }
 
@@ -3252,7 +3229,7 @@ def A48.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 선청구1회 (x 는 선청구 및 선청구 취소가 각 1회로 한정된 상태)
-    act := fun w x => («선청구1회» w x) }
+    act := fun w x => («선청구□» (.count 1 "회") w x) }
 
 --| 공무원연금법 · L001717.A48.P4 · 규범 N6 (obligation)
 --| 선청구한 경우에도 요건을 모두 갖추게 된 때에 지급
@@ -3500,7 +3477,7 @@ def A54.N2 : NormB (Entity × Entity) :=
   { src := "L001717.A54.P2"
     kind := .obligation
     --| 주체: 재직기간10년이상 (x 는 10년 이상 재직한 공무원), 재직중사망 (x 는 재직 중 사망한 공무원)
-    subject := fun w (x, e) => ((«재직기간10년이상» w x) ∧ («재직중사망» w x))
+    subject := fun w (x, e) => ((«재직기간□» (.bound .ge (.period { years := 10 })) w x) ∧ («재직중사망» w x))
     --| 조건: 사망 (x 는 사망 (사건))
     cond := fun w (x, e) => («사망» w x)
     --| 행위: -
@@ -3526,7 +3503,7 @@ def A54.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 유족선택 (x 는 퇴직유족연금일시금을 원하는 유족)
     subject := fun w (y, x, e) => («유족선택» w y)
     --| 조건: 재직기간10년이상 (x 는 10년 이상 재직한 공무원), 재직중사망 (x 는 재직 중 사망한 공무원)
-    cond := fun w (y, x, e) => ((«재직기간10년이상» w x) ∧ («재직중사망» w x))
+    cond := fun w (y, x, e) => ((«재직기간□» (.bound .ge (.period { years := 10 })) w x) ∧ («재직중사망» w x))
     --| 행위: -
     act := fun w (y, x, e) => (∃ e : Entity, («퇴직유족연금일시금지급» w e))
     --| 대체 이행: 퇴직유족연금지급 (x 는 퇴직유족연금을 지급하는 행위의 주체 측 사건)
@@ -3600,7 +3577,7 @@ def A57.N1 : NormB (Entity × Entity) :=
     --| 주체: 퇴직유족연금수급권 (x 는 퇴직유족연금을 받을 권리가 있는 사람)
     subject := fun w (x, c) => («퇴직유족연금수급권» w x)
     --| 조건: 퇴직유족연금수급권 (x 는 퇴직유족연금을 받을 권리가 있는 사람), 사망 (x 는 사망 (사건)), 재혼 (x 는 재혼한 사람 (사실상 혼인관계 포함)), 공무원 (x 는 공무원), 친족관계종료 (x 와 공무원이었던 사망자 y 사이의 친족관계가 종료됨), 장해상태, 연령19세도달 (x 가 19세가 됨), 장해상태해소 (x 의 장해 상태가 해소됨)
-    cond := fun w (x, c) => ((«퇴직유족연금수급권» w x) ∧ ((«사망» w x) ∨ («재혼» w x) ∨ (∃ y : Entity, ((«공무원» w y) ∧ («친족관계종료» w x y))) ∨ ((«장해상태» w x) → («연령19세도달» w x)) ∨ («장해상태해소» w x)))
+    cond := fun w (x, c) => ((«퇴직유족연금수급권» w x) ∧ ((«사망» w x) ∨ («재혼» w x) ∨ (∃ y : Entity, ((«공무원» w y) ∧ («친족관계종료» w x y))) ∨ ((«장해상태» w x) → («연령□도달» (.age 19) w x)) ∨ («장해상태해소» w x)))
     --| 행위: 상실 (사람 x 가 권리 c 를 잃는 사건 e)
     act := fun w (x, c) => (∃ e : Entity, («상실/3» w e x c)) }
 
@@ -3634,7 +3611,7 @@ def A58.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, y, i) => («공무원» w x)
     --| 조건: 재직10년미만 (x 는 재직 기간이 10년 미만인 공무원이다), 사망 (x 는 사망 (사건)), 유족 (공무원이거나 공무원이었던 사람이 사망할 당시 그가 부양하고 있던 사람), 퇴직유족일시금 (x 는 제58조제1항에 따른 퇴직유족일시금)
-    cond := fun w (x, y, i) => ((«재직10년미만» w x) ∧ («사망» w x) ∧ («유족/2» w y x) ∧ («퇴직유족일시금» w i))
+    cond := fun w (x, y, i) => ((«재직□» (.bound .lt (.period { years := 10 })) w x) ∧ («사망» w x) ∧ («유족/2» w y x) ∧ («퇴직유족일시금» w i))
     --| 행위: 퇴직유족일시금지급 (사건 e 는 개체 x 가 개체 i 를 지급하는 행위이다)
     act := fun w (x, y, i) => (∃ e : Entity, ((«퇴직유족일시금지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e i)) }
 
@@ -3646,7 +3623,7 @@ def A62.N1 : NormB (Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, k) => («공무원» w x)
     --| 조건: 1년이상 (x 는 1년 이상의 기간이다), 재직 (x 가 기간 y 동안 재직한다), 퇴직, 사망자 (x 가 사망한다)
-    cond := fun w (x, k) => ((∃ auto18 : Entity, ((«재직/1» w auto18) ∧ («1년이상» w auto18))) ∧ (∃ t : Entity, ((«재직» w x t) ∧ ((«퇴직» w x) ∨ («사망자» w x)))))
+    cond := fun w (x, k) => ((∃ auto18 : Entity, ((«재직/1» w auto18) ∧ (Quantity.denotes w auto18 (.bound .ge (.period { years := 1 }))))) ∧ (∃ t : Entity, ((«재직» w x t) ∧ ((«퇴직» w x) ∨ («사망자» w x)))))
     --| 행위: 퇴직수당지급 (재직기간 r 을 퇴직수당 지급 목적으로 계산함)
     act := fun w (x, k) => (∃ e : Entity, ((«퇴직수당지급» w e k) ∧ Sym.«대상» w e k ∧ Sym.«행위자» w e x)) }
 
@@ -3825,7 +3802,7 @@ def A66.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이경우 (퇴직급여 및 퇴직유족급여 비용 부담 상황), 급여비용 (i 는 급여 c 에 드는 비용이다), 퇴직급여 (x 는 퇴직급여), 퇴직유족급여 (c 는 퇴직유족급여 (제28조 제2호))
     cond := fun w (x, i, t) => ((OT.evaluative "이 경우" "L001717.A66.P1" w i) ∧ ((∃ auto27 : Entity, ((«퇴직급여» w auto27) ∧ («급여비용» w i auto27))) ∨ (∃ auto28 : Entity, ((«퇴직유족급여» w auto28) ∧ («급여비용» w i auto28)))))
     --| 행위: 재계산 (x 가 i 를 다시 계산한다), 재정균형유지 (i 에 대해 재정적 균형이 유지된다), 기간5년마다 (i 에 대한 재계산 기한 (5년 주기))
-    act := fun w (x, i, t) => ((«재계산» w x i) ∧ («재정균형유지» w x i) ∧ (OT.evaluative "적어도 5년마다" "L001717.A66.P1" w t)) }
+    act := fun w (x, i, t) => ((«재계산» w x i) ∧ («재정균형유지» w x i) ∧ («기간□마다» (.period { years := 5 }) w t)) }
 
 --| 공무원연금법 · L001717.A66.P2 · 규범 N3 (constitutive)
 def A66.N3 : NormB (Entity × Entity) :=
@@ -3929,7 +3906,7 @@ def A68.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 보수 (x 는 보수)
     cond := fun w (x, c, y, a, e) => ((«징수» w x y c) ∧ («보수» w y) ∧ («보수지급일» w a y))
     --| 행위: -
-    act := fun w (x, c, y, a, e) => (∃ e : Entity, ((«공단납부» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («3일이내» w a e))) }
+    act := fun w (x, c, y, a, e) => (∃ e : Entity, ((«공단납부» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ days := 3 }) w a e))) }
 
 --| 공무원연금법 · L001717.A69 · 규범 N1 (obligation)
 --| 주체 x 는 전소속기관의 기여금징수의무자; 수단 기관 b 와의 결속을 cond 에 반영
@@ -4133,7 +4110,7 @@ def A79.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w u => True
     --| 행위: 위원수 (운영위원회 y 의 위원 수가 15명 이상 20명 이하이다)
-    act := fun w u => (∃ auto33 : Entity, ((«15명이상20명이하» w auto33) ∧ («위원수» w u auto33))) }
+    act := fun w u => (∃ auto33 : Entity, ((«□□» (.bound .ge (.count 15 "명")) (.bound .le (.count 20 "명")) w auto33) ∧ («위원수» w u auto33))) }
 
 --| 공무원연금법 · L001717.A79.P3 · 규범 N3 (constitutive)
 def A79.N3 : NormB (Entity × Entity) :=
@@ -4341,7 +4318,7 @@ def A88.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 급여사유발생 (사건 e 는 급여 사유가 발생한 사건이고 x 는 그 대상자)
     cond := fun w (x, i, a) => («급여사유발생» w a i)
     --| 행위: 시효기간5년 (사건 a 부터 5년이 지남), 행사 (x 가 권리 i 를 행사함), 소멸 (권리 i 가 시효로 인하여 소멸함)
-    act := fun w (x, i, a) => (((«시효기간5년/1» w a) ∧ ¬ («행사» w x i)) → («소멸» w i)) }
+    act := fun w (x, i, a) => (((«시효기간□» (.period { years := 5 }) w a) ∧ ¬ («행사» w x i)) → («소멸» w i)) }
 
 --| 공무원연금법 · L001717.A88.P2 · 규범 N2 (declaration)
 def A88.N2 : NormB (Entity × Entity × Entity) :=
@@ -4352,7 +4329,7 @@ def A88.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지급결정일 (사건 a 가 퇴직급여 또는 퇴직유족급여의 지급 결정일)
     cond := fun w (x, i, a) => («지급결정일» w a i)
     --| 행위: 시효기간5년 (사건 a 부터 5년이 지남), 행사 (x 가 권리 i 를 행사함), 소멸 (권리 i 가 시효로 인하여 소멸함)
-    act := fun w (x, i, a) => (((«시효기간5년/1» w a) ∧ ¬ («행사» w x i)) → («소멸» w i)) }
+    act := fun w (x, i, a) => (((«시효기간□» (.period { years := 5 }) w a) ∧ ¬ («행사» w x i)) → («소멸» w i)) }
 
 --| 공무원연금법 · L001717.A88.P3 · 규범 N3 (declaration)
 def A88.N3 : NormB (Entity × Entity × Entity) :=
@@ -4363,7 +4340,7 @@ def A88.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 징수환수사유발생 (사건 a 로 징수·환수 사유가 발생함)
     cond := fun w (x, i, a) => («징수환수사유발생» w a i)
     --| 행위: 시효기간5년 (사건 a 부터 5년이 지남), 행사 (x 가 권리 i 를 행사함), 소멸 (권리 i 가 시효로 인하여 소멸함)
-    act := fun w (x, i, a) => (((«시효기간5년/1» w a) ∧ ¬ («행사» w x i)) → («소멸» w i)) }
+    act := fun w (x, i, a) => (((«시효기간□» (.period { years := 5 }) w a) ∧ ¬ («행사» w x i)) → («소멸» w i)) }
 
 --| 공무원연금법 · L001717.A88.P4 · 규범 N4 (declaration)
 def A88.N4 : NormB (Entity) :=

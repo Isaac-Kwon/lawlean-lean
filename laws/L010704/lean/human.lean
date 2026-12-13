@@ -307,8 +307,6 @@ opaque «외국인투자기업또는출연비영리» : World → Entity → Pro
 
 opaque «출자설립법인» : World → Entity → Prop
 
-opaque «제1호부터제3호의2해당» : World → Entity → Prop
-
 opaque «취소» : World → Entity → Prop
 
 opaque «소» : World → Entity → Prop
@@ -718,7 +716,7 @@ def A15.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사본송부받음 (x 가 사본 c 를 송부받았다), 송부 (송부 사건 e 에서 x 가 사본 d 를 관할 도지사·시장에게 보낸다)
     cond := fun w (y, d, e) => ((«사본송부받음» w y d) ∧ («송부» w e d))
     --| 행위: 일반인 (x 는 일반인), 열람허용 (사건 e 에서 x 가 사본 c 를 일반인이 열람할 수 있도록 한다), 기간 (x 는 기간 (시점에서 시점까지)), 14일이상 (14일 이상)
-    act := fun w (y, d, e) => (∀ z : Entity, ((«일반인» w z) → (∃ e1 : Entity, ((«열람허용» w e1 d) ∧ Sym.«행위자» w e1 y ∧ Sym.«상대방» w e1 z ∧ («기간» w e1) ∧ (Sym.timely "14일 이상" "L010704.A18.P2" w e1 e))))) }
+    act := fun w (y, d, e) => (∀ z : Entity, ((«일반인» w z) → (∃ e1 : Entity, ((«열람허용» w e1 d) ∧ Sym.«행위자» w e1 y ∧ Sym.«상대방» w e1 z ∧ («기간» w e1) ∧ (Quantity.span .ge ({ days := 14 }) w e1 e))))) }
 
 --| 여수세계박람회 기념 및 사후활용에 관한 특별법 · L010704.A15_2.P1 · 규범 N1 (permission)
 --| ‘필요한’ 판단은 정당화 조건으로 open_texture 처리 필요
@@ -877,7 +875,7 @@ def A18.N5 : NormB (Entity × Entity) :=
     --| 조건: 관할도지사시장 (x 는 관할 도지사 또는 시장), 사본 (x 는 관계 서류의 사본)
     cond := fun w (y, d) => ((«관할도지사시장» w y) ∧ («사본» w d) ∧ («송부받음» w y d))
     --| 행위: 일반인 (x 는 일반인), 열람 (x 가 사본 d 를 일반인이 열람할 수 있도록 하는 것), 14일이상 (14일 이상)
-    act := fun w (y, d) => (∀ z : Entity, ((«일반인» w z) → (∃ e : Entity, ((«열람/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e d ∧ (Sym.timely "14일 이상" "L010704.A18.P2" w e e))))) }
+    act := fun w (y, d) => (∀ z : Entity, ((«일반인» w z) → (∃ e : Entity, ((«열람/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e d ∧ (Quantity.span .ge ({ days := 14 }) w e e))))) }
 
 --| 여수세계박람회 기념 및 사후활용에 관한 특별법 · L010704.A21 · 규범 N1 (power)
 --| 감면 상대방(박람회 시설 사업 시행자 또는 특구내창업기업 등)은 act 의 상대방 역할로 표시; 관계 법령 정함은 exempt 로 처리

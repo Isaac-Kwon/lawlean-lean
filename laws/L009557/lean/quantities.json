@@ -1,0 +1,91 @@
+{
+ "counts": {
+  "index": 1,
+  "ref_unresolved": 1,
+  "typed": 3,
+  "typed_denotes": 2,
+  "typed_generic": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "채용시연령15이상34이하",
+   "owner": "def:중소기업청년근로자",
+   "reason": "digits not understood: '15이상34'",
+   "src": "L009557.A2.I5_2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "중소기업기본법제2조제1항",
+   "owner": "def:중소기업",
+   "ref": {
+    "art": 2,
+    "para": 1
+   },
+   "src": "L009557.A2.I1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년마다",
+   "owner": "A5.N1",
+   "src": "L009557.A5.P1",
+   "status": "typed",
+   "stem": "□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A18_2.N4",
+   "src": "L009557.A18_2.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A18_3.N3",
+   "src": "L009557.A18_3.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수20",
+   "owner": "A35_4.N4",
+   "src": "L009557.A35_4.P3",
+   "status": "index"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수300",
+   "owner": "A10.N1",
+   "src": "L001711.A10.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항제1호사항",
+   "owner": "A19.N10",
+   "src": "L001711.A19.P5",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001711.A19.P2.I1"
+    }
+   ]
+  }
+ ]
+}

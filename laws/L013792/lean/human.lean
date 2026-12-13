@@ -76,6 +76,8 @@ opaque «협의회구성원» : World → Entity → Prop
 opaque «협회» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «목적상태» : World → Entity → Prop
@@ -292,8 +294,6 @@ opaque «제공결정» : World → Entity → Entity → Prop
 
 opaque «거부결정» : World → Entity → Entity → Prop
 
-opaque «제11조해당» : World → Entity → Prop
-
 opaque «거부사유통보» : World → Entity → Entity → Prop
 
 opaque «비용부담가능» : World → Entity → Entity → Entity → Prop
@@ -425,8 +425,6 @@ opaque «배치» : World → Entity → Entity → Prop
 opaque «마련» : World → Entity → Entity → Prop
 
 opaque «지원목적» : World → Entity → Entity → Prop
-
-opaque «제11조제1항해당» : World → Entity → Prop
 
 opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
@@ -1089,7 +1087,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공공기관의장 (x 는 공공기관의 장)
     subject := fun w (x, d, a) => («공공기관의장» w x)
     --| 조건: 공공기관 (x 는 중앙행정기관·그 소속 기관·지방자치단체 등 공공기관), 공동활용필요 (x 는 공동활용할 필요가 있다고 인정되는 데이터), 데이터 (x 는 정보처리능력을 갖춘 장치를 통해 생성·처리되어 기계 판독이 가능한 형태로 존재하는 정형 또는 비정형의 정보), 제11조제1항해당 (x 는 제11조제1항 각 호에 해당하는 데이터)
-    cond := fun w (x, d, a) => ((«공공기관» w x) ∧ (OT.evaluative "공동활용할 필요가 있다고 인정하는" "L013792.A8.P1" w d) ∧ («데이터» w d) ∧ ¬ («제11조제1항해당» w d))
+    cond := fun w (x, d, a) => ((«공공기관» w x) ∧ (OT.evaluative "공동활용할 필요가 있다고 인정하는" "L013792.A8.P1" w d) ∧ («데이터» w d) ∧ ¬ («□해당» (.ref "L013792.A11.P1") w d))
     --| 행위: 등록 (사건 e 로 데이터 d 가 데이터통합관리 플랫폼에 등록된다)
     act := fun w (x, d, a) => (∃ e : Entity, ((«등록/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d)) }
 
@@ -1543,7 +1541,7 @@ def A20.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 요청 (e 는 x 가 y 에게 소관 데이터 제공을 요청하는 사건)
     act := fun w (x, y, d) => (∃ e : Entity, ((«요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e d))
     --| 면제: 제11조제1항해당 (x 는 제11조제1항 각 호에 해당하는 데이터)
-    exempt := fun w (x, y, d) => («제11조제1항해당» w d) }
+    exempt := fun w (x, y, d) => («□해당» (.ref "L013792.A11.P1") w d) }
 
 --| 인공지능 및 데이터 기반 행정 활성화에 관한 법률 · L013792.A20.P3 · 규범 N4 (obligation)
 --| 특별한 사유가 없으면 요청에 따라야 함

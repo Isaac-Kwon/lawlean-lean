@@ -36,7 +36,6 @@ opaque «자» : World → Entity → Prop
 opaque «자료요청/1» : World → Entity → Prop
 opaque «전문인력양성/1» : World → Entity → Prop
 opaque «정보유통촉진/1» : World → Entity → Prop
-opaque «제10조제2항에_따른_지정» : World → Entity → Prop
 opaque «지정/1» : World → Entity → Prop
 opaque «지정된국가생명연구자원정보센터» : World → Entity → Prop
 opaque «지정취소처분» : World → Entity → Prop
@@ -48,6 +47,8 @@ opaque «필요함» : World → Entity → Prop
 opaque «현황조사/1» : World → Entity → Prop
 opaque «현황파악/1» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
+
+opaque «□에_따른_지정» : Quantity.Value → World → Entity → Prop
 
 opaque «지속가능활용» : World → Entity → Prop
 
@@ -1114,7 +1115,7 @@ def A10.N3 : NormB (Entity × Entity) :=
     --| 주체: 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장)
     subject := fun w (x, y) => («관계중앙행정기관장» w x)
     --| 조건: 책임기관 (x 는 책임기관으로 지정된 기관)
-    cond := fun w (x, y) => ((«책임기관» w y) ∧ («제10조제2항에_따른_지정» w x))
+    cond := fun w (x, y) => ((«책임기관» w y) ∧ («□에_따른_지정» (.ref "L010987.A10.P2") w x))
     --| 행위: 생명연구자원정보센터지정 (사건 e 에서 x 가 y 를 생명연구자원정보센터로 지정한다)
     act := fun w (x, y) => (∃ e : Entity, ((«생명연구자원정보센터지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -1490,7 +1491,8 @@ def A24.P1.I2 : SanctionB :=
     --| 부과 요건: 부정승인 (x 승인은 거짓이나 그 밖의 부정한 방법으로 받은 승인이다)
     trigger := fun w x => (∃ e : Entity, ((«부정승인» w x) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 생명연구자원의 확보ㆍ관리 및 활용에 관한 법률 · L010987 · 간주 «공무원»
 def A23 : Deeming :=

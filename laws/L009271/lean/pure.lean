@@ -26,6 +26,8 @@ opaque Tongjidaesang : World → Entity → Prop
 opaque Hyeongeumsinyongjikbulganeung : World → Entity → Prop
 opaque Hwakbo : World → Entity → Prop
 
+opaque Q : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Tumyeongseong : World → Entity → Prop
@@ -108,8 +110,6 @@ opaque Bugwadaesanghwakdae : World → Entity → Prop
 
 opaque Jonsokgihan : World → Entity → Entity → Prop
 
-opaque T10nyeonchogwa : World → Entity → Prop
-
 opaque Budamgeumnapbuuimu : World → Entity → Prop
 
 opaque Napbugihangyeonggwa : World → Entity → Entity → Prop
@@ -123,8 +123,6 @@ opaque Gasangeumdeungbugwa : World → Entity → Entity → Entity → Prop
 opaque Chenap : World → Entity → Entity → Prop
 
 opaque Wannap : World → Entity → Entity → Prop
-
-opaque Je1hogasangeum : World → Entity → Prop
 
 opaque Chenapgiganilsu : World → Entity → Entity → Nat
 
@@ -412,7 +410,7 @@ def A5_2.N3 : NormB (Entity × Entity) :=
     kind := .prohibition
     subject := fun w (x, e) => (Bugwagwonja w x)
     cond := fun w (x, e) => (∃ i : Entity, ((Jonsokgihan w e i) ∧ (Budamgeum w i)))
-    act := fun w (x, e) => ¬ (T10nyeonchogwa w e) }
+    act := fun w (x, e) => ¬ (Quantity.denotes w e (.bound .gt (.period { years := 10 }))) }
 
 def A5_3.N1 : NormB (Entity × Entity) :=
   { src := "L009271.A5_3.P1"
@@ -518,7 +516,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, d, e) => (Gihoekyesancheojanggwan w x)
     cond := fun w (x, d, e) => ((Budamgeumunyongbogoseo w d) ∧ (Bateum w e x d))
-    act := fun w (x, d, e) => (∃ g : Entity, ((Budamgeumunyongjonghapbogoseo w g) ∧ (Gicho w g d) ∧ (Jakseong w g) ∧ Sym.Actor w g x ∧ (∃ f : Entity, ((Gukhoe w f) ∧ (Jechul1 w f) ∧ Sym.Actor w f x ∧ Sym.Recipient w f f ∧ Sym.Object w f g ∧ (Sym.evaluative2 "매년 5월 31일까지" "L009271.A7.P2" w f e))))) }
+    act := fun w (x, d, e) => (∃ g : Entity, ((Budamgeumunyongjonghapbogoseo w g) ∧ (Gicho w g d) ∧ (Jakseong w g) ∧ Sym.Actor w g x ∧ (∃ f : Entity, ((Gukhoe w f) ∧ (Jechul1 w f) ∧ Sym.Actor w f x ∧ Sym.Recipient w f f ∧ Sym.Object w f g ∧ (Q (.bound .le (.dayOfYear 5 31)) w f e))))) }
 
 def A9.N1 : NormB (Entity) :=
   { src := "L009271.A9.P1"

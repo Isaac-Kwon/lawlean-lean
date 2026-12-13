@@ -54,6 +54,8 @@ opaque «협의사항/1» : World → Entity → Prop
 opaque «협의체설치/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «확보» : World → Entity → Entity → Prop
 
+opaque «□범죄» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «지능형해상교통정보서비스제공» : World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
@@ -468,8 +470,6 @@ def «위탁방법».delegated : Delegated Unit :=
 
 opaque «미수범» : World → Entity → Prop
 
-opaque «제29조제1항범죄» : World → Entity → Entity → Prop
-
 opaque «미수» : World → Entity → Entity → Prop
 
 --| 지능형 해상교통정보서비스의 제공 및 이용 활성화에 관한 법률 · L013662.A2.I2 · 정의 «해상교통정보»
@@ -494,7 +494,7 @@ def «지능형해상교통정보서비스설비» : World → Entity → Prop :
 
 --| 지능형 해상교통정보서비스의 제공 및 이용 활성화에 관한 법률 · L013662.A30 · 정의 «미수범처벌»
 def «미수범처벌» : World → Entity → Prop :=
-  fun w x => (∃ i : Entity, ((«제29조제1항범죄» w x i) ∧ («미수» w x i)))
+  fun w x => (∃ i : Entity, ((«□범죄» (.ref "L013662.A29.P1") w x i) ∧ («미수» w x i)))
 
 --| 지능형 해상교통정보서비스의 제공 및 이용 활성화에 관한 법률 · L013662.A1 · 규범 N1 (declaration)
 --| 목적 선언 조항으로 수범자 없이 목적 진술만 담는다. 하위 절 분해 힌트 중 '이용 활성화·과학화·고도화' 부분은 이 슬롯에서 독립 규범으로 두지 않았다.

@@ -12,6 +12,9 @@ opaque Beop : World → Entity → Prop
 opaque Bogo : World → Entity → Prop
 opaque Saeopjeongji1 : World → Entity → Prop
 
+opaque QGwataeryo : Quantity.Value → World → Entity → Prop
+opaque QWiban : Quantity.Value → World → Entity → Prop
+
 opaque So : World → Entity → Prop
 
 opaque Seukauteuhwaldongjiwon : World → Entity → Entity → Prop
@@ -108,10 +111,6 @@ opaque Gwataeryojingsu : World → Entity → Entity → Prop
 
 opaque Gwataeryo : World → Entity → Prop
 
-opaque Je10jowiban : World → Entity → Prop
-
-opaque Je1hanggwataeryo : World → Entity → Prop
-
 def Seukauteuhwaldong : World → Entity → Prop :=
   fun w x => ((Hwaldong w x) ∧ (Seukauteugyoyukbangbeopettareum w x))
 
@@ -197,14 +196,15 @@ def A11.N2 : NormB (Entity × Entity) :=
   { src := "L000848.A11.P2"
     kind := .power
     subject := fun w (x, f) => (Seongpyeongdeunggajokbujanggwan w x)
-    cond := fun w (x, f) => (Je1hanggwataeryo w f)
+    cond := fun w (x, f) => (QGwataeryo (.ref "L000848.A11.P1") w f)
     act := fun w (x, f) => (∃ e : Entity, ((Gwataeryojingsu w e f) ∧ Sym.Actor w e x ∧ Sym.Object w e f)) }
 
 def A11.P1 : SanctionB :=
   { src := "L000848.A11.P1", sort := "과태료", imposer := "성평등가족부장관", mandatory := true
-    subject := fun w x => (∀ x : Entity, (Je10jowiban w x))
+    subject := fun w x => (∀ x : Entity, (QWiban (.ref "L000848.A10") w x))
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A10.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 end Lawlean.Sym.L000848

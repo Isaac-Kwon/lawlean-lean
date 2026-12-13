@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000092
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
 opaque «개선조치요청» : World → Entity → Prop
 opaque «개인운송사업자» : World → Entity → Prop
@@ -89,11 +88,6 @@ opaque «전문기관수행/3» : World → Entity → Entity → Entity → Pro
 opaque «전문사항/1» : World → Entity → Prop
 opaque «점검/1» : World → Entity → Prop
 opaque «정비/1» : World → Entity → Prop
-opaque «제14조제16조계획» : World → Entity → Prop
-opaque «제1항에따름» : World → Entity → Prop
-opaque «제1항조치시행하려는경우» : World → Entity → Prop
-opaque «제1호사유/1» : World → Entity → Prop
-opaque «제1호해당» : World → Entity → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조정/1» : World → Entity → Prop
 opaque «조정요청» : World → Entity → Prop
@@ -125,6 +119,14 @@ opaque «협조요청/1» : World → Entity → Prop
 opaque «협조요청/3» : World → Entity → Entity → Entity → Prop
 opaque «화주기업» : World → Entity → Prop
 opaque «확보/1» : World → Entity → Prop
+
+opaque «□□계획» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□사유/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□에따름» : Quantity.Value → World → Entity → Prop
+opaque «□조치시행하려는경우» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□후단통보받음» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -413,8 +415,6 @@ opaque «변경요구» : World → Entity → Entity → Prop
 opaque «분과위원회심의» : World → Entity → Entity → Prop
 
 opaque «관계중앙행정기관협의» : World → Entity → Entity → Prop
-
-opaque «제2항후단통보받음» : World → Entity → Entity → Prop
 
 opaque «국토부장관» : World → Entity → Prop
 
@@ -993,8 +993,6 @@ opaque «중대과실절차위반» : World → Entity → Entity → Prop
 opaque «정당사유거부» : World → Entity → Entity → Prop
 
 opaque «지정업무» : World → Entity → Prop
-
-opaque «제1호사유» : World → Entity → Entity → Prop
 
 opaque «지정서교부» : World → Entity → Entity → Prop
 
@@ -2341,7 +2339,7 @@ def A15.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토부장관 (x 는 국토교통부장관), 해수부장관 (x 는 해양수산부장관)
     subject := fun w (x, c, b) => ((«국토부장관» w x) ∨ («해수부장관» w x))
     --| 조건: 제2항후단통보받음 (x 가 계획 c 를 제2항 후단에 따라 통보받았다), 지역물류기본계획 (c 는 지역물류기본계획)
-    cond := fun w (x, c, b) => (∃ e : Entity, ((«제2항후단통보받음» w x e) ∧ Sym.«대상» w e c ∧ («지역물류기본계획» w c)))
+    cond := fun w (x, c, b) => (∃ e : Entity, ((«□후단통보받음» (.ref "L000092.A15.P2") w x e) ∧ Sym.«대상» w e c ∧ («지역물류기본계획» w c)))
     --| 행위: 분과위원회심의 (분과위원회 b 가 계획 c 를 심의한다), 변경요구 (x 가 계획 c 의 변경을 요구할 수 있다)
     act := fun w (x, c, b) => (∃ b : Entity, ((«분과위원회심의» w b c) ∧ («변경요구» w x c))) }
 
@@ -2503,7 +2501,7 @@ def A18.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 y 이다), 연임가능 (x 는 연임할 수 있다)
-    act := fun w x => ((∃ auto13 : Entity, ((«2년» w auto13) ∧ («임기» w x auto13))) ∧ («연임가능» w x)) }
+    act := fun w x => ((∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { years := 2 })) ∧ («임기» w x auto13))) ∧ («연임가능» w x)) }
 
 --| 물류정책기본법 · L000092.A19.P1 · 규범 N1 (permission)
 --| 각 호의 분과위원회: 물류정책분과위원회, 물류시설분과위원회, 국제물류분과위원회
@@ -3004,7 +3002,7 @@ def A31.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y, i) => («국토교통부장관» w x)
     --| 조건: 국가물류통합정보센터운영자 (x 는 국가물류통합정보센터운영자), 제1호사유 (x 가 y 의 지정에 대해 제1호 사유(거짓·부정한 방법으로 지정받음)에 해당함), 지정기준미달 (y 가 지정기준에 미달하게 됨), 영리목적사용 (y 가 물류정보 i 를 영리 목적으로 사용함)
-    cond := fun w (x, y, i) => ((«국가물류통합정보센터운영자» w y) ∧ ((«제1호사유/1» w y) ∨ (OT.evaluative "제30조의2제4항에 따른 지정기준에 미달하게 된 경우" "L000092.A31.I2" w y) ∨ (Sym.evaluative2 "영리를 목적으로 사용한 경우" "L000092.A31.I3" w y i)))
+    cond := fun w (x, y, i) => ((«국가물류통합정보센터운영자» w y) ∧ ((«□사유» (.ref "L000092.A31.I1") w y) ∨ (OT.evaluative "제30조의2제4항에 따른 지정기준에 미달하게 된 경우" "L000092.A31.I2" w y) ∨ (Sym.evaluative2 "영리를 목적으로 사용한 경우" "L000092.A31.I3" w y i)))
     --| 행위: 지정취소 (x 는 우수물류활동기업 지정의 취소 사유를 갖는 사건(취소 처분))
     act := fun w (x, y, i) => (∃ e : Entity, ((«지정취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 대체 이행: -
@@ -3103,7 +3101,7 @@ def A34.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국가물류통합정보센터운영자 (x 는 국가물류통합정보센터운영자), 단위물류정보망전담기관 (x 는 단위물류정보망 전담기관)
     subject := fun w (x, y, k, e) => ((«국가물류통합정보센터운영자» w x) ∨ («단위물류정보망전담기관» w x))
     --| 조건: 공개려함 (x 가 제1항에 따라 대상 y 를 공개하려 한다)
-    cond := fun w (x, y, k, e) => ((«공개려함» w x k) ∧ («제1항에따름» w k))
+    cond := fun w (x, y, k, e) => ((«공개려함» w x k) ∧ («□에따름» (.ref "L000092.A34.P1") w k))
     --| 행위: 동의받음 (사건 e 에서 x 가 이해관계인 y 의 동의를 받는다), 이해관계인 (x 는 해당 화주기업 또는 물류기업 등 이해관계인)
     act := fun w (x, y, k, e) => (∃ e : Entity, ((«동의받음» w e x y) ∧ («이해관계인» w y))) }
 
@@ -3345,7 +3343,7 @@ def A39.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 지정취소 (x 는 우수물류활동기업 지정의 취소 사유를 갖는 사건(취소 처분))
     act := fun w (x, i, e) => (∃ e : Entity, ((«지정취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: -
-    exempt := fun w (x, i, e) => (∃ k : Entity, (¬ («제1호해당» w i k) ∧ False))
+    exempt := fun w (x, i, e) => (∃ k : Entity, (¬ («□해당» (.ref "L000092.A39.P1.I1") w i k) ∧ False))
     --| 대체 이행: -
     alt := fun w (x, i, e) => False }
 
@@ -3472,7 +3470,7 @@ def A40_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관), 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, y, e) => ((«국토교통부장관» w x) ∧ («해양수산부장관» w x))
     --| 조건: 심사대행기관 (심사대행기관으로 지정된 자), 지정 (사건 e 에서 기관 x 가 기업 y 를 우수물류활동기업으로 지정함), 제1호사유 (x 가 y 의 지정에 대해 제1호 사유(거짓·부정한 방법으로 지정받음)에 해당함), 중대과실절차위반 (x 가 고의 또는 중대한 과실로 지정 기준 및 절차를 위반함), 정당사유거부 (x 가 정당한 사유 없이 지정업무 y 를 거부함)
-    cond := fun w (x, y, e) => (∃ z : Entity, ((«심사대행기관» w z) ∧ («지정/1» w z) ∧ ((«제1호사유» w x z) ∨ («중대과실절차위반» w z y) ∨ («정당사유거부» w z y))))
+    cond := fun w (x, y, e) => (∃ z : Entity, ((«심사대행기관» w z) ∧ («지정/1» w z) ∧ ((«□사유/1.2» (.ref "L000092.A40_2.I1") w x z) ∨ («중대과실절차위반» w z y) ∨ («정당사유거부» w z y))))
     --| 행위: 지정취소 (x 는 우수물류활동기업 지정의 취소 사유를 갖는 사건(취소 처분)), 공동 (x 와 y 가 공동으로 행위함)
     act := fun w (x, y, e) => (∃ e : Entity, ((«지정취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («공동» w e x)))
     --| 면제: -
@@ -3572,7 +3570,7 @@ def A43.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국제물류주선업자 (x 는 국제물류주선업자)
     subject := fun w (x, i, e) => («국제물류주선업자» w x)
     --| 조건: 등록 (사건 e 에서 x 가 y 에게 등록한다 (등록 대상 i)), 3년경과 (3년이 경과할 때마다)
-    cond := fun w (x, i, e) => ((«등록/2» w i x) ∧ (Sym.timely "3년이 경과할 때마다" "L000092.A43.P4" w i e))
+    cond := fun w (x, i, e) => ((«등록/2» w i x) ∧ (Quantity.span .ge ({ years := 3 }) w i e))
     --| 행위: 신고 (사건 e 에서 x 가 등록기준 사항을 신고한다)
     act := fun w (x, i, e) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -4016,7 +4014,7 @@ def A60.N3 : NormB (Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시·도지사)
     subject := fun w (x, e) => («시도지사» w x)
     --| 조건: -
-    cond := fun w (x, e) => («제1항조치시행하려는경우» w x)
+    cond := fun w (x, e) => («□조치시행하려는경우» (.ref "L000092.A60.P1") w x)
     --| 행위: 협의 (해양수산부장관·산업통상부장관과의 협의가 이루어짐), 국토교통부장관 (x 는 국토교통부장관), 해양수산부장관 (x 는 해양수산부장관), 중복방지 (중복을 방지하기 위하여)
     act := fun w (x, e) => (∃ e : Entity, ((«협의» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto23 : Entity, ((«국토교통부장관» w auto23) ∧ Sym.«상대방» w e auto23)) ∧ (∃ auto24 : Entity, ((«해양수산부장관» w auto24) ∧ Sym.«상대방» w e auto24)) ∧ (∃ auto25 : Entity, ((OT.evaluative "중복을 방지하기 위하여" "L000092.A54.P2" w auto25) ∧ Sym.«대상» w e auto25)))) }
 
@@ -4028,9 +4026,9 @@ def A60.N4 : NormB (Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시·도지사)
     subject := fun w (x, e) => («시도지사» w x)
     --| 조건: -
-    cond := fun w (x, e) => («제1항조치시행하려는경우» w x)
+    cond := fun w (x, e) => («□조치시행하려는경우» (.ref "L000092.A60.P1") w x)
     --| 행위: 반영 (사건 e 는 내용 x 를 계획에 반영)
-    act := fun w (x, e) => (∃ e : Entity, ((«반영/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto26 : Entity, ((«제14조제16조계획» w auto26) ∧ Sym.«내용» w e auto26)))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«반영/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto26 : Entity, ((«□□계획» (.ref "L000092.A14") (.ref "L000092.A16") w auto26) ∧ Sym.«내용» w e auto26)))) }
 
 --| 물류정책기본법 · L000092.A61.P1 · 규범 N1 (obligation)
 --| 주체 술어는 기관 지정 간략화

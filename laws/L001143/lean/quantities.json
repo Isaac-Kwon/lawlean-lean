@@ -1,0 +1,328 @@
+{
+ "counts": {
+  "ceilings_differ": 3,
+  "ceilings_no_model_cap": 4,
+  "index": 2,
+  "typed": 6,
+  "typed_generic": 6
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 100000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 7
+      }
+     }
+    ]
+   ],
+   "id": "A5.P1",
+   "model_won": [
+    1
+   ],
+   "rule_won": [
+    100000000
+   ],
+   "src": "L001143.A5.P1",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 10
+      }
+     }
+    ]
+   ],
+   "id": "A5.P2",
+   "model_won": [
+    1
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L001143.A5.P2",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A5.P3",
+   "model_won": [
+    1
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L001143.A5.P3",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "ge",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A8.N1",
+   "model_won": [],
+   "rule_won": [],
+   "src": "L001143.A8",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "ge",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A8.N2",
+   "model_won": [],
+   "rule_won": [],
+   "src": "L001143.A8",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A9.P1",
+   "model_won": [],
+   "rule_won": [],
+   "src": "L001143.A9.P1",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A9.P2",
+   "model_won": [],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L001143.A9.P2",
+   "status": "no_model_cap"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3조내지제9조위반",
+   "owner": "def:환경법위반행위",
+   "src": "L001143.A2.I8",
+   "status": "typed",
+   "stem": "□내지□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001143.A3"
+    },
+    {
+     "t": "ref",
+     "uid": "L001143.A9"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A6.N1",
+   "src": "L001143.A6",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수10",
+   "owner": "A6.N1",
+   "src": "L001143.A6",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "최근3년평균",
+   "owner": "A12.N2",
+   "src": "L001143.A12.P2",
+   "status": "typed",
+   "stem": "최근□평균",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3조1항죄",
+   "owner": "A5.P1",
+   "src": "L001143.A5.P1",
+   "status": "typed",
+   "stem": "□죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001143.A3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3조2항죄",
+   "owner": "A5.P2",
+   "src": "L001143.A5.P2",
+   "status": "typed",
+   "stem": "□죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001143.A3.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3조3항죄",
+   "owner": "A5.P3",
+   "src": "L001143.A5.P3",
+   "status": "typed",
+   "stem": "□죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001143.A3.P3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "폐기물관리법63조죄",
+   "owner": "A7.P1",
+   "src": "L001143.A7",
+   "status": "typed",
+   "stem": "□죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001771.A63"
+    }
+   ]
+  }
+ ]
+}

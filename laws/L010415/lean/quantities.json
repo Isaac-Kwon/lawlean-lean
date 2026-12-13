@@ -1,0 +1,91 @@
+{
+ "counts": {
+  "typed": 5,
+  "typed_denotes": 3,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제11조제1항지정",
+   "owner": "def:스포츠산업진흥시설",
+   "src": "L010415.A2.I3",
+   "status": "typed",
+   "stem": "□지정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010415.A11.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항지원",
+   "owner": "A15.N2",
+   "src": "L010415.A15.P2",
+   "status": "typed",
+   "stem": "□지원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010415.A15.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항",
+   "owner": "A18_2.N2",
+   "src": "L010415.A18_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010415.A18_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항",
+   "owner": "A18_2.N3",
+   "src": "L010415.A18_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010415.A18_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항",
+   "owner": "A18_2.N4",
+   "src": "L010415.A18_2.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010415.A18_2.P1"
+    }
+   ]
+  }
+ ]
+}

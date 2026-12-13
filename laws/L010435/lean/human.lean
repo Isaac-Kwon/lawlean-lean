@@ -13,8 +13,6 @@ opaque «공유재산» : World → Entity → Prop
 opaque «관계기관의견청취/1» : World → Entity → Prop
 opaque «관리사항/1» : World → Entity → Prop
 opaque «관리조건협의/1» : World → Entity → Prop
-opaque «기간15년이내» : World → Entity → Prop
-opaque «기간30년이내» : World → Entity → Prop
 opaque «기록관장/1» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «누설/1» : World → Entity → Prop
@@ -49,7 +47,6 @@ opaque «이관받음» : World → Entity → Entity → Prop
 opaque «이관완료/1» : World → Entity → Prop
 opaque «이동재분류금지요구/1» : World → Entity → Prop
 opaque «인력지원/1» : World → Entity → Prop
-opaque «임기5년/1» : World → Entity → Prop
 opaque «임기종료» : World → Entity → Prop
 opaque «자료제출요구대상» : World → Entity → Prop
 opaque «자문경호기관장» : World → Entity → Prop
@@ -67,6 +64,19 @@ opaque «지체없이/1» : World → Entity → Prop
 opaque «통보/3» : World → Entity → Entity → Entity → Prop
 opaque «통보받음» : World → Entity → Entity → Prop
 opaque «홈페이지공고/1» : World → Entity → Prop
+
+opaque «□각호열람등» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□폐기» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «생산연도종료후□» : Quantity.Value → World → Entity → Prop
+opaque «이관된날부터□경과» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «임기종료□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임기종료후□» : Quantity.Value → World → Entity → Prop
+opaque «재분류후□» : Quantity.Value → World → Entity → Prop
+
+opaque «공공기관정보공개법제9조제1항각호해당» : World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -183,15 +193,11 @@ def «연장방법».delegated : Delegated Unit :=
 
 opaque «이관시기지정» : World → Entity → Entity → Entity → Prop
 
-opaque «임기종료후10년이내» : World → Entity → Prop
-
 opaque «협의» : World → Entity → Entity → Entity → Prop
 
 opaque «강구» : World → Entity → Entity → Prop
 
 opaque «확인목록정리» : World → Entity → Prop
-
-opaque «임기종료1년전» : World → Entity → Entity → Prop
 
 opaque «지원» : World → Entity → Entity → Entity → Prop
 
@@ -252,8 +258,6 @@ opaque «폐기절차사항» : World → Entity → Prop
 def «폐기절차사항».delegated : Delegated Unit :=
   { src := "L010435.A13.P4", instrument := "대통령령", what := "대통령기록물의 폐기 절차 등에 관하여 필요한 사항" }
 
-opaque «제1항폐기» : World → Entity → Entity → Prop
-
 opaque «손상» : World → Entity → Entity → Prop
 
 opaque «은닉» : World → Entity → Entity → Prop
@@ -286,15 +290,9 @@ opaque «분류» : World → Entity → Entity → Prop
 
 opaque «관할기록관» : World → Entity → Entity → Prop
 
-opaque «이관된날부터5년경과» : World → Entity → Prop
-
-opaque «생산연도종료후30년» : World → Entity → Prop
-
 opaque «국가안전보장중대지장» : World → Entity → Prop
 
 opaque «의견청취» : World → Entity → Entity → Prop
-
-opaque «재분류후30년이내» : World → Entity → Prop
 
 opaque «법령» : World → Entity → Prop
 
@@ -374,8 +372,6 @@ opaque «대통령기록물생산기관장» : World → Entity → Prop
 
 opaque «열람등» : World → Entity → Entity → Prop
 
-opaque «제18조제1항각호열람등» : World → Entity → Entity → Prop
-
 opaque «대통령령정경우» : World → Entity → Prop
 def «대통령령정경우».delegated : Delegated Unit :=
   { src := "L010435.A18_3", instrument := "대통령령", what := "대통령기록관의 장이 기록물생산기관장에게 열람 등을 하게 할 수 있는 경우" }
@@ -383,8 +379,6 @@ def «대통령령정경우».delegated : Delegated Unit :=
 opaque «누설» : World → Entity → Entity → Prop
 
 opaque «포함» : World → Entity → Entity → Prop
-
-opaque «공공기관정보공개법제9조제1항각호해당» : World → Entity → Prop
 
 opaque «비공개결정» : World → Entity → Prop
 
@@ -476,8 +470,6 @@ opaque «소속직원» : World → Entity → Entity → Prop
 
 opaque «장» : World → Entity → Prop
 
-opaque «임기5년» : World → Entity → Entity → Prop
-
 opaque «운영주요사항결정» : World → Entity → Prop
 
 opaque «전문위원회심의거침» : World → Entity → Prop
@@ -509,8 +501,6 @@ opaque «업무수행필요» : World → Entity → Entity → Prop
 opaque «경비일부지원» : World → Entity → Entity → Prop
 
 opaque «기술행정지원» : World → Entity → Entity → Prop
-
-opaque «제22조업무» : World → Entity → Entity → Prop
 
 opaque «장후보추천가능» : World → Entity → Entity → Prop
 
@@ -919,7 +909,7 @@ def A11.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 연장요청 (사건 e 에서 z 가 기록 i 의 이관시기 연장을 요청한다), 협의 (사건 e 에서 x 와 z 가 협의한다)
     cond := fun w (x, i, t, z) => (∃ e0 e2 : Entity, ((«연장요청» w e0 z i) ∧ («협의» w e2 x z)))
     --| 행위: 이관시기지정 (사건 e 에서 기록 i 의 이관시기 t 를 정한다), 임기종료후10년이내 (시점 t 는 임기 종료 후 10년 범위 안)
-    act := fun w (x, i, t, z) => (∃ e : Entity, ((«이관시기지정» w e i t) ∧ Sym.«행위자» w e x ∧ («임기종료후10년이내» w t))) }
+    act := fun w (x, i, t, z) => (∃ e : Entity, ((«이관시기지정» w e i t) ∧ Sym.«행위자» w e x ∧ («임기종료후□» (.bound .le (.period { years := 10 })) w t))) }
 
 --| 대통령기록물 관리에 관한 법률 · L010435.A11.P4 · 규범 N6 (obligation)
 def A11.N6 : NormB (Entity × Entity × Entity × Entity) :=
@@ -928,7 +918,7 @@ def A11.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c, t, y) => («대통령기록물생산기관기록관장» w x)
     --| 조건: 임기종료1년전 (시점 t 는 대통령 y 임기 종료 1년 전)
-    cond := fun w (x, c, t, y) => («임기종료1년전» w t y)
+    cond := fun w (x, c, t, y) => («임기종료□전» (.period { years := 1 }) w t y)
     --| 행위: 강구 (사건 e 에서 조치 c 를 강구한다), 확인목록정리 (조치 c 는 확인ㆍ목록작성 및 정리 등 이관 조치), 이관필요사항 (사항 c 는 대통령기록물 이관에 필요한 사항)
     act := fun w (x, c, t, y) => (∃ e : Entity, ((«강구» w e c) ∧ Sym.«행위자» w e x ∧ («확인목록정리» w c) ∧ («이관필요사항» w c))) }
 
@@ -1007,7 +997,7 @@ def A13.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 대통령기록물생산기관장 (x 는 대통령기록물생산기관의 장)
     subject := fun w (x, i, e, y) => («대통령기록물생산기관장» w x)
     --| 조건: 대통령기록물 (x 는 대통령기록물 (정의어)), 제1항폐기 (x 가 제1항에 따라 y 를 폐기하려는 경우)
-    cond := fun w (x, i, e, y) => ((«대통령기록물» w i) ∧ («제1항폐기» w x i))
+    cond := fun w (x, i, e, y) => ((«대통령기록물» w i) ∧ («□폐기» (.ref "L010435.A13.P1") w x i))
     --| 행위: 보내기 (사건 e 에서 개체 y 를 상대에게 보낸다), 대통령기록관장 (x 는 대통령기록관의 장)
     act := fun w (x, i, e, y) => (∃ e : Entity, ((«보내기» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («대통령기록관장» w y) ∧ Sym.«내용» w e i)) }
 
@@ -1018,7 +1008,7 @@ def A13.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 대통령기록관장 (x 는 대통령기록관의 장)
     subject := fun w (x, i, e, c, y) => («대통령기록관장» w x)
     --| 조건: 대통령기록물 (x 는 대통령기록물 (정의어)), 제1항폐기 (x 가 제1항에 따라 y 를 폐기하려는 경우)
-    cond := fun w (x, i, e, c, y) => ((«대통령기록물» w i) ∧ («제1항폐기» w x i))
+    cond := fun w (x, i, e, c, y) => ((«대통령기록물» w i) ∧ («□폐기» (.ref "L010435.A13.P1") w x i))
     --| 행위: 통보 (사건 e 에서 개체 y 를 상대에게 통보한다), 대통령기록물생산기관장 (x 는 대통령기록물생산기관의 장), 심의 (사건 c 에서 개체 y 에 대해 전문위원회의 심의를 거친다), 전문위원회 (x 는 전문위원회)
     act := fun w (x, i, e, c, y) => (∃ e c : Entity, ((«통보» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («대통령기록물생산기관장» w y) ∧ Sym.«내용» w e c ∧ («심의» w c i) ∧ («전문위원회» w c))) }
 
@@ -1112,7 +1102,7 @@ def A16.N3 : NormB (Entity × Entity) :=
     --| 주체: 기록관장 (x 는 기관 y 의 기록관의 장)
     subject := fun w (x, y) => («기록관장/1» w x)
     --| 조건: 비공개분류 (x 기록물이 비공개로 분류되어 있음), 이관된날부터5년경과 (x 기록물이 이관된 날부터 5년이 경과함)
-    cond := fun w (x, y) => ((«비공개분류» w y) ∧ («이관된날부터5년경과» w y))
+    cond := fun w (x, y) => ((«비공개분류» w y) ∧ («이관된날부터□경과» (.period { years := 5 }) w y))
     --| 행위: 재분류 (사건 e 는 기록물 i 에 대한 재분류 실시)
     act := fun w (x, y) => («재분류» w x y) }
 
@@ -1127,7 +1117,7 @@ def A16.N4 : NormB (Entity × Entity × Entity) :=
     --| 행위: 전문위원회심의 (e 는 사건 c 에 대한 전문위원회의 심의), 재분류 (사건 e 는 기록물 i 에 대한 재분류 실시)
     act := fun w (x, y, w') => ((«전문위원회심의» w w' y) ∧ («재분류» w x y))
     --| 면제: 생산연도종료후30년 (x 기록물의 생산연도 종료 후 30년이 경과함), 재분류후30년이내 (x 기록물이 재분류 후 30년 이내임)
-    exempt := fun w (x, y, w') => ((«생산연도종료후30년» w y) ∧ («재분류후30년이내» w y)) }
+    exempt := fun w (x, y, w') => ((«생산연도종료후□» (.period { years := 30 }) w y) ∧ («재분류후□» (.bound .le (.period { years := 30 })) w y)) }
 
 --| 대통령기록물 관리에 관한 법률 · L010435.A16.P4 · 규범 N5 (constitutive)
 def A16.N5 : NormB (Entity × Entity) :=
@@ -1136,7 +1126,7 @@ def A16.N5 : NormB (Entity × Entity) :=
     --| 주체: 대통령기록물 (x 는 대통령기록물 (정의어))
     subject := fun w (x, y) => («대통령기록물» w x)
     --| 조건: 비공개분류 (x 기록물이 비공개로 분류되어 있음), 생산연도종료후30년 (x 기록물의 생산연도 종료 후 30년이 경과함), 대통령기록물 (x 는 대통령기록물 (정의어))
-    cond := fun w (x, y) => ((«비공개분류» w x) ∧ («생산연도종료후30년» w x) ∧ («대통령기록물» w y))
+    cond := fun w (x, y) => ((«비공개분류» w x) ∧ («생산연도종료후□» (.period { years := 30 }) w x) ∧ («대통령기록물» w y))
     --| 행위: 공개 (x 가 기록물 y 를 공개하는 상태)
     act := fun w (x, y) => («공개» w x y) }
 
@@ -1196,9 +1186,9 @@ def A17.N4 : NormB (Entity × Entity) :=
     --| 조건: 대통령지정기록물 (x 는 보호기간을 정할 수 있는 대통령기록물)
     cond := fun w (x, i) => («대통령지정기록물» w i)
     --| 행위: 보호기간 (c 는 기록물 x 에 대해 정한 보호기간)
-    act := fun w (x, i) => (∃ c : Entity, ((«보호기간» w c i) ∧ («기간15년이내» w c)))
+    act := fun w (x, i) => (∃ c : Entity, ((«보호기간» w c i) ∧ («기간□» (.bound .le (.period { years := 15 })) w c)))
     --| 면제: 사생활기록 (x 는 개인의 사생활에 관한 기록물), 보호기간 (c 는 기록물 x 에 대해 정한 보호기간)
-    exempt := fun w (x, i) => ((«사생활기록» w i) ∧ (∃ c : Entity, ((«보호기간» w c i) ∧ («기간30년이내» w c)))) }
+    exempt := fun w (x, i) => ((«사생활기록» w i) ∧ (∃ c : Entity, ((«보호기간» w c i) ∧ («기간□» (.bound .le (.period { years := 30 })) w c)))) }
 
 --| 대통령기록물 관리에 관한 법률 · L010435.A17.P4 · 규범 N5 (declaration)
 --| 최소한의 범위 내 허용; 허용 사유는 N5 조건 목록 참조
@@ -1270,7 +1260,7 @@ def A18_3.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 대통령기록물 (x 는 대통령기록물 (정의어)), 대통령지정기록물 (x 는 보호기간을 정할 수 있는 대통령기록물), 대통령기록물생산기관장 (x 는 대통령기록물생산기관의 장), 대통령령정경우
     cond := fun w (x, y, i, e) => ((«대통령기록물» w i) ∧ ¬ («대통령지정기록물» w i) ∧ («대통령기록물생산기관장» w y) ∧ («대통령령정경우» w x))
     --| 행위: 제18조제1항각호열람등 (사건 e 가 제18조제1항 각 호의 열람 등에 해당하고 대상 기록물 i 에 관한 것이다)
-    act := fun w (x, y, i, e) => (∃ e : Entity, ((«제18조제1항각호열람등» w e i) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e i)) }
+    act := fun w (x, y, i, e) => (∃ e : Entity, ((«□각호열람등» (.ref "L010435.A18.P1") w e i) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e i)) }
 
 --| 대통령기록물 관리에 관한 법률 · L010435.A19.P1 · 규범 N1 (prohibition)
 --| 누설은 제3자에게 알리는 행위로 해석; 상대방 y 는 제한 없음
@@ -1538,7 +1528,7 @@ def A23.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기5년 (x 의 임기가 5년이다)
-    act := fun w x => («임기5년/1» w x) }
+    act := fun w x => («임기□» (.period { years := 5 }) w x) }
 
 --| 대통령기록물 관리에 관한 법률 · L010435.A24.P1 · 규범 N1 (obligation)
 --| 전문위원회 심의 구체 절차는 위임(L010435.A5)에서 정해짐
@@ -1620,7 +1610,7 @@ def A25.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 개별대통령기록관 (c 는 특정 대통령의 기록물 관리등을 위하여 설치된 개별대통령기록관), 대통령기록물 (x 는 대통령기록물 (정의어))
     cond := fun w (x, y, z) => ((«개별대통령기록관» w y) ∧ («대통령기록물» w z))
     --| 행위: 제22조업무 (x 가 대통령기록물 c 에 대해 제22조 제2호~제6호·제8호·제9호 업무를 수행한다)
-    act := fun w (x, y, z) => («제22조업무» w x z) }
+    act := fun w (x, y, z) => («□업무» (.ref "L010435.A22") w x z) }
 
 --| 대통령기록물 관리에 관한 법률 · L010435.A25.P6 · 규범 N6 (permission)
 def A25.N6 : NormB (Entity × Entity × Entity) :=

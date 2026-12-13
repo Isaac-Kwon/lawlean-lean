@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000886
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «게시/1» : World → Entity → Prop
 opaque «겸직/1» : World → Entity → Prop
 opaque «고등학교이하각급학교장» : World → Entity → Prop
@@ -72,6 +71,10 @@ opaque «학교의장» : World → Entity → Prop
 opaque «합의사항/1» : World → Entity → Prop
 opaque «행정재정지원/1» : World → Entity → Prop
 opaque «협약체결/1» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «지방교육자치35조배제» : World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -733,8 +736,6 @@ opaque «수행» : World → Entity → Entity → Prop
 
 opaque «고등학교교원사무» : World → Entity → Prop
 
-opaque «지방교육자치35조배제» : World → Entity → Prop
-
 opaque «위임» : World → Entity → Prop
 
 opaque «교육부장관권한» : World → Entity → Prop
@@ -968,7 +969,7 @@ def A8.N2 : NormB (Entity) :=
     --| 주체: 심사위원회위원 (x 는 심사위원회의 위원 (L000886.A7.P1 정의어))
     subject := fun w x => («심사위원회위원» w x)
     --| 조건: 임기 (위원 x 의 임기가 기간 y 임)
-    cond := fun w x => (∃ auto6 : Entity, ((«3년» w auto6) ∧ («임기» w x auto6)))
+    cond := fun w x => (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 3 })) ∧ («임기» w x auto6)))
     --| 행위: 연임 (사건 e 로 위원이 1차에 한하여 연임됨)
     act := fun w x => (∃ e : Entity, ((«연임» w e) ∧ Sym.«대상» w e x)) }
 
@@ -1439,7 +1440,7 @@ def A24.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k, c, e) => ((«교육활동침해행위예방교육» w k) ∧ («예방교육대상자» w c))
     --| 행위: 실시 (e 는 x 가 예방교육을 실시하는 사건), 매년1회이상 (매년 1회 이상)
-    act := fun w (x, k, c, e) => (∃ e : Entity, ((«실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e k ∧ Sym.«상대방» w e c ∧ (Sym.evaluative2 "매년 1회 이상" "L000886.A24.P1" w e x))) }
+    act := fun w (x, k, c, e) => (∃ e : Entity, ((«실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e k ∧ Sym.«상대방» w e c ∧ («□» (.bound .ge (.freq 1 { years := 1 })) w e x))) }
 
 --| 교원의 지위 향상 및 교육활동 보호를 위한 특별법 · L000886.A24.P2 · 규범 N2 (permission)
 def A24.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1519,7 +1520,7 @@ def A26.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 요청받음 (a 는 교육장이 조치 요청을 받은 사건), 조치요청 (e 는 조치 c 를 요청하는 사건)
     cond := fun w (x, a, c) => (∃ a : Entity, ((«요청받음» w a x) ∧ («조치요청» w a c)))
     --| 행위: 조치 (e 는 교육장이 해당 조치를 하는 사건), 14일이내 (a 에서 e 까지 14일 이내)
-    act := fun w (x, a, c) => (∃ e : Entity, ((«조치» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Sym.timely "14일 이내" "L000886.A26.P4" w a e))) }
+    act := fun w (x, a, c) => (∃ e : Entity, ((«조치» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 14 }) w a e))) }
 
 --| 교원의 지위 향상 및 교육활동 보호를 위한 특별법 · L000886.A27.P1 · 규범 N1 (prohibition)
 def A27.N1 : NormB (Entity × Entity × Entity) :=

@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009671
 open Lawlean Lawlean.Sym
 
-opaque «15일이내» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «고도지정/1» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
@@ -61,7 +59,6 @@ opaque «적용» : World → Entity → Entity → Prop
 opaque «전문위원/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
 opaque «제10조» : World → Entity → Prop
-opaque «제1항또는제2항에따른» : World → Entity → Prop
 opaque «제거/3» : World → Entity → Entity → Entity → Prop
 opaque «조례» : World → Entity → Prop
 opaque «조사» : World → Entity → Prop
@@ -93,6 +90,10 @@ opaque «허가받은자» : World → Entity → Prop
 opaque «허가받음/3» : World → Entity → Entity → Entity → Prop
 opaque «허가처리지연사유통지» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□또는□에따른» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «집행면제일이후□미경과» : Quantity.Value → World → Entity → Prop
 
 opaque «보존육성» : World → Entity → Entity → Prop
 
@@ -467,8 +468,6 @@ opaque «허가사항위반» : World → Entity → Entity → Prop
 opaque «허가사항이행불능» : World → Entity → Prop
 
 opaque «부정허가» : World → Entity → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Prop
 
 opaque «이행» : World → Entity → Entity → Prop
 
@@ -1051,7 +1050,7 @@ def A5_3.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 파산선고받음 (x 는 파산선고를 받은 사람), 복권됨 (x 는 복권된 사람 (형법상 복권, 외부 정의 후보)), 금고이상형선고받음 (x 는 금고 이상의 형의 선고를 받은 사람), 형집행종료 (x 에 대한 형의 집행이 종료되었거나 면제된 사건 e (집행 종료로 보는 경우 포함)), 집행면제일이후2년미경과 (x 에 대해 형집행 종료 또는 면제일부터 2년이 지나지 않음), 집행유예선고받음 (x 는 금고 이상의 형의 집행유예를 선고받은 사람), 유예기간중 (x 는 집행유예의 유예기간 중에 있는 사람), 자격정지 (x 는 법원의 판결 또는 법률에 의하여 자격이 정지된 사람)
-    cond := fun w x => (((«파산선고받음» w x) ∧ ¬ («복권됨» w x)) ∨ ((«금고이상형선고받음» w x) ∧ (∃ e : Entity, ((«형집행종료» w e x) ∧ (OT.evaluative "집행이 종료되거나 면제된 날부터 2년이 지나지 아니한" "L009671.A5_3.I3" w x)))) ∨ ((«집행유예선고받음» w x) ∧ («유예기간중» w x)) ∨ («자격정지» w x))
+    cond := fun w x => (((«파산선고받음» w x) ∧ ¬ («복권됨» w x)) ∨ ((«금고이상형선고받음» w x) ∧ (∃ e : Entity, ((«형집행종료» w e x) ∧ («집행면제일이후□미경과» (.period { years := 2 }) w x)))) ∨ ((«집행유예선고받음» w x) ∧ («유예기간중» w x)) ∨ («자격정지» w x))
     --| 행위: 위원 (x 는 중앙심의위원회 c 의 위원)
     act := fun w x => («위원/1» w x) }
 
@@ -1087,7 +1086,7 @@ def A6.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가유산청장 (x 는 국가유산청장)
     subject := fun w (x, y, z) => («국가유산청장» w x)
     --| 조건: 필요 (불확정 개념: 필요하다고 볼 상황)
-    cond := fun w (x, y, z) => (∃ e : Entity, ((«조사» w e) ∧ («제1항또는제2항에따른» w e) ∧ (Sym.evaluative2 "필요하면" "L009671.A23.P1" w x e)))
+    cond := fun w (x, y, z) => (∃ e : Entity, ((«조사» w e) ∧ («□또는□에따른» (.ref "L009671.A6.P1") (.ref "L009671.A6.P2") w e) ∧ (Sym.evaluative2 "필요하면" "L009671.A23.P1" w x e)))
     --| 행위: 조사실시요구 (국가유산청장 x 가 기관 y 에게 지역 z 의 조사 실시를 하도록 한다), 결과요청 (국가유산청장 x 가 기관 y 에게 조사 결과 z 를 요청한다)
     act := fun w (x, y, z) => ((«조사실시요구» w x y z) ∧ («결과요청» w x y z)) }
 
@@ -1471,7 +1470,7 @@ def A11.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 허가신청 (x 는 제11조제1항 또는 제3항에 따른 허가신청), 수령 (x 가 y 를 송부 받는다)
     cond := fun w (x, a, e) => ((«허가신청» w a) ∧ («수령» w x a))
     --| 행위: 허가통지 (사건 e 는 허가 여부 또는 허가처리 지연 사유의 통지)
-    act := fun w (x, a, e) => (∃ e2 : Entity, ((«허가통지» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 a ∧ (∃ auto6 : Entity, ((«30일» w auto6) ∧ («기한내» w e2 a auto6))))) }
+    act := fun w (x, a, e) => (∃ e2 : Entity, ((«허가통지» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 a ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { days := 30 })) ∧ («기한내» w e2 a auto6))))) }
 
 --| 고도 보존 및 육성에 관한 특별법 · L009671.A11.P7 · 규범 N8 (permission)
 def A11.N8 : NormB (Entity × Entity) :=
@@ -1482,7 +1481,7 @@ def A11.N8 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, a) => («허가처리지연사유통지» w x a)
     --| 행위: 처리기한연장 (사건 e 로 허가처리 기한 a 를 연장한다), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, a) => (∃ e : Entity, ((«처리기한연장» w e a) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«15일이내» w auto7) ∧ («기간/2» w e auto7))))) }
+    act := fun w (x, a) => (∃ e : Entity, ((«처리기한연장» w e a) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.bound .le (.period { days := 15 }))) ∧ («기간/2» w e auto7))))) }
 
 --| 고도 보존 및 육성에 관한 특별법 · L009671.A11.P8 · 규범 N9 (obligation)
 --| 단서: 특별자치시장 등 조례로 차등 정할 수 있음 (의무 면제 아님); 위임 대통령령
@@ -1598,7 +1597,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 허가취소 (x 는 제13조에 따른 허가를 취소하는 행위)
     act := fun w (x, y, e) => (∃ e : Entity, ((«허가취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 면제: 부정허가 (x 가 거짓이나 그 밖의 부정한 방법으로 허가 y 를 받음), 제1호해당 (사건 e 가 제13조 제1호(거짓·부정한 방법으로 허가를 받은 경우)에 해당함)
-    exempt := fun w (x, y, e) => (∃ h : Entity, ((«부정허가» w h y) ∧ («제1호해당» w h))) }
+    exempt := fun w (x, y, e) => (∃ h : Entity, ((«부정허가» w h y) ∧ («□해당» (.ref "L009671.A13.I1") w h))) }
 
 --| 고도 보존 및 육성에 관한 특별법 · L009671.A14.P1 · 규범 N1 (power)
 --| 시·도지사 등 주체 열거를 하나의 주체 x 로 묶음; 대상 y 는 제1항 각 호에 해당하는 자
@@ -1993,7 +1992,8 @@ def A26.P3 : SanctionB :=
     --| 부과 요건: 명령이행불이행 (x 가 명령 y 를 따르지 아니함), 명령 (x 는 명령 (재판장·수명법관 등의 재판))
     trigger := fun w x => (∃ y : Entity, ((«명령이행불이행» w x y) ∧ («명령» w y)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 고도 보존 및 육성에 관한 특별법 · L009671 · 간주 «허가»
 def A11.P6 : Deeming :=

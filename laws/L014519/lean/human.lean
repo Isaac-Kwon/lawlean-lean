@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014519
 open Lawlean Lawlean.Sym
 
-opaque «14일이상» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «관계서류수령» : World → Entity → Entity → Prop
 opaque «관계행정기관» : World → Entity → Prop
@@ -64,7 +63,6 @@ opaque «적용/1» : World → Entity → Prop
 opaque «전매금지» : World → Entity → Prop
 opaque «정착물» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제1항» : World → Entity → Prop
 opaque «제안» : World → Entity → Prop
 opaque «종합발전계획수립변경/1» : World → Entity → Prop
 opaque «지방자치단체의장» : World → Entity → Prop
@@ -79,6 +77,10 @@ opaque «특구개발사업구역행위/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Entity → Prop
 opaque «학교의장» : World → Entity → Prop
 opaque «환매특약» : World → Entity → Prop
+
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□자» : Quantity.Value → World → Entity → Prop
+opaque «□특례운영참여» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -196,10 +198,6 @@ opaque «관계중앙행정기관장» : World → Entity → Prop
 
 opaque «지방시대위원회» : World → Entity → Prop
 
-opaque «10년주기» : World → Entity → Entity → Prop
-
-opaque «5년주기» : World → Entity → Entity → Prop
-
 opaque «대통령령인구기준시» : World → Entity → Prop
 def «대통령령인구기준시».delegated : Delegated Unit :=
   { src := "L014519.A7.P4", instrument := "대통령령", what := "인구수 이상의 시의 기준" }
@@ -243,8 +241,6 @@ def «위임대통령령서류».delegated : Delegated Unit :=
 opaque «결정» : World → Entity → Prop
 
 opaque «지정또는변경효과» : World → Entity → Prop
-
-opaque «제1항사항» : World → Entity → Prop
 
 opaque «관계법상효과» : World → Entity → Prop
 
@@ -383,8 +379,6 @@ def «첨부서류등».delegated : Delegated Unit :=
   { src := "L014519.A15.P6", instrument := "국토교통부령", what := "승인 절차·신청 시 첨부서류 등 필요 사항" }
 
 opaque «동시작성» : World → Entity → Prop
-
-opaque «제14조자» : World → Entity → Prop
 
 opaque «제안가능» : World → Entity → Entity → Prop
 
@@ -605,8 +599,6 @@ opaque «특례학교지정추천» : World → Entity → Entity → Prop
 opaque «추천기준» : World → Entity → Prop
 def «추천기준».delegated : Delegated Unit :=
   { src := "L014519.A31.P2", instrument := "대통령령", what := "제1항 특례학교의 추천기준" }
-
-opaque «제1항특례운영참여» : World → Entity → Entity → Prop
 
 opaque «이전기업» : World → Entity → Prop
 
@@ -977,7 +969,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 종합발전계획 (x 는 도심융합특구 종합발전계획), 수립 (x 가 사건 e 에서 대상 y 를 수립한다), 10년주기 (사건 e 는 10년마다 이루어진다)
-    act := fun w (x, e) => (∃ p : Entity, ((«종합발전계획» w p) ∧ («수립» w e p) ∧ Sym.«행위자» w e x ∧ («10년주기» w e e))) }
+    act := fun w (x, e) => (∃ p : Entity, ((«종합발전계획» w p) ∧ («수립» w e p) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ years := 10 }) w e e))) }
 
 --| 도심융합특구 조성 및 육성에 관한 특별법 · L014519.A7.P2.I1 · 규범 N2 (obligation)
 def A7.N2 : NormB (Entity × Entity) :=
@@ -1031,7 +1023,7 @@ def A7.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, e, p) => («국토교통부장관» w x)
     --| 조건: 종합발전계획 (x 는 도심융합특구 종합발전계획), 5년주기 (사건 e 는 종합발전계획 수립일부터 5년마다 이루어진다), 성과평가결과 (x 는 제29조제1항에 따른 성과 평가결과), 사회경제여건변화 (x 는 사회적ㆍ경제적 여건 변화), 타당성 (계획의 타당성 (불확정))
-    cond := fun w (x, e, p) => ((«종합발전계획» w p) ∧ («5년주기» w e e) ∧ («성과평가결과» w e) ∧ («사회경제여건변화» w e) ∧ (OT.evaluative "타당성" "L014519.A7.P3" w e))
+    cond := fun w (x, e, p) => ((«종합발전계획» w p) ∧ (Quantity.span .le ({ years := 5 }) w e e) ∧ («성과평가결과» w e) ∧ («사회경제여건변화» w e) ∧ (OT.evaluative "타당성" "L014519.A7.P3" w e))
     --| 행위: 검토 (x 가 사건 e 에서 계획의 타당성을 검토한다), 변경 (사건 e 로 국토교통부장관이 사업시행자를 변경한다)
     act := fun w (x, e, p) => ((«검토» w e p) ∧ Sym.«행위자» w e x ∧ («변경» w e p)) }
 
@@ -1280,7 +1272,7 @@ def A11.N2 : NormB (Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, a) => («국토교통부장관» w x)
     --| 조건: 지정또는변경효과 (x 에 대해 제9조에 따른 도심융합특구의 지정 또는 변경지정이 있다), 제1항사항 (x 는 제11조제1항 각 호에 열거된 지정·결정·수립·확정·승인·변경 사항 중 하나이다)
-    cond := fun w (x, a) => (∃ d : Entity, ((«도심융합특구지정변경» w d) ∧ Sym.«행위자» w d x ∧ («지정또는변경효과» w d) ∧ («제1항사항» w d)))
+    cond := fun w (x, a) => (∃ d : Entity, ((«도심융합특구지정변경» w d) ∧ Sym.«행위자» w d x ∧ («지정또는변경효과» w d) ∧ («□사항» (.ref "L014519.A11.P1") w d)))
     --| 행위: 관계행정기관협의 (사건 e 로 x 가 관계 행정기관의 장과 협의한다)
     act := fun w (x, a) => (∃ d : Entity, (∃ e c : Entity, ((«관계행정기관협의» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («미리» w e d)))) }
 
@@ -1350,7 +1342,7 @@ def A12.N5 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => (∃ b : Entity, (((«시장·군수» w b) ∧ Sym.«행위자» w x b) ∨ («구청장» w x)))
     --| 조건: 위반 (x 가 제1항을 위반함)
-    cond := fun w (x, y) => (∃ auto2 : Entity, ((«제1항» w auto2) ∧ («위반» w y auto2)))
+    cond := fun w (x, y) => (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ref "L014519.A12.P1")) ∧ («위반» w y auto2)))
     --| 행위: 원상회복명령 (e 는 제1항 위반자에 대한 원상회복 명령)
     act := fun w (x, y) => («원상회복명령» w x y) }
 
@@ -1523,7 +1515,7 @@ def A15.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (z, k, e) => («관계서류수령» w z k)
     --| 행위: 열람제공 (사건 e 가 일반인 열람 제공), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (z, k, e) => (∃ e : Entity, ((«열람제공» w e) ∧ Sym.«행위자» w e z ∧ Sym.«내용» w e k ∧ («기간» w e) ∧ («14일이상» w e))) }
+    act := fun w (z, k, e) => (∃ e : Entity, ((«열람제공» w e) ∧ Sym.«행위자» w e z ∧ Sym.«내용» w e k ∧ («기간» w e) ∧ (Quantity.denotes w e (.bound .ge (.period { days := 14 }))))) }
 
 --| 도심융합특구 조성 및 육성에 관한 특별법 · L014519.A16.P1 · 규범 N1 (permission)
 --| 국토교통부장관과의 협의는 조건 원자로 둠
@@ -1543,7 +1535,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L014519.A16.P2"
     kind := .permission
     --| 주체: 제14조자 (x 는 제14조제1항 각 호의 어느 하나에 해당하는 자)
-    subject := fun w (x, e, y) => («제14조자» w x)
+    subject := fun w (x, e, y) => («□자» (.ref "L014519.A14") w x)
     --| 조건: 동시작성 (x 가 도심융합특구기본계획과 실시계획을 동시에 작성하는 경우)
     cond := fun w (x, e, y) => (∃ c : Entity, («동시작성» w c))
     --| 행위: 시도지사등 (x 는 시ㆍ도지사등)
@@ -1956,7 +1948,7 @@ def A31.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => («교원학생» w x)
     --| 조건: 제1항특례운영참여 (x 는 제1항에 따라 운영되는 학교 또는 교육과정에 참여하는 교원 또는 학생이고 i 는 그 학교)
-    cond := fun w (x, i) => («제1항특례운영참여» w x i)
+    cond := fun w (x, i) => («□특례운영참여» (.ref "L014519.A31.P1") w x i)
     --| 행위: 불이익 (불이익을 받지 아니하도록)
     act := fun w (x, i) => ¬ (OT.evaluative "불이익을 받지 아니하도록" "L014519.A32" w x) }
 

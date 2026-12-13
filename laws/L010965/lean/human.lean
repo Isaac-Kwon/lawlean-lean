@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010965
 open Lawlean Lawlean.Sym
 
-opaque «7일이내» : World → Entity → Entity → Prop
 opaque «가공/1» : World → Entity → Prop
 opaque «강화정함/1» : World → Entity → Prop
 opaque «같은사건» : World → Entity → Entity → Prop
@@ -155,6 +154,9 @@ opaque «허가취소된자» : World → Entity → Entity → Prop
 opaque «협력사업실시/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «회복» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위원회» : Quantity.Value → World → Entity → Prop
 
 opaque «수산자원관리계획수립» : World → Entity → Entity → Prop
 
@@ -306,8 +308,6 @@ opaque «시행계획세부사항» : World → Entity → Prop
 def «시행계획세부사항».delegated : Delegated Unit :=
   { src := "L010965.A8.P4", instrument := "대통령령", what := "시행계획에 포함되어야 할 사항 및 그 밖의 필요한 사항" }
 
-opaque «수산업법95조위원회» : World → Entity → Prop
-
 opaque «협조요청» : World → Entity → Entity → Prop
 
 opaque «중앙행정기관장» : World → Entity → Prop
@@ -411,8 +411,6 @@ opaque «조례제정» : World → Entity → Entity → Prop
 opaque «주민알림조치» : World → Entity → Entity → Prop
 def «주민알림조치».delegated : Delegated Unit :=
   { src := "L010965.A18.P3", instrument := "해양수산부령", what := "비어업인이 알 수 있도록 하는 조치" }
-
-opaque «제14조위반» : World → Entity → Entity → Prop
 
 opaque «조업척수제한» : World → Entity → Entity → Prop
 
@@ -635,8 +633,6 @@ opaque «동의» : World → Entity → Entity → Prop
 opaque «과반수» : World → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Entity → Prop
-
-opaque «제30조제3항» : World → Entity → Prop
 
 opaque «폐지필요사항» : World → Entity → Prop
 
@@ -1734,7 +1730,7 @@ def A8.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 시행계획 (x 는 수산자원관리시행계획)
     cond := fun w (x, k, a) => ((«시행계획» w k) ∧ Sym.«행위자» w a x)
     --| 행위: 의견청취 (사건 e 가 시행계획 k 에 관한 의견을 듣는 행위), 미리 (사건 a 가 사건 e 보다 앞섬), 중앙시도수산조정위원회심의 (사건 e 가 시행계획 k 를 중앙 또는 시ㆍ도 수산조정위원회에서 심의받는 행위), 수산업법95조위원회 (x 는 중앙수산조정위원회 또는 시ㆍ도수산조정위원회)
-    act := fun w (x, k, a) => (∃ e : Entity, ((«의견청취» w e k) ∧ Sym.«행위자» w e x ∧ (Sym.timely "미리" "L010965.A8.P2" w a e) ∧ (∃ f : Entity, ((«중앙시도수산조정위원회심의» w f k) ∧ («수산업법95조위원회» w f))))) }
+    act := fun w (x, k, a) => (∃ e : Entity, ((«의견청취» w e k) ∧ Sym.«행위자» w e x ∧ (Sym.timely "미리" "L010965.A8.P2" w a e) ∧ (∃ f : Entity, ((«중앙시도수산조정위원회심의» w f k) ∧ («□위원회» (.ref "L001486.A95") w f))))) }
 
 --| 수산자원관리법 · L010965.A8.P2 · 규범 N3 (obligation)
 --| N2 절차를 변경 시에도 준용; 조건 'N2 절차 전체' 를 단순화
@@ -1746,7 +1742,7 @@ def A8.N3 : NormB (Entity × Entity) :=
     --| 조건: 시행계획 (x 는 수산자원관리시행계획)
     cond := fun w (x, k) => («시행계획» w k)
     --| 행위: 시행계획변경 (사건 e 가 시행계획 k 를 변경하는 행위), 중앙시도수산조정위원회심의 (사건 e 가 시행계획 k 를 중앙 또는 시ㆍ도 수산조정위원회에서 심의받는 행위), 수산업법95조위원회 (x 는 중앙수산조정위원회 또는 시ㆍ도수산조정위원회)
-    act := fun w (x, k) => (∃ e : Entity, ((«시행계획변경» w e k) ∧ Sym.«행위자» w e x ∧ (∃ f : Entity, ((«중앙시도수산조정위원회심의» w f k) ∧ («수산업법95조위원회» w f))))) }
+    act := fun w (x, k) => (∃ e : Entity, ((«시행계획변경» w e k) ∧ Sym.«행위자» w e x ∧ (∃ f : Entity, ((«중앙시도수산조정위원회심의» w f k) ∧ («□위원회» (.ref "L001486.A95") w f))))) }
 
 --| 수산자원관리법 · L010965.A8.P3 · 규범 N4 (declaration)
 --| 병렬 1/2; 통보 자체는 의무지만 원문 구조상 N5 와 결합, declaration 로 분류
@@ -2050,7 +2046,7 @@ def A18.N6 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 제14조위반 (e 는 제14조 금지 기준을 위반하는 포획ㆍ채취 행위)
-    act := fun w (x, e) => («제14조위반» w e x) }
+    act := fun w (x, e) => («□위반» (.ref "L010965.A14") w e x) }
 
 --| 수산자원관리법 · L010965.A20.P1 · 규범 N1 (permission)
 --| 수산조정위원회 심의를 거쳐야 함; 허가정수 규정에도 불구(overrides L001486.A57)
@@ -2266,7 +2262,7 @@ def A26_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 허가취소 (c 는 허가 k 를 취소하는 행위(사건 e)의 취소 사건), 허가받다 (x 가 사건 y 에 대해 허가를 받았다)
     cond := fun w (y, k, a, x) => (∃ a : Entity, ((«허가취소/1» w a) ∧ Sym.«대상» w a k ∧ («허가받다» w y k) ∧ («허가취소된자» w y a)))
     --| 행위: 허가증반납 (x 가 허가증 c 를 상대 y 에게 반납함), 허가증 (x 는 허가증), 허가취소일 (사건 e 의 취소일로부터 기간 안)
-    act := fun w (y, k, a, x) => (∃ e c : Entity, ((«허가증반납/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c ∧ («허가증» w c) ∧ («허가취소일» w e a) ∧ («7일이내» w e a))) }
+    act := fun w (y, k, a, x) => (∃ e c : Entity, ((«허가증반납/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c ∧ («허가증» w c) ∧ («허가취소일» w e a) ∧ (Quantity.span .le ({ days := 7 }) w e a))) }
 
 --| 수산자원관리법 · L010965.A27.P1 · 규범 N1 (obligation)
 --| 주체는 해양수산부장관 또는 시·도지사 (선택적 주체). 대상 수산자원 표기는 객체 분류 임시값
@@ -2538,7 +2534,7 @@ def A32.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 준용 (x 에 대해 규정 y 를 준용한다), 제30조제3항 (x 는 제30조제3항)
-    act := fun w (x, e) => (∃ auto21 : Entity, ((«제30조제3항» w auto21) ∧ («준용/2» w e auto21))) }
+    act := fun w (x, e) => (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.ref "L010965.A30.P3")) ∧ («준용/2» w e auto21))) }
 
 --| 수산자원관리법 · L010965.A33.P1 · 규범 N1 (obligation)
 --| 대상 수역 어업 조건은 조건절, 준수 대상은 승인 내용
@@ -3946,7 +3942,8 @@ def A67.I1 : SanctionB :=
     --| 부과 요건: 방류명령불이행 (x 가 제16조에 따른 불법어획물의 방류명령을 따르지 아니함)
     trigger := fun w x => («방류명령불이행» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 수산자원관리법 · L010965.A67.I3 · 벌금 (필수, 법원)
 def A67.I3 : SanctionB :=
@@ -3956,7 +3953,8 @@ def A67.I3 : SanctionB :=
     --| 부과 요건: 허위보고 (x 가 제38조제4항제3호에 따른 보고를 하지 아니하거나 거짓으로 보고함)
     trigger := fun w x => («허위보고» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 수산자원관리법 · L010965.A67.I4 · 벌금 (필수, 법원)
 def A67.I4 : SanctionB :=
@@ -3966,6 +3964,7 @@ def A67.I4 : SanctionB :=
     --| 부과 요건: 지정외매매교환 (x 가 지정된 판매장소가 아닌 곳에서 어획물을 매매 또는 교환함)
     trigger := fun w x => («지정외매매교환» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 end Lawlean.Sym.L010965

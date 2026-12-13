@@ -38,6 +38,8 @@ opaque Hyeopuihoejeongham1 : World → Entity → Prop
 opaque Hyeongsasabeoppoteol : World → Entity → Prop
 opaque Hwalyongganeung : World → Entity → Prop
 
+opaque QGaechoe : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Chokjin : World → Entity → Prop
@@ -229,8 +231,6 @@ opaque Hoseon : World → Entity → Entity → Prop
 opaque Byeonhosa : World → Entity → Prop
 
 opaque Jeonggihoeui : World → Entity → Prop
-
-opaque Bangi1hoegaechoe : World → Entity → Prop
 
 opaque Imsihyeopuihoe : World → Entity → Prop
 
@@ -495,7 +495,7 @@ def A11.N1 : NormB (Entity) :=
     kind := .declaration
     subject := fun w x => (Hyeopuihoe w x)
     cond := fun w x => True
-    act := fun w x => (∀ m : Entity, ((Jeonggihoeui w m) → (Bangi1hoegaechoe w m))) }
+    act := fun w x => (∀ m : Entity, ((Jeonggihoeui w m) → (QGaechoe (.freq 1 { months := 6 }) w m))) }
 
 def A11.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L011139.A11.P2"
@@ -628,7 +628,8 @@ def A15.P1 : SanctionB :=
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A15.N1 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 def A16 : Deeming :=
   { src := "L011139.A16"

@@ -1,0 +1,42 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "폐쇄후6개월",
+   "owner": "A8.N2",
+   "src": "L013984.A8.P2",
+   "status": "typed",
+   "stem": "폐쇄후□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제17조제2항제7호죄",
+   "owner": "A18.N1",
+   "src": "L013984.A18",
+   "status": "typed",
+   "stem": "□죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013984.A17.P2.I7"
+    }
+   ]
+  }
+ ]
+}

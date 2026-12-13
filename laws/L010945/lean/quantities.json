@@ -1,0 +1,83 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_denotes": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "30년이상",
+   "owner": "def:장기공공임대주택",
+   "src": "L010945.A2.I1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 30
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "50년이상",
+   "owner": "def:장기공공임대주택",
+   "src": "L010945.A2.I1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 50
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년마다",
+   "owner": "A3.N1",
+   "src": "L010945.A3.P1",
+   "status": "typed",
+   "stem": "□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기본계획제1항수립",
+   "owner": "A3.N8",
+   "src": "L010945.A3.P3",
+   "status": "typed",
+   "stem": "기본계획□수립",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010945.A3.P1"
+    }
+   ]
+  }
+ ]
+}

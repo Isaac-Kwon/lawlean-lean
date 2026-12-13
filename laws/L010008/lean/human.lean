@@ -15,7 +15,6 @@ opaque «경영비밀관련» : World → Entity → Prop
 opaque «공동수행/1» : World → Entity → Prop
 opaque «공시/1» : World → Entity → Prop
 opaque «관여» : World → Entity → Entity → Prop
-opaque «기한7일이내» : World → Entity → Entity → Prop
 opaque «다음각호결격» : World → Entity → Prop
 opaque «따름/1» : World → Entity → Prop
 opaque «매체» : World → Entity → Prop
@@ -1449,7 +1448,7 @@ def A16.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 승인날 (사건 a 가 승인한 날이다), 승인된사업계획 (사건 a 로 승인된 사업계획서 또는 예산서 c), 예산서 (x 는 예산서이다), 사업계획서 (x 는 사업계획서 및 예산서이다)
     cond := fun w (x, e, c, a) => ((«승인날» w a e) ∧ (∃ d : Entity, ((«승인된사업계획» w a d) ∧ («예산서» w d) ∧ («사업계획서» w d))))
     --| 행위: 제출 (사건 e 로 개체 c 를 제출한다), 보건복지부장관 (x 는 보건복지부장관이다)
-    act := fun w (x, e, c, a) => (∃ d : Entity, (∃ e2 : Entity, ((«제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto10 : Entity, ((«보건복지부장관» w auto10) ∧ Sym.«상대방» w e2 auto10)) ∧ Sym.«대상» w e2 d ∧ («기한7일이내» w a e2)))) }
+    act := fun w (x, e, c, a) => (∃ d : Entity, (∃ e2 : Entity, ((«제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto10 : Entity, ((«보건복지부장관» w auto10) ∧ Sym.«상대방» w e2 auto10)) ∧ Sym.«대상» w e2 d ∧ (Quantity.span .le ({ days := 7 }) w a e2)))) }
 
 --| 지방의료원의 설립 및 운영에 관한 법률 · L010008.A17.P1 · 규범 N1 (permission)
 --| 예산의 범위에서 일부 지원
@@ -2148,7 +2147,8 @@ def A29.P1.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A5.N1 w (x))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 지방의료원의 설립 및 운영에 관한 법률 · L010008.A29.P1.I2 · 과태료 (필수, 지방자치단체의 장)
 def A29.P1.I2 : SanctionB :=
@@ -2158,7 +2158,8 @@ def A29.P1.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ k : Entity, (Sym.NormB.violatedBy A23.N2 w (x, k)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 지방의료원의 설립 및 운영에 관한 법률 · L010008.A28 · 간주 «공무원»
 def A28 : Deeming :=

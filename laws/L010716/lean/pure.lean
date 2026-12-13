@@ -41,6 +41,8 @@ opaque Posanggeumjigeup1 : World → Entity → Prop
 opaque Hamkkebalgul : World → Entity → Entity → Prop
 opaque Hweson3 : World → Entity → Entity → Entity → Prop
 
+opaque Je52jojeokyongbaeje : World → Entity → Prop
+
 opaque Jeonsayuhae : World → Entity → Prop
 
 opaque Anjang : World → Entity → Entity → Prop
@@ -248,8 +250,6 @@ def Saengmyeongyunribeopjeongham.delegated : Delegated Unit :=
 opaque Yujeonjageomsajaryo : World → Entity → Prop
 
 opaque Jaryobogwanyuji : World → Entity → Entity → Prop
-
-opaque Je52jojeokyongbaeje : World → Entity → Prop
 
 opaque Daetongryeongryeongjeongham : World → Entity → Prop
 def Daetongryeongryeongjeongham.delegated : Delegated Unit :=

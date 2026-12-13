@@ -45,6 +45,8 @@ opaque «조사분석/1» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «추진» : World → Entity → Prop
 
+opaque «□평가» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
@@ -68,8 +70,6 @@ opaque «산업재산정보화» : World → Entity → Prop
 opaque «산업재산정보데이터베이스» : World → Entity → Prop
 
 opaque «산업재산진단» : World → Entity → Prop
-
-opaque «발명진흥법제28조평가» : World → Entity → Prop
 
 opaque «법률» : World → Entity → Prop
 
@@ -575,7 +575,7 @@ def A2.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 산업재산진단 (x 는 산업재산 및 산업재산 정보를 종합적으로 조사·분석하여 연구개발·사업화 전략을 제시하는 것 (발명진흥법 제28조 평가 제외)), 발명진흥법제28조평가 (x 는 발명진흥법 제28조에 따른 평가)
-    act := fun w x => ((«산업재산진단» w x) ↔ ¬ («발명진흥법제28조평가» w x)) }
+    act := fun w x => ((«산업재산진단» w x) ↔ ¬ («□평가» (.ref "L000312.A28") w x)) }
 
 --| 산업재산 정보의 관리 및 활용 촉진에 관한 법률 · L014614.A3.P1 · 규범 N1 (obligation)
 --| 체계적·효율적 수식은 개방 개념이므로 술어 본문에서 다루지 않음
@@ -1293,7 +1293,8 @@ def A30.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A27.N1 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 산업재산 정보의 관리 및 활용 촉진에 관한 법률 · L014614.A30.P2 · 형벌 (필수, 법원)
 def A30.P2 : SanctionB :=
@@ -1303,7 +1304,8 @@ def A30.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A27.N1 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 산업재산 정보의 관리 및 활용 촉진에 관한 법률 · L014614.A12.P3 · 간주 «수록내용과 해당 문서 내용 동일»
 def A12.P3 : Deeming :=

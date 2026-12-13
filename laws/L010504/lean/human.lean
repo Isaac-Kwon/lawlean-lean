@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010504
 open Lawlean Lawlean.Sym
 
-opaque «15일» : World → Entity → Prop
 opaque «개선사업비용» : World → Entity → Prop
 opaque «개선사업지구개선사업시행자» : World → Entity → Prop
 opaque «개선사업지구내» : World → Entity → Prop
@@ -78,7 +77,6 @@ opaque «재위탁/4» : World → Entity → Entity → Entity → Entity → P
 opaque «재해저감계획항목» : World → Entity → Prop
 opaque «적용» : World → Entity → Prop
 opaque «전략환경영향평가대상» : World → Entity → Prop
-opaque «제1항위반» : World → Entity → Entity → Prop
 opaque «주민의견청취/1» : World → Entity → Prop
 opaque «준공검사결과보고/1» : World → Entity → Prop
 opaque «준공검사신청/1» : World → Entity → Prop
@@ -107,6 +105,12 @@ opaque «허가없이» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «환매» : World → Entity → Prop
 opaque «환매기한/1» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당자» : Quantity.Value → World → Entity → Prop
+
+opaque «제81조기관» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -499,8 +503,6 @@ opaque «개선사업지구지정권자» : World → Entity → Prop
 
 opaque «지급보증기관» : World → Entity → Prop
 
-opaque «제8조해당자» : World → Entity → Prop
-
 opaque «토지건축물» : World → Entity → Prop
 
 opaque «발행방법절차조건» : World → Entity → Prop
@@ -681,8 +683,6 @@ opaque «토지보상업무» : World → Entity → Prop
 
 opaque «재위탁» : World → Entity → Entity → Entity → Prop
 
-opaque «제81조기관» : World → Entity → Prop
-
 opaque «등기» : World → Entity → Prop
 
 opaque «청구» : World → Entity → Prop
@@ -730,8 +730,6 @@ def «고시방법».delegated : Delegated Unit :=
 opaque «취소의사» : World → Entity → Prop
 
 opaque «지정또는승인» : World → Entity → Entity → Prop
-
-opaque «제29조제1항사유» : World → Entity → Prop
 
 opaque «청문» : World → Entity → Entity → Prop
 
@@ -1209,7 +1207,7 @@ def A6.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 고시 (사건 e 는 승인사항 i 의 고시)
     cond := fun w (x, e0, y) => (∃ e0 : Entity, ((«고시/1» w e0) ∧ Sym.«행위자» w e0 x))
     --| 행위: 보고 (사건 e 는 시행계획 승인의 행정안전부장관에 대한 보고), 행정안전부장관 (x 는 행정안전부장관), 기한내 (사건 e 가 기준 사건 a 로부터 기한 내에 있다)
-    act := fun w (x, e0, y) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («행정안전부장관» w y) ∧ Sym.«대상» w e e0 ∧ (∃ auto2 : Entity, ((«15일» w auto2) ∧ («기한내» w e e0 auto2))))) }
+    act := fun w (x, e0, y) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («행정안전부장관» w y) ∧ Sym.«대상» w e e0 ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { days := 15 })) ∧ («기한내» w e e0 auto2))))) }
 
 --| 재해위험 개선사업 및 이주대책에 관한 특별법 · L010504.A6.P4 · 규범 N8 (power)
 --| 위임 슬롯
@@ -1279,7 +1277,7 @@ def A7.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수 (x 는 시장ㆍ군수)
     subject := fun w (x, y, a) => («시장군수» w x)
     --| 조건: -
-    cond := fun w (x, y, a) => ((«위반» w y) ∧ («제1항위반» w y a))
+    cond := fun w (x, y, a) => ((«위반» w y) ∧ («□위반» (.ref "L010504.A7.P1") w y a))
     --| 행위: 원상회복명령 (사건 e 에서 x 가 y 에게 원상회복을 명함)
     act := fun w (x, y, a) => (∃ e : Entity, («원상회복명령» w e x y)) }
 
@@ -1802,7 +1800,7 @@ def A19.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 면제: -
     exempt := fun w (x, i, y, c) => False
     --| 대체 이행: 제8조해당자 (x 는 제8조제1항제3호 또는 제4호에 해당하는 자), 지급보증기관 (x 는 대통령령으로 정하는 금융기관 (지급보증 제공자))
-    alt := fun w (x, i, y, c) => (∃ z : Entity, ((«제8조해당자» w x) → ((«지급보증기관» w z) ∧ («지급보증» w z x)))) }
+    alt := fun w (x, i, y, c) => (∃ z : Entity, ((«□해당자» (.ref "L010504.A8") w x) → ((«지급보증기관» w z) ∧ («지급보증» w z x)))) }
 
 --| 재해위험 개선사업 및 이주대책에 관한 특별법 · L010504.A19.P2 · 규범 N2 (obligation)
 def A19.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2294,7 +2292,7 @@ def A30.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 행정안전부장관 (x 는 행정안전부장관), 시도지사 (x 는 시ㆍ도지사 (L010504.A2.I2 정의))
     subject := fun w (x, c, a, e) => ((«행정안전부장관» w x) ∨ («시도지사» w x))
     --| 조건: 지정또는승인 (c 는 사업시행자 x 에 대한 이 법에 따른 지정 또는 승인), 취소의사 (x 가 지정 또는 승인을 취소하고자 하는 의사를 가짐), 제29조제1항사유 (x 는 제29조제1항 각 호에 해당하는 사유)
-    cond := fun w (x, c, a, e) => ((«지정또는승인» w x c) ∧ («취소의사» w x) ∧ («제29조제1항사유» w c))
+    cond := fun w (x, c, a, e) => ((«지정또는승인» w x c) ∧ («취소의사» w x) ∧ («□사유» (.ref "L010504.A29.P1") w c))
     --| 행위: 청문 (a 는 처분 c 에 관한 청문 절차), 심의 (사건 d 는 대상 c 에 대한 위원회 심의), 중앙심의위원회 (x 는 행정안전부장관 소속 중앙재해위험개선사업심의위원회), 지방심의위원회 (x 는 시ㆍ도지사 소속 지방재해위험개선사업심의위원회)
     act := fun w (x, c, a, e) => (∃ a : Entity, ((«청문» w a c) ∧ (∃ e : Entity, ((«심의/1» w e) ∧ ((«중앙심의위원회» w e) ∨ («지방심의위원회» w e)) ∧ Sym.«대상» w e c)))) }
 
@@ -2427,7 +2425,8 @@ def A36_2.P1 : SanctionB :=
     --| 부과 요건: 변경허가받다 (x 가 사건 e 에서 제7조에 따른 허가 또는 변경허가를 받는다), 부정방법 (사건 e 가 거짓이나 부정한 방법으로 이루어졌다), 허가후행위 (사건 b 는 허가 또는 변경허가를 받은 후 행한 행위이다), 허가행위 (사건 b 는 행위자 x 가 행한 행위이다)
     trigger := fun w x => (∃ e b : Entity, ((«변경허가받다» w e x) ∧ («부정방법» w e) ∧ («허가후행위» w b x) ∧ («허가행위» w b x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 재해위험 개선사업 및 이주대책에 관한 특별법 · L010504 · 징역 (필수, 법원)
 def A37.S1 : SanctionB :=

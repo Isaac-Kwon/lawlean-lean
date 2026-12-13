@@ -66,6 +66,8 @@ opaque «필요» : World → Entity → Prop
 opaque «형사사건계속/1» : World → Entity → Prop
 opaque «형사사건피고인» : World → Entity → Prop
 
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «법령» : World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
@@ -257,10 +259,6 @@ opaque «무죄판결» : World → Entity → Prop
 opaque «형사사건피해자» : World → Entity → Prop
 
 opaque «회수» : World → Entity → Entity → Prop
-
-opaque «제9조2항1호사유» : World → Entity → Entity → Prop
-
-opaque «제9조2항3호사유» : World → Entity → Entity → Prop
 
 opaque «수령인» : World → Entity → Prop
 
@@ -906,7 +904,7 @@ def A9_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 형사사건피해자 (x 는 형사사건의 피해자), 변제공탁 (c 는 x 를 위한 변제공탁), 공탁물 (x 는 공탁된 물품)
     cond := fun w (x, y, k) => ((«형사사건피해자» w y) ∧ («변제공탁» w x y) ∧ («공탁물» w k))
     --| 행위: 회수 (x 를 행위자로 공탁물 y 를 회수), 제9조2항1호사유 (x 가 y 에 관하여 제9조제2항제1호의 사유에 해당), 제9조2항3호사유 (x 가 y 에 관하여 제9조제2항제3호의 사유에 해당)
-    act := fun w (x, y, k) => (¬ («회수» w x k) ∧ ((«제9조2항1호사유» w x k) ∨ («제9조2항3호사유» w x k)))
+    act := fun w (x, y, k) => (¬ («회수» w x k) ∧ ((«□사유» (.ref "L001212.A9.P2.I1") w x k) ∨ («□사유» (.ref "L001212.A9.P2.I3") w x k)))
     --| 면제: 수령인 (x 는 공탁물의 수령인으로 지정된 자), 회수동의 (x 가 공탁물 y 의 회수에 동의), 증명 (x 가 사실 y 를 증명)
     exempt := fun w (x, y, k) => (∃ z : Entity, ((«수령인» w z) ∧ («회수동의» w z k) ∧ («증명» w x k)))
     --| 대체 이행: 수령인 (x 는 공탁물의 수령인으로 지정된 자), 수령거절통고 (x 가 공탁물 y 의 수령을 거절하는 의사를 공탁소에 통고), 증명 (x 가 사실 y 를 증명)
@@ -981,7 +979,7 @@ def A13.N2 : NormB (Entity × Entity × Entity × Entity × Entity × Entity × 
     --| 조건: 이의신청 (x 는 이의신청 (처분에 대한 이의신청)), 이유없음 (x 는 이의신청이 이유 없다고 인정된 것), 이의신청서 (x 는 이의신청서), 수령 (x 는 공탁물 수령)
     cond := fun w (x, i, d, a, o, g, k, e) => ((«이의신청» w i) ∧ (OT.evaluative "이유 없다고 인정" "L001212.A13.P2" w i) ∧ («이의신청서» w d) ∧ («수령/3» w a x d))
     --| 행위: 의견 (o 는 이의신청에 대한 의견), 관할지방법원 (x 는 관할 지방법원), 5일이내 (사건 a 에서 e 까지 5일 이내)
-    act := fun w (x, i, d, a, o, g, k, e) => (∃ o : Entity, ((«의견» w o) ∧ («첨부» w o d) ∧ (∃ e : Entity, ((«송부» w e) ∧ Sym.«행위자» w e x ∧ (∃ g : Entity, ((«관할지방법원/2» w g k) ∧ Sym.«상대방» w e g ∧ Sym.«내용» w e o ∧ (Sym.timely "5일 이내" "L001212.A13.P2" w a e))))))) }
+    act := fun w (x, i, d, a, o, g, k, e) => (∃ o : Entity, ((«의견» w o) ∧ («첨부» w o d) ∧ (∃ e : Entity, ((«송부» w e) ∧ Sym.«행위자» w e x ∧ (∃ g : Entity, ((«관할지방법원/2» w g k) ∧ Sym.«상대방» w e g ∧ Sym.«내용» w e o ∧ (Quantity.span .le ({ days := 5 }) w a e))))))) }
 
 --| 공탁법 · L001212.A16.P1 · 규범 N1 (constitutive)
 def A16.N1 : NormB (Entity × Entity) :=

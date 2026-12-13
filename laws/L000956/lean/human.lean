@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000956
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «6개월» : World → Entity → Prop
 opaque «강임» : World → Entity → Prop
 opaque «계급특별승진/1» : World → Entity → Prop
 opaque «국가기관의장» : World → Entity → Prop
@@ -895,7 +893,7 @@ def A10.N1 : NormB (Entity × Entity) :=
     --| 조건: 신규채용 (x 를 소방공무원으로 신규채용하는 사건 (조건의 개체)), 소방공무원 (x 는 소방공무원)
     cond := fun w (x, y) => ((«신규채용» w y) ∧ («소방공무원» w y) ∧ («소방장이하» w y))
     --| 행위: 시보임용 (e 는 x 를 시보로 임용하는 사건), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y) => (∃ e : Entity, ((«시보임용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto3 : Entity, ((«6개월» w auto3) ∧ («기간/2» w e auto3))))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«시보임용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { months := 6 })) ∧ («기간/2» w e auto3))))) }
 
 --| 소방공무원법 · L000956.A10.P1 · 규범 N2 (obligation)
 def A10.N2 : NormB (Entity × Entity) :=
@@ -906,7 +904,7 @@ def A10.N2 : NormB (Entity × Entity) :=
     --| 조건: 신규채용 (x 를 소방공무원으로 신규채용하는 사건 (조건의 개체)), 소방공무원 (x 는 소방공무원)
     cond := fun w (x, y) => ((«신규채용» w y) ∧ («소방공무원» w y) ∧ («소방위이상» w y))
     --| 행위: 시보임용 (e 는 x 를 시보로 임용하는 사건), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y) => (∃ e : Entity, ((«시보임용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto4 : Entity, ((«1년» w auto4) ∧ («기간/2» w e auto4))))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«시보임용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 1 })) ∧ («기간/2» w e auto4))))) }
 
 --| 소방공무원법 · L000956.A10.P1 · 규범 N3 (obligation)
 def A10.N3 : NormB (Entity × Entity × Entity) :=

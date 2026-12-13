@@ -21,7 +21,6 @@ opaque Byeongyeongdeungroksincheong3 : World → Entity → Entity → Entity �
 opaque Bojeungseo1 : World → Entity → Prop
 opaque Bojeungseouidaesang : World → Entity → Entity → Prop
 opaque Bojeunginsu : World → Entity → Entity → Prop
-opaque Budongsandeunggibeopje28jobulgu : World → Entity → Prop
 opaque Sageon : World → Entity → Prop
 opaque Sasilsangyangsuja1 : World → Entity → Prop
 opaque Sasiljosa1 : World → Entity → Prop
@@ -38,13 +37,15 @@ opaque Annal : World → Entity → Entity → Prop
 opaque I : World → Entity → Prop
 opaque Ihaedangsaja1 : World → Entity → Prop
 opaque Jeopsu3 : World → Entity → Entity → Entity → Prop
-opaque Je1hangjunsu : World → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Jechulmyeongryeong1 : World → Entity → Prop
 opaque Cheombu1 : World → Entity → Prop
 opaque Pyosibyeongyeongdeunggisincheong : World → Entity → Prop
 opaque Hwakinseobalgeupsincheong3 : World → Entity → Entity → Entity → Prop
 opaque Hoebu1 : World → Entity → Prop
+
+opaque QBulgu : Quantity.Value → World → Entity → Prop
+opaque QJunsu : Quantity.Value → World → Entity → Prop
 
 opaque Soyujabokgudeungrokchokjin : World → Entity → Entity → Prop
 
@@ -668,14 +669,14 @@ def A15.N2 : NormB (Entity × Entity) :=
   { src := "L001183.A15.P2"
     kind := .obligation
     subject := fun w (x, f) => (Deunggigwan w x)
-    cond := fun w (x, f) => ((Soyugwonbojondeunggisincheong w f) ∧ ¬ (Je1hangjunsu w f))
+    cond := fun w (x, f) => ((Soyugwonbojondeunggisincheong w f) ∧ ¬ (QJunsu (.ref "L001183.A15.P1") w f))
     act := fun w (x, f) => (∃ e : Entity, ((Gakha1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e f)) }
 
 def A16.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001183.A16.P1"
     kind := .permission
     subject := fun w (x, y, e) => ((Sasilsangyangsuja w x y) ∧ (Hwakinseobalgeup w y y))
-    cond := fun w (x, y, e) => ((Hwakinseo w y) ∧ (Budongsandeunggibeopje28jobulgu w e))
+    cond := fun w (x, y, e) => ((Hwakinseo w y) ∧ (QBulgu (.ref "L001697.A28") w e))
     act := fun w (x, y, e) => (∃ b : Entity, ((Deunggiso w b) ∧ (Chulseok w e x) ∧ Sym.Recipient w e b ∧ (Ijeondeunggisincheong w e y))) }
 
 def A16.N2 : NormB (Entity) :=

@@ -72,6 +72,13 @@ opaque «확보/1» : World → Entity → Prop
 opaque «활동» : World → Entity → Prop
 opaque «회계연도마다» : World → Entity → Prop
 
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «감사업무□» : Quantity.Value → World → Entity → Prop
+opaque «연구경력□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «퇴직후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «투자업무□» : Quantity.Value → World → Entity → Prop
+
 opaque «설립목적» : World → Entity → Prop
 
 opaque «정부» : World → Entity → Prop
@@ -162,8 +169,6 @@ opaque «구성원상한» : World → Entity → Prop
 
 opaque «위탁기관장» : World → Entity → Prop
 
-opaque «임기2년» : World → Entity → Prop
-
 opaque «임명됨» : World → Entity → Prop
 
 opaque «임기만료» : World → Entity → Prop
@@ -189,12 +194,6 @@ opaque «민간위원» : World → Entity → Prop
 opaque «공사임원직원» : World → Entity → Prop
 
 opaque «위탁기관임원직원» : World → Entity → Prop
-
-opaque «연구경력10년이상» : World → Entity → Prop
-
-opaque «투자업무10년이상» : World → Entity → Prop
-
-opaque «감사업무10년이상» : World → Entity → Prop
 
 opaque «호선» : World → Entity → Prop
 
@@ -337,8 +336,6 @@ opaque «감사책임규정» : World → Entity → Prop
 opaque «임기» : World → Entity → Prop
 
 opaque «임기대상» : World → Entity → Entity → Prop
-
-opaque «3년» : World → Entity → Prop
 
 opaque «임명» : World → Entity → Entity → Prop
 
@@ -870,7 +867,7 @@ def A10.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 임기2년 (x 의 임기는 2년이다)
-    act := fun w y => («임기2년» w y) }
+    act := fun w y => («임기□» (.period { years := 2 }) w y) }
 
 --| 한국투자공사법 · L009920.A10.P4 · 규범 N4 (declaration)
 --| 새로이 임명; 임명 주체 원문 미명시
@@ -919,7 +916,7 @@ def A11.N1 : NormB (Entity) :=
     --| 행위: -
     act := fun w x => (∃ auto1 : Entity, ((«요건» w auto1) ∧ («갖추다» w x auto1)))
     --| 대체 이행: 연구경력10년이상 (x 는 대학 또는 연구기관에 재직하며 금융·투자분야 연구경력 10년 이상인 사람), 투자업무10년이상 (x 는 대통령령으로 정하는 일정규모 이상 금융기관·국제금융기구에서 투자업무를 10년 이상 담당한 사람), 감사업무10년이상 (x 는 변호사 또는 공인회계사 자격증 소지자로 금융·투자 또는 기업 감사업무를 10년 이상 담당한 사람)
-    alt := fun w x => ((«연구경력10년이상» w x) ∨ («투자업무10년이상» w x) ∨ («감사업무10년이상» w x)) }
+    alt := fun w x => ((«연구경력□» (.bound .ge (.period { years := 10 })) w x) ∨ («투자업무□» (.bound .ge (.period { years := 10 })) w x) ∨ («감사업무□» (.bound .ge (.period { years := 10 })) w x)) }
 
 --| 한국투자공사법 · L009920.A11.P2 · 규범 N2 (prohibition)
 def A11.N2 : NormB (Entity × Entity) :=
@@ -928,7 +925,7 @@ def A11.N2 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 공사임원직원 (x 는 공사의 임원 또는 직원이었던 사람)
     subject := fun w (x, e) => ((«사람» w x) ∧ («공사임원직원» w x))
     --| 조건: 퇴직후3년이내 (x 가 사건 e 시점에서 퇴직일부터 3년 이내)
-    cond := fun w (x, e) => (Sym.evaluative2 "퇴직일부터 3년 이내에" "L009920.A11.P2" w e x)
+    cond := fun w (x, e) => («퇴직후□» (.bound .le (.period { years := 3 })) w e x)
     --| 행위: 민간위원 (x 는 한국투자공사의 민간위원)
     act := fun w (x, e) => ¬ («민간위원» w x) }
 
@@ -1276,7 +1273,7 @@ def A21.N1 : NormB (Entity × Entity) :=
     --| 조건: 임기대상 (임기 t 가 임원 x 의 임기이다)
     cond := fun w (t, x) => («임기대상» w t x)
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 3년 (x 는 3년이라는 기간)
-    act := fun w (t, x) => (∃ auto13 : Entity, ((«3년» w auto13) ∧ («기간/2» w t auto13))) }
+    act := fun w (t, x) => (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { years := 3 })) ∧ («기간/2» w t auto13))) }
 
 --| 한국투자공사법 · L009920.A21.P2 · 규범 N2 (constitutive)
 --| 결원 발생 시 새로 임명
@@ -1336,9 +1333,9 @@ def A23.N1 : NormB (Entity × Entity) :=
     --| 조건: 임기중 (임기 중)
     cond := fun w (x, c) => (OT.evaluative "임기 중" "L009920.A23" w x)
     --| 행위: 해임 (c 는 임원 x 에 대한 임기 중 해임 행위 (사건 아님, 개체 c=해임 대상 임원)), 제22조사유 (제22조에 해당하게 된 때), 법위반 (x 가 이 법 또는 이 법에 의한 명령이나 정관을 위반함 (i 는 위반 행위)), 해임의결 (운영위원회가 임원 x 에 대해 해임을 의결함 (a 는 의결 행위)), 경영성과부진책임 (공사의 경영성과의 부진과 관련하여 책임이 있는), 직무수행곤란 (심신의 장애로 인하여 직무수행이 매우 곤란하게 된)
-    act := fun w (x, c) => (¬ («해임» w c x) ∨ (OT.evaluative "제22조에 해당하게 된 때" "L009920.A22" w x) ∨ (∃ i : Entity, («법위반» w x i)) ∨ (∃ a : Entity, ((«해임의결» w a x) ∧ (OT.evaluative "공사의 경영성과의 부진과 관련하여 책임이 있는" "L009920.A23.I3" w x))) ∨ (OT.evaluative "심신의 장애로 인하여 직무수행이 매우 곤란하게 된" "L009920.A23.I4" w x))
+    act := fun w (x, c) => (¬ («해임» w c x) ∨ («□사유» (.ref "L009920.A22") w x) ∨ (∃ i : Entity, («법위반» w x i)) ∨ (∃ a : Entity, ((«해임의결» w a x) ∧ (OT.evaluative "공사의 경영성과의 부진과 관련하여 책임이 있는" "L009920.A23.I3" w x))) ∨ (OT.evaluative "심신의 장애로 인하여 직무수행이 매우 곤란하게 된" "L009920.A23.I4" w x))
     --| 면제: 제22조사유 (제22조에 해당하게 된 때), 법위반 (x 가 이 법 또는 이 법에 의한 명령이나 정관을 위반함 (i 는 위반 행위)), 해임의결 (운영위원회가 임원 x 에 대해 해임을 의결함 (a 는 의결 행위)), 경영성과부진책임 (공사의 경영성과의 부진과 관련하여 책임이 있는), 직무수행곤란 (심신의 장애로 인하여 직무수행이 매우 곤란하게 된)
-    exempt := fun w (x, c) => ((OT.evaluative "제22조에 해당하게 된 때" "L009920.A22" w x) ∨ (∃ i : Entity, («법위반» w x i)) ∨ (∃ a : Entity, ((«해임의결» w a x) ∧ (OT.evaluative "공사의 경영성과의 부진과 관련하여 책임이 있는" "L009920.A23.I3" w x))) ∨ (OT.evaluative "심신의 장애로 인하여 직무수행이 매우 곤란하게 된" "L009920.A23.I4" w x)) }
+    exempt := fun w (x, c) => ((«□사유» (.ref "L009920.A22") w x) ∨ (∃ i : Entity, («법위반» w x i)) ∨ (∃ a : Entity, ((«해임의결» w a x) ∧ (OT.evaluative "공사의 경영성과의 부진과 관련하여 책임이 있는" "L009920.A23.I3" w x))) ∨ (OT.evaluative "심신의 장애로 인하여 직무수행이 매우 곤란하게 된" "L009920.A23.I4" w x)) }
 
 --| 한국투자공사법 · L009920.A24.P1 · 규범 N1 (constitutive)
 --| 설치 선언
@@ -1877,7 +1874,8 @@ def A40 : SanctionB :=
     --| 부과 요건: 비밀누설자 (x 는 제13조(제28조제2항 준용 포함)를 위반하여 비밀을 누설한 사람)
     trigger := fun w x => (∃ b : Entity, («비밀누설자» w b))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한국투자공사법 · L009920.A41.P1 · 과태료 (필수, 재정경제부장관)
 def A41.P1 : SanctionB :=

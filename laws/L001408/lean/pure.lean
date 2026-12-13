@@ -17,7 +17,6 @@ opaque Sanghaedangsaja : World → Entity → Entity → Prop
 opaque Seolchi : World → Entity → Prop
 opaque Sudang2 : World → Entity → Entity → Prop
 opaque Sudang1nyeonbun1 : World → Entity → Prop
-opaque Sudang6gaewolbun1 : World → Entity → Prop
 opaque Sudangjojeong : World → Entity → Prop
 opaque Sudangjigeup1 : World → Entity → Prop
 opaque Singodaesang : World → Entity → Prop
@@ -30,6 +29,11 @@ opaque Chiryobijigeup1 : World → Entity → Prop
 opaque Hyeopjo : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
 opaque Hoegijung : World → Entity → Prop
+
+opaque QBeomjoehwakjeongbeolgeum : Quantity.Value → World → Entity → Prop
+opaque SudangQBun : Quantity.Value → World → Entity → Prop
+
+opaque Gongmuwonbeop69josayu : World → Entity → Prop
 
 opaque So : World → Entity → Prop
 
@@ -67,8 +71,6 @@ opaque Gukgagongmuwonbeopgyeolgyeok : World → Entity → Prop
 
 opaque Gukhoebeopjoebeolgeumhwakjeong : World → Entity → Prop
 
-opaque Hwakjeonghu5nyeonmigyeonggwa : World → Entity → Prop
-
 opaque Chinjokgyeolgyeok : World → Entity → Prop
 
 opaque Saram : World → Entity → Prop
@@ -84,10 +86,6 @@ opaque Hyeong : World → Entity → Prop
 opaque Beolgeum : World → Entity → Prop
 
 opaque Dangyeontoejik : World → Entity → Prop
-
-opaque Gongmuwonbeop69josayu : World → Entity → Prop
-
-opaque Gukhoebeop166jobeomjoehwakjeongbeolgeum : World → Entity → Prop
 
 opaque Gukhoeuiwonbaeujachinjok : World → Entity → Prop
 
@@ -225,8 +223,6 @@ opaque Sanghae : World → Entity → Prop
 
 opaque Chiryobijigeup : World → Entity → Entity → Prop
 
-opaque Sudang6gaewolbun : World → Entity → Entity → Prop
-
 opaque Sudang1nyeonbun : World → Entity → Entity → Prop
 
 opaque Jikmusangsanghae : World → Entity → Prop
@@ -278,7 +274,7 @@ def A4.N1 : NormB (Entity) :=
   { src := "L001408.A4"
     kind := .declaration
     subject := fun w x => (Bojwajikwon w x)
-    cond := fun w x => ((Gongmuwonbeop69josayu w x) ∨ (Gukhoebeop166jobeomjoehwakjeongbeolgeum w x) ∨ (Je3jo1hang3hohaedang w x))
+    cond := fun w x => ((Gongmuwonbeop69josayu w x) ∨ (QBeomjoehwakjeongbeolgeum (.ref "L001416.A166") w x) ∨ (Je3jo1hang3hohaedang w x))
     act := fun w x => (Dangyeontoejik w x) }
 
 def A5.N1 : NormB (Entity × Entity × Entity) :=
@@ -418,6 +414,6 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, i, e) => (Gukhoeuiwon w x)
     cond := fun w (x, i, e) => ((Jikmusangsanghae w i) ∧ (Sanghaedangsaja w i x))
-    act := fun w (x, i, e) => (((Sinchejangaein w x) → (∃ e : Entity, ((Sudang6gaewolbun1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i))) ∧ ((Jikmusangjilbyeongsamang w x) → (∃ e : Entity, ((Sudang1nyeonbun1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i)))) }
+    act := fun w (x, i, e) => (((Sinchejangaein w x) → (∃ e : Entity, ((SudangQBun (.period { months := 6 }) w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i))) ∧ ((Jikmusangjilbyeongsamang w x) → (∃ e : Entity, ((Sudang1nyeonbun1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i)))) }
 
 end Lawlean.Sym.L001408

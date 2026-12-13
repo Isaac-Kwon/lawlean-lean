@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010708
 open Lawlean Lawlean.Sym
 
-opaque «6개월이내» : World → Entity → Prop
 opaque «건강검진보건의료인» : World → Entity → Prop
 opaque «검진기관평가/1» : World → Entity → Prop
 opaque «검진자료활용» : World → Entity → Prop
@@ -289,8 +288,6 @@ def «대통령령사유».delegated : Delegated Unit :=
 opaque «지정받을수없음» : World → Entity → Entity → Prop
 
 opaque «취소날» : World → Entity → Entity → Prop
-
-opaque «2년이내» : World → Entity → Entity → Prop
 
 opaque «검진기관지정취소» : World → Entity → Prop
 
@@ -955,7 +952,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 검진기관 (검진기관 (정의어)), 부정지정 (사건 e 는 검진기관 x 가 거짓이나 부정한 방법으로 지정을 받은 것), 기준미달 (x 가 제14조제2항 검진기관 지정기준에 미달하게 된 상태), 사항위반업무 (x 가 지정받은 사항을 위반하여 업무를 행한 상태), 거짓판정 (x 가 국가건강검진 실시 결과를 거짓으로 판정한 상태), 무적격실시 (x 가 무적격자에 의해 국가건강검진을 실시하게 한 상태), 대통령령사유
     cond := fun w (x, i, e) => ((«검진기관» w i) ∧ («해당» w i) ∧ (((«부정지정/1» w i) ∨ («기준미달» w i) ∨ («사항위반업무» w i) ∨ («거짓판정» w i) ∨ («무적격실시» w i)) ∨ («대통령령사유» w i)))
     --| 행위: 지정취소 (c 는 검진기관 x 의 지정을 취소하는 처분), 업무정지 (c 는 검진기관 x 에 6개월 이내 기간 e 동안 국가건강검진 업무의 전부 또는 일부 정지를 명하는 처분), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i, e) => (∃ c : Entity, ((«지정취소» w c i) ∨ (∃ f : Entity, ((«업무정지» w f i e) ∧ («기간» w e) ∧ («6개월이내» w e))))) }
+    act := fun w (x, i, e) => (∃ c : Entity, ((«지정취소» w c i) ∨ (∃ f : Entity, ((«업무정지» w f i e) ∧ («기간» w e) ∧ (Quantity.denotes w e (.bound .le (.period { months := 6 }))))))) }
 
 --| 건강검진기본법 · L010708.A16.P2 · 규범 N2 (constitutive)
 --| 취소 후 2년간 지정 불가
@@ -967,7 +964,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 취소날 (사건 a 는 검진기관 x 의 지정이 취소된 날)
     cond := fun w (i, a, e) => ((«지정취소된검진기관» w i) ∧ («취소날» w a i))
     --| 행위: 지정받을수없음 (x 는 기간 e 동안 검진기관으로 지정받을 수 없다), 2년이내 (사건 e 는 사건 a 로부터 2년 이내인 기간)
-    act := fun w (i, a, e) => (¬ («지정받을수없음» w i e) ∨ («2년이내» w e a)) }
+    act := fun w (i, a, e) => (¬ («지정받을수없음» w i e) ∨ (Quantity.span .le ({ years := 2 }) w e a)) }
 
 --| 건강검진기본법 · L010708.A17 · 규범 N1 (obligation)
 --| 제16조 처분의 상대방은 검진기관(정의어 L010708.A3.I2). '청문' 은 정의 없이 쓰여 행정절차법 정의를 후보로 둠

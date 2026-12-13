@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001226
 open Lawlean Lawlean.Sym
 
-opaque «14일이내» : World → Entity → Prop
 opaque «갖춤/1» : World → Entity → Prop
 opaque «개시결정/2» : World → Entity → Entity → Prop
 opaque «결정송달/1» : World → Entity → Prop
@@ -93,10 +92,6 @@ opaque «적용» : World → Entity → Entity → Prop
 opaque «전달» : World → Entity → Entity → Entity → Prop
 opaque «절차외소송/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제16조» : World → Entity → Prop
-opaque «제2항결정» : World → Entity → Prop
-opaque «제2항또는제3항신고서» : World → Entity → Prop
-opaque «제42조제2항부터제4항까지적용» : World → Entity → Prop
 opaque «제기/1» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
@@ -135,6 +130,18 @@ opaque «허가/1» : World → Entity → Prop
 opaque «확장신청/1» : World → Entity → Prop
 opaque «회수/1» : World → Entity → Prop
 opaque «효력발생/1» : World → Entity → Prop
+
+opaque «□□경우» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «□결정» : Quantity.Value → World → Entity → Prop
+opaque «□또는□신고서» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□부터□까지적용» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□사유/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□소» : Quantity.Value → World → Entity → Prop
+opaque «□신청» : Quantity.Value → World → Entity → Prop
+opaque «□의경우» : Quantity.Value → World → Entity → Prop
+opaque «이의기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «이자이율□» : Quantity.Value → World → Entity → Prop
 
 opaque «소유자» : World → Entity → Entity → Prop
 
@@ -310,8 +317,6 @@ opaque «이행능력충분» : World → Entity → Prop
 
 opaque «공탁보증서요건» : World → Entity → Prop
 
-opaque «이자이율6퍼센트» : World → Entity → Prop
-
 opaque «공탁보증허가결정» : World → Entity → Prop
 
 opaque «허가결정기재» : World → Entity → Prop
@@ -480,8 +485,6 @@ opaque «합계» : World → Entity → Entity → Entity → Prop
 
 opaque «배당» : World → Entity → Entity → Prop
 
-opaque «제1항의경우» : World → Entity → Prop
-
 opaque «재산» : World → Entity → Entity → Prop
 
 opaque «기금외» : World → Entity → Prop
@@ -496,19 +499,13 @@ opaque «강제집행이의소» : World → Entity → Prop
 
 opaque «사유주장» : World → Entity → Entity → Prop
 
-opaque «제27조제2항사유» : World → Entity → Prop
-
 opaque «전속» : World → Entity → Entity → Prop
-
-opaque «민사집행법44조준용» : World → Entity → Entity → Prop
 
 opaque «관할» : World → Entity → Entity → Prop
 
 opaque «청구» : World → Entity → Prop
 
 opaque «주장» : World → Entity → Entity → Prop
-
-opaque «제27조2항사유» : World → Entity → Prop
 
 opaque «불허청구» : World → Entity → Entity → Prop
 
@@ -523,8 +520,6 @@ opaque «해사국제상사법원» : World → Entity → Prop
 opaque «전속관할» : World → Entity → Entity → Prop
 
 opaque «민사집행법46_47» : World → Entity → Prop
-
-opaque «제1항소» : World → Entity → Prop
 
 opaque «확장신청» : World → Entity → Entity → Prop
 
@@ -543,8 +538,6 @@ opaque «제한채권효력» : World → Entity → Prop
 opaque «준용대상» : World → Entity → Prop
 
 opaque «책임제한절차확장신청» : World → Entity → Prop
-
-opaque «제32조결정» : World → Entity → Prop
 
 opaque «직무수행권한» : World → Entity → Entity → Prop
 
@@ -584,8 +577,6 @@ opaque «사임» : World → Entity → Entity → Prop
 
 opaque «해임» : World → Entity → Entity → Prop
 
-opaque «제1항제2항경우» : World → Entity → Entity → Prop
-
 opaque «변제» : World → Entity → Entity → Prop
 
 opaque «책임제한절차참가» : World → Entity → Entity → Prop
@@ -605,8 +596,6 @@ opaque «강제집행염려» : World → Entity → Entity → Prop
 opaque «외국강제집행» : World → Entity → Entity → Prop
 
 opaque «지급금액» : World → Entity → Entity → Prop
-
-opaque «제3항단서» : World → Entity → Prop
 
 opaque «증거» : World → Entity → Prop
 
@@ -689,10 +678,6 @@ opaque «재판상청구» : World → Entity → Entity → Prop
 opaque «소멸» : World → Entity → Entity → Prop
 
 opaque «우선특권존속» : World → Entity → Entity → Prop
-
-opaque «제2항준용» : World → Entity → Entity → Prop
-
-opaque «제3항준용» : World → Entity → Entity → Prop
 
 opaque «신고의무» : World → Entity → Prop
 
@@ -874,8 +859,6 @@ opaque «배당표불복자» : World → Entity → Prop
 
 opaque «공고또는송달기산» : World → Entity → Entity → Prop
 
-opaque «이의기간14일» : World → Entity → Entity → Prop
-
 opaque «배당표경정» : World → Entity → Entity → Prop
 
 opaque «배당표열람비치» : World → Entity → Entity → Prop
@@ -924,8 +907,6 @@ opaque «금액확정» : World → Entity → Prop
 
 opaque «유보명령» : World → Entity → Entity → Entity → Prop
 
-opaque «제1항결정» : World → Entity → Prop
-
 opaque «법령» : World → Entity → Prop
 
 opaque «배당액수령가능» : World → Entity → Prop
@@ -949,12 +930,6 @@ opaque «배당청구» : World → Entity → Entity → Prop
 opaque «내용확정» : World → Entity → Prop
 
 opaque «신고있음» : World → Entity → Prop
-
-opaque «제71조1호채권» : World → Entity → Prop
-
-opaque «제71조2호채권» : World → Entity → Prop
-
-opaque «제71조3호채권» : World → Entity → Prop
 
 opaque «유보배당사유» : World → Entity → Entity → Prop
 
@@ -998,8 +973,6 @@ opaque «폐지신청» : World → Entity → Entity → Prop
 
 opaque «폐지결정» : World → Entity → Entity → Prop
 
-opaque «제1항신청» : World → Entity → Prop
-
 opaque «파산선고» : World → Entity → Prop
 
 opaque «책임제한절차계속» : World → Entity → Prop
@@ -1028,10 +1001,6 @@ opaque «책임제한절차개시결정» : World → Entity → Prop
 
 opaque «책임제한절차폐지결정취소확정» : World → Entity → Prop
 
-opaque «준용되는제21조제1항단서» : World → Prop
-
-opaque «준용되는제25조제2항» : World → Prop
-
 opaque «확정됨» : World → Entity → Prop
 
 opaque «폐지결정확정» : World → Entity → Prop
@@ -1055,8 +1024,6 @@ opaque «사정이의소피고» : World → Entity → Entity → Prop
 opaque «추산액» : World → Entity → Prop
 
 opaque «기금체당» : World → Entity → Entity → Prop
-
-opaque «제80조제2호사유» : World → Entity → Entity → Prop
 
 opaque «소송비용필요» : World → Entity → Entity → Prop
 
@@ -1087,10 +1054,6 @@ opaque «반환된비용» : World → Entity → Entity → Prop
 opaque «기금체당소송비용» : World → Entity → Entity → Prop
 
 opaque «공탁자로서공탁» : World → Entity → Prop
-
-opaque «제12조준용» : World → Entity → Prop
-
-opaque «제91조제5항준용» : World → Entity → Prop
 
 opaque «몰수» : World → Entity → Prop
 
@@ -1539,7 +1502,7 @@ def A13.N3 : NormB (Entity × Entity) :=
     --| 조건: 책임제한절차개시결정 (x 는 책임제한절차를 개시하는 결정)
     cond := fun w (x, i) => («책임제한절차개시결정» w i)
     --| 행위: 공탁보증서요건 (i 는 계산단위 책임한도액·이자를 담은 인증증서), 책임한도액 (x 는 책임한도액), 이자이율6퍼센트 (연 6퍼센트 비율로 산정한 이자)
-    act := fun w (x, i) => ((«공탁보증서요건» w i) ∧ («책임한도액» w i) ∧ («이자이율6퍼센트» w i)) }
+    act := fun w (x, i) => ((«공탁보증서요건» w i) ∧ («책임한도액» w i) ∧ («이자이율□» (.ratio (mkRat 6 100)) w i)) }
 
 --| 선박소유자 등의 책임제한절차에 관한 법률 · L001226.A13.P4 · 규범 N4 (obligation)
 --| 공탁명령을 갈음하여 허가하는 결정
@@ -1857,7 +1820,7 @@ def A23.N2 : NormB (Entity × Entity) :=
     --| 조건: 책임제한개시신청각하기각결정 (x 는 책임제한절차 개시의 신청을 각하하거나 기각하는 결정)
     cond := fun w (x, d) => ((«책임제한개시신청각하기각결정» w d) ∧ («즉시항고있음» w d))
     --| 행위: 준용 (x 에 제1항과 제2항을 준용함)
-    act := fun w (x, d) => (∃ e : Entity, ((∃ auto19 : Entity, ((«제16조» w auto19) ∧ («준용/2» w e auto19))) ∧ Sym.«행위자» w e x)) }
+    act := fun w (x, d) => (∃ e : Entity, ((∃ auto19 : Entity, ((Quantity.denotes w auto19 (.ref "L001226.A16")) ∧ («준용/2» w e auto19))) ∧ Sym.«행위자» w e x)) }
 
 --| 선박소유자 등의 책임제한절차에 관한 법률 · L001226.A24.P1 · 규범 N1 (obligation)
 --| 14일 이내 공탁지정일 및 연 6퍼센트 이자 조건은 조문 수치로 해석
@@ -1967,7 +1930,7 @@ def A27.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 제한채권자 (x 는 제한채권자)
     subject := fun w (x, e, c, f) => («제한채권자» w x)
     --| 조건: 책임제한절차개시 (x 는 이 법에 따른 책임제한절차가 개시된 상태 (조건)), 제1항의경우 (x 는 제27조 제1항의 경우 (책임제한절차가 개시된 경우))
-    cond := fun w (x, e, c, f) => (∃ b : Entity, ((«책임제한절차개시» w b) ∧ («제1항의경우» w b)))
+    cond := fun w (x, e, c, f) => (∃ b : Entity, ((«책임제한절차개시» w b) ∧ («□의경우» (.ref "L001226.A27.P1") w b)))
     --| 행위: 권리행사 (e 는 사건 c 에서 권리를 행사하는 것 (행위자 x)), 신청인 (x 는 신청인), 수익채무자 (x 는 수익채무자 (동일한 사고에 관하여 책임제한을 할 수 있는 신청인 외의 자)), 재산 (f 는 개체 x 의 재산), 기금외 (f 는 기금 (L001226.A27.P1) 이 아닌 것)
     act := fun w (x, e, c, f) => (∃ e c f : Entity, ((«권리행사» w e c) ∧ Sym.«행위자» w e x ∧ (∃ y : Entity, (((«신청인» w y) ∨ («수익채무자» w y)) ∧ («재산» w f y) ∧ («기금외» w f))) ∧ Sym.«대상» w e f)) }
 
@@ -1979,7 +1942,7 @@ def A29.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 신청인 (x 는 신청인), 수익채무자 (x 는 수익채무자 (동일한 사고에 관하여 책임제한을 할 수 있는 신청인 외의 자))
     subject := fun w (x, i, e) => ((«신청인» w x) ∨ («수익채무자» w x))
     --| 조건: 제27조제2항사유 (x 는 제27조제2항의 사유), 사유주장 (x 가 사유 y(제27조제2항의 사유)를 주장한다)
-    cond := fun w (x, i, e) => ((«제27조제2항사유» w i) ∧ («사유주장» w x i))
+    cond := fun w (x, i, e) => ((«□사유» (.ref "L001226.A27.P2") w i) ∧ («사유주장» w x i))
     --| 행위: 강제집행이의소 (x 는 강제집행에 대한 이의의 소)
     act := fun w (x, i, e) => (∃ e : Entity, ((«강제집행이의소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1991,7 +1954,7 @@ def A30.N1 : NormB (Entity × Entity) :=
     --| 주체: 신청인 (x 는 신청인), 수익채무자 (x 는 수익채무자 (동일한 사고에 관하여 책임제한을 할 수 있는 신청인 외의 자))
     subject := fun w (x, k) => ((«신청인» w x) ∨ («수익채무자» w x))
     --| 조건: 주장 (x 가 사유 y 를 주장한다 (제27조제2항 사유)), 제27조2항사유 (x 는 제27조제2항의 사유 (제한채권자가 신청인 또는 수익채무자 재산에 권리행사 못함)), 불허청구 (x 가 제한채권에 의한 담보권 실행의 불허를 청구한다 (사건 y 에서))
-    cond := fun w (x, k) => ((∃ auto20 : Entity, ((«제27조2항사유» w auto20) ∧ («주장» w x auto20))) ∧ («불허청구» w x k))
+    cond := fun w (x, k) => ((∃ auto20 : Entity, ((«□사유» (.ref "L001226.A27.P2") w auto20) ∧ («주장» w x auto20))) ∧ («불허청구» w x k))
     --| 행위: 제기 (x 가 소 y 를 법원에 제기한다), 담보권실행이의소 (x 는 담보권 실행에 대한 이의의 소)
     act := fun w (x, k) => (∃ e : Entity, ((«제기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («담보권실행이의소» w k))) }
 
@@ -2000,7 +1963,7 @@ def A30.N2 : NormB (Entity) :=
   { src := "L001226.A30.P2"
     kind := .declaration
     --| 주체: 제1항소 (x 는 제30조제1항에 따른 소)
-    subject := fun w k => («제1항소» w k)
+    subject := fun w k => («□소» (.ref "L001226.A30.P1") w k)
     --| 조건: 책임제한사건계속 (x 는 계속 중인 책임제한사건)
     cond := fun w k => (∃ s : Entity, («책임제한사건계속» w s))
     --| 행위: 해사국제상사법원 (x 는 해사국제상사법원), 전속관할 (법원 x 가 소 y 에 대해 전속 관할을 가진다)
@@ -2169,7 +2132,7 @@ def A40.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (b, x, e0, a, e) => («법원» w b)
     --| 조건: 사임 (e 는 관리인 x 의 사임(辭任)), 해임 (e 는 법원이 관리인 x 를 해임하는 처분), 관리인 (x 는 책임제한절차 관리인), 제1항제2항경우 (사건 e 가 사임 또는 해임 사건이다)
-    cond := fun w (b, x, e0, a, e) => ((∃ e0 : Entity, ((«사임/1» w e0) ∨ («해임/1» w e0))) ∧ («관리인» w x) ∧ («제1항제2항경우» w e0 x))
+    cond := fun w (b, x, e0, a, e) => ((∃ e0 : Entity, ((«사임/1» w e0) ∨ («해임/1» w e0))) ∧ («관리인» w x) ∧ («□□경우» (.ref "L001226.A40.P1") (.ref "L001226.A40.P2") w e0 x))
     --| 행위: 선임 (y 가 법원에 의하여 관리인 x 로 선임됨), 지체없이 (사건 a 에서 e 까지 지체 없이)
     act := fun w (b, x, e0, a, e) => (∃ e : Entity, ((«선임/1» w e) ∧ Sym.«행위자» w e b ∧ Sym.«대상» w e x ∧ (Sym.timely "지체 없이" "L001226.A21.P1" w a e))) }
 
@@ -2275,7 +2238,7 @@ def A43.N6 : NormB (Entity × Entity) :=
     --| 주체: 참가인 (x 는 책임제한절차 참가인)
     subject := fun w (x, s) => («참가인» w x)
     --| 조건: 신고서 (x 는 제한채권 신고서)
-    cond := fun w (x, s) => ((«신고서» w s) ∧ Sym.«행위자» w s x ∧ («제42조제2항부터제4항까지적용» w s))
+    cond := fun w (x, s) => ((«신고서» w s) ∧ Sym.«행위자» w s x ∧ («□부터□까지적용» (.ref "L001226.A42.P2") (.ref "L001226.A42.P4") w s))
     --| 행위: 기재사항 (x 는 신청서 y 에 적어야 하는 사항 중 하나), 제한채권분류 (c 는 상법 제770조제1항 각 호 구분에 따른 제한채권 분류)
     act := fun w (x, s) => (∃ c : Entity, ((«기재사항» w s c) ∧ («제한채권분류/1» w c))) }
 
@@ -2286,7 +2249,7 @@ def A43.N7 : NormB (Entity × Entity) :=
     --| 주체: 참가인 (x 는 책임제한절차 참가인)
     subject := fun w (x, s) => («참가인» w x)
     --| 조건: 신고서 (x 는 제한채권 신고서)
-    cond := fun w (x, s) => ((«신고서» w s) ∧ Sym.«행위자» w s x ∧ («제2항또는제3항신고서» w s))
+    cond := fun w (x, s) => ((«신고서» w s) ∧ Sym.«행위자» w s x ∧ («□또는□신고서» (.ref "L001226.A43.P2") (.ref "L001226.A43.P3") w s))
     --| 행위: 증거서류 (x 는 증거서류 또는 그 등본·초본), 첨부 (x 를 신고서 y 에 첨부한다)
     act := fun w (x, s) => (∃ d : Entity, ((«증거서류» w d) ∧ («첨부» w d s))) }
 
@@ -2372,7 +2335,7 @@ def A48.N2 : NormB (Entity × Entity) :=
     --| 주체: 결정 (x 는 결정)
     subject := fun w (x, d) => (∃ d : Entity, ((«결정» w d) ∧ Sym.«대상» w d x))
     --| 조건: 제1항결정 (d 는 제72조제1항에 따른 결정)
-    cond := fun w (x, d) => (∃ d : Entity, («제1항결정» w d))
+    cond := fun w (x, d) => (∃ d : Entity, («□결정» (.ref "L001226.A48.P1") w d))
     --| 행위: 즉시항고제기 (e 는 재판 y 에 대한 즉시항고 제기 행위)
     act := fun w (x, d) => (∃ e : Entity, ((«즉시항고제기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d)) }
 
@@ -2616,7 +2579,7 @@ def A59.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 불복자 (x 는 사정의 재판에 불복하는 자 (관리인 제외)), 사정재판 (x 는 사정의 재판 (책임제한절차에서 채권 조사 결과에 대한 결정)), 송달받음 (자 x 가 결정 d 의 송달을 받음)
     subject := fun w (x, d, k) => ((«불복자» w x) ∧ («사정재판» w d) ∧ («송달받음» w x d))
     --| 조건: 송달받음 (자 x 가 결정 d 의 송달을 받음), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, d, k) => (∃ e : Entity, ((«송달받음» w x d) ∧ («기간» w e) ∧ («14일이내» w e)))
+    cond := fun w (x, d, k) => (∃ e : Entity, ((«송달받음» w x d) ∧ («기간» w e) ∧ (Quantity.denotes w e (.bound .le (.period { days := 14 })))))
     --| 행위: 이의의소 (x 는 이의의 소), 제기 (x 가 소 y 를 법원에 제기한다)
     act := fun w (x, d, k) => (∃ k : Entity, ((«이의의소» w k) ∧ («제기» w k x))) }
 
@@ -2914,7 +2877,7 @@ def A68.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 배당표불복자 (x 는 배당표에 불복하는 자)
     subject := fun w (x, d, a) => («배당표불복자» w x)
     --| 조건: 배당표불복자 (x 는 배당표에 불복하는 자), 공고또는송달기산 (x 는 제67조 공고일 또는 배당표 등본 송달일 중 하나를 기산점으로 하는 날), 이의기간14일 (a 는 기산점 x 부터 14일 이내의 기간)
-    cond := fun w (x, d, a) => (∃ g : Entity, ((«배당표불복자» w x) ∧ (∃ g : Entity, («공고또는송달기산» w g x)) ∧ («이의기간14일» w a g)))
+    cond := fun w (x, d, a) => (∃ g : Entity, ((«배당표불복자» w x) ∧ (∃ g : Entity, («공고또는송달기산» w g x)) ∧ («이의기간□» (.period { days := 14 }) w a g)))
     --| 행위: 이의신청 (x 가 사건 e 에서 이의를 신청하는 행위)
     act := fun w (x, d, a) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e d ∧ Sym.«내용» w e d)) }
 
@@ -3032,7 +2995,7 @@ def A70.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, s) => («신청자» w x)
     --| 조건: 제1항신청 (사건 e 는 L001226.A81.P1 의 신청이다)
-    cond := fun w (x, s) => (∃ p : Entity, ((«제1항신청» w p) ∧ Sym.«행위자» w p x ∧ Sym.«대상» w p s))
+    cond := fun w (x, s) => (∃ p : Entity, ((«□신청» (.ref "L001226.A70.P1") w p) ∧ Sym.«행위자» w p x ∧ Sym.«대상» w p s))
     --| 행위: 서면 (x 는 서면)
     act := fun w (x, s) => («서면» w s) }
 
@@ -3202,7 +3165,7 @@ def A81.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (b, k, e) => («법원» w b)
     --| 조건: 제1항신청 (사건 e 는 L001226.A81.P1 의 신청이다), 책임제한절차 (x 는 책임제한절차)
-    cond := fun w (b, k, e) => ((«제1항신청» w e) ∧ («책임제한절차» w k))
+    cond := fun w (b, k, e) => ((«□신청» (.ref "L001226.A81.P1") w e) ∧ («책임제한절차» w k))
     --| 행위: 폐지결정 (사건 e 에서 법원 b 가 책임제한절차 k 를 폐지하는 결정을 한다)
     act := fun w (b, k, e) => (∃ d : Entity, ((«폐지결정» w d b) ∧ Sym.«대상» w d k)) }
 
@@ -3318,7 +3281,7 @@ def A90.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리인 (x 는 책임제한절차 관리인)
     subject := fun w (x, c, f) => («관리인» w x)
     --| 조건: 제80조제2호사유 (x 에 대해 제80조제2호에 해당하고 같은 조 단서 사유가 있음), 소송비용필요 (x 가 사정이의소 피고로 소송 수행을 위해 소송비용 c 가 필요함), 비용등 (x 는 책임제한절차에 든 비용등 (약칭 정의)), 기금 (x 는 이 법에서 정하는 기금)
-    cond := fun w (x, c, f) => (((«제80조제2호사유» w x c) ∨ («소송비용필요» w x c)) ∧ («비용등» w c) ∧ («기금» w f))
+    cond := fun w (x, c, f) => (((«□사유/1.2» (.ref "L001226.A80.I2") w x c) ∨ («소송비용필요» w x c)) ∧ («비용등» w c) ∧ («기금» w f))
     --| 행위: 체당허가 (x 가 사건 e 에 대해 법원의 허가를 받은 체당), 추산액 (c 는 비용등의 추산액), 기금체당 (c 가 기금 f 로부터 체당된 사건)
     act := fun w (x, c, f) => (∃ e : Entity, ((«체당허가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («추산액» w c) ∧ («기금체당» w c f))) }
 
@@ -3365,7 +3328,7 @@ def A91.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, d, y) => («법원» w x)
     --| 조건: 결정 (x 는 결정)
-    cond := fun w (x, d, y) => ((«결정» w d) ∧ («제2항결정» w d))
+    cond := fun w (x, d, y) => ((«결정» w d) ∧ («□결정» (.ref "L001226.A91.P2") w d))
     --| 행위: 결정송달 (사건 e 에서 결정 d 를 관리인과 신청인에게 송달하는 행위), 관리인 (x 는 책임제한절차 관리인), 신청인 (x 는 신청인)
     act := fun w (x, d, y) => (∃ z : Entity, (∃ e : Entity, ((«결정송달/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ Sym.«상대방» w e z ∧ («관리인» w z) ∧ («신청인» w y)))) }
 
@@ -3427,7 +3390,8 @@ def A93.P1 : SanctionB :=
     --| 부과 요건: 뇌물수수등 (x 가 그 직무에 관하여 뇌물을 수수·요구·약속함)
     trigger := fun w x => («뇌물수수등» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 선박소유자 등의 책임제한절차에 관한 법률 · L001226.A93.P2 · 몰수 (필수, 법원)
 def A93.P2.S1 : SanctionB :=
@@ -3457,7 +3421,8 @@ def A94 : SanctionB :=
     --| 부과 요건: 뇌물약속또는제공 (x 가 사건 e 로 뇌물을 약속하거나 제공하거나 제공 의사를 표시함)
     trigger := fun w x => (∃ e : Entity, («뇌물약속또는제공» w e x))
     capOk := fun w x m => (True → m ≤ 200)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 선박소유자 등의 책임제한절차에 관한 법률 · L001226 · 형벌 (필수, 법원)
 def A95.P1 : SanctionB :=

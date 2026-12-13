@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012524
 open Lawlean Lawlean.Sym
 
-opaque «10억원» : World → Entity → Prop
-opaque «15개월이상» : World → Entity → Prop
 opaque «감항성자격증명» : World → Entity → Entity → Prop
 opaque «감항성확보대상제작자» : World → Entity → Prop
 opaque «감항성확인/1» : World → Entity → Prop
@@ -67,16 +65,11 @@ opaque «권한일부» : World → Entity → Entity → Prop
 opaque «금액이하» : World → Entity → Entity → Prop
 opaque «금지행위/2» : World → Entity → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기간12개월이내미갱신» : World → Entity → Entity → Entity → Prop
-opaque «기간5년» : World → Entity → Prop
-opaque «기간6개월이내» : World → Entity → Prop
-opaque «기간상한6개월» : World → Entity → Prop
 opaque «기록보관/3» : World → Entity → Entity → Entity → Prop
 opaque «기장외조종사» : World → Entity → Prop
 opaque «기준부적합/2» : World → Entity → Entity → Prop
 opaque «기준적용대체의사» : World → Entity → Prop
 opaque «기준준수요구/1» : World → Entity → Prop
-opaque «기한7일이상/1» : World → Entity → Prop
 opaque «긴급지정취소/3» : World → Entity → Entity → Entity → Prop
 opaque «긴급항공기지정» : World → Entity → Entity → Prop
 opaque «남은기간/1» : World → Entity → Prop
@@ -282,26 +275,7 @@ opaque «정지사유소멸/1» : World → Entity → Prop
 opaque «정지처분» : World → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
-opaque «제36조적용» : World → Entity → Prop
-opaque «제37조2항적용» : World → Entity → Prop
 opaque «제3자제공/1» : World → Entity → Prop
-opaque «제3호» : World → Entity → Prop
-opaque «제44조1항적용» : World → Entity → Prop
-opaque «제53조» : World → Entity → Prop
-opaque «제67조» : World → Entity → Prop
-opaque «제68조제1호» : World → Entity → Prop
-opaque «제68조제2호» : World → Entity → Prop
-opaque «제68조제3호» : World → Entity → Prop
-opaque «제77조제1항제7호» : World → Entity → Prop
-opaque «제79조» : World → Entity → Prop
-opaque «제84조제1항» : World → Entity → Prop
-opaque «제90조» : World → Entity → Prop
-opaque «제90조의2» : World → Entity → Prop
-opaque «제90조의3» : World → Entity → Prop
-opaque «제91조제1항사유» : World → Entity → Entity → Prop
-opaque «제91조제1항제2호해당» : World → Entity → Prop
-opaque «제93조» : World → Entity → Prop
-opaque «제94조» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «제외조항» : World → Entity → Prop
@@ -316,7 +290,6 @@ opaque «조종연습자» : World → Entity → Prop
 opaque «조종연습허가받음» : World → Entity → Prop
 opaque «조종연습허가서지님» : World → Entity → Entity → Prop
 opaque «조치» : World → Entity → Prop
-opaque «주기5년» : World → Entity → Prop
 opaque «주체» : World → Entity → Entity → Prop
 opaque «준수/1» : World → Entity → Prop
 opaque «준수/3» : World → Entity → Entity → Entity → Prop
@@ -409,11 +382,31 @@ opaque «효력정지된자» : World → Entity → Prop
 opaque «효력정지명령/1» : World → Entity → Prop
 opaque «효력정지명령/3» : World → Entity → Entity → Entity → Prop
 opaque «효력정지중» : World → Entity → Prop
-opaque «효력정지후12개월» : World → Entity → Entity → Prop
-opaque «효력정지후12개월내미갱신» : World → Entity → Entity → Prop
 opaque «훈련운영기준발급/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «훈련운영기준변경/3» : World → Entity → Entity → Entity → Prop
 opaque «훼손» : World → Entity → Prop
+
+opaque «□□적용제외» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□적용제외» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□죄/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□징역» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간□미갱신» : Quantity.Value → World → Entity → Entity → Entity → Prop
+opaque «기간상한□» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «발생일□자율보고» : Quantity.Value → World → Entity → Entity → Prop
+opaque «자격취소후□경과전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «정지기간□» : Quantity.Value → World → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
+opaque «취소처분후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «피로관리□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «효력정지후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «효력정지후□미갱신» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -618,10 +611,6 @@ opaque «말소등록신청» : World → Entity → Entity → Prop
 opaque «국토교통부령위임사항» : World → Entity → Prop
 def «국토교통부령위임사항».delegated : Delegated Unit :=
   { src := "L012524.A15", instrument := "국토교통부령", what := "말소등록증명서 발급의 방법 (제15조제4항)" }
-
-opaque «기한15일이내» : World → Entity → Entity → Prop
-
-opaque «기한7일이상» : World → Entity → Entity → Prop
 
 opaque «청구» : World → Entity → Prop
 
@@ -905,8 +894,6 @@ opaque «자격증명불가» : World → Entity → Prop
 
 opaque «최저연령미만» : World → Entity → Prop
 
-opaque «취소처분후2년미경과» : World → Entity → Prop
-
 opaque «군인항공기관제» : World → Entity → Entity → Prop
 
 opaque «국방부장관» : World → Entity → Prop
@@ -1102,8 +1089,6 @@ opaque «자격증명서소지» : World → Entity → Entity → Prop
 opaque «항공업무수행» : World → Entity → Entity → Prop
 
 opaque «항공신체검사증명서소지» : World → Entity → Entity → Prop
-
-opaque «제35조해당» : World → Entity → Prop
 
 opaque «항공업무» : World → Entity → Prop
 
@@ -1349,8 +1334,6 @@ opaque «교육과정시작수료» : World → Entity → Entity → Prop
 
 opaque «교육과정개시종료일» : World → Entity → Entity → Prop
 
-opaque «10일이내» : World → Entity → Entity → Prop
-
 opaque «장관» : World → Entity → Prop
 
 opaque «지정기간경과» : World → Entity → Entity → Prop
@@ -1515,8 +1498,6 @@ opaque «기록보관» : World → Entity → Entity → Prop
 
 opaque «승무시간기록» : World → Entity → Prop
 
-opaque «피로관리제1항제1호» : World → Entity → Entity → Prop
-
 opaque «흡연» : World → Entity → Prop
 
 opaque «객실업무» : World → Entity → Entity → Prop
@@ -1592,8 +1573,6 @@ opaque «공개» : World → Entity → Entity → Prop
 opaque «접수내용» : World → Entity → Entity → Prop
 
 opaque «자율보고한사람» : World → Entity → Prop
-
-opaque «발생일10일이내자율보고» : World → Entity → Entity → Prop
 
 opaque «고의중대과실발생» : World → Entity → Entity → Prop
 
@@ -1790,8 +1769,6 @@ opaque «긴급항공기» : World → Entity → Prop
 opaque «긴급업무지정신청» : World → Entity → Entity → Prop
 
 opaque «긴급업무수행운항» : World → Entity → Entity → Prop
-
-opaque «제66조제68조적용제외» : World → Entity → Prop
 
 opaque «긴급지정취소» : World → Entity → Entity → Prop
 
@@ -2327,8 +2304,6 @@ opaque «국제조약이행사항» : World → Entity → Entity → Prop
 
 opaque «방해요소제거사항» : World → Entity → Entity → Prop
 
-opaque «정지기간6개월이내» : World → Entity → Prop
-
 opaque «운항정지명» : World → Entity → Entity → Prop
 
 opaque «운항규정정비규정인가» : World → Entity → Entity → Prop
@@ -2572,10 +2547,6 @@ opaque «자격증명취득» : World → Entity → Entity → Prop
 
 opaque «자격증명결격» : World → Entity → Entity → Prop
 
-opaque «17세미만» : World → Entity → Prop
-
-opaque «자격취소후2년경과전» : World → Entity → Entity → Prop
-
 opaque «취소처분받음» : World → Entity → Entity → Prop
 
 opaque «탑승» : World → Entity → Entity → Prop
@@ -2711,10 +2682,6 @@ opaque «자격한정외종류» : World → Entity → Entity → Prop
 opaque «허가신청» : World → Entity → Entity → Prop
 
 opaque «조종연습허가서» : World → Entity → Prop
-
-opaque «제109조적용» : World → Entity → Prop
-
-opaque «제111조적용» : World → Entity → Prop
 
 opaque «준용_검사증명» : World → Entity → Prop
 
@@ -2964,15 +2931,11 @@ opaque «공공목적비행» : World → Entity → Entity → Prop
 
 opaque «안전관리방안마련» : World → Entity → Prop
 
-opaque «제129조제1항적용제외» : World → Entity → Entity → Prop
-
 opaque «소관행정기관장» : World → Entity → Prop
 
 opaque «보고받음» : World → Entity → Entity → Prop
 
 opaque «알림» : World → Entity → Prop
-
-opaque «제129조제3항적용» : World → Entity → Prop
 
 opaque «대통령령공공기관지정» : World → Entity → Prop
 def «대통령령공공기관지정».delegated : Delegated Unit :=
@@ -3128,8 +3091,6 @@ opaque «비행장파손» : World → Entity → Entity → Prop
 
 opaque «항공상위험발생» : World → Entity → Entity → Prop
 
-opaque «징역10년» : World → Entity → Prop
-
 opaque «미수범» : World → Entity → Prop
 
 opaque «미수범처벌» : World → Entity → Prop
@@ -3146,11 +3107,7 @@ opaque «항공기탑승자» : World → Entity → Entity → Prop
 
 opaque «폭력행사» : World → Entity → Entity → Prop
 
-opaque «제1항죄» : World → Entity → Entity → Prop
-
 opaque «기장이탈위반» : World → Entity → Entity → Prop
-
-opaque «5년이하징역» : World → Entity → Prop
 
 opaque «감항증명받지않음» : World → Entity → Prop
 
@@ -3190,10 +3147,6 @@ opaque «정비명의업무수행» : World → Entity → Entity → Prop
 
 opaque «대여알선» : World → Entity → Entity → Prop
 
-opaque «징역3년3천만원» : World → Entity → Prop
-
-opaque «징역2년2천만원» : World → Entity → Prop
-
 opaque «주류등영향업무불능» : World → Entity → Prop
 
 --| 항공안전법 · L012524.A57.P1 · 정의 «주류등»
@@ -3217,8 +3170,6 @@ opaque «항공안전의무보고» : World → Entity → Entity → Prop
 
 opaque «불이익조치» : World → Entity → Entity → Prop
 
-opaque «제61조제3항위반» : World → Entity → Prop
-
 opaque «과실행위» : World → Entity → Entity → Prop
 
 opaque «파손» : World → Entity → Entity → Prop
@@ -3228,8 +3179,6 @@ opaque «위험발생» : World → Entity → Entity → Prop
 opaque «중과실» : World → Entity → Prop
 
 opaque «업무상과실» : World → Entity → Prop
-
-opaque «제149조1항죄» : World → Entity → Prop
 
 opaque «표시됨» : World → Entity → Prop
 
@@ -3262,8 +3211,6 @@ opaque «안전명령미이행» : World → Entity → Entity → Prop
 opaque «서류싣기위반» : World → Entity → Entity → Prop
 
 opaque «운항정지명령위반» : World → Entity → Entity → Prop
-
-opaque «처벌벌금1천만원» : World → Entity → Prop
 
 opaque «보고하지않음» : World → Entity → Prop
 
@@ -3298,20 +3245,6 @@ opaque «무선설비미설치운용» : World → Entity → Entity → Prop
 opaque «이착륙장외이륙» : World → Entity → Entity → Prop
 
 opaque «통제공역비행» : World → Entity → Entity → Prop
-
-opaque «처벌징역3년3천만원» : World → Entity → Prop
-
-opaque «처벌징역2년2천만원» : World → Entity → Prop
-
-opaque «처벌징역1년1천만원» : World → Entity → Prop
-
-opaque «처벌징역6개월500만원» : World → Entity → Prop
-
-opaque «처벌벌금2천만원» : World → Entity → Prop
-
-opaque «처벌벌금500만원» : World → Entity → Prop
-
-opaque «처벌벌금300만원» : World → Entity → Prop
 
 opaque «무선설비미설치» : World → Entity → Prop
 
@@ -3423,7 +3356,7 @@ def «검사관» : World → Entity → Prop :=
 
 --| 항공안전법 · L012524.A48_5.P1 · 정의 «과징금상한10억»
 def «과징금상한10억» : World → Entity → Prop :=
-  fun w c => ((«과징금» w c) ∧ (∃ auto1 : Entity, ((«10억원» w auto1) ∧ («금액이하» w c auto1))))
+  fun w c => ((«과징금» w c) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.money 1000000000)) ∧ («금액이하» w c auto1))))
 
 --| 항공안전법 · L012524.A7.P1 · 정의 «소유등»
 def «소유등» : World → Entity → Entity → Prop :=
@@ -3581,7 +3514,7 @@ def A4.N2 : NormB (Entity × Entity) :=
     --| 조건: 공공목적긴급운항 (국가기관등항공기의 공공목적 긴급 운항), 운항 (x 가 항공기 y 를 운항하려 하는 상태)
     cond := fun w (x, k) => ((OT.evaluative "재해·재난 등으로 인한 수색·구조, 화재의 진화, 응급환자 후송, 그 밖에 국토교통부령으로 정하는 공공목적으로 긴급히 운항(훈련 포함)" "L012524.A4.P2" w k) ∧ («운항» w k x))
     --| 행위: 비적용조항 (조항 y 가 사건 e 에서 적용되지 않는다)
-    act := fun w (x, k) => ((∃ auto5 : Entity, ((«제53조» w auto5) ∧ («비적용조항» w k auto5))) ∧ (∃ auto6 : Entity, ((«제67조» w auto6) ∧ («비적용조항» w k auto6))) ∧ (∃ auto7 : Entity, ((«제68조제1호» w auto7) ∧ («비적용조항» w k auto7))) ∧ (∃ auto8 : Entity, ((«제68조제2호» w auto8) ∧ («비적용조항» w k auto8))) ∧ (∃ auto9 : Entity, ((«제68조제3호» w auto9) ∧ («비적용조항» w k auto9))) ∧ (∃ auto10 : Entity, ((«제77조제1항제7호» w auto10) ∧ («비적용조항» w k auto10))) ∧ (∃ auto11 : Entity, ((«제79조» w auto11) ∧ («비적용조항» w k auto11))) ∧ (∃ auto12 : Entity, ((«제84조제1항» w auto12) ∧ («비적용조항» w k auto12)))) }
+    act := fun w (x, k) => ((∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L012524.A53")) ∧ («비적용조항» w k auto5))) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.ref "L012524.A67")) ∧ («비적용조항» w k auto6))) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ref "L012524.A68.I1")) ∧ («비적용조항» w k auto7))) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.ref "L012524.A68.I2")) ∧ («비적용조항» w k auto8))) ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.ref "L012524.A68.I3")) ∧ («비적용조항» w k auto9))) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.ref "L012524.A77.P1.I7")) ∧ («비적용조항» w k auto10))) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.ref "L012524.A79")) ∧ («비적용조항» w k auto11))) ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.ref "L012524.A84.P1")) ∧ («비적용조항» w k auto12)))) }
 
 --| 항공안전법 · L012524.A4.P3 · 규범 N4 (obligation)
 --| 제59조·제61조·제62조제5항·제6항에 따라 보고받은 사실
@@ -3617,7 +3550,7 @@ def A6.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, c) => True
     --| 행위: 수립 (사건 e 에서 행위자가 개체 c 를 수립함), 항공안전정책기본계획 (x 는 국가항공안전정책에 관한 5년 주기 기본계획)
-    act := fun w (x, e, c) => (∃ e c : Entity, ((«수립» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («항공안전정책기본계획» w c) ∧ («주기5년» w e))) }
+    act := fun w (x, e, c) => (∃ e c : Entity, ((«수립» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («항공안전정책기본계획» w c) ∧ («주기□» (.period { years := 5 }) w e))) }
 
 --| 항공안전법 · L012524.A6.P2.I1 · 규범 N2 (obligation)
 --| 목록 항목 I1: 항공안전정책의 목표 및 전략
@@ -3989,7 +3922,7 @@ def A15.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 소유자등
     subject := fun w (x, i, e, d) => («소유자등» w x)
     --| 조건: 등록항공기 (x 는 등록된 항공기), 소유자등, 사유발생 (x 에게 감항성 영향 설비 이전·증설·품질관리체계 변경 등 국토교통부령 사유가 발생함 (사건 k)), 말소사유 (i 는 제15조제1항 각 호의 말소 사유), 기한15일이내 (사건 a 로부터 b 까지 15일 이내)
-    cond := fun w (x, i, e, d) => ((«등록항공기» w i) ∧ («소유자등» w x) ∧ («사유발생» w x i) ∧ (∃ auto16 : Entity, ((«사유발생/1» w auto16) ∧ («말소사유» w auto16 i))) ∧ («기한15일이내» w d e))
+    cond := fun w (x, i, e, d) => ((«등록항공기» w i) ∧ («소유자등» w x) ∧ («사유발생» w x i) ∧ (∃ auto16 : Entity, ((«사유발생/1» w auto16) ∧ («말소사유» w auto16 i))) ∧ (Quantity.span .le ({ days := 15 }) w d e))
     --| 행위: 말소등록신청 (사건 e 에서 x 가 항공기 말소등록을 신청함)
     act := fun w (x, i, e, d) => (∃ e c : Entity, ((«말소등록신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c))
     --| 면제: -
@@ -4003,7 +3936,7 @@ def A15.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y, i, e) => («국토교통부장관» w x)
     --| 조건: 등록항공기 (x 는 등록된 항공기), 소유자등, 말소등록신청 (사건 e 에서 x 가 항공기 말소등록을 신청함), 기한7일이상 (최고 기간이 7일 이상임)
-    cond := fun w (x, y, i, e) => (∃ d : Entity, ((«등록항공기» w i) ∧ («소유자등» w y) ∧ ¬ («말소등록신청/1» w e) ∧ («기한7일이상/1» w d)))
+    cond := fun w (x, y, i, e) => (∃ d : Entity, ((«등록항공기» w i) ∧ («소유자등» w y) ∧ ¬ («말소등록신청/1» w e) ∧ («기한□» (.bound .ge (.period { days := 7 })) w d)))
     --| 행위: 최고 (사건 e 는 일정 기간을 정하여 행위를 할 것을 요구하는 행위), 말소등록신청 (사건 e 에서 x 가 항공기 말소등록을 신청함)
     act := fun w (x, y, i, e) => (∃ e c : Entity, ((«최고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (∃ auto17 : Entity, ((«말소등록신청/1» w auto17) ∧ Sym.«대상» w c auto17)))) }
 
@@ -4388,7 +4321,7 @@ def A25.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 거짓부정취득 (소음기준적합증명 c 가 거짓 또는 그 밖의 부정한 방법으로 받아짐), 증명당시기준부적합 (항공기 i 가 소음기준적합증명 당시 기술기준에 부적합하게 됨)
     cond := fun w (x, c, i, z) => ((«거짓부정취득» w c) ∨ («증명당시기준부적합» w i))
     --| 행위: 취소처분 (x 는 증명의 취소 처분), 6개월이내 (6개월 이내의 기간), 효력정지명령 (국토부장관이 y 에 대해 x 의 효력정지를 명함)
-    act := fun w (x, c, i, z) => ((«취소처분/2» w x c) ∨ ((OT.evaluative "6개월 이내의 기간" "L012524.A25.P3" w z) ∧ («효력정지명령/3» w x c z))) }
+    act := fun w (x, c, i, z) => ((«취소처분/2» w x c) ∨ ((Quantity.denotes w z (.bound .le (.period { months := 6 }))) ∧ («효력정지명령/3» w x c z))) }
 
 --| 항공안전법 · L012524.A26 · 규범 N1 (permission)
 --| 요구 상대 y 는 형식증명 수령자 또는 소유자등
@@ -4458,7 +4391,7 @@ def A27.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 형식승인 (사건 e 에서 x 가 대상 c 에 대해 기술표준품형식승인을 받음), 부정취득 (사람 x 가 거짓이나 부정한 방법으로 증명 c 를 받음), 기준부적합 (기술표준품이 승인 당시 기준에 부적합하게 된 상태)
     cond := fun w (x, c, e) => ((«형식승인/1» w c) ∧ ((«부정취득/1» w c) ∨ («기준부적합» w c)))
     --| 행위: 형식승인취소 (사건 e 에서 장관 x 가 형식승인 c 를 취소함), 효력정지 (x 는 증명의 효력 정지 처분 (1년 이내))
-    act := fun w (x, c, e) => (∃ e : Entity, ((«형식승인취소» w e c) ∨ ((«효력정지/2» w e c) ∧ («기간6개월이내» w e))))
+    act := fun w (x, c, e) => (∃ e : Entity, ((«형식승인취소» w e c) ∨ ((«효력정지/2» w e c) ∧ («기간□» (.bound .le (.period { months := 6 })) w e))))
     --| 면제: -
     exempt := fun w (x, c, e) => False
     --| 대체 이행: -
@@ -4598,7 +4531,7 @@ def A34.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 자격증명불가 (x 는 자격증명을 받을 수 없는 사람), 최저연령미만 (x 는 각 목의 구분에 따른 나이 미만인 사람), 취소처분후2년미경과 (x 는 제43조제1항에 따른 자격증명 취소처분을 받고 그 취소일부터 2년이 지나지 아니한 사람)
-    act := fun w x => ((«자격증명불가» w x) ↔ ((«최저연령미만» w x) ∨ («취소처분후2년미경과» w x))) }
+    act := fun w x => ((«자격증명불가» w x) ↔ ((«최저연령미만» w x) ∨ («취소처분후□미경과» (.period { years := 2 }) w x))) }
 
 --| 항공안전법 · L012524.A34.P3 · 규범 N3 (permission)
 --| 제1항·제2항에도 불구하고 (override N1,N2)
@@ -4738,7 +4671,7 @@ def A37.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 한정가능 (x 는 사건 e 에서 자격증명 c 에 대해 한정을 할 수 있다), 자격증명한정 (x 자격증명을 종류·등급·형식별로 한정함)
     act := fun w (x, e, c) => (∃ e c : Entity, ((«한정가능» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («자격증명한정» w e c)))
     --| 면제: 전문항공교통관제사자격증명 (c 는 전문항공교통관제사 자격증명 또는 그 한정이다)
-    exempt := fun w (x, e, c) => (∃ c : Entity, ((«전문항공교통관제사자격증명» w c) ∧ (∃ auto28 : Entity, ((«제3호» w auto28) ∧ («한정방식» w c auto28))))) }
+    exempt := fun w (x, e, c) => (∃ c : Entity, ((«전문항공교통관제사자격증명» w c) ∧ (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.ref "L012524.A37.P1.I3")) ∧ («한정방식» w c auto28))))) }
 
 --| 항공안전법 · L012524.A37.P2 · 규범 N2 (prohibition)
 --| 종사 금지 대상 항공업무 i 는 한정된 범위 밖의 것
@@ -4956,7 +4889,7 @@ def A39_4.N2 : NormB (Entity × Entity) :=
   { src := "L012524.A39_4.P2"
     kind := .obligation
     --| 주체: 항공종사자, 제35조해당 (x 가 제35조 제1호~제4호·제7호·제7호의2 에 해당하는 항공종사자이다)
-    subject := fun w (x, i) => ((«항공종사자» w x) ∧ («제35조해당» w x))
+    subject := fun w (x, i) => ((«항공종사자» w x) ∧ («□해당» (.ref "L012524.A35") w x))
     --| 조건: 항공업무 (i 는 항공업무이다), 항공업무수행 (x 가 항공업무 i 를 수행한다)
     cond := fun w (x, i) => ((«항공업무» w i) ∧ («항공업무수행» w x i))
     --| 행위: 항공신체검사증명서소지 (x 가 항공업무 i 수행 중 항공신체검사증명서를 함께 소지한다)
@@ -5133,7 +5066,7 @@ def A46.N1 : NormB (Entity) :=
     --| 조건: 조종연습 (x 가 항공기 i 에 탑승하여 조종연습을 한다), 자격증명 (x 는 자격증명이다), 감독하조종연습 (x 가 조종을 감독하여 사람 y 가 항공기 i 를 조종연습함)
     cond := fun w x => ((«조종연습/1» w x) ∧ (∃ e : Entity, ((«자격증명» w e) ∧ Sym.«행위자» w e x)) ∧ («감독하조종연습» w x x))
     --| 행위: -
-    act := fun w x => (¬ («제36조적용» w x) ∧ ¬ («제37조2항적용» w x) ∧ ¬ («제44조1항적용» w x)) }
+    act := fun w x => (¬ («□적용» (.ref "L012524.A36") w x) ∧ ¬ («□적용» (.ref "L012524.A37.P2") w x) ∧ ¬ («□적용» (.ref "L012524.A44.P1") w x)) }
 
 --| 항공안전법 · L012524.A46.P2 · 규범 N2 (obligation)
 --| 국토교통부령 위임 부분은 vocab delegated 로 처리
@@ -5411,7 +5344,7 @@ def A48.N14 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 교육과정시작수료 (사람 x 가 교육과정 y 를 시작하거나 수료함), 교육과정개시종료일 (교육과정 y 의 개시일 또는 종료일 z)
     cond := fun w (x, y, z, e) => ((«교육과정시작수료» w y z) ∧ («교육과정개시종료일» w z e))
     --| 행위: 명단제출 (전문교육기관 x 가 교육과정 y 의 명단을 기준일 z 로부터 10일 이내에 장관에게 제출함), 10일이내 (사건 a 로부터 b 까지 10일 이내)
-    act := fun w (x, y, z, e) => (∃ e2 : Entity, ((«명단제출/4» w e2 x z e) ∧ («10일이내» w e e2))) }
+    act := fun w (x, y, z, e) => (∃ e2 : Entity, ((«명단제출/4» w e2 x z e) ∧ (Quantity.span .le ({ days := 10 }) w e e2))) }
 
 --| 항공안전법 · L012524.A48_2.P1 · 규범 N1 (constitutive)
 --| 국내 5년, 국외 2년의 기간 구분은 원문 수치 그대로
@@ -5457,7 +5390,7 @@ def A48_2.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, b, e) => True
     --| 조건: 효력정지 (x 는 증명의 효력 정지 처분 (1년 이내))
-    cond := fun w (x, b, e) => ((«효력정지/2» w e b) ∧ («기간12개월이내미갱신» w e x b))
+    cond := fun w (x, b, e) => ((«효력정지/2» w e b) ∧ («기간□미갱신» (.bound .le (.period { months := 12 })) w e x b))
     --| 행위: 효력소멸 (지정 y 가 효력을 잃음 (사건 e))
     act := fun w (x, b, e) => (∃ e2 : Entity, («효력소멸» w e2 b)) }
 
@@ -5700,9 +5633,9 @@ def A56.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 항공운송사업자 (항공운송사업자), 항공기사용사업자 (항공기사용사업자), 소유자등
     subject := fun w (x, y, r, e) => ((«항공운송사업자» w x) ∨ («항공기사용사업자» w x) ∨ («소유자등» w x))
     --| 조건: 승무원 (x 는 승무원), 운항관리사 (x 는 운항관리사 자격증명), 피로관리제1항제1호 (x 가 제1항제1호에 따라 y 의 피로를 관리함)
-    cond := fun w (x, y, r, e) => (((«승무원» w y) ∨ («운항관리사» w y)) ∧ («피로관리제1항제1호» w x y))
+    cond := fun w (x, y, r, e) => (((«승무원» w y) ∨ («운항관리사» w y)) ∧ («피로관리□» (.ref "L012524.A56.P1.I1") w x y))
     --| 행위: 기록보관 (x 가 기록 y 를 15개월 이상 보관함), 승무시간기록 (승무시간등 또는 운항관리사 근무시간에 대한 기록), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, r, e) => (∃ e : Entity, ((«기록보관/3» w e x r) ∧ («승무시간기록» w r) ∧ (∃ auto30 : Entity, ((«15개월이상» w auto30) ∧ («기간/2» w e auto30))))) }
+    act := fun w (x, y, r, e) => (∃ e : Entity, ((«기록보관/3» w e x r) ∧ («승무시간기록» w r) ∧ (∃ auto30 : Entity, ((Quantity.denotes w auto30 (.bound .ge (.period { months := 15 }))) ∧ («기간/2» w e auto30))))) }
 
 --| 항공안전법 · L012524.A57_2 · 규범 N1 (prohibition)
 def A57_2.N1 : NormB (Entity × Entity × Entity) :=
@@ -5840,7 +5773,7 @@ def A61.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (m, x, k) => («국토교통부장관» w m)
     --| 조건: 자율보고대상항공안전장애 (x 는 의무보고 대상 외의 항공안전장애), 항공안전위해요인 (x 는 항공기사고 등을 발생시킬 수 있는 위해요인), 발생시킴 (사람 x 가 사건 k 를 발생시킴), 발생일10일이내자율보고 (사람 x 가 발생일부터 10일 이내에 항공안전 자율보고를 함 (k 는 발생 사건)), 고의중대과실발생 (사람 x 가 고의 또는 중대한 과실로 사건 k 를 발생시킴)
-    cond := fun w (m, x, k) => (((«자율보고대상항공안전장애» w k) ∨ («항공안전위해요인» w k)) ∧ («발생시킴» w x k) ∧ («발생일10일이내자율보고» w x k) ∧ ¬ («고의중대과실발생» w x k))
+    cond := fun w (m, x, k) => (((«자율보고대상항공안전장애» w k) ∨ («항공안전위해요인» w k)) ∧ («발생시킴» w x k) ∧ («발생일□자율보고» (.bound .le (.period { days := 10 })) w x k) ∧ ¬ («고의중대과실발생» w x k))
     --| 행위: 처분 (x 는 행정 처분)
     act := fun w (m, x, k) => ¬ (∃ e : Entity, ((«처분» w e) ∧ Sym.«행위자» w e m ∧ («상대» w e x)))
     --| 면제: 고의중대과실발생 (사람 x 가 고의 또는 중대한 과실로 사건 k 를 발생시킴)
@@ -6341,7 +6274,7 @@ def A69.N2 : NormB (Entity) :=
     --| 조건: 긴급항공기 (i 는 제69조제1항에 따라 지정받은 긴급항공기), 긴급업무수행운항 (x 가 긴급항공기 i 를 긴급한 업무 수행을 위하여 운항함)
     cond := fun w i => ((«긴급항공기» w i) ∧ (∃ x : Entity, («긴급업무수행운항» w x i)))
     --| 행위: 제66조제68조적용제외 (i 에 제66조 및 제68조제1호·제2호가 적용되지 아니함)
-    act := fun w i => («제66조제68조적용제외» w i) }
+    act := fun w i => («□□적용제외» (.ref "L012524.A66") (.ref "L012524.A68") w i) }
 
 --| 항공안전법 · L012524.A69.P4 · 규범 N4 (power)
 --| 부정방법지정이면 취소하여야 함 (의무), 운항절차위반은 재량
@@ -6425,7 +6358,7 @@ def A71.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 포장용기검사기관 (위험물의 용기·포장 검사업무를 전문적으로 수행하는 기관 (정의어)), 부정지정 (x 가 거짓 또는 부정한 방법으로 위험물전문교육기관으로 지정받음), 검사방법위반 (기관 x 가 검사방법·합격기준 등을 위반하여 검사함), 지정기준부적합 (x 가 제4항 지정기준에 맞지 아니하게 됨)
     cond := fun w (x, y, z) => ((«포장용기검사기관» w y) ∧ ((«부정지정» w y) ∨ («검사방법위반» w y) ∨ («지정기준부적합» w y)))
     --| 행위: 지정취소 (x 가 y 의 지정을 취소함), 업무정지 (x 가 y 에게 기간 z 동안 업무의 전부 또는 일부 정지를 명함), 6개월이내 (6개월 이내의 기간)
-    act := fun w (x, y, z) => ((«지정취소» w x y) ∨ ((«업무정지» w x y z) ∧ (OT.evaluative "6개월 이내의 기간" "L012524.A25.P3" w z))) }
+    act := fun w (x, y, z) => ((«지정취소» w x y) ∨ ((«업무정지» w x y z) ∧ (Quantity.denotes w z (.bound .le (.period { months := 6 }))))) }
 
 --| 항공안전법 · L012524.A72.P1 · 규범 N1 (obligation)
 def A72.N1 : NormB (Entity × Entity) :=
@@ -7032,7 +6965,7 @@ def A85_2.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 유효기간 (c 는 자격증명 x 의 유효기간), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, c) => (∃ e : Entity, ((«유효기간» w e c) ∧ («기간» w e) ∧ («기간5년» w e))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«유효기간» w e c) ∧ («기간» w e) ∧ («기간□» (.period { years := 5 }) w e))) }
 
 --| 항공안전법 · L012524.A85_2.P1 · 규범 N2 (constitutive)
 def A85_2.N2 : NormB (Entity × Entity × Entity) :=
@@ -7087,7 +7020,7 @@ def A85_2.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 항공교통업무증명 (x 는 항공교통업무증명), 효력정지 (x 는 증명의 효력 정지 처분 (1년 이내))
     subject := fun w (x, c, t) => ((«항공교통업무증명» w c) ∧ («효력정지» w c))
     --| 조건: -
-    cond := fun w (x, c, t) => (∀ t : Entity, ((«효력정지후12개월» w t c) ∧ («갱신없음» w x c)))
+    cond := fun w (x, c, t) => (∀ t : Entity, ((«효력정지후□» (.period { months := 12 }) w t c) ∧ («갱신없음» w x c)))
     --| 행위: 효력상실 (c 가 효력을 잃음)
     act := fun w (x, c, t) => («효력상실» w c) }
 
@@ -7101,7 +7034,7 @@ def A86.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 항공교통업무증명받은자 (x 는 항공교통업무증명을 받은 자), 사유해당 (사람 x 가 취소·정지 사유 i (제1항 각 호) 에 해당함)
     cond := fun w (x, i, c) => (∃ y : Entity, ((«항공교통업무증명받은자» w y) ∧ («사유해당» w y i)))
     --| 행위: 항공교통업무증명취소 (x 의 항공교통업무증명을 취소함), 항공교통업무제공정지 (사건 e 로 x 에게 기간 c 동안 항공교통업무 제공을 정지함)
-    act := fun w (x, i, c) => (∃ y : Entity, ((«항공교통업무증명취소» w y) ∨ (∃ e : Entity, ((«항공교통업무제공정지/3» w e y c) ∧ («기간상한6개월» w c)))))
+    act := fun w (x, i, c) => (∃ y : Entity, ((«항공교통업무증명취소» w y) ∨ (∃ e : Entity, ((«항공교통업무제공정지/3» w e y c) ∧ («기간상한□» (.period { months := 6 }) w c)))))
     --| 면제: 중대사유 (x 는 제1호, 제39호, 제39호의2, 제39호의3, 제39호의5 또는 제49호에 해당하는 사유), 항공교통업무증명취소 (x 의 항공교통업무증명을 취소함)
     exempt := fun w (x, i, c) => (∃ y : Entity, ((«중대사유» w i) → («항공교통업무증명취소» w y))) }
 
@@ -7674,7 +7607,7 @@ def A95.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y, e) => («국토교통부장관» w x)
     --| 조건: 항공기사용사업자 (항공기사용사업자), 운항증명받음 (x 가 사건 a 로 운항증명을 받음)
-    cond := fun w (x, y, e) => ((«항공기사용사업자» w y) ∧ («운항증명받음/1» w y) ∧ (∃ d : Entity, («제91조제1항사유» w y d)))
+    cond := fun w (x, y, e) => ((«항공기사용사업자» w y) ∧ («운항증명받음/1» w y) ∧ (∃ d : Entity, («□사유» (.ref "L012524.A91.P1") w y d)))
     --| 행위: 운항증명취소 (x 는 운항증명을 취소하는 처분의 대상)
     act := fun w (x, y, e) => (∃ e2 : Entity, («운항증명취소/3» w e2 x y))
     --| 대체 이행: -
@@ -7687,9 +7620,9 @@ def A95.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y, e) => («국토교통부장관» w x)
     --| 조건: 항공기사용사업자 (항공기사용사업자), 운항증명받음 (x 가 사건 a 로 운항증명을 받음)
-    cond := fun w (x, y, e) => ((«항공기사용사업자» w y) ∧ ¬ («운항증명받음/1» w y) ∧ («제91조제1항제2호해당» w y))
+    cond := fun w (x, y, e) => ((«항공기사용사업자» w y) ∧ ¬ («운항증명받음/1» w y) ∧ («□해당» (.ref "L012524.A91.P1.I2") w y))
     --| 행위: 운항정지명 (사건 e 로 국토교통부장관 x 가 항공기사용사업자 y 에게 항공기 운항의 정지를 명함), 정지기간6개월이내 (x 는 6개월 이내의 기간)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«운항정지명/3» w e x y) ∧ («정지기간6개월이내» w e))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«운항정지명/3» w e x y) ∧ («정지기간□» (.bound .le (.period { months := 6 })) w e))) }
 
 --| 항공안전법 · L012524.A95.P4 · 규범 N4 (power)
 --| 운항정지처분 갈음; 3억원 이하
@@ -7724,7 +7657,7 @@ def A96.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k) => True
     --| 행위: 준용 (제2항·제3항의 효력정지 및 취소 규정을 준용함)
-    act := fun w (x, k) => ((∃ auto42 : Entity, ((«제90조» w auto42) ∧ («준용/2» w k auto42))) ∧ (∃ auto43 : Entity, ((«제90조의2» w auto43) ∧ («준용/2» w k auto43))) ∧ (∃ auto44 : Entity, ((«제90조의3» w auto44) ∧ («준용/2» w k auto44)))) }
+    act := fun w (x, k) => ((∃ auto42 : Entity, ((Quantity.denotes w auto42 (.ref "L012524.A90")) ∧ («준용/2» w k auto42))) ∧ (∃ auto43 : Entity, ((Quantity.denotes w auto43 (.ref "L012524.A90_2")) ∧ («준용/2» w k auto43))) ∧ (∃ auto44 : Entity, ((Quantity.denotes w auto44 (.ref "L012524.A90_3")) ∧ («준용/2» w k auto44)))) }
 
 --| 항공안전법 · L012524.A96.P2 · 규범 N2 (obligation)
 --| mutatis: 준용 대상 규정의 인가 주체 등 읽기 변경은 원문에 명시되지 않음
@@ -7736,7 +7669,7 @@ def A96.N2 : NormB (Entity × Entity) :=
     --| 조건: 운항규정정비규정인가 (c 는 인가 등의 대상인 운항규정 또는 정비규정 k)
     cond := fun w (x, k) => («운항규정정비규정인가» w k x)
     --| 행위: 준용 (제2항·제3항의 효력정지 및 취소 규정을 준용함)
-    act := fun w (x, k) => ((∃ auto45 : Entity, ((«제93조» w auto45) ∧ («준용/2» w k auto45))) ∧ (∃ auto46 : Entity, ((«제94조» w auto46) ∧ («준용/2» w k auto46)))) }
+    act := fun w (x, k) => ((∃ auto45 : Entity, ((Quantity.denotes w auto45 (.ref "L012524.A93")) ∧ («준용/2» w k auto45))) ∧ (∃ auto46 : Entity, ((Quantity.denotes w auto46 (.ref "L012524.A94")) ∧ («준용/2» w k auto46)))) }
 
 --| 항공안전법 · L012524.A97.P1 · 규범 N1 (obligation)
 --| 단서: 대한민국과 정비조직인증에 관한 항공안전협정을 체결한 국가로부터 정비조직인증을 받은 자는 국토교통부장관의 정비조직인증을 받은 것으로 봄(deeming, 별도 deemings 참조)
@@ -7887,7 +7820,7 @@ def A97_2.N6 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («효력정지된자» w x)
     --| 조건: -
-    cond := fun w (x, e) => («효력정지후12개월내미갱신» w x e)
+    cond := fun w (x, e) => («효력정지후□미갱신» (.bound .le (.period { months := 12 })) w x e)
     --| 행위: 효력상실 (c 가 효력을 잃음)
     act := fun w (x, e) => («효력상실» w x) }
 
@@ -8312,7 +8245,7 @@ def A109.N2 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, e) => («사람» w x)
     --| 조건: 17세미만 (x 는 17세 미만인 사람), 자격취소후2년경과전 (x 가 제114조제1항 취소처분을 받고 그 취소일부터 2년이 지나지 아니함 (사건 e))
-    cond := fun w (x, e) => ((«17세미만» w x) ∨ (∃ e : Entity, («자격취소후2년경과전» w x e)))
+    cond := fun w (x, e) => ((Quantity.ageIs .lt 17 w x) ∨ (∃ e : Entity, («자격취소후□경과전» (.period { years := 2 }) w x e)))
     --| 행위: -
     act := fun w (x, e) => False }
 
@@ -8759,7 +8692,7 @@ def A122.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고 (사건 e 로 x 가 y 를 국토교통부장관에게 신고한다)
     cond := fun w (x, i, a) => (∃ y : Entity, (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e i)))
     --| 행위: 통지 (사건 e 로 신고인에게 통지한다), 7일이내 (7일 이내)
-    act := fun w (x, i, a) => (∃ y : Entity, (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Sym.timely "7일 이내" "L012524.A122.P2" w a e)))) }
+    act := fun w (x, i, a) => (∃ y : Entity, (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 7 }) w a e)))) }
 
 --| 항공안전법 · L012524.A122.P4 · 규범 N4 (obligation)
 def A122.N4 : NormB (Entity × Entity × Entity) :=
@@ -9172,7 +9105,7 @@ def A131_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 소유임차 (주체 x 가 무인비행장치 y 를 소유하거나 임차함), 무인비행장치 (x 는 무인비행장치), 공공목적비행 (사건 e 가 무인비행장치 y 로 국토교통부령으로 정하는 공공목적의 긴급 비행(훈련 포함)), 안전관리방안마련 (x 가 국토교통부령에 따른 안전관리 방안을 마련함)
     cond := fun w (e, x, y) => ((«소유임차» w x y) ∧ («무인비행장치» w y) ∧ («공공목적비행» w e y) ∧ («안전관리방안마련» w x))
     --| 행위: 제129조제1항적용제외 (사건 e 에 제129조제1항·제4항·제5항이 적용되지 않음)
-    act := fun w (e, x, y) => ¬ («제129조제1항적용제외» w e x)
+    act := fun w (e, x, y) => ¬ («□적용제외» (.ref "L012524.A129.P1") w e x)
     --| 면제: 안전관리방안마련 (x 가 국토교통부령에 따른 안전관리 방안을 마련함)
     exempt := fun w (e, x, y) => ¬ («안전관리방안마련» w x) }
 
@@ -9183,7 +9116,7 @@ def A131_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소관행정기관장 (x 는 소관 행정기관의 장)
     subject := fun w (x, e, y) => («소관행정기관장» w x)
     --| 조건: 보고받음 (x 가 제129조제3항에 따라 사실 y 를 보고받음), 제129조제3항적용 (이 조 제2항 적용 상황에서 제129조제3항을 적용함)
-    cond := fun w (x, e, y) => ((«보고받음» w x y) ∧ («제129조제3항적용» w e))
+    cond := fun w (x, e, y) => ((«보고받음» w x y) ∧ («□적용» (.ref "L012524.A129.P3") w e))
     --| 행위: 알림 (e 는 알리는 행위), 국토교통부장관 (x 는 국토교통부장관)
     act := fun w (x, e, y) => (∃ e2 : Entity, ((«알림» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto61 : Entity, ((«국토교통부장관» w auto61) ∧ Sym.«상대방» w e2 auto61)) ∧ Sym.«내용» w e2 y)) }
 
@@ -9490,7 +9423,7 @@ def A142.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기장또는조종사 (x 는 항공기의 기장 또는 조종사)
     subject := fun w (x, y, e) => («기장또는조종사» w x)
     --| 조건: 제1항죄 (사건 e 가 x 의 제1항 죄(직권남용에 의한 권리행사 방해)에 해당한다), 폭력행사 (x 가 폭력 e 를 행사한다)
-    cond := fun w (x, y, e) => ((«제1항죄» w e x) ∧ («폭력행사» w e x))
+    cond := fun w (x, y, e) => ((«□죄» (.ref "L012524.A142.P1") w e x) ∧ («폭력행사» w e x))
     --| 행위: -
     act := fun w (x, y, e) => True }
 
@@ -9620,7 +9553,8 @@ def A138.P1 : SanctionB :=
     --| 부과 요건: 추락전복파괴 (사건 e 에서 사람 x 가 개체 i 를 추락·전복시키거나 파괴한다), 현존항공기 (x 는 사람이 현존하는 항공기·경량항공기·초경량비행장치), 항행중 (x 는 항행 중인 상태에 있다)
     trigger := fun w x => (∃ i : Entity, (∃ e : Entity, ((«추락전복파괴» w e x) ∧ («현존항공기» w i) ∧ («항행중» w i))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 항공안전법 · L012524.A138.P2 · 형벌 (필수, 법원)
 def A138.P2 : SanctionB :=
@@ -9630,7 +9564,8 @@ def A138.P2 : SanctionB :=
     --| 부과 요건: 제140죄 (x 는 제140조(항공상 위험 발생 등)의 죄를 지었다), 추락전복파괴 (사건 e 에서 사람 x 가 개체 i 를 추락·전복시키거나 파괴한다), 현존항공기 (x 는 사람이 현존하는 항공기·경량항공기·초경량비행장치), 항행중 (x 는 항행 중인 상태에 있다)
     trigger := fun w x => (∃ i : Entity, ((«제140죄» w x) ∧ (∃ e : Entity, ((«추락전복파괴» w e x) ∧ («현존항공기» w i) ∧ («항행중» w i)))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 항공안전법 · L012524.A139 · 형벌 (필수, 법원)
 def A139.P1 : SanctionB :=
@@ -9640,7 +9575,8 @@ def A139.P1 : SanctionB :=
     --| 부과 요건: 사상 (c 는 사건 k 로 사람을 사상(死傷)에 이르게 한 결과)
     trigger := fun w x => (∃ k : Entity, («사상» w k x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 7 })))] }
 
 --| 항공안전법 · L012524.A140 · 형벌 (필수, 법원)
 def A140.N1 : SanctionB :=
@@ -9650,7 +9586,8 @@ def A140.N1 : SanctionB :=
     --| 부과 요건: 비행장파손 (x 가 사건 e 로 비행장·이착륙장·공항시설·항행안전시설을 파손함), 항공상위험발생 (x 가 사건 e 로 항공상의 위험을 발생시킴)
     trigger := fun w x => (∃ e : Entity, ((«비행장파손» w x e) ∨ («항공상위험발생» w x e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 항공안전법 · L012524 · 형벌 (필수, 법원)
 def A142.P1 : SanctionB :=
@@ -9678,9 +9615,10 @@ def A143 : SanctionB :=
     --| 주체: 기장이탈위반 (사람 x 가 제62조제4항을 위반하여 항공기 i 를 떠남)
     subject := fun w x => (∃ i : Entity, («기장이탈위반» w x i))
     --| 부과 요건: 기장이탈위반 (사람 x 가 제62조제4항을 위반하여 항공기 i 를 떠남), 5년이하징역 (x 는 5년 이하의 징역 처벌 대상)
-    trigger := fun w x => (∃ i : Entity, (∃ c : Entity, ((«기장이탈위반» w x i) ∧ («5년이하징역» w x))))
+    trigger := fun w x => (∃ i : Entity, (∃ c : Entity, ((«기장이탈위반» w x i) ∧ («□징역» (.bound .le (.period { years := 5 })) w x))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 항공안전법 · L012524.A144_2.P1 · 형벌 (필수, 법원)
 def A144_2.P1 : SanctionB :=
@@ -9690,7 +9628,8 @@ def A144_2.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A144_2.N1 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 항공안전법 · L012524.A144_2.P2 · 형벌 (필수, 법원)
 def A144_2.P2 : SanctionB :=
@@ -9710,7 +9649,8 @@ def A144_2.P3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A144_2.N5 w (x, c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 항공안전법 · L012524.A145.P1.I1 · 형벌 (필수, 법원)
 def A145.P1.I1 : SanctionB :=
@@ -9720,7 +9660,8 @@ def A145.P1.I1 : SanctionB :=
     --| 부과 요건: 운항시작 (사건 e 는 항공기 운항을 시작함), 운항증명받음 (x 가 사건 a 로 운항증명을 받음)
     trigger := fun w x => (∀ x e : Entity, (((«운항시작» w e) ∧ Sym.«행위자» w e x) → ¬ («운항증명받음/1» w x)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 항공안전법 · L012524.A145.P1.I1_2 · 형벌 (필수, 법원)
 def A145.P1.I1_2 : SanctionB :=
@@ -9730,7 +9671,8 @@ def A145.P1.I1_2 : SanctionB :=
     --| 부과 요건: 운항 (x 가 항공기 y 를 운항하려 하는 상태), 유효성검사받음 (x 는 운항증명의 유효성 검사를 받은 자)
     trigger := fun w x => (∀ x e : Entity, (((«운항/1» w e) ∧ Sym.«행위자» w e x) → ¬ («유효성검사받음» w x)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 항공안전법 · L012524.A145.P1.I2 · 형벌 (필수, 법원)
 def A145.P1.I2 : SanctionB :=
@@ -9740,7 +9682,8 @@ def A145.P1.I2 : SanctionB :=
     --| 부과 요건: 정비등수행 (사건 e 는 x 가 항공기등·장비품·부품에 대한 정비등을 함), 정비조직인증받음 (x 는 정비조직인증을 받은 자)
     trigger := fun w x => (∀ x e : Entity, ((«정비등수행» w e x) → ¬ («정비조직인증받음» w x)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 항공안전법 · L012524.A145.P2.I1 · 형벌 (필수, 법원)
 def A145.P2.I1 : SanctionB :=
@@ -9750,7 +9693,8 @@ def A145.P2.I1 : SanctionB :=
     --| 부과 요건: 명의업무수행 (사건 e 에서 x 가 정비조직인증을 받은 자 y 의 명의로 정비조직인증에 따른 업무를 수행함), 운항증명서대여 (x 가 운항증명서를 다른 자에게 빌려줌), 대여알선 (사건 e 에서 x 가 대여·명의사용 행위 c 를 알선함)
     trigger := fun w x => (∃ e : Entity, ((«명의업무수행» w e x) ∨ («운항증명서대여» w e x) ∨ («대여알선» w e x)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 항공안전법 · L012524.A145.P2.I2 · 형벌 (필수, 법원)
 def A145.P2.I2 : SanctionB :=
@@ -9760,7 +9704,8 @@ def A145.P2.I2 : SanctionB :=
     --| 부과 요건: 정비명의업무수행 (사건 e 에서 x 가 자기 명의로 정비조직인증 업무를 y 에게 수행하게 함 또는 y 의 명의로 업무를 수행함), 정비조직인증서대여 (사건 e 에서 x 가 정비조직인증서를 y 에게 빌려줌), 대여알선 (사건 e 에서 x 가 대여·명의사용 행위 c 를 알선함)
     trigger := fun w x => (∃ e : Entity, ((«정비명의업무수행» w e x) ∨ («정비조직인증서대여» w e x) ∨ («대여알선» w e x)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 항공안전법 · L012524.A148 · 형벌 (필수, 법원)
 def A148 : SanctionB :=
@@ -9780,7 +9725,8 @@ def A148_3 : SanctionB :=
     --| 부과 요건: 불이익조치 (사건 e 는 자 x 가 사람 y 에게 한 불이익한 조치), 위반 (사람 x 가 법 조항 y 를 위반), 항공안전의무보고 (사건 e 는 사람 x 의 항공안전 의무보고 행위)
     trigger := fun w x => (∃ e y : Entity, ((«불이익조치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («위반» w e x) ∧ («항공안전의무보고» w e y)))
     capOk := fun w x m => ((«징역형» w x) → m ≤ 2) ∧ ((«벌금형» w x) → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 항공안전법 · L012524.A148_4 · 징역 (필수, 법원)
 def A148_4.P1 : SanctionB :=
@@ -9788,9 +9734,10 @@ def A148_4.P1 : SanctionB :=
     --| 주체: 자율보고한사람 (x 는 항공안전 자율보고를 한 사람)
     subject := fun w x => (∀ x : Entity, ((«자율보고한사람» w x) → True))
     --| 부과 요건: 불이익조치 (사건 e 는 자 x 가 사람 y 에게 한 불이익한 조치), 제61조제3항위반 (x 는 제61조제3항을 위반한 사람)
-    trigger := fun w x => (∃ e : Entity, ((«불이익조치/3» w e x x) ∧ («제61조제3항위반» w x)))
+    trigger := fun w x => (∃ e : Entity, ((«불이익조치/3» w e x x) ∧ («□위반» (.ref "L012524.A61.P3") w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 항공안전법 · L012524.A149.P1 · 징역·벌금 (필수, 법원)
 def A149.P1 : SanctionB :=
@@ -9800,7 +9747,8 @@ def A149.P1 : SanctionB :=
     --| 부과 요건: 과실행위 (x 가 행위 e 에서 주의의무를 게을리함 (과실)), 파손 (사건 e 로 개체 y 를 파손함), 위험발생 (사건 e 로 항공상 위험 k 를 발생시킴), 추락전복파괴 (사건 e 에서 사람 x 가 개체 i 를 추락·전복시키거나 파괴한다)
     trigger := fun w x => (∃ e i : Entity, ((«과실행위» w x e) ∧ ((«파손» w e i) ∨ («위험발생» w e i) ∨ («추락전복파괴» w e i))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 항공안전법 · L012524.A149.P2 · 징역·벌금 (필수, 법원)
 def A149.P2 : SanctionB :=
@@ -9808,9 +9756,10 @@ def A149.P2 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => (∀ x : Entity, («사람» w x))
     --| 부과 요건: 제149조1항죄 (x 가 제1항의 죄를 지음), 업무상과실 (x 의 과실이 업무상 과실임), 중과실 (x 의 행위에 중대한 과실이 있음)
-    trigger := fun w x => ((«제149조1항죄» w x) ∧ ((«업무상과실» w x) ∨ («중과실» w x)))
+    trigger := fun w x => ((«□죄/1.1» (.ref "L012524.A149.P1") w x) ∧ ((«업무상과실» w x) ∨ («중과실» w x)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 항공안전법 · L012524.A150 · 형벌 (필수, 법원)
 def A150 : SanctionB :=
@@ -9820,7 +9769,8 @@ def A150 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a : Entity, (Sym.NormB.violatedBy A18.N1 w (x, a)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 항공안전법 · L012524.A152 · 형벌 (필수, 법원)
 def A152.P1 : SanctionB :=
@@ -9830,7 +9780,8 @@ def A152.P1 : SanctionB :=
     --| 부과 요건: 위반 (사람 x 가 법 조항 y 를 위반)
     trigger := fun w x => (∃ i : Entity, («위반» w x i))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000)))] }
 
 --| 항공안전법 · L012524.A153 · 벌금 (필수, 법원)
 def A153 : SanctionB :=
@@ -9840,7 +9791,8 @@ def A153 : SanctionB :=
     --| 부과 요건: 무선설비위반비행 (x 가 제51조부터 제54조까지의 규정을 위반함)
     trigger := fun w x => («무선설비위반비행» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000)))] }
 
 --| 항공안전법 · L012524.A155 · 벌금 (필수, 법원)
 def A155.N1 : SanctionB :=
@@ -9850,7 +9802,8 @@ def A155.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i : Entity, (Sym.NormB.violatedBy A75.N1 w (x, i, a)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 항공안전법 · L012524.A157 · 벌금 (필수, 법원)
 def A157 : SanctionB :=
@@ -9870,7 +9823,8 @@ def A158.N1 : SanctionB :=
     --| 부과 요건: 보고하지않음 (x 는 제62조제5항 또는 제6항에 따른 항공기사고·항공기준사고·의무보고 대상 항공안전장애에 관한 보고를 하지 아니하거나 거짓으로 한 자)
     trigger := fun w x => («보고하지않음» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 항공안전법 · L012524.A158.I2 · 벌금 (필수, 법원)
 def A158.N2 : SanctionB :=
@@ -9880,7 +9834,8 @@ def A158.N2 : SanctionB :=
     --| 부과 요건: 승인없이출발비행계획변경 (x 는 제65조제2항에 따른 승인을 받지 아니하고 항공기를 출발시키거나 비행계획을 변경한 자)
     trigger := fun w x => («승인없이출발비행계획변경» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 항공안전법 · L012524 · 형벌 (필수, 법원)
 def A160.P1.I1 : SanctionB :=
@@ -10030,7 +9985,8 @@ def A161.P3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A122.N1 w (x, i, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 --| 항공안전법 · L012524.A162 · 벌금 (필수, 법원)
 def A162.N1 : SanctionB :=
@@ -10040,7 +9996,8 @@ def A162.N1 : SanctionB :=
     --| 부과 요건: 명령이행아님 (x 가 명령 y 를 이행하지 아니함), 초경량사용사업자명령 (명령 y 는 초경량비행장치사용사업자 x 에게 명해진 안전개선명령 (제130조))
     trigger := fun w x => (∃ y : Entity, ((«명령이행아님» w x y) ∧ («초경량사용사업자명령» w x y)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 항공안전법 · L012524.A163 · 형벌 (필수, 법원)
 def A163.P1 : SanctionB :=
@@ -10050,7 +10007,8 @@ def A163.P1 : SanctionB :=
     --| 부과 요건: 검사거부 (x 는 제132조제2항 및 제3항에 따른 검사 또는 출입을 거부·방해하거나 기피한 자)
     trigger := fun w x => («검사거부» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 항공안전법 · L012524.A163_2 · 징역 (필수, 법원)
 def A163_2 : SanctionB :=
@@ -10060,7 +10018,8 @@ def A163_2 : SanctionB :=
     --| 부과 요건: 부정취득대체안전수단 (x 가 거짓이나 그 밖의 부정한 방법으로 대체안전수단의 인정을 받은 상태)
     trigger := fun w x => (∀ x : Entity, ((«부정취득대체안전수단» w x) → True))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 항공안전법 · L012524.A163_3 · 형벌 (필수, 법원)
 def A163_3 : SanctionB :=
@@ -10070,7 +10029,8 @@ def A163_3 : SanctionB :=
     --| 부과 요건: 비밀누설위반 (x 는 제136조의2 를 위반하여 업무 과정에서 알게 된 비밀을 누설하거나 직무상 목적 외에 사용한 자)
     trigger := fun w x => («비밀누설위반» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 항공안전법 · L012524 · 간주 «소관행정기관장»
 def A4.P3 : Deeming :=

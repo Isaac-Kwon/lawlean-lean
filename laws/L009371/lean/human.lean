@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009371
 open Lawlean Lawlean.Sym
 
-opaque «5000만원» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
 opaque «공유가능/1» : World → Entity → Prop
@@ -80,6 +79,9 @@ opaque «현물출자/1» : World → Entity → Prop
 opaque «협의회구성» : World → Entity → Prop
 opaque «활성화» : World → Entity → Prop
 opaque «효율적추진» : World → Entity → Entity → Prop
+
+opaque «근무일□» : Quantity.Value → World → Entity → Prop
+opaque «통보불이행□» : Quantity.Value → World → Entity → Prop
 
 opaque «공공연구기관에서개발» : World → Entity → Prop
 
@@ -290,8 +292,6 @@ opaque «전문회사» : World → Entity → Prop
 opaque «사업화지원기준» : World → Entity → Prop
 def «사업화지원기준».delegated : Delegated Unit :=
   { src := "L009371.A12_2.P1", instrument := "대통령령", what := "사업화 지원을 위한 전담인력 및 시설 등 지정 기준" }
-
-opaque «통보불이행3회이상» : World → Entity → Prop
 
 opaque «사업화사업» : World → Entity → Prop
 
@@ -896,10 +896,6 @@ def «수수료사항위임».delegated : Delegated Unit :=
 
 opaque «금융위원회위원장» : World → Entity → Prop
 
-opaque «근무일5일이내» : World → Entity → Prop
-
-opaque «근무일20일이내» : World → Entity → Prop
-
 opaque «계약» : World → Entity → Prop
 
 opaque «해지» : World → Entity → Prop
@@ -1399,7 +1395,7 @@ def A12_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관계중앙행정기관장 (x 는 관계중앙행정기관의 장)
     subject := fun w (x, y, e) => («관계중앙행정기관장» w x)
     --| 조건: 전문회사 (x 는 사업화 전문회사), 거짓부정지정 (x 가 거짓이나 그 밖의 부정한 방법으로 지정을 받은 사건 e), 통보불이행3회이상 (x 가 제12조의3제1항의 통보 의무를 3회 이상 이행하지 아니함), 자진취소요청 (x 가 스스로 지정의 취소를 원하는 사건 e), 폐업등 (x 는 폐업 등으로 제1항의 사업을 할 수 없게 된 상태), 지정기준미달 (x 는 제1항에 따른 지정 기준에 미달하게 된 상태), 지정후실적미달 (x 는 지정된 후 2년간 사업화지원실적이 없는 상태)
-    cond := fun w (x, y, e) => ((«전문회사» w y) ∧ ((«거짓부정지정» w e y) ∨ («통보불이행3회이상» w y) ∨ («자진취소요청» w e y) ∨ («폐업등» w y) ∨ («지정기준미달» w y) ∨ («지정후실적미달» w y)))
+    cond := fun w (x, y, e) => ((«전문회사» w y) ∧ ((«거짓부정지정» w e y) ∨ («통보불이행□» (.bound .ge (.count 3 "회")) w y) ∨ («자진취소요청» w e y) ∨ («폐업등» w y) ∨ («지정기준미달» w y) ∨ («지정후실적미달» w y)))
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, y, e) => (∃ e2 : Entity, ((«취소» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y)) }
 
@@ -2295,7 +2291,7 @@ def A35_2.N4 : NormB (Entity × Entity) :=
     --| 조건: 금융위원장협의 (사건 e 는 산업통상부장관이 허가 전에 금융위원회 위원장과 협의하는 행위)
     cond := fun w (x, f) => (∃ e : Entity, («금융위원장협의» w e f))
     --| 행위: 의견회신 (사건 e 는 금융위원회 위원장이 협의 요청에 의견을 회신하는 행위), 근무일5일이내 (기한: 협의 요청일부터 근무일 기준 5일 이내)
-    act := fun w (x, f) => (∃ g : Entity, ((«의견회신» w g x) ∧ («근무일5일이내» w g))) }
+    act := fun w (x, f) => (∃ g : Entity, ((«의견회신» w g x) ∧ («근무일□» (.bound .le (.period { days := 5 })) w g))) }
 
 --| 기술의 이전 및 사업화 촉진에 관한 법률 · L009371.A35_2.P4 · 규범 N5 (obligation)
 --| 신청을 받은 날부터 근무일 기준 20일 이내
@@ -2307,7 +2303,7 @@ def A35_2.N5 : NormB (Entity × Entity) :=
     --| 조건: 허가신청 (사건 e 로 x 가 허가를 신청함)
     cond := fun w (x, s) => (∃ a : Entity, («허가신청» w a s))
     --| 행위: 허가통지 (사건 e 는 허가 여부 또는 허가 처리 지연사유를 통지하는 행위), 근무일20일이내 (기한: 허가 신청일부터 근무일 기준 20일 이내)
-    act := fun w (x, s) => (∃ e : Entity, ((«허가통지» w e x) ∧ Sym.«상대방» w e s ∧ («근무일20일이내» w e))) }
+    act := fun w (x, s) => (∃ e : Entity, ((«허가통지» w e x) ∧ Sym.«상대방» w e s ∧ («근무일□» (.bound .le (.period { days := 20 })) w e))) }
 
 --| 기술의 이전 및 사업화 촉진에 관한 법률 · L009371.A35_2.P5 · 규범 N7 (permission)
 --| 10일 이내에서 연장
@@ -2528,7 +2524,7 @@ def A35_8.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기술신탁관리기관 (x 는 기술신탁관리기관 (허가받은 기술신탁관리업자)), 공익침해우려 (처분 y 를 하면 공익을 해칠 우려가 있음)
     cond := fun w (x, i, e) => ((«기술신탁관리기관» w i) ∧ («업무정지처분해야함» w x i) ∧ (Sym.evaluative2 "공익을 해칠 우려가 있을 때" "L009371.A35_8.P1" w e i))
     --| 행위: 과징금부과 (x 가 과징금 y 를 부과 또는 징수함)
-    act := fun w (x, i, e) => (∃ c : Entity, ((«과징금부과» w x c) ∧ Sym.«대상» w e c ∧ (∃ auto6 : Entity, ((«5000만원» w auto6) ∧ («금액상한» w c auto6)))))
+    act := fun w (x, i, e) => (∃ c : Entity, ((«과징금부과» w x c) ∧ Sym.«대상» w e c ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.money 50000000)) ∧ («금액상한» w c auto6)))))
     --| 면제: -
     exempt := fun w (x, i, e) => True }
 

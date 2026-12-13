@@ -1,10 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T15nyeonisang",
-   "term": "<<15년이상>>"
-  },
-  {
    "ident": "T3geupisang",
    "term": "<<3급이상>>"
   },
@@ -27,6 +23,10 @@
   {
    "ident": "T8geupihasusagwan",
    "term": "<<8급이하수사관>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gamchalgwan",
@@ -89,8 +89,8 @@
    "term": "<<공소시효>>"
   },
   {
-   "ident": "Gongsosihyogigan10nyeon",
-   "term": "<<공소시효기간10년>>"
+   "ident": "GongsosihyogiganQ",
+   "term": "<<공소시효기간□>>"
   },
   {
    "ident": "Gongsocheong",
@@ -161,14 +161,6 @@
    "term": "<<국가공무원결격>>"
   },
   {
-   "ident": "Gukgagongmuwonbeop69jo1hohaedang",
-   "term": "<<국가공무원법69조1호해당>>"
-  },
-  {
-   "ident": "Gukgagongmuwonbeop70jo1hang5ho",
-   "term": "<<국가공무원법70조1항5호>>"
-  },
-  {
    "ident": "Gukgagongmuwonbeopje10jangjunyong",
    "term": "<<국가공무원법제10장준용>>"
   },
@@ -233,8 +225,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan2nyeon",
-   "term": "<<기간2년>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigwan",
@@ -313,8 +305,8 @@
    "term": "<<동의>>"
   },
   {
-   "ident": "Dongilgyegeup3nyeonisang",
-   "term": "<<동일계급3년이상>>"
+   "ident": "DongilgyegeupQ",
+   "term": "<<동일계급□>>"
   },
   {
    "ident": "Dugi",
@@ -713,8 +705,8 @@
    "term": "<<심의하기위함>>"
   },
   {
-   "ident": "Yeonsok2nyeonisang",
-   "term": "<<연속2년이상>>"
+   "ident": "YeonsokQ",
+   "term": "<<연속□>>"
   },
   {
    "ident": "Yeonsu",
@@ -889,12 +881,8 @@
    "term": "<<임기/1>>"
   },
   {
-   "ident": "Imgi1nyeon",
-   "term": "<<임기1년>>"
-  },
-  {
-   "ident": "Imgi2nyeon",
-   "term": "<<임기2년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
    "ident": "Imgijongryo",
@@ -993,8 +981,8 @@
    "term": "<<재적과반찬성>>"
   },
   {
-   "ident": "Jaejeokwiwon3bunui2chanseong",
-   "term": "<<재적위원3분의2찬성>>"
+   "ident": "JaejeokwiwonQChanseong",
+   "term": "<<재적위원□찬성>>"
   },
   {
    "ident": "Jaejik",

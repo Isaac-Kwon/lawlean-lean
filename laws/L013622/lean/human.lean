@@ -7,11 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013622
 open Lawlean Lawlean.Sym
 
-opaque «2분의1» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «3명» : World → Entity → Prop
-opaque «60퍼센트지급» : World → Entity → Prop
-opaque «6개월이내» : World → Entity → Entity → Prop
 opaque «가산/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «고려» : World → Entity → Entity → Prop
@@ -26,8 +21,6 @@ opaque «국방부장관인정/1» : World → Entity → Prop
 opaque «군인또는군인이었던사람» : World → Entity → Prop
 opaque «금액/2» : World → Entity → Entity → Prop
 opaque «급여권리/1» : World → Entity → Prop
-opaque «기간경과3년소재불명» : World → Entity → Prop
-opaque «기준소득평균액의4배이하» : World → Entity → Prop
 opaque «기한내» : World → Entity → Prop
 opaque «단일» : World → Entity → Prop
 opaque «대체» : World → Entity → Entity → Prop
@@ -39,7 +32,6 @@ opaque «방법» : World → Entity → Entity → Prop
 opaque «보험자/1» : World → Entity → Prop
 opaque «본인청구» : World → Entity → Prop
 opaque «부상또는질병» : World → Entity → Entity → Prop
-opaque «사망날3년이내» : World → Entity → Prop
 opaque «사망보상금지급/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «산입» : World → Entity → Entity → Prop
 opaque «상속인청구» : World → Entity → Prop
@@ -51,7 +43,6 @@ opaque «심사청구/1» : World → Entity → Prop
 opaque «심의/1» : World → Entity → Prop
 opaque «심의회심의/2» : World → Entity → Entity → Prop
 opaque «여성에대한인정» : World → Entity → Prop
-opaque «요양기간2년초과» : World → Entity → Prop
 opaque «요양에필요한금액» : World → Entity → Prop
 opaque «위원/1» : World → Entity → Prop
 opaque «이법» : World → Entity → Prop
@@ -70,11 +61,21 @@ opaque «초과» : World → Entity → Entity → Prop
 opaque «퇴역유족연금» : World → Entity → Prop
 opaque «퇴역유족연금일시금» : World → Entity → Prop
 opaque «퇴직유족일시금» : World → Entity → Prop
-opaque «퇴직후6개월경과» : World → Entity → Entity → Prop
 opaque «필요» : World → Entity → Prop
 opaque «행정심판청구» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
+
+opaque «□지급» : Quantity.Value → World → Entity → Prop
+opaque «기간경과□소재불명» : Quantity.Value → World → Entity → Prop
+opaque «기준소득평균액의□» : Quantity.Value → World → Entity → Prop
+opaque «복무기간□» : Quantity.Value → World → Entity → Prop
+opaque «사망날□» : Quantity.Value → World → Entity → Prop
+opaque «요양기간□» : Quantity.Value → World → Entity → Prop
+opaque «장해해소□» : Quantity.Value → World → Entity → Prop
+opaque «퇴직후□경과» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «군인연금15조» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -271,10 +272,6 @@ def «지급한도».delegated : Delegated Unit :=
 
 opaque «사망군인위한사용» : World → Entity → Entity → Prop
 
-opaque «제10조준용» : World → Entity → Entity → Entity → Prop
-
-opaque «같은순위2인이상» : World → Entity → Entity → Prop
-
 opaque «지급대상기간» : World → Entity → Entity → Prop
 
 opaque «연금인급여» : World → Entity → Prop
@@ -300,8 +297,6 @@ opaque «연금인급여권리» : World → Entity → Prop
 opaque «외국이주» : World → Entity → Entity → Prop
 
 opaque «국적상실» : World → Entity → Entity → Prop
-
-opaque «군인연금15조» : World → Entity → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
 
@@ -469,8 +464,6 @@ opaque «대통령령요양연장방법» : World → Entity → Prop
 def «대통령령요양연장방법».delegated : Delegated Unit :=
   { src := "L013622.A20.P2", instrument := "대통령령", what := "요양기간 연장의 방법(1년 이하 단위)" }
 
-opaque «요양기간2년» : World → Entity → Prop
-
 opaque «신청» : World → Entity → Prop
 
 opaque «재요양» : World → Entity → Prop
@@ -539,8 +532,6 @@ opaque «국방부장관인정» : World → Entity → Entity → Prop
 
 opaque «공무상요양비지급» : World → Entity → Entity → Prop
 
-opaque «제23조산정기준» : World → Entity → Entity → Prop
-
 opaque «상이연금금액» : World → Entity → Entity → Prop
 
 opaque «등급» : World → Entity → Entity → Prop
@@ -599,8 +590,6 @@ opaque «유리한급여선택» : World → Entity → Entity → Prop
 
 opaque «차액» : World → Entity → Entity → Prop
 
-opaque «복무기간20년미만» : World → Entity → Prop
-
 opaque «차액지급» : World → Entity → Entity → Prop
 
 opaque «퇴직일시금» : World → Entity → Prop
@@ -628,10 +617,6 @@ opaque «생존확인» : World → Entity → Prop
 opaque «사망확인» : World → Entity → Prop
 
 opaque «상속인순위유족» : World → Entity → Prop
-
-opaque «제10조준용대상» : World → Entity → Prop
-
-opaque «제37조준용대상» : World → Entity → Prop
 
 opaque «부령» : World → Entity → Prop
 
@@ -715,8 +700,6 @@ opaque «준용» : World → Entity → Entity → Prop
 
 opaque «금액» : World → Entity → Prop
 
-opaque «군인연금법34조» : World → Entity → Prop
-
 opaque «친족» : World → Entity → Entity → Prop
 
 opaque «혼인» : World → Entity → Prop
@@ -726,8 +709,6 @@ opaque «상이유족연금수급권자» : World → Entity → Prop
 opaque «재혼» : World → Entity → Prop
 
 opaque «친족관계종료» : World → Entity → Entity → Prop
-
-opaque «장해해소25세» : World → Entity → Prop
 
 opaque «장해해소» : World → Entity → Prop
 
@@ -1161,7 +1142,7 @@ def A6.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 위촉위원 (x 는 제3항제2호에 따라 위촉된 위원), 구성원 (x 는 심의회 y 의 구성원 (위원장 포함 위원))
-    act := fun w x => (∃ y : Entity, ((«위촉위원» w y) ∧ («구성원» w y x) ∧ (∃ b : Entity, ((«3명» w b) ∧ («이상» w b))))) }
+    act := fun w x => (∃ y : Entity, ((«위촉위원» w y) ∧ («구성원» w y x) ∧ (∃ b : Entity, ((Quantity.denotes w b (.count 3 "명")) ∧ («이상» w b))))) }
 
 --| 군인 재해보상법 · L013622.A6.P6 · 규범 N6 (permission)
 def A6.N6 : NormB (Entity × Entity) :=
@@ -1356,7 +1337,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 공제지급 (e 는 급여 x 에서 채무 i 를 공제하여 지급하는 행위)
     act := fun w (x, i, g) => (∃ e : Entity, ((«공제지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e g))
     --| 면제: 연금인급여 (x 는 연금인 급여이다), 연금월지급분 (x 는 매월 지급되는 연금)
-    exempt := fun w (x, i, g) => ((«연금인급여» w g) ∧ (∃ m : Entity, ((«연금월지급분» w m) ∧ Sym.«대상» w m g ∧ (∃ auto6 : Entity, ((«공제금액» w auto6) ∧ (∃ auto7 : Entity, ((«2분의1» w auto7) ∧ («초과» w auto6 auto7)))))))) }
+    exempt := fun w (x, i, g) => ((«연금인급여» w g) ∧ (∃ m : Entity, ((«연금월지급분» w m) ∧ Sym.«대상» w m g ∧ (∃ auto6 : Entity, ((«공제금액» w auto6) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ratio (mkRat 1 2))) ∧ («초과» w auto6 auto7)))))))) }
 
 --| 군인 재해보상법 · L013622.A16.P2 · 규범 N2 (permission)
 --| 제2항은 공제 대상 급여가 순직유족연금 및 순직유족연금일시금으로 한정됨
@@ -1370,7 +1351,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 공제지급 (e 는 급여 x 에서 채무 i 를 공제하여 지급하는 행위)
     act := fun w (x, i, g) => (∃ e : Entity, ((«공제지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e g))
     --| 면제: 연금인급여 (x 는 연금인 급여이다), 연금월지급분 (x 는 매월 지급되는 연금)
-    exempt := fun w (x, i, g) => ((«연금인급여» w g) ∧ (∃ m : Entity, ((«연금월지급분» w m) ∧ Sym.«대상» w m g ∧ (∃ auto8 : Entity, ((«공제금액» w auto8) ∧ (∃ auto9 : Entity, ((«2분의1» w auto9) ∧ («초과» w auto8 auto9)))))))) }
+    exempt := fun w (x, i, g) => ((«연금인급여» w g) ∧ (∃ m : Entity, ((«연금월지급분» w m) ∧ Sym.«대상» w m g ∧ (∃ auto8 : Entity, ((«공제금액» w auto8) ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.ratio (mkRat 1 2))) ∧ («초과» w auto8 auto9)))))))) }
 
 --| 군인 재해보상법 · L013622.A17.P1 · 규범 N1 (prohibition)
 --| 단서 세 호는 면제 조건; 각 호 내부 요건은 조건 원자로 두지 않음
@@ -1443,7 +1424,7 @@ def A18.N4 : NormB (Entity) :=
     --| 조건: 퇴직연금 (x 는 공무원연금법 제43조 등에 따른 퇴직연금 또는 조기퇴직연금), 퇴역연금 (x 는 군인연금법 제21조에 따른 퇴역연금), 상이유족연금 (x 는 상이유족연금)
     cond := fun w x => (((«퇴직연금» w x) ∨ («퇴역연금» w x)) ∧ («상이유족연금» w x))
     --| 행위: 비율 (c 는 등급 k 에 대응하는 금액 산정 비율)
-    act := fun w x => (∃ a : Entity, ((«공제» w a) ∧ (∃ auto13 : Entity, ((«2분의1» w auto13) ∧ («비율» w a auto13))))) }
+    act := fun w x => (∃ a : Entity, ((«공제» w a) ∧ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.ratio (mkRat 1 2))) ∧ («비율» w a auto13))))) }
 
 --| 군인 재해보상법 · L013622.A18.P5 · 규범 N5 (obligation)
 --| 하나만 선택하게 하여 지급
@@ -1504,7 +1485,7 @@ def A20.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 실제요양기간 (사건 k 에서 실제요양기간이 기간 g 이다)
     cond := fun w (x, i, g) => ((«공무상부상또는질병» w i x) ∧ («실제요양기간» w g x))
     --| 행위: 금액 (x 는 순직유족연금일시금의 금액), 실제요양기간 (사건 k 에서 실제요양기간이 기간 g 이다)
-    act := fun w (x, i, g) => (∃ f : Entity, ((«금액/2» w f x) ∧ («요양에필요한금액» w f) ∧ ¬ ((«실제요양기간» w g x) ∧ («요양기간2년초과» w g))))
+    act := fun w (x, i, g) => (∃ f : Entity, ((«금액/2» w f x) ∧ («요양에필요한금액» w f) ∧ ¬ ((«실제요양기간» w g x) ∧ («요양기간□» (.bound .gt (.period { years := 2 })) w g))))
     --| 면제: 의학적소견계속치료 (사람 x 에게 2년 경과 후에도 계속 치료가 필요하다는 의학적 소견이 있다), 요양기간연장 (사건 e 로 요양기간 g 를 연장한다)
     exempt := fun w (x, i, g) => ((«의학적소견계속치료» w x i) ∧ (∃ e : Entity, («요양기간연장» w e x))) }
 
@@ -1716,7 +1697,7 @@ def A28.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관)
     subject := fun w (x, e, c) => (∃ d : Entity, ((«국방부장관» w d) ∧ (d = x)))
     --| 조건: 복무기간20년미만 (x 의 복무기간이 20년 미만), 상이연금받을권리 (x 는 상이연금을 받을 권리가 있는 사람), 상이연금권리소멸 (x 의 상이연금을 받을 권리가 소멸됨), 차액 (금액 c 는 사람 x 에게 지급되는 차액)
-    cond := fun w (x, e, c) => ((«복무기간20년미만» w x) ∧ («상이연금받을권리» w x) ∧ («상이연금권리소멸» w x) ∧ («차액» w c x))
+    cond := fun w (x, e, c) => ((«복무기간□» (.bound .lt (.period { years := 20 })) w x) ∧ («상이연금받을권리» w x) ∧ («상이연금권리소멸» w x) ∧ («차액» w c x))
     --| 행위: 차액지급 (사건 e 로 사람 x 에게 차액을 지급함)
     act := fun w (x, e, c) => (∃ e2 : Entity, ((«차액지급» w e2 x) ∧ Sym.«대상» w e2 c)) }
 
@@ -1775,7 +1756,7 @@ def A31.N3 : NormB (Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관)
     subject := fun w (x, i) => («국방부장관» w x)
     --| 조건: 행방불명 (x 는 1년 이상 행방불명인 사람)
-    cond := fun w (x, i) => ((«행방불명» w i) ∧ («상속인청구» w i) ∧ («기간경과3년소재불명» w i))
+    cond := fun w (x, i) => ((«행방불명» w i) ∧ («상속인청구» w i) ∧ («기간경과□소재불명» (.period { years := 3 }) w i))
     --| 행위: 지급 (e 는 연금 c 를 지급하는 사건)
     act := fun w (x, i) => (∃ e : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1790,7 +1771,7 @@ def A31.N4 : NormB (Entity × Entity) :=
     --| 행위: 지급 (e 는 연금 c 를 지급하는 사건)
     act := fun w (x, i) => (∃ e : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: -
-    exempt := fun w (x, i) => ((«사망날3년이내» w i) ∧ («차액반납» w i)) }
+    exempt := fun w (x, i) => ((«사망날□» (.bound .le (.period { years := 3 })) w i) ∧ («차액반납» w i)) }
 
 --| 군인 재해보상법 · L013622.A31.P4 · 규범 N5 (obligation)
 def A31.N5 : NormB (Entity × Entity) :=
@@ -1810,7 +1791,7 @@ def A31.N6 : NormB (Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관)
     subject := fun w (x, i) => («국방부장관» w x)
     --| 조건: 행방불명 (x 는 1년 이상 행방불명인 사람), 생존확인 (x 의 생존 사실이 확인되었다)
-    cond := fun w (x, i) => ((«행방불명» w i) ∧ («생존확인» w i) ∧ («60퍼센트지급» w i))
+    cond := fun w (x, i) => ((«행방불명» w i) ∧ («생존확인» w i) ∧ («□지급» (.ratio (mkRat 60 100)) w i))
     --| 행위: 지급 (e 는 연금 c 를 지급하는 사건)
     act := fun w (x, i) => (∃ e : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1822,7 +1803,7 @@ def A33.N1 : NormB (Entity × Entity) :=
     --| 주체: 부사관등지원아님 (x 는 지원에 의하지 아니하고 임용된 부사관등이다), 심신장애판정 (x 는 군 복무 중 부상 또는 질병으로 인한 심신장애 판정을 받은 사람)
     subject := fun w (x, e) => ((«부사관등지원아님» w x) ∧ («심신장애판정» w x))
     --| 조건: 퇴직 (사람 x 가 퇴직하였다 (사건 e 의 주체 x))
-    cond := fun w (x, e) => (∃ e0 : Entity, ((«퇴직» w e0 x) ∧ («6개월이내» w e0 e)))
+    cond := fun w (x, e) => (∃ e0 : Entity, ((«퇴직» w e0 x) ∧ (Quantity.span .le ({ months := 6 }) w e0 e)))
     --| 행위: 장애보상금지급 (사건 e 로 x 에게 장애보상금 c 를 지급한다), 국가 (x 는 국가 (대한민국))
     act := fun w (x, e) => (∃ e c : Entity, ((«장애보상금지급/3» w e x c) ∧ (∃ auto14 : Entity, ((«국가» w auto14) ∧ Sym.«행위자» w e auto14)) ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c))
     --| 면제: 공무상부상질병인정 (전공사상심사위원회 심사를 거쳐 공무상 부상 또는 공무상 질병으로 인정된 사건)
@@ -1836,7 +1817,7 @@ def A33.N2 : NormB (Entity × Entity) :=
     --| 주체: 부사관등지원아님 (x 는 지원에 의하지 아니하고 임용된 부사관등이다), 심신장애판정 (x 는 군 복무 중 부상 또는 질병으로 인한 심신장애 판정을 받은 사람)
     subject := fun w (x, e) => ((«부사관등지원아님» w x) ∧ («심신장애판정» w x))
     --| 조건: 퇴직 (사람 x 가 퇴직하였다 (사건 e 의 주체 x))
-    cond := fun w (x, e) => (∃ e0 : Entity, ((«퇴직» w e0 x) ∧ («퇴직후6개월경과» w e0 e)))
+    cond := fun w (x, e) => (∃ e0 : Entity, ((«퇴직» w e0 x) ∧ («퇴직후□경과» (.period { months := 6 }) w e0 e)))
     --| 행위: 장애보상금지급 (사건 e 로 x 에게 장애보상금 c 를 지급한다), 국가 (x 는 국가 (대한민국))
     act := fun w (x, e) => (∃ e c : Entity, ((«장애보상금지급/3» w e x c) ∧ (∃ auto15 : Entity, ((«국가» w auto15) ∧ Sym.«행위자» w e auto15)) ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c)) }
 
@@ -1945,7 +1926,7 @@ def A36.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 순직유족연금일시금 (x 는 순직유족연금일시금 (순직유족연금을 갈음하여 일시에 지급되는 금))
     cond := fun w (x, r, c) => («순직유족연금일시금» w c)
     --| 행위: 준용 (사건 e 에서 규정 r 이 대상 c 에 준용된다), 군인연금법34조 (x 는 군인연금법 제34조 (퇴역유족연금일시금 규정))
-    act := fun w (x, r, c) => (∃ e : Entity, ((«준용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e r ∧ («군인연금법34조» w r))) }
+    act := fun w (x, r, c) => (∃ e : Entity, ((«준용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e r ∧ (Quantity.denotes w r (.ref "L001627.A34")))) }
 
 --| 군인 재해보상법 · L013622.A37.P1 · 규범 N1 (declaration)
 --| 조건 나열은 각 호의 OR; 친족관계종료 호의 y 는 사망한 군인
@@ -1955,7 +1936,7 @@ def A37.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 상이유족연금수급권자 (x 는 상이유족연금 또는 순직유족연금을 받을 권리가 있는 사람)
     subject := fun w (x, e, c) => («상이유족연금수급권자» w x)
     --| 조건: 사망 (x 는 사망 (사건)), 재혼 (x 가 재혼하였다 (사실상 혼인관계 포함)), 친족관계종료 (x 와 y 의 친족관계가 종료되었다), 장해해소25세 (x 는 상이등급 장해가 없고 25세가 된 자녀 또는 손자녀이다), 장해해소 (x 의 상이등급 장해가 해소되었다)
-    cond := fun w (x, e, c) => ((«사망» w x) ∨ («재혼» w x) ∨ (∃ y : Entity, («친족관계종료» w x y)) ∨ («장해해소25세» w x) ∨ («장해해소» w x))
+    cond := fun w (x, e, c) => ((«사망» w x) ∨ («재혼» w x) ∨ (∃ y : Entity, («친족관계종료» w x y)) ∨ («장해해소□» (.age 25) w x) ∨ («장해해소» w x))
     --| 행위: 권리상실 (사건 e 로 x 가 권리 c 를 상실한다)
     act := fun w (x, e, c) => (∃ e : Entity, («권리상실» w e x)) }
 
@@ -2050,7 +2031,7 @@ def A40.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재난 (x 는 화재·수재 또는 그 밖의 재난), 재산손해 (x 가 재난 i 로 재산에 손해를 입음)
     cond := fun w (x, i, e) => ((«재난» w i) ∧ («재산손해» w x i))
     --| 행위: 재난부조금지급 (사건 e 로 x 가 y 에게 재난부조금을 지급), 국가 (x 는 국가 (대한민국))
-    act := fun w (x, i, e) => (∃ e : Entity, ((∃ auto20 : Entity, ((«기준소득평균액의4배이하» w auto20) ∧ («재난부조금지급» w e x auto20))) ∧ (∃ auto21 : Entity, ((«국가» w auto21) ∧ Sym.«행위자» w e auto21)))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((∃ auto20 : Entity, ((«기준소득평균액의□» (.bound .le (.times (mkRat 4 1))) w auto20) ∧ («재난부조금지급» w e x auto20))) ∧ (∃ auto21 : Entity, ((«국가» w auto21) ∧ Sym.«행위자» w e auto21)))) }
 
 --| 군인 재해보상법 · L013622.A41_3 · 규범 N1 (declaration)
 --| 허용급여는 공무상요양비, 상이연금, 군인사망조위금으로 한정되며 그 밖의 급여는 제외
@@ -2269,7 +2250,7 @@ def A48.N6 : NormB (Entity) :=
     --| 조건: 재심위원회 (x 는 군인재해보상연금재심위원회), 위원 (x 는 심의회 y 의 위원)
     cond := fun w x => (∃ y : Entity, ((«재심위원회» w y) ∧ («위원» w y x)))
     --| 행위: 임기 (x 위원의 임기 e)
-    act := fun w x => (∃ auto22 : Entity, ((«3년» w auto22) ∧ («임기» w x auto22)))
+    act := fun w x => (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.period { years := 3 })) ∧ («임기» w x auto22)))
     --| 면제: -
     exempt := fun w x => (∃ b : Entity, ((«국방부소속공무원» w b) ∧ («재직» w x b)))
     --| 대체 이행: -

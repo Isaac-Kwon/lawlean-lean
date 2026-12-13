@@ -21,6 +21,9 @@ opaque «정함» : World → Entity → Entity → Prop
 opaque «지급» : World → Entity → Prop
 opaque «협의/4» : World → Entity → Entity → Entity → Entity → Prop
 
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□전입금» : Quantity.Value → World → Entity → Prop
+
 opaque «농어촌구조개선사업» : World → Entity → Prop
 
 opaque «농어촌특별세재원사업» : World → Entity → Prop
@@ -73,8 +76,6 @@ opaque «전입금받다» : World → Entity → Entity → Prop
 
 opaque «재원확보» : World → Entity → Prop
 
-opaque «제1항전입금» : World → Entity → Prop
-
 opaque «자금부족» : World → Entity → Prop
 
 opaque «일시차입» : World → Entity → Entity → Prop
@@ -94,8 +95,6 @@ opaque «회계연도» : World → Entity → Prop
 opaque «이월» : World → Entity → Entity → Prop
 
 opaque «이월사용» : World → Entity → Entity → Prop
-
-opaque «국가재정법제48조적용» : World → Entity → Prop
 
 opaque «잉여금» : World → Entity → Prop
 
@@ -253,7 +252,7 @@ def A6.N3 : NormB (Entity × Entity) :=
     --| 주체: 농어촌구조개선사업계정 (x 는 농어촌구조개선사업계정이다), 임업진흥사업계정 (x 는 임업진흥사업계정이다)
     subject := fun w (x, c) => ((«농어촌구조개선사업계정» w x) ∨ («임업진흥사업계정» w x))
     --| 조건: 재원확보 (세출 재원을 확보하기 위한 목적의 사건 c), 예산정함 (예산에서 정하는 바에 따른 기준 c), 제1항전입금 (c 는 제6조제1항에 따른 전입금)
-    cond := fun w (x, c) => ((«재원확보» w c) ∧ (OT.evaluative "예산에서 정하는 바에 따라" "L000448.A6.P2" w c) ∧ ¬ («제1항전입금» w c))
+    cond := fun w (x, c) => ((«재원확보» w c) ∧ (OT.evaluative "예산에서 정하는 바에 따라" "L000448.A6.P2" w c) ∧ ¬ («□전입금» (.ref "L000448.A6.P1") w c))
     --| 행위: 전입금받다 (사건 e 에서 특별회계 계정 x 가 일반회계로부터 전입금 c 를 받는 행위)
     act := fun w (x, c) => (∃ e : Entity, ((«전입금받다» w e x) ∧ Sym.«대상» w e c)) }
 
@@ -289,7 +288,7 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 특별회계세출예산 (x 는 특별회계의 세출예산), 회계연도 (x 는 회계연도), 지출 (사건 e 에서 개체 x 가 예산을 지출함)
     subject := fun w (e, x, i, k) => ((«특별회계세출예산» w i) ∧ («회계연도» w k) ∧ ¬ (∃ e0 : Entity, ((«지출» w e0 i) ∧ Sym.«대상» w e0 k)))
     --| 조건: 국가재정법제48조적용 (x 에 대해 국가재정법 제48조 원칙이 배제됨)
-    cond := fun w (e, x, i, k) => («국가재정법제48조적용» w i)
+    cond := fun w (e, x, i, k) => («□적용» (.ref "L010301.A48") w i)
     --| 행위: 이월 (사건 e 에서 예산 x 가 다음 회계연도로 이월됨)
     act := fun w (e, x, i, k) => (∃ e : Entity, ((«이월/1» w e) ∧ Sym.«대상» w e i ∧ Sym.«내용» w e k)) }
 

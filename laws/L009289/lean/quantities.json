@@ -1,0 +1,552 @@
+{
+ "counts": {
+  "index": 2,
+  "ordinal": 9,
+  "ref_unresolved": 1,
+  "typed": 24,
+  "typed_age": 2,
+  "typed_denotes": 5,
+  "typed_generic": 16,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "제21조제2호",
+   "owner": "def:업체등",
+   "src": "L009289.A24_3.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009289.A21.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "제21조제3호",
+   "owner": "def:업체등",
+   "src": "L009289.A24_3.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009289.A21.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5ㆍ18민주유공자",
+   "owner": "A4.N1",
+   "src": "L009289.A4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "30세이전취학",
+   "owner": "A12.N1",
+   "src": "L009289.A12.P2",
+   "status": "typed",
+   "stem": "□이전취학",
+   "values": [
+    {
+     "t": "age",
+     "years": 30
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5·18민주화운동희생자",
+   "owner": "A12.N2",
+   "src": "L009289.A12.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5·18민주화운동부상자",
+   "owner": "A12.N2",
+   "src": "L009289.A12.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사립학교교직원정원5명이상",
+   "owner": "A24_2.N3",
+   "src": "L009289.A24_2.P3",
+   "status": "typed",
+   "stem": "사립학교교직원정원□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 5,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "고용인원10퍼센트이상",
+   "owner": "A24_2.N3",
+   "src": "L009289.A24_2.P3",
+   "status": "typed",
+   "stem": "고용인원□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 100,
+      "num": 10,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "1명미만",
+   "owner": "A29_2.N1",
+   "src": "L009289.A29_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "1명미만",
+   "owner": "A29_2.N2",
+   "src": "L009289.A29_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간20년",
+   "owner": "A46.N1",
+   "src": "L009289.A46.P1",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 20
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간15년",
+   "owner": "A46.N1",
+   "src": "L009289.A46.P1",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 15
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간5년",
+   "owner": "A46.N1",
+   "src": "L009289.A46.P1",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연장상한3년",
+   "owner": "A46.N2",
+   "src": "L009289.A46.P2",
+   "status": "typed",
+   "stem": "연장상한□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ext",
+   "name": "재원제41조",
+   "owner": "A47.N1",
+   "src": "L009289.A47",
+   "status": "typed",
+   "stem": "재원□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009289.A41"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "민사집행법제113조",
+   "owner": "A53.N2",
+   "src": "L009289.A53.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009290.A113"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항위반",
+   "owner": "A63.N3",
+   "src": "L009289.A63.P3",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009289.A63.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5·18민주화운동부상자회",
+   "owner": "A65.N2",
+   "src": "L009289.A65.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기간1년이내",
+   "owner": "A66.N5",
+   "src": "L009289.A66.P4",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "승인일부터3년이내",
+   "owner": "A68.N1",
+   "src": "L009289.A68.P1",
+   "status": "typed",
+   "stem": "승인일부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "3년이내범위",
+   "owner": "A68.N4",
+   "src": "L009289.A68.P3",
+   "status": "typed",
+   "stem": "□범위",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "회계연도종료후3개월이내",
+   "owner": "A73.N1",
+   "src": "L009289.A73.P1",
+   "status": "typed",
+   "stem": "회계연도종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "회계감사종료후15일이내",
+   "owner": "A73.N3",
+   "src": "L009289.A73.P2",
+   "status": "typed",
+   "stem": "회계감사종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 15,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "회계감사종료후15일이내",
+   "owner": "A73.N3",
+   "src": "L009289.A73.P2",
+   "status": "typed",
+   "stem": "회계감사종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 15,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "19세도달",
+   "owner": "A85.N1",
+   "src": "L009289.A85",
+   "status": "typed",
+   "stem": "□도달",
+   "values": [
+    {
+     "t": "age",
+     "years": 19
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항해당",
+   "owner": "A87.N2",
+   "src": "L009289.A87.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009289.A87.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "80세이상",
+   "owner": "A89_2.N1",
+   "src": "L009289.A89_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 80
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5ㆍ18민주유공자",
+   "owner": "A89_2.N1",
+   "src": "L009289.A89_2.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5ㆍ18민주유공자유족선순위",
+   "owner": "A89_2.N1",
+   "src": "L009289.A89_2.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5ㆍ18민주유공자",
+   "owner": "A89_4.N1",
+   "src": "L009289.A89_4.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5ㆍ18민주유공자",
+   "owner": "A89_4.N2",
+   "src": "L009289.A89_4.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "국립5·18민주묘지경내",
+   "owner": "A91.N1",
+   "src": "L009289.A91.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제92조2호해당",
+   "owner": "A93.N1",
+   "ref": {
+    "art": 92,
+    "item": 2
+   },
+   "src": "L009289.A93.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "정지기간3년이내",
+   "owner": "A94.N1",
+   "src": "L009289.A94.P1",
+   "status": "typed",
+   "stem": "정지기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "사유1",
+   "owner": "A95.N4",
+   "src": "L009289.A95.P4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "사유5",
+   "owner": "A95.N4",
+   "src": "L009289.A95.P4",
+   "status": "index"
+  }
+ ]
+}

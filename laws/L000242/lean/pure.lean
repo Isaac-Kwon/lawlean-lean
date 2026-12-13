@@ -11,7 +11,6 @@ opaque Gaein : World → Entity → Prop
 opaque Gongsi : World → Entity → Prop
 opaque Gwangyeoksijang : World → Entity → Prop
 opaque Guktogyotongbujanggwan : World → Entity → Prop
-opaque Gihan7iljeon : World → Entity → Entity → Prop
 opaque Dojisa : World → Entity → Prop
 opaque Dongui : World → Entity → Prop
 opaque Myeonheo : World → Entity → Prop
@@ -36,7 +35,6 @@ opaque Jakseong : World → Entity → Entity → Prop
 opaque Jang : World → Entity → Prop
 opaque Jaegyeol : World → Entity → Prop
 opaque Jeongham : World → Entity → Entity → Prop
-opaque Je3jo : World → Entity → Prop
 opaque Jean : World → Entity → Prop
 opaque Josa1 : World → Entity → Prop
 opaque Josayejeong : World → Entity → Prop
@@ -58,6 +56,8 @@ opaque Heoga : World → Entity → Prop
 opaque Hyeopui : World → Entity → Prop
 opaque Hyeopuiyocheong1 : World → Entity → Prop
 opaque Hyoyuljeoksihaengpilyo : World → Entity → Entity → Prop
+
+opaque GihanQJeon : Quantity.Value → World → Entity → Entity → Prop
 
 opaque Mokjeok : World → Entity → Entity → Prop
 
@@ -864,7 +864,7 @@ def A24.N3 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y, k, a) => (Gwangyegongmuwon w x)
     cond := fun w (x, y, k, a) => (∃ e : Entity, ((Chulipjosa1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e k ∧ (Josayejeong w k) ∧ ¬ ((OT.evaluative "긴급한 경우" "L000242.A24.P3" w k) ∨ (Sym.evaluative2 "사전에 알리면 증거인멸 등으로 조사목적을 달성할 수 없다고 인정되는 경우" "L000242.A24.P3" w k a))))
-    act := fun w (x, y, k, a) => (∃ e c : Entity, ((Tongji1 w e) ∧ Sym.Actor w e x ∧ (∃ auto11 : Entity, ((Sihaengja1 w auto11) ∧ Sym.Recipient w e auto11)) ∧ Sym.Content w e c ∧ (Josagyehoek w c) ∧ (Gihan7iljeon w e k)))
+    act := fun w (x, y, k, a) => (∃ e c : Entity, ((Tongji1 w e) ∧ Sym.Actor w e x ∧ (∃ auto11 : Entity, ((Sihaengja1 w auto11) ∧ Sym.Recipient w e auto11)) ∧ Sym.Content w e c ∧ (Josagyehoek w c) ∧ (GihanQJeon (.period { days := 7 }) w e k)))
     exempt := fun w (x, y, k, a) => ((OT.evaluative "긴급한 경우" "L000242.A24.P3" w k) ∨ (Sym.evaluative2 "사전에 알리면 증거인멸 등으로 조사목적을 달성할 수 없다고 인정되는 경우" "L000242.A24.P3" w k a)) }
 
 def A24.N4 : NormB (Entity × Entity × Entity) :=
@@ -914,7 +914,7 @@ def A30_2.N1 : NormB (Entity × Entity) :=
     kind := .power
     subject := fun w (x, b) => (Sihaengja1 w x)
     cond := fun w (x, b) => ((OT.evaluative "인근 지역" "L000242.A30_2" w b) ∧ (Gibansiseolseolchi w b b) ∧ (Sym.evaluative2 "직접 관련되는 사업" "L000242.A30_2" w b b) ∧ (OT.evaluative "필요한 경우" "L000242.A30_2" w b))
-    act := fun w (x, b) => (∃ b : Entity, ((Je3jo w b) ∧ (Junyong w b b) ∧ (Junyong w b b))) }
+    act := fun w (x, b) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L000242.A3")) ∧ (Junyong w b b) ∧ (Junyong w b b))) }
 
 def A34.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000242.A34"
@@ -929,14 +929,16 @@ def A31_2.I1 : SanctionB :=
     subject := fun w x => (∃ b : Entity, ((Gaein w b) ∧ (Juche w b x)))
     trigger := fun w x => (∃ e : Entity, ((Jeonmaehaengwi w e) ∧ Sym.Actor w e x))
     capOk := fun w x m => (True → m ≤ 3) ∧ (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A31_2.I2 : SanctionB :=
   { src := "L000242.A31_2.I2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∃ b : Entity, ((Gaein w b) ∧ (Juche w b x)))
     trigger := fun w x => (∃ e y : Entity, ((Jeonmaebateum w e y) ∧ Sym.Actor w e x ∧ (Geumjiinji w e x)))
     capOk := fun w x m => (True → m ≤ 3) ∧ (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A11.P1 : Deeming :=
   { src := "L000242"

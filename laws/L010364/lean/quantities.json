@@ -1,0 +1,93 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "index": 1,
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A22.N1",
+   "model_won": [
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L010364.A22",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "delegated",
+   "name": "대통령령위임2",
+   "owner": "A15.N3",
+   "src": "L010364.A15.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "다음연도2월말까지",
+   "owner": "A15.N3",
+   "src": "L010364.A15.P2",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 0,
+      "month": 2,
+      "t": "day"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제18조위반",
+   "owner": "A22.N1",
+   "src": "L010364.A22",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010364.A18"
+    }
+   ]
+  }
+ ]
+}

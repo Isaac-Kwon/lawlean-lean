@@ -1,0 +1,99 @@
+{
+ "counts": {
+  "typed": 5,
+  "typed_generic": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "졸업후3년이내국가시험불합격",
+   "owner": "A6.N2",
+   "src": "L014995.A6.P2",
+   "status": "typed",
+   "stem": "졸업후□국가시험불합격",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항2호사유",
+   "owner": "A6.N3",
+   "src": "L014995.A6.P3",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014995.A6.P2.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항각호사유",
+   "owner": "A6.N4",
+   "src": "L014995.A6.P4",
+   "status": "typed",
+   "stem": "□각호사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014995.A6.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항3호사유",
+   "owner": "A6.N5",
+   "src": "L014995.A6.P5",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014995.A6.P2.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "면허정지횟수3회이상",
+   "owner": "A17.N2",
+   "src": "L014995.A17.P2",
+   "status": "typed",
+   "stem": "면허정지횟수□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 3,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  }
+ ]
+}

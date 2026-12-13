@@ -19,6 +19,8 @@ opaque Tongji1 : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
 opaque Hyeopjoyocheongttareum1 : World → Entity → Prop
 
+opaque MiQ : Quantity.Value → World → Entity → Prop
+
 opaque Jeongbu : World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
@@ -32,8 +34,6 @@ opaque Gigwan : World → Entity → Prop
 opaque Saram : World → Entity → Prop
 
 opaque Gukga : World → Entity → Prop
-
-opaque Miman16se : World → Entity → Prop
 
 opaque Hyeopyakjeokyong : World → Entity → Prop
 
@@ -220,7 +220,7 @@ def Beopmuburyeong.delegated : Delegated Unit :=
   { src := "L011723.A17", instrument := "법무부령", what := "아동반환 지원 신청 등의 절차 및 법무부장관의 업무처리 절차에 필요한 사항" }
 
 def Adong : World → Entity → Prop :=
-  fun w x => ((Saram w x) ∧ (Miman16se w x) ∧ (Hyeopyakjeokyong w x))
+  fun w x => ((Saram w x) ∧ (MiQ (.age 16) w x) ∧ (Hyeopyakjeokyong w x))
 
 def Jungangdangguk : World → Entity → Prop :=
   fun w x => ((Gigwan w x) ∧ (∃ c : Entity, ((Cheyakguk w c) ∧ (Sosok w x c) ∧ (Hyeopyakjijeong w x))))
@@ -349,7 +349,7 @@ def A14.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011723.A14"
     kind := .obligation
     subject := fun w (x, a, e) => (Beopwon w x)
-    cond := fun w (x, a, e) => ((Adongbanhwansageon w a) ∧ (Beopwon w x) ∧ ¬ (Gyeoljeongdodal w x a) ∧ (Sym.evaluative2 "6주 이내" "L011723.A14" w a e))
+    cond := fun w (x, a, e) => ((Adongbanhwansageon w a) ∧ (Beopwon w x) ∧ ¬ (Gyeoljeongdodal w x a) ∧ (Quantity.span .le ({ weeks := 6 }) w a e))
     act := fun w (x, a, e) => (∃ c : Entity, ((Jiyeoniyu w c) ∧ (∃ z : Entity, ((Sincheongin w z a) ∧ (Seomyeon w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e z ∧ Sym.Content w e c)))) }
 
 def A16.N1 : NormB (Entity × Entity × Entity) :=

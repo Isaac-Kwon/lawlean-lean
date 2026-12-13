@@ -21,6 +21,8 @@ opaque «제출/1» : World → Entity → Prop
 opaque «제출/3» : World → Entity → Entity → Entity → Prop
 opaque «행사경비» : World → Entity → Prop
 
+opaque «다음연도□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
@@ -304,7 +306,7 @@ def A9.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 결산보고서 (x 는 매 회계연도의 세입ㆍ세출결산보고서이다), 사업실적 (e 는 연도 y 의 사업실적이다), 첨부 (행위자 x 가 결산보고서 r 에 사업실적 e 를 첨부한다)
     cond := fun w (x, r, e, y, d) => ((«결산보고서» w r) ∧ («사업실적» w e r) ∧ («첨부» w x r e))
     --| 행위: 제출 (사건 e 에서 행위자가 개체 c 를 상대방에게 제출한다), 해양수산부장관 (해양수산부장관 직위), 다음연도3월31일까지 (사건 a 가 다음 연도 3월 31일까지 이루어졌다)
-    act := fun w (x, r, e, y, d) => (∃ a : Entity, ((«제출/3» w x d y) ∧ («해양수산부장관» w y) ∧ (Sym.timely "다음 연도 3월 31일까지" "L000814.A9" w a e))) }
+    act := fun w (x, r, e, y, d) => (∃ a : Entity, ((«제출/3» w x d y) ∧ («해양수산부장관» w y) ∧ («다음연도□» (.bound .le (.dayOfYear 3 31)) w a e))) }
 
 --| 한국해양소년단연맹 육성에 관한 법률 · L000814.A10 · 규범 N1 (power)
 --| 연맹에 대한 자료 제출 요구 또는 소속 공무원에 의한 업무 검사 중 택일 가능한 권한
@@ -337,6 +339,7 @@ def A12 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A11.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 end Lawlean.Sym.L000814

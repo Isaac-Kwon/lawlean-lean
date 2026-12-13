@@ -9,15 +9,16 @@ open Lawlean Lawlean.Sym
 
 opaque Mokjeok1 : World → Entity → Prop
 opaque Seolchi : World → Entity → Prop
-opaque Je1hangui : World → Entity → Prop
 
-opaque Mokjeok : World → Entity → Entity → Prop
-
-opaque Guninbokjigibonbeop : World → Entity → Prop
+opaque QUi : Quantity.Value → World → Entity → Prop
 
 opaque Je2joje3hoettareum : World → Entity → Entity → Prop
 
 opaque Je2joje4hoettareum : World → Entity → Entity → Prop
+
+opaque Mokjeok : World → Entity → Entity → Prop
+
+opaque Guninbokjigibonbeop : World → Entity → Prop
 
 opaque Jeongbu : World → Entity → Prop
 
@@ -251,7 +252,7 @@ def A9.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L000937.A9.P2"
     kind := .permission
     subject := fun w (x, e, f, d) => (Gukbangbujanggwan w x)
-    cond := fun w (x, e, f, d) => (∃ g : Entity, ((Immyeong w f) ∧ Sym.Actor w f x ∧ Sym.Recipient w f g ∧ (Je1hangui w f)))
+    cond := fun w (x, e, f, d) => (∃ g : Entity, ((Immyeong w f) ∧ Sym.Actor w f x ∧ Sym.Recipient w f g ∧ (QUi (.ref "L000937.A9.P1") w f)))
     act := fun w (x, e, f, d) => (∃ e d : Entity, ((Jikwijijeong w e) ∧ Sym.Actor w e x ∧ Sym.Object w e d ∧ (Seolchijikwi w d) ∧ (Sosokgwanseo w d x) ∧ (Immyeonggaleum w e f)))
     alt := fun w (x, e, f, d) => True }
 

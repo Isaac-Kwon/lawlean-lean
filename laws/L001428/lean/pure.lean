@@ -46,6 +46,11 @@ opaque Chulseokuigyeonyogu1 : World → Entity → Prop
 opaque Tongji2 : World → Entity → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
 
+opaque Q : Quantity.Value → World → Entity → Entity → Prop
+opaque QWiban : Quantity.Value → World → Entity → Prop
+opaque QHaedang : Quantity.Value → World → Entity → Prop
+opaque CheorigihanQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Cheongwongwonhaengsajeolchagyujeong : World → Entity → Prop
 
 opaque Cheongwonpyeonrihaengsa : World → Entity → Entity → Prop
@@ -189,10 +194,6 @@ def Pilyosahang.delegated : Delegated Unit :=
   { src := "L001428.A10.P3", instrument := "대통령령", what := "온라인청원시스템의 구축·운영 등에 필요한 사항" }
 
 opaque Cheongwonsahangdamdang : World → Entity → Entity → Prop
-
-opaque Je5joje3hohaedang : World → Entity → Prop
-
-opaque Je5joje4hohaedang : World → Entity → Prop
 
 opaque Gonggaepyosi : World → Entity → Entity → Prop
 
@@ -424,8 +425,6 @@ opaque Buliikgangyo : World → Entity → Entity → Prop
 
 opaque Cheongwoneulhayeoteum : World → Entity → Prop
 
-opaque Je25jowiban : World → Entity → Prop
-
 def Cheongwongigwan : World → Entity → Prop :=
   fun w x => (Gigwan w x)
 
@@ -566,7 +565,7 @@ def A11.N2 : NormB (Entity × Entity) :=
   { src := "L001428.A11.P2"
     kind := .permission
     subject := fun w (x, s) => (Cheongwonin1 w x)
-    cond := fun w (x, s) => ((Cheongwonsahang w s) ∧ ((Je5joje3hohaedang w s) ∨ (Je5joje4hohaedang w s)))
+    cond := fun w (x, s) => ((Cheongwonsahang w s) ∧ ((QHaedang (.ref "L001428.A5.I3") w s) ∨ (QHaedang (.ref "L001428.A5.I4") w s)))
     act := fun w (x, s) => (∃ e : Entity, ((Gonggaecheongwon w e) ∧ Sym.Actor w e x ∧ Sym.Object w e s)) }
 
 def A11.N3 : NormB (Entity × Entity) :=
@@ -603,14 +602,14 @@ def A13.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, c, a, e, p) => (Cheongwongigwanjang w x)
     cond := fun w (x, c, a, e, p) => ((Gonggaecheongwon w c) ∧ (Jeopsu3 w a x c) ∧ (Jeopsuil w a c))
-    act := fun w (x, c, a, e, p) => (∃ e : Entity, ((Gonggaegyeoljeong3 w e x c) ∧ (∃ d : Entity, ((Simui3 w d p c) ∧ (Cheongwonsimuihoe1 w p) ∧ (Sym.evaluative2 "접수일부터 15일 이내에" "L001428.A13.P1" w a e) ∧ (∃ f y : Entity, ((Tongji2 w f c) ∧ Sym.Actor w f x ∧ Sym.Recipient w f y ∧ (Cheongwonin1 w y))))))) }
+    act := fun w (x, c, a, e, p) => (∃ e : Entity, ((Gonggaegyeoljeong3 w e x c) ∧ (∃ d : Entity, ((Simui3 w d p c) ∧ (Cheongwonsimuihoe1 w p) ∧ (Quantity.span .le ({ days := 15 }) w a e) ∧ (∃ f y : Entity, ((Tongji2 w f c) ∧ Sym.Actor w f x ∧ Sym.Recipient w f y ∧ (Cheongwonin1 w y))))))) }
 
 def A13.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001428.A13.P2"
     kind := .obligation
     subject := fun w (x, c, d, e) => (Cheongwongigwanjang w x)
     cond := fun w (x, c, d, e) => ((Gonggaecheongwon w c) ∧ (Gonggaegyeoljeongil w d c))
-    act := fun w (x, c, d, e) => (∃ e : Entity, ((Uigyeoncheongchwi w e x) ∧ Sym.Object w e c ∧ (Sym.evaluative2 "공개결정일부터 30일간" "L001428.A13.P2" w d e) ∧ (Gukminuigyeon w e))) }
+    act := fun w (x, c, d, e) => (∃ e : Entity, ((Uigyeoncheongchwi w e x) ∧ Sym.Object w e c ∧ (Q (.period { days := 30 }) w d e) ∧ (Gukminuigyeon w e))) }
 
 def A14.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001428.A14.P1"
@@ -757,7 +756,7 @@ def A21.N2 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, c, a, e) => (Cheongwongigwanjang w x)
     cond := fun w (x, c, a, e) => ((Cheongwon w c) ∧ (Cheongwonjeopsu w a c) ∧ Sym.Actor w a x)
-    act := fun w (x, c, a, e) => (∀ y : Entity, ((Cheongwonin w y c) → (∃ e : Entity, ((Tongji w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ (∃ auto2 : Entity, ((Cheorigyeolgwa w auto2) ∧ Sym.Content w e auto2)) ∧ (Sym.evaluative2 "90일 이내" "L001428.A21.P2" w a e) ∧ ¬ (OT.evaluative "특별한 사유가 없으면" "L001428.A21.P2" w a))))) }
+    act := fun w (x, c, a, e) => (∀ y : Entity, ((Cheongwonin w y c) → (∃ e : Entity, ((Tongji w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ (∃ auto2 : Entity, ((Cheorigyeolgwa w auto2) ∧ Sym.Content w e auto2)) ∧ (CheorigihanQ (.period { days := 90 }) w a e) ∧ ¬ (OT.evaluative "특별한 사유가 없으면" "L001428.A21.P2" w a))))) }
 
 def A21.N3 : NormB (Entity × Entity) :=
   { src := "L001428.A21.P2"
@@ -845,10 +844,11 @@ def A26.N1 : NormB (Entity × Entity × Entity) :=
 
 def A27.P1 : SanctionB :=
   { src := "L001428.A27", sort := "형벌", imposer := "법원", mandatory := true
-    subject := fun w x => (∃ y : Entity, (Je25jowiban w y))
-    trigger := fun w x => (Je25jowiban w x)
+    subject := fun w x => (∃ y : Entity, (QWiban (.ref "L001428.A25") w y))
+    trigger := fun w x => (QWiban (.ref "L001428.A25") w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 def A9.P2 : Deeming :=
   { src := "L001428.A9.P2"

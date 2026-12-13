@@ -48,8 +48,6 @@ opaque Gaengsin : World → Entity → Entity → Prop
 
 opaque Gaengsinil : World → Entity → Entity → Prop
 
-opaque T2nyeon : World → Entity → Prop
-
 opaque Uimu : World → Entity → Prop
 
 opaque Jangso : World → Entity → Prop
@@ -152,14 +150,14 @@ def A3.N2 : NormB (Entity) :=
     kind := .prohibition
     subject := fun w c => (Gyeyak w c)
     cond := fun w c => (Gyeyak w c)
-    act := fun w c => ¬ (∃ p : Entity, ((Jonsok w c p) ∧ (∃ auto2 : Entity, ((T2nyeon w auto2) ∧ (Chogwa w p auto2))))) }
+    act := fun w c => ¬ (∃ p : Entity, ((Jonsok w c p) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 2 })) ∧ (Chogwa w p auto2))))) }
 
 def A3.N3 : NormB (Entity) :=
   { src := "L001247.A3.P2"
     kind := .declaration
     subject := fun w c => (Gyeyak w c)
     cond := fun w c => (Janggiganjeongham w c)
-    act := fun w c => (∃ e : Entity, ((Danchuk w e c) ∧ (∃ auto3 : Entity, ((T2nyeon w auto3) ∧ (Jonsok w c auto3))))) }
+    act := fun w c => (∃ e : Entity, ((Danchuk w e c) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 2 })) ∧ (Jonsok w c auto3))))) }
 
 def A3.N4 : NormB (Entity) :=
   { src := "L001247.A3.P3"
@@ -167,7 +165,7 @@ def A3.N4 : NormB (Entity) :=
     subject := fun w c => (Gyeyak w c)
     cond := fun w c => (Gyeyak w c)
     act := fun w c => (∃ e : Entity, (Gaengsin w e c))
-    exempt := fun w c => (∃ d : Entity, ((Gaengsinil w d c) ∧ (∃ p : Entity, ((Jonsok w c p) ∧ (∃ auto4 : Entity, ((T2nyeon w auto4) ∧ (Chogwa w p auto4))))))) }
+    exempt := fun w c => (∃ d : Entity, ((Gaengsinil w d c) ∧ (∃ p : Entity, ((Jonsok w c p) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 2 })) ∧ (Chogwa w p auto4))))))) }
 
 def A4.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001247.A4.P1"

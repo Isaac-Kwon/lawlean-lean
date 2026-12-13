@@ -40,7 +40,6 @@ opaque «적용» : World → Entity → Entity → Prop
 opaque «적용/1» : World → Entity → Prop
 opaque «전시준함» : World → Entity → Prop
 opaque «전투준비게을리» : World → Entity → Entity → Prop
-opaque «제54조형» : World → Entity → Prop
 opaque «직무» : World → Entity → Prop
 opaque «집단범행/1» : World → Entity → Prop
 opaque «처벌/2» : World → Entity → Entity → Prop
@@ -50,6 +49,29 @@ opaque «추행행위/3» : World → Entity → Entity → Entity → Prop
 opaque «출병요구/3» : World → Entity → Entity → Entity → Prop
 opaque «포로도주원조/3» : World → Entity → Entity → Entity → Prop
 opaque «할바» : World → Entity → Prop
+
+opaque «□□□범죄» : Quantity.Value → Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□□□죄범함» : Quantity.Value → Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «□□행위» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□물건» : Quantity.Value → World → Entity → Prop
+opaque «□부터□까지» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□예처벌» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□유기징역» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용죄» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «□죄범함» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□징역» : Quantity.Value → World → Entity → Prop
+opaque «□형» : Quantity.Value → World → Entity → Prop
+opaque «공소시효□» : Quantity.Value → World → Entity → Prop
+opaque «무기또는□징역» : Quantity.Value → World → Entity → Prop
+opaque «유기징역□» : Quantity.Value → World → Entity → Prop
+opaque «유기징역□처함» : Quantity.Value → World → Entity → Prop
+opaque «징역□□처하다» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «처벌□징역금고» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제1항죄» : World → Entity → Prop
 
 opaque «외국인» : World → Entity → Prop
 
@@ -76,8 +98,6 @@ opaque «군적학생» : World → Entity → Prop
 opaque «소집복무군인» : World → Entity → Prop
 
 opaque «내국인외국인» : World → Entity → Prop
-
-opaque «제4항적용죄» : World → Entity → Prop
 
 opaque «군복무중재학중» : World → Entity → Prop
 
@@ -158,12 +178,6 @@ opaque «반란목적작당» : World → Entity → Prop
 opaque «군용물» : World → Entity → Prop
 
 opaque «탈취» : World → Entity → Entity → Prop
-
-opaque «제5조예처벌» : World → Entity → Prop
-
-opaque «제5조죄» : World → Entity → Prop
-
-opaque «제6조죄» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
 
@@ -275,17 +289,11 @@ opaque «군사상이익해» : World → Entity → Entity → Prop
 
 opaque «군사상이익제공» : World → Entity → Entity → Prop
 
-opaque «사형무기징역5년이상» : World → Entity → Prop
-
-opaque «제11조제13조행위» : World → Entity → Prop
-
 opaque «미수범처벌» : World → Entity → Prop
 
 opaque «처벌» : World → Entity → Prop
 
 opaque «감경가능» : World → Entity → Prop
-
-opaque «제1항형» : World → Entity → Prop
 
 opaque «동맹국» : World → Entity → Prop
 
@@ -327,10 +335,6 @@ opaque «직무유기» : World → Entity → Entity → Prop
 
 opaque «사형형» : World → Entity → Entity → Prop
 
-opaque «유기징역금고5년이상» : World → Entity → Entity → Prop
-
-opaque «징역금고3년이하» : World → Entity → Entity → Prop
-
 opaque «처벌대상» : World → Entity → Prop
 
 opaque «예비음모목적죄» : World → Entity → Prop
@@ -346,8 +350,6 @@ opaque «군무이탈» : World → Entity → Prop
 opaque «복귀» : World → Entity → Entity → Prop
 
 opaque «이탈된사람» : World → Entity → Prop
-
-opaque «제1항형처하다» : World → Entity → Entity → Prop
 
 opaque «회피» : World → Entity → Entity → Prop
 
@@ -427,8 +429,6 @@ opaque «거짓전달» : World → Entity → Entity → Prop
 
 opaque «미전달» : World → Entity → Entity → Prop
 
-opaque «제38조적용» : World → Entity → Entity → Prop
-
 opaque «초병교체» : World → Entity → Entity → Prop
 
 opaque «정하여진규칙» : World → Entity → Prop
@@ -452,8 +452,6 @@ opaque «과실» : World → Entity → Entity → Prop
 opaque «독성음식물» : World → Entity → Prop
 
 opaque «군공급» : World → Entity → Entity → Prop
-
-opaque «제1항죄» : World → Entity → Prop
 
 opaque «사망또는상해» : World → Entity → Entity → Prop
 
@@ -486,8 +484,6 @@ opaque «집단범죄» : World → Entity → Entity → Prop
 opaque «공동범죄» : World → Entity → Entity → Prop
 
 opaque «흉기휴대» : World → Entity → Prop
-
-opaque «제48조위반» : World → Entity → Entity → Prop
 
 opaque «상관사망» : World → Entity → Entity → Prop
 
@@ -525,8 +521,6 @@ opaque «살해행위» : World → Entity → Entity → Prop
 
 opaque «상관살해예비음모» : World → Entity → Prop
 
-opaque «유기징역1년이상처함» : World → Entity → Prop
-
 opaque «초병» : World → Entity → Prop
 
 opaque «폭행협박» : World → Entity → Entity → Prop
@@ -534,12 +528,6 @@ opaque «폭행협박» : World → Entity → Entity → Prop
 opaque «집단범행» : World → Entity → Entity → Prop
 
 opaque «공동범행» : World → Entity → Entity → Prop
-
-opaque «5년이상유기징역» : World → Entity → Prop
-
-opaque «3년이상유기징역» : World → Entity → Prop
-
-opaque «2년이상유기징역» : World → Entity → Prop
 
 opaque «가중» : World → Entity → Entity → Prop
 
@@ -557,10 +545,6 @@ opaque «사형선고가능» : World → Entity → Prop
 
 opaque «무기징역형» : World → Entity → Prop
 
-opaque «3년이상징역» : World → Entity → Prop
-
-opaque «1년이상유기징역» : World → Entity → Prop
-
 opaque «그밖의경우» : World → Entity → Prop
 
 opaque «집단상해죄» : World → Entity → Entity → Prop
@@ -569,13 +553,7 @@ opaque «초병생명위험발생» : World → Entity → Entity → Prop
 
 opaque «초병중상해» : World → Entity → Entity → Prop
 
-opaque «제58조2항제58조의2제58조의3제2항죄범함» : World → Entity → Entity → Prop
-
 opaque «초병사망치사» : World → Entity → Prop
-
-opaque «5년이상징역» : World → Entity → Prop
-
-opaque «제58조의2죄» : World → Entity → Prop
 
 opaque «제58조의3to5죄» : World → Entity → Prop
 
@@ -584,8 +562,6 @@ opaque «초병살해» : World → Entity → Prop
 opaque «초병살해예비음모» : World → Entity → Prop
 
 opaque «사형무기징역처함» : World → Entity → Prop
-
-opaque «유기징역10년이하처함» : World → Entity → Prop
 
 opaque «직무수행중군인» : World → Entity → Prop
 
@@ -597,17 +573,7 @@ opaque «사망초래사건» : World → Entity → Entity → Prop
 
 opaque «직무수행군인등» : World → Entity → Prop
 
-opaque «제60조의2죄범함» : World → Entity → Entity → Prop
-
 opaque «제60조의3또는4죄범함» : World → Entity → Entity → Prop
-
-opaque «사형무기5년이상징역처함» : World → Entity → Entity → Prop
-
-opaque «사형무기3년이상징역처함» : World → Entity → Entity → Prop
-
-opaque «무기3년이상징역처함» : World → Entity → Entity → Prop
-
-opaque «무기5년이상징역처함» : World → Entity → Entity → Prop
 
 opaque «폭행죄» : World → Entity → Prop
 
@@ -635,15 +601,7 @@ opaque «지휘솔선» : World → Entity → Prop
 
 opaque «부화뇌동» : World → Entity → Prop
 
-opaque «유기징역3년이상» : World → Entity → Prop
-
-opaque «징역1년이상10년이하» : World → Entity → Prop
-
-opaque «징역2년이하» : World → Entity → Prop
-
 opaque «초병모욕» : World → Entity → Prop
-
-opaque «유기징역10년이상» : World → Entity → Prop
 
 opaque «방화소훼» : World → Entity → Entity → Prop
 
@@ -652,10 +610,6 @@ opaque «군용공물» : World → Entity → Prop
 opaque «군용물저장창고» : World → Entity → Prop
 
 opaque «현존» : World → Entity → Prop
-
-opaque «유기징역7년이상» : World → Entity → Prop
-
-opaque «유기징역5년이상» : World → Entity → Prop
 
 opaque «비현존» : World → Entity → Prop
 
@@ -681,15 +635,9 @@ opaque «효용해함» : World → Entity → Entity → Prop
 
 opaque «군용철도전선시설물건» : World → Entity → Prop
 
-opaque «제66조물건» : World → Entity → Prop
-
-opaque «무기또는2년이상징역» : World → Entity → Prop
-
 opaque «노획물» : World → Entity → Prop
 
 opaque «횡령» : World → Entity → Entity → Prop
-
-opaque «징역1년이상10년이하처하다» : World → Entity → Entity → Prop
 
 opaque «취역중» : World → Entity → Prop
 
@@ -700,12 +648,6 @@ opaque «충돌좌초항행» : World → Entity → Entity → Prop
 opaque «추락손괴» : World → Entity → Entity → Prop
 
 opaque «미수범처벌대상» : World → Entity → Prop
-
-opaque «제66조부터제70조까지» : World → Entity → Prop
-
-opaque «제71조제1항» : World → Entity → Prop
-
-opaque «제71조제2항» : World → Entity → Prop
 
 opaque «관할» : World → Entity → Entity → Prop
 
@@ -731,8 +673,6 @@ opaque «형감경» : World → Entity → Entity → Prop
 
 opaque «형면제» : World → Entity → Entity → Prop
 
-opaque «처벌7년이하징역금고» : World → Entity → Entity → Prop
-
 opaque «외국군군용시설» : World → Entity → Prop
 
 opaque «외국군군용물» : World → Entity → Prop
@@ -746,10 +686,6 @@ opaque «초소통과» : World → Entity → Entity → Prop
 opaque «제지불응» : World → Entity → Entity → Prop
 
 opaque «초소» : World → Entity → Prop
-
-opaque «징역금고1년이상5년이하» : World → Entity → Entity → Prop
-
-opaque «징역금고1년이하» : World → Entity → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
 
@@ -827,8 +763,6 @@ opaque «대상자» : World → Entity → Entity → Prop
 
 opaque «준용죄» : World → Entity → Prop
 
-opaque «제92조제92조의2제92조의4범죄» : World → Entity → Prop
-
 opaque «추행행위» : World → Entity → Entity → Prop
 
 opaque «추행대상자» : World → Entity → Entity → Prop
@@ -856,8 +790,6 @@ opaque «다수공동죄범함» : World → Entity → Entity → Prop
 opaque «범함인지» : World → Entity → Entity → Prop
 
 opaque «진정방법다하지아니함» : World → Entity → Entity → Prop
-
-opaque «처벌3년이하징역금고» : World → Entity → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -905,8 +837,6 @@ opaque «정보통신망정치행위» : World → Entity → Entity → Prop
 
 opaque «행위요구보복» : World → Entity → Entity → Prop
 
-opaque «공소시효10년» : World → Entity → Prop
-
 --| 군형법 · L001624.A1.P2 · 정의 «군인»
 def «군인» : World → Entity → Prop :=
   fun w x => ((«현역» w x) ∧ ((«장교» w x) ∨ («준사관» w x) ∨ («부사관» w x) ∨ («병» w x)) ∧ ¬ («전환복무중» w x))
@@ -927,13 +857,13 @@ def «상관» : World → Entity → Prop :=
 def «지휘관» : World → Entity → Prop :=
   fun w x => ((«중대이상단위부대장» w x) ∨ («함선부대장» w x) ∨ (∃ y : Entity, (((«함정» w y) ∨ («항공기» w y)) ∧ («지휘» w x y))))
 
---| 군형법 · L001624.A2.I6 · 정의 «전시»
-def «전시» : World → Entity → Prop :=
-  fun w x => (∃ e : Entity, ((«대적행위» w e) ∧ («기간» w x) ∧ Sym.«대상» w e x))
-
 --| 군형법 · L001624.A2.I7 · 정의 «사변»
 def «사변» : World → Entity → Prop :=
   fun w x => ((«기간» w x) ∧ (∃ e : Entity, ((«동란상태» w e) ∧ («전시준함» w e) ∧ («계엄선포» w x) ∧ Sym.«대상» w e x)))
+
+--| 군형법 · L001624.A2.I6 · 정의 «전시»
+def «전시» : World → Entity → Prop :=
+  fun w x => (∃ e : Entity, ((«대적행위» w e) ∧ («기간» w x) ∧ Sym.«대상» w e x))
 
 --| 군형법 · L001624.A2.I4 · 정의 «부대»
 def «부대» : World → Entity → Prop :=
@@ -992,7 +922,7 @@ def A1.N4 : NormB (Entity × Entity) :=
     --| 주체: 내국인외국인 (x 는 내국인 또는 외국인)
     subject := fun w (x, c) => («내국인외국인» w x)
     --| 조건: 제4항적용죄 (x 는 제1조 제4항 각 호에 열거된 죄(미수범 포함)), 범함 (사람 x 가 죄 c 를 범함)
-    cond := fun w (x, c) => ((«제4항적용죄» w c) ∧ («범함» w x c))
+    cond := fun w (x, c) => ((«□적용죄» (.ref "L001624.A1.P4") w c) ∧ («범함» w x c))
     --| 행위: -
     act := fun w (x, c) => (∃ auto3 : Entity, ((«이법» w auto3) ∧ («군인에준하여적용» w auto3 x))) }
 
@@ -1077,7 +1007,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 조건: 반란목적작당 (x 는 반란을 목적으로 작당한 사람), 군용물 (c 는 병기·탄약 또는 그 밖에 군용에 공하는 물건), 탈취 (사건 e 에서 x 가 c 를 탈취함)
     cond := fun w (x, c) => ((«반란목적작당» w x) ∧ («군용물» w c) ∧ («탈취» w x c))
     --| 행위: 제5조예처벌 (x 는 제5조의 예에 따라 처벌받음)
-    act := fun w (x, c) => («제5조예처벌» w x) }
+    act := fun w (x, c) => («□예처벌» (.ref "L001624.A5") w x) }
 
 --| 군형법 · L001624.A7 · 규범 N1 (declaration)
 def A7.N1 : NormB (Entity × Entity) :=
@@ -1086,7 +1016,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c) => True
     --| 조건: 제5조죄 (c 는 제5조의 죄 (반란 작당 죄)), 제6조죄 (c 는 제6조의 죄 (반란 목적 군용물 탈취 죄)), 미수범 (x 는 실행에 착수하여 결과가 발생하지 아니한 범죄)
-    cond := fun w (x, c) => (((«제5조죄» w c) ∨ («제6조죄» w c)) ∧ («미수범» w x))
+    cond := fun w (x, c) => (((«□죄» (.ref "L001624.A5") w c) ∨ («□죄» (.ref "L001624.A6") w c)) ∧ («미수범» w x))
     --| 행위: 처벌 (x 는 3년 이상의 유기징역에 처함)
     act := fun w (x, c) => («처벌» w x) }
 
@@ -1243,7 +1173,7 @@ def A16.N2 : NormB (Entity) :=
     --| 조건: 선동선전 (x 는 제5조 또는 제6조의 죄를 범할 것을 선동하거나 선전한 사람이다)
     cond := fun w x => («선동선전» w x)
     --| 행위: 제1항형 (x 는 제16조 제1항의 형에 처함)
-    act := fun w x => («제1항형» w x) }
+    act := fun w x => («□형» (.ref "L001624.A16.P1") w x) }
 
 --| 군형법 · L001624.A17 · 규범 N1 (declaration)
 --| 조문은 적용 범위의 확장만 선언하며, 구체적 처벌 요건은 이 장의 다른 조문에서 정한다
@@ -1433,7 +1363,7 @@ def A39.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 전시 (x 는 선전포고 또는 대적행위부터 휴전협정 성립까지의 기간), 사변시 (x 는 사변(전시에 준하는 동란, 계엄 선포 기간)), 계엄지역 (x 는 계엄지역), 군사보고 (c 는 군사에 관한 명령·통보 또는 보고), 전달자 (x 는 군사에 관한 명령·통보·보고를 전달하는 사람)
     cond := fun w (x, c, e) => (((«전시» w e) ∨ («사변시» w e) ∨ («계엄지역» w e)) ∧ («군사보고» w c) ∧ («전달자» w x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)
     --| 행위: 거짓전달 (사건 e 는 전달자 x 가 군사보고 c 를 거짓으로 전달한 행위), 미전달 (사건 e 는 전달자 x 가 군사보고 c 를 전달하지 아니한 행위), 제38조적용 (사건 e 에 대해 제38조 거짓 명령·통보·보고죄의 예에 따라 처벌함)
-    act := fun w (x, c, e) => (((«거짓전달» w e x) ∨ («미전달» w e x)) → («제38조적용» w e x)) }
+    act := fun w (x, c, e) => (((«거짓전달» w e x) ∨ («미전달» w e x)) → («□적용» (.ref "L001624.A38") w e x)) }
 
 --| 군형법 · L001624.A40.P1 · 규범 N1 (prohibition)
 --| 처벌 조항이므로 금지 규범으로 옮기고 처벌은 sanctions 로
@@ -1561,7 +1491,7 @@ def A50.N1 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, k) => («사람» w x)
     --| 조건: 흉기휴대 (x 는 흉기나 그 밖의 위험한 물건을 휴대하고 있다), 제48조위반 (x 가 사건 k 로 제48조(상관에 대한 폭행·협박)의 죄를 범하였다)
-    cond := fun w (x, k) => ((«흉기휴대» w x) ∧ («제48조위반» w x k))
+    cond := fun w (x, k) => ((«흉기휴대» w x) ∧ («□위반» (.ref "L001624.A48") w x k))
     --| 행위: -
     act := fun w (x, k) => True }
 
@@ -1658,7 +1588,7 @@ def A55.N2 : NormB (Entity) :=
     --| 조건: 공동범행 (사건 e 는 2명 이상이 공동하여 제54조의 죄를 범한 행위)
     cond := fun w e => («공동범행/1» w e)
     --| 행위: 가중 (사건 e 는 죄 c 의 형을 2분의 1까지 가중함)
-    act := fun w e => (∃ auto10 : Entity, ((«제54조형» w auto10) ∧ («가중» w e auto10))) }
+    act := fun w e => (∃ auto10 : Entity, ((«□형» (.ref "L001624.A54") w auto10) ∧ («가중» w e auto10))) }
 
 --| 군형법 · L001624.A56 · 규범 N1 (declaration)
 --| 각 호 구분에 따른 처벌 선택 (적전/그 밖의 경우)
@@ -1670,7 +1600,7 @@ def A56.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 위험물건 (x 는 흉기나 그 밖의 위험한 물건), 휴대 (사람 x 가 물건 i 를 휴대하는 상태 (흉기 또는 그 밖의 위험한 물건)), 제54조죄, 죄범함 (사람 x 가 죄 c 를 범함)
     cond := fun w (x, i, c, k) => ((«위험물건» w i) ∧ («휴대» w x i) ∧ («제54조죄» w c) ∧ («죄범함» w x c))
     --| 행위: 적전 (적전인 경우), 사형선고가능 (f 는 사형), 무기징역형 (f 는 무기징역), 3년이상징역 (f 는 3년 이상의 징역), 처벌형 (사람 x 에게 형 f 를 처벌로 과함), 1년이상유기징역 (f 는 1년 이상의 유기징역)
-    act := fun w (x, i, c, k) => (∃ f : Entity, (((OT.evaluative "적전인 경우" "L001624.A54.I1" w k) ∧ ((«사형선고가능» w f) ∨ («무기징역형» w f) ∨ («3년이상징역» w f)) ∧ («처벌형» w x f)) ∨ (¬ (OT.evaluative "적전인 경우" "L001624.A54.I1" w k) ∧ («1년이상유기징역» w f) ∧ («처벌형» w x f)))) }
+    act := fun w (x, i, c, k) => (∃ f : Entity, (((OT.evaluative "적전인 경우" "L001624.A54.I1" w k) ∧ ((«사형선고가능» w f) ∨ («무기징역형» w f) ∨ («□징역» (.bound .ge (.period { years := 3 })) w f)) ∧ («처벌형» w x f)) ∨ (¬ (OT.evaluative "적전인 경우" "L001624.A54.I1" w k) ∧ («□유기징역» (.bound .ge (.period { years := 1 })) w f) ∧ («처벌형» w x f)))) }
 
 --| 군형법 · L001624.A58_3.P1 · 규범 N1 (declaration)
 --| 구분에 따른 형은 sanctions 로 옮김
@@ -1704,7 +1634,7 @@ def A58_5.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, e, y) => («사람» w x)
     --| 조건: 제58조2항제58조의2제58조의3제2항죄범함 (사람 x 가 죄 c 를 범함 (제58조제2항, 제58조의2, 제58조의3제2항 중 하나)), 초병생명위험발생 (사건 e 가 초병 y 의 생명에 대한 위험을 발생하게 함), 초병중상해 (사건 e 가 초병 y 를 불구 또는 불치나 난치의 질병에 이르게 함)
-    cond := fun w (x, e, y) => (((«제58조2항제58조의2제58조의3제2항죄범함» w x e) ∧ («초병생명위험발생» w e y)) ∨ («초병중상해» w e y))
+    cond := fun w (x, e, y) => (((«□□□죄범함» (.ref "L001624.A58.P2") (.ref "L001624.A58_2") (.ref "L001624.A58_3.P2") w x e) ∧ («초병생명위험발생» w e y)) ∨ («초병중상해» w e y))
     --| 행위: -
     act := fun w (x, e, y) => True }
 
@@ -1730,7 +1660,7 @@ def A59.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 유기징역10년이하처함 (x 는 1년 이상 10년 이하의 징역에 처해짐)
-    act := fun w x => («유기징역10년이하처함» w x) }
+    act := fun w x => («유기징역□처함» (.bound .le (.period { years := 10 })) w x) }
 
 --| 군형법 · L001624.A60_2 · 규범 N1 (declaration)
 --| 처벌 법규로서 규범 자체는 각 호의 형량 구분으로 실현됨
@@ -1789,7 +1719,7 @@ def A66.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 방화소훼 (사건 e 는 불을 놓아 개체 i 를 소훼한 행위), 군용시설 (i 는 군의 공장·함선·항공기·전투용 시설 등)
     cond := fun w (x, e, i) => ((«방화소훼» w e i) ∧ Sym.«행위자» w e x ∧ («군용시설» w i))
     --| 행위: 처벌형 (사람 x 에게 형 f 를 처벌로 과함), 사형 (x 는 사형), 무기징역 (x 는 무기징역), 유기징역10년이상 (x 는 10년 이상의 징역)
-    act := fun w (x, e, i) => ((∃ auto11 : Entity, ((«사형» w auto11) ∧ («처벌형» w x auto11))) ∨ (∃ auto12 : Entity, ((«무기징역» w auto12) ∧ («처벌형» w x auto12))) ∨ (∃ auto13 : Entity, ((«유기징역10년이상» w auto13) ∧ («처벌형» w x auto13)))) }
+    act := fun w (x, e, i) => ((∃ auto11 : Entity, ((«사형» w auto11) ∧ («처벌형» w x auto11))) ∨ (∃ auto12 : Entity, ((«무기징역» w auto12) ∧ («처벌형» w x auto12))) ∨ (∃ auto13 : Entity, ((«유기징역□» (.bound .ge (.period { years := 10 })) w auto13) ∧ («처벌형» w x auto13)))) }
 
 --| 군형법 · L001624.A66.P2 · 규범 N2 (obligation)
 --| 각 호의 구분에 따라 처벌하는 선언적 규정
@@ -1801,7 +1731,7 @@ def A66.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 방화소훼 (사건 e 는 불을 놓아 개체 i 를 소훼한 행위), 군용물저장창고 (x 는 군용에 공하는 물건을 저장하는 창고)
     cond := fun w (x, e, k) => ((«방화소훼» w e k) ∧ Sym.«행위자» w e x ∧ («군용물저장창고» w k))
     --| 행위: 현존 (k 는 군용에 공하는 물건이 현존하는 경우), 처벌형 (사람 x 에게 형 f 를 처벌로 과함), 사형 (x 는 사형), 무기징역 (x 는 무기징역), 유기징역7년이상 (x 는 7년 이상의 징역), 비현존 (k 는 군용에 공하는 물건이 현존하지 아니하는 경우), 유기징역5년이상 (x 는 5년 이상의 징역)
-    act := fun w (x, e, k) => (∃ j : Entity, (((«현존» w j) ∧ ((∃ auto14 : Entity, ((«사형» w auto14) ∧ («처벌형» w x auto14))) ∨ (∃ auto15 : Entity, ((«무기징역» w auto15) ∧ («처벌형» w x auto15))) ∨ (∃ auto16 : Entity, ((«유기징역7년이상» w auto16) ∧ («처벌형» w x auto16))))) ∨ (∃ j : Entity, ((«비현존» w j) ∧ ((∃ auto17 : Entity, ((«무기징역» w auto17) ∧ («처벌형» w x auto17))) ∨ (∃ auto18 : Entity, ((«유기징역5년이상» w auto18) ∧ («처벌형» w x auto18)))))))) }
+    act := fun w (x, e, k) => (∃ j : Entity, (((«현존» w j) ∧ ((∃ auto14 : Entity, ((«사형» w auto14) ∧ («처벌형» w x auto14))) ∨ (∃ auto15 : Entity, ((«무기징역» w auto15) ∧ («처벌형» w x auto15))) ∨ (∃ auto16 : Entity, ((«유기징역□» (.bound .ge (.period { years := 7 })) w auto16) ∧ («처벌형» w x auto16))))) ∨ (∃ j : Entity, ((«비현존» w j) ∧ ((∃ auto17 : Entity, ((«무기징역» w auto17) ∧ («처벌형» w x auto17))) ∨ (∃ auto18 : Entity, ((«유기징역□» (.bound .ge (.period { years := 5 })) w auto18) ∧ («처벌형» w x auto18)))))))) }
 
 --| 군형법 · L001624.A67 · 규범 N1 (declaration)
 --| 각 호의 구분에 따른 처벌 내용은 N2 와 N3 에서 정한다
@@ -1835,9 +1765,9 @@ def A69.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, i, e) => («사람» w x)
     --| 조건: 제66조물건 (x 는 제66조에 규정된 물건), 군용철도전선시설물건 (x 는 군용에 공하는 철도, 전선 또는 그 밖의 시설이나 물건), 군용시설손괴 (사건 e 로 개체 i 가 손괴됨), 효용해함 (사건 e 로 개체 i 의 효용이 해해짐 (손괴 외의 방법))
-    cond := fun w (x, i, e) => (∃ i : Entity, (((«제66조물건» w i) ∨ («군용철도전선시설물건» w i)) ∧ ((«군용시설손괴» w e i) ∨ («효용해함» w e i))))
+    cond := fun w (x, i, e) => (∃ i : Entity, (((«□물건» (.ref "L001624.A66") w i) ∨ («군용철도전선시설물건» w i)) ∧ ((«군용시설손괴» w e i) ∨ («효용해함» w e i))))
     --| 행위: 무기또는2년이상징역 (x 에게 무기 또는 2년 이상의 징역을 처함)
-    act := fun w (x, i, e) => («무기또는2년이상징역» w x) }
+    act := fun w (x, i, e) => («무기또는□징역» (.bound .ge (.period { years := 2 })) w x) }
 
 --| 군형법 · L001624.A70 · 규범 N1 (obligation)
 --| 처벌 조항이므로 kind 는 sanction 성격; 'obligation' 아닌 처벌 규정으로 해석
@@ -1849,7 +1779,7 @@ def A70.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 횡령 (사람 x 가 물건 y 를 횡령함), 소훼 (사건 e 는 개체 i 를 불로 소훼한 행위), 손괴 (x 가 물건 i 를 손괴함)
     cond := fun w (x, y, a) => (∃ b : Entity, ((«횡령» w x y) ∨ («소훼» w x y) ∨ («손괴» w x y)))
     --| 행위: 징역1년이상10년이하처하다 (사람 x 가 1년 이상 10년 이하의 징역 형에 처해짐 (y 는 형))
-    act := fun w (x, y, a) => («징역1년이상10년이하처하다» w x a) }
+    act := fun w (x, y, a) => («징역□□처하다» (.bound .ge (.period { years := 1 })) (.bound .le (.period { years := 10 })) w x a) }
 
 --| 군형법 · L001624.A72 · 규범 N1 (declaration)
 --| 처벌 선언; 미수범은 형법 L001692.A25 참조, 정의는 빌림 후보
@@ -1859,7 +1789,7 @@ def A72.N1 : NormB (Entity) :=
     --| 주체: 미수범 (x 는 실행에 착수하여 결과가 발생하지 아니한 범죄)
     subject := fun w x => («미수범» w x)
     --| 조건: 미수범 (x 는 실행에 착수하여 결과가 발생하지 아니한 범죄), 제66조부터제70조까지 (x 는 제66조부터 제70조까지에 규정된 죄), 제71조제1항 (x 는 제71조제1항에 규정된 죄), 제71조제2항 (x 는 제71조제2항에 규정된 죄)
-    cond := fun w x => ((«미수범» w x) ∧ ((«제66조부터제70조까지» w x) ∨ («제71조제1항» w x) ∨ («제71조제2항» w x)))
+    cond := fun w x => ((«미수범» w x) ∧ ((«□부터□까지» (.ref "L001624.A66") (.ref "L001624.A70") w x) ∨ (Quantity.denotes w x (.ref "L001624.A71.P1")) ∨ (Quantity.denotes w x (.ref "L001624.A71.P2"))))
     --| 행위: 미수범처벌대상 (x 는 제66조부터 제70조까지 및 제71조제1항·제2항의 미수범으로서 처벌 대상이다)
     act := fun w x => («미수범처벌대상» w x) }
 
@@ -1920,7 +1850,7 @@ def A76.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 처벌7년이하징역금고 (사람 x 에게 형 f 를 처벌로 과함 (7년 이하의 징역 또는 금고))
-    act := fun w x => («처벌7년이하징역금고» w x x)
+    act := fun w x => («처벌□징역금고» (.bound .le (.period { years := 7 })) w x x)
     --| 면제: 목적죄자수 (사건 a 에서 사람 x 가 목적한 죄의 실행에 이르기 전에 자수했다)
     exempt := fun w x => (∃ a : Entity, («목적죄자수» w a x)) }
 
@@ -2087,7 +2017,7 @@ def A92_5.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c) => True
     --| 조건: 제92조제92조의2제92조의4범죄 (c 는 제92조, 제92조의2부터 제92조의4까지의 죄 중 하나이다)
-    cond := fun w (x, c) => («제92조제92조의2제92조의4범죄» w c)
+    cond := fun w (x, c) => («□□□범죄» (.ref "L001624.A92") (.ref "L001624.A92_2") (.ref "L001624.A92_4") w c)
     --| 행위: 미수범처벌대상 (x 는 제66조부터 제70조까지 및 제71조제1항·제2항의 미수범으로서 처벌 대상이다)
     act := fun w (x, c) => (∀ x : Entity, («미수범처벌대상» w x)) }
 
@@ -2161,7 +2091,7 @@ def A94.N2 : NormB (Entity) :=
     --| 조건: 정치관여 (x 는 정당 가입 또는 제1항 각 호의 정치 관여 행위)
     cond := fun w x => (∃ e : Entity, ((«정치관여» w x) ∧ Sym.«행위자» w e x))
     --| 행위: 공소시효10년 (x 는 제94조 제1항 죄의 공소시효 기간 10년 (군사법원법 제291조 제1항 적용 배제))
-    act := fun w x => («공소시효10년» w x) }
+    act := fun w x => («공소시효□» (.period { years := 10 }) w x) }
 
 --| 군형법 · L001624.A5.I1 · 형벌 (필수, 군사법원)
 def A5.I1 : SanctionB :=
@@ -2201,7 +2131,8 @@ def A8.P1 : SanctionB :=
     --| 부과 요건: 예비목적죄실행 (x 는 제5조 또는 제6조의 죄를 범할 목적으로 예비 또는 음모를 한 사람이다)
     trigger := fun w x => («예비목적죄실행» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 군형법 · L001624.A8.P2 · 형벌 (필수, 법원)
 def A8.P2 : SanctionB :=
@@ -2249,7 +2180,7 @@ def A14.P1 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 부과 요건: 이적행위 (e 는 일반이적 행위 (제14조 각 호에 해당하는 행위)), 제11조제13조행위 (e 는 제11조부터 제13조까지에 규정된 행위 (그 외의 행위 조건 구분용))
-    trigger := fun w x => (∃ e : Entity, ((«이적행위» w e) ∧ Sym.«행위자» w e x ∧ ¬ («제11조제13조행위» w e)))
+    trigger := fun w x => (∃ e : Entity, ((«이적행위» w e) ∧ Sym.«행위자» w e x ∧ ¬ («□□행위» (.ref "L001624.A11") (.ref "L001624.A13") w e)))
     capOk := fun w x m => (True → m ≤ 0)
     violates := [] }
 
@@ -2261,7 +2192,8 @@ def A16.P1 : SanctionB :=
     --| 부과 요건: 예비음모 (x 는 예비 또는 음모를 한 사람이다)
     trigger := fun w x => («예비음모» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 군형법 · L001624.A16.P2 · 형벌 (필수, 법원)
 def A16.P2 : SanctionB :=
@@ -2301,7 +2233,8 @@ def A20 : SanctionB :=
     --| 부과 요건: 부대 (x 는 군대·군의 기관·학교 및 전시·사변 시 특별 설치 기관), 진퇴 (사건 e 에서 대상 개체(부대·함선·항공기)를 진퇴시킴), 권한남용 (사건 e 에서 x 가 권한을 남용함), 부득이사유 (진퇴가 부득이한 사유에 해당함 (불확정)), 전시 (x 는 선전포고 또는 대적행위부터 휴전협정 성립까지의 기간), 사변시 (x 는 사변(전시에 준하는 동란, 계엄 선포 기간)), 계엄지역 (x 는 계엄지역)
     trigger := fun w x => (∃ i k : Entity, ((«부대» w i) ∧ («진퇴» w k i) ∧ («권한남용» w k x) ∧ ¬ (OT.evaluative "부득이한 사유" "L001624.A20" w k) ∧ ((«전시» w k) ∨ («사변시» w k) ∨ («계엄지역» w k))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 7 })))] }
 
 --| 군형법 · L001624.A22 · 형벌 (필수, 법원)
 def A22 : SanctionB :=
@@ -2331,7 +2264,8 @@ def A26.N1 : SanctionB :=
     --| 부과 요건: 예비음모목적죄 (x 는 제22조 또는 제23조의 죄를 범할 목적으로 예비 또는 음모를 한 사람이다)
     trigger := fun w x => («예비음모목적죄» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 군형법 · L001624.A27.I1 · 형벌 (필수, 법원)
 def A27.I1 : SanctionB :=
@@ -2571,7 +2505,8 @@ def A43.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A43.N1 w (x, y, e)))
     capOk := fun w x m => (True → m ≤ 7)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 군형법 · L001624.A46 · 형벌 (필수, 법원)
 def A46 : SanctionB :=
@@ -2581,7 +2516,8 @@ def A46 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A46.N1 w (x, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 군형법 · L001624.A47 · 형벌 (필수, 법원)
 def A47.P1 : SanctionB :=
@@ -2591,7 +2527,8 @@ def A47.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A47.N1 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 군형법 · L001624.A49.P1.I1 · 형벌 (필수, 법원)
 def A49.P1.I1 : SanctionB :=
@@ -2619,7 +2556,7 @@ def A50.I1 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 부과 요건: 흉기휴대 (x 는 흉기나 그 밖의 위험한 물건을 휴대하고 있다), 제48조위반 (x 가 사건 k 로 제48조(상관에 대한 폭행·협박)의 죄를 범하였다), 적전 (적전인 경우)
-    trigger := fun w x => (∃ k : Entity, ((«흉기휴대» w x) ∧ («제48조위반» w x k) ∧ (OT.evaluative "적전인 경우" "L001624.A54.I1" w k)))
+    trigger := fun w x => (∃ k : Entity, ((«흉기휴대» w x) ∧ («□위반» (.ref "L001624.A48") w x k) ∧ (OT.evaluative "적전인 경우" "L001624.A54.I1" w k)))
     capOk := fun w x m => True
     violates := [] }
 
@@ -2629,7 +2566,7 @@ def A50.I2 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 부과 요건: 흉기휴대 (x 는 흉기나 그 밖의 위험한 물건을 휴대하고 있다), 제48조위반 (x 가 사건 k 로 제48조(상관에 대한 폭행·협박)의 죄를 범하였다), 적전 (적전인 경우)
-    trigger := fun w x => (∃ k : Entity, ((«흉기휴대» w x) ∧ («제48조위반» w x k) ∧ ¬ (OT.evaluative "적전인 경우" "L001624.A54.I1" w k)))
+    trigger := fun w x => (∃ k : Entity, ((«흉기휴대» w x) ∧ («□위반» (.ref "L001624.A48") w x k) ∧ ¬ (OT.evaluative "적전인 경우" "L001624.A54.I1" w k)))
     capOk := fun w x m => True
     violates := [] }
 
@@ -2689,7 +2626,7 @@ def A52_2.I1 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 상관상해죄 (x 가 i 를 (상관 i 의 신체를) 상해한 죄 (제52조의2)), 적전 (적전인 경우), 무기징역 (x 는 무기징역), 3년이상징역 (f 는 3년 이상의 징역)
-    trigger := fun w x => (∀ x i a : Entity, ((«상관상해죄» w x i) → ((OT.evaluative "적전인 경우" "L001624.A54.I1" w a) → (∃ f : Entity, ((«무기징역» w f) ∨ («3년이상징역» w f))))))
+    trigger := fun w x => (∀ x i a : Entity, ((«상관상해죄» w x i) → ((OT.evaluative "적전인 경우" "L001624.A54.I1" w a) → (∃ f : Entity, ((«무기징역» w f) ∨ («□징역» (.bound .ge (.period { years := 3 })) w f))))))
     capOk := fun w x m => True
     violates := [] }
 
@@ -2699,7 +2636,7 @@ def A52_2.I2 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 상관상해죄 (x 가 i 를 (상관 i 의 신체를) 상해한 죄 (제52조의2)), 적전 (적전인 경우), 1년이상유기징역 (f 는 1년 이상의 유기징역)
-    trigger := fun w x => (∀ x i a : Entity, ((«상관상해죄» w x i) → (¬ (OT.evaluative "적전인 경우" "L001624.A54.I1" w a) → (∃ f : Entity, («1년이상유기징역» w f)))))
+    trigger := fun w x => (∀ x i a : Entity, ((«상관상해죄» w x i) → (¬ (OT.evaluative "적전인 경우" "L001624.A54.I1" w a) → (∃ f : Entity, («□유기징역» (.bound .ge (.period { years := 1 })) w f)))))
     capOk := fun w x m => True
     violates := [] }
 
@@ -2721,7 +2658,8 @@ def A52_5.I2 : SanctionB :=
     --| 부과 요건: 전시사변계엄지역 (k 는 전시, 사변 시 또는 계엄지역인 경우), 상관상해중상해 (x 는 제52조제2항 및 제52조의2~제52조의4의 죄를 범하여 상관의 생명에 위험을 발생시키거나 불구·불치·난치 질병에 이르게 한 사람)
     trigger := fun w x => ((OT.evaluative "전시, 사변 시 또는 계엄지역인 경우" "L001624.A44.I2" w x) ∧ («상관상해중상해» w x))
     capOk := fun w x m => ((OT.evaluative "전시, 사변 시 또는 계엄지역인 경우" "L001624.A44.I2" w x) → m ≤ 3)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 7 })))] }
 
 --| 군형법 · L001624.A52_5.I3 · 형벌 (필수, 군사법원)
 def A52_5.I3 : SanctionB :=
@@ -2817,7 +2755,7 @@ def A58_3.P1.I2 : SanctionB :=
 def A58_6.I1 : SanctionB :=
   { src := "L001624.A58_6.I1", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 초병사망치사 (x 는 제58조의2부터 제58조의5까지의 죄를 범하여 초병을 사망에 이르게 한 사람), 적전인경우 (x 는 적전인 경우 (불확정)), 사형 (x 는 사형), 무기징역 (x 는 무기징역), 5년이상징역 (x 는 5년 이상의 징역)
-    subject := fun w x => (∀ x : Entity, ((«초병사망치사» w x) → ((OT.evaluative "적전인 경우" "L001624.A49.P1.I1" w x) → ((«사형» w x) ∨ («무기징역» w x) ∨ («5년이상징역» w x)))))
+    subject := fun w x => (∀ x : Entity, ((«초병사망치사» w x) → ((OT.evaluative "적전인 경우" "L001624.A49.P1.I1" w x) → ((«사형» w x) ∨ («무기징역» w x) ∨ («□징역» (.bound .ge (.period { years := 5 })) w x)))))
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => True
@@ -2827,7 +2765,7 @@ def A58_6.I1 : SanctionB :=
 def A58_6.I2 : SanctionB :=
   { src := "L001624.A58_6.I2", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 초병사망치사 (x 는 제58조의2부터 제58조의5까지의 죄를 범하여 초병을 사망에 이르게 한 사람), 전시사변계엄지역 (k 는 전시, 사변 시 또는 계엄지역인 경우), 제58조의2죄 (c 는 제58조의2의 죄(초병에 대한 상해)), 사형 (x 는 사형), 무기징역 (x 는 무기징역), 3년이상징역 (f 는 3년 이상의 징역), 제58조의3to5죄 (c 는 제58조의3부터 제58조의5까지의 죄), 5년이상징역 (x 는 5년 이상의 징역)
-    subject := fun w x => (∀ x : Entity, ((«초병사망치사» w x) → ((OT.evaluative "전시, 사변 시 또는 계엄지역인 경우" "L001624.A44.I2" w x) → (((«제58조의2죄» w x) → ((«사형» w x) ∨ («무기징역» w x) ∨ («3년이상징역» w x))) ∧ ((«제58조의3to5죄» w x) → ((«사형» w x) ∨ («무기징역» w x) ∨ («5년이상징역» w x)))))))
+    subject := fun w x => (∀ x : Entity, ((«초병사망치사» w x) → ((OT.evaluative "전시, 사변 시 또는 계엄지역인 경우" "L001624.A44.I2" w x) → (((«□죄» (.ref "L001624.A58_2") w x) → ((«사형» w x) ∨ («무기징역» w x) ∨ («□징역» (.bound .ge (.period { years := 3 })) w x))) ∧ ((«제58조의3to5죄» w x) → ((«사형» w x) ∨ («무기징역» w x) ∨ («□징역» (.bound .ge (.period { years := 5 })) w x)))))))
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => True
@@ -2837,7 +2775,7 @@ def A58_6.I2 : SanctionB :=
 def A58_6.I3 : SanctionB :=
   { src := "L001624.A58_6.I3", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 초병사망치사 (x 는 제58조의2부터 제58조의5까지의 죄를 범하여 초병을 사망에 이르게 한 사람), 적전인경우 (x 는 적전인 경우 (불확정)), 전시사변계엄지역 (k 는 전시, 사변 시 또는 계엄지역인 경우), 제58조의2죄 (c 는 제58조의2의 죄(초병에 대한 상해)), 무기징역 (x 는 무기징역), 3년이상징역 (f 는 3년 이상의 징역), 제58조의3to5죄 (c 는 제58조의3부터 제58조의5까지의 죄), 5년이상징역 (x 는 5년 이상의 징역)
-    subject := fun w x => (∀ x : Entity, ((«초병사망치사» w x) → (¬ (OT.evaluative "적전인 경우" "L001624.A49.P1.I1" w x) → (¬ (OT.evaluative "전시, 사변 시 또는 계엄지역인 경우" "L001624.A44.I2" w x) → (((«제58조의2죄» w x) → ((«무기징역» w x) ∨ («3년이상징역» w x))) ∧ ((«제58조의3to5죄» w x) → ((«무기징역» w x) ∨ («5년이상징역» w x))))))))
+    subject := fun w x => (∀ x : Entity, ((«초병사망치사» w x) → (¬ (OT.evaluative "적전인 경우" "L001624.A49.P1.I1" w x) → (¬ (OT.evaluative "전시, 사변 시 또는 계엄지역인 경우" "L001624.A44.I2" w x) → (((«□죄» (.ref "L001624.A58_2") w x) → ((«무기징역» w x) ∨ («□징역» (.bound .ge (.period { years := 3 })) w x))) ∧ ((«제58조의3to5죄» w x) → ((«무기징역» w x) ∨ («□징역» (.bound .ge (.period { years := 5 })) w x))))))))
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => True
@@ -2861,7 +2799,8 @@ def A59.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A59.N2 w (x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 군형법 · L001624.A60_2.I1 · 형벌 (필수, 법원)
 def A60_2.I1 : SanctionB :=
@@ -2889,7 +2828,7 @@ def A60_5.I1 : SanctionB :=
     --| 주체: 직무수행군인등 (x 는 상관 또는 초병 외의 직무수행 중인 군인등)
     subject := fun w x => (∀ x : Entity, («직무수행군인등» w x))
     --| 부과 요건: 사망초래사건 (사건 e 로 개인 y 가 사망에 이름), 제60조의2죄범함 (사람 x 가 제60조의2의 죄를 범함 (사건 e))
-    trigger := fun w x => (∃ e y : Entity, ((«사망초래사건» w e y) ∧ («제60조의2죄범함» w e x)))
+    trigger := fun w x => (∃ e y : Entity, ((«사망초래사건» w e y) ∧ («□죄범함» (.ref "L001624.A60_2") w e x)))
     capOk := fun w x m => True
     violates := [] }
 
@@ -2931,7 +2870,8 @@ def A65.N1 : SanctionB :=
     --| 부과 요건: 초병모욕 (x 는 초병을 그 면전에서 모욕한 사람)
     trigger := fun w x => («초병모욕» w x)
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 군형법 · L001624.A67.I1 · 형벌 (필수, 법원)
 def A67.I1 : SanctionB :=
@@ -2961,7 +2901,8 @@ def A70 : SanctionB :=
     --| 부과 요건: 노획물 (x 는 적과 싸워서 얻은 물건), 횡령 (사람 x 가 물건 y 를 횡령함), 소훼 (사건 e 는 개체 i 를 불로 소훼한 행위), 손괴 (x 가 물건 i 를 손괴함)
     trigger := fun w x => (∃ y : Entity, ((«노획물» w y) ∧ ((«횡령» w x y) ∨ («소훼» w x y) ∨ («손괴» w x y))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 군형법 · L001624.A71.P1 · 형벌 (필수, 법원)
 def A71.P1 : SanctionB :=
@@ -2971,7 +2912,8 @@ def A71.P1 : SanctionB :=
     --| 부과 요건: 복몰또는손괴 (사건 e 는 함선 c 를 복몰 또는 손괴하는 것), 함선 (x 는 함선)
     trigger := fun w x => (∃ e c : Entity, ((«복몰또는손괴» w e c) ∧ («함선» w c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 군형법 · L001624.A71.P2 · 형벌 (필수, 법원)
 def A71.P2 : SanctionB :=
@@ -2991,7 +2933,8 @@ def A71.P3 : SanctionB :=
     --| 부과 요건: 사망또는상해 (x 의 행위가 사람 y 를 사망 또는 상해에 이르게 함), 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     trigger := fun w x => (∃ e c : Entity, ((«사망또는상해» w e c) ∧ («사람» w c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 10 })))] }
 
 --| 군형법 · L001624.A74 · 형벌 (필수, 법원)
 def A74.S1 : SanctionB :=
@@ -3001,7 +2944,8 @@ def A74.S1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A74.N1 w (x, i, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 군형법 · L001624.A78.I1 · 형벌 (필수, 법원)
 def A78.N1.I1 : SanctionB :=
@@ -3041,7 +2985,8 @@ def A79 : SanctionB :=
     --| 부과 요건: 무단이탈 (x 는 근무장소 또는 지정장소를 허가 없이 일시적으로 이탈하였거나 지정 시간까지 지정 장소에 도달하지 못한 사람)
     trigger := fun w x => («무단이탈» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 군형법 · L001624.A80.P1 · 형벌 (필수, 군사법원)
 def A80.P1 : SanctionB :=
@@ -3051,7 +2996,8 @@ def A80.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A80.N1 w (x, e, c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 군형법 · L001624.A80.P2 · 형벌 (필수, 군사법원)
 def A80.P2 : SanctionB :=
@@ -3061,7 +3007,8 @@ def A80.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A80.N2 w (x, e, c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 군형법 · L001624.A81 · 형벌 (필수, 법원)
 def A81 : SanctionB :=
@@ -3091,7 +3038,8 @@ def A83.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A83.N2 w (x, y, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 7 })))] }
 
 --| 군형법 · L001624.A86 · 형벌 (필수, 법원)
 def A86.S1 : SanctionB :=
@@ -3101,7 +3049,8 @@ def A86.S1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A86.N1 w (x, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 군형법 · L001624.A87 · 형벌 (필수, 군사법원)
 def A87 : SanctionB :=
@@ -3111,7 +3060,8 @@ def A87 : SanctionB :=
     --| 부과 요건: 포로도주원조 (사건 e 에서 x 가 포로 y 를 도주하게 함)
     trigger := fun w x => (∃ y e : Entity, («포로도주원조/3» w e x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 군형법 · L001624.A88.P1 · 형벌 (필수, 법원)
 def A88.P1 : SanctionB :=
@@ -3121,7 +3071,8 @@ def A88.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A88.N1 w (x, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 군형법 · L001624.A88.P2 · 형벌 (필수, 법원)
 def A88.P2 : SanctionB :=
@@ -3131,7 +3082,8 @@ def A88.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A88.N2 w (x, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 군형법 · L001624.A89 · 형벌 (필수, 법원)
 def A89.N1 : SanctionB :=
@@ -3141,7 +3093,8 @@ def A89.N1 : SanctionB :=
     --| 부과 요건: 포로탈취 (x 는 포로를 탈취한 사람)
     trigger := fun w x => («포로탈취» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 2 })))] }
 
 --| 군형법 · L001624 · 징역 (필수, 법원)
 def A90.N1 : SanctionB :=
@@ -3161,7 +3114,8 @@ def A92 : SanctionB :=
     --| 부과 요건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 강간 (x 가 사람 y 를 폭행 또는 협박으로 강간한다)
     trigger := fun w x => (∃ y : Entity, ((«사람» w y) ∧ («강간» w x y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 군형법 · L001624.A92_3 · 형벌 (필수, 법원)
 def A92_3.N1_2 : SanctionB :=
@@ -3171,7 +3125,8 @@ def A92_3.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A92_3.N1 w (x, y, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 })))] }
 
 --| 군형법 · L001624.A92_6 · 형벌 (필수, 법원)
 def A92_6.P1 : SanctionB :=
@@ -3181,7 +3136,8 @@ def A92_6.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A92_6.N1 w (x, y, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 군형법 · L001624.A92_7 · 형벌 (필수, 군사법원)
 def A92_7 : SanctionB :=
@@ -3191,7 +3147,8 @@ def A92_7 : SanctionB :=
     --| 부과 요건: 상해 (e 는 사람 y 를 상해하는 사건), 제1조사람 (제1조제1항부터 제3항까지에 규정된 사람)
     trigger := fun w x => (∃ e y : Entity, ((«상해/3» w e x y) ∧ («제1조사람» w y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 7 })))] }
 
 --| 군형법 · L001624.A92_8 · 형벌 (필수, 법원)
 def A92_8.P1 : SanctionB :=
@@ -3201,7 +3158,8 @@ def A92_8.P1 : SanctionB :=
     --| 부과 요건: 살해 (e 는 사람 y 를 살해하는 행위), 군인피해자 (y 는 제1조제1항부터 제3항까지에 규정된 사람)
     trigger := fun w x => (∃ e y : Entity, ((«살해» w e y) ∧ Sym.«행위자» w e x ∧ («군인피해자» w y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 10 })))] }
 
 --| 군형법 · L001624.A92_8 · 형벌 (필수, 법원)
 def A92_8.P2 : SanctionB :=
@@ -3211,7 +3169,8 @@ def A92_8.P2 : SanctionB :=
     --| 부과 요건: 사망초래 (e 는 사람 y 의 사망에 이르게 하는 행위), 군인피해자 (y 는 제1조제1항부터 제3항까지에 규정된 사람)
     trigger := fun w x => (∃ e y : Entity, ((«사망초래» w e y) ∧ Sym.«행위자» w e x ∧ («군인피해자» w y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 10 })))] }
 
 --| 군형법 · L001624.A93 · 형벌 (필수, 군사법원)
 def A93 : SanctionB :=
@@ -3221,7 +3180,8 @@ def A93 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ k : Entity, (Sym.NormB.violatedBy A93.N1 w (x, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 군형법 · L001624.A94.P1 · 징역 (필수, 법원)
 def A94.P1 : SanctionB :=

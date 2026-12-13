@@ -180,8 +180,6 @@ opaque «신고인» : World → Entity → Prop
 
 opaque «접수» : World → Entity → Entity → Prop
 
-opaque «30일이내» : World → Entity → Entity → Prop
-
 opaque «수리간주» : World → Entity → Entity → Prop
 
 opaque «갱신» : World → Entity → Entity → Prop
@@ -211,10 +209,6 @@ opaque «업무수행» : World → Entity → Entity → Prop
 opaque «지정기준절차» : World → Entity → Prop
 def «지정기준절차».delegated : Delegated Unit :=
   { src := "L014567.A8.P5", instrument := "대통령령", what := "지정, 지정취소·업무정지, 재지정의 기준·절차 등 필요 사항" }
-
-opaque «3년» : World → Entity → Prop
-
-opaque «6개월이내» : World → Entity → Prop
 
 opaque «부령» : World → Entity → Prop
 
@@ -678,7 +672,7 @@ def A7.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 접수 (사건 a 는 신고 또는 변경신고를 받은 사건), 신고수리여부 (x 는 신고 또는 변경신고의 수리 여부)
     cond := fun w (y, a, e) => ((«접수» w a y) ∧ («신고수리여부» w a))
     --| 행위: 신고인 (y 는 신고인), 30일이내 (사건 e 는 사건 a 의 날부터 30일 이내에 있음)
-    act := fun w (y, a, e) => (∃ z : Entity, ((«신고인» w z) ∧ («알림» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e z ∧ Sym.«내용» w e a ∧ («30일이내» w e a))) }
+    act := fun w (y, a, e) => (∃ z : Entity, ((«신고인» w z) ∧ («알림» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e z ∧ Sym.«내용» w e a ∧ (Quantity.span .le ({ days := 30 }) w e a))) }
 
 --| 그린바이오산업 육성에 관한 법률 · L014567.A7.P5 · 규범 N5 (constitutive)
 def A7.N5 : NormB (Entity × Entity) :=
@@ -689,7 +683,7 @@ def A7.N5 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => (∃ e0 : Entity, ((«신고수리» w e0) ∧ Sym.«대상» w e0 x))
     --| 행위: 유효기간 (x 는 전문인력 양성기관 지정의 유효기간), 기간 (x 는 기간 (시점에서 시점까지)), 3년 (t 는 지정일부터 3년 기간)
-    act := fun w (x, e) => ((«유효기간/2» w e x) ∧ («기간» w e) ∧ («3년» w e)) }
+    act := fun w (x, e) => ((«유효기간/2» w e x) ∧ («기간» w e) ∧ (Quantity.denotes w e (.period { years := 3 }))) }
 
 --| 그린바이오산업 육성에 관한 법률 · L014567.A7.P5 · 규범 N6 (obligation)
 def A7.N6 : NormB (Entity × Entity) :=
@@ -734,7 +728,7 @@ def A8.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 전담기관 (x 는 그린바이오산업 육성 전담기관), 부정지정 (x 가 거짓이나 그 밖의 부정한 방법으로 지정을 받음), 지정기준부적합 (x 는 제6항 지정기준에 적합하지 아니하게 됨), 업무미수행 (정당한 사유 없이 1년 이상 계속하여 업무를 수행하지 아니함), 보고거짓거부 (x 가 제20조제1항 보고를 거짓으로 하거나 보고·검사를 거부·기피·방해함)
     cond := fun w (x, i, e) => ((«전담기관» w i) ∧ ((«부정지정» w i) ∨ («지정기준부적합» w i) ∨ (Sym.evaluative2 "정당한 사유 없이 1년 이상 계속하여 업무를 수행하지 아니함" "L014567.A8.P3.I3" w i e) ∨ («보고거짓거부» w i)))
     --| 행위: 지정취소 (e 는 지정을 취소하는 행위), 6개월이내 (t 는 6개월 이내 기간), 업무정지 (e 는 업무의 전부 또는 일부를 정지하는 행위)
-    act := fun w (x, i, e) => ((∃ c : Entity, ((«지정취소/1» w c) ∧ Sym.«행위자» w c x ∧ Sym.«대상» w c i)) ∨ (∃ t c : Entity, ((«6개월이내» w t) ∧ («업무정지/3» w c t i) ∧ Sym.«행위자» w c x)))
+    act := fun w (x, i, e) => ((∃ c : Entity, ((«지정취소/1» w c) ∧ Sym.«행위자» w c x ∧ Sym.«대상» w c i)) ∨ (∃ t c : Entity, ((Quantity.denotes w t (.bound .le (.period { months := 6 }))) ∧ («업무정지/3» w c t i) ∧ Sym.«행위자» w c x)))
     --| 면제: -
     exempt := fun w (x, i, e) => False }
 
@@ -747,7 +741,7 @@ def A8.N4 : NormB (Entity × Entity) :=
     --| 조건: 지정 (e 는 기관 y 를 지정하는 행위)
     cond := fun w (x, t) => («지정/1» w x)
     --| 행위: 유효기간 (x 는 전문인력 양성기관 지정의 유효기간), 3년 (t 는 지정일부터 3년 기간)
-    act := fun w (x, t) => ((«유효기간/2» w x t) ∧ («3년» w t)) }
+    act := fun w (x, t) => ((«유효기간/2» w x t) ∧ (Quantity.denotes w t (.period { years := 3 }))) }
 
 --| 그린바이오산업 육성에 관한 법률 · L014567.A8.P4 · 규범 N5 (obligation)
 --| 재지정은 유효기간 만료 전에 받아야 함
@@ -837,7 +831,7 @@ def A10.N5 : NormB (Entity × Entity) :=
     --| 조건: 지정 (e 는 기관 y 를 지정하는 행위)
     cond := fun w (i, e) => («지정/1» w e)
     --| 행위: 유효기간 (x 는 전문인력 양성기관 지정의 유효기간), 기간 (x 는 기간 (시점에서 시점까지)), 3년 (t 는 지정일부터 3년 기간)
-    act := fun w (i, e) => ((«유효기간» w i) ∧ (∃ auto3 : Entity, ((«3년» w auto3) ∧ («기간/2» w i auto3)))) }
+    act := fun w (i, e) => ((«유효기간» w i) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 3 })) ∧ («기간/2» w i auto3)))) }
 
 --| 그린바이오산업 육성에 관한 법률 · L014567.A10.P5 · 규범 N6 (obligation)
 --| 만료 전 재지정 의무
@@ -1142,7 +1136,8 @@ def A22.P1 : SanctionB :=
     --| 부과 요건: 부정신고 (x 는 거짓이나 부정한 방법으로 신고 또는 변경신고를 한 자)
     trigger := fun w x => («부정신고» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 그린바이오산업 육성에 관한 법률 · L014567 · 간주 «수리한 것»
 def A7.P4 : Deeming :=

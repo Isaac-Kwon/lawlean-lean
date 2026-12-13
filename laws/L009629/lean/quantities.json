@@ -1,0 +1,114 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 5,
+  "typed_denotes": 1,
+  "typed_generic": 2,
+  "typed_span": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제7조규정적용배제",
+   "owner": "A8.N6",
+   "src": "L009629.A8.P4",
+   "status": "typed",
+   "stem": "□규정적용배제",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009629.A7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2명이상",
+   "owner": "A12_2.N6",
+   "src": "L009629.A12_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수7",
+   "owner": "A12_2.N7",
+   "src": "L009629.A12_2.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제10조제2항교부전",
+   "owner": "A16.N3",
+   "src": "L009629.A16.P3",
+   "status": "typed",
+   "stem": "□교부전",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009629.A10.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "2년이내",
+   "owner": "A24.N6",
+   "src": "L009629.A24.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3일이내",
+   "owner": "A27.N2",
+   "src": "L009629.A27.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 3,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

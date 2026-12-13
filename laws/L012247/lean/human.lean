@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012247
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «건강기능식품» : World → Entity → Prop
 opaque «건축물의» : World → Entity → Prop
 opaque «검사결과» : World → Entity → Entity → Prop
@@ -27,7 +25,6 @@ opaque «구축운영» : World → Entity → Entity → Prop
 opaque «국내외식품안전정보» : World → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
 opaque «기간내» : World → Entity → Entity → Entity → Prop
-opaque «기간이내6개월» : World → Entity → Prop
 opaque «기구» : World → Entity → Prop
 opaque «길이» : World → Entity → Entity → Prop
 opaque «남은기간» : World → Entity → Entity → Prop
@@ -101,11 +98,6 @@ opaque «재등록신청/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Prop
 opaque «정밀검사부적합이력없음» : World → Entity → Prop
 opaque «정보공개/1» : World → Entity → Prop
-opaque «제1항검사시» : World → Entity → Entity → Prop
-opaque «제1호결과» : World → Entity → Prop
-opaque «제2호결과» : World → Entity → Prop
-opaque «제3호결과» : World → Entity → Prop
-opaque «제4호결과» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제공금지/1» : World → Entity → Prop
 opaque «조사확인/1» : World → Entity → Prop
@@ -131,6 +123,14 @@ opaque «현지실사/1» : World → Entity → Prop
 opaque «현지실사계획통보» : World → Entity → Prop
 opaque «현지위생평가실시/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «협의» : World → Entity → Entity → Prop
+
+opaque «□검사시» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□결과» : Quantity.Value → World → Entity → Prop
+opaque «□영업» : Quantity.Value → World → Entity → Prop
+opaque «기간이내□» : Quantity.Value → World → Entity → Prop
+opaque «상속받은날부터□» : Quantity.Value → World → Entity → Prop
+opaque «수입중단사유□» : Quantity.Value → World → Entity → Prop
+opaque «집행완료후□» : Quantity.Value → World → Entity → Prop
 
 opaque «안전성확보» : World → Entity → Prop
 
@@ -412,8 +412,6 @@ opaque «재등록» : World → Entity → Entity → Prop
 
 opaque «시정예방조치완료» : World → Entity → Prop
 
-opaque «수입중단사유제1항제3호» : World → Entity → Prop
-
 opaque «수입중단된해외작업장» : World → Entity → Prop
 
 opaque «등록취소된해외작업장» : World → Entity → Prop
@@ -483,8 +481,6 @@ opaque «수입식품등교육» : World → Entity → Entity → Prop
 opaque «총리령교육방식» : World → Entity → Prop
 def «총리령교육방식».delegated : Delegated Unit :=
   { src := "L012247.A17.P1", instrument := "총리령", what := "교육을 받는 바에 따름 (시기·방법)" }
-
-opaque «제14조영업» : World → Entity → Prop
 
 opaque «식품의약품안전처장방식» : World → Entity → Prop
 def «식품의약품안전처장방식».delegated : Delegated Unit :=
@@ -619,8 +615,6 @@ opaque «국민» : World → Entity → Prop
 opaque «위해정보» : World → Entity → Prop
 
 opaque «마약류포함가능» : World → Entity → Prop
-
-opaque «연1회이상» : World → Entity → Prop
 
 opaque «정보게시» : World → Entity → Entity → Prop
 
@@ -1235,7 +1229,7 @@ def A6_2.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (e, y) => True
     --| 행위: 유효기간 (기간 y 는 인증 x 의 유효기간), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (e, y) => (∃ p : Entity, ((«유효기간» w e p) ∧ (∃ auto1 : Entity, ((«3년» w auto1) ∧ («기간/2» w p auto1))))) }
+    act := fun w (e, y) => (∃ p : Entity, ((«유효기간» w e p) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 3 })) ∧ («기간/2» w p auto1))))) }
 
 --| 수입식품안전관리 특별법 · L012247.A6_2.P3 · 규범 N5 (constitutive)
 --| 병렬 2/2
@@ -1292,11 +1286,11 @@ def A6_2.N9 : NormB (Entity × Entity × Entity) :=
     --| 주체: 식품의약품안전처장 (x 는 식품의약품안전처장)
     subject := fun w (x, y, k) => («식품의약품안전처장» w x)
     --| 조건: 수입식품안전관리인증기준적용업소 (x 는 인증을 받은 해외제조업소(수입식품안전관리인증기준적용업소)), 조사평가결과 (사건 k 는 y 에 대한 조사·평가 결과)
-    cond := fun w (x, y, k) => ((«수입식품안전관리인증기준적용업소» w y) ∧ («조사평가결과» w k y) ∧ ((«제1호결과» w k) ∨ («제2호결과» w k) ∨ («제3호결과» w k) ∨ («제4호결과» w k)))
+    cond := fun w (x, y, k) => ((«수입식품안전관리인증기준적용업소» w y) ∧ («조사평가결과» w k y) ∧ ((«□결과» (.ref "L012247.A6_2.P5.I1") w k) ∨ («□결과» (.ref "L012247.A6_2.P5.I2") w k) ∨ («□결과» (.ref "L012247.A6_2.P5.I3") w k) ∨ («□결과» (.ref "L012247.A6_2.P5.I4") w k)))
     --| 행위: 취소 (x 는 취소의 의사표시), 시정명령 (사건 e 로 y 에 대해 시정을 명함)
     act := fun w (x, y, k) => (∃ e : Entity, (((«취소/2» w e y) ∧ Sym.«행위자» w e x) ∨ (∃ f : Entity, ((«시정명령» w f y) ∧ Sym.«행위자» w f x))))
     --| 면제: 취소 (x 는 취소의 의사표시)
-    exempt := fun w (x, y, k) => (∃ e : Entity, (¬ ((«제1호결과» w k) ∨ («제2호결과» w k)) ∧ ¬ («취소/2» w e y))) }
+    exempt := fun w (x, y, k) => (∃ e : Entity, (¬ ((«□결과» (.ref "L012247.A6_2.P5.I1") w k) ∨ («□결과» (.ref "L012247.A6_2.P5.I2") w k)) ∧ ¬ («취소/2» w e y))) }
 
 --| 수입식품안전관리 특별법 · L012247.A6_2.P6 · 규범 N10 (permission)
 def A6_2.N10 : NormB (Entity × Entity) :=
@@ -1375,7 +1369,7 @@ def A7.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 유효기간 (기간 y 는 인증 x 의 유효기간)
-    act := fun w x => ((«유효기간/1» w x) ∧ (∃ auto2 : Entity, ((«3년» w auto2) ∧ («길이» w x auto2)))) }
+    act := fun w x => ((«유효기간/1» w x) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 3 })) ∧ («길이» w x auto2)))) }
 
 --| 수입식품안전관리 특별법 · L012247.A7.P5 · 규범 N7 (permission)
 --| 3년 범위
@@ -1424,7 +1418,7 @@ def A7.N10 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, a) => («취소일» w x a)
     --| 행위: 등록신청 (사건 e 는 개체 y 가 제5조제1항에 따른 등록 신청을 한 것)
-    act := fun w (x, a) => (∃ e : Entity, ((«등록신청» w e x) ∧ (∃ auto3 : Entity, ((«3년» w auto3) ∧ («기간내» w e a auto3))))) }
+    act := fun w (x, a) => (∃ e : Entity, ((«등록신청» w e x) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 3 })) ∧ («기간내» w e a auto3))))) }
 
 --| 수입식품안전관리 특별법 · L012247.A9.P1 · 규범 N1 (power)
 --| 제6조·제7조·제9조의2 조사 포함
@@ -1691,7 +1685,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 식품의약품안전처장 (x 는 식품의약품안전처장)
     subject := fun w (x, i, h) => («식품의약품안전처장» w x)
     --| 조건: 축산물 (x 는 축산물 (정의어)), 수입중단된해외작업장 (x 는 수입이 중단된 해외작업장), 수입중단사유제1항제3호 (x 는 제1항제3호에 해당하여 수입이 중단된 해외작업장)
-    cond := fun w (x, i, h) => ((«축산물» w i) ∧ («수입중단된해외작업장» w h) ∧ («수입중단사유제1항제3호» w h))
+    cond := fun w (x, i, h) => ((«축산물» w i) ∧ («수입중단된해외작업장» w h) ∧ («수입중단사유□» (.ref "L012247.A13.P1.I3") w h))
     --| 행위: 수입중단해제 (사건 e 는 개체 y 에 대한 수입중단 해제)
     act := fun w (x, i, h) => (∃ e : Entity, ((«수입중단해제/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1703,7 +1697,7 @@ def A13.N3 : NormB (Entity × Entity) :=
     --| 주체: 식품의약품안전처장 (x 는 식품의약품안전처장)
     subject := fun w (x, h) => («식품의약품안전처장» w x)
     --| 조건: 수입중단된해외작업장 (x 는 수입이 중단된 해외작업장), 등록취소된해외작업장 (x 는 등록이 취소된 해외작업장), 수입중단사유제1항제3호 (x 는 제1항제3호에 해당하여 수입이 중단된 해외작업장), 시정예방조치완료 (x 는 수출국 정부 또는 설치·운영자가 원인을 조사하여 시정 및 예방조치를 시행하고 그 결과를 제출한 상태)
-    cond := fun w (x, h) => (((«수입중단된해외작업장» w h) ∨ («등록취소된해외작업장» w h)) ∧ ¬ («수입중단사유제1항제3호» w h) ∧ («시정예방조치완료» w h))
+    cond := fun w (x, h) => (((«수입중단된해외작업장» w h) ∨ («등록취소된해외작업장» w h)) ∧ ¬ («수입중단사유□» (.ref "L012247.A13.P1.I3") w h) ∧ («시정예방조치완료» w h))
     --| 행위: 재등록 (사건 e 는 해외작업장 y 의 재등록), 수입중단해제 (사건 e 는 개체 y 에 대한 수입중단 해제)
     act := fun w (x, h) => (∃ e : Entity, (((«재등록/1» w e) ∨ («수입중단해제/1» w e)) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e h)) }
 
@@ -1811,7 +1805,7 @@ def A16.N5 : NormB (Entity) :=
     --| 행위: -
     act := fun w x => True
     --| 면제: 상속인결격 (x 는 피성년후견인 등 제15조제7항제5호 해당), 상속받은날부터3개월 (상속받은 날부터 3개월 동안)
-    exempt := fun w x => ((«상속인결격» w x) ∧ (OT.evaluative "상속받은 날부터 3개월 동안" "L012247.A16.P4" w x)) }
+    exempt := fun w x => ((«상속인결격» w x) ∧ («상속받은날부터□» (.period { months := 3 }) w x)) }
 
 --| 수입식품안전관리 특별법 · L012247.A16.P5 · 규범 N6 (power)
 def A16.N6 : NormB (Entity × Entity × Entity) :=
@@ -1820,7 +1814,7 @@ def A16.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 식품의약품안전처장 (x 는 식품의약품안전처장)
     subject := fun w (x, y, i) => («식품의약품안전처장» w x)
     --| 조건: 형선고 (x 가 법 제2조·제10조에 따라 형 y 를 선고받음), 형집행완료 (x 의 형 y 집행이 완료됨), 집행완료후5년 (형 집행 완료 후 5년이 지나지 아니한)
-    cond := fun w (x, y, i) => ((«형선고» w y i) ∧ («형집행완료» w y i) ∧ ¬ (OT.evaluative "형 집행 완료 후 5년이 지나지 아니한" "L012247.A16.P5" w y))
+    cond := fun w (x, y, i) => ((«형선고» w y i) ∧ («형집행완료» w y i) ∧ ¬ («집행완료후□» (.period { years := 5 }) w y))
     --| 행위: 제한 (사건 e 는 승계를 제한함)
     act := fun w (x, y, i) => (∃ e : Entity, ((«제한» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1842,7 +1836,7 @@ def A17.N2 : NormB (Entity × Entity) :=
   { src := "L012247.A17.P2"
     kind := .obligation
     --| 주체: 제14조영업 (x 는 제14조제1항 각 호에 따른 영업을 하려는 자)
-    subject := fun w (x, e) => («제14조영업» w x)
+    subject := fun w (x, e) => («□영업» (.ref "L012247.A14") w x)
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 수입식품등교육 (사건 e 는 x 가 받는 수입식품등의 위생관리 등에 관한 교육), 총리령교육방식, 미리 (미리)
@@ -1856,7 +1850,7 @@ def A17.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L012247.A17.P3"
     kind := .permission
     --| 주체: 영업자 (x 는 제15조제1항에 따라 영업등록을 한 자), 제14조영업 (x 는 제14조제1항 각 호에 따른 영업을 하려는 자)
-    subject := fun w (x, y, z) => ((«영업자» w x) ∨ («제14조영업» w x))
+    subject := fun w (x, y, z) => ((«영업자» w x) ∨ («□영업» (.ref "L012247.A14") w x))
     --| 조건: 부득이사유 (부득이한 사유)
     cond := fun w (x, y, z) => (OT.evaluative "부득이한 사유" "L012247.A17.P2" w x)
     --| 행위: 대리교육 (사건 e 는 관리책임자 z 가 영업자 x 대신 교육을 받음), 관리책임자지정 (사건 e 는 x 가 y 를 관리책임자로 지정), 관리책임자 (x 는 관리책임자), 종업원 (y 는 x 의 종업원)
@@ -1896,7 +1890,7 @@ def A18.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 주문자상표부착수입식품등 (주문자상표부착방식으로 수출국에 제조·가공을 위탁한 수입식품등), 검사실시 (x 가 y 에 대해 식품위생법 제31조 검사를 실시함)
     cond := fun w (x, y, e) => ((«주문자상표부착수입식품등» w y) ∧ (∃ e : Entity, ((«검사실시» w e y) ∧ Sym.«행위자» w e x)))
     --| 행위: 기록 (x 는 검사 기록), 기록보관 (x 가 y 기록을 z 기간 보관함)
-    act := fun w (x, y, e) => (∃ r : Entity, ((«기록» w r) ∧ (∃ auto11 : Entity, ((«2년» w auto11) ∧ («기록보관» w x r auto11))))) }
+    act := fun w (x, y, e) => (∃ r : Entity, ((«기록» w r) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { years := 2 })) ∧ («기록보관» w x r auto11))))) }
 
 --| 수입식품안전관리 특별법 · L012247.A19.P1 · 규범 N1 (permission)
 --| '차등 관리' 와 '구분'을 한 문장의 두 술어로 나눔; 구분 기준은 검사결과·위반 이력·국내외 식품안전정보 등 열거
@@ -1953,7 +1947,7 @@ def A21.N3 : NormB (Entity × Entity) :=
     --| 주체: 식품의약품안전처장 (x 는 식품의약품안전처장)
     subject := fun w (x, i) => («식품의약품안전처장» w x)
     --| 조건: 수입식품등 (x 는 해외에서 국내로 수입되는 식품등·건강기능식품·축산물)
-    cond := fun w (x, i) => ((«수입식품등» w i) ∧ («제1항검사시» w x i) ∧ ((«검사이력» w i) ∨ («국내외식품안전정보» w i)))
+    cond := fun w (x, i) => ((«수입식품등» w i) ∧ («□검사시» (.ref "L012247.A21.P1") w x i) ∧ ((«검사이력» w i) ∨ («국내외식품안전정보» w i)))
     --| 행위: 차등검사 (x 가 수입식품등 i 를 검사이력·식품안전정보에 따라 구분하여 차등 검사하는 것)
     act := fun w (x, i) => (∃ e : Entity, ((«차등검사» w e x) ∧ Sym.«대상» w e i ∧ Sym.«행위자» w e x)) }
 
@@ -2035,7 +2029,7 @@ def A25_2.N1 : NormB (Entity × Entity) :=
     --| 행위: 정보게시 (사건 e 는 정보 i 를 인터넷 홈페이지에 게시하는 사건)
     act := fun w (x, i) => (∃ e : Entity, ((«정보게시» w e i) ∧ Sym.«행위자» w e x))
     --| 면제: 마약류포함가능 (x 는 마약류에 해당하는 원료·성분이 포함되거나 포함될 가능성이 있는 직접구매 해외식품등에 관한 정보), 정보게시 (사건 e 는 정보 i 를 인터넷 홈페이지에 게시하는 사건), 연1회이상 (x 를 인터넷 홈페이지에 연 1회 이상 게시)
-    exempt := fun w (x, i) => ((«마약류포함가능» w i) ∧ (∃ e : Entity, ((«정보게시» w e i) ∧ Sym.«행위자» w e x ∧ («연1회이상» w e)))) }
+    exempt := fun w (x, i) => ((«마약류포함가능» w i) ∧ (∃ e : Entity, ((«정보게시» w e i) ∧ Sym.«행위자» w e x ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 })))))) }
 
 --| 수입식품안전관리 특별법 · L012247.A25_3.P1 · 규범 N1 (permission)
 --| 수단 조건(사용) 중 I2 의 수입식품등 'f' 는 수입 주체 영업자 결속으로 암묵 처리
@@ -2228,7 +2222,7 @@ def A29.N1 : NormB (Entity × Entity) :=
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, i) => (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 대체 이행: 기간 (x 는 기간 (시점에서 시점까지))
-    alt := fun w (x, i) => (∃ e : Entity, ((«영업정지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간» w e) ∧ («기간이내6개월» w e))) }
+    alt := fun w (x, i) => (∃ e : Entity, ((«영업정지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간» w e) ∧ («기간이내□» (.period { months := 6 }) w e))) }
 
 --| 수입식품안전관리 특별법 · L012247.A29.P2 · 규범 N2 (power)
 --| 6개월 이상 계속 휴업

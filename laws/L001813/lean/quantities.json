@@ -1,0 +1,262 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "typed": 11,
+  "typed_denotes": 4,
+  "typed_generic": 6,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A56.P1",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L001813.A56.P1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 100000
+      }
+     }
+    ]
+   ],
+   "id": "A56.P2",
+   "model_won": [
+    100000
+   ],
+   "rule_won": [
+    100000
+   ],
+   "src": "L001813.A56.P2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년주기",
+   "owner": "A4_2.N1",
+   "src": "L001813.A4_2.P1",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조사항포함",
+   "owner": "A5.N4",
+   "src": "L001813.A5.P3",
+   "status": "typed",
+   "stem": "□사항포함",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001813.A6"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "면적10만제곱미터이하",
+   "owner": "A5.N4",
+   "src": "L001813.A5.P3",
+   "status": "typed",
+   "stem": "면적□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 100000,
+      "t": "amount",
+      "unit": "㎡"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "30일이내",
+   "owner": "A8.N4",
+   "src": "L001813.A8.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년주기",
+   "owner": "A10.N2",
+   "src": "L001813.A10.P2",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10년",
+   "owner": "A17.N1",
+   "src": "L001813.A17.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30년",
+   "owner": "A17.N2",
+   "src": "L001813.A17.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 30
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10년이내",
+   "owner": "A17.N3",
+   "src": "L001813.A17.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제5항에따른설치",
+   "owner": "A19.N6",
+   "src": "L001813.A19.P6",
+   "status": "typed",
+   "stem": "□에따른설치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001813.A19.P5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "공원면적70이상",
+   "owner": "A21_2.N1",
+   "reason": "digits not understood: '70'",
+   "src": "L001813.A21_2.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "제3항기준충족",
+   "owner": "A29.N2",
+   "src": "L001813.A29.P2",
+   "status": "typed",
+   "stem": "□기준충족",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001813.A29.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A49_2.N9",
+   "src": "L001813.A49_2.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  }
+ ]
+}

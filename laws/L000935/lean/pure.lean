@@ -18,6 +18,8 @@ opaque Jaryojechulyogu1 : World → Entity → Prop
 opaque Jingpyopyosi1 : World → Entity → Prop
 opaque Pilyohadagoinjeong : World → Entity → Prop
 
+opaque QWiban : Quantity.Value → World → Entity → Prop
+
 opaque Gunsupumyuchulbangji : World → Entity → Prop
 
 opaque Gunpumwiyuji : World → Entity → Prop
@@ -184,8 +186,6 @@ opaque Hyudae : World → Entity → Entity → Prop
 
 opaque Gunbokttoneungunyongjanggu : World → Entity → Prop
 
-opaque Je8jo2hanggyeongu : World → Entity → Entity → Prop
-
 opaque Jangso : World → Entity → Prop
 
 opaque Mulgeon : World → Entity → Prop
@@ -225,10 +225,6 @@ def Daetongryeongryeongjeonghaneunba.delegated : Delegated Unit :=
   { src := "L000935.A11.P1", instrument := "대통령령", what := "권한 위임·위탁의 방법과 절차" }
 
 opaque Heogabateum : World → Entity → Entity → Prop
-
-opaque Je8jowiban : World → Entity → Prop
-
-opaque Je9jowiban : World → Entity → Prop
 
 opaque Gongmuwon : World → Entity → Prop
 
@@ -402,21 +398,24 @@ def A13.P1.I1 : SanctionB :=
     subject := fun w x => True
     trigger := fun w x => (∃ c : Entity, ((Gunbok w c) ∧ ((Jejopanmae w x c) ∨ ((Soji w x c) ∧ (Panmaemokjeok w x c))) ∧ ¬ (Heogabateum w x c)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 def A13.P1.I2 : SanctionB :=
   { src := "L000935.A13.P1.I2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => True
-    trigger := fun w x => (Je8jowiban w x)
+    trigger := fun w x => (QWiban (.ref "L000935.A8") w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 def A13.P2 : SanctionB :=
   { src := "L000935.A13.P2", sort := "과태료", imposer := "법원", mandatory := false
     subject := fun w x => True
-    trigger := fun w x => (Je9jowiban w x)
+    trigger := fun w x => (QWiban (.ref "L000935.A9") w x)
     capOk := fun w x m => (True → m ≤ 100000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000)))] }
 
 def A13_2.P1 : Deeming :=
   { src := "L000935.A13_2"

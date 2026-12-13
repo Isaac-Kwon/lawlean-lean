@@ -118,7 +118,6 @@ opaque «장애정도» : World → Entity → Prop
 opaque «재산» : World → Entity → Prop
 opaque «정보주체» : World → Entity → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
-opaque «제1항사업수행» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제언/1» : World → Entity → Prop
 opaque «제정/1» : World → Entity → Prop
@@ -165,6 +164,9 @@ opaque «협력사업/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «협조요청받음/1» : World → Entity → Prop
+
+opaque «□사업수행» : Quantity.Value → World → Entity → Prop
+opaque «□신고» : Quantity.Value → World → Entity → Prop
 
 opaque «정책수립시행» : World → Entity → Entity → Prop
 
@@ -919,8 +921,6 @@ def «대통령령기준해당».delegated : Delegated Unit :=
 opaque «신고» : World → Entity → Entity → Prop
 
 opaque «고용변동사항» : World → Entity → Entity → Prop
-
-opaque «근로기준법24조4항신고» : World → Entity → Prop
 
 opaque «구인구직정보» : World → Entity → Prop
 
@@ -2977,7 +2977,7 @@ def A18_2.N4 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («한국잡월드» w x)
     --| 조건: -
-    cond := fun w x => (∃ c : Entity, ((«경비» w c) ∧ («제1항사업수행» w c)))
+    cond := fun w x => (∃ c : Entity, ((«경비» w c) ∧ («□사업수행» (.ref "L000123.A18_2.P1") w c)))
     --| 행위: 수익사업 (사건 e 가 한국잡월드 x 의 수익사업 (입장료·체험관람료 징수, 광고 등)), 수익사업시행령
     act := fun w x => (∃ e : Entity, ((«수익사업» w e x) ∧ («수익사업시행령» w e))) }
 
@@ -3341,7 +3341,7 @@ def A33.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 신고 (e 는 사건 k 에 관한 신고), 고용변동사항 (c 는 고용량 변동에 관한 사항), 직업안정기관장 (x 는 관할 지역의 직업안정기관의 장)
     act := fun w (x, i, k) => (∃ y : Entity, (∃ e c : Entity, ((«신고» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («고용변동사항» w c i) ∧ («직업안정기관장» w y))))
     --| 면제: 근로기준법24조4항신고 (근로기준법 제24조제4항에 따른 신고가 이미 이루어졌음)
-    exempt := fun w (x, i, k) => («근로기준법24조4항신고» w x) }
+    exempt := fun w (x, i, k) => («□신고» (.ref "L001872.A24.P4") w x) }
 
 --| 고용정책 기본법 · L000123.A33.P2 · 규범 N2 (declaration)
 def A33.N2 : NormB (Entity × Entity) :=

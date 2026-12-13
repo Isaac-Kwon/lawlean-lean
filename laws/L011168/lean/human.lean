@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011168
 open Lawlean Lawlean.Sym
 
-opaque «30일이내» : World → Entity → Prop
 opaque «감정진단/1» : World → Entity → Prop
 opaque «경고/2» : World → Entity → Entity → Prop
 opaque «구제급여로_지급된_금품» : World → Entity → Prop
@@ -15,7 +14,6 @@ opaque «구제급여수급/2» : World → Entity → Entity → Prop
 opaque «구제급여지급/1» : World → Entity → Prop
 opaque «구제시책/1» : World → Entity → Prop
 opaque «국세강제징수예/1» : World → Entity → Prop
-opaque «기간30일이하» : World → Entity → Prop
 opaque «기금설치/1» : World → Entity → Prop
 opaque «기금조성/1» : World → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Prop
@@ -25,7 +23,6 @@ opaque «받음» : World → Entity → Entity → Entity → Prop
 opaque «부모» : World → Entity → Entity → Prop
 opaque «부정수급/1» : World → Entity → Prop
 opaque «분담금징수/1» : World → Entity → Prop
-opaque «사망일로부터3년경과/1» : World → Entity → Prop
 opaque «사업장» : World → Entity → Prop
 opaque «사용/1» : World → Entity → Prop
 opaque «석면피해인정신청/1» : World → Entity → Prop
@@ -60,7 +57,6 @@ opaque «장관승인/1» : World → Entity → Prop
 opaque «재심사결정/1» : World → Entity → Prop
 opaque «재원확보필요» : World → Entity → Prop
 opaque «정부출연/1» : World → Entity → Prop
-opaque «제12조대상사망자/1» : World → Entity → Prop
 opaque «제1호해당» : World → Entity → Prop
 opaque «조부모» : World → Entity → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
@@ -86,6 +82,15 @@ opaque «평가/1» : World → Entity → Prop
 opaque «한차례» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «형제자매» : World → Entity → Entity → Prop
+
+opaque «□대상사망자» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «사망□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사망일로부터□경과» : Quantity.Value → World → Entity → Prop
+opaque «사망후□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «상시근로자□» : Quantity.Value → World → Entity → Prop
+opaque «석면량누계□» : Quantity.Value → World → Entity → Prop
+opaque «지체없이□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -263,8 +268,6 @@ opaque «장례비금액» : World → Entity → Entity → Prop
 def «장례비금액».delegated : Delegated Unit :=
   { src := "L011168.A11.P2", instrument := "대통령령", what := "장례비 금액" }
 
-opaque «사망일로부터3년경과» : World → Entity → Entity → Prop
-
 opaque «특별유족조위금지급» : World → Entity → Entity → Prop
 
 opaque «특별장례비지급» : World → Entity → Entity → Prop
@@ -290,8 +293,6 @@ opaque «장례비금액산정» : World → Entity → Prop
 opaque «특별유족조위금등지급가능유족» : World → Entity → Prop
 
 opaque «생계같이함» : World → Entity → Entity → Prop
-
-opaque «제12조대상사망자» : World → Entity → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
 
@@ -384,8 +385,6 @@ opaque «사망당시생계공동» : World → Entity → Entity → Prop
 opaque «순위» : World → Entity → Entity → Entity → Prop
 
 opaque «동순위» : World → Entity → Entity → Prop
-
-opaque «사망후3년경과» : World → Entity → Entity → Prop
 
 opaque «과실» : World → Entity → Entity → Prop
 
@@ -607,8 +606,6 @@ opaque «분담자» : World → Entity → Prop
 def «분담자».delegated : Delegated Unit :=
   { src := "L011168.A31.P1.I2", instrument := "대통령령", what := "제31조제1항제2호 그 밖에 대통령령으로 정하는 자" }
 
-opaque «상시근로자20명미만» : World → Entity → Prop
-
 opaque «건설업» : World → Entity → Prop
 
 opaque «분담금납부의무면제» : World → Entity → Entity → Prop
@@ -642,8 +639,6 @@ opaque «준용» : World → Entity → Entity → Entity → Prop
 opaque «의제기관» : World → Entity → Entity → Prop
 
 opaque «특별분담금률적용» : World → Entity → Entity → Prop
-
-opaque «석면량누계1만톤이상» : World → Entity → Prop
 
 opaque «사용허가» : World → Entity → Prop
 
@@ -1270,7 +1265,7 @@ def A11.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 유족 (x 는 사망한 사람 y 의 유족)
     subject := fun w (x, i, e) => («유족/1» w x)
     --| 조건: 피인정자 (x 는 석면피해인정을 받은 사람), 사망 (x 는 사망 (사건)), 장례비 (x 는 장례비), 지급신청 (사건 e 에서 x 가 요양급여 지급을 신청한다), 사망일로부터3년경과 (사건 a 이후 3년이 지남)
-    cond := fun w (x, i, e) => (∃ c : Entity, ((«피인정자» w i) ∧ («사망» w i) ∧ («장례비» w c) ∧ («지급신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («사망일로부터3년경과/1» w e)))
+    cond := fun w (x, i, e) => (∃ c : Entity, ((«피인정자» w i) ∧ («사망» w i) ∧ («장례비» w c) ∧ («지급신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («사망일로부터□경과» (.period { years := 3 }) w e)))
     --| 행위: 지급신청 (사건 e 에서 x 가 요양급여 지급을 신청한다)
     act := fun w (x, i, e) => («지급신청/1» w e) }
 
@@ -1320,7 +1315,7 @@ def A13.N1 : NormB (Entity × Entity) :=
     --| 주체: 특별유족조위금등지급가능유족 (x 는 특별유족조위금등을 지급받을 수 있는 유족)
     subject := fun w (x, y) => («특별유족조위금등지급가능유족» w x)
     --| 조건: 제12조대상사망자 (y 는 제12조제1항 각 호의 어느 하나에 해당하는 사망자), 생계같이함 (x 와 y 가 사망 당시 생계를 같이 하고 있었다)
-    cond := fun w (x, y) => ((«제12조대상사망자/1» w y) ∧ («생계같이함» w x y))
+    cond := fun w (x, y) => ((«□대상사망자» (.ref "L011168.A12") w y) ∧ («생계같이함» w x y))
     --| 행위: -
     act := fun w (x, y) => True }
 
@@ -1359,7 +1354,7 @@ def A15.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 구제급여조정금 (x 는 구제급여조정금), 피인정자사망 (x 는 사망한 피인정자)
     cond := fun w (x, i, a) => ((«구제급여조정금» w a) ∧ («피인정자사망» w i))
     --| 행위: 신청 (x 는 법원에 대한 신청), 사망3년경과 (사건 a 로부터 3년이 지남)
-    act := fun w (x, i, a) => ¬ (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (Sym.timely "사망한 날부터 3년이 지났을 때" "L011168.A15.P3" w a e))) }
+    act := fun w (x, i, a) => ¬ (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ («사망□경과» (.period { years := 3 }) w a e))) }
 
 --| 석면피해구제법 · L011168.A16.P1 · 규범 N1 (obligation)
 --| 기후에너지환경부령으로 정하는 방식; 주소지 관할 기관에 요청
@@ -1382,7 +1377,7 @@ def A16.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지급요청 (x 는 제1항에 따른 구제급여 지급여부 결정 요청)
     cond := fun w (x, r, a) => ((«지급요청» w r) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a r)
     --| 행위: 구제급여지급결정 (사건 e 에서 위원회 x 가 요청 r 에 대해 지급을 결정한다), 지체없이14일내 (사건 a 로부터 14일 이내에 사건 e 가 일어난다)
-    act := fun w (x, r, a) => (∃ e : Entity, ((«구제급여지급결정» w e x r) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ (Sym.timely "그 요청을 받은 날부터 14일 이내에" "L011168.A16.P2" w a e)))
+    act := fun w (x, r, a) => (∃ e : Entity, ((«구제급여지급결정» w e x r) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ («지체없이□» (.bound .le (.period { days := 14 })) w a e)))
     --| 대체 이행: 사유통지불능 (x 가 i 에 관해 14일 이내 결정이 어려운 사정이 있다), 통지 (사건 e 에서 x 가 y 에게 c 를 알린다), 연장 (x 가 기간 c 를 연장할 수 있다)
     alt := fun w (x, r, a) => ((Sym.evaluative2 "14일 이내에 구제급여의 지급을 결정하기 어려운 경우" "L011168.A16.P2" w x r) ∧ (∃ e : Entity, ((«통지» w e x r) ∧ («연장» w x r)))) }
 
@@ -1452,7 +1447,7 @@ def A18.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, s, a) => («사람» w x)
     --| 조건: 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 수급권자 (x 는 요양급여등을 지급받을 권리가 있는 사람(수급권자)), 사망후3년경과 (수급권자 s 의 사망일로부터 3년이 지났다 (청구 시점 a))
-    cond := fun w (x, s, a) => (∃ c : Entity, ((«청구/2» w x c) ∧ («수급권자» w s) ∧ («사망후3년경과» w s a)))
+    cond := fun w (x, s, a) => (∃ c : Entity, ((«청구/2» w x c) ∧ («수급권자» w s) ∧ («사망후□경과» (.period { years := 3 }) w s a)))
     --| 행위: 청구 (x 는 청구 (청구취지·청구원인으로 특정))
     act := fun w (x, s, a) => (∃ c : Entity, ¬ (∃ e : Entity, ((«청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))) }
 
@@ -1745,7 +1740,7 @@ def A31.N2 : NormB (Entity × Entity) :=
     --| 주체: 사업주 (x 는 산업재해보상보험 보험관계가 성립된 사업 또는 사업장의 사업주)
     subject := fun w (x, y) => («사업주» w x)
     --| 조건: 상시근로자20명미만 (x 는 상시근로자 수가 20명 미만인 사업주(건설업 제외)), 보험료징수법적용배제건설공사 (x 는 보험료징수법 제8조제1항의 적용을 받지 아니하는 건설공사)
-    cond := fun w (x, y) => ((«상시근로자20명미만» w x) ∨ («보험료징수법적용배제건설공사» w y))
+    cond := fun w (x, y) => ((«상시근로자□» (.bound .lt (.count 20 "명")) w x) ∨ («보험료징수법적용배제건설공사» w y))
     --| 행위: 분담금납부의무면제 (x 는 y 에 대해 분담금 납부의무를 면제받음)
     act := fun w (x, y) => («분담금납부의무면제» w x y) }
 
@@ -1769,7 +1764,7 @@ def A33.N1 : NormB (Entity × Entity) :=
     --| 주체: 사업주 (x 는 산업재해보상보험 보험관계가 성립된 사업 또는 사업장의 사업주)
     subject := fun w (x, y) => («사업주» w x)
     --| 조건: 사용허가 (x 는 산업안전보건법 제118조제1항에 따른 제조 또는 사용허가를 받은 사업장), 석면량누계1만톤이상 (x 는 석면량 누계가 1만톤 이상인 사업장)
-    cond := fun w (x, y) => ((«사용허가» w y) ∧ («석면량누계1만톤이상» w y) ∧ («사업장» w y) ∧ («설치운영» w x y))
+    cond := fun w (x, y) => ((«사용허가» w y) ∧ («석면량누계□» (.bound .ge (.amount (mkRat 10000 1) "t")) w y) ∧ («사업장» w y) ∧ («설치운영» w x y))
     --| 행위: 특별분담금률적용 (x 는 사업장 y 에 특별분담금률을 적용한다)
     act := fun w (x, y) => («특별분담금률적용» w x y) }
 
@@ -1829,13 +1824,13 @@ def A37.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 석면피해판정위원회)
     subject := fun w (x, k, a) => («위원회» w x)
     --| 조건: 재심사청구 (x 는 재심사청구)
-    cond := fun w (x, k, a) => ((«재심사청구» w k) ∧ («받음» w a x k) ∧ (∃ auto10 : Entity, ((«30일이내» w auto10) ∧ («시점차» w a auto10))))
+    cond := fun w (x, k, a) => ((«재심사청구» w k) ∧ («받음» w a x k) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.bound .le (.period { days := 30 }))) ∧ («시점차» w a auto10))))
     --| 행위: 재심사결정 (e 는 재심사청구 k 에 대한 결정 사건), 심의 (e 는 위원회가 거치는 심의 사건)
     act := fun w (x, k, a) => (∃ e : Entity, ((«재심사결정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («심의/1» w e) ∧ («선행» w e a)))
     --| 면제: -
     exempt := fun w (x, k, a) => False
     --| 대체 이행: 부득이사유 (x 가 기간 내 결정이 불가능한 부득이한 사유), 연장 (x 가 기간 c 를 연장할 수 있다)
-    alt := fun w (x, k, a) => (∃ d : Entity, ((Sym.evaluative2 "부득이한 사유로 그 기간 내에 결정을 할 수 없을 때" "L011168.A37.P1" w d k) ∧ (∃ e : Entity, ((«연장/1» w e) ∧ Sym.«행위자» w e x ∧ («한차례» w e) ∧ («기간30일이하» w e))))) }
+    alt := fun w (x, k, a) => (∃ d : Entity, ((Sym.evaluative2 "부득이한 사유로 그 기간 내에 결정을 할 수 없을 때" "L011168.A37.P1" w d k) ∧ (∃ e : Entity, ((«연장/1» w e) ∧ Sym.«행위자» w e x ∧ («한차례» w e) ∧ («기간□» (.bound .le (.period { days := 30 })) w e))))) }
 
 --| 석면피해구제법 · L011168.A37.P2.I1 · 규범 N2 (permission)
 --| 질문 또는 의견진술 중 하나를 하게 하는 권한
@@ -2220,7 +2215,8 @@ def A53.I1 : SanctionB :=
     --| 부과 요건: 비밀누설 (x 는 제46조를 위반하여 비밀을 누설한 자)
     trigger := fun w x => («비밀누설» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 석면피해구제법 · L011168.A53.I2 · 형벌 (필수, 법원)
 def A53.I2 : SanctionB :=
@@ -2230,7 +2226,8 @@ def A53.I2 : SanctionB :=
     --| 부과 요건: 부정수급 (k 는 제1호 부정수급 사건)
     trigger := fun w x => («부정수급/1» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 석면피해구제법 · L011168.A14.P1 · 간주 «특별유족인정»
 def A14.P1.deem : Deeming :=

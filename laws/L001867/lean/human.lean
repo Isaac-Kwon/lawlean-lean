@@ -31,7 +31,6 @@ opaque «권고/1» : World → Entity → Prop
 opaque «권장/1» : World → Entity → Prop
 opaque «권장/3» : World → Entity → Entity → Entity → Prop
 opaque «권한표시» : World → Entity → Entity → Prop
-opaque «기한6개월이내» : World → Entity → Prop
 opaque «기후에너지환경부장관이» : World → Entity → Prop
 opaque «누설/1» : World → Entity → Prop
 opaque «단위당목표량» : World → Entity → Prop
@@ -110,8 +109,6 @@ opaque «점검/1» : World → Entity → Prop
 opaque «정의밖용어» : World → Entity → Prop
 opaque «정의용어» : World → Entity → Prop
 opaque «정지/1» : World → Entity → Prop
-opaque «제1호해당» : World → Entity → Prop
-opaque «제57조제4호» : World → Entity → Prop
 opaque «제외/2» : World → Entity → Entity → Prop
 opaque «제조또는수입» : World → Entity → Entity → Prop
 opaque «제조수입업자/1» : World → Entity → Prop
@@ -146,6 +143,11 @@ opaque «표시예정» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «활성화» : World → Entity → Prop
 opaque «회계연도시작전» : World → Entity → Prop
+
+opaque «□자» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «등록취소후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -504,8 +506,6 @@ opaque «제조수입업자» : World → Entity → Entity → Prop
 
 opaque «구매우선» : World → Entity → Entity → Prop
 
-opaque «제8조제1항자» : World → Entity → Prop
-
 opaque «시험기관지정신청» : World → Entity → Entity → Prop
 
 opaque «시험기관요건충족» : World → Entity → Prop
@@ -805,8 +805,6 @@ opaque «보고불이행» : World → Entity → Prop
 opaque «검사방해» : World → Entity → Prop
 
 opaque «업무실적없음» : World → Entity → Entity → Prop
-
-opaque «계속3년이상» : World → Entity → Entity → Prop
 
 opaque «정지» : World → Entity → Entity → Prop
 
@@ -2318,7 +2316,7 @@ def A22.N9 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, i, y) => («기후에너지환경부장관» w x)
     --| 조건: 보급촉진필요인정 (보급 촉진에 필요하다고 인정되는 상황), 제8조제1항자 (제8조제1항 각 호의 자 (국가·지방자치단체·공공기관))
-    cond := fun w (x, i, y) => ((OT.evaluative "보급을 촉진하기 위하여 필요하다고 인정하는 경우" "L001867.A22.P6" w x) ∧ («제8조제1항자» w y))
+    cond := fun w (x, i, y) => ((OT.evaluative "보급을 촉진하기 위하여 필요하다고 인정하는 경우" "L001867.A22.P6" w x) ∧ («□자» (.ref "L001867.A8.P1") w y))
     --| 행위: 구매우선 (사건 e 에서 장관이 자 y 에게 고효율에너지기자재를 우선 구매하게 함)
     act := fun w (x, i, y) => («구매우선» w x y) }
 
@@ -2363,7 +2361,7 @@ def A23.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, i, c, e) => («장관» w x)
     --| 조건: 고효율기자재 (x 는 고효율에너지기자재), 인증 (x 는 고효율에너지기자재의 인증)
-    cond := fun w (x, i, c, e) => ((«고효율기자재» w i) ∧ («인증» w c) ∧ Sym.«대상» w c i ∧ («제1호해당» w i))
+    cond := fun w (x, i, c, e) => ((«고효율기자재» w i) ∧ («인증» w c) ∧ Sym.«대상» w c i ∧ («□해당» (.ref "L001867.A23.P1.I1") w i))
     --| 행위: 인증취소 (사건 e 로 인증 c 가 취소된다)
     act := fun w (x, i, c, e) => (∃ e : Entity, ((«인증취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -2379,7 +2377,7 @@ def A23.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 인증취소 (사건 e 로 인증 c 가 취소된다)
     act := fun w (x, i, c, e) => (∃ e : Entity, ((«인증취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 대체 이행: 인증사용정지 (사건 e 로 인증 c 의 사용이 6개월 이내 기간 동안 금지된다), 기간 (x 는 기간 (시점에서 시점까지))
-    alt := fun w (x, i, c, e) => (∃ e t : Entity, ((«인증사용정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기간» w t) ∧ («기한6개월이내» w t))) }
+    alt := fun w (x, i, c, e) => (∃ e t : Entity, ((«인증사용정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기간» w t) ∧ («기한□» (.bound .le (.period { months := 6 })) w t))) }
 
 --| 에너지이용 합리화법 · L001867.A23.P2 · 규범 N3 (permission)
 --| 인증취소기간 t 는 1년 이내이며 기후에너지환경부령으로 정함
@@ -2474,7 +2472,7 @@ def A27.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 에너지절약전문기업 (x 는 에너지절약전문기업), 등록취소 (사건 e 로 개체 x 의 등록이 취소됨)
     subject := fun w (x, a, e) => ((«에너지절약전문기업» w x) ∧ (∃ c : Entity, («등록취소» w c x)))
     --| 조건: 등록취소후2년내 (등록취소일부터 2년이 지나지 아니하면)
-    cond := fun w (x, a, e) => (∃ c : Entity, (Sym.evaluative2 "등록취소일부터 2년이 지나지 아니하면" "L001867.A27" w c a))
+    cond := fun w (x, a, e) => (∃ c : Entity, («등록취소후□» (.bound .le (.period { years := 2 })) w c a))
     --| 행위: 등록신청 (사건 e 로 x 가 등록을 신청함)
     act := fun w (x, a, e) => ¬ (∃ e : Entity, ((«등록신청» w e x) ∧ Sym.«행위자» w e x)) }
 
@@ -3392,7 +3390,7 @@ def A59.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공단 (x 는 한국에너지공단)
     subject := fun w (x, e, y, c) => («공단» w x)
     --| 조건: 공단사업 (x 가 제57조제4호에 따른 사업(제25조제1항 각 호의 사업)을 하고 있음)
-    cond := fun w (x, e, y, c) => (∃ auto11 : Entity, ((«제57조제4호» w auto11) ∧ («공단사업» w x auto11)))
+    cond := fun w (x, e, y, c) => (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.ref "L001867.A57.I4")) ∧ («공단사업» w x auto11)))
     --| 행위: 차입 (x 가 y 로부터 자금 c 를 차입하는 행위 (사건 e 의 주체 x, 상대 y, 내용 c)), 자금 (x 는 자금), 차입원 (x 는 정부, 정부가 설치한 기금, 국내외 금융기관, 외국정부 또는 국제기구 중 하나)
     act := fun w (x, e, y, c) => (∃ e y c : Entity, ((«차입/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («자금» w c) ∧ («차입원» w y))) }
 
@@ -3869,7 +3867,8 @@ def A72.I2 : SanctionB :=
     --| 부과 요건: 조정명령위반 (x 가 제7조제2항 조정·명령 등 조치를 위반함)
     trigger := fun w x => («조정명령위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 에너지이용 합리화법 · L001867.A72.I3 · 형벌 (필수, 법원)
 def A72.I3 : SanctionB :=
@@ -3879,7 +3878,8 @@ def A72.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A63.N1 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 에너지이용 합리화법 · L001867.A74 · 벌금 (필수, 법원)
 def A74 : SanctionB :=
@@ -3889,7 +3889,8 @@ def A74 : SanctionB :=
     --| 부과 요건: 금지명령위반 (x 는 제16조제2항에 따른 생산 또는 판매 금지명령을 위반한 자)
     trigger := fun w x => («금지명령위반» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000)))] }
 
 --| 에너지이용 합리화법 · L001867.A75 · 벌금 (필수, 법원)
 def A75 : SanctionB :=
@@ -3899,7 +3900,8 @@ def A75 : SanctionB :=
     --| 부과 요건: 검사대상기기 (x 는 검사대상기기), 선임하지아니함 (x 가 검사대상기기 i 에 대해 검사대상기기관리자를 선임하지 아니함)
     trigger := fun w x => (∃ i : Entity, ((«검사대상기기» w i) ∧ («선임하지아니함» w x i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 에너지이용 합리화법 · L001867.A70 · 간주 «공무원»
 def A70 : Deeming :=

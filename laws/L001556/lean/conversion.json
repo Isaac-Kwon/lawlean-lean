@@ -1,84 +1,172 @@
 {
  "entries": [
   {
-   "ident": "T10nyeoninae",
-   "term": "<<10년이내>>"
-  },
-  {
-   "ident": "T10il",
-   "term": "<<10일>>"
-  },
-  {
-   "ident": "T14il",
-   "term": "<<14일>>"
-  },
-  {
-   "ident": "T14ilinae",
-   "term": "<<14일이내>>"
-  },
-  {
-   "ident": "T1nyeongan",
-   "term": "<<1년간>>"
-  },
-  {
-   "ident": "T2gaewolgyeonggwahu",
-   "term": "<<2개월경과후>>"
-  },
-  {
-   "ident": "T2gaewolinae",
-   "term": "<<2개월이내>>"
-  },
-  {
-   "ident": "T2gaewolinae2",
-   "term": "<<2개월이내/2>>"
-  },
-  {
-   "ident": "T30ilinae",
-   "term": "<<30일이내>>"
-  },
-  {
-   "ident": "T30ilinae1",
-   "term": "<<30일이내/1>>"
-  },
-  {
-   "ident": "T3gaewolinae",
-   "term": "<<3개월이내>>"
-  },
-  {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T5nyeoninae",
-   "term": "<<5년이내>>"
-  },
-  {
-   "ident": "T6gaewol",
-   "term": "<<6개월>>"
-  },
-  {
-   "ident": "T6gaewolgyeonggwa",
-   "term": "<<6개월경과>>"
-  },
-  {
-   "ident": "T6gaewolgyeonggwa1",
-   "term": "<<6개월경과/1>>"
-  },
-  {
-   "ident": "T90il",
-   "term": "<<90일>>"
-  },
-  {
-   "ident": "T90ilinae",
-   "term": "<<90일이내>>"
-  },
-  {
-   "ident": "T90ilinae2",
-   "term": "<<90일이내/2>>"
-  },
-  {
    "ident": "N1gwadongil",
    "term": "<<N1과동일>>"
+  },
+  {
+   "ident": "Q",
+   "term": "<<□>>"
+  },
+  {
+   "ident": "QQQQGammyeon",
+   "term": "<<□□□□감면>>"
+  },
+  {
+   "ident": "QQSahang",
+   "term": "<<□□사항>>"
+  },
+  {
+   "ident": "QQJeokyong",
+   "term": "<<□□적용>>"
+  },
+  {
+   "ident": "QQJeokyong22",
+   "term": "<<□□적용/2.2>>"
+  },
+  {
+   "ident": "QGeomsamachim",
+   "term": "<<□검사마침>>"
+  },
+  {
+   "ident": "QGyeolgyeoksayu",
+   "term": "<<□결격사유>>"
+  },
+  {
+   "ident": "QGyeoljeong",
+   "term": "<<□결정>>"
+  },
+  {
+   "ident": "QGyeoljeong12",
+   "term": "<<□결정/1.2>>"
+  },
+  {
+   "ident": "QGyeonggwa",
+   "term": "<<□경과>>"
+  },
+  {
+   "ident": "QGyeonggwahu",
+   "term": "<<□경과후>>"
+  },
+  {
+   "ident": "QGongin",
+   "term": "<<□공인>>"
+  },
+  {
+   "ident": "QGwonhan",
+   "term": "<<□권한>>"
+  },
+  {
+   "ident": "QDanseohaedang",
+   "term": "<<□단서해당>>"
+  },
+  {
+   "ident": "QDanseoheoyong",
+   "term": "<<□단서허용>>"
+  },
+  {
+   "ident": "QDambo",
+   "term": "<<□담보>>"
+  },
+  {
+   "ident": "QMulpum",
+   "term": "<<□물품>>"
+  },
+  {
+   "ident": "QBangbeopmimaegak",
+   "term": "<<□방법미매각>>"
+  },
+  {
+   "ident": "QBangbeopeurogyeoljeongbulneung",
+   "term": "<<□방법으로결정불능>>"
+  },
+  {
+   "ident": "QBugwa",
+   "term": "<<□부과>>"
+  },
+  {
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QSeyul",
+   "term": "<<□세율>>"
+  },
+  {
+   "ident": "QSeyulgun",
+   "term": "<<□세율군>>"
+  },
+  {
+   "ident": "QSihaengpilyo",
+   "term": "<<□시행필요>>"
+  },
+  {
+   "ident": "QEopmu",
+   "term": "<<□업무>>"
+  },
+  {
+   "ident": "QEdobulguhago",
+   "term": "<<□에도불구하고>>"
+  },
+  {
+   "ident": "QUpyeonmul",
+   "term": "<<□우편물>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QWiban11",
+   "term": "<<□위반/1.1>>"
+  },
+  {
+   "ident": "QJaryooe",
+   "term": "<<□자료외>>"
+  },
+  {
+   "ident": "QJangchigigangyeonggwamaegak",
+   "term": "<<□장치기간경과매각>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJeolchawanryo",
+   "term": "<<□절차완료>>"
+  },
+  {
+   "ident": "QJosa",
+   "term": "<<□조사>>"
+  },
+  {
+   "ident": "QJunyong",
+   "term": "<<□준용>>"
+  },
+  {
+   "ident": "QJunyongdaesang",
+   "term": "<<□준용대상>>"
+  },
+  {
+   "ident": "QJingsu",
+   "term": "<<□징수>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHyetaek",
+   "term": "<<□혜택>>"
+  },
+  {
+   "ident": "QHwakindaesang",
+   "term": "<<□확인대상>>"
+  },
+  {
+   "ident": "QHwangeup",
+   "term": "<<□환급>>"
   },
   {
    "ident": "Gagyeok",
@@ -349,8 +437,8 @@
    "term": "<<감치필요>>"
   },
   {
-   "ident": "Gangdeungjeongjik2nyeonnae",
-   "term": "<<강등정직2년내>>"
+   "ident": "GangdeungjeongjikQ",
+   "term": "<<강등정직□>>"
   },
   {
    "ident": "Gangjejeongji",
@@ -749,10 +837,6 @@
    "term": "<<경과>>"
   },
   {
-   "ident": "Gyeonggwa6gaewol",
-   "term": "<<경과6개월>>"
-  },
-  {
    "ident": "Gyeongmae",
    "term": "<<경매>>"
   },
@@ -949,8 +1033,8 @@
    "term": "<<공고/1>>"
   },
   {
-   "ident": "Gonggogyeonggwa1nyeon",
-   "term": "<<공고경과1년>>"
+   "ident": "GonggogyeonggwaQ",
+   "term": "<<공고경과□>>"
   },
   {
    "ident": "Gonggodaeche",
@@ -2281,10 +2365,6 @@
    "term": "<<기간/2>>"
   },
   {
-   "ident": "Gigan30ilinae",
-   "term": "<<기간30일이내>>"
-  },
-  {
    "ident": "Gigangyeonggwa",
    "term": "<<기간경과>>"
   },
@@ -3369,12 +3449,12 @@
    "term": "<<등록취소등조치/3>>"
   },
   {
-   "ident": "Deungrokchwisoihu2nyeonnae",
-   "term": "<<등록취소이후2년내>>"
+   "ident": "DeungrokchwisoihuQ",
+   "term": "<<등록취소이후□>>"
   },
   {
-   "ident": "Deungrokchwisohu2nyeongyeonggwa",
-   "term": "<<등록취소후2년경과>>"
+   "ident": "DeungrokchwisohuQGyeonggwa",
+   "term": "<<등록취소후□경과>>"
   },
   {
    "ident": "Ttareuda",
@@ -3489,8 +3569,8 @@
    "term": "<<매각비용>>"
   },
   {
-   "ident": "Maegaksijak10iljeon",
-   "term": "<<매각시작10일전>>"
+   "ident": "MaegaksijakQJeon",
+   "term": "<<매각시작□전>>"
   },
   {
    "ident": "Maegakyego",
@@ -4421,8 +4501,8 @@
    "term": "<<법인임원결격>>"
   },
   {
-   "ident": "Beopinimwonbyeongyeong3gaewolinae",
-   "term": "<<법인임원변경3개월이내>>"
+   "ident": "BeopinimwonbyeongyeongQ",
+   "term": "<<법인임원변경□>>"
   },
   {
    "ident": "Byeongyeong",
@@ -6549,6 +6629,10 @@
    "term": "<<수리일>>"
   },
   {
+   "ident": "SuriilbuteoQ",
+   "term": "<<수리일부터□>>"
+  },
+  {
    "ident": "Surichwiso",
    "term": "<<수리취소>>"
   },
@@ -7183,6 +7267,10 @@
   {
    "ident": "Singogijunhaedang",
    "term": "<<신고기준해당>>"
+  },
+  {
+   "ident": "SingogihanQ",
+   "term": "<<신고기한□>>"
   },
   {
    "ident": "Singogihannae",
@@ -8193,8 +8281,8 @@
    "term": "<<외국물품도착>>"
   },
   {
-   "ident": "Oegukmulpumsiljeokeopeum1nyeon",
-   "term": "<<외국물품실적없음1년>>"
+   "ident": "OegukmulpumsiljeokeopeumQ",
+   "term": "<<외국물품실적없음□>>"
   },
   {
    "ident": "Oegukmulpumeulsuip",
@@ -9233,6 +9321,10 @@
    "term": "<<일반경쟁입찰>>"
   },
   {
+   "ident": "IlbanjikgwansehaengjeongQ",
+   "term": "<<일반직관세행정□>>"
+  },
+  {
    "ident": "Ilbanteukhyegwanse",
    "term": "<<일반특혜관세>>"
   },
@@ -9301,8 +9393,8 @@
    "term": "<<임원변경>>"
   },
   {
-   "ident": "Imwonbyeongyeong3gaewolinae",
-   "term": "<<임원변경3개월이내>>"
+   "ident": "ImwonbyeongyeongQ",
+   "term": "<<임원변경□>>"
   },
   {
    "ident": "Imui",
@@ -9673,8 +9765,8 @@
    "term": "<<장치기간>>"
   },
   {
-   "ident": "Jangchigigan1nyeoninae",
-   "term": "<<장치기간1년이내>>"
+   "ident": "JangchigiganQ",
+   "term": "<<장치기간□>>"
   },
   {
    "ident": "Jangchigigangyeonggwa",
@@ -10513,284 +10605,12 @@
    "term": "<<정황알다>>"
   },
   {
-   "ident": "Je101joje1hangje2ho",
-   "term": "<<제101조제1항제2호>>"
-  },
-  {
-   "ident": "Je102joje2hangjingsu",
-   "term": "<<제102조제2항징수>>"
-  },
-  {
-   "ident": "Je102joje2hangjingsu1",
-   "term": "<<제102조제2항징수/1>>"
-  },
-  {
-   "ident": "Je103joje1hangje103joje2hangjeokyong",
-   "term": "<<제103조제1항제103조제2항적용>>"
-  },
-  {
-   "ident": "Je109joje2hangjingsu",
-   "term": "<<제109조제2항징수>>"
-  },
-  {
-   "ident": "Je110jo2hanghaedang",
-   "term": "<<제110조2항해당>>"
-  },
-  {
-   "ident": "Je110joui3sayu",
-   "term": "<<제110조의3사유>>"
-  },
-  {
-   "ident": "Je116jodanseoheoyong",
-   "term": "<<제116조단서허용>>"
-  },
-  {
-   "ident": "Je134joje2hangjeokyong",
-   "term": "<<제134조제2항적용>>"
-  },
-  {
-   "ident": "Je135jojeolchawanryo",
-   "term": "<<제135조절차완료>>"
-  },
-  {
-   "ident": "Je135joje1hangjeokyong",
-   "term": "<<제135조제1항적용>>"
-  },
-  {
-   "ident": "Je136jojeokyong",
-   "term": "<<제136조적용>>"
-  },
-  {
-   "ident": "Je138joje2hangje4hangjeokyong",
-   "term": "<<제138조제2항제4항적용>>"
-  },
-  {
-   "ident": "Je139jojeokyong",
-   "term": "<<제139조적용>>"
-  },
-  {
-   "ident": "Je142jojeokyong",
-   "term": "<<제142조적용>>"
-  },
-  {
-   "ident": "Je143joje2hangjeokyong",
-   "term": "<<제143조제2항적용>>"
-  },
-  {
-   "ident": "Je143jojunyong",
-   "term": "<<제143조준용>>"
-  },
-  {
-   "ident": "Je144jojeokyong",
-   "term": "<<제144조적용>>"
-  },
-  {
-   "ident": "Je165jo5hang3howiban",
-   "term": "<<제165조5항3호위반>>"
-  },
-  {
-   "ident": "Je16johaedang",
-   "term": "<<제16조해당>>"
-  },
-  {
-   "ident": "Je175jogyeolgyeoksayu",
-   "term": "<<제175조결격사유>>"
-  },
-  {
-   "ident": "Je175johaedang",
-   "term": "<<제175조해당>>"
-  },
-  {
-   "ident": "Je187jojunyong",
-   "term": "<<제187조준용>>"
-  },
-  {
-   "ident": "Je1hanggongin",
-   "term": "<<제1항공인>>"
-  },
-  {
-   "ident": "Je1hangbangbeopeurogyeoljeongbulneung",
-   "term": "<<제1항방법으로결정불능>>"
-  },
-  {
-   "ident": "Je1hangedobulguhago",
-   "term": "<<제1항에도불구하고>>"
-  },
-  {
-   "ident": "Je1hangjeokyong",
-   "term": "<<제1항적용>>"
-  },
-  {
-   "ident": "Je1hangje4hodambo",
-   "term": "<<제1항제4호담보>>"
-  },
-  {
-   "ident": "Je1hangjosa",
-   "term": "<<제1항조사>>"
-  },
-  {
-   "ident": "Je1hanghyetaek",
-   "term": "<<제1항혜택>>"
-  },
-  {
-   "ident": "Je1hanghwakindaesang",
-   "term": "<<제1항확인대상>>"
-  },
-  {
-   "ident": "Je1hohaedang",
-   "term": "<<제1호해당>>"
-  },
-  {
-   "ident": "Je208jo1hang6homulpum",
-   "term": "<<제208조1항6호물품>>"
-  },
-  {
-   "ident": "Je208jodanseohaedang",
-   "term": "<<제208조단서해당>>"
-  },
-  {
-   "ident": "Je208jojangchigigangyeonggwamaegak",
-   "term": "<<제208조장치기간경과매각>>"
-  },
-  {
-   "ident": "Je210jobangbeopmimaegak",
-   "term": "<<제210조방법미매각>>"
-  },
-  {
-   "ident": "Je222joeopmu",
-   "term": "<<제222조업무>>"
-  },
-  {
-   "ident": "Je222joje1hangje1hoje2hosahang",
-   "term": "<<제222조제1항제1호제2호사항>>"
-  },
-  {
-   "ident": "Je235joje3hangmulpum",
-   "term": "<<제235조제3항물품>>"
-  },
-  {
-   "ident": "Je240joui2",
-   "term": "<<제240조의2>>"
-  },
-  {
-   "ident": "Je256joupyeonmul",
-   "term": "<<제256조우편물>>"
-  },
-  {
-   "ident": "Je257jogwonhan",
-   "term": "<<제257조권한>>"
-  },
-  {
-   "ident": "Je258jogyeoljeong",
-   "term": "<<제258조결정>>"
-  },
-  {
-   "ident": "Je264joui3jaryooe",
-   "term": "<<제264조의3자료외>>"
-  },
-  {
-   "ident": "Je264joui6junyong",
-   "term": "<<제264조의6준용>>"
-  },
-  {
-   "ident": "Je264joui8wiban",
-   "term": "<<제264조의8위반>>"
-  },
-  {
-   "ident": "Je2hangseyulgun",
-   "term": "<<제2항세율군>>"
-  },
-  {
-   "ident": "Je34jogyeoljeong",
-   "term": "<<제34조결정>>"
-  },
-  {
    "ident": "Je3gukgyeongyuchulbal",
    "term": "<<제3국경유출발>>"
   },
   {
-   "ident": "Je3hangseyul",
-   "term": "<<제3항세율>>"
-  },
-  {
-   "ident": "Je46jo",
-   "term": "<<제46조>>"
-  },
-  {
-   "ident": "Je46joje47jojunyong",
-   "term": "<<제46조제47조준용>>"
-  },
-  {
-   "ident": "Je46johwangeup",
-   "term": "<<제46조환급>>"
-  },
-  {
-   "ident": "Je48jo",
-   "term": "<<제48조>>"
-  },
-  {
-   "ident": "Je49jo3hoseyul",
-   "term": "<<제49조3호세율>>"
-  },
-  {
-   "ident": "Je4hangjunyongdaesang",
-   "term": "<<제4항준용대상>>"
-  },
-  {
-   "ident": "Je53jo",
-   "term": "<<제53조>>"
-  },
-  {
-   "ident": "Je54jo",
-   "term": "<<제54조>>"
-  },
-  {
    "ident": "Je5jangje2jeol",
    "term": "<<제5장제2절>>"
-  },
-  {
-   "ident": "Je5hanggeomsamachim",
-   "term": "<<제5항검사마침>>"
-  },
-  {
-   "ident": "Je69jobugwa",
-   "term": "<<제69조부과>>"
-  },
-  {
-   "ident": "Je83joje3hangjingsu",
-   "term": "<<제83조제3항징수>>"
-  },
-  {
-   "ident": "Je88joje3hangjingsu",
-   "term": "<<제88조제3항징수>>"
-  },
-  {
-   "ident": "Je90joje93joje95joje98jogammyeon",
-   "term": "<<제90조제93조제95조제98조감면>>"
-  },
-  {
-   "ident": "Je90joje93joje95joje98jogammyeon1",
-   "term": "<<제90조제93조제95조제98조감면/1>>"
-  },
-  {
-   "ident": "Je97joje3hangjingsu",
-   "term": "<<제97조제3항징수>>"
-  },
-  {
-   "ident": "Je98joje2hangje102joje1hangjeokyong",
-   "term": "<<제98조제2항제102조제1항적용>>"
-  },
-  {
-   "ident": "Je98joje2hangjingsu",
-   "term": "<<제98조제2항징수>>"
-  },
-  {
-   "ident": "Je98joje2hangjingsu1",
-   "term": "<<제98조제2항징수/1>>"
-  },
-  {
-   "ident": "Je99joje3ho",
-   "term": "<<제99조제3호>>"
   },
   {
    "ident": "Jegong",
@@ -11693,8 +11513,8 @@
    "term": "<<지정취소사유/1>>"
   },
   {
-   "ident": "Jijeongchwisohu2nyeonmigyeonggwa",
-   "term": "<<지정취소후2년미경과>>"
+   "ident": "JijeongchwisohuQMigyeonggwa",
+   "term": "<<지정취소후□미경과>>"
   },
   {
    "ident": "Jihwi",
@@ -11883,10 +11703,6 @@
   {
    "ident": "Jingyeokbyeonggwabeolgeum",
    "term": "<<징역병과벌금>>"
-  },
-  {
-   "ident": "Jingyeoksilhyeongjiphaengjongryohu2nyeonnae",
-   "term": "<<징역실형집행종료후2년내>>"
   },
   {
    "ident": "Jingyeokhyeongsilhyeongjiphaengjongryo",
@@ -12237,8 +12053,8 @@
    "term": "<<최고세율/1>>"
   },
   {
-   "ident": "Choegeun3nyeonmucheobeol",
-   "term": "<<최근3년무처벌>>"
+   "ident": "ChoegeunQMucheobeol",
+   "term": "<<최근□무처벌>>"
   },
   {
    "ident": "Choeseonjeongbo",
@@ -12917,6 +12733,10 @@
    "term": "<<통지기한>>"
   },
   {
+   "ident": "TongjigihanQ",
+   "term": "<<통지기한□>>"
+  },
+  {
    "ident": "Tongjigihannaemitongji",
    "term": "<<통지기한내미통지>>"
   },
@@ -12953,8 +12773,8 @@
    "term": "<<통지불요>>"
   },
   {
-   "ident": "Tongjiilhu30ilinae",
-   "term": "<<통지일후30일이내>>"
+   "ident": "TongjiilhuQ",
+   "term": "<<통지일후□>>"
   },
   {
    "ident": "Tonghapjosa",
@@ -13985,8 +13805,8 @@
    "term": "<<확정사유>>"
   },
   {
-   "ident": "Hwakjeonghu1nyeon",
-   "term": "<<확정후1년>>"
+   "ident": "HwakjeonghuQ",
+   "term": "<<확정후□>>"
   },
   {
    "ident": "Hwangadaegeum",

@@ -39,11 +39,13 @@ opaque «인감증명서발급/1» : World → Entity → Prop
 opaque «자료요청받음» : World → Entity → Entity → Prop
 opaque «재신고» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
-opaque «제1항사무» : World → Entity → Prop
 opaque «증명청요청/1» : World → Entity → Prop
 opaque «출장소장» : World → Entity → Prop
 opaque «특별자치시장» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
+
+opaque «□1종» : Quantity.Value → World → Entity → Prop
+opaque «□사무» : Quantity.Value → World → Entity → Prop
 
 opaque «출원자» : World → Entity → Prop
 
@@ -132,8 +134,6 @@ def «운영관리사항».delegated : Delegated Unit :=
   { src := "L001027.A4.P5", instrument := "대통령령", what := "전산정보처리조직의 운영 및 관리에 필요한 사항" }
 
 opaque «인감» : World → Entity → Prop
-
-opaque «1인1종» : World → Entity → Prop
 
 opaque «성명일치» : World → Entity → Entity → Prop
 
@@ -454,7 +454,7 @@ def A4.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 증명청 (x 는 증명청)
     subject := fun w (x, a, i) => («증명청» w x)
     --| 조건: 인감대장 (x 는 인감대장)
-    cond := fun w (x, a, i) => ((«인감대장» w i) ∧ («사무» w a) ∧ («제1항사무» w a))
+    cond := fun w (x, a, i) => ((«인감대장» w i) ∧ («사무» w a) ∧ («□사무» (.ref "L001027.A4.P1") w a))
     --| 행위: 전산사무 (사건 e 는 전산정보처리조직에 의한 제1항 사무의 수행)
     act := fun w (x, a, i) => (∃ e : Entity, ((«수행» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ («전산사무» w e x))) }
 
@@ -468,7 +468,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: 인감 (x 는 신고되는 인감), 인감신고 (x 가 인감을 신고하는 사건)
     cond := fun w (x, i) => (∃ e : Entity, ((«인감» w i) ∧ («인감신고» w e x) ∧ Sym.«대상» w e i))
     --| 행위: 1인1종 (x 인감은 1인 1종으로 한정되는 인감)
-    act := fun w (x, i) => («1인1종» w i) }
+    act := fun w (x, i) => («□1종» (.count 1 "인") w i) }
 
 --| 인감증명법 · L001027.A5 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity × Entity × Entity) :=

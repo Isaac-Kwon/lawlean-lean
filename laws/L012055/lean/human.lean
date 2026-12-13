@@ -26,12 +26,12 @@ opaque «이사회/1» : World → Entity → Prop
 opaque «이사회두기/3» : World → Entity → Entity → Entity → Prop
 opaque «자료제공요청/1» : World → Entity → Prop
 opaque «작성» : World → Entity → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제4항» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «제출/2» : World → Entity → Entity → Prop
 opaque «회계감사받음» : World → Entity → Prop
 opaque «회의소집» : World → Entity → Prop
+
+opaque «재적이사□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «항공안전기술원설립» : World → Entity → Prop
 
@@ -156,8 +156,6 @@ opaque «원장» : World → Entity → Prop
 opaque «의장» : World → Entity → Entity → Prop
 
 opaque «소집요구» : World → Entity → Entity → Prop
-
-opaque «재적이사3분의1» : World → Entity → Entity → Prop
 
 opaque «출석» : World → Entity → Entity → Prop
 
@@ -620,7 +618,7 @@ def A10.N4 : NormB (Entity) :=
     --| 주체: 이사회 (x 는 회사 y 의 이사회)
     subject := fun w b => («이사회/1» w b)
     --| 조건: 의장 (x 는 이사회 y 의 의장), 소집요구 (x 가 이사회 y 의 회의 소집을 요구한다 (의장 또는 재적이사 3분의 1 이상)), 재적이사3분의1 (x 는 이사회 y 의 재적이사 3분의 1 이상)
-    cond := fun w b => (∃ z : Entity, ((«의장» w z b) ∨ (∃ x : Entity, ((«소집요구» w x b) ∧ («재적이사3분의1» w x b)))))
+    cond := fun w b => (∃ z : Entity, ((«의장» w z b) ∨ (∃ x : Entity, ((«소집요구» w x b) ∧ («재적이사□» (.ratio (mkRat 1 3)) w x b)))))
     --| 행위: -
     act := fun w b => («회의소집» w b) }
 
@@ -646,7 +644,7 @@ def A10.N6 : NormB (Entity) :=
     --| 행위: 정관정함
     act := fun w u => («정관정함» w u)
     --| 면제: -
-    exempt := fun w u => (∃ n : Entity, ((n ≠ n) ∧ («제1항» w n) ∧ («제4항» w n))) }
+    exempt := fun w u => (∃ n : Entity, ((n ≠ n) ∧ (Quantity.denotes w n (.ref "L012055.A10.P1")) ∧ (Quantity.denotes w n (.ref "L012055.A10.P4")))) }
 
 --| 항공안전기술원법 · L012055.A11.P1 · 규범 N1 (declaration)
 --| 원문은 원장 임명 주체 규정으로, 주체 원장과 임명자 국토교통부장관 관계를 확정함
@@ -884,7 +882,8 @@ def A22.N1 : SanctionB :=
     --| 부과 요건: 비밀누설 (사건 e 는 비밀 i 를 누설하는 행위), 비밀다른용도사용 (x 가 비밀 i 를 다른 용도로 사용하는 행위)
     trigger := fun w x => (∃ i k : Entity, ((Sym.NormB.violatedBy A19.N1 w (x, i, k)) ∧ ((«비밀누설» w k x) ∨ («비밀다른용도사용» w k x))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 항공안전기술원법 · L012055 · 과태료 (필수, 국토교통부장관)
 def A23.P1 : SanctionB :=

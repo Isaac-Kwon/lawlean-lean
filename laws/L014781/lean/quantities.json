@@ -1,0 +1,27 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "5퍼센트만점",
+   "owner": "A8.N2",
+   "src": "L014781.A8.P2",
+   "status": "typed",
+   "stem": "□만점",
+   "values": [
+    {
+     "den": 100,
+     "num": 5,
+     "t": "ratio"
+    }
+   ]
+  }
+ ]
+}

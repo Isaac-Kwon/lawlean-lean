@@ -1,10 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T100bunui70",
-   "term": "<<100분의70>>"
-  },
-  {
    "ident": "T1indangjusiksoyuhando",
    "term": "<<1인당주식소유한도>>"
   },
@@ -19,6 +15,30 @@
   {
    "ident": "DelegatedWitakbangbeop",
    "term": "<<delegated_위탁방법>>"
+  },
+  {
+   "ident": "QGakho",
+   "term": "<<□각호>>"
+  },
+  {
+   "ident": "QEopmu",
+   "term": "<<□업무>>"
+  },
+  {
+   "ident": "QEopmuwitakganeung",
+   "term": "<<□업무위탁가능>>"
+  },
+  {
+   "ident": "QIsagamsa",
+   "term": "<<□이사감사>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gaaek",
@@ -133,6 +153,10 @@
    "term": "<<개최>>"
   },
   {
+   "ident": "GaechoeQJeon",
+   "term": "<<개최□전>>"
+  },
+  {
    "ident": "Georae",
    "term": "<<거래>>"
   },
@@ -225,8 +249,8 @@
    "term": "<<결의사항>>"
   },
   {
-   "ident": "Gyeoluiilbuteo20ilnae",
-   "term": "<<결의일부터20일내>>"
+   "ident": "GyeoluiilbuteoQ",
+   "term": "<<결의일부터□>>"
   },
   {
    "ident": "Gyeoljeong",
@@ -501,12 +525,12 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan1nyeonisang1nyeon6gaewoliha",
-   "term": "<<기간1년이상1년6개월이하>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
-   "ident": "Gigan6gaewolinae",
-   "term": "<<기간6개월이내>>"
+   "ident": "GiganQQ",
+   "term": "<<기간□□>>"
   },
   {
    "ident": "Gigannae",
@@ -545,8 +569,8 @@
    "term": "<<기타부동산관련증권>>"
   },
   {
-   "ident": "Gihan3iljeon",
-   "term": "<<기한3일전>>"
+   "ident": "GihanQJeon",
+   "term": "<<기한□전>>"
   },
   {
    "ident": "Gihoehwakdae",
@@ -1117,10 +1141,6 @@
    "term": "<<부동산관련집합투자증권>>"
   },
   {
-   "ident": "Budongsandeunggiteukbyeoljochibeopje2jo",
-   "term": "<<부동산등기특별조치법제2조>>"
-  },
-  {
    "ident": "Budongsandeungjasan",
    "term": "<<부동산등자산>>"
   },
@@ -1237,8 +1257,8 @@
    "term": "<<사업수행>>"
   },
   {
-   "ident": "Saeopyeondomal10iljeon1",
-   "term": "<<사업연도말10일전/1>>"
+   "ident": "SaeopyeondomalQJeon",
+   "term": "<<사업연도말□전>>"
   },
   {
    "ident": "Saeoptujabogoseo",
@@ -1393,12 +1413,8 @@
    "term": "<<설립등기일>>"
   },
   {
-   "ident": "Seolripdeunggihu10ilinae",
-   "term": "<<설립등기후10일이내>>"
-  },
-  {
-   "ident": "Seolripdeunggihu6gaewolinae",
-   "term": "<<설립등기후6개월이내>>"
+   "ident": "SeolripdeunggihuQ",
+   "term": "<<설립등기후□>>"
   },
   {
    "ident": "Seolripbogoseo",
@@ -2613,112 +2629,8 @@
    "term": "<<정하다>>"
   },
   {
-   "ident": "Je11joui2",
-   "term": "<<제11조의2>>"
-  },
-  {
-   "ident": "Je13joje1hangjeokyong",
-   "term": "<<제13조제1항적용>>"
-  },
-  {
-   "ident": "Je14joui3",
-   "term": "<<제14조의3>>"
-  },
-  {
-   "ident": "Je14joui7",
-   "term": "<<제14조의7>>"
-  },
-  {
-   "ident": "Je14joui8",
-   "term": "<<제14조의8>>"
-  },
-  {
-   "ident": "Je14joisagamsa",
-   "term": "<<제14조이사감사>>"
-  },
-  {
-   "ident": "Je14jojeokyong",
-   "term": "<<제14조적용>>"
-  },
-  {
-   "ident": "Je14joje2hang",
-   "term": "<<제14조제2항>>"
-  },
-  {
-   "ident": "Je15jo",
-   "term": "<<제15조>>"
-  },
-  {
-   "ident": "Je15joje2hang",
-   "term": "<<제15조제2항>>"
-  },
-  {
    "ident": "Je12hosayu",
    "term": "<<제1·2호사유>>"
-  },
-  {
-   "ident": "Je1hanggakho",
-   "term": "<<제1항각호>>"
-  },
-  {
-   "ident": "Je1hohaedang",
-   "term": "<<제1호해당>>"
-  },
-  {
-   "ident": "Je20jo",
-   "term": "<<제20조>>"
-  },
-  {
-   "ident": "Je21joeopmuwitakganeung",
-   "term": "<<제21조업무위탁가능>>"
-  },
-  {
-   "ident": "Je21joeopmuwitakganeung1",
-   "term": "<<제21조업무위탁가능/1>>"
-  },
-  {
-   "ident": "Je22joui2",
-   "term": "<<제22조의2>>"
-  },
-  {
-   "ident": "Je24joje1hang",
-   "term": "<<제24조제1항>>"
-  },
-  {
-   "ident": "Je24joje2hang",
-   "term": "<<제24조제2항>>"
-  },
-  {
-   "ident": "Je25joje1hang",
-   "term": "<<제25조제1항>>"
-  },
-  {
-   "ident": "Je28joje3hang",
-   "term": "<<제28조제3항>>"
-  },
-  {
-   "ident": "Je2hangje2ho",
-   "term": "<<제2항제2호>>"
-  },
-  {
-   "ident": "Je2hohaedang",
-   "term": "<<제2호해당>>"
-  },
-  {
-   "ident": "Je44joui3",
-   "term": "<<제44조의3>>"
-  },
-  {
-   "ident": "Je49joje4hang",
-   "term": "<<제49조제4항>>"
-  },
-  {
-   "ident": "Je4joeopmu",
-   "term": "<<제4조업무>>"
-  },
-  {
-   "ident": "Je8joui2je4hang",
-   "term": "<<제8조의2제4항>>"
   },
   {
    "ident": "Jegong",
@@ -2741,8 +2653,8 @@
    "term": "<<제출>>"
   },
   {
-   "ident": "Jechul3gaewolhu",
-   "term": "<<제출3개월후>>"
+   "ident": "JechulQHu",
+   "term": "<<제출□후>>"
   },
   {
    "ident": "Jechulgongsiuimu",
@@ -3141,8 +3053,8 @@
    "term": "<<처분/3>>"
   },
   {
-   "ident": "Cheobungigan6gaewolinae",
-   "term": "<<처분기간6개월이내>>"
+   "ident": "CheobungiganQ",
+   "term": "<<처분기간□>>"
   },
   {
    "ident": "Cheobundaesang",
@@ -3277,8 +3189,8 @@
    "term": "<<최대주주취득>>"
   },
   {
-   "ident": "Choeso1gaewol",
-   "term": "<<최소1개월>>"
+   "ident": "ChoesoQ",
+   "term": "<<최소□>>"
   },
   {
    "ident": "Choejeojabongeumisang",
@@ -3427,6 +3339,10 @@
   {
    "ident": "Tongjihada",
    "term": "<<통지하다>>"
+  },
+  {
+   "ident": "TujaQJeon",
+   "term": "<<투자□전>>"
   },
   {
    "ident": "Tujadaesang",
@@ -3605,8 +3521,8 @@
    "term": "<<한도>>"
   },
   {
-   "ident": "Hando30peosenteu",
-   "term": "<<한도30퍼센트>>"
+   "ident": "HandoQ",
+   "term": "<<한도□>>"
   },
   {
    "ident": "Hapbyeong",
@@ -3727,10 +3643,6 @@
   {
    "ident": "Hwakinpilyo",
    "term": "<<확인필요>>"
-  },
-  {
-   "ident": "Hwakjeonghu5nyeongyeonggwa",
-   "term": "<<확정후5년경과>>"
   },
   {
    "ident": "Hoegyegijunjejeong",

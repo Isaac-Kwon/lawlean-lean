@@ -1,0 +1,153 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "index": 8,
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A28",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L000207.A28",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A10.N5",
+   "src": "L000207.A10.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기3년",
+   "owner": "A11.N12",
+   "src": "L000207.A11.P3",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A15.N1",
+   "src": "L000207.A15.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A15.N1",
+   "src": "L000207.A15.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수1",
+   "owner": "A15.N1",
+   "src": "L000207.A15.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수1",
+   "owner": "A15.N1",
+   "src": "L000207.A15.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수3",
+   "owner": "A16.N1",
+   "src": "L000207.A16",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수2",
+   "owner": "A16.N2",
+   "src": "L000207.A16",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수1",
+   "owner": "A16.N2",
+   "src": "L000207.A16",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에도불구하고",
+   "owner": "A21.N3",
+   "src": "L000207.A21.P2",
+   "status": "typed",
+   "stem": "□에도불구하고",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000207.A21.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "회계연도경과후3개월이내",
+   "owner": "A21.N5",
+   "src": "L000207.A21.P3",
+   "status": "typed",
+   "stem": "회계연도경과후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

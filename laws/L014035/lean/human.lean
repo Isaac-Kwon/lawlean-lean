@@ -44,6 +44,8 @@ opaque «허가/2» : World → Entity → Entity → Prop
 opaque «허가기준충족» : World → Entity → Prop
 opaque «허가취소/1» : World → Entity → Prop
 
+opaque «□기본계획» : Quantity.Value → World → Entity → Prop
+
 opaque «형» : World → Entity → Prop
 
 opaque «가덕도신공항» : World → Entity → Prop
@@ -63,8 +65,6 @@ opaque «건설대상» : World → Entity → Prop
 opaque «건설사업» : World → Entity → Entity → Prop
 
 opaque «지역» : World → Entity → Prop
-
-opaque «제8조기본계획» : World → Entity → Prop
 
 opaque «매립» : World → Entity → Entity → Prop
 
@@ -502,7 +502,7 @@ opaque «벌금형과» : World → Entity → Prop
 
 --| 가덕도신공항 건설을 위한 특별법 · L014035.A2.I3 · 정의 «신공항건설예정지역»
 def «신공항건설예정지역» : World → Entity → Prop :=
-  fun w x => ((«지역» w x) ∧ (∃ e : Entity, ((«고시/1» w e) ∧ (∃ auto1 : Entity, ((«국토교통부장관» w auto1) ∧ Sym.«행위자» w e auto1)) ∧ Sym.«대상» w e x ∧ (∃ auto2 : Entity, ((«제8조기본계획» w auto2) ∧ («근거» w e auto2))))))
+  fun w x => ((«지역» w x) ∧ (∃ e : Entity, ((«고시/1» w e) ∧ (∃ auto1 : Entity, ((«국토교통부장관» w auto1) ∧ Sym.«행위자» w e auto1)) ∧ Sym.«대상» w e x ∧ (∃ auto2 : Entity, ((«□기본계획» (.ref "L014035.A8") w auto2) ∧ («근거» w e auto2))))))
 
 --| 가덕도신공항 건설을 위한 특별법 · L014035.A8 · 정의 «기본계획»
 def «기본계획» : World → Entity → Prop :=
@@ -566,7 +566,7 @@ def A2.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 신공항건설예정지역 (x 는 제8조에 따라 국토교통부장관이 가덕도신공항 건설 기본계획으로 고시한 지역), 지역 (x 는 지역), 고시 (e 는 사실 c 를 고시하는 행위), 국토교통부장관 (x 는 국토교통부장관), 제8조기본계획 (x 는 제8조의 가덕도신공항 건설 기본계획)
-    act := fun w x => (∀ x : Entity, ((«신공항건설예정지역» w x) ↔ ((«지역» w x) ∧ (∃ e : Entity, ((«고시/1» w e) ∧ (∃ auto4 : Entity, ((«국토교통부장관» w auto4) ∧ Sym.«행위자» w e auto4)) ∧ Sym.«대상» w e x ∧ (∃ auto5 : Entity, ((«제8조기본계획» w auto5) ∧ («근거» w e auto5)))))))) }
+    act := fun w x => (∀ x : Entity, ((«신공항건설예정지역» w x) ↔ ((«지역» w x) ∧ (∃ e : Entity, ((«고시/1» w e) ∧ (∃ auto4 : Entity, ((«국토교통부장관» w auto4) ∧ Sym.«행위자» w e auto4)) ∧ Sym.«대상» w e x ∧ (∃ auto5 : Entity, ((«□기본계획» (.ref "L014035.A8") w auto5) ∧ («근거» w e auto5)))))))) }
 
 --| 가덕도신공항 건설을 위한 특별법 · L014035.A3 · 규범 N1 (obligation)
 --| 각 호 특성 c 가 구현될 수 있는 방향 — 특성 목록은 I1~I3 에서 가져옴
@@ -1113,7 +1113,8 @@ def A27.I1 : SanctionB :=
     --| 부과 요건: 시설사용 (x 가 시설 i 를 사용하는 행위), 공항시설법위반 (x 가 공항시설법 제20조제7항 또는 제56조 금지를 위반함)
     trigger := fun w x => (∃ i : Entity, ((«시설사용» w x i) ∧ («공항시설법위반» w x i)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000)))] }
 
 --| 가덕도신공항 건설을 위한 특별법 · L014035.A27.I2 · 형벌 (필수, 법원)
 def A27.I2 : SanctionB :=
@@ -1123,7 +1124,8 @@ def A27.I2 : SanctionB :=
     --| 부과 요건: 공항시설법위반 (x 가 공항시설법 제20조제7항 또는 제56조 금지를 위반함)
     trigger := fun w x => (∃ i : Entity, («공항시설법위반» w x i))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000)))] }
 
 --| 가덕도신공항 건설을 위한 특별법 · L014035.A27.I3 · 형벌 (필수, 법원)
 def A27.I3 : SanctionB :=
@@ -1133,7 +1135,8 @@ def A27.I3 : SanctionB :=
     --| 부과 요건: 시설설치 (x 가 시설 i 를 설치하는 행위), 허가 (기관 g 가 사건 e 에서 x 에게 사업 y 에 대해 허가를 함)
     trigger := fun w x => (∃ i : Entity, ((«시설설치» w x i) ∧ ¬ («허가/2» w x i)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000)))] }
 
 --| 가덕도신공항 건설을 위한 특별법 · L014035.A27.I4 · 형벌 (필수, 법원)
 def A27.I4 : SanctionB :=
@@ -1143,7 +1146,8 @@ def A27.I4 : SanctionB :=
     --| 부과 요건: 시설사용 (x 가 시설 i 를 사용하는 행위), 허가취소시설 (i 는 제23조에 따라 허가가 취소된 시설)
     trigger := fun w x => (∃ i : Entity, ((«시설사용» w x i) ∧ («허가취소시설» w i)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000)))] }
 
 --| 가덕도신공항 건설을 위한 특별법 · L014035.A28 · 형벌 (필수, 법원)
 def A28.P1 : SanctionB :=
@@ -1153,7 +1157,8 @@ def A28.P1 : SanctionB :=
     --| 부과 요건: 출입검사거부방해 (x 가 제21조제1항에 따른 출입 또는 검사를 거부하거나 방해함), 보고거짓 (x 가 제21조제1항에 따른 보고를 거짓으로 함), 기피자 (x 가 제21조제1항에 따른 출입 또는 검사를 기피함)
     trigger := fun w x => ((«출입검사거부방해» w x) ∨ («보고거짓» w x) ∨ («기피자» w x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 가덕도신공항 건설을 위한 특별법 · L014035.A29 · 형벌 (필수, 법원)
 def A29 : SanctionB :=
@@ -1163,7 +1168,8 @@ def A29 : SanctionB :=
     --| 부과 요건: 준용명령불이행 (x 는 제5조제2항에서 준용되는 공항시설법 제56조제7항에 따른 명령에 따르지 아니한 자)
     trigger := fun w x => («준용명령불이행» w x)
     capOk := fun w x m => (True → m ≤ 200000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 200000)))] }
 
 --| 가덕도신공항 건설을 위한 특별법 · L014035 · 간주 «공항시설법 기본계획»
 def A8.P8 : Deeming :=

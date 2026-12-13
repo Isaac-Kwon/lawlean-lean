@@ -43,6 +43,8 @@ opaque Hakseup1 : World → Entity → Prop
 opaque Hyeopdong1 : World → Entity → Prop
 opaque Hyeopjo3 : World → Entity → Entity → Entity → Prop
 
+opaque QEttareum : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Uimu : World → Entity → Prop
 
 opaque Gyoyukgwonri : World → Entity → Prop
@@ -110,8 +112,6 @@ opaque Uimugyoyuk : World → Entity → Prop
 opaque Chodeunggyoyuk : World → Entity → Prop
 
 opaque Jungdeunggyoyuk : World → Entity → Prop
-
-opaque Je1hangettareum : World → Entity → Entity → Prop
 
 opaque Uimugyoyukbateulgwonri : World → Entity → Entity → Prop
 
@@ -625,7 +625,7 @@ def A8.N2 : NormB (Entity × Entity) :=
   { src := "L000901.A8.P2"
     kind := .right
     subject := fun w (x, i) => (Gukmin w x)
-    cond := fun w (x, i) => ((Uimugyoyuk w i) ∧ (Je1hangettareum w i i))
+    cond := fun w (x, i) => ((Uimugyoyuk w i) ∧ (QEttareum (.ref "L000901.A8.P1") w i i))
     act := fun w (x, i) => (Uimugyoyukbateulgwonri w x i) }
 
 def A9.N1 : NormB (Entity) :=

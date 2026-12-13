@@ -1,0 +1,168 @@
+{
+ "counts": {
+  "typed": 8,
+  "typed_denotes": 1,
+  "typed_generic": 3,
+  "typed_span": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "기한30일이내",
+   "owner": "A3_2.N1",
+   "src": "L012480.A3_2.P1",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3조신고",
+   "owner": "A3_2.N2",
+   "src": "L012480.A3_2.P2",
+   "status": "typed",
+   "stem": "□신고",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012480.A3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일이내",
+   "owner": "A6_2.N1",
+   "src": "L012480.A6_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "60일이내",
+   "owner": "A8.N1",
+   "src": "L012480.A8.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "6개월이내",
+   "owner": "A8.N2",
+   "src": "L012480.A8.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "6개월이내변경",
+   "owner": "A8.N3",
+   "src": "L012480.A8.P3",
+   "status": "typed",
+   "stem": "□변경",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "처분일부터1개월이내",
+   "owner": "A13.N1",
+   "src": "L012480.A13.P1",
+   "status": "typed",
+   "stem": "처분일부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "1개월이내",
+   "owner": "A16.N1",
+   "src": "L012480.A16.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

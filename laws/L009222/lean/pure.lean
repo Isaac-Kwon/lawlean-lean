@@ -30,6 +30,8 @@ opaque Chulyeon1 : World → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
 opaque Hoebu : World → Entity → Entity → Prop
 
+opaque HoegyeyeondojongryohuQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Seolrip : World → Entity → Prop
 
 opaque Gwonri : World → Entity → Prop
@@ -633,7 +635,7 @@ def A19.N1 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, i, k, a) => (Ginyeomsaeophoe w x)
     cond := fun w (x, i, k, a) => ((Seipsechulgyeolsanseo w i) ∧ (Gyeolsanseojakseong w x i) ∧ (Gonginhoegyesageomsa w k) ∧ (Gyeolsanseogeomsa w a i) ∧ Sym.Actor w a x ∧ Sym.Object w a k)
-    act := fun w (x, i, k, a) => (∃ e : Entity, ((Gyeolsanseojechul1 w e) ∧ Sym.Actor w e x ∧ (∃ auto8 : Entity, ((Haengjeonganjeonbujanggwan w auto8) ∧ Sym.Recipient w e auto8)) ∧ Sym.Content w e i ∧ (Sym.timely "해당 회계연도가 끝난 후 60일 이내에" "L009222.A19" w a e))) }
+    act := fun w (x, i, k, a) => (∃ e : Entity, ((Gyeolsanseojechul1 w e) ∧ Sym.Actor w e x ∧ (∃ auto8 : Entity, ((Haengjeonganjeonbujanggwan w auto8) ∧ Sym.Recipient w e auto8)) ∧ Sym.Content w e i ∧ (HoegyeyeondojongryohuQ (.bound .le (.period { days := 60 })) w a e))) }
 
 def A20.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L009222.A20.P1"

@@ -1,0 +1,169 @@
+{
+ "counts": {
+  "ref_unresolved": 3,
+  "typed": 5,
+  "typed_generic": 4,
+  "typed_span": 1,
+  "unparsed": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "매회계연도개시후1개월이내",
+   "owner": "A5.N2",
+   "src": "L012024.A5",
+   "status": "typed",
+   "stem": "매회계연도개시후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3개월이내",
+   "owner": "A8.N14",
+   "src": "L012024.A8.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제10조제1항제2호또는3호죄",
+   "owner": "A10_2.N1",
+   "reason": "digits not understood: '3'",
+   "src": "L012024.A10_2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "회계연도개시후1개월이내",
+   "owner": "A11.N2",
+   "src": "L012024.A11.P1",
+   "status": "typed",
+   "stem": "회계연도개시후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "지분50이상",
+   "owner": "A26.N3",
+   "reason": "digits not understood: '50'",
+   "src": "L012024.A26.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "지분50미만요건",
+   "owner": "A26.N3",
+   "reason": "digits not understood: '50'",
+   "src": "L012024.A26.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "3년이내주기검사",
+   "owner": "A26.N3",
+   "src": "L012024.A26.P2",
+   "status": "typed",
+   "stem": "□주기검사",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1호해당",
+   "owner": "A29.N2",
+   "ref": {
+    "item": 1
+   },
+   "src": "L012024.A29.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1호해당",
+   "owner": "A29.N3",
+   "ref": {
+    "item": 1
+   },
+   "src": "L012024.A29.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1호해당",
+   "owner": "A29.N3",
+   "ref": {
+    "item": 1
+   },
+   "src": "L012024.A29.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "설립3년미경과",
+   "owner": "A30.N8",
+   "src": "L012024.A30.P4",
+   "status": "typed",
+   "stem": "설립□미경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  }
+ ]
+}

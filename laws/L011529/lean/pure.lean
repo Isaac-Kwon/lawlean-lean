@@ -43,6 +43,8 @@ opaque Teukgugyoyukgam1 : World → Entity → Prop
 opaque Pyeongga1 : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 
+opaque Chojungdeunggyoyukbeopje23jojeokyong : World → Entity → Prop
+
 opaque Hyeong : World → Entity → Prop
 
 opaque Jeonmuninryeok : World → Entity → Prop
@@ -268,8 +270,6 @@ opaque Jeongwon : World → Entity → Entity → Prop
 opaque Teukgugyoyukgam : World → Entity → Entity → Prop
 
 opaque Jijeong : World → Entity → Entity → Prop
-
-opaque Chojungdeunggyoyukbeopje23jojeokyong : World → Entity → Prop
 
 opaque Unyeong : World → Entity → Entity → Prop
 

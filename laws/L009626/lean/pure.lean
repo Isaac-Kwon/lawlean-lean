@@ -42,7 +42,6 @@ opaque Ireoningsaneopgeoraejilseohwakripmokjeok : World → Entity → Prop
 opaque Ireoningkontencheujejak : World → Entity → Prop
 opaque Jeokyonggwonjang1 : World → Entity → Prop
 opaque Jeomgeom1 : World → Entity → Prop
-opaque Je5hangwiban : World → Entity → Prop
 opaque Jegong : World → Entity → Prop
 opaque Jejeong1 : World → Entity → Prop
 opaque Junganghaengjeonggigwanuijang : World → Entity → Prop
@@ -62,6 +61,8 @@ opaque Haeso : World → Entity → Prop
 opaque Haengdonggyubeomchaetaek : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hwalseonghwa1 : World → Entity → Prop
+
+opaque QWiban : Quantity.Value → World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -1255,7 +1256,7 @@ def A25.N7 : NormB (Entity × Entity) :=
   { src := "L009626.A25.P6"
     kind := .permission
     subject := fun w (x, y) => (Saneoptongsangbujanggwan w x)
-    cond := fun w (x, y) => ((Wibanjeokbal w y) ∧ (Je5hangwiban w y))
+    cond := fun w (x, y) => ((Wibanjeokbal w y) ∧ (QWiban (.ref "L009626.A25.P5") w y))
     act := fun w (x, y) => (∃ e : Entity, ((Yocheong1 w e) ∧ Sym.Actor w e x ∧ (∃ auto13 : Entity, ((Gwangyegigwanjang w auto13) ∧ Sym.Recipient w e auto13)) ∧ (∃ auto14 : Entity, ((Pilyojochi w auto14) ∧ Sym.Content w e auto14)))) }
 
 def A26.N1 : NormB (Entity × Entity) :=

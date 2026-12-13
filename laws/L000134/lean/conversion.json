@@ -1,16 +1,20 @@
 {
  "entries": [
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
    "ident": "T5geupisangjaejik",
    "term": "<<5급이상재직>>"
   },
   {
    "ident": "T6geupisangjaejik",
    "term": "<<6급이상재직>>"
+  },
+  {
+   "ident": "QJikmu",
+   "term": "<<□직무>>"
+  },
+  {
+   "ident": "QJikmuyeolrammokjeok",
+   "term": "<<□직무열람목적>>"
   },
   {
    "ident": "Gaip",
@@ -91,10 +95,6 @@
   {
    "ident": "Gyeoljeong",
    "term": "<<결정>>"
-  },
-  {
-   "ident": "Gyeonggwa3gaewol",
-   "term": "<<경과3개월>>"
   },
   {
    "ident": "Gyeongbibojoganeung",
@@ -489,12 +489,12 @@
    "term": "<<등록취소/1>>"
   },
   {
-   "ident": "Deungrokchwisohu3nyeonmigyeonggwa",
-   "term": "<<등록취소후3년미경과>>"
+   "ident": "DeungrokchwisohuQMigyeonggwa",
+   "term": "<<등록취소후□미경과>>"
   },
   {
-   "ident": "Deungrokchwisohu3nyeonmigyeonggwa2",
-   "term": "<<등록취소후3년미경과2>>"
+   "ident": "DeungrokchwisohuQMigyeonggwa2",
+   "term": "<<등록취소후□미경과2>>"
   },
   {
    "ident": "Deungrokhada",
@@ -645,8 +645,8 @@
    "term": "<<보존/1>>"
   },
   {
-   "ident": "Bojongigan3nyeon",
-   "term": "<<보존기간3년>>"
+   "ident": "BojongiganQ",
+   "term": "<<보존기간□>>"
   },
   {
    "ident": "Bojeungboheom",
@@ -1277,8 +1277,8 @@
    "term": "<<정당>>"
   },
   {
-   "ident": "Jeongjigigan5nyeon",
-   "term": "<<정지기간5년>>"
+   "ident": "JeongjigiganQ",
+   "term": "<<정지기간□>>"
   },
   {
    "ident": "Je1chasiheom",
@@ -1287,14 +1287,6 @@
   {
    "ident": "Je1chasiheomhapgyeok",
    "term": "<<제1차시험합격>>"
-  },
-  {
-   "ident": "Je2jojikmu",
-   "term": "<<제2조직무>>"
-  },
-  {
-   "ident": "Je2jojikmuyeolrammokjeok",
-   "term": "<<제2조직무열람목적>>"
   },
   {
    "ident": "Je2chasiheom",

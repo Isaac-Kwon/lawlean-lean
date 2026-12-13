@@ -27,7 +27,6 @@ opaque Jamundaesang : World → Entity → Entity → Prop
 opaque Jeonmunga : World → Entity → Prop
 opaque Jeongbotongsinmangjejak : World → Entity → Prop
 opaque Jeongham : World → Entity → Entity → Prop
-opaque Je1hangwiban1 : World → Entity → Prop
 opaque Jegongyocheongdaesang1 : World → Entity → Prop
 opaque Jibangjachidanchejang : World → Entity → Prop
 opaque Jiwon1 : World → Entity → Prop
@@ -41,6 +40,8 @@ opaque Poham : World → Entity → Entity → Prop
 opaque Pyojungyeyakseojejeonggaejeong1 : World → Entity → Prop
 opaque Haprijeokiyueopeum : World → Entity → Prop
 opaque Hyeopui : World → Entity → Entity → Prop
+
+opaque QWiban : Quantity.Value → World → Entity → Prop
 
 opaque Hanaguhoekgonggan : World → Entity → Prop
 
@@ -259,8 +260,6 @@ opaque Gyeyak : World → Entity → Prop
 opaque Bulgongjeonggyeyakgangyo : World → Entity → Entity → Prop
 
 opaque Budangideukchwideuk : World → Entity → Entity → Prop
-
-opaque Je1hangwiban : World → Entity → Entity → Prop
 
 opaque Gwangyegigwanjochiyocheong : World → Entity → Entity → Prop
 
@@ -681,7 +680,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L011549.A9.P2"
     kind := .permission
     subject := fun w (x, e, y) => (Munhwacheyukgwangwangbujanggwan w x)
-    cond := fun w (x, e, y) => (∃ z : Entity, ((Manhwasaeopja w z) ∧ (Je1hangwiban1 w z) ∧ (Injeong w x z)))
+    cond := fun w (x, e, y) => (∃ z : Entity, ((Manhwasaeopja w z) ∧ (QWiban (.ref "L011549.A9.P1") w z) ∧ (Injeong w x z)))
     act := fun w (x, e, y) => (∃ e : Entity, ((Gwangyegigwanjochiyocheong1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e y)) }
 
 def A9.N3 : NormB (Entity × Entity) :=

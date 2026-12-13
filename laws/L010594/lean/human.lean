@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010594
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «개선필요» : World → Entity → Prop
 opaque «건축공공성실현/1» : World → Entity → Prop
 opaque «건축물·공간환경» : World → Entity → Prop
@@ -1465,7 +1464,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 건축정책보고 (x 는 건축에 관한 주요 정책 수립 및 시행 등에 관한 보고서)
     cond := fun w (x, r, c) => («건축정책보고» w r)
     --| 행위: 제출 (e 는 자료 c 를 제출하는 행위), 국회소관상임위원회 (x 는 국회 소관 상임위원회), 제출기한 (보고서 r 을 기간 g 마다 제출)
-    act := fun w (x, r, c) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ Sym.«상대방» w e c ∧ («국회소관상임위원회» w c) ∧ (∃ auto19 : Entity, ((«2년» w auto19) ∧ («제출기한» w e auto19))))) }
+    act := fun w (x, r, c) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ Sym.«상대방» w e c ∧ («국회소관상임위원회» w c) ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.period { years := 2 })) ∧ («제출기한» w e auto19))))) }
 
 --| 건축기본법 · L010594.A15.P2.I2 · 규범 N3 (obligation)
 def A15.N3 : NormB (Entity × Entity) :=

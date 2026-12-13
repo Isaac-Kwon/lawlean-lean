@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013113
 open Lawlean Lawlean.Sym
 
-opaque T5nyeon : World → Entity → Prop
 opaque Gyeongbibojo1 : World → Entity → Prop
 opaque Gwanryeonsichaekbanyeong1 : World → Entity → Prop
 opaque Noryeok : World → Entity → Prop
@@ -258,14 +257,14 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e, i) => (Munhwacheyukgwangwangbujanggwan w x)
     cond := fun w (x, e, i) => True
-    act := fun w (x, e, i) => (∃ e : Entity, ((Surip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ (Gibongyehoek w i) ∧ (∃ auto6 : Entity, ((T5nyeon w auto6) ∧ (Jugi w e auto6))))) }
+    act := fun w (x, e, i) => (∃ e : Entity, ((Surip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ (Gibongyehoek w i) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 5 })) ∧ (Jugi w e auto6))))) }
 
 def A5.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L013113.A5.P2.I1"
     kind := .obligation
     subject := fun w (x, e, i) => (Munhwacheyukgwangwangbujanggwan w x)
     cond := fun w (x, e, i) => (Gibongyehoek w i)
-    act := fun w (x, e, i) => (∃ e : Entity, ((Sihaeng1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ (∃ auto7 : Entity, ((T5nyeon w auto7) ∧ (Jugi w e auto7))))) }
+    act := fun w (x, e, i) => (∃ e : Entity, ((Sihaeng1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 5 })) ∧ (Jugi w e auto7))))) }
 
 def A5.N3 : NormB (Entity × Entity) :=
   { src := "L013113.A5.P2.I2"

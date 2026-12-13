@@ -55,6 +55,8 @@ opaque «통하여» : World → Entity → Entity → Prop
 opaque «포상금지급/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «효력조건부가/1» : World → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Entity → Prop
+
 opaque «목적달성» : World → Entity → Prop
 
 opaque «법령» : World → Entity → Prop
@@ -523,10 +525,6 @@ opaque «제공누설» : World → Entity → Entity → Prop
 opaque «이용하게함» : World → Entity → Entity → Entity → Prop
 
 opaque «자신이용» : World → Entity → Entity → Prop
-
-opaque «제18조2항위반» : World → Entity → Entity → Entity → Prop
-
-opaque «제18조3항위반» : World → Entity → Entity → Entity → Prop
 
 opaque «전자입찰참여목적» : World → Entity → Entity → Prop
 
@@ -1194,7 +1192,7 @@ def A28.I1 : SanctionB :=
     --| 주체: 처벌대상 (x 는 제28조 각 호의 행위로 처벌받는 자)
     subject := fun w x => («처벌대상» w x)
     --| 부과 요건: 제공누설 (사건 e 는 비밀 i 의 타인에게 제공 또는 누설), 제18조2항위반 (x 가 제18조제2항을 위반 (사건 e))
-    trigger := fun w x => (∃ e i : Entity, ((«제공누설» w e i) ∧ Sym.«행위자» w e x ∧ («제18조2항위반» w e x i)))
+    trigger := fun w x => (∃ e i : Entity, ((«제공누설» w e i) ∧ Sym.«행위자» w e x ∧ («□위반» (.ref "L011778.A18.P2") w e x i)))
     capOk := fun w x m => (True → m ≤ 5000)
     violates := [] }
 
@@ -1204,7 +1202,7 @@ def A28.«I1-벌금» : SanctionB :=
     --| 주체: 처벌대상 (x 는 제28조 각 호의 행위로 처벌받는 자)
     subject := fun w x => («처벌대상» w x)
     --| 부과 요건: 제공누설 (사건 e 는 비밀 i 의 타인에게 제공 또는 누설), 제18조2항위반 (x 가 제18조제2항을 위반 (사건 e))
-    trigger := fun w x => (∃ e i : Entity, ((«제공누설» w e i) ∧ Sym.«행위자» w e x ∧ («제18조2항위반» w e x i)))
+    trigger := fun w x => (∃ e i : Entity, ((«제공누설» w e i) ∧ Sym.«행위자» w e x ∧ («□위반» (.ref "L011778.A18.P2") w e x i)))
     capOk := fun w x m => (True → m ≤ 50000000)
     violates := [] }
 
@@ -1214,7 +1212,7 @@ def A28.I2 : SanctionB :=
     --| 주체: 처벌대상 (x 는 제28조 각 호의 행위로 처벌받는 자)
     subject := fun w x => («처벌대상» w x)
     --| 부과 요건: 직무알게됨 (x 가 직무상 정보 i 를 알게 됨), 누설 (사건 e 에서 x 가 y 를 누설한다), 목적외이용 (사건 e 는 정보 i 의 직무상 목적 외 이용), 제18조3항위반 (x 가 제18조제3항을 위반 (사건 e))
-    trigger := fun w x => (∃ e i : Entity, (((«직무알게됨» w x i) ∧ («누설» w e i) ∧ Sym.«행위자» w e x) ∨ ((«목적외이용» w e i) ∧ Sym.«행위자» w e x ∧ («제18조3항위반» w e x i))))
+    trigger := fun w x => (∃ e i : Entity, (((«직무알게됨» w x i) ∧ («누설» w e i) ∧ Sym.«행위자» w e x) ∨ ((«목적외이용» w e i) ∧ Sym.«행위자» w e x ∧ («□위반» (.ref "L011778.A18.P3") w e x i))))
     capOk := fun w x m => (True → m ≤ 5000)
     violates := [] }
 
@@ -1224,7 +1222,7 @@ def A28.«I2-벌금» : SanctionB :=
     --| 주체: 처벌대상 (x 는 제28조 각 호의 행위로 처벌받는 자)
     subject := fun w x => («처벌대상» w x)
     --| 부과 요건: 직무알게됨 (x 가 직무상 정보 i 를 알게 됨), 누설 (사건 e 에서 x 가 y 를 누설한다), 목적외이용 (사건 e 는 정보 i 의 직무상 목적 외 이용), 제18조3항위반 (x 가 제18조제3항을 위반 (사건 e))
-    trigger := fun w x => (∃ e i : Entity, (((«직무알게됨» w x i) ∧ («누설» w e i) ∧ Sym.«행위자» w e x) ∨ ((«목적외이용» w e i) ∧ Sym.«행위자» w e x ∧ («제18조3항위반» w e x i))))
+    trigger := fun w x => (∃ e i : Entity, (((«직무알게됨» w x i) ∧ («누설» w e i) ∧ Sym.«행위자» w e x) ∨ ((«목적외이용» w e i) ∧ Sym.«행위자» w e x ∧ («□위반» (.ref "L011778.A18.P3") w e x i))))
     capOk := fun w x m => (True → m ≤ 50000000)
     violates := [] }
 
@@ -1236,7 +1234,8 @@ def A29.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A20.N1 w (x, i, k, a)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 전자조달의 이용 및 촉진에 관한 법률 · L011778.A30 · 벌금 (필수, 법원)
 def A30 : SanctionB :=

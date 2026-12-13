@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009628
 open Lawlean Lawlean.Sym
 
-opaque «16명이상20명이하» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «경비요구/1» : World → Entity → Prop
 opaque «경비요구가능» : World → Entity → Entity → Entity → Prop
 opaque «공개/1» : World → Entity → Prop
@@ -94,7 +91,6 @@ opaque «자» : World → Entity → Prop
 opaque «잔여물관리/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «정지» : World → Entity → Prop
-opaque «제1항행위/1» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공/3» : World → Entity → Entity → Entity → Prop
 opaque «제공기록보관/1» : World → Entity → Prop
@@ -124,6 +120,14 @@ opaque «협의» : World → Entity → Prop
 opaque «환자/1» : World → Entity → Prop
 opaque «회의부치기/1» : World → Entity → Prop
 opaque «효율적운영» : World → Entity → Prop
+
+opaque «□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□각호사항» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□경과» : Quantity.Value → World → Entity → Prop
+opaque «□또는□제공» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «□지정» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+opaque «재적위원□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -319,8 +323,6 @@ opaque «사회적심각사항» : World → Entity → Prop
 
 opaque «발의사항» : World → Entity → Prop
 
-opaque «재적위원3분의1이상» : World → Entity → Entity → Prop
-
 opaque «위원장» : World → Entity → Entity → Prop
 
 opaque «회의부치기» : World → Entity → Entity → Prop
@@ -481,8 +483,6 @@ opaque «설명하다» : World → Entity → Entity → Prop
 
 opaque «동의권자» : World → Entity → Prop
 
-opaque «제1항각호사항» : World → Entity → Entity → Prop
-
 opaque «제3자» : World → Entity → Prop
 
 opaque «청구» : World → Entity → Prop
@@ -520,8 +520,6 @@ opaque «출산» : World → Entity → Entity → Prop
 opaque «유인» : World → Entity → Entity → Prop
 
 opaque «알선» : World → Entity → Entity → Prop
-
-opaque «제1항행위» : World → Entity → Entity → Prop
 
 opaque «체외수정» : World → Entity → Prop
 
@@ -827,8 +825,6 @@ opaque «손상» : World → Entity → Entity → Prop
 
 opaque «제공받음» : World → Entity → Entity → Entity → Prop
 
-opaque «제38조1항또는제53조1항제공» : World → Entity → Entity → Prop
-
 opaque «보존폐기준용» : World → Entity → Prop
 
 opaque «익명화방안지침» : World → Entity → Entity → Prop
@@ -954,8 +950,6 @@ opaque «목적» : World → Entity → Entity → Prop
 opaque «유전자검사안전관리» : World → Entity → Prop
 
 opaque «개인정보» : World → Entity → Prop
-
-opaque «제2항지정» : World → Entity → Prop
 
 opaque «사기» : World → Entity → Entity → Prop
 
@@ -1142,8 +1136,6 @@ opaque «자궁» : World → Entity → Prop
 opaque «동물자궁» : World → Entity → Prop
 
 opaque «인간자궁» : World → Entity → Prop
-
-opaque «제2항행위산물» : World → Entity → Prop
 
 opaque «처벌대상» : World → Entity → Prop
 
@@ -1550,7 +1542,7 @@ def A7.N11 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원장 (y 는 국가위원회의 위원장 (x 는 국가위원회)), 국가위원회 (x 는 대통령 소속 국가생명윤리심의위원회)
     subject := fun w (x, c, y) => ((«위원장» w y x) ∧ («국가위원회» w x))
     --| 조건: 발의사항 (c 는 제1항제1호부터 제9호까지에 해당하고 재적위원 3분의 1 이상이 발의한 사항), 재적위원3분의1이상 (y 는 국가위원회 재적위원이고 c 발의에 3분의 1 이상이 참여함), 위원장 (y 는 국가위원회의 위원장 (x 는 국가위원회))
-    cond := fun w (x, c, y) => ((«발의사항» w c) ∧ (∃ v : Entity, ((«재적위원3분의1이상» w v c) ∧ («위원장» w y x))))
+    cond := fun w (x, c, y) => ((«발의사항» w c) ∧ (∃ v : Entity, ((«재적위원□» (.bound .ge (.ratio (mkRat 1 3))) w v c) ∧ («위원장» w y x))))
     --| 행위: 회의부치기 (x 가 사항 c 를 국가위원회 회의에 부치는 행위)
     act := fun w (x, c, y) => (∃ e : Entity, ((«회의부치기/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e c)) }
 
@@ -1563,7 +1555,7 @@ def A8.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 구성원수 (x 는 국가위원회 구성원 수 범위 (16명 이상 20명 이하))
-    act := fun w x => (∃ auto2 : Entity, ((«16명이상20명이하» w auto2) ∧ («구성원수» w x auto2))) }
+    act := fun w x => (∃ auto2 : Entity, ((«□□» (.bound .ge (.count 16 "명")) (.bound .le (.count 20 "명")) w auto2) ∧ («구성원수» w x auto2))) }
 
 --| 생명윤리 및 안전에 관한 법률 · L009628.A8.P2 · 규범 N2 (power)
 def A8.N2 : NormB (Entity × Entity) :=
@@ -1947,7 +1939,7 @@ def A16.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 서면동의 (환자 y 의 서면동의 e), 동의권자 (x 는 동의권자)
     cond := fun w (x, y, d) => ((«서면동의» w d x) ∧ («동의권자» w y))
     --| 행위: 제1항각호사항 (c 는 d 에 포함되어야 할 제1항 각 호의 사항 중 하나), 설명하다 (x 가 y 에게 제1항 각 호의 사항을 충분히 설명한다)
-    act := fun w (x, y, d) => (∃ c : Entity, ((«제1항각호사항» w c d) ∧ («설명하다» w x y))) }
+    act := fun w (x, y, d) => (∃ c : Entity, ((«□각호사항» (.ref "L009628.A16.P1") w c d) ∧ («설명하다» w x y))) }
 
 --| 생명윤리 및 안전에 관한 법률 · L009628.A18.P1 · 규범 N1 (permission)
 --| 심의 사건 e 는 제공의 선행 절차로 cond 에 둠; 서면동의 대상 정보와 제공 정보의 동일성은 암묵적 결속
@@ -2044,7 +2036,7 @@ def A20.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e1) => True
     --| 조건: 제1항행위 (사건 e 는 제20조제1항에 따른 행위(착상·유지·출산)이다)
-    cond := fun w (x, e1) => (∃ e1 : Entity, («제1항행위/1» w e1))
+    cond := fun w (x, e1) => (∃ e1 : Entity, («□행위» (.ref "L009628.A20.P1") w e1))
     --| 행위: 유인 (사건 e 에서 행위자 x 가 제1항 행위를 유인한다), 알선 (사건 e 에서 행위자 x 가 제1항 행위를 알선한다)
     act := fun w (x, e1) => (∃ e : Entity, (((«유인/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e e1) ∨ (∃ e2 : Entity, ((«알선/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 e1)))) }
 
@@ -2113,9 +2105,9 @@ def A25.N1 : NormB (Entity) :=
     --| 조건: 배아 (x 는 배아)
     cond := fun w x => («배아» w x)
     --| 행위: 보존기간 (c 는 배아 x 의 보존기간)
-    act := fun w x => (∃ auto15 : Entity, ((«5년» w auto15) ∧ («보존기간» w x auto15)))
+    act := fun w x => (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { years := 5 })) ∧ («보존기간» w x auto15)))
     --| 면제: 동의권자보존기간약정 (동의권자 y 가 배아 x 의 보존기간을 정함), 보존기간 (c 는 배아 x 의 보존기간)
-    exempt := fun w x => (∃ c : Entity, (∃ y : Entity, ((«동의권자보존기간약정» w x y) ∧ («보존기간» w x c) ∧ (∃ auto16 : Entity, ((«5년» w auto16) ∧ («미만» w c auto16)))))) }
+    exempt := fun w x => (∃ c : Entity, (∃ y : Entity, ((«동의권자보존기간약정» w x y) ∧ («보존기간» w x c) ∧ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.period { years := 5 })) ∧ («미만» w c auto16)))))) }
 
 --| 생명윤리 및 안전에 관한 법률 · L009628.A25.P2 · 규범 N2 (permission)
 --| 제1항의 기본 기간을 넘는 약정 허용
@@ -2716,7 +2708,7 @@ def A44.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 인체유래물은행 (인체유래물은행 개체)
     subject := fun w (b, i, e) => («인체유래물은행» w b)
     --| 조건: 인체유래물등 (x 는 인체유래물등(인체유래물 및 그 유래 정보·자료 등)), 제공받음 (b 가 제공 행위 e 로 인체유래물등 i 를 제공받다), 제38조1항또는제53조1항제공 (제공 e 가 제38조제1항 또는 제53조제1항에 따른 제공이다)
-    cond := fun w (b, i, e) => ((«인체유래물등» w i) ∧ («제공받음» w b e i) ∧ («제38조1항또는제53조1항제공» w e i))
+    cond := fun w (b, i, e) => ((«인체유래물등» w i) ∧ («제공받음» w b e i) ∧ («□또는□제공» (.ref "L009628.A38.P1") (.ref "L009628.A53.P1") w e i))
     --| 행위: 익명화 (개인식별 가능 정보를 제거하여 사건 e 로 제공되는 인체유래물등)
     act := fun w (b, i, e) => (∃ x : Entity, («익명화» w x i)) }
 
@@ -2972,7 +2964,7 @@ def A49_2.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w f => («인증» w f)
     --| 행위: 인증유효기간 (인증 c 의 유효기간 (3년))
-    act := fun w f => (∃ auto29 : Entity, ((«3년» w auto29) ∧ («인증유효기간» w f auto29))) }
+    act := fun w f => (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.period { years := 3 })) ∧ («인증유효기간» w f auto29))) }
 
 --| 생명윤리 및 안전에 관한 법률 · L009628.A49_2.P3 · 규범 N6 (obligation)
 --| 유효기간 만료 후 유지 의사가 있는 경우
@@ -3055,7 +3047,7 @@ def A49_3.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L009628.A49_3.P3"
     kind := .permission
     --| 주체: 제2항지정 (x 는 제2항에 따른 지정을 받은 기관)
-    subject := fun w (x, c, i) => («제2항지정» w x)
+    subject := fun w (x, c, i) => («□지정» (.ref "L009628.A49_3.P2") w x)
     --| 조건: 비용 (x 는 유전자검사교육에 소요되는 비용), 유전자검사교육 (x 가 받는 교육: 유전자검사 및 그 정보의 안전한 관리 등을 위하여 필요한 교육), 승인 (사건 e 로 보건복지부장관이 승인)
     cond := fun w (x, c, i) => ((«비용» w c) ∧ («유전자검사교육» w i) ∧ («승인/1» w x))
     --| 행위: 징수 (사건 e 로 지정기관이 교육대상자로부터 비용을 징수)
@@ -3237,7 +3229,7 @@ def A56_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, a, e) => («폐쇄명령받은자» w x)
     --| 조건: 폐쇄명령일 (사건 e 의 폐쇄명령을 받은 시점 (x 에 대해)), 2년경과 (사건 a 의 시점부터 2년이 지나지 않음)
-    cond := fun w (x, a, e) => (∃ a : Entity, ((«폐쇄명령일» w a x) ∧ (OT.evaluative "폐쇄명령을 받은 지 2년이 지나기 전" "L009628.A56_2.P2" w a)))
+    cond := fun w (x, a, e) => (∃ a : Entity, ((«폐쇄명령일» w a x) ∧ («□경과» (.period { years := 2 }) w a)))
     --| 행위: 유전자치료신고 (사건 e 는 x 가 유전자치료를 위해 보건복지부장관에게 하는 신고 (제48조제1항 전단)), 유전자검사신고 (사건 e 는 x 가 유전자검사를 위해 보건복지부장관에게 하는 신고 (제49조제1항 본문))
     act := fun w (x, a, e) => (∃ e : Entity, ((«유전자치료신고» w e x) ∨ («유전자검사신고» w e x))) }
 
@@ -3355,7 +3347,8 @@ def A64.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ b c : Entity, (Sym.NormB.violatedBy A20.N1 w (x, b, c)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 생명윤리 및 안전에 관한 법률 · L009628 · 벌금 (필수, 법원)
 def A69.P1 : SanctionB :=

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009280
 open Lawlean Lawlean.Sym
 
-opaque «5명이하» : World → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
 opaque «개시공고/1» : World → Entity → Prop
 opaque «건전거래유통질서확립목적» : World → Entity → Prop
@@ -79,9 +78,6 @@ opaque «저작권분쟁» : World → Entity → Prop
 opaque «절차중지» : World → Entity → Prop
 opaque «접수» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제1항설립» : World → Entity → Prop
-opaque «제37조제1항본문위반» : World → Entity → Prop
-opaque «제7조심의» : World → Entity → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제공/2» : World → Entity → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
@@ -125,6 +121,13 @@ opaque «협조요청/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 opaque «회계처리» : World → Entity → Prop
 opaque «효율적수행» : World → Entity → Entity → Prop
+
+opaque «□본문위반» : Quantity.Value → World → Entity → Prop
+opaque «□설립» : Quantity.Value → World → Entity → Prop
+opaque «□심의» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□요건» : Quantity.Value → World → Entity → Prop
+opaque «미운영□» : Quantity.Value → World → Entity → Prop
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -656,8 +659,6 @@ opaque «거래투명성확보» : World → Entity → Prop
 
 opaque «거짓부정지정» : World → Entity → Prop
 
-opaque «미운영1년» : World → Entity → Prop
-
 opaque «지정요건미달» : World → Entity → Prop
 
 opaque «규정위반처리» : World → Entity → Prop
@@ -1044,8 +1045,6 @@ opaque «제기» : World → Entity → Entity → Prop
 
 opaque «공고종료» : World → Entity → Prop
 
-opaque «제1항요건» : World → Entity → Prop
-
 opaque «당사자» : World → Entity → Entity → Prop
 
 opaque «신청» : World → Entity → Prop
@@ -1414,7 +1413,7 @@ def A6.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (c, e) => True
     --| 조건: 시행계획 (x 는 기본계획에 따라 수립되는 콘텐츠산업 진흥 시행계획)
-    cond := fun w (c, e) => ((«시행계획» w c) ∧ («제7조심의» w e c))
+    cond := fun w (c, e) => ((«시행계획» w c) ∧ («□심의» (.ref "L009280.A7") w e c))
     --| 행위: 확정 (사건 e 에서 시행계획 c 가 확정된다)
     act := fun w (c, e) => (∃ e : Entity, ((«확정/1» w e) ∧ Sym.«대상» w e c)) }
 
@@ -1798,7 +1797,7 @@ def A20.N2 : NormB (Entity) :=
     --| 주체: 협회 (x 는 콘텐츠사업자가 설립한 협회)
     subject := fun w y => («협회» w y)
     --| 조건: -
-    cond := fun w y => (∃ z : Entity, ((«설립된협회» w y) ∧ («제1항설립» w y)))
+    cond := fun w y => (∃ z : Entity, ((«설립된협회» w y) ∧ («□설립» (.ref "L009280.A20.P1") w y)))
     --| 행위: 법인성 (x 는 법인으로 취급되는 협회)
     act := fun w y => («법인성» w y) }
 
@@ -1850,7 +1849,7 @@ def A20_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 회계연도말현재 (a 는 매 회계연도 말 현재를 기준으로 하는 시점)
     cond := fun w (x, e, a) => («회계연도말현재» w a)
     --| 행위: 출자금변경등기 (e 는 공제조합 x 의 출자금 총액 변경등기 행위), 회계연도종료후3개월이내 (회계연도 종료 후 3개월 이내)
-    act := fun w (x, e, a) => (∃ e : Entity, ((«출자금변경등기» w e x) ∧ Sym.«행위자» w e x ∧ (Sym.evaluative2 "회계연도 종료 후 3개월 이내" "L009280.A20_2.P4" w a e)))
+    act := fun w (x, e, a) => (∃ e : Entity, ((«출자금변경등기» w e x) ∧ Sym.«행위자» w e x ∧ («회계연도종료후□» (.bound .le (.period { months := 3 })) w a e)))
     --| 면제: -
     exempt := fun w (x, e, a) => False }
 
@@ -2152,7 +2151,7 @@ def A21.N6 : NormB (Entity × Entity) :=
     --| 주체: 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
     subject := fun w (x, y) => («과학기술정보통신부장관» w x)
     --| 조건: 인증기관, 거짓부정지정 (x 가 거짓 또는 부정한 방법으로 인증기관 지정을 받은 사실), 미운영1년 (x 가 정당한 사유 없이 1년 이상 인증업무를 하지 아니한 사실), 지정요건미달 (x 가 지정요건에 적합하지 아니하게 된 사실), 규정위반처리 (x 가 인증업무규정을 위반하여 인증업무를 처리한 사실)
-    cond := fun w (x, y) => ((«인증기관» w y) ∧ ((«거짓부정지정» w y) ∨ («미운영1년» w y) ∨ («지정요건미달» w y) ∨ («규정위반처리» w y)))
+    cond := fun w (x, y) => ((«인증기관» w y) ∧ ((«거짓부정지정» w y) ∨ («미운영□» (.period { years := 1 }) w y) ∨ («지정요건미달» w y) ∨ («규정위반처리» w y)))
     --| 행위: 지정취소 (x 가 y 의 지정을 취소하는 행위), 업무정지명령 (사건 e 에서 x 가 y 에게 6개월 이내 업무정지를 명함)
     act := fun w (x, y) => (∃ e : Entity, (((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ (∃ f : Entity, ((«업무정지명령/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y)))) }
 
@@ -2570,7 +2569,7 @@ def A29_4.N1 : NormB (Entity × Entity) :=
     --| 조건: 분쟁조정 (e 는 분쟁조정 절차)
     cond := fun w (x, u) => ((«업무» w u) ∧ («분쟁조정» w u) ∧ («효율적수행» w u x))
     --| 행위: 조정부 (x 는 조정위원회에 두는 5명 이하 위원 구성의 조정부)
-    act := fun w (x, u) => (∃ s : Entity, ((«조정부» w s) ∧ («구성» w x s) ∧ (∃ auto12 : Entity, ((«5명이하» w auto12) ∧ («구성위원수» w s auto12))))) }
+    act := fun w (x, u) => (∃ s : Entity, ((«조정부» w s) ∧ («구성» w x s) ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.bound .le (.count 5 "명"))) ∧ («구성위원수» w s auto12))))) }
 
 --| 콘텐츠산업 진흥법 · L009280.A29_4.P2 · 규범 N2 (declaration)
 def A29_4.N2 : NormB (Entity × Entity) :=
@@ -2783,7 +2782,7 @@ def A33_4.N2 : NormB (Entity × Entity) :=
     --| 주체: 조정위원회 (x 는 분쟁조정을 수행하는 조정위원회)
     subject := fun w (x, k) => («조정위원회» w x)
     --| 조건: 집단분쟁조정의뢰 (사건 e 에서 x 가 사건 k 의 집단분쟁조정을 조정위원회에 의뢰 또는 신청), 제1항요건 (사건 k 가 제1항의 요건을 갖춤)
-    cond := fun w (x, k) => (∃ e : Entity, ((«집단분쟁조정의뢰» w e k) ∧ («제1항요건» w k)))
+    cond := fun w (x, k) => (∃ e : Entity, ((«집단분쟁조정의뢰» w e k) ∧ («□요건» (.ref "L009280.A33_4.P1") w k)))
     --| 행위: 집단분쟁조정개시 (사건 e 에서 조정위원회 x 가 의결로 사건 k 의 집단분쟁조정 절차를 개시)
     act := fun w (x, k) => (∃ e : Entity, ((«집단분쟁조정개시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k))
     --| 면제: 개시제외사유 (k 는 개시 제외 사건 (요건 미비, 기존 결정 반복 불요, 신청내용 명백히 이유 없음))
@@ -2916,11 +2915,11 @@ def A38.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 영업이익침해 (사건 i 로 x 의 영업에 관한 이익이 침해되거나 침해될 우려가 있다), 위반행위 (x 는 제37조제1항 본문 또는 제2항 본문을 위반하는 행위)
     subject := fun w (x, i, k) => ((«영업이익침해» w x i) ∧ («위반행위» w k))
     --| 조건: 표시누락 (콘텐츠제작자가 제37조제1항 표시사항을 콘텐츠에 표시하지 아니한 경우)
-    cond := fun w (x, i, k) => ¬ ((«표시누락» w k) ∧ («제37조제1항본문위반» w k))
+    cond := fun w (x, i, k) => ¬ ((«표시누락» w k) ∧ («□본문위반» (.ref "L009280.A37.P1") w k))
     --| 행위: 청구가능 (x 가 사건 i 에 관해 중지·예방·배상을 청구할 수 있다)
     act := fun w (x, i, k) => (∃ e : Entity, ((«청구가능» w x e) ∧ Sym.«대상» w e k))
     --| 면제: 표시누락 (콘텐츠제작자가 제37조제1항 표시사항을 콘텐츠에 표시하지 아니한 경우)
-    exempt := fun w (x, i, k) => ((«표시누락» w k) ∧ («제37조제1항본문위반» w k)) }
+    exempt := fun w (x, i, k) => ((«표시누락» w k) ∧ («□본문위반» (.ref "L009280.A37.P1") w k)) }
 
 --| 콘텐츠산업 진흥법 · L009280.A38.P2 · 규범 N2 (power)
 def A38.N2 : NormB (Entity × Entity × Entity) :=
@@ -2953,7 +2952,8 @@ def A41.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A36.N1 w (x, i, k, a)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 콘텐츠산업 진흥법 · L009280.A27.P2 · 간주 «콘텐츠사업자 치환»
 def A27.P2.deem1 : Deeming :=

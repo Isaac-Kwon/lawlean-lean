@@ -1,0 +1,100 @@
+{
+ "counts": {
+  "ordinal": 3,
+  "typed": 4,
+  "typed_denotes": 1,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제2심판결",
+   "owner": "A3.N1",
+   "src": "L001219.A3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제1심판결선고전",
+   "owner": "A5_4.N4",
+   "src": "L001219.A5_4.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2주",
+   "owner": "A5_6.N1",
+   "src": "L001219.A5_6.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "weeks": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3항결정",
+   "owner": "A5_6.N4",
+   "src": "L001219.A5_6.P4",
+   "status": "typed",
+   "stem": "□결정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001219.A5_6.P3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제1심판결선고",
+   "owner": "A5_7.N3",
+   "src": "L001219.A5_7.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "민사집행법제44조제2항제한",
+   "owner": "A5_8.N3",
+   "src": "L001219.A5_8.P3",
+   "status": "typed",
+   "stem": "□제한",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009290.A44.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11조1항본문적용",
+   "owner": "A11.N2",
+   "src": "L001219.A11.P2",
+   "status": "typed",
+   "stem": "□본문적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001219.A11.P1"
+    }
+   ]
+  }
+ ]
+}

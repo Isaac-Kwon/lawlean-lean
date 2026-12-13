@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014872
 open Lawlean Lawlean.Sym
 
-opaque T90il : World → Entity → Prop
 opaque Gyeolgwa : World → Entity → Entity → Prop
 opaque Goryeodoem : World → Entity → Entity → Prop
 opaque Gihannae : World → Entity → Entity → Prop
@@ -26,6 +25,9 @@ opaque Jilbyeonggwanricheongjang : World → Entity → Prop
 opaque Tongbo1 : World → Entity → Prop
 opaque Tongjisayu1 : World → Entity → Prop
 opaque Pandanja : World → Entity → Prop
+
+opaque BeolgeumQ : Quantity.Value → World → Entity → Prop
+opaque JingyeokQ : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeokgyujeong : World → Entity → Prop
 
@@ -243,10 +245,6 @@ opaque Beolgeum : World → Entity → Prop
 
 opaque Eopmusangalgedoenbimilnuseol : World → Entity → Prop
 
-opaque Jingyeok3nyeoniha : World → Entity → Prop
-
-opaque Beolgeum3cheonmanwoniha : World → Entity → Prop
-
 def Korona19yebangjeopjong : World → Entity → Prop :=
   fun w x => ((Imsiyebangjeopjong w x) ∧ (∃ auto1 : Entity, ((Gamyeomyebang w auto1) ∧ (Mokjeok w x auto1))) ∧ (Gigannaesilsi w x))
 
@@ -420,7 +418,7 @@ def A14.N1 : NormB (Entity × Entity) :=
     kind := .permission
     subject := fun w (x, d) => (Iuisincheongin w x)
     cond := fun w (x, d) => ((Gyeoljeong w d) ∧ (Iuiiteum w x d))
-    act := fun w (x, d) => (∃ e : Entity, ((Iuisincheong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e d ∧ (∃ auto2 : Entity, ((Jilbyeonggwanricheongjang w auto2) ∧ Sym.Recipient w e auto2)) ∧ (∃ auto3 : Entity, ((T90il w auto3) ∧ (Gihannae w e auto3))))) }
+    act := fun w (x, d) => (∃ e : Entity, ((Iuisincheong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e d ∧ (∃ auto2 : Entity, ((Jilbyeonggwanricheongjang w auto2) ∧ Sym.Recipient w e auto2)) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { days := 90 })) ∧ (Gihannae w e auto3))))) }
 
 def A14.N2 : NormB (Entity × Entity) :=
   { src := "L014872.A14.P1"
@@ -484,7 +482,7 @@ def A19.P1 : SanctionB :=
   { src := "L014872", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∃ b : Entity, ((Samugigujongsaja w b) ∧ (x = b)))
     trigger := fun w x => (∃ c k : Entity, ((Eopmusangalgedoenbimilnuseol w x) ∧ (Bimil w c) ∧ (Eopmusangalgedoem w x c)))
-    capOk := fun w x m => ((Jingyeok3nyeoniha w x) → m ≤ 0) ∧ ((Beolgeum3cheonmanwoniha w x) → m ≤ 0)
+    capOk := fun w x m => ((JingyeokQ (.bound .le (.period { years := 3 })) w x) → m ≤ 0) ∧ ((BeolgeumQ (.bound .le (.money 30000000)) w x) → m ≤ 0)
     violates := [] }
 
 def A6.P1 : Deeming :=

@@ -80,6 +80,8 @@ opaque «특별사유/1» : World → Entity → Prop
 opaque «파산» : World → Entity → Prop
 opaque «필요한경우» : World → Entity → Prop
 
+opaque «□적용곤란» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «법률» : World → Entity → Prop
@@ -932,7 +934,7 @@ def A6.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법무부장관 (x 는 법무부장관)
     subject := fun w (x, e, c) => («법무부장관» w x)
     --| 조건: 정지명령 (e 는 사건 정지명령으로서 대상 x 에 대한 것 (위탁업무의 전부 또는 일부의 정지를 명하는 처분)), 제2항적용곤란 (x 는 제2항을 적용하기 어려운 사정 (불확정 개념)), 처리 (e 는 사건 처리: 행위자 x 가 대상 y 를 처리)
-    cond := fun w (x, e, c) => (∃ u z : Entity, (∃ c : Entity, ((«정지명령» w c z) ∧ Sym.«행위자» w c x ∧ (OT.evaluative "제2항을 적용하기 어려운 사정" "L002027.A6.P3" w u) ∧ ¬ (∃ e : Entity, («처리/1» w e)))))
+    cond := fun w (x, e, c) => (∃ u z : Entity, (∃ c : Entity, ((«정지명령» w c z) ∧ Sym.«행위자» w c x ∧ («□적용곤란» (.ref "L002027.A6.P2") w u) ∧ ¬ (∃ e : Entity, («처리/1» w e)))))
     --| 행위: 집행유예 (e 는 사건 집행유예: 정지명령 c 의 집행을 유예), 해결소멸 (사정 x 가 해결되어 없어진 상태 (불확정))
     act := fun w (x, e, c) => (∃ u : Entity, (∃ e : Entity, ((«집행유예» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e c ∧ (OT.evaluative "그 사정이 해결되어 없어질 때" "L002027.A6.P3" w u)))) }
 

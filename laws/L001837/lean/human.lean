@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001837
 open Lawlean Lawlean.Sym
 
-opaque «5년마다» : World → Entity → Prop
 opaque «결정하다/1» : World → Entity → Prop
 opaque «경관» : World → Entity → Prop
 opaque «경미행위» : World → Entity → Prop
@@ -134,6 +133,12 @@ opaque «협의하다/1» : World → Entity → Prop
 opaque «형상훼손/1» : World → Entity → Prop
 opaque «홍보» : World → Entity → Entity → Prop
 opaque «훼손회복» : World → Entity → Prop
+
+opaque «□검토가능» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□특칙» : Quantity.Value → World → Entity → Prop
+opaque «요청일□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «조사주기□» : Quantity.Value → World → Entity → Prop
 
 opaque «자연공원지정보전관리사항» : World → Entity → Prop
 
@@ -289,8 +294,6 @@ opaque «서류» : World → Entity → Prop
 
 opaque «관계행정기관장» : World → Entity → Prop
 
-opaque «30일이내» : World → Entity → Entity → Prop
-
 opaque «부령» : World → Entity → Prop
 
 opaque «자연공원지정» : World → Entity → Entity → Prop
@@ -306,8 +309,6 @@ opaque «공원관리청» : World → Entity → Prop
 opaque «준용대상» : World → Entity → Entity → Prop
 
 opaque «지형도면및지적도고시» : World → Entity → Prop
-
-opaque «토지이용규제기본법제8조» : World → Entity → Prop
 
 opaque «기후에너지환경부령사항» : World → Entity → Prop
 def «기후에너지환경부령사항».delegated : Delegated Unit :=
@@ -486,8 +487,6 @@ opaque «의견수렴» : World → Entity → Entity → Prop
 opaque «반영» : World → Entity → Entity → Prop
 
 opaque «도립군립공원» : World → Entity → Prop
-
-opaque «5년검토가능» : World → Entity → Entity → Prop
 
 opaque «검토기준» : World → Entity → Prop
 def «검토기준».delegated : Delegated Unit :=
@@ -1033,8 +1032,6 @@ opaque «부담방법» : World → Entity → Prop
 
 opaque «재정» : World → Entity → Entity → Prop
 
-opaque «제39조특칙» : World → Entity → Prop
-
 opaque «준용» : World → Entity → Entity → Prop
 
 opaque «공원관리청허가» : World → Entity → Entity → Prop
@@ -1557,7 +1554,7 @@ def A4_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 특별한사유 (특별한 사유가 없으면)
     cond := fun w (x, e, a) => ¬ (OT.evaluative "특별한 사유가 없으면" "L001837.A4_2.P2" w x)
     --| 행위: 의견제시 (사건 e 는 군수에게 의견을 제시하는 행위), 기후에너지환경부장관 (x 는 기후에너지환경부장관), 요청일30일이내 (그 요청을 받은 날부터 30일 이내에)
-    act := fun w (x, e, a) => (∃ e : Entity, ((«의견제시» w e x) ∧ (∃ auto1 : Entity, ((«기후에너지환경부장관» w auto1) ∧ Sym.«상대방» w e auto1)) ∧ (Sym.timely "그 요청을 받은 날부터 30일 이내에" "L001837.A4_2.P2" w a e))) }
+    act := fun w (x, e, a) => (∃ e : Entity, ((«의견제시» w e x) ∧ (∃ auto1 : Entity, ((«기후에너지환경부장관» w auto1) ∧ Sym.«상대방» w e auto1)) ∧ («요청일□» (.bound .le (.period { days := 30 })) w a e))) }
 
 --| 자연공원법 · L001837.A4_3.P1 · 규범 N1 (obligation)
 --| 토대: 제4조제2항 조사결과
@@ -1655,7 +1652,7 @@ def A4_4.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 협의요청 (사건 e 는 관계 행정기관의 장에게 협의를 요청하는 행위), 특별사유 (x 는 협의 의견 제시를 지연시키는 특별한 사유)
     cond := fun w (y, e, x) => ((«협의요청» w e y) ∧ ¬ («특별사유» w y))
     --| 행위: 의견제시 (사건 e 는 군수에게 의견을 제시하는 행위), 30일이내 (사건 e 가 협의 요청일로부터 30일 이내에 이루어짐)
-    act := fun w (y, e, x) => (∃ e2 : Entity, ((«의견제시» w e2 y) ∧ Sym.«행위자» w e2 y ∧ Sym.«상대방» w e2 x ∧ («30일이내» w e e2))) }
+    act := fun w (y, e, x) => (∃ e2 : Entity, ((«의견제시» w e2 y) ∧ Sym.«행위자» w e2 y ∧ Sym.«상대방» w e2 x ∧ (Quantity.span .le ({ days := 30 }) w e e2))) }
 
 --| 자연공원법 · L001837.A6 · 규범 N1 (obligation)
 --| 고시 사건 f 의 세부는 부령 위임
@@ -1805,7 +1802,7 @@ def A11.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, e, y, z) => («기후에너지환경부장관» w x)
     --| 조건: 10년마다 (시간 주기 10년 (사건 e 의 주기)), 공원기본계획 (x 는 자연공원을 보전·이용·관리하기 위한 장기 발전방향의 종합계획), 국립공원위원회 (x 는 국립공원위원회)
-    cond := fun w (x, e, y, z) => ((OT.evaluative "10년마다" "L001837.A17_3.P1" w e) ∧ («공원기본계획» w y) ∧ («국립공원위원회» w z))
+    cond := fun w (x, e, y, z) => ((«□마다» (.period { years := 10 }) w e) ∧ («공원기본계획» w y) ∧ («국립공원위원회» w z))
     --| 행위: 심의 (사건 e 에서 x 가 y 를 심의), 수립 (사건 e 에서 x 가 y 를 수립)
     act := fun w (x, e, y, z) => (∃ f : Entity, ((«심의/1» w f) ∧ Sym.«행위자» w f z ∧ Sym.«대상» w f y ∧ («수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -1982,7 +1979,7 @@ def A15.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 검토주기 (x 는 10년마다 공원계획 타당성을 검토한다), 반영 (e 는 검토 결과를 공원계획 변경에 반영하는 행위)
     act := fun w (x, c, e) => (∃ e : Entity, ((«검토주기» w e x) ∧ («반영» w e c)))
     --| 면제: 도립군립공원 (x 는 도립공원 또는 군립공원), 5년검토가능 (b 가 x 에 대해 5년마다 타당성 유무를 검토할 수 있다)
-    exempt := fun w (x, c, e) => ((«도립군립공원» w x) ∧ (∃ b : Entity, («5년검토가능» w b x))) }
+    exempt := fun w (x, c, e) => ((«도립군립공원» w x) ∧ (∃ b : Entity, («□검토가능» (.period { years := 5 }) w b x))) }
 
 --| 자연공원법 · L001837.A15.P4 · 규범 N5 (permission)
 def A15.N5 : NormB (Entity × Entity) :=
@@ -2053,11 +2050,11 @@ def A17_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공원계획결정 (사건 e 로 공원계획 c 가 결정되었다), 연계 (계획 c 는 공원계획에 연계된다)
     cond := fun w (x, e, c) => ((«공원계획결정» w e c) ∧ («연계/1» w c))
     --| 행위: 수립 (사건 e 에서 x 가 y 를 수립), 보전관리계획 (x 는 공원별 보전ㆍ관리계획), 10년마다 (시간 주기 10년 (사건 e 의 주기))
-    act := fun w (x, e, c) => (∃ e c : Entity, ((«수립» w e c) ∧ Sym.«행위자» w e x ∧ («보전관리계획» w c) ∧ (OT.evaluative "10년마다" "L001837.A17_3.P1" w e)))
+    act := fun w (x, e, c) => (∃ e c : Entity, ((«수립» w e c) ∧ Sym.«행위자» w e x ∧ («보전관리계획» w c) ∧ («□마다» (.period { years := 10 }) w e)))
     --| 면제: -
     exempt := fun w (x, e, c) => False
     --| 대체 이행: 변경 (사건 e 로 계획 c 를 변경하였다), 변경필요인정 (계획 c 의 변경 필요가 인정된다)
-    alt := fun w (x, e, c) => (∃ e c : Entity, ((«변경» w e c) ∧ Sym.«행위자» w e x ∧ (OT.evaluative "변경할 필요가 있다고 인정되는 경우" "L001837.A17_3.P1" w c) ∧ («5년마다» w e))) }
+    alt := fun w (x, e, c) => (∃ e c : Entity, ((«변경» w e c) ∧ Sym.«행위자» w e x ∧ (OT.evaluative "변경할 필요가 있다고 인정되는 경우" "L001837.A17_3.P1" w c) ∧ («□마다» (.period { years := 5 }) w e))) }
 
 --| 자연공원법 · L001837.A17_3.P2 · 규범 N2 (obligation)
 --| 서류 포함사항 1~9호는 포함사항(c,k) 로 별도 표현 (슬롯 내 호 나열은 cond 에 생략)
@@ -2668,7 +2665,7 @@ def A36.N1 : NormB (Entity × Entity) :=
     --| 조건: 자연공원 (x 는 국립공원·도립공원·군립공원 및 지질공원을 아우르는 자연공원)
     cond := fun w (x, e) => («자연공원» w e)
     --| 행위: 공원자원조사 (x 는 공원자원 조사 사건), 조사주기5년 (사건 a 가 직전 조사 b 로부터 5년마다 반복되는 주기)
-    act := fun w (x, e) => (∃ s : Entity, ((«공원자원조사» w s) ∧ Sym.«행위자» w s x ∧ Sym.«대상» w s e ∧ (OT.evaluative "5년마다" "L001837.A36.P1" w s))) }
+    act := fun w (x, e) => (∃ s : Entity, ((«공원자원조사» w s) ∧ Sym.«행위자» w s x ∧ Sym.«대상» w s e ∧ («조사주기□» (.period { years := 5 }) w s))) }
 
 --| 자연공원법 · L001837.A36.P2 · 규범 N2 (permission)
 --| 제1항 결과를 참조; 제1항 참조는 s 로 해소
@@ -2978,7 +2975,7 @@ def A40.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관계자치단체 (x 는 공원 c 에 관계된 시ㆍ도지사 또는 군수)
     subject := fun w (x, i, e) => («관계자치단체» w x i)
     --| 조건: 둘이상행정구역걸침 (둘 이상의 시ㆍ도 또는 군의 행정구역에 걸쳐 있는), 비용 (c 는 공원 k 에 관한 비용), 제39조특칙 (제39조의 원칙 적용을 배제하는 특칙 적용 관계)
-    cond := fun w (x, i, e) => ((OT.evaluative "둘 이상의 시ㆍ도 또는 군의 행정구역에 걸쳐 있는" "L001837.A40.P1" w i) ∧ («비용/1» w i) ∧ («제39조특칙» w i))
+    cond := fun w (x, i, e) => ((OT.evaluative "둘 이상의 시ㆍ도 또는 군의 행정구역에 걸쳐 있는" "L001837.A40.P1" w i) ∧ («비용/1» w i) ∧ («□특칙» (.ref "L001837.A39") w i))
     --| 행위: 협의 (사건 e 는 개체 x 와의 협의 행위이다), 재정 (사건 e 에서 협의 결과로 부담금액과 부담방법을 따로 정함)
     act := fun w (x, i, e) => (∃ e : Entity, ((«협의/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («재정» w e i))) }
 
@@ -3335,7 +3332,7 @@ def A78.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 토지 (x 는 토지), 매수청구받음 (토지 x 가 제1항에 따라 매수를 청구받았다), 매수청구인 (y 는 토지 i 의 매수 청구인)
     cond := fun w (x, i, a) => ((«토지» w i) ∧ («매수청구받음/2» w x i) ∧ («매수청구인» w a i))
     --| 행위: 매수대상여부 (c 는 토지 i 가 매수대상인지 여부에 관한 내용), 매수예상가격 (c 는 토지 i 의 매수 예상가격 내용), 3개월이내 (3개월 이내에)
-    act := fun w (x, i, a) => (∃ e c : Entity, ((«통보» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e a ∧ Sym.«내용» w e c ∧ («매수대상여부» w c i) ∧ («매수예상가격» w c i) ∧ (Sym.timely "3개월 이내에" "L001837.A78.P1" w a e))) }
+    act := fun w (x, i, a) => (∃ e c : Entity, ((«통보» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e a ∧ Sym.«내용» w e c ∧ («매수대상여부» w c i) ∧ («매수예상가격» w c i) ∧ (Quantity.span .le ({ months := 3 }) w a e))) }
 
 --| 자연공원법 · L001837.A78.P2 · 규범 N2 (obligation)
 --| 5년 기한은 매수대상임 통보를 기준으로 하며, 수립과 매수 모두 기한 내 이행으로 읽음
@@ -3347,7 +3344,7 @@ def A78.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 토지 (x 는 토지), 매수대상임통보 (x 가 토지 i 에 대해 매수대상임을 통보함)
     cond := fun w (x, i, e) => ((«토지» w i) ∧ («매수대상임통보» w x i))
     --| 행위: 수립 (사건 e 에서 x 가 y 를 수립), 매수계획 (계획 c 는 토지 i 에 대한 매수계획), 5년내 (5년 내에), 매수 (사건 e 는 토지 y 의 매수)
-    act := fun w (x, i, e) => (∃ e p : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («매수계획» w p i) ∧ (Sym.timely "5년 내에" "L001837.A78.P2" w e i) ∧ (∃ e2 : Entity, ((«매수/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 i))))
+    act := fun w (x, i, e) => (∃ e p : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («매수계획» w p i) ∧ (Quantity.span .le ({ years := 5 }) w e i) ∧ (∃ e2 : Entity, ((«매수/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 i))))
     --| 대체 이행: -
     alt := fun w (x, i, e) => False }
 
@@ -3471,7 +3468,8 @@ def A84.N1 : SanctionB :=
     --| 부과 요건: 신고대상행위 (x 는 제23조제1항 단서에 따른 신고대상 행위)
     trigger := fun w x => (∃ e : Entity, ((«신고대상행위» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 자연공원법 · L001837.A84.I2 · 징역 (필수, 법원)
 def A84.N2 : SanctionB :=
@@ -3481,7 +3479,8 @@ def A84.N2 : SanctionB :=
     --| 부과 요건: 말라죽게함 (사건 e 로 나무 i 를 말라죽게 함)
     trigger := fun w x => (∃ i : Entity, (∃ e : Entity, ((«말라죽게함» w e i) ∧ Sym.«행위자» w e x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 자연공원법 · L001837.A84.I3 · 징역 (필수, 법원)
 def A84.N3 : SanctionB :=
@@ -3491,7 +3490,8 @@ def A84.N3 : SanctionB :=
     --| 부과 요건: 야생동물포획위해설치 (사건 e 로 야생동물을 잡기 위한 화약류·덫·올무·함정을 설치함 (대상 i)), 유해물질살포 (사건 e 가 인체급성유해성물질·인체만성유해성물질·생태유해성물질·농약을 뿌림 (대상 c))
     trigger := fun w x => (∃ i : Entity, (∃ e : Entity, (((«야생동물포획위해설치» w e i) ∨ («유해물질살포» w e i)) ∧ Sym.«행위자» w e x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 자연공원법 · L001837.A84.I3_2 · 징역 (필수, 법원)
 def A84.N4 : SanctionB :=
@@ -3501,7 +3501,8 @@ def A84.N4 : SanctionB :=
     --| 부과 요건: 철거등조치명령위반 (행위 e 는 공원관리청의 철거 등 조치명령 i 를 위반함)
     trigger := fun w x => (∃ i : Entity, (∃ e : Entity, ((«철거등조치명령위반» w e i) ∧ Sym.«행위자» w e x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 자연공원법 · L001837.A84.I4 · 징역 (필수, 법원)
 def A84.N5 : SanctionB :=
@@ -3511,7 +3512,8 @@ def A84.N5 : SanctionB :=
     --| 부과 요건: 사용료징수 (사건 e 로 사용료 i 를 징수함), 허가없음 (사건 e 에 대해 공원관리청의 허가가 없음)
     trigger := fun w x => (∃ i : Entity, (∃ e : Entity, ((«사용료징수» w e i) ∧ («허가없음» w e i) ∧ Sym.«행위자» w e x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 자연공원법 · L001837 · 간주 «지정해제»
 def A8.P5 : Deeming :=

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001722
 open Lawlean Lawlean.Sym
 
-opaque «1천인이상» : World → Entity → Prop
 opaque «가짐» : World → Entity → Entity → Prop
 opaque «강요열람/1» : World → Entity → Prop
 opaque «강제입당/3» : World → Entity → Entity → Entity → Prop
@@ -54,8 +53,6 @@ opaque «정당의대표자» : World → Entity → Prop
 opaque «정책토론회» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
 opaque «제12조1항7호8호사항» : World → Entity → Prop
-opaque «제1항허용» : World → Entity → Entity → Prop
-opaque «제2항» : World → Entity → Prop
 opaque «제작하고자하는때» : World → Entity → Entity → Prop
 opaque «조직개편/1» : World → Entity → Prop
 opaque «지득/3» : World → Entity → Entity → Entity → Prop
@@ -68,6 +65,15 @@ opaque «허위변경등록신청/3» : World → Entity → Entity → Entity �
 opaque «확인» : World → Entity → Entity → Prop
 opaque «확인검사목적» : World → Entity → Entity → Prop
 opaque «흡수합당존속정당의대표자» : World → Entity → Prop
+
+opaque «□규범» : Quantity.Value → World → Entity → Prop
+opaque «□허용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□현재» : Quantity.Value → World → Entity → Prop
+opaque «보완기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «접수□경과» : Quantity.Value → World → Entity → Prop
+opaque «접수기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «접수일□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «흠결후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -203,8 +209,6 @@ opaque «응함» : World → Entity → Entity → Prop
 
 opaque «각하» : World → Entity → Entity → Prop
 
-opaque «보완횟수2회이상» : World → Entity → Prop
-
 opaque «관할» : World → Entity → Entity → Prop
 
 opaque «신청» : World → Entity → Prop
@@ -280,8 +284,6 @@ opaque «대통령» : World → Entity → Prop
 opaque «국무총리» : World → Entity → Prop
 
 opaque «발기인» : World → Entity → Entity → Prop
-
-opaque «16세이상» : World → Entity → Prop
 
 opaque «정당발기인» : World → Entity → Entity → Prop
 
@@ -512,8 +514,6 @@ def «당헌절차».delegated : Delegated Unit :=
   { src := "L001722.A33", instrument := "당헌", what := "정당 소속 국회의원 제명 절차" }
 
 opaque «찬성의결» : World → Entity → Entity → Prop
-
-opaque «전원2분의1이상» : World → Entity → Prop
 
 opaque «따로법률로정하다» : World → Entity → Prop
 def «따로법률로정하다».delegated : Delegated Unit :=
@@ -815,8 +815,6 @@ opaque «위반» : World → Entity → Entity → Prop
 
 opaque «강요» : World → Entity → Entity → Prop
 
-opaque «제42조1항규범» : World → Entity → Prop
-
 opaque «강요열람» : World → Entity → Entity → Prop
 
 opaque «징역» : World → Entity → Prop
@@ -841,7 +839,7 @@ opaque «정당기능상실» : World → Entity → Entity → Prop
 
 --| 정당법 · L001722.A18.P1 · 정의 «법정당원수»
 def «법정당원수» : World → Entity → Entity → Prop :=
-  fun w x y => ((«시도당» w x) ∧ («당원수» w y x) ∧ («1천인이상» w x))
+  fun w x y => ((«시도당» w x) ∧ («당원수» w y x) ∧ (Quantity.denotes w x (.bound .ge (.count 1000 "인"))))
 
 --| 정당법 · L001722.A27 · 정의 «관련서류»
 def «관련서류» : World → Entity → Prop :=
@@ -1041,7 +1039,7 @@ def A7.N9 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 변경신고사항 (신고사항 c 에 변경이 생김 (제1호~제5호, 제4호 중 발기인 성명·주소 제외)), 변경발생 (c 의 등록신청사항 항목 k 에 변경이 생김 (k 는 명칭·소재지·강령당헌·대표자주소·당인인영 중 하나))
     cond := fun w (x, e, c, a) => ((«변경신고사항» w a c) ∧ («변경발생» w a c))
     --| 행위: 14일이내 (사건 a 에서 e 까지 14일 이내)
-    act := fun w (x, e, c, a) => (∃ f : Entity, ((«변경신고» w f) ∧ Sym.«행위자» w f x ∧ Sym.«내용» w f c ∧ (Sym.timely "사유발생일부터 14일 이내에" "L001722.A27" w a f))) }
+    act := fun w (x, e, c, a) => (∃ f : Entity, ((«변경신고» w f) ∧ Sym.«행위자» w f x ∧ Sym.«내용» w f c ∧ (Quantity.span .le ({ days := 14 }) w a f))) }
 
 --| 정당법 · L001722.A8.P1 · 규범 N1 (permission)
 --| 목적범위 안에서만 허용되는 한정 허용
@@ -1186,7 +1184,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 등록신청 (x 가 사건 e 로 정당 등록을 신청한다는 행위 (등록신청 사건)), 관할 (x (법원) 는 사건 y 를 관할한다), 등록신청접수 (사건 e 에서 관할 선거관리위원회 x 가 등록신청 i 를 접수한다)
     cond := fun w (x, i, a) => ((«등록신청/1» w i) ∧ («관할» w x i) ∧ («등록신청접수» w a i) ∧ Sym.«행위자» w a x)
     --| 행위: 등록수리 (사건 e 에서 x 가 등록신청 i 를 수리한다), 접수기한7일 (접수 사건 a 로부터 수리 사건 e 까지 7일 이내)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«등록수리» w e i) ∧ Sym.«행위자» w e x ∧ (Sym.timely "7일 이내" "L001722.A16.P1" w a e))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«등록수리» w e i) ∧ Sym.«행위자» w e x ∧ («접수기한□» (.period { days := 7 }) w a e))) }
 
 --| 정당법 · L001722.A16.P1 · 규범 N2 (obligation)
 --| 병렬 2/2
@@ -1268,7 +1266,7 @@ def A19.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신설합당결의 (x 는 새 당명으로 하는 신설합당), 등록신청 (x 가 사건 e 로 정당 등록을 신청한다는 행위 (등록신청 사건))
     cond := fun w (x, e, c) => ((«신설합당결의» w x) ∧ («등록신청» w e x) ∧ («제12조1항7호8호사항» w c))
     --| 행위: 보완가능 (사건 e 에서 등록신청 x 의 사항 c(제12조 제1항 제7호·제8호)를 보완할 수 있다), 보완기한120일 (등록신청 사건 a 로부터 보완 사건 e 까지 120일 이내)
-    act := fun w (x, e, c) => (∃ f : Entity, ((«보완가능/3» w f x c) ∧ (Sym.timely "120일 이내" "L001722.A20.P2" w e f))) }
+    act := fun w (x, e, c) => (∃ f : Entity, ((«보완가능/3» w f x c) ∧ («보완기한□» (.period { days := 120 }) w e f))) }
 
 --| 정당법 · L001722.A19.P4 · 규범 N4 (power)
 --| '2회 이상 상당한 기간' 은 보완명령 2회 이상 open_texture 로 보류: 상당한 기간 미수치화
@@ -1312,7 +1310,7 @@ def A22.N1 : NormB (Entity × Entity) :=
   { src := "L001722.A22.P1"
     kind := .permission
     --| 주체: 16세이상 (x 는 16세 이상이다), 국민 (x 는 대한민국 국민)
-    subject := fun w (x, p) => ((«16세이상» w x) ∧ («국민» w x))
+    subject := fun w (x, p) => ((Quantity.ageIs .ge 16 w x) ∧ («국민» w x))
     --| 조건: 정당발기인 (x 는 정당 y 의 발기인이다), 정당당원 (x 는 정당 y 의 당원이다), 사립교원 (x 는 고등교육법 제14조 제1항·제2항에 따른 교원을 제외한 사립학교의 교원이다)
     cond := fun w (x, p) => ¬ (∃ d : Entity, ((«정당발기인» w x p) ∨ ((«정당당원» w x p) ∧ («사립교원» w x))))
     --| 행위: 정당당원 (x 는 정당 y 의 당원이다), 정당발기인 (x 는 정당 y 의 발기인이다)
@@ -1446,7 +1444,7 @@ def A25.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 접수 (e 는 탈당신고서 x 의 시ㆍ도당 또는 중앙당 접수), 당해시도당 (y 는 탈당신고서 x 를 접수한 당해 시ㆍ도당)
     cond := fun w (e, x, y) => ((«접수» w e x) ∧ («당해시도당» w y x))
     --| 행위: 당원명부말소 (e 는 당원 x 의 당원명부 기재 말소), 접수일2일이내 (사건 a 에서 e 까지 2일 이내)
-    act := fun w (e, x, y) => ((«당원명부말소» w e x) ∧ (Sym.timely "접수한 날부터 2일 이내에" "L001722.A25.P3" w e x)) }
+    act := fun w (e, x, y) => ((«당원명부말소» w e x) ∧ («접수일□» (.bound .le (.period { days := 2 })) w e x)) }
 
 --| 정당법 · L001722.A25.P3 · 규범 N5 (obligation)
 def A25.N5 : NormB (Entity × Entity × Entity) :=
@@ -1457,7 +1455,7 @@ def A25.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 접수 (e 는 탈당신고서 x 의 시ㆍ도당 또는 중앙당 접수), 당해시도당 (y 는 탈당신고서 x 를 접수한 당해 시ㆍ도당)
     cond := fun w (x, y, e) => ((«접수» w e y) ∧ («당해시도당» w x y))
     --| 행위: 탈당증명서교부 (e 는 탈당신고 x 에 대한 탈당증명서 교부), 접수일2일이내 (사건 a 에서 e 까지 2일 이내)
-    act := fun w (x, y, e) => (∃ e2 : Entity, ((«탈당증명서교부» w e2 y) ∧ Sym.«행위자» w e2 x ∧ (Sym.timely "접수한 날부터 2일 이내에" "L001722.A25.P3" w e e2))) }
+    act := fun w (x, y, e) => (∃ e2 : Entity, ((«탈당증명서교부» w e2 y) ∧ Sym.«행위자» w e2 x ∧ («접수일□» (.bound .le (.period { days := 2 })) w e e2))) }
 
 --| 정당법 · L001722.A25.P4 · 규범 N6 (constitutive)
 def A25.N6 : NormB (Entity × Entity) :=
@@ -1516,7 +1514,7 @@ def A27.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사유발생 (사건 a 는 사유발생일 인계 사유의 발생), 조직개편 (사건 e 는 대표자 변경 또는 합당에 따른 조직개편), 관련서류 (당원명부 등 중앙선거관리위원회규칙으로 정하는 서류), 인장 (c 는 정당운영에 관련되는 인장 등)
     cond := fun w (x, i, a, e) => (((«사유발생» w a x) ∧ («조직개편/1» w a) ∧ («관련서류» w i)) ∨ («인장» w i))
     --| 행위: 인계 (사건 e 는 관련 서류 또는 인장을 인계함), 14일이내 (사건 a 에서 e 까지 14일 이내)
-    act := fun w (x, i, a, e) => (∃ e : Entity, ((«인계» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "사유발생일부터 14일 이내에" "L001722.A27" w a e))) }
+    act := fun w (x, i, a, e) => (∃ e : Entity, ((«인계» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ days := 14 }) w a e))) }
 
 --| 정당법 · L001722.A27_2.P1 · 규범 N1 (permission)
 --| 중앙선거관리위원회규칙으로 정하는 바에 따라 — 규칙 위임
@@ -1526,7 +1524,7 @@ def A27_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도당 (x 는 시ㆍ도당)
     subject := fun w (x, i, e) => («시도당» w x)
     --| 조건: 접수 (e 는 탈당신고서 x 의 시ㆍ도당 또는 중앙당 접수), 접수5년경과 (접수된 지 5년이 지난 경우)
-    cond := fun w (x, i, e) => (∃ a : Entity, ((«입당원서또는탈당신고서» w i) ∧ («접수» w a i) ∧ (OT.evaluative "접수된 지 5년이 지난 경우" "L001722.A27_2.P1" w a)))
+    cond := fun w (x, i, e) => (∃ a : Entity, ((«입당원서또는탈당신고서» w i) ∧ («접수» w a i) ∧ («접수□경과» (.period { years := 5 }) w a)))
     --| 행위: 전자매체보관 (x 가 사건 e 에서 입당원서·탈당신고서 c 를 전자매체 등으로 보관한다)
     act := fun w (x, i, e) => (∃ e : Entity, («전자매체보관/3» w x e i)) }
 
@@ -1538,7 +1536,7 @@ def A27_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도당 (x 는 시ㆍ도당)
     subject := fun w (x, i, e) => («시도당» w x)
     --| 조건: 전자매체보관시 (사건 e 에서 입당원서·탈당신고서 c 를 전자매체로 보관하였다)
-    cond := fun w (x, i, e) => (∃ f : Entity, ((«전자매체보관시» w f i) ∧ («제1항허용» w x i)))
+    cond := fun w (x, i, e) => (∃ f : Entity, ((«전자매체보관시» w f i) ∧ («□허용» (.ref "L001722.A27_2.P1") w x i)))
     --| 행위: 원본폐기 (x 가 사건 e 에서 원본 c 를 폐기한다)
     act := fun w (x, i, e) => (∃ e : Entity, («원본폐기/3» w x e i)) }
 
@@ -1860,7 +1858,7 @@ def A31.N4 : NormB (Entity × Entity) :=
     --| 주체: 당헌 (x 는 당헌)
     subject := fun w (x, y) => («당헌» w x)
     --| 조건: 당비납부의무불이행 (x 가 당비납부의무를 이행하지 아니함)
-    cond := fun w (x, y) => (∃ b : Entity, ((«제2항» w b) ∧ («당비납부의무불이행» w y b)))
+    cond := fun w (x, y) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L001722.A31.P2")) ∧ («당비납부의무불이행» w y b)))
     --| 행위: 당헌정함 (정당 x 가 당헌에 인계의무자 y 를 정함)
     act := fun w (x, y) => («당헌정함» w x y) }
 
@@ -1920,7 +1918,7 @@ def A35.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 중앙당 (x 는 정당의 중앙당), 시도당 (x 는 시ㆍ도당)
     subject := fun w (x, c, a, e) => ((«중앙당» w x) ∨ («시도당» w x))
     --| 조건: 12월31일현재 (매년 12월 31일 현재로), 활동개황 (c 는 당원수 및 활동개황)
-    cond := fun w (x, c, a, e) => ((OT.evaluative "매년 12월 31일 현재로" "L001722.A35.P1" w a) ∧ («활동개황» w c) ∧ Sym.«행위자» w a x)
+    cond := fun w (x, c, a, e) => ((«□현재» (.dayOfYear 12 31) w a) ∧ («활동개황» w c) ∧ Sym.«행위자» w a x)
     --| 행위: 보고 (c 는 사건 e 로 보고되는 내용(당원수·활동개황 등)), 관할선관위 (x 는 관할 선거관리위원회), 기한내 (다음 연도 2월 15일(시ㆍ도당은 1월 31일)까지)
     act := fun w (x, c, a, e) => (∃ y : Entity, (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («관할선관위» w y) ∧ (Sym.timely "다음 연도 2월 15일(시ㆍ도당은 1월 31일)까지" "L001722.A35.P1" w a e)))) }
 
@@ -1932,7 +1930,7 @@ def A35.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 중앙당 (x 는 정당의 중앙당)
     subject := fun w (x, c, a, e) => («중앙당» w x)
     --| 조건: 12월31일현재 (매년 12월 31일 현재로), 정책추진내용 (c 는 당해 연도 정책추진내용과 추진결과 및 주요정책추진계획)
-    cond := fun w (x, c, a, e) => ((OT.evaluative "매년 12월 31일 현재로" "L001722.A35.P1" w a) ∧ («정책추진내용» w c) ∧ Sym.«행위자» w a x)
+    cond := fun w (x, c, a, e) => ((«□현재» (.dayOfYear 12 31) w a) ∧ («정책추진내용» w c) ∧ Sym.«행위자» w a x)
     --| 행위: 보고 (c 는 사건 e 로 보고되는 내용(당원수·활동개황 등)), 중앙선관위 (x 는 중앙선거관리위원회)
     act := fun w (x, c, a, e) => (∃ y : Entity, (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («중앙선관위» w y)))) }
 
@@ -1946,7 +1944,7 @@ def A35.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 흠결발생 (x 에게 제17조·제18조 요건의 흠결이 e 시점에 생김)
     cond := fun w (x, c, a, e) => («흠결발생» w x a)
     --| 행위: 보고 (c 는 사건 e 로 보고되는 내용(당원수·활동개황 등)), 관할선관위 (x 는 관할 선거관리위원회), 흠결후14일내 (흠결이 생긴 날부터 14일 이내에)
-    act := fun w (x, c, a, e) => (∃ y : Entity, (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («관할선관위» w y) ∧ (Sym.timely "흠결이 생긴 날부터 14일 이내에" "L001722.A35.P2" w a e)))) }
+    act := fun w (x, c, a, e) => (∃ y : Entity, (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («관할선관위» w y) ∧ («흠결후□» (.bound .le (.period { days := 14 })) w a e)))) }
 
 --| 정당법 · L001722.A35.P3 · 규범 N4 (obligation)
 --| 참조: 제37조제3항
@@ -1956,7 +1954,7 @@ def A35.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 중앙당 (x 는 정당의 중앙당)
     subject := fun w (x, c, a, e) => («중앙당» w x)
     --| 조건: 12월31일현재 (매년 12월 31일 현재로), 당원협의회현황 (c 는 제37조제3항 당원협의회 현황(사무소 현황 포함))
-    cond := fun w (x, c, a, e) => ((OT.evaluative "매년 12월 31일 현재로" "L001722.A35.P1" w a) ∧ («당원협의회현황» w c) ∧ Sym.«행위자» w a x)
+    cond := fun w (x, c, a, e) => ((«□현재» (.dayOfYear 12 31) w a) ∧ («당원협의회현황» w c) ∧ Sym.«행위자» w a x)
     --| 행위: 보고 (c 는 사건 e 로 보고되는 내용(당원수·활동개황 등)), 중앙선관위 (x 는 중앙선거관리위원회), 기한내 (다음 연도 2월 15일(시ㆍ도당은 1월 31일)까지)
     act := fun w (x, c, a, e) => (∃ y : Entity, (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («중앙선관위» w y) ∧ (Sym.timely "다음 연도 2월 15일(시ㆍ도당은 1월 31일)까지" "L001722.A35.P1" w a e)))) }
 
@@ -2471,7 +2469,8 @@ def A49.P1.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A49.N1 w (x, y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 정당법 · L001722.A49.P1.I2 · 형벌 (재량, 법원)
 def A49.P1.I2 : SanctionB :=
@@ -2481,7 +2480,8 @@ def A49.P1.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A49.N2 w (x, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 정당법 · L001722.A49.P1.I3 · 형벌 (재량, 법원)
 def A49.P1.I3 : SanctionB :=
@@ -2491,7 +2491,8 @@ def A49.P1.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y z : Entity, (Sym.NormB.violatedBy A49.N3 w (x, y, z)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 정당법 · L001722.A52.P1 · 형벌 (필수, 법원)
 def A52.P1 : SanctionB :=
@@ -2501,7 +2502,8 @@ def A52.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ b c d e : Entity, (Sym.NormB.violatedBy A52.N1 w (x, e, c, b, d)))
     capOk := fun w x m => (True → m ≤ 6000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 6000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 정당법 · L001722.A52.P2 · 형벌 (필수, 법원)
 def A52.P2 : SanctionB :=
@@ -2511,7 +2513,8 @@ def A52.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ b c d e : Entity, (Sym.NormB.violatedBy A52.N2 w (x, e, c, b, d)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 정당법 · L001722.A53 · 형벌 (필수, 법원)
 def A53.N1 : SanctionB :=
@@ -2521,7 +2524,8 @@ def A53.N1 : SanctionB :=
     --| 부과 요건: 위법발기인당원 (x 는 제22조 제1항 단서를 위반하여 정당의 발기인이나 당원이 된 자)
     trigger := fun w x => («위법발기인당원» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 1000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 정당법 · L001722.A54 · 형벌 (필수, 법원)
 def A54 : SanctionB :=
@@ -2529,9 +2533,10 @@ def A54 : SanctionB :=
     --| 주체: 강요 (x 가 y 에게 정당가입 또는 탈당을 강요한다)
     subject := fun w x => (∃ y : Entity, («강요» w x y))
     --| 부과 요건: 강요 (x 가 y 에게 정당가입 또는 탈당을 강요한다), 위반 (x 가 규범 y 를 위반한다), 제42조1항규범 (강제입당 등의 금지 제1항 (본인의 자유의사에 의한 승낙 없이 정당가입 또는 탈당을 강요당하지 아니함))
-    trigger := fun w x => (∃ y : Entity, ((«강요» w x y) ∧ ((«위반» w x y) ∧ («제42조1항규범» w y))))
+    trigger := fun w x => (∃ y : Entity, ((«강요» w x y) ∧ ((«위반» w x y) ∧ («□규범» (.ref "L001722.A42.P1") w y))))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 정당법 · L001722 · 형벌 (필수, 법원)
 def A55.P1 : SanctionB :=
@@ -2551,7 +2556,8 @@ def A56 : SanctionB :=
     --| 부과 요건: 강요열람 (사건 e 로 당원명부의 열람을 강요함, x 가 행위자)
     trigger := fun w x => (∃ e : Entity, («강요열람/1» w e))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 정당법 · L001722.A59.P1 · 징역 (재량, 법원)
 def A59.P1 : SanctionB :=
@@ -2571,7 +2577,8 @@ def A61.P1 : SanctionB :=
     --| 부과 요건: 창당준비활동방해 (행위자 x 가 사건 e 에서 위계 또는 위력으로 창당준비활동을 방해한다), 창당준비위원회기능상실 (사건 e 의 결과 창당준비위원회 y 의 기능이 상실 또는 일시 정지된다)
     trigger := fun w x => (∃ e y : Entity, ((«창당준비활동방해» w x e) ∧ («창당준비위원회기능상실» w e y) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 정당법 · L001722.A61.P2 · 형벌 (필수, 법원)
 def A61.P2 : SanctionB :=

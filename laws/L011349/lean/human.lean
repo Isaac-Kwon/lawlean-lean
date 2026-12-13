@@ -55,7 +55,6 @@ opaque «자료제출요청/4» : World → Entity → Entity → Entity → Ent
 opaque «장» : World → Entity → Entity → Prop
 opaque «재외국민보호영사조력법» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
-opaque «제10조의2제2항» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «지원요청/1» : World → Entity → Prop
 opaque «집행계획수립/3» : World → Entity → Entity → Entity → Prop
@@ -71,6 +70,8 @@ opaque «행정재정지원/1» : World → Entity → Prop
 opaque «현황관리/1» : World → Entity → Prop
 opaque «협력요청/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
+
+opaque «□죄범» : Quantity.Value → World → Entity → Prop
 
 opaque «구조구급목적» : World → Entity → Prop
 
@@ -279,8 +280,6 @@ opaque «응급처치계획수립» : World → Entity → Entity → Prop
 opaque «응급처치계획시행» : World → Entity → Entity → Prop
 
 opaque «계획» : World → Entity → Prop
-
-opaque «의료법27조예외» : World → Entity → Prop
 
 opaque «응급처치범위초과금지» : World → Entity → Prop
 
@@ -706,10 +705,6 @@ opaque «감경» : World → Entity → Entity → Prop
 
 opaque «면제형» : World → Entity → Entity → Prop
 
-opaque «제4조3항구출» : World → Entity → Entity → Prop
-
-opaque «제13조1항활동» : World → Entity → Entity → Prop
-
 opaque «교육훈련프로그램» : World → Entity → Prop
 
 opaque «교육훈련» : World → Entity → Prop
@@ -785,8 +780,6 @@ opaque «허위통보» : World → Entity → Prop
 opaque «벌금부과» : World → Entity → Prop
 
 opaque «심신장애상태폭행행사» : World → Entity → Prop
-
-opaque «제13조2항죄범» : World → Entity → Prop
 
 opaque «형법10조1항2항적용» : World → Entity → Prop
 
@@ -1991,7 +1984,7 @@ def A22_2.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, c, y, n) => True
     --| 행위: 응급의료정보요청 (사건 e 에서 x 가 응급의료정보통신망을 통해 y 에게 정보 c 를 요청한다), 업무수행필요정보 (c 는 제10조의2제2항(제3호·제4호 제외) 업무 수행에 필요한 정보), 응급환자신원정보 (c 는 응급환자의 성명·연락처·주소 등 신원을 파악할 수 있는 정보), 응급환자진단상태정보 (c 는 응급환자의 주된 증상·사망 여부·상해 경중 등 진단 및 상태에 관한 정보), 응급의료정보통신망 (응급의료정보통신망 (응급의료에 관한 법률 제15조))
-    act := fun w (x, e, c, y, n) => (∃ c : Entity, ((«응급의료정보요청» w e x y c) ∧ ((∃ auto3 : Entity, ((«제10조의2제2항» w auto3) ∧ («업무수행필요정보» w c auto3))) ∨ («응급환자신원정보» w c) ∨ («응급환자진단상태정보» w c)) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («응급의료정보통신망» w n) ∧ Sym.«대상» w e n)) }
+    act := fun w (x, e, c, y, n) => (∃ c : Entity, ((«응급의료정보요청» w e x y c) ∧ ((∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L011349.A10_2.P2")) ∧ («업무수행필요정보» w c auto3))) ∨ («응급환자신원정보» w c) ∨ («응급환자진단상태정보» w c)) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («응급의료정보통신망» w n) ∧ Sym.«대상» w e n)) }
 
 --| 119구조ㆍ구급에 관한 법률 · L011349.A23.P1 · 규범 N1 (obligation)
 --| 수립·시행 두 행위를 하나의 의무로 묶음
@@ -2189,7 +2182,7 @@ def A29_3.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k) => («법원» w x)
     --| 조건: 심신장애상태폭행행사 (x 가 음주 또는 약물로 인한 심신장애 상태에서 폭행 또는 협박을 행사함), 제13조2항죄범 (x 가 제13조제2항의 죄(구조ㆍ구급활동 방해)를 범함)
-    cond := fun w (x, k) => ((«심신장애상태폭행행사» w k) ∧ («제13조2항죄범» w k) ∧ Sym.«행위자» w k x)
+    cond := fun w (x, k) => ((«심신장애상태폭행행사» w k) ∧ («□죄범» (.ref "L011349.A13.P2") w k) ∧ Sym.«행위자» w k x)
     --| 행위: 형법10조1항2항적용 (x 에게 형법 제10조제1항 및 제2항(심신장애 책임 감면·감경)을 적용함)
     act := fun w (x, k) => («형법10조1항2항적용» w x) }
 
@@ -2213,7 +2206,8 @@ def A29_2.P1 : SanctionB :=
     --| 부과 요건: 통보불이행 (x 가 제23조의3제1항에 따른 통보를 하지 아니함), 허위통보 (x 가 거짓으로 통보함)
     trigger := fun w x => ((«통보불이행» w x) ∨ («허위통보» w x))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 119구조ㆍ구급에 관한 법률 · L011349 · 과태료 (필수, 소방청장등 또는 관계행정기관장)
 def A30.P1 : SanctionB :=

@@ -62,6 +62,9 @@ opaque «통보/1» : World → Entity → Prop
 opaque «필요자료» : World → Entity → Entity → Prop
 opaque «활성화구역승인예정» : World → Entity → Prop
 
+opaque «□지정교육기관» : Quantity.Value → World → Entity → Prop
+opaque «□해당자» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
@@ -540,8 +543,6 @@ opaque «대통령령에따른지정» : World → Entity → Prop
 def «대통령령에따른지정».delegated : Delegated Unit :=
   { src := "L014125.A26.P1", instrument := "대통령령", what := "교육기관 지정의 방법과 절차" }
 
-opaque «제1항지정교육기관» : World → Entity → Prop
-
 opaque «차임» : World → Entity → Entity → Prop
 
 opaque «청구» : World → Entity → Prop
@@ -652,8 +653,6 @@ opaque «공고된영업» : World → Entity → Prop
 opaque «영업등록» : World → Entity → Entity → Prop
 
 opaque «사전사업조정협의» : World → Entity → Entity → Prop
-
-opaque «제1항제4호해당자» : World → Entity → Prop
 
 opaque «유통산업발전법등록» : World → Entity → Prop
 
@@ -1782,7 +1781,7 @@ def A26.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, e, y, c) => («중소벤처기업부장관» w x)
     --| 조건: 제1항지정교육기관 (x 는 제1항에 따라 지정된 교육기관), 교육프로그램 (x 는 교육 프로그램)
-    cond := fun w (x, e, y, c) => (∃ p : Entity, ((«제1항지정교육기관» w y) ∧ («교육프로그램» w p)))
+    cond := fun w (x, e, y, c) => (∃ p : Entity, ((«□지정교육기관» (.ref "L014125.A26.P1") w y) ∧ («교육프로그램» w p)))
     --| 행위: 지원 (사건 e 에서 행위자가 상대방에게 비용을 지원함), 예산범위내 (지원이 예산 범위 안에서 이루어짐)
     act := fun w (x, e, y, c) => (∃ e c : Entity, ((«지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (OT.evaluative "예산의 범위에서" "L014125.A26.P2" w e))) }
 
@@ -1896,7 +1895,7 @@ def A31.N3 : NormB (Entity × Entity) :=
     --| 행위: 영업등록 (x 가 영업 y 를 시장ㆍ군수ㆍ구청장에게 등록한다), 시장군수구청장 (x 는 시장·군수·구청장), 사전사업조정협의 (사건 e 는 지역상생협의체와 사전사업조정에 대한 협의이다)
     act := fun w (x, i) => (∃ e : Entity, ((«영업등록» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«시장군수구청장» w auto14) ∧ Sym.«상대방» w e auto14)) ∧ («사전사업조정협의» w e i)))
     --| 면제: 제1항제4호해당자 (x 는 제1항제4호에 해당하는 자), 유통산업발전법등록 (x 가 유통산업발전법 제8조에 따른 등록을 마쳤다)
-    exempt := fun w (x, i) => ((«제1항제4호해당자» w x) ∧ («유통산업발전법등록» w x)) }
+    exempt := fun w (x, i) => ((«□해당자» (.ref "L014125.A31.P1.I4") w x) ∧ («유통산업발전법등록» w x)) }
 
 --| 지역상권 상생 및 활성화에 관한 법률 · L014125.A32.P1 · 규범 N1 (permission)
 def A32.N1 : NormB (Entity × Entity × Entity) :=

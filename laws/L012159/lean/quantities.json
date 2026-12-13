@@ -1,0 +1,302 @@
+{
+ "counts": {
+  "ordinal": 5,
+  "typed": 14,
+  "typed_denotes": 1,
+  "typed_generic": 7,
+  "typed_span": 6
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년",
+   "owner": "A6.N7",
+   "src": "L012159.A6.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "30일이내",
+   "owner": "A6.N8",
+   "src": "L012159.A6.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재적위원3분의2찬성",
+   "owner": "A9.N3",
+   "src": "L012159.A9.P3",
+   "status": "typed",
+   "stem": "재적위원□찬성",
+   "values": [
+    {
+     "den": 3,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "3급이상공무원",
+   "owner": "A18.N4",
+   "src": "L012159.A18.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "4급또는5급공무원",
+   "owner": "A18.N5",
+   "src": "L012159.A18.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "6급이하공무원",
+   "owner": "A18.N6",
+   "src": "L012159.A18.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제5조업무",
+   "owner": "A22.N1",
+   "src": "L012159.A22",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012159.A5"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "3개월이내",
+   "owner": "A29.N2",
+   "src": "L012159.A29.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제1심판결선고",
+   "owner": "A29.N3",
+   "src": "L012159.A29.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "6개월이내",
+   "owner": "A29.N3",
+   "src": "L012159.A29.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제2심제3심판결선고",
+   "owner": "A29.N3",
+   "src": "L012159.A29.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "3개월이내",
+   "owner": "A29.N3",
+   "src": "L012159.A29.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항의경우",
+   "owner": "A29.N4",
+   "src": "L012159.A29.P2",
+   "status": "typed",
+   "stem": "□의경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012159.A29.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "형사소송기간7일",
+   "owner": "A29.N4",
+   "src": "L012159.A29.P2",
+   "status": "typed",
+   "stem": "형사소송기간□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "3개월이내",
+   "owner": "A30.N2",
+   "src": "L012159.A30.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따라검증",
+   "owner": "A36.N2",
+   "src": "L012159.A36.P2",
+   "status": "typed",
+   "stem": "□에따라검증",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012159.A36.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "3일전까지",
+   "owner": "A36.N3",
+   "src": "L012159.A36.P2",
+   "status": "typed",
+   "stem": "□전까지",
+   "values": [
+    {
+     "days": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항에따른검증실시통보서",
+   "owner": "A36.N4",
+   "src": "L012159.A36.P3",
+   "status": "typed",
+   "stem": "□에따른검증실시통보서",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012159.A36.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "3개월이내",
+   "owner": "A47.N1",
+   "src": "L012159.A47.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

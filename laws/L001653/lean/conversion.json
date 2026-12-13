@@ -1,26 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T1gaewolgyeonggwa",
-   "term": "<<1개월경과>>"
-  },
-  {
-   "ident": "T20il",
-   "term": "<<20일>>"
-  },
-  {
-   "ident": "T30il",
-   "term": "<<30일>>"
-  },
-  {
-   "ident": "T3gaewolinae",
-   "term": "<<3개월이내>>"
-  },
-  {
-   "ident": "T3bae",
-   "term": "<<3배>>"
-  },
-  {
    "ident": "T5geupgongmuwon",
    "term": "<<5급공무원>>"
   },
@@ -57,10 +37,6 @@
    "term": "<<5급이상임용시험>>"
   },
   {
-   "ident": "T60il",
-   "term": "<<60일>>"
-  },
-  {
    "ident": "T6geupgongmuwon",
    "term": "<<6급공무원>>"
   },
@@ -73,8 +49,16 @@
    "term": "<<6급이하승진>>"
   },
   {
-   "ident": "T7il",
-   "term": "<<7일>>"
+   "ident": "QGuseong",
+   "term": "<<□구성>>"
+  },
+  {
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QEttareum",
+   "term": "<<□에따름>>"
   },
   {
    "ident": "Gasandaesang",
@@ -749,8 +733,8 @@
    "term": "<<긴급결원보충필요>>"
   },
   {
-   "ident": "Nameungigan2gaewoliha",
-   "term": "<<남은기간2개월이하>>"
+   "ident": "NameungiganQ",
+   "term": "<<남은기간□>>"
   },
   {
    "ident": "Napbugigannaeminap",
@@ -3205,8 +3189,8 @@
    "term": "<<접수/1>>"
   },
   {
-   "ident": "Jeopsuilbuteo5ilinae",
-   "term": "<<접수일부터5일이내>>"
+   "ident": "JeopsuilbuteoQ",
+   "term": "<<접수일부터□>>"
   },
   {
    "ident": "Jeonggyugongmuwon",
@@ -3317,24 +3301,8 @@
    "term": "<<제1인사위원회위원>>"
   },
   {
-   "ident": "Je1hanggwangye",
-   "term": "<<제1항관계>>"
-  },
-  {
-   "ident": "Je1hangettareum",
-   "term": "<<제1항에따름>>"
-  },
-  {
-   "ident": "Je25joui2",
-   "term": "<<제25조의2>>"
-  },
-  {
    "ident": "Je25joui2daesang",
    "term": "<<제25조의2대상>>"
-  },
-  {
-   "ident": "Je25joui3",
-   "term": "<<제25조의3>>"
   },
   {
    "ident": "Je25joui3daesang",
@@ -3347,30 +3315,6 @@
   {
    "ident": "Je2insawiwonhoewiwon",
    "term": "<<제2인사위원회위원>>"
-  },
-  {
-   "ident": "Je2hangguseong",
-   "term": "<<제2항구성>>"
-  },
-  {
-   "ident": "Je31jo",
-   "term": "<<제31조>>"
-  },
-  {
-   "ident": "Je3hosayu",
-   "term": "<<제3호사유>>"
-  },
-  {
-   "ident": "Je57jo",
-   "term": "<<제57조>>"
-  },
-  {
-   "ident": "Je58jo",
-   "term": "<<제58조>>"
-  },
-  {
-   "ident": "Je61jo",
-   "term": "<<제61조>>"
   },
   {
    "ident": "Jegong",
@@ -3505,8 +3449,8 @@
    "term": "<<주민봉사자>>"
   },
   {
-   "ident": "JunyongJe46jo",
-   "term": "<<준용_제46조>>"
+   "ident": "JunyongQ",
+   "term": "<<준용_□>>"
   },
   {
    "ident": "Junyongganeung",

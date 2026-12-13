@@ -106,6 +106,8 @@ opaque «허가대상사용/3» : World → Entity → Entity → Entity → Pro
 opaque «협조/1» : World → Entity → Prop
 opaque «활성화필요» : World → Entity → Prop
 
+opaque «접수후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «정보보호산업진흥목적» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
@@ -549,8 +551,6 @@ opaque «정보보호피해» : World → Entity → Prop
 opaque «조정안작성» : World → Entity → Entity → Prop
 
 opaque «조정신청접수» : World → Entity → Entity → Prop
-
-opaque «접수후60일이내» : World → Entity → Entity → Prop
 
 opaque «기한연장사유명시» : World → Entity → Entity → Prop
 
@@ -1582,7 +1582,7 @@ def A26.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 조정신청접수 (신청 k 를 조정위원회 x 가 접수함)
     cond := fun w (x, k, a) => ((«신청인수리» w x k) ∧ («조정신청접수» w a k) ∧ Sym.«행위자» w a x)
     --| 행위: 조정안작성 (사건 e 로 조정위원회가 신청 k 에 대한 조정안을 작성함), 접수후60일이내 (사건 a 가 신청 k 접수 후 60일 이내에 일어남)
-    act := fun w (x, k, a) => (∃ e c : Entity, ((«조정안작성» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («접수후60일이내» w e a)))
+    act := fun w (x, k, a) => (∃ e c : Entity, ((«조정안작성» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («접수후□» (.bound .le (.period { days := 60 })) w e a)))
     --| 면제: 기한연장사유명시 (사건 e 로 연장 사유와 기한을 명시함), 부득이한사정 (x 는 부득이한 사정)
     exempt := fun w (x, k, a) => ¬ (∃ e : Entity, ((«기한연장사유명시» w e a) ∧ (OT.evaluative "부득이한 사정" "L012310.A26.P2" w e))) }
 
@@ -1643,7 +1643,7 @@ def A29.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 제시받음 (사건 e 에서 당사자 x 가 조정위원회 y 로부터 조정안 c 를 제시받음), 기간 (x 는 기간 (시점에서 시점까지))
     cond := fun w (x, y, c, a) => ((«제시받음/4» w a x y c) ∧ (∃ d : Entity, ((«날» w d) ∧ («기간/2» w a d))))
     --| 행위: 수락여부통보 (사건 e 에서 당사자 x 가 조정위원회 y 에게 조정안 수락여부 c 를 통보함), 15일이내 (사건 a 가 사건 e 로부터 15일 이내에 일어남)
-    act := fun w (x, y, c, a) => (∃ e : Entity, ((«수락여부통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ (Sym.evaluative2 "15일 이내" "L012310.A29.P2" w e a))) }
+    act := fun w (x, y, c, a) => (∃ e : Entity, ((«수락여부통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ days := 15 }) w e a))) }
 
 --| 정보보호산업의 진흥에 관한 법률 · L012310.A29.P3 · 규범 N4 (obligation)
 def A29.N4 : NormB (Entity × Entity × Entity) :=

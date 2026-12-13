@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000743
 open Lawlean Lawlean.Sym
 
-opaque «2개월이내» : World → Entity → Prop
-opaque «6개월이내» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «경비지원/1» : World → Entity → Prop
 opaque «계획수립/1» : World → Entity → Prop
@@ -94,6 +92,8 @@ opaque «협동사업추진/1» : World → Entity → Prop
 opaque «협력요청/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□예보» : Quantity.Value → World → Entity → Prop
 
 opaque «국가기상업무» : World → Entity → Prop
 
@@ -492,8 +492,6 @@ opaque «요청받음» : World → Entity → Entity → Prop
 opaque «기상예보업자» : World → Entity → Prop
 
 opaque «등록예보제공» : World → Entity → Entity → Prop
-
-opaque «제14조의3예보» : World → Entity → Prop
 
 opaque «수치예보시스템» : World → Entity → Prop
 
@@ -919,10 +917,6 @@ opaque «형법형벌규정» : World → Entity → Prop
 opaque «징역» : World → Entity → Prop
 
 opaque «특보행위» : World → Entity → Prop
-
-opaque «징역3년이하» : World → Entity → Prop
-
-opaque «벌금3천만원이하» : World → Entity → Prop
 
 opaque «기상현상변화조절목적행위» : World → Entity → Entity → Prop
 
@@ -1754,7 +1748,7 @@ def A17.N1 : NormB (Entity × Entity) :=
     --| 행위: 특보 (중대한 재해 예상 시 주의 환기 또는 경고 예보)
     act := fun w (x, e) => (∃ c : Entity, ((«특보» w c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c))
     --| 면제: 국방목적 (국방상의 목적을 위한 행위), 기상예보업자 (x 는 기상산업진흥법상 기상예보업의 등록을 한 자), 등록예보제공 (사건 e 에서 x 가 예보를 제공한다 (등록된 기상예보업자가 행하는 경우)), 항공기상예보 (c 는 사건 k 의 항공기 운항 안전을 위한 예보 내용), 제14조의3예보 (제14조의3제1항에 따른 예보)
-    exempt := fun w (x, e) => ((OT.evaluative "국방상의 목적을 위한 경우" "L000743.A17.I1" w e) ∨ ((∃ b : Entity, ((«기상예보업자» w b) ∧ Sym.«행위자» w e b ∧ («등록예보제공» w e b))) ∧ ¬ («항공기상예보/1» w e) ∧ ¬ («제14조의3예보» w e))) }
+    exempt := fun w (x, e) => ((OT.evaluative "국방상의 목적을 위한 경우" "L000743.A17.I1" w e) ∨ ((∃ b : Entity, ((«기상예보업자» w b) ∧ Sym.«행위자» w e b ∧ («등록예보제공» w e b))) ∧ ¬ («항공기상예보/1» w e) ∧ ¬ («□예보» (.ref "L000743.A14_3") w e))) }
 
 --| 기상법 · L000743.A17_2.P1 · 규범 N1 (permission)
 --| 개발ㆍ운영 할 수 있다 — 개발과 운영을 하나의 행위로 묶음; 예보 생산 지원 목적은 cond 의 생산지원 술어로 표현
@@ -2180,7 +2174,7 @@ def A35_4.N1 : NormB (Entity × Entity) :=
     --| 조건: 교육기관 (x 는 제35조의3제1항에 따라 지정된 교육기관), 지정 (사건 e 로 기상청장이 교육기관 y 를 지정함), 시정사유
     cond := fun w (x, i) => ((«교육기관» w i) ∧ («지정» w x i) ∧ («시정사유» w i))
     --| 행위: 명령 (x 는 명령 (재판장·수명법관 등의 재판)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i) => (∃ e c : Entity, ((«명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«내용» w e c ∧ («기간» w c) ∧ (∃ auto5 : Entity, ((«2개월이내» w auto5) ∧ («기간길이» w c auto5))))) }
+    act := fun w (x, i) => (∃ e c : Entity, ((«명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«내용» w e c ∧ («기간» w c) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.bound .le (.period { months := 2 }))) ∧ («기간길이» w c auto5))))) }
 
 --| 기상법 · L000743.A35_4.P2 · 규범 N2 (permission)
 --| 제1호(부정지정)는 지정취소 의무(N2 단서), 그 외 재량
@@ -2192,7 +2186,7 @@ def A35_4.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 교육기관 (x 는 제35조의3제1항에 따라 지정된 교육기관), 지정 (사건 e 로 기상청장이 교육기관 y 를 지정함), 지정취소사유
     cond := fun w (x, i, k) => ((«교육기관» w i) ∧ («지정» w x i) ∧ («지정취소사유» w i))
     --| 행위: 취소 (x 는 취소의 의사표시), 명령 (x 는 명령 (재판장·수명법관 등의 재판))
-    act := fun w (x, i, k) => (∃ e : Entity, (((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i) ∨ (∃ e c : Entity, ((«명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«내용» w e c ∧ («업무정지» w c) ∧ (∃ auto6 : Entity, ((«6개월이내» w auto6) ∧ («기간길이» w c auto6)))))))
+    act := fun w (x, i, k) => (∃ e : Entity, (((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i) ∨ (∃ e c : Entity, ((«명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«내용» w e c ∧ («업무정지» w c) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.bound .le (.period { months := 6 }))) ∧ («기간길이» w c auto6)))))))
     --| 면제: 중대사유 (제1호에 해당하는 사유 (거짓 기타 부정한 방법으로 지정을 받음))
     exempt := fun w (x, i, k) => (¬ («중대사유» w i) ∧ False)
     --| 대체 이행: -
@@ -2515,7 +2509,8 @@ def A48.P1 : SanctionB :=
     --| 부과 요건: 특보행위 (x 가 특보를 함 (제17조 각 호 외의 부분 본문 위반 행위))
     trigger := fun w x => (∀ x : Entity, ((«특보행위» w x) → (Sym.NormB.violatedBy A17.N1 w (x, x))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 기상법 · L000743.A49 · 형벌 (필수, 법원)
 def A49.P1 : SanctionB :=
@@ -2525,7 +2520,8 @@ def A49.P1 : SanctionB :=
     --| 부과 요건: 기상현상변화조절목적행위 (e 는 행위자 x 가 기상현상을 변화시키거나 조절하는 것을 목적으로 하는 행위임)
     trigger := fun w x => (∃ e : Entity, («기상현상변화조절목적행위» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 기상법 · L000743.A50 · 벌금 (필수, 법원)
 def A50.P1 : SanctionB :=

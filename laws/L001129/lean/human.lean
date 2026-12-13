@@ -38,6 +38,8 @@ opaque «폐기/1» : World → Entity → Prop
 opaque «형선고/1» : World → Entity → Prop
 opaque «회보사건» : World → Entity → Entity → Prop
 
+opaque «□용도외목적» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적선언» : World → Entity → Prop
 
 opaque «자격정지» : World → Entity → Prop
@@ -163,8 +165,6 @@ opaque «누설» : World → Entity → Entity → Prop
 opaque «수사자료표관리자» : World → Entity → Prop
 
 opaque «취득» : World → Entity → Entity → Prop
-
-opaque «제1항용도외목적» : World → Entity → Entity → Prop
 
 opaque «회보받음» : World → Entity → Entity → Prop
 
@@ -388,7 +388,7 @@ def A6.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, e) => ((«범죄경력자료» w i) ∨ («수사경력자료» w i))
     --| 행위: 취득 (x 가 범죄경력자료 또는 수사경력자료 i 를 취득함), 제1항용도외목적 (사건 e 의 목적이 제1항에서 정하는 경우 외의 용도 사용 목적임)
-    act := fun w (x, i, e) => ((«취득» w x i) ∧ («제1항용도외목적» w e x)) }
+    act := fun w (x, i, e) => ((«취득» w x i) ∧ («□용도외목적» (.ref "L001129.A6.P1") w e x)) }
 
 --| 형의 실효 등에 관한 법률 · L001129.A6.P4 · 규범 N4 (prohibition)
 def A6.N4 : NormB (Entity × Entity × Entity) :=

@@ -464,6 +464,7 @@ def A20.P1 : SanctionB :=
     subject := fun w x => True
     trigger := fun w x => (∃ e : Entity, (Wiban w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L009594

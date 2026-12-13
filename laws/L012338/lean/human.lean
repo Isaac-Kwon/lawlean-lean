@@ -63,11 +63,6 @@ opaque «작성» : World → Entity → Entity → Prop
 opaque «장» : World → Entity → Entity → Prop
 opaque «점검평가조치» : World → Entity → Prop
 opaque «정관정함/1» : World → Entity → Prop
-opaque «제1항제1호» : World → Entity → Prop
-opaque «제1항제2호» : World → Entity → Prop
-opaque «제1항제3호» : World → Entity → Prop
-opaque «제1항제4호» : World → Entity → Prop
-opaque «제1항제5호» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제재조치/1» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
@@ -87,6 +82,15 @@ opaque «추천/1» : World → Entity → Prop
 opaque «출석/1» : World → Entity → Prop
 opaque «필요한» : World → Entity → Prop
 opaque «해당» : World → Entity → Entity → Prop
+
+opaque «□각호사실발생» : Quantity.Value → World → Entity → Prop
+opaque «□금융회사» : Quantity.Value → World → Entity → Prop
+opaque «□마목금융회사» : Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Prop
+opaque «결산후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사외이사□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -200,8 +204,6 @@ opaque «직책변경임원» : World → Entity → Prop
 
 opaque «자격요건충족여부확인» : World → Entity → Prop
 
-opaque «제1항각호사실발생» : World → Entity → Prop
-
 opaque «자격요건공시» : World → Entity → Entity → Entity → Prop
 
 opaque «자격요건보고» : World → Entity → Entity → Entity → Prop
@@ -223,8 +225,6 @@ def «주요업무».delegated : Delegated Unit :=
   { src := "L012338.A8.P1", instrument := "대통령령", what := "전략기획, 재무관리, 위험관리 및 그 밖에 이에 준하는 업무" }
 
 opaque «임기» : World → Entity → Entity → Prop
-
-opaque «3년초과» : World → Entity → Prop
 
 opaque «정관규정없음» : World → Entity → Prop
 
@@ -456,8 +456,6 @@ opaque «정관정함» : World → Entity → Entity → Prop
 
 opaque «심의의결» : World → Entity → Entity → Entity → Prop
 
-opaque «제22조1항사항» : World → Entity → Prop
-
 opaque «제22조2_1항사항» : World → Entity → Prop
 
 opaque «대통령령금융회사» : World → Entity → Prop
@@ -512,8 +510,6 @@ opaque «최대주주» : World → Entity → Entity → Prop
 opaque «특수관계인» : World → Entity → Entity → Prop
 
 opaque «감사위원회구성» : World → Entity → Prop
-
-opaque «사외이사3분의2이상» : World → Entity → Prop
 
 opaque «감사위원후보추천» : World → Entity → Entity → Prop
 
@@ -663,8 +659,6 @@ opaque «자격요건충족» : World → Entity → Prop
 
 opaque «위반이력» : World → Entity → Entity → Prop
 
-opaque «최근5년» : World → Entity → Entity → Prop
-
 opaque «금융관계법령위반» : World → Entity → Entity → Prop
 
 opaque «제재조치» : World → Entity → Entity → Prop
@@ -702,8 +696,6 @@ opaque «부실금융회사업무수행» : World → Entity → Prop
 opaque «준하는자격» : World → Entity → Prop
 def «준하는자격».delegated : Delegated Unit :=
   { src := "L012338.A26.P1.I2.S5", instrument := "대통령령", what := "가목 내지 라목에 준하는 자격 있다고 인정되는 사람의 범위" }
-
-opaque «퇴임퇴직후5년경과» : World → Entity → Prop
 
 opaque «자격요건불충족» : World → Entity → Prop
 
@@ -851,10 +843,6 @@ opaque «보험회사» : World → Entity → Prop
 
 opaque «건의» : World → Entity → Entity → Prop
 
-opaque «제2조1호가목금융회사» : World → Entity → Prop
-
-opaque «제2조1호다목마목금융회사» : World → Entity → Prop
-
 opaque «조치대상임원» : World → Entity → Prop
 
 opaque «조치대상직원» : World → Entity → Prop
@@ -862,10 +850,6 @@ opaque «조치대상직원» : World → Entity → Prop
 opaque «임원조치» : World → Entity → Entity → Prop
 
 opaque «직원조치요구» : World → Entity → Entity → Prop
-
-opaque «제1항조치» : World → Entity → Prop
-
-opaque «제2항조치» : World → Entity → Prop
 
 opaque «은행임원» : World → Entity → Prop
 
@@ -904,8 +888,6 @@ opaque «발생경위정도결과» : World → Entity → Prop
 opaque «관리의무수행» : World → Entity → Prop
 
 opaque «금융회사조치» : World → Entity → Entity → Prop
-
-opaque «제34조2항적용» : World → Entity → Entity → Prop
 
 opaque «청문» : World → Entity → Entity → Prop
 
@@ -1150,7 +1132,7 @@ def A7.N2 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 금융회사 (x 는 금융회사 (L012338.A2.I1))
     subject := fun w (x, i, a, e, c, g) => («금융회사» w x)
     --| 조건: 제1항각호사실발생 (x 에 대해 제1항 각 호의 어느 하나에 해당하는 사실이 발생함)
-    cond := fun w (x, i, a, e, c, g) => ((«제1항각호사실발생» w i) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i)
+    cond := fun w (x, i, a, e, c, g) => ((«□각호사실발생» (.ref "L012338.A7.P1") w i) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i)
     --| 행위: 자격요건공시 (사건 e 에서 사실 c 와 자격요건 적합 여부·사유를 공시함), 지체없이 (지체 없이), 자격요건보고 (사건 e 에서 사실 c 와 자격요건 적합 여부·사유를 금융위원회에 보고함), 금융위원회 (x 는 금융위원회), 고시방법 (금융위원회가 정하여 고시하는 바에 따라)
     act := fun w (x, i, a, e, c, g) => (∃ e c : Entity, ((«자격요건공시/2» w e c) ∧ Sym.«행위자» w e x ∧ (Sym.timely "지체 없이" "L012338.A7.P2" w a e) ∧ Sym.«내용» w e c ∧ (∃ e2 : Entity, ((«자격요건보고/2» w e2 c) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 g ∧ («금융위원회» w g) ∧ (OT.evaluative "금융위원회가 정하여 고시하는 바에 따라" "L012338.A7.P2" w e))))) }
 
@@ -1188,7 +1170,7 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 조건: 정관규정없음 (정관에 임기에 관한 다른 규정이 없는 상태), 임기 (x 의 임기 기간)
     cond := fun w (x, t) => ((«정관규정없음» w x) ∧ («임기» w t x))
     --| 행위: 3년초과 (x 의 임기가 3년을 넘는 상태)
-    act := fun w (x, t) => ¬ («3년초과» w x)
+    act := fun w (x, t) => ¬ (Quantity.denotes w x (.bound .gt (.period { years := 3 })))
     --| 면제: 정관 (x 는 법인 y 의 정관)
     exempt := fun w (x, t) => (∃ r : Entity, ((«정관» w r x) ∧ («규정» w r))) }
 
@@ -1607,7 +1589,7 @@ def A16.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융회사 (x 는 금융회사 (L012338.A2.I1))
     subject := fun w (x, y, z) => («금융회사» w x)
     --| 조건: 정관정함 (금융회사 x 의 정관에서 y 를 정함), 심의의결 (위원회 y 가 사항 z 를 심의ㆍ의결함), 감사위원회설치 (x 는 감사위원회 (호 기준, 상법 415조의2로 본다)), 제22조1항사항 (x 는 제22조제1항 각 호에 관한 사항)
-    cond := fun w (x, y, z) => ((«정관정함» w x z) ∧ (∃ auto4 : Entity, ((«감사위원회설치» w auto4) ∧ («심의의결» w auto4 z y))) ∧ («제22조1항사항» w y))
+    cond := fun w (x, y, z) => ((«정관정함» w x z) ∧ (∃ auto4 : Entity, ((«감사위원회설치» w auto4) ∧ («심의의결» w auto4 z y))) ∧ («□사항» (.ref "L012338.A22.P1") w y))
     --| 행위: 설치 (금융회사 x 가 위원회 y 를 설치함), 보수위원회 (x 는 보수위원회)
     act := fun w (x, y, z) => (∃ auto5 : Entity, ((«보수위원회» w auto5) ∧ («설치» w x auto5)))
     --| 면제: 대통령령금융회사
@@ -1785,7 +1767,7 @@ def A19.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 사외이사3분의2이상 (x 는 감사위원의 3분의 2 이상이 사외이사인 상태)
-    act := fun w x => («사외이사3분의2이상» w x) }
+    act := fun w x => («사외이사□» (.bound .ge (.ratio (mkRat 2 3))) w x) }
 
 --| 금융회사의 지배구조에 관한 법률 · L012338.A19.P3 · 규범 N4 (obligation)
 def A19.N4 : NormB (Entity × Entity × Entity) :=
@@ -1960,7 +1942,7 @@ def A22.N5 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 임직원 (y 는 금융회사 x 의 임직원)
     cond := fun w (x, i, e, e2, c) => («임직원/1» w i)
     --| 행위: 연차보고서작성 (사건 e 에서 금융회사 x 가 연차보고서 c 를 작성), 연차보고서 (x 는 임직원 보수지급에 관한 연차보고서), 인터넷공시 (사건 e 에서 내용 c 를 인터넷 홈페이지 등에 공시), 결산후3개월이내 (사건 a 에서 e 까지 3개월 이내)
-    act := fun w (x, i, e, e2, c) => (∃ a : Entity, (∃ e2 c : Entity, ((«연차보고서작성/3» w e2 x c) ∧ («연차보고서» w c) ∧ (∃ e : Entity, ((«인터넷공시/3» w e x c) ∧ (Sym.timely "결산 후 3개월 이내에" "L012338.A22.P4" w a e)))))) }
+    act := fun w (x, i, e, e2, c) => (∃ a : Entity, (∃ e2 c : Entity, ((«연차보고서작성/3» w e2 x c) ∧ («연차보고서» w c) ∧ (∃ e : Entity, ((«인터넷공시/3» w e x c) ∧ («결산후□» (.bound .le (.period { months := 3 })) w a e)))))) }
 
 --| 금융회사의 지배구조에 관한 법률 · L012338.A22.P5 · 규범 N6 (obligation)
 --| [병렬 1/2] 각 호 사항(보수위원회 구성·권한·책임, 임원 보수총액 등) 포함 의무
@@ -2336,7 +2318,7 @@ def A34.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융위원회 (x 는 금융위원회)
     subject := fun w (x, i, f) => («금융위원회» w x)
     --| 조건: 제2조1호가목금융회사 (x 는 제2조제1호가목에 따른 금융회사 (은행)), 별표해당 (x 는 금융회사 i 가 별표 각 호의 어느 하나에 해당하는 경우), 건의 (e 는 금융감독원장의 건의 사건)
-    cond := fun w (x, i, f) => ((«제2조1호가목금융회사» w i) ∧ («별표해당» w x i) ∧ («건의» w f x))
+    cond := fun w (x, i, f) => ((«□금융회사» (.ref "L012338.A2.I1.S1") w i) ∧ («별표해당» w x i) ∧ («건의» w f x))
     --| 행위: 시정명령 (c 는 위법행위의 시정명령 조치), 기타시정조치, 금융감독원장 (x 는 금융감독원의 원장), 중지명령 (c 는 위법행위의 중지명령 조치), 경고 (c 는 금융회사에 대한 경고 조치), 주의 (c 는 금융회사에 대한 주의 조치)
     act := fun w (x, i, f) => (∃ c : Entity, ((((«시정명령» w c) ∨ («기타시정조치» w c)) ∧ Sym.«대상» w c i) ∨ (∃ g : Entity, ((«금융감독원장» w g) ∧ (∃ c : Entity, (((«중지명령» w c) ∨ («경고» w c) ∨ («주의» w c)) ∧ Sym.«대상» w c i)))))) }
 
@@ -2348,7 +2330,7 @@ def A34.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융위원회 (x 는 금융위원회)
     subject := fun w (x, i, f) => («금융위원회» w x)
     --| 조건: 제2조1호다목마목금융회사 (x 는 제2조제1호다목 또는 마목에 따른 금융회사 (보험회사 등)), 별표해당 (x 는 금융회사 i 가 별표 각 호의 어느 하나에 해당하는 경우), 건의 (e 는 금융감독원장의 건의 사건)
-    cond := fun w (x, i, f) => ((«제2조1호다목마목금융회사» w i) ∧ («별표해당» w x i) ∧ («건의» w f x))
+    cond := fun w (x, i, f) => ((«□마목금융회사» (.ref "L012338.A2.I1.S3") w i) ∧ («별표해당» w x i) ∧ («건의» w f x))
     --| 행위: 시정명령 (c 는 위법행위의 시정명령 조치), 중지명령 (c 는 위법행위의 중지명령 조치), 경고 (c 는 금융회사에 대한 경고 조치), 주의 (c 는 금융회사에 대한 주의 조치), 기타시정조치, 금융감독원장 (x 는 금융감독원의 원장)
     act := fun w (x, i, f) => (∃ c : Entity, ((((«시정명령» w c) ∨ («중지명령» w c) ∨ («경고» w c) ∨ («주의» w c) ∨ («기타시정조치» w c)) ∧ Sym.«대상» w c i) ∨ (∃ g : Entity, ((«금융감독원장» w g) ∧ (∃ c : Entity, (((«경고» w c) ∨ («주의» w c)) ∧ Sym.«대상» w c i)))))) }
 
@@ -2362,7 +2344,7 @@ def A35.N1 : NormB (Entity × Entity) :=
     --| 조건: 조치대상임원 (x 는 별표 각 호에 해당하는 금융회사의 임원(업무집행책임자 제외)), 별표각호해당 (x 가 별표 각 호의 어느 하나에 해당함)
     cond := fun w (x, c) => ((«조치대상임원» w x) ∧ («별표각호해당» w x))
     --| 행위: 임원조치 (사건 e 는 금융위원회가 임원 x 에게 하는 제1항 각 호 조치), 제1항조치 (c 는 해임요구·직무정지·문책경고·주의적 경고·주의 중 하나)
-    act := fun w (x, c) => (∃ g : Entity, (∃ e : Entity, ((«임원조치» w e x) ∧ Sym.«행위자» w e g ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c ∧ («제1항조치» w c)))) }
+    act := fun w (x, c) => (∃ g : Entity, (∃ e : Entity, ((«임원조치» w e x) ∧ Sym.«행위자» w e g ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c ∧ («□조치» (.ref "L012338.A35.P1") w c)))) }
 
 --| 금융회사의 지배구조에 관한 법률 · L012338.A35.P2 · 규범 N2 (permission)
 --| 요구 대상 금융회사; 조치 c 는 면직·정직(6개월 이내)·감봉·견책·주의 중 택일
@@ -2374,7 +2356,7 @@ def A35.N2 : NormB (Entity × Entity) :=
     --| 조건: 조치대상직원 (x 는 별표 각 호에 해당하는 금융회사의 직원(업무집행책임자 포함)), 별표각호해당 (x 가 별표 각 호의 어느 하나에 해당함)
     cond := fun w (x, c) => ((«조치대상직원» w x) ∧ («별표각호해당» w x))
     --| 행위: 직원조치요구 (사건 e 는 금융위원회가 직원 x 에 대해 제2항 각 호 조치를 금융회사에 요구함), 금융회사 (x 는 금융회사 (L012338.A2.I1)), 제2항조치 (c 는 면직·정직·감봉·견책·주의 중 하나)
-    act := fun w (x, c) => (∃ g : Entity, (∃ e : Entity, ((«직원조치요구» w e x) ∧ Sym.«행위자» w e g ∧ (∃ auto11 : Entity, ((«금융회사» w auto11) ∧ Sym.«상대방» w e auto11)) ∧ Sym.«내용» w e c ∧ («제2항조치» w c)))) }
+    act := fun w (x, c) => (∃ g : Entity, (∃ e : Entity, ((«직원조치요구» w e x) ∧ Sym.«행위자» w e g ∧ (∃ auto11 : Entity, ((«금융회사» w auto11) ∧ Sym.«상대방» w e auto11)) ∧ Sym.«내용» w e c ∧ («□조치» (.ref "L012338.A35.P2") w c)))) }
 
 --| 금융회사의 지배구조에 관한 법률 · L012338.A35.P3.I1 · 규범 N4 (permission)
 --| 제2조제1호가목 은행 임원: 금융감독원장의 건의에 따라 해임요구·직무정지 중 하나를 할 수 있음
@@ -2386,7 +2368,7 @@ def A35.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 은행임원 (x 는 은행(제2조제1호가목) 임원), 별표각호해당 (x 가 별표 각 호의 어느 하나에 해당함)
     cond := fun w (x, e, c) => ((«은행임원» w x) ∧ («별표각호해당» w x))
     --| 행위: 건의 (e 는 금융감독원장의 건의 사건), 임원조치 (사건 e 는 금융위원회가 임원 x 에게 하는 제1항 각 호 조치)
-    act := fun w (x, e, c) => (∃ e2 : Entity, ((∃ auto12 : Entity, ((«감독원장» w auto12) ∧ («건의» w e2 auto12))) ∧ («임원조치» w e x) ∧ Sym.«내용» w e c ∧ ((«제1항제1호» w c) ∨ («제1항제2호» w c)))) }
+    act := fun w (x, e, c) => (∃ e2 : Entity, ((∃ auto12 : Entity, ((«감독원장» w auto12) ∧ («건의» w e2 auto12))) ∧ («임원조치» w e x) ∧ Sym.«내용» w e c ∧ ((Quantity.denotes w c (.ref "L012338.A35.P1.I1")) ∨ (Quantity.denotes w c (.ref "L012338.A35.P1.I2"))))) }
 
 --| 금융회사의 지배구조에 관한 법률 · L012338.A35.P3.I1 · 규범 N5 (permission)
 --| 금융감독원장에게 문책경고·주의적 경고·주의 조치를 하게 할 수 있음
@@ -2398,7 +2380,7 @@ def A35.N5 : NormB (Entity × Entity) :=
     --| 조건: 은행임원 (x 는 은행(제2조제1호가목) 임원)
     cond := fun w (x, c) => («은행임원» w x)
     --| 행위: 감독원장위임조치 (사건 e 에서 금융감독원장으로 하여금 조치를 하게 함), 금융감독원장 (x 는 금융감독원의 원장)
-    act := fun w (x, c) => (∃ e : Entity, ((∃ auto13 : Entity, ((«금융감독원장» w auto13) ∧ («감독원장위임조치» w e auto13))) ∧ Sym.«내용» w e c ∧ Sym.«상대방» w e x ∧ ((«제1항제3호» w c) ∨ («제1항제4호» w c) ∨ («제1항제5호» w c)))) }
+    act := fun w (x, c) => (∃ e : Entity, ((∃ auto13 : Entity, ((«금융감독원장» w auto13) ∧ («감독원장위임조치» w e auto13))) ∧ Sym.«내용» w e c ∧ Sym.«상대방» w e x ∧ ((Quantity.denotes w c (.ref "L012338.A35.P1.I3")) ∨ (Quantity.denotes w c (.ref "L012338.A35.P1.I4")) ∨ (Quantity.denotes w c (.ref "L012338.A35.P1.I5"))))) }
 
 --| 금융회사의 지배구조에 관한 법률 · L012338.A35.P3.I2 · 규범 N6 (permission)
 --| 제2조제1호다목·마목 임원: 건의에 따라 제1항 조치 또는 감독원장에게 제3호~제5호 조치를 하게 함
@@ -2410,7 +2392,7 @@ def A35.N6 : NormB (Entity × Entity) :=
     --| 조건: 보험임원 (x 는 제2조제1호다목·마목 금융회사의 임원)
     cond := fun w (x, c) => («보험임원» w x)
     --| 행위: 건의 (e 는 금융감독원장의 건의 사건), 임원조치 (사건 e 는 금융위원회가 임원 x 에게 하는 제1항 각 호 조치), 제1항조치 (c 는 해임요구·직무정지·문책경고·주의적 경고·주의 중 하나), 감독원장위임조치 (사건 e 에서 금융감독원장으로 하여금 조치를 하게 함), 금융감독원장 (x 는 금융감독원의 원장)
-    act := fun w (x, c) => ((∃ e : Entity, ((∃ auto14 : Entity, ((«감독원장» w auto14) ∧ («건의» w e auto14))) ∧ («임원조치» w e x) ∧ Sym.«내용» w e c ∧ («제1항조치» w c))) ∨ (∃ e2 : Entity, ((∃ auto15 : Entity, ((«금융감독원장» w auto15) ∧ («감독원장위임조치» w e2 auto15))) ∧ Sym.«상대방» w e2 x ∧ Sym.«내용» w e2 c ∧ ((«제1항제3호» w c) ∨ («제1항제4호» w c) ∨ («제1항제5호» w c))))) }
+    act := fun w (x, c) => ((∃ e : Entity, ((∃ auto14 : Entity, ((«감독원장» w auto14) ∧ («건의» w e auto14))) ∧ («임원조치» w e x) ∧ Sym.«내용» w e c ∧ («□조치» (.ref "L012338.A35.P1") w c))) ∨ (∃ e2 : Entity, ((∃ auto15 : Entity, ((«금융감독원장» w auto15) ∧ («감독원장위임조치» w e2 auto15))) ∧ Sym.«상대방» w e2 x ∧ Sym.«내용» w e2 c ∧ ((Quantity.denotes w c (.ref "L012338.A35.P1.I3")) ∨ (Quantity.denotes w c (.ref "L012338.A35.P1.I4")) ∨ (Quantity.denotes w c (.ref "L012338.A35.P1.I5")))))) }
 
 --| 금융회사의 지배구조에 관한 법률 · L012338.A35.P4.I1 · 규범 N8 (permission)
 --| 금융감독원장이 금융회사에 요구
@@ -2422,7 +2404,7 @@ def A35.N8 : NormB (Entity × Entity) :=
     --| 조건: 은행직원 (x 는 제2조제1호가목 금융회사의 직원), 별표각호해당 (x 가 별표 각 호의 어느 하나에 해당함)
     cond := fun w (x, c) => ((«은행직원» w x) ∧ («별표각호해당» w x))
     --| 행위: 직원조치요구 (사건 e 는 금융위원회가 직원 x 에 대해 제2항 각 호 조치를 금융회사에 요구함), 금융회사 (x 는 금융회사 (L012338.A2.I1)), 제2항조치 (c 는 면직·정직·감봉·견책·주의 중 하나)
-    act := fun w (x, c) => (∃ g : Entity, (∃ e : Entity, ((«직원조치요구» w e x) ∧ Sym.«행위자» w e g ∧ (∃ auto16 : Entity, ((«금융회사» w auto16) ∧ Sym.«상대방» w e auto16)) ∧ Sym.«내용» w e c ∧ («제2항조치» w c)))) }
+    act := fun w (x, c) => (∃ g : Entity, (∃ e : Entity, ((«직원조치요구» w e x) ∧ Sym.«행위자» w e g ∧ (∃ auto16 : Entity, ((«금융회사» w auto16) ∧ Sym.«상대방» w e auto16)) ∧ Sym.«내용» w e c ∧ («□조치» (.ref "L012338.A35.P2") w c)))) }
 
 --| 금융회사의 지배구조에 관한 법률 · L012338.A35.P4.I2 · 규범 N9 (permission)
 --| 건의에 따라 금융위원회가 요구하거나 금융감독원장으로 하여금 요구하게 할 수 있음
@@ -2434,7 +2416,7 @@ def A35.N9 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보험직원 (x 는 제2조제1호다목·마목 금융회사의 직원), 별표각호해당 (x 가 별표 각 호의 어느 하나에 해당함)
     cond := fun w (x, c, e) => ((«보험직원» w x) ∧ («별표각호해당» w x))
     --| 행위: 건의 (e 는 금융감독원장의 건의 사건), 직원조치요구 (사건 e 는 금융위원회가 직원 x 에 대해 제2항 각 호 조치를 금융회사에 요구함), 제2항조치 (c 는 면직·정직·감봉·견책·주의 중 하나), 감독원장위임조치 (사건 e 에서 금융감독원장으로 하여금 조치를 하게 함), 금융감독원장 (x 는 금융감독원의 원장)
-    act := fun w (x, c, e) => (∃ g : Entity, ((∃ e1 : Entity, ((∃ auto17 : Entity, ((«감독원장» w auto17) ∧ («건의» w e1 auto17))) ∧ («직원조치요구» w e x) ∧ Sym.«행위자» w e g ∧ Sym.«내용» w e c ∧ («제2항조치» w c))) ∨ (∃ e2 : Entity, ((∃ auto18 : Entity, ((«금융감독원장» w auto18) ∧ («감독원장위임조치» w e2 auto18))) ∧ («직원조치요구» w e2 x) ∧ Sym.«내용» w e2 c)))) }
+    act := fun w (x, c, e) => (∃ g : Entity, ((∃ e1 : Entity, ((∃ auto17 : Entity, ((«감독원장» w auto17) ∧ («건의» w e1 auto17))) ∧ («직원조치요구» w e x) ∧ Sym.«행위자» w e g ∧ Sym.«내용» w e c ∧ («□조치» (.ref "L012338.A35.P2") w c))) ∨ (∃ e2 : Entity, ((∃ auto18 : Entity, ((«금융감독원장» w auto18) ∧ («감독원장위임조치» w e2 auto18))) ∧ («직원조치요구» w e2 x) ∧ Sym.«내용» w e2 c)))) }
 
 --| 금융회사의 지배구조에 관한 법률 · L012338.A35.P5 · 규범 N10 (permission)
 --| 관리·감독 책임 임직원에 대해 조치를 함께 하거나 요구할 수 있음; 상당한 주의를 다하면 감경 또는 면제 가능
@@ -2446,7 +2428,7 @@ def A35.N10 : NormB (Entity × Entity × Entity) :=
     --| 조건: 조치대상임원 (x 는 별표 각 호에 해당하는 금융회사의 임원(업무집행책임자 제외)), 조치대상직원 (x 는 별표 각 호에 해당하는 금융회사의 직원(업무집행책임자 포함)), 관리감독책임자 (x 는 임직원 y 에 대한 관리·감독 책임이 있는 임직원)
     cond := fun w (x, y, c) => (((«조치대상임원» w x) ∨ («조치대상직원» w x)) ∧ («관리감독책임자» w y x))
     --| 행위: 임원조치 (사건 e 는 금융위원회가 임원 x 에게 하는 제1항 각 호 조치), 제1항조치 (c 는 해임요구·직무정지·문책경고·주의적 경고·주의 중 하나)
-    act := fun w (x, y, c) => (∃ e : Entity, ((«임원조치» w e y) ∧ Sym.«내용» w e c ∧ («제1항조치» w c)))
+    act := fun w (x, y, c) => (∃ e : Entity, ((«임원조치» w e y) ∧ Sym.«내용» w e c ∧ («□조치» (.ref "L012338.A35.P1") w c)))
     --| 면제: 관리감독상당주의 (x 가 y 의 관리·감독에 상당한 주의를 다함), 조치감경면제사유 (x 가 조치 감경 또는 면제 사유를 갖춤)
     exempt := fun w (x, y, c) => ((Sym.evaluative2 "상당한 주의를 다한" "L012338.A35.P5" w y x) ∧ («조치감경면제사유» w y)) }
 
@@ -2532,7 +2514,7 @@ def A35_2.N5 : NormB (Entity × Entity) :=
     --| 조건: 금융회사조치 (c 는 금융회사 y 에 대한 제34조제1항 각 호의 조치)
     cond := fun w (c, y) => («금융회사조치» w c y)
     --| 행위: 제34조2항적용 (조치 c 는 금융회사 y 에 대해 제34조제2항 각 호에 따라 정해짐)
-    act := fun w (c, y) => («제34조2항적용» w c y) }
+    act := fun w (c, y) => («□적용» (.ref "L012338.A34.P2") w c y) }
 
 --| 금융회사의 지배구조에 관한 법률 · L012338.A36 · 규범 N1 (obligation)
 --| 제35조제1항부터 제5항까지 및 제35조의2 조치 중 해임요구·면직요구 한정; 참조 대상 조문은 vocab 에서 조치(e,x) 로 흡수
@@ -2687,7 +2669,8 @@ def A42.P1.I1 : SanctionB :=
     --| 부과 요건: 승인받음 (x 가 사건 e 에서 금융위원회의 승인을 받음), 승인신청함 (x 가 사건 e 에서 금융위원회에 승인을 신청함), 주식취득등 (x 가 사건 e 에서 금융회사 발행 주식을 취득ㆍ양수함), 위반행위 (e 는 x 가 한 제1항 위반행위이다)
     trigger := fun w x => (∃ a i : Entity, (((«승인받음» w a i) ∧ ¬ («승인신청함» w a i) ∧ («주식취득등» w a i)) ∧ («위반행위» w a i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 금융회사의 지배구조에 관한 법률 · L012338.A42.P1.I2 · 형벌 (필수, 법원)
 def A42.P1.I2 : SanctionB :=
@@ -2697,7 +2680,8 @@ def A42.P1.I2 : SanctionB :=
     --| 부과 요건: 주식처분명령위반 (x 가 사건 e 에서 제31조제3항에 따른 주식처분명령을 위반함)
     trigger := fun w x => (∃ a : Entity, («주식처분명령위반» w a x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 금융회사의 지배구조에 관한 법률 · L012338 · 간주 «임원»
 def A3.P2 : Deeming :=

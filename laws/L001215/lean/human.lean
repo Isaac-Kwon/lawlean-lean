@@ -60,14 +60,10 @@ opaque «인지첨부» : World → Entity → Prop
 opaque «작성» : World → Entity → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «제1심법원/1» : World → Entity → Prop
-opaque «제1항규정» : World → Entity → Prop
 opaque «제213조제3항» : World → Entity → Prop
 opaque «제215조» : World → Entity → Prop
-opaque «제25조제2항배상명령/1» : World → Entity → Prop
-opaque «제2항» : World → Entity → Prop
 opaque «제500조» : World → Entity → Prop
 opaque «제501조» : World → Entity → Prop
-opaque «제5항규정» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조서/1» : World → Entity → Prop
 opaque «준용/2» : World → Entity → Entity → Prop
@@ -86,6 +82,11 @@ opaque «필요» : World → Entity → Prop
 opaque «합의/1» : World → Entity → Prop
 opaque «합의/3» : World → Entity → Entity → Entity → Prop
 opaque «형사소송» : World → Entity → Prop
+
+opaque «□규정» : Quantity.Value → World → Entity → Prop
+opaque «□배상명령» : Quantity.Value → World → Entity → Prop
+
+opaque «제450조경우» : World → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -164,8 +165,6 @@ opaque «기록송부일» : World → Entity → Entity → Prop
 opaque «약식명령» : World → Entity → Prop
 
 opaque «약식명령청구» : World → Entity → Entity → Prop
-
-opaque «제450조경우» : World → Entity → Prop
 
 opaque «사형» : World → Entity → Prop
 
@@ -459,8 +458,6 @@ opaque «배상명령적용» : World → Entity → Entity → Prop
 
 opaque «무죄면소공소기각재판» : World → Entity → Entity → Prop
 
-opaque «제25조제2항배상명령» : World → Entity → Entity → Prop
-
 opaque «취소된것으로봄» : World → Entity → Prop
 
 opaque «이심사건» : World → Entity → Prop
@@ -593,8 +590,6 @@ opaque «특별규정없음» : World → Entity → Prop
 
 opaque «민사화해사항» : World → Entity → Prop
 
-opaque «제36조제39조외» : World → Entity → Prop
-
 opaque «대법원규칙위임» : World → Entity → Prop
 def «대법원규칙위임».delegated : Delegated Unit :=
   { src := "L001215.A40", instrument := "대법원규칙", what := "배상명령 절차 및 민사화해 사항의 세부 규정" }
@@ -675,7 +670,7 @@ def A22.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 약식명령청구 (c 는 사건 k 에 대한 약식명령 청구), 제450조경우 (x 는 형사소송법 제450조의 경우 (보통의 심판 약식명령청구 사건을 공판절차로 심판해야 하는 경우))
     cond := fun w (x, k, a, e) => ((«약식명령청구» w a k) ∧ ¬ («제450조경우» w k))
     --| 행위: 약식명령 (x 는 약식명령), 14일이내 (사건 a 로부터 e 까지 14일 이내)
-    act := fun w (x, k, a, e) => (∃ e : Entity, ((«약식명령» w e) ∧ Sym.«대상» w e k ∧ Sym.«행위자» w e x ∧ (Sym.timely "14일 이내" "L001215.A22" w a e))) }
+    act := fun w (x, k, a, e) => (∃ e : Entity, ((«약식명령» w e) ∧ Sym.«대상» w e k ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 14 }) w a e))) }
 
 --| 소송촉진 등에 관한 특례법 · L001215.A23.P1 · 규범 N1 (permission)
 --| 대법원규칙으로 정하는 바에 따름(위임); 6개월 기간 조건 포함
@@ -743,7 +738,7 @@ def A23.N7 : NormB (Entity) :=
     --| 조건: 사형무기장기징역금고 (사건 x 는 사형·무기 또는 장기 10년 초과 징역·금고에 해당한다)
     cond := fun w i => («사형무기장기징역금고» w i)
     --| 행위: 적용배제 (사건 x 에 대하여 제1항부터 제5항까지가 적용되지 아니한다)
-    act := fun w i => (∀ r : Entity, (((«제1항규정» w r) ∨ («제5항규정» w r)) → («적용배제» w r i)))
+    act := fun w i => (∀ r : Entity, (((«□규정» (.ref "L001215.A23.P1") w r) ∨ («□규정» (.ref "L001215.A23.P5") w r)) → («적용배제» w r i)))
     --| 면제: 특례제외사건 (사건 x 는 제6항 각 호의 사건이다)
     exempt := fun w i => (∃ c : Entity, ((«특례제외사건» w c) ∧ Sym.«대상» w c i)) }
 
@@ -1269,9 +1264,9 @@ def A33.N4 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, k) => («법원» w x)
     --| 조건: 제25조제2항배상명령 (c 는 원심이 제25조제2항에 따라 한 배상명령)
-    cond := fun w (x, k) => («제25조제2항배상명령/1» w k)
+    cond := fun w (x, k) => («□배상명령» (.ref "L001215.A25.P2") w k)
     --| 행위: -
-    act := fun w (x, k) => ¬ (∃ auto27 : Entity, ((«제2항» w auto27) ∧ («적용» w k auto27))) }
+    act := fun w (x, k) => ¬ (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.ref "L001215.A33.P2")) ∧ («적용» w k auto27))) }
 
 --| 소송촉진 등에 관한 특례법 · L001215.A33.P4 · 규범 N5 (permission)
 def A33.N5 : NormB (Entity × Entity) :=

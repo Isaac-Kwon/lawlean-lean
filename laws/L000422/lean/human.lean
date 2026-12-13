@@ -7,11 +7,7 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000422
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «1년이내» : World → Entity → Prop
 opaque «1이상» : World → Entity → Prop
-opaque «2년경과» : World → Entity → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
 opaque «갱신/1» : World → Entity → Prop
 opaque «거절» : World → Entity → Prop
@@ -112,7 +108,6 @@ opaque «재정금융지원/1» : World → Entity → Prop
 opaque «점검조사» : World → Entity → Prop
 opaque «정기적» : World → Entity → Prop
 opaque «정지기간중계속영업» : World → Entity → Prop
-opaque «제4항» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조사마침» : World → Entity → Prop
 opaque «조사목적시간신분» : World → Entity → Prop
@@ -156,6 +151,8 @@ opaque «현지조사/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «획득» : World → Entity → Entity → Prop
+
+opaque «위반행위□» : Quantity.Value → World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -302,8 +299,6 @@ opaque «지원» : World → Entity → Entity → Prop
 opaque «연구개발효율향상» : World → Entity → Prop
 
 opaque «종자산업발전» : World → Entity → Prop
-
-opaque «제1항사항» : World → Entity → Prop
 
 opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
@@ -847,10 +842,6 @@ opaque «농업관계기관» : World → Entity → Prop
 
 opaque «적용» : World → Entity → Entity → Prop
 
-opaque «제1항» : World → Entity → Prop
-
-opaque «제2항» : World → Entity → Prop
-
 opaque «대통령령위임사항» : World → Entity → Prop
 def «대통령령위임사항».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "제37조제1항 시설 기준, 제2항 면제 작물, 제4항 등록 절차 등 필요 사항" }
@@ -1330,8 +1321,6 @@ opaque «사용인» : World → Entity → Prop
 opaque «종업원» : World → Entity → Prop
 
 opaque «업무관련» : World → Entity → Entity → Prop
-
-opaque «위반행위제54조» : World → Entity → Prop
 
 opaque «벌금형과함» : World → Entity → Entity → Prop
 
@@ -2163,7 +2152,7 @@ def A27.N4 : NormB (Entity × Entity) :=
     --| 조건: 종자관리사 (x 는 종자관리사), 직무해태과오 (x 는 종자관리사가 직무를 게을리하거나 중대한 과오를 저지른 사건)
     cond := fun w (x, y) => ((«종자관리사» w y) ∧ («직무해태과오» w y))
     --| 행위: 등록취소 (사건 e 에서 행정청 x 가 등록 b 를 취소한다), 업무정지 (x 가 기관 y 에 6개월 이내 업무정지를 명함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y) => (∃ e : Entity, (((«등록취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간» w e) ∧ («1년이내» w e)))) }
+    act := fun w (x, y) => (∃ e : Entity, (((«등록취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간» w e) ∧ (Quantity.denotes w e (.bound .le (.period { years := 1 })))))) }
 
 --| 종자산업법 · L000422.A27.P5 · 규범 N5 (prohibition)
 --| 2년 경과 전 재등록 금지
@@ -2173,7 +2162,7 @@ def A27.N5 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, a) => («등록취소된사람» w x)
     --| 조건: 등록취소후경과 (사람 x 의 등록취소일로부터 시점 a 까지 2년이 지남)
-    cond := fun w (x, a) => ((«등록취소후경과» w x a) ∧ ¬ («2년경과» w x a))
+    cond := fun w (x, a) => ((«등록취소후경과» w x a) ∧ ¬ (Quantity.span .ge ({ years := 2 }) w x a))
     --| 행위: 종자관리사등록 (x 는 제27조제1항 자격기준을 갖춘 사람으로서 농림축산식품부장관에게 등록한 종자관리사)
     act := fun w (x, a) => (∃ e : Entity, ((«종자관리사등록» w e) ∧ Sym.«행위자» w e x)) }
 
@@ -2378,7 +2367,7 @@ def A36_3.N1 : NormB (Entity × Entity) :=
     --| 조건: 인증수여 (사건 e 로 개체 x 가 무병화인증을 받음)
     cond := fun w (i, a) => («인증수여» w a i)
     --| 행위: 유효기간 (등재 i 의 유효기간 기간 c), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (i, a) => (∃ c : Entity, ((«유효기간» w c i) ∧ («기간» w c) ∧ (∃ auto12 : Entity, ((«1년» w auto12) ∧ («기한» w c auto12))))) }
+    act := fun w (i, a) => (∃ c : Entity, ((«유효기간» w c i) ∧ («기간» w c) ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { years := 1 })) ∧ («기한» w c auto12))))) }
 
 --| 종자산업법 · L000422.A36_3.P2 · 규범 N2 (obligation)
 --| 원문은 유효기간 만료 전 갱신을 의무로 하나 조건 식은 유지 의사를 전제함; 조건을 유지(x,i) 로 강화하려면 조건 식 수정 필요
@@ -2441,7 +2430,7 @@ def A36_5.N3 : NormB (Entity) :=
     --| 조건: 무병화인증기관지정 (x 는 무병화인증기관의 지정)
     cond := fun w x => («무병화인증기관지정» w x)
     --| 행위: 유효기간 (등재 i 의 유효기간 기간 c)
-    act := fun w x => (∃ auto16 : Entity, ((«5년» w auto16) ∧ («유효기간» w auto16 x))) }
+    act := fun w x => (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.period { years := 5 })) ∧ («유효기간» w auto16 x))) }
 
 --| 종자산업법 · L000422.A36_5.P4 · 규범 N4 (obligation)
 --| 유효기간 끝나기 전 갱신
@@ -2752,7 +2741,7 @@ def A37.N4 : NormB (Entity) :=
     --| 조건: 농업관계기관 (x 는 농림축산식품부장관·농촌진흥청장·산림청장·시도지사·시장군수구청장·농업단체등 중 하나)
     cond := fun w x => («농업관계기관» w x)
     --| 행위: 적용 (사건 e 는 규정 y 를 x 에 적용하는 행위), 제1항 (제37조제1항), 제2항 (제37조제2항)
-    act := fun w x => (¬ (∃ auto26 : Entity, ((«제1항» w auto26) ∧ («적용» w auto26 x))) ∧ ¬ (∃ auto27 : Entity, ((«제2항» w auto27) ∧ («적용» w auto27 x)))) }
+    act := fun w x => (¬ (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.ref "L000422.A37.P1")) ∧ («적용» w auto26 x))) ∧ ¬ (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.ref "L000422.A37.P2")) ∧ («적용» w auto27 x)))) }
 
 --| 종자산업법 · L000422.A38.P1 · 규범 N1 (obligation)
 --| 자료·시료 첨부 포함
@@ -3231,11 +3220,11 @@ def A45.N5 : NormB (Entity × Entity) :=
     --| 조건: 위반생산판매종자 (x 는 이 법을 위반하여 생산되거나 판매되고 있는 종자 또는 묘), 수거 (x 가 대상 y 를 수거한다)
     cond := fun w (x, y) => ((«위반생산판매종자» w y) ∧ («수거/1» w y))
     --| 행위: 보관 (x 가 개체 i 를 판매 목적으로 보관한다), 기간 (x 는 기간 (시점에서 시점까지)), 관계공무원 (x 는 농림축산식품부장관 소속 관계 공무원)
-    act := fun w (x, y) => (∃ e : Entity, ((«보관» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto33 : Entity, ((«1년» w auto33) ∧ («기간/2» w e auto33))) ∧ («관계공무원» w e)))
+    act := fun w (x, y) => (∃ e : Entity, ((«보관» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto33 : Entity, ((Quantity.denotes w auto33 (.period { years := 1 })) ∧ («기간/2» w e auto33))) ∧ («관계공무원» w e)))
     --| 면제: 보관곤란종자 (x 는 보관하기 곤란한 종자로서 농림축산식품부장관이 고시한 종자)
     exempt := fun w (x, y) => ((«보관곤란종자» w y) ∧ («조사마침» w y))
     --| 대체 이행: 보관곤란종자 (x 는 보관하기 곤란한 종자로서 농림축산식품부장관이 고시한 종자), 준용 (x 가 규정 y 를 준용한다), 반환 (사건 e 에서 수수료 i 가 납부자에게 반환된다), 폐기 (x 가 대상 y 를 폐기한다)
-    alt := fun w (x, y) => (∃ e : Entity, (((«보관곤란종자» w y) ∧ (∃ auto34 : Entity, ((«제4항» w auto34) ∧ («준용» w e auto34)))) ∨ («반환/1» w y) ∨ («폐기/1» w y))) }
+    alt := fun w (x, y) => (∃ e : Entity, (((«보관곤란종자» w y) ∧ (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.ref "L000422.A45.P4")) ∧ («준용» w e auto34)))) ∨ («반환/1» w y) ∨ («폐기/1» w y))) }
 
 --| 종자산업법 · L000422.A45.P4 · 규범 N6 (obligation)
 --| 단서 ‘반환할 수 없을 때 폐기 가능’
@@ -3343,7 +3332,7 @@ def A47.N5 : NormB (Entity × Entity) :=
     --| 조건: 시료채취신청 (e 는 시료채취 신청 사건)
     cond := fun w (x, e) => ((«시료채취신청/1» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 공무원시료채취 (e 는 관계 공무원이 시료를 채취하는 사건), 관계공무원 (x 는 농림축산식품부장관 소속 관계 공무원), 7일이내 (7일 이내)
-    act := fun w (x, e) => (∃ f s : Entity, ((«공무원시료채취/1» w f) ∧ Sym.«대상» w f s ∧ («관계공무원» w s) ∧ (Sym.timely "7일 이내" "L000422.A47.P4" w e f))) }
+    act := fun w (x, e) => (∃ f s : Entity, ((«공무원시료채취/1» w f) ∧ Sym.«대상» w f s ∧ («관계공무원» w s) ∧ (Quantity.span .le ({ days := 7 }) w e f))) }
 
 --| 종자산업법 · L000422.A47.P4 · 규범 N6 (obligation)
 def A47.N6 : NormB (Entity × Entity) :=
@@ -3576,7 +3565,7 @@ def A55.N1 : NormB (Entity × Entity) :=
     --| 주체: 법인대표자 (x 는 법인의 대표자), 사용인 (x 는 법인 또는 개인의 사용인), 종업원 (x 는 법인 또는 개인의 종업원)
     subject := fun w (x, e) => ((«법인대표자» w x) ∨ («사용인» w x) ∨ («종업원» w x))
     --| 조건: 위반행위제54조 (e 는 제54조의 위반행위), 업무관련 (행위 e 가 법인 또는 개인의 업무에 관한 것이다)
-    cond := fun w (x, e) => ((«위반행위제54조» w e) ∧ («업무관련» w e x))
+    cond := fun w (x, e) => ((«위반행위□» (.ref "L000422.A54") w e) ∧ («업무관련» w e x))
     --| 행위: 벌금형과함 (사건 e 로 개체 x 에게 벌금형을 과한다)
     act := fun w (x, e) => (∃ z : Entity, («벌금형과함» w e z))
     --| 면제: 상당주의감독 (상당한 주의와 감독을 게을리하지 아니한 경우)

@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009683
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «7일» : World → Entity → Prop
 opaque «가공/1» : World → Entity → Prop
 opaque «감독필요» : World → Entity → Entity → Prop
 opaque «감소» : World → Entity → Prop
@@ -194,8 +191,6 @@ opaque «전시가능종» : World → Entity → Entity → Prop
 opaque «점검/1» : World → Entity → Prop
 opaque «정당한사유있음» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제1항단서» : World → Entity → Prop
-opaque «제1항에따라생물자원보전시설을등록한자» : World → Entity → Prop
 opaque «제한/1» : World → Entity → Prop
 opaque «조건부과» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
@@ -279,6 +274,22 @@ opaque «협조요청/1» : World → Entity → Prop
 opaque «환경개선특별회계재원사용» : World → Entity → Entity → Prop
 opaque «훼손/1» : World → Entity → Prop
 opaque «훼손행위/1» : World → Entity → Prop
+
+opaque «□_위반행위» : Quantity.Value → World → Entity → Prop
+opaque «□단서» : Quantity.Value → World → Entity → Prop
+opaque «□등록대상» : Quantity.Value → World → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□면제» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□에따라생물자원보전시설을등록한자» : Quantity.Value → World → Entity → Prop
+opaque «□조치하였음» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□허가» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□허가대상» : Quantity.Value → World → Entity → Prop
+opaque «실형집행종료후미경과□» : Quantity.Value → World → Entity → Prop
+opaque «처분후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «허가취소후□미경과동종업종신청» : Quantity.Value → World → Entity → Prop
+opaque «확정후□» : Quantity.Value → World → Entity → Prop
 
 opaque «보호관리» : World → Entity → Entity → Prop
 
@@ -668,10 +679,6 @@ opaque «보관신고» : World → Entity → Entity → Prop
 
 opaque «보관사실» : World → Entity → Entity → Prop
 
-opaque «제16조허가» : World → Entity → Entity → Prop
-
-opaque «제16조면제» : World → Entity → Entity → Prop
-
 opaque «방법허가» : World → Entity → Entity → Prop
 
 opaque «폭발물등설치사용» : World → Entity → Entity → Prop
@@ -920,8 +927,6 @@ opaque «개체장소허용» : World → Entity → Entity → Prop
 
 opaque «허가취소사유» : World → Entity → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Entity → Prop
-
 opaque «기준방법위반증식» : World → Entity → Entity → Prop
 
 opaque «멸종위기아님» : World → Entity → Prop
@@ -1062,19 +1067,11 @@ opaque «영업허가» : World → Entity → Prop
 
 opaque «금지위반실형» : World → Entity → Entity → Prop
 
-opaque «실형집행종료후미경과5년미만» : World → Entity → Prop
-
 opaque «법위반실형» : World → Entity → Entity → Prop
-
-opaque «실형집행종료후미경과3년미만» : World → Entity → Prop
 
 opaque «금지위반벌금» : World → Entity → Entity → Prop
 
-opaque «확정후3년미만» : World → Entity → Prop
-
 opaque «집행유예중» : World → Entity → Prop
-
-opaque «허가취소후1년미경과동종업종신청» : World → Entity → Prop
 
 opaque «임원결격법인» : World → Entity → Prop
 
@@ -1496,8 +1493,6 @@ opaque «보고» : World → Entity → Entity → Prop
 
 opaque «통지» : World → Entity → Entity → Prop
 
-opaque «제1항조치하였음» : World → Entity → Prop
-
 opaque «국립야생동물질병관리기관장» : World → Entity → Prop
 
 opaque «검역관» : World → Entity → Prop
@@ -1864,8 +1859,6 @@ opaque «제1종수렵면허» : World → Entity → Prop
 
 opaque «제2종수렵면허» : World → Entity → Prop
 
-opaque «5년주기» : World → Entity → Prop
-
 opaque «수수료납부» : World → Entity → Entity → Prop
 
 opaque «수렵면허재발급대상» : World → Entity → Prop
@@ -1958,8 +1951,6 @@ opaque «면허결격사유» : World → Entity → Entity → Prop
 
 opaque «부정취득» : World → Entity → Entity → Prop
 
-opaque «제46조해당» : World → Entity → Entity → Prop
-
 opaque «사고피해» : World → Entity → Entity → Prop
 
 opaque «수렵범죄» : World → Entity → Entity → Prop
@@ -1979,8 +1970,6 @@ opaque «제한장소시간수렵» : World → Entity → Entity → Prop
 opaque «처분수령» : World → Entity → Entity → Entity → Prop
 
 opaque «면허증반납» : World → Entity → Entity → Entity → Prop
-
-opaque «제1항처분» : World → Entity → Entity → Prop
 
 opaque «반납의무» : World → Prop
 
@@ -2160,31 +2149,7 @@ opaque «포상금지급대상» : World → Entity → Prop
 
 opaque «위반행위» : World → Entity → Entity → Prop
 
-opaque «제9조제1항위반» : World → Entity → Prop
-
-opaque «제10조위반» : World → Entity → Prop
-
-opaque «제14조제1항위반» : World → Entity → Prop
-
-opaque «제14조제4항위반» : World → Entity → Prop
-
-opaque «제16조제1항위반» : World → Entity → Prop
-
-opaque «제19조제1항위반» : World → Entity → Prop
-
-opaque «제19조제3항위반» : World → Entity → Prop
-
-opaque «제21조제1항위반» : World → Entity → Prop
-
-opaque «제22조의2제1항위반» : World → Entity → Prop
-
-opaque «제22조의5제1항위반» : World → Entity → Prop
-
-opaque «제22조의8위반» : World → Entity → Prop
-
 opaque «생태계교란생물위반» : World → Entity → Prop
-
-opaque «제34조의18제1항위반» : World → Entity → Prop
 
 opaque «수렵장외수렵» : World → Entity → Prop
 
@@ -2194,11 +2159,7 @@ opaque «수렵기간외수렵» : World → Entity → Prop
 
 opaque «수렵승인없는수렵» : World → Entity → Prop
 
-opaque «제55조위반» : World → Entity → Prop
-
 opaque «총기실탄소지» : World → Entity → Prop
-
-opaque «제34조의10제1항위반» : World → Entity → Prop
 
 opaque «보상금지급» : World → Entity → Entity → Prop
 
@@ -2254,10 +2215,6 @@ opaque «허가등록신청» : World → Entity → Entity → Prop
 
 opaque «수수료» : World → Entity → Prop
 
-opaque «제16조허가대상» : World → Entity → Prop
-
-opaque «제16조의2등록대상» : World → Entity → Prop
-
 opaque «공무원» : World → Entity → Prop
 
 opaque «야생생물보호원» : World → Entity → Prop
@@ -2277,8 +2234,6 @@ opaque «복권됨» : World → Entity → Prop
 opaque «법위반금고이상실형» : World → Entity → Entity → Prop
 
 opaque «집행종료또는면제» : World → Entity → Entity → Prop
-
-opaque «집행종료후3년경과» : World → Entity → Prop
 
 opaque «법위반금고이상집행유예» : World → Entity → Entity → Prop
 
@@ -2428,14 +2383,6 @@ opaque «수렵제한사항위반» : World → Entity → Prop
 
 opaque «야생동물포획목적총기실탄소지» : World → Entity → Prop
 
-opaque «제67조_위반행위» : World → Entity → Prop
-
-opaque «제68조_위반행위» : World → Entity → Prop
-
-opaque «제69조_위반행위» : World → Entity → Prop
-
-opaque «제70조_위반행위» : World → Entity → Prop
-
 opaque «법인또는단체» : World → Entity → Prop
 
 opaque «개인사업자» : World → Entity → Prop
@@ -2470,7 +2417,7 @@ def «포획채취등» : World → Entity → Prop :=
 
 --| 야생생물 보호 및 관리에 관한 법률 · L009683.A22_6 · 정의 «결격자»
 def «결격자» : World → Entity → Prop :=
-  fun w x => ((«미성년자» w x) ∨ («피성년후견인» w x) ∨ (∃ e : Entity, ((«금지위반실형» w x e) ∧ («실형집행종료후미경과5년미만» w e))) ∨ (∃ e : Entity, ((«법위반실형» w x e) ∧ («실형집행종료후미경과3년미만» w e))) ∨ (∃ e : Entity, ((«금지위반벌금» w x e) ∧ («확정후3년미만» w e))) ∨ («집행유예중» w x) ∨ («허가취소후1년미경과동종업종신청» w x) ∨ («임원결격법인» w x))
+  fun w x => ((«미성년자» w x) ∨ («피성년후견인» w x) ∨ (∃ e : Entity, ((«금지위반실형» w x e) ∧ («실형집행종료후미경과□» (.bound .lt (.period { years := 5 })) w e))) ∨ (∃ e : Entity, ((«법위반실형» w x e) ∧ («실형집행종료후미경과□» (.bound .lt (.period { years := 3 })) w e))) ∨ (∃ e : Entity, ((«금지위반벌금» w x e) ∧ («확정후□» (.bound .lt (.period { years := 3 })) w e))) ∨ («집행유예중» w x) ∨ («허가취소후□미경과동종업종신청» (.period { years := 1 }) w x) ∨ («임원결격법인» w x))
 
 --| 야생생물 보호 및 관리에 관한 법률 · L009683.A22_7.P1 · 정의 «양수인등»
 def «양수인등» : World → Entity → Prop :=
@@ -3047,7 +2994,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 멸종위기야생생물
     cond := fun w (x, i, k) => («멸종위기야생생물» w i)
     --| 행위: 수립 (e 는 개체 y 를 수립하는 사건), 중장기보전대책 (x 는 멸종위기 야생생물에 대한 중장기 보전대책), 5년마다 (5년마다), 대통령령에따른
-    act := fun w (x, i, k) => (∃ e : Entity, ((«수립» w e k) ∧ («중장기보전대책» w k) ∧ Sym.«대상» w e i ∧ (OT.evaluative "5년마다" "L009683.A5.P1" w e) ∧ («대통령령에따른» w e k))) }
+    act := fun w (x, i, k) => (∃ e : Entity, ((«수립» w e k) ∧ («중장기보전대책» w k) ∧ Sym.«대상» w e i ∧ («□마다» (.period { years := 5 }) w e) ∧ («대통령령에따른» w e k))) }
 
 --| 야생생물 보호 및 관리에 관한 법률 · L009683.A13.P2 · 규범 N2 (obligation)
 def A13.N2 : NormB (Entity × Entity) :=
@@ -3228,7 +3175,7 @@ def A14.N8 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => True
     --| 조건: 제16조허가 (국제적 멸종위기종 개체 x 의 수출입 허가를 받음), 제16조면제 (국제적 멸종위기종 개체 x 의 수출입 허가 면제를 받음)
-    cond := fun w (x, i) => ((«제16조허가» w x i) ∨ («제16조면제» w x i))
+    cond := fun w (x, i) => ((«□허가» (.ref "L009683.A16") w x i) ∨ («□면제» (.ref "L009683.A16") w x i))
     --| 행위: -
     act := fun w (x, i) => ¬ («수출입허가적용» w x i) }
 
@@ -3255,7 +3202,7 @@ def A15.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 허가취소 (c 는 주체 x 가 받은 허가 i 를 취소하는 처분 (행정청의 취소 결정)), 취소일 (사건 a 의 취소된 날 (기한 기산점))
     cond := fun w (x, i, a, e) => (∃ d : Entity, ((«허가취소» w a x) ∧ Sym.«대상» w a i ∧ («취소일» w a d)))
     --| 행위: 허가증 (x 는 허가증), 반납 (사건 e 는 허가증 c 를 반납하는 행위), 장관 (x 는 기후에너지환경부장관), 7일이내 (사건 e 가 취소일 a 로부터 7일 이내에 일어났다)
-    act := fun w (x, i, a, e) => (∃ c : Entity, ((«허가증» w c) ∧ («반납» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«장관» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ (Sym.evaluative2 "취소된 날부터 7일 이내에" "L009683.A15.P2" w e a))) }
+    act := fun w (x, i, a, e) => (∃ c : Entity, ((«허가증» w c) ∧ («반납» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«장관» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ (Quantity.span .le ({ days := 7 }) w e a))) }
 
 --| 야생생물 보호 및 관리에 관한 법률 · L009683.A16.P1 · 규범 N1 (obligation)
 --| 주체·행위 술어를 수출·수입·반출·반입 중 하나의 선언(일반 형태)으로 축약; 허가기관은 기후에너지환경부장관
@@ -3568,7 +3515,7 @@ def A20.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 허가취소 (c 는 주체 x 가 받은 허가 i 를 취소하는 처분 (행정청의 취소 결정))
     act := fun w (x, e, i) => («허가취소» w x e)
     --| 면제: 제1호해당 (허가 e 가 거짓·부정한 방법으로 받아진 경우)
-    exempt := fun w (x, e, i) => ((«제1호해당» w e i) → False) }
+    exempt := fun w (x, e, i) => ((«□해당» (.ref "L009683.A20.P1.I1") w e i) → False) }
 
 --| 야생생물 보호 및 관리에 관한 법률 · L009683.A20.P2 · 규범 N2 (obligation)
 def A20.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -3579,7 +3526,7 @@ def A20.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 허가증 (x 는 허가증)
     cond := fun w (y, e, d, c) => («허가증» w c)
     --| 행위: 반납 (사건 e 는 허가증 c 를 반납하는 행위)
-    act := fun w (y, e, d, c) => (∃ x : Entity, (∃ f : Entity, ((«반납» w f c) ∧ Sym.«행위자» w f y ∧ Sym.«상대방» w f x ∧ (∃ auto8 : Entity, ((«7일» w auto8) ∧ («기간내» w f d auto8)))))) }
+    act := fun w (y, e, d, c) => (∃ x : Entity, (∃ f : Entity, ((«반납» w f c) ∧ Sym.«행위자» w f y ∧ Sym.«상대방» w f x ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { days := 7 })) ∧ («기간내» w f d auto8)))))) }
 
 --| 야생생물 보호 및 관리에 관한 법률 · L009683.A21.P1 · 규범 N1 (obligation)
 --| 허가기준 I1ㆍI2 는 cond 로 별도 표현 필요
@@ -4006,7 +3953,7 @@ def A23_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 허가취소됨 (x 는 제1항에 따라 허가가 취소된 자), 취소일 (사건 a 의 취소된 날 (기한 기산점))
     cond := fun w (y, c, e) => (∃ a : Entity, ((«허가취소됨» w y) ∧ («취소일» w a y)))
     --| 행위: 반납 (사건 e 는 허가증 c 를 반납하는 행위), 허가증 (x 는 허가증), 7일이내 (사건 e 가 취소일 a 로부터 7일 이내에 일어났다), 시장군수구청장 (x 는 시장·군수·구청장)
-    act := fun w (y, c, e) => (∃ a z : Entity, (∃ e : Entity, ((«반납/3» w e c z) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e z ∧ («허가증» w c) ∧ (Sym.evaluative2 "취소된 날부터 7일 이내에" "L009683.A15.P2" w a e) ∧ («시장군수구청장» w z)))) }
+    act := fun w (y, c, e) => (∃ a z : Entity, (∃ e : Entity, ((«반납/3» w e c z) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e z ∧ («허가증» w c) ∧ (Quantity.span .le ({ days := 7 }) w a e) ∧ («시장군수구청장» w z)))) }
 
 --| 야생생물 보호 및 관리에 관한 법률 · L009683.A23_3.P1 · 규범 N1 (permission)
 --| 목적절 '최소화하기 위하여'는 목적으로 보존; 방법 고시는 고시방법 위임
@@ -4618,7 +4565,7 @@ def A34_5.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 취소일 (사건 a 의 취소된 날 (기한 기산점))
     cond := fun w (x, e, z, a) => (∃ a : Entity, («취소일» w a x))
     --| 행위: 반납 (사건 e 는 허가증 c 를 반납하는 행위), 지정서 (x 는 지정서), 장관또는시도지사 (x 는 기후에너지환경부장관 또는 시ㆍ도지사), 7일이내 (사건 e 가 취소일 a 로부터 7일 이내에 일어났다)
-    act := fun w (x, e, z, a) => (∃ e : Entity, ((∃ auto22 : Entity, ((«지정서» w auto22) ∧ («반납/4» w e x auto22 z))) ∧ («장관또는시도지사» w z) ∧ (Sym.evaluative2 "취소된 날부터 7일 이내에" "L009683.A15.P2" w e a))) }
+    act := fun w (x, e, z, a) => (∃ e : Entity, ((∃ auto22 : Entity, ((«지정서» w auto22) ∧ («반납/4» w e x auto22 z))) ∧ («장관또는시도지사» w z) ∧ (Quantity.span .le ({ days := 7 }) w e a))) }
 
 --| 야생생물 보호 및 관리에 관한 법률 · L009683.A34_6.P1 · 규범 N1 (obligation)
 --| 발견 사건 a 와 신고 사건 e 의 결속 및 신고방법은 기후에너지환경부령 위임
@@ -4773,7 +4720,7 @@ def A34_12.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, i, e, y) => («시도지사» w x)
     --| 조건: 제1항조치하였음 (x 가 제34조의12제1항에 따른 조치를 하였다 (조건))
-    cond := fun w (x, i, e, y) => («제1항조치하였음» w x)
+    cond := fun w (x, i, e, y) => («□조치하였음» (.ref "L009683.A34_12.P1") w x)
     --| 행위: 보고 (e 는 사건 e 가 제1항 조치 결과를 기후에너지환경부장관에게 보고하는 행위이다), 기후에너지환경부장관 (x 는 기후에너지환경부장관), 통지 (e 는 사건 e 가 국립야생동물질병관리기관장 및 관계 시·도지사에게 알리는 행위이다), 국립야생동물질병관리기관장 (x 는 국립야생동물질병관리기관장)
     act := fun w (x, i, e, y) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto23 : Entity, ((«기후에너지환경부장관» w auto23) ∧ Sym.«상대방» w e auto23)) ∧ Sym.«내용» w e i ∧ (∃ f : Entity, ((«통지/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto24 : Entity, ((«국립야생동물질병관리기관장» w auto24) ∧ Sym.«상대방» w f auto24)) ∧ Sym.«내용» w f i)))) }
 
@@ -4914,7 +4861,7 @@ def A34_15.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, a, i, c) => («기후에너지환경부장관» w x)
     --| 조건: 수입허가 (e 는 기후에너지환경부장관이 x 의 수입을 허가한 행위)
-    cond := fun w (x, a, i, c) => ((«수입허가/1» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i ∧ (∃ auto28 : Entity, ((«제1항단서» w auto28) ∧ («근거» w a auto28))))
+    cond := fun w (x, a, i, c) => ((«수입허가/1» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i ∧ (∃ auto28 : Entity, ((«□단서» (.ref "L009683.A34_15.P1") w auto28) ∧ («근거» w a auto28))))
     --| 행위: 허가조건 (c 는 수입 허가 e 에 붙인 조건(수입방법·사후관리 등))
     act := fun w (x, a, i, c) => (∃ e c : Entity, ((«허가조건» w c a) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -5314,7 +5261,7 @@ def A35.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L009683.A35.P2"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, e0, c) => («제1항에따라생물자원보전시설을등록한자» w x)
+    subject := fun w (x, e0, c) => («□에따라생물자원보전시설을등록한자» (.ref "L009683.A35.P1") w x)
     --| 조건: 등록 (사건 e 에서 x 가 y 에게 생물자원 보전시설을 등록한다), 등록사항 (c 는 x 가 등록한 사항 중 변경 대상 사항), 변경사항
     cond := fun w (x, e0, c) => (∃ e0 c : Entity, ((«등록/1» w e0) ∧ Sym.«행위자» w e0 x ∧ («등록사항» w c x) ∧ («변경사항» w c)))
     --| 행위: 변경등록 (사건 e 에서 x 가 y 에게 등록사항 변경등록을 한다)
@@ -5481,7 +5428,7 @@ def A44.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 기후에너지환경부령
     cond := fun w (x, i, k, a) => («기후에너지환경부령» w x)
     --| 행위: 수렵면허갱신 (x 가 사건 e 로 수렵면허를 갱신함), 5년주기 (e 는 5년마다 이루어지는 갱신 기한)
-    act := fun w (x, i, k, a) => (∃ e : Entity, ((«수렵면허갱신» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x ∧ («5년주기» w e))) }
+    act := fun w (x, i, k, a) => (∃ e : Entity, ((«수렵면허갱신» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x ∧ («□주기» (.period { years := 5 }) w e))) }
 
 --| 야생생물 보호 및 관리에 관한 법률 · L009683.A44.P4 · 규범 N3 (obligation)
 def A44.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -5530,7 +5477,7 @@ def A46.N1 : NormB (Entity × Entity) :=
     --| 행위: 수렵면허받음 (x 가 사건 e 로 수렵면허를 받음)
     act := fun w (x, e) => («수렵면허받음» w x e)
     --| 면제: 미성년자 (x 는 미성년자), 심신상실자 (x 는 심신상실자), 정신질환자 (x 는 망상·환각·사고나 기분의 장애 등으로 독립적 일상생활에 중대한 제약이 있는 사람), 마약류중독자 (x 는 마약류중독자), 실형선고 (x 는 이 법 위반으로 금고 이상의 실형을 선고받은 사람), 집행종료 (x 의 형 집행이 끝났거나 집행을 받지 아니하기로 확정된 상태), 경과기간 (시점 t 부터 사건 e 까지 기간이 2년(또는 1년) 이상 지남), 집행유예선고 (사람 x 가 이 법 위반 금고 이상 형의 집행유예를 선고받음), 유예기간중 (사람 x 가 시점 t 에 집행유예 기간 중에 있음), 면허취소 (행정청 x 가 면허 i 를 취소함)
-    exempt := fun w (x, e) => ¬ ((«미성년자» w x) ∨ («심신상실자» w x) ∨ («정신질환자» w x) ∨ («마약류중독자» w x) ∨ (∃ e1 t : Entity, ((«실형선고/2» w x e1) ∧ («집행종료/2» w e1 t) ∧ (∃ auto29 : Entity, ((«2년» w auto29) ∧ («경과기간» w t e auto29))))) ∨ (∃ e2 : Entity, ((«집행유예선고» w x e2) ∧ («유예기간중» w x e))) ∨ (∃ e3 : Entity, ((«면허취소/3» w x e3 e) ∧ (∃ auto30 : Entity, ((«1년» w auto30) ∧ («경과기간» w e3 e auto30)))))) }
+    exempt := fun w (x, e) => ¬ ((«미성년자» w x) ∨ («심신상실자» w x) ∨ («정신질환자» w x) ∨ («마약류중독자» w x) ∨ (∃ e1 t : Entity, ((«실형선고/2» w x e1) ∧ («집행종료/2» w e1 t) ∧ (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.period { years := 2 })) ∧ («경과기간» w t e auto29))))) ∨ (∃ e2 : Entity, ((«집행유예선고» w x e2) ∧ («유예기간중» w x e))) ∨ (∃ e3 : Entity, ((«면허취소/3» w x e3 e) ∧ (∃ auto30 : Entity, ((Quantity.denotes w auto30 (.period { years := 1 })) ∧ («경과기간» w e3 e auto30)))))) }
 
 --| 야생생물 보호 및 관리에 관한 법률 · L009683.A47.P1 · 규범 N1 (obligation)
 --| 강습 경로·방법은 기후에너지환경부령 위임
@@ -5688,7 +5635,7 @@ def A49.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 수렵면허 (x 는 수렵면허), 처분수령 (사람 y 가 날짜 d 에 취소 또는 정지 처분 i 를 받음)
     cond := fun w (y, i, x, d) => ((«수렵면허» w i) ∧ («처분수령» w y i d))
     --| 행위: 면허증반납 (사람 y 가 면허증 i 를 행정청 x 에게 반납함), 시장군수구청장 (x 는 시장·군수·구청장), 처분후7일 (처분을 받은 날부터 7일 이내)
-    act := fun w (y, i, x, d) => (∃ e : Entity, ((«면허증반납/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e i ∧ («시장군수구청장» w x) ∧ (Sym.timely "처분을 받은 날부터 7일 이내" "L009683.A49.P2" w d e))) }
+    act := fun w (y, i, x, d) => (∃ e : Entity, ((«면허증반납/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e i ∧ («시장군수구청장» w x) ∧ («처분후□» (.period { days := 7 }) w d e))) }
 
 --| 야생생물 보호 및 관리에 관한 법률 · L009683.A50.P1 · 규범 N2 (obligation)
 --| 주체: 수렵장에서 수렵동물을 수렵하려는 사람; 사용료 납부 의무는 N1 에 명시 (기후에너지환경부령 위임)
@@ -5994,7 +5941,7 @@ def A58_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 수수료수납의무 (x 는 허가 또는 등록 등을 받으려는 자로서 수수료를 내야 할 의무 주체)
     subject := fun w (x, e, c) => («수수료수납의무» w x)
     --| 조건: 허가등록신청 (e 는 x 가 제58조의3 각 호의 허가 또는 등록 등을 받으려고 하는 신청 행위), 제16조허가대상 (e 는 제16조제1항에 따른 국제적 멸종위기종의 수출ㆍ수입ㆍ반출 또는 반입 허가), 제16조의2등록대상 (e 는 제16조의2제1항 및 제2항에 따른 사육시설의 등록ㆍ변경등록 및 변경신고), 기후에너지환경부령
-    cond := fun w (x, e, c) => ((«허가등록신청» w e x) ∧ ((«제16조허가대상» w e) ∨ («제16조의2등록대상» w e)) ∧ («기후에너지환경부령» w c))
+    cond := fun w (x, e, c) => ((«허가등록신청» w e x) ∧ ((«□허가대상» (.ref "L009683.A16") w e) ∨ («□등록대상» (.ref "L009683.A16_2") w e)) ∧ («기후에너지환경부령» w c))
     --| 행위: 수수료납부 (x 가 사건 e 에 대한 수수료를 냄)
     act := fun w (x, e, c) => («수수료납부» w e x) }
 
@@ -6137,7 +6084,7 @@ def A72.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 대표자 (x 는 법인·단체 y 의 대표자), 대리인사용인종업원 (x 는 법인·단체 또는 개인 y 의 대리인, 사용인, 종업원)
     subject := fun w (x, y, e) => ((«대표자» w x y) ∨ («대리인사용인종업원» w x y))
     --| 조건: 업무관련 (행위 e 가 법인·단체 또는 개인 y 의 업무에 관한 것이다), 위반행위 (e 는 사람 x 가 법 조항 y 를 위반한 행위), 제67조_위반행위 (x 는 제67조제1항 위반행위), 제68조_위반행위 (x 는 제68조제1항 위반행위), 제69조_위반행위 (x 는 제69조제1항 위반행위), 제70조_위반행위 (x 는 제70조 위반행위)
-    cond := fun w (x, y, e) => ((«업무관련» w e y) ∧ ((«위반행위/1» w e) ∧ ((«제67조_위반행위» w e) ∨ («제68조_위반행위» w e) ∨ («제69조_위반행위» w e) ∨ («제70조_위반행위» w e))))
+    cond := fun w (x, y, e) => ((«업무관련» w e y) ∧ ((«위반행위/1» w e) ∧ ((«□_위반행위» (.ref "L009683.A67") w e) ∨ («□_위반행위» (.ref "L009683.A68") w e) ∨ («□_위반행위» (.ref "L009683.A69") w e) ∨ («□_위반행위» (.ref "L009683.A70") w e))))
     --| 행위: 벌금형과함 (y 에게 해당 조문의 벌금형을 과한다)
     act := fun w (x, y, e) => («벌금형과함» w y e)
     --| 면제: 위반방지상당주의감독 (상당한 주의와 감독을 게을리하지 아니한 경우)
@@ -6173,7 +6120,8 @@ def A70.N1 : SanctionB :=
     --| 부과 요건: 야생동물포획수입반입 (x 가 제9조제1항을 위반하여 포획·수입·반입한 야생동물 또는 그 가공품), 불법물건취득양도양수운반보관알선 (x 가 불법 포획·수입·반입 야생동물 또는 그 가공품을 그 사실을 알면서 취득·양도·양수·운반·보관하거나 알선하는 행위)
     trigger := fun w x => ((«야생동물포획수입반입» w x) ∧ («불법물건취득양도양수운반보관알선» w x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 야생생물 보호 및 관리에 관한 법률 · L009683 · 간주 «생물자원 보전시설로 등록한 것»
 def A35.P1 : Deeming :=

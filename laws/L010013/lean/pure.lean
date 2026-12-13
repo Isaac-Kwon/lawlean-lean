@@ -18,7 +18,6 @@ opaque Gigangap : World → Entity → Entity → Prop
 opaque Daehaengja1 : World → Entity → Prop
 opaque Ttareum1 : World → Entity → Prop
 opaque Baeujadonghaeng : World → Entity → Entity → Prop
-opaque Samanggyeonggwa60nyeon : World → Entity → Prop
 opaque Soyu : World → Entity → Entity → Prop
 opaque Songbu : World → Entity → Prop
 opaque Su60 : World → Entity → Prop
@@ -47,6 +46,10 @@ opaque Pilyojochi2 : World → Entity → Entity → Prop
 opaque Hapjang1 : World → Entity → Prop
 opaque Haengbangbulmyeongja : World → Entity → Prop
 opaque Hyeopuiwanryo1 : World → Entity → Prop
+
+opaque SamanggyeonggwaQ : Quantity.Value → World → Entity → Prop
+
+opaque Je1hogamokhaedang : World → Entity → Prop
 
 opaque Huisaenggongheonja : World → Entity → Prop
 
@@ -185,8 +188,6 @@ opaque Ijang : World → Entity → Entity → Entity → Prop
 opaque Ijanghujaeanjangbulga : World → Entity → Prop
 
 opaque Sisinanjang : World → Entity → Entity → Prop
-
-opaque Je1hogamokhaedang : World → Entity → Prop
 
 opaque Sisin : World → Entity → Prop
 
@@ -969,7 +970,7 @@ def A15.N2 : NormB (Entity × Entity) :=
   { src := "L010013.A15.P1"
     kind := .declaration
     subject := fun w (x, i) => (Gukgabohunbujanggwan w x)
-    cond := fun w (x, i) => ((Anjanggigan w i) ∧ (Samanggyeonggwa60nyeon w i))
+    cond := fun w (x, i) => ((Anjanggigan w i) ∧ (SamanggyeonggwaQ (.period { years := 60 }) w i))
     act := fun w (x, i) => (∃ e : Entity, ((Yeongguanjanggyeoljeong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ (Simuiwanryo w e)))
     exempt := fun w (x, i) => (Ijangyocheong1 w i) }
 

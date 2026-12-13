@@ -1,12 +1,20 @@
 {
  "entries": [
   {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
+   "ident": "QMyeongryeongjochi",
+   "term": "<<□명령조치>>"
   },
   {
-   "ident": "T30ilnae",
-   "term": "<<30일내>>"
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QPyosi",
+   "term": "<<□표시>>"
+  },
+  {
+   "ident": "QHeogadaesang",
+   "term": "<<□허가대상>>"
   },
   {
    "ident": "Gaseugonggeupsiseol",
@@ -553,6 +561,10 @@
    "term": "<<기간>>"
   },
   {
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
+  },
+  {
    "ident": "Gigannae",
    "term": "<<기간내>>"
   },
@@ -585,8 +597,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan7il",
-   "term": "<<기한7일>>"
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
   },
   {
    "ident": "Gihueneojihwangyeongbujanggwan",
@@ -1495,10 +1507,6 @@
   {
    "ident": "Seokyumyeongryeongwiban",
    "term": "<<석유명령위반>>"
-  },
-  {
-   "ident": "Seokyumitseokyudaecheyeonryosaeopbeopje10jo",
-   "term": "<<석유및석유대체연료사업법제10조>>"
   },
   {
    "ident": "Seokyusuchulipdeungrokmyeonje",
@@ -2785,22 +2793,6 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je1hangjeokyong",
-   "term": "<<제1항적용>>"
-  },
-  {
-   "ident": "Je1hangheogadaesang",
-   "term": "<<제1항허가대상>>"
-  },
-  {
-   "ident": "Je2hangmyeongryeongjochi",
-   "term": "<<제2항명령조치>>"
-  },
-  {
-   "ident": "Je4hangpyosi",
-   "term": "<<제4항표시>>"
-  },
-  {
    "ident": "Jeoe",
    "term": "<<제외>>"
   },
@@ -3207,6 +3199,10 @@
   {
    "ident": "Tongji1",
    "term": "<<통지/1>>"
+  },
+  {
+   "ident": "TongjigiganQ",
+   "term": "<<통지기간□>>"
   },
   {
    "ident": "Toejik",
@@ -3677,8 +3673,8 @@
    "term": "<<후견인>>"
   },
   {
-   "ident": "Hyueop1nyeon",
-   "term": "<<휴업1년>>"
+   "ident": "HyueopQ",
+   "term": "<<휴업□>>"
   },
   {
    "ident": "Heupyeon",

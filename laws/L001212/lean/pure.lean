@@ -66,6 +66,8 @@ opaque Pilyo : World → Entity → Prop
 opaque Hyeongsasageongyesok1 : World → Entity → Prop
 opaque Hyeongsasageonpigoin : World → Entity → Prop
 
+opaque QSayu : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Beopryeong : World → Entity → Prop
 
 opaque Mokjeokseoneon : World → Entity → Prop
@@ -257,10 +259,6 @@ opaque Mujoepangyeol : World → Entity → Prop
 opaque Hyeongsasageonpihaeja : World → Entity → Prop
 
 opaque Hoesu : World → Entity → Entity → Prop
-
-opaque Je9jo2hang1hosayu : World → Entity → Entity → Prop
-
-opaque Je9jo2hang3hosayu : World → Entity → Entity → Prop
 
 opaque Suryeongin : World → Entity → Prop
 
@@ -793,7 +791,7 @@ def A9_2.N1 : NormB (Entity × Entity × Entity) :=
     kind := .prohibition
     subject := fun w (x, y, k) => (Gongtakja1 w x)
     cond := fun w (x, y, k) => ((Hyeongsasageonpihaeja w y) ∧ (Byeonjegongtak w x y) ∧ (Gongtakmul w k))
-    act := fun w (x, y, k) => (¬ (Hoesu w x k) ∧ ((Je9jo2hang1hosayu w x k) ∨ (Je9jo2hang3hosayu w x k)))
+    act := fun w (x, y, k) => (¬ (Hoesu w x k) ∧ ((QSayu (.ref "L001212.A9.P2.I1") w x k) ∨ (QSayu (.ref "L001212.A9.P2.I3") w x k)))
     exempt := fun w (x, y, k) => (∃ z : Entity, ((Suryeongin w z) ∧ (Hoesudongui w z k) ∧ (Jeungmyeong w x k)))
     alt := fun w (x, y, k) => (∃ z : Entity, ((Suryeongin w z) ∧ (Suryeonggeojeoltonggo w z k) ∧ (Jeungmyeong w x k))) }
 
@@ -837,7 +835,7 @@ def A13.N2 : NormB (Entity × Entity × Entity × Entity × Entity × Entity × 
     kind := .obligation
     subject := fun w (x, i, d, a, o, g, k, e) => (Gongtakgwan w x)
     cond := fun w (x, i, d, a, o, g, k, e) => ((Iuisincheong w i) ∧ (OT.evaluative "이유 없다고 인정" "L001212.A13.P2" w i) ∧ (Iuisincheongseo w d) ∧ (Suryeong3 w a x d))
-    act := fun w (x, i, d, a, o, g, k, e) => (∃ o : Entity, ((Uigyeon w o) ∧ (Cheombu w o d) ∧ (∃ e : Entity, ((Songbu w e) ∧ Sym.Actor w e x ∧ (∃ g : Entity, ((Gwanhaljibangbeopwon2 w g k) ∧ Sym.Recipient w e g ∧ Sym.Content w e o ∧ (Sym.timely "5일 이내" "L001212.A13.P2" w a e))))))) }
+    act := fun w (x, i, d, a, o, g, k, e) => (∃ o : Entity, ((Uigyeon w o) ∧ (Cheombu w o d) ∧ (∃ e : Entity, ((Songbu w e) ∧ Sym.Actor w e x ∧ (∃ g : Entity, ((Gwanhaljibangbeopwon2 w g k) ∧ Sym.Recipient w e g ∧ Sym.Content w e o ∧ (Quantity.span .le ({ days := 5 }) w a e))))))) }
 
 def A16.N1 : NormB (Entity × Entity) :=
   { src := "L001212.A16.P1"

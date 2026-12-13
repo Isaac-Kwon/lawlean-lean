@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항지원",
+   "owner": "A18.N2",
+   "src": "L011407.A18.P2",
+   "status": "typed",
+   "stem": "□지원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011407.A18.P1"
+    }
+   ]
+  }
+ ]
+}

@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011869
 open Lawlean Lawlean.Sym
 
-opaque «1년이내» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
 opaque «c'» : World → Entity → Prop
 opaque «갖추어둠» : World → Entity → Entity → Prop
 opaque «개발밀도계획» : World → Entity → Prop
@@ -88,11 +86,6 @@ opaque «재위임» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «정기적» : World → Entity → Prop
 opaque «정비/1» : World → Entity → Prop
-opaque «정비주기10년» : World → Entity → Entity → Prop
-opaque «제1항제1호기한» : World → Entity → Prop
-opaque «제22조» : World → Entity → Prop
-opaque «제44조해당» : World → Entity → Prop
-opaque «제52조제2항제1호» : World → Entity → Prop
 opaque «제안받음» : World → Entity → Entity → Prop
 opaque «제정» : World → Entity → Entity → Prop
 opaque «종전사업시행사항» : World → Entity → Prop
@@ -127,6 +120,14 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의요청» : World → Entity → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
+
+opaque «□기한» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□해당자» : Quantity.Value → World → Entity → Entity → Prop
+opaque «고시후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «시행계획인가일후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «열람기간□» : Quantity.Value → World → Entity → Prop
+opaque «정비주기□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -317,8 +318,6 @@ opaque «도시재생지원센터» : World → Entity → Prop
 opaque «부합» : World → Entity → Prop
 
 opaque «도시재생추진» : World → Entity → Entity → Prop
-
-opaque «정비주기5년» : World → Entity → Entity → Prop
 
 opaque «인접지방자치단체관할구역포함» : World → Entity → Entity → Prop
 
@@ -710,8 +709,6 @@ opaque «특별재난지역선포» : World → Entity → Prop
 
 opaque «공보» : World → Entity → Prop
 
-opaque «열람기간30일» : World → Entity → Prop
-
 opaque «특별재생계획효력» : World → Entity → Prop
 
 opaque «도시관리계획결정» : World → Entity → Entity → Prop
@@ -771,10 +768,6 @@ def «대통령령계획사항».delegated : Delegated Unit :=
 opaque «대통령령지구규모절차» : World → Entity → Prop
 def «대통령령지구규모절차».delegated : Delegated Unit :=
   { src := "L011869.A41.P7", instrument := "대통령령", what := "혁신지구의 규모, 요청 절차, 제출 서류" }
-
-opaque «제20조준용» : World → Entity → Prop
-
-opaque «제23조준용» : World → Entity → Prop
 
 opaque «도시혁신구역지정» : World → Entity → Entity → Prop
 
@@ -1029,10 +1022,6 @@ opaque «이행» : World → Entity → Entity → Prop
 opaque «종전사업» : World → Entity → Prop
 
 opaque «지구등지정완료» : World → Entity → Prop
-
-opaque «제44조해당자» : World → Entity → Entity → Prop
-
-opaque «제44조제5호해당» : World → Entity → Prop
 
 opaque «권한범위» : World → Entity → Entity → Prop
 
@@ -1809,7 +1798,7 @@ def A12.N1 : NormB (Entity × Entity) :=
     --| 조건: 도시재생추진 (x 는 사건 e (추진) 에서 개체 y 를 도시재생으로 추진하는 행위), 도시재생전략계획 (x 는 도시재생전략계획)
     cond := fun w (x, c) => ((«도시재생추진» w x c) ∧ («도시재생전략계획» w c))
     --| 행위: 도시재생전략계획수립 (사건 e 로 수립·변경되는 도시재생전략계획의 개체 k)
-    act := fun w (x, c) => ((«도시재생전략계획수립» w x c) ∧ («정비주기10년» w x c)) }
+    act := fun w (x, c) => ((«도시재생전략계획수립» w x c) ∧ («정비주기□» (.period { years := 10 }) w x c)) }
 
 --| 도시재생 활성화 및 지원에 관한 특별법 · L011869.A12.P1 · 규범 N2 (obligation)
 def A12.N2 : NormB (Entity × Entity) :=
@@ -1820,7 +1809,7 @@ def A12.N2 : NormB (Entity × Entity) :=
     --| 조건: 필요한경우 (필요한 경우), 도시재생전략계획 (x 는 도시재생전략계획)
     cond := fun w (x, c) => ((OT.evaluative "필요한 경우" "L011869.A32.P1" w x) ∧ («도시재생전략계획» w c))
     --| 행위: 정비주기5년 (사건 e 가 계획 c 를 5년 단위로 정비하는 행위이며 필요한 경우에 해당)
-    act := fun w (x, c) => («정비주기5년» w x c) }
+    act := fun w (x, c) => («정비주기□» (.period { years := 5 }) w x c) }
 
 --| 도시재생 활성화 및 지원에 관한 특별법 · L011869.A12.P2 · 규범 N3 (permission)
 def A12.N3 : NormB (Entity × Entity) :=
@@ -1939,7 +1928,7 @@ def A15.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 전략계획수립권자 (x 는 특별시장·광역시장·특별자치시장·특별자치도지사·시장 또는 군수(광역시 관할 군수 제외)), 통지 (e 는 계획을 통지하는 사건, 대상 y)
     cond := fun w (x, y, p) => (∃ e : Entity, ((«전략계획수립권자» w y) ∧ («통지» w e p) ∧ Sym.«행위자» w e y))
     --| 행위: 의견제시 (e 는 x 가 y 에게 의견을 제시하는 사건), 60일이내 (60일 이내에)
-    act := fun w (x, y, p) => (∃ e : Entity, (∃ f : Entity, ((«의견제시» w f p) ∧ Sym.«행위자» w f x ∧ (Sym.timely "60일 이내에" "L011869.A15.P2" w e f)))) }
+    act := fun w (x, y, p) => (∃ e : Entity, (∃ f : Entity, ((«의견제시» w f p) ∧ Sym.«행위자» w f x ∧ (Quantity.span .le ({ days := 60 }) w e f)))) }
 
 --| 도시재생 활성화 및 지원에 관한 특별법 · L011869.A16.P1 · 규범 N1 (obligation)
 --| 지방위원회 심의의 주체 관계 단순화
@@ -1965,7 +1954,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 특별시장등 (x 는 특별시장·광역시장·특별자치시장 또는 특별자치도지사)
     cond := fun w (h, x, e) => (∃ r : Entity, ((«협의요청» w r h) ∧ («특별시장등» w x)))
     --| 행위: 의견제시 (e 는 x 가 y 에게 의견을 제시하는 사건), 특별한사유 (특별한 사유)
-    act := fun w (h, x, e) => (∃ e : Entity, (((«의견제시/3» w e h x) ∧ Sym.«행위자» w e h ∧ Sym.«상대방» w e x ∧ ¬ (OT.evaluative "특별한 사유" "L011869.A16.P2" w h)) → (∃ auto16 : Entity, ((«30일» w auto16) ∧ («기한이내» w e auto16))))) }
+    act := fun w (h, x, e) => (∃ e : Entity, (((«의견제시/3» w e h x) ∧ Sym.«행위자» w e h ∧ Sym.«상대방» w e x ∧ ¬ (OT.evaluative "특별한 사유" "L011869.A16.P2" w h)) → (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.period { days := 30 })) ∧ («기한이내» w e auto16))))) }
 
 --| 도시재생 활성화 및 지원에 관한 특별법 · L011869.A16.P3 · 규범 N3 (obligation)
 --| 대통령령 위임 바에 따른 공고 등 별도 슬롯
@@ -2758,7 +2747,7 @@ def A36.N9 : NormB (Entity × Entity) :=
     --| 조건: 승인 (x 는 국토교통부장관이 특별재생계획을 승인한 상태)
     cond := fun w (x, p) => («승인» w p)
     --| 행위: 열람허용 (사건 e 는 일반인이 30일 이상 열람할 수 있도록 하는 행위), 열람기간30일 (열람 기간이 30일 이상임)
-    act := fun w (x, p) => (∃ e : Entity, ((«열람허용» w e x) ∧ Sym.«대상» w e p ∧ («열람기간30일» w e))) }
+    act := fun w (x, p) => (∃ e : Entity, ((«열람허용» w e x) ∧ Sym.«대상» w e p ∧ («열람기간□» (.period { days := 30 }) w e))) }
 
 --| 도시재생 활성화 및 지원에 관한 특별법 · L011869.A37.P1 · 규범 N1 (declaration)
 --| 고시일부터 효력 발생 조건 명시
@@ -2815,7 +2804,7 @@ def A37.N7 : NormB (Entity) :=
     --| 조건: 특별재생계획 (x 는 특별재생계획 (도시재생활성화계획의 특별재생지역용 계획))
     cond := fun w x => («특별재생계획» w x)
     --| 행위: -
-    act := fun w x => ¬ (∃ auto23 : Entity, ((«제22조» w auto23) ∧ («적용» w auto23 x))) }
+    act := fun w x => ¬ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.ref "L011869.A22")) ∧ («적용» w auto23 x))) }
 
 --| 도시재생 활성화 및 지원에 관한 특별법 · L011869.A38.P1 · 규범 N1 (power)
 --| 국토계획법 제40조의3제1항 규정의 적용을 배제하는 특칙(불구하고)으로 해석
@@ -3037,7 +3026,7 @@ def A41.N18 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c) => («혁신지구재생사업시행자» w x)
     --| 조건: -
-    cond := fun w (x, c) => (∃ s : Entity, («제44조해당» w x))
+    cond := fun w (x, c) => (∃ s : Entity, («□해당» (.ref "L011869.A44") w x))
     --| 행위: 혁신지구계획수립 (사건 e 에서 행위자가 혁신지구계획을 수립함), 지정요청 (e 는 전략계획수립권자 요청에 따른 지정 요청 사건, 대상 지역 y), 전략계획수립권자 (x 는 특별시장·광역시장·특별자치시장·특별자치도지사·시장 또는 군수(광역시 관할 군수 제외))
     act := fun w (x, c) => (∃ e : Entity, ((«혁신지구계획수립» w e c) ∧ Sym.«행위자» w e x ∧ (∃ f : Entity, ((«지정요청» w f c) ∧ Sym.«행위자» w f x ∧ (∃ auto25 : Entity, ((«전략계획수립권자» w auto25) ∧ Sym.«상대방» w f auto25)))))) }
 
@@ -3085,9 +3074,9 @@ def A43.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 전략계획수립권자 (x 는 특별시장·광역시장·특별자치시장·특별자치도지사·시장 또는 군수(광역시 관할 군수 제외))
     subject := fun w (x, c, e, y) => («전략계획수립권자» w x)
     --| 조건: 불가피사유기한연장요청 (사업시행자 y 가 자연재해 등 불가피한 사유로 기한 c 의 연장을 요청하는 사건 e), 사업시행자 (x 는 혁신지구사업시행자)
-    cond := fun w (x, c, e, y) => (∃ e0 : Entity, ((«불가피사유기한연장요청» w e0 c) ∧ Sym.«행위자» w e0 y ∧ («사업시행자» w y) ∧ («자연재해등불가피사유» w e0) ∧ («제1항제1호기한» w c)))
+    cond := fun w (x, c, e, y) => (∃ e0 : Entity, ((«불가피사유기한연장요청» w e0 c) ∧ Sym.«행위자» w e0 y ∧ («사업시행자» w y) ∧ («자연재해등불가피사유» w e0) ∧ («□기한» (.ref "L011869.A43.P1.I1") w c)))
     --| 행위: 기한연장 (행위자 x 가 기한 c 를 연장하는 사건 e), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, c, e, y) => (∃ e : Entity, ((«기한연장» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto26 : Entity, ((«1년이내» w auto26) ∧ («기간/2» w e auto26)))))
+    act := fun w (x, c, e, y) => (∃ e : Entity, ((«기한연장» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.bound .le (.period { years := 1 }))) ∧ («기간/2» w e auto26)))))
     --| 면제: -
     exempt := fun w (x, c, e, y) => (∃ e0 : Entity, ¬ («자연재해등불가피사유» w e0)) }
 
@@ -3113,7 +3102,7 @@ def A46.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 혁신지구계획고시 (사건 a 는 혁신지구계획 c 가 고시된 사건), 시행계획 (x 는 혁신지구 시행계획)
     cond := fun w (x, p, a, e) => (∃ c : Entity, ((«혁신지구계획고시» w a c) ∧ («시행계획» w p)))
     --| 행위: 시행계획작성 (사건 e 에서 x 가 시행계획 p 를 작성함), 고시후3년내 (사건 a 에서 e 까지 3년 이내), 시행계획인가 (e 는 시행계획을 인가하는 사건), 전략계획수립권자 (x 는 특별시장·광역시장·특별자치시장·특별자치도지사·시장 또는 군수(광역시 관할 군수 제외))
-    act := fun w (x, p, a, e) => (∃ y : Entity, (∃ e : Entity, ((«시행계획작성» w e x p) ∧ (Sym.timely "혁신지구계획이 고시된 날부터 3년 이내에" "L011869.A46.P1" w a e) ∧ (∃ f : Entity, ((«시행계획인가/3» w f y p) ∧ («전략계획수립권자» w y)))))) }
+    act := fun w (x, p, a, e) => (∃ y : Entity, (∃ e : Entity, ((«시행계획작성» w e x p) ∧ («고시후□» (.bound .le (.period { years := 3 })) w a e) ∧ (∃ f : Entity, ((«시행계획인가/3» w f y p) ∧ («전략계획수립권자» w y)))))) }
 
 --| 도시재생 활성화 및 지원에 관한 특별법 · L011869.A46.P1 · 규범 N2 (declaration)
 --| 변경하려는 경우에도 또한 같다는 선언
@@ -3137,7 +3126,7 @@ def A46.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 시행계획인가 (e 는 시행계획을 인가하는 사건), 혁신지구포함활성화계획 (x 는 혁신지구를 포함하는 도시재생활성화계획)
     cond := fun w (y, q, b, e) => (∃ f p : Entity, ((«시행계획인가/3» w f y p) ∧ («혁신지구포함활성화계획» w q)))
     --| 행위: 도시재생활성화계획수립 (x 가 도시재생활성화계획을 수립함), 시행계획인가일후2년내 (사건 a 에서 e 까지 2년 이내)
-    act := fun w (y, q, b, e) => (∃ e : Entity, ((«도시재생활성화계획수립/3» w e y q) ∧ (Sym.timely "시행계획인가일부터 2년 이내에" "L011869.A46.P3" w b e))) }
+    act := fun w (y, q, b, e) => (∃ e : Entity, ((«도시재생활성화계획수립/3» w e y q) ∧ («시행계획인가일후□» (.bound .le (.period { years := 2 })) w b e))) }
 
 --| 도시재생 활성화 및 지원에 관한 특별법 · L011869.A46.P3 · 규범 N5 (permission)
 def A46.N5 : NormB (Entity × Entity × Entity × Entity) :=
@@ -3443,7 +3432,7 @@ def A51.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이주민 (x 는 이주민), 기준부합 (대통령령으로 정하는 기준에 부합)
     cond := fun w (x, y, e) => ((«이주민» w y) ∧ (OT.evaluative "대통령령으로 정하는 기준에 부합" "L011869.A51.P2" w y))
     --| 행위: 우선적용 (법령 x 가 사업 y 에 관하여 다른 법률보다 우선하여 적용됨)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«우선적용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto27 : Entity, ((«제52조제2항제1호» w auto27) ∧ Sym.«내용» w e auto27)))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«우선적용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.ref "L011869.A52.P2.I1")) ∧ Sym.«내용» w e auto27)))) }
 
 --| 도시재생 활성화 및 지원에 관한 특별법 · L011869.A51.P3 · 규범 N3 (obligation)
 def A51.N3 : NormB (Entity × Entity × Entity) :=
@@ -3539,7 +3528,7 @@ def A55.N1 : NormB (Entity × Entity) :=
     --| 주체: 전략계획수립권자 (x 는 특별시장·광역시장·특별자치시장·특별자치도지사·시장 또는 군수(광역시 관할 군수 제외))
     subject := fun w (x, k) => («전략계획수립권자» w x)
     --| 조건: 종전사업 (x 는 관계 법령에 따라 지구 등의 지정 및 사업시행자 지정이 완료된 종전사업), 요건충족 (x 가 주거재생혁신지구의 요건을 모두 갖춤), 지구등지정완료 (x 는 지구 등의 지정 및 사업시행자 지정이 완료됨), 제44조해당자 (y 는 제44조제1호부터 제4호까지에 해당하며 종전사업 k 의 단독 또는 공동시행자)
-    cond := fun w (x, k) => ((«종전사업» w k) ∧ («요건충족» w k) ∧ («지구등지정완료» w k) ∧ (∃ y : Entity, («제44조해당자» w y k)))
+    cond := fun w (x, k) => ((«종전사업» w k) ∧ («요건충족» w k) ∧ («지구등지정완료» w k) ∧ (∃ y : Entity, («□해당자» (.ref "L011869.A44") w y k)))
     --| 행위: 중복지정사업 (x 는 혁신지구로 중복지정된 종전사업 구역)
     act := fun w (x, k) => («중복지정사업» w k) }
 
@@ -3550,7 +3539,7 @@ def A55.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k) => (∃ b : Entity, ((«중복지정사업의» w b) ∧ («시행자» w x b)))
     --| 조건: 제44조제5호해당 (x 는 제44조제5호에 해당하는 중복지정 사업 시행자), 중복지정사업 (x 는 혁신지구로 중복지정된 종전사업 구역)
-    cond := fun w (x, k) => ((«제44조제5호해당» w x) ∧ («중복지정사업» w k))
+    cond := fun w (x, k) => ((«□해당» (.ref "L011869.A44.I5") w x) ∧ («중복지정사업» w k))
     --| 행위: 권한범위 (x 의 권한이 사업 k 의 범위에 미친다), 종전사업부분 (범위 r 가 종전사업 부분 k 에 한정된다)
     act := fun w (x, k) => ((«권한범위» w x k) ∧ («종전사업부분» w k k)) }
 
@@ -3842,7 +3831,8 @@ def A61 : SanctionB :=
     --| 부과 요건: 시공자선정위반 (x 는 제55조의5(제56조제4항 준용 포함)를 위반하여 시공자를 선정한 자 또는 시공자로 선정된 자)
     trigger := fun w x => (∃ b : Entity, («시공자선정위반» w b))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 도시재생 활성화 및 지원에 관한 특별법 · L011869 · 간주 «의견 없는 것»
 def A15.P2 : Deeming :=

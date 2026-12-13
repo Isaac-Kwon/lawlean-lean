@@ -1,0 +1,36 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "서해5도법",
+   "owner": "A4.N1",
+   "reason": "digits not understood: '5'",
+   "src": "L014589.A4.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기한5년",
+   "owner": "A5.N1",
+   "src": "L014589.A5.P1",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  }
+ ]
+}

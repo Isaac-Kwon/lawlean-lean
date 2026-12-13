@@ -1,60 +1,40 @@
 {
  "entries": [
   {
-   "ident": "T10nyeongyeonggwanapbu",
-   "term": "<<10년경과납부>>"
+   "ident": "QQ",
+   "term": "<<□□>>"
   },
   {
-   "ident": "T10nyeonmiman",
-   "term": "<<10년미만>>"
+   "ident": "QQSodeuk",
+   "term": "<<□□소득>>"
   },
   {
-   "ident": "T10il",
-   "term": "<<10일>>"
+   "ident": "QGyeonggwanapbu",
+   "term": "<<□경과납부>>"
   },
   {
-   "ident": "T12gaewol",
-   "term": "<<12개월>>"
+   "ident": "QDodal",
+   "term": "<<□도달>>"
   },
   {
-   "ident": "T18se27semimansodeuk",
-   "term": "<<18세27세미만소득>>"
+   "ident": "QDodaljeon",
+   "term": "<<□도달전>>"
   },
   {
-   "ident": "T18seisang60semiman",
-   "term": "<<18세이상60세미만>>"
+   "ident": "QSanip",
+   "term": "<<□산입>>"
   },
   {
-   "ident": "T1gaewol",
-   "term": "<<1개월>>"
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
   },
   {
-   "ident": "T1gaewolmiman",
-   "term": "<<1개월미만>>"
+   "ident": "QTongjibateum",
+   "term": "<<□통지받음>>"
   },
   {
-   "ident": "T1gaewolsanip",
-   "term": "<<1개월산입>>"
-  },
-  {
-   "ident": "T1hoehanjeong",
-   "term": "<<1회한정>>"
-  },
-  {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T5nyeoninae",
-   "term": "<<5년이내>>"
-  },
-  {
-   "ident": "T60sedodal",
-   "term": "<<60세도달>>"
-  },
-  {
-   "ident": "T60seisang",
-   "term": "<<60세이상>>"
+   "ident": "QHanjeong",
+   "term": "<<□한정>>"
   },
   {
    "ident": "Gasanija",
@@ -69,20 +49,12 @@
    "term": "<<가입기간/1>>"
   },
   {
-   "ident": "Gaipgigan10nyeonmiman",
-   "term": "<<가입기간10년미만>>"
+   "ident": "GaipgiganQ",
+   "term": "<<가입기간□>>"
   },
   {
-   "ident": "Gaipgigan10nyeonisang",
-   "term": "<<가입기간10년이상>>"
-  },
-  {
-   "ident": "Gaipgigan10nyeonisang20nyeonmiman",
-   "term": "<<가입기간10년이상20년미만>>"
-  },
-  {
-   "ident": "Gaipgigan20nyeonisang",
-   "term": "<<가입기간20년이상>>"
+   "ident": "GaipgiganQQ",
+   "term": "<<가입기간□□>>"
   },
   {
    "ident": "Gaipgigangyesan",
@@ -241,8 +213,8 @@
    "term": "<<개월간지급간주>>"
   },
   {
-   "ident": "Gaechoehu4nyeongyeonggwa3",
-   "term": "<<개최후4년경과/3>>"
+   "ident": "GaechoehuQGyeonggwa",
+   "term": "<<개최후□경과>>"
   },
   {
    "ident": "Geojuja",
@@ -845,8 +817,8 @@
    "term": "<<기간계산>>"
   },
   {
-   "ident": "Gigangilichogwa1nyeon",
-   "term": "<<기간길이초과1년>>"
+   "ident": "GigangilichogwaQ",
+   "term": "<<기간길이초과□>>"
   },
   {
    "ident": "Gigwan",
@@ -1261,6 +1233,10 @@
    "term": "<<다음달시작간주지급>>"
   },
   {
+   "ident": "DaeumyeondoQ",
+   "term": "<<다음연도□>>"
+  },
+  {
    "ident": "Dansuiteum",
    "term": "<<단수있음>>"
   },
@@ -1437,8 +1413,8 @@
    "term": "<<더하다>>"
   },
   {
-   "ident": "Dodal60se",
-   "term": "<<도달60세>>"
+   "ident": "DodalQ",
+   "term": "<<도달□>>"
   },
   {
    "ident": "Dokchok",
@@ -1523,14 +1499,6 @@
   {
    "ident": "Maryeon1",
    "term": "<<마련/1>>"
-  },
-  {
-   "ident": "Man55sedodal",
-   "term": "<<만55세도달>>"
-  },
-  {
-   "ident": "Man60sedodal",
-   "term": "<<만60세도달>>"
   },
   {
    "ident": "Maneungeumaek",
@@ -2521,12 +2489,16 @@
    "term": "<<선청구>>"
   },
   {
+   "ident": "SeoncheongguilrobuteoQ",
+   "term": "<<선청구일로부터□>>"
+  },
+  {
    "ident": "Seoncheongguchwiso",
    "term": "<<선청구취소>>"
   },
   {
-   "ident": "Seoncheongguchwisohoetsu1hoe",
-   "term": "<<선청구취소횟수1회>>"
+   "ident": "SeoncheongguchwisohoetsuQ",
+   "term": "<<선청구취소횟수□>>"
   },
   {
    "ident": "Seontaekgwonja",
@@ -2839,6 +2811,10 @@
   {
    "ident": "Singo1",
    "term": "<<신고/1>>"
+  },
+  {
+   "ident": "SingogihanQ",
+   "term": "<<신고기한□>>"
   },
   {
    "ident": "Singonaeyongchuksotalru",
@@ -3305,8 +3281,8 @@
    "term": "<<연령18이상>>"
   },
   {
-   "ident": "Yeonryeong60seisang",
-   "term": "<<연령60세이상>>"
+   "ident": "YeonryeongQ",
+   "term": "<<연령□>>"
   },
   {
    "ident": "Yeonryeongbeomwi",
@@ -4309,6 +4285,10 @@
    "term": "<<전>>"
   },
   {
+   "ident": "JeonnyeondoQ",
+   "term": "<<전년도□>>"
+  },
+  {
    "ident": "Jeonmunwiwonhoe",
    "term": "<<전문위원회>>"
   },
@@ -4421,28 +4401,8 @@
    "term": "<<정지하려는경우>>"
   },
   {
-   "ident": "Je1hang",
-   "term": "<<제1항>>"
-  },
-  {
-   "ident": "Je1hangjeokyong",
-   "term": "<<제1항적용>>"
-  },
-  {
    "ident": "Je2chanapbuuimuja",
    "term": "<<제2차납부의무자>>"
-  },
-  {
-   "ident": "Je2hang",
-   "term": "<<제2항>>"
-  },
-  {
-   "ident": "Je2hangjeokyong",
-   "term": "<<제2항적용>>"
-  },
-  {
-   "ident": "Je2hangtongjibateum",
-   "term": "<<제2항통지받음>>"
   },
   {
    "ident": "Je3jahaengwi",
@@ -4627,10 +4587,6 @@
   {
    "ident": "Junyong2",
    "term": "<<준용/2>>"
-  },
-  {
-   "ident": "Junyong57joui2",
-   "term": "<<준용57조의2>>"
   },
   {
    "ident": "Junyongdaesang",
@@ -5053,10 +5009,6 @@
    "term": "<<체납기간>>"
   },
   {
-   "ident": "Chenapgigan3nyeonisang",
-   "term": "<<체납기간3년이상>>"
-  },
-  {
    "ident": "Chenapgigangyeonggwa",
    "term": "<<체납기간경과>>"
   },
@@ -5137,8 +5089,8 @@
    "term": "<<체납처분준용>>"
   },
   {
-   "ident": "Chenaphoetsu2hoeisang",
-   "term": "<<체납횟수2회이상>>"
+   "ident": "ChenaphoetsuQ",
+   "term": "<<체납횟수□>>"
   },
   {
    "ident": "Cheyuksiseol",
@@ -5163,10 +5115,6 @@
   {
    "ident": "Choegohandogeumaek",
    "term": "<<최고한도금액>>"
-  },
-  {
-   "ident": "Choejong5nyeongijunsodeukwolaekpyeonggyun",
-   "term": "<<최종5년기준소득월액평균>>"
   },
   {
    "ident": "Choechonapbuhu",

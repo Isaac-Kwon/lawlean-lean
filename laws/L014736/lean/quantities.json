@@ -1,0 +1,122 @@
+{
+ "counts": {
+  "typed": 7,
+  "typed_generic": 7
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제7조결격",
+   "owner": "A9.N1",
+   "src": "L014736.A9.P1",
+   "status": "typed",
+   "stem": "□결격",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014736.A7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간길이이내3년",
+   "owner": "A10.N3",
+   "src": "L014736.A10.P2",
+   "status": "typed",
+   "stem": "기간길이이내□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제12조업무",
+   "owner": "A15.N1",
+   "src": "L014736.A15.P1",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014736.A12"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "최초면허후3년마다",
+   "owner": "A17.N1",
+   "src": "L014736.A17.P1",
+   "status": "typed",
+   "stem": "최초면허후□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "최초면허후3년마다",
+   "owner": "A17.N4",
+   "src": "L014736.A17.P4",
+   "status": "typed",
+   "stem": "최초면허후□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "5년마다",
+   "owner": "A34.N2",
+   "src": "L014736.A34.P1",
+   "status": "typed",
+   "stem": "□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "5년마다",
+   "owner": "A37.N1",
+   "src": "L014736.A37.P1",
+   "status": "typed",
+   "stem": "□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  }
+ ]
+}

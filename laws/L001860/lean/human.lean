@@ -143,6 +143,10 @@ opaque «환급금과가산금» : World → Entity → Prop
 opaque «환급받을자» : World → Entity → Entity → Prop
 opaque «환급받음» : World → Entity → Entity → Prop
 
+opaque «□미정판매업행위» : Quantity.Value → World → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Prop
+opaque «예측기간□» : Quantity.Value → World → Entity → Prop
+
 opaque «도모» : World → Entity → Entity → Prop
 
 opaque «수출입행위» : World → Entity → Entity → Prop
@@ -164,8 +168,6 @@ opaque «석유생산수출입량» : World → Entity → Prop
 opaque «정제시설처리능력» : World → Entity → Prop
 
 opaque «석유수급영향사항» : World → Entity → Prop
-
-opaque «예측기간5년» : World → Entity → Prop
 
 opaque «예측방법» : World → Entity → Entity → Prop
 def «예측방법».delegated : Delegated Unit :=
@@ -215,8 +217,6 @@ opaque «통지» : World → Entity → Entity → Entity → Prop
 opaque «신고인» : World → Entity → Entity → Prop
 
 opaque «신고접수일» : World → Entity → Entity → Prop
-
-opaque «7일이내» : World → Entity → Entity → Prop
 
 opaque «민원처리기간연장» : World → Entity → Prop
 
@@ -297,10 +297,6 @@ opaque «사유발생» : World → Entity → Entity → Prop
 opaque «사유경과기간» : World → Entity → Entity → Prop
 
 opaque «시설이용» : World → Entity → Entity → Prop
-
-opaque «제13조사유» : World → Entity → Entity → Prop
-
-opaque «제13조6항사유» : World → Entity → Entity → Prop
 
 opaque «조합» : World → Entity → Prop
 
@@ -890,8 +886,6 @@ opaque «석유소비자» : World → Entity → Prop
 
 opaque «소비상황보고» : World → Entity → Entity → Prop
 
-opaque «제22조조치» : World → Entity → Prop
-
 opaque «권한증표» : World → Entity → Prop
 
 opaque «제시» : World → Entity → Entity → Prop
@@ -964,8 +958,6 @@ opaque «제공요청» : World → Entity → Entity → Prop
 
 opaque «사용목적» : World → Entity → Entity → Prop
 
-opaque «제29조확인용도» : World → Entity → Prop
-
 opaque «대통령령목적» : World → Entity → Prop
 def «대통령령목적».delegated : Delegated Unit :=
   { src := "L001860.A38_4", instrument := "대통령령", what := "제1항의 목적 외 용도의 범위" }
@@ -1031,8 +1023,6 @@ opaque «외국항행원양반출» : World → Entity → Entity → Prop
 opaque «유통질서해침» : World → Entity → Prop
 def «유통질서해침».delegated : Delegated Unit :=
   { src := "L001860.A39.P1.I10", instrument := "대통령령", what := "건전한 유통질서를 해치는 행위" }
-
-opaque «제10조6항미정판매업행위» : World → Entity → Prop
 
 opaque «정유사간판매» : World → Entity → Entity → Prop
 
@@ -1171,10 +1161,6 @@ opaque «누설» : World → Entity → Entity → Prop
 opaque «처하다» : World → Entity → Entity → Prop
 
 opaque «기피» : World → Entity → Entity → Prop
-
-opaque «징역2년이하» : World → Entity → Prop
-
-opaque «벌금5천만이하» : World → Entity → Prop
 
 opaque «석유대체연료판매업자» : World → Entity → Prop
 
@@ -1318,7 +1304,7 @@ def A3.N1 : NormB (Entity × Entity) :=
     --| 조건: 수급안정 (x 는 석유 및 석유대체연료의 수급 안정을 위한 목적)
     cond := fun w (x, e) => ((«연도» w e) ∧ (OT.evaluative "수급 안정" "L001860.A36" w e))
     --| 행위: 석유수급예측 (x 가 연도 e 에 대해 석유 수급 상황 예측을 수행한다), 예측기간5년 (e 의 예측 기간은 해당 연도 이후 5년이다), 예측방법
-    act := fun w (x, e) => ((«석유수급예측» w x e) ∧ («예측기간5년» w e) ∧ (∃ m : Entity, («예측방법» w m e))) }
+    act := fun w (x, e) => ((«석유수급예측» w x e) ∧ («예측기간□» (.period { years := 5 }) w e) ∧ (∃ m : Entity, («예측방법» w m e))) }
 
 --| 석유 및 석유대체연료 사업법 · L001860.A3.I1 · 규범 N2 (obligation)
 def A3.N2 : NormB (Entity × Entity) :=
@@ -1412,7 +1398,7 @@ def A5.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고 (e 는 사업자 x 가 산업통상부장관 y 에게 하는 신고 사건), 신고접수일 (d 는 신고 k 를 받은 날)
     cond := fun w (y, e, d) => ((«신고/1» w e) ∧ («신고접수일» w e d))
     --| 행위: 통지 (e 는 신고인에게 통지하는 사건), 신고수리여부 (c 는 신고 k 에 대한 수리 여부 통지 내용), 7일이내 (통지 e 가 신고접수일부터 7일 이내에 이루어짐)
-    act := fun w (y, e, d) => (∃ c : Entity, ((«통지/2» w e c) ∧ («신고수리여부» w c e) ∧ («7일이내» w d e))) }
+    act := fun w (y, e, d) => (∃ c : Entity, ((«통지/2» w e c) ∧ («신고수리여부» w c e) ∧ (Quantity.span .le ({ days := 7 }) w d e))) }
 
 --| 석유 및 석유대체연료 사업법 · L001860.A8 · 규범 N1 (constitutive)
 --| 과징금 대체 처분 포함; 승계 효과는 자동 발생
@@ -2789,7 +2775,7 @@ def A38.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, y, e) => («산업통상부장관» w x)
     --| 조건: 제22조조치 (x 는 제22조에 따른 조치를 한 경우의 조치), 준수확인필요 (의무 준수 여부 확인이 필요한 경우), 석유소비자 (x 는 주요 용제소비자 등 대통령령으로 정하는 석유소비자)
-    cond := fun w (x, y, e) => ((«제22조조치» w x) ∨ ((OT.evaluative "의무의 준수 여부를 확인하기 위하여 필요한 경우" "L001860.A38.P2" w x) ∧ («석유소비자» w y)))
+    cond := fun w (x, y, e) => ((«□조치» (.ref "L001860.A22") w x) ∨ ((OT.evaluative "의무의 준수 여부를 확인하기 위하여 필요한 경우" "L001860.A38.P2" w x) ∧ («석유소비자» w y)))
     --| 행위: 소비상황보고 (사건 e 에서 x 가 y 에게 석유 소비 상황에 관한 보고를 명함)
     act := fun w (x, y, e) => (∃ e : Entity, ((«소비상황보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))
     --| 대체 이행: 공무원 (x 는 공무원), 사무소사업장출입 (사건 e 에서 x 가 y 의 사무소 또는 사업장(차량 포함)에 출입함), 검사시료채취 (x 는 소속 공무원이 장부·서류·시설 등 물건을 검사하거나 시료를 채취하는 행위)
@@ -2917,7 +2903,7 @@ def A39.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => Sym.«행위자» w e x
     --| 행위: 제10조6항미정판매업행위 (사건 e 는 제10조제6항에서 정하지 아니한 석유판매업 행위)
-    act := fun w (x, e) => («제10조6항미정판매업행위» w e)
+    act := fun w (x, e) => («□미정판매업행위» (.ref "L001860.A10.P6") w e)
     --| 면제: 정유사간판매 (사건 e 는 석유정제업자·석유수출입업자 상호 간 석유 판매), 산업통상부령석유제품, 건설기계석유직접공급 (사건 e 는 건설업자가 건설공사 사업장에서 대금 없이 건설기계에 석유를 직접 공급하는 행위), 수급안정필요행위
     exempt := fun w (x, e) => (∃ e2 : Entity, (((«정유사간판매/1» w e2) ∧ Sym.«행위자» w e2 x) ∨ (∃ e3 : Entity, (((«산업통상부령석유제품» w e3) ∧ Sym.«행위자» w e3 x) ∨ (∃ e4 : Entity, (((«건설기계석유직접공급/1» w e4) ∧ Sym.«행위자» w e4 x) ∨ (∃ e5 : Entity, ((«수급안정필요행위» w e5) ∧ Sym.«행위자» w e5 x)))))))) }
 
@@ -3328,7 +3314,8 @@ def A47.I1 : SanctionB :=
     --| 부과 요건: 국제석유거래업 (x 가 국제석유거래업을 하는 사업 또는 사업자), 신고 (e 는 사업자 x 가 산업통상부장관 y 에게 하는 신고 사건)
     trigger := fun w x => ((«국제석유거래업» w x) ∧ ¬ (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 석유 및 석유대체연료 사업법 · L001860.A47.I2 · 형벌 (필수, 법원)
 def A47.I2 : SanctionB :=
@@ -3338,7 +3325,8 @@ def A47.I2 : SanctionB :=
     --| 부과 요건: 국제석유거래업 (x 가 국제석유거래업을 하는 사업 또는 사업자), 거짓신고 (e 는 x 가 거짓으로 i 에 대해 하는 신고)
     trigger := fun w x => (∃ i : Entity, ((«국제석유거래업» w x) ∧ (∃ e : Entity, («거짓신고/3» w e x i))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 석유 및 석유대체연료 사업법 · L001860.A47.I3 · 형벌 (필수, 법원)
 def A47.I3 : SanctionB :=
@@ -3348,7 +3336,8 @@ def A47.I3 : SanctionB :=
     --| 부과 요건: 석유판매업 (x 는 석유 판매를 업으로 하는 것), 신고 (e 는 사업자 x 가 산업통상부장관 y 에게 하는 신고 사건), 거짓신고 (e 는 x 가 거짓으로 i 에 대해 하는 신고)
     trigger := fun w x => (∃ i : Entity, ((«석유판매업» w x) ∧ ¬ (∃ e : Entity, (((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x) ∨ (∃ e : Entity, («거짓신고/3» w e x i))))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 석유 및 석유대체연료 사업법 · L001860.A47.I4 · 형벌 (필수, 법원)
 def A47.I4 : SanctionB :=
@@ -3358,7 +3347,8 @@ def A47.I4 : SanctionB :=
     --| 부과 요건: 사업정지명령위반 (x 가 사업정지명령 i 를 위반하여 사업을 계속함)
     trigger := fun w x => (∃ i : Entity, («사업정지명령위반» w x i))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 석유 및 석유대체연료 사업법 · L001860 · 간주 «수리한 것»
 def A5.P4 : Deeming :=

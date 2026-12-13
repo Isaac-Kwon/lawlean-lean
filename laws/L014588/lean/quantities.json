@@ -1,0 +1,79 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_denotes": 1,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "학사학위과정수업연한4년",
+   "owner": "A4.N1",
+   "src": "L014588.A4.P1",
+   "status": "typed",
+   "stem": "학사학위과정수업연한□",
+   "values": [
+    {
+     "t": "period",
+     "years": 4
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "대학원과정수업연한하한2년",
+   "owner": "A4.N2",
+   "src": "L014588.A4.P2",
+   "status": "typed",
+   "stem": "대학원과정수업연한하한□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "12주이내",
+   "owner": "A7.N1",
+   "src": "L014588.A7.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "weeks": 12
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "의무복무기간6년",
+   "owner": "A11.N1",
+   "src": "L014588.A11.P1",
+   "status": "typed",
+   "stem": "의무복무기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 6
+    }
+   ]
+  }
+ ]
+}

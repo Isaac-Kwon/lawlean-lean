@@ -1,24 +1,12 @@
 {
  "entries": [
   {
-   "ident": "T100bunui10",
-   "term": "<<100분의10>>"
+   "ident": "QSachae",
+   "term": "<<□사채>>"
   },
   {
-   "ident": "T100bunui15",
-   "term": "<<100분의15>>"
-  },
-  {
-   "ident": "T12wol31il",
-   "term": "<<12월31일>>"
-  },
-  {
-   "ident": "T1nyeoninae",
-   "term": "<<1년이내>>"
-  },
-  {
-   "ident": "T6gaewolinae",
-   "term": "<<6개월이내>>"
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
   },
   {
    "ident": "Gasangeum",
@@ -573,8 +561,8 @@
    "term": "<<기간/2>>"
   },
   {
-   "ident": "Gigan1gaewolinae",
-   "term": "<<기간1개월이내>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigwan",
@@ -625,8 +613,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan10iljeon",
-   "term": "<<기한10일전>>"
+   "ident": "GihanQJeon",
+   "term": "<<기한□전>>"
   },
   {
    "ident": "Gihannae",
@@ -877,8 +865,8 @@
    "term": "<<명령>>"
   },
   {
-   "ident": "Myeongryeonggigan30il",
-   "term": "<<명령기간30일>>"
+   "ident": "MyeongryeonggiganQ",
+   "term": "<<명령기간□>>"
   },
   {
    "ident": "Myeongryeongmiihaeng",
@@ -1323,10 +1311,6 @@
   {
    "ident": "Recipient",
    "term": "<<상대방>>"
-  },
-  {
-   "ident": "Sangbeop360joui10junyong",
-   "term": "<<상법360조의10준용>>"
   },
   {
    "ident": "Sangsigochungcheorigigu",
@@ -1853,20 +1837,16 @@
    "term": "<<위반>>"
   },
   {
+   "ident": "WibanQ",
+   "term": "<<위반□>>"
+  },
+  {
    "ident": "Wibangiganhoetsu",
    "term": "<<위반기간횟수>>"
   },
   {
    "ident": "Wibannaeyongjeongdo",
    "term": "<<위반내용정도>>"
-  },
-  {
-   "ident": "Wibanje15joui5",
-   "term": "<<위반제15조의5>>"
-  },
-  {
-   "ident": "Wibanje9jo",
-   "term": "<<위반제9조>>"
   },
   {
    "ident": "Wibanhaengwi",
@@ -2481,26 +2461,6 @@
    "term": "<<정하다>>"
   },
   {
-   "ident": "Je16joje3hangjeokyong",
-   "term": "<<제16조제3항적용>>"
-  },
-  {
-   "ident": "Je33joui3je4hangmijeokyong",
-   "term": "<<제33조의3제4항미적용>>"
-  },
-  {
-   "ident": "Je4hosachae",
-   "term": "<<제4호사채>>"
-  },
-  {
-   "ident": "Je8joingajunyong",
-   "term": "<<제8조인가준용>>"
-  },
-  {
-   "ident": "Je8jojunyong",
-   "term": "<<제8조준용>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -2561,28 +2521,8 @@
    "term": "<<조기회수요구>>"
   },
   {
-   "ident": "Jomunje35jo",
-   "term": "<<조문제35조>>"
-  },
-  {
-   "ident": "Jomunje35joui2",
-   "term": "<<조문제35조의2>>"
-  },
-  {
-   "ident": "Jomunje35joui3",
-   "term": "<<조문제35조의3>>"
-  },
-  {
-   "ident": "Jomunje37jo",
-   "term": "<<조문제37조>>"
-  },
-  {
-   "ident": "Jomunje38jo",
-   "term": "<<조문제38조>>"
-  },
-  {
-   "ident": "Jomunje62jo",
-   "term": "<<조문제62조>>"
+   "ident": "JomunQ",
+   "term": "<<조문□>>"
   },
   {
    "ident": "Jochi",
@@ -2613,8 +2553,8 @@
    "term": "<<주식>>"
   },
   {
-   "ident": "Jusik100bunui20isang",
-   "term": "<<주식100분의20이상>>"
+   "ident": "JusikQ",
+   "term": "<<주식□>>"
   },
   {
    "ident": "Jusikgyohwan",
@@ -3155,10 +3095,6 @@
   {
    "ident": "Actor",
    "term": "<<행위자>>"
-  },
-  {
-   "ident": "Haengjeonggibonbeop29jo",
-   "term": "<<행정기본법29조>>"
   },
   {
    "ident": "Haengjeonggibonbeop36jo",

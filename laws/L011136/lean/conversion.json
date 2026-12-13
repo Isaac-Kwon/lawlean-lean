@@ -1,20 +1,16 @@
 {
  "entries": [
   {
-   "ident": "T10ilinae",
-   "term": "<<10일이내>>"
+   "ident": "QGyeonggwa",
+   "term": "<<□경과>>"
   },
   {
-   "ident": "T1gaewolgyeonggwa",
-   "term": "<<1개월경과>>"
+   "ident": "QDaechulsincheongja",
+   "term": "<<□대출신청자>>"
   },
   {
-   "ident": "T2009nyeon12wol31ilkkaji",
-   "term": "<<2009년12월31일까지>>"
-  },
-  {
-   "ident": "T30ilinae",
-   "term": "<<30일이내>>"
+   "ident": "QIuisincheong",
+   "term": "<<□이의신청>>"
   },
   {
    "ident": "Gagusodeukbunwihaedang",
@@ -117,8 +113,8 @@
    "term": "<<고지갈음기한>>"
   },
   {
-   "ident": "Gojiilrobuteo30ilinae",
-   "term": "<<고지일로부터30일이내>>"
+   "ident": "GojiilrobuteoQ",
+   "term": "<<고지일로부터□>>"
   },
   {
    "ident": "Gonggonggigwandanche",
@@ -757,8 +753,8 @@
    "term": "<<상환기준소득초과>>"
   },
   {
-   "ident": "Sanghwangihan5nyeon",
-   "term": "<<상환기한5년>>"
+   "ident": "SanghwangihanQ",
+   "term": "<<상환기한□>>"
   },
   {
    "ident": "Sanghwangihanjeonseoljeongdeunggi",
@@ -885,8 +881,8 @@
    "term": "<<승인/1>>"
   },
   {
-   "ident": "Sijakjikjeon3nyeon",
-   "term": "<<시작직전3년>>"
+   "ident": "SijakjikjeonQ",
+   "term": "<<시작직전□>>"
   },
   {
    "ident": "Sijeong",
@@ -967,10 +963,6 @@
   {
    "ident": "Eopmusuhaeng",
    "term": "<<업무수행>>"
-  },
-  {
-   "ident": "Yeon1hoeisang1",
-   "term": "<<연1회이상/1>>"
   },
   {
    "ident": "Yeongansodeukgeumaek",
@@ -1377,18 +1369,6 @@
    "term": "<<정하다>>"
   },
   {
-   "ident": "Je1hangdaechulsincheongja",
-   "term": "<<제1항대출신청자>>"
-  },
-  {
-   "ident": "Je1hangiuisincheong",
-   "term": "<<제1항이의신청>>"
-  },
-  {
-   "ident": "Je9jo",
-   "term": "<<제9조>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -1485,6 +1465,10 @@
    "term": "<<준용_제24조>>"
   },
   {
+   "ident": "JunyongQ",
+   "term": "<<준용□>>"
+  },
+  {
    "ident": "Junyongdaesang",
    "term": "<<준용대상>>"
   },
@@ -1493,16 +1477,12 @@
    "term": "<<준용민법중단>>"
   },
   {
-   "ident": "Junyongje24jo",
-   "term": "<<준용제24조>>"
-  },
-  {
    "ident": "Jungdansayu",
    "term": "<<중단사유>>"
   },
   {
-   "ident": "Jungwisodeuk100bunui130iha",
-   "term": "<<중위소득100분의130이하>>"
+   "ident": "JungwisodeukQ",
+   "term": "<<중위소득□>>"
   },
   {
    "ident": "Jeungyeo",
@@ -1645,28 +1625,24 @@
    "term": "<<추천요청받음>>"
   },
   {
-   "ident": "Chulguk3gaewoljeonsijeom",
-   "term": "<<출국3개월전시점>>"
-  },
-  {
    "ident": "Chulgukimbak",
    "term": "<<출국임박>>"
   },
   {
-   "ident": "Chulgukjeon1gaewolsanghwan",
-   "term": "<<출국전1개월상환>>"
+   "ident": "ChulgukjeonQSanghwan",
+   "term": "<<출국전□상환>>"
   },
   {
-   "ident": "Chulgukjeon3gaewolsingo",
-   "term": "<<출국전3개월신고>>"
+   "ident": "ChulgukjeonQSingo",
+   "term": "<<출국전□신고>>"
   },
   {
    "ident": "Chulgukjeonsingo",
    "term": "<<출국전신고>>"
   },
   {
-   "ident": "Chulgukhu1nyeonmigwiguk",
-   "term": "<<출국후1년미귀국>>"
+   "ident": "ChulgukhuQMigwiguk",
+   "term": "<<출국후□미귀국>>"
   },
   {
    "ident": "Chulipgukjeongboyocheong",

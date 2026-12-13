@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000966
 open Lawlean Lawlean.Sym
 
-opaque T3nyeon : World → Entity → Prop
 opaque Gatchum : World → Entity → Entity → Prop
 opaque Gaejo : World → Entity → Entity → Prop
 opaque Gwahada : World → Entity → Entity → Prop
@@ -43,7 +42,6 @@ opaque Jeongbotongsinmangyeongeop : World → Entity → Prop
 opaque Jejak : World → Entity → Entity → Prop
 opaque Junsu : World → Entity → Entity → Prop
 opaque Jinhaeng : World → Entity → Prop
-opaque Choeso3gaewolisang : World → Entity → Prop
 opaque Chulipgeomsa1 : World → Entity → Prop
 opaque Tongsinmangyeongeopgeomsa1 : World → Entity → Prop
 opaque Pyosi1 : World → Entity → Prop
@@ -53,6 +51,8 @@ opaque Heogasincheongjeopsu : World → Entity → Entity → Entity → Prop
 opaque Heogaeopiyeongeop2 : World → Entity → Entity → Prop
 opaque Heogajehansayuhaedang : World → Entity → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
+
+opaque ChoesoQ : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeokgyujeong : World → Entity → Prop
 
@@ -593,7 +593,7 @@ def A15.N3 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, k) => (Sahaenggigujejopanmaeeopja w x)
     cond := fun w (x, k) => (∃ c : Entity, ((Sahaenggigu w c) ∧ (Geomsabatda w k c)))
-    act := fun w (x, k) => (∃ e : Entity, ((∃ auto3 : Entity, ((T3nyeon w auto3) ∧ (Geomsagirokbojon w e k auto3))) ∧ Sym.Actor w e x ∧ Sym.Object w e k)) }
+    act := fun w (x, k) => (∃ e : Entity, ((∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 3 })) ∧ (Geomsagirokbojon w e k auto3))) ∧ Sym.Actor w e x ∧ Sym.Object w e k)) }
 
 def A16.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000966.A16"
@@ -664,7 +664,7 @@ def A21.N2 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, i, a, t) => ((Gyeongchalcheongjang w x) ∨ (SiDogyeongchalcheongjang w x))
     cond := fun w (x, i, a, t) => ((Beopin w i) ∧ (Yeongeopja w i) ∧ (Imwongyochepilyobeopin w i) ∧ (Chwiso w a) ∧ Sym.Actor w a x ∧ (∃ auto5 : Entity, ((Yeongeopheoga w auto5) ∧ Sym.Object w a auto5)))
-    act := fun w (x, i, a, t) => (∃ e : Entity, ((Gigan w e) ∧ Sym.Actor w e x ∧ Sym.Object w e t ∧ (Imwongyochegigan w t) ∧ (Choeso3gaewolisang w t))) }
+    act := fun w (x, i, a, t) => (∃ e : Entity, ((Gigan w e) ∧ Sym.Actor w e x ∧ Sym.Object w e t ∧ (Imwongyochegigan w t) ∧ (ChoesoQ (.bound .ge (.period { months := 3 })) w t))) }
 
 def A21.N3 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L000966.A21.P2"

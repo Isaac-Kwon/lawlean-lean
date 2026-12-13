@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009676
 open Lawlean Lawlean.Sym
 
-opaque T4nyeoninae : World → Entity → Prop
 opaque Gongdongsuhaeng1 : World → Entity → Prop
 opaque Gwanjang1 : World → Entity → Prop
 opaque Nugudeunji : World → Entity → Prop
@@ -21,7 +20,6 @@ opaque Bimiljunsuuimu : World → Entity → Prop
 opaque Sigi : World → Entity → Entity → Prop
 opaque Eopmusanghaengwi : World → Entity → Prop
 opaque Eopmusuhaengjinsul : World → Entity → Prop
-opaque Yeonjanggigan6gaewol : World → Entity → Prop
 opaque Yeolramcheonggu1 : World → Entity → Prop
 opaque Wiwon1 : World → Entity → Prop
 opaque WiwonJikwonGamjeongin : World → Entity → Prop
@@ -32,7 +30,6 @@ opaque Uigyeonjinsulgihoebuyeo1 : World → Entity → Prop
 opaque Uigyeol1 : World → Entity → Prop
 opaque I : World → Entity → Prop
 opaque Ilbonjegukjuuihyeopryeokhaengwijosa : World → Entity → Prop
-opaque Imgi4nyeon : World → Entity → Prop
 opaque Immyeong1 : World → Entity → Prop
 opaque Jeongham1 : World → Entity → Prop
 opaque Jecheong1 : World → Entity → Prop
@@ -43,6 +40,12 @@ opaque Jihwi1 : World → Entity → Prop
 opaque Toejik1 : World → Entity → Prop
 opaque Pyeonchan1 : World → Entity → Prop
 opaque Hwaldonggiganyeonjang1 : World → Entity → Prop
+
+opaque QGigannaewanryogonran : Quantity.Value → World → Entity → Prop
+opaque YeonjangQHanjeong : Quantity.Value → World → Entity → Prop
+opaque YeonjanggiganQ : Quantity.Value → World → Entity → Prop
+opaque ImgiQ : Quantity.Value → World → Entity → Prop
+opaque JaejeokwiwonQChanseong : Quantity.Value → World → Entity → Entity → Prop
 
 opaque Jinsanggyumyeong : World → Entity → Entity → Prop
 
@@ -133,10 +136,6 @@ opaque Guseongwanryo : World → Entity → Entity → Prop
 opaque Hwaldongwanryo : World → Entity → Entity → Prop
 
 opaque Hwaldonggiganyeonjang : World → Entity → Entity → Prop
-
-opaque Jaejeokwiwon3bunui2chanseong : World → Entity → Entity → Prop
-
-opaque Yeonjang1hoehanjeong : World → Entity → Prop
 
 opaque Gukga : World → Entity → Prop
 
@@ -483,7 +482,7 @@ def A5.N6 : NormB (Entity × Entity) :=
     kind := .constitutive
     subject := fun w (x, y) => (Wiwonhoe w x)
     cond := fun w (x, y) => (Wiwon w x y)
-    act := fun w (x, y) => (Imgi4nyeon w y)
+    act := fun w (x, y) => (ImgiQ (.period { years := 4 }) w y)
     exempt := fun w (x, y) => (Hwaldonggiganyeonjang1 w x) }
 
 def A5.N7 : NormB (Entity × Entity) :=
@@ -513,14 +512,14 @@ def A8.N1 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, a) => (Wiwonhoe w x)
     cond := fun w (x, a) => (Guseongwanryo w a x)
-    act := fun w (x, a) => (∃ e : Entity, ((Hwaldongwanryo w e x) ∧ (Sigi w e a) ∧ (Gigan w e) ∧ (T4nyeoninae w e))) }
+    act := fun w (x, a) => (∃ e : Entity, ((Hwaldongwanryo w e x) ∧ (Sigi w e a) ∧ (Gigan w e) ∧ (Quantity.denotes w e (.bound .le (.period { years := 4 }))))) }
 
 def A8.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L009676.A8.P2"
     kind := .permission
     subject := fun w (x, e, b) => (Wiwonhoe w x)
-    cond := fun w (x, e, b) => ((OT.evaluative "제1항에서 정한 기간 이내에 활동을 완료하기 어려운 경우" "L009676.A8.P2" w x) ∧ (Jaejeokwiwon3bunui2chanseong w e b) ∧ Sym.Actor w e x)
-    act := fun w (x, e, b) => ((Hwaldonggiganyeonjang w e x) ∧ (Yeonjang1hoehanjeong w e) ∧ (Yeonjanggigan6gaewol w e)) }
+    cond := fun w (x, e, b) => ((QGigannaewanryogonran (.ref "L009676.A8.P1") w x) ∧ (JaejeokwiwonQChanseong (.ratio (mkRat 2 3)) w e b) ∧ Sym.Actor w e x)
+    act := fun w (x, e, b) => ((Hwaldonggiganyeonjang w e x) ∧ (YeonjangQHanjeong (.count 1 "회") w e) ∧ (YeonjanggiganQ (.period { months := 6 }) w e)) }
 
 def A9.N1 : NormB (Entity) :=
   { src := "L009676.A9.P1"

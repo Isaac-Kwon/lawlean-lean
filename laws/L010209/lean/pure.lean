@@ -37,7 +37,6 @@ opaque Jaegeonchukbudamgeumnapbujingsugyujeong : World → Entity → Prop
 opaque Jaegeonchukbudamgeumbugwa3 : World → Entity → Entity → Entity → Prop
 opaque Jaegeonchukbudamgeumtongji : World → Entity → Prop
 opaque Jeokyong : World → Entity → Prop
-opaque Je11jojeokyong : World → Entity → Prop
 opaque Jechulnaeyeokseo1 : World → Entity → Prop
 opaque Josasanjeong2 : World → Entity → Entity → Prop
 opaque Johapwon1 : World → Entity → Prop
@@ -51,6 +50,8 @@ opaque Tonggyejakseong2 : World → Entity → Entity → Prop
 opaque Tongbo1 : World → Entity → Prop
 opaque Tongji : World → Entity → Prop
 opaque Hapsan : World → Entity → Entity → Prop
+
+opaque QJeokyong : Quantity.Value → World → Entity → Prop
 
 opaque Hyeong : World → Entity → Prop
 
@@ -564,7 +565,7 @@ def A13.N1 : NormB (Entity × Entity × Entity × Entity) :=
     subject := fun w (x, i, k, e) => (Napbuuimuja w x)
     cond := fun w (x, i, k, e) => ((Ibeopsihaengiljeon w e) ∧ (Gaesisijeombugwadaesangjutaek w i) ∧ (Bugwagaesiihuyangdo w k i) ∧ (Yangdosodeuksebugwa w x k))
     act := fun w (x, i, k, e) => (∃ e : Entity, ((Yangdoseaekgyesang1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e k))
-    exempt := fun w (x, i, k, e) => ¬ (Je11jojeokyong w x) }
+    exempt := fun w (x, i, k, e) => ¬ (QJeokyong (.ref "L010209.A11") w x) }
 
 def A13.N2 : NormB (Entity × Entity) :=
   { src := "L010209.A13.P1"

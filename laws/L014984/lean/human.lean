@@ -32,7 +32,6 @@ opaque «자치구구청장» : World → Entity → Prop
 opaque «적용유리» : World → Entity → Prop
 opaque «전입학/1» : World → Entity → Prop
 opaque «정주환경개선사업/1» : World → Entity → Prop
-opaque «제2항제1호» : World → Entity → Prop
 opaque «주택자금융자/1» : World → Entity → Prop
 opaque «중학교» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
@@ -45,6 +44,10 @@ opaque «통보/1» : World → Entity → Prop
 opaque «특수학교» : World → Entity → Prop
 opaque «학교» : World → Entity → Prop
 opaque «해양수산부장관» : World → Entity → Prop
+
+opaque «□및□계획수립» : Quantity.Value → Quantity.Value → World → Entity → Prop
+
+opaque «제78조불구» : World → Entity → Entity → Prop
 
 opaque «해양수산부관련기능고도화» : World → Entity → Prop
 
@@ -101,8 +104,6 @@ opaque «부산광역시장» : World → Entity → Prop
 opaque «반영» : World → Entity → Entity → Prop
 
 opaque «협의» : World → Entity → Entity → Prop
-
-opaque «제1항및제2항계획수립» : World → Entity → Prop
 
 opaque «계획변경» : World → Entity → Prop
 
@@ -204,8 +205,6 @@ opaque «주택공급기준결정» : World → Entity → Entity → Prop
 def «주택공급기준결정».delegated : Delegated Unit :=
   { src := "L014984.A9.P2", instrument := "대통령령", what := "이전기관 및 이전기업의 이주직원 주거지원용 주택의 공급 기준" }
 
-opaque «주택법제54조배제» : World → Entity → Entity → Prop
-
 opaque «경개» : World → Entity → Prop
 
 opaque «지정» : World → Entity → Entity → Prop
@@ -233,8 +232,6 @@ opaque «업무시설» : World → Entity → Prop
 opaque «정주환경개선필요사항» : World → Entity → Prop
 
 opaque «용적률최대한도변경» : World → Entity → Entity → Entity → Prop
-
-opaque «제78조불구» : World → Entity → Entity → Prop
 
 opaque «지구지정요건절차» : World → Entity → Prop
 def «지구지정요건절차».delegated : Delegated Unit :=
@@ -374,7 +371,7 @@ def A6.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 부산광역시장 (x 는 부산광역시장)
     subject := fun w (x, p, y) => («부산광역시장» w x)
     --| 조건: 제1항및제2항계획수립 (x 는 제1항 또는 제2항에 따라 부산광역시장이 이전지원계획을 수립한 경우)
-    cond := fun w (x, p, y) => («제1항및제2항계획수립» w p)
+    cond := fun w (x, p, y) => («□및□계획수립» (.ref "L014984.A6.P1") (.ref "L014984.A6.P2") w p)
     --| 행위: 통보 (사건 e 에서 행위자가 상대방에게 계획을 알린다), 이전기관장 (x 는 이전기관의 장), 이전기업장 (x 는 이전기업의 장)
     act := fun w (x, p, y) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e p ∧ ((«이전기관장» w y) ∨ («이전기업장» w y)))) }
 
@@ -599,7 +596,7 @@ def A10.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, z) => («부산광역시» w x)
     --| 조건: -
-    cond := fun w (x, y, z) => (∃ b : Entity, ((«건축물» w y) ∧ («제2항제1호» w y)))
+    cond := fun w (x, y, z) => (∃ b : Entity, ((«건축물» w y) ∧ (Quantity.denotes w y (.ref "L014984.A10.P2.I1"))))
     --| 행위: 용적률최대한도변경 (x 가 건축물 y 에 대해 용적률 최대한도를 z 로 조례로 달리 정함)
     act := fun w (x, y, z) => (∃ e : Entity, ((«용적률최대한도변경» w x y z) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 면제: 제78조불구 (국토계획법 제78조 적용 배제 관계)

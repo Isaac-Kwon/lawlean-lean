@@ -41,7 +41,6 @@ opaque Witakeopmujongsaja : World → Entity → Entity → Prop
 opaque Janggwan : World → Entity → Prop
 opaque Jeonmunseongpungbu : World → Entity → Prop
 opaque Jeongchaeksurip1 : World → Entity → Prop
-opaque Je17joje3hang : World → Entity → Prop
 opaque Junyong1 : World → Entity → Prop
 opaque Jimyeong : World → Entity → Prop
 opaque Jiwon1 : World → Entity → Prop
@@ -678,7 +677,7 @@ def A10.N5 : NormB (Entity) :=
     kind := .declaration
     subject := fun w y => True
     cond := fun w y => (∃ x : Entity, ((Jijeong w x y) ∧ (Witakjeondamgigwan w y)))
-    act := fun w y => (∃ e : Entity, ((Junyong1 w e) ∧ Sym.Object w e y ∧ (∃ auto8 : Entity, ((Je17joje3hang w auto8) ∧ Sym.Content w e auto8)))) }
+    act := fun w y => (∃ e : Entity, ((Junyong1 w e) ∧ Sym.Object w e y ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.ref "L012292.A17.P3")) ∧ Sym.Content w e auto8)))) }
 
 def A11.N1 : NormB (Entity × Entity) :=
   { src := "L012292.A11"

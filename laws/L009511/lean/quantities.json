@@ -1,0 +1,275 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ceilings_no_model_cap": 2,
+  "ceilings_no_rule_amount": 1,
+  "typed": 9,
+  "typed_generic": 9
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A6.P2",
+   "model_won": [],
+   "rule_won": [],
+   "src": "L009511.A6.P2",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 10
+      }
+     }
+    ]
+   ],
+   "id": "A8.N1",
+   "model_won": [],
+   "rule_won": [],
+   "src": "L009511.A8",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 7
+      }
+     }
+    ]
+   ],
+   "id": "A9.N1",
+   "model_won": [
+    7
+   ],
+   "rule_won": [],
+   "src": "L009511.A9",
+   "status": "no_rule_amount"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 7
+      }
+     }
+    ]
+   ],
+   "id": "A10.S1",
+   "model_won": [
+    50000000
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L009511.A10",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조13조죄",
+   "owner": "A3.N1",
+   "src": "L009511.A3",
+   "status": "typed",
+   "stem": "□□죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009511.A5"
+    },
+    {
+     "t": "ref",
+     "uid": "L009511.A13"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항죄",
+   "owner": "A5.N3",
+   "src": "L009511.A5.P3",
+   "status": "typed",
+   "stem": "□죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009511.A5.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항부터",
+   "owner": "A12.N7",
+   "src": "L009511.A12.P4",
+   "status": "typed",
+   "stem": "□부터",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009511.A12.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조제1항범죄",
+   "owner": "A12.P1.I1",
+   "src": "L009511",
+   "status": "typed",
+   "stem": "□범죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009511.A6.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조제1항범죄",
+   "owner": "A12.P1.I2",
+   "src": "L009511",
+   "status": "typed",
+   "stem": "□범죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009511.A6.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조7조범죄",
+   "owner": "A12.P2.I1",
+   "src": "L009511",
+   "status": "typed",
+   "stem": "□□범죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009511.A5"
+    },
+    {
+     "t": "ref",
+     "uid": "L009511.A7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조7조범죄",
+   "owner": "A12.P2.I2",
+   "src": "L009511",
+   "status": "typed",
+   "stem": "□□범죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009511.A5"
+    },
+    {
+     "t": "ref",
+     "uid": "L009511.A7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조10조범죄",
+   "owner": "A12.P3.I1",
+   "src": "L009511",
+   "status": "typed",
+   "stem": "□□범죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009511.A8"
+    },
+    {
+     "t": "ref",
+     "uid": "L009511.A10"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조10조범죄",
+   "owner": "A12.P3.I2",
+   "src": "L009511",
+   "status": "typed",
+   "stem": "□□범죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009511.A8"
+    },
+    {
+     "t": "ref",
+     "uid": "L009511.A10"
+    }
+   ]
+  }
+ ]
+}

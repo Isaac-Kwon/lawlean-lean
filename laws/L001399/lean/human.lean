@@ -63,6 +63,13 @@ opaque «행정기관·공공단체등» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요구/1» : World → Entity → Prop
 
+opaque «3급이상공무원□» : Quantity.Value → World → Entity → Prop
+opaque «근무상한□» : Quantity.Value → World → Entity → Prop
+opaque «법관검사변호사□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «퇴직후□경과» : Quantity.Value → World → Entity → Prop
+opaque «행정학정치학법률학교수□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적규정» : World → Entity → Prop
 
 opaque «법령» : World → Entity → Prop
@@ -117,23 +124,13 @@ opaque «위원장보좌» : World → Entity → Entity → Prop
 
 opaque «사무감독» : World → Entity → Entity → Prop
 
-opaque «퇴직후3년경과» : World → Entity → Prop
-
 opaque «선관위소속공무원» : World → Entity → Prop
 
 opaque «호선» : World → Entity → Entity → Prop
 
 opaque «지명» : World → Entity → Entity → Prop
 
-opaque «근무상한60세» : World → Entity → Prop
-
 opaque «식견풍부» : World → Entity → Prop
-
-opaque «법관검사변호사5년» : World → Entity → Prop
-
-opaque «행정학정치학법률학교수5년» : World → Entity → Prop
-
-opaque «3급이상공무원2년» : World → Entity → Prop
 
 opaque «시도위원» : World → Entity → Entity → Prop
 
@@ -146,10 +143,6 @@ opaque «상근가능기간» : World → Entity → Entity → Prop
 opaque «각급위원임기» : World → Entity → Prop
 
 opaque «구시군위원» : World → Entity → Prop
-
-opaque «임기6년» : World → Entity → Prop
-
-opaque «임기3년» : World → Entity → Prop
 
 opaque «연임허용» : World → Entity → Entity → Prop
 
@@ -656,7 +649,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 행위: 상임위원 (x 는 선거관리위원회의 상임위원), 위원장보좌 (x 는 위원장을 보좌하는 상임위원이고, y 는 보좌 대상 위원장이다), 사무감독 (x 는 소속 사무처의 사무를 감독하는 상임위원이다, y 는 사무처)
     act := fun w (x, p) => (∃ e : Entity, (∃ p : Entity, ((«상임위원» w p) ∧ («위원장보좌» w p x) ∧ («사무감독» w p x) ∧ Sym.«대상» w e p)))
     --| 면제: 선관위소속공무원 (x 는 선거관리위원회 소속 공무원이다), 퇴직후3년경과 (x 는 퇴직 후 3년이 지나지 아니한 사람이다)
-    exempt := fun w (x, p) => (∃ e : Entity, (∃ z : Entity, ((«선관위소속공무원» w z) ∧ («퇴직후3년경과» w z) ∧ Sym.«대상» w e z))) }
+    exempt := fun w (x, p) => (∃ e : Entity, (∃ z : Entity, ((«선관위소속공무원» w z) ∧ («퇴직후□경과» (.period { years := 3 }) w z) ∧ Sym.«대상» w e z))) }
 
 --| 선거관리위원회법 · L001399.A6.P2 · 규범 N2 (declaration)
 --| 호선 주체는 중앙선거관리위원회 위원 전체
@@ -678,9 +671,9 @@ def A6.N3 : NormB (Entity × Entity) :=
     --| 주체: 중앙선거관리위원회 (x 는 중앙선거관리위원회)
     subject := fun w (x, y) => («중앙선거관리위원회» w x)
     --| 조건: 시도위원 (x 는 시·도선거관리위원회 y 의 위원이다), 식견풍부 (x 는 선거 및 정당사무에 관한 식견이 풍부한 자이다), 법관검사변호사5년 (x 는 법관·검사 또는 변호사의 직에 5년 이상 근무한 자이다), 행정학정치학법률학교수5년 (x 는 대학에서 행정학·정치학·법률학을 담당한 부교수 이상의 직에 5년 이상 근무한 자이다), 3급이상공무원2년 (x 는 3급 이상 공무원으로 2년 이상 근무한 자이다)
-    cond := fun w (x, y) => (∃ z : Entity, ((«시도위원» w y z) ∧ («식견풍부» w y) ∧ ((«법관검사변호사5년» w y) ∨ («행정학정치학법률학교수5년» w y) ∨ («3급이상공무원2년» w y))))
+    cond := fun w (x, y) => (∃ z : Entity, ((«시도위원» w y z) ∧ («식견풍부» w y) ∧ ((«법관검사변호사□» (.period { years := 5 }) w y) ∨ («행정학정치학법률학교수□» (.period { years := 5 }) w y) ∨ («3급이상공무원□» (.period { years := 2 }) w y))))
     --| 행위: 지명 (사건 e 로 중앙선거관리위원회가 위원 y 를 상임위원으로 지명한다), 상임위원 (x 는 선거관리위원회의 상임위원), 근무상한60세 (x 의 상임위원 근무상한은 60세이다)
-    act := fun w (x, y) => (∃ e : Entity, ((«지명» w e y) ∧ Sym.«행위자» w e x ∧ («상임위원» w y) ∧ («근무상한60세» w y))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«지명» w e y) ∧ Sym.«행위자» w e x ∧ («상임위원» w y) ∧ («근무상한□» (.age 60) w y))) }
 
 --| 선거관리위원회법 · L001399.A7 · 규범 N1 (permission)
 --| '선거기간개시일 또는 국민투표안공고일로부터 개표종료시까지'를 상근가능기간으로 옮김; 선거기간개시일·국민투표안공고일·개표종료시는 기간 정의에 의존하므로 open_texture 후보
@@ -704,9 +697,9 @@ def A8.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기6년 (x 의 임기는 6년으로 정해진다)
-    act := fun w x => («임기6년» w x)
+    act := fun w x => («임기□» (.period { years := 6 }) w x)
     --| 면제: 구시군위원 (x 는 구ㆍ시ㆍ군선거관리위원회 위원이다), 임기3년 (x 의 임기는 3년으로 정해진다)
-    exempt := fun w x => ((«구시군위원» w x) ∧ («임기3년» w x)) }
+    exempt := fun w x => ((«구시군위원» w x) ∧ («임기□» (.period { years := 3 }) w x)) }
 
 --| 선거관리위원회법 · L001399.A9 · 규범 N1 (constitutive)
 def A9.N1 : NormB (Entity × Entity) :=

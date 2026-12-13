@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011436
 open Lawlean Lawlean.Sym
 
-opaque «5년마다» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «고용현황» : World → Entity → Prop
 opaque «고위공무원단공무원» : World → Entity → Prop
@@ -63,7 +62,6 @@ opaque «정하다» : World → Entity → Prop
 opaque «제도변경» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조성/3» : World → Entity → Entity → Entity → Prop
-opaque «주기3년» : World → Entity → Prop
 opaque «지명» : World → Entity → Entity → Prop
 opaque «지정/1» : World → Entity → Prop
 opaque «지정/3» : World → Entity → Entity → Entity → Prop
@@ -75,6 +73,9 @@ opaque «협조요청/1» : World → Entity → Prop
 opaque «확인취소/1» : World → Entity → Prop
 opaque «확인취소의무» : World → Entity → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
 
 opaque «뿌리산업진흥사항» : World → Entity → Prop
 
@@ -705,7 +706,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => («뿌리산업진흥» w i)
     --| 행위: 기본계획 (x 는 뿌리산업 진흥을 위한 5년 단위 기본계획 문서)
-    act := fun w (x, i) => (∃ e c : Entity, ((«수립» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기본계획» w c) ∧ (∃ auto3 : Entity, ((«5년마다» w auto3) ∧ («기한» w e auto3))) ∧ («시행» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
+    act := fun w (x, i) => (∃ e c : Entity, ((«수립» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기본계획» w c) ∧ (∃ auto3 : Entity, ((«□마다» (.period { years := 5 }) w auto3) ∧ («기한» w e auto3))) ∧ («시행» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
 --| 뿌리산업 진흥과 첨단화에 관한 법률 · L011436.A5.P3.I1 · 규범 N4 (obligation)
 def A5.N4 : NormB (Entity × Entity) :=
@@ -1148,7 +1149,7 @@ def A13.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k) => True
     --| 행위: 실태조사 (x 는 뿌리산업 인력에 관한 실태조사)
-    act := fun w (x, k) => (∃ e : Entity, ((«실시» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («실태조사» w k) ∧ («주기3년» w e))) }
+    act := fun w (x, k) => (∃ e : Entity, ((«실시» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («실태조사» w k) ∧ («주기□» (.period { years := 3 }) w e))) }
 
 --| 뿌리산업 진흥과 첨단화에 관한 법률 · L011436.A13.P2.I1 · 규범 N2 (declaration)
 def A13.N2 : NormB (Entity × Entity) :=
@@ -1660,7 +1661,8 @@ def A29.P1.I1 : SanctionB :=
     --| 부과 요건: 자료제출요구 (x 는 제5조제5항·제8조제2항·제13조제3항에 따라 자료 제출을 요구받은 자), 자료미제출 (x 가 요구받은 자료 i 를 제출하지 아니함), 거짓자료제출 (x 가 거짓자료 i 를 제출함)
     trigger := fun w x => (∃ i : Entity, (((«자료제출요구» w x) ∧ («자료미제출» w x i)) ∨ («거짓자료제출» w x i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 뿌리산업 진흥과 첨단화에 관한 법률 · L011436.A29.P1.I2 · 과태료 (필수, 산업통상부장관)
 def A29.P1.I2 : SanctionB :=
@@ -1670,7 +1672,8 @@ def A29.P1.I2 : SanctionB :=
     --| 부과 요건: 유사명칭사용 (x 가 명칭 n 을 제17조 위반하여 사용함)
     trigger := fun w x => (∃ n : Entity, («유사명칭사용» w x n))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 뿌리산업 진흥과 첨단화에 관한 법률 · L011436 · 간주 «직업능력개발훈련시설»
 def A10.P2 : Deeming :=

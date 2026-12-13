@@ -21,6 +21,8 @@ opaque Jeontujongsa2 : World → Entity → Entity → Prop
 opaque Jigeup1 : World → Entity → Prop
 opaque Hyeongeum : World → Entity → Prop
 
+opaque JanyeochonghyujikQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Mokjeokgyujeong : World → Entity → Prop
 
 opaque Geumjeon : World → Entity → Prop
@@ -172,8 +174,6 @@ opaque Guryugigan : World → Entity → Entity → Prop
 opaque Sanip : World → Entity → Entity → Prop
 
 opaque Hyujikgiganjanyeo : World → Entity → Entity → Entity → Prop
-
-opaque Janyeochonghyujik1nyeonchogwa : World → Entity → Entity → Prop
 
 opaque Setjjaeihujanyeo : World → Entity → Prop
 
@@ -432,7 +432,7 @@ def A11.N3 : NormB (Entity × Entity × Entity) :=
     subject := fun w (p, i, c) => (Hyujikgiganjanyeo w p i c)
     cond := fun w (p, i, c) => True
     act := fun w (p, i, c) => (Sanip w p i)
-    exempt := fun w (p, i, c) => (¬ (Janyeochonghyujik1nyeonchogwa w i c) ∨ (Setjjaeihujanyeo w c))
+    exempt := fun w (p, i, c) => (¬ (JanyeochonghyujikQ (.bound .gt (.period { years := 1 })) w i c) ∨ (Setjjaeihujanyeo w c))
     alt := fun w (p, i, c) => True }
 
 def A12.N1 : NormB (Entity × Entity) :=

@@ -1,0 +1,67 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_denotes": 1,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "근로기준법58조정함",
+   "owner": "A11_2.N1",
+   "src": "L012003.A11_2.P1",
+   "status": "typed",
+   "stem": "□정함",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001872.A58"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "주당40시간이상",
+   "owner": "A11_2.N1",
+   "src": "L012003.A11_2.P1",
+   "status": "typed",
+   "stem": "주당□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "hours": 40,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6개월이내",
+   "owner": "A16.N2",
+   "src": "L012003.A16.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

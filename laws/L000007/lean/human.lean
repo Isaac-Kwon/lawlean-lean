@@ -13,6 +13,8 @@ opaque «수행원임명/2» : World → Entity → Entity → Prop
 opaque «의견청취/1» : World → Entity → Prop
 opaque «지휘감독/1» : World → Entity → Prop
 
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+
 opaque «행위» : World → Entity → Prop
 
 opaque «법률» : World → Entity → Prop
@@ -20,8 +22,6 @@ opaque «법률» : World → Entity → Prop
 opaque «정부» : World → Entity → Prop
 
 opaque «정부대표로행위» : World → Entity → Entity → Prop
-
-opaque «제1조행위» : World → Entity → Prop
 
 opaque «이법또는타법률허용» : World → Entity → Entity → Prop
 
@@ -145,7 +145,7 @@ def A2.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («누구든지» w x)
     --| 조건: 제1조행위 (e 는 제1조에 규정된 행위 (교섭·국제회의 참석·조약 서명 등)), 정부대표로행위 (x 가 정부를 대표하여 행위 e 를 함), 이법또는타법률허용 (x 가 행위 e 를 함에 이 법 또는 다른 법률에 따른 근거가 있음)
-    cond := fun w (x, e) => ((«제1조행위» w e) ∧ («정부대표로행위» w x e) ∧ ¬ («이법또는타법률허용» w x e))
+    cond := fun w (x, e) => ((«□행위» (.ref "L000007.A1") w e) ∧ («정부대표로행위» w x e) ∧ ¬ («이법또는타법률허용» w x e))
     --| 행위: -
     act := fun w (x, e) => False }
 

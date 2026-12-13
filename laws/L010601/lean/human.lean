@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010601
 open Lawlean Lawlean.Sym
 
-opaque «6개월이내» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «개조/1» : World → Entity → Prop
 opaque «갱신/1» : World → Entity → Prop
@@ -72,15 +71,8 @@ opaque «점검받다» : World → Entity → Prop
 opaque «정기검사» : World → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
 opaque «정지» : World → Entity → Entity → Prop
-opaque «제11조» : World → Entity → Prop
-opaque «제16조» : World → Entity → Prop
 opaque «제1종» : World → Entity → Prop
-opaque «제27조» : World → Entity → Prop
-opaque «제29조» : World → Entity → Prop
 opaque «제2종» : World → Entity → Prop
-opaque «제30조» : World → Entity → Prop
-opaque «제32조» : World → Entity → Prop
-opaque «제9조제1항» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «제조자/2» : World → Entity → Entity → Prop
 opaque «조사연구/1» : World → Entity → Prop
@@ -107,6 +99,12 @@ opaque «현장참여/1» : World → Entity → Prop
 opaque «협정기간/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «효력정지/2» : World → Entity → Entity → Prop
+
+opaque «□또는□사유» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «정지기간□» : Quantity.Value → World → Entity → Prop
+
+opaque «제1호또는제4호사유» : World → Entity → Prop
 
 opaque «유해수중생물통제» : World → Entity → Prop
 
@@ -478,8 +476,6 @@ opaque «승인서반납» : World → Entity → Entity → Prop
 
 opaque «취소사유» : World → Entity → Entity → Prop
 
-opaque «제1호또는제4호사유» : World → Entity → Prop
-
 opaque «시험합격» : World → Entity → Entity → Prop
 
 opaque «필요절차» : World → Entity → Prop
@@ -527,8 +523,6 @@ opaque «지정받으려는자» : World → Entity → Prop
 opaque «해양수산부령위임신청» : World → Prop
 def «해양수산부령위임신청».delegated : Delegated Unit :=
   { src := "L010601.A19.P2", instrument := "해양수산부령", what := "신청 방법" }
-
-opaque «정지기간6개월이내» : World → Entity → Prop
 
 opaque «부정지정» : World → Entity → Entity → Prop
 
@@ -670,8 +664,6 @@ opaque «징역이상선고확정» : World → Entity → Entity → Prop
 
 opaque «집행종료또는집행면제» : World → Entity → Entity → Prop
 
-opaque «등록취소후1년미경과» : World → Entity → Entity → Prop
-
 opaque «임원결격» : World → Entity → Entity → Prop
 
 opaque «등록불가자» : World → Entity → Prop
@@ -740,8 +732,6 @@ opaque «대행협정» : World → Entity → Prop
 opaque «협정체결» : World → Entity → Entity → Prop
 
 opaque «협정기간» : World → Entity → Entity → Prop
-
-opaque «기간5년이내» : World → Entity → Prop
 
 opaque «협정연장» : World → Entity → Entity → Prop
 
@@ -1015,10 +1005,6 @@ opaque «영업» : World → Entity → Entity → Prop
 
 opaque «처하다» : World → Entity → Entity → Prop
 
-opaque «징역1년이하» : World → Entity → Prop
-
-opaque «벌금1천만원이하» : World → Entity → Prop
-
 opaque «배출위반» : World → Entity → Entity → Prop
 
 opaque «명령이행하지않음» : World → Entity → Entity → Prop
@@ -1193,7 +1179,7 @@ def A3.N2 : NormB (Entity × Entity) :=
     --| 행위: -
     act := fun w (x, y) => («이법적용» w x)
     --| 면제: -
-    exempt := fun w (x, y) => (∃ z : Entity, ((«제9조제1항» w z) ∨ («제11조» w z) ∨ («제16조» w z) ∨ («제27조» w z) ∨ («제29조» w z) ∨ («제30조» w z) ∨ («제32조» w z))) }
+    exempt := fun w (x, y) => (∃ z : Entity, ((Quantity.denotes w z (.ref "L010601.A9.P1")) ∨ (Quantity.denotes w z (.ref "L010601.A11")) ∨ (Quantity.denotes w z (.ref "L010601.A16")) ∨ (Quantity.denotes w z (.ref "L010601.A27")) ∨ (Quantity.denotes w z (.ref "L010601.A29")) ∨ (Quantity.denotes w z (.ref "L010601.A30")) ∨ (Quantity.denotes w z (.ref "L010601.A32")))) }
 
 --| 선박평형수(船舶平衡水) 관리법 · L010601.A3.P3 · 규범 N3 (permission)
 --| 위임 방법은 대통령령, 부령 위임 규모·용도 등은 해양수산부령 정의 대상
@@ -1395,7 +1381,7 @@ def A10.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w i => True
     --| 행위: 마지막기록일 (날짜 d 는 기록부 x 를 마지막으로 기록한 날), 보존기간 (x 는 기록부의 보존 기간), 기간5년이내 (x 는 5년 이내의 기간)
-    act := fun w i => (∃ d : Entity, ((«마지막기록일» w i d) ∧ («보존기간» w i) ∧ («기간5년이내» w d))) }
+    act := fun w i => (∃ d : Entity, ((«마지막기록일» w i d) ∧ («보존기간» w i) ∧ («기간□» (.bound .le (.period { years := 5 })) w d))) }
 
 --| 선박평형수(船舶平衡水) 관리법 · L010601.A10.P3 · 규범 N4 (obligation)
 def A10.N4 : NormB (Entity × Entity × Entity) :=
@@ -1706,7 +1692,7 @@ def A18.N1 : NormB (Entity × Entity) :=
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, i) => ((«취소/2» w x i) ∨ («정지» w x i))
     --| 면제: 취소사유 (형식승인 i 에 대해 제1항 각 호의 사유 k 가 성립함), 제1호또는제4호사유 (사유 k 가 제1호 또는 제4호에 해당함)
-    exempt := fun w (x, i) => (∃ k : Entity, ((«취소사유» w i k) ∧ («제1호또는제4호사유» w k))) }
+    exempt := fun w (x, i) => (∃ k : Entity, ((«취소사유» w i k) ∧ («□또는□사유» (.ref "L010601.A18.P1.I1") (.ref "L010601.A18.P1.I4") w k))) }
 
 --| 선박평형수(船舶平衡水) 관리법 · L010601.A18.P2 · 규범 N2 (obligation)
 def A18.N2 : NormB (Entity × Entity × Entity) :=
@@ -1813,7 +1799,7 @@ def A19.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 형식승인시험기관 (x 는 형식승인시험기관), 부정지정 (사건 e 로 x 가 거짓·부정한 방법으로 지정을 받음), 지정기준미달 (x 가 지정기준에 미달하게 됨), 공신력상실 (형식승인시험의 공신력을 상실), 시험신청거부 (사건 e 로 x 가 시험신청 y 를 거부함), 부정행위수수료 (x 가 시험과 관련하여 부정한 행위 또는 부당 수수료 수취 e)
     cond := fun w (x, i, k) => ((«형식승인시험기관» w i) ∧ ((«부정지정» w k i) ∨ («지정기준미달» w i) ∨ (OT.evaluative "형식승인시험의 공신력을 상실" "L010601.A19.P3.I4" w i) ∨ («시험신청거부» w k i) ∨ («부정행위수수료» w k i)))
     --| 행위: 지정취소 (사건 e 로 지정교육기관 x 에 대한 지정을 취소한다), 업무정지 (사건 e 로 지정교육기관 x 의 업무를 정지한다), 정지기간6개월이내 (x 는 6개월 이내의 기간)
-    act := fun w (x, i, k) => (∃ e : Entity, ((«지정취소/1» w e) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ («정지기간6개월이내» w e)))))
+    act := fun w (x, i, k) => (∃ e : Entity, ((«지정취소/1» w e) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ («정지기간□» (.bound .le (.period { months := 6 })) w e)))))
     --| 면제: -
     exempt := fun w (x, i, k) => False
     --| 대체 이행: -
@@ -1913,7 +1899,7 @@ def A20_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 독립시험기관지정 (x 가 사건 e 에서 독립시험기관으로 지정됨), 거짓부정지정 (사건 e 로 지정교육기관 x 가 거짓이나 부정한 방법으로 지정받았다), 지정취소요청 (x 에 대해 독립시험기관으로부터 지정 취소 요청이 있음), 지정기준미달 (x 가 지정기준에 미달하게 됨), 공신력상실 (형식승인시험의 공신력을 상실), 업무거부지연 (x 가 정당한 사유 없이 업무를 거부하거나 형식승인시험을 지연시킴), 보고자료거부 (x 가 제33조제1항에 따른 보고 또는 자료 제출을 거부함), 출입조사방해 (x 가 공무원의 출입·조사를 정당한 사유 없이 거부·방해·기피함), 보완처분미이행 (x 가 제33조제5항에 따른 보완 등의 처분을 이행하지 아니함)
     cond := fun w (x, y, k) => ((«독립시험기관지정/1» w y) ∧ ((«거짓부정지정» w k y) ∨ («지정취소요청» w y) ∨ («지정기준미달» w y) ∨ (Sym.evaluative2 "형식승인시험의 공신력을 상실" "L010601.A19.P3.I4" w k y) ∨ («업무거부지연» w y) ∨ («보고자료거부» w y) ∨ («출입조사방해/1» w y) ∨ («보완처분미이행» w y)))
     --| 행위: 지정취소 (사건 e 로 지정교육기관 x 에 대한 지정을 취소한다), 업무정지 (사건 e 로 지정교육기관 x 의 업무를 정지한다), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, k) => (∃ e : Entity, (((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ (∃ e f : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간» w f) ∧ («6개월이내» w f)))))
+    act := fun w (x, y, k) => (∃ e : Entity, (((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ (∃ e f : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간» w f) ∧ (Quantity.denotes w f (.bound .le (.period { months := 6 })))))))
     --| 면제: 거짓부정지정 (사건 e 로 지정교육기관 x 가 거짓이나 부정한 방법으로 지정받았다), 지정취소요청 (x 에 대해 독립시험기관으로부터 지정 취소 요청이 있음)
     exempt := fun w (x, y, k) => ¬ ((«거짓부정지정» w k y) ∨ («지정취소요청» w y)) }
 
@@ -2119,7 +2105,7 @@ def A30.N3 : NormB (Entity) :=
     --| 조건: 대행협정 (x 는 대행에 관한 협정)
     cond := fun w c => («대행협정» w c)
     --| 행위: 기간5년이내 (x 는 5년 이내의 기간), 협정기간 (협정 c 의 기간 x)
-    act := fun w c => ((«기간5년이내» w c) ∧ («협정기간/1» w c)) }
+    act := fun w c => ((«기간□» (.bound .le (.period { years := 5 })) w c) ∧ («협정기간/1» w c)) }
 
 --| 선박평형수(船舶平衡水) 관리법 · L010601.A30.P2 · 규범 N4 (permission)
 def A30.N4 : NormB (Entity × Entity × Entity) :=
@@ -2572,7 +2558,8 @@ def A42.I1 : SanctionB :=
     --| 부과 요건: 배출위반 (x 가 선박평형수 또는 침전물 k 를 배출함 (제6조 위반))
     trigger := fun w x => (∃ k : Entity, («배출위반» w x k))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 선박평형수(船舶平衡水) 관리법 · L010601.A46.P1 · 과태료 (필수, 해양수산부장관)
 def A46.P1 : SanctionB :=

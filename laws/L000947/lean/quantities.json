@@ -1,0 +1,36 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "육군3사관학교",
+   "owner": "A1.N1",
+   "reason": "digits not understood: '3'",
+   "src": "L000947.A1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "수업연한2년",
+   "owner": "A2.N1",
+   "src": "L000947.A2",
+   "status": "typed",
+   "stem": "수업연한□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  }
+ ]
+}

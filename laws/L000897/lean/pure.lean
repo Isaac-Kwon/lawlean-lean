@@ -26,6 +26,9 @@ opaque Chonghoe2 : World → Entity → Entity → Prop
 opaque Hangukdaehakgyoyukhyeopuihoe : World → Entity → Prop
 opaque Hoewon1 : World → Entity → Prop
 
+opaque QGwataeryo : Quantity.Value → World → Entity → Entity → Prop
+opaque HoegyeyeondosijakjeonQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Seolripyukseong : World → Entity → Prop
 
 opaque Gineung : World → Entity → Entity → Prop
@@ -267,8 +270,6 @@ opaque Gwataeryobugwa : World → Entity → Entity → Prop
 opaque Bugwajingsu : World → Entity → Entity → Prop
 
 opaque Gwataeryo : World → Entity → Prop
-
-opaque Je1hanggwataeryo : World → Entity → Entity → Prop
 
 def A1.N1 : NormB (Unit) :=
   { src := "L000897.A1"
@@ -549,7 +550,7 @@ def A14.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, d, e, f, y) => (Hyeopuihoe w x)
     cond := fun w (x, d, e, f, y) => ((Hoegyeyeondo w y) ∧ (Saeopgyehoekseo w d) ∧ (Yesanseo w f) ∧ (Jakseong3 w e x d))
-    act := fun w (x, d, e, f, y) => (∃ e2 g : Entity, ((Jechul1 w e2) ∧ Sym.Actor w e2 x ∧ Sym.Recipient w e2 g ∧ (Gyoyukbujanggwan w g) ∧ Sym.Content w e2 f ∧ (Sym.evaluative2 "회계연도가 시작되기 20일 전에" "L000897.A14" w e2 y))) }
+    act := fun w (x, d, e, f, y) => (∃ e2 g : Entity, ((Jechul1 w e2) ∧ Sym.Actor w e2 x ∧ Sym.Recipient w e2 g ∧ (Gyoyukbujanggwan w g) ∧ Sym.Content w e2 f ∧ (HoegyeyeondosijakjeonQ (.period { days := 20 }) w e2 y))) }
 
 def A15.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L000897.A15"
@@ -590,7 +591,7 @@ def A21.N2 : NormB (Entity × Entity) :=
   { src := "L000897.A21.P2"
     kind := .power
     subject := fun w (x, f) => (Gyoyukbujanggwan w x)
-    cond := fun w (x, f) => (∃ g : Entity, ((Gwataeryo w g) ∧ (Je1hanggwataeryo w f g)))
+    cond := fun w (x, f) => (∃ g : Entity, ((Gwataeryo w g) ∧ (QGwataeryo (.ref "L000897.A21.P1") w f g)))
     act := fun w (x, f) => (Bugwajingsu w x f) }
 
 def A21.P1 : SanctionB :=
@@ -598,6 +599,7 @@ def A21.P1 : SanctionB :=
     subject := fun w x => (∃ n : Entity, ((Sayong w x n) ∧ (Yusamyeongching w n) ∧ ¬ (Beopettareunhyeopuihoe w x)))
     trigger := fun w x => (∃ n : Entity, (Sym.NormB.violatedBy A19.N1 w (x, n)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L000897

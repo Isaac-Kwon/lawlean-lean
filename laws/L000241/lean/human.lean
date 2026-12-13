@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000241
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «가입/1» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개의/1» : World → Entity → Prop
@@ -161,8 +158,6 @@ opaque «일반사무관리회사» : World → Entity → Prop
 opaque «자본시장법적용» : World → Entity → Prop
 
 opaque «특별규정» : World → Entity → Prop
-
-opaque «제249조의13제1항적용» : World → Entity → Prop
 
 opaque «지주회사» : World → Entity → Prop
 
@@ -2598,7 +2593,7 @@ def A28_8.N3 : NormB (Entity) :=
     --| 조건: 위원 (y 는 운영위원회 x 의 위원), 위촉 (기관 y 가 사람 x 를 위원으로 위촉한다 (위촉자 z)), 추천 (추천자 y 가 사람 x 를 추천한다 (추천 대상 기관 z))
     cond := fun w x => (∃ y z : Entity, ((«위원/1» w x) ∧ ((«위촉» w x y z) ∨ («추천» w x y z))))
     --| 행위: 임기 (위원 x 의 임기가 기간 y 이다)
-    act := fun w x => (∃ auto25 : Entity, ((«2년» w auto25) ∧ («임기» w x auto25))) }
+    act := fun w x => (∃ auto25 : Entity, ((Quantity.denotes w auto25 (.period { years := 2 })) ∧ («임기» w x auto25))) }
 
 --| 해외건설 촉진법 · L000241.A28_8.P3 · 규범 N4 (permission)
 def A28_8.N4 : NormB (Entity) :=
@@ -2704,7 +2699,7 @@ def A28_10.N2 : NormB (Entity × Entity) :=
     --| 조건: 임원 (y 는 협회 x 의 임원 (다른 법령 정의 후보, 검토 필요))
     cond := fun w (x, t) => («임원» w x t)
     --| 행위: 임기 (위원 x 의 임기가 기간 y 이다)
-    act := fun w (x, t) => (∃ auto28 : Entity, ((«3년» w auto28) ∧ («임기» w t auto28)))
+    act := fun w (x, t) => (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.period { years := 3 })) ∧ («임기» w t auto28)))
     --| 면제: 결원발생 (사건 e 로 임원 자리 x 에 결원이 생겼다), 임명 (사건 e 로 y 가 임원으로 임명되었다)
     exempt := fun w (x, t) => ((«결원발생» w x t) ∧ («임명» w x t)) }
 
@@ -3006,7 +3001,7 @@ def A28_19.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (c, y) => True
     --| 행위: 소멸시효완성 (채권 c 의 구분 y(원금 또는 이자)에 대해 기간 k 가 지나 소멸시효가 완성됨), 이자 (x 는 원본 y 의 이자)
-    act := fun w (c, y) => ((∃ auto34 : Entity, ((«5년» w auto34) ∧ («소멸시효완성» w c y auto34))) ∧ (∃ auto35 : Entity, ((«이자/1» w auto35) ∧ (∃ auto36 : Entity, ((«2년» w auto36) ∧ («소멸시효완성» w c auto35 auto36)))))) }
+    act := fun w (c, y) => ((∃ auto34 : Entity, ((Quantity.denotes w auto34 (.period { years := 5 })) ∧ («소멸시효완성» w c y auto34))) ∧ (∃ auto35 : Entity, ((«이자/1» w auto35) ∧ (∃ auto36 : Entity, ((Quantity.denotes w auto36 (.period { years := 2 })) ∧ («소멸시효완성» w c auto35 auto36)))))) }
 
 --| 해외건설 촉진법 · L000241.A28_19.P5 · 규범 N5 (permission)
 def A28_19.N5 : NormB (Entity × Entity) :=
@@ -3135,7 +3130,8 @@ def A41.P1 : SanctionB :=
     --| 부과 요건: 응급의료시설갖춤 (x 는 응급의료시설과 의료진을 갖춘 자)
     trigger := fun w x => ¬ («응급의료시설갖춤» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 해외건설 촉진법 · L000241.A41.P2.I1 · 과태료 (필수, 국토교통부장관)
 def A41.P2.I1 : SanctionB :=
@@ -3145,7 +3141,8 @@ def A41.P2.I1 : SanctionB :=
     --| 부과 요건: 변경신고 (x 가 y 를 변경하여 신고한 사건)
     trigger := fun w x => (∃ y : Entity, ((«변경신고» w x y) ∧ ¬ («변경신고» w x y)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 해외건설 촉진법 · L000241.A41.P2.I2 · 과태료 (필수, 국토교통부장관)
 def A41.P2.I2 : SanctionB :=
@@ -3155,7 +3152,8 @@ def A41.P2.I2 : SanctionB :=
     --| 부과 요건: 신고의무위반 (x 가 y 에 관한 신고를 하지 않거나 거짓으로 신고함)
     trigger := fun w x => (∃ y : Entity, («신고의무위반» w x y))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 해외건설 촉진법 · L000241.A41.P2.I3 · 과태료 (필수, 국토교통부장관)
 def A41.P2.I3 : SanctionB :=
@@ -3165,7 +3163,8 @@ def A41.P2.I3 : SanctionB :=
     --| 부과 요건: 통보의무위반 (x 가 y 에 관한 통보를 하지 않거나 거짓으로 통보함)
     trigger := fun w x => (∃ y : Entity, («통보의무위반» w x y))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 해외건설 촉진법 · L000241.A41.P2.I4 · 과태료 (필수, 국토교통부장관)
 def A41.P2.I4 : SanctionB :=
@@ -3175,7 +3174,8 @@ def A41.P2.I4 : SanctionB :=
     --| 부과 요건: 유사명칭사용 (x 가 지원공사 또는 유사 명칭을 사용함), 지원공사 (x 는 한국해외인프라ㆍ도시개발지원공사)
     trigger := fun w x => (∃ auto37 : Entity, ((«지원공사» w auto37) ∧ («유사명칭사용» w x auto37)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 해외건설 촉진법 · L000241.A4 · 간주 «무역거래자»
 def A4 : Deeming :=

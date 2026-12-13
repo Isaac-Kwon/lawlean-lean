@@ -22,7 +22,6 @@ opaque Eopmuhyeopjo : World → Entity → Prop
 opaque Yujigwanri1 : World → Entity → Prop
 opaque Inga1 : World → Entity → Prop
 opaque Jaryojechulyocheong1 : World → Entity → Prop
-opaque Je8josaeop : World → Entity → Prop
 opaque Jegong1 : World → Entity → Prop
 opaque Jibangmunhwawonyukseongjiwon : World → Entity → Prop
 opaque Jibanguihoeuiwon : World → Entity → Prop
@@ -33,6 +32,8 @@ opaque Hyeopryeok : World → Entity → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hwaldong : World → Entity → Prop
 opaque Hyoyulsuhaeng : World → Entity → Prop
+
+opaque QSaeop : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeokseoneon : World → Entity → Prop
 
@@ -253,7 +254,7 @@ def A3.N3 : NormB (Entity × Entity) :=
   { src := "L000832.A3.P3"
     kind := .obligation
     subject := fun w (x, y) => (Jibangmunhwawon w x)
-    cond := fun w (x, y) => ((Jiyeokmunhwasaeop w y) ∧ (Je8josaeop w y))
+    cond := fun w (x, y) => ((Jiyeokmunhwasaeop w y) ∧ (QSaeop (.ref "L000832.A8") w y))
     act := fun w (x, y) => (Suhaeng w x y) }
 
 def A3_2.N1 : NormB (Entity × Entity × Entity) :=

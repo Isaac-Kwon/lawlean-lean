@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012228
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «공개/1» : World → Entity → Prop
 opaque «관련» : World → Entity → Entity → Prop
 opaque «기본계획» : World → Entity → Prop
@@ -833,7 +832,7 @@ def A16.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => («기본계획» w y)
     --| 행위: 수립시행 (x 가 y 를 기간 c 마다 수립하여 시행하는 행위)
-    act := fun w (x, y) => (∃ auto1 : Entity, ((«5년» w auto1) ∧ («수립시행» w x y auto1))) }
+    act := fun w (x, y) => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 5 })) ∧ («수립시행» w x y auto1))) }
 
 --| 농어업인의 안전보험 및 안전재해예방에 관한 법률 · L012228.A16.P3 · 규범 N7 (obligation)
 def A16.N7 : NormB (Entity × Entity) :=

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012198
 open Lawlean Lawlean.Sym
 
-opaque «90일» : World → Entity → Prop
 opaque «가입» : World → Entity → Entity → Prop
 opaque «가입희망» : World → Entity → Entity → Prop
 opaque «감정진단/1» : World → Entity → Prop
@@ -1671,7 +1670,7 @@ def A28.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 재심사청구대상결정 (c 는 결정등 e 로서 재심사청구 대상이 되는 결정 (제25조제2항·제25조제4항·제37조제4항)), 불복 (x 가 결정등 c 에 대하여 불복함), 안날 (x 가 결정등 c 가 있음을 안 시점 a)
     cond := fun w (x, c, a, e) => (∃ b : Entity, ((«결정등» w b) ∧ («재심사청구대상결정» w c b) ∧ («불복» w x c) ∧ («안날» w x a)))
     --| 행위: 재심사청구 (x 는 제28조에 따른 재심사청구)
-    act := fun w (x, c, a, e) => (∃ e : Entity, ((«재심사청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto10 : Entity, ((«90일» w auto10) ∧ («기간내» w e a auto10)))))
+    act := fun w (x, c, a, e) => (∃ e : Entity, ((«재심사청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { days := 90 })) ∧ («기간내» w e a auto10)))))
     --| 면제: 재심사청구기간외 (사건 e 가 불가항력 사유로 재심사를 청구할 수 없었던 기간에 해당함)
     exempt := fun w (x, c, a, e) => (∃ e : Entity, («재심사청구기간외» w e)) }
 
@@ -2144,7 +2143,8 @@ def A47.P1 : SanctionB :=
     --| 부과 요건: 구제급여받음 (x 가 i 로 구제급여를 받음 (거짓·부정한 방법)), 부정방법 (사건 e 가 거짓이나 그 밖의 부정한 방법에 의함)
     trigger := fun w x => (∃ e : Entity, (∃ i : Entity, ((«구제급여받음» w x i) ∧ («부정방법» w e i))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 환경오염피해 배상책임 및 구제에 관한 법률 · L012198.A46 · 간주 «공무원»
 def A46 : Deeming :=

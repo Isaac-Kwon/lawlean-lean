@@ -694,8 +694,6 @@ opaque Yukajanyeo : World → Entity → Entity → Prop
 
 opaque Yukagigeunrosigandanchukyocheong : World → Entity → Entity → Prop
 
-opaque T3nyeoninae : World → Entity → Prop
-
 opaque Jichim : World → Entity → Prop
 
 opaque Hyeopui : World → Entity → Entity → Prop
@@ -1442,7 +1440,7 @@ def A24_2.N3 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y, e) => (Yeongugigwanjang w x)
     cond := fun w (x, y, e) => ((Yukajanyeo w y x) ∧ (Yeonguinryeok w y) ∧ (Yukagigeunrosigandanchukyocheong w e y))
-    act := fun w (x, y, e) => ((Heoyong w x e) ∧ (T3nyeoninae w e)) }
+    act := fun w (x, y, e) => ((Heoyong w x e) ∧ (Quantity.denotes w e (.bound .le (.period { years := 3 })))) }
 
 def A24_2.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L009677.A24_2.P4"

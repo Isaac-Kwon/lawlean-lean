@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011897
 open Lawlean Lawlean.Sym
 
-opaque «50년» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «갱신» : World → Entity → Entity → Prop
@@ -32,8 +31,6 @@ opaque «임대» : World → Entity → Entity → Prop
 opaque «임대료감면임대» : World → Entity → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «자료제출요청/1» : World → Entity → Prop
-opaque «제13조의2제1항» : World → Entity → Entity → Prop
-opaque «제4항임대기간» : World → Entity → Prop
 opaque «지급/1» : World → Entity → Prop
 opaque «지방시대종합계획연계/1» : World → Entity → Prop
 opaque «지방자치단체소유토지등» : World → Entity → Prop
@@ -42,6 +39,15 @@ opaque «지원/3» : World → Entity → Entity → Entity → Prop
 opaque «지원계획수립/1» : World → Entity → Prop
 opaque «최대기간» : World → Entity → Entity → Prop
 opaque «현황실태조사/1» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□임대기간» : Quantity.Value → World → Entity → Prop
+opaque «□임대기간해당» : Quantity.Value → World → Entity → Prop
+opaque «□임대조건» : Quantity.Value → World → Entity → Prop
+opaque «□특례» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임대기간□» : Quantity.Value → World → Entity → Prop
+
+opaque «공유재산법13조특례» : World → Entity → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -248,12 +254,6 @@ opaque «사용수익대부» : World → Entity → Entity → Entity → Prop
 
 opaque «임대기간» : World → Entity → Prop
 
-opaque «임대기간50년이내» : World → Entity → Prop
-
-opaque «제1항임대조건» : World → Entity → Prop
-
-opaque «제1호임대기간해당» : World → Entity → Prop
-
 opaque «영구시설물» : World → Entity → Prop
 
 opaque «축조» : World → Entity → Entity → Prop
@@ -263,10 +263,6 @@ opaque «축조허용» : World → Entity → Entity → Prop
 opaque «시설물기부원상회복조건» : World → Entity → Entity → Prop
 
 opaque «국가지방자치단체소유시설물» : World → Entity → Prop
-
-opaque «국유재산법18조1항특례» : World → Entity → Entity → Prop
-
-opaque «공유재산법13조특례» : World → Entity → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
 
@@ -305,10 +301,6 @@ opaque «납부기일연기분할» : World → Entity → Entity → Entity →
 opaque «매입하는» : World → Entity → Prop
 
 opaque «매입토지» : World → Entity → Entity → Prop
-
-opaque «국유재산법50조» : World → Prop
-
-opaque «공유재산법37조» : World → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -889,9 +881,9 @@ def A13_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 재정경제부장관 (x 는 재정경제부장관), 국유재산관리중앙관서장 (x 는 국유재산을 관리하는 중앙관서의 장), 지방자치단체장 (x 는 지방자치단체의 장), 공공기관장 (x 는 공공기관의 장), 지방공기업장 (x 는 지방공기업(지방직영기업 제외)의 장)
     subject := fun w (x, i, z) => ((«재정경제부장관» w x) ∨ («국유재산관리중앙관서장» w x) ∨ («지방자치단체장» w x) ∨ («공공기관장» w x) ∨ («지방공기업장» w x))
     --| 조건: 제1항임대조건 (x 가 제1항 임대 요건(국가등 소유 토지등 임대)에 해당함), 제1호임대기간해당 (x 가 제1항 제1호부터 제5호 법률의 임대기간에 해당함)
-    cond := fun w (x, i, z) => (∃ e : Entity, ((«제1항임대조건» w e) ∧ («제1호임대기간해당» w i)))
+    cond := fun w (x, i, z) => (∃ e : Entity, ((«□임대조건» (.ref "L011897.A13_2.P1") w e) ∧ («□임대기간해당» (.ref "L011897.A13_2.P2.I1") w i)))
     --| 행위: 임대기간50년이내 (x 의 임대기간이 50년의 범위 내)
-    act := fun w (x, i, z) => («임대기간50년이내» w i) }
+    act := fun w (x, i, z) => («임대기간□» (.bound .le (.period { years := 50 })) w i) }
 
 --| 해외진출기업의 국내복귀 지원에 관한 법률 · L011897.A13_2.P2 · 규범 N3 (permission)
 --| [병렬 1/2] 임대기간 갱신 허용
@@ -925,7 +917,7 @@ def A13_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 재정경제부장관 (x 는 재정경제부장관), 국유재산관리중앙관서장 (x 는 국유재산을 관리하는 중앙관서의 장), 지방자치단체장 (x 는 지방자치단체의 장), 공공기관장 (x 는 공공기관의 장), 지방공기업장 (x 는 지방공기업(지방직영기업 제외)의 장)
     subject := fun w (x, i, s) => ((«재정경제부장관» w x) ∨ («국유재산관리중앙관서장» w x) ∨ («지방자치단체장» w x) ∨ («공공기관장» w x) ∨ («지방공기업장» w x))
     --| 조건: 국가지방자치단체소유시설물 (x 는 국가나 지방자치단체에 귀속되는 시설물), 국가등소유 (x 는 국가·지방자치단체·공공기관 또는 지방공기업이 소유하는 재산), 제1항임대조건 (x 가 제1항 임대 요건(국가등 소유 토지등 임대)에 해당함), 국유재산법18조1항특례 (국유재산 영구시설물 축조 금지의 적용 배제), 공유재산법13조특례 (공유재산 영구시설물 축조 금지의 적용 배제)
-    cond := fun w (x, i, s) => ((«국가지방자치단체소유시설물» w s) ∧ («국가등소유/2» w x i) ∧ («제1항임대조건» w i) ∧ («국유재산법18조1항특례» w x i) ∧ («공유재산법13조특례» w x i))
+    cond := fun w (x, i, s) => ((«국가지방자치단체소유시설물» w s) ∧ («국가등소유/2» w x i) ∧ («□임대조건» (.ref "L011897.A13_2.P1") w i) ∧ («□특례» (.ref "L001598.A18.P1") w x i) ∧ («공유재산법13조특례» w x i))
     --| 행위: 축조허용 (x 가 토지등 y 에 영구시설물 축조를 하게 할 수 있음), 영구시설물 (x 는 공장이나 그 밖의 영구시설물)
     act := fun w (x, i, s) => ((«축조허용» w x i) ∧ («영구시설물» w s)) }
 
@@ -949,7 +941,7 @@ def A13_3.N1 : NormB (Entity × Entity) :=
     --| 주체: 재정경제부장관 (x 는 재정경제부장관), 국유재산관리중앙관서장 (x 는 국유재산을 관리하는 중앙관서의 장), 지방자치단체장 (x 는 지방자치단체의 장), 공공기관장 (x 는 공공기관의 장), 지방공기업장 (x 는 지방공기업(지방직영기업 제외)의 장)
     subject := fun w (x, i) => ((«재정경제부장관» w x) ∨ («국유재산관리중앙관서장» w x) ∨ («지방자치단체장» w x) ∨ («공공기관장» w x) ∨ («지방공기업장» w x))
     --| 조건: -
-    cond := fun w (x, i) => ((«국가등소유토지등» w i) ∧ («임대» w x i) ∧ («제13조의2제1항» w x i))
+    cond := fun w (x, i) => ((«국가등소유토지등» w i) ∧ («임대» w x i) ∧ («□» (.ref "L011897.A13_2.P1") w x i))
     --| 행위: 징수가능 (x 는 임대료를 징수할 수 있는 임대)
     act := fun w (x, i) => («징수가능» w i)
     --| 면제: -
@@ -986,14 +978,14 @@ def A13_3.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 산업단지토지 (x 는 산업단지의 토지등)
     cond := fun w (x, i, l) => ((«임대료감면임대» w x i) ∧ («산업단지토지» w i))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i, l) => ((«기간» w l) ∧ (∃ auto3 : Entity, ((«50년» w auto3) ∧ («최대기간» w l auto3)))) }
+    act := fun w (x, i, l) => ((«기간» w l) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 50 })) ∧ («최대기간» w l auto3)))) }
 
 --| 해외진출기업의 국내복귀 지원에 관한 법률 · L011897.A13_3.P5 · 규범 N5 (permission)
 def A13_3.N5 : NormB (Entity) :=
   { src := "L011897.A13_3.P5"
     kind := .permission
     --| 주체: -
-    subject := fun w l => («제4항임대기간» w l)
+    subject := fun w l => («□임대기간» (.ref "L011897.A13_3.P4") w l)
     --| 조건: -
     cond := fun w l => True
     --| 행위: 임대기간갱신가능 (x 는 제4항 임대기간을 갱신할 수 있는 임대)

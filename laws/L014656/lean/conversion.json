@@ -5,48 +5,28 @@
    "term": "<<10·29이태원참사자료>>"
   },
   {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
-  },
-  {
-   "ident": "T2gaewol",
-   "term": "<<2개월>>"
-  },
-  {
    "ident": "T2chagahae",
    "term": "<<2차가해>>"
   },
   {
-   "ident": "T30il",
-   "term": "<<30일>>"
-  },
-  {
-   "ident": "T30ilbeomwi",
-   "term": "<<30일범위>>"
-  },
-  {
-   "ident": "T3gaewolinae",
-   "term": "<<3개월이내>>"
-  },
-  {
-   "ident": "T3iljeon",
-   "term": "<<3일전>>"
-  },
-  {
-   "ident": "T6gaewol",
-   "term": "<<6개월>>"
-  },
-  {
-   "ident": "T6gaewolinae",
-   "term": "<<6개월이내>>"
-  },
-  {
-   "ident": "T7ilgigan",
-   "term": "<<7일기간>>"
-  },
-  {
    "ident": "DelegatedGoyongyujibiyongsahang",
    "term": "<<delegated_고용유지비용사항>>"
+  },
+  {
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
+  },
+  {
+   "ident": "QGigan",
+   "term": "<<□기간>>"
+  },
+  {
+   "ident": "QBeomwi",
+   "term": "<<□범위>>"
+  },
+  {
+   "ident": "QJeon",
+   "term": "<<□전>>"
   },
   {
    "ident": "Gajok",
@@ -561,8 +541,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan5nyeon",
-   "term": "<<기간5년>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigannae",
@@ -1565,8 +1545,8 @@
    "term": "<<위원>>"
   },
   {
-   "ident": "Wiwon9myeong",
-   "term": "<<위원9명>>"
+   "ident": "WiwonQ",
+   "term": "<<위원□>>"
   },
   {
    "ident": "Wiwonseonimwiim",
@@ -1583,6 +1563,10 @@
   {
    "ident": "Wiwonjangjihwi",
    "term": "<<위원장지휘>>"
+  },
+  {
+   "ident": "WiwonjeongsuQ",
+   "term": "<<위원정수□>>"
   },
   {
    "ident": "Wiwonjikwonjijeong",
@@ -2021,16 +2005,8 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je15jo",
-   "term": "<<제15조>>"
-  },
-  {
    "ident": "Je1sim",
    "term": "<<제1심>>"
-  },
-  {
-   "ident": "Je1hanggyeongu",
-   "term": "<<제1항경우>>"
   },
   {
    "ident": "Je2simje3sim",
@@ -2995,14 +2971,6 @@
   {
    "ident": "Hyeong",
    "term": "<<형>>"
-  },
-  {
-   "ident": "Hyeongsasosongbeop157jojunyong",
-   "term": "<<형사소송법157조준용>>"
-  },
-  {
-   "ident": "Hyeongsasosongbeop170jojunyong",
-   "term": "<<형사소송법170조준용>>"
   },
   {
    "ident": "Hyeongsasosongbeopgigan",

@@ -83,6 +83,13 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «형태» : World → Entity → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «재분류기간□» : Quantity.Value → World → Entity → Prop
+opaque «최근□재분류» : Quantity.Value → World → Entity → Prop
+
+opaque «정보공개법제9조해당» : World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «공공기록물» : World → Entity → Prop
@@ -609,19 +616,11 @@ opaque «이관예정» : World → Entity → Entity → Entity → Prop
 
 opaque «기록관이관» : World → Entity → Entity → Entity → Prop
 
-opaque «최근5년재분류» : World → Entity → Prop
-
 opaque «비공개재분류» : World → Entity → Prop
 
 opaque «재분류연도» : World → Entity → Entity → Prop
 
-opaque «정보공개법제9조해당» : World → Entity → Prop
-
 opaque «생산연도종료후» : World → Entity → Entity → Prop
-
-opaque «재분류기간5년» : World → Entity → Prop
-
-opaque «재분류기간30년» : World → Entity → Prop
 
 opaque «이관시기연장» : World → Entity → Prop
 
@@ -678,8 +677,6 @@ opaque «위원» : World → Entity → Entity → Prop
 opaque «위원장» : World → Entity → Entity → Prop
 
 opaque «임기» : World → Entity → Entity → Prop
-
-opaque «임기3년» : World → Entity → Prop
 
 opaque «연임가능» : World → Entity → Prop
 
@@ -855,10 +852,6 @@ def «기준절차준수».delegated : Delegated Unit :=
 
 opaque «원본동일추정» : World → Entity → Prop
 
-opaque «제19조의2위반» : World → Entity → Entity → Prop
-
-opaque «제27조위반» : World → Entity → Entity → Prop
-
 opaque «폐기금지통보위반» : World → Entity → Entity → Prop
 
 opaque «취득당시공무원또는임직원» : World → Entity → Entity → Prop
@@ -876,10 +869,6 @@ opaque «파악불능손상» : World → Entity → Entity → Prop
 opaque «목적외사용» : World → Entity → Entity → Prop
 
 opaque «기록물취득당시비공무원» : World → Entity → Entity → Prop
-
-opaque «징역3년이하» : World → Prop
-
-opaque «벌금2천만원이하» : World → Prop
 
 opaque «정당» : World → Entity → Prop
 
@@ -2106,7 +2095,7 @@ def A35.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 재분류 (x 는 재분류 처리 사건)
     act := fun w (x, i, f) => (∃ e : Entity, ((«재분류/2» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 기록관이관 (사건 e 로 기관 x 의 기록관 또는 특수기록관이 기록물 i 를 영구기록물관리기관으로 이관한다), 최근5년재분류 (기록물 i 는 이관 전 최근 5년 기간 중 공개 여부가 재분류되었다)
-    exempt := fun w (x, i, f) => ((∃ e : Entity, («기록관이관» w e x i)) ∧ («최근5년재분류» w i)) }
+    exempt := fun w (x, i, f) => ((∃ e : Entity, («기록관이관» w e x i)) ∧ («최근□재분류» (.period { years := 5 }) w i)) }
 
 --| 공공기록물 관리에 관한 법률 · L001963.A35.P2 · 규범 N2 (obligation)
 --| 재분류 주기 5년; 단서는 30년까지 재분류 면제
@@ -2118,9 +2107,9 @@ def A35.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기록물 (x 는 공공기관이 업무와 관련하여 생산·접수한 기록정보 자료 또는 행정박물), 비공개재분류 (x 는 비공개로 재분류된 기록물이다), 재분류연도 (j 는 기록물 i 가 재분류된 연도이다)
     cond := fun w (x, i, j) => ((«기록물» w i) ∧ («비공개재분류» w i) ∧ («재분류연도» w j i))
     --| 행위: 재분류 (x 는 재분류 처리 사건), 재분류기간5년 (기간 t 는 5년이다)
-    act := fun w (x, i, j) => (∃ e : Entity, ((«재분류/2» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«재분류기간5년» w auto4) ∧ («시기» w e auto4)))))
+    act := fun w (x, i, j) => (∃ e : Entity, ((«재분류/2» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«재분류기간□» (.period { years := 5 }) w auto4) ∧ («시기» w e auto4)))))
     --| 면제: 정보공개법제9조해당 (x 는 공공기관의 정보공개에 관한 법률 제9조제1항제6호에 해당하는 정보이다), 생산연도종료후 (기간 t 는 기록물 i 의 생산연도 종료 후 기간이다), 재분류기간30년 (기간 t 는 30년이다)
-    exempt := fun w (x, i, j) => ((«정보공개법제9조해당» w i) ∧ (∃ auto5 : Entity, ((«재분류기간30년» w auto5) ∧ («생산연도종료후» w i auto5)))) }
+    exempt := fun w (x, i, j) => ((«정보공개법제9조해당» w i) ∧ (∃ auto5 : Entity, ((«재분류기간□» (.period { years := 30 }) w auto5) ∧ («생산연도종료후» w i auto5)))) }
 
 --| 공공기록물 관리에 관한 법률 · L001963.A35.P3 · 규범 N3 (constitutive)
 --| 원칙적 자동 공개 효과
@@ -2132,7 +2121,7 @@ def A35.N3 : NormB (Entity) :=
     --| 조건: 기록물 (x 는 공공기관이 업무와 관련하여 생산·접수한 기록정보 자료 또는 행정박물), 비공개재분류 (x 는 비공개로 재분류된 기록물이다)
     cond := fun w i => ((«기록물» w i) ∧ («비공개재분류» w i))
     --| 행위: 생산연도종료후 (기간 t 는 기록물 i 의 생산연도 종료 후 기간이다), 재분류기간30년 (기간 t 는 30년이다), 공개 (기록물 i 를 공개한다)
-    act := fun w i => ((∃ auto6 : Entity, ((«재분류기간30년» w auto6) ∧ («생산연도종료후» w i auto6))) → («공개» w i))
+    act := fun w i => ((∃ auto6 : Entity, ((«재분류기간□» (.period { years := 30 }) w auto6) ∧ («생산연도종료후» w i auto6))) → («공개» w i))
     --| 면제: 이관시기연장 (기록물 i 는 이관시기가 30년 이상으로 연장된 기록물이다)
     exempt := fun w i => («이관시기연장» w i) }
 
@@ -2170,7 +2159,7 @@ def A35.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 비공개재분류 (x 는 비공개로 재분류된 기록물이다), 재분류연도 (j 는 기록물 i 가 재분류된 연도이다)
     cond := fun w (x, i, j) => ((«비공개재분류» w i) ∧ («재분류연도» w j i))
     --| 행위: 재분류 (x 는 재분류 처리 사건), 재분류기간5년 (기간 t 는 5년이다)
-    act := fun w (x, i, j) => (∃ e : Entity, ((«재분류/2» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«재분류기간5년» w auto7) ∧ («시기» w e auto7))))) }
+    act := fun w (x, i, j) => (∃ e : Entity, ((«재분류/2» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«재분류기간□» (.period { years := 5 }) w auto7) ∧ («시기» w e auto7))))) }
 
 --| 공공기록물 관리에 관한 법률 · L001963.A35.P5 · 규범 N7 (obligation)
 --| 공개하려면 미리 의견을 들어야 함
@@ -2264,7 +2253,7 @@ def A38.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, t) => True
     --| 행위: 임기3년 (기간 t 는 3년), 위원장 (y 는 기록물공개심의회 x 의 위원장), 위원 (y 는 기록물공개심의회 x 의 위원 (위원장 포함)), 임기 (기간 t 는 기록물공개심의회 x 의 위원장 또는 위원의 임기)
-    act := fun w (x, t) => ((«임기3년» w t) ∧ (∀ y : Entity, (((«위원장» w x y) ∨ («위원» w x y)) → («임기» w t x)))) }
+    act := fun w (x, t) => ((«임기□» (.period { years := 3 }) w t) ∧ (∀ y : Entity, (((«위원장» w x y) ∨ («위원» w x y)) → («임기» w t x)))) }
 
 --| 공공기록물 관리에 관한 법률 · L001963.A38.P2 · 규범 N5 (permission)
 def A38.N5 : NormB (Entity) :=
@@ -2558,7 +2547,7 @@ def A50 : SanctionB :=
     --| 주체: 기록물 (x 는 공공기관이 업무와 관련하여 생산·접수한 기록정보 자료 또는 행정박물)
     subject := fun w x => (∃ i : Entity, ((«기록물» w i) ∧ («처리» w x i)))
     --| 부과 요건: 기록물 (x 는 공공기관이 업무와 관련하여 생산·접수한 기록정보 자료 또는 행정박물), 취득당시공무원또는임직원 (x 가 기록물 i 를 취득할 당시 공무원이나 공공기관의 임직원이었음), 제19조의2위반 (x 가 기록물 i 를 제19조의2를 위반하여 국외로 반출함), 제27조위반 (x 가 기록물 i 를 제27조 제1·2항의 심사·심의 또는 기준·절차를 거치지 않고 폐기함), 폐기금지통보위반 (x 가 제27조의3제1항에 따라 폐기 금지 통보를 받은 기록물 i 를 폐기함)
-    trigger := fun w x => (∃ i : Entity, ((«기록물» w i) ∧ ¬ («취득당시공무원또는임직원» w x i) ∧ ((«제19조의2위반» w x i) ∨ («제27조위반» w x i) ∨ («폐기금지통보위반» w x i))))
+    trigger := fun w x => (∃ i : Entity, ((«기록물» w i) ∧ ¬ («취득당시공무원또는임직원» w x i) ∧ ((«□위반» (.ref "L001963.A19_2") w x i) ∨ («□위반» (.ref "L001963.A27") w x i) ∨ («폐기금지통보위반» w x i))))
     capOk := fun w x m => (True → m ≤ 30000000)
     violates := [] }
 

@@ -1,0 +1,159 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 8,
+  "typed_generic": 8
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항시책",
+   "owner": "A3.N2",
+   "src": "L014525.A3.P2",
+   "status": "typed",
+   "stem": "□시책",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014525.A3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "5년주기",
+   "owner": "A5.N1",
+   "src": "L014525.A5.P1",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수20",
+   "owner": "A7.N4",
+   "src": "L014525.A7.P1.I4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "사용중단기간3년",
+   "owner": "A13.N2",
+   "src": "L014525.A13",
+   "status": "typed",
+   "stem": "사용중단기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기한15일이내",
+   "owner": "A14_2.N3",
+   "src": "L014525.A14_2.P2",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 15,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "45일이내회신",
+   "owner": "A14_2.N5",
+   "src": "L014525.A14_2.P3",
+   "status": "typed",
+   "stem": "□회신",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 45,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "주기5년",
+   "owner": "A14_3.N3",
+   "src": "L014525.A14_3.P3",
+   "status": "typed",
+   "stem": "주기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "주기5년",
+   "owner": "A24.N1",
+   "src": "L014525.A24.P1",
+   "status": "typed",
+   "stem": "주기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "열람기간14일이상",
+   "owner": "A25.N7",
+   "src": "L014525.A25.P5.I1",
+   "status": "typed",
+   "stem": "열람기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

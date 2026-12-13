@@ -1,0 +1,151 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ceilings_no_rule_amount": 1,
+  "index": 1,
+  "typed": 3,
+  "typed_denotes": 1,
+  "typed_generic": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ],
+    [
+     "형벌",
+     {
+      "cmp": "ge",
+      "t": "bound",
+      "v": {
+       "den": 1,
+       "num": 3,
+       "t": "times"
+      }
+     }
+    ],
+    [
+     "형벌",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "den": 1,
+       "num": 5,
+       "t": "times"
+      }
+     }
+    ]
+   ],
+   "id": "A32.P1",
+   "model_won": [
+    1000000000
+   ],
+   "rule_won": [],
+   "src": "L014860.A32.P1",
+   "status": "no_rule_amount"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A33.P1",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L014860.A33.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "34만5천볼트이상",
+   "owner": "def:국가기간전력망설비",
+   "src": "L014860.A2.I2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 345000,
+      "t": "amount",
+      "unit": "V"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "열람기간14일이상",
+   "owner": "A12.N3",
+   "src": "L014860.A12.P2",
+   "status": "typed",
+   "stem": "열람기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항과태료",
+   "owner": "A33.N2",
+   "src": "L014860.A33.P2",
+   "status": "typed",
+   "stem": "□과태료",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014860.A33.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "A32.P1",
+   "src": "L014860.A32.P1",
+   "status": "index"
+  }
+ ]
+}

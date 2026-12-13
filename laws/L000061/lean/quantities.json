@@ -1,0 +1,146 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ceilings_no_model_cap": 1,
+  "typed": 3,
+  "typed_denotes": 2,
+  "typed_generic": 1,
+  "unparsed": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A24.N1",
+   "model_won": [],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L000061.A24",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 3000000
+      }
+     }
+    ]
+   ],
+   "id": "A26",
+   "model_won": [
+    3000000
+   ],
+   "rule_won": [
+    3000000
+   ],
+   "src": "L000061.A26",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "5년마다",
+   "owner": "A4_2.N1",
+   "src": "L000061.A4_2.P1",
+   "status": "typed",
+   "stem": "□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "60일이내",
+   "owner": "A8.N20",
+   "src": "L000061.A8.P7",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "20일이내",
+   "owner": "A8.N22",
+   "src": "L000061.A8.P8",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 20,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제13호15호20호사항",
+   "owner": "A9.N4",
+   "reason": "digits not understood: '15호20'",
+   "src": "L000061.A9.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "undeclared",
+   "name": "N1에따른보조또는융자",
+   "owner": "A20.N2",
+   "reason": "digits not understood: '1'",
+   "src": "L000061.A20.P2",
+   "status": "unparsed"
+  }
+ ]
+}

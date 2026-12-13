@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011371
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «관계행정협의/2» : World → Entity → Entity → Prop
 opaque «관할부대장/1» : World → Entity → Prop
 opaque «기한» : World → Entity → Entity → Prop
@@ -40,8 +39,6 @@ opaque «이법» : World → Entity → Prop
 opaque «이법규정» : World → Entity → Entity → Prop
 opaque «인허가등» : World → Entity → Prop
 opaque «적용주체» : World → Entity → Entity → Prop
-opaque «제16조제1항각호사항포함» : World → Entity → Prop
-opaque «제1항에도» : World → Entity → Prop
 opaque «제안자» : World → Entity → Prop
 opaque «조사» : World → Entity → Prop
 opaque «조사결과/1» : World → Entity → Prop
@@ -54,6 +51,10 @@ opaque «행위제한» : World → Entity → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «훼손산지/1» : World → Entity → Prop
+
+opaque «□각호사항포함» : Quantity.Value → World → Entity → Prop
+opaque «□에도» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «산지관리필요사항» : World → Entity → Prop
 
@@ -366,8 +367,6 @@ opaque «재해방지명령미이행» : World → Entity → Prop
 opaque «조치명령위반» : World → Entity → Prop
 
 opaque «인허가거부확정» : World → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -854,7 +853,7 @@ def A9.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 서류자료 (c 는 타당성조사 관련 서류 및 자료)
     cond := fun w (y, f, c) => ((«서류자료» w c) ∧ Sym.«대상» w f c)
     --| 행위: -
-    act := fun w (y, f, c) => (∃ e : Entity, ((«보관» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e c ∧ (∃ auto9 : Entity, ((«3년» w auto9) ∧ («기한» w e auto9))))) }
+    act := fun w (y, f, c) => (∃ e : Entity, ((«보관» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e c ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 3 })) ∧ («기한» w e auto9))))) }
 
 --| 민간인 통제선 이북지역의 산지관리에 관한 특별법 · L011371.A9.P4 · 규범 N5 (obligation)
 def A9.N5 : NormB (Entity × Entity × Entity) :=
@@ -1085,7 +1084,7 @@ def A16.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 실시계획승인자 (x 는 시·도지사 또는 지방산림청장)
     subject := fun w (x, e, p) => («실시계획승인자» w x)
     --| 조건: 실시계획 (x 는 실시계획), 승인신청 (x 가 사건 e 로 실시계획의 승인 또는 변경승인을 신청함)
-    cond := fun w (x, e, p) => (∃ p : Entity, ((«실시계획» w p) ∧ («제16조제1항각호사항포함» w p) ∧ («승인신청» w e p) ∧ Sym.«행위자» w e x))
+    cond := fun w (x, e, p) => (∃ p : Entity, ((«실시계획» w p) ∧ («□각호사항포함» (.ref "L011371.A16.P1") w p) ∧ («승인신청» w e p) ∧ Sym.«행위자» w e x))
     --| 행위: 관계행정기관장 (x 는 관계 행정기관의 장), 관계행정협의 (x 는 관계 행정기관의 장 및 관할 부대장과 협의를 거친 상태), 관련서류첨부 (사건 e 로 x 가 관련 법률에서 정하는 서류를 실시계획에 첨부한다)
     act := fun w (x, e, p) => (∃ e2 y : Entity, ((«관계행정기관장» w y) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ («관계행정협의/2» w e2 p) ∧ («미리» w e2 e) ∧ (∃ e3 c : Entity, ((«관련서류첨부» w e3 c) ∧ Sym.«행위자» w e3 x ∧ Sym.«대상» w e3 p)))) }
 
@@ -1101,7 +1100,7 @@ def A17.N1 : NormB (Entity × Entity) :=
     --| 행위: 취소처분 (x 는 실시계획 승인을 취소하는 처분), 중지등조치 (x 는 목적사업 중지, 시설물 철거 등 그 밖에 필요한 조치)
     act := fun w (x, y) => ((«취소처분» w y) ∨ («중지등조치» w y))
     --| 면제: 제1호해당 (x 는 제1호(부정한 방법 승인)에 해당하는 사건)
-    exempt := fun w (x, y) => («제1호해당» w y) }
+    exempt := fun w (x, y) => («□해당» (.ref "L011371.A17.I1") w y) }
 
 --| 민간인 통제선 이북지역의 산지관리에 관한 특별법 · L011371.A18.P1 · 규범 N1 (obligation)
 --| 준공검사 주체는 시·도지사 또는 지방산림청장 (원문 단언). 복구·복원 기준은 농림축산식품부령 위임.
@@ -1215,7 +1214,7 @@ def A21.N3 : NormB (Entity) :=
     --| 주체: 공원구역 (x 는 자연공원법에 따른 공원구역)
     subject := fun w i => («공원구역» w i)
     --| 조건: 공원구역 (x 는 자연공원법에 따른 공원구역)
-    cond := fun w i => (∃ b : Entity, ((«제1항에도» w b) ∧ («공원구역» w i) ∧ («행위제한» w b i)))
+    cond := fun w i => (∃ b : Entity, ((«□에도» (.ref "L011371.A21.P1") w b) ∧ («공원구역» w i) ∧ («행위제한» w b i)))
     --| 행위: 자연공원법적용 (「자연공원법」을 적용한다)
     act := fun w i => («자연공원법적용» w i) }
 

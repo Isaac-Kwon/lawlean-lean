@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011140
 open Lawlean Lawlean.Sym
 
-opaque T6wol30il : World → Entity → Prop
 opaque Geomto1 : World → Entity → Prop
 opaque Gonggaedaesang1 : World → Entity → Prop
 opaque Gwanri : World → Entity → Entity → Prop
@@ -66,7 +65,6 @@ opaque Jaejeonggyeongjebujanggwan : World → Entity → Prop
 opaque Jeokyong : World → Entity → Prop
 opaque Jeonryakhoeui1 : World → Entity → Prop
 opaque Jeomgeomjiwon1 : World → Entity → Prop
-opaque Je1hangpyeonggagyeolgwa : World → Entity → Prop
 opaque Jejeongttoneungaejeong : World → Entity → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Jojeong1 : World → Entity → Prop
@@ -93,6 +91,8 @@ opaque Hwangyeongbunseok : World → Entity → Prop
 opaque Hwaldong : World → Entity → Prop
 opaque Hwalyong : World → Entity → Entity → Prop
 opaque Hyogwageukdaehwa1 : World → Entity → Prop
+
+opaque QPyeonggagyeolgwa : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeokgyujeong : World → Entity → Prop
 
@@ -1059,8 +1059,8 @@ def A16.N8 : NormB (Entity × Entity × Entity) :=
   { src := "L011140.A16.P5"
     kind := .obligation
     subject := fun w (x, e, c) => (Wiwonhoe w x)
-    cond := fun w (x, e, c) => (Je1hangpyeonggagyeolgwa w c)
-    act := fun w (x, e, c) => (∃ e : Entity, ((Gukhoebogo w e x) ∧ (∃ auto33 : Entity, ((Gukhoe w auto33) ∧ Sym.Recipient w e auto33)) ∧ Sym.Content w e c ∧ (∃ auto34 : Entity, ((T6wol30il w auto34) ∧ (Bogogihan w e auto34))))) }
+    cond := fun w (x, e, c) => (QPyeonggagyeolgwa (.ref "L011140.A16.P1") w c)
+    act := fun w (x, e, c) => (∃ e : Entity, ((Gukhoebogo w e x) ∧ (∃ auto33 : Entity, ((Gukhoe w auto33) ∧ Sym.Recipient w e auto33)) ∧ Sym.Content w e c ∧ (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.dayOfYear 6 30)) ∧ (Bogogihan w e auto34))))) }
 
 def A16.N9 : NormB (Entity × Entity) :=
   { src := "L011140.A16.P6"

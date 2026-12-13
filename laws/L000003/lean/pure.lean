@@ -34,8 +34,6 @@ opaque Suipgeum : World → Entity → Prop
 
 opaque Gwanseounyeonggyeongbijanaek : World → Entity → Prop
 
-opaque Gukgogeumgwanribeopje7jo : World → Entity → Prop
-
 opaque Jaeoegonggwanjikjeopsayongheoga : World → Entity → Prop
 def Jaeoegonggwanjikjeopsayongheoga.delegated : Delegated Unit :=
   { src := "L000003.A2", instrument := "대통령령", what := "직접 사용의 방법·절차 등 세부 사항" }

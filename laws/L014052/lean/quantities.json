@@ -1,0 +1,27 @@
+{
+ "counts": {
+  "index": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "11이상",
+   "owner": "A9.N6",
+   "reason": "digits not understood: '11'",
+   "src": "L014052.A9.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "위반규범26",
+   "owner": "A31.N1",
+   "src": "L014052.A31.P1",
+   "status": "index"
+  }
+ ]
+}

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001283
 open Lawlean Lawlean.Sym
 
-opaque T3bunui1iha : World → Entity → Prop
 opaque Gakgeupgigwanjang2 : World → Entity → Entity → Prop
 opaque Gamaek3 : World → Entity → Entity → Entity → Prop
 opaque Daepyoja : World → Entity → Entity → Prop
@@ -23,7 +22,6 @@ opaque Yeonjangbokmu3 : World → Entity → Entity → Entity → Prop
 opaque Inwonhwakjeong1 : World → Entity → Prop
 opaque Inji : World → Entity → Prop
 opaque Imyong1 : World → Entity → Prop
-opaque Je16joje4ho : World → Entity → Prop
 opaque Jongsamyeongryeong1 : World → Entity → Prop
 opaque Jiwon1 : World → Entity → Prop
 opaque Jikgwonseonjeong1 : World → Entity → Prop
@@ -423,14 +421,14 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
     subject := fun w (x, y, t) => (Beopmubujanggwan w x)
     cond := fun w (x, y, t) => ((Gongikbeopmugwan w y) ∧ (Sym.evaluative2 "직무 외의 사유로 1개월 이상 근무하지 못한 경우" "L001283.A17.P1" w y t))
     act := fun w (x, y, t) => (Yeonjangbokmu3 w x y t)
-    exempt := fun w (x, y, t) => (∃ s : Entity, ((Sinbunbaktal w y s) ∧ (Je16joje4ho w s))) }
+    exempt := fun w (x, y, t) => (∃ s : Entity, ((Sinbunbaktal w y s) ∧ (Quantity.denotes w s (.ref "L001283.A16.I4")))) }
 
 def A17.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001283.A17.P2"
     kind := .permission
     subject := fun w (x, y, i, t) => (Beopmubujanggwan w x)
     cond := fun w (x, y, i, t) => ((Gongikbeopmugwan w y) ∧ (Wiban w y i) ∧ (Sym.evaluative2 "그 사유에 상응하는 적절한 기간" "L001283.A17.P2" w y t))
-    act := fun w (x, y, i, t) => ((Yeonjangbokmu3 w x y t) ∨ (∃ w' : Entity, ((Gamaek3 w x y w') ∧ (T3bunui1iha w w'))) ∨ (Gyeonchaek w x y))
+    act := fun w (x, y, i, t) => ((Yeonjangbokmu3 w x y t) ∨ (∃ w' : Entity, ((Gamaek3 w x y w') ∧ (Quantity.denotes w w' (.bound .le (.ratio (mkRat 1 3)))))) ∨ (Gyeonchaek w x y))
     exempt := fun w (x, y, i, t) => ((Sinbunbaktal w y i) ∨ (Jikjangital w y i) ∨ (Byeongyeokyeonjang w y i)) }
 
 def A18.N1 : NormB (Entity × Entity × Entity) :=

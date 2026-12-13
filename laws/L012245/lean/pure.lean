@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012245
 open Lawlean Lawlean.Sym
 
-opaque T120il : World → Entity → Prop
 opaque Ganggu1 : World → Entity → Prop
 opaque Gaebal1 : World → Entity → Prop
 opaque Gyeoljeongseojeongbonsongdal1 : World → Entity → Prop
@@ -42,7 +41,6 @@ opaque Eungham1 : World → Entity → Prop
 opaque Uigyeoncheongchwi1 : World → Entity → Prop
 opaque Uigyeoncheongchwibanyeong4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Jaryojechulyogu1 : World → Entity → Prop
-opaque Je12jo : World → Entity → Prop
 opaque Jegongnuseol : World → Entity → Prop
 opaque Joseonggeonrip : World → Entity → Prop
 opaque Jigeup1 : World → Entity → Prop
@@ -63,6 +61,9 @@ opaque Hyeopryeok : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
 opaque Hyeongjejamae : World → Entity → Prop
 opaque Hoeuichamseokbaleon1 : World → Entity → Prop
+
+opaque SeolriphuQ : Quantity.Value → World → Entity → Prop
+opaque SongdalhuQ : Quantity.Value → World → Entity → Entity → Prop
 
 opaque Mokjeok : World → Entity → Entity → Prop
 
@@ -356,8 +357,6 @@ opaque Geomsa : World → Entity → Prop
 
 opaque Uiryogeomsachiryobiyong : World → Entity → Entity → Prop
 
-opaque Balsaengil2029nyeon4wol15ilijeon : World → Entity → Prop
-
 opaque Uiryogigwangeomsachiryo : World → Entity → Prop
 
 opaque JiwonnaeyongbangbeopWiim : World → Entity → Prop
@@ -411,8 +410,6 @@ def Daetongryeongryeongjeonguisaram.delegated : Delegated Unit :=
   { src := "L012245.A29.P1", instrument := "대통령령", what := "피해자 중 긴급지원대상자로 보는 사람의 범위" }
 
 opaque Gingeupjiwondaesangja : World → Entity → Prop
-
-opaque Gingeupbokjijiwonbeopje5jojiwon : World → Entity → Prop
 
 opaque Dolbomgongbaekbalsaeng : World → Entity → Entity → Prop
 
@@ -651,8 +648,6 @@ opaque Witak : World → Entity → Entity → Entity → Prop
 opaque Chulyeonbojo : World → Entity → Entity → Entity → Prop
 
 opaque Saeopsuhaeng : World → Entity → Entity → Prop
-
-opaque Seolriphu10nyeon : World → Entity → Prop
 
 opaque Buhap : World → Entity → Prop
 
@@ -961,7 +956,7 @@ def A14.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L012245.A14.P1"
     kind := .permission
     subject := fun w (x, y, d, e) => (Sincheongin w x)
-    cond := fun w (x, y, d, e) => ((Gyeoljeongsahang w y) ∧ (Iuijegi w x y) ∧ (Gyeoljeongseojeongbonsongdal w x d) ∧ (Sym.evaluative2 "송달받은 날부터 30일 이내" "L012245.A14.P1" w x d))
+    cond := fun w (x, y, d, e) => ((Gyeoljeongsahang w y) ∧ (Iuijegi w x y) ∧ (Gyeoljeongseojeongbonsongdal w x d) ∧ (SongdalhuQ (.bound .le (.period { days := 30 })) w x d))
     act := fun w (x, y, d, e) => (∃ b : Entity, (∃ e : Entity, ((Jaesimuisincheong w e x y) ∧ Sym.Actor w e x ∧ Sym.Recipient w e b ∧ (Simuiwiwonhoe w b)))) }
 
 def A15.N1 : NormB (Entity × Entity × Entity) :=
@@ -1352,7 +1347,7 @@ def A40.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L012245.A40.P1"
     kind := .permission
     subject := fun w (x, y, z) => (Gukga w x)
-    cond := fun w (x, y, z) => ((Jaedan w y) ∧ (Seolriphu10nyeon w y))
+    cond := fun w (x, y, z) => ((Jaedan w y) ∧ (SeolriphuQ (.period { years := 10 }) w y))
     act := fun w (x, y, z) => (Chulyeonbojo w x y z) }
 
 def A40.N2 : NormB (Entity × Entity × Entity) :=
@@ -1438,7 +1433,8 @@ def A47.P1 : SanctionB :=
     subject := fun w x => (∃ i : Entity, (Saenghwaljiwongeumdeungbatda w x i))
     trigger := fun w x => (∃ i : Entity, (∃ e : Entity, ((Saenghwaljiwongeumdeungbatda w x i) ∧ (Bujeongsudan1 w e))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 def A47.P2 : SanctionB :=
   { src := "L012245.A47.P2", sort := "형벌", imposer := "법원", mandatory := true
@@ -1449,7 +1445,7 @@ def A47.P2 : SanctionB :=
 
 def A14.P2.T120to30 : Deeming :=
   { src := "L012245.A14.P2"
-    who := fun w x => (∃ b : Entity, ((Je12jo w b) ∧ (∃ auto7 : Entity, ((T120il w auto7) ∧ (Gigan2 w b auto7)))))
+    who := fun w x => (∃ b : Entity, ((Quantity.denotes w b (.ref "L012245.A12")) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { days := 120 })) ∧ (Gigan2 w b auto7)))))
     scopeUids := ["L012245.A12"] }
 
 def A15.P3 : Deeming :=

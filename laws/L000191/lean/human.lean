@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000191
 open Lawlean Lawlean.Sym
 
-opaque «90일이상» : World → Entity → Prop
 opaque «CCTV목적외조작/1» : World → Entity → Prop
 opaque «간호사» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -128,7 +127,6 @@ opaque «잔여재산처분» : World → Entity → Entity → Prop
 opaque «재지정/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «전자화» : World → Entity → Prop
-opaque «전체위원2분의1이상» : World → Entity → Prop
 opaque «정보자료요청/1» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
@@ -165,6 +163,14 @@ opaque «확인/1» : World → Entity → Prop
 opaque «회계부정사용/1» : World → Entity → Prop
 opaque «휴원/1» : World → Entity → Prop
 opaque «휴원명령/1» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «보육정원□» : Quantity.Value → World → Entity → Prop
+opaque «자녀□» : Quantity.Value → World → Entity → Prop
+opaque «전체위원□» : Quantity.Value → World → Entity → Prop
+opaque «정지처분□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -428,8 +434,6 @@ def «설치기준».delegated : Delegated Unit :=
 
 opaque «놀이터» : World → Entity → Prop
 
-opaque «보육정원50명미만» : World → Entity → Prop
-
 opaque «인근기준충족놀이터» : World → Entity → Entity → Prop
 
 opaque «인가어린이집» : World → Entity → Prop
@@ -473,8 +477,6 @@ opaque «네트워크카메라설치» : World → Entity → Entity → Prop
 opaque «목적외활용금지» : World → Entity → Entity → Prop
 
 opaque «보관기간» : World → Entity → Entity → Prop
-
-opaque «60일이상» : World → Entity → Prop
 
 opaque «재판» : World → Entity → Prop
 
@@ -1157,8 +1159,6 @@ opaque «표준보육비용» : World → Entity → Entity → Prop
 
 opaque «장애아다문화자녀» : World → Entity → Prop
 
-opaque «자녀2명이상» : World → Entity → Prop
-
 opaque «표준보육조사» : World → Entity → Entity → Prop
 
 opaque «중앙보육정책위원회심의» : World → Entity → Entity → Prop
@@ -1313,8 +1313,6 @@ opaque «부정교부보조금» : World → Entity → Entity → Prop
 
 opaque «부정지원비용» : World → Entity → Entity → Prop
 
-opaque «제38조의2위반» : World → Entity → Prop
-
 opaque «보육목적외부정사용» : World → Entity → Entity → Prop
 
 opaque «착오경미과실교부» : World → Entity → Entity → Prop
@@ -1417,8 +1415,6 @@ opaque «보조금취득기본재산» : World → Entity → Prop
 
 opaque «보조금반환» : World → Entity → Entity → Entity → Prop
 
-opaque «사회복지사업법27조» : World → Entity → Entity → Prop
-
 opaque «교육부령환산방법» : World → Entity → Prop
 def «교육부령환산방법».delegated : Delegated Unit :=
   { src := "L000191.A43_3.P4", instrument := "교육부령", what := "보조금 기본재산의 감가상각 등 환산 방법" }
@@ -1436,8 +1432,6 @@ opaque «의무미이행» : World → Entity → Entity → Prop
 opaque «과징금부과» : World → Entity → Entity → Prop
 
 opaque «운영정지처분» : World → Entity → Prop
-
-opaque «제45조제1항사유» : World → Entity → Entity → Prop
 
 opaque «과징금금액사항» : World → Entity → Prop
 def «과징금금액사항».delegated : Delegated Unit :=
@@ -1469,12 +1463,6 @@ opaque «하차확인의무불이행» : World → Entity → Entity → Prop
 
 opaque «영유아사망중상해» : World → Entity → Entity → Prop
 
-opaque «제1호1년이내» : World → Entity → Prop
-
-opaque «아동학대제1호5년이내» : World → Entity → Prop
-
-opaque «중상해2년이내» : World → Entity → Prop
-
 opaque «교육부령정함» : World → Entity → Prop
 def «교육부령정함».delegated : Delegated Unit :=
   { src := "L000191.A47", instrument := "교육부령", what := "자격정지의 방법 및 중상해 범위" }
@@ -1492,8 +1480,6 @@ opaque «명의대여위반» : World → Entity → Prop
 opaque «자격정지후재위반» : World → Entity → Prop
 
 opaque «정지중자격사용» : World → Entity → Prop
-
-opaque «정지처분3회이상» : World → Entity → Prop
 
 opaque «재교부불가» : World → Entity → Entity → Entity → Prop
 
@@ -2248,11 +2234,11 @@ def A15_2.N1 : NormB (Entity) :=
     --| 주체: 어린이집설치운영자 (y 는 어린이집 설치ㆍ운영자)
     subject := fun w x => («어린이집설치운영자» w x)
     --| 조건: 보육정원50명미만 (x 는 보육 정원 50명 미만인 어린이집), 인근기준충족놀이터 (사건 e 에서 어린이집 x 로부터 100미터 이내에 교육부령 기준을 충족하는 놀이터 y 가 설치되어 있음)
-    cond := fun w x => ¬ ((«보육정원50명미만» w x) ∨ (∃ y : Entity, («인근기준충족놀이터» w x y)))
+    cond := fun w x => ¬ ((«보육정원□» (.bound .lt (.count 50 "명")) w x) ∨ (∃ y : Entity, («인근기준충족놀이터» w x y)))
     --| 행위: 놀이터 (x 는 놀이터), 설치 (x 가 개체 y 를 설치함)
     act := fun w x => (∃ y : Entity, ((«놀이터» w y) ∧ («설치/1» w y) ∧ Sym.«대상» w y x))
     --| 면제: 보육정원50명미만 (x 는 보육 정원 50명 미만인 어린이집), 인근기준충족놀이터 (사건 e 에서 어린이집 x 로부터 100미터 이내에 교육부령 기준을 충족하는 놀이터 y 가 설치되어 있음)
-    exempt := fun w x => ((«보육정원50명미만» w x) ∨ (∃ y : Entity, («인근기준충족놀이터» w x y))) }
+    exempt := fun w x => ((«보육정원□» (.bound .lt (.count 50 "명")) w x) ∨ (∃ y : Entity, («인근기준충족놀이터» w x y))) }
 
 --| 영유아보육법 · L000191.A15_2.P2 · 규범 N2 (permission)
 --| 제1항에도 불구하고 — 특별자치시장ㆍ특별자치도지사ㆍ시장ㆍ군수ㆍ구청장 권한. 행위자 x 는 해당 장 (vocab 에서 명시 안 함)
@@ -2322,7 +2308,7 @@ def A15_3.N5 : NormB (Entity × Entity) :=
     --| 주체: 심의위원 (x 는 심의위원회의 위원)
     subject := fun w (w', c) => («심의위원» w w')
     --| 조건: 심의위원회 (x 는 비상재해대비시설기준 심의위원회)
-    cond := fun w (w', c) => ((«심의위원회» w c) ∧ («전체위원2분의1이상» w c))
+    cond := fun w (w', c) => ((«심의위원회» w c) ∧ («전체위원□» (.bound .ge (.ratio (mkRat 1 2))) w c))
     --| 행위: -
     act := fun w (w', c) => (∃ e : Entity, ((«호선» w e) ∧ Sym.«행위자» w e w' ∧ Sym.«대상» w e c)) }
 
@@ -2383,7 +2369,7 @@ def A15_4.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 영상정보 (x 는 영상정보 (폐쇄회로 텔레비전으로 촬영된 정보))
     cond := fun w (x, v, d) => («영상정보» w v)
     --| 행위: 보관기간 (영상정보 v 가 보관된 기간 d (일)), 60일이상 (d 는 60일 이상)
-    act := fun w (x, v, d) => ((«보관기간» w v d) ∧ («60일이상» w d)) }
+    act := fun w (x, v, d) => ((«보관기간» w v d) ∧ (Quantity.denotes w d (.bound .ge (.period { days := 60 })))) }
 
 --| 영유아보육법 · L000191.A15_5.P1 · 규범 N1 (prohibition)
 --| 제외 사유 1~4호 중 하나에 해당하면 금지 아님
@@ -3894,7 +3880,7 @@ def A34.N5 : NormB (Entity × Entity) :=
     --| 주체: 기관 (x 는 국가·지방자치단체 등의 기관), 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, i) => ((«기관» w x) ∧ ((«국가» w x) ∨ («지방자치단체» w x)))
     --| 조건: 자녀2명이상 (x 는 자녀가 2명 이상인 경우)
-    cond := fun w (x, i) => («자녀2명이상» w i)
+    cond := fun w (x, i) => («자녀□» (.bound .ge (.count 2 "명")) w i)
     --| 행위: 지원 (x 가 생활지도 c 를 지원하는 행위)
     act := fun w (x, i) => (∃ e : Entity, ((«지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -3964,7 +3950,7 @@ def A34_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, y, k) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 영유아 (x 는 7세 이하의 취학 전 아동), 해외체류 (x 가 기간 k 동안 해외에 지속 체류함)
-    cond := fun w (x, y, k) => ((«영유아» w y) ∧ («해외체류» w y k) ∧ («90일이상» w k))
+    cond := fun w (x, y, k) => ((«영유아» w y) ∧ («해외체류» w y k) ∧ (Quantity.denotes w k (.bound .ge (.period { days := 90 }))))
     --| 행위: 지원정지 (e 는 y 에 대한 비용 지원 정지 사건), 양육비용 (x 는 양육에 필요한 비용)
     act := fun w (x, y, k) => (∃ e : Entity, ((«지원정지» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto10 : Entity, ((«양육비용» w auto10) ∧ Sym.«내용» w e auto10)))) }
 
@@ -4165,7 +4151,7 @@ def A40.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, y, e) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 어린이집설치운영자 (y 는 어린이집 설치ㆍ운영자), 어린이집운영정지폐쇄취소 (x 는 어린이집 운영이 정지·폐쇄 또는 취소된 상태), 보조금목적외사용 (x 가 보조금 y 를 사업 목적 외의 용도에 사용한 사건), 부정교부보조금 (x 가 거짓이나 그 밖의 부정한 방법으로 보조금 y 를 교부받은 사건), 부정지원비용 (x 가 거짓이나 그 밖의 부정한 방법으로 제34조에 따른 비용 y 를 지원받은 사건), 제38조의2위반 (x 가 제38조의2를 위반한 사건), 보육목적외부정사용 (x 가 제34조에 따른 비용 y 를 보육 목적 외로 부정하게 사용한 사건), 착오경미과실교부 (x 가 착오 또는 경미한 과실로 보조금 y 를 교부받은 사건), 교육부령사유
-    cond := fun w (x, y, e) => (∃ z : Entity, ((«어린이집설치운영자» w z) ∧ Sym.«대상» w e z ∧ ((«어린이집운영정지폐쇄취소» w z) ∨ (∃ w' : Entity, («보조금목적외사용» w z w')) ∨ (∃ w' : Entity, («부정교부보조금» w z w')) ∨ (∃ w' : Entity, («부정지원비용» w z w')) ∨ (∃ w' : Entity, ((«제38조의2위반» w z) ∧ («보육목적외부정사용» w z w'))) ∨ (∃ w' : Entity, ((«착오경미과실교부» w z w') ∧ («교육부령사유» w w'))))))
+    cond := fun w (x, y, e) => (∃ z : Entity, ((«어린이집설치운영자» w z) ∧ Sym.«대상» w e z ∧ ((«어린이집운영정지폐쇄취소» w z) ∨ (∃ w' : Entity, («보조금목적외사용» w z w')) ∨ (∃ w' : Entity, («부정교부보조금» w z w')) ∨ (∃ w' : Entity, («부정지원비용» w z w')) ∨ (∃ w' : Entity, ((«□위반» (.ref "L000191.A38_2") w z) ∧ («보육목적외부정사용» w z w'))) ∨ (∃ w' : Entity, ((«착오경미과실교부» w z w') ∧ («교육부령사유» w w'))))))
     --| 행위: 비용반환명령 (x 는 이미 교부한 비용·보조금의 반환을 명하는 행위(사건))
     act := fun w (x, y, e) => (∃ z : Entity, (∃ e2 : Entity, ((«비용반환명령» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 z ∧ Sym.«대상» w e2 y))) }
 
@@ -4357,11 +4343,11 @@ def A43_3.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 어린이집운영법인
     subject := fun w (x, r, y) => («어린이집운영법인» w x)
     --| 조건: 해산 (x 는 법인·회사의 해산), 사회복지사업법27조 (남은 재산 처리 규정 (법인 x, 재산 r))
-    cond := fun w (x, r, y) => ((«해산» w x) ∧ («잔여재산» w r x) ∧ ¬ («사회복지사업법27조» w x r))
+    cond := fun w (x, r, y) => ((«해산» w x) ∧ («잔여재산» w r x) ∧ ¬ («□» (.ref "L000202.A27") w x r))
     --| 행위: 잔여재산귀속 (법인 x 가 재산 r 을 자 y 에게 귀속시킨 것), 다른법인설립출연 (법인 x 가 재산 r 을 다른 법인 설립을 위해 출연한 것)
     act := fun w (x, r, y) => ((«잔여재산귀속» w x r y) ∨ («다른법인설립출연» w x r y))
     --| 면제: 사회복지사업법27조 (남은 재산 처리 규정 (법인 x, 재산 r))
-    exempt := fun w (x, r, y) => («사회복지사업법27조» w x r)
+    exempt := fun w (x, r, y) => («□» (.ref "L000202.A27") w x r)
     --| 대체 이행: 보조금취득기본재산 (r 은 국가·지방자치단체 보조금으로 취득한 기본재산 등), 보조금반환 (법인 x 가 환산금액 m 을 국가·지방자치단체에 반환한 것)
     alt := fun w (x, r, y) => (∃ m : Entity, ((«보조금취득기본재산» w r) ∧ (∃ auto13 : Entity, ((«국가지방자치단체» w auto13) ∧ («보조금반환» w x m auto13))))) }
 
@@ -4408,7 +4394,7 @@ def A45_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관), 시도지사 (x 는 시ㆍ도지사), 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, y, i) => ((«교육부장관» w x) ∨ («시도지사» w x) ∨ («시장군수구청장» w x))
     --| 조건: 설치운영자 (x 는 어린이집을 설치ㆍ운영하는 자), 제45조제1항사유 (설치운영자 x 가 제45조제1항 각 호 사유 i 에 해당함), 심한불편 (심한 불편을 주거나 공익을 해칠 우려)
-    cond := fun w (x, y, i) => ((«설치운영자» w y) ∧ («제45조제1항사유» w y i) ∧ (Sym.evaluative2 "심한 불편을 주거나 공익을 해칠 우려" "L000191.A45_2.P1" w y i))
+    cond := fun w (x, y, i) => ((«설치운영자» w y) ∧ («□사유» (.ref "L000191.A45.P1") w y i) ∧ (Sym.evaluative2 "심한 불편을 주거나 공익을 해칠 우려" "L000191.A45_2.P1" w y i))
     --| 행위: 과징금부과 (e 는 사건에서 주체 x 가 대상 y 에게 과징금을 부과하는 행위)
     act := fun w (x, y, i) => (∃ e : Entity, ((«과징금부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -4455,7 +4441,7 @@ def A48.N1 : NormB (Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관)
     subject := fun w (x, y) => («교육부장관» w x)
     --| 조건: 어린이집원장 (x 는 어린이집의 원장), 거짓부정취득 (y 가 거짓이나 그 밖의 부정한 방법으로 자격증 c 를 취득함), 자격취득자업무중손해 (y 가 업무 수행 중 자격 관련 고의·중과실로 손해를 입히고 금고 이상 형을 선고받음), 아동학대관련처벌 (y 가 아동학대관련범죄로 처벌받음), 명의대여위반 (y 가 제22조의2 명의대여 금지 의무를 위반함), 자격정지후재위반 (y 가 자격정지처분기간 종료 후 3년 이내에 자격정지 해당 행위를 함), 정지중자격사용 (y 가 자격정지 기간 중 자격증을 사용하여 업무를 수행함), 정지처분3회이상 (y 가 자격정지처분을 3회 이상 받음)
-    cond := fun w (x, y) => ((«어린이집원장» w y) ∧ (∃ c : Entity, ((«거짓부정취득» w y c) ∨ («자격취득자업무중손해/1» w y) ∨ («아동학대관련처벌» w y) ∨ («명의대여위반» w y) ∨ («자격정지후재위반» w y) ∨ («정지중자격사용» w y) ∨ («정지처분3회이상» w y))))
+    cond := fun w (x, y) => ((«어린이집원장» w y) ∧ (∃ c : Entity, ((«거짓부정취득» w y c) ∨ («자격취득자업무중손해/1» w y) ∨ («아동학대관련처벌» w y) ∨ («명의대여위반» w y) ∨ («자격정지후재위반» w y) ∨ («정지중자격사용» w y) ∨ («정지처분□» (.bound .ge (.count 3 "회")) w y))))
     --| 행위: 자격취소가능 (교육부장관 x 가 원장·보육교사 y 의 자격을 취소할 수 있다)
     act := fun w (x, y) => («자격취소가능» w x y) }
 

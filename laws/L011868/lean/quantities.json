@@ -1,0 +1,272 @@
+{
+ "counts": {
+  "ceilings_agree": 3,
+  "typed": 11,
+  "typed_denotes": 1,
+  "typed_generic": 10
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A36",
+   "model_won": [
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L011868.A36",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A37.P1.I1",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L011868.A37.P1.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A37.P1.I2",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L011868.A37.P1.I2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2조제1항에규정",
+   "owner": "A2.N8",
+   "src": "L011868.A2.P2",
+   "status": "typed",
+   "stem": "□에규정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011868.A2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "건설기술진흥법46조",
+   "owner": "A4.N2",
+   "src": "L011868.A4.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001807.A46"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항지정",
+   "owner": "A20.N2",
+   "src": "L011868.A20.P2",
+   "status": "typed",
+   "stem": "□지정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011868.A20.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항지정",
+   "owner": "A20.N3",
+   "src": "L011868.A20.P3",
+   "status": "typed",
+   "stem": "□지정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011868.A20.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항지정",
+   "owner": "A20.N4",
+   "src": "L011868.A20.P4",
+   "status": "typed",
+   "stem": "□지정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011868.A20.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항업무",
+   "owner": "A24_2.N2",
+   "src": "L011868.A24_2.P2.I1",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011868.A24_2.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항업무",
+   "owner": "A24_2.N3",
+   "src": "L011868.A24_2.P2.I2",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011868.A24_2.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항업무",
+   "owner": "A24_2.N4",
+   "src": "L011868.A24_2.P2.I3",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011868.A24_2.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항업무",
+   "owner": "A24_2.N5",
+   "src": "L011868.A24_2.P3",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011868.A24_2.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항업무",
+   "owner": "A24_2.N5",
+   "src": "L011868.A24_2.P3",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011868.A24_2.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항업무",
+   "owner": "A24_2.N6",
+   "src": "L011868.A24_2.P4",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011868.A24_2.P2"
+    }
+   ]
+  }
+ ]
+}

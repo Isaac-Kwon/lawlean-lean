@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013704
 open Lawlean Lawlean.Sym
 
-opaque «10일전» : World → Entity → Prop
 opaque «개발» : World → Entity → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «거부후권유/1» : World → Entity → Prop
@@ -108,9 +107,6 @@ opaque «자료유지관리/3» : World → Entity → Entity → Entity → Pro
 opaque «자문관련» : World → Entity → Prop
 opaque «자문업무» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
-opaque «제19조위반» : World → Entity → Prop
-opaque «제4항에» : World → Entity → Prop
-opaque «제62조제1항요건/1» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제외행위» : World → Entity → Entity → Prop
 opaque «제출열람요청/1» : World → Entity → Prop
@@ -138,6 +134,18 @@ opaque «확인받음/1» : World → Entity → Prop
 opaque «확인받음/3» : World → Entity → Entity → Entity → Prop
 opaque «환급/1» : World → Entity → Prop
 opaque «환급받을자/1» : World → Entity → Prop
+
+opaque «□에» : Quantity.Value → World → Entity → Prop
+opaque «□요건» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «벌금형후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «실형집행후□미경과» : Quantity.Value → World → Entity → Prop
+
+opaque «제6호가목금융상품판매업자» : World → Entity → Prop
+
+opaque «제6호다목마목금융상품판매업자» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -196,8 +204,6 @@ def «제외상품판매행위».delegated : Delegated Unit :=
   { src := "L013704.A2.I2", instrument := "대통령령", what := "금융상품판매업에서 제외되는 행위" }
 
 opaque «인허가등록자» : World → Entity → Prop
-
-opaque «제12조등록자» : World → Entity → Prop
 
 opaque «금융관계법률» : World → Entity → Prop
 def «금융관계법률».delegated : Delegated Unit :=
@@ -267,8 +273,6 @@ opaque «신탁업자» : World → Entity → Prop
 
 opaque «종합금융회사» : World → Entity → Prop
 
-opaque «제2조7호아목자» : World → Entity → Prop
-
 opaque «대통령령정함» : World → Entity → Entity → Prop
 def «대통령령정함».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "제2조제7호아목에 해당하는 금융회사등의 업종 구분 (L014044)" }
@@ -310,8 +314,6 @@ opaque «인식» : World → Entity → Entity → Prop
 opaque «올바른선택» : World → Entity → Entity → Prop
 
 opaque «정당한행사» : World → Entity → Entity → Prop
-
-opaque «제7조» : World → Entity → Prop
 
 opaque «습득노력» : World → Entity → Entity → Prop
 
@@ -419,21 +421,13 @@ opaque «임원» : World → Entity → Entity → Prop
 
 opaque «파산선고미복권» : World → Entity → Prop
 
-opaque «실형집행후5년미경과» : World → Entity → Prop
-
 opaque «집행유예중» : World → Entity → Prop
-
-opaque «벌금형후5년미경과» : World → Entity → Prop
 
 opaque «제재후기간미경과» : World → Entity → Prop
 
 opaque «거래질서해칠우려» : World → Entity → Prop
 def «거래질서해칠우려».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "금융소비자 보호 및 건전한 거래질서를 해칠 우려가 있는 사람" }
-
-opaque «실형집행후2년미경과» : World → Entity → Prop
-
-opaque «벌금형후2년미경과» : World → Entity → Prop
 
 opaque «교육자격요건» : World → Entity → Prop
 def «교육자격요건».delegated : Delegated Unit :=
@@ -556,8 +550,6 @@ opaque «적용요청» : World → Entity → Entity → Prop
 opaque «전문투자형사모집합투자증권» : World → Entity → Entity → Prop
 
 opaque «권유대상금융상품» : World → Entity → Entity → Prop
-
-opaque «제5항해당» : World → Entity → Entity → Prop
 
 opaque «권유» : World → Entity → Entity → Prop
 
@@ -1242,10 +1234,6 @@ def «위법행위시정방지조치».delegated : Delegated Unit :=
 
 opaque «감독원위임조치» : World → Entity → Entity → Prop
 
-opaque «제6호가목금융상품판매업자» : World → Entity → Prop
-
-opaque «제6호다목마목금융상품판매업자» : World → Entity → Prop
-
 opaque «등록자» : World → Entity → Prop
 
 opaque «감독원건의» : World → Entity → Prop
@@ -1350,8 +1338,6 @@ opaque «가산금징수기간» : World → Entity → Entity → Prop
 
 opaque «개월» : World → Entity → Prop
 
-opaque «60개월초과» : World → Entity → Prop
-
 opaque «독촉» : World → Entity → Entity → Prop
 
 opaque «지정기간» : World → Entity → Entity → Prop
@@ -1389,8 +1375,6 @@ opaque «충당» : World → Entity → Entity → Entity → Prop
 opaque «다른과징금납부의무» : World → Entity → Entity → Prop
 
 opaque «과징금환급» : World → Entity → Entity → Prop
-
-opaque «제62조제1항요건» : World → Entity → Entity → Prop
 
 opaque «환급가산금이율» : World → Entity → Entity → Prop
 def «환급가산금이율».delegated : Delegated Unit :=
@@ -1560,10 +1544,10 @@ def «전문금융소비자» : World → Entity → Prop :=
 
 --| 금융소비자 보호에 관한 법률 · L013704.A7 · 정의 «기본권리»
 def «기본권리» : World → Entity → Prop :=
-  fun w y => ((«권리» w y) ∧ (∃ n : Entity, ((«제7조» w n) ∧ («기본적» w y n))))
+  fun w y => ((«권리» w y) ∧ (∃ n : Entity, ((Quantity.denotes w n (.ref "L013704.A7")) ∧ («기본적» w y n))))
 
 def «결격사유» : World → Entity → Prop :=
-  fun w x => ((«미성년자» w x) ∨ («피성년후견인» w x) ∨ («피한정후견인» w x) ∨ («파산선고미복권» w x) ∨ («실형집행후5년미경과» w x) ∨ («집행유예중» w x) ∨ («벌금형후5년미경과» w x) ∨ («제재후기간미경과» w x) ∨ («거래질서해칠우려» w x))
+  fun w x => ((«미성년자» w x) ∨ («피성년후견인» w x) ∨ («피한정후견인» w x) ∨ («파산선고미복권» w x) ∨ («실형집행후□미경과» (.period { years := 5 }) w x) ∨ («집행유예중» w x) ∨ («벌금형후□미경과» (.period { years := 5 }) w x) ∨ («제재후기간미경과» w x) ∨ («거래질서해칠우려» w x))
 
 --| 금융소비자 보호에 관한 법률 · L013704.A16_2.P1 · 정의 «방문판매전화권유임직원»
 def «방문판매전화권유임직원» : World → Entity → Entity → Prop :=
@@ -2003,7 +1987,7 @@ def A17.N9 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융상품판매업자등 (x 는 금융상품판매업자 또는 금융상품자문업자(약칭 정의))
     subject := fun w (x, k, y) => («금융상품판매업자등» w x)
     --| 조건: 제5항해당 (x 가 k 를 판매하여 제5항 단서 적용 대상이 되는 경우), 대통령령정한자
-    cond := fun w (x, k, y) => (∃ e : Entity, ((«제5항해당» w x k) ∧ («대통령령정한자» w y)))
+    cond := fun w (x, k, y) => (∃ e : Entity, ((«□해당» (.ref "L013704.A17.P5") w x k) ∧ («대통령령정한자» w y)))
     --| 행위: 별도요청가능사실 (e 는 대통령령 자에게 제1항·제2항 적용을 별도로 요청할 수 있음을 알리는 사건), 미리 (미리)
     act := fun w (x, k, y) => (∃ e0 : Entity, (∃ e : Entity, ((«별도요청가능사실/3» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Sym.timely "미리" "L013704.A26.P1" w e0 e)))) }
 
@@ -2051,7 +2035,7 @@ def A18.N6 : NormB (Entity × Entity × Entity) :=
   { src := "L013704.A18.P5"
     kind := .obligation
     --| 주체: 금융상품판매업자 (x 는 금융상품판매업자이다)
-    subject := fun w (x, y, e) => (∃ b : Entity, ((«제4항에» w b) ∧ («금융상품판매업자» w x)))
+    subject := fun w (x, y, e) => (∃ b : Entity, ((«□에» (.ref "L013704.A18.P4") w b) ∧ («금융상품판매업자» w x)))
     --| 조건: 전문투자형사모집합투자증권판매 (x 가 전문투자형 사모집합투자기구의 집합투자증권 k 를 판매함)
     cond := fun w (x, y, e) => (∃ k : Entity, («전문투자형사모집합투자증권판매» w x k))
     --| 행위: 별도요청가능사실 (e 는 대통령령 자에게 제1항·제2항 적용을 별도로 요청할 수 있음을 알리는 사건)
@@ -2964,7 +2948,7 @@ def A44.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융상품판매업자등 (x 는 금융상품판매업자 또는 금융상품자문업자(약칭 정의))
     subject := fun w (x, k, y) => («금융상품판매업자등» w x)
     --| 조건: 금융소비자
-    cond := fun w (x, k, y) => (∃ e : Entity, ((«제19조위반» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«상대방» w e y ∧ («금융소비자» w y)))
+    cond := fun w (x, k, y) => (∃ e : Entity, ((«□위반» (.ref "L013704.A19") w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«상대방» w e y ∧ («금융소비자» w y)))
     --| 행위: 배상책임 (x 가 k 로 인한 손해를 배상할 책임이 있음)
     act := fun w (x, k, y) => («배상책임» w x k)
     --| 면제: 입증고의과실없음 (x 가 고의 및 과실이 없음을 입증함)
@@ -3270,7 +3254,7 @@ def A60.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, a) => ((«연기신청대상» w x) ∧ («신청준비» w a x))
     --| 행위: 신청 (x 는 법원에 대한 신청), 금융위원회 (x 는 금융위원회)
-    act := fun w (x, e, a) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«금융위원회» w auto14) ∧ Sym.«대상» w e auto14)) ∧ (∃ auto15 : Entity, ((«10일전» w auto15) ∧ («기한내» w e auto15))))) }
+    act := fun w (x, e, a) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«금융위원회» w auto14) ∧ Sym.«대상» w e auto14)) ∧ (∃ auto15 : Entity, ((«□전» (.period { days := 10 }) w auto15) ∧ («기한내» w e auto15))))) }
 
 --| 금융소비자 보호에 관한 법률 · L013704.A60.P3 · 규범 N4 (power)
 def A60.N4 : NormB (Entity × Entity) :=
@@ -3303,7 +3287,7 @@ def A61.N2 : NormB (Entity × Entity) :=
     --| 조건: 가산금징수기간 (기간 c 는 가산금 징수 기간 (납부기한 다음날부터 납부한 날의 전일까지))
     cond := fun w (x, c) => («가산금징수기간» w c x)
     --| 행위: 60개월초과 (x 는 60개월을 초과하는 기간)
-    act := fun w (x, c) => ¬ («60개월초과» w x) }
+    act := fun w (x, c) => ¬ (Quantity.denotes w x (.bound .gt (.period { months := 60 }))) }
 
 --| 금융소비자 보호에 관한 법률 · L013704.A61.P2 · 규범 N3 (declaration)
 def A61.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -3380,7 +3364,7 @@ def A63.N1 : NormB (Entity × Entity × Entity × Entity × Entity × Entity × 
     --| 주체: 금융위원회 (x 는 금융위원회)
     subject := fun w (x, c, k, a, g, y, p, r) => («금융위원회» w x)
     --| 조건: 과징금환급 (c 는 금융위원회가 사건 k 에 관하여 환급하는 과징금 이다), 제62조제1항요건 (k 는 제62조제1항에 따라 환급이 이루어지는 사건이다)
-    cond := fun w (x, c, k, a, g, y, p, r) => ((«과징금환급» w c k) ∧ («제62조제1항요건/1» w k) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a c)
+    cond := fun w (x, c, k, a, g, y, p, r) => ((«과징금환급» w c k) ∧ («□요건» (.ref "L013704.A62.P1") w k) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a c)
     --| 행위: 납부기간 (p 는 과징금 c 의 납부일부터 환급일까지의 기간이다), 환급가산금이율 (r 는 기간 p 에 적용되는 환급가산금 이율이다), 환급받을자 (y 는 환급가산금 g 를 받을 자이다)
     act := fun w (x, c, k, a, g, y, p, r) => (∃ p r : Entity, ((«납부기간» w p c) ∧ («환급가산금이율» w r p) ∧ (∀ y : Entity, ((«환급받을자» w y g) → (∃ e : Entity, ((«지급» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e g)))))) }
 
@@ -3733,7 +3717,8 @@ def A67.I1 : SanctionB :=
     --| 부과 요건: 영위 (x 가 업 y 를 영위한다), 등록 (x 가 등록 대상 i 에 대해 금융위원회에 등록함)
     trigger := fun w x => (∃ e : Entity, ((«영위/1» w e) ∧ Sym.«행위자» w e x ∧ ¬ (∃ r : Entity, ((«등록/1» w r) ∧ Sym.«행위자» w r x))))
     capOk := fun w x m => (True → m ≤ 200000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 200000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 금융소비자 보호에 관한 법률 · L013704.A67.I2 · 형벌 (필수, 법원)
 def A67.I2 : SanctionB :=
@@ -3743,7 +3728,8 @@ def A67.I2 : SanctionB :=
     --| 부과 요건: 등록부정 (x 가 거짓 또는 그 밖의 부정한 방법으로 i 에 관한 등록을 받는다)
     trigger := fun w x => («등록부정» w x x)
     capOk := fun w x m => (True → m ≤ 200000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 200000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 금융소비자 보호에 관한 법률 · L013704.A67.I3 · 형벌 (필수, 법원)
 def A67.I3 : SanctionB :=
@@ -3753,7 +3739,8 @@ def A67.I3 : SanctionB :=
     --| 부과 요건: 계약체결대리중개 (x 가 y 에게 c 를 대리하거나 중개하게 한다), 금융상품판매대리중개업자 (x 는 금융상품판매대리ㆍ중개업자)
     trigger := fun w x => (∃ y c : Entity, ((«계약체결대리중개» w x y c) ∧ ¬ («금융상품판매대리중개업자» w y)))
     capOk := fun w x m => (True → m ≤ 200000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 200000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 금융소비자 보호에 관한 법률 · L013704.A67_2 · 벌금 (필수, 법원)
 def A67_2 : SanctionB :=
@@ -3763,7 +3750,8 @@ def A67_2 : SanctionB :=
     --| 부과 요건: 거짓밝힘 (x 가 사건 e 에서 성명 등을 거짓으로 밝힌다)
     trigger := fun w x => (∃ e : Entity, ((«거짓밝힘» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 금융소비자 보호에 관한 법률 · L013704 · 간주 «시효 중단»
 def A40.P2 : Deeming :=

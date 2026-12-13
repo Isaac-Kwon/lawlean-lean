@@ -106,6 +106,10 @@ opaque «현금배당» : World → Entity → Entity → Prop
 opaque «회계사항» : World → Entity → Prop
 opaque «회계연도마다» : World → Entity → Prop
 
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «산업개발» : World → Entity → Prop
@@ -229,8 +233,6 @@ opaque «결원» : World → Entity → Prop
 opaque «임명» : World → Entity → Entity → Prop
 
 opaque «임명일» : World → Entity → Entity → Prop
-
-opaque «임기3년이내» : World → Entity → Prop
 
 opaque «정관위임정함» : World → Entity → Prop
 def «정관위임정함».delegated : Delegated Unit :=
@@ -380,10 +382,6 @@ opaque «원금» : World → Entity → Entity → Prop
 
 opaque «완성» : World → Entity → Entity → Prop
 
-opaque «기간5년» : World → Entity → Prop
-
-opaque «기간2년» : World → Entity → Prop
-
 opaque «산업금융채권발행필요사항» : World → Entity → Prop
 def «산업금융채권발행필요사항».delegated : Delegated Unit :=
   { src := "L001548.A28", instrument := "대통령령", what := "산업금융채권의 발행 등에 필요한 사항" }
@@ -397,8 +395,6 @@ opaque «직무수행» : World → Entity → Entity → Prop
 opaque «외부지시간섭» : World → Entity → Entity → Prop
 
 opaque «금융안정기금관리운용» : World → Entity → Prop
-
-opaque «국가재정법63조3항» : World → Entity → Prop
 
 opaque «외국인» : World → Entity → Prop
 
@@ -738,8 +734,6 @@ opaque «양여» : World → Entity → Entity → Entity → Prop
 
 opaque «일반재산» : World → Entity → Prop
 
-opaque «국유재산법제55조» : World → Entity → Prop
-
 opaque «국무회의심의» : World → Entity → Entity → Prop
 
 opaque «대통령승인» : World → Entity → Entity → Prop
@@ -783,8 +777,6 @@ opaque «인사기록부기록유지» : World → Entity → Entity → Prop
 opaque «통보받음» : World → Entity → Entity → Prop
 
 opaque «제재조치» : World → Entity → Entity → Prop
-
-opaque «금융소비자보호법제51조» : World → Entity → Prop
 
 opaque «해임» : World → Entity → Entity → Prop
 
@@ -1410,7 +1402,7 @@ def A14.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년이내 (x 의 임기는 3년 이내 (정관 정함의 한도)), 정관위임정함
-    act := fun w x => ((«임기3년이내» w x) ∧ («정관위임정함» w x)) }
+    act := fun w x => ((«임기□» (.bound .le (.period { years := 3 })) w x) ∧ («정관위임정함» w x)) }
 
 --| 한국산업은행법 · L001548.A14.P2 · 규범 N2 (constitutive)
 --| 임기 기산점은 임명일로 고정
@@ -1768,7 +1760,7 @@ def A27.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (c, p) => True
     --| 행위: 소멸시효 (x 는 소멸시효), 원금 (x 는 채권 y 의 원금), 기간5년 (x 는 5년 기간), 이자 (x 는 원본 y 의 이자), 기간2년 (x 는 2년 기간)
-    act := fun w (c, p) => (∃ s : Entity, ((«소멸시효» w s) ∧ Sym.«대상» w s c ∧ (((«원금» w p c) ∧ («기간5년» w s)) ∨ ((«이자» w p c) ∧ («기간2년» w s))))) }
+    act := fun w (c, p) => (∃ s : Entity, ((«소멸시효» w s) ∧ Sym.«대상» w s c ∧ (((«원금» w p c) ∧ («기간□» (.period { years := 5 }) w s)) ∨ ((«이자» w p c) ∧ («기간□» (.period { years := 2 }) w s))))) }
 
 --| 한국산업은행법 · L001548.A29.P1.I1 · 규범 N1 (constitutive)
 --| 목록 항목
@@ -1828,7 +1820,7 @@ def A29.N6 : NormB (Entity) :=
     --| 조건: 금융안정기금관리운용 (x 는 금융안정기금의 관리 및 운용 등에 관한 사항)
     cond := fun w x => («금융안정기금관리운용» w x)
     --| 행위: 적용 (x 규정이 y 에 적용된다), 국가재정법63조3항 (국가재정법 제63조제3항 (기금관리주체 관련 규정))
-    act := fun w x => ¬ (∃ auto21 : Entity, ((«국가재정법63조3항» w auto21) ∧ («적용» w auto21 x))) }
+    act := fun w x => ¬ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.ref "L010301.A63.P3")) ∧ («적용» w auto21 x))) }
 
 --| 한국산업은행법 · L001548.A29_2.P1 · 규범 N1 (declaration)
 --| 목적 선언 (병렬 1/2)
@@ -2341,7 +2333,7 @@ def A30.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 한국산업은행 (x 는 한국산업은행)
     subject := fun w (x, e, c, y) => («한국산업은행» w x)
     --| 조건: 회계연도 (x 는 회계연도), 회계연도종료후3개월 (사건 e 가 회계연도 y 종료 후 3개월 이내)
-    cond := fun w (x, e, c, y) => ((«회계연도» w y) ∧ (Sym.timely "매 회계연도가 끝난 후 3개월 이내에" "" w y e))
+    cond := fun w (x, e, c, y) => ((«회계연도» w y) ∧ («회계연도종료후□» (.period { months := 3 }) w y e))
     --| 행위: 작성 (사건 e 로 개체 c 를 작성한다), 결산서 (c 는 회계연도 y 의 결산서), 제출 (e 는 x 가 y 에게 대상 c 를 제출함), 금융위원회 (x 는 금융위원회이다)
     act := fun w (x, e, c, y) => (∃ e c : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («결산서» w c y) ∧ (∃ f : Entity, ((«제출/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto27 : Entity, ((«금융위원회» w auto27) ∧ Sym.«상대방» w f auto27)) ∧ Sym.«내용» w f c)))) }
 
@@ -2454,7 +2446,7 @@ def A32.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 양여 (사건 e 로 행위자 x 가 상대방 y 에게 대상 c 를 양여한다), 일반재산 (x 는 「국유재산법」 제6조제3항의 일반재산)
     act := fun w (x, e, y) => (∃ c : Entity, ((«양여/4» w e x c y) ∧ («일반재산» w c)))
     --| 면제: 국유재산법제55조 (x 는 「국유재산법」 제55조)
-    exempt := fun w (x, e, y) => («국유재산법제55조» w x) }
+    exempt := fun w (x, e, y) => (Quantity.denotes w x (.ref "L001598.A55")) }
 
 --| 한국산업은행법 · L001548.A32.P3 · 규범 N3 (obligation)
 --| 단서: 긴급처리 필요 인정 시 국회 사후승인으로 갈음
@@ -2718,7 +2710,8 @@ def A39.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A8.N1 w (x, y)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 한국산업은행법 · L001548.A39.P2 · 과태료 (필수, 금융위원회)
 def A39.P2 : SanctionB :=
@@ -2728,7 +2721,8 @@ def A39.P2 : SanctionB :=
     --| 부과 요건: 보고서미제출 (x 가 제36조제1항 보고서를 제출하지 아니하거나 거짓 보고서를 제출함), 검사거부방해기피 (x 가 제36조제1항 및 제2항에 따른 검사를 거부·방해 또는 기피함)
     trigger := fun w x => ((«보고서미제출» w x) ∨ («검사거부방해기피» w x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 한국산업은행법 · L001548.A17 · 간주 «공무원»
 def A17.P1 : Deeming :=

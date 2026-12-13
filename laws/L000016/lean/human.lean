@@ -93,6 +93,15 @@ opaque «환매조건부매도» : World → Entity → Prop
 opaque «회의부쳐진분쟁» : World → Entity → Prop
 opaque «효력발생» : World → Entity → Prop
 
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «미거래□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «발행후□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사실인지후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «최고후□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «효력발생후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «간편예금보험사업운영» : World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
@@ -419,8 +428,6 @@ opaque «이법준수» : World → Entity → Prop
 
 opaque «업무취급불능» : World → Entity → Entity → Prop
 
-opaque «미거래10년» : World → Entity → Entity → Prop
-
 opaque «최고» : World → Entity → Entity → Entity → Entity → Prop
 
 opaque «예금처분신청» : World → Entity → Entity → Prop
@@ -533,11 +540,7 @@ opaque «보험사고발생전» : World → Entity → Prop
 
 opaque «중요사항고지위반» : World → Entity → Entity → Prop
 
-opaque «효력발생후5년이내» : World → Entity → Entity → Prop
-
 opaque «보험사고이미발생또는발생불가» : World → Entity → Entity → Prop
-
-opaque «제36조1항2호사유» : World → Entity → Entity → Prop
 
 opaque «과학기술정보통신부령중요사항» : World → Entity → Prop
 def «과학기술정보통신부령중요사항».delegated : Delegated Unit :=
@@ -554,8 +557,6 @@ opaque «보험료미납» : World → Entity → Prop
 opaque «유예기간경과» : World → Entity → Entity → Prop
 def «유예기간경과».delegated : Delegated Unit :=
   { src := "L000016.A37.P1", instrument := "과학기술정보통신부령", what := "보험료 미납 후 효력 상실 전 유예기간의 길이" }
-
-opaque «제1항적용» : World → Entity → Entity → Prop
 
 opaque «보험금지급불가» : World → Entity → Prop
 
@@ -728,8 +729,6 @@ opaque «거짓진술증명» : World → Entity → Entity → Prop
 opaque «연대책임» : World → Entity → Entity → Entity → Prop
 
 opaque «환급금지급» : World → Entity → Entity → Prop
-
-opaque «제1항경우» : World → Entity → Prop
 
 opaque «재보험» : World → Entity → Prop
 
@@ -1425,7 +1424,7 @@ def A24.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 체신관서 (b 는 체신관서이다)
     subject := fun w (x, y, i) => («체신관서» w x)
     --| 조건: 예금자 (x 는 예금자이다), 미거래10년 (예금자 x 가 예금 i 를 10년간 예금하지 아니하거나 지급·이자기입·인감변경·재발급신청 등을 하지 아니한 상태)
-    cond := fun w (x, y, i) => ((«예금자» w y) ∧ («미거래10년» w y i))
+    cond := fun w (x, y, i) => ((«예금자» w y) ∧ («미거래□» (.period { years := 10 }) w y i))
     --| 행위: 최고 (사건 e 에서 체신관서 x 가 예금자 y 에게 예금 처분에 필요한 신청을 할 것을 최고함(c 는 신청 내용)), 예금처분신청 (c 는 예금 i 에 관한 지급청구·인감변경·재발급신청 등 예금 처분에 필요한 신청)
     act := fun w (x, y, i) => (∃ e c : Entity, ((«최고» w e x y c) ∧ («예금처분신청» w c i))) }
 
@@ -1436,7 +1435,7 @@ def A24.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => True
     --| 조건: 최고 (사건 e 에서 체신관서 x 가 예금자 y 에게 예금 처분에 필요한 신청을 할 것을 최고함(c 는 신청 내용)), 최고후2개월경과 (최고를 한 후 2개월이 지나도록), 지급청구 (x 가 예금 y 에 대하여 지급청구를 한 사건)
-    cond := fun w (x, i) => (∃ a c : Entity, (∃ e z : Entity, ((«최고» w e z x c) ∧ (Sym.timely "최고를 한 후 2개월이 지나도록" "L000016.A24.P2" w e a) ∧ ¬ («지급청구» w x i))))
+    cond := fun w (x, i) => (∃ a c : Entity, (∃ e z : Entity, ((«최고» w e z x c) ∧ («최고후□경과» (.period { months := 2 }) w e a) ∧ ¬ («지급청구» w x i))))
     --| 행위: 소멸 (x 의 권리가 소멸함), 예금지급청구권 (x 는 예금 i 에 관한 예금자의 지급청구권)
     act := fun w (x, i) => ((«소멸» w i) ∧ («예금지급청구권» w x i)) }
 
@@ -1447,7 +1446,7 @@ def A24.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => True
     --| 조건: 지급증서발행 (사건 e 에서 체신관서 x 가 예금 i 에 관하여 지급증서를 발행함), 발행후3년경과 (그 발행 후 3년간 지급을 청구하지 아니한)
-    cond := fun w (x, i) => ((«지급증서발행» w x i) ∧ (Sym.timely "그 발행 후 3년간 지급을 청구하지 아니한" "L000016.A24.P3" w x i))
+    cond := fun w (x, i) => ((«지급증서발행» w x i) ∧ («발행후□경과» (.period { years := 3 }) w x i))
     --| 행위: 소멸 (x 의 권리가 소멸함), 예금지급청구권 (x 는 예금 i 에 관한 예금자의 지급청구권)
     act := fun w (x, i) => ((«소멸» w i) ∧ («예금지급청구권» w x i)) }
 
@@ -1630,7 +1629,7 @@ def A35.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 체신관서 (b 는 체신관서이다)
     subject := fun w (x, y, i, a) => («체신관서» w x)
     --| 조건: 보험계약 (x 는 보험계약), 중요사항고지위반 (x 가 보험계약 y 체결 시 과학기술정보통신부령으로 정하는 중요한 사항을 고의 또는 중대한 과실로 고지하지 않았거나 부실하게 고지하였다), 사실인지후1개월이내 (그 사실을 알게 된 날부터 1개월 이내), 효력발생후5년이내 (사건 e 가 보험계약 y 의 효력발생일부터 5년 이내이다)
-    cond := fun w (x, y, i, a) => (∃ e : Entity, ((«보험계약» w y) ∧ («중요사항고지위반» w i y) ∧ (Sym.timely "그 사실을 알게 된 날부터 1개월 이내" "L000016.A35.P2" w a e) ∧ («효력발생후5년이내» w e y)))
+    cond := fun w (x, y, i, a) => (∃ e : Entity, ((«보험계약» w y) ∧ («중요사항고지위반» w i y) ∧ («사실인지후□» (.bound .le (.period { months := 1 })) w a e) ∧ («효력발생후□» (.bound .le (.period { years := 5 })) w e y)))
     --| 행위: 해지가능 (x 는 보험계약 y 를 해지할 수 있다)
     act := fun w (x, y, i, a) => («해지가능» w x y) }
 
@@ -1642,7 +1641,7 @@ def A35.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 체신관서 (b 는 체신관서이다)
     subject := fun w (x, y, a) => («체신관서» w x)
     --| 조건: 보험계약 (x 는 보험계약), 보험사고이미발생또는발생불가 (x 가 보험계약 y 체결 당시 보험사고가 이미 발생하였거나 발생할 수 없는 것임을 알았다), 제36조1항2호사유 (x 가 보험계약 y 를 체결하였다, 보험계약자등이 체결 당시 이미 보험사고가 발생하였거나 발생할 수 없음을 알고 한 보험계약)
-    cond := fun w (x, y, a) => ((«보험계약» w y) ∧ («보험사고이미발생또는발생불가» w a y) ∧ («제36조1항2호사유» w a y))
+    cond := fun w (x, y, a) => ((«보험계약» w y) ∧ («보험사고이미발생또는발생불가» w a y) ∧ («□사유» (.ref "L000016.A36.P1.I2") w a y))
     --| 행위: 해지가능 (x 는 보험계약 y 를 해지할 수 있다)
     act := fun w (x, y, a) => («해지가능» w x y) }
 
@@ -1704,7 +1703,7 @@ def A37.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보험계약 (x 는 보험계약), 보험료미납 (x 는 보험계약자로서 보험료를 내지 아니한 자), 유예기간경과, 변경청구 (사건 e 로 개체 c 의 계약내용 변경을 청구함), 청구기한내 (사건 e 가 유예기간 경과 후 1개월 이내에 있음)
     cond := fun w (x, k, e) => ((«보험계약» w k) ∧ («보험료미납» w x) ∧ («유예기간경과» w x k) ∧ («변경청구/3» w e x k) ∧ (Sym.timely "유예기간이 지난 후 1개월 이내" "L000016.A37.P2" w e k))
     --| 행위: 제1항적용 (사건 e 에서 보험계약 k 에 대해 제1항을 적용함)
-    act := fun w (x, k, e) => ¬ («제1항적용» w e k) }
+    act := fun w (x, k, e) => ¬ («□적용» (.ref "L000016.A37.P1") w e k) }
 
 --| 우체국예금ㆍ보험에 관한 법률 · L000016.A38 · 규범 N1 (obligation)
 --| 환급 대상은 보험수익자를 위하여 적립한 금액의 일부; 보험계약자는 상대방
@@ -1947,7 +1946,7 @@ def A46.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (k, e, c) => True
     --| 조건: 제1항경우 (사건 k 가 제46조제1항의 경우에 해당한다)
-    cond := fun w (k, e, c) => («제1항경우» w k)
+    cond := fun w (k, e, c) => («□경우» (.ref "L000016.A46.P1") w k)
     --| 행위: 환급금지급 (사건 e 는 환급금 c 를 지급하는 사건이다)
     act := fun w (k, e, c) => ¬ (∃ e c : Entity, («환급금지급» w e c)) }
 
@@ -2143,7 +2142,7 @@ def A54.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 회의부쳐진날 (분쟁 d 가 회의에 부쳐진 날 t)
     cond := fun w (x, d, t, e) => («회의부쳐진날» w d t)
     --| 행위: 심의 (사건 e 는 분쟁을 심의하는 행위), 조정 (사건 e 는 분쟁을 조정하는 행위), 60일이내 (사건 a 로부터 사건 e 까지 60일 이내)
-    act := fun w (x, d, t, e) => (∃ e1 e2 : Entity, ((«심의» w e1 d) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 d ∧ («조정» w e2 d) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 d ∧ (Sym.timely "60일 이내에" "L000016.A54.P3" w t e1) ∧ (Sym.timely "60일 이내에" "L000016.A54.P3" w t e2))) }
+    act := fun w (x, d, t, e) => (∃ e1 e2 : Entity, ((«심의» w e1 d) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 d ∧ («조정» w e2 d) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 d ∧ (Quantity.span .le ({ days := 60 }) w t e1) ∧ (Quantity.span .le ({ days := 60 }) w t e2))) }
 
 --| 우체국예금ㆍ보험에 관한 법률 · L000016.A56 · 규범 N1 (power)
 --| 위임 가능 여부 (may) 이며, 방법·범위는 대통령령에 위임됨

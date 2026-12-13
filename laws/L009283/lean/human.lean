@@ -28,6 +28,10 @@ opaque «지도감독/1» : World → Entity → Prop
 opaque «차입/1» : World → Entity → Prop
 opaque «축조/1» : World → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+
+opaque «상법제292조» : World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «공항» : World → Entity → Prop
@@ -326,8 +330,6 @@ opaque «국회» : World → Entity → Prop
 
 opaque «주요사업사항» : World → Entity → Prop
 
-opaque «연1회이상» : World → Entity → Prop
-
 opaque «보고사건» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
@@ -346,13 +348,7 @@ opaque «주식회사규정» : World → Entity → Prop
 
 opaque «공기업규정» : World → Entity → Prop
 
-opaque «상법제292조» : World → Entity → Prop
-
 opaque «공공기관운영법규정» : World → Entity → Prop
-
-opaque «제8조위반» : World → Entity → Prop
-
-opaque «제5조의2위반» : World → Entity → Prop
 
 opaque «과태료» : World → Entity → Prop
 
@@ -768,7 +764,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공사 (x 는 한국공항공사(이 법에 따라 설립된 법인)이다)
     subject := fun w (x, s, e) => («공사» w x)
     --| 조건: 주요사업사항 (x 는 주요사업 계획 및 관리ㆍ운영과 관련한 사항이다), 연1회이상 (a 는 1년에 한 번 이상 기한의 보고 주기 조건이다)
-    cond := fun w (x, s, e) => ((«주요사업사항» w s) ∧ («연1회이상» w e))
+    cond := fun w (x, s, e) => ((«주요사업사항» w s) ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))
     --| 행위: 국회 (x 는 국회), 보고사건 (e 는 공사가 국회에 보고하는 사건이다)
     act := fun w (x, s, e) => (∃ b : Entity, ((«국회» w b) ∧ («보고사건» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«내용» w e s)) }
 
@@ -790,20 +786,22 @@ def A19.N1 : NormB (Entity × Entity) :=
 def A20.P1 : SanctionB :=
   { src := "L009283.A20", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 제8조위반 (x 는 한국공항공사법 제8조(비밀누설의 금지 등)를 위반한 자)
-    subject := fun w x => («제8조위반» w x)
+    subject := fun w x => («□위반» (.ref "L009283.A8") w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A8.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한국공항공사법 · L009283.A21.P1 · 과태료 (필수, 국토교통부장관)
 def A21.P1 : SanctionB :=
   { src := "L009283.A21.P1", sort := "과태료", imposer := "국토교통부장관", mandatory := true
     --| 주체: 제5조의2위반 (x 는 제5조의2(유사명칭 사용금지)를 위반한 자)
-    subject := fun w x => (∀ x : Entity, ((«제5조의2위반» w x) → True))
+    subject := fun w x => (∀ x : Entity, ((«□위반» (.ref "L009283.A5_2") w x) → True))
     --| 부과 요건: 제5조의2위반 (x 는 제5조의2(유사명칭 사용금지)를 위반한 자)
-    trigger := fun w x => (∀ x : Entity, ((«제5조의2위반» w x) → (Sym.NormB.violatedBy A5_2.N1 w (x, x, x))))
+    trigger := fun w x => (∀ x : Entity, ((«□위반» (.ref "L009283.A5_2") w x) → (Sym.NormB.violatedBy A5_2.N1 w (x, x, x))))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L009283

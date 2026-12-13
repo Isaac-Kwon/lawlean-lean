@@ -1,0 +1,42 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "통지후7일",
+   "owner": "A27.N2",
+   "src": "L010197.A27.P2",
+   "status": "typed",
+   "stem": "통지후□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제22조위반",
+   "owner": "A28.N1",
+   "src": "L010197.A28.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010197.A22"
+    }
+   ]
+  }
+ ]
+}

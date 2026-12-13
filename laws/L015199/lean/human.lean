@@ -16,6 +16,8 @@ opaque «적용» : World → Entity → Entity → Prop
 opaque «제기» : World → Entity → Prop
 opaque «특별재심사유시점/1» : World → Entity → Prop
 
+opaque «시행후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «행위» : World → Entity → Prop
 
 opaque «청산» : World → Entity → Prop
@@ -174,7 +176,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재심의소제기 (x 는 제3조에 따른 재심의 소를 제기하는 행위 또는 그 소), 국가배상청구 (사건 e 는 개체 x 가 국가배상법에 따라 국가배상을 청구하는 행위)
     cond := fun w (x, e, a) => ((«재심의소제기» w e) ∨ ((«국가배상청구/1» w e) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a e))
     --| 행위: 시행후3년이내 (사건 a 가 시행일 이후 3년 이내에 있음)
-    act := fun w (x, e, a) => (Sym.timely "시행일부터 3년 이내에" "L015199.A5" w e a) }
+    act := fun w (x, e, a) => («시행후□» (.bound .le (.period { years := 3 })) w e a) }
 
 --| 긴급조치 피해자 민사재심 등에 관한 특별법 · L015199.A6 · 규범 N1 (declaration)
 --| 준용은 mutatis 판정: 민사소송법 제453조 관할, 제454조, 제455조 소송절차, 제458조 소장 기재사항을 재심에 맞게 적용

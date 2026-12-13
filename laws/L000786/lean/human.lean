@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000786
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «감사하다/1» : World → Entity → Prop
 opaque «공개» : World → Entity → Prop
@@ -37,6 +36,12 @@ opaque «정관변경인가» : World → Entity → Prop
 opaque «진술/1» : World → Entity → Prop
 opaque «총괄/1» : World → Entity → Prop
 opaque «출석/1» : World → Entity → Prop
+
+opaque «공직퇴직후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «신분상실후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «인수위원신분상실후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «자문고문역할후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «설립» : World → Entity → Prop
 
@@ -128,17 +133,9 @@ opaque «임원» : World → Entity → Prop
 
 opaque «당원» : World → Entity → Prop
 
-opaque «신분상실후3년미경과» : World → Entity → Prop
-
 opaque «공무원결격» : World → Entity → Prop
 
-opaque «공직퇴직후3년미경과» : World → Entity → Prop
-
 opaque «선거자문고문경력» : World → Entity → Prop
-
-opaque «자문고문역할후3년미경과» : World → Entity → Prop
-
-opaque «인수위원신분상실후3년미경과» : World → Entity → Prop
 
 opaque «자문고문역할범위» : World → Entity → Prop
 def «자문고문역할범위».delegated : Delegated Unit :=
@@ -501,7 +498,7 @@ def A8.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 당원 (x 는 정당법 제22조에 따른 당원 또는 당원 신분을 상실한 사람), 신분상실후3년미경과 (x 가 당원 신분을 상실한 날부터 3년이 지나지 아니함), 공무원결격 (x 는 국가공무원법 제33조 각 호의 어느 하나에 해당함), 공직퇴직후3년미경과 (x 가 공직선거법 제2조 선거로 취임한 공직에서 퇴직한 날부터 3년이 지나지 아니함), 선거자문고문경력 (x 가 대통령선거에서 후보자 당선을 위해 자문·고문 역할을 함), 자문고문역할후3년미경과 (x 가 그 자문·고문 역할을 한 날부터 3년이 지나지 아니함), 인수위원신분상실후3년미경과 (x 가 대통령직인수위원회 위원 신분을 상실한 날부터 3년이 지나지 아니함)
-    cond := fun w x => ((«대한민국국민이아님» w x) ∨ ((«당원» w x) ∧ («신분상실후3년미경과» w x)) ∨ («공무원결격» w x) ∨ («공직퇴직후3년미경과» w x) ∨ ((«선거자문고문경력» w x) ∧ («자문고문역할후3년미경과» w x)) ∨ («인수위원신분상실후3년미경과» w x))
+    cond := fun w x => ((«대한민국국민이아님» w x) ∨ ((«당원» w x) ∧ («신분상실후□미경과» (.period { years := 3 }) w x)) ∨ («공무원결격» w x) ∨ («공직퇴직후□미경과» (.period { years := 3 }) w x) ∨ ((«선거자문고문경력» w x) ∧ («자문고문역할후□미경과» (.period { years := 3 }) w x)) ∨ («인수위원신분상실후□미경과» (.period { years := 3 }) w x))
     --| 행위: 임원 (x 는 진흥회의 임원)
     act := fun w x => ¬ («임원» w x) }
 
@@ -812,7 +809,7 @@ def A11.N3 : NormB (Entity × Entity) :=
     --| 주체: 사무처장 (x 는 사무처장이다)
     subject := fun w (x, y) => («사무처장» w x)
     --| 조건: -
-    cond := fun w (x, y) => (∃ auto5 : Entity, ((«3년» w auto5) ∧ («임기» w x auto5)))
+    cond := fun w (x, y) => (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 3 })) ∧ («임기» w x auto5)))
     --| 행위: 연임 (x 가 y 직을 연임한다)
     act := fun w (x, y) => ((«연임» w x y) ∧ ¬ (∃ z : Entity, ((«연임» w x z) ∧ (z ≠ y)))) }
 
@@ -918,7 +915,7 @@ def A15.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 진흥회 (x 는 진흥회)
     subject := fun w (x, i, k, a) => («진흥회» w x)
     --| 조건: 결산서 (전 회계연도 결산서 문서), 회계연도종료후2개월이내 (매 회계연도가 끝난 후 2개월 이내에)
-    cond := fun w (x, i, k, a) => ((«결산서» w i) ∧ (Sym.timely "매 회계연도가 끝난 후 2개월 이내에" "L000786.A15.P2" w k i))
+    cond := fun w (x, i, k, a) => ((«결산서» w i) ∧ («회계연도종료후□» (.bound .le (.period { months := 2 })) w k i))
     --| 행위: 결산서제출 (사건 e 로 개체 c(결산서)를 제출한다)
     act := fun w (x, i, k, a) => (∃ y : Entity, (∃ e : Entity, ((«결산서제출» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ Sym.«내용» w e i))) }
 

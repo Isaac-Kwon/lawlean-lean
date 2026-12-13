@@ -74,6 +74,8 @@ opaque «평가/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Entity → Prop
 opaque «협의체두기/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□조사자관계인» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
@@ -312,8 +314,6 @@ opaque «포괄계획대체» : World → Entity → Prop
 opaque «의견진술기회제공» : World → Entity → Entity → Prop
 
 opaque «자문» : World → Entity → Entity → Prop
-
-opaque «제10조조사자관계인» : World → Entity → Prop
 
 opaque «보건복지부령필요사항» : World → Entity → Prop
 def «보건복지부령필요사항».delegated : Delegated Unit :=
@@ -962,7 +962,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기본계획수립등 (x 는 기본계획 수립 등 목적의 행위)
     cond := fun w (x, e, t) => («기본계획수립등» w e)
     --| 행위: 실시 (사건 e 에서 행위자가 대상을 실시함), 실태조사 (x 는 통합지원 실태조사), 5년주기 (5년마다)
-    act := fun w (x, e, t) => (∃ e2 t : Entity, ((«실시» w e2 t) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 t ∧ («실태조사» w t) ∧ («실태조사» w t) ∧ (Sym.evaluative2 "5년마다" "L014633.A7.P1" w e2 t))) }
+    act := fun w (x, e, t) => (∃ e2 t : Entity, ((«실시» w e2 t) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 t ∧ («실태조사» w t) ∧ («실태조사» w t) ∧ (Quantity.span .le ({ years := 5 }) w e2 t))) }
 
 --| 의료ㆍ요양 등 지역 돌봄의 통합지원에 관한 법률 · L014633.A7.P1 · 규범 N2 (permission)
 --| 제1항의 실시 결과를 대상으로 함
@@ -1218,7 +1218,7 @@ def A13.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, r) => ((«개인별지원계획을수립하는때» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 자문 (사건 e 에서 행위자가 상대방에게 자문함), 제10조조사자관계인 (r 는 제10조제3항·제4항의 조사자 또는 통합지원 제공기관 등의 관계인)
-    act := fun w (x, e, r) => (∃ e2 r : Entity, ((«자문/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 r ∧ («제10조조사자관계인» w r))) }
+    act := fun w (x, e, r) => (∃ e2 r : Entity, ((«자문/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 r ∧ («□조사자관계인» (.ref "L014633.A10") w r))) }
 
 --| 의료ㆍ요양 등 지역 돌봄의 통합지원에 관한 법률 · L014633.A14.P1 · 규범 N1 (obligation)
 --| 제공 또는 관련기관 의뢰로 제공되도록 노력하는 행위를 하나의 노력의무로 묶음
@@ -1948,6 +1948,7 @@ def A30 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A27.N1 w (x, i, k, a)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 end Lawlean.Sym.L014633

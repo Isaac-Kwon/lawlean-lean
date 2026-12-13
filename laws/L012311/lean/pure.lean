@@ -54,6 +54,8 @@ opaque Tonggyejosasilsi1 : World → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
 opaque Hyogwajeokchujin : World → Entity → Prop
 
+opaque QSaeop : Quantity.Value → World → Entity → Prop
+
 opaque Gigan : World → Entity → Prop
 
 opaque Giboninyeom : World → Entity → Prop
@@ -361,8 +363,6 @@ opaque Saeopbiyong : World → Entity → Prop
 opaque Bojo : World → Entity → Entity → Prop
 
 opaque Yungja : World → Entity → Entity → Prop
-
-opaque Je1hangsaeop : World → Entity → Prop
 
 opaque Jaesangwon : World → Entity → Prop
 
@@ -1044,7 +1044,7 @@ def A30.N2 : NormB (Entity × Entity) :=
   { src := "L012311.A30.P2"
     kind := .permission
     subject := fun w (x, i) => ((Gukga w x) ∨ (Jibangjachidanche w x))
-    cond := fun w (x, i) => (Je1hangsaeop w i)
+    cond := fun w (x, i) => (QSaeop (.ref "L012311.A30.P1") w i)
     act := fun w (x, i) => (∃ e : Entity, (((Bojo w e x) ∧ Sym.Object w e i) ∨ (∃ e : Entity, ((Yungja w e x) ∧ Sym.Object w e i)))) }
 
 def A31.N1 : NormB (Entity × Entity × Entity) :=

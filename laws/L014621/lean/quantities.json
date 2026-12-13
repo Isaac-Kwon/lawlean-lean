@@ -1,0 +1,52 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 3000000
+      }
+     }
+    ]
+   ],
+   "id": "A19",
+   "model_won": [
+    3000000
+   ],
+   "rule_won": [
+    3000000
+   ],
+   "src": "L014621.A19",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항시행자",
+   "owner": "A9.N2",
+   "src": "L014621.A9.P2",
+   "status": "typed",
+   "stem": "□시행자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014621.A9.P1"
+    }
+   ]
+  }
+ ]
+}

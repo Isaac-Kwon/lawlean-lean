@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000286
 open Lawlean Lawlean.Sym
 
-opaque T2baehando3 : World → Entity → Entity → Entity → Prop
-opaque T5baehando3 : World → Entity → Entity → Entity → Prop
-opaque T6baebeomwibalhaeng3 : World → Entity → Entity → Entity → Prop
 opaque Gukhoesogwansangimwiwonhoe : World → Entity → Prop
 opaque Gihueneojihwangyeongbu : World → Entity → Prop
 opaque Duda : World → Entity → Prop
@@ -26,6 +23,10 @@ opaque Uigyeol : World → Entity → Prop
 opaque Ija1 : World → Entity → Prop
 opaque Jaemugaeseon : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
+
+opaque QBeomwibalhaeng : Quantity.Value → World → Entity → Entity → Entity → Prop
+opaque QIjeon : Quantity.Value → World → Entity → Prop
+opaque QHando : Quantity.Value → World → Entity → Entity → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -170,14 +171,6 @@ opaque Isahoeuigyeol : World → Entity → Entity → Prop
 opaque Balhaengaek : World → Entity → Entity → Prop
 
 opaque Jeokripgeum : World → Entity → Entity → Prop
-
-opaque T2baehando : World → Entity → Entity → Prop
-
-opaque T6baebeomwibalhaeng : World → Entity → Entity → Prop
-
-opaque T5baehando : World → Entity → Entity → Prop
-
-opaque T2027nyeon12wol31ilijeon : World → Entity → Prop
 
 opaque Bojeung : World → Entity → Entity → Prop
 
@@ -359,15 +352,15 @@ def A16.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     kind := .prohibition
     subject := fun w (x, i, e, c, r) => (Gongsa w x)
     cond := fun w (x, i, e, c, r) => ((Sachae1 w i) ∧ (Balhaengaek w i e) ∧ (Jabongeum w c x) ∧ (Jeokripgeum w r x))
-    act := fun w (x, i, e, c, r) => ¬ (T2baehando3 w e c r)
-    exempt := fun w (x, i, e, c, r) => ((Sym.evaluative2 "경영위기 상황 해소 등을 위하여 긴급하게 필요한 경우로서 기후에너지환경부장관의 승인을 받은 경우" "L000286.A16.P2" w e x) ∧ (T6baebeomwibalhaeng3 w e c r)) }
+    act := fun w (x, i, e, c, r) => ¬ (QHando (.times (mkRat 2 1)) w e c r)
+    exempt := fun w (x, i, e, c, r) => ((Sym.evaluative2 "경영위기 상황 해소 등을 위하여 긴급하게 필요한 경우로서 기후에너지환경부장관의 승인을 받은 경우" "L000286.A16.P2" w e x) ∧ (QBeomwibalhaeng (.times (mkRat 6 1)) w e c r)) }
 
 def A16.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
   { src := "L000286.A16.P3"
     kind := .prohibition
     subject := fun w (x, i, e, c, r) => (Gongsa w x)
-    cond := fun w (x, i, e, c, r) => ((Sachae1 w i) ∧ (Balhaengaek w i e) ∧ (Jabongeum w c x) ∧ (Jeokripgeum w r x) ∧ (T2027nyeon12wol31ilijeon w e))
-    act := fun w (x, i, e, c, r) => ¬ (T5baehando3 w e c r) }
+    cond := fun w (x, i, e, c, r) => ((Sachae1 w i) ∧ (Balhaengaek w i e) ∧ (Jabongeum w c x) ∧ (Jeokripgeum w r x) ∧ (QIjeon (.date ⟨2027, 12, 31⟩) w e))
+    act := fun w (x, i, e, c, r) => ¬ (QHando (.times (mkRat 5 1)) w e c r) }
 
 def A16.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L000286.A16.P4"
@@ -432,13 +425,15 @@ def A20.N1 : SanctionB :=
     subject := fun w x => (Imjikwonja w x)
     trigger := fun w x => ((Wiban w x) ∧ (∃ c : Entity, (Bimilnuseoldoyong w x c)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A21.P1 : SanctionB :=
   { src := "L000286.A21.P1", sort := "과태료", imposer := "기후에너지환경부장관", mandatory := true
     subject := fun w x => (∃ e : Entity, (∃ b : Entity, ((OT.evaluative "이와 유사한 명칭" "L000286.A21.P1" w b) ∧ (Myeongchingsayong w e b))))
     trigger := fun w x => (∃ e : Entity, ((Myeongchingsayong w e x) ∧ (∃ b : Entity, ((OT.evaluative "이와 유사한 명칭" "L000286.A21.P1" w b) ∧ Sym.Content w e b))))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 end Lawlean.Sym.L000286

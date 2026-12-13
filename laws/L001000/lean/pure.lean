@@ -25,6 +25,8 @@ opaque Chulyeonganeung1 : World → Entity → Prop
 opaque Haeoehyeopryeokbiyong : World → Entity → Prop
 opaque Haeoehyeopryeoksaeop : World → Entity → Prop
 
+opaque Q : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Jiwonyukseong : World → Entity → Entity → Prop
 
 opaque Domo : World → Entity → Entity → Prop
@@ -143,8 +145,6 @@ opaque Saeopsiljeok : World → Entity → Entity → Prop
 
 opaque Cheombu : World → Entity → Entity → Entity → Prop
 
-opaque T3wolmalkkaji : World → Entity → Entity → Prop
-
 def A1.N1 : NormB (Entity) :=
   { src := "L001000.A1"
     kind := .declaration
@@ -256,6 +256,6 @@ def A10.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y, e, d, c) => (Saemaeulundongjojik w x)
     cond := fun w (x, y, e, d, c) => ((Hoegyeyeondo w y y) ∧ (Gyeolsanbogoseo w d y) ∧ (Saeopsiljeok w c y))
-    act := fun w (x, y, e, d, c) => (∃ e2 : Entity, ((Cheombu w e2 d c) ∧ Sym.Actor w e2 x ∧ Sym.Content w e2 d ∧ (∃ e : Entity, ((Jechul w e d) ∧ Sym.Actor w e x ∧ (∃ auto7 : Entity, ((Jumubujanggwan w auto7) ∧ Sym.Recipient w e auto7)) ∧ (T3wolmalkkaji w y e))))) }
+    act := fun w (x, y, e, d, c) => (∃ e2 : Entity, ((Cheombu w e2 d c) ∧ Sym.Actor w e2 x ∧ Sym.Content w e2 d ∧ (∃ e : Entity, ((Jechul w e d) ∧ Sym.Actor w e x ∧ (∃ auto7 : Entity, ((Jumubujanggwan w auto7) ∧ Sym.Recipient w e auto7)) ∧ (Q (.bound .le (.dayOfYear 3 0)) w y e))))) }
 
 end Lawlean.Sym.L001000

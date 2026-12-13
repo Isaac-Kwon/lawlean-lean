@@ -77,7 +77,6 @@ opaque «장관» : World → Entity → Prop
 opaque «전자통지/1» : World → Entity → Prop
 opaque «정산/1» : World → Entity → Prop
 opaque «정지사건/1» : World → Entity → Prop
-opaque «제11조사업» : World → Entity → Prop
 opaque «조광권자/1» : World → Entity → Prop
 opaque «조성/1» : World → Entity → Prop
 opaque «증진/1» : World → Entity → Prop
@@ -98,6 +97,11 @@ opaque «협조응함/1» : World → Entity → Prop
 opaque «확인요청/1» : World → Entity → Prop
 opaque «확인요청받은자» : World → Entity → Prop
 opaque «환경오염조사/1» : World → Entity → Prop
+
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «개시일□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «납부기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «매□» : Quantity.Value → World → Entity → Prop
 
 opaque «광산피해» : World → Entity → Prop
 
@@ -224,8 +228,6 @@ opaque «광해발생통보» : World → Entity → Entity → Prop
 opaque «광해방지기본계획» : World → Entity → Prop
 
 opaque «수립» : World → Entity → Entity → Prop
-
-opaque «매5년» : World → Entity → Prop
 
 opaque «포함» : World → Entity → Entity → Prop
 
@@ -457,8 +459,6 @@ opaque «명령» : World → Entity → Entity → Prop
 
 opaque «사업포함» : World → Entity → Entity → Prop
 
-opaque «제8조절차적용» : World → Entity → Prop
-
 opaque «행위» : World → Entity → Prop
 
 opaque «지급» : World → Entity → Entity → Prop
@@ -651,8 +651,6 @@ opaque «긴급광해방지사업필요» : World → Entity → Prop
 opaque «긴급계획승인통지» : World → Entity → Entity → Prop
 
 opaque «통지받은날» : World → Entity → Entity → Prop
-
-opaque «납부기한30일» : World → Entity → Entity → Prop
 
 opaque «부담금통지» : World → Entity → Entity → Prop
 
@@ -977,7 +975,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 조건: 광해방지기본계획 (x 는 광해방지기본계획(기본계획))
     cond := fun w (x, b) => ((«광해방지기본계획» w b) ∧ («관계중앙행정기관협의» w x))
     --| 행위: 수립 (사건 e 에서 x 가 대상 기본계획을 수립하다), 매5년 (사건 e 가 5년 주기로 반복되다)
-    act := fun w (x, b) => (∃ e : Entity, ((«수립» w e x) ∧ Sym.«대상» w e b ∧ («매5년» w e))) }
+    act := fun w (x, b) => (∃ e : Entity, ((«수립» w e x) ∧ Sym.«대상» w e b ∧ («매□» (.period { years := 5 }) w e))) }
 
 --| 광산피해의 방지 및 복구에 관한 법률 · L009941.A7.P2.I1 · 규범 N2 (obligation)
 def A7.N2 : NormB (Entity × Entity) :=
@@ -1274,7 +1272,7 @@ def A13_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 전문광해방지사업자 (x 는 제13조에 따라 등록한 전문광해방지사업자)
     subject := fun w (x, e, c) => («전문광해방지사업자» w x)
     --| 조건: 수행 (사건 e 에서 x 가 광해방지사업을 수행함)
-    cond := fun w (x, e, c) => (∃ e0 : Entity, ((«수행/1» w e0) ∧ Sym.«행위자» w e0 x ∧ (∃ auto4 : Entity, ((«제11조사업» w auto4) ∧ Sym.«대상» w e0 auto4))))
+    cond := fun w (x, e, c) => (∃ e0 : Entity, ((«수행/1» w e0) ∧ Sym.«행위자» w e0 x ∧ (∃ auto4 : Entity, ((«□사업» (.ref "L009941.A11") w auto4) ∧ Sym.«대상» w e0 auto4))))
     --| 행위: 신고 (사건 e 는 사항을 산업통상부장관에게 알리는 신고 행위), 산업통상부장관 (x 는 산업통상부장관), 실적관리사항 (c 는 실적 관리에 필요한 사항)
     act := fun w (x, e, c) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«산업통상부장관» w auto5) ∧ Sym.«상대방» w e auto5)) ∧ Sym.«내용» w e c ∧ («실적관리사항» w c))) }
 
@@ -1427,7 +1425,7 @@ def A17.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 긴급광해방지사업 (x 는 긴급광해방지사업), 시행 (x 가 사업 i 를 직접 또는 위임하여 시행함), 개시 (사업 k 의 개시 시점 a)
     cond := fun w (x, k, a, e) => ((«긴급광해방지사업» w k) ∧ («시행» w k x) ∧ («개시» w a k))
     --| 행위: 긴급광해방지계획 (c 는 긴급광해방지에 관한 계획), 사업경과보고서 (c 는 사업경과보고서), 개시일30일이내 (개시 a 로부터 사건 e 까지 30일 이내), 승인 (사건 e 는 승인 행위)
-    act := fun w (x, k, a, e) => (∃ c : Entity, ((«긴급광해방지계획» w c) ∧ («사업경과보고서» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Sym.timely "개시일부터 30일 이내" "L009941.A17.P2" w a e) ∧ («승인» w e c))) }
+    act := fun w (x, k, a, e) => (∃ c : Entity, ((«긴급광해방지계획» w c) ∧ («사업경과보고서» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («개시일□» (.bound .le (.period { days := 30 })) w a e) ∧ («승인» w e c))) }
 
 --| 광산피해의 방지 및 복구에 관한 법률 · L009941.A17.P3 · 규범 N3 (declaration)
 def A17.N3 : NormB (Entity × Entity × Entity) :=
@@ -1775,7 +1773,7 @@ def A24.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 부담금 (c 는 광해방지의무자 x 가 부담하는 부담금 비용), 통지받은날 (사건 e: 납부의 통지를 받은 날)
     cond := fun w (x, c, e) => ((«부담금» w c x) ∧ («통지받은날» w e x))
     --| 행위: 납부 (사건 e: 부담금 납부), 납부기한30일 (사건 a 에서 e 까지 30일 이내)
-    act := fun w (x, c, e) => (∃ f : Entity, ((«납부/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f c ∧ («납부기한30일» w e f))) }
+    act := fun w (x, c, e) => (∃ f : Entity, ((«납부/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f c ∧ («납부기한□» (.period { days := 30 }) w e f))) }
 
 --| 광산피해의 방지 및 복구에 관한 법률 · L009941.A24.P5 · 규범 N5 (permission)
 --| 일시 또는 분할 납부 허용
@@ -2070,7 +2068,8 @@ def A48.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c y : Entity, (Sym.NormB.violatedBy A18_3.N1 w (x, y, c)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 광산피해의 방지 및 복구에 관한 법률 · L009941.A48.I2 · 징역 (필수, 법원)
 def A48.I2 : SanctionB :=
@@ -2080,7 +2079,8 @@ def A48.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c y : Entity, (Sym.NormB.violatedBy A18_3.N2 w (x, y, c)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 광산피해의 방지 및 복구에 관한 법률 · L009941.A48.I3 · 징역 (필수, 법원)
 def A48.I3 : SanctionB :=
@@ -2090,7 +2090,8 @@ def A48.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a : Entity, (Sym.NormB.violatedBy A18_3.N3 w (x, a)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 광산피해의 방지 및 복구에 관한 법률 · L009941.A48.I4 · 징역 (필수, 법원)
 def A48.I4 : SanctionB :=
@@ -2100,7 +2101,8 @@ def A48.I4 : SanctionB :=
     --| 부과 요건: 광해방지시설 (x 는 광해방지시설), 사용 (x 가 i 를 사용함), 검사합격 (x 는 검사에 합격한 상태)
     trigger := fun w x => (∃ i k : Entity, ((«광해방지시설» w i) ∧ («사용» w x i) ∧ ¬ («검사합격/2» w k i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 광산피해의 방지 및 복구에 관한 법률 · L009941.A45 · 간주 «공무원»
 def A45 : Deeming :=

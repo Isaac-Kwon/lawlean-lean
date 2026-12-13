@@ -45,6 +45,9 @@ opaque «타소속공무원/1» : World → Entity → Prop
 opaque «통보» : World → Entity → Prop
 opaque «폐기/1» : World → Entity → Prop
 
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «연도□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «군수품관리기본사항» : World → Entity → Prop
@@ -139,11 +142,7 @@ opaque «납품완료» : World → Entity → Entity → Prop
 
 opaque «중앙관서» : World → Entity → Prop
 
-opaque «준용물품관리법22조2항» : World → Entity → Entity → Prop
-
 opaque «군수품획득» : World → Entity → Prop
-
-opaque «물품관리법28조적용» : World → Entity → Prop
 
 opaque «대통령령위임사항» : World → Entity → Prop
 def «대통령령위임사항».delegated : Delegated Unit :=
@@ -627,7 +626,7 @@ def A11.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 물품관리법28조적용 (x 에 물품관리법 제28조가 준용됨 (제4조 준용)), 대통령령위임사항
-    act := fun w x => ((«물품관리법28조적용» w x) ∧ («대통령령위임사항» w x)) }
+    act := fun w x => ((«□적용» (.ref "L001595.A28") w x) ∧ («대통령령위임사항» w x)) }
 
 --| 군수품관리법 · L000936.A12.P1 · 규범 N1 (obligation)
 --| 물품출납공무원(y) 는 분임물품출납공무원 포함 (정의 괄호)
@@ -1097,7 +1096,7 @@ def A31.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 통상품작성대상
     cond := fun w (x, r, e, y, a) => («통상품작성대상» w r)
     --| 행위: 작성 (e 사건에서 x 가 기록 y 를 작성함), 물품관리운용보고서 (x 는 물품관리운용보고서), 각군별 (작성 e 가 각군 단위로 이루어짐), 제출 (e 사건에서 x 가 y 에게 문서 c 를 제출함), 재정경제부장관 (x 는 재정경제부장관), 연도2월20일까지 (사건 a 에서 e 까지 기한 안)
-    act := fun w (x, r, e, y, a) => (∃ e : Entity, ((«작성» w e x r) ∧ («물품관리운용보고서» w r) ∧ («각군별» w e r) ∧ Sym.«대상» w e r ∧ (∃ f : Entity, ((«제출» w f x r) ∧ Sym.«상대방» w f y ∧ («재정경제부장관» w y) ∧ (Sym.timely "다음 연도 2월 20일까지" "L000936.A31" w a f))))) }
+    act := fun w (x, r, e, y, a) => (∃ e : Entity, ((«작성» w e x r) ∧ («물품관리운용보고서» w r) ∧ («각군별» w e r) ∧ Sym.«대상» w e r ∧ (∃ f : Entity, ((«제출» w f x r) ∧ Sym.«상대방» w f y ∧ («재정경제부장관» w y) ∧ («연도□» (.bound .le (.dayOfYear 2 20)) w a f))))) }
 
 --| 군수품관리법 · L000936.A32 · 규범 N1 (obligation)
 --| 정기 또는 수시 중 하나로 수행, 방식은 국방부령 위임

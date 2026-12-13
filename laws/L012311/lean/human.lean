@@ -54,6 +54,8 @@ opaque «통계조사실시/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «효과적추진» : World → Entity → Prop
 
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+
 opaque «기간» : World → Entity → Prop
 
 opaque «기본이념» : World → Entity → Prop
@@ -361,8 +363,6 @@ opaque «사업비용» : World → Entity → Prop
 opaque «보조» : World → Entity → Entity → Prop
 
 opaque «융자» : World → Entity → Entity → Prop
-
-opaque «제1항사업» : World → Entity → Prop
 
 opaque «재산권» : World → Entity → Prop
 
@@ -1296,7 +1296,7 @@ def A30.N2 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, i) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 제1항사업 (x 는 제1항에 따른 사업)
-    cond := fun w (x, i) => («제1항사업» w i)
+    cond := fun w (x, i) => («□사업» (.ref "L012311.A30.P1") w i)
     --| 행위: 보조 (사건 e 에서 x 가 비용 i 를 보조), 융자 (사건 e 에서 x 가 비용 i 를 융자)
     act := fun w (x, i) => (∃ e : Entity, (((«보조» w e x) ∧ Sym.«대상» w e i) ∨ (∃ e : Entity, ((«융자» w e x) ∧ Sym.«대상» w e i)))) }
 

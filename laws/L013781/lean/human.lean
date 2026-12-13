@@ -14,9 +14,10 @@ opaque «사업» : World → Entity → Prop
 opaque «사용료감면/1» : World → Entity → Prop
 opaque «우선고용가능방안» : World → Entity → Prop
 opaque «정기국회개회전» : World → Entity → Prop
-opaque «제1항에따른» : World → Entity → Prop
 opaque «주민지원사업» : World → Entity → Prop
 opaque «지방자치단체장» : World → Entity → Prop
+
+opaque «□에따른» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -496,7 +497,7 @@ def A10.N2 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, j) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: -
-    cond := fun w (x, j) => (∃ y : Entity, ((«주민지원사업» w j) ∧ («제1항에따른» w j) ∧ («보존관리구역주민» w y)))
+    cond := fun w (x, j) => (∃ y : Entity, ((«주민지원사업» w j) ∧ («□에따른» (.ref "L013781.A10.P1") w j) ∧ («보존관리구역주민» w y)))
     --| 행위: -
     act := fun w (x, j) => (∃ e c : Entity, ((«마련» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («우선고용가능방안» w c))) }
 

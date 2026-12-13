@@ -50,7 +50,6 @@ opaque «의료기관» : World → Entity → Prop
 opaque «이법» : World → Entity → Prop
 opaque «정기교육/1» : World → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
-opaque «제1항조건» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «종합조정가능» : World → Entity → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
@@ -60,9 +59,20 @@ opaque «질적수준향상목적» : World → Entity → Prop
 opaque «추진/1» : World → Entity → Prop
 opaque «출입검사열람권한/1» : World → Entity → Prop
 opaque «특별자치시장_특별자치도지사» : World → Entity → Prop
-opaque «폐쇄명령경과6개월미만/1» : World → Entity → Prop
 opaque «폐업휴업재개/3» : World → Entity → Entity → Entity → Prop
 opaque «피임용품보급/1» : World → Entity → Prop
+
+opaque «□조건» : Quantity.Value → World → Entity → Prop
+opaque «분만후□» : Quantity.Value → World → Entity → Prop
+opaque «임신안됨□» : Quantity.Value → World → Entity → Prop
+opaque «출생후□» : Quantity.Value → World → Entity → Prop
+opaque «폐쇄명령경과□» : Quantity.Value → World → Entity → Prop
+
+opaque «형법제269조1항대상» : World → Entity → Prop
+
+opaque «형법제269조2항대상» : World → Entity → Prop
+
+opaque «형법제270조1항대상» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -86,13 +96,7 @@ opaque «여성» : World → Entity → Prop
 
 opaque «임신중» : World → Entity → Prop
 
-opaque «분만후6개월미만» : World → Entity → Prop
-
 opaque «가임기여성» : World → Entity → Prop
-
-opaque «출생후6년미만» : World → Entity → Prop
-
-opaque «출생후28일이내» : World → Entity → Prop
 
 opaque «발육미숙출생» : World → Entity → Prop
 
@@ -123,8 +127,6 @@ opaque «산후조리편의제공» : World → Entity → Prop
 opaque «부부상태» : World → Entity → Prop
 
 opaque «피임없는성생활» : World → Entity → Prop
-
-opaque «임신안됨1년이상» : World → Entity → Prop
 
 opaque «의료행위» : World → Entity → Prop
 
@@ -482,15 +484,11 @@ opaque «금고이상실형선고» : World → Entity → Entity → Prop
 
 opaque «집행종료면제» : World → Entity → Entity → Prop
 
-opaque «3년경과» : World → Entity → Prop
-
 opaque «집행유예선고» : World → Entity → Entity → Prop
 
 opaque «유예기간중» : World → Entity → Prop
 
 opaque «폐쇄명령제외사유» : World → Entity → Prop
-
-opaque «폐쇄후1년경과» : World → Entity → Prop
 
 opaque «법인대표자» : World → Entity → Entity → Prop
 
@@ -626,15 +624,9 @@ opaque «세부기준» : World → Entity → Prop
 def «세부기준».delegated : Delegated Unit :=
   { src := "L000183.A15_9.P5", instrument := "대통령령", what := "산후조리업 정지명령·산후조리원 폐쇄명령의 세부 기준(위반행위 종류·위반 정도 고려)" }
 
-opaque «6개월이내» : World → Entity → Prop
-
-opaque «3개월이내» : World → Entity → Prop
-
 opaque «정지기간» : World → Entity → Entity → Prop
 
 opaque «폐쇄명령받음» : World → Entity → Entity → Prop
-
-opaque «폐쇄명령경과6개월미만» : World → Entity → Entity → Prop
 
 opaque «통지» : World → Entity → Prop
 
@@ -942,15 +934,9 @@ opaque «시도시군구장» : World → Entity → Prop
 
 opaque «처벌» : World → Entity → Prop
 
-opaque «형법제269조1항대상» : World → Entity → Prop
-
-opaque «형법제269조2항대상» : World → Entity → Prop
-
-opaque «형법제270조1항대상» : World → Entity → Prop
-
 --| 모자보건법 · L000183.A2.I1 · 정의 «임산부»
 def «임산부» : World → Entity → Prop :=
-  fun w x => ((«여성» w x) ∧ ((«임신중» w x) ∨ («분만후6개월미만» w x)))
+  fun w x => ((«여성» w x) ∧ ((«임신중» w x) ∨ («분만후□» (.bound .lt (.period { months := 6 })) w x)))
 
 --| 모자보건법 · L000183.A2.I2 · 정의 «모성»
 def «모성» : World → Entity → Prop :=
@@ -958,11 +944,11 @@ def «모성» : World → Entity → Prop :=
 
 --| 모자보건법 · L000183.A2.I3 · 정의 «영유아»
 def «영유아» : World → Entity → Prop :=
-  fun w x => ((«사람» w x) ∧ («출생후6년미만» w x))
+  fun w x => ((«사람» w x) ∧ («출생후□» (.bound .lt (.period { years := 6 })) w x))
 
 --| 모자보건법 · L000183.A2.I4 · 정의 «신생아»
 def «신생아» : World → Entity → Prop :=
-  fun w x => ((«영유아» w x) ∧ («출생후28일이내» w x))
+  fun w x => ((«영유아» w x) ∧ («출생후□» (.bound .le (.period { days := 28 })) w x))
 
 --| 모자보건법 · L000183.A2.I5 · 정의 «미숙아»
 def «미숙아» : World → Entity → Prop :=
@@ -986,7 +972,7 @@ def «산후조리업» : World → Entity → Prop :=
 
 --| 모자보건법 · L000183.A2.I11 · 정의 «난임»
 def «난임» : World → Entity → Prop :=
-  fun w x => ((«부부상태» w x) ∧ («피임없는성생활» w x) ∧ («임신안됨1년이상» w x))
+  fun w x => ((«부부상태» w x) ∧ («피임없는성생활» w x) ∧ («임신안됨□» (.bound .ge (.period { years := 1 })) w x))
 
 --| 모자보건법 · L000183.A2.I12 · 정의 «보조생식술»
 def «보조생식술» : World → Entity → Prop :=
@@ -1577,7 +1563,7 @@ def A14.N3 : NormB (Entity × Entity) :=
     --| 주체: 본인 (x 는 대리 관계 y 의 본인 (대리의 효과가 귀속하는 자)), 배우자 (x 는 y 의 배우자)
     subject := fun w (x, i) => ((«본인/1» w x) ∨ («배우자/1» w x))
     --| 조건: 심신장애의사표시불능 (x 가 심신장애로 의사표시를 할 수 없다)
-    cond := fun w (x, i) => ((«심신장애의사표시불능» w x i) ∧ («제1항조건» w i))
+    cond := fun w (x, i) => ((«심신장애의사표시불능» w x i) ∧ («□조건» (.ref "L000183.A14.P1") w i))
     --| 행위: 동의갈음 (x 의 동의를 y 가 갈음한다), 친권자 (x 는 미성년자 y 의 친권자), 동의 (x 는 동의 (본인과 배우자의 동의)), 후견인 (x 는 피후견인 y 의 후견인), 부양의무자 (x 는 y 의 부양의무자)
     act := fun w (x, i) => (∃ e : Entity, ((«동의갈음» w e x) ∧ ((∃ w' : Entity, ((«친권자» w w' x) ∧ («동의» w w'))) ∨ (¬ (∃ w' : Entity, ((«친권자» w w' x) ∨ («후견인» w w' x))) ∧ (∃ w' : Entity, ((«부양의무자» w w' x) ∧ («동의» w w'))))))) }
 
@@ -1774,7 +1760,7 @@ def A15_9.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 산후조리업자 (x 는 산후조리업자 (제15조의3 정의어)), 시정명령위반 (산후조리업자 x 가 제15조의8 시정명령을 위반함), 중대피해발생 (사건 k 로 임산부·영유아가 사망하거나 보건복지부령 중대피해를 입음), 필요조치불이행 (x 가 제15조의4제4호 소독·격리 등 필요조치를 하지 아니함)
     cond := fun w (x, i, a) => (∃ k : Entity, ((«산후조리업자» w i) ∧ ((«시정명령위반» w i) ∨ («중대피해발생» w k i) ∨ («필요조치불이행» w i))))
     --| 행위: 정지명령 (x 가 사건 a 로 개체 i(산후조리업)에 대해 정지를 명함), 6개월이내 (기간 g 이 6개월 이내임), 폐쇄명령 (x 가 사건 a 로 개체 i(산후조리원)에 대해 폐쇄를 명함)
-    act := fun w (x, i, a) => (∃ e g : Entity, (((«정지명령» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«내용» w e g ∧ («6개월이내» w g)) ∨ (∃ e2 : Entity, ((«폐쇄명령» w e2 i) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 i)))) }
+    act := fun w (x, i, a) => (∃ e g : Entity, (((«정지명령» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«내용» w e g ∧ (Quantity.denotes w g (.bound .le (.period { months := 6 })))) ∨ (∃ e2 : Entity, ((«폐쇄명령» w e2 i) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 i)))) }
 
 --| 모자보건법 · L000183.A15_9.P2 · 규범 N2 (obligation)
 --| 제7호 법인 3개월 이내 대표자 변경 시 면제
@@ -1784,11 +1770,11 @@ def A15_9.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, a) => («시장관할청» w x)
     --| 조건: 산후조리업자 (x 는 산후조리업자 (제15조의3 정의어)), 정지기간중계속 (x 가 제1항 정지기간 중 산후조리업을 계속함), 결격사유해당 (x 가 제15조의2 각 호 결격사유에 해당함), 대표자변경 (법인 x 가 기간 g(3개월 이내) 안에 대표자를 변경함), 3개월이내 (기간 g 이 3개월 이내임)
-    cond := fun w (x, i, a) => (∃ g : Entity, ((«산후조리업자» w i) ∧ ((«정지기간중계속» w i) ∨ ((«결격사유해당» w i) ∧ ¬ (∃ f : Entity, ((«대표자변경» w f i) ∧ («3개월이내» w g)))))))
+    cond := fun w (x, i, a) => (∃ g : Entity, ((«산후조리업자» w i) ∧ ((«정지기간중계속» w i) ∨ ((«결격사유해당» w i) ∧ ¬ (∃ f : Entity, ((«대표자변경» w f i) ∧ (Quantity.denotes w g (.bound .le (.period { months := 3 })))))))))
     --| 행위: 폐쇄명령 (x 가 사건 a 로 개체 i(산후조리원)에 대해 폐쇄를 명함)
     act := fun w (x, i, a) => (∃ e : Entity, ((«폐쇄명령» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i))
     --| 면제: 결격사유해당 (x 가 제15조의2 각 호 결격사유에 해당함), 대표자변경 (법인 x 가 기간 g(3개월 이내) 안에 대표자를 변경함), 3개월이내 (기간 g 이 3개월 이내임)
-    exempt := fun w (x, i, a) => (∃ g : Entity, ((«결격사유해당» w i) ∧ («대표자변경» w i g) ∧ («3개월이내» w g))) }
+    exempt := fun w (x, i, a) => (∃ g : Entity, ((«결격사유해당» w i) ∧ («대표자변경» w i g) ∧ (Quantity.denotes w g (.bound .le (.period { months := 3 }))))) }
 
 --| 모자보건법 · L000183.A15_9.P3.I1 · 규범 N3 (power)
 --| 관계 공무원 y 에게 하도록 할 수 있음 (조치 지시)
@@ -1834,7 +1820,7 @@ def A15_9.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, l, a) => («누구든지» w x)
     --| 조건: 폐쇄명령받음 (x 가 사건 a 로 제1항·제2항 폐쇄명령을 받음), 폐쇄명령경과6개월미만 (폐쇄명령 a 후 6개월이 지나지 아니함)
-    cond := fun w (x, l, a) => ((«폐쇄명령받음» w x a) ∧ («폐쇄명령경과6개월미만/1» w a))
+    cond := fun w (x, l, a) => ((«폐쇄명령받음» w x a) ∧ («폐쇄명령경과□» (.bound .lt (.period { months := 6 })) w a))
     --| 행위: 같은장소재개 (x 가 장소 l 에서 폐쇄명령 후 6개월 미경과 중 산후조리업을 함)
     act := fun w (x, l, a) => ¬ (∃ e : Entity, ((«같은장소재개/3» w e x l) ∧ Sym.«행위자» w e x)) }
 
@@ -2281,7 +2267,8 @@ def A26.P1.I1 : SanctionB :=
     --| 부과 요건: 신고변경신고 (x 가 산후조리업 신고 또는 변경신고를 한 상태), 산후조리업 (x 는 산후조리 및 요양에 필요한 인력·시설을 갖춘 곳에서 분만 직후 임산부나 출생 직후 영유아에게 급식·요양 등 편의를 제공하는 업)
     trigger := fun w x => (¬ («신고변경신고» w x) ∧ («산후조리업» w x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 모자보건법 · L000183.A26.P1.I3 · 형벌 (재량, 법원)
 def A26.P1.I3 : SanctionB :=
@@ -2291,7 +2278,8 @@ def A26.P1.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i : Entity, (Sym.NormB.violatedBy A15_9.N1 w (x, i, a)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 모자보건법 · L000183.A26.P1.I4 · 형벌 (재량, 법원)
 def A26.P1.I4 : SanctionB :=
@@ -2301,7 +2289,8 @@ def A26.P1.I4 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i : Entity, (Sym.NormB.violatedBy A24.N1 w (x, i, a)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 모자보건법 · L000183.A27.P1 · 과태료 (필수, 특별자치시장·특별자치도지사 또는 시장·군수·구청장)
 def A27.P1 : SanctionB :=

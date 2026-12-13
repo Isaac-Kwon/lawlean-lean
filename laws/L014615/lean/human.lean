@@ -125,6 +125,8 @@ opaque «협조/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 opaque «효율적추진» : World → Entity → Entity → Prop
 
+opaque «검사□전» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
@@ -2849,7 +2851,7 @@ def A47.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 검사계획 (x 는 검사 일시·이유·내용 등을 포함한 검사 계획), 검사대상자 (x 는 검사 대상자)
     cond := fun w (x, y, a) => ((«검사계획» w a) ∧ («검사대상자» w y))
     --| 행위: 검사7일전 (검사를 하기 7일 전까지)
-    act := fun w (x, y, a) => (∃ e : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e a ∧ (Sym.timely "검사를 하기 7일 전까지" "L014615.A47.P2" w e a)))
+    act := fun w (x, y, a) => (∃ e : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e a ∧ («검사□전» (.period { days := 7 }) w e a)))
     --| 면제: 긴급또는인멸 (긴급하거나 증거인멸 등으로 검사의 목적을 달성할 수 없다고 인정하는 경우)
     exempt := fun w (x, y, a) => (OT.evaluative "긴급하거나 증거인멸 등으로 검사의 목적을 달성할 수 없다고 인정하는 경우" "L014615.A47.P2" w a) }
 
@@ -2973,7 +2975,8 @@ def A54.P1.I1 : SanctionB :=
     --| 부과 요건: 저장사업개시 (x 가 제22조제1항 본문의 신고 없이 저장사업을 개시함)
     trigger := fun w x => («저장사업개시» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 30000000)))] }
 
 --| 이산화탄소 포집ㆍ수송ㆍ저장 및 활용에 관한 법률 · L014615.A54.P1.I2 · 과태료 (필수, 관계 중앙행정기관의 장)
 def A54.P1.I2 : SanctionB :=
@@ -2983,7 +2986,8 @@ def A54.P1.I2 : SanctionB :=
     --| 부과 요건: 모니터링계획승인받지않음 (x 가 제25조제1항의 모니터링계획에 대한 승인을 받지 아니함)
     trigger := fun w x => («모니터링계획승인받지않음» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 30000000)))] }
 
 --| 이산화탄소 포집ㆍ수송ㆍ저장 및 활용에 관한 법률 · L014615.A54.P1.I3 · 과태료 (필수, 관계 중앙행정기관의 장)
 def A54.P1.I3 : SanctionB :=
@@ -2993,7 +2997,8 @@ def A54.P1.I3 : SanctionB :=
     --| 부과 요건: 인증받지않은표시 (x 가 제34조제4항을 위반하여 인증을 받지 아니한 기술 및 제품에 인증표시 또는 이와 유사한 표시를 함)
     trigger := fun w x => («인증받지않은표시» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 30000000)))] }
 
 --| 이산화탄소 포집ㆍ수송ㆍ저장 및 활용에 관한 법률 · L014615.A54.P2.I1 · 과태료 (필수, 관계 중앙행정기관의 장)
 def A54.P2.I1 : SanctionB :=
@@ -3003,7 +3008,8 @@ def A54.P2.I1 : SanctionB :=
     --| 부과 요건: 안전관리규정점검거부 (x 가 제9조제3항의 안전관리규정 준수 여부 점검을 거부·방해 또는 기피함)
     trigger := fun w x => («안전관리규정점검거부» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 이산화탄소 포집ㆍ수송ㆍ저장 및 활용에 관한 법률 · L014615.A54.P2.I2 · 과태료 (필수, 관계 중앙행정기관의 장)
 def A54.P2.I2 : SanctionB :=
@@ -3013,7 +3019,8 @@ def A54.P2.I2 : SanctionB :=
     --| 부과 요건: 안전관리자선임신고위반 (x 가 제10조제1항의 안전관리자 선임 신고를 하지 아니하거나 거짓으로 신고함)
     trigger := fun w x => («안전관리자선임신고위반» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 이산화탄소 포집ㆍ수송ㆍ저장 및 활용에 관한 법률 · L014615.A54.P2.I3 · 과태료 (필수, 관계 중앙행정기관의 장)
 def A54.P2.I3 : SanctionB :=
@@ -3023,7 +3030,8 @@ def A54.P2.I3 : SanctionB :=
     --| 부과 요건: 지위승계신고위반 (x 가 제20조제1항부터 제3항까지의 저장사업자 지위승계 신고를 하지 아니하거나 거짓으로 신고함)
     trigger := fun w x => («지위승계신고위반» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 이산화탄소 포집ㆍ수송ㆍ저장 및 활용에 관한 법률 · L014615.A54.P2.I4 · 과태료 (필수, 관계 중앙행정기관의 장)
 def A54.P2.I4 : SanctionB :=
@@ -3033,7 +3041,8 @@ def A54.P2.I4 : SanctionB :=
     --| 부과 요건: 누출통보위반 (x 가 제28조제2항을 위반하여 누출 관련 통보를 하지 아니함)
     trigger := fun w x => («누출통보위반» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 이산화탄소 포집ㆍ수송ㆍ저장 및 활용에 관한 법률 · L014615.A54.P2.I5 · 과태료 (필수, 관계 중앙행정기관의 장)
 def A54.P2.I5 : SanctionB :=
@@ -3043,7 +3052,8 @@ def A54.P2.I5 : SanctionB :=
     --| 부과 요건: 출입검사거부 (x 가 제47조제1항의 출입·검사를 거부·방해 또는 기피함)
     trigger := fun w x => («출입검사거부» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 이산화탄소 포집ㆍ수송ㆍ저장 및 활용에 관한 법률 · L014615.A38 · 간주 «허가승인등록등받음»
 def A38 : Deeming :=

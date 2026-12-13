@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001551
 open Lawlean Lawlean.Sym
 
-opaque «150억원» : World → Entity → Prop
 opaque «감독상필요» : World → Entity → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «금액» : World → Entity → Entity → Prop
@@ -335,7 +334,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (k, c) => True
     --| 행위: 자본금액 (c 는 공사 k 의 자본금액 (150억원))
-    act := fun w (k, c) => ((«자본금액» w k c) ∧ (∃ auto1 : Entity, ((«150억원» w auto1) ∧ («금액» w c auto1)))) }
+    act := fun w (k, c) => ((«자본금액» w k c) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.money 15000000000)) ∧ («금액» w c auto1)))) }
 
 --| 한국조폐공사법 · L001551.A4 · 규범 N2 (constitutive)
 --| 원문 '전액'의 범위는 N1 의 150억원과 같다고 읽었으나 명시적 연결은 없음
@@ -561,7 +560,8 @@ def A21.N1 : SanctionB :=
     --| 부과 요건: 직무상알게된비밀 (i 는 제7조에서 말하는 직무상 알게 된 비밀), 누설 (사건 e 에서 x 가 비밀 i 를 누설함), 위반 (x 가 의무 i 를 위반하였다)
     trigger := fun w x => (∃ i : Entity, ((«직무상알게된비밀» w i) ∧ («누설» w x i) ∧ («위반» w x i)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 한국조폐공사법 · L001551.A22 · 형벌 (필수, 법원)
 def A22 : SanctionB :=

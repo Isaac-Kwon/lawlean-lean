@@ -96,6 +96,10 @@ opaque «행정권한위임위탁규정적용» : World → Entity → Prop
 opaque «회계처리/1» : World → Entity → Prop
 opaque «회의» : World → Entity → Prop
 
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+
+opaque «제27조제4호경우» : World → Entity → Prop
+
 opaque «산업교육진흥» : World → Entity → Prop
 
 opaque «산업인력양성» : World → Entity → Prop
@@ -614,8 +618,6 @@ opaque «대학설립경영자» : World → Entity → Prop
 
 opaque «사립학교» : World → Entity → Prop
 
-opaque «사립학교법29조6항적용» : World → Entity → Prop
-
 opaque «이행» : World → Entity → Entity → Prop
 
 opaque «계약» : World → Entity → Prop
@@ -816,11 +818,7 @@ opaque «명칭사용» : World → Entity → Entity → Prop
 
 opaque «배당수익» : World → Entity → Prop
 
-opaque «제27조업무» : World → Entity → Prop
-
 opaque «연구활동업무» : World → Entity → Prop
-
-opaque «제27조제4호경우» : World → Entity → Prop
 
 opaque «대통령령업무» : World → Entity → Prop
 def «대통령령업무».delegated : Delegated Unit :=
@@ -2638,7 +2636,7 @@ def A36_6.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 산학협력단등 (x 는 산학협력단등 (산학협력단 또는 그 밖의 산학연협력 단체)), 배당수익 (x 는 기술지주회사로부터 받은 배당이나 그 밖의 수익금)
     subject := fun w (x, i, e, k) => ((«산학협력단등» w x) ∧ («배당수익» w i))
     --| 조건: 제27조업무 (x 는 제27조제1항에 따른 산학협력단의 업무), 제27조제4호경우 (사건 k 가 제27조제1항제4호의 경우에 해당함), 연구활동업무 (x 는 대학의 연구활동과 직접 관련된 업무), 대통령령업무
-    cond := fun w (x, i, e, k) => ((«기술지주회사로부터받음» w x i) ∧ (((«제27조업무» w k) ∧ ¬ («제27조제4호경우» w k)) ∨ ((«제27조제4호경우» w k) ∧ («연구활동업무» w k) ∧ («대통령령업무» w k))))
+    cond := fun w (x, i, e, k) => ((«기술지주회사로부터받음» w x i) ∧ (((«□업무» (.ref "L000865.A27") w k) ∧ ¬ («제27조제4호경우» w k)) ∨ ((«제27조제4호경우» w k) ∧ («연구활동업무» w k) ∧ («대통령령업무» w k))))
     --| 행위: 사용 (사건 e 에서 주체 x 가 수익금 i 를 용도 c 에 사용함)
     act := fun w (x, i, e, k) => (∃ c : Entity, («사용/4» w e x i c)) }
 

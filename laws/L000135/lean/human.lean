@@ -67,6 +67,12 @@ opaque «협조/1» : World → Entity → Prop
 opaque «확보/2» : World → Entity → Entity → Prop
 opaque «후» : World → Entity → Entity → Prop
 
+opaque «□서류» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «서류기간□» : Quantity.Value → World → Entity → Prop
+opaque «처분후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «처분후□미경과» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «운영» : World → Entity → Entity → Prop
 
 opaque «확립» : World → Entity → Entity → Prop
@@ -329,8 +335,6 @@ opaque «자격취소처분» : World → Entity → Entity → Prop
 
 opaque «자격정지처분» : World → Entity → Entity → Prop
 
-opaque «처분후3년미경과» : World → Entity → Entity → Prop
-
 opaque «정지기간중» : World → Entity → Prop
 
 opaque «면제» : World → Entity → Prop
@@ -549,8 +553,6 @@ opaque «각호해당» : World → Entity → Entity → Prop
 
 opaque «위탁취소사유» : World → Entity → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «업무» : World → Entity → Prop
 
 opaque «조치» : World → Entity → Prop
@@ -603,8 +605,6 @@ opaque «시정명령지정취소절차» : World → Entity → Prop
 def «시정명령지정취소절차».delegated : Delegated Unit :=
   { src := "", instrument := "고용노동부령", what := "시정명령 및 지정 취소의 세부기준 등 필요한 사항" }
 
-opaque «준용_제24조의2제2항제3항» : World → Entity → Prop
-
 opaque «수탁기관임직원» : World → Entity → Prop
 
 opaque «위탁업무종사» : World → Entity → Prop
@@ -634,8 +634,6 @@ opaque «보존» : World → Entity → Entity → Prop
 opaque «고용노동부령서류» : World → Entity → Prop
 def «고용노동부령서류».delegated : Delegated Unit :=
   { src := "L000135.A25_4.P1", instrument := "고용노동부령", what := "교육ㆍ훈련과정 관련 서류의 종류" }
-
-opaque «제1항서류» : World → Entity → Prop
 
 opaque «전자문서작성보존» : World → Entity → Entity → Prop
 
@@ -1093,7 +1091,7 @@ def A11.N1 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, e) => («사람» w x)
     --| 조건: 처분받음 (x 가 처분 p 를 받았다, 처분 종류 포함), 무효처분 (x 는 무효처분), 처분후3년이내 (그 처분을 받은 날부터 3년 이내)
-    cond := fun w (x, e) => (∃ p : Entity, ((∃ auto2 : Entity, ((«무효처분» w auto2) ∧ («처분받음» w x p auto2))) ∧ (Sym.evaluative2 "그 처분을 받은 날부터 3년 이내" "L000135.A11" w p e)))
+    cond := fun w (x, e) => (∃ p : Entity, ((∃ auto2 : Entity, ((«무효처분» w auto2) ∧ («처분받음» w x p auto2))) ∧ («처분후□» (.bound .le (.period { years := 3 })) w p e)))
     --| 행위: 응시 (x 가 사건 e 로 국가기술자격 검정에 응시한다)
     act := fun w (x, e) => («응시» w e x) }
 
@@ -1103,7 +1101,7 @@ def A11_2.N1 : NormB (Entity × Entity) :=
   { src := "L000135.A11_2"
     kind := .prohibition
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 검정정지처분 (사람 x 가 날짜 d 에 국가기술자격 검정의 정지처분 또는 무효처분을 받음), 처분후3년미경과 (처분 날짜 d 로부터 3년이 지나지 아니함 (사람 x))
-    subject := fun w (x, c) => ((«사람» w x) ∧ (∃ d : Entity, ((«검정정지처분» w x d) ∧ («처분후3년미경과» w x d))))
+    subject := fun w (x, c) => ((«사람» w x) ∧ (∃ d : Entity, ((«검정정지처분» w x d) ∧ («처분후□미경과» (.period { years := 3 }) w x d))))
     --| 조건: 지정교육훈련과정 (x 는 제10조의2에 따른 자격종목에 해당하는 지정 교육ㆍ훈련과정), 이수 (사람 x 가 과정 c 를 이수함)
     cond := fun w (x, c) => ((«지정교육훈련과정» w c) ∧ («이수» w x c))
     --| 행위: 자격취득 (x 가 자격 c 를 취득했다)
@@ -1407,9 +1405,9 @@ def A24_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 시정명령 (e 는 주무부장관 x 가 교육ㆍ훈련기관 y 에게 내린 시정명령), 취소 (x 는 취소의 의사표시)
     act := fun w (x, y, i) => (∃ e : Entity, (((«시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ (∃ e2 : Entity, ((«취소» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y))))
     --| 면제: 제1호해당 (x 는 제1항 제1호에 해당하는 경우)
-    exempt := fun w (x, y, i) => (¬ («제1호해당» w i) ∧ False)
+    exempt := fun w (x, y, i) => (¬ («□해당» (.ref "L000135.A24_2.P1.I1") w i) ∧ False)
     --| 대체 이행: 제1호해당 (x 는 제1항 제1호에 해당하는 경우), 취소 (x 는 취소의 의사표시)
-    alt := fun w (x, y, i) => (∀ i : Entity, ((«제1호해당» w i) → (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)))) }
+    alt := fun w (x, y, i) => (∀ i : Entity, ((«□해당» (.ref "L000135.A24_2.P1.I1") w i) → (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)))) }
 
 --| 국가기술자격법 · L000135.A24_2.P2 · 규범 N2 (permission)
 def A24_2.N2 : NormB (Entity × Entity) :=
@@ -1574,16 +1572,16 @@ def A25_4.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 서류 (x 는 교육ㆍ훈련과정의 지정 및 운영 등과 관련된 서류), 고용노동부령서류
     cond := fun w (x, y, d) => ((«서류» w d) ∧ («고용노동부령서류» w d))
     --| 행위: 보존 (x 를 y 로 보존한다 (기간은 3년)), 서류기간3년 (x 는 3년 동안 보존되어야 하는 서류)
-    act := fun w (x, y, d) => ((«보존» w x d) ∧ (OT.evaluative "3년간" "L000135.A25_4.P1" w d)) }
+    act := fun w (x, y, d) => ((«보존» w x d) ∧ («서류기간□» (.period { years := 3 }) w d)) }
 
 --| 국가기술자격법 · L000135.A25_4.P2 · 규범 N2 (permission)
 def A25_4.N2 : NormB (Entity × Entity) :=
   { src := "L000135.A25_4.P2"
     kind := .permission
     --| 주체: 제1항서류 (x 는 제1항에 따른 서류)
-    subject := fun w (x, d) => («제1항서류» w d)
+    subject := fun w (x, d) => («□서류» (.ref "L000135.A25_4.P1") w d)
     --| 조건: 제1항서류 (x 는 제1항에 따른 서류)
-    cond := fun w (x, d) => («제1항서류» w d)
+    cond := fun w (x, d) => («□서류» (.ref "L000135.A25_4.P1") w d)
     --| 행위: 전자문서작성보존 (x 를 전자문서로 작성ㆍ보존할 수 있다)
     act := fun w (x, d) => («전자문서작성보존» w x d) }
 
@@ -1621,7 +1619,8 @@ def A26_2.P1.I1 : SanctionB :=
     --| 부과 요건: 조사 (e 는 사건 k 에 대한 조사 행위), 조사거부 (x 가 사건 e 에서 조사 c 를 거부함), 조사방해 (x 가 사건 e 에서 조사 c 를 방해함), 조사기피 (x 가 사건 e 에서 조사 c 를 기피함), 거짓제출 (x 가 사건 e 에서 거짓의 진술서 또는 자료 c 를 제출함), 정당한사유 (x 에게 조사 거부·방해·기피를 정당화하는 사유가 있음)
     trigger := fun w x => (∃ c : Entity, ((«조사/1» w c) ∧ ((«조사거부» w x c) ∨ («조사방해» w x c) ∨ («조사기피» w x c) ∨ («거짓제출» w x c)) ∧ ¬ (OT.evaluative "정당한 사유" "L000135.A26_2.P1.I1" w x)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 국가기술자격법 · L000135.A26_2.P1.I2 · 과태료 (필수, 주무부장관 또는 고용노동부장관)
 def A26_2.P1.I2 : SanctionB :=
@@ -1631,7 +1630,8 @@ def A26_2.P1.I2 : SanctionB :=
     --| 부과 요건: 서류 (x 는 교육ㆍ훈련과정의 지정 및 운영 등과 관련된 서류), 서류보존의무 (x 가 서류 d 를 보존하여야 함), 서류보존 (x 가 서류 d 를 보존함)
     trigger := fun w x => (∃ d : Entity, ((«서류» w d) ∧ («서류보존의무» w x d) ∧ ¬ («서류보존» w x d)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 국가기술자격법 · L000135.A10.P1 · 간주 «국가기술자격 취득자»
 def A10.P1.deem : Deeming :=

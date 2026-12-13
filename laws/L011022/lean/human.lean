@@ -15,13 +15,20 @@ opaque «소속공무원» : World → Entity → Prop
 opaque «수10» : World → Entity → Prop
 opaque «수100» : World → Entity → Prop
 opaque «임명/4» : World → Entity → Entity → Entity → Entity → Prop
-opaque «제1항제2호해당» : World → Entity → Prop
 opaque «지정» : World → Entity → Prop
 opaque «징수된금액» : World → Entity → Entity → Prop
 opaque «출연또는기부» : World → Entity → Entity → Prop
 opaque «출연자» : World → Entity → Prop
 opaque «특정국가유산» : World → Entity → Prop
 opaque «환수» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+
+opaque «제3조에따른국가유산» : World → Entity → Entity → Prop
+
+opaque «제2조제3항에따른지정문화유산» : World → Entity → Entity → Prop
+
+opaque «제2조제5호에따른천연기념물등» : World → Entity → Entity → Prop
 
 opaque «국가유산보존관리» : World → Entity → Prop
 
@@ -38,12 +45,6 @@ opaque «국가유산기본법» : World → Entity → Prop
 opaque «문화유산보존활용법» : World → Entity → Prop
 
 opaque «자연유산보존활용법» : World → Entity → Prop
-
-opaque «제3조에따른국가유산» : World → Entity → Entity → Prop
-
-opaque «제2조제3항에따른지정문화유산» : World → Entity → Entity → Prop
-
-opaque «제2조제5호에따른천연기념물등» : World → Entity → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -285,7 +286,7 @@ def A4.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L011022.A4.P3"
     kind := .permission
     --| 주체: -
-    subject := fun w (x, y, c) => ((«출연자» w x) ∧ («제1항제2호해당» w x))
+    subject := fun w (x, y, c) => ((«출연자» w x) ∧ («□해당» (.ref "L011022.A4.P1.I2") w x))
     --| 조건: 기부재산 (x 는 정부 외의 자가 출연 또는 기부하는 재산)
     cond := fun w (x, y, c) => ((«기부재산» w c) ∧ («출연또는기부» w x c) ∧ («특정국가유산» w y))
     --| 행위: -

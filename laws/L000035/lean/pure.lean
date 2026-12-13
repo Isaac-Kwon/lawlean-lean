@@ -8,17 +8,18 @@ namespace Lawlean.Sym.L000035
 open Lawlean Lawlean.Sym
 
 opaque Gaengsin : World → Entity → Entity → Prop
-opaque Gyeyakgiganinae3nyeon : World → Entity → Prop
-opaque Gigan3nyeon : World → Entity → Prop
 opaque Seonjeong : World → Entity → Prop
 opaque Witakgyeyakchegyeol1 : World → Entity → Prop
 opaque Witakgyeyakchegyeolharyeoneungyeongu : World → Entity → Prop
 opaque Witakeopmuchwigeup1 : World → Entity → Prop
-opaque Je3joje2hanggakhouija : World → Entity → Prop
 opaque Jiyeokwitakchwigeup1 : World → Entity → Prop
 opaque Jijeongjiyeok1 : World → Entity → Prop
 opaque Chwigeup1 : World → Entity → Prop
 opaque Chwigeup3 : World → Entity → Entity → Entity → Prop
+
+opaque QGakhouija : Quantity.Value → World → Entity → Prop
+opaque GyeyakgiganinaeQ : Quantity.Value → World → Entity → Prop
+opaque GiganQ : Quantity.Value → World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -246,7 +247,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000035.A4.P1"
     kind := .obligation
     subject := fun w (x, y, e) => (Gwahakgisuljeongbotongsinbujanggwan w x)
-    cond := fun w (x, y, e) => (Je3joje2hanggakhouija w y)
+    cond := fun w (x, y, e) => (QGakhouija (.ref "L000035.A3.P2") w y)
     act := fun w (x, y, e) => (∃ e : Entity, ((Witakgyeyakchegyeol1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ (∃ auto1 : Entity, ((Jiyeokwitakchwigeup1 w auto1) ∧ Sym.Content w e auto1)))) }
 
 def A4.N2 : NormB (Entity × Entity) :=
@@ -262,8 +263,8 @@ def A4.N4 : NormB (Entity × Entity) :=
     kind := .permission
     subject := fun w (x, e) => (Gwahakgisuljeongbotongsinbujanggwan w x)
     cond := fun w (x, e) => ((Witakgyeyakchegyeol1 w e) ∧ Sym.Actor w e x)
-    act := fun w (x, e) => (∃ c : Entity, ((Gaengsin w e c) ∧ (Witakgyeyakgigan w c) ∧ (Gigan3nyeon w c)))
-    alt := fun w (x, e) => ((OT.evaluative "필요한 경우에는" "L000035.A4.P4" w e) ∧ (∃ auto3 : Entity, ((Gyeyakgiganinae3nyeon w auto3) ∧ (Gaengsin w e auto3)))) }
+    act := fun w (x, e) => (∃ c : Entity, ((Gaengsin w e c) ∧ (Witakgyeyakgigan w c) ∧ (GiganQ (.period { years := 3 }) w c)))
+    alt := fun w (x, e) => ((OT.evaluative "필요한 경우에는" "L000035.A4.P4" w e) ∧ (∃ auto3 : Entity, ((GyeyakgiganinaeQ (.period { years := 3 }) w auto3) ∧ (Gaengsin w e auto3)))) }
 
 def A5.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000035.A5"

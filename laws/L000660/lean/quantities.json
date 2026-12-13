@@ -1,0 +1,200 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "index": 4,
+  "ref_unresolved": 1,
+  "typed": 6,
+  "typed_denotes": 2,
+  "typed_generic": 4
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A34.P1",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L000660.A34",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "12월31일",
+   "owner": "A4_2.N7",
+   "src": "L000660.A4_2.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "day": 31,
+     "month": 12,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2월말",
+   "owner": "A4_2.N8",
+   "src": "L000660.A4_2.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4항기간",
+   "owner": "A13_2.N6",
+   "src": "L000660.A13_2.P5",
+   "status": "typed",
+   "stem": "□기간",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000660.A13_2.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제13조제2항단서",
+   "owner": "A13_3.N3",
+   "src": "L000660.A13_3.P2",
+   "status": "typed",
+   "stem": "□단서",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000660.A13.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "국토계획이용법제56조1항4호적용",
+   "owner": "A20.N1",
+   "ref": {
+    "art": 56,
+    "item": 4,
+    "law_unresolved": true,
+    "para": 1
+   },
+   "src": "L000660.A20.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "대외무역법제11조적용",
+   "owner": "A20.N2",
+   "src": "L000660.A20.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001467.A11"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "공장건축면적500제곱미터이상",
+   "owner": "A20.N4",
+   "src": "L000660.A20.P4",
+   "status": "typed",
+   "stem": "공장건축면적□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 500,
+      "t": "amount",
+      "unit": "㎡"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "요건1",
+   "owner": "A30.N7",
+   "src": "L000660.A30.P6",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "요건2",
+   "owner": "A30.N7",
+   "src": "L000660.A30.P6",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "요건3",
+   "owner": "A30.N7",
+   "src": "L000660.A30.P6",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "요건4",
+   "owner": "A30.N7",
+   "src": "L000660.A30.P6",
+   "status": "index"
+  }
+ ]
+}

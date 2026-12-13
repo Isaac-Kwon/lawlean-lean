@@ -24,6 +24,10 @@ opaque «전직» : World → Entity → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «증표제시/1» : World → Entity → Prop
 
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간□징역» : Quantity.Value → World → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+
 opaque «설립» : World → Entity → Prop
 
 opaque «주된사무소» : World → Entity → Prop
@@ -242,8 +246,6 @@ opaque «변경계획내용» : World → Entity → Prop
 
 opaque «사전공지» : World → Entity → Entity → Prop
 
-opaque «기간2년이상» : World → Entity → Prop
-
 opaque «물건» : World → Entity → Prop
 
 opaque «검사» : World → Entity → Prop
@@ -313,10 +315,6 @@ opaque «벌금» : World → Entity → Prop
 opaque «위반» : World → Entity → Entity → Prop
 
 opaque «국시원임직원» : World → Entity → Prop
-
-opaque «기간2년이하징역» : World → Entity → Prop
-
-opaque «벌금2천만이하» : World → Entity → Prop
 
 --| 한국보건의료인국가시험원법 · L012315.A1 · 규범 N1 (declaration)
 --| 목적 선언 조문. 수범자 없음, 기능적 대상 식으로 표기
@@ -708,7 +706,7 @@ def A18.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 시험변경 (x 는 시험과목, 시험방법 또는 합격자 결정방법의 변경), 변경계획내용 (x 는 변경하려는 시험계획의 내용)
     cond := fun w (x, p, e) => ((«시험변경» w p) ∧ («변경계획내용» w p) ∧ («변경의사» w x p))
     --| 행위: 사전공지 (사건 e 는 개체 x 가 내용을 미리 공지하는 행위), 기간2년이상 (x 는 2년 이상의 기간)
-    act := fun w (x, p, e) => (∃ e : Entity, ((«사전공지» w e x) ∧ Sym.«대상» w e p ∧ («기간2년이상» w p))) }
+    act := fun w (x, p, e) => (∃ e : Entity, ((«사전공지» w e x) ∧ Sym.«대상» w e p ∧ («기간□» (.bound .ge (.period { years := 2 })) w p))) }
 
 --| 한국보건의료인국가시험원법 · L012315.A19.P1 · 규범 N1 (declaration)
 def A19.N1 : NormB (Entity × Entity) :=
@@ -832,8 +830,9 @@ def A25 : SanctionB :=
     subject := fun w x => (∃ b : Entity, («국시원임직원» w b))
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A21.N1 w (x, i, k)))
-    capOk := fun w x m => ((«기간2년이하징역» w x) → m ≤ 0) ∧ ((«벌금2천만이하» w x) → m ≤ 0)
-    violates := [] }
+    capOk := fun w x m => ((«기간□징역» (.bound .le (.period { years := 2 })) w x) → m ≤ 0) ∧ ((«벌금□» (.bound .le (.money 20000000)) w x) → m ≤ 0)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한국보건의료인국가시험원법 · L012315.A24 · 간주 «공무원»
 def A24 : Deeming :=

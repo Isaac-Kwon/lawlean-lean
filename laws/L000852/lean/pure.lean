@@ -27,11 +27,12 @@ opaque Wiwon1 : World → Entity → Prop
 opaque Wichok1 : World → Entity → Prop
 opaque I : World → Entity → Prop
 opaque Jeonmunga : World → Entity → Prop
-opaque Je1hangsaryojegong : World → Entity → Entity → Prop
 opaque Juche : World → Entity → Entity → Prop
 opaque Jigeup : World → Entity → Entity → Entity → Prop
 opaque Pyeonchan1 : World → Entity → Prop
 opaque Hyeopjo : World → Entity → Prop
+
+opaque QSaryojegong : Quantity.Value → World → Entity → Entity → Prop
 
 opaque Hanguksayeongu : World → Entity → Prop
 
@@ -572,7 +573,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L000852.A14.P2"
     kind := .obligation
     subject := fun w (y, i, e) => (Wiwonhoe w y)
-    cond := fun w (y, i, e) => (∃ x : Entity, ((Saryojegong w x i) ∧ (Yogu w x i) ∧ (Je1hangsaryojegong w x i)))
+    cond := fun w (y, i, e) => (∃ x : Entity, ((Saryojegong w x i) ∧ (Yogu w x i) ∧ (QSaryojegong (.ref "L000852.A14.P1") w x i)))
     act := fun w (y, i, e) => (∃ x : Entity, (∃ c : Entity, ((Pilyobiyong w c x) ∧ (Jigeup w y c x)))) }
 
 def A16.N1 : NormB (Entity × Entity) :=

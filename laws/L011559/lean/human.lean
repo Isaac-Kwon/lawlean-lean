@@ -7,12 +7,8 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011559
 open Lawlean Lawlean.Sym
 
-opaque «1명당» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
 opaque «결정서정본/1» : World → Entity → Prop
-opaque «경과90일» : World → Entity → Prop
 opaque «공제» : World → Entity → Entity → Prop
-opaque «기한60일이내» : World → Entity → Entity → Prop
 opaque «대통령령정함» : World → Entity → Prop
 opaque «발굴/1» : World → Entity → Prop
 opaque «법» : World → Entity → Prop
@@ -35,10 +31,14 @@ opaque «제기/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «지급/1» : World → Entity → Prop
 opaque «첨부/1» : World → Entity → Prop
-opaque «최고5천만원초과» : World → Entity → Entity → Prop
 opaque «추진/1» : World → Entity → Prop
 opaque «추천/1» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
+
+opaque «□당» : Quantity.Value → World → Entity → Prop
+opaque «경과□» : Quantity.Value → World → Entity → Prop
+opaque «신청일로부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «최고□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «도모» : World → Entity → Entity → Prop
 
@@ -428,7 +428,7 @@ def A6.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 지급 (사건 e 로 보상금 i 를 지급한다), 장해등급보상금 (c 는 부상자 i 에게 장해등급에 따라 정해지는 보상금으로, 1명당 최고 5천만원 범위 내)
     act := fun w (x, i, b) => (∃ e c : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«대상» w e c ∧ («장해등급보상금» w c i)))
     --| 면제: -
-    exempt := fun w (x, i, b) => (∃ c : Entity, (∃ b : Entity, ((«1명당» w b) ∧ («최고5천만원초과» w c b)))) }
+    exempt := fun w (x, i, b) => (∃ c : Entity, (∃ b : Entity, ((«□당» (.count 1 "명") w b) ∧ («최고□» (.bound .gt (.money 50000000)) w c b)))) }
 
 --| 동의대 사건 희생자의 명예회복 및 보상에 관한 법률 · L011559.A7 · 규범 N1 (obligation)
 --| 증빙서류 첨부 방식은 대통령령 위임; 유족 여부는 A2.I3 정의 적용
@@ -476,7 +476,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보상금지급결정 (c 는 위원회 x 의 보상금 지급 또는 불지급 결정), 결정 (x 는 결정), 보상금 (c 는 보상금이다), 지급 (사건 e 로 보상금 i 를 지급한다)
     cond := fun w (x, c, e) => ((«보상금지급결정» w c x) ∧ («결정» w c) ∧ (∃ b : Entity, (((«보상금» w b) ∧ («지급» w x b)) ∨ («불지급» w x c))))
     --| 행위: 정본 (x 는 결정서 정본), 결정서 (x 는 명예회복위원회의 결정서), 송달 (x 는 송달), 신청인 (x 는 보상 신청인), 기한내 (사건 a 로부터 사건 e 까지 90일 이내)
-    act := fun w (x, c, e) => (∃ y : Entity, (∃ d : Entity, ((«정본» w d) ∧ («결정서» w d) ∧ («송달» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ Sym.«상대방» w e y ∧ («신청인» w y) ∧ (∃ auto2 : Entity, ((«30일» w auto2) ∧ (Sym.timely "지급신청을 받은 날부터 90일 이내에" "L011559.A8" w e auto2)))))) }
+    act := fun w (x, c, e) => (∃ y : Entity, (∃ d : Entity, ((«정본» w d) ∧ («결정서» w d) ∧ («송달» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ Sym.«상대방» w e y ∧ («신청인» w y) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { days := 30 })) ∧ (Sym.timely "지급신청을 받은 날부터 90일 이내에" "L011559.A8" w e auto2)))))) }
 
 --| 동의대 사건 희생자의 명예회복 및 보상에 관한 법률 · L011559.A10 · 규범 N1 (obligation)
 --| 첨부와 제출은 같은 신청인의 두 행위로 묶음
@@ -512,7 +512,7 @@ def A11.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, a, e, k) => ((«재심의신청을받음» w a) ∧ Sym.«행위자» w a x)
     --| 행위: 재조사 (사건 e 로 x 가 사실 k 를 재조사함), 산정방법재심의 (사건 e 로 x 가 산정방법 등을 재심의함), 재심의변경 (사건 e 로 x 가 보상금 액수 등을 변경함), 신청일로부터60일이내 (사건 a(신청 수령)부터 사건 e 까지 60일 이내)
-    act := fun w (x, a, e, k) => (∃ e : Entity, (((«재조사» w e k) ∨ ((«산정방법재심의» w e k) ∧ («재심의변경» w e k))) ∧ Sym.«행위자» w e x ∧ (Sym.timely "재심의 신청을 받은 날부터 60일 이내" "L011559.A11.P2" w a e))) }
+    act := fun w (x, a, e, k) => (∃ e : Entity, (((«재조사» w e k) ∨ ((«산정방법재심의» w e k) ∧ («재심의변경» w e k))) ∧ Sym.«행위자» w e x ∧ («신청일로부터□» (.bound .le (.period { days := 60 })) w a e))) }
 
 --| 동의대 사건 희생자의 명예회복 및 보상에 관한 법률 · L011559.A12.P1 · 규범 N1 (constitutive)
 --| 국가는 법 적용 대상이 아니라 부담 주체의 형식적 선언
@@ -574,7 +574,7 @@ def A14.N1 : NormB (Entity × Entity) :=
     --| 행위: 제기 (e 는 소송 x 의 제기 사건)
     act := fun w (x, k) => (∃ e : Entity, ((«제기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k))
     --| 면제: 보상금지급신청 (c 는 보상금 지급신청 (신청 사건))
-    exempt := fun w (x, k) => (∃ s : Entity, ((«보상금지급신청/1» w s) ∧ («경과90일» w s))) }
+    exempt := fun w (x, k) => (∃ s : Entity, ((«보상금지급신청/1» w s) ∧ («경과□» (.period { days := 90 }) w s))) }
 
 --| 동의대 사건 희생자의 명예회복 및 보상에 관한 법률 · L011559.A14.P2 · 규범 N2 (obligation)
 --| '제1항에 따른 소송' 을 N1 의 소송 k 로 해소; 60일 기한은 open_texture 후보 아님(수치)
@@ -586,7 +586,7 @@ def A14.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 보상금지급소송 (x 는 이 법에 따른 보상금 지급에 관한 소송), 결정서정본 (c 는 결정서 정본 (재심 결정서 정본 포함)), 송달 (x 는 송달)
     cond := fun w (x, k, c, d) => ((«보상금지급소송» w k) ∧ («결정서정본/1» w c) ∧ («송달/2» w d c) ∧ Sym.«행위자» w d x)
     --| 행위: 제기 (e 는 소송 x 의 제기 사건)
-    act := fun w (x, k, c, d) => (∃ e : Entity, ((«제기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («기한60일이내» w d e))) }
+    act := fun w (x, k, c, d) => (∃ e : Entity, ((«제기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Quantity.span .le ({ days := 60 }) w d e))) }
 
 --| 동의대 사건 희생자의 명예회복 및 보상에 관한 법률 · L011559.A15 · 규범 N1 (permission)
 --| N1 은 공제와 산정을 함께 담는 허용 규정: 공제 가능, 적절한 보상금 산정 가능 (2 절을 하나의 슬롯에 묶음)

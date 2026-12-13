@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001360
 open Lawlean Lawlean.Sym
 
-opaque «45일이내» : World → Entity → Entity → Prop
-opaque «6월말일» : World → Entity → Prop
 opaque «개선방안강구/3» : World → Entity → Entity → Entity → Prop
 opaque «개정안제출/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «거치다» : World → Entity → Prop
@@ -137,6 +135,13 @@ opaque «행정기구인력예산소요» : World → Entity → Prop
 opaque «현지조사/1» : World → Entity → Prop
 opaque «형선고/1» : World → Entity → Prop
 
+opaque «□방식» : Quantity.Value → World → Entity → Prop
+opaque «□적용부적절» : Quantity.Value → World → Entity → Prop
+opaque «요청일□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «원칙□» : Quantity.Value → World → Entity → Prop
+opaque «제출기한□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «통보일□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «행정규제» : World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
@@ -246,8 +251,6 @@ opaque «우선고려» : World → Entity → Entity → Prop
 opaque «개선방안강구» : World → Entity → Entity → Prop
 
 opaque «점검» : World → Entity → Entity → Prop
-
-opaque «제1항방식» : World → Entity → Prop
 
 opaque «직권» : World → Entity → Prop
 
@@ -373,8 +376,6 @@ opaque «법령등규정» : World → Entity → Entity → Prop
 
 opaque «목적달성필요최소» : World → Entity → Entity → Prop
 
-opaque «원칙5년초과» : World → Entity → Prop
-
 opaque «심사요청» : World → Entity → Entity → Entity → Prop
 
 opaque «연장필요» : World → Entity → Prop
@@ -384,10 +385,6 @@ opaque «권고» : World → Entity → Entity → Entity → Prop
 opaque «개정안제출» : World → Entity → Entity → Entity → Prop
 
 opaque «법률규정규제» : World → Entity → Prop
-
-opaque «제출기한3개월전» : World → Entity → Entity → Prop
-
-opaque «제출기한6개월전» : World → Entity → Entity → Prop
 
 opaque «재검토기한도래» : World → Entity → Prop
 
@@ -458,8 +455,6 @@ opaque «계획제출요구» : World → Entity → Entity → Prop
 opaque «법제처장» : World → Entity → Prop
 
 opaque «심사요청받음» : World → Entity → Entity → Prop
-
-opaque «제1항요청» : World → Entity → Entity → Prop
 
 opaque «결정» : World → Entity → Prop
 
@@ -576,10 +571,6 @@ opaque «전략적규제정비대상» : World → Entity → Entity → Prop
 opaque «이해관계인전문가의견수렴» : World → Entity → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Entity → Prop
-
-opaque «제14조» : World → Entity → Prop
-
-opaque «제15조» : World → Entity → Prop
 
 opaque «소관기존규제» : World → Entity → Prop
 
@@ -1199,7 +1190,7 @@ def A5_2.N2 : NormB (Entity × Entity) :=
     --| 조건: 신기술서비스제품 (x 는 신기술을 활용한 새로운 서비스 또는 제품)
     cond := fun w (x, r) => ((«신기술서비스제품» w r) ∧ («관련규제» w r x))
     --| 행위: 제1항방식 (x 는 제1항의 규정 방식), 개선방안강구 (x 가 규제 y 를 제1항 방식으로 개선하는 방안을 강구한다)
-    act := fun w (x, r) => (∃ m : Entity, ((«제1항방식» w m) ∧ («개선방안강구/3» w x r m))) }
+    act := fun w (x, r) => (∃ m : Entity, ((«□방식» (.ref "L001360.A5_2.P1") w m) ∧ («개선방안강구/3» w x r m))) }
 
 --| 행정규제기본법 · L001360.A6.P1 · 규범 N1 (obligation)
 def A6.N1 : NormB (Entity × Entity × Entity) :=
@@ -1232,7 +1223,7 @@ def A6.N3 : NormB (Entity × Entity) :=
     --| 조건: 규제사무목록 (x 는 등록된 규제사무 목록)
     cond := fun w (y, e) => («규제사무목록» w y)
     --| 행위: 국회제출 (사건 e 에서 행위자 x 가 목록 y 를 국회에 제출한다), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (y, e) => (∃ e : Entity, ((«국회제출» w e y) ∧ Sym.«행위자» w e y ∧ (∃ auto5 : Entity, ((«6월말일» w auto5) ∧ («기한» w e auto5))))) }
+    act := fun w (y, e) => (∃ e : Entity, ((«국회제출» w e y) ∧ Sym.«행위자» w e y ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.dayOfYear 6 0)) ∧ («기한» w e auto5))))) }
 
 --| 행정규제기본법 · L001360.A6.P3 · 규범 N4 (obligation)
 def A6.N4 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1586,7 +1577,7 @@ def A8.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 규제 (x 는 규제), 존속기한 (존속기한 y 가 규제 x 에 설정됨), 재검토기한 (재검토기한 y 가 규제 x 에 설정됨)
     cond := fun w (x, r, t) => (((«규제» w r) ∧ («존속기한» w r t)) ∨ («재검토기한» w r t))
     --| 행위: 원칙5년초과 (기간 x 가 원칙적으로 5년을 초과함)
-    act := fun w (x, r, t) => («원칙5년초과» w t) }
+    act := fun w (x, r, t) => («원칙□» (.bound .gt (.period { years := 5 })) w t) }
 
 --| 행정규제기본법 · L001360.A8.P3 · 규범 N4 (obligation)
 --| 제10조 참조; 제6개월 전 기한은 제출기한6개월전 술어로 처리
@@ -1596,7 +1587,7 @@ def A8.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙행정기관장 (x 는 중앙행정기관의 장)
     subject := fun w (x, r, a) => («중앙행정기관장» w x)
     --| 조건: 규제 (x 는 규제), 연장필요 (x 는 존속기한 또는 재검토기한을 연장할 필요가 있는 상황), 제출기한6개월전 (사건 e 가 기한 y(6개월 전) 까지 이루어짐)
-    cond := fun w (x, r, a) => ((«규제» w r) ∧ («연장필요» w r) ∧ («제출기한6개월전» w a r))
+    cond := fun w (x, r, a) => ((«규제» w r) ∧ («연장필요» w r) ∧ («제출기한□전» (.period { months := 6 }) w a r))
     --| 행위: 심사요청 (사건 e 로 기관 y 가 위원회 z 에 심사를 요청함), 위원회 (x 는 행정규제기본법상 위원회)
     act := fun w (x, r, a) => (∃ e : Entity, ((∃ auto18 : Entity, ((«위원회» w auto18) ∧ («심사요청» w e x auto18))) ∧ Sym.«대상» w e r)) }
 
@@ -1620,7 +1611,7 @@ def A8.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙행정기관장 (x 는 중앙행정기관의 장)
     subject := fun w (x, r, d) => («중앙행정기관장» w x)
     --| 조건: 규제 (x 는 규제), 법률규정규제 (x 는 법률에 규정된 규제), 연장필요 (x 는 존속기한 또는 재검토기한을 연장할 필요가 있는 상황), 제출기한3개월전 (사건 e 가 기한 y(3개월 전) 까지 이루어짐)
-    cond := fun w (x, r, d) => (∃ a : Entity, ((«규제» w r) ∧ («법률규정규제» w r) ∧ («연장필요» w r) ∧ («제출기한3개월전» w a r)))
+    cond := fun w (x, r, d) => (∃ a : Entity, ((«규제» w r) ∧ («법률규정규제» w r) ∧ («연장필요» w r) ∧ («제출기한□전» (.period { months := 3 }) w a r)))
     --| 행위: 개정안제출 (사건 e 로 기관 x 가 국회 y 에 연장 개정안 z 를 제출함), 국회 (x 는 국회)
     act := fun w (x, r, d) => (∃ e : Entity, ((∃ auto19 : Entity, ((«국회» w auto19) ∧ («개정안제출/4» w e x auto19 d))) ∧ Sym.«대상» w e d)) }
 
@@ -1682,7 +1673,7 @@ def A8_3.N2 : NormB (Entity × Entity) :=
     --| 주체: 중앙행정기관의장 (x 는 중앙행정기관의 장)
     subject := fun w (x, e1) => («중앙행정기관의장» w x)
     --| 조건: 제1항적용부적절 (x 에 대하여 제1항을 적용하는 것이 적절하지 아니하다고 판단된 상태)
-    cond := fun w (x, e1) => (OT.evaluative "제1항을 적용하는 것이 적절하지 아니하다고 판단될 경우" "L001360.A8_3.P2" w x)
+    cond := fun w (x, e1) => («□적용부적절» (.ref "L001360.A8_3.P1") w x)
     --| 행위: 근거제시 (사건 e 는 x 가 판단의 근거 c 를 제시하는 것이다)
     act := fun w (x, e1) => (∃ c : Entity, (∃ e : Entity, ((«근거제시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c))) }
 
@@ -1802,7 +1793,7 @@ def A12.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 규제 (x 는 규제), 중요규제결정 (e 는 위원회 x 가 규제 i 를 중요규제인지 결정하는 사건), 심사요청 (사건 e 로 기관 y 가 위원회 z 에 심사를 요청함)
     cond := fun w (x, i, a, e) => ((«규제» w i) ∧ («중요규제결정/1» w i) ∧ («심사요청/2» w a i))
     --| 행위: 심사완료 (사건 e 로 규제 i 의 심사가 끝남), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i, a, e) => (∃ e : Entity, ((«심사완료» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간/2» w a e) ∧ («45일이내» w a e)))
+    act := fun w (x, i, a, e) => (∃ e : Entity, ((«심사완료» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간/2» w a e) ∧ (Quantity.span .le ({ days := 45 }) w a e)))
     --| 면제: 연장가능 (위원회 x 가 규제 i 의 심사기간을 연장할 수 있는 상태), 연장불가피 (심사기간 연장이 불가피한 경우 (불확정 개념))
     exempt := fun w (x, i, a, e) => ((«연장가능» w x i) ∧ (OT.evaluative "심사기간의 연장이 불가피한 경우" "L001360.A12.P1" w a)) }
 
@@ -1898,7 +1889,7 @@ def A13.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 심사결과통보 (사건 e 로 위원회가 심사 결과를 관계 중앙행정기관의 장에게 통보함)
     cond := fun w (z, e, a) => («심사결과통보» w a z)
     --| 행위: 영향분석서제출 (사건 e 로 관계 중앙행정기관의 장이 위원회에 규제영향분석서를 제출함), 통보일60일내 (사건 a(통보받음) 에서 e(제출) 까지 60일 이내)
-    act := fun w (z, e, a) => ((«영향분석서제출» w e z) ∧ (Sym.timely "심사 결과를 통보받은 날부터 60일 이내" "L001360.A13.P2" w a e)) }
+    act := fun w (z, e, a) => ((«영향분석서제출» w e z) ∧ («통보일□» (.bound .le (.period { days := 60 })) w a e)) }
 
 --| 행정규제기본법 · L001360.A13.P3 · 규범 N6 (permission)
 --| 요청일10일내 의 a 는 심사요청 사건, 최소 변수 선언 필요
@@ -1910,7 +1901,7 @@ def A13.N6 : NormB (Entity × Entity) :=
     --| 조건: 긴급성부인 (x 는 위원회가 심사 요청된 규제의 긴급성을 인정하지 아니한다고 결정한 상태)
     cond := fun w (y, e) => («긴급성부인» w y)
     --| 행위: 절차이행요구 (사건 e 로 위원회가 관계 중앙행정기관의 장에게 일반 절차를 거치도록 요구함), 요청일10일내 (사건 a(요청) 에서 e(요구) 까지 10일 이내)
-    act := fun w (y, e) => (∃ a : Entity, ((«절차이행요구» w e y) ∧ (Sym.timely "심사를 요청받은 날부터 10일 이내" "L001360.A13.P3" w a e))) }
+    act := fun w (y, e) => (∃ a : Entity, ((«절차이행요구» w e y) ∧ («요청일□» (.bound .le (.period { days := 10 })) w a e))) }
 
 --| 행정규제기본법 · L001360.A14.P1 · 규범 N1 (permission)
 --| 제12조·제13조 심사 결과에 따른 권고

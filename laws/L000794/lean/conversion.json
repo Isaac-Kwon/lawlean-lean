@@ -1,20 +1,16 @@
 {
  "entries": [
   {
-   "ident": "T2gaewolinae",
-   "term": "<<2개월이내>>"
+   "ident": "QGwanryeon",
+   "term": "<<□관련>>"
   },
   {
-   "ident": "T30il",
-   "term": "<<30일>>"
+   "ident": "QMibangsong",
+   "term": "<<□미방송>>"
   },
   {
-   "ident": "T3gaewolinae",
-   "term": "<<3개월이내>>"
-  },
-  {
-   "ident": "T5nyeonisangmibangsong",
-   "term": "<<5년이상미방송>>"
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gasangeum",
@@ -441,10 +437,6 @@
    "term": "<<국가>>"
   },
   {
-   "ident": "Gukgagongmuwonbeopje33johaedang",
-   "term": "<<국가공무원법제33조해당>>"
-  },
-  {
    "ident": "Gukgajibangjachidanche",
    "term": "<<국가지방자치단체>>"
   },
@@ -641,8 +633,8 @@
    "term": "<<기한내/3>>"
   },
   {
-   "ident": "Gihaninae30il",
-   "term": "<<기한이내30일>>"
+   "ident": "GihaninaeQ",
+   "term": "<<기한이내□>>"
   },
   {
    "ident": "Napbugigan",
@@ -1309,8 +1301,16 @@
    "term": "<<방송프로그램편성>>"
   },
   {
+   "ident": "BangsonghuQ",
+   "term": "<<방송후□>>"
+  },
+  {
    "ident": "Beolgeum",
    "term": "<<벌금>>"
+  },
+  {
+   "ident": "BeolgeumisanghyeonghwakjeonghuQMigyeonggwa",
+   "term": "<<벌금이상형확정후□미경과>>"
   },
   {
    "ident": "Beolgeumhyeong",
@@ -2545,16 +2545,16 @@
    "term": "<<위반>>"
   },
   {
+   "ident": "WibanQ",
+   "term": "<<위반□>>"
+  },
+  {
    "ident": "Wibangwajinggeumbugwa",
    "term": "<<위반과징금부과>>"
   },
   {
    "ident": "Wibansijeongjochimyeongryeong",
    "term": "<<위반시정조치명령>>"
-  },
-  {
-   "ident": "Wibanje3hang",
-   "term": "<<위반제3항>>"
   },
   {
    "ident": "Wibanhaengwi",
@@ -2569,8 +2569,8 @@
    "term": "<<위원>>"
   },
   {
-   "ident": "Wiwon100myeongisang",
-   "term": "<<위원100명이상>>"
+   "ident": "WiwonQ",
+   "term": "<<위원□>>"
   },
   {
    "ident": "Wiwonjang",
@@ -3189,18 +3189,6 @@
    "term": "<<정하다>>"
   },
   {
-   "ident": "Je66jogwanryeon",
-   "term": "<<제66조관련>>"
-  },
-  {
-   "ident": "Je71jo",
-   "term": "<<제71조>>"
-  },
-  {
-   "ident": "Je74jo",
-   "term": "<<제74조>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -3517,6 +3505,10 @@
    "term": "<<중계음악유선사업>>"
   },
   {
+   "ident": "JunggyeeumakheogachwisohuQMigyeonggwa",
+   "term": "<<중계음악허가취소후□미경과>>"
+  },
+  {
    "ident": "Junggyechaeneolhanjeong",
    "term": "<<중계채널한정>>"
   },
@@ -3751,6 +3743,10 @@
   {
    "ident": "Cheorigiganyeonjangtongji",
    "term": "<<처리기간연장통지>>"
+  },
+  {
+   "ident": "CheorigihanQ",
+   "term": "<<처리기한□>>"
   },
   {
    "ident": "Cheobeoldaesangja",

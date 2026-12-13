@@ -7,9 +7,7 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012159
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
 opaque «3급이상공무원» : World → Entity → Prop
-opaque «3일전까지» : World → Entity → Prop
 opaque «4급또는5급공무원» : World → Entity → Prop
 opaque «6급이하공무원» : World → Entity → Prop
 opaque «감사기간연장/1» : World → Entity → Prop
@@ -88,10 +86,7 @@ opaque «자문기구에필요사항» : World → Entity → Prop
 opaque «자문에필요사항» : World → Entity → Prop
 opaque «작성기획단설치/3» : World → Entity → Entity → Entity → Prop
 opaque «재요청/1» : World → Entity → Prop
-opaque «재적위원3분의2찬성/1» : World → Entity → Prop
 opaque «재직중» : World → Entity → Prop
-opaque «제1항에따라검증» : World → Entity → Prop
-opaque «제2항에따른검증실시통보서» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «제시요구/1» : World → Entity → Prop
 opaque «제시요구/3» : World → Entity → Entity → Entity → Prop
@@ -123,6 +118,14 @@ opaque «협조/1» : World → Entity → Prop
 opaque «활동내역» : World → Entity → Prop
 opaque «회피/1» : World → Entity → Prop
 opaque «희생자/1» : World → Entity → Prop
+
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□에따라검증» : Quantity.Value → World → Entity → Prop
+opaque «□에따른검증실시통보서» : Quantity.Value → World → Entity → Prop
+opaque «□의경우» : Quantity.Value → World → Entity → Prop
+opaque «□전까지» : Quantity.Value → World → Entity → Prop
+opaque «재적위원□찬성» : Quantity.Value → World → Entity → Prop
+opaque «형사소송기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «피해지원» : World → Entity → Prop
 
@@ -269,8 +272,6 @@ opaque «의사에반하여면직» : World → Entity → Entity → Prop
 opaque «신체정신장애» : World → Entity → Entity → Prop
 
 opaque «형선고확정» : World → Entity → Entity → Prop
-
-opaque «재적위원3분의2찬성» : World → Entity → Entity → Prop
 
 opaque «퇴직결정» : World → Entity → Entity → Prop
 
@@ -464,8 +465,6 @@ opaque «직권» : World → Entity → Prop
 
 opaque «진상규명조사» : World → Entity → Entity → Prop
 
-opaque «제5조업무» : World → Entity → Prop
-
 opaque «문서» : World → Entity → Prop
 
 opaque «주소» : World → Entity → Entity → Prop
@@ -555,10 +554,6 @@ opaque «제1심판결선고» : World → Entity → Entity → Prop
 opaque «제2심제3심판결선고» : World → Entity → Entity → Prop
 
 opaque «공소제기일» : World → Entity → Entity → Prop
-
-opaque «형사소송기간7일» : World → Entity → Prop
-
-opaque «제1항의경우» : World → Entity → Prop
 
 opaque «감사원» : World → Entity → Prop
 
@@ -1137,7 +1132,7 @@ def A6.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: -
-    act := fun w x => (∃ auto1 : Entity, ((«1년» w auto1) ∧ («임기» w x auto1))) }
+    act := fun w x => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 1 })) ∧ («임기» w x auto1))) }
 
 --| 4ㆍ16세월호참사 진상규명 및 안전사회 건설 등을 위한 특별법 · L012159.A6.P6 · 규범 N8 (obligation)
 def A6.N8 : NormB (Entity × Entity × Entity) :=
@@ -1148,7 +1143,7 @@ def A6.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 결원 (사건 a 는 임기 중 위원 결원), 위원 (x 는 위원회의 위원)
     cond := fun w (x, y, a) => ((«결원» w a) ∧ («위원» w a))
     --| 행위: 선출 (사건 e 는 주체 x 가 개체 y 를 위원으로 선출하는 행위), 지명 (x 가 y 를 소위원회 위원장으로 지명한다), 후임자 (y 는 결원된 위원 x 의 후임자), 30일이내 (결원된 날부터 30일 이내에)
-    act := fun w (x, y, a) => (∃ e : Entity, (((«선출/1» w e) ∨ («지명/1» w e)) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («후임자» w a y) ∧ (Sym.timely "결원된 날부터 30일 이내에" "L012159.A6.P6" w a e))) }
+    act := fun w (x, y, a) => (∃ e : Entity, (((«선출/1» w e) ∨ («지명/1» w e)) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («후임자» w a y) ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 4ㆍ16세월호참사 진상규명 및 안전사회 건설 등을 위한 특별법 · L012159.A6.P6 · 규범 N9 (obligation)
 def A6.N9 : NormB (Entity × Entity × Entity) :=
@@ -1255,7 +1250,7 @@ def A9.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원 (x 는 위원회의 위원)
     subject := fun w (x, k, e) => («위원» w x)
     --| 조건: 신체정신장애 (위원 x 에게 신체 또는 정신상의 장애가 있다, 장애로 직무수행이 현저히 곤란하게 된 경우 k), 현저히곤란 (직무수행이 현저히 곤란하게 된 경우), 재적위원3분의2찬성 (사건 e 의 의결이 재적위원 3분의 2 이상의 찬성으로 이루어졌다)
-    cond := fun w (x, k, e) => ((«신체정신장애» w x k) ∧ (OT.evaluative "직무수행이 현저히 곤란하게 된 경우" "L012159.A9.P2.I1" w k) ∧ («재적위원3분의2찬성/1» w e))
+    cond := fun w (x, k, e) => ((«신체정신장애» w x k) ∧ (OT.evaluative "직무수행이 현저히 곤란하게 된 경우" "L012159.A9.P2.I1" w k) ∧ («재적위원□찬성» (.ratio (mkRat 2 3)) w e))
     --| 행위: 퇴직결정 (사건 e 에서 위원 x 를 퇴직하게 하는 의결이 있다)
     act := fun w (x, k, e) => («퇴직결정» w e x) }
 
@@ -1606,7 +1601,7 @@ def A22.N1 : NormB (Entity × Entity) :=
     --| 주체: 위원회 (x 는 4ㆍ16세월호참사 특별조사위원회)
     subject := fun w (x, k) => («위원회» w x)
     --| 조건: 제5조업무 (x 는 위원회의 제5조 업무 중 하나), 피해자 (x 는 범죄·불법행위 y 의 피해자), 신청 (x 는 법원에 대한 신청), 직권 (x 는 법원의 직권 (당사자의 신청 없이))
-    cond := fun w (x, k) => (((«제5조업무» w k) ∧ (∃ y : Entity, ((«피해자» w y k) ∧ («신청/2» w y k)))) ∨ («직권» w x))
+    cond := fun w (x, k) => (((«□업무» (.ref "L012159.A5") w k) ∧ (∃ y : Entity, ((«피해자» w y k) ∧ («신청/2» w y k)))) ∨ («직권» w x))
     --| 행위: 진상규명조사 (c 는 사건 k 로서의 진상규명조사(제5조 업무 관련))
     act := fun w (x, k) => (∃ e : Entity, ((«진상규명조사» w e k) ∧ Sym.«행위자» w e x)) }
 
@@ -1768,7 +1763,7 @@ def A29.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 위원회고발 (x 는 위원회가 고발한 사건), 고발일 (사건 k 의 고발한 날 a)
     cond := fun w (x, k, a) => ((«위원회고발» w k) ∧ («고발일» w k a))
     --| 행위: 수사종결 (사건 e: 검사가 사건 k 의 수사를 종결함), 3개월이내 (감사요구를 받은 날부터 3개월 이내에)
-    act := fun w (x, k, a) => (∃ e : Entity, ((«수사종결» w e k) ∧ (Sym.evaluative2 "감사요구를 받은 날부터 3개월 이내에" "L012159.A30.P1" w a e))) }
+    act := fun w (x, k, a) => (∃ e : Entity, ((«수사종결» w e k) ∧ (Quantity.span .le ({ months := 3 }) w a e))) }
 
 --| 4ㆍ16세월호참사 진상규명 및 안전사회 건설 등을 위한 특별법 · L012159.A29.P1 · 규범 N3 (obligation)
 --| 제1심은 공소제기일부터 6개월, 제2·3심은 전심 판결선고일부터 각 3개월
@@ -1780,7 +1775,7 @@ def A29.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 위원회고발 (x 는 위원회가 고발한 사건)
     cond := fun w (x, k, a, e0) => («위원회고발» w k)
     --| 행위: 공소제기일 (사건 k 의 공소제기 시점 a), 제1심판결선고 (사건 e: 사건 k 의 제1심 판결 선고), 6개월이내 (6개월 이내), 제2심제3심판결선고 (사건 e: 사건 k 의 제2심 또는 제3심 판결 선고), 3개월이내 (감사요구를 받은 날부터 3개월 이내에)
-    act := fun w (x, k, a, e0) => ((∃ a : Entity, ((«공소제기일» w k a) ∧ (∃ e : Entity, ((«제1심판결선고» w e k) ∧ (Sym.evaluative2 "6개월 이내" "L012159.A29" w a e))))) ∧ (∀ e0 : Entity, ((«제2심제3심판결선고» w e0 k) → (∃ e : Entity, (Sym.evaluative2 "감사요구를 받은 날부터 3개월 이내에" "L012159.A30.P1" w e0 e))))) }
+    act := fun w (x, k, a, e0) => ((∃ a : Entity, ((«공소제기일» w k a) ∧ (∃ e : Entity, ((«제1심판결선고» w e k) ∧ (Quantity.span .le ({ months := 6 }) w a e))))) ∧ (∀ e0 : Entity, ((«제2심제3심판결선고» w e0 k) → (∃ e : Entity, (Quantity.span .le ({ months := 3 }) w e0 e))))) }
 
 --| 4ㆍ16세월호참사 진상규명 및 안전사회 건설 등을 위한 특별법 · L012159.A29.P2 · 규범 N4 (constitutive)
 --| 형사소송법 제361조 등 기간을 각각 7일로 함
@@ -1790,9 +1785,9 @@ def A29.N4 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 제1항의경우 (x 는 제1항에 해당하는 경우)
-    cond := fun w x => (∃ b : Entity, («제1항의경우» w b))
+    cond := fun w x => (∃ b : Entity, («□의경우» (.ref "L012159.A29.P1") w b))
     --| 행위: 형사소송기간7일 (x 는 제1항 경우 7일로 하는 형사소송법 해당 기간), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w x => (∀ x : Entity, ((«형사소송기간7일» w x) → («기간» w x))) }
+    act := fun w x => (∀ x : Entity, ((«형사소송기간□» (.period { days := 7 }) w x) → («기간» w x))) }
 
 --| 4ㆍ16세월호참사 진상규명 및 안전사회 건설 등을 위한 특별법 · L012159.A30.P1 · 규범 N1 (power)
 --| 위원회 의결을 요건으로 함
@@ -1815,7 +1810,7 @@ def A30.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 감사요구 (사건 e 에서 위원회 w 가 감사원 g 에 공무원 x 의 감사를 요구함), 감사요구수령 (감사원 g 가 감사요구 e 를 받은 사건 a)
     cond := fun w (e, g, c, a) => (∃ w' x : Entity, ((«감사요구/4» w e w' g x) ∧ («감사요구수령» w a e)))
     --| 행위: 감사결과 (감사원 g 가 감사요구 e 에 따른 감사결과 c), 3개월이내 (감사요구를 받은 날부터 3개월 이내에)
-    act := fun w (e, g, c, a) => (∃ w' : Entity, (∃ f c : Entity, ((«감사결과» w f e) ∧ Sym.«내용» w f c ∧ Sym.«상대방» w f w' ∧ (Sym.evaluative2 "감사요구를 받은 날부터 3개월 이내에" "L012159.A30.P1" w a f)))) }
+    act := fun w (e, g, c, a) => (∃ w' : Entity, (∃ f c : Entity, ((«감사결과» w f e) ∧ Sym.«내용» w f c ∧ Sym.«상대방» w f w' ∧ (Quantity.span .le ({ months := 3 }) w a f)))) }
 
 --| 4ㆍ16세월호참사 진상규명 및 안전사회 건설 등을 위한 특별법 · L012159.A30.P2 · 규범 N3 (power)
 --| 연장요청과 함께 가능
@@ -1919,7 +1914,7 @@ def A36.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 위원장 (y 는 x 의 위원장)
     subject := fun w (x, k, y, e) => («위원장/1» w x)
     --| 조건: -
-    cond := fun w (x, k, y, e) => (∃ f : Entity, ((«제1항에따라검증» w f) ∧ («검증을하는경우» w f x)))
+    cond := fun w (x, k, y, e) => (∃ f : Entity, ((«□에따라검증» (.ref "L012159.A36.P1") w f) ∧ («검증을하는경우» w f x)))
     --| 행위: 통보서발부 (사건 e 가 검증실시통보서의 발부), 관리자 (x 는 개체 y 의 관리자 (국가기관등의 경우 그 기관의 장)), 검증실시통보서 (x 는 검증실시통보서 (검증일 3일 전까지 송달되어야 하는 문서))
     act := fun w (x, k, y, e) => (∃ e : Entity, ((«통보서발부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («관리자» w y k) ∧ («검증실시통보서» w k))) }
 
@@ -1933,7 +1928,7 @@ def A36.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통보서발부 (사건 e 가 검증실시통보서의 발부)
     cond := fun w (x, k, e) => («통보서발부/1» w x)
     --| 행위: 송달 (x 는 송달), 검증일 (사건 e 가 검증 k 의 검증일에 해당함)
-    act := fun w (x, k, e) => (∃ e : Entity, ((«송달» w e) ∧ Sym.«대상» w e x ∧ («검증일» w e k) ∧ («3일전까지» w e))) }
+    act := fun w (x, k, e) => (∃ e : Entity, ((«송달» w e) ∧ Sym.«대상» w e x ∧ («검증일» w e k) ∧ («□전까지» (.period { days := 3 }) w e))) }
 
 --| 4ㆍ16세월호참사 진상규명 및 안전사회 건설 등을 위한 특별법 · L012159.A36.P3 · 규범 N4 (obligation)
 def A36.N4 : NormB (Entity × Entity × Entity) :=
@@ -1942,7 +1937,7 @@ def A36.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 검증실시통보서 (x 는 검증실시통보서 (검증일 3일 전까지 송달되어야 하는 문서))
     subject := fun w (x, k, c) => («검증실시통보서» w x)
     --| 조건: 검증실시통보서 (x 는 검증실시통보서 (검증일 3일 전까지 송달되어야 하는 문서))
-    cond := fun w (x, k, c) => (∃ f : Entity, ((«제2항에따른검증실시통보서» w f) ∧ («검증실시통보서» w x)))
+    cond := fun w (x, k, c) => (∃ f : Entity, ((«□에따른검증실시통보서» (.ref "L012159.A36.P2") w f) ∧ («검증실시통보서» w x)))
     --| 행위: 기재사항 (c 는 조사신청 x 에 기재되어야 하는 사항)
     act := fun w (x, k, c) => (∃ e : Entity, ((«기재» w e) ∧ Sym.«대상» w e x ∧ («기재사항» w c x) ∧ («검증을실시할위원» w c) ∧ («검증목적» w c) ∧ («검증대상» w c) ∧ («검증방법» w c) ∧ («일시장소» w c) ∧ («필요사항» w c))) }
 
@@ -2153,7 +2148,7 @@ def A47.N1 : NormB (Entity × Entity) :=
     --| 조건: 조사종료 (사건 e 로 위원회 x 가 이 법에 따른 조사 y 를 종료한다)
     cond := fun w (x, e) => («조사종료» w e x)
     --| 행위: 종합보고서작성 (사건 e 로 위원회가 종합보고서 x 를 작성한다), 3개월이내 (감사요구를 받은 날부터 3개월 이내에), 종합보고서보고 (사건 e 로 위원회가 종합보고서 c 를 국회·대통령에게 보고한다)
-    act := fun w (x, e) => (∃ e2 g : Entity, ((«종합보고서작성» w e2 g) ∧ Sym.«행위자» w e2 x ∧ (Sym.evaluative2 "감사요구를 받은 날부터 3개월 이내에" "L012159.A30.P1" w e e2) ∧ (∃ e3 : Entity, ((«종합보고서보고» w e3 g) ∧ Sym.«행위자» w e3 x)))) }
+    act := fun w (x, e) => (∃ e2 g : Entity, ((«종합보고서작성» w e2 g) ∧ Sym.«행위자» w e2 x ∧ (Quantity.span .le ({ months := 3 }) w e e2) ∧ (∃ e3 : Entity, ((«종합보고서보고» w e3 g) ∧ Sym.«행위자» w e3 x)))) }
 
 --| 4ㆍ16세월호참사 진상규명 및 안전사회 건설 등을 위한 특별법 · L012159.A47.P2 · 규범 N2 (permission)
 def A47.N2 : NormB (Entity) :=

@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001106
 open Lawlean Lawlean.Sym
 
-opaque «12월31일» : World → Entity → Prop
-opaque «1월1일» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «결의/1» : World → Entity → Prop
 opaque «공시대상사항/1» : World → Entity → Prop
@@ -1210,7 +1208,7 @@ def A18.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 회계연도 (x 는 공제회의 회계연도 기간이다), 회계연도시작 (날짜 d 는 회계연도 x 의 시작일(1월 1일)이다), 회계연도끝 (날짜 d 는 회계연도 x 의 끝일(12월 31일)이다)
-    act := fun w x => (∃ f : Entity, ((«회계연도» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto4 : Entity, ((«1월1일» w auto4) ∧ («회계연도시작» w f auto4))) ∧ (∃ auto5 : Entity, ((«12월31일» w auto5) ∧ («회계연도끝» w f auto5))))) }
+    act := fun w x => (∃ f : Entity, ((«회계연도» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.dayOfYear 1 1)) ∧ («회계연도시작» w f auto4))) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.dayOfYear 12 31)) ∧ («회계연도끝» w f auto5))))) }
 
 --| 대한지방행정공제회법 · L001106.A19.P1 · 규범 N1 (obligation)
 --| 승인 절차를 같은 사건에 묶음; 시한은 개월이내 ot 로

@@ -27,7 +27,6 @@ opaque «사실알림/1» : World → Entity → Prop
 opaque «선행» : World → Entity → Entity → Prop
 opaque «설치운영/1» : World → Entity → Prop
 opaque «신고/1» : World → Entity → Prop
-opaque «신고기한24시간/1» : World → Entity → Prop
 opaque «신고받음» : World → Entity → Entity → Prop
 opaque «역학조사/1» : World → Entity → Prop
 opaque «요구» : World → Entity → Prop
@@ -42,6 +41,11 @@ opaque «학술연구검사발견자» : World → Entity → Prop
 opaque «행정주체» : World → Entity → Prop
 opaque «협조요구/1» : World → Entity → Prop
 opaque «확보목적» : World → Entity → Entity → Prop
+
+opaque «□강제경우» : Quantity.Value → World → Entity → Prop
+opaque «신고기한□» : Quantity.Value → World → Entity → Prop
+opaque «입국전□» : Quantity.Value → World → Entity → Prop
+opaque «입국후□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -143,11 +147,7 @@ def «장기체류자».delegated : Delegated Unit :=
 
 opaque «음성확인서» : World → Entity → Entity → Prop
 
-opaque «입국전1개월이내» : World → Entity → Prop
-
 opaque «음성확인서제시불능» : World → Entity → Prop
-
-opaque «입국후72시간이내» : World → Entity → Prop
 
 opaque «보여줌» : World → Entity → Entity → Entity → Prop
 
@@ -295,8 +295,6 @@ opaque «집행권한증표» : World → Entity → Prop
 
 opaque «집행자» : World → Entity → Entity → Prop
 
-opaque «제1항강제경우» : World → Entity → Prop
-
 opaque «쉼터» : World → Entity → Prop
 
 opaque «설치운영» : World → Entity → Entity → Prop
@@ -423,8 +421,6 @@ def «위탁방법운영».delegated : Delegated Unit :=
 
 opaque «징역형» : World → Entity → Prop
 
-opaque «위반제9조3항» : World → Entity → Entity → Prop
-
 opaque «징역» : World → Entity → Prop
 
 opaque «비밀누설» : World → Entity → Entity → Prop
@@ -499,7 +495,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 감염인 (x 는 인체면역결핍바이러스에 감염된 사람), 진단 (x 가 감염인 y 를 진단함), 검안 (x 가 감염인의 사체 y 를 검안함)
     cond := fun w (x, i, e) => ((«감염인» w i) ∧ ((«진단» w x i) ∨ («검안» w x i)))
     --| 행위: 진단검안신고 (사건 e 에서 x 가 진단·검안 사실 c 를 y 에게 신고함), 신고기한24시간 (24시간 이내)
-    act := fun w (x, i, e) => (∃ e c y : Entity, ((«진단검안신고» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («신고기한24시간/1» w e))) }
+    act := fun w (x, i, e) => (∃ e c y : Entity, ((«진단검안신고» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («신고기한□» (.period { hours := 24 }) w e))) }
 
 --| 후천성면역결핍증 예방법 · L000221.A5.P1 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity × Entity) :=
@@ -535,7 +531,7 @@ def A5.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 감염인 (x 는 인체면역결핍바이러스에 감염된 사람), 검사발견 (x 가 학술연구 또는 제9조 검사로 감염인 y 를 발견함)
     cond := fun w (x, i, e) => ((«감염인» w i) ∧ («검사발견» w x i))
     --| 행위: 질병관리청장 (x 는 질병관리청장), 신고 (사건 e 에서 x 가 y 에게 신고함), 신고기한24시간 (24시간 이내)
-    act := fun w (x, i, e) => (∃ e c y : Entity, ((«질병관리청장» w y) ∧ («신고» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («신고기한24시간/1» w e))) }
+    act := fun w (x, i, e) => (∃ e c y : Entity, ((«질병관리청장» w y) ∧ («신고» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («신고기한□» (.period { hours := 24 }) w e))) }
 
 --| 후천성면역결핍증 예방법 · L000221.A5.P3 · 규범 N5 (obligation)
 def A5.N5 : NormB (Entity × Entity × Entity) :=
@@ -546,7 +542,7 @@ def A5.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 감염인 (x 는 인체면역결핍바이러스에 감염된 사람), 사망처리 (x 가 감염인 사체를 처리함)
     cond := fun w (x, i, e) => ((«감염인» w i) ∧ («사망처리» w x i))
     --| 행위: 보건소장 (x 는 관할 보건소장), 신고 (사건 e 에서 x 가 y 에게 신고함), 신고기한24시간 (24시간 이내)
-    act := fun w (x, i, e) => (∃ e c y : Entity, ((«보건소장» w y) ∧ («신고» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («신고기한24시간/1» w e))) }
+    act := fun w (x, i, e) => (∃ e c y : Entity, ((«보건소장» w y) ∧ («신고» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («신고기한□» (.period { hours := 24 }) w e))) }
 
 --| 후천성면역결핍증 예방법 · L000221.A5.P4 · 규범 N6 (obligation)
 def A5.N6 : NormB (Entity × Entity × Entity) :=
@@ -615,7 +611,7 @@ def A8.N3 : NormB (Entity × Entity) :=
     --| 주체: 해외입국외국인 (x 는 해외에서 입국하는 외국인), 장기체류자 (x 는 대통령령으로 정하는 장기체류자)
     subject := fun w (x, d) => ((«해외입국외국인» w x) ∧ («장기체류자» w x))
     --| 조건: 음성확인서 (문서 d 는 사람 x 가 입국 전 1개월 이내 발급받은 후천성면역결핍증 음성확인서), 입국전1개월이내 (문서 d 의 발급이 입국 전 1개월 이내)
-    cond := fun w (x, d) => ((«음성확인서» w d x) ∧ («입국전1개월이내» w d))
+    cond := fun w (x, d) => ((«음성확인서» w d x) ∧ («입국전□» (.bound .le (.period { months := 1 })) w d))
     --| 행위: 보여줌 (사건 e 에서 x 가 y 에게 d 를 보여줌), 질병관리청장 (x 는 질병관리청장)
     act := fun w (x, d) => (∃ e : Entity, ((«보여줌» w e x d) ∧ Sym.«행위자» w e x ∧ (∃ y : Entity, ((«질병관리청장» w y) ∧ Sym.«상대방» w e y)))) }
 
@@ -628,7 +624,7 @@ def A8.N4 : NormB (Entity × Entity) :=
     --| 조건: 음성확인서제시불능 (x 가 음성확인서를 보여주지 못함)
     cond := fun w (x, e) => («음성확인서제시불능» w x)
     --| 행위: 검진 (사건 e 로 개인 y 에 대해 후천성면역결핍증 검진을 함), 입국후72시간이내 (검진이 입국 후 72시간 이내에 이루어짐)
-    act := fun w (x, e) => (∃ e : Entity, ((«검진/1» w e) ∧ Sym.«대상» w e x ∧ («입국후72시간이내» w e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«검진/1» w e) ∧ Sym.«대상» w e x ∧ («입국후□» (.bound .le (.period { hours := 72 })) w e))) }
 
 --| 후천성면역결핍증 예방법 · L000221.A8.P4 · 규범 N5 (obligation)
 def A8.N5 : NormB (Entity × Entity × Entity) :=
@@ -826,7 +822,7 @@ def A15.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 집행자 (y 는 강제 집행 e 를 집행하는 사람이다)
     subject := fun w (x, i, e, c) => («집행자» w x e)
     --| 조건: 제1항강제경우 (사건 e 는 제1항에 따른 강제 집행이다), 강제집행 (사건 e 는 주체 x 가 감염인 i 에 대하여 조치를 강제로 집행하는 행위이다), 집행권한증표 (c 는 집행하는 사람의 권한을 나타내는 증표이다)
-    cond := fun w (x, i, e, c) => ((«제1항강제경우» w e) ∧ («강제집행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («집행권한증표» w c))
+    cond := fun w (x, i, e, c) => ((«□강제경우» (.ref "L000221.A15.P1") w e) ∧ («강제집행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («집행권한증표» w c))
     --| 행위: 관계인 (x 는 관계인), 보여줌 (사건 e 에서 x 가 y 에게 d 를 보여줌)
     act := fun w (x, i, e, c) => (∀ y : Entity, ((«관계인» w y) → (∃ f : Entity, ((«보여줌/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f c)))) }
 
@@ -1026,7 +1022,8 @@ def A25.I1 : SanctionB :=
     --| 부과 요건: 유통판매사용 (e 는 x 를 유통·판매하거나 사용하는 행위), 매개체 (감염 위험이 있는 매개체)
     trigger := fun w x => (∃ i e : Entity, ((«유통판매사용» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («매개체» w i)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 후천성면역결핍증 예방법 · L000221.A25.I2 · 형벌 (필수, 법원)
 def A25.I2 : SanctionB :=
@@ -1036,7 +1033,8 @@ def A25.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (∃ i : Entity, (Sym.NormB.violatedBy A19.N1 w (x, i, y))))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 후천성면역결핍증 예방법 · L000221.A26.I1 · 징역 (필수, 법원)
 def A26.I1 : SanctionB :=
@@ -1046,7 +1044,8 @@ def A26.I1 : SanctionB :=
     --| 부과 요건: 비밀누설 (x 가 사건 e 로 감염인에 대하여 업무상 알게 된 비밀 c 를 누설한다), 비밀 (c 는 감염인에 대하여 업무상 알게 된 비밀)
     trigger := fun w x => (∃ e c : Entity, ((«비밀누설» w e c) ∧ Sym.«행위자» w e x ∧ («비밀» w c)))
     capOk := fun w x m => (True → m ≤ 3)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 후천성면역결핍증 예방법 · L000221.A26.I1 · 벌금 (필수, 법원)
 def A26.«I1-벌금» : SanctionB :=
@@ -1056,7 +1055,8 @@ def A26.«I1-벌금» : SanctionB :=
     --| 부과 요건: 비밀누설 (x 가 사건 e 로 감염인에 대하여 업무상 알게 된 비밀 c 를 누설한다), 비밀 (c 는 감염인에 대하여 업무상 알게 된 비밀)
     trigger := fun w x => (∃ e c : Entity, ((«비밀누설» w e c) ∧ Sym.«행위자» w e x ∧ («비밀» w c)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 후천성면역결핍증 예방법 · L000221.A26.I3 · 징역 (필수, 법원)
 def A26.I3 : SanctionB :=
@@ -1066,7 +1066,8 @@ def A26.I3 : SanctionB :=
     --| 부과 요건: 감염인 (x 는 인체면역결핍바이러스에 감염된 사람), 업소경영 (x 가 업소 b 를 경영한다), 업소종사강요 (x 가 사람 y 를 업소 b 에 종사하도록 하였다)
     trigger := fun w x => (∃ y b : Entity, ((«감염인» w y) ∧ («업소경영» w x b) ∧ («업소종사강요» w x y b)))
     capOk := fun w x m => (True → m ≤ 3)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 후천성면역결핍증 예방법 · L000221.A26.I3 · 벌금 (필수, 법원)
 def A26.«I3-벌금» : SanctionB :=
@@ -1076,6 +1077,7 @@ def A26.«I3-벌금» : SanctionB :=
     --| 부과 요건: 감염인 (x 는 인체면역결핍바이러스에 감염된 사람), 업소경영 (x 가 업소 b 를 경영한다), 업소종사강요 (x 가 사람 y 를 업소 b 에 종사하도록 하였다)
     trigger := fun w x => (∃ y b : Entity, ((«감염인» w y) ∧ («업소경영» w x b) ∧ («업소종사강요» w x y b)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 end Lawlean.Sym.L000221

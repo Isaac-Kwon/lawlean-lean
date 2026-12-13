@@ -1,0 +1,45 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "기간10_20",
+   "owner": "A4.N4",
+   "reason": "digits not understood: '10_20'",
+   "src": "L002027.A4.P4",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "기간1_5",
+   "owner": "A4.N4",
+   "reason": "digits not understood: '1_5'",
+   "src": "L002027.A4.P4",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "제2항적용곤란",
+   "owner": "A6.N3",
+   "src": "L002027.A6.P3",
+   "status": "typed",
+   "stem": "□적용곤란",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002027.A6.P2"
+    }
+   ]
+  }
+ ]
+}

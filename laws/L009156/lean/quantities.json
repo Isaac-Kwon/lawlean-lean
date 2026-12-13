@@ -1,0 +1,162 @@
+{
+ "counts": {
+  "ref_unresolved": 4,
+  "typed": 6,
+  "typed_denotes": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제6조",
+   "owner": "A6.N1",
+   "src": "L009156.A6.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009156.A6"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기2년",
+   "owner": "A6.N1",
+   "src": "L009156.A6.P1",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제6조",
+   "owner": "A6.N2",
+   "src": "L009156.A6.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009156.A6"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기2년",
+   "owner": "A6.N2",
+   "src": "L009156.A6.P1",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2회이상",
+   "owner": "A14.N2",
+   "src": "L009156.A14.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항보고서",
+   "owner": "A15.N2",
+   "src": "L009156.A15.P2",
+   "status": "typed",
+   "stem": "□보고서",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009156.A15.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "상법539조2항",
+   "owner": "A20.N2",
+   "ref": {
+    "art": 539,
+    "law_unresolved": true,
+    "para": 2
+   },
+   "src": "L009156.A20.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "채무자회생파산법364조",
+   "owner": "A20.N2",
+   "ref": {
+    "art": 364,
+    "law_unresolved": true
+   },
+   "src": "L009156.A20.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "채무자회생파산법492조",
+   "owner": "A20.N2",
+   "ref": {
+    "art": 492,
+    "law_unresolved": true
+   },
+   "src": "L009156.A20.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "채무자회생파산법493조",
+   "owner": "A20.N2",
+   "ref": {
+    "art": 493,
+    "law_unresolved": true
+   },
+   "src": "L009156.A20.P2",
+   "status": "ref_unresolved"
+  }
+ ]
+}

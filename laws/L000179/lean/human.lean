@@ -89,6 +89,11 @@ opaque «협의응함/1» : World → Entity → Prop
 opaque «확인점검/1» : World → Entity → Prop
 opaque «효율추진필요» : World → Entity → Prop
 
+opaque «□훈련» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «사후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «회계연도종료□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «구호지원기관지정» : World → Entity → Prop
@@ -420,8 +425,6 @@ def «행정처분세부기준».delegated : Delegated Unit :=
 
 opaque «위반정도» : World → Entity → Entity → Prop
 
-opaque «기한6개월이내» : World → Entity → Prop
-
 opaque «재해구호훈련» : World → Entity → Prop
 
 opaque «관계기관» : World → Entity → Prop
@@ -429,8 +432,6 @@ opaque «관계기관» : World → Entity → Prop
 opaque «훈련계획» : World → Entity → Prop
 
 opaque «사전» : World → Entity → Entity → Prop
-
-opaque «제1항훈련» : World → Entity → Prop
 
 opaque «훈련시기절차» : World → Entity → Prop
 def «훈련시기절차».delegated : Delegated Unit :=
@@ -1394,7 +1395,7 @@ def A16_4.N1 : NormB (Entity × Entity × Entity) :=
     --| 면제: -
     exempt := fun w (x, y, e) => False
     --| 대체 이행: 기간 (x 는 기간 (시점에서 시점까지)), 기한6개월이내 (기간 s 가 6개월의 범위 이내임)
-    alt := fun w (x, y, e) => (∃ s : Entity, ((«정지» w s) ∧ Sym.«행위자» w s x ∧ Sym.«대상» w s y ∧ («기간» w s) ∧ («기한6개월이내» w s))) }
+    alt := fun w (x, y, e) => (∃ s : Entity, ((«정지» w s) ∧ Sym.«행위자» w s x ∧ Sym.«대상» w s y ∧ («기간» w s) ∧ («기한□» (.bound .le (.period { months := 6 })) w s))) }
 
 --| 재해구호법 · L000179.A16_5.P1 · 규범 N1 (permission)
 --| 원문은 합동하여 훈련을 실시할 수 있다는 권한 조문; 합동 대상 훈련참여기관을 상대방으로 둠
@@ -1416,7 +1417,7 @@ def A16_5.N2 : NormB (Entity × Entity) :=
     --| 주체: 행정안전부장관 (x 는 행정안전부장관), 시도지사등 (x 는 시ㆍ도지사, 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, t) => ((«행정안전부장관» w x) ∨ («시도지사등» w x))
     --| 조건: 재해구호훈련 (x 는 재해구호 훈련), 제1항훈련 (x 는 제1항에 따른 재해구호 훈련)
-    cond := fun w (x, t) => ((«재해구호훈련» w t) ∧ («실시» w x t) ∧ («제1항훈련» w t))
+    cond := fun w (x, t) => ((«재해구호훈련» w t) ∧ («실시» w x t) ∧ («□훈련» (.ref "L000179.A16_5.P1") w t))
     --| 행위: 훈련계획 (x 는 재해구호 훈련계획 문서), 사전 (사건 a 가 사건 e 보다 앞섬), 훈련참여기관 (구호지원기관 등 관계 기관)
     act := fun w (x, t) => (∃ p : Entity, ((«훈련계획» w p) ∧ («사전» w p t) ∧ («수립» w x p) ∧ (∃ e c : Entity, ((«통보» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e p ∧ (∀ y : Entity, ((«훈련참여기관» w y) → Sym.«상대방» w e y)))))) }
 
@@ -1482,7 +1483,7 @@ def A19.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 의연금품 (의연금품의 정의(L000179.A2.I5)), 중단또는종료 (x 가 의연금품 i 의 모집을 중단하거나 끝낸다), 모집자 (x 는 모집허가를 받은 모집자)
     cond := fun w (x, i, y) => ((«의연금품» w i) ∧ («중단또는종료» w x i) ∧ («모집자» w y))
     --| 행위: 인계 (x 가 모집자 y 에게 접수내용·접수금품 i 를 인계한다), 사후5일이내 (5일 이내에)
-    act := fun w (x, i, y) => (∃ e : Entity, ((«인계/4» w e x y i) ∧ (Sym.evaluative2 "5일 이내에" "L000179.A19.P3" w e x))) }
+    act := fun w (x, i, y) => (∃ e : Entity, ((«인계/4» w e x y i) ∧ («사후□» (.bound .le (.period { days := 5 })) w e x))) }
 
 --| 재해구호법 · L000179.A20.P1 · 규범 N1 (prohibition)
 --| 주체는 모집자 또는 모집종사자 중 어느 쪽이든 해당(any_of). 강요 행위의 구성요건은 형법 L001692.A324 에 의해 보충됨
@@ -1783,7 +1784,7 @@ def A26_2.N6 : NormB (Entity × Entity) :=
     --| 조건: 결산서 (x 는 결산서)
     cond := fun w (x, r) => («결산서» w r)
     --| 행위: 행정안전부장관 (x 는 행정안전부장관), 회계연도종료3월이내 (회계연도 종료 후 3개월 이내에)
-    act := fun w (x, r) => (∃ e m : Entity, ((«행정안전부장관» w m) ∧ («제출» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e m ∧ Sym.«대상» w e r ∧ (Sym.timely "회계연도 종료 후 3개월 이내에" "L000179.A26_2.P4" w r e))) }
+    act := fun w (x, r) => (∃ e m : Entity, ((«행정안전부장관» w m) ∧ («제출» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e m ∧ Sym.«대상» w e r ∧ («회계연도종료□» (.bound .le (.period { months := 3 })) w r e))) }
 
 --| 재해구호법 · L000179.A26_2.P4 · 규범 N7 (obligation)
 --| 이 경우 = 결산서 제출 시

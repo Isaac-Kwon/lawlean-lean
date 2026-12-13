@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013994
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
-opaque «5년마다» : World → Entity → Prop
 opaque «갱신거절/3» : World → Entity → Entity → Entity → Prop
 opaque «게시/1» : World → Entity → Prop
 opaque «계약갱신요구/3» : World → Entity → Entity → Entity → Prop
@@ -49,7 +47,6 @@ opaque «업무» : World → Entity → Prop
 opaque «운송위탁계약/3» : World → Entity → Entity → Entity → Prop
 opaque «위탁/1» : World → Entity → Prop
 opaque «위탁업무/2» : World → Entity → Entity → Prop
-opaque «유예기간60일이상» : World → Entity → Prop
 opaque «인력» : World → Entity → Prop
 opaque «인증받은자» : World → Entity → Prop
 opaque «인증취소/3» : World → Entity → Entity → Entity → Prop
@@ -57,7 +54,6 @@ opaque «인증표시사용중지/3» : World → Entity → Entity → Entity �
 opaque «재위임/1» : World → Entity → Prop
 opaque «재위탁/1» : World → Entity → Prop
 opaque «전문기능보유» : World → Entity → Prop
-opaque «제8조위탁계약» : World → Entity → Prop
 opaque «조세감면/1» : World → Entity → Prop
 opaque «지도감독/1» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
@@ -74,8 +70,14 @@ opaque «통지절차완료/1» : World → Entity → Prop
 opaque «해외진출/1» : World → Entity → Prop
 opaque «해지하려는의사» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
-opaque «횟수2회이상» : World → Entity → Prop
 opaque «효력있음» : World → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□위탁계약» : Quantity.Value → World → Entity → Prop
+opaque «요구수령후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «유예기간□» : Quantity.Value → World → Entity → Prop
+opaque «총계약기간□» : Quantity.Value → World → Entity → Prop
+opaque «횟수□» : Quantity.Value → World → Entity → Prop
 
 opaque «생활물류서비스산업발전기반» : World → Entity → Prop
 
@@ -173,8 +175,6 @@ opaque «실형선고집행종료» : World → Entity → Prop
 
 opaque «집행유예기간중» : World → Entity → Prop
 
-opaque «등록취소후2년내» : World → Entity → Prop
-
 opaque «임원결격» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
@@ -238,10 +238,6 @@ opaque «조건» : World → Entity → Entity → Prop
 opaque «이행» : World → Entity → Entity → Prop
 
 opaque «계약갱신요구» : World → Entity → Entity → Prop
-
-opaque «총계약기간6년이하» : World → Entity → Prop
-
-opaque «총계약기간6년초과» : World → Entity → Prop
 
 opaque «중대계약불이행» : World → Entity → Prop
 def «중대계약불이행».delegated : Delegated Unit :=
@@ -1367,7 +1363,7 @@ def A10.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 택배서비스사업자 (택배서비스사업을 하는 자)
     subject := fun w (x, y, c, e) => («택배서비스사업자» w x)
     --| 조건: 택배서비스종사자 (택배서비스 업무에 종사하는 자), 운송위탁계약 (x 와 y 사이의 운송 위탁계약 또는 근로계약 등), 계약갱신요구 (사건 e 로 종사자 y 가 계약 c 의 갱신을 요구함), 총계약기간6년이하 (계약 c 의 총 계약기간이 6년 이하)
-    cond := fun w (x, y, c, e) => ((«택배서비스종사자» w y) ∧ («운송위탁계약/3» w c x y) ∧ («계약갱신요구/3» w e y c) ∧ («총계약기간6년이하» w c))
+    cond := fun w (x, y, c, e) => ((«택배서비스종사자» w y) ∧ («운송위탁계약/3» w c x y) ∧ («계약갱신요구/3» w e y c) ∧ («총계약기간□» (.bound .le (.period { years := 6 })) w c))
     --| 행위: 갱신거절 (사건 e 로 사업자 x 가 계약 c 의 갱신 요구를 거절함)
     act := fun w (x, y, c, e) => («갱신거절/3» w e x c)
     --| 면제: 부정계약체결 (계약 c 가 거짓이나 그 밖의 부정한 방법으로 체결됨), 중대계약불이행, 경영유지곤란
@@ -1380,7 +1376,7 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 택배서비스사업자 (택배서비스사업을 하는 자)
     subject := fun w (x, y, c) => («택배서비스사업자» w x)
     --| 조건: 택배서비스종사자 (택배서비스 업무에 종사하는 자), 운송위탁계약 (x 와 y 사이의 운송 위탁계약 또는 근로계약 등), 총계약기간6년초과 (계약 c 의 총 계약기간이 6년 초과), 계약갱신요구 (사건 e 로 종사자 y 가 계약 c 의 갱신을 요구함)
-    cond := fun w (x, y, c) => (∃ e : Entity, ((«택배서비스종사자» w y) ∧ («운송위탁계약/3» w c x y) ∧ («총계약기간6년초과» w c) ∧ («계약갱신요구/3» w e y c)))
+    cond := fun w (x, y, c) => (∃ e : Entity, ((«택배서비스종사자» w y) ∧ («운송위탁계약/3» w c x y) ∧ («총계약기간□» (.bound .gt (.period { years := 6 })) w c) ∧ («계약갱신요구/3» w e y c)))
     --| 행위: 갱신노력 (사업자 x 가 계약 c 의 갱신을 위하여 노력함), 지위보호고려 (택배서비스종사자의 지위 보호 등을 고려)
     act := fun w (x, y, c) => ((«갱신노력» w x c) ∧ (OT.evaluative "택배서비스종사자의 지위 보호 등을 고려" "L013994.A10.P2" w c)) }
 
@@ -1393,7 +1389,7 @@ def A10.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 갱신거절 (사건 e 로 사업자 x 가 계약 c 의 갱신 요구를 거절함), 택배서비스종사자 (택배서비스 업무에 종사하는 자)
     cond := fun w (x, y, c, e) => ((«갱신거절/3» w e x c) ∧ («택배서비스종사자» w y))
     --| 행위: 거절통지 (사건 e 로 사업자 x 가 종사자 y 에게 거절 사유를 통지함), 서면 (통지 e 가 서면으로 이루어짐), 요구수령후15일이내 (그 요구를 받은 날부터 15일 이내에)
-    act := fun w (x, y, c, e) => (∃ e2 : Entity, ((«거절통지» w e2 x y) ∧ («서면» w e2) ∧ (Sym.timely "그 요구를 받은 날부터 15일 이내에" "L013994.A10.P3" w e e2))) }
+    act := fun w (x, y, c, e) => (∃ e2 : Entity, ((«거절통지» w e2 x y) ∧ («서면» w e2) ∧ («요구수령후□» (.bound .le (.period { days := 15 })) w e e2))) }
 
 --| 생활물류서비스산업발전법 · L013994.A11.P1 · 규범 N1 (obligation)
 --| '구체적으로 밝히고 시정하지 아니하면 해지한다는 사실' 을 내용으로 포함
@@ -1405,7 +1401,7 @@ def A11.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 택배위탁계약 (k 는 사업자 x 와 종사자 y 간의 택배서비스 운송 위탁계약)
     cond := fun w (x, y, k, e) => ((«택배위탁계약» w k x y) ∧ («해지하려는의사» w x k))
     --| 행위: 해지통지 (e 는 계약 k 의 해지 예고 서면 통지), 위반사실 (c 는 계약 k 의 위반 사실), 서면 (통지 e 가 서면으로 이루어짐)
-    act := fun w (x, y, k, e) => (∃ e : Entity, ((«해지통지» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ («유예기간60일이상» w e) ∧ («위반사실» w e k) ∧ («서면» w e) ∧ («횟수2회이상» w e)))
+    act := fun w (x, y, k, e) => (∃ e : Entity, ((«해지통지» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ («유예기간□» (.bound .ge (.period { days := 60 })) w e) ∧ («위반사실» w e k) ∧ («서면» w e) ∧ («횟수□» (.bound .ge (.count 2 "회")) w e)))
     --| 면제: 중대사유
     exempt := fun w (x, y, k, e) => (∃ d : Entity, («중대사유» w d k)) }
 
@@ -1455,7 +1451,7 @@ def A14.N2 : NormB (Entity × Entity) :=
     --| 조건: 신고 (사건 e 로 개체 x 가 신고되는 것), 신고수리여부 (x 는 신고수리 여부에 관한 내용)
     cond := fun w (y, n) => ((«신고/1» w n) ∧ («신고수리여부» w n))
     --| 행위: 통지 (사건 e 로 내용 x 가 통지되는 것), 지체없이 (사건 a 가 사건 e 보다 지체 없이 이루어짐)
-    act := fun w (y, n) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e n ∧ Sym.«대상» w e n ∧ (Sym.timely "지체 없이" "L013994.A14.P2" w n e) ∧ (∃ auto7 : Entity, ((«30일» w auto7) ∧ («기간내» w e n auto7))))) }
+    act := fun w (y, n) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e n ∧ Sym.«대상» w e n ∧ (Sym.timely "지체 없이" "L013994.A14.P2" w n e) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { days := 30 })) ∧ («기간내» w e n auto7))))) }
 
 --| 생활물류서비스산업발전법 · L013994.A14.P4 · 규범 N4 (obligation)
 --| 사업장이나 그 밖의 일반 공중이 보기 쉬운 곳에 게시
@@ -1654,7 +1650,7 @@ def A20.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, g, a) => («국토교통부장관» w x)
     --| 조건: 생활물류서비스산업 (x 는 생활물류서비스산업), 발전 (x 는 생활물류서비스산업의 발전 목적), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, g, a) => ((∃ auto12 : Entity, ((«발전» w auto12) ∧ («생활물류서비스산업» w auto12))) ∧ (∃ auto13 : Entity, ((«5년마다» w auto13) ∧ («기간/2» w a auto13))))
+    cond := fun w (x, g, a) => ((∃ auto12 : Entity, ((«발전» w auto12) ∧ («생활물류서비스산업» w auto12))) ∧ (∃ auto13 : Entity, ((«□마다» (.period { years := 5 }) w auto13) ∧ («기간/2» w a auto13))))
     --| 행위: 수립 (사건 e 에서 행위자 x 가 기본계획 대상 g 을 수립한다), 기본계획 (x 는 생활물류서비스산업 발전 기본계획)
     act := fun w (x, g, a) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e g ∧ («기본계획» w g))) }
 
@@ -2159,7 +2155,7 @@ def A32.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 택배서비스사업자 (택배서비스사업을 하는 자)
     subject := fun w (x, i, c) => («택배서비스사업자» w x)
     --| 조건: 위탁계약체결 (x 는 제8조에 따른 상호 간 운송 위탁계약을 체결하는 행위)
-    cond := fun w (x, i, c) => ((«위탁계약체결» w i) ∧ Sym.«행위자» w i x ∧ («제8조위탁계약» w i))
+    cond := fun w (x, i, c) => ((«위탁계약체결» w i) ∧ Sym.«행위자» w i x ∧ («□위탁계약» (.ref "L013994.A8") w i))
     --| 행위: 표준계약서 (x 는 제32조제1항에 따른 표준계약서), 위탁계약서 (x 는 표준계약서 또는 그에 기초한 위탁계약서)
     act := fun w (x, i, c) => (∃ c : Entity, (((«표준계약서» w c) ∨ («위탁계약서» w c)) ∧ («사용» w i c))) }
 

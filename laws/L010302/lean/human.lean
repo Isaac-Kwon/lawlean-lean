@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010302
 open Lawlean Lawlean.Sym
 
-opaque «20일이내» : World → Entity → Prop
 opaque «간이측정기성능인증정도검사검정업무» : World → Entity → Prop
 opaque «거짓기록» : World → Entity → Entity → Prop
 opaque «거짓부정방법인증/1» : World → Entity → Prop
@@ -55,7 +54,6 @@ opaque «예비형식승인받음» : World → Entity → Prop
 opaque «응하다» : World → Entity → Prop
 opaque «인력교류공동조사연구/1» : World → Entity → Prop
 opaque «정보기술교환/1» : World → Entity → Prop
-opaque «제6조기준관련/1» : World → Entity → Prop
 opaque «조사질문출입검사수거» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «지원요청/1» : World → Entity → Prop
@@ -64,7 +62,6 @@ opaque «지정받음» : World → Entity → Prop
 opaque «지정서교부/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «지정신청/1» : World → Entity → Prop
 opaque «질문하다/1» : World → Entity → Prop
-opaque «집행종료면제후2년경과/1» : World → Entity → Prop
 opaque «처분대상» : World → Entity → Prop
 opaque «청문대상처분» : World → Entity → Prop
 opaque «청문실시/1» : World → Entity → Prop
@@ -87,6 +84,14 @@ opaque «형식승인기준마련되지않음» : World → Entity → Prop
 opaque «형식승인받음/1» : World → Entity → Prop
 opaque «환경오염물질» : World → Entity → Prop
 opaque «환경측정분석사자격/1» : World → Entity → Prop
+
+opaque «□기준관련» : Quantity.Value → World → Entity → Prop
+opaque «□분야» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «□지정» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «지정취소후□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «집행종료면제후□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -146,8 +151,6 @@ opaque «관계중앙행정기관장» : World → Entity → Prop
 
 opaque «중앙환경정책위원회심의» : World → Entity → Entity → Prop
 
-opaque «5년주기» : World → Entity → Prop
-
 opaque «운영체계확립» : World → Entity → Entity → Prop
 
 opaque «사업추진» : World → Entity → Entity → Prop
@@ -197,8 +200,6 @@ def «절차사항».delegated : Delegated Unit :=
 opaque «공정시험기준관련업무담당기관장» : World → Entity → Prop
 
 opaque «법령고시제개정» : World → Entity → Entity → Prop
-
-opaque «제6조기준관련» : World → Entity → Entity → Prop
 
 opaque «한국산업표준관련» : World → Entity → Entity → Prop
 
@@ -384,10 +385,6 @@ opaque «지정불가» : World → Entity → Prop
 
 opaque «파산선고복권안됨» : World → Entity → Prop
 
-opaque «지정취소후2년경과» : World → Entity → Entity → Prop
-
-opaque «집행종료면제후2년경과» : World → Entity → Entity → Prop
-
 opaque «임원결격» : World → Entity → Entity → Prop
 
 opaque «지정서교부» : World → Entity → Entity → Entity → Prop
@@ -530,8 +527,6 @@ opaque «주무부장관» : World → Entity → Prop
 
 opaque «사실» : World → Entity → Prop
 
-opaque «기간1년이내» : World → Entity → Prop
-
 opaque «수사» : World → Entity → Prop
 
 opaque «측정분석결과» : World → Entity → Prop
@@ -561,8 +556,6 @@ opaque «정도관리신청» : World → Entity → Entity → Prop
 opaque «필요조치» : World → Entity → Prop
 
 opaque «환경측정분석사자격증소지» : World → Entity → Entity → Prop
-
-opaque «제19조제3항분야» : World → Entity → Prop
 
 opaque «분야별» : World → Entity → Entity → Prop
 
@@ -654,13 +647,9 @@ opaque «피성년후견또는피한정후견» : World → Entity → Prop
 
 opaque «환경법위반징역확정» : World → Entity → Entity → Prop
 
-opaque «집행종료후2년경과» : World → Entity → Entity → Prop
-
 opaque «환경법위반집행유예» : World → Entity → Entity → Prop
 
 opaque «자격취소» : World → Entity → Entity → Prop
-
-opaque «취소후3년경과» : World → Entity → Entity → Prop
 
 opaque «대여» : World → Entity → Entity → Prop
 
@@ -684,8 +673,6 @@ opaque «결격» : World → Entity → Entity → Prop
 
 opaque «자격증대여» : World → Entity → Entity → Prop
 
-opaque «기간3년이내» : World → Entity → Prop
-
 opaque «세부기준» : World → Entity → Prop
 def «세부기준».delegated : Delegated Unit :=
   { src := "L010302.A20.P2", instrument := "기후에너지환경부령", what := "제1항 행정처분의 세부기준" }
@@ -707,8 +694,6 @@ def «필요사항위임».delegated : Delegated Unit :=
 opaque «교육기관» : World → Entity → Prop
 
 opaque «업무부실» : World → Entity → Entity → Prop
-
-opaque «제21조지정» : World → Entity → Entity → Prop
 
 opaque «명칭사용» : World → Entity → Entity → Prop
 
@@ -934,7 +919,7 @@ def A3.N1 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (기후에너지환경부장관 (행정기관 직위))
     subject := fun w (x, e) => («기후에너지환경부장관» w x)
     --| 조건: 5년주기 (사건 a 가 5년마다 도래한다)
-    cond := fun w (x, e) => («5년주기» w e)
+    cond := fun w (x, e) => («□주기» (.period { years := 5 }) w e)
     --| 행위: 기본계획 (x 는 환경시험ㆍ검사발전 기본계획), 수립 (사건 e 에서 x 가 y 를 수립한다), 중앙환경정책위원회심의 (사건 e 에서 위원회가 계획을 심의한다)
     act := fun w (x, e) => (∃ c : Entity, ((«기본계획» w c) ∧ («수립» w e x) ∧ Sym.«대상» w e c ∧ (∃ d : Entity, ((«중앙환경정책위원회심의» w d x) ∧ Sym.«행위자» w d x)))) }
 
@@ -1095,7 +1080,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공정시험기준관련업무담당기관장 (x 는 공정시험기준과 관련된 업무를 담당하는 중앙행정기관의 장)
     subject := fun w (x, e, c) => («공정시험기준관련업무담당기관장» w x)
     --| 조건: 법령고시제개정 (x 가 법령 또는 고시 등 e 를 제정 또는 개정하고자 하는 것 (사건 e 는 제정·개정 사건)), 제6조기준관련 (c 는 제6조제1항 각 호의 어느 하나에 관련되는 기준이다), 한국산업표준관련 (c 는 산업표준화법 제12조에 따른 한국산업표준으로서 공정시험기준과 관련되는 사항이다)
-    cond := fun w (x, e, c) => (∃ e : Entity, ((«법령고시제개정» w x e) ∧ ((«제6조기준관련/1» w c) ∨ («한국산업표준관련/1» w c)) ∧ Sym.«대상» w e c))
+    cond := fun w (x, e, c) => (∃ e : Entity, ((«법령고시제개정» w x e) ∧ ((«□기준관련» (.ref "L010302.A6") w c) ∨ («한국산업표준관련/1» w c)) ∧ Sym.«대상» w e c))
     --| 행위: 기후에너지환경부장관 (기후에너지환경부장관 (행정기관 직위)), 협의 (e 는 x 가 관계중앙행정기관의 장과 협의하는 사건)
     act := fun w (x, e, c) => (∃ y : Entity, ((«기후에너지환경부장관» w y) ∧ (∃ h : Entity, ((«협의/1» w h) ∧ Sym.«행위자» w h x ∧ Sym.«상대방» w h y ∧ Sym.«대상» w h e ∧ («미리» w h e))))) }
 
@@ -1339,7 +1324,7 @@ def A13.N4 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 피성년후견또는피한정후견 (x 는 피성년후견인 또는 피한정후견인), 파산선고복권안됨 (x 는 파산선고를 받고 복권되지 아니한 자), 지정취소후2년경과 (x 의 지정이 사건 k 로 취소된 후 2년이 지나지 아니함 (제1·2호 사유 제외)), 환경법위반징역확정 (x 가 열거 법률을 위반하여 징역 형을 선고받고 집행 종료 또는 면제됨 (사건 k)), 집행종료면제후2년경과 (사건 k 의 집행 종료 또는 면제일부터 2년이 지나지 아니함), 환경법위반집행유예 (x 가 제3호 법을 위반하여 집행유예 선고를 받고 유예기간 중에 있음), 임원결격 (법인 y 의 임원 중 호 1–4 에 해당하는 사람 x 가 있음)
-    cond := fun w x => ((«피성년후견또는피한정후견» w x) ∨ («파산선고복권안됨» w x) ∨ (∃ k : Entity, («지정취소후2년경과» w x k)) ∨ (∃ k : Entity, ((«환경법위반징역확정» w x k) ∧ («집행종료면제후2년경과/1» w k))) ∨ (∃ k : Entity, («환경법위반집행유예» w x k)) ∨ (∃ y : Entity, («임원결격» w x y)))
+    cond := fun w x => ((«피성년후견또는피한정후견» w x) ∨ («파산선고복권안됨» w x) ∨ (∃ k : Entity, («지정취소후□경과» (.period { years := 2 }) w x k)) ∨ (∃ k : Entity, ((«환경법위반징역확정» w x k) ∧ («집행종료면제후□경과» (.period { years := 2 }) w k))) ∨ (∃ k : Entity, («환경법위반집행유예» w x k)) ∨ (∃ y : Entity, («임원결격» w x y)))
     --| 행위: 지정불가 (x 는 제13조제3항 각 호에 해당하여 환경측정기기검사기관으로 지정받을 수 없는 자)
     act := fun w x => («지정불가» w x) }
 
@@ -1436,7 +1421,7 @@ def A16.N6 : NormB (Entity × Entity) :=
     --| 조건: 계약체결 (사건 e 에서 x 가 사업장 운영자와 측정대행 계약을 체결한다)
     cond := fun w (x, e) => ((«계약체결» w e x) ∧ («계약일» w e))
     --| 행위: 계약통보 (사건 e 에서 x 가 계약 사실을 시ㆍ도지사에게 통보함), 시도지사 (x 는 시ㆍ도지사 또는 대도시 시장)
-    act := fun w (x, e) => (∃ f : Entity, ((«계약통보/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto3 : Entity, ((«시도지사» w auto3) ∧ Sym.«상대방» w f auto3)) ∧ (∃ auto4 : Entity, ((«20일이내» w auto4) ∧ («기한» w f auto4))))) }
+    act := fun w (x, e) => (∃ f : Entity, ((«계약통보/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto3 : Entity, ((«시도지사» w auto3) ∧ Sym.«상대방» w f auto3)) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.bound .le (.period { days := 20 }))) ∧ («기한» w f auto4))))) }
 
 --| 환경분야 시험ㆍ검사 등에 관한 법률 · L010302.A16.P6 · 규범 N7 (permission)
 def A16.N7 : NormB (Entity × Entity) :=
@@ -1555,7 +1540,7 @@ def A17_2.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => («통보받음» w x i)
     --| 행위: 국가기술자격정지 (e 는 주무부장관 x 가 기술인력 y 의 국가기술자격을 정지시키는 사건), 기간1년이내 (e 의 정지기간이 1년의 범위 이내임)
-    act := fun w (x, i) => (∃ e : Entity, ((«국가기술자격정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간1년이내» w e))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«국가기술자격정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간□» (.bound .le (.period { years := 1 })) w e))) }
 
 --| 환경분야 시험ㆍ검사 등에 관한 법률 · L010302.A18.P1 · 규범 N1 (obligation)
 --| 기록 방법은 기후에너지환경부령 위임; 보존 기간 3년은 act 의 기간 요건으로 두고 별도 measure 는 선언하지 않음
@@ -1649,7 +1634,7 @@ def A18_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시험검사기관 (x 는 시험ㆍ검사기관)
     subject := fun w (x, c, d) => («시험검사기관» w x)
     --| 조건: 제19조제3항분야 (x 는 제19조제3항에 따른 환경측정분석사 검정 분야의 시험ㆍ검사기관), 부령지정기관, 분야별 (자격증 소지자 c 가 분야 d 에 속함)
-    cond := fun w (x, c, d) => ((«제19조제3항분야» w x) ∧ («부령지정기관» w x) ∧ («분야별» w d x))
+    cond := fun w (x, c, d) => ((«□분야» (.ref "L010302.A19.P3") w x) ∧ («부령지정기관» w x) ∧ («분야별» w d x))
     --| 행위: 환경측정분석사자격증소지 (x 는 y 분야의 환경측정분석사 자격증 소지자), 확보 (x 가 자격증 소지자 c 를 확보한다)
     act := fun w (x, c, d) => (∃ c : Entity, ((«환경측정분석사자격증소지» w c d) ∧ («확보» w x c))) }
 
@@ -1852,7 +1837,7 @@ def A20.N1 : NormB (Entity × Entity × Entity) :=
     --| 면제: -
     exempt := fun w (x, i, k) => False
     --| 대체 이행: 자격처분 (e 는 사건 k 의 자격에 대한 취소 또는 정지 처분), 기간3년이내 (정지 기간이 3년 이내)
-    alt := fun w (x, i, k) => (∃ e : Entity, ((«자격처분» w e k) ∧ («기간3년이내» w e))) }
+    alt := fun w (x, i, k) => (∃ e : Entity, ((«자격처분» w e k) ∧ («기간□» (.bound .le (.period { years := 3 })) w e))) }
 
 --| 환경분야 시험ㆍ검사 등에 관한 법률 · L010302.A21.P1 · 규범 N1 (power)
 --| 지정 행위의 상대방 명시되지 않음
@@ -1874,7 +1859,7 @@ def A22.N1 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (기후에너지환경부장관 (행정기관 직위))
     subject := fun w (x, y) => («기후에너지환경부장관» w x)
     --| 조건: 교육기관 (x 는 환경측정분석사 교육기관), 검정기관 (x 는 환경측정분석사 교육 및 검정기관), 제21조지정 (x 가 제21조제1항에 따라 y 로 지정받은 사실), 부정지정 (x 가 거짓이나 부정한 방법으로 y 의 지정을 받은 사실), 업무부실 (x 가 교육수료증 또는 검정결과를 조작하는 등 교육 또는 검정업무를 제대로 실시하지 아니한 사실 (y 는 그 업무 대상))
-    cond := fun w (x, y) => (((«교육기관» w y) ∨ («검정기관» w y)) ∧ («제21조지정» w y x) ∧ ((«부정지정» w y x) ∨ («업무부실» w y x)))
+    cond := fun w (x, y) => (((«교육기관» w y) ∨ («검정기관» w y)) ∧ («□지정» (.ref "L010302.A21") w y x) ∧ ((«부정지정» w y x) ∨ («업무부실» w y x)))
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, y) => (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 

@@ -1,0 +1,87 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_age": 1,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "국외30일이상거주목적출국",
+   "owner": "A19.N3",
+   "src": "L001655.A19.P2",
+   "status": "typed",
+   "stem": "국외□거주목적출국",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "17세이상",
+   "owner": "A24.N1",
+   "src": "L001655.A24.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 17
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "국내30일이상거주목적입국",
+   "owner": "A24.N6",
+   "src": "L001655.A24.P5",
+   "status": "typed",
+   "stem": "국내□거주목적입국",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제27조해당",
+   "owner": "A24.N9",
+   "src": "L001655.A24.P8",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001655.A27"
+    }
+   ]
+  }
+ ]
+}

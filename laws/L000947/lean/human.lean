@@ -17,6 +17,8 @@ opaque «제청/1» : World → Entity → Prop
 opaque «졸업/2» : World → Entity → Entity → Prop
 opaque «학사학위수여/1» : World → Entity → Prop
 
+opaque «수업연한□» : Quantity.Value → World → Entity → Prop
+
 opaque «육군3사관학교» : World → Entity → Prop
 
 opaque «장교자격자» : World → Entity → Prop
@@ -26,8 +28,6 @@ opaque «교육제공» : World → Entity → Entity → Prop
 opaque «설치» : World → Entity → Entity → Prop
 
 opaque «수업연한» : World → Entity → Prop
-
-opaque «수업연한2년» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
 
@@ -171,7 +171,7 @@ def A2.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 수업연한2년 (x 의 수업연한은 2년이다)
-    act := fun w x => («수업연한2년» w x) }
+    act := fun w x => («수업연한□» (.period { years := 2 }) w x) }
 
 --| 육군3사관학교 설치법 · L000947.A3 · 규범 N1 (obligation)
 --| 각 호는 AND 로 결합 (요건을 모두 갖출 것). 제1호 단서(제대군인 연령상한 연장)는 연령충족의 예외로 별도 처리하지 않고 아래 제1호 조건에 반영. 원문 '갖추어야 한다' 는 입학 희망자에게 요건 충족을 요구하는 의무 형식으로 옮김.

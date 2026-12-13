@@ -50,6 +50,8 @@ opaque Hwakjeongdoengibongyehoek : World → Entity → Prop
 opaque Hwakjeongdoensihaenggyehoek : World → Entity → Prop
 opaque Hwakjeongsageon : World → Entity → Entity → Prop
 
+opaque QJugi : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeokdalseong : World → Entity → Prop
 
 opaque Wonjaro : World → Entity → Prop
@@ -99,8 +101,6 @@ opaque Useonjeokyong : World → Entity → Entity → Prop
 opaque Dareunbeopryul : World → Entity → Prop
 
 opaque Gibongyehoeksuripjuche : World → Entity → Prop
-
-opaque T5nyeonjugi : World → Entity → Prop
 
 opaque Pohamsahang : World → Entity → Entity → Prop
 
@@ -477,7 +477,7 @@ def A5.N1 : NormB (Entity × Entity) :=
   { src := "L015059.A5.P1"
     kind := .obligation
     subject := fun w (x, e) => (Gibongyehoeksuripjuche w x)
-    cond := fun w (x, e) => (T5nyeonjugi w e)
+    cond := fun w (x, e) => (QJugi (.period { years := 5 }) w e)
     act := fun w (x, e) => (∃ c : Entity, ((Gibongyehoek w c) ∧ (Surip w e x c))) }
 
 def A5.N2 : NormB (Entity × Entity) :=
@@ -533,7 +533,7 @@ def A5.N10 : NormB (Entity × Entity) :=
   { src := "L015059.A5.P3"
     kind := .obligation
     subject := fun w (x, e) => (Gibongyehoeksuripjuche w x)
-    cond := fun w (x, e) => (T5nyeonjugi w e)
+    cond := fun w (x, e) => (QJugi (.period { years := 5 }) w e)
     act := fun w (x, e) => (∃ c : Entity, ((Sihaenggyehoek w c) ∧ (Surip w e x c))) }
 
 def A5.N11 : NormB (Entity × Entity × Entity) :=
@@ -759,7 +759,7 @@ def A9.N7 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (y, a, e0, d) => (Jang w y)
     cond := fun w (y, a, e0, d) => ((Gwongobateum w a y) ∧ (∃ x : Entity, (Gwahakgisuljeongbotongsinbujanggwan w x)))
-    act := fun w (y, a, e0, d) => (∃ x : Entity, (∃ e : Entity, ((Ihaenggeomto3 w e y d) ∧ Sym.Actor w e y ∧ (Sym.timely "권고를 받은 날부터 30일 이내" "L015059.A9.P4" w a e) ∧ (∃ f : Entity, ((Jechul4 w f y x d) ∧ Sym.Actor w f y ∧ Sym.Recipient w f x ∧ Sym.Object w f d ∧ (Sym.timely "권고를 받은 날부터 30일 이내" "L015059.A9.P4" w a f)))))) }
+    act := fun w (y, a, e0, d) => (∃ x : Entity, (∃ e : Entity, ((Ihaenggeomto3 w e y d) ∧ Sym.Actor w e y ∧ (Quantity.span .le ({ days := 30 }) w a e) ∧ (∃ f : Entity, ((Jechul4 w f y x d) ∧ Sym.Actor w f y ∧ Sym.Recipient w f x ∧ Sym.Object w f d ∧ (Quantity.span .le ({ days := 30 }) w a f)))))) }
 
 def A9.N8 : NormB (Entity × Entity × Entity) :=
   { src := "L015059.A9.P4"

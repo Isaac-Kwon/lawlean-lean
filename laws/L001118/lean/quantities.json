@@ -1,0 +1,116 @@
+{
+ "counts": {
+  "index": 1,
+  "ref_unresolved": 2,
+  "typed": 4,
+  "typed_denotes": 1,
+  "typed_generic": 2,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "2주일내",
+   "owner": "A25.N1",
+   "src": "L001118.A25.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "weeks": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "신청일30일내",
+   "owner": "A25.N2",
+   "src": "L001118.A25.P1",
+   "status": "typed",
+   "stem": "신청일□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "형사소송247조처분",
+   "owner": "A27.N1",
+   "ref": {
+    "art": 247
+   },
+   "src": "L001118.A27.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "형사소송247조처분",
+   "owner": "A27.N1",
+   "ref": {
+    "art": 247
+   },
+   "src": "L001118.A27.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제30조청구",
+   "owner": "A31.N1",
+   "src": "L001118.A31.P1",
+   "status": "typed",
+   "stem": "□청구",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001118.A30"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1개월",
+   "owner": "A32.N1",
+   "src": "L001118.A32.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A32.N4",
+   "src": "L001118.A32.P4",
+   "status": "index"
+  }
+ ]
+}

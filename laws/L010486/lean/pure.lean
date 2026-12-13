@@ -381,7 +381,7 @@ def A12.N1 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, i, a, e) => (Singoja w x)
     cond := fun w (x, i, a, e) => (Pyeeop w x i)
-    act := fun w (x, i, a, e) => (∃ e : Entity, ((Pyeeopsingo1 w e) ∧ Sym.Actor w e x ∧ (∃ auto1 : Entity, ((Sijangdeung w auto1) ∧ Sym.Recipient w e auto1)) ∧ Sym.Object w e i ∧ (Sym.timely "폐업한 날부터 30일 이내에" "L010486.A13.P1" w a e))) }
+    act := fun w (x, i, a, e) => (∃ e : Entity, ((Pyeeopsingo1 w e) ∧ Sym.Actor w e x ∧ (∃ auto1 : Entity, ((Sijangdeung w auto1) ∧ Sym.Recipient w e auto1)) ∧ Sym.Object w e i ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 def A12.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L010486.A12.P1.I1"

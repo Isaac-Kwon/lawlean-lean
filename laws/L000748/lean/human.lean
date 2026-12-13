@@ -25,9 +25,11 @@ opaque «이법» : World → Entity → Prop
 opaque «인지» : World → Entity → Prop
 opaque «정의어뜻» : World → Entity → Prop
 opaque «제3자고의중과실» : World → Entity → Entity → Prop
-opaque «제3조제1항단서» : World → Entity → Prop
 opaque «조치/1» : World → Entity → Prop
 opaque «피해자/1» : World → Entity → Prop
+
+opaque «□□책임자» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «□단서» : Quantity.Value → World → Entity → Prop
 
 opaque «원자력손해발생» : World → Entity → Entity → Prop
 
@@ -118,8 +120,6 @@ opaque «발송인» : World → Entity → Entity → Prop
 opaque «사업자간특약» : World → Entity → Prop
 
 opaque «특약에따름» : World → Entity → Entity → Prop
-
-opaque «제1항제2항책임자» : World → Entity → Entity → Prop
 
 opaque «선박설치원자로» : World → Entity → Prop
 
@@ -490,7 +490,7 @@ def A3.N3 : NormB (Entity × Entity) :=
     --| 주체: 원자력사업자 (x 는 원자력사업자)
     subject := fun w (y, d) => («원자력사업자» w y)
     --| 조건: 원자력손해 (x 는 원자력손해), 제1항제2항책임자 (x 는 제1항 또는 제2항에 따라 손해를 배상할 책임을 지는 원자력사업자)
-    cond := fun w (y, d) => ((«원자력손해» w d) ∧ ¬ («제1항제2항책임자» w y d))
+    cond := fun w (y, d) => ((«원자력손해» w d) ∧ ¬ («□□책임자» (.ref "L000748.A3.P1") (.ref "L000748.A3.P2") w y d))
     --| 행위: -
     act := fun w (y, d) => ¬ («배상책임» w y d) }
 
@@ -683,7 +683,7 @@ def A14.N2 : NormB (Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, k) => («정부» w x)
     --| 조건: 원자력손해발생 (사건 e 로 원자력손해 k 가 발생)
-    cond := fun w (x, k) => (∃ n : Entity, ((«제3조제1항단서» w n) ∧ («원자력손해발생» w k n)))
+    cond := fun w (x, k) => (∃ n : Entity, ((«□단서» (.ref "L000748.A3.P1") w n) ∧ («원자력손해발생» w k n)))
     --| 행위: 조치 (x 는 정부가 이 법률에 따라 취한 조치 (사건 k 대응)), 구조및확대방지필요 (피해자 구조 및 피해 확대 방지에 필요한 조치 범위)
     act := fun w (x, k) => (∃ e : Entity, ((«조치/1» w e) ∧ Sym.«행위자» w e x ∧ (OT.evaluative "필요한 조치" "L000748.A14.P2" w e))) }
 
@@ -817,7 +817,8 @@ def A19 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A5.N1 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 원자력 손해배상법 · L000748 · 과태료 (필수, 원자력안전위원회)
 def A20.P1.I1 : SanctionB :=

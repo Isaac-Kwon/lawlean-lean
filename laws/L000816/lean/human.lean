@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000816
 open Lawlean Lawlean.Sym
 
-opaque «5년마다/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «개정» : World → Entity → Entity → Prop
 opaque «경비» : World → Entity → Prop
@@ -120,6 +119,10 @@ opaque «협의요청/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «홍보/1» : World → Entity → Prop
 opaque «활동» : World → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
 
 opaque «청소년지도사자격» : World → Entity → Prop
 
@@ -593,8 +596,6 @@ opaque «설립허가받은법인» : World → Entity → Prop
 
 opaque «등록비영리민간단체» : World → Entity → Prop
 
-opaque «제21조제4항해당» : World → Entity → Prop
-
 opaque «아동복지범죄» : World → Entity → Entity → Prop
 
 opaque «징역형선고확정» : World → Entity → Entity → Prop
@@ -614,8 +615,6 @@ opaque «경합범죄» : World → Entity → Entity → Prop
 opaque «벌금형» : World → Entity → Prop
 
 opaque «분리선고» : World → Entity → Entity → Entity → Prop
-
-opaque «제28조의2제2항제3호죄» : World → Entity → Prop
 
 opaque «금전» : World → Entity → Prop
 
@@ -950,10 +949,6 @@ opaque «기피» : World → Entity → Entity → Prop
 opaque «검사» : World → Entity → Prop
 
 opaque «보고불이행검사거부» : World → Entity → Prop
-
-opaque «제61조위반» : World → Entity → Prop
-
-opaque «제24조의2위반» : World → Entity → Prop
 
 opaque «과태료» : World → Entity → Prop
 
@@ -1515,7 +1510,7 @@ def A13.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장), 협의 (사건 e 는 관계 기관과 미리 행하는 협의), 청소년정책위원회 (x 는 청소년정책에 관한 주요 사항을 심의·조정하기 위하여 성평등가족부에 둔 청소년정책위원회), 심의 (사건 e 는 청소년정책위원회의 심의)
     cond := fun w (x, p, y, e, z) => ((«관계중앙행정기관장» w y) ∧ («협의» w x y) ∧ («청소년정책위원회» w z) ∧ («심의» w e) ∧ Sym.«행위자» w e z ∧ Sym.«대상» w e p)
     --| 행위: 수립 (x 가 시행계획 p 를 수립함), 5년마다 (5년마다)
-    act := fun w (x, p, y, e, z) => ((«수립» w x p) ∧ («기본계획» w p) ∧ («5년마다/1» w p)) }
+    act := fun w (x, p, y, e, z) => ((«수립» w x p) ∧ («기본계획» w p) ∧ («□마다» (.period { years := 5 }) w p)) }
 
 --| 청소년 기본법 · L000816.A13.P2.I1 · 규범 N2 (obligation)
 def A13.N2 : NormB (Entity × Entity) :=
@@ -2056,7 +2051,7 @@ def A28_3.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 임원 (x 는 청소년단체의 임원), 경합범죄 (x 가 범한 죄 i 는 제28조의2제2항제3호 죄와 경합하는 다른 죄 (형법 제37조 경합범)), 벌금형 (x 는 벌금형 (형법 제41조 벌금 형의 선고))
     subject := fun w (e, x, i, j) => ((«법원» w e) ∧ («임원» w x) ∧ («경합범죄» w i x) ∧ («벌금형» w x))
     --| 조건: 제28조의2제2항제3호죄 (x 는 제28조의2제2항제3호에서 정한 죄), 경합범죄 (x 가 범한 죄 i 는 제28조의2제2항제3호 죄와 경합하는 다른 죄 (형법 제37조 경합범)), 벌금형 (x 는 벌금형 (형법 제41조 벌금 형의 선고))
-    cond := fun w (e, x, i, j) => ((«제28조의2제2항제3호죄» w i) ∧ («경합범죄» w j x) ∧ ¬ («제28조의2제2항제3호죄» w j) ∧ («벌금형» w x) ∧ («선고» w e x))
+    cond := fun w (e, x, i, j) => ((«□죄» (.ref "L000816.A28_2.P2.I3") w i) ∧ («경합범죄» w j x) ∧ ¬ («□죄» (.ref "L000816.A28_2.P2.I3") w j) ∧ («벌금형» w x) ∧ («선고» w e x))
     --| 행위: 분리선고 (법원 판결 e 가 x 에 대한 벌금형을 죄 i 와 죄 j 로 나누어 선고함)
     act := fun w (e, x, i, j) => («분리선고/4» w e x i j)
     --| 면제: -
@@ -2735,13 +2730,14 @@ def A64.P1 : SanctionB :=
     --| 부과 요건: 수익사업 (x 가 사건 e 에서 청소년육성과 관련한 수익사업을 함 (대상 y 는 수익사업 대상)), 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐)), 정관에서정한사업 (정관에서 정하는 바에 따라 허용된 수익사업 (제30조 제1항))
     trigger := fun w x => (∃ i : Entity, ((«수익사업/1» w i) ∧ («행위/2» w x i) ∧ ¬ («정관에서정한사업» w i)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 청소년 기본법 · L000816 · 과태료 (필수, 성평등가족부장관 또는 지방자치단체장)
 def A66.P1.I2 : SanctionB :=
   { src := "L000816", sort := "과태료", imposer := "성평등가족부장관 또는 지방자치단체장", mandatory := true
     --| 주체: 제61조위반 (x 는 제61조를 위반한 자)
-    subject := fun w x => («제61조위반» w x)
+    subject := fun w x => («□위반» (.ref "L000816.A61") w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A61.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
@@ -2751,7 +2747,7 @@ def A66.P1.I2 : SanctionB :=
 def A66.P2 : SanctionB :=
   { src := "L000816", sort := "과태료", imposer := "성평등가족부장관 또는 지방자치단체장", mandatory := true
     --| 주체: 제24조의2위반 (x 는 제24조의2제1항 및 제2항을 위반한 자)
-    subject := fun w x => («제24조의2위반» w x)
+    subject := fun w x => («□위반» (.ref "L000816.A24_2") w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A24_2.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 1000000)

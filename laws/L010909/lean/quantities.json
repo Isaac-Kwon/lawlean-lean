@@ -1,0 +1,220 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "index": 1,
+  "ref_unresolved": 2,
+  "typed": 6,
+  "typed_denotes": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A55_2.P1",
+   "model_won": [
+    50000000
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L010909.A55_2.P1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A55_2.P2",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L010909.A55_2.P2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "신용정보법제2조제1호신용정보",
+   "owner": "def:신용정보",
+   "ref": {
+    "art": 2,
+    "item": 1,
+    "law_unresolved": true
+   },
+   "src": "L010909.A50.P2.I13",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "보험업법제4조제1항보험가입",
+   "owner": "def:보험정보",
+   "src": "L010909.A50.P2.I14",
+   "status": "typed",
+   "stem": "□보험가입",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001532.A4.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조제1호나목지원",
+   "owner": "A3.N1",
+   "src": "L010909.A3.P1",
+   "status": "typed",
+   "stem": "□지원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010909.A2.I1.S2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "15명이내",
+   "owner": "A9.N1",
+   "src": "L010909.A9.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 15,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "1명",
+   "owner": "A9.N1",
+   "src": "L010909.A9.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "명"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제16조사업",
+   "owner": "A20.N1",
+   "src": "L010909.A20.P1",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010909.A16"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10년",
+   "owner": "A33.N5",
+   "src": "L010909.A33.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수20",
+   "owner": "A35.N1",
+   "src": "L010909.A35.P1",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "민법제5조동의",
+   "owner": "A49_2.N1",
+   "ref": {
+    "art": 5,
+    "law_unresolved": true
+   },
+   "src": "L010909.A49_2",
+   "status": "ref_unresolved"
+  }
+ ]
+}

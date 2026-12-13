@@ -1,14 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T10inisang",
-   "term": "<<10인이상>>"
-  },
-  {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
-  },
-  {
    "ident": "T1donggeonmul",
    "term": "<<1동건물>>"
   },
@@ -21,28 +13,72 @@
    "term": "<<1동의건물>>"
   },
   {
-   "ident": "T2gaewol",
-   "term": "<<2개월>>"
-  },
-  {
-   "ident": "T2nyeoninae",
-   "term": "<<2년이내>>"
-  },
-  {
-   "ident": "T4bunui3isangguseongwon",
-   "term": "<<4분의3이상구성원>>"
-  },
-  {
-   "ident": "T4bunui3isanguigyeolgwon",
-   "term": "<<4분의3이상의결권>>"
-  },
-  {
    "ident": "T50isang",
    "term": "<<50이상>>"
   },
   {
-   "ident": "T6gaewol",
-   "term": "<<6개월>>"
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
+  },
+  {
+   "ident": "QGuseongwon",
+   "term": "<<□구성원>>"
+  },
+  {
+   "ident": "QGigan",
+   "term": "<<□기간>>"
+  },
+  {
+   "ident": "QDanseogyeongu",
+   "term": "<<□단서경우>>"
+  },
+  {
+   "ident": "QMaedoja",
+   "term": "<<□매도자>>"
+  },
+  {
+   "ident": "QBonmungyeongu",
+   "term": "<<□본문경우>>"
+  },
+  {
+   "ident": "QButeoQ",
+   "term": "<<□부터□>>"
+  },
+  {
+   "ident": "QBiyul",
+   "term": "<<□비율>>"
+  },
+  {
+   "ident": "QSingo",
+   "term": "<<□신고>>"
+  },
+  {
+   "ident": "QSincheong",
+   "term": "<<□신청>>"
+  },
+  {
+   "ident": "QYongdo",
+   "term": "<<□용도>>"
+  },
+  {
+   "ident": "QUigyeolgwon",
+   "term": "<<□의결권>>"
+  },
+  {
+   "ident": "QUigyeongu",
+   "term": "<<□의경우>>"
+  },
+  {
+   "ident": "QCheongguhujiche",
+   "term": "<<□청구후지체>>"
+  },
+  {
+   "ident": "QHaedanggubunsoyuja",
+   "term": "<<□해당구분소유자>>"
+  },
+  {
+   "ident": "QHaengwi",
+   "term": "<<□행위>>"
   },
   {
    "ident": "Gajim",
@@ -625,20 +661,16 @@
    "term": "<<구분소유자/2>>"
   },
   {
-   "ident": "Gubunsoyuja3bunui2isanggyeolui",
-   "term": "<<구분소유자3분의2이상결의>>"
+   "ident": "GubunsoyujaQ",
+   "term": "<<구분소유자□>>"
   },
   {
-   "ident": "Gubunsoyuja5bunui1yeonseo",
-   "term": "<<구분소유자5분의1연서>>"
+   "ident": "GubunsoyujaQGyeolui",
+   "term": "<<구분소유자□결의>>"
   },
   {
-   "ident": "Gubunsoyuja5bunui1isang",
-   "term": "<<구분소유자5분의1이상>>"
-  },
-  {
-   "ident": "Gubunsoyuja5bunui4isanggyeolui",
-   "term": "<<구분소유자5분의4이상결의>>"
+   "ident": "GubunsoyujaQYeonseo",
+   "term": "<<구분소유자□연서>>"
   },
   {
    "ident": "Gubunsoyujadulisangjeonyububun",
@@ -665,12 +697,8 @@
    "term": "<<구분소유자외권리>>"
   },
   {
-   "ident": "Gubunsoyujaui5bunui4isanggyeolui",
-   "term": "<<구분소유자의5분의4이상결의>>"
-  },
-  {
-   "ident": "Gubunsoyujaui5bunui4isanggyeolui1",
-   "term": "<<구분소유자의5분의4이상결의/1>>"
+   "ident": "GubunsoyujauiQGyeolui",
+   "term": "<<구분소유자의□결의>>"
   },
   {
    "ident": "Gubunsoyujaihaegwangyejeomyuja",
@@ -1733,8 +1761,8 @@
    "term": "<<여러동건물>>"
   },
   {
-   "ident": "Yeongan1hoeisang",
-   "term": "<<연간1회이상>>"
+   "ident": "YeonganQ",
+   "term": "<<연간□>>"
   },
   {
    "ident": "Yeonseodaeri",
@@ -1805,12 +1833,8 @@
    "term": "<<의결권>>"
   },
   {
-   "ident": "Uigyeolgwon3bunui2isanggyeolui",
-   "term": "<<의결권3분의2이상결의>>"
-  },
-  {
-   "ident": "Uigyeolgwon5bunui4isanggyeolui",
-   "term": "<<의결권5분의4이상결의>>"
+   "ident": "UigyeolgwonQGyeolui",
+   "term": "<<의결권□결의>>"
   },
   {
    "ident": "Uigyeolgwonja",
@@ -2009,8 +2033,8 @@
    "term": "<<재판확정경매신청가능>>"
   },
   {
-   "ident": "Jaepanhwakjeongil6gaewolgyeonggwa",
-   "term": "<<재판확정일6개월경과>>"
+   "ident": "JaepanhwakjeongilQGyeonggwa",
+   "term": "<<재판확정일□경과>>"
   },
   {
    "ident": "Jeochok",
@@ -2177,96 +2201,12 @@
    "term": "<<정함/1>>"
   },
   {
-   "ident": "Je11jobuteoje18jo",
-   "term": "<<제11조부터제18조>>"
-  },
-  {
-   "ident": "Je12jo",
-   "term": "<<제12조>>"
-  },
-  {
-   "ident": "Je12jobiyul",
-   "term": "<<제12조비율>>"
-  },
-  {
-   "ident": "Je15joui2gyeongu",
-   "term": "<<제15조의2경우>>"
-  },
-  {
-   "ident": "Je15joje1hangbonmungyeongu",
-   "term": "<<제15조제1항본문경우>>"
-  },
-  {
-   "ident": "Je17jo",
-   "term": "<<제17조>>"
-  },
-  {
-   "ident": "Je1joui2je1hangje1hoyongdo",
-   "term": "<<제1조의2제1항제1호용도>>"
-  },
-  {
-   "ident": "Je1hanggigan",
-   "term": "<<제1항기간>>"
-  },
-  {
-   "ident": "Je1hangdanseogyeongu",
-   "term": "<<제1항단서경우>>"
-  },
-  {
-   "ident": "Je1hangsincheong",
-   "term": "<<제1항신청>>"
-  },
-  {
-   "ident": "Je1hangsincheong1",
-   "term": "<<제1항신청/1>>"
-  },
-  {
-   "ident": "Je1hanguigyeongu",
-   "term": "<<제1항의경우>>"
-  },
-  {
-   "ident": "Je1hanghaedanggubunsoyuja",
-   "term": "<<제1항해당구분소유자>>"
-  },
-  {
-   "ident": "Je20jo2hangbonmungyeongu",
-   "term": "<<제20조2항본문경우>>"
-  },
-  {
-   "ident": "Je25johaengwi",
-   "term": "<<제25조행위>>"
-  },
-  {
    "ident": "Je3ja",
    "term": "<<제3자>>"
   },
   {
    "ident": "Je3jadaehangbulga",
    "term": "<<제3자대항불가>>"
-  },
-  {
-   "ident": "Je3joje3hang",
-   "term": "<<제3조제3항>>"
-  },
-  {
-   "ident": "Je48jojunyong",
-   "term": "<<제48조준용>>"
-  },
-  {
-   "ident": "Je49jojunyong",
-   "term": "<<제49조준용>>"
-  },
-  {
-   "ident": "Je4hangmaedoja",
-   "term": "<<제4항매도자>>"
-  },
-  {
-   "ident": "Je56josingo",
-   "term": "<<제56조신고>>"
-  },
-  {
-   "ident": "Je5joje1hanghaengwi",
-   "term": "<<제5조제1항행위>>"
   },
   {
    "ident": "Jegeo",
@@ -2879,6 +2819,10 @@
   {
    "ident": "Hoegyeyeondojongryo",
    "term": "<<회계연도종료>>"
+  },
+  {
+   "ident": "HoegyeyeondohuQ",
+   "term": "<<회계연도후□>>"
   },
   {
    "ident": "Hoedap",

@@ -15,7 +15,6 @@ opaque Gongdongchamyeo1 : World → Entity → Prop
 opaque Gwangyegigwanhyeopui : World → Entity → Entity → Prop
 opaque Gyujejeonghapseonggeomto1 : World → Entity → Prop
 opaque Gyujejeonghapseonggeomtoyocheong1 : World → Entity → Prop
-opaque Gigan5nyeonmada : World → Entity → Prop
 opaque Gisul : World → Entity → Prop
 opaque Gijunbujeokhap1 : World → Entity → Prop
 opaque Bowanbaljeon : World → Entity → Prop
@@ -46,6 +45,8 @@ opaque Hyeoksinjepumgaebaljiwon : World → Entity → Prop
 opaque Hyeopryeok1 : World → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
 opaque Huimang : World → Entity → Prop
+
+opaque GiganQMada : Quantity.Value → World → Entity → Prop
 
 opaque Giban : World → Entity → Entity → Prop
 
@@ -281,8 +282,6 @@ opaque Jeonmuninryeokgyoyuk : World → Entity → Prop
 
 opaque Gigwanjijeongsayu : World → Entity → Prop
 
-opaque Gigan1nyeoninae : World → Entity → Prop
-
 opaque DelegatedJijeonggijunjeolcha : World → Entity → Prop
 def DelegatedJijeonggijunjeolcha.delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "전문인력 양성기관의 지정 기준ㆍ절차 및 지정 취소 등 조치에 관한 사항" }
@@ -379,7 +378,7 @@ def A5.N1 : NormB (Entity) :=
     kind := .obligation
     subject := fun w x => (Sikpumuiyakpumanjeoncheojang w x)
     cond := fun w x => True
-    act := fun w x => (∃ e c : Entity, ((Gyujegwahakhyeoksingibongyehoeksurip w e c) ∧ Sym.Actor w e x ∧ (Gwangyegigwanhyeopui w e x) ∧ (Gigan5nyeonmada w e))) }
+    act := fun w x => (∃ e c : Entity, ((Gyujegwahakhyeoksingibongyehoeksurip w e c) ∧ Sym.Actor w e x ∧ (Gwangyegigwanhyeopui w e x) ∧ (GiganQMada (.period { years := 5 }) w e))) }
 
 def A5.N2 : NormB (Entity × Entity) :=
   { src := "L012291.A5.P1"

@@ -7,11 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009512
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «3일이내» : World → Entity → Prop
-opaque «4배» : World → Entity → Prop
-opaque «50년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «같거나짧음» : World → Entity → Entity → Prop
 opaque «경우» : World → Entity → Prop
@@ -21,7 +16,6 @@ opaque «공사징수» : World → Entity → Prop
 opaque «과반수찬성/1» : World → Entity → Prop
 opaque «관계행정기관장» : World → Entity → Prop
 opaque «국가또는지방자치단체» : World → Entity → Prop
-opaque «기간2년» : World → Entity → Prop
 opaque «기부반환조건/1» : World → Entity → Prop
 opaque «기부채납/1» : World → Entity → Prop
 opaque «기부채납/3» : World → Entity → Entity → Entity → Prop
@@ -59,14 +53,12 @@ opaque «심의의결사항/1» : World → Entity → Prop
 opaque «연임/1» : World → Entity → Prop
 opaque «요율변경명령» : World → Entity → Entity → Entity → Prop
 opaque «요율신고/1» : World → Entity → Prop
-opaque «원금5년» : World → Entity → Prop
 opaque «위원/1» : World → Entity → Prop
 opaque «위원장/1» : World → Entity → Prop
 opaque «위장» : World → Entity → Prop
 opaque «위탁사업/1» : World → Entity → Prop
 opaque «의결/1» : World → Entity → Prop
 opaque «이» : World → Entity → Prop
-opaque «이자2년» : World → Entity → Prop
 opaque «임기/2» : World → Entity → Entity → Prop
 opaque «임대/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «임명/1» : World → Entity → Prop
@@ -76,7 +68,6 @@ opaque «자료제공요청/1» : World → Entity → Prop
 opaque «작성» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «전대/1» : World → Entity → Prop
-opaque «제1항과태료» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «준공검사/1» : World → Entity → Prop
@@ -93,6 +84,13 @@ opaque «토지및항만시설» : World → Entity → Prop
 opaque «항만시설효율관리필요» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의요청» : World → Entity → Entity → Prop
+
+opaque «□과태료» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «연서□» : Quantity.Value → World → Entity → Prop
+opaque «원금□» : Quantity.Value → World → Entity → Prop
+opaque «이자□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -305,8 +303,6 @@ opaque «해임요청» : World → Entity → Entity → Prop
 opaque «감사요청» : World → Entity → Prop
 
 opaque «특정사안» : World → Entity → Prop
-
-opaque «연서2명이상» : World → Entity → Prop
 
 opaque «업무수행필요자료» : World → Entity → Prop
 
@@ -618,8 +614,6 @@ opaque «사용이용지장없음» : World → Entity → Prop
 
 opaque «활용가치향상가능» : World → Entity → Prop
 
-opaque «국유재산법18조2항적용» : World → Entity → Prop
-
 opaque «영구시설물축조허용» : World → Entity → Prop
 
 opaque «관리» : World → Entity → Entity → Prop
@@ -784,8 +778,6 @@ opaque «대통령령위임사항» : World → Entity → Prop
 def «대통령령위임사항».delegated : Delegated Unit :=
   { src := "L009512.A41", instrument := "대통령령", what := "권한 위임의 방법과 범위(바에 따라)" }
 
-opaque «제39조위반» : World → Entity → Prop
-
 opaque «직무상비밀누설» : World → Entity → Entity → Prop
 
 opaque «직무상비밀» : World → Entity → Prop
@@ -840,7 +832,7 @@ def «토지등» : World → Entity → Prop :=
 
 --| 항만공사법 · L009512.A29.P2 · 정의 «50년이하»
 def «50년이하» : World → Entity → Prop :=
-  fun w g => ((«기간» w g) ∧ (∃ auto1 : Entity, ((«50년» w auto1) ∧ («같거나짧음» w g auto1))))
+  fun w g => ((«기간» w g) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 50 })) ∧ («같거나짧음» w g auto1))))
 
 --| 항만공사법 · L009512.A1 · 규범 N1 (declaration)
 --| 목적 선언 조문으로 설립·육성·이바지를 목적 달성 수단으로 묶은 선언적 규정; 실질 규범 아님
@@ -1204,7 +1196,7 @@ def A11_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원 (y 는 위원회 x 의 비상임위원), 위원회 (x 는 항만위원회)
     subject := fun w (y, x, t) => ((«위원/1» w y) ∧ («위원회» w x))
     --| 조건: 위원 (y 는 위원회 x 의 비상임위원), 연서2명이상 (위원 2명 이상의 연서), 특정사안 (감사요청의 대상이 되는 특정 사안)
-    cond := fun w (y, x, t) => (∃ z : Entity, ((«위원/1» w z) ∧ («연서2명이상» w t) ∧ Sym.«행위자» w t y ∧ («특정사안» w t)))
+    cond := fun w (y, x, t) => (∃ z : Entity, ((«위원/1» w z) ∧ («연서□» (.bound .ge (.count 2 "명")) w t) ∧ Sym.«행위자» w t y ∧ («특정사안» w t)))
     --| 행위: 감사요청 (위원 2명 이상 연서로 감사에게 특정사안 감사를 요청하는 사건), 감사 (x 는 법인·회사 y 의 감사)
     act := fun w (y, x, t) => (∃ g : Entity, ((«감사요청» w g) ∧ Sym.«행위자» w g y ∧ (∃ auto3 : Entity, ((«감사/1» w auto3) ∧ Sym.«상대방» w g auto3)) ∧ Sym.«내용» w g t)) }
 
@@ -1258,7 +1250,7 @@ def A12.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 는 위원의 임기)
-    act := fun w x => ((«임기» w x) ∧ («기간2년» w x)) }
+    act := fun w x => ((«임기» w x) ∧ («기간□» (.period { years := 2 }) w x)) }
 
 --| 항만공사법 · L009512.A12.P1 · 규범 N2 (permission)
 --| 1년 단위 연임 가능
@@ -1499,7 +1491,7 @@ def A18.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 는 위원의 임기)
-    act := fun w x => (∃ auto9 : Entity, ((«3년» w auto9) ∧ («임기/2» w x auto9))) }
+    act := fun w x => (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 3 })) ∧ («임기/2» w x auto9))) }
 
 --| 항만공사법 · L009512.A18.P1 · 규범 N2 (constitutive)
 def A18.N2 : NormB (Entity) :=
@@ -1510,7 +1502,7 @@ def A18.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 는 위원의 임기)
-    act := fun w x => (∃ auto10 : Entity, ((«2년» w auto10) ∧ («임기/2» w x auto10))) }
+    act := fun w x => (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 2 })) ∧ («임기/2» w x auto10))) }
 
 --| 항만공사법 · L009512.A18.P1 · 규범 N3 (permission)
 --| 1년 단위 연임, 임명권자 x
@@ -1520,7 +1512,7 @@ def A18.N3 : NormB (Entity × Entity) :=
     --| 주체: 임원 (x 는 공사의 임원(감사 제외)이다), 사장 (x 는 항만공사의 사장)
     subject := fun w (x, y) => ((«임원» w y) ∧ ¬ («사장» w y))
     --| 조건: 임기 (x 는 위원의 임기)
-    cond := fun w (x, y) => (∃ auto11 : Entity, ((«2년» w auto11) ∧ («임기/2» w y auto11)))
+    cond := fun w (x, y) => (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { years := 2 })) ∧ («임기/2» w y auto11)))
     --| 행위: 연임 (사건 e 는 위원 x 의 연임)
     act := fun w (x, y) => («연임» w x y) }
 
@@ -1769,7 +1761,7 @@ def A24.N6 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, n) => ((«신고» w n) ∧ Sym.«행위자» w n x)
     --| 행위: 신고수리여부통지 (사건 e 는 해양수산부장관이 신고 n 에 대해 수리 여부를 통지하는 행위), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, n) => (∃ e : Entity, ((«신고수리여부통지» w e x n) ∧ (∃ auto18 : Entity, ((«신고인» w auto18) ∧ Sym.«상대방» w e auto18)) ∧ (∃ auto19 : Entity, ((«3일이내» w auto19) ∧ («기간» w auto19))))) }
+    act := fun w (x, n) => (∃ e : Entity, ((«신고수리여부통지» w e x n) ∧ (∃ auto18 : Entity, ((«신고인» w auto18) ∧ Sym.«상대방» w e auto18)) ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.bound .le (.period { days := 3 }))) ∧ («기간» w auto19))))) }
 
 --| 항만공사법 · L009512.A25.P1 · 규범 N1 (constitutive)
 --| 귀속 효과는 자동 발생; 조건의 실시계획 승인은 제22조제1항 참조로 처리
@@ -1969,7 +1961,7 @@ def A28_2.N2 : NormB (Entity × Entity) :=
     --| 조건: 영구시설물축조허용 (e 는 제1항 단서에 따라 영구시설물 축조가 허용된 경우)
     cond := fun w (e, a) => ((«영구시설물축조허용» w e) ∧ Sym.«대상» w e a)
     --| 행위: 국유재산법18조2항적용 (x 는 국유재산법 제18조제2항을 적용받는 축조)
-    act := fun w (e, a) => (∀ r : Entity, ((«국유재산법18조2항적용» w r) → ¬ («적용» w r e))) }
+    act := fun w (e, a) => (∀ r : Entity, ((«□적용» (.ref "L001598.A18.P2") w r) → ¬ («적용» w r e))) }
 
 --| 항만공사법 · L009512.A29.P1 · 규범 N1 (permission)
 def A29.N1 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2177,7 +2169,7 @@ def A34.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w i => True
     --| 행위: 소멸시효완성 (사채 x 의 시효 기간 y 가 경과하여 완성됨)
-    act := fun w i => ((∃ auto27 : Entity, ((«원금5년» w auto27) ∧ («소멸시효완성» w i auto27))) ∧ (∃ auto28 : Entity, ((«이자2년» w auto28) ∧ («소멸시효완성» w i auto28)))) }
+    act := fun w i => ((∃ auto27 : Entity, ((«원금□» (.period { years := 5 }) w auto27) ∧ («소멸시효완성» w i auto27))) ∧ (∃ auto28 : Entity, ((«이자□» (.period { years := 2 }) w auto28) ∧ («소멸시효완성» w i auto28)))) }
 
 --| 항만공사법 · L009512.A34.P4 · 규범 N6 (prohibition)
 def A34.N6 : NormB (Entity × Entity) :=
@@ -2188,7 +2180,7 @@ def A34.N6 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => («사채발행액» w i x)
     --| 행위: 발행액한도 (x 공사 발행액 y 가 자본금과 적립금 합계의 4배 z 를 넘지 않음)
-    act := fun w (x, i) => (∃ auto29 : Entity, ((«4배» w auto29) ∧ («발행액한도» w x i auto29))) }
+    act := fun w (x, i) => (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.times (mkRat 4 1))) ∧ («발행액한도» w x i auto29))) }
 
 --| 항만공사법 · L009512.A34.P5 · 규범 N7 (constitutive)
 --| 위임 슬롯
@@ -2320,7 +2312,7 @@ def A45.N2 : NormB (Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, f) => («해양수산부장관» w x)
     --| 조건: 과태료 (x 는 과태료 처분 대상이다)
-    cond := fun w (x, f) => ((«과태료» w f) ∧ («제1항과태료» w f))
+    cond := fun w (x, f) => ((«과태료» w f) ∧ («□과태료» (.ref "L009512.A45.P1") w f))
     --| 행위: 부과징수 (x 가 과태료를 부과ㆍ징수한다), 위임된과태료절차
     act := fun w (x, f) => (∃ e : Entity, ((«부과징수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f ∧ («위임된과태료절차» w e))) }
 
@@ -2332,7 +2324,8 @@ def A43.P1 : SanctionB :=
     --| 부과 요건: 직무상비밀 (i 는 직무상 알게 된 비밀), 직무상비밀누설 (사건 e 에서 x 가 직무상 알게 된 비밀을 누설하였다)
     trigger := fun w x => (∃ e i : Entity, ((«직무상비밀» w i) ∧ («직무상비밀누설» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.NormB.violatedBy A39.N1 w (x, i, e))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 항만공사법 · L009512.A44 · 징역 (필수, 법원)
 def A44 : SanctionB :=
@@ -2342,7 +2335,8 @@ def A44 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A24.N1 w (x, c)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 항만공사법 · L009512.A24.P3 · 간주 «준공검사 또는 준공인가 등을 받은 것»
 def A24.P3 : Deeming :=

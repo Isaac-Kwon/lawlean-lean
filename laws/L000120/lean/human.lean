@@ -81,6 +81,9 @@ opaque «퇴직공제금지급/2» : World → Entity → Entity → Prop
 opaque «피공제자/2» : World → Entity → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 
+opaque «시효기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Prop
+
 opaque «고용안정지원» : World → Entity → Prop
 
 opaque «직업능력개발지원» : World → Entity → Prop
@@ -688,8 +691,6 @@ opaque «반환금징수권리» : World → Entity → Prop
 opaque «행사» : World → Entity → Entity → Prop
 
 opaque «소멸» : World → Entity → Entity → Prop
-
-opaque «시효기간5년» : World → Entity → Entity → Prop
 
 opaque «민법소멸시효규정» : World → Prop
 
@@ -1459,7 +1460,7 @@ def A9_5.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 작성 (e 는 사람 x 가 문서 y 를 작성하는 사건), 감사 (x 는 법인·회사 y 의 감사), 회계연도종료후2개월이내 (사건 e 가 회계연도 종료 후 2개월 이내에 있음)
-    act := fun w (x, e) => (∃ e : Entity, ((«작성» w e x) ∧ («감사/1» w e) ∧ (OT.evaluative "회계연도 종료 후 2개월 이내" "L000120.A9_5.P2" w e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«작성» w e x) ∧ («감사/1» w e) ∧ («회계연도종료후□» (.bound .le (.period { months := 2 })) w e))) }
 
 --| 건설근로자의 고용개선 등에 관한 법률 · L000120.A9_5.P2 · 규범 N4 (declaration)
 --| 병렬 2/2; 결산 확정이 승인 결과에 따름
@@ -1568,7 +1569,7 @@ def A10_4.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 건설공사 (x 는 건설산업기본법상 건설공사), 사업시작 (x 의 건설공사 y 의 사업시작)
     cond := fun w (x, w', c) => ((«건설공사» w w') ∧ («사업시작» w w' x))
     --| 행위: 신고 (행위 e 가 신고이다), 공제회 (x 는 건설근로자공제회(공제회)), 퇴직공제관계 (x 와 공제회 사이의 퇴직공제 관계 c), 성립 (관계 c 의 성립), 14일이내 (시간 a 에서 행위 e 까지가 14일 이내)
-    act := fun w (x, w', c) => (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto23 : Entity, ((«공제회» w auto23) ∧ Sym.«상대방» w e auto23)) ∧ Sym.«내용» w e c ∧ («퇴직공제관계» w c x) ∧ («성립» w c) ∧ (∃ auto24 : Entity, ((«사업시작일» w auto24) ∧ (Sym.timely "사업시작일부터 14일 이내에" "L000120.A10_4.P1" w auto24 e))))) }
+    act := fun w (x, w', c) => (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto23 : Entity, ((«공제회» w auto23) ∧ Sym.«상대방» w e auto23)) ∧ Sym.«내용» w e c ∧ («퇴직공제관계» w c x) ∧ («성립» w c) ∧ (∃ auto24 : Entity, ((«사업시작일» w auto24) ∧ (Quantity.span .le ({ days := 14 }) w auto24 e))))) }
 
 --| 건설근로자의 고용개선 등에 관한 법률 · L000120.A10_4.P2 · 규범 N2 (permission)
 def A10_4.N2 : NormB (Entity × Entity) :=
@@ -1872,7 +1873,7 @@ def A21.N1 : NormB (Entity) :=
     --| 조건: 퇴직공제금지급권리 (x 는 퇴직공제금을 지급받을 권리), 반환금징수권리 (x 는 반환금을 징수할 권리)
     cond := fun w x => ((«퇴직공제금지급권리» w x) ∨ («반환금징수권리» w x))
     --| 행위: 행사 (e 는 x 가 권리를 행사하는 사건), 시효기간5년 (사건 a 로부터 5년이 지났다 (권리 x 에 대해))
-    act := fun w x => (∃ e : Entity, (((«행사» w e x) ∧ ¬ («시효기간5년» w e x)) → True)) }
+    act := fun w x => (∃ e : Entity, (((«행사» w e x) ∧ ¬ («시효기간□» (.period { years := 5 }) w e x)) → True)) }
 
 --| 건설근로자의 고용개선 등에 관한 법률 · L000120.A21.P2 · 규범 N2 (declaration)
 --| 이 법 외에는 민법을 따른다는 준용. 참조 대상 L001706

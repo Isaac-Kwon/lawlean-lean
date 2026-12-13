@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009181
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
-opaque «경과2년미만» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
 opaque «고시예정» : World → Entity → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
@@ -79,6 +77,9 @@ opaque «피해» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «효율적추진목적» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «경과□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -402,10 +403,6 @@ opaque «명의대여» : World → Entity → Entity → Prop
 opaque «명의알선» : World → Entity → Entity → Prop
 
 opaque «업무정지중수행» : World → Entity → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Prop
-
-opaque «제5호해당» : World → Entity → Prop
 
 opaque «세부기준» : World → Entity → Prop
 def «세부기준».delegated : Delegated Unit :=
@@ -1160,7 +1157,7 @@ def A3.N10 : NormB (Entity × Entity) :=
     --| 조건: 위원 (y 는 심의회 x 의 위원), 심의회 (x 는 농업재해보험심의회), 재해보험전문가 (x 는 재해보험이나 농업에 관한 학식과 경험이 풍부한 사람)
     cond := fun w (x, y) => ((∃ auto3 : Entity, ((«심의회» w auto3) ∧ («위원» w auto3 y))) ∧ («재해보험전문가» w y))
     --| 행위: 임기 (사건 e 는 위원의 임기를 정한 것)
-    act := fun w (x, y) => (∃ e : Entity, ((«임기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto4 : Entity, ((«3년» w auto4) ∧ Sym.«내용» w e auto4)))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«임기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 3 })) ∧ Sym.«내용» w e auto4)))) }
 
 --| 농어업재해보험법 · L009181.A3.P6 · 규범 N11 (declaration)
 def A3.N11 : NormB (Entity × Entity) :=
@@ -1546,7 +1543,7 @@ def A11_4.N4 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: -
-    cond := fun w x => (∃ j : Entity, ((«시험정지또는무효» w j x) ∧ («경과2년미만» w j)))
+    cond := fun w x => (∃ j : Entity, ((«시험정지또는무효» w j x) ∧ («경과□» (.bound .lt (.period { years := 2 })) w j)))
     --| 행위: 응시제한 (c 처분일부터 2년 미경과 시 x 가 자격시험 응시 불가)
     act := fun w x => (∃ j : Entity, («응시제한» w x j)) }
 
@@ -1607,7 +1604,7 @@ def A11_5.N1 : NormB (Entity × Entity) :=
     --| 행위: 자격취소 (행위자 x 가 자격 대상 y 를 취소하는 처분)
     act := fun w (x, y) => («자격취소» w x y)
     --| 면제: 제1호해당 (x 가 제1호에 해당함 (취소 의무 발생)), 제5호해당 (x 가 제5호에 해당함 (취소 의무 발생))
-    exempt := fun w (x, y) => ¬ ((«제1호해당» w y) ∨ («제5호해당» w y)) }
+    exempt := fun w (x, y) => ¬ ((«□해당» (.ref "L009181.A11_5.P1.I1") w y) ∨ («□해당» (.ref "L009181.A11_5.P1.I5") w y)) }
 
 --| 농어업재해보험법 · L009181.A11_6.P1 · 규범 N1 (permission)
 --| 1년 이내 기간을 정하여 명할 수 있음
@@ -2280,7 +2277,8 @@ def A32.P3.I1 : SanctionB :=
     --| 부과 요건: 준용보험안내위반 (x 는 보험안내를 한 자로서 재해보험사업자가 아닌 자가 제10조제2항 준용 보험업법 제95조를 위반한 자)
     trigger := fun w x => («준용보험안내위반» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 농어업재해보험법 · L009181.A32.P3.I2 · 과태료 (필수, 금융위원회)
 def A32.P3.I2 : SanctionB :=
@@ -2290,7 +2288,8 @@ def A32.P3.I2 : SanctionB :=
     --| 부과 요건: 금지행위위반 (x 는 제10조제2항 준용 보험업법 제97조제1항 또는 금융소비자 보호법 제21조를 위반하여 보험계약의 체결 또는 모집에 관한 금지행위를 한 자)
     trigger := fun w x => («금지행위위반» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 농어업재해보험법 · L009181.A32.P3.I3 · 과태료 (필수, 금융위원회)
 def A32.P3.I3 : SanctionB :=
@@ -2300,7 +2299,8 @@ def A32.P3.I3 : SanctionB :=
     --| 부과 요건: 보고서류위반 (x 는 제29조에 따른 보고 또는 관계 서류 제출을 하지 아니하거나 거짓으로 한 자)
     trigger := fun w x => («보고서류위반» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 농어업재해보험법 · L009181 · 간주 «보험사업자»
 def A18.P1 : Deeming :=

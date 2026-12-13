@@ -80,7 +80,6 @@ opaque «전문적수행필요» : World → Entity → Prop
 opaque «정책예산조정권고/1» : World → Entity → Prop
 opaque «정책평가결과» : World → Entity → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
-opaque «제4항제1호해당» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조성» : World → Entity → Prop
 opaque «조치이행/1» : World → Entity → Prop
@@ -100,6 +99,8 @@ opaque «협조요청/1» : World → Entity → Prop
 opaque «확정» : World → Entity → Prop
 opaque «환경조성/1» : World → Entity → Prop
 opaque «회의참석» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «삶의질향상» : World → Entity → Prop
 
@@ -2002,7 +2003,7 @@ def A36.N14 : NormB (Entity × Entity) :=
     --| 주체: 인구전략위원회 (x 는 인구전략위원회)
     subject := fun w (x, y) => («인구전략위원회» w x)
     --| 조건: -
-    cond := fun w (x, y) => ((«업무수행필요» w x) ∧ («관계중앙행정기관장» w y) ∧ ¬ («제4항제1호해당» w y))
+    cond := fun w (x, y) => ((«업무수행필요» w x) ∧ («관계중앙행정기관장» w y) ∧ ¬ («□해당» (.ref "L009933.A36.P4.I1") w y))
     --| 행위: -
     act := fun w (x, y) => (∃ e : Entity, ((«요청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto12 : Entity, ((«회의참석» w auto12) ∧ Sym.«내용» w e auto12)))) }
 

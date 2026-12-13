@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013718
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
-opaque «6개월이내» : World → Entity → Prop
 opaque «개선권고/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «검사실시자» : World → Entity → Entity → Prop
@@ -31,7 +29,6 @@ opaque «대행하다» : World → Entity → Entity → Prop
 opaque «등록결격» : World → Entity → Prop
 opaque «등록취소/1» : World → Entity → Prop
 opaque «따르다/1» : World → Entity → Prop
-opaque «매년1회이상» : World → Entity → Prop
 opaque «변경사실통보/1» : World → Entity → Prop
 opaque «보유/1» : World → Entity → Prop
 opaque «서류교부/1» : World → Entity → Prop
@@ -604,11 +601,7 @@ opaque «피성년후견인등록» : World → Entity → Prop
 
 opaque «파산복권미필» : World → Entity → Prop
 
-opaque «법위반실형종료후2년» : World → Entity → Prop
-
 opaque «법위반집행유예중» : World → Entity → Prop
-
-opaque «등록취소후2년» : World → Entity → Prop
 
 opaque «대표자결격» : World → Entity → Prop
 
@@ -1763,7 +1756,7 @@ def A26.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 등록사항변경 (c 는 개체 x 의 등록사항 중 변경된 것), 변경사유발생 (a 는 사건 c 의 변경 사유가 발생한 것), 변경사항 (c 는 등록사항 중 기후에너지환경부령으로 정하는 사항)
     cond := fun w (x, c, a) => ((«등록사항변경» w c x) ∧ («변경사유발생» w a c) ∧ (OT.evaluative "기후에너지환경부령으로 정하는 사항" "L013718.A26.P2" w c))
     --| 행위: 변경등록 (e 는 등록사항 변경을 등록하는 행위)
-    act := fun w (x, c, a) => (∃ e : Entity, ((«변경등록» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«30일» w auto10) ∧ («기한이내» w a e auto10))))) }
+    act := fun w (x, c, a) => (∃ e : Entity, ((«변경등록» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { days := 30 })) ∧ («기한이내» w a e auto10))))) }
 
 --| 전기안전관리법 · L013718.A26.P3 · 규범 N3 (obligation)
 def A26.N3 : NormB (Entity × Entity × Entity) :=
@@ -1826,7 +1819,7 @@ def A29.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 실태조사 (x 는 전기안전관리업무에 대한 실태조사), 실시 (x 가 실태조사 e 를 실시한다)
-    act := fun w (x, e) => (∃ e : Entity, ((«실태조사» w e) ∧ («실시» w x e) ∧ («매년1회이상» w e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«실태조사» w e) ∧ («실시» w x e) ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 전기안전관리법 · L013718.A29.P2 · 규범 N2 (power)
 def A29.N2 : NormB (Entity × Entity × Entity) :=
@@ -2148,7 +2141,7 @@ def A44.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 위반명령 (x 는 제1항에 따른 명령을 위반함)
     cond := fun w (x, y, e) => (∃ b : Entity, ((«단체» w b) ∧ Sym.«행위자» w b y ∧ («위반명령» w y)))
     --| 행위: 위탁취소 (행위 e 로 x 가 y 의 위탁을 취소한다), 업무정지 (행위 e 로 x 가 y 에 대해 업무정지를 명한다), 정지기간 (사건 e 의 정지기간 6개월 이내 (기후에너지환경부령으로 정함))
-    act := fun w (x, y, e) => (∃ e : Entity, (((«위탁취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («정지기간/1» w e) ∧ («6개월이내» w e))))) }
+    act := fun w (x, y, e) => (∃ e : Entity, (((«위탁취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («정지기간/1» w e) ∧ (Quantity.denotes w e (.bound .le (.period { months := 6 }))))))) }
 
 --| 전기안전관리법 · L013718.A44.P3 · 규범 N3 (power)
 --| 업무정지 명령을 갈음하여 5천만원 이하 과징금. 상한 5천만원은 sanction cap 으로
@@ -2196,7 +2189,8 @@ def A44.P3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A44.N2 w (x, y, e)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과징금", (.bound .le (.money 50000000)))] }
 
 --| 전기안전관리법 · L013718.A47.I2 · 형벌 (필수, 법원)
 def A47.I2 : SanctionB :=
@@ -2206,7 +2200,8 @@ def A47.I2 : SanctionB :=
     --| 부과 요건: 대행자격해당 (x 가 제22조제3항 각 호 중 하나에 해당한다), 전기안전관리대행 (사건 e 가 x 가 전기안전관리업무를 대행한 행위다)
     trigger := fun w x => (∃ e i : Entity, (¬ («대행자격해당» w x i) ∧ («전기안전관리대행» w e x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 전기안전관리법 · L013718.A47.I3 · 형벌 (필수, 법원)
 def A47.I3 : SanctionB :=
@@ -2216,7 +2211,8 @@ def A47.I3 : SanctionB :=
     --| 부과 요건: 등록증보유 (x 가 제26조제1항 등록을 마쳤다), 전기안전관리업무수행 (사건 e 가 x 가 전기안전관리업무를 수행한 행위다)
     trigger := fun w x => (∃ e i : Entity, (¬ («등록증보유» w x i) ∧ («전기안전관리업무수행» w e x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 전기안전관리법 · L013718.A47.I4 · 형벌 (필수, 법원)
 def A47.I4 : SanctionB :=
@@ -2226,7 +2222,8 @@ def A47.I4 : SanctionB :=
     --| 부과 요건: 거짓부정등록 (사건 e 가 x 가 거짓이나 부정한 방법으로 등록 또는 변경등록을 한 행위다)
     trigger := fun w x => (∃ e : Entity, («거짓부정등록» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 전기안전관리법 · L013718.A48 · 벌금 (필수, 법원)
 def A48.N1 : SanctionB :=
@@ -2236,7 +2233,8 @@ def A48.N1 : SanctionB :=
     --| 부과 요건: 전기안전관리자 (x 는 전기안전관리자), 선임하지않다 (x 가 전기안전관리자 y 를 선임하지 아니하다)
     trigger := fun w x => (∃ y : Entity, ((«전기안전관리자» w y) ∧ («선임하지않다» w x y)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 전기안전관리법 · L013718.A50 · 벌금 (필수, 법원)
 def A50.N1 : SanctionB :=
@@ -2246,7 +2244,8 @@ def A50.N1 : SanctionB :=
     --| 부과 요건: 검사거부 (x 가 사건 e 에서 검사를 거부·방해 또는 기피한다)
     trigger := fun w x => (∃ e : Entity, («검사거부» w e x))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 1000000)))] }
 
 --| 전기안전관리법 · L013718.A51 · 벌금 (필수, 법원)
 def A51 : SanctionB :=

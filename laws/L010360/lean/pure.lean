@@ -336,7 +336,7 @@ def A9.N3 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e, y) => (Jibangjachidancheuijang w x)
     cond := fun w (x, e, y) => True
-    act := fun w (x, e, y) => ((∃ e : Entity, ((Dokseohaengsagaechoe w e x) ∧ (Dokseohaengsa w e) ∧ (OT.evaluative "매년 1회 이상" "L010360.A9.P2" w e))) ∨ (∃ y : Entity, ((Dokseogwanryeongigwandanche w y) ∧ (Dokseohaengsajiwon w e x y)))) }
+    act := fun w (x, e, y) => ((∃ e : Entity, ((Dokseohaengsagaechoe w e x) ∧ (Dokseohaengsa w e) ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) ∨ (∃ y : Entity, ((Dokseogwanryeongigwandanche w y) ∧ (Dokseohaengsajiwon w e x y)))) }
 
 def A10.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L010360.A10.P1"

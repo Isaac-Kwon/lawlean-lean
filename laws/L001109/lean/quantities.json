@@ -1,0 +1,77 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 3,
+  "typed_denotes": 1,
+  "typed_generic": 1,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수4",
+   "owner": "A10_2.N4",
+   "src": "L001109.A10_2.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A10_2.N5",
+   "src": "L001109.A10_2.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A10_2.N6",
+   "src": "L001109.A10_2.P4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항보고서",
+   "owner": "A12.N2",
+   "src": "L001109.A12.P2",
+   "status": "typed",
+   "stem": "□보고서",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001109.A12.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "경과3년",
+   "owner": "A15.N2",
+   "src": "L001109.A15.P2",
+   "status": "typed",
+   "stem": "경과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  }
+ ]
+}

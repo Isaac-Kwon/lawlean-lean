@@ -1,0 +1,43 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 1,
+  "typed_denotes": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수19",
+   "owner": "def:청년",
+   "src": "L013672.A3.I1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수34",
+   "owner": "def:청년",
+   "src": "L013672.A3.I1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1주",
+   "owner": "A7.N2",
+   "src": "L013672.A7",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "weeks": 1
+    }
+   ]
+  }
+ ]
+}

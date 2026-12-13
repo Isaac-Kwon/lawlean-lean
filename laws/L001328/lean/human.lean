@@ -74,10 +74,6 @@ opaque «자녀» : World → Entity → Entity → Prop
 opaque «자료확인필요» : World → Entity → Prop
 opaque «장손자녀자녀/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제1항해당» : World → Entity → Prop
-opaque «제3항유족» : World → Entity → Prop
-opaque «제3호미정» : World → Entity → Prop
-opaque «제5조제1항순위» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «지급/1» : World → Entity → Prop
 opaque «지급여부» : World → Entity → Prop
@@ -91,6 +87,13 @@ opaque «충족» : World → Entity → Prop
 opaque «취업지원/1» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
+
+opaque «□미정» : Quantity.Value → World → Entity → Prop
+opaque «□순위» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□유족» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□환수» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «법통계승» : World → Entity → Prop
 
@@ -464,8 +467,6 @@ opaque «준용» : World → Entity → Entity → Entity → Prop
 
 opaque «특별규정있음» : World → Prop
 
-opaque «가구당3명취업» : World → Entity → Entity → Prop
-
 opaque «정하다대통령령» : World → Entity → Prop
 def «정하다대통령령».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "질병·장애·고령 등의 기준과 취업지원에 필요한 사항" }
@@ -512,8 +513,6 @@ opaque «보상금수급선순위유족» : World → Entity → Prop
 opaque «국가보훈부령정함» : World → Entity → Prop
 def «국가보훈부령정함».delegated : Delegated Unit :=
   { src := "L001328.A17.P7", instrument := "국가보훈부령", what := "진료 또는 진료비 지원의 방법·절차·범위 및 상한 등 의료지원 기준" }
-
-opaque «국가유공자예우법제45조» : World → Entity → Prop
 
 opaque «대부» : World → Entity → Entity → Prop
 
@@ -765,8 +764,6 @@ opaque «환수» : World → Entity → Entity → Prop
 
 opaque «면제결정» : World → Entity → Entity → Prop
 
-opaque «제35조환수» : World → Entity → Entity → Prop
-
 opaque «기간» : World → Entity → Prop
 
 opaque «지방자치단체» : World → Entity → Prop
@@ -915,8 +912,6 @@ opaque «자료정보목적외» : World → Entity → Entity → Prop
 
 opaque «미수범처벌» : World → Entity → Prop
 
-opaque «제40조위반» : World → Entity → Prop
-
 opaque «고용» : World → Entity → Prop
 
 opaque «기피» : World → Entity → Entity → Prop
@@ -1029,7 +1024,7 @@ def A4_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 창설 (x 는 가족관계 등록 창설 사건)
     cond := fun w (x, e, y, a) => ((«창설» w y) ∧ («안» w a))
     --| 행위: 제기 (사건 e 로 x 가 y 의 소를 제기함), 인지청구의소 (x 는 인지청구의 소), 2년내 (사건 a 를 안 날부터 e 까지 2년 이내)
-    act := fun w (x, e, y, a) => (∃ e : Entity, ((«제기» w e x) ∧ (∃ auto6 : Entity, ((«인지청구의소» w auto6) ∧ Sym.«대상» w e auto6)) ∧ (Sym.timely "안 날부터 2년 내에" "L001328.A4_2.P2" w a e))) }
+    act := fun w (x, e, y, a) => (∃ e : Entity, ((«제기» w e x) ∧ (∃ auto6 : Entity, ((«인지청구의소» w auto6) ∧ Sym.«대상» w e auto6)) ∧ (Quantity.span .le ({ years := 2 }) w a e))) }
 
 --| 독립유공자예우에 관한 법률 · L001328.A5.P2 · 규범 N1 (declaration)
 def A5.N1 : NormB (Entity × Entity) :=
@@ -1265,7 +1260,7 @@ def A12.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 순위 (x 의 유족 순위는 y 이다)
-    act := fun w x => (∃ o : Entity, ((«순위» w x o) ∧ («제5조제1항순위» w o))) }
+    act := fun w x => (∃ o : Entity, ((«순위» w x o) ∧ («□순위» (.ref "L001328.A5.P1") w o))) }
 
 --| 독립유공자예우에 관한 법률 · L001328.A12.P4 · 규범 N4 (obligation)
 --| 같은 순위 2명 이상 시 구분 지급 (하위 호로 분해)
@@ -1275,7 +1270,7 @@ def A12.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, z) => («행정청» w x)
     --| 조건: 같은순위자 (x 와 y 는 같은 순위의 유족이다)
-    cond := fun w (x, y, z) => ((«같은순위자» w y z) ∧ («제3항유족» w y) ∧ («제3항유족» w z))
+    cond := fun w (x, y, z) => ((«같은순위자» w y z) ∧ («□유족» (.ref "L001328.A12.P3") w y) ∧ («□유족» (.ref "L001328.A12.P3") w z))
     --| 행위: 지급 (사건 e 에서 개체 x 가 개체 y 에게 보상금을 지급한다)
     act := fun w (x, y, z) => (∃ e : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e y ∧ («구분지급» w e))) }
 
@@ -1319,7 +1314,7 @@ def A12.N9 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («행정청» w x)
     --| 조건: -
-    cond := fun w (x, y) => ((«미정» w y) ∧ (∀ z : Entity, ((«제3호미정» w z) → True)))
+    cond := fun w (x, y) => ((«미정» w y) ∧ (∀ z : Entity, ((«□미정» (.ref "L001328.A12.P4.I3") w z) → True)))
     --| 행위: 지급 (사건 e 에서 개체 x 가 개체 y 에게 보상금을 지급한다), 나이많음 (x 가 y 보다 나이가 많다)
     act := fun w (x, y) => (∃ z : Entity, (∃ e : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e y ∧ («나이많음» w y z)))) }
 
@@ -1909,7 +1904,7 @@ def A22.N2 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, y) => («국가» w x)
     --| 조건: 수송시설 (x 는 수송시설), 무료또는할인제공 (사람 x 가 수송시설 i 를 무료 또는 할인된 요금으로 이용하도록 제공함), 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
-    cond := fun w (x, y) => (∃ i : Entity, ((«수송시설» w i) ∧ («무료또는할인제공» w y i) ∧ («사람» w y) ∧ («제1항해당» w y)))
+    cond := fun w (x, y) => (∃ i : Entity, ((«수송시설» w i) ∧ («무료또는할인제공» w y i) ∧ («사람» w y) ∧ («□해당» (.ref "L001328.A22.P1") w y)))
     --| 행위: 보조금지급 (국가 x 가 사람 y 에게 보조금을 지급함)
     act := fun w (x, y) => (∃ m : Entity, («보조금지급» w x y)) }
 
@@ -2080,7 +2075,7 @@ def A36.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 국가보훈부장관 (x 는 국가보훈부장관)
     subject := fun w (x, i, k, c, e) => («국가보훈부장관» w x)
     --| 조건: 보상받음 (x 가 보상 i 를 받았다), 보상사유소멸 (i 의 보상 사유 k 가 소급하여 소멸했다), 책임없는사유 (보상 원인 k 가 x 에게 책임이 없는 사유이다), 보훈급여금등 (c 는 보훈급여금등이다), 제35조환수 (제35조 환수 요건이 성립한다)
-    cond := fun w (x, i, k, c, e) => (∃ y : Entity, ((«보상받음» w y i) ∧ («보상사유소멸» w i k) ∧ («책임없는사유» w k y) ∧ («보훈급여금등» w c) ∧ («제35조환수» w e c)))
+    cond := fun w (x, i, k, c, e) => (∃ y : Entity, ((«보상받음» w y i) ∧ («보상사유소멸» w i k) ∧ («책임없는사유» w k y) ∧ («보훈급여금등» w c) ∧ («□환수» (.ref "L001328.A35") w e c)))
     --| 행위: 면제결정 (사건 e 로 보훈급여금등 c 를 면제한다)
     act := fun w (x, i, k, c, e) => («면제결정» w e c)
     --| 면제: -
@@ -2289,7 +2284,7 @@ def A43.P3 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => (∀ x : Entity, («사람» w x))
     --| 부과 요건: 제40조위반 (x 가 제40조제1항을 위반함 (명목지원 영리단체 조직·단체적행동 금지 위반))
-    trigger := fun w x => (∀ x : Entity, («제40조위반» w x))
+    trigger := fun w x => (∀ x : Entity, («□위반» (.ref "L001328.A40") w x))
     capOk := fun w x m => True
     violates := [] }
 
@@ -2301,7 +2296,8 @@ def A44.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => («고용명령불이행» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 독립유공자예우에 관한 법률 · L001328 · 간주 «자녀»
 def A5.P3 : Deeming :=

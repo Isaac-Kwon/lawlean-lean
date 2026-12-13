@@ -36,6 +36,8 @@ opaque «충당/1» : World → Entity → Prop
 opaque «충당되는잉여금» : World → Entity → Prop
 opaque «퇴직» : World → Entity → Prop
 
+opaque «다음연도□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국가» : World → Entity → Prop
 
 opaque «한국재정정보원» : World → Entity → Prop
@@ -583,7 +585,7 @@ def A12.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 결산서 (x 는 해당 회계연도의 결산서), 회계감사인감사 (사건 e 가 회계감사인의 감사(공공기관 운영법 제43조제1항)), 이사회의결 (이사회의 의결 사건)
     cond := fun w (x, s, e) => ((«결산서» w s) ∧ («회계감사인감사» w e s) ∧ («이사회의결» w e))
     --| 행위: 기획예산처장관 (x 는 기획예산처장관), 결산서 (x 는 해당 회계연도의 결산서), 다음연도2월말 (사건 e 가 다음 회계연도 2월 말일까지 있음), 승인 (기획예산처장관이 승인한 사건 e 와 사업 x), 다음연도3월말 (사건 e 가 다음 회계연도 3월 말일까지 있음), 결산확정 (결산을 확정한 상태)
-    act := fun w (x, s, e) => (∃ b : Entity, (∃ e2 c : Entity, ((«제출» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 b ∧ («기획예산처장관» w b) ∧ Sym.«내용» w e2 c ∧ («결산서» w c) ∧ (Sym.evaluative2 "다음 회계연도 2월 말일까지" "L012516.A12.P2" w e2 e2) ∧ (∃ e3 : Entity, ((«승인/1» w e3) ∧ Sym.«행위자» w e3 b ∧ (Sym.evaluative2 "3월 말일까지" "L012516.A12.P2" w e3 e3) ∧ (∃ e4 : Entity, ((«결산확정» w e4) ∧ Sym.«행위자» w e4 x))))))) }
+    act := fun w (x, s, e) => (∃ b : Entity, (∃ e2 c : Entity, ((«제출» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 b ∧ («기획예산처장관» w b) ∧ Sym.«내용» w e2 c ∧ («결산서» w c) ∧ («다음연도□» (.dayOfYear 2 0) w e2 e2) ∧ (∃ e3 : Entity, ((«승인/1» w e3) ∧ Sym.«행위자» w e3 b ∧ («다음연도□» (.dayOfYear 3 0) w e3 e3) ∧ (∃ e4 : Entity, ((«결산확정» w e4) ∧ Sym.«행위자» w e4 x))))))) }
 
 --| 한국재정정보원법 · L012516.A13 · 규범 N1 (obligation)
 --| 우선 충당: 이월손실금이 있는 한 우선 적용
@@ -714,7 +716,8 @@ def A20 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A16.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한국재정정보원법 · L012516.A21.P1 · 과태료 (필수, 기획예산처장관)
 def A21.P1 : SanctionB :=
@@ -724,7 +727,8 @@ def A21.P1 : SanctionB :=
     --| 부과 요건: 명칭사용 (x 가 명칭 n 을 사용한다), 한국재정정보원명칭 (n 은 한국재정정보원이라는 명칭이다), 한국재정정보원 (x 는 이 법에 따라 설립되는 한국재정정보원)
     trigger := fun w x => (∃ n : Entity, ((«명칭사용» w x n) ∧ («한국재정정보원명칭» w n) ∧ ¬ («한국재정정보원» w x)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 한국재정정보원법 · L012516.A18 · 간주 «공무원»
 def A18 : Deeming :=

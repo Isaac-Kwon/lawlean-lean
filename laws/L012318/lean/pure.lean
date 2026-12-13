@@ -413,10 +413,6 @@ opaque Jeongboyuchul : World → Entity → Entity → Prop
 
 opaque Wibangeumjihaengwi : World → Entity → Entity → Prop
 
-opaque Jingyeok5nyeoniha : World → Entity → Prop
-
-opaque Beolgeum5cheonmaniha : World → Entity → Prop
-
 opaque Haengwi : World → Entity → Prop
 
 opaque Geomsa : World → Entity → Prop

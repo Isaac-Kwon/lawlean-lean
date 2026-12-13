@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000887
 open Lawlean Lawlean.Sym
 
-opaque «1회한정» : World → Entity → Prop
 opaque «감독/1» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
@@ -43,8 +42,6 @@ opaque «자금» : World → Entity → Prop
 opaque «재단발행채권» : World → Entity → Prop
 opaque «재단의직원» : World → Entity → Prop
 opaque «적립/4» : World → Entity → Entity → Entity → Entity → Prop
-opaque «제19조제1항각호사업» : World → Entity → Prop
-opaque «제2항기간» : World → Entity → Prop
 opaque «주거복지증진» : World → Entity → Prop
 opaque «지급» : World → Entity → Prop
 opaque «지급이자/1» : World → Entity → Prop
@@ -61,6 +58,12 @@ opaque «학교법인청산/1» : World → Entity → Prop
 opaque «학생» : World → Entity → Prop
 opaque «회계» : World → Entity → Prop
 opaque «회계연도» : World → Entity → Prop
+
+opaque «□각호사업» : Quantity.Value → World → Entity → Prop
+opaque «□기간» : Quantity.Value → World → Entity → Prop
+opaque «□한정» : Quantity.Value → World → Entity → Prop
+opaque «기간상한□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
 
 opaque «재단설립» : World → Entity → Prop
 
@@ -150,8 +153,6 @@ opaque «이사» : World → Entity → Entity → Prop
 
 opaque «임원» : World → Entity → Prop
 
-opaque «임기3년» : World → Entity → Prop
-
 opaque «연임가능» : World → Entity → Prop
 
 opaque «이사장» : World → Entity → Prop
@@ -223,8 +224,6 @@ opaque «국유재산» : World → Entity → Prop
 opaque «재단사업» : World → Entity → Prop
 
 opaque «허가기간» : World → Entity → Prop
-
-opaque «기간상한30년» : World → Entity → Prop
 
 opaque «갱신» : World → Entity → Entity → Prop
 
@@ -579,7 +578,7 @@ def A8.N1 : NormB (Entity) :=
     --| 주체: 임원 (x 는 재단의 임원이다)
     subject := fun w x => («임원» w x)
     --| 조건: 임기3년 (x 의 임기는 3년이다)
-    cond := fun w x => («임기3년» w x)
+    cond := fun w x => («임기□» (.period { years := 3 }) w x)
     --| 행위: 연임가능 (x 는 연임할 수 있다)
     act := fun w x => («연임가능» w x) }
 
@@ -728,7 +727,7 @@ def A16.N3 : NormB (Entity × Entity) :=
     --| 조건: 재단사업 (제19조의2제1호 사업)
     cond := fun w (x, y) => («재단사업» w y)
     --| 행위: 허가기간 (대부 및 사용ㆍ수익허가의 기간), 기간상한30년 (허가기간이 30년 이내임)
-    act := fun w (x, y) => ((«허가기간» w y) ∧ («기간상한30년» w y)) }
+    act := fun w (x, y) => ((«허가기간» w y) ∧ («기간상한□» (.period { years := 30 }) w y)) }
 
 --| 한국사학진흥재단법 · L000887.A16.P3 · 규범 N4 (power)
 --| 기간 범위에서 1회 갱신
@@ -738,9 +737,9 @@ def A16.N4 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, y) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 허가기간 (대부 및 사용ㆍ수익허가의 기간)
-    cond := fun w (x, y) => ((«허가기간» w y) ∧ («제2항기간» w y))
+    cond := fun w (x, y) => ((«허가기간» w y) ∧ («□기간» (.ref "L000887.A16.P2") w y))
     --| 행위: 갱신 (허가기간을 갱신함)
-    act := fun w (x, y) => ((«갱신» w x y) ∧ («1회한정» w y)) }
+    act := fun w (x, y) => ((«갱신» w x y) ∧ («□한정» (.count 1 "회") w y)) }
 
 --| 한국사학진흥재단법 · L000887.A17.P1 · 규범 N1 (declaration)
 --| 재단의 사업 수행에 필요한 자금 충당 목적은 declaration 의 맥락으로만 기록
@@ -866,7 +865,7 @@ def A21.N1 : NormB (Entity × Entity) :=
     --| 주체: 사학기관 (이 법상 사학기관)
     subject := fun w (x, k) => («사학기관» w x)
     --| 조건: 자금융자 (사건 e 가 개체 i 에 대한 사학지원계정 자금 융자 (제19조제1항 각 호 사업))
-    cond := fun w (x, k) => ((«자금융자» w k x) ∧ («제19조제1항각호사업» w k))
+    cond := fun w (x, k) => ((«자금융자» w k x) ∧ («□각호사업» (.ref "L000887.A19.P1") w k))
     --| 행위: 담보없이융자 (c 는 사건 k 의 자금 융자가 담보 없이 이루어짐)
     act := fun w (x, k) => («담보없이융자» w k x) }
 
@@ -1082,7 +1081,8 @@ def A32.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A5.N1 w (x, x, x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 한국사학진흥재단법 · L000887 · 간주 «공무원»
 def A14 : Deeming :=

@@ -59,6 +59,8 @@ opaque Pohamsahang1 : World → Entity → Prop
 opaque Haeoesuchulhongbobangan : World → Entity → Prop
 opaque Hyeonhwanggwajeonmang : World → Entity → Prop
 
+opaque QDanwi : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Gongikgachi : World → Entity → Prop
@@ -124,8 +126,6 @@ opaque Chujinsiljeok : World → Entity → Entity → Prop
 opaque Jaryo : World → Entity → Entity → Prop
 
 opaque Gwangyegigwanjang : World → Entity → Prop
-
-opaque T5nyeondanwi : World → Entity → Prop
 
 opaque Maenyeon : World → Entity → Prop
 
@@ -442,7 +442,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L013570.A5.P1"
     kind := .obligation
     subject := fun w (x, c, e) => (Nongrimchuksansikpumbujanggwan w x)
-    cond := fun w (x, c, e) => ((T5nyeondanwi w e) ∧ (Surip w e x c) ∧ (Jonghapgyehoek1 w c))
+    cond := fun w (x, c, e) => ((QDanwi (.period { years := 5 }) w e) ∧ (Surip w e x c) ∧ (Jonghapgyehoek1 w c))
     act := fun w (x, c, e) => (Surip w e x c) }
 
 def A5.N2 : NormB (Entity × Entity) :=

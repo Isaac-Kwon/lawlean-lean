@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001746
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
-opaque «60일» : World → Entity → Prop
-opaque «9월30일» : World → Entity → Prop
 opaque «가해자» : World → Entity → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «거부/1» : World → Entity → Prop
@@ -42,7 +39,6 @@ opaque «대표» : World → Entity → Prop
 opaque «독촉/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «두다» : World → Entity → Prop
 opaque «따름» : World → Entity → Prop
-opaque «매년1회이상» : World → Entity → Prop
 opaque «면책사유» : World → Entity → Entity → Prop
 opaque «명령/3» : World → Entity → Entity → Entity → Prop
 opaque «반환대상» : World → Entity → Entity → Prop
@@ -118,7 +114,6 @@ opaque «절차사항정함/3» : World → Entity → Entity → Entity → Pro
 opaque «정보제공» : World → Entity → Prop
 opaque «정보제공가능/1» : World → Entity → Prop
 opaque «정보제공기록/1» : World → Entity → Prop
-opaque «제30조제1항제1호또는제2호해당» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공/3» : World → Entity → Entity → Entity → Prop
 opaque «제공요청/1» : World → Entity → Prop
@@ -160,6 +155,12 @@ opaque «회계» : World → Entity → Prop
 opaque «회의» : World → Entity → Prop
 opaque «훼손» : World → Entity → Entity → Prop
 
+opaque «□또는□해당» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□자동차» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «사유소멸후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «시정명령불이행□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적조항» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
@@ -197,8 +198,6 @@ opaque «자살행위» : World → Entity → Prop
 opaque «고의행위» : World → Entity → Entity → Prop
 
 opaque «자기운행자» : World → Entity → Prop
-
-opaque «제3조적용» : World → Entity → Prop
 
 opaque «민법적용» : World → Entity → Prop
 
@@ -714,8 +713,6 @@ opaque «해체재활용인수» : World → Entity → Prop
 
 opaque «건설기계해체인수» : World → Entity → Prop
 
-opaque «제5조제4항자동차» : World → Entity → Prop
-
 opaque «이중가입» : World → Entity → Entity → Prop
 
 opaque «운행불능» : World → Entity → Prop
@@ -916,8 +913,6 @@ opaque «거짓부정지정» : World → Entity → Prop
 opaque «요건불충족» : World → Entity → Prop
 
 opaque «분리경리위반» : World → Entity → Prop
-
-opaque «시정명령불이행3회» : World → Entity → Prop
 
 opaque «업무수행불능» : World → Entity → Prop
 
@@ -1437,8 +1432,6 @@ opaque «납부기간내» : World → Entity → Entity → Prop
 
 opaque «부득이사유» : World → Entity → Entity → Prop
 
-opaque «사유소멸후5일내» : World → Entity → Entity → Prop
-
 opaque «불복» : World → Entity → Prop
 
 opaque «납부기간중» : World → Entity → Entity → Prop
@@ -1501,7 +1494,7 @@ def A4.N1 : NormB (Entity) :=
     --| 주체: 자기운행자 (x 는 자기를 위하여 자동차를 운행하는 자)
     subject := fun w x => («자기운행자» w x)
     --| 조건: 자기운행자 (x 는 자기를 위하여 자동차를 운행하는 자), 손해배상책임 (x 는 사건 e 로 생긴 손해를 배상할 책임을 진다), 제3조적용 (x 의 손해배상책임에 제3조가 적용되는 경우)
-    cond := fun w x => ((«자기운행자» w x) ∧ («손해배상책임/1» w x) ∧ ¬ («제3조적용» w x))
+    cond := fun w x => ((«자기운행자» w x) ∧ («손해배상책임/1» w x) ∧ ¬ («□적용» (.ref "L001746.A3") w x))
     --| 행위: 민법적용 (x 의 손해배상책임에 「민법」이 적용됨)
     act := fun w x => («민법적용» w x) }
 
@@ -2017,7 +2010,7 @@ def A15_2.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기는 y 이다)
-    act := fun w x => (∃ auto9 : Entity, ((«3년» w auto9) ∧ («임기» w x auto9)))
+    act := fun w x => (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 3 })) ∧ («임기» w x auto9)))
     --| 면제: -
     exempt := fun w x => (∃ e : Entity, («사임» w e x)) }
 
@@ -2030,7 +2023,7 @@ def A15_2.N6 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 개최 (사건 e 로 회의를 개최한다), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, e) => (∃ e : Entity, ((∃ auto10 : Entity, ((«회의» w auto10) ∧ («개최» w e auto10))) ∧ Sym.«행위자» w e x ∧ (∃ auto11 : Entity, ((«매년1회이상» w auto11) ∧ («기간/2» w e auto11))))) }
+    act := fun w (x, e) => (∃ e : Entity, ((∃ auto10 : Entity, ((«회의» w auto10) ∧ («개최» w e auto10))) ∧ Sym.«행위자» w e x ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.bound .ge (.freq 1 { years := 1 }))) ∧ («기간/2» w e auto11))))) }
 
 --| 자동차손해배상 보장법 · L001746.A15_2.P6 · 규범 N7 (obligation)
 def A15_2.N7 : NormB (Entity × Entity) :=
@@ -2041,7 +2034,7 @@ def A15_2.N7 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 정하다 (사건 e 로 사항 y 를 정한다), 정비요금사항 (x 는 정비요금 산정에 관한 사항), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e) => (∃ e : Entity, ((∃ auto12 : Entity, ((«정비요금사항» w auto12) ∧ («정하다» w e auto12))) ∧ Sym.«행위자» w e x ∧ (∃ auto13 : Entity, ((«9월30일» w auto13) ∧ («기한» w e auto13))))) }
+    act := fun w (x, e) => (∃ e : Entity, ((∃ auto12 : Entity, ((«정비요금사항» w auto12) ∧ («정하다» w e auto12))) ∧ Sym.«행위자» w e x ∧ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.dayOfYear 9 30)) ∧ («기한» w e auto13))))) }
 
 --| 자동차손해배상 보장법 · L001746.A15_2.P7 · 규범 N8 (permission)
 def A15_2.N8 : NormB (Entity × Entity) :=
@@ -2050,7 +2043,7 @@ def A15_2.N8 : NormB (Entity × Entity) :=
     --| 주체: 협의회위원장 (x 는 협의회의 위원장)
     subject := fun w (x, e) => («협의회위원장» w x)
     --| 조건: 기한경과 (사건 a 로부터 기한 e 가 지났다), 정비요금사항 (x 는 정비요금 산정에 관한 사항), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    cond := fun w (x, e) => ((∃ auto14 : Entity, ((«정비요금사항» w auto14) ∧ («기한경과» w e auto14))) ∧ (∃ auto15 : Entity, ((«60일» w auto15) ∧ («기한» w e auto15))))
+    cond := fun w (x, e) => ((∃ auto14 : Entity, ((«정비요금사항» w auto14) ∧ («기한경과» w e auto14))) ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { days := 60 })) ∧ («기한» w e auto15))))
     --| 행위: 표결부치 (사건 e 로 y 를 표결에 부친다), 심의촉진안 (x 는 정비요금에 대한 심의촉진안)
     act := fun w (x, e) => (∃ e : Entity, ((∃ auto16 : Entity, ((«심의촉진안» w auto16) ∧ («표결부치» w e auto16))) ∧ Sym.«행위자» w e x)) }
 
@@ -2440,7 +2433,7 @@ def A25.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: -
     act := fun w (x, k, a) => (¬ (∃ e : Entity, ((«계약해제» w e k) ∧ Sym.«행위자» w e x)) ∧ ¬ (∃ e : Entity, ((«계약해지» w e k) ∧ Sym.«행위자» w e x)))
     --| 면제: 말소등록 (x 는 자동차관리법 제13조 또는 건설기계관리법 제6조에 따라 말소등록된 자동차), 해체재활용인수 (x 는 자동차해체재활용업자가 자동차·등록증·번호판·봉인을 인수하고 증명서를 발급한 경우), 건설기계해체인수 (x 는 건설기계해체재활용업자가 건설기계와 등록번호표를 인수하고 증명서를 발급한 경우), 제5조제4항자동차 (x 는 제5조제4항의 자동차가 된 경우), 이중가입 (자동차 c 가 다른 의무보험에 이중으로 가입되어 가입 계약 k 를 해제·해지하려는 상태), 양도 (사건 e 에서 자동차 y 가 양도된다), 운행불능 (x 는 천재지변·교통사고·화재·도난 등으로 자동차를 더 이상 운행할 수 없게 된 사실이 증명된 경우), 국토부령사유
-    exempt := fun w (x, k, a) => ((«말소등록» w k) ∨ («해체재활용인수» w k) ∨ («건설기계해체인수» w k) ∨ («제5조제4항자동차» w k) ∨ («이중가입» w k k) ∨ («양도/1» w k) ∨ («운행불능» w k) ∨ («국토부령사유» w k)) }
+    exempt := fun w (x, k, a) => ((«말소등록» w k) ∨ («해체재활용인수» w k) ∨ («건설기계해체인수» w k) ∨ («□자동차» (.ref "L001746.A5.P4") w k) ∨ («이중가입» w k k) ∨ («양도/1» w k) ∨ («운행불능» w k) ∨ («국토부령사유» w k)) }
 
 --| 자동차손해배상 보장법 · L001746.A26.P1 · 규범 N1 (declaration)
 --| 상법 제726조의4 에 대한 특칙; 승계는 선언적 효과
@@ -2707,7 +2700,7 @@ def A33.N1 : NormB (Entity × Entity) :=
     --| 조건: 재활시설운영자지정 (x 는 재활시설운영자의 지정과 지정 취소에 관한 사항)
     cond := fun w (x, y) => («재활시설운영자지정» w y)
     --| 행위: 지정취소 (x 의 재활시설운영자 지정이 취소된다), 거짓부정지정 (x 가 거짓이나 그 밖의 부정한 방법으로 지정을 받았다), 요건불충족 (x 가 제32조제1항 각 호의 요건에 맞지 아니하게 되었다), 분리경리위반 (x 가 제32조제3항을 위반하여 다른 사업과 구분하여 경리하지 아니하였다), 시정명령불이행3회 (x 가 정당한 사유 없이 시정명령을 3회 이상 이행하지 아니하였다), 업무수행불능 (x 가 사정 변경으로 관리·운영 업무를 계속 수행할 수 없게 되었다)
-    act := fun w (x, y) => ((«지정취소» w y) ∧ ((«거짓부정지정» w y) ∨ («요건불충족» w y) ∨ («분리경리위반» w y) ∨ («시정명령불이행3회» w y) ∨ («업무수행불능» w y))) }
+    act := fun w (x, y) => ((«지정취소» w y) ∧ ((«거짓부정지정» w y) ∨ («요건불충족» w y) ∨ («분리경리위반» w y) ∨ («시정명령불이행□» (.count 3 "회") w y) ∨ («업무수행불능» w y))) }
 
 --| 자동차손해배상 보장법 · L001746.A33.P2 · 규범 N2 (permission)
 --| 기간·조건 설정 포함; 대상 z 는 지정이 취소된 자
@@ -2801,7 +2794,7 @@ def A37.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, i, a) => («국토교통부장관» w x)
     --| 조건: 분담금 (x 는 자동차사고 피해지원사업 및 관련 사업을 위해 내는 분담금)
-    cond := fun w (x, i, a) => (∃ y : Entity, ((«사고» w a) ∧ («가해자» w a y) ∧ («제30조제1항제1호또는제2호해당» w a) ∧ («분담금» w i) ∧ Sym.«대상» w i y))
+    cond := fun w (x, i, a) => (∃ y : Entity, ((«사고» w a) ∧ («가해자» w a y) ∧ («□또는□해당» (.ref "L001746.A30.P1.I1") (.ref "L001746.A30.P1.I2") w a) ∧ («분담금» w i) ∧ Sym.«대상» w i y))
     --| 행위: -
     act := fun w (x, i, a) => (∃ e : Entity, ((«추가징수» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -3561,7 +3554,7 @@ def A45_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c, e) => (∃ e : Entity, ((«정보제공» w e) ∧ Sym.«행위자» w e x))
     --| 행위: 정보제공기록 (c 는 정보제공 대상자, 제공 정보 내용, 요청자, 제공 목적을 담은 기록 자료), 보관기간
-    act := fun w (x, c, e) => (∃ c : Entity, ((«정보제공기록/1» w c) ∧ (∃ auto32 : Entity, ((«3년» w auto32) ∧ («보관기간» w c auto32))) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) }
+    act := fun w (x, c, e) => (∃ c : Entity, ((«정보제공기록/1» w c) ∧ (∃ auto32 : Entity, ((Quantity.denotes w auto32 (.period { years := 3 })) ∧ («보관기간» w c auto32))) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) }
 
 --| 자동차손해배상 보장법 · L001746.A45_3 · 규범 N1 (prohibition)
 --| '누설하거나 제공하는 등 부당한 목적을 위하여 사용' 을 세 행위의 선언으로 옮김; '등' 의 열거 외 범위는 불확정
@@ -3629,7 +3622,7 @@ def A52.N1 : NormB (Entity × Entity × Entity) :=
     --| 면제: 부득이사유 (x 에게 천재지변이나 그 밖의 부득이한 사유가 있어 기간 내 범칙금을 낼 수 없었다)
     exempt := fun w (x, e, a) => («부득이사유» w x a)
     --| 대체 이행: 사유소멸후5일내 (사건 a 가 사유가 없어진 날부터 5일 이내에 있다)
-    alt := fun w (x, e, a) => («사유소멸후5일내» w x a) }
+    alt := fun w (x, e, a) => («사유소멸후□» (.bound .le (.period { days := 5 })) w x a) }
 
 --| 자동차손해배상 보장법 · L001746.A52.P2 · 규범 N2 (permission)
 --| 제1항 참조를 불복 대상 통고서로 해석

@@ -1,12 +1,20 @@
 {
  "entries": [
   {
-   "ident": "T20ilinae",
-   "term": "<<20일이내>>"
+   "ident": "QGijungwanryeon",
+   "term": "<<□기준관련>>"
   },
   {
-   "ident": "T5nyeonjugi",
-   "term": "<<5년주기>>"
+   "ident": "QBunya",
+   "term": "<<□분야>>"
+  },
+  {
+   "ident": "QJugi",
+   "term": "<<□주기>>"
+  },
+  {
+   "ident": "QJijeong",
+   "term": "<<□지정>>"
   },
   {
    "ident": "Ganicheukjeonggi",
@@ -305,12 +313,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan1nyeoninae",
-   "term": "<<기간1년이내>>"
-  },
-  {
-   "ident": "Gigan3nyeoninae",
-   "term": "<<기간3년이내>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigwan",
@@ -1221,22 +1225,6 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je19joje3hangbunya",
-   "term": "<<제19조제3항분야>>"
-  },
-  {
-   "ident": "Je21jojijeong",
-   "term": "<<제21조지정>>"
-  },
-  {
-   "ident": "Je6jogijungwanryeon",
-   "term": "<<제6조기준관련>>"
-  },
-  {
-   "ident": "Je6jogijungwanryeon1",
-   "term": "<<제6조기준관련/1>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -1385,8 +1373,8 @@
    "term": "<<지정절차>>"
   },
   {
-   "ident": "Jijeongchwisohu2nyeongyeonggwa",
-   "term": "<<지정취소후2년경과>>"
+   "ident": "JijeongchwisohuQGyeonggwa",
+   "term": "<<지정취소후□경과>>"
   },
   {
    "ident": "Jilmunhada",
@@ -1405,16 +1393,8 @@
    "term": "<<집행유예>>"
   },
   {
-   "ident": "Jiphaengjongryomyeonjehu2nyeongyeonggwa",
-   "term": "<<집행종료면제후2년경과>>"
-  },
-  {
-   "ident": "Jiphaengjongryomyeonjehu2nyeongyeonggwa1",
-   "term": "<<집행종료면제후2년경과/1>>"
-  },
-  {
-   "ident": "Jiphaengjongryohu2nyeongyeonggwa",
-   "term": "<<집행종료후2년경과>>"
+   "ident": "JiphaengjongryomyeonjehuQGyeonggwa",
+   "term": "<<집행종료면제후□경과>>"
   },
   {
    "ident": "Jingyeok",
@@ -1463,10 +1443,6 @@
   {
    "ident": "Chwiso2",
    "term": "<<취소/2>>"
-  },
-  {
-   "ident": "Chwisohu3nyeongyeonggwa",
-   "term": "<<취소후3년경과>>"
   },
   {
    "ident": "Cheukjeong",

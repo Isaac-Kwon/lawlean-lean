@@ -5,10 +5,6 @@
    "term": "<<100분의10>>"
   },
   {
-   "ident": "T100bunui10geumaek",
-   "term": "<<100분의10금액>>"
-  },
-  {
    "ident": "T1gagu1jutaekchwideuk",
    "term": "<<1가구1주택취득>>"
   },
@@ -19,10 +15,6 @@
   {
    "ident": "T1guuigeonmul",
    "term": "<<1구의건물>>"
-  },
-  {
-   "ident": "T1nyeonmiman",
-   "term": "<<1년미만>>"
   },
   {
    "ident": "T1donguigeonmul",
@@ -51,6 +43,82 @@
   {
    "ident": "T3ryunihasohyeongjadongcha",
    "term": "<<3륜이하소형자동차>>"
+  },
+  {
+   "ident": "QQQQBudongsan",
+   "term": "<<□□□□부동산>>"
+  },
+  {
+   "ident": "QGasanseQ",
+   "term": "<<□가산세□>>"
+  },
+  {
+   "ident": "QGeumaek",
+   "term": "<<□금액>>"
+  },
+  {
+   "ident": "QGeumaek11",
+   "term": "<<□금액/1.1>>"
+  },
+  {
+   "ident": "QGeumaekQ",
+   "term": "<<□금액□>>"
+  },
+  {
+   "ident": "QGijun",
+   "term": "<<□기준>>"
+  },
+  {
+   "ident": "QMitQNapsejibunmyeonghajianiham",
+   "term": "<<□및□납세지분명하지아니함>>"
+  },
+  {
+   "ident": "QBanipdambae",
+   "term": "<<□반입담배>>"
+  },
+  {
+   "ident": "QButeoQ",
+   "term": "<<□부터□>>"
+  },
+  {
+   "ident": "QButeoQKkaji",
+   "term": "<<□부터□까지>>"
+  },
+  {
+   "ident": "QSayonggyehoekseomijechul",
+   "term": "<<□사용계획서미제출>>"
+  },
+  {
+   "ident": "QSanchulgeumaek",
+   "term": "<<□산출금액>>"
+  },
+  {
+   "ident": "QSanchulbangbeop",
+   "term": "<<□산출방법>>"
+  },
+  {
+   "ident": "QSeyul",
+   "term": "<<□세율>>"
+  },
+  {
+   "ident": "QSeyulQ",
+   "term": "<<□세율□>>"
+  },
+  {
+   "ident": "QSingonapbudaesang",
+   "term": "<<□신고납부대상>>"
+  },
+  {
+   "ident": "QEttareundambojegongyogu",
+   "term": "<<□에따른담보제공요구>>"
+  },
+  {
+   "ident": "QOegukbeopin",
+   "term": "<<□외국법인>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
   },
   {
    "ident": "Gagamganeungseyul",
@@ -505,6 +573,10 @@
    "term": "<<계산한다>>"
   },
   {
+   "ident": "GyesokQ",
+   "term": "<<계속□>>"
+  },
+  {
    "ident": "Gyeyak",
    "term": "<<계약>>"
   },
@@ -549,8 +621,8 @@
    "term": "<<고지서1장당징수세액>>"
   },
   {
-   "ident": "Gojiseo2cheonwonmiman",
-   "term": "<<고지서2천원미만>>"
+   "ident": "GojiseoQ",
+   "term": "<<고지서□>>"
   },
   {
    "ident": "Gojiseoseaek",
@@ -705,8 +777,8 @@
    "term": "<<공제환급대상범위>>"
   },
   {
-   "ident": "Gwageo5nyeonnaechogwairyeok",
-   "term": "<<과거5년내초과이력>>"
+   "ident": "GwageoQChogwairyeok",
+   "term": "<<과거□초과이력>>"
   },
   {
    "ident": "Gwamileokjegwonyeok",
@@ -1285,8 +1357,8 @@
    "term": "<<기한/1>>"
   },
   {
-   "ident": "Gihan2gaewol",
-   "term": "<<기한2개월>>"
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
   },
   {
    "ident": "Gihannaeminapbujok",
@@ -1533,8 +1605,8 @@
    "term": "<<농지>>"
   },
   {
-   "ident": "Nujinseyuldaesangyejeongsingo2hoeisang",
-   "term": "<<누진세율대상예정신고2회이상>>"
+   "ident": "NujinseyuldaesangyejeongsingoQ",
+   "term": "<<누진세율대상예정신고□>>"
   },
   {
    "ident": "Nikotinyongaekyongryang",
@@ -2209,12 +2281,12 @@
    "term": "<<말소등록신청자>>"
   },
   {
-   "ident": "Maegakilbuteo30ilinae",
-   "term": "<<매각일부터30일이내>>"
+   "ident": "MaegakilbuteoQ",
+   "term": "<<매각일부터□>>"
   },
   {
-   "ident": "Maenyeon6wol1il",
-   "term": "<<매년6월1일>>"
+   "ident": "MaenyeonQ",
+   "term": "<<매년□>>"
   },
   {
    "ident": "Maenyeongaengsinganju",
@@ -2667,10 +2739,6 @@
   {
    "ident": "Beopinsebeopjeonguijeokyong",
    "term": "<<법인세법정의적용>>"
-  },
-  {
-   "ident": "Beopinsebeopje4jo",
-   "term": "<<법인세법제4조>>"
   },
   {
    "ident": "Beopinsewoncheonjingsuaek",
@@ -3685,28 +3753,12 @@
    "term": "<<소득세납세의무>>"
   },
   {
-   "ident": "Sodeuksebeop107jo2hangsanchulbangbeop",
-   "term": "<<소득세법107조2항산출방법>>"
-  },
-  {
    "ident": "Sodeuksebeopjeokyong",
    "term": "<<소득세법적용>>"
   },
   {
    "ident": "Sodeuksebeopjeonguijeokyong",
    "term": "<<소득세법정의적용>>"
-  },
-  {
-   "ident": "Sodeuksebeopje119jo",
-   "term": "<<소득세법제119조>>"
-  },
-  {
-   "ident": "Sodeuksebeopje16jobuteoje22jokkaji",
-   "term": "<<소득세법제16조부터제22조까지>>"
-  },
-  {
-   "ident": "Sodeuksebeopje87jogijun",
-   "term": "<<소득세법제87조기준>>"
   },
   {
    "ident": "Sodeuksebeopjunyong",
@@ -4341,10 +4393,6 @@
    "term": "<<양도인>>"
   },
   {
-   "ident": "Yangdoilinae5nyeon",
-   "term": "<<양도일이내5년>>"
-  },
-  {
    "ident": "Yangdochaegwonija",
    "term": "<<양도채권이자>>"
   },
@@ -4561,8 +4609,8 @@
    "term": "<<예정신고/1>>"
   },
   {
-   "ident": "Yejeongsingo2hoeisang",
-   "term": "<<예정신고2회이상>>"
+   "ident": "YejeongsingoQ",
+   "term": "<<예정신고□>>"
   },
   {
    "ident": "Yejeongsingonapbu",
@@ -4829,12 +4877,12 @@
    "term": "<<유상취득/2>>"
   },
   {
-   "ident": "Yuhyogigan1nyeoniha",
-   "term": "<<유효기간1년이하>>"
+   "ident": "YuhyogiganQ",
+   "term": "<<유효기간□>>"
   },
   {
-   "ident": "Yuhyogigan1nyeonchogwattoneunmijeong",
-   "term": "<<유효기간1년초과또는미정>>"
+   "ident": "YuhyogiganQTtoneunmijeong",
+   "term": "<<유효기간□또는미정>>"
   },
   {
    "ident": "Eupmyeondongbyeolseyul",
@@ -4929,12 +4977,8 @@
    "term": "<<인적공제>>"
   },
   {
-   "ident": "Injeopchwideuk1nyeonnae",
-   "term": "<<인접취득1년내>>"
-  },
-  {
-   "ident": "Injeopchwideuk1nyeonnae2",
-   "term": "<<인접취득1년내/2>>"
+   "ident": "InjeopchwideukQ",
+   "term": "<<인접취득□>>"
   },
   {
    "ident": "Injeong",
@@ -5449,76 +5493,16 @@
    "term": "<<정치장소재지>>"
   },
   {
-   "ident": "Je103joui31je1hang",
-   "term": "<<제103조의31제1항>>"
-  },
-  {
-   "ident": "Je103joui47oegukbeopin",
-   "term": "<<제103조의47외국법인>>"
-  },
-  {
-   "ident": "Je1hanggasanse10peosenteu",
-   "term": "<<제1항가산세10퍼센트>>"
-  },
-  {
    "ident": "Je1hangbanipdambae",
    "term": "<<제1항반입담배>>"
-  },
-  {
-   "ident": "Je1hangedobulgu",
-   "term": "<<제1항에도불구>>"
-  },
-  {
-   "ident": "Je1hangjeokyong",
-   "term": "<<제1항적용>>"
-  },
-  {
-   "ident": "Je1hangje1hoje2hoje7hoje8hobudongsan",
-   "term": "<<제1항제1호제2호제7호제8호부동산>>"
-  },
-  {
-   "ident": "Je1hangje2hodamokseyul500bae",
-   "term": "<<제1항제2호다목세율500배>>"
-  },
-  {
-   "ident": "Je1hangje7honamokseyul",
-   "term": "<<제1항제7호나목세율>>"
-  },
-  {
-   "ident": "Je1hangje7hoseyul",
-   "term": "<<제1항제7호세율>>"
-  },
-  {
-   "ident": "Je1hangje8ho",
-   "term": "<<제1항제8호>>"
   },
   {
    "ident": "Je1hogeumaek",
    "term": "<<제1호금액>>"
   },
   {
-   "ident": "Je1homitje2honapsejibunmyeonghajianiham",
-   "term": "<<제1호및제2호납세지분명하지아니함>>"
-  },
-  {
-   "ident": "Je1hobuteoje14ho",
-   "term": "<<제1호부터제14호>>"
-  },
-  {
-   "ident": "Je1hosanchulgeumaek",
-   "term": "<<제1호산출금액>>"
-  },
-  {
-   "ident": "Je2hanggeumaek30peosenteu",
-   "term": "<<제2항금액30퍼센트>>"
-  },
-  {
    "ident": "Je2hogeumaek",
    "term": "<<제2호금액>>"
-  },
-  {
-   "ident": "Je35josingonapbudaesang",
-   "term": "<<제35조신고납부대상>>"
   },
   {
    "ident": "Je3hogeumaek",
@@ -5531,22 +5515,6 @@
   {
    "ident": "Je4hogeumaek",
    "term": "<<제4호금액>>"
-  },
-  {
-   "ident": "Je54joyongdosobi",
-   "term": "<<제54조용도소비>>"
-  },
-  {
-   "ident": "Je58josayonggyehoekseomijechul",
-   "term": "<<제58조사용계획서미제출>>"
-  },
-  {
-   "ident": "Je64joje1hangettareundambojegongyogu",
-   "term": "<<제64조제1항에따른담보제공요구>>"
-  },
-  {
-   "ident": "Je64joje4hangsajeonbanchul",
-   "term": "<<제64조제4항사전반출>>"
   },
   {
    "ident": "Jegong",
@@ -5717,8 +5685,8 @@
    "term": "<<조합주택용부동산>>"
   },
   {
-   "ident": "Jonsokgigan1nyeonchogwa",
-   "term": "<<존속기간1년초과>>"
+   "ident": "JonsokgiganQ",
+   "term": "<<존속기간□>>"
   },
   {
    "ident": "Jonggyodanche",
@@ -6015,10 +5983,6 @@
   {
    "ident": "Junyong1",
    "term": "<<준용/1>>"
-  },
-  {
-   "ident": "Junyong21jo2hang",
-   "term": "<<준용21조2항>>"
   },
   {
    "ident": "Junyonggyesan",
@@ -6513,12 +6477,8 @@
    "term": "<<차량과유사>>"
   },
   {
-   "ident": "Charyeong3nyeonisang",
-   "term": "<<차령3년이상>>"
-  },
-  {
-   "ident": "Charyeongchogwa12nyeon",
-   "term": "<<차령초과12년>>"
+   "ident": "CharyeongQ",
+   "term": "<<차령□>>"
   },
   {
    "ident": "Chaaek",
@@ -6721,8 +6681,8 @@
    "term": "<<총유>>"
   },
   {
-   "ident": "Choechogwasegijunilbuteo5nyeon",
-   "term": "<<최초과세기준일부터5년>>"
+   "ident": "ChoechogwasegijunilbuteoQ",
+   "term": "<<최초과세기준일부터□>>"
   },
   {
    "ident": "Choechosingowol",
@@ -6803,6 +6763,10 @@
   {
    "ident": "Chwideukgaaek",
    "term": "<<취득가액>>"
+  },
+  {
+   "ident": "ChwideukgaaekQ",
+   "term": "<<취득가액□>>"
   },
   {
    "ident": "Chwideukdangsigaaek",
@@ -7001,12 +6965,8 @@
    "term": "<<통보갈음>>"
   },
   {
-   "ident": "Tongbogihan10il",
-   "term": "<<통보기한10일>>"
-  },
-  {
-   "ident": "Tongbogihan7il",
-   "term": "<<통보기한7일>>"
+   "ident": "TongbogihanQ",
+   "term": "<<통보기한□>>"
   },
   {
    "ident": "Tongbobangbeop",
@@ -7311,10 +7271,6 @@
   {
    "ident": "Hapbyeong",
    "term": "<<합병>>"
-  },
-  {
-   "ident": "Hapbyeongdeunggihu3nyeonnaesayu",
-   "term": "<<합병등기후3년내사유>>"
   },
   {
    "ident": "Hapbyeongbunhalbeopin",

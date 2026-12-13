@@ -1,0 +1,112 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 5,
+  "typed_denotes": 2,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A8.N1",
+   "src": "L001202.A8",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A8.N1",
+   "src": "L001202.A8",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A10.N2",
+   "src": "L001202.A10.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년이내",
+   "owner": "A10.N2",
+   "src": "L001202.A10.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제10조1항조정위원",
+   "owner": "A10_2.N1",
+   "src": "L001202.A10_2",
+   "status": "typed",
+   "stem": "□조정위원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001202.A10.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항명령",
+   "owner": "A13.N3",
+   "src": "L001202.A13.P3",
+   "status": "typed",
+   "stem": "□명령",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001202.A13.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제36조1항조정신청",
+   "owner": "A36.N2",
+   "src": "L001202.A36.P2",
+   "status": "typed",
+   "stem": "□조정신청",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001202.A36.P1"
+    }
+   ]
+  }
+ ]
+}

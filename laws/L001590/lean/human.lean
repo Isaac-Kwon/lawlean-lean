@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001590
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «감액/1» : World → Entity → Prop
 opaque «감액금액» : World → Entity → Prop
 opaque «검사결과통지/1» : World → Entity → Prop
@@ -24,8 +23,6 @@ opaque «과징금납부의무» : World → Entity → Prop
 opaque «구매강제/1» : World → Entity → Prop
 opaque «권고/1» : World → Entity → Prop
 opaque «권장/1» : World → Entity → Prop
-opaque «기한15일이내» : World → Entity → Entity → Prop
-opaque «기한60일이내» : World → Entity → Entity → Prop
 opaque «기한경과지급» : World → Entity → Entity → Prop
 opaque «납품등» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
@@ -34,7 +31,6 @@ opaque «동의의결신청/1» : World → Entity → Prop
 opaque «동의의결의결/1» : World → Entity → Prop
 opaque «마련시행/1» : World → Entity → Prop
 opaque «명단공표/1» : World → Entity → Prop
-opaque «목적물등수령일후60일초과지급» : World → Entity → Entity → Entity → Prop
 opaque «발급요건충족» : World → Entity → Entity → Entity → Prop
 opaque «발주자» : World → Entity → Prop
 opaque «발주자또는원사업자» : World → Entity → Prop
@@ -98,6 +94,14 @@ opaque «하도급거래위반» : World → Entity → Prop
 opaque «하도급대금연동확산» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «확산목적» : World → Entity → Prop
+
+opaque «□단서요구» : Quantity.Value → World → Entity → Prop
+opaque «□우선» : Quantity.Value → World → Entity → Prop
+opaque «끝난날부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «목적물등수령일후□지급» : Quantity.Value → World → Entity → Entity → Entity → Prop
+opaque «통지후□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «독점규제제45조1항6호» : World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -373,8 +377,6 @@ opaque «요구목적권리귀속대가협의» : World → Entity → Entity �
 
 opaque «서면교부» : World → Entity → Entity → Prop
 
-opaque «제1항단서요구» : World → Entity → Prop
-
 opaque «비밀유지계약체결» : World → Entity → Entity → Prop
 
 opaque «비밀유지계약사항» : World → Entity → Entity → Prop
@@ -474,8 +476,6 @@ opaque «하도급거래관련» : World → Entity → Entity → Prop
 opaque «연동거래상지위남용» : World → Entity → Entity → Prop
 
 opaque «부정방법회피» : World → Entity → Entity → Prop
-
-opaque «제3조5항우선» : World → Entity → Prop
 
 opaque «증거» : World → Entity → Prop
 
@@ -873,8 +873,6 @@ opaque «의견청취» : World → Entity → Prop
 
 opaque «하도급거래적용사항» : World → Entity → Prop
 
-opaque «독점규제제45조1항6호» : World → Entity → Entity → Prop
-
 opaque «벌금처분» : World → Entity → Entity → Prop
 
 opaque «벌금액» : World → Entity → Entity → Nat
@@ -1140,7 +1138,7 @@ def A7.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 수출물품 (x 는 수출할 물품), 제조위탁됨 (사건 e 로 x 가 y 에게 제조위탁됨), 정당한사유 (정당한 사유)
     cond := fun w (x, y, c, e) => ((«수출물품» w c) ∧ ((«제조위탁됨» w e x) ∧ Sym.«대상» w e c) ∧ ¬ (OT.evaluative "정당한 사유" "L001590.A7.P1" w e))
     --| 행위: 위탁날 (사건 e 의 위탁이 날 a 에 이루어짐), 내국신용장 (c 는 내국신용장(內國信用狀)), 개설 (사건 e 로 내국신용장 c 를 개설함), 기한15일 (15일 이내)
-    act := fun w (x, y, c, e) => (∃ a : Entity, ((«위탁날» w a e) ∧ («내국신용장» w c) ∧ («개설» w e c) ∧ Sym.«상대방» w e y ∧ (Sym.timely "15일 이내" "L001590.A7.P1" w a e)))
+    act := fun w (x, y, c, e) => (∃ a : Entity, ((«위탁날» w a e) ∧ («내국신용장» w c) ∧ («개설» w e c) ∧ Sym.«상대방» w e y ∧ (Quantity.span .le ({ days := 15 }) w a e)))
     --| 면제: 정당한사유 (정당한 사유)
     exempt := fun w (x, y, c, e) => (OT.evaluative "정당한 사유" "L001590.A7.P1" w e) }
 
@@ -1216,7 +1214,7 @@ def A11.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 원사업자 (법 제2조 정의의 원사업자)
     subject := fun w (x, c, t, e) => («원사업자» w x)
     --| 조건: -
-    cond := fun w (x, c, t, e) => ((«감액금액» w c) ∧ («목적물등수령일후60일초과지급» w x c t) ∧ («정당사유없는감액» w x c))
+    cond := fun w (x, c, t, e) => ((«감액금액» w c) ∧ («목적물등수령일후□지급» (.bound .gt (.period { days := 60 })) w x c t) ∧ («정당사유없는감액» w x c))
     --| 행위: 연체이자 (c 는 초과기간 t 에 대해 지급되는 이자), 공정위고시이율
     act := fun w (x, c, t, e) => (∃ e i : Entity, ((«지급» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e i ∧ («연체이자» w i t) ∧ (∃ auto6 : Entity, ((«공정위고시이율» w auto6) ∧ («이율» w i auto6))))) }
 
@@ -1268,7 +1266,7 @@ def A12_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 원사업자 (법 제2조 정의의 원사업자)
     subject := fun w (x, y, e) => («원사업자» w x)
     --| 조건: 수급사업자 (법 제2조 정의의 수급사업자), 제1항단서요구 (x 가 제1항 단서에 따라 기술자료를 요구하는 경우)
-    cond := fun w (x, y, e) => ((«수급사업자» w y) ∧ («제1항단서요구» w x))
+    cond := fun w (x, y, e) => ((«수급사업자» w y) ∧ («□단서요구» (.ref "L001590.A12_3.P1") w x))
     --| 행위: 요구목적권리귀속대가협의 (사건 e 에서 요구목적, 권리귀속관계, 대가 등 협의 사항), 서면교부 (사건 e 에서 내용을 적은 서면을 교부하는 행위)
     act := fun w (x, y, e) => (∃ e c s : Entity, ((«요구목적권리귀속대가협의» w c y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («서면교부» w s y) ∧ Sym.«내용» w s c)) }
 
@@ -1354,7 +1352,7 @@ def A15.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 수출물품 (x 는 수출할 물품), 제조용역위탁 (x 가 수출할 물품 또는 용역을 수급사업자 y 에게 제조위탁 또는 용역위탁한 것), 환급받음 (x 가 사건 e 에서 관세 등을 환급받은 것 (수출용원재료 특례법에 따른)), 환급일 (사건 e 가 개체 y 를 환급받은 날 (기산점))
     cond := fun w (x, y, e) => ((«수출물품» w e) ∧ («제조용역위탁» w x y) ∧ («환급받음» w x e) ∧ («환급일» w e y))
     --| 행위: -
-    act := fun w (x, y, e) => (∃ f c : Entity, ((«지급» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f c ∧ («기한15일이내» w f e))) }
+    act := fun w (x, y, e) => (∃ f c : Entity, ((«지급» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f c ∧ (Quantity.span .le ({ days := 15 }) w f e))) }
 
 --| 하도급거래 공정화에 관한 법률 · L001590.A15.P2 · 규범 N2 (obligation)
 --| 제1항 우선 적용 배제(제1항에도 불구하고) 및 책임사유 부재 조건 포함
@@ -1366,7 +1364,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 책임사유없음 (수급사업자 y 에게 책임을 돌릴 사유가 없음 (불확정)), 수령일 (사건 e 가 목적물등 y 를 수령한 날 (기산점))
     cond := fun w (x, y, e) => (¬ (Sym.evaluative2 "수급사업자에게 책임을 돌릴 사유가 없으면" "L001590.A15.P2" w x y) ∧ («수령일» w e y))
     --| 행위: 환급상당액 (x 는 관세 등 환급상당액 (수급사업자에게 지급할 금액))
-    act := fun w (x, y, e) => (∃ f c : Entity, ((«지급» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f c ∧ («환급상당액» w c) ∧ («기한60일이내» w f e))) }
+    act := fun w (x, y, e) => (∃ f c : Entity, ((«지급» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f c ∧ («환급상당액» w c) ∧ (Quantity.span .le ({ days := 60 }) w f e))) }
 
 --| 하도급거래 공정화에 관한 법률 · L001590.A15.P3 · 규범 N3 (obligation)
 --| 연체이자율은 공정거래위원회 고시에 위임된 이율; 연 100분의 40 상한
@@ -1441,7 +1439,7 @@ def A20.N2 : NormB (Entity × Entity) :=
     --| 조건: 연동거래상지위남용 (행위 e 가 하도급대금 연동과 관련하여 거래상 지위를 남용하는 것이다), 부정방법회피 (행위 e 가 거짓 또는 그 밖의 부정한 방법으로 제3조의 적용을 피하려는 것이다)
     cond := fun w (x, e) => ((«연동거래상지위남용» w e x) ∨ («부정방법회피» w e x))
     --| 행위: 제3조5항우선 (제3조제5항이 제20조제1항에 우선하여 적용된다)
-    act := fun w (x, e) => («제3조5항우선» w e) }
+    act := fun w (x, e) => («□우선» (.ref "L001590.A3.P5") w e) }
 
 --| 하도급거래 공정화에 관한 법률 · L001590.A21.P1 · 규범 N1 (obligation)
 --| 위탁 내용 i 는 사건 e 에 종속된 개체로 본다
@@ -1544,7 +1542,7 @@ def A23.N1 : NormB (Entity) :=
     --| 조건: 하도급거래
     cond := fun w k => («하도급거래» w k)
     --| 행위: 조사개시대상 (x 는 제22조제2항에 따라 공정거래위원회의 조사개시 대상이 되는 하도급거래), 거래가끝난날 (c 는 거래 k 가 끝난 날이다 (문장 이해용 원시 술어)), 끝난날부터3년이내 (거래가 끝난 날부터 3년 이내), 신고됨 (거래 x 가 제22조제1항 전단에 따라 신고된 사건 e), 분쟁조정신청 (e 는 제24조의4제1항제1호 또는 제2호의 분쟁당사자가 거래 x 에 대해 분쟁조정을 신청한 사건)
-    act := fun w k => ((«조사개시대상» w k) ↔ ((∃ e : Entity, ((«거래가끝난날» w e k) ∧ (Sym.evaluative2 "거래가 끝난 날부터 3년 이내" "L001590.A23.P1" w e k))) ∨ (∃ e : Entity, («신고됨» w e k)) ∨ (∃ e : Entity, («분쟁조정신청» w e k))))
+    act := fun w k => ((«조사개시대상» w k) ↔ ((∃ e : Entity, ((«거래가끝난날» w e k) ∧ («끝난날부터□» (.bound .le (.period { years := 3 })) w e k))) ∨ (∃ e : Entity, («신고됨» w e k)) ∨ (∃ e : Entity, («분쟁조정신청» w e k))))
     --| 면제: -
     exempt := fun w k => False
     --| 대체 이행: -
@@ -1647,7 +1645,7 @@ def A24.N9 : NormB (Entity) :=
     --| 조건: 조정원협의회 (x 는 조정원에 설치된 협의회)
     cond := fun w x => («조정원협의회» w x)
     --| 행위: 임기 (위원 x 의 임기는 y 임)
-    act := fun w x => (∃ auto8 : Entity, ((«3년» w auto8) ∧ («임기» w x auto8))) }
+    act := fun w x => (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 3 })) ∧ («임기» w x auto8))) }
 
 --| 하도급거래 공정화에 관한 법률 · L001590.A24.P6 · 규범 N10 (declaration)
 def A24.N10 : NormB (Entity × Entity) :=
@@ -2254,7 +2252,7 @@ def A25_4.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공표대상사업자 (x 는 심의를 거친 명단공표대상자), 심의 (사건 e 에서 심의위원회가 공표대상 사업자를 심의함), 심의위원회 (x 는 상습법위반사업자명단공표심의위원회)
     cond := fun w (x, i, e) => ((«공표대상사업자» w i) ∧ («심의/1» w e) ∧ (∃ auto16 : Entity, ((«심의위원회» w auto16) ∧ Sym.«행위자» w e auto16)) ∧ Sym.«대상» w e i)
     --| 행위: 통지 (사건 e 는 명단공표대상자임을 알리는 통지), 소명기회 (c 는 소명 기회를 부여하는 내용), 통지후1개월 (통지일부터 1개월이 지난 후)
-    act := fun w (x, i, e) => (∃ e2 c : Entity, ((«통지/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 i ∧ Sym.«내용» w e2 c ∧ («소명기회» w c) ∧ (∃ a : Entity, (Sym.timely "통지일부터 1개월이 지난 후" "L001590.A25_4.P4" w e2 a)))) }
+    act := fun w (x, i, e) => (∃ e2 c : Entity, ((«통지/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 i ∧ Sym.«내용» w e2 c ∧ («소명기회» w c) ∧ (∃ a : Entity, («통지후□» (.period { months := 1 }) w e2 a)))) }
 
 --| 하도급거래 공정화에 관한 법률 · L001590.A25_4.P4 · 규범 N5 (declaration)
 def A25_4.N5 : NormB (Entity × Entity × Entity) :=
@@ -2311,7 +2309,7 @@ def A25_5.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 권고 (x 가 사건 e 에서 개체 y 에게 시정방안을 따르도록 권고한다), 권고통지 (사건 a 는 권고가 개체 y 에게 통지된 사건이다)
     cond := fun w (x, r, a) => (∃ r : Entity, ((«권고/1» w r) ∧ Sym.«상대방» w r x ∧ («권고통지» w a x) ∧ Sym.«대상» w a r))
     --| 행위: 수락여부통지 (사건 e 는 권고 수락 여부를 공정거래위원회에 알리는 행위이다), 공정거래위원회 (x 는 공정거래위원회), 통지후10일이내 (통지받은 날부터 10일 이내에)
-    act := fun w (x, r, a) => (∃ e c : Entity, ((«수락여부통지/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto18 : Entity, ((«공정거래위원회» w auto18) ∧ Sym.«상대방» w e auto18)) ∧ Sym.«내용» w e c ∧ (Sym.evaluative2 "통지받은 날부터 10일 이내에" "L001590.A25_5.P2" w a e))) }
+    act := fun w (x, r, a) => (∃ e c : Entity, ((«수락여부통지/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto18 : Entity, ((«공정거래위원회» w auto18) ∧ Sym.«상대방» w e auto18)) ∧ Sym.«내용» w e c ∧ («통지후□» (.bound .le (.period { days := 10 })) w a e))) }
 
 --| 하도급거래 공정화에 관한 법률 · L001590.A27.P1 · 규범 N1 (permission)
 --| 준용 대상 규정(제64~68조, 제93조)을 필요한 읽기 변경을 거쳐 적용; 병렬 1/2
@@ -2563,7 +2561,8 @@ def A30.P3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => False
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000)))] }
 
 --| 하도급거래 공정화에 관한 법률 · L001590.A3_4 · 간주 «부당한 특약»
 def A3_4.P2 : Deeming :=

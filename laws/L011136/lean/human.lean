@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011136
 open Lawlean Lawlean.Sym
 
-opaque «10일이내» : World → Entity → Prop
-opaque «1개월경과» : World → Entity → Prop
-opaque «30일이내» : World → Entity → Entity → Prop
 opaque «가산» : World → Entity → Entity → Prop
 opaque «결정/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «경정» : World → Entity → Entity → Entity → Entity → Prop
@@ -50,7 +47,6 @@ opaque «양도과세표준존재» : World → Entity → Prop
 opaque «양도과세표준확정신고기한도래» : World → Entity → Entity → Prop
 opaque «업무담당자» : World → Entity → Prop
 opaque «업무수행» : World → Entity → Entity → Entity → Prop
-opaque «연1회이상/1» : World → Entity → Prop
 opaque «예정신고기한도래» : World → Entity → Entity → Prop
 opaque «우편송달로» : World → Entity → Prop
 opaque «원천공제/1» : World → Entity → Prop
@@ -73,13 +69,11 @@ opaque «잔액납부/1» : World → Entity → Prop
 opaque «재산» : World → Entity → Prop
 opaque «재외동포청장» : World → Entity → Prop
 opaque «전환대출수급/1» : World → Entity → Prop
-opaque «제9조» : World → Entity → Prop
 opaque «제공받음» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출거부불성실/1» : World → Entity → Prop
 opaque «조사대상» : World → Entity → Prop
 opaque «주소및거소» : World → Entity → Prop
-opaque «중위소득100분의130이하» : World → Entity → Prop
 opaque «지급» : World → Entity → Entity → Prop
 opaque «지도감독/1» : World → Entity → Prop
 opaque «지정» : World → Entity → Entity → Entity → Prop
@@ -104,6 +98,18 @@ opaque «행정안전부장관» : World → Entity → Prop
 opaque «협약» : World → Entity → Prop
 opaque «협약해지/1» : World → Entity → Prop
 opaque «확인서받기/1» : World → Entity → Prop
+
+opaque «□경과» : Quantity.Value → World → Entity → Prop
+opaque «□대출신청자» : Quantity.Value → World → Entity → Prop
+opaque «□이의신청» : Quantity.Value → World → Entity → Entity → Prop
+opaque «고지일로부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «상환기한□» : Quantity.Value → World → Entity → Prop
+opaque «시작직전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «준용□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «중위소득□» : Quantity.Value → World → Entity → Prop
+opaque «출국전□상환» : Quantity.Value → World → Entity → Entity → Prop
+opaque «출국전□신고» : Quantity.Value → World → Entity → Entity → Prop
+opaque «출국후□미귀국» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -235,8 +241,6 @@ opaque «졸업생» : World → Entity → Prop
 
 opaque «전환대출대상» : World → Entity → Prop
 
-opaque «2009년12월31일까지» : World → Entity → Prop
-
 opaque «자격요건» : World → Entity → Prop
 
 opaque «취업후상환대출» : World → Entity → Prop
@@ -277,10 +281,6 @@ opaque «평균수익률초과» : World → Entity → Entity → Prop
 
 opaque «국채» : World → Entity → Prop
 
-opaque «상환기한5년» : World → Entity → Prop
-
-opaque «시작직전3년» : World → Entity → Entity → Prop
-
 opaque «고시» : World → Entity → Entity → Prop
 
 opaque «취업후상환학자금대출받고자함» : World → Entity → Prop
@@ -290,8 +290,6 @@ def «신청방법».delegated : Delegated Unit :=
   { src := "L011136.A12.P1", instrument := "대통령령", what := "신청 방법" }
 
 opaque «한국장학재단이사장» : World → Entity → Prop
-
-opaque «제1항대출신청자» : World → Entity → Prop
 
 opaque «추천대상자» : World → Entity → Entity → Prop
 
@@ -463,10 +461,6 @@ opaque «해외이주신고» : World → Entity → Entity → Prop
 
 opaque «해외이주계획» : World → Entity → Prop
 
-opaque «출국전3개월신고» : World → Entity → Entity → Prop
-
-opaque «출국전1개월상환» : World → Entity → Entity → Prop
-
 opaque «잔여분분할상환» : World → Entity → Entity → Prop
 
 opaque «담보제공요구» : World → Entity → Entity → Prop
@@ -474,8 +468,6 @@ opaque «담보제공요구» : World → Entity → Entity → Prop
 opaque «소명사실과다름» : World → Entity → Prop
 
 opaque «미신고해외이주» : World → Entity → Entity → Prop
-
-opaque «출국후1년미귀국» : World → Entity → Entity → Prop
 
 opaque «미귀국사실발견» : World → Entity → Entity → Prop
 
@@ -512,8 +504,6 @@ opaque «해외이주하려» : World → Entity → Prop
 opaque «신고대상계획» : World → Entity → Entity → Prop
 
 opaque «출국임박» : World → Entity → Prop
-
-opaque «출국3개월전시점» : World → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
 
@@ -615,8 +605,6 @@ opaque «퇴직소득금액소액» : World → Entity → Prop
 def «퇴직소득금액소액».delegated : Delegated Unit :=
   { src := "L011136.A26", instrument := "대통령령", what := "퇴직소득금액이 이하인 금액 기준" }
 
-opaque «준용제24조» : World → Entity → Entity → Prop
-
 opaque «기한» : World → Entity → Entity → Prop
 
 opaque «결정» : World → Entity → Prop
@@ -636,8 +624,6 @@ opaque «발견» : World → Entity → Entity → Prop
 opaque «고지» : World → Entity → Entity → Entity → Prop
 
 opaque «납부기한지정» : World → Entity → Entity → Entity → Prop
-
-opaque «고지일로부터30일이내» : World → Entity → Entity → Prop
 
 opaque «구체적사항정함» : World → Entity → Prop
 def «구체적사항정함».delegated : Delegated Unit :=
@@ -772,8 +758,6 @@ opaque «통지» : World → Entity → Entity → Prop
 opaque «행정심판청구» : World → Entity → Entity → Prop
 
 opaque «행정소송제기» : World → Entity → Entity → Prop
-
-opaque «제1항이의신청» : World → Entity → Entity → Prop
 
 opaque «행정심판» : World → Entity → Prop
 
@@ -1108,7 +1092,7 @@ def A8_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 기대출받음 (사람 x 가 기대출 i 를 받았다)
     cond := fun w (x, i) => («기대출받음» w x i)
     --| 행위: 전환대출대상 (x 는 전환대출의 대상), 기대출받음 (사람 x 가 기대출 i 를 받았다), 2009년12월31일까지 (기대출 i 가 2009년 12월 31일까지 받아진 것)
-    act := fun w (x, i) => ((«전환대출대상» w x) ↔ ((«기대출받음» w x i) ∧ («2009년12월31일까지» w i))) }
+    act := fun w (x, i) => ((«전환대출대상» w x) ↔ ((«기대출받음» w x i) ∧ (Quantity.denotes w i (.bound .le (.date ⟨2009, 12, 31⟩))))) }
 
 --| 취업 후 학자금 상환 특별법 · L011136.A9.P1 · 규범 N1 (permission)
 --| 고시 선행 조건을 cond 에 포함
@@ -1202,7 +1186,7 @@ def A11.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (c, k) => True
     --| 조건: 국채 (x 는 국채법상 국채이다), 상환기한5년 (x 국채의 상환 기한이 5년임), 시작직전3년 (기간 p 는 학기 k 시작 직전 3년 기간임)
-    cond := fun w (c, k) => ((«국채» w c) ∧ («상환기한5년» w c) ∧ («시작직전3년» w k c))
+    cond := fun w (c, k) => ((«국채» w c) ∧ («상환기한□» (.period { years := 5 }) w c) ∧ («시작직전□» (.period { years := 3 }) w k c))
     --| 행위: 평균수익률초과 (금리 c 가 국채 평균수익률의 110퍼센트를 넘음)
     act := fun w (c, k) => (∃ e : Entity, ¬ («평균수익률초과» w e c)) }
 
@@ -1226,7 +1210,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관), 한국장학재단이사장 (x 는 한국장학재단 이사장)
     subject := fun w (x, y, z) => ((«교육부장관» w x) ∨ («한국장학재단이사장» w x))
     --| 조건: 제1항대출신청자 (x 는 제1항의 대출신청자)
-    cond := fun w (x, y, z) => («제1항대출신청자» w y)
+    cond := fun w (x, y, z) => («□대출신청자» (.ref "L011136.A12.P1") w y)
     --| 행위: 추천요청 (사건 e 는 추천 요청)
     act := fun w (x, y, z) => (∃ e : Entity, ((«추천요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e y)) }
 
@@ -1262,7 +1246,7 @@ def A14.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관), 한국장학재단이사장 (x 는 한국장학재단 이사장)
     subject := fun w (x, y, e, z, e2) => ((«교육부장관» w x) ∨ («한국장학재단이사장» w x))
     --| 조건: 대출신청자 (x 는 대출신청자), 심사 (사건 e 로 x 가 개체 y(대출신청자의 요건 충족 여부)를 심사한다), 요건충족 (x 가 사건 y 의 자격 요건(제9조에서 정한 요건)을 충족한다)
-    cond := fun w (x, y, e, z, e2) => ((«대출신청자» w y) ∧ («심사» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto6 : Entity, ((«제9조» w auto6) ∧ («요건충족» w y auto6))))
+    cond := fun w (x, y, e, z, e2) => ((«대출신청자» w y) ∧ («심사» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.ref "L011136.A9")) ∧ («요건충족» w y auto6))))
     --| 행위: 승인 (사건 e 로 x 가 대상 y(대출)를 승인한다), 취업후상환대출 (x 는 취업 후 상환 학자금대출), 전환대출
     act := fun w (x, y, e, z, e2) => (∃ e2 z : Entity, ((«승인/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 z ∧ ((«취업후상환대출» w z) ∨ («전환대출» w z)))) }
 
@@ -1274,7 +1258,7 @@ def A15.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 채무자 (x 는 채무 y 의 채무자)
     subject := fun w (x, i, e) => («채무자/1» w x)
     --| 조건: 연1회이상 (연 1회 이상), 본인배우자 (y 는 x 의 본인 또는 배우자)
-    cond := fun w (x, i, e) => ((«연1회이상/1» w e) ∧ («본인배우자» w i x))
+    cond := fun w (x, i, e) => ((Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))) ∧ («본인배우자» w i x))
     --| 행위: 재산상황신고 (c 는 x 가 신고한 본인과 배우자의 주소·직장·부동산 등 재산상황 및 금융재산 정보), 성실 (성실하게)
     act := fun w (x, i, e) => (∃ c : Entity, ((«재산상황신고» w c x) ∧ (OT.evaluative "성실하게" "L011136.A15.P1" w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) }
 
@@ -1321,7 +1305,7 @@ def A16_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 채무자 (x 는 채무 y 의 채무자)
     subject := fun w (x, i, t) => («채무자/1» w x)
     --| 조건: 대출시점 (x 가 채무자 y 의 학자금대출이 이루어진 시점), 수급자 (x 는 수급자), 차상위계층 (x 는 차상위계층), 가구소득분위해당, 다자녀가구자녀 (x 는 교육부장관이 고시하는 다자녀 가구의 자녀), 자립지원대상자 (x 는 아동복지법 제38조제2항 자립지원 대상자 중 교육부장관이 고시한 사람), 가구소득인정액, 수도권외대학생 (x 는 수도권이 아닌 지역 고등교육기관의 대학생 (원격대학·원격형태 평생교육시설 제외))
-    cond := fun w (x, i, t) => (∃ s : Entity, ((«대출시점» w s x) ∧ ((«수급자» w x) ∨ («차상위계층» w x) ∨ («가구소득분위해당» w x) ∨ («다자녀가구자녀» w x) ∨ («자립지원대상자» w x) ∨ (∃ auto10 : Entity, ((«중위소득100분의130이하» w auto10) ∧ («가구소득인정액» w x auto10))) ∨ («수도권외대학생» w x))))
+    cond := fun w (x, i, t) => (∃ s : Entity, ((«대출시점» w s x) ∧ ((«수급자» w x) ∨ («차상위계층» w x) ∨ («가구소득분위해당» w x) ∨ («다자녀가구자녀» w x) ∨ («자립지원대상자» w x) ∨ (∃ auto10 : Entity, ((«중위소득□» (.bound .le (.ratio (mkRat 130 100))) w auto10) ∧ («가구소득인정액» w x auto10))) ∨ («수도권외대학생» w x))))
     --| 행위: 학자금대출이자 (x 는 학자금대출에서 발생하는 이자), 기간 (x 는 기간 (시점에서 시점까지)), 면제 (x 는 채무의 면제)
     act := fun w (x, i, t) => (∀ i : Entity, (((«학자금대출이자» w i) ∧ («기간/2» w i t)) → («면제» w i)))
     --| 면제: -
@@ -1445,7 +1429,7 @@ def A20.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고대상계획 (계획 i 가 신고 대상인 해외이주 계획이다)
     cond := fun w (x, i, e) => («신고대상계획» w i x)
     --| 행위: 해외이주신고 (사건 e 로 채무자 x 가 해외이주 계획 i 를 신고한다), 교육부장관 (x 는 교육부장관), 출국전3개월신고 (채무자 x 가 출국 3개월 전까지 계획 i 를 신고한 사건 e)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«해외이주신고» w e x) ∧ Sym.«대상» w e i ∧ (∃ auto12 : Entity, ((«교육부장관» w auto12) ∧ Sym.«상대방» w e auto12)) ∧ («출국전3개월신고» w e x))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«해외이주신고» w e x) ∧ Sym.«대상» w e i ∧ (∃ auto12 : Entity, ((«교육부장관» w auto12) ∧ Sym.«상대방» w e auto12)) ∧ («출국전□신고» (.period { months := 3 }) w e x))) }
 
 --| 취업 후 학자금 상환 특별법 · L011136.A20.P2 · 규범 N2 (obligation)
 --| 단서는 상환 불능 시 교육부장관 처리로 대체
@@ -1457,7 +1441,7 @@ def A20.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k) => True
     --| 행위: 출국전1개월상환 (채무자 x 가 출국 1개월 전까지 대출원리금 전액을 상환한 사건 e)
-    act := fun w (x, k) => (∃ e : Entity, ((«출국전1개월상환» w e x) ∧ (∃ auto13 : Entity, ((«대출원리금전액» w auto13) ∧ Sym.«대상» w e auto13))))
+    act := fun w (x, k) => (∃ e : Entity, ((«출국전□상환» (.period { months := 1 }) w e x) ∧ (∃ auto13 : Entity, ((«대출원리금전액» w auto13) ∧ Sym.«대상» w e auto13))))
     --| 면제: -
     exempt := fun w (x, k) => (¬ («대출원리금전액상환불능» w x) → False)
     --| 대체 이행: 잔여분분할상환 (사건 e 로 교육부장관이 채무자 x 에게 잔여분을 분할상환하도록 한다), 교육부장관 (x 는 교육부장관)
@@ -1471,7 +1455,7 @@ def A20.N3 : NormB (Entity × Entity) :=
     --| 주체: 장기미상환자 (x 는 졸업 후 일정 기간 경과 시까지의 상환액이 대출원리금의 일정 비율 미만인 채무자)
     subject := fun w (x, k) => («장기미상환자» w x)
     --| 조건: 미신고해외이주 (채무자 x 가 제1항 신고를 하지 아니하고 해외이주한 사건 k), 출국후1년미귀국 (채무자 x 가 출국 후 1년 후까지 귀국하지 아니한 사건 k)
-    cond := fun w (x, k) => ((«미신고해외이주» w k x) ∨ («출국후1년미귀국» w k x))
+    cond := fun w (x, k) => ((«미신고해외이주» w k x) ∨ («출국후□미귀국» (.period { years := 1 }) w k x))
     --| 행위: 미귀국사실발견 (해외이주 또는 미귀국 사실이 밝혀진 사건 k), 교육부장관 (x 는 교육부장관)
     act := fun w (x, k) => (∃ e : Entity, ((«미귀국사실발견» w e k) ∧ (∃ auto15 : Entity, ((«대출원리금전액» w auto15) ∧ Sym.«대상» w e auto15)) ∧ (∃ auto16 : Entity, ((«교육부장관» w auto16) ∧ Sym.«행위자» w e auto16))))
     --| 면제: 소명사실과다름 (채무자 x 가 해외이주와 관련하여 사실과 다름을 소명한 경우)
@@ -1523,7 +1507,7 @@ def A20.N7 : NormB (Entity × Entity) :=
     --| 조건: 해외이주자정보요청 (교육부장관이 정기적으로 해외이주자 정보를 재외동포청장에게 요청한다)
     cond := fun w (y, e) => («해외이주자정보요청» w e y)
     --| 행위: 재외동포정보제공 (재외동포청장이 요청일부터 10일 이내에 정보를 제공한다), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (y, e) => (∃ e2 : Entity, ((«재외동포정보제공» w e2 y) ∧ (∃ auto22 : Entity, ((«10일이내» w auto22) ∧ («기한» w e2 auto22))))) }
+    act := fun w (y, e) => (∃ e2 : Entity, ((«재외동포정보제공» w e2 y) ∧ (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.bound .le (.period { days := 10 }))) ∧ («기한» w e2 auto22))))) }
 
 --| 취업 후 학자금 상환 특별법 · L011136.A20.P7 · 규범 N8 (permission)
 def A20.N8 : NormB (Entity × Entity) :=
@@ -1637,7 +1621,7 @@ def A23.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관)
     subject := fun w (x, y, a, e) => («교육부장관» w x)
     --| 조건: 채무자 (x 는 채무 y 의 채무자), 종합소득있음 (x 에게 「소득세법」 제70조에 따른 전년도 종합소득이 있다), 종합소득과세표준확정신고기한종료 (사건 a 시점에 x 의 종합소득과세표준 확정신고기한이 종료된다), 3개월이내 (사건 a 에서 사건 e 까지 3개월 이내)
-    cond := fun w (x, y, a, e) => ((«채무자/1» w y) ∧ («종합소득있음» w y) ∧ («종합소득과세표준확정신고기한종료» w a y) ∧ (Sym.timely "3개월 이내" "L011136.A27.P1" w a e))
+    cond := fun w (x, y, a, e) => ((«채무자/1» w y) ∧ («종합소득있음» w y) ∧ («종합소득과세표준확정신고기한종료» w a y) ∧ (Quantity.span .le ({ months := 3 }) w a e))
     --| 행위: 의무상환액 (c 는 개인 x 의 의무상환액), 결정 (x 는 결정)
     act := fun w (x, y, a, e) => (∃ c : Entity, ((«의무상환액/1» w c) ∧ («결정/4» w e x c y))) }
 
@@ -1649,7 +1633,7 @@ def A23.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관)
     subject := fun w (x, y, a, e) => («교육부장관» w x)
     --| 조건: 채무자 (x 는 채무 y 의 채무자), 과세표준등결정경정 (개체 y 에 대해 「소득세법」 제80조에 따른 과세표준 등의 결정·경정이 있었다), 3개월이내 (사건 a 에서 사건 e 까지 3개월 이내)
-    cond := fun w (x, y, a, e) => ((«채무자/1» w y) ∧ («과세표준등결정경정» w y a) ∧ (Sym.timely "3개월 이내" "L011136.A27.P1" w a e))
+    cond := fun w (x, y, a, e) => ((«채무자/1» w y) ∧ («과세표준등결정경정» w y a) ∧ (Quantity.span .le ({ months := 3 }) w a e))
     --| 행위: 의무상환액 (c 는 개인 x 의 의무상환액), 결정 (x 는 결정)
     act := fun w (x, y, a, e) => (∃ c : Entity, ((«의무상환액/1» w c) ∧ ((«결정/4» w e x c y) ∨ («경정» w e x c y)))) }
 
@@ -1816,7 +1800,7 @@ def A26.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 퇴직소득발생 (사건 a 시점에 x 에게 퇴직소득이 발생한다), 의무상환액 (c 는 개인 x 의 의무상환액)
     cond := fun w (x, i, a, e) => ((«퇴직소득발생» w x a) ∧ («의무상환액» w i x))
     --| 행위: 준용제24조 (사건 a 에 제24조를 준용하여 적용한다), 납부 (행위 e 는 개인 x 가 의무상환액을 납부하는 행위)
-    act := fun w (x, i, a, e) => ((«준용제24조» w e a) ∧ («납부/3» w e x i))
+    act := fun w (x, i, a, e) => ((«준용□» (.ref "L011136.A24") w e a) ∧ («납부/3» w e x i))
     --| 면제: 퇴직소득금액소액
     exempt := fun w (x, i, a, e) => («퇴직소득금액소액» w x) }
 
@@ -1830,7 +1814,7 @@ def A27.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 채무자 (x 는 채무 y 의 채무자)
     cond := fun w (x, i, k, a) => ((«채무자/1» w i) ∧ («양도과세표준존재» w i) ∧ («양도과세표준확정신고기한도래» w k i) ∧ («예정신고기한도래» w k i))
     --| 행위: 의무상환액결정 (사건 e 에서 x 가 개체 c(의무상환액)를 결정), 3개월이내 (사건 a 에서 사건 e 까지 3개월 이내)
-    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«의무상환액결정» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Sym.timely "3개월 이내" "L011136.A27.P1" w k e))) }
+    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«의무상환액결정» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ months := 3 }) w k e))) }
 
 --| 취업 후 학자금 상환 특별법 · L011136.A27.P2 · 규범 N2 (obligation)
 def A27.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1841,7 +1825,7 @@ def A27.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 채무자 (x 는 채무 y 의 채무자), 양도과세표준결정경정 (개체 y 에 대해 소득세법 제114조에 따른 양도소득과세표준 등의 결정ㆍ경정이 있었다)
     cond := fun w (x, i, k, a) => ((«채무자/1» w i) ∧ («양도과세표준결정경정» w k i))
     --| 행위: 의무상환액결정 (사건 e 에서 x 가 개체 c(의무상환액)를 결정), 의무상환액경정 (사건 e 에서 x 가 개체 c(의무상환액 또는 결정)를 경정), 3개월이내 (사건 a 에서 사건 e 까지 3개월 이내)
-    act := fun w (x, i, k, a) => (∃ e c : Entity, (((«의무상환액결정» w e x) ∨ («의무상환액경정» w e x)) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Sym.timely "3개월 이내" "L011136.A27.P1" w k e))) }
+    act := fun w (x, i, k, a) => (∃ e c : Entity, (((«의무상환액결정» w e x) ∨ («의무상환액경정» w e x)) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ months := 3 }) w k e))) }
 
 --| 취업 후 학자금 상환 특별법 · L011136.A27.P3 · 규범 N3 (obligation)
 def A27.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1875,7 +1859,7 @@ def A27.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 고지 (사건 e 에서 x 가 y 에게 c 를 고지 (행정절차법 고지))
     cond := fun w (x, i, k, a) => (∃ c e y : Entity, («고지/4» w e x y c))
     --| 행위: 납부기한지정 (사건 e 에서 x 가 고지일로부터 30일 이내의 납부기한 c 를 지정), 고지일로부터30일이내 (기한 c 가 고지일 e 로부터 30일 이내)
-    act := fun w (x, i, k, a) => (∃ c e : Entity, (∃ d : Entity, ((«납부기한지정» w d x c) ∧ Sym.«행위자» w d x ∧ («고지일로부터30일이내» w d e)))) }
+    act := fun w (x, i, k, a) => (∃ c e : Entity, (∃ d : Entity, ((«납부기한지정» w d x c) ∧ Sym.«행위자» w d x ∧ («고지일로부터□» (.bound .le (.period { days := 30 })) w d e)))) }
 
 --| 취업 후 학자금 상환 특별법 · L011136.A27.P5 · 규범 N6 (obligation)
 --| 교육부장관이 결정ㆍ경정하여 고지하는 바에 따라 납부
@@ -1946,7 +1930,7 @@ def A28.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 고지 (사건 e 에서 x 가 y 에게 c 를 고지 (행정절차법 고지)), 의무상환액 (c 는 개인 x 의 의무상환액)
     cond := fun w (x, a, e, c) => ((«고지/2» w a x) ∧ («의무상환액/1» w c))
     --| 행위: 납부기한 (c 는 고지일로부터 30일 이내로 지정된 납부기한)
-    act := fun w (x, a, e, c) => (∃ e p : Entity, ((«지정» w e x p) ∧ («납부기한» w p) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («30일이내» w p a))) }
+    act := fun w (x, a, e, c) => (∃ e p : Entity, ((«지정» w e x p) ∧ («납부기한» w p) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (Quantity.span .le ({ days := 30 }) w p a))) }
 
 --| 취업 후 학자금 상환 특별법 · L011136.A28.P5 · 규범 N6 (obligation)
 def A28.N6 : NormB (Entity × Entity × Entity) :=
@@ -2013,7 +1997,7 @@ def A30.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관)
     subject := fun w (x, i, k, e) => («교육부장관» w x)
     --| 조건: 채무자 (x 는 채무 y 의 채무자), 미납 (x 는 독촉납부기한까지 대출원리금 또는 연체금을 납부하지 아니한 채무자 i 의 금액)
-    cond := fun w (x, i, k, e) => ((«채무자/1» w i) ∧ («미납» w i k) ∧ («1개월경과» w e))
+    cond := fun w (x, i, k, e) => ((«채무자/1» w i) ∧ («미납» w i k) ∧ («□경과» (.period { months := 1 }) w e))
     --| 행위: 연체금 (x 는 연체금이다)
     act := fun w (x, i, k, e) => (∃ c : Entity, ((«연체금» w c) ∧ («가산» w e c) ∧ Sym.«행위자» w e x)) }
 
@@ -2159,7 +2143,7 @@ def A35.N2 : NormB (Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관)
     subject := fun w (e, m) => («교육부장관» w m)
     --| 조건: 제1항이의신청 (사건 e 는 제1항에 따른 이의신청이다), 이유인정 (이의신청 e 가 이유가 있다고 인정된다)
-    cond := fun w (e, m) => ((«제1항이의신청» w e m) ∧ («이유인정» w e))
+    cond := fun w (e, m) => ((«□이의신청» (.ref "L011136.A35.P1") w e m) ∧ («이유인정» w e))
     --| 행위: 시정 (사건 e 로 교육부장관이 처분을 시정한다), 즉시 (사건 a 에서 사건 e 까지 시간 지체 없음)
     act := fun w (e, m) => (∃ a : Entity, ((«시정» w a e) ∧ Sym.«행위자» w a m ∧ (Sym.timely "즉시" "L011136.A27.P4" w a e))) }
 

@@ -1,0 +1,149 @@
+{
+ "counts": {
+  "ceilings_no_model_cap": 2,
+  "ref_unresolved": 2,
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "months": 6,
+       "t": "period"
+      }
+     }
+    ]
+   ],
+   "id": "A20.I1",
+   "model_won": [],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L000212.A20.I1",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "months": 6,
+       "t": "period"
+      }
+     }
+    ]
+   ],
+   "id": "A20.I2",
+   "model_won": [],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L000212.A20.I2",
+   "status": "no_model_cap"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조제3호해부",
+   "owner": "A4.N1",
+   "src": "L000212.A4.P1",
+   "status": "typed",
+   "stem": "□해부",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000212.A2.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항행위",
+   "owner": "A10.N4",
+   "src": "L000212.A10.P4",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000212.A10.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3항행위",
+   "owner": "A10.N4",
+   "src": "L000212.A10.P4",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000212.A10.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제2항행위",
+   "owner": "A19.N12",
+   "ref": {
+    "para": 2
+   },
+   "src": "L000212.A19.I6",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3항행위",
+   "owner": "A19.N12",
+   "ref": {
+    "para": 3
+   },
+   "src": "L000212.A19.I6",
+   "status": "ref_unresolved"
+  }
+ ]
+}

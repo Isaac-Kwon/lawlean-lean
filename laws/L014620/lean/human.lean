@@ -32,7 +32,6 @@ opaque «영향진단/2» : World → Entity → Entity → Prop
 opaque «영향진단실시/1» : World → Entity → Prop
 opaque «요청/1» : World → Entity → Prop
 opaque «원상회복이행» : World → Entity → Entity → Prop
-opaque «위반행위제29조/1» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «적정성검토/1» : World → Entity → Prop
 opaque «전» : World → Entity → Entity → Prop
@@ -47,6 +46,9 @@ opaque «청문/1» : World → Entity → Prop
 opaque «필요조치대상» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «확보/1» : World → Entity → Prop
+
+opaque «□진단보고서제출» : Quantity.Value → World → Entity → Prop
+opaque «위반행위□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -235,8 +237,6 @@ opaque «제출» : World → Entity → Prop
 opaque «포함» : World → Entity → Prop
 
 opaque «검토» : World → Entity → Prop
-
-opaque «제1항진단보고서제출» : World → Entity → Prop
 
 opaque «문화체육관광부령» : World → Entity → Prop
 
@@ -438,8 +438,6 @@ opaque «양성개시지연» : World → Entity → Prop
 
 opaque «양성업무중단» : World → Entity → Entity → Prop
 
-opaque «1년이상» : World → Entity → Prop
-
 opaque «처분세부기준» : World → Entity → Prop
 def «처분세부기준».delegated : Delegated Unit :=
   { src := "L014620.A24.P4", instrument := "문화체육관광부령", what := "양성기관 지정기준 및 처분 세부기준과 절차" }
@@ -511,8 +509,6 @@ opaque «대표자» : World → Entity → Prop
 opaque «사용인» : World → Entity → Prop
 
 opaque «업무관련» : World → Entity → Entity → Prop
-
-opaque «위반행위제29조» : World → Entity → Entity → Prop
 
 opaque «거짓제출» : World → Entity → Prop
 
@@ -827,7 +823,7 @@ def A11.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가유산청장 (x 는 국가유산청장)
     subject := fun w (x, r, a) => («국가유산청장» w x)
     --| 조건: 제1항진단보고서제출 (x 의 진단보고서가 제출된 사건), 진단보고서 (x 는 영향진단 결과에 관한 보고서)
-    cond := fun w (x, r, a) => (∃ e : Entity, ((«제1항진단보고서제출» w e) ∧ Sym.«대상» w e r ∧ («진단보고서» w r)))
+    cond := fun w (x, r, a) => (∃ e : Entity, ((«□진단보고서제출» (.ref "L014620.A11.P1") w e) ∧ Sym.«대상» w e r ∧ («진단보고서» w r)))
     --| 행위: 검토 (e 는 적정성을 검토하는 사건), 적정성검토 (사건 e 는 진단보고서 x 의 적정성 검토)
     act := fun w (x, r, a) => (∃ e : Entity, ((«검토» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ (∃ auto4 : Entity, ((«적정성검토/1» w auto4) ∧ Sym.«내용» w e auto4)))) }
 
@@ -1163,7 +1159,7 @@ def A24.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 양성기관 (x 는 전문인력 양성기관), 부정지정 (기관 y 가 거짓이나 부정한 방법으로 지정 x 를 받은 것), 지정기준부적합 (x 가 제4항 지정기준에 적합하지 아니하게 된 상태), 양성개시지연 (x 가 정당한 사유 없이 양성을 시작하지 아니하거나 지연한 상태), 양성업무중단 (x 가 y 기간 동안 정당한 사유 없이 양성업무를 하지 아니한 상태)
     cond := fun w (x, y, i) => ((«양성기관» w y) ∧ ((«부정지정» w i y) ∨ («지정기준부적합» w y) ∨ («양성개시지연» w y) ∨ («양성업무중단» w y i)))
     --| 행위: 취소처분 (x 가 지정 y 를 취소하는 처분), 1년이상 (x 기간이 1년 이상), 업무정지처분 (x 가 기관 y 에 업무정지를 명하는 처분)
-    act := fun w (x, y, i) => ((«취소처분» w x y) ∨ (∃ g : Entity, ((«1년이상» w g) ∧ («업무정지처분» w x y))))
+    act := fun w (x, y, i) => ((«취소처분» w x y) ∨ (∃ g : Entity, ((Quantity.denotes w g (.bound .ge (.period { years := 1 }))) ∧ («업무정지처분» w x y))))
     --| 면제: 부정지정 (기관 y 가 거짓이나 부정한 방법으로 지정 x 를 받은 것), 지정기준부적합 (x 가 제4항 지정기준에 적합하지 아니하게 된 상태), 양성개시지연 (x 가 정당한 사유 없이 양성을 시작하지 아니하거나 지연한 상태), 양성업무중단 (x 가 y 기간 동안 정당한 사유 없이 양성업무를 하지 아니한 상태)
     exempt := fun w (x, y, i) => (¬ («부정지정» w i y) ∧ ¬ («지정기준부적합» w y) ∧ ¬ («양성개시지연» w y) ∧ ¬ («양성업무중단» w y i)) }
 
@@ -1223,7 +1219,7 @@ def A30.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 대표자 (x 는 법인의 대표자), 대리인 (x 는 y (본인) 의 대리인), 사용인 (x 는 법인 또는 개인의 사용인 또는 종업원)
     subject := fun w (x, e, y) => ((«대표자» w x) ∨ («대리인» w x y) ∨ («사용인» w x))
     --| 조건: 업무관련 (행위 e 가 법인 또는 개인 y 의 업무에 관한 것), 위반행위제29조 (e 는 제29조의 위반행위 (사건))
-    cond := fun w (x, e, y) => ((«업무관련» w e y) ∧ («위반행위제29조/1» w e))
+    cond := fun w (x, e, y) => ((«업무관련» w e y) ∧ («위반행위□» (.ref "L014620.A29") w e))
     --| 행위: -
     act := fun w (x, e, y) => («벌금형과» w y)
     --| 면제: 방지주의감독 (상당한 주의와 감독을 게을리하지 아니한)

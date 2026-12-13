@@ -34,6 +34,8 @@ opaque «폐기시기연기/1» : World → Entity → Prop
 opaque «형사사법절차전자화촉진법» : World → Entity → Prop
 opaque «형사소송법» : World → Entity → Prop
 
+opaque «□제출» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
@@ -170,8 +172,6 @@ opaque «수정요구» : World → Entity → Entity → Prop
 
 opaque «원본제시요구» : World → Entity → Entity → Prop
 
-opaque «제5조제1항제출» : World → Entity → Entity → Prop
-
 opaque «소장» : World → Entity → Entity → Prop
 
 opaque «결정» : World → Entity → Prop
@@ -298,8 +298,6 @@ opaque «기간계산방법» : World → Entity → Prop
 def «기간계산방법».delegated : Delegated Unit :=
   { src := "L014169.A14.P5", instrument := "대통령령 또는 대법원규칙", what := "확인할 수 없는 기간의 계산 방법" }
 
-opaque «14일경과» : World → Entity → Entity → Prop
-
 opaque «사람» : World → Entity → Prop
 
 opaque «변호인» : World → Entity → Entity → Prop
@@ -405,8 +403,6 @@ opaque «형선고재판» : World → Entity → Prop
 opaque «형시효완성» : World → Entity → Prop
 
 opaque «구류또는과료선고» : World → Entity → Prop
-
-opaque «재판확정후3년경과» : World → Entity → Prop
 
 opaque «무죄면소면제공소기각선고유예재판확정» : World → Entity → Prop
 
@@ -587,7 +583,7 @@ def A9.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 형사사법업무처리기관 (x 는 형사사법업무 처리기관)
     subject := fun w (x, y, c) => («형사사법업무처리기관» w x)
     --| 조건: 등록사용자 (사용자등록을 한 자), 제5조제1항제출 (e 는 제5조제1항에 따라 전자문서 c 를 전산정보처리시스템으로 제출한 사건)
-    cond := fun w (x, y, c) => (∃ e : Entity, ((«등록사용자» w y) ∧ («제출/2» w y c) ∧ («제5조제1항제출» w e c) ∧ («동일성확인요구» w y c)))
+    cond := fun w (x, y, c) => (∃ e : Entity, ((«등록사용자» w y) ∧ («제출/2» w y c) ∧ («□제출» (.ref "L014169.A5.P1") w e c) ∧ («동일성확인요구» w y c)))
     --| 행위: 동일성확인기회
     act := fun w (x, y, c) => (∃ e : Entity, ((«동일성확인기회» w e c) ∧ Sym.«상대방» w e y)) }
 
@@ -598,7 +594,7 @@ def A9.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 등록사용자 (사용자등록을 한 자)
     subject := fun w (y, x, c) => («등록사용자» w y)
     --| 조건: 제5조제1항제출 (e 는 제5조제1항에 따라 전자문서 c 를 전산정보처리시스템으로 제출한 사건)
-    cond := fun w (y, x, c) => (∃ e : Entity, ((«제5조제1항제출» w e c) ∧ Sym.«행위자» w e y ∧ ¬ (∃ auto4 : Entity, ((«접수된전자문서» w auto4) ∧ («일치» w c auto4)))))
+    cond := fun w (y, x, c) => (∃ e : Entity, ((«□제출» (.ref "L014169.A5.P1") w e c) ∧ Sym.«행위자» w e y ∧ ¬ (∃ auto4 : Entity, ((«접수된전자문서» w auto4) ∧ («일치» w c auto4)))))
     --| 행위: 수정요구 (e 는 제출 전자문서와 접수 전자문서의 내용 불일치에 따른 수정 요구 사건), 형사사법업무처리기관 (x 는 형사사법업무 처리기관)
     act := fun w (y, x, c) => (∃ e : Entity, ((«수정요구» w e c) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ («형사사법업무처리기관» w x))) }
 
@@ -775,7 +771,7 @@ def A14.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 전자문서 (x 는 「전자문서 및 전자거래 기본법」 제2조제1호에 따른 전자문서), 장애등정지사유, 확인불능 (x 가 기간 e 동안 전자문서를 확인할 수 없음)
     cond := fun w (y, c, e) => ((«전자문서» w c) ∧ ((«장애등정지사유» w e) ∨ («확인불능» w y e)))
     --| 행위: 14일경과 (등재 사실 통지일 a 로부터 14일이 지남 (시간 기준, 기간))
-    act := fun w (y, c, e) => ¬ (∃ d : Entity, («14일경과» w d d)) }
+    act := fun w (y, c, e) => ¬ (∃ d : Entity, (Quantity.span .ge ({ days := 14 }) w d d)) }
 
 --| 형사사법절차에서의 전자문서 이용 등에 관한 법률 · L014169.A16.P1 · 규범 N1 (permission)
 --| 형사소송법 열람·등사 규정에도 불구하고 전자적 방법으로 할 수 있음
@@ -947,6 +943,7 @@ def A22.N1 : SanctionB :=
     --| 부과 요건: 위반 (x 는 조문 y 를 위반한다), 전송교부제시 (x 가 전자문서 k 를 다른 사람에게 전송하거나 교부 또는 제시한다)
     trigger := fun w x => (∃ y : Entity, ((«위반» w x y) ∧ («전송교부제시» w x y)))
     capOk := fun w x m => (True → m ≤ 1000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L014169

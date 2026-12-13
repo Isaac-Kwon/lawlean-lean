@@ -58,10 +58,6 @@ opaque «한국은행매입» : World → Entity → Entity → Prop
 
 opaque «한국은행납입» : World → Entity → Entity → Prop
 
-opaque «제1항출자준용» : World → Entity → Prop
-
-opaque «제3항준용» : World → Entity → Prop
-
 opaque «정부» : World → Entity → Prop
 
 opaque «대통령» : World → Entity → Prop

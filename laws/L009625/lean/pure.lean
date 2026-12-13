@@ -735,41 +735,47 @@ def A21.P1 : SanctionB :=
     subject := fun w x => (∃ y : Entity, (∀ x : Entity, ((Ja w x) → ((Yuryohwajangsilseolchiunyeong w x y) ∧ ¬ (Singo1 w x)))))
     trigger := fun w x => (∃ y : Entity, (Singomiihaeng w x y))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 def A21.P2.I1 : SanctionB :=
   { src := "L009625.A21.P2.I1", sort := "과태료", imposer := "시장군수구청장", mandatory := true
     subject := fun w x => (∃ b : Entity, (Seolchimyeongryeongdaesangja w b))
     trigger := fun w x => (∃ y : Entity, (Seolchimyeongryeongbulihaeng w x y))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 def A21.P2.I2 : SanctionB :=
   { src := "L009625.A21.P2.I2", sort := "과태료", imposer := "시장군수구청장", mandatory := true
     subject := fun w x => (∃ b : Entity, (Pyojigijunuimuja w b))
     trigger := fun w x => (∃ y : Entity, (Pyojiseolchigijunwiban w x y))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 def A21.P2.I3 : SanctionB :=
   { src := "L009625.A21.P2.I3", sort := "과태료", imposer := "시장군수구청장", mandatory := true
     subject := fun w x => (∃ b : Entity, (Myeongryeongsumyeongja w b))
     trigger := fun w x => (∃ y : Entity, (Myeongryeongihaengbulihaeng w x y))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 def A21.P2.I4 : SanctionB :=
   { src := "L009625.A21.P2.I4", sort := "과태료", imposer := "시장군수구청장", mandatory := true
     subject := fun w x => (∃ b : Entity, (Bogouimuja w b))
     trigger := fun w x => (∃ y : Entity, (Bogoyogubuleung w x y))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 def A21.P3 : SanctionB :=
   { src := "L009625.A21.P3", sort := "과태료", imposer := "시장군수구청장", mandatory := true
     subject := fun w x => (∃ b : Entity, (Iyongja w b))
     trigger := fun w x => (∃ y : Entity, (Geumjihaengwiwiban w x y))
     capOk := fun w x m => (True → m ≤ 500000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 500000)))] }
 
 end Lawlean.Sym.L009625

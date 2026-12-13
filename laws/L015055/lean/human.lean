@@ -26,7 +26,6 @@ opaque «승인사업계획» : World → Entity → Prop
 opaque «시행/1» : World → Entity → Prop
 opaque «시행자지정/1» : World → Entity → Prop
 opaque «실시계획승인/1» : World → Entity → Prop
-opaque «열람기간14일/1» : World → Entity → Prop
 opaque «예산지원/1» : World → Entity → Prop
 opaque «요청/1» : World → Entity → Prop
 opaque «요청받음/1» : World → Entity → Prop
@@ -45,6 +44,9 @@ opaque «행정재정지원/1» : World → Entity → Prop
 opaque «허가» : World → Entity → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «회계처리/1» : World → Entity → Prop
+
+opaque «열람기간□» : Quantity.Value → World → Entity → Prop
+opaque «회계연도개시□전» : Quantity.Value → World → Entity → Prop
 
 opaque «활용» : World → Entity → Entity → Prop
 
@@ -506,8 +508,6 @@ opaque «열람가능» : World → Entity → Entity → Prop
 
 opaque «공보» : World → Entity → Prop
 
-opaque «열람기간14일» : World → Entity → Entity → Prop
-
 opaque «행위» : World → Entity → Prop
 
 opaque «관할» : World → Entity → Entity → Prop
@@ -618,10 +618,6 @@ opaque «과태료부과징수» : World → Entity → Entity → Prop
 def «과태료부과징수».delegated : Delegated Unit :=
   { src := "L015055", instrument := "대통령령", what := "과태료의 부과·징수 절차 세부 사항" }
 
---| 2028 울산국제정원박람회 지원 및 사후활용에 관한 특별법 · L015055.A2.I4 · 정의 «박람회사후활용시설»
-def «박람회사후활용시설» : World → Entity → Prop :=
-  fun w x => ((«사후활용주체관리운영시설» w x) ∨ («복합시설» w x) ∨ («박람회사후활용대통령령시설» w x))
-
 --| 2028 울산국제정원박람회 지원 및 사후활용에 관한 특별법 · L015055.A2.I2 · 정의 «박람회직접관련시설»
 def «박람회직접관련시설» : World → Entity → Prop :=
   fun w x => ((«정원주제전시관» w x) ∨ («체험시설» w x) ∨ («박람회운영관리시설» w x) ∨ («기반시설» w x) ∨ («박람회직접관련대통령령시설» w x))
@@ -629,6 +625,10 @@ def «박람회직접관련시설» : World → Entity → Prop :=
 --| 2028 울산국제정원박람회 지원 및 사후활용에 관한 특별법 · L015055.A2.I3 · 정의 «박람회여건조성시설»
 def «박람회여건조성시설» : World → Entity → Prop :=
   fun w x => ((«교통시설» w x) ∨ («문화예술공연시설» w x) ∨ («도시경관조성시설» w x) ∨ («홍보안내시설» w x) ∨ («도로표지판» w x) ∨ («박람회여건조성대통령령시설» w x))
+
+--| 2028 울산국제정원박람회 지원 및 사후활용에 관한 특별법 · L015055.A2.I4 · 정의 «박람회사후활용시설»
+def «박람회사후활용시설» : World → Entity → Prop :=
+  fun w x => ((«사후활용주체관리운영시설» w x) ∨ («복합시설» w x) ∨ («박람회사후활용대통령령시설» w x))
 
 --| 2028 울산국제정원박람회 지원 및 사후활용에 관한 특별법 · L015055.A2.I1 · 정의 «박람회관련시설»
 def «박람회관련시설» : World → Entity → Prop :=
@@ -956,7 +956,7 @@ def A15.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, a) => True
     --| 행위: 사업계획서예산서작성 (사건 e 로 개체 x 가 다음 연도 사업계획서와 예산서를 작성한다), 회계연도개시1개월전 (사건 e 가 다음 회계연도 개시 1개월 전까지 이루어짐), 산림청장 (x 는 산림청장), 산림청장승인 (사건 a 로 산림청장이 개체 x 의 사업계획서·예산서에 승인을 준다)
-    act := fun w (x, e, a) => (∃ b : Entity, (∃ e : Entity, ((«사업계획서예산서작성» w e x) ∧ (OT.evaluative "다음 회계연도 개시 1개월 전까지" "L015055.A15" w e) ∧ (∃ a : Entity, ((«산림청장» w b) ∧ («산림청장승인» w a x)))))) }
+    act := fun w (x, e, a) => (∃ b : Entity, (∃ e : Entity, ((«사업계획서예산서작성» w e x) ∧ («회계연도개시□전» (.period { months := 1 }) w e) ∧ (∃ a : Entity, ((«산림청장» w b) ∧ («산림청장승인» w a x)))))) }
 
 --| 2028 울산국제정원박람회 지원 및 사후활용에 관한 특별법 · L015055.A15 · 규범 N2 (declaration)
 --| 변경 시에도 N1 과 같다는 준용 선언
@@ -1365,7 +1365,7 @@ def A28.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 실시계획승인 (사건 e 에서 시장이 실시계획 p 를 승인하거나 변경승인한다)
     cond := fun w (x, p, a) => ((«실시계획승인» w a p) ∧ Sym.«행위자» w a x)
     --| 행위: 열람가능 (사건 e 에서 p 를 일반인이 열람할 수 있도록 한다), 열람기간14일 (열람 기간이 14일 이상임)
-    act := fun w (x, p, a) => (∃ e : Entity, ((«열람가능» w e p) ∧ («열람기간14일/1» w e) ∧ Sym.«행위자» w e x)) }
+    act := fun w (x, p, a) => (∃ e : Entity, ((«열람가능» w e p) ∧ («열람기간□» (.period { days := 14 }) w e) ∧ Sym.«행위자» w e x)) }
 
 --| 2028 울산국제정원박람회 지원 및 사후활용에 관한 특별법 · L015055.A29 · 규범 N1 (prohibition)
 --| exempt 는 관할 지방자치단체장이 지장 없다고 판단하여 허가 또는 신고를 받는 경우; 주체 x 는 조문 수범자(시행자 등)로 두었으나 원문에 수범자 명시 없음
@@ -1510,7 +1510,8 @@ def A36.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e m : Entity, (Sym.NormB.violatedBy A32.N1 w (x, m, e)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000)))] }
 
 --| 2028 울산국제정원박람회 지원 및 사후활용에 관한 특별법 · L015055.A26 · 간주 «사업계획 승인이 있는 때 다음 각 호의 수립 등이 있는 것»
 def A26 : Deeming :=

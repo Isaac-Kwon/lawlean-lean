@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001988
 open Lawlean Lawlean.Sym
 
-opaque «1000만원이하» : World → Entity → Prop
-opaque «6개월» : World → Entity → Prop
 opaque «갈음» : World → Entity → Entity → Prop
 opaque «갱신기간이내/1» : World → Entity → Prop
 opaque «결격사유관련/1» : World → Entity → Prop
@@ -115,6 +113,11 @@ opaque «협의회구성운영/1» : World → Entity → Prop
 opaque «협의회구성운영요청/1» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «조종면허취소후□경과» : Quantity.Value → World → Entity → Prop
+opaque «처분받은날부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «처분후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «기관» : World → Entity → Prop
 
 opaque «대통령» : World → Entity → Prop
@@ -167,8 +170,6 @@ opaque «활동» : World → Entity → Prop
 
 opaque «안전질서확보» : World → Entity → Prop
 
-opaque «5년주기» : World → Entity → Prop
-
 opaque «매년주기» : World → Entity → Prop
 
 opaque «대통령령정함» : World → Entity → Prop
@@ -215,8 +216,6 @@ opaque «조종면허받을수없다» : World → Entity → Prop
 
 opaque «연령미만» : World → Entity → Prop
 
-opaque «제9조1항1호해당» : World → Entity → Prop
-
 opaque «수상레저활동불가인정» : World → Entity → Prop
 def «수상레저활동불가인정».delegated : Delegated Unit :=
   { src := "L001988.A7.P1.I2", instrument := "대통령령", what := "정신질환자 중 수상레저활동을 할 수 없다고 인정되는 사람의 범위" }
@@ -226,8 +225,6 @@ opaque «마약중독자» : World → Entity → Prop
 opaque «중독수상레저활동불가인정» : World → Entity → Prop
 def «중독수상레저활동불가인정».delegated : Delegated Unit :=
   { src := "L001988.A7.P1.I3", instrument := "대통령령", what := "마약류 중독자 중 수상레저활동을 할 수 없다고 인정되는 사람의 범위" }
-
-opaque «조종면허취소후1년경과» : World → Entity → Prop
 
 opaque «무면허조종위반후기간경과» : World → Entity → Prop
 
@@ -915,8 +912,6 @@ def «비상구조선배치사항».delegated : Delegated Unit :=
 
 opaque «정신질환자» : World → Entity → Prop
 
-opaque «14세미만» : World → Entity → Prop
-
 opaque «술취함» : World → Entity → Prop
 
 opaque «보호자동반» : World → Entity → Entity → Prop
@@ -1089,8 +1084,6 @@ opaque «과징금부과처분» : World → Entity → Prop
 
 opaque «위반행위» : World → Entity → Prop
 
-opaque «처분받은날부터2년이내» : World → Entity → Entity → Prop
-
 opaque «과징금납부» : World → Entity → Entity → Prop
 
 opaque «국세강제징수» : World → Entity → Prop
@@ -1185,13 +1178,13 @@ def «동력수상레저기구» : World → Entity → Prop :=
 def «무동력수상레저기구» : World → Entity → Prop :=
   fun w x => ((«수상레저기구» w x) ∧ ¬ («동력수상레저기구» w x) ∧ («대통령령무동력기구» w x))
 
---| 수상레저안전법 · L001988.A2.I8 · 정의 «내수면»
-def «내수면» : World → Entity → Prop :=
-  fun w x => («내륙수면» w x)
-
 --| 수상레저안전법 · L001988.A2.I7 · 정의 «해수면»
 def «해수면» : World → Entity → Prop :=
   fun w x => («바다수면» w x)
+
+--| 수상레저안전법 · L001988.A2.I8 · 정의 «내수면»
+def «내수면» : World → Entity → Prop :=
+  fun w x => («내륙수면» w x)
 
 --| 수상레저안전법 · L001988.A2.I6 · 정의 «수상»
 def «수상» : World → Entity → Prop :=
@@ -1319,7 +1312,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 안전질서확보 (x 는 수상레저활동의 안전과 질서 확보 목적), 대통령령정함
     cond := fun w (x, e, p) => ((«안전질서확보» w p) ∧ («대통령령정함» w e))
     --| 행위: 수립 (사건 e 에서 행위자가 대상을 수립한다), 5년주기 (사건 e 가 5년마다 이루어짐), 기본계획 (x 는 수상레저안전관리 기본계획)
-    act := fun w (x, e, p) => (∃ e2 : Entity, ((«수립/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 p ∧ («5년주기» w e2) ∧ («기본계획» w p))) }
+    act := fun w (x, e, p) => (∃ e2 : Entity, ((«수립/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 p ∧ («□주기» (.period { years := 5 }) w e2) ∧ («기본계획» w p))) }
 
 --| 수상레저안전법 · L001988.A4.P2.I1 · 규범 N2 (obligation)
 --| 목록 항목 1호: 국내외 수상레저 관련 정책 환경의 변화와 전망
@@ -1475,7 +1468,7 @@ def A7.N1 : NormB (Entity) :=
     --| 행위: 조종면허받을수없다 (x 는 조종면허를 받을 수 없는 사람(결격))
     act := fun w x => («조종면허받을수없다» w x)
     --| 면제: 연령미만 (x 는 14세 미만(제1급은 18세 미만)인 사람), 수상레저활동불가인정, 중독수상레저활동불가인정, 조종면허취소후1년경과 (x 는 제17조제1항에 따라 조종면허가 취소된 날부터 1년이 지나지 아니한 사람), 무면허조종위반후기간경과 (x 는 제25조 본문을 위반해 무면허 조종한 날부터 1년(사상 후 달아난 경우 4년)이 지나지 아니한 사람)
-    exempt := fun w x => ¬ ((«연령미만» w x) ∨ («수상레저활동불가인정» w x) ∨ («중독수상레저활동불가인정» w x) ∨ («조종면허취소후1년경과» w x) ∨ («무면허조종위반후기간경과» w x)) }
+    exempt := fun w x => ¬ ((«연령미만» w x) ∨ («수상레저활동불가인정» w x) ∨ («중독수상레저활동불가인정» w x) ∨ («조종면허취소후□경과» (.period { years := 1 }) w x) ∨ («무면허조종위반후기간경과» w x)) }
 
 --| 수상레저안전법 · L001988.A7.P2 · 규범 N2 (obligation)
 --| 주체는 '대통령령으로 정하는 기관의 장'; 상대방 해양경찰청장 기호 사용
@@ -1607,7 +1600,7 @@ def A11.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 면허시험 (x 는 면허시험), 중지무효처분 (사건 e 가 시험 i 에 대한 중지 또는 무효의 처분)
     cond := fun w (y, i, e, t) => ((«면허시험» w i) ∧ (∃ e : Entity, ((«중지무효처분» w e i) ∧ Sym.«대상» w e y)))
     --| 행위: 처분후2년이내 (처분일 a 부터 2년 기간 안의 시점 t), 응시 (x 가 시험 i 에 응시함)
-    act := fun w (y, i, e, t) => (∀ t : Entity, ((Sym.evaluative2 "처분이 있는 날부터 2년간" "L001988.A11.P2" w t e) → ¬ («응시» w y i))) }
+    act := fun w (y, i, e, t) => (∀ t : Entity, ((«처분후□» (.bound .le (.period { years := 2 })) w t e) → ¬ («응시» w y i))) }
 
 --| 수상레저안전법 · L001988.A12.P1 · 규범 N1 (obligation)
 --| 단서: 대통령령 사유가 있으면 미리 또는 연기 가능 (허용). 해양경찰청장 행위자 관계는 원문에 명시되어 있으나 상대방 역할로 기술하지 않음
@@ -1698,7 +1691,7 @@ def A14.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 안전교육위탁기관 (x 는 안전교육 위탁기관), 위반사유 (c 는 기관 k 의 지정취소·업무정지 사유 중 하나)
     cond := fun w (x, y, k) => ((«안전교육위탁기관» w y) ∧ (∃ c : Entity, ((«위반사유» w c k) ∧ Sym.«대상» w k y)))
     --| 행위: 지정취소 (x 가 y 의 지정을 취소함(사건)), 업무정지 (x 가 y 의 업무를 정지함(사건, 기간 6개월 이내))
-    act := fun w (x, y, k) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e f : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto2 : Entity, ((«6개월» w auto2) ∧ («기간제한» w f auto2))))))
+    act := fun w (x, y, k) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e f : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { months := 6 })) ∧ («기간제한» w f auto2))))))
     --| 면제: 부정한방법 (사건 e 가 거짓이나 그 밖의 부정한 방법으로 이루어짐)
     exempt := fun w (x, y, k) => (∃ e : Entity, ((«부정한방법» w e y) ∧ («지정취소사유» w k))) }
 
@@ -1838,7 +1831,7 @@ def A18_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 시험대행기관 (x 는 면허시험 대행 업무를 수행하는 기관), 부정지정 (y 가 거짓·부정한 방법으로 지정 또는 변경지정을 받음), 부정행위 (x 는 면허시험에서 부정행위를 한 사람), 지정기준미달 (x 가 제1항 지정기준에 미치지 못하게 됨), 무변경운영 (y 가 변경지정 없이 시험대행기관을 운영함), 자료미제출 (x 가 제19조의2제2항 자료 제출·보고를 하지 않거나 거짓으로 함), 출입검사거부 (x 가 관계 공무원의 출입·검사를 거부·방해·기피함), 시정조치불이행 (x 가 제19조의2제3항 시정명령 등 조치에 따르지 않음)
     cond := fun w (x, y, d) => ((«시험대행기관» w y) ∧ ((«부정지정» w x y) ∨ («부정행위/2» w x y) ∨ («지정기준미달» w y) ∨ («무변경운영» w y) ∨ («자료미제출» w y) ∨ («출입검사거부» w y) ∨ («시정조치불이행» w y)))
     --| 행위: 지정취소 (x 가 y 의 지정을 취소함(사건)), 업무정지 (x 가 y 의 업무를 정지함(사건, 기간 6개월 이내)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, d) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간» w d) ∧ (∃ auto4 : Entity, ((«6개월» w auto4) ∧ («이내» w d auto4)))))) }
+    act := fun w (x, y, d) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간» w d) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { months := 6 })) ∧ («이내» w d auto4)))))) }
 
 --| 수상레저안전법 · L001988.A19.P1 · 규범 N1 (prohibition)
 --| 강사 업무 d 는 면허시험면제교육기관강사(x,·) 등 세 직위의 업무를 모두 포함
@@ -2660,7 +2653,7 @@ def A44.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 수상레저사업자 (x 는 수상레저사업자), 종사자 (x 는 수상레저사업자의 종사자)
     subject := fun w (x, y, e) => ((«수상레저사업자» w x) ∨ («종사자» w x))
     --| 조건: 영업구역 (x 는 수상레저사업의 영업구역), 14세미만 (x 는 14세 미만인 사람), 술취함 (x 는 술에 취한 사람), 정신질환자 (정신건강증진법 상 정신질환자), 보호자동반 (y 는 x 와 보호자 관계로 동반)
-    cond := fun w (x, y, e) => (∃ c : Entity, ((«영업구역» w c) ∧ ((«14세미만» w y) ∨ («술취함» w y) ∨ («정신질환자» w y)) ∧ ¬ («보호자동반» w y x)))
+    cond := fun w (x, y, e) => (∃ c : Entity, ((«영업구역» w c) ∧ ((Quantity.ageIs .lt 14 w y) ∨ («술취함» w y) ∨ («정신질환자» w y)) ∧ ¬ («보호자동반» w y x)))
     --| 행위: 무자격자탑승 (사건 e 는 개체 y(14세미만·술취함·정신질환자)를 기구에 태우거나 빌려줌)
     act := fun w (x, y, e) => ((«무자격자탑승» w e y) ∧ Sym.«행위자» w e x) }
 
@@ -2952,7 +2945,7 @@ def A56.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 면허시험면제교육기관 (면허시험 면제교육기관), 안전교육위탁기관 (x 는 안전교육 위탁기관), 시험대행기관 (x 는 면허시험 대행 업무를 수행하는 기관)
     cond := fun w (x, i, m) => ((«면허시험면제교육기관» w i) ∨ («안전교육위탁기관» w i) ∨ («시험대행기관» w i))
     --| 행위: -
-    act := fun w (x, i, m) => (∃ e c : Entity, ((«부과» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («과징금» w c) ∧ (∃ auto10 : Entity, ((«1000만원이하» w auto10) ∧ («금액» w c auto10))) ∧ («갈음» w e m)))
+    act := fun w (x, i, m) => (∃ e c : Entity, ((«부과» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («과징금» w c) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.bound .le (.money 10000000))) ∧ («금액» w c auto10))) ∧ («갈음» w e m)))
     --| 면제: 심한불편 (처분 a 가 이용자 x 에게 심한 불편을 줌), 공익우려 (x 로 인해 공익을 해칠 우려가 있다고 인정됨)
     exempt := fun w (x, i, m) => ¬ ((Sym.evaluative2 "심한 불편을 주거나" "L001988.A56.P1" w m i) ∨ (OT.evaluative "공익을 해칠 우려가 있다고 인정되면" "L001988.A56.P1" w i))
     --| 대체 이행: 업무정지처분 (x 는 업무정지처분)
@@ -2966,7 +2959,7 @@ def A56.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 해양경찰청장 (x 는 해양경찰청장)
     subject := fun w (x, i, a, b, c) => («해양경찰청장» w x)
     --| 조건: 면허시험면제교육기관 (면허시험 면제교육기관), 안전교육위탁기관 (x 는 안전교육 위탁기관), 시험대행기관 (x 는 면허시험 대행 업무를 수행하는 기관), 과징금부과처분 (x 는 과징금 부과처분), 위반행위 (x 는 위반행위), 처분받은날부터2년이내 (사건 a 가 처분 b 를 받은 날부터 2년 이내)
-    cond := fun w (x, i, a, b, c) => ((«면허시험면제교육기관» w i) ∨ («안전교육위탁기관» w i) ∨ ((«시험대행기관» w i) ∧ («과징금부과처분» w a) ∧ («처분대상» w a i) ∧ («위반행위» w b) ∧ Sym.«행위자» w b i ∧ («처분받은날부터2년이내» w b a)))
+    cond := fun w (x, i, a, b, c) => ((«면허시험면제교육기관» w i) ∨ («안전교육위탁기관» w i) ∨ ((«시험대행기관» w i) ∧ («과징금부과처분» w a) ∧ («처분대상» w a i) ∧ («위반행위» w b) ∧ Sym.«행위자» w b i ∧ («처분받은날부터□» (.bound .le (.period { years := 2 })) w b a)))
     --| 행위: 명령 (x 는 명령 (재판장·수명법관 등의 재판)), 업무정지처분 (x 는 업무정지처분)
     act := fun w (x, i, a, b, c) => (∃ e : Entity, ((«명령» w e) ∧ Sym.«행위자» w e x ∧ (Sym.«대상» w e c ∧ («업무정지처분» w c)) ∧ Sym.«상대방» w e i)) }
 
@@ -3121,7 +3114,8 @@ def A62.I1 : SanctionB :=
     --| 부과 요건: 정비원상복구명령 (사건 e 는 해양경찰서장 등이 수상레저기구에 대해 정비 또는 원상복구를 명한 것), 명령위반 (x 가 제42·46·49조제2항·50조 규정 또는 명령을 위반)
     trigger := fun w x => (∃ e a : Entity, ((«정비원상복구명령» w e x) ∧ («명령위반» w a x) ∧ Sym.«대상» w a e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 --| 수상레저안전법 · L001988.A62.I2 · 징역 (필수, 법원)
 def A62.I2 : SanctionB :=
@@ -3131,7 +3125,8 @@ def A62.I2 : SanctionB :=
     --| 부과 요건: 안전조치위반 (행위 a 는 사업자 x 가 제44조의 안전조치를 하지 않거나 금지행위를 한 것)
     trigger := fun w x => (∃ a : Entity, («안전조치위반» w a x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 --| 수상레저안전법 · L001988.A62.I3 · 징역 (필수, 법원)
 def A62.I3 : SanctionB :=
@@ -3141,7 +3136,8 @@ def A62.I3 : SanctionB :=
     --| 부과 요건: 영업제한명령 (사건 e 는 해양경찰서장 등이 영업구역·시간 제한 또는 영업 일시정지를 명한 것), 명령위반 (x 가 제42·46·49조제2항·50조 규정 또는 명령을 위반)
     trigger := fun w x => (∃ e a : Entity, ((«영업제한명령» w e x) ∧ («명령위반» w a x) ∧ Sym.«대상» w a e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 --| 수상레저안전법 · L001988.A63 · 벌금 (필수, 법원)
 def A63.P1 : SanctionB :=

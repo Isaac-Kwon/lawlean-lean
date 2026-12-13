@@ -1,16 +1,24 @@
 {
  "entries": [
   {
-   "ident": "T10nyeonhu",
-   "term": "<<10년후>>"
-  },
-  {
    "ident": "T1nyeonbun",
    "term": "<<1년분>>"
   },
   {
    "ident": "T3nyeonbun",
    "term": "<<3년분>>"
+  },
+  {
+   "ident": "QGyujeong",
+   "term": "<<□규정>>"
+  },
+  {
+   "ident": "QSayubalgyeon",
+   "term": "<<□사유발견>>"
+  },
+  {
+   "ident": "QHu",
+   "term": "<<□후>>"
   },
   {
    "ident": "Gaaekchogwasonhae",
@@ -609,10 +617,6 @@
    "term": "<<디자인권자>>"
   },
   {
-   "ident": "Dijainbohobeop104jo1hang",
-   "term": "<<디자인보호법104조1항>>"
-  },
-  {
    "ident": "Majimakjeongjeong",
    "term": "<<마지막정정>>"
   },
@@ -745,12 +749,8 @@
    "term": "<<벌금>>"
   },
   {
-   "ident": "Beolgeum1eokiha",
-   "term": "<<벌금1억이하>>"
-  },
-  {
-   "ident": "Beolgeum3cheonmaniha",
-   "term": "<<벌금3천만이하>>"
+   "ident": "BeolgeumQ",
+   "term": "<<벌금□>>"
   },
   {
    "ident": "Beolgeumhyeong",
@@ -1413,48 +1413,12 @@
    "term": "<<정정된국어번역문>>"
   },
   {
-   "ident": "Je1homuhyo",
-   "term": "<<제1호무효>>"
-  },
-  {
-   "ident": "Je1hosayu",
-   "term": "<<제1호사유>>"
-  },
-  {
    "ident": "Je204joje1hang",
    "term": "<<제204조제1항>>"
   },
   {
    "ident": "Je204joje2hang",
    "term": "<<제204조제2항>>"
-  },
-  {
-   "ident": "Je22joui4sayubalgyeon",
-   "term": "<<제22조의4사유발견>>"
-  },
-  {
-   "ident": "Je2hanggyujeong",
-   "term": "<<제2항규정>>"
-  },
-  {
-   "ident": "Je3hang",
-   "term": "<<제3항>>"
-  },
-  {
-   "ident": "Je4hang",
-   "term": "<<제4항>>"
-  },
-  {
-   "ident": "Je5hang",
-   "term": "<<제5항>>"
-  },
-  {
-   "ident": "Je8jo1hangchulwonseo",
-   "term": "<<제8조1항출원서>>"
-  },
-  {
-   "ident": "Je8jo2hangyoyakseo",
-   "term": "<<제8조2항요약서>>"
   },
   {
    "ident": "Jechul",
@@ -1501,6 +1465,10 @@
    "term": "<<준비>>"
   },
   {
+   "ident": "JunyongQQ",
+   "term": "<<준용□□>>"
+  },
+  {
    "ident": "Junyongdaesang",
    "term": "<<준용대상>>"
   },
@@ -1523,10 +1491,6 @@
   {
    "ident": "Junyongjomun",
    "term": "<<준용조문>>"
-  },
-  {
-   "ident": "Junyongteukheobeop34jo35jo",
-   "term": "<<준용특허법34조35조>>"
   },
   {
    "ident": "Jungbokjiyeon",
@@ -1581,12 +1545,8 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok3nyeoniha",
-   "term": "<<징역3년이하>>"
-  },
-  {
-   "ident": "Jingyeok7nyeoniha",
-   "term": "<<징역7년이하>>"
+   "ident": "JingyeokQ",
+   "term": "<<징역□>>"
   },
   {
    "ident": "Cheoeumbuteomu",
@@ -1795,10 +1755,6 @@
   {
    "ident": "Teukheobalmyeong",
    "term": "<<특허발명>>"
-  },
-  {
-   "ident": "Teukheobeop54jo",
-   "term": "<<특허법54조>>"
   },
   {
    "ident": "Teukheobeopjeokyong",

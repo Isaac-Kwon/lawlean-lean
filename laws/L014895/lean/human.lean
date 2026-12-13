@@ -43,6 +43,11 @@ opaque «후보자추천/1» : World → Entity → Prop
 opaque «후보자추천의뢰받음» : World → Entity → Entity → Prop
 opaque «후임/1» : World → Entity → Prop
 
+opaque «□대상» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «전직공무원□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적규정» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
@@ -137,13 +142,9 @@ opaque «임명» : World → Entity → Entity → Prop
 
 opaque «대한민국국민아님» : World → Entity → Prop
 
-opaque «전직공무원1년이내» : World → Entity → Prop
-
 opaque «정당당적보유» : World → Entity → Prop
 
 opaque «선거후보등록» : World → Entity → Prop
-
-opaque «국가공무원법33조해당» : World → Entity → Prop
 
 opaque «정치적중립» : World → Entity → Prop
 
@@ -265,8 +266,6 @@ opaque «재판장» : World → Entity → Entity → Prop
 
 opaque «공소제기재판» : World → Entity → Prop
 
-opaque «기간7일» : World → Entity → Prop
-
 opaque «심리공개» : World → Entity → Prop
 
 opaque «중계신청» : World → Entity → Entity → Prop
@@ -292,8 +291,6 @@ opaque «공소불제기결정» : World → Entity → Entity → Prop
 opaque «공소제기» : World → Entity → Entity → Prop
 
 opaque «판결확정» : World → Entity → Entity → Prop
-
-opaque «제2조대상» : World → Entity → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -419,11 +416,11 @@ def «관련사건» : World → Entity → Entity → Prop :=
 
 --| 순직 해병 수사 방해 및 사건 은폐 등의 진상규명을 위한 특별검사의 임명 등에 관한 법률 · L014895.A4 · 정의 «결격사유해당»
 def «결격사유해당» : World → Entity → Prop :=
-  fun w x => ((«대한민국국민아님» w x) ∨ («공무원» w x) ∨ («전직공무원1년이내» w x) ∨ («정당당적보유» w x) ∨ («선거후보등록» w x) ∨ («국가공무원법33조해당» w x))
+  fun w x => ((«대한민국국민아님» w x) ∨ («공무원» w x) ∨ («전직공무원□» (.bound .le (.period { years := 1 })) w x) ∨ («정당당적보유» w x) ∨ («선거후보등록» w x) ∨ («□해당» (.ref "L001719.A33") w x))
 
 --| 순직 해병 수사 방해 및 사건 은폐 등의 진상규명을 위한 특별검사의 임명 등에 관한 법률 · L014895.A11 · 정의 «처리보고대상사건»
 def «처리보고대상사건» : World → Entity → Prop :=
-  fun w k => (∃ e : Entity, ((«사건» w k) ∧ («제2조대상» w k e)))
+  fun w k => (∃ e : Entity, ((«사건» w k) ∧ («□대상» (.ref "L014895.A2") w k e)))
 
 --| 순직 해병 수사 방해 및 사건 은폐 등의 진상규명을 위한 특별검사의 임명 등에 관한 법률 · L014895.A1 · 규범 N1 (declaration)
 --| 목적 선언만 있고 규범적 의무는 없다. 식의 '이 법' 은 ∃ b. 이(b) 로 바꾸었다
@@ -911,7 +908,7 @@ def A10.N3 : NormB (Entity × Entity) :=
     --| 조건: 공소제기재판 (x 는 특별검사가 공소제기한 사건의 재판)
     cond := fun w (x, k) => («공소제기재판» w k)
     --| 행위: 기간7일 (x 는 형사소송법 해당 조문의 기간을 7일로 하는 기간)
-    act := fun w (x, k) => («기간7일» w k) }
+    act := fun w (x, k) => («기간□» (.period { days := 7 }) w k) }
 
 --| 순직 해병 수사 방해 및 사건 은폐 등의 진상규명을 위한 특별검사의 임명 등에 관한 법률 · L014895.A10.P3 · 규범 N4 (obligation)
 def A10.N4 : NormB (Entity × Entity) :=
@@ -1279,7 +1276,8 @@ def A20.N1 : SanctionB :=
     --| 부과 요건: 방해 (x 가 사건 e 로 특별검사등의 직무수행을 방해함), 위계 (위계), 위력 (위력)
     trigger := fun w x => (∃ e c : Entity, ((«방해/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ ((OT.evaluative "위계" "L014895.A20" w e) ∨ (OT.evaluative "위력" "L014895.A20" w e))))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 순직 해병 수사 방해 및 사건 은폐 등의 진상규명을 위한 특별검사의 임명 등에 관한 법률 · L014895.A3.P5 · 간주 «특별검사로 임명된 것»
 def A3.P5 : Deeming :=

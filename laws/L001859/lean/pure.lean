@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001859
 open Lawlean Lawlean.Sym
 
-opaque T1hoeisang : World → Entity → Prop
-opaque T2nyeon : World → Entity → Prop
 opaque Gaejo : World → Entity → Entity → Prop
 opaque Geomto : World → Entity → Prop
 opaque Gongsawanryo1 : World → Entity → Prop
@@ -138,8 +136,6 @@ opaque Chaegulgwonsomyeolroinhanjogwanggwonsomyeol : World → Entity → Prop
 opaque Beomwi : World → Entity → Entity → Prop
 
 opaque Jochi : World → Entity → Entity → Prop
-
-opaque Je1hangjochi : World → Entity → Prop
 
 opaque Sebunaeyong : World → Entity → Entity → Prop
 def Sebunaeyong.delegated : Delegated Unit :=
@@ -859,7 +855,7 @@ def A11.N5 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (y, k) => (Saneoptongsangbujanggwan w y)
     cond := fun w (y, k) => (Anjeongyujeong w k)
-    act := fun w (y, k) => (∃ e : Entity, ((Jeomgeom1 w e) ∧ Sym.Actor w e y ∧ Sym.Object w e k ∧ (∃ auto5 : Entity, ((T2nyeon w auto5) ∧ (Jugi w e auto5))) ∧ (∃ auto6 : Entity, ((T1hoeisang w auto6) ∧ (Hoetsu w e auto6))))) }
+    act := fun w (y, k) => (∃ e : Entity, ((Jeomgeom1 w e) ∧ Sym.Actor w e y ∧ Sym.Object w e k ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 2 })) ∧ (Jugi w e auto5))) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.bound .ge (.count 1 "회"))) ∧ (Hoetsu w e auto6))))) }
 
 def A11.N6 : NormB (Entity × Entity × Entity) :=
   { src := "L001859.A11.P5"
@@ -1220,7 +1216,8 @@ def A24.N1 : SanctionB :=
     subject := fun w x => (∃ b : Entity, (Saram w b))
     trigger := fun w x => (Myeongryeongwiban w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A13.P6 : Deeming :=
   { src := "L001859.A13.P6"

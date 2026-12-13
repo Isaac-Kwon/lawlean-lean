@@ -703,14 +703,16 @@ def A25.N1 : SanctionB :=
     subject := fun w x => (∃ b : Entity, (Jaedanimjikwonpagyeonin w b))
     trigger := fun w x => (∃ e : Entity, (Bimilnuseolwiban w e))
     capOk := fun w x m => ((Jingyeok w x) → m ≤ 2) ∧ ((Beolgeum w x) → m ≤ 2000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A26.P1 : SanctionB :=
   { src := "L010204.A26.P1", sort := "과태료", imposer := "교육부장관", mandatory := true
     subject := fun w x => (∃ e : Entity, (∀ x : Entity, ((Geomsageobu w e x) ∨ (Heowijaryojechul w e x))))
     trigger := fun w x => (∃ e : Entity, ((Geomsageobu w e x) ∨ (Heowijaryojechul w e x)))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 def A24 : Deeming :=
   { src := "L010204.A24"

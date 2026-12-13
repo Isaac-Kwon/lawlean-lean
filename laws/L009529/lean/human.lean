@@ -7,12 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009529
 open Lawlean Lawlean.Sym
 
-opaque «10월31일» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «2명» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «3명» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «강구» : World → Entity → Prop
 opaque «갖춤» : World → Entity → Entity → Prop
@@ -84,6 +78,10 @@ opaque «회계연도종료/1» : World → Entity → Prop
 opaque «회의공개/1» : World → Entity → Prop
 opaque «회의록» : World → Entity → Prop
 opaque «횟수» : World → Entity → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «연수제도마련» : World → Entity → Entity → Prop
 
@@ -431,10 +429,6 @@ opaque «경영실적제출» : World → Entity → Entity → Prop
 
 opaque «회계연도종료» : World → Entity → Entity → Prop
 
-opaque «3개월이내» : World → Entity → Entity → Prop
-
-opaque «3월31일까지» : World → Entity → Entity → Prop
-
 opaque «집행» : World → Entity → Prop
 
 opaque «정관포함사항» : World → Entity → Entity → Prop
@@ -535,8 +529,6 @@ opaque «기본재산처분» : World → Entity → Prop
 
 opaque «정관규정사항» : World → Entity → Prop
 
-opaque «제25조사항» : World → Entity → Prop
-
 opaque «사무국» : World → Entity → Prop
 
 opaque «사무국장» : World → Entity → Prop
@@ -618,8 +610,6 @@ opaque «회계연도시작전» : World → Entity → Entity → Prop
 opaque «변경» : World → Entity → Prop
 
 opaque «제출사건» : World → Entity → Prop
-
-opaque «회계연도종료후3개월이내» : World → Entity → Entity → Prop
 
 opaque «문화체육관광부» : World → Entity → Prop
 
@@ -1348,7 +1338,7 @@ def A19.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, e, c, m) => («정부» w x)
     --| 조건: 구독계약 (x 는 제8조에 따라 등록된 뉴스통신사업자와 대통령령으로 정하는 바에 따라 체결하는 구독계약), 계약기간 (계약 c 의 기간 x (원칙 2년)), 연도 (x 는 연도 (계약 다음 연도))
-    cond := fun w (x, e, c, m) => (∃ y : Entity, ((«구독계약» w c) ∧ (∃ auto18 : Entity, ((«2년» w auto18) ∧ («계약기간» w c auto18))) ∧ («연도» w y) ∧ («다음연도» w y c)))
+    cond := fun w (x, e, c, m) => (∃ y : Entity, ((«구독계약» w c) ∧ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.period { years := 2 })) ∧ («계약기간» w c auto18))) ∧ («연도» w y) ∧ («다음연도» w y c)))
     --| 행위: 구독료변경 (사건 e 는 구독료 또는 요율을 변경하는 행위), 구독료요율 (x 는 구독료의 요율(料率)), 물가상승률 (x 는 물가상승률 (결정·변경 시 고려 요소)), 경제성장률 (x 는 경제성장률 (결정·변경 시 고려 요소))
     act := fun w (x, e, c, m) => (∃ e : Entity, ((«구독료변경/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto19 : Entity, ((«구독료요율» w auto19) ∧ Sym.«대상» w e auto19)) ∧ («고려» w e m) ∧ ((«물가상승률» w m) ∨ («경제성장률» w m)))) }
 
@@ -1390,7 +1380,7 @@ def A21.N2 : NormB (Entity × Entity) :=
     --| 조건: 경영목표설정 (x 가 사건 e 로 중장기 경영목표 c 를 설정함), 확정 (사건 e 로 대상 c 가 이사회 의결을 거쳐 확정됨)
     cond := fun w (x, g) => (∃ e0 e1 : Entity, ((«경영목표설정» w e0 g) ∧ Sym.«행위자» w e0 x ∧ («확정» w e1 g)))
     --| 행위: 제출 (사건 e 로 문서 c 가 진흥회에 제출됨), 진흥회 (x 는 뉴스통신진흥회), 제출기한 (사건 e 가 매년 10월 31일까지 이루어짐 (c 는 기한))
-    act := fun w (x, g) => (∃ e c : Entity, ((«제출» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto20 : Entity, ((«진흥회» w auto20) ∧ Sym.«상대방» w e auto20)) ∧ Sym.«내용» w e c ∧ Sym.«대상» w c g ∧ (∃ auto21 : Entity, ((«10월31일» w auto21) ∧ («제출기한» w e auto21))))) }
+    act := fun w (x, g) => (∃ e c : Entity, ((«제출» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto20 : Entity, ((«진흥회» w auto20) ∧ Sym.«상대방» w e auto20)) ∧ Sym.«내용» w e c ∧ Sym.«대상» w c g ∧ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.dayOfYear 10 31)) ∧ («제출기한» w e auto21))))) }
 
 --| 뉴스통신 진흥에 관한 법률 · L009529.A21.P2 · 규범 N3 (obligation)
 --| 경영목표를 바탕으로 이사회 심의ㆍ의결을 거쳐 수립
@@ -1474,7 +1464,7 @@ def A22.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 회계연도종료 (회계연도 c 가 종료된다)
     cond := fun w (x, c, e) => («회계연도종료/1» w c)
     --| 행위: 심의의결 (x 가 사항 y 를 심의·의결한다), 승인받음 (사건 e 에서 결산이 진흥회의 승인을 받는다), 3개월이내 (사건 a 가 회계연도 종료 후 3개월 이내에 이루어진다), 결산확정 (사건 e 에서 결산을 확정한다)
-    act := fun w (x, c, e) => (∃ e1 e2 e3 : Entity, ((«심의의결/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 c ∧ («승인받음/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c ∧ («3개월이내» w e2 c) ∧ («결산확정/1» w e3) ∧ Sym.«행위자» w e3 x ∧ Sym.«대상» w e3 c)) }
+    act := fun w (x, c, e) => (∃ e1 e2 e3 : Entity, ((«심의의결/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 c ∧ («승인받음/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c ∧ (Quantity.span .le ({ months := 3 }) w e2 c) ∧ («결산확정/1» w e3) ∧ Sym.«행위자» w e3 x ∧ Sym.«대상» w e3 c)) }
 
 --| 뉴스통신 진흥에 관한 법률 · L009529.A22.P2 · 규범 N2 (obligation)
 --| 진흥회는 정의어 L009529.A13.P1
@@ -1486,7 +1476,7 @@ def A22.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 경영실적작성 (사건 e 에서 경영실적보고서를 작성한다), 3월31일까지 (사건 e 가 매년 3월 31일까지 이루어진다), 경영실적제출 (사건 e 에서 경영실적보고서를 진흥회에 제출한다), 진흥회 (x 는 뉴스통신진흥회)
-    act := fun w (x, e) => (∃ e1 e2 : Entity, ((«경영실적작성/1» w e1) ∧ Sym.«행위자» w e1 x ∧ («3월31일까지» w e1 e1) ∧ («경영실적제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto24 : Entity, ((«진흥회» w auto24) ∧ Sym.«상대방» w e2 auto24)))) }
+    act := fun w (x, e) => (∃ e1 e2 : Entity, ((«경영실적작성/1» w e1) ∧ Sym.«행위자» w e1 x ∧ («□» (.bound .le (.dayOfYear 3 31)) w e1 e1) ∧ («경영실적제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto24 : Entity, ((«진흥회» w auto24) ∧ Sym.«상대방» w e2 auto24)))) }
 
 --| 뉴스통신 진흥에 관한 법률 · L009529.A24.P1.I1 · 규범 N1 (obligation)
 def A24.N1 : NormB (Entity × Entity) :=
@@ -1731,7 +1721,7 @@ def A26.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임원 (x 는 연합뉴스사의 임원)
-    act := fun w x => (∀ t : Entity, ((«임원» w t) → (∃ auto36 : Entity, ((«3년» w auto36) ∧ («임기» w t auto36))))) }
+    act := fun w x => (∀ t : Entity, ((«임원» w t) → (∃ auto36 : Entity, ((Quantity.denotes w auto36 (.period { years := 3 })) ∧ («임기» w t auto36))))) }
 
 --| 뉴스통신 진흥에 관한 법률 · L009529.A26.P1 · 규범 N3 (permission)
 def A26.N3 : NormB (Entity) :=
@@ -1753,7 +1743,7 @@ def A26.N4 : NormB (Entity × Entity) :=
     --| 조건: 결원 (x 는 임원에 생긴 결원), 임원 (x 는 연합뉴스사의 임원)
     cond := fun w (x, y) => ((«결원» w y) ∧ («임원» w y))
     --| 행위: 임명 (사건 e 로 x 가 y 를 임원으로 임명함)
-    act := fun w (x, y) => (∃ e : Entity, ((«임명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto38 : Entity, ((«30일» w auto38) ∧ («기한» w e auto38))))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«임명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto38 : Entity, ((Quantity.denotes w auto38 (.period { days := 30 })) ∧ («기한» w e auto38))))) }
 
 --| 뉴스통신 진흥에 관한 법률 · L009529.A26.P2 · 규범 N5 (constitutive)
 def A26.N5 : NormB (Entity × Entity) :=
@@ -1786,7 +1776,7 @@ def A26.N7 : NormB (Entity × Entity) :=
     --| 조건: 대표성 (x 는 언론 각 분야의 대표성 요건), 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     cond := fun w (x, y) => ((OT.evaluative "대표성" "" w y) ∧ («사람» w y))
     --| 행위: 교섭단체추천 (사건 e 로 국회의장이 교섭단체 협의를 거쳐 y 를 추천함)
-    act := fun w (x, y) => (∃ e : Entity, ((«교섭단체추천/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto40 : Entity, ((«3명» w auto40) ∧ («수량» w e auto40))))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«교섭단체추천/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto40 : Entity, ((Quantity.denotes w auto40 (.count 3 "명")) ∧ («수량» w e auto40))))) }
 
 --| 뉴스통신 진흥에 관한 법률 · L009529.A26.P4 · 규범 N8 (declaration)
 def A26.N8 : NormB (Entity × Entity) :=
@@ -1797,7 +1787,7 @@ def A26.N8 : NormB (Entity × Entity) :=
     --| 조건: 대표성 (x 는 언론 각 분야의 대표성 요건), 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     cond := fun w (x, y) => ((OT.evaluative "대표성" "" w y) ∧ («사람» w y))
     --| 행위: 임명 (사건 e 로 x 가 y 를 임원으로 임명함), 임원 (x 는 연합뉴스사의 임원)
-    act := fun w (x, y) => (∃ e : Entity, ((«임명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto41 : Entity, ((«2명» w auto41) ∧ («수량» w e auto41))) ∧ («임원» w y))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«임명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto41 : Entity, ((Quantity.denotes w auto41 (.count 2 "명")) ∧ («수량» w e auto41))) ∧ («임원» w y))) }
 
 --| 뉴스통신 진흥에 관한 법률 · L009529.A26.P5 · 규범 N9 (declaration)
 --| 호선 주체는 이사회, 대상은 이사장 직위
@@ -1982,7 +1972,7 @@ def A30.N5 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 심의의결 (x 가 사항 y 를 심의·의결한다), 제25조사항 (y 는 제25조 각 호의 사항이다)
-    act := fun w (x, y) => ((«심의의결» w x y) ∧ («제25조사항» w y)) }
+    act := fun w (x, y) => ((«심의의결» w x y) ∧ («□사항» (.ref "L009529.A25") w y)) }
 
 --| 뉴스통신 진흥에 관한 법률 · L009529.A30.I6 · 규범 N6 (power)
 --| 개별 사항 y 가 이사회 필요 인정 사항인지 판단은 open texture
@@ -2168,7 +2158,7 @@ def A33.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 진흥회 (x 는 뉴스통신진흥회)
     subject := fun w (x, e, y, d, c) => («진흥회» w x)
     --| 조건: 결산서 (x 는 진흥회와 연합뉴스사의 전 회계연도 결산서), 회계연도 (c 는 회계연도), 회계연도종료후3개월이내 (사건 e 가 회계연도 c 종료 후 3개월 이내)
-    cond := fun w (x, e, y, d, c) => ((«결산서» w d) ∧ («회계연도» w c) ∧ («회계연도종료후3개월이내» w e c))
+    cond := fun w (x, e, y, d, c) => ((«결산서» w d) ∧ («회계연도» w c) ∧ («회계연도종료후□» (.bound .le (.period { months := 3 })) w e c))
     --| 행위: 제출사건 (e 는 제출 사건), 국회 (x 는 국회), 문화체육관광부 (x 는 문화체육관광부)
     act := fun w (x, e, y, d, c) => ((«제출사건» w e) ∧ Sym.«행위자» w e x ∧ ((«국회» w y) ∨ («문화체육관광부» w y)) ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e d) }
 
@@ -2206,7 +2196,8 @@ def A34.I1 : SanctionB :=
     --| 부과 요건: 부정등록 (x 가 거짓이나 그 밖의 부정한 방법으로 등록 또는 변경등록을 한 상태), 등록없이사업 (x 가 등록 또는 변경등록 없이 뉴스통신사업을 하는 상태)
     trigger := fun w x => (∃ k : Entity, ((«부정등록» w x k) ∨ («등록없이사업» w x k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 뉴스통신 진흥에 관한 법률 · L009529.A34.I2 · 형벌 (필수, 법원)
 def A34.I2 : SanctionB :=
@@ -2216,7 +2207,8 @@ def A34.I2 : SanctionB :=
     --| 부과 요건: 주식지분취득소유위반 (x 가 제7조가 준용하는 신문법 제18조제1항을 위반하여 주식 또는 지분을 취득하거나 소유한 상태 (y 는 대상 회사))
     trigger := fun w x => (∃ y : Entity, («주식지분취득소유위반» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 뉴스통신 진흥에 관한 법률 · L009529.A34.I3 · 형벌 (필수, 법원)
 def A34.I3 : SanctionB :=
@@ -2226,7 +2218,8 @@ def A34.I3 : SanctionB :=
     --| 부과 요건: 사업정지처분위반사업 (x 가 사업정지명령 또는 등록취소처분을 위반하여 뉴스통신사업을 한 상태)
     trigger := fun w x => (∃ k : Entity, («사업정지처분위반사업» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 뉴스통신 진흥에 관한 법률 · L009529.A34.I4 · 형벌 (필수, 법원)
 def A34.I4 : SanctionB :=
@@ -2236,7 +2229,8 @@ def A34.I4 : SanctionB :=
     --| 부과 요건: 외국통신사지사등록없이설치 (x 가 제9조의5제1항에 따른 등록 없이 국내에 외국 뉴스통신사의 지사 또는 지국을 설치한 상태)
     trigger := fun w x => (∃ k : Entity, («외국통신사지사등록없이설치» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 뉴스통신 진흥에 관한 법률 · L009529.A35.I1 · 형벌 (필수, 법원)
 def A35.I1 : SanctionB :=
@@ -2246,7 +2240,8 @@ def A35.I1 : SanctionB :=
     --| 부과 요건: 취임 (사건 e 에서 x 가 대표이사 또는 편집인으로 취임함), 제9조1항해당
     trigger := fun w x => (∃ e : Entity, ((«취임» w e x) ∧ Sym.«행위자» w e x ∧ («제9조1항해당» w x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 뉴스통신 진흥에 관한 법률 · L009529.A35.I2 · 형벌 (필수, 법원)
 def A35.I2 : SanctionB :=
@@ -2256,6 +2251,7 @@ def A35.I2 : SanctionB :=
     --| 부과 요건: 선임 (사건 e 로 x 가 y 를 후임으로 선임함), 제9조1항해당
     trigger := fun w x => (∃ e : Entity, ((«선임» w e x) ∧ Sym.«행위자» w e x ∧ (∃ y : Entity, ((«제9조1항해당» w y) ∧ Sym.«대상» w e y))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 end Lawlean.Sym.L009529

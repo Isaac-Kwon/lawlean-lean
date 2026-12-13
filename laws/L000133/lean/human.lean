@@ -14,7 +14,6 @@ opaque «계속종사장려금지급/1» : World → Entity → Prop
 opaque «구축운영/1» : World → Entity → Prop
 opaque «대우/3» : World → Entity → Entity → Entity → Prop
 opaque «대회» : World → Entity → Prop
-opaque «매년9월9일» : World → Entity → Prop
 opaque «반환대상금액» : World → Entity → Entity → Prop
 opaque «발굴/1» : World → Entity → Prop
 opaque «부정지원수령/1» : World → Entity → Prop
@@ -56,6 +55,8 @@ opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «활용/3» : World → Entity → Entity → Entity → Prop
 opaque «훈장표창수여/1» : World → Entity → Prop
+
+opaque «매년□» : Quantity.Value → World → Entity → Prop
 
 opaque «장려» : World → Entity → Entity → Prop
 
@@ -1034,7 +1035,7 @@ def A18_2.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 숙련기술인의날 (x 는 매년 9월 9일의 숙련기술인의 날)
-    act := fun w x => (∀ d : Entity, ((«숙련기술인의날» w d) ↔ («매년9월9일» w d))) }
+    act := fun w x => (∀ d : Entity, ((«숙련기술인의날» w d) ↔ («매년□» (.dayOfYear 9 9) w d))) }
 
 --| 숙련기술장려법 · L000133.A18_2.P2 · 규범 N2 (obligation)
 --| 노력의무: 실시 자체가 아닌 노력을 요함; '노력' 은 ot 불확정 개념

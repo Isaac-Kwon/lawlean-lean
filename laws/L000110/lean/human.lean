@@ -30,6 +30,8 @@ opaque «정부소유주식/1» : World → Entity → Prop
 opaque «직무상알게됨» : World → Entity → Entity → Prop
 opaque «처리/1» : World → Entity → Prop
 
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+
 opaque «한국관광공사» : World → Entity → Prop
 
 opaque «관광사업수행» : World → Entity → Entity → Prop
@@ -143,8 +145,6 @@ opaque «이사회의결» : World → Entity → Entity → Prop
 opaque «위탁시행» : World → Entity → Entity → Prop
 
 opaque «위탁가능기관» : World → Entity → Prop
-
-opaque «제1항사업» : World → Entity → Prop
 
 opaque «공사» : World → Entity → Prop
 
@@ -311,7 +311,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공사 (x 는 한국관광공사이다)
     subject := fun w (x, k, b) => («공사» w x)
     --| 조건: 제1항사업 (사업 k 는 제1항 각 호의 어느 하나에 해당하는 사업이다), 필요인정사업 (사업 k 는 공사가 필요하다고 인정하는 사업이다)
-    cond := fun w (x, k, b) => ((«제1항사업» w k) ∧ («필요인정사업» w k))
+    cond := fun w (x, k, b) => ((«□사업» (.ref "L000110.A12.P1") w k) ∧ («필요인정사업» w k))
     --| 행위: 이사회 (x 는 회사 y 의 이사회), 이사회의결 (이사회 b 가 사업 k 에 대해 의결을 거쳤다), 위탁경영 (x 가 사업 k 를 타인에게 위탁하여 경영하게 한다)
     act := fun w (x, k, b) => (∃ b : Entity, ((«이사회/1» w b) ∧ («이사회의결» w b k) ∧ («위탁경영» w x k))) }
 
@@ -323,7 +323,7 @@ def A12.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공사 (x 는 한국관광공사이다)
     subject := fun w (x, k, y) => («공사» w x)
     --| 조건: 위탁가능기관 (y 는 국가·지방자치단체·공공기관 등 중 대통령령으로 정하는 위탁 기관이다), 제1항사업 (사업 k 는 제1항 각 호의 어느 하나에 해당하는 사업이다)
-    cond := fun w (x, k, y) => ((«위탁가능기관» w y) ∧ («제1항사업» w k))
+    cond := fun w (x, k, y) => ((«위탁가능기관» w y) ∧ («□사업» (.ref "L000110.A12.P1") w k))
     --| 행위: 위탁시행 (x 가 사업 k 를 위탁받아 시행한다)
     act := fun w (x, k, y) => («위탁시행» w x k) }
 
@@ -430,6 +430,7 @@ def A18.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i e : Entity, ((«직무상알게됨» w x i) ∧ («비밀» w i) ∧ (((«누설» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i) ∨ ((«도용» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 end Lawlean.Sym.L000110

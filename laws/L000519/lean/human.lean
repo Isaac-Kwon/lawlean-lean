@@ -75,6 +75,13 @@ opaque «한국자산관리공사» : World → Entity → Prop
 opaque «한국토지주택공사» : World → Entity → Prop
 opaque «합병하다/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□금액» : Quantity.Value → World → Entity → Prop
+opaque «자본금□» : Quantity.Value → World → Entity → Prop
+
+opaque «신용정보법제4조5조적용배제» : World → Entity → Prop
+
+opaque «자본시장법110조적용제외» : World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «자금조달원활» : World → Entity → Prop
@@ -279,8 +286,6 @@ opaque «채권추심업수행» : World → Entity → Entity → Prop
 
 opaque «채권추심업» : World → Entity → Prop
 
-opaque «신용정보법제4조5조적용배제» : World → Entity → Prop
-
 opaque «신용정보법준용» : World → Entity → Entity → Prop
 
 opaque «변제수령권한» : World → Entity → Entity → Prop
@@ -413,8 +418,6 @@ opaque «서면결의» : World → Entity → Entity → Prop
 
 opaque «총주주동의» : World → Entity → Prop
 
-opaque «자본금10억미만» : World → Entity → Prop
-
 opaque «자산유동화계획위반» : World → Entity → Prop
 
 opaque «유동화증권소지자권리침해» : World → Entity → Prop
@@ -489,8 +492,6 @@ opaque «회사성립연월일» : World → Entity → Prop
 
 opaque «회사총출자좌수» : World → Entity → Prop
 
-opaque «1좌금액» : World → Entity → Prop
-
 opaque «권리종류내용» : World → Entity → Prop
 
 opaque «일련번호» : World → Entity → Prop
@@ -527,8 +528,6 @@ opaque «신탁업자» : World → Entity → Prop
 
 --| 자산유동화에 관한 법률 · L000519.A32.P1 · 정의 «수익증권»
 opaque «수익증권» : World → Entity → Prop
-
-opaque «자본시장법110조적용제외» : World → Entity → Prop
 
 opaque «유동화증권발행총액» : World → Entity → Prop
 
@@ -1323,7 +1322,7 @@ def A19.N1 : NormB (Entity × Entity) :=
     --| 주체: 유동화전문회사 (x 는 유동화전문회사)
     subject := fun w (x, d) => («유동화전문회사» w x)
     --| 조건: 주주총회결의 (x 는 주주총회 또는 사원총회의 결의), 자본금10억미만 (회사 x 의 자본금 총액이 10억원 미만임)
-    cond := fun w (x, d) => ((«주주총회결의» w d) ∧ Sym.«행위자» w d x ∧ («자본금10억미만» w x))
+    cond := fun w (x, d) => ((«주주총회결의» w d) ∧ Sym.«행위자» w d x ∧ («자본금□» (.bound .lt (.money 1000000000)) w x))
     --| 행위: 서면결의 (사건 e 는 결의 x 를 서면으로 함)
     act := fun w (x, d) => (∃ e : Entity, ((«서면결의» w e d) ∧ Sym.«행위자» w e x))
     --| 면제: 총주주동의 (결의 x 에 대해 총주주 또는 총사원이 동의함)
@@ -1535,7 +1534,7 @@ def A29.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c, e) => («출자증권» w e)
     --| 행위: 기명날인또는서명 (x 가 출자증권 y 에 기명날인 또는 서명함), 1좌금액 (c 는 출자증권에 적는 1좌의 금액)
-    act := fun w (x, c, e) => ((«기명날인또는서명» w x e) ∧ («1좌금액» w c)) }
+    act := fun w (x, c, e) => ((«기명날인또는서명» w x e) ∧ («□금액» (.count 1 "좌") w c)) }
 
 --| 자산유동화에 관한 법률 · L000519.A29.I5 · 규범 N5 (obligation)
 --| 조건 '여러 종류의 권리가 있는 경우'는 여러종류권리 술어로 표기, 어휘 미선언이면 추가 필요
@@ -1944,7 +1943,8 @@ def A39.I1 : SanctionB :=
     --| 부과 요건: 거짓작성 (x 가 문서 d 를 거짓으로 작성함), 등록신청서 (x 는 금융위원회가 정하여 고시하는 등록신청서)
     trigger := fun w x => (∃ d : Entity, ((«거짓작성» w x d) ∧ («등록신청서» w d)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 자산유동화에 관한 법률 · L000519.A39.I2 · 형벌 (필수, 법원)
 def A39.I2 : SanctionB :=
@@ -1954,7 +1954,8 @@ def A39.I2 : SanctionB :=
     --| 부과 요건: 서류 (d 는 유동화자산 명세·현황에 관한 서류), 거짓작성 (x 가 문서 d 를 거짓으로 작성함), 열람제공거부 (x 가 서류 d 를 투자자의 열람에 제공하지 아니함)
     trigger := fun w x => (∃ d : Entity, ((«서류» w d) ∧ ((«거짓작성» w x d) ∨ («열람제공거부» w x d))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 자산유동화에 관한 법률 · L000519.A39.I3 · 형벌 (필수, 법원)
 def A39.I3 : SanctionB :=
@@ -1964,7 +1965,8 @@ def A39.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i y : Entity, (Sym.NormB.violatedBy A37.N2 w (x, i, y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 자산유동화에 관한 법률 · L000519.A42.P1 · 과태료 (필수, 금융위원회)
 def A42.P1 : SanctionB :=

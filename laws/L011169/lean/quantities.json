@@ -1,0 +1,173 @@
+{
+ "counts": {
+  "index": 3,
+  "ordinal": 2,
+  "typed": 7,
+  "typed_denotes": 1,
+  "typed_generic": 6
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항순위",
+   "owner": "A3.N4",
+   "src": "L011169.A3.P4",
+   "status": "typed",
+   "stem": "□순위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011169.A3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수11",
+   "owner": "A9.N1",
+   "src": "L011169.A9.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A9.N5",
+   "src": "L011169.A9.P4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재적위원3분의2찬성",
+   "owner": "A15.N3",
+   "src": "L011169.A15.P3",
+   "status": "typed",
+   "stem": "재적위원□찬성",
+   "values": [
+    {
+     "den": 3,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5급이상공무원",
+   "owner": "A20.N4",
+   "src": "L011169.A20.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5급이상공무원",
+   "owner": "A20.N5",
+   "src": "L011169.A20.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항각호해당",
+   "owner": "A22.N2",
+   "src": "L011169.A22.P2",
+   "status": "typed",
+   "stem": "□각호해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011169.A22.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2014년6월30일",
+   "owner": "A27.N2",
+   "src": "L011169.A27.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "day": 30,
+     "month": 6,
+     "t": "date",
+     "year": 2014
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "60일후",
+   "owner": "A27.N2",
+   "src": "L011169.A27.P2",
+   "status": "typed",
+   "stem": "□후",
+   "values": [
+    {
+     "days": 60,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "수령일부터60일이내",
+   "owner": "A29.N5",
+   "src": "L011169.A29.P5",
+   "status": "typed",
+   "stem": "수령일부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수30",
+   "owner": "A29.N6",
+   "src": "L011169.A29.P6",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "1회한정",
+   "owner": "A29.N6",
+   "src": "L011169.A29.P6",
+   "status": "typed",
+   "stem": "□한정",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  }
+ ]
+}

@@ -37,6 +37,9 @@ opaque Chujin1 : World → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
 opaque Hwaksan : World → Entity → Prop
 
+opaque QMada : Quantity.Value → World → Entity → Prop
+opaque GyehoekgiganQ : Quantity.Value → World → Entity → Prop
+
 opaque Siksaenghwalinsikjeungjinpilyo : World → Entity → Prop
 
 opaque Siksaenghwalgaeseon : World → Entity → Prop
@@ -220,8 +223,6 @@ opaque Sigungugyehoeksihaeng : World → Entity → Entity → Prop
 opaque Wiwonhoesimui : World → Entity → Entity → Prop
 
 opaque Gyehoekbyeongyeong : World → Entity → Entity → Prop
-
-opaque Gyehoekgigan5nyeon : World → Entity → Prop
 
 opaque Daetongryeong : World → Entity → Prop
 
@@ -624,14 +625,14 @@ def A16.N1 : NormB (Entity × Entity) :=
   { src := "L011008.A16.P1"
     kind := .obligation
     subject := fun w (x, c) => (Sidojisa w x)
-    cond := fun w (x, c) => (∃ b : Entity, ((Gibongyehoek w b) ∧ (Gyehoekgigan5nyeon w c)))
+    cond := fun w (x, c) => (∃ b : Entity, ((Gibongyehoek w b) ∧ (GyehoekgiganQ (.period { years := 5 }) w c)))
     act := fun w (x, c) => (∃ e : Entity, ((Sidogyehoeksurip w e x) ∧ Sym.Object w e c ∧ (Sidogyehoek w c))) }
 
 def A16.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L011008.A16.P2"
     kind := .obligation
     subject := fun w (x, d, c) => (Sijanggunsugucheongjang w x)
-    cond := fun w (x, d, c) => ((Sidogyehoek w d) ∧ (Gyehoekgigan5nyeon w c))
+    cond := fun w (x, d, c) => ((Sidogyehoek w d) ∧ (GyehoekgiganQ (.period { years := 5 }) w c))
     act := fun w (x, d, c) => (∃ e : Entity, ((Sigungugyehoeksurip w e x) ∧ Sym.Object w e c ∧ (Sigungugyehoek w c))) }
 
 def A16.N3 : NormB (Entity × Entity) :=
@@ -654,7 +655,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, k, c) => (Gukga w x)
     cond := fun w (x, k, c) => (Chujinseonggwa w k)
-    act := fun w (x, k, c) => (∃ e : Entity, ((Pyeongga w e k) ∧ Sym.Actor w e x ∧ (OT.evaluative "5년마다" "L011008.A17.P1" w e))) }
+    act := fun w (x, k, c) => (∃ e : Entity, ((Pyeongga w e k) ∧ Sym.Actor w e x ∧ (QMada (.period { years := 5 }) w e))) }
 
 def A17.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L011008.A17.P1"

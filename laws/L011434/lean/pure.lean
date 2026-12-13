@@ -21,6 +21,8 @@ opaque Chongjang : World → Entity → Prop
 opaque Habujojikseolchi1 : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
 
+opaque JeongnyeonQ : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeokgyujeong : World → Entity → Prop
 
 opaque Gukripoegyowon : World → Entity → Prop
@@ -66,8 +68,6 @@ opaque Oemugongmuwon : World → Entity → Prop
 opaque Immyeong : World → Entity → Entity → Prop
 
 opaque Teukjeongjikgongmuwon : World → Entity → Prop
-
-opaque Jeongnyeon65se : World → Entity → Prop
 
 opaque Dangyeontoejik : World → Entity → Entity → Prop
 
@@ -277,7 +277,7 @@ def A5.N5 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w x => ((Jeonimgyosuyowon w x) ∧ ¬ (Gyeongryeokgyosu w x))
     cond := fun w x => True
-    act := fun w x => (Jeongnyeon65se w x) }
+    act := fun w x => (JeongnyeonQ (.age 65) w x) }
 
 def A5.N6 : NormB (Entity × Entity) :=
   { src := "L011434.A5.P5"

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009758
 open Lawlean Lawlean.Sym
 
-opaque «100분의80이하» : World → Entity → Prop
 opaque «갖추다» : World → Entity → Prop
 opaque «갱신/1» : World → Entity → Prop
 opaque «경영상태/1» : World → Entity → Prop
@@ -17,7 +16,6 @@ opaque «공표/1» : World → Entity → Prop
 opaque «관련사업영위» : World → Entity → Entity → Prop
 opaque «구청장» : World → Entity → Prop
 opaque «군수» : World → Entity → Prop
-opaque «기간10년이내» : World → Entity → Prop
 opaque «노력/1» : World → Entity → Prop
 opaque «동력원사용» : World → Entity → Prop
 opaque «동력원사용/2» : World → Entity → Entity → Prop
@@ -75,6 +73,11 @@ opaque «하이브리드자동차» : World → Entity → Prop
 opaque «한차례만» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
+
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «임대기간□» : Quantity.Value → World → Entity → Prop
+
+opaque «행정기본법31조» : World → Entity → Prop
 
 opaque «환경친화적자동차개발보급촉진계획수립» : World → Entity → Prop
 
@@ -474,8 +477,6 @@ opaque «수의계약» : World → Entity → Prop
 
 opaque «공유재산영구시설물» : World → Entity → Prop
 
-opaque «임대기간10년이내» : World → Entity → Prop
-
 opaque «기간» : World → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
@@ -523,8 +524,6 @@ def «위반행위종류».delegated : Delegated Unit :=
 opaque «반복부과» : World → Entity → Entity → Prop
 
 opaque «최초시정명령일» : World → Entity → Entity → Prop
-
-opaque «행정기본법31조» : World → Entity → Prop
 
 opaque «자동차관련단체» : World → Entity → Prop
 
@@ -1244,7 +1243,7 @@ def A11_3.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, r, d) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 임대기간 (x 의 임대기간이 y 기간임), 임대기간10년이내 (임대기간이 10년 이내), 국유재산
-    cond := fun w (x, r, d) => ((«임대기간/1» w d) ∧ («임대기간10년이내» w d) ∧ («국유재산» w r))
+    cond := fun w (x, r, d) => ((«임대기간/1» w d) ∧ («임대기간□» (.bound .le (.period { years := 10 })) w d) ∧ («국유재산» w r))
     --| 행위: 갱신 (x 가 임대를 y 로 갱신함)
     act := fun w (x, r, d) => (∃ e : Entity, ((«갱신/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ Sym.«내용» w e d ∧ («종전임대기간초과아님» w e))) }
 
@@ -1256,9 +1255,9 @@ def A11_3.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, r, d) => («지방자치단체» w x)
     --| 조건: 임대기간 (x 의 임대기간이 y 기간임), 임대기간10년이내 (임대기간이 10년 이내), 공유재산, 필요하다고인정 (필요하다고 인정하는 경우)
-    cond := fun w (x, r, d) => ((«임대기간/1» w d) ∧ («임대기간10년이내» w d) ∧ («공유재산» w r) ∧ (Sym.evaluative2 "필요하다고 인정하는 경우" "L009758.A14.P1" w x r))
+    cond := fun w (x, r, d) => ((«임대기간/1» w d) ∧ («임대기간□» (.bound .le (.period { years := 10 })) w d) ∧ («공유재산» w r) ∧ (Sym.evaluative2 "필요하다고 인정하는 경우" "L009758.A14.P1" w x r))
     --| 행위: 연장 (x 가 임대기간을 y 만큼 연장함)
-    act := fun w (x, r, d) => (∃ e : Entity, ((«연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ Sym.«내용» w e d ∧ («한차례만» w e) ∧ («기간10년이내» w e))) }
+    act := fun w (x, r, d) => (∃ e : Entity, ((«연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ Sym.«내용» w e d ∧ («한차례만» w e) ∧ («기간□» (.bound .le (.period { years := 10 })) w e))) }
 
 --| 환경친화적 자동차의 개발 및 보급 촉진에 관한 법률 · L009758.A11_3.P4 · 규범 N5 (permission)
 --| 「국유재산법」에도 불구하고 대통령령으로 정하는 바에 따라 100분의 80 범위 경감; 위임 규칙판정=delegation
@@ -1270,7 +1269,7 @@ def A11_3.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 국유재산, 임대 (x 가 y 에 대해 대부계약 체결 또는 사용허가를 함)
     cond := fun w (x, r, m) => ((«국유재산» w r) ∧ (∃ e : Entity, ((«임대/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r)))
     --| 행위: 임대료경감 (x 가 임대료를 y 만큼 경감함)
-    act := fun w (x, r, m) => (∃ e : Entity, ((«임대료경감/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ (∃ auto5 : Entity, ((«100분의80이하» w auto5) ∧ («수량» w e auto5))) ∧ («방법대통령령» w e))) }
+    act := fun w (x, r, m) => (∃ e : Entity, ((«임대료경감/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.bound .le (.ratio (mkRat 80 100)))) ∧ («수량» w e auto5))) ∧ («방법대통령령» w e))) }
 
 --| 환경친화적 자동차의 개발 및 보급 촉진에 관한 법률 · L009758.A11_3.P5 · 규범 N6 (permission)
 --| 「공유재산 및 물품 관리법」에도 불구하고 조례로 정하는 바에 따라 100분의 80 범위 경감; 위임 규칙판정=delegation
@@ -1282,7 +1281,7 @@ def A11_3.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공유재산, 임대 (x 가 y 에 대해 대부계약 체결 또는 사용허가를 함)
     cond := fun w (x, r, m) => ((«공유재산» w r) ∧ (∃ e : Entity, ((«임대/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r)))
     --| 행위: 임대료경감 (x 가 임대료를 y 만큼 경감함)
-    act := fun w (x, r, m) => (∃ e : Entity, ((«임대료경감/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ (∃ auto6 : Entity, ((«100분의80이하» w auto6) ∧ («수량» w e auto6))) ∧ («방법조례» w e))) }
+    act := fun w (x, r, m) => (∃ e : Entity, ((«임대료경감/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.bound .le (.ratio (mkRat 80 100)))) ∧ («수량» w e auto6))) ∧ («방법조례» w e))) }
 
 --| 환경친화적 자동차의 개발 및 보급 촉진에 관한 법률 · L009758.A11_4.P1 · 규범 N1 (permission)
 --| 대통령령에 따른 기간 지정은 시정기간으로 위임

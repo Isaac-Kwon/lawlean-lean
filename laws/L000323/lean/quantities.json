@@ -1,0 +1,58 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항사업",
+   "owner": "A9.N2",
+   "src": "L000323.A9.P3",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000323.A9.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조제2항기관",
+   "owner": "A20.N3",
+   "src": "L000323.A20.P3",
+   "status": "typed",
+   "stem": "□기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000323.A6.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제29조위반",
+   "owner": "A30.N1",
+   "src": "L000323.A30.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000323.A29"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_denotes": 2,
+  "typed_generic": 2,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "ot",
+   "name": "신고기한1월",
+   "owner": "A3_2.N4",
+   "reason": "digits not understood: '1'",
+   "src": "L001964.A3_2.P4",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6개월이상",
+   "owner": "A11.N4",
+   "src": "L001964.A11.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1억원",
+   "owner": "A11_2.N1",
+   "src": "L001964.A11_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 100000000
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "승계1년",
+   "owner": "A11_3.N1",
+   "src": "L001964.A11_3.P1",
+   "status": "typed",
+   "stem": "승계□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "영업개시후6개월이내",
+   "owner": "A17.N2",
+   "src": "L001964.A17.P2",
+   "status": "typed",
+   "stem": "영업개시후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

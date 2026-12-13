@@ -19,6 +19,8 @@ opaque «출연/1» : World → Entity → Prop
 opaque «출연금지급/1» : World → Entity → Prop
 opaque «파견/1» : World → Entity → Prop
 
+opaque «다음연도□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «재단법인» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
@@ -402,7 +404,7 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 결산서 (x 는 매 회계연도의 세입ㆍ세출결산서), 사업집행실적 (x 는 해당 연도의 사업집행실적)
     cond := fun w (x, d, r, e, y) => ((«결산서» w d) ∧ («사업집행실적» w r))
     --| 행위: 첨부 (사건 e 로 문서 y 에 문서 c 가 첨부됨), 제출 (사건 e 는 결산서를 교육부장관에게 제출하는 것), 교육부장관 (x 는 교육부장관이다), 다음연도3월말 (사건 e 가 해당 회계연도 다음 연도 3월 말일 이내에 일어남)
-    act := fun w (x, d, r, e, y) => (∃ e : Entity, ((«첨부/3» w e d r) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e r ∧ (∃ f : Entity, ((«제출» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («교육부장관» w y) ∧ Sym.«대상» w f d ∧ (Sym.evaluative2 "다음 연도 3월 말일까지" "L000853.A8" w f d))))) }
+    act := fun w (x, d, r, e, y) => (∃ e : Entity, ((«첨부/3» w e d r) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e r ∧ (∃ f : Entity, ((«제출» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («교육부장관» w y) ∧ Sym.«대상» w f d ∧ («다음연도□» (.dayOfYear 3 0) w f d))))) }
 
 --| 한국학중앙연구원 육성법 · L000853.A9 · 규범 N1 (prohibition)
 def A9.N1 : NormB (Entity × Entity) :=
@@ -459,6 +461,7 @@ def A11.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A9.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L000853

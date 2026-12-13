@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L015067
 open Lawlean Lawlean.Sym
 
-opaque T1myeong : World → Entity → Prop
-opaque T2nyeon : World → Entity → Prop
-opaque T30myeonginae : World → Entity → Prop
 opaque Gaeui1 : World → Entity → Prop
 opaque Gongmujikbaljeonhyeopuihoe : World → Entity → Prop
 opaque Gwabansu1 : World → Entity → Prop
@@ -302,7 +299,7 @@ def A4.N1 : NormB (Entity) :=
     kind := .declaration
     subject := fun w x => (Wiwonhoe w x)
     cond := fun w x => True
-    act := fun w x => ((∃ auto1 : Entity, ((T1myeong w auto1) ∧ (Guseong w x auto1))) ∧ (∃ auto2 : Entity, ((T30myeonginae w auto2) ∧ (Guseong w x auto2)))) }
+    act := fun w x => ((∃ auto1 : Entity, ((Quantity.denotes w auto1 (.count 1 "명")) ∧ (Guseong w x auto1))) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.bound .le (.count 30 "명"))) ∧ (Guseong w x auto2)))) }
 
 def A4.N2 : NormB (Entity × Entity) :=
   { src := "L015067.A4.P2"
@@ -381,7 +378,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     kind := .constitutive
     subject := fun w (x, t) => (Wichokwiwon w x)
     cond := fun w (x, t) => (Wichokwiwon w x)
-    act := fun w (x, t) => ((Imgi w x t) ∧ (Gigan w t) ∧ (T2nyeon w t)) }
+    act := fun w (x, t) => ((Imgi w x t) ∧ (Gigan w t) ∧ (Quantity.denotes w t (.period { years := 2 }))) }
 
 def A5.N2 : NormB (Entity) :=
   { src := "L015067.A5.P1"

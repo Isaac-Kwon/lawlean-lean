@@ -75,11 +75,6 @@ opaque «정정/1» : World → Entity → Prop
 opaque «정정된국어번역문» : World → Entity → Prop
 opaque «제204조제1항» : World → Entity → Prop
 opaque «제204조제2항» : World → Entity → Prop
-opaque «제22조의4사유발견» : World → Entity → Entity → Prop
-opaque «제2항규정» : World → Entity → Prop
-opaque «제3항» : World → Entity → Prop
-opaque «제4항» : World → Entity → Prop
-opaque «제5항» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «종료» : World → Entity → Entity → Prop
 opaque «준용대상/2» : World → Entity → Entity → Prop
@@ -103,6 +98,13 @@ opaque «포함» : World → Entity → Entity → Prop
 opaque «피해자/1» : World → Entity → Prop
 opaque «협의불가/2» : World → Entity → Entity → Prop
 opaque «협의성립/2» : World → Entity → Entity → Prop
+
+opaque «□규정» : Quantity.Value → World → Entity → Prop
+opaque «□사유발견» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□후» : Quantity.Value → World → Entity → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «준용□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -406,11 +408,7 @@ opaque «무권리자» : World → Entity → Prop
 
 opaque «정당한권리자» : World → Entity → Prop
 
-opaque «준용특허법34조35조» : World → Entity → Prop
-
 opaque «다음날» : World → Entity → Entity → Prop
-
-opaque «10년후» : World → Entity → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -546,8 +544,6 @@ opaque «원권리» : World → Entity → Entity → Prop
 
 opaque «효력발생» : World → Entity → Entity → Prop
 
-opaque «디자인보호법104조1항» : World → Entity → Entity → Prop
-
 opaque «대가지급» : World → Entity → Entity → Entity → Prop
 
 opaque «생산에만사용물건» : World → Entity → Prop
@@ -588,8 +584,6 @@ opaque «소멸» : World → Entity → Prop
 
 opaque «심결확정» : World → Entity → Prop
 
-opaque «제1호사유» : World → Entity → Entity → Prop
-
 opaque «심판장» : World → Entity → Prop
 
 opaque «등록권리자» : World → Entity → Prop
@@ -615,8 +609,6 @@ opaque «권리자아님출원» : World → Entity → Entity → Prop
 opaque «공유출원위반» : World → Entity → Entity → Prop
 
 opaque «무효심결확정» : World → Entity → Prop
-
-opaque «제1호무효» : World → Entity → Prop
 
 opaque «연장기간무효» : World → Entity → Prop
 
@@ -644,10 +636,6 @@ opaque «대한민국지정» : World → Entity → Entity → Prop
 
 opaque «준용적용» : World → Entity → Entity → Prop
 
-opaque «특허법54조» : World → Entity → Prop
-
-opaque «제8조1항출원서» : World → Entity → Prop
-
 opaque «고안명세서도면» : World → Entity → Prop
 
 opaque «최초첨부명세서도면» : World → Entity → Prop
@@ -657,8 +645,6 @@ opaque «국어요약서» : World → Entity → Prop
 opaque «외국어요약서» : World → Entity → Prop
 
 opaque «국어번역문» : World → Entity → Prop
-
-opaque «제8조2항요약서» : World → Entity → Prop
 
 opaque «국어번역문제출기한» : World → Entity → Entity → Prop
 
@@ -774,10 +760,6 @@ opaque «공소제기» : World → Entity → Entity → Prop
 
 opaque «침해죄» : World → Entity → Prop
 
-opaque «징역7년이하» : World → Entity → Prop
-
-opaque «벌금1억이하» : World → Entity → Prop
-
 opaque «특허심판원직원» : World → Entity → Prop
 
 opaque «실용신안출원중고안» : World → Entity → Prop
@@ -791,10 +773,6 @@ opaque «징역» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «허위표시위반» : World → Entity → Prop
-
-opaque «징역3년이하» : World → Entity → Prop
-
-opaque «벌금3천만이하» : World → Entity → Prop
 
 opaque «부정행위» : World → Entity → Prop
 
@@ -995,7 +973,7 @@ def A4.N7 : NormB (Entity) :=
     --| 주체: 취하간주 (출원 i 가 취하한 것으로 봄)
     subject := fun w x => («취하간주» w x)
     --| 조건: -
-    cond := fun w x => (∃ b : Entity, ((«제3항» w b) ∨ ((«제4항» w b) ∧ («적용» w b x))))
+    cond := fun w x => (∃ b : Entity, ((Quantity.denotes w b (.ref "L001454.A4.P3")) ∨ ((Quantity.denotes w b (.ref "L001454.A4.P4")) ∧ («적용» w b x))))
     --| 행위: 출원 (e 는 개체 x 의 실용신안등록출원 행위), 특허출원 (e 는 발명 y 에 대한 특허출원)
     act := fun w x => ¬ ((«출원/1» w x) ∨ («특허출원/1» w x)) }
 
@@ -1513,7 +1491,7 @@ def A22.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 설정등록 (x 는 실용신안권의 설정등록), 출원 (e 는 개체 x 의 실용신안등록출원 행위), 출원일 (c 는 출원 e 의 실용신안등록출원일)
     cond := fun w (r, t, d) => (∃ a e : Entity, ((«설정등록/2» w e r) ∧ («출원» w a r) ∧ («출원일» w a d)))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 존속 (권리 r 은 기간 g 동안 존속한다), 10년후 (d2 는 d 로부터 10년이 되는 날)
-    act := fun w (r, t, d) => (∃ d2 e : Entity, (∃ g : Entity, ((«기간» w g) ∧ («존속» w r g) ∧ («시작» w g e) ∧ («종료» w g d2) ∧ («10년후» w d2 d)))) }
+    act := fun w (r, t, d) => (∃ d2 e : Entity, (∃ g : Entity, ((«기간» w g) ∧ («존속» w r g) ∧ («시작» w g e) ∧ («종료» w g d2) ∧ («□후» (.period { years := 10 }) w d2 d)))) }
 
 --| 실용신안법 · L001454.A22.P2 · 규범 N2 (declaration)
 --| 무권리자 출원일의 다음 날부터 기산; 준용 대상 조문은 「특허법」 제34조·제35조
@@ -1523,7 +1501,7 @@ def A22.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 실용신안권 (x 는 실용신안권)
     subject := fun w (r, a, d) => («실용신안권» w r)
     --| 조건: 정당한권리자 (x 는 정당한 권리자), 출원 (e 는 개체 x 의 실용신안등록출원 행위), 등록 (사건 e 는 실용신안권 설정을 위한 등록), 준용특허법34조35조 (등록 e 가 제11조에 따라 준용되는 특허법 제34조 또는 제35조에 따른 등록임), 무권리자 (x 는 실용신안등록출원 당시 권리를 가지지 아니한 무권리자 (L001455.A34 정의)), 출원일 (c 는 출원 e 의 실용신안등록출원일)
-    cond := fun w (r, a, d) => (∃ b e x y : Entity, ((«정당한권리자» w x) ∧ («출원» w a x) ∧ («등록» w e a) ∧ («준용특허법34조35조» w e) ∧ («무권리자» w y) ∧ («출원» w b y) ∧ («출원일» w b d)))
+    cond := fun w (r, a, d) => (∃ b e x y : Entity, ((«정당한권리자» w x) ∧ («출원» w a x) ∧ («등록» w e a) ∧ («준용□□» (.ref "L001455.A34") (.ref "L001455.A35") w e) ∧ («무권리자» w y) ∧ («출원» w b y) ∧ («출원일» w b d)))
     --| 행위: 다음날 (d2 는 d 의 다음 날)
     act := fun w (r, a, d) => (∃ d2 : Entity, ((«다음날» w d2 d) ∧ («기산시점» w r d2))) }
 
@@ -1573,7 +1551,7 @@ def A22_5.N1 : NormB (Entity × Entity) :=
     --| 주체: 심사관 (x 는 심사관(정의어))
     subject := fun w (x, i) => («심사관» w x)
     --| 조건: 연장등록출원 (x 는 실용신안권의 존속기간의 연장등록출원)
-    cond := fun w (x, i) => ((«연장등록출원» w i) ∧ ¬ («제22조의4사유발견» w x i))
+    cond := fun w (x, i) => ((«연장등록출원» w i) ∧ ¬ («□사유발견» (.ref "L001454.A22_4") w x i))
     --| 행위: 연장등록결정 (사건 e 는 심사관 x 가 출원 i 에 대해 연장등록결정을 하는 행위)
     act := fun w (x, i) => (∃ e : Entity, ((«연장등록결정» w e x) ∧ Sym.«대상» w e i)) }
 
@@ -1732,7 +1710,7 @@ def A27.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 통상실시권자 (통상실시권을 가진 자)
     subject := fun w (x, s, c) => («통상실시권자» w x)
     --| 조건: 통상실시권 (x 는 통상실시권)
-    cond := fun w (x, s, c) => (∃ l : Entity, ((«통상실시권/2» w l s) ∧ («제2항규정» w l) ∧ («보유» w x l)))
+    cond := fun w (x, s, c) => (∃ l : Entity, ((«통상실시권/2» w l s) ∧ («□규정» (.ref "L001454.A27.P2") w l) ∧ («보유» w x l)))
     --| 행위: 대가지급 (x 가 y 에게 대가 c 를 지급하는 행위), 상당한대가 (상당한 대가 (불확정 개념))
     act := fun w (x, s, c) => (∃ e : Entity, ((«대가지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e s ∧ Sym.«내용» w e c ∧ (OT.evaluative "상당한 대가" "" w c))) }
 
@@ -1883,9 +1861,9 @@ def A34.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => True
     --| 조건: 국제실용신안등록출원, 준용적용 (국제실용신안등록출원 i 에 관하여 조문 b 가 준용된다), 특허법54조
-    cond := fun w (x, i) => ((«국제실용신안등록출원» w i) ∧ (∃ auto10 : Entity, ((«특허법54조» w auto10) ∧ («준용적용» w i auto10))))
+    cond := fun w (x, i) => ((«국제실용신안등록출원» w i) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.ref "L001455.A54")) ∧ («준용적용» w i auto10))))
     --| 행위: 준용적용 (국제실용신안등록출원 i 에 관하여 조문 b 가 준용된다), 특허법54조
-    act := fun w (x, i) => ¬ (∃ auto11 : Entity, ((«특허법54조» w auto11) ∧ («준용적용» w i auto11))) }
+    act := fun w (x, i) => ¬ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.ref "L001455.A54")) ∧ («준용적용» w i auto11))) }
 
 --| 실용신안법 · L001454.A35.P1 · 규범 N1 (obligation)
 --| 각 호의 고안설명·청구범위·도면·요약서 국어번역문 범위는 act 에 포함
@@ -1945,7 +1923,7 @@ def A35.N7 : NormB (Entity) :=
     --| 조건: 번역정정유효 (정정된 국어번역문은 제5항 적용 배제)
     cond := fun w c => («번역정정유효» w c)
     --| 행위: 준용배제 (조문 b 의 적용 배제)
-    act := fun w c => (∃ auto14 : Entity, ((«제5항» w auto14) ∧ («준용배제» w c auto14))) }
+    act := fun w c => (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.ref "L001454.A35.P5")) ∧ («준용배제» w c auto14))) }
 
 --| 실용신안법 · L001454.A35.P8 · 규범 N9 (constitutive)
 def A35.N9 : NormB (Entity) :=
@@ -2191,8 +2169,9 @@ def A45.P1 : SanctionB :=
     subject := fun w x => («실용신안권침해자» w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ r : Entity, (Sym.NormB.violatedBy A45.N1 w (x, r)))
-    capOk := fun w x m => ((«징역7년이하» w x) → m ≤ 0) ∧ ((«벌금1억이하» w x) → m ≤ 100000000)
-    violates := [] }
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 7 })) w x) → m ≤ 0) ∧ ((«벌금□» (.bound .le (.money 100000000)) w x) → m ≤ 100000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 실용신안법 · L001454.A46 · 형벌 (필수, 법원)
 def A46.N1_2 : SanctionB :=
@@ -2202,7 +2181,8 @@ def A46.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A46.N1 w (x, c, e)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 실용신안법 · L001454.A48 · 형벌 (필수, 법원)
 def A48.P1 : SanctionB :=
@@ -2212,7 +2192,8 @@ def A48.P1 : SanctionB :=
     --| 부과 요건: 허위표시위반 (x 는 「특허법」 제224조제1호부터 제3호까지(준용)의 규정을 위반한 자이다)
     trigger := fun w x => («허위표시위반» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 실용신안법 · L001454.A49 · 형벌 (필수, 법원)
 def A49 : SanctionB :=
@@ -2222,7 +2203,8 @@ def A49 : SanctionB :=
     --| 부과 요건: 부정행위 (x 는 거짓이나 그 밖의 부정한 행위), 등록받음부정 (x 가 부정한 행위로 e 에 해당하는 등록·결정·심결을 받음)
     trigger := fun w x => (∃ e : Entity, ((«부정행위» w x) ∧ («등록받음부정» w x e)))
     capOk := fun w x m => (True → m ≤ 3000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 실용신안법 · L001454.A49_3 · 형벌 (필수, 법원)
 def A49_3.P1 : SanctionB :=
@@ -2232,7 +2214,8 @@ def A49_3.P1 : SanctionB :=
     --| 부과 요건: 외국출원금지 (x 는 제11조에 따라 준용되는 특허법 제41조제1항에 따른 외국에의 출원 금지 또는 비밀취급명령), 위반 (행위자 x 가 명령 i 를 위반하였다)
     trigger := fun w x => (∃ i : Entity, ((«외국출원금지» w i) ∧ («위반» w x i)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 실용신안법 · L001454 · 벌금 (필수, 법원)
 def A50.I1 : SanctionB :=

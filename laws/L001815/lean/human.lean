@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001815
 open Lawlean Lawlean.Sym
 
-opaque «2년미경과» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
-opaque «5년경과» : World → Entity → Prop
-opaque «6개월전까지» : World → Entity → Prop
 opaque «가능» : World → Entity → Prop
 opaque «개선명령을받은자» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -172,6 +168,17 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «협의성립/1» : World → Entity → Prop
 
+opaque «□결격» : Quantity.Value → World → Entity → Prop
+opaque «□경과» : Quantity.Value → World → Entity → Prop
+opaque «□미경과» : Quantity.Value → World → Entity → Prop
+opaque «□배수설비의무» : Quantity.Value → World → Entity → Prop
+opaque «□예외자» : Quantity.Value → World → Entity → Prop
+opaque «□전까지» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «경과□» : Quantity.Value → World → Entity → Prop
+opaque «기록보존□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «등록취소후□경과» : Quantity.Value → World → Entity → Prop
+
 opaque «하수처리» : World → Entity → Prop
 
 opaque «침수예방» : World → Entity → Prop
@@ -280,8 +287,6 @@ opaque «유역하수도정비계획협의» : World → Entity → Entity → P
 
 opaque «유역하수도정비계획통보» : World → Entity → Entity → Prop
 
-opaque «5년마다» : World → Entity → Prop
-
 opaque «계획변경» : World → Entity → Entity → Prop
 
 opaque «지정» : World → Entity → Entity → Prop
@@ -317,8 +322,6 @@ opaque «유지관리계획» : World → Entity → Entity → Prop
 opaque «재해예방계획대상» : World → Entity → Prop
 
 opaque «관리시설» : World → Entity → Entity → Prop
-
-opaque «연1회이상유지관리» : World → Entity → Entity → Prop
 
 opaque «수립방법등» : World → Entity → Prop
 
@@ -367,8 +370,6 @@ opaque «도시군기본계획» : World → Entity → Prop
 opaque «댐건설기본계획» : World → Entity → Prop
 
 opaque «공공계획» : World → Entity → Prop
-
-opaque «경과5년» : World → Entity → Prop
 
 opaque «방류수수질기준» : World → Entity → Prop
 
@@ -616,8 +617,6 @@ opaque «배출측정기록» : World → Entity → Entity → Prop
 
 opaque «검사실시» : World → Entity → Entity → Prop
 
-opaque «기록보존5년» : World → Entity → Entity → Prop
-
 opaque «가축분뇨유입처리» : World → Entity → Entity → Prop
 
 opaque «처리용량여유» : World → Entity → Prop
@@ -748,10 +747,6 @@ opaque «영업양도» : World → Entity → Entity → Prop
 
 opaque «합병설립» : World → Entity → Entity → Prop
 
-opaque «제19조의3결격» : World → Entity → Prop
-
-opaque «제19조의3제5호해당» : World → Entity → Prop
-
 opaque «상속개시» : World → Entity → Entity → Prop
 
 opaque «임원교체» : World → Entity → Entity → Prop
@@ -821,8 +816,6 @@ opaque «파산선고복권미필» : World → Entity → Prop
 opaque «징역실형선고» : World → Entity → Entity → Prop
 
 opaque «집행종료또는면제» : World → Entity → Entity → Prop
-
-opaque «등록취소후2년경과» : World → Entity → Prop
 
 opaque «배수구역지정» : World → Entity → Entity → Prop
 
@@ -921,8 +914,6 @@ opaque «배수설비사용» : World → Entity → Entity → Prop
 opaque «사용협의» : World → Entity → Entity → Prop
 
 opaque «배수설비관리» : World → Entity → Prop
-
-opaque «제27조배수설비의무» : World → Entity → Prop
 
 opaque «해제» : World → Entity → Prop
 
@@ -1075,8 +1066,6 @@ def «대통령령분야».delegated : Delegated Unit :=
   { src := "L001815.A38.P1.I4", instrument := "대통령령", what := "환경전문공사업 중 개인하수처리시설 관련 분야의 범위" }
 
 opaque «설치변경자» : World → Entity → Prop
-
-opaque «제1항예외자» : World → Entity → Prop
 
 opaque «하수처리연구목적» : World → Entity → Entity → Prop
 
@@ -1309,8 +1298,6 @@ opaque «처리시설업자» : World → Entity → Prop
 opaque «영업정지» : World → Entity → Entity → Prop
 
 opaque «위반사유» : World → Entity → Entity → Prop
-
-opaque «제1호사유» : World → Entity → Entity → Prop
 
 opaque «제8호9호11호사유» : World → Entity → Entity → Prop
 
@@ -1693,8 +1680,6 @@ opaque «교육실시업무» : World → Entity → Prop
 opaque «공공하수도공사업무» : World → Entity → Prop
 
 opaque «분뇨수집운반기준위반» : World → Entity → Prop
-
-opaque «벌금200만원이하» : World → Entity → Prop
 
 opaque «대리인» : World → Entity → Entity → Prop
 
@@ -2234,7 +2219,7 @@ def A4.N16 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, p) => («기후에너지환경부장관» w x)
     --| 조건: 수립 (사건 e 는 주체 x 가 하수도정비기본계획을 세우는 행위), 종합계획 (x 는 국가하수도종합계획), 수립된날 (계획 x 가 수립된 날은 시점 y)
-    cond := fun w (x, p) => (∃ t : Entity, (∃ e0 : Entity, ((«수립/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 p ∧ («종합계획» w p) ∧ («수립된날» w p t) ∧ («5년경과» w t))))
+    cond := fun w (x, p) => (∃ t : Entity, (∃ e0 : Entity, ((«수립/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 p ∧ («종합계획» w p) ∧ («수립된날» w p t) ∧ («□경과» (.period { years := 5 }) w t))))
     --| 행위: 타당성검토 (x 가 계획 y 의 타당성을 검토함), 변경 (x 가 계획 y 를 변경함)
     act := fun w (x, p) => (∃ e : Entity, (((«타당성검토/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p) ∨ (∃ f : Entity, ((«변경/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f p)))) }
 
@@ -2390,7 +2375,7 @@ def A4_2.N13 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, p) => («지방환경관서의장» w x)
     --| 조건: 필요 (변경이 필요하다는 불확정 개념)
-    cond := fun w (x, p) => ((∃ auto11 : Entity, ((«5년» w auto11) ∧ («기간경과» w p auto11))) ∧ (OT.evaluative "필요한 경우" "L001815.A6.P3" w p))
+    cond := fun w (x, p) => ((∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { years := 5 })) ∧ («기간경과» w p auto11))) ∧ (OT.evaluative "필요한 경우" "L001815.A6.P3" w p))
     --| 행위: 계획변경 (사건 e 로 계획 c 를 변경한다)
     act := fun w (x, p) => (∃ e2 : Entity, ((«계획변경» w e2 p) ∧ Sym.«행위자» w e2 x)) }
 
@@ -2583,7 +2568,7 @@ def A6.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 수립권자 (x 는 하수도정비기본계획 수립권자)
     subject := fun w (x, e, y) => («수립권자» w x)
     --| 조건: 승인 (장관이 x 에게 연구·시험 목적 사용을 승인함), 경과5년 (x 는 승인을 얻은 후 5년이 경과한 시점)
-    cond := fun w (x, e, y) => ((«승인» w e x) ∧ («경과5년» w e))
+    cond := fun w (x, e, y) => ((«승인» w e x) ∧ («경과□» (.period { years := 5 }) w e))
     --| 행위: 타당성검토 (x 가 계획 y 의 타당성을 검토함), 필요 (변경이 필요하다는 불확정 개념), 변경 (x 가 계획 y 를 변경함)
     act := fun w (x, e, y) => (∃ e2 : Entity, ((«타당성검토» w e2 x) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ ((OT.evaluative "필요한 경우" "L001815.A6.P3" w e2) → (∃ e3 : Entity, ((«변경» w e3 x) ∧ Sym.«대상» w e3 y))))) }
 
@@ -3035,7 +3020,7 @@ def A19.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 검사실시 (사건 e 는 방류수의 수질검사와 찌꺼기의 성분검사를 실시한 행위), 기록보존5년 (사건 e 의 기록을 5년간 보존한 행위)
-    act := fun w (x, e) => ((«검사실시» w e x) ∧ (∃ r : Entity, («기록보존5년» w r x))) }
+    act := fun w (x, e) => ((«검사실시» w e x) ∧ (∃ r : Entity, («기록보존□» (.period { years := 5 }) w r x))) }
 
 --| 하수도법 · L001815.A19.P5 · 규범 N5 (permission)
 def A19.N5 : NormB (Entity × Entity × Entity) :=
@@ -3166,7 +3151,7 @@ def A19_5.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 대행계약 (x 는 공공하수도관리청이 관리대행업자에게 운영ㆍ관리 업무를 대행하게 하는 계약), 관리대행업자 (x 는 공공하수도의 운영ㆍ관리 업무를 대행하는 관리대행업자), 등록취소처분 (x 는 관리대행업자의 등록을 취소하는 처분)
     cond := fun w (x, c, k) => ((«대행계약» w c) ∧ («관리대행업자» w k) ∧ Sym.«행위자» w c k ∧ («등록취소처분» w k))
     --| 행위: 해지 (x 는 계속적 계약의 해지), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실)), 6개월이내 (6개월 이내), 관리대행업자 (x 는 공공하수도의 운영ㆍ관리 업무를 대행하는 관리대행업자), 대행 (x 가 공공하수도 y 의 기술진단을 대행하게 함)
-    act := fun w (x, c, k) => (∃ i : Entity, (∃ e : Entity, ((«해지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto17 : Entity, ((OT.evaluative "6개월 이내" "L001815.A19_6.P2" w auto17) ∧ («기한» w e auto17))) ∧ (∃ k2 : Entity, ((«관리대행업자» w k2) ∧ (k2 ≠ k) ∧ (∃ e2 : Entity, ((«대행/1» w e2) ∧ Sym.«행위자» w e2 k2 ∧ Sym.«대상» w e2 i))))))) }
+    act := fun w (x, c, k) => (∃ i : Entity, (∃ e : Entity, ((«해지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.bound .le (.period { months := 6 }))) ∧ («기한» w e auto17))) ∧ (∃ k2 : Entity, ((«관리대행업자» w k2) ∧ (k2 ≠ k) ∧ (∃ e2 : Entity, ((«대행/1» w e2) ∧ Sym.«행위자» w e2 k2 ∧ Sym.«대상» w e2 i))))))) }
 
 --| 하수도법 · L001815.A19_5.P3 · 규범 N3 (power)
 def A19_5.N3 : NormB (Entity × Entity × Entity) :=
@@ -3188,7 +3173,7 @@ def A19_5.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 통합사실 (x 는 공공하수도 운영ㆍ관리 통합 사실), 계약해지일 (d 는 대행계약 c 의 해지일), 대행계약 (x 는 공공하수도관리청이 관리대행업자에게 운영ㆍ관리 업무를 대행하게 하는 계약), 관리대행업자 (x 는 공공하수도의 운영ㆍ관리 업무를 대행하는 관리대행업자)
     cond := fun w (x, c, k, e) => (∃ d p : Entity, ((«통합사실» w p) ∧ («계약해지일» w d c) ∧ («대행계약» w c) ∧ («관리대행업자» w k)))
     --| 행위: 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, c, k, e) => (∃ d p : Entity, (∃ e : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ («상대» w e k) ∧ Sym.«대상» w e p ∧ ((«기한» w e d) ∧ («6개월전까지» w d))))) }
+    act := fun w (x, c, k, e) => (∃ d p : Entity, (∃ e : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ («상대» w e k) ∧ Sym.«대상» w e p ∧ ((«기한» w e d) ∧ («□전까지» (.period { months := 6 }) w d))))) }
 
 --| 하수도법 · L001815.A19_5.P4 · 규범 N5 (obligation)
 --| 기간 p 는 대통령령 위임(delegated)
@@ -3224,7 +3209,7 @@ def A19_6.N1 : NormB (Entity) :=
     --| 행위: -
     act := fun w x => True
     --| 면제: 제19조의3결격 (x 가 제19조의3제1호부터 제4호의 결격 사유 중 하나에 해당함)
-    exempt := fun w x => («제19조의3결격» w x) }
+    exempt := fun w x => («□결격» (.ref "L001815.A19_3") w x) }
 
 --| 하수도법 · L001815.A19_6.P2 · 규범 N2 (obligation)
 --| 양도 상대방 사람 및 상속개시일·양수일·합병일 기산은 원문 명시이나 기호화 간략화
@@ -3234,9 +3219,9 @@ def A19_6.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지위승계 (x 가 관리대행업자 y 의 지위를 승계한다)
     subject := fun w (x, i, a) => («지위승계» w x i)
     --| 조건: 제19조의3결격 (x 가 제19조의3제1호부터 제4호의 결격 사유 중 하나에 해당함), 제19조의3제5호해당 (x 가 임원 중 결격자가 있는 법인 또는 단체임)
-    cond := fun w (x, i, a) => ((«제19조의3결격» w x) ∨ («제19조의3제5호해당» w x))
+    cond := fun w (x, i, a) => ((«□결격» (.ref "L001815.A19_3") w x) ∨ («□해당» (.ref "L001815.A19_3.I5") w x))
     --| 행위: 임원교체 (사건 e 로 x 가 법인 y 의 임원을 교체 임명함), 6개월이내 (6개월 이내)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«임원교체/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.evaluative2 "6개월 이내" "L001815.A19_6.P2" w a e))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«임원교체/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ months := 6 }) w a e))) }
 
 --| 하수도법 · L001815.A20.P1 · 규범 N1 (obligation)
 --| 5년마다 주기는 암묵적 결속; 소관은 개념 미정의
@@ -3316,7 +3301,7 @@ def A20_3.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조)), 기관 (x 는 국가·지방자치단체 등의 기관)
     subject := fun w x => ((«사람» w x) ∨ («법인» w x) ∨ («기관» w x))
     --| 조건: 피성년후견인또는피한정후견인 (x 는 피성년후견인 또는 피한정후견인), 파산선고복권미필 (x 는 파산선고를 받고 복권되지 아니한 자), 위반 (x 가 법령 y 를 위반한 상태), 징역실형선고 (사람 x 가 사건 k 로 징역 이상의 실형을 선고받음), 집행종료또는면제 (사건 k 의 형 집행이 끝났거나(간주 포함) 면제됨, 날짜 a), 등록취소후2년경과 (x 의 등록이 제20조의4에 따라 취소된 후 2년이 지나지 아니한 자 (제1호·제2호 사유 취소 제외)), 임원결격 (x 는 임원 중에 제1호부터 제4호까지의 어느 하나에 해당하는 사람이 있는 법인)
-    cond := fun w x => ((«피성년후견인또는피한정후견인» w x) ∨ («파산선고복권미필» w x) ∨ (∃ k a : Entity, (((«위반» w k x) ∧ («징역실형선고» w k x) ∧ ¬ (∃ d : Entity, («집행종료또는면제» w k d)) ∧ («집행종료또는면제» w k a) ∧ («2년미경과» w a)) ∨ («등록취소후2년경과» w x) ∨ (∃ y : Entity, («임원결격/2» w y x)))))
+    cond := fun w x => ((«피성년후견인또는피한정후견인» w x) ∨ («파산선고복권미필» w x) ∨ (∃ k a : Entity, (((«위반» w k x) ∧ («징역실형선고» w k x) ∧ ¬ (∃ d : Entity, («집행종료또는면제» w k d)) ∧ («집행종료또는면제» w k a) ∧ («□미경과» (.period { years := 2 }) w a)) ∨ («등록취소후□경과» (.period { years := 2 }) w x) ∨ (∃ y : Entity, («임원결격/2» w y x)))))
     --| 행위: 등록 (x 가 기후에너지환경부장관에게 y 를 등록함), 기술진단전문기관 (x 는 제2항에 따라 등록한 기술진단전문기관)
     act := fun w x => ((«등록/1» w x) ∧ («기술진단전문기관» w x) ∧ ¬ («가능» w x)) }
 
@@ -3449,7 +3434,7 @@ def A29.N1 : NormB (Entity × Entity) :=
   { src := "L001815.A29.P1"
     kind := .permission
     --| 주체: 제27조배수설비의무 (제27조에 따라 배수설비를 설치하거나 관리하는 자), 배수설비관리 (x 가 배수설비를 관리하는 자)
-    subject := fun w (x, i) => ((«제27조배수설비의무» w x) ∧ («배수설비관리» w x))
+    subject := fun w (x, i) => ((«□배수설비의무» (.ref "L001815.A27") w x) ∧ («배수설비관리» w x))
     --| 조건: 공공하수도유입곤란 (곤란하거나 이를 관리할 수 없는 때), 타인토지 (x 가 사용하는 타인의 토지)
     cond := fun w (x, i) => ((OT.evaluative "곤란하거나 이를 관리할 수 없는 때" "L001815.A29.P1" w x) ∧ («타인토지» w i))
     --| 행위: 배수설비사용 (x 가 y 배수설비를 사용하는 것)
@@ -3703,7 +3688,7 @@ def A38.N2 : NormB (Entity × Entity) :=
   { src := "L001815.A38.P2"
     kind := .permission
     --| 주체: 제1항예외자 (x 는 제1항 각 호에 해당하지 아니하는 자)
-    subject := fun w (x, i) => («제1항예외자» w x)
+    subject := fun w (x, i) => («□예외자» (.ref "L001815.A38.P1") w x)
     --| 조건: 개인하수처리시설 (x 는 개인하수처리시설), 하수처리연구목적 (사건 e 가 개인하수처리시설 i 에 대해 하수처리 연구를 목적으로 함), 시험용시설 (x 는 국공립 시험기관 등의 시험을 거친 시험용 시설), 일반화미달처리방법 (x 는 국내에서 처리기술상 일반화되어 있지 아니한 하수처리방법), 자기제조 (x 가 개체 y 를 자신이 제조함), 개인하수처리시설제조업등록 (x 가 제52조제1항에 따라 개인하수처리시설제조업 등록을 한 자), 직접수행 (사건 e 를 행위자 x 가 직접 함)
     cond := fun w (x, i) => (∃ e0 : Entity, ((«개인하수처리시설» w i) ∧ ((«하수처리연구목적» w e0 i) ∨ ((«시험용시설» w i) ∧ (OT.evaluative "국내에서 처리기술상 일반화되어 있지 아니한 하수처리방법을 이용" "L001815.A38.P2.I2" w i)) ∨ ((«자기제조» w x i) ∧ («개인하수처리시설제조업등록» w x) ∧ («직접수행» w e0 x)))))
     --| 행위: 설치 (x 가 개인하수처리시설 i 를 설치하는 것), 변경 (x 가 계획 y 를 변경함)
@@ -4363,7 +4348,7 @@ def A65.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사용료확정 (사용료가 정하여짐)
     cond := fun w (x, c, a) => («사용료확정» w c)
     --| 행위: 공고 (e 는 개체 c 에 관한 공고 사건), 1개월이내 (1개월 이내), 처리원가 (x 는 공공하수도 처리원가 등 공고 항목), 집행실적 (x 는 전년도 집행실적)
-    act := fun w (x, c, a) => (∃ e : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Sym.timely "1개월 이내" "L001815.A65.P4" w c e) ∧ ((«처리원가» w c) ∨ («집행실적» w c)))) }
+    act := fun w (x, c, a) => (∃ e : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ months := 1 }) w c e) ∧ ((«처리원가» w c) ∨ («집행실적» w c)))) }
 
 --| 하수도법 · L001815.A66.P1 · 규범 N1 (obligation)
 --| 예외 두 호: 위탁 또는 환경기술인 선임 사업장. 주체 '처리시설관리업자' 와 '환경기술인' 의 결속은 원문에 없음

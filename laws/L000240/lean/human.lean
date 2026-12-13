@@ -24,7 +24,6 @@ opaque «공시/1» : World → Entity → Prop
 opaque «관계기관장» : World → Entity → Prop
 opaque «구조조정지원대책/1» : World → Entity → Prop
 opaque «권고/1» : World → Entity → Prop
-opaque «기간1년» : World → Entity → Prop
 opaque «기록» : World → Entity → Prop
 opaque «기술정보제공/1» : World → Entity → Prop
 opaque «기술지도/1» : World → Entity → Prop
@@ -58,8 +57,6 @@ opaque «재등록/3» : World → Entity → Entity → Entity → Prop
 opaque «재등록골재채취업자» : World → Entity → Prop
 opaque «재해/1» : World → Entity → Prop
 opaque «적용대상» : World → Entity → Entity → Prop
-opaque «제1항골재수급계획총괄» : World → Entity → Prop
-opaque «제1항평가신청» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «중지명령/1» : World → Entity → Prop
@@ -79,6 +76,14 @@ opaque «허가하려» : World → Entity → Entity → Prop
 opaque «허가행위» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□□경우외» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «□골재수급계획총괄» : Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Prop
+opaque «□평가신청» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간초과□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -287,10 +292,6 @@ opaque «폐업후기간» : World → Entity → Entity → Prop
 
 opaque «영업정지해당» : World → Entity → Prop
 
-opaque «기간초과1년» : World → Entity → Prop
-
-opaque «기간초과2년» : World → Entity → Prop
-
 opaque «국토교통부령정함» : World → Entity → Prop
 def «국토교통부령정함».delegated : Delegated Unit :=
   { src := "", instrument := "국토교통부령", what := "폐업신고의 방법과 절차" }
@@ -310,8 +311,6 @@ opaque «계속가능사업» : World → Entity → Entity → Prop
 opaque «국가지방자치단체또는타골재채취업자» : World → Entity → Prop
 
 opaque «골재채취시킴» : World → Entity → Entity → Entity → Prop
-
-opaque «제1항제2항경우외» : World → Entity → Entity → Prop
 
 opaque «처분사유» : World → Entity → Entity → Prop
 
@@ -491,8 +490,6 @@ def «대통령령조치».delegated : Delegated Unit :=
 
 opaque «사전협의» : World → Entity → Entity → Prop
 
-opaque «제1항조치» : World → Entity → Prop
-
 opaque «행위» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
@@ -649,8 +646,6 @@ opaque «위탁업무» : World → Entity → Prop
 
 opaque «종사» : World → Entity → Entity → Prop
 
-opaque «제22조의3업무» : World → Entity → Prop
-
 opaque «위임» : World → Entity → Prop
 
 opaque «국토교통부장관권한» : World → Entity → Prop
@@ -771,7 +766,7 @@ opaque «과태료부과대상사유» : World → Entity → Entity → Prop
 
 --| 골재채취법 · L000240.A47_3 · 정의 «위탁업무종사자»
 def «위탁업무종사자» : World → Entity → Prop :=
-  fun w x => (∃ j : Entity, ((«위탁업무» w j) ∧ («종사» w x j) ∧ («제22조의3업무» w j)))
+  fun w x => (∃ j : Entity, ((«위탁업무» w j) ∧ («종사» w x j) ∧ («□업무» (.ref "L000240.A22_3") w j)))
 
 --| 골재채취법 · L000240.A48_2 · 정의 «수수료납부대상»
 def «수수료납부대상» : World → Entity → Prop :=
@@ -980,7 +975,7 @@ def A6.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y, z, e) => («국토교통부장관» w x)
     --| 조건: 골재수급계획 (x 는 연도별 골재수급계획)
-    cond := fun w (x, y, z, e) => ((«골재수급계획» w y) ∧ («제1항골재수급계획총괄» w y))
+    cond := fun w (x, y, z, e) => ((«골재수급계획» w y) ∧ («□골재수급계획총괄» (.ref "L000240.A6.P1") w y))
     --| 행위: 알림 (e 는 알리는 사건이다), 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장), 시도지사 (시ㆍ도지사)
     act := fun w (x, y, z, e) => (∃ e z : Entity, ((«알림/4» w e x y z) ∧ («관계중앙행정기관장» w z) ∧ (∃ w' : Entity, ((«시도지사» w w') ∧ («알림/4» w e x y w'))))) }
 
@@ -1164,7 +1159,7 @@ def A17_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 등록말소 (x 가 y 의 골재채취업 등록을 말소), 재등록 (x 가 말소된 뒤 y 를 골재채취업자로 다시 등록), 행정처분 (c 는 사건 k 에 대해 행정기관이 한 행정처분), 위반행위 (사건 k 는 y 가 폐업신고 전에 한 위반행위)
     cond := fun w (c, k, x, y) => (∃ e e2 : Entity, ((«등록말소/3» w e x y) ∧ («재등록/3» w e2 y y) ∧ Sym.«행위자» w e2 y ∧ («행정처분» w c k) ∧ («위반행위» w k y)))
     --| 행위: 승계 (처분 c 의 효과가 재등록 골재채취업자 y 에게 옮겨감)
-    act := fun w (c, k, x, y) => ((«승계» w c y) ∧ («기간1년» w c)) }
+    act := fun w (c, k, x, y) => ((«승계» w c y) ∧ («기간□» (.period { years := 1 }) w c)) }
 
 --| 골재채취법 · L000240.A17_2.P4 · 규범 N4 (permission)
 --| 단서 호 1은 기간 2년 초과, 호 2는 영업정지 처분이면서 1년 초과인 경우에 면제
@@ -1178,7 +1173,7 @@ def A17_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 행위: 등록취소처분 (x 가 y 의 골재채취업 등록을 취소하는 처분), 영업정지처분 (x 가 y 에게 영업정지를 명하는 처분)
     act := fun w (x, y, k) => (∃ c : Entity, ((«등록취소처분» w c y) ∨ («영업정지처분» w c y)))
     --| 면제: 기간초과2년 (폐업신고일부터 재등록일까지의 기간이 2년 초과), 영업정지해당 (폐업신고 전 위반행위에 대한 처분이 영업정지에 해당), 기간초과1년 (폐업신고일부터 재등록일까지의 기간이 1년 초과)
-    exempt := fun w (x, y, k) => (∃ e : Entity, ((«기간초과2년» w e) ∨ ((«영업정지해당» w k) ∧ («기간초과1년» w e)))) }
+    exempt := fun w (x, y, k) => (∃ e : Entity, ((«기간초과□» (.period { years := 2 }) w e) ∨ ((«영업정지해당» w k) ∧ («기간초과□» (.period { years := 1 }) w e)))) }
 
 --| 골재채취법 · L000240.A20.P1 · 규범 N1 (prohibition)
 --| 처분 기간 중 골재채취업 금지; 예외 단서 적용 시 허가받은 골재채취 또는 신고한 선별·세척·파쇄 계속 가능
@@ -1216,7 +1211,7 @@ def A20.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장·군수 또는 구청장)
     subject := fun w (x, i, y) => («시장군수구청장» w x)
     --| 조건: 골재채취업자 (x 는 골재채취업을 하는 자), 처분사유 (처분 i 가 제19조에 따른 등록취소처분 또는 영업정지처분), 제1항제2항경우외 (골재채취업자 x 의 처분 사유 i 에 대해 제1항·제2항에 따라 계속 채취할 수 있는 경우가 아닌 경우)
-    cond := fun w (x, i, y) => ((«골재채취업자» w y) ∧ («처분사유» w i y) ∧ ¬ («제1항제2항경우외» w y i))
+    cond := fun w (x, i, y) => ((«골재채취업자» w y) ∧ («처분사유» w i y) ∧ ¬ («□□경우외» (.ref "L000240.A20.P1") (.ref "L000240.A20.P2") w y i))
     --| 행위: 골재채취시킴 (주체 x 가 상대 y 로 하여금 골재 i 를 채취하게 함), 대통령령위임
     act := fun w (x, i, y) => (∃ e : Entity, ((«골재채취시킴» w x y i) ∧ («대통령령위임» w e))) }
 
@@ -1287,7 +1282,7 @@ def A22_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 골재채취업자 (x 는 골재채취업을 하는 자)
     subject := fun w (x, d, e) => («골재채취업자» w x)
     --| 조건: 평가공시신청 (k 는 골재채취업자 x 가 평가 및 공시를 받으려고 하는 신청 사건), 제출대상서류
-    cond := fun w (x, d, e) => (∃ r : Entity, ((«평가공시신청» w r x) ∧ («제1항평가신청» w r) ∧ («제출대상서류» w d x)))
+    cond := fun w (x, d, e) => (∃ r : Entity, ((«평가공시신청» w r x) ∧ («□평가신청» (.ref "L000240.A22_3.P1") w r) ∧ («제출대상서류» w d x)))
     --| 행위: 제출 (사건 e 에서 x 가 y 를 z 에게 제출한다), 국토교통부장관 (x 는 국토교통부장관)
     act := fun w (x, d, e) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto1 : Entity, ((«국토교통부장관» w auto1) ∧ Sym.«상대방» w e auto1)) ∧ Sym.«대상» w e d)) }
 
@@ -1529,7 +1524,7 @@ def A33_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, j, e) => («국토교통부장관» w x)
     --| 조건: 제1항조치 (x 는 제33조의2제1항 각 호의 조치)
-    cond := fun w (x, j, e) => ((«제1항조치» w j) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, j, e) => ((«□조치» (.ref "L000240.A33_2.P1") w j) ∧ Sym.«행위자» w e x)
     --| 행위: 사전협의 (사건 e 에서 x 가 관계 행정기관장과 조치 전에 미리 협의하는 행위), 관계행정기관장 (관계 행정기관의 장)
     act := fun w (x, j, e) => (∃ e y : Entity, ((«사전협의» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («관계행정기관장» w y))) }
 
@@ -1943,7 +1938,8 @@ def A50.N1 : SanctionB :=
     --| 부과 요건: 등록증대여 (x 가 y 에게 자기의 상호로 골재채취업을 경영하게 하거나 등록증을 빌려준다)
     trigger := fun w x => (∃ y : Entity, («등록증대여» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 골재채취법 · L000240.A50.I2 · 형벌 (필수, 법원)
 def A50.N2 : SanctionB :=
@@ -1953,7 +1949,8 @@ def A50.N2 : SanctionB :=
     --| 부과 요건: 영업정지중채취 (x 가 영업정지 처분 중 허가채취량 30퍼센트 이상이 남은 구역 골재를 채취·선별·세척·파쇄한다)
     trigger := fun w x => (∃ y : Entity, («영업정지중채취» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 골재채취법 · L000240.A50.I3 · 형벌 (필수, 법원)
 def A50.N3 : SanctionB :=
@@ -1963,7 +1960,8 @@ def A50.N3 : SanctionB :=
     --| 부과 요건: 등록취소후채취 (x 가 등록취소 처분 후 허가채취량 20퍼센트 이상이 남은 구역 골재를 채취·선별·세척·파쇄한다)
     trigger := fun w x => (∃ y : Entity, («등록취소후채취» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 골재채취법 · L000240.A50.I4 · 형벌 (필수, 법원)
 def A50.N4 : SanctionB :=
@@ -1973,7 +1971,8 @@ def A50.N4 : SanctionB :=
     --| 부과 요건: 명령위반 (x 가 제30조 명령 m 을 위반한다)
     trigger := fun w x => (∃ y : Entity, («명령위반» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 골재채취법 · L000240.A50.I5 · 형벌 (필수, 법원)
 def A50.N5 : SanctionB :=
@@ -1983,7 +1982,8 @@ def A50.N5 : SanctionB :=
     --| 부과 요건: 변경신고없이선별 (x 가 변경신고 없이 골재를 선별·세척·파쇄한다)
     trigger := fun w x => (∃ y : Entity, («변경신고없이선별» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 골재채취법 · L000240.A51 · 벌금 (필수, 법원)
 def A51.P1 : SanctionB :=

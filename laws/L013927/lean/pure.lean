@@ -402,8 +402,6 @@ opaque Susansikpumgwanryeonbeopindanche : World → Entity → Prop
 
 opaque Imjikwon : World → Entity → Prop
 
-opaque Hyeongbeop129jo132jojeokyong : World → Entity → Prop
-
 def Gimsaneop : World → Entity → Prop :=
   fun w x => (Gimsaneopjeongui w x)
 

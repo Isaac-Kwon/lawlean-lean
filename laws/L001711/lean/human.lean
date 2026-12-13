@@ -45,7 +45,6 @@ opaque «자» : World → Entity → Prop
 opaque «자료제출요청/1» : World → Entity → Prop
 opaque «정기감사/1» : World → Entity → Prop
 opaque «정치활동/1» : World → Entity → Prop
-opaque «제2항제1호사항» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «지명» : World → Entity → Entity → Prop
@@ -58,6 +57,8 @@ opaque «하려다» : World → Entity → Entity → Prop
 opaque «호선/1» : World → Entity → Prop
 opaque «회계감사/2» : World → Entity → Entity → Prop
 opaque «회장/1» : World → Entity → Prop
+
+opaque «□사항» : Quantity.Value → World → Entity → Prop
 
 opaque «설립목적» : World → Entity → Prop
 
@@ -1447,7 +1448,7 @@ def A19.N10 : NormB (Entity × Entity) :=
     --| 주체: 심의위원회 (x 는 심의위원회)
     subject := fun w (x, k) => («심의위원회» w x)
     --| 조건: 심의의결 (e 는 복지사업심의위원회가 대상 사항을 심의ㆍ의결하는 행위)
-    cond := fun w (x, k) => ((«심의의결» w k x) ∧ («제2항제1호사항» w k))
+    cond := fun w (x, k) => ((«심의의결» w k x) ∧ («□사항» (.ref "L001711.A19.P2.I1") w k))
     --| 행위: 고려 (사건 e 에서 행위자 x 가 사항 c 를 고려한다)
     act := fun w (x, k) => (∃ e c : Entity, ((«고려» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («수익성» w c) ∧ («성장성» w c) ∧ («안정성» w c) ∧ («시장영향» w c))) }
 

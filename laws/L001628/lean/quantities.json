@@ -1,0 +1,49 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "별표2에따른호봉",
+   "owner": "A8.N2",
+   "reason": "digits not understood: '2'",
+   "src": "L001628.A8.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "해당계급1호봉",
+   "owner": "A9.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L001628.A9",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "자녀총휴직1년초과",
+   "owner": "A11.N3",
+   "src": "L001628.A11.P3",
+   "status": "typed",
+   "stem": "자녀총휴직□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -30,6 +30,14 @@ opaque «허가행위/2» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의/2» : World → Entity → Entity → Prop
 
+opaque «□예외사유» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□조사» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+opaque «공고경과□» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «섬» : World → Entity → Prop
@@ -102,8 +110,6 @@ opaque «수립방법절차» : World → Entity → Entity → Prop
 def «수립방법절차».delegated : Delegated Unit :=
   { src := "L000168.A5.P3", instrument := "대통령령", what := "기본계획의 수립방법, 절차 및 그 밖에 필요한 사항" }
 
-opaque «기한10년» : World → Entity → Prop
-
 opaque «지방자치단체» : World → Entity → Prop
 
 opaque «인도» : World → Entity → Prop
@@ -133,8 +139,6 @@ opaque «자료» : World → Entity → Prop
 opaque «사원» : World → Entity → Entity → Prop
 
 opaque «도서조사원» : World → Entity → Prop
-
-opaque «제6조조사» : World → Entity → Prop
 
 opaque «도서조사원위촉사항» : World → Entity → Prop
 def «도서조사원위촉사항».delegated : Delegated Unit :=
@@ -196,8 +200,6 @@ opaque «소유자등불명» : World → Entity → Prop
 
 opaque «공고게시» : World → Entity → Entity → Prop
 
-opaque «공고경과14일» : World → Entity → Prop
-
 opaque «택지담장울타리» : World → Entity → Prop
 
 opaque «승낙받음» : World → Entity → Entity → Prop
@@ -217,12 +219,6 @@ opaque «관계인» : World → Entity → Prop
 opaque «행위제한대상» : World → Entity → Prop
 
 opaque «특정도서행위» : World → Entity → Entity → Prop
-
-opaque «제1항행위» : World → Entity → Prop
-
-opaque «제2항예외사유» : World → Entity → Prop
-
-opaque «제1항적용» : World → Entity → Prop
 
 opaque «신고통보» : World → Entity → Entity → Entity → Prop
 
@@ -288,8 +284,6 @@ opaque «기간» : World → Entity → Prop
 
 opaque «원상회복» : World → Entity → Prop
 
-opaque «제8조2항해당» : World → Entity → Prop
-
 opaque «취소» : World → Entity → Prop
 
 opaque «허가취소» : World → Entity → Entity → Prop
@@ -348,8 +342,6 @@ opaque «위탁방법» : World → Entity → Entity → Prop
 def «위탁방법».delegated : Delegated Unit :=
   { src := "L000168.A13.P2", instrument := "대통령령", what := "위탁의 바에 따른 방법" }
 
-opaque «제8조행위» : World → Entity → Prop
-
 opaque «형» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
@@ -392,7 +384,7 @@ def «특정도서대상» : World → Entity → Prop :=
 
 --| 독도 등 도서지역의 생태계 보전에 관한 특별법 · L000168.A8.P1 · 정의 «위반제8조1항»
 def «위반제8조1항» : World → Entity → Entity → Prop :=
-  fun w x i => ((«행위» w i) ∧ Sym.«행위자» w i x ∧ ¬ («제8조2항해당» w i))
+  fun w x i => ((«행위» w i) ∧ Sym.«행위자» w i x ∧ ¬ («□해당» (.ref "L000168.A8.P2") w i))
 
 --| 독도 등 도서지역의 생태계 보전에 관한 특별법 · L000168.A12.P1 · 정의 «제1호해당»
 def «제1호해당» : World → Entity → Prop :=
@@ -522,7 +514,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 특정도서 (x 는 사람이 거주하지 아니하거나 극히 제한된 지역에만 거주하는 섬으로서 자연생태계·지형·지질·자연환경이 우수하여 기후에너지환경부장관이 지정·고시한 도서)
     cond := fun w (x, p, e) => («특정도서» w p)
     --| 행위: 수립 (e 는 개체 y 를 수립하는 행위), 기한10년 (e 는 10년마다 이루어지는 행위), 협의 (x 가 y 와 협의한다 (단서)), 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장), 확정 (e 는 기본계획을 확정하는 행위)
-    act := fun w (x, p, e) => (∃ e : Entity, ((«수립» w e p) ∧ Sym.«행위자» w e x ∧ («기한10년» w e) ∧ (∃ y : Entity, ((«협의/2» w e y) ∧ («관계중앙행정기관장» w y) ∧ («확정» w e))))) }
+    act := fun w (x, p, e) => (∃ e : Entity, ((«수립» w e p) ∧ Sym.«행위자» w e x ∧ («기한□» (.period { years := 10 }) w e) ∧ (∃ y : Entity, ((«협의/2» w e y) ∧ («관계중앙행정기관장» w y) ∧ («확정» w e))))) }
 
 --| 독도 등 도서지역의 생태계 보전에 관한 특별법 · L000168.A5.P2.I1 · 규범 N2 (obligation)
 --| 목록 항목 1호; 제1항의 기본계획을 대상으로 함
@@ -601,7 +593,7 @@ def A6_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, y, i) => («기후에너지환경부장관» w x)
     --| 조건: 제6조조사 (x 는 제6조에 따른 조사), 필요인정 (조건 c 가 필요하다고 인정됨)
-    cond := fun w (x, y, i) => ((«제6조조사» w i) ∧ (OT.evaluative "필요하다고 인정하는 경우" "L000168.A6.P3" w i))
+    cond := fun w (x, y, i) => ((«□조사» (.ref "L000168.A6") w i) ∧ (OT.evaluative "필요하다고 인정하는 경우" "L000168.A6.P3" w i))
     --| 행위: 위촉 (사건 e 에서 행위자 x 가 상대방 y 를 대상 특정도서 보전 목적으로 명예감시원으로 위촉함), 도서조사원 (x 는 도서조사원)
     act := fun w (x, y, i) => (∃ e : Entity, ((«위촉/4» w e x y i) ∧ («도서조사원» w y))) }
 
@@ -645,7 +637,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 동의받음 (사건 e 에서 x 가 y 의 동의를 받음 (대상 c)), 소유자등 (y 는 토지 또는 장애물 c 의 소유자·점유자·관리인)
     act := fun w (x, y, c) => (∃ e2 z : Entity, ((«동의받음» w e2 x z) ∧ («소유자등» w z c)))
     --| 면제: 소유자등불명 (x 의 소유자등을 알 수 없음), 공고게시 (사건 e 에서 x 가 사실 c 를 읍면동 게시판 또는 일간신문에 공고함), 공고경과14일 (공고 후 14일이 지남)
-    exempt := fun w (x, y, c) => (∃ e3 : Entity, ((«소유자등불명» w c) ∧ («공고게시» w e3 c) ∧ («공고경과14일» w c))) }
+    exempt := fun w (x, y, c) => (∃ e3 : Entity, ((«소유자등불명» w c) ∧ («공고게시» w e3 c) ∧ («공고경과□» (.period { days := 14 }) w c))) }
 
 --| 독도 등 도서지역의 생태계 보전에 관한 특별법 · L000168.A7.P3 · 규범 N3 (prohibition)
 def A7.N3 : NormB (Entity × Entity × Entity) :=
@@ -691,7 +683,7 @@ def A8.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («사람» w x)
     --| 조건: 특정도서행위 (사람 x 가 사건 e 로 특정도서에서 행위를 함), 제1항행위 (x 는 제8조 제1항 각 호의 어느 하나에 해당하는 행위)
-    cond := fun w (x, e) => ((«특정도서행위» w x e) ∧ («제1항행위» w e))
+    cond := fun w (x, e) => ((«특정도서행위» w x e) ∧ («□행위» (.ref "L000168.A8.P1") w e))
     --| 행위: -
     act := fun w (x, e) => False
     --| 대체 이행: 허가행위 (x 는 제9조제1항 각 호의 어느 하나에 해당하는 행위)
@@ -705,9 +697,9 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («사람» w x)
     --| 조건: 제2항예외사유 (x 는 제8조 제2항 각 호의 어느 하나에 해당하는 경우)
-    cond := fun w (x, e) => («제2항예외사유» w e)
+    cond := fun w (x, e) => («□예외사유» (.ref "L000168.A8.P2") w e)
     --| 행위: 제1항적용 (제8조 제1항이 적용됨)
-    act := fun w (x, e) => ¬ («제1항적용» w e) }
+    act := fun w (x, e) => ¬ («□적용» (.ref "L000168.A8.P1") w e) }
 
 --| 독도 등 도서지역의 생태계 보전에 관한 특별법 · L000168.A8.P3 · 규범 N3 (obligation)
 --| 신고 상대는 기후에너지환경부장관, 방법은 대통령령
@@ -717,7 +709,7 @@ def A8.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («사람» w x)
     --| 조건: 제2항예외사유 (x 는 제8조 제2항 각 호의 어느 하나에 해당하는 경우)
-    cond := fun w (x, e) => ((«제2항예외사유» w e) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, e) => ((«□예외사유» (.ref "L000168.A8.P2") w e) ∧ Sym.«행위자» w e x)
     --| 행위: 신고통보 (x 가 사건 e 에서 행위 c 의 내용과 결과를 기후에너지환경부장관에게 신고하거나 통보함), 신고통보방법
     act := fun w (x, e) => (∃ f c : Entity, ((«신고통보» w f x c) ∧ Sym.«대상» w f e ∧ Sym.«내용» w f c ∧ («신고통보방법» w c)))
     --| 면제: 장관허가 (x 는 기후에너지환경부장관의 허가를 받은 경우)
@@ -904,9 +896,10 @@ def A14.N1 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제8조행위 (x 는 제8조제1항제1호부터 제11호까지 및 제13호의 어느 하나에 해당하는 행위(제8조제2항 제외)를 한 자이다)
-    trigger := fun w x => («제8조행위» w x)
+    trigger := fun w x => («□행위» (.ref "L000168.A8") w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 독도 등 도서지역의 생태계 보전에 관한 특별법 · L000168 · 과태료 (필수, 기후에너지환경부장관)
 def A16.P1 : SanctionB :=

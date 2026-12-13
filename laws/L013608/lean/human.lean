@@ -41,6 +41,11 @@ opaque «포함/3» : World → Entity → Entity → Entity → Prop
 opaque «행사/3» : World → Entity → Entity → Entity → Prop
 opaque «환수» : World → Entity → Prop
 
+opaque «경과□» : Quantity.Value → World → Entity → Prop
+opaque «이의신청결정기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «이의신청기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «재심의신청기한□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «소음방지활동» : World → Entity → Prop
 
 opaque «피해보상추진» : World → Entity → Prop
@@ -163,8 +168,6 @@ opaque «수립» : World → Entity → Entity → Prop
 
 opaque «기본계획» : World → Entity → Prop
 
-opaque «주기5년» : World → Entity → Entity → Prop
-
 opaque «포함» : World → Entity → Entity → Prop
 
 opaque «사항» : World → Entity → Prop
@@ -283,12 +286,6 @@ opaque «보상금액부당» : World → Entity → Prop
 
 opaque «입증» : World → Entity → Prop
 
-opaque «이의신청기한60일» : World → Entity → Entity → Prop
-
-opaque «재심의신청기한30일» : World → Entity → Entity → Prop
-
-opaque «이의신청결정기한30일» : World → Entity → Entity → Prop
-
 opaque «이의신청방법» : World → Entity → Prop
 def «이의신청방법».delegated : Delegated Unit :=
   { src := "L013608.A15.P1", instrument := "대통령령", what := "이의신청의 방법" }
@@ -336,8 +333,6 @@ opaque «통보수령» : World → Entity → Entity → Prop
 opaque «행사» : World → Entity → Entity → Prop
 
 opaque «소멸» : World → Entity → Prop
-
-opaque «경과5년» : World → Entity → Prop
 
 opaque «권리귀속» : World → Entity → Entity → Prop
 
@@ -694,7 +689,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관)
     subject := fun w (x, b) => («국방부장관» w x)
     --| 조건: 소음대책지역 (x 는 군용비행장·군사격장 운용 소음피해 지역으로서 국방부장관이 제5조제1항에 따라 지정·고시한 지역), 주기5년 (사건 a 가 5년마다 반복됨을 나타내는 기한 관계)
-    cond := fun w (x, b) => (∃ a z : Entity, ((«소음대책지역» w z) ∧ («주기5년» w a z)))
+    cond := fun w (x, b) => (∃ a z : Entity, ((«소음대책지역» w z) ∧ (Quantity.span .le ({ years := 5 }) w a z)))
     --| 행위: 수립 (x 가 사건 e 로 개체 y(기본계획)를 수립함), 기본계획 (x 는 소음 방지 및 소음피해 보상 등에 관한 기본계획)
     act := fun w (x, b) => (∃ z : Entity, (∃ e : Entity, ((«수립/3» w e x b) ∧ («기본계획» w b) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ Sym.«상대방» w e z))) }
 
@@ -944,7 +939,7 @@ def A15.N1 : NormB (Entity × Entity) :=
     --| 주체: 보상금지급대상제외 (x 는 보상금 지급대상에서 제외된 자), 보상금다툼 (x 는 보상금액을 다투는 자)
     subject := fun w (x, e) => ((«보상금지급대상제외» w x) ∨ («보상금다툼» w x))
     --| 조건: 공고또는통보 (a 는 홈페이지 공고 또는 통보가 이루어진 시점), 이의신청기한60일 (사건 e 가 사건 a 로부터 60일 이내에 있다)
-    cond := fun w (x, e) => (∃ a : Entity, ((«공고또는통보» w a) ∧ («이의신청기한60일» w e a)))
+    cond := fun w (x, e) => (∃ a : Entity, ((«공고또는통보» w a) ∧ («이의신청기한□» (.period { days := 60 }) w e a)))
     --| 행위: 시군구청장 (x 는 특별자치시장·시장·군수·구청장 (시장·군수·구청장)), 이의신청 (e 는 사건 c 에 대한 이의신청 행위), 이의신청방법
     act := fun w (x, e) => (∃ y : Entity, ((«시군구청장» w y) ∧ («이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto1 : Entity, ((«이의신청방법» w auto1) ∧ Sym.«대상» w e auto1)))) }
 
@@ -968,7 +963,7 @@ def A15.N3 : NormB (Entity × Entity) :=
     --| 조건: 이의신청 (e 는 사건 c 에 대한 이의신청 행위)
     cond := fun w (x, e) => (∃ e0 : Entity, ((«이의신청/1» w e0) ∧ Sym.«대상» w e0 e))
     --| 행위: 이의신청결정 (c 는 사건 e 에서 결정된 보상금 이의신청에 관한 사항), 지역심의위원회심의 (사건 e 가 지역심의위원회의 심의를 거친 것이다), 이의신청결정기한30일 (사건 e 가 이의신청일로부터 30일 이내에 있다)
-    act := fun w (x, e) => (∃ e1 : Entity, ((«이의신청결정/1» w e1) ∧ («지역심의위원회심의» w e1 e) ∧ («이의신청결정기한30일» w e1 e))) }
+    act := fun w (x, e) => (∃ e1 : Entity, ((«이의신청결정/1» w e1) ∧ («지역심의위원회심의» w e1 e) ∧ («이의신청결정기한□» (.period { days := 30 }) w e1 e))) }
 
 --| 군용비행장ㆍ군사격장 소음 방지 및 피해 보상에 관한 법률 · L013608.A15.P2 · 규범 N4 (obligation)
 def A15.N4 : NormB (Entity × Entity) :=
@@ -988,7 +983,7 @@ def A15.N5 : NormB (Entity × Entity) :=
     --| 주체: 결정에이의있음 (x 는 결정 e 에 대하여 이의가 있다)
     subject := fun w (x, e) => («결정에이의있음» w x e)
     --| 조건: 결과통보 (e 는 결정 결과 c 를 통보하는 행위), 통보받음 (x 는 사건 e 의 결과를 통보받았다), 재심의신청기한30일 (사건 e 가 사건 a 로부터 30일 이내에 있다)
-    cond := fun w (x, e) => (∃ e0 : Entity, ((«결과통보/1» w e0) ∧ («통보받음» w x e0) ∧ («재심의신청기한30일» w e e0)))
+    cond := fun w (x, e) => (∃ e0 : Entity, ((«결과통보/1» w e0) ∧ («통보받음» w x e0) ∧ («재심의신청기한□» (.period { days := 30 }) w e e0)))
     --| 행위: 재심의신청 (e 는 사건 c 에 대한 재심의 신청 행위), 국방부장관 (x 는 국방부장관)
     act := fun w (x, e) => ((«재심의신청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ b : Entity, ((«국방부장관» w b) ∧ Sym.«상대방» w e b))) }
 
@@ -1023,7 +1018,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보상금지급권리 (x 는 보상금의 지급을 받을 권리), 권리귀속 (권리 r 이 x 에게 귀속됨)
     subject := fun w (r, x, a) => ((«보상금지급권리» w r) ∧ («권리귀속» w r x))
     --| 조건: 공고기간종료 (시점 a 는 제14조제4항에 따른 공고기간이 끝난 날), 통보수령 (x 가 시점 a 에 보상금 지급 결정 통보를 받음), 경과5년 (시점 a 로부터 5년이 경과함), 행사 (x 가 권리 r 을 행사함)
-    cond := fun w (r, x, a) => (((«공고기간종료» w a r) ∨ («통보수령» w a x)) ∧ («경과5년» w a) ∧ ¬ (∃ e : Entity, («행사/3» w e x r)))
+    cond := fun w (r, x, a) => (((«공고기간종료» w a r) ∨ («통보수령» w a x)) ∧ («경과□» (.period { years := 5 }) w a) ∧ ¬ (∃ e : Entity, («행사/3» w e x r)))
     --| 행위: 소멸 (권리 r 이 시효 완성으로 소멸함)
     act := fun w (r, x, a) => («소멸» w r) }
 

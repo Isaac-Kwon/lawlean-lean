@@ -1,0 +1,80 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ordinal": 2,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A29",
+   "model_won": [
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L013232.A29",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조제6호가목부터다목까지",
+   "owner": "def:공공관리주체",
+   "src": "L013232.A23.P1",
+   "status": "typed",
+   "stem": "□부터다목까지",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013232.A2.I6.S1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "3급이상공무원",
+   "owner": "A19.N4",
+   "src": "L013232.A19.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "3급이상공무원",
+   "owner": "A19.N4",
+   "src": "L013232.A19.P3",
+   "status": "ordinal"
+  }
+ ]
+}

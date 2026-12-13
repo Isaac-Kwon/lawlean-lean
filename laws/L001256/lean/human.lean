@@ -36,7 +36,6 @@ opaque «매수인/1» : World → Entity → Prop
 opaque «매수하다/3» : World → Entity → Entity → Entity → Prop
 opaque «법인설립신고불이행» : World → Entity → Prop
 opaque «변경등기/1» : World → Entity → Prop
-opaque «부동산등기법29조사유» : World → Entity → Prop
 opaque «부동산등기법규정» : World → Entity → Prop
 opaque «사실통지/1» : World → Entity → Prop
 opaque «산업통상부장관» : World → Entity → Prop
@@ -62,13 +61,6 @@ opaque «적용» : World → Entity → Entity → Prop
 opaque «적용가능» : World → Entity → Entity → Entity → Prop
 opaque «절차» : World → Entity → Entity → Prop
 opaque «접수기록/1» : World → Entity → Prop
-opaque «제1항부터» : World → Entity → Prop
-opaque «제2항에» : World → Entity → Prop
-opaque «제32조제1항» : World → Entity → Prop
-opaque «제32조제3항» : World → Entity → Prop
-opaque «제32조제3항통지» : World → Entity → Prop
-opaque «제32조제4항» : World → Entity → Prop
-opaque «제4항까지의» : World → Entity → Prop
 opaque «준용/2» : World → Entity → Entity → Prop
 opaque «지급하다/3» : World → Entity → Entity → Entity → Prop
 opaque «직권재경매/1» : World → Entity → Prop
@@ -83,6 +75,17 @@ opaque «통지받음/2» : World → Entity → Entity → Prop
 opaque «통지주체» : World → Entity → Prop
 opaque «폐쇄/1» : World → Entity → Prop
 opaque «표제부/2» : World → Entity → Entity → Prop
+
+opaque «□_□_요건» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «□기간경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□까지의» : Quantity.Value → World → Entity → Prop
+opaque «□부터» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□에» : Quantity.Value → World → Entity → Prop
+opaque «□의죄» : Quantity.Value → World → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□통지» : Quantity.Value → World → Entity → Prop
+opaque «재단구성□» : Quantity.Value → World → Entity → Prop
 
 opaque «법률» : World → Entity → Prop
 
@@ -145,8 +148,6 @@ opaque «저당권목적물» : World → Entity → Prop
 opaque «제3취득자» : World → Entity → Prop
 
 opaque «인도됨» : World → Entity → Entity → Prop
-
-opaque «제3조_제4조_요건» : World → Entity → Entity → Prop
 
 opaque «민법249_251적용» : World → Entity → Prop
 
@@ -304,8 +305,6 @@ opaque «공장소재지법원» : World → Entity → Entity → Prop
 
 opaque «걸침» : World → Entity → Prop
 
-opaque «민사소송법28조» : World → Entity → Entity → Entity → Prop
-
 opaque «구성» : World → Entity → Entity → Prop
 
 opaque «공장» : World → Entity → Prop
@@ -412,8 +411,6 @@ opaque «공장재단목록번호» : World → Entity → Prop
 
 opaque «공장도면번호» : World → Entity → Prop
 
-opaque «재단구성2개이상» : World → Entity → Prop
-
 opaque «재산권» : World → Entity → Prop
 
 opaque «공장재단신청» : World → Entity → Prop
@@ -448,8 +445,6 @@ opaque «공장재단속함사실» : World → Entity → Entity → Prop
 
 opaque «기록» : World → Entity → Prop
 
-opaque «제1항경우» : World → Entity → Prop
-
 opaque «송부필요» : World → Entity → Prop
 
 opaque «공장재단목록» : World → Entity → Prop
@@ -461,8 +456,6 @@ opaque «등기된것» : World → Entity → Prop
 opaque «기간» : World → Entity → Prop
 
 opaque «저당권설정등기신청» : World → Entity → Prop
-
-opaque «부동산등기법제29조사유» : World → Entity → Prop
 
 opaque «각하» : World → Entity → Entity → Prop
 
@@ -477,8 +470,6 @@ opaque «변경등기» : World → Entity → Entity → Prop
 opaque «변경신청» : World → Entity → Prop
 
 opaque «관할구역없음» : World → Entity → Entity → Prop
-
-opaque «제26조준용» : World → Entity → Entity → Prop
 
 opaque «재단속하게됨» : World → Entity → Prop
 
@@ -606,8 +597,6 @@ opaque «법인설립신고» : World → Entity → Prop
 
 opaque «재경매명령» : World → Entity → Entity → Prop
 
-opaque «제58조기간내» : World → Entity → Entity → Prop
-
 opaque «직권재경매» : World → Entity → Entity → Prop
 
 opaque «질권» : World → Entity → Prop
@@ -625,8 +614,6 @@ opaque «공소» : World → Entity → Prop
 opaque «고소있음» : World → Entity → Prop
 
 opaque «공소제기가능» : World → Entity → Entity → Prop
-
-opaque «제60조의죄» : World → Entity → Prop
 
 --| 공장 및 광업재단 저당법 · L001256.A3 · 정의 «공장토지»
 def «공장토지» : World → Entity → Prop :=
@@ -682,7 +669,7 @@ def A7.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 저당권자 (y 는 구성물 i 에 관한 저당권자)
     subject := fun w (x, i, y, b) => («저당권자/1» w x)
     --| 조건: 저당권목적물 (x 는 저당권의 목적이 된 물건), 제3취득자 (x 는 저당권 목적 물건의 제3취득자), 인도됨 (물건 i 가 사람 y 에게 인도되었다), 제3조_제4조_요건 (저당권자 x 와 물건 i 에 대하여 제3조·제4조에 따라 저당권의 목적이 된 상태), 민법249_251적용 (b 가 민법 제249조부터 제251조까지의 규정을 적용하는 경우)
-    cond := fun w (x, i, y, b) => ((«저당권목적물» w i) ∧ («제3취득자» w y) ∧ («인도됨» w i y) ∧ («제3조_제4조_요건» w x i) ∧ ¬ (∃ b : Entity, («민법249_251적용» w b)))
+    cond := fun w (x, i, y, b) => ((«저당권목적물» w i) ∧ («제3취득자» w y) ∧ («인도됨» w i y) ∧ («□_□_요건» (.ref "L001256.A3") (.ref "L001256.A4") w x i) ∧ ¬ (∃ b : Entity, («민법249_251적용» w b)))
     --| 행위: 저당권행사가능 (저당권자 x 가 물건 i 에 대하여 저당권을 행사할 수 있는 상태)
     act := fun w (x, i, y, b) => («저당권행사가능» w x i)
     --| 면제: 민법249_251적용 (b 가 민법 제249조부터 제251조까지의 규정을 적용하는 경우)
@@ -789,7 +776,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공장재단 (x 는 공장재단 (공장에 속하는 일정한 기업용 재산으로 구성되는 일단의 기업재산, 소유권과 저당권의 목적이 되는 것))
     subject := fun w (x, a, e) => («공장재단» w x)
     --| 조건: 소유권보존등기 (사건 e 로 개체 x 에 대해 소유권보존등기가 이루어짐), 10개월내 (사건 a 로부터 사건 e 까지 10개월 이내), 저당권설정등기 (x 는 저당권설정등기)
-    cond := fun w (x, a, e) => ((«소유권보존등기» w a x) ∧ (Sym.timely "소유권보존등기를 한 날부터 10개월 내" "L001256.A11.P2" w a e) ∧ ¬ (∃ e2 : Entity, ((«저당권설정등기/2» w e2 x) ∧ (Sym.timely "소유권보존등기를 한 날부터 10개월 내" "L001256.A11.P2" w a e2))))
+    cond := fun w (x, a, e) => ((«소유권보존등기» w a x) ∧ (Quantity.span .le ({ months := 10 }) w a e) ∧ ¬ (∃ e2 : Entity, ((«저당권설정등기/2» w e2 x) ∧ (Quantity.span .le ({ months := 10 }) w a e2))))
     --| 행위: 효력상실 (x 인 소유권보존등기의 효력이 상실됨)
     act := fun w (x, a, e) => («효력상실» w a) }
 
@@ -1188,7 +1175,7 @@ def A30.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 등기관 (x 는 등기관)
     subject := fun w (x, e, c) => («등기관» w x)
     --| 조건: 공장재단 (x 는 공장재단 (공장에 속하는 일정한 기업용 재산으로 구성되는 일단의 기업재산, 소유권과 저당권의 목적이 되는 것)), 공장소유자성명 (x 는 공장 소유자의 성명 또는 명칭), 재단구성2개이상 (2개 이상의 공장으로 재단을 구성하는 경우), 소유자다름 (재단을 구성하는 공장들의 소유자가 서로 다른 경우)
-    cond := fun w (x, e, c) => ((«공장재단» w e) ∧ («공장소유자성명» w c) ∧ («재단구성2개이상» w e) ∧ (OT.evaluative "각 공장의 소유자가 다른 경우" "L001256.A30.I7" w e))
+    cond := fun w (x, e, c) => ((«공장재단» w e) ∧ («공장소유자성명» w c) ∧ («재단구성□» (.bound .ge (.count 2 "개")) w e) ∧ (OT.evaluative "각 공장의 소유자가 다른 경우" "L001256.A30.I7" w e))
     --| 행위: 공장재단등기기록표제부 (c 는 공장재단 e 의 등기기록 표제부에 기록되는 사항), 기록 (사건 e 는 기록 행위)
     act := fun w (x, e, c) => ((«공장재단등기기록표제부» w e c) ∧ («기록/2» w x c)) }
 
@@ -1282,7 +1269,7 @@ def A34.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 등기관 (x 는 등기관)
     subject := fun w (x, i, e) => («등기관» w x)
     --| 조건: 해당사유 (i 가 제1호 내지 제3호 각하 사유 중 하나에 해당함)
-    cond := fun w (x, i, e) => ((«공장재단소유권보존등기신청» w i) ∧ ¬ («부동산등기법29조사유» w i) ∧ (OT.evaluative "제34조제1항 각 호의 각하 사유에 해당하는 경우" "L001256.A34.P1" w i))
+    cond := fun w (x, i, e) => ((«공장재단소유권보존등기신청» w i) ∧ ¬ («□사유» (.ref "L001697.A29") w i) ∧ (OT.evaluative "제34조제1항 각 호의 각하 사유에 해당하는 경우" "L001256.A34.P1" w i))
     --| 행위: 각하하다 (행위자 x 가 신청 i 를 각하하는 사건 e)
     act := fun w (x, i, e) => (∃ e : Entity, ((«각하하다/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1295,7 +1282,7 @@ def A34.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 각하하다 (행위자 x 가 신청 i 를 각하하는 사건 e)
     cond := fun w (x, i, e, g) => ((«각하하다/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)
     --| 행위: 말소 (사건 e 로 등기 x 를 말소함), 기록 (사건 e 는 기록 행위)
-    act := fun w (x, i, e, g) => (∃ g : Entity, ((«말소/1» w g) ∧ Sym.«행위자» w g x ∧ (Sym.«대상» w g i ∧ («기록» w i)) ∧ (∃ auto2 : Entity, ((«제32조제1항» w auto2) ∧ («참조기록» w g auto2))))) }
+    act := fun w (x, i, e, g) => (∃ g : Entity, ((«말소/1» w g) ∧ Sym.«행위자» w g x ∧ (Sym.«대상» w g i ∧ («기록» w i)) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ref "L001256.A32.P1")) ∧ («참조기록» w g auto2))))) }
 
 --| 공장 및 광업재단 저당법 · L001256.A34.P3 · 규범 N3 (obligation)
 --| 통지 대상 등기소 또는 지식재산처는 cond 의 통지받은(e0) 로 가리킴; 지체없이는 시간 불확정 개체
@@ -1316,9 +1303,9 @@ def A34.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지식재산처통지받음 (x 는 제3항의 통지를 받은 등기소 또는 지식재산처)
     subject := fun w (x, i, g) => («지식재산처통지받음» w x)
     --| 조건: -
-    cond := fun w (x, i, g) => (∃ e0 : Entity, ((«통지받은» w e0) ∧ Sym.«대상» w e0 i ∧ («제32조제3항통지» w e0)))
+    cond := fun w (x, i, g) => (∃ e0 : Entity, ((«통지받은» w e0) ∧ Sym.«대상» w e0 i ∧ («□통지» (.ref "L001256.A32.P3") w e0)))
     --| 행위: 말소 (사건 e 로 등기 x 를 말소함), 기록 (사건 e 는 기록 행위)
-    act := fun w (x, i, g) => (∃ g : Entity, ((«말소/1» w g) ∧ Sym.«행위자» w g x ∧ (Sym.«대상» w g i ∧ («기록» w i)) ∧ (∃ auto3 : Entity, ((«제32조제3항» w auto3) ∧ («참조기록» w g auto3))) ∧ (∃ auto4 : Entity, ((«제32조제4항» w auto4) ∧ («참조기록» w g auto4))))) }
+    act := fun w (x, i, g) => (∃ g : Entity, ((«말소/1» w g) ∧ Sym.«행위자» w g x ∧ (Sym.«대상» w g i ∧ («기록» w i)) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L001256.A32.P3")) ∧ («참조기록» w g auto3))) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.ref "L001256.A32.P4")) ∧ («참조기록» w g auto4))))) }
 
 --| 공장 및 광업재단 저당법 · L001256.A35.P1 · 규범 N1 (obligation)
 --| 구성물·해당 구의 결속은 조문 암묵 결속; '등기기록' 은 부동산등기법 정의 후보(borrowed_from 미확정)
@@ -1340,7 +1327,7 @@ def A40.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 등기관 (x 는 등기관)
     subject := fun w (x, i, e) => («등기관» w x)
     --| 조건: 저당권설정등기신청 (x 는 공장재단의 저당권설정등기 신청), 부동산등기법제29조사유 (x 는 부동산등기법 제29조에 규정된 각하 사유에 해당하는 경우), 제11조2항기간경과 (사건 a 가 제11조제2항 기간을 경과한 시점 e)
-    cond := fun w (x, i, e) => ((«저당권설정등기신청» w i) ∧ ¬ («부동산등기법제29조사유» w i) ∧ (Sym.timely "제11조제2항의 기간이 지나면" "L001256.A11.P2" w e i))
+    cond := fun w (x, i, e) => ((«저당권설정등기신청» w i) ∧ ¬ («□사유» (.ref "L001697.A29") w i) ∧ («□기간경과» (.ref "L001256.A11.P2") w e i))
     --| 행위: 각하 (행위자 x 가 신청 i 를 각하하는 사건 e)
     act := fun w (x, i, e) => (∃ e : Entity, ((«각하/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1390,7 +1377,7 @@ def A43.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 변경등기 (e 는 개체 x 의 변경등기 사건(신청 대상)), 관할구역없음 (c 는 등기소 e 의 관할 구역에 없게 된 공장이다)
     cond := fun w (x, i, a) => ((«변경등기/1» w a) ∧ («관할구역없음» w i x))
     --| 행위: 제26조준용 (사건 a 에 제26조를 준용한다 (mutatis: 관할 변경 절차))
-    act := fun w (x, i, a) => («제26조준용» w a i) }
+    act := fun w (x, i, a) => («□준용» (.ref "L001256.A26") w a i) }
 
 --| 공장 및 광업재단 저당법 · L001256.A46 · 규범 N1 (declaration)
 --| 준용 대상 조문 목록: L001256.A15, A16, A17, A32, A33, A34, A35, A41. 필요한 읽기 변경은 원문에 명시되지 않음
@@ -1455,7 +1442,7 @@ def A47.N6 : NormB (Entity × Entity × Entity) :=
   { src := "L001256.A47.P4"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, k, i) => (∃ b : Entity, ((«제2항에» w b) ∧ («통지주체» w b)))
+    subject := fun w (x, k, i) => (∃ b : Entity, ((«□에» (.ref "L001256.A47.P2") w b) ∧ («통지주체» w b)))
     --| 조건: 재단소속지식재산권 (x 는 공장재단에 속하는 지식재산권)
     cond := fun w (x, k, i) => ((«재단소속지식재산권» w i) ∧ («소멸» w i))
     --| 행위: 지식재산처 (x 는 지식재산처), 통지기록사실 (사실 c 를 등기소 b 에 통지)
@@ -1676,7 +1663,7 @@ def A55.N6 : NormB (Entity) :=
   { src := "L001256.A55.P5"
     kind := .constitutive
     --| 주체: -
-    subject := fun w x => (∃ b : Entity, ((«제1항부터» w b) ∧ («제4항까지의» w b)))
+    subject := fun w x => (∃ b : Entity, ((«□부터» (.ref "L001256.A55.P1") w b) ∧ («□까지의» (.ref "L001256.A55.P4") w b)))
     --| 조건: 광업권취소 (x 는 광업법 제34조에 따른 공익상 이유의 광업권 취소)
     cond := fun w x => («광업권취소» w x)
     --| 행위: -
@@ -1801,7 +1788,7 @@ def A61.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («검사» w x)
     --| 조건: 제60조의죄 (제60조 각 항의 죄 (목적물 처분 등 벌칙 행위)), 고소있음 (x 에 대해 고소가 있었다)
-    cond := fun w (x, y) => ((«제60조의죄» w y) ∧ («고소있음» w y))
+    cond := fun w (x, y) => ((«□의죄» (.ref "L001256.A60") w y) ∧ («고소있음» w y))
     --| 행위: 공소제기가능 (x 는 행위자 y 에 대해 공소를 제기할 수 있다)
     act := fun w (x, y) => («공소제기가능» w x y) }
 
@@ -1813,7 +1800,8 @@ def A60.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A60.N1 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공장 및 광업재단 저당법 · L001256.A4 · 간주 «건물»
 def A4.deem : Deeming :=

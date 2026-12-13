@@ -1,10 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T14ilinae",
-   "term": "<<14일이내>>"
-  },
-  {
    "ident": "T2nyeon",
    "term": "<<2년>>"
   },
@@ -13,20 +9,52 @@
    "term": "<<3개월>>"
   },
   {
-   "ident": "T3gaewolgyeonggwa",
-   "term": "<<3개월경과>>"
-  },
-  {
-   "ident": "T3gaewolinae",
-   "term": "<<3개월이내>>"
-  },
-  {
    "ident": "T6gaewol",
    "term": "<<6개월>>"
   },
   {
-   "ident": "T6gaewolisangbeopryulsamujongsa",
-   "term": "<<6개월이상법률사무종사>>"
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
+  },
+  {
+   "ident": "QGwa",
+   "term": "<<□과>>"
+  },
+  {
+   "ident": "QGyujeong",
+   "term": "<<□규정>>"
+  },
+  {
+   "ident": "QBeopryulsamujongsa",
+   "term": "<<□법률사무종사>>"
+  },
+  {
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QSayuhaedang",
+   "term": "<<□사유해당>>"
+  },
+  {
+   "ident": "QEopmu",
+   "term": "<<□업무>>"
+  },
+  {
+   "ident": "QJagyeokeopeum",
+   "term": "<<□자격없음>>"
+  },
+  {
+   "ident": "QJoe",
+   "term": "<<□죄>>"
+  },
+  {
+   "ident": "QChaekim",
+   "term": "<<□책임>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gaaek",
@@ -381,20 +409,8 @@
    "term": "<<과실범공소>>"
   },
   {
-   "ident": "Gwataeryo1cheonmanwoniha",
-   "term": "<<과태료1천만원이하>>"
-  },
-  {
-   "ident": "Gwataeryo2cheonmanwoniha",
-   "term": "<<과태료2천만원이하>>"
-  },
-  {
-   "ident": "Gwataeryo3cheonmanwoniha",
-   "term": "<<과태료3천만원이하>>"
-  },
-  {
-   "ident": "Gwataeryo500manwoniha",
-   "term": "<<과태료500만원이하>>"
+   "ident": "GwataeryoQ",
+   "term": "<<과태료□>>"
   },
   {
    "ident": "Gwataeryogyeoljeong",
@@ -489,12 +505,12 @@
    "term": "<<구성원/1>>"
   },
   {
-   "ident": "Guseongwongwabansudongui",
-   "term": "<<구성원과반수동의>>"
+   "ident": "GuseongwonQDonguiQ",
+   "term": "<<구성원□동의□>>"
   },
   {
-   "ident": "Guseongwongwabansudongui4bunui3",
-   "term": "<<구성원과반수동의4분의3>>"
+   "ident": "Guseongwongwabansudongui",
+   "term": "<<구성원과반수동의>>"
   },
   {
    "ident": "Guseongwondongui",
@@ -737,8 +753,8 @@
    "term": "<<기피>>"
   },
   {
-   "ident": "Gihan2juil",
-   "term": "<<기한2주일>>"
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
   },
   {
    "ident": "Content",
@@ -945,12 +961,8 @@
    "term": "<<등기전발생채무>>"
   },
   {
-   "ident": "Deunggihu2nyeon",
-   "term": "<<등기후2년>>"
-  },
-  {
-   "ident": "Deunggihu5nyeon",
-   "term": "<<등기후5년>>"
+   "ident": "DeunggihuQ",
+   "term": "<<등기후□>>"
   },
   {
    "ident": "Deungrok",
@@ -1067,6 +1079,14 @@
   {
    "ident": "Ttareum",
    "term": "<<따름>>"
+  },
+  {
+   "ident": "MaenyeonQ",
+   "term": "<<매년□>>"
+  },
+  {
+   "ident": "MaenyeonQ11",
+   "term": "<<매년□/1.1>>"
   },
   {
    "ident": "Myeondam",
@@ -1485,8 +1505,8 @@
    "term": "<<변호사>>"
   },
   {
-   "ident": "Byeonhosa2myeongisang",
-   "term": "<<변호사2명이상>>"
+   "ident": "ByeonhosaQ",
+   "term": "<<변호사□>>"
   },
   {
    "ident": "Byeonhosadeung",
@@ -1787,6 +1807,10 @@
   {
    "ident": "Sasiljohoeyogu",
    "term": "<<사실조회요구>>"
+  },
+  {
+   "ident": "SaeopyeondojongryohuQ",
+   "term": "<<사업연도종료후□>>"
   },
   {
    "ident": "Sayongin",
@@ -2953,8 +2977,8 @@
    "term": "<<임기>>"
   },
   {
-   "ident": "Imgi2nyeon",
-   "term": "<<임기2년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
    "ident": "Immyeong",
@@ -3005,8 +3029,8 @@
    "term": "<<자격직무>>"
   },
   {
-   "ident": "Jagyeokchwideukhu10nyeonmigyeonggwa",
-   "term": "<<자격취득후10년미경과>>"
+   "ident": "JagyeokchwideukhuQMigyeonggwa",
+   "term": "<<자격취득후□미경과>>"
   },
   {
    "ident": "Jagigwonribangeo",
@@ -3233,8 +3257,8 @@
    "term": "<<정부>>"
   },
   {
-   "ident": "Jeongjik3nyeoniha",
-   "term": "<<정직3년이하>>"
+   "ident": "JeongjikQ",
+   "term": "<<정직□>>"
   },
   {
    "ident": "Jeongjikgyeoljeong",
@@ -3253,76 +3277,8 @@
    "term": "<<정함/3>>"
   },
   {
-   "ident": "Je109jo1hojoe",
-   "term": "<<제109조1호죄>>"
-  },
-  {
-   "ident": "Je110jojoe",
-   "term": "<<제110조죄>>"
-  },
-  {
-   "ident": "Je111jojoe",
-   "term": "<<제111조죄>>"
-  },
-  {
-   "ident": "Je1hanggwa",
-   "term": "<<제1항과>>"
-  },
-  {
-   "ident": "Je1hanggyujeong",
-   "term": "<<제1항규정>>"
-  },
-  {
-   "ident": "Je1hanggyujeong1",
-   "term": "<<제1항규정/1>>"
-  },
-  {
-   "ident": "Je1hangsayu",
-   "term": "<<제1항사유>>"
-  },
-  {
-   "ident": "Je1hangchaekim",
-   "term": "<<제1항책임>>"
-  },
-  {
-   "ident": "Je1howiban",
-   "term": "<<제1호위반>>"
-  },
-  {
-   "ident": "Je2hanggyujeong",
-   "term": "<<제2항규정>>"
-  },
-  {
-   "ident": "Je2hanggyujeong1",
-   "term": "<<제2항규정/1>>"
-  },
-  {
    "ident": "Je3jagyesan",
    "term": "<<제3자계산>>"
-  },
-  {
-   "ident": "Je49joje2hangeopmu",
-   "term": "<<제49조제2항업무>>"
-  },
-  {
-   "ident": "Je4jojagyeokeopeum",
-   "term": "<<제4조자격없음>>"
-  },
-  {
-   "ident": "Je4hanggyeongu",
-   "term": "<<제4항경우>>"
-  },
-  {
-   "ident": "Je4hohaedang",
-   "term": "<<제4호해당>>"
-  },
-  {
-   "ident": "Je8josayuhaedang",
-   "term": "<<제8조사유해당>>"
-  },
-  {
-   "ident": "Je8joje4hangje5hangjunyong",
-   "term": "<<제8조제4항제5항준용>>"
   },
   {
    "ident": "Jegong",
@@ -4161,10 +4117,6 @@
    "term": "<<통산경력>>"
   },
   {
-   "ident": "Tongsangyeongryeok10nyeon",
-   "term": "<<통산경력10년>>"
-  },
-  {
    "ident": "Tongilhyeongtaeunyeong",
    "term": "<<통일형태운영>>"
   },
@@ -4197,8 +4149,8 @@
    "term": "<<퇴직전근무기관사건>>"
   },
   {
-   "ident": "Toejikhu2nyeonnaesuim",
-   "term": "<<퇴직후2년내수임>>"
+   "ident": "ToejikhuQSuim",
+   "term": "<<퇴직후□수임>>"
   },
   {
    "ident": "Teukbyeolgyujeong",

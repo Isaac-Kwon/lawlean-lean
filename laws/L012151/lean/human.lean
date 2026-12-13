@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012151
 open Lawlean Lawlean.Sym
 
-opaque «2021년5월31일» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
-opaque «5개월» : World → Entity → Prop
 opaque «과실정도» : World → Entity → Prop
 opaque «국방부장관» : World → Entity → Prop
 opaque «금액» : World → Entity → Prop
@@ -36,6 +33,9 @@ opaque «피해자/1» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
+
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Entity → Prop
 
@@ -285,14 +285,6 @@ opaque «위반18» : World → Entity → Entity → Prop
 
 opaque «미수» : World → Entity → Entity → Prop
 
-opaque «징역5년이하» : World → Entity → Prop
-
-opaque «벌금5000만원이하» : World → Entity → Prop
-
-opaque «징역3년이하» : World → Entity → Prop
-
-opaque «벌금3000만원이하» : World → Entity → Prop
-
 --| 지뢰피해자 지원에 관한 특별법 · L012151.A2.I1 · 정의 «지뢰사고피해»
 def «지뢰사고피해» : World → Entity → Prop :=
   fun w x => (∃ e : Entity, ((«지뢰사고» w e) ∧ Sym.«대상» w e x))
@@ -506,7 +498,7 @@ def A8.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지급신청 (e 는 사건 i 의 위로금등 지급신청 (L012151.A8.P1))
     cond := fun w (x, i, e) => ((«지급신청» w e i) ∧ Sym.«행위자» w e x)
     --| 행위: 신청기한내 (사건 e 가 2021년 5월 31일까지 이루어짐 (L012151.A8.P2))
-    act := fun w (x, i, e) => (∃ auto3 : Entity, ((«2021년5월31일» w auto3) ∧ («신청기한내» w e auto3))) }
+    act := fun w (x, i, e) => (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.date ⟨2021, 5, 31⟩)) ∧ («신청기한내» w e auto3))) }
 
 --| 지뢰피해자 지원에 관한 특별법 · L012151.A9 · 규범 N1 (obligation)
 --| 단서 연장은 같은 슬롯의 exempt 로 처리; 위원회는 5개월 이내 결정 의무
@@ -518,7 +510,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지급신청 (e 는 사건 i 의 위로금등 지급신청 (L012151.A8.P1)), 신청접수 (a 는 신청 c 를 받은 시점)
     cond := fun w (x, c, a) => ((«지급신청/1» w c) ∧ («신청접수/1» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a c)
     --| 행위: 지급여부금액 (e 는 신청 c 의 지급 여부와 금액을 정하는 결정 사건)
-    act := fun w (x, c, a) => (∃ e : Entity, ((«지급여부금액» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«5개월» w auto4) ∧ («기한내» w e a auto4)))))
+    act := fun w (x, c, a) => (∃ e : Entity, ((«지급여부금액» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { months := 5 })) ∧ («기한내» w e a auto4)))))
     --| 면제: 상당한이유 (기간 연장을 정당화하는 상당한 이유), 연장 (e 는 결정기간 d 를 5개월 이내 범위에서 연장하는 사건)
     exempt := fun w (x, c, a) => (∃ r : Entity, ((OT.evaluative "상당한 이유" "" w r) ∧ («연장» w r c))) }
 
@@ -532,7 +524,7 @@ def A10.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 위로금등지급결정 (e 는 위원회가 위로금등을 지급하거나 지급하지 아니하기로 결정한 사건, c 는 그 대상 신청), 신청인 (위로금등을 지급받고자 하는 사람 (L012151.A8.P1))
     cond := fun w (x, e, c, d, a) => ((«위로금등지급결정» w e c) ∧ Sym.«행위자» w e x ∧ («신청인» w c) ∧ («지급하지아니하기로결정» w e))
     --| 행위: 송달 (x 는 송달), 결정서정본 (x 는 결정서 정본)
-    act := fun w (x, e, c, d, a) => (∃ f : Entity, ((«송달» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f c ∧ (∃ auto5 : Entity, ((«결정서정본» w auto5) ∧ Sym.«내용» w f auto5)) ∧ (∃ auto6 : Entity, ((«30일» w auto6) ∧ («기간내» w a f auto6))))) }
+    act := fun w (x, e, c, d, a) => (∃ f : Entity, ((«송달» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f c ∧ (∃ auto5 : Entity, ((«결정서정본» w auto5) ∧ Sym.«내용» w f auto5)) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { days := 30 })) ∧ («기간내» w a f auto6))))) }
 
 --| 지뢰피해자 지원에 관한 특별법 · L012151.A11.P1 · 규범 N1 (permission)
 def A11.N1 : NormB (Entity × Entity × Entity × Entity) :=
@@ -676,8 +668,9 @@ def A20.P1 : SanctionB :=
     subject := fun w x => («사람» w x)
     --| 부과 요건: 위로금등 (x 는 위로금등 (L012151.A6.P1)), 부정지급 (사건 k 에서 금액 i 가 거짓이나 부정한 방법으로 지급됨)
     trigger := fun w x => (∃ i : Entity, ((«위로금등» w i) ∧ («부정지급» w x i)))
-    capOk := fun w x m => ((«징역5년이하» w x) → m ≤ 0) ∧ ((«벌금5000만원이하» w x) → m ≤ 50000000)
-    violates := [] }
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 5 })) w x) → m ≤ 0) ∧ ((«벌금□» (.bound .le (.money 50000000)) w x) → m ≤ 50000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 지뢰피해자 지원에 관한 특별법 · L012151.A20.P2 · 형벌 (필수, 법원)
 def A20.P2 : SanctionB :=
@@ -686,8 +679,9 @@ def A20.P2 : SanctionB :=
     subject := fun w x => («사람» w x)
     --| 부과 요건: 위반18 (x 가 제18조 관련 단체 조직의 제한 규정을 위반한 행위 k)
     trigger := fun w x => (∃ k : Entity, («위반18» w x k))
-    capOk := fun w x m => ((«징역3년이하» w x) → m ≤ 0) ∧ ((«벌금3000만원이하» w x) → m ≤ 30000000)
-    violates := [] }
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 3 })) w x) → m ≤ 0) ∧ ((«벌금□» (.bound .le (.money 30000000)) w x) → m ≤ 30000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 지뢰피해자 지원에 관한 특별법 · L012151.A20.P3 · 형벌 (필수, 법원)
 def A20.P3 : SanctionB :=

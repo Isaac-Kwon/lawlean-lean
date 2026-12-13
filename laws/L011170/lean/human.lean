@@ -21,7 +21,6 @@ opaque «권고/1» : World → Entity → Prop
 opaque «규모고려» : World → Entity → Prop
 opaque «근거» : World → Entity → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기한10일이내» : World → Entity → Prop
 opaque «대상기관» : World → Entity → Prop
 opaque «두다» : World → Entity → Prop
 opaque «마련» : World → Entity → Prop
@@ -48,17 +47,6 @@ opaque «장/2» : World → Entity → Entity → Prop
 opaque «재심의신청행위자» : World → Entity → Prop
 opaque «전담자체감사기구설치» : World → Entity → Prop
 opaque «정보/1» : World → Entity → Prop
-opaque «제13조부터제15조까지» : World → Entity → Prop
-opaque «제20조» : World → Entity → Prop
-opaque «제28조제2항» : World → Entity → Prop
-opaque «제29조» : World → Entity → Prop
-opaque «제33조적용» : World → Entity → Prop
-opaque «제34조적용» : World → Entity → Prop
-opaque «제36조2항적용» : World → Entity → Prop
-opaque «제38조제3항» : World → Entity → Prop
-opaque «제39조제5항» : World → Entity → Prop
-opaque «제8조부터제11조까지» : World → Entity → Prop
-opaque «제8조부터제15조» : World → Entity → Prop
 opaque «조사종료» : World → Entity → Prop
 opaque «종전» : World → Entity → Entity → Prop
 opaque «주요업무/1» : World → Entity → Prop
@@ -74,6 +62,15 @@ opaque «통보/1» : World → Entity → Prop
 opaque «통보받음» : World → Entity → Prop
 opaque «합의제감사기구설치» : World → Entity → Prop
 opaque «협의조정/1» : World → Entity → Prop
+
+opaque «□부터□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□부터□까지» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «구성인원이내□» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «임기□범위» : Quantity.Value → World → Entity → Prop
+opaque «최소□» : Quantity.Value → World → Entity → Prop
 
 opaque «내실화» : World → Entity → Entity → Prop
 
@@ -116,8 +113,6 @@ opaque «위임» : World → Entity → Prop
 opaque «중앙행정기관등적용» : World → Entity → Prop
 
 opaque «자체감사기구설치특별규정» : World → Entity → Prop
-
-opaque «제5조2항적용» : World → Entity → Prop
 
 opaque «감사적용대상» : World → Entity → Prop
 
@@ -223,10 +218,6 @@ opaque «심사결과고려» : World → Entity → Prop
 
 opaque «연장가능» : World → Entity → Prop
 
-opaque «임기5년범위» : World → Entity → Prop
-
-opaque «최소2년이상» : World → Entity → Prop
-
 opaque «법인» : World → Entity → Prop
 
 opaque «주권» : World → Entity → Prop
@@ -320,8 +311,6 @@ opaque «형벌처분» : World → Entity → Entity → Prop
 opaque «해당행위» : World → Entity → Entity → Prop
 
 opaque «교체» : World → Entity → Prop
-
-opaque «제1항해당» : World → Entity → Prop
 
 opaque «밝혀짐» : World → Entity → Prop
 
@@ -528,8 +517,6 @@ opaque «협의회위원장» : World → Entity → Prop
 opaque «협의회위원» : World → Entity → Prop
 
 opaque «감사원사무총장» : World → Entity → Prop
-
-opaque «구성인원이내20명» : World → Entity → Prop
 
 opaque «협의회구성운영사항» : World → Entity → Prop
 def «협의회구성운영사항».delegated : Delegated Unit :=
@@ -779,7 +766,7 @@ def A3.N1 : NormB (Entity) :=
     --| 행위: 중앙행정기관등 (x 는 중앙행정기관등), 중앙행정기관등적용 (x 에 대하여 이 법이 적용된다 (중앙행정기관등))
     act := fun w x => (∀ y : Entity, ((«중앙행정기관등» w y) → («중앙행정기관등적용» w y)))
     --| 면제: 자체감사기구설치특별규정 (x 에 대하여 다른 법률이 자체감사기구 설치에 관한 특별한 규정을 둔다), 제5조2항적용 (x 에 대하여 제5조제2항이 적용된다)
-    exempt := fun w x => (∃ y : Entity, ((«자체감사기구설치특별규정» w y) ∧ («제5조2항적용» w y))) }
+    exempt := fun w x => (∃ y : Entity, ((«자체감사기구설치특별규정» w y) ∧ («□적용» (.ref "L011170.A5.P2") w y))) }
 
 --| 공공감사에 관한 법률 · L011170.A3.P2 · 규범 N2 (declaration)
 def A3.N2 : NormB (Entity) :=
@@ -790,7 +777,7 @@ def A3.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 감사적용대상 (x 는 위임사무·자치사무·물품관리 감사로서 제33·34·36조2항이 적용되는 감사)
-    act := fun w x => (∀ y : Entity, ((«감사적용대상» w y) → ((«제33조적용» w y) ∧ («제34조적용» w y) ∧ («제36조2항적용» w y)))) }
+    act := fun w x => (∀ y : Entity, ((«감사적용대상» w y) → ((«□적용» (.ref "L011170.A33") w y) ∧ («□적용» (.ref "L011170.A34") w y) ∧ («□적용» (.ref "L011170.A36.P2") w y)))) }
 
 --| 공공감사에 관한 법률 · L011170.A4 · 규범 N1 (declaration)
 --| 원문은 '중앙행정기관등의 자체감사기구의 운영 및 감사활동체계 등에 관하여' 의 적용 범위를 조건으로 둔다; 규범 subject 는 다른 법령으로 둠
@@ -861,9 +848,9 @@ def A6.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용 (규정 y 를 사항 x 에 준용함(필요한 읽기 변경 포함)), 감사기구의장 (x 는 감사기구의 장)
-    act := fun w x => ((∃ auto1 : Entity, ((«제8조부터제15조» w auto1) ∧ (∃ auto2 : Entity, ((«감사기구의장» w auto2) ∧ («준용» w x auto1 auto2))))) ∧ (∃ auto3 : Entity, ((«제20조» w auto3) ∧ (∃ auto4 : Entity, ((«감사기구의장» w auto4) ∧ («준용» w x auto3 auto4))))) ∧ (∃ auto5 : Entity, ((«제28조제2항» w auto5) ∧ (∃ auto6 : Entity, ((«감사기구의장» w auto6) ∧ («준용» w x auto5 auto6))))) ∧ (∃ auto7 : Entity, ((«제29조» w auto7) ∧ (∃ auto8 : Entity, ((«감사기구의장» w auto8) ∧ («준용» w x auto7 auto8))))) ∧ (∃ auto9 : Entity, ((«제38조제3항» w auto9) ∧ (∃ auto10 : Entity, ((«감사기구의장» w auto10) ∧ («준용» w x auto9 auto10))))) ∧ (∃ auto11 : Entity, ((«제39조제5항» w auto11) ∧ (∃ auto12 : Entity, ((«감사기구의장» w auto12) ∧ («준용» w x auto11 auto12))))))
+    act := fun w x => ((∃ auto1 : Entity, ((«□부터□» (.ref "L011170.A8") (.ref "L011170.A15") w auto1) ∧ (∃ auto2 : Entity, ((«감사기구의장» w auto2) ∧ («준용» w x auto1 auto2))))) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L011170.A20")) ∧ (∃ auto4 : Entity, ((«감사기구의장» w auto4) ∧ («준용» w x auto3 auto4))))) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L011170.A28.P2")) ∧ (∃ auto6 : Entity, ((«감사기구의장» w auto6) ∧ («준용» w x auto5 auto6))))) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ref "L011170.A29")) ∧ (∃ auto8 : Entity, ((«감사기구의장» w auto8) ∧ («준용» w x auto7 auto8))))) ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.ref "L011170.A38.P3")) ∧ (∃ auto10 : Entity, ((«감사기구의장» w auto10) ∧ («준용» w x auto9 auto10))))) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.ref "L011170.A39.P5")) ∧ (∃ auto12 : Entity, ((«감사기구의장» w auto12) ∧ («준용» w x auto11 auto12))))))
     --| 면제: 공공기관, 준용제외 (공공기관 합의제감사기구 위원에 대해 규정 y 를 준용하지 아니함)
-    exempt := fun w x => ((«공공기관» w x) ∧ (∃ auto13 : Entity, ((«제8조부터제11조까지» w auto13) ∧ («준용제외» w x auto13))) ∧ (∃ auto14 : Entity, ((«제13조부터제15조까지» w auto14) ∧ («준용제외» w x auto14)))) }
+    exempt := fun w x => ((«공공기관» w x) ∧ (∃ auto13 : Entity, ((«□부터□까지» (.ref "L011170.A8") (.ref "L011170.A11") w auto13) ∧ («준용제외» w x auto13))) ∧ (∃ auto14 : Entity, ((«□부터□까지» (.ref "L011170.A13") (.ref "L011170.A15") w auto14) ∧ («준용제외» w x auto14)))) }
 
 --| 공공감사에 관한 법률 · L011170.A7.P1 · 규범 N1 (obligation)
 --| 독립성이 최대한 보장되어야 한다(최대한 보장 문구는 open_texture 로 취급)
@@ -934,7 +921,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 조건: 개방형직위 (y 는 개방형 직위 (직위별 직무수행요건을 갖추어 외부 포함 임용)), 감사기구장 (감사기구의 장)
     cond := fun w (x, t) => ((«개방형직위» w x) ∧ («감사기구장» w x))
     --| 행위: 임기5년범위 (x 의 임기는 5년의 범위 안), 최소2년이상 (x 의 임기는 최소 2년 이상)
-    act := fun w (x, t) => ((«임기5년범위» w x) ∧ («최소2년이상» w x)) }
+    act := fun w (x, t) => ((«임기□범위» (.period { years := 5 }) w x) ∧ («최소□» (.bound .ge (.period { years := 2 })) w x)) }
 
 --| 공공감사에 관한 법률 · L011170.A9.P2 · 규범 N2 (power)
 def A9.N2 : NormB (Entity × Entity) :=
@@ -1062,7 +1049,7 @@ def A15.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («중앙행정기관및지방자치단체감사기구장» w x)
     --| 조건: 제1항해당 (x 가 제1항 각 호 중 하나에 해당하게 됨), 밝혀짐 (임명 당시 제1항 해당이었던 것으로 밝혀짐), 결격 (x 는 제1항 각 호 중 하나에 해당하는 사람)
-    cond := fun w x => ((«제1항해당» w x) ∨ ((«밝혀짐» w x) ∧ («결격» w x)))
+    cond := fun w x => ((«□해당» (.ref "L011170.A15.P1") w x) ∨ ((«밝혀짐» w x) ∧ («결격» w x)))
     --| 행위: 교체 (x 를 그 직에서 교체함)
     act := fun w x => (∃ e : Entity, ((«교체» w e) ∧ Sym.«대상» w e x)) }
 
@@ -1286,7 +1273,7 @@ def A24.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 특정사건 (x 는 특정사건), 조사개시 (x 는 특정사건에 대한 조사 개시 또는 종료 사건)
     cond := fun w (x, i, e) => ((«특정사건» w i) ∧ (∃ a : Entity, ((«조사개시» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i)) ∧ (∃ f : Entity, ((«조사종료» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f i)))
     --| 행위: 통보 (사건 e 로 결과 y 를 통보함)
-    act := fun w (x, i, e) => (∃ y : Entity, (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e i ∧ («자체감사대상기관장» w y) ∧ («기한10일이내» w e)))) }
+    act := fun w (x, i, e) => (∃ y : Entity, (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e i ∧ («자체감사대상기관장» w y) ∧ («기한□» (.bound .le (.period { days := 10 })) w e)))) }
 
 --| 공공감사에 관한 법률 · L011170.A24.P2 · 규범 N2 (prohibition)
 --| 조사 개시 통보를 받은 날부터 진행 금지; 감사진행중·기간 표현은 open texture
@@ -1534,7 +1521,7 @@ def A31.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 구성인원이내20명 (위원장 1명을 포함하여 20명 이내)
-    act := fun w x => («구성인원이내20명» w x) }
+    act := fun w x => («구성인원이내□» (.count 20 "명") w x) }
 
 --| 공공감사에 관한 법률 · L011170.A31.P4 · 규범 N8 (constitutive)
 def A31.N8 : NormB (Entity) :=

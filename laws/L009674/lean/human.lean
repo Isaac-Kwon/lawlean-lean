@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009674
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «공무원으로본다» : World → Entity → Prop
 opaque «공표/1» : World → Entity → Prop
 opaque «과반수요구» : World → Entity → Prop
@@ -56,8 +55,6 @@ opaque «신문» : World → Entity → Prop
 opaque «주된보급지역» : World → Entity → Prop
 
 opaque «지방자치단체» : World → Entity → Prop
-
-opaque «신문등진흥법제2조제1호신문» : World → Entity → Prop
 
 opaque «취재및보도자유» : World → Entity → Prop
 
@@ -528,7 +525,7 @@ def A8.N5 : NormB (Entity) :=
     --| 조건: 위원 (x 는 이 법의 위원)
     cond := fun w x => («위원» w x)
     --| 행위: 임기 (x 의 임기가 y 이다)
-    act := fun w x => (∃ auto2 : Entity, ((«3년» w auto2) ∧ («임기» w x auto2))) }
+    act := fun w x => (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 3 })) ∧ («임기» w x auto2))) }
 
 --| 지역신문발전지원 특별법 · L009674.A8.P4 · 규범 N6 (permission)
 def A8.N6 : NormB (Entity) :=
@@ -537,7 +534,7 @@ def A8.N6 : NormB (Entity) :=
     --| 주체: 위원 (x 는 이 법의 위원)
     subject := fun w x => («위원» w x)
     --| 조건: 임기 (x 의 임기가 y 이다)
-    cond := fun w x => (∃ auto3 : Entity, ((«3년» w auto3) ∧ («임기» w x auto3)))
+    cond := fun w x => (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 3 })) ∧ («임기» w x auto3)))
     --| 행위: 연임가능 (x 는 연임할 수 있다)
     act := fun w x => («연임가능» w x) }
 

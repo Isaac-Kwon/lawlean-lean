@@ -757,7 +757,8 @@ def A20.P1 : SanctionB :=
     subject := fun w x => (∀ x : Entity, (((Bogojaryomijechul w x) ∨ (Geojitbogojechul w x) ∨ (Chulipgeomsageobubanghaegipi w x)) → (Gwataeryobugwadaesang w x)))
     trigger := fun w x => (∃ e : Entity, ((Bogojaryomijechul w x) ∨ (Geojitbogojechul w x) ∨ (Chulipgeomsageobubanghaegipi w x)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 def A5.P5 : Deeming :=
   { src := "L012246"

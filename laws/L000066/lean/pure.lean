@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000066
 open Lawlean Lawlean.Sym
 
-opaque Gigan1gaewolinae1 : World → Entity → Prop
 opaque Gihannae : World → Entity → Entity → Entity → Prop
 opaque Danchehyeopyakettareum : World → Entity → Entity → Prop
 opaque Deungrok : World → Entity → Entity → Prop
@@ -29,6 +28,8 @@ opaque I : World → Entity → Prop
 opaque Jagyeokjeungmyeongseo : World → Entity → Prop
 opaque Jagyeokjeungmyeongseomichwideuk1 : World → Entity → Prop
 opaque Chegyeol : World → Entity → Prop
+
+opaque GiganQ : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeokgyujeong : World → Entity → Prop
 
@@ -295,10 +296,10 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L000066.A10.P2"
     kind := .obligation
     subject := fun w (x, i, e0) => (Haeyangsusanbujanggwan w x)
-    cond := fun w (x, i, e0) => ((Gukjeseonbak w i) ∧ (((Malsosincheong w e0) ∧ Sym.Object w e0 i) ∨ (Bujeongdeungrok w e0 i) ∨ (Deungrokdaesangehaedanganim w i) ∨ (¬ (∃ e1 : Entity, ((Malsosincheong w e1) ∧ Sym.Object w e1 i)) ∧ (∃ auto5 : Entity, ((Gigan1gaewolinae1 w auto5) ∧ (Malsosincheongmiihaeng w i auto5))))))
+    cond := fun w (x, i, e0) => ((Gukjeseonbak w i) ∧ (((Malsosincheong w e0) ∧ Sym.Object w e0 i) ∨ (Bujeongdeungrok w e0 i) ∨ (Deungrokdaesangehaedanganim w i) ∨ (¬ (∃ e1 : Entity, ((Malsosincheong w e1) ∧ Sym.Object w e1 i)) ∧ (∃ auto5 : Entity, ((GiganQ (.bound .le (.period { months := 1 })) w auto5) ∧ (Malsosincheongmiihaeng w i auto5))))))
     act := fun w (x, i, e0) => (∃ e : Entity, ((Malso w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i))
     exempt := fun w (x, i, e0) => (¬ (Malsosincheong w e0) ∧ (Deungrokdaesangjeoe w i) ∧ False)
-    alt := fun w (x, i, e0) => (∃ e : Entity, ((Dokchok w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e i ∧ (Gigan1gaewolinae1 w e))) }
+    alt := fun w (x, i, e0) => (∃ e : Entity, ((Dokchok w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e i ∧ (GiganQ (.bound .le (.period { months := 1 })) w e))) }
 
 def A11.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L000066.A11"
@@ -319,6 +320,7 @@ def A12.P3 : SanctionB :=
     subject := fun w x => (Seungmuja w x)
     trigger := fun w x => (∃ i : Entity, ((Oegukinseonwon w i) ∧ (Seungmugoyong w x i) ∧ (Jagyeokjeungmyeongseomichwideuk1 w i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L000066

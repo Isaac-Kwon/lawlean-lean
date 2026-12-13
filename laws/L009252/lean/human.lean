@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009252
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «가족관계» : World → Entity → Prop
 opaque «개최» : World → Entity → Prop
 opaque «고용하는근로자/1» : World → Entity → Prop
@@ -134,10 +133,6 @@ opaque «정관변경/1» : World → Entity → Prop
 opaque «정관작성/3» : World → Entity → Entity → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
 opaque «정함/3» : World → Entity → Entity → Entity → Prop
-opaque «제1항출연/1» : World → Entity → Prop
-opaque «제42조제5항» : World → Entity → Prop
-opaque «제4호용도» : World → Entity → Prop
-opaque «제70조제4호사유해산» : World → Entity → Prop
 opaque «제공/3» : World → Entity → Entity → Entity → Prop
 opaque «제출/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «제한/1» : World → Entity → Prop
@@ -184,6 +179,14 @@ opaque «협의결정/1» : World → Entity → Prop
 opaque «활용/3» : World → Entity → Entity → Entity → Prop
 opaque «회계감사/3» : World → Entity → Entity → Entity → Prop
 opaque «회사인수를위한» : World → Entity → Prop
+
+opaque «□목적위배» : Quantity.Value → World → Entity → Prop
+opaque «□사유해산» : Quantity.Value → World → Entity → Prop
+opaque «□예외» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□용도» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□출연» : Quantity.Value → World → Entity → Prop
+opaque «□해산» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -796,8 +799,6 @@ opaque «불리처우» : World → Entity → Entity → Entity → Prop
 
 opaque «취득보유강요» : World → Entity → Entity → Entity → Prop
 
-opaque «제32조목적위배» : World → Entity → Prop
-
 opaque «대통령령행위» : World → Entity → Prop
 def «대통령령행위».delegated : Delegated Unit :=
   { src := "L009252.A42_2.P1.I4", instrument := "대통령령", what := "제1항 제4호의 행위 유형" }
@@ -848,8 +849,6 @@ opaque «귀속» : World → Entity → Entity → Prop
 
 opaque «출연금전취득» : World → Entity → Prop
 
-opaque «기간8년» : World → Entity → Prop
-
 opaque «예탁» : World → Entity → Entity → Entity → Prop
 
 opaque «차입대상자» : World → Entity → Prop
@@ -857,8 +856,6 @@ opaque «차입대상자» : World → Entity → Prop
 opaque «금전취득» : World → Entity → Prop
 
 opaque «예탁기간규정» : World → Entity → Prop
-
-opaque «제3항예외» : World → Entity → Entity → Prop
 
 opaque «권리행사» : World → Entity → Entity → Prop
 
@@ -1088,8 +1085,6 @@ opaque «복지기금협의회» : World → Entity → Prop
 
 opaque «작성일» : World → Entity → Entity → Prop
 
-opaque «10년» : World → Entity → Prop
-
 opaque «보관기간» : World → Entity → Entity → Prop
 
 opaque «작성보관가능» : World → Entity → Entity → Prop
@@ -1263,8 +1258,6 @@ opaque «분할해산» : World → Entity → Prop
 opaque «공동기금참여해산» : World → Entity → Prop
 
 opaque «존속희망» : World → Entity → Entity → Prop
-
-opaque «제4호해산» : World → Entity → Entity → Prop
 
 opaque «사업폐지해산» : World → Entity → Prop
 
@@ -1476,8 +1469,6 @@ def «대통령령재산».delegated : Delegated Unit :=
 
 opaque «공동기금사업주이외» : World → Entity → Prop
 
-opaque «제1항출연» : World → Entity → Entity → Prop
-
 opaque «이사» : World → Entity → Entity → Prop
 
 opaque «감사» : World → Entity → Entity → Prop
@@ -1515,8 +1506,6 @@ opaque «기업별근로자» : World → Entity → Prop
 opaque «대표자» : World → Entity → Entity → Prop
 
 opaque «선출» : World → Entity → Entity → Entity → Prop
-
-opaque «제55조제2항준용» : World → Prop
 
 opaque «사업시행» : World → Entity → Entity → Prop
 
@@ -1726,8 +1715,6 @@ opaque «상호전용» : World → Entity → Entity → Entity → Prop
 
 opaque «명령» : World → Entity → Prop
 
-opaque «제6조위반» : World → Entity → Prop
-
 opaque «보조융자받음» : World → Entity → Entity → Prop
 
 opaque «부정수단» : World → Entity → Prop
@@ -1764,13 +1751,9 @@ opaque «징역형» : World → Entity → Prop
 
 opaque «벌금형» : World → Entity → Prop
 
-opaque «제42조의2위반행위» : World → Entity → Entity → Prop
-
 opaque «불리한처우» : World → Entity → Entity → Entity → Prop
 
 opaque «위반사실신고증언증거제출» : World → Entity → Entity → Prop
-
-opaque «제42조의2제2항위반» : World → Entity → Prop
 
 opaque «처벌대상위반» : World → Entity → Prop
 
@@ -2756,7 +2739,7 @@ def A34.N3 : NormB (Entity × Entity) :=
     --| 행위: 탈퇴 (조합원 x 가 조합 y 에서 자유로이 탈퇴함)
     act := fun w (x, y) => («탈퇴» w x y)
     --| 대체 이행: 재가입제한 (조합이 탈퇴 조합원 y 의 재가입을 제한함 (기간 2년 이하, 규약)), 기간 (x 는 기간 (시점에서 시점까지))
-    alt := fun w (x, y) => (∃ a : Entity, ((«재가입제한» w y x) ∧ («기간» w a) ∧ (∃ auto13 : Entity, ((«2년» w auto13) ∧ («기간길이이하» w a auto13))))) }
+    alt := fun w (x, y) => (∃ a : Entity, ((«재가입제한» w y x) ∧ («기간» w a) ∧ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { years := 2 })) ∧ («기간길이이하» w a auto13))))) }
 
 --| 근로복지기본법 · L009252.A34.P4 · 규범 N4 (declaration)
 --| 유지 범위는 제37조 배정 주식과 제39조 매수선택권에 한정
@@ -2816,7 +2799,7 @@ def A36.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 우리사주조합 (x 는 주식회사의 소속 근로자가 그 주식회사의 주식을 취득·관리하기 위하여 설립한 단체)
     subject := fun w (x, i, c) => («우리사주조합» w x)
     --| 조건: 용도사용 (사건 e 가 기금 i 를 용도 u 로 사용하는 행위), 환매수 (u 는 제37조에 따른 우리사주조합원 계정의 우리사주 환매수 용도), 자금 (i 는 국가 또는 지방자치단체가 이 법에 따라 보조 또는 융자한 자금이다), 출연금 (x 는 우리사주제도 실시회사 등이 우리사주조합기금에 출연한 금전과 물품)
-    cond := fun w (x, i, c) => (∃ e0 u4 : Entity, ((«용도사용» w e0 i u4) ∧ («환매수» w u4) ∧ («제4호용도» w e0) ∧ («자금» w c) ∧ («출연금» w c)))
+    cond := fun w (x, i, c) => (∃ e0 u4 : Entity, ((«용도사용» w e0 i u4) ∧ («환매수» w u4) ∧ («□용도» (.ref "L009252.A36.P3.I4") w e0) ∧ («자금» w c) ∧ («출연금» w c)))
     --| 행위: 출연금용도한정 (사건 e 의 자금 c 가 제45조제4항 전단에 따른 출연금임)
     act := fun w (x, i, c) => (∃ e0 : Entity, («출연금용도한정» w e0 c)) }
 
@@ -2985,7 +2968,7 @@ def A42_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 우선배정사용자 (사건 e 로 사용자 x 가 조합원 y 에게 주식 s 를 우선배정함)
     cond := fun w (x, e) => (∃ s y : Entity, («우선배정사용자/4» w e x y s))
     --| 행위: 취득지시 (사건 e 가 개체 s 의 취득을 지시하는 행위), 분류할당 (사건 e 가 기준 c 로 조합원 x 를 분류하여 우리사주 s 를 할당함), 불리처우 (사건 e 가 조합원 y 에게 해고 또는 불리한 처우를 함, 이유 c), 취득보유강요 (사건 e 가 조합원 y 에게 우리사주를 의사에 반하여 취득·보유하게 함), 제32조목적위배 (사건 e 가 제32조 우리사주제도 목적에 어긋남), 대통령령행위, 의사반함 (사건 e 가 조합원 x 의 의사에 반함)
-    act := fun w (x, e) => (∃ s y : Entity, ¬ (∃ e1 : Entity, (((«취득지시» w e1 s) ∨ («분류할당» w e1 y s) ∨ («불리처우/2» w e1 y) ∨ ((«취득보유강요» w e1 y s) ∧ («제32조목적위배» w e1) ∧ («대통령령행위» w e1))) ∧ («의사반함» w e1 y)))) }
+    act := fun w (x, e) => (∃ s y : Entity, ¬ (∃ e1 : Entity, (((«취득지시» w e1 s) ∨ («분류할당» w e1 y s) ∨ («불리처우/2» w e1 y) ∨ ((«취득보유강요» w e1 y s) ∧ («□목적위배» (.ref "L009252.A32") w e1) ∧ («대통령령행위» w e1))) ∧ («의사반함» w e1 y)))) }
 
 --| 근로복지기본법 · L009252.A42_2.P2 · 규범 N2 (prohibition)
 --| 신고·증언·증거제출을 이유로 한 불리처우 금지
@@ -3045,7 +3028,7 @@ def A43.N4 : NormB (Entity × Entity) :=
     --| 주체: 우리사주조합 (x 는 주식회사의 소속 근로자가 그 주식회사의 주식을 취득·관리하기 위하여 설립한 단체)
     subject := fun w (x, i) => («우리사주조합» w x)
     --| 조건: 예탁된 (x 는 제43조제1항에 따라 예탁된 우리사주), 우리사주 (c 는 조합 x 를 통해 취득한 회사 y 의 주식(우리사주)), 제3항예외 (사건 e 가 제43조 제3항 각 호 예외(대여 또는 금융경제 필요)에 해당함), 금융경제필요
-    cond := fun w (x, i) => (∃ e : Entity, ((«예탁된» w i) ∧ («우리사주/1» w i) ∧ ¬ («제3항예외» w e i) ∧ ¬ («금융경제필요» w x)))
+    cond := fun w (x, i) => (∃ e : Entity, ((«예탁된» w i) ∧ («우리사주/1» w i) ∧ ¬ («□예외» (.ref "L009252.A43.P3") w e i) ∧ ¬ («금융경제필요» w x)))
     --| 행위: 양도 (x 가 y(우리사주)를 양도하는 행위), 담보제공 (x 가 y(우리사주)를 담보로 제공한다)
     act := fun w (x, i) => ¬ ((«양도» w x i) ∨ («담보제공» w x i))
     --| 대체 이행: -
@@ -3247,7 +3230,7 @@ def A49_2.N2 : NormB (Entity × Entity) :=
     --| 행위: 차입금합계상한 (사건 e 의 차입금·출연 약정·보증 금액 합계가 자기자본의 100분의 25 이하이다)
     act := fun w (y, e) => ¬ (∃ auto17 : Entity, ((«수25» w auto17) ∧ («차입금합계상한» w e auto17)))
     --| 면제: 차입규모기간제한적용 (사건 e 에 제42조제5항 차입 규모·기간 제한이 적용된다)
-    exempt := fun w (y, e) => (∃ auto18 : Entity, ((«제42조제5항» w auto18) ∧ («차입규모기간제한적용» w e auto18))) }
+    exempt := fun w (y, e) => (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.ref "L009252.A42.P5")) ∧ («차입규모기간제한적용» w e auto18))) }
 
 --| 근로복지기본법 · L009252.A50 · 규범 N1 (declaration)
 --| 목적 선언 조문으로 규범력 없음. 이바지는 불확정 개념이 아니라 선언적 표현
@@ -3489,7 +3472,7 @@ def A57.N2 : NormB (Entity × Entity) :=
     --| 조건: 회의록 (x 는 복지기금협의회의 회의록), 작성 (x 가 문서 y 를 작성한다), 작성일 (문서 x 의 작성일이 날짜 y 이다)
     cond := fun w (x, m) => (∃ d : Entity, ((«회의록» w m) ∧ («작성» w x m) ∧ («작성일» w m d)))
     --| 행위: 보관 (x 가 문서 y 를 보관한다), 보관기간 (문서 x 의 보관 기간이 기간 y 이다), 10년 (기간 x 는 10년이다)
-    act := fun w (x, m) => (∀ t : Entity, (((«보관» w x m) ∧ («보관기간» w m t)) → («10년» w t))) }
+    act := fun w (x, m) => (∀ t : Entity, (((«보관» w x m) ∧ («보관기간» w m t)) → (Quantity.denotes w t (.period { years := 10 })))) }
 
 --| 근로복지기본법 · L009252.A57 · 규범 N3 (permission)
 def A57.N3 : NormB (Entity × Entity) :=
@@ -3580,7 +3563,7 @@ def A61.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업주 (x 는 사업주)
     subject := fun w (x, e, c) => ((«사업주» w x) ∨ («사업주외의자» w x))
     --| 조건: 제1항출연 (사건 e 가 제1항에 따른 출연)
-    cond := fun w (x, e, c) => ¬ («제1항출연/1» w e)
+    cond := fun w (x, e, c) => ¬ («□출연» (.ref "L009252.A61.P1") w e)
     --| 행위: 출연 (x 가 대상 i 를 출연(내놓음)한다는 사건), 유가증권현금등재산 (c 는 유가증권, 현금, 그 밖에 대통령령으로 정하는 재산)
     act := fun w (x, e, c) => (∃ e c : Entity, ((«출연/3» w e x c) ∧ (OT.evaluative "그 밖에 대통령령으로 정하는 재산" "L009252.A61.P2" w c))) }
 
@@ -3823,7 +3806,7 @@ def A70.N1 : NormB (Entity × Entity) :=
     --| 행위: 해산사유 (x 는 제86조의11제1호의 사유로 해산하는 사건)
     act := fun w (k, c) => («해산사유/2» w c k)
     --| 면제: 제4호해산 (해산 사유 c 가 제4호에 해당함), 존속희망 (기금법인 k 가 해산 후에도 존속을 원함)
-    exempt := fun w (k, c) => ((«제4호해산» w c k) ∧ («존속희망» w k k)) }
+    exempt := fun w (k, c) => ((«□해산» (.ref "L009252.A70.I4") w c k) ∧ («존속희망» w k k)) }
 
 --| 근로복지기본법 · L009252.A71.P1 · 규범 N1 (obligation)
 --| 대통령령 절차에 따름; 사업주 지급의무는 암묵 결속
@@ -3873,7 +3856,7 @@ def A71.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (k, c, y) => True
     --| 조건: -
-    cond := fun w (k, c, y) => ((«제70조제4호사유해산» w k) ∧ («재산소유» w k c))
+    cond := fun w (k, c, y) => ((«□사유해산» (.ref "L009252.A70.I4") w k) ∧ («재산소유» w k c))
     --| 행위: 사유해산재산귀속 (제70조제4호 사유로 해산한 기금법인 k 의 재산 c 는 공동기금법인 y 에 귀속한다)
     act := fun w (k, c, y) => («사유해산재산귀속» w k c y) }
 
@@ -4220,7 +4203,7 @@ def A86_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공동기금사업주이외 (x 는 공동기금 사업주 또는 사업주 이외의 자)
     subject := fun w (x, j, e) => («공동기금사업주이외» w x)
     --| 조건: 제1항출연 (사건 e 가 제1항에 따른 출연)
-    cond := fun w (x, j, e) => ((«제1항출연/1» w e) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, j, e) => ((«□출연» (.ref "L009252.A86_2.P1") w e) ∧ Sym.«행위자» w e x)
     --| 행위: 출연 (x 가 대상 i 를 출연(내놓음)한다는 사건), 유가증권재산 (x 는 유가증권), 현금재산 (x 는 현금), 대통령령재산
     act := fun w (x, j, e) => (∃ e2 : Entity, ((«출연/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 j ∧ ((«유가증권재산» w j) ∨ («현금재산» w j) ∨ («대통령령재산» w j)))) }
 
@@ -4612,7 +4595,7 @@ def A95.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, e) => («국가또는지방자치단체» w x)
     --| 조건: 제6조위반 (x 는 제6조(목적 외 사용금지)를 위반한 자), 보조융자받음 (x 는 이 법에 따라 금액 i 를 보조 또는 융자받은 자 (거짓·부정한 방법 포함))
-    cond := fun w (x, i, e) => (∃ y : Entity, ((«제6조위반» w y) ∧ («보조융자받음» w y i)))
+    cond := fun w (x, i, e) => (∃ y : Entity, ((«□위반» (.ref "L009252.A6") w y) ∧ («보조융자받음» w y i)))
     --| 행위: 반환명령 (사건 e 는 x 에게 금액 i 의 반환을 명하는 처분)
     act := fun w (x, i, e) => (∃ y : Entity, (∃ e : Entity, ((«반환명령» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i))) }
 
@@ -4693,9 +4676,10 @@ def A96.I2 : SanctionB :=
     --| 주체: 불리한처우 (x 가 우리사주조합원 y 에게 해고 또는 불리한 처우 e 를 함)
     subject := fun w x => (∃ y : Entity, (∃ e : Entity, («불리한처우» w x y e)))
     --| 부과 요건: 위반사실신고증언증거제출 (사건 e 로 y 가 같은 조 제1항 위반 사실을 신고·증언하거나 증거를 제출함), 제42조의2제2항위반 (x 가 제42조의2제2항을 위반함)
-    trigger := fun w x => (∃ y : Entity, (∃ e2 : Entity, ((«위반사실신고증언증거제출» w e2 y) ∧ («제42조의2제2항위반» w x))))
+    trigger := fun w x => (∃ y : Entity, (∃ e2 : Entity, ((«위반사실신고증언증거제출» w e2 y) ∧ («□위반» (.ref "L009252.A42_2.P2") w x))))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 근로복지기본법 · L009252.A97 · 형벌 (필수, 법원)
 def A97 : SanctionB :=

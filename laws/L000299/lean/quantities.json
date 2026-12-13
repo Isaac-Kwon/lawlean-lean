@@ -1,0 +1,146 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ceilings_no_model_cap": 1,
+  "ordinal": 1,
+  "typed": 3,
+  "typed_denotes": 1,
+  "typed_generic": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ],
+    [
+     "형벌",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "den": 1,
+       "num": 3,
+       "t": "times"
+      }
+     }
+    ]
+   ],
+   "id": "A34.N1",
+   "model_won": [],
+   "rule_won": [],
+   "src": "L000299.A34.P1",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A34.N2",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L000299.A34.P2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11조제1항기관",
+   "owner": "def:정보제공자",
+   "src": "L000299.A25.P1",
+   "status": "typed",
+   "stem": "□기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000299.A11.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "전년대비증가5년산정",
+   "owner": "A12_14.N2",
+   "src": "L000299.A12_14.P2",
+   "status": "typed",
+   "stem": "전년대비증가□산정",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자손해",
+   "owner": "A13_2.N1",
+   "src": "L000299.A13_2.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ot",
+   "name": "연1회이상",
+   "owner": "A30_4.N4",
+   "src": "L000299.A30_4.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  }
+ ]
+}

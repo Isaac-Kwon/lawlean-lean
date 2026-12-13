@@ -97,9 +97,6 @@ opaque «적다» : World → Entity → Prop
 opaque «적용» : World → Entity → Prop
 opaque «적음» : World → Entity → Prop
 opaque «전자/1» : World → Entity → Prop
-opaque «제1항기간내» : World → Entity → Entity → Prop
-opaque «제23조기간내» : World → Entity → Entity → Prop
-opaque «제25조관련» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제시/3» : World → Entity → Entity → Entity → Prop
 opaque «종전소지인» : World → Entity → Prop
@@ -148,6 +145,12 @@ opaque «환어음의소지인» : World → Entity → Prop
 opaque «환어음청구수령자» : World → Entity → Prop
 opaque «효력/2» : World → Entity → Entity → Prop
 opaque «후행» : World → Entity → Entity → Prop
+
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□관련» : Quantity.Value → World → Entity → Prop
+opaque «□기간내» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□외만기» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
 
 opaque «환어음» : World → Entity → Prop
 
@@ -493,8 +496,6 @@ opaque «발행가능만기» : World → Entity → Entity → Prop
 
 opaque «만기종류» : World → Entity → Entity → Prop
 
-opaque «제1항외만기» : World → Entity → Prop
-
 opaque «제시금지기일» : World → Entity → Entity → Prop
 
 opaque «일람후정기출급만기» : World → Entity → Prop
@@ -835,8 +836,6 @@ opaque «상환청구금지» : World → Entity → Entity → Entity → Prop
 
 opaque «참가인수거절가능» : World → Entity → Entity → Prop
 
-opaque «제2항경우» : World → Entity → Prop
-
 opaque «참가인수승낙» : World → Entity → Entity → Prop
 
 opaque «참가인수방식» : World → Entity → Entity → Prop
@@ -1009,12 +1008,6 @@ opaque «미행사» : World → Entity → Entity → Prop
 
 opaque «완성» : World → Entity → Entity → Prop
 
-opaque «3년» : World → Entity → Prop
-
-opaque «1년» : World → Entity → Prop
-
-opaque «6개월» : World → Entity → Prop
-
 opaque «시효중단» : World → Entity → Prop
 
 opaque «시효중단효력» : World → Entity → Entity → Prop
@@ -1030,8 +1023,6 @@ opaque «거래일» : World → Entity → Prop
 opaque «인수거절증서행위» : World → Entity → Prop
 
 opaque «기간말일법정휴일» : World → Entity → Entity → Prop
-
-opaque «제1항행위» : World → Entity → Prop
 
 opaque «휴일산입» : World → Entity → Entity → Prop
 
@@ -2030,7 +2021,7 @@ def A33.N2 : NormB (Entity) :=
     --| 주체: 환어음 (x 는 환어음이다)
     subject := fun w x => («환어음» w x)
     --| 조건: 제1항외만기 (x 는 제1항에 열거된 만기 외의 만기 또는 분할 출급의 환어음이다)
-    cond := fun w x => («제1항외만기» w x)
+    cond := fun w x => («□외만기» (.ref "L001230.A33.P1") w x)
     --| 행위: 무효 (x (법률행위) 는 무효)
     act := fun w x => («무효» w x) }
 
@@ -3064,7 +3055,7 @@ def A56.N3 : NormB (Entity) :=
     --| 주체: 환어음소지인 (x 는 환어음의 소지인)
     subject := fun w x => («환어음소지인» w x)
     --| 조건: 제2항경우 (c 는 제2항의 경우)
-    cond := fun w x => ¬ («제2항경우» w x)
+    cond := fun w x => ¬ («□경우» (.ref "L001230.A56.P2") w x)
     --| 행위: 참가인수거절가능 (소지인 x 가 제2항 외의 경우 참가인수를 거절할 수 있음)
     act := fun w x => («참가인수거절가능/1» w x) }
 
@@ -3191,7 +3182,7 @@ def A60.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => («예비지급인기재자» w x)
     --| 조건: 참가지급거절증서 (e 는 참가지급거절증서 작성)
-    cond := fun w (x, i) => ¬ (∃ e : Entity, ((«참가지급거절증서» w e) ∧ («제1항기간내» w e i)))
+    cond := fun w (x, i) => ¬ (∃ e : Entity, ((«참가지급거절증서» w e) ∧ («□기간내» (.ref "L001230.A60.P1") w e i)))
     --| 행위: -
     act := fun w (x, i) => («면의무» w x) }
 
@@ -3503,7 +3494,7 @@ def A70.N1 : NormB (Entity × Entity) :=
     --| 조건: 환어음청구권 (x 는 인수인에 대한 환어음상의 청구권), 만기일도래 (사건 a 시점에 환어음 i 의 만기일이 도래함)
     cond := fun w (c, a) => ((«환어음청구권» w c) ∧ («만기일도래» w a c))
     --| 행위: 완성 (청구권 c 에 대해 소멸시효가 완성됨 (사건 a)), 미행사 (기간 g 동안 청구권 c 를 행사하지 아니함), 3년 (기간 3년)
-    act := fun w (c, a) => ((«완성» w a c) ∧ (∃ auto10 : Entity, ((«3년» w auto10) ∧ («미행사» w c auto10)))) }
+    act := fun w (c, a) => ((«완성» w a c) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 3 })) ∧ («미행사» w c auto10)))) }
 
 --| 어음법 · L001230.A70.P2 · 규범 N2 (constitutive)
 --| 각 호의 날부터 1년간 미행사 시 소멸시효 완성
@@ -3515,7 +3506,7 @@ def A70.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 소지인청구권 (x 는 소지인의 배서인과 발행인에 대한 청구권), 거절증서날짜 (날짜 d 는 적법한 기간 내에 작성시킨 거절증서의 날짜), 무비용상환문구 (환어음 i 에 무비용상환의 문구가 적혀 있음)
     cond := fun w (c, a, d) => ((«소지인청구권» w c) ∧ ((«거절증서날짜» w d c) ∨ («무비용상환문구» w c)))
     --| 행위: 완성 (청구권 c 에 대해 소멸시효가 완성됨 (사건 a)), 미행사 (기간 g 동안 청구권 c 를 행사하지 아니함), 1년 (기간 1년)
-    act := fun w (c, a, d) => ((«완성» w a c) ∧ (∃ auto11 : Entity, ((«1년» w auto11) ∧ («미행사» w c auto11)))) }
+    act := fun w (c, a, d) => ((«완성» w a c) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { years := 1 })) ∧ («미행사» w c auto11)))) }
 
 --| 어음법 · L001230.A70.P3 · 규범 N3 (constitutive)
 --| 환수일 또는 제소일부터 6개월간 미행사 시 소멸시효 완성
@@ -3527,7 +3518,7 @@ def A70.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 배서인청구권 (x 는 배서인의 다른 배서인과 발행인에 대한 청구권), 환수 (x 가 그 어음을 환수함), 제소 (사건 e 에서 자 x 가 제소됨)
     cond := fun w (c, a, e) => ((«배서인청구권» w c) ∧ ((«환수/2» w e c) ∨ («제소» w e c)))
     --| 행위: 완성 (청구권 c 에 대해 소멸시효가 완성됨 (사건 a)), 미행사 (기간 g 동안 청구권 c 를 행사하지 아니함), 6개월 (기간 6개월)
-    act := fun w (c, a, e) => ((«완성» w a c) ∧ (∃ auto12 : Entity, ((«6개월» w auto12) ∧ («미행사» w c auto12)))) }
+    act := fun w (c, a, e) => ((«완성» w a c) ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { months := 6 })) ∧ («미행사» w c auto12)))) }
 
 --| 어음법 · L001230.A71 · 규범 N1 (declaration)
 --| 중단사유가 생긴 자에 대하여만 효력 — 다른 자에 대한 효력은 부정되는 한정 선언
@@ -3570,7 +3561,7 @@ def A72.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (g, d) => True
     --| 조건: 기간말일법정휴일 (날 d 는 기간 g 의 말일이며 법정휴일이다), 제1항행위 (기간 g 안에 하여야 하는 제1항의 행위이다)
-    cond := fun w (g, d) => ((«기간말일법정휴일» w g d) ∧ («제1항행위» w g))
+    cond := fun w (g, d) => ((«기간말일법정휴일» w g d) ∧ («□행위» (.ref "L001230.A72.P1") w g))
     --| 행위: 기간연장 (사건 e 는 기간 p 를 연장하는 행위)
     act := fun w (g, d) => (∃ e : Entity, («기간연장» w e g)) }
 
@@ -3581,7 +3572,7 @@ def A72.N4 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (g, d) => True
     --| 조건: 제1항행위 (기간 g 안에 하여야 하는 제1항의 행위이다), 휴일산입 (기간 g 중의 휴일 d 가 그 기간에 산입됨)
-    cond := fun w (g, d) => ((«제1항행위» w g) ∧ («휴일산입» w g d))
+    cond := fun w (g, d) => ((«□행위» (.ref "L001230.A72.P1") w g) ∧ («휴일산입» w g d))
     --| 행위: -
     act := fun w (g, d) => True }
 
@@ -3768,7 +3759,7 @@ def A78.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 일람후정기약속어음 (x 는 일람 후 정기출급의 약속어음)
     cond := fun w (x, i, g) => («일람후정기약속어음» w i)
     --| 행위: 일람제시 (사건 e 는 발행인 x 가 어음을 일람할 수 있도록 하는 제시)
-    act := fun w (x, i, g) => (∃ e : Entity, ((«일람제시» w e x) ∧ Sym.«대상» w e i ∧ («제23조기간내» w e i))) }
+    act := fun w (x, i, g) => (∃ e : Entity, ((«일람제시» w e x) ∧ Sym.«대상» w e i ∧ («□기간내» (.ref "L001230.A23") w e i))) }
 
 --| 어음법 · L001230.A78.P2 · 규범 N3 (declaration)
 --| 기명날인 또는 서명한 날부터 진행
@@ -3792,7 +3783,7 @@ def A78.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 일람거절 (발행인 x 가 어음 i 의 일람 사실과 날짜 기재를 거절함)
     cond := fun w (x, i, c) => («일람거절» w x i)
     --| 행위: 거절증서증명 (사건 e 는 거절증서로 대상 c 를 증명하는 행위)
-    act := fun w (x, i, c) => (∃ e : Entity, ((«거절증서증명» w e c) ∧ Sym.«대상» w e i ∧ («제25조관련» w e))) }
+    act := fun w (x, i, c) => (∃ e : Entity, ((«거절증서증명» w e c) ∧ Sym.«대상» w e i ∧ («□관련» (.ref "L001230.A25") w e))) }
 
 --| 어음법 · L001230.A78.P2 · 규범 N5 (constitutive)
 def A78.N5 : NormB (Entity × Entity) :=

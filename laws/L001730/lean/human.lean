@@ -25,8 +25,10 @@ opaque «수수료» : World → Entity → Prop
 opaque «연고이주/2» : World → Entity → Entity → Prop
 opaque «이주» : World → Entity → Prop
 opaque «장소» : World → Entity → Entity → Prop
-opaque «처분기간6개월이내/1» : World → Entity → Prop
 opaque «해외이주신고/1» : World → Entity → Prop
+
+opaque «등록취소후□미경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «처분기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «편의도모» : World → Entity → Entity → Prop
 
@@ -161,8 +163,6 @@ opaque «법인임원» : World → Entity → Entity → Prop
 opaque «해외이주불가» : World → Entity → Prop
 
 opaque «등록취소이력» : World → Entity → Entity → Prop
-
-opaque «등록취소후3년미경과» : World → Entity → Entity → Prop
 
 opaque «범죄경력조회요청» : World → Entity → Entity → Entity → Prop
 
@@ -408,7 +408,7 @@ def A10_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조))
     subject := fun w (y, x) => («법인» w y)
     --| 조건: 법인임원 (x 는 법인 y 의 임원), 해외이주불가 (x 는 제3조제1항제2호 또는 제3호에 따라 해외이주를 할 수 없는 사람), 등록취소후3년미경과 (법인 y 의 등록 취소(제2호 해당 취소는 제외) 후 3년이 지나지 아니하였음)
-    cond := fun w (y, x) => (∃ x : Entity, ((«법인임원» w x y) ∧ ((«해외이주불가» w x) ∨ («등록취소후3년미경과» w x y))))
+    cond := fun w (y, x) => (∃ x : Entity, ((«법인임원» w x y) ∧ ((«해외이주불가» w x) ∨ («등록취소후□미경과» (.period { years := 3 }) w x y))))
     --| 행위: 해외이주알선업등록 (x 는 해외이주알선업 등록 행위의 대상이 되는 등록(등록 행위 자체))
     act := fun w (y, x) => ¬ («해외이주알선업등록» w y) }
 
@@ -464,7 +464,7 @@ def A10_5.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 해외이주알선업자 (제10조제1항에 따라 해외이주알선업 등록을 한 자), 등록 (y 는 해외이주알선업 등록), 개업기한 (사건 a 는 등록 이후 3개월 이내 사업 개시 여부), 사업개시 (사건 e 는 등록한 해외이주알선업의 사업을 시작함), 정당사유 (사업을 시작하지 않은 것에 정당한 사유가 있음), 등록요건미달 (x 가 제10조제2항 등록요건에 미달하게 됨), 변경등록미이행 (x 가 제10조제3항 변경등록을 하지 아니함), 게시의무위반 (x 가 제10조제5항에 따라 등록증 및 알선료·수수료 내용을 사업장에 게시하지 아니함), 신고의무위반 (x 가 제10조의3 신고를 하지 아니함 (사건 e)), 국위손상위반 (x 가 제10조의4제2호 또는 제3호를 위반)
     cond := fun w (x, r, i) => ((«해외이주알선업자» w i) ∧ («등록/2» w r i) ∧ ((∃ a : Entity, ((Sym.timely "등록한 날부터 3개월 이내" "" w a r) ∧ ¬ (∃ e : Entity, («사업개시» w e r)) ∧ ¬ (OT.evaluative "정당한 사유" "" w i))) ∨ («등록요건미달» w i) ∨ («변경등록미이행» w i) ∨ («게시의무위반» w i) ∨ (∃ a : Entity, («신고의무위반» w a i)) ∨ («국위손상위반» w i)))
     --| 행위: 등록취소 (사건 e 는 개체 y 의 등록을 취소하는 처분), 사업정지명령 (사건 e 는 개체 y 에 사업 정지를 명하는 처분), 처분기간6개월이내 (정지 기간이 6개월 이내)
-    act := fun w (x, r, i) => (∃ e : Entity, (((«등록취소» w e r) ∨ (∃ b : Entity, ((«사업정지명령» w e b) ∧ Sym.«대상» w e b ∧ («처분기간6개월이내/1» w b)))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r))
+    act := fun w (x, r, i) => (∃ e : Entity, (((«등록취소» w e r) ∨ (∃ b : Entity, ((«사업정지명령» w e b) ∧ Sym.«대상» w e b ∧ («처분기간□» (.bound .le (.period { months := 6 })) w b)))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r))
     --| 대체 이행: 외교부령정함
     alt := fun w (x, r, i) => (∃ e : Entity, («외교부령정함» w e x)) }
 
@@ -552,7 +552,8 @@ def A15.P1.I1 : SanctionB :=
     --| 부과 요건: 등록없이알선 (사건 e 는 x 가 등록 없이 해외이주알선업을 한 것)
     trigger := fun w x => (∃ e : Entity, («등록없이알선» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 해외이주법 · L001730.A15.P1.I2 · 형벌 (필수, 법원)
 def A15.P1.I2 : SanctionB :=
@@ -562,7 +563,8 @@ def A15.P1.I2 : SanctionB :=
     --| 부과 요건: 부정모집알선 (사건 e 는 x 가 속임수 등 부정한 방법으로 해외이주자를 모집·알선한 것)
     trigger := fun w x => (∃ e : Entity, («부정모집알선» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 해외이주법 · L001730.A15.P2 · 형벌 (필수, 법원)
 def A15.P2 : SanctionB :=
@@ -572,7 +574,8 @@ def A15.P2 : SanctionB :=
     --| 부과 요건: 거짓신고 (사건 e 는 x 가 해외이주신고서에 거짓 사실을 적어 신고한 것)
     trigger := fun w x => (∃ e : Entity, («거짓신고» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 해외이주법 · L001730.A16 · 과태료|과징금|형벌 (필수, 법원)
 def A16.P1 : SanctionB :=

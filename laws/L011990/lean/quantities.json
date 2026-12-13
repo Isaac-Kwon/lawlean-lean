@@ -1,0 +1,74 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조위반",
+   "owner": "A12.N1",
+   "src": "L011990.A12.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011990.A9"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11조위반",
+   "owner": "A12.N1",
+   "src": "L011990.A12.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011990.A11"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항에따른조사",
+   "owner": "A14.N3",
+   "src": "L011990.A14.P3",
+   "status": "typed",
+   "stem": "□에따른조사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011990.A14.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항에따라출입조사를하는자",
+   "owner": "A14.N4",
+   "src": "L011990.A14.P4",
+   "status": "typed",
+   "stem": "□에따라출입조사를하는자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011990.A14.P2"
+    }
+   ]
+  }
+ ]
+}

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L002025
 open Lawlean Lawlean.Sym
 
-opaque «14일이상/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «검토/1» : World → Entity → Prop
 opaque «경비지원/1» : World → Entity → Prop
@@ -105,7 +104,6 @@ opaque «요청/1» : World → Entity → Prop
 opaque «요청인» : World → Entity → Prop
 opaque «용기포장/1» : World → Entity → Prop
 opaque «원료물질취급자» : World → Entity → Prop
-opaque «위반제51조제1항부터제4항까지» : World → Entity → Prop
 opaque «위원/1» : World → Entity → Prop
 opaque «위탁/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «위해방지목적» : World → Entity → Prop
@@ -128,13 +126,6 @@ opaque «접근» : World → Entity → Entity → Prop
 opaque «정보공유협조사항» : World → Entity → Prop
 opaque «정보제공받은자» : World → Entity → Prop
 opaque «정보파기/1» : World → Entity → Prop
-opaque «제11조» : World → Entity → Prop
-opaque «제13조적용» : World → Entity → Entity → Prop
-opaque «제15조» : World → Entity → Prop
-opaque «제1항사항외» : World → Entity → Prop
-opaque «제2항죄» : World → Entity → Prop
-opaque «제44조» : World → Entity → Prop
-opaque «제4조행위/1» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공받은» : World → Entity → Entity → Prop
 opaque «제공받음» : World → Entity → Entity → Prop
@@ -149,7 +140,6 @@ opaque «중대업무정지» : World → Entity → Prop
 opaque «지원» : World → Entity → Prop
 opaque «직접조제가능/1» : World → Entity → Prop
 opaque «징수» : World → Entity → Prop
-opaque «참조_제1항제3호» : World → Entity → Entity → Prop
 opaque «처리/1» : World → Entity → Prop
 opaque «처방억제제공» : World → Entity → Prop
 opaque «처방투약거부/1» : World → Entity → Prop
@@ -179,6 +169,24 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «확인업무» : World → Entity → Prop
 opaque «후견인/1» : World → Entity → Prop
+
+opaque «□단서사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□보고거짓» : Quantity.Value → World → Entity → Prop
+opaque «□보고불이행» : Quantity.Value → World → Entity → Prop
+opaque «□보고사항» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사항외» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□위반정보» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+opaque «보존기간□» : Quantity.Value → World → Entity → Prop
+opaque «위반□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «위반□□□» : Quantity.Value → Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «위반□부터□까지» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «참조_□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «허가미취득□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «마약류취급관리목적» : World → Entity → Prop
 
@@ -447,8 +455,6 @@ opaque «신분위장수사개시» : World → Entity → Entity → Prop
 
 opaque «허가청구» : World → Entity → Entity → Prop
 
-opaque «허가미취득48시간» : World → Entity → Entity → Prop
-
 opaque «신분위장중지» : World → Entity → Entity → Prop
 
 opaque «준용기간규정» : World → Entity → Prop
@@ -514,8 +520,6 @@ opaque «승인보고» : World → Entity → Prop
 opaque «수사지원» : World → Entity → Entity → Prop
 
 opaque «업무외목적» : World → Entity → Prop
-
-opaque «제4조행위» : World → Entity → Entity → Prop
 
 opaque «사용목적외» : World → Entity → Entity → Prop
 
@@ -641,15 +645,11 @@ opaque «승인사항통지» : World → Entity → Entity → Prop
 
 opaque «신고수리요건» : World → Entity → Prop
 
-opaque «제13조보고사항» : World → Entity → Entity → Prop
-
 opaque «검토행위» : World → Entity → Entity → Prop
 
 opaque «특별자치시장등» : World → Entity → Prop
 
 opaque «대마재배자신고의제» : World → Entity → Entity → Prop
-
-opaque «허가(제6조1항5호)» : World → Entity → Entity → Prop
 
 opaque «총리령정함사항» : World → Entity → Prop
 def «총리령정함사항».delegated : Delegated Unit :=
@@ -744,8 +744,6 @@ opaque «양수» : World → Entity → Entity → Entity → Prop
 opaque «허가관청승인» : World → Entity → Entity → Prop
 
 opaque «법정사유» : World → Entity → Prop
-
-opaque «제2항단서사유» : World → Entity → Entity → Prop
 
 opaque «식품의약품안전처장승인» : World → Entity → Entity → Prop
 
@@ -1160,8 +1158,6 @@ opaque «피고인» : World → Entity → Entity → Prop
 
 opaque «투약흡연섭취» : World → Entity → Entity → Prop
 
-opaque «위반제3조제4조제5조» : World → Entity → Entity → Prop
-
 opaque «보호관찰명령» : World → Entity → Entity → Prop
 
 opaque «주거지» : World → Entity → Entity → Prop
@@ -1263,8 +1259,6 @@ opaque «수사기관장» : World → Entity → Prop
 opaque «영업소운영자» : World → Entity → Entity → Prop
 
 opaque «주류관련영업소» : World → Entity → Prop
-
-opaque «제3조제11호위반» : World → Entity → Entity → Prop
 
 opaque «허가신고등록관할» : World → Entity → Entity → Prop
 
@@ -1383,8 +1377,6 @@ opaque «기록» : World → Entity → Prop
 opaque «기록작성» : World → Entity → Entity → Prop
 
 opaque «기록보존» : World → Entity → Entity → Prop
-
-opaque «보존기간2년» : World → Entity → Prop
 
 opaque «약사법기록» : World → Entity → Entity → Prop
 
@@ -1682,12 +1674,6 @@ opaque «자가치료출입국승인» : World → Entity → Prop
 
 opaque «희귀필수센터수입마약류취급승인» : World → Entity → Prop
 
-opaque «제11조적용» : World → Entity → Entity → Prop
-
-opaque «제15조적용» : World → Entity → Entity → Prop
-
-opaque «제44조적용» : World → Entity → Entity → Prop
-
 opaque «성년» : World → Entity → Prop
 
 opaque «미성년자» : World → Entity → Prop
@@ -1730,8 +1716,6 @@ opaque «죄가중» : World → Entity → Entity → Prop
 
 opaque «미수범처벌» : World → Entity → Prop
 
-opaque «위반제3조제1호» : World → Entity → Prop
-
 opaque «향정신성대마사용» : World → Entity → Prop
 
 opaque «금지행위장소제공» : World → Entity → Entity → Prop
@@ -1753,8 +1737,6 @@ opaque «향정신성라목위반» : World → Entity → Prop
 opaque «대마재배등위반» : World → Entity → Prop
 
 opaque «비밀누설» : World → Entity → Prop
-
-opaque «제5조위반취급» : World → Entity → Prop
 
 opaque «2군임시마약류금지위반» : World → Entity → Prop
 
@@ -1782,17 +1764,11 @@ opaque «마약취급위반» : World → Entity → Entity → Prop
 
 opaque «위반상대방취급» : World → Entity → Entity → Prop
 
-opaque «제51조의2위반정보» : World → Entity → Entity → Prop
-
 opaque «금지행위정보알림» : World → Entity → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
 
 opaque «회피» : World → Entity → Entity → Prop
-
-opaque «위반제51조제1항부터제4항» : World → Entity → Prop
-
-opaque «위반제8조제1항» : World → Entity → Entity → Prop
 
 opaque «향정신성취급» : World → Entity → Prop
 
@@ -1826,8 +1802,6 @@ opaque «보고거짓» : World → Entity → Prop
 
 opaque «기재거짓» : World → Entity → Prop
 
-opaque «제13조보고불이행» : World → Entity → Prop
-
 opaque «명령위반» : World → Entity → Prop
 
 opaque «대마폐기위반» : World → Entity → Prop
@@ -1839,8 +1813,6 @@ opaque «대마취급위반» : World → Entity → Prop
 opaque «향정취급위반» : World → Entity → Prop
 
 opaque «향정인계위반» : World → Entity → Prop
-
-opaque «제14조위반» : World → Entity → Prop
 
 opaque «마약류저장위반» : World → Entity → Prop
 
@@ -1863,8 +1835,6 @@ opaque «마약류검사불응» : World → Entity → Prop
 opaque «업무정지중향정취급» : World → Entity → Prop
 
 opaque «업무정지중대마취급» : World → Entity → Prop
-
-opaque «제51조보고거짓» : World → Entity → Prop
 
 opaque «이수명령부과» : World → Entity → Prop
 
@@ -2506,7 +2476,7 @@ def A4_4.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사법경찰관리 (x 는 사법경찰관 또는 사법경찰리)
     subject := fun w (x, k, a) => («사법경찰관리» w x)
     --| 조건: 신분비공개수사 (정의어 신분비공개수사), 개시 (사건 e 는 신분비공개수사 k 의 개시이다), 승인 (식품의약품안전처장이 x 에 대해 i 를 승인함), 48시간이내 (48시간 이내)
-    cond := fun w (x, k, a) => ((«신분비공개수사/2» w x k) ∧ («개시» w a k) ∧ Sym.«행위자» w a x ∧ ¬ (∃ e : Entity, ((«승인/3» w e x k) ∧ (Sym.timely "48시간 이내" "L002025.A4_4.P2" w a e))))
+    cond := fun w (x, k, a) => ((«신분비공개수사/2» w x k) ∧ («개시» w a k) ∧ Sym.«행위자» w a x ∧ ¬ (∃ e : Entity, ((«승인/3» w e x k) ∧ (Quantity.span .le ({ hours := 48 }) w a e))))
     --| 행위: 중지 (e 는 신분비공개수사의 중지 사건이다), 즉시 (즉시)
     act := fun w (x, k, a) => (∃ e : Entity, ((«중지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Sym.timely "즉시" "L002025.A4_4.P2" w a e))) }
 
@@ -2534,7 +2504,7 @@ def A4_5.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 허가신청 (x 가 허가를 신청함), 지체없이 (사건 a 로부터 사건 e 까지 지체 없이)
     act := fun w (x, a, e) => (∃ e : Entity, ((«허가신청» w e x) ∧ (Sym.timely "지체 없이" "L002025.A12.P1" w a e)))
     --| 면제: 허가미취득48시간 (신분위장수사 개시 후 48시간 이내에 법원 허가를 받지 못했다), 신분위장중지 (x 가 사건 e 로 신분위장수사를 즉시 중지한다)
-    exempt := fun w (x, a, e) => ((«허가미취득48시간» w a x) ∧ (∃ e : Entity, («신분위장중지» w e x))) }
+    exempt := fun w (x, a, e) => ((«허가미취득□» (.period { hours := 48 }) w a x) ∧ (∃ e : Entity, («신분위장중지» w e x))) }
 
 --| 마약류 관리에 관한 법률 · L002025.A4_6 · 규범 N1 (prohibition)
 --| 각 호 사유를 exempt 로 분해; 사용가능 술어와 병행 표현 가능
@@ -2635,7 +2605,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: 업무외목적 (x 는 마약류취급자의 업무 외의 목적이다)
     cond := fun w (x, e) => («업무외목적» w e)
     --| 행위: 제4조행위 (사건 e 는 제4조제1항 각 호에 규정된 행위이다)
-    act := fun w (x, e) => (∃ e : Entity, ((«제4조행위/1» w e) ∧ Sym.«행위자» w e x)) }
+    act := fun w (x, e) => (∃ e : Entity, ((«□행위» (.ref "L002025.A4") w e) ∧ Sym.«행위자» w e x)) }
 
 --| 마약류 관리에 관한 법률 · L002025.A5.P2 · 규범 N2 (prohibition)
 def A5.N2 : NormB (Entity × Entity × Entity) :=
@@ -2768,7 +2738,7 @@ def A5_2.N11 : NormB (Entity × Entity) :=
     --| 조건: 변경 (사건 e 가 지정 공고 사항을 변경함)
     cond := fun w (x, i) => (∃ e : Entity, («변경/3» w e x i))
     --| 행위: 예고 (사건 e 로 사항을 관보·홈페이지에 예고함), 14일이상 (14일 이상)
-    act := fun w (x, i) => (∃ e2 : Entity, ((«예고» w e2 x) ∧ («14일이상/1» w e2))) }
+    act := fun w (x, i) => (∃ e2 : Entity, ((«예고» w e2 x) ∧ (Quantity.denotes w e2 (.bound .ge (.period { days := 14 }))))) }
 
 --| 마약류 관리에 관한 법률 · L002025.A5_3.P1.I1 · 규범 N1 (constitutive)
 --| 목록 항목 1호 조치기준 사항 심의
@@ -2969,7 +2939,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 폐기 (사건 e 는 마약류 폐기), 양도 (x 가 y 를 양도한다)
     cond := fun w (x, e, c) => ((«폐기/2» w e c) ∨ («양도» w e c))
     --| 행위: 제13조보고사항 (사건 e 에서 x 가 사항 c 를 보고함 (보고 대상)), 폐기양도보고사항 (c 는 폐기·양도한 마약류의 품명·수량·취급연월일·구입처·일련번호·상대방 등 보고 사항), 식품의약품안전처장 (x 는 식품의약품안전처장)
-    act := fun w (x, e, c) => (∃ f : Entity, ((«제13조보고사항» w f x) ∧ («폐기양도보고사항/1» w c) ∧ (∃ auto13 : Entity, ((«식품의약품안전처장» w auto13) ∧ Sym.«상대방» w f auto13)))) }
+    act := fun w (x, e, c) => (∃ f : Entity, ((«□보고사항» (.ref "L002025.A13") w f x) ∧ («폐기양도보고사항/1» w c) ∧ (∃ auto13 : Entity, ((«식품의약품안전처장» w auto13) ∧ Sym.«상대방» w f auto13)))) }
 
 --| 마약류 관리에 관한 법률 · L002025.A7.P1 · 규범 N3 (obligation)
 --| 위임 '총리령으로 정하는 바에 따라'
@@ -2981,7 +2951,7 @@ def A7.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 폐기양도승인 (사건 e 로 허가관청이 마약류 c 의 폐기 또는 양도를 승인함)
     cond := fun w (x, e, c) => (∃ e : Entity, («폐기양도승인» w e c))
     --| 행위: 제13조보고사항 (사건 e 에서 x 가 사항 c 를 보고함 (보고 대상)), 승인사항통지 (c 는 허가관청이 승인한 폐기·양도에 관한 사항), 식품의약품안전처장 (x 는 식품의약품안전처장)
-    act := fun w (x, e, c) => (∃ f : Entity, ((«제13조보고사항» w f x) ∧ («승인사항통지» w f c) ∧ (∃ auto14 : Entity, ((«식품의약품안전처장» w auto14) ∧ Sym.«상대방» w f auto14)))) }
+    act := fun w (x, e, c) => (∃ f : Entity, ((«□보고사항» (.ref "L002025.A13") w f x) ∧ («승인사항통지» w f c) ∧ (∃ auto14 : Entity, ((«식품의약품안전처장» w auto14) ∧ Sym.«상대방» w f auto14)))) }
 
 --| 마약류 관리에 관한 법률 · L002025.A7.P2 · 규범 N4 (obligation)
 --| 조건절은 제1항 단서 신고를 받은 경우; 검토 결과 적합 시 수리 의무
@@ -3093,7 +3063,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 양수 (사건 e 에서 x 가 y 로부터 마약류 c 를 양수함)
     act := fun w (x, y, c) => («양수» w x y c)
     --| 면제: 허가관청승인 (x 가 제13조에 따라 허가관청의 승인을 받음 (사건 기준 c))
-    exempt := fun w (x, y, c) => (∃ d : Entity, ((«허가관청승인» w x d) ∧ («제13조적용» w x d))) }
+    exempt := fun w (x, y, c) => (∃ d : Entity, ((«허가관청승인» w x d) ∧ («□적용» (.ref "L002025.A13") w x d))) }
 
 --| 마약류 관리에 관한 법률 · L002025.A9.P2 · 규범 N2 (prohibition)
 --| 단서 각 호 중 식품의약품안전처장 승인 경우를 exempt 로 압축; 반품·한국희귀필수의약품센터 양도 등 세부는 원문 참조
@@ -3107,7 +3077,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 양도 (x 가 y 를 양도한다)
     act := fun w (x, y, c) => («양도/3» w x y c)
     --| 면제: 제2항단서사유 (x 가 제2항 각 호 단서 사유 c 에 해당함), 식품의약품안전처장승인 (x 가 식품의약품안전처장의 승인을 받음 (사건 c 기준))
-    exempt := fun w (x, y, c) => (∃ d : Entity, ((«제2항단서사유» w d c) ∧ («식품의약품안전처장승인» w x d))) }
+    exempt := fun w (x, y, c) => (∃ d : Entity, ((«□단서사유» (.ref "L002025.A9.P2") w d c) ∧ («식품의약품안전처장승인» w x d))) }
 
 --| 마약류 관리에 관한 법률 · L002025.A9.P3 · 규범 N3 (obligation)
 def A9.N3 : NormB (Entity × Entity × Entity) :=
@@ -3151,7 +3121,7 @@ def A11.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 마약류취급의료업자 (x 는 마약류취급의료업자), 마약류소매업자 (x 는 마약류소매업자)
     subject := fun w (x, e, c) => ((«마약류취급의료업자» w x) ∨ («마약류소매업자» w x))
     --| 조건: -
-    cond := fun w (x, e, c) => («제1항사항외» w c)
+    cond := fun w (x, e, c) => («□사항외» (.ref "L002025.A11.P1") w c)
     --| 행위: 보고 (사건 e 는 사유 보고)
     act := fun w (x, e, c) => (∃ e : Entity, («보고/3» w e x c)) }
 
@@ -3162,7 +3132,7 @@ def A11.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 마약류취급의료업자 (x 는 마약류취급의료업자), 마약류소매업자 (x 는 마약류소매업자)
     subject := fun w (x, e, c) => ((«마약류취급의료업자» w x) ∨ («마약류소매업자» w x))
     --| 조건: -
-    cond := fun w (x, e, c) => («제1항사항외» w c)
+    cond := fun w (x, e, c) => («□사항외» (.ref "L002025.A11.P1") w c)
     --| 행위: 보고 (사건 e 는 사유 보고)
     act := fun w (x, e, c) => (∃ e : Entity, («보고/3» w e x c)) }
 
@@ -3343,7 +3313,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 마약류취급자 (x 는 마약류취급자), 마약류취급승인자 (x 는 마약류취급승인자)
     subject := fun w (x, i, r) => ((«마약류취급자» w x) ∨ («마약류취급승인자» w x))
     --| 조건: 마약류 (x 는 마약·향정신성의약품 또는 대마), 소지 (x 가 마약류 i 를 소지하고 있다), 변질파손 (사유 r 는 변질·부패 또는 파손), 폐기사유 (사유 r 는 제12조제2항 각 호의 폐기 사유)
-    cond := fun w (x, i, r) => ((«마약류» w i) ∧ («소지» w x i) ∧ ((«변질파손» w r) ∨ («폐기사유» w r)) ∧ («폐기사유» w r) ∧ (∃ auto17 : Entity, ((«변질파손» w auto17) ∧ («참조_제1항제3호» w r auto17))))
+    cond := fun w (x, i, r) => ((«마약류» w i) ∧ («소지» w x i) ∧ ((«변질파손» w r) ∨ («폐기사유» w r)) ∧ («폐기사유» w r) ∧ (∃ auto17 : Entity, ((«변질파손» w auto17) ∧ («참조_□» (.ref "L002025.A12.P1.I3") w r auto17))))
     --| 행위: 폐기 (사건 e 는 마약류 폐기), 총리령정함
     act := fun w (x, i, r) => (∃ e : Entity, ((«폐기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («총리령정함» w e x))) }
 
@@ -3981,7 +3951,7 @@ def A40_3.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, i, y, k) => («법원» w x)
     --| 조건: 위반제3조제4조제5조 (피고인 x 가 제3조·제4조·제5조를 위반함 (y: 행위)), 투약흡연섭취 (피고인 x 가 마약류 y 를 투약·흡연·섭취함), 필요인정 (행위자 x 가 사건 e 의 필요를 인정함), 보호관찰명령 (x 에 대해 보호관찰·사회봉사·수강명령·이수명령 부과 (y: 명령 종류))
-    cond := fun w (x, i, y, k) => ((«위반제3조제4조제5조» w i x) ∧ («투약흡연섭취» w i k) ∧ (∃ auto21 : Entity, ((«보호관찰명령/1» w auto21) ∧ (Sym.evaluative2 "필요하다고 인정하는 경우" "L002025.A11_5.I4" w x auto21))))
+    cond := fun w (x, i, y, k) => ((«위반□□□» (.ref "L002025.A3") (.ref "L002025.A4") (.ref "L002025.A5") w i x) ∧ («투약흡연섭취» w i k) ∧ (∃ auto21 : Entity, ((«보호관찰명령/1» w auto21) ∧ (Sym.evaluative2 "필요하다고 인정하는 경우" "L002025.A11_5.I4" w x auto21))))
     --| 행위: 사항조사요구 (법원 x 가 보호관찰소장 y 에게 피고인 z 의 사항 조사를 요구함 (사건 e 의 행위로 본다)), 관할보호관찰소 (보호관찰소 x 는 법원 y 의 소재지 또는 피고인 주거지를 관할함)
     act := fun w (x, i, y, k) => (∃ e : Entity, ((«사항조사요구» w e x y) ∧ («관할보호관찰소» w y x))) }
 
@@ -4153,7 +4123,7 @@ def A44_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 수사기관장 (x 는 수사기관의 장)
     subject := fun w (x, i, k, a) => («수사기관장» w x)
     --| 조건: 영업소운영자 (x 는 영업소 y 를 운영하는 자(실질적 운영자 포함)), 주류관련영업소 (x 는 제44조의2 제1항 각 호의 영업소 중 하나), 제3조제11호위반 (x 가 행위 y 로 제3조제11호를 위반(교사·방조 포함)했다), 허가신고등록관할 (x 는 영업 y 의 허가·신고·등록을 관할하는 특별자치시장·시장·군수·구청장)
-    cond := fun w (x, i, k, a) => (∃ z : Entity, ((«영업소운영자» w i k) ∧ («주류관련영업소» w k) ∧ («제3조제11호위반» w i a) ∧ («허가신고등록관할» w z k)))
+    cond := fun w (x, i, k, a) => (∃ z : Entity, ((«영업소운영자» w i k) ∧ («주류관련영업소» w k) ∧ («□위반» (.ref "L002025.A3.I11") w i a) ∧ («허가신고등록관할» w z k)))
     --| 행위: 통보 (사건 e 에서 주체가 요청인에게 확인 결과를 통보한다)
     act := fun w (x, i, k, a) => (∃ z : Entity, (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e k))) }
 
@@ -4444,7 +4414,7 @@ def A51.N3 : NormB (Entity × Entity) :=
     --| 조건: 기록 (x 는 제조·거래에 대한 기록), 기록작성 (x 가 기록 r 을 작성하는 행위)
     cond := fun w (x, r) => ((«기록» w r) ∧ («기록작성» w x r))
     --| 행위: 기록보존 (x 가 기록 r 을 보존하는 행위), 보존기간2년 (r 을 2년간 보존 (기간 요건))
-    act := fun w (x, r) => ((«기록보존» w x r) ∧ («보존기간2년» w r))
+    act := fun w (x, r) => ((«기록보존» w x r) ∧ («보존기간□» (.period { years := 2 }) w r))
     --| 면제: 약사법기록 (x 가 약사법에 따라 제조·거래 기록을 작성·보존하고 있음), 화학물질관리법기록 (x 가 화학물질관리법에 따라 제조·거래 기록을 작성·보존하고 있음), 원료물질 (x 는 마약·향정신성의약품 제조에 쓰이는 대통령령 지정 물질), 복합제농도이하, 통상적거래, 소량거래
     exempt := fun w (x, r) => ((«약사법기록» w x r) ∨ («화학물질관리법기록» w x r) ∨ (∃ m : Entity, ((«원료물질» w m) ∧ («복합제농도이하» w m r))) ∨ («통상적거래» w r) ∨ («소량거래» w r)) }
 
@@ -4962,7 +4932,7 @@ def A57_2.N1 : NormB (Entity) :=
     --| 조건: 자가치료출입국승인 (x 는 자가치료 목적 마약류 휴대 출입국 승인을 받은 자이다), 희귀필수센터수입마약류취급승인 (x 는 한국희귀ㆍ필수의약품센터 경유 수입 마약류 취급 승인을 받은 자이다)
     cond := fun w x => ((«자가치료출입국승인» w x) ∨ («희귀필수센터수입마약류취급승인» w x))
     --| 행위: 제11조적용 (x 에 제11조가 적용됨), 제15조적용 (x 에 제15조가 적용됨), 제44조적용 (x 에 제44조가 적용됨)
-    act := fun w x => (¬ (∃ auto30 : Entity, ((«제11조» w auto30) ∧ («제11조적용» w x auto30))) ∧ ¬ (∃ auto31 : Entity, ((«제15조» w auto31) ∧ («제15조적용» w x auto31))) ∧ ¬ (∃ auto32 : Entity, ((«제44조» w auto32) ∧ («제44조적용» w x auto32)))) }
+    act := fun w x => (¬ (∃ auto30 : Entity, ((Quantity.denotes w auto30 (.ref "L002025.A11")) ∧ («□적용» (.ref "L002025.A11") w x auto30))) ∧ ¬ (∃ auto31 : Entity, ((Quantity.denotes w auto31 (.ref "L002025.A15")) ∧ («□적용» (.ref "L002025.A15") w x auto31))) ∧ ¬ (∃ auto32 : Entity, ((Quantity.denotes w auto32 (.ref "L002025.A44")) ∧ («□적용» (.ref "L002025.A44") w x auto32)))) }
 
 --| 마약류 관리에 관한 법률 · L002025.A66.P1 · 규범 N1 (permission)
 --| 수범자 법원은 암묵 결속; 원문은 '죄에 대하여'만 씀
@@ -5024,7 +4994,8 @@ def A58_2.P1 : SanctionB :=
     --| 부과 요건: 미성년자 (x 는 미성년자), 대마수수제공 (행위 e 는 주체 x 가 객체 i(대마)를 상대 y 에게 수수·제공하는 행위), 미성년자흡연섭취강요 (x 가 y(미성년자)에게 i(대마 또는 대마초 종자 껍질)를 흡연 또는 섭취하게 한 사실)
     trigger := fun w x => (∃ i y : Entity, ((«미성년자» w y) ∧ ((«대마수수제공» w x i y) ∨ («미성년자흡연섭취강요» w x i y))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 2 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A58_2.P2 · 형벌 (필수, 법원)
 def A58_2.P2 : SanctionB :=
@@ -5034,7 +5005,8 @@ def A58_2.P2 : SanctionB :=
     --| 부과 요건: 상습 (x 가 상습적으로 범행을 반복함), 제1항죄 (x 가 제58조의2 제1항의 죄를 범한 것)
     trigger := fun w x => ((«상습» w x) ∧ («제1항죄» w x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A58_2.P3 · 형벌 (필수, 법원)
 def A58_2.P3 : SanctionB :=
@@ -5042,7 +5014,7 @@ def A58_2.P3 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 미수 (x 의 범죄가 미수에 그친 것), 제1항죄 (x 가 제58조의2 제1항의 죄를 범한 것)
-    trigger := fun w x => ((«미수» w x) ∧ ((«제1항죄» w x) ∨ («제2항죄» w x)))
+    trigger := fun w x => ((«미수» w x) ∧ ((«제1항죄» w x) ∨ («□죄» (.ref "L002025.A58_2.P2") w x)))
     capOk := fun w x m => True
     violates := [] }
 
@@ -5050,7 +5022,7 @@ def A58_2.P3 : SanctionB :=
 def A62.P1 : SanctionB :=
   { src := "L002025", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 허가증타인양도 (x 가 허가증 또는 지정서를 타인에게 빌려주거나 양도한 행위 i), 마약취급위반 (x 가 제9조제2항·제3항, 제18조제2항제2호, 제20조, 제22조제1항, 제26조제1항을 위반하여 마약을 취급한 행위 i), 위반상대방취급 (x 가 제9조제2항·제20조·제22조제1항·제26조제1항 위반행위의 상대방이 되어 마약을 취급한 행위 i), 통합정보목적외이용 (x 가 마약류 통합정보의 개인정보를 업무상 목적 외로 이용하거나 제3자에게 제공했다(제11조의6제1호 위반)), 제51조의2위반정보 (x 가 제51조의2제5항제2호를 위반하여 개인정보를 제외한 정보 i 를 업무상 목적 외로 이용하거나 제3자에게 제공한 행위), 금지행위정보알림 (x 가 제3조제12호를 위반하여 금지행위에 관한 정보 i 를 타인에게 알리거나 제시한 행위)
-    subject := fun w x => (∃ i : Entity, ((«허가증타인양도» w x i) ∨ («마약취급위반» w x i) ∨ («위반상대방취급» w x i) ∨ («통합정보목적외이용/2» w x i) ∨ («제51조의2위반정보» w x i) ∨ («금지행위정보알림» w x i)))
+    subject := fun w x => (∃ i : Entity, ((«허가증타인양도» w x i) ∨ («마약취급위반» w x i) ∨ («위반상대방취급» w x i) ∨ («통합정보목적외이용/2» w x i) ∨ («□위반정보» (.ref "L002025.A51_2") w x i) ∨ («금지행위정보알림» w x i)))
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => (True → m ≤ 30000000)
@@ -5060,9 +5032,9 @@ def A62.P1 : SanctionB :=
 def A63.P1 : SanctionB :=
   { src := "L002025.A63", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: -
-    subject := fun w x => (∃ b : Entity, («위반제51조제1항부터제4항까지» w x))
+    subject := fun w x => (∃ b : Entity, («위반□부터□까지» (.ref "L002025.A51.P1") (.ref "L002025.A51.P4") w x))
     --| 부과 요건: 위반제8조제1항 (x 가 제8조제1항을 위반하여 y 를 타인에게 빌려주거나 양도함)
-    trigger := fun w x => (∃ i : Entity, ((«위반제51조제1항부터제4항까지» w x) ∨ («위반제8조제1항» w x i)))
+    trigger := fun w x => (∃ i : Entity, ((«위반□부터□까지» (.ref "L002025.A51.P1") (.ref "L002025.A51.P4") w x) ∨ («위반□» (.ref "L002025.A8.P1") w x i)))
     capOk := fun w x m => True
     violates := [] }
 
@@ -5074,7 +5046,8 @@ def A64.I1 : SanctionB :=
     --| 부과 요건: 신고거짓 (x 는 제8조제2항·제4항에 따른 신고를 거짓으로 한 자)
     trigger := fun w x => («신고거짓» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I2 · 형벌 (필수, 법원)
 def A64.I2 : SanctionB :=
@@ -5084,7 +5057,8 @@ def A64.I2 : SanctionB :=
     --| 부과 요건: 보고거짓 (x 는 제11조에 따른 보고를 하지 않거나 거짓으로 하여 향정신성의약품을 취급한 자)
     trigger := fun w x => («보고거짓» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I3 · 형벌 (필수, 법원)
 def A64.I3 : SanctionB :=
@@ -5094,7 +5068,8 @@ def A64.I3 : SanctionB :=
     --| 부과 요건: 기재거짓 (x 는 제12조제1항 또는 제17조에 따른 기재를 하지 않거나 거짓으로 하여 향정신성의약품을 취급한 자)
     trigger := fun w x => («기재거짓» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I3_2 · 형벌 (필수, 법원)
 def A64.I3_2 : SanctionB :=
@@ -5102,9 +5077,10 @@ def A64.I3_2 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제13조보고불이행 (x 는 제13조제2항에 따른 보고를 하지 아니한 자)
-    trigger := fun w x => («제13조보고불이행» w x)
+    trigger := fun w x => («□보고불이행» (.ref "L002025.A13") w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I4 · 형벌 (필수, 법원)
 def A64.I4 : SanctionB :=
@@ -5114,7 +5090,8 @@ def A64.I4 : SanctionB :=
     --| 부과 요건: 명령위반 (x 는 제36조 또는 제43조에 따른 명령을 위반하거나 보고·신고를 하지 아니하거나 거짓으로 하여 대마를 취급한 자)
     trigger := fun w x => («명령위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I5 · 형벌 (필수, 법원)
 def A64.I5 : SanctionB :=
@@ -5124,7 +5101,8 @@ def A64.I5 : SanctionB :=
     --| 부과 요건: 향정폐기위반 (x 는 제12조제2항을 위반하여 향정신성의약품을 폐기한 자)
     trigger := fun w x => («향정폐기위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I6 · 형벌 (필수, 법원)
 def A64.I6 : SanctionB :=
@@ -5134,7 +5112,8 @@ def A64.I6 : SanctionB :=
     --| 부과 요건: 대마폐기위반 (x 는 제12조제2항을 위반하여 대마를 폐기한 자)
     trigger := fun w x => («대마폐기위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I7 · 형벌 (필수, 법원)
 def A64.I7 : SanctionB :=
@@ -5144,7 +5123,8 @@ def A64.I7 : SanctionB :=
     --| 부과 요건: 대마취급위반 (x 는 제13조제1항을 위반하여 대마를 취급한 자)
     trigger := fun w x => («대마취급위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I8 · 형벌 (필수, 법원)
 def A64.I8 : SanctionB :=
@@ -5154,7 +5134,8 @@ def A64.I8 : SanctionB :=
     --| 부과 요건: 향정취급위반 (x 는 제13조제1항·제16조·제26조제2항·제32조제1항·제2항·제33조제2항·제34조를 위반하여 향정신성의약품을 취급한 자)
     trigger := fun w x => («향정취급위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I9 · 형벌 (필수, 법원)
 def A64.I9 : SanctionB :=
@@ -5164,7 +5145,8 @@ def A64.I9 : SanctionB :=
     --| 부과 요건: 향정인계위반 (x 는 제13조제1항·제33조제2항을 위반하여 마약류취급자에게 향정신성의약품을 양도·인계하지 아니한 자)
     trigger := fun w x => («향정인계위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I10 · 형벌 (필수, 법원)
 def A64.I10 : SanctionB :=
@@ -5172,9 +5154,10 @@ def A64.I10 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제14조위반 (x 는 제14조를 위반한 자)
-    trigger := fun w x => («제14조위반» w x)
+    trigger := fun w x => («□위반/1.1» (.ref "L002025.A14") w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I11 · 형벌 (필수, 법원)
 def A64.I11 : SanctionB :=
@@ -5184,7 +5167,8 @@ def A64.I11 : SanctionB :=
     --| 부과 요건: 마약류저장위반 (x 는 제15조를 위반하여 향정신성의약품 외 마약류를 저장한 자)
     trigger := fun w x => («마약류저장위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I12 · 형벌 (필수, 법원)
 def A64.I12 : SanctionB :=
@@ -5194,7 +5178,8 @@ def A64.I12 : SanctionB :=
     --| 부과 요건: 위반행위상대방취급 (x 는 제26조제2항 위반행위의 상대방이 되어 향정신성의약품을 취급한 자)
     trigger := fun w x => («위반행위상대방취급» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I12_2 · 형벌 (필수, 법원)
 def A64.I12_2 : SanctionB :=
@@ -5204,7 +5189,8 @@ def A64.I12_2 : SanctionB :=
     --| 부과 요건: 처방전거짓기재 (x 는 제32조제2항 처방전에 거짓으로 기재하여 향정신성의약품을 취급한 자)
     trigger := fun w x => («처방전거짓기재» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I13 · 형벌 (필수, 법원)
 def A64.I13 : SanctionB :=
@@ -5214,7 +5200,8 @@ def A64.I13 : SanctionB :=
     --| 부과 요건: 장부위반 (x 는 제35조제2항·제3항을 위반하여 장부를 작성하지 않거나 거짓으로 작성·보고한 자)
     trigger := fun w x => («장부위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I14 · 형벌 (필수, 법원)
 def A64.I14 : SanctionB :=
@@ -5224,7 +5211,8 @@ def A64.I14 : SanctionB :=
     --| 부과 요건: 대마폐기불이행 (x 는 제36조제2항 또는 제42조제2항을 위반하여 대마를 폐기하지 않거나 처분을 거부·방해·기피한 자)
     trigger := fun w x => («대마폐기불이행» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I15 · 형벌 (필수, 법원)
 def A64.I15 : SanctionB :=
@@ -5234,7 +5222,8 @@ def A64.I15 : SanctionB :=
     --| 부과 요건: 마약류판매사용위반 (x 는 제38조제2항을 위반하여 마약류를 판매하거나 사용한 자)
     trigger := fun w x => («마약류판매사용위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I16 · 형벌 (필수, 법원)
 def A64.I16 : SanctionB :=
@@ -5244,7 +5233,8 @@ def A64.I16 : SanctionB :=
     --| 부과 요건: 정당한이유없는명령위반 (x 는 정당한 이유 없이 제41조제1항·제42조·제43조·제47조에 따른 명령을 위반하거나 거짓 보고하거나 검사·수거·압류·처분을 거부·방해·기피한 자)
     trigger := fun w x => («정당한이유없는명령위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I17 · 형벌 (필수, 법원)
 def A64.I17 : SanctionB :=
@@ -5254,7 +5244,8 @@ def A64.I17 : SanctionB :=
     --| 부과 요건: 대마출입검사거부 (x 는 대마 취급자로서 정당한 이유 없이 제41조제1항에 따른 출입·검사·수거를 거부·방해·기피한 자)
     trigger := fun w x => («대마출입검사거부» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I17_2 · 형벌 (필수, 법원)
 def A64.I17_2 : SanctionB :=
@@ -5264,7 +5255,8 @@ def A64.I17_2 : SanctionB :=
     --| 부과 요건: 마약류검사불응 (x 는 정당한 이유 없이 제41조의2에 따른 마약류검사에 따르지 아니한 자)
     trigger := fun w x => («마약류검사불응» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I18 · 형벌 (필수, 법원)
 def A64.I18 : SanctionB :=
@@ -5274,7 +5266,8 @@ def A64.I18 : SanctionB :=
     --| 부과 요건: 업무정지중향정취급 (x 는 제44조에 따른 업무정지기간에 그 업무를 하여 향정신성의약품을 취급한 자)
     trigger := fun w x => («업무정지중향정취급» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I19 · 형벌 (필수, 법원)
 def A64.I19 : SanctionB :=
@@ -5284,7 +5277,8 @@ def A64.I19 : SanctionB :=
     --| 부과 요건: 업무정지중대마취급 (x 는 제44조에 따른 업무정지기간에 그 업무를 하여 대마를 취급한 자)
     trigger := fun w x => («업무정지중대마취급» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A64.I20 · 형벌 (필수, 법원)
 def A64.I20 : SanctionB :=
@@ -5292,9 +5286,10 @@ def A64.I20 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제51조보고거짓 (x 는 제51조제7항에 따른 보고를 거짓으로 한 자)
-    trigger := fun w x => («제51조보고거짓» w x)
+    trigger := fun w x => («□보고거짓» (.ref "L002025.A51") w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마약류 관리에 관한 법률 · L002025.A67 · 과징금 (필수, 법원)
 def A67.«추징» : SanctionB :=

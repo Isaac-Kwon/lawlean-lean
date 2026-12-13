@@ -1,0 +1,381 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "ceilings_no_rule_amount": 1,
+  "kept_kind": 1,
+  "typed": 15,
+  "typed_age": 2,
+  "typed_denotes": 1,
+  "typed_generic": 12
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A57",
+   "model_won": [
+    0
+   ],
+   "rule_won": [],
+   "src": "L000815.A57",
+   "status": "no_rule_amount"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A61.P1",
+   "model_won": [
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L000815.A61.P1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 3000000
+      }
+     }
+    ]
+   ],
+   "id": "A61.P2",
+   "model_won": [
+    3000000
+   ],
+   "rule_won": [
+    3000000
+   ],
+   "src": "L000815.A61.P2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "19세미만",
+   "owner": "def:청소년",
+   "src": "L000815.A2.I1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 19
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "16세미만",
+   "owner": "def:16세미만청소년",
+   "src": "L000815.A24.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 16
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "16세미만청소년",
+   "owner": "A24.N1",
+   "src": "L000815.A24.P1",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "16세미만청소년회원가입자",
+   "owner": "A25.N1",
+   "src": "L000815.A25.P1.I1",
+   "status": "typed",
+   "stem": "□청소년회원가입자",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 16
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "16세미만청소년회원가입자",
+   "owner": "A25.N2",
+   "src": "L000815.A25.P1.I3",
+   "status": "typed",
+   "stem": "□청소년회원가입자",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 16
+     }
+    }
+   ]
+  },
+  {
+   "arity": 3,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제30조행위",
+   "owner": "A32.N1",
+   "src": "L000815.A32.P1",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000815.A30"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "검사기간1개월이내",
+   "owner": "A34_2.N5",
+   "src": "L000815.A34_2.P2",
+   "status": "typed",
+   "stem": "검사기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "치료재활기간6개월이내",
+   "owner": "A34_2.N7",
+   "src": "L000815.A34_2.P3",
+   "status": "typed",
+   "stem": "치료재활기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "3개월범위연장",
+   "owner": "A34_2.N7",
+   "src": "L000815.A34_2.P3",
+   "status": "typed",
+   "stem": "□범위연장",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재직5년이상",
+   "owner": "A37.N3",
+   "src": "L000815.A37.P2",
+   "status": "typed",
+   "stem": "재직□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "청소년업무10년이상",
+   "owner": "A37.N3",
+   "src": "L000815.A37.P2",
+   "status": "typed",
+   "stem": "청소년업무□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A39.N1",
+   "src": "L000815.A39.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제44조처분",
+   "owner": "A46.N1",
+   "src": "L000815.A46",
+   "status": "typed",
+   "stem": "□처분",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000815.A44"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제45조처분",
+   "owner": "A46.N1",
+   "src": "L000815.A46",
+   "status": "typed",
+   "stem": "□처분",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000815.A45"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5천만원이하벌금",
+   "owner": "A62.N1",
+   "src": "L000815.A62",
+   "status": "typed",
+   "stem": "□벌금",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 50000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제59조죄범함",
+   "owner": "A63.N1",
+   "src": "L000815.A63",
+   "status": "typed",
+   "stem": "□죄범함",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000815.A59"
+    }
+   ]
+  }
+ ]
+}

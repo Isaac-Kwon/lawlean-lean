@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011329
 open Lawlean Lawlean.Sym
 
-opaque «50년» : World → Entity → Prop
-opaque «50년이내» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «거점지구소재» : World → Entity → Prop
@@ -78,7 +76,6 @@ opaque «재적이사» : World → Entity → Prop
 opaque «재정경제부장관및국유재산관리청또는지방자치단체장» : World → Entity → Prop
 opaque «적용대상» : World → Entity → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
-opaque «제2항지정조건» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «조성/1» : World → Entity → Prop
 opaque «조치/1» : World → Entity → Prop
@@ -106,6 +103,13 @@ opaque «협력기반» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의회설치/1» : World → Entity → Prop
 opaque «형법» : World → Entity → Prop
+
+opaque «□개발구역해당» : Quantity.Value → World → Entity → Prop
+opaque «□년계획» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□지정조건» : Quantity.Value → World → Entity → Prop
+opaque «□허용» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -451,8 +455,6 @@ opaque «총괄업무» : World → Entity → Entity → Prop
 
 opaque «임면» : World → Entity → Entity → Prop
 
-opaque «임기5년» : World → Entity → Prop
-
 opaque «연임가능» : World → Entity → Prop
 
 opaque «해임건의» : World → Entity → Prop
@@ -484,8 +486,6 @@ opaque «중복회피» : World → Entity → Entity → Prop
 opaque «과학자문위원회» : World → Entity → Prop
 
 opaque «과학자문위원회두다» : World → Entity → Entity → Prop
-
-opaque «5개년계획» : World → Entity → Prop
 
 opaque «보고» : World → Entity → Entity → Prop
 
@@ -773,10 +773,6 @@ opaque «근무» : World → Entity → Entity → Prop
 
 opaque «소재» : World → Entity → Entity → Prop
 
-opaque «출입국관리법제8조적용» : World → Entity → Prop
-
-opaque «출입국관리법제10조적용» : World → Entity → Prop
-
 opaque «법무부장관» : World → Entity → Prop
 
 opaque «문서» : World → Entity → Prop
@@ -802,8 +798,6 @@ opaque «외국방송재송신» : World → Entity → Entity → Prop
 opaque «재송신채널수구성» : World → Entity → Entity → Prop
 def «재송신채널수구성».delegated : Delegated Unit :=
   { src := "L011329", instrument := "대통령령", what := "외국방송을 재송신하는 채널의 수와 범위" }
-
-opaque «방송법제78조의2제7항허용» : World → Entity → Prop
 
 opaque «사업주체건설» : World → Entity → Entity → Prop
 
@@ -858,8 +852,6 @@ opaque «자본금» : World → Entity → Entity → Prop
 opaque «외국의료기관개설허가» : World → Entity → Entity → Prop
 
 opaque «외국의료기관종류» : World → Entity → Entity → Prop
-
-opaque «외국인투자비율100분의50이상» : World → Entity → Prop
 
 opaque «자본금요건» : World → Entity → Entity → Prop
 def «자본금요건».delegated : Delegated Unit :=
@@ -1616,7 +1608,7 @@ def A12.N2 : NormB (Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, i) => («국토교통부장관» w x)
     --| 조건: 거점지구 (거점지구 (제10조에 따라 지정ㆍ고시된 지역)), 제1항개발구역해당 (제1항에 따른 개발구역에 해당)
-    cond := fun w (x, i) => ((«거점지구» w i) ∧ ¬ (OT.evaluative "제1항에 따른 개발구역에 해당" "L011329.A12.P2" w i))
+    cond := fun w (x, i) => ((«거점지구» w i) ∧ ¬ («□개발구역해당» (.ref "L011329.A12.P1") w i))
     --| 행위: 지정 (x 가 y 를 국가산업단지로 지정한다), 국가산업단지 (x 는 산업입지 및 개발에 관한 법률에 따른 국가산업단지이다)
     act := fun w (x, i) => (∃ e : Entity, ((«지정» w e i) ∧ Sym.«행위자» w e x ∧ («국가산업단지» w i)))
     --| 대체 이행: 개발 (x 가 거점지구 y 를 개발한다)
@@ -1630,7 +1622,7 @@ def A12.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, i, s) => («국토교통부장관» w x)
     --| 조건: 지정 (x 가 y 를 국가산업단지로 지정한다), 거점지구 (거점지구 (제10조에 따라 지정ㆍ고시된 지역))
-    cond := fun w (x, i, s) => (∃ e : Entity, ((«지정» w e i) ∧ Sym.«행위자» w e x ∧ («거점지구» w i) ∧ («제2항지정조건» w e)))
+    cond := fun w (x, i, s) => (∃ e : Entity, ((«지정» w e i) ∧ Sym.«행위자» w e x ∧ («거점지구» w i) ∧ («□지정조건» (.ref "L011329.A12.P2") w e)))
     --| 행위: 지정 (x 가 y 를 국가산업단지로 지정한다), 국가산업단지 (x 는 산업입지 및 개발에 관한 법률에 따른 국가산업단지이다), 산업단지기준충족 (x 는 산업입지 및 개발에 관한 법률 제8조의2에 따른 기준을 충족한다)
     act := fun w (x, i, s) => (∃ e2 : Entity, ((«지정» w e2 i) ∧ Sym.«행위자» w e2 x ∧ («국가산업단지» w i) ∧ ¬ («산업단지기준충족» w s)))
     --| 면제: -
@@ -1990,7 +1982,7 @@ def A18.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기5년 (x 원장의 임기는 5년이다), 연임가능 (x 원장은 연임할 수 있다)
-    act := fun w x => ((«임기5년» w x) ∧ («연임가능» w x)) }
+    act := fun w x => ((«임기□» (.period { years := 5 }) w x) ∧ («연임가능» w x)) }
 
 --| 국제과학비즈니스벨트 조성 및 지원에 관한 특별법 · L011329.A18.P4 · 규범 N6 (permission)
 def A18.N6 : NormB (Entity × Entity) :=
@@ -2104,7 +2096,7 @@ def A21.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 수립 (e 는 계획 p 를 수립하는 사건), 5개년계획 (x 는 원장이 수립하는 5개년 계획), 보고 (e 는 원장이 과학기술정보통신부장관에게 계획을 보고하는 사건), 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
-    act := fun w (x, e) => (∃ y : Entity, (∃ e b : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («5개년계획» w b) ∧ (∃ f : Entity, ((«보고/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («과학기술정보통신부장관» w y)))))) }
+    act := fun w (x, e) => (∃ y : Entity, (∃ e b : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («□년계획» (.count 5 "개") w b) ∧ (∃ f : Entity, ((«보고/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («과학기술정보통신부장관» w y)))))) }
 
 --| 국제과학비즈니스벨트 조성 및 지원에 관한 특별법 · L011329.A21.P1 · 규범 N2 (declaration)
 --| 변경 경우에도 제1항 의무가 같다는 준용 선언
@@ -2114,7 +2106,7 @@ def A21.N2 : NormB (Entity × Entity) :=
     --| 주체: 원장 (x 는 연구원의 원장)
     subject := fun w (x, e) => («원장» w x)
     --| 조건: 변경 (e 는 계획 p 를 변경하는 사건), 5개년계획 (x 는 원장이 수립하는 5개년 계획)
-    cond := fun w (x, e) => (∃ b : Entity, ((«변경/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («5개년계획» w b)))
+    cond := fun w (x, e) => (∃ b : Entity, ((«변경/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («□년계획» (.count 5 "개") w b)))
     --| 행위: -
     act := fun w (x, e) => True }
 
@@ -2126,7 +2118,7 @@ def A21.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, e, b) => («국가» w x)
     --| 조건: 확정 (x 는 제1항에 따라 확정된 5개년계획), 5개년계획 (x 는 원장이 수립하는 5개년 계획)
-    cond := fun w (x, e, b) => ((«확정» w b) ∧ («5개년계획» w b))
+    cond := fun w (x, e, b) => ((«확정» w b) ∧ («□년계획» (.count 5 "개") w b))
     --| 행위: 예산지원 (e 는 국가가 확정된 5개년계획 시행에 필요한 예산을 안정적으로 지원하는 사건), 시행필요 (x 는 5개년계획 시행에 필요한 예산), 안정적 (안정적으로)
     act := fun w (x, e, b) => (∃ e c : Entity, ((«예산지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («시행필요» w c) ∧ (OT.evaluative "안정적으로" "L011329.A21.P2" w e))) }
 
@@ -2317,7 +2309,7 @@ def A31.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 국유재산 (x 는 국유재산)
     cond := fun w (x, i, e) => ((«국유재산» w i) ∧ («사용수익» w e i))
     --| 행위: 사용기간 (사건 e 의 기간이 50년 이내로 정해짐)
-    act := fun w (x, i, e) => (∃ auto12 : Entity, ((«50년이내» w auto12) ∧ («사용기간» w e auto12))) }
+    act := fun w (x, i, e) => (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.bound .le (.period { years := 50 }))) ∧ («사용기간» w e auto12))) }
 
 --| 국제과학비즈니스벨트 조성 및 지원에 관한 특별법 · L011329.A31.P2 · 규범 N3 (permission)
 def A31.N3 : NormB (Entity × Entity × Entity) :=
@@ -2339,7 +2331,7 @@ def A31.N4 : NormB (Entity × Entity) :=
     --| 조건: 갱신 (사건 e 가 기간 갱신)
     cond := fun w (f, e) => («갱신» w f e)
     --| 행위: -
-    act := fun w (f, e) => ¬ (∃ auto13 : Entity, ((«50년» w auto13) ∧ («기간초과» w f auto13))) }
+    act := fun w (f, e) => ¬ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { years := 50 })) ∧ («기간초과» w f auto13))) }
 
 --| 국제과학비즈니스벨트 조성 및 지원에 관한 특별법 · L011329.A31.P3 · 규범 N5 (permission)
 --| 「국유재산법」 제18조제1항·「공유재산 및 물품 관리법」 제13조 불구하고
@@ -2590,7 +2582,7 @@ def A36.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법무부장관 (법무부장관)
     subject := fun w (x, c, e, y) => («법무부장관» w x)
     --| 조건: 출입국관리법제8조적용 (사증발급에 관하여 출입국관리법 제8조가 적용되는 경우), 출입국관리법제10조적용 (체류자격에 관하여 출입국관리법 제10조가 적용되는 경우), 거점지구근무외국인 (거점지구의 연구기관·대학·기업 등에 근무하는 외국인), 협의 (사건 e 에서 협의 대상 x 가 협의됨), 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
-    cond := fun w (x, c, e, y) => ((«출입국관리법제8조적용» w x) ∧ («출입국관리법제10조적용» w x) ∧ («거점지구근무외국인» w y) ∧ (∃ e : Entity, ((«협의/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«과학기술정보통신부장관» w auto14) ∧ Sym.«상대방» w e auto14)))))
+    cond := fun w (x, c, e, y) => ((«□적용» (.ref "L001707.A8") w x) ∧ («□적용» (.ref "L001707.A10") w x) ∧ («거점지구근무외국인» w y) ∧ (∃ e : Entity, ((«협의/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«과학기술정보통신부장관» w auto14) ∧ Sym.«상대방» w e auto14)))))
     --| 행위: 사증발급절차 (x 는 거점지구 근무 외국인에 대한 사증 발급의 절차), 체류기간상한 (c 는 체류자격 x 에 대해 1회 부여할 수 있는 체류기간의 상한)
     act := fun w (x, c, e, y) => ((«사증발급절차» w y) ∨ (∃ c : Entity, («체류기간상한» w c y))) }
 
@@ -2614,7 +2606,7 @@ def A38.N1 : NormB (Entity × Entity) :=
     --| 주체: 종합유선방송사업자 (방송구역을 가지는 종합유선방송사업자), 거점지구 (거점지구 (제10조에 따라 지정ㆍ고시된 지역))
     subject := fun w (x, g) => ((«종합유선방송사업자» w x) ∧ («거점지구» w g) ∧ («방송구역» w g x))
     --| 조건: 방송법제78조의2제7항허용 (방송법 제78조의2제7항에 따른 재송신 허용 범위 (그 규정에 의해 제한되는 행위))
-    cond := fun w (x, g) => (¬ («방송법제78조의2제7항허용» w x) ∨ True)
+    cond := fun w (x, g) => (¬ («□허용» (.ref "L000794.A78_2.P7") w x) ∨ True)
     --| 행위: 재송신채널수구성 (대통령령으로 정하는 범위의 재송신 채널 수)
     act := fun w (x, g) => (∃ k : Entity, («재송신채널수구성» w k x))
     --| 면제: -
@@ -2982,7 +2974,8 @@ def A52.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A38.N1 w (x, y)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 20000000)))] }
 
 --| 국제과학비즈니스벨트 조성 및 지원에 관한 특별법 · L011329 · 간주 «공무원»
 def A25 : Deeming :=

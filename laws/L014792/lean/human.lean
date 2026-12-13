@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014792
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «공동연구실증지원» : World → Entity → Prop
 opaque «공표/1» : World → Entity → Prop
 opaque «교육훈련대책/1» : World → Entity → Prop
@@ -905,7 +904,7 @@ def A13.N4 : NormB (Entity × Entity) :=
     --| 조건: 지정 (e 는 정부가 개체 y 를 양성기관으로 지정하는 사건)
     cond := fun w (y, c) => (∃ e : Entity, («지정» w e y))
     --| 행위: 유효기간 (c 는 신고의 유효기간 3년이 적용되는 신고), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (y, c) => ((«유효기간» w c y) ∧ (∃ auto9 : Entity, ((«3년» w auto9) ∧ («기간/2» w c auto9)))) }
+    act := fun w (y, c) => ((«유효기간» w c y) ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 3 })) ∧ («기간/2» w c auto9)))) }
 
 --| 푸드테크산업 육성에 관한 법률 · L014792.A13.P4 · 규범 N5 (obligation)
 --| 유효기간만료 전 재지정 신청 의무; 주체는 전담기관으로 해석
@@ -1061,7 +1060,8 @@ def A20.P1.I1 : SanctionB :=
     --| 부과 요건: 신고거짓 (x 가 거짓이나 부정한 방법으로 신고 또는 변경신고 c 를 함)
     trigger := fun w x => (∀ x c : Entity, ((«신고거짓» w x c) → True))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 푸드테크산업 육성에 관한 법률 · L014792.A20.P1.I2 · 과태료 (필수, 농림축산식품부장관)
 def A20.P1.I2 : SanctionB :=
@@ -1071,7 +1071,8 @@ def A20.P1.I2 : SanctionB :=
     --| 부과 요건: 변경신고미이행 (x 가 제7조제2항에 따른 변경신고 c 를 하지 아니함)
     trigger := fun w x => (∀ x c : Entity, ((«변경신고미이행» w x c) → True))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 푸드테크산업 육성에 관한 법률 · L014792.A20.P1.I3 · 과태료 (필수, 농림축산식품부장관)
 def A20.P1.I3 : SanctionB :=
@@ -1081,7 +1082,8 @@ def A20.P1.I3 : SanctionB :=
     --| 부과 요건: 보고자료거부 (x 가 제17조제1항 보고ㆍ자료제출을 거부하거나 거짓으로 함)
     trigger := fun w x => (∀ x c : Entity, ((«보고자료거부/2» w x c) → True))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 푸드테크산업 육성에 관한 법률 · L014792.A20.P1.I4 · 과태료 (필수, 농림축산식품부장관)
 def A20.P1.I4 : SanctionB :=
@@ -1091,7 +1093,8 @@ def A20.P1.I4 : SanctionB :=
     --| 부과 요건: 조사거부 (x 가 조사를 거부ㆍ기피하거나 방해함), 정당한사유 (정당한 사유)
     trigger := fun w x => (∀ x c : Entity, (((«조사거부/2» w x c) ∧ ¬ (OT.evaluative "정당한 사유" "L014792.A20.P1.I4" w c)) → True))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 푸드테크산업 육성에 관한 법률 · L014792.A19 · 간주 «공무원»
 def A19.P1 : Deeming :=

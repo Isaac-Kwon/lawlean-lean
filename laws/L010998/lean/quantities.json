@@ -1,0 +1,172 @@
+{
+ "counts": {
+  "typed": 9,
+  "typed_denotes": 4,
+  "typed_generic": 3,
+  "typed_span": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조3항해당",
+   "owner": "A8_3.N5",
+   "src": "L010998.A8_3.P4",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010998.A8.P3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "기한10일내",
+   "owner": "A10.N1",
+   "src": "L010998.A10.P1",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "1년이내",
+   "owner": "A15.N2",
+   "src": "L010998.A15.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "5년",
+   "owner": "A20_2.N3",
+   "src": "L010998.A20_2.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "5년",
+   "owner": "A20_2.N4",
+   "src": "L010998.A20_2.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "15일이내",
+   "owner": "A21.N6",
+   "src": "L010998.A21.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 15,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1개월",
+   "owner": "A21.N7",
+   "src": "L010998.A21.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "기간1개월2년",
+   "owner": "A23.N2",
+   "src": "L010998.A23.P2",
+   "status": "typed",
+   "stem": "기간□□",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    },
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제26조기관단체",
+   "owner": "A30.N3",
+   "src": "L010998.A30.P3",
+   "status": "typed",
+   "stem": "□기관단체",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010998.A26"
+    }
+   ]
+  }
+ ]
+}

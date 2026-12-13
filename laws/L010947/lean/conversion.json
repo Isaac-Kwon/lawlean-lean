@@ -1,28 +1,32 @@
 {
  "entries": [
   {
-   "ident": "T1nyeoninae",
-   "term": "<<1년이내>>"
+   "ident": "QGigan",
+   "term": "<<□기간>>"
   },
   {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
+   "ident": "QSamucheori",
+   "term": "<<□사무처리>>"
   },
   {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
+   "ident": "QEopmu",
+   "term": "<<□업무>>"
   },
   {
-   "ident": "T5cheonmanwoniha",
-   "term": "<<5천만원이하>>"
+   "ident": "QEopmubeomwi",
+   "term": "<<□업무범위>>"
   },
   {
-   "ident": "T7nyeoniha",
-   "term": "<<7년이하>>"
+   "ident": "QEopmucheori",
+   "term": "<<□업무처리>>"
   },
   {
-   "ident": "T90ilisang",
-   "term": "<<90일이상>>"
+   "ident": "QOegukbeopjamunsa",
+   "term": "<<□외국법자문사>>"
+  },
+  {
+   "ident": "QJoe",
+   "term": "<<□죄>>"
   },
   {
    "ident": "Gaipyejeong",
@@ -381,8 +385,8 @@
    "term": "<<기간길이>>"
   },
   {
-   "ident": "Gigangili3nyeonisang",
-   "term": "<<기간길이3년이상>>"
+   "ident": "GigangiliQ",
+   "term": "<<기간길이□>>"
   },
   {
    "ident": "Gigannae",
@@ -957,8 +961,8 @@
    "term": "<<변호사업>>"
   },
   {
-   "ident": "Byeonhosajagyeokchwideukhu10nyeonmigyeonggwa",
-   "term": "<<변호사자격취득후10년미경과>>"
+   "ident": "ByeonhosajagyeokchwideukhuQMigyeonggwa",
+   "term": "<<변호사자격취득후□미경과>>"
   },
   {
    "ident": "Byeonhosachucheonja",
@@ -1189,8 +1193,8 @@
    "term": "<<산입>>"
   },
   {
-   "ident": "Saniphando2nyeon",
-   "term": "<<산입한도2년>>"
+   "ident": "SaniphandoQ",
+   "term": "<<산입한도□>>"
   },
   {
    "ident": "Recipient",
@@ -1945,10 +1949,6 @@
    "term": "<<유사명칭/1>>"
   },
   {
-   "ident": "Yuyegiganjungttoneungyeonggwahu2nyeoninae",
-   "term": "<<유예기간중또는경과후2년이내>>"
-  },
-  {
    "ident": "Yuhyogigan",
    "term": "<<유효기간>>"
   },
@@ -2041,12 +2041,8 @@
    "term": "<<인가>>"
   },
   {
-   "ident": "Ingailrobuteo5nyeon",
-   "term": "<<인가일로부터5년>>"
-  },
-  {
-   "ident": "Ingailrobuteo5nyeon1",
-   "term": "<<인가일로부터5년/1>>"
+   "ident": "IngailrobuteoQ",
+   "term": "<<인가일로부터□>>"
   },
   {
    "ident": "Inwonsuyogeonmichungjok",
@@ -2253,44 +2249,8 @@
    "term": "<<제16조3호요건>>"
   },
   {
-   "ident": "Je1hanggigan",
-   "term": "<<제1항기간>>"
-  },
-  {
-   "ident": "Je1hanggigan1",
-   "term": "<<제1항기간/1>>"
-  },
-  {
-   "ident": "Je1hangeopmucheori",
-   "term": "<<제1항업무처리>>"
-  },
-  {
-   "ident": "Je1hangoegukbeopjamunsa",
-   "term": "<<제1항외국법자문사>>"
-  },
-  {
-   "ident": "Je24josamucheori",
-   "term": "<<제24조사무처리>>"
-  },
-  {
-   "ident": "Je24joeopmu",
-   "term": "<<제24조업무>>"
-  },
-  {
-   "ident": "Je24joeopmu1",
-   "term": "<<제24조업무/1>>"
-  },
-  {
-   "ident": "Je24joeopmubeomwi",
-   "term": "<<제24조업무범위>>"
-  },
-  {
    "ident": "Je2hang1ho3hochwiso",
    "term": "<<제2항1호3호취소>>"
-  },
-  {
-   "ident": "Je46jojoe",
-   "term": "<<제46조죄>>"
   },
   {
    "ident": "Jeoesamu",
@@ -2705,10 +2665,6 @@
    "term": "<<통지취지사유>>"
   },
   {
-   "ident": "Pamyeonhu5nyeoninae",
-   "term": "<<파면후5년이내>>"
-  },
-  {
    "ident": "Pasanseongobokgwonmipil",
    "term": "<<파산선고복권미필>>"
   },
@@ -2863,10 +2819,6 @@
   {
    "ident": "Haesan",
    "term": "<<해산>>"
-  },
-  {
-   "ident": "Haeimhu3nyeoninae",
-   "term": "<<해임후3년이내>>"
   },
   {
    "ident": "Haengwi",

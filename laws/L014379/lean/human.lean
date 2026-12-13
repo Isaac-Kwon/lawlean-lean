@@ -42,6 +42,10 @@ opaque «파견요청/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «환수처분대상» : World → Entity → Prop
 
+opaque «□사업참여» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «공공기관법4조기관» : World → Entity → Prop
+
 opaque «국가» : World → Entity → Prop
 
 opaque «스마트제조혁신촉진기반» : World → Entity → Prop
@@ -77,8 +81,6 @@ opaque «상호» : World → Entity → Entity → Prop
 opaque «소» : World → Entity → Prop
 
 opaque «중소기업» : World → Entity → Prop
-
-opaque «공공기관법4조기관» : World → Entity → Prop
 
 opaque «지방공사공단» : World → Entity → Prop
 
@@ -295,8 +297,6 @@ opaque «판로개척» : World → Entity → Prop
 opaque «육성필요사업» : World → Entity → Prop
 def «육성필요사업».delegated : Delegated Unit :=
   { src := "L014379.A16.P1.I4", instrument := "대통령령", what := "공급기업 육성에 필요한 사업의 범위" }
-
-opaque «제1항사업참여» : World → Entity → Entity → Prop
 
 opaque «스마트제조혁신촉진표준» : World → Entity → Prop
 
@@ -1080,7 +1080,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, i, e) => («중소벤처기업부장관» w x)
     --| 조건: 사업 (x 는 디지털 클러스터 구축을 위한 사업), 제1항사업참여 (기관 y 가 사업 x 에 참여함), 대학 (x 는 대학), 연구기관 (x 는 연구기관), 공공기관 (x 는 다음 각 목 중 어느 하나에 해당하는 기관), 중소기업 (x 는 「중소기업기본법」 제2조에 따른 중소기업)
-    cond := fun w (x, i, e) => ((«사업» w i) ∧ («제1항사업참여» w i e) ∧ ((«대학» w e) ∨ («연구기관» w e) ∨ («공공기관» w e) ∨ («중소기업» w e)))
+    cond := fun w (x, i, e) => ((«사업» w i) ∧ («□사업참여» (.ref "L014379.A16.P1") w i e) ∧ ((«대학» w e) ∨ («연구기관» w e) ∨ («공공기관» w e) ∨ («중소기업» w e)))
     --| 행위: 비용 (x 는 지원사업에 드는 비용), 출연 (사건 e 로 행위자가 비용의 일부 또는 전부를 출연함), 지원 (사건 e 로 x 가 추진기관 y 에 비용을 지원함)
     act := fun w (x, i, e) => (∃ c : Entity, ((«비용» w c) ∧ ((«출연» w e c) ∨ («지원» w e c)))) }
 
@@ -1183,7 +1183,7 @@ def A20.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, y, k) => («중소벤처기업부장관» w x)
     --| 조건: 사업참여자 (y 는 사업 k 에 참여하는 대학·연구기관·공공기관·중소기업 등), 제1항사업참여 (기관 y 가 사업 x 에 참여함)
-    cond := fun w (x, y, k) => (∃ j : Entity, ((«사업참여자» w y j) ∧ («제1항사업참여» w y j)))
+    cond := fun w (x, y, k) => (∃ j : Entity, ((«사업참여자» w y j) ∧ («□사업참여» (.ref "L014379.A20.P1") w y j)))
     --| 행위: 출연 (사건 e 로 행위자가 비용의 일부 또는 전부를 출연함), 비용 (x 는 지원사업에 드는 비용), 지원하다 (사건 e 로 행위자가 상대방에게 지원함)
     act := fun w (x, y, k) => (∃ e : Entity, (((«출연/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ («비용» w k)) ∨ (∃ e : Entity, ((«지원하다/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ («비용» w k))))) }
 

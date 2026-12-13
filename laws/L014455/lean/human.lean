@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014455
 open Lawlean Lawlean.Sym
 
-opaque «60일» : World → Entity → Prop
 opaque «강화/1» : World → Entity → Prop
 opaque «개선/1» : World → Entity → Prop
 opaque «결산잉여금/1» : World → Entity → Prop
@@ -123,6 +122,12 @@ opaque «현황여건분석» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «환경조성/1» : World → Entity → Prop
 opaque «회계설치/1» : World → Entity → Prop
+
+opaque «□권한» : Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□의결실패» : Quantity.Value → World → Entity → Entity → Prop
+opaque «시행일부터□» : Quantity.Value → World → Entity → Prop
 
 opaque «지역간불균형» : World → Entity → Prop
 
@@ -431,8 +436,6 @@ opaque «중앙행정기관장» : World → Entity → Prop
 opaque «시군구장» : World → Entity → Prop
 
 opaque «고려» : World → Entity → Entity → Prop
-
-opaque «제1항사항» : World → Entity → Prop
 
 opaque «성장잠재력기여» : World → Entity → Prop
 
@@ -954,8 +957,6 @@ opaque «권고제시» : World → Entity → Entity → Prop
 
 opaque «권고제시일» : World → Entity → Entity → Prop
 
-opaque «30일내의결실패» : World → Entity → Entity → Prop
-
 opaque «조정기준» : World → Entity → Prop
 def «조정기준».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "지방시대위원회의 조정 기준 (L014455.A47.P3)" }
@@ -1459,8 +1460,6 @@ opaque «예산신청» : World → Entity → Entity → Prop
 
 opaque «중복예산요구» : World → Entity → Entity → Prop
 
-opaque «제84조2항사업» : World → Entity → Prop
-
 opaque «국가시책» : World → Entity → Prop
 
 opaque «시책수행» : World → Entity → Entity → Prop
@@ -1504,8 +1503,6 @@ opaque «권한위탁» : World → Entity → Entity → Prop
 opaque «위탁가능기관» : World → Entity → Prop
 def «위탁가능기관».delegated : Delegated Unit :=
   { src := "L014455.A92", instrument := "대통령령", what := "「공공기관의 운영에 관한 법률」 제4조에 따른 기관으로서 위탁 가능한 기관" }
-
-opaque «제77조3항권한» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -2207,7 +2204,7 @@ def A14.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 초광역권설정지자체 (x 는 초광역권을 설정한 지방자치단체)
     subject := fun w (x, e, c) => («초광역권설정지자체» w x)
     --| 조건: 제1항사항 (x 는 제1항 각 호의 사항)
-    cond := fun w (x, e, c) => («제1항사항» w c)
+    cond := fun w (x, e, c) => («□사항» (.ref "L014455.A14.P1") w c)
     --| 행위: 고려 (사건 e 는 사항 c 를 종합적으로 고려하는 행위)
     act := fun w (x, e, c) => (∃ e : Entity, ((«고려/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («종합적» w e))) }
 
@@ -3195,7 +3192,7 @@ def A47.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 구성됨 (사건 a 에서 위원회 x 가 구성된 날)
     cond := fun w (x, a, n, s) => («구성됨» w x a)
     --| 행위: 심의의결 (지방시대위원회가 계획 y 를 심의·의결한다), 명칭청사 (n 은 통합 지방자치단체 명칭, s 는 그 청사 소재지)
-    act := fun w (x, a, n, s) => (∃ e : Entity, ((«심의의결/4» w e x n s) ∧ («명칭청사» w n s) ∧ (∃ auto32 : Entity, ((«60일» w auto32) ∧ («기간내» w e a auto32))))) }
+    act := fun w (x, a, n, s) => (∃ e : Entity, ((«심의의결/4» w e x n s) ∧ («명칭청사» w n s) ∧ (∃ auto32 : Entity, ((Quantity.denotes w auto32 (.period { days := 60 })) ∧ («기간내» w e a auto32))))) }
 
 --| 지방자치분권 및 균형성장에 관한 특별법 · L014455.A47.P1 · 규범 N2 (obligation)
 def A47.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -3226,7 +3223,7 @@ def A47.N4 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 지방시대위원회 (x 는 제62조에 따른 지방시대위원회)
     subject := fun w (z, x, a, e0, n, s) => («지방시대위원회» w z)
     --| 조건: 30일내의결실패 (공동위원회 x 가 권고제시일로부터 30일 이내 명칭청사를 의결하지 못함), 권고제시일 (권고안 r 을 공동위원회가 제시받은 날 a), 조정기준
-    cond := fun w (z, x, a, e0, n, s) => (∃ c r : Entity, ((«30일내의결실패» w x a) ∧ («권고제시일» w r a) ∧ («조정기준» w c)))
+    cond := fun w (z, x, a, e0, n, s) => (∃ c r : Entity, ((«□의결실패» (.bound .le (.period { days := 30 })) w x a) ∧ («권고제시일» w r a) ∧ («조정기준» w c)))
     --| 행위: 조정 (사건 e 에서 상충 사항이 협의로 조정됨), 대통령령 (x 는 대통령령)
     act := fun w (z, x, a, e0, n, s) => (∃ d : Entity, (∃ e : Entity, ((«조정/3» w e z x) ∧ («대통령령» w d)))) }
 
@@ -3481,7 +3478,7 @@ def A62.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 존속 (e 는 개체 x 가 이 법 시행일부터 5년간 존속하는 사건), 시행일부터5년 (기간 원자: 이 법 시행일부터 5년 동안)
-    act := fun w x => (∃ e : Entity, ((«존속/1» w e) ∧ Sym.«행위자» w e x ∧ (OT.evaluative "이 법 시행일부터 5년간" "L014455.A62.P2" w e))) }
+    act := fun w x => (∃ e : Entity, ((«존속/1» w e) ∧ Sym.«행위자» w e x ∧ («시행일부터□» (.period { years := 5 }) w e))) }
 
 --| 지방자치분권 및 균형성장에 관한 특별법 · L014455.A63.I1 · 규범 N1 (power)
 def A63.N1 : NormB (Entity × Entity) :=
@@ -4251,7 +4248,7 @@ def A87.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙행정기관의장 (x 는 중앙행정기관의 장), 시도지사 (x 는 특별시장·광역시장·특별자치시장·도지사·특별자치도지사 (시ㆍ도지사))
     subject := fun w (x, i, e) => ((«중앙행정기관의장» w x) ∨ («시도지사» w x))
     --| 조건: 제84조2항사업 (x 는 제84조제2항에 따라 예산신청서가 제출된 사업), 사업 (x 는 제78조제2항 등 각 조항에 규정된 사업), 유사사업 (그와 유사한)
-    cond := fun w (x, i, e) => ((«제84조2항사업» w i) ∧ ((«사업» w i) ∨ (Sym.evaluative2 "그와 유사한" "L014455.A87" w i i)))
+    cond := fun w (x, i, e) => ((«□사업» (.ref "L014455.A84.P2") w i) ∧ ((«사업» w i) ∨ (Sym.evaluative2 "그와 유사한" "L014455.A87" w i i)))
     --| 행위: 예산요구 (e 는 개체 y 에 대한 예산 요구 행위), 예산신청 (e 는 개체 y 에 대한 예산 신청 행위), 중복예산요구 (x 가 사업 i 에 대해 기 요구·신청된 예산을 중복하여 요구하거나 신청함)
     act := fun w (x, i, e) => (∃ e : Entity, (((«예산요구» w e i) ∨ («예산신청» w e i)) ∧ Sym.«행위자» w e x ∧ («중복예산요구» w e i)))
     --| 면제: 국가시책 (x 는 국가시책), 시책수행 (x 가 국가시책 y 를 수행함), 부득이한경우 (부득이한 경우), 예외사유
@@ -4346,7 +4343,7 @@ def A92.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장)
     subject := fun w (x, e, y, z) => («관계중앙행정기관장» w x)
     --| 조건: 제77조3항권한
-    cond := fun w (x, e, y, z) => («제77조3항권한» w y)
+    cond := fun w (x, e, y, z) => («□권한» (.ref "L014455.A77.P3") w y)
     --| 행위: 권한위탁 (사건 e 로 개체 x 가 권한 y 를 위탁함), 위탁가능기관
     act := fun w (x, e, y, z) => (∃ e : Entity, ((«권한위탁/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«상대방» w e z ∧ («위탁가능기관» w z))) }
 

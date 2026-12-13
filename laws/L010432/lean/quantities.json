@@ -1,0 +1,75 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_denotes": 1,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항정관변경인가",
+   "owner": "A5.N14",
+   "src": "L010432.A5.P3",
+   "status": "typed",
+   "stem": "□정관변경인가",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010432.A5.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A8.N1",
+   "src": "L010432.A8.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항1·2호정지",
+   "owner": "A22.N2",
+   "src": "L010432.A22.P2",
+   "status": "typed",
+   "stem": "□1·2호정지",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010432.A22.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항3호정지",
+   "owner": "A22.N2",
+   "src": "L010432.A22.P2",
+   "status": "typed",
+   "stem": "□정지",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010432.A22.P1.I3"
+    }
+   ]
+  }
+ ]
+}

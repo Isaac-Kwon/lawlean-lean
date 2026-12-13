@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001586
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
-opaque «500만원» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «가등기담보채권» : World → Entity → Prop
 opaque «가등기설정재산압류or공매» : World → Entity → Prop
 opaque «감경면제/1» : World → Entity → Prop
@@ -18,7 +15,6 @@ opaque «감정의뢰» : World → Entity → Prop
 opaque «강제집행경매파산비용» : World → Entity → Prop
 opaque «같은항제1호국세» : World → Entity → Prop
 opaque «개시» : World → Entity → Prop
-opaque «개시5일전» : World → Entity → Prop
 opaque «개시전» : World → Entity → Prop
 opaque «결정/2» : World → Entity → Entity → Prop
 opaque «결정기한산입» : World → Entity → Prop
@@ -62,11 +58,9 @@ opaque «국제자료» : World → Entity → Prop
 opaque «권리구제절차» : World → Entity → Prop
 opaque «권한남용강요/3» : World → Entity → Entity → Entity → Prop
 opaque «귀속» : World → Entity → Entity → Prop
-opaque «그기간경과후3년과세기간» : World → Entity → Prop
 opaque «금품공여/3» : World → Entity → Entity → Entity → Prop
 opaque «금품제공/3» : World → Entity → Entity → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기간14일» : World → Entity → Entity → Prop
 opaque «기록서명날인/1» : World → Entity → Prop
 opaque «기준» : World → Entity → Entity → Prop
 opaque «기피신청/1» : World → Entity → Prop
@@ -102,7 +96,6 @@ opaque «반환/3» : World → Entity → Entity → Entity → Prop
 opaque «반환요청/3» : World → Entity → Entity → Entity → Prop
 opaque «법령위반강요/3» : World → Entity → Entity → Entity → Prop
 opaque «법인아닌단체» : World → Entity → Prop
-opaque «법정기일전1년내» : World → Entity → Prop
 opaque «법정기일후가등기» : World → Entity → Prop
 opaque «변경됨» : World → Entity → Entity → Prop
 opaque «보고/1» : World → Entity → Prop
@@ -133,7 +126,6 @@ opaque «세관장부과징수국세» : World → Entity → Prop
 opaque «세금계산서위반» : World → Entity → Prop
 opaque «세무조사/2» : World → Entity → Entity → Prop
 opaque «세무조사기간/2» : World → Entity → Entity → Prop
-opaque «세무조사기간20일이내/1» : World → Entity → Prop
 opaque «세무조사를마침/3» : World → Entity → Entity → Entity → Prop
 opaque «세무조사사유/2» : World → Entity → Entity → Prop
 opaque «세무조사시행/1» : World → Entity → Prop
@@ -162,7 +154,6 @@ opaque «신고/1» : World → Entity → Prop
 opaque «신고납부의무» : World → Entity → Entity → Prop
 opaque «신고미이행» : World → Entity → Prop
 opaque «신고방법준수» : World → Entity → Prop
-opaque «신고위반금액50억초과» : World → Entity → Prop
 opaque «신고자/2» : World → Entity → Entity → Prop
 opaque «신청/2» : World → Entity → Entity → Prop
 opaque «신청인등» : World → Entity → Prop
@@ -179,7 +170,6 @@ opaque «연기기간진행» : World → Entity → Prop
 opaque «연기사유소멸통지» : World → Entity → Prop
 opaque «연기신청접수» : World → Entity → Entity → Prop
 opaque «연속거래» : World → Entity → Entity → Prop
-opaque «연장기간20일이내/1» : World → Entity → Prop
 opaque «연장사유/1» : World → Entity → Prop
 opaque «열람/1» : World → Entity → Prop
 opaque «열람복사/1» : World → Entity → Prop
@@ -226,8 +216,6 @@ opaque «접수증발급/1» : World → Entity → Prop
 opaque «정기선정» : World → Entity → Prop
 opaque «정당행위계산/1» : World → Entity → Prop
 opaque «제2차책임한도/2» : World → Entity → Entity → Prop
-opaque «제47조의4제6항본문해당» : World → Entity → Entity → Prop
-opaque «제51조제8항» : World → Entity → Prop
 opaque «제기/1» : World → Entity → Prop
 opaque «제척또는회피» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -302,6 +290,27 @@ opaque «환급지급/1» : World → Entity → Prop
 opaque «환급청구안내/1» : World → Entity → Prop
 opaque «환급청구충당/1» : World → Entity → Prop
 opaque «회의» : World → Entity → Prop
+
+opaque «□과태료» : Quantity.Value → World → Entity → Prop
+opaque «□본문해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사유/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□사유해당» : Quantity.Value → World → Entity → Prop
+opaque «□송달서류» : Quantity.Value → World → Entity → Prop
+opaque «□처분» : Quantity.Value → World → Entity → Prop
+opaque «□환급안됨» : Quantity.Value → World → Entity → Prop
+opaque «개시□전» : Quantity.Value → World → Entity → Prop
+opaque «그기간경과후□과세기간» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간□/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «납부고지서세액미만□» : Quantity.Value → World → Entity → Prop
+opaque «법정기일전□» : Quantity.Value → World → Entity → Prop
+opaque «보존기간□» : Quantity.Value → World → Entity → Prop
+opaque «세무조사기간□» : Quantity.Value → World → Entity → Prop
+opaque «소액□» : Quantity.Value → World → Entity → Prop
+opaque «신고위반금액□» : Quantity.Value → World → Entity → Prop
+opaque «연장기간□» : Quantity.Value → World → Entity → Prop
+opaque «통지일□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -393,8 +402,6 @@ opaque «재정경제부령정함» : World → Entity → Prop
 def «재정경제부령정함».delegated : Delegated Unit :=
   { src := "L001586.A5_2.P4", instrument := "재정경제부령", what := "전자신고 절차 세부사항" }
 
-opaque «연장기간10일이내» : World → Entity → Prop
-
 opaque «관할세무서장» : World → Entity → Prop
 
 opaque «천재지변등사유» : World → Entity → Entity → Prop
@@ -432,8 +439,6 @@ opaque «주소» : World → Entity → Entity → Prop
 opaque «송달» : World → Entity → Prop
 
 opaque «효력발생» : World → Entity → Prop
-
-opaque «제8조송달서류» : World → Entity → Prop
 
 opaque «송달받을자» : World → Entity → Entity → Prop
 
@@ -1039,10 +1044,6 @@ opaque «공적연금일시금지급» : World → Entity → Prop
 
 opaque «국가지자체원천징수» : World → Entity → Prop
 
-opaque «기간5년초과» : World → Entity → Prop
-
-opaque «납부고지서세액미만150만원» : World → Entity → Prop
-
 opaque «대통령령이자율» : World → Entity → Entity → Prop
 def «대통령령이자율».delegated : Delegated Unit :=
   { src := "L001586.A47_5.P1.I2", instrument := "대통령령", what := "금융회사 등이 연체대출금에 대하여 적용하는 이자율 등을 고려한 이자율" }
@@ -1084,8 +1085,6 @@ opaque «실질귀속자» : World → Entity → Prop
 opaque «명의대여자과세취소» : World → Entity → Prop
 
 opaque «기납부세액공제» : World → Entity → Entity → Prop
-
-opaque «소액20만원이하» : World → Entity → Prop
 
 opaque «금전» : World → Entity → Prop
 
@@ -1190,8 +1189,6 @@ opaque «기간계산특례» : World → Entity → Prop
 opaque «조정특례근거» : World → Entity → Prop
 
 opaque «심판청구» : World → Entity → Prop
-
-opaque «제55조처분» : World → Entity → Prop
 
 opaque «위법처분» : World → Entity → Prop
 
@@ -1305,8 +1302,6 @@ opaque «처분통지» : World → Entity → Prop
 
 opaque «처분» : World → Entity → Prop
 
-opaque «기간90일» : World → Entity → Entity → Prop
-
 opaque «이의신청결정통지» : World → Entity → Prop
 
 opaque «재조사처분기간경과» : World → Entity → Prop
@@ -1316,8 +1311,6 @@ opaque «기한내제출» : World → Entity → Entity → Prop
 opaque «도달지연» : World → Entity → Prop
 
 opaque «청구기간만료일» : World → Entity → Entity → Prop
-
-opaque «제6조사유» : World → Entity → Entity → Prop
 
 opaque «사유소멸» : World → Entity → Entity → Prop
 
@@ -1745,8 +1738,6 @@ opaque «성실» : World → Entity → Prop
 
 opaque «제출신고서진실» : World → Entity → Prop
 
-opaque «제81조의6제3항사유해당» : World → Entity → Prop
-
 opaque «법령» : World → Entity → Prop
 
 opaque «세무조사시행» : World → Entity → Entity → Prop
@@ -1915,10 +1906,6 @@ opaque «관할상급세무관서장» : World → Entity → Entity → Prop
 
 opaque «승인» : World → Entity → Entity → Prop
 
-opaque «연장기간20일이내» : World → Entity → Entity → Prop
-
-opaque «세무조사기간20일이내» : World → Entity → Entity → Prop
-
 opaque «납세보호관등» : World → Entity → Prop
 
 opaque «대통령령사유» : World → Entity → Entity → Prop
@@ -1948,8 +1935,6 @@ opaque «일시보관» : World → Entity → Entity → Entity → Prop
 opaque «정당권한자» : World → Entity → Prop
 
 opaque «임의제출» : World → Entity → Entity → Prop
-
-opaque «제81조의6제3항사유» : World → Entity → Prop
 
 opaque «동의서» : World → Entity → Prop
 
@@ -2065,8 +2050,6 @@ opaque «독립성보장» : World → Entity → Entity → Prop
 
 opaque «전문지식경험» : World → Entity → Prop
 
-opaque «세무공무원퇴직후3년경과» : World → Entity → Prop
-
 opaque «공개모집» : World → Entity → Entity → Prop
 
 opaque «추진실적자료» : World → Entity → Prop
@@ -2179,10 +2162,6 @@ opaque «보관기산일» : World → Entity → Entity → Prop
 
 opaque «보존» : World → Entity → Entity → Prop
 
-opaque «보존기간5년» : World → Entity → Prop
-
-opaque «보존기간7년» : World → Entity → Prop
-
 opaque «역외거래» : World → Entity → Prop
 
 opaque «제척연장사유» : World → Entity → Prop
@@ -2293,8 +2272,6 @@ opaque «이행기한통지» : World → Entity → Entity → Prop
 
 opaque «이행기한» : World → Entity → Prop
 
-opaque «통지일30일이상» : World → Entity → Entity → Prop
-
 opaque «일평균수입금액» : World → Entity → Prop
 
 opaque «일이행강제금상한» : World → Entity → Entity → Prop
@@ -2354,8 +2331,6 @@ opaque «직무집행거부기피» : World → Entity → Entity → Prop
 opaque «거짓진술» : World → Entity → Entity → Prop
 
 opaque «질문조사권규정» : World → Entity → Prop
-
-opaque «5천만원이하과태료» : World → Entity → Prop
 
 opaque «금품공여» : World → Entity → Entity → Prop
 
@@ -2435,7 +2410,7 @@ def «조세포탈범» : World → Entity → Prop :=
 
 --| 국세기본법 · L001586.A85_5 · 정의 «해외금융계좌신고의무위반자»
 def «해외금융계좌신고의무위반자» : World → Entity → Prop :=
-  fun w x => ((«계좌신고의무자» w x) ∧ («신고위반금액50억초과» w x))
+  fun w x => ((«계좌신고의무자» w x) ∧ («신고위반금액□» (.bound .gt (.money 5000000000)) w x))
 
 --| 국세기본법 · L001586.A85_5 · 정의 «세금계산서발급의무등위반자»
 def «세금계산서발급의무등위반자» : World → Entity → Prop :=
@@ -2577,7 +2552,7 @@ def A5_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 전자신고대상서류 (x 는 대통령령으로 정하는 전자신고 관련 서류), 국세정보통신망전송 (사건 e 로 서류 x 가 국세청장에게 국세정보통신망으로 전송된다)
     cond := fun w (x, i) => (∃ e : Entity, ((«전자신고대상서류» w i) ∧ («국세정보통신망전송» w e i)))
     --| 행위: 제출기한연장 (사건 e 로 서류 x 의 제출기한이 연장된다), 연장기간10일이내 (연장 기간이 10일의 범위 안이다), 대통령령정함
-    act := fun w (x, i) => (∃ e : Entity, ((«제출기한연장» w e i) ∧ («연장기간10일이내» w e) ∧ («대통령령정함» w i))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«제출기한연장» w e i) ∧ («연장기간□» (.bound .le (.period { days := 10 })) w e) ∧ («대통령령정함» w i))) }
 
 --| 국세기본법 · L001586.A6 · 규범 N1 (power)
 --| 조건 절의 '대통령령으로 정하는 사유'는 위임 대상 천재지변등사유로 처리; 기한 연장 신청자는 납세자로 한정하지 않고 신청인 n
@@ -2625,7 +2600,7 @@ def A12.N1 : NormB (Entity × Entity) :=
   { src := "L001586.A12.P1"
     kind := .declaration
     --| 주체: 제8조송달서류 (x 는 제8조에 따라 송달하는 서류)
-    subject := fun w (x, y) => («제8조송달서류» w x)
+    subject := fun w (x, y) => («□송달서류» (.ref "L001586.A8") w x)
     --| 조건: 송달받을자 (y 는 서류 x 의 송달받아야 할 자)
     cond := fun w (x, y) => («송달받을자» w y x)
     --| 행위: 효력발생 (x 는 효력이 발생한 서류), 도달 (서류 x 가 사람 y 에게 도달함)
@@ -2664,7 +2639,7 @@ def A13.N4 : NormB (Entity × Entity) :=
     --| 주체: 법인으로보는단체 (x 는 법인으로 보는 단체)
     subject := fun w (x, i) => («법인으로보는단체» w x)
     --| 조건: -
-    cond := fun w (x, i) => ((«승인받은날속하는과세기간» w x) ∨ («그기간경과후3년과세기간» w x))
+    cond := fun w (x, i) => ((«승인받은날속하는과세기간» w x) ∨ («그기간경과후□과세기간» (.period { years := 3 }) w x))
     --| 행위: 거주자변경 (x 가 y 의 거주자 또는 비거주자로 변경됨)
     act := fun w (x, i) => («거주자변경» w x i)
     --| 면제: 승인취소 (x 가 승인취소를 받음)
@@ -3331,7 +3306,7 @@ def A35.N8 : NormB (Entity × Entity) :=
     --| 주체: 납세자 (x 는 납세자)
     subject := fun w (x, c) => («납세자» w x)
     --| 조건: 특수관계설정계약 (납세자 x 가 법정기일 전 1년 내 특수관계인과 설정계약 c 를 한 경우)
-    cond := fun w (x, c) => ((«특수관계설정계약» w x c) ∧ («법정기일전1년내» w c))
+    cond := fun w (x, c) => ((«특수관계설정계약» w x c) ∧ («법정기일전□» (.bound .le (.period { years := 1 })) w c))
     --| 행위: 짜고한거짓계약 (계약 c 는 납세자가 제3자와 짜고 거짓으로 한 계약)
     act := fun w (x, c) => («짜고한거짓계약/1» w c) }
 
@@ -3702,9 +3677,9 @@ def A47_5.N4 : NormB (Entity × Entity) :=
     --| 주체: 국세납부의무자 (제2항 각 호에 따라 국세를 징수하여 납부할 의무를 지는 자)
     subject := fun w (x, c) => («국세납부의무자» w x)
     --| 조건: 기간5년초과 (지정납부기한 다음 날부터 납부일까지 기간(연장기간 제외)이 5년을 초과함)
-    cond := fun w (x, c) => («기간5년초과» w c)
+    cond := fun w (x, c) => («기간□» (.bound .gt (.period { years := 5 })) w c)
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, c) => (∃ auto10 : Entity, ((«5년» w auto10) ∧ («기간/2» w c auto10))) }
+    act := fun w (x, c) => (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 5 })) ∧ («기간/2» w c auto10))) }
 
 --| 국세기본법 · L001586.A47_5.P5 · 규범 N5 (constitutive)
 def A47_5.N5 : NormB (Entity × Entity) :=
@@ -3713,7 +3688,7 @@ def A47_5.N5 : NormB (Entity × Entity) :=
     --| 주체: 국세납부의무자 (제2항 각 호에 따라 국세를 징수하여 납부할 의무를 지는 자)
     subject := fun w (x, c) => («국세납부의무자» w x)
     --| 조건: 납부고지서세액미만150만원 (체납된 국세의 납부고지서별·세목별 세액이 150만원 미만인 경우)
-    cond := fun w (x, c) => («납부고지서세액미만150만원» w c)
+    cond := fun w (x, c) => («납부고지서세액미만□» (.money 1500000) w c)
     --| 행위: 적용 (제1항을 적용함)
     act := fun w (x, c) => ¬ («적용» w x) }
 
@@ -3776,7 +3751,7 @@ def A51.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k, y) => (∃ g : Entity, ((«국세환급금결정» w g) ∧ Sym.«대상» w g k))
     --| 행위: 납세자 (x 는 납세자), 환급지급 (사건 e 로 납세자 y 에게 금액을 지급함)
-    act := fun w (x, k, y) => (∃ g : Entity, (∀ y : Entity, ((«납세자» w y) → (∃ e : Entity, ((«환급지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ (∃ auto11 : Entity, ((«30일» w auto11) ∧ («기한내» w e g auto11)))))))) }
+    act := fun w (x, k, y) => (∃ g : Entity, (∀ y : Entity, ((«납세자» w y) → (∃ e : Entity, ((«환급지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { days := 30 })) ∧ («기한내» w e g auto11)))))))) }
 
 --| 국세기본법 · L001586.A51.P8 · 규범 N10 (permission)
 --| 동의 있는 것으로 봄
@@ -3786,7 +3761,7 @@ def A51.N10 : NormB (Entity × Entity × Entity) :=
     --| 주체: 세무서장 (x 는 관할 세무서장이다)
     subject := fun w (x, k, y) => («세무서장» w x)
     --| 조건: 소액20만원이하 (x 는 충당 후 남은 금액이 20만원 이하), 1년내환급안됨 (지급결정을 한 날부터 1년 이내에 환급이 이루어지지 아니함)
-    cond := fun w (x, k, y) => ((«소액20만원이하» w k) ∧ (OT.evaluative "지급결정을 한 날부터 1년 이내에 환급이 이루어지지 아니함" "L001586.A51.P8" w k))
+    cond := fun w (x, k, y) => ((«소액□» (.bound .le (.money 200000)) w k) ∧ («□환급안됨» (.bound .le (.period { years := 1 })) w k))
     --| 행위: 충당 (x 가 국세환급금 y 를 충당한다)
     act := fun w (x, k, y) => (∃ e : Entity, ((«충당/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«상대방» w e y ∧ («같은항제1호국세» w y))) }
 
@@ -3797,7 +3772,7 @@ def A51.N13 : NormB (Entity × Entity) :=
     --| 주체: 세무서장 (x 는 관할 세무서장이다)
     subject := fun w (x, k) => («세무서장» w x)
     --| 조건: -
-    cond := fun w (x, k) => (∃ g : Entity, («제47조의4제6항본문해당» w g k))
+    cond := fun w (x, k) => (∃ g : Entity, («□본문해당» (.ref "L001586.A47_4.P6") w g k))
     --| 행위: -
     act := fun w (x, k) => ¬ (∃ e : Entity, ((«국세환급금결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -3869,7 +3844,7 @@ def A52.N2 : NormB (Entity × Entity) :=
     --| 주체: 국세환급가산금
     subject := fun w (x, y) => («국세환급가산금» w x)
     --| 조건: 충당 (x 가 국세환급금 y 를 충당한다), 세무서장 (x 는 관할 세무서장이다)
-    cond := fun w (x, y) => ((∃ auto12 : Entity, ((«세무서장» w auto12) ∧ («충당» w auto12 y))) ∧ («제51조제8항» w y))
+    cond := fun w (x, y) => ((∃ auto12 : Entity, ((«세무서장» w auto12) ∧ («충당» w auto12 y))) ∧ (Quantity.denotes w y (.ref "L001586.A51.P8")))
     --| 행위: 지급결정 (x 가 국세환급금 y 의 지급결정을 한다), 가산 (x 가 국세환급금 y 에 국세환급가산금을 가산한다)
     act := fun w (x, y) => ((«지급결정» w x y) → («가산» w x y)) }
 
@@ -3978,7 +3953,7 @@ def A56.N1 : NormB (Entity) :=
   { src := "L001586.A56.P1"
     kind := .constitutive
     --| 주체: 제55조처분 (x 는 제55조에 규정된 처분)
-    subject := fun w x => («제55조처분» w x)
+    subject := fun w x => («□처분» (.ref "L001586.A55") w x)
     --| 조건: -
     cond := fun w x => True
     --| 행위: 행정심판규정 (x 는 행정심판법의 규정)
@@ -4222,7 +4197,7 @@ def A61.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 처분 (x 는 처분), 처분통지 (x 는 처분이 있음을 안 날 또는 처분의 통지를 받은 날)
     cond := fun w (x, i, a, e) => ((«처분» w i) ∧ («처분통지» w a) ∧ Sym.«대상» w a i)
     --| 행위: 심사청구 (x 는 심사청구), 기간90일 (사건 e 와 기한 a: a 로부터 90일 이내에 e)
-    act := fun w (x, i, a, e) => (∃ e : Entity, ((«심사청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간90일» w e a))) }
+    act := fun w (x, i, a, e) => (∃ e : Entity, ((«심사청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간□/1.2» (.period { days := 90 }) w e a))) }
 
 --| 국세기본법 · L001586.A61.P2 · 규범 N2 (obligation)
 --| 단서 호 1·2 는 기산일 특칙이라 exempt 로 처리하고 별도 슬롯 대신 N2 내에서 기산일을 바꾼다
@@ -4234,7 +4209,7 @@ def A61.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 이의신청 (x 는 이의신청), 이의신청결정통지 (x 는 이의신청에 대한 결정의 통지), 결정기간경과 (x 는 제65조제2항 또는 제80조의2의 결정기간이 지난 경우), 재조사처분기간경과 (x 는 재조사 결정 후 처분기간이 지난 날)
     cond := fun w (x, i, a, e) => ((«이의신청» w i) ∧ («이의신청결정통지» w a) ∧ Sym.«대상» w a i ∧ («이의신청후심사청구» w x i) ∧ ¬ ((«결정기간경과» w a) ∨ («재조사처분기간경과» w a)))
     --| 행위: 심사청구 (x 는 심사청구), 기간90일 (사건 e 와 기한 a: a 로부터 90일 이내에 e)
-    act := fun w (x, i, a, e) => (∃ e : Entity, ((«심사청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간90일» w e a)))
+    act := fun w (x, i, a, e) => (∃ e : Entity, ((«심사청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간□/1.2» (.period { days := 90 }) w e a)))
     --| 면제: 결정기간경과 (x 는 제65조제2항 또는 제80조의2의 결정기간이 지난 경우), 재조사처분기간경과 (x 는 재조사 결정 후 처분기간이 지난 날)
     exempt := fun w (x, i, a, e) => ((«결정기간경과» w a) ∨ («재조사처분기간경과» w a)) }
 
@@ -4245,9 +4220,9 @@ def A61.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 심사청구인 (x 는 심사청구인)
     subject := fun w (x, e, k) => («심사청구인» w x)
     --| 조건: 청구불능 (청구인 x 가 기간 a 내 심사청구를 할 수 없음), 제6조사유 (사건 k 가 제6조에 따른 사유 (기한 연장 사유)), 사유소멸 (사건 k 의 사유가 소멸한 날 e)
-    cond := fun w (x, e, k) => ((«청구불능» w x k) ∧ («제6조사유» w k x) ∧ («사유소멸» w k e))
+    cond := fun w (x, e, k) => ((«청구불능» w x k) ∧ («□사유» (.ref "L001586.A6") w k x) ∧ («사유소멸» w k e))
     --| 행위: 심사청구 (x 는 심사청구)
-    act := fun w (x, e, k) => (∃ f : Entity, ((«심사청구» w f) ∧ Sym.«행위자» w f x ∧ («기간14일» w f e))) }
+    act := fun w (x, e, k) => (∃ f : Entity, ((«심사청구» w f) ∧ Sym.«행위자» w f x ∧ («기간□/1.2» (.period { days := 14 }) w f e))) }
 
 --| 국세기본법 · L001586.A61.P4 · 규범 N5 (obligation)
 def A61.N5 : NormB (Entity × Entity × Entity) :=
@@ -4256,7 +4231,7 @@ def A61.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 심사청구인 (x 는 심사청구인)
     subject := fun w (x, k, d) => («심사청구인» w x)
     --| 조건: 청구불능 (청구인 x 가 기간 a 내 심사청구를 할 수 없음), 제6조사유 (사건 k 가 제6조에 따른 사유 (기한 연장 사유))
-    cond := fun w (x, k, d) => ((«청구불능» w x k) ∧ («제6조사유» w k x))
+    cond := fun w (x, k, d) => ((«청구불능» w x k) ∧ («□사유» (.ref "L001586.A6") w k x))
     --| 행위: 제출 (사건 e 에서 x 가 서류 d 를 세무서에 제출한다), 사유기재문서 (문서 d 는 사유·발생일·소멸일 등을 기재한 문서)
     act := fun w (x, k, d) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («사유기재문서» w d k))) }
 
@@ -5164,9 +5139,9 @@ def A81_3.N1 : NormB (Entity) :=
     --| 조건: 납세자 (x 는 납세자)
     cond := fun w x => («납세자» w x)
     --| 행위: 제81조의6제3항사유해당 (x 가 제81조의6제3항 각 호 사유 중 하나에 해당한다), 성실 (x 는 납세자로서 성실하다), 제출신고서진실 (x 가 제출한 신고서 등이 진실하다)
-    act := fun w x => (¬ («제81조의6제3항사유해당» w x) → ((«성실» w x) ∧ («제출신고서진실» w x)))
+    act := fun w x => (¬ («□사유해당» (.ref "L001586.A81_6.P3") w x) → ((«성실» w x) ∧ («제출신고서진실» w x)))
     --| 면제: 제81조의6제3항사유해당 (x 가 제81조의6제3항 각 호 사유 중 하나에 해당한다)
-    exempt := fun w x => («제81조의6제3항사유해당» w x) }
+    exempt := fun w x => («□사유해당» (.ref "L001586.A81_6.P3") w x) }
 
 --| 국세기본법 · L001586.A81_4.P1 · 규범 N1 (obligation)
 --| 괄호 내 조세범칙조사 포함은 참조로 처리
@@ -5386,7 +5361,7 @@ def A81_7.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 연기사유소멸 (x 는 제2항 각 호의 연기 사유가 소멸한 상태)
     cond := fun w (x, i, e) => («연기사유소멸» w i)
     --| 행위: 통지 (사건 e 로 개체 y 에게 공개 대상자임을 알림), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, e) => (∃ y : Entity, (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («연기사유소멸통지» w c) ∧ (∃ auto26 : Entity, ((«개시5일전» w auto26) ∧ («기한» w e auto26)))))) }
+    act := fun w (x, i, e) => (∃ y : Entity, (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («연기사유소멸통지» w c) ∧ (∃ auto26 : Entity, ((«개시□전» (.period { days := 5 }) w auto26) ∧ («기한» w e auto26)))))) }
 
 --| 국세기본법 · L001586.A81_7.P6 · 규범 N6 (obligation)
 --| 교부 사항 세부는 호별 및 대통령령
@@ -5425,7 +5400,7 @@ def A81_8.N2 : NormB (Entity × Entity) :=
     --| 조건: 연간수입100억미만 (x 납세자의 조사대상 과세기간 중 최대 연간 수입금액·양도가액이 100억원 미만)
     cond := fun w (x, c) => («연간수입100억미만» w c x)
     --| 행위: 세무조사기간20일이내 (c 는 20일 이내 세무조사 기간)
-    act := fun w (x, c) => («세무조사기간20일이내/1» w c) }
+    act := fun w (x, c) => («세무조사기간□» (.bound .le (.period { days := 20 })) w c) }
 
 --| 국세기본법 · L001586.A81_8.P3 · 규범 N3 (obligation)
 def A81_8.N3 : NormB (Entity × Entity × Entity) :=
@@ -5447,7 +5422,7 @@ def A81_8.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 연장사유 (x 는 세무조사 대상 기간 연장 사유 (I1~I6 포괄)), 최초연장 (사건 e 가 세무조사 기간 최초 연장임)
     cond := fun w (x, e, c) => ((«연장사유» w e x) ∧ («최초연장/1» w e))
     --| 행위: 세무조사연장 (사건 e 는 세무조사 e 의 기간을 연장하는 것), 연장기간20일이내 (c 는 20일 이내 연장기간)
-    act := fun w (x, e, c) => (∃ e2 : Entity, ((«세무조사연장» w e2 e) ∧ («연장기간20일이내/1» w c)))
+    act := fun w (x, e, c) => (∃ e2 : Entity, ((«세무조사연장» w e2 e) ∧ («연장기간□» (.bound .le (.period { days := 20 })) w c)))
     --| 면제: 연장제한예외 (x 세무조사 기간 제한 예외 사유에 해당 (I1~I5 포괄))
     exempt := fun w (x, e, c) => («연장제한예외» w e x) }
 
@@ -5587,7 +5562,7 @@ def A81_10.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 세무공무원 (x 는 세무공무원)
     subject := fun w (x, i, d, c, e) => («세무공무원» w x)
     --| 조건: 제81조의6제3항사유 (c 는 제81조의6제3항 각 호의 사유 중 하나), 정당권한자 (x 는 정당한 권한이 있는 자(납세자·소지자·보관자 등)), 임의제출 (x 가 장부 i 를 임의로 제출함), 최소범위 (필요한 최소한의 범위), 동의 (y 가 사건 e 에 동의함)
-    cond := fun w (x, i, d, c, e) => (∃ y : Entity, ((«제81조의6제3항사유» w c) ∧ («정당권한자» w y) ∧ («임의제출» w y i) ∧ (Sym.evaluative2 "필요한 최소한의 범위" "L001586.A81_10.P2" w c i) ∧ («동의» w d y)))
+    cond := fun w (x, i, d, c, e) => (∃ y : Entity, ((«□사유/1.1» (.ref "L001586.A81_6.P3") w c) ∧ («정당권한자» w y) ∧ («임의제출» w y i) ∧ (Sym.evaluative2 "필요한 최소한의 범위" "L001586.A81_10.P2" w c i) ∧ («동의» w d y)))
     --| 행위: 일시보관 (x 가 장부 i 를 동의 d 에 따라 세무관서에 일시 보관함)
     act := fun w (x, i, d, c, e) => («일시보관» w x i d) }
 
@@ -6041,7 +6016,7 @@ def A85_3.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 장부비치 (x 가 장부 y 를 갖춰 둠), 보관기산일 (기간 a 가 법정신고기한 경과일부터 시작)
     cond := fun w (x, d, a) => ((«장부비치» w x d) ∧ («보관기산일» w a d))
     --| 행위: 보존 (x 가 자료 y 를 보존함), 기간 (x 는 기간 (시점에서 시점까지)), 보존기간5년 (x 는 5년 보존 기간 (일반))
-    act := fun w (x, d, a) => ((«보존» w x d) ∧ («기간» w a) ∧ («보존기간5년» w d))
+    act := fun w (x, d, a) => ((«보존» w x d) ∧ («기간» w a) ∧ («보존기간□» (.period { years := 5 }) w d))
     --| 면제: 제척연장사유 (x 는 제26조의2제3항에 해당하는 경우), 보존 (x 가 자료 y 를 보존함)
     exempt := fun w (x, d, a) => ((«제척연장사유» w d) ∧ («보존» w x d)) }
 
@@ -6148,7 +6123,7 @@ def A85_5.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국세청장 (x 는 국세청장)
     subject := fun w (x, y, b) => («국세청장» w x)
     --| 조건: 6개월경과 (통지일부터 6개월이 지난 후)
-    cond := fun w (x, y, b) => (Sym.evaluative2 "통지일부터 6개월이 지난 후" "L001586.A85_5" w b y)
+    cond := fun w (x, y, b) => (Quantity.span .ge ({ months := 6 }) w b y)
     --| 행위: 위원회 (x 는 국세정보위원회 (국세청에 두는 위원회))
     act := fun w (x, y, b) => (∃ e : Entity, ((«재심의» w e) ∧ (∃ auto28 : Entity, ((«위원회» w auto28) ∧ Sym.«행위자» w e auto28)) ∧ Sym.«대상» w e y ∧ (∃ d : Entity, ((«선정» w d) ∧ Sym.«행위자» w d x ∧ Sym.«대상» w d y)))) }
 
@@ -6209,7 +6184,7 @@ def A85_7.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이행기한 (x 는 장부등 제출에 필요한 상당한 이행기한)
     cond := fun w (x, f, t) => («이행기한» w f)
     --| 행위: 통지일30일이상 (이행기한 x 는 통지일로부터 30일 이상 경과한 날로 정해짐)
-    act := fun w (x, f, t) => («통지일30일이상» w f t) }
+    act := fun w (x, f, t) => («통지일□» (.bound .ge (.period { days := 30 })) w f t) }
 
 --| 국세기본법 · L001586.A85_7.P3 · 규범 N5 (power)
 --| 1천분의 3 비율은 일평균수입금액의 비율로 표기 — 상한 measure 로 임시 처리
@@ -6223,7 +6198,7 @@ def A85_7.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 이행강제금 (x 는 장부등 미제출에 대해 부과되는 이행강제금), 일이행강제금상한 (이행강제금 z 의 1일당 상한액은 금액 m 이다)
     act := fun w (x, y, i, d) => (∃ e z : Entity, ((«이행강제금부과» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e z ∧ («이행강제금» w z) ∧ (∃ m : Entity, («일이행강제금상한» w z m))))
     --| 대체 이행: 평균수입금액산정곤란 (평균수입금액의 산정이 곤란한 경우), 이행강제금 (x 는 장부등 미제출에 대해 부과되는 이행강제금), 일이행강제금상한 (이행강제금 z 의 1일당 상한액은 금액 m 이다)
-    alt := fun w (x, y, i, d) => ((OT.evaluative "평균수입금액의 산정이 곤란한 경우" "L001586.A85_7.P3" w y) ∧ (∃ z : Entity, ((«이행강제금» w z) ∧ (∃ auto30 : Entity, ((«500만원» w auto30) ∧ («일이행강제금상한» w z auto30)))))) }
+    alt := fun w (x, y, i, d) => ((OT.evaluative "평균수입금액의 산정이 곤란한 경우" "L001586.A85_7.P3" w y) ∧ (∃ z : Entity, ((«이행강제금» w z) ∧ (∃ auto30 : Entity, ((Quantity.denotes w auto30 (.money 5000000)) ∧ («일이행강제금상한» w z auto30)))))) }
 
 --| 국세기본법 · L001586.A85_7.P4 · 규범 N6 (power)
 def A85_7.N6 : NormB (Entity × Entity × Entity) :=
@@ -6318,7 +6293,7 @@ def A88.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 거짓진술 (x 가 세무공무원의 질문에 거짓으로 진술함), 직무집행거부기피 (x 가 세무공무원의 직무집행을 거부 또는 기피함)
     cond := fun w (x, i, y) => (∃ e : Entity, ((«거짓진술» w e y) ∨ («직무집행거부기피» w e y)))
     --| 행위: 부과징수 (x 가 y 에 대해 과태료를 부과·징수함), 5천만원이하과태료 (x 는 5천만원 이하의 과태료)
-    act := fun w (x, i, y) => (∃ e : Entity, ((«부과징수» w e y) ∧ («5천만원이하과태료» w i))) }
+    act := fun w (x, i, y) => (∃ e : Entity, ((«부과징수» w e y) ∧ («□과태료» (.bound .le (.money 50000000)) w i))) }
 
 --| 국세기본법 · L001586.A89.P1 · 규범 N1 (obligation)
 def A89.N1 : NormB (Entity × Entity × Entity × Entity) :=

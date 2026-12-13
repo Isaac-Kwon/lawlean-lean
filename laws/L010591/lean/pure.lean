@@ -30,6 +30,8 @@ opaque Johoe1 : World → Entity → Prop
 opaque Jongsa : World → Entity → Entity → Prop
 opaque Heumbojeongmyeongryeong1 : World → Entity → Prop
 
+opaque QGyeoljeong : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Jehandangham : World → Entity → Entity → Prop
@@ -294,8 +296,6 @@ opaque Jiphaeng : World → Entity → Prop
 
 opaque Unyeongja : World → Entity → Prop
 
-opaque Je13jogyeoljeong : World → Entity → Prop
-
 opaque Bulbok : World → Entity → Entity → Prop
 
 opaque Jeuksihanggojegi : World → Entity → Entity → Prop
@@ -327,8 +327,6 @@ opaque Dapbyeonseojakseonggeojit : World → Entity → Prop
 opaque Dapbyeonseojechulgeobu : World → Entity → Prop
 
 opaque Gujecheonggubanghae : World → Entity → Entity → Prop
-
-opaque Je3joui2je2hangwiban : World → Entity → Prop
 
 def Pisuyongja : World → Entity → Prop :=
   fun w x => ((Suyongdoem w x) ∧ ¬ (Chepogusokja w x) ∧ ¬ (Suhyeongja w x) ∧ ¬ (Chulipgukbohoja w x))
@@ -553,7 +551,7 @@ def A14.N1 : NormB (Entity × Entity × Entity × Entity) :=
 def A15.N1 : NormB (Entity × Entity) :=
   { src := "L010591.A15"
     kind := .permission
-    subject := fun w (x, d) => (((Gujecheongguja1 w x) ∨ (Suyongja w x)) ∧ (Je13jogyeoljeong w d))
+    subject := fun w (x, d) => (((Gujecheongguja1 w x) ∨ (Suyongja w x)) ∧ (QGyeoljeong (.ref "L010591.A13") w d))
     cond := fun w (x, d) => ((Bulbok w x d) ∧ (Sym.evaluative2 "7일 이내" "L010591.A15" w x d))
     act := fun w (x, d) => (∃ e : Entity, ((Jeuksihanggojegi w e d) ∧ Sym.Actor w e x ∧ Sym.Object w e d)) }
 

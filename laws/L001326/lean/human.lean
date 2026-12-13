@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001326
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
 opaque «감사거부» : World → Entity → Prop
 opaque «같음» : World → Entity → Prop
 opaque «거짓승인» : World → Entity → Entity → Prop
@@ -45,7 +44,6 @@ opaque «등록사실통지/1» : World → Entity → Prop
 opaque «등록신청/1» : World → Entity → Prop
 opaque «등록신청하다/1» : World → Entity → Prop
 opaque «따름/1» : World → Entity → Prop
-opaque «매회계연도시작30일전까지» : World → Entity → Prop
 opaque «명의대여/3» : World → Entity → Entity → Entity → Prop
 opaque «명의사용/3» : World → Entity → Entity → Entity → Prop
 opaque «목적외사용/1» : World → Entity → Prop
@@ -152,6 +150,11 @@ opaque «필요하다고인정» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
 opaque «회원복지» : World → Entity → Prop
 opaque «회장» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□위반행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «매회계연도시작□전까지» : Quantity.Value → World → Entity → Prop
 
 opaque «선양» : World → Entity → Entity → Prop
 
@@ -358,8 +361,6 @@ opaque «지원» : World → Entity → Prop
 opaque «부양» : World → Entity → Prop
 
 opaque «상인» : World → Entity → Prop
-
-opaque «65세이상» : World → Entity → Prop
 
 opaque «부양의무자» : World → Entity → Entity → Prop
 
@@ -895,8 +896,6 @@ opaque «참전유공자회임원» : World → Entity → Prop
 
 opaque «정당임원자격» : World → Entity → Entity → Prop
 
-opaque «제2항위반» : World → Entity → Prop
-
 opaque «해임» : World → Entity → Prop
 
 opaque «법령» : World → Entity → Prop
@@ -992,8 +991,6 @@ opaque «환수면제사유» : World → Entity → Entity → Prop
 opaque «면제범위» : World → Entity → Prop
 def «면제범위».delegated : Delegated Unit :=
   { src := "L001326.A37.P2", instrument := "대통령령", what := "제1항에 따른 면제의 범위" }
-
-opaque «제36조제1항제2호해당» : World → Entity → Entity → Prop
 
 opaque «과실» : World → Entity → Entity → Prop
 
@@ -1102,8 +1099,6 @@ opaque «사용인» : World → Entity → Prop
 opaque «종업원» : World → Entity → Prop
 
 opaque «대표자» : World → Entity → Prop
-
-opaque «제41조의2위반행위» : World → Entity → Entity → Prop
 
 opaque «업무관련» : World → Entity → Entity → Prop
 
@@ -1552,7 +1547,7 @@ def A8.N1 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, y) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 65세이상 (x 는 65세 이상인 사람), 참전유공자, 부양의무자 (x 는 y 를 부양할 책임이 있는 사람 (국민기초생활 보장법 정의 차용 후보)), 부양능력없음
-    cond := fun w (x, y) => ((«65세이상» w y) ∧ («참전유공자» w y) ∧ (∀ z : Entity, ((«부양의무자» w z y) → (False ∨ («부양능력없음» w y)))))
+    cond := fun w (x, y) => ((Quantity.ageIs .ge 65 w y) ∧ («참전유공자» w y) ∧ (∀ z : Entity, ((«부양의무자» w z y) → (False ∨ («부양능력없음» w y)))))
     --| 행위: 양로지원 (c 는 대상자 y 에 대한 양로지원 (양로시설에서의 지원))
     act := fun w (x, y) => (∃ e : Entity, ((«양로지원» w e y) ∧ Sym.«행위자» w e x)) }
 
@@ -2363,7 +2358,7 @@ def A24_3.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 승인취소 (회 x 의 사업 i 승인이 취소됨), 취소일 (사건 a 의 날짜 d)
     cond := fun w (x, i, a) => (∃ d : Entity, ((«승인취소» w x i) ∧ («취소일» w a d)))
     --| 행위: 승인받음 (x 가 승인 y 를 받았다)
-    act := fun w (x, i, a) => (∃ d : Entity, ¬ (∃ e : Entity, ((«승인받음/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto21 : Entity, ((«1년» w auto21) ∧ («기간내» w e d auto21)))))) }
+    act := fun w (x, i, a) => (∃ d : Entity, ¬ (∃ e : Entity, ((«승인받음/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.period { years := 1 })) ∧ («기간내» w e d auto21)))))) }
 
 --| 참전유공자 예우 및 단체설립에 관한 법률 · L001326.A24_4.P1 · 규범 N1 (constitutive)
 --| 승인을 받은 날부터 3년
@@ -2517,7 +2512,7 @@ def A24_8.N3 : NormB (Entity × Entity) :=
     --| 조건: 사용계획 (x 는 다음 연도 수익금 사용계획)
     cond := fun w (x, p) => («사용계획» w p)
     --| 행위: -
-    act := fun w (x, p) => (∃ e : Entity, ((«심의받다» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («매회계연도시작30일전까지» w e))) }
+    act := fun w (x, p) => (∃ e : Entity, ((«심의받다» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («매회계연도시작□전까지» (.period { days := 30 }) w e))) }
 
 --| 참전유공자 예우 및 단체설립에 관한 법률 · L001326.A24_8.P3 · 규범 N4 (permission)
 def A24_8.N4 : NormB (Entity × Entity × Entity) :=
@@ -2837,7 +2832,7 @@ def A29.N3 : NormB (Entity) :=
     --| 주체: 참전유공자회임원 (x 는 6ㆍ25참전유공자회 각급 회의 임원)
     subject := fun w x => («참전유공자회임원» w x)
     --| 조건: 제2항위반 (x 가 제29조제2항을 위반함)
-    cond := fun w x => («제2항위반» w x)
+    cond := fun w x => («□위반» (.ref "L001326.A29.P2") w x)
     --| 행위: 해임 (x 가 해임됨)
     act := fun w x => («해임» w x) }
 
@@ -2983,7 +2978,7 @@ def A37.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국가보훈부장관 (x 는 국가보훈부장관)
     subject := fun w (x, i, g, e) => («국가보훈부장관» w x)
     --| 조건: 예우받음 (x 가 이 법에 따라 예우를 받은 사람 (상속인 포함)), 제36조제1항제2호해당 (예우를 받은 후 그 예우를 받게 된 사유가 소급하여 소멸한 경우), 환수면제사유 (i 는 그 예우를 받은 원인이 x 에게 책임이 없는 사유로 인한 것임), 참전명예수당등 (c 는 참전명예수당·생계지원금·의료지원비·요양지원 보조금 등 예우급여 (환수 대상))
-    cond := fun w (x, i, g, e) => ((«예우받음» w x i) ∧ («제36조제1항제2호해당» w x i) ∧ («환수면제사유» w i x) ∧ («참전명예수당등/1» w g))
+    cond := fun w (x, i, g, e) => ((«예우받음» w x i) ∧ («□해당» (.ref "L001326.A36.P1.I2") w x i) ∧ («환수면제사유» w i x) ∧ («참전명예수당등/1» w g))
     --| 행위: 면제 (x 는 채무의 면제)
     act := fun w (x, i, g, e) => (∃ e : Entity, ((«면제» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e g))
     --| 면제: -
@@ -3093,7 +3088,7 @@ def A41_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 양벌대상행위자 (x 는 6ㆍ25참전유공자회ㆍ월남전참전자회의 대표자, 또는 그 회나 개인의 대리인·사용인·그 밖의 종업원)
     subject := fun w (x, e, y) => («양벌대상행위자» w x)
     --| 조건: 제41조의2위반행위 (사건 e 는 x 가 한 제41조의2 위반행위), 업무관련 (사건 e 는 회 또는 개인 y 의 업무에 관하여 이루어짐)
-    cond := fun w (x, e, y) => ((«제41조의2위반행위» w e x) ∧ («업무관련» w e y))
+    cond := fun w (x, e, y) => ((«□위반행위» (.ref "L001326.A41_2") w e x) ∧ («업무관련» w e y))
     --| 행위: 벌금형 (제41조의2 위반행위에 해당 조문의 벌금형)
     act := fun w (x, e, y) => («벌금형» w y)
     --| 면제: 상당한주의감독해태 (위반행위 방지를 위해 업무에 관하여 상당한 주의와 감독을 게을리하지 아니함)

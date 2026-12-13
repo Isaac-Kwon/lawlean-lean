@@ -108,8 +108,6 @@ opaque «부과징수필요사항» : World → Entity → Prop
 def «부과징수필요사항».delegated : Delegated Unit :=
   { src := "L000171.A9.P9", instrument := "대통령령", what := "제1항부터 제8항 외 개선부담금의 부과·징수에 필요한 사항" }
 
-opaque «제2항특례» : World → Prop
-
 opaque «국세기본법» : World → Entity → Prop
 
 opaque «민법» : World → Entity → Prop

@@ -1,0 +1,291 @@
+{
+ "counts": {
+  "typed": 15,
+  "typed_denotes": 5,
+  "typed_generic": 10,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "휴가일수20일",
+   "owner": "A18_2.N1",
+   "src": "L000130.A18_2.P1",
+   "status": "typed",
+   "stem": "휴가일수□",
+   "values": [
+    {
+     "days": 20,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "분할사용3회",
+   "owner": "A18_2.N6",
+   "src": "L000130.A18_2.P4",
+   "status": "typed",
+   "stem": "분할사용□",
+   "values": [
+    {
+     "n": 3,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연간6일이내",
+   "owner": "A18_3.N1",
+   "src": "L000130.A18_3.P1",
+   "status": "typed",
+   "stem": "연간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "최초4일유급",
+   "owner": "A18_3.N2",
+   "src": "L000130.A18_3.P1",
+   "status": "typed",
+   "stem": "최초□유급",
+   "values": [
+    {
+     "days": 4,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년",
+   "owner": "A19.N2",
+   "src": "L000130.A19.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2주",
+   "owner": "A19.N10",
+   "src": "L000130.A19.P7",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "weeks": 2
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "주12시간이내연장",
+   "owner": "A19_3.N3",
+   "src": "L000130.A19_3.P3",
+   "status": "typed",
+   "stem": "주□연장",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "hours": 12,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "분할1회기간",
+   "owner": "A19_4.N4",
+   "reason": "digits not understood: '1'",
+   "src": "L000130.A19_4.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1개월이상",
+   "owner": "A19_4.N4",
+   "src": "L000130.A19_4.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "만8세이하초등2학년이하자녀",
+   "owner": "A19_5.N1",
+   "reason": "digits not understood: '2'",
+   "src": "L000130.A19_5.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "주12시간이내연장근로",
+   "owner": "A22_4.N3",
+   "src": "L000130.A22_4.P3",
+   "status": "typed",
+   "stem": "주□연장근로",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "hours": 12,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "신청기한14일",
+   "owner": "A28.N3",
+   "src": "L000130.A28.P2",
+   "status": "typed",
+   "stem": "신청기한□",
+   "values": [
+    {
+     "days": 14,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "신청기한14일",
+   "owner": "A28.N3",
+   "src": "L000130.A28.P2",
+   "status": "typed",
+   "stem": "신청기한□",
+   "values": [
+    {
+     "days": 14,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일",
+   "owner": "A29_3.N1",
+   "src": "L000130.A29_3.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "15일",
+   "owner": "A29_3.N2",
+   "src": "L000130.A29_3.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 15,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제29조의5제2항부터제5항",
+   "owner": "A29_6.N4",
+   "src": "L000130.A29_6.P3",
+   "status": "typed",
+   "stem": "□부터□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000130.A29_5.P2"
+    },
+    {
+     "t": "ref",
+     "uid": "L000130.A29_5.P5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "보존기간3년",
+   "owner": "A33.N1",
+   "src": "L000130.A33",
+   "status": "typed",
+   "stem": "보존기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  }
+ ]
+}

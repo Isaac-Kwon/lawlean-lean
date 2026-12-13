@@ -24,6 +24,8 @@ opaque Jinggyeyocheong1 : World → Entity → Prop
 opaque Cheongwonja2 : World → Entity → Entity → Prop
 opaque Hyeomuijajinsulgihoe1 : World → Entity → Prop
 
+opaque NaiQDodal : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeok : World → Entity → Entity → Prop
 
 opaque Cheongwonsanrimbohojikwonbaechi : World → Entity → Entity → Prop
@@ -144,8 +146,6 @@ opaque Baechijungji : World → Entity → Entity → Prop
 
 opaque Baechiinwongamchukgwawon : World → Entity → Entity → Prop
 
-opaque Nai60sedodal : World → Entity → Prop
-
 opaque Sanrim : World → Entity → Prop
 
 opaque Junyongdaesang : World → Entity → Entity → Prop
@@ -265,7 +265,7 @@ def A7.N1 : NormB (Entity) :=
   { src := "L000394.A7.P1"
     kind := .declaration
     subject := fun w x => (Sanrimbohojikwon w x)
-    cond := fun w x => ((OT.evaluative "국가공무원법 제33조 각 호의 어느 하나에 해당하는 사람" "L000394.A5.P2" w x) ∨ (∃ i : Entity, ((Sanrim w i) ∧ (Baechipyeji w i x))) ∨ (Nai60sedodal w x))
+    cond := fun w x => ((OT.evaluative "국가공무원법 제33조 각 호의 어느 하나에 해당하는 사람" "L000394.A5.P2" w x) ∨ (∃ i : Entity, ((Sanrim w i) ∧ (Baechipyeji w i x))) ∨ (NaiQDodal (.age 60) w x))
     act := fun w x => (Dangyeontoejik w x) }
 
 def A7.N2 : NormB (Entity × Entity) :=

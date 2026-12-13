@@ -1,24 +1,8 @@
 {
  "entries": [
   {
-   "ident": "T2bunui1",
-   "term": "<<2분의1>>"
-  },
-  {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T3myeong",
-   "term": "<<3명>>"
-  },
-  {
-   "ident": "T60peosenteujigeup",
-   "term": "<<60퍼센트지급>>"
-  },
-  {
-   "ident": "T6gaewolinae",
-   "term": "<<6개월이내>>"
+   "ident": "QJigeup",
+   "term": "<<□지급>>"
   },
   {
    "ident": "Gasan",
@@ -43,10 +27,6 @@
   {
    "ident": "Gateunsunwi",
    "term": "<<같은순위>>"
-  },
-  {
-   "ident": "Gateunsunwi2inisang",
-   "term": "<<같은순위2인이상>>"
   },
   {
    "ident": "Gateunsunwija",
@@ -305,10 +285,6 @@
    "term": "<<군인연금15조>>"
   },
   {
-   "ident": "Guninyeongeumbeop34jo",
-   "term": "<<군인연금법34조>>"
-  },
-  {
    "ident": "Guninyeongeumyujok",
    "term": "<<군인연금유족>>"
   },
@@ -437,8 +413,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigangyeonggwa3nyeonsojaebulmyeong",
-   "term": "<<기간경과3년소재불명>>"
+   "ident": "GigangyeonggwaQSojaebulmyeong",
+   "term": "<<기간경과□소재불명>>"
   },
   {
    "ident": "Giganyeonjang",
@@ -457,8 +433,8 @@
    "term": "<<기준소득평균액>>"
   },
   {
-   "ident": "Gijunsodeukpyeonggyunaekui4baeiha",
-   "term": "<<기준소득평균액의4배이하>>"
+   "ident": "GijunsodeukpyeonggyunaekuiQ",
+   "term": "<<기준소득평균액의□>>"
   },
   {
    "ident": "Gijigeup",
@@ -661,8 +637,8 @@
    "term": "<<보훈급여금>>"
   },
   {
-   "ident": "Bokmugigan20nyeonmiman",
-   "term": "<<복무기간20년미만>>"
+   "ident": "BokmugiganQ",
+   "term": "<<복무기간□>>"
   },
   {
    "ident": "Bokmujjaleumgongmuoe",
@@ -749,8 +725,8 @@
    "term": "<<사망군인위한사용>>"
   },
   {
-   "ident": "Samangnal3nyeoninae",
-   "term": "<<사망날3년이내>>"
+   "ident": "SamangnalQ",
+   "term": "<<사망날□>>"
   },
   {
    "ident": "Samangbosanggeum",
@@ -1217,12 +1193,8 @@
    "term": "<<요양기간>>"
   },
   {
-   "ident": "Yoyanggigan2nyeon",
-   "term": "<<요양기간2년>>"
-  },
-  {
-   "ident": "Yoyanggigan2nyeonchogwa",
-   "term": "<<요양기간2년초과>>"
+   "ident": "YoyanggiganQ",
+   "term": "<<요양기간□>>"
   },
   {
    "ident": "Yoyanggiganyeonjang",
@@ -1453,8 +1425,8 @@
    "term": "<<장해해소>>"
   },
   {
-   "ident": "Janghaehaeso25se",
-   "term": "<<장해해소25세>>"
+   "ident": "JanghaehaesoQ",
+   "term": "<<장해해소□>>"
   },
   {
    "ident": "Jaegongmusangyoyang",
@@ -1591,22 +1563,6 @@
   {
    "ident": "Jeongji",
    "term": "<<정지>>"
-  },
-  {
-   "ident": "Je10jojunyong",
-   "term": "<<제10조준용>>"
-  },
-  {
-   "ident": "Je10jojunyongdaesang",
-   "term": "<<제10조준용대상>>"
-  },
-  {
-   "ident": "Je23josanjeonggijun",
-   "term": "<<제23조산정기준>>"
-  },
-  {
-   "ident": "Je37jojunyongdaesang",
-   "term": "<<제37조준용대상>>"
   },
   {
    "ident": "Je3ja",
@@ -1901,8 +1857,8 @@
    "term": "<<퇴직일시금>>"
   },
   {
-   "ident": "Toejikhu6gaewolgyeonggwa",
-   "term": "<<퇴직후6개월경과>>"
+   "ident": "ToejikhuQGyeonggwa",
+   "term": "<<퇴직후□경과>>"
   },
   {
    "ident": "Teuksujikmugongsang",

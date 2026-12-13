@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009205
 open Lawlean Lawlean.Sym
 
-opaque «100분의70» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «갖춤» : World → Entity → Entity → Prop
 opaque «개최» : World → Entity → Prop
@@ -16,7 +15,6 @@ opaque «검사위임/3» : World → Entity → Entity → Entity → Prop
 opaque «검사지원/1» : World → Entity → Prop
 opaque «결의/1» : World → Entity → Prop
 opaque «결의사항» : World → Entity → Entity → Prop
-opaque «결의일부터20일내» : World → Entity → Entity → Prop
 opaque «경영실태평가/1» : World → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
 opaque «공급계약체결» : World → Entity → Prop
@@ -27,9 +25,6 @@ opaque «구성/1» : World → Entity → Prop
 opaque «권리행사목적/1» : World → Entity → Prop
 opaque «금융위원회» : World → Entity → Prop
 opaque «금융위의견청취/1» : World → Entity → Prop
-opaque «기간1년이상1년6개월이하» : World → Entity → Prop
-opaque «기간6개월이내» : World → Entity → Prop
-opaque «기한3일전» : World → Entity → Entity → Prop
 opaque «다른회사» : World → Entity → Prop
 opaque «대리인/1» : World → Entity → Prop
 opaque «등록/1» : World → Entity → Prop
@@ -50,10 +45,8 @@ opaque «보고요구/1» : World → Entity → Prop
 opaque «보고하다/1» : World → Entity → Prop
 opaque «보유» : World → Entity → Entity → Prop
 opaque «부과» : World → Entity → Entity → Entity → Prop
-opaque «부동산등기특별조치법제2조» : World → Entity → Prop
 opaque «분양/1» : World → Entity → Prop
 opaque «비용지원/1» : World → Entity → Prop
-opaque «사업연도말10일전/1» : World → Entity → Prop
 opaque «상법290_3약정» : World → Entity → Prop
 opaque «상법393» : World → Entity → Prop
 opaque «상법415조의2» : World → Entity → Prop
@@ -136,25 +129,6 @@ opaque «점유자/1» : World → Entity → Prop
 opaque «정관으로정하지않음» : World → Entity → Prop
 opaque «정보시스템운영/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제11조의2» : World → Entity → Prop
-opaque «제14조의3» : World → Entity → Prop
-opaque «제14조의7» : World → Entity → Prop
-opaque «제14조의8» : World → Entity → Prop
-opaque «제14조제2항» : World → Entity → Prop
-opaque «제15조» : World → Entity → Prop
-opaque «제15조제2항» : World → Entity → Prop
-opaque «제1항각호» : World → Entity → Prop
-opaque «제20조» : World → Entity → Prop
-opaque «제21조업무위탁가능/1» : World → Entity → Prop
-opaque «제22조의2» : World → Entity → Prop
-opaque «제24조제1항» : World → Entity → Prop
-opaque «제24조제2항» : World → Entity → Prop
-opaque «제25조제1항» : World → Entity → Prop
-opaque «제28조제3항» : World → Entity → Prop
-opaque «제2항제2호» : World → Entity → Prop
-opaque «제44조의3» : World → Entity → Prop
-opaque «제49조제4항» : World → Entity → Prop
-opaque «제8조의2제4항» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제출공시의무/1» : World → Entity → Prop
 opaque «조치통보/3» : World → Entity → Entity → Entity → Prop
@@ -210,7 +184,6 @@ opaque «투자설명서제공/1» : World → Entity → Prop
 opaque «투자한도초과» : World → Entity → Prop
 opaque «특례등록/1» : World → Entity → Prop
 opaque «한도» : World → Entity → Prop
-opaque «한도30퍼센트» : World → Entity → Entity → Prop
 opaque «해산/2» : World → Entity → Entity → Prop
 opaque «허용근거/1» : World → Entity → Prop
 opaque «현물출자/2» : World → Entity → Entity → Prop
@@ -220,6 +193,25 @@ opaque «확인받음» : World → Entity → Entity → Prop
 opaque «확인필요» : World → Entity → Prop
 opaque «회계처리/3» : World → Entity → Entity → Entity → Prop
 opaque «흡수합병/1» : World → Entity → Prop
+
+opaque «□각호» : Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□업무위탁가능» : Quantity.Value → World → Entity → Prop
+opaque «□이사감사» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «개최□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «결의일부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «기한□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사업연도말□전» : Quantity.Value → World → Entity → Prop
+opaque «설립등기후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «제출□후» : Quantity.Value → World → Entity → Entity → Prop
+opaque «처분기간□» : Quantity.Value → World → Entity → Prop
+opaque «최소□» : Quantity.Value → World → Entity → Prop
+opaque «투자□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «한도□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -335,12 +327,6 @@ opaque «보고서검토결과위반» : World → Entity → Entity → Prop
 
 opaque «인가신청» : World → Entity → Prop
 
-opaque «설립등기후6개월이내» : World → Entity → Entity → Prop
-
-opaque «설립등기후10일이내» : World → Entity → Entity → Prop
-
-opaque «제출3개월후» : World → Entity → Entity → Prop
-
 opaque «보고서내용» : World → Entity → Entity → Prop
 
 opaque «대통령령정하는바» : World → Entity → Prop
@@ -434,8 +420,6 @@ opaque «적격성요건충족» : World → Entity → Entity → Prop
 opaque «결격사유» : World → Entity → Prop
 
 opaque «벌금형이상확정» : World → Entity → Entity → Prop
-
-opaque «확정후5년경과» : World → Entity → Entity → Prop
 
 opaque «자금출처재무요건» : World → Entity → Prop
 def «자금출처재무요건».delegated : Delegated Unit :=
@@ -533,17 +517,11 @@ opaque «두다» : World → Entity → Entity → Prop
 
 opaque «법인이사두는경우» : World → Entity → Entity → Prop
 
-opaque «제14조이사감사» : World → Entity → Entity → Prop
-
-opaque «제14조적용» : World → Entity → Prop
-
 opaque «대표하다» : World → Entity → Entity → Prop
 
 opaque «집행하다» : World → Entity → Entity → Prop
 
 opaque «이사회결의거침» : World → Entity → Entity → Prop
-
-opaque «제13조제1항적용» : World → Entity → Prop
 
 opaque «직무범위정함» : World → Entity → Entity → Prop
 
@@ -769,8 +747,6 @@ opaque «위탁업무» : World → Entity → Entity → Prop
 
 opaque «법률허용» : World → Entity → Entity → Prop
 
-opaque «제21조업무위탁가능» : World → Entity → Entity → Prop
-
 opaque «투자운용보호지장없음» : World → Entity → Prop
 def «투자운용보호지장없음».delegated : Delegated Unit :=
   { src := "L009205.A22_3.P3.I3", instrument := "대통령령", what := "투자 운용 및 투자자 보호에 지장이 없는 경우" }
@@ -814,8 +790,6 @@ opaque «발행주식총수» : World → Entity → Entity → Prop
 opaque «최대주주취득» : World → Entity → Entity → Prop
 
 opaque «의결권행사범위제한» : World → Entity → Entity → Prop
-
-opaque «처분기간6개월이내» : World → Entity → Prop
 
 opaque «대통령령비율» : World → Entity → Prop
 def «대통령령비율».delegated : Delegated Unit :=
@@ -1249,8 +1223,6 @@ opaque «명의대여» : World → Entity → Entity → Prop
 
 opaque «업무수행» : World → Entity → Entity → Entity → Prop
 
-opaque «제4조업무» : World → Entity → Prop
-
 opaque «계약» : World → Entity → Prop
 
 opaque «신탁업자» : World → Entity → Prop
@@ -1478,8 +1450,6 @@ opaque «신고요구» : World → Entity → Entity → Entity → Prop
 opaque «제외고지» : World → Entity → Entity → Prop
 
 opaque «신고기간» : World → Entity → Entity → Prop
-
-opaque «최소1개월» : World → Entity → Prop
 
 opaque «부동산투자회사채권자» : World → Entity → Entity → Prop
 
@@ -1731,10 +1701,6 @@ opaque «비용지원» : World → Entity → Entity → Prop
 
 opaque «지정취소» : World → Entity → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
-opaque «제2호해당» : World → Entity → Prop
-
 opaque «보고요구» : World → Entity → Entity → Prop
 
 opaque «하위법령위임사항» : World → Entity → Prop
@@ -1984,7 +1950,7 @@ def A8_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 설립등기일 (e 는 회사 x 의 설립등기일)
     cond := fun w (x, e) => («설립등기일» w e x)
     --| 행위: 설립보고서 (x 는 설립보고서 (자기관리 부동산투자회사의 설립 후 보고서)), 설립보고서제출 (x 는 설립등기일부터 10일 이내 제출되어야 하는 설립보고서), 대통령령정하는바, 국토교통부장관 (x 는 국토교통부장관), 설립등기후10일이내 (사건 a 가 설립등기일부터 10일 이내에 있음)
-    act := fun w (x, e) => (∃ r : Entity, ((«설립보고서» w r) ∧ («설립보고서제출» w r) ∧ («대통령령정하는바» w r) ∧ (∃ g : Entity, ((«국토교통부장관» w g) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e g ∧ Sym.«대상» w e r ∧ («설립등기후10일이내» w e e))))) }
+    act := fun w (x, e) => (∃ r : Entity, ((«설립보고서» w r) ∧ («설립보고서제출» w r) ∧ («대통령령정하는바» w r) ∧ (∃ g : Entity, ((«국토교통부장관» w g) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e g ∧ Sym.«대상» w e r ∧ («설립등기후□» (.bound .le (.period { days := 10 })) w e e))))) }
 
 --| 부동산투자회사법 · L009205.A8_2.P2 · 규범 N2 (obligation)
 def A8_2.N2 : NormB (Entity × Entity) :=
@@ -1995,7 +1961,7 @@ def A8_2.N2 : NormB (Entity × Entity) :=
     --| 조건: 설립보고서 (x 는 설립보고서 (자기관리 부동산투자회사의 설립 후 보고서)), 설립보고서제출일 (e 는 설립보고서를 제출한 날)
     cond := fun w (x, r) => (∃ e0 : Entity, ((«설립보고서» w r) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 r ∧ («설립보고서제출일» w e0 r)))
     --| 행위: 설립이후현황보고서 (x 는 설립 이후의 회사 현황에 관한 보고서), 대통령령정하는바현황, 국토교통부장관 (x 는 국토교통부장관), 제출3개월후 (사건 a 가 설립보고서 제출일부터 3개월 후에 있음)
-    act := fun w (x, r) => (∃ e0 : Entity, (∃ h : Entity, ((«설립이후현황보고서» w h) ∧ («대통령령정하는바현황» w h) ∧ (∃ g : Entity, ((«국토교통부장관» w g) ∧ (∃ e : Entity, (Sym.«행위자» w e x ∧ Sym.«상대방» w e g ∧ Sym.«대상» w e h ∧ («제출3개월후» w e e0)))))))) }
+    act := fun w (x, r) => (∃ e0 : Entity, (∃ h : Entity, ((«설립이후현황보고서» w h) ∧ («대통령령정하는바현황» w h) ∧ (∃ g : Entity, ((«국토교통부장관» w g) ∧ (∃ e : Entity, (Sym.«행위자» w e x ∧ Sym.«상대방» w e g ∧ Sym.«대상» w e h ∧ («제출□후» (.period { months := 3 }) w e e0)))))))) }
 
 --| 부동산투자회사법 · L009205.A8_2.P3 · 규범 N3 (power)
 --| 보고서 내용 검토 결과 판단은 open texture 공익필요에 의존
@@ -2019,7 +1985,7 @@ def A8_2.N4 : NormB (Entity × Entity) :=
     --| 조건: 설립등기일 (e 는 회사 x 의 설립등기일)
     cond := fun w (x, e0) => («설립등기일» w e0 x)
     --| 행위: 인가신청 (e 는 제9조제1항에 따른 인가 신청), 국토교통부장관 (x 는 국토교통부장관), 설립등기후6개월이내 (사건 a 가 설립등기일부터 6개월 이내에 있음)
-    act := fun w (x, e0) => (∃ e : Entity, ((«인가신청» w e) ∧ Sym.«행위자» w e x ∧ (∃ g : Entity, ((«국토교통부장관» w g) ∧ Sym.«상대방» w e g ∧ («설립등기후6개월이내» w e e0))))) }
+    act := fun w (x, e0) => (∃ e : Entity, ((«인가신청» w e) ∧ Sym.«행위자» w e x ∧ (∃ g : Entity, ((«국토교통부장관» w g) ∧ Sym.«상대방» w e g ∧ («설립등기후□» (.bound .le (.period { months := 6 })) w e e0))))) }
 
 --| 부동산투자회사법 · L009205.A9.P1 · 규범 N1 (obligation)
 --| 제2조제1호 종류별 및 대통령령 위임 조건은 상세 생략
@@ -2153,7 +2119,7 @@ def A9.N12 : NormB (Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, e) => («국토교통부장관» w x)
     --| 조건: -
-    cond := fun w (x, e) => (∃ a : Entity, ((«확인필요» w a) ∧ Sym.«행위자» w a x ∧ (∃ auto5 : Entity, ((«제2항제2호» w auto5) ∧ Sym.«대상» w a auto5))))
+    cond := fun w (x, e) => (∃ a : Entity, ((«확인필요» w a) ∧ Sym.«행위자» w a x ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L009205.A9.P2.I2")) ∧ Sym.«대상» w a auto5))))
     --| 행위: 검토의뢰 (사건 e 에서 x 가 사항 y 에 대한 검토를 대통령령으로 정하는 기관에 의뢰한다)
     act := fun w (x, e) => (∃ e : Entity, ((«검토의뢰» w e x) ∧ Sym.«행위자» w e x)) }
 
@@ -2406,7 +2372,7 @@ def A13.N5 : NormB (Entity × Entity) :=
     --| 조건: 이사회 (x 는 회사 y 의 이사회)
     cond := fun w (x, e) => (∃ m : Entity, ((«이사회» w m x) ∧ («개최» w m)))
     --| 행위: 이사회개최통지 (사건 e 는 이사회 개최 일시·장소·안건 등을 감사에게 송부하는 행위), 감사 (x 는 법인·회사 y 의 감사), 개최7일전 (이사회 개최 7일 전)
-    act := fun w (x, e) => (∃ m : Entity, (∃ f : Entity, ((«이사회개최통지/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto9 : Entity, ((«감사/1» w auto9) ∧ Sym.«상대방» w f auto9)) ∧ (Sym.timely "이사회 개최 7일 전" "L009205.A13.P2" w f m)))) }
+    act := fun w (x, e) => (∃ m : Entity, (∃ f : Entity, ((«이사회개최통지/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto9 : Entity, ((«감사/1» w auto9) ∧ Sym.«상대방» w f auto9)) ∧ («개최□전» (.period { days := 7 }) w f m)))) }
 
 --| 부동산투자회사법 · L009205.A14_2.P1 · 규범 N1 (obligation)
 --| 자격 요건을 공인회계사로 한정
@@ -2454,7 +2420,7 @@ def A14_3.N2 : NormB (Entity) :=
     --| 조건: 법인이사 (x 는 법인이사 (정의어, 정의 조문 참조)), 법인이사두는경우 (회사 x 가 제1항에 따라 기관 y 를 두는 경우)
     cond := fun w x => (∃ p : Entity, ((«법인이사» w p) ∧ («법인이사두는경우» w x p)))
     --| 행위: 제14조이사감사 (제14조·제14조의2에 따른 이사·감사 기관 y 가 회사 x 에 있음)
-    act := fun w x => ¬ (∃ z : Entity, («제14조이사감사» w x z)) }
+    act := fun w x => ¬ (∃ z : Entity, («□이사감사» (.ref "L009205.A14") w x z)) }
 
 --| 부동산투자회사법 · L009205.A14_3.P2 · 규범 N3 (obligation)
 --| 수량(법인이사 1인, 감독이사 2명 이상)은 식으로 표현하지 못해 원문 수량 조건을 vocab 에서 별도 처리해야 함
@@ -2478,7 +2444,7 @@ def A14_4.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제14조적용 (x 에 대해 제14조가 적용됨)
-    act := fun w x => ¬ («제14조적용» w x) }
+    act := fun w x => ¬ («□적용» (.ref "L009205.A14") w x) }
 
 --| 부동산투자회사법 · L009205.A14_5.P1 · 규범 N1 (power)
 def A14_5.N1 : NormB (Entity) :=
@@ -2524,7 +2490,7 @@ def A14_5.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제13조제1항적용 (x 에 대해 제13조제1항이 적용된다 (이 경우 적용하지 아니함))
-    act := fun w x => ¬ («제13조제1항적용» w x) }
+    act := fun w x => ¬ («□적용» (.ref "L009205.A13.P1") w x) }
 
 --| 부동산투자회사법 · L009205.A14_5.P3 · 규범 N5 (permission)
 def A14_5.N5 : NormB (Entity × Entity) :=
@@ -2585,7 +2551,7 @@ def A14_8.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 일반청약제공 (사건 e 는 주식을 일반의 청약에 제공하는 행위), 일반청약비율 (c 는 발행 주식 총수 i 의 100분의 30 이상을 일반의 청약에 제공하는 내용)
     act := fun w (x, i, a) => (∃ e c : Entity, ((«일반청약제공» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («일반청약비율» w c i)))
     --| 대체 이행: 임대주택구성 (x 의 총자산 중 y 비율 이상이 임대주택으로 구성됨)
-    alt := fun w (x, i, a) => (∃ auto13 : Entity, ((«100분의70» w auto13) ∧ («임대주택구성» w x auto13))) }
+    alt := fun w (x, i, a) => (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.ratio (mkRat 70 100))) ∧ («임대주택구성» w x auto13))) }
 
 --| 부동산투자회사법 · L009205.A14_8.P3 · 규범 N3 (permission)
 --| 제2항 의무에도 불구하고 일반청약 제공 면제 (국민연금공단 등 50% 이상 인수 또는 임대주택 70% 이상)
@@ -2595,7 +2561,7 @@ def A14_8.N3 : NormB (Entity × Entity) :=
     --| 주체: 부동산투자회사 (x 는 자산을 부동산에 투자하여 운용하는 것을 주된 목적으로 설립된 회사)
     subject := fun w (x, i) => («부동산투자회사» w x)
     --| 조건: 주식 (x 는 회사 y 의 주식), 발행 (x 가 주식 i 를 발행함), 지정주주, 인수매수 (y 가 x 주식 i 를 단독 또는 공동으로 인수·매수함), 임대주택구성 (x 의 총자산 중 y 비율 이상이 임대주택으로 구성됨)
-    cond := fun w (x, i) => ((«주식/1» w i) ∧ («발행» w x i) ∧ ((∃ y : Entity, ((«지정주주» w y) ∧ («인수매수» w y i x))) ∨ (∃ auto14 : Entity, ((«100분의70» w auto14) ∧ («임대주택구성» w x auto14)))))
+    cond := fun w (x, i) => ((«주식/1» w i) ∧ («발행» w x i) ∧ ((∃ y : Entity, ((«지정주주» w y) ∧ («인수매수» w y i x))) ∨ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.ratio (mkRat 70 100))) ∧ («임대주택구성» w x auto14)))))
     --| 행위: 일반청약제공 (사건 e 는 주식을 일반의 청약에 제공하는 행위), 일반청약 (c 는 주식 i 를 일반의 청약에 제공하는 행위의 내용)
     act := fun w (x, i) => ¬ (∃ e c : Entity, ((«일반청약제공» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («일반청약» w c i))) }
 
@@ -2657,7 +2623,7 @@ def A15.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 주식소유한도초과 (x 가 회사 y 의 1인당 주식소유한도를 초과하여 주식을 소유한 상태)
     cond := fun w (x, y, e, k) => («주식소유한도초과» w y k)
     --| 행위: 처분명령 (사건 e 에서 국토교통부장관 x 가 주요 출자자 y 에게 6개월 이내 기간을 정해 주식 처분을 명함)
-    act := fun w (x, y, e, k) => (∃ e : Entity, ((«처분명령» w e x y) ∧ («기간6개월이내» w e)))
+    act := fun w (x, y, e, k) => (∃ e : Entity, ((«처분명령» w e x y) ∧ («기간□» (.bound .le (.period { months := 6 })) w e)))
     --| 면제: -
     exempt := fun w (x, y, e, k) => False }
 
@@ -2671,7 +2637,7 @@ def A15.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 현물출자 (x 는 제19조제2항에 따른 현물출자), 주식소유한도초과 (x 가 회사 y 의 1인당 주식소유한도를 초과하여 주식을 소유한 상태)
     cond := fun w (x, y, k, e) => ((«현물출자/2» w y k) ∧ («주식소유한도초과» w y k))
     --| 행위: 처분명령 (사건 e 에서 국토교통부장관 x 가 주요 출자자 y 에게 6개월 이내 기간을 정해 주식 처분을 명함)
-    act := fun w (x, y, k, e) => (∃ e : Entity, ((«처분명령» w e x y) ∧ («기간1년이상1년6개월이하» w e))) }
+    act := fun w (x, y, k, e) => (∃ e : Entity, ((«처분명령» w e x y) ∧ («기간□□» (.bound .ge (.period { years := 1 })) (.bound .le (.period { years := 1, months := 6 })) w e))) }
 
 --| 부동산투자회사법 · L009205.A16.P1 · 규범 N1 (constitutive)
 --| 적용 배제
@@ -2695,7 +2661,7 @@ def A16.N2 : NormB (Entity × Entity) :=
     --| 조건: 주식소유한도초과 (x 가 회사 y 의 1인당 주식소유한도를 초과하여 주식을 소유한 상태)
     cond := fun w (x, i) => («주식소유한도초과» w x i)
     --| 행위: 준용 (규정 c 를 사건 e 에 준용)
-    act := fun w (x, i) => (∃ auto16 : Entity, ((«제15조제2항» w auto16) ∧ («준용/3» w auto16 x i)))
+    act := fun w (x, i) => (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.ref "L009205.A15.P2")) ∧ («준용/3» w auto16 x i)))
     --| 면제: 국민연금공단 (x 는 국민연금공단), 주주소유한도대상
     exempt := fun w (x, i) => ((«국민연금공단» w x) ∨ («주주소유한도대상» w x)) }
 
@@ -2709,7 +2675,7 @@ def A16.N3 : NormB (Entity) :=
     --| 조건: 임대주택구성비율 (x 의 총자산 중 임대주택 비율이 100분의 70 이상)
     cond := fun w i => («임대주택구성비율» w i)
     --| 행위: 적용 (c 는 조문 y 가 대상 x 에 적용됨)
-    act := fun w i => ¬ (∃ auto17 : Entity, ((«제15조» w auto17) ∧ («적용» w auto17 i))) }
+    act := fun w i => ¬ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.ref "L009205.A15")) ∧ («적용» w auto17 i))) }
 
 --| 부동산투자회사법 · L009205.A17.P1 · 규범 N1 (obligation)
 --| 제공 술어 미선언 — 공통 역할로 처리
@@ -2839,7 +2805,7 @@ def A20_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이사회결의 (e 는 부동산투자회사 y 의 이사회 결의 사항 (사항 목록의 하나)), 반대의사통지 (e 는 주주 x 가 주주총회 전에 회사에 서면으로 결의 반대 의사를 알리는 사건)
     cond := fun w (x, k, a) => (∃ b y : Entity, ((«이사회결의» w a y) ∧ («결의사항» w a y) ∧ («반대의사통지» w b x) ∧ Sym.«행위자» w b x ∧ Sym.«상대방» w b y))
     --| 행위: 매수청구 (e 는 주주 x 가 주식 k 의 매수를 청구하는 사건), 주식 (x 는 회사 y 의 주식)
-    act := fun w (x, k, a) => (∃ e : Entity, ((«매수청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («주식/1» w k) ∧ («결의일부터20일내» w e a))) }
+    act := fun w (x, k, a) => (∃ e : Entity, ((«매수청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («주식/1» w k) ∧ («결의일부터□» (.bound .le (.period { days := 20 })) w e a))) }
 
 --| 부동산투자회사법 · L009205.A20_2.P2 · 규범 N2 (obligation)
 --| 매수청구 기간 종료일 기준 20일
@@ -2970,7 +2936,7 @@ def A22_3.N6 : NormB (Entity × Entity) :=
     --| 행위: -
     act := fun w (x, y) => False
     --| 면제: 법률허용 (이 법 또는 다른 법률이 x 의 겸영을 허용함), 제21조업무위탁가능 (x 가 다른 법률에 따라 제21조제1항 업무를 위탁받을 수 있는 자이며 투자자 보호에 지장이 없다고 인정되어 인가받음), 투자운용보호지장없음 (겸영이 투자 운용 및 투자자 보호에 지장이 없음)
-    exempt := fun w (x, y) => ((«법률허용» w x y) ∨ («제21조업무위탁가능/1» w x) ∨ («투자운용보호지장없음» w x)) }
+    exempt := fun w (x, y) => ((«법률허용» w x y) ∨ («□업무위탁가능» (.ref "L009205.A21") w x) ∨ («투자운용보호지장없음» w x)) }
 
 --| 부동산투자회사법 · L009205.A22_3.P4 · 규범 N7 (obligation)
 def A22_3.N7 : NormB (Entity × Entity) :=
@@ -3014,7 +2980,7 @@ def A22_3.N11 : NormB (Entity) :=
     --| 조건: 영업영위 (x 가 영업 y 를 영위함)
     cond := fun w x => (∃ e : Entity, («영업영위» w e x))
     --| 행위: 요건 (x 는 제5항 각 호의 요건 중 하나)
-    act := fun w x => (∀ r : Entity, (((«요건» w r) ∧ («제1항각호» w r)) → («유지» w x r))) }
+    act := fun w x => (∀ r : Entity, (((«요건» w r) ∧ («□각호» (.ref "L009205.A22_3.P1") w r)) → («유지» w x r))) }
 
 --| 부동산투자회사법 · L009205.A22_3.P9 · 규범 N12 (obligation)
 def A22_3.N12 : NormB (Entity × Entity) :=
@@ -3081,7 +3047,7 @@ def A22_4.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 자산관리회사 (x 는 위탁관리·기업구조조정 부동산투자회사의 위탁을 받아 자산 투자·운용업무를 수행하는 것을 목적으로 제22조의3에 따라 설립된 회사), 주식소유한도초과 (x 가 회사 y 의 1인당 주식소유한도를 초과하여 주식을 소유한 상태)
     cond := fun w (x, i, e) => (∃ y : Entity, ((«자산관리회사» w y) ∧ («주식소유한도초과» w y i)))
     --| 행위: 처분명령 (사건 e 에서 국토교통부장관 x 가 주요 출자자 y 에게 6개월 이내 기간을 정해 주식 처분을 명함), 처분기간6개월이내 (처분 기간이 6개월 이내로 정해짐), 처분방법
-    act := fun w (x, i, e) => (∃ e : Entity, ((«처분명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («처분기간6개월이내» w e) ∧ («처분방법» w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«처분명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («처분기간□» (.bound .le (.period { months := 6 })) w e) ∧ («처분방법» w e))) }
 
 --| 부동산투자회사법 · L009205.A22_5 · 규범 N1 (obligation)
 --| 제22조의3제1항 요건 외에 각 호의 요건을 갖추어 국토교통부장관의 인가를 받아야 함; 세부 요건은 I1~I3 별도 항목
@@ -3291,7 +3257,7 @@ def A26.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 평가서 (x 는 부동산투자자문회사가 작성한 평가서), 개발사업투자액 (x 는 부동산개발사업의 투자액)
     cond := fun w (x, e, r, c) => ((«평가서» w r) ∧ («개발사업투자액» w c))
     --| 행위: 제출사건 (e 는 평가서를 국토교통부장관에게 제출하는 사건), 국토교통부장관 (x 는 국토교통부장관), 투자1개월전 (사건 e 가 투자 시점 c 보다 1개월 이전)
-    act := fun w (x, e, r, c) => (∃ e : Entity, ((«제출사건» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto23 : Entity, ((«국토교통부장관» w auto23) ∧ Sym.«상대방» w e auto23)) ∧ Sym.«대상» w e r ∧ (Sym.timely "부동산개발사업에 투자하기 1개월 전" "L009205.A26.P3" w e c))) }
+    act := fun w (x, e, r, c) => (∃ e : Entity, ((«제출사건» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto23 : Entity, ((«국토교통부장관» w auto23) ∧ Sym.«상대방» w e auto23)) ∧ Sym.«대상» w e r ∧ («투자□전» (.period { months := 1 }) w e c))) }
 
 --| 부동산투자회사법 · L009205.A26_3.P1 · 규범 N1 (permission)
 --| 제1항 각 호 요건을 모두 충족할 것을 전제
@@ -3314,7 +3280,7 @@ def A26_3.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 적용 (c 는 조문 y 가 대상 x 에 적용됨)
-    act := fun w x => (¬ (∃ auto25 : Entity, ((«제14조의8» w auto25) ∧ («적용» w auto25 x))) ∧ ¬ (∃ auto26 : Entity, ((«제15조» w auto26) ∧ («적용» w auto26 x))) ∧ ¬ (∃ auto27 : Entity, ((«제20조» w auto27) ∧ («적용» w auto27 x))) ∧ ¬ (∃ auto28 : Entity, ((«상법제422조» w auto28) ∧ («적용» w auto28 x))) ∧ ¬ (∃ auto29 : Entity, ((«부동산등기특별조치법제2조» w auto29) ∧ («적용» w auto29 x)))) }
+    act := fun w x => (¬ (∃ auto25 : Entity, ((Quantity.denotes w auto25 (.ref "L009205.A14_8")) ∧ («적용» w auto25 x))) ∧ ¬ (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.ref "L009205.A15")) ∧ («적용» w auto26 x))) ∧ ¬ (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.ref "L009205.A20")) ∧ («적용» w auto27 x))) ∧ ¬ (∃ auto28 : Entity, ((«상법제422조» w auto28) ∧ («적용» w auto28 x))) ∧ ¬ (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.ref "L001185.A2")) ∧ («적용» w auto29 x)))) }
 
 --| 부동산투자회사법 · L009205.A26_3.P3 · 규범 N3 (prohibition)
 --| 단서: 토지공급사업시행자와 공급계약 체결 후 영업인가를 받은 경우 제21조·제29조 허용
@@ -3364,7 +3330,7 @@ def A26_3.N6 : NormB (Entity × Entity) :=
     --| 조건: 현물출자주식발행 (사건 e 로 현물출자를 받아 주식을 발행함), 대통령령업무
     cond := fun w (x, e) => (∃ e0 : Entity, ((«현물출자주식발행» w e0 x) ∧ (∃ j : Entity, ((«주식처분취득» w j x) ∨ («대통령령업무» w x)))))
     --| 행위: 차입사채발행 (사건 e 로 자금차입 또는 사채발행을 함), 자기자본 (법인 x 의 자기자본 (자산총액에서 부채총액을 뺀 가액))
-    act := fun w (x, e) => (∃ e : Entity, ((«차입사채발행/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ y : Entity, ((«자기자본» w y x) ∧ («한도30퍼센트» w e y))))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«차입사채발행/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ y : Entity, ((«자기자본» w y x) ∧ («한도□» (.ratio (mkRat 30 100)) w e y))))) }
 
 --| 부동산투자회사법 · L009205.A26_3.P7 · 규범 N7 (prohibition)
 def A26_3.N7 : NormB (Entity × Entity × Entity) :=
@@ -3455,7 +3421,7 @@ def A26_4.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w e => True
     --| 행위: 적용 (c 는 조문 y 가 대상 x 에 적용됨)
-    act := fun w e => ¬ (∃ auto30 : Entity, ((«제8조의2제4항» w auto30) ∧ («적용/1» w auto30))) }
+    act := fun w e => ¬ (∃ auto30 : Entity, ((Quantity.denotes w auto30 (.ref "L009205.A8_2.P4")) ∧ («적용/1» w auto30))) }
 
 --| 부동산투자회사법 · L009205.A26_4.P5 · 규범 N8 (permission)
 --| 주주가 아닌 자에게, 대통령령으로 정하는 방법과 범위에서
@@ -3635,7 +3601,7 @@ def A28.N8 : NormB (Entity × Entity) :=
     --| 조건: 총자산대비매각부동산 (c 는 부동산투자회사 x 의 총자산에서 대통령령 비율 이상을 차지하는 매각 대상 부동산), 배당 (사건 e 에서 회사 x 가 이익을 배당하는 행위의 내용 c)
     cond := fun w (x, e) => (∃ c : Entity, ((«총자산대비매각부동산» w c x) ∧ («배당» w x c)))
     --| 행위: 이사회결의 (e 는 부동산투자회사 y 의 이사회 결의 사항 (사항 목록의 하나)), 사업연도말10일전 (해당 사업연도 말 10일 전까지), 결정 (x 는 결정), 배당예정금액 (c 는 이사회 결의로 정한 배당 예정금액)
-    act := fun w (x, e) => (∃ c : Entity, (∃ e : Entity, ((«이사회결의» w e x) ∧ Sym.«행위자» w e x ∧ («사업연도말10일전/1» w e) ∧ («결정» w e) ∧ («배당예정금액» w c x)))) }
+    act := fun w (x, e) => (∃ c : Entity, (∃ e : Entity, ((«이사회결의» w e x) ∧ Sym.«행위자» w e x ∧ («사업연도말□전» (.period { days := 10 }) w e) ∧ («결정» w e) ∧ («배당예정금액» w c x)))) }
 
 --| 부동산투자회사법 · L009205.A28.P5 · 규범 N9 (declaration)
 def A28.N9 : NormB (Entity × Entity) :=
@@ -3820,7 +3786,7 @@ def A34_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 허용근거 (x 의 업무 i 가 이 법 또는 다른 법령에 따른 것이다), 명의대여 (사건 e 에서 x 가 자기 명의를 y 에게 대여한다)
     cond := fun w (x, e, y, a) => (¬ («허용근거/1» w x) ∧ («명의대여/3» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)
     --| 행위: 업무수행 (사건 e 에서 y 가 x 의 명의로 업무 a 를 수행한다), 제4조업무 (제4조에 따른 업무)
-    act := fun w (x, e, y, a) => (∃ f : Entity, ((«업무수행/4» w f y x a) ∧ («제4조업무» w a) ∧ Sym.«대상» w f a)) }
+    act := fun w (x, e, y, a) => (∃ f : Entity, ((«업무수행/4» w f y x a) ∧ («□업무» (.ref "L009205.A4") w a) ∧ Sym.«대상» w f a)) }
 
 --| 부동산투자회사법 · L009205.A35.P1 · 규범 N1 (obligation)
 --| 대통령령 방식 조건은 delegation 으로 처리
@@ -4065,7 +4031,7 @@ def A41.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보고사유 (x 는 제41조제1항 각 호의 보고 사유), 사유발생 (사유 a 가 개체 x 에 발생한다)
     cond := fun w (x, e, a) => ((«보고사유» w a) ∧ («사유발생» w a x))
     --| 행위: 보고받다 (사건 e 에서 x 가 y 를 보고받는다), 10일이내 (그 발생일부터 10일 이내에)
-    act := fun w (x, e, a) => (∃ e : Entity, ((«보고받다» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (Sym.timely "그 발생일부터 10일 이내에" "L009205.A41.P1" w a e))) }
+    act := fun w (x, e, a) => (∃ e : Entity, ((«보고받다» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (Quantity.span .le ({ days := 10 }) w a e))) }
 
 --| 부동산투자회사법 · L009205.A41.P2 · 규범 N2 (obligation)
 def A41.N2 : NormB (Entity × Entity × Entity) :=
@@ -4076,7 +4042,7 @@ def A41.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 자산관리보고사유 (x 는 제41조제2항 각 호의 보고 사유), 사유발생 (사유 a 가 개체 x 에 발생한다)
     cond := fun w (x, e, a) => ((«자산관리보고사유» w a) ∧ («사유발생» w a x))
     --| 행위: 보고받다 (사건 e 에서 x 가 y 를 보고받는다), 10일이내 (그 발생일부터 10일 이내에)
-    act := fun w (x, e, a) => (∃ e : Entity, ((«보고받다» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (Sym.timely "그 발생일부터 10일 이내에" "L009205.A41.P1" w a e))) }
+    act := fun w (x, e, a) => (∃ e : Entity, ((«보고받다» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (Quantity.span .le ({ days := 10 }) w a e))) }
 
 --| 부동산투자회사법 · L009205.A41.P3 · 규범 N3 (power)
 def A41.N3 : NormB (Entity × Entity × Entity) :=
@@ -4122,7 +4088,7 @@ def A42_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, y, i) => ((«출입예정» w x i) ∧ («출입날짜» w x i))
     --| 행위: 출입예정통지 (e 는 공무원 x 가 날 y 의 3일 전까지 토지등 i 의 소유자·점유자·관리인에게 일시와 장소를 알리는 사건), 소유자 (x 는 물건 y 의 소유자), 점유자 (x 는 물건 y 의 점유자), 관리인 (x 는 토지등의 관리인)
-    act := fun w (x, e, y, i) => (∃ c : Entity, ((«출입예정통지» w c x i) ∧ («기한3일전» w c i) ∧ (∀ z : Entity, (((«소유자» w z i) ∨ («점유자» w z i) ∨ («관리인» w z)) → (Sym.«상대방» w c z ∧ (∃ auto38 : Entity, ((«일시와장소» w auto38) ∧ Sym.«내용» w c auto38))))))) }
+    act := fun w (x, e, y, i) => (∃ c : Entity, ((«출입예정통지» w c x i) ∧ («기한□전» (.period { days := 3 }) w c i) ∧ (∀ z : Entity, (((«소유자» w z i) ∨ («점유자» w z i) ∨ («관리인» w z)) → (Sym.«상대방» w c z ∧ (∃ auto38 : Entity, ((«일시와장소» w auto38) ∧ Sym.«내용» w c auto38))))))) }
 
 --| 부동산투자회사법 · L009205.A42_2.P3 · 규범 N3 (prohibition)
 def A42_2.N3 : NormB (Entity × Entity × Entity) :=
@@ -4181,7 +4147,7 @@ def A44_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 부동산투자회사 (x 는 자산을 부동산에 투자하여 운용하는 것을 주된 목적으로 설립된 회사), 취임 (c 는 사건 k 로 청산인이 취임한 것)
     cond := fun w (x, i, a, e) => ((«부동산투자회사» w i) ∧ («취임» w a i) ∧ Sym.«행위자» w a x)
     --| 행위: 1개월이내 (취임한 날부터 1개월 이내에), 부동산투자회사채권자 (y 는 부동산투자회사 x 의 채권자), 신고요구 (e 는 채권자 y 에게 채권 c 를 일정 기간 내 신고할 것을 요구하는 최고 사건), 공고 (사건 e 에서 내용 c 를 관보 및 인터넷 홈페이지 등에 공고함), 제외고지 (e 는 미신고 시 청산에서 제외된다는 사실을 알리는 사건)
-    act := fun w (x, i, a, e) => (∃ c : Entity, ((«최고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ (Sym.timely "취임한 날부터 1개월 이내에" "L009205.A44_2" w a e) ∧ (∀ y : Entity, ((«부동산투자회사채권자» w y i) → (∃ e2 : Entity, ((«신고요구» w e2 y c) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ («공고/1» w e2) ∧ («제외고지» w e2 y))))))) }
+    act := fun w (x, i, a, e) => (∃ c : Entity, ((«최고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ months := 1 }) w a e) ∧ (∀ y : Entity, ((«부동산투자회사채권자» w y i) → (∃ e2 : Entity, ((«신고요구» w e2 y c) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ («공고/1» w e2) ∧ («제외고지» w e2 y))))))) }
 
 --| 부동산투자회사법 · L009205.A44_2 · 규범 N2 (obligation)
 --| '이 경우' 는 N1 의 최고 절차를 가리키는 지시 표현으로 cond 에 담음
@@ -4193,7 +4159,7 @@ def A44_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 부동산투자회사 (x 는 자산을 부동산에 투자하여 운용하는 것을 주된 목적으로 설립된 회사), 신고기간 (c 는 채권 신고기간, y 는 그 기간)
     cond := fun w (x, i, c) => ((«부동산투자회사» w i) ∧ («신고기간» w c i) ∧ («이경우» w c))
     --| 행위: 최소1개월 (c 는 1개월 이상의 기간)
-    act := fun w (x, i, c) => («최소1개월» w c) }
+    act := fun w (x, i, c) => («최소□» (.period { months := 1 }) w c) }
 
 --| 부동산투자회사법 · L009205.A44_3.P1 · 규범 N1 (constitutive)
 --| ‘법인이사 및 감독이사를 둔’ 을 주체의 속성으로 처리; 청산인회구성 은 청산인·청산감독인 구성의 원시 술어로 쓰는 것이 원문에 가깝다
@@ -4252,7 +4218,7 @@ def A45.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 부동산투자회사 (x 는 자산을 부동산에 투자하여 운용하는 것을 주된 목적으로 설립된 회사), 절차마침 (x 가 상법 제298조·제300조에 따른 절차를 마침 (e 는 그 시점))
     cond := fun w (x, i, a) => ((«부동산투자회사» w x) ∧ («절차마침» w a x))
     --| 행위: 설립등기 (x 는 회사의 설립등기), 2주이내 (2주 이내)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«설립등기» w e) ∧ Sym.«행위자» w e x ∧ (Sym.timely "2주 이내" "L009205.A45.P1" w a e))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«설립등기» w e) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ weeks := 2 }) w a e))) }
 
 --| 부동산투자회사법 · L009205.A45.P3 · 규범 N2 (obligation)
 def A45.N2 : NormB (Entity × Entity) :=
@@ -4390,7 +4356,7 @@ def A49.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 부동산투자회사 (x 는 자산을 부동산에 투자하여 운용하는 것을 주된 목적으로 설립된 회사), 위탁받음 (x 는 y 로부터 자산의 투자·운용을 위탁받은 자), 요건충족 (주체 x 가 제1항 각 호의 요건을 갖춤)
     cond := fun w (x, y, i, a) => ((«부동산투자회사» w y) ∧ («위탁받음» w x y) ∧ («요건충족» w y i) ∧ («인지» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i)
     --| 행위: 보고 (사건 e 에서 협회가 업무 사항을 국토교통부장관에게 보고함), 국토교통부장관 (x 는 국토교통부장관), 사실 (x 는 제5항 해당 사실), 기한2주 (사건 a 이후 사건 e 가 2주 이내에 일어난다), 보고방법
-    act := fun w (x, y, i, a) => (∃ e c : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto52 : Entity, ((«국토교통부장관» w auto52) ∧ Sym.«상대방» w e auto52)) ∧ Sym.«내용» w e c ∧ («사실» w c) ∧ (Sym.timely "2주일 이내에" "L009205.A49.P6" w a e) ∧ («보고방법» w c))) }
+    act := fun w (x, y, i, a) => (∃ e c : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto52 : Entity, ((«국토교통부장관» w auto52) ∧ Sym.«상대방» w e auto52)) ∧ Sym.«내용» w e c ∧ («사실» w c) ∧ (Quantity.span .le ({ weeks := 2 }) w a e) ∧ («보고방법» w c))) }
 
 --| 부동산투자회사법 · L009205.A49.P6 · 규범 N7 (obligation)
 def A49.N7 : NormB (Entity × Entity × Entity) :=
@@ -4435,7 +4401,7 @@ def A49_2.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 적용제외 (조문 y 가 회사 x 에 적용되지 않는다)
-    act := fun w x => (¬ (∃ auto54 : Entity, ((«제14조의8» w auto54) ∧ («적용제외» w x auto54))) ∧ ¬ (∃ auto55 : Entity, ((«제15조» w auto55) ∧ («적용제외» w x auto55))) ∧ ¬ (∃ auto56 : Entity, ((«제24조제1항» w auto56) ∧ («적용제외» w x auto56))) ∧ ¬ (∃ auto57 : Entity, ((«제24조제2항» w auto57) ∧ («적용제외» w x auto57))) ∧ ¬ (∃ auto58 : Entity, ((«제25조제1항» w auto58) ∧ («적용제외» w x auto58)))) }
+    act := fun w x => (¬ (∃ auto54 : Entity, ((Quantity.denotes w auto54 (.ref "L009205.A14_8")) ∧ («적용제외» w x auto54))) ∧ ¬ (∃ auto55 : Entity, ((Quantity.denotes w auto55 (.ref "L009205.A15")) ∧ («적용제외» w x auto55))) ∧ ¬ (∃ auto56 : Entity, ((Quantity.denotes w auto56 (.ref "L009205.A24.P1")) ∧ («적용제외» w x auto56))) ∧ ¬ (∃ auto57 : Entity, ((Quantity.denotes w auto57 (.ref "L009205.A24.P2")) ∧ («적용제외» w x auto57))) ∧ ¬ (∃ auto58 : Entity, ((Quantity.denotes w auto58 (.ref "L009205.A25.P1")) ∧ («적용제외» w x auto58)))) }
 
 --| 부동산투자회사법 · L009205.A49_2.P4 · 규범 N4 (constitutive)
 --| 위탁관리→기업구조조정 치환은 issues
@@ -4447,7 +4413,7 @@ def A49_2.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용 (규정 c 를 사건 e 에 준용)
-    act := fun w x => ((∃ auto59 : Entity, ((«제11조의2» w auto59) ∧ («준용» w x auto59))) ∧ (∃ auto60 : Entity, ((«제14조제2항» w auto60) ∧ («준용» w x auto60))) ∧ (∃ auto61 : Entity, ((«제14조의3» w auto61) ∧ («준용» w x auto61))) ∧ (∃ auto62 : Entity, ((«제14조의7» w auto62) ∧ («준용» w x auto62))) ∧ (∃ auto63 : Entity, ((«제22조의2» w auto63) ∧ («준용» w x auto63))) ∧ (∃ auto64 : Entity, ((«제28조제3항» w auto64) ∧ («준용» w x auto64))) ∧ (∃ auto65 : Entity, ((«제44조의3» w auto65) ∧ («준용» w x auto65))) ∧ (∃ auto66 : Entity, ((«제49조제4항» w auto66) ∧ («준용» w x auto66)))) }
+    act := fun w x => ((∃ auto59 : Entity, ((Quantity.denotes w auto59 (.ref "L009205.A11_2")) ∧ («준용» w x auto59))) ∧ (∃ auto60 : Entity, ((Quantity.denotes w auto60 (.ref "L009205.A14.P2")) ∧ («준용» w x auto60))) ∧ (∃ auto61 : Entity, ((Quantity.denotes w auto61 (.ref "L009205.A14_3")) ∧ («준용» w x auto61))) ∧ (∃ auto62 : Entity, ((Quantity.denotes w auto62 (.ref "L009205.A14_7")) ∧ («준용» w x auto62))) ∧ (∃ auto63 : Entity, ((Quantity.denotes w auto63 (.ref "L009205.A22_2")) ∧ («준용» w x auto63))) ∧ (∃ auto64 : Entity, ((Quantity.denotes w auto64 (.ref "L009205.A28.P3")) ∧ («준용» w x auto64))) ∧ (∃ auto65 : Entity, ((Quantity.denotes w auto65 (.ref "L009205.A44_3")) ∧ («준용» w x auto65))) ∧ (∃ auto66 : Entity, ((Quantity.denotes w auto66 (.ref "L009205.A49.P4")) ∧ («준용» w x auto66)))) }
 
 --| 부동산투자회사법 · L009205.A49_2.P5 · 규범 N5 (constitutive)
 def A49_2.N5 : NormB (Entity × Entity × Entity) :=
@@ -4693,7 +4659,7 @@ def A49_9.N10 : NormB (Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y) => («국토교통부장관» w x)
     --| 조건: 지원센터 (x 는 국토교통부장관이 지정한 부동산투자회사 지원센터), 제1호해당 (x 는 거짓이나 부정한 방법으로 지정을 받은 지원센터)
-    cond := fun w (x, y) => ((«지원센터» w y) ∧ («제1호해당» w y))
+    cond := fun w (x, y) => ((«지원센터» w y) ∧ («□해당» (.ref "L009205.A49_9.P4.I1") w y))
     --| 행위: 지정취소 (사건 e 는 지원센터 지정을 취소하는 행위)
     act := fun w (x, y) => (∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -4704,7 +4670,7 @@ def A49_9.N11 : NormB (Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y) => («국토교통부장관» w x)
     --| 조건: 지원센터 (x 는 국토교통부장관이 지정한 부동산투자회사 지원센터), 제2호해당 (x 는 지정받은 사항을 위반하여 제2항 업무 이외의 업무를 수행한 지원센터)
-    cond := fun w (x, y) => ((«지원센터» w y) ∧ («제2호해당» w y))
+    cond := fun w (x, y) => ((«지원센터» w y) ∧ («□해당» (.ref "L009205.A49_9.P4.I2") w y))
     --| 행위: 지정취소 (사건 e 는 지원센터 지정을 취소하는 행위)
     act := fun w (x, y) => (∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 

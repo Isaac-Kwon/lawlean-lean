@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012490
 open Lawlean Lawlean.Sym
 
-opaque «20일» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «7일» : World → Entity → Prop
 opaque «경비지원/1» : World → Entity → Prop
 opaque «공립문학관설립/1» : World → Entity → Prop
 opaque «국제교류촉진/1» : World → Entity → Prop
@@ -62,6 +59,10 @@ opaque «지원/1» : World → Entity → Prop
 opaque «지원/3» : World → Entity → Entity → Entity → Prop
 opaque «통지/1» : World → Entity → Prop
 opaque «협력» : World → Entity → Prop
+
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+
+opaque «기부금품법5조2항본문특례» : World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -339,8 +340,6 @@ def «중요사항».delegated : Delegated Unit :=
 
 opaque «소관기관협의» : World → Entity → Entity → Entity → Prop
 
-opaque «제23조사항» : World → Entity → Prop
-
 opaque «승인취소» : World → Entity → Entity → Prop
 
 opaque «사실통지» : World → Entity → Entity → Entity → Prop
@@ -518,8 +517,6 @@ opaque «자발기탁금품» : World → Entity → Prop
 opaque «국공립문학관» : World → Entity → Prop
 
 opaque «기부기증있음» : World → Entity → Prop
-
-opaque «기부금품법5조2항본문특례» : World → Entity → Entity → Prop
 
 opaque «절차관리방법» : World → Entity → Prop
 def «절차관리방법».delegated : Delegated Unit :=
@@ -774,7 +771,7 @@ def A7.N8 : NormB (Entity × Entity) :=
     --| 주체: 위원 (y 는 정책위원회 x 의 위원)
     subject := fun w (y, b) => («위원» w b y)
     --| 조건: 임기 (위원 y 의 임기는 3년)
-    cond := fun w (y, b) => (∃ auto4 : Entity, ((«3년» w auto4) ∧ («임기» w y auto4)))
+    cond := fun w (y, b) => (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 3 })) ∧ («임기» w y auto4)))
     --| 행위: 연임 (위원 y 가 임기 만료 후 다시 위원으로 재임명될 수 있음)
     act := fun w (y, b) => («연임» w y b) }
 
@@ -1147,7 +1144,7 @@ def A22.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, c, s, y) => («시도지사» w x)
     --| 조건: 설립계획 (x 는 문학관의 설립 계획), 제23조사항 (x 는 제23조제1항 각 호 해당 사항)
-    cond := fun w (x, c, s, y) => ((«설립계획» w c) ∧ («제23조사항» w s))
+    cond := fun w (x, c, s, y) => ((«설립계획» w c) ∧ («□사항» (.ref "L012490.A23") w s))
     --| 행위: 소관기관협의 (e 는 설립계획 c 에 대해 사항 s 의 소관 행정기관 y 와 협의하는 행위)
     act := fun w (x, c, s, y) => (∃ e : Entity, ((«소관기관협의» w e c s) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c)) }
 
@@ -1295,7 +1292,7 @@ def A27.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 등록취소사실 (사건 e 는 문학관 k 의 등록이 취소된 사건), 문학관대표자 (x 는 문학관의 대표자)
     cond := fun w (x, k, e) => ((«등록취소사실» w e k) ∧ («문학관대표자» w x))
     --| 행위: 등록증 (x 는 등록증), 반납 (사건 e 로 x 가 등록증 c 를 반납한다), 기한7일이내 (7일 이내에)
-    act := fun w (x, k, e) => (∃ c : Entity, ((«등록증» w c) ∧ («반납» w e c) ∧ (Sym.timely "7일 이내에" "L012490.A27.P2" w e c))) }
+    act := fun w (x, k, e) => (∃ c : Entity, ((«등록증» w c) ∧ («반납» w e c) ∧ (Quantity.span .le ({ days := 7 }) w e c))) }
 
 --| 문학진흥법 · L012490.A27.P3 · 규범 N3 (prohibition)
 --| 주체 미명시: 제1항에 따라 문학관 등록이 취소되면 취소된 날부터 2년 이내 재등록 불가
@@ -1319,7 +1316,7 @@ def A28.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 운영현황 (x 는 국립문학관 또는 관할 등록 문학관의 관리ㆍ운영, 관람료와 이용료, 지도ㆍ감독 현황 등 운영 현황), 관할 (x (법원) 는 사건 y 를 관할한다)
     cond := fun w (x, i, e) => ((«운영현황» w i) ∧ («관할» w x i))
     --| 행위: 문화체육관광부장관 (x 는 문화체육관광부장관), 보고대상현황 (c 는 사건 k 로 보고되는 운영 현황)
-    act := fun w (x, i, e) => (∃ e c : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«문화체육관광부장관» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ Sym.«내용» w e c ∧ («보고대상현황» w c i) ∧ (∃ auto7 : Entity, ((«20일» w auto7) ∧ («기한내» w e auto7))))) }
+    act := fun w (x, i, e) => (∃ e c : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«문화체육관광부장관» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ Sym.«내용» w e c ∧ («보고대상현황» w c i) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { days := 20 })) ∧ («기한내» w e auto7))))) }
 
 --| 문학진흥법 · L012490.A28.P2 · 규범 N2 (obligation)
 def A28.N2 : NormB (Entity × Entity × Entity) :=
@@ -1330,7 +1327,7 @@ def A28.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 처분 (x 가 처분 k 를 한다), 등록처분사실 (c 는 사건 k 에 관한 처분 사실(제21조 등록, 제24조제4항 또는 제27조제1항 등록취소))
     cond := fun w (x, k, e) => ((«처분» w x k) ∧ ((«등록처분사실/1» w k) ∨ («등록취소처분사실» w k)))
     --| 행위: 문화체육관광부장관 (x 는 문화체육관광부장관), 등록처분사실 (c 는 사건 k 에 관한 처분 사실(제21조 등록, 제24조제4항 또는 제27조제1항 등록취소))
-    act := fun w (x, k, e) => (∃ e c : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«문화체육관광부장관» w auto8) ∧ Sym.«상대방» w e auto8)) ∧ Sym.«내용» w e c ∧ («등록처분사실» w c k) ∧ (∃ auto9 : Entity, ((«7일» w auto9) ∧ («기한내» w e auto9))))) }
+    act := fun w (x, k, e) => (∃ e c : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«문화체육관광부장관» w auto8) ∧ Sym.«상대방» w e auto8)) ∧ Sym.«내용» w e c ∧ («등록처분사실» w c k) ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { days := 7 })) ∧ («기한내» w e auto9))))) }
 
 --| 문학진흥법 · L012490.A29 · 규범 N1 (obligation)
 --| 주체는 각 처분의 주체로 해석; 문언상 '각자' 또는 '한 명' 여부는 불명확하나 처분 주체가 청문 의무를 짐

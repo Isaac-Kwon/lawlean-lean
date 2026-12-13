@@ -1,0 +1,52 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3조제5호납세의무자",
+   "owner": "A8.N4",
+   "src": "L001569.A8.P2.I3",
+   "status": "typed",
+   "stem": "□납세의무자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001569.A3.I5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "분납세액초과500만",
+   "owner": "A9.N2",
+   "reason": "digits not understood: '500'",
+   "src": "L001569.A9.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3조각호납세의무자",
+   "owner": "A9_2.N1",
+   "src": "L001569.A9_2",
+   "status": "typed",
+   "stem": "□각호납세의무자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001569.A3"
+    }
+   ]
+  }
+ ]
+}

@@ -50,6 +50,9 @@ opaque «파» : World → Entity → Prop
 opaque «품질인증/1» : World → Entity → Prop
 opaque «행사교육홍보/1» : World → Entity → Prop
 
+opaque «□사업자단체장» : Quantity.Value → World → Entity → Prop
+opaque «□요건» : Quantity.Value → World → Entity → Prop
+
 opaque «정하다» : World → Entity → Entity → Prop
 
 opaque «강화» : World → Entity → Entity → Prop
@@ -156,8 +159,6 @@ opaque «김치산업관련» : World → Entity → Prop
 
 opaque «김치산업진흥필요» : World → Entity → Prop
 
-opaque «제18조사업자단체장» : World → Entity → Prop
-
 opaque «기관» : World → Entity → Prop
 
 opaque «지방자치단체» : World → Entity → Prop
@@ -256,8 +257,6 @@ def «대통령령위임사항».delegated : Delegated Unit :=
 
 opaque «준용» : World → Entity → Entity → Prop
 
-opaque «식품산업진흥법20조» : World → Entity → Prop
-
 opaque «규격화기준표시방법» : World → Entity → Prop
 
 opaque «해외개척» : World → Entity → Entity → Prop
@@ -303,8 +302,6 @@ opaque «김치의날취지» : World → Entity → Prop
 opaque «행사교육홍보» : World → Entity → Entity → Prop
 
 opaque «품질인증» : World → Entity → Entity → Prop
-
-opaque «식품산업진흥법제22조요건» : World → Entity → Prop
 
 opaque «김치» : World → Entity → Prop
 
@@ -562,7 +559,7 @@ def A9.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 통계조사필요인정 (x 가 통계조사에 필요하다고 인정하는 상태 (인정 주체 x, 대상 k))
     cond := fun w (x, y, i, k) => («통계조사필요인정» w x k)
     --| 행위: 자료정보제공요청 (e 는 사건으로, 행위자 x 가 상대방 y 에게 자료 및 정보 i 의 제공을 요청하는 것), 관계기관 (x 는 관계 중앙행정기관의 장, 지방자치단체의 장, 공공기관의 장, 관련 산업의 사업자 또는 사업자단체의 장 중 하나), 제18조사업자단체장 (x 는 제18조에 따라 설립된 단체의 장)
-    act := fun w (x, y, i, k) => (∃ e : Entity, ((«자료정보제공요청» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ ((«관계기관» w y) ∨ («제18조사업자단체장» w y)))) }
+    act := fun w (x, y, i, k) => (∃ e : Entity, ((«자료정보제공요청» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ ((«관계기관» w y) ∨ («□사업자단체장» (.ref "L011429.A18") w y)))) }
 
 --| 김치산업 진흥법 · L011429.A9.P3 · 규범 N4 (obligation)
 --| 특별한 사정은 개체 b 로 존재 양화; 제공면제사유 술어는 원문 '특별한 사정이 없으면' 의 관계를 기술
@@ -867,7 +864,7 @@ def A21.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, e, y) => («농림축산식품부장관» w x)
     --| 조건: 김치 (x 는 배추 등 채소류를 주원료로 절임·양념혼합공정을 거쳐 그대로 또는 발효시켜 제조한 김치), 품질향상목적 (e 의 목적이 김치의 품질향상·생산장려·소비자 보호인지 여부 (불확정)), 식품산업진흥법제22조요건 (e 가 「식품산업진흥법」 제22조에 따른 절차·요건을 따르는 경우 (참조 조문 해소 결과 필요))
-    cond := fun w (x, e, y) => ((«김치» w y) ∧ (OT.evaluative "김치의 품질향상, 생산장려 및 소비자 보호를 위하여" "L011429.A21" w e) ∧ («식품산업진흥법제22조요건» w e))
+    cond := fun w (x, e, y) => ((«김치» w y) ∧ (OT.evaluative "김치의 품질향상, 생산장려 및 소비자 보호를 위하여" "L011429.A21" w e) ∧ («□요건» (.ref "L010607.A22") w e))
     --| 행위: 품질인증 (e 는 개체 y 에 대한 품질인증 행위 (사건 e, 대상 y))
     act := fun w (x, e, y) => (∃ e : Entity, ((«품질인증/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 

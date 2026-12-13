@@ -14,10 +14,11 @@ opaque Sayongja1 : World → Entity → Prop
 opaque Seungin : World → Entity → Entity → Entity → Prop
 opaque Sichaeksurip1 : World → Entity → Prop
 opaque Witakbojo3 : World → Entity → Entity → Entity → Prop
-opaque Je2hanggakhosaeop : World → Entity → Prop
 opaque Hyeopjo : World → Entity → Entity → Prop
 opaque Hoegyejaesanbogo3 : World → Entity → Entity → Entity → Prop
 opaque Hoegyejaesansahang : World → Entity → Prop
+
+opaque QGakhosaeop : Quantity.Value → World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -225,7 +226,7 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L011203.A6.P3"
     kind := .permission
     subject := fun w (x, i, y) => (Gukga w x)
-    cond := fun w (x, i, y) => ((Saeop w i) ∧ (Jaedan w y) ∧ (Je2hanggakhosaeop w i))
+    cond := fun w (x, i, y) => ((Saeop w i) ∧ (Jaedan w y) ∧ (QGakhosaeop (.ref "L011203.A6.P2") w i))
     act := fun w (x, i, y) => ((Witaksaeop w y i) ∨ (∃ b : Entity, (Bojodaesangbiyong w y b)))
     exempt := fun w (x, i, y) => False }
 

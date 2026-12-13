@@ -53,6 +53,9 @@ opaque «허가자» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «회계감사받다/1» : World → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «다음사업연도□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «효율적관리» : World → Entity → Entity → Prop
 
 opaque «폐기물적정처리» : World → Entity → Prop
@@ -450,8 +453,6 @@ opaque «비밀누설위반» : World → Entity → Prop
 opaque «직무비밀» : World → Entity → Prop
 
 opaque «위반자» : World → Entity → Prop
-
-opaque «제11조위반» : World → Entity → Entity → Prop
 
 opaque «과태료부과» : World → Entity → Entity → Prop
 
@@ -1420,7 +1421,7 @@ def A27.N1 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 결산서 (x 는 매 사업연도의 결산서이다)
     cond := fun w (x, d, r, e1, e2, e3) => ((«결산서» w d) ∧ («매사업연도» w d))
     --| 행위: 작성 (행위자 x 가 대상 y 를 작성함), 회계감사받다 (사건 e 에서 행위자가 기후에너지환경부장관이 지정하는 공인회계사의 회계감사를 받는다), 기후에너지환경부장관 (x 는 기후에너지환경부장관), 공인회계사지정 (기후에너지환경부장관 b 이 공인회계사를 회계감사인으로 지정한다 (x 는 지정된 공인회계사)), 제출 (사건 e 에서 행위자가 대상 문서를 상대방에게 제출한다), 다음사업연도2월말일 (사건 e 가 다음 사업연도 2월 말일까지 이루어짐)
-    act := fun w (x, d, r, e1, e2, e3) => (∃ e1 : Entity, ((«작성/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 d ∧ (∃ e2 : Entity, ((«회계감사받다/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 d ∧ (∃ b : Entity, ((«기후에너지환경부장관» w b) ∧ («공인회계사지정» w b r) ∧ («제출/1» w e3) ∧ Sym.«행위자» w e3 x ∧ Sym.«대상» w e3 d ∧ (∃ b2 : Entity, ((«기후에너지환경부장관» w b2) ∧ Sym.«상대방» w e3 b2 ∧ (Sym.evaluative2 "다음 사업연도 2월 말일까지" "L002032.A27" w e3 e3))))))))) }
+    act := fun w (x, d, r, e1, e2, e3) => (∃ e1 : Entity, ((«작성/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 d ∧ (∃ e2 : Entity, ((«회계감사받다/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 d ∧ (∃ b : Entity, ((«기후에너지환경부장관» w b) ∧ («공인회계사지정» w b r) ∧ («제출/1» w e3) ∧ Sym.«행위자» w e3 x ∧ Sym.«대상» w e3 d ∧ (∃ b2 : Entity, ((«기후에너지환경부장관» w b2) ∧ Sym.«상대방» w e3 b2 ∧ («다음사업연도□» (.dayOfYear 2 0) w e3 e3))))))))) }
 
 --| 수도권매립지관리공사의 설립 및 운영 등에 관한 법률 · L002032.A28.P1.I1 · 규범 N1 (declaration)
 --| 제19조에 따른 공사 사업 한정; 지도·감독 방식은 원문에 없음
@@ -1484,7 +1485,7 @@ def A30.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => True
     --| 조건: 위반자 (x 는 제11조를 위반한 자), 제11조위반 (x 가 제11조(유사 명칭 사용 금지)를 위반함(i 는 그 사용 행위))
-    cond := fun w (x, i) => ((«위반자» w x) ∧ («제11조위반» w x i))
+    cond := fun w (x, i) => ((«위반자» w x) ∧ («□위반» (.ref "L002032.A11") w x i))
     --| 행위: 과태료부과 (사건 e 로 x 에게 과태료를 부과함)
     act := fun w (x, i) => (∃ e : Entity, ((«과태료부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e i)) }
 
@@ -1507,7 +1508,8 @@ def A29_2 : SanctionB :=
     --| 부과 요건: 직무비밀 (c 는 직무상 알게 된 비밀), 비밀누설위반 (x 는 제17조의2(비밀누설 금지 등)를 위반한 행위를 했다)
     trigger := fun w x => (∃ i k : Entity, ((«직무비밀» w i) ∧ («비밀누설위반» w x)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수도권매립지관리공사의 설립 및 운영 등에 관한 법률 · L002032.A29_2 · 벌금 (필수, 법원)
 def A29_2.«벌금» : SanctionB :=
@@ -1517,7 +1519,8 @@ def A29_2.«벌금» : SanctionB :=
     --| 부과 요건: 직무비밀 (c 는 직무상 알게 된 비밀), 비밀누설위반 (x 는 제17조의2(비밀누설 금지 등)를 위반한 행위를 했다)
     trigger := fun w x => (∃ i k : Entity, ((«직무비밀» w i) ∧ («비밀누설위반» w x)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수도권매립지관리공사의 설립 및 운영 등에 관한 법률 · L002032 · 과태료 (필수, 기후에너지환경부장관)
 def A30.P1 : SanctionB :=

@@ -474,7 +474,7 @@ def A11.N5 : NormB (Entity × Entity × Entity) :=
     subject := fun w (x, i, a) => (Mokjeokoesayongjaigeonabujeongsuryeongja w x)
     cond := fun w (x, i, a) => ((Gigeumdaeyeo w x i) ∧ (Gigeumdaeyeo w x a))
     act := fun w (x, i, a) => (Daeyeogeumji w x i)
-    alt := fun w (x, i, a) => (∃ e : Entity, (Sym.timely "5년 이내" "L000083.A11.P4" w a e)) }
+    alt := fun w (x, i, a) => (∃ e : Entity, (Quantity.span .le ({ years := 5 }) w a e)) }
 
 def A12.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L000083.A12.P1"

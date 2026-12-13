@@ -61,7 +61,6 @@ opaque «접근항행/1» : World → Entity → Prop
 opaque «정박선박종류톤수흘수적재물» : World → Entity → Prop
 opaque «정박지지정/3» : World → Entity → Entity → Entity → Prop
 opaque «정박하려함» : World → Entity → Entity → Prop
-opaque «제2항단서적용» : World → Entity → Prop
 opaque «진로방해/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «진로회피/1» : World → Entity → Prop
 opaque «청문/3» : World → Entity → Entity → Entity → Prop
@@ -79,6 +78,14 @@ opaque «행사허가가능» : World → Entity → Prop
 opaque «허가신청/1» : World → Entity → Prop
 opaque «허가함/3» : World → Entity → Entity → Entity → Prop
 opaque «확인점검결과필요» : World → Entity → Prop
+
+opaque «□단서적용» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «등록시선령□» : Quantity.Value → World → Entity → Prop
+opaque «등록취소후□» : Quantity.Value → World → Entity → Prop
+opaque «무역항수상구역밖□수면» : Quantity.Value → World → Entity → Prop
+
+opaque «제2호해당» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -150,15 +157,11 @@ opaque «예인선박부유물» : World → Entity → Prop
 
 opaque «내버려둠» : World → Entity → Entity → Prop
 
-opaque «제6조제2항사유» : World → Entity → Entity → Prop
-
 opaque «사유정박» : World → Entity → Entity → Prop
 
 opaque «신고» : World → Entity → Entity → Prop
 
 opaque «조종불능선표시» : World → Entity → Entity → Prop
-
-opaque «제2호해당» : World → Entity → Entity → Prop
 
 opaque «항법준수» : World → Entity → Entity → Prop
 
@@ -258,8 +261,6 @@ opaque «구비시설» : World → Entity → Entity → Prop
 
 opaque «선령기준적합» : World → Entity → Prop
 
-opaque «등록시선령12년이하» : World → Entity → Prop
-
 opaque «해양오염방제배치변경» : World → Entity → Entity → Prop
 
 opaque «복수무역항단일등록» : World → Entity → Entity → Prop
@@ -281,8 +282,6 @@ opaque «외항운송사업자» : World → Entity → Prop
 opaque «조선사업자» : World → Entity → Prop
 
 opaque «관계법인» : World → Entity → Prop
-
-opaque «등록취소후2년내» : World → Entity → Prop
 
 opaque «관계법인범위» : World → Entity → Prop
 def «관계법인범위».delegated : Delegated Unit :=
@@ -505,8 +504,6 @@ opaque «실적없음» : World → Entity → Entity → Prop
 opaque «물건» : World → Entity → Prop
 
 opaque «폐기물» : World → Entity → Prop
-
-opaque «무역항수상구역밖10km수면» : World → Entity → Prop
 
 opaque «버림» : World → Entity → Entity → Entity → Prop
 
@@ -920,7 +917,7 @@ def A5.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 선장 (x 는 선박 y 의 선장)
     subject := fun w (x, a, c) => («선장/1» w x)
     --| 조건: 정박구역밖정박 (선박 x 가 정박구역 및 정박지가 아닌 곳에 정박함 (사건 a))
-    cond := fun w (x, a, c) => (∃ l : Entity, ((«정박구역밖정박» w a x) ∧ Sym.«대상» w a l ∧ («제2항단서적용» w a)))
+    cond := fun w (x, a, c) => (∃ l : Entity, ((«정박구역밖정박» w a x) ∧ Sym.«대상» w a l ∧ («□단서적용» (.ref "L012248.A5.P2") w a)))
     --| 행위: 신고 (사건 e 로 사실 c 를 관리청에 신고), 관리청 (x 는 무역항 수상구역등의 행정업무를 수행하는 행정관청이다)
     act := fun w (x, a, c) => (∃ e : Entity, ((«신고» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto1 : Entity, ((«관리청» w auto1) ∧ Sym.«상대방» w e auto1)) ∧ Sym.«내용» w e c ∧ («기한즉시» w e))) }
 
@@ -1017,7 +1014,7 @@ def A11.N1 : NormB (Entity × Entity) :=
     --| 행위: 내버려둠 (선장 x 가 y 를 항로에 방치함)
     act := fun w (x, y) => («내버려둠» w x y)
     --| 면제: 제6조제2항사유 (사건 k 가 제6조제2항 각 호 중 하나에 해당)
-    exempt := fun w (x, y) => (∃ k : Entity, («제6조제2항사유» w k x)) }
+    exempt := fun w (x, y) => (∃ k : Entity, («□사유» (.ref "L012248.A6.P2") w k x)) }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A11.P2 · 규범 N2 (obligation)
 def A11.N2 : NormB (Entity × Entity × Entity) :=
@@ -1026,7 +1023,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사유정박 (제6조제2항제1호~제3호 사유로 선박 x 를 정박·정류시킴)
     subject := fun w (x, e, c) => (∃ z : Entity, («사유정박» w z x))
     --| 조건: 제6조제2항사유 (사건 k 가 제6조제2항 각 호 중 하나에 해당)
-    cond := fun w (x, e, c) => (∃ k : Entity, («제6조제2항사유» w k x))
+    cond := fun w (x, e, c) => (∃ k : Entity, («□사유» (.ref "L012248.A6.P2") w k x))
     --| 행위: 신고 (사건 e 로 사실 c 를 관리청에 신고)
     act := fun w (x, e, c) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -1279,7 +1276,7 @@ def A24.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => («무역항» w y)
     --| 행위: 예선 (x 는 예선이다), 예선업등록 (x 가 무역항 y 의 수상구역등에서 예선업을 하기 위해 관리청에 등록함), 예보유기준충족 (예선 c 가 무역항 y 별 예보유기준(예항력·척수)에 적합함), 전방향추진 (x 는 전(全)방향추진기형 예선임), 구비시설 (예선 x 가 시설 y(소화설비 등)를 갖춤), 선령기준적합 (x 의 선령이 해양수산부령 기준에 적합함), 등록시선령12년이하 (등록 또는 변경등록 당시 x 의 선령이 12년 이하임)
-    act := fun w (x, y) => (∀ z : Entity, (((«예선» w z) ∧ («예선업등록» w x y)) → ((«예보유기준충족» w z y) ∧ («전방향추진» w z) ∧ (∃ auto4 : Entity, ((«소화설비» w auto4) ∧ («구비시설» w z auto4))) ∧ («선령기준적합» w z) ∧ («등록시선령12년이하» w z))))
+    act := fun w (x, y) => (∀ z : Entity, (((«예선» w z) ∧ («예선업등록» w x y)) → ((«예보유기준충족» w z y) ∧ («전방향추진» w z) ∧ (∃ auto4 : Entity, ((«소화설비» w auto4) ∧ («구비시설» w z auto4))) ∧ («선령기준적합» w z) ∧ («등록시선령□» (.bound .le (.period { years := 12 })) w z))))
     --| 대체 이행: 수익성낮음 (사업의 수익성이 낮다고 인정하는 무역항), 관리청 (x 는 무역항 수상구역등의 행정업무를 수행하는 행정관청이다), 해양오염방제배치변경 (해양환경공단 x 가 방제 대비로 선박 y 를 배치하려 변경등록함)
     alt := fun w (x, y) => (∃ e z : Entity, ((OT.evaluative "사업의 수익성이 낮다고 인정하는 무역항" "L012248.A24.P2.I4" w y) ∧ (∃ auto5 : Entity, ((«관리청» w auto5) ∧ Sym.«행위자» w e auto5)) ∧ («해양오염방제배치변경» w x z))) }
 
@@ -1313,7 +1310,7 @@ def A25.N1 : NormB (Entity × Entity) :=
   { src := "L012248.A25.P1"
     kind := .prohibition
     --| 주체: 화주 (x 는 원유·제철원료·액화가스류 또는 발전용 석탄의 화주), 외항운송사업자 (x 는 해운법상 외항 정기 또는 부정기 화물운송사업자), 조선사업자 (x 는 조선사업자), 관계법인 (x 는 제1호부터 제3호의 자가 사실상 소유하거나 지배하는 법인), 특수관계인 (x 는 y 의 특수관계인), 등록취소후2년내 (x 는 제26조제1호 또는 제5호 사유로 등록이 취소된 후 2년이 지나지 아니한 자)
-    subject := fun w (x, e) => ((«화주» w x) ∨ («외항운송사업자» w x) ∨ («조선사업자» w x) ∨ («관계법인» w x) ∨ («특수관계인/1» w x) ∨ («등록취소후2년내» w x))
+    subject := fun w (x, e) => ((«화주» w x) ∨ («외항운송사업자» w x) ∨ («조선사업자» w x) ∨ («관계법인» w x) ∨ («특수관계인/1» w x) ∨ («등록취소후□» (.bound .le (.period { years := 2 })) w x))
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 등록 (사건 e 로 자 x 가 예선업 등록을 신청하거나 받는다)
@@ -1653,7 +1650,7 @@ def A38.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, l) => True
     --| 조건: 무역항수상구역등 (x 는 무역항의 수상구역등이다), 무역항수상구역밖10km수면 (l 은 무역항의 수상구역 밖 10킬로미터 이내의 수면), 폐기물 (x 는 선박의 안전운항을 해칠 우려가 있는 흙·돌·나무·어구 등 폐기물), 안전운항해침우려 (x 는 선박의 안전운항을 해칠 우려가 있는 것)
-    cond := fun w (x, i, l) => (((«무역항수상구역등» w l) ∨ («무역항수상구역밖10km수면» w l)) ∧ («폐기물» w i) ∧ («안전운항해침우려» w i))
+    cond := fun w (x, i, l) => (((«무역항수상구역등» w l) ∨ («무역항수상구역밖□수면» (.amount (mkRat 10 1) "km") w l)) ∧ («폐기물» w i) ∧ («안전운항해침우려» w i))
     --| 행위: 버림 (행위자 x 가 장소 l 에 물건 i 를 버림)
     act := fun w (x, i, l) => («버림» w x i l) }
 
@@ -2047,7 +2044,8 @@ def A54.I1 : SanctionB :=
     --| 부과 요건: 부정등록 (x 는 거짓이나 그 밖의 부정한 방법으로 제24조제1항에 따른 등록을 한 자)
     trigger := fun w x => («부정등록» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A54.I2 · 징역 (필수, 법원)
 def A54.I2 : SanctionB :=
@@ -2057,7 +2055,8 @@ def A54.I2 : SanctionB :=
     --| 부과 요건: 무등록예선업 (x 는 제24조제1항에 따른 등록을 하지 아니하고 예선업을 한 자)
     trigger := fun w x => («무등록예선업» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248 · 형벌 (필수, 법원)
 def A55 : SanctionB :=
@@ -2077,7 +2076,8 @@ def A56.I1 : SanctionB :=
     --| 부과 요건: 출입신고없음 (x 가 제4조제1항에 따른 출입 신고를 하지 아니함), 부정신고 (x 가 거짓이나 그 밖의 부정한 방법으로 신고함)
     trigger := fun w x => (∃ e : Entity, ((«출입신고없음» w x e) ∨ («부정신고» w x e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I2 · 벌금 (필수, 법원)
 def A56.I2 : SanctionB :=
@@ -2087,7 +2087,8 @@ def A56.I2 : SanctionB :=
     --| 부과 요건: 정박구역외정박 (x 가 정박구역 및 정박지가 아닌 곳에 선박을 정박함)
     trigger := fun w x => (∃ e : Entity, («정박구역외정박» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I3 · 벌금 (필수, 법원)
 def A56.I3 : SanctionB :=
@@ -2097,7 +2098,8 @@ def A56.I3 : SanctionB :=
     --| 부과 요건: 금지장소정박 (x 가 제6조제1항 각 호의 장소에 선박을 정박하거나 정류함)
     trigger := fun w x => (∃ e : Entity, («금지장소정박» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I4 · 벌금 (필수, 법원)
 def A56.I4 : SanctionB :=
@@ -2107,7 +2109,8 @@ def A56.I4 : SanctionB :=
     --| 부과 요건: 변경명령불이행 (x 가 제6조제5항의 정박 장소·방법 변경 명령을 따르지 아니함)
     trigger := fun w x => (∃ e : Entity, («변경명령불이행» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I5 · 벌금 (필수, 법원)
 def A56.I5 : SanctionB :=
@@ -2117,7 +2120,8 @@ def A56.I5 : SanctionB :=
     --| 부과 요건: 승선명령불이행 (x 가 제7조제4항의 승선 명령을 이행하지 아니한 선박의 소유자 또는 임차인임)
     trigger := fun w x => (∃ e : Entity, («승선명령불이행» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I6 · 벌금 (필수, 법원)
 def A56.I6 : SanctionB :=
@@ -2127,7 +2131,8 @@ def A56.I6 : SanctionB :=
     --| 부과 요건: 이동명령불이행 (x 가 제8조의 이동 명령에 따르지 아니함)
     trigger := fun w x => (∃ e : Entity, («이동명령불이행» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I6_2 · 벌금 (필수, 법원)
 def A56.I6_2 : SanctionB :=
@@ -2137,7 +2142,8 @@ def A56.I6_2 : SanctionB :=
     --| 부과 요건: 피항명령불이행 (x 가 제8조의2제1항의 피항명령을 따르지 아니함)
     trigger := fun w x => (∃ e : Entity, («피항명령불이행» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I7 · 벌금 (필수, 법원)
 def A56.I7 : SanctionB :=
@@ -2147,7 +2153,8 @@ def A56.I7 : SanctionB :=
     --| 부과 요건: 교통제한불이행 (x 가 제9조제1항의 선박교통 제한·금지 처분을 따르지 아니함)
     trigger := fun w x => (∃ e : Entity, («교통제한불이행» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I8 · 벌금 (필수, 법원)
 def A56.I8 : SanctionB :=
@@ -2157,7 +2164,8 @@ def A56.I8 : SanctionB :=
     --| 부과 요건: 항로미준수 (x 가 지정·고시된 항로를 따라 항행하지 아니함)
     trigger := fun w x => (∃ e : Entity, («항로미준수» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I9 · 벌금 (필수, 법원)
 def A56.I9 : SanctionB :=
@@ -2167,7 +2175,8 @@ def A56.I9 : SanctionB :=
     --| 부과 요건: 항로방치 (x 가 항로에 선박을 정박·정류시키거나 예인되는 선박·부유물을 내버려 둠)
     trigger := fun w x => (∃ e : Entity, («항로방치» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I10 · 벌금 (필수, 법원)
 def A56.I10 : SanctionB :=
@@ -2177,7 +2186,8 @@ def A56.I10 : SanctionB :=
     --| 부과 요건: 위험물조치불이행 (x 가 제32조제3항의 위험물 제한 또는 안전조치 명령을 이행하지 아니함)
     trigger := fun w x => (∃ e : Entity, («위험물조치불이행» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I11 · 벌금 (필수, 법원)
 def A56.I11 : SanctionB :=
@@ -2187,7 +2197,8 @@ def A56.I11 : SanctionB :=
     --| 부과 요건: 자체계획승인없음 (x 가 제34조제1항의 자체안전관리계획 승인을 받지 아니함)
     trigger := fun w x => (∃ e : Entity, («자체계획승인없음» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I12 · 벌금 (필수, 법원)
 def A56.I12 : SanctionB :=
@@ -2197,7 +2208,8 @@ def A56.I12 : SanctionB :=
     --| 부과 요건: 자체계획변경불이행 (x 가 제34조제2항의 자체안전관리계획 변경 명령을 이행하지 아니함)
     trigger := fun w x => (∃ e : Entity, («자체계획변경불이행» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I13 · 벌금 (필수, 법원)
 def A56.I13 : SanctionB :=
@@ -2207,7 +2219,8 @@ def A56.I13 : SanctionB :=
     --| 부과 요건: 하역금지위반 (x 가 제34조제3항의 하역 금지·중지 명령을 위반하거나 지정 장소가 아닌 곳에서 하역함)
     trigger := fun w x => (∃ e : Entity, («하역금지위반» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I13_2 · 벌금 (필수, 법원)
 def A56.I13_2 : SanctionB :=
@@ -2217,7 +2230,8 @@ def A56.I13_2 : SanctionB :=
     --| 부과 요건: 안전장비미비 (x 가 제35조제6항의 안전장비를 갖추지 아니함)
     trigger := fun w x => (∃ e : Entity, («안전장비미비» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I14 · 벌금 (필수, 법원)
 def A56.I14 : SanctionB :=
@@ -2227,7 +2241,8 @@ def A56.I14 : SanctionB :=
     --| 부과 요건: 지정장소외정박 (x 가 제37조제5항의 지정 장소가 아닌 곳에 선박을 정박하거나 계류함)
     trigger := fun w x => (∃ e : Entity, («지정장소외정박» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I15 · 벌금 (필수, 법원)
 def A56.I15 : SanctionB :=
@@ -2237,7 +2252,8 @@ def A56.I15 : SanctionB :=
     --| 부과 요건: 수리중조치불이행 (x 가 제37조제6항의 안전 조치 명령을 이행하지 아니한 선박의 소유자 또는 임차인임)
     trigger := fun w x => (∃ e : Entity, («수리중조치불이행» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I16 · 벌금 (필수, 법원)
 def A56.I16 : SanctionB :=
@@ -2247,7 +2263,8 @@ def A56.I16 : SanctionB :=
     --| 부과 요건: 낙하방지조치불이행 (x 가 제38조제2항의 흩어지기 쉬운 물건 낙하 방지 조치를 하지 아니함)
     trigger := fun w x => (∃ e : Entity, («낙하방지조치불이행» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I17 · 벌금 (필수, 법원)
 def A56.I17 : SanctionB :=
@@ -2257,7 +2274,8 @@ def A56.I17 : SanctionB :=
     --| 부과 요건: 무허가부유물행위 (x 가 제43조제1항의 허가를 받지 아니하고 부유물 행위를 함)
     trigger := fun w x => (∃ e : Entity, («무허가부유물행위» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A56.I18 · 벌금 (필수, 법원)
 def A56.I18 : SanctionB :=
@@ -2267,7 +2285,8 @@ def A56.I18 : SanctionB :=
     --| 부과 요건: 부유물조치불이행 (x 가 제43조제2항의 안전 조치 명령을 이행하지 아니함)
     trigger := fun w x => (∃ e : Entity, («부유물조치불이행» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 선박의 입항 및 출항 등에 관한 법률 · L012248.A57 · 벌금 (필수, 법원)
 def A57 : SanctionB :=

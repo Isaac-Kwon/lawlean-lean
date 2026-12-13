@@ -1,0 +1,363 @@
+{
+ "counts": {
+  "ceilings_no_model_cap": 3,
+  "kept_kind": 1,
+  "ordinal": 1,
+  "ref_unresolved": 1,
+  "typed": 8,
+  "typed_denotes": 2,
+  "typed_generic": 3,
+  "typed_span": 3,
+  "unparsed": 7
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A74.P2.I1",
+   "model_won": [],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L009878.A74.P2.I1",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A74.P2.I2",
+   "model_won": [],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L009878.A74.P2.I2",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A74.P2.I3",
+   "model_won": [],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L009878.A74.P2.I3",
+   "status": "no_model_cap"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "14일이상",
+   "owner": "A5.N7",
+   "src": "L009878.A5.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "기간14일이상",
+   "owner": "A5_2.N5",
+   "src": "L009878.A5_2.P4",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "2년이내",
+   "owner": "A9_2.N3",
+   "src": "L009878.A9_2.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "사유1부정등록",
+   "owner": "A9_4.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L009878.A9_4.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "사유2주식비율미달",
+   "owner": "A9_4.N1",
+   "reason": "digits not understood: '2'",
+   "src": "L009878.A9_4.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "사유3설립목적달성곤란",
+   "owner": "A9_4.N1",
+   "reason": "digits not understood: '3'",
+   "src": "L009878.A9_4.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "사유4요건미비",
+   "owner": "A9_4.N1",
+   "reason": "digits not understood: '4'",
+   "src": "L009878.A9_4.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "사유5기업활동중단",
+   "owner": "A9_4.N1",
+   "src": "L009878.A9_4.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "사유6시정명령불이행",
+   "owner": "A9_4.N1",
+   "reason": "digits not understood: '6'",
+   "src": "L009878.A9_4.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "사유7취소신청",
+   "owner": "A9_4.N1",
+   "reason": "digits not understood: '7'",
+   "src": "L009878.A9_4.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "취소사유1또는6",
+   "owner": "A9_4.N3",
+   "reason": "digits not understood: '1또는6'",
+   "src": "L009878.A9_4.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일이내",
+   "owner": "A16_3.N4",
+   "src": "L009878.A16_3.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제1호해당자",
+   "owner": "A26.N3",
+   "ref": {
+    "item": 1
+   },
+   "src": "L009878.A26.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "열람기간14일이상",
+   "owner": "A28.N3",
+   "src": "L009878.A28.P2",
+   "status": "typed",
+   "stem": "열람기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "6개월이내",
+   "owner": "A39.N1",
+   "src": "L009878.A39",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제1호해당",
+   "owner": "A40.N1",
+   "src": "L009878.A40.P1",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제48조사업",
+   "owner": "A65.N1",
+   "src": "L009878.A65",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009878.A48"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "매년1회반복",
+   "owner": "A70.N3",
+   "src": "L009878.A70.P2",
+   "status": "typed",
+   "stem": "□반복",
+   "values": [
+    {
+     "n": 1,
+     "per": {
+      "t": "period",
+      "years": 1
+     },
+     "t": "freq"
+    }
+   ]
+  }
+ ]
+}

@@ -32,7 +32,6 @@ opaque «이법» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «재산상이익취득/1» : World → Entity → Prop
 opaque «적립/1» : World → Entity → Prop
-opaque «제1항제1호죄/1» : World → Entity → Prop
 opaque «제공의사표시/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «지방자치단체장» : World → Entity → Prop
@@ -41,6 +40,15 @@ opaque «허가» : World → Entity → Prop
 opaque «환급금반환/1» : World → Entity → Prop
 opaque «환급금액/1» : World → Entity → Prop
 opaque «환급금지급» : World → Entity → Prop
+
+opaque «□관련» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□재물이익» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «사업연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «청구권행사기간□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «소싸움활성화» : World → Entity → Prop
 
@@ -59,8 +67,6 @@ opaque «설치» : World → Entity → Entity → Prop
 opaque «조례위임사항» : World → Entity → Prop
 def «조례위임사항».delegated : Delegated Unit :=
   { src := "L009351.A3.P3", instrument := "조례", what := "심의위원회의 기능·구성 및 운영 등에 관하여 필요한 사항" }
-
-opaque «동물보호법10조2항적용» : World → Entity → Entity → Prop
 
 opaque «사행행위특례법적용» : World → Entity → Entity → Prop
 
@@ -168,8 +174,6 @@ opaque «투표» : World → Entity → Prop
 
 opaque «구매금액» : World → Entity → Prop
 
-opaque «청구권행사기간1년» : World → Entity → Entity → Prop
-
 opaque «발매금액» : World → Entity → Prop
 
 opaque «운영경비» : World → Entity → Prop
@@ -274,8 +278,6 @@ opaque «결산보고서» : World → Entity → Prop
 
 opaque «시행실적» : World → Entity → Prop
 
-opaque «사업연도종료후2개월이내» : World → Entity → Entity → Prop
-
 opaque «금전» : World → Entity → Prop
 
 opaque «우권유사물» : World → Entity → Entity → Prop
@@ -334,8 +336,6 @@ opaque «제3자» : World → Entity → Prop
 
 opaque «재물이익» : World → Entity → Prop
 
-opaque «제1항제1호죄» : World → Entity → Entity → Prop
-
 opaque «행위» : World → Entity → Prop
 
 opaque «징역» : World → Entity → Prop
@@ -354,8 +354,6 @@ opaque «방조» : World → Entity → Entity → Prop
 
 opaque «상대» : World → Entity → Entity → Prop
 
-opaque «제23조제2항해당» : World → Entity → Prop
-
 opaque «미수» : World → Entity → Prop
 
 opaque «처벌» : World → Entity → Entity → Prop
@@ -366,23 +364,15 @@ opaque «제공의사표시» : World → Entity → Entity → Prop
 
 opaque «재물이익제공» : World → Entity → Entity → Prop
 
-opaque «제25조재물이익» : World → Entity → Prop
-
 opaque «형» : World → Entity → Prop
 
 opaque «병과가능» : World → Entity → Entity → Prop
-
-opaque «제26조제1항위반» : World → Entity → Prop
 
 opaque «몰수» : World → Entity → Prop
 
 opaque «추징» : World → Entity → Prop
 
 opaque «재산상이익» : World → Entity → Prop
-
-opaque «제25조관련» : World → Entity → Prop
-
-opaque «제27조관련» : World → Entity → Prop
 
 opaque «재산상이익취득» : World → Entity → Entity → Prop
 
@@ -442,7 +432,7 @@ def «경기시행자» : World → Entity → Prop :=
 
 --| 전통 소싸움경기에 관한 법률 · L009351.A31 · 정의 «재물부과대상»
 def «재물부과대상» : World → Entity → Prop :=
-  fun w x => ((«재물» w x) ∧ ((«재물» w x) ∧ ((«제25조관련» w x) ∨ («제27조관련» w x))))
+  fun w x => ((«재물» w x) ∧ ((«재물» w x) ∧ ((«□관련» (.ref "L009351.A25") w x) ∨ («□관련» (.ref "L009351.A27") w x))))
 
 --| 전통 소싸움경기에 관한 법률 · L009351.A1 · 규범 N1 (declaration)
 --| 목적 선언 — 의무·권한 아님; 동사 목적으로한다 대상은 농촌지역 개발·축산발전 촉진 (별도 술어로 표현 가능하나 원문 목적 구조를 그대로 둠)
@@ -490,7 +480,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 조건: 소싸움 (소싸움경기장에서 싸움소 간의 힘겨루기)
     cond := fun w (x, i) => («소싸움» w i)
     --| 행위: 동물보호법10조2항적용 (x 에 관하여 「동물보호법」 제10조제2항 및 제97조제2항제1호가 적용되는 관계)
-    act := fun w (x, i) => ¬ («동물보호법10조2항적용» w i x) }
+    act := fun w (x, i) => ¬ («□적용» (.ref "L000412.A10.P2") w i x) }
 
 --| 전통 소싸움경기에 관한 법률 · L009351.A4.P2 · 규범 N2 (constitutive)
 --| 적용 배제 규정
@@ -740,7 +730,7 @@ def A12.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (y, d) => («우권발매일» w y d)
     --| 행위: 시효소멸 (채권 c 가 지급 개시일부터 1년간 행사되지 않아 소멸함), 청구권행사기간1년 (y 의 청구권이 발매일 d 부터 1년간 행사되지 아니함)
-    act := fun w (y, d) => ((«시효소멸/1» w y) ↔ («청구권행사기간1년» w y d)) }
+    act := fun w (y, d) => ((«시효소멸/1» w y) ↔ («청구권행사기간□» (.period { years := 1 }) w y d)) }
 
 --| 전통 소싸움경기에 관한 법률 · L009351.A13 · 규범 N1 (permission)
 --| 비율은 위임된 비율을 따른다
@@ -914,7 +904,7 @@ def A20.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 시행자 (x 는 소싸움경기 시행자 (지방자치단체, 제6조))
     subject := fun w (x, y, e, a) => («시행자» w x)
     --| 조건: 시행실적 (x 는 소싸움경기 시행실적), 결산보고서 (x 는 결산보고서), 사업연도종료후2개월이내 (사건 e 가 사업연도 종료 후 2개월 이내에 일어난다 (a 는 사업연도 종료 사건))
-    cond := fun w (x, y, e, a) => ((«시행실적» w y) ∧ («결산보고서» w y) ∧ («사업연도종료후2개월이내» w e a))
+    cond := fun w (x, y, e, a) => ((«시행실적» w y) ∧ («결산보고서» w y) ∧ («사업연도종료후□» (.bound .le (.period { months := 2 })) w e a))
     --| 행위: 제출 (사건 e 에서 행위자 x 가 대상 y 를 제출한다), 농림축산식품부장관 (x 는 농림축산식품부장관)
     act := fun w (x, y, e, a) => (∃ e2 : Entity, ((«제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto5 : Entity, ((«농림축산식품부장관» w auto5) ∧ Sym.«상대방» w e2 auto5)) ∧ Sym.«대상» w e2 y)) }
 
@@ -962,7 +952,7 @@ def A29.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k) => («법원» w x)
     --| 조건: 제26조제1항위반 (x 가 제26조제1항 각 호의 어느 하나에 해당하는 행위를 한 사건 k)
-    cond := fun w (x, k) => («제26조제1항위반» w k)
+    cond := fun w (x, k) => («□위반» (.ref "L009351.A26.P1") w k)
     --| 행위: 병과가능 (c 는 사건 k 에 대해 징역형과 벌금형을 함께 부과할 수 있는 상태)
     act := fun w (x, k) => («병과가능» w x k) }
 
@@ -1010,9 +1000,10 @@ def A25.P2 : SanctionB :=
     --| 주체: 심판 (x 는 심판), 조교사 (x 는 조교사), 싸움소관리원 (x 는 조교사 등이 고용하여 싸움소를 관리하는 사람)
     subject := fun w x => ((«심판» w x) ∨ («조교사» w x) ∨ («싸움소관리원» w x))
     --| 부과 요건: 부정한행위 (행위 a 가 제1항제1호의 죄를 저지른 뒤의 부정한 행위), 제1항제1호죄 (x 가 제1항제1호의 죄를 저지름)
-    trigger := fun w x => (∃ a : Entity, ((Sym.evaluative2 "부정한 행위" "L009351.A25.P2" w a x) ∧ («제1항제1호죄/1» w x)))
+    trigger := fun w x => (∃ a : Entity, ((Sym.evaluative2 "부정한 행위" "L009351.A25.P2" w a x) ∧ («□죄» (.ref "L009351.A25.P1.I1") w x)))
     capOk := fun w x m => (True → m ≤ 7)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 전통 소싸움경기에 관한 법률 · L009351.A26.P1 · 형벌 (필수, 법원)
 def A26.P1 : SanctionB :=
@@ -1020,7 +1011,7 @@ def A26.P1 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 위반 (x 가 조문 L009351.A22 를 위반한다 (x 는 사람, i 는 위반 행위)), 도박 (x 가 사건 e 에서 소싸움경기에 관하여 영리 목적으로 도박을 한다), 방조 (x 가 사건 e 에서 도박을 방조한다), 상대 (x 가 제2호 행위(i)의 상대가 되었다), 제23조제2항해당 (x 가 조문 L009351.A23.P2 각 호 중 하나에 해당한다)
-    trigger := fun w x => (∃ i : Entity, ((«위반» w x i) ∨ ((«도박» w x i) ∨ («방조» w x i)) ∨ ((«상대» w x i) ∧ («제23조제2항해당» w x))))
+    trigger := fun w x => (∃ i : Entity, ((«위반» w x i) ∨ ((«도박» w x i) ∨ («방조» w x i)) ∨ ((«상대» w x i) ∧ («□해당» (.ref "L009351.A23.P2") w x))))
     capOk := fun w x m => (True → m ≤ 30000000)
     violates := [] }
 
@@ -1030,9 +1021,10 @@ def A27.N1 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 약속제공 (사건 e 에서 행위자가 재물 또는 재산상의 이익을 약속하거나 제공함 (대상 c)), 제25조재물이익 (x 는 제25조에 따른 재물 또는 재산상의 이익)
-    trigger := fun w x => (∃ e c : Entity, ((«약속제공/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («제25조재물이익» w c)))
+    trigger := fun w x => (∃ e c : Entity, ((«약속제공/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («□재물이익» (.ref "L009351.A25") w c)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 전통 소싸움경기에 관한 법률 · L009351.A27 · 벌금 (필수, 법원)
 def A27.N1b : SanctionB :=
@@ -1040,9 +1032,10 @@ def A27.N1b : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제공의사표시 (사건 e 에서 행위자가 재물 또는 재산상의 이익을 제공할 의사를 표시함), 제25조재물이익 (x 는 제25조에 따른 재물 또는 재산상의 이익)
-    trigger := fun w x => (∃ e c : Entity, ((«제공의사표시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («제25조재물이익» w c)))
+    trigger := fun w x => (∃ e c : Entity, ((«제공의사표시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («□재물이익» (.ref "L009351.A25") w c)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 전통 소싸움경기에 관한 법률 · L009351.A28 · 형벌 (필수, 법원)
 def A28.N1 : SanctionB :=
@@ -1052,7 +1045,8 @@ def A28.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A23.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 전통 소싸움경기에 관한 법률 · L009351.A32.P1.I1 · 과태료 (필수, 농림축산식품부장관 또는 지방자치단체의 장)
 def A32.P1.I1 : SanctionB :=
@@ -1062,7 +1056,8 @@ def A32.P1.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.unlicensed A9.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 전통 소싸움경기에 관한 법률 · L009351.A32.P1.I2 · 과태료 (필수, 농림축산식품부장관 또는 지방자치단체의 장)
 def A32.P1.I2 : SanctionB :=
@@ -1072,7 +1067,8 @@ def A32.P1.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.unlicensed A6.N2 w (x, i)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 전통 소싸움경기에 관한 법률 · L009351.A32.P1.I3 · 과태료 (필수, 농림축산식품부장관 또는 지방자치단체의 장)
 def A32.P1.I3 : SanctionB :=
@@ -1082,6 +1078,7 @@ def A32.P1.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.unlicensed A9.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 end Lawlean.Sym.L009351

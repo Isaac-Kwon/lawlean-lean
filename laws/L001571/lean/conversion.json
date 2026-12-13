@@ -1,20 +1,36 @@
 {
  "entries": [
   {
-   "ident": "T110bunui100",
-   "term": "<<110분의100>>"
+   "ident": "QGakmoksasilinji",
+   "term": "<<□각목사실인지>>"
   },
   {
-   "ident": "T1gaewolrobonda",
-   "term": "<<1개월로본다>>"
+   "ident": "QGonggeup",
+   "term": "<<□공급>>"
   },
   {
-   "ident": "T2cheonmanwoniha",
-   "term": "<<2천만원이하>>"
+   "ident": "QGeumaek",
+   "term": "<<□금액>>"
   },
   {
-   "ident": "T30ilkkaji",
-   "term": "<<30일까지>>"
+   "ident": "QTtoneunQGongje",
+   "term": "<<□또는□공제>>"
+  },
+  {
+   "ident": "QRobonda",
+   "term": "<<□로본다>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJunyonggyesan",
+   "term": "<<□준용계산>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gamaengjeomgaipjido",
@@ -2513,6 +2529,10 @@
    "term": "<<외화획득>>"
   },
   {
+   "ident": "YogusuryeonghuQ",
+   "term": "<<요구수령후□>>"
+  },
+  {
    "ident": "Yongyeok",
    "term": "<<용역>>"
   },
@@ -2965,10 +2985,6 @@
    "term": "<<정산/1>>"
   },
   {
-   "ident": "Je1hang",
-   "term": "<<제1항>>"
-  },
-  {
    "ident": "Je1hangoeyongyeokjangsosahang",
    "term": "<<제1항외용역장소사항>>"
   },
@@ -2977,28 +2993,8 @@
    "term": "<<제1호사업자>>"
   },
   {
-   "ident": "Je24joje1hangje2hogonggeup",
-   "term": "<<제24조제1항제2호공급>>"
-  },
-  {
-   "ident": "Je29jojunyong",
-   "term": "<<제29조준용>>"
-  },
-  {
    "ident": "Je2chanapseuimu",
    "term": "<<제2차납세의무>>"
-  },
-  {
-   "ident": "Je2hang2hogakmoksasilinji",
-   "term": "<<제2항2호각목사실인지>>"
-  },
-  {
-   "ident": "Je37jojunyonggyesan",
-   "term": "<<제37조준용계산>>"
-  },
-  {
-   "ident": "Je38jottoneunje39jogongje",
-   "term": "<<제38조또는제39조공제>>"
   },
   {
    "ident": "Je3ja",
@@ -3007,42 +3003,6 @@
   {
    "ident": "Je3jagyeongyugonggeup",
    "term": "<<제3자경유공급>>"
-  },
-  {
-   "ident": "Je3hogeumaek",
-   "term": "<<제3호금액>>"
-  },
-  {
-   "ident": "Je47joje1hangjunyong",
-   "term": "<<제47조제1항준용>>"
-  },
-  {
-   "ident": "Je49jo2hang",
-   "term": "<<제49조2항>>"
-  },
-  {
-   "ident": "Je49jo2hanggihan",
-   "term": "<<제49조2항기한>>"
-  },
-  {
-   "ident": "Je52joje4hangnapbu",
-   "term": "<<제52조제4항납부>>"
-  },
-  {
-   "ident": "Je60jo3hanghaedang",
-   "term": "<<제60조3항해당>>"
-  },
-  {
-   "ident": "Je60jojeokyongbaeje",
-   "term": "<<제60조적용배제>>"
-  },
-  {
-   "ident": "Je60joje1hang",
-   "term": "<<제60조제1항>>"
-  },
-  {
-   "ident": "Je60joje1hangje1hojeokyong",
-   "term": "<<제60조제1항제1호적용>>"
   },
   {
    "ident": "Jeoemaeipseaek",
@@ -3185,8 +3145,8 @@
    "term": "<<준용>>"
   },
   {
-   "ident": "Junyong54jo",
-   "term": "<<준용54조>>"
+   "ident": "JunyongQ",
+   "term": "<<준용□>>"
   },
   {
    "ident": "Junwitakmaemaein",

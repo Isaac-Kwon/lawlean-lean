@@ -49,7 +49,6 @@ opaque «작성» : World → Entity → Prop
 opaque «작성/2» : World → Entity → Entity → Prop
 opaque «재결신청/1» : World → Entity → Prop
 opaque «점용허가» : World → Entity → Prop
-opaque «제14조행위손실» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «주민등의견청취/1» : World → Entity → Prop
 opaque «준공검사확인증/1» : World → Entity → Prop
@@ -66,6 +65,11 @@ opaque «허가/2» : World → Entity → Entity → Prop
 opaque «허가권자» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의자문사항/1» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□행위손실» : Quantity.Value → World → Entity → Prop
+opaque «사업시행자□» : Quantity.Value → World → Entity → Prop
+opaque «요청일□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -158,8 +162,6 @@ def «요건절차사항».delegated : Delegated Unit :=
   { src := "L011184.A4_2.P3", instrument := "대통령령", what := "개발구역 분할 또는 결합 지정의 요건과 절차 등" }
 
 opaque «제안가능» : World → Entity → Entity → Prop
-
-opaque «제12조해당» : World → Entity → Prop
 
 opaque «지정제안» : World → Entity → Prop
 
@@ -585,8 +587,6 @@ opaque «점용허가종류기간정함» : World → Entity → Prop
 def «점용허가종류기간정함».delegated : Delegated Unit :=
   { src := "L011184.A24.P4", instrument := "대통령령", what := "시설물의 종류 및 기간 등을 정하는 바" }
 
-opaque «사업시행자제12조1항» : World → Entity → Prop
-
 opaque «철도사업법준용» : World → Entity → Prop
 
 opaque «개발이익» : World → Entity → Prop
@@ -989,7 +989,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011184.A5.P1"
     kind := .permission
     --| 주체: 제12조해당 (x 는 제12조제1항 각 호의 어느 하나에 해당하는 자)
-    subject := fun w (x, e, y) => («제12조해당» w x)
+    subject := fun w (x, e, y) => («□해당» (.ref "L011184.A12") w x)
     --| 조건: 지정권자 (국토교통부장관 또는 시·도지사), 개발구역 (x 는 개발구역 (정의어))
     cond := fun w (x, e, y) => (∃ z : Entity, ((«지정권자» w y) ∧ («개발구역» w z)))
     --| 행위: 지정제안 (e 는 개발구역 지정 제안 사건)
@@ -1390,7 +1390,7 @@ def A15.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업시행자 (x 는 역세권개발사업의 사업시행자)
     subject := fun w (x, y, l) => («사업시행자» w x)
     --| 조건: 손실입음 (x 는 제14조에 따른 행위로 손실을 입은 자)
-    cond := fun w (x, y, l) => ((«손실입음» w y) ∧ («제14조행위손실» w y))
+    cond := fun w (x, y, l) => ((«손실입음» w y) ∧ («□행위손실» (.ref "L011184.A14") w y))
     --| 행위: 손실보상 (e 는 개체 y 에 대한 손실보상 행위)
     act := fun w (x, y, l) => (∃ e : Entity, ((«손실보상/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e l)) }
 
@@ -1682,7 +1682,7 @@ def A24.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 중앙행정기관협의요청 (협의요청 e 가 기관 y 에게 있었다)
     cond := fun w (y, e, a) => (∃ r : Entity, («중앙행정기관협의요청» w r y))
     --| 행위: 협의조치 (e 는 협의에 필요한 조치), 요청일30일이내 (사건 a 에서 e 까지 30일 이내)
-    act := fun w (y, e, a) => (∃ e : Entity, ((«협의조치» w e) ∧ Sym.«행위자» w e y ∧ (Sym.timely "요청을 받은 날부터 30일 이내에" "L011184.A24.P3" w a e))) }
+    act := fun w (y, e, a) => (∃ e : Entity, ((«협의조치» w e) ∧ Sym.«행위자» w e y ∧ («요청일□» (.bound .le (.period { days := 30 })) w a e))) }
 
 --| 역세권의 개발 및 이용에 관한 법률 · L011184.A24.P4 · 규범 N5 (power)
 --| 국유재산법 제18조제1항 적용 배제; 대통령령 위임
@@ -1692,7 +1692,7 @@ def A24.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, i, e) => («국토교통부장관» w x)
     --| 조건: 사업시행자제12조1항 (제12조제1항에 따른 사업시행자(제1호 제외)), 철도시설시설물점용 (시설물 c 는 국가 소유 철도시설에 설치되는 것)
-    cond := fun w (x, i, e) => ((«사업시행자제12조1항» w i) ∧ («철도시설시설물점용/1» w i))
+    cond := fun w (x, i, e) => ((«사업시행자□» (.ref "L011184.A12.P1") w i) ∧ («철도시설시설물점용/1» w i))
     --| 행위: 점용허가종류기간정함
     act := fun w (x, i, e) => (∃ e : Entity, ((«점용허가» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto6 : Entity, ((«점용허가종류기간정함» w auto6) ∧ Sym.«내용» w e auto6)))) }
 
@@ -1944,7 +1944,8 @@ def A35.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.unlicensed A11.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 역세권의 개발 및 이용에 관한 법률 · L011184.A35.I2 · 징역 (필수, 법원)
 def A35.I2 : SanctionB :=
@@ -1954,7 +1955,8 @@ def A35.I2 : SanctionB :=
     --| 부과 요건: 거짓부정방법 (방법 m 은 거짓이나 그 밖의 부정한 방법), 부정지정받음 (x 가 거짓이나 부정한 방법으로 사업시행자 지정을 받음)
     trigger := fun w x => (∃ e : Entity, (∃ m : Entity, ((«거짓부정방법» w m) ∧ («부정지정받음» w x e) ∧ («수단» w m e))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 역세권의 개발 및 이용에 관한 법률 · L011184.A35.I3 · 징역 (필수, 법원)
 def A35.I3 : SanctionB :=
@@ -1964,7 +1966,8 @@ def A35.I3 : SanctionB :=
     --| 부과 요건: 거짓부정방법 (방법 m 은 거짓이나 그 밖의 부정한 방법), 부정승인받음 (x 가 거짓이나 부정한 방법으로 실시계획 승인(변경승인 포함)을 받음)
     trigger := fun w x => (∃ e : Entity, (∃ m : Entity, ((«거짓부정방법» w m) ∧ («부정승인받음» w x e) ∧ («수단» w m e))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 역세권의 개발 및 이용에 관한 법률 · L011184 · 형벌 (필수, 법원)
 def A36.I1 : SanctionB :=
@@ -1994,7 +1997,8 @@ def A37 : SanctionB :=
     --| 부과 요건: 처분명령 (i 는 제31조제1항에 따른 처분·조치의 명령), 위반 (y 가 행위 a 에 관해 제11조 제1항을 위반함)
     trigger := fun w x => (∃ i : Entity, ((«처분명령» w i) ∧ («위반» w x i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 역세권의 개발 및 이용에 관한 법률 · L011184 · 간주 «국토계획허가»
 def A11.P7 : Deeming :=

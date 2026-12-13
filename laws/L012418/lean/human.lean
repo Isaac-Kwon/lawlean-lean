@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012418
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «기림보존/1» : World → Entity → Prop
 opaque «기회부여/1» : World → Entity → Prop
 opaque «노력» : World → Entity → Entity → Prop
@@ -26,6 +25,8 @@ opaque «주기» : World → Entity → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «지침제공/1» : World → Entity → Prop
 opaque «추진/3» : World → Entity → Entity → Entity → Prop
+
+opaque «지정□» : Quantity.Value → World → Entity → Prop
 
 opaque «예우» : World → Entity → Entity → Prop
 
@@ -60,8 +61,6 @@ opaque «수행» : World → Entity → Entity → Prop
 opaque «대통령령지정» : World → Entity → Prop
 def «대통령령지정».delegated : Delegated Unit :=
   { src := "L012418.A2.I3", instrument := "대통령령", what := "연구기관 등에 해당하는 기관의 범위" }
-
-opaque «지정제7조» : World → Entity → Prop
 
 opaque «문화조성» : World → Entity → Prop
 
@@ -269,7 +268,7 @@ def «연구기관등» : World → Entity → Prop :=
 
 --| 과학기술유공자 예우 및 지원에 관한 법률 · L012418.A2.I2 · 정의 «과학기술유공자»
 def «과학기술유공자» : World → Entity → Prop :=
-  fun w x => ((«과학기술인» w x) ∧ («지정제7조» w x))
+  fun w x => ((«과학기술인» w x) ∧ («지정□» (.ref "L012418.A7") w x))
 
 --| 과학기술유공자 예우 및 지원에 관한 법률 · L012418.A3.P1 · 규범 N1 (declaration)
 --| 병렬 1/2: 과학기술유공자를 예우하고 (선언적 책무 표현)
@@ -341,7 +340,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, c) => True
     --| 행위: 수립 (e 는 시행계획 c 를 연도별로 수립하는 사건), 지원계획 (c 는 과학기술유공자 예우 및 지원에 관한 계획(5년마다 수립))
-    act := fun w (x, e, c) => (∃ e c : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («지원계획» w c c) ∧ (∃ auto1 : Entity, ((«5년» w auto1) ∧ («주기» w e auto1))))) }
+    act := fun w (x, e, c) => (∃ e c : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («지원계획» w c c) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 5 })) ∧ («주기» w e auto1))))) }
 
 --| 과학기술유공자 예우 및 지원에 관한 법률 · L012418.A5.P2.I1 · 규범 N2 (obligation)
 --| 각 호 항목 I1 (목표·정책의 기본방향) 포함 의무

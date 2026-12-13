@@ -60,6 +60,8 @@ opaque «협조/1» : World → Entity → Prop
 opaque «확보» : World → Entity → Prop
 opaque «활용필요» : World → Entity → Entity → Prop
 
+opaque «□작성» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «기술» : World → Entity → Prop
@@ -275,8 +277,6 @@ opaque «기술지도작성» : World → Entity → Entity → Prop
 opaque «중앙행정기관의견» : World → Entity → Entity → Prop
 
 opaque «기술지도반영» : World → Entity → Entity → Entity → Prop
-
-opaque «제3항작성» : World → Entity → Prop
 
 opaque «핵심기술도출» : World → Entity → Prop
 
@@ -1007,7 +1007,7 @@ def A14.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙행정기관장 (x 는 관계 중앙행정기관의 장)
     subject := fun w (x, i, c) => («중앙행정기관장» w x)
     --| 조건: 합성생물학관련 (x 는 합성생물학 관련 사업이다), 국가연구개발사업 (x 는 국가연구개발사업), 추진 (x 가 사업 y 를 추진한다), 제3항작성 (c 는 제14조제3항에 따라 작성된 기술지도)
-    cond := fun w (x, i, c) => ((«합성생물학관련» w i) ∧ («국가연구개발사업» w i) ∧ («추진» w x i) ∧ («제3항작성» w c))
+    cond := fun w (x, i, c) => ((«합성생물학관련» w i) ∧ («국가연구개발사업» w i) ∧ («추진» w x i) ∧ («□작성» (.ref "L014871.A14.P3") w c))
     --| 행위: 기술지도반영 (사건 e 에서 기술지도 c 를 개발 대상 핵심기술 도출에 반영), 핵심기술도출 (개발 대상 핵심기술의 도출 등)
     act := fun w (x, i, c) => (∃ e : Entity, ((«기술지도반영» w e x c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («핵심기술도출» w c))) }
 

@@ -1,0 +1,163 @@
+{
+ "counts": {
+  "ordinal": 5,
+  "typed": 6,
+  "typed_age": 1,
+  "typed_denotes": 1,
+  "typed_generic": 4,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "나이65이상",
+   "owner": "A6.N1",
+   "reason": "digits not understood: '65'",
+   "src": "L001326.A6.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "65세이상",
+   "owner": "A8.N1",
+   "src": "L001326.A8.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 65
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자제공",
+   "owner": "A8_10.N5",
+   "src": "L001326.A8_10.P5",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년",
+   "owner": "A24_3.N4",
+   "src": "L001326.A24_3.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "6ㆍ25참전유공자회",
+   "owner": "A24_4.N2",
+   "src": "L001326.A24_4.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "매회계연도시작30일전까지",
+   "owner": "A24_8.N3",
+   "src": "L001326.A24_8.P2",
+   "status": "typed",
+   "stem": "매회계연도시작□전까지",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "6ㆍ25참전유공자회",
+   "owner": "A28.N6",
+   "src": "L001326.A28.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항위반",
+   "owner": "A29.N3",
+   "src": "L001326.A29.P3",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001326.A29.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "6ㆍ25참전유공자회",
+   "owner": "A30.N1",
+   "src": "L001326.A30",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "6ㆍ25참전유공자회",
+   "owner": "A32_2.N1",
+   "src": "L001326.A32_2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제36조제1항제2호해당",
+   "owner": "A37.N1",
+   "src": "L001326.A37.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001326.A36.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제41조의2위반행위",
+   "owner": "A41_3.N1",
+   "src": "L001326.A41_3",
+   "status": "typed",
+   "stem": "□위반행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001326.A41_2"
+    }
+   ]
+  }
+ ]
+}

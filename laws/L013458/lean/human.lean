@@ -72,7 +72,6 @@ opaque «저감효율유지/1» : World → Entity → Prop
 opaque «저공해화계획수립/1» : World → Entity → Prop
 opaque «적합» : World → Entity → Entity → Prop
 opaque «전문가» : World → Entity → Prop
-opaque «제28조에도불구» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출하게하다» : World → Entity → Prop
 opaque «조정/1» : World → Entity → Prop
@@ -95,6 +94,8 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 opaque «황함유기준미적용/1» : World → Entity → Prop
+
+opaque «□에도불구» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «대기환경» : World → Entity → Prop
 
@@ -759,8 +760,6 @@ opaque «대체자동차부존» : World → Entity → Prop
 opaque «대체자동차수급곤란» : World → Entity → Prop
 
 opaque «환경부장관인정고시» : World → Entity → Entity → Prop
-
-opaque «제28조목적사용» : World → Entity → Entity → Prop
 
 opaque «특정용도경유차» : World → Entity → Prop
 
@@ -2242,7 +2241,7 @@ def A28_2.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c) => («경유자동차사용자» w x)
     --| 조건: 경유자동차 (x 는 경유를 연료로 하는 자동차)
-    cond := fun w (x, c) => ((«경유자동차» w c) ∧ («제28조에도불구» w x c) ∧ True)
+    cond := fun w (x, c) => ((«경유자동차» w c) ∧ («□에도불구» (.ref "L013458.A28") w x c) ∧ True)
     --| 행위: 사용 (e 는 주체 x 가 기계 또는 자동차 m 을 사용하는 사건)
     act := fun w (x, c) => («사용» w x c)
     --| 대체 이행: -

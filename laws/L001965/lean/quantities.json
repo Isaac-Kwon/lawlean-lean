@@ -1,0 +1,77 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 1,
+  "typed_span": 2,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "다음해1월중",
+   "owner": "A5.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L001965.A5.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "1개월이내",
+   "owner": "A9.N1",
+   "src": "L001965.A9.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "1개월이내",
+   "owner": "A9.N5",
+   "src": "L001965.A9.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제출일전1개월현재",
+   "owner": "A10.N1",
+   "src": "L001965.A10.P1",
+   "status": "typed",
+   "stem": "제출일전□현재",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

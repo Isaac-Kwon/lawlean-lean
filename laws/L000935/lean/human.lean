@@ -18,6 +18,8 @@ opaque «자료제출요구/1» : World → Entity → Prop
 opaque «징표표시/1» : World → Entity → Prop
 opaque «필요하다고인정» : World → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+
 opaque «군수품유출방지» : World → Entity → Prop
 
 opaque «군품위유지» : World → Entity → Prop
@@ -184,8 +186,6 @@ opaque «휴대» : World → Entity → Entity → Prop
 
 opaque «군복또는군용장구» : World → Entity → Prop
 
-opaque «제8조2항경우» : World → Entity → Entity → Prop
-
 opaque «장소» : World → Entity → Prop
 
 opaque «물건» : World → Entity → Prop
@@ -225,10 +225,6 @@ def «대통령령정하는바».delegated : Delegated Unit :=
   { src := "L000935.A11.P1", instrument := "대통령령", what := "권한 위임·위탁의 방법과 절차" }
 
 opaque «허가받음» : World → Entity → Entity → Prop
-
-opaque «제8조위반» : World → Entity → Prop
-
-opaque «제9조위반» : World → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
 
@@ -500,7 +496,8 @@ def A13.P1.I1 : SanctionB :=
     --| 부과 요건: 군복 (x 는 군복 (군인사법 제47조의3 의 군모·제복·군화·계급장·표지장·피아식별띠 및 국방부령이 정하는 특수군복)), 제조판매 (x 가 i 를 제조하거나 판매한다), 소지 (x 가 i 를 소지한다), 판매목적 (x 가 i 를 판매할 목적을 가진다), 허가받음 (x 가 국방부장관으로부터 허가를 받았다)
     trigger := fun w x => (∃ c : Entity, ((«군복» w c) ∧ ((«제조판매» w x c) ∨ ((«소지» w x c) ∧ («판매목적» w x c))) ∧ ¬ («허가받음» w x c)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 군복 및 군용장구의 단속에 관한 법률 · L000935.A13.P1.I2 · 형벌 (필수, 법원)
 def A13.P1.I2 : SanctionB :=
@@ -508,9 +505,10 @@ def A13.P1.I2 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제8조위반 (x 가 제8조의 금지규정을 위반했다)
-    trigger := fun w x => («제8조위반» w x)
+    trigger := fun w x => («□위반» (.ref "L000935.A8") w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 군복 및 군용장구의 단속에 관한 법률 · L000935.A13.P2 · 과태료 (재량, 법원)
 def A13.P2 : SanctionB :=
@@ -518,9 +516,10 @@ def A13.P2 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제9조위반 (x 가 제9조의 착용·사용금지 규정을 위반했다)
-    trigger := fun w x => («제9조위반» w x)
+    trigger := fun w x => («□위반» (.ref "L000935.A9") w x)
     capOk := fun w x m => (True → m ≤ 100000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000)))] }
 
 --| 군복 및 군용장구의 단속에 관한 법률 · L000935.A13_2 · 간주 «공무원»
 def A13_2.P1 : Deeming :=

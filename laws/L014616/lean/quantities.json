@@ -1,0 +1,388 @@
+{
+ "counts": {
+  "index": 3,
+  "typed": 18,
+  "typed_denotes": 6,
+  "typed_generic": 12,
+  "unparsed": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "토지등소유자3분의2이상",
+   "owner": "A2.N2",
+   "src": "L014616.A2.I2",
+   "status": "typed",
+   "stem": "토지등소유자□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 3,
+      "num": 2,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "토지면적2분의1이상토지소유자",
+   "owner": "A2.N2",
+   "src": "L014616.A2.I2",
+   "status": "typed",
+   "stem": "토지면적□토지소유자",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 2,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수14",
+   "owner": "A6.N3",
+   "src": "L014616.A6.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수60",
+   "owner": "A6.N4",
+   "src": "L014616.A6.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일이상",
+   "owner": "A7.N1",
+   "src": "L014616.A7.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "60일이내",
+   "owner": "A7.N4",
+   "src": "L014616.A7.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제42조",
+   "owner": "A7.N7",
+   "src": "L014616.A7.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014616.A42"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "14일이상",
+   "owner": "A9.N5",
+   "src": "L014616.A9.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에도불구하고",
+   "owner": "A10.N3",
+   "src": "L014616.A10.P2",
+   "status": "typed",
+   "stem": "□에도불구하고",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014616.A10.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1세대1주택자",
+   "owner": "A15.N2",
+   "reason": "digits not understood: '1'",
+   "src": "L014616.A15.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "3분의2이상",
+   "owner": "A16.N3",
+   "src": "L014616.A16.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 3,
+      "num": 2,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "토지면적2분의1이상",
+   "owner": "A16.N3",
+   "src": "L014616.A16.P3",
+   "status": "typed",
+   "stem": "토지면적□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 2,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수7",
+   "owner": "A21.N7",
+   "src": "L014616.A21.P1.I7",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제21조제1항",
+   "owner": "A22.N1",
+   "src": "L014616.A22.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014616.A21.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "개최일1월전",
+   "owner": "A26.N9",
+   "reason": "digits not understood: '1'",
+   "src": "L014616.A26.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "이내120일",
+   "owner": "A29.N1",
+   "src": "L014616.A29.P1",
+   "status": "typed",
+   "stem": "이내□",
+   "values": [
+    {
+     "days": 120,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "토지등소유자1인시행",
+   "owner": "A29.N2",
+   "reason": "digits not understood: '1'",
+   "src": "L014616.A29.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "최소30일통지",
+   "owner": "A29.N3",
+   "src": "L014616.A29.P2",
+   "status": "typed",
+   "stem": "최소□통지",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "최대60일",
+   "owner": "A29.N3",
+   "src": "L014616.A29.P2",
+   "status": "typed",
+   "stem": "최대□",
+   "values": [
+    {
+     "days": 60,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "최소30일",
+   "owner": "A29.N5",
+   "src": "L014616.A29.P4",
+   "status": "typed",
+   "stem": "최소□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제13조제2호해당",
+   "owner": "A29.N5",
+   "src": "L014616.A29.P4",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014616.A13.I2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "이내30일",
+   "owner": "A29.N6",
+   "src": "L014616.A29.P5",
+   "status": "typed",
+   "stem": "이내□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사업시행자가제2항철거시도",
+   "owner": "A31.N5",
+   "src": "L014616.A31.P4",
+   "status": "typed",
+   "stem": "사업시행자가□철거시도",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014616.A31.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "인정기간3개월이상",
+   "owner": "A43.N1",
+   "src": "L014616.A43.P1",
+   "status": "typed",
+   "stem": "인정기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

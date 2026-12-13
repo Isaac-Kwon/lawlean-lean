@@ -1,0 +1,61 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_denotes": 2,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "기선으로부터200해리이내",
+   "owner": "A2.N1",
+   "reason": "digits not understood: '200'",
+   "src": "L001437.A2.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "기선으로부터200해리밖까지확장",
+   "owner": "A2.N2",
+   "reason": "digits not understood: '200'",
+   "src": "L001437.A2.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항",
+   "owner": "A2.N3",
+   "src": "L001437.A2.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001437.A2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제2항",
+   "owner": "A2.N3",
+   "src": "L001437.A2.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001437.A2.P2"
+    }
+   ]
+  }
+ ]
+}

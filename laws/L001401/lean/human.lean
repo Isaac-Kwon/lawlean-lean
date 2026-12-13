@@ -31,6 +31,8 @@ opaque «준용» : World → Entity → Entity → Prop
 opaque «차관» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 
+opaque «기부금품법제5조» : World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «도서관서비스제공» : World → Entity → Entity → Prop
@@ -212,8 +214,6 @@ opaque «기부» : World → Entity → Entity → Prop
 opaque «금품» : World → Entity → Prop
 
 opaque «접수» : World → Entity → Entity → Prop
-
-opaque «기부금품법제5조» : World → Entity → Prop
 
 opaque «자료요청» : World → Entity → Entity → Prop
 

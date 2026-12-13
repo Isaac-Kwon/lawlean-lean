@@ -11,6 +11,8 @@ opaque Gonggo1 : World → Entity → Prop
 opaque Beopwonjang : World → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 
+opaque GonggohoetsuQ : Quantity.Value → World → Entity → Prop
+
 opaque Jeolchabalgi : World → Entity → Entity → Prop
 
 opaque Wongosincheonginsangsoin : World → Entity → Prop
@@ -61,8 +63,6 @@ opaque Gwanhaljibangbeopwon : World → Entity → Entity → Prop
 
 opaque Ilgansinmun : World → Entity → Prop
 
-opaque Gonggohoetsu2hoeisang : World → Entity → Prop
-
 def Chwihaganju : World → Entity → Prop :=
   fun w i => ((So w i) ∨ (Sincheong w i) ∨ (Sangso w i))
 
@@ -78,7 +78,7 @@ def A4.N1 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, i, y, e) => ((Beopwon w x) ∧ (Beopwonjang w x))
     cond := fun w (x, i, y, e) => ((Jaenanbalsaeng w i) ∧ (Gwanhal w x y) ∧ (Gwanhaljibangbeopwon w y x) ∧ (Somyeongjaryo w i y) ∧ (Jechulnaljja w i y))
-    act := fun w (x, i, y, e) => (∃ e : Entity, ((Gonggo1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ Sym.Content w e y ∧ (Gonggohoetsu2hoeisang w e))) }
+    act := fun w (x, i, y, e) => (∃ e : Entity, ((Gonggo1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ Sym.Content w e y ∧ (GonggohoetsuQ (.bound .ge (.count 2 "회")) w e))) }
 
 def A3.P1 : Deeming :=
   { src := "L001220.A3"

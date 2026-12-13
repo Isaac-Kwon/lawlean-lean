@@ -1,36 +1,60 @@
 {
  "entries": [
   {
-   "ident": "T10peosenteuisang",
-   "term": "<<10퍼센트이상>>"
-  },
-  {
-   "ident": "T12gaewol",
-   "term": "<<12개월>>"
-  },
-  {
-   "ident": "T5nyeongyeonggwaminap",
-   "term": "<<5년경과미납>>"
-  },
-  {
-   "ident": "T5nyeongyeonggwahugaesi",
-   "term": "<<5년경과후개시>>"
-  },
-  {
-   "ident": "T60il",
-   "term": "<<60일>>"
-  },
-  {
-   "ident": "T6gaewol",
-   "term": "<<6개월>>"
-  },
-  {
-   "ident": "T8nyeon",
-   "term": "<<8년>>"
-  },
-  {
    "ident": "BchagamCyeongiha",
    "term": "<<B차감C영이하>>"
+  },
+  {
+   "ident": "QQ",
+   "term": "<<□·□>>"
+  },
+  {
+   "ident": "QQJeokyong",
+   "term": "<<□□적용>>"
+  },
+  {
+   "ident": "QGasan",
+   "term": "<<□가산>>"
+  },
+  {
+   "ident": "QGyeonggwaminap",
+   "term": "<<□경과미납>>"
+  },
+  {
+   "ident": "QGyeonggwahugaesi",
+   "term": "<<□경과후개시>>"
+  },
+  {
+   "ident": "QKkaji",
+   "term": "<<□까지>>"
+  },
+  {
+   "ident": "QButeo",
+   "term": "<<□부터>>"
+  },
+  {
+   "ident": "QButeoQKkaji",
+   "term": "<<□부터□까지>>"
+  },
+  {
+   "ident": "QYogeonmichungjok",
+   "term": "<<□요건미충족>>"
+  },
+  {
+   "ident": "QYocheong",
+   "term": "<<□요청>>"
+  },
+  {
+   "ident": "QWibanjegong",
+   "term": "<<□위반제공>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJeokyongbaeje",
+   "term": "<<□적용배제>>"
   },
   {
    "ident": "Gasan",
@@ -331,6 +355,10 @@
   {
    "ident": "Gyesang",
    "term": "<<계상>>"
+  },
+  {
+   "ident": "GyesokboyuQ",
+   "term": "<<계속보유□>>"
   },
   {
    "ident": "Gyesokjinhaenghapui",
@@ -1305,10 +1333,6 @@
    "term": "<<법인세>>"
   },
   {
-   "ident": "Beopinsebeop28jo",
-   "term": "<<법인세법28조>>"
-  },
-  {
    "ident": "Beopinsebeop40jodaetongryeongryeonggyujeong",
    "term": "<<법인세법40조대통령령규정>>"
   },
@@ -1445,8 +1469,8 @@
    "term": "<<사업연도종료>>"
   },
   {
-   "ident": "Saeopyeondojongryohu60il",
-   "term": "<<사업연도종료후60일>>"
+   "ident": "SaeopyeondojongryohuQ",
+   "term": "<<사업연도종료후□>>"
   },
   {
    "ident": "Sayong",
@@ -2665,88 +2689,8 @@
    "term": "<<정상가격초과>>"
   },
   {
-   "ident": "Je1hang",
-   "term": "<<제1항>>"
-  },
-  {
-   "ident": "Je1hanggasan",
-   "term": "<<제1항가산>>"
-  },
-  {
-   "ident": "Je1hangyogeonmichungjok",
-   "term": "<<제1항요건미충족>>"
-  },
-  {
-   "ident": "Je1hangjeokyong",
-   "term": "<<제1항적용>>"
-  },
-  {
-   "ident": "Je1hangje2hangjeokyong",
-   "term": "<<제1항제2항적용>>"
-  },
-  {
-   "ident": "Je22joJe24jo",
-   "term": "<<제22조·제24조>>"
-  },
-  {
-   "ident": "Je27jo",
-   "term": "<<제27조>>"
-  },
-  {
-   "ident": "Je27jojeokyong",
-   "term": "<<제27조적용>>"
-  },
-  {
-   "ident": "Je27jojeokyongbaeje",
-   "term": "<<제27조적용배제>>"
-  },
-  {
-   "ident": "Je29joje2hangjeokyong",
-   "term": "<<제29조제2항적용>>"
-  },
-  {
-   "ident": "Je2hang",
-   "term": "<<제2항>>"
-  },
-  {
-   "ident": "Je2hangbuteo",
-   "term": "<<제2항부터>>"
-  },
-  {
-   "ident": "Je36joyocheong",
-   "term": "<<제36조요청>>"
-  },
-  {
-   "ident": "Je36jowibanjegong",
-   "term": "<<제36조위반제공>>"
-  },
-  {
-   "ident": "Je3hang",
-   "term": "<<제3항>>"
-  },
-  {
-   "ident": "Je4hangkkaji",
-   "term": "<<제4항까지>>"
-  },
-  {
-   "ident": "Je66jobuteoje71jokkaji",
-   "term": "<<제66조부터제71조까지>>"
-  },
-  {
-   "ident": "Je6joje8jojeokyong",
-   "term": "<<제6조제8조적용>>"
-  },
-  {
-   "ident": "Je6hobangbeopjeokyong",
-   "term": "<<제6호방법적용>>"
-  },
-  {
    "ident": "Je72jobaebun",
    "term": "<<제72조배분>>"
-  },
-  {
-   "ident": "Je73jo",
-   "term": "<<제73조>>"
   },
   {
    "ident": "Je73jobaebun",
@@ -2755,18 +2699,6 @@
   {
    "ident": "Je73joui7baebun",
    "term": "<<제73조의7배분>>"
-  },
-  {
-   "ident": "Je7jo",
-   "term": "<<제7조>>"
-  },
-  {
-   "ident": "Je82joje1hang",
-   "term": "<<제82조제1항>>"
-  },
-  {
-   "ident": "Je9jo",
-   "term": "<<제9조>>"
   },
   {
    "ident": "Jegong",
@@ -3013,8 +2945,12 @@
    "term": "<<종료일>>"
   },
   {
-   "ident": "Jongryohu1nyeongigan",
-   "term": "<<종료후1년기간>>"
+   "ident": "JongryohuQ",
+   "term": "<<종료후□>>"
+  },
+  {
+   "ident": "JongryohuQGigan",
+   "term": "<<종료후□기간>>"
   },
   {
    "ident": "Judoensaeop",
@@ -3301,8 +3237,8 @@
    "term": "<<처리결과통보/4>>"
   },
   {
-   "ident": "Cheobungaaek2eokisang",
-   "term": "<<처분가액2억이상>>"
+   "ident": "CheobungaaekQ",
+   "term": "<<처분가액□>>"
   },
   {
    "ident": "Cheobungaaekgyesan",
@@ -3493,8 +3429,8 @@
    "term": "<<취득·보유·처분>>"
   },
   {
-   "ident": "Chwideukgaaek2eokisang",
-   "term": "<<취득가액2억이상>>"
+   "ident": "ChwideukgaaekQ",
+   "term": "<<취득가액□>>"
   },
   {
    "ident": "Chwideukgaaekgyesan",

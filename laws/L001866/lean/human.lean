@@ -105,6 +105,11 @@ opaque «확인점검대상» : World → Entity → Prop
 opaque «회계/1» : World → Entity → Prop
 opaque «회계처리기준» : World → Entity → Prop
 
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «공고기간□» : Quantity.Value → World → Entity → Prop
+
+opaque «제292조» : World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
@@ -153,8 +158,6 @@ opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
   { src := "L001866.A3.P1", instrument := "대통령령", what := "기본계획 수립·공고의 방법과 절차" }
 
-opaque «5년마다» : World → Entity → Prop
-
 opaque «대기오염물질» : World → Entity → Prop
 
 opaque «온실가스» : World → Entity → Prop
@@ -162,8 +165,6 @@ opaque «온실가스» : World → Entity → Prop
 opaque «지정» : World → Entity → Entity → Prop
 
 opaque «주요내용» : World → Entity → Prop
-
-opaque «공고기간30일이상» : World → Entity → Prop
 
 opaque «미리» : World → Entity → Entity → Prop
 
@@ -709,8 +710,6 @@ opaque «준용대상» : World → Entity → Entity → Prop
 
 opaque «주식회사규정» : World → Entity → Prop
 
-opaque «제292조» : World → Entity → Prop
-
 opaque «공사규정외» : World → Entity → Prop
 
 opaque «토지» : World → Entity → Prop
@@ -909,7 +908,7 @@ def A3.N1 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (기후에너지환경부장관 직위)
     subject := fun w (x, d) => («기후에너지환경부장관» w x)
     --| 조건: 대통령령위임, 5년마다 (기간 기준 5년 주기)
-    cond := fun w (x, d) => ((«대통령령위임» w x) ∧ («5년마다» w x))
+    cond := fun w (x, d) => ((«대통령령위임» w x) ∧ («□마다» (.period { years := 5 }) w x))
     --| 행위: 수립 (사건 e 에서 x 가 y 를 세움), 기본계획 (x 는 집단에너지공급기본계획)
     act := fun w (x, d) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («기본계획» w d))) }
 
@@ -1018,7 +1017,7 @@ def A5.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지정 (사건 e 로 개체 y(공급대상지역)를 지정함), 미리 (사건 a 가 사건 e 보다 앞섬)
     cond := fun w (x, k, a) => (∃ e : Entity, ((«지정» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («미리» w a e)))
     --| 행위: 공고 (사건 e 에서 x 가 y 를 공개함), 주요내용 (x 는 공급대상지역 지정에 관한 주요 내용), 공고기간30일이상 (e 의 공고 기간이 30일 이상)
-    act := fun w (x, k, a) => (∃ f : Entity, ((∃ auto1 : Entity, ((«주요내용» w auto1) ∧ («공고» w f auto1))) ∧ Sym.«행위자» w f x ∧ (∃ auto2 : Entity, ((«주요내용» w auto2) ∧ Sym.«대상» w f auto2)) ∧ («공고기간30일이상» w f))) }
+    act := fun w (x, k, a) => (∃ f : Entity, ((∃ auto1 : Entity, ((«주요내용» w auto1) ∧ («공고» w f auto1))) ∧ Sym.«행위자» w f x ∧ (∃ auto2 : Entity, ((«주요내용» w auto2) ∧ Sym.«대상» w f auto2)) ∧ («공고기간□» (.bound .ge (.period { days := 30 })) w f))) }
 
 --| 집단에너지사업법 · L001866.A5.P2 · 규범 N4 (obligation)
 --| 병렬 2/2: 관계 중앙행정기관의 장과 시ㆍ도지사와 협의. 의견청취·이해관계인 조건은 note 로 남김
@@ -2355,7 +2354,8 @@ def A57.I5 : SanctionB :=
     --| 부과 요건: 검사 (x 는 검사), 검사거부방해기피 (x 가 검사 c 를 거부·방해 또는 기피함)
     trigger := fun w x => (∃ c : Entity, ((«검사» w c) ∧ («검사거부방해기피» w x c)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 집단에너지사업법 · L001866.A58.I1 · 벌금 (필수, 법원)
 def A58.I1 : SanctionB :=
@@ -2365,7 +2365,8 @@ def A58.I1 : SanctionB :=
     --| 부과 요건: 회계처리 (x 가 회계를 처리함), 회계구분위반 (x 가 사업 외 사업을 운영하면서 회계를 구분하여 처리하지 아니함)
     trigger := fun w x => ((«회계처리» w x) ∧ («회계구분위반» w x))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 집단에너지사업법 · L001866.A58.I2 · 벌금 (필수, 법원)
 def A58.I2 : SanctionB :=
@@ -2375,7 +2376,8 @@ def A58.I2 : SanctionB :=
     --| 부과 요건: 확인점검거부 (x 가 확인점검·점검·검사를 거부·방해·기피함)
     trigger := fun w x => («확인점검거부» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 집단에너지사업법 · L001866.A58.I3 · 벌금 (필수, 법원)
 def A58.I3 : SanctionB :=
@@ -2385,7 +2387,8 @@ def A58.I3 : SanctionB :=
     --| 부과 요건: 안전관리규정미신고 (x 가 안전관리규정을 신고하지 아니함)
     trigger := fun w x => («안전관리규정미신고» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 집단에너지사업법 · L001866.A17.P1 · 간주 «공급규정 신고»
 def A17.P1.deem : Deeming :=

@@ -40,7 +40,6 @@ opaque «작성/1» : World → Entity → Prop
 opaque «적립/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조성/1» : World → Entity → Prop
 opaque «종합판매/1» : World → Entity → Prop
@@ -58,6 +57,8 @@ opaque «행정청» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
 opaque «회계구분/1» : World → Entity → Prop
 opaque «회계미구분/1» : World → Entity → Prop
+
+opaque «기본단위□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -201,8 +202,6 @@ def «위원수상한».delegated : Delegated Unit :=
   { src := "L010168.A8.P2", instrument := "대통령령", what := "위원장과 부위원장을 포함한 위원 수 (15명 이내)" }
 
 opaque «보험기간» : World → Entity → Entity → Prop
-
-opaque «기본단위1년» : World → Entity → Prop
 
 opaque «개별설정» : World → Entity → Entity → Prop
 def «개별설정».delegated : Delegated Unit :=
@@ -824,7 +823,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 보험기간 (c 는 사업 x 의 보험기간), 기본단위1년 (c 는 1년을 기본 단위로 하는 보험기간)
-    act := fun w (x, c) => ((«보험기간» w x c) ∧ («기본단위1년» w c))
+    act := fun w (x, c) => ((«보험기간» w x c) ∧ («기본단위□» (.period { years := 1 }) w c))
     --| 면제: 개별설정
     exempt := fun w (x, c) => («개별설정» w x c) }
 
@@ -1336,7 +1335,7 @@ def A30.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 양도인 (x 는 사건 e 의 양도인), 양수인 (x 는 사건 e 의 양수인)
     subject := fun w (x, i, e, a) => ((«양도인» w x e) ∨ («양수인» w x e))
     --| 조건: 양도 (x 가 보험목적물 y 를 양도하는 사건 e 의 행위자), 보험가입목적물 (x 는 보험에 가입된 보험목적물)
-    cond := fun w (x, i, e, a) => (∃ e : Entity, ((«양도/1» w e) ∧ Sym.«대상» w e i ∧ («보험가입목적물» w i) ∧ (∃ b : Entity, ((«제1항» w b) ∧ («적용» w b e)))))
+    cond := fun w (x, i, e, a) => (∃ e : Entity, ((«양도/1» w e) ∧ Sym.«대상» w e i ∧ («보험가입목적물» w i) ∧ (∃ b : Entity, ((Quantity.denotes w b (.ref "L010168.A30.P1")) ∧ («적용» w b e)))))
     --| 행위: 알림 (e 는 보험사업자가 보험가입자에게 보험료와 납부기한 등을 알리는 사건), 보험사업자 (x 는 풍수해ㆍ지진재해보험사업을 할 수 있는 자), 사실 (c 는 사건 e 의 양도 사실 내용), 지체없이 (사건 a 로부터 사건 e 까지 지체 없이)
     act := fun w (x, i, e, a) => (∃ e2 c b : Entity, ((«알림» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 b ∧ («보험사업자» w b) ∧ Sym.«내용» w e2 c ∧ («사실» w c e) ∧ (Sym.timely "지체 없이" "L010168.A30.P2" w a e2))) }
 

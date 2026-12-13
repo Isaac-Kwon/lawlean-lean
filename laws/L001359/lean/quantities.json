@@ -1,0 +1,141 @@
+{
+ "counts": {
+  "typed": 6,
+  "typed_generic": 6,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "5이상",
+   "owner": "def:다수인관련민원",
+   "reason": "digits not understood: '5'",
+   "src": "L001359.A2.I6",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5이상",
+   "owner": "def:다수인관련민원",
+   "reason": "digits not understood: '5'",
+   "src": "L001359.A2.I6",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "처리기간5일이하",
+   "owner": "A19.N1",
+   "src": "L001359.A19.P1",
+   "status": "typed",
+   "stem": "처리기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 5,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "처리기간5일이하",
+   "owner": "A19.N2",
+   "src": "L001359.A19.P1",
+   "status": "typed",
+   "stem": "처리기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 5,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "근무시간기준1일",
+   "owner": "A19.N2",
+   "src": "L001359.A19.P1",
+   "status": "typed",
+   "stem": "근무시간기준□",
+   "values": [
+    {
+     "days": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "처리기간6일이상",
+   "owner": "A19.N3",
+   "src": "L001359.A19.P2",
+   "status": "typed",
+   "stem": "처리기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "처리기간6일이상",
+   "owner": "A19.N4",
+   "src": "L001359.A19.P2",
+   "status": "typed",
+   "stem": "처리기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항발급",
+   "owner": "A28.N2",
+   "src": "L001359.A28.P2",
+   "status": "typed",
+   "stem": "□발급",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001359.A28.P1"
+    }
+   ]
+  }
+ ]
+}

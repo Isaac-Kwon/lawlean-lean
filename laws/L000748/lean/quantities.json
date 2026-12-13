@@ -1,0 +1,100 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ordinal": 2,
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A19",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L000748.A19",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항제2항책임자",
+   "owner": "A3.N3",
+   "src": "L000748.A3.P3",
+   "status": "typed",
+   "stem": "□□책임자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000748.A3.P1"
+    },
+    {
+     "t": "ref",
+     "uid": "L000748.A3.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A4.N1",
+   "src": "L000748.A4.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "undeclared",
+   "name": "제3자고의중과실",
+   "owner": "A4.N1",
+   "src": "L000748.A4.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3조제1항단서",
+   "owner": "A14.N2",
+   "src": "L000748.A14.P2",
+   "status": "typed",
+   "stem": "□단서",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000748.A3.P1"
+    }
+   ]
+  }
+ ]
+}

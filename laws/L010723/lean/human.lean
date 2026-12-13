@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010723
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «개발계획작성/1» : World → Entity → Prop
 opaque «개발사업» : World → Entity → Prop
 opaque «건축물» : World → Entity → Prop
@@ -20,7 +19,6 @@ opaque «교부» : World → Entity → Prop
 opaque «교육감» : World → Entity → Prop
 opaque «규모및범위» : World → Entity → Prop
 opaque «그밖의필요사항» : World → Entity → Prop
-opaque «기간30일» : World → Entity → Entity → Prop
 opaque «기관장» : World → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Prop
 opaque «기한내/3» : World → Entity → Entity → Entity → Prop
@@ -87,6 +85,9 @@ opaque «학교법인설립/1» : World → Entity → Prop
 opaque «허가변경/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의요청/2» : World → Entity → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «사무소» : World → Entity → Prop
 
@@ -786,8 +787,6 @@ opaque «부정방법» : World → Entity → Entity → Prop
 
 opaque «허가행위» : World → Entity → Entity → Prop
 
-opaque «제8조위반» : World → Entity → Prop
-
 opaque «허가없이행위» : World → Entity → Entity → Prop
 
 opaque «대리인» : World → Entity → Entity → Prop
@@ -1392,7 +1391,7 @@ def A16.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 관계행정기관장 (x 는 관계 행정기관의 장)
     subject := fun w (x, y, i, e0) => («관계행정기관장» w x)
     --| 조건: 협의요청 (x 는 도지사가 관계 행정기관의 장에게 한 협의 요청)
-    cond := fun w (x, y, i, e0) => ((«협의요청» w i) ∧ Sym.«상대방» w i x ∧ («수령» w e0 x i) ∧ («기간30일» w e0 i))
+    cond := fun w (x, y, i, e0) => ((«협의요청» w i) ∧ Sym.«상대방» w i x ∧ («수령» w e0 x i) ∧ («기간□» (.period { days := 30 }) w e0 i))
     --| 행위: 제출 (사건 e 에서 행위자가 대상을 상대방에게 제출함), 의견 (x 는 이전하여 오는 기관의 의견)
     act := fun w (x, y, i, e0) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («의견» w e) ∧ («기한내» w e e0))) }
 
@@ -1428,7 +1427,7 @@ def A17.N3 : NormB (Entity × Entity) :=
     --| 조건: 도청이전지구지정 (x 는 도청이전신도시 개발예정지구의 지정·고시가 있는 상태), 사업인정 (x 는 공익사업법 제20조에 따른 사업인정 (고시 포함))
     cond := fun w (x, k) => (∃ c : Entity, ((«도청이전지구지정» w c) ∧ («사업인정» w c)))
     --| 행위: 재결신청 (x 가 사업 k 에 대해 토지수용위원회에 재결을 신청한 행위)
-    act := fun w (x, k) => (∃ c : Entity, (∃ e : Entity, ((«재결신청» w e k) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«3년» w auto9) ∧ («기한내/3» w e c auto9))))))
+    act := fun w (x, k) => (∃ c : Entity, (∃ e : Entity, ((«재결신청» w e k) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 3 })) ∧ («기한내/3» w e c auto9))))))
     --| 면제: -
     exempt := fun w (x, k) => False }
 
@@ -2250,7 +2249,8 @@ def A41.P1 : SanctionB :=
     --| 부과 요건: 허가받음 (x 가 허가 대상 사항 i 에 대해 허가 또는 변경허가를 받음), 부정방법 (x 가 사건 k 의 허가를 거짓이나 그 밖의 부정한 방법으로 받음)
     trigger := fun w x => (∃ k : Entity, ((«허가받음» w x k) ∧ («부정방법» w x k)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 도청이전을 위한 도시건설 및 지원에 관한 특별법 · L010723.A41_2 · 형벌 (필수, 법원)
 def A41_2.N1 : SanctionB :=
@@ -2258,9 +2258,10 @@ def A41_2.N1 : SanctionB :=
     --| 주체: 허가없이행위 (x 가 허가 또는 변경허가를 받지 아니하고 i 에 관한 제8조제1항 행위를 한 것)
     subject := fun w x => (∃ i : Entity, («허가없이행위» w x i))
     --| 부과 요건: 제8조위반 (x 는 제8조제1항을 위반한 자)
-    trigger := fun w x => («제8조위반» w x)
+    trigger := fun w x => («□위반» (.ref "L010723.A8") w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 도청이전을 위한 도시건설 및 지원에 관한 특별법 · L010723.A14.P3 · 간주 «의견을 청취한 것»
 def A14.P3 : Deeming :=

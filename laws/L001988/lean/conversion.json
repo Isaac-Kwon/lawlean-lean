@@ -1,20 +1,8 @@
 {
  "entries": [
   {
-   "ident": "T1000manwoniha",
-   "term": "<<1000만원이하>>"
-  },
-  {
-   "ident": "T14semiman",
-   "term": "<<14세미만>>"
-  },
-  {
-   "ident": "T5nyeonjugi",
-   "term": "<<5년주기>>"
-  },
-  {
-   "ident": "T6gaewol",
-   "term": "<<6개월>>"
+   "ident": "QJugi",
+   "term": "<<□주기>>"
   },
   {
    "ident": "Gasigeorijehan",
@@ -1797,10 +1785,6 @@
    "term": "<<제2급면허효력상실>>"
   },
   {
-   "ident": "Je9jo1hang1hohaedang",
-   "term": "<<제9조1항1호해당>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -1889,8 +1873,8 @@
    "term": "<<조종면허취득>>"
   },
   {
-   "ident": "Jojongmyeonheochwisohu1nyeongyeonggwa",
-   "term": "<<조종면허취소후1년경과>>"
+   "ident": "JojongmyeonheochwisohuQGyeonggwa",
+   "term": "<<조종면허취소후□경과>>"
   },
   {
    "ident": "Jojongja",
@@ -2077,12 +2061,16 @@
    "term": "<<처분대상>>"
   },
   {
-   "ident": "Cheobunbateunnalbuteo2nyeoninae",
-   "term": "<<처분받은날부터2년이내>>"
+   "ident": "CheobunbateunnalbuteoQ",
+   "term": "<<처분받은날부터□>>"
   },
   {
    "ident": "Cheobunil",
    "term": "<<처분일>>"
+  },
+  {
+   "ident": "CheobunhuQ",
+   "term": "<<처분후□>>"
   },
   {
    "ident": "Cheongmun",

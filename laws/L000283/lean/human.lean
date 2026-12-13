@@ -34,7 +34,6 @@ opaque «주변지역을관할지방자치단체» : World → Entity → Prop
 opaque «증액감액비율» : World → Entity → Prop
 opaque «지역위원회» : World → Entity → Prop
 opaque «지원/4» : World → Entity → Entity → Entity → Entity → Prop
-opaque «지원금10퍼센트이내» : World → Entity → Prop
 opaque «지원사업효율적시행균형발전» : World → Entity → Prop
 opaque «지원하지아니함» : World → Entity → Prop
 opaque «평가» : World → Entity → Entity → Prop
@@ -42,6 +41,10 @@ opaque «평가결과에따름» : World → Entity → Entity → Prop
 opaque «해당발전기준» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «회수/1» : World → Entity → Prop
+
+opaque «□기준» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «지원금□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -74,8 +77,6 @@ opaque «설치예정지점» : World → Entity → Entity → Prop
 opaque «육지섬지역» : World → Entity → Prop
 
 opaque «읍면동» : World → Entity → Prop
-
-opaque «반경5km이내» : World → Entity → Entity → Prop
 
 opaque «인근범위지역» : World → Entity → Entity → Prop
 def «인근범위지역».delegated : Delegated Unit :=
@@ -215,8 +216,6 @@ opaque «사용» : World → Entity → Entity → Entity → Prop
 
 opaque «주변지역에사용» : World → Entity → Entity → Entity → Prop
 
-opaque «제10조제2항기준» : World → Entity → Prop
-
 opaque «지원금사용방법» : World → Entity → Entity → Prop
 def «지원금사용방법».delegated : Delegated Unit :=
   { src := "L000283.A14.P1", instrument := "대통령령", what := "제10조제2항에 따른 지원금 사용 방법" }
@@ -266,8 +265,6 @@ opaque «특별회계설치» : World → Entity → Entity → Prop
 opaque «특별회계» : World → Entity → Prop
 
 opaque «지원금수령» : World → Entity → Entity → Prop
-
-opaque «제11조제1호해당» : World → Entity → Prop
 
 opaque «이월사용» : World → Entity → Entity → Prop
 
@@ -557,7 +554,7 @@ def A14.N1 : NormB (Entity × Entity) :=
     --| 주체: 지원금 (x 는 기금에서 지원사업을 위하여 지원되는 금액)
     subject := fun w (x, i) => («지원금» w i)
     --| 조건: 지원금 (x 는 기금에서 지원사업을 위하여 지원되는 금액), 제10조제2항기준 (x 는 제10조제2항의 구체적 사항 기준을 따른다)
-    cond := fun w (x, i) => ((«지원금» w i) ∧ («제10조제2항기준» w x))
+    cond := fun w (x, i) => ((«지원금» w i) ∧ («□기준» (.ref "L000283.A10.P2") w x))
     --| 행위: 사용 (사건 e 에서 행위자가 지원금을 대상 지역에 사용한다 (행위자(e,·), 대상(e,·), 내용(e,·))), 주변지역에사용 (사건 e: 지원금 c 를 주변지역 y 에 사용)
     act := fun w (x, i) => (∃ e c : Entity, ((«사용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («주변지역에사용/2» w c x)))
     --| 면제: 지원금사용지역외
@@ -633,7 +630,7 @@ def A16_2.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L000283.A16_2.P1"
     kind := .obligation
     --| 주체: 시행자 (x 는 지원사업 i 의 시행자), 제11조제1호해당 (x 는 제11조제1호 (주변지역을 관할하는 특별자치도지사·시장·군수·구청장)에 해당함)
-    subject := fun w (x, i, y) => ((«시행자/1» w x) ∧ («제11조제1호해당» w x))
+    subject := fun w (x, i, y) => ((«시행자/1» w x) ∧ («□해당» (.ref "L000283.A11.I1") w x))
     --| 조건: 지원금 (x 는 기금에서 지원사업을 위하여 지원되는 금액), 지원금수령 (x 가 지원금 i 를 받음)
     cond := fun w (x, i, y) => ((«지원금» w i) ∧ («지원금수령» w x i))
     --| 행위: 특별회계 (y 는 특별회계), 특별회계설치 (x 가 특별회계 y 를 설치함), 구분관리 (x 가 지원금 i 를 다른 예산과 구분하여 관리함)
@@ -742,7 +739,7 @@ def A16_5.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 지원금 (x 는 기금에서 지원사업을 위하여 지원되는 금액)
     cond := fun w (x, c, y, e) => ((«평가결과에따름» w e c) ∧ («지원금» w c))
     --| 행위: 지원 (x 가 y 에게 지원금 g 를 지원함)
-    act := fun w (x, c, y, e) => (((«감액증액» w e c) ∧ («증액감액비율» w c) ∧ («지원금10퍼센트이내» w c)) ∧ (∃ e2 : Entity, («지원/4» w e2 x c y))) }
+    act := fun w (x, c, y, e) => (((«감액증액» w e c) ∧ («증액감액비율» w c) ∧ («지원금□» (.bound .le (.ratio (mkRat 10 100))) w c)) ∧ (∃ e2 : Entity, («지원/4» w e2 x c y))) }
 
 --| 발전소주변지역 지원에 관한 법률 · L000283.A17 · 규범 N1 (permission)
 --| 제15조 참조. 고용할 수 있다(허용)이며 우선 고용 의무는 아님. 우선고용 술어는 고용 행위를 허용하는 것으로만 읽음

@@ -44,7 +44,6 @@ opaque «자» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «정부출연기관» : World → Entity → Prop
 opaque «종류/1» : World → Entity → Prop
-opaque «주기5년» : World → Entity → Prop
 opaque «준수/1» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «지위» : World → Entity → Prop
@@ -58,6 +57,8 @@ opaque «지정신청/1» : World → Entity → Prop
 opaque «청문» : World → Entity → Prop
 opaque «측정» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «주기□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -204,8 +205,6 @@ opaque «지정요건갖춤» : World → Entity → Prop
 opaque «재지정제외사유» : World → Entity → Entity → Prop
 
 opaque «실적없음» : World → Entity → Entity → Prop
-
-opaque «행정처분횟수3회이상» : World → Entity → Entity → Prop
 
 opaque «능력평가연속미달» : World → Entity → Entity → Prop
 
@@ -726,7 +725,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 조건: 시험검사발전심의위원회 (x 는 시험검사발전심의위원회), 심의 (시험검사발전심의위원회가 기본계획을 심의하는 행위)
     cond := fun w (x, p) => (∃ e0 : Entity, ((∃ auto5 : Entity, ((«위» w auto5) ∧ («시험검사발전심의위원회» w auto5))) ∧ (∃ auto6 : Entity, ((«위» w auto6) ∧ («심의» w e0 auto6)))))
     --| 행위: 수립 (사건 e 에서 주체가 기본계획을 수립하는 행위), 시험검사발전기본계획 (x 는 식품의약품분야 시험검사발전기본계획)
-    act := fun w (x, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («시험검사발전기본계획» w p) ∧ («주기5년» w e))) }
+    act := fun w (x, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («시험검사발전기본계획» w p) ∧ («주기□» (.period { years := 5 }) w e))) }
 
 --| 식품ㆍ의약품분야 시험ㆍ검사 등에 관한 법률 · L011892.A4.P2.I1 · 규범 N2 (obligation)
 def A4.N2 : NormB (Entity × Entity) :=

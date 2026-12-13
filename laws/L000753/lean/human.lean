@@ -28,7 +28,6 @@ opaque «요청» : World → Entity → Prop
 opaque «운영현황제출/3» : World → Entity → Entity → Entity → Prop
 opaque «위탁» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
-opaque «제1항에따른» : World → Entity → Prop
 opaque «제공/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «제도» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -45,6 +44,9 @@ opaque «확립/1» : World → Entity → Prop
 opaque «확보보존관리/3» : World → Entity → Entity → Entity → Prop
 opaque «활용/3» : World → Entity → Entity → Entity → Prop
 opaque «휴폐업신고/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□에따른» : Quantity.Value → World → Entity → Prop
+opaque «□제출» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -105,8 +107,6 @@ opaque «인력종합계획» : World → Entity → Prop
 opaque «결과이용보전계획» : World → Entity → Prop
 
 opaque «중요사항» : World → Entity → Prop
-
-opaque «제1항제출» : World → Entity → Entity → Prop
 
 opaque «뇌연구촉진시행계획수립» : World → Entity → Entity → Prop
 
@@ -478,7 +478,7 @@ def A4.N3 : NormB (Entity × Entity) :=
     --| 주체: 뇌연구자 (x 는 뇌연구자)
     subject := fun w (y, s) => («뇌연구자» w y)
     --| 조건: 시책 (뇌연구 촉진을 지원하기 위한 시책)
-    cond := fun w (y, s) => ((«시책» w s) ∧ («제1항에따른» w s))
+    cond := fun w (y, s) => ((«시책» w s) ∧ («□에따른» (.ref "L000753.A4.P1") w s))
     --| 행위: 적극적 (적극적으로 추진하는 정도)
     act := fun w (y, s) => (∃ e : Entity, ((«협력» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e s ∧ (OT.evaluative "적극적으로" "L000753.A4.P1" w e))) }
 
@@ -500,7 +500,7 @@ def A5.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 과기정통부장관 (x 는 과학기술정보통신부장관)
     subject := fun w (y, e, p) => («과기정통부장관» w y)
     --| 조건: 제1항제출 (계획 p 가 제1항에 따라 관계 중앙행정기관장 x 에 의해 제출됨)
-    cond := fun w (y, e, p) => (∃ x e0 : Entity, («제1항제출» w p x))
+    cond := fun w (y, e, p) => (∃ x e0 : Entity, («□제출» (.ref "L000753.A5.P1") w p x))
     --| 행위: 종합조정 (사건 e 는 제출된 계획을 종합·조정하는 행위)
     act := fun w (y, e, p) => (∃ e : Entity, ((«종합조정/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e p)) }
 

@@ -7,14 +7,12 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000416
 open Lawlean Lawlean.Sym
 
-opaque «4년» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «거짓부정방법/1» : World → Entity → Prop
 opaque «검사/3» : World → Entity → Entity → Entity → Prop
 opaque «검사지정/1» : World → Entity → Prop
 opaque «계속업무» : World → Entity → Prop
 opaque «관리/1» : World → Entity → Prop
-opaque «기한3년» : World → Entity → Prop
 opaque «농업협동조합중앙회» : World → Entity → Prop
 opaque «대리인/1» : World → Entity → Prop
 opaque «등록/1» : World → Entity → Prop
@@ -62,6 +60,14 @@ opaque «판매유통공급/2» : World → Entity → Entity → Prop
 opaque «폐쇄명령받음» : World → Entity → Entity → Prop
 opaque «협의» : World → Entity → Entity → Prop
 opaque «휴업신고/1» : World → Entity → Prop
+
+opaque «□검사공무원» : Quantity.Value → World → Entity → Prop
+opaque «□단서비료» : Quantity.Value → World → Entity → Prop
+opaque «경과기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «신고기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «신고수리통지기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «휴업□» : Quantity.Value → World → Entity → Prop
 
 opaque «품질보전» : World → Entity → Prop
 
@@ -283,10 +289,6 @@ def «등록기준».delegated : Delegated Unit :=
 
 opaque «변경또는폐업» : World → Entity → Entity → Prop
 
-opaque «신고기한30일» : World → Entity → Entity → Prop
-
-opaque «휴업6개월이상» : World → Entity → Prop
-
 opaque «사전휴업신고» : World → Entity → Entity → Prop
 
 opaque «통지기간경과» : World → Entity → Prop
@@ -325,8 +327,6 @@ opaque «생산수입자아님» : World → Entity → Entity → Prop
 
 opaque «등록신고원료외» : World → Entity → Prop
 
-opaque «제1항단서비료» : World → Entity → Prop
-
 opaque «직접판매자» : World → Entity → Prop
 
 opaque «확인점검» : World → Entity → Entity → Prop
@@ -356,8 +356,6 @@ opaque «보관진열판매유통공급» : World → Entity → Prop
 opaque «품질» : World → Entity → Entity → Prop
 
 opaque «권한증표» : World → Entity → Entity → Prop
-
-opaque «제2항검사공무원» : World → Entity → Prop
 
 opaque «관계인» : World → Entity → Prop
 
@@ -446,8 +444,6 @@ opaque «진행중절차» : World → Entity → Entity → Prop
 opaque «상속승계» : World → Entity → Entity → Prop
 
 opaque «위반사실인지부재» : World → Entity → Entity → Prop
-
-opaque «1년» : World → Entity → Prop
 
 opaque «청문실시» : World → Entity → Entity → Prop
 
@@ -553,8 +549,6 @@ opaque «벌금형» : World → Entity → Prop
 
 opaque «보증표시위반» : World → Entity → Prop
 
-opaque «제14조2항위반» : World → Entity → Prop
-
 opaque «신고위반» : World → Entity → Prop
 
 opaque «금지비료판매» : World → Entity → Prop
@@ -645,7 +639,7 @@ def «비료업자» : World → Entity → Prop :=
 
 --| 비료관리법 · L000416.A4_2.P3 · 정의 «유효기간»
 def «유효기간» : World → Entity → Entity → Prop :=
-  fun w x y => ((«시험연구기관지정» w x y) ∧ (∃ auto2 : Entity, ((«4년» w auto2) ∧ («지정일로부터» w x y auto2))))
+  fun w x y => ((«시험연구기관지정» w x y) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 4 })) ∧ («지정일로부터» w x y auto2))))
 
 --| 비료관리법 · L000416.A1 · 규범 N1 (declaration)
 --| 목적 선언. 실행 가능한 규범 아님
@@ -975,7 +969,7 @@ def A11.N3 : NormB (Entity × Entity) :=
     --| 조건: 변경또는폐업 (사건 a 로 등록한 사항이 변경되거나 폐업함)
     cond := fun w (x, a) => («변경또는폐업» w a x)
     --| 행위: 신고기한30일 (사건 e 가 사유 발생일부터 30일 이내에 이루어짐)
-    act := fun w (x, a) => (∃ e : Entity, ((«신고기한30일» w e a) ∧ Sym.«행위자» w e x)) }
+    act := fun w (x, a) => (∃ e : Entity, ((«신고기한□» (.period { days := 30 }) w e a) ∧ Sym.«행위자» w e x)) }
 
 --| 비료관리법 · L000416.A11.P5 · 규범 N4 (obligation)
 def A11.N4 : NormB (Entity) :=
@@ -984,7 +978,7 @@ def A11.N4 : NormB (Entity) :=
     --| 주체: 비료생산업자 (x 는 비료생산업자 (등록을 받은 자))
     subject := fun w x => («비료생산업자» w x)
     --| 조건: 휴업6개월이상 (x 가 비료생산업을 6개월 이상 휴업하려는 경우)
-    cond := fun w x => («휴업6개월이상» w x)
+    cond := fun w x => («휴업□» (.bound .ge (.period { months := 6 })) w x)
     --| 행위: 사전휴업신고 (사건 e 로 휴업을 미리 신고함)
     act := fun w x => (∃ e : Entity, («사전휴업신고» w e x)) }
 
@@ -997,7 +991,7 @@ def A11.N5 : NormB (Entity × Entity) :=
     --| 조건: 변경또는폐업 (사건 a 로 등록한 사항이 변경되거나 폐업함)
     cond := fun w (x, a) => («변경또는폐업» w a x)
     --| 행위: 신고수리통지기한7일 (사건 a 로부터 7일 이내에 사건 e 로 수리여부를 통지)
-    act := fun w (x, a) => (∃ e : Entity, (Sym.timely "7일 이내" "L000416.A11.P6" w e a)) }
+    act := fun w (x, a) => (∃ e : Entity, («신고수리통지기한□» (.period { days := 7 }) w e a)) }
 
 --| 비료관리법 · L000416.A14.P1 · 규범 N1 (obligation)
 --| 단서는 예외가 아니라 갈음(alt)으로 처리; 표시 방법은 농림축산식품부령에 위임
@@ -1021,7 +1015,7 @@ def A14.N2 : NormB (Entity × Entity) :=
     --| 주체: 비료업자 (x 는 비료업자 (비료생산업자, 비료수입업자, 비료판매업자 중 하나))
     subject := fun w (x, i) => («비료업자» w x)
     --| 조건: 보증표시이행 (i 에 제1항의 보증 표시가 되어 있음), 표시사항훼손 (i 의 표시사항이 훼손되어 알아보기 어려움), 유해성분초과 (x 는 공정규격의 유해성분 최대함유량을 초과한 비료), 효과오인표시 (i 에 효과에 대해 잘못 인식하기 쉬운 표시가 됨), 규격외원료 (i 가 공정규격 원료 외의 물질로 제조됨), 생산수입자아님 (i 를 x 가 아닌 자가 생산하거나 수입함), 등록신고원료외 (i 가 등록·신고된 제조 원료 외의 물질로 제조됨), 제1항단서비료 (i 가 제1항 단서에 따른 비료임)
-    cond := fun w (x, i) => (¬ («보증표시이행» w i) ∨ («표시사항훼손» w i) ∨ («유해성분초과» w i) ∨ («효과오인표시» w i) ∨ («규격외원료» w i) ∨ («생산수입자아님» w i x) ∨ («등록신고원료외» w i) ∨ («제1항단서비료» w i))
+    cond := fun w (x, i) => (¬ («보증표시이행» w i) ∨ («표시사항훼손» w i) ∨ («유해성분초과» w i) ∨ («효과오인표시» w i) ∨ («규격외원료» w i) ∨ («생산수입자아님» w i x) ∨ («등록신고원료외» w i) ∨ («□단서비료» (.ref "L000416.A14.P1") w i))
     --| 행위: 양도보관진열판매유통공급 (x 가 비료 i 를 양도·보관·진열·판매·유통하거나 공급함)
     act := fun w (x, i) => («양도보관진열판매유통공급/2» w x i) }
 
@@ -1071,7 +1065,7 @@ def A14_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 비료제조원료 (x 는 비료제조에 사용되는 원료), 장부 (x 는 장부(전자화된 장부 포함)), 원료장부기재 (사건 e 는 원료 i 의 종류·구입처·수량 등을 장부 k 에 기재하는 행위)
     cond := fun w (x, i, k, e) => ((«비료제조원료» w i) ∧ («장부» w k) ∧ («원료장부기재» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)
     --| 행위: 장부보존 (사건 e 는 장부 k 를 3년간 보존하는 행위)
-    act := fun w (x, i, k, e) => (∃ f : Entity, ((«장부보존» w f k) ∧ Sym.«행위자» w f x ∧ («기한3년» w f))) }
+    act := fun w (x, i, k, e) => (∃ f : Entity, ((«장부보존» w f k) ∧ Sym.«행위자» w f x ∧ («기한□» (.period { years := 3 }) w f))) }
 
 --| 비료관리법 · L000416.A18.P2 · 규범 N1 (permission)
 --| 주체 선택적: 농림축산식품부장관 또는 시장·군수·구청장 중 어느 하나. 생산·수입 후 보관·진열·판매·유통·공급되는 비료 범위는 조건 결합으로 근사함
@@ -1091,7 +1085,7 @@ def A18.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L000416.A18.P3"
     kind := .obligation
     --| 주체: 제2항검사공무원 (x 는 제18조제2항에 따라 검사를 하는 공무원)
-    subject := fun w (x, t, y) => («제2항검사공무원» w x)
+    subject := fun w (x, t, y) => («□검사공무원» (.ref "L000416.A18.P2") w x)
     --| 조건: 권한증표 (증표 t 는 사람 x 의 검사 권한을 표시하는 것), 관계인 (x 는 관계인)
     cond := fun w (x, t, y) => ((«권한증표» w t x) ∧ («관계인» w y))
     --| 행위: 보여줌 (사건 e 는 증표를 관계인에게 보여주는 행위)
@@ -1196,7 +1190,7 @@ def A21_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 승계자 (x 는 개체 i 의 영업(비료생산업 또는 비료수입업)을 제13조에 따라 승계한 비료생산업자등)
     subject := fun w (x, i, a) => («승계자» w x i)
     --| 조건: 처분부과 (행정제재처분 i 가 비료생산업자등 x 에게 부과됨), 처분기간만료 (사건 a 로 행정제재처분 i 의 처분기간이 만료됨), 1년 (처분기간 만료일부터 1년간의 기간)
-    cond := fun w (x, i, a) => ((«처분부과» w i x) ∧ («처분기간만료» w a i) ∧ («1년» w a))
+    cond := fun w (x, i, a) => ((«처분부과» w i x) ∧ («처분기간만료» w a i) ∧ (Quantity.denotes w a (.period { years := 1 })))
     --| 행위: 승계효과 (x 가 사건 a 로 제20조 제1항 또는 제2항에 따른 행정제재처분의 효과를 승계받음)
     act := fun w (x, i, a) => («승계효과» w i x) }
 
@@ -1272,7 +1266,7 @@ def A23.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => («개인» w x)
     --| 조건: 경과기간1년 (1년이 지나지 아니한)
-    cond := fun w (x, i) => ((«폐쇄명령받음» w x i) ∧ (Sym.evaluative2 "1년이 지나지 아니한" "L000416.A23.P1.I2" w x i))
+    cond := fun w (x, i) => ((«폐쇄명령받음» w x i) ∧ («경과기간□» (.period { years := 1 }) w x i))
     --| 행위: 비료수입업신고 (x 는 비료수입업의 신고(제12조)를 할 행위)
     act := fun w (x, i) => ¬ («비료수입업신고» w x) }
 
@@ -1406,7 +1400,8 @@ def A31.P1.I1_2 : SanctionB :=
     --| 부과 요건: 휴업신고 (e 는 6개월 이상 휴업하려는 경우 미리 하는 휴업 신고 사건)
     trigger := fun w x => (∃ e : Entity, ((«휴업신고/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 비료관리법 · L000416.A31.P1.I2 · 과태료 (필수, 행정청)
 def A31.P1.I2 : SanctionB :=
@@ -1416,7 +1411,8 @@ def A31.P1.I2 : SanctionB :=
     --| 부과 요건: 신고 (e 는 사유가 발생한 날부터 30일 이내에 시장ㆍ군수ㆍ구청장에게 하는 변경·폐업 신고 사건), 신고대상사항 (c 는 변경·폐업 등 신고해야 하는 사항 (신고 내용))
     trigger := fun w x => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ («신고대상사항» w e x)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 비료관리법 · L000416.A31.P1.I3 · 과태료 (필수, 행정청)
 def A31.P1.I3 : SanctionB :=
@@ -1426,7 +1422,8 @@ def A31.P1.I3 : SanctionB :=
     --| 부과 요건: 휴업신고 (e 는 6개월 이상 휴업하려는 경우 미리 하는 휴업 신고 사건)
     trigger := fun w x => (∃ e : Entity, ((«휴업신고/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 비료관리법 · L000416.A31.P1.I4 · 과태료 (필수, 행정청)
 def A31.P1.I4 : SanctionB :=
@@ -1436,7 +1433,8 @@ def A31.P1.I4 : SanctionB :=
     --| 부과 요건: 승계신고 (e 는 지위를 승계한 날부터 30일 이내에 하는 영업 승계 신고 사건)
     trigger := fun w x => (∃ e : Entity, ((«승계신고/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 비료관리법 · L000416.A31.P2 · 과태료 (필수, 행정청)
 def A31.P2 : SanctionB :=
@@ -1446,7 +1444,8 @@ def A31.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A14.N3 w (x, e)))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 비료관리법 · L000416 · 간주 «수리된 것»
 def A11.P7 : Deeming :=

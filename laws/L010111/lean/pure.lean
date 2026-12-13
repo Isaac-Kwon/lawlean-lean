@@ -42,6 +42,9 @@ opaque Jiwon1 : World → Entity → Prop
 opaque Jiwonsuhaeng : World → Entity → Prop
 opaque Pilyohangyeongu : World → Entity → Prop
 
+opaque QGijunchungjok : Quantity.Value → World → Entity → Entity → Prop
+opaque QWiban : Quantity.Value → World → Entity → Prop
+
 opaque Wigisanghwangcheoham : World → Entity → Prop
 
 opaque Doumpilyo : World → Entity → Prop
@@ -125,8 +128,6 @@ opaque Cheryu : World → Entity → Entity → Prop
 opaque Oegukindaetongryeongryeongja : World → Entity → Prop
 def Oegukindaetongryeongryeongja.delegated : Delegated Unit :=
   { src := "L010111.A5_2", instrument := "대통령령", what := "국내에 체류하는 외국인 중 긴급지원대상자가 될 수 있는 사람의 범위" }
-
-opaque Je5jogijunchungjok : World → Entity → Entity → Prop
 
 opaque Gwanhal : World → Entity → Entity → Prop
 
@@ -404,8 +405,6 @@ opaque Saenggyeyujimokjeok : World → Entity → Prop
 
 opaque Ibeopettareunjigeup : World → Entity → Prop
 
-opaque Je13joje7hangwiban : World → Entity → Prop
-
 def Wigisanghwang : World → Entity → Prop :=
   fun w x => (∃ y : Entity, (Sayu w y x))
 
@@ -483,7 +482,7 @@ def A5_2.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L010111.A5_2"
     kind := .constitutive
     subject := fun w (x, y, c) => (Oegukin w x)
-    cond := fun w (x, y, c) => ((Guknae w y) ∧ (Cheryu w x y) ∧ (Oegukindaetongryeongryeongja w x) ∧ (Je5jogijunchungjok w x c))
+    cond := fun w (x, y, c) => ((Guknae w y) ∧ (Cheryu w x y) ∧ (Oegukindaetongryeongryeongja w x) ∧ (QGijunchungjok (.ref "L010111.A5") w x c))
     act := fun w (x, y, c) => (Gingeupjiwondaesangja w x) }
 
 def A6.N1 : NormB (Entity × Entity) :=
@@ -839,8 +838,8 @@ def A18.N3 : NormB (Entity × Entity × Entity) :=
 
 def A19 : SanctionB :=
   { src := "L010111", sort := "형벌", imposer := "법원", mandatory := true
-    subject := fun w x => (Je13joje7hangwiban w x)
-    trigger := fun w x => (Je13joje7hangwiban w x)
+    subject := fun w x => (QWiban (.ref "L010111.A13.P7") w x)
+    trigger := fun w x => (QWiban (.ref "L010111.A13.P7") w x)
     capOk := fun w x m => (True → m ≤ 30000000)
     violates := [] }
 

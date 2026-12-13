@@ -25,7 +25,6 @@ opaque «대선/2» : World → Entity → Entity → Prop
 opaque «대선/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «대선기간종료» : World → Entity → Prop
 opaque «따름» : World → Entity → Prop
-opaque «매년1회이상» : World → Entity → Prop
 opaque «목적» : World → Entity → Entity → Prop
 opaque «발기인/1» : World → Entity → Prop
 opaque «발기인결격» : World → Entity → Prop
@@ -92,14 +91,6 @@ opaque «정관정함/2» : World → Entity → Entity → Prop
 opaque «정관해산사유정함» : World → Entity → Prop
 opaque «정기보고/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제10조» : World → Entity → Prop
-opaque «제15조제2항» : World → Entity → Prop
-opaque «제1항선박투자회사» : World → Entity → Prop
-opaque «제25조제2항» : World → Entity → Prop
-opaque «제26조제1항» : World → Entity → Prop
-opaque «제40조적용» : World → Entity → Prop
-opaque «제6조» : World → Entity → Prop
-opaque «제8조제1항사항» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조건부과/1» : World → Entity → Prop
 opaque «조치요구/1» : World → Entity → Prop
@@ -132,6 +123,16 @@ opaque «허가받음/2» : World → Entity → Entity → Prop
 opaque «허가신청/1» : World → Entity → Prop
 opaque «허가취소/1» : World → Entity → Prop
 opaque «환매청구/4» : World → Entity → Entity → Entity → Entity → Prop
+
+opaque «□본문» : Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□선박투자회사» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간연장범위□» : Quantity.Value → World → Entity → Prop
+opaque «인가일부터□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «주총회의일□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «허가경과□» : Quantity.Value → World → Entity → Prop
 
 opaque «선박투자목적» : World → Entity → Prop
 
@@ -198,8 +199,6 @@ opaque «설립되지아니함» : World → Entity → Prop
 opaque «인가불허청약취소» : World → Entity → Prop
 
 opaque «현물출자설립» : World → Entity → Prop
-
-opaque «상법290조2호» : World → Entity → Prop
 
 opaque «대통령» : World → Entity → Prop
 
@@ -283,15 +282,7 @@ opaque «배당률사항» : World → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Prop
 
-opaque «제3조제3항» : World → Entity → Prop
-
-opaque «제27조제1항» : World → Entity → Prop
-
-opaque «제28조본문» : World → Entity → Prop
-
 opaque «업무개시» : World → Entity → Entity → Prop
-
-opaque «인가일부터6개월경과» : World → Entity → Entity → Prop
 
 opaque «인가효력상실» : World → Entity → Entity → Prop
 
@@ -495,8 +486,6 @@ opaque «소유권» : World → Entity → Prop
 
 opaque «대선» : World → Entity → Entity → Entity → Prop
 
-opaque «기간2년이상» : World → Entity → Prop
-
 opaque «소유권이전조건» : World → Entity → Entity → Prop
 
 opaque «대선방법절차» : World → Entity → Prop
@@ -611,8 +600,6 @@ opaque «필요사항» : World → Entity → Prop
 def «필요사항».delegated : Delegated Unit :=
   { src := "L009368.A34", instrument := "대통령령", what := "선박운용회사의 허가 및 업무에 필요한 사항 (제31조~제33조 외)" }
 
-opaque «허가경과1년» : World → Entity → Prop
-
 opaque «최저순자산액유지» : World → Entity → Entity → Prop
 
 opaque «최저순자산액» : World → Entity → Prop
@@ -695,8 +682,6 @@ opaque «보관업무방법» : World → Entity → Prop
 def «보관업무방법».delegated : Delegated Unit :=
   { src := "L009368.A36.P1", instrument := "대통령령", what := "자산 보관 위탁의 방법" }
 
-opaque «제1항위탁» : World → Entity → Prop
-
 opaque «위탁자산» : World → Entity → Entity → Prop
 
 opaque «고유재산» : World → Entity → Entity → Prop
@@ -722,8 +707,6 @@ opaque «이사회승인받음» : World → Entity → Entity → Prop
 opaque «결산기» : World → Entity → Prop
 
 opaque «결산서류제출» : World → Entity → Entity → Entity → Entity → Prop
-
-opaque «주총회의일4주전» : World → Entity → Entity → Prop
 
 opaque «자산운용보고서작성» : World → Entity → Entity → Prop
 
@@ -943,8 +926,6 @@ opaque «사모발행» : World → Entity → Prop
 opaque «소수주주회사» : World → Entity → Prop
 def «소수주주회사».delegated : Delegated Unit :=
   { src := "L009368.A53.P1", instrument := "대통령령", what := "주주 수가 200인 이내의 범위에서 정하는 수 미만인 선박투자회사" }
-
-opaque «제7조2항적용» : World → Entity → Prop
 
 opaque «주식상장의무» : World → Entity → Prop
 
@@ -1229,7 +1210,7 @@ def A9.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => («주식청약자» w y)
     --| 행위: 주식청약서 (x 는 주식청약서)
-    act := fun w (x, y) => (∃ s : Entity, ((«주식청약서» w s) ∧ (∃ auto2 : Entity, ((«제8조제1항사항» w auto2) ∧ Sym.«내용» w s auto2)) ∧ Sym.«상대방» w s y)) }
+    act := fun w (x, y) => (∃ s : Entity, ((«주식청약서» w s) ∧ (∃ auto2 : Entity, ((«□사항» (.ref "L009368.A8.P1") w auto2) ∧ Sym.«내용» w s auto2)) ∧ Sym.«상대방» w s y)) }
 
 --| 선박투자회사법 · L009368.A9.P2.I2 · 규범 N3 (obligation)
 def A9.N3 : NormB (Entity × Entity) :=
@@ -1561,11 +1542,11 @@ def A13_2.N12 : NormB (Entity) :=
   { src := "L009368.A13_2.P5"
     kind := .constitutive
     --| 주체: -
-    subject := fun w x => («제1항선박투자회사» w x)
+    subject := fun w x => («□선박투자회사» (.ref "L009368.A13_2.P1") w x)
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제3조제3항 (적용 배제 대상 규정), 제27조제1항 (적용 배제 대상 규정), 제28조본문 (적용 배제 대상 규정)
-    act := fun w x => (¬ (∃ auto12 : Entity, ((«제3조제3항» w auto12) ∧ («적용» w x auto12))) ∧ ¬ (∃ auto13 : Entity, ((«제27조제1항» w auto13) ∧ («적용» w x auto13))) ∧ ¬ (∃ auto14 : Entity, ((«제28조본문» w auto14) ∧ («적용» w x auto14)))) }
+    act := fun w x => (¬ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.ref "L009368.A3.P3")) ∧ («적용» w x auto12))) ∧ ¬ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.ref "L009368.A27.P1")) ∧ («적용» w x auto13))) ∧ ¬ (∃ auto14 : Entity, ((«□본문» (.ref "L009368.A28") w auto14) ∧ («적용» w x auto14)))) }
 
 --| 선박투자회사법 · L009368.A14.P1 · 규범 N1 (constitutive)
 def A14.N1 : NormB (Entity × Entity × Entity) :=
@@ -1574,7 +1555,7 @@ def A14.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 선박투자회사 (x 는 자산을 선박에 투자하여 그 수익을 주주에게 분배하는 것을 목적으로 이 법에 따라 설립된 회사)
     subject := fun w (i, x, a) => («선박투자회사» w x)
     --| 조건: 인가 (c 는 선박투자회사 x 에 대한 해양수산부장관의 제13조 인가), 인가받음 (x 가 선박투자업을 인가받은 시점 y), 인가일부터6개월경과 (인가 i 를 받은 날부터 6개월이 지난 시점 a), 업무개시 (e 는 선박투자회사 x 가 인가받은 업무를 시작하는 사건)
-    cond := fun w (i, x, a) => ((«인가/1» w i) ∧ («인가받음» w x i) ∧ («인가일부터6개월경과» w a i) ∧ ¬ (∃ e : Entity, ((«업무개시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)))
+    cond := fun w (i, x, a) => ((«인가/1» w i) ∧ («인가받음» w x i) ∧ («인가일부터□경과» (.period { months := 6 }) w a i) ∧ ¬ (∃ e : Entity, ((«업무개시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)))
     --| 행위: 인가효력상실 (사건 e 에서 인가 i 의 효력이 상실된다)
     act := fun w (i, x, a) => (∃ e : Entity, («인가효력상실» w e i)) }
 
@@ -1588,7 +1569,7 @@ def A14.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 정당한사유인정 (해양수산부장관 x 가 사유 i 를 정당하다고 인정한 상태), 연장신청 (선박투자회사 x 가 기간 연장을 신청한 사건 e), 효력기간 (인가 i 의 효력이 유지되는 기간 g)
     cond := fun w (x, i, e, g) => ((Sym.evaluative2 "정당한 사유" "L009368.A14.P2" w x i) ∧ («연장신청» w e i) ∧ («효력기간» w g i))
     --| 행위: 기간연장 (사건 e 에서 기간 g 을 6개월 이내의 범위에서 연장한다), 기간연장범위6개월이내 (기간 g 의 연장 폭이 6개월 이내이다)
-    act := fun w (x, i, e, g) => ((«기간연장» w e g) ∧ (OT.evaluative "6개월 이내의 범위에서" "L009368.A14.P2" w g)) }
+    act := fun w (x, i, e, g) => ((«기간연장» w e g) ∧ («기간연장범위□» (.bound .le (.period { months := 6 })) w g)) }
 
 --| 선박투자회사법 · L009368.A15.P1 · 규범 N1 (obligation)
 --| 제공 의무는 연결 조건이 불명확하여 N1 에 병합하지 않음
@@ -1784,7 +1765,7 @@ def A21.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 평가결과 (x 는 자산운용명세 등을 평가한 결과)
     cond := fun w (x, y, r) => ((«평가결과» w r) ∧ Sym.«행위자» w r x)
     --| 행위: 정기보고 (x 를 매년 1회 이상 y 에 보고함)
-    act := fun w (x, y, r) => (∃ e : Entity, ((«정기보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e r ∧ («매년1회이상» w e))) }
+    act := fun w (x, y, r) => (∃ e : Entity, ((«정기보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e r ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 선박투자회사법 · L009368.A22 · 규범 N1 (obligation)
 --| 이사 및 감사에게 각각 통지: 각 수신자마다 별도 사건으로 읽음. 이사·감사는 민법 정의 차용(borrowed)
@@ -1974,7 +1955,7 @@ def A26.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 소유 (x 가 주식 c 를 소유함), 선박 (x 는 선박 (상법상: 상행위나 그 밖의 영리를 목적으로 항해에 사용하는 선박))
     cond := fun w (x, y, c) => ((«소유» w x y) ∧ («선박» w y))
     --| 행위: 기간2년이상 (c 는 2년 이상의 기간), 대선 (사건 e 에서 x 가 선박 y 를 기간 c 동안 선박운항회사에 임대한다)
-    act := fun w (x, y, c) => (∃ e : Entity, (∃ c : Entity, ((«기간2년이상» w c) ∧ («대선/4» w e x y c)))) }
+    act := fun w (x, y, c) => (∃ e : Entity, (∃ c : Entity, ((«기간□» (.bound .ge (.period { years := 2 })) w c) ∧ («대선/4» w e x y c)))) }
 
 --| 선박투자회사법 · L009368.A26.P2 · 규범 N2 (permission)
 def A26.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2144,7 +2125,7 @@ def A34_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 선박운용회사 (x 는 선박투자회사의 위탁을 받아 선박 등 자산을 운용하는 업무를 하는 자로서 제31조에 따라 해양수산부장관의 허가를 받은 회사)
     subject := fun w (x, e, t) => («선박운용회사» w x)
     --| 조건: 허가받음 (x 는 제31조에 따라 해양수산부장관의 허가를 받은 상태), 허가경과1년 (x 가 해양수산부장관의 허가를 받은 뒤 1년이 지난 상태)
-    cond := fun w (x, e, t) => ((«허가받음/2» w e x) ∧ («허가경과1년» w x))
+    cond := fun w (x, e, t) => ((«허가받음/2» w e x) ∧ («허가경과□» (.period { years := 1 }) w x))
     --| 행위: 최저순자산액, 최저순자산액유지 (x 가 사건 e 시점에 최저 순자산액을 유지하고 있음을 나타냄 (금액 상한 50억원))
     act := fun w (x, e, t) => (∃ m : Entity, ((«최저순자산액» w m) ∧ («최저순자산액유지» w e x) ∧ Sym.«대상» w e m)) }
 
@@ -2325,7 +2306,7 @@ def A38.N5 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 결산서류 (제38조제1항 정의어 결산서류), 감사 (x 는 법인·회사 y 의 감사)
     cond := fun w (x, i, y, a, e, b) => ((«결산서류» w i) ∧ (∃ z : Entity, ((«감사» w y b) ∧ («주주총회회의일» w a))))
     --| 행위: 결산서류제출 (사건 e 에서 이사 x 가 결산서류 i 를 감사 y 에게 제출한다), 주총회의일4주전 (사건 a(주주총회 회의일)의 4주 전까지 사건 e 가 이루어짐 (시간 한정))
-    act := fun w (x, i, y, a, e, b) => (∃ e : Entity, ((«결산서류제출» w e x i y) ∧ («주총회의일4주전» w a e))) }
+    act := fun w (x, i, y, a, e, b) => (∃ e : Entity, ((«결산서류제출» w e x i y) ∧ («주총회의일□전» (.period { weeks := 4 }) w a e))) }
 
 --| 선박투자회사법 · L009368.A38.P3 · 규범 N6 (obligation)
 def A38.N6 : NormB (Entity × Entity × Entity × Entity × Entity) :=
@@ -2406,7 +2387,7 @@ def A40_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 회사 (x 는 상행위나 그 밖의 영리를 목적으로 하여 설립한 법인)
     subject := fun w (x, i) => («회사» w x)
     --| 조건: 결산서류 (제38조제1항 정의어 결산서류), 정관정함 (x 는 정관으로 정한 바), 외부감사의견적정 (x 는 결산서류가 재무상태 및 경영성과를 적정하게 표시한다는 외부감사인의 의견이 있는 결산서류), 감사전원동의 (x 는 감사 전원의 동의가 있는 결산서류)
-    cond := fun w (x, i) => ((«결산서류» w i) ∧ («정관정함» w x) ∧ («제40조적용» w x) ∧ ((«이사회승인요건» w i) ∧ («외부감사의견적정» w i) ∧ («감사전원동의» w i)))
+    cond := fun w (x, i) => ((«결산서류» w i) ∧ («정관정함» w x) ∧ («□적용» (.ref "L009368.A40") w x) ∧ ((«이사회승인요건» w i) ∧ («외부감사의견적정» w i) ∧ («감사전원동의» w i)))
     --| 행위: 결산서류승인 (x 는 이사회 결의로 승인된 결산서류)
     act := fun w (x, i) => («결산서류승인» w i) }
 
@@ -2590,7 +2571,7 @@ def A43.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 자산운용명세 (x 는 선박운용회사로부터 보고받은 자산운용명세 등)
     cond := fun w (x, m, e) => ((«자산운용명세» w m) ∧ («작성» w x m))
     --| 행위: 보고 (사건 e 에서 행위자가 상대방에게 내용을 보고한다), 해양수산부장관 (x 는 해양수산부장관), 6개월주기 (사건 a 와 e 사이가 6개월 주기로 이루어짐)
-    act := fun w (x, m, e) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto23 : Entity, ((«해양수산부장관» w auto23) ∧ Sym.«상대방» w e auto23)) ∧ Sym.«내용» w e m ∧ (Sym.timely "6개월마다" "L009368.A43" w e e))) }
+    act := fun w (x, m, e) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto23 : Entity, ((«해양수산부장관» w auto23) ∧ Sym.«상대방» w e auto23)) ∧ Sym.«내용» w e m ∧ (Quantity.span .le ({ months := 6 }) w e e))) }
 
 --| 선박투자회사법 · L009368.A45.P1 · 규범 N1 (permission)
 def A45.N1 : NormB (Entity × Entity) :=
@@ -2765,7 +2746,7 @@ def A53.N1 : NormB (Entity) :=
     --| 조건: 사모발행 (x 는 자본시장법 제9조제8항의 사모의 방법으로만 주식을 발행하는 선박투자회사)
     cond := fun w x => («사모발행» w x)
     --| 행위: 제7조2항적용 (x 에 제7조제2항을 적용하지 아니함), 주식상장의무 (x 에 제17조를 적용하지 아니함), 주식소유제한 (x 에 제18조를 적용하지 아니함(독점규제법 적용 경우 제외)), 주주특수관계인규제 (x 에 제29조제1항제3호를 적용하지 아니함), 위탁업무인가 (x 에 제30조제2항을 적용하지 아니함)
-    act := fun w x => (¬ («제7조2항적용» w x) ∧ ¬ («주식상장의무» w x) ∧ ¬ («주식소유제한» w x) ∧ ¬ («주주특수관계인규제» w x) ∧ ¬ («위탁업무인가» w x))
+    act := fun w x => (¬ («□적용» (.ref "L009368.A7.P2") w x) ∧ ¬ («주식상장의무» w x) ∧ ¬ («주식소유제한» w x) ∧ ¬ («주주특수관계인규제» w x) ∧ ¬ («위탁업무인가» w x))
     --| 면제: -
     exempt := fun w x => False }
 
@@ -2939,7 +2920,7 @@ def A55_3.N1 : NormB (Entity) :=
     --| 조건: 자산구성요건 (x 는 총자산의 100분의 70 이상이 제55조의3 각 호 자산으로 구성된 선박투자회사)
     cond := fun w x => («자산구성요건» w x)
     --| 행위: -
-    act := fun w x => (¬ (∃ auto26 : Entity, ((«제6조» w auto26) ∧ («특례적용대상조항» w x auto26))) ∧ ¬ (∃ auto27 : Entity, ((«제10조» w auto27) ∧ («특례적용대상조항» w x auto27))) ∧ ¬ (∃ auto28 : Entity, ((«제15조제2항» w auto28) ∧ («특례적용대상조항» w x auto28))) ∧ ¬ (∃ auto29 : Entity, ((«제25조제2항» w auto29) ∧ («특례적용대상조항» w x auto29))) ∧ ¬ (∃ auto30 : Entity, ((«제26조제1항» w auto30) ∧ («특례적용대상조항» w x auto30)))) }
+    act := fun w x => (¬ (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.ref "L009368.A6")) ∧ («특례적용대상조항» w x auto26))) ∧ ¬ (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.ref "L009368.A10")) ∧ («특례적용대상조항» w x auto27))) ∧ ¬ (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.ref "L009368.A15.P2")) ∧ («특례적용대상조항» w x auto28))) ∧ ¬ (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.ref "L009368.A25.P2")) ∧ («특례적용대상조항» w x auto29))) ∧ ¬ (∃ auto30 : Entity, ((Quantity.denotes w auto30 (.ref "L009368.A26.P1")) ∧ («특례적용대상조항» w x auto30)))) }
 
 --| 선박투자회사법 · L009368.A59 · 규범 N1 (declaration)
 --| 행위자 y 는 대표자·대리인·사용인·종업원; 행위자를 벌하는 것과 병행
@@ -2975,7 +2956,8 @@ def A56.I1 : SanctionB :=
     --| 부과 요건: 부정인가 (x 는 거짓이나 부정한 방법으로 인가를 받은 선박투자회사)
     trigger := fun w x => (∃ i : Entity, («부정인가/2» w x i))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 선박투자회사법 · L009368.A56.I2 · 형벌 (필수, 법원)
 def A56.I2 : SanctionB :=
@@ -2985,7 +2967,8 @@ def A56.I2 : SanctionB :=
     --| 부과 요건: 무인가업무 (x 가 제13조제1항 전단에 따른 인가를 받지 아니하고 선박투자회사의 업무 i 를 했다)
     trigger := fun w x => (∃ i : Entity, («무인가업무» w x i))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 선박투자회사법 · L009368.A56.I3 · 형벌 (필수, 법원)
 def A56.I3 : SanctionB :=
@@ -2995,7 +2978,8 @@ def A56.I3 : SanctionB :=
     --| 부과 요건: 목적한도위반차입 (x 가 제25조에 따른 목적 또는 한도를 위반하여 자금을 차입하거나 사채를 발행했다 (사건 k))
     trigger := fun w x => (∃ k : Entity, («목적한도위반차입» w x k))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 선박투자회사법 · L009368.A56.I4 · 형벌 (필수, 법원)
 def A56.I4 : SanctionB :=
@@ -3005,7 +2989,8 @@ def A56.I4 : SanctionB :=
     --| 부과 요건: 부정허가 (x 는 거짓이나 그 밖의 부정한 방법으로 허가를 받은 회사)
     trigger := fun w x => (∃ i : Entity, («부정허가/2» w x i))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 선박투자회사법 · L009368.A56.I5 · 형벌 (필수, 법원)
 def A56.I5 : SanctionB :=
@@ -3015,7 +3000,8 @@ def A56.I5 : SanctionB :=
     --| 부과 요건: 무허가업무 (x 가 제31조제1항에 따른 허가를 받지 아니하고 선박운용회사의 업무 i 를 했다)
     trigger := fun w x => (∃ i : Entity, («무허가업무» w x i))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 선박투자회사법 · L009368.A56.I6 · 형벌 (필수, 법원)
 def A56.I6 : SanctionB :=
@@ -3025,7 +3011,8 @@ def A56.I6 : SanctionB :=
     --| 부과 요건: 금지행위 (행위 y 는 위탁업무에 관하여 제2항 각 호에 해당하는 금지행위)
     trigger := fun w x => (∃ k : Entity, («금지행위» w x k))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 선박투자회사법 · L009368.A57.I1 · 징역 (필수, 법원)
 def A57.I1 : SanctionB :=
@@ -3035,7 +3022,8 @@ def A57.I1 : SanctionB :=
     --| 부과 요건: 선박소유매입 (x 가 선박 y 를 소유하거나 매입함)
     trigger := fun w x => (∃ y : Entity, («선박소유매입» w x y))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 선박투자회사법 · L009368.A57.I2 · 징역 (필수, 법원)
 def A57.I2 : SanctionB :=
@@ -3045,7 +3033,8 @@ def A57.I2 : SanctionB :=
     --| 부과 요건: 보험미가입 (x 가 보험 y 에 가입하지 아니함)
     trigger := fun w x => (∃ y : Entity, («보험미가입» w x y))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 선박투자회사법 · L009368.A57.I3 · 징역 (필수, 법원)
 def A57.I3 : SanctionB :=
@@ -3055,7 +3044,8 @@ def A57.I3 : SanctionB :=
     --| 부과 요건: 거래행위 (x 가 거래 y 를 함)
     trigger := fun w x => (∃ y : Entity, («거래행위» w x y))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 선박투자회사법 · L009368.A57.I4 · 징역 (필수, 법원)
 def A57.I4 : SanctionB :=
@@ -3065,7 +3055,8 @@ def A57.I4 : SanctionB :=
     --| 부과 요건: 정지업무수행 (x 가 처분 y 를 받고 그 정지기간 중 정지된 업무를 함)
     trigger := fun w x => (∃ y : Entity, («정지업무수행» w x y))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 선박투자회사법 · L009368 · 간주 «인가한 것»
 def A13.P5 : Deeming :=

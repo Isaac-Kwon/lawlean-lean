@@ -31,8 +31,6 @@ opaque Ibeop : World → Entity → Prop
 opaque Ja : World → Entity → Prop
 opaque Jamun1 : World → Entity → Prop
 opaque Jajincheolgeojogeon1 : World → Entity → Prop
-opaque Je1hanggigan : World → Entity → Prop
-opaque Je1hangdaebugigan : World → Entity → Prop
 opaque Juminuigyeonsuryeom1 : World → Entity → Prop
 opaque Chukjo1 : World → Entity → Prop
 opaque TeukbyeolsijangGwangyeoksijangTeukbyeoljachisijangTeukbyeoljachidojisaSijangGunsu : World → Entity → Prop
@@ -40,6 +38,9 @@ opaque Pyegyoangukyujaesan : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hwalyongmokjeoksiseol2 : World → Entity → Entity → Prop
 opaque Hwalyongharyeoneun : World → Entity → Entity → Prop
+
+opaque QGigan : Quantity.Value → World → Entity → Prop
+opaque QDaebugigan : Quantity.Value → World → Entity → Prop
 
 opaque Pyegyojaesanhwalyongchokjin : World → Entity → Entity → Prop
 
@@ -479,7 +480,7 @@ def A9.N3 : NormB (Entity × Entity) :=
   { src := "L002010.A9.P2"
     kind := .permission
     subject := fun w (x, d) => (Daebugigan w d)
-    cond := fun w (x, d) => (Je1hangdaebugigan w d)
+    cond := fun w (x, d) => (QDaebugigan (.ref "L002010.A9.P1") w d)
     act := fun w (x, d) => (Gaengsinhalsuitda w d) }
 
 def A9.N4 : NormB (Entity × Entity) :=
@@ -487,7 +488,7 @@ def A9.N4 : NormB (Entity × Entity) :=
     kind := .prohibition
     subject := fun w (d, g) => (Gaengsingigan w g)
     cond := fun w (d, g) => ((Gaengsin w d g) ∧ (Gaengsinhoetsu w g))
-    act := fun w (d, g) => ¬ (∃ auto3 : Entity, ((Je1hanggigan w auto3) ∧ (Gaengsingiganchogwabulga w g auto3))) }
+    act := fun w (d, g) => ¬ (∃ auto3 : Entity, ((QGigan (.ref "L002010.A9.P1") w auto3) ∧ (Gaengsingiganchogwabulga w g auto3))) }
 
 def A10.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L002010.A10"

@@ -8,18 +8,7 @@ namespace Lawlean.Sym.L011178
 open Lawlean Lawlean.Sym
 
 opaque «1호금액» : World → Entity → Prop
-opaque «2017년12월31일까지» : World → Entity → Prop
-opaque «2018년12월31일이전» : World → Entity → Prop
-opaque «2026년12월31일까지» : World → Entity → Prop
 opaque «2028년» : World → Entity → Prop
-opaque «2028년12월31일» : World → Entity → Prop
-opaque «2개월» : World → Entity → Prop
-opaque «2개이상과세연도» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
-opaque «5년이내» : World → Entity → Entity → Prop
-opaque «6억원해당재산세액/1» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «감면/2» : World → Entity → Entity → Prop
 opaque «감면건의서또는평가서제출/1» : World → Entity → Prop
@@ -83,7 +72,6 @@ opaque «공제받음/1» : World → Entity → Prop
 opaque «공제받음/3» : World → Entity → Entity → Entity → Prop
 opaque «공제세액/1» : World → Entity → Prop
 opaque «공제세액/3» : World → Entity → Entity → Entity → Prop
-opaque «공제이월기간5년/1» : World → Entity → Prop
 opaque «공제한도초과없음/3» : World → Entity → Entity → Entity → Prop
 opaque «과세» : World → Entity → Prop
 opaque «과세기준일임대사용/1» : World → Entity → Prop
@@ -99,7 +87,6 @@ opaque «근로소득없음» : World → Entity → Prop
 opaque «근로소득있음» : World → Entity → Prop
 opaque «근로자» : World → Entity → Prop
 opaque «금고업무/1» : World → Entity → Prop
-opaque «기간5년이내» : World → Entity → Entity → Prop
 opaque «기간내» : World → Entity → Entity → Prop
 opaque «기부금공제율» : World → Entity → Entity → Prop
 opaque «기부금이월대상» : World → Entity → Entity → Prop
@@ -198,7 +185,6 @@ opaque «수100» : World → Entity → Prop
 opaque «수50» : World → Entity → Prop
 opaque «수75» : World → Entity → Prop
 opaque «수량» : World → Entity → Entity → Prop
-opaque «수량100분의100» : World → Entity → Prop
 opaque «수입» : World → Entity → Prop
 opaque «순서» : World → Entity → Entity → Prop
 opaque «스스로개량» : World → Entity → Entity → Prop
@@ -243,7 +229,6 @@ opaque «입주기업» : World → Entity → Prop
 opaque «입주자» : World → Entity → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «자녀세액공제» : World → Entity → Prop
-opaque «자동차등록일1년이내/1» : World → Entity → Prop
 opaque «자료의견요구/1» : World → Entity → Prop
 opaque «자산» : World → Entity → Prop
 opaque «자체연구개발특허» : World → Entity → Prop
@@ -266,20 +251,7 @@ opaque «전체중소기업임금증가율충족» : World → Entity → Entity
 opaque «전체중소기업평균임금증가분초과분/3» : World → Entity → Entity → Entity → Prop
 opaque «전화망발급승인» : World → Entity → Prop
 opaque «절차» : World → Entity → Prop
-opaque «제103조제2항제3호» : World → Entity → Prop
-opaque «제109조제1항제1호» : World → Entity → Prop
-opaque «제109조제1항제2호» : World → Entity → Prop
-opaque «제110조» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제1항감면» : World → Entity → Prop
-opaque «제1항을적용받으려는내국인» : World → Entity → Prop
-opaque «제1항적용/1» : World → Entity → Prop
-opaque «제1항적용가능» : World → Entity → Prop
-opaque «제1항제1호» : World → Entity → Prop
 opaque «제1호세율» : World → Entity → Prop
-opaque «제2항적용신청자» : World → Entity → Prop
-opaque «제99조제1항제1호» : World → Entity → Prop
-opaque «제99조제1항제2호» : World → Entity → Prop
 opaque «제작비용발생» : World → Entity → Prop
 opaque «제주첨단과학기술단지» : World → Entity → Prop
 opaque «제출기한/1» : World → Entity → Prop
@@ -360,6 +332,66 @@ opaque «행정청» : World → Entity → Prop
 opaque «환급신청/1» : World → Entity → Prop
 opaque «환지예정지지정/1» : World → Entity → Prop
 opaque «회원용공동주택건설» : World → Entity → Entity → Prop
+
+opaque «□각호감면» : Quantity.Value → World → Entity → Prop
+opaque «□감면» : Quantity.Value → World → Entity → Prop
+opaque «□감면신청자» : Quantity.Value → World → Entity → Prop
+opaque «□공제대상자녀» : Quantity.Value → World → Entity → Prop
+opaque «□과세연도» : Quantity.Value → World → Entity → Prop
+opaque «□단서예외» : Quantity.Value → World → Entity → Prop
+opaque «□보유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□부동산되거나위반건축» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□을적용받으려는내국인» : Quantity.Value → World → Entity → Prop
+opaque «□이전» : Quantity.Value → World → Entity → Prop
+opaque «□재산세기간» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□적용가능» : Quantity.Value → World → Entity → Prop
+opaque «□적용받음» : Quantity.Value → World → Entity → Prop
+opaque «□적용신청자» : Quantity.Value → World → Entity → Prop
+opaque «□적용자» : Quantity.Value → World → Entity → Prop
+opaque «□적용희망» : Quantity.Value → World → Entity → Prop
+opaque «□해당재산세액» : Quantity.Value → World → Entity → Prop
+opaque «건축물바닥면적□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «공제납입□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «공제이월기간□» : Quantity.Value → World → Entity → Prop
+opaque «등록면허세액□» : Quantity.Value → World → Entity → Prop
+opaque «등록일□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «법인해산□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사업취득후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «소득세율□» : Quantity.Value → World → Entity → Prop
+opaque «수량□» : Quantity.Value → World → Entity → Prop
+opaque «수익사업취득□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «시가표준액□» : Quantity.Value → World → Entity → Prop
+opaque «시군구□거주증명» : Quantity.Value → World → Entity → Entity → Prop
+opaque «자동차등록일□» : Quantity.Value → World → Entity → Prop
+opaque «전환후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «주민등록□입증» : Quantity.Value → World → Entity → Entity → Prop
+opaque «주택공시가격□» : Quantity.Value → World → Entity → Prop
+opaque «지급기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «직접사용□매각» : Quantity.Value → World → Entity → Entity → Prop
+opaque «직접사용□처분» : Quantity.Value → World → Entity → Entity → Prop
+opaque «직접사용기간□» : Quantity.Value → World → Entity → Prop
+opaque «직접사용미이행□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «출자지분양도□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «취득□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «취득세액□» : Quantity.Value → World → Entity → Prop
+opaque «취득일□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «취득일부터□양도» : Quantity.Value → World → Entity → Entity → Prop
+opaque «취득후□» : Quantity.Value → World → Entity → Prop
+opaque «취득후□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «취득후□양도» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제14조제6호업무» : World → Entity → Entity → Prop
+
+opaque «제63조제1항제1호업무» : World → Entity → Entity → Prop
+
+opaque «제63조제1항제2호업무» : World → Entity → Entity → Prop
+
+opaque «제1호세율적용» : World → Entity → Entity → Prop
+
+opaque «제90조적용» : World → Entity → Prop
 
 opaque «지방세감면목적» : World → Entity → Prop
 
@@ -534,8 +566,6 @@ opaque «상시거주» : World → Entity → Entity → Prop
 opaque «연면적150이하주거용건축물» : World → Entity → Prop
 
 opaque «취득세감면2027» : World → Entity → Entity → Prop
-
-opaque «시군구1년거주증명» : World → Entity → Entity → Prop
 
 opaque «과밀억제권역취득» : World → Entity → Entity → Prop
 
@@ -754,8 +784,6 @@ opaque «직업능력개발훈련시설» : World → Entity → Prop
 
 opaque «토지건축물» : World → Entity → Prop
 
-opaque «건축물바닥면적10배이내» : World → Entity → Entity → Prop
-
 opaque «한국산업안전보건공단» : World → Entity → Prop
 
 opaque «한국산업인력공단» : World → Entity → Prop
@@ -786,8 +814,6 @@ opaque «감면취득세추징» : World → Entity → Entity → Prop
 
 opaque «국가유공자등자동차감면» : World → Entity → Entity → Prop
 
-opaque «자동차등록일1년이내» : World → Entity → Entity → Prop
-
 opaque «대통령령사람» : World → Entity → Prop
 def «대통령령사람».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "제4항의 그 밖에 대통령령으로 정하는 사람" }
@@ -807,8 +833,6 @@ opaque «분양되지않음» : World → Entity → Prop
 opaque «사업주체분양» : World → Entity → Prop
 
 opaque «입주사실없음» : World → Entity → Prop
-
-opaque «분양가격6억이하» : World → Entity → Prop
 
 opaque «전용면적149이하» : World → Entity → Prop
 
@@ -935,17 +959,9 @@ opaque «등록면허세부담» : World → Entity → Entity → Prop
 
 opaque «등기대상주택» : World → Entity → Prop
 
-opaque «시가표준액5억이하» : World → Entity → Prop
-
-opaque «등록면허세액300만이하» : World → Entity → Prop
-
-opaque «등록면허세액300만초과» : World → Entity → Prop
-
 opaque «담보노후연금주택» : World → Entity → Prop
 
 opaque «재산세부담» : World → Entity → Entity → Prop
-
-opaque «주택공시가격5억이하» : World → Entity → Prop
 
 opaque «장기주택저당대출가입» : World → Entity → Entity → Prop
 
@@ -956,12 +972,6 @@ opaque «담보제공» : World → Entity → Entity → Prop
 opaque «공시가액» : World → Entity → Entity → Prop
 
 opaque «재산세공제» : World → Entity → Entity → Prop
-
-opaque «6억원이하» : World → Entity → Prop
-
-opaque «6억원초과» : World → Entity → Prop
-
-opaque «6억원해당재산세액» : World → Entity → Entity → Prop
 
 opaque «공익법인» : World → Entity → Prop
 
@@ -991,10 +1001,6 @@ opaque «전세사기피해주택» : World → Entity → Prop
 
 opaque «산출세액» : World → Entity → Entity → Prop
 
-opaque «200만원이하» : World → Entity → Prop
-
-opaque «200만원초과» : World → Entity → Prop
-
 opaque «보유» : World → Entity → Entity → Prop
 
 opaque «임차권등기» : World → Entity → Entity → Prop
@@ -1010,8 +1016,6 @@ opaque «과세기준일현재사용» : World → Entity → Entity → Prop
 opaque «다음각호법인» : World → Entity → Prop
 
 opaque «감염병전문병원» : World → Entity → Prop
-
-opaque «2027년12월31일까지» : World → Entity → Prop
 
 opaque «100분의50» : World → Entity → Nat
 
@@ -1056,14 +1060,6 @@ opaque «국민건강보험공단» : World → Entity → Prop
 opaque «건강보험심사평가원» : World → Entity → Prop
 
 opaque «고유업무사용취득» : World → Entity → Entity → Prop
-
-opaque «제14조업무» : World → Entity → Entity → Prop
-
-opaque «제14조제6호업무» : World → Entity → Entity → Prop
-
-opaque «제63조제1항제1호업무» : World → Entity → Entity → Prop
-
-opaque «제63조제1항제2호업무» : World → Entity → Entity → Prop
 
 opaque «과세기준일직접사용» : World → Entity → Entity → Prop
 
@@ -1110,12 +1106,6 @@ def «대통령령건축물부속토지».delegated : Delegated Unit :=
 opaque «재산세경감기간» : World → Entity → Entity → Prop
 
 opaque «2020_2027취득» : World → Entity → Entity → Prop
-
-opaque «수익사업취득5년이내» : World → Entity → Entity → Prop
-
-opaque «직접사용미이행3년» : World → Entity → Entity → Prop
-
-opaque «직접사용2년미만매각» : World → Entity → Entity → Prop
 
 opaque «평생교육시설» : World → Entity → Prop
 
@@ -1243,8 +1233,6 @@ opaque «재산세납세의무성립» : World → Entity → Entity → Prop
 
 opaque «시점» : World → Entity → Entity → Prop
 
-opaque «2028년12월31일이전» : World → Entity → Prop
-
 opaque «국립공원공단» : World → Entity → Prop
 
 opaque «공원관리사업» : World → Entity → Entity → Prop
@@ -1314,8 +1302,6 @@ opaque «관광단지조성계획승인실효» : World → Entity → Prop
 opaque «준공검사필요» : World → Entity → Entity → Prop
 
 opaque «분양임대직접사용» : World → Entity → Entity → Prop
-
-opaque «직접사용기간2년미만» : World → Entity → Prop
 
 opaque «경감대상» : World → Entity → Prop
 
@@ -1400,8 +1386,6 @@ opaque «임대중» : World → Entity → Entity → Prop
 opaque «취득세경감기한» : World → Entity → Prop
 
 opaque «2021이후취득» : World → Entity → Entity → Prop
-
-opaque «5년재산세기간» : World → Entity → Entity → Prop
 
 opaque «한국자산관리공사설립» : World → Entity → Prop
 
@@ -1547,11 +1531,7 @@ opaque «영업용사용» : World → Entity → Entity → Prop
 
 opaque «감면추징» : World → Entity → Entity → Prop
 
-opaque «취득세액75만이하» : World → Entity → Prop
-
 opaque «공제75만» : World → Entity → Prop
-
-opaque «취득세액75만초과» : World → Entity → Prop
 
 opaque «대형승합화물자동차» : World → Entity → Prop
 def «대형승합화물자동차».delegated : Delegated Unit :=
@@ -1606,8 +1586,6 @@ def «물류시설용부동산».delegated : Delegated Unit :=
 opaque «물류사업직접취득» : World → Entity → Entity → Prop
 
 opaque «2028년이전취득» : World → Entity → Prop
-
-opaque «취득후5년» : World → Entity → Prop
 
 opaque «복합물류터미널사업자» : World → Entity → Prop
 
@@ -1783,8 +1761,6 @@ opaque «반환공여구역» : World → Entity → Prop
 
 opaque «용도» : World → Entity → Entity → Prop
 
-opaque «기간2년미만» : World → Entity → Prop
-
 opaque «면제취득세» : World → Entity → Entity → Nat
 
 opaque «취득세면제기한» : World → Entity → Prop
@@ -1873,11 +1849,7 @@ opaque «재산세면제5년» : World → Entity → Entity → Prop
 
 opaque «재산세경감50» : World → Entity → Entity → Prop
 
-opaque «법인해산5년내» : World → Entity → Entity → Prop
-
 opaque «재설치» : World → Entity → Entity → Prop
-
-opaque «직접사용2년미만처분» : World → Entity → Entity → Prop
 
 opaque «등록면허세면제2027» : World → Entity → Entity → Prop
 
@@ -1961,8 +1933,6 @@ opaque «개발제한구역거주자» : World → Entity → Prop
 
 opaque «과밀억제권역거주자» : World → Entity → Prop
 
-opaque «주민등록1년이상입증» : World → Entity → Entity → Prop
-
 opaque «동거가족» : World → Entity → Entity → Prop
 
 opaque «상시거주목적취득» : World → Entity → Entity → Prop
@@ -1972,8 +1942,6 @@ opaque «취락지구대상주택» : World → Entity → Prop
 opaque «취락정비계획개량» : World → Entity → Entity → Prop
 
 opaque «전용면적100이하» : World → Entity → Prop
-
-opaque «부속토지7배이하» : World → Entity → Entity → Prop
 
 opaque «주거용건축물취득후재산세면제기간» : World → Entity → Entity → Prop
 
@@ -2008,8 +1976,6 @@ opaque «사용기간미달» : World → Entity → Entity → Prop
 opaque «철도건축제한토지» : World → Entity → Prop
 
 opaque «실시계획인가절차미진행» : World → Entity → Prop
-
-opaque «조합설립인가3년사업시행신청없음» : World → Entity → Prop
 
 opaque «도시군관리계획결정» : World → Entity → Prop
 
@@ -2143,8 +2109,6 @@ opaque «누락신고» : World → Entity → Entity → Prop
 
 opaque «장부보관» : World → Entity → Entity → Prop
 
-opaque «보관기간5년» : World → Entity → Entity → Prop
-
 opaque «기장세액공제사항» : World → Prop
 def «기장세액공제사항».delegated : Delegated Unit :=
   { src := "L011178.A93.P3", instrument := "대통령령", what := "기장세액공제에 관하여 필요한 사항" }
@@ -2216,8 +2180,6 @@ opaque «자녀세액공제대상» : World → Entity → Prop
 opaque «산출세액공제» : World → Entity → Entity → Entity → Prop
 
 opaque «자녀인원» : World → Entity → Entity → Prop
-
-opaque «6세이하공제대상자녀» : World → Entity → Prop
 
 opaque «당해과세기간출생입양» : World → Entity → Entity → Prop
 
@@ -2342,8 +2304,6 @@ def «투자금액계산».delegated : Delegated Unit :=
   { src := "L011178.A99.P3", instrument := "대통령령", what := "투자금액 계산 사항" }
 
 opaque «다년투자» : World → Entity → Prop
-
-opaque «제1항적용» : World → Entity → Entity → Prop
 
 opaque «적용가능» : World → Entity → Prop
 
@@ -2471,10 +2431,6 @@ opaque «약속어음증가아님» : World → Entity → Entity → Prop
 
 opaque «공제액계산» : World → Entity → Entity → Prop
 
-opaque «지급기한15일이내» : World → Entity → Entity → Prop
-
-opaque «지급기한15일초과60일이내» : World → Entity → Entity → Prop
-
 opaque «연구인력개발비» : World → Entity → Prop
 
 opaque «과세연도» : World → Entity → Prop
@@ -2579,8 +2535,6 @@ opaque «2018년이전» : World → Entity → Prop
 
 opaque «외국인근로자» : World → Entity → Prop
 
-opaque «소득세율10퍼센트» : World → Entity → Prop
-
 opaque «개인지방소득세세율적용» : World → Entity → Entity → Prop
 
 opaque «세액공제감면규정» : World → Entity → Prop
@@ -2679,8 +2633,6 @@ opaque «인건비지급» : World → Entity → Entity → Entity → Prop
 
 opaque «개인지방소득세공제» : World → Entity → Entity → Entity → Prop
 
-opaque «제1항적용신청자» : World → Entity → Prop
-
 opaque «산업수요맞춤형고등학교등» : World → Entity → Prop
 
 opaque «대통령령으로정하는사람» : World → Entity → Prop
@@ -2690,10 +2642,6 @@ def «대통령령으로정하는사람».delegated : Delegated Unit :=
 opaque «개인지방소득세납세의무자» : World → Entity → Prop
 
 opaque «평균임금증가율» : World → Entity → Entity → Prop
-
-opaque «직전3년평균임금증가율평균» : World → Entity → Entity → Prop
-
-opaque «직전3년평균초과임금증가분» : World → Entity → Entity → Prop
 
 opaque «정규직전환근로자» : World → Entity → Entity → Prop
 def «정규직전환근로자».delegated : Delegated Unit :=
@@ -2748,8 +2696,6 @@ def «최대주주등».delegated : Delegated Unit :=
   { src := "L011178.A115_5.P1", instrument := "대통령령", what := "핵심인력에서 제외되는 최대주주 등 사람의 범위" }
 
 opaque «성과보상기금가입» : World → Entity → Entity → Prop
-
-opaque «공제납입5년이상» : World → Entity → Entity → Prop
 
 opaque «공제금수령» : World → Entity → Entity → Entity → Prop
 
@@ -2955,8 +2901,6 @@ opaque «신청방식» : World → Entity → Prop
 def «신청방식».delegated : Delegated Unit :=
   { src := "L011178.A125.P2", instrument := "대통령령", what := "세액감면신청의 방법 및 절차" }
 
-opaque «제100조감면준용» : World → Entity → Prop
-
 opaque «지분» : World → Entity → Entity → Prop
 
 opaque «영어조합법인조합원» : World → Entity → Prop
@@ -2976,8 +2920,6 @@ def «어업용토지등».delegated : Delegated Unit :=
   { src := "L011178.A127.P2", instrument := "대통령령", what := "어업용 토지등의 범위" }
 
 opaque «주거지역편입» : World → Entity → Prop
-
-opaque «출자지분양도3년내» : World → Entity → Entity → Prop
 
 opaque «납부세액계산» : World → Entity → Prop
 def «납부세액계산».delegated : Delegated Unit :=
@@ -3034,8 +2976,6 @@ opaque «편입» : World → Entity → Prop
 opaque «감면받음» : World → Entity → Entity → Prop
 
 opaque «축산재개» : World → Entity → Entity → Entity → Prop
-
-opaque «제1항적용희망» : World → Entity → Prop
 
 opaque «축산업» : World → Entity → Prop
 
@@ -3137,15 +3077,11 @@ opaque «산지» : World → Entity → Prop
 
 opaque «도시지역소재» : World → Entity → Prop
 
-opaque «2년이상보유» : World → Entity → Entity → Prop
-
 opaque «국가양도» : World → Entity → Entity → Prop
 
 opaque «양도일2017이전» : World → Entity → Prop
 
 opaque «양도소득분세액감면» : World → Entity → Entity → Prop
-
-opaque «제1항적용자» : World → Entity → Prop
 
 opaque «시설» : World → Entity → Prop
 
@@ -3241,8 +3177,6 @@ opaque «임대기간계산» : World → Prop
 def «임대기간계산».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "임대기간의 계산 및 그 밖의 필요 사항" }
 
-opaque «제1항감면신청자» : World → Entity → Prop
-
 opaque «계약금» : World → Entity → Prop
 
 opaque «매매» : World → Entity → Prop
@@ -3313,13 +3247,7 @@ opaque «수도권밖» : World → Entity → Prop
 
 opaque «양도함» : World → Entity → Entity → Prop
 
-opaque «제1호세율적용» : World → Entity → Entity → Prop
-
-opaque «제3호세율배제» : World → Entity → Prop
-
 opaque «소유주택» : World → Entity → Entity → Prop
-
-opaque «제90조적용» : World → Entity → Prop
 
 opaque «과세표준확정신고사항» : World → Entity → Prop
 def «과세표준확정신고사항».delegated : Delegated Unit :=
@@ -3336,8 +3264,6 @@ opaque «사업주체» : World → Entity → Prop
 opaque «최초매매계약» : World → Entity → Entity → Entity → Prop
 
 opaque «계약금납부2010» : World → Entity → Entity → Prop
-
-opaque «취득일부터5년이내양도» : World → Entity → Entity → Prop
 
 opaque «신축주택자기건설» : World → Entity → Entity → Prop
 
@@ -3360,8 +3286,6 @@ opaque «양도소득분개인지방소득세감면» : World → Entity → Ent
 opaque «양도소득발생» : World → Entity → Entity → Prop
 
 opaque «최초매매계약취득» : World → Entity → Entity → Prop
-
-opaque «취득후5년이내양도» : World → Entity → Entity → Prop
 
 opaque «분양가격인하율» : World → Entity → Entity → Prop
 
@@ -3550,8 +3474,6 @@ def «대통령령공제계산».delegated : Delegated Unit :=
 opaque «대통령령세액공제신청» : World → Prop
 def «대통령령세액공제신청».delegated : Delegated Unit :=
   { src := "L011178.A160.P3", instrument := "대통령령", what := "세액공제신청의 방법" }
-
-opaque «제1항적용받음» : World → Entity → Prop
 
 opaque «현금영수증발급» : World → Entity → Entity → Prop
 
@@ -3801,8 +3723,6 @@ opaque «감면배제» : World → Entity → Entity → Prop
 
 opaque «감면적용순위» : World → Entity → Entity → Prop
 
-opaque «제1항각호감면» : World → Entity → Prop
-
 opaque «최저한세적용사항» : World → Entity → Prop
 def «최저한세적용사항».delegated : Delegated Unit :=
   { src := "L011178.A172.P3", instrument := "대통령령", what := "최저한세의 적용에 필요한 사항" }
@@ -3823,11 +3743,7 @@ opaque «투자이월금액» : World → Entity → Entity → Prop
 
 opaque «이월공제상시근로자수» : World → Entity → Entity → Prop
 
-opaque «공제이월기간5년» : World → Entity → Entity → Prop
-
 opaque «이월공제최초근로계약» : World → Entity → Entity → Prop
-
-opaque «이월공제최초근로계약청년장애인60세이상» : World → Entity → Entity → Prop
 
 opaque «이월공제상시근로자수산정» : World → Entity → Entity → Prop
 
@@ -3923,8 +3839,6 @@ opaque «기준초과» : World → Entity → Prop
 
 opaque «면제대상자» : World → Entity → Prop
 
-opaque «제1항단서예외» : World → Entity → Prop
-
 opaque «감면조례» : World → Entity → Prop
 
 opaque «조세특례위임감면» : World → Entity → Prop
@@ -3988,8 +3902,6 @@ def «대통령령특례사항».delegated : Delegated Unit :=
   { src := "L011178.A181.P3", instrument := "대통령령", what := "감면평가서 제출 대상 지방세 특례 사항" }
 
 opaque «제출기한» : World → Entity → Entity → Prop
-
-opaque «제출기한2월20일» : World → Entity → Prop
 
 opaque «감면제도요청» : World → Entity → Entity → Prop
 
@@ -4108,8 +4020,6 @@ opaque «취득당시인구감소지역소재» : World → Entity → Prop
 opaque «법인지방소득세공제적용» : World → Entity → Entity → Prop
 
 opaque «인구감소지역주민고용» : World → Entity → Entity → Entity → Prop
-
-opaque «인구감소지역주소계속6개월» : World → Entity → Entity → Prop
 
 opaque «지정해제» : World → Entity → Entity → Prop
 
@@ -4629,7 +4539,7 @@ def A16.N1 : NormB (Entity × Entity) :=
     --| 행위: 취득세감면2027 (사건 e 에서 개체 x 에 대해 취득세를 2027년 12월 31일까지 감면함)
     act := fun w (x, h) => (∃ e : Entity, («취득세감면2027» w e x))
     --| 면제: 과밀억제권역취득 (사건 e 로 x 가 과밀억제권역에서 주택개량 사업계획에 따라 주거용 건축물을 취득함), 시군구1년거주증명 (사람 x 가 취득일 현재 시군구 z 에 1년 이상 계속 거주한 사실이 주민등록표 등으로 증명됨)
-    exempt := fun w (x, h) => (∃ e : Entity, ¬ ((«과밀억제권역취득» w e x) ∧ ¬ («시군구1년거주증명» w x h))) }
+    exempt := fun w (x, h) => (∃ e : Entity, ¬ ((«과밀억제권역취득» w e x) ∧ ¬ («시군구□거주증명» (.period { years := 1 }) w x h))) }
 
 --| 지방세특례제한법 · L011178.A16.P2 · 규범 N2 (prohibition)
 def A16.N2 : NormB (Entity × Entity × Entity) :=
@@ -4638,7 +4548,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 주택개량사업계획대상 (x 는 대통령령으로 정하는 사업의 계획에 따라 주택개량 대상자로 선정된 사람)
     subject := fun w (x, h, c) => («주택개량사업계획대상» w x)
     --| 조건: 감면된취득세 (금액 c 는 주체 x 에 대해 감면된 취득세이다), 제1항적용 (x 가 과세연도 k 의 투자금액에 대해 제1항을 적용받는 것)
-    cond := fun w (x, h, c) => ((«감면된취득세/1» w c) ∧ («제1항적용» w x h))
+    cond := fun w (x, h, c) => ((«감면된취득세/1» w c) ∧ («□적용» (.ref "L011178.A16.P1") w x h))
     --| 행위: 추징 (x 는 몰수할 수 없을 때의 추징)
     act := fun w (x, h, c) => (∃ e : Entity, («추징/2» w e c))
     --| 면제: 정당한사유 (x 는 정당한 사유)
@@ -5011,7 +4921,7 @@ def A28.N1 : NormB (Entity × Entity) :=
     --| 주체: 직업능력개발훈련시설 (x 는 「국민 평생 직업능력 개발법」상 직업능력개발훈련시설)
     subject := fun w (x, i) => («직업능력개발훈련시설» w x)
     --| 조건: 직업능력개발훈련시설 (x 는 「국민 평생 직업능력 개발법」상 직업능력개발훈련시설), 토지건축물 (x 는 토지 또는 건축물(취득 대상 한정 조건 포함)), 취득 (x 가 부동산 i 를 취득 (지방세법상 취득 개념)), 건축물바닥면적10배이내 (토지 i 가 건축물 바닥면적의 10배 이내)
-    cond := fun w (x, i) => ((«직업능력개발훈련시설» w x) ∧ («토지건축물» w i) ∧ («취득» w x i) ∧ («건축물바닥면적10배이내» w i x))
+    cond := fun w (x, i) => ((«직업능력개발훈련시설» w x) ∧ («토지건축물» w i) ∧ («취득» w x i) ∧ («건축물바닥면적□» (.bound .le (.times (mkRat 10 1))) w i x))
     --| 행위: -
     act := fun w (x, i) => True }
 
@@ -5404,7 +5314,7 @@ def A35.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => True
     --| 조건: 등기대상주택 (i 는 주택담보노후연금보증 보증기준에 해당하는 주택(준주택 중 주거목적 오피스텔 포함)), 등록면허세부담 (x 가 등기 i 에 관하여 등록면허세를 부담함), 1가구1주택, 시가표준액5억이하 (i 의 시가표준액이 5억원 이하임)
-    cond := fun w (x, i) => ((«등기대상주택» w i) ∧ («등록면허세부담» w x i) ∧ («1가구1주택» w x i) ∧ («시가표준액5억이하» w i))
+    cond := fun w (x, i) => ((«등기대상주택» w i) ∧ («등록면허세부담» w x i) ∧ («1가구1주택» w x i) ∧ («시가표준액□» (.bound .le (.money 500000000)) w i))
     --| 행위: 경감 (c 는 주체 x 에 대한 감면 처분 (취득세 또는 재산세의 50% 경감))
     act := fun w (x, i) => («경감/1» w i) }
 
@@ -5415,7 +5325,7 @@ def A35.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => True
     --| 조건: 등기대상주택 (i 는 주택담보노후연금보증 보증기준에 해당하는 주택(준주택 중 주거목적 오피스텔 포함)), 등록면허세부담 (x 가 등기 i 에 관하여 등록면허세를 부담함), 1가구1주택, 시가표준액5억이하 (i 의 시가표준액이 5억원 이하임), 등록면허세액300만이하 (등기 i 의 등록면허세액이 300만원 이하임)
-    cond := fun w (x, i) => ((«등기대상주택» w i) ∧ («등록면허세부담» w x i) ∧ ¬ ((«1가구1주택» w x i) ∧ («시가표준액5억이하» w i)) ∧ («등록면허세액300만이하» w i))
+    cond := fun w (x, i) => ((«등기대상주택» w i) ∧ («등록면허세부담» w x i) ∧ ¬ ((«1가구1주택» w x i) ∧ («시가표준액□» (.bound .le (.money 500000000)) w i)) ∧ («등록면허세액□» (.bound .le (.money 3000000)) w i))
     --| 행위: 경감 (c 는 주체 x 에 대한 감면 처분 (취득세 또는 재산세의 50% 경감))
     act := fun w (x, i) => («경감/1» w i) }
 
@@ -5426,7 +5336,7 @@ def A35.N4 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => True
     --| 조건: 등기대상주택 (i 는 주택담보노후연금보증 보증기준에 해당하는 주택(준주택 중 주거목적 오피스텔 포함)), 등록면허세부담 (x 가 등기 i 에 관하여 등록면허세를 부담함), 1가구1주택, 시가표준액5억이하 (i 의 시가표준액이 5억원 이하임), 등록면허세액300만초과 (등기 i 의 등록면허세액이 300만원을 초과함)
-    cond := fun w (x, i) => ((«등기대상주택» w i) ∧ («등록면허세부담» w x i) ∧ ¬ ((«1가구1주택» w x i) ∧ («시가표준액5억이하» w i)) ∧ («등록면허세액300만초과» w i))
+    cond := fun w (x, i) => ((«등기대상주택» w i) ∧ («등록면허세부담» w x i) ∧ ¬ ((«1가구1주택» w x i) ∧ («시가표준액□» (.bound .le (.money 500000000)) w i)) ∧ («등록면허세액□» (.bound .gt (.money 3000000)) w i))
     --| 행위: 공제 (x 가 세목 y 에서 금액 c 를 공제받음)
     act := fun w (x, i) => («공제/1» w i) }
 
@@ -5449,7 +5359,7 @@ def A35.N6 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => True
     --| 조건: 담보노후연금주택 (i 는 주택담보노후연금보증을 위하여 담보로 제공된 1가구 1주택(신탁등기 포함)), 재산세부담 (x 가 주택 i 에 관하여 재산세를 부담함), 시가표준액5억이하 (i 의 시가표준액이 5억원 이하임)
-    cond := fun w (x, i) => ((«담보노후연금주택» w i) ∧ («재산세부담» w x i) ∧ («시가표준액5억이하» w i))
+    cond := fun w (x, i) => ((«담보노후연금주택» w i) ∧ («재산세부담» w x i) ∧ («시가표준액□» (.bound .le (.money 500000000)) w i))
     --| 행위: 경감 (c 는 주체 x 에 대한 감면 처분 (취득세 또는 재산세의 50% 경감))
     act := fun w (x, i) => («경감/1» w i) }
 
@@ -5460,7 +5370,7 @@ def A35.N7 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => True
     --| 조건: 담보노후연금주택 (i 는 주택담보노후연금보증을 위하여 담보로 제공된 1가구 1주택(신탁등기 포함)), 재산세부담 (x 가 주택 i 에 관하여 재산세를 부담함), 시가표준액5억이하 (i 의 시가표준액이 5억원 이하임)
-    cond := fun w (x, i) => ((«담보노후연금주택» w i) ∧ («재산세부담» w x i) ∧ ¬ («시가표준액5억이하» w i))
+    cond := fun w (x, i) => ((«담보노후연금주택» w i) ∧ («재산세부담» w x i) ∧ ¬ («시가표준액□» (.bound .le (.money 500000000)) w i))
     --| 행위: 공제 (x 가 세목 y 에서 금액 c 를 공제받음)
     act := fun w (x, i) => («공제/1» w i) }
 
@@ -5483,7 +5393,7 @@ def A35.N9 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => True
     --| 조건: 장기주택저당대출가입 (x 가 금융기관으로부터 연금 방식 생활자금을 받기 위해 장기주택저당대출에 가입함), 재산세부담 (x 가 주택 i 에 관하여 재산세를 부담함), 주택공시가격5억이하 (i 의 주택공시가격등이 5억원 이하임)
-    cond := fun w (x, i) => ((«장기주택저당대출가입» w x i) ∧ («재산세부담» w x i) ∧ («주택공시가격5억이하» w i))
+    cond := fun w (x, i) => ((«장기주택저당대출가입» w x i) ∧ («재산세부담» w x i) ∧ («주택공시가격□» (.bound .le (.money 500000000)) w i))
     --| 행위: 경감 (c 는 주체 x 에 대한 감면 처분 (취득세 또는 재산세의 50% 경감))
     act := fun w (x, i) => («경감/1» w i) }
 
@@ -5494,7 +5404,7 @@ def A35.N10 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => True
     --| 조건: 장기주택저당대출가입 (x 가 금융기관으로부터 연금 방식 생활자금을 받기 위해 장기주택저당대출에 가입함), 재산세부담 (x 가 주택 i 에 관하여 재산세를 부담함), 주택공시가격5억이하 (i 의 주택공시가격등이 5억원 이하임)
-    cond := fun w (x, i) => ((«장기주택저당대출가입» w x i) ∧ («재산세부담» w x i) ∧ ¬ («주택공시가격5억이하» w i))
+    cond := fun w (x, i) => ((«장기주택저당대출가입» w x i) ∧ («재산세부담» w x i) ∧ ¬ («주택공시가격□» (.bound .le (.money 500000000)) w i))
     --| 행위: 공제 (x 가 세목 y 에서 금액 c 를 공제받음)
     act := fun w (x, i) => («공제/1» w i) }
 
@@ -5517,7 +5427,7 @@ def A35_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 농지 (x 는 농지)
     subject := fun w (i, c) => («농지» w i)
     --| 조건: 공시가격등 (토지 i 의 토지공시가격등 c), 6억원이하 (토지공시가격등 c 가 6억원 이하)
-    cond := fun w (i, c) => ((«공시가격등» w i c) ∧ («6억원이하» w c))
+    cond := fun w (i, c) => ((«공시가격등» w i c) ∧ (Quantity.denotes w c (.bound .le (.money 600000000))))
     --| 행위: 재산세면제 (면제 대상 재산세)
     act := fun w (i, c) => («재산세면제/2» w c i) }
 
@@ -5529,9 +5439,9 @@ def A35_2.N3 : NormB (Entity × Entity) :=
     --| 주체: 농지 (x 는 농지)
     subject := fun w (i, c) => («농지» w i)
     --| 조건: 공시가격등 (토지 i 의 토지공시가격등 c), 6억원초과 (토지공시가격등 c 가 6억원 초과)
-    cond := fun w (i, c) => ((«공시가격등» w i c) ∧ («6억원초과» w c))
+    cond := fun w (i, c) => ((«공시가격등» w i c) ∧ (Quantity.denotes w c (.bound .gt (.money 600000000))))
     --| 행위: 6억원해당재산세액 (해당연도 토지공시가격등이 6억원에 해당하는 재산세액 c), 재산세공제 (재산세 c 를 공제함)
-    act := fun w (i, c) => (∃ d : Entity, ((«6억원해당재산세액/1» w d) ∧ («재산세공제» w d i))) }
+    act := fun w (i, c) => (∃ d : Entity, ((«□해당재산세액» (.money 600000000) w d) ∧ («재산세공제» w d i))) }
 
 --| 지방세특례제한법 · L011178.A36 · 규범 N1 (declaration)
 --| 2027년 12월 31일까지 면제. 단서의 추징은 별도 조문으로 처리하지 않고 이 슬롯에 포함하지 않음
@@ -5566,7 +5476,7 @@ def A36_4.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 전세사기피해자 (x 는 전세사기피해자)
     subject := fun w (x, t, c) => («전세사기피해자» w x)
     --| 조건: 전세사기피해자 (x 는 전세사기피해자), 전세사기피해주택 (t 는 전세사기피해주택), 취득 (x 가 부동산 i 를 취득 (지방세법상 취득 개념)), 산출세액 (c 는 x 의 취득세 산출세액), 200만원이하 (c 는 200만원 이하이다)
-    cond := fun w (x, t, c) => ((«전세사기피해자» w x) ∧ («전세사기피해주택» w t) ∧ («취득» w x t) ∧ («산출세액» w c x) ∧ («200만원이하» w c))
+    cond := fun w (x, t, c) => ((«전세사기피해자» w x) ∧ («전세사기피해주택» w t) ∧ («취득» w x t) ∧ («산출세액» w c x) ∧ (Quantity.denotes w c (.bound .le (.money 2000000))))
     --| 행위: 취득세면제 (x 는 취득세를 면제받는 재산의 취득)
     act := fun w (x, t, c) => («취득세면제/2» w x t) }
 
@@ -5578,7 +5488,7 @@ def A36_4.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 전세사기피해자 (x 는 전세사기피해자)
     subject := fun w (x, t, c) => («전세사기피해자» w x)
     --| 조건: 전세사기피해자 (x 는 전세사기피해자), 전세사기피해주택 (t 는 전세사기피해주택), 취득 (x 가 부동산 i 를 취득 (지방세법상 취득 개념)), 산출세액 (c 는 x 의 취득세 산출세액), 200만원초과 (c 는 200만원을 초과한다)
-    cond := fun w (x, t, c) => ((«전세사기피해자» w x) ∧ («전세사기피해주택» w t) ∧ («취득» w x t) ∧ («산출세액» w c x) ∧ («200만원초과» w c))
+    cond := fun w (x, t, c) => ((«전세사기피해자» w x) ∧ («전세사기피해주택» w t) ∧ («취득» w x t) ∧ («산출세액» w c x) ∧ (Quantity.denotes w c (.bound .gt (.money 2000000))))
     --| 행위: 취득세감면 (취득세의 100분의 25 경감)
     act := fun w (x, t, c) => («취득세감면/2» w x t) }
 
@@ -5723,7 +5633,7 @@ def A39.N2 : NormB (Entity × Entity) :=
     --| 주체: 국민건강보험공단 (x 는 「국민건강보험법」에 따른 국민건강보험공단)
     subject := fun w (x, y) => («국민건강보험공단» w x)
     --| 조건: 고유업무사용취득 (x 가 y 를 고유업무에 직접 사용하기 위하여 취득한다), 제14조업무 (y 는 「국민건강보험법」 제14조제1항 각 호의 업무 중 하나 (제1호부터 제3호까지, 제7호, 제8호))
-    cond := fun w (x, y) => ((«고유업무사용취득» w x y) ∧ («제14조업무» w x y))
+    cond := fun w (x, y) => ((«고유업무사용취득» w x y) ∧ («□업무» (.ref "L011178.A14") w x y))
     --| 행위: 취득세면제 (x 는 취득세를 면제받는 재산의 취득)
     act := fun w (x, y) => («취득세면제» w y) }
 
@@ -6243,7 +6153,7 @@ def A47_3.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, e, a, c) => («지방자치단체» w x)
     --| 조건: 취득세경감건축물 (x 는 제1항에 따라 취득세를 경감받은 건축물), 인증취소 (사건 e 로 건축물 x 의 인증 y 가 취소된다), 취득일3년이내 (사건 a 가 건축물 x 의 취득일부터 3년 이내에 일어남)
-    cond := fun w (x, e, a, c) => ((«취득세경감건축물» w x) ∧ («인증취소» w e x) ∧ (Sym.timely "그 취득일부터 3년 이내에" "L011178.A47_3.P2" w a x) ∧ Sym.«대상» w a e)
+    cond := fun w (x, e, a, c) => ((«취득세경감건축물» w x) ∧ («인증취소» w e x) ∧ («취득일□» (.bound .le (.period { years := 3 })) w a x) ∧ Sym.«대상» w a e)
     --| 행위: 경감된취득세추징 (사건 e 로 건축물 x 에 대해 경감된 취득세 c 를 추징함)
     act := fun w (x, e, a, c) => (∃ c : Entity, ((«경감된취득세추징/3» w e x c) ∧ Sym.«내용» w e c)) }
 
@@ -6280,7 +6190,7 @@ def A47_6.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 스프링클러설비등설치숙박시설 (x 는 스프링클러설비등을 설치한 숙박시설인 건축물), 재산세납세의무성립 (건축물 c 에 대한 재산세 납세의무가 시점 t 에 최초로 성립함)
     cond := fun w (x, c, t) => ((«스프링클러설비등설치숙박시설» w c) ∧ («재산세납세의무성립» w c t))
     --| 행위: 재산세면제 (면제 대상 재산세)
-    act := fun w (x, c, t) => (∃ auto41 : Entity, ((«2년» w auto41) ∧ («재산세면제/3» w c t auto41))) }
+    act := fun w (x, c, t) => (∃ auto41 : Entity, ((Quantity.denotes w auto41 (.period { years := 2 })) ∧ («재산세면제/3» w c t auto41))) }
 
 --| 지방세특례제한법 · L011178.A47_6 · 규범 N3 (declaration)
 --| 다만 단서는 소유권 이전 이후의 재산세에 대해 감면 규정 적용을 배제함; 재산세 경감 기간 3년은 면제기간 2년 이후 연속 기간으로 해석
@@ -6292,9 +6202,9 @@ def A47_6.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 스프링클러설비등설치숙박시설 (x 는 스프링클러설비등을 설치한 숙박시설인 건축물), 재산세납세의무성립 (건축물 c 에 대한 재산세 납세의무가 시점 t 에 최초로 성립함)
     cond := fun w (x, c, t) => ((«스프링클러설비등설치숙박시설» w c) ∧ («재산세납세의무성립» w c t))
     --| 행위: 재산세경감 (재산세의 100분의 25 를 경감받는 것)
-    act := fun w (x, c, t) => (∃ auto42 : Entity, ((«3년» w auto42) ∧ («재산세경감/3» w c t auto42)))
+    act := fun w (x, c, t) => (∃ auto42 : Entity, ((Quantity.denotes w auto42 (.period { years := 3 })) ∧ («재산세경감/3» w c t auto42)))
     --| 면제: 소유권이전 (e 는 매매, 교환, 증여 등 유상·무상 소유권 이전), 시점 (사건 e 가 시점 t 에 일어남), 2028년12월31일이전 (사건 e 가 2028년 12월 31일 이전에 일어남)
-    exempt := fun w (x, c, t) => (∃ s : Entity, (∃ e : Entity, ((«소유권이전/2» w e c) ∧ («시점» w e s) ∧ ¬ («2028년12월31일이전» w s)))) }
+    exempt := fun w (x, c, t) => (∃ s : Entity, (∃ e : Entity, ((«소유권이전/2» w e c) ∧ («시점» w e s) ∧ ¬ («□이전» (.date ⟨2028, 12, 31⟩) w s)))) }
 
 --| 지방세특례제한법 · L011178.A48 · 규범 N1 (declaration)
 --| 경감율 100분의 25; 기한 2028-12-31
@@ -6626,7 +6536,7 @@ def A57_4.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 2021이후취득 (주택 h 를 날짜 d 에 취득함 (2021년 1월 1일 이후)), 임대중 (주택 h 가 과세기준일 d 현재 연체자 x 에게 임대 중임), 재산세납세의무성립 (건축물 c 에 대한 재산세 납세의무가 시점 t 에 최초로 성립함)
     cond := fun w (x, h, d, e) => ((«2021이후취득» w h d) ∧ («임대중» w h d) ∧ («재산세납세의무성립» w h d))
     --| 행위: 재산세경감 (재산세의 100분의 25 를 경감받는 것), 재산세 (지방세법 제111조에 따라 부과된 재산세 (정의어)), 5년재산세기간 (재산세 납세의무 성립일부터 5년간 (기간 e))
-    act := fun w (x, h, d, e) => ((∃ auto53 : Entity, ((«재산세» w auto53) ∧ («재산세경감» w e auto53))) ∧ («5년재산세기간» w e d)) }
+    act := fun w (x, h, d, e) => ((∃ auto53 : Entity, ((«재산세» w auto53) ∧ («재산세경감» w e auto53))) ∧ («□재산세기간» (.period { years := 5 }) w e d)) }
 
 --| 지방세특례제한법 · L011178.A57_5.P1 · 규범 N1 (declaration)
 --| 집합투자기구 출자 요건은 i 의 조건에 포함
@@ -6658,7 +6568,7 @@ def A57_5.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 프로젝트금융투자회사 (x 는 조특법 제104조의31제1항에 해당하는 회사)
     subject := fun w (x, i, e) => («프로젝트금융투자회사» w x)
     --| 조건: 프로젝트금융투자회사 (x 는 조특법 제104조의31제1항에 해당하는 회사), 취득세경감50 (x 의 t 취득에 대해 취득세의 100분의 50을 경감한다), 정당한사유고유업무미사용 (정당한 사유 없이 부동산을 고유업무에 사용하지 아니함), 취득2년경과 (취득일부터 2년이 경과할 때까지)
-    cond := fun w (x, i, e) => ((«프로젝트금융투자회사» w x) ∧ («취득세경감50» w e i) ∧ (Sym.evaluative2 "정당한 사유 없이 부동산을 고유업무에 사용하지 아니함" "L011178.A57_5.P2" w x i) ∧ (Sym.timely "취득일부터 2년이 경과할 때까지" "L011178.A57_5.P2" w i e))
+    cond := fun w (x, i, e) => ((«프로젝트금융투자회사» w x) ∧ («취득세경감50» w e i) ∧ (Sym.evaluative2 "정당한 사유 없이 부동산을 고유업무에 사용하지 아니함" "L011178.A57_5.P2" w x i) ∧ («취득□경과» (.period { years := 2 }) w i e))
     --| 행위: 경감된취득세추징 (사건 e 로 건축물 x 에 대해 경감된 취득세 c 를 추징함)
     act := fun w (x, i, e) => («경감된취득세추징» w e x) }
 
@@ -6943,7 +6853,7 @@ def A67.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => True
     --| 조건: 취득세액75만이하 (x 의 취득세액이 75만원 이하임)
-    cond := fun w (x, i) => («취득세액75만이하» w i)
+    cond := fun w (x, i) => («취득세액□» (.bound .le (.money 750000)) w i)
     --| 행위: 면제 (x 는 채무의 면제)
     act := fun w (x, i) => («면제» w i) }
 
@@ -6954,7 +6864,7 @@ def A67.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => True
     --| 조건: 취득세액75만초과 (x 의 취득세액이 75만원을 초과함)
-    cond := fun w (x, i) => («취득세액75만초과» w i)
+    cond := fun w (x, i) => («취득세액□» (.bound .gt (.money 750000)) w i)
     --| 행위: 공제75만 (x 의 취득세액에서 75만원을 공제함)
     act := fun w (x, i) => («공제75만» w i) }
 
@@ -7121,7 +7031,7 @@ def A71.N6 : NormB (Entity × Entity) :=
     --| 조건: 물류사업직접취득 (x 가 물류사업에 직접 사용하기 위해 부동산 i 를 취득함), 2028년이전취득 (부동산 i 를 2028년 12월 31일까지 취득함), 사업직접사용 (과세기준일 현재 개체 b 를 해당 사업에 직접 사용한다)
     cond := fun w (x, i) => ((«물류사업직접취득» w x i) ∧ («2028년이전취득» w i) ∧ («사업직접사용» w x i))
     --| 행위: 재산세경감 (재산세의 100분의 25 를 경감받는 것), 재산세 (지방세법 제111조에 따라 부과된 재산세 (정의어)), 취득후5년 (취득한 날부터 5년간)
-    act := fun w (x, i) => ((∃ auto70 : Entity, ((«재산세» w auto70) ∧ («재산세경감» w x auto70))) ∧ («취득후5년» w i)) }
+    act := fun w (x, i) => ((∃ auto70 : Entity, ((«재산세» w auto70) ∧ («재산세경감» w x auto70))) ∧ («취득후□» (.period { years := 5 }) w i)) }
 
 --| 지방세특례제한법 · L011178.A71.P2.I1 · 규범 N7 (declaration)
 def A71.N7 : NormB (Entity × Entity) :=
@@ -7362,7 +7272,7 @@ def A74.N2 : NormB (Entity × Entity) :=
     --| 행위: -
     act := fun w (x, i) => True
     --| 면제: 5년이내부동산되거나위반건축 (취득일부터 5년 이내에 지방세법상 부동산이 되거나 관계 법령을 위반하여 건축함)
-    exempt := fun w (x, i) => ¬ (Sym.evaluative2 "취득일부터 5년 이내에 지방세법상 부동산이 되거나 관계 법령을 위반하여 건축함" "L011178.A74.P4" w x i) }
+    exempt := fun w (x, i) => ¬ («□부동산되거나위반건축» (.bound .le (.period { years := 5 })) w x i) }
 
 --| 지방세특례제한법 · L011178.A74.P4.I1 · 규범 N3 (declaration)
 --| 취득세 100분의 75 경감
@@ -7412,7 +7322,7 @@ def A74.N6 : NormB (Entity × Entity) :=
     --| 행위: -
     act := fun w (x, i) => True
     --| 면제: 5년이내부동산되거나위반건축 (취득일부터 5년 이내에 지방세법상 부동산이 되거나 관계 법령을 위반하여 건축함)
-    exempt := fun w (x, i) => ¬ (Sym.evaluative2 "취득일부터 5년 이내에 지방세법상 부동산이 되거나 관계 법령을 위반하여 건축함" "L011178.A74.P4" w x i) }
+    exempt := fun w (x, i) => ¬ («□부동산되거나위반건축» (.bound .le (.period { years := 5 })) w x i) }
 
 --| 지방세특례제한법 · L011178.A74.P5.I1 · 규범 N7 (declaration)
 --| 취득세 100분의 50 경감
@@ -7922,7 +7832,7 @@ def A80.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재산세 (지방세법 제111조에 따라 부과된 재산세 (정의어)), 납세의무성립 (x 에 대한 납세의무가 최초로 성립)
     cond := fun w (x, i, d) => ((«재산세» w i) ∧ («납세의무성립» w i d))
     --| 행위: 재산감면 (재산 i 에 대해 세 w 를 면제 또는 경감), 재산세 (지방세법 제111조에 따라 부과된 재산세 (정의어)), 감면기간 (사건 e 가 기간 d 동안 감면)
-    act := fun w (x, i, d) => ((∃ auto84 : Entity, ((«재산세» w auto84) ∧ («재산감면» w i auto84))) ∧ (∃ auto85 : Entity, ((«5년» w auto85) ∧ («감면기간» w i auto85)))) }
+    act := fun w (x, i, d) => ((∃ auto84 : Entity, ((«재산세» w auto84) ∧ («재산감면» w i auto84))) ∧ (∃ auto85 : Entity, ((Quantity.denotes w auto85 (.period { years := 5 })) ∧ («감면기간» w i auto85)))) }
 
 --| 지방세특례제한법 · L011178.A80.P1 · 규범 N3 (declaration)
 --| 그 다음 3년간 재산세 100분의 50 경감; 단서 추징 사유는 exempt 로 처리
@@ -7932,9 +7842,9 @@ def A80.N3 : NormB (Entity × Entity) :=
     --| 주체: 대도시 (x 는 대도시), 사업직접수행 (x 가 사업 k 를 직접 한다), 공장시설갖춤 (x 가 공장시설 i 를 갖추고 있다)
     subject := fun w (x, i) => (∃ k : Entity, ((«대도시» w x) ∧ («사업직접수행» w x k) ∧ («공장시설갖춤» w x i)))
     --| 조건: 재산세 (지방세법 제111조에 따라 부과된 재산세 (정의어)), 감면기간 (사건 e 가 기간 d 동안 감면)
-    cond := fun w (x, i) => ((«재산세» w i) ∧ (∃ auto86 : Entity, ((«5년» w auto86) ∧ («감면기간» w i auto86))))
+    cond := fun w (x, i) => ((«재산세» w i) ∧ (∃ auto86 : Entity, ((Quantity.denotes w auto86 (.period { years := 5 })) ∧ («감면기간» w i auto86))))
     --| 행위: 재산감면 (재산 i 에 대해 세 w 를 면제 또는 경감), 재산세 (지방세법 제111조에 따라 부과된 재산세 (정의어)), 감면기간 (사건 e 가 기간 d 동안 감면)
-    act := fun w (x, i) => ((∃ auto87 : Entity, ((«재산세» w auto87) ∧ («재산감면» w i auto87))) ∧ (∃ auto88 : Entity, ((«3년» w auto88) ∧ («감면기간» w i auto88))))
+    act := fun w (x, i) => ((∃ auto87 : Entity, ((«재산세» w auto87) ∧ («재산감면» w i auto87))) ∧ (∃ auto88 : Entity, ((Quantity.denotes w auto88 (.period { years := 3 })) ∧ («감면기간» w i auto88))))
     --| 면제: 공장재설치 (x 가 이전 전 제품을 생산하는 공장을 다시 설치), 직접사용기간 (x 가 부동산 i 를 해당 사업에 직접 사용한 기간 d), 짧은기간 (기간 d 는 2년 미만), 매각증여 (사람 x 가 부동산 y 의 소유권을 매각 또는 증여로 이전), 다른용도사용 (x 가 부동산 i 를 다른 용도로 사용)
     exempt := fun w (x, i) => (∃ d f : Entity, ((«공장재설치» w x f) ∨ ((«직접사용기간/3» w x i d) ∧ («짧은기간» w d) ∧ ((«매각증여» w x i) ∨ («다른용도사용» w x i))))) }
 
@@ -7968,7 +7878,7 @@ def A82.N1 : NormB (Entity × Entity) :=
   { src := "L011178.A82"
     kind := .declaration
     --| 주체: 개발제한구역거주자 (x 는 「개발제한구역의 지정 및 관리에 관한 특별조치법」 제3조에 따른 개발제한구역에 거주하는 사람), 과밀억제권역거주자 (x 는 과밀억제권역에 거주하는 사람), 주민등록1년이상입증 (x 가 1년 이상 거주한 사실이 「주민등록법」에 따른 세대별 주민등록표 등에 따라 입증됨 (사람 x))
-    subject := fun w (x, h) => ((«개발제한구역거주자» w x) ∨ ((«과밀억제권역거주자» w x) ∧ («주민등록1년이상입증» w x x)))
+    subject := fun w (x, h) => ((«개발제한구역거주자» w x) ∨ ((«과밀억제권역거주자» w x) ∧ («주민등록□입증» (.bound .ge (.period { years := 1 })) w x x)))
     --| 조건: 취락지구대상주택 (h 는 취락지구 지정대상 지역에 있는 주택), 전용면적100이하 (h 의 전용면적이 100제곱미터 이하), 취락정비계획개량 (h 를 취락정비계획에 따라 개량함)
     cond := fun w (x, h) => ((«취락지구대상주택» w h) ∧ («전용면적100이하» w h) ∧ («취락정비계획개량» w h x))
     --| 행위: 재산세면제 (면제 대상 재산세)
@@ -8093,7 +8003,7 @@ def A85_2.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 감면 (사건 e: 과세연도 y 에 세액 z 를 감면함), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e) => (∃ c : Entity, ((«감면/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto89 : Entity, ((«2028년12월31일» w auto89) ∧ («기한» w e auto89))))) }
+    act := fun w (x, e) => (∃ c : Entity, ((«감면/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto89 : Entity, ((Quantity.denotes w auto89 (.date ⟨2028, 12, 31⟩)) ∧ («기한» w e auto89))))) }
 
 --| 지방세특례제한법 · L011178.A85_2.P1.I1 · 규범 N2 (declaration)
 --| 100분의 50 범위에서 조례 가능; 투자비율 곱
@@ -8145,7 +8055,7 @@ def A85_2.N6 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 감면 (사건 e: 과세연도 y 에 세액 z 를 감면함), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e) => ((«감면/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto99 : Entity, ((«지방세» w auto99) ∧ Sym.«내용» w e auto99)) ∧ (∃ auto100 : Entity, ((«2028년12월31일» w auto100) ∧ («기한» w e auto100)))) }
+    act := fun w (x, e) => ((«감면/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto99 : Entity, ((«지방세» w auto99) ∧ Sym.«내용» w e auto99)) ∧ (∃ auto100 : Entity, ((Quantity.denotes w auto100 (.date ⟨2028, 12, 31⟩)) ∧ («기한» w e auto100)))) }
 
 --| 지방세특례제한법 · L011178.A85_2.P2.I1 · 규범 N7 (declaration)
 --| 100분의 100 범위에서 조례 가능
@@ -8181,7 +8091,7 @@ def A85_2.N9 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 경감 (c 는 주체 x 에 대한 감면 처분 (취득세 또는 재산세의 50% 경감)), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e) => ((«경감/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto105 : Entity, ((«지방세» w auto105) ∧ Sym.«내용» w e auto105)) ∧ (∃ auto106 : Entity, ((«2028년12월31일» w auto106) ∧ («기한» w e auto106)))) }
+    act := fun w (x, e) => ((«경감/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto105 : Entity, ((«지방세» w auto105) ∧ Sym.«내용» w e auto105)) ∧ (∃ auto106 : Entity, ((Quantity.denotes w auto106 (.date ⟨2028, 12, 31⟩)) ∧ («기한» w e auto106)))) }
 
 --| 지방세특례제한법 · L011178.A85_2.P3.I1 · 규범 N10 (declaration)
 --| 100분의 50 범위에서 조례 가능
@@ -8253,7 +8163,7 @@ def A87.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 부동산 (x 는 토지 및 그 정착물), 신협업무 (c 는 신용협동조합법 제39조제1항제1호 또는 제2호·제4호 업무 중 하나 (직접 사용 대상)), 직접사용 (x 가 부동산 i 를 사업 목적에 맞게 사용하는 것 (임대 목적 사업 등 제외))
     cond := fun w (x, i, c) => ((«부동산» w i) ∧ («신협업무/1» w c) ∧ («직접사용/3» w x i c))
     --| 행위: 취득세감면 (취득세의 100분의 25 경감)
-    act := fun w (x, i, c) => (∃ e : Entity, ((«취득세감면/2» w e x) ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («2026년12월31일까지» w e))) }
+    act := fun w (x, i, c) => (∃ e : Entity, ((«취득세감면/2» w e x) ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ (Quantity.denotes w e (.bound .le (.date ⟨2026, 12, 31⟩))))) }
 
 --| 지방세특례제한법 · L011178.A87.P1.I2 · 규범 N3 (permission)
 --| 제1호 재산세 면제
@@ -8265,7 +8175,7 @@ def A87.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 부동산 (x 는 토지 및 그 정착물), 신협업무 (c 는 신용협동조합법 제39조제1항제1호 또는 제2호·제4호 업무 중 하나 (직접 사용 대상)), 직접사용 (x 가 부동산 i 를 사업 목적에 맞게 사용하는 것 (임대 목적 사업 등 제외))
     cond := fun w (x, i, c) => ((«부동산» w i) ∧ («신협업무/1» w c) ∧ («직접사용/3» w x i c))
     --| 행위: 재산세면제 (면제 대상 재산세)
-    act := fun w (x, i, c) => (∃ e : Entity, ((«재산세면제/2» w e x) ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («2026년12월31일까지» w e))) }
+    act := fun w (x, i, c) => (∃ e : Entity, ((«재산세면제/2» w e x) ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ (Quantity.denotes w e (.bound .le (.date ⟨2026, 12, 31⟩))))) }
 
 --| 지방세특례제한법 · L011178.A87.P1.I3 · 규범 N4 (permission)
 --| 제3호 재산세 100분의 25 경감
@@ -8277,7 +8187,7 @@ def A87.N4 : NormB (Entity × Entity) :=
     --| 조건: 신협중앙회 (x 는 신용협동조합중앙회), 부동산 (x 는 토지 및 그 정착물), 직접사용 (x 가 부동산 i 를 사업 목적에 맞게 사용하는 것 (임대 목적 사업 등 제외))
     cond := fun w (x, i) => (∃ c : Entity, ((«신협중앙회» w x) ∧ («부동산» w i) ∧ («직접사용/3» w x i c)))
     --| 행위: 재산세경감 (재산세의 100분의 25 를 경감받는 것)
-    act := fun w (x, i) => (∃ e : Entity, ((«재산세경감» w e x) ∧ Sym.«대상» w e i ∧ («2017년12월31일까지» w e))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«재산세경감» w e x) ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .le (.date ⟨2017, 12, 31⟩))))) }
 
 --| 지방세특례제한법 · L011178.A87.P2 · 규범 N5 (declaration)
 --| 다음 각 호에서 정하는 바에 따라 각각 감면
@@ -8301,7 +8211,7 @@ def A87.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 부동산 (x 는 토지 및 그 정착물), 금고업무 (c 는 새마을금고법 제28조제1항 각 호 업무 중 하나 (직접 사용 대상)), 직접사용 (x 가 부동산 i 를 사업 목적에 맞게 사용하는 것 (임대 목적 사업 등 제외))
     cond := fun w (x, i, c) => ((«부동산» w i) ∧ («금고업무/1» w c) ∧ («직접사용/3» w x i c))
     --| 행위: 취득세감면 (취득세의 100분의 25 경감)
-    act := fun w (x, i, c) => (∃ e : Entity, ((«취득세감면/2» w e x) ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («2026년12월31일까지» w e))) }
+    act := fun w (x, i, c) => (∃ e : Entity, ((«취득세감면/2» w e x) ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ (Quantity.denotes w e (.bound .le (.date ⟨2026, 12, 31⟩))))) }
 
 --| 지방세특례제한법 · L011178.A87.P2.I2 · 규범 N7 (permission)
 --| 제2호 재산세 면제
@@ -8313,7 +8223,7 @@ def A87.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 부동산 (x 는 토지 및 그 정착물), 금고업무 (c 는 새마을금고법 제28조제1항 각 호 업무 중 하나 (직접 사용 대상)), 직접사용 (x 가 부동산 i 를 사업 목적에 맞게 사용하는 것 (임대 목적 사업 등 제외))
     cond := fun w (x, i, c) => ((«부동산» w i) ∧ («금고업무/1» w c) ∧ («직접사용/3» w x i c))
     --| 행위: 재산세면제 (면제 대상 재산세)
-    act := fun w (x, i, c) => (∃ e : Entity, ((«재산세면제/2» w e x) ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («2026년12월31일까지» w e))) }
+    act := fun w (x, i, c) => (∃ e : Entity, ((«재산세면제/2» w e x) ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ (Quantity.denotes w e (.bound .le (.date ⟨2026, 12, 31⟩))))) }
 
 --| 지방세특례제한법 · L011178.A87.P2.I3 · 규범 N8 (permission)
 --| 제3호 재산세 100분의 25 경감
@@ -8325,7 +8235,7 @@ def A87.N8 : NormB (Entity × Entity) :=
     --| 조건: 금고중앙회 (x 는 새마을금고중앙회), 부동산 (x 는 토지 및 그 정착물), 직접사용 (x 가 부동산 i 를 사업 목적에 맞게 사용하는 것 (임대 목적 사업 등 제외))
     cond := fun w (x, i) => (∃ c : Entity, ((«금고중앙회» w x) ∧ («부동산» w i) ∧ («직접사용/3» w x i c)))
     --| 행위: 재산세경감 (재산세의 100분의 25 를 경감받는 것)
-    act := fun w (x, i) => (∃ e : Entity, ((«재산세경감» w e x) ∧ Sym.«대상» w e i ∧ («2017년12월31일까지» w e))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«재산세경감» w e x) ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .le (.date ⟨2017, 12, 31⟩))))) }
 
 --| 지방세특례제한법 · L011178.A88.P1 · 규범 N1 (declaration)
 --| 면제 기한 2028년 12월 31일까지
@@ -8534,7 +8444,7 @@ def A97.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공제한도초과 (외국정부에 납부하였거나 납부할 외국소득세액의 100분의 10 상당액이 소득세법 제57조제1항제1호 공제한도의 100분의 10 을 초과하는 경우 (c 는 과세기간 k))
     cond := fun w (x, k, c) => («공제한도초과» w c k)
     --| 행위: 이월공제 (초과금액 c 를 과세기간 k 의 다음 과세기간부터 5년 이내에 끝나는 과세기간 k2 로 이월하여 공제한도 범위에서 공제받을 수 있다)
-    act := fun w (x, k, c) => (∃ k2 : Entity, ((«이월공제» w c k k2) ∧ («기간5년이내» w k k2))) }
+    act := fun w (x, k, c) => (∃ k2 : Entity, ((«이월공제» w c k k2) ∧ (Quantity.span .le ({ years := 5 }) w k k2))) }
 
 --| 지방세특례제한법 · L011178.A97.P3 · 규범 N3 (permission)
 def A97.N3 : NormB (Entity × Entity × Entity) :=
@@ -8565,7 +8475,7 @@ def A97_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k, c) => True
     --| 조건: 6세이하공제대상자녀 (x 는 6세 이하의 공제대상자녀), 자녀인원 (x 는 과세기간 k 의 공제대상자녀 인원)
-    cond := fun w (x, k, c) => ((«6세이하공제대상자녀» w c) ∧ («자녀인원» w c k))
+    cond := fun w (x, k, c) => ((«□공제대상자녀» (.bound .le (.age 6)) w c) ∧ («자녀인원» w c k))
     --| 행위: 종합소득분개인지방소득산출세액, 산출세액공제 (c 는 금액으로 x 의 종합소득분 개인지방소득 산출세액 y 에서 공제됨 (과세기간 k))
     act := fun w (x, k, c) => (∃ b : Entity, ((«종합소득분개인지방소득산출세액» w b) ∧ («산출세액공제» w x b k))) }
 
@@ -8785,7 +8695,7 @@ def A99.N2 : NormB (Entity × Entity) :=
     --| 조건: 다년투자 (투자가 2개 이상의 과세연도에 걸쳐 이루어지는 경우)
     cond := fun w (x, k) => («다년투자» w x)
     --| 행위: 제1항적용 (x 가 과세연도 k 의 투자금액에 대해 제1항을 적용받는 것)
-    act := fun w (x, k) => («제1항적용» w x k) }
+    act := fun w (x, k) => («□적용» (.ref "L011178.A99.P1") w x k) }
 
 --| 지방세특례제한법 · L011178.A99.P4 · 규범 N4 (obligation)
 def A99.N4 : NormB (Entity) :=
@@ -8794,7 +8704,7 @@ def A99.N4 : NormB (Entity) :=
     --| 주체: 내국인
     subject := fun w x => («내국인» w x)
     --| 조건: -
-    cond := fun w x => ((«제1항적용가능» w x) ∨ («적용받으려는» w x))
+    cond := fun w x => ((«□적용가능» (.ref "L011178.A99.P1") w x) ∨ («적용받으려는» w x))
     --| 행위: 신청 (x 는 법원에 대한 신청), 세액공제신청방법 (대통령령으로 정하는 바에 따른 세액공제신청 방식)
     act := fun w x => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto121 : Entity, ((«세액공제신청방법» w auto121) ∧ Sym.«대상» w e auto121)))) }
 
@@ -8939,7 +8849,7 @@ def A101_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (a, x, c) => True
     --| 행위: 공제액계산 (제1항 공제액 금액 a 는 제2호 금액을 합산한 금액으로 계산), 지급기한15일이내 (상생결제 지급금액 중 지급기한이 세금계산서등 작성일부터 15일 이내인 금액)
-    act := fun w (a, x, c) => (∀ c : Entity, ((«공제액계산» w a x) → (∃ d : Entity, ((«지급기한15일이내» w c d) ∧ («공제액계산» w a x))))) }
+    act := fun w (a, x, c) => (∀ c : Entity, ((«공제액계산» w a x) → (∃ d : Entity, ((«지급기한□» (.bound .le (.period { days := 15 })) w c d) ∧ («공제액계산» w a x))))) }
 
 --| 지방세특례제한법 · L011178.A101_2.P3 · 규범 N3 (obligation)
 --| 대통령령으로 정하는 바에 따라 — 위임 규칙판정 skip 대상이 아니므로 방법은 감면신청방법으로 위임
@@ -8985,7 +8895,7 @@ def A102.N4 : NormB (Entity × Entity) :=
     --| 주체: 내국인
     subject := fun w (x, e) => («내국인» w x)
     --| 조건: 적용받으려함 (x 가 제1항을 적용받고자 함), 과세연도 (x 는 과세연도)
-    cond := fun w (x, e) => (∃ y : Entity, ((∃ auto123 : Entity, ((«제1항» w auto123) ∧ («적용받으려함» w x auto123))) ∧ («과세연도» w y)))
+    cond := fun w (x, e) => (∃ y : Entity, ((∃ auto123 : Entity, ((Quantity.denotes w auto123 (.ref "L011178.A102.P1")) ∧ («적용받으려함» w x auto123))) ∧ («과세연도» w y)))
     --| 행위: 세액공제신청 (사건 e 에서 x 가 공제 신청 y 를 함)
     act := fun w (x, e) => (∃ y : Entity, (∃ e : Entity, ((«세액공제신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))) }
 
@@ -8997,7 +8907,7 @@ def A102.N5 : NormB (Entity × Entity) :=
     --| 주체: 내국인
     subject := fun w (x, e) => («내국인» w x)
     --| 조건: 적용받으려함 (x 가 제1항을 적용받고자 함)
-    cond := fun w (x, e) => (∃ auto124 : Entity, ((«제1항제1호» w auto124) ∧ («적용받으려함» w x auto124)))
+    cond := fun w (x, e) => (∃ auto124 : Entity, ((Quantity.denotes w auto124 (.ref "L011178.A102.P1.I1")) ∧ («적용받으려함» w x auto124)))
     --| 행위: 구분경리 (사건 e 에서 x 가 y 를 구분하여 경리함), 신성장동력원천기술연구개발비
     act := fun w (x, e) => (∃ e : Entity, ((«구분경리/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto125 : Entity, ((«신성장동력원천기술연구개발비» w auto125) ∧ Sym.«대상» w e auto125)))) }
 
@@ -9020,7 +8930,7 @@ def A103.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 내국인
     subject := fun w (x, i, y) => («내국인» w x)
     --| 조건: 투자 (e 는 개체 x 에 대한 투자 사건(중고품·대통령령 리스 제외))
-    cond := fun w (x, i, y) => ((«투자» w x i) ∧ («2개이상과세연도» w i))
+    cond := fun w (x, i, y) => ((«투자» w x i) ∧ («□과세연도» (.bound .ge (.count 2 "개")) w i))
     --| 행위: 적용신청 (x 가 투자 i 에 제1항을 적용받음)
     act := fun w (x, i, y) => (∃ e : Entity, ((«적용신청» w e i) ∧ Sym.«행위자» w e x)) }
 
@@ -9055,7 +8965,7 @@ def A104.N2 : NormB (Entity × Entity) :=
     --| 주체: 내국인
     subject := fun w (x, i) => («내국인» w x)
     --| 조건: 취득행위 (x 가 사건 e 에서 개체 y 를 취득한다 (취득의 원인·주체 구분 없이 사건으로 표현))
-    cond := fun w (x, i) => (∃ e : Entity, ((«취득행위» w e x i) ∧ («자체연구개발특허» w i) ∧ («2018년12월31일이전» w e)))
+    cond := fun w (x, i) => (∃ e : Entity, ((«취득행위» w e x i) ∧ («자체연구개발특허» w i) ∧ («□이전» (.date ⟨2018, 12, 31⟩) w e)))
     --| 행위: 공제 (x 가 세목 y 에서 금액 c 를 공제받음)
     act := fun w (x, i) => («공제/2» w x i)
     --| 면제: -
@@ -9081,7 +8991,7 @@ def A104.N4 : NormB (Entity × Entity) :=
     --| 주체: 중소기업 (x 는 중소기업)
     subject := fun w (x, e) => («중소기업» w x)
     --| 조건: 중소기업 (x 는 중소기업)
-    cond := fun w (x, e) => ((«중소기업» w x) ∧ («대여» w e x) ∧ («발생소득» w e x) ∧ («2018년12월31일이전» w e))
+    cond := fun w (x, e) => ((«중소기업» w x) ∧ («대여» w e x) ∧ («발생소득» w e x) ∧ («□이전» (.date ⟨2018, 12, 31⟩) w e))
     --| 행위: 경감 (c 는 주체 x 에 대한 감면 처분 (취득세 또는 재산세의 50% 경감))
     act := fun w (x, e) => («경감/2» w x e)
     --| 면제: -
@@ -9231,7 +9141,7 @@ def A106_2.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 개인지방소득세세율적용 (사건 e 에서 개인에 대해 세율 r 을 적용한다), 소득세율10퍼센트 (x 는 「조세특례제한법」 제18조의2제2항에서 규정하는 소득세 세율의 100분의 10에 해당하는 세율)
-    act := fun w x => (∃ e : Entity, ((«개인지방소득세세율적용» w e x) ∧ («소득세율10퍼센트» w x))) }
+    act := fun w x => (∃ e : Entity, ((«개인지방소득세세율적용» w e x) ∧ («소득세율□» (.ratio (mkRat 10 100)) w x))) }
 
 --| 지방세특례제한법 · L011178.A106_2 · 규범 N2 (constitutive)
 --| 이 경우 조건부 적용배제
@@ -9265,7 +9175,7 @@ def A107.N2 : NormB (Entity × Entity) :=
     --| 주체: 대주, 기술제공자 (x 는 공공차관 관련 기술을 제공한 자)
     subject := fun w (x, e) => (∃ b : Entity, ((«대주» w b) ∨ («기술제공자» w x)))
     --| 조건: 신청 (x 는 법원에 대한 신청)
-    cond := fun w (x, e) => ((«신청/2» w e x) ∧ («제1항감면» w e))
+    cond := fun w (x, e) => ((«신청/2» w e x) ∧ («□감면» (.ref "L011178.A107.P1") w e))
     --| 행위: 감면거부 (e 는 감면을 하지 아니하는 결정 사건)
     act := fun w (x, e) => («감면거부» w e x) }
 
@@ -9311,7 +9221,7 @@ def A110.N3 : NormB (Entity × Entity) :=
   { src := "L011178.A110.P2"
     kind := .obligation
     --| 주체: 제1항적용신청자 (x 는 제1항의 세액공제를 적용받으려는 중소기업)
-    subject := fun w (x, k) => («제1항적용신청자» w x)
+    subject := fun w (x, k) => («□적용신청자» (.ref "L011178.A110.P1") w x)
     --| 조건: 투자 (e 는 개체 x 에 대한 투자 사건(중고품·대통령령 리스 제외)), 에너지절약시설 (x 는 대통령령으로 정하는 에너지절약시설)
     cond := fun w (x, k) => (∃ i : Entity, ((«투자» w i x) ∧ (OT.evaluative "대통령령으로 정하는 에너지절약시설" "L011178.A111.P1" w i)))
     --| 행위: 세액공제신청 (사건 e 에서 x 가 공제 신청 y 를 함)
@@ -9323,7 +9233,7 @@ def A112.N3 : NormB (Entity × Entity) :=
   { src := "L011178.A112.P2"
     kind := .obligation
     --| 주체: 내국인, 제1항적용신청자 (x 는 제1항의 세액공제를 적용받으려는 중소기업)
-    subject := fun w (x, e) => ((«내국인» w x) ∧ («제1항적용신청자» w x))
+    subject := fun w (x, e) => ((«내국인» w x) ∧ («□적용신청자» (.ref "L011178.A112.P1") w x))
     --| 조건: 세액공제신청 (사건 e 에서 x 가 공제 신청 y 를 함)
     cond := fun w (x, e) => (∃ e : Entity, ((«세액공제신청/1» w e) ∧ Sym.«행위자» w e x))
     --| 행위: 세액공제신청 (사건 e 에서 x 가 공제 신청 y 를 함)
@@ -9346,7 +9256,7 @@ def A113.N3 : NormB (Entity) :=
   { src := "L011178.A113.P2"
     kind := .obligation
     --| 주체: 내국인, 제1항적용신청자 (x 는 제1항의 세액공제를 적용받으려는 중소기업)
-    subject := fun w x => ((«내국인» w x) ∧ («제1항적용신청자» w x))
+    subject := fun w x => ((«내국인» w x) ∧ («□적용신청자» (.ref "L011178.A113.P1") w x))
     --| 조건: -
     cond := fun w x => True
     --| 행위: 신청 (x 는 법원에 대한 신청), 세액공제신청방법 (대통령령으로 정하는 바에 따른 세액공제신청 방식)
@@ -9422,7 +9332,7 @@ def A115.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중소기업 (x 는 중소기업)
     subject := fun w (x, y, e) => («중소기업» w x)
     --| 조건: 고용한경우 (x 가 산업수요맞춤형고등학교등 졸업자 중 대통령령으로 정하는 사람을 고용한 상태), 복직 (사건 e 로 근로자 y 가 병역 이행 후 복직된 경우 (2017년 12월 31일까지, 병역 이행 후 1년 이내에 한정)), 제1항적용신청자 (x 는 제1항의 세액공제를 적용받으려는 중소기업)
-    cond := fun w (x, y, e) => ((«고용한경우» w x) ∧ («복직» w e y) ∧ («제1항적용신청자» w x))
+    cond := fun w (x, y, e) => ((«고용한경우» w x) ∧ («복직» w e y) ∧ («□적용신청자» (.ref "L011178.A115.P1") w x))
     --| 행위: 개인지방소득세공제 (사건 e 에서 금액 m 을 해당 과세연도 사업소득에 대한 개인지방소득세에서 공제함)
     act := fun w (x, y, e) => (∃ m : Entity, («개인지방소득세공제» w e x m)) }
 
@@ -9432,7 +9342,7 @@ def A115.N2 : NormB (Entity) :=
   { src := "L011178.A115.P2"
     kind := .obligation
     --| 주체: 중소기업 (x 는 중소기업), 제1항적용신청자 (x 는 제1항의 세액공제를 적용받으려는 중소기업)
-    subject := fun w x => ((«중소기업» w x) ∧ («제1항적용신청자» w x))
+    subject := fun w x => ((«중소기업» w x) ∧ («□적용신청자» (.ref "L011178.A115.P1") w x))
     --| 조건: -
     cond := fun w x => True
     --| 행위: 세액공제신청 (사건 e 에서 x 가 공제 신청 y 를 함)
@@ -9517,7 +9427,7 @@ def A115_5.N1 : NormB (Entity) :=
     --| 주체: 중소기업핵심인력 (x 는 중소기업 인력지원 특별법상 중소기업 핵심인력), 최대주주등 (x 는 대통령령으로 정하는 최대주주 등)
     subject := fun w x => ((«중소기업핵심인력» w x) ∧ ¬ («최대주주등» w x))
     --| 조건: 성과보상기금가입 (x 가 성과보상기금의 공제사업에 2018년 12월 31일까지 가입함), 공제납입5년이상 (x 가 성과보상기금에 공제납입금 c 를 5년 이상 납입함), 공제금수령 (x 가 성과보상기금 y 로부터 공제금 c 를 수령함), 기여금 (c 는 공제금 중 중소기업이 부담한 기여금 부분)
-    cond := fun w x => (∃ c y : Entity, ((«성과보상기금가입/1» w x) ∧ («공제납입5년이상» w x c) ∧ («공제금수령» w x y c) ∧ («기여금» w c y)))
+    cond := fun w x => (∃ c y : Entity, ((«성과보상기금가입/1» w x) ∧ («공제납입□» (.bound .ge (.period { years := 5 })) w x c) ∧ («공제금수령» w x y c) ∧ («기여금» w c y)))
     --| 행위: 개인지방소득세감면50 (사건 e 로 개인지방소득세 c 의 100분의 50 을 경감함)
     act := fun w x => (∃ c : Entity, (∃ e : Entity, («개인지방소득세감면50» w e c))) }
 
@@ -9553,7 +9463,7 @@ def A116.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («근로자» w x)
     --| 조건: 제1항적용희망 (x 가 제1항 적용을 받으려 함)
-    cond := fun w (x, e) => («제1항적용희망» w x)
+    cond := fun w (x, e) => («□적용희망» (.ref "L011178.A116.P1") w x)
     --| 행위: 감면신청 (c 는 제1항에 따른 세액감면의 신청 등 필요 사항이다)
     act := fun w (x, e) => (∃ e : Entity, ((«감면신청/1» w e) ∧ Sym.«행위자» w e x)) }
 
@@ -9589,7 +9499,7 @@ def A117.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 중소기업 (x 는 중소기업)
     subject := fun w (x, y, a, e) => («중소기업» w x)
     --| 조건: 공제받음 (x 가 제1항에 따라 세액공제를 받음), 정규직전환 (사건 e 에서 개체 x 가 개체 y 를 기간의 정함이 없는 근로계약 근로자로 전환하거나 직접 고용함), 근로관계종료 (x 가 정규직 근로자 y 와의 근로관계를 끝냄), 전환후1년내 (근로관계 종료 a 가 전환 e 후 1년 이내임)
-    cond := fun w (x, y, a, e) => ((«공제받음» w x a) ∧ («정규직전환» w e x) ∧ («근로관계종료» w a y) ∧ (Sym.evaluative2 "정규직 근로자로의 전환을 한 날부터 1년이 지나기 전" "L011178.A117.P2" w a e))
+    cond := fun w (x, y, a, e) => ((«공제받음» w x a) ∧ («정규직전환» w e x) ∧ («근로관계종료» w a y) ∧ («전환후□» (.bound .le (.period { years := 1 })) w a e))
     --| 행위: 개인지방소득세납부 (x 가 과세연도 y 의 과세표준신고 시 금액 c 를 개인지방소득세로 납부함)
     act := fun w (x, y, a, e) => (∃ c : Entity, («개인지방소득세납부» w x a c)) }
 
@@ -9753,9 +9663,9 @@ def A127.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 어업인 (x 는 대통령령으로 정하는 어업인)
     subject := fun w (x, b, k) => («어업인» w x)
     --| 조건: 현물출자 (e 는 개체 y 를 현물로 출자하는 행위), 어업용토지등 (b 는 대통령령으로 정하는 어업용 토지등)
-    cond := fun w (x, b, k) => (∃ e : Entity, ((«현물출자» w e b) ∧ Sym.«행위자» w e x ∧ («어업용토지등» w b) ∧ («2018년12월31일이전» w e)))
+    cond := fun w (x, b, k) => (∃ e : Entity, ((«현물출자» w e b) ∧ Sym.«행위자» w e x ∧ («어업용토지등» w b) ∧ («□이전» (.date ⟨2018, 12, 31⟩) w e)))
     --| 행위: 감면 (사건 e: 과세연도 y 에 세액 z 를 감면함), 감면소득
-    act := fun w (x, b, k) => (∃ e : Entity, ((«감면/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («수량100분의100» w k) ∧ («감면소득» w k)))
+    act := fun w (x, b, k) => (∃ e : Entity, ((«감면/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («수량□» (.ratio (mkRat 100 100)) w k) ∧ («감면소득» w k)))
     --| 면제: 주거지역편입 (토지등 b 가 주거지역등에 편입됨), 환지예정지지정 (e 는 개체 y 에 대한 환지예정지 지정), 감면소득
     exempt := fun w (x, b, k) => (((«주거지역편입» w b) ∨ («환지예정지지정/1» w b)) ∧ ¬ («감면소득» w k)) }
 
@@ -9767,7 +9677,7 @@ def A127.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, d) => («감면받은자» w x)
     --| 조건: 출자지분양도3년내 (x 가 출자지분을 출자일부터 3년 이내에 다른 사람에게 양도함)
-    cond := fun w (x, e, d) => («출자지분양도3년내» w x e)
+    cond := fun w (x, e, d) => («출자지분양도□» (.bound .le (.period { years := 3 })) w x e)
     --| 행위: 납부 (x 가 과세연도 y 에 세액 z 를 개인지방소득세로 납부함), 납부세액계산 (c 는 대통령령으로 정하는 바에 따라 계산한 세액)
     act := fun w (x, e, d) => (∃ e2 c : Entity, ((«납부/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c ∧ («납부세액계산» w c)))
     --| 면제: 납부면제경우 (x 가 대통령령으로 정하는 경우에 해당함)
@@ -9857,7 +9767,7 @@ def A130.N3 : NormB (Entity) :=
   { src := "L011178.A130.P3"
     kind := .obligation
     --| 주체: 제1항적용희망 (x 가 제1항 적용을 받으려 함)
-    subject := fun w x => («제1항적용희망» w x)
+    subject := fun w x => («□적용희망» (.ref "L011178.A130.P1") w x)
     --| 조건: -
     cond := fun w x => True
     --| 행위: 감면신청 (c 는 제1항에 따른 세액감면의 신청 등 필요 사항이다)
@@ -9911,7 +9821,7 @@ def A131.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 감면적용 (x 는 이 법의 감면을 적용받는 대상), 감면사유, 감면요건충족 (x 가 감면요건을 충족함 (사유 k)), 발생 (c 는 과세연도 y 에 발생한 비용)
     cond := fun w (x, i, k, a) => ((«감면적용/2» w x i) ∧ («감면사유» w k) ∧ («감면요건충족» w x k) ∧ («발생» w k a))
     --| 행위: 납부 (x 가 과세연도 y 에 세액 z 를 개인지방소득세로 납부함), 기한내 (2019년 12월 31일까지인 사건)
-    act := fun w (x, i, k, a) => (∃ e : Entity, ((«납부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto135 : Entity, ((«2개월» w auto135) ∧ («기한내/3» w e a auto135))))) }
+    act := fun w (x, i, k, a) => (∃ e : Entity, ((«납부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto135 : Entity, ((Quantity.denotes w auto135 (.period { months := 2 })) ∧ («기한내/3» w e a auto135))))) }
 
 --| 지방세특례제한법 · L011178.A131.P5 · 규범 N5 (declaration)
 --| 대통령령 방법으로 계산한 이자상당액을 가산
@@ -10018,7 +9928,7 @@ def A136.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 거주자 (x 는 대한민국에 주소 또는 거소를 둔 개인 (외국환거래법 정의 후보, 확정 아님))
     subject := fun w (x, i, e) => («거주자» w x)
     --| 조건: 산지 (x 는 산지관리법에 따른 산지), 도시지역소재 (x 는 국토의 계획 및 이용에 관한 법률에 따른 도시지역에 소재한다), 2년이상보유 (x 가 산지 i 를 2년 이상 보유함), 국가양도 (x 가 산지 i 를 국유림법 제18조에 따라 국가에 양도함), 양도일2017이전 (사건 e 가 2017년 12월 31일 이전에 일어남)
-    cond := fun w (x, i, e) => ((«산지» w i) ∧ ¬ («도시지역소재» w i) ∧ («2년이상보유» w x i) ∧ («국가양도» w x i) ∧ («양도일2017이전» w e))
+    cond := fun w (x, i, e) => ((«산지» w i) ∧ ¬ («도시지역소재» w i) ∧ («□보유» (.bound .ge (.period { years := 2 })) w x i) ∧ («국가양도» w x i) ∧ («양도일2017이전» w e))
     --| 행위: 양도소득분세액감면 (사건 e 로 x 의 양도소득분 개인지방소득세 중 금액 c 가 감면됨 (100분의 10 상당))
     act := fun w (x, i, e) => («양도소득분세액감면» w e x) }
 
@@ -10028,7 +9938,7 @@ def A136.N2 : NormB (Entity × Entity) :=
   { src := "L011178.A136.P2"
     kind := .obligation
     --| 주체: 제1항적용자 (x 는 제1항을 적용받으려는 자)
-    subject := fun w (x, e) => («제1항적용자» w x)
+    subject := fun w (x, e) => («□적용자» (.ref "L011178.A136.P1") w x)
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 감면신청 (c 는 제1항에 따른 세액감면의 신청 등 필요 사항이다)
@@ -10054,7 +9964,7 @@ def A137.N3 : NormB (Entity) :=
     --| 주체: 내국인
     subject := fun w x => («내국인» w x)
     --| 조건: -
-    cond := fun w x => («제1항을적용받으려는내국인» w x)
+    cond := fun w x => («□을적용받으려는내국인» (.ref "L011178.A137.P1") w x)
     --| 행위: 세액공제신청 (사건 e 에서 x 가 공제 신청 y 를 함)
     act := fun w x => (∃ e : Entity, ((«세액공제신청/1» w e) ∧ Sym.«행위자» w e x)) }
 
@@ -10065,7 +9975,7 @@ def A137.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, k) => («공제받은자» w x)
     --| 조건: 공제 (x 가 세목 y 에서 금액 c 를 공제받음), 전용 (x 가 자산 i 를 다른 목적에 전용함), 준공일또는구입일 (날짜 d 는 자산 i 의 준공일 또는 구입일)
-    cond := fun w (x, i, k) => (∃ d : Entity, ((«공제/2» w x i) ∧ («전용» w x i) ∧ («준공일또는구입일» w d i) ∧ («5년이내» w d k)))
+    cond := fun w (x, i, k) => (∃ d : Entity, ((«공제/2» w x i) ∧ («전용» w x i) ∧ («준공일또는구입일» w d i) ∧ (Quantity.span .le ({ years := 5 }) w d k)))
     --| 행위: 납부 (x 가 과세연도 y 에 세액 z 를 개인지방소득세로 납부함)
     act := fun w (x, i, k) => (∃ e : Entity, ((«납부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -10135,7 +10045,7 @@ def A139.N2 : NormB (Entity × Entity) :=
   { src := "L011178.A139.P2"
     kind := .constitutive
     --| 주체: 제1항감면신청자 (x 는 제1항에 따라 양도소득분 개인지방소득세를 감면받으려는 자)
-    subject := fun w (x, h) => («제1항감면신청자» w x)
+    subject := fun w (x, h) => («□감면신청자» (.ref "L011178.A139.P1") w x)
     --| 조건: 임대주택요건 (주택 h 가 제1항 단서의 임대주택 요건(건설임대·매입임대 등)에 해당)
     cond := fun w (x, h) => («임대주택요건» w h)
     --| 행위: 주택소유 (x 가 주택 h 를 소유함)
@@ -10147,7 +10057,7 @@ def A139.N3 : NormB (Entity × Entity) :=
   { src := "L011178.A139.P3"
     kind := .obligation
     --| 주체: 제1항감면신청자 (x 는 제1항에 따라 양도소득분 개인지방소득세를 감면받으려는 자)
-    subject := fun w (x, e) => («제1항감면신청자» w x)
+    subject := fun w (x, e) => («□감면신청자» (.ref "L011178.A139.P1") w x)
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 신고 (x 가 사항 c 를 신고함), 주택임대사항
@@ -10158,7 +10068,7 @@ def A139.N4 : NormB (Entity × Entity) :=
   { src := "L011178.A139.P3"
     kind := .obligation
     --| 주체: 제1항감면신청자 (x 는 제1항에 따라 양도소득분 개인지방소득세를 감면받으려는 자)
-    subject := fun w (x, e) => («제1항감면신청자» w x)
+    subject := fun w (x, e) => («□감면신청자» (.ref "L011178.A139.P1") w x)
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 감면신청 (c 는 제1항에 따른 세액감면의 신청 등 필요 사항이다), 양도소득분감면 (사건 e 로 소득 c 의 양도소득분 개인지방소득세가 감면됨)
@@ -10248,7 +10158,7 @@ def A143.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 서울밖지정지역아님 (x 소재지가 서울특별시 밖이며 소득세법 제104조의2제1항 지정지역이 아님), 미분양주택 (대통령령으로 정하는 미분양주택), 최초매매계약 (사건 e 에서 x 가 사업주체 y 와 주택 h 를 최초로 매매계약 체결)
     cond := fun w (x, h, e, s) => (∃ y : Entity, ((«서울밖지정지역아님» w h) ∧ («미분양주택» w h) ∧ («최초매매계약» w e x y) ∧ Sym.«대상» w e h))
     --| 행위: 취득일부터5년이내양도 (x 가 주택 h 를 취득일부터 5년 이내에 양도함), 양도소득분감면 (사건 e 로 소득 c 의 양도소득분 개인지방소득세가 감면됨)
-    act := fun w (x, h, e, s) => ((«취득일부터5년이내양도» w x h) → («양도소득분감면» w s h)) }
+    act := fun w (x, h, e, s) => ((«취득일부터□양도» (.bound .le (.period { years := 5 })) w x h) → («양도소득분감면» w s h)) }
 
 --| 지방세특례제한법 · L011178.A143.P2 · 규범 N2 (declaration)
 --| 제2항 본문 포함 규정 (병렬 1/2)
@@ -10320,7 +10230,7 @@ def A145.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 거주자 (x 는 대한민국에 주소 또는 거소를 둔 개인 (외국환거래법 정의 후보, 확정 아님)), 국내사업장없는비거주자 (x 는 소득세법 제120조에 따른 국내사업장이 없는 비거주자)
     subject := fun w (x, h, e) => ((«거주자» w x) ∨ («국내사업장없는비거주자» w x))
     --| 조건: 미분양주택 (대통령령으로 정하는 미분양주택), 최초매매계약취득 (x 가 사업주체 등과 미분양주택 y 를 2011년 4월 30일까지 최초로 매매계약 체결(계약금 납부 포함)하여 취득함), 취득후5년이내양도 (x 가 취득일부터 5년 이내에 주택 y 를 양도함)
-    cond := fun w (x, h, e) => ((«미분양주택» w h) ∧ («최초매매계약취득» w x h) ∧ («취득후5년이내양도» w x h))
+    cond := fun w (x, h, e) => ((«미분양주택» w h) ∧ («최초매매계약취득» w x h) ∧ («취득후□양도» (.bound .le (.period { years := 5 })) w x h))
     --| 행위: 양도소득분세액감면 (사건 e 로 x 의 양도소득분 개인지방소득세 중 금액 c 가 감면됨 (100분의 10 상당))
     act := fun w (x, h, e) => (∃ c : Entity, ((«양도소득분세액감면» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e h ∧ Sym.«내용» w e c)) }
 
@@ -10344,7 +10254,7 @@ def A145.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 거주자 (x 는 대한민국에 주소 또는 거소를 둔 개인 (외국환거래법 정의 후보, 확정 아님))
     subject := fun w (x, h, e) => («거주자» w x)
     --| 조건: 미분양주택 (대통령령으로 정하는 미분양주택), 최초매매계약취득 (x 가 사업주체 등과 미분양주택 y 를 2011년 4월 30일까지 최초로 매매계약 체결(계약금 납부 포함)하여 취득함), 취득후5년이내양도 (x 가 취득일부터 5년 이내에 주택 y 를 양도함)
-    cond := fun w (x, h, e) => ((«미분양주택» w h) ∧ («최초매매계약취득» w x h) ∧ («취득후5년이내양도» w x h))
+    cond := fun w (x, h, e) => ((«미분양주택» w h) ∧ («최초매매계약취득» w x h) ∧ («취득후□양도» (.bound .le (.period { years := 5 })) w x h))
     --| 행위: 미분양주택양도세율특례 (사건 e 에서 미분양주택 y 의 양도소득에 지방세법 제103조의3제1항제1호 세율을 적용함)
     act := fun w (x, h, e) => (∃ c : Entity, ((«미분양주택양도세율특례» w e h) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e h ∧ Sym.«내용» w e c)) }
 
@@ -10368,7 +10278,7 @@ def A146.N2 : NormB (Entity × Entity) :=
     --| 주체: 거주자 (x 는 대한민국에 주소 또는 거소를 둔 개인 (외국환거래법 정의 후보, 확정 아님))
     subject := fun w (x, y) => («거주자» w x)
     --| 조건: 제1항적용 (x 가 과세연도 k 의 투자금액에 대해 제1항을 적용받는 것), 주택 (x 는 지방세법 제104조제3호에 따른 주택)
-    cond := fun w (x, y) => ((«제1항적용/1» w y) ∧ («주택» w y) ∧ («소유» w x y))
+    cond := fun w (x, y) => ((«□적용/1.1» (.ref "L011178.A146.P1") w y) ∧ («주택» w y) ∧ («소유» w x y))
     --| 행위: 소유주택 (h 가 x 의 소유주택)
     act := fun w (x, y) => ¬ («소유주택» w x y) }
 
@@ -10380,7 +10290,7 @@ def A146.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => True
     --| 조건: 제1항적용 (x 가 과세연도 k 의 투자금액에 대해 제1항을 적용받는 것), 양도 (x 가 주택 i 를 양도함)
-    cond := fun w (x, y) => ((«제1항적용/1» w y) ∧ («양도» w x y))
+    cond := fun w (x, y) => ((«□적용/1.1» (.ref "L011178.A146.P1") w y) ∧ («양도» w x y))
     --| 행위: 세율적용 (사건 e 에서 세율을 적용)
     act := fun w (x, y) => (∃ auto139 : Entity, ((«제1호세율» w auto139) ∧ («세율적용» w y auto139))) }
 
@@ -10722,7 +10632,7 @@ def A155.N8 : NormB (Entity) :=
   { src := "L011178.A155.P7"
     kind := .obligation
     --| 주체: -
-    subject := fun w x => («제2항적용신청자» w x)
+    subject := fun w x => («□적용신청자» (.ref "L011178.A155.P2") w x)
     --| 조건: -
     cond := fun w x => True
     --| 행위: 감면신청 (c 는 제1항에 따른 세액감면의 신청 등 필요 사항이다)
@@ -10770,7 +10680,7 @@ def A160.N4 : NormB (Entity) :=
   { src := "L011178.A160.P3"
     kind := .obligation
     --| 주체: 제1항적용받음 (x 가 제1항 공제를 적용받으려 함)
-    subject := fun w x => («제1항적용받음» w x)
+    subject := fun w x => («□적용받음» (.ref "L011178.A160.P1") w x)
     --| 조건: -
     cond := fun w x => True
     --| 행위: 세액공제신청 (사건 e 에서 x 가 공제 신청 y 를 함)
@@ -10871,7 +10781,7 @@ def A165.N2 : NormB (Entity × Entity) :=
     --| 주체: 내국인
     subject := fun w (x, e) => («내국인» w x)
     --| 조건: 제1항적용 (x 가 과세연도 k 의 투자금액에 대해 제1항을 적용받는 것)
-    cond := fun w (x, e) => («제1항적용/1» w x)
+    cond := fun w (x, e) => («□적용/1.1» (.ref "L011178.A165.P1") w x)
     --| 행위: 신청 (x 는 법원에 대한 신청), 세액공제신청 (사건 e 에서 x 가 공제 신청 y 를 함), 대통령령바
     act := fun w (x, e) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ («세액공제신청/1» w e) ∧ («대통령령바» w e))) }
 
@@ -10904,7 +10814,7 @@ def A166.N3 : NormB (Entity × Entity) :=
   { src := "L011178.A166.P2"
     kind := .obligation
     --| 주체: 제1항적용신청자 (x 는 제1항의 세액공제를 적용받으려는 중소기업)
-    subject := fun w (x, e) => («제1항적용신청자» w x)
+    subject := fun w (x, e) => («□적용신청자» (.ref "L011178.A166.P1") w x)
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 세액공제신청 (사건 e 에서 x 가 공제 신청 y 를 함)
@@ -11138,7 +11048,7 @@ def A171.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 수도권과밀억제권역사업장 (사업장 s 가 수도권과밀억제권역에 있다 (x 소유)), 취득 (x 가 부동산 i 를 취득 (지방세법상 취득 개념)), 사업용고정자산 (사업용고정자산 정의어), 증설투자 (대통령령으로 정하는 증설투자에 해당하는 것), 디지털방송장비 (대통령령으로 정하는 디지털방송장비), 정보통신장비 (대통령령으로 정하는 정보통신장비)
     cond := fun w (x, a, i) => (∃ s : Entity, ((«수도권과밀억제권역사업장» w s x) ∧ («취득» w x a) ∧ («사업용고정자산» w a) ∧ («증설투자» w a) ∧ ¬ ((«디지털방송장비» w a) ∨ («정보통신장비» w a))))
     --| 행위: 감면적용 (x 는 이 법의 감면을 적용받는 대상)
-    act := fun w (x, a, i) => (¬ (∃ auto165 : Entity, ((«제99조제1항제1호» w auto165) ∧ («감면적용/2» w a auto165))) ∧ ¬ (∃ auto166 : Entity, ((«제99조제1항제2호» w auto166) ∧ («감면적용/2» w a auto166))) ∧ ¬ (∃ auto167 : Entity, ((«제103조제2항제3호» w auto167) ∧ («감면적용/2» w a auto167))) ∧ ¬ (∃ auto168 : Entity, ((«제109조제1항제1호» w auto168) ∧ («감면적용/2» w a auto168))) ∧ ¬ (∃ auto169 : Entity, ((«제109조제1항제2호» w auto169) ∧ («감면적용/2» w a auto169))) ∧ ¬ (∃ auto170 : Entity, ((«제110조» w auto170) ∧ («감면적용/2» w a auto170))))
+    act := fun w (x, a, i) => (¬ (∃ auto165 : Entity, ((Quantity.denotes w auto165 (.ref "L011178.A99.P1.I1")) ∧ («감면적용/2» w a auto165))) ∧ ¬ (∃ auto166 : Entity, ((Quantity.denotes w auto166 (.ref "L011178.A99.P1.I2")) ∧ («감면적용/2» w a auto166))) ∧ ¬ (∃ auto167 : Entity, ((Quantity.denotes w auto167 (.ref "L011178.A103.P2.I3")) ∧ («감면적용/2» w a auto167))) ∧ ¬ (∃ auto168 : Entity, ((Quantity.denotes w auto168 (.ref "L011178.A109.P1.I1")) ∧ («감면적용/2» w a auto168))) ∧ ¬ (∃ auto169 : Entity, ((Quantity.denotes w auto169 (.ref "L011178.A109.P1.I2")) ∧ («감면적용/2» w a auto169))) ∧ ¬ (∃ auto170 : Entity, ((Quantity.denotes w auto170 (.ref "L011178.A110")) ∧ («감면적용/2» w a auto170))))
     --| 면제: 산업단지공업지역증설 (대통령령으로 정하는 산업단지 또는 공업지역에서 증설투자를 하는 경우)
     exempt := fun w (x, a, i) => (∃ s : Entity, (∃ d : Entity, ((«산업단지공업지역증설» w d x) ∧ Sym.«대상» w d s))) }
 
@@ -11152,7 +11062,7 @@ def A171.N2 : NormB (Entity × Entity) :=
     --| 조건: 수도권과밀억제권역사업장 (사업장 s 가 수도권과밀억제권역에 있다 (x 소유)), 취득 (x 가 부동산 i 를 취득 (지방세법상 취득 개념)), 사업용고정자산 (사업용고정자산 정의어), 디지털방송장비 (대통령령으로 정하는 디지털방송장비), 정보통신장비 (대통령령으로 정하는 정보통신장비)
     cond := fun w (x, a) => (∃ s : Entity, ((«수도권과밀억제권역사업장» w s x) ∧ («취득» w x a) ∧ («사업용고정자산» w a) ∧ ¬ ((«디지털방송장비» w a) ∨ («정보통신장비» w a))))
     --| 행위: 감면적용 (x 는 이 법의 감면을 적용받는 대상)
-    act := fun w (x, a) => (¬ (∃ auto171 : Entity, ((«제103조제2항제3호» w auto171) ∧ («감면적용/2» w a auto171))) ∧ ¬ (∃ auto172 : Entity, ((«제109조제1항제1호» w auto172) ∧ («감면적용/2» w a auto172))) ∧ ¬ (∃ auto173 : Entity, ((«제109조제1항제2호» w auto173) ∧ («감면적용/2» w a auto173))) ∧ ¬ (∃ auto174 : Entity, ((«제110조» w auto174) ∧ («감면적용/2» w a auto174)))) }
+    act := fun w (x, a) => (¬ (∃ auto171 : Entity, ((Quantity.denotes w auto171 (.ref "L011178.A103.P2.I3")) ∧ («감면적용/2» w a auto171))) ∧ ¬ (∃ auto172 : Entity, ((Quantity.denotes w auto172 (.ref "L011178.A109.P1.I1")) ∧ («감면적용/2» w a auto172))) ∧ ¬ (∃ auto173 : Entity, ((Quantity.denotes w auto173 (.ref "L011178.A109.P1.I2")) ∧ («감면적용/2» w a auto173))) ∧ ¬ (∃ auto174 : Entity, ((Quantity.denotes w auto174 (.ref "L011178.A110")) ∧ («감면적용/2» w a auto174)))) }
 
 --| 지방세특례제한법 · L011178.A172.P1 · 규범 N1 (constitutive)
 --| 미달하는 세액에 상당하는 부분에 한정
@@ -11173,7 +11083,7 @@ def A172.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => True
     --| 조건: 제1항각호감면 (x 는 제1항 각 호에 열거된 감면 등)
-    cond := fun w (x, y) => ((«제1항각호감면» w x) ∧ («제1항각호감면» w y))
+    cond := fun w (x, y) => ((«□각호감면» (.ref "L011178.A172.P1") w x) ∧ («□각호감면» (.ref "L011178.A172.P1") w y))
     --| 행위: 감면적용순위 (감면 등 x 가 감면 등 y 보다 먼저 적용됨)
     act := fun w (x, y) => («감면적용순위» w x y) }
 
@@ -11234,7 +11144,7 @@ def A174.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 투자이월금액 (금액 c 는 투자가 이루어진 과세연도에 공제받지 못하였거나 개인지방소득세로 납부한 금액)
     cond := fun w (x, c, k) => («투자이월금액» w c k)
     --| 행위: 공제 (x 가 세목 y 에서 금액 c 를 공제받음), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실)), 공제이월기간5년 (사건 e 의 이월공제가 해당 투자 과세연도의 다음 과세연도 개시일부터 5년 이내에 이루어짐)
-    act := fun w (x, c, k) => (∃ e : Entity, ((«공제/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto176 : Entity, ((«공제이월기간5년/1» w auto176) ∧ («기한» w e auto176))))) }
+    act := fun w (x, c, k) => (∃ e : Entity, ((«공제/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto176 : Entity, ((«공제이월기간□» (.period { years := 5 }) w auto176) ∧ («기한» w e auto176))))) }
 
 --| 지방세특례제한법 · L011178.A174.P3 · 규범 N4 (obligation)
 --| 이월공제 받는 과세연도 상시근로자 수는 산정 수 중 큰 수를 초과하여야 함 (제3항 후단)
@@ -11258,7 +11168,7 @@ def A174.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 개인지방소득세납부금액이월 (금액 c 는 제113조의2제2항에 따라 개인지방소득세로 납부한 금액으로 이월 대상)
     cond := fun w (x, c, k) => («개인지방소득세납부금액이월» w c k)
     --| 행위: 상시근로자수한도 (m 은 최초 근로계약 상시근로자 수에 100만원을 곱한 금액의 한도 산정 기준), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실)), 공제이월기간5년 (사건 e 의 이월공제가 해당 투자 과세연도의 다음 과세연도 개시일부터 5년 이내에 이루어짐)
-    act := fun w (x, c, k) => (∃ m : Entity, (((«한도» w c k) ∧ («상시근로자수한도» w m k)) ∧ (∃ auto177 : Entity, ((«공제이월기간5년/1» w auto177) ∧ («기한» w c auto177))))) }
+    act := fun w (x, c, k) => (∃ m : Entity, (((«한도» w c k) ∧ («상시근로자수한도» w m k)) ∧ (∃ auto177 : Entity, ((«공제이월기간□» (.period { years := 5 }) w auto177) ∧ («기한» w c auto177))))) }
 
 --| 지방세특례제한법 · L011178.A174.P4 · 규범 N6 (obligation)
 --| 제4항 후단: 제3항제3호 각 목 준용 산정 수 중 큰 수를 초과하여야 함
@@ -11346,7 +11256,7 @@ def A177_2.N1 : NormB (Entity × Entity) :=
     --| 행위: 감면율적용 (사건 e: 주체 x 가 지역 g 에 통합 전 감면율을 적용한다)
     act := fun w (x, c) => («감면율적용/2» w x c)
     --| 면제: 제1항단서예외 (x 는 제1항 각 호의 어느 하나에 해당하는 경우)
-    exempt := fun w (x, c) => («제1항단서예외» w x) }
+    exempt := fun w (x, c) => («□단서예외» (.ref "L011178.A177_2.P1") w x) }
 
 --| 지방세특례제한법 · L011178.A177_2.P2 · 규범 N2 (declaration)
 def A177_2.N2 : NormB (Entity) :=
@@ -11357,7 +11267,7 @@ def A177_2.N2 : NormB (Entity) :=
     --| 조건: 감면조례 (x 는 제4조에 따른 지방자치단체 감면조례)
     cond := fun w x => («감면조례» w x)
     --| 행위: 감면조례 (x 는 제4조에 따른 지방자치단체 감면조례), 제1항적용 (x 가 과세연도 k 의 투자금액에 대해 제1항을 적용받는 것)
-    act := fun w x => (∀ y : Entity, ((«감면조례» w y) → («제1항적용/1» w y)))
+    act := fun w x => (∀ y : Entity, ((«감면조례» w y) → («□적용/1.1» (.ref "L011178.A177_2.P1") w y)))
     --| 면제: 조세특례위임감면 (x 는 「조세특례제한법」의 위임에 따른 감면)
     exempt := fun w x => («조세특례위임감면» w x) }
 
@@ -11673,7 +11583,7 @@ def A17.P3 : SanctionB :=
     --| 주체: 장애인 (x 는 장애인), 공동등록자 (x 가 국가유공자등과 y 를 공동으로 등록함)
     subject := fun w x => ((«장애인» w x) ∨ («공동등록자/1» w x))
     --| 부과 요건: 등록일1년내 (자동차 등록일부터 1년 이내), 소유권이전 (e 는 매매, 교환, 증여 등 유상·무상 소유권 이전), 세대분가 (x 가 세대를 분가한다), 부득이한사유 (부득이한 사유), 제외예외 (x 는 제3항 단서의 예외 경우 (소유권 일부 이전·공동등록자 간 등록 전환))
-    trigger := fun w x => (∃ y : Entity, (∃ d : Entity, ((Sym.timely "자동차 등록일부터 1년 이내" "L011178.A17.P3" w x d) ∧ ((«소유권이전/2» w x y) ∨ («세대분가» w x)) ∧ ¬ (OT.evaluative "부득이한 사유" "L011178.A17.P3" w x) ∧ ¬ («제외예외» w x))))
+    trigger := fun w x => (∃ y : Entity, (∃ d : Entity, ((«등록일□» (.bound .le (.period { years := 1 })) w x d) ∧ ((«소유권이전/2» w x y) ∨ («세대분가» w x)) ∧ ¬ (OT.evaluative "부득이한 사유" "L011178.A17.P3" w x) ∧ ¬ («제외예외» w x))))
     capOk := fun w x m => True
     violates := [] }
 
@@ -11693,7 +11603,7 @@ def A29.P5 : SanctionB :=
     --| 주체: 국가유공자 (x 는 국가유공자 등 예우 및 지원에 관한 법률에 따른 국가유공자)
     subject := fun w x => («국가유공자» w x)
     --| 부과 요건: 자동차등록일1년이내 (사건 e 가 자동차 등록일부터 1년 이내에 일어남), 소유권이전 (e 는 매매, 교환, 증여 등 유상·무상 소유권 이전), 부득이사유 (사건 e 가 사망ㆍ혼인ㆍ해외이민ㆍ운전면허취소 등 부득이한 사유임)
-    trigger := fun w x => (∃ e i : Entity, ((«자동차등록일1년이내/1» w e) ∧ («소유권이전/2» w e i) ∧ ¬ («부득이사유/1» w e)))
+    trigger := fun w x => (∃ e i : Entity, ((«자동차등록일□» (.bound .le (.period { years := 1 })) w e) ∧ («소유권이전/2» w e i) ∧ ¬ («부득이사유/1» w e)))
     capOk := fun w x m => True
     violates := [] }
 
@@ -11723,7 +11633,7 @@ def A43.N6 : SanctionB :=
     --| 주체: 평생교육단체 (x 는 평생교육법에 따른 교육시설을 운영하는 평생교육단체)
     subject := fun w x => («평생교육단체» w x)
     --| 부과 요건: 수익사업취득5년이내 (사건 a 가 부동산 i 취득일부터 5년 이내에 수익사업 사용으로 일어남), 직접사용미이행3년 (x 가 정당한 사유 없이 취득일부터 3년이 지날 때까지 해당 용도로 직접 사용하지 아니함), 직접사용2년미만매각 (x 가 해당 용도 직접 사용 기간 2년 미만에 i 를 매각ㆍ증여하거나 다른 용도로 사용함), 감면취득세추징 (사건 e 에서 x 의 감면된 취득세 c 를 추징함)
-    trigger := fun w x => (∃ a c e i : Entity, (((«수익사업취득5년이내» w a i) ∨ («직접사용미이행3년» w x i) ∨ («직접사용2년미만매각» w x i)) ∧ («감면취득세추징/3» w e x c)))
+    trigger := fun w x => (∃ a c e i : Entity, (((«수익사업취득□» (.bound .le (.period { years := 5 })) w a i) ∨ («직접사용미이행□» (.period { years := 3 }) w x i) ∨ («직접사용□매각» (.bound .lt (.period { years := 2 })) w x i)) ∧ («감면취득세추징/3» w e x c)))
     capOk := fun w x m => True
     violates := [] }
 
@@ -11733,7 +11643,7 @@ def A44_2.P3 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 정당한사유직접사용아님 (x 가 i 를 정당한 사유 없이 해당 용도로 직접 사용하지 아니함), 직접사용기간2년미만 (해당 용도로 직접 사용한 기간이 2년 미만), 매각증여 (사람 x 가 부동산 y 의 소유권을 매각 또는 증여로 이전), 다른용도사용 (x 가 부동산 i 를 다른 용도로 사용), 등록취소등사유 (x 에 대해 y 가 대통령령으로 정하는 사유에 해당함)
-    trigger := fun w x => (∃ y : Entity, (∃ e : Entity, ((Sym.evaluative2 "정당한 사유 없이 취득일부터 2년이 경과할 때까지 해당 용도로 직접 사용하지 아니함" "L011178.A71_2.P1.I1" w x y) ∨ ((«직접사용기간2년미만» w y) ∧ («매각증여» w e x)) ∨ («다른용도사용» w x y) ∨ («등록취소등사유» w x y))))
+    trigger := fun w x => (∃ y : Entity, (∃ e : Entity, ((Sym.evaluative2 "정당한 사유 없이 취득일부터 2년이 경과할 때까지 해당 용도로 직접 사용하지 아니함" "L011178.A71_2.P1.I1" w x y) ∨ ((«직접사용기간□» (.bound .lt (.period { years := 2 })) w y) ∧ («매각증여» w e x)) ∨ («다른용도사용» w x y) ∨ («등록취소등사유» w x y))))
     capOk := fun w x m => True
     violates := [] }
 
@@ -11743,7 +11653,7 @@ def A47_5.P2 : SanctionB :=
     --| 주체: 지방자치단체 (x 는 지방자치단체)
     subject := fun w x => (∃ b : Entity, («지방자치단체» w b))
     --| 부과 요건: 취득세경감25 (사건 e 에서 개체 c 에 대해 취득세의 100분의 25 를 경감한다), 정당한사유직접사용아님 (x 가 i 를 정당한 사유 없이 해당 용도로 직접 사용하지 아니함), 취득후1년경과 (사건 a 가 취득 e 로부터 1년 경과 시점까지 일어남), 직접사용기간2년미만 (해당 용도로 직접 사용한 기간이 2년 미만), 매각증여또는타용도사용 (x 가 c 를 매각ㆍ증여하거나 다른 용도로 사용한다)
-    trigger := fun w x => (∃ e0 c x : Entity, (((«취득세경감25» w e0 c) ∧ (∃ a : Entity, ((Sym.evaluative2 "정당한 사유 없이 취득일부터 2년이 경과할 때까지 해당 용도로 직접 사용하지 아니함" "L011178.A71_2.P1.I1" w x c) ∧ (Sym.timely "그 취득일부터 1년이 경과할 때까지" "L011178.A44_2.P3.I1" w a e0)))) ∨ ((«직접사용기간2년미만» w c) ∧ («매각증여또는타용도사용» w x c))))
+    trigger := fun w x => (∃ e0 c x : Entity, (((«취득세경감25» w e0 c) ∧ (∃ a : Entity, ((Sym.evaluative2 "정당한 사유 없이 취득일부터 2년이 경과할 때까지 해당 용도로 직접 사용하지 아니함" "L011178.A71_2.P1.I1" w x c) ∧ («취득후□경과» (.period { years := 1 }) w a e0)))) ∨ ((«직접사용기간□» (.bound .lt (.period { years := 2 })) w c) ∧ («매각증여또는타용도사용» w x c))))
     capOk := fun w x m => True
     violates := [] }
 
@@ -11773,7 +11683,7 @@ def A75.N2.«추징» : SanctionB :=
     --| 주체: 사업시행자지정 (x 가 지역 y 에서 사업시행자로 지정된 자이다)
     subject := fun w x => (∃ x : Entity, («사업시행자지정/1» w x))
     --| 부과 요건: 사업취득후3년이내 (사건 a 가 취득 e 로부터 3년 이내에 일어남), 정당한사유없음 (집단 정착 목적 등의 조건 충족 여부), 사업직접사용 (과세기준일 현재 개체 b 를 해당 사업에 직접 사용한다)
-    trigger := fun w x => (∃ b : Entity, (∃ a e : Entity, ((Sym.timely "그 취득일부터 3년 이내에" "L011178.A75" w a e) ∧ (OT.evaluative "집단 정착 목적 등의 조건 충족 여부" "L011178.A17_2.P1" w a) ∧ ¬ («사업직접사용» w x b))))
+    trigger := fun w x => (∃ b : Entity, (∃ a e : Entity, ((«사업취득후□» (.bound .le (.period { years := 3 })) w a e) ∧ (OT.evaluative "집단 정착 목적 등의 조건 충족 여부" "L011178.A17_2.P1" w a) ∧ ¬ («사업직접사용» w x b))))
     capOk := fun w x m => True
     violates := [] }
 
@@ -11813,7 +11723,7 @@ def A79.P1.I1 : SanctionB :=
     --| 주체: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조))
     subject := fun w x => («법인» w x)
     --| 부과 요건: 법인해산5년내 (법인 x 가 이전 후 5년 이내에 해산됨 (합병·분할·분할합병 제외)), 재설치 (x 가 과세감면기간 중 과밀억제권역에서 이전 전 제품을 생산하는 법인을 다시 설치함)
-    trigger := fun w x => ((«법인해산5년내» w x x) ∨ («재설치» w x x))
+    trigger := fun w x => ((«법인해산□» (.bound .le (.period { years := 5 })) w x x) ∨ («재설치» w x x))
     capOk := fun w x m => True
     violates := [] }
 
@@ -11823,7 +11733,7 @@ def A79.P1.I2 : SanctionB :=
     --| 주체: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조))
     subject := fun w x => («법인» w x)
     --| 부과 요건: 직접사용2년미만처분 (x 가 사업에 직접 사용한 기간이 2년 미만인 상태에서 부동산을 매각·증여하거나 다른 용도로 사용함)
-    trigger := fun w x => («직접사용2년미만처분» w x x)
+    trigger := fun w x => («직접사용□처분» (.bound .lt (.period { years := 2 })) w x x)
     capOk := fun w x m => True
     violates := [] }
 

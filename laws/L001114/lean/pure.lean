@@ -20,6 +20,8 @@ opaque Jigeup1 : World → Entity → Prop
 opaque Jigeup3 : World → Entity → Entity → Entity → Prop
 opaque Chulseok1 : World → Entity → Prop
 
+opaque QSosongbiyong : Quantity.Value → World → Entity → Prop
+
 opaque Hyeong : World → Entity → Prop
 
 opaque Sosong : World → Entity → Prop
@@ -156,8 +158,6 @@ opaque Jaepanhwakjeong : World → Entity → Entity → Prop
 
 opaque Sosongbiyongbudamjaepan : World → Entity → Entity → Prop
 
-opaque Je2jososongbiyong : World → Entity → Prop
-
 opaque Sosongbiyongjigeup : World → Entity → Entity → Prop
 
 opaque Beopgwan : World → Entity → Prop
@@ -286,7 +286,7 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
 def A11.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001114.A11"
     kind := .constitutive
-    subject := fun w (x, k, r, c) => (Je2jososongbiyong w x)
+    subject := fun w (x, k, r, c) => (QSosongbiyong (.ref "L001114.A2") w x)
     cond := fun w (x, k, r, c) => ((Sosong w k) ∧ (Sosongjeolchajongryo w k r) ∧ ((Jaepanjongryo w r k) ∨ (Bijaepanjongryo w r k)))
     act := fun w (x, k, r, c) => (¬ (Sosongbiyongjigeup w x c) ∧ (∀ e : Entity, ((Cheonggugihan w c e) → ¬ (Gihankkaji w e c))))
     exempt := fun w (x, k, r, c) => (Sym.evaluative2 "부득이한 사유" "L001114.A11" w x k) }

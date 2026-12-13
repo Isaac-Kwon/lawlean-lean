@@ -1,72 +1,100 @@
 {
  "entries": [
   {
-   "ident": "T10nyeon",
-   "term": "<<10년>>"
-  },
-  {
-   "ident": "T13semiman",
-   "term": "<<13세미만>>"
-  },
-  {
-   "ident": "T15nyeon",
-   "term": "<<15년>>"
-  },
-  {
-   "ident": "T16semiman",
-   "term": "<<16세미만>>"
-  },
-  {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
-  },
-  {
-   "ident": "T1ilsanjeong",
-   "term": "<<1일산정>>"
-  },
-  {
-   "ident": "T25nyeon",
-   "term": "<<25년>>"
-  },
-  {
-   "ident": "T2jugyeonggwa",
-   "term": "<<2주경과>>"
-  },
-  {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T3il",
-   "term": "<<3일>>"
-  },
-  {
-   "ident": "T3ilinae",
-   "term": "<<3일이내>>"
-  },
-  {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
-  },
-  {
-   "ident": "T5ilgyeonggwa",
-   "term": "<<5일경과>>"
-  },
-  {
-   "ident": "T5ilisang",
-   "term": "<<5일이상>>"
-  },
-  {
-   "ident": "T7nyeon",
-   "term": "<<7년>>"
-  },
-  {
-   "ident": "T7il",
-   "term": "<<7일>>"
-  },
-  {
    "ident": "N1jeokyong",
    "term": "<<N1적용>>"
+  },
+  {
+   "ident": "QQSongchisageonsusapilyo",
+   "term": "<<□·□송치사건수사필요>>"
+  },
+  {
+   "ident": "QGakhohaedang",
+   "term": "<<□각호해당>>"
+  },
+  {
+   "ident": "QGyeoljeong",
+   "term": "<<□결정>>"
+  },
+  {
+   "ident": "QGyeoljeong12",
+   "term": "<<□결정/1.2>>"
+  },
+  {
+   "ident": "QGyeoljeonggyeongu",
+   "term": "<<□결정경우>>"
+  },
+  {
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
+  },
+  {
+   "ident": "QGyeongu12",
+   "term": "<<□경우/1.2>>"
+  },
+  {
+   "ident": "QGusokyeongjang",
+   "term": "<<□구속영장>>"
+  },
+  {
+   "ident": "QGyujeongja",
+   "term": "<<□규정자>>"
+  },
+  {
+   "ident": "QGirokmul",
+   "term": "<<□기록물>>"
+  },
+  {
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QSayujaesim",
+   "term": "<<□사유재심>>"
+  },
+  {
+   "ident": "QSeokbang",
+   "term": "<<□석방>>"
+  },
+  {
+   "ident": "QWibae",
+   "term": "<<□위배>>"
+  },
+  {
+   "ident": "QUiuigyeoncheongchwi",
+   "term": "<<□의의견청취>>"
+  },
+  {
+   "ident": "QJangso",
+   "term": "<<□장소>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJeolchajeokyongbaeje",
+   "term": "<<□절차적용배제>>"
+  },
+  {
+   "ident": "QJogeon",
+   "term": "<<□조건>>"
+  },
+  {
+   "ident": "QJikmu",
+   "term": "<<□직무>>"
+  },
+  {
+   "ident": "QCheobun",
+   "term": "<<□처분>>"
+  },
+  {
+   "ident": "QTongji",
+   "term": "<<□통지>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gagamsayu",
@@ -1805,6 +1833,10 @@
    "term": "<<구속/2>>"
   },
   {
+   "ident": "GusokQSincheong",
+   "term": "<<구속□신청>>"
+  },
+  {
    "ident": "Gusokganeung",
    "term": "<<구속가능>>"
   },
@@ -1967,10 +1999,6 @@
   {
    "ident": "Gusokjeongui",
    "term": "<<구속정의>>"
-  },
-  {
-   "ident": "Gusokje266joui4sincheong",
-   "term": "<<구속제266조의4신청>>"
   },
   {
    "ident": "Gusokjunyong",
@@ -2241,6 +2269,10 @@
    "term": "<<기간내/3>>"
   },
   {
+   "ident": "GigannaeQ",
+   "term": "<<기간내□>>"
+  },
+  {
    "ident": "Gigansanipjeoe",
    "term": "<<기간산입제외>>"
   },
@@ -2385,12 +2417,8 @@
    "term": "<<기피>>"
   },
   {
-   "ident": "Gipigyeoljeongje20jo1hang",
-   "term": "<<기피결정제20조1항>>"
-  },
-  {
-   "ident": "Gipigyeoljeongje20jo1hang1",
-   "term": "<<기피결정제20조1항/1>>"
+   "ident": "GipigyeoljeongQ",
+   "term": "<<기피결정□>>"
   },
   {
    "ident": "Gipigigakjaepan",
@@ -2449,10 +2477,6 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan7il",
-   "term": "<<기한7일>>"
-  },
-  {
    "ident": "Gihannae",
    "term": "<<기한내>>"
   },
@@ -2507,6 +2531,10 @@
   {
    "ident": "Gingeupchepoilsijangsoiyu",
    "term": "<<긴급체포일시장소이유>>"
+  },
+  {
+   "ident": "GingeupchepohuQCheonggu",
+   "term": "<<긴급체포후□청구>>"
   },
   {
    "ident": "Gingeupchepohuseokbang",
@@ -2637,12 +2665,8 @@
    "term": "<<다른형집행가능>>"
   },
   {
-   "ident": "Daaek500manwonihabeolgeumgwaryo",
-   "term": "<<다액500만원이하벌금과료>>"
-  },
-  {
-   "ident": "Daaek500manwonihabeolgeumttoneungwaryoehaedang",
-   "term": "<<다액500만원이하벌금또는과료에해당>>"
+   "ident": "DaaekQBeolgeumttoneungwaryoehaedang",
+   "term": "<<다액□벌금또는과료에해당>>"
   },
   {
    "ident": "Daeumgiiljijeong",
@@ -3337,8 +3361,8 @@
    "term": "<<반환/1>>"
   },
   {
-   "ident": "Banhwangihan90il",
-   "term": "<<반환기한90일>>"
+   "ident": "BanhwangihanQ",
+   "term": "<<반환기한□>>"
   },
   {
    "ident": "Balgyeon",
@@ -3433,8 +3457,8 @@
    "term": "<<벌금형>>"
   },
   {
-   "ident": "Beomwi1gaewolinae",
-   "term": "<<범위1개월이내>>"
+   "ident": "BeomwiQ",
+   "term": "<<범위□>>"
   },
   {
    "ident": "Beomwijehan",
@@ -3729,8 +3753,8 @@
    "term": "<<변론종결>>"
   },
   {
-   "ident": "Byeonronjonggyeolhu14ilinae",
-   "term": "<<변론종결후14일이내>>"
+   "ident": "ByeonronjonggyeolhuQ",
+   "term": "<<변론종결후□>>"
   },
   {
    "ident": "Byeonmyeonggihoebuyeo",
@@ -5917,8 +5941,8 @@
    "term": "<<송달효력전원>>"
   },
   {
-   "ident": "Songdalhu7ilinae",
-   "term": "<<송달후7일이내>>"
+   "ident": "SongdalhuQ",
+   "term": "<<송달후□>>"
   },
   {
    "ident": "Songbu",
@@ -6253,8 +6277,8 @@
    "term": "<<시각제한>>"
   },
   {
-   "ident": "Sigangyeonggwa24sigan",
-   "term": "<<시간경과24시간>>"
+   "ident": "SigangyeonggwaQ",
+   "term": "<<시간경과□>>"
   },
   {
    "ident": "Sigimugwan",
@@ -6567,6 +6591,10 @@
   {
    "ident": "Sincheongil",
    "term": "<<신청일>>"
+  },
+  {
+   "ident": "SincheongilrobuteoQ",
+   "term": "<<신청일로부터□>>"
   },
   {
    "ident": "Sincheongiteum",
@@ -7033,8 +7061,8 @@
    "term": "<<연장가능>>"
   },
   {
-   "ident": "Yeonjanggigan10ilinae",
-   "term": "<<연장기간10일이내>>"
+   "ident": "YeonjanggiganQ",
+   "term": "<<연장기간□>>"
   },
   {
    "ident": "Yeonjangpilyojaryo",
@@ -8013,8 +8041,12 @@
    "term": "<<인치시점>>"
   },
   {
-   "ident": "Inchihu24siganinae",
-   "term": "<<인치후24시간이내>>"
+   "ident": "InchisijeomQGyeonggwajeon",
+   "term": "<<인치시점□경과전>>"
+  },
+  {
+   "ident": "InchihuQ",
+   "term": "<<인치후□>>"
   },
   {
    "ident": "Ilgwaljijeong",
@@ -8197,28 +8229,24 @@
    "term": "<<작성처리보관>>"
   },
   {
-   "ident": "Janggi10nyeonmimanjingyeokgeumgohaedang",
-   "term": "<<장기10년미만징역금고해당>>"
+   "ident": "JanggiQJagyeokjeongjiguryugwaryomolsuhaedang",
+   "term": "<<장기□자격정지구류과료몰수해당>>"
   },
   {
-   "ident": "Janggi10nyeonisangjingyeokgeumgohaedang",
-   "term": "<<장기10년이상징역금고해당>>"
+   "ident": "JanggiQJagyeokjeongjihaedang",
+   "term": "<<장기□자격정지해당>>"
   },
   {
-   "ident": "Janggi10nyeonchogwajingyeokgeumgojoe",
-   "term": "<<장기10년초과징역금고죄>>"
+   "ident": "JanggiQJingyeokgeumgottoneunjanggiQJagyeokjeongjibeolgeumhaedang",
+   "term": "<<장기□징역금고또는장기□자격정지벌금해당>>"
   },
   {
-   "ident": "Janggi5nyeonmimanjagyeokjeongjiguryugwaryomolsuhaedang",
-   "term": "<<장기5년미만자격정지구류과료몰수해당>>"
+   "ident": "JanggiQJingyeokgeumgojoe",
+   "term": "<<장기□징역금고죄>>"
   },
   {
-   "ident": "Janggi5nyeonmimanjingyeokgeumgottoneunjanggi10nyeonisangjagyeokjeongjibeolgeumhaedang",
-   "term": "<<장기5년미만징역금고또는장기10년이상자격정지벌금해당>>"
-  },
-  {
-   "ident": "Janggi5nyeonisangjagyeokjeongjihaedang",
-   "term": "<<장기5년이상자격정지해당>>"
+   "ident": "JanggiQJingyeokgeumgohaedang",
+   "term": "<<장기□징역금고해당>>"
   },
   {
    "ident": "Jangmul",
@@ -8457,8 +8485,8 @@
    "term": "<<재정신청서제출>>"
   },
   {
-   "ident": "Jaejeongsincheongsongbugihan30il",
-   "term": "<<재정신청송부기한30일>>"
+   "ident": "JaejeongsincheongsongbugihanQ",
+   "term": "<<재정신청송부기한□>>"
   },
   {
    "ident": "Jaejeongsincheongsimrijung",
@@ -8861,6 +8889,10 @@
    "term": "<<전3항규정>>"
   },
   {
+   "ident": "JeonQGyeongu",
+   "term": "<<전□경우>>"
+  },
+  {
    "ident": "Jeongongbeomsihyo",
    "term": "<<전공범시효>>"
   },
@@ -8907,10 +8939,6 @@
   {
    "ident": "Jeonjanggyujeong",
    "term": "<<전장규정>>"
-  },
-  {
-   "ident": "Jeonjoje1honaejije3ho",
-   "term": "<<전조제1호내지제3호>>"
   },
   {
    "ident": "Jeonjoje1honaejije3houigyeongu",
@@ -9181,38 +9209,6 @@
    "term": "<<정황있음>>"
   },
   {
-   "ident": "Je123jo2hangjeokyong",
-   "term": "<<제123조2항적용>>"
-  },
-  {
-   "ident": "Je125jojeokyong",
-   "term": "<<제125조적용>>"
-  },
-  {
-   "ident": "Je126jojangso",
-   "term": "<<제126조장소>>"
-  },
-  {
-   "ident": "Je148josayu",
-   "term": "<<제148조사유>>"
-  },
-  {
-   "ident": "Je149josayu",
-   "term": "<<제149조사유>>"
-  },
-  {
-   "ident": "Je163joui2junyong",
-   "term": "<<제163조의2준용>>"
-  },
-  {
-   "ident": "Je197joui3Je245joui7songchisageonsusapilyo",
-   "term": "<<제197조의3·제245조의7송치사건수사필요>>"
-  },
-  {
-   "ident": "Je19jowibae",
-   "term": "<<제19조위배>>"
-  },
-  {
    "ident": "Je1sim",
    "term": "<<제1심>>"
   },
@@ -9257,36 +9253,12 @@
    "term": "<<제1심확정판결>>"
   },
   {
-   "ident": "Je1hang",
-   "term": "<<제1항>>"
-  },
-  {
-   "ident": "Je1hanggyeoljeong",
-   "term": "<<제1항결정>>"
-  },
-  {
-   "ident": "Je1hanggyeoljeong2",
-   "term": "<<제1항결정/2>>"
-  },
-  {
-   "ident": "Je1hanggyeoljeonggyeongu",
-   "term": "<<제1항결정경우>>"
-  },
-  {
-   "ident": "Je1hanguiuigyeoncheongchwi",
-   "term": "<<제1항의의견청취>>"
-  },
-  {
-   "ident": "Je1hangcheobun",
-   "term": "<<제1항처분>>"
-  },
-  {
-   "ident": "Je1hangtongji",
-   "term": "<<제1항통지>>"
-  },
-  {
    "ident": "Je1hoegongpangiil",
    "term": "<<제1회공판기일>>"
+  },
+  {
+   "ident": "Je1hoegongpangiiljeonQ",
+   "term": "<<제1회공판기일전□>>"
   },
   {
    "ident": "Je1hoegongpangiilhu",
@@ -9297,52 +9269,8 @@
    "term": "<<제1회공판전>>"
   },
   {
-   "ident": "Je200joui2je5hang",
-   "term": "<<제200조의2제5항>>"
-  },
-  {
-   "ident": "Je202jo",
-   "term": "<<제202조>>"
-  },
-  {
-   "ident": "Je203jogusokgigan",
-   "term": "<<제203조구속기간>>"
-  },
-  {
    "ident": "Je20jo1hanggyeongu",
    "term": "<<제20조1항경우>>"
-  },
-  {
-   "ident": "Je214joui2je5hangseokbang",
-   "term": "<<제214조의2제5항석방>>"
-  },
-  {
-   "ident": "Je216jocheobun",
-   "term": "<<제216조처분>>"
-  },
-  {
-   "ident": "Je245joui5je1hangje2hogyeongu",
-   "term": "<<제245조의5제1항제2호경우>>"
-  },
-  {
-   "ident": "Je249jo",
-   "term": "<<제249조>>"
-  },
-  {
-   "ident": "Je278jogyeongu",
-   "term": "<<제278조경우>>"
-  },
-  {
-   "ident": "Je279joui2jikmu",
-   "term": "<<제279조의2직무>>"
-  },
-  {
-   "ident": "Je279joui2jikmu1",
-   "term": "<<제279조의2직무/1>>"
-  },
-  {
-   "ident": "Je283johaedang",
-   "term": "<<제283조해당>>"
   },
   {
    "ident": "Je2simpangyeol",
@@ -9353,24 +9281,8 @@
    "term": "<<제2심확정판결>>"
   },
   {
-   "ident": "Je2hang",
-   "term": "<<제2항>>"
-  },
-  {
-   "ident": "Je2hanggyeoljeong",
-   "term": "<<제2항결정>>"
-  },
-  {
-   "ident": "Je2hanggirokmul",
-   "term": "<<제2항기록물>>"
-  },
-  {
    "ident": "Je2hoeihusongdal",
    "term": "<<제2회이후송달>>"
-  },
-  {
-   "ident": "Je318jo1hang",
-   "term": "<<제318조1항>>"
   },
   {
    "ident": "Je328josayu",
@@ -9385,64 +9297,16 @@
    "term": "<<제329위반공소/1>>"
   },
   {
-   "ident": "Je33jo1hanggakhohaedang",
-   "term": "<<제33조1항각호해당>>"
-  },
-  {
    "ident": "Je33jo2hang3hangseonjeong",
    "term": "<<제33조2항3항선정>>"
-  },
-  {
-   "ident": "Je341jogyujeongja",
-   "term": "<<제341조규정자>>"
-  },
-  {
-   "ident": "Je360jogyeongu",
-   "term": "<<제360조경우>>"
   },
   {
    "ident": "Je383sayuhaedang",
    "term": "<<제383사유해당>>"
   },
   {
-   "ident": "Je3hanggyeoljeong",
-   "term": "<<제3항결정>>"
-  },
-  {
-   "ident": "Je407johaedang",
-   "term": "<<제407조해당>>"
-  },
-  {
-   "ident": "Je420jo7hosayujaesim",
-   "term": "<<제420조7호사유재심>>"
-  },
-  {
    "ident": "Je424jo13hosaram",
    "term": "<<제424조1_3호사람>>"
-  },
-  {
-   "ident": "Je424jo4hosaram",
-   "term": "<<제424조4호사람>>"
-  },
-  {
-   "ident": "Je436jogyeongu",
-   "term": "<<제436조경우>>"
-  },
-  {
-   "ident": "Je48jojeolchajeokyongbaeje",
-   "term": "<<제48조절차적용배제>>"
-  },
-  {
-   "ident": "Je4hanggyeoljeong",
-   "term": "<<제4항결정>>"
-  },
-  {
-   "ident": "Je77joje3hanggusokyeongjang",
-   "term": "<<제77조제3항구속영장>>"
-  },
-  {
-   "ident": "Je98jo8hojogeon",
-   "term": "<<제98조8호조건>>"
   },
   {
    "ident": "Jegi",
@@ -9465,8 +9329,8 @@
    "term": "<<제기기간/1>>"
   },
   {
-   "ident": "Jegigigan7il",
-   "term": "<<제기기간7일>>"
+   "ident": "JegigiganQ",
+   "term": "<<제기기간□>>"
   },
   {
    "ident": "Jegigigannae",
@@ -11305,8 +11169,12 @@
    "term": "<<체포현장처분>>"
   },
   {
-   "ident": "Chepohu48sigangyeonggwa",
-   "term": "<<체포후48시간경과>>"
+   "ident": "ChepohuQ",
+   "term": "<<체포후□>>"
+  },
+  {
+   "ident": "ChepohuQGyeonggwa",
+   "term": "<<체포후□경과>>"
   },
   {
    "ident": "Chobon",
@@ -11683,6 +11551,10 @@
   {
    "ident": "Tongji1",
    "term": "<<통지/1>>"
+  },
+  {
+   "ident": "TongjigiganQ",
+   "term": "<<통지기간□>>"
   },
   {
    "ident": "Tongjidaesang",

@@ -27,7 +27,6 @@ opaque «자문대상» : World → Entity → Entity → Prop
 opaque «전문가» : World → Entity → Prop
 opaque «정보통신망제작» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제1항위반/1» : World → Entity → Prop
 opaque «제공요청대상/1» : World → Entity → Prop
 opaque «지방자치단체장» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
@@ -41,6 +40,8 @@ opaque «포함» : World → Entity → Entity → Prop
 opaque «표준계약서제정개정/1» : World → Entity → Prop
 opaque «합리적이유없음» : World → Entity → Prop
 opaque «협의» : World → Entity → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
 
 opaque «하나구획공간» : World → Entity → Prop
 
@@ -261,8 +262,6 @@ opaque «계약» : World → Entity → Prop
 opaque «불공정계약강요» : World → Entity → Entity → Prop
 
 opaque «부당이득취득» : World → Entity → Entity → Prop
-
-opaque «제1항위반» : World → Entity → Entity → Prop
 
 opaque «관계기관조치요청» : World → Entity → Entity → Prop
 
@@ -874,7 +873,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, e, y) => («문화체육관광부장관» w x)
     --| 조건: 만화사업자 (x 는 만화사업자), 제1항위반 (x 가 제9조제1항을 위반하는 행위를 함)
-    cond := fun w (x, e, y) => (∃ z : Entity, ((«만화사업자» w z) ∧ («제1항위반/1» w z) ∧ («인정» w x z)))
+    cond := fun w (x, e, y) => (∃ z : Entity, ((«만화사업자» w z) ∧ («□위반» (.ref "L011549.A9.P1") w z) ∧ («인정» w x z)))
     --| 행위: 관계기관조치요청 (사건 e 로 y 에게 필요한 조치를 요청함)
     act := fun w (x, e, y) => (∃ e : Entity, ((«관계기관조치요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e y)) }
 

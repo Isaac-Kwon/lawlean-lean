@@ -1,0 +1,101 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "typed": 4,
+  "typed_generic": 3,
+  "typed_span": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A21",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L012512.A21",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "주기5년",
+   "owner": "A5.N1",
+   "src": "L012512.A5.P1",
+   "status": "typed",
+   "stem": "주기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조사항",
+   "owner": "A8.N2",
+   "src": "L012512.A8.P2",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012512.A5"
+    }
+   ]
+  },
+  {
+   "arity": 3,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항사업추진시",
+   "owner": "A15.N3",
+   "src": "L012512.A15.P3",
+   "status": "typed",
+   "stem": "□사업추진시",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012512.A15.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항제1호사업",
+   "owner": "A17.N2",
+   "src": "L012512.A17.P2",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012512.A17.P1.I1"
+    }
+   ]
+  }
+ ]
+}

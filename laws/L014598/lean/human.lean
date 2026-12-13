@@ -35,6 +35,9 @@ opaque «평가/1» : World → Entity → Prop
 opaque «필요함» : World → Entity → Prop
 opaque «학식경험자» : World → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
@@ -60,8 +63,6 @@ opaque «지방자치단체» : World → Entity → Prop
 opaque «부합» : World → Entity → Prop
 
 opaque «날» : World → Entity → Prop
-
-opaque «매년11월1일» : World → Entity → Prop
 
 opaque «행사» : World → Entity → Prop
 
@@ -283,8 +284,6 @@ opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
   { src := "L014598.A16.P1", instrument := "대통령령", what := "위임·위탁의 방법과 범위" }
 
-opaque «제17조위반» : World → Entity → Prop
-
 opaque «비밀누설또는용도외사용» : World → Entity → Prop
 
 --| 손상 예방 및 관리에 관한 법률 · L014598.A2.I1 · 정의 «손상»
@@ -297,7 +296,7 @@ def «손상관리» : World → Entity → Prop :=
 
 --| 손상 예방 및 관리에 관한 법률 · L014598.A4.P1 · 정의 «손상예방의날»
 def «손상예방의날» : World → Entity → Prop :=
-  fun w x => ((«날» w x) ∧ («매년11월1일» w x))
+  fun w x => ((«날» w x) ∧ («매년□» (.dayOfYear 11 1) w x))
 
 --| 손상 예방 및 관리에 관한 법률 · L014598.A8.P1 · 정의 «손상연구사업»
 def «손상연구사업» : World → Entity → Prop :=
@@ -825,8 +824,9 @@ def A18.N1 : SanctionB :=
     --| 주체: -
     subject := fun w x => («종사자» w x)
     --| 부과 요건: 제17조위반 (x 가 제17조 비밀유지의무를 위반함)
-    trigger := fun w x => («제17조위반» w x)
+    trigger := fun w x => («□위반» (.ref "L014598.A17") w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 end Lawlean.Sym.L014598

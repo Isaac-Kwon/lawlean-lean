@@ -94,8 +94,6 @@ opaque Silhyeongseongojongryo : World → Entity → Entity → Prop
 
 opaque Jiphaengyuyeseongoyuyejung : World → Entity → Prop
 
-opaque Seongbeomjoecheobeolhu10nyeonmigyeonggwa : World → Entity → Prop
-
 opaque Cheongsonyeonchulipgoyonggeumjieopsojongsa : World → Entity → Prop
 
 opaque Beomjoegyeongryeokjohoe : World → Entity → Entity → Prop

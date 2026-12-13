@@ -18,9 +18,10 @@ opaque Wiim3 : World → Entity → Entity → Entity → Prop
 opaque Immyeong1 : World → Entity → Prop
 opaque Immyeong3 : World → Entity → Entity → Entity → Prop
 opaque Iphakhuimang : World → Entity → Prop
-opaque Je2hangettareun : World → Entity → Prop
 opaque Jecheong4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Teukjeongjikgongmuwon : World → Entity → Prop
+
+opaque QEttareun : Quantity.Value → World → Entity → Prop
 
 opaque Ganhojanggyo : World → Entity → Prop
 
@@ -252,7 +253,7 @@ def A7.N5 : NormB (Entity × Entity × Entity) :=
   { src := "L000946.A7.P3"
     kind := .power
     subject := fun w (x, y, e) => (Daetongryeong w x)
-    cond := fun w (x, y, e) => (∃ b : Entity, ((Je2hangettareun w b) ∧ (Immyeonggwon w y) ∧ (Gwanryeon w y b)))
+    cond := fun w (x, y, e) => (∃ b : Entity, ((QEttareun (.ref "L000946.A7.P2") w b) ∧ (Immyeonggwon w y) ∧ (Gwanryeon w y b)))
     act := fun w (x, y, e) => ((Wiim3 w e x y) ∧ (Daetongryeongryeongwiimjeongham w e)) }
 
 def A7_2.N1 : NormB (Entity) :=

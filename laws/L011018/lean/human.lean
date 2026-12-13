@@ -56,6 +56,8 @@ opaque «출입검사/1» : World → Entity → Prop
 opaque «협력요청/1» : World → Entity → Prop
 opaque «협약/1» : World → Entity → Prop
 
+opaque «시정명령횟수□» : Quantity.Value → World → Entity → Prop
+
 opaque «기상관련상품» : World → Entity → Prop
 
 opaque «제조공급» : World → Entity → Entity → Prop
@@ -381,8 +383,6 @@ opaque «명령» : World → Entity → Prop
 opaque «지정요건미충족» : World → Entity → Prop
 
 opaque «시정명령» : World → Entity → Entity → Prop
-
-opaque «시정명령횟수1년3회이상» : World → Entity → Prop
 
 opaque «시정이행» : World → Entity → Prop
 
@@ -1067,7 +1067,7 @@ def A16.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기상청장 (x 는 기상청장)
     subject := fun w (x, y, e) => («기상청장» w x)
     --| 조건: 기상정보지원기관 (x 는 제1항에 따라 지정된 기관(기상정보지원기관)), 시정명령횟수1년3회이상 (x 는 1년에 3회 이상 시정명령을 받은 기관), 시정이행 (x 는 시정명령에 따라 지정요건 미충족을 바로잡은 기관)
-    cond := fun w (x, y, e) => ((«기상정보지원기관» w y) ∧ («시정명령횟수1년3회이상» w y) ∧ ¬ («시정이행» w y))
+    cond := fun w (x, y, e) => ((«기상정보지원기관» w y) ∧ («시정명령횟수□» (.bound .ge (.freq 3 { years := 1 })) w y) ∧ ¬ («시정이행» w y))
     --| 행위: 지정취소 (x 는 제16조제2항에 따른 기상정보지원기관 지정의 취소 처분)
     act := fun w (x, y, e) => (∃ e2 : Entity, ((«지정취소/2» w e2 y) ∧ Sym.«행위자» w e2 x)) }
 
@@ -1249,7 +1249,8 @@ def A26.P1 : SanctionB :=
     --| 부과 요건: 청탁받다 (x 가 사건 e 에서 부정한 청탁을 받는다), 금품수수 (x 가 사건 e 에서 금품이나 이익을 수수·요구·약속한다)
     trigger := fun w x => (∃ e : Entity, ((«청탁받다» w x e) ∧ («금품수수» w x e)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 기상산업진흥법 · L011018.A26.P2.I1 · 징역·벌금 (필수, 법원)
 def A26.P2.I1 : SanctionB :=
@@ -1259,7 +1260,8 @@ def A26.P2.I1 : SanctionB :=
     --| 부과 요건: 등록 (e 는 기상청장에게 하는 등록 행위)
     trigger := fun w x => (∃ e : Entity, ¬ («등록/2» w x e))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 기상산업진흥법 · L011018.A26.P2.I2 · 징역·벌금 (필수, 법원)
 def A26.P2.I2 : SanctionB :=
@@ -1269,7 +1271,8 @@ def A26.P2.I2 : SanctionB :=
     --| 부과 요건: 등록 (e 는 기상청장에게 하는 등록 행위)
     trigger := fun w x => (∃ e : Entity, («등록/2» w x e))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 기상산업진흥법 · L011018.A26.P2.I3 · 징역·벌금 (필수, 법원)
 def A26.P2.I3 : SanctionB :=
@@ -1279,7 +1282,8 @@ def A26.P2.I3 : SanctionB :=
     --| 부과 요건: 면허증대여 (x 가 면허증 k 를 다른 사람에게 빌려 줌)
     trigger := fun w x => (∃ e : Entity, («면허증대여» w x e))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 기상산업진흥법 · L011018.A26.P2.I4 · 징역·벌금 (필수, 법원)
 def A26.P2.I4 : SanctionB :=
@@ -1289,7 +1293,8 @@ def A26.P2.I4 : SanctionB :=
     --| 부과 요건: 명칭사용 (x 가 사건 e 로 명칭 c(기상예보사·기상감정사)를 사용한다)
     trigger := fun w x => (∃ e : Entity, («명칭사용» w x e))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 기상산업진흥법 · L011018.A26.P2.I5 · 징역·벌금 (필수, 법원)
 def A26.P2.I5 : SanctionB :=
@@ -1299,7 +1304,8 @@ def A26.P2.I5 : SanctionB :=
     --| 부과 요건: 면허정지처분 (x 가 기상청장으로부터 면허정지처분을 받았다), 명칭사용 (x 가 사건 e 로 명칭 c(기상예보사·기상감정사)를 사용한다)
     trigger := fun w x => (∃ e : Entity, ((«면허정지처분» w x) ∧ («명칭사용» w x e)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 기상산업진흥법 · L011018.A26.P3 · 징역·벌금 (필수, 법원)
 def A26.P3 : SanctionB :=
@@ -1309,7 +1315,8 @@ def A26.P3 : SanctionB :=
     --| 부과 요건: 거짓감정 (x 가 거짓으로 감정 k 를 함)
     trigger := fun w x => (∃ e : Entity, («거짓감정» w x e))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 기상산업진흥법 · L011018.A25 · 간주 «공무원»
 def A25 : Deeming :=

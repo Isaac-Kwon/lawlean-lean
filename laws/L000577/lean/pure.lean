@@ -9,6 +9,8 @@ open Lawlean Lawlean.Sym
 
 opaque Deungrok1 : World → Entity → Prop
 
+opaque SomyeolsihyoQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Beopryul : World → Entity → Prop
 
 opaque Tonghwaanjeongjeunggwon : World → Entity → Prop
@@ -60,8 +62,6 @@ opaque So : World → Entity → Prop
 opaque Somyeolsihyojeokyong : World → Entity → Prop
 
 opaque Mangisanghwanilgyeonggwa : World → Entity → Entity → Prop
-
-opaque Somyeolsihyo3nyeon : World → Entity → Entity → Prop
 
 opaque Sihaengsahang : World → Entity → Prop
 
@@ -118,7 +118,7 @@ def A6.N1 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w x => (Tonghwaanjeongjeunggwon w x)
     cond := fun w x => True
-    act := fun w x => (∃ e : Entity, ((Somyeolsihyo3nyeon w e x) ∧ Sym.Object w e x ∧ Sym.Content w e x)) }
+    act := fun w x => (∃ e : Entity, ((SomyeolsihyoQ (.period { years := 3 }) w e x) ∧ Sym.Object w e x ∧ Sym.Content w e x)) }
 
 def A8.N1 : NormB (Entity) :=
   { src := "L000577.A8"

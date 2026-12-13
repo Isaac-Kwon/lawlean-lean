@@ -20,6 +20,8 @@ opaque «협의체» : World → Entity → Prop
 opaque «협의체설치/1» : World → Entity → Prop
 opaque «협조요청받은자» : World → Entity → Prop
 
+opaque «주기□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
@@ -65,8 +67,6 @@ opaque «특별규정» : World → Entity → Prop
 opaque «이법» : World → Entity → Prop
 
 opaque «계획» : World → Entity → Prop
-
-opaque «주기5년» : World → Entity → Prop
 
 opaque «협의» : World → Entity → Entity → Prop
 
@@ -286,7 +286,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: 종합계획
     cond := fun w (x, c) => («종합계획» w c)
     --| 행위: 수립 (사건 e 에서 x 가 대상 y 를 수립한다), 주기5년 (e 는 5년마다 반복되는 사건)
-    act := fun w (x, c) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («주기5년» w e))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («주기□» (.period { years := 5 }) w e))) }
 
 --| 성균관ㆍ향교ㆍ서원전통문화의 계승ㆍ발전 및 지원에 관한 법률 · L014479.A5.P1 · 규범 N2 (obligation)
 --| 수립 시 협의

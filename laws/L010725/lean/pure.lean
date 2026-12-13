@@ -30,6 +30,9 @@ opaque Honhapjaesan1 : World → Entity → Prop
 opaque Hwanga4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Hwanbu1 : World → Entity → Prop
 
+opaque QMolsu : Quantity.Value → World → Entity → Entity → Prop
+opaque QHaedang : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeokseoneon : World → Entity → Prop
 
 opaque Bupaebeomjoebangji : World → Entity → Prop
@@ -78,8 +81,6 @@ opaque Molsuganeung : World → Entity → Entity → Prop
 
 opaque Jonsok : World → Entity → Prop
 
-opaque Je3jomolsu : World → Entity → Entity → Prop
-
 opaque Ilbumolsu : World → Entity → Prop
 
 opaque Chujingganeung : World → Entity → Entity → Prop
@@ -115,8 +116,6 @@ opaque Jiphaeng : World → Entity → Prop
 opaque Geomsa : World → Entity → Prop
 
 opaque Molsuchujingganeung : World → Entity → Prop
-
-opaque Je2jo3hogamokhaedang : World → Entity → Prop
 
 opaque Molsuchujingjiphaeng : World → Entity → Prop
 
@@ -378,7 +377,7 @@ def A4.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L010725.A4.P3"
     kind := .declaration
     subject := fun w (r, y, x) => (Gwonrijonjae w r y)
-    cond := fun w (r, y, x) => ((Je3jomolsu w x y) ∧ ((Beomjoejeongwonrichwideuk w x r) ∨ (Jeongmoreugogwonrichwideuk w x r)))
+    cond := fun w (r, y, x) => ((QMolsu (.ref "L010725.A3") w x y) ∧ ((Beomjoejeongwonrichwideuk w x r) ∨ (Jeongmoreugogwonrichwideuk w x r)))
     act := fun w (r, y, x) => (Jonsok w r) }
 
 def A5.N1 : NormB (Entity × Entity × Entity) :=
@@ -399,14 +398,14 @@ def A6.N2 : NormB (Entity × Entity) :=
   { src := "L010725.A6.P2"
     kind := .declaration
     subject := fun w (x, i) => True
-    cond := fun w (x, i) => ((Beomjoepihaejaesan w i) ∧ (Je2jo3hogamokhaedang w i))
+    cond := fun w (x, i) => ((Beomjoepihaejaesan w i) ∧ (QHaedang (.ref "L010725.A2.I3.S1") w i))
     act := fun w (x, i) => True }
 
 def A6.N3 : NormB (Entity × Entity) :=
   { src := "L010725.A6.P2"
     kind := .obligation
     subject := fun w (x, i) => True
-    cond := fun w (x, i) => ((Beomjoepihaejaesan w i) ∧ (Je2jo3hogamokhaedang w i) ∧ (Sym.evaluative2 "피해회복이 심히 곤란하다고 인정되는 경우" "L010725.A6.P1" w x i))
+    cond := fun w (x, i) => ((Beomjoepihaejaesan w i) ∧ (QHaedang (.ref "L010725.A2.I3.S1") w i) ∧ (Sym.evaluative2 "피해회복이 심히 곤란하다고 인정되는 경우" "L010725.A6.P1" w x i))
     act := fun w (x, i) => (Molsuchujingganeung w i) }
 
 def A6.N5 : NormB (Entity × Entity × Entity) :=

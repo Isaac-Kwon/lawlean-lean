@@ -16,6 +16,10 @@ opaque Eopmugeomsa1 : World → Entity → Prop
 opaque Jakseong3 : World → Entity → Entity → Entity → Prop
 opaque Jechul3 : World → Entity → Entity → Entity → Prop
 
+opaque QWiban : Quantity.Value → World → Entity → Prop
+opaque BeolgeumQ : Quantity.Value → World → Entity → Prop
+opaque JingyeokQ : Quantity.Value → World → Entity → Prop
+
 opaque Jaedanbeopinhangukjibanghaengjeongyeonguwon : World → Entity → Prop
 
 opaque Yeongujosasilsi : World → Entity → Entity → Prop
@@ -136,12 +140,6 @@ opaque Jingyeok : World → Entity → Prop
 
 opaque Beolgeum : World → Entity → Prop
 
-opaque Je9jowiban : World → Entity → Prop
-
-opaque Jingyeok2nyeoniha : World → Entity → Prop
-
-opaque Beolgeum200manwoniha : World → Entity → Prop
-
 def Jaejikja : World → Entity → Prop :=
   fun w x => (∃ b : Entity, ((Yeonguwon w b) ∧ (Imjikwon w x b)))
 
@@ -248,9 +246,9 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
 
 def A10 : SanctionB :=
   { src := "L001107", sort := "형벌", imposer := "법원", mandatory := true
-    subject := fun w x => (Je9jowiban w x)
-    trigger := fun w x => (Je9jowiban w x)
-    capOk := fun w x m => ((Jingyeok2nyeoniha w x) → m ≤ 0) ∧ ((Beolgeum200manwoniha w x) → m ≤ 2000000)
+    subject := fun w x => (QWiban (.ref "L001107.A9") w x)
+    trigger := fun w x => (QWiban (.ref "L001107.A9") w x)
+    capOk := fun w x m => ((JingyeokQ (.bound .le (.period { years := 2 })) w x) → m ≤ 0) ∧ ((BeolgeumQ (.bound .le (.money 2000000)) w x) → m ≤ 2000000)
     violates := [] }
 
 end Lawlean.Sym.L001107

@@ -1,44 +1,36 @@
 {
  "entries": [
   {
-   "ident": "T100bunui10",
-   "term": "<<100분의10>>"
-  },
-  {
-   "ident": "T100bunui40",
-   "term": "<<100분의40>>"
-  },
-  {
-   "ident": "T100bunui50isang",
-   "term": "<<100분의50이상>>"
-  },
-  {
-   "ident": "T14ilinae",
-   "term": "<<14일이내>>"
-  },
-  {
-   "ident": "T1jwaisang",
-   "term": "<<1좌이상>>"
-  },
-  {
-   "ident": "T20il",
-   "term": "<<20일>>"
-  },
-  {
-   "ident": "T20ilinae",
-   "term": "<<20일이내>>"
-  },
-  {
-   "ident": "T60il",
-   "term": "<<60일>>"
-  },
-  {
-   "ident": "T60ilinae",
-   "term": "<<60일이내>>"
-  },
-  {
    "ident": "N2haesandeunggisincheong",
    "term": "<<N2해산등기신청>>"
+  },
+  {
+   "ident": "QGakhosahangpohamseoryu",
+   "term": "<<□각호사항포함서류>>"
+  },
+  {
+   "ident": "QDeunggi",
+   "term": "<<□등기>>"
+  },
+  {
+   "ident": "QBaedanggyeongu",
+   "term": "<<□배당경우>>"
+  },
+  {
+   "ident": "QSeoryu",
+   "term": "<<□서류>>"
+  },
+  {
+   "ident": "QSeolrip",
+   "term": "<<□설립>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QHaengwi",
+   "term": "<<□행위>>"
   },
   {
    "ident": "Gaip",
@@ -115,6 +107,10 @@
   {
    "ident": "Gaejeong",
    "term": "<<개정>>"
+  },
+  {
+   "ident": "GaechoejeonQ",
+   "term": "<<개최전□>>"
   },
   {
    "ident": "Geeulriham",
@@ -361,16 +357,12 @@
    "term": "<<구성원>>"
   },
   {
-   "ident": "Guseongwon200myeongchogwa",
-   "term": "<<구성원200명초과>>"
+   "ident": "GuseongwonQ",
+   "term": "<<구성원□>>"
   },
   {
-   "ident": "Guseongwon3bunui2dongui",
-   "term": "<<구성원3분의2동의>>"
-  },
-  {
-   "ident": "Guseongwon3bunui2dongui1",
-   "term": "<<구성원3분의2동의/1>>"
+   "ident": "GuseongwonQDongui",
+   "term": "<<구성원□동의>>"
   },
   {
    "ident": "Guseongwongwabansuchulseok",
@@ -517,12 +509,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan14il",
-   "term": "<<기한14일>>"
-  },
-  {
-   "ident": "Gihan14ilinae",
-   "term": "<<기한14일이내>>"
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
   },
   {
    "ident": "Gihoekyesancheojanggwan",
@@ -741,8 +729,8 @@
    "term": "<<따름>>"
   },
   {
-   "ident": "Majimakdeunggihu5nyeongyeonggwa",
-   "term": "<<마지막등기후5년경과>>"
+   "ident": "MajimakdeunggihuQGyeonggwa",
+   "term": "<<마지막등기후□경과>>"
   },
   {
    "ident": "Maehoegyegyeolsan",
@@ -877,8 +865,8 @@
    "term": "<<벌금형선고>>"
   },
   {
-   "ident": "Beolgeumhwakjeonghu2nyeonmigyeonggwa",
-   "term": "<<벌금확정후2년미경과>>"
+   "ident": "BeolgeumhwakjeonghuQMigyeonggwa",
+   "term": "<<벌금확정후□미경과>>"
   },
   {
    "ident": "Beopryeong",
@@ -1125,8 +1113,8 @@
    "term": "<<사업/2>>"
   },
   {
-   "ident": "Saeop2nyeonmisuhaeng",
-   "term": "<<사업2년미수행>>"
+   "ident": "SaeopQMisuhaeng",
+   "term": "<<사업□미수행>>"
   },
   {
    "ident": "Saeopgyeolgwabogoseo",
@@ -1805,8 +1793,8 @@
    "term": "<<실제활동안함>>"
   },
   {
-   "ident": "Silhyeongjiphaengjongryohu3nyeonmigyeonggwa",
-   "term": "<<실형집행종료후3년미경과>>"
+   "ident": "SilhyeongjiphaengjongryohuQMigyeonggwa",
+   "term": "<<실형집행종료후□미경과>>"
   },
   {
    "ident": "Simui",
@@ -2645,92 +2633,16 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je115joui8je2hangjeokyong",
-   "term": "<<제115조의8제2항적용>>"
-  },
-  {
-   "ident": "Je1hanggakhosahangpohamseoryu",
-   "term": "<<제1항각호사항포함서류>>"
-  },
-  {
-   "ident": "Je1hanghaengwi",
-   "term": "<<제1항행위>>"
-  },
-  {
    "ident": "Je1honaejije3hohaesan",
    "term": "<<제1호내지제3호해산>>"
-  },
-  {
-   "ident": "Je1hoseolrip",
-   "term": "<<제1호설립>>"
-  },
-  {
-   "ident": "Je21jo",
-   "term": "<<제21조>>"
-  },
-  {
-   "ident": "Je22jo",
-   "term": "<<제22조>>"
-  },
-  {
-   "ident": "Je25jo",
-   "term": "<<제25조>>"
-  },
-  {
-   "ident": "Je26jo",
-   "term": "<<제26조>>"
-  },
-  {
-   "ident": "Je27jo",
-   "term": "<<제27조>>"
-  },
-  {
-   "ident": "Je2hangbaedanggyeongu",
-   "term": "<<제2항배당경우>>"
   },
   {
    "ident": "Je3ja",
    "term": "<<제3자>>"
   },
   {
-   "ident": "Je3hoseolrip",
-   "term": "<<제3호설립>>"
-  },
-  {
-   "ident": "Je4hangseoryu",
-   "term": "<<제4항서류>>"
-  },
-  {
    "ident": "Je6houi2joe",
    "term": "<<제6호의2죄>>"
-  },
-  {
-   "ident": "Je74jo",
-   "term": "<<제74조>>"
-  },
-  {
-   "ident": "Je75jo",
-   "term": "<<제75조>>"
-  },
-  {
-   "ident": "Je80jo",
-   "term": "<<제80조>>"
-  },
-  {
-   "ident": "Je80joui2",
-   "term": "<<제80조의2>>"
-  },
-  {
-   "ident": "Je81jo",
-   "term": "<<제81조>>"
-  },
-  {
-   "ident": "Je89jo",
-   "term": "<<제89조>>"
-  },
-  {
-   "ident": "Je90jo",
-   "term": "<<제90조>>"
   },
   {
    "ident": "Jemyeong",
@@ -2833,8 +2745,8 @@
    "term": "<<조합원/1>>"
   },
   {
-   "ident": "Johapwon10inmiman",
-   "term": "<<조합원10인미만>>"
+   "ident": "JohapwonQ",
+   "term": "<<조합원□>>"
   },
   {
    "ident": "Johapwongwonriuimu",
@@ -2989,16 +2901,16 @@
    "term": "<<준용/1>>"
   },
   {
-   "ident": "JunyongJe19jo1hangdeunggichihwan",
-   "term": "<<준용_제19조1항등기치환>>"
+   "ident": "JunyongQDeunggichihwan",
+   "term": "<<준용_□등기치환>>"
+  },
+  {
+   "ident": "JunyongQChihwan",
+   "term": "<<준용_□치환>>"
   },
   {
    "ident": "JunyongJe85jo3hangbuteo5hang",
    "term": "<<준용_제85조3항부터5항>>"
-  },
-  {
-   "ident": "JunyongJe86jo1hang3hochihwan",
-   "term": "<<준용_제86조1항3호치환>>"
   },
   {
    "ident": "JunyongJohapwonhoewonchihwan",
@@ -3253,8 +3165,8 @@
    "term": "<<찬성>>"
   },
   {
-   "ident": "Chanseong3bunui2",
-   "term": "<<찬성3분의2>>"
+   "ident": "ChanseongQ",
+   "term": "<<찬성□>>"
   },
   {
    "ident": "Chanseonggwabansu",
@@ -3401,6 +3313,10 @@
    "term": "<<청산인취임>>"
   },
   {
+   "ident": "CheongsaninchwiimhuQ",
+   "term": "<<청산인취임후□>>"
+  },
+  {
    "ident": "Cheongsanjonggyeol",
    "term": "<<청산종결>>"
   },
@@ -3437,8 +3353,8 @@
    "term": "<<총회>>"
   },
   {
-   "ident": "Chonghoe2nyeonyeonsokmigaechoe",
-   "term": "<<총회2년연속미개최>>"
+   "ident": "ChonghoeQYeonsokmigaechoe",
+   "term": "<<총회□연속미개최>>"
   },
   {
    "ident": "Chonghoegyeolui",
@@ -3493,8 +3409,8 @@
    "term": "<<최대한>>"
   },
   {
-   "ident": "Choejeobalgiinmiman2nyeon",
-   "term": "<<최저발기인미만2년>>"
+   "ident": "ChoejeobalgiinmimanQ",
+   "term": "<<최저발기인미만□>>"
   },
   {
    "ident": "Chulseok",
@@ -4109,8 +4025,8 @@
    "term": "<<회계연도>>"
   },
   {
-   "ident": "Hoegyeyeondomal3gaewolnaedeunggi",
-   "term": "<<회계연도말3개월내등기>>"
+   "ident": "HoegyeyeondomalQDeunggi",
+   "term": "<<회계연도말□등기>>"
   },
   {
    "ident": "Hoegyeyeondomalgijun",

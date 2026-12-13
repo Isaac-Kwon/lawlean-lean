@@ -7,11 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001195
 open Lawlean Lawlean.Sym
 
-opaque «1만원» : World → Entity → Prop
-opaque «1천원» : World → Entity → Prop
-opaque «2천원» : World → Entity → Prop
-opaque «50만원» : World → Entity → Prop
-opaque «5천원» : World → Entity → Prop
 opaque «가압류가처분신청» : World → Entity → Prop
 opaque «다른법률특별규정» : World → Entity → Entity → Prop
 opaque «당사자/1» : World → Entity → Prop
@@ -39,6 +34,16 @@ opaque «지급명령신청인» : World → Entity → Prop
 opaque «청구변경신청인» : World → Entity → Prop
 opaque «화해신청인» : World → Entity → Prop
 opaque «환급청구/1» : World → Entity → Prop
+
+opaque «□금액» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□절사» : Quantity.Value → World → Entity → Prop
+opaque «□항고장외» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «제9□신청재판» : Quantity.Value → World → Entity → Prop
+
+opaque «민소402조의3각하» : World → Entity → Prop
+
+opaque «민소429조기각» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
 
@@ -100,10 +105,6 @@ opaque «원인사실발생재산권» : World → Entity → Entity → Prop
 
 opaque «계산금액» : World → Entity → Prop
 
-opaque «1천원미만» : World → Entity → Prop
-
-opaque «100원미만절사» : World → Entity → Prop
-
 opaque «대법원규칙산정기준» : World → Entity → Prop
 def «대법원규칙산정기준».delegated : Delegated Unit :=
   { src := "L001195.A2.P3", instrument := "대법원규칙", what := "소송목적의 값 산정 기준" }
@@ -115,8 +116,6 @@ def «대법원규칙값정함».delegated : Delegated Unit :=
 opaque «항소장제출» : World → Entity → Prop
 
 opaque «상고장제출» : World → Entity → Prop
-
-opaque «제2조금액» : World → Entity → Entity → Prop
 
 opaque «인지첨부예정» : World → Entity → Entity → Prop
 
@@ -139,8 +138,6 @@ opaque «변경전인지액» : World → Entity → Entity → Prop
 opaque «변경후청구» : World → Entity → Entity → Prop
 
 opaque «인지차감액» : World → Entity → Entity → Entity → Prop
-
-opaque «인지1.5배» : World → Entity → Entity → Prop
 
 opaque «화해» : World → Entity → Prop
 
@@ -200,8 +197,6 @@ opaque «직권» : World → Entity → Prop
 
 opaque «증거» : World → Entity → Prop
 
-opaque «제2조해당» : World → Entity → Prop
-
 opaque «답변서» : World → Entity → Prop
 
 opaque «증거신청서» : World → Entity → Prop
@@ -222,11 +217,7 @@ opaque «항고장» : World → Entity → Prop
 
 opaque «상소장» : World → Entity → Prop
 
-opaque «제9제10조신청재판» : World → Entity → Prop
-
 opaque «천원인지» : World → Entity → Prop
-
-opaque «제1항항고장외» : World → Entity → Prop
 
 opaque «재판서» : World → Entity → Prop
 
@@ -285,10 +276,6 @@ opaque «청구포기인낙» : World → Entity → Prop
 opaque «재판상화해조정성립» : World → Entity → Prop
 
 opaque «상고심특례기각» : World → Entity → Prop
-
-opaque «민소402조의3각하» : World → Entity → Prop
-
-opaque «민소429조기각» : World → Entity → Prop
 
 opaque «청구사유발생» : World → Entity → Entity → Prop
 
@@ -360,7 +347,7 @@ def A2.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 계산금액 (x 는 제1항에 따라 계산한 인지액), 1천원미만 (x 는 1천원 미만)
-    cond := fun w x => ((«계산금액» w x) ∧ («1천원미만» w x))
+    cond := fun w x => ((«계산금액» w x) ∧ (Quantity.denotes w x (.bound .lt (.money 1000))))
     --| 행위: 인지액 (y 는 소 x 에 붙여야 할 인지액)
     act := fun w x => (∃ auto1 : Entity, ((«수1000» w auto1) ∧ («인지액» w x auto1))) }
 
@@ -372,9 +359,9 @@ def A2.N3 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 계산금액 (x 는 제1항에 따라 계산한 인지액), 1천원미만 (x 는 1천원 미만)
-    cond := fun w x => ((«계산금액» w x) ∧ ¬ («1천원미만» w x))
+    cond := fun w x => ((«계산금액» w x) ∧ ¬ (Quantity.denotes w x (.bound .lt (.money 1000))))
     --| 행위: 100원미만절사 (x 의 100원 미만 부분을 계산하지 않음), 인지액 (y 는 소 x 에 붙여야 할 인지액)
-    act := fun w x => (∃ z : Entity, ((«100원미만절사» w z) ∧ («인지액» w x z))) }
+    act := fun w x => (∃ z : Entity, ((«□절사» (.bound .lt (.money 100)) w z) ∧ («인지액» w x z))) }
 
 --| 민사소송 등 인지법 · L001195.A2.P3 · 규범 N4 (power)
 --| 권한 규범: 산정 기준을 대법원규칙으로 정할 수 있음
@@ -408,7 +395,7 @@ def A3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 항소장제출 (x 는 항소장을 법원에 제출함)
     subject := fun w (x, k, c) => («항소장제출» w x)
     --| 조건: 제2조금액 (c 는 제2조에 따라 계산된 금액 (소송목적 값 기준 인지액))
-    cond := fun w (x, k, c) => («제2조금액» w c k)
+    cond := fun w (x, k, c) => («□금액» (.ref "L001195.A2") w c k)
     --| 행위: 인지첨부 (사건 e 로 개체 c 에 인지를 붙인다)
     act := fun w (x, k, c) => (∃ e : Entity, ((«인지첨부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c)) }
 
@@ -507,7 +494,7 @@ def A9.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => («가압류가처분신청» w x)
     --| 행위: 인지첩부 (c 의 신청서에 x 가 인지를 붙임)
-    act := fun w (x, c) => (∃ auto3 : Entity, ((«1만원» w auto3) ∧ («인지첩부» w x auto3)))
+    act := fun w (x, c) => (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.money 10000)) ∧ («인지첩부» w x auto3)))
     --| 면제: -
     exempt := fun w (x, c) => («임시지위가처분» w x) }
 
@@ -520,7 +507,7 @@ def A9.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => («이경우» w x)
     --| 행위: -
-    act := fun w x => (∃ auto4 : Entity, ((«50만원» w auto4) ∧ («인지상한» w x auto4))) }
+    act := fun w x => (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.money 500000)) ∧ («인지상한» w x auto4))) }
 
 --| 민사소송 등 인지법 · L001195.A9.P3 · 규범 N4 (obligation)
 def A9.N4 : NormB (Entity × Entity) :=
@@ -531,7 +518,7 @@ def A9.N4 : NormB (Entity × Entity) :=
     --| 조건: 신청유형 (신청 x 는 유형 y 에 속함)
     cond := fun w (x, c) => ((«신청유형» w x c) ∧ («유형» w c))
     --| 행위: 인지첩부 (c 의 신청서에 x 가 인지를 붙임)
-    act := fun w (x, c) => (∃ auto5 : Entity, ((«5천원» w auto5) ∧ («인지첩부» w x auto5))) }
+    act := fun w (x, c) => (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.money 5000)) ∧ («인지첩부» w x auto5))) }
 
 --| 민사소송 등 인지법 · L001195.A9.P4 · 규범 N5 (obligation)
 def A9.N5 : NormB (Entity × Entity) :=
@@ -542,7 +529,7 @@ def A9.N5 : NormB (Entity × Entity) :=
     --| 조건: 신청유형 (신청 x 는 유형 y 에 속함)
     cond := fun w (x, c) => ((«신청유형» w x c) ∧ («유형» w c))
     --| 행위: 인지첩부 (c 의 신청서에 x 가 인지를 붙임)
-    act := fun w (x, c) => (∃ auto6 : Entity, ((«2천원» w auto6) ∧ («인지첩부» w x auto6))) }
+    act := fun w (x, c) => (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.money 2000)) ∧ («인지첩부» w x auto6))) }
 
 --| 민사소송 등 인지법 · L001195.A9.P5 · 규범 N6 (obligation)
 def A9.N6 : NormB (Entity × Entity) :=
@@ -553,7 +540,7 @@ def A9.N6 : NormB (Entity × Entity) :=
     --| 조건: 사건부등재신청 (x 는 각종 사건부에 등재할 신청)
     cond := fun w (x, c) => («사건부등재신청» w x)
     --| 행위: 인지첩부 (c 의 신청서에 x 가 인지를 붙임)
-    act := fun w (x, c) => (∃ auto7 : Entity, ((«1천원» w auto7) ∧ («인지첩부» w x auto7))) }
+    act := fun w (x, c) => (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.money 1000)) ∧ («인지첩부» w x auto7))) }
 
 --| 민사소송 등 인지법 · L001195.A10 · 규범 N1 (obligation)
 --| 제2조부터 제9조까지에 규정되지 아니한 신청서 전제; 신청인 관계는 암묵적 결속. 500원 금액은 술어가 아닌 measure 로 sanctions/act 밖에서 처리
@@ -561,7 +548,7 @@ def A10.N1 : NormB (Entity × Entity) :=
   { src := "L001195.A10"
     kind := .obligation
     --| 주체: 신청서 (x 는 법원에 제출되는 신청서), 제2조해당 (x 는 제2조부터 제9조까지에 규정되지 아니한 신청서가 아닌 것 (제2조부터 제9조까지 규정에 해당하지 않는 신청서)), 신청인 (x 가 신청 y 의 신청인)
-    subject := fun w (x, i) => ((«신청서» w i) ∧ («제2조해당» w i) ∧ («신청인» w x i))
+    subject := fun w (x, i) => ((«신청서» w i) ∧ («□해당» (.ref "L001195.A2") w i) ∧ («신청인» w x i))
     --| 조건: 답변서 (x 는 답변서), 증거신청서 (x 는 증거신청서), 직권발동촉구신청서 (x 는 법원의 직권 발동을 촉구하는 의미의 신청서), 대법원규칙신청서
     cond := fun w (x, i) => (¬ («답변서» w i) ∧ ¬ («증거신청서» w i) ∧ ¬ («직권발동촉구신청서» w i) ∧ ¬ («대법원규칙신청서» w i))
     --| 행위: 인지첨부 (사건 e 로 개체 c 에 인지를 붙인다)
@@ -577,7 +564,7 @@ def A11.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, d, r, p, q) => («당사자/1» w x)
     --| 조건: 항고장 (x 는 항고장 (항고를 제기하는 서면)), 상소장 (x 는 상소장 (상소를 제기하는 서면)), 제9제10조신청재판 (x 는 제9조 또는 제10조의 신청에 관한 재판 (항고법원의 재판 포함)), 신청서 (x 는 법원에 제출되는 신청서), 인지액 (y 는 소 x 에 붙여야 할 인지액)
-    cond := fun w (x, d, r, p, q) => ((«항고장» w d) ∨ ((«상소장» w d) ∧ («제9제10조신청재판» w r) ∧ («신청서» w p) ∧ («인지액» w q p)))
+    cond := fun w (x, d, r, p, q) => ((«항고장» w d) ∨ ((«상소장» w d) ∧ («제9□신청재판» (.ref "L001195.A10") w r) ∧ («신청서» w p) ∧ («인지액» w q p)))
     --| 행위: 인지첨부 (사건 e 로 개체 c 에 인지를 붙인다)
     act := fun w (x, d, r, p, q) => (∃ e : Entity, ((«인지첨부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ Sym.«내용» w e q)) }
 
@@ -589,7 +576,7 @@ def A11.N2 : NormB (Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, d) => («당사자/1» w x)
     --| 조건: 항고장 (x 는 항고장 (항고를 제기하는 서면)), 제1항항고장외 (x 는 제11조 제1항의 항고장 외의 항고장)
-    cond := fun w (x, d) => ((«항고장» w d) ∧ («제1항항고장외» w d))
+    cond := fun w (x, d) => ((«항고장» w d) ∧ («□항고장외» (.ref "L001195.A11.P1") w d))
     --| 행위: 인지첨부 (사건 e 로 개체 c 에 인지를 붙인다), 천원인지 (x 는 2천원의 인지)
     act := fun w (x, d) => (∃ e : Entity, ((«인지첨부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ auto8 : Entity, ((«천원인지» w auto8) ∧ Sym.«내용» w e auto8)))) }
 

@@ -1,0 +1,467 @@
+{
+ "counts": {
+  "index": 2,
+  "ordinal": 5,
+  "typed": 21,
+  "typed_denotes": 4,
+  "typed_generic": 17,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자손해배상청구사항",
+   "owner": "A6.N4",
+   "src": "L013099.A6.P1.I4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "위원100명이내",
+   "owner": "A7.N1",
+   "src": "L013099.A7.P1",
+   "status": "typed",
+   "stem": "위원□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 100,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A7.N5",
+   "src": "L013099.A7.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3항제1호위원",
+   "owner": "A7.N6",
+   "src": "L013099.A7.P4",
+   "status": "typed",
+   "stem": "□위원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013099.A7.P3.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "위원11명이상15명이하",
+   "owner": "A7.N7",
+   "src": "L013099.A7.P5",
+   "status": "typed",
+   "stem": "위원□□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 11,
+      "t": "count",
+      "unit": "명"
+     }
+    },
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 15,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조급여",
+   "owner": "A9.N1",
+   "src": "L013099.A9.P1",
+   "status": "typed",
+   "stem": "□급여",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013099.A8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항각호급여",
+   "owner": "A9.N4",
+   "src": "L013099.A9.P3",
+   "status": "typed",
+   "stem": "□각호급여",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013099.A9.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조2항해당",
+   "owner": "A9.N4",
+   "src": "L013099.A9.P3",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013099.A6.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "4년분연금상당",
+   "owner": "A15.N2",
+   "reason": "digits not understood: '4'",
+   "src": "L013099.A15.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "4년분연금상당",
+   "owner": "A15.N4",
+   "reason": "digits not understood: '4'",
+   "src": "L013099.A15.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자행위사유",
+   "owner": "A21.N1",
+   "src": "L013099.A21.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A21.N1",
+   "src": "L013099.A21.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "예외제3자",
+   "owner": "A21.N1",
+   "src": "L013099.A21.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자행위사유",
+   "owner": "A21.N2",
+   "src": "L013099.A21.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "3년초과",
+   "owner": "A22.N2",
+   "src": "L013099.A22.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "요양종료후3개월이내",
+   "owner": "A26.N1",
+   "src": "L013099.A26.P1",
+   "status": "typed",
+   "stem": "요양종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "장해연금상당5년",
+   "owner": "A29.N2",
+   "src": "L013099.A29.P2",
+   "status": "typed",
+   "stem": "장해연금상당□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "38퍼센트금액",
+   "owner": "A36.N2",
+   "src": "L013099.A36.P2",
+   "status": "typed",
+   "stem": "□금액",
+   "values": [
+    {
+     "den": 100,
+     "num": 38,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5퍼센트금액",
+   "owner": "A36.N2",
+   "src": "L013099.A36.P2",
+   "status": "typed",
+   "stem": "□금액",
+   "values": [
+    {
+     "den": 100,
+     "num": 5,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "평균액24배",
+   "owner": "A37.N2",
+   "src": "L013099.A37.P2",
+   "status": "typed",
+   "stem": "평균액□",
+   "values": [
+    {
+     "den": 1,
+     "num": 24,
+     "t": "times"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수45",
+   "owner": "A39.N2",
+   "src": "L013099.A39.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수60",
+   "owner": "A39.N3",
+   "src": "L013099.A39.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "65퍼센트",
+   "owner": "A43.N4",
+   "src": "L013099.A43.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "den": 100,
+     "num": 65,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2배",
+   "owner": "A43.N5",
+   "src": "L013099.A43.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "den": 1,
+     "num": 2,
+     "t": "times"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "18세이후",
+   "owner": "A43_3.N1",
+   "src": "L013099.A43_3",
+   "status": "typed",
+   "stem": "□이후",
+   "values": [
+    {
+     "t": "age",
+     "years": 18
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사망조위금2배",
+   "owner": "A43_4.N2",
+   "src": "L013099.A43_4.P2",
+   "status": "typed",
+   "stem": "사망조위금□",
+   "values": [
+    {
+     "den": 1,
+     "num": 2,
+     "t": "times"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4조2항단서",
+   "owner": "A44.N1",
+   "src": "L013099.A44.P1",
+   "status": "typed",
+   "stem": "□단서",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013099.A4.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4조2항단서",
+   "owner": "A44.N1",
+   "src": "L013099.A44.P1",
+   "status": "typed",
+   "stem": "□단서",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013099.A4.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2호해당",
+   "owner": "A44.N4",
+   "src": "L013099.A44.P3",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013099.A44.P3.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "위원장1명포함50명이내위원",
+   "owner": "A53.N1",
+   "src": "L013099.A53.P1",
+   "status": "typed",
+   "stem": "위원장□포함□위원",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "명"
+    },
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 50,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  }
+ ]
+}

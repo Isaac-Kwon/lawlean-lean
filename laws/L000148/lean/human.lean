@@ -36,6 +36,9 @@ opaque «포함» : World → Entity → Entity → Prop
 opaque «한국산업인력공단» : World → Entity → Prop
 opaque «회계관리» : World → Entity → Prop
 
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «재적이사□요구» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «설립» : World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
@@ -75,8 +78,6 @@ opaque «승인» : World → Entity → Entity → Prop
 opaque «장관» : World → Entity → Prop
 
 opaque «위탁사업» : World → Entity → Entity → Prop
-
-opaque «제6조6호사업» : World → Entity → Prop
 
 opaque «사업수행» : World → Entity → Entity → Prop
 
@@ -159,8 +160,6 @@ opaque «이사회구성» : World → Entity → Entity → Prop
 opaque «이사회의장» : World → Entity → Entity → Prop
 
 opaque «이사회소집» : World → Entity → Entity → Prop
-
-opaque «재적이사3분의1요구» : World → Entity → Entity → Prop
 
 opaque «이사회의결» : World → Entity → Entity → Prop
 
@@ -408,7 +407,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 분사무소설치 (c 는 사건 k 로 설치되는 분사무소)
     act := fun w (x, k, c) => (∃ e c : Entity, ((«분사무소설치» w c k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 면제: 국외 (x 는 국외 장소), 제6조6호사업 (c 는 제6조제6호의 사업), 위탁사업 (c 는 공단에 위탁된 사업 (외국인근로자 고용법 제28조))
-    exempt := fun w (x, k, c) => ¬ ((«국외» w c) ∧ ¬ ((«제6조6호사업» w c) ∨ («위탁사업» w c x))) }
+    exempt := fun w (x, k, c) => ¬ ((«국외» w c) ∧ ¬ ((«□사업» (.ref "L000148.A6.I6") w c) ∨ («위탁사업» w c x))) }
 
 --| 한국산업인력공단법 · L000148.A5.P1 · 규범 N1 (obligation)
 --| 각 호(목적, 명칭, 사무소·산하기관, 사업, 재산·회계, 임직원, 이사회, 사업본부, 정관 변경, 공고 방법, 내부규정)의 열거 항목 c 마다 포함 의무가 적용됨; 열거 자체는 vocab 에서 항목별 원시 술어로 표현 가능
@@ -616,7 +615,7 @@ def A12.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공단 (x 는 한국산업인력공단)
     subject := fun w (x, y, e) => («공단» w x)
     --| 조건: 재적이사3분의1요구 (사건 e 의 소집 요구: 이사회 의장 또는 재적이사 3분의 1 이상)
-    cond := fun w (x, y, e) => («재적이사3분의1요구» w e y)
+    cond := fun w (x, y, e) => («재적이사□요구» (.ratio (mkRat 1 3)) w e y)
     --| 행위: 이사회소집 (사건 e 로 이사회 y 를 소집한다)
     act := fun w (x, y, e) => («이사회소집» w e y) }
 
@@ -628,7 +627,7 @@ def A12.N5 : NormB (Entity × Entity) :=
     --| 주체: 공단 (x 는 한국산업인력공단)
     subject := fun w (x, e) => («공단» w x)
     --| 조건: 재적이사3분의1요구 (사건 e 의 소집 요구: 이사회 의장 또는 재적이사 3분의 1 이상)
-    cond := fun w (x, e) => («재적이사3분의1요구» w e x)
+    cond := fun w (x, e) => («재적이사□요구» (.ratio (mkRat 1 3)) w e x)
     --| 행위: 이사회의결 (사건 e 로 이사회 y 가 재적이사 과반수 찬성으로 의결한다)
     act := fun w (x, e) => («이사회의결» w e x) }
 
@@ -950,6 +949,7 @@ def A27 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A23.N1 w (x, i, i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 end Lawlean.Sym.L000148

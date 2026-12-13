@@ -29,6 +29,8 @@ opaque «지방공사» : World → Entity → Prop
 opaque «지원» : World → Entity → Prop
 opaque «한국토지주택공사» : World → Entity → Prop
 
+opaque «□_다목주택» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
@@ -38,8 +40,6 @@ opaque «대통령» : World → Entity → Prop
 opaque «대통령령» : World → Entity → Prop
 
 opaque «상인» : World → Entity → Prop
-
-opaque «65세이상» : World → Entity → Prop
 
 opaque «장애인» : World → Entity → Prop
 
@@ -144,8 +144,6 @@ opaque «충족» : World → Entity → Entity → Prop
 opaque «대통령령사항» : World → Entity → Prop
 def «대통령령사항».delegated : Delegated Unit :=
   { src := "L011556.A9.P2", instrument := "대통령령", what := "제1항에 따라 설정·공고된 기준 중 대통령령으로 정하는 사항" }
-
-opaque «제2조제2호가목_다목주택» : World → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
 
@@ -335,7 +333,7 @@ opaque «과태료» : World → Entity → Prop
 
 --| 장애인ㆍ고령자 등 주거약자 지원에 관한 법률 · L011556.A2.I1 · 정의 «주거약자»
 def «주거약자» : World → Entity → Prop :=
-  fun w x => ((«65세이상» w x) ∨ («장애인» w x) ∨ («대통령령약자» w x))
+  fun w x => ((Quantity.ageIs .ge 65 w x) ∨ («장애인» w x) ∨ («대통령령약자» w x))
 
 --| 장애인ㆍ고령자 등 주거약자 지원에 관한 법률 · L011556.A2.I2 · 정의 «주거약자용주택»
 def «주거약자용주택» : World → Entity → Prop :=
@@ -539,7 +537,7 @@ def A9.N2 : NormB (Entity × Entity) :=
   { src := "L011556.A9.P2"
     kind := .obligation
     --| 주체: 제2조제2호가목_다목주택 (x는 제2조제2호가목부터 다목까지에 해당하는 주택이다)
-    subject := fun w (h, s) => («제2조제2호가목_다목주택» w h)
+    subject := fun w (h, s) => («□_다목주택» (.ref "L011556.A2.I2.S1") w h)
     --| 조건: 대통령령사항
     cond := fun w (h, s) => («대통령령사항» w s)
     --| 행위: 충족 (주택 h 이 기준 s 를 충족함)
@@ -785,7 +783,8 @@ def A19.P1 : SanctionB :=
     --| 부과 요건: 부정공급 (사건 k: 행위자 x 가 거짓이나 그 밖의 부정한 방법으로 주택 y 를 공급받음)
     trigger := fun w x => (∃ y : Entity, (∃ k : Entity, («부정공급/3» w x y k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 장애인ㆍ고령자 등 주거약자 지원에 관한 법률 · L011556.A19.P1 · 형벌 (필수, 법원)
 def A19.P1.«공급받게» : SanctionB :=
@@ -795,7 +794,8 @@ def A19.P1.«공급받게» : SanctionB :=
     --| 부과 요건: 공급받게함 (사건 k: 행위자 x 가 다른 사람으로 하여금 주거약자용 주택을 공급받게 함)
     trigger := fun w x => (∃ k : Entity, («공급받게함» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 장애인ㆍ고령자 등 주거약자 지원에 관한 법률 · L011556.A19.P2.I1 · 형벌 (필수, 법원)
 def A19.P2.I1 : SanctionB :=
@@ -805,7 +805,8 @@ def A19.P2.I1 : SanctionB :=
     --| 부과 요건: 임대위반 (사건 k: 행위자 x 가 제13조제1항에 어긋나게 임대주택 y 를 임대함)
     trigger := fun w x => (∃ y : Entity, (∃ k : Entity, («임대위반/3» w x y k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 장애인ㆍ고령자 등 주거약자 지원에 관한 법률 · L011556.A19.P2.I2 · 형벌 (필수, 법원)
 def A19.P2.I2 : SanctionB :=
@@ -815,7 +816,8 @@ def A19.P2.I2 : SanctionB :=
     --| 부과 요건: 신고위반 (사건 k: 행위자 x 가 제14조에 따른 임대현황 등을 신고하지 않거나 거짓으로 신고함)
     trigger := fun w x => (∃ k : Entity, («신고위반» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 장애인ㆍ고령자 등 주거약자 지원에 관한 법률 · L011556.A19.P2.I3 · 형벌 (필수, 법원)
 def A19.P2.I3 : SanctionB :=
@@ -825,6 +827,7 @@ def A19.P2.I3 : SanctionB :=
     --| 부과 요건: 개조임대위반 (사건 k: 행위자 x 가 제16조에 어긋나게 임대주택 y 를 임대함)
     trigger := fun w x => (∃ y : Entity, (∃ k : Entity, («개조임대위반/3» w x y k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L011556

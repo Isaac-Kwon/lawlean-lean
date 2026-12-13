@@ -68,6 +68,11 @@ opaque «합의권고/3» : World → Entity → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□위원» : Quantity.Value → World → Entity → Prop
+opaque «위원장□포함» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+
 opaque «기본이념제시» : World → Entity → Prop
 
 opaque «필요사항규정» : World → Entity → Prop
@@ -318,8 +323,6 @@ def «명칭위치관할».delegated : Delegated Unit :=
 
 opaque «국무총리» : World → Entity → Prop
 
-opaque «위원장2명포함» : World → Entity → Prop
-
 opaque «공무원아닌위원» : World → Entity → Prop
 
 opaque «전체위원과반수» : World → Entity → Entity → Prop
@@ -408,13 +411,7 @@ opaque «위원장회부사항» : World → Entity → Prop
 
 opaque «법률위임심의의결» : World → Entity → Prop
 
-opaque «임기3년» : World → Entity → Prop
-
 opaque «연임가능» : World → Entity → Prop
-
-opaque «제21조3항3호위원» : World → Entity → Prop
-
-opaque «제23조3항3호위원» : World → Entity → Prop
 
 opaque «물관리위원» : World → Entity → Prop
 
@@ -613,10 +610,6 @@ opaque «합의권고» : World → Entity → Entity → Prop
 opaque «조정내용» : World → Entity → Prop
 
 opaque «조정내용제시» : World → Entity → Entity → Prop
-
-opaque «제22조6호사항» : World → Entity → Prop
-
-opaque «제24조4호사항» : World → Entity → Prop
 
 opaque «조정신청» : World → Entity → Entity → Prop
 
@@ -1260,7 +1253,7 @@ def A21.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 구성인원 (위원회 x 의 위원 수가 y 이상 z 이내이다), 위원장2명포함 (x 는 위원장 2명을 포함한 위원 구성)
-    act := fun w x => ((∃ auto4 : Entity, ((«수30» w auto4) ∧ (∃ auto5 : Entity, ((«수50» w auto5) ∧ («구성인원» w x auto4 auto5))))) ∧ («위원장2명포함» w x)) }
+    act := fun w x => ((∃ auto4 : Entity, ((«수30» w auto4) ∧ (∃ auto5 : Entity, ((«수50» w auto5) ∧ («구성인원» w x auto4 auto5))))) ∧ («위원장□포함» (.count 2 "명") w x)) }
 
 --| 물관리기본법 · L013136.A21.P2 · 규범 N2 (constitutive)
 --| 국무총리 및 제3항제3호가목·나목 해당 위원 중에서 임명
@@ -1523,9 +1516,9 @@ def A25.N1 : NormB (Entity) :=
   { src := "L013136.A25.P1"
     kind := .permission
     --| 주체: 물관리위원 (x 는 물관리위원회의 위원), 제21조3항3호위원 (x 는 제21조제3항제3호에 해당하는 위원), 제23조3항3호위원 (x 는 제23조제3항제3호에 해당하는 위원)
-    subject := fun w x => ((«물관리위원» w x) ∧ ((«제21조3항3호위원» w x) ∨ («제23조3항3호위원» w x)))
+    subject := fun w x => ((«물관리위원» w x) ∧ ((«□위원» (.ref "L013136.A21.P3.I3") w x) ∨ («□위원» (.ref "L013136.A23.P3.I3") w x)))
     --| 조건: 임기3년 (x 의 임기는 3년)
-    cond := fun w x => («임기3년» w x)
+    cond := fun w x => («임기□» (.period { years := 3 }) w x)
     --| 행위: 연임가능 (x 는 한 차례에 한정하여 연임할 수 있는 위원)
     act := fun w x => («연임가능» w x) }
 
@@ -1537,7 +1530,7 @@ def A25.N2 : NormB (Entity × Entity) :=
     --| 주체: 물관리위원회 (x 는 물관리위원회)
     subject := fun w (x, y) => («물관리위원회» w y)
     --| 조건: 물관리위원 (x 는 물관리위원회의 위원), 제21조3항3호위원 (x 는 제21조제3항제3호에 해당하는 위원), 제23조3항3호위원 (x 는 제23조제3항제3호에 해당하는 위원)
-    cond := fun w (x, y) => ((«물관리위원» w x) ∧ ((«제21조3항3호위원» w x) ∨ («제23조3항3호위원» w x)))
+    cond := fun w (x, y) => ((«물관리위원» w x) ∧ ((«□위원» (.ref "L013136.A21.P3.I3") w x) ∨ («□위원» (.ref "L013136.A23.P3.I3") w x)))
     --| 행위: 간사 (x 는 물관리위원회의 간사), 위원장 (x 는 물관리위원회의 위원장), 위원장협의지명 (위원장이 위원 y 중에서 협의하여 x 를 간사로 지명함)
     act := fun w (x, y) => ((«간사» w x) ∧ (∃ z : Entity, ((«위원장» w z) ∧ («위원장협의지명» w z x)))) }
 
@@ -1873,7 +1866,7 @@ def A32.N2 : NormB (Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, i) => («당사자/1» w x)
     --| 조건: 물분쟁 (c 는 물분쟁), 조정신청 (사건 e 는 개체 x 가 물분쟁 y 의 조정을 신청하는 행위), 제22조6호사항 (x 는 제22조제6호에 해당하는 사항)
-    cond := fun w (x, i) => (∃ y : Entity, ((«물분쟁» w y) ∧ («조정신청» w x y) ∧ («제22조6호사항» w i)))
+    cond := fun w (x, i) => (∃ y : Entity, ((«물분쟁» w y) ∧ («조정신청» w x y) ∧ («□사항» (.ref "L013136.A22.I6") w i)))
     --| 행위: 조정신청 (사건 e 는 개체 x 가 물분쟁 y 의 조정을 신청하는 행위), 국가물관리위원회 (x 는 국가물관리위원회)
     act := fun w (x, i) => (∃ e : Entity, ((«조정신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («국가물관리위원회» w i))) }
 

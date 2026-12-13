@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014603
 open Lawlean Lawlean.Sym
 
-opaque T5nyeon : World → Entity → Prop
 opaque Geonui1 : World → Entity → Prop
 opaque Gyehoek : World → Entity → Prop
 opaque Gosi : World → Entity → Prop
@@ -318,7 +317,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, c) => (Haengjeonganjeonbujanggwan w x)
     cond := fun w (x, c) => True
-    act := fun w (x, c) => (∃ e : Entity, ((Surip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (Gibongyehoek w c) ∧ (∃ auto2 : Entity, ((T5nyeon w auto2) ∧ (Gyehoekjugi w c auto2))))) }
+    act := fun w (x, c) => (∃ e : Entity, ((Surip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (Gibongyehoek w c) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 5 })) ∧ (Gyehoekjugi w c auto2))))) }
 
 def A4.N2 : NormB (Entity × Entity) :=
   { src := "L014603.A4.P2.I1"

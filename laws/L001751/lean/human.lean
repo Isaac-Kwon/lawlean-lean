@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001751
 open Lawlean Lawlean.Sym
 
-opaque «5년마다/1» : World → Entity → Prop
 opaque «감독상명령/1» : World → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -61,6 +60,13 @@ opaque «행정처분» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «회수/4» : World → Entity → Entity → Entity → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□본문허가» : Quantity.Value → World → Entity → Entity → Prop
+opaque «법인□» : Quantity.Value → World → Entity → Prop
+opaque «준용□위반» : Quantity.Value → World → Entity → Prop
+
+opaque «제37조제3호취소» : World → Entity → Prop
 
 opaque «도시철도건설촉진» : World → Entity → Prop
 
@@ -450,8 +456,6 @@ opaque «보조» : World → Entity → Prop
 
 opaque «융자» : World → Entity → Prop
 
-opaque «법인3조3호» : World → Entity → Prop
-
 opaque «도시철도기술» : World → Entity → Prop
 def «도시철도기술».delegated : Delegated Unit :=
   { src := "L001751.A22.P3", instrument := "대통령령", what := "도시철도기술의 범위" }
@@ -564,8 +568,6 @@ opaque «면허취소» : World → Entity → Entity → Prop
 
 opaque «면허취소일» : World → Entity → Entity → Prop
 
-opaque «제37조제3호취소» : World → Entity → Prop
-
 opaque «경과기간» : World → Entity → Entity → Prop
 
 opaque «승인받다» : World → Entity → Entity → Prop
@@ -665,8 +667,6 @@ opaque «휴업» : World → Entity → Entity → Prop
 opaque «폐업» : World → Entity → Entity → Prop
 
 opaque «허가» : World → Entity → Entity → Prop
-
-opaque «제1항본문허가» : World → Entity → Entity → Prop
 
 opaque «휴업기간» : World → Entity → Entity → Prop
 
@@ -873,8 +873,6 @@ opaque «벌금형과» : World → Entity → Entity → Prop
 opaque «행위자벌함» : World → Entity → Prop
 
 opaque «회계구분경리» : World → Entity → Prop
-
-opaque «준용철도사업법32조위반» : World → Entity → Prop
 
 opaque «준수사항위반» : World → Entity → Prop
 
@@ -1108,7 +1106,7 @@ def A5.N12 : NormB (Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, p) => («시도지사» w x)
     --| 조건: 도시철도망계획 (x 는 10년 단위 도시철도망구축계획), 수립 (x 가 y 를 수립한다), 5년마다 (5년마다), 필요한경우 (필요한 경우)
-    cond := fun w (x, p) => ((«도시철도망계획» w p) ∧ («수립» w x p) ∧ («5년마다/1» w p) ∧ (OT.evaluative "필요한 경우" "L001751.A5.P6" w p))
+    cond := fun w (x, p) => ((«도시철도망계획» w p) ∧ («수립» w x p) ∧ («□마다» (.period { years := 5 }) w p) ∧ (OT.evaluative "필요한 경우" "L001751.A5.P6" w p))
     --| 행위: 재검토 (x 가 y 의 타당성을 재검토한다), 변경 (x 가 y 를 변경한다)
     act := fun w (x, p) => ((«재검토» w x p) ∧ («변경» w x p)) }
 
@@ -1535,7 +1533,7 @@ def A22.N2 : NormB (Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, i) => («정부» w x)
     --| 조건: 도시철도건설사업 (x 는 도시철도건설사업 (새 도시철도시설 건설·개량·증설 등 사업)), 법인3조3호 (제3조제3호에 따른 법인)
-    cond := fun w (x, i) => ((«도시철도건설사업» w i) ∧ («법인3조3호» w i))
+    cond := fun w (x, i) => ((«도시철도건설사업» w i) ∧ («법인□» (.ref "L001751.A3.I3") w i))
     --| 행위: 융자 (e 는 융자 사건)
     act := fun w (x, i) => (∃ e : Entity, ((«융자» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -2014,7 +2012,7 @@ def A36.N2 : NormB (Entity × Entity) :=
     --| 조건: 허가 (사건 e 에서 시·도지사가 허가한다 (c 는 대상 휴업·폐업))
     cond := fun w (x, c) => (∃ e : Entity, ((«허가» w e c) ∧ Sym.«행위자» w e x))
     --| 행위: 협의 (x 가 y 와 협의한다), 국토교통부장관 (x 는 국토교통부장관), 제1항본문허가 (사건 e 가 제36조제1항 본문에 따른 허가이다 (c 는 대상 휴업·폐업))
-    act := fun w (x, c) => (∃ e : Entity, (∃ f y : Entity, ((«협의» w f x) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («국토교통부장관» w y) ∧ («제1항본문허가» w e c)))) }
+    act := fun w (x, c) => (∃ e : Entity, (∃ f y : Entity, ((«협의» w f x) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («국토교통부장관» w y) ∧ («□본문허가» (.ref "L001751.A36.P1") w e c)))) }
 
 --| 도시철도법 · L001751.A36.P3 · 규범 N3 (prohibition)
 --| 6개월 초과 금지; 단서 경우 사유 소멸시까지 허용
@@ -2533,11 +2531,12 @@ def A47.P3.I3 : SanctionB :=
 def A49.P1 : SanctionB :=
   { src := "L001751.A49.P1", sort := "과태료", imposer := "행정청", mandatory := true
     --| 주체: 회계구분경리 (x 가 회계를 구분하여 경리한다), 준용철도사업법32조위반 (x 가 준용되는 철도사업법 제32조제1항 또는 제2항을 위반한다)
-    subject := fun w x => ((«회계구분경리» w x) ∨ («준용철도사업법32조위반» w x))
+    subject := fun w x => ((«회계구분경리» w x) ∨ («준용□위반» (.ref "L009846.A32") w x))
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A43.N1 w (x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 도시철도법 · L001751.A49.P2 · 과태료 (필수, 행정청)
 def A49.P2 : SanctionB :=
@@ -2547,7 +2546,8 @@ def A49.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A41.N1 w (x, c)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 도시철도법 · L001751.A49.P3.I1 · 과태료 (필수, 행정청)
 def A49.P3.I1 : SanctionB :=
@@ -2557,7 +2557,8 @@ def A49.P3.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A43.N1 w (x))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 도시철도법 · L001751.A49.P3.I2 · 과태료 (필수, 행정청)
 def A49.P3.I2 : SanctionB :=
@@ -2567,7 +2568,8 @@ def A49.P3.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A43.N1 w (x))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 도시철도법 · L001751.A49.P4 · 과태료 (필수, 행정청)
 def A49.P4 : SanctionB :=
@@ -2577,7 +2579,8 @@ def A49.P4 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A43.N1 w (x))
     capOk := fun w x m => (True → m ≤ 500000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 500000)))] }
 
 --| 도시철도법 · L001751.A17 · 간주 «주차장법부설기준»
 def A17.P1 : Deeming :=

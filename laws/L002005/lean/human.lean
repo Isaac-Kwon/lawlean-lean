@@ -58,7 +58,6 @@ opaque «재보증요건포함» : World → Entity → Prop
 opaque «재보증한도액포함» : World → Entity → Prop
 opaque «재판외행위/2» : World → Entity → Entity → Prop
 opaque «정부출연금» : World → Entity → Prop
-opaque «제17조제6호또는제30조제1항» : World → Entity → Prop
 opaque «제출/2» : World → Entity → Entity → Prop
 opaque «주된채권채무관계/1» : World → Entity → Prop
 opaque «준용/1» : World → Entity → Prop
@@ -72,6 +71,11 @@ opaque «필요인정» : World → Entity → Prop
 opaque «합병결의하려함» : World → Entity → Entity → Prop
 opaque «해당권한» : World → Entity → Entity → Prop
 opaque «해임» : World → Entity → Prop
+
+opaque «□또는□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사업연도시작□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «시작전□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «설립» : World → Entity → Entity → Prop
 
@@ -421,8 +425,6 @@ opaque «다른연대보증채무자» : World → Entity → Entity → Prop
 
 opaque «면책주장» : World → Entity → Entity → Entity → Prop
 
-opaque «민법485조면책» : World → Entity → Entity → Prop
-
 opaque «주된채권채무관계성립» : World → Entity → Prop
 
 opaque «채무소멸» : World → Entity → Prop
@@ -498,10 +500,6 @@ opaque «기본재산계산서» : World → Entity → Prop
 opaque «시ㆍ도지사» : World → Entity → Prop
 
 opaque «사업연도시작전» : World → Entity → Entity → Prop
-
-opaque «사업연도시작1개월전» : World → Entity → Entity → Prop
-
-opaque «연도경과후2개월내» : World → Entity → Entity → Prop
 
 opaque «변경하려는경우» : World → Entity → Prop
 
@@ -606,8 +604,6 @@ opaque «전무이사» : World → Entity → Prop
 opaque «중앙회임원» : World → Entity → Prop
 
 opaque «추천» : World → Entity → Prop
-
-opaque «제15조4항해당» : World → Entity → Entity → Prop
 
 opaque «필요사항» : World → Entity → Prop
 def «필요사항».delegated : Delegated Unit :=
@@ -1462,7 +1458,7 @@ def A22.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 업무계획 (x 는 재단이 사업연도마다 수립하는 업무계획), 수립 (e 는 x 가 업무계획 y 를 수립하는 사건)
     cond := fun w (x, p, e) => ((«업무계획» w p) ∧ («수립» w e p) ∧ Sym.«행위자» w e x)
     --| 행위: 제출 (e 는 재단이 업무계획 등을 제출하는 사건), 의결 (e 는 이사회 x 가 대상 y 에 관하여 의결하는 사건), 시작전1개월 (사업연도가 시작되기 1개월 전까지)
-    act := fun w (x, p, e) => (∃ e2 c : Entity, ((«제출» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 p ∧ («의결» w e p) ∧ (Sym.timely "사업연도가 시작되기 1개월 전까지" "L002005.A22.P1" w e2 e))) }
+    act := fun w (x, p, e) => (∃ e2 c : Entity, ((«제출» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 p ∧ («의결» w e p) ∧ («시작전□» (.period { months := 1 }) w e2 e))) }
 
 --| 지역신용보증재단법 · L002005.A22.P2 · 규범 N2 (obligation)
 --| 변경 시에도 이사회 의결을 거쳐 제출
@@ -1697,7 +1693,7 @@ def A30.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업연도 (x 는 재단의 사업연도), 예산 (예산 c 가 출연금 p 에 대한 예산이다), 편성 (사건 e 에서 개체 c 를 예산으로 편성한다)
     cond := fun w (x, a, b) => (∃ e : Entity, ((«사업연도» w a) ∧ («예산/1» w b) ∧ («편성» w e b)))
     --| 행위: 제출 (e 는 재단이 업무계획 등을 제출하는 사건), 중소벤처기업부장관 (x 는 중소벤처기업부장관), 사업연도시작1개월전 (사건 e 가 사업연도 a 의 시작 1개월 전까지에 있다)
-    act := fun w (x, a, b) => (∃ y : Entity, (∃ e c : Entity, ((«제출/2» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e b ∧ («중소벤처기업부장관» w y) ∧ («사업연도시작1개월전» w e a)))) }
+    act := fun w (x, a, b) => (∃ y : Entity, (∃ e c : Entity, ((«제출/2» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e b ∧ («중소벤처기업부장관» w y) ∧ («사업연도시작□전» (.period { months := 1 }) w e a)))) }
 
 --| 지역신용보증재단법 · L002005.A30.P1 · 규범 N2 (obligation)
 --| 승인 의무 자체
@@ -2063,7 +2059,7 @@ def A35_3.N4 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («임명권자» w x)
     --| 조건: 임원 (x 는 재단 y 의 임원), 제15조4항해당 (x 는 y 가 제15조제4항 각 호 중 하나에 해당함)
-    cond := fun w (x, y) => ((«임원/1» w y) ∧ (∃ z : Entity, («제15조4항해당» w z y)))
+    cond := fun w (x, y) => ((«임원/1» w y) ∧ (∃ z : Entity, («□해당» (.ref "L002005.A15.P4") w z y)))
     --| 행위: -
     act := fun w (x, y) => (∃ e : Entity, ((«해임» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -2403,7 +2399,7 @@ def A40.N1 : NormB (Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, i) => («중소벤처기업부장관» w x)
     --| 조건: -
-    cond := fun w (x, i) => ((«권한» w i) ∧ («해당권한» w i x) ∧ («제17조제6호또는제30조제1항» w i))
+    cond := fun w (x, i) => ((«권한» w i) ∧ («해당권한» w i x) ∧ («□또는□» (.ref "L002005.A17.I6") (.ref "L002005.A30.P1") w i))
     --| 행위: 위임 (x 는 위임계약), 시도지사 (x 는 시ㆍ도지사)
     act := fun w (x, i) => (∃ e : Entity, ((«위임» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«시도지사» w auto5) ∧ Sym.«상대방» w e auto5)) ∧ Sym.«대상» w e i)) }
 

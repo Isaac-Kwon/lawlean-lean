@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009486
 open Lawlean Lawlean.Sym
 
-opaque «10일이내» : World → Entity → Entity → Prop
-opaque «1년» : World → Entity → Prop
-opaque «36개월이내» : World → Entity → Prop
-opaque «90일이내» : World → Entity → Entity → Prop
 opaque «가산» : World → Entity → Prop
 opaque «거짓보고/2» : World → Entity → Entity → Prop
 opaque «검사하게함» : World → Entity → Prop
@@ -94,11 +90,9 @@ opaque «입금되다» : World → Entity → Entity → Prop
 opaque «재심사청구제기» : World → Entity → Prop
 opaque «적립/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
-opaque «제2항제4호질문검사» : World → Entity → Prop
 opaque «제3자감정/1» : World → Entity → Prop
 opaque «제3자재해/1» : World → Entity → Prop
 opaque «제3자행위재해/1» : World → Entity → Prop
-opaque «제57조심사청구» : World → Entity → Prop
 opaque «조성/1» : World → Entity → Prop
 opaque «중단된소멸시효» : World → Entity → Prop
 opaque «증거물제출요구/1» : World → Entity → Prop
@@ -129,6 +123,15 @@ opaque «해양수산부» : World → Entity → Prop
 opaque «행정심판법적용» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 opaque «효력있음» : World → Entity → Entity → Prop
+
+opaque «□심사청구» : Quantity.Value → World → Entity → Prop
+opaque «□자료» : Quantity.Value → World → Entity → Prop
+opaque «□질문검사» : Quantity.Value → World → Entity → Prop
+opaque «금고이상실형집행종료후□경과» : Quantity.Value → World → Entity → Prop
+opaque «승선평균임금□분» : Quantity.Value → World → Entity → Prop
+opaque «최초□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제6조3호어선» : World → Entity → Prop
 
 opaque «보상» : World → Entity → Entity → Prop
 
@@ -320,8 +323,6 @@ opaque «거부» : World → Entity → Entity → Prop
 
 opaque «수수료사용료면제» : World → Entity → Entity → Prop
 
-opaque «제1항자료» : World → Entity → Prop
-
 opaque «대통령» : World → Entity → Prop
 
 opaque «대통령령» : World → Entity → Prop
@@ -343,8 +344,6 @@ opaque «당연가입자» : World → Entity → Prop
 opaque «임의가입자» : World → Entity → Prop
 
 opaque «적용대상어선» : World → Entity → Prop
-
-opaque «제6조3호어선» : World → Entity → Prop
 
 opaque «보험계약해지» : World → Entity → Entity → Prop
 
@@ -463,8 +462,6 @@ opaque «요양급여대상아님» : World → Entity → Prop
 opaque «본인부담비용» : World → Entity → Entity → Prop
 
 opaque «요양필요비용» : World → Entity → Entity → Prop
-
-opaque «최초3개월이내» : World → Entity → Entity → Prop
 
 opaque «요양급여지급» : World → Entity → Entity → Prop
 
@@ -599,8 +596,6 @@ opaque «직무상사망» : World → Entity → Prop
 opaque «승무중직무외사망» : World → Entity → Prop
 
 opaque «장례시행» : World → Entity → Entity → Prop
-
-opaque «승선평균임금120일분» : World → Entity → Prop
 
 opaque «장례비» : World → Entity → Prop
 
@@ -1207,17 +1202,11 @@ opaque «고위공무원단» : World → Entity → Prop
 
 opaque «판사검사변호사공인노무사» : World → Entity → Prop
 
-opaque «경력10년이상» : World → Entity → Prop
-
 opaque «부교수이상재직» : World → Entity → Prop
-
-opaque «노동관계업무15년이상» : World → Entity → Prop
 
 opaque «사회보험산업의학학식경험» : World → Entity → Prop
 
 opaque «파산선고복권미필» : World → Entity → Prop
-
-opaque «금고이상실형집행종료후3년경과» : World → Entity → Prop
 
 opaque «임기» : World → Entity → Entity → Prop
 
@@ -1344,10 +1333,6 @@ opaque «장해급여유족급여장례비» : World → Entity → Prop
 opaque «행사» : World → Entity → Entity → Prop
 
 opaque «시효소멸» : World → Entity → Entity → Prop
-
-opaque «3년» : World → Entity → Prop
-
-opaque «5년» : World → Entity → Prop
 
 opaque «중앙회권리» : World → Entity → Prop
 
@@ -1900,7 +1885,7 @@ def A15_2.N3 : NormB (Entity × Entity) :=
     --| 주체: 중앙회 (x 는 이 법의 중앙회)
     subject := fun w (x, i) => («중앙회» w x)
     --| 조건: 제1항자료 (x 는 제1항에 따라 중앙회에 제공되는 자료), 자료제공 (e 는 기관 x 가 중앙회 y 에게 자료 i 를 제공하는 사건)
-    cond := fun w (x, i) => (∃ e : Entity, ((«제1항자료» w i) ∧ («자료제공» w e x i)))
+    cond := fun w (x, i) => (∃ e : Entity, ((«□자료» (.ref "L009486.A15_2.P1") w i) ∧ («자료제공» w e x i)))
     --| 행위: 수수료사용료면제 (자료 i 제공에 대한 수수료·사용료가 면제됨 (기관 x 기준))
     act := fun w (x, i) => («수수료사용료면제» w i x) }
 
@@ -2056,7 +2041,7 @@ def A23.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙회 (x 는 이 법의 중앙회)
     subject := fun w (x, i, e) => («중앙회» w x)
     --| 조건: 어선원등 (어선원등), 승무중 (x 는 승무(乘務) 중인 어선원등), 직무외원인재해 (사건 e 는 x 가 직무 외의 원인으로 부상을 당하거나 질병에 걸린 사건), 요양급여대상 (x 는 국민건강보험법 제41조에 따른 요양급여의 대상), 본인부담비용 (c 는 사건 e 에서 x 가 국민건강보험법 제44조에 따라 부담하여야 하는 비용), 최초3개월이내 (c 는 요양기간의 최초 3개월 이내의 비용 (제23조의6 재요양 포함))
-    cond := fun w (x, i, e) => ((«어선원등» w i) ∧ («승무중» w i) ∧ («직무외원인재해» w e i) ∧ («요양급여대상» w i) ∧ («본인부담비용» w e i) ∧ («최초3개월이내» w e i))
+    cond := fun w (x, i, e) => ((«어선원등» w i) ∧ («승무중» w i) ∧ («직무외원인재해» w e i) ∧ («요양급여대상» w i) ∧ («본인부담비용» w e i) ∧ («최초□» (.bound .le (.period { months := 3 })) w e i))
     --| 행위: 요양급여지급 (사건 e 는 중앙회가 비용 c 를 요양급여로 지급하는 사건)
     act := fun w (x, i, e) => (∃ e2 c : Entity, ((«요양급여지급» w e2 c) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 i ∧ Sym.«내용» w e2 c)) }
 
@@ -2067,7 +2052,7 @@ def A23.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙회 (x 는 이 법의 중앙회)
     subject := fun w (x, i, e) => («중앙회» w x)
     --| 조건: 어선원등 (어선원등), 승무중 (x 는 승무(乘務) 중인 어선원등), 직무외원인재해 (사건 e 는 x 가 직무 외의 원인으로 부상을 당하거나 질병에 걸린 사건), 요양급여대상 (x 는 국민건강보험법 제41조에 따른 요양급여의 대상), 요양필요비용 (c 는 x 의 요양에 필요한 비용), 최초3개월이내 (c 는 요양기간의 최초 3개월 이내의 비용 (제23조의6 재요양 포함))
-    cond := fun w (x, i, e) => ((«어선원등» w i) ∧ («승무중» w i) ∧ («직무외원인재해» w e i) ∧ ¬ («요양급여대상» w i) ∧ («요양필요비용» w e i) ∧ («최초3개월이내» w e i))
+    cond := fun w (x, i, e) => ((«어선원등» w i) ∧ («승무중» w i) ∧ («직무외원인재해» w e i) ∧ ¬ («요양급여대상» w i) ∧ («요양필요비용» w e i) ∧ («최초□» (.bound .le (.period { months := 3 })) w e i))
     --| 행위: 요양급여지급 (사건 e 는 중앙회가 비용 c 를 요양급여로 지급하는 사건)
     act := fun w (x, i, e) => (∃ e2 c : Entity, ((«요양급여지급» w e2 c) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 i ∧ Sym.«내용» w e2 c)) }
 
@@ -2309,7 +2294,7 @@ def A28.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 직무상사망 (x 는 직무상 사망한 어선원등), 승무중직무외사망 (x 는 승무 중 직무 외의 원인으로 사망한 어선원등), 유족 (x 는 제27조제1항의 유족), 장례시행 (y 가 사망자 x 의 장례를 지냈다)
     cond := fun w (x, i, e, y, c) => (((«직무상사망» w i) ∨ («승무중직무외사망» w i)) ∧ («유족» w y) ∧ («장례시행» w y i))
     --| 행위: 승선평균임금120일분 (x 금액이 승선평균임금의 120일분에 상당하다), 장례비 (x 는 제28조에 따른 장례비), 지급 (사건 e: 금액 또는 급여를 개체에게 지급)
-    act := fun w (x, i, e, y, c) => ((«승선평균임금120일분» w c) ∧ («장례비» w c) ∧ («지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c) }
+    act := fun w (x, i, e, y, c) => ((«승선평균임금□분» (.period { days := 120 }) w c) ∧ («장례비» w c) ∧ («지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c) }
 
 --| 어선원 및 어선 재해보상보험법 · L009486.A28.P2 · 규범 N2 (obligation)
 --| 제1항 금액의 범위 내로 제한
@@ -2678,7 +2663,7 @@ def A41.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 보험연도 (x 는 보험사업의 보험연도), 임금총액 (x 는 보험연도 y 의 임금총액(지급하기로 결정된 금액 포함)), 산정금액 (x 가 y 에 보험료율을 곱하여 산정한 금액), 보험료율결정 (x 는 보험료율을 결정하는 행위의 대상이다)
     cond := fun w (x, y, i, k) => ((«보험연도» w y) ∧ («임금총액» w i y) ∧ («산정금액» w k x) ∧ («보험료율결정» w y))
     --| 행위: 신고사건 (보험료 신고 사건), 70일이내 (다음 보험연도의 첫날부터 70일 이내)
-    act := fun w (x, y, i, k) => (∃ e : Entity, ((«신고사건» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e k ∧ (Sym.timely "다음 보험연도의 첫날부터 70일 이내" "L009486.A41.P1" w y e))) }
+    act := fun w (x, y, i, k) => (∃ e : Entity, ((«신고사건» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e k ∧ (Quantity.span .le ({ days := 70 }) w y e))) }
 
 --| 어선원 및 어선 재해보상보험법 · L009486.A41.P2 · 규범 N2 (obligation)
 def A41.N2 : NormB (Entity × Entity × Entity) :=
@@ -2819,7 +2804,7 @@ def A43.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 징수금 (c 는 중앙회가 이 법에 따라 징수하는 금액(보험료 등)이다), 납부기한미납 (사람 x 가 기한 y 까지 징수금을 내지 아니함)
     cond := fun w (x, i, c, k) => ((«어선원보험료등» w c) ∧ («징수금/1» w c) ∧ («납부기한미납» w x c))
     --| 행위: 연체금징수 (사건 e 에서 중앙회 x 가 연체금 c 를 일단위로 징수함), 중앙회 (x 는 이 법의 중앙회), 연체기간 (x 는 징수금 미납에 따른 연체 기간)
-    act := fun w (x, i, c, k) => (∃ e : Entity, ((«연체금징수/1» w e) ∧ (∃ auto25 : Entity, ((«중앙회» w auto25) ∧ Sym.«행위자» w e auto25)) ∧ Sym.«대상» w e c ∧ («연체기간» w k) ∧ («36개월이내» w k)))
+    act := fun w (x, i, c, k) => (∃ e : Entity, ((«연체금징수/1» w e) ∧ (∃ auto25 : Entity, ((«중앙회» w auto25) ∧ Sym.«행위자» w e auto25)) ∧ Sym.«대상» w e c ∧ («연체기간» w k) ∧ (Quantity.denotes w k (.bound .le (.period { months := 36 })))))
     --| 면제: 소액연체금 (x 는 소액인 연체금), 징수적절부정 (그 징수가 적절하지 아니하다고 인정되는)
     exempt := fun w (x, i, c, k) => ((«소액연체금» w c) ∨ (OT.evaluative "그 징수가 적절하지 아니하다고 인정되는" "L009486.A43" w c)) }
 
@@ -3012,7 +2997,7 @@ def A50.N2 : NormB (Entity × Entity) :=
     --| 조건: 가입 (사건 a 로 개체 x 가 어선보험에 가입함)
     cond := fun w (c, a) => ((«가입» w a c) ∧ («어선보험기간» w c))
     --| 행위: 보험기간 (c 는 가입 시점 a 부터의 어선보험 보험기간)
-    act := fun w (c, a) => ((«보험기간» w c a) ∧ (∃ auto33 : Entity, ((«1년» w auto33) ∧ («기간길이이내» w c auto33)))) }
+    act := fun w (c, a) => ((«보험기간» w c a) ∧ (∃ auto33 : Entity, ((Quantity.denotes w auto33 (.period { years := 1 })) ∧ («기간길이이내» w c auto33)))) }
 
 --| 어선원 및 어선 재해보상보험법 · L009486.A51.P1 · 규범 N1 (obligation)
 --| 제51조제1항: 보험가입자의 청구를 받아 보험가입금액과 손실률에 따라 산출한 금액을 지급. 산출 방식은 손실률 등 별도 변수로 두지 않음
@@ -3168,7 +3153,7 @@ def A58.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙회 (x 는 이 법의 중앙회)
     subject := fun w (x, a, e) => («중앙회» w x)
     --| 조건: -
-    cond := fun w (x, a, e) => ((«심사청구받음» w x a) ∧ («제57조심사청구» w a))
+    cond := fun w (x, a, e) => ((«심사청구받음» w x a) ∧ («□심사청구» (.ref "L009486.A57") w a))
     --| 행위: 심사청구결정 (사건 e 에서 중앙회 x 가 심사청구 y 에 대한 결정을 한다), 기한내 (사건 a 로부터 사건 e 까지 14일 이내)
     act := fun w (x, a, e) => (∃ e : Entity, ((«심사청구결정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (Sym.timely "14일 이내" "L009486.A20.P1" w a e)))
     --| 면제: -
@@ -3243,7 +3228,7 @@ def A58.N7 : NormB (Entity × Entity) :=
     --| 주체: 소속직원 (y 는 중앙회 x 의 소속 직원)
     subject := fun w (s, y) => («소속직원/1» w s)
     --| 조건: -
-    cond := fun w (s, y) => («제2항제4호질문검사» w s)
+    cond := fun w (s, y) => («□질문검사» (.ref "L009486.A58.P2.I4") w s)
     --| 행위: 증표보여주기 (e 는 권한 증표를 관계인에게 보여주는 사건)
     act := fun w (s, y) => (∃ e : Entity, ((«증표보여주기» w e) ∧ Sym.«행위자» w e s ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e y)) }
 
@@ -3278,7 +3263,7 @@ def A59.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재심사청구받음 (x 가 사건 k 의 재심사청구를 받았다)
     cond := fun w (x, k, e) => («재심사청구받음» w x k)
     --| 행위: 의견서 (x 는 의견서), 첨부 (사건 e 는 의견서 첨부 송부), 심사위원회 (x 는 심사위원회)
-    act := fun w (x, k, e) => (∃ v : Entity, (∃ e «의견서'» : Entity, ((«의견서» w v) ∧ («첨부» w e) ∧ Sym.«내용» w e v ∧ (∃ auto42 : Entity, ((«심사위원회» w auto42) ∧ Sym.«상대방» w e auto42)) ∧ («10일이내» w k e)))) }
+    act := fun w (x, k, e) => (∃ v : Entity, (∃ e «의견서'» : Entity, ((«의견서» w v) ∧ («첨부» w e) ∧ Sym.«내용» w e v ∧ (∃ auto42 : Entity, ((«심사위원회» w auto42) ∧ Sym.«상대방» w e auto42)) ∧ (Quantity.span .le ({ days := 10 }) w k e)))) }
 
 --| 어선원 및 어선 재해보상보험법 · L009486.A59.P4 · 규범 N4 (obligation)
 def A59.N4 : NormB (Entity × Entity × Entity) :=
@@ -3289,7 +3274,7 @@ def A59.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 결정있음 (x 는 심사청구에 대한 결정이 있는 사건), 안날 (x 가 사건 k 를 안 날)
     cond := fun w (x, k, e) => ((«결정있음» w k) ∧ («안날» w x k))
     --| 행위: 제기 (사건 e 는 재심사청구의 제기)
-    act := fun w (x, k, e) => (∃ e : Entity, ((«제기» w e) ∧ Sym.«행위자» w e x ∧ («90일이내» w x e))) }
+    act := fun w (x, k, e) => (∃ e : Entity, ((«제기» w e) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 90 }) w x e))) }
 
 --| 어선원 및 어선 재해보상보험법 · L009486.A60.P1 · 규범 N1 (constitutive)
 --| 심사위원회를 설치하는 구성 규범이며 재심사청구 심리·재결을 위한 것
@@ -3336,7 +3321,7 @@ def A60.N4 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 파산선고복권미필 (x 는 파산선고를 받고 복권되지 아니함), 금고이상실형집행종료후3년경과 (x 는 금고 이상 실형의 집행이 끝나거나 면제된 날부터 3년이 지나지 아니함), 피성년후견인 (x 는 성년후견개시의 심판을 받은 사람), 피한정후견인 (x 는 한정후견개시의 심판을 받은 사람)
-    cond := fun w x => ((«파산선고복권미필» w x) ∨ («금고이상실형집행종료후3년경과» w x) ∨ («피성년후견인» w x) ∨ («피한정후견인» w x))
+    cond := fun w x => ((«파산선고복권미필» w x) ∨ («금고이상실형집행종료후□경과» (.period { years := 3 }) w x) ∨ («피성년후견인» w x) ∨ («피한정후견인» w x))
     --| 행위: 임명 (x 가 y 에 임명됨), 심사위원회 (x 는 심사위원회)
     act := fun w x => ¬ (∃ auto43 : Entity, ((«심사위원회» w auto43) ∧ («임명» w x auto43))) }
 
@@ -3482,7 +3467,7 @@ def A65.N2 : NormB (Entity × Entity) :=
     --| 주체: 중앙회권리 (x 는 제23조의8에 따른 중앙회 및 국민건강보험공단등의 권리)
     subject := fun w (x, y) => («중앙회권리» w x)
     --| 조건: 3년 (x 는 3년 기간), 행사 (x 가 권리 y 를 행사한다)
-    cond := fun w (x, y) => ((«3년» w y) ∧ ¬ («행사» w x y))
+    cond := fun w (x, y) => ((Quantity.denotes w y (.period { years := 3 })) ∧ ¬ («행사» w x y))
     --| 행위: 시효소멸 (권리 y 가 기간 내 행사되지 않아 시효로 소멸한다 (x 는 권리 보유자))
     act := fun w (x, y) => («시효소멸» w x y) }
 

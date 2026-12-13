@@ -1,0 +1,44 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_denotes": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항평가결과",
+   "owner": "A16.N8",
+   "src": "L011140.A16.P5",
+   "status": "typed",
+   "stem": "□평가결과",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011140.A16.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6월30일",
+   "owner": "A16.N8",
+   "src": "L011140.A16.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "day": 30,
+     "month": 6,
+     "t": "day"
+    }
+   ]
+  }
+ ]
+}

@@ -16,7 +16,9 @@ opaque «비과세사유/1» : World → Entity → Prop
 opaque «소득금액계산/1» : World → Entity → Prop
 opaque «시장군수» : World → Entity → Prop
 opaque «자» : World → Entity → Prop
-opaque «제3조각호납세의무자» : World → Entity → Prop
+
+opaque «□각호납세의무자» : Quantity.Value → World → Entity → Prop
+opaque «□납세의무자» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -135,8 +137,6 @@ opaque «감면대상자» : World → Entity → Prop
 opaque «수입납세의무자» : World → Entity → Prop
 
 opaque «취득세감면대상자» : World → Entity → Prop
-
-opaque «제3조제5호납세의무자» : World → Entity → Prop
 
 opaque «본세세액» : World → Entity → Entity → Prop
 
@@ -326,7 +326,7 @@ def A8.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장·군수 및 자치구의 구청장)
     subject := fun w (x, y, k) => («시장군수구청장» w x)
     --| 조건: 취득세감면대상자 (x 는 제3조제1호의 납세의무자 중 취득세 또는 등록면허세 감면을 받는 자), 제3조제5호납세의무자 (x 는 지방세법에 따른 취득세 또는 레저세의 납세의무자 (제3조제5호))
-    cond := fun w (x, y, k) => ((«취득세감면대상자» w y) ∨ («제3조제5호납세의무자» w y))
+    cond := fun w (x, y, k) => ((«취득세감면대상자» w y) ∨ («□납세의무자» (.ref "L001569.A3.I5") w y))
     --| 행위: 본세부과징수 (시장·군수 및 자치구의 구청장이 해당 본세의 부과·징수의 예에 따라 부과·징수함)
     act := fun w (x, y, k) => (∃ e : Entity, ((«본세부과징수» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -362,7 +362,7 @@ def A9_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 납세의무자 (x 는 세목 i 의 납세의무자 (차용 정의 후보)), 본세 (y 는 농어촌특별세 x 의 본세)
     subject := fun w (x, i) => ((«납세의무자» w x i) ∧ («본세/1» w i))
     --| 조건: 본세납부유예 (x 가 본세 i 를 해당 세법에 따라 납부유예를 받은 상태)
-    cond := fun w (x, i) => ((«제3조각호납세의무자» w x) ∧ («본세납부유예» w x i))
+    cond := fun w (x, i) => ((«□각호납세의무자» (.ref "L001569.A3") w x) ∧ («본세납부유예» w x i))
     --| 행위: 납부유예받다 (x 가 세목 i 의 납부를 유예받을 수 있는 자격이 있다 (조건 충족 시)), 농어촌특별세 (x 는 농어촌특별세)
     act := fun w (x, i) => (∃ auto1 : Entity, ((«농어촌특별세» w auto1) ∧ («납부유예받다» w x auto1))) }
 

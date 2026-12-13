@@ -1,0 +1,111 @@
+{
+ "counts": {
+  "typed": 6,
+  "typed_denotes": 2,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년단위",
+   "owner": "A4.N1",
+   "src": "L010511.A4.P1",
+   "status": "typed",
+   "stem": "□단위",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "5년",
+   "owner": "A9.N1",
+   "src": "L010511.A9",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "2년초과",
+   "owner": "A12.N2",
+   "src": "L010511.A12.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제12조의2위반",
+   "owner": "A15_2.N1",
+   "src": "L010511.A15_2.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010511.A12_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제33조범죄",
+   "owner": "A35.N1",
+   "src": "L010511.A35.P1",
+   "status": "typed",
+   "stem": "□범죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010511.A33"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제33조범죄",
+   "owner": "A35.N2",
+   "src": "L010511.A35.P2",
+   "status": "typed",
+   "stem": "□범죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010511.A33"
+    }
+   ]
+  }
+ ]
+}

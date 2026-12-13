@@ -7,13 +7,10 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000297
 open Lawlean Lawlean.Sym
 
-opaque «100분의30» : World → Entity → Prop
-opaque «100분의50» : World → Entity → Prop
 opaque «경비보조/1» : World → Entity → Prop
 opaque «과태료징수/1» : World → Entity → Prop
 opaque «권고/1» : World → Entity → Prop
 opaque «권한행사» : World → Entity → Prop
-opaque «기한20년이내» : World → Entity → Prop
 opaque «남은재산/2» : World → Entity → Entity → Prop
 opaque «단기» : World → Entity → Prop
 opaque «담보제공/3» : World → Entity → Entity → Entity → Prop
@@ -52,6 +49,8 @@ opaque «필요사유» : World → Entity → Prop
 opaque «해외자원개발방법/3» : World → Entity → Entity → Entity → Prop
 opaque «해외자원개발회사주식투자/1» : World → Entity → Prop
 opaque «협의/2» : World → Entity → Entity → Prop
+
+opaque «기한□» : Quantity.Value → World → Entity → Prop
 
 opaque «개발추진» : World → Entity → Entity → Prop
 
@@ -418,8 +417,6 @@ def «대통령령운용방법».delegated : Delegated Unit :=
 opaque «재산운용필요사항» : World → Entity → Prop
 def «재산운용필요사항».delegated : Delegated Unit :=
   { src := "L000297.A14_2.P3", instrument := "대통령령", what := "해외자원개발투자회사 재산운용에 필요한 사항" }
-
-opaque «제3조방법» : World → Entity → Entity → Prop
 
 opaque «주주» : World → Entity → Entity → Prop
 
@@ -1002,7 +999,7 @@ def A13_4.N1 : NormB (Entity) :=
     --| 조건: 등록 (c 는 사건 e 의 대상이 되는 해외자원개발투자회사등의 등록 (e 는 등록에 관한 행위)), 등록일 (사건 e 가 x 의 등록일임)
     cond := fun w x => (∃ e y : Entity, ((«등록» w x y) ∧ («등록일» w e x)))
     --| 행위: 정관정함 (x 의 정관이 존립기간 t 를 정함), 존립기간 (기간 t 는 회사 x 의 존립기간)
-    act := fun w x => (∃ t : Entity, ((«정관정함» w x t) ∧ («존립기간» w t x) ∧ («기한20년이내» w t)))
+    act := fun w x => (∃ t : Entity, ((«정관정함» w x t) ∧ («존립기간» w t x) ∧ («기한□» (.bound .le (.period { years := 20 })) w t)))
     --| 면제: 연장필요 (존립기간의 연장이 필요한 경우), 사업계속 (해외자원개발사업의 계속 등), 연장승인 (사건 e 로 금융위원회가 x 의 존립기간 연장을 승인함), 연장 (사건 e 로 x 의 존립기간이 기간 t 만큼 연장됨)
     exempt := fun w x => (∃ e t : Entity, ((OT.evaluative "존립기간의 연장이 필요한 경우" "L000297.A13_4.P1" w x) ∧ (OT.evaluative "해외자원개발사업의 계속 등" "L000297.A13_4.P1" w x) ∧ («연장승인» w e x) ∧ («연장» w e t))) }
 
@@ -1235,9 +1232,9 @@ def A15.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 출자총액 (y 회사의 출자총액 중 x 의 비율 기준이 되는 금액)
     cond := fun w (x, e, c, y) => («출자총액» w y x)
     --| 행위: 사용 (x 가 금액 y 를 다음 각 호에 사용)
-    act := fun w (x, e, c, y) => (∃ e c : Entity, ((«사용» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto6 : Entity, ((«100분의50» w auto6) ∧ («수량» w c auto6)))))
+    act := fun w (x, e, c, y) => (∃ e c : Entity, ((«사용» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.ratio (mkRat 50 100))) ∧ («수량» w c auto6)))))
     --| 면제: 탐사광구투자 (x 의 투자 대상 사업이 탐사광구인 경우)
-    exempt := fun w (x, e, c, y) => ((«탐사광구투자» w x) ∧ (∃ auto7 : Entity, ((«100분의30» w auto7) ∧ («수량» w c auto7)))) }
+    exempt := fun w (x, e, c, y) => ((«탐사광구투자» w x) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ratio (mkRat 30 100))) ∧ («수량» w c auto7)))) }
 
 --| 해외자원개발 사업법 · L000297.A15.P2 · 규범 N2 (obligation)
 --| 기간·비율은 대통령령 위임
@@ -1493,7 +1490,8 @@ def A24_2.I1 : SanctionB :=
     --| 부과 요건: 신고하지않고개발 (x 는 제5조에 따른 신고 또는 변경신고를 하지 아니하고 해외자원을 개발하였다)
     trigger := fun w x => («신고하지않고개발» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 해외자원개발 사업법 · L000297.A24_2.I2 · 형벌 (필수, 법원)
 def A24_2.I2 : SanctionB :=
@@ -1503,7 +1501,8 @@ def A24_2.I2 : SanctionB :=
     --| 부과 요건: 목적외사업 (x 는 신고 또는 변경신고를 하고 그 목적 외의 사업을 하였다)
     trigger := fun w x => («목적외사업» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 해외자원개발 사업법 · L000297.A24_2.I3 · 형벌 (필수, 법원)
 def A24_2.I3 : SanctionB :=
@@ -1513,7 +1512,8 @@ def A24_2.I3 : SanctionB :=
     --| 부과 요건: 거짓신고 (x 는 제5조에 따른 신고 또는 변경신고를 거짓으로 하였다)
     trigger := fun w x => («거짓신고» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 해외자원개발 사업법 · L000297.A24_2.I4 · 형벌 (필수, 법원)
 def A24_2.I4 : SanctionB :=
@@ -1523,7 +1523,8 @@ def A24_2.I4 : SanctionB :=
     --| 부과 요건: 개발해외자원 (x 는 개발해외자원이다), 반입명령수령 (x 는 개발해외자원 i 에 대한 반입명령을 받았다), 정당한사유없이미반입 (x 는 제17조제2항 위반 반입명령을 받고도 정당한 사유 없이 개발해외자원 i 를 국내에 반입하지 아니하였다)
     trigger := fun w x => (∃ i : Entity, ((«개발해외자원» w i) ∧ («반입명령수령» w x i) ∧ (Sym.evaluative2 "정당한 사유 없이" "L000297.A24_2.I4" w x i)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 해외자원개발 사업법 · L000297.A24_3.I1 · 형벌 (필수, 법원)
 def A24_3.I1 : SanctionB :=
@@ -1533,7 +1534,8 @@ def A24_3.I1 : SanctionB :=
     --| 부과 요건: 명칭사용 (사건 e 로 명칭 c 를 사용함), 명칭금지대상 (x 는 이 법에 따른 해외자원개발투자회사·투자전문회사가 아닌 자)
     trigger := fun w x => (∃ e c : Entity, ((«명칭사용» w e c) ∧ Sym.«행위자» w e x ∧ («명칭금지대상» w x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 해외자원개발 사업법 · L000297.A24_3.I2 · 형벌 (필수, 법원)
 def A24_3.I2 : SanctionB :=
@@ -1543,7 +1545,8 @@ def A24_3.I2 : SanctionB :=
     --| 부과 요건: 영업보고서제출 (사건 e 로 영업보고서 c 를 제출함), 영업보고서거짓작성 (영업보고서 c 를 거짓으로 작성함)
     trigger := fun w x => (∃ e c : Entity, ((«영업보고서제출» w e c) ∧ Sym.«행위자» w e x ∧ (¬ («영업보고서제출» w e c) ∨ («영업보고서거짓작성» w c))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 해외자원개발 사업법 · L000297.A2.I1 · 간주 «외국인»
 def A2.I1.deem : Deeming :=

@@ -62,6 +62,9 @@ opaque Tongbo1 : World → Entity → Prop
 opaque Pilyojaryo : World → Entity → Entity → Prop
 opaque Hwalseonghwaguyeokseunginyejeong : World → Entity → Prop
 
+opaque QJijeonggyoyukgigwan : Quantity.Value → World → Entity → Prop
+opaque QHaedangja : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Hyeong : World → Entity → Prop
@@ -540,8 +543,6 @@ opaque Daetongryeongryeongettareunjijeong : World → Entity → Prop
 def Daetongryeongryeongettareunjijeong.delegated : Delegated Unit :=
   { src := "L014125.A26.P1", instrument := "대통령령", what := "교육기관 지정의 방법과 절차" }
 
-opaque Je1hangjijeonggyoyukgigwan : World → Entity → Prop
-
 opaque Chaim : World → Entity → Entity → Prop
 
 opaque Cheonggu : World → Entity → Prop
@@ -651,8 +652,6 @@ opaque Gonggodoenyeongeop : World → Entity → Prop
 opaque Yeongeopdeungrok : World → Entity → Entity → Prop
 
 opaque Sajeonsaeopjojeonghyeopui : World → Entity → Entity → Prop
-
-opaque Je1hangje4hohaedangja : World → Entity → Prop
 
 opaque Yutongsaneopbaljeonbeopdeungrok : World → Entity → Prop
 
@@ -1383,7 +1382,7 @@ def A26.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L014125.A26.P2"
     kind := .power
     subject := fun w (x, e, y, c) => (Jungsobencheogieopbujanggwan w x)
-    cond := fun w (x, e, y, c) => (∃ p : Entity, ((Je1hangjijeonggyoyukgigwan w y) ∧ (Gyoyukpeurogeuraem w p)))
+    cond := fun w (x, e, y, c) => (∃ p : Entity, ((QJijeonggyoyukgigwan (.ref "L014125.A26.P1") w y) ∧ (Gyoyukpeurogeuraem w p)))
     act := fun w (x, e, y, c) => (∃ e c : Entity, ((Jiwon1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e c ∧ (OT.evaluative "예산의 범위에서" "L014125.A26.P2" w e))) }
 
 def A27.N1 : NormB (Entity × Entity × Entity) :=
@@ -1449,7 +1448,7 @@ def A31.N3 : NormB (Entity × Entity) :=
     subject := fun w (x, i) => ((Gonggodoenyeongeop w i) ∧ (Yeongeopja w x i))
     cond := fun w (x, i) => (Gonggodoenyeongeop w i)
     act := fun w (x, i) => (∃ e : Entity, ((Yeongeopdeungrok w e i) ∧ Sym.Actor w e x ∧ (∃ auto14 : Entity, ((Sijanggunsugucheongjang w auto14) ∧ Sym.Recipient w e auto14)) ∧ (Sajeonsaeopjojeonghyeopui w e i)))
-    exempt := fun w (x, i) => ((Je1hangje4hohaedangja w x) ∧ (Yutongsaneopbaljeonbeopdeungrok w x)) }
+    exempt := fun w (x, i) => ((QHaedangja (.ref "L014125.A31.P1.I4") w x) ∧ (Yutongsaneopbaljeonbeopdeungrok w x)) }
 
 def A32.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L014125.A32.P1"

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001739
 open Lawlean Lawlean.Sym
 
-opaque «6개월이내» : World → Entity → Prop
 opaque «결원» : World → Entity → Prop
 opaque «경비지원/1» : World → Entity → Prop
 opaque «계약체결참여» : World → Entity → Prop
@@ -60,7 +59,6 @@ opaque «자료대상» : World → Entity → Entity → Prop
 opaque «자료제출/1» : World → Entity → Prop
 opaque «장» : World → Entity → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
-opaque «제11조» : World → Entity → Prop
 opaque «제시/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출됨» : World → Entity → Entity → Prop
@@ -80,6 +78,9 @@ opaque «허가받음/1» : World → Entity → Prop
 opaque «현장승선실습계약» : World → Entity → Prop
 opaque «현장승선실습생» : World → Entity → Prop
 opaque «현장승선실습선박» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «총톤수□» : Quantity.Value → World → Entity → Prop
 
 opaque «선박직무» : World → Entity → Prop
 
@@ -216,10 +217,6 @@ opaque «분리선고» : World → Entity → Entity → Prop
 opaque «징역형» : World → Entity → Prop
 
 opaque «경합범죄» : World → Entity → Entity → Prop
-
-opaque «제9조2항2호해당» : World → Entity → Prop
-
-opaque «제9조2항3호해당» : World → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
 
@@ -585,8 +582,6 @@ def «해양수산부령방식».delegated : Delegated Unit :=
 
 opaque «국회» : World → Entity → Prop
 
-opaque «총톤수5톤미만» : World → Entity → Prop
-
 opaque «타당성검토» : World → Entity → Entity → Prop
 
 opaque «평가» : World → Entity → Entity → Prop
@@ -814,7 +809,7 @@ def A6_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k, i, e) => («법원» w x)
     --| 조건: 경합범죄 (k 는 죄 i 와 다른 죄의 경합범), 제9조2항2호해당 (죄 i 는 제9조제2항제2호에 해당하는 죄), 제9조2항3호해당 (죄 i 는 제9조제2항제3호에 해당하는 죄), 징역형 (x 는 징역형)
-    cond := fun w (x, k, i, e) => ((«경합범죄» w k i) ∧ ((«제9조2항2호해당» w i) ∨ («제9조2항3호해당» w i)) ∧ («징역형» w k))
+    cond := fun w (x, k, i, e) => ((«경합범죄» w k i) ∧ ((«□해당» (.ref "L001739.A9.P2.I2") w i) ∨ («□해당» (.ref "L001739.A9.P2.I3") w i)) ∧ («징역형» w k))
     --| 행위: 분리선고 (e 는 사건 k 에 대한 형의 분리 선고)
     act := fun w (x, k, i, e) => (∃ e : Entity, ((«분리선고» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k))
     --| 면제: -
@@ -1076,7 +1071,7 @@ def A12.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 결원발생 (s 는 선박직원에 결원이 생긴 선박이다), 외국항간항행 (s 는 외국의 각 항 간을 항행하는 선박이다), 본국외국항간항행 (s 는 본국항과 외국항 간을 항행하는 선박이다), 국외결원발생 (s 에 국외에서 선박직원 결원이 생겼다), 본국항항행 (s 는 본국항까지 항행한다), 통보불능사유 (s 는 제1호·제2호 외에 결원이 생긴 경우이다), 보충곤란 (s 의 결원을 보충하기 곤란하다)
     cond := fun w (x, s, e) => ((«결원발생» w s) ∧ ((«외국항간항행» w s) ∨ ((«본국외국항간항행» w s) ∧ («국외결원발생» w s) ∧ («본국항항행» w s)) ∨ ((OT.evaluative "제1호 및 제2호의 경우 외에" "L001739.A12.P1.I3" w s) ∧ (OT.evaluative "보충하기 곤란한 경우" "L001739.A12.P1.I1" w s))))
     --| 행위: -
-    act := fun w (x, s, e) => ¬ (∃ auto3 : Entity, ((«제11조» w auto3) ∧ («적용» w e auto3))) }
+    act := fun w (x, s, e) => ¬ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L001739.A11")) ∧ («적용» w e auto3))) }
 
 --| 선박직원법 · L001739.A12.P1 · 규범 N2 (obligation)
 --| '지체없이' 는 시간 불확정 개념으로 표기, 결속 a 는 암묵적으로 x 의 행위 시점
@@ -1138,7 +1133,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 수급부득이 (해기사의 수급상 부득이), 대통령령사유
     cond := fun w (x, i, k) => ((OT.evaluative "해기사의 수급상 부득이" "L001739.A13.P2" w i) ∧ («대통령령사유» w i))
     --| 행위: 등급완화허가 (사건 e 로 승무기준 중 등급을 완화하여 승무를 허가함 (6개월 이내)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i, k) => (∃ e : Entity, ((«등급완화허가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ auto6 : Entity, ((«6개월이내» w auto6) ∧ («기간/2» w e auto6))))) }
+    act := fun w (x, i, k) => (∃ e : Entity, ((«등급완화허가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.bound .le (.period { months := 6 }))) ∧ («기간/2» w e auto6))))) }
 
 --| 선박직원법 · L001739.A14 · 규범 N1 (obligation)
 --| 제13조 허가는 예외 조건, 승무기준은 제11조 참조
@@ -1599,7 +1594,7 @@ def A26_2.N1 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) 
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, i, b, e1, e2, e3) => («해양수산부장관» w x)
     --| 조건: 총톤수5톤미만 (x 는 총톤수 5톤 미만의 선박), 재검토기준시점 (x 는 2008년 12월 31일을 기준으로 매 5년이 되는 시점 e), 선박 (x 는 선박 (상법상: 상행위나 그 밖의 영리를 목적으로 항해에 사용하는 선박))
-    cond := fun w (x, i, b, e1, e2, e3) => ((«총톤수5톤미만» w i) ∧ («재검토기준시점» w e1 x) ∧ («선박» w i))
+    cond := fun w (x, i, b, e1, e2, e3) => ((«총톤수□» (.bound .lt (.amount (mkRat 5 1) "t")) w i) ∧ («재검토기준시점» w e1 x) ∧ («선박» w i))
     --| 행위: 타당성검토 (e 는 x 가 대상 법조항의 타당성을 검토하는 사건), 평가 (e 는 x 가 검토 결과를 평가하는 사건), 보고서 (x 는 검토·평가 결과를 담은 보고서), 작성 (e 는 x 가 보고서를 작성하는 사건), 제출 (행위자 x 가 문서 c 를 선장에게 제출함 (행위 사건 e)), 국회소관상임위원회
     act := fun w (x, i, b, e1, e2, e3) => (∃ e2 : Entity, ((«타당성검토» w e2 x) ∧ Sym.«대상» w e2 i ∧ (∃ e3 : Entity, ((«평가» w e3 x) ∧ Sym.«내용» w e3 e2 ∧ (∃ b : Entity, ((«보고서» w b) ∧ («작성» w e2 x) ∧ Sym.«대상» w e2 b ∧ (∃ e : Entity, ((«제출» w e x) ∧ Sym.«대상» w e b ∧ (∃ y : Entity, ((«국회소관상임위원회» w y) ∧ Sym.«상대방» w e y)))))))))) }
 
@@ -1623,7 +1618,8 @@ def A27.I1 : SanctionB :=
     --| 부과 요건: 거짓부정수단면허취득 (x 가 거짓이나 부정한 방법으로 면허 또는 승무자격인정을 받음)
     trigger := fun w x => («거짓부정수단면허취득» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 선박직원법 · L001739.A27.I2 · 징역 (필수, 법원)
 def A27.I2 : SanctionB :=
@@ -1633,7 +1629,8 @@ def A27.I2 : SanctionB :=
     --| 부과 요건: 승무자격인정없이승무 (x 가 면허·승무자격인정 없이 y 를 선박직원으로 승무시킴)
     trigger := fun w x => (∃ y : Entity, («승무자격인정없이승무» w x y))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 선박직원법 · L001739.A27.I3 · 징역 (필수, 법원)
 def A27.I3 : SanctionB :=
@@ -1643,7 +1640,8 @@ def A27.I3 : SanctionB :=
     --| 부과 요건: 승무경력거짓증명 (x 가 승무경력을 거짓으로 증명하여 줌)
     trigger := fun w x => («승무경력거짓증명» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 선박직원법 · L001739.A27.I4 · 징역 (필수, 법원)
 def A27.I4 : SanctionB :=
@@ -1653,7 +1651,8 @@ def A27.I4 : SanctionB :=
     --| 부과 요건: 업무정지중승무 (x 가 업무정지처분 중인 y 를 선박직원으로 승무시킴)
     trigger := fun w x => (∃ y : Entity, («업무정지중승무» w x y))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 선박직원법 · L001739.A27.I5 · 징역 (필수, 법원)
 def A27.I5 : SanctionB :=
@@ -1663,7 +1662,8 @@ def A27.I5 : SanctionB :=
     --| 부과 요건: 해기사승무기준위반 (x 가 제11조제1항을 위반하여 y 를 승무시킴)
     trigger := fun w x => (∃ y : Entity, («해기사승무기준위반» w x y))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 선박직원법 · L001739.A27.I6 · 징역 (필수, 법원)
 def A27.I6 : SanctionB :=
@@ -1673,7 +1673,8 @@ def A27.I6 : SanctionB :=
     --| 부과 요건: 명령위반 (x 가 제12조제3항 또는 제17조제3항 명령을 위반함)
     trigger := fun w x => («명령위반» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 선박직원법 · L001739.A27.I7 · 징역 (필수, 법원)
 def A27.I7 : SanctionB :=
@@ -1683,7 +1684,8 @@ def A27.I7 : SanctionB :=
     --| 부과 요건: 면허증대여부당사용 (x 가 면허증·승무자격증을 대여하거나 부당 사용함)
     trigger := fun w x => («면허증대여부당사용» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 선박직원법 · L001739.A27.I8 · 징역 (필수, 법원)
 def A27.I8 : SanctionB :=
@@ -1693,7 +1695,8 @@ def A27.I8 : SanctionB :=
     --| 부과 요건: 대여부당사용알선 (x 가 면허증·승무자격증의 대여 또는 부당 사용을 알선함)
     trigger := fun w x => («대여부당사용알선» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 선박직원법 · L001739.A28.I1 · 벌금 (필수, 법원)
 def A28.I1 : SanctionB :=
@@ -1703,7 +1706,8 @@ def A28.I1 : SanctionB :=
     --| 부과 요건: 업무정지처분 (사람 x 에 대해 처분 i (업무정지)가 효력을 가짐), 선박직원승무 (x 가 사건 e 에서 선박직원으로 선박에 승무한 행위)
     trigger := fun w x => (∃ i e : Entity, ((«업무정지처분» w x i) ∧ («선박직원승무» w x e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 선박직원법 · L001739.A28.I2 · 벌금 (필수, 법원)
 def A28.I2 : SanctionB :=
@@ -1713,7 +1717,8 @@ def A28.I2 : SanctionB :=
     --| 부과 요건: 승무기준위반 (x 가 사건 e 에서 제14조의 승무 범위·승무기준을 위반하여 승무함)
     trigger := fun w x => (∃ e : Entity, («승무기준위반» w x e))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 선박직원법 · L001739 · 간주 «6급 항해사 또는 6급 기관사의 하위등급 해기사»
 def A4.P4 : Deeming :=

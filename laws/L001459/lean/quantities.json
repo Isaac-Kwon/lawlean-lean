@@ -1,0 +1,266 @@
+{
+ "counts": {
+  "index": 1,
+  "kept_kind": 5,
+  "ordinal": 1,
+  "typed": 11,
+  "typed_denotes": 2,
+  "typed_generic": 9
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3항인증",
+   "owner": "A5.N4",
+   "src": "L001459.A5.P4",
+   "status": "typed",
+   "stem": "□인증",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001459.A5.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제3항해당자",
+   "owner": "A9.N3",
+   "src": "L001459.A9.P3",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제3항해당자",
+   "owner": "A9.N4",
+   "src": "L001459.A9.P4",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제3항해당자",
+   "owner": "A18.N4",
+   "src": "L001459.A18.P4",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제18조제3항해당자",
+   "owner": "A19.N3",
+   "src": "L001459.A19.P3",
+   "status": "typed",
+   "stem": "□해당자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001459.A18.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "명령기한6개월이내",
+   "owner": "A20.N1",
+   "src": "L001459.A20.P1",
+   "status": "typed",
+   "stem": "명령기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "처분후1년이내",
+   "owner": "A20.N3",
+   "src": "L001459.A20.P3",
+   "status": "typed",
+   "stem": "처분후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제3자",
+   "owner": "A23.N1",
+   "src": "L001459.A23.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제25조제3항제4호부터제6호자",
+   "owner": "A26.N3",
+   "src": "L001459.A26.P3",
+   "status": "typed",
+   "stem": "□부터□자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001459.A25.P3.I4"
+    },
+    {
+     "t": "ref",
+     "uid": "L001459.A25.P3.I6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ot",
+   "name": "6개월이내",
+   "owner": "A27.N1",
+   "src": "L001459.A27.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제3항해당자",
+   "owner": "A34_4.N3",
+   "src": "L001459.A34_4.P3",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제3항해당자",
+   "owner": "A34_4.N4",
+   "src": "L001459.A34_4.P4",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제34조의4제3항대상자",
+   "owner": "A34_5.N3",
+   "src": "L001459.A34_5.P3",
+   "status": "typed",
+   "stem": "□대상자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001459.A34_4.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년이내",
+   "owner": "A34_6.N2",
+   "src": "L001459.A34_6.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제10조2항부적용",
+   "owner": "A35.N1",
+   "src": "L001459.A35",
+   "status": "typed",
+   "stem": "□부적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001459.A10.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제19조2항부적용",
+   "owner": "A35.N1",
+   "src": "L001459.A35",
+   "status": "typed",
+   "stem": "□부적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001459.A19.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "검사7일전",
+   "owner": "A41.N2",
+   "src": "L001459.A41.P2",
+   "status": "typed",
+   "stem": "검사□전",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "위반행위49",
+   "owner": "A50.N1",
+   "src": "L001459.A50",
+   "status": "index"
+  }
+ ]
+}

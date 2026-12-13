@@ -46,7 +46,8 @@ opaque «통보받음/1» : World → Entity → Prop
 opaque «통지/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Entity → Prop
 opaque «행정청» : World → Entity → Prop
-opaque «형기50년초과/1» : World → Entity → Prop
+
+opaque «형기□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -240,8 +241,6 @@ opaque «준용» : World → Entity → Entity → Prop
 
 opaque «구속규정» : World → Entity → Prop
 
-opaque «제3항사항» : World → Entity → Prop
-
 opaque «법원» : World → Entity → Prop
 
 opaque «선고자유형» : World → Entity → Entity → Prop
@@ -267,8 +266,6 @@ opaque «유기자유형» : World → Entity → Prop
 opaque «종신자유형» : World → Entity → Prop
 
 opaque «형기무기» : World → Entity → Entity → Prop
-
-opaque «형기50년초과» : World → Entity → Entity → Prop
 
 opaque «집행기간산입» : World → Entity → Entity → Entity → Prop
 
@@ -881,7 +878,7 @@ def A16.N1 : NormB (Entity × Entity) :=
     --| 행위: 집행형기 (c 는 국내이송수형자 x 에 대하여 집행할 자유형의 형기)
     act := fun w (x, c) => («집행형기» w c x)
     --| 면제: 유기자유형 (x 는 유기 자유형), 형기50년초과 (c 는 50년을 초과하는 형기)
-    exempt := fun w (x, c) => ((«유기자유형» w x) ∧ («형기50년초과/1» w c))
+    exempt := fun w (x, c) => ((«유기자유형» w x) ∧ («형기□» (.bound .gt (.period { years := 50 })) w c))
     --| 대체 이행: 종신자유형 (x 는 외국에서 선고되어 확정된 종신형인 자유형), 형기무기 (c 는 무기인 것으로 보는 형기)
     alt := fun w (x, c) => ((«종신자유형» w x) ∧ («형기무기» w c x)) }
 

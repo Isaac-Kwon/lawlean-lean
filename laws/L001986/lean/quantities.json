@@ -1,0 +1,283 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ceilings_differ": 1,
+  "ceilings_no_model_cap": 1,
+  "ref_unresolved": 1,
+  "typed": 9,
+  "typed_generic": 9,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 100000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 10
+      }
+     }
+    ]
+   ],
+   "id": "A56.P1",
+   "model_won": [],
+   "rule_won": [
+    100000000
+   ],
+   "src": "L001986.A56.P1",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A59.P1",
+   "model_won": [
+    0
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L001986.A59.P1",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A65.P2",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L001986.A65.P2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사업기금10억이상",
+   "owner": "A5.N1",
+   "src": "L001986.A5",
+   "status": "typed",
+   "stem": "사업기금□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 1000000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "출자1좌금액",
+   "owner": "A16.N4",
+   "src": "L001986.A16.P3.I2",
+   "status": "typed",
+   "stem": "출자□금액",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "좌"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제25조적용상속인",
+   "owner": "A26.N2",
+   "src": "L001986.A26.P2",
+   "status": "typed",
+   "stem": "□적용상속인",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001986.A25"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항제2호사유",
+   "owner": "A28.N3",
+   "src": "L001986.A28.P3",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001986.A28.P2.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "총회개회전10일",
+   "owner": "A29.N2",
+   "src": "L001986.A29.P1",
+   "status": "typed",
+   "stem": "총회개회전□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "사업연도종료후2년불행사",
+   "owner": "A30.N4",
+   "src": "L001986.A30.P4",
+   "status": "typed",
+   "stem": "사업연도종료후□불행사",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "상법353준용",
+   "owner": "A32.N1",
+   "reason": "digits not understood: '353'",
+   "src": "L001986.A32",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제6호의2죄",
+   "owner": "A40_2.N1",
+   "ref": {
+    "item": 6,
+    "item_branch": 2
+   },
+   "src": "L001986.A40_2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "10분의1이상",
+   "owner": "A41.N1",
+   "src": "L001986.A41.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 10,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제56조범죄미수",
+   "owner": "A57.N1",
+   "src": "L001986.A57",
+   "status": "typed",
+   "stem": "□범죄미수",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001986.A56"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항같음",
+   "owner": "A60.N2",
+   "src": "L001986.A60.P2",
+   "status": "typed",
+   "stem": "□같음",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001986.A60.P1"
+    }
+   ]
+  }
+ ]
+}

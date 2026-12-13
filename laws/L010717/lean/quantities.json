@@ -1,0 +1,82 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "미이행3개월",
+   "owner": "A5.N1",
+   "src": "L010717.A5.P1",
+   "status": "typed",
+   "stem": "미이행□",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "미이행1개월",
+   "owner": "A5.N2",
+   "src": "L010717.A5.P2",
+   "status": "typed",
+   "stem": "미이행□",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "제시기한7일이내",
+   "owner": "A8.N6",
+   "src": "L010717.A8.P4",
+   "status": "typed",
+   "stem": "제시기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 7,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "통고기한1개월이내",
+   "owner": "A8.N6",
+   "src": "L010717.A8.P4",
+   "status": "typed",
+   "stem": "통고기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

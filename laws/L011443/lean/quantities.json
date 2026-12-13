@@ -1,0 +1,227 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "typed": 10,
+  "typed_age": 5,
+  "typed_denotes": 2,
+  "typed_generic": 2,
+  "typed_span": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 3000000
+      }
+     }
+    ]
+   ],
+   "id": "A41.P1.I1",
+   "model_won": [
+    3000000
+   ],
+   "rule_won": [
+    3000000
+   ],
+   "src": "L011443.A41.P1.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 3000000
+      }
+     }
+    ]
+   ],
+   "id": "A41.P1.I2",
+   "model_won": [
+    3000000
+   ],
+   "rule_won": [
+    3000000
+   ],
+   "src": "L011443.A41.P1.I2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "undeclared",
+   "name": "18세미만",
+   "owner": "def:장애아동",
+   "src": "L011443.A2.I1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 18
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3년마다",
+   "owner": "A11.N1",
+   "src": "L011443.A11.P1",
+   "status": "typed",
+   "stem": "□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "기간30일",
+   "owner": "A14.N3",
+   "src": "L011443.A14.P3",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "undeclared",
+   "name": "만18세도달",
+   "owner": "A21.N3",
+   "src": "L011443.A21.P3",
+   "status": "typed",
+   "stem": "□도달",
+   "values": [
+    {
+     "t": "age",
+     "years": 18
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "undeclared",
+   "name": "만20세도달",
+   "owner": "A21.N3",
+   "src": "L011443.A21.P3",
+   "status": "typed",
+   "stem": "□도달",
+   "values": [
+    {
+     "t": "age",
+     "years": 20
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "undeclared",
+   "name": "만20세도달",
+   "owner": "A21.N3",
+   "src": "L011443.A21.P3",
+   "status": "typed",
+   "stem": "□도달",
+   "values": [
+    {
+     "t": "age",
+     "years": 20
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "18세",
+   "owner": "A25.N1",
+   "src": "L011443.A25",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "age",
+     "years": 18
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "90일",
+   "owner": "A38.N2",
+   "src": "L011443.A38.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 90,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "60일",
+   "owner": "A38.N2",
+   "src": "L011443.A38.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 60,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제24조의5위반",
+   "owner": "A41.P1.I1",
+   "src": "L011443.A41.P1.I1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011443.A24_5"
+    }
+   ]
+  }
+ ]
+}

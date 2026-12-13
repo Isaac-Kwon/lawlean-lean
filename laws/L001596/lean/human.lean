@@ -42,6 +42,11 @@ opaque «최고입찰가격» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «허위보고/1» : World → Entity → Prop
 
+opaque «□규정적용» : Quantity.Value → World → Entity → Prop
+opaque «□금액» : Quantity.Value → World → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Entity → Prop
+opaque «전□규정» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
@@ -244,8 +249,6 @@ opaque «적용» : World → Entity → Entity → Prop
 
 opaque «시행전매수» : World → Entity → Prop
 
-opaque «전5조규정» : World → Entity → Prop
-
 opaque «우선매각» : World → Entity → Entity → Prop
 
 opaque «연고자» : World → Entity → Prop
@@ -307,8 +310,6 @@ opaque «형법적용» : World → Entity → Entity → Entity → Prop
 opaque «형법129to134» : World → Entity → Prop
 
 opaque «형법136to137» : World → Entity → Prop
-
-opaque «제23조금액» : World → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
 
@@ -420,10 +421,6 @@ opaque «본장» : World → Entity → Prop
 
 opaque «임대관리받음» : World → Entity → Entity → Prop
 
-opaque «전2조규정적용» : World → Entity → Prop
-
-opaque «제15조규정적용» : World → Entity → Prop
-
 opaque «이사» : World → Entity → Entity → Prop
 
 opaque «공동관리인» : World → Entity → Prop
@@ -467,8 +464,6 @@ opaque «임대차관계» : World → Entity → Entity → Prop
 opaque «계약취소당함» : World → Entity → Entity → Prop
 
 opaque «관리계약포기» : World → Entity → Entity → Prop
-
-opaque «제23조조치» : World → Entity → Entity → Prop
 
 opaque «점유» : World → Entity → Entity → Prop
 
@@ -703,7 +698,7 @@ def A14.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 전5조규정 (제14조 기준 앞 다섯 조(제9조~제13조 등)의 규정 — 참조 해소가 ambiguous 이므로 범위 미확정), 적용 (규정 r 이 개체 x 에게 적용됨)
-    act := fun w x => (∃ r : Entity, ((«전5조규정» w r) ∧ («적용» w r x))) }
+    act := fun w x => (∃ r : Entity, ((«전□규정» (.ref "L001596.A5") w r) ∧ («적용» w r x))) }
 
 --| 귀속재산처리법 · L001596.A15 · 규범 N1 (declaration)
 --| 선순위 수혜자 열거 전체를 연고자 술어 하나로 압축; 주택 특칙 생략
@@ -833,7 +828,7 @@ def A18.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기관 (x 는 국가·지방자치단체 등의 기관)
     subject := fun w (x, c, m) => («기관» w x)
     --| 조건: 시가 (c 는 재산 i 의 매각계약 당시 시가), 제23조금액 (제23조의 금액 (계약 해제·포기시 조치 금액))
-    cond := fun w (x, c, m) => (∃ i : Entity, ((«시가» w c i) ∧ («제23조금액» w m)))
+    cond := fun w (x, c, m) => (∃ i : Entity, ((«시가» w c i) ∧ («□금액» (.ref "L001596.A23") w m)))
     --| 행위: 결정가격 (x 가 결정한 금액 m), 참작가감 (금액 m 을 기준 c 에 참작하여 가감함 (제23조 금액 참조))
     act := fun w (x, c, m) => (∃ d : Entity, ((«결정가격» w d m) ∧ («참작가감» w d c m))) }
 
@@ -1054,7 +1049,7 @@ def A29.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제15조규정적용 (x 는 귀속재산의 임대차 또는 관리에 제15조 규정이 적용되는 대상)
-    act := fun w x => («제15조규정적용» w x) }
+    act := fun w x => («□규정적용» (.ref "L001596.A15") w x) }
 
 --| 귀속재산처리법 · L001596.A30 · 규범 N1 (permission)
 --| 주체 행정청은 원문에 명시되지 않음; 중요한 귀속기업체에 대하여서 로만 적힘. 공동관리인 선정 규범(N1 의 첫 절)은 규칙판정으로 분해되어 별도 슬롯이 없음
@@ -1138,7 +1133,7 @@ def A36.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 계약취소당함 (c 는 사건 k 로 계약을 취소당한 자이다 (수동 피해: 제35조에 의한 취소)), 관리계약포기 (c 는 사건 k 로 임차 또는 관리계약을 포기한 자이다), 전업이주사유 (사건 k 의 사유가 전업·이주 등 그에 준하는 사정인지 여부 (불확정 개념)), 정상 (사안의 정상(사정) 을 고려한 조치 결정)
     cond := fun w (x, c, k) => ((«계약취소당함» w x k) ∨ ((«관리계약포기» w x k) ∧ (Sym.evaluative2 "기타로 인하여" "L001596.A36" w k x) ∧ (Sym.evaluative2 "그 정상" "L001596.A23" w k x)))
     --| 행위: 적용 (규정 r 이 개체 x 에게 적용됨), 제23조조치 (c 는 제23조 각 호의 조치(보증금 반환, 비용 상환, 이익 납부 등) 중 하나이다)
-    act := fun w (x, c, k) => (∃ e : Entity, ((«적용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ («제23조조치» w c k))) }
+    act := fun w (x, c, k) => (∃ e : Entity, ((«적용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ («□조치» (.ref "L001596.A23") w c k))) }
 
 --| 귀속재산처리법 · L001596.A36_2 · 규범 N1 (power)
 --| 행정청(주체)이 부과징수할 수 있음; 행정청 주체는 원문에 명시되지 않음
@@ -1208,6 +1203,7 @@ def A41.N1 : SanctionB :=
     --| 부과 요건: 귀속재산관련사무 (사건 a 가 귀속재산의 임차, 관리 또는 매각에 관한 사무다), 고의 (x 는 행위 y 의 결과를 인식·의욕하였다 (고의). 형법 제13조와 같은 기호), 허위보고 (x 가 사건 e 로 허위보고 또는 허위진술을 했다)
     trigger := fun w x => (∃ a : Entity, ((«귀속재산관련사무/1» w a) ∧ Sym.«행위자» w a x ∧ («고의» w x a) ∧ (∃ e : Entity, ((«허위보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a))))
     capOk := fun w x m => (True → m ≤ 150000)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 end Lawlean.Sym.L001596

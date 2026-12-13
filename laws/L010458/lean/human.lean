@@ -34,7 +34,6 @@ opaque «배심원9» : World → Entity → Prop
 opaque «배심원참여/2» : World → Entity → Entity → Prop
 opaque «배제결정/1» : World → Entity → Prop
 opaque «법원공무원» : World → Entity → Prop
-opaque «변론종결후14일이내» : World → Entity → Prop
 opaque «변호인/1» : World → Entity → Prop
 opaque «보장» : World → Entity → Prop
 opaque «비밀누설/3» : World → Entity → Entity → Entity → Prop
@@ -90,6 +89,13 @@ opaque «해임결정검토» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 opaque «회부결정/2» : World → Entity → Entity → Prop
+
+opaque «□단서결정» : Quantity.Value → World → Entity → Prop
+opaque «□부족» : Quantity.Value → World → Entity → Prop
+opaque «기한□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «배심원□» : Quantity.Value → World → Entity → Prop
+opaque «변론종결후□» : Quantity.Value → World → Entity → Prop
+opaque «예비배심원□» : Quantity.Value → World → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
 
@@ -445,8 +451,6 @@ opaque «거주» : World → Entity → Entity → Prop
 
 opaque «관할구역» : World → Entity → Entity → Prop
 
-opaque «만20세이상» : World → Entity → Prop
-
 opaque «지방법원장» : World → Entity → Prop
 
 opaque «행정안전부장관» : World → Entity → Prop
@@ -535,8 +539,6 @@ opaque «무작위방법» : World → Entity → Prop
 
 opaque «배심원후보자확정» : World → Entity → Prop
 
-opaque «예비배심원2인이상» : World → Entity → Prop
-
 opaque «선서» : World → Entity → Prop
 
 opaque «해임결정» : World → Entity → Entity → Prop
@@ -567,11 +569,7 @@ opaque «추가선정» : World → Entity → Entity → Prop
 
 opaque «남은배심원계속진행» : World → Entity → Entity → Prop
 
-opaque «배심원5인미만» : World → Entity → Prop
-
 opaque «1인부족» : World → Entity → Prop
-
-opaque «2인이상부족» : World → Entity → Prop
 
 opaque «동의획득» : World → Entity → Entity → Prop
 
@@ -837,10 +835,6 @@ opaque «청탁» : World → Entity → Entity → Entity → Prop
 
 opaque «직무» : World → Entity → Prop
 
-opaque «징역2년이하» : World → Entity → Prop
-
-opaque «벌금500만원이하» : World → Entity → Prop
-
 opaque «위협행위» : World → Entity → Entity → Prop
 
 opaque «피고사건» : World → Entity → Prop
@@ -881,7 +875,7 @@ def «대상사건» : World → Entity → Prop :=
 
 --| 국민의 형사재판 참여에 관한 법률 · L010458.A16 · 정의 «배심원자격»
 def «배심원자격» : World → Entity → Prop :=
-  fun w x => ((«만20세이상» w x) ∧ («국민» w x))
+  fun w x => ((Quantity.ageIs .ge 20 w x) ∧ («국민» w x))
 
 --| 국민의 형사재판 참여에 관한 법률 · L010458.A1 · 규범 N1 (declaration)
 --| 목적 선언 조항으로 의무·권한 규범 아님
@@ -976,7 +970,7 @@ def A6.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => True
     --| 조건: 결정 (x 는 결정)
-    cond := fun w (x, e) => ((«결정» w e) ∧ («제1항단서결정» w e))
+    cond := fun w (x, e) => ((«결정» w e) ∧ («□단서결정» (.ref "L010458.A6.P1") w e))
     --| 행위: 불복가능 (결정 x 에 대하여 불복이 허용되는 상태)
     act := fun w (x, e) => ¬ («불복가능» w e) }
 
@@ -987,7 +981,7 @@ def A6.N4 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (a, e) => True
     --| 조건: 소송행위 (x 는 소송행위)
-    cond := fun w (a, e) => ((«소송행위» w a) ∧ («제1항단서결정» w e) ∧ («선행» w a e))
+    cond := fun w (a, e) => ((«소송행위» w a) ∧ («□단서결정» (.ref "L010458.A6.P1") w e) ∧ («선행» w a e))
     --| 행위: 소송행위효력유지 (소송행위 a 의 효력이 결정 e 이후에도 영향을 받지 않음)
     act := fun w (a, e) => («소송행위효력유지» w a e) }
 
@@ -1308,7 +1302,7 @@ def A22.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 요청받음 (x 는 사건 e 의 요청을 받았다), 지방법원장 (x 는 지방법원장), 요청 (사건 e 로 y 에게 x 가 요청한다)
     cond := fun w (x, y, e, c, a) => ((«요청받음» w x a) ∧ Sym.«행위자» w a x ∧ (∃ auto4 : Entity, ((«지방법원장» w auto4) ∧ Sym.«상대방» w a auto4)) ∧ («요청» w a x))
     --| 행위: 송부 (사건 e 로 자료 c 를 상대에게 송부), 지방법원장 (x 는 지방법원장), 주민등록자료 (x 는 주민등록자료), 30일이내 (사건 a 로부터 사건 e 까지 30일 이내)
-    act := fun w (x, y, e, c, a) => (∃ e : Entity, ((«송부/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«지방법원장» w auto5) ∧ Sym.«상대방» w e auto5)) ∧ Sym.«내용» w e c ∧ («주민등록자료» w c) ∧ (Sym.timely "30일 이내에" "L010458.A22.P2" w a e))) }
+    act := fun w (x, y, e, c, a) => (∃ e : Entity, ((«송부/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«지방법원장» w auto5) ∧ Sym.«상대방» w e auto5)) ∧ Sym.«내용» w e c ∧ («주민등록자료» w c) ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 국민의 형사재판 참여에 관한 법률 · L010458.A22.P3 · 규범 N3 (declaration)
 def A22.N3 : NormB (Entity × Entity) :=
@@ -1421,7 +1415,7 @@ def A26.N1 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 선정기일 (x 는 배심원 선정기일), 배심원후보자 (x 는 배심원후보자), 명부 (x 는 배심원후보자의 성명·성별·출생연도가 기재된 명부), 성명성별출생연도기재 (명부 y 에 배심원후보자의 성명·성별·출생연도가 기재되어 있음)
     cond := fun w (x, m, d, e, z, v) => ((«선정기일» w d) ∧ («배심원후보자» w z) ∧ («명부» w m) ∧ («성명성별출생연도기재» w m z))
     --| 행위: 송부 (사건 e 로 자료 c 를 상대에게 송부), 기한2일전 (사건 a 가 선정기일 e 의 2일 전까지 이루어짐), 검사 (x 는 검사), 변호인 (x 는 피의자·피고인 y 의 변호인)
-    act := fun w (x, m, d, e, z, v) => (∃ e : Entity, ((«송부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ (Sym.timely "선정기일의 2일 전까지" "L010458.A26.P1" w e d) ∧ (∀ v : Entity, (((«검사» w v) ∨ («변호인/1» w v)) → Sym.«상대방» w e v)))) }
+    act := fun w (x, m, d, e, z, v) => (∃ e : Entity, ((«송부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ («기한□전» (.period { days := 2 }) w e d) ∧ (∀ v : Entity, (((«검사» w v) ∨ («변호인/1» w v)) → Sym.«상대방» w e v)))) }
 
 --| 국민의 형사재판 참여에 관한 법률 · L010458.A26.P2 · 규범 N2 (obligation)
 --| 질문표 사본 교부 사건의 상대방은 검사와 변호인 전원; 선정기일 d 는 N1 과 같은 기일로 가정
@@ -1594,7 +1588,7 @@ def A31.N4 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, e) => («법원» w x)
     --| 조건: 예비배심원2인이상 (예비배심원이 2인 이상인 상태)
-    cond := fun w (x, e) => («예비배심원2인이상» w x)
+    cond := fun w (x, e) => («예비배심원□» (.bound .ge (.count 2 "인")) w x)
     --| 행위: 순번결정 (사건 e 로 예비배심원들의 순번을 정함)
     act := fun w (x, e) => (∃ e2 : Entity, ((«순번결정/1» w e2) ∧ Sym.«행위자» w e2 x)) }
 
@@ -1728,7 +1722,7 @@ def A34.N3 : NormB (Entity × Entity) :=
     --| 행위: 남은배심원계속진행 (법원 x 가 사건 y 를 남은 배심원만으로 계속 국민참여재판 진행하는 결정을 함)
     act := fun w (x, k) => (∃ e : Entity, ((«남은배심원계속진행» w x k) ∧ Sym.«행위자» w e x))
     --| 면제: 배심원5인미만 (배심원이 5인 미만이 되는 상태)
-    exempt := fun w (x, k) => («배심원5인미만» w k) }
+    exempt := fun w (x, k) => («배심원□» (.bound .lt (.count 5 "인")) w k) }
 
 --| 국민의 형사재판 참여에 관한 법률 · L010458.A34.P2.I1 · 규범 N4 (obligation)
 def A34.N4 : NormB (Entity × Entity) :=
@@ -1748,7 +1742,7 @@ def A34.N5 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, k) => («법원» w x)
     --| 조건: 2인이상부족 (2인 이상의 배심원이 부족한 상태)
-    cond := fun w (x, k) => («2인이상부족» w k)
+    cond := fun w (x, k) => («□부족» (.bound .ge (.count 2 "인")) w k)
     --| 행위: 동의획득 (법원 x 가 검사·피고인·변호인 y 의 동의를 받음)
     act := fun w (x, k) => (∃ e : Entity, ((«동의획득» w e k) ∧ Sym.«행위자» w e x)) }
 
@@ -2159,7 +2153,7 @@ def A48.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 특별사정 (특별한 사정이 있는 경우)
     cond := fun w (x, y, a) => (OT.evaluative "특별한 사정" "L010458.A40.P1" w y)
     --| 행위: 선고기일지정 (x 가 변론종결 후 기일을 지정함)
-    act := fun w (x, y, a) => (∃ e : Entity, ((«선고기일지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto24 : Entity, ((«변론종결후14일이내» w auto24) ∧ («기한» w e auto24))))) }
+    act := fun w (x, y, a) => (∃ e : Entity, ((«선고기일지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto24 : Entity, ((«변론종결후□» (.bound .le (.period { days := 14 })) w auto24) ∧ («기한» w e auto24))))) }
 
 --| 국민의 형사재판 참여에 관한 법률 · L010458.A48.P4 · 규범 N4 (obligation)
 def A48.N4 : NormB (Entity × Entity × Entity) :=
@@ -2398,7 +2392,8 @@ def A57.P1 : SanctionB :=
     --| 부과 요건: 위협행위 (x 가 y 에게 겁을 주거나 불안감을 조성하는 위협행위를 함), 피고사건 (x 는 피고사건), 배심원 (x 는 이 법에 따라 형사재판에 참여하도록 선정된 사람), 예비배심원 (x 는 예비배심원), 친족 (x 는 y 의 친족 (배우자·혈족·인척))
     trigger := fun w x => (∃ z : Entity, (∃ e k : Entity, (((«위협행위» w e x) ∧ Sym.«행위자» w e x ∧ («피고사건» w k) ∧ (∃ y : Entity, ((«배심원» w y) ∧ Sym.«상대방» w e y))) ∨ (∃ y : Entity, ((«예비배심원» w y) ∧ Sym.«상대방» w e y)) ∨ (∃ y : Entity, ((«친족» w y z) ∧ Sym.«상대방» w e y)))))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 국민의 형사재판 참여에 관한 법률 · L010458.A58.P1 · 형벌 (필수, 법원)
 def A58.P1 : SanctionB :=
@@ -2408,7 +2403,8 @@ def A58.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A58.N1 w (x, c, e)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 --| 국민의 형사재판 참여에 관한 법률 · L010458.A59.P1 · 형벌 (필수, 법원)
 def A59.P1 : SanctionB :=
@@ -2418,7 +2414,8 @@ def A59.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A59.N1 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국민의 형사재판 참여에 관한 법률 · L010458 · 간주 «해임»
 def A6.P3 : Deeming :=

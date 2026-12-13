@@ -29,6 +29,8 @@ opaque «출석요구/1» : World → Entity → Prop
 opaque «해당» : World → Entity → Entity → Prop
 opaque «회의» : World → Entity → Prop
 
+opaque «□기능» : Quantity.Value → World → Entity → Prop
+
 opaque «국가» : World → Entity → Prop
 
 opaque «국가과학기술자문회의설치» : World → Entity → Prop
@@ -122,10 +124,6 @@ opaque «출석요구» : World → Entity → Entity → Prop
 opaque «발언허용» : World → Entity → Prop
 
 opaque «기능수행» : World → Entity → Prop
-
-opaque «제2조제1호기능» : World → Entity → Prop
-
-opaque «제2조제2호기능» : World → Entity → Prop
 
 opaque «회의록» : World → Entity → Prop
 
@@ -482,7 +480,7 @@ def A5.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 기능수행 (사건 e 는 기능을 수행하는 것), 제2조제1호기능
-    act := fun w x => (∃ e : Entity, ((«기능수행» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«제2조제1호기능» w auto3) ∧ Sym.«내용» w e auto3)))) }
+    act := fun w x => (∃ e : Entity, ((«기능수행» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«□기능» (.ref "L000776.A2.I1") w auto3) ∧ Sym.«내용» w e auto3)))) }
 
 --| 국가과학기술자문회의법 · L000776.A5.P4 · 규범 N7 (declaration)
 --| 구성 선언 (20명 이하)
@@ -505,7 +503,7 @@ def A5.N8 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 기능수행 (사건 e 는 기능을 수행하는 것), 제2조제2호기능
-    act := fun w x => (∃ e : Entity, ((«기능수행» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«제2조제2호기능» w auto4) ∧ Sym.«내용» w e auto4)))) }
+    act := fun w x => (∃ e : Entity, ((«기능수행» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«□기능» (.ref "L000776.A2.I2") w auto4) ∧ Sym.«내용» w e auto4)))) }
 
 --| 국가과학기술자문회의법 · L000776.A5.P5 · 규범 N9 (declaration)
 def A5.N9 : NormB (Entity × Entity) :=

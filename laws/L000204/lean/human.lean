@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000204
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «결과보고/1» : World → Entity → Prop
 opaque «고려결정/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «공개» : World → Entity → Prop
@@ -73,6 +72,8 @@ opaque «행정소송제기/1» : World → Entity → Prop
 opaque «행정심판청구/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «형평유지/1» : World → Entity → Prop
+
+opaque «□포기가능» : Quantity.Value → World → Entity → Prop
 
 opaque «사회보장에관한권리» : World → Entity → Prop
 
@@ -761,17 +762,17 @@ opaque «위임전문기관» : World → Entity → Prop
 def «위임전문기관».delegated : Delegated Unit :=
   { src := "L000204.A44.P2.I3", instrument := "대통령령", what := "그 밖에 대통령령으로 정하는 전문기관 또는 단체" }
 
---| 사회보장기본법 · L000204.A3.I2 · 정의 «사회보험»
-def «사회보험» : World → Entity → Prop :=
-  fun w x => ((«제도» w x) ∧ («대처» w x))
+--| 사회보장기본법 · L000204.A3.I3 · 정의 «공공부조»
+def «공공부조» : World → Entity → Prop :=
+  fun w x => ((«제도» w x) ∧ («최저생활보장» w x))
 
 --| 사회보장기본법 · L000204.A3.I4 · 정의 «사회서비스»
 def «사회서비스» : World → Entity → Prop :=
   fun w x => ((«제도» w x) ∧ («삶의질지원» w x))
 
---| 사회보장기본법 · L000204.A3.I3 · 정의 «공공부조»
-def «공공부조» : World → Entity → Prop :=
-  fun w x => ((«제도» w x) ∧ («최저생활보장» w x))
+--| 사회보장기본법 · L000204.A3.I2 · 정의 «사회보험»
+def «사회보험» : World → Entity → Prop :=
+  fun w x => ((«제도» w x) ∧ («대처» w x))
 
 --| 사회보장기본법 · L000204.A3.I1 · 정의 «사회보장»
 def «사회보장» : World → Entity → Prop :=
@@ -1169,7 +1170,7 @@ def A14.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 포기 (사건 e 로 개체 y 를 포기함)
     act := fun w (x, e, y) => ¬ («포기» w e x)
     --| 면제: 제1항포기가능 (제1항 포기 허용 상황이 아닌 특칙 조건)
-    exempt := fun w (x, e, y) => (OT.evaluative "제1항에도 불구하고" "L000204.A14.P1" w e) }
+    exempt := fun w (x, e, y) => («□포기가능» (.ref "L000204.A14.P1") w e) }
 
 --| 사회보장기본법 · L000204.A15 · 규범 N1 (permission)
 def A15.N1 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1356,7 +1357,7 @@ def A21.N4 : NormB (Entity) :=
     --| 조건: 위원 (x 는 위원회 y 의 위원)
     cond := fun w x => (∃ y : Entity, («위원» w y x))
     --| 행위: 임기 (사람 x 의 임기 y)
-    act := fun w x => (∃ y : Entity, (∃ auto2 : Entity, ((«2년» w auto2) ∧ («임기» w y auto2))))
+    act := fun w x => (∃ y : Entity, (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 2 })) ∧ («임기» w y auto2))))
     --| 면제: 공무원 (x 는 공무원), 임기 (사람 x 의 임기 y), 재임기간 (x 는 공무원인 위원의 재임 기간)
     exempt := fun w x => (∃ y : Entity, ((«공무원» w y) ∧ ((«임기» w y y) ∧ («재임기간» w y)))) }
 

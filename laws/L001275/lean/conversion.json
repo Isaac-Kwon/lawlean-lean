@@ -1,12 +1,44 @@
 {
  "entries": [
   {
-   "ident": "T3gaewolinae",
-   "term": "<<3개월이내>>"
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
   },
   {
-   "ident": "T6gaewolinae",
-   "term": "<<6개월이내>>"
+   "ident": "QNaejiQJeokyong",
+   "term": "<<□내지□적용>>"
+  },
+  {
+   "ident": "QBonmunjeokyong",
+   "term": "<<□본문적용>>"
+  },
+  {
+   "ident": "QUigyeongu",
+   "term": "<<□의경우>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJeokyongbaeje",
+   "term": "<<□적용배제>>"
+  },
+  {
+   "ident": "QJeongbojegong",
+   "term": "<<□정보제공>>"
+  },
+  {
+   "ident": "QJeungmyeongsayu",
+   "term": "<<□증명사유>>"
+  },
+  {
+   "ident": "QJeungseo",
+   "term": "<<□증서>>"
+  },
+  {
+   "ident": "QChoktak",
+   "term": "<<□촉탁>>"
   },
   {
    "ident": "Gaip",
@@ -233,8 +265,8 @@
    "term": "<<공증담당변호사/2>>"
   },
   {
-   "ident": "Gongjeungdamdangbyeonhosa1myeongjanryu",
-   "term": "<<공증담당변호사1명잔류>>"
+   "ident": "GongjeungdamdangbyeonhosaQJanryu",
+   "term": "<<공증담당변호사□잔류>>"
   },
   {
    "ident": "Gongjeungdamdangbyeonhosawiban",
@@ -489,8 +521,8 @@
    "term": "<<글자수위치>>"
   },
   {
-   "ident": "Geupbak27jo3hang",
-   "term": "<<급박27조3항>>"
+   "ident": "GeupbakQ",
+   "term": "<<급박□>>"
   },
   {
    "ident": "Geupbaksayugijae",
@@ -531,14 +563,6 @@
   {
    "ident": "Gijaesahang",
    "term": "<<기재사항>>"
-  },
-  {
-   "ident": "Gihan15ilinae",
-   "term": "<<기한15일이내>>"
-  },
-  {
-   "ident": "Gihan30ilinae",
-   "term": "<<기한30일이내>>"
   },
   {
    "ident": "Nalin",
@@ -2121,6 +2145,10 @@
    "term": "<<임명신청/1>>"
   },
   {
+   "ident": "ImmyeongilhuQ",
+   "term": "<<임명일후□>>"
+  },
+  {
    "ident": "Immyeongjangttoneuningajeung",
    "term": "<<임명장또는인가증>>"
   },
@@ -2149,8 +2177,8 @@
    "term": "<<자본금>>"
   },
   {
-   "ident": "Jabongeum10eokmiman",
-   "term": "<<자본금10억미만>>"
+   "ident": "JabongeumQ",
+   "term": "<<자본금□>>"
   },
   {
    "ident": "Jasu",
@@ -2437,60 +2465,8 @@
    "term": "<<제15조준용>>"
   },
   {
-   "ident": "Je16jojeokyong",
-   "term": "<<제16조적용>>"
-  },
-  {
-   "ident": "Je16jojeokyongbaeje",
-   "term": "<<제16조적용배제>>"
-  },
-  {
-   "ident": "Je17jo3hangbonmunjeokyong",
-   "term": "<<제17조3항본문적용>>"
-  },
-  {
-   "ident": "Je19joje3hanggyeongu",
-   "term": "<<제19조제3항경우>>"
-  },
-  {
-   "ident": "Je1hanguigyeongu",
-   "term": "<<제1항의경우>>"
-  },
-  {
-   "ident": "Je1hangje2hojeongbojegong",
-   "term": "<<제1항제2호정보제공>>"
-  },
-  {
-   "ident": "Je1hangjeungseo",
-   "term": "<<제1항증서>>"
-  },
-  {
-   "ident": "Je1hangchoktak",
-   "term": "<<제1항촉탁>>"
-  },
-  {
-   "ident": "Je21jo",
-   "term": "<<제21조>>"
-  },
-  {
-   "ident": "Je21jojeokyong",
-   "term": "<<제21조적용>>"
-  },
-  {
    "ident": "Je27jo1hang2hangjunyong",
    "term": "<<제27조1항2항준용>>"
-  },
-  {
-   "ident": "Je27jonaeji31jojeokyong",
-   "term": "<<제27조내지31조적용>>"
-  },
-  {
-   "ident": "Je30jojunyong",
-   "term": "<<제30조준용>>"
-  },
-  {
-   "ident": "Je31jojeungmyeongsayu",
-   "term": "<<제31조증명사유>>"
   },
   {
    "ident": "Je3jajeongbo",
@@ -2509,20 +2485,8 @@
    "term": "<<제3자허락필요법률행위>>"
   },
   {
-   "ident": "Je41joje2hangjunyong",
-   "term": "<<제41조제2항준용>>"
-  },
-  {
    "ident": "Je6jang",
    "term": "<<제6장>>"
-  },
-  {
-   "ident": "Je72jo",
-   "term": "<<제72조>>"
-  },
-  {
-   "ident": "Je73jo",
-   "term": "<<제73조>>"
   },
   {
    "ident": "Jecheoksayuchinjok",
@@ -2589,20 +2553,8 @@
    "term": "<<준용대상27조1항2항>>"
   },
   {
-   "ident": "Junyongdaesang30jo",
-   "term": "<<준용대상30조>>"
-  },
-  {
    "ident": "Junyongdaesang31jo1hang2hang",
    "term": "<<준용대상31조1항2항>>"
-  },
-  {
-   "ident": "Junyongdaesang31jo2hang",
-   "term": "<<준용대상31조2항>>"
-  },
-  {
-   "ident": "Junyongdaesang43jo3hang",
-   "term": "<<준용대상43조3항>>"
   },
   {
    "ident": "Junyongdaesanggyujeong",
@@ -2637,12 +2589,8 @@
    "term": "<<증명서류>>"
   },
   {
-   "ident": "Jeungmyeongiteum27jo2hang",
-   "term": "<<증명있음27조2항>>"
-  },
-  {
-   "ident": "Jeungmyeongiteum31jo2hang",
-   "term": "<<증명있음31조2항>>"
+   "ident": "JeungmyeongiteumQ",
+   "term": "<<증명있음□>>"
   },
   {
    "ident": "Jeungseo",
@@ -3197,8 +3145,8 @@
    "term": "<<친족이었던>>"
   },
   {
-   "ident": "Tongsanjaejikgigan10nyeonisang",
-   "term": "<<통산재직기간10년이상>>"
+   "ident": "TongsanjaejikgiganQ",
+   "term": "<<통산재직기간□>>"
   },
   {
    "ident": "Tongyeok",

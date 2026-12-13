@@ -15,7 +15,6 @@ opaque «구청장» : World → Entity → Prop
 opaque «구축운영/1» : World → Entity → Prop
 opaque «국외» : World → Entity → Prop
 opaque «군수» : World → Entity → Prop
-opaque «기초급여액의100분의20» : World → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Entity → Prop
 opaque «까지» : World → Entity → Entity → Prop
 opaque «담보제공/1» : World → Entity → Prop
@@ -45,6 +44,9 @@ opaque «특별자치시장» : World → Entity → Prop
 opaque «특별자치시장·특별자치도지사·시장·군수·구청장» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
+
+opaque «국외체류□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기초급여액의□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -324,8 +326,6 @@ opaque «실형수용» : World → Entity → Entity → Prop
 
 opaque «사망추정» : World → Entity → Prop
 
-opaque «국외체류60일이상» : World → Entity → Entity → Prop
-
 opaque «특별시장군수구청장» : World → Entity → Prop
 
 opaque «서면통지» : World → Entity → Entity → Prop
@@ -379,8 +379,6 @@ opaque «행사» : World → Entity → Entity → Prop
 opaque «소멸» : World → Entity → Prop
 
 opaque «장애인연금산정» : World → Entity → Prop
-
-opaque «10원미만» : World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -675,7 +673,7 @@ def A6.N4 : NormB (Entity × Entity) :=
     --| 조건: 수급권자 (x 는 수급권을 가진 사람), 배우자 (x 는 y 의 배우자), 기초급여 (x 는 기초급여)
     cond := fun w (x, y) => (∃ z : Entity, ((«수급권자» w y) ∧ («배우자» w y z) ∧ («기초급여» w y) ∧ («기초급여» w z)))
     --| 행위: -
-    act := fun w (x, y) => (∃ e : Entity, ((«감액» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto5 : Entity, ((«기초급여액의100분의20» w auto5) ∧ Sym.«내용» w e auto5)))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«감액» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto5 : Entity, ((«기초급여액의□» (.ratio (mkRat 20 100)) w auto5) ∧ Sym.«내용» w e auto5)))) }
 
 --| 장애인연금법 · L011181.A6.P5 · 규범 N5 (permission)
 def A6.N5 : NormB (Entity × Entity) :=
@@ -921,7 +919,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 특별시장군수구청장 (x 는 특별자치시장·특별자치도지사·시장·군수·구청장)
     subject := fun w (x, y, e) => («특별시장군수구청장» w x)
     --| 조건: 수급자 (x 는 장애인연금을 받는 사람), 실형수용 (x 가 금고 이상 실형을 선고받고 교정시설 또는 치료감호시설에 수용 중임), 사망추정 (x 가 행방불명·실종 등으로 사망한 것으로 추정됨), 국외체류60일이상 (수급자 x 의 국외 체류기간이 60일 이상 지속됨 (기간 a))
-    cond := fun w (x, y, e) => ((«수급자» w y) ∧ ((«실형수용» w y x) ∨ («사망추정» w y) ∨ (∃ a : Entity, («국외체류60일이상» w y a))))
+    cond := fun w (x, y, e) => ((«수급자» w y) ∧ ((«실형수용» w y x) ∨ («사망추정» w y) ∨ (∃ a : Entity, («국외체류□» (.bound .ge (.period { days := 60 })) w y a))))
     --| 행위: 지급정지 (x 는 장애인연금 지급 정지)
     act := fun w (x, y, e) => (∃ e : Entity, («지급정지/2» w e y)) }
 
@@ -1022,7 +1020,7 @@ def A20_2.N1 : NormB (Entity) :=
     --| 조건: 장애인연금산정 (x 는 이 법에 따라 지급하거나 환수할 장애인연금의 금액 등을 산정하는 경우)
     cond := fun w x => («장애인연금산정» w x)
     --| 행위: 10원미만 (x 는 10원 미만의 금액)
-    act := fun w x => ((«10원미만» w x) → ¬ («계산» w x)) }
+    act := fun w x => ((Quantity.denotes w x (.bound .lt (.money 10))) → ¬ («계산» w x)) }
 
 --| 장애인연금법 · L011181.A21 · 규범 N1 (constitutive)
 --| 부담 주체는 국가, 특별시·광역시·도, 특별자치시·특별자치도·시·군·구 등 열거된 기관
@@ -1122,7 +1120,8 @@ def A25.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A25.N1 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 장애인연금법 · L011181.A25.P2 · 형벌 (필수, 법원)
 def A25.P2 : SanctionB :=
@@ -1132,7 +1131,8 @@ def A25.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A25.N2 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 장애인연금법 · L011181.A25.P3 · 형벌 (필수, 법원)
 def A25.P3 : SanctionB :=
@@ -1142,7 +1142,8 @@ def A25.P3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a y : Entity, (Sym.NormB.violatedBy A25.N3 w (x, y, a)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 장애인연금법 · L011181 · 간주 «제8조제1항에 따른 신청»
 def A10_2.P4 : Deeming :=

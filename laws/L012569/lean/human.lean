@@ -82,6 +82,11 @@ opaque «협력지원/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 
+opaque «□단위» : Quantity.Value → World → Entity → Prop
+opaque «□위반시행» : Quantity.Value → World → Entity → Entity → Prop
+opaque «개발구역면적□» : Quantity.Value → World → Entity → Prop
+opaque «동의총수□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «해양산업클러스터목적» : World → Entity → Prop
 
 opaque «화물처리기능축소» : World → Entity → Prop
@@ -151,8 +156,6 @@ opaque «다른법률계획» : World → Entity → Prop
 opaque «국회» : World → Entity → Prop
 
 opaque «수립» : World → Entity → Entity → Prop
-
-opaque «5년단위» : World → Entity → Prop
 
 opaque «의견청취» : World → Entity → Prop
 
@@ -345,8 +348,6 @@ opaque «시도지사» : World → Entity → Prop
 opaque «해양수산부장관» : World → Entity → Prop
 
 opaque «개발사업시행자지정» : World → Entity → Entity → Prop
-
-opaque «지정일이후2년» : World → Entity → Entity → Prop
 
 opaque «준하는사유» : World → Entity → Prop
 
@@ -578,8 +579,6 @@ opaque «개발계획준수» : World → Entity → Entity → Prop
 
 opaque «실시계획준수» : World → Entity → Entity → Prop
 
-opaque «제1항위반시행» : World → Entity → Entity → Prop
-
 opaque «권고조치» : World → Entity → Entity → Entity → Prop
 
 opaque «대통령령정함방법» : World → Entity → Prop
@@ -699,10 +698,6 @@ opaque «개발계획기간내» : World → Entity → Entity → Prop
 opaque «세목포함개발계획» : World → Entity → Prop
 
 opaque «매입» : World → Entity → Entity → Prop
-
-opaque «개발구역면적3분의2이상» : World → Entity → Prop
-
-opaque «동의총수2분의1이상» : World → Entity → Entity → Prop
 
 opaque «공동시행자» : World → Entity → Prop
 
@@ -985,7 +980,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 조건: 기본계획 (x 는 기본계획이다)
     cond := fun w (x, a) => («기본계획» w a)
     --| 행위: 수립 (사건 e 로 개체 x 를 수립함), 5년단위 (e 는 5년 단위로 이루어진 사건)
-    act := fun w (x, a) => (∃ e : Entity, ((«수립» w e a) ∧ Sym.«행위자» w e x ∧ («5년단위» w e))) }
+    act := fun w (x, a) => (∃ e : Entity, ((«수립» w e a) ∧ Sym.«행위자» w e x ∧ («□단위» (.period { years := 5 }) w e))) }
 
 --| 해양산업클러스터의 지정 및 육성 등에 관한 특별법 · L012569.A6.P2 · 규범 N2 (obligation)
 --| 시ㆍ도지사 의견청취, 관계 중앙행정기관장 협의, 해양수산발전위원회 심의 중 명시된 두 절차를 기호화; 협의 절차는 vocab 미선언으로 생략
@@ -1914,7 +1909,7 @@ def A26.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, i, a) => («시도지사» w x)
     --| 조건: 개발사업시행자 (x 는 개발사업시행자), 제1항위반시행 (x 가 제26조제1항을 위반하여 개발사업 i 를 시행함), 개발사업 (x 는 해양산업클러스터 개발사업)
-    cond := fun w (x, i, a) => ((«개발사업시행자» w a) ∧ («제1항위반시행» w a i) ∧ («개발사업» w i))
+    cond := fun w (x, i, a) => ((«개발사업시행자» w a) ∧ («□위반시행» (.ref "L012569.A26.P1") w a i) ∧ («개발사업» w i))
     --| 행위: 권고조치 (사건 e 는 시ㆍ도지사 x 가 개발사업시행자 y 에게 의무이행 권고 등 조치를 취하는 행위), 필요한조치 (의무이행 권고 등 필요한 조치 (불확정 개념)), 대통령령정함방법 (대통령령으로 정하는 바에 따른 조치 방법)
     act := fun w (x, i, a) => (∃ e : Entity, ((«권고조치» w e x a) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e a ∧ Sym.«대상» w e i ∧ (OT.evaluative "필요한 조치" "L012569.A26.P2" w e) ∧ («대통령령정함방법» w e))) }
 
@@ -2155,7 +2150,7 @@ def A31.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재결신청 (x 는 사업시행자, y 는 재결 신청 행위)
     cond := fun w (x, y, e) => ((«재결신청» w e x) ∧ Sym.«대상» w e y)
     --| 행위: 매입 (x 가 토지 y 를 매입한 상태), 개발구역면적3분의2이상 (x 는 개발구역 토지 면적의 3분의 2 이상에 해당하는 토지 집합), 동의총수2분의1이상 (x 는 토지소유자 총수의 2분의 1 이상이 동의한 상태)
-    act := fun w (x, y, e) => ((«매입» w x y) ∧ («개발구역면적3분의2이상» w y) ∧ («동의총수2분의1이상» w x y))
+    act := fun w (x, y, e) => ((«매입» w x y) ∧ («개발구역면적□» (.bound .ge (.ratio (mkRat 2 3))) w y) ∧ («동의총수□» (.bound .ge (.ratio (mkRat 1 2))) w x y))
     --| 면제: 공동시행자 (x 는 제25조제1항제1호~제3호 해당 개발사업시행자 및 공동시행자)
     exempt := fun w (x, y, e) => («공동시행자» w x) }
 
@@ -2430,7 +2425,8 @@ def A42.P1.I2 : SanctionB :=
     --| 부과 요건: 검사거부방해기피 (x 가 제37조제1항에 따른 검사를 거부ㆍ방해 또는 기피한다)
     trigger := fun w x => («검사거부방해기피» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 해양산업클러스터의 지정 및 육성 등에 관한 특별법 · L012569 · 간주 «지정ㆍ수립ㆍ승인 또는 변경이 각각 있은 것»
 def A13.P1 : Deeming :=

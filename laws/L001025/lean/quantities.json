@@ -1,0 +1,268 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "index": 1,
+  "ordinal": 6,
+  "typed": 9,
+  "typed_denotes": 1,
+  "typed_generic": 8
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A38.P1.I2_2",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L001025.A38.P1.I2_2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A38.P1.I3",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L001025.A38.P1.I3",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "ext",
+   "name": "업무2",
+   "owner": "A3.N1",
+   "src": "L001025.A3.P1",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "기간경과3년",
+   "owner": "A6.N1",
+   "src": "L001025.A6",
+   "status": "typed",
+   "stem": "기간경과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "기간경과2년",
+   "owner": "A6.N1",
+   "src": "L001025.A6",
+   "status": "typed",
+   "stem": "기간경과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "기간경과3년",
+   "owner": "A6.N1",
+   "src": "L001025.A6",
+   "status": "typed",
+   "stem": "기간경과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "기간경과3년",
+   "owner": "A6.N1",
+   "src": "L001025.A6",
+   "status": "typed",
+   "stem": "기간경과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "기간경과3년",
+   "owner": "A6.N1",
+   "src": "L001025.A6",
+   "status": "typed",
+   "stem": "기간경과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10년",
+   "owner": "A9.N1",
+   "src": "L001025.A9.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1차시험면제",
+   "owner": "A9.N1",
+   "src": "L001025.A9.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제2차시험과목면제",
+   "owner": "A9.N2",
+   "src": "L001025.A9.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1차시험면제",
+   "owner": "A9.N3",
+   "src": "L001025.A9.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제2차시험과목면제",
+   "owner": "A9.N3",
+   "src": "L001025.A9.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1차시험합격",
+   "owner": "A9.N5",
+   "src": "L001025.A9.P5",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1차시험면제",
+   "owner": "A9.N5",
+   "src": "L001025.A9.P5",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "2명이상행정사",
+   "owner": "A14.N2",
+   "src": "L001025.A14.P2",
+   "status": "typed",
+   "stem": "□행정사",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "신고기한10일",
+   "owner": "A14.N5",
+   "src": "L001025.A14.P3",
+   "status": "typed",
+   "stem": "신고기한□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조업무",
+   "owner": "A21_2.N1",
+   "src": "L001025.A21_2.P1",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001025.A2"
+    }
+   ]
+  }
+ ]
+}

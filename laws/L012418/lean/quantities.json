@@ -1,0 +1,43 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_denotes": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "지정제7조",
+   "owner": "def:과학기술유공자",
+   "src": "L012418.A2.I2",
+   "status": "typed",
+   "stem": "지정□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012418.A7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A5.N1",
+   "src": "L012418.A5.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  }
+ ]
+}

@@ -19,6 +19,8 @@ opaque «통지/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «협조요청따름/1» : World → Entity → Prop
 
+opaque «미□» : Quantity.Value → World → Entity → Prop
+
 opaque «정부» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -32,8 +34,6 @@ opaque «기관» : World → Entity → Prop
 opaque «사람» : World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
-
-opaque «미만16세» : World → Entity → Prop
 
 opaque «협약적용» : World → Entity → Prop
 
@@ -221,7 +221,7 @@ def «법무부령».delegated : Delegated Unit :=
 
 --| 헤이그 국제아동탈취협약 이행에 관한 법률 · L011723.A2.P1.I1 · 정의 «아동»
 def «아동» : World → Entity → Prop :=
-  fun w x => ((«사람» w x) ∧ («미만16세» w x) ∧ («협약적용» w x))
+  fun w x => ((«사람» w x) ∧ («미□» (.age 16) w x) ∧ («협약적용» w x))
 
 --| 헤이그 국제아동탈취협약 이행에 관한 법률 · L011723.A2.P1.I2 · 정의 «중앙당국»
 def «중앙당국» : World → Entity → Prop :=
@@ -437,7 +437,7 @@ def A14.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, a, e) => («법원» w x)
     --| 조건: 아동반환사건 (x 는 협약에 따른 아동반환사건), 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부)), 결정도달 (사건 a 에 대해 법원 x 가 결정에 이른 상태), 6주이내 (사건 a 의 기산점부터 6주 이내 경과 여부 (기산점 판단은 원문 그대로))
-    cond := fun w (x, a, e) => ((«아동반환사건» w a) ∧ («법원» w x) ∧ ¬ («결정도달» w x a) ∧ (Sym.evaluative2 "6주 이내" "L011723.A14" w a e))
+    cond := fun w (x, a, e) => ((«아동반환사건» w a) ∧ («법원» w x) ∧ ¬ («결정도달» w x a) ∧ (Quantity.span .le ({ weeks := 6 }) w a e))
     --| 행위: 지연이유 (x 는 결정 지연의 이유), 신청인 (x 는 사건 a 의 청구인 또는 법무부장관 신청인), 서면 (e 는 서면으로 한 통지 행위)
     act := fun w (x, a, e) => (∃ c : Entity, ((«지연이유» w c) ∧ (∃ z : Entity, ((«신청인» w z a) ∧ («서면» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«내용» w e c)))) }
 

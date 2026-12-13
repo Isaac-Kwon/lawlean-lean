@@ -53,6 +53,8 @@ opaque Hyeopjo1 : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
 opaque Hyoyuljeokchujin : World → Entity → Prop
 
+opaque SidodangQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Gugangbogeon : World → Entity → Prop
 
 opaque Guganggeongangjeungjingyehoek : World → Entity → Prop
@@ -130,8 +132,6 @@ opaque Chigwawisaengsa : World → Entity → Prop
 opaque Inryeokgisuljaejeongjiwon : World → Entity → Entity → Prop
 
 opaque Gwangyegigwandanche : World → Entity → Prop
-
-opaque Jiyeokbogeonbeopje16jo : World → Entity → Prop
 
 opaque Sigungucheongjang : World → Entity → Prop
 
@@ -336,8 +336,6 @@ opaque Jeongbogongyuhyeopryeok : World → Entity → Entity → Prop
 opaque Jangaeinguganghwanjajinryo : World → Entity → Entity → Prop
 
 opaque Jangaeinguganghwanja : World → Entity → Prop
-
-opaque Sidodang1gaesoisang : World → Entity → Entity → Prop
 
 opaque Witak : World → Entity → Entity → Entity → Prop
 
@@ -778,7 +776,7 @@ def A15_2.N5 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e, c, r) => (Sidojisa w x)
     cond := fun w (x, e, c, r) => (∃ b : Entity, ((Igyeongu w b) ∧ (∃ r : Entity, ((Sido w r) ∧ (Gwonyeokjangaeingugangjinryosenteo w c)))))
-    act := fun w (x, e, c, r) => (∃ e : Entity, ((Seolchiunyeong w e c) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (Sidodang1gaesoisang w c r))) }
+    act := fun w (x, e, c, r) => (∃ e : Entity, ((Seolchiunyeong w e c) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (SidodangQ (.bound .ge (.count 1 "개소")) w c r))) }
 
 def A15_2.N6 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L002020.A15_2.P3"

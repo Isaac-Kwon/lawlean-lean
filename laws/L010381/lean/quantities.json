@@ -1,0 +1,63 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 1,
+  "typed_generic": 1,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "건곤감리4괘",
+   "owner": "A7.N1",
+   "reason": "digits not understood: '4'",
+   "src": "L010381.A7.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "건곤감리4괘",
+   "owner": "A7.N4",
+   "reason": "digits not understood: '4'",
+   "src": "L010381.A7.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "3대2",
+   "owner": "A7.N5",
+   "src": "L010381.A7.P3",
+   "status": "typed",
+   "stem": "□2",
+   "values": [
+    {
+     "n": 3,
+     "t": "count",
+     "unit": "대"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A9.N1",
+   "src": "L010381.A9.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A9.N1",
+   "src": "L010381.A9.P1",
+   "status": "index"
+  }
+ ]
+}

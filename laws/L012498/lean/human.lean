@@ -27,6 +27,8 @@ opaque «추진실적/1» : World → Entity → Prop
 opaque «특수외국어교육진흥필요사항» : World → Entity → Prop
 opaque «평가/1» : World → Entity → Prop
 
+opaque «□지정학교» : Quantity.Value → World → Entity → Prop
+
 opaque «교육기반» : World → Entity → Prop
 
 opaque «교육기회» : World → Entity → Prop
@@ -60,8 +62,6 @@ opaque «어학지식교육» : World → Entity → Prop
 opaque «특수외국어전문지식구사» : World → Entity → Prop
 
 opaque «학교» : World → Entity → Prop
-
-opaque «제8조지정학교» : World → Entity → Prop
 
 opaque «초중등교원특수외국어교육담당» : World → Entity → Prop
 
@@ -247,7 +247,7 @@ def «특수외국어전문인력» : World → Entity → Prop :=
 
 --| 특수외국어 교육 진흥에 관한 법률 · L012498.A2.I4 · 정의 «특수외국어전문교육기관»
 def «특수외국어전문교육기관» : World → Entity → Prop :=
-  fun w x => ((«학교» w x) ∧ («제8조지정학교» w x))
+  fun w x => ((«학교» w x) ∧ («□지정학교» (.ref "L012498.A8") w x))
 
 --| 특수외국어 교육 진흥에 관한 법률 · L012498.A2.I5 · 정의 «특수외국어교원»
 def «특수외국어교원» : World → Entity → Prop :=

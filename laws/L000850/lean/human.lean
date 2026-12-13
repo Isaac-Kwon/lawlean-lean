@@ -56,6 +56,12 @@ opaque «학원설립·운영자» : World → Entity → Prop
 opaque «효력상실/3» : World → Entity → Entity → Entity → Prop
 opaque «휴원/1» : World → Entity → Prop
 
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «등록말소후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임원교체□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제4호벌금면제» : World → Entity → Prop
+
 opaque «행위» : World → Entity → Prop
 
 opaque «장소» : World → Entity → Prop
@@ -245,10 +251,6 @@ opaque «결격사유» : World → Entity → Entity → Prop
 opaque «임원결격» : World → Entity → Entity → Prop
 
 opaque «효력상실» : World → Entity → Entity → Prop
-
-opaque «제4호벌금면제» : World → Entity → Prop
-
-opaque «임원교체3개월» : World → Entity → Entity → Prop
 
 opaque «정부» : World → Entity → Prop
 
@@ -504,16 +506,6 @@ opaque «청문실시» : World → Entity → Entity → Prop
 
 opaque «원격교습» : World → Entity → Prop
 
-opaque «제4조제3항적용» : World → Entity → Prop
-
-opaque «제5조적용» : World → Entity → Prop
-
-opaque «제7조적용» : World → Entity → Prop
-
-opaque «제8조적용» : World → Entity → Prop
-
-opaque «제16조제2항적용» : World → Entity → Prop
-
 --| 학원의 설립ㆍ운영 및 과외교습에 관한 법률 · L000850.A2.I1 · 정의 «학원»
 def «학원» : World → Entity → Prop :=
   fun w x => ((«사인» w x) ∧ («교습시설» w x))
@@ -706,7 +698,7 @@ def A6.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 교육감 (x 는 교육감)
     subject := fun w (x, e, y) => («교육감» w x)
     --| 조건: 등록말소처분 (사건 k 는 제17조제1항에 따른 등록말소처분 (대상 학원 y)), 동일장소 (장소 l 이 학원 y 의 장소와 같음), 동일교습과정 (장소 l 에서 학원 y 가 교습하는 교습과정이 대상 처분의 교습과정과 동일함), 등록말소후1년이내 (1년 이내), 교습정지처분 (사건 k 는 제17조제1항에 따른 교습정지처분 (대상 학원 y))
-    cond := fun w (x, e, y) => (∃ l k : Entity, (((«등록말소처분» w k y) ∧ («동일장소» w l y) ∧ («동일교습과정» w l y) ∧ (Sym.evaluative2 "1년 이내" "L000850.A6.P6.I1" w k e)) ∨ (∃ k : Entity, ((«교습정지처분» w k y) ∧ («동일교습과정» w l y)))))
+    cond := fun w (x, e, y) => (∃ l k : Entity, (((«등록말소처분» w k y) ∧ («동일장소» w l y) ∧ («동일교습과정» w l y) ∧ («등록말소후□» (.bound .le (.period { years := 1 })) w k e)) ∨ (∃ k : Entity, ((«교습정지처분» w k y) ∧ («동일교습과정» w l y)))))
     --| 행위: 등록거부 (사건 e 는 교육감이 제1항 등록을 거부하는 행위)
     act := fun w (x, e, y) => (∃ e : Entity, ((«등록거부» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -771,7 +763,7 @@ def A9.N2 : NormB (Entity × Entity) :=
     --| 행위: 효력상실 (사건 e 로 x 의 등록 y 가 효력을 잃음)
     act := fun w (x, e) => (∃ e2 : Entity, («효력상실/3» w e2 x e))
     --| 면제: 제4호벌금면제 (제1항제4호의 경우에 해당함), 임원결격 (법인 x 의 임원 y 가 제1호부터 제6호의2 사유에 해당함), 임원교체3개월 (법인 x 가 사유 발생일부터 3개월 이내에 해당 임원 y 를 바꾸어 선임함)
-    exempt := fun w (x, e) => ((«제4호벌금면제» w x) ∨ (∃ j : Entity, ((«임원결격» w x j) ∧ («임원교체3개월» w x j)))) }
+    exempt := fun w (x, e) => ((«제4호벌금면제» w x) ∨ (∃ j : Entity, ((«임원결격» w x j) ∧ («임원교체□» (.period { months := 3 }) w x j)))) }
 
 --| 학원의 설립ㆍ운영 및 과외교습에 관한 법률 · L000850.A10.P1 · 규범 N1 (obligation)
 --| 원문 신고 대상은 폐원; 교육부령 위임은 교육부령정함으로 표시
@@ -1185,6 +1177,6 @@ def A24.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제4조제3항적용 (제4조제3항(보험·공제 가입 등 안전조치 의무)이 적용되는 것), 제5조적용 (제5조(교육환경의 정화 등)가 적용되는 것), 제7조적용 (제7조(조건부 설립등록)가 적용되는 것), 제8조적용 (제8조(시설기준)가 적용되는 것), 제16조제2항적용 (제16조제2항(교습시간 설정)이 적용되는 것)
-    act := fun w x => (¬ («제4조제3항적용» w x) ∧ ¬ («제5조적용» w x) ∧ ¬ («제7조적용» w x) ∧ ¬ («제8조적용» w x) ∧ ¬ («제16조제2항적용» w x)) }
+    act := fun w x => (¬ («□적용» (.ref "L000850.A4.P3") w x) ∧ ¬ («□적용» (.ref "L000850.A5") w x) ∧ ¬ («□적용» (.ref "L000850.A7") w x) ∧ ¬ («□적용» (.ref "L000850.A8") w x) ∧ ¬ («□적용» (.ref "L000850.A16.P2") w x)) }
 
 end Lawlean.Sym.L000850

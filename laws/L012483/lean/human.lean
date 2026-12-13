@@ -10,7 +10,6 @@ open Lawlean Lawlean.Sym
 opaque «관계인» : World → Entity → Prop
 opaque «국토교통부장관승인» : World → Entity → Prop
 opaque «규정» : World → Entity → Prop
-opaque «금액500억원» : World → Entity → Prop
 opaque «누설/1» : World → Entity → Prop
 opaque «다음사업연도» : World → Entity → Prop
 opaque «도용/1» : World → Entity → Prop
@@ -30,11 +29,14 @@ opaque «자본금/1» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «적립금/1» : World → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
-opaque «제12조업무수행» : World → Entity → Prop
-opaque «제12조업무수행필요경비» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «주식분할/1» : World → Entity → Prop
 opaque «준용» : World → Entity → Entity → Prop
+
+opaque «□업무수행» : Quantity.Value → World → Entity → Prop
+opaque «□업무수행필요경비» : Quantity.Value → World → Entity → Prop
+opaque «□에따른과태료» : Quantity.Value → World → Entity → Prop
+opaque «금액□» : Quantity.Value → World → Entity → Prop
 
 opaque «한국부동산원설립» : World → Entity → Prop
 
@@ -230,8 +232,6 @@ opaque «차입가능» : World → Entity → Entity → Prop
 
 opaque «보조가능» : World → Entity → Entity → Prop
 
-opaque «제12조업무» : World → Entity → Prop
-
 opaque «감정평가법인» : World → Entity → Prop
 
 opaque «준비금» : World → Entity → Entity → Prop
@@ -322,8 +322,6 @@ opaque «과태료한도500만원» : World → Entity → Nat
 
 opaque «부과징수» : World → Entity → Entity → Prop
 
-opaque «제1항에따른과태료» : World → Entity → Prop
-
 --| 한국부동산원법 · L012483.A1 · 규범 N1 (constitutive)
 --| 설립은 이 법에 의하여 효력이 생긴다는 구성적 규정
 def A1.N1 : NormB (Entity) :=
@@ -381,7 +379,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 자본금 (x 는 회사 y 의 자본금)
-    act := fun w (x, c) => ((«자본금» w c x) ∧ («금액500억원» w c)) }
+    act := fun w (x, c) => ((«자본금» w c x) ∧ («금액□» (.money 50000000000) w c)) }
 
 --| 한국부동산원법 · L012483.A4.P2 · 규범 N2 (permission)
 --| 주주 모집 총액은 자본금의 2분의 1을 넘을 수 없음
@@ -698,7 +696,7 @@ def A13.N1 : NormB (Entity × Entity) :=
     --| 주체: 부동산원 (x 는 부동산원 (한국부동산원법상 법인))
     subject := fun w (x, y) => («부동산원» w x)
     --| 조건: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조)), 감정평가법인 (x 는 감정평가 및 감정평가사에 관한 법률에 따른 감정평가법인)
-    cond := fun w (x, y) => ((«법인» w y) ∧ («제12조업무수행» w y) ∧ ¬ («감정평가법인» w y))
+    cond := fun w (x, y) => ((«법인» w y) ∧ («□업무수행» (.ref "L012483.A12") w y) ∧ ¬ («감정평가법인» w y))
     --| 행위: 출자가능 (x 가 법인 y 에 자본금의 전부 또는 일부를 출자할 수 있는 상태)
     act := fun w (x, y) => («출자가능» w x y) }
 
@@ -720,7 +718,7 @@ def A13.N3 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, y) => («국가» w x)
     --| 조건: 부동산원 (x 는 부동산원 (한국부동산원법상 법인))
-    cond := fun w (x, y) => ((«부동산원» w y) ∧ («제12조업무수행필요경비» w y))
+    cond := fun w (x, y) => ((«부동산원» w y) ∧ («□업무수행필요경비» (.ref "L012483.A12") w y))
     --| 행위: 보조가능 (x 가 y 에 대하여 경비를 예산 범위에서 보조할 수 있는 상태)
     act := fun w (x, y) => («보조가능» w x y) }
 
@@ -912,7 +910,7 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, e, f) => («국토교통부장관» w x)
     --| 조건: 제1항에따른과태료 (x 는 제21조 제1항에 따른 과태료)
-    cond := fun w (x, e, f) => («제1항에따른과태료» w f)
+    cond := fun w (x, e, f) => («□에따른과태료» (.ref "L012483.A21.P1") w f)
     --| 행위: 부과징수 (사건 e 에서 x 가 과태료 f 를 부과·징수함)
     act := fun w (x, e, f) => (∃ e : Entity, (Sym.«행위자» w e x ∧ Sym.«대상» w e f ∧ («부과징수» w e x))) }
 
@@ -924,7 +922,8 @@ def A19 : SanctionB :=
     --| 부과 요건: 비밀 (x 는 직무상 알게 된 비밀), 직무상알게됨 (x 가 직무상 비밀 i 를 알게 됨), 누설 (행위자 x 가 비밀 i 를 누설한 사건), 도용 (행위자 x 가 비밀 i 를 도용(盜用)한 사건)
     trigger := fun w x => (∃ a i : Entity, ((«비밀» w i) ∧ («직무상알게됨» w x i) ∧ ((«누설» w a i) ∨ («도용» w a i)) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i))
     capOk := fun w x m => ((∃ b : Entity, ((«징역» w b) ∧ («형» w b))) → m ≤ 0) ∧ ((∃ b : Entity, ((«벌금» w b) ∧ («형» w b))) → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한국부동산원법 · L012483.A21.P1 · 과태료 (필수, 국토교통부장관)
 def A21.P1 : SanctionB :=
@@ -934,7 +933,8 @@ def A21.P1 : SanctionB :=
     --| 부과 요건: 한국감정원명칭 (y 는 한국감정원이라는 명칭), 명칭사용 (x 가 명칭 y 를 사용하는 행위), 유사명칭 (y 는 한국감정원·한국부동산원과 유사한 명칭)
     trigger := fun w x => (∃ y : Entity, ((«한국감정원명칭» w y) ∧ («명칭사용» w x y) ∧ (OT.evaluative "이와 유사한 명칭" "L012483.A8" w y)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 한국부동산원법 · L012483.A20 · 간주 «공무원»
 def A20 : Deeming :=

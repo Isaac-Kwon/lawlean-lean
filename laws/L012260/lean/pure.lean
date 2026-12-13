@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012260
 open Lawlean Lawlean.Sym
 
-opaque T11myeongisang15myeongiha : World → Entity → Prop
 opaque Ganseomyeong1 : World → Entity → Prop
 opaque Gaejeong1 : World → Entity → Prop
 opaque Gonggae1 : World → Entity → Prop
@@ -34,7 +33,6 @@ opaque Jaejeongwiwonhoeseungin1 : World → Entity → Prop
 opaque Jaejeongwiwonhoejechul1 : World → Entity → Prop
 opaque Jaejechul1 : World → Entity → Prop
 opaque Jeonchuldaesang : World → Entity → Prop
-opaque Je5hangje2hosimuiuigyeolgyeolgwa : World → Entity → Prop
 opaque Jejeong1 : World → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Jonjung3 : World → Entity → Entity → Entity → Prop
@@ -45,6 +43,9 @@ opaque Jiphaengdoengyeongbi : World → Entity → Prop
 opaque Cheombu1 : World → Entity → Prop
 opaque Pyeonseong1 : World → Entity → Prop
 opaque Hoseon3 : World → Entity → Entity → Entity → Prop
+
+opaque QQ : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque QSimuiuigyeolgyeolgwa : Quantity.Value → World → Entity → Prop
 
 opaque Hyeong : World → Entity → Prop
 
@@ -587,7 +588,7 @@ def A8.N2 : NormB (Entity) :=
     kind := .declaration
     subject := fun w x => (Jaejeongwiwonhoe w x)
     cond := fun w x => True
-    act := fun w x => (∃ auto4 : Entity, ((T11myeongisang15myeongiha w auto4) ∧ (Jaejeongwiwonhoewiwonsu w x auto4))) }
+    act := fun w x => (∃ auto4 : Entity, ((QQ (.bound .ge (.count 11 "명")) (.bound .le (.count 15 "명")) w auto4) ∧ (Jaejeongwiwonhoewiwonsu w x auto4))) }
 
 def A8.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L012260.A8.P2"
@@ -684,7 +685,7 @@ def A8.N16 : NormB (Entity × Entity × Entity) :=
   { src := "L012260.A8.P6"
     kind := .obligation
     subject := fun w (x, e, y) => (Gukripdaehakuijang w x)
-    cond := fun w (x, e, y) => (Je5hangje2hosimuiuigyeolgyeolgwa w y)
+    cond := fun w (x, e, y) => (QSimuiuigyeolgyeolgwa (.ref "L012260.A8.P5.I2") w y)
     act := fun w (x, e, y) => (∃ e : Entity, (Ttareuda3 w e x y)) }
 
 def A8.N17 : NormB (Entity × Entity × Entity) :=

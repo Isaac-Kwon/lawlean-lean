@@ -119,6 +119,11 @@ opaque «협의종료/1» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
 opaque «활용시행/4» : World → Entity → Entity → Entity → Entity → Prop
 
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□자» : Quantity.Value → World → Entity → Prop
+opaque «그날부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «변경후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «지하개발» : World → Entity → Prop
 
 opaque «안전관리체계» : World → Entity → Prop
@@ -438,8 +443,6 @@ opaque «현지조사» : World → Entity → Prop
 
 opaque «승인기관장» : World → Entity → Prop
 
-opaque «제16조제2항자» : World → Entity → Prop
-
 opaque «통보사항정하기» : World → Entity → Entity → Prop
 def «통보사항정하기».delegated : Delegated Unit :=
   { src := "L012468.A20.P4", instrument := "대통령령", what := "착공후지하안전조사의 조사항목·조사기간·실시자격·서 작성방법·통보방법" }
@@ -590,8 +593,6 @@ opaque «등록기준미달» : World → Entity → Prop
 
 opaque «결격사유해당» : World → Entity → Prop
 
-opaque «임원교체6개월» : World → Entity → Entity → Prop
-
 opaque «준수사항위반» : World → Entity → Prop
 
 opaque «시정명령두차례» : World → Entity → Entity → Prop
@@ -697,8 +698,6 @@ opaque «점검결과» : World → Entity → Prop
 opaque «시장군수구청장» : World → Entity → Prop
 
 opaque «관할구역지하시설물» : World → Entity → Entity → Prop
-
-opaque «연1회이상» : World → Entity → Entity → Prop
 
 opaque «실태점검» : World → Entity → Entity → Prop
 
@@ -1047,14 +1046,6 @@ opaque «등록증명의대여» : World → Entity → Prop
 opaque «보고자료거부» : World → Entity → Prop
 
 opaque «비밀누설도용» : World → Entity → Prop
-
-opaque «징역2년» : World → Entity → Prop
-
-opaque «벌금2천만원» : World → Entity → Prop
-
-opaque «징역1년» : World → Entity → Prop
-
-opaque «벌금1천만원» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -1803,7 +1794,7 @@ def A20.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관), 승인기관장 (x 는 지하안전평가 등에 승인등을 하는 기관의 장)
     subject := fun w (x, z, c) => ((«국토교통부장관» w x) ∨ («승인기관장» w x))
     --| 조건: 통보받음 (사건 e 는 지방자치단체의 장 x 가 사고발생 사실을 통보받은 사건), 제16조제2항자 (x 는 제16조제2항 각 호의 자 (검토·현지조사 의뢰 대상))
-    cond := fun w (x, z, c) => ((«통보받음» w x c) ∧ («제16조제2항자» w z) ∧ («필요함» w x))
+    cond := fun w (x, z, c) => ((«통보받음» w x c) ∧ («□자» (.ref "L012468.A16.P2") w z) ∧ («필요함» w x))
     --| 행위: 의뢰 (사건 e 는 현지조사 등을 상대방에게 의뢰하는 행위)
     act := fun w (x, z, c) => (∃ e : Entity, ((«의뢰/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«내용» w e c)) }
 
@@ -2100,7 +2091,7 @@ def A25.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 등록사항변경 (사건 e 는 등록사항 변경), 등록사항
     cond := fun w (x, e, a) => ((«등록사항변경» w e x) ∧ («등록사항» w e))
     --| 행위: 신고 (사건 e 는 신고), 시도지사 (x 는 시ㆍ도지사), 변경후30일이내 (사건 a 에서 e 까지 30일 이내)
-    act := fun w (x, e, a) => (∃ y : Entity, (∃ f : Entity, ((«신고/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («시도지사» w y) ∧ (Sym.timely "그 날부터 30일 이내" "L012468.A25.P3" w e f)))) }
+    act := fun w (x, e, a) => (∃ y : Entity, (∃ f : Entity, ((«신고/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («시도지사» w y) ∧ («변경후□» (.bound .le (.period { days := 30 })) w e f)))) }
 
 --| 지하안전관리에 관한 특별법 · L012468.A25.P4 · 규범 N5 (permission)
 def A25.N5 : NormB (Entity × Entity) :=
@@ -2243,7 +2234,7 @@ def A29.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 통지받음 (x 가 통지 e 를 받았거나 그 사실을 알았다), 대행계약 (x 는 지하안전평가등의 대행계약)
     cond := fun w (x, e, g, a) => ((«통지받음» w x e) ∧ («대행계약» w g) ∧ Sym.«상대방» w g x)
     --| 행위: 해지 (x 는 계속적 계약의 해지), 그날부터30일이내 (사건 a 로부터 사건 e 까지 30일 이내)
-    act := fun w (x, e, g, a) => ((«해지/2» w a g) ∧ Sym.«행위자» w a x ∧ (Sym.evaluative2 "그 날부터 30일 이내" "L012468.A29.P2" w e a)) }
+    act := fun w (x, e, g, a) => ((«해지/2» w a g) ∧ Sym.«행위자» w a x ∧ («그날부터□» (.bound .le (.period { days := 30 })) w e a)) }
 
 --| 지하안전관리에 관한 특별법 · L012468.A29.P4 · 규범 N5 (prohibition)
 --| 계속 업무자가 처분 전 계약 외의 대행계약을 새로 체결하는 것 금지
@@ -2349,7 +2340,7 @@ def A34.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 관할구역지하시설물 (x 는 개체 y 의 관할 구역에 있는 지하시설물 및 주변 지반)
     cond := fun w (x, i, e) => («관할구역지하시설물» w x i)
     --| 행위: 실태점검 (사건 e 는 안전관리 실태 점검), 연1회이상 (사건 e 는 연 1회 이상 실시)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«실태점검/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («연1회이상» w e i)))
+    act := fun w (x, i, e) => (∃ e : Entity, ((«실태점검/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («□» (.bound .ge (.freq 1 { years := 1 })) w e i)))
     --| 면제: 검토 (사건 e 는 내용 c 를 검토하는 행위), 지반침하우려없음 (x 는 검토 결과 지반침하의 우려가 없다고 판단된 상태)
     exempt := fun w (x, i, e) => (∃ d : Entity, ((«검토/1» w d) ∧ Sym.«행위자» w d x ∧ Sym.«대상» w d i ∧ («지반침하우려없음» w i))) }
 
@@ -3022,7 +3013,8 @@ def A53.P1 : SanctionB :=
     --| 부과 요건: 공사중지명령이행안함 (x 는 제19조제3항 또는 제21조제3항에 따른 공사중지명령을 이행하지 아니한 자)
     trigger := fun w x => (∃ b : Entity, («공사중지명령이행안함» w b))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 지하안전관리에 관한 특별법 · L012468.A54.P1 · 형벌 (필수, 법원)
 def A54.P1 : SanctionB :=

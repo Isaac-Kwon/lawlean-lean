@@ -67,7 +67,6 @@ opaque «적정대가제공/1» : World → Entity → Prop
 opaque «전문가의견청취/1» : World → Entity → Prop
 opaque «전문성제고» : World → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
-opaque «제1항요청/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제한» : World → Entity → Entity → Prop
 opaque «조치명령/2» : World → Entity → Entity → Prop
@@ -97,6 +96,11 @@ opaque «허위작성요구/1» : World → Entity → Prop
 opaque «현지조사의뢰/1» : World → Entity → Prop
 opaque «협의된사업계획변경» : World → Entity → Entity → Prop
 opaque «협의의견통보받음/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□요청» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□요청/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□이» : Quantity.Value → World → Entity → Prop
+opaque «□통보수령» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «사전예측평가» : World → Entity → Entity → Prop
 
@@ -302,8 +306,6 @@ opaque «첨부» : World → Entity → Entity → Prop
 
 opaque «해양이용협의» : World → Entity → Entity → Prop
 
-opaque «제1항요청» : World → Entity → Entity → Prop
-
 opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "협의서 제출 방법" }
@@ -476,8 +478,6 @@ opaque «이의신청접수» : World → Entity → Entity → Prop
 opaque «타당성검토» : World → Entity → Prop
 
 opaque «사업계획제외» : World → Entity → Entity → Prop
-
-opaque «제2항통보수령» : World → Entity → Entity → Prop
 
 opaque «경유» : World → Entity → Entity → Prop
 
@@ -764,8 +764,6 @@ opaque «폐업» : World → Entity → Prop
 opaque «휴업» : World → Entity → Prop
 
 opaque «휴업기간» : World → Entity → Entity → Prop
-
-opaque «2년이» : World → Entity → Prop
 
 opaque «초과» : World → Entity → Entity → Prop
 
@@ -1075,7 +1073,7 @@ def «사업기간내미시행» : World → Entity → Entity → Prop :=
 
 --| 해양이용영향평가법 · L014562.A37 · 정의 «휴업기간상한»
 def «휴업기간상한» : World → Entity → Prop :=
-  fun w g => (∃ b : Entity, ((«2년이» w b) ∧ («초과» w g b)))
+  fun w g => (∃ b : Entity, ((«□이» (.period { years := 2 }) w b) ∧ («초과» w g b)))
 
 --| 해양이용영향평가법 · L014562.A51 · 정의 «벌칙적용공무원의제»
 def «벌칙적용공무원의제» : World → Entity → Prop :=
@@ -1538,7 +1536,7 @@ def A11.N3 : NormB (Entity × Entity) :=
     --| 주체: 처분기관 (x 는 처분기관(처분기관의 장))
     subject := fun w (x, e) => («처분기관» w x)
     --| 조건: 제1항요청 (e 는 제1항에 따른 협의 요청 사건)
-    cond := fun w (x, e) => («제1항요청» w e x)
+    cond := fun w (x, e) => («□요청» (.ref "L014562.A11.P1") w e x)
     --| 행위: 의견 (x 는 협의서에 첨부되는 의견), 첨부 (e 는 개체 y 를 첨부하는 사건)
     act := fun w (x, e) => (∃ o : Entity, ((«의견» w o) ∧ («첨부» w e o) ∧ Sym.«행위자» w e x))
     --| 면제: 공유수면관리청등 (x 는 공유수면관리청 또는 매립면허관청)
@@ -1554,7 +1552,7 @@ def A11.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 협의대상사업, 환경영향평가대상사업 (x 는 환경영향평가법상 환경영향평가 대상사업)
     cond := fun w (x, i, e) => ((«협의대상사업» w i) ∧ («환경영향평가대상사업» w i))
     --| 행위: 해양이용협의 (e 는 개체 y 에 대한 해양이용협의 수행 사건), 지체없이 (지체 없이), 제1항요청 (e 는 제1항에 따른 협의 요청 사건)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«해양이용협의» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«제1항요청/1» w auto4) ∧ (Sym.timely "지체 없이" "L014562.A25.P3" w e auto4))))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«해양이용협의» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«□요청/1.1» (.ref "L014562.A11.P1") w auto4) ∧ (Sym.timely "지체 없이" "L014562.A25.P3" w e auto4))))) }
 
 --| 해양이용영향평가법 · L014562.A12.P1 · 규범 N1 (obligation)
 --| x 는 해양수산부장관
@@ -2001,7 +1999,7 @@ def A22.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 처분기관장 (x 는 처분기관의 장)
     subject := fun w (x, e, y) => («처분기관장» w x)
     --| 조건: 제2항통보수령 (x 가 사건 e 로 제2항에 따른 통보를 받았다)
-    cond := fun w (x, e, y) => (∃ e0 : Entity, («제2항통보수령» w e0 x))
+    cond := fun w (x, e, y) => (∃ e0 : Entity, («□통보수령» (.ref "L014562.A22.P2") w e0 x))
     --| 행위: 면허등 (x 는 해양이용ㆍ개발사업에 대한 면허, 허가, 협의, 승인 또는 지정 등)
     act := fun w (x, e, y) => (∃ e : Entity, ((«면허등» w e) ∧ Sym.«행위자» w e x))
     --| 면제: 사업계획제외 (사건 e 로 이의신청 관련 내용을 사업계획 등에서 제외시켰다), 이의신청 (사건 e 는 이의신청이다)

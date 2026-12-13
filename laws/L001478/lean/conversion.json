@@ -1,16 +1,8 @@
 {
  "entries": [
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
    "ident": "T3bunui2isang",
    "term": "<<3분의2이상>>"
-  },
-  {
-   "ident": "T4nyeon",
-   "term": "<<4년>>"
   },
   {
    "ident": "Gagong",
@@ -59,6 +51,10 @@
   {
    "ident": "Gaehoe1",
    "term": "<<개회/1>>"
+  },
+  {
+   "ident": "GaehoeQJeonkkaji",
+   "term": "<<개회□전까지>>"
   },
   {
    "ident": "Geobu",
@@ -329,12 +325,8 @@
    "term": "<<기간/2>>"
   },
   {
-   "ident": "Gigan30ilisang",
-   "term": "<<기간30일이상>>"
-  },
-  {
-   "ident": "Gigan3nyeon",
-   "term": "<<기간3년>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Giganjijeong",
@@ -569,10 +561,6 @@
    "term": "<<발기인>>"
   },
   {
-   "ident": "Balhaengjusikchongsu100bunui3isangjuju",
-   "term": "<<발행주식총수100분의3이상주주>>"
-  },
-  {
    "ident": "Baedangbangbeop",
    "term": "<<배당방법>>"
   },
@@ -581,20 +569,12 @@
    "term": "<<벌금>>"
   },
   {
-   "ident": "Beolgeum100manwonisangseongo",
-   "term": "<<벌금100만원이상선고>>"
+   "ident": "BeolgeumQSeongo",
+   "term": "<<벌금□선고>>"
   },
   {
    "ident": "Beolgeumhyeong",
    "term": "<<벌금형>>"
-  },
-  {
-   "ident": "Beolgeumhyeonghu2nyeonmigyeonggwa",
-   "term": "<<벌금형후2년미경과>>"
-  },
-  {
-   "ident": "Beolgeumhyeonghu4nyeonmigyeonggwa",
-   "term": "<<벌금형후4년미경과>>"
   },
   {
    "ident": "Beomjoe",
@@ -893,10 +873,6 @@
    "term": "<<선거관리위원회>>"
   },
   {
-   "ident": "Seongeomuhyochwisohu5nyeonmigyeonggwa",
-   "term": "<<선거무효취소후5년미경과>>"
-  },
-  {
    "ident": "Seongeobeomjoe",
    "term": "<<선거범죄>>"
   },
@@ -1055,10 +1031,6 @@
   {
    "ident": "Silbijigeup",
    "term": "<<실비지급>>"
-  },
-  {
-   "ident": "Silhyeongjongryohu3nyeonmigyeonggwa",
-   "term": "<<실형종료후3년미경과>>"
   },
   {
    "ident": "Algoiteum",
@@ -1263,6 +1235,10 @@
   {
    "ident": "Uijang1",
    "term": "<<의장/1>>"
+  },
+  {
+   "ident": "InaeQ",
+   "term": "<<이내□>>"
   },
   {
    "ident": "Isa",
@@ -1549,10 +1525,6 @@
    "term": "<<정하다>>"
   },
   {
-   "ident": "Je24joui2beolgeumhyeongbunriseongodaesang",
-   "term": "<<제24조의2벌금형분리선고대상>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -1633,16 +1605,8 @@
    "term": "<<조합원/1>>"
   },
   {
-   "ident": "Johapwon100bunui3isangdonguija",
-   "term": "<<조합원100분의3이상동의자>>"
-  },
-  {
-   "ident": "Johapwon3bunui1isang",
-   "term": "<<조합원3분의1이상>>"
-  },
-  {
-   "ident": "Johapwon5bunui1isang",
-   "term": "<<조합원5분의1이상>>"
+   "ident": "JohapwonQ",
+   "term": "<<조합원□>>"
   },
   {
    "ident": "Johapwongongjesaeop",
@@ -1849,8 +1813,8 @@
    "term": "<<찬성>>"
   },
   {
-   "ident": "Chanseong3bunui2",
-   "term": "<<찬성3분의2>>"
+   "ident": "ChanseongQ",
+   "term": "<<찬성□>>"
   },
   {
    "ident": "Chamseok",
@@ -1899,10 +1863,6 @@
   {
    "ident": "Cheobunmyeongryeongwiban",
    "term": "<<처분명령위반>>"
-  },
-  {
-   "ident": "Cheobunhu5nyeonmigyeonggwa",
-   "term": "<<처분후5년미경과>>"
   },
   {
    "ident": "Cheonggu",
@@ -2033,20 +1993,20 @@
    "term": "<<출자>>"
   },
   {
-   "ident": "Chulja1jwageumaekgyunil",
-   "term": "<<출자1좌금액균일>>"
-  },
-  {
-   "ident": "Chulja1jwageumaeknapipsahang",
-   "term": "<<출자1좌금액납입사항>>"
-  },
-  {
    "ident": "Chulja1jwageumaekjeonggwanjeongham",
    "term": "<<출자1좌금액정관정함>>"
   },
   {
-   "ident": "Chulja1jwaisang",
-   "term": "<<출자1좌이상>>"
+   "ident": "ChuljaQ",
+   "term": "<<출자□>>"
+  },
+  {
+   "ident": "ChuljaQGeumaekgyunil",
+   "term": "<<출자□금액균일>>"
+  },
+  {
+   "ident": "ChuljaQGeumaeknapipsahang",
+   "term": "<<출자□금액납입사항>>"
   },
   {
    "ident": "Chuljagamsoganeung",

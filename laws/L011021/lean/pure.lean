@@ -32,6 +32,8 @@ opaque Chujinsiljeokpyeongga3 : World → Entity → Entity → Entity → Prop
 opaque Pyeonggagyeolgwabanyeong3 : World → Entity → Entity → Entity → Prop
 opaque Hyeopjo : World → Entity → Prop
 
+opaque Gonggonggigwanunyeongbeopje4johaedang : World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Hyeong : World → Entity → Prop
@@ -211,8 +213,6 @@ opaque Haejeganeung : World → Entity → Entity → Prop
 opaque Beopryeong : World → Entity → Prop
 
 opaque Gyeyak : World → Entity → Prop
-
-opaque Gonggonggigwanunyeongbeopje4johaedang : World → Entity → Prop
 
 opaque Daetongryeongryeonggonggonggigwan : World → Entity → Prop
 def Daetongryeongryeonggonggonggigwan.delegated : Delegated Unit :=

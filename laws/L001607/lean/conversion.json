@@ -1,20 +1,24 @@
 {
  "entries": [
   {
-   "ident": "T10nyeoninae",
-   "term": "<<10년이내>>"
+   "ident": "QGwanridaesang",
+   "term": "<<□관리대상>>"
   },
   {
-   "ident": "T10nyeonchogwa",
-   "term": "<<10년초과>>"
+   "ident": "QJeokyongbaeje",
+   "term": "<<□적용배제>>"
   },
   {
-   "ident": "T30ilinae",
-   "term": "<<30일이내>>"
+   "ident": "QJunyong",
+   "term": "<<□준용>>"
   },
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
+   "ident": "QTongji",
+   "term": "<<□통지>>"
+  },
+  {
+   "ident": "QHaengwi",
+   "term": "<<□행위>>"
   },
   {
    "ident": "Gachisangsil",
@@ -533,10 +537,6 @@
    "term": "<<국가및지방자치단체>>"
   },
   {
-   "ident": "Gukgayusangibonbeopje3joje2hohaedang",
-   "term": "<<국가유산기본법제3조제2호해당>>"
-  },
-  {
    "ident": "Gukgayusanwiwonhoe",
    "term": "<<국가유산위원회>>"
   },
@@ -691,10 +691,6 @@
   {
    "ident": "Gukyujaesan",
    "term": "<<국유재산>>"
-  },
-  {
-   "ident": "Gukyujaesanbeopje17jojeokyongbaeje",
-   "term": "<<국유재산법제17조적용배제>>"
   },
   {
    "ident": "Gukyujaesansayongheogagigan",
@@ -1481,8 +1477,8 @@
    "term": "<<반출문화유산>>"
   },
   {
-   "ident": "Banchulyejeongil5gaewoljeon",
-   "term": "<<반출예정일5개월전>>"
+   "ident": "BanchulyejeongilQJeon",
+   "term": "<<반출예정일□전>>"
   },
   {
    "ident": "Banchuljaebanip",
@@ -1567,10 +1563,6 @@
   {
    "ident": "Beolgeum",
    "term": "<<벌금>>"
-  },
-  {
-   "ident": "Beolgeum1eokwoniha",
-   "term": "<<벌금1억원이하>>"
   },
   {
    "ident": "Beomwijojeong",
@@ -3197,64 +3189,16 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je1hang",
-   "term": "<<제1항>>"
-  },
-  {
    "ident": "Je1hang2ho3hogyeongbi",
    "term": "<<제1항2호3호경비>>"
-  },
-  {
-   "ident": "Je1hanggwanridaesang",
-   "term": "<<제1항관리대상>>"
   },
   {
    "ident": "Je1hangje2ho3hogyeongbi",
    "term": "<<제1항제2호3호경비>>"
   },
   {
-   "ident": "Je1hangtongji",
-   "term": "<<제1항통지>>"
-  },
-  {
-   "ident": "Je35jo1hangjunyong",
-   "term": "<<제35조1항준용>>"
-  },
-  {
-   "ident": "Je35jo1hanghaengwi",
-   "term": "<<제35조1항행위>>"
-  },
-  {
-   "ident": "Je37jojunyong",
-   "term": "<<제37조준용>>"
-  },
-  {
-   "ident": "Je39jojunyong",
-   "term": "<<제39조준용>>"
-  },
-  {
-   "ident": "Je40jo1hangjunyong",
-   "term": "<<제40조1항준용>>"
-  },
-  {
-   "ident": "Je40jo2hangjunyong",
-   "term": "<<제40조2항준용>>"
-  },
-  {
    "ident": "Je42jo1hang1ho3hojunyong",
    "term": "<<제42조1항1호3호준용>>"
-  },
-  {
-   "ident": "Je44joje3hanggyujeong",
-   "term": "<<제44조제3항규정>>"
-  },
-  {
-   "ident": "Je46jojunyong",
-   "term": "<<제46조준용>>"
-  },
-  {
-   "ident": "Je95jojoe",
-   "term": "<<제95조죄>>"
   },
   {
    "ident": "Jegonggeumji",
@@ -3409,8 +3353,8 @@
    "term": "<<주거지>>"
   },
   {
-   "ident": "Jugi5nyeon",
-   "term": "<<주기5년>>"
+   "ident": "JugiQ",
+   "term": "<<주기□>>"
   },
   {
    "ident": "Jumin",
@@ -3745,10 +3689,6 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok10nyeoniha",
-   "term": "<<징역10년이하>>"
-  },
-  {
    "ident": "Chaksusingo",
    "term": "<<착수신고>>"
   },
@@ -3915,6 +3855,10 @@
   {
    "ident": "Tongji2",
    "term": "<<통지/2>>"
+  },
+  {
+   "ident": "TongjigiganQ",
+   "term": "<<통지기간□>>"
   },
   {
    "ident": "Tongjidaesangguip",

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001735
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
 opaque «가산/1» : World → Entity → Prop
 opaque «갖추다» : World → Entity → Prop
 opaque «개봉요구/1» : World → Entity → Prop
@@ -24,7 +23,6 @@ opaque «교부/1» : World → Entity → Prop
 opaque «교부청구/1» : World → Entity → Prop
 opaque «국방부장관» : World → Entity → Prop
 opaque «군사우편물» : World → Entity → Prop
-opaque «기한7일전» : World → Entity → Entity → Prop
 opaque «대통령령정함» : World → Entity → Prop
 opaque «도선장» : World → Entity → Prop
 opaque «도선장관련자» : World → Entity → Prop
@@ -82,7 +80,6 @@ opaque «위반자» : World → Entity → Prop
 opaque «인지» : World → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «정당보상/1» : World → Entity → Prop
-opaque «제1항제5항경우» : World → Entity → Prop
 opaque «제공가능/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출자료검토» : World → Entity → Prop
@@ -109,6 +106,14 @@ opaque «통행자» : World → Entity → Prop
 opaque «필요» : World → Entity → Prop
 opaque «항공서신» : World → Entity → Prop
 opaque «행사없음» : World → Entity → Entity → Prop
+
+opaque «□□경우» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□서신송달업» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «기한□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «통지후□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제1항행위» : World → Entity → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -206,8 +211,6 @@ opaque «자가용화물자동차» : World → Entity → Prop
 
 opaque «사용» : World → Entity → Entity → Prop
 
-opaque «화물자동차운수사업법제56조적용» : World → Entity → Prop
-
 opaque «종사자» : World → Entity → Prop
 
 opaque «재직중» : World → Entity → Entity → Prop
@@ -219,8 +222,6 @@ opaque «우편서신» : World → Entity → Prop
 opaque «타인비밀» : World → Entity → Entity → Prop
 
 opaque «누설» : World → Entity → Entity → Entity → Prop
-
-opaque «제45조의2서신송달업» : World → Entity → Prop
 
 opaque «선박» : World → Entity → Prop
 
@@ -1010,8 +1011,6 @@ opaque «서신송달업자» : World → Entity → Prop
 
 opaque «우편업무종사자» : World → Entity → Prop
 
-opaque «제1항행위» : World → Entity → Entity → Prop
-
 opaque «비밀누설» : World → Entity → Entity → Prop
 
 opaque «재직중우편서신정보» : World → Entity → Entity → Prop
@@ -1021,10 +1020,6 @@ opaque «위반» : World → Entity → Entity → Prop
 opaque «우편금지물품발송» : World → Entity → Entity → Prop
 
 opaque «몰수대상물건» : World → Entity → Prop
-
-opaque «징역2년이하» : World → Entity → Prop
-
-opaque «벌금2천만원이하» : World → Entity → Prop
 
 opaque «부착» : World → Entity → Entity → Prop
 
@@ -1141,7 +1136,7 @@ def A2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, y, e) => («사람» w x)
     --| 조건: 타인 (x 는 타인), 서신, 송달 (x 는 송달)
-    cond := fun w (x, y, e) => ((«타인» w y) ∧ («서신» w y) ∧ («송달/2» w e y) ∧ ¬ («제1항제5항경우» w x))
+    cond := fun w (x, y, e) => ((«타인» w y) ∧ («서신» w y) ∧ («송달/2» w e y) ∧ ¬ («□□경우» (.ref "L001735.A2.P1") (.ref "L001735.A2.P5") w x))
     --| 행위: 업 (x 가 y 를 업(業)으로 한다), 송달 (x 는 송달)
     act := fun w (x, y, e) => ¬ ((«업» w x y) ∧ («송달/2» w e y)) }
 
@@ -1229,7 +1224,7 @@ def A2_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 자가용화물자동차 (x 는 자가용 화물자동차), 우편업무 (x 는 우편업무), 사용 (x 가 y 를 우편업무에 사용한다)
     cond := fun w (x, v) => ((«자가용화물자동차» w v) ∧ (∃ u : Entity, ((«우편업무» w u) ∧ («사용» w x u) ∧ («사용» w x v))))
     --| 행위: 화물자동차운수사업법제56조적용 (x 에 화물자동차 운수사업법 제56조(유상운송의 금지)가 적용된다)
-    act := fun w (x, v) => ¬ («화물자동차운수사업법제56조적용» w v) }
+    act := fun w (x, v) => ¬ («□적용» (.ref "L001748.A56") w v) }
 
 --| 우편법 · L001735.A3 · 규범 N1 (prohibition)
 --| 누설 사건 e 와 재직 사건 a 의 시간 관계는 원문에 없음; 종사하였던 자 포함
@@ -1237,7 +1232,7 @@ def A3.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001735.A3"
     kind := .prohibition
     --| 주체: 종사자 (x 는 우편업무 또는 서신송달업에 종사하는 자 (또는 종사하였던 자)), 제45조의2서신송달업 (제45조의2에 따른 서신송달업 종사)
-    subject := fun w (x, i, a, e) => ((«종사자» w x) ∨ («제45조의2서신송달업» w x))
+    subject := fun w (x, i, a, e) => ((«종사자» w x) ∨ («□서신송달업» (.ref "L001735.A45_2") w x))
     --| 조건: 재직중 (사건 a 가 x 의 재직 기간 중에 일어남), 우편서신 (우편 또는 서신에 관한 정보의 대상 (서신은 정의어)), 알게됨 (x 가 사건 a 를 통해 개체 i 에 관하여 알게 됨), 타인비밀 (i 는 타인의 비밀에 해당하는 정보, y 는 그 타인)
     cond := fun w (x, i, a, e) => (∃ y : Entity, ((«재직중» w a x) ∧ («우편서신» w i) ∧ («알게됨» w a x i) ∧ («타인비밀» w i y)))
     --| 행위: 누설 (사건 e 로 x 가 정보 i 를 제3자에게 알림)
@@ -2048,7 +2043,7 @@ def A36.N4 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, i) => («국가» w x)
     --| 조건: 유가물 (i 는 유가물이다), 보관기간내청구없음 (i 에 대해 기간 내 청구가 없다)
-    cond := fun w (x, i) => ((«유가물» w i) ∧ (∃ auto6 : Entity, ((«1년» w auto6) ∧ (Sym.evaluative2 "내줄 것을 청구하는 자가 없을 때" "L001735.A36.P3" w i auto6))))
+    cond := fun w (x, i) => ((«유가물» w i) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 1 })) ∧ (Sym.evaluative2 "내줄 것을 청구하는 자가 없을 때" "L001735.A36.P3" w i auto6))))
     --| 행위: 국고귀속 (i 는 국고에 귀속한다)
     act := fun w (x, i) => («국고귀속» w i) }
 
@@ -2170,7 +2165,7 @@ def A45.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 손해배상받은자 (x 는 손해배상을 받은 자)
     subject := fun w (y, i, e, a) => («손해배상받은자» w y)
     --| 조건: 우편물 (x 는 통상우편물 또는 소포우편물), 통지 (사건 e 는 손해배상을 받은 자에게 하는 통지), 통지후3개월내 (사건 a 로부터 사건 e 까지 3개월 이내), 대통령령위임 (반환 방법은 대통령령으로 정한다)
-    cond := fun w (y, i, e, a) => ((«우편물» w i) ∧ («통지/1» w e) ∧ Sym.«상대방» w e y ∧ (Sym.timely "그 통지를 받은 날부터 3개월 내에" "L001735.A45" w e a) ∧ («대통령령위임» w i))
+    cond := fun w (y, i, e, a) => ((«우편물» w i) ∧ («통지/1» w e) ∧ Sym.«상대방» w e y ∧ («통지후□» (.bound .le (.period { months := 3 })) w e a) ∧ («대통령령위임» w i))
     --| 행위: 반환 (사건 e 는 배상금의 전부 또는 일부를 반환하는 행위), 배상금 (x 는 배상금), 교부청구 (사건 e 는 그 우편물의 교부를 청구하는 행위)
     act := fun w (y, i, e, a) => (∃ r : Entity, ((«반환/1» w r) ∧ Sym.«행위자» w r y ∧ Sym.«대상» w r i ∧ («배상금» w r) ∧ (∃ c : Entity, ((«교부청구/1» w c) ∧ Sym.«행위자» w c y ∧ Sym.«대상» w c i)))) }
 
@@ -2332,7 +2327,7 @@ def A45_7.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 출입조사질문 (x 는 출입, 조사 또는 질문 행위), 관계인 (x 는 관계인), 조사대상자 (x 는 조사대상자), 조사계획 (c 는 사건 k 의 출입ㆍ조사 또는 질문의 일시, 이유, 내용 등을 포함한 계획)
     cond := fun w (x, y, k, c) => ((«출입조사질문» w k) ∧ («관계인» w y) ∧ («조사대상자» w y) ∧ («조사계획» w c k))
     --| 행위: 통지 (사건 e 는 손해배상을 받은 자에게 하는 통지)
-    act := fun w (x, y, k, c) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («기한7일전» w e k)))
+    act := fun w (x, y, k, c) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («기한□전» (.period { days := 7 }) w e k)))
     --| 면제: 긴급또는증거인멸우려 (긴급하거나 사전에 통지하면 증거인멸 등으로 출입ㆍ조사 또는 질문의 목적을 달성할 수 없다고 인정되는 경우)
     exempt := fun w (x, y, k, c) => (OT.evaluative "긴급하거나 사전에 통지하면 증거인멸 등으로 출입ㆍ조사 또는 질문의 목적을 달성할 수 없다고 인정되는 경우" "L001735.A45_7.P3" w k)
     --| 대체 이행: 긴급또는증거인멸우려 (긴급하거나 사전에 통지하면 증거인멸 등으로 출입ㆍ조사 또는 질문의 목적을 달성할 수 없다고 인정되는 경우)
@@ -2452,7 +2447,8 @@ def A47.I1 : SanctionB :=
     --| 부과 요건: 운송명령따름 (x 가 운송명령 i 를 따른다)
     trigger := fun w x => (∃ i : Entity, («운송명령따름» w x i))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 1000000)))] }
 
 --| 우편법 · L001735.A47.I2 · 벌금 (필수, 법원)
 def A47.I2 : SanctionB :=
@@ -2462,7 +2458,8 @@ def A47.I2 : SanctionB :=
     --| 부과 요건: 조력요구거부 (x 가 조력요구 i 를 정당한 사유 없이 거부한다)
     trigger := fun w x => (∃ i : Entity, («조력요구거부» w x i))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 1000000)))] }
 
 --| 우편법 · L001735.A47.I3 · 벌금 (필수, 법원)
 def A47.I3 : SanctionB :=
@@ -2472,7 +2469,8 @@ def A47.I3 : SanctionB :=
     --| 부과 요건: 우편통행방해 (x 가 제5조제1항·제2항에 따른 우편 통행을 방해한다)
     trigger := fun w x => (∃ i : Entity, («우편통행방해» w x i))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 1000000)))] }
 
 --| 우편법 · L001735.A47.I4 · 벌금 (필수, 법원)
 def A47.I4 : SanctionB :=
@@ -2482,7 +2480,8 @@ def A47.I4 : SanctionB :=
     --| 부과 요건: 도선요구거부 (x 가 도선 요구 i 를 정당한 사유 없이 거부한다)
     trigger := fun w x => (∃ i : Entity, («도선요구거부» w x i))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 1000000)))] }
 
 --| 우편법 · L001735.A47.I5 · 벌금 (필수, 법원)
 def A47.I5 : SanctionB :=
@@ -2492,7 +2491,8 @@ def A47.I5 : SanctionB :=
     --| 부과 요건: 우선검역미실시 (x 가 우편물 i 에 대해 다른 물건에 우선하는 검역을 하지 아니한다)
     trigger := fun w x => (∃ i : Entity, («우선검역미실시» w x i))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 1000000)))] }
 
 --| 우편법 · L001735.A47_2 · 벌금 (필수, 법원)
 def A47_2 : SanctionB :=
@@ -2502,7 +2502,8 @@ def A47_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A4.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 1000000)))] }
 
 --| 우편법 · L001735.A50 · 형벌 (필수, 법원)
 def A50.N1_2 : SanctionB :=
@@ -2512,7 +2513,8 @@ def A50.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A50.N1 w (x, i, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 우편법 · L001735 · 형벌 (필수, 법원)
 def A51.P1 : SanctionB :=
@@ -2542,7 +2544,8 @@ def A51_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A3.N1 w (x, i, k, a)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 우편법 · L001735.A54.P1 · 벌금 (필수, 법원)
 def A54.P1 : SanctionB :=
@@ -2552,7 +2555,8 @@ def A54.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ m p : Entity, (Sym.NormB.violatedBy A54.N1 w (x, p, m)))
     capOk := fun w x m => (True → m ≤ 500000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 500000)))] }
 
 --| 우편법 · L001735.A54.P2 · 형벌 (필수, 법원)
 def A54.P2 : SanctionB :=
@@ -2562,7 +2566,8 @@ def A54.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ m p : Entity, (Sym.NormB.violatedBy A54.N2 w (x, p, m)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 우편법 · L001735.A54_2.P1 · 과태료 (필수, 과학기술정보통신부장관)
 def A54_2.P1 : SanctionB :=
@@ -2572,7 +2577,8 @@ def A54_2.P1 : SanctionB :=
     --| 부과 요건: 서신송달위탁 (사건 e 로 x 가 서신의 송달을 y 에게 위탁한다)
     trigger := fun w x => (∃ y : Entity, (∃ e : Entity, («서신송달위탁/3» w e x y)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 50000000)))] }
 
 --| 우편법 · L001735.A54_2.P2.I1 · 과태료 (필수, 과학기술정보통신부장관)
 def A54_2.P2.I1 : SanctionB :=
@@ -2582,7 +2588,8 @@ def A54_2.P2.I1 : SanctionB :=
     --| 부과 요건: 신고불이행 (사건 e 에서 x 가 신고를 하지 아니하였다)
     trigger := fun w x => (∃ e : Entity, («신고불이행» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 우편법 · L001735.A54_2.P2.I2 · 과태료 (필수, 과학기술정보통신부장관)
 def A54_2.P2.I2 : SanctionB :=
@@ -2592,7 +2599,8 @@ def A54_2.P2.I2 : SanctionB :=
     --| 부과 요건: 유사명칭사용 (사건 e 에서 x 가 금지된 유사명칭을 사용하였다)
     trigger := fun w x => (∃ e : Entity, («유사명칭사용» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 우편법 · L001735.A54_2.P2.I3 · 과태료 (필수, 과학기술정보통신부장관)
 def A54_2.P2.I3 : SanctionB :=
@@ -2602,7 +2610,8 @@ def A54_2.P2.I3 : SanctionB :=
     --| 부과 요건: 타인명의경영위반 (사건 e 에서 x 가 타인에게 자기 성명·상호로 서신송달업을 경영하게 하였다)
     trigger := fun w x => (∃ e : Entity, («타인명의경영위반» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 우편법 · L001735.A54_2.P2.I4 · 과태료 (필수, 과학기술정보통신부장관)
 def A54_2.P2.I4 : SanctionB :=
@@ -2612,7 +2621,8 @@ def A54_2.P2.I4 : SanctionB :=
     --| 부과 요건: 휴폐업미신고 (사건 e 에서 x 가 제45조의4 신고 없이 휴업·폐업·재개업하였다)
     trigger := fun w x => (∃ e : Entity, («휴폐업미신고» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 우편법 · L001735.A54_2.P2.I5 · 과태료 (필수, 과학기술정보통신부장관)
 def A54_2.P2.I5 : SanctionB :=
@@ -2622,7 +2632,8 @@ def A54_2.P2.I5 : SanctionB :=
     --| 부과 요건: 자료검사방해 (사건 e 에서 x 가 제45조의7 자료제출·보고·조사를 정당한 사유 없이 거부·방해·기피하였다)
     trigger := fun w x => (∃ e : Entity, («자료검사방해» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 우편법 · L001735.A54_2.P3.I1 · 과태료 (필수, 과학기술정보통신부장관)
 def A54_2.P3.I1 : SanctionB :=
@@ -2632,7 +2643,8 @@ def A54_2.P3.I1 : SanctionB :=
     --| 부과 요건: 수취거부 (사건 e 에서 x 가 우편물 i 의 수취를 거부함)
     trigger := fun w x => (∃ e : Entity, («수취거부» w e x))
     capOk := fun w x m => (True → m ≤ 500000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 500000)))] }
 
 --| 우편법 · L001735.A54_2.P3.I2 · 과태료 (필수, 과학기술정보통신부장관)
 def A54_2.P3.I2 : SanctionB :=
@@ -2642,7 +2654,8 @@ def A54_2.P3.I2 : SanctionB :=
     --| 부과 요건: 중대과실분실 (x 가 중대한 과실로 우편물 i 를 잃어버렸다)
     trigger := fun w x => (∃ i : Entity, («중대과실분실» w x i))
     capOk := fun w x m => (True → m ≤ 500000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 500000)))] }
 
 --| 우편법 · L001735.A10 · 간주 «능력자가 행한 행위»
 def A10 : Deeming :=

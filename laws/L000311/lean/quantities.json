@@ -1,0 +1,411 @@
+{
+ "counts": {
+  "ceilings_differ": 2,
+  "index": 2,
+  "ordinal": 6,
+  "typed": 13,
+  "typed_denotes": 3,
+  "typed_generic": 9,
+  "typed_span": 1,
+  "unparsed": 4
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A23",
+   "model_won": [
+    0
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L000311.A23",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A25.P1",
+   "model_won": [
+    0
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L000311.A25",
+   "status": "differ"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "집행면제일이후3년경과",
+   "owner": "A4.N1",
+   "src": "L000311.A4",
+   "status": "typed",
+   "stem": "집행면제일이후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "처분후2년경과",
+   "owner": "A4.N1",
+   "src": "L000311.A4",
+   "status": "typed",
+   "stem": "처분후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "처분후2년경과",
+   "owner": "A4.N1",
+   "src": "L000311.A4",
+   "status": "typed",
+   "stem": "처분후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "처분후2년경과",
+   "owner": "A4.N1",
+   "src": "L000311.A4",
+   "status": "typed",
+   "stem": "처분후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1차시험",
+   "owner": "A4_2.N2",
+   "src": "L000311.A4_2.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제2차시험",
+   "owner": "A4_2.N2",
+   "src": "L000311.A4_2.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "지식재산처소속7급이상",
+   "owner": "A4_3.N1",
+   "src": "L000311.A4_3.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "10년이상",
+   "owner": "A4_3.N1",
+   "src": "L000311.A4_3.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "지식재산처5급이상",
+   "owner": "A4_3.N2",
+   "src": "L000311.A4_3.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "5년이상",
+   "owner": "A4_3.N2",
+   "src": "L000311.A4_3.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "지식재산처5급이상",
+   "owner": "A4_3.N3",
+   "src": "L000311.A4_3.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제1차시험합격",
+   "owner": "A4_3.N4",
+   "src": "L000311.A4_3.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "3년간",
+   "owner": "A4_5.N2",
+   "src": "L000311.A4_5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4조결격",
+   "owner": "A5_2.N1",
+   "src": "L000311.A5_2.P1",
+   "status": "typed",
+   "stem": "□결격",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000311.A4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A6_5.N2",
+   "src": "L000311.A6_5.P1",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "취소후3년경과",
+   "owner": "A6_13.N5",
+   "src": "L000311.A6_13.P3",
+   "status": "typed",
+   "stem": "취소후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1만원",
+   "owner": "A6_16.N2",
+   "src": "L000311.A6_16.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 10000
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "사유1부정인가",
+   "owner": "A6_19.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L000311.A6_19.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "사유2구성원보충미이행",
+   "owner": "A6_19.N1",
+   "reason": "digits not understood: '2'",
+   "src": "L000311.A6_19.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "사유3결격이사잔존",
+   "owner": "A6_19.N1",
+   "reason": "digits not understood: '3'",
+   "src": "L000311.A6_19.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "사유4요건보완미이행",
+   "owner": "A6_19.N1",
+   "reason": "digits not understood: '4'",
+   "src": "L000311.A6_19.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "준용대상2",
+   "owner": "A6_22.N1",
+   "src": "L000311.A6_22.P1",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3년경과",
+   "owner": "A18.N2",
+   "src": "L000311.A18.P2",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역5년이하",
+   "owner": "A23",
+   "src": "L000311.A23",
+   "status": "typed",
+   "stem": "징역□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "벌금5천만원이하",
+   "owner": "A23",
+   "src": "L000311.A23",
+   "status": "typed",
+   "stem": "벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 50000000
+     }
+    }
+   ]
+  }
+ ]
+}

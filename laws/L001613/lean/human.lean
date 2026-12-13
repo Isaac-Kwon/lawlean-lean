@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001613
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
 opaque «개인정보» : World → Entity → Prop
 opaque «개인정보제공/1» : World → Entity → Prop
 opaque «개인정보제공사실» : World → Entity → Prop
@@ -31,7 +30,6 @@ opaque «국내공연예정» : World → Entity → Prop
 opaque «국세청장» : World → Entity → Prop
 opaque «군수» : World → Entity → Prop
 opaque «권리보장대상» : World → Entity → Entity → Prop
-opaque «기간3년» : World → Entity → Entity → Prop
 opaque «기금융자지원/1» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «당사자/1» : World → Entity → Prop
@@ -101,8 +99,6 @@ opaque «재신고/1» : World → Entity → Prop
 opaque «정기안전검사» : World → Entity → Prop
 opaque «정밀안전진단» : World → Entity → Prop
 opaque «정보주체» : World → Entity → Entity → Prop
-opaque «제1호해당» : World → Entity → Entity → Prop
-opaque «제2호해당» : World → Entity → Entity → Prop
 opaque «제공자료» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «종합/1» : World → Entity → Prop
@@ -126,6 +122,11 @@ opaque «한국문화예술위원회» : World → Entity → Prop
 opaque «해당» : World → Entity → Entity → Prop
 opaque «호해당» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «예술적관람물» : World → Entity → Prop
 
@@ -271,8 +272,6 @@ opaque «제출자료» : World → Entity → Entity → Prop
 
 opaque «요청» : World → Entity → Entity → Prop
 
-opaque «제5항사유» : World → Entity → Entity → Prop
-
 opaque «자료제출요청서» : World → Entity → Prop
 
 opaque «거부사유명시» : World → Entity → Entity → Prop
@@ -384,8 +383,6 @@ def «대통령령기준해당».delegated : Delegated Unit :=
 opaque «부정추천» : World → Entity → Prop
 
 opaque «변경추천미이행공연» : World → Entity → Prop
-
-opaque «제5조위반» : World → Entity → Prop
 
 opaque «추천조건위반» : World → Entity → Prop
 
@@ -642,8 +639,6 @@ opaque «방화막» : World → Entity → Prop
 opaque «무대» : World → Entity → Entity → Prop
 
 opaque «설치» : World → Entity → Entity → Prop
-
-opaque «300석이상» : World → Entity → Prop
 
 opaque «대통령령기준미달» : World → Entity → Prop
 def «대통령령기준미달».delegated : Delegated Unit :=
@@ -1073,7 +1068,7 @@ def «공연장운영자» : World → Entity → Prop :=
 
 --| 공연법 · L001613.A11_7.P1 · 정의 «방화막설치의무대상공연장»
 def «방화막설치의무대상공연장» : World → Entity → Prop :=
-  fun w x => ((«공연장» w x) ∧ («300석이상» w x) ∧ ¬ («대통령령기준미달» w x))
+  fun w x => ((«공연장» w x) ∧ (Quantity.denotes w x (.bound .ge (.count 300 "석"))) ∧ ¬ («대통령령기준미달» w x))
 
 --| 공연법 · L001613.A12_2.P1 · 정의 «안전검사등»
 def «안전검사등» : World → Entity → Prop :=
@@ -1397,11 +1392,11 @@ def A4_3.N4 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («요청받은자» w x)
     --| 조건: 요청 (사건 e 에서 행위자가 상대방에게 자료제출을 요청한다), 제5항사유 (x 에게 제5항 각 호 사유 중 하나가 존재한다)
-    cond := fun w (x, e) => (∃ e0 : Entity, ((«요청/1» w e0) ∧ Sym.«상대방» w e0 x ∧ ¬ («제5항사유» w x e0)))
+    cond := fun w (x, e) => (∃ e0 : Entity, ((«요청/1» w e0) ∧ Sym.«상대방» w e0 x ∧ ¬ («□사유» (.ref "L001613.A4_3.P5") w x e0)))
     --| 행위: 제출 (사건 e 에서 개체 c 를 제출함)
     act := fun w (x, e) => (∃ e0 : Entity, (∃ f : Entity, ((«제출/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f e0)))
     --| 면제: 제5항사유 (x 에게 제5항 각 호 사유 중 하나가 존재한다)
-    exempt := fun w (x, e) => («제5항사유» w x e) }
+    exempt := fun w (x, e) => («□사유» (.ref "L001613.A4_3.P5") w x e) }
 
 --| 공연법 · L001613.A4_3.P4 · 규범 N5 (obligation)
 def A4_3.N5 : NormB (Entity × Entity × Entity) :=
@@ -1421,7 +1416,7 @@ def A4_3.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, i) => («요청받은자» w x)
     --| 조건: 요청 (사건 e 에서 행위자가 상대방에게 자료제출을 요청한다), 제5항사유 (x 에게 제5항 각 호 사유 중 하나가 존재한다)
-    cond := fun w (x, e, i) => (∃ e0 : Entity, ((«요청/1» w e0) ∧ Sym.«상대방» w e0 x ∧ («제5항사유» w x e0)))
+    cond := fun w (x, e, i) => (∃ e0 : Entity, ((«요청/1» w e0) ∧ Sym.«상대방» w e0 x ∧ («□사유» (.ref "L001613.A4_3.P5") w x e0)))
     --| 행위: 자료제출거부 (사건 e 에서 요청받은 자가 자료제출을 거부한다), 거부사유명시 (사건 e 에서 거부자가 사유를 명시한다)
     act := fun w (x, e, i) => (∃ e0 : Entity, (∃ f : Entity, ((«자료제출거부/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f e0 ∧ («거부사유명시» w f e0)))) }
 
@@ -1625,7 +1620,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 위원회)
     subject := fun w (x, z, e) => («위원회» w x)
     --| 조건: 추천받음 (x 가 사항 y 에 대해 위원회의 추천을 받음), 부정추천 (추천이 거짓이나 부정한 방법으로 받아졌다), 변경추천미이행공연 (제6조제1항 변경추천을 받지 않고 공연하였다), 제5조위반 (제5조제1항 또는 제2항을 위반하였다), 추천조건위반 (제6조제4항 추천 조건을 위반하였다)
-    cond := fun w (x, z, e) => ((«추천받음» w z e) ∧ ((«부정추천» w e) ∨ («변경추천미이행공연» w e) ∨ («제5조위반» w e) ∨ («추천조건위반» w e)))
+    cond := fun w (x, z, e) => ((«추천받음» w z e) ∧ ((«부정추천» w e) ∨ («변경추천미이행공연» w e) ∨ («□위반» (.ref "L001613.A5") w e) ∨ («추천조건위반» w e)))
     --| 행위: 추천취소 (위원회 x 가 추천 e 를 취소한다)
     act := fun w (x, z, e) => («추천취소» w x e)
     --| 면제: 부정추천 (추천이 거짓이나 부정한 방법으로 받아졌다)
@@ -2072,11 +2067,11 @@ def A12_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 안전진단기관 (x 는 안전진단기관)
     cond := fun w (x, i, c) => ((«안전진단기관» w i) ∧ (∃ d : Entity, ((«해당» w i d) ∧ («호해당» w d))))
     --| 행위: 지정취소 (x 는 안전진단기관 지정을 취소하는 처분), 기간 (x 는 기간 (시점에서 시점까지)), 업무정지명령 (c 는 안전진단기관 x 에게 명하는 1년 이내 업무 전부 또는 일부 정지 처분)
-    act := fun w (x, i, c) => ((«지정취소/2» w c i) ∨ (∃ t : Entity, ((«기간» w t) ∧ («업무정지명령» w c i) ∧ (∃ auto15 : Entity, ((«1년» w auto15) ∧ («이내» w t auto15))))))
+    act := fun w (x, i, c) => ((«지정취소/2» w c i) ∨ (∃ t : Entity, ((«기간» w t) ∧ («업무정지명령» w c i) ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { years := 1 })) ∧ («이내» w t auto15))))))
     --| 면제: -
     exempt := fun w (x, i, c) => False
     --| 대체 이행: 지정취소 (x 는 안전진단기관 지정을 취소하는 처분)
-    alt := fun w (x, i, c) => (∃ j : Entity, ((«제1호해당» w j i) ∨ ((«제2호해당» w j i) ∧ («지정취소/2» w c i)))) }
+    alt := fun w (x, i, c) => (∃ j : Entity, ((«□해당» (.ref "L001613.A12_3.P1.I1") w j i) ∨ ((«□해당» (.ref "L001613.A12_3.P1.I2") w j i) ∧ («지정취소/2» w c i)))) }
 
 --| 공연법 · L001613.A12_4.P1 · 규범 N1 (permission)
 --| 문화체육관광부장관은 원문상 주체이며 문화체육관광부장관 자체를 기호로 선언하지 않고 술어 주체로 둠
@@ -2441,7 +2436,7 @@ def A14_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 자격취소 (자격 c 가 취소됨), 자격 (무대예술 전문인 자격 (자격증이 발급된 것)), 부정취득 (x 가 자격 c 를 부정한 방법으로 취득하거나 발급받은 자격증을 다른 사람에게 대여한 행위), 중지 (검정 k 가 중지됨), 무효검정 (검정 k 가 무효로 됨), 자격검정 (x 가 자격 검정 k 를 받는 것)
     cond := fun w (x, k, a) => ((∃ c : Entity, ((«자격취소» w c) ∧ («자격» w c) ∧ («부정취득» w x c))) ∨ (∃ k : Entity, (((«중지» w k) ∨ («무효검정» w k)) ∧ («자격검정» w x k))))
     --| 행위: 자격검정 (x 가 자격 검정 k 를 받는 것), 날 (사건 a 가 일어난 날 (기한 기산점))
-    act := fun w (x, k, a) => ¬ (∃ k : Entity, ((«자격검정» w x k) ∧ («날» w a k) ∧ («기간3년» w a k))) }
+    act := fun w (x, k, a) => ¬ (∃ k : Entity, ((«자격검정» w x k) ∧ («날» w a k) ∧ («기간□» (.period { years := 3 }) w a k))) }
 
 --| 공연법 · L001613.A15.P1 · 규범 N1 (power)
 --| 대통령령에 따른 지정 절차는 위임 규칙으로 별도 처리

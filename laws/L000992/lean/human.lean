@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000992
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «건의» : World → Entity → Prop
 opaque «경유» : World → Entity → Entity → Prop
 opaque «경찰» : World → Entity → Prop
@@ -382,10 +380,6 @@ opaque «관할구역» : World → Entity → Entity → Prop
 opaque «사무분장» : World → Entity → Entity → Prop
 
 opaque «필요사항» : World → Entity → Entity → Prop
-
-opaque «2개위원회설치» : World → Entity → Prop
-
-opaque «시도경찰청2개» : World → Entity → Prop
 
 opaque «대통령령정함» : World → Entity → Entity → Prop
 def «대통령령정함».delegated : Delegated Unit :=
@@ -864,7 +858,7 @@ def A9.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 는 임기 (3년)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w x => (∃ t : Entity, ((«임기/2» w x t) ∧ (∃ auto2 : Entity, ((«3년» w auto2) ∧ («기간/2» w t auto2))))) }
+    act := fun w x => (∃ t : Entity, ((«임기/2» w x t) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 3 })) ∧ («기간/2» w t auto2))))) }
 
 --| 국가경찰과 자치경찰의 조직 및 운영에 관한 법률 · L000992.A9.P1 · 규범 N2 (prohibition)
 def A9.N2 : NormB (Entity × Entity) :=
@@ -1160,7 +1154,7 @@ def A14.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 는 임기 (3년)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w x => (∃ t : Entity, ((«임기/2» w t x) ∧ (∃ auto5 : Entity, ((«2년» w auto5) ∧ («기간/2» w t auto5))))) }
+    act := fun w x => (∃ t : Entity, ((«임기/2» w t x) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 2 })) ∧ («기간/2» w t auto5))))) }
 
 --| 국가경찰과 자치경찰의 조직 및 운영에 관한 법률 · L000992.A14.P4 · 규범 N8 (prohibition)
 def A14.N8 : NormB (Entity) :=

@@ -7,11 +7,7 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001656
 open Lawlean Lawlean.Sym
 
-opaque «15일» : World → Entity → Prop
-opaque «20일이상» : World → Entity → Prop
 opaque «2만» : World → Entity → Prop
-opaque «2명이상» : World → Entity → Entity → Prop
-opaque «3명이상» : World → Entity → Prop
 opaque «5만» : World → Entity → Prop
 opaque «가입하려는의사» : World → Entity → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
@@ -86,8 +82,6 @@ opaque «동의/1» : World → Entity → Prop
 opaque «두기» : World → Entity → Entity → Prop
 opaque «두다/1» : World → Entity → Prop
 opaque «등록/1» : World → Entity → Prop
-opaque «매년12월31일» : World → Entity → Prop
-opaque «매년1월1일» : World → Entity → Prop
 opaque «명칭/1» : World → Entity → Prop
 opaque «목적/2» : World → Entity → Entity → Prop
 opaque «목적수행특별지방자치단체설치필요» : World → Entity → Prop
@@ -276,7 +270,6 @@ opaque «정하다/2» : World → Entity → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
 opaque «제169조1항2항준용» : World → Entity → Prop
-opaque «제2항수수료» : World → Entity → Entity → Prop
 opaque «제기» : World → Entity → Prop
 opaque «제기/2» : World → Entity → Entity → Prop
 opaque «제정/1» : World → Entity → Prop
@@ -356,7 +349,6 @@ opaque «청원수리/1» : World → Entity → Prop
 opaque «체납처분/1» : World → Entity → Prop
 opaque «총괄/3» : World → Entity → Entity → Entity → Prop
 opaque «추가경정예산안편성/1» : World → Entity → Prop
-opaque «출납폐쇄후80일이내/1» : World → Entity → Prop
 opaque «출석/1» : World → Entity → Prop
 opaque «출석발언» : World → Entity → Entity → Prop
 opaque «출석요구» : World → Entity → Entity → Prop
@@ -412,6 +404,28 @@ opaque «회의장질서어지럽힘/1» : World → Entity → Prop
 opaque «효력변경/3» : World → Entity → Entity → Entity → Prop
 opaque «후보자/2» : World → Entity → Entity → Prop
 
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□겸임금지» : Quantity.Value → World → Entity → Prop
+opaque «□겸임제한» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□겸직금지» : Quantity.Value → World → Entity → Prop
+opaque «□기관» : Quantity.Value → World → Entity → Prop
+opaque «□명불복» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□설치시» : Quantity.Value → World → Entity → Prop
+opaque «□수수료» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□직» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Prop
+opaque «이송일□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «임기□/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «재의요구기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «재적과반출석□찬성» : Quantity.Value → World → Entity → Entity → Prop
+opaque «정원□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «제소기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «제외기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «집회일□전» : Quantity.Value → World → Entity → Prop
+opaque «출납폐쇄후□» : Quantity.Value → World → Entity → Prop
+
 opaque «민주적수행» : World → Entity → Prop
 
 opaque «지방자치행정» : World → Entity → Prop
@@ -463,8 +477,6 @@ opaque «동» : World → Entity → Prop
 opaque «리» : World → Entity → Prop
 
 opaque «도시형태지역» : World → Entity → Prop
-
-opaque «제10조2항설치시» : World → Entity → Prop
 
 opaque «특별자치도시군없음» : World → Entity → Prop
 
@@ -898,8 +910,6 @@ opaque «직접선거» : World → Entity → Prop
 
 opaque «비밀선거» : World → Entity → Prop
 
-opaque «임기4년» : World → Entity → Prop
-
 opaque «비용지급» : World → Entity → Entity → Prop
 
 opaque «비용종류» : World → Entity → Prop
@@ -927,8 +937,6 @@ opaque «정책지원전문인력» : World → Entity → Prop
 opaque «둠» : World → Entity → Entity → Prop
 
 opaque «운영사항» : World → Entity → Prop
-
-opaque «정원2분의1» : World → Entity → Entity → Prop
 
 opaque «사망» : World → Entity → Prop
 
@@ -1035,8 +1043,6 @@ opaque «재산상이익취득» : World → Entity → Entity → Prop
 opaque «취득알선» : World → Entity → Entity → Entity → Prop
 
 opaque «영리거래» : World → Entity → Entity → Entity → Prop
-
-opaque «제43조5항기관» : World → Entity → Prop
 
 opaque «상임위직무영리» : World → Entity → Entity → Prop
 
@@ -1174,8 +1180,6 @@ opaque «정례회» : World → Entity → Prop
 
 opaque «개최» : World → Entity → Entity → Prop
 
-opaque «매년2회» : World → Entity → Prop
-
 opaque «정례회운영사항» : World → Entity → Prop
 def «정례회운영사항».delegated : Delegated Unit :=
   { src := "L001656.A53.P2", instrument := "조례", what := "정례회의 집회일 및 정례회 운영에 필요한 사항" }
@@ -1197,8 +1201,6 @@ opaque «지방의회사무직» : World → Entity → Prop
 opaque «조례위임수» : World → Entity → Prop
 def «조례위임수».delegated : Delegated Unit :=
   { src := "L001656.A54", instrument := "조례", what := "임시회 요구에 필요한 지방의회의원 수" }
-
-opaque «집회일3일전» : World → Entity → Prop
 
 opaque «미리공고» : World → Entity → Entity → Prop
 
@@ -1227,8 +1229,6 @@ opaque «기초지방의회» : World → Entity → Prop
 opaque «최초집회일» : World → Entity → Prop
 
 opaque «선거실시» : World → Entity → Entity → Prop
-
-opaque «임기2년» : World → Entity → Entity → Prop
 
 opaque «정리» : World → Entity → Entity → Prop
 
@@ -1578,8 +1578,6 @@ opaque «선거권» : World → Entity → Prop
 
 opaque «겸직취임» : World → Entity → Entity → Prop
 
-opaque «제43조직» : World → Entity → Prop
-
 opaque «피선거권상실» : World → Entity → Prop
 
 opaque «징계제명» : World → Entity → Prop
@@ -1623,8 +1621,6 @@ opaque «경고» : World → Entity → Prop
 opaque «제지» : World → Entity → Prop
 
 opaque «발언취소명령» : World → Entity → Prop
-
-opaque «제1항명불복» : World → Entity → Entity → Prop
 
 opaque «당일회의발언금지» : World → Entity → Entity → Prop
 
@@ -1856,8 +1852,6 @@ def «제192조제4항준용».delegated : Delegated Unit :=
 
 opaque «지방의회의결예산집행불가» : World → Entity → Entity → Prop
 
-opaque «이송일20일이내» : World → Entity → Entity → Prop
-
 opaque «이유부기» : World → Entity → Entity → Prop
 
 opaque «경비감액의결» : World → Entity → Entity → Prop
@@ -1865,8 +1859,6 @@ opaque «경비감액의결» : World → Entity → Entity → Prop
 opaque «의무부담경비» : World → Entity → Prop
 
 opaque «응급복구경비» : World → Entity → Prop
-
-opaque «제120조제2항준용» : World → Prop
 
 opaque «구속» : World → Entity → Prop
 
@@ -2140,8 +2132,6 @@ opaque «국가부담» : World → Entity → Prop
 
 opaque «기관신설운영비용» : World → Entity → Entity → Prop
 
-opaque «제3항기관» : World → Entity → Prop
-
 opaque «비용부담» : World → Entity → Entity → Prop
 
 opaque «입지선정» : World → Entity → Entity → Prop
@@ -2297,8 +2287,6 @@ opaque «보고상대» : World → Entity → Entity → Prop
 opaque «재의요구» : World → Entity → Prop
 
 opaque «결산서제출» : World → Entity → Prop
-
-opaque «출납폐쇄후80일이내» : World → Entity → Entity → Prop
 
 opaque «시정요구» : World → Entity → Entity → Prop
 
@@ -2582,10 +2570,6 @@ opaque «사무직원조합» : World → Entity → Prop
 
 opaque «지방자치단체조합규약» : World → Entity → Prop
 
-opaque «제43조제1항겸직금지» : World → Entity → Prop
-
-opaque «제109조제1항겸임금지» : World → Entity → Prop
-
 opaque «조합» : World → Entity → Prop
 
 opaque «심의의결» : World → Entity → Entity → Prop
@@ -2818,11 +2802,7 @@ opaque «공익현저침해» : World → Entity → Prop
 
 opaque «이송받은날» : World → Entity → Entity → Prop
 
-opaque «재의요구기한20일» : World → Entity → Entity → Prop
-
 opaque «재의결확정» : World → Entity → Entity → Prop
-
-opaque «재적과반출석3분의2찬성» : World → Entity → Entity → Prop
 
 opaque «소제기» : World → Entity → Entity → Prop
 
@@ -2837,8 +2817,6 @@ opaque «해당장» : World → Entity → Prop
 opaque «둘이상부처관련» : World → Entity → Prop
 
 opaque «재의결날» : World → Entity → Entity → Prop
-
-opaque «제소기한7일» : World → Entity → Entity → Prop
 
 opaque «조례안공포» : World → Entity → Prop
 
@@ -3039,8 +3017,6 @@ opaque «의결결과» : World → Entity → Prop
 opaque «같음» : World → Entity → Prop
 
 opaque «특별지방자치단체의회» : World → Entity → Prop
-
-opaque «제109조겸임제한» : World → Entity → Entity → Prop
 
 opaque «구성지방자치단체의원» : World → Entity → Prop
 
@@ -3280,7 +3256,7 @@ def A3.N7 : NormB (Entity × Entity) :=
   { src := "L001656.A3.P4"
     kind := .permission
     --| 주체: 제10조2항설치시 (x 는 제10조제2항에 따라 설치된 시), 도시형태지역 (x 는 도시의 형태를 갖춘 지역)
-    subject := fun w (x, i) => ((«제10조2항설치시» w x) ∧ («도시형태지역» w x))
+    subject := fun w (x, i) => ((«□설치시» (.ref "L001656.A10.P2") w x) ∧ («도시형태지역» w x))
     --| 조건: 비자치구구 (x 는 자치구가 아닌 구)
     cond := fun w (x, i) => («비자치구구» w x)
     --| 행위: 읍면 (x 는 읍 또는 면), 동 (x 는 동), 관할구역안에둠 (x 는 y 의 관할 구역 안에 둔다)
@@ -3364,7 +3340,7 @@ def A6.N5 : NormB (Entity × Entity) :=
     --| 조건: 신청하다 (x 가 y 를 조정 대상으로 신청한다)
     cond := fun w (x, i) => (∃ e0 : Entity, («신청하다» w e0 i))
     --| 행위: 공고하다 (사건 e 로 널리 알림 (20일 이상 관보·홈페이지 등)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i) => (∃ e : Entity, ((«공고하다» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto7 : Entity, ((«20일이상» w auto7) ∧ («기간» w auto7))))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«공고하다» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.bound .ge (.period { days := 20 }))) ∧ («기간» w auto7))))) }
 
 --| 지방자치법 · L001656.A6.P4 · 규범 N7 (obligation)
 def A6.N7 : NormB (Entity × Entity) :=
@@ -4103,7 +4079,7 @@ def A35.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 조례 (c 는 지방자치단체의 조례), 규칙 (x 는 규칙), 제정개정폐지 (사건 e 는 법령 c 의 제정·개정 또는 폐지)
     cond := fun w (x, k, a, e) => (((«조례» w k) ∨ («규칙» w k)) ∧ («제정개정폐지/1» w k))
     --| 행위: 전문 (x 는 조례나 규칙의 전문(全文)), 전문첨부 (사건 e 는 전문(全文)을 첨부하여 보고하는 행위), 보고 (사건 e 는 보고 행위), 행정안전부장관 (x 는 행정안전부장관), 조례 (c 는 지방자치단체의 조례), 5일이내 (사건 a 로부터 e 까지 5일 이내), 규칙 (x 는 규칙), 15일전 (사건 a 의 15일 전까지 e)
-    act := fun w (x, k, a, e) => (∃ c : Entity, ((«전문» w c) ∧ («전문첨부» w e c) ∧ («보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto26 : Entity, ((«행정안전부장관» w auto26) ∧ Sym.«상대방» w e auto26)) ∧ Sym.«내용» w e c ∧ ((«조례» w k) → (Sym.timely "지방의회에서 이송된 날부터 5일 이내에" "L001656.A35" w a e)) ∧ ((«규칙» w k) → (Sym.timely "공포 예정일 15일 전에" "L001656.A35" w a e)))) }
+    act := fun w (x, k, a, e) => (∃ c : Entity, ((«전문» w c) ∧ («전문첨부» w e c) ∧ («보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto26 : Entity, ((«행정안전부장관» w auto26) ∧ Sym.«상대방» w e auto26)) ∧ Sym.«내용» w e c ∧ ((«조례» w k) → (Quantity.span .le ({ days := 5 }) w a e)) ∧ ((«규칙» w k) → («□전» (.period { days := 15 }) w a e)))) }
 
 --| 지방자치법 · L001656.A35 · 규범 N2 (obligation)
 def A35.N2 : NormB (Entity × Entity × Entity) :=
@@ -4162,7 +4138,7 @@ def A39.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기4년 (x 는 임기가 4년인 지방의회의원의 임기 기간)
-    act := fun w x => («임기4년» w x) }
+    act := fun w x => («임기□» (.period { years := 4 }) w x) }
 
 --| 지방자치법 · L001656.A40.P1 · 규범 N1 (obligation)
 --| 주체는 지급 주체(지방자치단체로 추정)이나 원문 주어 생략
@@ -4200,7 +4176,7 @@ def A41.N1 : NormB (Entity × Entity) :=
     --| 조건: 조례로정함
     cond := fun w (x, y) => («조례로정함» w x)
     --| 행위: 둠 (기관 x 가 기관 y 를 둔다), 정책지원전문인력 (x 는 지방의회의원의 의정활동을 지원하는 정책지원 전문인력), 정원2분의1 (x 는 지방의회의원 정수 y 의 2분의 1 범위 안에 있다)
-    act := fun w (x, y) => ((«둠» w x y) ∧ («정책지원전문인력» w y) ∧ («정원2분의1» w y x)) }
+    act := fun w (x, y) => ((«둠» w x y) ∧ («정책지원전문인력» w y) ∧ («정원□» (.ratio (mkRat 1 2)) w y x)) }
 
 --| 지방자치법 · L001656.A41.P2 · 규범 N2 (declaration)
 def A41.N2 : NormB (Entity) :=
@@ -4368,7 +4344,7 @@ def A44.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지방의회의원 (x 는 지방의회의 의원)
     subject := fun w (x, y, z) => («지방의회의원» w x)
     --| 조건: 제43조5항기관 (x 는 제43조제5항 각 호의 기관·단체 또는 그 설립·운영 시설), 영리거래 (x 가 지방자치단체·기관·단체 y 와 영리를 목적으로 하는 거래 z 를 한다)
-    cond := fun w (x, y, z) => ((«제43조5항기관» w y) ∧ («영리거래» w x y z))
+    cond := fun w (x, y, z) => ((«□기관» (.ref "L001656.A43.P5") w y) ∧ («영리거래» w x y z))
     --| 행위: 영리거래 (x 가 지방자치단체·기관·단체 y 와 영리를 목적으로 하는 거래 z 를 한다)
     act := fun w (x, y, z) => («영리거래» w x y z) }
 
@@ -4740,7 +4716,7 @@ def A53.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 개최 (사건 e 에서 행위자가 정례회 y 를 개최한다), 매년2회 (사건 e 가 매년 2회 주기로 이루어진다)
-    act := fun w (x, e) => (∃ e : Entity, ((«개최» w e x) ∧ («매년2회» w e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«개최» w e x) ∧ (Quantity.denotes w e (.freq 2 { years := 1 })))) }
 
 --| 지방자치법 · L001656.A54.P1 · 규범 N1 (declaration)
 def A54.N1 : NormB (Entity × Entity) :=
@@ -4786,7 +4762,7 @@ def A54.N4 : NormB (Entity × Entity) :=
     --| 조건: 임시회소집 (사건 e 로 개체 y 임시회를 소집한다)
     cond := fun w (x, i) => («임시회소집/1» w i)
     --| 행위: 공고 (e 는 제2항·제3항 관련 사항 c 에 대한 공고 사건), 집회일3일전 (사건 e 가 집회일 3일 전에 이루어짐)
-    act := fun w (x, i) => (∃ e : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («집회일3일전» w e)))
+    act := fun w (x, i) => (∃ e : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («집회일□전» (.period { days := 3 }) w e)))
     --| 면제: 긴급 (긴급할 때)
     exempt := fun w (x, i) => (∃ b : Entity, (OT.evaluative "긴급할 때" "L001656.A54" w b)) }
 
@@ -4849,7 +4825,7 @@ def A57.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기2년 (사건 e 로 개체 x 의 임기는 기간 2년이다)
-    act := fun w x => («임기2년» w x x) }
+    act := fun w x => («임기□/1.2» (.period { years := 2 }) w x x) }
 
 --| 지방자치법 · L001656.A58 · 규범 N1 (power)
 def A58.N1 : NormB (Entity × Entity × Entity) :=
@@ -5375,7 +5351,7 @@ def A81.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 본회의부칠수있음 (의안 x 는 본회의에 부칠 수 있다)
     act := fun w (x, y, e) => ¬ («본회의부칠수있음» w y)
     --| 면제: 요구 (사건 e 가 지방의회나 그 위원회가 출석ㆍ답변을 요구하는 행위임), 제외기간7일이내 (폐회나 휴회 중의 기간을 제외한 7일 이내), 지방의회의장 (x 는 지방의회의 의장), 재적의원삼분의일이상 (z 는 재적의원 3분의 1 이상의 의원 집합 중 하나)
-    exempt := fun w (x, y, e) => (∃ f z : Entity, ((«요구/3» w f z y) ∧ (Sym.evaluative2 "폐회나 휴회 중의 기간을 제외한 7일 이내" "L001656.A81.P1" w f e) ∧ ((«지방의회의장» w z) ∨ («재적의원삼분의일이상» w z)))) }
+    exempt := fun w (x, y, e) => (∃ f z : Entity, ((«요구/3» w f z y) ∧ («제외기간□» (.bound .le (.period { days := 7 })) w f e) ∧ ((«지방의회의장» w z) ∨ («재적의원삼분의일이상» w z)))) }
 
 --| 지방자치법 · L001656.A81.P2 · 규범 N2 (constitutive)
 --| 제1항 단서의 요구가 없으면 폐기
@@ -5436,7 +5412,7 @@ def A84.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 회의록 (x 는 회의록), 선출의원 (y 는 지방의회에서 선출된 지방의회의원)
     cond := fun w (x, m, y) => ((«회의록» w m) ∧ («선출의원» w y))
     --| 행위: 서명 (사건 e 는 회의록에 대한 서명)
-    act := fun w (x, m, y) => (∃ e : Entity, ((«서명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ (∃ n : Entity, ((∃ auto35 : Entity, ((«수2» w auto35) ∧ («수량» w n auto35))) ∧ («2명이상» w e n))))) }
+    act := fun w (x, m, y) => (∃ e : Entity, ((«서명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ (∃ n : Entity, ((∃ auto35 : Entity, ((«수2» w auto35) ∧ («수량» w n auto35))) ∧ («□» (.bound .ge (.count 2 "명")) w e n))))) }
 
 --| 지방자치법 · L001656.A84.P3 · 규범 N4 (obligation)
 --| 회의록 사본을 첨부하여 결과를 지방자치단체의 장에게 알림
@@ -5592,7 +5568,7 @@ def A90.N1 : NormB (Entity × Entity) :=
     --| 주체: 지방의회의원 (x 는 지방의회의 의원)
     subject := fun w (x, y) => («지방의회의원» w x)
     --| 조건: 제43조직 (x 는 제43조제1항 각 호의 어느 하나에 해당하는 직이다), 겸직취임 (x 가 직 y 에 취임한다), 피선거권상실 (x 가 피선거권이 없게 된다 (구역 밖 주민등록 이전 포함)), 징계제명 (x 가 징계에 따라 제명된다)
-    cond := fun w (x, y) => (∃ y : Entity, (((«제43조직» w y) ∧ («겸직취임» w x y)) ∨ («피선거권상실» w x) ∨ («징계제명» w x)))
+    cond := fun w (x, y) => (∃ y : Entity, (((«□직» (.ref "L001656.A43") w y) ∧ («겸직취임» w x y)) ∨ («피선거권상실» w x) ∨ («징계제명» w x)))
     --| 행위: 퇴직 (x 가 퇴직한다)
     act := fun w (x, y) => («퇴직» w x) }
 
@@ -5654,7 +5630,7 @@ def A93.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 지방의회의장 (x 는 지방의회의 의장)
     subject := fun w (x, k, e, f, y) => («지방의회의장» w x)
     --| 조건: 지방의회의원 (x 는 지방의회의 의원)
-    cond := fun w (x, k, e, f, y) => ((«지방의회의원» w k) ∧ («결원» w k) ∧ («결원발생» w f k) ∧ (∃ auto40 : Entity, ((«15일» w auto40) ∧ («기한내/3» w e f auto40))))
+    cond := fun w (x, k, e, f, y) => ((«지방의회의원» w k) ∧ («결원» w k) ∧ («결원발생» w f k) ∧ (∃ auto40 : Entity, ((Quantity.denotes w auto40 (.period { days := 15 })) ∧ («기한내/3» w e f auto40))))
     --| 행위: 지방자치단체장 (x 는 지방자치단체의 장), 결원통지 (사건 e 로 의원 k 의 결원이 통지됨), 관할선거관리위원회 (y 는 사건 x 를 관할하는 선거관리위원회)
     act := fun w (x, k, e, f, y) => (∃ c : Entity, ((«지방자치단체장» w c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c ∧ Sym.«내용» w e k ∧ («결원통지» w e k) ∧ (∃ w' : Entity, ((«관할선거관리위원회» w w' f) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e w' ∧ Sym.«내용» w e k)))) }
 
@@ -5678,7 +5654,7 @@ def A94.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, k) => («지방의회의장또는위원장» w x)
     --| 조건: 지방의회의원 (x 는 지방의회의 의원), 제1항명불복 (x 가 제1항의 명에 따르지 아니한 사실 (y 는 지방의회의원))
-    cond := fun w (x, y, k) => ((«지방의회의원» w y) ∧ («제1항명불복» w k y))
+    cond := fun w (x, y, k) => ((«지방의회의원» w y) ∧ («□명불복» (.ref "L001656.A94.P1") w k y))
     --| 행위: 당일회의발언금지 (e 는 해당 지방의회의원의 당일 회의 발언을 금지하는 조치), 퇴장명령 (위원장 x 가 방청인 y 에게 퇴장을 명하는 사건 e)
     act := fun w (x, y, k) => (∃ c : Entity, (((«당일회의발언금지/1» w c) ∧ Sym.«행위자» w c x ∧ Sym.«상대방» w c y) ∨ (∃ c : Entity, ((«퇴장명령/1» w c) ∧ Sym.«행위자» w c x ∧ Sym.«상대방» w c y)))) }
 
@@ -5977,7 +5953,7 @@ def A108.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기4년 (x 는 임기가 4년인 지방의회의원의 임기 기간)
-    act := fun w x => («임기4년» w x) }
+    act := fun w x => («임기□» (.period { years := 4 }) w x) }
 
 --| 지방자치법 · L001656.A108 · 규범 N2 (permission)
 --| 3기 내에서만 계속 재임 가능
@@ -6296,7 +6272,7 @@ def A121.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 지방자치단체의장 (x 는 지방자치단체의 장)
     subject := fun w (x, e, c, a) => («지방자치단체의장» w x)
     --| 조건: 지방의회의결예산집행불가 (사건 e 의 의결 c 가 예산상 집행할 수 없는 경비를 포함하고 있다고 인정됨), 이송일20일이내 (사건 a 로부터 e 까지 20일 이내 (의결사항을 이송받은 날부터))
-    cond := fun w (x, e, c, a) => ((«지방의회의결예산집행불가» w e c) ∧ («이송일20일이내» w a e))
+    cond := fun w (x, e, c, a) => ((«지방의회의결예산집행불가» w e c) ∧ («이송일□» (.bound .le (.period { days := 20 })) w a e))
     --| 행위: 재의요구 (사건 e 가 제121조에 따른 재의 요구임), 이유부기 (사건 e 로 재의 요구에 이유가 붙여짐)
     act := fun w (x, e, c, a) => (∃ r : Entity, ((«재의요구/2» w r c) ∧ («이유부기» w r c) ∧ Sym.«행위자» w r x)) }
 
@@ -6477,7 +6453,7 @@ def A123.N14 : NormB (Entity × Entity) :=
     --| 주체: 복수배치 (x 는 부시장·부지사를 복수로 두는 시·도)
     subject := fun w (x, e) => («복수배치» w x)
     --| 조건: 복수배치 (x 는 부시장·부지사를 복수로 두는 시·도)
-    cond := fun w (x, e) => ((«복수배치» w x) ∧ («3명이상» w x))
+    cond := fun w (x, e) => ((«복수배치» w x) ∧ (Quantity.denotes w x (.bound .ge (.count 3 "명"))))
     --| 행위: 특정지역사무담당 (e 는 부시장·부지사 중 1명에게 특정지역 사무를 담당하게 하는 행위), 사무 (x 는 사무)
     act := fun w (x, e) => (∃ f y : Entity, ((«특정지역사무담당/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ (∃ auto51 : Entity, ((«사무» w auto51) ∧ Sym.«대상» w f auto51)))) }
 
@@ -6802,7 +6778,7 @@ def A137.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, c, e) => («국가» w x)
     --| 조건: 제3항기관 (x 는 제3항 각 호에 해당하는 기관), 기관신설운영비용 (c 는 제3항 각 호 기관의 신설·확장·이전·운영과 관련된 비용)
-    cond := fun w (x, c, e) => ((«제3항기관» w c) ∧ («기관신설운영비용/1» w c))
+    cond := fun w (x, c, e) => ((«□기관» (.ref "L001656.A137.P3") w c) ∧ («기관신설운영비용/1» w c))
     --| 행위: 비용부담 (사건 e 가 비용을 지방자치단체에 부담시키는 행위), 지방자치단체 (x 는 지방자치단체)
     act := fun w (x, c, e) => ¬ (∃ e2 : Entity, ((«비용부담/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c ∧ (∃ auto55 : Entity, ((«지방자치단체» w auto55) ∧ Sym.«상대방» w e2 auto55)))) }
 
@@ -6813,7 +6789,7 @@ def A137.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, e, i) => («국가» w x)
     --| 조건: 제3항기관 (x 는 제3항 각 호에 해당하는 기관), 입지선정 (사건 e 가 제3항 기관의 위치(입지)를 선정하는 행위)
-    cond := fun w (x, e, i) => ((«제3항기관» w i) ∧ («입지선정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)
+    cond := fun w (x, e, i) => ((«□기관» (.ref "L001656.A137.P3") w i) ∧ («입지선정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)
     --| 행위: 입지조건화 (사건 e 가 지방자치단체 재정적 부담을 입지 선정의 조건으로 하는 행위), 입지적합성항목화 (사건 e 가 지방자치단체 재정적 부담을 입지 적합성 선정항목으로 이용하는 행위), 재정적부담 (x 는 지방자치단체의 재정적 부담)
     act := fun w (x, e, i) => ¬ (∃ e2 : Entity, (((«입지조건화/1» w e2) ∨ («입지적합성항목화/1» w e2)) ∧ Sym.«행위자» w e2 x ∧ (∃ auto56 : Entity, ((«재정적부담» w auto56) ∧ Sym.«내용» w e2 auto56)))) }
 
@@ -6897,7 +6873,7 @@ def A140.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 회계연도 (x 는 지방자치단체의 회계연도 기간), 시작 (기간 x 가 시점 t 에 시작한다), 끝남 (기간 x 가 시점 t 에 끝난다)
-    act := fun w x => (∃ p q : Entity, ((«회계연도» w p) ∧ (∃ auto59 : Entity, ((«매년1월1일» w auto59) ∧ («시작» w p auto59))) ∧ (∃ auto60 : Entity, ((«매년12월31일» w auto60) ∧ («끝남» w p auto60))))) }
+    act := fun w x => (∃ p q : Entity, ((«회계연도» w p) ∧ (∃ auto59 : Entity, ((«매년□» (.dayOfYear 1 1) w auto59) ∧ («시작» w p auto59))) ∧ (∃ auto60 : Entity, ((«매년□» (.dayOfYear 12 31) w auto60) ∧ («끝남» w p auto60))))) }
 
 --| 지방자치법 · L001656.A141.P1 · 규범 N1 (declaration)
 def A141.N1 : NormB (Entity) :=
@@ -7116,7 +7092,7 @@ def A150.N1 : NormB (Entity × Entity) :=
     --| 주체: 지방자치단체의장 (x 는 지방자치단체의 장)
     subject := fun w (x, e) => («지방자치단체의장» w x)
     --| 조건: 출납폐쇄후80일이내 (사건 e 가 출납 폐쇄 후 80일 이내에 일어남)
-    cond := fun w (x, e) => («출납폐쇄후80일이내/1» w e)
+    cond := fun w (x, e) => («출납폐쇄후□» (.bound .le (.period { days := 80 })) w e)
     --| 행위: 결산서제출 (x 는 결산서와 증명서류 및 검사의견서가 첨부된 결산 제출물)
     act := fun w (x, e) => («결산서제출» w x) }
 
@@ -7243,7 +7219,7 @@ def A154.N3 : NormB (Entity × Entity) :=
     --| 주체: 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, c) => («지방자치단체» w x)
     --| 조건: -
-    cond := fun w (x, c) => (∃ b : Entity, ((«수수료» w c) ∧ («제2항수수료» w c b)))
+    cond := fun w (x, c) => (∃ b : Entity, ((«수수료» w c) ∧ («□수수료» (.ref "L001656.A154.P2") w c b)))
     --| 행위: 수입귀속 (수수료 c 는 지방자치단체 x 의 수입이다)
     act := fun w (x, c) => («수입귀속» w x c)
     --| 면제: 법령별도규정 (법령에 달리 정해진 경우)
@@ -7879,7 +7855,7 @@ def A177.N3 : NormB (Entity × Entity) :=
     --| 주체: 관계지방의회의원 (x 는 관계 지방의회의원), 관계지방자치단체장 (x 는 관계 지방자치단체의 장)
     subject := fun w (x, y) => ((«관계지방의회의원» w x) ∨ («관계지방자치단체장» w x))
     --| 조건: 제43조제1항겸직금지 (x 는 제43조제1항의 겸직이 금지되는 직), 제109조제1항겸임금지 (x 는 제109조제1항의 겸임이 금지되는 직)
-    cond := fun w (x, y) => ((«제43조제1항겸직금지» w y) ∨ («제109조제1항겸임금지» w y))
+    cond := fun w (x, y) => ((«□겸직금지» (.ref "L001656.A43.P1") w y) ∨ («□겸임금지» (.ref "L001656.A109.P1") w y))
     --| 행위: -
     act := fun w (x, y) => (∃ e : Entity, ((«겸하다» w e x) ∧ Sym.«대상» w e y))
     --| 면제: -
@@ -8528,7 +8504,7 @@ def A192.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재의요구지시 (e 는 x 가 y 에게 재의 요구를 지시하는 사건), 이송받은날 (사건 a 는 의결사항을 이송받은 날)
     cond := fun w (y, d, a) => ((«재의요구지시/1» w a) ∧ Sym.«대상» w a d ∧ («이송받은날/1» w a))
     --| 행위: 재의요구 (사건 e 가 제121조에 따른 재의 요구임), 이유부기 (사건 e 로 재의 요구에 이유가 붙여짐), 재의요구기한20일 (사건 e 는 사건 a 로부터 20일 이내에 이루어짐)
-    act := fun w (y, d, a) => (∃ e : Entity, ((«재의요구» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e d ∧ («이유부기/1» w e) ∧ («재의요구기한20일» w e a))) }
+    act := fun w (y, d, a) => (∃ e : Entity, ((«재의요구» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e d ∧ («이유부기/1» w e) ∧ («재의요구기한□» (.period { days := 20 }) w e a))) }
 
 --| 지방자치법 · L001656.A192.P2 · 규범 N3 (permission)
 def A192.N3 : NormB (Entity × Entity × Entity) :=
@@ -8550,7 +8526,7 @@ def A192.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재의요구지시 (e 는 x 가 y 에게 재의 요구를 지시하는 사건), 이송받은날 (사건 a 는 의결사항을 이송받은 날)
     cond := fun w (y, d, a) => ((«재의요구지시/1» w a) ∧ Sym.«대상» w a d ∧ («이송받은날/1» w a))
     --| 행위: 재의요구 (사건 e 가 제121조에 따른 재의 요구임), 이유부기 (사건 e 로 재의 요구에 이유가 붙여짐), 재의요구기한20일 (사건 e 는 사건 a 로부터 20일 이내에 이루어짐)
-    act := fun w (y, d, a) => (∃ e : Entity, ((«재의요구» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e d ∧ («이유부기/1» w e) ∧ («재의요구기한20일» w e a))) }
+    act := fun w (y, d, a) => (∃ e : Entity, ((«재의요구» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e d ∧ («이유부기/1» w e) ∧ («재의요구기한□» (.period { days := 20 }) w e a))) }
 
 --| 지방자치법 · L001656.A192.P3 · 규범 N5 (constitutive)
 def A192.N5 : NormB (Entity) :=
@@ -8559,7 +8535,7 @@ def A192.N5 : NormB (Entity) :=
     --| 주체: -
     subject := fun w d => True
     --| 조건: 재의결확정 (사건 e 로 사항 c 가 확정된다), 재적과반출석3분의2찬성 (사건 e 에서 재적의원 과반수 출석과 출석의원 3분의 2 찬성)
-    cond := fun w d => ((«재의결확정/1» w d) ∧ («재적과반출석3분의2찬성» w d d))
+    cond := fun w d => ((«재의결확정/1» w d) ∧ («재적과반출석□찬성» (.ratio (mkRat 2 3)) w d d))
     --| 행위: 재의결확정 (사건 e 로 사항 c 가 확정된다)
     act := fun w d => («재의결확정» w d d) }
 
@@ -8617,7 +8593,7 @@ def A192.N10 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제소지시 (사건 e 에서 x 가 y 에게 제소를 지시한다)
     cond := fun w (y, d, a) => («제소지시» w a y d)
     --| 행위: 소제기 (사건 e 에서 x 가 대법원에 소를 제기한다), 제소기한7일 (사건 e 는 사건 a 로부터 7일 이내에 이루어짐)
-    act := fun w (y, d, a) => (∃ e : Entity, ((«소제기/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e d ∧ («제소기한7일» w e a))) }
+    act := fun w (y, d, a) => (∃ e : Entity, ((«소제기/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e d ∧ («제소기한□» (.period { days := 7 }) w e a))) }
 
 --| 지방자치법 · L001656.A192.P7 · 규범 N11 (permission)
 def A192.N11 : NormB (Entity × Entity) :=
@@ -8626,7 +8602,7 @@ def A192.N11 : NormB (Entity × Entity) :=
     --| 주체: 주무부장관 (x 는 해당 국가사무의 주무부장관), 시도지사 (x 는 시·도지사)
     subject := fun w (x, d) => ((«주무부장관» w x) ∨ («시도지사» w x))
     --| 조건: 제소기한7일 (사건 e 는 사건 a 로부터 7일 이내에 이루어짐), 법령위반 (x 는 법령에 위반된다)
-    cond := fun w (x, d) => ((«제소기한7일» w d d) ∧ («법령위반» w d))
+    cond := fun w (x, d) => ((«제소기한□» (.period { days := 7 }) w d d) ∧ («법령위반» w d))
     --| 행위: 직접제소 (사건 e 에서 x 가 직접 제소한다), 집행정지신청 (사건 e 에서 x 가 의결 y 의 집행정지결정을 신청한다)
     act := fun w (x, d) => (∃ e : Entity, ((«직접제소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («집행정지신청» w e d))) }
 
@@ -9291,11 +9267,11 @@ def A205.N2 : NormB (Entity × Entity) :=
     --| 주체: 구성지방자치단체장 (x 는 구성 지방자치단체의 장)
     subject := fun w (x, e) => («구성지방자치단체장» w x)
     --| 조건: 제109조겸임제한 (x 가 y 직을 겸임할 수 없는 제한 (제109조)), 특별지방자치단체장 (x 는 특별지방자치단체의 장)
-    cond := fun w (x, e) => (∃ auto80 : Entity, ((«특별지방자치단체장» w auto80) ∧ («제109조겸임제한» w x auto80)))
+    cond := fun w (x, e) => (∃ auto80 : Entity, ((«특별지방자치단체장» w auto80) ∧ («□겸임제한» (.ref "L001656.A109") w x auto80)))
     --| 행위: 겸직 (x 는 직 y 를 겸하고 있다), 특별지방자치단체장 (x 는 특별지방자치단체의 장)
     act := fun w (x, e) => (∃ e : Entity, ((«겸직/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto81 : Entity, ((«특별지방자치단체장» w auto81) ∧ Sym.«대상» w e auto81))))
     --| 면제: 제109조겸임제한 (x 가 y 직을 겸임할 수 없는 제한 (제109조)), 특별지방자치단체장 (x 는 특별지방자치단체의 장)
-    exempt := fun w (x, e) => ¬ (∃ auto82 : Entity, ((«특별지방자치단체장» w auto82) ∧ («제109조겸임제한» w x auto82))) }
+    exempt := fun w (x, e) => ¬ (∃ auto82 : Entity, ((«특별지방자치단체장» w auto82) ∧ («□겸임제한» (.ref "L001656.A109") w x auto82))) }
 
 --| 지방자치법 · L001656.A205.P3 · 규범 N3 (declaration)
 --| 구성 방식은 규약으로 정함

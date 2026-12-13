@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011894
 open Lawlean Lawlean.Sym
 
-opaque T15ilinae : World → Entity → Entity → Prop
 opaque Gamsa1 : World → Entity → Prop
 opaque Gamsasuhaeng1 : World → Entity → Prop
 opaque Daepyo1 : World → Entity → Prop
@@ -36,7 +35,6 @@ opaque Isahoe1 : World → Entity → Prop
 opaque Jaesan : World → Entity → Prop
 opaque Jaejeongchungdang1 : World → Entity → Prop
 opaque Jaehyanggyojeongdonguhoechonghoe : World → Entity → Prop
-opaque Je15joje2hangjeokyong : World → Entity → Prop
 opaque Jibanggyojeongcheong : World → Entity → Prop
 opaque Jihwigamdok1 : World → Entity → Prop
 opaque Jikmu : World → Entity → Prop
@@ -48,6 +46,8 @@ opaque Chulseok1 : World → Entity → Prop
 opaque Pilyohadagoinjeong : World → Entity → Prop
 opaque Hoewon : World → Entity → Prop
 opaque Hoejangjijeong : World → Entity → Prop
+
+opaque QJeokyong : Quantity.Value → World → Entity → Prop
 
 opaque Jaehyanggyojeongdonguhoe : World → Entity → Prop
 
@@ -462,7 +462,7 @@ def A8.N3 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, d, m, a) => (Hoejang w x)
     cond := fun w (x, d, m, a) => ((Daeuiwon w d) ∧ (Sojipyocheong3 w a d m))
-    act := fun w (x, d, m, a) => (∃ e : Entity, ((Sojip w e m) ∧ Sym.Actor w e x ∧ (T15ilinae w a e))) }
+    act := fun w (x, d, m, a) => (∃ e : Entity, ((Sojip w e m) ∧ Sym.Actor w e x ∧ (Quantity.span .le ({ days := 15 }) w a e))) }
 
 def A9.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011894.A9"
@@ -631,7 +631,7 @@ def A16.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L011894.A16"
     kind := .permission
     subject := fun w (x, y, k, e) => (∃ b : Entity, ((Beopmubujanggwan w b) ∧ Sym.Actor w b x))
-    cond := fun w (x, y, k, e) => (∃ z : Entity, (∃ e0 : Entity, ((Bojogeumjigeup1 w e0) ∧ Sym.Actor w e0 z ∧ Sym.Object w e0 y ∧ (Je15joje2hangjeokyong w e0))))
+    cond := fun w (x, y, k, e) => (∃ z : Entity, (∃ e0 : Entity, ((Bojogeumjigeup1 w e0) ∧ Sym.Actor w e0 z ∧ Sym.Object w e0 y ∧ (QJeokyong (.ref "L011894.A15.P2") w e0))))
     act := fun w (x, y, k, e) => (∃ e1 c : Entity, ((Myeongryeong w e1) ∧ Sym.Actor w e1 x ∧ Sym.Recipient w e1 y ∧ Sym.Content w e1 c ∧ (Bojogeumsayongseoryu w c)))
     alt := fun w (x, y, k, e) => (∃ e2 : Entity, (Pilyojochi w e2 x)) }
 

@@ -22,6 +22,9 @@ opaque «추진/1» : World → Entity → Prop
 opaque «포함» : World → Entity → Entity → Prop
 opaque «필요인정» : World → Entity → Entity → Prop
 
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «취소후□경과전» : Quantity.Value → World → Entity → Prop
+
 opaque «녹색융합클러스터목적» : World → Entity → Prop
 
 opaque «대통령» : World → Entity → Prop
@@ -190,8 +193,6 @@ opaque «지정요건부적합» : World → Entity → Prop
 
 opaque «지정취소» : World → Entity → Entity → Prop
 
-opaque «취소후3년경과전» : World → Entity → Prop
-
 opaque «지정취소필요사항» : World → Entity → Prop
 def «지정취소필요사항».delegated : Delegated Unit :=
   { src := "L014098.A17.P5", instrument := "대통령령", what := "녹색혁신기업 지정 및 지정 취소에 관하여 필요한 사항" }
@@ -263,12 +264,6 @@ opaque «녹색혁신기업지정» : World → Entity → Prop
 opaque «전문연구기관지정» : World → Entity → Prop
 
 opaque «전문인력양성기관지정» : World → Entity → Prop
-
-opaque «제17조3항사유» : World → Entity → Entity → Prop
-
-opaque «제18조3항사유» : World → Entity → Entity → Prop
-
-opaque «제19조5항사유» : World → Entity → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
 
@@ -680,7 +675,7 @@ def A17.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, y, e) => («기후에너지환경부장관» w x)
     --| 조건: 지정취소 (사건 e 로 x 가 녹색혁신기업 y 의 지정을 취소함), 취소후3년경과전 (x 는 지정 취소일부터 3년이 지나지 아니한 기업)
-    cond := fun w (x, y, e) => ((«지정취소» w e y) ∧ («취소후3년경과전» w y))
+    cond := fun w (x, y, e) => ((«지정취소» w e y) ∧ («취소후□경과전» (.period { years := 3 }) w y))
     --| 행위: 녹색혁신기업지정 (x 는 제17조에 따라 지정된 녹색혁신기업)
     act := fun w (x, y, e) => (∃ e2 : Entity, ((«녹색혁신기업지정/2» w e2 y) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y)) }
 
@@ -756,7 +751,7 @@ def A22.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관), 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, e, a) => ((«기후에너지환경부장관» w x) ∨ («시도지사» w x))
     --| 조건: 제17조3항사유 (x 에 대해 사유 i 가 성립 (거짓·부정 지정 또는 요건 부적합)), 제18조3항사유 (x 에 대해 사유 i 가 성립), 제19조5항사유 (x 에 대해 사유 i 가 성립), 처분하려함 (x 가 처분 e 를 하려고 함 (행위자 역할로 처리))
-    cond := fun w (x, e, a) => (∃ i : Entity, (((«제17조3항사유» w x i) ∨ («제18조3항사유» w x i) ∨ («제19조5항사유» w x i)) ∧ («처분하려함» w x e)))
+    cond := fun w (x, e, a) => (∃ i : Entity, (((«□사유» (.ref "L014098.A17.P3") w x i) ∨ («□사유» (.ref "L014098.A18.P3") w x i) ∨ («□사유» (.ref "L014098.A19.P5") w x i)) ∧ («처분하려함» w x e)))
     --| 행위: 청문실시 (x 가 사건 e 에 대해 청문을 실시함)
     act := fun w (x, e, a) => (∃ h : Entity, ((«청문실시» w h e) ∧ Sym.«행위자» w h x)) }
 

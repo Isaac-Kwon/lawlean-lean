@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001615
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «가감대상» : World → Entity → Prop
 opaque «가감정산/1» : World → Entity → Prop
 opaque «간병급여/1» : World → Entity → Prop
@@ -117,6 +114,9 @@ opaque «합산제외» : World → Entity → Prop
 opaque «회계» : World → Entity → Prop
 opaque «회계구분/1» : World → Entity → Prop
 opaque «회의주재/2» : World → Entity → Entity → Prop
+
+opaque «□급여» : Quantity.Value → World → Entity → Prop
+opaque «□보고위반» : Quantity.Value → World → Entity → Prop
 
 opaque «급여제도확립» : World → Entity → Entity → Prop
 
@@ -536,8 +536,6 @@ def «대통령령종류급여».delegated : Delegated Unit :=
 
 opaque «확인받다» : World → Entity → Entity → Prop
 
-opaque «제2항급여» : World → Entity → Prop
-
 opaque «조직운영사항» : World → Entity → Prop
 def «조직운영사항».delegated : Delegated Unit :=
   { src := "L001615.A34.P3", instrument := "대통령령", what := "급여심의회의 조직과 운영에 관한 사항" }
@@ -597,10 +595,6 @@ opaque «직계존비속없음» : World → Entity → Prop
 opaque «유족없음» : World → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Prop
-
-opaque «제36조준용» : World → Entity → Prop
-
-opaque «제37조준용» : World → Entity → Prop
 
 opaque «미납금» : World → Entity → Prop
 
@@ -768,8 +762,6 @@ opaque «이자가산정산» : World → Entity → Entity → Prop
 
 opaque «연도말실제비용» : World → Entity → Entity → Prop
 
-opaque «다음해1월31일정산» : World → Entity → Entity → Prop
-
 opaque «대통령령정산방법» : World → Entity → Prop
 def «대통령령정산방법».delegated : Delegated Unit :=
   { src := "L001615.A46.P4", instrument := "대통령령", what := "국가부담금 정산 및 이자 가산의 방법" }
@@ -917,10 +909,6 @@ opaque «결손사유» : World → Entity → Entity → Prop
 opaque «압류가능재산발견» : World → Entity → Entity → Prop
 
 opaque «처분취소» : World → Entity → Entity → Prop
-
-opaque «제1호» : World → Entity → Prop
-
-opaque «제3호» : World → Entity → Prop
 
 opaque «징수가능성없음» : World → Entity → Entity → Prop
 def «징수가능성없음».delegated : Delegated Unit :=
@@ -1191,8 +1179,6 @@ opaque «보고거짓» : World → Entity → Prop
 opaque «검사기피방해거부» : World → Entity → Entity → Prop
 
 opaque «과태료» : World → Entity → Entity → Prop
-
-opaque «제19조보고위반» : World → Entity → Prop
 
 opaque «검사방해기피» : World → Entity → Entity → Prop
 
@@ -1487,7 +1473,7 @@ def A11.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 기간 y 로 정해짐)
-    act := fun w x => (∃ auto2 : Entity, ((«3년» w auto2) ∧ («임기» w x auto2))) }
+    act := fun w x => (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 3 })) ∧ («임기» w x auto2))) }
 
 --| 사립학교교직원 연금법 · L001615.A11.P1 · 규범 N2 (constitutive)
 --| 당연직 비상임이사는 재임기간, 여기서 제외
@@ -1499,7 +1485,7 @@ def A11.N2 : NormB (Entity) :=
     --| 조건: 당연직이사 (x 는 당연직 비상임이사)
     cond := fun w x => ¬ («당연직이사» w x)
     --| 행위: 임기 (x 의 임기가 기간 y 로 정해짐)
-    act := fun w x => (∃ auto3 : Entity, ((«2년» w auto3) ∧ («임기» w x auto3))) }
+    act := fun w x => (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 2 })) ∧ («임기» w x auto3))) }
 
 --| 사립학교교직원 연금법 · L001615.A11.P2 · 규범 N3 (permission)
 def A11.N3 : NormB (Entity) :=
@@ -1510,7 +1496,7 @@ def A11.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 연임가능 (x 는 y 기간 단위로 연임될 수 있음)
-    act := fun w x => (∃ auto4 : Entity, ((«1년» w auto4) ∧ («연임가능» w x auto4))) }
+    act := fun w x => (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 1 })) ∧ («연임가능» w x auto4))) }
 
 --| 사립학교교직원 연금법 · L001615.A12.P1 · 규범 N1 (power)
 def A12.N1 : NormB (Entity × Entity) :=
@@ -2167,7 +2153,7 @@ def A34.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 권리보유자 (y 는 x 의 급여 권리를 가질 사람)
     subject := fun w (x, y, e) => («권리보유자» w y x)
     --| 조건: 제2항급여 (x 는 제1항 급여 중 제2항 각 호의 급여(요양·장해·순직유족)), 신청 (x 는 법원에 대한 신청)
-    cond := fun w (x, y, e) => ((«제2항급여» w x) ∧ («신청» w e) ∧ Sym.«행위자» w e y)
+    cond := fun w (x, y, e) => ((«□급여» (.ref "L001615.A34.P2") w x) ∧ («신청» w e) ∧ Sym.«행위자» w e y)
     --| 행위: 확인받다 (사건 e 에서 x 가 학교경영기관장(또는 학교의 장)의 확인을 받는다)
     act := fun w (x, y, e) => (∃ e2 c : Entity, ((«확인받다» w e2 y) ∧ Sym.«행위자» w e2 y ∧ Sym.«내용» w e2 c)) }
 
@@ -2845,7 +2831,7 @@ def A52.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 결손처분 (사건 e 는 채권 c 에 대한 결손처분)
     act := fun w (x, c, s, p) => (∃ e : Entity, ((«결손처분/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 면제: 압류가능재산발견 (재산 p 가 결손처분 후 발견됨 (채권 c)), 제1호 (x 는 제52조제4항제1호의 사유 (체납처분 종결·배분 부족)), 결손사유 (사유 s 가 채권 c 에 대해 성립), 제3호 (x 는 제52조제4항제3호의 사유 (징수 가능성 없음))
-    exempt := fun w (x, c, s, p) => (∃ p : Entity, (((«압류가능재산발견» w p c) ∧ (∃ b : Entity, ((«제1호» w b) ∧ («결손사유» w b c)))) ∨ (∃ b : Entity, ((«제3호» w b) ∧ («결손사유» w b c))))) }
+    exempt := fun w (x, c, s, p) => (∃ p : Entity, (((«압류가능재산발견» w p c) ∧ (∃ b : Entity, ((Quantity.denotes w b (.ref "L001615.A52.P4.I1")) ∧ («결손사유» w b c)))) ∨ (∃ b : Entity, ((Quantity.denotes w b (.ref "L001615.A52.P4.I3")) ∧ («결손사유» w b c))))) }
 
 --| 사립학교교직원 연금법 · L001615.A52.P6 · 규범 N6 (constitutive)
 def A52.N6 : NormB (Entity × Entity) :=
@@ -3312,7 +3298,8 @@ def A62.P1 : SanctionB :=
     --| 부과 요건: 공단임직원 (x 는 공단의 임직원), 검사기피방해거부 (x 가 사건 y(검사)를 기피·방해 또는 거부함), 보고거짓 (x 가 거짓으로 보고함)
     trigger := fun w x => (∃ y : Entity, (((«공단임직원» w x) ∧ («검사기피방해거부» w x y)) ∨ («보고거짓» w x)))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 사립학교교직원 연금법 · L001615.A62.P2 · 과태료 (필수, 교육부장관)
 def A62.P2 : SanctionB :=
@@ -3320,9 +3307,10 @@ def A62.P2 : SanctionB :=
     --| 주체: -
     subject := fun w x => (x = x)
     --| 부과 요건: 제19조보고위반 (x 가 제19조제1항에 따른 보고를 하지 않거나 거짓 보고함), 검사방해기피 (x 가 검사를 방해하거나 기피함)
-    trigger := fun w x => (∃ y : Entity, ((«제19조보고위반» w x) ∨ («검사방해기피» w x y)))
+    trigger := fun w x => (∃ y : Entity, ((«□보고위반» (.ref "L001615.A19") w x) ∨ («검사방해기피» w x y)))
     capOk := fun w x m => (True → m ≤ 300000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 300000)))] }
 
 --| 사립학교교직원 연금법 · L001615.A15 · 간주 «공무원»
 def A15 : Deeming :=

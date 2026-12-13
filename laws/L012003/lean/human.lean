@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012003
 open Lawlean Lawlean.Sym
 
-opaque «6개월이내» : World → Entity → Prop
 opaque «감독/2» : World → Entity → Entity → Prop
 opaque «결제자료제출요청/1» : World → Entity → Prop
 opaque «결제자료제출요청/3» : World → Entity → Entity → Entity → Prop
@@ -51,6 +50,9 @@ opaque «지방교통위원회심의/1» : World → Entity → Prop
 opaque «친환경택시» : World → Entity → Prop
 opaque «택시» : World → Entity → Prop
 opaque «포함» : World → Entity → Entity → Prop
+
+opaque «□정함» : Quantity.Value → World → Entity → Entity → Prop
+opaque «주당□» : Quantity.Value → World → Entity → Prop
 
 opaque «도모» : World → Entity → Entity → Prop
 
@@ -261,10 +263,6 @@ def «조례정함».delegated : Delegated Unit :=
   { src := "", instrument := "조례", what := "감차 실적 초과분의 범위와 신규면허 부여 방법" }
 
 opaque «소속택시운수종사자» : World → Entity → Entity → Prop
-
-opaque «주당40시간이상» : World → Entity → Prop
-
-opaque «근로기준법58조정함» : World → Entity → Entity → Prop
 
 opaque «근로자대표서면합의» : World → Entity → Entity → Prop
 
@@ -815,9 +813,9 @@ def A11_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 일반택시운송사업자 (x 는 일반택시운송사업자)
     subject := fun w (x, y, e) => («일반택시운송사업자» w x)
     --| 조건: 소속택시운수종사자 (y 는 사업자 x 에 소속된 택시운수종사자), 근로시간정함 (x 가 택시운수종사자의 근로시간을 정함 (y 는 근로시간을 정해진 택시운수종사자)), 근로기준법58조정함 (사건 e 는 「근로기준법」 제58조제1항·제2항에 따라 정함)
-    cond := fun w (x, y, e) => ((«소속택시운수종사자» w x y) ∧ («근로시간정함» w e y) ∧ («근로기준법58조정함» w e y))
+    cond := fun w (x, y, e) => ((«소속택시운수종사자» w x y) ∧ («근로시간정함» w e y) ∧ («□정함» (.ref "L001872.A58") w e y))
     --| 행위: 주당40시간이상 (사건 e 에서 1주간 40시간 이상으로 정함)
-    act := fun w (x, y, e) => («주당40시간이상» w e)
+    act := fun w (x, y, e) => («주당□» (.bound .ge (.period { hours := 40 })) w e)
     --| 면제: 근로자대표서면합의 (사업자 x 와 근로자대표 z 사이에 「근로기준법」 제24조제3항에 따른 서면 합의가 있음), 이내소속종사자 (y 는 x 의 면허대수 100분의 40에 상응하는 수 이내의 소속 택시운수종사자), 달리정함 (사건 e 에서 사업자 x 가 종사자 y 에 대해 제1항과 달리 근로시간을 정함)
     exempt := fun w (x, y, e) => (∃ z : Entity, ((«근로자대표서면합의» w x z) ∧ (∃ w' : Entity, ((«이내소속종사자» w y x) ∧ («달리정함» w e y))))) }
 
@@ -1025,7 +1023,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 택시운수종사자 (x 는 운전업무 종사자격을 갖추고 택시운송사업 운전업무에 종사하는 사람), 위반 (사람 x 가 제1항 각 호의 사항 i 를 위반하는 사실)
     cond := fun w (x, y, z) => ((«택시운수종사자» w y) ∧ (∃ i : Entity, («위반» w y i)))
     --| 행위: 자격취소 (기관 x 가 사람 y 의 운전업무 종사자격을 취소하는 처분), 기간 (x 는 기간 (시점에서 시점까지)), 자격효력정지 (기관 x 가 사람 y 의 자격 효력을 기간 z 동안 정지시키는 처분)
-    act := fun w (x, y, z) => ((«자격취소» w x y) ∨ (∃ z : Entity, ((«기간» w z) ∧ («6개월이내» w z) ∧ («자격효력정지» w x y z)))) }
+    act := fun w (x, y, z) => ((«자격취소» w x y) ∨ (∃ z : Entity, ((«기간» w z) ∧ (Quantity.denotes w z (.bound .le (.period { months := 6 }))) ∧ («자격효력정지» w x y z)))) }
 
 --| 택시운송사업의 발전에 관한 법률 · L012003.A18.P1 · 규범 N1 (power)
 --| 국토교통부장관 주체 권한; 위반사유는 제1호~제6호 각각 하위 술어로 분해됨

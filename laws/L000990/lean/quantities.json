@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "복무기간6년",
+   "owner": "A10.N1",
+   "src": "L000990.A10.P1",
+   "status": "typed",
+   "stem": "복무기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 6
+    }
+   ]
+  }
+ ]
+}

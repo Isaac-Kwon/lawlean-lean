@@ -1,0 +1,35 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수9",
+   "owner": "A7.N5",
+   "src": "L000784.A7.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항사항포함",
+   "owner": "A9_2.N4",
+   "src": "L000784.A9_2.P3",
+   "status": "typed",
+   "stem": "□사항포함",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000784.A9_2.P2"
+    }
+   ]
+  }
+ ]
+}

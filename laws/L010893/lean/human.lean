@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010893
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «개정/1» : World → Entity → Prop
 opaque «개정안제출/1» : World → Entity → Prop
 opaque «개최» : World → Entity → Prop
@@ -47,6 +44,8 @@ opaque «통보사건/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «회의» : World → Entity → Prop
 opaque «회의참석/1» : World → Entity → Prop
+
+opaque «개최□전» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -325,8 +324,6 @@ opaque «통보범위협의» : World → Entity → Entity → Prop
 opaque «활동내역서» : World → Entity → Prop
 
 opaque «회의록작성» : World → Entity → Prop
-
-opaque «공공기록물법17조2항» : World → Entity → Entity → Prop
 
 opaque «이행» : World → Entity → Entity → Prop
 
@@ -658,7 +655,7 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 임기경과 (x 의 임기가 기간 y 를 넘음), 임기특별경우
-    act := fun w (x, y) => (¬ (∃ auto3 : Entity, ((«3년» w auto3) ∧ («임기경과» w y auto3))) ∧ ¬ («임기특별경우» w y))
+    act := fun w (x, y) => (¬ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 3 })) ∧ («임기경과» w y auto3))) ∧ ¬ («임기특별경우» w y))
     --| 면제: 임기특별경우
     exempt := fun w (x, y) => («임기특별경우» w y) }
 
@@ -716,7 +713,7 @@ def A9.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, e, c) => (∃ a : Entity, ((«회의» w a) ∧ («개최» w a)))
     --| 행위: 통보 (사건 e 는 자료 c 를 행정안전부장관에게 통보하는 행위), 회의일정 (c 는 회의 일정과 안건 등의 내용), 개최7일전 (사건 e 가 회의 개최 7일 전까지 이루어졌음)
-    act := fun w (x, y, e, c) => (∃ e c : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («회의일정» w c) ∧ (OT.evaluative "회의 개최 7일 전까지" "L010893.A9.P1" w e)))
+    act := fun w (x, y, e, c) => (∃ e c : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («회의일정» w c) ∧ («개최□전» (.period { days := 7 }) w e)))
     --| 면제: 긴급사유 (x 는 위원회를 긴급히 개최할 필요가 있는 사유), 보안관련사항 (x 는 보안과 관련된 사항), 대통령령정함
     exempt := fun w (x, y, e, c) => (∃ z : Entity, ((OT.evaluative "긴급한 사유" "L010893.A9.P1" w z) ∨ (OT.evaluative "보안과 관련된 사항 등" "L010893.A9.P1" w z) ∨ («대통령령정함» w z))) }
 
@@ -802,7 +799,7 @@ def A11.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 행정위원회 (x 는 행정위원회), 설치 (e 는 주체 x 가 위원회를 설치하는 행위), 존속기한 (기한 y 는 위원회 x 의 존속기한)
     cond := fun w (x, i, y, z) => ((«행정위원회» w i) ∧ («설치» w x i) ∧ («존속기한» w i y))
     --| 행위: 초과 (기한 x 가 기한 y 를 넘는 것), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, y, z) => ((«초과» w y z) ∧ (∃ auto4 : Entity, ((«5년» w auto4) ∧ («기한» w z auto4)))) }
+    act := fun w (x, i, y, z) => ((«초과» w y z) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 5 })) ∧ («기한» w z auto4)))) }
 
 --| 행정기관 소속 위원회의 설치ㆍ운영에 관한 법률 · L010893.A11.P2 · 규범 N3 (obligation)
 def A11.N3 : NormB (Entity × Entity × Entity) :=
@@ -824,7 +821,7 @@ def A11.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 자문위원회등 (행정위원회를 제외한 위원회), 설치 (e 는 주체 x 가 위원회를 설치하는 행위), 존속기한 (기한 y 는 위원회 x 의 존속기한)
     cond := fun w (x, i, y, z) => ((«자문위원회등» w i) ∧ («설치» w x i) ∧ («존속기한» w i y))
     --| 행위: 초과 (기한 x 가 기한 y 를 넘는 것), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, y, z) => ((«초과» w y z) ∧ (∃ auto5 : Entity, ((«5년» w auto5) ∧ («기한» w z auto5)))) }
+    act := fun w (x, i, y, z) => ((«초과» w y z) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 5 })) ∧ («기한» w z auto5)))) }
 
 --| 행정기관 소속 위원회의 설치ㆍ운영에 관한 법률 · L010893.A11.P3 · 규범 N5 (obligation)
 def A11.N5 : NormB (Entity × Entity × Entity) :=
@@ -856,7 +853,7 @@ def A11.N7 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 행정기관의장 (x 는 행정기관의 장)
     subject := fun w (x, i, y, e0) => («행정기관의장» w x)
     --| 조건: 위원회 (x 는 행정기관 소속 위원회), 연도주기 (2년마다)
-    cond := fun w (x, i, y, e0) => ((«위원회» w i) ∧ (∃ auto6 : Entity, ((«2년» w auto6) ∧ (Sym.timely "2년마다" "L010893.A11.P5" w e0 auto6))))
+    cond := fun w (x, i, y, e0) => ((«위원회» w i) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 2 })) ∧ (Sym.timely "2년마다" "L010893.A11.P5" w e0 auto6))))
     --| 행위: 점검 (e 는 x 가 위원회 y 의 존속 여부 등을 점검하는 행위), 제출 (e 는 x 가 문서 y 를 z 에게 제출하는 행위), 행정안전부장관 (x 는 행정안전부장관)
     act := fun w (x, i, y, e0) => (∃ e z : Entity, ((«점검/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («제출/1» w e0) ∧ («행정안전부장관» w z))) }
 

@@ -12,6 +12,8 @@ opaque Naemubujanggwan : World → Entity → Prop
 opaque Sosok : World → Entity → Entity → Prop
 opaque I : World → Entity → Prop
 
+opaque QJaesan : Quantity.Value → World → Entity → Prop
+
 opaque Hyeong : World → Entity → Prop
 
 opaque Ulsangwangyeoksiseolchimokjeok : World → Entity → Prop
@@ -49,10 +51,6 @@ opaque Seunggye : World → Entity → Entity → Prop
 opaque Ulsansisosokjaesan : World → Entity → Prop
 
 opaque Gwanhalguyeoknaejaesan : World → Entity → Prop
-
-opaque Je1hojaesan : World → Entity → Prop
-
-opaque Je2hojaesan : World → Entity → Prop
 
 opaque Seolchimokjeokgwanhalgukhan : World → Entity → Prop
 
@@ -108,9 +106,9 @@ def A6.N1 : NormB (Entity × Entity) :=
   { src := "L001033.A6.P1"
     kind := .declaration
     subject := fun w (x, y) => (Ulsangwangyeoksi w x)
-    cond := fun w (x, y) => ((Gonggongsiseoljaesan w y) ∧ ((Ulsansisosokjaesan w y) ∨ (Gwanhalguyeoknaejaesan w y)) ∧ ¬ ((Je2hojaesan w y) ∧ (Seolchimokjeokgwanhalgukhan w y) ∧ (OT.evaluative "성질상 울산광역시가 승계함이 부적당하다고 인정" "L001033.A6.P1" w y) ∧ (Naemubujanggwanjijeong w y)))
+    cond := fun w (x, y) => ((Gonggongsiseoljaesan w y) ∧ ((Ulsansisosokjaesan w y) ∨ (Gwanhalguyeoknaejaesan w y)) ∧ ¬ ((QJaesan (.ref "L001033.A6.P1.I2") w y) ∧ (Seolchimokjeokgwanhalgukhan w y) ∧ (OT.evaluative "성질상 울산광역시가 승계함이 부적당하다고 인정" "L001033.A6.P1" w y) ∧ (Naemubujanggwanjijeong w y)))
     act := fun w (x, y) => (Seunggye w x y)
-    exempt := fun w (x, y) => ((Je2hojaesan w y) ∧ (Seolchimokjeokgwanhalgukhan w y) ∧ (OT.evaluative "성질상 울산광역시가 승계함이 부적당하다고 인정" "L001033.A6.P1" w y) ∧ (Naemubujanggwanjijeong w y)) }
+    exempt := fun w (x, y) => ((QJaesan (.ref "L001033.A6.P1.I2") w y) ∧ (Seolchimokjeokgwanhalgukhan w y) ∧ (OT.evaluative "성질상 울산광역시가 승계함이 부적당하다고 인정" "L001033.A6.P1" w y) ∧ (Naemubujanggwanjijeong w y)) }
 
 def A6.N2 : NormB (Entity × Entity) :=
   { src := "L001033.A6.P2"

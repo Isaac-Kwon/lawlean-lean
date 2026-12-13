@@ -25,6 +25,14 @@ opaque «조사대상위반/1» : World → Entity → Prop
 opaque «채권자/1» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 
+opaque «□단서해당» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «가액□» : Quantity.Value → World → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «부동산□» : Quantity.Value → World → Entity → Prop
+opaque «시행일후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
+
 opaque «권리» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
@@ -83,15 +91,11 @@ opaque «과징금부과받음» : World → Entity → Prop
 
 opaque «물권변동등기» : World → Entity → Entity → Prop
 
-opaque «제4조2항단서해당» : World → Entity → Prop
-
 opaque «사유소멸시» : World → Entity → Entity → Prop
 
 opaque «이행강제금부과» : World → Entity → Entity → Prop
 
 opaque «과징금부과일» : World → Entity → Entity → Prop
-
-opaque «1년경과» : World → Entity → Entity → Prop
 
 opaque «부동산평가액» : World → Entity → Nat
 
@@ -261,15 +265,9 @@ opaque «실명등기효력기간경과» : World → Entity → Prop
 
 opaque «명의신탁약정효력적용» : World → Entity → Prop
 
-opaque «제11조위반» : World → Entity → Prop
-
 opaque «실명등기가장» : World → Entity → Entity → Prop
 
 opaque «명의신탁등기이력없음» : World → Entity → Prop
-
-opaque «징역5년이하» : World → Entity → Prop
-
-opaque «벌금2억이하» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -295,10 +293,6 @@ opaque «면제» : World → Entity → Prop
 
 opaque «추징» : World → Entity → Prop
 
-opaque «부동산1건» : World → Entity → Prop
-
-opaque «가액5천만원이하» : World → Entity → Prop
-
 opaque «면제또는적게부과» : World → Entity → Entity → Prop
 
 opaque «부과되지아니한조세» : World → Entity → Prop
@@ -320,8 +314,6 @@ opaque «서면제출» : World → Entity → Entity → Prop
 opaque «담보서면내용» : World → Entity → Entity → Prop
 
 opaque «시행전담보이전» : World → Entity → Entity → Prop
-
-opaque «시행일후1년내» : World → Entity → Entity → Prop
 
 opaque «과징금부과» : World → Entity → Entity → Prop
 
@@ -393,7 +385,7 @@ def A4.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 물권변동등기 (사건 e 로 x 가 물권 c 를 자신의 명의로 등기함), 기한지체없음 (지체 없이)
     act := fun w (x, i, e, c) => (∃ e : Entity, ((«물권변동등기» w e x) ∧ Sym.«대상» w e c ∧ («기한지체없음/1» w e)))
     --| 면제: 제4조2항단서해당 (x 는 제4조제2항 단서에 해당함)
-    exempt := fun w (x, i, e, c) => («제4조2항단서해당» w x)
+    exempt := fun w (x, i, e, c) => («□단서해당» (.ref "L001178.A4.P2") w x)
     --| 대체 이행: 정당한사유명의불가 (자신의 명의로 등기할 수 없는 정당한 사유가 있는 경우), 사유소멸시 (시점 t 에 정당한 사유가 소멸함), 물권변동등기 (사건 e 로 x 가 물권 c 를 자신의 명의로 등기함)
     alt := fun w (x, i, e, c) => ((OT.evaluative "자신의 명의로 등기할 수 없는 정당한 사유가 있는 경우" "L001178.A6.P1" w x) ∧ (∃ t : Entity, ((«사유소멸시» w t x) ∧ («물권변동등기» w e x)))) }
 
@@ -405,7 +397,7 @@ def A4.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 과징금부과받음 (x 는 제5조제1항제1호에 따른 과징금을 부과받은 자)
     subject := fun w (x, i, t) => («과징금부과받음» w x)
     --| 조건: 과징금부과일 (시점 t 는 개체 x 의 과징금 부과일), 1년경과 (시점 t 가 기준 시점으로부터 1년이 지난 시점)
-    cond := fun w (x, i, t) => (∃ t1 : Entity, ((«과징금부과일» w t1 i) ∧ («1년경과» w t t1)))
+    cond := fun w (x, i, t) => (∃ t1 : Entity, ((«과징금부과일» w t1 i) ∧ (Quantity.span .ge ({ years := 1 }) w t t1)))
     --| 행위: 이행강제금부과 (사건 e 로 x 에게 이행강제금을 부과함)
     act := fun w (x, i, t) => (∃ e : Entity, ((«이행강제금부과» w e x) ∧ Sym.«대상» w e i)) }
 
@@ -576,7 +568,7 @@ def A12.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 제11조위반 (x 는 제11조를 위반한 자)
-    cond := fun w x => («제11조위반» w x)
+    cond := fun w x => («□위반» (.ref "L001178.A11") w x)
     --| 행위: -
     act := fun w x => True }
 
@@ -602,7 +594,7 @@ def A13.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => («실명등기자» w x)
     --| 조건: 실명등기 (사건 e 로 개체 y 에 관한 실명등기가 이루어짐), 부동산1건 (x 는 실명등기를 한 부동산이 1건인 경우의 그 부동산), 가액5천만원이하 (x 의 가액이 5천만원 이하), 면제또는적게부과 (c 는 이미 면제되거나 적게 부과된 조세 (사건 e 로 확정)), 부과되지아니한조세 (c 는 부과되지 아니한 조세)
-    cond := fun w (x, i) => (∃ c e : Entity, ((«실명등기/1» w i) ∧ Sym.«행위자» w x i ∧ («부동산1건» w i) ∧ («가액5천만원이하» w i) ∧ ((«면제또는적게부과» w e c) ∨ («부과되지아니한조세» w c))))
+    cond := fun w (x, i) => (∃ c e : Entity, ((«실명등기/1» w i) ∧ Sym.«행위자» w x i ∧ («부동산□» (.count 1 "건") w i) ∧ («가액□» (.bound .le (.money 50000000)) w i) ∧ ((«면제또는적게부과» w e c) ∨ («부과되지아니한조세» w c))))
     --| 행위: 추징 (x 는 몰수할 수 없을 때의 추징)
     act := fun w (x, i) => (∃ c : Entity, ¬ («추징» w c)) }
 
@@ -626,7 +618,7 @@ def A14.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 채권자 (x 는 채권 y 의 채권자)
     subject := fun w (x, y, a, c) => («채권자/1» w x)
     --| 조건: 시행전담보이전 (법률 시행 전에 채권자 x 가 채무 y 변제 담보로 물권을 이전받음), 시행일후1년내 (사건 a 가 법률 시행일로부터 1년 이내에 일어남 (시간 조건))
-    cond := fun w (x, y, a, c) => ((«시행전담보이전» w x y) ∧ («시행일후1년내» w a y))
+    cond := fun w (x, y, a, c) => ((«시행전담보이전» w x y) ∧ («시행일후□» (.bound .le (.period { years := 1 })) w a y))
     --| 행위: 서면제출 (사건 e 에서 x 가 등기관에게 서면을 제출함), 담보서면내용 (서면 c 가 채무자, 채권금액, 채무변제 담보의 뜻을 적은 것)
     act := fun w (x, y, a, c) => (∃ e : Entity, ((«서면제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («담보서면내용» w c y))) }
 
@@ -637,7 +629,7 @@ def A12.P3 : SanctionB :=
     subject := fun w x => (∀ y : Entity, ((«실명등기가장» w x y) → («명의신탁등기이력없음» w x)))
     --| 부과 요건: 실명등기가장 (x 가 제11조에 따른 실명등기를 가장하여 물권 y 를 등기함)
     trigger := fun w x => (∃ y : Entity, («실명등기가장» w x y))
-    capOk := fun w x m => ((«징역5년이하» w x) → m ≤ 1826) ∧ ((«벌금2억이하» w x) → m ≤ 200000000)
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 5 })) w x) → m ≤ 1826) ∧ ((«벌금□» (.bound .le (.money 200000000)) w x) → m ≤ 200000000)
     violates := [] }
 
 --| 부동산 실권리자명의 등기에 관한 법률 · L001178.A14.P2 · 과징금 (필수, 기관)
@@ -648,7 +640,8 @@ def A14.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a c y : Entity, (Sym.NormB.violatedBy A14.N1 w (x, y, a, c)))
     capOk := fun w x m => (True → m * 100 ≤ 30 * «평가액비율30» w x)
-    violates := [] }
+    violates := []
+    ceilings := [("과징금", (.ratio (mkRat 30 100)))] }
 
 --| 부동산 실권리자명의 등기에 관한 법률 · L001178 · 간주 «실명등기를 한 것»
 def A11.P2 : Deeming :=

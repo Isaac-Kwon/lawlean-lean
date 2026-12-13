@@ -15,6 +15,9 @@ opaque «주소/1» : World → Entity → Prop
 opaque «지방자치단체» : World → Entity → Prop
 opaque «한국은행» : World → Entity → Prop
 
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «기간경과□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «대통령» : World → Entity → Prop
 
 opaque «대통령령» : World → Entity → Prop
@@ -73,15 +76,11 @@ opaque «반환청구» : World → Entity → Entity → Prop
 
 opaque «통지서» : World → Entity → Entity → Prop
 
-opaque «제2조제1항경우» : World → Entity → Prop
-
 opaque «통지불능» : World → Entity → Entity → Prop
 
 opaque «공고» : World → Entity → Prop
 
 opaque «발신» : World → Entity → Prop
-
-opaque «기간경과1년» : World → Entity → Entity → Prop
 
 opaque «통지» : World → Entity → Prop
 
@@ -125,7 +124,7 @@ def A3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k, c) => ((«수입금출납공무원» w x) ∨ («한국은행» w x) ∨ («지방자치단체» w x))
     --| 조건: 제2조제1항경우 (제2조제1항의 경우 (사건 k)), 증권 (x 는 증권 (제1조에 따라 세입 납부에 쓰이는 증권)), 지급불이행 (증권 c 가 지급되지 아니하였다 (사건 k))
-    cond := fun w (x, k, c) => ((«제2조제1항경우» w k) ∧ («증권» w c) ∧ («지급불이행» w k c))
+    cond := fun w (x, k, c) => ((«□경우» (.ref "L000698.A2.P1") w k) ∧ («증권» w c) ∧ («지급불이행» w k c))
     --| 행위: 통지 (x 는 통지 사건), 반환청구 (증권 c 의 반환을 청구하라는 뜻 (사건 k)), 납부자 (y 는 증권 x 의 납부자), 문서 (x 는 문서 (전자문서 포함 여부는 법령별 정의에 따름))
     act := fun w (x, k, c) => (∃ y : Entity, (∃ e : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ («반환청구» w e c) ∧ («납부자» w y c) ∧ («문서» w e)))) }
 
@@ -150,7 +149,7 @@ def A3.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 납부자 (y 는 증권 x 의 납부자)
     subject := fun w (x, c, a) => («납부자» w x c)
     --| 조건: 통지 (x 는 통지 사건), 기간경과1년 (사건 a 로부터 1년이 지남 (사건 e))
-    cond := fun w (x, c, a) => (∃ e : Entity, ((«통지» w a) ∧ («기간경과1년» w a e)))
+    cond := fun w (x, c, a) => (∃ e : Entity, ((«통지» w a) ∧ («기간경과□» (.period { years := 1 }) w a e)))
     --| 행위: 반환청구 (증권 c 의 반환을 청구하라는 뜻 (사건 k))
     act := fun w (x, c, a) => (∃ e : Entity, ((«반환청구» w e c) ∧ Sym.«행위자» w e x)) }
 

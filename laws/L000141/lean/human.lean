@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000141
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «간사/1» : World → Entity → Prop
 opaque «같은수» : World → Entity → Prop
 opaque «개최/1» : World → Entity → Prop
@@ -66,6 +65,9 @@ opaque «협의처리/1» : World → Entity → Prop
 opaque «협의회의결/1» : World → Entity → Prop
 opaque «호선/1» : World → Entity → Prop
 
+opaque «상시□» : Quantity.Value → World → Entity → Prop
+opaque «회의개최□전» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «산업평화» : World → Entity → Prop
@@ -91,8 +93,6 @@ opaque «결정» : World → Entity → Prop
 opaque «결정권있음» : World → Entity → Prop
 
 opaque «노사협의회설치» : World → Entity → Entity → Prop
-
-opaque «상시30명미만» : World → Entity → Prop
 
 opaque «지역을달리하는사업장» : World → Entity → Entity → Prop
 
@@ -217,8 +217,6 @@ opaque «노사일방대표자» : World → Entity → Prop
 opaque «회의목적문서요구» : World → Entity → Entity → Entity → Prop
 
 opaque «통보항목» : World → Entity → Entity → Prop
-
-opaque «회의개최7일전» : World → Entity → Entity → Prop
 
 opaque «통보» : World → Entity → Prop
 
@@ -454,7 +452,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 행위: 노사협의회설치 (사업 또는 사업장 x 에 노사협의회 y 를 설치한다)
     act := fun w (x, y) => («노사협의회설치» w x y)
     --| 면제: 상시30명미만 (x 는 상시 30명 미만의 근로자를 사용하는 사업이나 사업장이다)
-    exempt := fun w (x, y) => («상시30명미만» w x) }
+    exempt := fun w (x, y) => («상시□» (.bound .lt (.count 30 "명")) w x) }
 
 --| 근로자참여 및 협력증진에 관한 법률 · L000141.A4.P2 · 규범 N2 (permission)
 --| z 는 x 에 속한 지역을 달리하는 사업장. 설치 가능성은 허용(permission)이며 의무가 아님
@@ -735,7 +733,7 @@ def A13.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 의장 (x 는 협의회의 의장)
     subject := fun w (x, k, a) => («의장» w x)
     --| 조건: 회의 (i 는 협의회의 회의이다), 회의개최7일전 (사건 a 는 회의 k 개최 7일 전 시점이다)
-    cond := fun w (x, k, a) => ((«회의» w k) ∧ («회의개최7일전» w a k))
+    cond := fun w (x, k, a) => ((«회의» w k) ∧ («회의개최□전» (.period { days := 7 }) w a k))
     --| 행위: 위원 (x 는 협의회 y 의 위원), 통보 (사건 e 는 위원에게 알리는 통보 행위이다)
     act := fun w (x, k, a) => (∀ y : Entity, ((«위원/1» w y) → (∃ e : Entity, ((«통보» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k)))) }
 
@@ -848,7 +846,7 @@ def A19.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 회의록 (x 는 회의록), 작성 (사건 e 는 개체 y 를 작성함)
     cond := fun w (x, m, e) => ((«회의록» w m) ∧ (∃ e : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m)))
     --| 행위: 보존 (사건 e 는 개체 y 를 보존함), 작성일 (d 는 회의록 y 를 작성한 날)
-    act := fun w (x, m, e) => (∃ f : Entity, ((«보존/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f m ∧ (∃ auto10 : Entity, ((«3년» w auto10) ∧ («보존기간» w f auto10))) ∧ ((«기산» w f m) ∧ («작성일/1» w m)))) }
+    act := fun w (x, m, e) => (∃ f : Entity, ((«보존/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f m ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 3 })) ∧ («보존기간» w f auto10))) ∧ ((«기산» w f m) ∧ («작성일/1» w m)))) }
 
 --| 근로자참여 및 협력증진에 관한 법률 · L000141.A20.P2 · 규범 N1 (permission)
 --| 제15조 정족수(근로자위원·사용자위원 각 과반 출석, 출석 3분의 2 찬성)는 정족수의결 술어에 포함된 것으로 처리
@@ -1029,7 +1027,7 @@ def A28.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 근로자 (y 는 근로자이다 (근로기준법 제2조)), 고충사항 (c 는 근로자 k 의 고충사항이다), 청취 (사건 e 는 근로자의 고충을 청취하는 행위이다)
     cond := fun w (x, k, c, a, e) => ((«근로자» w k) ∧ («고충사항» w c k) ∧ («청취/3» w a x k) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a c)
     --| 행위: 처리결과 (c 는 조치 사항과 그 밖의 처리결과 내용이다), 기한10일 (사건 a 로부터 사건 e 까지 10일 이내), 통보 (사건 e 는 위원에게 알리는 통보 행위이다)
-    act := fun w (x, k, c, a, e) => (∃ r : Entity, ((«처리결과» w r k) ∧ (Sym.timely "10일 이내에" "L000141.A28.P1" w a e) ∧ («통보» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e k ∧ Sym.«내용» w e r)) }
+    act := fun w (x, k, c, a, e) => (∃ r : Entity, ((«처리결과» w r k) ∧ (Quantity.span .le ({ days := 10 }) w a e) ∧ («통보» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e k ∧ Sym.«내용» w e r)) }
 
 --| 근로자참여 및 협력증진에 관한 법률 · L000141.A28.P2 · 규범 N2 (power)
 --| 처리 주체는 협의회, 고충처리위원은 회부자
@@ -1089,7 +1087,8 @@ def A30.I1 : SanctionB :=
     --| 부과 요건: 협의회설치거부 (x 가 협의회 설치를 정당한 사유 없이 거부하거나 방해한다)
     trigger := fun w x => («협의회설치거부» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 근로자참여 및 협력증진에 관한 법률 · L000141.A30.I2 · 벌금 (필수, 법원)
 def A30.I2 : SanctionB :=
@@ -1099,7 +1098,8 @@ def A30.I2 : SanctionB :=
     --| 부과 요건: 협의회의결미이행 (x 가 협의회에서 의결된 사항을 정당한 사유 없이 이행하지 아니한다)
     trigger := fun w x => («협의회의결미이행» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 근로자참여 및 협력증진에 관한 법률 · L000141.A30.I3 · 벌금 (필수, 법원)
 def A30.I3 : SanctionB :=
@@ -1109,7 +1109,8 @@ def A30.I3 : SanctionB :=
     --| 부과 요건: 중재결정미이행 (x 가 중재 결정의 내용을 정당한 사유 없이 이행하지 아니한다)
     trigger := fun w x => («중재결정미이행» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 근로자참여 및 협력증진에 관한 법률 · L000141.A31 · 벌금 (필수, 법원)
 def A31 : SanctionB :=
@@ -1119,7 +1120,8 @@ def A31 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A31.N1 w (x, y)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 근로자참여 및 협력증진에 관한 법률 · L000141.A32 · 벌금 (필수, 법원)
 def A32 : SanctionB :=
@@ -1129,7 +1131,8 @@ def A32 : SanctionB :=
     --| 부과 요건: 협의회 (x 는 협의회 (근로자참여 및 협력증진에 관한 법률에 따른 협의회)), 정기개최불이행 (x 가 협의회 y 를 정기적으로 개최하지 아니한다), 고충처리위원 (y 는 고충처리위원이다), 고충처리위원미설치 (x 가 고충처리위원 y 를 두지 아니한다)
     trigger := fun w x => (∃ a i : Entity, ((∃ i : Entity, ((«협의회» w i) ∧ («정기개최불이행» w x i))) ∨ (∃ y : Entity, ((«고충처리위원» w y) ∧ («고충처리위원미설치» w x y))) ∨ (Sym.NormB.violatedBy A12.N1 w (x, i, a))))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 근로자참여 및 협력증진에 관한 법률 · L000141.A33.P1 · 과태료 (필수, 고용노동부장관)
 def A33.P1 : SanctionB :=
@@ -1139,7 +1142,8 @@ def A33.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A18.N1 w (x, i, k, a)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 근로자참여 및 협력증진에 관한 법률 · L000141 · 간주 «근로한 시간»
 def A9.P3 : Deeming :=

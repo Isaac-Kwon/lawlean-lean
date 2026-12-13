@@ -8,7 +8,6 @@ namespace Lawlean.Sym.L012571
 open Lawlean Lawlean.Sym
 
 opaque «공공시설이용/1» : World → Entity → Prop
-opaque «기간5년마다» : World → Entity → Prop
 opaque «기본목표추진방향» : World → Entity → Prop
 opaque «따름/2» : World → Entity → Entity → Prop
 opaque «목적/2» : World → Entity → Entity → Prop
@@ -39,13 +38,15 @@ opaque «지정/1» : World → Entity → Prop
 opaque «지정취소/1» : World → Entity → Prop
 opaque «추진내용» : World → Entity → Prop
 opaque «취소사실통보/1» : World → Entity → Prop
-opaque «취소일부터1년이내/1» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «평가반영요청/1» : World → Entity → Prop
 opaque «필요사항» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
+
+opaque «기간□마다» : Quantity.Value → World → Entity → Prop
+opaque «취소일부터□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -291,8 +292,6 @@ opaque «취소사실통보» : World → Entity → Entity → Entity → Prop
 
 opaque «재지정금지» : World → Entity → Entity → Entity → Prop
 
-opaque «취소일부터1년이내» : World → Entity → Entity → Prop
-
 opaque «명령» : World → Entity → Prop
 
 opaque «지도명령» : World → Entity → Entity → Prop
@@ -483,7 +482,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => True
     --| 행위: 수립 (행위자 x 가 대상 정책 c 를 수립한다), 안전교육기본계획 (x 는 5년마다 수립되는 안전교육기본계획), 확정 (사건 e 에서 x 가 기본계획을 확정함), 심의 (사건 e 에서 기관 y 가 계획을 심의함), 중앙안전관리위원회 (x 는 재난 및 안전관리 기본법 제9조의 중앙안전관리위원회)
-    act := fun w (x, i) => (∃ e c : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간5년마다» w e) ∧ («안전교육기본계획» w i) ∧ (∃ e2 y : Entity, ((«확정/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 i ∧ (∃ e3 z : Entity, ((«심의/1» w e3) ∧ Sym.«행위자» w e3 z ∧ («중앙안전관리위원회» w z) ∧ Sym.«대상» w e3 i)))))) }
+    act := fun w (x, i) => (∃ e c : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간□마다» (.period { years := 5 }) w e) ∧ («안전교육기본계획» w i) ∧ (∃ e2 y : Entity, ((«확정/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 i ∧ (∃ e3 z : Entity, ((«심의/1» w e3) ∧ Sym.«행위자» w e3 z ∧ («중앙안전관리위원회» w z) ∧ Sym.«대상» w e3 i)))))) }
 
 --| 국민 안전교육 진흥 기본법 · L012571.A5.P2.I1 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity × Entity) :=
@@ -863,7 +862,7 @@ def A15.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 행정안전부장관 (x 는 행정안전부장관)
     subject := fun w (x, y, e, f) => («행정안전부장관» w x)
     --| 조건: 지정취소대상자, 지정취소 (사건 e 로 행정안전부장관 x 가 기관 y 의 지정을 취소한다), 취소일부터1년이내 (사건 e 가 지정취소일로부터 1년 이내이다)
-    cond := fun w (x, y, e, f) => ((«지정취소대상자» w y x) ∧ («지정취소/1» w e) ∧ Sym.«대상» w e y ∧ («취소일부터1년이내/1» w f))
+    cond := fun w (x, y, e, f) => ((«지정취소대상자» w y x) ∧ («지정취소/1» w e) ∧ Sym.«대상» w e y ∧ («취소일부터□» (.bound .le (.period { years := 1 })) w f))
     --| 행위: 지정 (사건 e 로 행정안전부장관 x 가 기관 y 를 안전교육기관으로 지정한다), 안전교육기관 (x 는 행정안전부장관이 지정한 안전교육기관)
     act := fun w (x, y, e, f) => (∃ g : Entity, ((«지정/1» w g) ∧ Sym.«행위자» w g x ∧ Sym.«대상» w g y ∧ («안전교육기관» w y))) }
 

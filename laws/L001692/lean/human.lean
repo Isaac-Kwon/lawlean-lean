@@ -8,21 +8,6 @@ namespace Lawlean.Sym.L001692
 open Lawlean Lawlean.Sym
 
 opaque «1000만» : World → Entity → Prop
-opaque «10년» : World → Entity → Prop
-opaque «10년이하» : World → Entity → Prop
-opaque «1500만원» : World → Entity → Prop
-opaque «1년» : World → Entity → Prop
-opaque «1년이상» : World → Entity → Prop
-opaque «1년이상유기징역» : World → Entity → Prop
-opaque «1천만원» : World → Entity → Prop
-opaque «2년이상» : World → Entity → Prop
-opaque «2천만원» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «3년이상» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
-opaque «5년이상» : World → Entity → Prop
-opaque «5년이하징역» : World → Entity → Prop
-opaque «7년» : World → Entity → Prop
 opaque «가석방기간중» : World → Entity → Prop
 opaque «가석방대상» : World → Entity → Entity → Prop
 opaque «가석방된» : World → Entity → Prop
@@ -52,9 +37,6 @@ opaque «금고이상판결확정» : World → Entity → Prop
 opaque «금액/2» : World → Entity → Entity → Prop
 opaque «금액상한» : World → Entity → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기간10년» : World → Entity → Prop
-opaque «기간1년이상5년이하» : World → Entity → Prop
-opaque «기간3년이하» : World → Entity → Prop
 opaque «기한» : World → Entity → Entity → Prop
 opaque «기한징역금고» : World → Entity → Entity → Entity → Prop
 opaque «납입/1» : World → Entity → Prop
@@ -142,7 +124,6 @@ opaque «위조부정사용/3» : World → Entity → Entity → Entity → Pro
 opaque «위험물휴대/2» : World → Entity → Entity → Prop
 opaque «위험발생/2» : World → Entity → Entity → Prop
 opaque «유기/1» : World → Entity → Prop
-opaque «유기징역2년이상» : World → Entity → Prop
 opaque «유기징역선고» : World → Entity → Prop
 opaque «유기징역처분/1» : World → Entity → Prop
 opaque «의무없는일요구/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -154,8 +135,6 @@ opaque «일이상» : World → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «자격상실/2» : World → Entity → Entity → Prop
 opaque «자격정지/2» : World → Entity → Entity → Prop
-opaque «자격정지10년이하» : World → Entity → Prop
-opaque «자격정지7년이상» : World → Entity → Prop
 opaque «자기물건소유자» : World → Entity → Entity → Prop
 opaque «자연인» : World → Entity → Prop
 opaque «장기절반» : World → Entity → Prop
@@ -163,18 +142,10 @@ opaque «재산상이익취득/3» : World → Entity → Entity → Entity → 
 opaque «재정형/1» : World → Entity → Prop
 opaque «재정형/3» : World → Entity → Entity → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
-opaque «전2조죄/1» : World → Entity → Prop
 opaque «전조» : World → Entity → Prop
 opaque «전조협박죄/1» : World → Entity → Prop
 opaque «절취/2» : World → Entity → Entity → Prop
 opaque «정범» : World → Entity → Prop
-opaque «제225조해당» : World → Entity → Prop
-opaque «제227조의2해당» : World → Entity → Prop
-opaque «제257조제2항» : World → Entity → Prop
-opaque «제258조» : World → Entity → Prop
-opaque «제258조의2» : World → Entity → Prop
-opaque «제260조제2항» : World → Entity → Prop
-opaque «제261조» : World → Entity → Prop
 opaque «제3자» : World → Entity → Prop
 opaque «제기» : World → Entity → Prop
 opaque «제삼자/1» : World → Entity → Prop
@@ -189,7 +160,6 @@ opaque «직권행사/1» : World → Entity → Prop
 opaque «직무수행/2» : World → Entity → Entity → Prop
 opaque «집행받음/1» : World → Entity → Prop
 opaque «집행유예기간/1» : World → Entity → Prop
-opaque «집행종료또는면제후3년이내범죄» : World → Entity → Entity → Prop
 opaque «징역금고벌금형» : World → Entity → Prop
 opaque «징역기간» : World → Entity → Prop
 opaque «징역또는금고» : World → Entity → Prop
@@ -230,6 +200,40 @@ opaque «확정/1» : World → Entity → Prop
 opaque «횡령» : World → Entity → Prop
 opaque «흉기휴대/1» : World → Entity → Prop
 opaque «흉기휴대/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□_□_경우» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□_또는_□_죄» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□□이외» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□내지□범죄» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□미수» : Quantity.Value → World → Entity → Prop
+opaque «□방법» : Quantity.Value → World → Entity → Prop
+opaque «□유기징역» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «□죄범함» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□죄범행» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□징역» : Quantity.Value → World → Entity → Prop
+opaque «□징역금고» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□형» : Quantity.Value → World → Entity → Prop
+opaque «가중형기□» : Quantity.Value → World → Entity → Prop
+opaque «구금일수□» : Quantity.Value → World → Entity → Prop
+opaque «금고□» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «예비음모목적□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «유기기간□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «유기징역□» : Quantity.Value → World → Entity → Prop
+opaque «자격정지□» : Quantity.Value → World → Entity → Prop
+opaque «자격정지상한□» : Quantity.Value → World → Entity → Prop
+opaque «전□범죄» : Quantity.Value → World → Entity → Prop
+opaque «전□요건» : Quantity.Value → World → Entity → Prop
+opaque «전□죄» : Quantity.Value → World → Entity → Prop
+opaque «전□죄/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «집행종료또는면제후□범죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «징역□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «판결확정후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «형기□» : Quantity.Value → World → Entity → Prop
 
 opaque «성립처벌» : World → Entity → Prop
 
@@ -304,8 +308,6 @@ opaque «총칙적용» : World → Entity → Entity → Prop
 opaque «특별규정» : World → Entity → Entity → Prop
 
 opaque «본법총칙» : World → Entity → Prop
-
-opaque «14세미만» : World → Entity → Prop
 
 opaque «벌하다» : World → Entity → Prop
 
@@ -531,10 +533,6 @@ opaque «여러죄해당» : World → Entity → Prop
 
 opaque «무기또는유기징역금고» : World → Entity → Prop
 
-opaque «유기기간1개월이상30년이하» : World → Entity → Prop
-
-opaque «가중형기50년까지» : World → Entity → Prop
-
 opaque «형가중» : World → Entity → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
@@ -671,10 +669,6 @@ opaque «산입» : World → Entity → Entity → Prop
 
 opaque «유기징역유기금고벌금과료유치구류» : World → Entity → Prop
 
-opaque «구금일수1일» : World → Entity → Prop
-
-opaque «형기1일» : World → Entity → Prop
-
 opaque «전항경우» : World → Entity → Prop
 
 opaque «계산» : World → Entity → Entity → Prop
@@ -694,8 +688,6 @@ opaque «보호관찰기간» : World → Entity → Entity → Prop
 opaque «선고유예효과» : World → Entity → Prop
 
 opaque «선고유예받은날» : World → Entity → Entity → Prop
-
-opaque «경과2년» : World → Entity → Entity → Prop
 
 opaque «면소간주» : World → Entity → Entity → Prop
 
@@ -873,8 +865,6 @@ opaque «처분실효» : World → Entity → Prop
 
 opaque «가석방기간경과» : World → Entity → Entity → Prop
 
-opaque «전2조요건» : World → Entity → Prop
-
 opaque «가석방중일수» : World → Entity → Entity → Prop
 
 opaque «사형» : World → Entity → Prop
@@ -898,14 +888,6 @@ opaque «완성» : World → Entity → Entity → Prop
 opaque «시효기간» : World → Entity → Entity → Prop
 
 opaque «무기징역금고» : World → Entity → Prop
-
-opaque «10년이상징역금고» : World → Entity → Prop
-
-opaque «3년이상징역금고자격정지» : World → Entity → Prop
-
-opaque «3년미만징역금고자격정지» : World → Entity → Prop
-
-opaque «5년미만자격정지벌금몰수추징» : World → Entity → Prop
 
 opaque «구류과료» : World → Entity → Prop
 
@@ -1045,8 +1027,6 @@ opaque «군사상이익해함» : World → Entity → Entity → Prop
 
 opaque «군사상이익공여» : World → Entity → Entity → Prop
 
-opaque «제92조98조이외» : World → Entity → Prop
-
 opaque «미수행위» : World → Entity → Entity → Prop
 
 opaque «면제» : World → Entity → Prop
@@ -1070,14 +1050,6 @@ opaque «형감경면제» : World → Entity → Prop
 opaque «대한민국적대» : World → Entity → Prop
 
 opaque «외국등» : World → Entity → Prop
-
-opaque «제93조해당» : World → Entity → Prop
-
-opaque «제98조해당» : World → Entity → Prop
-
-opaque «제99조해당» : World → Entity → Prop
-
-opaque «제101조해당» : World → Entity → Prop
 
 opaque «본장규정» : World → Entity → Prop
 
@@ -1126,10 +1098,6 @@ opaque «외국간교전» : World → Entity → Prop
 opaque «중립명령» : World → Entity → Prop
 
 opaque «위반» : World → Entity → Entity → Entity → Prop
-
-opaque «금고3년이하» : World → Entity → Prop
-
-opaque «벌금500만원이하» : World → Entity → Prop
 
 opaque «범죄단체» : World → Entity → Prop
 
@@ -1415,8 +1383,6 @@ opaque «선서통역인» : World → Entity → Prop
 
 opaque «선서번역인» : World → Entity → Prop
 
-opaque «전2조범죄» : World → Entity → Prop
-
 opaque «공무소» : World → Entity → Prop
 
 opaque «무고행위» : World → Entity → Entity → Prop
@@ -1446,8 +1412,6 @@ opaque «분묘» : World → Entity → Prop
 opaque «시체유골유발손괴행위» : World → Entity → Entity → Prop
 
 opaque «분묘발굴행위» : World → Entity → Entity → Prop
-
-opaque «제1항죄범행» : World → Entity → Entity → Prop
 
 opaque «은닉» : World → Entity → Entity → Prop
 
@@ -1507,8 +1471,6 @@ opaque «파열» : World → Entity → Entity → Prop
 
 opaque «상해에이르게함» : World → Entity → Entity → Prop
 
-opaque «제1항죄범함» : World → Entity → Entity → Prop
-
 opaque «가스방출» : World → Entity → Entity → Prop
 
 opaque «상해이름» : World → Entity → Entity → Prop
@@ -1563,8 +1525,6 @@ opaque «방수방해자» : World → Entity → Prop
 
 opaque «과실일수침해» : World → Entity → Entity → Prop
 
-opaque «벌금1천만원이하» : World → Entity → Prop
-
 opaque «현주건조물등일수» : World → Entity → Prop
 
 opaque «일수기타재산침해» : World → Entity → Prop
@@ -1601,23 +1561,11 @@ opaque «매몰» : World → Entity → Entity → Prop
 
 opaque «추락» : World → Entity → Entity → Prop
 
-opaque «3년이상징역형» : World → Entity → Prop
-
 opaque «처함» : World → Entity → Entity → Prop
 
 opaque «교통방해죄» : World → Entity → Prop
 
 opaque «교통방해치사상» : World → Entity → Prop
-
-opaque «제185조미수» : World → Entity → Prop
-
-opaque «제186조미수» : World → Entity → Prop
-
-opaque «제187조미수» : World → Entity → Prop
-
-opaque «예비음모목적제186조제187조» : World → Entity → Prop
-
-opaque «징역3년이하» : World → Entity → Prop
 
 opaque «먹는물사용» : World → Entity → Prop
 
@@ -1641,12 +1589,6 @@ opaque «불통하게함» : World → Entity → Entity → Prop
 
 opaque «예비음모범행» : World → Entity → Entity → Prop
 
-opaque «제192조2항죄» : World → Entity → Prop
-
-opaque «제193조2항죄» : World → Entity → Prop
-
-opaque «제195조죄» : World → Entity → Prop
-
 opaque «아편제조» : World → Entity → Prop
 
 opaque «아편수입» : World → Entity → Prop
@@ -1668,10 +1610,6 @@ opaque «수입» : World → Entity → Entity → Prop
 opaque «아편류» : World → Entity → Prop
 
 opaque «수입허용» : World → Entity → Entity → Prop
-
-opaque «유기징역1년이상» : World → Entity → Prop
-
-opaque «전4조범죄» : World → Entity → Prop
 
 opaque «아편소지» : World → Entity → Prop
 
@@ -1759,21 +1697,11 @@ opaque «유사증표물건» : World → Entity → Prop
 
 opaque «전항물건판매» : World → Entity → Prop
 
-opaque «제214조해당» : World → Entity → Prop
-
-opaque «제219조해당» : World → Entity → Prop
-
 opaque «전조해당» : World → Entity → Prop
 
 opaque «미수범의근거» : World → Entity → Entity → Prop
 
 opaque «예비음모목적죄» : World → Entity → Entity → Prop
-
-opaque «제214조죄» : World → Entity → Prop
-
-opaque «제215조죄» : World → Entity → Prop
-
-opaque «제218조1항죄» : World → Entity → Prop
 
 opaque «위조변조» : World → Entity → Prop
 
@@ -1869,13 +1797,7 @@ opaque «사람살해» : World → Entity → Prop
 
 opaque «존속살해» : World → Entity → Prop
 
-opaque «5년이상징역» : World → Entity → Prop
-
-opaque «7년이상징역» : World → Entity → Prop
-
 opaque «승낙받다» : World → Entity → Entity → Prop
-
-opaque «징역1년이상10년이하» : World → Entity → Prop
 
 opaque «자살하게함» : World → Entity → Entity → Prop
 
@@ -1888,10 +1810,6 @@ opaque «위계위력촉탁» : World → Entity → Prop
 opaque «자살결의» : World → Entity → Prop
 
 opaque «살인죄적용» : World → Entity → Prop
-
-opaque «제250조죄» : World → Entity → Prop
-
-opaque «제253조죄» : World → Entity → Prop
 
 opaque «자격정지병과가능» : World → Entity → Prop
 
@@ -1915,8 +1833,6 @@ opaque «위력행사» : World → Entity → Entity → Prop
 
 opaque «위험물휴대» : World → Entity → Prop
 
-opaque «제260조_또는_제261조_죄» : World → Entity → Prop
-
 opaque «사망이나상해에이르게함» : World → Entity → Entity → Prop
 
 opaque «상해죄예에따름» : World → Entity → Entity → Prop
@@ -1936,8 +1852,6 @@ opaque «공동정범예» : World → Entity → Prop
 opaque «가중대상죄» : World → Entity → Prop
 
 opaque «자격정지병과» : World → Entity → Entity → Prop
-
-opaque «자격정지상한10년» : World → Entity → Prop
 
 opaque «구류» : World → Entity → Prop
 
@@ -2006,8 +1920,6 @@ opaque «존속체포감금» : World → Entity → Entity → Prop
 opaque «체포감금가혹행위» : World → Entity → Entity → Prop
 
 opaque «직계존속대상범행» : World → Entity → Entity → Prop
-
-opaque «전2조죄» : World → Entity → Entity → Prop
 
 opaque «가중형» : World → Entity → Entity → Prop
 
@@ -2078,12 +1990,6 @@ opaque «노동력착취성매매장기적출매매» : World → Entity → Ent
 opaque «국외이송목적매매» : World → Entity → Entity → Prop
 
 opaque «매매된사람» : World → Entity → Entity → Prop
-
-opaque «징역7년이하» : World → Entity → Prop
-
-opaque «징역2년이상15년이하» : World → Entity → Prop
-
-opaque «제3항동일형» : World → Entity → Prop
 
 opaque «상해사건» : World → Entity → Prop
 
@@ -2185,8 +2091,6 @@ opaque «미성년자» : World → Entity → Prop
 
 opaque «간음또는추행» : World → Entity → Entity → Prop
 
-opaque «19세이상» : World → Entity → Prop
-
 opaque «강간예» : World → Entity → Entity → Prop
 
 opaque «강간등죄예» : World → Entity → Entity → Prop
@@ -2283,8 +2187,6 @@ opaque «수색행위» : World → Entity → Entity → Prop
 
 opaque «수색객체» : World → Entity → Prop
 
-opaque «처벌3년이하징역» : World → Entity → Prop
-
 opaque «본장범죄» : World → Entity → Prop
 
 opaque «자기물건» : World → Entity → Entity → Prop
@@ -2306,8 +2208,6 @@ opaque «인질상해치상» : World → Entity → Entity → Prop
 opaque «인질강요행위자» : World → Entity → Prop
 
 opaque «인질살해» : World → Entity → Prop
-
-opaque «제324조의2죄범행» : World → Entity → Prop
 
 opaque «인질사망치사» : World → Entity → Prop
 
@@ -2340,10 +2240,6 @@ opaque «준강취목적» : World → Entity → Entity → Prop
 opaque «미수» : World → Entity → Prop
 
 opaque «생명위험발생» : World → Entity → Entity → Prop
-
-opaque «제324조죄» : World → Entity → Entity → Prop
-
-opaque «제325조죄» : World → Entity → Entity → Prop
 
 opaque «채권» : World → Entity → Prop
 
@@ -2398,8 +2294,6 @@ opaque «타인재물» : World → Entity → Prop
 opaque «흉기휴대» : World → Entity → Entity → Prop
 
 opaque «합동절취» : World → Entity → Entity → Prop
-
-opaque «제1항형» : World → Entity → Prop
 
 opaque «자동차불법사용» : World → Entity → Prop
 
@@ -2459,8 +2353,6 @@ opaque «사망에이름» : World → Entity → Entity → Prop
 
 opaque «강간행위» : World → Entity → Entity → Prop
 
-opaque «제329조내지제341조범죄» : World → Entity → Prop
-
 opaque «준용규정» : World → Entity → Prop
 
 opaque «적용대상범죄» : World → Entity → Prop
@@ -2497,8 +2389,6 @@ opaque «현저부당이익취득» : World → Entity → Entity → Prop
 
 opaque «제3자부당이익취득» : World → Entity → Entity → Entity → Prop
 
-opaque «제1항방법» : World → Entity → Prop
-
 opaque «부당이득죄» : World → Entity → Prop
 
 opaque «공갈» : World → Entity → Entity → Prop
@@ -2527,8 +2417,6 @@ opaque «업무상임무위배» : World → Entity → Prop
 
 opaque «횡령배임죄» : World → Entity → Prop
 
-opaque «제355조죄범행» : World → Entity → Entity → Prop
-
 opaque «타인사무처리» : World → Entity → Prop
 
 opaque «임무관련부정청탁» : World → Entity → Entity → Prop
@@ -2553,10 +2441,6 @@ opaque «매장물» : World → Entity → Prop
 
 opaque «점유이탈물횡령» : World → Entity → Entity → Prop
 
-opaque «징역1년이하» : World → Entity → Prop
-
-opaque «벌금300만원이하» : World → Entity → Prop
-
 opaque «준용대상» : World → Entity → Prop
 
 opaque «본장죄» : World → Entity → Prop
@@ -2574,10 +2458,6 @@ opaque «장물죄범행» : World → Entity → Entity → Prop
 opaque «혈족» : World → Entity → Entity → Prop
 
 opaque «공범» : World → Entity → Entity → Prop
-
-opaque «제362조죄» : World → Entity → Prop
-
-opaque «제364조죄» : World → Entity → Prop
 
 opaque «본범» : World → Entity → Entity → Prop
 
@@ -2863,7 +2743,7 @@ def A9.N1 : NormB (Entity × Entity) :=
   { src := "L001692.A9"
     kind := .constitutive
     --| 주체: 14세미만 (x 는 14세되지 아니한 자이다)
-    subject := fun w (x, e) => («14세미만» w x)
+    subject := fun w (x, e) => (Quantity.ageIs .lt 14 w x)
     --| 조건: 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐))
     cond := fun w (x, e) => ((«행위» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 벌하다 (x 의 행위를 형벌로 처벌하는 것)
@@ -3426,7 +3306,7 @@ def A42.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 무기또는유기징역금고 (x 는 징역 또는 금고의 무기 또는 유기 형기), 유기 (행위자 x 가 사건 e 에서 사람 y 를 유기함), 유기기간1개월이상30년이하 (x 는 유기 형기로서 1개월 이상 30년 이하의 기간)
-    act := fun w x => ((«무기또는유기징역금고» w x) ∧ ((«무기» w x) ∨ ((«유기/1» w x) ∧ («유기기간1개월이상30년이하» w x)))) }
+    act := fun w x => ((«무기또는유기징역금고» w x) ∧ ((«무기» w x) ∨ ((«유기/1» w x) ∧ («유기기간□□» (.bound .ge (.period { months := 1 })) (.bound .le (.period { years := 30 })) w x)))) }
 
 --| 형법 · L001692.A42 · 규범 N2 (constitutive)
 --| 단, 유기징역 또는 유기금고에 대하여 형을 가중하는 때에는 50년까지로 한다
@@ -3438,7 +3318,7 @@ def A42.N2 : NormB (Entity × Entity) :=
     --| 조건: 형가중 (사건 e 에서 x 에 대해 유기징역 또는 유기금고 형을 가중함)
     cond := fun w (x, e) => («형가중» w e x)
     --| 행위: 가중형기50년까지 (x 는 유기징역 또는 유기금고를 가중할 때의 50년 이하 형기)
-    act := fun w (x, e) => («가중형기50년까지» w x) }
+    act := fun w (x, e) => («가중형기□» (.bound .le (.period { years := 50 })) w x) }
 
 --| 형법 · L001692.A43.P1 · 규범 N1 (declaration)
 def A43.N1 : NormB (Entity × Entity) :=
@@ -3655,7 +3535,7 @@ def A55.N4 : NormB (Entity) :=
     --| 조건: 자격상실 (x 는 자격상실)
     cond := fun w x => («자격상실» w x)
     --| 행위: 감경 (형 f 를 감경함 (행위자 x 에 대해))
-    act := fun w x => (∃ e c : Entity, ((«감경/1» w e) ∧ Sym.«대상» w e x ∧ Sym.«내용» w e c ∧ («자격정지7년이상» w c))) }
+    act := fun w x => (∃ e c : Entity, ((«감경/1» w e) ∧ Sym.«대상» w e x ∧ Sym.«내용» w e c ∧ («자격정지□» (.bound .ge (.period { years := 7 })) w c))) }
 
 --| 형법 · L001692.A55.P1.I5 · 규범 N5 (constitutive)
 def A55.N5 : NormB (Entity) :=
@@ -3745,9 +3625,9 @@ def A57.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 구금일수1일 (x 는 구금 일수의 1일), 전항경우 (x 는 전항(제57조제1항)의 경우)
-    cond := fun w x => ((«구금일수1일» w x) ∧ («전항경우» w x))
+    cond := fun w x => ((«구금일수□» (.period { days := 1 }) w x) ∧ («전항경우» w x))
     --| 행위: 형기1일 (x 는 징역, 금고, 벌금이나 과료에 관한 유치 또는 구류 기간의 1일), 계산 (x 를 y 로 계산한다)
-    act := fun w x => (∀ f : Entity, ((«형기1일» w f) → («계산» w x f))) }
+    act := fun w x => (∀ f : Entity, ((«형기□» (.period { days := 1 }) w f) → («계산» w x f))) }
 
 --| 형법 · L001692.A59.P1 · 규범 N1 (permission)
 --| 제51조 사항은 정상뚜렷 개념에 흡수; 단서 예외는 exempt 로 표현
@@ -3796,7 +3676,7 @@ def A59_2.N2 : NormB (Entity × Entity) :=
     --| 조건: 보호관찰명령 (사건 e 로 법원 x 가 개인 y 에게 보호관찰을 받을 것을 명함)
     cond := fun w (b, p) => (∃ e : Entity, (∃ x y : Entity, ((«보호관찰명령» w e x y) ∧ Sym.«대상» w e b)))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 보호관찰기간 (보호관찰 b 의 기간이 기간 p 임)
-    act := fun w (b, p) => (∃ p : Entity, ((«기간» w p) ∧ («보호관찰기간» w b p) ∧ (∃ auto11 : Entity, ((«1년» w auto11) ∧ («같음» w p auto11))))) }
+    act := fun w (b, p) => (∃ p : Entity, ((«기간» w p) ∧ («보호관찰기간» w b p) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { years := 1 })) ∧ («같음» w p auto11))))) }
 
 --| 형법 · L001692.A61.P1 · 규범 N1 (declaration)
 --| 판결 확정 또는 전과 발견 두 경우 중 하나 (선택 조건 — 아래 norm 과 별도 처리 필요)
@@ -3830,11 +3710,11 @@ def A62.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, s, e) => («법원» w x)
     --| 조건: 정상참작사유 (그 정상에 참작할 만한 사유가 있는 때)
-    cond := fun w (x, s, e) => ((«선고/2» w x s) ∧ («징역금고벌금형» w s) ∧ («기간3년이하» w s) ∧ (OT.evaluative "그 정상에 참작할 만한 사유가 있는 때" "L001692.A62.P1" w s) ∧ (∃ auto12 : Entity, ((«사항51» w auto12) ∧ («참작» w x auto12))))
+    cond := fun w (x, s, e) => ((«선고/2» w x s) ∧ («징역금고벌금형» w s) ∧ («기간□» (.bound .le (.period { years := 3 })) w s) ∧ (OT.evaluative "그 정상에 참작할 만한 사유가 있는 때" "L001692.A62.P1" w s) ∧ (∃ auto12 : Entity, ((«사항51» w auto12) ∧ («참작» w x auto12))))
     --| 행위: 집행유예기간 (사건 e 의 유예 기간이 기간 g 임 (1년 이상 5년 이하)), 유예가능 (x 가 형 또는 집행 i 에 대해 유예할 수 있음)
-    act := fun w (x, s, e) => (∃ g : Entity, ((«집행유예기간» w e g) ∧ («기간1년이상5년이하» w g) ∧ («유예가능» w x s)))
+    act := fun w (x, s, e) => (∃ g : Entity, ((«집행유예기간» w e g) ∧ («기간□□» (.bound .ge (.period { years := 1 })) (.bound .le (.period { years := 5 })) w g) ∧ («유예가능» w x s)))
     --| 면제: -
-    exempt := fun w (x, s, e) => (∃ j : Entity, ((«금고이상판결확정» w j) ∧ («집행종료또는면제후3년이내범죄» w s j))) }
+    exempt := fun w (x, s, e) => (∃ j : Entity, ((«금고이상판결확정» w j) ∧ («집행종료또는면제후□범죄» (.bound .le (.period { years := 3 })) w s j))) }
 
 --| 형법 · L001692.A62.P2 · 규범 N2 (permission)
 --| 형을 병과할 경우에 한정되는 조건
@@ -3990,7 +3870,7 @@ def A69.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 판결확정일 (x 는 판결이 확정된 날)
     cond := fun w (x, i, a) => ((«판결확정일» w a) ∧ Sym.«대상» w a i)
     --| 행위: 납입 (x 가 i 를 납입한다), 판결확정후30일내 (사건 a 에서 e 까지 30일 이내)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«납입/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "판결확정일로부터 30일내에" "L001692.A69" w a e))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«납입/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («판결확정후□» (.bound .le (.period { days := 30 })) w a e))) }
 
 --| 형법 · L001692.A69.P1 · 규범 N2 (permission)
 def A69.N2 : NormB (Entity × Entity × Entity) :=
@@ -4096,7 +3976,7 @@ def A73_2.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 가석방기간 (x 의 가석방 기간이 기간 g 임)
-    act := fun w x => (∃ g : Entity, ((«가석방기간» w x g) ∧ («기간10년» w g))) }
+    act := fun w x => (∃ g : Entity, ((«가석방기간» w x g) ∧ («기간□» (.period { years := 10 }) w g))) }
 
 --| 형법 · L001692.A73_2.P1 · 규범 N2 (prohibition)
 --| 유기형: 남은 형기로 하되 10년을 초과할 수 없다
@@ -4108,7 +3988,7 @@ def A73_2.N2 : NormB (Entity × Entity) :=
     --| 조건: 남은형기 (g 는 x 의 남은 형기)
     cond := fun w (x, g) => («남은형기» w g x)
     --| 행위: 가석방기간 (x 의 가석방 기간이 기간 g 임)
-    act := fun w (x, g) => ¬ ((«가석방기간» w x g) ∧ (∃ auto13 : Entity, ((«10년» w auto13) ∧ («초과» w g auto13)))) }
+    act := fun w (x, g) => ¬ ((«가석방기간» w x g) ∧ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { years := 10 })) ∧ («초과» w g auto13)))) }
 
 --| 형법 · L001692.A73_2.P2 · 규범 N3 (declaration)
 --| 가석방기간 중 보호관찰, 단서는 허가 행정관청이 필요 없다고 인정한 경우
@@ -4156,7 +4036,7 @@ def A76.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => True
     --| 조건: 전2조요건 (x 는 제74조·제75조가 규율하는 가석방 취소·실효 경우), 가석방중일수 (x 는 개체 y 의 가석방 중 일수)
-    cond := fun w (x, y) => ((«전2조요건» w x) ∧ («가석방중일수» w y x))
+    cond := fun w (x, y) => ((«전□요건» (.ref "L001692.A2") w x) ∧ («가석방중일수» w y x))
     --| 행위: 형기산입 (x 는 형기에 산입된 판결선고 전 구금일수)
     act := fun w (x, y) => ¬ («형기산입/2» w y x) }
 
@@ -4226,7 +4106,7 @@ def A81.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, r, e) => («법원» w x)
     --| 조건: 집행종료 (x 는 징역 또는 금고의 집행을 종료한 자 (집행이 면제된 자 포함)), 자격정지이상형수령 (x 는 자격정지 이상의 형을 받은 적이 있음), 경과기간 (x 에 대해 기간 y(7년)가 경과함), 재판 (x 는 재판 (판결·결정·명령)), 손해보상 (x 가 피해자 y 의 손해를 보상함)
-    cond := fun w (x, r, e) => (∃ p : Entity, ((«징역또는금고집행» w p) ∧ («집행종료» w p) ∧ Sym.«대상» w e p ∧ («자격정지이상형수령» w p) ∧ (∃ auto14 : Entity, ((«7년» w auto14) ∧ («경과기간» w p auto14))) ∧ ¬ («자격정지이상형수령» w p) ∧ («재판» w r) ∧ («집행종료» w r) ∧ («손해보상» w r p)))
+    cond := fun w (x, r, e) => (∃ p : Entity, ((«징역또는금고집행» w p) ∧ («집행종료» w p) ∧ Sym.«대상» w e p ∧ («자격정지이상형수령» w p) ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { years := 7 })) ∧ («경과기간» w p auto14))) ∧ ¬ («자격정지이상형수령» w p) ∧ («재판» w r) ∧ («집행종료» w r) ∧ («손해보상» w r p)))
     --| 행위: 실효선고 (재판 r 의 실효를 선고하는 행위 e (행위자 x)), 재판실효 (재판 r 의 실효)
     act := fun w (x, r, e) => ((«실효선고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ («재판실효» w r))
     --| 면제: 신청 (x 는 법원에 대한 신청), 본인 (x 는 대리 관계 y 의 본인 (대리의 효과가 귀속하는 자)), 검사 (x 는 검사)
@@ -4429,7 +4309,7 @@ def A102.N1 : NormB (Entity) :=
     --| 주체: 외국등 (x 는 외국등 (형법 제98조의2 약칭 정의, 국가 또는 국가에 준하는 단체))
     subject := fun w y => («외국등» w y)
     --| 조건: 대한민국적대 (x 는 대한민국에 적대하는 외국등이다), 제93조해당 (x 는 제93조(여적)의 죄에 관한 사건의 대상이다), 제98조해당 (x 는 제98조(적국을 위한 간첩)의 죄에 관한 사건의 대상이다), 제99조해당 (x 는 제99조(일반이적)의 죄에 관한 사건의 대상이다), 제101조해당 (x 는 제101조(예비·음모·선동·선전)의 죄에 관한 사건의 대상이다)
-    cond := fun w y => ((«대한민국적대» w y) ∧ ((«제93조해당» w y) ∨ («제98조해당» w y) ∨ («제99조해당» w y) ∨ («제101조해당» w y)))
+    cond := fun w y => ((«대한민국적대» w y) ∧ ((«□해당» (.ref "L001692.A93") w y) ∨ («□해당» (.ref "L001692.A98") w y) ∨ («□해당» (.ref "L001692.A99") w y) ∨ («□해당» (.ref "L001692.A101") w y)))
     --| 행위: 적국 (y 는 적국이다)
     act := fun w y => («적국» w y) }
 
@@ -4585,7 +4465,7 @@ def A120.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 예비음모목적 (사람 x 가 범죄 죄 c 를 범할 목적으로 예비 또는 음모함 (x,c)), 전조죄 (c 는 제5조에 기재된 죄 이외의 죄)
     cond := fun w (x, c, k) => ((«예비음모목적» w x c) ∧ («전조죄» w c))
     --| 행위: 형에처함 (x 가 사건 e 로 각 죄에 정한 형에 처해짐)
-    act := fun w (x, c, k) => (∃ f : Entity, ((«유기징역2년이상» w f) ∧ («형에처함» w f x))) }
+    act := fun w (x, c, k) => (∃ f : Entity, ((«유기징역□» (.bound .ge (.period { years := 2 })) w f) ∧ («형에처함» w f x))) }
 
 --| 형법 · L001692.A120.P1 · 규범 N2 (permission)
 --| 감경 또는 면제 선택
@@ -4608,7 +4488,7 @@ def A120.N3 : NormB (Entity × Entity) :=
     --| 조건: 선동 (x 가 죄 c 를 범할 것을 선동함 (사건 e)), 전조죄 (c 는 제5조에 기재된 죄 이외의 죄)
     cond := fun w (x, c) => ((«선동» w x c) ∧ («전조죄» w c))
     --| 행위: 형에처함 (x 가 사건 e 로 각 죄에 정한 형에 처해짐)
-    act := fun w (x, c) => (∃ f : Entity, ((«유기징역2년이상» w f) ∧ («형에처함» w f x))) }
+    act := fun w (x, c) => (∃ f : Entity, ((«유기징역□» (.bound .ge (.period { years := 2 })) w f) ∧ («형에처함» w f x))) }
 
 --| 형법 · L001692.A122 · 규범 N1 (prohibition)
 --| 직무 유기도 같은 조문에서 동일한 처벌 대상
@@ -4703,7 +4583,7 @@ def A131.N4 : NormB (Entity × Entity) :=
     --| 조건: 전3항경우 (사건 k 는 제131조 제1항부터 제3항까지의 경우에 해당하는 범죄)
     cond := fun w (x, k) => («전3항경우» w k)
     --| 행위: 병과 (x 에 벌금이나 과료 y 가 병과되어 있다)
-    act := fun w (x, k) => (∃ e : Entity, ((«병과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ auto16 : Entity, ((«자격정지10년이하» w auto16) ∧ Sym.«내용» w e auto16)))) }
+    act := fun w (x, k) => (∃ e : Entity, ((«병과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ auto16 : Entity, ((«자격정지□» (.bound .le (.period { years := 10 })) w auto16) ∧ Sym.«내용» w e auto16)))) }
 
 --| 형법 · L001692.A132 · 규범 N1 (prohibition)
 --| sanction 슬롯; 처벌 조항이므로 위반 행위를 금지 규범으로 옮김
@@ -4951,7 +4831,7 @@ def A154.N1 : NormB (Entity) :=
     --| 조건: 허위감정 (c 는 개체 x 가 한 허위의 감정 행위), 허위통역 (c 는 개체 x 가 한 허위의 통역 행위), 허위번역 (c 는 개체 x 가 한 허위의 번역 행위)
     cond := fun w x => (∃ c : Entity, ((«허위감정» w c x) ∨ («허위통역» w c x) ∨ («허위번역» w c x)))
     --| 행위: 전2조범죄 (x 가 범한 행위가 전2조(제152조 위증·모해위증)에 해당하는 범죄)
-    act := fun w x => («전2조범죄» w x) }
+    act := fun w x => («전□범죄» (.ref "L001692.A2") w x) }
 
 --| 형법 · L001692.A162 · 규범 N1 (declaration)
 --| 전2조는 제160조(분묘발굴)·제161조(시체 등의 유기·손괴) 를 가리킨다. 제160조 참조는 ambiguous 로 표시되어 있어 제160조·제161조 중 어느 쪽인지 확정하지 못하였다. 적용 대상 범죄 목록은 전2조 원문으로 한정된다.
@@ -5008,7 +4888,7 @@ def A172.N2 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, e) => («사람» w x)
     --| 조건: 제1항죄범함 (x 가 제172조 제1항의 죄를 범함 (사건 e)), 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 상해에이르게함 (사건 e 가 사람 y 를 상해에 이르게 한다)
-    cond := fun w (x, e) => ((«제1항죄범함» w e x) ∧ (∃ y : Entity, ((«사람» w y) ∧ («상해에이르게함» w e y))))
+    cond := fun w (x, e) => ((«□죄범함» (.ref "L001692.A172.P1") w e x) ∧ (∃ y : Entity, ((«사람» w y) ∧ («상해에이르게함» w e y))))
     --| 행위: -
     act := fun w (x, e) => True }
 
@@ -5020,7 +4900,7 @@ def A172.N3 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, e) => («사람» w x)
     --| 조건: 제1항죄범함 (x 가 제172조 제1항의 죄를 범함 (사건 e)), 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 사망에이르게함 (x 의 행위로 사람 i 가 사망에 이름)
-    cond := fun w (x, e) => ((«제1항죄범함» w e x) ∧ (∃ y : Entity, ((«사람» w y) ∧ («사망에이르게함» w e y))))
+    cond := fun w (x, e) => ((«□죄범함» (.ref "L001692.A172.P1") w e x) ∧ (∃ y : Entity, ((«사람» w y) ∧ («사망에이르게함» w e y))))
     --| 행위: -
     act := fun w (x, e) => True }
 
@@ -5140,7 +5020,7 @@ def A190.N1 : NormB (Entity) :=
   { src := "L001692.A190"
     kind := .declaration
     --| 주체: 제185조미수 (x 는 제185조 범죄의 미수범이다), 제186조미수 (x 는 제186조 범죄의 미수범이다), 제187조미수 (x 는 제187조 범죄의 미수범이다)
-    subject := fun w x => ((«제185조미수» w x) ∨ («제186조미수» w x) ∨ («제187조미수» w x))
+    subject := fun w x => ((«□미수» (.ref "L001692.A185") w x) ∨ («□미수» (.ref "L001692.A186") w x) ∨ («□미수» (.ref "L001692.A187") w x))
     --| 조건: -
     cond := fun w x => True
     --| 행위: 처벌 (x 는 형벌을 받아야 할 행위자)
@@ -5226,7 +5106,7 @@ def A202.N1 : NormB (Entity) :=
     --| 주체: 미수범 (x 는 실행에 착수하여 결과가 발생하지 아니한 범죄)
     subject := fun w x => («미수범» w x)
     --| 조건: 전4조범죄 (x 는 제198조부터 제201조까지의 죄(아편 제조·흡식 등 아편에 관한 죄)), 미수범 (x 는 실행에 착수하여 결과가 발생하지 아니한 범죄)
-    cond := fun w x => (∃ b : Entity, ((«전4조범죄» w b) ∧ («미수범» w x)))
+    cond := fun w x => (∃ b : Entity, ((«전□범죄» (.ref "L001692.A4") w b) ∧ («미수범» w x)))
     --| 행위: 처벌 (x 는 형벌을 받아야 할 행위자)
     act := fun w x => («처벌» w x) }
 
@@ -5238,7 +5118,7 @@ def A203.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => Sym.«행위자» w e x
     --| 조건: 상습 (x 가 같은 죄를 반복하는 습벽을 가진 상태이다 (정의 없음, 불확정)), 범죄 (x 는 범죄 (구성요건에 해당하고 위법·유책한 행위)), 전5조죄 (x 는 제198조 내지 제202조에 해당하는 죄)
-    cond := fun w (x, e) => ((OT.evaluative "상습으로" "L001692.A351" w x) ∧ («범죄» w e) ∧ (OT.evaluative "전5조의 죄" "L001692.A203" w e))
+    cond := fun w (x, e) => ((OT.evaluative "상습으로" "L001692.A351" w x) ∧ («범죄» w e) ∧ («전□죄» (.ref "L001692.A5") w e))
     --| 행위: 가중형 (c 의 죄에 정한 형의 2분의 1까지 가중됨)
     act := fun w (x, e) => («가중형» w e x) }
 
@@ -5250,7 +5130,7 @@ def A204.N1 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, k) => («법원» w x)
     --| 조건: 제198조_제203조_경우 (제198조 내지 제203조의 경우에는)
-    cond := fun w (x, k) => (OT.evaluative "제198조 내지 제203조의 경우에는" "L001692.A204" w k)
+    cond := fun w (x, k) => («□_□_경우» (.ref "L001692.A198") (.ref "L001692.A203") w k)
     --| 행위: 병과가능 (x 가 사건 e 에서 자격정지 또는 벌금을 병과할 수 있는 상황 (권한))
     act := fun w (x, k) => («병과가능» w x k) }
 
@@ -5286,7 +5166,7 @@ def A209.N1 : NormB (Entity × Entity) :=
     --| 조건: 죄범행 (x 가 죄 i 를 범함), 제207죄 (i 는 제207조 통화의 위조 등의 죄), 제208죄 (i 는 제208조 위조통화의 취득 죄), 유기징역처분 (x 가 죄 i 로 유기징역에 처해질 경우 (조건 '처할 경우에는'))
     cond := fun w (x, i) => ((«죄범행» w x i) ∧ ((«제207죄» w i) ∨ («제208죄» w i)) ∧ (∃ s : Entity, («유기징역처분» w s i)))
     --| 행위: 병과 (x 에 벌금이나 과료 y 가 병과되어 있다), 벌금 (x 는 벌금)
-    act := fun w (x, i) => (∃ e : Entity, ((«병과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto17 : Entity, ((«벌금'» w auto17) ∧ Sym.«내용» w e auto17)) ∧ (∃ auto18 : Entity, ((«10년이하» w auto18) ∧ («기한» w e auto18))) ∧ (∃ auto19 : Entity, ((«2천만원» w auto19) ∧ («상한» w e auto19))))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«병과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto17 : Entity, ((«벌금'» w auto17) ∧ Sym.«내용» w e auto17)) ∧ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.bound .le (.period { years := 10 }))) ∧ («기한» w e auto18))) ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.money 20000000)) ∧ («상한» w e auto19))))) }
 
 --| 형법 · L001692.A212 · 규범 N1 (declaration)
 --| 제207조(통화의 위조), 제208조(위조통화의 취득), 제211조(통화유사물의 제조 등) 각 항의 미수범을 처벌한다는 선언
@@ -5430,7 +5310,7 @@ def A237.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, e, k) => («법원» w x)
     --| 조건: 징역형 (x 에게 징역형 처분 e 를 내린다)
-    cond := fun w (x, e, k) => (∃ k : Entity, ((«징역형» w e k) ∧ Sym.«행위자» w e x ∧ («제225조해당» w k) ∧ («제227조의2해당» w k)))
+    cond := fun w (x, e, k) => (∃ k : Entity, ((«징역형» w e k) ∧ Sym.«행위자» w e x ∧ («□해당» (.ref "L001692.A225") w k) ∧ («□해당» (.ref "L001692.A227_2") w k)))
     --| 행위: 자격정지 (x 는 자격정지), 병과 (x 에 벌금이나 과료 y 가 병과되어 있다)
     act := fun w (x, e, k) => (∃ z : Entity, ((«자격정지» w z) ∧ («병과» w e z) ∧ Sym.«대상» w e z)) }
 
@@ -5514,7 +5394,7 @@ def A252.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 승낙받다 (x 가 사람 y 의 촉탁이나 승낙을 받음), 살해 (x 가 사람 i 를 살해함)
     cond := fun w (x, y, e) => ((«승낙받다» w x y) ∧ («살해/3» w e x y))
     --| 행위: 징역1년이상10년이하 (x 에게 1년 이상 10년 이하의 징역 형)
-    act := fun w (x, y, e) => («징역1년이상10년이하» w x) }
+    act := fun w (x, y, e) => («징역□□» (.bound .ge (.period { years := 1 })) (.bound .le (.period { years := 10 })) w x) }
 
 --| 형법 · L001692.A253 · 규범 N1 (declaration)
 --| 제250조 준용을 선언하는 규정이므로 의무·금지가 아닌 declaration 으로 표시
@@ -5607,7 +5487,7 @@ def A262.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, e) => Sym.«행위자» w e x
     --| 조건: 제260조_또는_제261조_죄 (x 는 제260조 또는 제261조의 죄를 범한 행위), 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 사망이나상해에이르게함 (행위 e 로 사람 i 를 사망 또는 상해에 이르게 함)
-    cond := fun w (x, i, e) => ((«제260조_또는_제261조_죄» w x) ∧ («사람» w i) ∧ («사망이나상해에이르게함» w e i))
+    cond := fun w (x, i, e) => ((«□_또는_□_죄» (.ref "L001692.A260") (.ref "L001692.A261") w x) ∧ («사람» w i) ∧ («사망이나상해에이르게함» w e i))
     --| 행위: 상해죄예에따름 (x 의 행위는 제257조부터 제259조까지의 예에 따라 처벌됨)
     act := fun w (x, i, e) => («상해죄예에따름» w x e) }
 
@@ -5643,9 +5523,9 @@ def A265.N1 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, e) => («법원» w x)
     --| 조건: 병과가능 (x 가 사건 e 에서 자격정지 또는 벌금을 병과할 수 있는 상황 (권한))
-    cond := fun w (x, e) => ((«병과가능/1» w e) ∧ (∃ j : Entity, ((«제257조제2항» w j) ∨ («제258조» w j) ∨ («제258조의2» w j) ∨ («제260조제2항» w j) ∨ («제261조» w j) ∨ («전조» w j))))
+    cond := fun w (x, e) => ((«병과가능/1» w e) ∧ (∃ j : Entity, ((Quantity.denotes w j (.ref "L001692.A257.P2")) ∨ (Quantity.denotes w j (.ref "L001692.A258")) ∨ (Quantity.denotes w j (.ref "L001692.A258_2")) ∨ (Quantity.denotes w j (.ref "L001692.A260.P2")) ∨ (Quantity.denotes w j (.ref "L001692.A261")) ∨ («전조» w j))))
     --| 행위: 자격정지병과 (사건 e 로 x 에게 자격정지 형을 병과한다), 자격정지상한10년 (x 의 자격정지 기간은 10년 이하이다)
-    act := fun w (x, e) => (∃ c : Entity, ((«자격정지병과» w e c) ∧ Sym.«행위자» w e x ∧ («자격정지상한10년» w c))) }
+    act := fun w (x, e) => (∃ c : Entity, ((«자격정지병과» w e c) ∧ Sym.«행위자» w e x ∧ («자격정지상한□» (.period { years := 10 }) w c))) }
 
 --| 형법 · L001692.A266.P1 · 규범 N1 (constitutive)
 --| sanction slot; 처벌 규정
@@ -5782,7 +5662,7 @@ def A278.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c) => True
     --| 조건: 단체다중위력 (x 는 단체 또는 다중의 위력을 보이는 행위), 위험물휴대 (x 가 위험한 물건을 휴대함), 전2조죄 (c 는 전 2조(제276조·제277조)의 죄 중 하나이며 행위 x 가 그 죄를 범함)
-    cond := fun w (x, c) => (((«단체다중위력» w x) ∨ («위험물휴대» w x)) ∧ («전2조죄» w x c))
+    cond := fun w (x, c) => (((«단체다중위력» w x) ∨ («위험물휴대» w x)) ∧ («전□죄/1.2» (.ref "L001692.A2") w x c))
     --| 행위: 가중형 (c 의 죄에 정한 형의 2분의 1까지 가중됨)
     act := fun w (x, c) => («가중형» w x c) }
 
@@ -5820,7 +5700,7 @@ def A281.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 체포감금죄 (c 는 제276조 내지 제280조에 규정된 체포·감금 등의 죄를 범한 행위 k), 상해에이르게하다 (c 는 행위 k 가 사람 y 를 상해에 이르게 한 것)
     cond := fun w (x, k, y) => ((«체포감금죄» w x k) ∧ («상해에이르게하다» w k y))
     --| 행위: 유기징역형 (x 에게 기한 a 이상의 유기징역형을 선고함)
-    act := fun w (x, k, y) => (∃ auto23 : Entity, ((«1년이상» w auto23) ∧ («유기징역형» w x auto23))) }
+    act := fun w (x, k, y) => (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.bound .ge (.period { years := 1 }))) ∧ («유기징역형» w x auto23))) }
 
 --| 형법 · L001692.A281.P1 · 규범 N2 (obligation)
 --| sanction 슬롯; 처벌 규범으로 처리
@@ -5832,7 +5712,7 @@ def A281.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 체포감금죄 (c 는 제276조 내지 제280조에 규정된 체포·감금 등의 죄를 범한 행위 k), 사망에이르게하다 (c 는 행위 k 가 사람 y 를 사망에 이르게 한 것)
     cond := fun w (x, k, y) => ((«체포감금죄» w x k) ∧ («사망에이르게하다» w k y))
     --| 행위: 유기징역형 (x 에게 기한 a 이상의 유기징역형을 선고함)
-    act := fun w (x, k, y) => (∃ auto24 : Entity, ((«3년이상» w auto24) ∧ («유기징역형» w x auto24))) }
+    act := fun w (x, k, y) => (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.bound .ge (.period { years := 3 }))) ∧ («유기징역형» w x auto24))) }
 
 --| 형법 · L001692.A281.P2 · 규범 N3 (obligation)
 --| sanction 슬롯; 처벌 규범으로 처리
@@ -5844,7 +5724,7 @@ def A281.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 자기배우자직계존속죄 (c 는 행위자 x 가 자기 또는 배우자의 직계존속 y 에 대하여 제276조 내지 제280조의 죄를 범한 행위 k), 상해에이르게하다 (c 는 행위 k 가 사람 y 를 상해에 이르게 한 것)
     cond := fun w (x, k, y) => ((«자기배우자직계존속죄» w x k) ∧ («상해에이르게하다» w k y))
     --| 행위: 유기징역형 (x 에게 기한 a 이상의 유기징역형을 선고함)
-    act := fun w (x, k, y) => (∃ auto25 : Entity, ((«2년이상» w auto25) ∧ («유기징역형» w x auto25))) }
+    act := fun w (x, k, y) => (∃ auto25 : Entity, ((Quantity.denotes w auto25 (.bound .ge (.period { years := 2 }))) ∧ («유기징역형» w x auto25))) }
 
 --| 형법 · L001692.A281.P2 · 규범 N4 (obligation)
 --| sanction 슬롯; 처벌 규범으로 처리
@@ -5856,7 +5736,7 @@ def A281.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 자기배우자직계존속죄 (c 는 행위자 x 가 자기 또는 배우자의 직계존속 y 에 대하여 제276조 내지 제280조의 죄를 범한 행위 k), 사망에이르게하다 (c 는 행위 k 가 사람 y 를 사망에 이르게 한 것)
     cond := fun w (x, k, y) => ((«자기배우자직계존속죄» w x k) ∧ («사망에이르게하다» w k y))
     --| 행위: 무기또는징역형 (x 에게 무기 또는 기한 a 이상의 징역형을 선고함)
-    act := fun w (x, k, y) => (∃ auto26 : Entity, ((«5년이상» w auto26) ∧ («무기또는징역형» w x auto26))) }
+    act := fun w (x, k, y) => (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.bound .ge (.period { years := 5 }))) ∧ («무기또는징역형» w x auto26))) }
 
 --| 형법 · L001692.A282 · 규범 N1 (power)
 --| 주체 '법원'은 원문에 명시되지 않음; 형벌 선고 기관으로 암묵 추정. 기한 10년 이하 제한은 cond 에 반영되지 않음(자격정지(y)에 기간 조건 미표현).
@@ -6066,7 +5946,7 @@ def A305.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L001692.A305.P2"
     kind := .declaration
     --| 주체: 19세이상 (x 는 19세 이상의 자)
-    subject := fun w (x, y, e) => («19세이상» w x)
+    subject := fun w (x, y, e) => (Quantity.ageIs .ge 19 w x)
     --| 조건: 미성년자 (x 는 13세 미만 또는 13세 이상 16세 미만의 사람 (나이 조건은 조문 본문에 따름)), 간음또는추행 (x 가 y 에 대하여 간음 또는 추행을 한 사실)
     cond := fun w (x, y, e) => ((«미성년자» w y) ∧ («간음또는추행» w x y))
     --| 행위: 강간예 (x 의 행위 i 에 제297조 등 강간·강제추행 규정의 예를 적용함)
@@ -6313,7 +6193,7 @@ def A331.N2 : NormB (Entity × Entity) :=
     --| 조건: 흉기휴대 (사건 e 에서 x 가 흉기 w 를 휴대), 합동절취 (x 가 2명 이상과 합동하여 절취), 절취 (사건 e 에서 행위자 x 가 개체 재물 c 를 절취), 타인재물 (x 는 타인이 소유하는 재물)
     cond := fun w (x, i) => (∃ e w' : Entity, (((«흉기휴대/3» w e x w') ∨ («합동절취» w e x)) ∧ («절취» w e x i) ∧ («타인재물» w i)))
     --| 행위: 제1항형 (x 에게 제331조 제1항의 형(1년 이상 10년 이하 징역)이 부과됨)
-    act := fun w (x, i) => («제1항형» w x) }
+    act := fun w (x, i) => («□형» (.ref "L001692.A331.P1") w x) }
 
 --| 형법 · L001692.A332 · 규범 N1 (declaration)
 --| 형의 2분의 1 가중 규정; 가중 상한 수량 '2분의 1' 은 measure로 처리
@@ -6337,7 +6217,7 @@ def A334.N1 : NormB (Entity × Entity) :=
     --| 조건: 야간침입 (x 는 야간에 사람의 주거·건조물·선박·항공기·방실에 침입한 행위)
     cond := fun w (x, i) => («야간침입» w x)
     --| 행위: 무기징역형 (x 에게 무기형(무기징역 또는 무기금고)을 처함), 10년이상징역금고 (형 f 는 10년 이상의 징역 또는 금고)
-    act := fun w (x, i) => ((«무기징역형» w i) ∨ («10년이상징역금고» w i)) }
+    act := fun w (x, i) => ((«무기징역형» w i) ∨ («□징역금고» (.bound .ge (.period { years := 10 })) w i)) }
 
 --| 형법 · L001692.A334.P2 · 규범 N2 (declaration)
 --| 전항의 형과 같다는 준용; 조문 정의 대상 불분명
@@ -6407,7 +6287,7 @@ def A342.N1 : NormB (Entity) :=
     --| 주체: 미수범 (x 는 실행에 착수하여 결과가 발생하지 아니한 범죄)
     subject := fun w x => («미수범» w x)
     --| 조건: 제329조내지제341조범죄 (x 는 제329조 내지 제341조의 죄)
-    cond := fun w x => («제329조내지제341조범죄» w x)
+    cond := fun w x => («□내지□범죄» (.ref "L001692.A329") (.ref "L001692.A341") w x)
     --| 행위: 처벌 (x 는 형벌을 받아야 할 행위자)
     act := fun w x => («처벌» w x) }
 
@@ -6491,7 +6371,7 @@ def A349.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, e, y, c) => («사람» w x)
     --| 조건: 제1항방법 (e 는 제349조 제1항의 방법(곤궁·절박 상태 이용)), 제3자부당이익취득 (사건 e 의 방법으로 x 가 제3자 y 로 하여금 부당한 이익 c 를 취득하게 함)
-    cond := fun w (x, e, y, c) => ((«제1항방법» w e) ∧ («제3자부당이익취득» w e y c))
+    cond := fun w (x, e, y, c) => ((«□방법» (.ref "L001692.A349.P1") w e) ∧ («제3자부당이익취득» w e y c))
     --| 행위: -
     act := fun w (x, e, y, c) => False }
 
@@ -6622,7 +6502,7 @@ def A365.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, y, i) => («사람» w x)
     --| 조건: 제362조죄 (x 는 형법 제362조(장물의 취득·알선 등)의 죄를 지은 사람), 제364조죄 (x 는 형법 제364조(업무상과실·중과실 장물죄)의 죄를 지은 사람), 본범 (x 는 범죄 y 의 본범 (장물죄의 원인이 된 범죄의 범인)), 신분관계있음 (x 가 본범 y 와 법정 신분관계(배우자·직계혈족·동거친족 등)에 있음)
-    cond := fun w (x, y, i) => (((«제362조죄» w x) ∨ («제364조죄» w x)) ∧ («본범» w y i) ∧ («신분관계있음» w x y))
+    cond := fun w (x, y, i) => (((«□죄» (.ref "L001692.A362") w x) ∨ («□죄» (.ref "L001692.A364") w x)) ∧ («본범» w y i) ∧ («신분관계있음» w x y))
     --| 행위: 형감경 (e 에 대해 형 c 를 감경한다 (c 는 형)), 형면제 (형 f 를 면제함 (행위자 x 에 대해))
     act := fun w (x, y, i) => ((«형감경/1» w x) ∨ («형면제/1» w x))
     --| 면제: 신분관계있음 (x 가 본범 y 와 법정 신분관계(배우자·직계혈족·동거친족 등)에 있음), 공범 (x 는 범죄 y 의 공범 (공동정범·교사범·종범))
@@ -6635,7 +6515,7 @@ def A368.N1 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, k) => («사람» w x)
     --| 조건: 전2조죄 (c 는 전 2조(제276조·제277조)의 죄 중 하나이며 행위 x 가 그 죄를 범함), 생명신체위험발생 (c 는 사건 k 로 사람의 생명 또는 신체에 대한 위험을 발생시킨 행위)
-    cond := fun w (x, k) => ((«전2조죄/1» w x) ∧ («생명신체위험발생» w x k))
+    cond := fun w (x, k) => ((«전□죄» (.ref "L001692.A2") w x) ∧ («생명신체위험발생» w x k))
     --| 행위: 처하다 (x 가 y 의 제재를 받게 됨)
     act := fun w (x, k) => («처하다/1» w x) }
 
@@ -6711,7 +6591,8 @@ def A87.I2 : SanctionB :=
     --| 부과 요건: 모의참여 (x 는 폭동의 모의에 참여한 자), 지휘 (x 는 폭동을 지휘한 자), 중요임무종사 (x 는 폭동에서 그 밖의 중요한 임무에 종사한 자), 살상파괴약탈실행 (x 는 살상, 파괴 또는 약탈 행위를 실행한 자)
     trigger := fun w x => ((«모의참여» w x) ∨ («지휘» w x) ∨ («중요임무종사» w x) ∨ («살상파괴약탈실행» w x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 형법 · L001692.A87.I3 · 형벌 (필수, 법원)
 def A87.I3 : SanctionB :=
@@ -6721,7 +6602,8 @@ def A87.I3 : SanctionB :=
     --| 부과 요건: 부화수행 (x 는 부화수행하거나 단순히 폭동에만 관여한 자)
     trigger := fun w x => («부화수행» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A88 · 형벌 (필수, 법원)
 def A88 : SanctionB :=
@@ -6761,7 +6643,8 @@ def A94.P2 : SanctionB :=
     --| 부과 요건: 모병 (x 가 y 를 적국을 위하여 모병함), 모병응 (x 가 사건 e 의 모병에 응함)
     trigger := fun w x => (∃ e : Entity, ((«모병/1» w e) ∧ («모병응» w x e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 형법 · L001692.A98_2 · 형벌 (필수, 법원)
 def A98_2.N1_2 : SanctionB :=
@@ -6771,7 +6654,8 @@ def A98_2.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e y : Entity, (Sym.NormB.violatedBy A98_2.N1 w (x, e, c, y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 형법 · L001692.A99 · 형벌 (필수, 법원)
 def A99 : SanctionB :=
@@ -6779,9 +6663,10 @@ def A99 : SanctionB :=
     --| 주체: -
     subject := fun w x => (∀ x : Entity, True)
     --| 부과 요건: 제92조98조이외 (사건 e 는 제92조부터 제98조까지에 기재한 행위 이외의 행위이다), 군사상이익해함 (행위자 x 가 사건 e 로 대한민국의 군사상 이익 i 를 해한다)
-    trigger := fun w x => (∃ e i : Entity, ((«제92조98조이외» w e) ∧ Sym.«행위자» w e x ∧ («군사상이익해함» w e i)))
+    trigger := fun w x => (∃ e i : Entity, ((«□□이외» (.ref "L001692.A92") (.ref "L001692.A98") w e) ∧ Sym.«행위자» w e x ∧ («군사상이익해함» w e i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 형법 · L001692.A101.P1 · 형벌 (필수, 법원)
 def A101.P1 : SanctionB :=
@@ -6791,7 +6676,8 @@ def A101.P1 : SanctionB :=
     --| 부과 요건: 목적죄 (c 는 목적 대상이 되는 제92조·제98조·제98조의2·제99조의 죄)
     trigger := fun w x => (∃ k : Entity, («목적죄» w k x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 2 })))] }
 
 --| 형법 · L001692.A105 · 징역 (필수, 법원)
 def A105.P1 : SanctionB :=
@@ -6801,7 +6687,8 @@ def A105.P1 : SanctionB :=
     --| 부과 요건: 국기손상제거오욕 (x 가 국기 또는 국장 i 를 손상, 제거 또는 오욕한다), 모욕목적 (x 의 행위 e 가 대한민국을 모욕할 목적으로 이루어졌다), 국기국장 (c 는 국기 또는 국장)
     trigger := fun w x => (∃ e i : Entity, ((«국기손상제거오욕» w e i) ∧ («모욕목적» w e x) ∧ («국기국장» w i)))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A111.P1 · 형벌 (필수, 법원)
 def A111.P1 : SanctionB :=
@@ -6811,7 +6698,8 @@ def A111.P1 : SanctionB :=
     --| 부과 요건: 사전 (x 는 외국에 대하여 사전한 자)
     trigger := fun w x => («사전» w x)
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("금고", (.bound .ge (.period { years := 1 })))] }
 
 --| 형법 · L001692.A111.P3 · 형벌 (재량, 법원)
 def A111.P3 : SanctionB :=
@@ -6821,7 +6709,8 @@ def A111.P3 : SanctionB :=
     --| 부과 요건: 사전죄목적예비음모 (x 는 제1항의 죄를 범할 목적으로 예비 또는 음모한 자)
     trigger := fun w x => («사전죄목적예비음모» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("금고", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A112 · 형벌 (필수, 법원)
 def A112.N1_2 : SanctionB :=
@@ -6830,8 +6719,9 @@ def A112.N1_2 : SanctionB :=
     subject := fun w x => («중립명령위반» w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A112.N1 w (x, e, c)))
-    capOk := fun w x m => (((«금고3년이하» w x) ∨ («벌금500만원이하» w x)) → m ≤ 500)
-    violates := [] }
+    capOk := fun w x m => (((«금고□» (.bound .le (.period { years := 3 })) w x) ∨ («벌금□» (.bound .le (.money 5000000)) w x)) → m ≤ 500)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("금고", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692 · 형벌 (필수, 법원)
 def A114 : SanctionB :=
@@ -6851,7 +6741,8 @@ def A115.N1 : SanctionB :=
     --| 부과 요건: 폭행협박손괴행위 (사건 e 는 개체 x 가 한 폭행·협박·손괴 행위)
     trigger := fun w x => (∃ e : Entity, («폭행협박손괴행위» w e x))
     capOk := fun w x m => (True → m ≤ 15000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A116 · 형벌 (필수, 법원)
 def A116.N1_2 : SanctionB :=
@@ -6861,7 +6752,8 @@ def A116.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A116.N1 w (x, e)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 형법 · L001692.A116_3 · 형벌 (필수, 법원)
 def A116_3.N1_2 : SanctionB :=
@@ -6871,7 +6763,8 @@ def A116_3.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A116_3.N1 w (x, c, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A118 · 형벌 (필수, 법원)
 def A118.N1 : SanctionB :=
@@ -6881,7 +6774,8 @@ def A118.N1 : SanctionB :=
     --| 부과 요건: 사칭 (x 가 공무원의 자격을 사칭한다), 직권행사 (x 가 직권 i 를 행사할 지위에 있음)
     trigger := fun w x => (∃ e : Entity, ((«사칭» w e) ∧ Sym.«행위자» w e x ∧ («직권행사/1» w e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A119 · 형벌 (필수, 법원)
 def A119.P1 : SanctionB :=
@@ -6911,7 +6805,8 @@ def A122.S1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A122.N1 w (x, e)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 형법 · L001692.A123 · 형벌 (필수, 법원)
 def A123 : SanctionB :=
@@ -6921,7 +6816,8 @@ def A123 : SanctionB :=
     --| 부과 요건: 직권행사 (x 가 직권 i 를 행사할 지위에 있음), 직권남용 (사건 e 에서 x 가 직권 i 를 남용함 (남용 행위)), 의무없는일요구 (x 가 y 로 하여금 의무없는 일 c 를 하게 함), 권리행사방해 (x 가 y 의 권리행사 c 를 방해함)
     trigger := fun w x => (∃ e i : Entity, ((«직권행사» w x i) ∧ («직권남용/3» w e x i) ∧ (∃ y c : Entity, ((«의무없는일요구/4» w e x y c) ∨ (∃ y c : Entity, («권리행사방해/4» w e x y c))))))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692 · 형벌 (필수, 법원)
 def A124.P1 : SanctionB :=
@@ -6941,7 +6837,8 @@ def A125.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A125.N1 w (x, y, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A126 · 형벌 (필수, 법원)
 def A126.N1_2 : SanctionB :=
@@ -6951,7 +6848,8 @@ def A126.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A126.N1 w (x, c, e)))
     capOk := fun w x m => (True → m ≤ 3)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A128 · 형벌 (필수, 법원)
 def A128 : SanctionB :=
@@ -6961,7 +6859,8 @@ def A128 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A128.N1 w (x, y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A130 · 형벌 (필수, 법원)
 def A130.N1_2 : SanctionB :=
@@ -6971,7 +6870,8 @@ def A130.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e k y : Entity, (Sym.NormB.violatedBy A130.N1 w (x, k, e, y)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A132 · 형벌 (필수, 법원)
 def A132 : SanctionB :=
@@ -6981,7 +6881,8 @@ def A132 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A132.N1 w (x, e)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A133.P1 · 형벌 (필수, 법원)
 def A133.P1 : SanctionB :=
@@ -6991,7 +6892,8 @@ def A133.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A133.N1 w (x, e, c)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A133.P2 · 형벌 (필수, 법원)
 def A133.P2 : SanctionB :=
@@ -7010,8 +6912,9 @@ def A137.P1 : SanctionB :=
     subject := fun w x => (∃ k : Entity, (∀ x : Entity, («위계로방해» w x k)))
     --| 부과 요건: 직무집행 (c 는 공무원의 직무집행이다), 위계로방해 (x 가 위계로써 사건 e 의 공무원 직무집행을 방해한다)
     trigger := fun w x => (∃ k : Entity, (∃ c : Entity, ((«직무집행» w c) ∧ Sym.«대상» w k c ∧ («위계로방해» w x k))))
-    capOk := fun w x m => (((«징역'» w x) ∧ (∃ auto28 : Entity, ((«5년» w auto28) ∧ («기간/2» w x auto28)))) → m ≤ 0) ∧ (((«벌금'» w x) ∧ (∃ auto29 : Entity, ((«1천만원» w auto29) ∧ («금액/2» w x auto29)))) → m ≤ 0)
-    violates := [] }
+    capOk := fun w x m => (((«징역'» w x) ∧ (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.period { years := 5 })) ∧ («기간/2» w x auto28)))) → m ≤ 0) ∧ (((«벌금'» w x) ∧ (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.money 10000000)) ∧ («금액/2» w x auto29)))) → m ≤ 0)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A139 · 징역 (필수, 법원)
 def A139.N1 : SanctionB :=
@@ -7021,7 +6924,8 @@ def A139.N1 : SanctionB :=
     --| 부과 요건: 인권옹호직무방해 (x 는 경찰 직무자로서 인권옹호 검사 직무집행을 방해하거나 명령을 준수하지 않은 자)
     trigger := fun w x => («인권옹호직무방해» w x)
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692 · 형벌 (필수, 법원)
 def A141.P1 : SanctionB :=
@@ -7051,7 +6955,8 @@ def A142.P1.sanc : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A142.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 7000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A144.P2 · 형벌 (필수, 법원)
 def A144.P2 : SanctionB :=
@@ -7061,7 +6966,8 @@ def A144.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A144.N1 w (x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 형법 · L001692.A145.P1 · 징역 (필수, 법원)
 def A145.P1 : SanctionB :=
@@ -7071,7 +6977,8 @@ def A145.P1 : SanctionB :=
     --| 부과 요건: 구금자 (x 는 법률에 따라 체포되거나 구금된 자), 도주 (x 가 도주한 사실)
     trigger := fun w x => (∃ i : Entity, ((«구금자» w x) ∧ («도주» w x)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 형법 · L001692.A145.P2 · 징역 (필수, 법원)
 def A145.P2 : SanctionB :=
@@ -7091,7 +6998,8 @@ def A148 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A148.N1 w (x, y, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A150 · 형벌 (필수, 법원)
 def A150 : SanctionB :=
@@ -7101,7 +7009,8 @@ def A150 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A150.N1 w (x, c)))
     capOk := fun w x m => (True → m ≤ 3)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A152.P1 · 형벌 (필수, 법원)
 def A152.N1_2 : SanctionB :=
@@ -7111,7 +7020,8 @@ def A152.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A152.N1 w (x, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A152.P2 · 형벌 (필수, 법원)
 def A152.N2_2 : SanctionB :=
@@ -7121,7 +7031,8 @@ def A152.N2_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A152.N2 w (x, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A156 · 징역 (필수, 법원)
 def A156.N1 : SanctionB :=
@@ -7131,7 +7042,8 @@ def A156.N1 : SanctionB :=
     --| 부과 요건: 무고행위 (사건 e 는 x 가 공무소 또는 공무원에 허위사실을 신고한 행위이며 대상은 신고 내용), 허위신고 (사건 e 의 내용이 허위의 사실이다), 형사처분목적 (x 가 사건 e 에서 타인 y 로 하여금 형사처분 또는 징계처분을 받게 할 목적을 가진다)
     trigger := fun w x => (∃ e y c : Entity, ((«무고행위/4» w e x y c) ∧ («허위신고» w e) ∧ («형사처분목적» w x y)))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A156 · 벌금 (필수, 법원)
 def A156.N1b : SanctionB :=
@@ -7141,7 +7053,8 @@ def A156.N1b : SanctionB :=
     --| 부과 요건: 무고행위 (사건 e 는 x 가 공무소 또는 공무원에 허위사실을 신고한 행위이며 대상은 신고 내용), 허위신고 (사건 e 의 내용이 허위의 사실이다), 형사처분목적 (x 가 사건 e 에서 타인 y 로 하여금 형사처분 또는 징계처분을 받게 할 목적을 가진다)
     trigger := fun w x => (∃ e y c : Entity, ((«무고행위/4» w e x y c) ∧ («허위신고» w e) ∧ («형사처분목적» w x y)))
     capOk := fun w x m => (True → m ≤ 15000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A160 · 형벌 (필수, 법원)
 def A160.N1 : SanctionB :=
@@ -7151,7 +7064,8 @@ def A160.N1 : SanctionB :=
     --| 부과 요건: 분묘발굴 (x 가 분묘 e 를 발굴함 (사건 e 의 행위자가 x))
     trigger := fun w x => (∃ e : Entity, ((«분묘발굴/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A161.P1 · 형벌 (필수, 법원)
 def A161.P1 : SanctionB :=
@@ -7161,7 +7075,8 @@ def A161.P1 : SanctionB :=
     --| 부과 요건: 시체유골유발손괴행위 (사건 e 에서 x 가 시체·유골·유발 또는 관 속에 넣어 둔 물건을 손괴·유기·은닉·영득한다)
     trigger := fun w x => (∃ e : Entity, («시체유골유발손괴행위» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 형법 · L001692.A161.P2 · 형벌 (필수, 법원)
 def A161.P2 : SanctionB :=
@@ -7169,9 +7084,10 @@ def A161.P2 : SanctionB :=
     --| 주체: -
     subject := fun w x => (∃ b : Entity, ((«개인» w b) ∧ Sym.«행위자» w b x))
     --| 부과 요건: 분묘발굴행위 (사건 e 에서 x 가 분묘를 발굴한다), 제1항죄범행 (x 가 제161조 제1항의 죄를 지었다 (사건 e))
-    trigger := fun w x => (∃ e : Entity, ((«분묘발굴행위» w e x) ∧ («제1항죄범행» w e x)))
+    trigger := fun w x => (∃ e : Entity, ((«분묘발굴행위» w e x) ∧ («□죄범행» (.ref "L001692.A161.P1") w e x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A163 · 벌금 (필수, 법원)
 def A163 : SanctionB :=
@@ -7181,7 +7097,8 @@ def A163 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A163.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 7000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000)))] }
 
 --| 형법 · L001692.A165 · 징역 (필수, 법원)
 def A165 : SanctionB :=
@@ -7191,7 +7108,8 @@ def A165 : SanctionB :=
     --| 부과 요건: 공용건조물 (x 는 공용으로 사용하거나 공익을 위해 사용하는 건조물·기차·전차·자동차·선박·항공기·지하채굴시설 중 하나), 방화 (사건 e 에서 행위자 x 가 불을 놓아 개체 c 를 불태움)
     trigger := fun w x => (∃ e : Entity, (∃ c : Entity, ((«공용건조물» w c) ∧ («방화/3» w e x c))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 형법 · L001692.A166.P1 · 형벌 (필수, 법원)
 def A166.P1 : SanctionB :=
@@ -7201,7 +7119,8 @@ def A166.P1 : SanctionB :=
     --| 부과 요건: 불놓기 (행위 e 에서 x 가 불을 놓음), 불태움 (사건 e 에서 물건 c 를 불태움), 일반건조물등 (c 는 제164조·제165조 외의 건조물·기차·전차·자동차·선박·항공기·지하채굴시설)
     trigger := fun w x => (∃ e c : Entity, ((«불놓기» w e x) ∧ («불태움» w e c) ∧ («일반건조물등» w c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 2 })))] }
 
 --| 형법 · L001692.A166.P2 · 형벌 (필수, 법원)
 def A166.P2 : SanctionB :=
@@ -7211,7 +7130,8 @@ def A166.P2 : SanctionB :=
     --| 부과 요건: 불놓기 (행위 e 에서 x 가 불을 놓음), 불태움 (사건 e 에서 물건 c 를 불태움), 자기소유 (물건 c 는 행위자 x 가 소유한 것), 공공위험발생 (사건 e 로 공공의 위험이 발생함)
     trigger := fun w x => (∃ e c : Entity, ((«불놓기» w e x) ∧ («불태움» w e c) ∧ («자기소유» w x c) ∧ («공공위험발생» w e c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 형법 · L001692.A167.P1 · 형벌 (필수, 법원)
 def A167.P1 : SanctionB :=
@@ -7221,7 +7141,8 @@ def A167.P1 : SanctionB :=
     --| 부과 요건: 방화 (사건 e 에서 행위자 x 가 불을 놓아 개체 c 를 불태움), 제외물건 (x 는 제164조부터 제166조까지에 기재된 물건이 아님), 공공위험발생 (사건 e 로 공공의 위험이 발생함)
     trigger := fun w x => (∃ e i : Entity, ((«방화/3» w e x i) ∧ («제외물건» w i) ∧ («공공위험발생» w e i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A167.P2 · 형벌 (필수, 법원)
 def A167.P2 : SanctionB :=
@@ -7231,7 +7152,8 @@ def A167.P2 : SanctionB :=
     --| 부과 요건: 방화 (사건 e 에서 행위자 x 가 불을 놓아 개체 c 를 불태움), 제외물건 (x 는 제164조부터 제166조까지에 기재된 물건이 아님), 공공위험발생 (사건 e 로 공공의 위험이 발생함), 자기소유물건 (x 는 행위자 자신이 소유한 물건)
     trigger := fun w x => (∃ e i : Entity, ((«방화/3» w e x i) ∧ («제외물건» w i) ∧ («공공위험발생» w e i) ∧ («자기소유물건» w i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A169 · 형벌 (필수, 법원)
 def A169 : SanctionB :=
@@ -7241,7 +7163,8 @@ def A169 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e f : Entity, (Sym.NormB.violatedBy A169.N1 w (x, e, c, f)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A170.P1 · 벌금 (필수, 법원)
 def A170.P1 : SanctionB :=
@@ -7251,7 +7174,8 @@ def A170.P1 : SanctionB :=
     --| 부과 요건: 과실불태움 (사건 e 에서 x 가 과실로 물건 c 를 불태움), 물건 (x 는 물건 (유체물 및 전기 기타 관리할 수 있는 자연력))
     trigger := fun w x => (∃ e c : Entity, ((«과실불태움» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («물건» w c)))
     capOk := fun w x m => (True → m ≤ 15000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 형법 · L001692.A170.P2 · 벌금 (필수, 법원)
 def A170.P2 : SanctionB :=
@@ -7271,7 +7195,8 @@ def A171.P1 : SanctionB :=
     --| 부과 요건: 실화죄 (x 는 제170조의 죄(실화죄)를 범하였다), 업무상과실중과실 (x 는 행위 y 에서 업무상 과실 또는 중대한 과실을 하였다), 범함 (x 가 죄 y 를 범하였다)
     trigger := fun w x => (∃ y : Entity, ((«실화죄» w y) ∧ («업무상과실중과실» w x y) ∧ («범함» w x y)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("금고", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A172.P1 · 형벌 (필수, 법원)
 def A172.P1 : SanctionB :=
@@ -7281,7 +7206,8 @@ def A172.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A172.N1 w (x, e, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 })))] }
 
 --| 형법 · L001692.A172.P2 · 형벌 (필수, 법원)
 def A172.P2.«상해» : SanctionB :=
@@ -7289,9 +7215,10 @@ def A172.P2.«상해» : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 부과 요건: 제1항죄범함 (x 가 제172조 제1항의 죄를 범함 (사건 e)), 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 상해에이르게함 (사건 e 가 사람 y 를 상해에 이르게 한다)
-    trigger := fun w x => (∃ e : Entity, ((«제1항죄범함» w e x) ∧ (∃ y : Entity, ((«사람» w y) ∧ («상해에이르게함» w e y)))))
+    trigger := fun w x => (∃ e : Entity, ((«□죄범함» (.ref "L001692.A172.P1") w e x) ∧ (∃ y : Entity, ((«사람» w y) ∧ («상해에이르게함» w e y)))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 형법 · L001692.A172.P2 · 형벌 (필수, 법원)
 def A172.P2.«사망» : SanctionB :=
@@ -7299,9 +7226,10 @@ def A172.P2.«사망» : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 부과 요건: 제1항죄범함 (x 가 제172조 제1항의 죄를 범함 (사건 e)), 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 사망에이르게함 (x 의 행위로 사람 i 가 사망에 이름)
-    trigger := fun w x => (∃ e : Entity, ((«제1항죄범함» w e x) ∧ (∃ y : Entity, ((«사람» w y) ∧ («사망에이르게함» w e y)))))
+    trigger := fun w x => (∃ e : Entity, ((«□죄범함» (.ref "L001692.A172.P1") w e x) ∧ (∃ y : Entity, ((«사람» w y) ∧ («사망에이르게함» w e y)))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 형법 · L001692.A172_2.P1 · 징역 (필수, 법원)
 def A172_2.P1 : SanctionB :=
@@ -7311,7 +7239,8 @@ def A172_2.P1 : SanctionB :=
     --| 부과 요건: 가스방출 (사건 e 로 가스·전기·증기·방사선 등 물질 c 를 방출·유출·살포함), 위험발생 (사건 e 로 위험이 발생함)
     trigger := fun w x => (∃ e c : Entity, ((«가스방출» w e c) ∧ Sym.«행위자» w e x ∧ («위험발생/2» w e c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A172_2.P2 · 징역 (필수, 법원)
 def A172_2.P2.«상해» : SanctionB :=
@@ -7321,7 +7250,8 @@ def A172_2.P2.«상해» : SanctionB :=
     --| 부과 요건: 가스방출 (사건 e 로 가스·전기·증기·방사선 등 물질 c 를 방출·유출·살포함), 상해이름 (사건 e 로 사람 y 가 상해에 이르게 됨)
     trigger := fun w x => (∃ e y : Entity, ((«가스방출» w e y) ∧ («상해이름» w e y) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 형법 · L001692.A172_2.P2 · 징역 (필수, 법원)
 def A172_2.P2.«사망» : SanctionB :=
@@ -7331,7 +7261,8 @@ def A172_2.P2.«사망» : SanctionB :=
     --| 부과 요건: 가스방출 (사건 e 로 가스·전기·증기·방사선 등 물질 c 를 방출·유출·살포함), 사망이름 (사건 e 로 사람 y 가 사망에 이르게 됨)
     trigger := fun w x => (∃ e y : Entity, ((«가스방출» w e y) ∧ («사망이름» w e y) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 형법 · L001692 · 형벌 (필수, 법원)
 def A173_2.P1 : SanctionB :=
@@ -7361,7 +7292,8 @@ def A177.P2.«상해» : SanctionB :=
     --| 부과 요건: 물넘김침해 (x 가 사건 e 로 물을 넘겨 건조물·선박 등 객체 i 를 침해함), 상해에이르게함 (사건 e 가 사람 y 를 상해에 이르게 한다)
     trigger := fun w x => (∃ i y : Entity, (∃ e : Entity, ((«물넘김침해» w e i) ∧ Sym.«행위자» w e x ∧ («상해에이르게함» w e y))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 }))), ("징역", (.bound .ge (.period { years := 7 })))] }
 
 --| 형법 · L001692.A177.P2 · 형벌 (필수, 법원)
 def A177.P2.«사망» : SanctionB :=
@@ -7371,7 +7303,8 @@ def A177.P2.«사망» : SanctionB :=
     --| 부과 요건: 물넘김침해 (x 가 사건 e 로 물을 넘겨 건조물·선박 등 객체 i 를 침해함), 사망에이르게함 (x 의 행위로 사람 i 가 사망에 이름)
     trigger := fun w x => (∃ i y : Entity, (∃ e : Entity, ((«물넘김침해» w e i) ∧ Sym.«행위자» w e x ∧ («사망에이르게함» w e y))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 }))), ("징역", (.bound .ge (.period { years := 7 })))] }
 
 --| 형법 · L001692.A178 · 형벌 (필수, 법원)
 def A178.N1 : SanctionB :=
@@ -7381,7 +7314,8 @@ def A178.N1 : SanctionB :=
     --| 부과 요건: 공용건조물침해 (x 는 물을 넘겨 공용 또는 공익에 공하는 건조물, 기차, 전차, 자동차, 선박, 항공기 또는 광갱을 침해한 자)
     trigger := fun w x => (∀ x : Entity, ((«공용건조물침해» w x) → («공용건조물침해» w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 2 })))] }
 
 --| 형법 · L001692.A179.P1 · 형벌 (필수, 법원)
 def A179.P1 : SanctionB :=
@@ -7391,7 +7325,8 @@ def A179.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A179.N1 w (x, e, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A179.P2 · 형벌 (재량, 법원)
 def A179.P2 : SanctionB :=
@@ -7401,7 +7336,8 @@ def A179.P2 : SanctionB :=
     --| 부과 요건: 자기소유물건침해 (사건 e 는 x 가 자기 소유의 물건 i 를 침해한 행위), 공공위험발생 (사건 e 로 공공의 위험이 발생함)
     trigger := fun w x => (∃ e : Entity, ((«자기소유물건침해» w e x) ∧ («공공위험발생/1» w e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A180 · 형벌 (필수, 법원)
 def A180 : SanctionB :=
@@ -7411,7 +7347,8 @@ def A180 : SanctionB :=
     --| 부과 요건: 수재 (x 는 수재(물에 의한 재난) 상황에 있다), 방수방해행위 (사건 e 는 방수를 방해하는 행위(손괴·은닉·기타 방법)이다), 방수 (사건 e 로 방수(물막이)가 방해된다)
     trigger := fun w x => (∃ e i : Entity, ((«수재» w i) ∧ («방수방해행위» w e x) ∧ («방수» w e i)))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A181 · 벌금 (재량, 법원)
 def A181.N1 : SanctionB :=
@@ -7420,8 +7357,9 @@ def A181.N1 : SanctionB :=
     subject := fun w x => (∃ y : Entity, (∀ x : Entity, («과실일수침해» w x y)))
     --| 부과 요건: 과실일수침해 (x 가 과실로 물건 y 를 침해함), 공공위험발생 (사건 e 로 공공의 위험이 발생함)
     trigger := fun w x => (∃ y : Entity, ((«과실일수침해» w x y) ∧ («공공위험발생» w x y)))
-    capOk := fun w x m => ((«벌금1천만원이하» w x) → m ≤ 10000000)
-    violates := [] }
+    capOk := fun w x m => ((«벌금□» (.bound .le (.money 10000000)) w x) → m ≤ 10000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 형법 · L001692.A183 · 징역 (필수, 법원)
 def A183.P1 : SanctionB :=
@@ -7431,7 +7369,8 @@ def A183.P1 : SanctionB :=
     --| 부과 요건: 예비음모대상죄 (e 는 x 가 예비 또는 음모한 죄)
     trigger := fun w x => (∃ e : Entity, («예비음모대상죄» w e x))
     capOk := fun w x m => (True → m ≤ 3)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A185 · 형벌 (필수, 법원)
 def A185.P1 : SanctionB :=
@@ -7441,7 +7380,8 @@ def A185.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A185.N1 w (x, e)))
     capOk := fun w x m => (True → m ≤ 15000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A186 · 형벌 (필수, 법원)
 def A186.N1_2 : SanctionB :=
@@ -7451,7 +7391,8 @@ def A186.N1_2 : SanctionB :=
     --| 부과 요건: 교통방해 (e 는 교통수단 k 의 교통을 방해하는 행위 사건), 교통수단 (x 는 기차, 전차, 자동차, 선박 또는 항공기 중 하나)
     trigger := fun w x => (∃ e k : Entity, ((«교통방해/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («교통수단» w k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 })))] }
 
 --| 형법 · L001692.A187 · 형벌 (필수, 법원)
 def A187 : SanctionB :=
@@ -7461,7 +7402,8 @@ def A187 : SanctionB :=
     --| 부과 요건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 현존 (x 는 사람이 현재 탑승하여 존재하는 상태), 전복 (사건 e 에서 x 가 y 를 전복함), 매몰 (사건 e 에서 x 가 y 를 매몰함), 추락 (사건 e 에서 x 가 y 를 추락시킴), 파괴 (사건 e 에서 행위자 x 가 개체 c 를 파괴했다)
     trigger := fun w x => (∃ e y : Entity, ((«사람» w y) ∧ («현존» w y) ∧ Sym.«행위자» w e x ∧ ((«전복» w e y) ∨ («매몰» w e y) ∨ («추락» w e y) ∨ («파괴» w e y))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 형법 · L001692.A188 · 형벌 (필수, 법원)
 def A188.N1 : SanctionB :=
@@ -7471,7 +7413,8 @@ def A188.N1 : SanctionB :=
     --| 부과 요건: 상해에이르게하다 (c 는 행위 k 가 사람 y 를 상해에 이르게 한 것)
     trigger := fun w x => (∃ e p : Entity, ((«상해에이르게하다» w e p) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 형법 · L001692.A188 · 형벌 (필수, 법원)
 def A188.N2 : SanctionB :=
@@ -7481,17 +7424,19 @@ def A188.N2 : SanctionB :=
     --| 부과 요건: 사망에이르게하다 (c 는 행위 k 가 사람 y 를 사망에 이르게 한 것)
     trigger := fun w x => (∃ e p : Entity, ((«사망에이르게하다» w e p) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 형법 · L001692.A191 · 형벌 (필수, 법원)
 def A191.N1 : SanctionB :=
   { src := "L001692.A191", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 예비음모목적제186조제187조 (x 가 제186조 또는 제187조의 죄를 범할 목적으로 예비 또는 음모함)
-    subject := fun w x => (∀ x : Entity, ((«예비음모목적제186조제187조» w x) → True))
+    subject := fun w x => (∀ x : Entity, ((«예비음모목적□□» (.ref "L001692.A186") (.ref "L001692.A187") w x) → True))
     --| 부과 요건: 예비음모목적제186조제187조 (x 가 제186조 또는 제187조의 죄를 범할 목적으로 예비 또는 음모함)
-    trigger := fun w x => (∃ c : Entity, («예비음모목적제186조제187조» w x))
+    trigger := fun w x => (∃ c : Entity, («예비음모목적□□» (.ref "L001692.A186") (.ref "L001692.A187") w x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A192.P1 · 형벌 (필수, 법원)
 def A192.P1 : SanctionB :=
@@ -7501,7 +7446,8 @@ def A192.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A192.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 500)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 형법 · L001692.A192.P2 · 형벌 (필수, 법원)
 def A192.P2 : SanctionB :=
@@ -7511,7 +7457,8 @@ def A192.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A192.N2 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A193.P1 · 형벌 (필수, 법원)
 def A193.P1 : SanctionB :=
@@ -7521,7 +7468,8 @@ def A193.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A193.N1 w (x, i, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A193.P2 · 형벌 (필수, 법원)
 def A193.P2 : SanctionB :=
@@ -7531,7 +7479,8 @@ def A193.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A193.N2 w (x, i, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 2 })))] }
 
 --| 형법 · L001692.A194 · 형벌 (필수, 법원)
 def A194.N1 : SanctionB :=
@@ -7541,7 +7490,8 @@ def A194.N1 : SanctionB :=
     --| 부과 요건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 상해에이르게하다 (c 는 행위 k 가 사람 y 를 상해에 이르게 한 것)
     trigger := fun w x => (∃ y k : Entity, ((«사람» w y) ∧ («상해에이르게하다» w k y)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 형법 · L001692.A194 · 형벌 (필수, 법원)
 def A194.N2 : SanctionB :=
@@ -7551,7 +7501,8 @@ def A194.N2 : SanctionB :=
     --| 부과 요건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 사망에이르게하다 (c 는 행위 k 가 사람 y 를 사망에 이르게 한 것)
     trigger := fun w x => (∃ y k : Entity, ((«사람» w y) ∧ («사망에이르게하다» w k y)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 형법 · L001692.A195 · 형벌 (필수, 법원)
 def A195.N1 : SanctionB :=
@@ -7561,17 +7512,19 @@ def A195.N1 : SanctionB :=
     --| 부과 요건: 공중먹는물공급시설 (x 는 공중이 먹는 물을 공급하는 수도 그 밖의 시설이다), 손괴 (c 는 표지 또는 궤도 등 교통시설 k 를 손괴하는 행위), 불통하게함 (사건 e 에서 행위자가 대상 시설을 불통하게 한다)
     trigger := fun w x => (∃ e i : Entity, ((«공중먹는물공급시설» w i) ∧ ((«손괴» w e i) ∨ («불통하게함» w e i))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A197 · 형벌 (필수, 법원)
 def A197 : SanctionB :=
   { src := "L001692.A197", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 예비음모범행 (x 가 죄 c 를 범할 목적으로 예비 또는 음모함), 제192조2항죄 (c 는 제192조제2항의 죄(먹는 물 독물 투입))
-    subject := fun w x => (∃ c : Entity, (∃ p : Entity, ((«예비음모범행» w p c) ∧ («제192조2항죄» w c))))
+    subject := fun w x => (∃ c : Entity, (∃ p : Entity, ((«예비음모범행» w p c) ∧ («□죄» (.ref "L001692.A192.P2") w c))))
     --| 부과 요건: 예비음모범행 (x 가 죄 c 를 범할 목적으로 예비 또는 음모함), 제192조2항죄 (c 는 제192조제2항의 죄(먹는 물 독물 투입)), 제193조2항죄 (c 는 제193조제2항의 죄(수원 독물 투입)), 제195조죄 (c 는 제195조의 죄(수도 불통))
-    trigger := fun w x => (∃ c : Entity, ((«예비음모범행» w x c) ∧ ((«제192조2항죄» w c) ∨ («제193조2항죄» w c) ∨ («제195조죄» w c))))
+    trigger := fun w x => (∃ c : Entity, ((«예비음모범행» w x c) ∧ ((«□죄» (.ref "L001692.A192.P2") w c) ∨ («□죄» (.ref "L001692.A193.P2") w c) ∨ («□죄» (.ref "L001692.A195") w c))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 형법 · L001692.A198 · 형벌 (필수, 법원)
 def A198.N1 : SanctionB :=
@@ -7581,7 +7534,8 @@ def A198.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A199 · 형벌 (필수, 법원)
 def A199.N1 : SanctionB :=
@@ -7591,7 +7545,8 @@ def A199.N1 : SanctionB :=
     --| 부과 요건: 아편흡식기구 (x 는 아편을 흡식하는 기구), 제조수입판매소지 (x 가 대상 c 를 제조·수입·판매하거나 판매할 목적으로 소지함)
     trigger := fun w x => (∃ c : Entity, ((«아편흡식기구» w c) ∧ («제조수입판매소지» w x c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A200 · 형벌 (필수, 법원)
 def A200 : SanctionB :=
@@ -7601,7 +7556,8 @@ def A200 : SanctionB :=
     --| 부과 요건: 아편류 (c 는 아편, 몰핀이나 그 화합물 또는 아편흡식기구), 수입 (사건 e 에서 x 가 물건 c 를 수입함), 수입허용 (사건 e 에서 x 가 사건 k 의 수입을 허용함)
     trigger := fun w x => (∃ e c : Entity, ((«아편류» w c) ∧ («수입/3» w e x c) ∧ (∃ k : Entity, («수입허용/3» w e x k))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 })))] }
 
 --| 형법 · L001692.A205 · 형벌 (필수, 법원)
 def A205.P1 : SanctionB :=
@@ -7611,7 +7567,8 @@ def A205.P1 : SanctionB :=
     --| 부과 요건: 아편소지 (x 는 아편, 몰핀이나 그 화합물 또는 아편흡식기구를 소지한 자)
     trigger := fun w x => («아편소지» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 형법 · L001692.A207 · 형벌 (필수, 법원)
 def A207.P1 : SanctionB :=
@@ -7661,7 +7618,8 @@ def A208.P1 : SanctionB :=
     --| 부과 요건: 위조통화취득 (x 는 행사할 목적으로 위조·변조된 통화를 취득한 자)
     trigger := fun w x => («위조통화취득» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A210 · 형벌 (필수, 법원)
 def A210.N1 : SanctionB :=
@@ -7671,7 +7629,8 @@ def A210.N1 : SanctionB :=
     --| 부과 요건: 통화위조행사목적 (x 가 행사할 목적으로 통화를 위조 또는 변조함), 통화취득 (x 가 사건 e 에서 통화 c 를 취득함), 사정인지행사 (x 가 사건 e 에서 그 사정을 알면서 통화 c 를 행사함)
     trigger := fun w x => (∀ x i : Entity, ((«통화위조행사목적» w x) → (∃ e : Entity, ((«통화취득» w e x) ∧ («사정인지행사» w e x)))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 형법 · L001692.A213 · 형벌 (필수, 법원)
 def A213.P1 : SanctionB :=
@@ -7681,7 +7640,8 @@ def A213.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A213.N1 w (x))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A215 · 형벌 (재량, 법원)
 def A215.P1 : SanctionB :=
@@ -7691,7 +7651,8 @@ def A215.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A215.N1 w (x, e, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A216 · 징역 (재량, 법원)
 def A216 : SanctionB :=
@@ -7701,7 +7662,8 @@ def A216 : SanctionB :=
     --| 부과 요건: 허위유가증권작성 (사건 e 에서 x 가 허위의 유가증권 c 를 작성한다), 행사목적 (x 가 e 의 행사 목적을 가짐)
     trigger := fun w x => (∃ e c : Entity, ((«허위유가증권작성» w e c) ∧ Sym.«행위자» w e x ∧ («행사목적» w x e)))
     capOk := fun w x m => (True → m ≤ 3000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 형법 · L001692.A217 · 형벌 (필수, 법원)
 def A217 : SanctionB :=
@@ -7711,7 +7673,8 @@ def A217 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A218.P2 · 형벌 (필수, 법원)
 def A218.P2 : SanctionB :=
@@ -7731,7 +7694,8 @@ def A219.N1 : SanctionB :=
     --| 부과 요건: 행사목적 (x 가 e 의 행사 목적을 가짐), 위조변조증표 (x 는 위조 또는 변조된 대한민국 또는 외국의 인지, 우표 기타 우편요금을 표시하는 증표), 취득 (c 는 사건 k 로 취득된 증표 (c 는 위조·변조된 인지·우표·우편요금증표))
     trigger := fun w x => (∃ x c k : Entity, ((«행사목적» w x c) ∧ («위조변조증표» w c) ∧ («취득» w k c) ∧ Sym.«행위자» w k x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A221 · 형벌 (필수, 법원)
 def A221 : SanctionB :=
@@ -7741,7 +7705,8 @@ def A221 : SanctionB :=
     --| 부과 요건: 증표 (c 는 인지·우표 등 우편요금 증표), 소인사용표지 (c 는 증표 x 의 소인 또는 사용표지), 말소목적 (행사할 목적)
     trigger := fun w x => (∃ c : Entity, ((«증표» w c) ∧ («소인사용표지» w c x) ∧ («말소목적» w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 형법 · L001692.A222.P1 · 형벌 (필수, 법원)
 def A222.P1 : SanctionB :=
@@ -7751,7 +7716,8 @@ def A222.P1 : SanctionB :=
     --| 부과 요건: 판매목적제조수입수출 (x 는 판매할 목적으로 공채증서·인지·우표 등 유사물을 제조·수입·수출한 자이다), 유사증표물건 (x 는 대한민국 또는 외국의 공채증서·인지·우표 등 우편요금 증표와 유사한 물건이다)
     trigger := fun w x => ((«판매목적제조수입수출» w x) ∧ («유사증표물건» w x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 형법 · L001692.A224 · 징역 (필수, 법원)
 def A224 : SanctionB :=
@@ -7759,9 +7725,10 @@ def A224 : SanctionB :=
     --| 주체: -
     subject := fun w x => (∀ x : Entity, True)
     --| 부과 요건: 예비음모목적죄 (x 가 죄 c 를 범할 목적으로 예비 또는 음모함), 제214조죄 (c 는 제214조(유가증권 위조·변조 등)의 죄), 제215조죄 (c 는 제215조(자격모용에 의한 유가증권 작성)의 죄), 제218조1항죄 (c 는 제218조제1항(인지·우표 등 위조·변조)의 죄)
-    trigger := fun w x => (∀ x c : Entity, (((«예비음모목적죄» w x c) ∧ ((«제214조죄» w c) ∨ («제215조죄» w c) ∨ («제218조1항죄» w c))) → True))
+    trigger := fun w x => (∀ x c : Entity, (((«예비음모목적죄» w x c) ∧ ((«□죄» (.ref "L001692.A214") w c) ∨ («□죄» (.ref "L001692.A215") w c) ∨ («□죄» (.ref "L001692.A218.P1") w c))) → True))
     capOk := fun w x m => (True → m ≤ 2)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 형법 · L001692.A225 · 형벌 (필수, 법원)
 def A225.N1 : SanctionB :=
@@ -7771,7 +7738,8 @@ def A225.N1 : SanctionB :=
     --| 부과 요건: 위조변조 (x 가 공무원 또는 공무소의 문서 또는 도화를 행사할 목적으로 위조 또는 변조한 사건)
     trigger := fun w x => (∃ a : Entity, ((«위조변조» w a) ∧ Sym.«행위자» w a x))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A226 · 형벌 (필수, 법원)
 def A226 : SanctionB :=
@@ -7781,7 +7749,8 @@ def A226 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ d e : Entity, (Sym.NormB.violatedBy A226.N1 w (x, d, e)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A227 · 징역 (필수, 법원)
 def A227.N1 : SanctionB :=
@@ -7791,7 +7760,8 @@ def A227.N1 : SanctionB :=
     --| 부과 요건: 허위작성 (x 가 진단서·검안서·생사에 관한 증명서를 허위로 작성함), 행사목적 (x 가 e 의 행사 목적을 가짐), 직무관련 (행위 e 가 공무원 x 의 직무에 관한 것), 문서 (x 는 문서 (전자문서 포함 여부는 법령별 정의에 따름)), 도화 (x 는 도화(그림·사진 등 문서가 아닌 기록))
     trigger := fun w x => (∃ e d : Entity, ((«허위작성/2» w x d) ∧ («행사목적» w x e) ∧ («직무관련» w e x) ∧ («문서» w d) ∧ («도화» w d)))
     capOk := fun w x m => (True → m ≤ 7)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 형법 · L001692.A227 · 벌금 (필수, 법원)
 def A227.N1_2 : SanctionB :=
@@ -7801,7 +7771,8 @@ def A227.N1_2 : SanctionB :=
     --| 부과 요건: 허위작성 (x 가 진단서·검안서·생사에 관한 증명서를 허위로 작성함), 행사목적 (x 가 e 의 행사 목적을 가짐), 직무관련 (행위 e 가 공무원 x 의 직무에 관한 것), 문서 (x 는 문서 (전자문서 포함 여부는 법령별 정의에 따름)), 도화 (x 는 도화(그림·사진 등 문서가 아닌 기록))
     trigger := fun w x => (∃ e d : Entity, ((«허위작성/2» w x d) ∧ («행사목적» w x e) ∧ («직무관련» w e x) ∧ («문서» w d) ∧ («도화» w d)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 형법 · L001692.A227_2 · 형벌 (필수, 법원)
 def A227_2.S1 : SanctionB :=
@@ -7811,7 +7782,8 @@ def A227_2.S1 : SanctionB :=
     --| 부과 요건: 위작 (c 는 사건 e 로 전자기록등 특수매체기록을 위작 또는 변작한 행위), 전자기록등특수매체기록 (x 는 전자기록등 특수매체기록), 목적사무그르침 (사건 e 의 목적이 사무처리를 그르치게 하는 것)
     trigger := fun w x => (∃ e i : Entity, ((«위작» w e i) ∧ Sym.«행위자» w e x ∧ («전자기록등특수매체기록» w i) ∧ («목적사무그르침» w e i)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A228.P1 · 징역 (필수, 법원)
 def A228.P1 : SanctionB :=
@@ -7821,7 +7793,8 @@ def A228.P1 : SanctionB :=
     --| 부과 요건: 허위신고 (사건 e 의 내용이 허위의 사실이다), 부실기재 (c 는 사건 e 로 공정증서원본 또는 전자기록에 부실의 사실이 기재·기록됨)
     trigger := fun w x => (∃ e : Entity, ((«허위신고» w e) ∧ («부실기재» w e x)))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A228.P1 · 벌금 (필수, 법원)
 def A228.«P1-벌금» : SanctionB :=
@@ -7831,7 +7804,8 @@ def A228.«P1-벌금» : SanctionB :=
     --| 부과 요건: 허위신고 (사건 e 의 내용이 허위의 사실이다), 부실기재 (c 는 사건 e 로 공정증서원본 또는 전자기록에 부실의 사실이 기재·기록됨)
     trigger := fun w x => (∃ e : Entity, ((«허위신고» w e) ∧ («부실기재» w e x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A228.P2 · 징역 (필수, 법원)
 def A228.P2 : SanctionB :=
@@ -7841,7 +7815,8 @@ def A228.P2 : SanctionB :=
     --| 부과 요건: 허위신고 (사건 e 의 내용이 허위의 사실이다), 사실기재 (사건 e 로 면허증 등에 부실의 사실이 기재됨)
     trigger := fun w x => (∃ e : Entity, ((«허위신고» w e) ∧ («사실기재» w e x)))
     capOk := fun w x m => (True → m ≤ 3)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A228.P2 · 벌금 (필수, 법원)
 def A228.«P2-벌금» : SanctionB :=
@@ -7851,7 +7826,8 @@ def A228.«P2-벌금» : SanctionB :=
     --| 부과 요건: 허위신고 (사건 e 의 내용이 허위의 사실이다), 사실기재 (사건 e 로 면허증 등에 부실의 사실이 기재됨)
     trigger := fun w x => (∃ e : Entity, ((«허위신고» w e) ∧ («사실기재» w e x)))
     capOk := fun w x m => (True → m ≤ 7000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A231 · 형벌 (필수, 법원)
 def A231.P1 : SanctionB :=
@@ -7861,7 +7837,8 @@ def A231.P1 : SanctionB :=
     --| 부과 요건: 행사목적 (x 가 e 의 행사 목적을 가짐), 사문서도화 (x 는 권리·의무 또는 사실증명에 관한 타인의 문서 또는 도화)
     trigger := fun w x => ((«행사목적/1» w x) ∧ («사문서도화» w x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A232_2 · 형벌 (필수, 법원)
 def A232_2.«징역» : SanctionB :=
@@ -7871,7 +7848,8 @@ def A232_2.«징역» : SanctionB :=
     --| 부과 요건: 위작 (c 는 사건 e 로 전자기록등 특수매체기록을 위작 또는 변작한 행위), 변작 (x 가 사건 e 로 타인의 특수매체기록을 변작한다), 사무처리그르침목적 (행위 e 가 사무처리를 그르치게 할 목적으로 이루어졌다)
     trigger := fun w x => (∃ e : Entity, (((«위작» w e x) ∨ («변작» w e x)) ∧ Sym.«행위자» w e x ∧ («사무처리그르침목적» w e x)))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A232_2 · 형벌 (필수, 법원)
 def A232_2.«벌금» : SanctionB :=
@@ -7881,7 +7859,8 @@ def A232_2.«벌금» : SanctionB :=
     --| 부과 요건: 위작 (c 는 사건 e 로 전자기록등 특수매체기록을 위작 또는 변작한 행위), 변작 (x 가 사건 e 로 타인의 특수매체기록을 변작한다), 사무처리그르침목적 (행위 e 가 사무처리를 그르치게 할 목적으로 이루어졌다)
     trigger := fun w x => (∃ e : Entity, (((«위작» w e x) ∨ («변작» w e x)) ∧ Sym.«행위자» w e x ∧ («사무처리그르침목적» w e x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A233 · 형벌 (필수, 법원)
 def A233.N1 : SanctionB :=
@@ -7891,7 +7870,8 @@ def A233.N1 : SanctionB :=
     --| 부과 요건: 허위작성 (x 가 진단서·검안서·생사에 관한 증명서를 허위로 작성함)
     trigger := fun w x => («허위작성» w x)
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A236 · 형벌 (필수, 법원)
 def A236.P1 : SanctionB :=
@@ -7901,7 +7881,8 @@ def A236.P1 : SanctionB :=
     --| 부과 요건: 사문서 (c 는 타인의 권리·의무 또는 사실증명에 관한 문서 또는 도화), 부정행사 (x 가 개체 i(문서·도화)를 부정하게 행사한다)
     trigger := fun w x => (∃ c : Entity, ((«사문서» w c) ∧ («부정행사» w x c)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 형법 · L001692.A239.P1 · 형벌 (필수, 법원)
 def A239.P1 : SanctionB :=
@@ -7911,7 +7892,8 @@ def A239.P1 : SanctionB :=
     --| 부과 요건: 타인인장등 (i 는 타인의 인장, 서명, 기명 또는 기호), 위조부정사용 (x 가 타인의 인장·서명·기명·기호 i 를 행사할 목적으로 위조 또는 부정사용한 행위 k)
     trigger := fun w x => (∃ i k : Entity, ((«타인인장등» w i) ∧ («위조부정사용/3» w x i k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A242 · 형벌 (필수, 법원)
 def A242 : SanctionB :=
@@ -7920,8 +7902,9 @@ def A242 : SanctionB :=
     subject := fun w x => (∃ b : Entity, ((«사람» w b) ∧ (b = x)))
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A242.N1 w (x, e, y)))
-    capOk := fun w x m => ((∃ auto30 : Entity, ((«3년» w auto30) ∧ («기간» w auto30))) → m ≤ 0) ∧ ((∃ auto31 : Entity, ((«1500만원» w auto31) ∧ («벌금'» w auto31))) → m ≤ 15000000)
-    violates := [] }
+    capOk := fun w x m => ((∃ auto30 : Entity, ((Quantity.denotes w auto30 (.period { years := 3 })) ∧ («기간» w auto30))) → m ≤ 0) ∧ ((∃ auto31 : Entity, ((Quantity.denotes w auto31 (.money 15000000)) ∧ («벌금'» w auto31))) → m ≤ 15000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A243 · 형벌 (필수, 법원)
 def A243 : SanctionB :=
@@ -7931,7 +7914,8 @@ def A243 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A243.N1 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 형법 · L001692.A244 · 형벌 (필수, 법원)
 def A244.P1 : SanctionB :=
@@ -7941,7 +7925,8 @@ def A244.P1 : SanctionB :=
     --| 부과 요건: 음란물목적행위 (x 가 사건 e 를 제243조의 행위에 공할 목적으로 함)
     trigger := fun w x => (∃ e : Entity, («음란물목적행위» w x e))
     capOk := fun w x m => (True → m ≤ 500)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 형법 · L001692.A246.P1 · 벌금 (필수, 법원)
 def A246.P1 : SanctionB :=
@@ -7951,7 +7936,8 @@ def A246.P1 : SanctionB :=
     --| 부과 요건: 도박 (x 는 도박 행위를 한 것), 일시오락 (x 는 일시오락 정도에 불과한 도박)
     trigger := fun w x => ((«도박» w x) ∧ ¬ (OT.evaluative "일시오락 정도에 불과한 경우" "L001692.A246" w x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 형법 · L001692.A246.P2 · 징역 (필수, 법원)
 def A246.P2 : SanctionB :=
@@ -7961,7 +7947,8 @@ def A246.P2 : SanctionB :=
     --| 부과 요건: 도박죄범 (x 는 도박죄를 범한 사람), 상습 (x 가 같은 죄를 반복하는 습벽을 가진 상태이다 (정의 없음, 불확정))
     trigger := fun w x => ((«도박죄범» w x) ∧ (OT.evaluative "상습으로" "L001692.A351" w x))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A247 · 형벌 (필수, 법원)
 def A247.P1 : SanctionB :=
@@ -7971,7 +7958,8 @@ def A247.P1 : SanctionB :=
     --| 부과 요건: 장소 (x 는 장소), 도박장개설 (x 가 장소·공간 c 를 도박장으로 개설한다), 영리목적도박장 (x 가 영리의 목적으로 도박장을 개설한다 (사건 e))
     trigger := fun w x => (∃ e c : Entity, ((«장소» w c) ∧ («도박장개설» w e c) ∧ Sym.«행위자» w e x ∧ («영리목적도박장» w e x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A248.P1 · 형벌 (필수, 법원)
 def A248.P1 : SanctionB :=
@@ -7981,7 +7969,8 @@ def A248.P1 : SanctionB :=
     --| 부과 요건: 법령에의하지아니한복표발매 (x 는 법령에 의하지 아니한 복표를 발매한 사람)
     trigger := fun w x => (∃ b : Entity, ((«법령에의하지아니한복표발매» w b) ∧ («발매» w b x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A248.P2 · 형벌 (필수, 법원)
 def A248.P2 : SanctionB :=
@@ -7991,7 +7980,8 @@ def A248.P2 : SanctionB :=
     --| 부과 요건: 복표발매중개 (x 는 제1항의 복표발매를 중개한 사람)
     trigger := fun w x => (∃ b : Entity, ((«복표발매중개» w b) ∧ («중개» w b x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A248.P3 · 과태료 (필수, 법원)
 def A248.P3 : SanctionB :=
@@ -8001,7 +7991,8 @@ def A248.P3 : SanctionB :=
     --| 부과 요건: 복표취득 (x 는 제1항의 복표를 취득한 사람), 취득 (c 는 사건 k 로 취득된 증표 (c 는 위조·변조된 인지·우표·우편요금증표))
     trigger := fun w x => (∃ b : Entity, ((«복표취득» w b) ∧ («취득» w b x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 형법 · L001692.A250.P1 · 형벌 (필수, 법원)
 def A250.P1 : SanctionB :=
@@ -8011,7 +8002,8 @@ def A250.P1 : SanctionB :=
     --| 부과 요건: 사람살해 (x 는 사람을 살해한 자)
     trigger := fun w x => («사람살해» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 형법 · L001692.A250.P2 · 형벌 (필수, 법원)
 def A250.P2 : SanctionB :=
@@ -8021,7 +8013,8 @@ def A250.P2 : SanctionB :=
     --| 부과 요건: 존속살해 (x 는 자기 또는 배우자의 직계존속을 살해한 자)
     trigger := fun w x => («존속살해» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 7 })))] }
 
 --| 형법 · L001692.A252.P1 · 형벌 (필수, 법원)
 def A252.P1 : SanctionB :=
@@ -8031,7 +8024,8 @@ def A252.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A252.N1 w (x, y, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A252.P2 · 형벌 (필수, 법원)
 def A252.P2 : SanctionB :=
@@ -8049,9 +8043,10 @@ def A255.N1 : SanctionB :=
     --| 주체: 예비음모목적 (사람 x 가 범죄 죄 c 를 범할 목적으로 예비 또는 음모함 (x,c))
     subject := fun w x => (∃ c : Entity, (∀ x : Entity, («예비음모목적» w x c)))
     --| 부과 요건: 제250조죄 (c 는 제250조(살인, 존속살해)의 죄), 제253조죄 (c 는 제253조(위계 등에 의한 촉탁살인 등)의 죄), 예비음모목적 (사람 x 가 범죄 죄 c 를 범할 목적으로 예비 또는 음모함 (x,c))
-    trigger := fun w x => (∃ c : Entity, (((«제250조죄» w c) ∨ («제253조죄» w c)) ∧ («예비음모목적» w x c)))
+    trigger := fun w x => (∃ c : Entity, (((«□죄» (.ref "L001692.A250") w c) ∨ («□죄» (.ref "L001692.A253") w c)) ∧ («예비음모목적» w x c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A257.P1 · 징역 (필수, 법원)
 def A257.P1 : SanctionB :=
@@ -8061,7 +8056,8 @@ def A257.P1 : SanctionB :=
     --| 부과 요건: 상해죄 (x 는 상해죄)
     trigger := fun w x => («상해죄» w x)
     capOk := fun w x m => (True → m ≤ 7)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 형법 · L001692.A257.P2 · 징역 (필수, 법원)
 def A257.P2 : SanctionB :=
@@ -8071,7 +8067,8 @@ def A257.P2 : SanctionB :=
     --| 부과 요건: 존속대상상해 (x 가 자기 또는 배우자의 직계존속 y 에 대하여 상해죄를 범함)
     trigger := fun w x => (∃ y : Entity, («존속대상상해» w x y))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692 · 형벌 (필수, 법원)
 def A258.P1 : SanctionB :=
@@ -8101,7 +8098,8 @@ def A260.P1 : SanctionB :=
     --| 부과 요건: 폭행 (x 가 수단 e 로 폭행한다), 신체 (x 는 사람의 신체)
     trigger := fun w x => (∃ y : Entity, (∃ e : Entity, ((«폭행/3» w e x y) ∧ («신체» w y))))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 형법 · L001692.A261 · 형벌 (필수, 법원)
 def A261 : SanctionB :=
@@ -8111,7 +8109,8 @@ def A261 : SanctionB :=
     --| 부과 요건: 특수폭행 (x 는 단체 또는 다중의 위력을 보이거나 위험한 물건을 휴대하여 폭행죄를 범한 자)
     trigger := fun w x => («특수폭행» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A266.P1 · 벌금 (필수, 법원)
 def A266.P1 : SanctionB :=
@@ -8121,7 +8120,8 @@ def A266.P1 : SanctionB :=
     --| 부과 요건: 과실치상행위 (x 가 y 를 과실로 상해에 이르게 한 행위)
     trigger := fun w x => (∃ i : Entity, («과실치상행위» w x i))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 형법 · L001692.A267 · 형벌 (필수, 법원)
 def A267.P1 : SanctionB :=
@@ -8131,7 +8131,8 @@ def A267.P1 : SanctionB :=
     --| 부과 요건: 과실행위 (x 는 정상적으로 기울여야 할 주의를 게을리하여 죄의 성립요소인 사실을 인식하지 못한 행위이다), 사망야기 (행위 e 가 사람 y 를 사망에 이르게 하였다), 사람사망 (사건 e 로 사람 y 가 사망에 이르렀다)
     trigger := fun w x => (∃ e y : Entity, ((«과실행위/2» w e x) ∧ («사망야기» w e y) ∧ («사람사망» w e y)))
     capOk := fun w x m => (True → m ≤ 700)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("금고", (.bound .le (.period { years := 2 })))] }
 
 --| 형법 · L001692 · 형벌 (필수, 법원)
 def A268 : SanctionB :=
@@ -8151,7 +8152,8 @@ def A269.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A269.N1 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 형법 · L001692.A269.P2 · 형벌 (필수, 법원)
 def A269.P2 : SanctionB :=
@@ -8171,7 +8173,8 @@ def A269.P3.«상해» : SanctionB :=
     --| 부과 요건: 상해에이르게함 (사건 e 가 사람 y 를 상해에 이르게 한다)
     trigger := fun w x => (∃ i : Entity, («상해에이르게함» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 }))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 형법 · L001692.A269.P3 · 형벌 (필수, 법원)
 def A269.P3.«사망» : SanctionB :=
@@ -8181,7 +8184,8 @@ def A269.P3.«사망» : SanctionB :=
     --| 부과 요건: 사망에이르게함 (x 의 행위로 사람 i 가 사망에 이름)
     trigger := fun w x => (∃ i : Entity, («사망에이르게함» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 }))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 형법 · L001692.A270.P1 · 형벌 (필수, 법원)
 def A270.P1 : SanctionB :=
@@ -8191,7 +8195,8 @@ def A270.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A270.N1 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 형법 · L001692.A270.P2 · 형벌 (필수, 법원)
 def A270.P2 : SanctionB :=
@@ -8201,7 +8206,8 @@ def A270.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A270.N2 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A270.P3 · 형벌 (필수, 법원)
 def A270.P3a : SanctionB :=
@@ -8211,7 +8217,8 @@ def A270.P3a : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A270.N3 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 }))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A270.P3 · 형벌 (필수, 법원)
 def A270.P3b : SanctionB :=
@@ -8221,7 +8228,8 @@ def A270.P3b : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A270.N4 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 }))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A270.P4 · 형벌 (필수, 법원)
 def A270.P4 : SanctionB :=
@@ -8241,7 +8249,8 @@ def A273.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A273.N1 w (x, y)))
     capOk := fun w x m => (True → m ≤ 500)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 형법 · L001692.A273.P2 · 형벌 (필수, 법원)
 def A273.P2 : SanctionB :=
@@ -8251,7 +8260,8 @@ def A273.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A273.N2 w (x, y)))
     capOk := fun w x m => (True → m ≤ 700)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A275.P1 · 징역 (필수, 법원)
 def A275.P1.S1 : SanctionB :=
@@ -8261,7 +8271,8 @@ def A275.P1.S1 : SanctionB :=
     --| 부과 요건: 유기등죄 (x 가 제271조 또는 제273조의 죄 k 를 범함), 상해에이르게하다 (c 는 행위 k 가 사람 y 를 상해에 이르게 한 것)
     trigger := fun w x => (∃ k y : Entity, ((«유기등죄» w x k) ∧ («상해에이르게하다» w x y)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 }))), ("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 형법 · L001692.A275.P1 · 징역 (필수, 법원)
 def A275.P1.S2 : SanctionB :=
@@ -8271,7 +8282,8 @@ def A275.P1.S2 : SanctionB :=
     --| 부과 요건: 유기등죄 (x 가 제271조 또는 제273조의 죄 k 를 범함), 사망에이르게하다 (c 는 행위 k 가 사람 y 를 사망에 이르게 한 것)
     trigger := fun w x => (∃ k y : Entity, ((«유기등죄» w x k) ∧ («사망에이르게하다» w x y)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 }))), ("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 형법 · L001692.A275.P2 · 징역 (필수, 법원)
 def A275.P2.S1 : SanctionB :=
@@ -8281,7 +8293,8 @@ def A275.P2.S1 : SanctionB :=
     --| 부과 요건: 유기등죄 (x 가 제271조 또는 제273조의 죄 k 를 범함), 존속대상 (사람 y 는 x 의 직계존속 또는 배우자의 직계존속), 상해에이르게하다 (c 는 행위 k 가 사람 y 를 상해에 이르게 한 것)
     trigger := fun w x => (∃ k y : Entity, ((«유기등죄» w x k) ∧ («존속대상» w y x) ∧ («상해에이르게하다» w x y)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 형법 · L001692.A275.P2 · 징역 (필수, 법원)
 def A275.P2.S2 : SanctionB :=
@@ -8291,7 +8304,8 @@ def A275.P2.S2 : SanctionB :=
     --| 부과 요건: 유기등죄 (x 가 제271조 또는 제273조의 죄 k 를 범함), 존속대상 (사람 y 는 x 의 직계존속 또는 배우자의 직계존속), 사망에이르게하다 (c 는 행위 k 가 사람 y 를 사망에 이르게 한 것)
     trigger := fun w x => (∃ k y : Entity, ((«유기등죄» w x k) ∧ («존속대상» w y x) ∧ («사망에이르게하다» w x y)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 형법 · L001692.A276.P1 · 징역 (필수, 법원)
 def A276.P1 : SanctionB :=
@@ -8301,7 +8315,8 @@ def A276.P1 : SanctionB :=
     --| 부과 요건: 체포감금자 (x 는 사람을 체포 또는 감금한 자)
     trigger := fun w x => («체포감금자» w x)
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A276.P1 · 벌금 (필수, 법원)
 def A276.P1_2 : SanctionB :=
@@ -8311,7 +8326,8 @@ def A276.P1_2 : SanctionB :=
     --| 부과 요건: 체포감금자 (x 는 사람을 체포 또는 감금한 자)
     trigger := fun w x => («체포감금자» w x)
     capOk := fun w x m => (True → m ≤ 7000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A276.P2 · 징역 (필수, 법원)
 def A276.P2 : SanctionB :=
@@ -8321,7 +8337,8 @@ def A276.P2 : SanctionB :=
     --| 부과 요건: 존속체포감금 (x 가 y 의 직계존속 또는 배우자의 직계존속에 대하여 제1항의 죄를 범함)
     trigger := fun w x => (∃ y : Entity, («존속체포감금» w x y))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A276.P2 · 벌금 (필수, 법원)
 def A276.P2_2 : SanctionB :=
@@ -8331,7 +8348,8 @@ def A276.P2_2 : SanctionB :=
     --| 부과 요건: 존속체포감금 (x 가 y 의 직계존속 또는 배우자의 직계존속에 대하여 제1항의 죄를 범함)
     trigger := fun w x => (∃ y : Entity, («존속체포감금» w x y))
     capOk := fun w x m => (True → m ≤ 15000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A277.P1 · 징역 (필수, 법원)
 def A277.P1 : SanctionB :=
@@ -8341,7 +8359,8 @@ def A277.P1 : SanctionB :=
     --| 부과 요건: 체포감금가혹행위 (x 가 사람 i 를 체포 또는 감금하여 가혹한 행위를 가함)
     trigger := fun w x => (∃ i : Entity, («체포감금가혹행위» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 형법 · L001692.A277.P2 · 유기징역 (필수, 법원)
 def A277.P2 : SanctionB :=
@@ -8351,7 +8370,8 @@ def A277.P2 : SanctionB :=
     --| 부과 요건: 직계존속대상범행 (x 가 자기 또는 배우자의 직계존속 y 에 대해 전항의 죄를 범함)
     trigger := fun w x => (∃ y : Entity, («직계존속대상범행» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 2 })))] }
 
 --| 형법 · L001692.A281.P1 · 형벌 (필수, 법원)
 def A281.P1.N1 : SanctionB :=
@@ -8361,7 +8381,8 @@ def A281.P1.N1 : SanctionB :=
     --| 부과 요건: 체포감금죄 (c 는 제276조 내지 제280조에 규정된 체포·감금 등의 죄를 범한 행위 k), 상해에이르게하다 (c 는 행위 k 가 사람 y 를 상해에 이르게 한 것)
     trigger := fun w x => (∃ k y : Entity, ((«체포감금죄» w x k) ∧ («상해에이르게하다» w k y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 }))), ("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 형법 · L001692.A281.P1 · 형벌 (필수, 법원)
 def A281.P1.N2 : SanctionB :=
@@ -8371,7 +8392,8 @@ def A281.P1.N2 : SanctionB :=
     --| 부과 요건: 체포감금죄 (c 는 제276조 내지 제280조에 규정된 체포·감금 등의 죄를 범한 행위 k), 사망에이르게하다 (c 는 행위 k 가 사람 y 를 사망에 이르게 한 것)
     trigger := fun w x => (∃ k y : Entity, ((«체포감금죄» w x k) ∧ («사망에이르게하다» w k y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 }))), ("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 형법 · L001692.A281.P2 · 형벌 (필수, 법원)
 def A281.P2.N3 : SanctionB :=
@@ -8381,7 +8403,8 @@ def A281.P2.N3 : SanctionB :=
     --| 부과 요건: 자기배우자직계존속죄 (c 는 행위자 x 가 자기 또는 배우자의 직계존속 y 에 대하여 제276조 내지 제280조의 죄를 범한 행위 k), 상해에이르게하다 (c 는 행위 k 가 사람 y 를 상해에 이르게 한 것)
     trigger := fun w x => (∃ k y : Entity, ((«자기배우자직계존속죄» w x k) ∧ («상해에이르게하다» w k y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 2 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 형법 · L001692.A281.P2 · 형벌 (필수, 법원)
 def A281.P2.N4 : SanctionB :=
@@ -8391,7 +8414,8 @@ def A281.P2.N4 : SanctionB :=
     --| 부과 요건: 자기배우자직계존속죄 (c 는 행위자 x 가 자기 또는 배우자의 직계존속 y 에 대하여 제276조 내지 제280조의 죄를 범한 행위 k), 사망에이르게하다 (c 는 행위 k 가 사람 y 를 사망에 이르게 한 것)
     trigger := fun w x => (∃ k y : Entity, ((«자기배우자직계존속죄» w x k) ∧ («사망에이르게하다» w k y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 2 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 형법 · L001692.A284 · 형벌 (필수, 법원)
 def A284 : SanctionB :=
@@ -8400,8 +8424,9 @@ def A284 : SanctionB :=
     subject := fun w x => (∀ x : Entity, («범죄자» w x))
     --| 부과 요건: 전조협박죄 (사건 e 는 전조 제1항·제2항의 죄(협박)에 해당하는 행위), 단체다중위력 (x 는 단체 또는 다중의 위력을 보이는 행위), 위험물건휴대 (x 는 위험한 물건을 휴대하는 행위)
     trigger := fun w x => (∃ e c : Entity, ((«전조협박죄/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ ((«단체다중위력» w e) ∨ («위험물건휴대» w e))))
-    capOk := fun w x m => ((∃ auto32 : Entity, ((«7년» w auto32) ∧ («징역기간» w auto32))) → m ≤ 0) ∧ ((∃ auto33 : Entity, ((«1000만» w auto33) ∧ («벌금상한/1» w auto33))) → m ≤ 10000000)
-    violates := [] }
+    capOk := fun w x m => ((∃ auto32 : Entity, ((Quantity.denotes w auto32 (.period { years := 7 })) ∧ («징역기간» w auto32))) → m ≤ 0) ∧ ((∃ auto33 : Entity, ((«1000만» w auto33) ∧ («벌금상한/1» w auto33))) → m ≤ 10000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 형법 · L001692.A287 · 형벌 (필수, 법원)
 def A287 : SanctionB :=
@@ -8411,7 +8436,8 @@ def A287 : SanctionB :=
     --| 부과 요건: 미성년자 (x 는 13세 미만 또는 13세 이상 16세 미만의 사람 (나이 조건은 조문 본문에 따름)), 미성년자약취유인 (x 가 개체 i 를 약취 또는 유인한다 (i 는 미성년자))
     trigger := fun w x => (∃ i : Entity, ((«미성년자» w i) ∧ («미성년자약취유인» w x i)))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A288.P1 · 형벌 (필수, 법원)
 def A288.P1 : SanctionB :=
@@ -8421,7 +8447,8 @@ def A288.P1 : SanctionB :=
     --| 부과 요건: 추행목적약취유인 (x 는 추행, 간음, 결혼 또는 영리의 목적으로 사람을 약취 또는 유인한 자)
     trigger := fun w x => («추행목적약취유인» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A288.P2 · 형벌 (필수, 법원)
 def A288.P2 : SanctionB :=
@@ -8431,7 +8458,8 @@ def A288.P2 : SanctionB :=
     --| 부과 요건: 노동력착취목적약취유인 (x 는 노동력 착취, 성매매와 성적 착취, 장기적출을 목적으로 사람을 약취 또는 유인한 자)
     trigger := fun w x => («노동력착취목적약취유인» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 15 })))] }
 
 --| 형법 · L001692.A288.P3 · 형벌 (필수, 법원)
 def A288.P3 : SanctionB :=
@@ -8451,7 +8479,8 @@ def A289.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A289.N1 w (x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 형법 · L001692.A289.P2 · 형벌 (필수, 법원)
 def A289.P2 : SanctionB :=
@@ -8461,7 +8490,8 @@ def A289.P2 : SanctionB :=
     --| 부과 요건: 추행간음결혼영리매매 (사건 e 는 추행·간음·결혼 또는 영리의 목적으로 사람을 매매한 행위이다)
     trigger := fun w x => (∃ e : Entity, («추행간음결혼영리매매» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A289.P3 · 형벌 (필수, 법원)
 def A289.P3 : SanctionB :=
@@ -8471,7 +8501,8 @@ def A289.P3 : SanctionB :=
     --| 부과 요건: 노동력착취성매매장기적출매매 (사건 e 는 노동력 착취, 성매매와 성적 착취, 장기적출을 목적으로 사람을 매매한 행위이다)
     trigger := fun w x => (∃ e : Entity, («노동력착취성매매장기적출매매» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 15 })))] }
 
 --| 형법 · L001692.A289.P4 · 형벌 (필수, 법원)
 def A289.P4 : SanctionB :=
@@ -8491,7 +8522,8 @@ def A291.P1 : SanctionB :=
     --| 부과 요건: 약취유인죄 (x 는 약취·유인죄 (제287조)), 약취매매이송된사람 (i 는 약취·유인·매매 또는 이송된 사람이고 사건 k 와 관련됨), 살해 (x 가 사람 i 를 살해함)
     trigger := fun w x => (∃ i k : Entity, ((«약취유인죄» w x) ∧ («약취매매이송된사람» w i k) ∧ («살해» w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 7 })))] }
 
 --| 형법 · L001692.A292.P1 · 형벌 (필수, 법원)
 def A292.P1 : SanctionB :=
@@ -8501,7 +8533,8 @@ def A292.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A292.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 7)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 형법 · L001692.A292.P2 · 형벌 (필수, 법원)
 def A292.P2 : SanctionB :=
@@ -8521,7 +8554,8 @@ def A296.N1 : SanctionB :=
     --| 부과 요건: 목적죄 (c 는 목적 대상이 되는 제92조·제98조·제98조의2·제99조의 죄), 예비음모 (x 는 제92조부터 제99조의 죄를 범할 목적으로 예비 또는 음모한 자)
     trigger := fun w x => (∃ c : Entity, ((«목적죄/1» w c) ∧ («예비음모» w x)))
     capOk := fun w x m => (True → m ≤ 3)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A297 · 형벌 (필수, 법원)
 def A297.S1 : SanctionB :=
@@ -8531,7 +8565,8 @@ def A297.S1 : SanctionB :=
     --| 부과 요건: 강간 (x 가 사람 y 를 강간한다 (폭행 또는 협박으로)), 폭행 (x 가 수단 e 로 폭행한다), 협박 (x 가 수단 e 로 협박한다)
     trigger := fun w x => (∃ y e : Entity, ((«강간» w x y) ∧ (∃ z : Entity, ((«폭행» w e x) ∨ («협박» w e x)))))
     capOk := fun w x m => (True → m ≤ 3)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 형법 · L001692.A297_2 · 형벌 (필수, 법원)
 def A297_2.P1 : SanctionB :=
@@ -8541,7 +8576,8 @@ def A297_2.P1 : SanctionB :=
     --| 부과 요건: 폭행협박 (사건 e 가 폭행 또는 협박의 수단으로 이루어짐 (x 가 y 에게)), 성기삽입 (사건 e 에서 x 가 y 의 신체 내부에 성기를 넣는 행위), 신체손가락도구삽입 (사건 e 에서 x 가 y 의 항문 등에 손가락 등 신체 일부 또는 도구를 넣는 행위)
     trigger := fun w x => (∃ e y : Entity, ((«폭행협박» w e x) ∧ ((«성기삽입» w e y) ∨ («신체손가락도구삽입» w e y))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 2 })))] }
 
 --| 형법 · L001692.A298 · 형벌 (필수, 법원)
 def A298 : SanctionB :=
@@ -8551,7 +8587,8 @@ def A298 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A298.N1 w (x, y, e)))
     capOk := fun w x m => (True → m ≤ 15000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A301 · 형벌 (필수, 법원)
 def A301.P1 : SanctionB :=
@@ -8561,7 +8598,8 @@ def A301.P1 : SanctionB :=
     --| 부과 요건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 상해하다 (사람 y 를 상해하거나 상해에 이르게 한 행위의 당사자 x)
     trigger := fun w x => (∃ y : Entity, ((«사람» w y) ∧ («상해하다» w x y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 형법 · L001692.A301_2 · 형벌 (필수, 법원)
 def A301_2.N1 : SanctionB :=
@@ -8571,7 +8609,8 @@ def A301_2.N1 : SanctionB :=
     --| 부과 요건: 강간등살인 (x 가 강간등 범죄(제297조·제297조의2·제298조~제300조) 를 범하여 사람 i 를 살해한 사건)
     trigger := fun w x => (∃ i : Entity, (∃ k : Entity, ((«강간등살인» w k i) ∧ Sym.«행위자» w k x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 10 })))] }
 
 --| 형법 · L001692.A301_2 · 형벌 (필수, 법원)
 def A301_2.N2 : SanctionB :=
@@ -8581,7 +8620,8 @@ def A301_2.N2 : SanctionB :=
     --| 부과 요건: 강간등사망 (x 가 강간등 범죄를 범하여 사람 i 를 사망에 이르게 한 사건)
     trigger := fun w x => (∃ i : Entity, (∃ k : Entity, ((«강간등사망» w k i) ∧ Sym.«행위자» w k x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 10 })))] }
 
 --| 형법 · L001692.A302 · 징역 (필수, 법원)
 def A302 : SanctionB :=
@@ -8591,7 +8631,8 @@ def A302 : SanctionB :=
     --| 부과 요건: 위계위력간음추행 (사건 e 에서 x 가 y 에게 위계 또는 위력으로 간음 또는 추행을 함)
     trigger := fun w x => (∃ b : Entity, (∃ e : Entity, ((«위계위력간음추행» w e x b) ∧ Sym.«행위자» w e x)))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A303.P1 · 형벌 (필수, 법원)
 def A303.P1 : SanctionB :=
@@ -8601,7 +8642,8 @@ def A303.P1 : SanctionB :=
     --| 부과 요건: 위계위력간음 (사건 e 에서 x 가 y 를 위계 또는 위력으로 간음함)
     trigger := fun w x => (∃ e : Entity, («위계위력간음» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 형법 · L001692.A303.P2 · 형벌 (필수, 법원)
 def A303.P2 : SanctionB :=
@@ -8611,7 +8653,8 @@ def A303.P2 : SanctionB :=
     --| 부과 요건: 간음 (사건 e 에서 x 가 y 를 간음함)
     trigger := fun w x => (∃ e : Entity, («간음» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A305_3 · 징역 (필수, 법원)
 def A305_3.S1 : SanctionB :=
@@ -8621,7 +8664,8 @@ def A305_3.S1 : SanctionB :=
     --| 부과 요건: 강간등해당죄 (c 는 제297조, 제297조의2, 제299조(준강간죄 한정), 제301조(강간 등 상해죄 한정), 제305조의 죄 중 하나), 예비음모목적 (사람 x 가 범죄 죄 c 를 범할 목적으로 예비 또는 음모함 (x,c))
     trigger := fun w x => (∃ c : Entity, ((«강간등해당죄» w c) ∧ («예비음모목적» w x c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692 · 형벌 (필수, 법원)
 def A307.P1 : SanctionB :=
@@ -8651,7 +8695,8 @@ def A308 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e y : Entity, (Sym.NormB.violatedBy A308.N1 w (x, y, e, c)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 형법 · L001692.A309.P1 · 형벌 (필수, 법원)
 def A309.P1 : SanctionB :=
@@ -8661,7 +8706,8 @@ def A309.P1 : SanctionB :=
     --| 부과 요건: 비방목적 (x 는 사람을 비방할 목적을 가진 자), 출판물적시 (사건 e 는 출판물(신문·잡지·라디오 등)에 의하여 사실을 적시한 행위이고 c 는 그 출판물), 출판물명예훼손범행 (x 가 사건 e 로 제307조제1항의 죄를 범함 (출판물에 의함))
     trigger := fun w x => (∃ e c : Entity, ((«비방목적» w x) ∧ («출판물적시» w e c) ∧ («출판물명예훼손범행» w x e)))
     capOk := fun w x m => (True → m ≤ 700)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A309.P2 · 형벌 (필수, 법원)
 def A309.P2 : SanctionB :=
@@ -8671,7 +8717,8 @@ def A309.P2 : SanctionB :=
     --| 부과 요건: 출판물허위명예훼손범행 (x 가 사건 e 로 제307조제2항의 죄를 범함 (출판물에 의함)), 출판물적시 (사건 e 는 출판물(신문·잡지·라디오 등)에 의하여 사실을 적시한 행위이고 c 는 그 출판물)
     trigger := fun w x => (∃ e c : Entity, ((«출판물허위명예훼손범행» w x e) ∧ («출판물적시» w e c)))
     capOk := fun w x m => (True → m ≤ 1500)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 형법 · L001692.A311 · 형벌 (필수, 법원)
 def A311.N1 : SanctionB :=
@@ -8681,7 +8728,8 @@ def A311.N1 : SanctionB :=
     --| 부과 요건: 모욕 (c 는 사람 y 를 모욕하는 행위(사건)의 내용), 공연히 (공연히)
     trigger := fun w x => (∃ y : Entity, (∃ e c : Entity, ((«모욕» w c y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (OT.evaluative "공연히" "L001692.A311" w x))))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 형법 · L001692.A316.P1 · 형벌 (필수, 법원)
 def A316.P1 : SanctionB :=
@@ -8691,7 +8739,8 @@ def A316.P1 : SanctionB :=
     --| 부과 요건: 비밀개봉 (사건 e 에서 x 가 비밀장치한 문서 c 를 개봉함), 비밀장치문서 (x 는 봉함 기타 비밀장치한 사람의 편지·문서·도화)
     trigger := fun w x => (∃ e c : Entity, ((«비밀개봉» w e c) ∧ («비밀장치문서» w c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692 · 형벌 (재량, 법원)
 def A317.P1 : SanctionB :=
@@ -8721,7 +8770,8 @@ def A321.N1 : SanctionB :=
     --| 부과 요건: 수색객체 (x 는 사람의 신체, 주거, 관리하는 건조물, 자동차, 선박이나 항공기 또는 점유하는 방실 중 하나), 수색행위 (x 가 객체 i 를 수색한다)
     trigger := fun w x => (∃ i : Entity, ((«수색객체» w i) ∧ («수색행위» w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A323 · 징역|벌금 (필수, 법원)
 def A323.N1 : SanctionB :=
@@ -8731,7 +8781,8 @@ def A323.N1 : SanctionB :=
     --| 부과 요건: 취거 (사건 e 에서 x 가 물건 i 를 취거함), 은닉 (행위자 x 가 시체 i 를 은닉한다), 손괴 (c 는 표지 또는 궤도 등 교통시설 k 를 손괴하는 행위), 자기물건 (물건 c 는 x 의 자기 물건이다), 타인점유또는권리목적 (c 는 타인의 점유 또는 권리의 목적이 된 것이다), 권리행사방해 (x 가 y 의 권리행사 c 를 방해함)
     trigger := fun w x => (∃ e c : Entity, (((«취거» w x c) ∨ («은닉» w x c) ∨ («손괴» w x c)) ∧ («자기물건» w x c) ∧ («타인점유또는권리목적» w c) ∧ («권리행사방해/2» w e x)))
     capOk := fun w x m => (True → m ≤ 7000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A324.P1 · 형벌 (재량, 법원)
 def A324.P1 : SanctionB :=
@@ -8741,7 +8792,8 @@ def A324.P1 : SanctionB :=
     --| 부과 요건: 폭행협박강요 (x 가 폭행 또는 협박으로 사람 y 의 권리행사를 방해하거나 의무없는 일을 하게 한다)
     trigger := fun w x => (∃ y : Entity, («폭행협박강요» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A324.P2 · 형벌 (재량, 법원)
 def A324.P2 : SanctionB :=
@@ -8751,7 +8803,8 @@ def A324.P2 : SanctionB :=
     --| 부과 요건: 폭행협박강요 (x 가 폭행 또는 협박으로 사람 y 의 권리행사를 방해하거나 의무없는 일을 하게 한다), 단체다중위력위험물휴대 (x 가 단체 또는 다중의 위력을 보이거나 위험한 물건을 휴대한다)
     trigger := fun w x => (∃ y : Entity, ((«폭행협박강요» w x y) ∧ («단체다중위력위험물휴대» w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A324_2 · 형벌 (필수, 법원)
 def A324_2.P1 : SanctionB :=
@@ -8761,7 +8814,8 @@ def A324_2.P1 : SanctionB :=
     --| 부과 요건: 인질강요 (x 는 사람을 체포ㆍ감금ㆍ약취 또는 유인하여 인질로 삼아 제3자의 권리행사를 방해하거나 의무없는 일을 하게 한 행위)
     trigger := fun w x => («인질강요» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 형법 · L001692.A324_3 · 형벌 (필수, 법원)
 def A324_3.N1_2 : SanctionB :=
@@ -8771,7 +8825,8 @@ def A324_3.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A324_3.N1 w (x, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 형법 · L001692.A325.P1 · 형벌 (필수, 법원)
 def A325.P1 : SanctionB :=
@@ -8781,7 +8836,8 @@ def A325.P1 : SanctionB :=
     --| 부과 요건: 점유강취 (x 는 폭행 또는 협박으로 타인 점유의 자기 물건을 강취한 행위)
     trigger := fun w x => («점유강취» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 형법 · L001692.A325.P2 · 형벌 (필수, 법원)
 def A325.P2 : SanctionB :=
@@ -8801,7 +8857,8 @@ def A327.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e y : Entity, (Sym.NormB.violatedBy A327.N1 w (x, e, c, y)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A329 · 형벌 (필수, 법원)
 def A329 : SanctionB :=
@@ -8811,7 +8868,8 @@ def A329 : SanctionB :=
     --| 부과 요건: 절취 (사건 e 에서 행위자 x 가 개체 재물 c 를 절취), 타인재물 (x 는 타인이 소유하는 재물)
     trigger := fun w x => (∃ e : Entity, ((«절취/2» w e x) ∧ Sym.«행위자» w e x ∧ («타인재물» w e)))
     capOk := fun w x m => (True → m ≤ 6)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 6 })))] }
 
 --| 형법 · L001692.A330 · 형벌 (필수, 법원)
 def A330 : SanctionB :=
@@ -8821,7 +8879,8 @@ def A330 : SanctionB :=
     --| 부과 요건: 야간 (x 는 야간에 행해진 행위의 시간대), 주거객체 (x 는 사람의 주거, 관리하는 건조물, 선박, 항공기 또는 점유하는 방실 중 하나), 주거침입 (e 는 x 가 개체 y(사람의 주거·건조물·선박·항공기·방실) 에 침입한 행위), 절취 (사건 e 에서 행위자 x 가 개체 재물 c 를 절취)
     trigger := fun w x => (∃ e i k : Entity, ((«야간» w e) ∧ («주거객체» w i) ∧ («주거침입/3» w e x i) ∧ («절취/2» w k x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A331.P1 · 형벌 (필수, 법원)
 def A331.P1 : SanctionB :=
@@ -8831,7 +8890,8 @@ def A331.P1 : SanctionB :=
     --| 부과 요건: 특수절도범 (제1항 요건을 갖춘 자)
     trigger := fun w x => («특수절도범» w x)
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A331.P2 · 형벌 (필수, 법원)
 def A331.P2 : SanctionB :=
@@ -8851,7 +8911,8 @@ def A331_2.N1 : SanctionB :=
     --| 부과 요건: 자동차불법사용 (x 는 권리자의 동의 없이 타인의 자동차·선박·항공기·원동기장치자전거를 일시 사용한 자)
     trigger := fun w x => («자동차불법사용» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A333 · 형벌 (필수, 법원)
 def A333.P1 : SanctionB :=
@@ -8861,7 +8922,8 @@ def A333.P1 : SanctionB :=
     --| 부과 요건: 강도 (x 는 강도 행위를 한 자)
     trigger := fun w x => («강도» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 형법 · L001692.A336 · 형벌 (필수, 법원)
 def A336 : SanctionB :=
@@ -8871,7 +8933,8 @@ def A336 : SanctionB :=
     --| 부과 요건: 인질로삼다 (c 는 사람 y 를 인질로 삼는 행위 e 의 내용), 체포 (x 는 체포 행위 (사람의 신체를 구속하는 강제처분)), 취득 (c 는 사건 k 로 취득된 증표 (c 는 위조·변조된 인지·우표·우편요금증표)), 재물 (x 는 재물 (관리할 수 있는 동력은 재물로 본다: 형법 제346조))
     trigger := fun w x => (∃ e c y : Entity, ((«인질로삼다» w c y) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ Sym.«대상» w e y ∧ («체포» w e) ∧ (∃ auto34 : Entity, ((«재물» w auto34) ∧ («취득» w x auto34)))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 형법 · L001692.A337 · 형벌 (필수, 법원)
 def A337 : SanctionB :=
@@ -8881,7 +8944,8 @@ def A337 : SanctionB :=
     --| 부과 요건: 상해 (사건 e 에서 x 가 y 를 상해함), 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     trigger := fun w x => (∃ e y : Entity, ((«상해/3» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («사람» w y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 7 })))] }
 
 --| 형법 · L001692.A338 · 형벌 (필수, 법원)
 def A338.N1 : SanctionB :=
@@ -8891,7 +8955,8 @@ def A338.N1 : SanctionB :=
     --| 부과 요건: 강도살인 (x 는 강도가 사람을 살해한 행위)
     trigger := fun w x => («강도살인» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 10 })))] }
 
 --| 형법 · L001692.A339 · 형벌 (필수, 법원)
 def A339.P1 : SanctionB :=
@@ -8901,7 +8966,8 @@ def A339.P1 : SanctionB :=
     --| 부과 요건: 강도강간 (x 는 강도가 사람을 강간한 행위(강도강간))
     trigger := fun w x => («강도강간» w x)
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 10 })))] }
 
 --| 형법 · L001692.A340.P1 · 형벌 (필수, 법원)
 def A340.P1 : SanctionB :=
@@ -8911,7 +8977,8 @@ def A340.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A340.N1 w (x, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 7 })))] }
 
 --| 형법 · L001692.A340.P2 · 형벌 (필수, 법원)
 def A340.P2 : SanctionB :=
@@ -8921,7 +8988,8 @@ def A340.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A340.N2 w (x, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 10 })))] }
 
 --| 형법 · L001692.A340.P3 · 형벌 (필수, 법원)
 def A340.P3 : SanctionB :=
@@ -8941,7 +9009,8 @@ def A347.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e y : Entity, (Sym.NormB.violatedBy A347.N1 w (x, y, e, c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 20 })))] }
 
 --| 형법 · L001692.A347.P2 · 형벌 (필수, 법원)
 def A347.P2 : SanctionB :=
@@ -8961,7 +9030,8 @@ def A348_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A348_2.N1 w (x, e, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A349.P1 · 형벌 (필수, 법원)
 def A349.P1 : SanctionB :=
@@ -8971,7 +9041,8 @@ def A349.P1 : SanctionB :=
     --| 부과 요건: 부당이득죄 (x 는 제349조 부당이득의 죄를 범한 자)
     trigger := fun w x => («부당이득죄» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A349.P2 · 형벌 (필수, 법원)
 def A349.P2 : SanctionB :=
@@ -8991,7 +9062,8 @@ def A350.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A350.N1 w (x, y, e)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A350.P2 · 형벌 (필수, 법원)
 def A350.P2 : SanctionB :=
@@ -9011,7 +9083,8 @@ def A350_2.N1 : SanctionB :=
     --| 부과 요건: 위험물휴대 (x 가 위험한 물건을 휴대함), 공갈범행 (사건 e 에서 x 가 제350조의 죄를 범한다)
     trigger := fun w x => (∃ e : Entity, (((«단체위력» w e x) ∨ («위험물휴대/2» w e x)) ∧ («공갈범행» w e x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 15 })))] }
 
 --| 형법 · L001692.A356 · 형벌 (필수, 법원)
 def A356 : SanctionB :=
@@ -9019,9 +9092,10 @@ def A356 : SanctionB :=
     --| 주체: 업무상임무위배 (x 가 업무상의 임무에 위배함)
     subject := fun w x => (∀ x : Entity, ((«업무상임무위배» w x) → True))
     --| 부과 요건: 제355조죄범행 (x 가 사건 e 에서 제355조의 죄를 범함)
-    trigger := fun w x => (∃ e : Entity, («제355조죄범행» w e x))
+    trigger := fun w x => (∃ e : Entity, («□죄범행» (.ref "L001692.A355") w e x))
     capOk := fun w x m => (True → m ≤ 3000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A357.P2 · 징역 (필수, 법원)
 def A357.P2 : SanctionB :=
@@ -9031,7 +9105,8 @@ def A357.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => (True → m ≤ 2)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 형법 · L001692.A357.P1 · 벌금 (필수, 법원)
 def A357.P3.monetary : SanctionB :=
@@ -9041,7 +9116,8 @@ def A357.P3.monetary : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => (True → m ≤ 1000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A360 · 형벌 (필수, 법원)
 def A360.P1 : SanctionB :=
@@ -9061,7 +9137,8 @@ def A362.P1 : SanctionB :=
     --| 부과 요건: 장물취득 (x 가 장물 i 를 취득한 행위 (사건 e))
     trigger := fun w x => (∃ e : Entity, («장물취득» w e x))
     capOk := fun w x m => (True → m ≤ 15000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 형법 · L001692.A363 · 형벌 (필수, 법원)
 def A363.P1 : SanctionB :=
@@ -9081,7 +9158,8 @@ def A364.P1 : SanctionB :=
     --| 부과 요건: 장물죄범행 (x 가 범행 i 로 장물죄를 범하였다)
     trigger := fun w x => (∃ i : Entity, («장물죄범행» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("금고", (.bound .le (.period { years := 1 })))] }
 
 --| 형법 · L001692.A366 · 형벌 (필수, 법원)
 def A366.N1 : SanctionB :=
@@ -9091,7 +9169,8 @@ def A366.N1 : SanctionB :=
     --| 부과 요건: 손괴은닉행위 (행위 e 가 손괴 또는 은닉 기타 방법에 해당함), 효용훼손 (행위 e 가 객체 c 의 기 효용을 해함)
     trigger := fun w x => (∃ e : Entity, ((«손괴은닉행위» w e x) ∧ («효용훼손» w e x)))
     capOk := fun w x m => (True → m ≤ 3)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 7000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 형법 · L001692.A367 · 형벌 (필수, 법원)
 def A367.P1 : SanctionB :=
@@ -9101,7 +9180,8 @@ def A367.P1 : SanctionB :=
     --| 부과 요건: 공익파괴행위 (사건 e 는 공익에 공하는 건조물을 파괴한 행위이다)
     trigger := fun w x => (∃ e : Entity, ((«공익파괴행위» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A368.P1 · 형벌 (필수, 법원)
 def A368.P1 : SanctionB :=
@@ -9109,9 +9189,10 @@ def A368.P1 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 부과 요건: 전2조죄 (c 는 전 2조(제276조·제277조)의 죄 중 하나이며 행위 x 가 그 죄를 범함), 생명신체위험발생 (c 는 사건 k 로 사람의 생명 또는 신체에 대한 위험을 발생시킨 행위)
-    trigger := fun w x => (∃ k : Entity, ((«전2조죄/1» w x) ∧ («생명신체위험발생» w x k)))
+    trigger := fun w x => (∃ k : Entity, ((«전□죄» (.ref "L001692.A2") w x) ∧ («생명신체위험발생» w x k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형법 · L001692.A368.P2 · 형벌 (필수, 법원)
 def A368.P2.S1 : SanctionB :=
@@ -9121,7 +9202,8 @@ def A368.P2.S1 : SanctionB :=
     --| 부과 요건: 제366제367범죄 (x 는 제366조 또는 제367조의 죄), 상해결과 (k 는 행위 c 로 사람을 상해에 이르게 한 결과)
     trigger := fun w x => (∃ k : Entity, ((«제366제367범죄» w x) ∧ («상해결과» w x k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 }))), ("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 형법 · L001692.A368.P2 · 형벌 (필수, 법원)
 def A368.P2.S2 : SanctionB :=
@@ -9131,7 +9213,8 @@ def A368.P2.S2 : SanctionB :=
     --| 부과 요건: 제366제367범죄 (x 는 제366조 또는 제367조의 죄), 사망결과 (k 는 행위 c 로 사람을 사망에 이르게 한 결과)
     trigger := fun w x => (∃ k : Entity, ((«제366제367범죄» w x) ∧ («사망결과» w x k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 }))), ("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 형법 · L001692.A369.P1 · 징역 (필수, 법원)
 def A369.P1 : SanctionB :=
@@ -9140,8 +9223,9 @@ def A369.P1 : SanctionB :=
     subject := fun w x => (∀ x : Entity, (True → True))
     --| 부과 요건: 재물손괴범행 (x 가 사건 e 로 제366조의 죄를 범함), 단체다중위력 (x 는 단체 또는 다중의 위력을 보이는 행위), 위험물휴대 (x 가 위험한 물건을 휴대함)
     trigger := fun w x => (∃ e : Entity, (((«재물손괴범행» w e x) ∧ («단체다중위력» w x)) ∨ («위험물휴대» w x)))
-    capOk := fun w x m => (((«기간» w x) ∧ («5년이하징역» w x)) → m ≤ 0)
-    violates := [] }
+    capOk := fun w x m => (((«기간» w x) ∧ («□징역» (.bound .le (.period { years := 5 })) w x)) → m ≤ 0)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 형법 · L001692.A369.P2 · 형벌 (필수, 법원)
 def A369.P2 : SanctionB :=
@@ -9150,8 +9234,9 @@ def A369.P2 : SanctionB :=
     subject := fun w x => (∀ x : Entity, (True → True))
     --| 부과 요건: 공익건조물파괴범행 (x 가 사건 e 로 제367조의 죄를 범함), 단체다중위력 (x 는 단체 또는 다중의 위력을 보이는 행위), 위험물휴대 (x 가 위험한 물건을 휴대함)
     trigger := fun w x => (∃ e : Entity, (((«공익건조물파괴범행» w e x) ∧ («단체다중위력» w x)) ∨ («위험물휴대» w x)))
-    capOk := fun w x m => ((«1년이상유기징역» w x) → m ≤ 0)
-    violates := [] }
+    capOk := fun w x m => ((«□유기징역» (.bound .ge (.period { years := 1 })) w x) → m ≤ 0)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .ge (.period { years := 1 })))] }
 
 --| 형법 · L001692.A60 · 간주 «면소된 것»
 def A60 : Deeming :=

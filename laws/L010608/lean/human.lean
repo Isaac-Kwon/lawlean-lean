@@ -43,7 +43,6 @@ opaque «사람» : World → Entity → Prop
 opaque «사업시행자아님» : World → Entity → Prop
 opaque «사용수익허가또는대부매각계약» : World → Entity → Prop
 opaque «설치비용상당/1» : World → Entity → Prop
-opaque «소득세법104조2» : World → Entity → Prop
 opaque «수립» : World → Entity → Prop
 opaque «수의계약/1» : World → Entity → Prop
 opaque «수행» : World → Entity → Prop
@@ -68,8 +67,6 @@ opaque «재결» : World → Entity → Prop
 opaque «재산» : World → Entity → Prop
 opaque «재산평가차액부담/1» : World → Entity → Prop
 opaque «재정경제부장관또는관리청또는지방자치단체장» : World → Entity → Prop
-opaque «제11조제1항제5호» : World → Entity → Prop
-opaque «제4항공공시설재산» : World → Entity → Prop
 opaque «제안/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출/2» : World → Entity → Entity → Prop
@@ -98,6 +95,12 @@ opaque «허가구역지정요청» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «활용시설/2» : World → Entity → Entity → Prop
+
+opaque «□2» : Quantity.Value → World → Entity → Prop
+opaque «□공공시설재산» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+
+opaque «체육시설법제11조기준» : World → Entity → Entity → Prop
 
 opaque «동서남해안권» : World → Entity → Prop
 
@@ -241,12 +244,6 @@ opaque «신청» : World → Entity → Prop
 
 opaque «개발구역지정해제» : World → Entity → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
-opaque «제2호해당» : World → Entity → Prop
-
-opaque «제3호해당» : World → Entity → Prop
-
 opaque «국토정책위원회심의» : World → Entity → Entity → Prop
 
 opaque «지구단위계획구역환원» : World → Entity → Entity → Prop
@@ -378,8 +375,6 @@ opaque «고시가있음» : World → Entity → Prop
 opaque «관련서류» : World → Entity → Prop
 
 opaque «사전협의대상» : World → Entity → Prop
-
-opaque «협의기간20일» : World → Entity → Prop
 
 opaque «회신기간연장» : World → Entity → Prop
 
@@ -691,8 +686,6 @@ def «활용절차».delegated : Delegated Unit :=
 
 opaque «시설물설치기준» : World → Entity → Entity → Prop
 
-opaque «체육시설법제11조기준» : World → Entity → Entity → Prop
-
 opaque «시행» : World → Entity → Entity → Prop
 
 opaque «관련사업시행» : World → Entity → Entity → Prop
@@ -818,10 +811,6 @@ opaque «벌금» : World → Entity → Prop
 opaque «허가받음» : World → Entity → Prop
 
 opaque «규정행위» : World → Entity → Entity → Prop
-
-opaque «징역1년이하» : World → Entity → Prop
-
-opaque «벌금1천만원이하» : World → Entity → Prop
 
 opaque «대리인» : World → Entity → Entity → Prop
 
@@ -1252,11 +1241,11 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, z, e) => («국토교통부장관» w x)
     --| 조건: 개발구역 (x 는 개발구역), 제1호해당 (x 가 개발계획 수립·고시 후 3년이 되는 날까지 실시계획 승인을 신청하지 아니하였거나 실시계획을 확정하지 아니한 경우), 제2호해당 (x 가 실시계획 승인·고시 후 2년이 되는 날까지 대통령령으로 정하는 비율 이상의 토지를 매수하지 아니한 경우), 제3호해당 (x 개발사업의 공사완료 공고가 있은 경우)
-    cond := fun w (x, z, e) => ((«개발구역» w z) ∧ ((«제1호해당» w z) ∨ («제2호해당» w z) ∨ («제3호해당» w z)))
+    cond := fun w (x, z, e) => ((«개발구역» w z) ∧ ((«□해당» (.ref "L010608.A9.P1.I1") w z) ∨ («□해당» (.ref "L010608.A9.P1.I2") w z) ∨ («□해당» (.ref "L010608.A9.P1.I3") w z)))
     --| 행위: 개발구역지정해제 (e 는 행위자 x 가 개발구역 z 의 지정을 해제하는 사건), 국토정책위원회심의 (사건 e 에서 국토정책위원회가 사안 c 를 심의함)
     act := fun w (x, z, e) => (∃ e c : Entity, ((«개발구역지정해제» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z ∧ («국토정책위원회심의» w c z)))
     --| 면제: 제3호해당 (x 개발사업의 공사완료 공고가 있은 경우), 제1호해당 (x 가 개발계획 수립·고시 후 3년이 되는 날까지 실시계획 승인을 신청하지 아니하였거나 실시계획을 확정하지 아니한 경우), 제2호해당 (x 가 실시계획 승인·고시 후 2년이 되는 날까지 대통령령으로 정하는 비율 이상의 토지를 매수하지 아니한 경우)
-    exempt := fun w (x, z, e) => ((«제3호해당» w z) ∧ ¬ ((«제1호해당» w z) ∨ («제2호해당» w z))) }
+    exempt := fun w (x, z, e) => ((«□해당» (.ref "L010608.A9.P1.I3") w z) ∧ ¬ ((«□해당» (.ref "L010608.A9.P1.I1") w z) ∨ («□해당» (.ref "L010608.A9.P1.I2") w z))) }
 
 --| 동ㆍ서ㆍ남해안 및 내륙권 발전 특별법 · L010608.A9.P3 · 규범 N3 (obligation)
 --| 대통령령으로 정하는 바에 따라 고시하고 관계 행정기관의 장에게 통보
@@ -1627,7 +1616,7 @@ def A16.N1 : NormB (Entity × Entity) :=
     --| 행위: 수용사용 (e 는 토지등을 수용 또는 사용하는 행위)
     act := fun w (x, i) => (∃ e : Entity, ((«수용사용» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 사업시행자 (x 는 개발사업을 시행하는 자)
-    exempt := fun w (x, i) => (∃ b : Entity, ((«제11조제1항제5호» w b) ∧ («사업시행자» w x) ∧ ¬ ((«매입» w x) ∧ («동의» w x)))) }
+    exempt := fun w (x, i) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L010608.A11.P1.I5")) ∧ («사업시행자» w x) ∧ ¬ ((«매입» w x) ∧ («동의» w x)))) }
 
 --| 동ㆍ서ㆍ남해안 및 내륙권 발전 특별법 · L010608.A16.P2 · 규범 N2 (declaration)
 --| 의제: 공익사업법 제20조·제22조 사업인정 및 고시가 있은 것으로 봄
@@ -1748,7 +1737,7 @@ def A19.N6 : NormB (Entity × Entity) :=
     --| 주체: 사업시행자 (x 는 개발사업을 시행하는 자)
     subject := fun w (x, i) => («사업시행자» w x)
     --| 조건: -
-    cond := fun w (x, i) => ((«등기대상» w i) ∧ («제4항공공시설재산» w i))
+    cond := fun w (x, i) => ((«등기대상» w i) ∧ («□공공시설재산» (.ref "L010608.A19.P4") w i))
     --| 행위: 등기원인서면갈음 (사건 e 로 서류 c 가 등기원인을 증명하는 서면을 갈음함)
     act := fun w (x, i) => (∃ e : Entity, ((«등기원인서면갈음/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -2324,7 +2313,7 @@ def A33.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지역 (x 는 부동산투기 또는 가격급등이 우려되는 지역)
     cond := fun w (x, i, k) => ((«지역» w i) ∧ («투기우려» w i k) ∧ («개발구역제안» w k))
     --| 행위: 요청 (사건 e 로 행위자 x 가 상대방 y 에게 조치 c 를 요청), 중앙행정기관장 (x 는 관계 중앙행정기관의 장), 지정요청 (x 는 개발구역 지정 요청)
-    act := fun w (x, i, k) => (∃ y : Entity, (∃ e c : Entity, ((«요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («중앙행정기관장» w y) ∧ (∃ auto9 : Entity, ((«소득세법104조2» w auto9) ∧ («지정요청/3» w c i auto9)))))) }
+    act := fun w (x, i, k) => (∃ y : Entity, (∃ e c : Entity, ((«요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («중앙행정기관장» w y) ∧ (∃ auto9 : Entity, ((«□2» (.ref "L001565.A104") w auto9) ∧ («지정요청/3» w c i auto9)))))) }
 
 --| 동ㆍ서ㆍ남해안 및 내륙권 발전 특별법 · L010608.A33.P2.I2 · 규범 N3 (obligation)
 --| 주택법 제63조에 따른 투기과열지구 지정을 요청
@@ -2444,7 +2433,8 @@ def A37.I2 : SanctionB :=
     --| 부과 요건: 부정승인받음 (x 가 거짓이나 부정한 방법으로 개발계획 y 의 승인 또는 변경승인을 받은 사실)
     trigger := fun w x => (∃ p : Entity, («부정승인받음» w x p))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 동ㆍ서ㆍ남해안 및 내륙권 발전 특별법 · L010608.A37.I3 · 형벌 (필수, 법원)
 def A37.I3 : SanctionB :=
@@ -2454,7 +2444,8 @@ def A37.I3 : SanctionB :=
     --| 부과 요건: 부정실시계획승인받음 (x 가 거짓이나 부정한 방법으로 실시계획 y 의 승인 또는 변경승인을 받은 사실)
     trigger := fun w x => (∃ q : Entity, («부정실시계획승인받음» w x q))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 동ㆍ서ㆍ남해안 및 내륙권 발전 특별법 · L010608.A37.I4 · 형벌 (필수, 법원)
 def A37.I4 : SanctionB :=
@@ -2464,7 +2455,8 @@ def A37.I4 : SanctionB :=
     --| 부과 요건: 무승인시행 (x 가 실시계획 y 의 승인 또는 변경승인을 받지 아니하고 개발사업 k 를 시행한 사실)
     trigger := fun w x => (∃ k q : Entity, («무승인시행/3» w x q k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 동ㆍ서ㆍ남해안 및 내륙권 발전 특별법 · L010608.A37_2 · 형벌 (필수, 법원)
 def A37_2.P1 : SanctionB :=
@@ -2474,7 +2466,8 @@ def A37_2.P1 : SanctionB :=
     --| 부과 요건: 거짓부정허가 (x 는 거짓이나 부정한 방법으로 허가 또는 변경허가를 받은 자이다)
     trigger := fun w x => («거짓부정허가» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 동ㆍ서ㆍ남해안 및 내륙권 발전 특별법 · L010608 · 형벌 (필수, 법원)
 def A37_3 : SanctionB :=

@@ -25,6 +25,9 @@ opaque «이법정의» : World → Entity → Entity → Prop
 opaque «징수» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 
+opaque «사업연도□» : Quantity.Value → World → Entity → Prop
+opaque «중간예납기간종료후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «용어뜻» : World → Entity → Prop
@@ -149,8 +152,6 @@ opaque «중간예납세액납부» : World → Entity → Entity → Entity →
 
 opaque «중간예납기간» : World → Entity → Entity → Prop
 
-opaque «중간예납기간종료후2개월이내» : World → Entity → Entity → Prop
-
 opaque «직전과세기간산출세액확정» : World → Entity → Entity → Prop
 
 opaque «중간예납세액» : World → Entity → Entity → Prop
@@ -172,8 +173,6 @@ def «중간예납방법».delegated : Delegated Unit :=
 opaque «중간예납특례» : World → Entity → Entity → Prop
 def «중간예납특례».delegated : Delegated Unit :=
   { src := "L001729.A8_2.P2", instrument := "대통령령", what := "합병·분할·사업연도 변경 등이 있는 경우의 중간예납" }
-
-opaque «사업연도3개월이하» : World → Entity → Prop
 
 opaque «신설법인» : World → Entity → Prop
 
@@ -445,9 +444,9 @@ def A8_2.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
   { src := "L001729.A8_2.P1"
     kind := .obligation
     --| 주체: 금융보험업자 (x 는 금융·보험업자), 사업연도3개월이하 (법인 x 의 사업연도가 3개월 이하)
-    subject := fun w (x, k, p, t, b) => ((«금융보험업자» w x) ∧ ¬ («사업연도3개월이하» w x))
+    subject := fun w (x, k, p, t, b) => ((«금융보험업자» w x) ∧ ¬ («사업연도□» (.bound .le (.period { months := 3 })) w x))
     --| 조건: 중간예납기간 (기간 p 는 과세기간 k 의 중간예납기간), 중간예납기간종료후2개월이내 (시점 t 가 중간예납기간 p 종료 후 2개월 이내임), 관할세무서한국은행체신관서 (기관 b 는 납세지 관할 세무서, 한국은행(대리점 포함) 또는 체신관서)
-    cond := fun w (x, k, p, t, b) => ((«중간예납기간» w p k) ∧ («중간예납기간종료후2개월이내» w p t) ∧ («관할세무서한국은행체신관서» w b))
+    cond := fun w (x, k, p, t, b) => ((«중간예납기간» w p k) ∧ («중간예납기간종료후□» (.bound .le (.period { months := 2 })) w p t) ∧ («관할세무서한국은행체신관서» w b))
     --| 행위: 중간예납세액 (금액 c 는 과세기간 k 의 중간예납세액), 중간예납세액산정 (직전 과세기간 교육세 확정 산출세액에 월수 기준 3배 곱셈으로 산정한 금액), 중간예납세액납부 (x 가 과세기간 k 의 중간예납세액을 기관 b 에 납부함)
     act := fun w (x, k, p, t, b) => (∃ c : Entity, ((«중간예납세액» w c k) ∧ («중간예납세액산정» w x k) ∧ («중간예납세액납부» w x k b)))
     --| 면제: 중간예납세액면제사유 (중간예납세액을 0으로 하는 예외 사유들)

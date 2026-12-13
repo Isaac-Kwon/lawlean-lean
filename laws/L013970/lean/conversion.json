@@ -1,12 +1,16 @@
 {
  "entries": [
   {
-   "ident": "T30ilgyeonggwa",
-   "term": "<<30일경과>>"
+   "ident": "QGakhosahang",
+   "term": "<<□각호사항>>"
   },
   {
-   "ident": "T30ilinae",
-   "term": "<<30일이내>>"
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
+  },
+  {
+   "ident": "QHaedangsahangpoham",
+   "term": "<<□해당사항포함>>"
   },
   {
    "ident": "Gammyeon",
@@ -605,6 +609,10 @@
    "term": "<<기한내>>"
   },
   {
+   "ident": "GihannaeQ",
+   "term": "<<기한내□>>"
+  },
+  {
    "ident": "Content",
    "term": "<<내용>>"
   },
@@ -695,10 +703,6 @@
   {
    "ident": "Dosigaebalbeopgyujeong",
    "term": "<<도시개발법규정>>"
-  },
-  {
-   "ident": "Dosigaebalbeopje12jo",
-   "term": "<<도시개발법제12조>>"
   },
   {
    "ident": "Dosigongeopjiyeokgwanrisahang",
@@ -1901,22 +1905,6 @@
    "term": "<<정비>>"
   },
   {
-   "ident": "Je1hanggakhosahang",
-   "term": "<<제1항각호사항>>"
-  },
-  {
-   "ident": "Je1hanghaedangsahangpoham",
-   "term": "<<제1항해당사항포함>>"
-  },
-  {
-   "ident": "Je23joje5hanggyeongu",
-   "term": "<<제23조제5항경우>>"
-  },
-  {
-   "ident": "Je27josaeopsihaengjatojisoyuja",
-   "term": "<<제27조사업시행자토지소유자>>"
-  },
-  {
    "ident": "Jesi",
    "term": "<<제시>>"
   },
@@ -2029,8 +2017,8 @@
    "term": "<<종전개발사업사항>>"
   },
   {
-   "ident": "Jugi5nyeon",
-   "term": "<<주기5년>>"
+   "ident": "JugiQ",
+   "term": "<<주기□>>"
   },
   {
    "ident": "Jumin",
@@ -2411,6 +2399,10 @@
   {
    "ident": "Tongjigaleumjochi",
    "term": "<<통지갈음조치>>"
+  },
+  {
+   "ident": "TongjihuQ",
+   "term": "<<통지후□>>"
   },
   {
    "ident": "Tonghapsimui",

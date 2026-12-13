@@ -1,0 +1,131 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "typed": 3,
+  "typed_generic": 2,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "months": 6,
+       "t": "period"
+      }
+     }
+    ]
+   ],
+   "id": "A31",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L000996.A31",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 500000
+      }
+     }
+    ]
+   ],
+   "id": "A32.S1",
+   "model_won": [
+    500000
+   ],
+   "rule_won": [
+    500000
+   ],
+   "src": "L000996.A32",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "5년주기",
+   "owner": "A7.N1",
+   "src": "L000996.A7.P1",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제6조2항6호7호사항",
+   "owner": "A7.N4",
+   "reason": "digits not understood: '7'",
+   "src": "L000996.A7.P2.I3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "매년10월31일",
+   "owner": "A8.N1",
+   "src": "L000996.A8.P1",
+   "status": "typed",
+   "stem": "매년□",
+   "values": [
+    {
+     "day": 31,
+     "month": 10,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제25조처분",
+   "owner": "A26_2.N1",
+   "src": "L000996.A26_2",
+   "status": "typed",
+   "stem": "□처분",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000996.A25"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "counts": {
+  "index": 4,
+  "typed": 7,
+  "typed_denotes": 1,
+  "typed_generic": 6
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "주세법제15조제1호해당",
+   "owner": "A3.N3",
+   "src": "L013931.A3.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001566.A15.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제3조제6항",
+   "owner": "A5.N3",
+   "src": "L013931.A5.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013931.A3.P6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간3개월이내",
+   "owner": "A11.N1",
+   "src": "L013931.A11.P1",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간3개월이내",
+   "owner": "A11.N1",
+   "src": "L013931.A11.P1",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "위반1",
+   "owner": "A12.N1",
+   "src": "L013931.A12",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "위반2",
+   "owner": "A12.N1",
+   "src": "L013931.A12",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "위반3",
+   "owner": "A12.N1",
+   "src": "L013931.A12",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "위반4",
+   "owner": "A12.N1",
+   "src": "L013931.A12",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "준용대상_제11조",
+   "owner": "A14.N1",
+   "src": "L013931.A14",
+   "status": "typed",
+   "stem": "준용대상_□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013931.A11"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "준용대상_제13조",
+   "owner": "A14.N1",
+   "src": "L013931.A14",
+   "status": "typed",
+   "stem": "준용대상_□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013931.A13"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사용개시2일전까지",
+   "owner": "A18.N2",
+   "src": "L013931.A18.P2",
+   "status": "typed",
+   "stem": "사용개시□전까지",
+   "values": [
+    {
+     "days": 2,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

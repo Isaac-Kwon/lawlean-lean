@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009939
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «가족관계등록사항/1» : World → Entity → Prop
 opaque «각하» : World → Entity → Entity → Prop
 opaque «감정인/1» : World → Entity → Prop
@@ -104,6 +103,13 @@ opaque «필요업무/1» : World → Entity → Prop
 opaque «협력/3» : World → Entity → Entity → Entity → Prop
 opaque «화해연구/1» : World → Entity → Prop
 opaque «회피/1» : World → Entity → Prop
+
+opaque «□전까지» : Quantity.Value → World → Entity → Entity → Prop
+opaque «재적위원□찬성» : Quantity.Value → World → Entity → Prop
+
+opaque «민법166조1항» : World → Entity → Prop
+
+opaque «민법766조2항» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -254,8 +260,6 @@ opaque «면직사유» : World → Entity → Entity → Prop
 opaque «장애면직사유» : World → Entity → Entity → Prop
 
 opaque «형선고확정» : World → Entity → Entity → Prop
-
-opaque «재적위원3분의2이상찬성» : World → Entity → Prop
 
 opaque «제청» : World → Entity → Entity → Prop
 
@@ -681,8 +685,6 @@ opaque «통보서기재» : World → Entity → Entity → Prop
 
 opaque «민사소송법송달규정» : World → Entity → Prop
 
-opaque «제26조제9항» : World → Entity → Prop
-
 opaque «사기» : World → Entity → Entity → Prop
 
 opaque «진실규명활동» : World → Entity → Prop
@@ -1036,12 +1038,6 @@ opaque «피해» : World → Entity → Entity → Prop
 opaque «손해배상청구권» : World → Entity → Prop
 
 opaque «소멸시효적용» : World → Entity → Entity → Prop
-
-opaque «민법166조1항» : World → Entity → Prop
-
-opaque «민법766조2항» : World → Entity → Prop
-
-opaque «국가재정법96조2항» : World → Entity → Prop
 
 opaque «위원회위원또는직원» : World → Entity → Prop
 
@@ -1403,7 +1399,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 조건: 임기 (x 는 위원장 또는 위원, y 는 그 임기)
     cond := fun w (x, t) => («임기» w x t)
     --| 행위: 기간길이 (기간 t 의 길이가 n 년임)
-    act := fun w (x, t) => (∃ auto1 : Entity, ((«2년» w auto1) ∧ («기간길이» w t auto1))) }
+    act := fun w (x, t) => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 2 })) ∧ («기간길이» w t auto1))) }
 
 --| 진실ㆍ화해를 위한 과거사정리 기본법 · L009939.A6.P1 · 규범 N2 (permission)
 --| 단서: 조사기간 만료 후 6개월 되는 날 임기도 만료
@@ -1429,7 +1425,7 @@ def A6.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 위원 (x 는 위원회의 위원), 결원 (위원 x 가 임기 y 중 결원된 상태)
     cond := fun w (x, z, a, e) => ((«위원» w z) ∧ («결원» w z x) ∧ («결원일» w a z))
     --| 행위: 선출지명 (e 는 후임자를 선출 또는 지명하는 사건), 30일이내 (사건 a 에서 사건 e 가 30일 이내에 이루어짐)
-    act := fun w (x, z, a, e) => (∃ e : Entity, ((«선출지명» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z ∧ (Sym.evaluative2 "30일 이내" "L009939.A6.P2" w a e))) }
+    act := fun w (x, z, a, e) => (∃ e : Entity, ((«선출지명» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 진실ㆍ화해를 위한 과거사정리 기본법 · L009939.A6.P2 · 규범 N4 (obligation)
 --| 대통령 임명 의무
@@ -1547,7 +1543,7 @@ def A9.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원장 (x 는 위원장)
     subject := fun w (x, d, e) => (∃ b : Entity, («위원장» w b))
     --| 조건: 장애면직사유 (x 는 신체 또는 정신상의 장애로 직무수행이 현저히 곤란하게 된 위원), 재적위원3분의2이상찬성 (의결 d 가 재적위원 3분의 2 이상의 찬성에 의한 의결이다)
-    cond := fun w (x, d, e) => (∃ c : Entity, ((«장애면직사유» w x c) ∧ («재적위원3분의2이상찬성» w d)))
+    cond := fun w (x, d, e) => (∃ c : Entity, ((«장애면직사유» w x c) ∧ («재적위원□찬성» (.bound .ge (.ratio (mkRat 2 3))) w d)))
     --| 행위: 제청 (e 는 위원장 b 가 위원 x 의 면직을 대통령에게 제청하는 행위)
     act := fun w (x, d, e) => (∃ b : Entity, (∃ e : Entity, ((«제청» w e x) ∧ Sym.«행위자» w e b))) }
 
@@ -2426,7 +2422,7 @@ def A34.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 검증실시통보서 (x 는 검증실시통보서), 발부 (x 가 요구서 y 를 발부한다), 검증일 (d 는 검증 e 의 실시 날짜)
     cond := fun w (x, d, e, a) => ((«검증실시통보서» w d) ∧ («발부/1» w e) ∧ («검증일» w a e))
     --| 행위: 송달 (x 는 송달), 3일전까지 (통보서 발부 e 가 검증일 3일 전까지 송달 a 에 이르렀는지)
-    act := fun w (x, d, e, a) => (∃ t : Entity, ((«송달» w t) ∧ Sym.«대상» w t d ∧ (Sym.timely "검증일 3일 전까지" "L009939.A34.P2" w e t))) }
+    act := fun w (x, d, e, a) => (∃ t : Entity, ((«송달» w t) ∧ Sym.«대상» w t d ∧ («□전까지» (.period { days := 3 }) w e t))) }
 
 --| 진실ㆍ화해를 위한 과거사정리 기본법 · L009939.A34.P3 · 규범 N4 (obligation)
 def A34.N4 : NormB (Entity × Entity × Entity) :=
@@ -3095,7 +3091,7 @@ def A61.N1 : NormB (Entity × Entity) :=
     --| 조건: 진실규명결정 (x 는 제36조에 따른 진실규명결정), 피해 (사건 k 로 인하여 개인 y 에게 발생한 피해), 손해배상청구권 (x 는 손해배상의 청구권)
     cond := fun w (r, k) => ((«진실규명결정» w k) ∧ («피해» w k r) ∧ («손해배상청구권» w r))
     --| 행위: 소멸시효적용 (권리 r 에 대해 조문 q 가 적용됨), 민법166조1항, 민법766조2항, 국가재정법96조2항
-    act := fun w (r, k) => (¬ (∃ auto32 : Entity, ((«민법166조1항» w auto32) ∧ («소멸시효적용» w r auto32))) ∧ ¬ (∃ auto33 : Entity, ((«민법766조2항» w auto33) ∧ («소멸시효적용» w r auto33))) ∧ ¬ (∃ auto34 : Entity, ((«국가재정법96조2항» w auto34) ∧ («소멸시효적용» w r auto34)))) }
+    act := fun w (r, k) => (¬ (∃ auto32 : Entity, ((«민법166조1항» w auto32) ∧ («소멸시효적용» w r auto32))) ∧ ¬ (∃ auto33 : Entity, ((«민법766조2항» w auto33) ∧ («소멸시효적용» w r auto33))) ∧ ¬ (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.ref "L010301.A96.P2")) ∧ («소멸시효적용» w r auto34)))) }
 
 --| 진실ㆍ화해를 위한 과거사정리 기본법 · L009939.A64 · 규범 N1 (declaration)
 --| 행위자 y 를 벌하는 것은 별도 규정. 같은 용어 '대리인'은 민법·행정절차법 정의와 다른 맥락 가능
@@ -3153,7 +3149,8 @@ def A63.P2 : SanctionB :=
     --| 부과 요건: 허위신청 (x 가 진실규명 신청 k 를 허위로 함), 명예훼손 (x 의 공개행위로 y 의 명예가 훼손됨), 제출거부 (x 가 제출 명령에 따르지 않음), 출석거부 (x 가 청문회에 출석하지 않음), 증언거부 (x 가 증언을 거부함), 감정거부 (x 가 청문회에서 감정을 거부함), 출석방해 (x 가 y 의 청문회 출석을 방해함), 검증방해 (x 가 검증을 방해함)
     trigger := fun w x => (∃ k y : Entity, ((«허위신청» w x k) ∨ («명예훼손» w x y) ∨ («제출거부» w x) ∨ («출석거부» w x) ∨ («증언거부» w x) ∨ («감정거부» w x) ∨ («출석방해» w x y) ∨ («검증방해» w x)))
     capOk := fun w x m => (True → m ≤ 3)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 진실ㆍ화해를 위한 과거사정리 기본법 · L009939.A63.P3.I1 · 징역 (필수, 법원)
 def A63.P3.I1 : SanctionB :=
@@ -3163,7 +3160,8 @@ def A63.P3.I1 : SanctionB :=
     --| 부과 요건: 비밀누설 (x 가 위원회 비밀 정보 c 를 제공 또는 누설함), 목적외이용 (x 가 위원회 업무수행 외의 목적으로 정보를 이용함)
     trigger := fun w x => (∃ c : Entity, ((«비밀누설» w x c) ∨ («목적외이용» w x)))
     capOk := fun w x m => (True → m ≤ 2)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 진실ㆍ화해를 위한 과거사정리 기본법 · L009939.A63.P3.I2 · 징역 (필수, 법원)
 def A63.P3.I2 : SanctionB :=
@@ -3173,7 +3171,8 @@ def A63.P3.I2 : SanctionB :=
     --| 부과 요건: 자격사칭 (x 가 위원 등의 자격을 사칭함), 권한행사 (x 가 권한 y 를 행사한다)
     trigger := fun w x => ((«자격사칭» w x) ∨ («권한행사/1» w x))
     capOk := fun w x m => (True → m ≤ 2)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 진실ㆍ화해를 위한 과거사정리 기본법 · L009939.A63.P3.I3 · 징역 (필수, 법원)
 def A63.P3.I3 : SanctionB :=
@@ -3183,7 +3182,8 @@ def A63.P3.I3 : SanctionB :=
     --| 부과 요건: 영리단체조직 (x 가 영리를 목적으로 단체를 조직함), 단체활동 (x 가 단체적 활동 y 를 함)
     trigger := fun w x => ((«영리단체조직» w x) ∨ («단체활동/1» w x))
     capOk := fun w x m => (True → m ≤ 2)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 진실ㆍ화해를 위한 과거사정리 기본법 · L009939.A63.P4 · 징역 (필수, 법원)
 def A63.P4 : SanctionB :=
@@ -3193,7 +3193,8 @@ def A63.P4 : SanctionB :=
     --| 부과 요건: 유해유품훼손 (x 가 희생자 y 의 유해 또는 유품을 훼손하거나 임의로 처리함)
     trigger := fun w x => (∃ y : Entity, («유해유품훼손» w x y))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 진실ㆍ화해를 위한 과거사정리 기본법 · L009939.A66.P1 · 과태료 (필수, 위원장)
 def A66.P1 : SanctionB :=

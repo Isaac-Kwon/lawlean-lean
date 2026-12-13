@@ -1,0 +1,120 @@
+{
+ "counts": {
+  "index": 3,
+  "typed": 4,
+  "typed_denotes": 1,
+  "typed_generic": 3,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "2026년까지",
+   "owner": "A14.N2",
+   "reason": "digits not understood: '2026'",
+   "src": "L011315.A14.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "2026년까지",
+   "owner": "A14.N3",
+   "reason": "digits not understood: '2026'",
+   "src": "L011315.A14.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "100분의45",
+   "owner": "A14.N4",
+   "src": "L011315.A14.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "den": 100,
+     "num": 45,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수18",
+   "owner": "A19.N2",
+   "src": "L011315.A19.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수14",
+   "owner": "A19.N3",
+   "src": "L011315.A19.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에서규정",
+   "owner": "A20.N2",
+   "src": "L011315.A20.P2",
+   "status": "typed",
+   "stem": "□에서규정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011315.A20.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에서규정",
+   "owner": "A20.N2",
+   "src": "L011315.A20.P2",
+   "status": "typed",
+   "stem": "□에서규정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011315.A20.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A21.N5",
+   "src": "L011315.A21.P5",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항통보",
+   "owner": "A26.N2",
+   "src": "L011315.A26.P2",
+   "status": "typed",
+   "stem": "□통보",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011315.A26.P1"
+    }
+   ]
+  }
+ ]
+}

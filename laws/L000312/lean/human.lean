@@ -114,7 +114,6 @@ opaque «작성» : World → Entity → Prop
 opaque «재원조달목적/3» : World → Entity → Entity → Entity → Prop
 opaque «적용받는계약규정» : World → Entity → Prop
 opaque «정보수집분석제공/1» : World → Entity → Prop
-opaque «제4항해당» : World → Entity → Entity → Prop
 opaque «제고» : World → Entity → Prop
 opaque «제도연구개선건의/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -180,6 +179,8 @@ opaque «협의/2» : World → Entity → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «회피가능/1» : World → Entity → Prop
 opaque «효력발생/1» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «발명진흥종합시책» : World → Entity → Prop
 
@@ -358,8 +359,6 @@ opaque «동의» : World → Entity → Entity → Prop
 opaque «대통령령기간» : World → Entity → Prop
 def «대통령령기간».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "제13조 제1항·제2항에 따른 기간의 정함" }
-
-opaque «제10조1항불구» : World → Prop
 
 opaque «정당» : World → Entity → Prop
 
@@ -1300,10 +1299,6 @@ opaque «보호사업방식» : World → Entity → Prop
 def «보호사업방식».delegated : Delegated Unit :=
   { src := "L000312.A50_2.P1", instrument := "대통령령", what := "산업재산권 보호사업의 실시 방식" }
 
-opaque «제40조의3제4항» : World → Entity → Prop
-
-opaque «제40조의3제5항» : World → Entity → Prop
-
 opaque «지정취소업무정지» : World → Entity → Entity → Prop
 
 opaque «해외산업재산권센터» : World → Entity → Prop
@@ -1459,10 +1454,6 @@ opaque «신청기각각하» : World → Entity → Prop
 opaque «효력발생» : World → Entity → Entity → Prop
 
 opaque «소명» : World → Entity → Entity → Prop
-
-opaque «제1호사유» : World → Entity → Prop
-
-opaque «제2호사유» : World → Entity → Prop
 
 opaque «이미취득» : World → Entity → Entity → Prop
 
@@ -3760,7 +3751,7 @@ def A47.N2 : NormB (Entity × Entity) :=
     --| 조건: 불성립확정 (c 는 조정 k 의 불성립이 확정된 날)
     cond := fun w (k, c) => («불성립확정» w k c)
     --| 행위: 소제기 (사건 e 에서 x 가 법원에 소를 제기함), 1개월이내 (사건 a 에서 e 까지 1개월 이내)
-    act := fun w (k, c) => ¬ (∃ e : Entity, ((«소제기» w e c) ∧ (Sym.timely "확정된 날부터 1개월 이내에" "L000312.A47.P2" w c e))) }
+    act := fun w (k, c) => ¬ (∃ e : Entity, ((«소제기» w e c) ∧ (Quantity.span .le ({ months := 1 }) w c e))) }
 
 --| 발명진흥법 · L000312.A49 · 규범 N1 (permission)
 --| 위원회 운영 경비 지원은 재량적 허용(may)이며 의무가 아님
@@ -4255,7 +4246,7 @@ def A55_8.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, y, c) => («법원» w x)
     --| 조건: 당사자 (x 는 계약·소송 등 y 의 당사자), 자료기재증명곤란 (당사자가 자료 기재에 관해 구체적으로 주장하기 현저히 곤란함), 다른증거증명곤란 (자료로 증명할 사실을 다른 증거로 증명하기 어려움)
-    cond := fun w (x, y, c) => ((«당사자/1» w y) ∧ («제4항해당» w y c) ∧ (Sym.evaluative2 "현저히 곤란한 사정" "L000312.A55_8" w y c) ∧ (Sym.evaluative2 "기대하기도 어려운" "L000312.A55_8" w y c))
+    cond := fun w (x, y, c) => ((«당사자/1» w y) ∧ («□해당» (.ref "L000312.A55_8.P4") w y c) ∧ (Sym.evaluative2 "현저히 곤란한 사정" "L000312.A55_8" w y c) ∧ (Sym.evaluative2 "기대하기도 어려운" "L000312.A55_8" w y c))
     --| 행위: 주장진실인정 (법원이 상대방 주장을 진실한 것으로 인정)
     act := fun w (x, y, c) => (∃ e : Entity, ((«주장진실인정» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 

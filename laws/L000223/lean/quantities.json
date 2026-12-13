@@ -1,0 +1,137 @@
+{
+ "counts": {
+  "ordinal": 3,
+  "typed": 6,
+  "typed_generic": 6
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "유치원경계30m구역",
+   "owner": "A9.N11",
+   "src": "L000223.A9.P6",
+   "status": "typed",
+   "stem": "유치원경계□구역",
+   "values": [
+    {
+     "den": 1,
+     "num": 30,
+     "t": "amount",
+     "unit": "m"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "어린이집경계30m구역",
+   "owner": "A9.N11",
+   "src": "L000223.A9.P6",
+   "status": "typed",
+   "stem": "어린이집경계□구역",
+   "values": [
+    {
+     "den": 1,
+     "num": 30,
+     "t": "amount",
+     "unit": "m"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "학교경계30m구역",
+   "owner": "A9.N11",
+   "src": "L000223.A9.P6",
+   "status": "typed",
+   "stem": "학교경계□구역",
+   "values": [
+    {
+     "den": 1,
+     "num": 30,
+     "t": "amount",
+     "unit": "m"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "1급내지3급",
+   "owner": "A12_2.N3",
+   "src": "L000223.A12_2.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "1급자격증교부신청자",
+   "owner": "A12_2.N5",
+   "src": "L000223.A12_2.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1급자격증교부신청",
+   "owner": "A12_2.N5",
+   "src": "L000223.A12_2.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항업무수행",
+   "owner": "A19.N4",
+   "src": "L000223.A19.P3",
+   "status": "typed",
+   "stem": "□업무수행",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000223.A19.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항요구수령",
+   "owner": "A23_2.N2",
+   "src": "L000223.A23_2.P2",
+   "status": "typed",
+   "stem": "□요구수령",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000223.A23_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항자료요청",
+   "owner": "A30_2.N3",
+   "src": "L000223.A30_2.P3",
+   "status": "typed",
+   "stem": "□자료요청",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000223.A30_2.P1"
+    }
+   ]
+  }
+ ]
+}

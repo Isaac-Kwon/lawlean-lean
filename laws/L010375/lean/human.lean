@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010375
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «6월30일» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «감사결과보고/3» : World → Entity → Entity → Entity → Prop
 opaque «감사대행/1» : World → Entity → Prop
@@ -116,7 +114,6 @@ opaque «임원및운영인력현황» : World → Entity → Prop
 opaque «임원추천위원회/2» : World → Entity → Entity → Prop
 opaque «입법예고전» : World → Entity → Prop
 opaque «자본출자» : World → Entity → Prop
-opaque «자산규모2조미만» : World → Entity → Prop
 opaque «자회사거래인력교류현황» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «재무전망» : World → Entity → Prop
@@ -124,8 +121,6 @@ opaque «전문성독립성확보» : World → Entity → Prop
 opaque «정관기재» : World → Entity → Prop
 opaque «정관임원» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제2호해당» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «주무기관감사결과» : World → Entity → Prop
 opaque «주무기관의장» : World → Entity → Prop
@@ -159,6 +154,19 @@ opaque «협의필요» : World → Entity → Entity → Prop
 opaque «확인점검/1» : World → Entity → Prop
 opaque «회계감사인» : World → Entity → Prop
 opaque «회의» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «시장형공기업자산□이상» : Quantity.Value → World → Entity → Prop
+opaque «이사정수□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «이사정수□지정당시» : Quantity.Value → World → Entity → Entity → Prop
+opaque «자산규모□미만» : Quantity.Value → World → Entity → Prop
+opaque «자산규모□이상» : Quantity.Value → World → Entity → Prop
+opaque «준시장형공기업자산□이상» : Quantity.Value → World → Entity → Prop
+opaque «지정후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «해임후□미경과» : Quantity.Value → World → Entity → Prop
+
+opaque «정보공개법7조에따른» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -538,8 +546,6 @@ opaque «고객만족도조사» : World → Entity → Prop
 
 opaque «고객만족도조사실시» : World → Entity → Entity → Prop
 
-opaque «연1회이상» : World → Entity → Prop
-
 opaque «통합실시» : World → Entity → Entity → Prop
 
 opaque «결과종합공표» : World → Entity → Entity → Prop
@@ -618,8 +624,6 @@ opaque «시장형공기업» : World → Entity → Prop
 
 opaque «준시장형공기업» : World → Entity → Prop
 
-opaque «자산규모2조이상» : World → Entity → Prop
-
 opaque «선임비상임이사» : World → Entity → Entity → Prop
 
 opaque «이사회의장» : World → Entity → Entity → Prop
@@ -654,13 +658,9 @@ opaque «준용» : World → Entity → Entity → Prop
 
 opaque «감사위원회설치의무» : World → Entity → Prop
 
-opaque «시장형공기업자산2조이상» : World → Entity → Prop
-
 opaque «이사회소속» : World → Entity → Entity → Prop
 
 opaque «위원회» : World → Entity → Prop
-
-opaque «상법제393조의2» : World → Entity → Prop
 
 opaque «감사위원회구성권한규정» : World → Entity → Prop
 
@@ -673,8 +673,6 @@ opaque «제외» : World → Entity → Entity → Prop
 opaque «상인» : World → Entity → Prop
 
 opaque «호선» : World → Entity → Entity → Prop
-
-opaque «준시장형공기업자산2조이상» : World → Entity → Prop
 
 opaque «선임비상임이사자격직무등사항» : World → Entity → Prop
 def «선임비상임이사자격직무등사항».delegated : Delegated Unit :=
@@ -719,14 +717,6 @@ def «기관규모기준이상».delegated : Delegated Unit :=
 opaque «특수성준정부기관» : World → Entity → Prop
 def «특수성준정부기관».delegated : Delegated Unit :=
   { src := "L010375.A24.P3", instrument := "대통령령", what := "업무내용의 특수성을 고려하여 정한 준정부기관" }
-
-opaque «이사정수2분의1미만» : World → Entity → Entity → Prop
-
-opaque «이사정수3분의2미만» : World → Entity → Entity → Prop
-
-opaque «이사정수2분의1이상지정당시» : World → Entity → Entity → Prop
-
-opaque «이사정수3분의2이상지정당시» : World → Entity → Entity → Prop
 
 opaque «임기보장» : World → Entity → Entity → Prop
 
@@ -946,8 +936,6 @@ opaque «임원» : World → Entity → Prop
 
 opaque «결격사유해당» : World → Entity → Prop
 
-opaque «해임후3년미경과» : World → Entity → Prop
-
 opaque «당연퇴직사유» : World → Entity → Entity → Prop
 
 opaque «퇴직전관여행위» : World → Entity → Entity → Prop
@@ -1091,8 +1079,6 @@ opaque «도로» : World → Entity → Prop
 opaque «예비» : World → Entity → Prop
 
 opaque «예비타당성조사결과자료» : World → Entity → Prop
-
-opaque «정보공개법7조에따른» : World → Entity → Entity → Prop
 
 opaque «재조사요건» : World → Entity → Prop
 def «재조사요건».delegated : Delegated Unit :=
@@ -2410,7 +2396,7 @@ def A13.N2 : NormB (Entity × Entity) :=
     --| 조건: 서비스고객 (y 는 기관 x 의 서비스를 제공받는 국민)
     cond := fun w (x, i) => («서비스고객» w x i)
     --| 행위: 고객만족도조사실시 (e 는 주체 x 가 고객만족도 조사를 실시하는 사건), 연1회이상 (e 는 연 1회 이상 주기로 이루어지는 사건), 고객만족도조사 (e 는 고객만족도 조사 사건)
-    act := fun w (x, i) => (∃ e : Entity, ((«고객만족도조사실시» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («연1회이상» w e) ∧ («고객만족도조사» w e))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«고객만족도조사실시» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))) ∧ («고객만족도조사» w e))) }
 
 --| 공공기관의 운영에 관한 법률 · L010375.A13.P2 · 규범 N3 (declaration)
 --| '하게 하고' 는 통합실시 사건 기호; 규범성은 N4 와 묶여 있어 declaration 으로 표시
@@ -2549,7 +2535,7 @@ def A16.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공기업준정부기관 (x 는 공기업 또는 준정부기관 (기관 정의어))
     subject := fun w (x, y, k, a) => («공기업준정부기관» w x)
     --| 조건: 지정 (사건 e 가 대상 x 의 지정), 지정후3개월이내 (지정 a 로부터 e 까지 3개월 이내), 정관 (x 는 법인 y 의 정관)
-    cond := fun w (x, y, k, a) => (∃ a0 : Entity, ((«지정» w a0 x) ∧ (Sym.timely "지정 후 3개월 이내" "L010375.A46.P2" w a0 a) ∧ («정관» w k x)))
+    cond := fun w (x, y, k, a) => (∃ a0 : Entity, ((«지정» w a0 x) ∧ («지정후□» (.bound .le (.period { months := 3 })) w a0 a) ∧ («정관» w k x)))
     --| 행위: 인가 (주무기관 y 가 정관 k 에 대해 인가함 (사건 e)), 주무기관장 (x 는 주무기관의 장)
     act := fun w (x, y, k, a) => (∃ e : Entity, ((«인가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ («주무기관장» w y))) }
 
@@ -2573,7 +2559,7 @@ def A18.N2 : NormB (Entity × Entity) :=
   { src := "L010375.A18.P2"
     kind := .constitutive
     --| 주체: 시장형공기업 (x 는 시장형 공기업), 준시장형공기업 (x 는 준시장형 공기업), 자산규모2조이상 (x 의 자산규모가 2조원 이상)
-    subject := fun w (x, y) => ((«시장형공기업» w x) ∨ ((«준시장형공기업» w x) ∧ («자산규모2조이상» w x)))
+    subject := fun w (x, y) => ((«시장형공기업» w x) ∨ ((«준시장형공기업» w x) ∧ («자산규모□이상» (.ref "L010375.A2") w x)))
     --| 조건: 이사회의장 (y 는 기관 x 의 이사회 의장)
     cond := fun w (x, y) => («이사회의장» w x y)
     --| 행위: 선임비상임이사 (y 는 기관 x 의 선임비상임이사)
@@ -2694,7 +2680,7 @@ def A20.N3 : NormB (Entity × Entity) :=
   { src := "L010375.A20.P2"
     kind := .obligation
     --| 주체: 시장형공기업자산2조이상 (x 는 자산규모 2조원 이상인 시장형 또는 준시장형 공기업), 이사회소속 (b 는 기관 x 의 이사회)
-    subject := fun w (x, b) => ((«시장형공기업자산2조이상» w x) ∧ («이사회소속» w b x))
+    subject := fun w (x, b) => ((«시장형공기업자산□이상» (.ref "L010375.A2") w x) ∧ («이사회소속» w b x))
     --| 조건: -
     cond := fun w (x, b) => True
     --| 행위: 감사위원회 (x 는 회사 y 의 감사위원회), 설치 (사건 e 로 개체 x 를 설치(둠))
@@ -2707,7 +2693,7 @@ def A20.N4 : NormB (Entity × Entity) :=
   { src := "L010375.A20.P3"
     kind := .permission
     --| 주체: 준시장형공기업 (x 는 준시장형 공기업), 준정부기관 (x 는 준정부기관)
-    subject := fun w (x, b) => (((«준시장형공기업» w x) ∧ («자산규모2조미만» w x)) ∨ («준정부기관» w x))
+    subject := fun w (x, b) => (((«준시장형공기업» w x) ∧ («자산규모□미만» (.ref "L010375.A2") w x)) ∨ («준정부기관» w x))
     --| 조건: -
     cond := fun w (x, b) => («다른법률감사위원회설치근거» w x)
     --| 행위: 감사위원회 (x 는 회사 y 의 감사위원회), 설치 (사건 e 로 개체 x 를 설치(둠))
@@ -2721,7 +2707,7 @@ def A20.N6 : NormB (Entity × Entity) :=
     --| 주체: 감사위원회 (x 는 회사 y 의 감사위원회)
     subject := fun w (x, e) => («감사위원회/1» w x)
     --| 조건: 감사위원회설치의무 (x 는 이사회에 감사위원회를 설치하여야 하는 기관), 시장형공기업자산2조이상 (x 는 자산규모 2조원 이상인 시장형 또는 준시장형 공기업)
-    cond := fun w (x, e) => (∃ k : Entity, ((«감사위원회설치의무» w k) ∧ («시장형공기업자산2조이상» w k)))
+    cond := fun w (x, e) => (∃ k : Entity, ((«감사위원회설치의무» w k) ∧ («시장형공기업자산□이상» (.ref "L010375.A2") w k)))
     --| 행위: 감사실시 (e 는 주체 x 가 개체 y 에 대해 감사를 실시하는 사건)
     act := fun w (x, e) => (∃ y : Entity, («감사실시/3» w e x y)) }
 
@@ -2761,7 +2747,7 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     --| 면제: -
     exempt := fun w (x, y, e) => False
     --| 대체 이행: 시장형공기업 (x 는 시장형 공기업), 준시장형공기업자산2조이상 (x 는 자산규모가 2조원 이상인 준시장형 공기업), 임명 (x 가 y 를 임명한다), 재정경제부장관 (x 는 재정경제부장관)
-    alt := fun w (x, y, e) => (((«시장형공기업» w y) ∨ («준시장형공기업자산2조이상» w y)) ∧ (∃ e : Entity, ((«임명» w e x) ∧ (∃ auto10 : Entity, ((«재정경제부장관» w auto10) ∧ Sym.«행위자» w e auto10))))) }
+    alt := fun w (x, y, e) => (((«시장형공기업» w y) ∨ («준시장형공기업자산□이상» (.ref "L010375.A2") w y)) ∧ (∃ e : Entity, ((«임명» w e x) ∧ (∃ auto10 : Entity, ((«재정경제부장관» w auto10) ∧ Sym.«행위자» w e auto10))))) }
 
 --| 공공기관의 운영에 관한 법률 · L010375.A22.P1 · 규범 N1 (permission)
 def A22.N1 : NormB (Entity × Entity) :=
@@ -2892,9 +2878,9 @@ def A24.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공기업준정부기관이사정수 (n 은 기관 y 의 기관장을 포함한 이사 정수), 상임이사정수 (m 은 기관 y 의 상임이사 정수), 기관규모기준이상, 특수성준정부기관
     cond := fun w (x, n, m) => ((«공기업준정부기관이사정수» w n x) ∧ («상임이사정수» w m x) ∧ ((«기관규모기준이상» w x) ∨ («특수성준정부기관» w x)))
     --| 행위: 이사정수2분의1미만 (m 은 n 의 2분의 1 미만)
-    act := fun w (x, n, m) => («이사정수2분의1미만» w m n)
+    act := fun w (x, n, m) => («이사정수□» (.bound .lt (.ratio (mkRat 1 2))) w m n)
     --| 면제: 이사정수2분의1이상지정당시 (지정 당시 상임이사 정수가 이사 정수의 2분의 1 이상), 임기보장 (임원 x 의 임기가 기간 y 동안 보장됨)
-    exempt := fun w (x, n, m) => (∃ e : Entity, ((«이사정수2분의1이상지정당시» w m n) ∧ («임기보장» w x e))) }
+    exempt := fun w (x, n, m) => (∃ e : Entity, ((«이사정수□지정당시» (.bound .ge (.ratio (mkRat 1 2))) w m n) ∧ («임기보장» w x e))) }
 
 --| 공공기관의 운영에 관한 법률 · L010375.A24.P4 · 규범 N4 (obligation)
 --| 제3항 본문 준정부기관 이외 준정부기관 상한
@@ -2906,9 +2892,9 @@ def A24.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공기업준정부기관이사정수 (n 은 기관 y 의 기관장을 포함한 이사 정수), 상임이사정수 (m 은 기관 y 의 상임이사 정수)
     cond := fun w (x, n, m) => ((«공기업준정부기관이사정수» w n x) ∧ («상임이사정수» w m x))
     --| 행위: 이사정수3분의2미만 (m 은 n 의 3분의 2 미만)
-    act := fun w (x, n, m) => («이사정수3분의2미만» w m n)
+    act := fun w (x, n, m) => («이사정수□» (.bound .lt (.ratio (mkRat 2 3))) w m n)
     --| 면제: 이사정수3분의2이상지정당시 (지정 당시 상임이사 정수가 이사 정수의 3분의 2 이상), 임기보장 (임원 x 의 임기가 기간 y 동안 보장됨)
-    exempt := fun w (x, n, m) => (∃ e : Entity, ((«이사정수3분의2이상지정당시» w m n) ∧ («임기보장» w x e))) }
+    exempt := fun w (x, n, m) => (∃ e : Entity, ((«이사정수□지정당시» (.bound .ge (.ratio (mkRat 2 3))) w m n) ∧ («임기보장» w x e))) }
 
 --| 공공기관의 운영에 관한 법률 · L010375.A24.P5 · 규범 N5 (constitutive)
 --| 다른 법령이나 정관에 따라 정함
@@ -3016,7 +3002,7 @@ def A25.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공기업 (x 는 공기업), 복수추천 (임원추천위원회 x 가 사람 y 를 복수로 추천한다)
     cond := fun w (x, y, S) => ((«공기업» w y) ∧ (∃ e : Entity, ((«복수추천/1» w e) ∧ Sym.«행위자» w e x)))
     --| 행위: 비상임이사 (x 는 공기업·준정부기관의 비상임이사)
-    act := fun w (x, y, S) => (∃ e : Entity, (∃ p : Entity, ((«제2호해당» w p) ∧ Sym.«대상» w e p ∧ («비상임이사/2» w p y)))) }
+    act := fun w (x, y, S) => (∃ e : Entity, (∃ p : Entity, ((«□해당» (.ref "L010375.A25.P3.I2") w p) ∧ Sym.«대상» w e p ∧ («비상임이사/2» w p y)))) }
 
 --| 공공기관의 운영에 관한 법률 · L010375.A25.P4 · 규범 N5 (obligation)
 --| 기한 3개월 이내; 선임은 N4 의 제3항 절차에 따름
@@ -3189,7 +3175,7 @@ def A28.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 임명권자 (x 는 해당 직위의 임명권자)
     subject := fun w (y, x, i) => («임명권자/2» w y x)
     --| 조건: 연임 (x 가 기간 단위로 연임됨(임기 y 기준)), 기관장 (x 는 기관장), 경영실적평가 (기관장 x 의 경영실적 평가 결과 y), 상임이사 (x 는 해당 기관의 상임이사), 성과계약이행평가 (상임이사 x 의 성과계약 이행실적 평가 결과 y), 비상임이사 (x 는 공기업·준정부기관의 비상임이사), 감사 (x 는 법인·회사 y 의 감사), 직무수행실적평가 (비상임이사·감사 x 의 직무수행실적 평가 결과 y)
-    cond := fun w (y, x, i) => ((∃ auto18 : Entity, ((«1년» w auto18) ∧ («연임» w x auto18))) ∧ ((«기관장» w x) → («경영실적평가» w x i)) ∧ ((«상임이사» w x) → («성과계약이행평가» w x i)) ∧ (((«비상임이사» w x) ∨ («감사/1» w x)) → («직무수행실적평가» w x i)))
+    cond := fun w (y, x, i) => ((∃ auto18 : Entity, ((Quantity.denotes w auto18 (.period { years := 1 })) ∧ («연임» w x auto18))) ∧ ((«기관장» w x) → («경영실적평가» w x i)) ∧ ((«상임이사» w x) → («성과계약이행평가» w x i)) ∧ (((«비상임이사» w x) ∨ («감사/1» w x)) → («직무수행실적평가» w x i)))
     --| 행위: 연임여부결정 (임명권자 x 가 임원 y 의 연임 여부를 결정)
     act := fun w (y, x, i) => («연임여부결정» w y x) }
 
@@ -3201,7 +3187,7 @@ def A28.N5 : NormB (Entity) :=
     --| 주체: 임원 (x 는 공기업·준정부기관의 임원)
     subject := fun w x => («임원» w x)
     --| 조건: 연임 (x 가 기간 단위로 연임됨(임기 y 기준))
-    cond := fun w x => (∃ auto19 : Entity, ((«1년» w auto19) ∧ («연임» w x auto19)))
+    cond := fun w x => (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.period { years := 1 })) ∧ («연임» w x auto19)))
     --| 행위: 연임시추천생략 (임원 x 의 연임에 임원추천위원회 추천을 거치지 아니함)
     act := fun w x => («연임시추천생략» w x) }
 
@@ -3213,7 +3199,7 @@ def A28.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (y, x, c) => («주무기관의장» w y)
     --| 조건: 기관장 (x 는 기관장), 연임 (x 가 기간 단위로 연임됨(임기 y 기준))
-    cond := fun w (y, x, c) => ((«기관장» w x) ∧ (∃ auto20 : Entity, ((«1년» w auto20) ∧ («연임» w x auto20))))
+    cond := fun w (y, x, c) => ((«기관장» w x) ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.period { years := 1 })) ∧ («연임» w x auto20))))
     --| 행위: 계약재체결 (x 가 기관장 y 와 계약을 다시 체결함), 연임계약 (계약 y 가 기관장 x 와 체결됨)
     act := fun w (y, x, c) => (∃ c : Entity, ((«계약재체결» w y x) ∧ («연임계약» w x c))) }
 
@@ -3225,7 +3211,7 @@ def A28.N7 : NormB (Entity) :=
     --| 주체: 기관장 (x 는 기관장)
     subject := fun w x => («기관장» w x)
     --| 조건: 연임 (x 가 기간 단위로 연임됨(임기 y 기준))
-    cond := fun w x => (∃ auto21 : Entity, ((«1년» w auto21) ∧ («연임» w x auto21)))
+    cond := fun w x => (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.period { years := 1 })) ∧ («연임» w x auto21)))
     --| 행위: 추천위원회협의생략 (기관장 연임 시 임원추천위원회 협의를 거치지 아니함)
     act := fun w x => («추천위원회협의생략» w x) }
 
@@ -3556,7 +3542,7 @@ def A34.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 결격사유해당 (x 는 국가공무원법 제33조 각 호의 결격사유에 해당하는 사람), 해임후3년미경과 (x 는 제22조제1항 등에 따라 해임된 날부터 3년이 지나지 아니한 사람)
-    cond := fun w x => ((«결격사유해당» w x) ∨ («해임후3년미경과» w x))
+    cond := fun w x => ((«결격사유해당» w x) ∨ («해임후□미경과» (.period { years := 3 }) w x))
     --| 행위: 임원 (x 는 공기업·준정부기관의 임원)
     act := fun w x => ¬ («임원» w x) }
 
@@ -3666,7 +3652,7 @@ def A39_2.N2 : NormB (Entity × Entity) :=
     --| 조건: 중장기재무관리계획 (x 는 중장기재무관리계획)
     cond := fun w (x, c) => («중장기재무관리계획» w c)
     --| 행위: 재무관리계획제출 (사건 e 에서 기관 x 가 계획 c 를 재정경제부장관과 주무기관장에게 제출함)
-    act := fun w (x, c) => (∃ e : Entity, ((«재무관리계획제출» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto24 : Entity, ((«6월30일» w auto24) ∧ («기한내» w e auto24))))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«재무관리계획제출» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.dayOfYear 6 30)) ∧ («기한내» w e auto24))))) }
 
 --| 공공기관의 운영에 관한 법률 · L010375.A39_2.P2.I1 · 규범 N3 (obligation)
 --| 제46조 참조
@@ -3939,7 +3925,7 @@ def A42.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 예산확정 (회계연도 e 의 예산이 확정되었다 (arity 2: 기관, 회계연도)), 운영계획수립 (c 는 사건 k 에서 기관 x 가 수립하는 회계연도 운영계획)
     cond := fun w (x, k, a, e, c) => ((«예산확정» w k x) ∧ («운영계획수립» w c k) ∧ («인지» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k)
     --| 행위: 운영계획제출 (e 는 운영계획을 운영위원회와 주무기관의 장에게 제출하는 사건), 운영위원회 (x 는 운영위원회 (공기업·준정부기관의 운영위원회)), 주무기관장 (x 는 주무기관의 장), 2개월이내 (2개월 이내)
-    act := fun w (x, k, a, e, c) => (∃ e : Entity, ((«운영계획제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ y : Entity, ((«운영위원회» w y) ∧ Sym.«상대방» w e y ∧ (∃ z : Entity, ((«주무기관장» w z) ∧ Sym.«상대방» w e z ∧ (Sym.timely "2개월 이내" "L010375.A42.P3" w a e))))))) }
+    act := fun w (x, k, a, e, c) => (∃ e : Entity, ((«운영계획제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ y : Entity, ((«운영위원회» w y) ∧ Sym.«상대방» w e y ∧ (∃ z : Entity, ((«주무기관장» w z) ∧ Sym.«상대방» w e z ∧ (Quantity.span .le ({ months := 2 }) w a e))))))) }
 
 --| 공공기관의 운영에 관한 법률 · L010375.A43.P1 · 규범 N1 (declaration)
 def A43.N1 : NormB (Entity × Entity) :=
@@ -4200,7 +4186,7 @@ def A46.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 중장기경영목표 (x 는 5회계연도(또는 3회계연도) 이상의 중장기 경영목표), 설정 (사건 e 로 개체 y 를 설정함)
     cond := fun w (x, e, k) => ((«중장기경영목표» w k) ∧ («설정» w e k))
     --| 행위: 이사회의결 (사건 e 로 이사회 의결 e 가 있음), 확정 (사건 e 로 개체 y 를 확정함(이사회 의결을 거쳐)), 제출 (사건 e 로 개체 y 를 제출함), 매년10월31일까지 (사건 a 로부터 e 까지 기한)
-    act := fun w (x, e, k) => (∃ a : Entity, ((«이사회의결/1» w a) ∧ («확정» w a k) ∧ (∃ e2 : Entity, ((«제출» w e2 k) ∧ Sym.«행위자» w e2 x ∧ (Sym.timely "매년 10월 31일까지" "L010375.A46.P1" w e2 k))))) }
+    act := fun w (x, e, k) => (∃ a : Entity, ((«이사회의결/1» w a) ∧ («확정» w a k) ∧ (∃ e2 : Entity, ((«제출» w e2 k) ∧ Sym.«행위자» w e2 x ∧ («매년□» (.bound .le (.dayOfYear 10 31)) w e2 k))))) }
 
 --| 공공기관의 운영에 관한 법률 · L010375.A46.P2 · 규범 N3 (declaration)
 --| [병렬 1/2] 3회계연도 이상 경영목표 설정 (지정된 해) — 선언적 서술
@@ -4222,7 +4208,7 @@ def A46.N4 : NormB (Entity × Entity) :=
     --| 주체: 기관장 (x 는 기관장)
     subject := fun w (x, k) => («기관장» w x)
     --| 조건: 지정 (사건 e 가 대상 x 의 지정), 지정후3개월이내 (지정 a 로부터 e 까지 3개월 이내)
-    cond := fun w (x, k) => (∃ e : Entity, ((«지정/1» w k) ∧ (Sym.timely "지정 후 3개월 이내" "L010375.A46.P2" w k e)))
+    cond := fun w (x, k) => (∃ e : Entity, ((«지정/1» w k) ∧ («지정후□» (.bound .le (.period { months := 3 })) w k e)))
     --| 행위: 이사회의결 (사건 e 로 이사회 의결 e 가 있음), 확정 (사건 e 로 개체 y 를 확정함(이사회 의결을 거쳐)), 제출 (사건 e 로 개체 y 를 제출함)
     act := fun w (x, k) => (∃ a : Entity, ((«이사회의결/1» w a) ∧ («확정» w a k) ∧ (∃ e2 : Entity, ((«제출» w e2 k) ∧ Sym.«행위자» w e2 x)))) }
 
@@ -4272,7 +4258,7 @@ def A47.N2 : NormB (Entity × Entity) :=
     --| 조건: 지정 (사건 e 가 대상 x 의 지정)
     cond := fun w (x, y) => (∃ j : Entity, ((«지정» w j x) ∧ Sym.«행위자» w j y))
     --| 행위: 적용 (법 y 가 개체 x 에 적용된다)
-    act := fun w (x, y) => ¬ (∃ auto32 : Entity, ((«제1항» w auto32) ∧ («적용» w auto32 x))) }
+    act := fun w (x, y) => ¬ (∃ auto32 : Entity, ((Quantity.denotes w auto32 (.ref "L010375.A47.P1")) ∧ («적용» w auto32 x))) }
 
 --| 공공기관의 운영에 관한 법률 · L010375.A47.P3 · 규범 N3 (obligation)
 def A47.N3 : NormB (Entity × Entity × Entity) :=
@@ -4535,7 +4521,8 @@ def A56.P1 : SanctionB :=
     --| 부과 요건: 회계업무담당 (x 가 공기업·준정부기관의 회계업무를 담당함), 재무제표작성 (x 가 재무제표 y 를 작성·공시함), 거짓재무제표 (재무제표 y 가 거짓으로 작성·공시됨), 회계처리원칙위반 (x 가 제39조제1항의 회계처리 원칙을 위반함)
     trigger := fun w x => (∃ c r : Entity, ((«회계업무담당» w x) ∧ («재무제표작성» w x r) ∧ («거짓재무제표» w r) ∧ («회계처리원칙위반» w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 공공기관의 운영에 관한 법률 · L010375.A26.P6 · 간주 «준정부기관장»
 def A26.P7_deem : Deeming :=

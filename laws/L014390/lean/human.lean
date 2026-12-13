@@ -72,7 +72,6 @@ opaque «재난관리자원동원/1» : World → Entity → Prop
 opaque «재난관리재관리» : World → Entity → Entity → Prop
 opaque «전문기관수행/1» : World → Entity → Prop
 opaque «정비/1» : World → Entity → Prop
-opaque «제34조3항반납» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조정/1» : World → Entity → Prop
 opaque «조정요청/1» : World → Entity → Prop
@@ -104,6 +103,9 @@ opaque «협의/1» : World → Entity → Prop
 opaque «훈련실시/1» : World → Entity → Prop
 opaque «훼손» : World → Entity → Prop
 opaque «훼손또는분실/1» : World → Entity → Prop
+
+opaque «□단서해당» : Quantity.Value → World → Entity → Prop
+opaque «□반납» : Quantity.Value → World → Entity → Prop
 
 opaque «공유» : World → Entity → Prop
 
@@ -653,8 +655,6 @@ opaque «매각특례» : World → Entity → Entity → Prop
 def «매각특례».delegated : Delegated Unit :=
   { src := "L014390.A37.P2", instrument := "대통령령", what := "매각의 특례 및 절차" }
 
-opaque «제1항단서해당» : World → Entity → Prop
-
 opaque «활용가능» : World → Entity → Prop
 
 opaque «처분되지아니함» : World → Entity → Entity → Prop
@@ -818,8 +818,6 @@ opaque «자격상실» : World → Entity → Prop
 opaque «영리정보사용» : World → Entity → Prop
 
 opaque «운영업무수행불능» : World → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Prop
 
 opaque «이행» : World → Entity → Entity → Prop
 
@@ -2169,7 +2167,7 @@ def A33.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 자원출납관 (x 는 자원출납관)
     subject := fun w (y, i, x) => («자원출납관» w y)
     --| 조건: 재난관리물품 (x 는 재난관리자원으로 관리하는 재난관리물품), 보관 (x 가 재난관리물품 i 를 보관하는 것), 수선개조필요 (x 는 수선이나 개조가 필요한 재난관리물품)
-    cond := fun w (y, i, x) => ((«재난관리물품» w i) ∧ («보관» w x i) ∧ («수선개조필요» w i) ∧ ¬ («제34조3항반납» w i))
+    cond := fun w (y, i, x) => ((«재난관리물품» w i) ∧ («보관» w x i) ∧ («수선개조필요» w i) ∧ ¬ («□반납» (.ref "L014390.A34.P3") w i))
     --| 행위: 보고 (사용불능·수선개조필요 사실 보고)
     act := fun w (y, i, x) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e i)) }
 
@@ -2271,7 +2269,7 @@ def A37.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 조달청장 (x 는 조달청장)
     subject := fun w (x, i, e) => ((«관리기관의장» w x) ∨ («조달청장» w x))
     --| 조건: 제1항단서해당 (x 가 제1항 단서에 따른 재난관리물품 또는 불용품), 매각미실현 (x 가 매각되지 아니함)
-    cond := fun w (x, i, e) => ((«제1항단서해당» w i) ∧ («매각미실현» w i))
+    cond := fun w (x, i, e) => ((«□단서해당» (.ref "L014390.A37.P1") w i) ∧ («매각미실현» w i))
     --| 행위: 매각특례 (x 에 대해 매각 특례를 둠)
     act := fun w (x, i, e) => (∃ e : Entity, («매각특례» w e i)) }
 
@@ -2732,7 +2730,7 @@ def A55.N1 : NormB (Entity × Entity) :=
     --| 주체: 행정안전부장관 (x 는 행정안전부장관)
     subject := fun w (x, c) => («행정안전부장관» w x)
     --| 조건: 매년1회이상 (매년 1회 이상)
-    cond := fun w (x, c) => (OT.evaluative "매년 1회 이상" "L014390.A55.P1" w x)
+    cond := fun w (x, c) => (Quantity.denotes w x (.bound .ge (.freq 1 { years := 1 })))
     --| 행위: 훈련실시 (사건 e 가 동원훈련 c 를 실시하는 행위), 동원훈련 (c 는 재난관리자원의 동원에 관한 훈련, 사건 e 로 실시)
     act := fun w (x, c) => (∃ e : Entity, ((«훈련실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («동원훈련/1» w c)))
     --| 대체 이행: -

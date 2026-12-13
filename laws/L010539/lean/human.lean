@@ -34,6 +34,9 @@ opaque «치과병원기본시설설비» : World → Entity → Prop
 opaque «치과병원사업수행필요» : World → Entity → Prop
 opaque «회계감사받음/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□명칭» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
@@ -57,8 +60,6 @@ opaque «인가» : World → Entity → Entity → Prop
 opaque «치과병원명칭» : World → Entity → Prop
 
 opaque «명칭사용» : World → Entity → Entity → Prop
-
-opaque «제5조명칭» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -97,8 +98,6 @@ opaque «당연직이사» : World → Entity → Entity → Prop
 opaque «외부인사» : World → Entity → Entity → Prop
 
 opaque «국가공무원결격» : World → Entity → Prop
-
-opaque «임기3년» : World → Entity → Prop
 
 opaque «연임» : World → Entity → Entity → Prop
 
@@ -169,8 +168,6 @@ opaque «임상교수요원» : World → Entity → Prop
 opaque «준용가능» : World → Entity → Entity → Prop
 
 opaque «직명자격» : World → Entity → Prop
-
-opaque «고등교육법16조» : World → Entity → Prop
 
 opaque «국립학교교원임용» : World → Entity → Entity → Prop
 
@@ -503,7 +500,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 주체: 치과병원 (x 는 국립대학치과병원)
     subject := fun w (x, c) => ¬ («치과병원» w x)
     --| 조건: 제5조명칭 (c 는 제5조에 따른 치과병원 명칭 또는 이와 유사한 명칭이다)
-    cond := fun w (x, c) => («제5조명칭» w c)
+    cond := fun w (x, c) => («□명칭» (.ref "L010539.A5") w c)
     --| 행위: 명칭사용 (x 가 명칭 c 를 사용한다)
     act := fun w (x, c) => («명칭사용» w x c) }
 
@@ -599,7 +596,7 @@ def A9.N6 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, y) => («사람» w x)
     --| 조건: 이사 (x 는 법인 y 의 이사), 감사 (x 는 법인·회사 y 의 감사), 당연직이사 (x 는 치과병원 y 의 당연직 이사), 임기3년 (x 의 임기는 3년)
-    cond := fun w (x, y) => (((«이사» w x y) ∨ («감사» w x y)) ∧ ¬ («당연직이사» w x y) ∧ («임기3년» w x))
+    cond := fun w (x, y) => (((«이사» w x y) ∨ («감사» w x y)) ∧ ¬ («당연직이사» w x y) ∧ («임기□» (.period { years := 3 }) w x))
     --| 행위: 연임 (x 가 임기 만료 후 y 직에 다시 임명될 수 있음)
     act := fun w (x, y) => («연임» w x y) }
 
@@ -981,7 +978,8 @@ def A24.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A6.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 국립대학치과병원 설치법 · L010539 · 간주 «관련대학교원»
 def A14.P3 : Deeming :=

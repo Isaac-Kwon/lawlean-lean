@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001123
 open Lawlean Lawlean.Sym
 
-opaque «48시간이내» : World → Entity → Prop
 opaque «timely» : World → Entity → Entity → Entity → Prop
 opaque «가석방/2» : World → Entity → Entity → Prop
 opaque «가석방취소/2» : World → Entity → Entity → Prop
@@ -111,8 +110,6 @@ opaque «적립/1» : World → Entity → Prop
 opaque «접수/1» : World → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
-opaque «제1항각호신청» : World → Entity → Prop
-opaque «제1항제1호신청받음» : World → Entity → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «조사» : World → Entity → Prop
 opaque «조사/3» : World → Entity → Entity → Entity → Prop
@@ -153,6 +150,17 @@ opaque «허가받음/2» : World → Entity → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «환경조사/1» : World → Entity → Prop
 opaque «환경조사의뢰/1» : World → Entity → Prop
+
+opaque «□각호신청» : Quantity.Value → World → Entity → Prop
+opaque «□기간경과» : Quantity.Value → World → Entity → Prop
+opaque «□신청받음» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□후단기관» : Quantity.Value → World → Entity → Prop
+opaque «수용경과□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «집행종료후□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제66조기간경과» : World → Entity → Entity → Prop
 
 opaque «죄인» : World → Entity → Prop
 
@@ -270,8 +278,6 @@ opaque «위원임기» : World → Entity → Prop
 
 opaque «연임가능» : World → Entity → Prop
 
-opaque «임기2년» : World → Entity → Prop
-
 opaque «비상임위원» : World → Entity → Prop
 
 opaque «직위기간» : World → Entity → Prop
@@ -381,8 +387,6 @@ opaque «대통령령사무» : World → Entity → Prop
 def «대통령령사무».delegated : Delegated Unit :=
   { src := "L001123.A15_2.I6", instrument := "대통령령", what := "그 밖에 대통령령으로 정하는 사무" }
 
-opaque «제14조제1항후단기관» : World → Entity → Prop
-
 opaque «준용조문» : World → Entity → Entity → Prop
 
 opaque «사무» : World → Entity → Prop
@@ -459,13 +463,9 @@ opaque «소재지관할심사위원회» : World → Entity → Entity → Prop
 
 opaque «보호소년수용» : World → Entity → Prop
 
-opaque «수용경과6개월» : World → Entity → Prop
-
 opaque «수용기관장» : World → Entity → Prop
 
 opaque «수용기관수용» : World → Entity → Entity → Prop
-
-opaque «소년법65조기간경과» : World → Entity → Prop
 
 opaque «관할심사위원회» : World → Entity → Entity → Prop
 
@@ -820,8 +820,6 @@ opaque «보호관찰받다» : World → Entity → Entity → Prop
 
 opaque «보호관찰소소재지관할법원» : World → Entity → Entity → Prop
 
-opaque «19세이상» : World → Entity → Prop
-
 opaque «보호처분변경실시» : World → Entity → Prop
 
 opaque «보호사건규정» : World → Entity → Prop
@@ -835,8 +833,6 @@ opaque «목적달성» : World → Entity → Prop
 opaque «집행종료» : World → Entity → Entity → Prop
 
 opaque «심사위원회기관» : World → Entity → Prop
-
-opaque «제66조기간경과» : World → Entity → Entity → Prop
 
 opaque «임시퇴원자» : World → Entity → Prop
 
@@ -972,8 +968,6 @@ opaque «효과평가» : World → Entity → Entity → Prop
 
 opaque «조회요청» : World → Entity → Entity → Prop
 
-opaque «집행종료후3년» : World → Entity → Entity → Prop
-
 opaque «요청받음» : World → Entity → Entity → Prop
 
 opaque «거부» : World → Entity → Entity → Prop
@@ -987,8 +981,6 @@ opaque «관계기관장» : World → Entity → Prop
 opaque «관계기관» : World → Entity → Prop
 
 opaque «군사법원» : World → Entity → Prop
-
-opaque «군사법원법제2조1항해당» : World → Entity → Prop
 
 opaque «보호관찰법적용» : World → Entity → Prop
 
@@ -1773,7 +1765,7 @@ def A8.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기2년 (x 는 임기가 2년인 위원), 연임가능 (x 는 연임할 수 있는 위원)
-    act := fun w x => ((«임기2년» w x) ∧ («연임가능» w x))
+    act := fun w x => ((«임기□» (.period { years := 2 }) w x) ∧ («연임가능» w x))
     --| 면제: 비상임위원 (x 는 비상임위원), 공무원 (x 는 공무원)
     exempt := fun w x => ((«비상임위원» w x) ∧ («공무원» w x)) }
 
@@ -2061,7 +2053,7 @@ def A15_3.N1 : NormB (Entity) :=
     --| 조건: 준용조문 (조문 u 가 이 기관에 준용된다)
     cond := fun w u => («준용조문/1» w u)
     --| 행위: 제14조제1항후단기관 (x 는 제14조제1항 후단의 기관), 준용조문 (조문 u 가 이 기관에 준용된다)
-    act := fun w u => (∀ b : Entity, ((«제14조제1항후단기관» w b) → («준용조문/1» w u))) }
+    act := fun w u => (∀ b : Entity, ((«□후단기관» (.ref "L001123.A14.P1") w b) → («준용조문/1» w u))) }
 
 --| 보호관찰 등에 관한 법률 · L001123.A16.P1 · 규범 N1 (constitutive)
 --| 두는 주체는 보호관찰소, 대상은 제15조 사무 처리를 위한 보호관찰관
@@ -2282,7 +2274,7 @@ def A21.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 소년원장 (x 는 소년원장)
     subject := fun w (x, i, k, a) => («소년원장» w x)
     --| 조건: 보호소년수용 (x 는 소년원에 수용된 보호소년), 수용경과6개월 (x 의 수용 후 6개월이 지났다)
-    cond := fun w (x, i, k, a) => ((«보호소년수용» w i) ∧ («수용경과6개월» w i))
+    cond := fun w (x, i, k, a) => ((«보호소년수용» w i) ∧ («수용경과□» (.period { months := 6 }) w i))
     --| 행위: 통보 (c 는 사건 e 로 전달되는 보호관찰 종료사실 등 (통보할 사항)), 소재지관할심사위원회 (y 는 시설 x 의 소재지를 관할하는 심사위원회)
     act := fun w (x, i, k, a) => (∃ e c : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e k ∧ Sym.«내용» w e c ∧ («소재지관할심사위원회» w k i))) }
 
@@ -2294,7 +2286,7 @@ def A22.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 수용기관장 (x 는 교도소·구치소·소년교도소·소년원의 장 (수용기관의 장))
     subject := fun w (x, y, z) => («수용기관장» w x)
     --| 조건: 수용기관장 (x 는 교도소·구치소·소년교도소·소년원의 장 (수용기관의 장)), 수용기관수용 (x 는 수용기관 y 에 수용되어 있다), 보호소년 (x 는 보호소년), 소년법65조기간경과 (소년법 제65조 각 호의 기간이 지남 (가석방 허가 가능 기간))
-    cond := fun w (x, y, z) => (∃ b : Entity, ((«수용기관장» w x) ∧ («수용기관수용» w y b) ∧ («보호소년» w y) ∧ («소년법65조기간경과» w y)))
+    cond := fun w (x, y, z) => (∃ b : Entity, ((«수용기관장» w x) ∧ («수용기관수용» w y b) ∧ («보호소년» w y) ∧ («□기간경과» (.ref "L001662.A65") w y)))
     --| 행위: 신청 (x 는 법원에 대한 신청), 관할심사위원회 (심사위원회 y 는 x 의 관할 심사위원회이다)
     act := fun w (x, y, z) => (∃ e : Entity, ((«신청/3» w e x z) ∧ («관할심사위원회» w z y))) }
 
@@ -2759,7 +2751,7 @@ def A42.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 구인된때 (사건 k 는 사람 y 가 구인된 시점)
     cond := fun w (x, y, k) => («구인된때» w k y)
     --| 행위: 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 허가 (x 가 사업 y 에 대해 법무부장관의 허가를 받음)
-    act := fun w (x, y, k) => (∃ e : Entity, ((«청구» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«허가/1» w auto7) ∧ Sym.«대상» w e auto7)) ∧ (∃ auto8 : Entity, ((«48시간이내» w auto8) ∧ («timely» w e k auto8))))) }
+    act := fun w (x, y, k) => (∃ e : Entity, ((«청구» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«허가/1» w auto7) ∧ Sym.«대상» w e auto7)) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.bound .le (.period { hours := 48 }))) ∧ («timely» w e k auto8))))) }
 
 --| 보호관찰 등에 관한 법률 · L001123.A42.P3 · 규범 N4 (obligation)
 --| 24시간 이내 기한
@@ -2771,7 +2763,7 @@ def A42.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 허가받음 (x 는 갱생보호사업의 허가를 받았다)
     cond := fun w (x, e, k) => («허가받음/2» w x k)
     --| 행위: 신청 (x 는 법원에 대한 신청)
-    act := fun w (x, e, k) => (∃ e2 : Entity, ((«신청» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto9 : Entity, ((«제1항각호신청» w auto9) ∧ Sym.«대상» w e2 auto9)))) }
+    act := fun w (x, e, k) => (∃ e2 : Entity, ((«신청» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto9 : Entity, ((«□각호신청» (.ref "L001123.A42.P1") w auto9) ∧ Sym.«대상» w e2 auto9)))) }
 
 --| 보호관찰 등에 관한 법률 · L001123.A42.P4 · 규범 N5 (obligation)
 --| 48시간 이내 기한
@@ -2781,7 +2773,7 @@ def A42.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 검사 (x 는 검사)
     subject := fun w (x, e, y) => («검사» w x)
     --| 조건: 이유타당인정 (x 의 신청 이유가 타당하다고 인정됨)
-    cond := fun w (x, e, y) => ((«제1항제1호신청받음» w x y) ∧ (OT.evaluative "그 이유가 타당하다고 인정되면" "L001123.A42.P4" w x))
+    cond := fun w (x, e, y) => ((«□신청받음» (.ref "L001123.A42.P1.I1") w x y) ∧ (OT.evaluative "그 이유가 타당하다고 인정되면" "L001123.A42.P4" w x))
     --| 행위: 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 보호관찰형실효취소 (x 는 보호관찰 조건 형의 선고유예 실효 또는 집행유예 취소의 대상)
     act := fun w (x, e, y) => (∃ e2 : Entity, ((«청구» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto10 : Entity, ((«보호관찰형실효취소» w auto10) ∧ Sym.«대상» w e2 auto10)))) }
 
@@ -3009,7 +3001,7 @@ def A49.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («신청대상자» w x)
     --| 조건: 19세이상 (x 는 19세 이상인 신청대상자), 보호처분변경실시 (제1항에 따른 보호처분의 변경을 할 경우)
-    cond := fun w x => ((«19세이상» w x) ∧ («보호처분변경실시» w x))
+    cond := fun w x => ((Quantity.ageIs .ge 19 w x) ∧ («보호처분변경실시» w x))
     --| 행위: -
     act := fun w x => («보호사건규정적용» w x) }
 
@@ -3236,7 +3228,7 @@ def A55_4.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법무부장관 (x 는 법무부장관)
     subject := fun w (x, y, e) => («법무부장관» w x)
     --| 조건: 보호관찰집행종료 (x 는 이 법에 따른 보호관찰의 집행이 종료된 사람), 효과평가 (x 가 보호관찰명령의 효과를 평가하기 위하여 필요한 경우 (불확정)), 집행종료후3년 (사건 e 가 보호관찰 집행 종료 시점부터 3년 이내에 있다)
-    cond := fun w (x, y, e) => ((«보호관찰집행종료» w y) ∧ (∃ t : Entity, ((«효과평가» w x t) ∧ («집행종료후3년» w e y))))
+    cond := fun w (x, y, e) => ((«보호관찰집행종료» w y) ∧ (∃ t : Entity, ((«효과평가» w x t) ∧ («집행종료후□» (.period { years := 3 }) w e y))))
     --| 행위: 관계기관 (x 는 관계 기관), 조회요청 (사건 e 에서 x 가 관계 기관에 그 사람의 범죄경력자료·수사경력자료 조회를 요청한다)
     act := fun w (x, y, e) => (∃ z : Entity, ((«관계기관» w z) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e y ∧ Sym.«내용» w e y ∧ («조회요청» w e y))) }
 
@@ -3260,7 +3252,7 @@ def A56.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 군사법원법제2조1항해당 (x 는 군사법원법 제2조제1항 각 호의 어느 하나에 해당하는 사람)
-    cond := fun w x => («군사법원법제2조1항해당» w x)
+    cond := fun w x => («□해당» (.ref "L001623.A2.P1") w x)
     --| 행위: 보호관찰법적용 (x 에게 보호관찰 등에 관한 법률을 적용함)
     act := fun w x => ¬ («보호관찰법적용» w x) }
 
@@ -4385,7 +4377,8 @@ def A99.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A99.N1 w (x, e)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 보호관찰 등에 관한 법률 · L001123.A99.I3 · 징역 (필수, 법원)
 def A99.N3 : SanctionB :=
@@ -4395,7 +4388,8 @@ def A99.N3 : SanctionB :=
     --| 부과 요건: 정지명령 (x 가 y 에 대해 받은 정지명령 (제70조))
     trigger := fun w x => (∃ c : Entity, («정지명령» w x c))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 보호관찰 등에 관한 법률 · L001123.A99.I4 · 징역 (필수, 법원)
 def A99.N4 : SanctionB :=
@@ -4405,7 +4399,8 @@ def A99.N4 : SanctionB :=
     --| 부과 요건: 명령대상 (x 에게 발해진 제96조제2항 명령 y)
     trigger := fun w x => (∃ c : Entity, («명령대상» w x c))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 보호관찰 등에 관한 법률 · L001123.A100 · 벌금 (필수, 법원)
 def A100 : SanctionB :=
@@ -4438,7 +4433,7 @@ def A12_2 : Deeming :=
 def A15_3.P2 : Deeming :=
   { src := "L001123.A15_3"
     --| 간주 대상: 제14조제1항후단기관 (x 는 제14조제1항 후단의 기관)
-    who := fun w x => (∃ b : Entity, («제14조제1항후단기관» w b))
+    who := fun w x => (∃ b : Entity, («□후단기관» (.ref "L001123.A14.P1") w b))
     scopeUids := ["L001123.A15_3"] }
 
 --| 보호관찰 등에 관한 법률 · L001123 · 간주 «퇴원»

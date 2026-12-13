@@ -10,7 +10,6 @@ open Lawlean Lawlean.Sym
 opaque «거짓부정지정/3» : World → Entity → Entity → Entity → Prop
 opaque «결손처분/1» : World → Entity → Prop
 opaque «계상/1» : World → Entity → Prop
-opaque «기간2년» : World → Entity → Prop
 opaque «목적달성필요» : World → Entity → Prop
 opaque «별도회계/1» : World → Entity → Prop
 opaque «보상지급/1» : World → Entity → Prop
@@ -42,6 +41,8 @@ opaque «지정취소/1» : World → Entity → Prop
 opaque «체육유공자» : World → Entity → Prop
 opaque «협동조합» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
+
+opaque «기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «선수» : World → Entity → Prop
 
@@ -522,8 +523,6 @@ opaque «관련협회» : World → Entity → Prop
 
 opaque «위탁업무수행» : World → Entity → Entity → Prop
 
-opaque «형법129조132조적용» : World → Entity → Prop
-
 opaque «징역» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
@@ -535,8 +534,6 @@ opaque «보상지원부정수령» : World → Entity → Entity → Prop
 opaque «보상지원» : World → Entity → Prop
 
 opaque «자료정보목적외사용» : World → Entity → Entity → Prop
-
-opaque «제24조자료정보» : World → Entity → Prop
 
 --| 체육인 복지법 · L014136.A2.P1.I1 · 정의 «체육인»
 def «체육인» : World → Entity → Prop :=
@@ -712,7 +709,7 @@ def A7.N7 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 임기 (위원 y 의 임기는 기간 c)
-    act := fun w (x, c) => ((«임기» w x c) ∧ («기간2년» w c)) }
+    act := fun w (x, c) => ((«임기» w x c) ∧ («기간□» (.period { years := 2 }) w c)) }
 
 --| 체육인 복지법 · L014136.A7.P5 · 규범 N8 (permission)
 def A7.N8 : NormB (Entity) :=
@@ -1194,7 +1191,8 @@ def A28.I1 : SanctionB :=
     --| 부과 요건: 보상지원부정수령 (x 가 i(보상·지원)를 거짓이나 부정한 방법으로 받거나 받게 한 행위)
     trigger := fun w x => (∃ i : Entity, («보상지원부정수령» w x i))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 체육인 복지법 · L014136.A27 · 간주 «공무원»
 def A27 : Deeming :=

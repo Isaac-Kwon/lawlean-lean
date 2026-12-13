@@ -48,7 +48,6 @@ opaque «인도허가결정/1» : World → Entity → Prop
 opaque «인치구금장소기재사항/1» : World → Entity → Prop
 opaque «적용우선» : World → Entity → Entity → Prop
 opaque «제공» : World → Entity → Prop
-opaque «제제2항경우» : World → Entity → Prop
 opaque «제출요구/1» : World → Entity → Prop
 opaque «조치결과» : World → Entity → Prop
 opaque «조회/1» : World → Entity → Prop
@@ -62,6 +61,8 @@ opaque «촉탁/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조/2» : World → Entity → Entity → Prop
 opaque «형사사건협조» : World → Entity → Entity → Prop
+
+opaque «제□경우» : Quantity.Value → World → Entity → Prop
 
 opaque «사건» : World → Entity → Prop
 
@@ -230,8 +231,6 @@ opaque «수형자» : World → Entity → Prop
 opaque «수형자이송» : World → Entity → Prop
 
 opaque «교정시설장» : World → Entity → Prop
-
-opaque «제9조제3항경우» : World → Entity → Prop
 
 opaque «소송서류» : World → Entity → Prop
 
@@ -775,11 +774,11 @@ def A15.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법무부장관 (x 는 법무부장관)
     subject := fun w (x, e, i) => («법무부장관» w x)
     --| 조건: 공조요청서 (x 는 공조요청서), 공조응답타당 (법무부장관 x 가 공조요청 e 에 응하는 것이 타당하다고 인정함)
-    cond := fun w (x, e, i) => ((«공조요청서» w e) ∧ Sym.«행위자» w e x ∧ (Sym.evaluative2 "공조요청에 응하는 것이 타당하다고 인정하는 경우" "L001113.A15.P1" w x e) ∧ ¬ («제제2항경우» w e))
+    cond := fun w (x, e, i) => ((«공조요청서» w e) ∧ Sym.«행위자» w e x ∧ (Sym.evaluative2 "공조요청에 응하는 것이 타당하다고 인정하는 경우" "L001113.A15.P1" w x e) ∧ ¬ («제□경우» (.ref "L001113.A15.P2") w e))
     --| 행위: 지방공소청장 (x 는 지방공소청장), 관계자료 (x 는 공조에 관계된 자료), 고위공직자범죄수사처장 (x 는 고위공직자범죄수사처장)
     act := fun w (x, e, i) => ((∃ b : Entity, ((«지방공소청장» w b) ∧ Sym.«상대방» w i b ∧ («관계자료» w i))) ∨ (∃ c : Entity, ((«고위공직자범죄수사처장» w c) ∧ Sym.«상대방» w i c ∧ («관계자료» w i))))
     --| 면제: -
-    exempt := fun w (x, e, i) => («제제2항경우» w e) }
+    exempt := fun w (x, e, i) => («제□경우» (.ref "L001113.A15.P2") w e) }
 
 --| 국제형사사법 공조법 · L001113.A15.P2 · 규범 N2 (obligation)
 def A15.N2 : NormB (Entity × Entity × Entity) :=

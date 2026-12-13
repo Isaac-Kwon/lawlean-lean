@@ -20,6 +20,9 @@ opaque Jiwonsayong1 : World → Entity → Prop
 opaque Jingsu1 : World → Entity → Prop
 opaque Pilyo : World → Entity → Prop
 
+opaque QWiban : Quantity.Value → World → Entity → Prop
+opaque DaeumyeondoQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Jeongbugwanggoegwanhansahang : World → Entity → Prop
 
 opaque Hyoyulseonggongikseonghyangsang : World → Entity → Prop
@@ -226,8 +229,6 @@ opaque Cheobunuisa : World → Entity → Entity → Prop
 
 opaque Sijeongjochiyogu : World → Entity → Entity → Prop
 
-opaque Je5jowiban : World → Entity → Prop
-
 opaque Sijeongjochi : World → Entity → Prop
 
 opaque Ttareum : World → Entity → Entity → Prop
@@ -416,7 +417,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L013135.A13"
     kind := .power
     subject := fun w (x, y, e) => (Munhwacheyukgwangwangbujanggwan w x)
-    cond := fun w (x, y, e) => ((Jeongbugigwandeungjang w y) ∧ (Je5jowiban w y))
+    cond := fun w (x, y, e) => ((Jeongbugigwandeungjang w y) ∧ (QWiban (.ref "L013135.A5") w y))
     act := fun w (x, y, e) => (∃ e c : Entity, ((Sijeongjochiyogu w e c) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Object w e c ∧ (Sijeongjochi w c))) }
 
 def A13.N2 : NormB (Entity × Entity × Entity) :=
@@ -431,7 +432,7 @@ def A14.N1 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e, a) => (Munhwacheyukgwangwangbujanggwan w x)
     cond := fun w (x, e, a) => (∃ b : Entity, ((Munhwacheyukgwangwangbujanggwan w b) ∧ Sym.Actor w a x))
-    act := fun w (x, e, a) => (∃ c : Entity, ((Bogo w e c) ∧ Sym.Actor w e x ∧ (∃ auto1 : Entity, ((Gukhoe w auto1) ∧ Sym.Recipient w e auto1)) ∧ Sym.Content w e c ∧ ((Jeongbugwanggojiphaengnaeyong w c) ∨ (Wibanhyeonhwang w c) ∨ (Sijeongjochihyeonhwang w c)) ∧ (Sym.timely "다음 연도 5월 31일까지" "L013135.A14" w a e))) }
+    act := fun w (x, e, a) => (∃ c : Entity, ((Bogo w e c) ∧ Sym.Actor w e x ∧ (∃ auto1 : Entity, ((Gukhoe w auto1) ∧ Sym.Recipient w e auto1)) ∧ Sym.Content w e c ∧ ((Jeongbugwanggojiphaengnaeyong w c) ∨ (Wibanhyeonhwang w c) ∨ (Sijeongjochihyeonhwang w c)) ∧ (DaeumyeondoQ (.bound .le (.dayOfYear 5 31)) w a e))) }
 
 def A15 : Deeming :=
   { src := "L013135.A15"

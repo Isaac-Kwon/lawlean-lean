@@ -7,12 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000412
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «30일전» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
-opaque «6개월» : World → Entity → Prop
 opaque «감독요청/1» : World → Entity → Prop
 opaque «개고양이» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -173,8 +167,6 @@ opaque «요청/1» : World → Entity → Prop
 opaque «운송» : World → Entity → Entity → Prop
 opaque «운송/1» : World → Entity → Prop
 opaque «운송차량» : World → Entity → Prop
-opaque «월령12개월미만» : World → Entity → Prop
-opaque «월령2개월미만» : World → Entity → Prop
 opaque «위반사실» : World → Entity → Prop
 opaque «위법사항발견/1» : World → Entity → Prop
 opaque «위법통보/1» : World → Entity → Prop
@@ -221,8 +213,6 @@ opaque «전시» : World → Entity → Prop
 opaque «정지명령위반인증/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제1호» : World → Entity → Prop
-opaque «제37조4항위반/1» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조건부과» : World → Entity → Entity → Prop
@@ -289,6 +279,22 @@ opaque «호선/1» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사유동물» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□위반자» : Quantity.Value → World → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «□지휘» : Quantity.Value → World → Entity → Prop
+opaque «□청구» : Quantity.Value → World → Entity → Prop
+opaque «신고기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «신고기한□/1.1» : Quantity.Value → World → Entity → Prop
+opaque «월령□» : Quantity.Value → World → Entity → Prop
+opaque «처분일□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «형확정후□» : Quantity.Value → World → Entity → Prop
+
+opaque «장사법17조지역» : World → Entity → Prop
+
 opaque «목적규정» : World → Entity → Prop
 
 opaque «사육관리보호» : World → Entity → Entity → Prop
@@ -336,8 +342,6 @@ opaque «확정» : World → Entity → Entity → Prop
 opaque «동물복지계획» : World → Entity → Prop
 
 opaque «통보» : World → Entity → Entity → Prop
-
-opaque «5년주기» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
 
@@ -576,8 +580,6 @@ opaque «동물사육금지명령» : World → Entity → Prop
 
 opaque «동물사육금지명령청구» : World → Entity → Prop
 
-opaque «제1항청구» : World → Entity → Prop
-
 opaque «동물보호관» : World → Entity → Prop
 
 opaque «신청가능기관» : World → Entity → Prop
@@ -637,8 +639,6 @@ opaque «지휘» : World → Entity → Prop
 opaque «서면» : World → Entity → Prop
 
 opaque «첨부하다» : World → Entity → Entity → Prop
-
-opaque «제1항지휘» : World → Entity → Prop
 
 opaque «징역» : World → Entity → Prop
 
@@ -775,8 +775,6 @@ opaque «전문지식자» : World → Entity → Prop
 opaque «벗어남» : World → Entity → Entity → Prop
 
 opaque «동반외출» : World → Entity → Entity → Prop
-
-opaque «월령3개월이상» : World → Entity → Prop
 
 opaque «탈출» : World → Entity → Entity → Prop
 
@@ -1168,8 +1166,6 @@ opaque «중지시정조치» : World → Entity → Prop
 
 opaque «시정중지명령» : World → Entity → Entity → Prop
 
-opaque «제37조4항위반» : World → Entity → Entity → Prop
-
 opaque «폐쇄사유» : World → Entity → Entity → Prop
 
 opaque «보호» : World → Entity → Entity → Prop
@@ -1189,8 +1185,6 @@ def «징수규정».delegated : Delegated Unit :=
 opaque «산정기준규정» : World → Entity → Prop
 def «산정기준규정».delegated : Delegated Unit :=
   { src := "L000412.A42.P3", instrument := "조례", what := "보호비용의 산정 기준 (농림축산식품부령 범위 내)" }
-
-opaque «제34조1항사유동물» : World → Entity → Prop
 
 opaque «인수신청» : World → Entity → Entity → Prop
 
@@ -1738,13 +1732,9 @@ opaque «동물장묘업» : World → Entity → Prop
 
 opaque «지역» : World → Entity → Prop
 
-opaque «장사법17조지역» : World → Entity → Prop
-
 opaque «인가밀집지역» : World → Entity → Prop
 
 opaque «공중집합시설» : World → Entity → Prop
-
-opaque «300미터이내» : World → Entity → Entity → Prop
 
 opaque «인정» : World → Entity → Entity → Prop
 
@@ -1786,8 +1776,6 @@ opaque «집행종료» : World → Entity → Entity → Prop
 
 opaque «집행면제» : World → Entity → Entity → Prop
 
-opaque «제10조위반» : World → Entity → Entity → Prop
-
 opaque «기한경과» : World → Entity → Entity → Entity → Prop
 
 opaque «취소업종기간내» : World → Entity → Entity → Prop
@@ -1813,10 +1801,6 @@ opaque «인수절차» : World → Entity → Prop
 opaque «승계일» : World → Entity → Entity → Prop
 
 opaque «결격적용» : World → Entity → Prop
-
-opaque «상속인제74조해당» : World → Entity → Prop
-
-opaque «상속수령후3개월» : World → Entity → Entity → Prop
 
 opaque «이행» : World → Entity → Entity → Prop
 
@@ -2358,7 +2342,7 @@ def A6.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 동물복지종합계획 (x 는 동물의 적정한 보호ㆍ관리를 위한 5년 단위 동물복지종합계획)
     cond := fun w (x, e, y) => (∃ c : Entity, («동물복지종합계획» w c))
     --| 행위: 수립 (사건 e 에서 x 가 대상 y 를 수립한다), 동물복지종합계획 (x 는 동물의 적정한 보호ㆍ관리를 위한 5년 단위 동물복지종합계획), 5년주기 (사건 e 가 5년마다 이루어짐)
-    act := fun w (x, e, y) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («동물복지종합계획» w y) ∧ («5년주기» w e))) }
+    act := fun w (x, e, y) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («동물복지종합계획» w y) ∧ («□주기» (.period { years := 5 }) w e))) }
 
 --| 동물보호법 · L000412.A6.P3 · 규범 N4 (obligation)
 def A6.N4 : NormB (Entity × Entity × Entity) :=
@@ -2369,7 +2353,7 @@ def A6.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 동물복지종합계획 (x 는 동물의 적정한 보호ㆍ관리를 위한 5년 단위 동물복지종합계획)
     cond := fun w (x, e, y) => (∃ c : Entity, («동물복지종합계획» w c))
     --| 행위: 수립 (사건 e 에서 x 가 대상 y 를 수립한다), 동물복지계획 (x 는 시ㆍ도 단위 동물복지계획), 5년주기 (사건 e 가 5년마다 이루어짐)
-    act := fun w (x, e, y) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («동물복지계획» w y) ∧ («5년주기» w e))) }
+    act := fun w (x, e, y) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («동물복지계획» w y) ∧ («□주기» (.period { years := 5 }) w e))) }
 
 --| 동물보호법 · L000412.A6.P3 · 규범 N5 (obligation)
 def A6.N5 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2394,7 +2378,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 행위: 자문 (e 는 위원회 x 가 농림축산식품부장관의 사항에 대해 자문에 응하는 행위), 위원회 (x 는 농림축산식품부에 두는 동물복지위원회)
     act := fun w (x, y) => (∃ e : Entity, ((«자문» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («위원회» w y)))
     --| 면제: 심의사항 (x 는 위원회의 심의사항 (단서))
-    exempt := fun w (x, y) => (∃ auto1 : Entity, ((«제1호» w auto1) ∧ («심의사항» w auto1))) }
+    exempt := fun w (x, y) => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.ref "L000412.A7.P1.I1")) ∧ («심의사항» w auto1))) }
 
 --| 동물보호법 · L000412.A7.P2 · 규범 N2 (declaration)
 --| 공동위원장 2명 포함 20명 이내
@@ -3001,7 +2985,7 @@ def A16_4.N2 : NormB (Entity × Entity) :=
     --| 주체: 신청가능기관 (x 는 동물보호관 또는 시ㆍ도지사 및 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, c) => («신청가능기관» w x)
     --| 조건: 제1항청구 (c 는 제16조의4 제1항의 청구)
-    cond := fun w (x, c) => («제1항청구» w c)
+    cond := fun w (x, c) => («□청구» (.ref "L000412.A16_4.P1") w c)
     --| 행위: 신청 (x 는 법원에 대한 신청), 검사 (x 는 검사)
     act := fun w (x, c) => (∃ y : Entity, (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«상대방» w e y ∧ («검사» w y)))) }
 
@@ -3104,9 +3088,9 @@ def A16_9.N2 : NormB (Entity × Entity) :=
   { src := "L000412.A16_9.P2"
     kind := .constitutive
     --| 주체: 제1항지휘 (x 는 제1항에 따른 지휘)
-    subject := fun w (x, e) => («제1항지휘» w x)
+    subject := fun w (x, e) => («□지휘» (.ref "L000412.A16_9.P1") w x)
     --| 조건: 제1항지휘 (x 는 제1항에 따른 지휘)
-    cond := fun w (x, e) => («제1항지휘» w x)
+    cond := fun w (x, e) => («□지휘» (.ref "L000412.A16_9.P1") w x)
     --| 행위: 서면 (x 는 서면), 첨부하다 (x 가 y 를 첨부한다)
     act := fun w (x, e) => (∃ b : Entity, ((«서면» w b) ∧ Sym.«대상» w e x ∧ («첨부하다» w e b) ∧ («첨부하다» w b x))) }
 
@@ -3388,7 +3372,7 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L000412.A21.P1.I2"
     kind := .obligation
     --| 주체: 맹견소유자등 (x 는 맹견의 소유자등 (소유자 또는 일시적·영구적으로 사육·관리·보호하는 사람)), 맹견 (x 는 맹견 (정의 L000412.A2.I5)), 월령3개월이상 (맹견 x 의 월령이 3개월 이상)
-    subject := fun w (x, y, w') => ((«맹견소유자등» w x) ∧ («맹견» w y) ∧ («월령3개월이상» w y))
+    subject := fun w (x, y, w') => ((«맹견소유자등» w x) ∧ («맹견» w y) ∧ («월령□» (.bound .ge (.period { months := 3 })) w y))
     --| 조건: 동반외출 (x 가 맹견 y 를 동반하고 외출함)
     cond := fun w (x, y, w') => («동반외출» w x y)
     --| 행위: 안전장치 (x 가 맹견 y 에 목줄·입마개 등 안전장치를 함), 탈출방지이동장치 (x 가 맹견 y 에 적정한 이동장치를 함)
@@ -3858,7 +3842,7 @@ def A31.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, k, a) => («사람» w x)
     --| 조건: 시험무효또는합격취소 (사건 e 에서 농림축산식품부장관 x 가 사람 y 에 대해 해당 시험을 무효로 하거나 합격 결정을 취소함), 처분일3년이내 (그 처분이 있은 날부터 3년간), 자격취소처분 (x 의 반려동물행동지도사 자격이 제32조제2항에 따라 취소됨)
-    cond := fun w (x, k, a) => ((∃ e : Entity, ((«시험무효또는합격취소/3» w e x k) ∧ (Sym.evaluative2 "그 처분이 있은 날부터 3년간" "L000412.A31.P4" w a x))) ∨ («자격취소처분» w x))
+    cond := fun w (x, k, a) => ((∃ e : Entity, ((«시험무효또는합격취소/3» w e x k) ∧ («처분일□» (.bound .le (.period { years := 3 })) w a x))) ∨ («자격취소처분» w x))
     --| 행위: 시험응시 (사건 e 에서 x 가 반려동물행동지도사 자격시험 k 에 응시함)
     act := fun w (x, k, a) => ¬ (∃ e : Entity, («시험응시/3» w e x k)) }
 
@@ -4204,7 +4188,7 @@ def A38.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 특별자치시장 (x 는 특별자치시장·특별자치도지사·시장·군수·구청장 중 하나)
     subject := fun w (x, y, e) => («특별자치시장» w x)
     --| 조건: 제37조4항위반 (사람 y 가 제37조제4항을 위반함)
-    cond := fun w (x, y, e) => («제37조4항위반/1» w y)
+    cond := fun w (x, y, e) => («□위반» (.ref "L000412.A37.P4") w y)
     --| 행위: 시정중지명령 (사건 e 는 x 가 위반 행위에 대해 중지나 시정을 명하는 명령), 중지시정조치 (x 는 위반행위의 중지나 시정을 위한 조치)
     act := fun w (x, y, e) => (∃ e : Entity, ((«시정중지명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto13 : Entity, ((«중지시정조치» w auto13) ∧ Sym.«내용» w e auto13)))) }
 
@@ -4241,7 +4225,7 @@ def A42.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시·도지사)
     subject := fun w (x, i, y, c) => («시도지사» w x)
     --| 조건: 제34조1항사유동물 (제34조제1항제1·2·4·5호에 해당하는 동물)
-    cond := fun w (x, i, y, c) => («제34조1항사유동물» w i)
+    cond := fun w (x, i, y, c) => («□사유동물» (.ref "L000412.A34.P1") w i)
     --| 행위: 보호비용청구 (사건 e 로 x 가 자 y 에게 동물 i 에 대한 보호비용 등을 청구함)
     act := fun w (x, i, y, c) => (∃ e : Entity, («보호비용청구/4» w e x y i)) }
 
@@ -4253,7 +4237,7 @@ def A42.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소유자 (x 는 물건 y 의 소유자)
     subject := fun w (x, i, c) => («소유자/1» w x)
     --| 조건: 제34조1항사유동물 (제34조제1항제1·2·4·5호에 해당하는 동물), 소유자 (x 는 물건 y 의 소유자)
-    cond := fun w (x, i, c) => ((«제34조1항사유동물» w i) ∧ («보호비용» w c) ∧ («소유자/1» w x))
+    cond := fun w (x, i, c) => ((«□사유동물» (.ref "L000412.A34.P1") w i) ∧ («보호비용» w c) ∧ («소유자/1» w x))
     --| 행위: 보호비용납부 (사건 e 로 x(소유자)가 보호비용 c 를 납부기한까지 냄)
     act := fun w (x, i, c) => (∃ e : Entity, («보호비용납부/3» w e x c)) }
 
@@ -4329,7 +4313,7 @@ def A45.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 기증 (c 는 사건 e 로 동물을 기증하는 행위), 분양 (c 는 사건 e 로 동물을 분양하는 행위)
     act := fun w (x, i, y) => (∃ e : Entity, (((«기증/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i) ∨ (∃ e : Entity, ((«분양/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i))))
     --| 면제: 제10조위반자 (제10조제1항부터 제4항까지를 위반하여 벌금 이상의 실형을 선고받고 그 집행이 종료되거나 집행이 면제된 날부터 5년이 지나지 아니한 사람), 집행유예중 (x 는 제10조제1항부터 제4항까지를 위반하여 벌금 이상의 형의 집행유예를 선고받고 그 유예기간 중에 있는 사람)
-    exempt := fun w (x, i, y) => (∃ e : Entity, (∃ z : Entity, (((OT.evaluative "제10조제1항부터 제4항까지를 위반하여 벌금 이상의 실형을 선고받고 그 집행이 종료되거나 집행이 면제된 날부터 5년이 지나지 아니한 사람" "L000412.A45.P1.I1" w z) ∨ («집행유예중» w z)) ∧ Sym.«상대방» w e z))) }
+    exempt := fun w (x, i, y) => (∃ e : Entity, (∃ z : Entity, (((«□위반자» (.ref "L000412.A10") w z) ∨ («집행유예중» w z)) ∧ Sym.«상대방» w e z))) }
 
 --| 동물보호법 · L000412.A45.P2 · 규범 N2 (obligation)
 def A45.N2 : NormB (Entity × Entity) :=
@@ -4701,7 +4685,7 @@ def A53.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (위원 x 의 임기는 기간 y 이다)
-    act := fun w x => (∃ auto22 : Entity, ((«2년» w auto22) ∧ («임기» w x auto22))) }
+    act := fun w x => (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.period { years := 2 })) ∧ («임기» w x auto22))) }
 
 --| 동물보호법 · L000412.A53.P6 · 규범 N7 (obligation)
 def A53.N7 : NormB (Entity × Entity) :=
@@ -4960,7 +4944,7 @@ def A59.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w i => («인증» w i)
     --| 행위: -
-    act := fun w i => (∃ auto24 : Entity, ((«3년» w auto24) ∧ («유효기간» w i auto24))) }
+    act := fun w i => (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.period { years := 3 })) ∧ («유효기간» w i auto24))) }
 
 --| 동물보호법 · L000412.A59.P5 · 규범 N5 (obligation)
 def A59.N5 : NormB (Entity × Entity × Entity) :=
@@ -5211,7 +5195,7 @@ def A68.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 인증승계 (x 가 인증농장 인증 지위 e 를 승계한다)
     cond := fun w (x, e, d) => («인증승계» w x e)
     --| 행위: 승계신고 (사건 e 는 승계 사실을 인증기관에 신고함), 신고기한30일 (승계 사실 신고는 승계 시점으로부터 30일 이내), 인증기관 (x 는 인증기관)
-    act := fun w (x, e, d) => (∃ i : Entity, (∃ f c : Entity, ((«승계신고/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f i ∧ Sym.«내용» w f c ∧ (Sym.evaluative2 "30일 이내" "L000412.A68.P2" w f e) ∧ («인증기관» w i)))) }
+    act := fun w (x, e, d) => (∃ i : Entity, (∃ f c : Entity, ((«승계신고/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f i ∧ Sym.«내용» w f c ∧ («신고기한□» (.period { days := 30 }) w f e) ∧ («인증기관» w i)))) }
 
 --| 동물보호법 · L000412.A69.P1 · 규범 N1 (obligation)
 --| 대상 동물 범위는 제2조제1호 및 제71조제1항 참조
@@ -5260,7 +5244,7 @@ def A69.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w h => True
     --| 행위: 허가유효기간 (허가 h 의 유효기간은 기간 c 이다)
-    act := fun w h => (∃ auto29 : Entity, ((«5년» w auto29) ∧ («허가유효기간» w h auto29))) }
+    act := fun w h => (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.period { years := 5 })) ∧ («허가유효기간» w h auto29))) }
 
 --| 동물보호법 · L000412.A69.P6 · 규범 N6 (obligation)
 def A69.N6 : NormB (Entity × Entity) :=
@@ -5404,7 +5388,7 @@ def A72.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 동물장묘시설 (x 는 동물장묘시설(및 공설동물장묘시설))
     subject := fun w (x, l, b) => («동물장묘시설» w b)
     --| 조건: 지역 (x 는 지역), 장사법17조지역 (x 는 장사 등에 관한 법률 제17조에 해당하는 지역), 인가밀집지역 (x 는 20호 이상의 인가밀집지역), 300미터이내 (지역 l 은 시설 s 로부터 300미터 이내에 있다), 공중집합시설 (x 는 학교 등 공중이 수시로 집합하는 시설 또는 장소)
-    cond := fun w (x, l, b) => ((«지역» w l) ∧ ((«장사법17조지역» w l) ∨ (∃ s : Entity, (((«인가밀집지역» w s) ∧ («300미터이내» w l s)) ∨ (∃ s : Entity, ((«공중집합시설» w s) ∧ («300미터이내» w l s)))))))
+    cond := fun w (x, l, b) => ((«지역» w l) ∧ ((«장사법17조지역» w l) ∨ (∃ s : Entity, (((«인가밀집지역» w s) ∧ («□» (.bound .le (.amount (mkRat 300 1) "m")) w l s)) ∨ (∃ s : Entity, ((«공중집합시설» w s) ∧ («□» (.bound .le (.amount (mkRat 300 1) "m")) w l s)))))))
     --| 행위: 설치 (x 가 장치 y 를 설치한다)
     act := fun w (x, l, b) => («설치/3» w x l b)
     --| 면제: 특별자치단체장 (x 는 특별자치시장·특별자치도지사·시장·군수·구청장), 인정 (기관 g 이 지역 l 에 대해 예외를 인정한다), 지장없음 (지역의 위치·지형 등을 고려할 때 해당 시설의 기능이나 이용에 지장이 없다)
@@ -5500,7 +5484,7 @@ def A75.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 승계일 (시점 t 는 사람 x 가 영업자 지위를 승계한 날)
     cond := fun w (x, t, e) => («승계일» w x t)
     --| 행위: 승계신고 (사건 e 는 승계 사실을 인증기관에 신고함), 신고기한30일 (승계 사실 신고는 승계 시점으로부터 30일 이내)
-    act := fun w (x, t, e) => (∃ e : Entity, ((«승계신고» w e x) ∧ (OT.evaluative "30일 이내" "L000412.A68.P2" w e) ∧ (∃ auto31 : Entity, ((«지위승계» w auto31) ∧ Sym.«대상» w e auto31))))
+    act := fun w (x, t, e) => (∃ e : Entity, ((«승계신고» w e x) ∧ («신고기한□/1.1» (.period { days := 30 }) w e) ∧ (∃ auto31 : Entity, ((«지위승계» w auto31) ∧ Sym.«대상» w e auto31))))
     --| 대체 이행: 농림축산식품부령정함
     alt := fun w (x, t, e) => («농림축산식품부령정함» w e) }
 
@@ -5526,7 +5510,7 @@ def A76.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 동물장묘업자 (동물장묘업을 하는 자 (제2항 적용 제외)), 휴업 (x 가 영업 y 를 휴업하는 행위), 폐업 (x 가 영업 y 를 폐업하는 행위), 신고 (사건 e 에서 x 가 시·도지사 y 에게 사유 c 를 신고함)
     cond := fun w (x, i, a, e) => (¬ («동물장묘업자» w x) ∧ ((«휴업» w a i) ∨ («폐업» w a i)) ∧ Sym.«행위자» w a x ∧ («신고/1» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 동물처리계획서 (c 는 개체 y 에 대한 동물처리계획서), 특별자치시장 (x 는 특별자치시장·특별자치도지사·시장·군수·구청장 중 하나), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, a, e) => (∃ e2 c : Entity, ((«동물처리계획서» w c i) ∧ («제출» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c ∧ (∃ auto33 : Entity, ((«특별자치시장» w auto33) ∧ Sym.«상대방» w e2 auto33)) ∧ (∃ auto34 : Entity, ((«30일전» w auto34) ∧ («기한» w e2 auto34))))) }
+    act := fun w (x, i, a, e) => (∃ e2 c : Entity, ((«동물처리계획서» w c i) ∧ («제출» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c ∧ (∃ auto33 : Entity, ((«특별자치시장» w auto33) ∧ Sym.«상대방» w e2 auto33)) ∧ (∃ auto34 : Entity, ((«□전» (.period { days := 30 }) w auto34) ∧ («기한» w e2 auto34))))) }
 
 --| 동물보호법 · L000412.A76.P3 · 규범 N3 (obligation)
 --| 병렬 1/2; 보고 상대는 원문 열거 기관
@@ -5669,7 +5653,7 @@ def A78.N14 : NormB (Entity × Entity × Entity) :=
     --| 주체: 동물생산업자 (x 는 동물생산업자)
     subject := fun w (x, i, e) => («동물생산업자» w x)
     --| 조건: -
-    cond := fun w (x, i, e) => ((«개고양이» w i) ∧ («월령12개월미만» w i))
+    cond := fun w (x, i, e) => ((«개고양이» w i) ∧ («월령□» (.bound .lt (.period { months := 12 })) w i))
     --| 행위: 교배출산금지 (사건 e 는 월령 12개월 미만 개·고양이 i 를 교배 또는 출산시키는 것)
     act := fun w (x, i, e) => («교배출산금지» w e i) }
 
@@ -5724,7 +5708,7 @@ def A78.N19 : NormB (Entity × Entity × Entity) :=
     --| 주체: 동물판매업자 (x 는 동물판매업자)
     subject := fun w (x, i, e) => («동물판매업자» w x)
     --| 조건: -
-    cond := fun w (x, i, e) => ((«개고양이» w i) ∧ («월령2개월미만» w i))
+    cond := fun w (x, i, e) => ((«개고양이» w i) ∧ («월령□» (.bound .lt (.period { months := 2 })) w i))
     --| 행위: 판매알선금지 (사건 e 는 월령 2개월 미만 개·고양이 i 를 판매(알선·중개 포함)하는 것)
     act := fun w (x, i, e) => («판매알선금지» w e i) }
 
@@ -5900,7 +5884,7 @@ def A83.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 영업자 (동물 영업을 하는 자), 위반사유 (사유 c 는 영업자 y 가 제83조제1항 각 호 중 하나에 해당하게 된 사실)
     cond := fun w (x, y, c) => ((«영업자» w y) ∧ (∃ s : Entity, ((«위반사유» w s y) ∧ («위반사실» w s))))
     --| 행위: 허가등록취소 (c 는 행정청 x 가 영업자 y 의 허가 또는 등록을 취소하는 처분), 영업정지 (c 는 영업자 y 의 영업 전부 또는 일부의 정지 처분), 처분기간 (x 는 영업정지의 처분기간)
-    act := fun w (x, y, c) => ((«허가등록취소» w c y) ∨ (∃ b : Entity, ((«영업정지» w c y) ∧ («처분기간» w b) ∧ (∃ auto38 : Entity, ((«6개월» w auto38) ∧ («기간이내» w b auto38))))))
+    act := fun w (x, y, c) => ((«허가등록취소» w c y) ∨ (∃ b : Entity, ((«영업정지» w c y) ∧ («처분기간» w b) ∧ (∃ auto38 : Entity, ((Quantity.denotes w auto38 (.period { months := 6 })) ∧ («기간이내» w b auto38))))))
     --| 면제: -
     exempt := fun w (x, y, c) => False }
 
@@ -5926,7 +5910,7 @@ def A83.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 처분기간만료 (시점 t 는 처분기간 b 의 만료 시점)
     cond := fun w (e, y, b) => («처분기간만료/1» w b)
     --| 행위: 양수인등 (x 는 양수인등 (정의어)), 승계 (효과 e 가 양수인등 y 에게 승계됨), 사후승계기간 (효과 e 의 승계 기간 (처분기간 만료일부터 1년))
-    act := fun w (e, y, b) => (∀ y : Entity, ((«양수인등» w y) → ((«승계» w e y) ∧ (∃ auto39 : Entity, ((«1년» w auto39) ∧ («사후승계기간» w e auto39)))))) }
+    act := fun w (e, y, b) => (∀ y : Entity, ((«양수인등» w y) → ((«승계» w e y) ∧ (∃ auto39 : Entity, ((Quantity.denotes w auto39 (.period { years := 1 })) ∧ («사후승계기간» w e auto39)))))) }
 
 --| 동물보호법 · L000412.A83.P3 · 규범 N4 (permission)
 --| 병렬 2/2; 단서는 exempt 로 처리
@@ -6326,7 +6310,7 @@ def A100.N5 : NormB (Entity × Entity) :=
     --| 조건: 수강명령 (x 는 수강명령), 이수명령 (x 는 이수명령)
     cond := fun w (x, y) => ((«수강명령» w y) ∨ («이수명령» w y))
     --| 행위: 집행유예 (x 는 형의 집행유예), 집행유예기간내 (x 는 집행유예기간 내에 있는 명령·처분), 벌금형 (x 는 벌금형), 형확정후6개월이내 (형 확정일부터 6개월 이내), 징역형실형 (x 는 징역형의 실형), 형기내 (x 는 형기 내에 있는 명령)
-    act := fun w (x, y) => (((«집행유예» w y) → («집행유예기간내» w y)) ∧ ((«벌금형» w y) → (OT.evaluative "형 확정일부터 6개월 이내" "L000412.A100.P4" w y)) ∧ ((«징역형실형» w y) → («형기내» w y))) }
+    act := fun w (x, y) => (((«집행유예» w y) → («집행유예기간내» w y)) ∧ ((«벌금형» w y) → («형확정후□» (.bound .le (.period { months := 6 })) w y)) ∧ ((«징역형실형» w y) → («형기내» w y))) }
 
 --| 동물보호법 · L000412.A100.P5 · 규범 N6 (declaration)
 --| 벌금형 또는 형의 집행유예와 병과된 경우
@@ -6386,7 +6370,8 @@ def A98.I1 : SanctionB :=
     --| 부과 요건: 벌금형병과 (x 에게 벌금형이 병과됨)
     trigger := fun w x => («벌금형병과» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 동물보호법 · L000412.A98.I2 · 형벌 (필수, 법원)
 def A98.I2 : SanctionB :=
@@ -6396,7 +6381,8 @@ def A98.I2 : SanctionB :=
     --| 부과 요건: 징역실형병과 (x 에게 징역형 이상의 실형이 병과됨)
     trigger := fun w x => («징역실형병과» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 동물보호법 · L000412 · 간주 «공무원»
 def A29.P2 : Deeming :=

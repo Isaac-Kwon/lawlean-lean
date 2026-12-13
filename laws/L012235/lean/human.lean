@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012235
 open Lawlean Lawlean.Sym
 
-opaque «10일이내» : World → Entity → Prop
-opaque «2년이내» : World → Entity → Prop
-opaque «30일이내» : World → Entity → Prop
-opaque «7일이내» : World → Entity → Prop
 opaque «개발행위허가건축허가» : World → Entity → Prop
 opaque «개최/1» : World → Entity → Prop
 opaque «결정가능» : World → Entity → Entity → Entity → Prop
@@ -62,11 +58,9 @@ opaque «정보» : World → Entity → Entity → Prop
 opaque «정보공개» : World → Entity → Prop
 opaque «정보공개제공/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제3조허가승인» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공요청/1» : World → Entity → Prop
 opaque «참석/1» : World → Entity → Prop
-opaque «최대1회» : World → Entity → Prop
 opaque «토지이용을하려는자» : World → Entity → Prop
 opaque «토지이용인허가권자/2» : World → Entity → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
@@ -83,6 +77,11 @@ opaque «행정기관장» : World → Entity → Prop
 opaque «협의요청» : World → Entity → Entity → Prop
 opaque «확정고시계획» : World → Entity → Prop
 opaque «횟수초과» : World → Entity → Prop
+
+opaque «□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□허가» : Quantity.Value → World → Entity → Prop
+opaque «□허가승인» : Quantity.Value → World → Entity → Prop
+opaque «최대□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -130,8 +129,6 @@ opaque «정보공개제공» : World → Entity → Entity → Prop
 opaque «책무노력» : World → Entity → Entity → Prop
 
 opaque «우선적용» : World → Entity → Entity → Prop
-
-opaque «제3조허가» : World → Entity → Prop
 
 opaque «간소화제도» : World → Entity → Entity → Prop
 
@@ -461,7 +458,7 @@ def A2.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 토지이용인허가 (x 는 토지이용 인ㆍ허가 (제3조 각 호의 허가ㆍ승인))
-    act := fun w x => (∀ x : Entity, ((«토지이용인허가» w x) ↔ («제3조허가승인» w x))) }
+    act := fun w x => (∀ x : Entity, ((«토지이용인허가» w x) ↔ («□허가승인» (.ref "L012235.A3") w x))) }
 
 --| 토지이용 인ㆍ허가 절차 간소화를 위한 특별법 · L012235.A2.I3 · 규범 N3 (declaration)
 --| 정의 규정; 결정가능 술어는 제3조 법률 참조
@@ -507,7 +504,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («이법» w x)
     --| 조건: 제3조허가 (x 는 제3조 각 호의 허가ㆍ승인 절차 대상이다)
-    cond := fun w (x, e) => («제3조허가» w e)
+    cond := fun w (x, e) => («□허가» (.ref "L012235.A3") w e)
     --| 행위: 우선적용 (법 a 가 사건 e 의 절차에 다른 법률에 우선하여 적용됨)
     act := fun w (x, e) => (∃ b : Entity, ((«우선적용» w e b) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b))
     --| 면제: 법률 (x 는 국회가 의결한 법률), 간소화제도 (법률 x 가 이 법보다 간소화된 절차 또는 유사 제도 c 를 마련하고 있다), 정하는바 (사건 e 가 법률 x 에서 정하는 바에 따른 처리이다)
@@ -605,7 +602,7 @@ def A8.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 상담자문신청서 (c 는 사건 e 로 제출되는 상담ㆍ자문 신청서)
     cond := fun w (y, c, a) => ((«상담자문신청서/1» w c) ∧ («접수» w a c) ∧ ¬ («특별한사유» w a))
     --| 행위: 상담자문정보제공 (e 는 신청인에게 상담ㆍ자문 관련 정보를 제공하는 사건, c 는 제공 정보 내용), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (y, c, a) => (∃ e d : Entity, ((«상담자문정보제공» w e d) ∧ Sym.«행위자» w e y ∧ (∃ auto6 : Entity, ((«신청인» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ (∃ auto7 : Entity, ((«7일이내» w auto7) ∧ («기한/3» w e a auto7))) ∧ Sym.«내용» w e d ∧ (∃ auto8 : Entity, ((«규제사항» w auto8) ∧ («정보» w d auto8))) ∧ (∃ auto9 : Entity, ((«세부절차» w auto9) ∧ («정보» w d auto9))) ∧ (∃ auto10 : Entity, ((«유사사례» w auto10) ∧ («정보» w d auto10))) ∧ (∃ auto11 : Entity, ((«확정고시계획» w auto11) ∧ («정보» w d auto11))) ∧ (∃ auto12 : Entity, ((«그밖의사항» w auto12) ∧ («정보» w d auto12)))))
+    act := fun w (y, c, a) => (∃ e d : Entity, ((«상담자문정보제공» w e d) ∧ Sym.«행위자» w e y ∧ (∃ auto6 : Entity, ((«신청인» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.bound .le (.period { days := 7 }))) ∧ («기한/3» w e a auto7))) ∧ Sym.«내용» w e d ∧ (∃ auto8 : Entity, ((«규제사항» w auto8) ∧ («정보» w d auto8))) ∧ (∃ auto9 : Entity, ((«세부절차» w auto9) ∧ («정보» w d auto9))) ∧ (∃ auto10 : Entity, ((«유사사례» w auto10) ∧ («정보» w d auto10))) ∧ (∃ auto11 : Entity, ((«확정고시계획» w auto11) ∧ («정보» w d auto11))) ∧ (∃ auto12 : Entity, ((«그밖의사항» w auto12) ∧ («정보» w d auto12)))))
     --| 면제: 연장 (e 는 정보 제공 기한을 한 차례 7일 연장하는 사건)
     exempt := fun w (y, c, a) => (∃ e : Entity, ((«연장/1» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto13 : Entity, ((«필요» w auto13) ∧ («판단» w y auto13))) ∧ («한차례» w e))) }
 
@@ -641,7 +638,7 @@ def A9.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사전심의신청 (e 는 개체 x 가 사전심의를 토지이용 인ㆍ허가권자에게 신청하는 사건), 신청접수 (a 는 사전심의 신청을 접수한 시점)
     cond := fun w (y, e, a) => (∃ x : Entity, ((«사전심의신청» w a x) ∧ («신청접수» w a y)))
     --| 행위: 심의완료 (e 는 사전심의 또는 협의 요청에 따른 위원회 심의를 완료하는 사건), 지체없이신청 (지체 없이), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (y, e, a) => (∃ e : Entity, ((«심의완료/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e a ∧ (Sym.timely "지체 없이" "L012235.A9.P6" w a e) ∧ (∃ auto15 : Entity, ((«30일이내» w auto15) ∧ («기간/2» w e auto15))))) }
+    act := fun w (y, e, a) => (∃ e : Entity, ((«심의완료/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e a ∧ (Sym.timely "지체 없이" "L012235.A9.P6" w a e) ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.bound .le (.period { days := 30 }))) ∧ («기간/2» w e auto15))))) }
 
 --| 토지이용 인ㆍ허가 절차 간소화를 위한 특별법 · L012235.A9.P3 · 규범 N4 (obligation)
 def A9.N4 : NormB (Entity × Entity × Entity) :=
@@ -652,7 +649,7 @@ def A9.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (z, e, b) => («협의요청» w b z)
     --| 행위: 심의완료 (e 는 사전심의 또는 협의 요청에 따른 위원회 심의를 완료하는 사건), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (z, e, b) => (∃ e : Entity, ((«심의완료/1» w e) ∧ Sym.«행위자» w e z ∧ Sym.«대상» w e b ∧ (∃ auto16 : Entity, ((«30일이내» w auto16) ∧ («기간/2» w e auto16))))) }
+    act := fun w (z, e, b) => (∃ e : Entity, ((«심의완료/1» w e) ∧ Sym.«행위자» w e z ∧ Sym.«대상» w e b ∧ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.bound .le (.period { days := 30 }))) ∧ («기간/2» w e auto16))))) }
 
 --| 토지이용 인ㆍ허가 절차 간소화를 위한 특별법 · L012235.A9.P4 · 규범 N5 (permission)
 def A9.N5 : NormB (Entity × Entity × Entity) :=
@@ -696,7 +693,7 @@ def A9.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, c) => («사전심의결과통보» w c x)
     --| 행위: 서류제출 (e 는 사전심의 결과 통보 후 2년 이내 토지이용 인ㆍ허가 서류를 갖추어 신청하는 사건), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, e, c) => (∃ e : Entity, ((«서류제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto17 : Entity, ((«2년이내» w auto17) ∧ («기간/2» w e auto17))))) }
+    act := fun w (x, e, c) => (∃ e : Entity, ((«서류제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.bound .le (.period { years := 2 }))) ∧ («기간/2» w e auto17))))) }
 
 --| 토지이용 인ㆍ허가 절차 간소화를 위한 특별법 · L012235.A9.P6 · 규범 N9 (constitutive)
 def A9.N9 : NormB (Entity × Entity) :=
@@ -718,7 +715,7 @@ def A9.N10 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 신청접수 (a 는 사전심의 신청을 접수한 시점), 심의완료일 (a 는 심의 완료 시점)
     cond := fun w (y, e, a, b) => ((«신청접수» w a y) ∧ («심의완료일» w b y))
     --| 행위: 통보 (e 는 사전심의 신청 현황 또는 심의 결과를 토지 소유자에게 알리는 사건), 소유자 (x 는 물건 y 의 소유자), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (y, e, a, b) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto18 : Entity, ((«소유자/1» w auto18) ∧ Sym.«상대방» w e auto18)) ∧ (∃ auto19 : Entity, ((«신청현황» w auto19) ∧ Sym.«내용» w e auto19)) ∧ (∃ auto20 : Entity, ((«10일이내» w auto20) ∧ («기간/2» w e auto20))))) }
+    act := fun w (y, e, a, b) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto18 : Entity, ((«소유자/1» w auto18) ∧ Sym.«상대방» w e auto18)) ∧ (∃ auto19 : Entity, ((«신청현황» w auto19) ∧ Sym.«내용» w e auto19)) ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.bound .le (.period { days := 10 }))) ∧ («기간/2» w e auto20))))) }
 
 --| 토지이용 인ㆍ허가 절차 간소화를 위한 특별법 · L012235.A10.P1 · 규범 N1 (obligation)
 --| 관계 행정기관장·시ㆍ도지사·시장ㆍ군수ㆍ구청장·유관기관장 등 협의 상대 포함
@@ -779,7 +776,7 @@ def A11.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보완요구횟수 (x 가 신청인 y 에게 보완을 요구한 횟수 (1회 한도))
     cond := fun w (x, y, k) => (¬ («횟수초과» w x) ∧ («보완요구횟수» w x y))
     --| 행위: 보완요구횟수 (x 가 신청인 y 에게 보완을 요구한 횟수 (1회 한도))
-    act := fun w (x, y, k) => (∀ n : Entity, ((«보완요구횟수» w x n) → («최대1회» w n)))
+    act := fun w (x, y, k) => (∀ n : Entity, ((«보완요구횟수» w x n) → («최대□» (.count 1 "회") w n)))
     --| 면제: 동일보완사항 (x 는 이전에 요구된 것과 동일한 보완사항이다)
     exempt := fun w (x, y, k) => (∃ b : Entity, ((«동일보완사항» w b) ∧ («재보완요구» w b))) }
 
@@ -842,7 +839,7 @@ def A13.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 소집 (사건 e 는 개체 x 가 합동조정회의를 소집하려는 행위)
     cond := fun w (x, y, a) => ((«합동조정회의소집» w x) ∧ (∃ e : Entity, ((«소집/1» w e) ∧ Sym.«행위자» w e x)))
     --| 행위: 관계행정기관장 (x 는 관계 행정기관의 장), 통지사항 (c 는 회의 일시·장소 및 안건을 포함하는 통지 내용), 5일전 (사건 a 는 사건 e 보다 5일 이전에 있다)
-    act := fun w (x, y, a) => (∀ y : Entity, ((«관계행정기관장» w y) → (∃ e c : Entity, ((«통지사항/1» w c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Sym.timely "회의 개최 5일 전까지" "L012235.A13" w a e))))) }
+    act := fun w (x, y, a) => (∀ y : Entity, ((«관계행정기관장» w y) → (∃ e c : Entity, ((«통지사항/1» w c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («□전» (.period { days := 5 }) w a e))))) }
 
 --| 토지이용 인ㆍ허가 절차 간소화를 위한 특별법 · L012235.A14 · 규범 N1 (permission)
 --| 회의개최횟수 3회 이상은 조건 — 이 조문이 '있을 수 있다'의 허용이므로 permission

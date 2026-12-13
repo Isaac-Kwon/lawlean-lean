@@ -1,44 +1,40 @@
 {
  "entries": [
   {
-   "ident": "T15nyeon",
-   "term": "<<15년>>"
+   "ident": "QGyeoljeong",
+   "term": "<<□결정>>"
   },
   {
-   "ident": "T18semiman",
-   "term": "<<18세미만>>"
+   "ident": "QDodal",
+   "term": "<<□도달>>"
   },
   {
-   "ident": "T18semimansonyeon",
-   "term": "<<18세미만소년>>"
+   "ident": "QSonyeon",
+   "term": "<<□소년>>"
   },
   {
-   "ident": "T19seisang",
-   "term": "<<19세이상>>"
+   "ident": "QSongchi",
+   "term": "<<□송치>>"
   },
   {
-   "ident": "T23sedodal",
-   "term": "<<23세도달>>"
+   "ident": "QEhaedang",
+   "term": "<<□에해당>>"
   },
   {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
+   "ident": "QIsongsayu",
+   "term": "<<□이송사유>>"
   },
   {
-   "ident": "T3nyeongyeonggwa",
-   "term": "<<3년경과>>"
+   "ident": "QJosa",
+   "term": "<<□조사>>"
   },
   {
-   "ident": "T5nyeongyeonggwa",
-   "term": "<<5년경과>>"
+   "ident": "QCheobun",
+   "term": "<<□처분>>"
   },
   {
-   "ident": "T6gaewol",
-   "term": "<<6개월>>"
-  },
-  {
-   "ident": "T7il",
-   "term": "<<7일>>"
+   "ident": "QHaedangsonyeon",
+   "term": "<<□해당소년>>"
   },
   {
    "ident": "Gaseokbang",
@@ -297,12 +293,8 @@
    "term": "<<기재>>"
   },
   {
-   "ident": "Gihan1nyeoninae",
-   "term": "<<기한1년이내>>"
-  },
-  {
-   "ident": "Gihan3gaewolinae",
-   "term": "<<기한3개월이내>>"
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
   },
   {
    "ident": "Nai",
@@ -321,8 +313,8 @@
    "term": "<<다른관할소년부>>"
   },
   {
-   "ident": "Dangi3bunui1gyeonggwa",
-   "term": "<<단기3분의1경과>>"
+   "ident": "DangiQGyeonggwa",
+   "term": "<<단기□경과>>"
   },
   {
    "ident": "Dangigigan",
@@ -693,10 +685,6 @@
    "term": "<<본인/1>>"
   },
   {
-   "ident": "Bonin19seisang",
-   "term": "<<본인19세이상>>"
-  },
-  {
    "ident": "Boninsohwan",
    "term": "<<본인소환>>"
   },
@@ -705,12 +693,12 @@
    "term": "<<본인연령19이상>>"
   },
   {
-   "ident": "Bonincheobundangsi10semiman",
-   "term": "<<본인처분당시10세미만>>"
+   "ident": "BonincheobundangsiQ",
+   "term": "<<본인처분당시□>>"
   },
   {
-   "ident": "Boninhaengwidangsi10semiman",
-   "term": "<<본인행위당시10세미만>>"
+   "ident": "BoninhaengwidangsiQ",
+   "term": "<<본인행위당시□>>"
   },
   {
    "ident": "Bugacheobungyeoljeong",
@@ -1281,8 +1269,8 @@
    "term": "<<유기징역선고>>"
   },
   {
-   "ident": "Yugihyeong15nyeon",
-   "term": "<<유기형15년>>"
+   "ident": "YugihyeongQ",
+   "term": "<<유기형□>>"
   },
   {
    "ident": "Yujoepangyeolhwakjeong",
@@ -1469,64 +1457,12 @@
    "term": "<<정지효력>>"
   },
   {
-   "ident": "Je1hang",
-   "term": "<<제1항>>"
-  },
-  {
    "ident": "Je1hanggyeoljeong",
    "term": "<<제1항결정>>"
   },
   {
-   "ident": "Je1hangsongchi",
-   "term": "<<제1항송치>>"
-  },
-  {
    "ident": "Je1hogyeongu",
    "term": "<<제1호경우>>"
-  },
-  {
-   "ident": "Je2hangsongchi",
-   "term": "<<제2항송치>>"
-  },
-  {
-   "ident": "Je2hangjosa",
-   "term": "<<제2항조사>>"
-  },
-  {
-   "ident": "Je32jocheobun",
-   "term": "<<제32조처분>>"
-  },
-  {
-   "ident": "Je4joje1hangehaedang",
-   "term": "<<제4조제1항에해당>>"
-  },
-  {
-   "ident": "Je4joje1hangehaedang1",
-   "term": "<<제4조제1항에해당/1>>"
-  },
-  {
-   "ident": "Je4johaedangsonyeon",
-   "term": "<<제4조해당소년>>"
-  },
-  {
-   "ident": "Je51joisongsayu",
-   "term": "<<제51조이송사유>>"
-  },
-  {
-   "ident": "Je59johyeonggi",
-   "term": "<<제59조형기>>"
-  },
-  {
-   "ident": "Je60jojanggi",
-   "term": "<<제60조장기>>"
-  },
-  {
-   "ident": "Je6jogyeoljeong",
-   "term": "<<제6조결정>>"
-  },
-  {
-   "ident": "Je7jogyeoljeong",
-   "term": "<<제7조결정>>"
   },
   {
    "ident": "Jegongmul",

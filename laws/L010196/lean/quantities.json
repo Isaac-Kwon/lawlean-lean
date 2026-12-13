@@ -1,0 +1,144 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "typed": 6,
+  "typed_denotes": 1,
+  "typed_generic": 5
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A46.I1",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L010196.A46.I1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제21조2항4호해당",
+   "owner": "def:제외게임물",
+   "src": "L010196.A21_5.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010196.A21.P2.I4"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "시정명령기한10일",
+   "owner": "A12_3.N7",
+   "src": "L010196.A12_3.P6",
+   "status": "typed",
+   "stem": "시정명령기한□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "수정사후24시간",
+   "owner": "A21.N4",
+   "src": "L010196.A21.P5",
+   "status": "typed",
+   "stem": "수정사후□",
+   "values": [
+    {
+     "hours": 24,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "수정사후24시간",
+   "owner": "A21.N5",
+   "src": "L010196.A21.P6",
+   "status": "typed",
+   "stem": "수정사후□",
+   "values": [
+    {
+     "hours": 24,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "통보기한7일",
+   "owner": "A21.N6",
+   "src": "L010196.A21.P7",
+   "status": "typed",
+   "stem": "통보기한□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "20시간",
+   "owner": "A24_3.N4",
+   "src": "L010196.A24_3.I3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "hours": 20,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

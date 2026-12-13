@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014041
 open Lawlean Lawlean.Sym
 
-opaque T30il : World → Entity → Prop
 opaque Galeum1 : World → Entity → Prop
 opaque Gaeseon : World → Entity → Prop
 opaque Gaeseonjochi : World → Entity → Prop
@@ -359,8 +358,6 @@ opaque Wibanhaengwijongryo : World → Entity → Entity → Prop
 opaque Jejaecheobun : World → Entity → Entity → Prop
 
 opaque Jecheokgigangyeonggwa : World → Entity → Entity → Prop
-
-opaque T5nyeongyeonggwa : World → Entity → Entity → Prop
 
 opaque Bujeonghanbangbeop : World → Entity → Entity → Prop
 
@@ -1135,7 +1132,7 @@ def A23.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L014041.A23.P1"
     kind := .prohibition
     subject := fun w (x, i, a, e) => (Haengjeongcheong w x)
-    cond := fun w (x, i, a, e) => ((Wibanhaengwi w i) ∧ (Wibanhaengwijongryo w e i) ∧ (T5nyeongyeonggwa w e a))
+    cond := fun w (x, i, a, e) => ((Wibanhaengwi w i) ∧ (Wibanhaengwijongryo w e i) ∧ (Quantity.span .ge ({ years := 5 }) w e a))
     act := fun w (x, i, a, e) => (∀ y : Entity, ((Jejaecheobun3 w a x i) → False)) }
 
 def A23.N2 : NormB (Entity × Entity) :=
@@ -1440,7 +1437,7 @@ def A36.N1 : NormB (Entity × Entity × Entity) :=
     kind := .permission
     subject := fun w (x, y, i) => (Dangsaja w x i)
     cond := fun w (x, y, i) => ((Cheobun w y) ∧ Sym.Object w i y ∧ (Cheobunbateunnal w x y) ∧ (Iuiiteum w x y))
-    act := fun w (x, y, i) => (∃ e : Entity, ((Iuisincheong1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Object w e y ∧ (∃ auto8 : Entity, ((T30il w auto8) ∧ (Sym.timely "요청을 받은 날부터 20일 이내" "L014041.A24.P4" w e auto8))))) }
+    act := fun w (x, y, i) => (∃ e : Entity, ((Iuisincheong1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Object w e y ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { days := 30 })) ∧ (Sym.timely "요청을 받은 날부터 20일 이내" "L014041.A24.P4" w e auto8))))) }
 
 def A36.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L014041.A36.P2"

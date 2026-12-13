@@ -1,0 +1,80 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 2,
+  "typed_denotes": 1,
+  "typed_generic": 1,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수30",
+   "owner": "A8.N1",
+   "src": "L001566.A8.P1.I4.S1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "100분의10",
+   "owner": "A8.N1",
+   "src": "L001566.A8.P1.I4.S1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "den": 100,
+     "num": 10,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수30",
+   "owner": "A8.N1",
+   "src": "L001566.A8.P1.I4.S1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제15조2호3호사유",
+   "owner": "A9.N2",
+   "reason": "digits not understood: '3'",
+   "src": "L001566.A9.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제16조사유",
+   "owner": "A9.N2",
+   "src": "L001566.A9.P2",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001566.A16"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제20조1항1호5호해당",
+   "owner": "A19.N3",
+   "reason": "digits not understood: '5'",
+   "src": "L001566.A19.P3",
+   "status": "unparsed"
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "counts": {
+  "typed": 8,
+  "typed_generic": 8
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조지정선임",
+   "owner": "A6.N3",
+   "src": "L001221.A6.P2",
+   "status": "typed",
+   "stem": "□지정선임",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001221.A5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2조준용",
+   "owner": "A12.N1",
+   "src": "L001221.A12",
+   "status": "typed",
+   "stem": "□준용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001221.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3조준용",
+   "owner": "A12.N1",
+   "src": "L001221.A12",
+   "status": "typed",
+   "stem": "□준용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001221.A3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4조준용",
+   "owner": "A12.N1",
+   "src": "L001221.A12",
+   "status": "typed",
+   "stem": "□준용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001221.A4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조준용",
+   "owner": "A12.N1",
+   "src": "L001221.A12",
+   "status": "typed",
+   "stem": "□준용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001221.A5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조준용",
+   "owner": "A12.N1",
+   "src": "L001221.A12",
+   "status": "typed",
+   "stem": "□준용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001221.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제7조준용",
+   "owner": "A12.N1",
+   "src": "L001221.A12",
+   "status": "typed",
+   "stem": "□준용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001221.A7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조준용",
+   "owner": "A12.N1",
+   "src": "L001221.A12",
+   "status": "typed",
+   "stem": "□준용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001221.A8"
+    }
+   ]
+  }
+ ]
+}

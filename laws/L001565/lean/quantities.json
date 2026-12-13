@@ -1,0 +1,1957 @@
+{
+ "counts": {
+  "index": 2,
+  "kept_kind": 3,
+  "ordinal": 1,
+  "ref_other_law": 1,
+  "ref_unresolved": 4,
+  "typed": 90,
+  "typed_denotes": 12,
+  "typed_generic": 75,
+  "typed_span": 3,
+  "unparsed": 28
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "10년이내종료",
+   "owner": "def:이월공제기간",
+   "src": "L001565.A57.P2",
+   "status": "typed",
+   "stem": "□종료",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "250만원",
+   "owner": "def:양도소득기본공제",
+   "src": "L001565.A103.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 2500000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "단체1비거주자간주",
+   "owner": "A2.N5",
+   "reason": "digits not understood: '1'",
+   "src": "L001565.A2.P4",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항제2항적용",
+   "owner": "A3.N1",
+   "src": "L001565.A3.P1",
+   "status": "typed",
+   "stem": "□□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A3.P1"
+    },
+    {
+     "t": "ref",
+     "uid": "L001565.A3.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항제2항적용",
+   "owner": "A3.N3",
+   "src": "L001565.A3.P3",
+   "status": "typed",
+   "stem": "□□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A3.P1"
+    },
+    {
+     "t": "ref",
+     "uid": "L001565.A3.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "11퍼센트가산",
+   "owner": "A17.N4",
+   "src": "L001565.A17.P3",
+   "status": "typed",
+   "stem": "□가산",
+   "values": [
+    {
+     "den": 100,
+     "num": 11,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "2002년1월1일이후",
+   "owner": "A20_3.N3",
+   "src": "L001565.A20_3.P2",
+   "status": "typed",
+   "stem": "□이후",
+   "values": [
+    {
+     "day": 1,
+     "month": 1,
+     "t": "date",
+     "year": 2002
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제21조1항각호소득",
+   "owner": "A21.N1",
+   "src": "L001565.A21.P1",
+   "status": "typed",
+   "stem": "□각호소득",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A21.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "연금기여금부담금2002이후",
+   "owner": "A22.N2",
+   "reason": "digits not understood: '2002'",
+   "src": "L001565.A22.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3항단서적용",
+   "owner": "A22.N5",
+   "src": "L001565.A22.P4.I1",
+   "status": "typed",
+   "stem": "□단서적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A22.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3항단서적용",
+   "owner": "A22.N7",
+   "src": "L001565.A22.P4.I2",
+   "status": "typed",
+   "stem": "□단서적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A22.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "3주택이상소유",
+   "owner": "A25.N1",
+   "reason": "digits not understood: '3'",
+   "src": "L001565.A25.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "2주택소유",
+   "owner": "A25.N1",
+   "reason": "digits not understood: '2'",
+   "src": "L001565.A25.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "def",
+   "name": "제1호공제액",
+   "owner": "A48.N1",
+   "src": "L001565.A48.P1",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 2,
+   "kind": "def",
+   "name": "제2호공제액",
+   "owner": "A48.N2",
+   "src": "L001565.A48.P1",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연150만원",
+   "owner": "A50.N1",
+   "src": "L001565.A50.P1",
+   "status": "typed",
+   "stem": "연□",
+   "values": [
+    {
+     "t": "money",
+     "won": 1500000
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3호와제6호해당",
+   "owner": "A51.N1",
+   "src": "L001565.A51.P1",
+   "status": "typed",
+   "stem": "□와□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A51.P1.I3"
+    },
+    {
+     "t": "ref",
+     "uid": "L001565.A51.P1.I6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "자산상실비율20이상",
+   "owner": "A58.N1",
+   "reason": "digits not understood: '20'",
+   "src": "L001565.A58.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "자산상실비율20이상",
+   "owner": "A58.N2",
+   "reason": "digits not understood: '20'",
+   "src": "L001565.A58.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항적용",
+   "owner": "A58.N3",
+   "src": "L001565.A58.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A58.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항적용",
+   "owner": "A58.N7",
+   "src": "L001565.A58.P6",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A58.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항적용",
+   "owner": "A58.N8",
+   "src": "L001565.A58.P7",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A58.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호세액",
+   "owner": "A62.N1",
+   "src": "L001565.A62",
+   "status": "typed",
+   "stem": "□세액",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A62.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2호세액",
+   "owner": "A62.N1",
+   "src": "L001565.A62",
+   "status": "typed",
+   "stem": "□세액",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A62.I2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2호세액",
+   "owner": "A62.N2",
+   "src": "L001565.A62",
+   "status": "typed",
+   "stem": "□세액",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A62.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "세액1",
+   "owner": "A64.N1",
+   "src": "L001565.A64.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "세액2",
+   "owner": "A64.N1",
+   "src": "L001565.A64.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "200만원",
+   "owner": "A64_2.N2",
+   "src": "L001565.A64_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 2000000
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "기한2개월",
+   "owner": "A69.N1",
+   "src": "L001565.A69.P1",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "months": 2,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "보유기간미만2년",
+   "owner": "A69.N4",
+   "src": "L001565.A69.P3",
+   "status": "typed",
+   "stem": "보유기간미만□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "세율제1호적용",
+   "owner": "A69.N4",
+   "ref": {
+    "item": 1
+   },
+   "src": "L001565.A69.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "다음연도5월1일",
+   "owner": "A70_2.N2",
+   "src": "L001565.A70_2.P2",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "day": 1,
+     "month": 5,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "다음연도6월30일",
+   "owner": "A70_2.N2",
+   "src": "L001565.A70_2.P2",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "day": 30,
+     "month": 6,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항적용",
+   "owner": "A73.N2",
+   "src": "L001565.A73.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A73.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항적용",
+   "owner": "A73.N3",
+   "src": "L001565.A73.P3",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A73.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항적용",
+   "owner": "A73.N4",
+   "src": "L001565.A73.P4",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A73.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1월5월사이",
+   "owner": "A74.N2",
+   "reason": "digits not understood: '1월5'",
+   "src": "L001565.A74.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1월5월사이",
+   "owner": "A74.N5",
+   "reason": "digits not understood: '1월5'",
+   "src": "L001565.A74.P5",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "과세기간말다음연도2월10일이내",
+   "owner": "A78.N1",
+   "src": "L001565.A78.P1",
+   "status": "typed",
+   "stem": "과세기간말다음연도□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 10,
+      "month": 2,
+      "t": "day"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "가산세율2퍼센트",
+   "owner": "A81_6.N1",
+   "src": "L001565.A81_6.P1",
+   "status": "typed",
+   "stem": "가산세율□",
+   "values": [
+    {
+     "den": 100,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제81조의6증명서류가산세적용",
+   "owner": "A81_10.N5",
+   "src": "L001565.A81_10.P4",
+   "status": "typed",
+   "stem": "□증명서류가산세적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A81_6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제81조의6증명서류가산세적용",
+   "owner": "A81_10.N5",
+   "src": "L001565.A81_10.P4",
+   "status": "typed",
+   "stem": "□증명서류가산세적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A81_6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "국세기본법47조의2",
+   "owner": "A82.N4",
+   "ref": {
+    "art": 47,
+    "branch": 2
+   },
+   "src": "L001565.A82.P3",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "1사업자",
+   "owner": "A87.N3",
+   "reason": "digits not understood: '1'",
+   "src": "L001565.A87.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1세대",
+   "owner": "A89.N2",
+   "src": "L001565.A89.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "세대"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제3호",
+   "owner": "A89.N2",
+   "ref": {
+    "item": 3
+   },
+   "src": "L001565.A89.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제4호우선적용",
+   "owner": "A94.N2",
+   "ref": {
+    "item": 4
+   },
+   "src": "L001565.A94.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제4호",
+   "owner": "A94.N2",
+   "ref": {
+    "item": 4
+   },
+   "src": "L001565.A94.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항제1호다목",
+   "owner": "A99.N4",
+   "src": "L001565.A99.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A99.P1.I1.S3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "20일이상",
+   "owner": "A99.N4",
+   "src": "L001565.A99.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 20,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기한30일이내",
+   "owner": "A99.N5",
+   "src": "L001565.A99.P5",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "고시일로부터30일이내",
+   "owner": "A99_2.N1",
+   "src": "L001565.A99_2.P1",
+   "status": "typed",
+   "stem": "고시일로부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "신청기간만료후30일이내",
+   "owner": "A99_2.N2",
+   "src": "L001565.A99_2.P2",
+   "status": "typed",
+   "stem": "신청기간만료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "250만원",
+   "owner": "A103.N1",
+   "src": "L001565.A103.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 2500000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4항각호해당",
+   "owner": "A104.N5",
+   "src": "L001565.A104.P4",
+   "status": "typed",
+   "stem": "□각호해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A104.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "보유기간2년미만",
+   "owner": "A104.N6",
+   "src": "L001565.A104.P4",
+   "status": "typed",
+   "stem": "보유기간□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "1세대2주택",
+   "owner": "A104.N10",
+   "reason": "digits not understood: '2'",
+   "src": "L001565.A104.P7",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "보유기간2년미만",
+   "owner": "A104.N11",
+   "src": "L001565.A104.P7",
+   "status": "typed",
+   "stem": "보유기간□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제2회이후예정신고",
+   "owner": "A107.N2",
+   "src": "L001565.A107.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제104조1항세율자산",
+   "owner": "A107.N2",
+   "src": "L001565.A107.P2",
+   "status": "typed",
+   "stem": "□세율자산",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A104.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제104조1항8_9호세율자산",
+   "owner": "A107.N2",
+   "reason": "digits not understood: '8_9'",
+   "src": "L001565.A107.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제104조1항11호가목2세율자산",
+   "owner": "A107.N2",
+   "reason": "digits not understood: '2'",
+   "src": "L001565.A107.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제104조1항14호세율자산",
+   "owner": "A107.N2",
+   "src": "L001565.A107.P2",
+   "status": "typed",
+   "stem": "□세율자산",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A104.P1.I14"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "누진세율자산예정신고2회이상",
+   "owner": "A110.N4",
+   "src": "L001565.A110.P4",
+   "status": "typed",
+   "stem": "누진세율자산예정신고□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "누진세율자산예정신고2회이상",
+   "owner": "A110.N4",
+   "src": "L001565.A110.P4",
+   "status": "typed",
+   "stem": "누진세율자산예정신고□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "5월1일부터5월31일까지",
+   "owner": "A115_2.N2",
+   "src": "L001565.A115_2",
+   "status": "typed",
+   "stem": "□부터□",
+   "values": [
+    {
+     "day": 1,
+     "month": 5,
+     "t": "day"
+    },
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 31,
+      "month": 5,
+      "t": "day"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기한30일이내",
+   "owner": "A116.N3",
+   "src": "L001565.A116.P2",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "250만원",
+   "owner": "A118_10.N4",
+   "src": "L001565.A118_10.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 2500000
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "출국후5년이내",
+   "owner": "A118_16.N2",
+   "src": "L001565.A118_16.P2",
+   "status": "typed",
+   "stem": "출국후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "신청기한1년",
+   "owner": "A118_17.N1",
+   "src": "L001565.A118_17.P1",
+   "status": "typed",
+   "stem": "신청기한□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제127조",
+   "owner": "A119_3.N6",
+   "src": "L001565.A119_3.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A127"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사업과세기간2회양도",
+   "owner": "A126_2.N1",
+   "src": "L001565.A126_2.P1",
+   "status": "typed",
+   "stem": "사업과세기간□양도",
+   "values": [
+    {
+     "n": 2,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "양도일사업연도종료3개월내",
+   "owner": "A126_2.N1",
+   "src": "L001565.A126_2.P1",
+   "status": "typed",
+   "stem": "양도일사업연도종료□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "양도일사업연도종료3개월내",
+   "owner": "A126_2.N3",
+   "src": "L001565.A126_2.P3",
+   "status": "typed",
+   "stem": "양도일사업연도종료□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제80조징수",
+   "owner": "A126_2.N4",
+   "src": "L001565.A126_2.P4",
+   "status": "typed",
+   "stem": "□징수",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A80"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "지급기한3개월",
+   "owner": "A131.N1",
+   "src": "L001565.A131.P1",
+   "status": "typed",
+   "stem": "지급기한□",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "지급기한3개월",
+   "owner": "A131.N1",
+   "src": "L001565.A131.P1",
+   "status": "typed",
+   "stem": "지급기한□",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "11월1일과12월31일사이결정",
+   "owner": "A131.N1",
+   "src": "L001565.A131.P1",
+   "status": "typed",
+   "stem": "□과□사이결정",
+   "values": [
+    {
+     "day": 1,
+     "month": 11,
+     "t": "day"
+    },
+    {
+     "day": 31,
+     "month": 12,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "다음연도2월말지급기한",
+   "owner": "A131.N1",
+   "src": "L001565.A131.P1",
+   "status": "typed",
+   "stem": "다음연도□지급기한",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "법인세법67조처분배당",
+   "owner": "A131.N2",
+   "src": "L001565.A131.P2",
+   "status": "typed",
+   "stem": "□처분배당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001563.A67"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "다음연도2월분근로소득",
+   "owner": "A134.N2",
+   "reason": "digits not understood: '2'",
+   "src": "L001565.A134.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "delegated",
+   "name": "제137조등원천징수",
+   "owner": "A134.N2",
+   "src": "L001565.A134.P2",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "다음연도2월분근로소득",
+   "owner": "A134.N3",
+   "reason": "digits not understood: '2'",
+   "src": "L001565.A134.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "12월31일지급간주",
+   "owner": "A135.N1",
+   "src": "L001565.A135.P1",
+   "status": "typed",
+   "stem": "□지급간주",
+   "values": [
+    {
+     "day": 31,
+     "month": 12,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 3,
+   "kind": "prim",
+   "name": "12월분미지급",
+   "owner": "A135.N2",
+   "reason": "digits not understood: '12'",
+   "src": "L001565.A135.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "다음연도2월말일지급간주",
+   "owner": "A135.N2",
+   "src": "L001565.A135.P2",
+   "status": "typed",
+   "stem": "다음연도□지급간주",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "처분결정일로부터3개월",
+   "owner": "A135.N3",
+   "src": "L001565.A135.P3",
+   "status": "typed",
+   "stem": "처분결정일로부터□",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "11월1일과12월31일사이결정",
+   "owner": "A135.N3",
+   "src": "L001565.A135.P3",
+   "status": "typed",
+   "stem": "□과□사이결정",
+   "values": [
+    {
+     "day": 1,
+     "month": 11,
+     "t": "day"
+    },
+    {
+     "day": 31,
+     "month": 12,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2회이상",
+   "owner": "A136.N5",
+   "src": "L001565.A136.P1.I2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "10만원초과",
+   "owner": "A137.N4",
+   "src": "L001565.A137.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 100000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "과세기간다음연도1월분",
+   "owner": "A143_2.N3",
+   "reason": "digits not understood: '1'",
+   "src": "L001565.A143_2.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "과세기간다음연도1월분",
+   "owner": "A143_2.N4",
+   "reason": "digits not understood: '1'",
+   "src": "L001565.A143_2.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "N1적용",
+   "owner": "A143_2.N4",
+   "reason": "digits not understood: '1'",
+   "src": "L001565.A143_2.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "다음연도1월분",
+   "owner": "A143_4.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L001565.A143_4.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "다음연도1월분",
+   "owner": "A143_4.N2",
+   "reason": "digits not understood: '1'",
+   "src": "L001565.A143_4.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "다음연도1월분",
+   "owner": "A143_4.N3",
+   "reason": "digits not understood: '1'",
+   "src": "L001565.A143_4.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항부터제3항",
+   "owner": "A143_4.N6",
+   "src": "L001565.A143_4.P4",
+   "status": "typed",
+   "stem": "□부터□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A143_4.P1"
+    },
+    {
+     "t": "ref",
+     "uid": "L001565.A143_4.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "10만원초과",
+   "owner": "A144_2.N4",
+   "src": "L001565.A144_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 100000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제144조의3신고안함",
+   "owner": "A144_2.N7",
+   "src": "L001565.A144_2.P5",
+   "status": "typed",
+   "stem": "□신고안함",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A144_3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "미지급1월11월",
+   "owner": "A144_5.N1",
+   "reason": "digits not understood: '1월11'",
+   "src": "L001565.A144_5.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "12월31일지급간주",
+   "owner": "A144_5.N1",
+   "src": "L001565.A144_5.P1",
+   "status": "typed",
+   "stem": "□지급간주",
+   "values": [
+    {
+     "day": 31,
+     "month": 12,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "12월분미지급",
+   "owner": "A144_5.N2",
+   "reason": "digits not understood: '12'",
+   "src": "L001565.A144_5.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "다음연도2월말일지급간주",
+   "owner": "A144_5.N2",
+   "src": "L001565.A144_5.P2",
+   "status": "typed",
+   "stem": "다음연도□지급간주",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "퇴직후60일이내입금",
+   "owner": "A146.N2",
+   "src": "L001565.A146.P2",
+   "status": "typed",
+   "stem": "퇴직후□입금",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1월11월퇴직",
+   "owner": "A147.N1",
+   "reason": "digits not understood: '1월11'",
+   "src": "L001565.A147.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "과세기간12월31일미지급",
+   "owner": "A147.N1",
+   "src": "L001565.A147.P1",
+   "status": "typed",
+   "stem": "과세기간□미지급",
+   "values": [
+    {
+     "day": 31,
+     "month": 12,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "12월31일지급간주",
+   "owner": "A147.N1",
+   "src": "L001565.A147.P1",
+   "status": "typed",
+   "stem": "□지급간주",
+   "values": [
+    {
+     "day": 31,
+     "month": 12,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "12월퇴직",
+   "owner": "A147.N2",
+   "reason": "digits not understood: '12'",
+   "src": "L001565.A147.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "다음연도2월말일미지급",
+   "owner": "A147.N2",
+   "src": "L001565.A147.P2",
+   "status": "typed",
+   "stem": "다음연도□미지급",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "다음연도2월말일지급간주",
+   "owner": "A147.N2",
+   "src": "L001565.A147.P2",
+   "status": "typed",
+   "stem": "다음연도□지급간주",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제22조1항1호퇴직소득",
+   "owner": "A147.N3",
+   "src": "L001565.A147.P4",
+   "status": "typed",
+   "stem": "□퇴직소득",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A22.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제147조1항2항적용",
+   "owner": "A147.N3",
+   "reason": "digits not understood: '2'",
+   "src": "L001565.A147.P4",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "2024년12월31일이전",
+   "owner": "A150.N2",
+   "src": "L001565.A150.P2",
+   "status": "typed",
+   "stem": "□이전",
+   "values": [
+    {
+     "day": 31,
+     "month": 12,
+     "t": "date",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "2027년12월31일이전",
+   "owner": "A150.N3",
+   "src": "L001565.A150.P3",
+   "status": "typed",
+   "stem": "□이전",
+   "values": [
+    {
+     "day": 31,
+     "month": 12,
+     "t": "date",
+     "year": 2027
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4조제2항예외신탁",
+   "owner": "A155_2.N1",
+   "src": "L001565.A155_2",
+   "status": "typed",
+   "stem": "□예외신탁",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A4.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제127조1항소득금액",
+   "owner": "A155_3.N1",
+   "src": "L001565.A155_3",
+   "status": "typed",
+   "stem": "□소득금액",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A127.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제156조1항적용",
+   "owner": "A156_3.N1",
+   "src": "L001565.A156_3",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A156.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "지급일연도다음연도2월말",
+   "owner": "A156_6.N5",
+   "src": "L001565.A156_6.P4",
+   "status": "typed",
+   "stem": "지급일연도다음연도□",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제156조4제1항해당",
+   "owner": "A156_8.N2",
+   "reason": "digits not understood: '4'",
+   "src": "L001565.A156_8.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제156조4제3항적용",
+   "owner": "A156_8.N3",
+   "reason": "digits not understood: '4'",
+   "src": "L001565.A156_8.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제156조제1항금액",
+   "owner": "A156_9.N1",
+   "src": "L001565.A156_9.P1",
+   "status": "typed",
+   "stem": "□금액",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A156.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "개시일5년전결손",
+   "owner": "A160_2.N1",
+   "src": "L001565.A160_2.P1",
+   "status": "typed",
+   "stem": "개시일□전결손",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "다음연도6월30일",
+   "owner": "A160_3.N3",
+   "src": "L001565.A160_3.P3",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "day": 30,
+     "month": 6,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "다음연도1월10일",
+   "owner": "A160_3.N4",
+   "src": "L001565.A160_3.P4",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "day": 10,
+     "month": 1,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A160_4.N1",
+   "src": "L001565.A160_4.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기한내60일",
+   "owner": "A164_5.N3",
+   "src": "L001565.A164_5.P3",
+   "status": "typed",
+   "stem": "기한내□",
+   "values": [
+    {
+     "days": 60,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항을",
+   "owner": "A170.N2",
+   "src": "L001565.A170.P2",
+   "status": "typed",
+   "stem": "□을",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001565.A170.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "과세기간다음연도2월말",
+   "owner": "A174.N1",
+   "src": "L001565.A174",
+   "status": "typed",
+   "stem": "과세기간다음연도□",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "1개월미만간주",
+   "owner": "A22.P4.I1",
+   "src": "L001565.A22.P4.I1",
+   "status": "typed",
+   "stem": "□간주",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000959
 open Lawlean Lawlean.Sym
 
-opaque «10일» : World → Entity → Prop
 opaque «감독/1» : World → Entity → Prop
 opaque «개발사업허가등/1» : World → Entity → Prop
 opaque «개발사업허가등을받으려는자» : World → Entity → Prop
@@ -41,7 +40,6 @@ opaque «국민경제발전» : World → Entity → Prop
 opaque «권고/1» : World → Entity → Prop
 opaque «권리의무» : World → Entity → Prop
 opaque «근거» : World → Entity → Entity → Prop
-opaque «기간3개월이상» : World → Entity → Prop
 opaque «기간시설» : World → Entity → Prop
 opaque «기능갖춤/1» : World → Entity → Prop
 opaque «기록/1» : World → Entity → Prop
@@ -262,6 +260,12 @@ opaque «협조요청/1» : World → Entity → Prop
 opaque «확인» : World → Entity → Entity → Prop
 opaque «확정허가등/2» : World → Entity → Entity → Prop
 
+opaque «□□교육» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□의무» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+
+opaque «보조금예산관리법22조» : World → Entity → Prop
+
 opaque «국토» : World → Entity → Prop
 
 opaque «재난» : World → Entity → Prop
@@ -447,8 +451,6 @@ opaque «개발사업양도» : World → Entity → Entity → Prop
 opaque «개발사업» : World → Entity → Prop
 
 opaque «분할합병» : World → Entity → Entity → Prop
-
-opaque «제6조의무» : World → Entity → Prop
 
 opaque «승계사유» : World → Entity → Entity → Prop
 
@@ -821,8 +823,6 @@ def «침수방지시설».delegated : Delegated Unit :=
 opaque «소유관리점유자» : World → Entity → Entity → Prop
 
 opaque «유지관리침수방지시설» : World → Entity → Entity → Prop
-
-opaque «제1항정하기» : World → Entity → Entity → Prop
 
 opaque «상습침수지역» : World → Entity → Prop
 
@@ -1743,12 +1743,6 @@ opaque «충당» : World → Entity → Entity → Entity → Prop
 
 opaque «사전협의» : World → Entity → Entity → Prop
 
-opaque «국가재정법45조» : World → Entity → Prop
-
-opaque «국가재정법47조» : World → Entity → Prop
-
-opaque «보조금예산관리법22조» : World → Entity → Prop
-
 opaque «우선조달공급» : World → Entity → Entity → Prop
 
 opaque «재해복구자재» : World → Entity → Prop
@@ -2000,8 +1994,6 @@ opaque «징수» : World → Entity → Entity → Prop
 opaque «대상자고용자» : World → Entity → Prop
 
 opaque «이경우» : World → Entity → Prop
-
-opaque «제1항제2항교육» : World → Entity → Prop
 
 opaque «대통령령위임방재교육» : World → Prop
 def «대통령령위임방재교육».delegated : Delegated Unit :=
@@ -2630,7 +2622,7 @@ def A6_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업시행자 (x 는 개발사업의 허가등을 받은 자)
     subject := fun w (x, e, c) => («사업시행자» w x)
     --| 조건: 개발사업 (x 는 개발사업), 착공 (사건 e 로 사업시행자 x 가 개발사업 c 를 착공함), 준공 (사건 e 로 사업시행자 x 가 개발사업 c 를 준공함), 공사중지 (c 는 해당 개발사업의 전부 또는 일부에 대한 공사 중지)
-    cond := fun w (x, e, c) => (∃ d : Entity, ((«개발사업» w d) ∧ Sym.«대상» w e d ∧ ((«착공» w e d) ∨ («준공» w e d) ∨ (∃ w' : Entity, ((«공사중지/2» w e w') ∧ («기간3개월이상» w e))))))
+    cond := fun w (x, e, c) => (∃ d : Entity, ((«개발사업» w d) ∧ Sym.«대상» w e d ∧ ((«착공» w e d) ∨ («준공» w e d) ∨ (∃ w' : Entity, ((«공사중지/2» w e w') ∧ («기간□» (.bound .ge (.period { months := 3 })) w e))))))
     --| 행위: 통보 (사건 e 는 개체 y 에게 결과를 통보하는 행위), 행정안전부장관 (x 는 행정안전부장관), 관계행정기관장 (x 는 관계행정기관의 장)
     act := fun w (x, e, c) => (∃ f c2 : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«내용» w f c2 ∧ (∃ auto4 : Entity, ((«행정안전부장관» w auto4) ∧ Sym.«상대방» w f auto4)) ∧ (∃ auto5 : Entity, ((«관계행정기관장» w auto5) ∧ Sym.«상대방» w f auto5)))) }
 
@@ -2644,7 +2636,7 @@ def A6_3.N1 : NormB (Entity × Entity) :=
     --| 조건: 개발사업양도 (x 가 사업 y 를 양도함), 사망 (x 는 사망 (사건)), 분할합병 (x 가 y 를 분할·합병함)
     cond := fun w (x, y) => ((«개발사업양도» w x y) ∨ («사망» w x) ∨ («분할합병» w x y))
     --| 행위: 승계 (x 가 y 의 권리ㆍ의무(또는 실적)를 승계한다), 제6조의무 (x 는 제6조 및 제6조의2에 따른 의무)
-    act := fun w (x, y) => (∃ z : Entity, ((«승계/2» w z y) ∧ («제6조의무» w y))) }
+    act := fun w (x, y) => (∃ z : Entity, ((«승계/2» w z y) ∧ («□의무» (.ref "L000959.A6") w y))) }
 
 --| 자연재해대책법 · L000959.A6_3.P2 · 규범 N2 (obligation)
 --| 행정안전부령 위임 항목 포함; 행정안전부장관에게도 통보
@@ -5274,7 +5266,7 @@ def A40_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 승계 (x 가 y 의 권리ㆍ의무(또는 실적)를 승계한다), 사유발생 (사건 s 가 발생한 날 d)
     cond := fun w (x, i, e) => (∃ d : Entity, ((∃ auto41 : Entity, ((«권리의무» w auto41) ∧ («승계» w x i auto41))) ∧ («사유발생» w i d)))
     --| 행위: 신고 (x 가 y 에 대해 신고하는 사건을 나타내는 술어), 행정안전부장관 (x 는 행정안전부장관), 행정안전부령에의한방식, 30일이내 (30일 이내)
-    act := fun w (x, i, e) => (∃ d : Entity, (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto42 : Entity, ((«행정안전부장관» w auto42) ∧ Sym.«상대방» w e auto42)) ∧ (∃ auto43 : Entity, ((«승계사실» w auto43) ∧ Sym.«내용» w e auto43)) ∧ («행정안전부령에의한방식» w e) ∧ (Sym.timely "30일 이내" "L000959.A40_2.P2" w d e)))) }
+    act := fun w (x, i, e) => (∃ d : Entity, (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto42 : Entity, ((«행정안전부장관» w auto42) ∧ Sym.«상대방» w e auto42)) ∧ (∃ auto43 : Entity, ((«승계사실» w auto43) ∧ Sym.«내용» w e auto43)) ∧ («행정안전부령에의한방식» w e) ∧ (Quantity.span .le ({ days := 30 }) w d e)))) }
 
 --| 자연재해대책법 · L000959.A40_2.P3 · 규범 N3 (declaration)
 --| y 는 종전 대행자
@@ -5310,7 +5302,7 @@ def A41.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, t) => ((«재개신고접수» w t x) ∧ («수리여부» w t))
     --| 행위: -
-    act := fun w (x, e, t) => (∃ e2 c : Entity, ((«알림» w e2) ∧ Sym.«행위자» w e2 x ∧ (Sym.«상대방» w e2 t ∧ («신고인» w t)) ∧ Sym.«내용» w e2 c ∧ (∃ auto45 : Entity, ((«10일» w auto45) ∧ («기한내» w e2 t auto45))))) }
+    act := fun w (x, e, t) => (∃ e2 c : Entity, ((«알림» w e2) ∧ Sym.«행위자» w e2 x ∧ (Sym.«상대방» w e2 t ∧ («신고인» w t)) ∧ Sym.«내용» w e2 c ∧ (∃ auto45 : Entity, ((Quantity.denotes w auto45 (.period { days := 10 })) ∧ («기한내» w e2 t auto45))))) }
 
 --| 자연재해대책법 · L000959.A41_2.P1 · 규범 N1 (permission)
 --| 등록기준적합(y) ∧ 준수사항준수(y) 는 점검 내용의 예시이며 조건이 아니다
@@ -5711,7 +5703,7 @@ def A49.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 협의요청 (사건 e 에서 x 가 y 에게 협의를 요청함), 시행청 (x 는 재해복구사업의 시행청), 재해복구사업 (x 는 재해복구사업)
     cond := fun w (x, y, i, e) => ((«협의요청/3» w e y x) ∧ («시행청» w y) ∧ («재해복구사업» w i))
     --| 행위: 회신 (사건 e 로 x 가 협의 내용을 회신함), 협의내용 (c 는 재해영향평가등의 협의 내용 중 사업 x 에 관한 것), 기한15일이내 (사건 a 로부터 사건 e 까지 15일 이내)
-    act := fun w (x, y, i, e) => (∃ e2 c : Entity, ((«회신» w e2 x) ∧ Sym.«내용» w e2 c ∧ («협의내용/1» w c) ∧ (Sym.evaluative2 "협의 요청을 받은 날부터 15일 이내" "L000959.A49.P3" w e e2))) }
+    act := fun w (x, y, i, e) => (∃ e2 c : Entity, ((«회신» w e2 x) ∧ Sym.«내용» w e2 c ∧ («협의내용/1» w c) ∧ (Quantity.span .le ({ days := 15 }) w e e2))) }
 
 --| 자연재해대책법 · L000959.A49_2.P1 · 규범 N1 (permission)
 --| 주체는 행정안전부장관 또는 관계 중앙행정기관의 장; 대상 사업이 지방자치단체 소관 계획 중 대규모이거나 전문성·기술력 요구 사업
@@ -5757,7 +5749,7 @@ def A52.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 지방자치단체장 (x 는 지방자치단체의 장)
     subject := fun w (x, i, k, y) => («지방자치단체장» w x)
     --| 조건: 재해복구보조금 (x 는 중앙행정기관이 재해복구사업을 위하여 지원하는 보조금), 집행잔액 (c 는 사업 k 별 재해복구보조금의 집행 잔액), 재해복구사업 (x 는 재해복구사업), 승인 (행정안전부장관이 계획 c 를 승인한다), 중앙대책본부장 (y 는 중앙재난안전대책본부의 본부장), 국가재정법45조 (예산의 목적 외 사용금지 규정), 국가재정법47조 (예산의 상호 이용 규정), 보조금예산관리법22조 (보조금의 예산 및 관리에 관한 법률 제22조)
-    cond := fun w (x, i, k, y) => (∃ e : Entity, ((«재해복구보조금» w i) ∧ («집행잔액» w i k) ∧ («재해복구사업» w k) ∧ («승인/4» w e x k y) ∧ («중앙대책본부장» w y) ∧ ¬ («국가재정법45조» w x) ∧ ¬ («국가재정법47조» w x) ∧ ¬ («보조금예산관리법22조» w x)))
+    cond := fun w (x, i, k, y) => (∃ e : Entity, ((«재해복구보조금» w i) ∧ («집행잔액» w i k) ∧ («재해복구사업» w k) ∧ («승인/4» w e x k y) ∧ («중앙대책본부장» w y) ∧ ¬ (Quantity.denotes w x (.ref "L010301.A45")) ∧ ¬ (Quantity.denotes w x (.ref "L010301.A47")) ∧ ¬ («보조금예산관리법22조» w x)))
     --| 행위: 충당 (사건 e 에서 집행잔액 c 를 사업 k 에 충당한다), 사업비부족 (x 는 사업비가 부족한 재해복구사업)
     act := fun w (x, i, k, y) => (∃ e : Entity, ((«충당» w e i k) ∧ («사업비부족» w k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -6349,7 +6341,7 @@ def A65.N3 : NormB (Entity × Entity) :=
     --| 주체: 행정안전부장관 (x 는 행정안전부장관)
     subject := fun w (x, k) => («행정안전부장관» w x)
     --| 조건: 필요판단 (x 가 신속한 자연재해 복구를 위해 필요하다고 판단함), 제1항제2항교육 (x 는 제1항과 제2항의 교육)
-    cond := fun w (x, k) => ((OT.evaluative "신속한 자연재해 복구를 위하여 필요하다고 판단하면" "L000959.A50.P1" w x) ∧ («제1항제2항교육» w k))
+    cond := fun w (x, k) => ((OT.evaluative "신속한 자연재해 복구를 위하여 필요하다고 판단하면" "L000959.A50.P1" w x) ∧ («□□교육» (.ref "L000959.A65.P1") (.ref "L000959.A65.P2") w k))
     --| 행위: 전문교육과정운영 (사건 e 는 전문교육과정 k 의 운영)
     act := fun w (x, k) => (∃ e : Entity, ((«전문교육과정운영» w e k) ∧ Sym.«행위자» w e x)) }
 

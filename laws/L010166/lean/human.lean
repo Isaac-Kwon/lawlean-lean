@@ -7,12 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010166
 open Lawlean Lawlean.Sym
 
-opaque «100분의20이상소유» : World → Entity → Entity → Prop
-opaque «2개월이내» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «2년마다» : World → Entity → Prop
-opaque «2주» : World → Entity → Prop
-opaque «7일전» : World → Entity → Prop
 opaque «가치평가체제구축/1» : World → Entity → Prop
 opaque «거래주선/1» : World → Entity → Prop
 opaque «검사계획통지/1» : World → Entity → Prop
@@ -62,9 +56,6 @@ opaque «자료제출협조요청/1» : World → Entity → Prop
 opaque «작성» : World → Entity → Entity → Prop
 opaque «장관» : World → Entity → Prop
 opaque «정보법무회계지원/1» : World → Entity → Prop
-opaque «제12조제5항» : World → Entity → Prop
-opaque «제14조제4항» : World → Entity → Prop
-opaque «제1항경우» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «제한수량» : World → Entity → Entity → Prop
 opaque «조사» : World → Entity → Prop
@@ -94,7 +85,15 @@ opaque «통지기한» : World → Entity → Entity → Prop
 opaque «통지일» : World → Entity → Entity → Prop
 opaque «합병계약서공시/1» : World → Entity → Prop
 opaque «합병공고/1» : World → Entity → Prop
-opaque «합병승인총회7일전부터합병후1개월» : World → Entity → Prop
+
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□소유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «□출입» : Quantity.Value → World → Entity → Entity → Prop
+opaque «합병승인총회□전부터합병후□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+
+opaque «제2호다목해당» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -641,8 +640,6 @@ opaque «주식교환실시» : World → Entity → Entity → Prop
 
 opaque «적용» : World → Entity → Entity → Prop
 
-opaque «제2호다목해당» : World → Entity → Prop
-
 opaque «제4장적용» : World → Entity → Prop
 
 opaque «문서» : World → Entity → Prop
@@ -684,8 +681,6 @@ opaque «관계인» : World → Entity → Prop
 opaque «중소기업자지원센터등관계기관» : World → Entity → Prop
 
 opaque «출입검사공무원» : World → Entity → Prop
-
-opaque «제1항출입» : World → Entity → Entity → Prop
 
 opaque «위임» : World → Entity → Prop
 
@@ -792,7 +787,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 조건: 중소기업자 (x 는 중소기업기본법 제2조에 따른 중소기업자), 사업전환촉진계획 (x 는 중소기업사업전환촉진계획)
     cond := fun w (x, k) => ((«중소기업자» w k) ∧ (∃ p : Entity, («사업전환촉진계획» w p)))
     --| 행위: 사업전환정책추진방향 (x 는 중소기업 사업전환정책의 추진방향에 관한 사항)
-    act := fun w (x, k) => (∃ p : Entity, (∃ e : Entity, ((«수립» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (∀ c : Entity, (((«사업전환정책추진방향» w c) → Sym.«내용» w e c) ∧ («2년마다» w e)))))) }
+    act := fun w (x, k) => (∃ p : Entity, (∃ e : Entity, ((«수립» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (∀ c : Entity, (((«사업전환정책추진방향» w c) → Sym.«내용» w e c) ∧ («□마다» (.period { years := 2 }) w e)))))) }
 
 --| 중소기업 사업전환 촉진에 관한 특별법 · L010166.A4.P2 · 규범 N2 (permission)
 --| y 는 관계중앙행정기관장·시도지사등·중소기업지원기관단체장 중 하나; 선택 관계는 vocab 기호로 처리
@@ -973,7 +968,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업전환촉진계획 (x 는 중소기업사업전환촉진계획)
     cond := fun w (x, i, k) => ((«사업전환촉진계획» w i) ∧ («수립» w i) ∧ («성과관리» w i))
     --| 행위: 실태조사 (e 는 사업전환에 관한 실태조사(중소기업자 대상) 사건)
-    act := fun w (x, i, k) => (∃ e : Entity, ((«실태조사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ auto3 : Entity, ((«2년» w auto3) ∧ («주기» w e auto3))))) }
+    act := fun w (x, i, k) => (∃ e : Entity, ((«실태조사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 2 })) ∧ («주기» w e auto3))))) }
 
 --| 중소기업 사업전환 촉진에 관한 특별법 · L010166.A7.P1 · 규범 N2 (permission)
 def A7.N2 : NormB (Entity × Entity) :=
@@ -1256,7 +1251,7 @@ def A16.N2 : NormB (Entity × Entity) :=
     --| 주체: 승인기업 (사업전환계획 또는 공동사업전환계획의 승인을 받은 중소기업자), 주식교환계약서 (x 는 주식교환계약서)
     subject := fun w (x, c) => ((«승인기업» w x) ∧ («주식교환계약서» w c))
     --| 조건: -
-    cond := fun w (x, c) => («제1항경우» w x)
+    cond := fun w (x, c) => («□경우» (.ref "L010166.A16.P1") w x)
     --| 행위: 주식교환무승인뜻 (x 는 y 에 관한 주주총회 승인 없이 주식교환을 할 수 있다는 뜻)
     act := fun w (x, c) => (∃ e : Entity, ((«주식교환무승인뜻» w e c) ∧ Sym.«행위자» w e x)) }
 
@@ -1267,7 +1262,7 @@ def A16.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 주식회사 (x 는 주식회사), 승인기업 (사업전환계획 또는 공동사업전환계획의 승인을 받은 중소기업자)
     subject := fun w (x, c, e) => ((«주식회사» w x) ∧ («승인기업» w x))
     --| 조건: 주식교환계약서 (x 는 주식교환계약서)
-    cond := fun w (x, c, e) => ((«주식교환계약서» w c) ∧ («작성» w x c) ∧ (∃ auto6 : Entity, ((«2주» w auto6) ∧ («기한내» w c auto6))))
+    cond := fun w (x, c, e) => ((«주식교환계약서» w c) ∧ («작성» w x c) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { weeks := 2 })) ∧ («기한내» w c auto6))))
     --| 행위: 공고 (e 는 공고 사건), 주주 (x 는 회사 y 의 주주), 통지 (e 는 통지 사건)
     act := fun w (x, c, e) => ((∃ e : Entity, ((«공고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) ∨ (∀ y : Entity, ((«주주» w y x) → (∃ e2 : Entity, ((«통지» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 c))))) }
 
@@ -1278,7 +1273,7 @@ def A16.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 주식회사 (x 는 주식회사), 승인기업 (사업전환계획 또는 공동사업전환계획의 승인을 받은 중소기업자)
     subject := fun w (x, y, e, k) => ((«주식회사» w x) ∧ («승인기업» w x))
     --| 조건: 발행주식총수 (c 는 회사 y 의 발행주식총수 중 일부), 주주 (x 는 회사 y 의 주주), 반대의사통지 (사건 e 는 주주 x 가 승인기업에 서면으로 주식교환 반대 의사를 통지한 것)
-    cond := fun w (x, y, e, k) => (∃ s : Entity, ((«발행주식총수» w s x) ∧ («100분의20이상소유» w y s) ∧ («주주» w y x) ∧ (∃ auto7 : Entity, ((«2주» w auto7) ∧ («통지기한» w e auto7))) ∧ («반대의사통지» w e y)))
+    cond := fun w (x, y, e, k) => (∃ s : Entity, ((«발행주식총수» w s x) ∧ («□소유» (.bound .ge (.ratio (mkRat 20 100))) w y s) ∧ («주주» w y x) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { weeks := 2 })) ∧ («통지기한» w e auto7))) ∧ («반대의사통지» w e y)))
     --| 행위: 주식교환불가 (x 는 이 조에 따른 주식교환을 할 수 없는 상태)
     act := fun w (x, y, e, k) => ((«주식교환불가» w k) ∧ Sym.«대상» w k x)
     --| 면제: -
@@ -1318,7 +1313,7 @@ def A18.N3 : NormB (Entity × Entity) :=
     --| 조건: 주식회사인승인기업 (x 는 주식회사인 승인기업), 주주총회소집통지 (사건 e 는 합병결의 주주총회 소집을 주주에게 통지하는 행위)
     cond := fun w (x, e) => (∃ b : Entity, ((«주식회사인승인기업» w b) ∧ («주주총회소집통지/1» w e) ∧ Sym.«행위자» w e x))
     --| 행위: 주주총회소집통지 (사건 e 는 합병결의 주주총회 소집을 주주에게 통지하는 행위)
-    act := fun w (x, e) => (∃ c : Entity, ((«주주총회소집통지/1» w e) ∧ Sym.«내용» w e c ∧ (∃ auto8 : Entity, ((«7일전» w auto8) ∧ («통지일» w c auto8)))))
+    act := fun w (x, e) => (∃ c : Entity, ((«주주총회소집통지/1» w e) ∧ Sym.«내용» w e c ∧ (∃ auto8 : Entity, ((«□전» (.period { days := 7 }) w auto8) ∧ («통지일» w c auto8)))))
     --| 대체 이행: -
     alt := fun w (x, e) => True }
 
@@ -1332,7 +1327,7 @@ def A18.N4 : NormB (Entity × Entity) :=
     --| 조건: 주식회사인승인기업 (x 는 주식회사인 승인기업), 합병계약서공시 (사건 e 는 합병계약서 등을 공시하는 행위, 공시기간 c)
     cond := fun w (x, e) => (∃ b : Entity, ((«주식회사인승인기업» w b) ∧ («합병계약서공시/1» w e) ∧ Sym.«행위자» w e x))
     --| 행위: 합병계약서공시 (사건 e 는 합병계약서 등을 공시하는 행위, 공시기간 c)
-    act := fun w (x, e) => (∃ c : Entity, ((«합병계약서공시/1» w e) ∧ Sym.«내용» w e c ∧ (∃ auto9 : Entity, ((«합병승인총회7일전부터합병후1개월» w auto9) ∧ («공시기간» w c auto9))))) }
+    act := fun w (x, e) => (∃ c : Entity, ((«합병계약서공시/1» w e) ∧ Sym.«내용» w e c ∧ (∃ auto9 : Entity, ((«합병승인총회□전부터합병후□» (.period { days := 7 }) (.period { months := 1 }) w auto9) ∧ («공시기간» w c auto9))))) }
 
 --| 중소기업 사업전환 촉진에 관한 특별법 · L010166.A18.P4 · 규범 N5 (obligation)
 --| 병렬 1/2; 상법 제522조의3 배제; 서면 통지
@@ -1368,7 +1363,7 @@ def A18.N7 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 주식회사인승인기업 (x 는 주식회사인 승인기업), 반대청구 (사건 k 는 승인기업 x 가 제4항 청구를 받은 것), 주주총회결의일 (a 는 합병에 관한 주주총회 결의일)
     cond := fun w (x, k, c, a) => ((«주식회사인승인기업» w x) ∧ («반대청구» w k x) ∧ («주주총회결의일» w a))
     --| 행위: 주식매수기한 (사건 e 는 승인기업 x 가 합병결의일부터 2개월 이내에 주식 c 를 매수함)
-    act := fun w (x, k, c, a) => (∃ e : Entity, ((«주식매수기한/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto10 : Entity, ((«2개월이내» w auto10) ∧ («기한» w e a auto10))))) }
+    act := fun w (x, k, c, a) => (∃ e : Entity, ((«주식매수기한/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.bound .le (.period { months := 2 }))) ∧ («기한» w e a auto10))))) }
 
 --| 중소기업 사업전환 촉진에 관한 특별법 · L010166.A18_2.P1 · 규범 N1 (permission)
 --| 제527조의2제1항 요건(존속회사의 90% 보유 또는 총주주 동의)과 결합된 특례; 원문은 '갈음할 수 있다' 이므로 permission
@@ -1635,7 +1630,7 @@ def A30.N1 : NormB (Entity × Entity) :=
     --| 조건: 주식교환실시 (e 는 x 가 제12조 또는 제14조에 따라 한 주식교환 사건)
     cond := fun w (x, e) => («주식교환실시» w e x)
     --| 행위: 적용 (규정 y 가 기업 x 에 대해 적용됨)
-    act := fun w (x, e) => ((∃ auto12 : Entity, ((«제12조제5항» w auto12) ∧ («적용» w auto12 x))) ∧ (∃ auto13 : Entity, ((«제14조제4항» w auto13) ∧ («적용» w auto13 x)))) }
+    act := fun w (x, e) => ((∃ auto12 : Entity, ((Quantity.denotes w auto12 (.ref "L010166.A12.P5")) ∧ («적용» w auto12 x))) ∧ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.ref "L010166.A14.P4")) ∧ («적용» w auto13 x)))) }
 
 --| 중소기업 사업전환 촉진에 관한 특별법 · L010166.A30_2 · 규범 N1 (constitutive)
 --| 특례적용 제외 규정: 제2조제2호다목 해당 승인기업에 대해 제4장 적용 배제. 제2조제2호다목의 '대통령령으로 정하는 기준'은 하위법령 위임이며 원문에 구체 내용 없음.
@@ -1669,7 +1664,7 @@ def A32.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 출입검사공무원 (제1항에 따라 출입·검사하는 공무원)
     subject := fun w (x, y, i) => («출입검사공무원» w x)
     --| 조건: 제1항출입 (b 가 i 에 따라 출입·검사를 하는 경우의 조건), 검사 (x 는 검사)
-    cond := fun w (x, y, i) => (∃ b : Entity, ((«제1항출입» w b i) ∧ («검사» w b)))
+    cond := fun w (x, y, i) => (∃ b : Entity, ((«□출입» (.ref "L010166.A32.P1") w b i) ∧ («검사» w b)))
     --| 행위: 검사계획통지 (x 가 검사계획을 y 에게 통지함)
     act := fun w (x, y, i) => (∃ e : Entity, ((«검사계획통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))
     --| 면제: 긴급 (긴급한 경우), 증거인멸우려 (증거인멸 등으로 검사목적을 달성할 수 없다고 인정하는 경우)
@@ -1682,7 +1677,7 @@ def A32.N3 : NormB (Entity × Entity) :=
     --| 주체: 출입검사공무원 (제1항에 따라 출입·검사하는 공무원)
     subject := fun w (x, i) => («출입검사공무원» w x)
     --| 조건: 제1항출입 (b 가 i 에 따라 출입·검사를 하는 경우의 조건), 출입검사공무원 (제1항에 따라 출입·검사하는 공무원)
-    cond := fun w (x, i) => (∃ b : Entity, ((«제1항출입» w b i) ∧ («출입검사공무원» w x)))
+    cond := fun w (x, i) => (∃ b : Entity, ((«□출입» (.ref "L010166.A32.P1") w b i) ∧ («출입검사공무원» w x)))
     --| 행위: 증표표시 (x 가 권한을 표시하는 증표 y 를 지님), 증표제시 (x 가 y 를 관계인에게 내보임), 관계인 (관계인)
     act := fun w (x, i) => ((«증표표시» w x i) ∧ (∃ e : Entity, ((«증표제시/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«관계인» w auto14) ∧ Sym.«상대방» w e auto14))))) }
 
@@ -1693,7 +1688,7 @@ def A32.N4 : NormB (Entity × Entity) :=
     --| 주체: 출입검사공무원 (제1항에 따라 출입·검사하는 공무원)
     subject := fun w (x, i) => («출입검사공무원» w x)
     --| 조건: 제1항출입 (b 가 i 에 따라 출입·검사를 하는 경우의 조건), 출입검사공무원 (제1항에 따라 출입·검사하는 공무원)
-    cond := fun w (x, i) => (∃ b : Entity, ((«제1항출입» w b i) ∧ («출입검사공무원» w x)))
+    cond := fun w (x, i) => (∃ b : Entity, ((«□출입» (.ref "L010166.A32.P1") w b i) ∧ («출입검사공무원» w x)))
     --| 행위: 출입검사문서교부 (x 가 출입·검사 문서 y 를 관계인에게 내줌), 관계인 (관계인)
     act := fun w (x, i) => (∃ e d : Entity, ((«출입검사문서교부/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto15 : Entity, ((«관계인» w auto15) ∧ Sym.«상대방» w e auto15)) ∧ Sym.«내용» w e d)) }
 

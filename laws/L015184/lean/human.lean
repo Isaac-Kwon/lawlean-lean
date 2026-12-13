@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L015184
 open Lawlean Lawlean.Sym
 
-opaque «3개월» : World → Entity → Prop
-opaque «6개월» : World → Entity → Prop
 opaque «개인정보등» : World → Entity → Prop
 opaque «검찰총장» : World → Entity → Prop
 opaque «공소불제기결정/1» : World → Entity → Prop
@@ -61,9 +59,6 @@ opaque «임명됨» : World → Entity → Prop
 opaque «자수/2» : World → Entity → Entity → Prop
 opaque «장비요청/1» : World → Entity → Prop
 opaque «재판장/1» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제2조사건관련» : World → Entity → Prop
-opaque «제2조제1항사건» : World → Entity → Prop
 opaque «종사» : World → Entity → Entity → Prop
 opaque «준비/1» : World → Entity → Prop
 opaque «지휘받음/1» : World → Entity → Prop
@@ -75,6 +70,10 @@ opaque «피고인/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Prop
 opaque «필요한경우» : World → Entity → Entity → Prop
 opaque «후보자추천요청» : World → Entity → Prop
+
+opaque «□사건» : Quantity.Value → World → Entity → Prop
+opaque «□사건관련» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -135,8 +134,6 @@ opaque «독립수행» : World → Entity → Prop
 opaque «특별검사직무» : World → Entity → Prop
 
 opaque «증거» : World → Entity → Prop
-
-opaque «제2조사건» : World → Entity → Prop
 
 opaque «공소제기여부결정» : World → Entity → Entity → Prop
 
@@ -245,8 +242,6 @@ opaque «우선» : World → Entity → Entity → Prop
 opaque «제1심선고기한» : World → Entity → Entity → Prop
 
 opaque «상급심선고기한» : World → Entity → Entity → Prop
-
-opaque «기간7일» : World → Entity → Prop
 
 opaque «공개재판» : World → Entity → Prop
 
@@ -610,7 +605,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 소환조사 (x 가 y 를 소환하거나 조사한다)
-    act := fun w (x, y) => (∀ y : Entity, (((«사람» w y) ∧ ¬ («제2조사건관련» w y)) → ¬ («소환조사» w x y))) }
+    act := fun w (x, y) => (∀ y : Entity, (((«사람» w y) ∧ ¬ («□사건관련» (.ref "L015184.A2") w y)) → ¬ («소환조사» w x y))) }
 
 --| 제9회 전국동시지방선거 투표용지 부족 사태 등 국민참정권 침해 의혹 진상규명을 위한 특별검사의 임명 등에 관한 법률 · L015184.A7.P3 · 규범 N2 (permission)
 --| 관계 기관 목록 ㆍ 제2조사건관련 자료 한정. 필요 는 불확정 개념 (open texture)
@@ -777,7 +772,7 @@ def A11.N2 : NormB (Entity × Entity) :=
     --| 주체: 특별검사 (x 는 특별검사)
     subject := fun w (x, k) => («특별검사» w x)
     --| 조건: 준비기간만료 (x 의 제1항 준비기간이 만료되었다), 사건 (x 는 소송·수사 사건)
-    cond := fun w (x, k) => ((«준비기간만료» w x) ∧ («사건» w k) ∧ («제2조제1항사건» w k))
+    cond := fun w (x, k) => ((«준비기간만료» w x) ∧ («사건» w k) ∧ («□사건» (.ref "L015184.A2.P1") w k))
     --| 행위: 수사완료 (x 가 사건 y 의 수사를 완료한다)
     act := fun w (x, k) => (∃ e : Entity, ((«수사완료/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -788,7 +783,7 @@ def A11.N3 : NormB (Entity × Entity) :=
     --| 주체: 특별검사 (x 는 특별검사)
     subject := fun w (x, k) => («특별검사» w x)
     --| 조건: -
-    cond := fun w (x, k) => («제2조제1항사건» w k)
+    cond := fun w (x, k) => («□사건» (.ref "L015184.A2.P1") w k)
     --| 행위: 공소여부결정 (x 가 사건 y 에 대해 공소제기 여부를 결정한다)
     act := fun w (x, k) => (∃ e : Entity, ((«공소여부결정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -923,7 +918,7 @@ def A12.N2 : NormB (Entity × Entity) :=
     --| 조건: 특별검사공소사건 (x 는 특별검사가 공소제기한 사건)
     cond := fun w (x, k) => («특별검사공소사건» w k)
     --| 행위: 제1심선고기한 (사건 x 의 제1심 판결선고는 공소제기일부터 6개월 이내), 상급심선고기한 (사건 x 의 제2·3심 판결선고는 전심 판결선고일부터 3개월 이내)
-    act := fun w (x, k) => ((∃ auto6 : Entity, ((«6개월» w auto6) ∧ («제1심선고기한» w k auto6))) ∧ (∃ auto7 : Entity, ((«3개월» w auto7) ∧ («상급심선고기한» w k auto7)))) }
+    act := fun w (x, k) => ((∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { months := 6 })) ∧ («제1심선고기한» w k auto6))) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { months := 3 })) ∧ («상급심선고기한» w k auto7)))) }
 
 --| 제9회 전국동시지방선거 투표용지 부족 사태 등 국민참정권 침해 의혹 진상규명을 위한 특별검사의 임명 등에 관한 법률 · L015184.A12.P2 · 규범 N3 (constitutive)
 --| 제1항 경우의 기간을 7일로 정함
@@ -933,9 +928,9 @@ def A12.N3 : NormB (Entity) :=
     --| 주체: -
     subject := fun w k => True
     --| 조건: 기간7일 (x 는 제1항 경우 형사소송법 해당 조문의 7일 기간)
-    cond := fun w k => ((«제1항» w k) ∧ («기간7일» w k))
+    cond := fun w k => ((Quantity.denotes w k (.ref "L015184.A12.P1")) ∧ («기간□» (.period { days := 7 }) w k))
     --| 행위: 기간7일 (x 는 제1항 경우 형사소송법 해당 조문의 7일 기간)
-    act := fun w k => («기간7일» w k) }
+    act := fun w k => («기간□» (.period { days := 7 }) w k) }
 
 --| 제9회 전국동시지방선거 투표용지 부족 사태 등 국민참정권 침해 의혹 진상규명을 위한 특별검사의 임명 등에 관한 법률 · L015184.A12.P3 · 규범 N4 (obligation)
 def A12.N4 : NormB (Entity × Entity) :=
@@ -1006,7 +1001,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사건처리 (a 는 제2조제1항 각 호의 사건), 공소불제기결정 (x 가 사건 k 에 대해 공소를 제기하지 아니하는 결정을 한 것), 공소제기 (x 가 사건 k 에 대해 공소를 제기한 것), 판결확정 (사건 k 의 판결이 확정된 것)
     cond := fun w (x, k, e) => ((«사건처리» w k) ∧ ((«공소불제기결정» w x k) ∨ («공소제기» w x k) ∨ («판결확정» w k)))
     --| 행위: 보고 (사건 e 로 대상 사항을 대통령에게 서면 보고), 서면 (e 가 서면으로 이루어진 것), 10일이내 (10일 이내), 대통령 (x 는 대통령), 국회 (x 는 국회)
-    act := fun w (x, k, e) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («서면» w e) ∧ (Sym.evaluative2 "10일 이내" "L015184.A13" w e k) ∧ (∀ y : Entity, (((«대통령» w y) ∨ («국회» w y)) → Sym.«상대방» w e y)))) }
+    act := fun w (x, k, e) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («서면» w e) ∧ (Quantity.span .le ({ days := 10 }) w e k) ∧ (∀ y : Entity, (((«대통령» w y) ∨ («국회» w y)) → Sym.«상대방» w e y)))) }
 
 --| 제9회 전국동시지방선거 투표용지 부족 사태 등 국민참정권 침해 의혹 진상규명을 위한 특별검사의 임명 등에 관한 법률 · L015184.A14 · 규범 N1 (permission)
 --| 특별검사보는 특별검사의 명을 받은 경우에 한함. 명을 받았다는 관계는 조건에 명시하지 않음
@@ -1016,7 +1011,7 @@ def A14.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 특별검사 (x 는 특별검사), 특별검사보 (x 는 특별검사보)
     subject := fun w (x, k, e, c) => ((«특별검사» w x) ∨ («특별검사보» w x))
     --| 조건: 사건 (x 는 소송·수사 사건), 수사과정 (c 는 사건 k 의 수사과정 중 피의사실을 제외한 부분), 피의사실 (c 는 사건 k 의 피의사실 (언론브리핑에서 제외됨)), 알권리보장 (행위 e 의 목적은 국민의 알권리 보장이다)
-    cond := fun w (x, k, e, c) => ((«사건» w k) ∧ («제2조제1항사건» w k) ∧ («수사과정» w c k) ∧ ¬ («피의사실» w c k) ∧ («알권리보장» w e k))
+    cond := fun w (x, k, e, c) => ((«사건» w k) ∧ («□사건» (.ref "L015184.A2.P1") w k) ∧ («수사과정» w c k) ∧ ¬ («피의사실» w c k) ∧ («알권리보장» w e k))
     --| 행위: 언론브리핑 (c 는 사건 k 에 대하여 실시되는 언론브리핑의 내용)
     act := fun w (x, k, e, c) => (∃ e c : Entity, ((«언론브리핑/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c)) }
 
@@ -1298,7 +1293,8 @@ def A24.P1 : SanctionB :=
     --| 부과 요건: 비밀누설 (x 가 사건 e 에서 비밀 i 를 누설함 (제10조제1항 위반 행위)), 직무상비밀 (i 는 직무상 알게 된 법령에 따른 비밀)
     trigger := fun w x => (∃ e i : Entity, ((«비밀누설» w e x) ∧ («직무상비밀» w i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 제9회 전국동시지방선거 투표용지 부족 사태 등 국민참정권 침해 의혹 진상규명을 위한 특별검사의 임명 등에 관한 법률 · L015184.A24.P2 · 형벌 (필수, 법원)
 def A24.P2 : SanctionB :=
@@ -1308,7 +1304,8 @@ def A24.P2 : SanctionB :=
     --| 부과 요건: 수사내용공표 (x 가 사건 e 에서 수사내용 i 를 공표하거나 누설함 (제10조제2항 위반 행위)), 수사내용 (i 는 특별검사등의 수사내용)
     trigger := fun w x => (∃ e i : Entity, ((«수사내용공표» w e x) ∧ («수사내용» w i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 제9회 전국동시지방선거 투표용지 부족 사태 등 국민참정권 침해 의혹 진상규명을 위한 특별검사의 임명 등에 관한 법률 · L015184.A24.P3 · 형벌 (필수, 법원)
 def A24.P3 : SanctionB :=
@@ -1318,7 +1315,8 @@ def A24.P3 : SanctionB :=
     --| 부과 요건: 정보보고 (x 가 사건 e 에서 직무 수행 중 알게 된 정보 i 를 소속 기관에 보고함 (제10조제3항 위반 행위)), 직무수행정보 (i 는 파견되어 직무를 수행하는 가운데 알게 된 정보)
     trigger := fun w x => (∃ e i : Entity, ((«정보보고» w e x) ∧ («직무수행정보» w i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 제9회 전국동시지방선거 투표용지 부족 사태 등 국민참정권 침해 의혹 진상규명을 위한 특별검사의 임명 등에 관한 법률 · L015184.A3.P7 · 간주 «특별검사로 임명된 것»
 def A3.P7 : Deeming :=

@@ -1,12 +1,36 @@
 {
  "entries": [
   {
-   "ident": "T30il",
-   "term": "<<30일>>"
+   "ident": "QGyeoljeong",
+   "term": "<<□결정>>"
   },
   {
-   "ident": "T30ilinae",
-   "term": "<<30일이내>>"
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QCheonggu",
+   "term": "<<□청구>>"
+  },
+  {
+   "ident": "QTongsangsilsigwon",
+   "term": "<<□통상실시권>>"
+  },
+  {
+   "ident": "QTongsangsilsigwonja",
+   "term": "<<□통상실시권자>>"
+  },
+  {
+   "ident": "QPumjong",
+   "term": "<<□품종>>"
+  },
+  {
+   "ident": "QHaengwi",
+   "term": "<<□행위>>"
   },
   {
    "ident": "Gaaek",
@@ -249,10 +273,6 @@
    "term": "<<공보게재사항>>"
   },
   {
-   "ident": "Gongbogejaehu2nyeongyeonggwa",
-   "term": "<<공보게재후2년경과>>"
-  },
-  {
    "ident": "Gongbobalhaeng",
    "term": "<<공보발행>>"
   },
@@ -345,12 +365,8 @@
    "term": "<<구성>>"
   },
   {
-   "ident": "Guseong3in",
-   "term": "<<구성3인>>"
-  },
-  {
-   "ident": "Guseong3in1",
-   "term": "<<구성3인/1>>"
+   "ident": "GuseongQ",
+   "term": "<<구성□>>"
   },
   {
    "ident": "Guseongunyeongsahang",
@@ -485,12 +501,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan14il1nyeon",
-   "term": "<<기한14일1년>>"
-  },
-  {
-   "ident": "Gihan30il",
-   "term": "<<기한30일>>"
+   "ident": "GihanQQ",
+   "term": "<<기한□□>>"
   },
   {
    "ident": "Gihannae",
@@ -1709,10 +1721,6 @@
    "term": "<<심결확정후>>"
   },
   {
-   "ident": "Simgyeolhwakjeonghu30ilgyeonggwa",
-   "term": "<<심결확정후30일경과>>"
-  },
-  {
    "ident": "Simsa",
    "term": "<<심사>>"
   },
@@ -2477,60 +2485,8 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je131joje1hang",
-   "term": "<<제131조제1항>>"
-  },
-  {
-   "ident": "Je133jo",
-   "term": "<<제133조>>"
-  },
-  {
-   "ident": "Je1hangjeokyong",
-   "term": "<<제1항적용>>"
-  },
-  {
-   "ident": "Je1hangje4hocheonggu",
-   "term": "<<제1항제4호청구>>"
-  },
-  {
-   "ident": "Je1hangcheonggu",
-   "term": "<<제1항청구>>"
-  },
-  {
-   "ident": "Je2hanggyeoljeong",
-   "term": "<<제2항결정>>"
-  },
-  {
    "ident": "Je3ja",
    "term": "<<제3자>>"
-  },
-  {
-   "ident": "Je56jo3hang2hopumjong",
-   "term": "<<제56조3항2호품종>>"
-  },
-  {
-   "ident": "Je5jowiban",
-   "term": "<<제5조위반>>"
-  },
-  {
-   "ident": "Je5johaengwi",
-   "term": "<<제5조행위>>"
-  },
-  {
-   "ident": "Je61joje4hangtongsangsilsigwonja",
-   "term": "<<제61조제4항통상실시권자>>"
-  },
-  {
-   "ident": "Je63joje1hangtongsangsilsigwonja",
-   "term": "<<제63조제1항통상실시권자>>"
-  },
-  {
-   "ident": "Je67jotongsangsilsigwon",
-   "term": "<<제67조통상실시권>>"
-  },
-  {
-   "ident": "Je89jowiban",
-   "term": "<<제89조위반>>"
   },
   {
    "ident": "Jegeocheonggu",
@@ -2777,8 +2733,8 @@
    "term": "<<준용대상규정>>"
   },
   {
-   "ident": "Junyongteukheo3jowiban",
-   "term": "<<준용특허3조위반>>"
+   "ident": "JunyongteukheoQWiban",
+   "term": "<<준용특허□위반>>"
   },
   {
    "ident": "Jungji",
@@ -2983,10 +2939,6 @@
   {
    "ident": "Cheongguiyu",
    "term": "<<청구이유>>"
-  },
-  {
-   "ident": "Cheongguilhu30ilinae",
-   "term": "<<청구일후30일이내>>"
   },
   {
    "ident": "Cheongguiteum",
@@ -3293,10 +3245,6 @@
    "term": "<<특약없음>>"
   },
   {
-   "ident": "Teukheobeop148jo1hojunyong",
-   "term": "<<특허법148조1호준용>>"
-  },
-  {
    "ident": "Pangyeol",
    "term": "<<판결>>"
   },
@@ -3553,8 +3501,8 @@
    "term": "<<품종보호불가정보>>"
   },
   {
-   "ident": "Pumjongbohoseoljeonghu3nyeon",
-   "term": "<<품종보호설정후3년>>"
+   "ident": "PumjongbohoseoljeonghuQ",
+   "term": "<<품종보호설정후□>>"
   },
   {
    "ident": "Pumjongbohoyogeon",
@@ -3757,8 +3705,8 @@
    "term": "<<회부>>"
   },
   {
-   "ident": "Hoeuigaechoeil7iljeonseomyeon1",
-   "term": "<<회의개최일7일전서면/1>>"
+   "ident": "HoeuigaechoeilQJeonseomyeon",
+   "term": "<<회의개최일□전서면>>"
   },
   {
    "ident": "Hyoryeokdongdeung",

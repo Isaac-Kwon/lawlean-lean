@@ -1,0 +1,124 @@
+{
+ "counts": {
+  "ref_other_law": 1,
+  "typed": 6,
+  "typed_denotes": 2,
+  "typed_generic": 3,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항노선지정",
+   "owner": "A12.N2",
+   "src": "L001821.A12.P2",
+   "status": "typed",
+   "stem": "□노선지정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001821.A12.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제33조제4항",
+   "owner": "A34.N3",
+   "src": "L001821.A34.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001821.A33.P4"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "2개월이내",
+   "owner": "A42.N1",
+   "src": "L001821.A42.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 2,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "행정기본법36조적용",
+   "owner": "A71.N5",
+   "ref": {
+    "art": 36
+   },
+   "src": "L001821.A71.P4",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제96조처분",
+   "owner": "A97.N1",
+   "src": "L001821.A97.P1",
+   "status": "typed",
+   "stem": "□처분",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001821.A96"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항제3호",
+   "owner": "A98.N3",
+   "src": "L001821.A98.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001821.A98.P1.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호적용배제",
+   "owner": "A117.N17",
+   "src": "L001821.A117.P5",
+   "status": "typed",
+   "stem": "□적용배제",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001821.A117.P5.I1"
+    }
+   ]
+  }
+ ]
+}

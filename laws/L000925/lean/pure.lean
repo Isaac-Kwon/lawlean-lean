@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000925
 open Lawlean Lawlean.Sym
 
-opaque T3000manwon : World → Entity → Prop
-opaque T300manwon : World → Entity → Prop
-opaque T3nyeon : World → Entity → Prop
 opaque Gosi1 : World → Entity → Prop
 opaque Gukmuhoeuisimui : World → Entity → Prop
 opaque Gukbangbujanggwan : World → Entity → Prop
@@ -258,14 +255,14 @@ def A8.P1 : SanctionB :=
   { src := "L000925", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∃ i : Entity, (Seonjang w x i))
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A8.N1 w (x, i, k)))
-    capOk := fun w x m => (((Jingyeok w x) ∧ (∃ auto1 : Entity, ((T3nyeon w auto1) ∧ (Gihan w x auto1)))) → m ≤ 0) ∧ (((Beolgeum w x) ∧ (∃ auto2 : Entity, ((T3000manwon w auto2) ∧ (Suryang w x auto2)))) → m ≤ 30000000)
+    capOk := fun w x m => (((Jingyeok w x) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 3 })) ∧ (Gihan w x auto1)))) → m ≤ 0) ∧ (((Beolgeum w x) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.money 30000000)) ∧ (Suryang w x auto2)))) → m ≤ 30000000)
     violates := [] }
 
 def A8.P2 : SanctionB :=
   { src := "L000925", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (Ja w x)
     trigger := fun w x => (∃ k : Entity, (Sym.NormB.violatedBy A8.N2 w (x, k)))
-    capOk := fun w x m => (((Beolgeum w x) ∧ (∃ auto3 : Entity, ((T300manwon w auto3) ∧ (Suryang w x auto3)))) → m ≤ 3000000)
+    capOk := fun w x m => (((Beolgeum w x) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.money 3000000)) ∧ (Suryang w x auto3)))) → m ≤ 3000000)
     violates := [] }
 
 end Lawlean.Sym.L000925

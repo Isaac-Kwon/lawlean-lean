@@ -40,7 +40,6 @@ opaque «요청받은기관장» : World → Entity → Prop
 opaque «우선배치/1» : World → Entity → Prop
 opaque «위탁/1» : World → Entity → Prop
 opaque «의견청취/1» : World → Entity → Prop
-opaque «의료법제27조적용배제» : World → Entity → Prop
 opaque «의료행위/3» : World → Entity → Entity → Entity → Prop
 opaque «의무복무기간중» : World → Entity → Prop
 opaque «이경우» : World → Entity → Prop
@@ -49,7 +48,6 @@ opaque «자료요청에따름» : World → Entity → Prop
 opaque «자료정보제공요청/1» : World → Entity → Prop
 opaque «자료정보제공요청받은자» : World → Entity → Prop
 opaque «정책수립시행/1» : World → Entity → Prop
-opaque «제5조의2제1항제5호기관» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «조치/1» : World → Entity → Prop
 opaque «지급/1» : World → Entity → Prop
@@ -65,6 +63,11 @@ opaque «현장조사/1» : World → Entity → Prop
 opaque «현황조사/1» : World → Entity → Prop
 opaque «현황조사결과» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□기관» : Quantity.Value → World → Entity → Prop
+opaque «□적용배제» : Quantity.Value → World → Entity → Prop
+opaque «연속□» : Quantity.Value → World → Entity → Prop
+opaque «통틀어이탈□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «보건의료제공» : World → Entity → Entity → Prop
 
@@ -272,8 +275,6 @@ opaque «부여업무» : World → Entity → Entity → Prop
 
 opaque «명령위반» : World → Entity → Entity → Prop
 
-opaque «통틀어이탈7일이내» : World → Entity → Entity → Prop
-
 opaque «이탈일수» : World → Entity → Entity → Prop
 
 opaque «연장근무명령» : World → Entity → Entity → Entity → Prop
@@ -405,8 +406,6 @@ opaque «징계사유» : World → Entity → Entity → Prop
 opaque «이탈» : World → Entity → Entity → Prop
 
 opaque «허가없음» : World → Entity → Entity → Prop
-
-opaque «연속7일이상» : World → Entity → Prop
 
 opaque «지정근무지역밖의료행위» : World → Entity → Entity → Prop
 
@@ -952,7 +951,7 @@ def A9.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, y, e) => («보건복지부장관» w x)
     --| 조건: 명령위반 (x 가 명령 y 를 위반하였다), 통틀어이탈7일이내 (x 가 의무복무기간 중 통틀어 7일 이내 직장 또는 근무지역 y 를 이탈하였다), 이탈일수 (x 의 이탈일수 y)
-    cond := fun w (x, y, e) => ((«명령위반» w y e) ∧ («통틀어이탈7일이내» w y e) ∧ («이탈일수» w y e))
+    cond := fun w (x, y, e) => ((«명령위반» w y e) ∧ («통틀어이탈□» (.bound .le (.period { days := 7 })) w y e) ∧ («이탈일수» w y e))
     --| 행위: 연장근무명령 (주체 x 가 대상 y 에게 기간 c 만큼 연장 근무를 명한다)
     act := fun w (x, y, e) => («연장근무명령» w x y e) }
 
@@ -1040,7 +1039,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 지급 (x 가 y 에게 보수·수당 등을 지급함 (주체 x, 상대 y, 대상은 별도 개체))
     act := fun w (x, y, i) => (∃ e c : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («군인보수한도» w c)))
     --| 면제: 배치 (x 에 y 를 배치함 (공중보건의사를 기관·시설에 배치))
-    exempt := fun w (x, y, i) => (∃ z : Entity, ((«민간의료기관» w z) ∧ («배치» w z y) ∧ («제5조의2제1항제5호기관» w y))) }
+    exempt := fun w (x, y, i) => (∃ z : Entity, ((«민간의료기관» w z) ∧ («배치» w z y) ∧ («□기관» (.ref "L001786.A5_2.P1.I5") w y))) }
 
 --| 농어촌 등 보건의료를 위한 특별조치법 · L001786.A11.P2 · 규범 N2 (obligation)
 --| 보건복지부장관이 정하는 바에 따라
@@ -1237,7 +1236,7 @@ def A17.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 관할장 (x 는 특별자치시장·특별자치도지사·시장·군수 또는 구청장)
     subject := fun w (x, y, i, k) => («관할장» w x)
     --| 조건: 징계사유 (x 가 사건 e 를 한 행위는 징계사유에 해당), 정당한이유없음 (x 에게 정당한 이유가 없음), 지정근무지역밖의료행위 (x 가 지정받은 근무지역 y 밖에서 의료행위를 함), 범위초과의료행위 (x 가 제19조 범위를 넘어 의료행위를 함), 명령위반 (x 가 명령 y 를 위반하였다), 허가없음 (x 의 이탈에 허가가 없음 (기간 y)), 연속7일이상 (x 의 이탈이 연속 7일 이상), 이탈 (x 가 관할구역 y 를 이탈함)
-    cond := fun w (x, y, i, k) => (∃ e : Entity, ((«징계사유» w e y) ∧ Sym.«행위자» w e y ∧ (((OT.evaluative "정당한 이유 없이" "L001786.A17.P2.I1" w y) ∧ («지정근무지역밖의료행위» w y k)) ∨ («범위초과의료행위» w y) ∨ ((«명령위반» w y k) ∧ («허가없음» w y k) ∧ («연속7일이상» w y) ∧ («이탈» w y k)))))
+    cond := fun w (x, y, i, k) => (∃ e : Entity, ((«징계사유» w e y) ∧ Sym.«행위자» w e y ∧ (((OT.evaluative "정당한 이유 없이" "L001786.A17.P2.I1" w y) ∧ («지정근무지역밖의료행위» w y k)) ∨ («범위초과의료행위» w y) ∨ ((«명령위반» w y k) ∧ («허가없음» w y k) ∧ («연속□» (.bound .ge (.period { days := 7 })) w y) ∧ («이탈» w y k)))))
     --| 행위: 징계사유 (x 가 사건 e 를 한 행위는 징계사유에 해당)
     act := fun w (x, y, i, k) => (∃ e : Entity, ((«징계사유» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 
@@ -1279,7 +1278,7 @@ def A19.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 경미한의료행위, 의료행위 (x 가 사건 e 로 의료행위를 함)
     act := fun w (x, l, e) => (∃ c : Entity, ((«경미한의료행위» w c) ∧ («의료행위/3» w e x c) ∧ Sym.«대상» w e c ∧ Sym.«행위자» w e x))
     --| 면제: -
-    exempt := fun w (x, l, e) => («의료법제27조적용배제» w x) }
+    exempt := fun w (x, l, e) => («□적용배제» (.ref "L001788.A27") w x) }
 
 --| 농어촌 등 보건의료를 위한 특별조치법 · L001786.A20.P1 · 규범 N1 (power)
 --| 제1항 1~3호 각 조건을 선택적으로 열거한 것을 조건식에 OR로 묶음; 조건의 l 은 해당 관할구역을 가리키는 것으로 해석

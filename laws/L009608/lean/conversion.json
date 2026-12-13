@@ -1,20 +1,32 @@
 {
  "entries": [
   {
-   "ident": "T1manbunui1isang",
-   "term": "<<1만분의1이상>>"
+   "ident": "Q",
+   "term": "<<□>>"
   },
   {
-   "ident": "T2junae",
-   "term": "<<2주내>>"
+   "ident": "QGyeoljeong",
+   "term": "<<□결정>>"
   },
   {
-   "ident": "T30ilnae",
-   "term": "<<30일내>>"
+   "ident": "QGyeoljeong12",
+   "term": "<<□결정/1.2>>"
   },
   {
-   "ident": "T5cheonmanwon",
-   "term": "<<5천만원>>"
+   "ident": "QGyeoljeongigeonaQGyeoljeong",
+   "term": "<<□결정이거나□결정>>"
+  },
+  {
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
+  },
+  {
+   "ident": "QSincheong",
+   "term": "<<□신청>>"
+  },
+  {
+   "ident": "QHaengwimokjeok",
+   "term": "<<□행위목적>>"
   },
   {
    "ident": "Gamdok",
@@ -89,8 +101,8 @@
    "term": "<<결정재판/3>>"
   },
   {
-   "ident": "Gyeonggwahu6gaewolinae",
-   "term": "<<경과후6개월이내>>"
+   "ident": "GyeonggwahuQ",
+   "term": "<<경과후□>>"
   },
   {
    "ident": "Gyeongryeok",
@@ -475,10 +487,6 @@
   {
    "ident": "Misuryeong",
    "term": "<<미수령>>"
-  },
-  {
-   "ident": "Minsasosongbeop268jo",
-   "term": "<<민사소송법268조>>"
   },
   {
    "ident": "Minsasosongbeopgeobuganeungmunseo",
@@ -1209,48 +1217,8 @@
    "term": "<<정당>>"
   },
   {
-   "ident": "Je18jojunyong",
-   "term": "<<제18조준용>>"
-  },
-  {
    "ident": "Je1simsusobeopwon",
    "term": "<<제1심수소법원>>"
-  },
-  {
-   "ident": "Je1hanggyeoljeong",
-   "term": "<<제1항결정>>"
-  },
-  {
-   "ident": "Je1hanggyeoljeong1",
-   "term": "<<제1항결정/1>>"
-  },
-  {
-   "ident": "Je1hanggyeoljeongigeonaje3hanggyeoljeong",
-   "term": "<<제1항결정이거나제3항결정>>"
-  },
-  {
-   "ident": "Je1hanggyeongu",
-   "term": "<<제1항경우>>"
-  },
-  {
-   "ident": "Je1hangsincheong",
-   "term": "<<제1항신청>>"
-  },
-  {
-   "ident": "Je1hanghaengwimokjeok",
-   "term": "<<제1항행위목적>>"
-  },
-  {
-   "ident": "Je1hanghaengwimokjeok1",
-   "term": "<<제1항행위목적/1>>"
-  },
-  {
-   "ident": "Je2hanggyeoljeong",
-   "term": "<<제2항결정>>"
-  },
-  {
-   "ident": "Je3josonhaebaesangcheonggu",
-   "term": "<<제3조손해배상청구>>"
   },
   {
    "ident": "Jegongiik",
@@ -1565,8 +1533,8 @@
    "term": "<<총원의범위>>"
   },
   {
-   "ident": "Choegeun3nyeon3geonisang",
-   "term": "<<최근3년3건이상>>"
+   "ident": "ChoegeunQQ",
+   "term": "<<최근□□>>"
   },
   {
    "ident": "Choegeunnaeyeok",
@@ -1675,6 +1643,10 @@
   {
    "ident": "Pilyohadagoinjeong",
    "term": "<<필요하다고인정>>"
+  },
+  {
+   "ident": "HanQ",
+   "term": "<<한□>>"
   },
   {
    "ident": "Hapuibu",

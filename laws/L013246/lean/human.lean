@@ -26,7 +26,6 @@ opaque «관할장/1» : World → Entity → Prop
 opaque «구매요청/1» : World → Entity → Prop
 opaque «구분» : World → Entity → Prop
 opaque «국제협력증진/1» : World → Entity → Prop
-opaque «기한30일이내» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «등급지정관리/1» : World → Entity → Prop
 opaque «모든» : World → Entity → Prop
@@ -82,6 +81,8 @@ opaque «해양수산부령정함» : World → Entity → Prop
 opaque «해제사유대통령령» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
+
+opaque «기한□» : Quantity.Value → World → Entity → Prop
 
 opaque «갯벌» : World → Entity → Prop
 
@@ -280,8 +281,6 @@ def «경미사항».delegated : Delegated Unit :=
   { src := "", instrument := "해양수산부령", what := "관리계획 변경 중 경미한 사항의 범위" }
 
 opaque «해양수산부장관» : World → Entity → Prop
-
-opaque «5년주기» : World → Entity → Entity → Prop
 
 opaque «관리계획내용» : World → Entity → Entity → Prop
 
@@ -1003,7 +1002,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, p, e) => («해양수산부장관» w x)
     --| 조건: 갯벌등 (갯벌 및 그 주변지역), 5년주기 (사건 e 가 5년마다 반복되는 주기임)
-    cond := fun w (x, p, e) => (∃ g : Entity, ((«갯벌등» w g) ∧ («5년주기» w e x)))
+    cond := fun w (x, p, e) => (∃ g : Entity, ((«갯벌등» w g) ∧ (Quantity.span .le ({ years := 5 }) w e x)))
     --| 행위: 기본계획 (x 는 갯벌등의 관리 및 복원에 관한 기본계획)
     act := fun w (x, p, e) => (∃ e : Entity, ((«수립» w e x p) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («기본계획» w p))) }
 
@@ -1479,7 +1478,7 @@ def A10.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 의견청취 (사건 e 가 지역주민·관계 전문가 등의 의견을 들음), 특별한사유 (특별한 사유)
     cond := fun w (x, e, a) => ((«요청받음» w e x) ∧ («의견청취/1» w e) ∧ ¬ (OT.evaluative "특별한 사유" "L013246.A9.P3" w e))
     --| 행위: 해양수산부장관 (x 는 해양수산부장관)
-    act := fun w (x, e, a) => (∃ y : Entity, (∃ f : Entity, ((«의견제시» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («해양수산부장관» w y) ∧ («기한30일이내» w f)))) }
+    act := fun w (x, e, a) => (∃ y : Entity, (∃ f : Entity, ((«의견제시» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («해양수산부장관» w y) ∧ («기한□» (.bound .le (.period { days := 30 })) w f)))) }
 
 --| 갯벌 및 그 주변지역의 지속가능한 관리와 복원에 관한 법률 · L013246.A10.P6 · 규범 N7 (permission)
 def A10.N7 : NormB (Entity × Entity) :=
@@ -1511,7 +1510,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, k, e) => («해양수산부장관» w x)
     --| 조건: 관리구역 (x 는 갯벌관리구역(관리구역)), 관리구역지정 (관리구역 y 가 지정된 사실 (제10조에 따름)), 5년주기 (사건 e 가 5년마다 반복되는 주기임)
-    cond := fun w (x, k, e) => ((«관리구역» w k) ∧ («관리구역지정» w k k) ∧ («5년주기» w e k))
+    cond := fun w (x, k, e) => ((«관리구역» w k) ∧ («관리구역지정» w k k) ∧ (Quantity.span .le ({ years := 5 }) w e k))
     --| 행위: 관리계획 (x 는 관리구역 관리계획(관리계획)), 관리계획수립 (사건 e 가 관리계획 y 를 수립하는 행위)
     act := fun w (x, k, e) => (∃ p : Entity, ((«관리계획» w p) ∧ («관리계획수립» w e p) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ Sym.«내용» w e k)) }
 
@@ -2340,7 +2339,8 @@ def A42.P1.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A17.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 갯벌 및 그 주변지역의 지속가능한 관리와 복원에 관한 법률 · L013246.A38 · 간주 «공무원»
 def A38 : Deeming :=

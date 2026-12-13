@@ -7,15 +7,7 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001563
 open Lawlean Lawlean.Sym
 
-opaque «1000만원» : World → Entity → Prop
-opaque «1000분의5» : World → Entity → Prop
-opaque «100분의1» : World → Entity → Prop
-opaque «100분의80» : World → Entity → Prop
-opaque «10년» : World → Entity → Prop
-opaque «1년초과» : World → Entity → Prop
 opaque «1사업연도» : World → Entity → Prop
-opaque «2000만원» : World → Entity → Prop
-opaque «3년이내기간» : World → Entity → Prop
 opaque «c'» : World → Entity → Prop
 opaque «가맹점명의매출전표/1» : World → Entity → Prop
 opaque «가산세/1» : World → Entity → Prop
@@ -230,18 +222,6 @@ opaque «적용사유» : World → Entity → Prop
 opaque «적용중» : World → Entity → Entity → Prop
 opaque «정관등정함» : World → Entity → Entity → Prop
 opaque «정관사업연도규정» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제1항과제2항적용» : World → Entity → Prop
-opaque «제1항신고» : World → Entity → Prop
-opaque «제1항을적용받는분할신설법인등» : World → Entity → Prop
-opaque «제1항을적용하려는내국법인» : World → Entity → Prop
-opaque «제1항적용받으려함» : World → Entity → Prop
-opaque «제1항제2호적용» : World → Entity → Prop
-opaque «제32조» : World → Entity → Prop
-opaque «제3항적용» : World → Entity → Prop
-opaque «제42조평가로발생» : World → Entity → Prop
-opaque «제64조2항준용분납/1» : World → Entity → Prop
-opaque «제93조국내원천소득» : World → Entity → Prop
 opaque «제외사유» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -313,6 +293,48 @@ opaque «확인/1» : World → Entity → Prop
 opaque «확정신고» : World → Entity → Prop
 opaque «회수사업연도» : World → Entity → Entity → Prop
 
+opaque «□과» : Quantity.Value → World → Entity → Prop
+opaque «□과□적용» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□국내원천소득» : Quantity.Value → World → Entity → Prop
+opaque «□규정» : Quantity.Value → World → Entity → Prop
+opaque «□기간» : Quantity.Value → World → Entity → Prop
+opaque «□단서» : Quantity.Value → World → Entity → Prop
+opaque «□또는□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□미적용» : Quantity.Value → World → Entity → Prop
+opaque «□방법» : Quantity.Value → World → Entity → Prop
+opaque «□사업연도» : Quantity.Value → World → Entity → Prop
+opaque «□서류» : Quantity.Value → World → Entity → Prop
+opaque «□신고» : Quantity.Value → World → Entity → Prop
+opaque «□연결사업연도» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□을적용받는분할신설법인등» : Quantity.Value → World → Entity → Prop
+opaque «□을적용하려는내국법인» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□적용받으려함» : Quantity.Value → World → Entity → Prop
+opaque «□적용배제» : Quantity.Value → World → Entity → Prop
+opaque «□적용신청» : Quantity.Value → World → Entity → Prop
+opaque «□준용분납» : Quantity.Value → World → Entity → Prop
+opaque «□평가» : Quantity.Value → World → Entity → Prop
+opaque «□평가로발생» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «개시후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «분할등기일□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «분할등기일후□균등손금산입» : Quantity.Value → World → Entity → Entity → Prop
+opaque «분할등기일후□균등익금산입» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사업연도□» : Quantity.Value → World → Entity → Prop
+opaque «사업연도기간□» : Quantity.Value → World → Entity → Prop
+opaque «신고기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «연결사업연도□» : Quantity.Value → World → Entity → Prop
+opaque «연결사업연도기간□» : Quantity.Value → World → Entity → Prop
+opaque «연결사업연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «제출기한경과후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «중간예납기간경과후□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «민법32조설립법인» : World → Entity → Prop
+
+opaque «제2호방법» : World → Entity → Prop
+
+opaque «제3호방법» : World → Entity → Prop
+
 opaque «과세요건과절차규정» : World → Entity → Prop
 
 opaque «공정과세» : World → Entity → Prop
@@ -330,8 +352,6 @@ opaque «본인» : World → Entity → Entity → Prop
 opaque «자기주식» : World → Entity → Entity → Prop
 
 opaque «의결권» : World → Entity → Entity → Prop
-
-opaque «민법32조설립법인» : World → Entity → Prop
 
 opaque «특별법설립법인» : World → Entity → Prop
 
@@ -394,8 +414,6 @@ opaque «토지등양도소득» : World → Entity → Entity → Prop
 opaque «수익사업소득» : World → Entity → Entity → Prop
 
 opaque «해당유형» : World → Entity → Entity → Prop
-
-opaque «제1호또는제3호» : World → Entity → Prop
 
 opaque «외국법인토지등양도소득» : World → Entity → Entity → Prop
 
@@ -463,8 +481,6 @@ opaque «국내원천부동산소득외국법인» : World → Entity → Prop
 
 opaque «국내원천부동산등양도소득외국법인» : World → Entity → Prop
 
-opaque «신고기한1개월» : World → Entity → Entity → Prop
-
 opaque «매년사업연도» : World → Entity → Entity → Prop
 
 opaque «법령» : World → Entity → Prop
@@ -480,8 +496,6 @@ opaque «신고기한내이행» : World → Entity → Entity → Prop
 opaque «법령개정사업연도변경» : World → Entity → Prop
 
 opaque «사업연도기간» : World → Entity → Entity → Entity → Prop
-
-opaque «1개월미만» : World → Entity → Prop
 
 opaque «변경된사업연도» : World → Entity → Entity → Prop
 
@@ -641,8 +655,6 @@ opaque «분할차익» : World → Entity → Entity → Prop
 
 opaque «초과금액» : World → Entity → Entity → Prop
 
-opaque «제18조제6호미적용» : World → Entity → Prop
-
 opaque «결손보전충당» : World → Entity → Entity → Prop
 
 opaque «채무» : World → Entity → Prop
@@ -652,8 +664,6 @@ opaque «면제» : World → Entity → Prop
 opaque «준비금» : World → Entity → Entity → Prop
 
 opaque «평가이익» : World → Entity → Prop
-
-opaque «제42조평가» : World → Entity → Prop
 
 opaque «평가로발생» : World → Entity → Entity → Prop
 
@@ -951,8 +961,6 @@ def «대통령령금액».delegated : Delegated Unit :=
 
 opaque «지출금액» : World → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «채권» : World → Entity → Prop
 
 opaque «채권자» : World → Entity → Entity → Prop
@@ -1013,8 +1021,6 @@ opaque «법인세추가납부» : World → Entity → Entity → Prop
 
 opaque «명세서제출» : World → Entity → Entity → Entity → Prop
 
-opaque «제1항적용» : World → Entity → Prop
-
 opaque «비상위험준비금» : World → Entity → Prop
 
 opaque «보험사업내국법인» : World → Entity → Prop
@@ -1059,8 +1065,6 @@ opaque «손금산입사항» : World → Entity → Prop
 def «손금산입사항».delegated : Delegated Unit :=
   { src := "L001563.A32.P3", instrument := "대통령령", what := "해약환급금준비금의 손금산입 및 그 금액의 처리에 필요한 사항" }
 
-opaque «제1항적용신청» : World → Entity → Prop
-
 opaque «해당사업연도» : World → Entity → Prop
 
 opaque «퇴직급여충당금» : World → Entity → Prop
@@ -1099,8 +1103,6 @@ def «유사사업».delegated : Delegated Unit :=
 
 opaque «공사부담금산입» : World → Entity → Entity → Prop
 
-opaque «제1항과» : World → Entity → Prop
-
 opaque «보험금» : World → Entity → Entity → Prop
 
 opaque «보험금지급» : World → Entity → Entity → Prop
@@ -1114,8 +1116,6 @@ opaque «대체취득» : World → Entity → Entity → Prop
 opaque «개량» : World → Entity → Entity → Prop
 
 opaque «보험차익상당액» : World → Entity → Entity → Prop
-
-opaque «제36조2항준용» : World → Prop
 
 opaque «사용계획서제출» : World → Entity → Entity → Prop
 
@@ -1371,10 +1371,6 @@ def «승계가능항목».delegated : Delegated Unit :=
 opaque «지급양도가액» : World → Entity → Entity → Prop
 
 opaque «분할등기일순자산시가» : World → Entity → Entity → Prop
-
-opaque «분할등기일후5년균등익금산입» : World → Entity → Entity → Prop
-
-opaque «분할등기일후5년균등손금산입» : World → Entity → Entity → Prop
 
 opaque «대통령령정함차액요건» : World → Entity → Prop
 def «대통령령정함차액요건».delegated : Delegated Unit :=
@@ -1641,12 +1637,6 @@ opaque «해외사업장» : World → Entity → Prop
 
 opaque «적용하기이전사업연도» : World → Entity → Entity → Prop
 
-opaque «제1호방법» : World → Entity → Prop
-
-opaque «제2호방법» : World → Entity → Prop
-
-opaque «제3호방법» : World → Entity → Prop
-
 opaque «재작성» : World → Entity → Entity → Prop
 
 opaque «기능통화미채택» : World → Entity → Prop
@@ -1698,8 +1688,6 @@ opaque «월수계산» : World → Entity → Entity → Prop
 opaque «월수비례세액» : World → Entity → Entity → Prop
 
 opaque «과세표준월환산» : World → Entity → Entity → Prop
-
-opaque «1년미만사업연도» : World → Entity → Prop
 
 opaque «방법» : World → Entity → Prop
 def «방법».delegated : Delegated Unit :=
@@ -1833,8 +1821,6 @@ opaque «준용과세표준계산» : World → Entity → Entity → Prop
 
 opaque «가중세율» : World → Entity → Prop
 
-opaque «제55조의2적용» : World → Entity → Prop
-
 opaque «양도차익계산» : World → Entity → Entity → Prop
 
 opaque «출연자취득가액승계» : World → Entity → Entity → Prop
@@ -1859,8 +1845,6 @@ opaque «중간예납세액» : World → Entity → Prop
 
 opaque «신설최초사업연도» : World → Entity → Prop
 
-opaque «사업연도기간6개월초과» : World → Entity → Prop
-
 opaque «중간예납면제법인» : World → Entity → Prop
 
 opaque «중소기업소액» : World → Entity → Prop
@@ -1876,8 +1860,6 @@ opaque «중간예납세액분납대상» : World → Entity → Prop
 opaque «납부세무서등» : World → Entity → Entity → Prop
 
 opaque «중간예납기간경과» : World → Entity → Entity → Prop
-
-opaque «제64조2항준용분납» : World → Entity → Entity → Prop
 
 opaque «중간예납세액계산» : World → Entity → Entity → Prop
 
@@ -1975,12 +1957,6 @@ opaque «과세추계» : World → Entity → Prop
 
 opaque «적용배제» : World → Entity → Entity → Prop
 
-opaque «제13조1항1호» : World → Entity → Prop
-
-opaque «제18조의4» : World → Entity → Prop
-
-opaque «제57조규정» : World → Entity → Prop
-
 opaque «대통령령추계» : World → Entity → Prop
 def «대통령령추계».delegated : Delegated Unit :=
   { src := "L001563.A68", instrument := "대통령령", what := "장부 등 멸실 시 추계 방법 및 조건" }
@@ -2022,8 +1998,6 @@ opaque «초과납부» : World → Entity → Prop
 opaque «기한내납부» : World → Entity → Entity → Prop
 
 opaque «중간예납미납» : World → Entity → Entity → Prop
-
-opaque «제63조의2제2항제2호해당» : World → Entity → Prop
 
 opaque «원천징수미이행» : World → Entity → Prop
 
@@ -2104,8 +2078,6 @@ opaque «가산세액» : World → Entity → Entity → Prop
 opaque «산출세액없음» : World → Entity → Prop
 
 opaque «기업업무추진비손금불산입» : World → Entity → Entity → Prop
-
-opaque «제116조단서» : World → Entity → Prop
 
 opaque «법인세액납부» : World → Entity → Entity → Entity → Prop
 
@@ -2225,8 +2197,6 @@ opaque «설립» : World → Entity → Entity → Prop
 
 opaque «사업연도신고» : World → Entity → Entity → Entity → Prop
 
-opaque «사업연도1년이하» : World → Entity → Prop
-
 opaque «납세지» : World → Entity → Entity → Prop
 
 opaque «공동수탁자» : World → Entity → Entity → Prop
@@ -2274,8 +2244,6 @@ opaque «매도하다» : World → Entity → Entity → Prop
 opaque «연결납세방식승인» : World → Entity → Entity → Entity → Prop
 
 opaque «사업연도일치» : World → Entity → Entity → Prop
-
-opaque «연결사업연도기간1년이하» : World → Entity → Prop
 
 opaque «사업연도특례요건» : World → Entity → Entity → Prop
 def «사업연도특례요건».delegated : Delegated Unit :=
@@ -2401,8 +2369,6 @@ opaque «공제등필요사항» : World → Entity → Prop
 def «공제등필요사항».delegated : Delegated Unit :=
   { src := "L001563.A76_13.P4", instrument := "대통령령", what := "결손금·비과세소득·소득공제액의 공제 등에 필요한 사항" }
 
-opaque «제1호의금액» : World → Entity → Entity → Prop
-
 opaque «연결법인별소득계산» : World → Entity → Entity → Prop
 
 opaque «연결조정항목제거» : World → Entity → Entity → Prop
@@ -2497,8 +2463,6 @@ opaque «연결자법인» : World → Entity → Prop
 
 opaque «연결사업연도» : World → Entity → Entity → Prop
 
-opaque «연결사업연도종료후4개월이내» : World → Entity → Entity → Prop
-
 opaque «신고기한연장신청» : World → Entity → Entity → Prop
 
 opaque «연장가능» : World → Entity → Prop
@@ -2506,8 +2470,6 @@ opaque «연장가능» : World → Entity → Prop
 opaque «첨부» : World → Entity → Entity → Prop
 
 opaque «신고서» : World → Entity → Prop
-
-opaque «제60조제2항제1호서류» : World → Entity → Prop
 
 opaque «신고로보는것» : World → Entity → Prop
 
@@ -2517,15 +2479,11 @@ opaque «제출가능» : World → Entity → Entity → Prop
 
 opaque «중간예납기간의특정» : World → Entity → Prop
 
-opaque «연결사업연도6개월초과» : World → Entity → Prop
-
 opaque «연결중간예납세액» : World → Entity → Entity → Prop
 
 opaque «연결중간예납세액납부» : World → Entity → Entity → Entity → Prop
 
 opaque «제2방법적용» : World → Entity → Prop
-
-opaque «중간예납기간경과후2개월이내» : World → Entity → Entity → Prop
 
 opaque «연결납부기한내미납» : World → Entity → Entity → Prop
 
@@ -2614,8 +2572,6 @@ opaque «최초연결사업연도» : World → Entity → Prop
 opaque «직전사업연도중소» : World → Entity → Prop
 
 opaque «중소기업규정적용받지못함» : World → Entity → Entity → Prop
-
-opaque «5년이내연결사업연도» : World → Entity → Entity → Prop
 
 opaque «중소기업연결집단» : World → Entity → Prop
 
@@ -2857,8 +2813,6 @@ opaque «직접신고납부» : World → Entity → Entity → Prop
 
 opaque «준용경정청구기한방법» : World → Entity → Prop
 
-opaque «제73조적용배제» : World → Entity → Prop
-
 opaque «경정청구자» : World → Entity → Prop
 
 opaque «거소» : World → Entity → Entity → Prop
@@ -2973,8 +2927,6 @@ opaque «증여원천징수납부» : World → Entity → Entity → Prop
 
 opaque «신고납부불이행» : World → Entity → Entity → Prop
 
-opaque «제66조준용징수» : World → Entity → Entity → Prop
-
 opaque «대리인» : World → Entity → Entity → Prop
 
 opaque «대리» : World → Entity → Prop
@@ -3008,8 +2960,6 @@ opaque «지방소득세포함조세조약» : World → Entity → Prop
 opaque «지방세반영세율» : World → Entity → Entity → Prop
 
 opaque «낮은세율적용» : World → Entity → Entity → Entity → Prop
-
-opaque «제98조의5해당» : World → Entity → Prop
 
 opaque «외국인» : World → Entity → Prop
 
@@ -3060,8 +3010,6 @@ opaque «수익사업시작» : World → Entity → Entity → Prop
 opaque «신고서제출» : World → Entity → Entity → Entity → Prop
 
 opaque «개시일» : World → Entity → Entity → Prop
-
-opaque «개시후2개월이내» : World → Entity → Entity → Prop
 
 opaque «대통령령서류» : World → Entity → Prop
 def «대통령령서류».delegated : Delegated Unit :=
@@ -3464,7 +3412,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 행위: 내국법인에법인세과세소득 (c 는 사업연도 k 에 내국법인에 법인세가 과세되는 소득), 각사업연도소득 (c 는 사업연도 k 의 소득), 청산소득 (x 는 청산소득(내국법인 청산 과정의 소득)), 토지등양도소득 (c 는 법인 x 의 토지등 양도소득)
     act := fun w (x, k) => (∀ c : Entity, ((«내국법인에법인세과세소득/3» w x k c) ↔ ((«각사업연도소득» w c k) ∨ («청산소득/2» w c x) ∨ («토지등양도소득» w c x))))
     --| 면제: 비영리내국법인 (x 는 비영리내국법인), 제1호또는제3호 (c 가 제3항 제1호 또는 제3호의 사업·수입에 해당함)
-    exempt := fun w (x, k) => ((«비영리내국법인» w x) ∧ ¬ («제1호또는제3호» w k)) }
+    exempt := fun w (x, k) => ((«비영리내국법인» w x) ∧ ¬ («□또는□» (.ref "L001563.A4.P1.I1") (.ref "L001563.A4.P1.I3") w k)) }
 
 --| 법인세법 · L001563.A4.P2 · 규범 N2 (constitutive)
 def A4.N2 : NormB (Entity × Entity) :=
@@ -3568,7 +3516,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k) => True
     --| 행위: 사업연도, 1회계기간 (x 는 법령·정관 등에서 정하는 1회계기간)
-    act := fun w (x, k) => ((«사업연도» w k) ∧ («1회계기간» w k) ∧ («정관등정함» w x k) ∧ ¬ («1년초과» w k))
+    act := fun w (x, k) => ((«사업연도» w k) ∧ («1회계기간» w k) ∧ («정관등정함» w x k) ∧ ¬ (Quantity.denotes w k (.bound .gt (.period { years := 1 }))))
     --| 면제: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조))
     exempt := fun w (x, k) => («법인» w x) }
 
@@ -3605,7 +3553,7 @@ def A6.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 최초소득발생 (사건 e 로 x 의 소득이 최초로 발생함)
     cond := fun w (x, k, a) => («최초소득발생» w a x)
     --| 행위: 신고 (e 는 제60조에 따른 신고이다), 세무서장 (x 는 납세지 관할 세무서장), 사업연도정함 (x 가 사업연도 y 를 따로 정함), 신고기한1개월 (사건 e 가 최초 소득발생일로부터 1개월 이내에 이루어짐)
-    act := fun w (x, k, a) => (∃ e y : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ («세무서장» w y) ∧ («사업연도정함» w x k) ∧ («신고기한1개월» w e a))) }
+    act := fun w (x, k, a) => (∃ e y : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ («세무서장» w y) ∧ («사업연도정함» w x k) ∧ («신고기한□» (.period { months := 1 }) w e a))) }
 
 --| 법인세법 · L001563.A7.P1 · 규범 N1 (obligation)
 --| 직전 사업연도 종료일로부터 3개월 기한은 신고기한내(e)로 표기
@@ -3631,7 +3579,7 @@ def A7.N3 : NormB (Entity × Entity) :=
     --| 행위: 사업연도기간 (기간 g 는 사업연도 개시일 a 부터 b 전날까지의 기간)
     act := fun w (x, g) => (∃ a b : Entity, ((«사업연도기간» w g a b) ∧ («1사업연도» w g)))
     --| 면제: 1개월미만 (기간 g 가 1개월 미만), 변경된사업연도 (사업연도 y 가 변경된 사업연도 g 에 포함됨)
-    exempt := fun w (x, g) => (∃ y : Entity, ((«1개월미만» w g) ∧ («변경된사업연도» w y g))) }
+    exempt := fun w (x, g) => (∃ y : Entity, ((Quantity.denotes w g (.bound .lt (.period { months := 1 }))) ∧ («변경된사업연도» w y g))) }
 
 --| 법인세법 · L001563.A9.P1 · 규범 N1 (constitutive)
 --| 단서 '법인으로 보는 단체' 는 N1 exempt 로, 대통령령 장소는 별도 norm 으로 두지 않고 vocab 법인장소 참조
@@ -3834,7 +3782,7 @@ def A17.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 내국법인 (본점·주사무소 또는 사업의 실질적 관리장소가 국내에 있는 법인)
     subject := fun w (x, c, a) => («내국법인» w x)
     --| 조건: 초과금액 (c 는 제1항제1호 단서에 따른 초과금액), 대통령령금액, 제18조제6호미적용 (c 는 제18조제6호를 적용받지 아니한 금액)
-    cond := fun w (x, c, a) => ((«초과금액» w c x) ∧ («대통령령금액» w c) ∧ («제18조제6호미적용» w c))
+    cond := fun w (x, c, a) => ((«초과금액» w c x) ∧ («대통령령금액» w c) ∧ («□미적용» (.ref "L001563.A18.I6") w c))
     --| 행위: 익금 (x 는 익금), 결손보전충당 (c 는 이후 사업연도에 발생한 결손금의 보전에 충당됨)
     act := fun w (x, c, a) => (¬ («익금» w c) ∧ («결손보전충당» w c a)) }
 
@@ -3848,7 +3796,7 @@ def A18.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 익금산입 (x 는 각 사업연도 소득금액 계산에서 익금에 산입되는 금액), 평가이익 (x 는 자산의 평가이익), 과세소득 (x 는 각 사업연도의 소득으로 이미 과세된 소득(비과세·면제 소득 포함)), 환급금이자 (x 는 국세 또는 지방세 과오납금 환급금에 대한 이자), 부가세매출세액 (x 는 부가가치세의 매출세액), 무상취득자산 (x 는 무상으로 받은 자산(국고보조금등 제외)), 부채감소 (x 는 채무의 면제 또는 소멸로 인한 부채의 감소액), 연결정산수령 (x 는 연결자법인 또는 연결모법인으로부터 제76조의19제2항·제3항에 따라 지급받았거나 지급받을 금액), 감액배당 (x 는 자본준비금 감액으로 받는 배당금액, 한도는 y 주식의 장부가액)
-    act := fun w x => (∃ a : Entity, (¬ («익금산입/2» w x a) ↔ (((«평가이익» w a) ∧ ¬ («제42조평가로발생» w a)) ∨ («과세소득» w a) ∨ («환급금이자» w a) ∨ («부가세매출세액» w a) ∨ («무상취득자산» w a) ∨ («부채감소» w a) ∨ («연결정산수령» w a) ∨ («감액배당» w a x)))) }
+    act := fun w x => (∃ a : Entity, (¬ («익금산입/2» w x a) ↔ (((«평가이익» w a) ∧ ¬ («□평가로발생» (.ref "L001563.A42") w a)) ∨ («과세소득» w a) ∨ («환급금이자» w a) ∨ («부가세매출세액» w a) ∨ («무상취득자산» w a) ∨ («부채감소» w a) ∨ («연결정산수령» w a) ∨ («감액배당» w a x)))) }
 
 --| 법인세법 · L001563.A18_2.P1 · 규범 N1 (constitutive)
 --| 각 사업연도 소득금액 계산 시 익금불산입. 불산입액은 익금불산입률 구간에 따른 합계(c1 아래 P1.I1·I2)
@@ -3971,7 +3919,7 @@ def A19_2.N2 : NormB (Entity) :=
     --| 조건: 구상채권제외 (c 는 채무보증으로 인한 구상채권(제외 대상)), 가지급금특수관계 (c 는 제28조제1항제4호나목 가지급금 등 특수관계인에 대한 채권)
     cond := fun w c => ((«구상채권제외» w c) ∨ («가지급금특수관계» w c))
     --| 행위: 제1항적용 (x 는 제30조제1항을 적용하려는 내국법인)
-    act := fun w c => ¬ («제1항적용» w c) }
+    act := fun w c => ¬ («□적용» (.ref "L001563.A19_2.P1") w c) }
 
 --| 법인세법 · L001563.A19_2.P3 · 규범 N3 (declaration)
 def A19_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -3992,7 +3940,7 @@ def A19_2.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 내국법인 (본점·주사무소 또는 사업의 실질적 관리장소가 국내에 있는 법인)
     subject := fun w (x, d, e, z) => («내국법인» w x)
     --| 조건: 제1항적용신청 (x 는 제1항의 적용을 받으려는 보험회사), 세무서장 (x 는 납세지 관할 세무서장), 관할 (x (법원) 는 사건 y 를 관할한다)
-    cond := fun w (x, d, e, z) => ((«제1항적용신청» w x) ∧ («세무서장» w z) ∧ («관할» w z x))
+    cond := fun w (x, d, e, z) => ((«□적용신청» (.ref "L001563.A19_2.P1") w x) ∧ («세무서장» w z) ∧ («관할» w z x))
     --| 행위: 대손금명세서제출 (사건 e 로 명세서 d 를 세무서장에게 제출)
     act := fun w (x, d, e, z) => (∃ e d : Entity, ((«대손금명세서제출» w e d) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z)) }
 
@@ -4040,11 +3988,11 @@ def A22.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 내국법인 (본점·주사무소 또는 사업의 실질적 관리장소가 국내에 있는 법인)
     subject := fun w (x, i, c, k, a) => («내국법인» w x)
     --| 조건: 내국법인보유자산 (x 는 내국법인이 보유하는 자산), 자산평가손실 (c 는 자산 i 의 평가손실), 사업연도소득계산 (e 는 사업연도 k 의 소득금액을 계산하는 행위), 제42조평가 (x 는 제42조제1항 각 호에 따른 평가(자산·부채의 장부가액 증액 또는 감액))
-    cond := fun w (x, i, c, k, a) => ((«내국법인보유자산» w i) ∧ («보유» w x i) ∧ («자산평가손실» w c i) ∧ («사업연도소득계산» w a k) ∧ ¬ («제42조평가» w c))
+    cond := fun w (x, i, c, k, a) => ((«내국법인보유자산» w i) ∧ («보유» w x i) ∧ («자산평가손실» w c i) ∧ («사업연도소득계산» w a k) ∧ ¬ («□평가» (.ref "L001563.A42") w c))
     --| 행위: 손금산입 (사건 e 로 x 가 소득금액 계산에서 손금에 산입됨)
     act := fun w (x, i, c, k, a) => ¬ (∃ e : Entity, ((«손금산입/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c))
     --| 면제: 제42조평가 (x 는 제42조제1항 각 호에 따른 평가(자산·부채의 장부가액 증액 또는 감액))
-    exempt := fun w (x, i, c, k, a) => («제42조평가» w c) }
+    exempt := fun w (x, i, c, k, a) => («□평가» (.ref "L001563.A42") w c) }
 
 --| 법인세법 · L001563.A23.P1 · 규범 N1 (declaration)
 --| 상각범위액 이하 부분에 한정 (N2 와 결합)
@@ -4264,7 +4212,7 @@ def A27.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 내국법인 (본점·주사무소 또는 사업의 실질적 관리장소가 국내에 있는 법인)
     subject := fun w (x, c, y) => («내국법인» w x)
     --| 조건: 지출 (x 가 비용 c 를 지출함), 비용 (x 는 비용), 업무무관자산 (법인 업무와 직접 관련이 없다고 인정되는 자산), 대통령령자산, 자산취득관리비용 (c 는 자산 a 를 취득·관리함으로써 생긴 비용), 대통령령금액, 제1호해당 (금액 c 가 제27조 제1호에 해당함), 지출금액 (x 는 지출금액), 업무무관지출 (법인 업무와 직접 관련이 없다고 인정되는 지출)
-    cond := fun w (x, c, y) => ((«지출» w x c) ∧ («비용» w c) ∧ ((∃ a : Entity, ((OT.evaluative "해당 법인의 업무와 직접 관련이 없다고 인정되는 자산" "L001563" w a) ∧ («대통령령자산» w a) ∧ («자산취득관리비용» w c a) ∧ («대통령령금액» w c))) ∨ ((«제1호해당» w c) ∧ («지출금액» w c) ∧ (OT.evaluative "해당 법인의 업무와 직접 관련이 없다고 인정되는 지출" "L001563" w c) ∧ («대통령령금액» w c))))
+    cond := fun w (x, c, y) => ((«지출» w x c) ∧ («비용» w c) ∧ ((∃ a : Entity, ((OT.evaluative "해당 법인의 업무와 직접 관련이 없다고 인정되는 자산" "L001563" w a) ∧ («대통령령자산» w a) ∧ («자산취득관리비용» w c a) ∧ («대통령령금액» w c))) ∨ ((«□해당» (.ref "L001563.A27.I1") w c) ∧ («지출금액» w c) ∧ (OT.evaluative "해당 법인의 업무와 직접 관련이 없다고 인정되는 지출" "L001563" w c) ∧ («대통령령금액» w c))))
     --| 행위: 손금산입 (사건 e 로 x 가 소득금액 계산에서 손금에 산입됨), 사업연도소득금액계산 (사건 e 에서 법인 x 의 각 사업연도 소득금액을 계산)
     act := fun w (x, c, y) => (¬ («손금산입» w c y) ∧ («사업연도소득금액계산/1» w y)) }
 
@@ -4311,7 +4259,7 @@ def A30.N4 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001563.A30.P4"
     kind := .obligation
     --| 주체: 내국법인 (본점·주사무소 또는 사업의 실질적 관리장소가 국내에 있는 법인), 제1항적용 (x 는 제30조제1항을 적용하려는 내국법인)
-    subject := fun w (x, d, y, e) => ((«내국법인» w x) ∧ («제1항적용» w x))
+    subject := fun w (x, d, y, e) => ((«내국법인» w x) ∧ («□적용» (.ref "L001563.A30.P1") w x))
     --| 조건: 명세서 (x 는 특수관계인과 거래한 내용에 관한 명세서)
     cond := fun w (x, d, y, e) => («명세서/2» w d x)
     --| 행위: 명세서제출 (e 는 법인 x 가 명세서 d 를 세무서장 y 에게 제출하는 사건), 세무서장 (x 는 납세지 관할 세무서장)
@@ -4372,7 +4320,7 @@ def A32.N3 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001563.A32.P2"
     kind := .obligation
     --| 주체: 제1항적용신청 (x 는 제1항의 적용을 받으려는 보험회사)
-    subject := fun w (x, e, c, y) => («제1항적용신청» w x)
+    subject := fun w (x, e, c, y) => («□적용신청» (.ref "L001563.A32.P1") w x)
     --| 조건: 납세지관할세무서장 (z 는 x 의 납세지 관할 세무서장)
     cond := fun w (x, e, c, y) => (∃ y : Entity, («납세지관할세무서장» w y x))
     --| 행위: 제출 (사건 e 에서 명세서를 세무서장에게 제출), 명세서 (x 는 특수관계인과 거래한 내용에 관한 명세서), 해약환급금준비금 (c 는 보험회사 y 가 보험계약 해약 등에 대비하여 적립하는 해약환급금준비금)
@@ -4440,7 +4388,7 @@ def A35.N5 : NormB (Entity × Entity) :=
   { src := "L001563.A35.P4"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, e) => (∃ y : Entity, ((«제1항을적용하려는내국법인» w y) ∧ (y = x)))
+    subject := fun w (x, e) => (∃ y : Entity, ((«□을적용하려는내국법인» (.ref "L001563.A35.P1") w y) ∧ (y = x)))
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 명세서제출 (e 는 법인 x 가 명세서 d 를 세무서장 y 에게 제출하는 사건), 세무서장 (x 는 납세지 관할 세무서장)
@@ -4466,7 +4414,7 @@ def A37.N3 : NormB (Entity × Entity) :=
     --| 주체: 내국법인 (본점·주사무소 또는 사업의 실질적 관리장소가 국내에 있는 법인)
     subject := fun w (x, d) => («내국법인» w x)
     --| 조건: 제1항과 (제1항과 제2항을 적용하려는 내국법인 (상태 조건)), 명세서 (x 는 특수관계인과 거래한 내용에 관한 명세서)
-    cond := fun w (x, d) => ((«제1항과» w x) ∧ («명세서» w d))
+    cond := fun w (x, d) => ((«□과» (.ref "L001563.A37.P1") w x) ∧ («명세서» w d))
     --| 행위: 명세서제출 (e 는 법인 x 가 명세서 d 를 세무서장 y 에게 제출하는 사건), 세무서장 (x 는 납세지 관할 세무서장)
     act := fun w (x, d) => (∃ e y : Entity, ((«명세서제출/4» w e x d y) ∧ («세무서장» w y))) }
 
@@ -4490,7 +4438,7 @@ def A38.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 내국법인 (본점·주사무소 또는 사업의 실질적 관리장소가 국내에 있는 법인)
     subject := fun w (x, y, i) => («내국법인» w x)
     --| 조건: 관할세무서장 (x 는 납세지 관할 세무서장 (기관))
-    cond := fun w (x, y, i) => ((«제1항과제2항적용» w x) ∧ («관할세무서장» w y x))
+    cond := fun w (x, y, i) => ((«□과□적용» (.ref "L001563.A38.P1") (.ref "L001563.A38.P2") w x) ∧ («관할세무서장» w y x))
     --| 행위: 명세서 (x 는 특수관계인과 거래한 내용에 관한 명세서), 사용계획서제출 (x 가 명세서(또는 사용계획서)를 관할 세무서장에게 제출)
     act := fun w (x, y, i) => (∃ d : Entity, ((«명세서» w d) ∧ («사용계획서제출» w x d) ∧ Sym.«대상» w d y)) }
 
@@ -4670,9 +4618,9 @@ def A42_3.N6 : NormB (Entity) :=
     --| 주체: 보험회사 (x 는 「보험업법」에 따른 보험회사)
     subject := fun w x => («보험회사» w x)
     --| 조건: 보험회사 (x 는 「보험업법」에 따른 보험회사)
-    cond := fun w x => ((«보험회사» w x) ∧ («제3항적용» w x))
+    cond := fun w x => ((«보험회사» w x) ∧ («□적용» (.ref "L001563.A42_3.P3") w x))
     --| 행위: -
-    act := fun w x => ¬ (∃ e : Entity, ((«적용/2» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«제32조» w auto14) ∧ Sym.«대상» w e auto14)))) }
+    act := fun w x => ¬ (∃ e : Entity, ((«적용/2» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.ref "L001563.A32")) ∧ Sym.«대상» w e auto14)))) }
 
 --| 법인세법 · L001563.A43 · 규범 N1 (declaration)
 --| '따른다'는 적용 원칙 선언, 의무·금지 아님
@@ -4803,7 +4751,7 @@ def A44_3.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 합병법인 (x 는 합병에 따라 설립되거나 합병 후 존속하는 법인)
     subject := fun w (x, i, k) => (∃ b : Entity, ((«적격합병을» w b) ∧ («합병법인/2» w b x)))
     --| 조건: 적격합병 (요건을 모두 갖춘 합병), 사유발생 (사건 a 가 발생한 날 k)
-    cond := fun w (x, i, k) => (∃ a : Entity, ((«적격합병» w x) ∧ («사유발생» w a k) ∧ («3년이내기간» w a)))
+    cond := fun w (x, i, k) => (∃ a : Entity, ((«적격합병» w x) ∧ («사유발생» w a k) ∧ («□기간» (.bound .le (.period { years := 3 })) w a)))
     --| 행위: 익금산입 (x 는 각 사업연도 소득금액 계산에서 익금에 산입되는 금액)
     act := fun w (x, i, k) => (∃ e c : Entity, ((«익금산입/2» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -4836,7 +4784,7 @@ def A44_3.N7 : NormB (Entity × Entity) :=
   { src := "L001563.A44_3.P5"
     kind := .obligation
     --| 주체: 제1항적용 (x 는 제30조제1항을 적용하려는 내국법인)
-    subject := fun w (x, d) => («제1항적용» w x)
+    subject := fun w (x, d) => («□적용» (.ref "L001563.A44_3.P1") w x)
     --| 조건: 명세서 (x 는 특수관계인과 거래한 내용에 관한 명세서)
     cond := fun w (x, d) => («명세서» w d)
     --| 행위: 명세서제출 (e 는 법인 x 가 명세서 d 를 세무서장 y 에게 제출하는 사건), 세무서장 (x 는 납세지 관할 세무서장)
@@ -4865,7 +4813,7 @@ def A46_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 분할신설법인등 (x 는 분할로 설립되거나 분할합병의 상대방이 된 법인), 분할법인등 (x 는 분할 후 이전하는 법인과세 신탁재산(분할법인등)), 분할자산승계 (사건 e 에서 x 가 분할법인등 y 의 자산 c 를 승계함), 지급양도가액 (사건 e 에서 분할신설법인등이 분할법인등에 지급한 양도가액 c), 분할등기일순자산시가 (분할법인등 y 의 분할등기일 현재 순자산시가 c), 초과지급 (금액 y 는 손해 x 를 초과하여 지급된 금액)
     cond := fun w (x, y, c, e) => (∃ d : Entity, ((«분할신설법인등» w x) ∧ («분할법인등» w y) ∧ («분할자산승계/4» w e x y c) ∧ (∃ a : Entity, ((«지급양도가액» w a x) ∧ («분할등기일순자산시가» w d y) ∧ («초과지급» w a d)))))
     --| 행위: 차액계상 (e 는 차액 c 를 세무조정계산서에 계상하는 사건), 분할등기일후5년균등익금산입 (사건 e 에서 차액 c 를 분할등기일부터 5년간 균등하게 나누어 익금에 산입함)
-    act := fun w (x, y, c, e) => (∃ f : Entity, ((«차액계상» w f c) ∧ («분할등기일후5년균등익금산입» w e c))) }
+    act := fun w (x, y, c, e) => (∃ f : Entity, ((«차액계상» w f c) ∧ («분할등기일후□균등익금산입» (.period { years := 5 }) w e c))) }
 
 --| 법인세법 · L001563.A46_2.P3 · 규범 N4 (obligation)
 def A46_2.N4 : NormB (Entity × Entity × Entity × Entity) :=
@@ -4876,7 +4824,7 @@ def A46_2.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 분할신설법인등 (x 는 분할로 설립되거나 분할합병의 상대방이 된 법인), 분할법인등 (x 는 분할 후 이전하는 법인과세 신탁재산(분할법인등)), 분할자산승계 (사건 e 에서 x 가 분할법인등 y 의 자산 c 를 승계함), 지급양도가액 (사건 e 에서 분할신설법인등이 분할법인등에 지급한 양도가액 c), 분할등기일순자산시가 (분할법인등 y 의 분할등기일 현재 순자산시가 c), 초과지급 (금액 y 는 손해 x 를 초과하여 지급된 금액), 대통령령정함차액요건
     cond := fun w (x, y, c, e) => (∃ d : Entity, ((«분할신설법인등» w x) ∧ («분할법인등» w y) ∧ («분할자산승계/4» w e x y c) ∧ (∃ a : Entity, ((«지급양도가액» w a x) ∧ («분할등기일순자산시가» w d y) ∧ («초과지급» w a d) ∧ («대통령령정함차액요건» w c)))))
     --| 행위: 분할등기일후5년균등손금산입 (사건 e 에서 차액 c 를 분할등기일부터 5년간 균등하게 나누어 손금에 산입함)
-    act := fun w (x, y, c, e) => («분할등기일후5년균등손금산입» w e c) }
+    act := fun w (x, y, c, e) => («분할등기일후□균등손금산입» (.period { years := 5 }) w e c) }
 
 --| 법인세법 · L001563.A46_3.P1 · 규범 N1 (constitutive)
 --| 제46조의2에도 불구하고 — 제46조의2 적용을 배제하는 우선 효과 (overrides 로 처리 가능)
@@ -4964,7 +4912,7 @@ def A46_3.N7 : NormB (Entity × Entity) :=
   { src := "L001563.A46_3.P5"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, c) => («제1항을적용받는분할신설법인등» w x)
+    subject := fun w (x, c) => («□을적용받는분할신설법인등» (.ref "L001563.A46_3.P1") w x)
     --| 조건: 분할양도자산 (자산 c 는 분할로 양도받은 자산)
     cond := fun w (x, c) => («분할양도자산/1» w c)
     --| 행위: 명세서제출 (e 는 법인 x 가 명세서 d 를 세무서장 y 에게 제출하는 사건)
@@ -5018,7 +4966,7 @@ def A47.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 분할법인 (x 는 분할에 따라 분할되는 법인)
     subject := fun w (x, e, c) => («분할법인» w x)
     --| 조건: 손금산입 (사건 e 로 x 가 소득금액 계산에서 손금에 산입됨), 분할등기일3년이내 (분할등기일부터 3년의 범위에서 대통령령으로 정하는 기간 이내)
-    cond := fun w (x, e, c) => (∃ a e0 : Entity, ((«손금산입» w e0 c) ∧ Sym.«행위자» w e0 x ∧ (Sym.timely "분할등기일부터 3년의 범위에서 대통령령으로 정하는 기간 이내" "L001563.A47.P3" w a e)))
+    cond := fun w (x, e, c) => (∃ a e0 : Entity, ((«손금산입» w e0 c) ∧ Sym.«행위자» w e0 x ∧ («분할등기일□» (.bound .le (.period { years := 3 })) w a e)))
     --| 행위: 익금산입 (x 는 각 사업연도 소득금액 계산에서 익금에 산입되는 금액)
     act := fun w (x, e, c) => (∃ e1 d : Entity, ((«익금산입/2» w e1 d) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 d))
     --| 면제: 부득이사유
@@ -5132,7 +5080,7 @@ def A50.N2 : NormB (Entity × Entity) :=
     --| 조건: 교환취득자산 (x 는 특수관계인 외의 내국법인이 2년 이상 사용하던 동일 종류의 사업용자산), 교환 (x 는 교환계약)
     cond := fun w (x, e) => (∃ y : Entity, ((«교환취득자산» w y) ∧ («교환/3» w e x y)))
     --| 행위: 교환일사업사용 (x 가 교환취득자산 y 를 교환일이 속한 사업연도 종료일까지 자기 사업에 사용함)
-    act := fun w (x, e) => (∃ y : Entity, (∀ d : Entity, ((«교환일사업사용» w x y) → (∃ auto15 : Entity, ((«제1항» w auto15) ∧ («적용» w auto15)))))) }
+    act := fun w (x, e) => (∃ y : Entity, (∀ d : Entity, ((«교환일사업사용» w x y) → (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.ref "L001563.A50.P1")) ∧ («적용» w auto15)))))) }
 
 --| 법인세법 · L001563.A50.P3 · 규범 N3 (obligation)
 --| 대통령령 제출 방법은 delegation
@@ -5142,7 +5090,7 @@ def A50.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 내국법인 (본점·주사무소 또는 사업의 실질적 관리장소가 국내에 있는 법인)
     subject := fun w (x, e, d) => («내국법인» w x)
     --| 조건: -
-    cond := fun w (x, e, d) => («제1항적용받으려함» w x)
+    cond := fun w (x, e, d) => («□적용받으려함» (.ref "L001563.A50.P1") w x)
     --| 행위: 명세서제출 (e 는 법인 x 가 명세서 d 를 세무서장 y 에게 제출하는 사건), 세무서장 (x 는 납세지 관할 세무서장)
     act := fun w (x, e, d) => (∃ e d : Entity, ((«명세서제출/2» w e d) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«세무서장» w auto16) ∧ Sym.«상대방» w e auto16)))) }
 
@@ -5192,7 +5140,7 @@ def A51_2.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => (∃ r : Entity, («비과세면제대상» w r x))
     --| 행위: 제1항적용 (x 는 제30조제1항을 적용하려는 내국법인)
-    act := fun w x => ¬ («제1항적용» w x)
+    act := fun w x => ¬ («□적용» (.ref "L001563.A51_2.P1") w x)
     --| 면제: -
     exempt := fun w x => (∃ r : Entity, ((«배당수령사유» w r x) ∧ («제외사유» w r))) }
 
@@ -5204,7 +5152,7 @@ def A51_2.N3 : NormB (Entity × Entity) :=
     --| 주체: 소득공제배당법인 (x 는 제51조의2제1항 각 호에 해당하는 내국법인)
     subject := fun w (x, e) => («소득공제배당법인» w x)
     --| 조건: -
-    cond := fun w (x, e) => («제1항적용받으려함» w x)
+    cond := fun w (x, e) => («□적용받으려함» (.ref "L001563.A51_2.P1") w x)
     --| 행위: 소득공제신청 (사건 e 는 x 가 소득공제를 신청함)
     act := fun w (x, e) => (∃ e : Entity, ((«소득공제신청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto17 : Entity, ((«소득공제» w auto17) ∧ Sym.«대상» w e auto17)))) }
 
@@ -5343,7 +5291,7 @@ def A53_3.N1 : NormB (Entity × Entity) :=
     --| 행위: 과세표준계산방법 (x 는 과세표준계산방법이다)
     act := fun w (x, m) => («과세표준계산방법» w m)
     --| 면제: 제1호방법 (m 은 제1호의 과세표준계산방법)
-    exempt := fun w (x, m) => ((«최초신고적용이전» w x) ∧ («제1호방법» w m)) }
+    exempt := fun w (x, m) => ((«최초신고적용이전» w x) ∧ («□방법» (.ref "L001563.A53_3.P1.I1") w m)) }
 
 --| 법인세법 · L001563.A53_3.P2 · 규범 N2 (prohibition)
 --| 법인 간 합병 등 대통령령 사유 발생 시 면제
@@ -5379,7 +5327,7 @@ def A55.N2 : NormB (Entity × Entity) :=
     --| 주체: 내국법인 (본점·주사무소 또는 사업의 실질적 관리장소가 국내에 있는 법인)
     subject := fun w (x, c) => («내국법인» w x)
     --| 조건: 1년미만사업연도 (x 는 사업연도 기간이 1년 미만인 사업연도)
-    cond := fun w (x, c) => («1년미만사업연도» w x)
+    cond := fun w (x, c) => («□사업연도» (.bound .lt (.period { years := 1 })) w x)
     --| 행위: 월수비례세액 (c 는 사업연도 x 의 월수를 12로 나눈 수를 제1항 세액에 곱하여 산출된 세액)
     act := fun w (x, c) => («월수비례세액» w x c) }
 
@@ -5445,7 +5393,7 @@ def A57_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업연도, 다음사업연도 (사업연도 k 는 사건 e 가 속하는 사업연도의 다음 연결사업연도), 초과 (금액 k 가 상각범위액 x 를 초과함), 공제한도금액 (c 는 사업연도 k 의 공제한도금액), 공제한도내 (c 는 사업연도 k 의 공제한도금액 내의 금액)
     cond := fun w (x, k, c) => (∃ j : Entity, ((«사업연도» w j) ∧ («다음사업연도» w k j) ∧ («초과» w c k) ∧ («공제한도금액/1» w k) ∧ ¬ («공제한도내» w c k)))
     --| 행위: 이월공제 (c 는 사업연도 k 의 다음 사업연도 이후 이월되어 공제되는 초과 금액), 공제한도내 (c 는 사업연도 k 의 공제한도금액 내의 금액)
-    act := fun w (x, k, c) => (∃ j : Entity, ((«이월공제» w c j) ∧ (∃ auto20 : Entity, ((«10년» w auto20) ∧ («사업연도이내» w j auto20))) ∧ («공제한도내» w c j))) }
+    act := fun w (x, k, c) => (∃ j : Entity, ((«이월공제» w c j) ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.period { years := 10 })) ∧ («사업연도이내» w j auto20))) ∧ («공제한도내» w c j))) }
 
 --| 법인세법 · L001563.A58.P1 · 규범 N1 (power)
 --| 자산의 가액 한도 산식은 act 의 상실가액한도 술어로 옮김
@@ -5600,7 +5548,7 @@ def A62_2.N4 : NormB (Entity) :=
     --| 조건: 가중세율 (x 는 소득세법 제104조제4항 가중세율 적용 경우)
     cond := fun w x => («가중세율» w x)
     --| 행위: 제55조의2적용 (x 에 제55조의2 토지등 양도소득 과세특례 적용)
-    act := fun w x => ¬ («제55조의2적용» w x) }
+    act := fun w x => ¬ («□적용» (.ref "L001563.A55_2") w x) }
 
 --| 법인세법 · L001563.A62_2.P3 · 규범 N5 (declaration)
 def A62_2.N5 : NormB (Entity × Entity) :=
@@ -5652,7 +5600,7 @@ def A63.N1 : NormB (Entity × Entity) :=
   { src := "L001563.A63.P1"
     kind := .obligation
     --| 주체: 내국법인 (본점·주사무소 또는 사업의 실질적 관리장소가 국내에 있는 법인), 사업연도기간6개월초과 (x 는 기간이 6개월을 초과하는 사업연도)
-    subject := fun w (x, k) => ((«내국법인» w x) ∧ («사업연도기간6개월초과» w k) ∧ («내국법인의사업연도» w x k))
+    subject := fun w (x, k) => ((«내국법인» w x) ∧ («사업연도기간□» (.bound .gt (.period { months := 6 })) w k) ∧ («내국법인의사업연도» w x k))
     --| 조건: 신설최초사업연도 (x 는 합병이나 분할에 의하지 아니하고 새로 설립된 법인의 최초 사업연도), 중간예납면제법인 (x 는 중간예납세액 납부의무가 없는 법인 (각 목 또는 제2호에 해당))
     cond := fun w (x, k) => (¬ («신설최초사업연도» w k) ∧ ¬ («중간예납면제법인» w x))
     --| 행위: 납부 (x 가 세액 y 를 납세지 관할 세무서등에 납부한다), 중간예납세액 (x 는 중간예납기간에 대한 법인세액)
@@ -5696,7 +5644,7 @@ def A63.N4 : NormB (Entity × Entity) :=
     --| 조건: 중간예납세액분납대상 (x 는 납부할 중간예납세액이 1천만원을 초과하는 내국법인)
     cond := fun w (x, e) => («중간예납세액분납대상» w x)
     --| 행위: 제64조2항준용분납 (사건 e 는 제64조제2항을 준용한 분납 (x 가 e 를 행함))
-    act := fun w (x, e) => (∃ e : Entity, ((«제64조2항준용분납/1» w e) ∧ Sym.«행위자» w e x)) }
+    act := fun w (x, e) => (∃ e : Entity, ((«□준용분납» (.ref "L001563.A64.P2") w e) ∧ Sym.«행위자» w e x)) }
 
 --| 법인세법 · L001563.A63_2.P1 · 규범 N1 (permission)
 --| 선택지 가운데 하나를 택하는 방식; 공시대상기업집단 법인은 제2호 방법 강제
@@ -5819,7 +5767,7 @@ def A68.N1 : NormB (Entity × Entity) :=
     --| 조건: 과세추계 (x 는 제66조제3항 단서에 따라 법인세 과세표준과 세액을 추계하는 경우)
     cond := fun w (x, y) => («과세추계» w x)
     --| 행위: 제13조1항1호 (제13조제1항제1호 규정 (이월결손금)), 제18조의4 (제18조의4 규정 (외국자회사 수입배당금액 익금불산입)), 제57조규정 (제57조 규정 (외국 납부 세액공제 등)), 적용배제 (x 에 대해 규정 y 를 적용하지 아니함)
-    act := fun w (x, y) => (∀ z : Entity, (((«제13조1항1호» w z) ∨ («제18조의4» w z) ∨ («제57조규정» w z)) → («적용배제» w x z)))
+    act := fun w (x, y) => (∀ z : Entity, (((Quantity.denotes w z (.ref "L001563.A13.P1.I1")) ∨ (Quantity.denotes w z (.ref "L001563.A18_4")) ∨ («□규정» (.ref "L001563.A57") w z)) → («적용배제» w x z)))
     --| 면제: 천재지변등멸실 (천재지변 등으로 장부나 그 밖의 증명서류가 멸실), 대통령령추계
     exempt := fun w (x, y) => ((OT.evaluative "천재지변 등으로 장부나 그 밖의 증명서류가 멸실" "L001563.A68" w x) ∧ («대통령령추계» w x)) }
 
@@ -5896,7 +5844,7 @@ def A71.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 징수 (x 가 대상 y 를 징수한다)
     act := fun w (x, i, k) => («징수» w x k)
     --| 면제: 중간예납세액 (x 는 중간예납기간에 대한 법인세액), 제63조의2제2항제2호해당 (법인 x 가 제63조의2제2항제2호에 해당한다)
-    exempt := fun w (x, i, k) => ¬ ((«중간예납세액» w k) ∧ («중간예납세액을납부하지아니한법인» w i) ∧ («제63조의2제2항제2호해당» w i)) }
+    exempt := fun w (x, i, k) => ¬ ((«중간예납세액» w k) ∧ («중간예납세액을납부하지아니한법인» w i) ∧ («□해당» (.ref "L001563.A63_2.P2.I2") w i)) }
 
 --| 법인세법 · L001563.A71.P3 · 규범 N3 (obligation)
 --| 지체 없이 실행; 원천징수의무자로부터 징수
@@ -5995,7 +5943,7 @@ def A75_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 주주등명세서제출대상 (x 는 제109조제1항 또는 제111조제1항 후단에 따라 주주등의 명세서를 제출하여야 하는 내국법인), 주식등 (법인세법상 주식등), 명세서제출 (e 는 법인 x 가 명세서 d 를 세무서장 y 에게 제출하는 사건), 명세누락 (명세서 d 에 주주등 y 의 명세가 누락됨), 불분명명세 (x 가 제출한 명세서 d 가 대통령령으로 정하는 불분명한 경우에 해당함)
     cond := fun w (x, y, c, d) => ((«주주등명세서제출대상» w x) ∧ («주주등» w y) ∧ («주식등» w c) ∧ (¬ («명세서제출/2» w x d) ∨ («명세누락» w d y) ∨ («불분명명세» w d x)))
     --| 행위: 가산세부과 (x 에게 가산세 금액 k 를 부과(해당 사업연도 법인세액에 더하여 납부))
-    act := fun w (x, y, c, d) => (∃ e : Entity, ((«가산세부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto23 : Entity, ((«1000분의5» w auto23) ∧ Sym.«내용» w e auto23)))) }
+    act := fun w (x, y, c, d) => (∃ e : Entity, ((«가산세부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.ratio (mkRat 5 1000))) ∧ Sym.«내용» w e auto23)))) }
 
 --| 법인세법 · L001563.A75_2.P2 · 규범 N2 (obligation)
 --| 해당 사업연도 법인세액에 더하여 납부
@@ -6007,7 +5955,7 @@ def A75_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 주식등변동상황명세서제출대상 (x 는 제119조에 따라 주식등변동상황명세서를 제출하여야 하는 내국법인), 주식등 (법인세법상 주식등), 명세서제출 (e 는 법인 x 가 명세서 d 를 세무서장 y 에게 제출하는 사건), 변동사항누락 (명세서 d 에 주식등 c 의 변동사항이 누락됨), 불분명명세 (x 가 제출한 명세서 d 가 대통령령으로 정하는 불분명한 경우에 해당함)
     cond := fun w (x, c, d) => ((«주식등변동상황명세서제출대상» w x) ∧ («주식등» w c) ∧ (¬ («명세서제출/2» w x d) ∨ («변동사항누락» w d c) ∨ («불분명명세» w d x)))
     --| 행위: 가산세부과 (x 에게 가산세 금액 k 를 부과(해당 사업연도 법인세액에 더하여 납부))
-    act := fun w (x, c, d) => (∃ e : Entity, ((«가산세부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto24 : Entity, ((«100분의1» w auto24) ∧ Sym.«내용» w e auto24)))) }
+    act := fun w (x, c, d) => (∃ e : Entity, ((«가산세부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.ratio (mkRat 1 100))) ∧ Sym.«내용» w e auto24)))) }
 
 --| 법인세법 · L001563.A75_2.P3 · 규범 N3 (declaration)
 --| 산출세액이 없어도 제1항·제2항 가산세 적용
@@ -6081,7 +6029,7 @@ def A75_4.N4 : NormB (Entity) :=
     --| 조건: 상속증여의무이행 (x 가 상속세 및 증여세법상 보고서 제출·장부 작성 의무를 이행하지 아니하여 가산세가 부과됨)
     cond := fun w x => («상속증여의무이행» w x)
     --| 행위: -
-    act := fun w x => ¬ («제1항제2호적용» w x) }
+    act := fun w x => ¬ («□적용» (.ref "L001563.A75_4.P1.I2") w x) }
 
 --| 법인세법 · L001563.A75_4.P4 · 규범 N5 (declaration)
 --| 제1항 가산세는 산출세액이 없어도 적용
@@ -6115,7 +6063,7 @@ def A75_5.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c) => True
     --| 조건: 기업업무추진비손금불산입 (거래 c 가 제25조제2항에 따라 손금불산입된 기업업무추진비), 제116조단서 (거래 c 가 제116조제2항 각 호 외의 부분 단서에 해당)
-    cond := fun w (x, c) => (∃ k : Entity, ((«기업업무추진비손금불산입» w c k) ∨ («제116조단서» w c)))
+    cond := fun w (x, c) => (∃ k : Entity, ((«기업업무추진비손금불산입» w c k) ∨ («□단서» (.ref "L001563.A116") w c)))
     --| 행위: -
     act := fun w (x, c) => ¬ («가산세적용» w c) }
 
@@ -6187,11 +6135,11 @@ def A75_7.N3 : NormB (Entity × Entity) :=
     --| 주체: 반기별원천징수 (소득세법 제128조제2항에 따라 원천징수세액을 반기별로 납부하는 원천징수의무자)
     subject := fun w (x, i) => («반기별원천징수» w x)
     --| 조건: 일용근로소득 (일용근로자의 근로소득 (소득세법 제164조제1항 단서)), 제출기한경과후1개월이내 (사건 e 가 제출기한 경과 후 1개월 이내에 이루어짐)
-    cond := fun w (x, i) => ((«일용근로소득» w i) ∧ (Sym.evaluative2 "제출기한이 지난 후 1개월 이내" "L001563.A75_7.P1.I1.S1" w x i))
+    cond := fun w (x, i) => ((«일용근로소득» w i) ∧ («제출기한경과후□» (.bound .le (.period { months := 1 })) w x i))
     --| 행위: 가산세 (가산세 부담 대상 c 가 법인 x 에 부과됨)
     act := fun w (x, i) => (∃ c : Entity, ¬ («가산세» w c x))
     --| 면제: 기한내제출 (사건 e 의 제출이 기한 안에 이루어짐), 제출기한경과후1개월이내 (사건 e 가 제출기한 경과 후 1개월 이내에 이루어짐)
-    exempt := fun w (x, i) => ((«기한내제출» w x i) ∧ (Sym.evaluative2 "제출기한이 지난 후 1개월 이내" "L001563.A75_7.P1.I1.S1" w x i)) }
+    exempt := fun w (x, i) => ((«기한내제출» w x i) ∧ («제출기한경과후□» (.bound .le (.period { months := 1 })) w x i)) }
 
 --| 법인세법 · L001563.A75_7.P3 · 규범 N4 (constitutive)
 --| 2027년·2024년 한정 특례 기간 조건은 원문 그대로 두었음
@@ -6334,7 +6282,7 @@ def A75_12.N4 : NormB (Entity × Entity) :=
     --| 조건: 법인과세신탁재산 (x 는 법인과세 신탁재산), 사업연도정함 (x 가 사업연도 y 를 따로 정함)
     cond := fun w (x, y) => ((«법인과세신탁재산» w y) ∧ («사업연도정함» w x y))
     --| 행위: 사업연도1년이하 (기간 x 는 1년을 초과하지 않는다)
-    act := fun w (x, y) => ¬ («사업연도1년이하» w y) }
+    act := fun w (x, y) => ¬ («사업연도□» (.bound .le (.period { years := 1 })) w y) }
 
 --| 법인세법 · L001563.A75_12.P4 · 규범 N5 (constitutive)
 def A75_12.N5 : NormB (Entity) :=
@@ -6463,7 +6411,7 @@ def A76_8.N6 : NormB (Entity) :=
     --| 조건: 연결사업연도 (y 는 연결사업연도 x 의 기간)
     cond := fun w k => («연결사업연도/1» w k)
     --| 행위: 연결사업연도기간1년이하 (연결사업연도 k 의 기간이 1년을 초과하지 않음)
-    act := fun w k => ¬ («연결사업연도기간1년이하» w k) }
+    act := fun w k => ¬ («연결사업연도기간□» (.bound .le (.period { years := 1 })) w k) }
 
 --| 법인세법 · L001563.A76_8.P3 · 규범 N8 (permission)
 --| 대통령령 요건은 delegation 으로 외부화
@@ -6586,7 +6534,7 @@ def A76_11.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 연결자법인변경 (사건 e 로 연결자법인이 변경됨)
     cond := fun w (x, e, k) => ((«연결자법인변경» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 신고 (e 는 제60조에 따른 신고이다), 연결자법인변경 (사건 e 로 연결자법인이 변경됨), 1개월이내 (변경사유가 발생한 날부터 1개월 이내)
-    act := fun w (x, e, k) => (∃ e1 g : Entity, ((«신고» w e1) ∧ Sym.«행위자» w e1 x ∧ (∃ auto26 : Entity, ((«관할지방국세청장» w auto26) ∧ Sym.«상대방» w e1 auto26)) ∧ (∃ auto27 : Entity, ((«연결자법인변경» w auto27) ∧ Sym.«내용» w e1 auto27)) ∧ (Sym.evaluative2 "변경사유가 발생한 날부터 1개월 이내" "L001563.A76_12.P4" w e1 g) ∧ («대통령령방식» w e1))) }
+    act := fun w (x, e, k) => (∃ e1 g : Entity, ((«신고» w e1) ∧ Sym.«행위자» w e1 x ∧ (∃ auto26 : Entity, ((«관할지방국세청장» w auto26) ∧ Sym.«상대방» w e1 auto26)) ∧ (∃ auto27 : Entity, ((«연결자법인변경» w auto27) ∧ Sym.«내용» w e1 auto27)) ∧ (Quantity.span .le ({ months := 1 }) w e1 g) ∧ («대통령령방식» w e1))) }
 
 --| 법인세법 · L001563.A76_12.P1 · 규범 N1 (constitutive)
 def A76_12.N1 : NormB (Entity × Entity) :=
@@ -6619,7 +6567,7 @@ def A76_12.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 연결자법인 (x 는 연결자법인)
     subject := fun w (x, e, a) => («연결자법인» w x)
     --| 조건: 연결자변경 (사건 a 로 연결자법인이 변경됨), 1개월이내 (변경사유가 발생한 날부터 1개월 이내)
-    cond := fun w (x, e, a) => ((«연결자변경» w a x) ∧ (Sym.evaluative2 "변경사유가 발생한 날부터 1개월 이내" "L001563.A76_12.P4" w a e))
+    cond := fun w (x, e, a) => ((«연결자변경» w a x) ∧ (Quantity.span .le ({ months := 1 }) w a e))
     --| 행위: 관할지방국세청장신고 (사건 e 로 변경사유를 관할지방국세청장에게 신고)
     act := fun w (x, e, a) => (∃ e : Entity, («관할지방국세청장신고» w e x)) }
 
@@ -6635,7 +6583,7 @@ def A76_13.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 과세표준
     act := fun w (x, k, c) => (∃ z : Entity, ((«과세표준/1» w z) ∧ («산출» w z x k c)))
     --| 면제: 중소기업등특례, 공제한도 (c 는 공제 대상 금액 k 에 대한 한도(연결소득 개별귀속액의 100분의 80 또는 100))
-    exempt := fun w (x, k, c) => (¬ («중소기업등특례» w x) ∧ (∃ auto28 : Entity, ((«100분의80» w auto28) ∧ («공제한도» w k c auto28)))) }
+    exempt := fun w (x, k, c) => (¬ («중소기업등특례» w x) ∧ (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.ratio (mkRat 80 100))) ∧ («공제한도» w k c auto28)))) }
 
 --| 법인세법 · L001563.A76_13.P3 · 규범 N3 (declaration)
 --| 제3항 각 호는 한도 선언
@@ -6756,7 +6704,7 @@ def A76_17.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 연결사업연도 (y 는 연결사업연도 x 의 기간)
     cond := fun w (x, k, i) => («연결사업연도» w k i)
     --| 행위: 신고 (e 는 제60조에 따른 신고이다), 세무서장 (x 는 납세지 관할 세무서장), 연결사업연도종료후4개월이내 (a 는 사건 e 가 연결사업연도 k 의 종료일이 속하는 달의 말일부터 4개월 이내에 있다)
-    act := fun w (x, k, i) => (∃ e c : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto29 : Entity, ((«세무서장» w auto29) ∧ Sym.«상대방» w e auto29)) ∧ Sym.«내용» w e c ∧ («연결사업연도종료후4개월이내» w e k)))
+    act := fun w (x, k, i) => (∃ e c : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto29 : Entity, ((«세무서장» w auto29) ∧ Sym.«상대방» w e auto29)) ∧ Sym.«내용» w e c ∧ («연결사업연도종료후□» (.bound .le (.period { months := 4 })) w e k)))
     --| 면제: 신고기한연장신청 (e 는 사건 x 의 신고기한 연장 신청), 감사종결지연 (해당 사업연도의 감사가 종결되지 아니하여 결산이 확정되지 아니하였다는 사유)
     exempt := fun w (x, k, i) => (∃ e : Entity, ((«신고기한연장신청/1» w e) ∧ Sym.«행위자» w e x ∧ (Sym.evaluative2 "해당 사업연도의 감사가 종결되지 아니하여 결산이 확정되지 아니하였다는 사유" "L001563.A76_17.P1" w e k))) }
 
@@ -6778,7 +6726,7 @@ def A76_17.N3 : NormB (Entity × Entity) :=
     --| 주체: 신고서 (x 는 신고서)
     subject := fun w (x, d) => («신고서» w x)
     --| 조건: 제60조제2항제1호서류 (x 는 제60조제2항제1호의 서류(재무상태표 등))
-    cond := fun w (x, d) => («제60조제2항제1호서류» w d)
+    cond := fun w (x, d) => («□서류» (.ref "L001563.A60.P2.I1") w d)
     --| 행위: 첨부 (e 는 사건 x 의 신고서에 서류 y 를 첨부하는 행위)
     act := fun w (x, d) => («첨부» w x d) }
 
@@ -6800,7 +6748,7 @@ def A76_17.N5 : NormB (Entity) :=
     --| 주체: -
     subject := fun w e => True
     --| 조건: 신고 (e 는 제60조에 따른 신고이다), 제60조제2항제1호서류 (x 는 제60조제2항제1호의 서류(재무상태표 등)), 첨부 (e 는 사건 x 의 신고서에 서류 y 를 첨부하는 행위)
-    cond := fun w e => (∃ x : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ ¬ (∃ d : Entity, ((«제60조제2항제1호서류» w d) ∧ («첨부» w e d))) ∧ («제1항신고» w e)))
+    cond := fun w e => (∃ x : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ ¬ (∃ d : Entity, ((«□서류» (.ref "L001563.A60.P2.I1") w d) ∧ («첨부» w e d))) ∧ («□신고» (.ref "L001563.A76_17.P1") w e)))
     --| 행위: 신고로보는것 (x 의 신고는 이 법에 따른 신고로 본다)
     act := fun w e => ¬ («신고로보는것» w e) }
 
@@ -6822,11 +6770,11 @@ def A76_18.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001563.A76_18.P1"
     kind := .obligation
     --| 주체: 연결사업연도6개월초과 (x 는 연결사업연도가 6개월을 초과하는 연결모법인)
-    subject := fun w (x, k, c, e) => («연결사업연도6개월초과» w x)
+    subject := fun w (x, k, c, e) => («연결사업연도□» (.bound .gt (.period { months := 6 })) w x)
     --| 조건: 중간예납기간의특정 (x 는 연결사업연도 개시일부터 6개월이 되는 날까지의 기간), 중간예납기간 (x 는 해당 사업연도의 개시일부터 6개월이 되는 날까지의 기간), 제2방법적용 (x 는 제2호 방법으로 연결중간예납세액을 계산·납부해야 하는 경우)
     cond := fun w (x, k, c, e) => (∃ g : Entity, ((«중간예납기간의특정» w g) ∧ («중간예납기간» w g) ∧ ¬ («제2방법적용» w x)))
     --| 행위: 중간예납기간경과후2개월이내 (사건 e 의 기한은 중간예납기간이 지난 날부터 2개월 이내), 연결중간예납세액납부 (사건 e 에서 x 가 세액 c 를 세무서등 y 에 납부함)
-    act := fun w (x, k, c, e) => (∃ e : Entity, ((«중간예납기간경과후2개월이내» w e x) ∧ («연결중간예납세액납부» w e c x)))
+    act := fun w (x, k, c, e) => (∃ e : Entity, ((«중간예납기간경과후□» (.bound .le (.period { months := 2 })) w e x) ∧ («연결중간예납세액납부» w e c x)))
     --| 면제: 공시대상기업집단속함 (x 는 공시대상기업집단에 속하는 내국법인(대통령령 제외)), 제2방법적용 (x 는 제2호 방법으로 연결중간예납세액을 계산·납부해야 하는 경우)
     exempt := fun w (x, k, c, e) => ((«공시대상기업집단속함» w x) ∧ ¬ («제2방법적용» w x)) }
 
@@ -6836,7 +6784,7 @@ def A76_18.N2 : NormB (Entity) :=
   { src := "L001563.A76_18.P2"
     kind := .declaration
     --| 주체: 연결사업연도6개월초과 (x 는 연결사업연도가 6개월을 초과하는 연결모법인)
-    subject := fun w x => («연결사업연도6개월초과» w x)
+    subject := fun w x => («연결사업연도□» (.bound .gt (.period { months := 6 })) w x)
     --| 조건: -
     cond := fun w x => True
     --| 행위: 연결중간예납세액 (c 는 사건 k 의 연결중간예납세액)
@@ -6963,7 +6911,7 @@ def A76_22.N2 : NormB (Entity × Entity) :=
     --| 조건: 최초연결사업연도 (k 는 연결납세방식을 적용하는 최초의 연결사업연도), 직전사업연도중소 (x 는 최초 연결사업연도의 직전 사업연도 당시 중소기업에 해당하는 법인), 중소기업규정적용받지못함 (x 가 연결납세방식 적용으로 사업연도 k 에 중소기업규정을 적용받지 못하게 됨)
     cond := fun w (x, k) => ((«최초연결사업연도» w k) ∧ («직전사업연도중소» w x) ∧ («중소기업규정적용받지못함» w x k))
     --| 행위: 5년이내연결사업연도 (사업연도 k 는 최초 연결사업연도 개시일부터 5년 이내에 끝나는 연결사업연도), 중소기업규정 (x 는 이 법 및 조특법상 중소기업에 관한 규정)
-    act := fun w (x, k) => (∀ j : Entity, ((«5년이내연결사업연도» w j k) → («중소기업규정» w x)))
+    act := fun w (x, k) => (∀ j : Entity, ((«□연결사업연도» (.bound .le (.period { years := 5 })) w j k) → («중소기업규정» w x)))
     --| 면제: -
     exempt := fun w (x, k) => False }
 
@@ -7341,7 +7289,7 @@ def A93_3.N6 : NormB (Entity × Entity) :=
     --| 조건: 국외투자기구소득지급 (소득 c 가 국외투자기구 x 를 통하여 지급됨)
     cond := fun w (x, c) => («국외투자기구소득지급» w c x)
     --| 행위: 제73조적용배제 (국외투자기구 소득에 제73조·제73조의2 적용 배제)
-    act := fun w (x, c) => ¬ («제73조적용배제» w c) }
+    act := fun w (x, c) => ¬ («□적용배제» (.ref "L001563.A73") w c) }
 
 --| 법인세법 · L001563.A93_3.P5 · 규범 N7 (obligation)
 --| 대통령령에 따라 직접 신고·납부
@@ -7648,7 +7596,7 @@ def A98_7.N2 : NormB (Entity × Entity) :=
     --| 주체: 원천징수의무자 (x 가 이 법에 따라 법인세를 원천징수하는 자이다)
     subject := fun w (x, i) => («원천징수의무자» w x)
     --| 조건: 국내원천소득 (c 는 개체 x 의 국내원천소득 유형), 제98조의5해당 (x 는 제98조의5제1항에 해당하는 외국법인의 국내원천소득)
-    cond := fun w (x, i) => ((«국내원천소득/1» w i) ∧ («제98조의5해당» w i))
+    cond := fun w (x, i) => ((«국내원천소득/1» w i) ∧ («□해당» (.ref "L001563.A98_5") w i))
     --| 행위: 원천징수 (사건 e 로 법인 x 에 대한 법인세를 원천징수함)
     act := fun w (x, i) => (∃ e : Entity, ((«원천징수» w e x) ∧ Sym.«대상» w e i)) }
 
@@ -7660,7 +7608,7 @@ def A98_7.N3 : NormB (Entity × Entity) :=
     --| 주체: 원천징수의무자 (x 가 이 법에 따라 법인세를 원천징수하는 자이다)
     subject := fun w (x, i) => («원천징수의무자» w x)
     --| 조건: 국내원천소득 (c 는 개체 x 의 국내원천소득 유형), 제98조의5해당 (x 는 제98조의5제1항에 해당하는 외국법인의 국내원천소득), 과세표준세액경정 (x 가 청구 e 에 대해 과세표준과 세액을 경정함)
-    cond := fun w (x, i) => (∃ e : Entity, ((«국내원천소득/1» w i) ∧ («제98조의5해당» w i) ∧ («과세표준세액경정» w e x)))
+    cond := fun w (x, i) => (∃ e : Entity, ((«국내원천소득/1» w i) ∧ («□해당» (.ref "L001563.A98_5") w i) ∧ («과세표준세액경정» w e x)))
     --| 행위: 낮은세율적용 (사건 e 에서 x 에 세율 r 을 적용함 (제한세율과 법정세율 중 낮은 것))
     act := fun w (x, i) => (∃ e r : Entity, («낮은세율적용» w e x r)) }
 
@@ -7758,7 +7706,7 @@ def A110.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 수익사업 (수익사업(제3항에 정의)), 수익사업시작 (사건 e 에서 x 가 수익사업 y 를 개시함), 개시일 (사건 a 의 개시일 d)
     cond := fun w (x, e, a, y) => ((«수익사업» w y) ∧ («수익사업시작/3» w e x y) ∧ («개시일» w a e))
     --| 행위: 신고서제출 (사건 e 에서 x 가 신고서 y 를 세무서장 z 에게 제출함), 개시후2개월이내 (사건 e 가 개시일 a 로부터 2개월 이내에 이루어짐), 첨부서류 (사건 e 에 증명서류 등이 첨부됨 (사실 c)), 재무상태표 (x 는 수익사업 관련 재무상태표(사업개시일 현재))
-    act := fun w (x, e, a, y) => (∃ w' z : Entity, (∃ f : Entity, ((«신고서제출» w f x z) ∧ («개시후2개월이내» w f a) ∧ (∃ auto40 : Entity, ((«재무상태표» w auto40) ∧ («첨부서류/3» w f auto40 f))) ∧ («첨부서류/3» w f w' f)))) }
+    act := fun w (x, e, a, y) => (∃ w' z : Entity, (∃ f : Entity, ((«신고서제출» w f x z) ∧ («개시후□» (.bound .le (.period { months := 2 })) w f a) ∧ (∃ auto40 : Entity, ((«재무상태표» w auto40) ∧ («첨부서류/3» w f auto40 f))) ∧ («첨부서류/3» w f w' f)))) }
 
 --| 법인세법 · L001563.A112 · 규범 N1 (obligation)
 --| 병렬 1/2: 장부를 갖추어 두고 복식부기 방식으로 기장
@@ -7901,7 +7849,7 @@ def A119.N2 : NormB (Entity × Entity) :=
     --| 조건: 주식등소유 (개체 y 가 주식등 x 를 소유), 주권상장법인, 지배주주등 (y 는 법인 x 의 지배주주 (특수관계인 포함)), 특수관계인 (x 는 y 의 특수관계인), 소액주주 (y 는 법인 x 의 소액주주)
     cond := fun w (x, i) => (∃ y : Entity, (((«주식등소유» w i y) ∧ (∃ z : Entity, ((«주권상장법인» w z) ∧ (z = x) ∧ ¬ («지배주주등» w y x) ∧ ¬ («특수관계인» w y x)))) ∨ (¬ («주권상장법인» w x) ∧ («소액주주» w y x) ∧ («주식등소유» w i y))))
     --| 행위: 제1항적용 (x 는 제30조제1항을 적용하려는 내국법인)
-    act := fun w (x, i) => ¬ («제1항적용» w i) }
+    act := fun w (x, i) => ¬ («□적용» (.ref "L001563.A119.P1") w i) }
 
 --| 법인세법 · L001563.A120.P1 · 규범 N1 (obligation)
 --| 제출 기관: 납세지 관할 세무서장; 대통령령 위임 절차
@@ -7935,7 +7883,7 @@ def A120_2.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 국내원천소득지급 (x 가 사건 e 로 국내원천소득 y 를 외국법인 z 에게 지급함)
     subject := fun w (x, i, y, z, e) => ((«외국법인에» w z) ∧ («국내원천소득지급» w x e i))
     --| 조건: 국내원천소득지급 (x 가 사건 e 로 국내원천소득 y 를 외국법인 z 에게 지급함), 상장전발행주식양도 (사건 e 는 상장 전 이미 발행된 주식 y 를 양도하는 것)
-    cond := fun w (x, i, y, z, e) => ((«제93조국내원천소득» w i) ∧ («국내원천소득지급» w x e i) ∧ ¬ («상장전발행주식양도» w e i))
+    cond := fun w (x, i, y, z, e) => ((«□국내원천소득» (.ref "L001563.A93") w i) ∧ («국내원천소득지급» w x e i) ∧ ¬ («상장전발행주식양도» w e i))
     --| 행위: 지급명세서제출 (x 가 사건 e 로 지급명세서·간이지급명세서를 제출), 제출기한 (대통령령으로 정하는 기한 (위임))
     act := fun w (x, i, y, z, e) => (∃ g : Entity, ((«지급명세서제출/3» w x g y) ∧ («제출기한» w x g)))
     --| 면제: 비과세면제확인소득 (사건 e 에서 지급되는 소득 y 는 제98조의4에 따라 비과세 또는 면제대상임이 확인된 소득), 대통령령소득
@@ -8050,7 +7998,7 @@ def A124.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조)), 명령위반 (사건 e 에서 법인 x 가 명령사항 y 를 위반함)
     cond := fun w (x, y, e) => (∃ y : Entity, ((«법인» w y) ∧ («명령위반» w e y)))
     --| 행위: 과태료한도 (c 는 과태료의 상한액(2천만원 또는 1천만원)), 과태료부과 (사건 e 에서 주체 x 가 대상 y 에게 금액 c 의 과태료를 부과·징수함)
-    act := fun w (x, y, e) => (∃ c : Entity, ((∃ auto42 : Entity, ((«2000만원» w auto42) ∧ («과태료한도» w c auto42))) ∧ («과태료부과» w e x y))) }
+    act := fun w (x, y, e) => (∃ c : Entity, ((∃ auto42 : Entity, ((Quantity.denotes w auto42 (.money 20000000)) ∧ («과태료한도» w c auto42))) ∧ («과태료부과» w e x y))) }
 
 --| 법인세법 · L001563.A124.P2 · 규범 N2 (obligation)
 --| 제94조의2제4항 명령 위반 외국법인
@@ -8062,7 +8010,7 @@ def A124.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 외국법인 (본점 또는 주사무소가 외국에 있는 단체(실질관리장소가 국내에 없는 경우)로서 대통령령 기준에 해당하는 법인), 외국법인명령위반 (사건 e 에서 외국법인 x 가 제94조의2제4항 명령을 위반함)
     cond := fun w (x, y, e) => (∃ y : Entity, ((«외국법인» w y) ∧ («외국법인명령위반» w e y)))
     --| 행위: 과태료한도 (c 는 과태료의 상한액(2천만원 또는 1천만원)), 과태료부과 (사건 e 에서 주체 x 가 대상 y 에게 금액 c 의 과태료를 부과·징수함)
-    act := fun w (x, y, e) => (∃ c : Entity, ((∃ auto43 : Entity, ((«1000만원» w auto43) ∧ («과태료한도» w c auto43))) ∧ («과태료부과» w e x y))) }
+    act := fun w (x, y, e) => (∃ c : Entity, ((∃ auto43 : Entity, ((Quantity.denotes w auto43 (.money 10000000)) ∧ («과태료한도» w c auto43))) ∧ («과태료부과» w e x y))) }
 
 --| 법인세법 · L001563.A2.I12 · 간주 «특수관계인»
 def A2.P12 : Deeming :=

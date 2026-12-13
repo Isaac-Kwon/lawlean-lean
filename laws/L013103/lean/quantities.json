@@ -1,0 +1,237 @@
+{
+ "counts": {
+  "ceilings_agree": 3,
+  "typed": 8,
+  "typed_age": 3,
+  "typed_denotes": 1,
+  "typed_generic": 4
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A24.P2",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L013103.A24.P2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 200000
+      }
+     }
+    ]
+   ],
+   "id": "A26.P1",
+   "model_won": [
+    200000
+   ],
+   "rule_won": [
+    200000
+   ],
+   "src": "L013103.A26.P1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 100000
+      }
+     }
+    ]
+   ],
+   "id": "A26.P2",
+   "model_won": [
+    100000
+   ],
+   "rule_won": [
+    100000
+   ],
+   "src": "L013103.A26.P2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "13세미만",
+   "owner": "A4.N1",
+   "src": "L013103.A4.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 13
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10만원",
+   "owner": "A4.N1",
+   "src": "L013103.A4.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 100000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "2세미만",
+   "owner": "A4.N2",
+   "src": "L013103.A4.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "1만원추가",
+   "owner": "A4.N4",
+   "src": "L013103.A4.P7",
+   "status": "typed",
+   "stem": "□추가",
+   "values": [
+    {
+     "t": "money",
+     "won": 10000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "13세미만",
+   "owner": "A5.N1",
+   "src": "L013103.A5.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 13
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제16조제1항환수대상",
+   "owner": "A17.N1",
+   "src": "L013103.A17.P1",
+   "status": "typed",
+   "stem": "□환수대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013103.A16.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "5년경과",
+   "owner": "A20.N1",
+   "src": "L013103.A20",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제7조제공",
+   "owner": "A23.N3",
+   "src": "L013103.A23.P3",
+   "status": "typed",
+   "stem": "□제공",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013103.A7"
+    }
+   ]
+  }
+ ]
+}

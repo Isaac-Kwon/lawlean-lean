@@ -7,12 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000478
 open Lawlean Lawlean.Sym
 
-opaque «10일이내» : World → Entity → Prop
-opaque «1년이상활동안함» : World → Entity → Prop
-opaque «2개월이내» : World → Entity → Prop
-opaque «2명이상» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «가뭄우려» : World → Entity → Prop
 opaque «간척지임시사용/3» : World → Entity → Entity → Entity → Prop
 opaque «개발계획/2» : World → Entity → Entity → Prop
@@ -60,7 +54,6 @@ opaque «대상지역현황» : World → Entity → Prop
 opaque «대집행/1» : World → Entity → Prop
 opaque «동의받음» : World → Entity → Entity → Prop
 opaque «동의요청/3» : World → Entity → Entity → Entity → Prop
-opaque «동의총수3분의2/1» : World → Entity → Prop
 opaque «등록취소사유» : World → Entity → Prop
 opaque «따름/1» : World → Entity → Prop
 opaque «따름/3» : World → Entity → Entity → Entity → Prop
@@ -134,7 +127,6 @@ opaque «시행자/1» : World → Entity → Prop
 opaque «시행필요» : World → Entity → Entity → Prop
 opaque «신고/1» : World → Entity → Prop
 opaque «신고/3» : World → Entity → Entity → Entity → Prop
-opaque «신고기한1개월/1» : World → Entity → Prop
 opaque «신청동의» : World → Entity → Entity → Prop
 opaque «신청인/1» : World → Entity → Prop
 opaque «심의/1» : World → Entity → Prop
@@ -184,9 +176,6 @@ opaque «정비지구» : World → Entity → Prop
 opaque «정비지구고시/3» : World → Entity → Entity → Entity → Prop
 opaque «정비지구지정/1» : World → Entity → Prop
 opaque «정비필요» : World → Entity → Prop
-opaque «제101조절차/1» : World → Entity → Prop
-opaque «제34조환지지정» : World → Entity → Prop
-opaque «제72조시책시행» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제안/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -267,6 +256,21 @@ opaque «환지지정» : World → Entity → Prop
 opaque «환지지정없는토지» : World → Entity → Prop
 opaque «활용» : World → Entity → Entity → Prop
 opaque «효율적추진필요» : World → Entity → Entity → Prop
+
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□시책시행» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□절차» : Quantity.Value → World → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Prop
+opaque «□환지지정» : Quantity.Value → World → Entity → Prop
+opaque «□활동안함» : Quantity.Value → World → Entity → Prop
+opaque «동의□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «동의총수□» : Quantity.Value → World → Entity → Prop
+opaque «신고기한□» : Quantity.Value → World → Entity → Prop
+
+opaque «토지이용규제기본법제8조준용» : World → Entity → Entity → Prop
+
+opaque «토지이용규제기본법8조» : World → Entity → Entity → Prop
 
 opaque «정비개발» : World → Entity → Entity → Prop
 
@@ -722,8 +726,6 @@ opaque «개요통지공고» : World → Entity → Entity → Prop
 
 opaque «토지등소유자» : World → Entity → Entity → Prop
 
-opaque «동의3분의2» : World → Entity → Entity → Prop
-
 opaque «이의신청» : World → Entity → Entity → Prop
 
 opaque «이해관계인» : World → Entity → Entity → Prop
@@ -765,8 +767,6 @@ opaque «환지계획수립» : World → Entity → Entity → Prop
 opaque «환지업무» : World → Entity → Prop
 
 opaque «환지사상시고용» : World → Entity → Entity → Prop
-
-opaque «환지사3명이상» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
 
@@ -906,8 +906,6 @@ opaque «사용대차» : World → Entity → Prop
 
 opaque «환지금전청산» : World → Entity → Entity → Prop
 
-opaque «제25조환지범위초과» : World → Entity → Entity → Prop
-
 opaque «동의신청환지» : World → Entity → Entity → Prop
 
 opaque «금액징수방법시기» : World → Entity → Entity → Prop
@@ -1044,8 +1042,6 @@ opaque «시도지사» : World → Entity → Prop
 
 opaque «토지소유자» : World → Entity → Prop
 
-opaque «제9조준용» : World → Entity → Prop
-
 opaque «소유권» : World → Entity → Prop
 
 opaque «지상권» : World → Entity → Prop
@@ -1157,8 +1153,6 @@ opaque «해지» : World → Entity → Prop
 opaque «청구» : World → Entity → Prop
 
 opaque «청구기한경과» : World → Entity → Prop
-
-opaque «제50조제2항경우» : World → Entity → Prop
 
 opaque «감액반환증액청구» : World → Entity → Prop
 
@@ -1275,8 +1269,6 @@ opaque «마을정비조합설립» : World → Entity → Entity → Prop
 opaque «마을정비조합인가» : World → Entity → Entity → Prop
 
 opaque «사업수행자» : World → Entity → Prop
-
-opaque «동의총수3분의2» : World → Entity → Entity → Prop
 
 opaque «추진위원회구성» : World → Entity → Entity → Prop
 
@@ -1625,8 +1617,6 @@ opaque «준하는절차» : World → Entity → Prop
 
 opaque «관광농원지정자» : World → Entity → Prop
 
-opaque «신고기한1개월» : World → Entity → Entity → Prop
-
 opaque «농림해양부령정함» : World → Entity → Prop
 def «농림해양부령정함».delegated : Delegated Unit :=
   { src := "", instrument := "농림축산식품부령 또는 해양수산부령", what := "신고 방법" }
@@ -1733,8 +1723,6 @@ opaque «정비지구농지» : World → Entity → Entity → Prop
 
 opaque «농지매입» : World → Entity → Entity → Prop
 
-opaque «농지법제8조적용» : World → Entity → Prop
-
 opaque «매입» : World → Entity → Entity → Prop
 
 opaque «매도» : World → Entity → Entity → Prop
@@ -1765,8 +1753,6 @@ opaque «제안서작성» : World → Entity → Entity → Prop
 
 opaque «구역지정제안» : World → Entity → Entity → Prop
 
-opaque «제101조절차» : World → Entity → Entity → Prop
-
 opaque «비용부담» : World → Entity → Entity → Entity → Prop
 
 opaque «마을정비계획» : World → Entity → Prop
@@ -1786,8 +1772,6 @@ def «경미사항».delegated : Delegated Unit :=
   { src := "L000478.A104.P2", instrument := "대통령령", what := "의견 청취를 생략할 수 있는 경미한 사항" }
 
 opaque «지역지구등» : World → Entity → Prop
-
-opaque «토지이용규제기본법제8조준용» : World → Entity → Entity → Prop
 
 opaque «마을정비구역지정고시» : World → Entity → Prop
 
@@ -1880,8 +1864,6 @@ opaque «수용사용재결» : World → Entity → Entity → Prop
 opaque «재결받음» : World → Entity → Entity → Prop
 
 opaque «단독등기신청» : World → Entity → Entity → Prop
-
-opaque «부동산등기법99조준용» : World → Entity → Prop
 
 opaque «등기절차필요사항» : World → Entity → Prop
 def «등기절차필요사항».delegated : Delegated Unit :=
@@ -2064,8 +2046,6 @@ opaque «일반인» : World → Entity → Prop
 opaque «관계서류» : World → Entity → Prop
 
 opaque «지형도면고시» : World → Entity → Prop
-
-opaque «토지이용규제기본법8조» : World → Entity → Entity → Prop
 
 opaque «원상회복» : World → Entity → Prop
 
@@ -3248,7 +3228,7 @@ def A24.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 폐지요구받음 (x 가 사건 a 에서 폐지를 요구받음)
     cond := fun w (x, y, a) => («폐지요구받음» w a x)
     --| 행위: 폐지신청 (사건 e 는 시설 y 의 폐지 신청), 6개월이내 (사건 a 로부터 e 까지 6개월 이내), 폐지불가의견 (c 는 폐지 불가 의견)
-    act := fun w (x, y, a) => (∃ e : Entity, (((«폐지신청» w e y) ∧ Sym.«행위자» w e x ∧ (Sym.timely "6개월 이내" "L000478.A24.P3" w a e)) ∨ (∃ e c : Entity, ((«폐지불가의견» w c) ∧ Sym.«행위자» w e x ∧ (Sym.timely "6개월 이내" "L000478.A24.P3" w a e))))) }
+    act := fun w (x, y, a) => (∃ e : Entity, (((«폐지신청» w e y) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ months := 6 }) w a e)) ∨ (∃ e c : Entity, ((«폐지불가의견» w c) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ months := 6 }) w a e))))) }
 
 --| 농어촌정비법 · L000478.A24.P4 · 규범 N5 (obligation)
 --| 사용 범위는 제14조제3항의 예 (외부 참조)
@@ -3298,7 +3278,7 @@ def A26.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정비사업 (x 는 농업생산기반 정비사업), 토지등소유자 (x 는 구역 y 의 토지등 소유자)
     cond := fun w (x, i, y) => ((«정비사업» w i) ∧ Sym.«행위자» w x i ∧ («토지등소유자» w y i))
     --| 행위: 동의3분의2 (사건 e 는 토지등 소유자 3분의 2 이상 동의 획득)
-    act := fun w (x, i, y) => (∃ e : Entity, ((«동의3분의2» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
+    act := fun w (x, i, y) => (∃ e : Entity, ((«동의□» (.ratio (mkRat 2 3)) w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
 --| 농어촌정비법 · L000478.A26.P3 · 규범 N4 (permission)
 --| 기간 15일 이내는 타이밍 조건 — 공고 종료 후
@@ -3598,7 +3578,7 @@ def A35.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => ((«환지지정없는토지» w y) ∧ («처리대상» w x y))
     --| 행위: 처리순서 (토지 x 를 순서 o 에 따라 처리함)
-    act := fun w (x, y) => (∃ o : Entity, ((«처리순서» w y o) ∧ (∃ b : Entity, ((«제34조환지지정» w b) ∧ Sym.«대상» w o b)))) }
+    act := fun w (x, y) => (∃ o : Entity, ((«처리순서» w y o) ∧ (∃ b : Entity, ((«□환지지정» (.ref "L000478.A34") w b) ∧ Sym.«대상» w o b)))) }
 
 --| 농어촌정비법 · L000478.A36 · 규범 N1 (declaration)
 --| 교환 주체·방식 미정; 원문은 선언형(‘교환하며’)
@@ -3781,7 +3761,7 @@ def A43.N4 : NormB (Entity × Entity) :=
   { src := "L000478.A43.P4"
     kind := .power
     --| 주체: 토지소유자 (x 는 토지의 소유자)
-    subject := fun w (x, k) => ((«토지소유자» w x) ∧ («2명이상» w x))
+    subject := fun w (x, k) => ((«토지소유자» w x) ∧ (Quantity.denotes w x (.bound .ge (.count 2 "명"))))
     --| 조건: 집단화필요 (농지의 집단화를 위하여 필요한 경우)
     cond := fun w (x, k) => ((OT.evaluative "농지의 집단화를 위하여 필요한 경우" "L000478.A43.P4" w k) ∧ («상호협의» w x))
     --| 행위: 교환분할합병 (x 는 교환·분할·합병 행위)
@@ -3954,7 +3934,7 @@ def A51.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, c) => True
     --| 조건: 청구기한경과 (x 는 환지계획 또는 교환·분할·합병계획의 인가를 고시한 날부터 30일이 지난 상태), 제50조제2항경우 (x 는 제50조제2항의 경우에 해당함)
-    cond := fun w (x, e, c) => ((«청구기한경과» w x) ∧ ¬ («제50조제2항경우» w x))
+    cond := fun w (x, e, c) => ((«청구기한경과» w x) ∧ ¬ («□경우» (.ref "L000478.A50.P2") w x))
     --| 행위: 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 감액반환증액청구 (c 는 제48조부터 제50조까지에 따른 지료 등의 감액·반환 또는 증액의 청구), 권리포기 (c 는 권리의 포기), 계약해지청구 (c 는 계약의 해지 청구)
     act := fun w (x, e, c) => (∃ b : Entity, ((«청구» w b) ∧ Sym.«행위자» w e b ∧ Sym.«내용» w e c ∧ ((«감액반환증액청구» w c) ∨ («권리포기» w c) ∨ («계약해지청구» w c)))) }
 
@@ -3965,7 +3945,7 @@ def A51.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, c) => True
     --| 조건: 청구기한경과 (x 는 환지계획 또는 교환·분할·합병계획의 인가를 고시한 날부터 30일이 지난 상태), 제50조제2항경우 (x 는 제50조제2항의 경우에 해당함)
-    cond := fun w (x, e, c) => ((«청구기한경과» w x) ∧ ¬ («제50조제2항경우» w x))
+    cond := fun w (x, e, c) => ((«청구기한경과» w x) ∧ ¬ («□경우» (.ref "L000478.A50.P2") w x))
     --| 행위: 지역권효력 (c 는 지역권의 효력)
     act := fun w (x, e, c) => (∃ b : Entity, ((«주장» w b) ∧ Sym.«행위자» w e b ∧ Sym.«내용» w e c ∧ («지역권효력» w c))) }
 
@@ -4258,7 +4238,7 @@ def A57.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 마을정비조합설립 (사건 e 로 마을정비조합 c 가 설립됨)
     cond := fun w (x, e1, k) => ((«마을정비조합설립/1» w e1) ∧ Sym.«행위자» w e1 x)
     --| 행위: 동의총수3분의2 (사건 e 는 마을정비구역 토지·건축물 소유자 및 지상권자 총수의 3분의 2 이상 동의를 받음), 추진위원회구성 (사건 e 는 주체 x 가 추진위원회 c 를 구성함 (농림축산식품부령에 따름)), 추진위원회승인 (사건 e 는 시장ㆍ군수ㆍ구청장이 추진위원회 c 를 승인함)
-    act := fun w (x, e1, k) => ((«동의총수3분의2/1» w k) ∧ («추진위원회구성» w k x) ∧ («추진위원회승인» w k x)) }
+    act := fun w (x, e1, k) => ((«동의총수□» (.ratio (mkRat 2 3)) w k) ∧ («추진위원회구성» w k x) ∧ («추진위원회승인» w k x)) }
 
 --| 농어촌정비법 · L000478.A57.P4 · 규범 N5 (power)
 def A57.N5 : NormB (Entity × Entity) :=
@@ -4695,9 +4675,9 @@ def A73.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장·군수·구청장)
     subject := fun w (x, p, u) => («시장군수구청장» w x)
     --| 조건: -
-    cond := fun w (x, p, u) => («제72조시책시행» w x)
+    cond := fun w (x, p, u) => («□시책시행» (.ref "L000478.A72") w x)
     --| 행위: 농어촌산업육성기본계획 (x 는 농어촌산업 육성 기본계획), 제출 (사건 e 는 계획 c 를 제출하는 행위), 농림축산식품부장관 (x 는 농림축산식품부장관), 해양수산부장관 (x 는 해양수산부장관)
-    act := fun w (x, p, u) => (∃ e p2 : Entity, (((«농어촌산업육성기본계획» w p) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e p ∧ (∃ auto14 : Entity, ((«3년» w auto14) ∧ («단위» w p auto14))) ∧ («제출/1» w e) ∧ (∃ auto15 : Entity, ((«농림축산식품부장관» w auto15) ∧ Sym.«상대방» w e auto15))) ∨ (∃ auto16 : Entity, ((«해양수산부장관» w auto16) ∧ Sym.«상대방» w e auto16)))) }
+    act := fun w (x, p, u) => (∃ e p2 : Entity, (((«농어촌산업육성기본계획» w p) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e p ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { years := 3 })) ∧ («단위» w p auto14))) ∧ («제출/1» w e) ∧ (∃ auto15 : Entity, ((«농림축산식품부장관» w auto15) ∧ Sym.«상대방» w e auto15))) ∨ (∃ auto16 : Entity, ((«해양수산부장관» w auto16) ∧ Sym.«상대방» w e auto16)))) }
 
 --| 농어촌정비법 · L000478.A73.P3.I1 · 규범 N3 (obligation)
 --| 각 호 목록 항목의 내용
@@ -4826,7 +4806,7 @@ def A75.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => ((«농어촌산업육성지원기구» w y) ∧ («지정» w y) ∧ ¬ («지원업무수행능력» w y))
     --| 행위: -
-    act := fun w (x, y) => (∃ e c : Entity, ((«기간정함» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («2개월이내» w c))) }
+    act := fun w (x, y) => (∃ e c : Entity, ((«기간정함» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Quantity.denotes w c (.bound .le (.period { months := 2 }))))) }
 
 --| 농어촌정비법 · L000478.A75.P5 · 규범 N5 (permission)
 --| 제1호는 필수 취소(obligation); 나머지는 재량
@@ -4836,7 +4816,7 @@ def A75.N5 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관), 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, y) => ((«농림축산식품부장관» w x) ∨ («해양수산부장관» w x))
     --| 조건: -
-    cond := fun w (x, y) => ((«농어촌산업육성지원기구» w y) ∧ («지정» w y) ∧ ((«거짓부정지정» w y) ∨ («1년이상활동안함» w y) ∨ («시정불이행» w y)))
+    cond := fun w (x, y) => ((«농어촌산업육성지원기구» w y) ∧ («지정» w y) ∧ ((«거짓부정지정» w y) ∨ («□활동안함» (.bound .ge (.period { years := 1 })) w y) ∨ («시정불이행» w y)))
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, y) => (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 대체 이행: -
@@ -5007,7 +4987,7 @@ def A87.N4 : NormB (Entity × Entity) :=
     --| 조건: 승계 (사건 e 에서 개체 x 가 행정제재처분 효과를 승계함)
     cond := fun w (x, e) => (∃ e0 : Entity, («승계/2» w e0 x))
     --| 행위: 신고 (사건 e 는 x 가 y 에 대하여 권리 변동 사실을 신고하는 사건이다), 신고기한1개월 (사건 e 의 신고는 승계 후 1개월 이내), 농림해양부령정함
-    act := fun w (x, e) => (∃ y : Entity, ((«신고/3» w e x y) ∧ («신고기한1개월/1» w e) ∧ («농림해양부령정함» w e))) }
+    act := fun w (x, e) => (∃ y : Entity, ((«신고/3» w e x y) ∧ («신고기한□» (.period { months := 1 }) w e) ∧ («농림해양부령정함» w e))) }
 
 --| 농어촌정비법 · L000478.A88 · 규범 N1 (permission)
 def A88.N1 : NormB (Entity × Entity) :=
@@ -5267,7 +5247,7 @@ def A100.N1 : NormB (Entity × Entity) :=
     --| 조건: 정비지구농지 (i 는 x 가 매입하는 한계농지등 정비지구의 농지)
     cond := fun w (x, i) => («정비지구농지» w i x)
     --| 행위: 농지법제8조적용 (「농지법」 제8조가 적용되지 않는 조건 a)
-    act := fun w (x, i) => («농지법제8조적용» w x) }
+    act := fun w (x, i) => («□적용» (.ref "L000479.A8") w x) }
 
 --| 농어촌정비법 · L000478.A100.P2 · 규범 N2 (permission)
 def A100.N2 : NormB (Entity × Entity) :=
@@ -5328,7 +5308,7 @@ def A103.N2 : NormB (Entity × Entity) :=
     --| 조건: 제안타당 (제1항에 따른 제안 내용이 타당하다는 불확정 개념), 계획수립 (e 는 x 가 종합적 토지 이용계획을 세우는 행위)
     cond := fun w (x, e) => (∃ e0 : Entity, ((OT.evaluative "제안 내용이 타당하여" "L000478.A103.P2" w e0) ∧ («계획수립» w e x)))
     --| 행위: 제101조절차 (사건 e 에서 x 가 제101조의 절차를 따름)
-    act := fun w (x, e) => (∃ e1 : Entity, ((«제101조절차/1» w e1) ∧ Sym.«행위자» w e1 x)) }
+    act := fun w (x, e) => (∃ e1 : Entity, ((«□절차» (.ref "L000478.A101") w e1) ∧ Sym.«행위자» w e1 x)) }
 
 --| 농어촌정비법 · L000478.A103.P3 · 규범 N3 (permission)
 --| 전부 또는 일부 부담 (재량)
@@ -5413,9 +5393,9 @@ def A106.N6 : NormB (Entity × Entity) :=
     --| 조건: 협의요청받음 (x 는 제4항에 따른 협의를 요청받은 관계 행정기관의 장)
     cond := fun w (a, e) => («협의요청받음» w a)
     --| 행위: 의견제출 (사건 e 에서 행위자 x 가 의견 c 를 제출함), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (a, e) => (∃ c : Entity, ((«의견제출» w e a) ∧ Sym.«행위자» w e a ∧ Sym.«내용» w e c ∧ (∃ auto23 : Entity, ((«30일» w auto23) ∧ («기한» w e auto23)))))
+    act := fun w (a, e) => (∃ c : Entity, ((«의견제출» w e a) ∧ Sym.«행위자» w e a ∧ Sym.«내용» w e c ∧ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.period { days := 30 })) ∧ («기한» w e auto23)))))
     --| 대체 이행: 부득이사유 (부득이한 사유), 연장 (사건 e 에서 기간 c 를 연장함), 기간 (x 는 기간 (시점에서 시점까지))
-    alt := fun w (a, e) => ((OT.evaluative "부득이한 사유" "L000478.A106.P5" w a) ∧ (∃ f : Entity, ((«연장» w f a) ∧ (∃ auto24 : Entity, ((«10일이내» w auto24) ∧ («기간/2» w f auto24)))))) }
+    alt := fun w (a, e) => ((OT.evaluative "부득이한 사유" "L000478.A106.P5" w a) ∧ (∃ f : Entity, ((«연장» w f a) ∧ (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.bound .le (.period { days := 10 }))) ∧ («기간/2» w f auto24)))))) }
 
 --| 농어촌정비법 · L000478.A107.I1 · 규범 N1 (constitutive)
 --| 적용하지 아니한다는 특례 배제 선언
@@ -5569,7 +5549,7 @@ def A110_3.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 농업생산기반정비사업시행자 (x 는 농업생산기반 정비사업 시행자)
     subject := fun w (x, y, c, e) => («농업생산기반정비사업시행자» w x)
     --| 조건: 수용사용재결 (사건 e 로 구분지상권 c 에 대한 수용 또는 사용의 재결이 있다), 재결받음 (x 가 사건 e 의 재결을 받는다), 구분지상권 (x 는 구분지상권 (민법)), 부동산등기법99조준용 (부동산등기법 제99조의 수용으로 인한 등기 규정을 준용)
-    cond := fun w (x, y, c, e) => ((«수용사용재결» w e c) ∧ («재결받음» w x e) ∧ («구분지상권» w c) ∧ («부동산등기법99조준용» w e))
+    cond := fun w (x, y, c, e) => ((«수용사용재결» w e c) ∧ («재결받음» w x e) ∧ («구분지상권» w c) ∧ («□준용» (.ref "L001697.A99") w e))
     --| 행위: 단독등기신청 (사건 e 는 x 가 단독으로 구분지상권 설정 또는 이전 등기를 신청하는 행위)
     act := fun w (x, y, c, e) => (∃ e2 : Entity, ((«단독등기신청/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c)) }
 

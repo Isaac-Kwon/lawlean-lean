@@ -58,7 +58,6 @@ opaque «재검토요청/1» : World → Entity → Prop
 opaque «재정지원/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Prop
 opaque «적용대상» : World → Entity → Entity → Prop
-opaque «제2조제1항에규정» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제안/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -82,6 +81,10 @@ opaque «표준계약에따른계약/1» : World → Entity → Prop
 opaque «필요한조치» : World → Entity → Prop
 opaque «협약/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□업무» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□에규정» : Quantity.Value → World → Entity → Prop
+opaque «□지정» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -146,8 +149,6 @@ opaque «다른법률특별규정» : World → Entity → Prop
 opaque «이법적용» : World → Entity → Prop
 
 opaque «건축기획규정» : World → Entity → Prop
-
-opaque «건설기술진흥법46조» : World → Entity → Prop
 
 opaque «우선적용» : World → Entity → Entity → Prop
 
@@ -429,8 +430,6 @@ opaque «보수리모델링» : World → Entity → Entity → Prop
 
 opaque «예산범위» : World → Entity → Prop
 
-opaque «제1항지정» : World → Entity → Prop
-
 opaque «품격» : World → Entity → Prop
 
 opaque «국토교통부령기준» : World → Entity → Prop
@@ -616,8 +615,6 @@ opaque «설치운영» : World → Entity → Entity → Prop
 opaque «지역공공건축지원센터» : World → Entity → Prop
 
 opaque «시도지사시장군수구청장» : World → Entity → Prop
-
-opaque «제2항업무» : World → Entity → Entity → Prop
 
 opaque «사전검토업무» : World → Entity → Entity → Prop
 
@@ -909,7 +906,7 @@ def A2.N8 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 정의어 (x 는 이 법에서 정의된 용어 (정의 규범의 대상))
-    cond := fun w x => ((«정의어» w x) ∧ ¬ («제2조제1항에규정» w x))
+    cond := fun w x => ((«정의어» w x) ∧ ¬ («□에규정» (.ref "L011868.A2.P1") w x))
     --| 행위: 건축기본법용어 (건축기본법 제3조에 따른 용어 정의), 따름 (x 가 법령 y 의 용어 예에 따름)
     act := fun w x => (∃ l : Entity, ((«건축기본법용어» w l) ∧ («따름» w x l)))
     --| 면제: -
@@ -973,7 +970,7 @@ def A4.N2 : NormB (Entity × Entity) :=
     --| 주체: 건축기획규정 (x 는 이 법 중 건축기획에 관한 규정이다)
     subject := fun w (x, y) => («건축기획규정» w x)
     --| 조건: 건설기술진흥법46조 (x 는 건설기술 진흥법 제46조이다)
-    cond := fun w (x, y) => («건설기술진흥법46조» w y)
+    cond := fun w (x, y) => (Quantity.denotes w y (.ref "L001807.A46"))
     --| 행위: 우선적용 (x 규정이 y 에 우선하여 적용된다)
     act := fun w (x, y) => («우선적용» w x y) }
 
@@ -1611,7 +1608,7 @@ def A20.N2 : NormB (Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, i) => («국토교통부장관» w x)
     --| 조건: 지정 (e 는 주체 x 가 개체 y 를 우수 건축물등으로 지정하는 사건이다), 제1항지정 (i 는 제20조 제1항에 따라 지정된 우수 건축물등이다)
-    cond := fun w (x, i) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («제1항지정» w i)))
+    cond := fun w (x, i) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («□지정» (.ref "L011868.A20.P1") w i)))
     --| 행위: 국토교통부령기준
     act := fun w (x, i) => («국토교통부령기준» w i) }
 
@@ -1622,7 +1619,7 @@ def A20.N3 : NormB (Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사이다 (L011868.A5.P5))
     subject := fun w (x, i) => («시도지사» w x)
     --| 조건: 지정 (e 는 주체 x 가 개체 y 를 우수 건축물등으로 지정하는 사건이다), 제1항지정 (i 는 제20조 제1항에 따라 지정된 우수 건축물등이다)
-    cond := fun w (x, i) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («제1항지정» w i)))
+    cond := fun w (x, i) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («□지정» (.ref "L011868.A20.P1") w i)))
     --| 행위: 조례기준
     act := fun w (x, i) => («조례기준» w i) }
 
@@ -1634,7 +1631,7 @@ def A20.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관), 시도지사 (x 는 시ㆍ도지사이다 (L011868.A5.P5))
     subject := fun w (x, i, c) => ((«국토교통부장관» w x) ∨ («시도지사» w x))
     --| 조건: 제1항지정 (i 는 제20조 제1항에 따라 지정된 우수 건축물등이다), 보수리모델링 (c 는 개체 i 의 보수 또는 리모델링이다)
-    cond := fun w (x, i, c) => ((«제1항지정» w i) ∧ («보수리모델링» w c i))
+    cond := fun w (x, i, c) => ((«□지정» (.ref "L011868.A20.P1") w i) ∧ («보수리모델링» w c i))
     --| 행위: 재정지원 (e 는 주체 x 가 우수 건축물등 i 의 보수나 리모델링 비용의 전부 또는 일부에 예산의 범위에서 재정지원하는 사건이다), 예산범위 (x 는 예산의 범위 안에서 정해진 한도다)
     act := fun w (x, i, c) => (∃ e : Entity, ((«재정지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («예산범위» w e)))
     --| 대체 이행: 감면 (e 는 주체 x 가 우수 건축물등 i 에 대하여 조세를 감면하는 사건이다), 조세특례제한법감면 (조세특례제한법에 따른 조세 감면), 지방세특례제한법감면 (지방세특례제한법에 따른 조세 감면)
@@ -1982,7 +1979,7 @@ def A24_2.N2 : NormB (Entity × Entity) :=
     --| 조건: 발주공공건축 (지방자치단체 또는 관할 시ㆍ군ㆍ구가 발주하는 공공건축 사업 y), 사전검토업무 (x 가 사업계획서 y 에 대한 사전검토 업무를 수행한다)
     cond := fun w (x, y) => ((«발주공공건축/1» w y) ∧ («사전검토업무» w x y))
     --| 행위: 제2항업무 (센터 x 가 업무 y 를 수행한다)
-    act := fun w (x, y) => («제2항업무» w x y) }
+    act := fun w (x, y) => («□업무» (.ref "L011868.A24_2.P2") w x y) }
 
 --| 건축서비스산업 진흥법 · L011868.A24_2.P2.I2 · 규범 N3 (power)
 --| 참조 제24조제2항
@@ -1994,7 +1991,7 @@ def A24_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 발주공공건축 (지방자치단체 또는 관할 시ㆍ군ㆍ구가 발주하는 공공건축 사업 y)
     cond := fun w (x, y) => («발주공공건축/1» w y)
     --| 행위: 제2항업무 (센터 x 가 업무 y 를 수행한다)
-    act := fun w (x, y) => («제2항업무» w x y) }
+    act := fun w (x, y) => («□업무» (.ref "L011868.A24_2.P2") w x y) }
 
 --| 건축서비스산업 진흥법 · L011868.A24_2.P2.I3 · 규범 N4 (power)
 def A24_2.N4 : NormB (Entity × Entity) :=
@@ -2005,7 +2002,7 @@ def A24_2.N4 : NormB (Entity × Entity) :=
     --| 조건: 요청사항 (x 가 센터에 요청하는 사항 y)
     cond := fun w (x, y) => («요청사항» w x y)
     --| 행위: 제2항업무 (센터 x 가 업무 y 를 수행한다)
-    act := fun w (x, y) => («제2항업무» w x y) }
+    act := fun w (x, y) => («□업무» (.ref "L011868.A24_2.P2") w x y) }
 
 --| 건축서비스산업 진흥법 · L011868.A24_2.P3 · 규범 N5 (obligation)
 def A24_2.N5 : NormB (Entity × Entity) :=
@@ -2014,7 +2011,7 @@ def A24_2.N5 : NormB (Entity × Entity) :=
     --| 주체: 지역공공건축지원센터 (x 는 지역 공공건축지원센터)
     subject := fun w (x, i) => («지역공공건축지원센터» w x)
     --| 조건: 제2항업무 (센터 x 가 업무 y 를 수행한다), 사전검토업무 (x 가 사업계획서 y 에 대한 사전검토 업무를 수행한다)
-    cond := fun w (x, i) => (∃ y : Entity, ((«제2항업무» w x y) ∧ ((«사전검토업무» w x y) ∨ («제2항업무» w x y))))
+    cond := fun w (x, i) => (∃ y : Entity, ((«□업무» (.ref "L011868.A24_2.P2") w x y) ∧ ((«사전검토업무» w x y) ∨ («□업무» (.ref "L011868.A24_2.P2") w x y))))
     --| 행위: 승인 (국토교통부장관 x 가 센터 y 의 업무 수행을 승인한다), 국토교통부장관 (x 는 국토교통부장관)
     act := fun w (x, i) => (∃ e : Entity, ((«승인/1» w e) ∧ (∃ auto10 : Entity, ((«국토교통부장관» w auto10) ∧ Sym.«행위자» w e auto10)) ∧ Sym.«대상» w e x)) }
 
@@ -2025,7 +2022,7 @@ def A24_2.N6 : NormB (Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, i) => («국토교통부장관» w x)
     --| 조건: 제2항업무 (센터 x 가 업무 y 를 수행한다)
-    cond := fun w (x, i) => (∃ y : Entity, («제2항업무» w i y))
+    cond := fun w (x, i) => (∃ y : Entity, («□업무» (.ref "L011868.A24_2.P2") w i y))
     --| 행위: 운영실태평가 (국토교통부장관 x 가 센터 y 의 운영실태를 정기적으로 평가한다)
     act := fun w (x, i) => (∃ e : Entity, ((«운영실태평가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -2230,7 +2227,8 @@ def A36 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i y : Entity, (Sym.NormB.violatedBy A30.N1 w (x, i, y)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 건축서비스산업 진흥법 · L011868.A37.P1.I1 · 과태료 (필수, 국토교통부장관 또는 시·도지사)
 def A37.P1.I1 : SanctionB :=
@@ -2240,7 +2238,8 @@ def A37.P1.I1 : SanctionB :=
     --| 부과 요건: 설계자참여위반 (x 가 제22조제1항을 위반하여 건축과정에 설계자 i 를 참여시키지 아니함)
     trigger := fun w x => (∃ i : Entity, («설계자참여위반» w x i))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 건축서비스산업 진흥법 · L011868.A37.P1.I2 · 과태료 (필수, 국토교통부장관 또는 시·도지사)
 def A37.P1.I2 : SanctionB :=
@@ -2250,7 +2249,8 @@ def A37.P1.I2 : SanctionB :=
     --| 부과 요건: 설계자참여방해 (x 가 제22조제3항을 위반하여 설계자 i 의 참여를 정당한 사유 없이 방해함), 정당한사유 (정당한 사유 없이)
     trigger := fun w x => (∃ i : Entity, ((«설계자참여방해» w x i) ∧ ¬ (Sym.evaluative2 "정당한 사유 없이" "L011868.A22.P3" w x i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 건축서비스산업 진흥법 · L011868 · 간주 «건설공사 시행과정 수행»
 def A22_2.P3 : Deeming :=

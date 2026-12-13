@@ -66,6 +66,8 @@ opaque «해당중앙관서장» : World → Entity → Prop
 opaque «허용가능/1» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 
+opaque «공사예정가격□» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «정부» : World → Entity → Prop
@@ -236,8 +238,6 @@ opaque «대통령령기준정함» : World → Entity → Prop
 def «대통령령기준정함».delegated : Delegated Unit :=
   { src := "L000695.A10.P1", instrument := "대통령령", what := "계약의 목적, 입찰 가격과 수량 등을 고려한 낙찰 기준" }
 
-opaque «공사예정가격100억미만» : World → Entity → Prop
-
 opaque «비용합계» : World → Entity → Entity → Prop
 
 opaque «낮은가격입찰» : World → Entity → Entity → Prop
@@ -368,8 +368,6 @@ opaque «담보책임존속기간정함» : World → Entity → Entity → Prop
 
 opaque «담보존속기간» : World → Entity → Prop
 
-opaque «민법671조기간» : World → Entity → Entity → Prop
-
 opaque «기간초과» : World → Entity → Entity → Prop
 
 opaque «하자» : World → Entity → Entity → Prop
@@ -395,8 +393,6 @@ opaque «중단불가계약» : World → Entity → Prop
 opaque «확정예산범위» : World → Entity → Entity → Prop
 
 opaque «미리체결» : World → Entity → Entity → Prop
-
-opaque «국고금관리법20조배제» : World → Entity → Prop
 
 opaque «대통령령위임» : World → Prop
 def «대통령령위임».delegated : Delegated Unit :=
@@ -868,7 +864,7 @@ def A10.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 각중앙관서의장 (x 는 각 중앙관서의 장), 계약담당공무원
     subject := fun w (x, i, k) => (∃ b : Entity, (((«각중앙관서의장» w b) ∧ Sym.«행위자» w b x) ∨ («계약담당공무원» w x)))
     --| 조건: 공사예정가격100억미만 (x 는 예정가격이 100억원 미만인 공사), 낮은가격입찰 (입찰자 x 가 비용합계 y 의 100분의 98 미만으로 입찰함)
-    cond := fun w (x, i, k) => ((«공사예정가격100억미만» w k) ∧ («낮은가격입찰» w i k))
+    cond := fun w (x, i, k) => ((«공사예정가격□» (.bound .lt (.money 10000000000)) w k) ∧ («낮은가격입찰» w i k))
     --| 행위: 낙찰 (사건 e 에서 행위자가 입찰자를 낙찰자로 정함)
     act := fun w (x, i, k) => (∃ e : Entity, ((«낙찰» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 

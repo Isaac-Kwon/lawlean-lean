@@ -80,7 +80,6 @@ opaque Jeonmunjeoksuhaengpilyo : World → Entity → Prop
 opaque Jeongchaekyesanjojeonggwongo1 : World → Entity → Prop
 opaque Jeongchaekpyeonggagyeolgwa : World → Entity → Entity → Prop
 opaque Jeonghada : World → Entity → Entity → Prop
-opaque Je4hangje1hohaedang : World → Entity → Prop
 opaque Jechul : World → Entity → Prop
 opaque Joseong : World → Entity → Prop
 opaque Jochiihaeng1 : World → Entity → Prop
@@ -100,6 +99,8 @@ opaque Hyeopjoyocheong1 : World → Entity → Prop
 opaque Hwakjeong : World → Entity → Prop
 opaque Hwangyeongjoseong1 : World → Entity → Prop
 opaque Hoeuichamseok : World → Entity → Prop
+
+opaque QHaedang : Quantity.Value → World → Entity → Prop
 
 opaque Samuijilhyangsang : World → Entity → Prop
 
@@ -1490,7 +1491,7 @@ def A36.N14 : NormB (Entity × Entity) :=
   { src := "L009933.A36.P5"
     kind := .permission
     subject := fun w (x, y) => (Ingujeonryakwiwonhoe w x)
-    cond := fun w (x, y) => ((Eopmusuhaengpilyo w x) ∧ (Gwangyejunganghaengjeonggigwanjang w y) ∧ ¬ (Je4hangje1hohaedang w y))
+    cond := fun w (x, y) => ((Eopmusuhaengpilyo w x) ∧ (Gwangyejunganghaengjeonggigwanjang w y) ∧ ¬ (QHaedang (.ref "L009933.A36.P4.I1") w y))
     act := fun w (x, y) => (∃ e : Entity, ((Yocheong w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ (∃ auto12 : Entity, ((Hoeuichamseok w auto12) ∧ Sym.Content w e auto12)))) }
 
 def A36.N15 : NormB (Entity × Entity) :=

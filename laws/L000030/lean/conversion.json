@@ -1,24 +1,40 @@
 {
  "entries": [
   {
-   "ident": "T100bunui6",
-   "term": "<<100분의6>>"
-  },
-  {
    "ident": "T1ilpyeonggyunmaechulaek",
    "term": "<<1일평균매출액>>"
   },
   {
-   "ident": "T20eokwon",
-   "term": "<<20억원>>"
-  },
-  {
-   "ident": "T60ilinae",
-   "term": "<<60일이내>>"
-  },
-  {
    "ident": "Y",
    "term": "<<y'>>"
+  },
+  {
+   "ident": "QSahang",
+   "term": "<<□사항>>"
+  },
+  {
+   "ident": "QSopeuteuweeobogeup",
+   "term": "<<□소프트웨어보급>>"
+  },
+  {
+   "ident": "QEttareunyakgwan",
+   "term": "<<□에따른약관>>"
+  },
+  {
+   "ident": "QWibanjochi",
+   "term": "<<□위반조치>>"
+  },
+  {
+   "ident": "QJeon",
+   "term": "<<□전>>"
+  },
+  {
+   "ident": "QJoe",
+   "term": "<<□죄>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gasangeum",
@@ -823,10 +839,6 @@
   {
    "ident": "Gihan",
    "term": "<<기한>>"
-  },
-  {
-   "ident": "Gihan2juinae",
-   "term": "<<기한2주이내>>"
   },
   {
    "ident": "Gingeupjochi",
@@ -2089,8 +2101,8 @@
    "term": "<<시행>>"
   },
   {
-   "ident": "Sihaengil1gaewoljeon",
-   "term": "<<시행일1개월전>>"
+   "ident": "SihaengilQJeon",
+   "term": "<<시행일□전>>"
   },
   {
    "ident": "Siheomhyoyulpilyo",
@@ -2625,8 +2637,8 @@
    "term": "<<유통실태파악>>"
   },
   {
-   "ident": "Yutonghoetsu2hoeisang",
-   "term": "<<유통횟수2회이상>>"
+   "ident": "YutonghoetsuQ",
+   "term": "<<유통횟수□>>"
   },
   {
    "ident": "Yupo",
@@ -2973,8 +2985,8 @@
    "term": "<<임시조치/1>>"
   },
   {
-   "ident": "Imsijochigigan30ilinae",
-   "term": "<<임시조치기간30일이내>>"
+   "ident": "ImsijochigiganQ",
+   "term": "<<임시조치기간□>>"
   },
   {
    "ident": "Imsichadan",
@@ -3645,42 +3657,6 @@
    "term": "<<정하다>>"
   },
   {
-   "ident": "Je1hangsopeuteuweeobogeup",
-   "term": "<<제1항소프트웨어보급>>"
-  },
-  {
-   "ident": "Je1hangettareunyakgwan",
-   "term": "<<제1항에따른약관>>"
-  },
-  {
-   "ident": "Je1hanghaedang",
-   "term": "<<제1항해당>>"
-  },
-  {
-   "ident": "Je1hanghaedang1",
-   "term": "<<제1항해당/1>>"
-  },
-  {
-   "ident": "Je44joui10je4hangsahang",
-   "term": "<<제44조의10제4항사항>>"
-  },
-  {
-   "ident": "Je50jo5hangwibanjochi",
-   "term": "<<제50조5항위반조치>>"
-  },
-  {
-   "ident": "Je72jo1hang2houi2joe",
-   "term": "<<제72조1항2호의2죄>>"
-  },
-  {
-   "ident": "Je72jo1hang2hojoe",
-   "term": "<<제72조1항2호죄>>"
-  },
-  {
-   "ident": "Je73jo7hojoe",
-   "term": "<<제73조7호죄>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -3715,6 +3691,10 @@
   {
    "ident": "Jesi1",
    "term": "<<제시/1>>"
+  },
+  {
+   "ident": "JejakilQQ",
+   "term": "<<제작일□□>>"
   },
   {
    "ident": "Jejaktongji",

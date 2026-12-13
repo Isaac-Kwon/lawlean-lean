@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000091
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
 opaque «강구» : World → Entity → Prop
 opaque «건설/3» : World → Entity → Entity → Entity → Prop
 opaque «검사대상» : World → Entity → Entity → Prop
@@ -139,15 +138,6 @@ opaque «재정비요청/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «적합협의/1» : World → Entity → Prop
 opaque «전부재정비» : World → Entity → Prop
-opaque «제1항부터» : World → Entity → Prop
-opaque «제1항에따라발급» : World → Entity → Prop
-opaque «제21조의2제4항각호해당물류창고업경영» : World → Entity → Prop
-opaque «제25조» : World → Entity → Prop
-opaque «제28조부터제37조까지» : World → Entity → Prop
-opaque «제39조» : World → Entity → Prop
-opaque «제45조부터제47조까지» : World → Entity → Prop
-opaque «제52조» : World → Entity → Prop
-opaque «제61조» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «준공검사» : World → Entity → Entity → Prop
@@ -199,6 +189,17 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «회수가능/1» : World → Entity → Prop
+
+opaque «□각호해당물류창고업경영» : Quantity.Value → World → Entity → Prop
+opaque «□관계서류수령» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□단위» : Quantity.Value → World → Entity → Prop
+opaque «□부터» : Quantity.Value → World → Entity → Prop
+opaque «□부터□까지» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□시행자» : Quantity.Value → World → Entity → Prop
+opaque «□에따라발급» : Quantity.Value → World → Entity → Prop
+opaque «□의인허가의제» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «열람기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -313,8 +314,6 @@ opaque «도심정비교외이전» : World → Entity → Prop
 opaque «대통령령사항» : World → Entity → Prop
 def «대통령령사항».delegated : Delegated Unit :=
   { src := "L000091.A4.P3.I10", instrument := "대통령령", what := "계획에 포함할 그 밖의 사항" }
-
-opaque «5년단위» : World → Entity → Prop
 
 opaque «물류계획수립» : World → Entity → Entity → Prop
 
@@ -780,8 +779,6 @@ opaque «지정일» : World → Entity → Entity → Prop
 
 opaque «계속연속» : World → Entity → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «기관» : World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
@@ -920,8 +917,6 @@ opaque «주택공급기준» : World → Entity → Entity → Prop
 def «주택공급기준».delegated : Delegated Unit :=
   { src := "L000091.A22_4.P3", instrument := "대통령령", what := "입주자 모집요건 등 주택공급의 기준" }
 
-opaque «주택법38조1항» : World → Entity → Prop
-
 opaque «건물» : World → Entity → Prop
 
 opaque «지구» : World → Entity → Prop
@@ -993,8 +988,6 @@ opaque «지정지역» : World → Entity → Entity → Prop
 opaque «열람» : World → Entity → Entity → Prop
 
 opaque «일반인» : World → Entity → Prop
-
-opaque «제1항관계서류수령» : World → Entity → Entity → Prop
 
 opaque «지정» : World → Entity → Entity → Prop
 
@@ -1134,8 +1127,6 @@ opaque «관계법령적합협의» : World → Entity → Entity → Entity →
 
 opaque «수수료면제» : World → Entity → Entity → Prop
 
-opaque «제1항의인허가의제» : World → Entity → Prop
-
 opaque «준용처리기준» : World → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
@@ -1177,10 +1168,6 @@ opaque «지방토지수용위원회» : World → Entity → Prop
 opaque «수용또는사용특별규정» : World → Entity → Prop
 
 opaque «토지면적삼분의이이상» : World → Entity → Prop
-
-opaque «제27조제2항제5호시행자» : World → Entity → Prop
-
-opaque «제27조제2항제6호시행자» : World → Entity → Prop
 
 opaque «물류단지지정고시» : World → Entity → Prop
 
@@ -1804,7 +1791,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 조건: 물류시설 (x 는 물류시설)
     cond := fun w (x, y) => ((«물류시설» w y) ∧ («합리적개발» w y))
     --| 행위: 수립 (x 가 공사계획 y 를 수립한다), 5년단위 (x 는 5년을 단위로 하는 기간)
-    act := fun w (x, y) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («5년단위» w y))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («□단위» (.period { years := 5 }) w y))) }
 
 --| 물류시설의 개발 및 운영에 관한 법률 · L000091.A4.P2 · 규범 N2 (obligation)
 --| 기능 관련 시 고려 요건
@@ -2324,7 +2311,7 @@ def A13.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 협의요청 (e 는 관계 행정기관의 장 x 에게 협의를 요청한 사건 (y 는 요청인))
     cond := fun w (x, e, r) => (∃ r : Entity, («협의요청» w r x))
     --| 행위: 처리조치 (e 는 용도폐지·매각 등 필요한 조치를 하는 사건)
-    act := fun w (x, e, r) => (∃ e2 : Entity, ((«처리조치/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto2 : Entity, ((«30일» w auto2) ∧ («기한내» w e2 auto2))))) }
+    act := fun w (x, e, r) => (∃ e2 : Entity, ((«처리조치/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { days := 30 })) ∧ («기한내» w e2 auto2))))) }
 
 --| 물류시설의 개발 및 운영에 관한 법률 · L000091.A13.P4 · 규범 N5 (declaration)
 def A13.N5 : NormB (Entity × Entity) :=
@@ -2629,7 +2616,7 @@ def A21_6.N1 : NormB (Entity × Entity) :=
     --| 행위: 지정취소 (행위자 e 가 인증기관 y 의 지정을 취소함)
     act := fun w (x, i) => (∃ e y : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«상대방» w e i))
     --| 면제: 제1호해당 (x 가 제1호에 해당함)
-    exempt := fun w (x, i) => ¬ («제1호해당» w i)
+    exempt := fun w (x, i) => ¬ («□해당» (.ref "L000091.A21_6.I1") w i)
     --| 대체 이행: 업무정지명령 (행위자 e 가 인증기관 y 에 업무 정지를 명함), 처분기간 (x 는 1년 이내의 기간 (정지 기간))
     alt := fun w (x, i) => (∃ e : Entity, ((«업무정지명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («처분기간» w e))) }
 
@@ -3168,9 +3155,9 @@ def A23.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관할시장군수구청장 (x 는 관할 시장ㆍ군수ㆍ구청장이다)
     subject := fun w (x, c, e) => («관할시장군수구청장» w x)
     --| 조건: 제1항관계서류수령 (x 가 제1항에 따라 관계 서류 c 를 받았다)
-    cond := fun w (x, c, e) => («제1항관계서류수령» w x c)
+    cond := fun w (x, c, e) => («□관계서류수령» (.ref "L000091.A23.P1") w x c)
     --| 행위: 열람 (x 가 관계서류 c 를 열람할 수 있도록 하는 행위이다), 열람기간14일이상 (e 의 열람 기간은 14일 이상이다), 일반인 (y 는 일반인이다)
-    act := fun w (x, c, e) => (∃ e : Entity, ((«열람» w e c) ∧ Sym.«행위자» w e x ∧ (OT.evaluative "14일 이상" "L000091.A23.P3" w e) ∧ (∀ y : Entity, ((«일반인» w y) → Sym.«상대방» w e y)))) }
+    act := fun w (x, c, e) => (∃ e : Entity, ((«열람» w e c) ∧ Sym.«행위자» w e x ∧ («열람기간□» (.bound .ge (.period { days := 14 })) w e) ∧ (∀ y : Entity, ((«일반인» w y) → Sym.«상대방» w e y)))) }
 
 --| 물류시설의 개발 및 운영에 관한 법률 · L000091.A24.P1 · 규범 N1 (obligation)
 --| 제1항 후단: 타당인정(x,의견)이면 의견을 반영하여야 한다는 의무가 추가로 성립 (별도 규범으로 기술 가능)
@@ -3429,7 +3416,7 @@ def A30.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 물류단지지정권자 (x 는 물류단지지정권자)
     subject := fun w (x, h, e) => («물류단지지정권자» w x)
     --| 조건: 제1항의인허가의제 (x 는 제30조제1항에 따라 인허가등을 받은 것으로 보는 경우)
-    cond := fun w (x, h, e) => («제1항의인허가의제» w h)
+    cond := fun w (x, h, e) => («□의인허가의제» (.ref "L000091.A30.P1") w h)
     --| 행위: 수수료면제 (사건 e 에서 인허가등 h 에 따른 수수료·사용료 등이 면제됨)
     act := fun w (x, h, e) => («수수료면제» w e h) }
 
@@ -3473,13 +3460,13 @@ def A32.N1 : NormB (Entity × Entity) :=
   { src := "L000091.A32.P1"
     kind := .permission
     --| 주체: 시행자 (x 는 물류단지 시행자), 제27조제2항제6호시행자 (제27조제2항제6호의 시행자 (제외 대상))
-    subject := fun w (x, i) => ((«시행자» w x) ∧ ¬ («제27조제2항제6호시행자» w x))
+    subject := fun w (x, i) => ((«시행자» w x) ∧ ¬ («□시행자» (.ref "L000091.A27.P2.I6") w x))
     --| 조건: 물류단지개발사업 (x 는 물류단지를 조성하기 위해 시행하는 용지조성ㆍ건축ㆍ기반시설 건설 등의 사업), 시행자 (x 는 물류단지 시행자)
     cond := fun w (x, i) => ((«물류단지개발사업» w i) ∧ («시행자» w x))
     --| 행위: 토지등 (토지등: 토지·건축물·토지정착물 및 그 밖의 권리), 수용 (사건 e 에서 x 가 토지등 y 를 수용함), 사용 (사건 e 에서 x 가 토지등 y 를 사용함)
     act := fun w (x, i) => (∃ t : Entity, (((«토지등» w t) ∧ («수용» w x t)) ∨ («사용» w x t)))
     --| 면제: 제27조제2항제5호시행자 (제27조제2항제5호의 시행자), 매입 (x 가 사업대상 토지면적 y 의 3분의 2 이상을 매입한다), 토지면적삼분의이이상 (사업대상 토지면적의 3분의 2 이상)
-    exempt := fun w (x, i) => (¬ («제27조제2항제5호시행자» w x) ∨ ((«제27조제2항제5호시행자» w x) ∧ («매입» w x i) ∧ («토지면적삼분의이이상» w i))) }
+    exempt := fun w (x, i) => (¬ («□시행자» (.ref "L000091.A27.P2.I5") w x) ∨ ((«□시행자» (.ref "L000091.A27.P2.I5") w x) ∧ («매입» w x i) ∧ («토지면적삼분의이이상» w i))) }
 
 --| 물류시설의 개발 및 운영에 관한 법률 · L000091.A32.P3 · 규범 N3 (power)
 def A32.N3 : NormB (Entity × Entity) :=
@@ -3803,7 +3790,7 @@ def A47.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, i, e) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 서류 (x 는 열람·등사·교부 대상이 되는 서류)
-    cond := fun w (x, i, e) => ((«서류» w i) ∧ («제1항에따라발급» w i))
+    cond := fun w (x, i, e) => ((«서류» w i) ∧ («□에따라발급» (.ref "L000091.A47.P1") w i))
     --| 행위: 수수료부과 (e 는 서류에 대해 수수료를 부과하는 행위)
     act := fun w (x, i, e) => ¬ (∃ e : Entity, ((«수수료부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: -
@@ -3819,7 +3806,7 @@ def A49.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 인근사업 (e 는 개체 x 의 인근지역에서 물류단지개발과 관련되는 사업이다), 사업종류 (e 는 호에 열거된 사업 유형 k 에 해당한다 (항만·도로·하천 등 기반시설, 가스·유류 공급시설, 취토장·돌산 개발, 준설))
     cond := fun w (x, e, k) => ((«인근사업» w e x) ∧ («사업종류» w e k))
     --| 행위: 준용대상 (x 는 제8조·제14~17조·제19조 중 준용되는 규정)
-    act := fun w (x, e, k) => (∃ r : Entity, ((«준용대상/2» w r e) ∧ (∃ auto21 : Entity, ((«제25조» w auto21) ∧ («준용조문» w r auto21))) ∧ (∃ auto22 : Entity, ((«제28조부터제37조까지» w auto22) ∧ («준용조문» w r auto22))) ∧ (∃ auto23 : Entity, ((«제39조» w auto23) ∧ («준용조문» w r auto23))) ∧ (∃ auto24 : Entity, ((«제45조부터제47조까지» w auto24) ∧ («준용조문» w r auto24))) ∧ (∃ auto25 : Entity, ((«제52조» w auto25) ∧ («준용조문» w r auto25))) ∧ (∃ auto26 : Entity, ((«제61조» w auto26) ∧ («준용조문» w r auto26))))) }
+    act := fun w (x, e, k) => (∃ r : Entity, ((«준용대상/2» w r e) ∧ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.ref "L000091.A25")) ∧ («준용조문» w r auto21))) ∧ (∃ auto22 : Entity, ((«□부터□까지» (.ref "L000091.A28") (.ref "L000091.A37") w auto22) ∧ («준용조문» w r auto22))) ∧ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.ref "L000091.A39")) ∧ («준용조문» w r auto23))) ∧ (∃ auto24 : Entity, ((«□부터□까지» (.ref "L000091.A45") (.ref "L000091.A47") w auto24) ∧ («준용조문» w r auto24))) ∧ (∃ auto25 : Entity, ((Quantity.denotes w auto25 (.ref "L000091.A52")) ∧ («준용조문» w r auto25))) ∧ (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.ref "L000091.A61")) ∧ («준용조문» w r auto26))))) }
 
 --| 물류시설의 개발 및 운영에 관한 법률 · L000091.A50.P1 · 규범 N1 (permission)
 --| 분양 또는 임대 중 임대만 기호화; 분양은 동일 구조로 추가 가능
@@ -4411,7 +4398,7 @@ def A61.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 보고하게함 (x 가 y 에게 필요한 보고를 하게 함)
     act := fun w (x, y, k) => («보고하게함» w x y)
     --| 면제: -
-    exempt := fun w (x, y, k) => (∃ b : Entity, ((«제21조의2제4항각호해당물류창고업경영» w b) ∧ («경영» w b y))) }
+    exempt := fun w (x, y, k) => (∃ b : Entity, ((«□각호해당물류창고업경영» (.ref "L000091.A21_2.P4") w b) ∧ («경영» w b y))) }
 
 --| 물류시설의 개발 및 운영에 관한 법률 · L000091.A61.P2 · 규범 N4 (power)
 --| 단서: 제21조의2제4항 각 호 해당 물류창고업 경영자 제외
@@ -4425,7 +4412,7 @@ def A61.N4 : NormB (Entity × Entity × Entity) :=
     --| 행위: 업무검사함 (x 가 y(공무원)로 하여금 z(업무)를 검사하게 함)
     act := fun w (x, y, z) => («업무검사함» w x y z)
     --| 면제: -
-    exempt := fun w (x, y, z) => (∃ b : Entity, ((«제21조의2제4항각호해당물류창고업경영» w b) ∧ («경영» w b z))) }
+    exempt := fun w (x, y, z) => (∃ b : Entity, ((«□각호해당물류창고업경영» (.ref "L000091.A21_2.P4") w b) ∧ («경영» w b z))) }
 
 --| 물류시설의 개발 및 운영에 관한 법률 · L000091.A61.P3 · 규범 N5 (power)
 --| 주체 선택 조건 불명확: 각자 또는 한 명인지 원문상 불분명
@@ -4481,7 +4468,7 @@ def A61.N9 : NormB (Entity × Entity × Entity) :=
   { src := "L000091.A61.P5"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, y, z) => (∃ b : Entity, ((«제1항부터» w b) ∧ («검사하는공무원» w x b)))
+    subject := fun w (x, y, z) => (∃ b : Entity, ((«□부터» (.ref "L000091.A61.P1") w b) ∧ («검사하는공무원» w x b)))
     --| 조건: 증표지님 (x 가 y(권한을 나타내는 증표)를 지니고 있음)
     cond := fun w (x, y, z) => («증표지님» w x y)
     --| 행위: 증표내보임 (x 가 y 를 z(관계인)에게 내보임)
@@ -4717,7 +4704,8 @@ def A67.P1 : SanctionB :=
     --| 부과 요건: 보고자료위반 (x 가 제61조 보고·자료제출을 하지 않거나 거짓으로 하거나 검사를 방해·거부함)
     trigger := fun w x => («보고자료위반» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 물류시설의 개발 및 운영에 관한 법률 · L000091.A67.P2.I1 · 과태료 (필수, 국토교통부장관·해양수산부장관·시도지사)
 def A67.P2.I1 : SanctionB :=
@@ -4727,7 +4715,8 @@ def A67.P2.I1 : SanctionB :=
     --| 부과 요건: 승계신고위반 (x 가 제14조제2항에 따른 승계 신고를 하지 아니함)
     trigger := fun w x => («승계신고위반» w x)
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 물류시설의 개발 및 운영에 관한 법률 · L000091.A67.P2.I2 · 과태료 (필수, 국토교통부장관·해양수산부장관·시도지사)
 def A67.P2.I2 : SanctionB :=
@@ -4737,7 +4726,8 @@ def A67.P2.I2 : SanctionB :=
     --| 부과 요건: 인증마크계속사용 (x 가 제21조의5제2항을 위반하여 인증마크를 계속 사용함)
     trigger := fun w x => («인증마크계속사용» w x)
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 물류시설의 개발 및 운영에 관한 법률 · L000091.A14.P4 · 간주 «신고수리»
 def A14.P4 : Deeming :=

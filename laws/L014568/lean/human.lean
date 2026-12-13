@@ -51,6 +51,8 @@ opaque «행정적재정적기술적지원/1» : World → Entity → Prop
 opaque «현황조사실시/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
 
+opaque «□과태료» : Quantity.Value → World → Entity → Prop
+
 opaque «자율운항선박목적» : World → Entity → Prop
 
 opaque «자율운항시스템» : World → Entity → Prop
@@ -512,8 +514,6 @@ opaque «승인없이운항» : World → Entity → Entity → Prop
 opaque «과태료부과» : World → Entity → Entity → Prop
 
 opaque «과태료징수» : World → Entity → Entity → Prop
-
-opaque «제1항과태료» : World → Entity → Prop
 
 opaque «과태료부과정수방법» : World → Entity → Prop
 def «과태료부과정수방법».delegated : Delegated Unit :=
@@ -1431,7 +1431,7 @@ def A29.N3 : NormB (Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, f) => (∃ b : Entity, ((«해양수산부장관» w b) ∧ Sym.«행위자» w x b))
     --| 조건: 제1항과태료 (x 는 제29조제1항에 따른 과태료이다)
-    cond := fun w (x, f) => («제1항과태료» w f)
+    cond := fun w (x, f) => («□과태료» (.ref "L014568.A29.P1") w f)
     --| 행위: 과태료징수 (e 는 사건 x 에 대한 과태료 징수 처분이다), 과태료부과정수방법
     act := fun w (x, f) => (∃ e : Entity, ((«과태료징수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f ∧ («과태료부과정수방법» w e))) }
 

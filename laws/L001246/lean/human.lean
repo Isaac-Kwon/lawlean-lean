@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001246
 open Lawlean Lawlean.Sym
 
-opaque «1개월이상» : World → Entity → Prop
-opaque «2개월» : World → Entity → Prop
 opaque «감독» : World → Entity → Prop
 opaque «감사인» : World → Entity → Prop
 opaque «갖춤» : World → Entity → Prop
@@ -126,10 +124,6 @@ opaque «전원동의/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Entity → Prop
 opaque «정함/2» : World → Entity → Entity → Prop
-opaque «제126조» : World → Entity → Prop
-opaque «제127조» : World → Entity → Prop
-opaque «제128조» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제한» : World → Entity → Entity → Prop
 opaque «종결등기/1» : World → Entity → Prop
@@ -153,6 +147,15 @@ opaque «하나의신탁으로합병/1» : World → Entity → Prop
 opaque «합병사유» : World → Entity → Prop
 opaque «행사/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□권리» : Quantity.Value → World → Entity → Prop
+opaque «□등기» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□유가증권» : Quantity.Value → World → Entity → Prop
+opaque «□청구권채권» : Quantity.Value → World → Entity → Entity → Prop
+opaque «위반□» : Quantity.Value → World → Entity → Prop
+opaque «집회일□전» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제3호설정» : World → Entity → Prop
 
 opaque «규정목적» : World → Entity → Prop
 
@@ -201,8 +204,6 @@ opaque «공정증서작성» : World → Entity → Entity → Prop
 opaque «해지권한» : World → Entity → Prop
 
 opaque «유보» : World → Entity → Entity → Prop
-
-opaque «제3호설정» : World → Entity → Prop
 
 opaque «집행면탈목적» : World → Entity → Entity → Prop
 
@@ -357,8 +358,6 @@ opaque «준용» : World → Entity → Entity → Prop
 opaque «보수지급» : World → Entity → Entity → Prop
 
 opaque «신탁전원인권리» : World → Entity → Prop
-
-opaque «위반제1항» : World → Entity → Prop
 
 opaque «이혼» : World → Entity → Prop
 
@@ -524,8 +523,6 @@ opaque «담보대부» : World → Entity → Entity → Prop
 
 opaque «은행예금» : World → Entity → Prop
 
-opaque «제1호유가증권» : World → Entity → Prop
-
 opaque «동의받다» : World → Entity → Entity → Prop
 
 opaque «처리위임» : World → Entity → Entity → Entity → Prop
@@ -592,8 +589,6 @@ opaque «청구권자» : World → Entity → Entity → Prop
 
 opaque «신탁행위다른정함» : World → Entity → Prop
 
-opaque «제46조4항준용» : World → Entity → Entity → Prop
-
 opaque «보수등재» : World → Entity → Prop
 
 opaque «채권» : World → Entity → Prop
@@ -628,10 +623,6 @@ opaque «원상회복의무이행» : World → Entity → Prop
 
 opaque «권리행사» : World → Entity → Entity → Prop
 
-opaque «제46조권리» : World → Entity → Prop
-
-opaque «제47조권리» : World → Entity → Prop
-
 opaque «수탁자여럿» : World → Entity → Prop
 
 opaque «제삼자채무» : World → Entity → Entity → Prop
@@ -661,8 +652,6 @@ opaque «강제집행등절차» : World → Entity → Prop
 opaque «속행» : World → Entity → Entity → Prop
 
 opaque «유치» : World → Entity → Entity → Prop
-
-opaque «제46조청구권채권» : World → Entity → Entity → Prop
 
 opaque «변제받음» : World → Entity → Entity → Prop
 
@@ -844,8 +833,6 @@ opaque «수익자구성원» : World → Entity → Entity → Prop
 
 opaque «개별행사» : World → Entity → Entity → Prop
 
-opaque «제61조권리» : World → Entity → Prop
-
 opaque «수익자집회설치» : World → Entity → Entity → Prop
 
 opaque «문서» : World → Entity → Prop
@@ -877,8 +864,6 @@ opaque «서면제공» : World → Entity → Prop
 opaque «전자제공» : World → Entity → Prop
 
 opaque «집회일» : World → Entity → Entity → Prop
-
-opaque «집회일2주전» : World → Entity → Entity → Prop
 
 opaque «알고있는수익자» : World → Entity → Entity → Prop
 
@@ -1466,8 +1451,6 @@ opaque «손해배상채무» : World → Entity → Entity → Prop
 
 opaque «체납처분» : World → Entity → Prop
 
-opaque «민사집행법48조준용» : World → Entity → Prop
-
 opaque «불복절차준용» : World → Entity → Prop
 
 opaque «유한책임신탁수탁자» : World → Entity → Prop
@@ -1634,8 +1617,6 @@ opaque «필요행위» : World → Entity → Entity → Prop
 
 opaque «성명명칭주소» : World → Entity → Entity → Prop
 
-opaque «준용_제21조4항» : World → Entity → Prop
-
 opaque «신탁채권자» : World → Entity → Prop
 
 opaque «신고대상채권» : World → Entity → Entity → Prop
@@ -1647,8 +1628,6 @@ opaque «청산제외» : World → Entity → Entity → Prop
 opaque «알고있는채권자» : World → Entity → Entity → Prop
 
 opaque «개별최고» : World → Entity → Entity → Prop
-
-opaque «2개월이상» : World → Entity → Prop
 
 opaque «신고» : World → Entity → Entity → Prop
 
@@ -1673,8 +1652,6 @@ opaque «승인받다» : World → Entity → Entity → Prop
 opaque «종결등기» : World → Entity → Entity → Prop
 
 opaque «승인완료» : World → Entity → Prop
-
-opaque «2주내등기» : World → Entity → Entity → Prop
 
 opaque «신탁사채권자집회대표자배임» : World → Entity → Prop
 
@@ -2153,7 +2130,7 @@ def A22.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위탁자 (x 는 신탁의 위탁자), 수익자 (x 는 수익자), 수탁자 (x 는 신탁의 수탁자)
     subject := fun w (x, y, e) => ((«위탁자» w x) ∨ («수익자» w x) ∨ («수탁자» w x))
     --| 조건: 강제집행등 (e 는 x 에 대한 강제집행등 (강제집행 또는 체납처분)), 위반제1항 (x 는 제22조제1항을 위반한 강제집행등 또는 체납처분)
-    cond := fun w (x, y, e) => ((«강제집행등» w e y) ∧ («위반제1항» w y))
+    cond := fun w (x, y, e) => ((«강제집행등» w e y) ∧ («위반□» (.ref "L001246.A22.P1") w y))
     --| 행위: 이의제기 (e 는 계산에 대한 이의를 제기하는 행위이다)
     act := fun w (x, y, e) => (∃ e : Entity, («이의제기/3» w e x y)) }
 
@@ -2165,7 +2142,7 @@ def A22.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위탁자 (x 는 신탁의 위탁자), 수익자 (x 는 수익자), 수탁자 (x 는 신탁의 수탁자)
     subject := fun w (x, y, e) => ((«위탁자» w x) ∨ («수익자» w x) ∨ («수탁자» w x))
     --| 조건: 체납처분 (e 는 국세 등 체납처분), 위반제1항 (x 는 제22조제1항을 위반한 강제집행등 또는 체납처분)
-    cond := fun w (x, y, e) => ((«체납처분/2» w e y) ∧ («위반제1항» w y))
+    cond := fun w (x, y, e) => ((«체납처분/2» w e y) ∧ («위반□» (.ref "L001246.A22.P1") w y))
     --| 행위: 이의제기 (e 는 계산에 대한 이의를 제기하는 행위이다)
     act := fun w (x, y, e) => (∃ e : Entity, («이의제기/3» w e x y)) }
 
@@ -2595,7 +2572,7 @@ def A41.N1 : NormB (Entity × Entity) :=
     --| 조건: 신탁재산금전 (x 는 신탁재산에 속하는 금전), 신탁행위정함 (신탁행위로 y 에 관하여 정한 사항 c)
     cond := fun w (x, e) => ((«신탁재산금전» w e) ∧ ¬ («신탁행위정함/1» w e))
     --| 행위: 금전 (x 는 금전), 응모인수매입 (사건 e 는 금전 c 의 응모·인수 또는 매입 행위), 국채 (x 는 국채), 지방채 (x 는 지방채), 특별법사채 (x 는 특별법에 따라 설립된 법인 y 의 사채), 담보대부 (사건 e 는 담보 c 로 하는 대부 행위), 제1호유가증권 (x 는 제1호에 해당하는 유가증권), 은행예금 (x 는 은행예금 또는 우체국예금)
-    act := fun w (x, e) => (∃ c : Entity, (((«금전» w c) ∧ Sym.«대상» w e c) ∧ (((«응모인수매입» w e c) ∧ ((«국채» w c) ∨ («지방채» w c) ∨ (∃ y : Entity, («특별법사채» w c y)))) ∨ ((«담보대부» w e c) ∧ ((«국채» w c) ∨ («제1호유가증권» w c))) ∨ («은행예금» w c)))) }
+    act := fun w (x, e) => (∃ c : Entity, (((«금전» w c) ∧ Sym.«대상» w e c) ∧ (((«응모인수매입» w e c) ∧ ((«국채» w c) ∨ («지방채» w c) ∨ (∃ y : Entity, («특별법사채» w c y)))) ∨ ((«담보대부» w e c) ∧ ((«국채» w c) ∨ («□유가증권» (.ref "L001246.A41.I1") w c))) ∨ («은행예금» w c)))) }
 
 --| 신탁법 · L001246.A42.P1 · 규범 N1 (permission)
 --| 정당한사유 는 open texture; 수익자 동의는 i 로 표기
@@ -2816,7 +2793,7 @@ def A49.N1 : NormB (Entity × Entity) :=
     --| 주체: 수탁자 (x 는 신탁의 수탁자)
     subject := fun w (x, y) => («수탁자» w x)
     --| 조건: 권리 (x 는 권리 (법이 인정하는 이익을 누릴 힘)), 제46조권리 (y 는 제46조에 따른 비용상환청구권), 제47조권리 (y 는 제47조에 따른 보수청구권), 원상회복의무이행 (x 는 제43조·제44조에 따른 원상회복의무 등을 이행한 상태)
-    cond := fun w (x, y) => ((«권리» w y) ∧ ((«제46조권리» w y) ∨ («제47조권리» w y)) ∧ ¬ («원상회복의무이행» w x))
+    cond := fun w (x, y) => ((«권리» w y) ∧ ((«□권리» (.ref "L001246.A46") w y) ∨ («□권리» (.ref "L001246.A47") w y)) ∧ ¬ («원상회복의무이행» w x))
     --| 행위: 권리행사 (x 가 권리 y(제46조·제47조에 따른 권리)를 행사하는 행위)
     act := fun w (x, y) => («권리행사» w x y) }
 
@@ -2910,7 +2887,7 @@ def A54.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 전수탁자 (x 는 변경 이전의 수탁자)
     subject := fun w (x, y, c) => («전수탁자» w x)
     --| 조건: 제46조청구권채권 (x 는 제46조의 청구권에 기한 채권 y), 신탁재산 (x 는 신탁재산)
-    cond := fun w (x, y, c) => ((«제46조청구권채권» w c y) ∧ («신탁재산» w y))
+    cond := fun w (x, y, c) => ((«□청구권채권» (.ref "L001246.A46") w c y) ∧ («신탁재산» w y))
     --| 행위: 유치 (x 가 신탁재산 y 를 유치(留置)하는 것)
     act := fun w (x, y, c) => («유치» w x y)
     --| 면제: 변제받음 (x 가 채권 y 를 변제받은 것)
@@ -3184,7 +3161,7 @@ def A65.N2 : NormB (Entity × Entity) :=
   { src := "L001246.A65.P2"
     kind := .prohibition
     --| 주체: 통지 (사건 e 는 통지 행위)
-    subject := fun w (x, z) => (∃ b : Entity, ((«제1항» w b) ∧ («통지/2» w b x)))
+    subject := fun w (x, z) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L001246.A65.P1")) ∧ («통지/2» w b x)))
     --| 조건: 확정일자증서 (x 는 확정일자가 있는 증서)
     cond := fun w (x, z) => ¬ («확정일자증서» w x)
     --| 행위: 대항력 (사건 e 의 양도가 y(수탁자·제3자)에게 대항력을 가진다), 제3자 (x 는 제3자)
@@ -3323,7 +3300,7 @@ def A71.N1 : NormB (Entity) :=
     --| 행위: 전원동의 (사건 e 는 수익자 전원의 동의로 의사를 결정하는 행위)
     act := fun w x => (∃ e : Entity, ((«전원동의/1» w e) ∧ Sym.«행위자» w e x))
     --| 면제: 제61조권리 (x 는 제61조 각 호의 수익자 권리), 개별행사 (사건 e 는 각 수익자가 개별적으로 권리를 행사하는 행위)
-    exempt := fun w x => (∃ e : Entity, (∃ y : Entity, ((«제61조권리» w y) ∧ («개별행사» w e y)))) }
+    exempt := fun w x => (∃ e : Entity, (∃ y : Entity, ((«□권리» (.ref "L001246.A61") w y) ∧ («개별행사» w e y)))) }
 
 --| 신탁법 · L001246.A71.P2 · 규범 N2 (declaration)
 --| 수익자집회 설치 시 해당 규정 적용
@@ -3402,7 +3379,7 @@ def A72.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소집자 (x 는 수익자집회의 소집자)
     subject := fun w (x, e, y) => («소집자» w x)
     --| 조건: 집회일 (a 는 수익자집회의 집회일이다), 집회일2주전 (사건 e 가 집회일 2주 전에 일어남), 알고있는수익자 (y 는 소집자가 알고 있는 수익자이다)
-    cond := fun w (x, e, y) => (∃ a : Entity, ((«집회일» w a x) ∧ («집회일2주전» w e a) ∧ («알고있는수익자» w y x)))
+    cond := fun w (x, e, y) => (∃ a : Entity, ((«집회일» w a x) ∧ («집회일□전» (.period { weeks := 2 }) w e a) ∧ («알고있는수익자» w y x)))
     --| 행위: 통지 (사건 e 는 통지 행위), 집회장소일시 (x 는 수익자집회의 일시와 장소), 집회목적사항 (x 는 수익자집회의 목적사항), 전자통지동의 (x 인 수익자가 전자문서로 통지받는 것에 동의함), 서면통지 (e 는 서면으로 행하는 통지 방식이다), 전자통지 (e 는 전자문서로 행하는 통지 방식이다)
     act := fun w (x, e, y) => (∃ s : Entity, ((«통지» w s) ∧ Sym.«행위자» w s x ∧ Sym.«상대방» w s y ∧ (∃ auto27 : Entity, ((«집회장소일시» w auto27) ∧ Sym.«내용» w s auto27)) ∧ (∃ auto28 : Entity, ((«집회목적사항» w auto28) ∧ Sym.«내용» w s auto28)) ∧ (¬ («전자통지동의» w y) → («서면통지» w s)) ∧ ((«전자통지동의» w y) → («전자통지» w s)))) }
 
@@ -4038,7 +4015,7 @@ def A89.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 청구일 (a 는 제1항 청구를 받은 날 (시점)), 수익권대금 (y 는 매수한 수익권 x 의 대금)
     cond := fun w (x, e, y) => (∃ a : Entity, ((«청구일» w a e) ∧ («수익권대금» w y e)))
     --| 행위: -
-    act := fun w (x, e, y) => (∃ a : Entity, (∃ f : Entity, ((«지급» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y ∧ (∃ auto39 : Entity, ((«2개월» w auto39) ∧ («지급기한» w f a auto39)))))) }
+    act := fun w (x, e, y) => (∃ a : Entity, (∃ f : Entity, ((«지급» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y ∧ (∃ auto39 : Entity, ((Quantity.denotes w auto39 (.period { months := 2 })) ∧ («지급기한» w f a auto39)))))) }
 
 --| 신탁법 · L001246.A89.P3 · 규범 N3 (declaration)
 def A89.N3 : NormB (Entity × Entity) :=
@@ -4407,7 +4384,7 @@ def A96.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 일정기간 (x 는 이의제출 기간 (1개월 이상))
     cond := fun w (x, i, a) => (OT.evaluative "일정한 기간" "L001246.A92.P1.I2" w a)
     --| 행위: 제출기간 (기간 a 는 채권자가 이의를 제출할 수 있는 일정한 기간이다)
-    act := fun w (x, i, a) => ((«제출기간» w a i) → («1개월이상» w a)) }
+    act := fun w (x, i, a) => ((«제출기간» w a i) → (Quantity.denotes w a (.bound .ge (.period { months := 1 })))) }
 
 --| 신탁법 · L001246.A96.P3 · 규범 N4 (obligation)
 --| 단서: 분할이 채권자를 해칠 우려 없으면 면제
@@ -5056,7 +5033,7 @@ def A127.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 변경사항 (x 는 제126조제1항 각 호의 사항 중 변경된 사항), 변경있음 (x 에 변경이 있다)
     cond := fun w (x, a, e) => ((«변경사항» w a) ∧ («변경있음» w a))
     --| 행위: 변경등기 (x 는 변경등기), 2주내 (사건 a 로부터 2주 내에 사건 e 가 일어난다)
-    act := fun w (x, a, e) => (∃ e : Entity, ((«변경등기» w e) ∧ Sym.«행위자» w e x ∧ (Sym.timely "2주 내에" "L001246.A133.P7" w a e))) }
+    act := fun w (x, a, e) => (∃ e : Entity, ((«변경등기» w e) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ weeks := 2 }) w a e))) }
 
 --| 신탁법 · L001246.A127.P2 · 규범 N2 (obligation)
 --| 종전 등기소 변경등기 및 새 등기소 사항 등기 포함
@@ -5068,7 +5045,7 @@ def A127.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신탁사무처리지변경 (x 는 신탁사무처리지 변경)
     cond := fun w (x, a, e) => («신탁사무처리지변경» w a)
     --| 행위: 변경등기 (x 는 변경등기), 2주내 (사건 a 로부터 2주 내에 사건 e 가 일어난다)
-    act := fun w (x, a, e) => (∃ e : Entity, ((«변경등기» w e) ∧ Sym.«행위자» w e x ∧ (Sym.timely "2주 내에" "L001246.A133.P7" w a e)))
+    act := fun w (x, a, e) => (∃ e : Entity, ((«변경등기» w e) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ weeks := 2 }) w a e)))
     --| 면제: 동일등기소관할변경 (x 는 같은 등기소 관할구역 내 신탁사무처리지 변경)
     exempt := fun w (x, a, e) => («동일등기소관할변경» w a) }
 
@@ -5139,7 +5116,7 @@ def A129.N1 : NormB (Entity) :=
     --| 조건: 합병등기대상 (x 는 합병 또는 분할 후에도 유지되는 유한책임신탁)
     cond := fun w x => («합병등기대상» w x)
     --| 행위: 준용대상등기 (x 는 제126조부터 제128조까지의 등기 규정이 준용되는 등기 사항)
-    act := fun w x => (∀ e : Entity, ((«준용대상등기» w e) → ((«제126조» w e) ∧ («제127조» w e) ∧ («제128조» w e)))) }
+    act := fun w x => (∀ e : Entity, ((«준용대상등기» w e) → ((Quantity.denotes w e (.ref "L001246.A126")) ∧ (Quantity.denotes w e (.ref "L001246.A127")) ∧ (Quantity.denotes w e (.ref "L001246.A128"))))) }
 
 --| 신탁법 · L001246.A130 · 규범 N1 (prohibition)
 --| 대항 상대 y 는 선의의 제3자; 선의는 선의(y,c) 로 표현 가능하나 원문은 '선의의 제3자'로 한정
@@ -5291,7 +5268,7 @@ def A133.N11 : NormB (Entity × Entity) :=
     --| 조건: 청산수탁자 (x 는 청산수탁자(신탁 청산을 맡은 수탁자)이다)
     cond := fun w (x, e) => («청산수탁자» w x)
     --| 행위: 등기 (x 는 등기 (부동산 물권변동의 효력요건)), 성명명칭주소 (x 는 y 의 성명 또는 명칭 및 주소이다), 2주내 (사건 a 로부터 2주 내에 사건 e 가 일어난다)
-    act := fun w (x, e) => (∃ e : Entity, ((«등기» w e) ∧ Sym.«행위자» w e x ∧ («성명명칭주소» w e x) ∧ (Sym.timely "2주 내에" "L001246.A133.P7" w e e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«등기» w e) ∧ Sym.«행위자» w e x ∧ («성명명칭주소» w e x) ∧ (Quantity.span .le ({ weeks := 2 }) w e e))) }
 
 --| 신탁법 · L001246.A134.P1 · 규범 N1 (obligation)
 --| '일반일간신문 공고 방법'은 공고 술어로 묶음; 수탁자가 법인이면 그 법인의 공고방법 준용은 간략화
@@ -5315,7 +5292,7 @@ def A134.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w d => True
     --| 행위: 2개월이상 (d 는 2개월 이상인 기간)
-    act := fun w d => («2개월이상» w d) }
+    act := fun w d => (Quantity.denotes w d (.bound .ge (.period { months := 2 }))) }
 
 --| 신탁법 · L001246.A134.P2 · 규범 N3 (obligation)
 def A134.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -5397,7 +5374,7 @@ def A139.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 승인완료 (x 는 최종계산에 대한 승인이 있었던 사건)
     cond := fun w (x, a, e) => ((«승인완료» w a) ∧ Sym.«행위자» w a x)
     --| 행위: 종결등기 (사건 e 로 청산종결 등기를 한다 (x 는 청산수탁자)), 2주내등기 (승인 사건 a 로부터 2주 내에 등기 사건 e 가 일어난다)
-    act := fun w (x, a, e) => (∃ e : Entity, ((«종결등기/1» w e) ∧ Sym.«행위자» w e x ∧ («2주내등기» w a e))) }
+    act := fun w (x, a, e) => (∃ e : Entity, ((«종결등기/1» w e) ∧ Sym.«행위자» w e x ∧ («□등기» (.bound .le (.period { weeks := 2 })) w a e))) }
 
 --| 신탁법 · L001246.A141 · 규범 N1 (declaration)
 --| 제140조 미수범 처벌 선언
@@ -5467,7 +5444,8 @@ def A140.N1 : SanctionB :=
     --| 부과 요건: 신탁사채권자손해 (사건 e 로 신탁사채권자 y 에게 손해가 발생한다), 임무위배 (임무에 위배한 행위)
     trigger := fun w x => (∃ e : Entity, ((«신탁사채권자손해» w e x) ∧ (Sym.evaluative2 "임무에 위배한 행위" "L001246.A140" w e x)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 신탁법 · L001246.A142.P1 · 형벌 (필수, 법원)
 def A142.P1 : SanctionB :=
@@ -5477,7 +5455,8 @@ def A142.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ d : Entity, (Sym.NormB.violatedBy A142.N1 w (x, d)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 신탁법 · L001246.A143.P1 · 형벌 (필수, 법원)
 def A143.P1 : SanctionB :=
@@ -5487,7 +5466,8 @@ def A143.P1 : SanctionB :=
     --| 부과 요건: 수수요구약속 (x 가 재산상이익 i 를 수수·요구·약속), 부정청탁 (x 는 부정한 청탁), 신탁사채권자집회발언등 (c 는 신탁사채권자집회에서의 발언 또는 의결권의 행사)
     trigger := fun w x => (∃ c i : Entity, ((«수수요구약속» w x i c) ∧ (OT.evaluative "부정한 청탁" "L001246.A143.P1" w c) ∧ («신탁사채권자집회발언등/1» w c)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 신탁법 · L001246 · 과태료 (필수, 법무부장관)
 def A146.P1 : SanctionB :=

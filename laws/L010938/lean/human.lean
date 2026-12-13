@@ -25,13 +25,13 @@ opaque «지원/3» : World → Entity → Entity → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «확대» : World → Entity → Prop
 
+opaque «□친척인척이나배우자이었던자» : Quantity.Value → World → Entity → Prop
+
 opaque «목적달성» : World → Entity → Prop
 
 opaque «배우자» : World → Entity → Entity → Prop
 
 opaque «인척» : World → Entity → Entity → Prop
-
-opaque «8촌이내친척인척이나배우자이었던자» : World → Entity → Prop
 
 opaque «흩어짐» : World → Entity → Prop
 
@@ -357,7 +357,7 @@ def A2.N1 : NormB (Unit) :=
     --| 조건: -
     cond := fun w () => True
     --| 행위: 남북이산가족 (x 는 남북 이산가족 (정의어)), 8촌이내친척인척이나배우자이었던자 (x 는 8촌 이내의 친척·인척 또는 배우자 또는 배우자이었던 자이다), 흩어짐 (x 는 현재 남한과 북한으로 흩어져 있다)
-    act := fun w () => (∀ x : Entity, ((«남북이산가족» w x) ↔ ((«8촌이내친척인척이나배우자이었던자» w x) ∧ («흩어짐» w x)))) }
+    act := fun w () => (∀ x : Entity, ((«남북이산가족» w x) ↔ ((«□친척인척이나배우자이었던자» (.bound .le (.count 8 "촌")) w x) ∧ («흩어짐» w x)))) }
 
 --| 남북 이산가족 생사확인 및 교류 촉진에 관한 법률 · L010938.A2.I1 · 규범 N2 (declaration)
 --| 병렬 2/2 의 보충 정의
@@ -857,7 +857,8 @@ def A17 : SanctionB :=
     --| 부과 요건: 개인정보등비밀 (c 는 직무상 알게 된 개인정보 등의 비밀), 비밀누설 (사건 e 로 x 가 개인정보 등 비밀을 누설하거나 도용한 행위)
     trigger := fun w x => (∃ e : Entity, (∃ c : Entity, ((«개인정보등비밀» w c) ∧ («비밀누설» w e x) ∧ Sym.«대상» w e c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 남북 이산가족 생사확인 및 교류 촉진에 관한 법률 · L010938.A14 · 간주 «공무원»
 def A14.N1 : Deeming :=

@@ -3,31 +3,31 @@
   {
    "article": "L001180.A1",
    "human": {
-    "end": 70,
+    "end": 68,
     "file": "laws/L001180/lean/human.lean",
-    "start": 60
+    "start": 58
    },
    "name": "Lawlean.Sym.L001180.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 65,
+    "end": 63,
     "file": "laws/L001180/lean/pure.lean",
-    "start": 60
+    "start": 58
    }
   },
   {
    "article": "L001180.A2",
    "human": {
-    "end": 84,
+    "end": 82,
     "file": "laws/L001180/lean/human.lean",
-    "start": 72
+    "start": 70
    },
    "name": "Lawlean.Sym.L001180.A2.N1",
    "norm_id": "A2.N1",
    "pure": {
-    "end": 73,
+    "end": 71,
     "file": "laws/L001180/lean/pure.lean",
-    "start": 67
+    "start": 65
    }
   },
   {
@@ -36,33 +36,174 @@
     "shadow": 1
    },
    "human": {
-    "end": 96,
+    "end": 94,
     "file": "laws/L001180/lean/human.lean",
-    "start": 86
+    "start": 84
    },
    "name": "Lawlean.Sym.L001180.A3.N1",
    "norm_id": "A3.N1",
    "pure": {
-    "end": 80,
+    "end": 78,
     "file": "laws/L001180/lean/pure.lean",
-    "start": 75
+    "start": 73
    }
   },
   {
    "article": "L001180.A5",
    "human": {
-    "end": 108,
+    "end": 106,
     "file": "laws/L001180/lean/human.lean",
-    "start": 98
+    "start": 96
    },
    "name": "Lawlean.Sym.L001180.A5.N1",
    "norm_id": "A5.N1",
    "pure": {
-    "end": 87,
+    "end": 85,
     "file": "laws/L001180/lean/pure.lean",
-    "start": 82
+    "start": 80
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "권리": {
+   "decl": "24 24",
+   "uses": []
+  },
+  "권리변동": {
+   "decl": "32 32",
+   "uses": [
+    "A3.N1 act 78 94"
+   ]
+  },
+  "기선": {
+   "decl": "16 16",
+   "uses": [
+    "A2.N1 cond 69 78"
+   ]
+  },
+  "내용": {
+   "uses": [
+    "A3.N1 act 78 94"
+   ]
+  },
+  "대법원": {
+   "decl": "50 50",
+   "uses": []
+  },
+  "대법원규칙": {
+   "decl": "52 52",
+   "uses": []
+  },
+  "동산": {
+   "decl": "40 40",
+   "uses": []
+  },
+  "등기": {
+   "decl": "42 42",
+   "uses": []
+  },
+  "범선": {
+   "decl": "18 18",
+   "uses": [
+    "A2.N1 cond 69 78"
+   ]
+  },
+  "법원": {
+   "decl": "48 48",
+   "uses": []
+  },
+  "부동산": {
+   "decl": "38 38",
+   "uses": []
+  },
+  "부선": {
+   "decl": "20 20",
+   "uses": [
+    "A2.N1 cond 69 78",
+    "A2.N1 exempt 71 82"
+   ]
+  },
+  "선박": {
+   "decl": "12 12",
+   "uses": [
+    "A3.N1 subject 76 90"
+   ]
+  },
+  "선박계류용부선": {
+   "decl": "22 22",
+   "uses": [
+    "A2.N1 exempt 71 82"
+   ]
+  },
+  "선박등기": {
+   "decl": "46 46",
+   "uses": [
+    "A1.N1 act 63 68",
+    "A5.N1 act 85 106"
+   ]
+  },
+  "소": {
+   "decl": "30 30",
+   "uses": []
+  },
+  "소유권": {
+   "decl": "26 26",
+   "uses": []
+  },
+  "열거권리": {
+   "decl": "34 34",
+   "uses": [
+    "A3.N1 cond 77 92"
+   ]
+  },
+  "위임사항": {
+   "decl": "54 54",
+   "uses": []
+  },
+  "임차권": {
+   "decl": "36 36",
+   "uses": []
+  },
+  "저당권": {
+   "decl": "28 28",
+   "uses": []
+  },
+  "적용대상": {
+   "decl": "14 14",
+   "uses": [
+    "A2.N1 act 70 80"
+   ]
+  },
+  "준용대상": {
+   "decl": "44 44",
+   "uses": [
+    "A5.N1 cond 84 104",
+    "A5.N1 act 85 106"
+   ]
+  },
+  "총톤수100톤이상": {
+   "decl": "10 10",
+   "uses": [
+    "A2.N1 cond 69 78"
+   ]
+  },
+  "총톤수20톤이상": {
+   "decl": "10 10",
+   "uses": [
+    "A2.N1 cond 69 78"
+   ]
+  },
+  "총톤수□": {
+   "decl": "10 10",
+   "uses": [
+    "A2.N1 cond 69 78"
+   ]
+  },
+  "행위자": {
+   "uses": [
+    "A3.N1 act 78 94"
+   ]
+  }
+ }
 }

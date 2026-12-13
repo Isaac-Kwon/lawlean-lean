@@ -22,6 +22,9 @@ opaque Joleopkkaji1 : World → Entity → Prop
 opaque Cheongmun1 : World → Entity → Prop
 opaque Chucheonbateum1 : World → Entity → Prop
 
+opaque JoleophuQ : Quantity.Value → World → Entity → Entity → Prop
+opaque ChwisohuQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Mokjeok : World → Entity → Entity → Prop
 
 opaque Ibeop : World → Entity → Prop
@@ -193,8 +196,6 @@ opaque Janghakgeumsuryeong : World → Entity → Entity → Prop
 opaque Joleop : World → Entity → Entity → Prop
 
 opaque Gukgasiheomhapgyeok : World → Entity → Entity → Prop
-
-opaque Joleophu3nyeoninae : World → Entity → Entity → Prop
 
 opaque Jogeonwiban : World → Entity → Prop
 
@@ -388,7 +389,7 @@ def A8.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L000216.A8.P1"
     kind := .declaration
     subject := fun w (x, i, a) => (Joleop w x i)
-    cond := fun w (x, i, a) => ((Joleophu3nyeoninae w a i) ∧ ¬ (Gukgasiheomhapgyeok w x i))
+    cond := fun w (x, i, a) => ((JoleophuQ (.bound .le (.period { years := 3 })) w a i) ∧ ¬ (Gukgasiheomhapgyeok w x i))
     act := fun w (x, i, a) => True }
 
 def A8.N3 : NormB (Entity × Entity) :=
@@ -445,7 +446,7 @@ def A10.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L000216.A10.P2"
     kind := .prohibition
     subject := fun w (x, i, a, e) => (Bogeonbokjibujanggwan w x)
-    cond := fun w (x, i, a, e) => ((Myeonheo w i) ∧ (∃ a : Entity, ((Myeonheochwiso w a i) ∧ (Sym.evaluative2 "면허가 취소된 날부터 5년 이내에는" "L000216.A10.P2" w e a))))
+    cond := fun w (x, i, a, e) => ((Myeonheo w i) ∧ (∃ a : Entity, ((Myeonheochwiso w a i) ∧ (ChwisohuQ (.bound .le (.period { years := 5 })) w e a))))
     act := fun w (x, i, a, e) => (∃ f : Entity, ((Myeonheojaebalgeup w f i) ∧ Sym.Actor w f x)) }
 
 def A10_2.N1 : NormB (Entity × Entity × Entity) :=

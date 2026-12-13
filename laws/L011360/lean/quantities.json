@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항기술사용료",
+   "owner": "A16.N2",
+   "src": "L011360.A16.P2",
+   "status": "typed",
+   "stem": "□기술사용료",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011360.A16.P1"
+    }
+   ]
+  }
+ ]
+}

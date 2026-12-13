@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "주기4년",
+   "owner": "A6.N1",
+   "src": "L012051.A6.P1",
+   "status": "typed",
+   "stem": "주기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 4
+    }
+   ]
+  }
+ ]
+}

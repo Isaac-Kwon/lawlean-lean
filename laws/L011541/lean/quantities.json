@@ -1,0 +1,35 @@
+{
+ "counts": {
+  "ordinal": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "성명제3자식별가능",
+   "owner": "A2.N1",
+   "src": "L011541.A2.I1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "전자서명법제2조제2호해당",
+   "owner": "A2.N2",
+   "src": "L011541.A2.I2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009413.A2.I2"
+    }
+   ]
+  }
+ ]
+}

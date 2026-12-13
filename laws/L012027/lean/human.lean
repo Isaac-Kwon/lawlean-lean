@@ -56,7 +56,6 @@ opaque «일시금지급명령/2» : World → Entity → Entity → Prop
 opaque «자녀» : World → Entity → Entity → Prop
 opaque «자료요청/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제1항부터제3항까지에따른» : World → Entity → Prop
 opaque «제공받음/3» : World → Entity → Entity → Entity → Prop
 opaque «제공사실통지/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -88,6 +87,10 @@ opaque «파기/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/4» : World → Entity → Entity → Entity → Entity → Prop
+
+opaque «□부터□까지에따른» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□비밀누설» : Quantity.Value → World → Entity → Prop
+opaque «□지원» : Quantity.Value → World → Entity → Prop
 
 opaque «성년» : World → Entity → Prop
 
@@ -370,8 +373,6 @@ opaque «추심전부명령신청» : World → Entity → Prop
 opaque «감치명령신청» : World → Entity → Prop
 
 opaque «의견» : World → Entity → Prop
-
-opaque «제1항지원» : World → Entity → Prop
 
 opaque «해당법원» : World → Entity → Prop
 
@@ -868,10 +869,6 @@ opaque «명칭사용» : World → Entity → Entity → Prop
 opaque «공소» : World → Entity → Prop
 
 opaque «금융정보등사용제공누설» : World → Entity → Prop
-
-opaque «제17조제6항위반» : World → Entity → Prop
-
-opaque «제25조비밀누설» : World → Entity → Prop
 
 opaque «감치명령일이년내» : World → Entity → Entity → Prop
 
@@ -1442,7 +1439,7 @@ def A15.N7 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 이행관리원장 (x 는 이행관리원의 장)
     subject := fun w (x, i, a, b) => («이행관리원장» w x)
     --| 조건: 양육비채무 (x 는 양육비 채무 (집행권원이 있는 양육비용 부담 채무)), 지체없이 (지체 없이), 통지불이행 (통지 후 1개월 이내 양육비가 지급되지 아니한 상태), 1개월이내 (1개월 이내)
-    cond := fun w (x, i, a, b) => ((«양육비채무» w i) ∧ (∃ t : Entity, ((«통지» w t) ∧ Sym.«행위자» w t x ∧ (Sym.timely "지체 없이" "L012027.A15.P3" w t a) ∧ («통지불이행» w i) ∧ (Sym.timely "1개월 이내" "L012027.A15.P2" w t a))))
+    cond := fun w (x, i, a, b) => ((«양육비채무» w i) ∧ (∃ t : Entity, ((«통지» w t) ∧ Sym.«행위자» w t x ∧ (Sym.timely "지체 없이" "L012027.A15.P3" w t a) ∧ («통지불이행» w i) ∧ (Quantity.span .le ({ months := 1 }) w t a))))
     --| 행위: 지급능력조사 (사건 e 는 채무자 y 의 소득·재산·가상자산 등 지급능력 확인 조사)
     act := fun w (x, i, a, b) => (∃ e : Entity, ((«지급능력조사» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1501,7 +1498,7 @@ def A18.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 이행관리원장 (x 는 이행관리원의 장)
     subject := fun w (x, b, c, y) => («이행관리원장» w x)
     --| 조건: 제1항지원 (x 는 제1항에 따른 지원), 해당법원 (x 는 관련 신청에 대한 법원)
-    cond := fun w (x, b, c, y) => ((«제1항지원» w x) ∧ («해당법원» w b))
+    cond := fun w (x, b, c, y) => ((«□지원» (.ref "L012027.A18.P1") w x) ∧ («해당법원» w b))
     --| 행위: 제출 (x 가 법원 b 에 자료 또는 의견 c 를 제출함 (양육비 채권자 또는 그 대리인을 통하여)), 자료 (x 는 확인에 필요한 자료 또는 가족관계 등에 관한 자료), 의견 (x 는 법원에 제출되는 의견), 양육비채권자 (x 는 양육비 채무 y 의 채권자 (양육자로서 청구권자)), 대리인 (x 는 y (본인) 의 대리인)
     act := fun w (x, b, c, y) => (∃ e : Entity, (((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«내용» w e c ∧ ((«자료» w c) ∨ («의견» w c)) ∧ (∃ z : Entity, ((«양육비채권자/1» w z) ∧ («대리인» w y z) ∧ Sym.«행위자» w e y))) ∨ Sym.«행위자» w e x)) }
 
@@ -1538,7 +1535,7 @@ def A19.N2 : NormB (Entity × Entity) :=
     --| 조건: 추심재산 (c 는 제1항에 따라 추심한 금전 그 밖의 재산), 추심 (c 는 채무자의 재산에 대한 양육부ㆍ모의 추심)
     cond := fun w (x, c) => ((«추심재산/1» w c) ∧ («추심» w x c))
     --| 행위: 이전 (c 를 채권자에게 이전하는 행위), 양육비채권자 (x 는 양육비 채무 y 의 채권자 (양육자로서 청구권자)), 7일이내 (사건 a 로부터 7일 이내에 사건 e 가 일어남)
-    act := fun w (x, c) => (∃ a : Entity, (∃ e : Entity, ((«이전/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto6 : Entity, ((«양육비채권자/1» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ (Sym.timely "7일 이내" "L012027.A19.P2" w a e)))) }
+    act := fun w (x, c) => (∃ a : Entity, (∃ e : Entity, ((«이전/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto6 : Entity, ((«양육비채권자/1» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ (Quantity.span .le ({ days := 7 }) w a e)))) }
 
 --| 양육비 이행확보 및 지원에 관한 법률 · L012027.A19.P3 · 규범 N3 (power)
 def A19.N3 : NormB (Entity × Entity) :=
@@ -1897,7 +1894,7 @@ def A21_11.N7 : NormB (Entity × Entity) :=
   { src := "L012027.A21_11.P4"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, y) => (∃ z : Entity, ((«조사질문자» w x) ∧ («제1항부터제3항까지에따른» w x)))
+    subject := fun w (x, y) => (∃ z : Entity, ((«조사질문자» w x) ∧ («□부터□까지에따른» (.ref "L012027.A21_11.P1") (.ref "L012027.A21_11.P3") w x)))
     --| 조건: -
     cond := fun w (x, y) => («관계인» w y)
     --| 행위: 증표 (x 는 조사ㆍ질문 권한을 표시하는 증표)
@@ -1969,7 +1966,7 @@ def A21_13.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이의신청처분 (x 는 양육비 선지급에 관한 처분으로서 이의신청의 대상이 되는 것), 신청접수 (사건 a 로 이의신청 x 를 받음)
     cond := fun w (x, i, a) => ((«이의신청처분» w i) ∧ («신청접수» w a i) ∧ Sym.«행위자» w a x)
     --| 행위: 결과통지 (사건 e 는 이의신청에 대한 결과를 신청인에게 통지하는 행위), 기한30일내 (사건 a 로부터 사건 e 까지 30일 이내), 신청인 (y 는 이의신청 x 의 신청인)
-    act := fun w (x, i, a) => (∃ e c : Entity, ((«결과통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ Sym.«대상» w e i ∧ (Sym.timely "30일 이내" "L012027.A21_13.P1" w a e) ∧ (∀ y : Entity, ((«신청인» w y i) → Sym.«상대방» w e y))))
+    act := fun w (x, i, a) => (∃ e c : Entity, ((«결과통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ days := 30 }) w a e) ∧ (∀ y : Entity, ((«신청인» w y i) → Sym.«상대방» w e y))))
     --| 면제: 연장사유 (r 는 부득이한 사유로 기간 내 통지가 불가능한 사유 (기간 i 에 대하여))
     exempt := fun w (x, i, a) => (∃ r : Entity, («연장사유» w r i)) }
 
@@ -2265,11 +2262,12 @@ def A26.N1 : NormB (Entity × Entity) :=
 def A27.P2.I1 : SanctionB :=
   { src := "L012027.A27.P2.I1", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 제25조비밀누설 (x 는 제25조를 위반하여 업무 수행 중 알게 된 비밀을 누설한 자)
-    subject := fun w x => («제25조비밀누설» w x)
+    subject := fun w x => («□비밀누설» (.ref "L012027.A25") w x)
     --| 부과 요건: 제25조비밀누설 (x 는 제25조를 위반하여 업무 수행 중 알게 된 비밀을 누설한 자)
-    trigger := fun w x => («제25조비밀누설» w x)
+    trigger := fun w x => («□비밀누설» (.ref "L012027.A25") w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 양육비 이행확보 및 지원에 관한 법률 · L012027.A27.P2.I2 · 형벌 (필수, 법원)
 def A27.P2.I2 : SanctionB :=
@@ -2279,7 +2277,8 @@ def A27.P2.I2 : SanctionB :=
     --| 부과 요건: 양육비채무이행 (x 는 양육비 채무자 y 의 양육비 채무 이행 여부), 정당한사유 (x 에 협조를 거부할 정당한 사유가 있다)
     trigger := fun w x => (∃ i : Entity, ((«양육비채무이행» w x i) ∧ ¬ (Sym.evaluative2 "정당한 사유" "L012027.A21_3.P2" w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 양육비 이행확보 및 지원에 관한 법률 · L012027.A27.P3 · 형벌 (필수, 법원)
 def A27.P3 : SanctionB :=
@@ -2289,6 +2288,7 @@ def A27.P3 : SanctionB :=
     --| 부과 요건: 양육비선지급부정수령 (x 가 거짓이나 그 밖의 부정한 방법으로 양육비 선지급 i 를 받은 행위)
     trigger := fun w x => (∃ i : Entity, («양육비선지급부정수령» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L012027

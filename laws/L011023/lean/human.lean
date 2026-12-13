@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011023
 open Lawlean Lawlean.Sym
 
-opaque «20일이내» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «간행/1» : World → Entity → Prop
 opaque «간행/3» : World → Entity → Entity → Entity → Prop
 opaque «간행자» : World → Entity → Prop
@@ -33,7 +31,6 @@ opaque «국가기본도지정/3» : World → Entity → Entity → Entity → 
 opaque «국토교통부령방법» : World → Entity → Prop
 opaque «국토교통부장관재심의» : World → Entity → Prop
 opaque «군수» : World → Entity → Prop
-opaque «기간초과2년» : World → Entity → Prop
 opaque «기술사» : World → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
@@ -48,7 +45,6 @@ opaque «등기준충족» : World → Entity → Entity → Prop
 opaque «등록/1» : World → Entity → Prop
 opaque «등록말소신청/1» : World → Entity → Prop
 opaque «등록취소처분/1» : World → Entity → Prop
-opaque «매년12월31일» : World → Entity → Prop
 opaque «면적» : World → Entity → Prop
 opaque «명시/1» : World → Entity → Prop
 opaque «미리» : World → Entity → Prop
@@ -130,9 +126,6 @@ opaque «정보관리체계구축/3» : World → Entity → Entity → Entity �
 opaque «정보관리체계구축운영/3» : World → Entity → Entity → Entity → Prop
 opaque «정정/1» : World → Entity → Prop
 opaque «정하다지역» : World → Entity → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제1항수용사용/1» : World → Entity → Prop
-opaque «제47조각호해당» : World → Entity → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출받음» : World → Entity → Entity → Prop
@@ -179,7 +172,6 @@ opaque «특별자치시장» : World → Entity → Prop
 opaque «판매/1» : World → Entity → Prop
 opaque «판매/3» : World → Entity → Entity → Entity → Prop
 opaque «판매배포자» : World → Entity → Prop
-opaque «폐업기간1년초과» : World → Entity → Prop
 opaque «포함» : World → Entity → Entity → Prop
 opaque «표시/1» : World → Entity → Prop
 opaque «합병신청/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -192,6 +184,21 @@ opaque «허가증제시/4» : World → Entity → Entity → Entity → Entity
 opaque «협의/1» : World → Entity → Prop
 opaque «확인받음/1» : World → Entity → Prop
 opaque «확인필요» : World → Entity → Entity → Prop
+
+opaque «□각호해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□기한» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□수용사용» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «결격발생후□» : Quantity.Value → World → Entity → Prop
+opaque «기간초과□» : Quantity.Value → World → Entity → Prop
+opaque «등록취소후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Prop
+opaque «지체없이□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «집행면제후경과□» : Quantity.Value → World → Entity → Prop
+opaque «통지기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «폐업기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -540,8 +547,6 @@ opaque «국외반출» : World → Entity → Entity → Prop
 opaque «반출허가» : World → Entity → Entity → Prop
 
 opaque «국가안보협의» : World → Entity → Entity → Prop
-
-opaque «제14조3항해당» : World → Entity → Prop
 
 opaque «민간전문가» : World → Entity → Prop
 
@@ -910,11 +915,7 @@ opaque «피성년후견인등» : World → Entity → Prop
 
 opaque «실형선고확정» : World → Entity → Prop
 
-opaque «집행면제후경과2년» : World → Entity → Prop
-
 opaque «집행유예중» : World → Entity → Prop
-
-opaque «등록취소후2년미경과» : World → Entity → Prop
 
 opaque «임원결격» : World → Entity → Entity → Prop
 
@@ -956,13 +957,7 @@ opaque «법정취소사유» : World → Entity → Prop
 
 opaque «사유해당» : World → Entity → Entity → Prop
 
-opaque «제52조사유» : World → Entity → Prop
-
 opaque «상속인결격승계» : World → Entity → Entity → Prop
-
-opaque «결격발생후6개월» : World → Entity → Prop
-
-opaque «제1항제7호적용» : World → Entity → Prop
 
 opaque «결격해당» : World → Entity → Entity → Prop
 
@@ -1356,8 +1351,6 @@ opaque «다른지목가능성없음» : World → Entity → Prop
 
 opaque «등록말소신청» : World → Entity → Entity → Prop
 
-opaque «통지기한90일» : World → Entity → Entity → Prop
-
 opaque «말소토지재토지» : World → Entity → Prop
 
 opaque «회복등록» : World → Entity → Entity → Prop
@@ -1722,8 +1715,6 @@ opaque «임원» : World → Entity → Entity → Prop
 
 opaque «결격사유해당» : World → Entity → Prop
 
-opaque «2년경과» : World → Entity → Entity → Prop
-
 opaque «상호» : World → Entity → Entity → Prop
 
 opaque «등록증» : World → Entity → Entity → Prop
@@ -1893,8 +1884,6 @@ opaque «수용가능물» : World → Entity → Prop
 opaque «수용가능» : World → Entity → Entity → Prop
 
 opaque «사용가능» : World → Entity → Entity → Prop
-
-opaque «제1항수용사용» : World → Entity → Entity → Prop
 
 opaque «공익사업법적용» : World → Entity → Prop
 
@@ -2088,7 +2077,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: 측량기본계획 (x 는 측량기본계획)
     cond := fun w (x, p) => («측량기본계획» w p)
     --| 행위: 측량기본계획수립 (사건 e 가 측량기본계획을 수립하는 행위이고 행위자는 x)
-    act := fun w (x, p) => (∃ e : Entity, ((«측량기본계획수립» w e x) ∧ Sym.«대상» w e p ∧ (∃ auto3 : Entity, ((«5년» w auto3) ∧ («주기» w e auto3))))) }
+    act := fun w (x, p) => (∃ e : Entity, ((«측량기본계획수립» w e x) ∧ Sym.«대상» w e p ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 5 })) ∧ («주기» w e auto3))))) }
 
 --| 공간정보의 구축 및 관리 등에 관한 법률 · L011023.A5.P2 · 규범 N2 (declaration)
 --| 병렬 1/2; 수립·시행 의무의 서술 부분으로 취급
@@ -2701,7 +2690,7 @@ def A15_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 심사신청 (e 는 개체 x 가 정밀도로지도 심사를 신청한 사건), 정밀도로지도 (x 는 자율주행자동차 상용화 촉진 및 지원에 관한 법률에 따른 정밀도로지도), 심사요청일 (a 는 신청 e 를 받은 날(기산점))
     cond := fun w (x, e, a) => (∃ i y : Entity, ((«심사신청/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e i ∧ («정밀도로지도» w i) ∧ («심사요청일» w a e)))
     --| 행위: 심사완료 (e 는 심사를 완료한 사건), 14일이내 (14일 이내)
-    act := fun w (x, e, a) => (∃ i y : Entity, (∃ f : Entity, ((«심사완료» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f i ∧ (Sym.timely "14일 이내" "L011023.A15_2.P2" w a f) ∧ (∃ g : Entity, ((«알림» w g) ∧ Sym.«행위자» w g x ∧ Sym.«상대방» w g y ∧ Sym.«대상» w g i))))) }
+    act := fun w (x, e, a) => (∃ i y : Entity, (∃ f : Entity, ((«심사완료» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f i ∧ (Quantity.span .le ({ days := 14 }) w a f) ∧ (∃ g : Entity, ((«알림» w g) ∧ Sym.«행위자» w g x ∧ Sym.«상대방» w g y ∧ Sym.«대상» w g i))))) }
 
 --| 공간정보의 구축 및 관리 등에 관한 법률 · L011023.A15_2.P3 · 규범 N3 (obligation)
 --| 단서: 수정사항이 심사대상이 아니면 보고로 갈음 가능
@@ -2752,7 +2741,7 @@ def A16.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => («누구든지» w x)
     --| 조건: 기본측량성과 (x 는 기본측량성과), 제14조3항해당 (x 는 제14조제3항 각 호 중 하나에 해당하는 경우)
-    cond := fun w (x, i) => ((«기본측량성과» w i) ∧ («제14조3항해당» w i))
+    cond := fun w (x, i) => ((«기본측량성과» w i) ∧ («□해당» (.ref "L011023.A14.P3") w i))
     --| 행위: 국외반출 (사건 e 는 개체 x 를 국외로 반출하는 것)
     act := fun w (x, i) => (∃ e : Entity, ¬ («국외반출» w e i))
     --| 면제: 국가안보협의 (사건 k 는 국가안보 관련 관계기관 협의체 구성 결정)
@@ -2846,7 +2835,7 @@ def A20.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공공측량시행자 (x 는 공공측량을 시행하는 자)
     subject := fun w (x, i, c) => («공공측량시행자» w x)
     --| 조건: 지도등 (x 는 지도등), 국가안보위해사항 (대통령령으로 정하는 국가안보를 해칠 우려가 있는 사항)
-    cond := fun w (x, i, c) => ((«지도등» w i) ∧ («국가안보위해사항» w c) ∧ («제1항» w i))
+    cond := fun w (x, i, c) => ((«지도등» w i) ∧ («국가안보위해사항» w c) ∧ (Quantity.denotes w i (.ref "L011023.A20.P1")))
     --| 행위: 표시 (e 는 위치 x 를 좌표(수단 y)로 표시하는 행위)
     act := fun w (x, i, c) => ¬ (∃ e : Entity, ((«표시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c)) }
 
@@ -2872,7 +2861,7 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, k) => («누구든지» w x)
     --| 조건: 공공측량성과 (x 는 공공측량시행자가 얻은 공공측량 최종 결과물 (측량성과의 공공측량 한정)), 제14조3항해당 (x 는 제14조제3항 각 호 중 하나에 해당하는 경우)
-    cond := fun w (x, i, k) => ((«공공측량성과» w i) ∧ («제14조3항해당» w i))
+    cond := fun w (x, i, k) => ((«공공측량성과» w i) ∧ («□해당» (.ref "L011023.A14.P3") w i))
     --| 행위: 반출 (행위자 x 가 개체 y 를 국외로 반출함), 국외 (x 는 국외)
     act := fun w (x, i, k) => ((«반출» w x i k) ∧ («국외» w k))
     --| 면제: 국가안보협의결정 (국가안보 관련 협의체가 국외 반출을 결정한 경우)
@@ -3333,7 +3322,7 @@ def A46.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, i, e) => («국토교통부장관» w x)
     --| 조건: -
-    cond := fun w (x, i, e) => ((«신고받음» w x i) ∧ («지위승계자» w i) ∧ (∃ c : Entity, («제47조각호해당» w i c)))
+    cond := fun w (x, i, e) => ((«신고받음» w x i) ∧ («지위승계자» w i) ∧ (∃ c : Entity, («□각호해당» (.ref "L011023.A47") w i c)))
     --| 행위: 신고수리 (사건 e 로 신고 c 를 수리함)
     act := fun w (x, i, e) => ¬ (∃ e : Entity, ((«신고수리/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -3346,7 +3335,7 @@ def A46.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, e) => («신고받음» w x i)
     --| 행위: 신고수리여부통지 (사건 e 로 신고수리 여부 c 를 통지함), 신고인 (x 는 신고 c 의 신고인), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, e) => (∃ e : Entity, ((«신고수리여부통지/1» w e) ∧ Sym.«행위자» w e x ∧ (Sym.«상대방» w e i ∧ («신고인/1» w i)) ∧ (∃ auto28 : Entity, ((«20일이내» w auto28) ∧ («기한» w e auto28))))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«신고수리여부통지/1» w e) ∧ Sym.«행위자» w e x ∧ (Sym.«상대방» w e i ∧ («신고인/1» w i)) ∧ (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.bound .le (.period { days := 20 }))) ∧ («기한» w e auto28))))) }
 
 --| 공간정보의 구축 및 관리 등에 관한 법률 · L011023.A47 · 규범 N1 (prohibition)
 --| 결격사유 열거는 원문 '다음 각 호' 를 행위 금지의 면제 조건으로 옮김; 호 번호 1~5 는 각각 피성년후견인등, 실형, 집행유예, 등록취소, 법인임원결격
@@ -3360,7 +3349,7 @@ def A47.N1 : NormB (Entity) :=
     --| 행위: 등록 (x 가 사항 y 를 부동산종합공부에 등록함)
     act := fun w x => ¬ (∃ e : Entity, ((«등록/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x))
     --| 면제: 피성년후견인등 (x 는 피성년후견인 또는 피한정후견인이다), 집행면제후경과2년 (x 는 실형 집행 종료 또는 면제된 날부터 2년이 지나지 아니하였다), 실형선고확정 (x 는 이 법·국가보안법·형법 제87~104조 위반으로 금고 이상 실형을 선고받았고 그 집행이 끝나거나 면제되었다), 집행유예중 (x 는 이 법·국가보안법·형법 제87~104조 위반으로 금고 이상 형의 집행유예를 받고 그 기간 중에 있다), 등록취소후2년미경과 (x 는 제52조에 따라 측량업 등록이 취소(제47조제1호 사유 제외)된 후 2년이 지나지 아니하였다), 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조)), 임원결격 (법인 y 의 임원 x 가 제1호부터 제4호 중 하나에 해당한다)
-    exempt := fun w x => ((«피성년후견인등» w x) ∨ (∃ y : Entity, ((«집행면제후경과2년» w y) ∧ («실형선고확정» w y) ∧ Sym.«행위자» w y x)) ∨ («집행유예중» w x) ∨ («등록취소후2년미경과» w x) ∨ (∃ y : Entity, ((«법인» w y) ∧ («임원결격» w x y)))) }
+    exempt := fun w x => ((«피성년후견인등» w x) ∨ (∃ y : Entity, ((«집행면제후경과□» (.period { years := 2 }) w y) ∧ («실형선고확정» w y) ∧ Sym.«행위자» w y x)) ∨ («집행유예중» w x) ∨ («등록취소후□미경과» (.period { years := 2 }) w x) ∨ (∃ y : Entity, ((«법인» w y) ∧ («임원결격» w x y)))) }
 
 --| 공간정보의 구축 및 관리 등에 관한 법률 · L011023.A50.P1 · 규범 N1 (obligation)
 --| 소속 지적기술자 포함 (정의 괄호). 신의성실·공정은 위임없는 불확정 수식.
@@ -3441,7 +3430,7 @@ def A52.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y, k, e) => (∃ g : Entity, ((«국토교통부장관» w g) ∧ (x = g)))
     --| 조건: 측량업자 (x 는 측량업자), 사유해당 (사건 k 가 측량업자 x 의 제52조제1항 각 호 중 하나에 해당하는 사유), 제52조사유 (사건 e 가 제52조제1항 각 호의 사유에 관한 처분 사건)
-    cond := fun w (x, y, k, e) => (∃ b : Entity, ((«측량업자» w b) ∧ Sym.«행위자» w e b ∧ («사유해당» w b k) ∧ («제52조사유» w e)))
+    cond := fun w (x, y, k, e) => (∃ b : Entity, ((«측량업자» w b) ∧ Sym.«행위자» w e b ∧ («사유해당» w b k) ∧ («□사유» (.ref "L011023.A52") w e)))
     --| 행위: 법정취소사유 (사유 k 가 취소를 반드시 하여야 하는 사유(제2호·제4호·제7호·제8호·제11호·제15호)에 해당함), 측량업등록취소 (x 가 y 측량업의 등록을 취소한다), 기간 (x 는 기간 (시점에서 시점까지)), 영업정지 (x 가 y 측량업에 대해 기간 d 동안 영업정지를 명한다)
     act := fun w (x, y, k, e) => (((«법정취소사유» w k) → («측량업등록취소» w x y)) ∧ (¬ («법정취소사유» w k) → ((«측량업등록취소» w x y) ∨ (∃ d : Entity, ((«기간» w d) ∧ («영업정지» w x y d)))))) }
 
@@ -3453,9 +3442,9 @@ def A52.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 상속인 (x 는 상속 y 의 상속인)
     subject := fun w (x, y, k) => («상속인/1» w x)
     --| 조건: 상속인결격승계 (측량업자 지위를 승계한 상속인 x 가 결격사유에 해당함), 결격발생후6개월 (결격사유 발생일로부터 6개월이 지나지 아니한 시점)
-    cond := fun w (x, y, k) => ((«상속인결격승계» w x y) ∧ («결격발생후6개월» w k))
+    cond := fun w (x, y, k) => ((«상속인결격승계» w x y) ∧ («결격발생후□» (.period { months := 6 }) w k))
     --| 행위: 제1항제7호적용 (제52조제1항제7호 규정의 적용)
-    act := fun w (x, y, k) => ¬ («제1항제7호적용» w x) }
+    act := fun w (x, y, k) => ¬ («□적용» (.ref "L011023.A52.P1.I7") w x) }
 
 --| 공간정보의 구축 및 관리 등에 관한 법률 · L011023.A52.P3 · 규범 N3 (power)
 def A52.N3 : NormB (Entity × Entity × Entity) :=
@@ -3538,7 +3527,7 @@ def A52_2.N3 : NormB (Entity × Entity) :=
     --| 행위: 행정처분 (x 에 대해 y 위반행위의 행정처분을 함)
     act := fun w (x, y) => («행정처분» w x y)
     --| 면제: 폐업기간 (x 측량업의 폐업신고일부터 재등록일까지의 기간), 영업정지해당 (x 위반행위에 대한 행정처분이 영업정지에 해당함)
-    exempt := fun w (x, y) => (∃ i : Entity, (((«폐업기간» w y i) ∧ («기간초과2년» w i)) ∨ ((«영업정지해당» w y) ∧ («폐업기간1년초과» w y)))) }
+    exempt := fun w (x, y) => (∃ i : Entity, (((«폐업기간» w y i) ∧ («기간초과□» (.period { years := 2 }) w i)) ∨ ((«영업정지해당» w y) ∧ («폐업기간□» (.bound .gt (.period { years := 1 })) w y)))) }
 
 --| 공간정보의 구축 및 관리 등에 관한 법률 · L011023.A52_2.P4 · 규범 N4 (obligation)
 def A52_2.N4 : NormB (Entity × Entity) :=
@@ -4206,7 +4195,7 @@ def A78.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 등록전환할토지 (x 는 등록전환할 토지가 있는 사유의 토지), 소유자 (x 는 물건 y 의 소유자), 등록전환사유발생 (사건 a 는 개체 x 에 대해 등록전환 사유가 발생한 시점)
     cond := fun w (x, a, e, y) => ((«등록전환할토지» w y) ∧ («소유자» w x y) ∧ («등록전환사유발생» w a y))
     --| 행위: 지적소관청 (x 는 지적소관청), 등록전환신청 (사건 e 는 x 가 y 에게 등록전환을 신청하는 행위), 지체없이60일이내 (사건 a 로부터 사건 e 까지 60일 이내), 등록전환방법
-    act := fun w (x, a, e, y) => (∃ z : Entity, ((«지적소관청» w z) ∧ («등록전환신청» w e x z) ∧ Sym.«대상» w e y ∧ (Sym.timely "사유 발생일부터 60일 이내" "L011023.A78" w a e) ∧ («등록전환방법» w e))) }
+    act := fun w (x, a, e, y) => (∃ z : Entity, ((«지적소관청» w z) ∧ («등록전환신청» w e x z) ∧ Sym.«대상» w e y ∧ («지체없이□» (.bound .le (.period { days := 60 })) w a e) ∧ («등록전환방법» w e))) }
 
 --| 공간정보의 구축 및 관리 등에 관한 법률 · L011023.A79.P1 · 규범 N1 (obligation)
 def A79.N1 : NormB (Entity × Entity) :=
@@ -4253,7 +4242,7 @@ def A80.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 공동주택부지등 (주택법에 따른 공동주택의 부지, 도로, 제방, 하천, 구거, 유지 등 합병 필요 토지), 합병토지 (토지 i 는 합병 대상 토지), 사유발생 (사건 a 는 신규등록 사유가 발생한 사건)
     cond := fun w (x, i, y, a, e0) => ((«공동주택부지등» w i) ∧ («합병토지» w i x) ∧ («사유발생» w a i))
     --| 행위: 합병신청 (사건 e 는 x 가 토지 i 에 대해 지적소관청 y 에 한 합병 신청), 60일이내 (그 사유가 발생한 날부터 60일 이내에)
-    act := fun w (x, i, y, a, e0) => (∃ e : Entity, ((«합병신청/4» w e x i y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e y ∧ (Sym.timely "그 사유가 발생한 날부터 60일 이내에" "L011023.A80.P2" w a e))) }
+    act := fun w (x, i, y, a, e0) => (∃ e : Entity, ((«합병신청/4» w e x i y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e y ∧ (Quantity.span .le ({ days := 60 }) w a e))) }
 
 --| 공간정보의 구축 및 관리 등에 관한 법률 · L011023.A80.P3 · 규범 N3 (prohibition)
 --| 각 호 조건은 열거 분해; 등기 예외(가~라목) 세부는 등기부담 술어에 흡수
@@ -4277,7 +4266,7 @@ def A81.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 지목변경할토지 (x 는 지목변경을 할 토지), 소유자 (x 는 물건 y 의 소유자), 사유발생 (사건 a 는 신규등록 사유가 발생한 사건)
     cond := fun w (x, i, a, e) => ((«지목변경할토지» w i) ∧ («소유자» w x i) ∧ («사유발생» w a i))
     --| 행위: 지목변경신청 (e 는 지목변경 신청 사건), 지목변경 (c 는 지목변경 내용), 지적소관청 (x 는 지적소관청), 60일이내기한 (사건 a 에서 e 까지 60일 이내)
-    act := fun w (x, i, a, e) => (∃ y : Entity, (∃ c : Entity, ((«지목변경신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («지목변경» w c) ∧ («지적소관청» w y) ∧ (Sym.timely "60일 이내" "L011023.A81" w a e)))) }
+    act := fun w (x, i, a, e) => (∃ y : Entity, (∃ c : Entity, ((«지목변경신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («지목변경» w c) ∧ («지적소관청» w y) ∧ («□기한» (.bound .le (.period { days := 60 })) w a e)))) }
 
 --| 공간정보의 구축 및 관리 등에 관한 법률 · L011023.A82.P1 · 규범 N1 (obligation)
 def A82.N1 : NormB (Entity × Entity × Entity) :=
@@ -4297,7 +4286,7 @@ def A82.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 지적소관청 (x 는 지적소관청)
     subject := fun w (x, t, a, e) => («지적소관청» w x)
     --| 조건: 토지 (x 는 토지), 통지받음 (사건 e 로 개체 x 가 통지를 받음), 등록말소신청 (사건 e 로 토지소유자 y 가 등록말소 신청을 함), 통지기한90일 (사건 a 의 통지를 받은 날부터 e 까지 90일 이내)
-    cond := fun w (x, t, a, e) => ((«토지» w t) ∧ («통지받음» w a t) ∧ ¬ («등록말소신청» w a t) ∧ («통지기한90일» w a e))
+    cond := fun w (x, t, a, e) => ((«토지» w t) ∧ («통지받음» w a t) ∧ ¬ («등록말소신청» w a t) ∧ («통지기한□» (.period { days := 90 }) w a e))
     --| 행위: 말소 (c 는 합병으로 필요 없게 된 경계·좌표 부분을 말소하는 행위 e 의 대상), 대통령령바에따름
     act := fun w (x, t, a, e) => (∃ e : Entity, ((«말소» w e t) ∧ Sym.«행위자» w e x ∧ («대통령령바에따름» w e))) }
 
@@ -5251,7 +5240,7 @@ def A103.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => True
     --| 조건: 제1항수용사용 (사건 e 가 제1항에 따른 수용 또는 사용이다)
-    cond := fun w (x, e) => ((«제1항수용사용/1» w e) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, e) => ((«□수용사용» (.ref "L011023.A103.P1") w e) ∧ Sym.«행위자» w e x)
     --| 행위: 공익사업법적용 (x 에 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」이 적용된다), 손실보상 (사건 e 는 손실에 대한 보상이다)
     act := fun w (x, e) => (∃ l : Entity, ((«공익사업법적용» w l) ∧ («손실보상» w e l))) }
 
@@ -5324,7 +5313,7 @@ def A106.N3 : NormB (Entity × Entity) :=
     --| 조건: 지적측량수수료 (x 는 지적측량수수료)
     cond := fun w (x, p) => («지적측량수수료» w p)
     --| 행위: 고시 (x 가 y 를 고시하는 것), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, p) => ((«고시» w x p) ∧ (∃ auto44 : Entity, ((«매년12월31일» w auto44) ∧ («기한» w x auto44)))) }
+    act := fun w (x, p) => ((«고시» w x p) ∧ (∃ auto44 : Entity, ((«매년□» (.dayOfYear 12 31) w auto44) ∧ («기한» w x auto44)))) }
 
 --| 공간정보의 구축 및 관리 등에 관한 법률 · L011023.A106.P4 · 규범 N4 (obligation)
 --| 제2항에 준하여 징수

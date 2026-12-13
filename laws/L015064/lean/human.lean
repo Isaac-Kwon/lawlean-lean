@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L015064
 open Lawlean Lawlean.Sym
 
-opaque «2개월» : World → Entity → Prop
-opaque «30년» : World → Entity → Prop
 opaque «5급이하일반직» : World → Entity → Prop
 opaque «x의소속» : World → Entity → Prop
 opaque «간선시설비용부담계획» : World → Entity → Prop
@@ -309,8 +307,6 @@ opaque «연계통합관리/1» : World → Entity → Prop
 opaque «연수제공/1» : World → Entity → Prop
 opaque «열거권한/1» : World → Entity → Prop
 opaque «예산범위내국비지원/1» : World → Entity → Prop
-opaque «예산안제출기일15일전» : World → Entity → Prop
-opaque «예산안제출기일7일전» : World → Entity → Prop
 opaque «예산지원/1» : World → Entity → Prop
 opaque «예산편성/1» : World → Entity → Prop
 opaque «외국어능통» : World → Entity → Prop
@@ -394,7 +390,6 @@ opaque «재생/3» : World → Entity → Entity → Entity → Prop
 opaque «재원/1» : World → Entity → Prop
 opaque «재원조성/1» : World → Entity → Prop
 opaque «재원투자계획» : World → Entity → Prop
-opaque «재적위원3분의2의결/1» : World → Entity → Prop
 opaque «재정경제부» : World → Entity → Prop
 opaque «재정상특별지원/1» : World → Entity → Prop
 opaque «재정지원/1» : World → Entity → Prop
@@ -417,15 +412,10 @@ opaque «정하다/2» : World → Entity → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
 opaque «제19조» : World → Entity → Prop
 opaque «제19조의2» : World → Entity → Prop
-opaque «제1항근거» : World → Entity → Prop
 opaque «제24조» : World → Entity → Prop
 opaque «제26조» : World → Entity → Prop
 opaque «제29조» : World → Entity → Prop
-opaque «제2항» : World → Entity → Prop
-opaque «제3항» : World → Entity → Prop
 opaque «제46조» : World → Entity → Prop
-opaque «제4항» : World → Entity → Prop
-opaque «제6항» : World → Entity → Prop
 opaque «제거/1» : World → Entity → Prop
 opaque «제거개량매각/1» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
@@ -612,6 +602,27 @@ opaque «효력정지» : World → Entity → Prop
 opaque «효율적조성운영» : World → Entity → Prop
 opaque «희소하다» : World → Entity → Prop
 
+opaque «□경과후» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□근거» : Quantity.Value → World → Entity → Prop
+opaque «□미적용» : Quantity.Value → World → Entity → Prop
+opaque «□학교» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «상시근로자□» : Quantity.Value → World → Entity → Prop
+opaque «예산안제출기일□전» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «재적위원□의결» : Quantity.Value → World → Entity → Prop
+opaque «제출기한□» : Quantity.Value → World → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
+opaque «찬성□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «푸드테크산업육성법제9조» : World → Entity → Prop
+
+opaque «같은법59조» : World → Entity → Entity → Prop
+
+opaque «청년기본법제17조» : World → Entity → Prop
+
+opaque «제12조의2설립협의» : World → Entity → Entity → Prop
+
 opaque «통합» : World → Entity → Prop
 
 opaque «설치» : World → Entity → Prop
@@ -747,8 +758,6 @@ opaque «자치구권한강화방안» : World → Entity → Prop
 opaque «사무우선배분원칙» : World → Entity → Prop
 
 opaque «포괄이양노력» : World → Entity → Entity → Prop
-
-opaque «제4항이양사무» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
 
@@ -1084,8 +1093,6 @@ opaque «의정활동지원» : World → Entity → Entity → Prop
 
 opaque «확대노력» : World → Entity → Entity → Prop
 
-opaque «지방자치법41조예외» : World → Entity → Prop
-
 opaque «비용지급» : World → Entity → Entity → Prop
 
 opaque «의정비심의위원회» : World → Entity → Prop
@@ -1149,10 +1156,6 @@ opaque «행정기구규모적정합리화» : World → Entity → Prop
 opaque «기준고시» : World → Entity → Entity → Prop
 
 opaque «통합특별시부시장» : World → Entity → Prop
-
-opaque «지방자치법123조6항» : World → Prop
-
-opaque «지방자치법125조2항» : World → Prop
 
 opaque «통합특별시소방본부» : World → Entity → Prop
 
@@ -1342,8 +1345,6 @@ opaque «심의마침» : World → Entity → Entity → Prop
 
 opaque «변경일» : World → Entity → Prop
 
-opaque «지방공무원법4조» : World → Entity → Prop
-
 opaque «직위분류제실시» : World → Entity → Entity → Prop
 
 opaque «직위분류제» : World → Entity → Prop
@@ -1395,8 +1396,6 @@ def «대통령령정함».delegated : Delegated Unit :=
   { src := "L015064.A54", instrument := "대통령령", what := "지원 대상과 방법 등 우선 지원의 세부 사항" }
 
 opaque «경비부담비율정함» : World → Entity → Entity → Entity → Prop
-
-opaque «지방재정법22조1항» : World → Prop
 
 opaque «이익» : World → Entity → Entity → Prop
 
@@ -1451,8 +1450,6 @@ opaque «지방채발행한도초과» : World → Entity → Prop
 opaque «의결» : World → Entity → Entity → Prop
 
 opaque «재적의원과반출석» : World → Entity → Entity → Prop
-
-opaque «찬성3분의2이상» : World → Entity → Entity → Prop
 
 opaque «행정안전부장관승인» : World → Entity → Entity → Prop
 
@@ -1714,8 +1711,6 @@ opaque «관할구역교류» : World → Entity → Entity → Prop
 
 opaque «본인동의» : World → Entity → Entity → Prop
 
-opaque «제38조제3항미적용» : World → Entity → Prop
-
 opaque «승진후보자명부» : World → Entity → Prop
 
 opaque «명부분할작성» : World → Entity → Entity → Prop
@@ -1824,8 +1819,6 @@ opaque «이행» : World → Entity → Entity → Prop
 
 opaque «명령» : World → Entity → Prop
 
-opaque «사립학교법제4조학교» : World → Entity → Prop
-
 opaque «설치경영» : World → Entity → Entity → Prop
 
 opaque «구조개선명령» : World → Entity → Entity → Entity → Prop
@@ -1877,8 +1870,6 @@ opaque «임명위촉» : World → Entity → Entity → Prop
 opaque «시민사회» : World → Entity → Prop
 
 opaque «감사위원선정추천위원회심의» : World → Entity → Entity → Prop
-
-opaque «임기3년» : World → Entity → Prop
 
 opaque «공무원아님» : World → Entity → Prop
 
@@ -1944,8 +1935,6 @@ opaque «조사개시통보» : World → Entity → Entity → Prop
 
 opaque «시효기간만료» : World → Entity → Entity → Prop
 
-opaque «남은기간1개월미만» : World → Entity → Prop
-
 opaque «통보사실» : World → Entity → Entity → Prop
 
 opaque «국회» : World → Entity → Prop
@@ -1974,8 +1963,6 @@ opaque «본인의사반면직해촉» : World → Entity → Entity → Prop
 
 opaque «직무수행불능» : World → Entity → Prop
 
-opaque «지방공무원법31조해당» : World → Entity → Prop
-
 opaque «국회의원선출» : World → Entity → Prop
 
 opaque «지방자치단체장선출» : World → Entity → Prop
@@ -1985,8 +1972,6 @@ opaque «지방의회의원선출» : World → Entity → Prop
 opaque «감사대상기관임직원임명» : World → Entity → Prop
 
 opaque «정치운동금지위반» : World → Entity → Prop
-
-opaque «재적위원3분의2의결» : World → Entity → Entity → Prop
 
 opaque «면직해촉처분» : World → Entity → Entity → Prop
 
@@ -2344,10 +2329,6 @@ opaque «전체사업비» : World → Entity → Entity → Prop
 
 opaque «불이익없음» : World → Entity → Entity → Prop
 
-opaque «도로법제8조_준용» : World → Prop
-
-opaque «도로법제86조제2항_준용» : World → Prop
-
 opaque «전용차량규제특례적용» : World → Entity → Entity → Prop
 
 opaque «자동차관리법적용» : World → Entity → Entity → Prop
@@ -2673,8 +2654,6 @@ opaque «기본계획포함» : World → Entity → Entity → Prop
 opaque «기본계획사항» : World → Entity → Prop
 
 opaque «기본계획수정보완» : World → Entity → Entity → Prop
-
-opaque «주기5년» : World → Entity → Prop
 
 opaque «경미변경» : World → Entity → Prop
 def «경미변경».delegated : Delegated Unit :=
@@ -4369,8 +4348,6 @@ def «실태조사통계범위방법».delegated : Delegated Unit :=
 
 opaque «통합특별시권한» : World → Entity → Prop
 
-opaque «푸드테크산업육성법제9조» : World → Entity → Prop
-
 opaque «규정권한» : World → Entity → Entity → Prop
 
 opaque «규제합리화위원회» : World → Entity → Prop
@@ -4424,8 +4401,6 @@ opaque «육성지구지정» : World → Entity → Entity → Prop
 opaque «육성지구조성계획» : World → Entity → Entity → Prop
 
 opaque «농림축산식품부장관협의» : World → Entity → Entity → Prop
-
-opaque «스마트농업육성지원법제15조» : World → Entity → Prop
 
 opaque «의제치환» : World → Entity → Entity → Prop
 
@@ -4528,8 +4503,6 @@ opaque «경개» : World → Entity → Prop
 opaque «동물복지축산농장» : World → Entity → Prop
 
 opaque «인증» : World → Entity → Entity → Prop
-
-opaque «같은법59조» : World → Entity → Entity → Prop
 
 opaque «지원내용» : World → Entity → Entity → Prop
 
@@ -4973,8 +4946,6 @@ def «통합특별시조례지원방식».delegated : Delegated Unit :=
 
 opaque «특화일자리시책» : World → Entity → Prop
 
-opaque «청년기본법제17조» : World → Entity → Prop
-
 opaque «농업인» : World → Entity → Prop
 
 opaque «공익기능유지» : World → Entity → Prop
@@ -5209,8 +5180,6 @@ opaque «진학» : World → Entity → Prop
 
 opaque «지역전략산업기업» : World → Entity → Prop
 
-opaque «상시근로자20명이상» : World → Entity → Prop
-
 opaque «정규직신규채용» : World → Entity → Entity → Prop
 
 opaque «고용노력» : World → Entity → Entity → Prop
@@ -5409,10 +5378,6 @@ opaque «국가재정투입» : World → Entity → Prop
 
 opaque «공공기관출연참여» : World → Entity → Prop
 
-opaque «문화산업진흥법제21조» : World → Entity → Prop
-
-opaque «문화산업진흥법제22조» : World → Entity → Prop
-
 opaque «고의» : World → Entity → Entity → Prop
 
 opaque «자유구역» : World → Entity → Prop
@@ -5436,8 +5401,6 @@ opaque «사전검토» : World → Entity → Entity → Prop
 opaque «설립타당성» : World → Entity → Prop
 
 opaque «설립ㆍ운영계획» : World → Entity → Prop
-
-opaque «제12조의2설립협의» : World → Entity → Entity → Prop
 
 opaque «사전검토절차» : World → Entity → Prop
 def «사전검토절차».delegated : Delegated Unit :=
@@ -5565,8 +5528,6 @@ opaque «예술인창작제작지원» : World → Entity → Prop
 opaque «문화예술교육사업» : World → Entity → Prop
 
 opaque «문화진흥사업» : World → Entity → Prop
-
-opaque «존속기한20년» : World → Entity → Prop
 
 opaque «기금연장» : World → Entity → Entity → Prop
 def «기금연장».delegated : Delegated Unit :=
@@ -7092,7 +7053,7 @@ def A15.N4 : NormB (Entity × Entity) :=
     --| 조건: 통보 (사건 e 에서 심의결과를 관계 중앙행정기관의 장에게 통보함. 행위자=지원위원회, 대상=심의결과, 상대방=관계 중앙행정기관의 장)
     cond := fun w (z, e0) => (∃ e0 : Entity, ((«통보/1» w e0) ∧ Sym.«상대방» w e0 z))
     --| 행위: 타당성검토 (사업 e 에 대한 타당성 검토)
-    act := fun w (z, e0) => ¬ (∃ e : Entity, ((«타당성검토/1» w e) ∧ Sym.«행위자» w e z ∧ (∃ auto19 : Entity, ((«2개월» w auto19) ∧ («시점지남» w e e0 auto19))))) }
+    act := fun w (z, e0) => ¬ (∃ e : Entity, ((«타당성검토/1» w e) ∧ Sym.«행위자» w e z ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.period { months := 2 })) ∧ («시점지남» w e e0 auto19))))) }
 
 --| 전남광주통합특별시 설치를 위한 특별법 · L015064.A15.P4 · 규범 N5 (obligation)
 def A15.N5 : NormB (Entity × Entity) :=
@@ -7701,7 +7662,7 @@ def A28.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 감액사유기재 (사건 e 는 감액내용 및 사유 c 를 기재하는 행위)
     cond := fun w (x, e, c) => («감액사유기재» w e c)
     --| 행위: 송부 (사건 e 는 내용 c 를 송부하는 행위), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e, c) => (∃ e2 : Entity, ((«송부» w e2 c) ∧ (∃ auto25 : Entity, ((«예산안제출기일15일전» w auto25) ∧ («기한» w e2 auto25))))) }
+    act := fun w (x, e, c) => (∃ e2 : Entity, ((«송부» w e2 c) ∧ (∃ auto25 : Entity, ((«예산안제출기일□전» (.period { days := 15 }) w auto25) ∧ («기한» w e2 auto25))))) }
 
 --| 전남광주통합특별시 설치를 위한 특별법 · L015064.A28.P7 · 규범 N8 (obligation)
 def A28.N8 : NormB (Entity × Entity × Entity) :=
@@ -7712,7 +7673,7 @@ def A28.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 송부 (사건 e 는 내용 c 를 송부하는 행위)
     cond := fun w (x, e, c) => («송부» w e c)
     --| 행위: 송부 (사건 e 는 내용 c 를 송부하는 행위), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e, c) => (∃ e2 : Entity, ((«송부» w e2 c) ∧ (∃ auto26 : Entity, ((«예산안제출기일7일전» w auto26) ∧ («기한» w e2 auto26))))) }
+    act := fun w (x, e, c) => (∃ e2 : Entity, ((«송부» w e2 c) ∧ (∃ auto26 : Entity, ((«예산안제출기일□전» (.period { days := 7 }) w auto26) ∧ («기한» w e2 auto26))))) }
 
 --| 전남광주통합특별시 설치를 위한 특별법 · L015064.A28.P8 · 규범 N9 (obligation)
 def A28.N9 : NormB (Entity × Entity) :=
@@ -8220,7 +8181,7 @@ def A50.N1 : NormB (Entity × Entity) :=
     --| 주체: 통합특별시장 (x 는 통합특별시장), 통합특별시교육감 (x 는 통합특별시교육감)
     subject := fun w (x, c) => ((«통합특별시장» w x) ∨ («통합특별시교육감» w x))
     --| 조건: 일반직지방공무원 (x 는 일반직 지방공무원), 지방공무원법4조 (정의/분류 규정 (지방공무원법 제4조 계급ㆍ직군ㆍ직렬 분류 체계))
-    cond := fun w (x, c) => ((«일반직지방공무원» w c) ∧ («지방공무원법4조» w c))
+    cond := fun w (x, c) => ((«일반직지방공무원» w c) ∧ (Quantity.denotes w c (.ref "L001653.A4")))
     --| 행위: 직군직렬통합 (사건 e 에서 직군ㆍ직렬 c 가 통합특별시 조례에 따라 통합된다 (대상 개체 e, 주체 x, 내용 c))
     act := fun w (x, c) => (∃ e : Entity, («직군직렬통합» w e x c)) }
 
@@ -8258,7 +8219,7 @@ def A50.N4 : NormB (Entity × Entity) :=
     --| 조건: 승진후보자명부변경 (사건 e 에서 승진후보자명부 작성방법을 변경한다)
     cond := fun w (e, c) => («승진후보자명부변경» w e c)
     --| 행위: 1년경과후 (사건 e 로부터 1년이 지난 날 이후 (적용 시점)), 적용 (규정 y 를 행위 e 에 적용함)
-    act := fun w (e, c) => ((Sym.timely "변경일에서 1년이 지난 날부터" "L015064.A50.P2" w e c) ∧ («적용» w e c)) }
+    act := fun w (e, c) => ((«□경과후» (.period { years := 1 }) w e c) ∧ («적용» w e c)) }
 
 --| 전남광주통합특별시 설치를 위한 특별법 · L015064.A51.P1 · 규범 N1 (permission)
 --| 「지방공무원법」 제24조에도 불구하고 — 특례 조항, 참조 L001653.A24 배제
@@ -8451,7 +8412,7 @@ def A58.N3 : NormB (Entity × Entity) :=
     --| 조건: 통합특별시의회 (x 는 통합특별시의회(시민의 대의기관이자 자치입법기관인 기관)), 의결 (e 는 통합특별시의회의 의결 사건)
     cond := fun w (x, e) => (∃ b : Entity, ((«통합특별시의회» w b) ∧ («의결» w e b)))
     --| 행위: 재적의원과반출석 (e 는 재적의원 과반수 출석 사건), 찬성3분의2이상 (e 는 출석의원 3분의 2 이상 찬성을 받는 사건)
-    act := fun w (x, e) => (∃ e2 : Entity, ((«재적의원과반출석» w e2 x) ∧ («찬성3분의2이상» w e2 x)))
+    act := fun w (x, e) => (∃ e2 : Entity, ((«재적의원과반출석» w e2 x) ∧ («찬성□» (.bound .ge (.ratio (mkRat 2 3))) w e2 x)))
     --| 면제: 지방재정법단서해당 (지방재정법 제11조제3항 단서에 해당하는 경우)
     exempt := fun w (x, e) => («지방재정법단서해당» w e) }
 
@@ -9068,7 +9029,7 @@ def A78.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제38조제3항미적용 (x 에게 제38조제3항이 적용되지 않음)
-    act := fun w x => («제38조제3항미적용» w x) }
+    act := fun w x => («□미적용» (.ref "L015064.A38.P3") w x) }
 
 --| 전남광주통합특별시 설치를 위한 특별법 · L015064.A78.P3 · 규범 N3 (declaration)
 def A78.N3 : NormB (Entity × Entity) :=
@@ -9333,7 +9294,7 @@ def A85.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 통합특별시교육감 (x 는 통합특별시교육감)
     subject := fun w (x, y, z) => («통합특별시교육감» w x)
     --| 조건: 학교법인 (x 는 사립학교법상 학교법인), 사립학교법제4조학교 (x 는 사립학교법 제4조제1항제1호의 학교 (사립의 초등·중·고·고등기술·고등공민·특수학교·유치원 및 준하는 각종학교)), 설치경영 (x 가 학교 y 를 설치·경영한다), 사립학교 (x 는 사립학교법 제4조제3항제1호의 사립학교), 학령인구감소 (지역 교육여건 개선이 필요한 학령인구 감소 상황)
-    cond := fun w (x, y, z) => ((«학교법인» w y) ∧ («사립학교법제4조학교» w y) ∧ («설치경영» w y z) ∧ («사립학교» w z) ∧ (OT.evaluative "학령인구 감소에 따른 지역 교육여건 개선" "L015064.A85.P1" w y))
+    cond := fun w (x, y, z) => ((«학교법인» w y) ∧ («□학교» (.ref "L000888.A4") w y) ∧ («설치경영» w y z) ∧ («사립학교» w z) ∧ (OT.evaluative "학령인구 감소에 따른 지역 교육여건 개선" "L015064.A85.P1" w y))
     --| 행위: 구조개선명령 (사건 e 에서 x 가 학교법인 y 에 대하여 학교 z 의 구조개선을 명한다)
     act := fun w (x, y, z) => (∃ e : Entity, ((«구조개선명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e z)) }
 
@@ -9465,7 +9426,7 @@ def A88.N5 : NormB (Entity) :=
     --| 조건: 공무원아님 (x 는 통합특별시 소속 공무원이 아니다)
     cond := fun w x => («공무원아님» w x)
     --| 행위: 임기3년 (x 의 임기는 3년이다)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 전남광주통합특별시 설치를 위한 특별법 · L015064.A88.P6 · 규범 N6 (declaration)
 def A88.N6 : NormB (Entity × Entity × Entity) :=
@@ -9620,7 +9581,7 @@ def A94.N2 : NormB (Entity × Entity) :=
     --| 행위: 본인의사반면직해촉 (x 가 본인의 의사에 반하여 면직되거나 해촉됨), 직무수행불능 (x 가 신체상·정신상 장애로 직무를 수행할 수 없게 됨)
     act := fun w (x, e) => (¬ («본인의사반면직해촉» w x e) ∨ (∃ c : Entity, ((«직무수행불능» w c) ∧ («직무수행불능» w x) ∧ («제외» w x))))
     --| 면제: 직무수행불능 (x 가 신체상·정신상 장애로 직무를 수행할 수 없게 됨), 지방공무원법31조해당 (x 가 지방공무원법 제31조 각 호에 해당), 국회의원선출 (x 가 국회의원으로 선출됨), 지방자치단체장선출 (x 가 지방자치단체의 장으로 선출됨), 지방의회의원선출 (x 가 지방의회의원으로 선출됨), 감사대상기관임직원임명 (x 가 감사대상 기관의 공무원 또는 임직원으로 임명됨), 정치운동금지위반 (x 가 제95조 정치운동 금지를 위반함)
-    exempt := fun w (x, e) => ((«직무수행불능» w x) ∨ («지방공무원법31조해당» w x) ∨ ((«국회의원선출» w x) ∨ («지방자치단체장선출» w x) ∨ («지방의회의원선출» w x)) ∨ («감사대상기관임직원임명» w x) ∨ («정치운동금지위반» w x)) }
+    exempt := fun w (x, e) => ((«직무수행불능» w x) ∨ («□해당» (.ref "L001653.A31") w x) ∨ ((«국회의원선출» w x) ∨ («지방자치단체장선출» w x) ∨ («지방의회의원선출» w x)) ∨ («감사대상기관임직원임명» w x) ∨ («정치운동금지위반» w x)) }
 
 --| 전남광주통합특별시 설치를 위한 특별법 · L015064.A94.P3 · 규범 N3 (declaration)
 --| 감사위원장은 통합특별시의회 동의 필요
@@ -9632,7 +9593,7 @@ def A94.N3 : NormB (Entity × Entity) :=
     --| 조건: 감사위원 (x 는 감사위원회의 감사위원), 직무수행불능 (x 가 신체상·정신상 장애로 직무를 수행할 수 없게 됨)
     cond := fun w (x, e) => ((«감사위원» w x) ∧ («직무수행불능» w x))
     --| 행위: 재적위원3분의2의결 (사건 e 는 감사위원회 재적위원 3분의 2 이상의 의결), 면직해촉처분 (사건 e 로 x 를 면직하거나 해촉함)
-    act := fun w (x, e) => (∃ e : Entity, ((«재적위원3분의2의결/1» w e) ∧ («면직해촉처분» w e x)))
+    act := fun w (x, e) => (∃ e : Entity, ((«재적위원□의결» (.ratio (mkRat 2 3)) w e) ∧ («면직해촉처분» w e x)))
     --| 면제: 감사위원장 (x 는 감사위원장), 통합특별시의회동의 (사건 e 는 통합특별시의회의 동의를 받음)
     exempt := fun w (x, e) => ((«감사위원장» w x) ∧ ¬ («통합특별시의회동의/1» w e)) }
 
@@ -11458,7 +11419,7 @@ def A150.N24 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기본계획 (x 는 기본계획이다)
     cond := fun w (x, e, y) => («기본계획» w y)
     --| 행위: 기본계획수정보완 (사건 e 에서 주체 x 가 기본계획 y 를 수정·보완함), 주기5년 (사건 e 가 5년마다 반복되는 주기임)
-    act := fun w (x, e, y) => (∃ e : Entity, ((«기본계획수정보완» w e x) ∧ Sym.«행위자» w e x ∧ («주기5년» w e))) }
+    act := fun w (x, e, y) => (∃ e : Entity, ((«기본계획수정보완» w e x) ∧ Sym.«행위자» w e x ∧ («주기□» (.period { years := 5 }) w e))) }
 
 --| 전남광주통합특별시 설치를 위한 특별법 · L015064.A151.P1 · 규범 N1 (obligation)
 --| 보고 시점 명시 없음
@@ -12015,7 +11976,7 @@ def A167.N4 : NormB (Entity) :=
     --| 조건: 갱신기간 (x 는 임대기간의 갱신기간)
     cond := fun w g => («갱신기간» w g)
     --| 행위: 갱신기간 (x 는 임대기간의 갱신기간), 초과 (x 는 광역시ㆍ도ㆍ특별자치도 수입을 초과하는 금액)
-    act := fun w g => ¬ ((«갱신기간» w g) ∧ (∃ auto70 : Entity, ((«30년» w auto70) ∧ («초과/2» w g auto70)))) }
+    act := fun w g => ¬ ((«갱신기간» w g) ∧ (∃ auto70 : Entity, ((Quantity.denotes w auto70 (.period { years := 30 })) ∧ («초과/2» w g auto70)))) }
 
 --| 전남광주통합특별시 설치를 위한 특별법 · L015064.A167.P3 · 규범 N5 (permission)
 --| 국유재산법 제18조·공유재산법 제13조 배제
@@ -12121,7 +12082,7 @@ def A167.N14 : NormB (Entity) :=
     --| 조건: 수의계약임대 (사건 e 로 재산 c 를 수의계약으로 사용·수익허가 또는 대부함), 시행승인자 (x 는 개발사업의 시행승인을 받은 자)
     cond := fun w e => (∃ c y : Entity, ((«수의계약임대» w e c) ∧ («시행승인자» w y)))
     --| 행위: -
-    act := fun w e => ((«제2항» w e) ∧ («제3항» w e) ∧ («제4항» w e) ∧ («제6항» w e)) }
+    act := fun w e => ((Quantity.denotes w e (.ref "L015064.A167.P2")) ∧ (Quantity.denotes w e (.ref "L015064.A167.P3")) ∧ (Quantity.denotes w e (.ref "L015064.A167.P4")) ∧ (Quantity.denotes w e (.ref "L015064.A167.P6"))) }
 
 --| 전남광주통합특별시 설치를 위한 특별법 · L015064.A168.P1 · 규범 N1 (permission)
 --| 관할구역 내 산업 발전 도모 목적 조건을 cond 에 포함
@@ -15059,7 +15020,7 @@ def A253.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 인허가협의요청 (사건 e 는 클러스터 조성·운영 관련 인허가 협의 요청이며 y 는 요청받은 관계 행정기관의 장)
     cond := fun w (x, e, k) => (∃ e : Entity, («인허가협의요청» w e x))
     --| 행위: 의견제출 (e 는 사건 k(의견)를 지원위원회에 제출하는 사건), 제출기한30일 (사건 e 의 의견 제출 기한은 30일 이내)
-    act := fun w (x, e, k) => (∃ k : Entity, ((«의견제출/3» w e x k) ∧ (OT.evaluative "30일 이내" "L015064.A253.P3" w e))) }
+    act := fun w (x, e, k) => (∃ k : Entity, ((«의견제출/3» w e x k) ∧ («제출기한□» (.period { days := 30 }) w e))) }
 
 --| 전남광주통합특별시 설치를 위한 특별법 · L015064.A253.P4 · 규범 N9 (declaration)
 def A253.N9 : NormB (Entity × Entity × Entity) :=
@@ -15092,7 +15053,7 @@ def A253.N11 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재정금융규제요청 (c 는 클러스터 관련 재정·금융 지원 및 규제 개선 요청)
     cond := fun w (x, c, e) => («재정금융규제요청» w c)
     --| 행위: 최우선검토 (사건 e 로 국가 x 가 요청 c 를 다른 법령에 우선하여 최우선 검토한다), 제출기한30일 (사건 e 의 의견 제출 기한은 30일 이내)
-    act := fun w (x, c, e) => (∃ e2 : Entity, ((«최우선검토/3» w e2 x c) ∧ (OT.evaluative "30일 이내" "L015064.A253.P3" w e2))) }
+    act := fun w (x, c, e) => (∃ e2 : Entity, ((«최우선검토/3» w e2 x c) ∧ («제출기한□» (.period { days := 30 }) w e2))) }
 
 --| 전남광주통합특별시 설치를 위한 특별법 · L015064.A254.P1 · 규범 N1 (permission)
 --| 육성목적 z 는 암묵적 결속; 육성목적 술어는 vocab 에 미선언이므로 삭제 권장
@@ -17455,7 +17416,7 @@ def A321.N2 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, c) => («국가» w x)
     --| 조건: 시책 (x 는 수립ㆍ시행되는 시책), 운영 (x 가 교육과정 c 를 운영한다)
-    cond := fun w (x, c) => (∃ p : Entity, ((«시책» w p) ∧ («운영/1» w p) ∧ («제1항근거» w p)))
+    cond := fun w (x, c) => (∃ p : Entity, ((«시책» w p) ∧ («운영/1» w p) ∧ («□근거» (.ref "L015064.A321.P1") w p)))
     --| 행위: 지원 (x 가 사건 e 에서 대상 y 를 행정적·재정적으로 지원한다)
     act := fun w (x, c) => («지원» w x c) }
 
@@ -17952,7 +17913,7 @@ def A340.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 통합특별시장 (x 는 통합특별시장)
     subject := fun w (x, i, n) => («통합특별시장» w x)
     --| 조건: 지방공기업 (x 는 지방공기업), 지역전략산업기업 (x 는 통합특별시로부터 행정적·재정적 지원을 받는 지역 전략산업 기업), 상시근로자20명이상 (x 는 상시 근로자 20명 이상인 기관 또는 기업), 정규직신규채용 (사건 e 는 기관 x 의 정규직 신규 채용 (매년))
-    cond := fun w (x, i, n) => (∃ e : Entity, ((«지방공기업» w i) ∨ («지역전략산업기업» w i) ∨ ((«상시근로자20명이상» w i) ∧ («정규직신규채용» w e i))))
+    cond := fun w (x, i, n) => (∃ e : Entity, ((«지방공기업» w i) ∨ («지역전략산업기업» w i) ∨ ((«상시근로자□» (.bound .ge (.count 20 "명")) w i) ∧ («정규직신규채용» w e i))))
     --| 행위: 고용노력 (x 가 사건 e 에서 정규직 신규 채용 인원의 100분의 20 이상을 고등학교 졸업자로 채용하도록 노력함)
     act := fun w (x, i, n) => (∃ e : Entity, ((«고용노력» w e i) ∧ Sym.«행위자» w e i)) }
 
@@ -20434,7 +20395,8 @@ def A408.P1 : SanctionB :=
     --| 부과 요건: 처분명령준수 (자 x 가 사건 k 의 처분 또는 명령을 준수한다), 통합특별시장처분명령 (k 는 통합특별시장의 처분 또는 명령이다)
     trigger := fun w x => (∃ k : Entity, (¬ («처분명령준수» w x k) ∧ («통합특별시장처분명령» w k)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 전남광주통합특별시 설치를 위한 특별법 · L015064.A10.P5 · 간주 «주무관청»
 def A10.P5 : Deeming :=

@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "index": 1,
+  "ordinal": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1원칙부합",
+   "owner": "A4.N2",
+   "src": "L014626.A4.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "처분대상2",
+   "owner": "A32.N1",
+   "src": "L014626.A32",
+   "status": "index"
+  }
+ ]
+}

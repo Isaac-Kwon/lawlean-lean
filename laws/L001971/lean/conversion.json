@@ -5,48 +5,32 @@
    "term": "<<100분의20>>"
   },
   {
-   "ident": "T100bunui20iha",
-   "term": "<<100분의20이하>>"
-  },
-  {
    "ident": "T100bunui30",
    "term": "<<100분의30>>"
-  },
-  {
-   "ident": "T100bunui40iha",
-   "term": "<<100분의40이하>>"
   },
   {
    "ident": "T100bunui50",
    "term": "<<100분의50>>"
   },
   {
-   "ident": "T10ilinae",
-   "term": "<<10일이내>>"
+   "ident": "QBeomwi",
+   "term": "<<□범위>>"
   },
   {
-   "ident": "T1gaewolbeomwi",
-   "term": "<<1개월범위>>"
+   "ident": "QSaeopjang",
+   "term": "<<□사업장>>"
   },
   {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
+   "ident": "QWibangaeseol",
+   "term": "<<□위반개설>>"
   },
   {
-   "ident": "T30iljinam",
-   "term": "<<30일지남>>"
+   "ident": "QJinam",
+   "term": "<<□지남>>"
   },
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T60myeonginae",
-   "term": "<<60명이내>>"
-  },
-  {
-   "ident": "T65seisang",
-   "term": "<<65세이상>>"
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gagamgyeoljeongsahang",
@@ -189,8 +173,8 @@
    "term": "<<거짓신고>>"
   },
   {
-   "ident": "Geojitcheonggugeumaek1500manwonisang",
-   "term": "<<거짓청구금액1500만원이상>>"
+   "ident": "GeojitcheonggugeumaekQ",
+   "term": "<<거짓청구금액□>>"
   },
   {
    "ident": "Geojitcheonggubiyul20isang",
@@ -333,8 +317,8 @@
    "term": "<<계약>>"
   },
   {
-   "ident": "Gyeyakgigan1nyeon",
-   "term": "<<계약기간1년>>"
+   "ident": "GyeyakgiganQ",
+   "term": "<<계약기간□>>"
   },
   {
    "ident": "Gyeyakdaegajigeup",
@@ -985,8 +969,8 @@
    "term": "<<납부기한>>"
   },
   {
-   "ident": "Napbugihan10ilisang15ilinae",
-   "term": "<<납부기한10일이상15일이내>>"
+   "ident": "NapbugihanQQ",
+   "term": "<<납부기한□□>>"
   },
   {
    "ident": "Napbugihanmitjangso",
@@ -1619,10 +1603,6 @@
   {
    "ident": "Bogo1",
    "term": "<<보고/1>>"
-  },
-  {
-   "ident": "Bogogihan2wolmal",
-   "term": "<<보고기한2월말>>"
   },
   {
    "ident": "Bogomyeongryeong",
@@ -2637,6 +2617,10 @@
    "term": "<<시행사항>>"
   },
   {
+   "ident": "SihaenghuQGyeonggwa",
+   "term": "<<시행후□경과>>"
+  },
+  {
    "ident": "Sihyojungdan",
    "term": "<<시효중단>>"
   },
@@ -3557,8 +3541,8 @@
    "term": "<<임기>>"
   },
   {
-   "ident": "Imgi3nyeon",
-   "term": "<<임기3년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
    "ident": "Imgigigan",
@@ -4009,10 +3993,6 @@
    "term": "<<정함/1>>"
   },
   {
-   "ident": "Je1hoyeonche",
-   "term": "<<제1호연체>>"
-  },
-  {
    "ident": "Je2chanapbugojiwanryo",
    "term": "<<제2차납부고지완료>>"
   },
@@ -4023,10 +4003,6 @@
   {
    "ident": "Je2chanapbuuimuja",
    "term": "<<제2차납부의무자>>"
-  },
-  {
-   "ident": "Je33jowibangaeseol",
-   "term": "<<제33조위반개설>>"
   },
   {
    "ident": "Je3ja",
@@ -4045,24 +4021,12 @@
    "term": "<<제3자에게제공/1>>"
   },
   {
-   "ident": "Je3hohaedang",
-   "term": "<<제3호해당>>"
-  },
-  {
    "ident": "Je54hohaedang",
    "term": "<<제54호해당>>"
   },
   {
    "ident": "Je5hoeopmu",
    "term": "<<제5호업무>>"
-  },
-  {
-   "ident": "Je69joboheomryo",
-   "term": "<<제69조보험료>>"
-  },
-  {
-   "ident": "Je6joje2hangsaeopjang",
-   "term": "<<제6조제2항사업장>>"
   },
   {
    "ident": "Jegong",

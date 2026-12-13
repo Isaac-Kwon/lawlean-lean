@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011141
 open Lawlean Lawlean.Sym
 
-opaque «30년이내» : World → Entity → Prop
 opaque «강구» : World → Entity → Entity → Prop
 opaque «검사일시/1» : World → Entity → Prop
 opaque «결산서/2» : World → Entity → Entity → Prop
@@ -44,6 +43,13 @@ opaque «탈퇴/3» : World → Entity → Entity → Entity → Prop
 opaque «통지» : World → Entity → Prop
 opaque «행사» : World → Entity → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+
+opaque «민법제704조배제» : World → Entity → Prop
+
+opaque «민법제712조배제» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -277,8 +283,6 @@ opaque «출자받음» : World → Entity → Entity → Prop
 
 opaque «유한책임조합원» : World → Entity → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «업무집행조합원자격» : World → Entity → Prop
 
 opaque «손실부담» : World → Entity → Entity → Entity → Prop
@@ -366,10 +370,6 @@ opaque «채권자» : World → Entity → Entity → Prop
 opaque «조합원채권자» : World → Entity → Prop
 
 opaque «출자금범위» : World → Entity → Entity → Prop
-
-opaque «민법제704조배제» : World → Entity → Prop
-
-opaque «민법제712조배제» : World → Entity → Prop
 
 opaque «갖추다» : World → Entity → Entity → Prop
 
@@ -494,12 +494,6 @@ opaque «등록요건미비» : World → Entity → Prop
 opaque «임원전문인력부적격» : World → Entity → Prop
 
 opaque «교체임명» : World → Entity → Entity → Prop
-
-opaque «제14조제3항위반» : World → Entity → Prop
-
-opaque «제14조제5항위반» : World → Entity → Prop
-
-opaque «제15조위반» : World → Entity → Prop
 
 opaque «위임» : World → Entity → Prop
 
@@ -643,7 +637,7 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (k, t) => True
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 존속기간 (기간 t 는 농식품투자모태조합 x 의 존속기간), 대통령령위임사항
-    act := fun w (k, t) => (∃ t : Entity, ((«기간» w t) ∧ («존속기간» w t k) ∧ («30년이내» w t) ∧ («대통령령위임사항» w t))) }
+    act := fun w (k, t) => (∃ t : Entity, ((«기간» w t) ∧ («존속기간» w t k) ∧ (Quantity.denotes w t (.bound .le (.period { years := 30 }))) ∧ («대통령령위임사항» w t))) }
 
 --| 농림수산식품투자조합 결성 및 운용에 관한 법률 · L011141.A9.P2 · 규범 N9 (power)
 --| 승인 주체 농림축산식품부장관 및 차입 출처는 비정형 — 원문 '국가, 국가가 설치한 기금 또는 국내외 금융기관'
@@ -737,7 +731,7 @@ def A11.N3 : NormB (Entity × Entity) :=
     --| 조건: 조합 (x 는 조합 (조합계약 및 그 조합체))
     cond := fun w (c, y) => («조합» w c)
     --| 행위: 제1호해당 (x 는 제1항 각 호 중 제1호에 해당하는 자), 업무집행조합원자격 (x 는 제2항 각 호의 업무집행조합원 자격자)
-    act := fun w (c, y) => (∃ z : Entity, ((«제1호해당» w z) ∧ («업무집행조합원자격» w z))) }
+    act := fun w (c, y) => (∃ z : Entity, ((«□해당» (.ref "L011141.A11.P2.I1") w z) ∧ («업무집행조합원자격» w z))) }
 
 --| 농림수산식품투자조합 결성 및 운용에 관한 법률 · L011141.A11.P3 · 규범 N4 (permission)
 --| 출자 범위 우선 부담 허용; 잔여손실금 있으면 출자비율 배분
@@ -834,7 +828,7 @@ def A16.N1 : NormB (Entity × Entity × Entity × Entity × Entity × Entity × 
     --| 조건: 회계연도종료 (회계연도 c 가 농식품투자조합 k 에 대하여 끝남), 결산서 (x 는 회계연도 결산서), 감사의견서 (x 는 회계법인의 감사의견서), 회계법인 (x 는 회계법인)
     cond := fun w (x, k, c, s, d, a, g) => (∃ z : Entity, ((«회계연도종료» w c k) ∧ («결산서» w s) ∧ («감사의견서» w d) ∧ («회계법인» w z)))
     --| 행위: 첨부 (사건 e 에서 문서 d 를 결산서 s 에 첨부), 3개월이내 (사건 a 가 사건 e 보다 3개월 이내), 농림축산식품부장관 (x 는 농림축산식품부장관), 해양수산부장관 (x 는 해양수산부장관), 제출 (e 는 개체 x 를 상대방에게 제출하는 행위)
-    act := fun w (x, k, c, s, d, a, g) => (∃ e : Entity, ((«첨부» w e d s) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (Sym.timely "3개월 이내" "L011141.A16" w e c) ∧ (∃ g : Entity, (((«농림축산식품부장관» w g) ∨ («해양수산부장관» w g)) ∧ («제출/3» w e s g) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e g)))) }
+    act := fun w (x, k, c, s, d, a, g) => (∃ e : Entity, ((«첨부» w e d s) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (Quantity.span .le ({ months := 3 }) w e c) ∧ (∃ g : Entity, (((«농림축산식품부장관» w g) ∨ («해양수산부장관» w g)) ∧ («제출/3» w e s g) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e g)))) }
 
 --| 농림수산식품투자조합 결성 및 운용에 관한 법률 · L011141.A17 · 규범 N1 (prohibition)
 --| 예외 세 호는 각각 면제 사유; 조건부 금지로 기술하고 exempt 에 호 단서 반영
@@ -1058,7 +1052,7 @@ def A30.N1 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관), 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, i) => ((«농림축산식품부장관» w x) ∨ («해양수산부장관» w x))
     --| 조건: 농식품투자조합 (x 는 농식품투자조합 (정의어)), 거짓부정등록 (x 가 거짓이나 그 밖의 부정한 방법으로 등록한 사실), 등록요건미비 (x 가 제13조제1항에 따른 등록요건을 갖추지 못한 상태), 제14조제3항위반 (x 가 제14조제3항을 위반함), 제14조제5항위반 (x 가 제14조제5항을 위반함), 제15조위반 (x 가 제15조를 위반함)
-    cond := fun w (x, i) => ((«농식품투자조합» w i) ∧ ((«거짓부정등록» w i) ∨ («등록요건미비» w i) ∨ («제14조제3항위반» w i) ∨ («제14조제5항위반» w i) ∨ («제15조위반» w i)))
+    cond := fun w (x, i) => ((«농식품투자조합» w i) ∧ ((«거짓부정등록» w i) ∨ («등록요건미비» w i) ∨ («□위반» (.ref "L011141.A14.P3") w i) ∨ («□위반» (.ref "L011141.A14.P5") w i) ∨ («□위반» (.ref "L011141.A15") w i)))
     --| 행위: 등록취소 (조합 x 의 등록이 제30조에 따라 취소됨)
     act := fun w (x, i) => (∃ e : Entity, ((«등록취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 거짓부정등록 (x 가 거짓이나 그 밖의 부정한 방법으로 등록한 사실)

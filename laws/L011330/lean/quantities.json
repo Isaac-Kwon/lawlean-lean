@@ -1,0 +1,294 @@
+{
+ "counts": {
+  "typed": 16,
+  "typed_age": 1,
+  "typed_denotes": 5,
+  "typed_generic": 10
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "3년마다",
+   "owner": "A3_2.N1",
+   "src": "L011330.A3_2.P1",
+   "status": "typed",
+   "stem": "□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "수량9명이내",
+   "owner": "A8.N3",
+   "src": "L011330.A8.P3",
+   "status": "typed",
+   "stem": "수량□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 9,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A8.N7",
+   "src": "L011330.A8.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A8.N8",
+   "src": "L011330.A8.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A10.N1",
+   "src": "L011330.A10.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "65세도달",
+   "owner": "A12.N2",
+   "src": "L011330.A12.P2",
+   "status": "typed",
+   "stem": "□도달",
+   "values": [
+    {
+     "t": "age",
+     "years": 65
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조제2호단서해당",
+   "owner": "A12.N2",
+   "src": "L011330.A12.P2",
+   "status": "typed",
+   "stem": "□단서해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011330.A5.I2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "폐업예정일전30일",
+   "owner": "A23.N1",
+   "src": "L011330.A23.P1",
+   "status": "typed",
+   "stem": "폐업예정일전□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "자격정지처분3회이상",
+   "owner": "A30.N1",
+   "src": "L011330.A30.P1",
+   "status": "typed",
+   "stem": "자격정지처분□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 3,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년이하",
+   "owner": "A30.N2",
+   "src": "L011330.A30.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "통지후90일내",
+   "owner": "A36.N1",
+   "src": "L011330.A36.P1",
+   "status": "typed",
+   "stem": "통지후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "60일내",
+   "owner": "A36.N2",
+   "src": "L011330.A36.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "30일범위연장",
+   "owner": "A36.N2",
+   "src": "L011330.A36.P2",
+   "status": "typed",
+   "stem": "□범위연장",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "통지후90일내",
+   "owner": "A36.N5",
+   "src": "L011330.A36.P4",
+   "status": "typed",
+   "stem": "통지후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제44조위반정보",
+   "owner": "A47.P1.I2",
+   "src": "L011330",
+   "status": "typed",
+   "stem": "□위반정보",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011330.A44"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제44조위반정보",
+   "owner": "A47.P1.I2",
+   "src": "L011330",
+   "status": "typed",
+   "stem": "□위반정보",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011330.A44"
+    }
+   ]
+  }
+ ]
+}

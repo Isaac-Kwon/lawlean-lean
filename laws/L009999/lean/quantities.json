@@ -1,0 +1,102 @@
+{
+ "counts": {
+  "index": 1,
+  "ordinal": 1,
+  "typed": 4,
+  "typed_denotes": 1,
+  "typed_generic": 2,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "대통령령정함2",
+   "owner": "A7.N5",
+   "src": "L009999.A7.P1.I4",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "10년주기",
+   "owner": "A8.N1",
+   "src": "L009999.A8.P1",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "신고기한7일",
+   "owner": "A9.N5",
+   "src": "L009999.A9.P4",
+   "status": "typed",
+   "stem": "신고기한□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년이내",
+   "owner": "A18.N4",
+   "src": "L009999.A18.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "대부기간5년이상",
+   "owner": "A20.N1",
+   "src": "L009999.A20.P1",
+   "status": "typed",
+   "stem": "대부기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "2차소속기관장",
+   "owner": "A32.N2",
+   "src": "L009999.A32",
+   "status": "ordinal"
+  }
+ ]
+}

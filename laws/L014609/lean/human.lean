@@ -53,6 +53,9 @@ opaque «필요» : World → Entity → Entity → Prop
 opaque «필요업무/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «□법률» : Quantity.Value → World → Entity → Prop
+opaque «□위임» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «철도지하화» : World → Entity → Prop
 
 opaque «주변지역개발» : World → Entity → Prop
@@ -257,8 +260,6 @@ opaque «사전협의» : World → Entity → Entity → Prop
 
 opaque «철도지하화사업추진규정적용» : World → Entity → Prop
 
-opaque «제2조5호법률» : World → Entity → Prop
-
 opaque «이법규정» : World → Entity → Prop
 
 opaque «따르다» : World → Entity → Entity → Prop
@@ -411,8 +412,6 @@ opaque «승인» : World → Entity → Entity → Prop
 opaque «시장군수구청장» : World → Entity → Prop
 
 opaque «위임받음» : World → Entity → Entity → Prop
-
-opaque «제1항위임» : World → Entity → Entity → Prop
 
 opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
@@ -972,7 +971,7 @@ def A11.N1 : NormB (Entity) :=
     --| 조건: 이법규정 (x 는 이 법에 규정된 사항)
     cond := fun w x => ¬ («이법규정» w x)
     --| 행위: 제2조5호법률 (x 는 제2조제5호 각 목의 법률에서 정하는 사업 유형에 해당하는 개발사업), 따르다 (c 의 사항은 b 로 정하는 바에 따른다는 관계)
-    act := fun w x => (∃ b : Entity, ((«제2조5호법률» w b) ∧ («따르다» w x b))) }
+    act := fun w x => (∃ b : Entity, ((«□법률» (.ref "L014609.A2.I5") w b) ∧ («따르다» w x b))) }
 
 --| 철도지하화 및 철도부지 통합개발에 관한 특별법 · L014609.A12 · 규범 N1 (power)
 --| 각 호의 법률에도 불구하고 적용됨. 시도지사는 L014609.A6.P1 정의를 따름
@@ -1209,7 +1208,7 @@ def A20.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 시도지사 (x 는 특별시장ㆍ광역시장ㆍ도지사 또는 특별자치도지사(시ㆍ도지사))
     subject := fun w (x, k, z, w') => («시도지사» w x)
     --| 조건: 권한위임 (사건 e 에서 행위자가 권한 y 를 상대 z 에게 위임), 위임받음 (개체 x 가 권한 y 를 위임받은 상태), 제1항위임 (x 가 제1항에 따라 권한 y 를 위임받은 상태)
-    cond := fun w (x, k, z, w') => (∃ e : Entity, ((«권한위임/1» w e) ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e k ∧ («위임받음» w x k) ∧ («제1항위임» w x k)))
+    cond := fun w (x, k, z, w') => (∃ e : Entity, ((«권한위임/1» w e) ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e k ∧ («위임받음» w x k) ∧ («□위임» (.ref "L014609.A20.P1") w x k)))
     --| 행위: 승인 (사건 e 에서 주체 x 의 승인 대상 y), 국토교통부장관 (x 는 국토교통부장관), 재위임 (사건 e 에서 행위자가 권한 y 를 상대 z 에게 재위임), 시장군수구청장 (x 는 시장ㆍ군수 또는 구청장)
     act := fun w (x, k, z, w') => (∃ e : Entity, ((«승인/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e w' ∧ Sym.«대상» w e k ∧ («국토교통부장관» w w') ∧ (∃ f : Entity, ((«재위임/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f k ∧ Sym.«상대방» w f z ∧ («시장군수구청장» w z))))) }
 

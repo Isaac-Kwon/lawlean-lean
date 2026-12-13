@@ -87,6 +87,8 @@ opaque «환경보건교육실시/1» : World → Entity → Prop
 opaque «환경보건위원회심의» : World → Entity → Prop
 opaque «환경유해인자시험검사» : World → Entity → Prop
 
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+
 opaque «환경오염» : World → Entity → Prop
 
 opaque «유해화학물질» : World → Entity → Prop
@@ -106,8 +108,6 @@ opaque «줄이기대책» : World → Entity → Prop
 opaque «건전성보호유지» : World → Entity → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
-
-opaque «13세미만» : World → Entity → Prop
 
 opaque «정의» : World → Entity → Entity → Prop
 
@@ -897,8 +897,6 @@ opaque «평가실시근거» : World → Entity → Prop
 
 opaque «평가기준» : World → Entity → Prop
 
-opaque «연1회» : World → Entity → Prop
-
 opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "평가의 기준, 시기 등을 알리는 바" }
@@ -925,8 +923,6 @@ opaque «지정목적달성» : World → Entity → Prop
 
 opaque «사유해당» : World → Entity → Entity → Prop
 
-opaque «제1호제3호이후해당» : World → Entity → Prop
-
 opaque «지정취소처분» : World → Entity → Prop
 
 opaque «제27조2항시행사항» : World → Entity → Prop
@@ -936,8 +932,6 @@ def «제27조2항시행사항».delegated : Delegated Unit :=
 opaque «지정취소절차기준» : World → Entity → Prop
 def «지정취소절차기준».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "제27조제1항의 지정취소 및 업무정지의 절차와 기준" }
-
-opaque «기간6개월이내» : World → Entity → Prop
 
 opaque «삭제» : World → Entity → Prop
 
@@ -1061,7 +1055,7 @@ def «수용체» : World → Entity → Prop :=
 
 --| 환경보건법 · L010711.A2.I7 · 정의 «어린이»
 def «어린이» : World → Entity → Prop :=
-  fun w x => ((«사람» w x) ∧ («13세미만» w x))
+  fun w x => ((«사람» w x) ∧ (Quantity.ageIs .lt 13 w x))
 
 --| 환경보건법 · L010711.A2.I9 · 정의 «환경보건이용권»
 def «환경보건이용권» : World → Entity → Prop :=
@@ -2853,7 +2847,7 @@ def A27.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 환경보건센터 (x 는 지정·재지정된 환경보건센터), 사유해당 (사건 k 가 센터 x 에 대해 제27조제1항 각 호 중 하나의 사유에 해당함 (i 는 해당 호))
     cond := fun w (x, k, i) => ((«센터» w k) ∧ («환경보건센터» w k) ∧ («사유해당» w k i))
     --| 행위: 지정취소 (사건 e 는 개체 y 의 지정을 취소하는 처분이다), 업무정지 (사건 e 는 개체 y 의 업무를 정지하는 처분이다 (기간 6개월 이내)), 기간6개월이내 (업무정지 기간이 6개월의 범위 내임)
-    act := fun w (x, k, i) => (∃ e : Entity, (((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («기간6개월이내» w e)))))
+    act := fun w (x, k, i) => (∃ e : Entity, (((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («기간□» (.bound .le (.period { months := 6 })) w e)))))
     --| 면제: -
     exempt := fun w (x, k, i) => False
     --| 대체 이행: -

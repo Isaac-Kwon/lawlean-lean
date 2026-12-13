@@ -7,10 +7,10 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001142
 open Lawlean Lawlean.Sym
 
-opaque «30일이내» : World → Entity → Entity → Prop
-opaque «48시간이내» : World → Entity → Entity → Prop
 opaque «가납/1» : World → Entity → Prop
 opaque «법원» : World → Entity → Prop
+
+opaque «□수표» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -104,12 +104,6 @@ opaque «금융기관종사자» : World → Entity → Prop
 
 opaque «직무상발견» : World → Entity → Entity → Prop
 
-opaque «제2조제1항수표» : World → Entity → Prop
-
-opaque «제5조수표» : World → Entity → Prop
-
-opaque «제2조제2항수표» : World → Entity → Prop
-
 opaque «고발사건» : World → Entity → Prop
 
 opaque «고발불이행» : World → Entity → Entity → Prop
@@ -199,9 +193,9 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융기관종사자 (x 는 금융기관에 종사하는 사람)
     subject := fun w (x, i, a) => («금융기관종사자» w x)
     --| 조건: 수표 (x 는 수표), 제2조제1항수표 (x 는 제2조제1항(법인 포함)에 규정된 부정수표), 제5조수표 (x 는 제5조에 규정된 위조ㆍ변조 수표), 직무상발견 (x 가 직무상 수표 i 를 발견함), 발견시점 (사건 a 가 수표 i 발견 시점에 이루어짐)
-    cond := fun w (x, i, a) => ((«수표» w i) ∧ ((«제2조제1항수표» w i) ∨ («제5조수표» w i)) ∧ («직무상발견» w x i) ∧ (Sym.evaluative2 "발견한 때에" "L001142.A7.P1" w a i))
+    cond := fun w (x, i, a) => ((«수표» w i) ∧ ((«□수표» (.ref "L001142.A2.P1") w i) ∨ («□수표» (.ref "L001142.A5") w i)) ∧ («직무상발견» w x i) ∧ (Sym.evaluative2 "발견한 때에" "L001142.A7.P1" w a i))
     --| 행위: 고발사건 (x 는 고발 사건)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«고발사건» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e e ∧ Sym.«대상» w e i ∧ («48시간이내» w a e))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«고발사건» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e e ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ hours := 48 }) w a e))) }
 
 --| 부정수표 단속법 · L001142.A7.P1 · 규범 N2 (obligation)
 --| 30일이내
@@ -211,9 +205,9 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융기관종사자 (x 는 금융기관에 종사하는 사람)
     subject := fun w (x, i, a) => («금융기관종사자» w x)
     --| 조건: 수표 (x 는 수표), 제2조제2항수표 (x 는 제2조제2항(법인 포함)에 규정된 수표), 직무상발견 (x 가 직무상 수표 i 를 발견함), 발견시점 (사건 a 가 수표 i 발견 시점에 이루어짐)
-    cond := fun w (x, i, a) => ((«수표» w i) ∧ («제2조제2항수표» w i) ∧ («직무상발견» w x i) ∧ (Sym.evaluative2 "발견한 때에" "L001142.A7.P1" w a i))
+    cond := fun w (x, i, a) => ((«수표» w i) ∧ («□수표» (.ref "L001142.A2.P2") w i) ∧ («직무상발견» w x i) ∧ (Sym.evaluative2 "발견한 때에" "L001142.A7.P1" w a i))
     --| 행위: 고발사건 (x 는 고발 사건)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«고발사건» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («30일이내» w a e))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«고발사건» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 부정수표 단속법 · L001142.A7.P2 · 규범 N3 (prohibition)
 --| sanction 연결
@@ -235,7 +229,8 @@ def A4.N1 : SanctionB :=
     --| 부과 요건: 거짓신고 (a 는 사건 e 로 금융기관에 거짓 신고를 한 행위), 면할목적 (x 가 사건 e 를 할 때 수표금액 지급 또는 거래정지처분을 면하려는 목적을 가짐)
     trigger := fun w x => (∃ e : Entity, ((«거짓신고» w e x) ∧ Sym.«행위자» w e x ∧ («면할목적» w e x)))
     capOk := fun w x m => (True → m ≤ 200000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 200000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 부정수표 단속법 · L001142.A5 · 형벌 (필수, 법원)
 def A5.N1 : SanctionB :=
@@ -245,7 +240,8 @@ def A5.N1 : SanctionB :=
     --| 부과 요건: 위조변조 (x 는 수표를 위조하거나 변조한 자)
     trigger := fun w x => («위조변조» w x)
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 }))), ("형벌", (.bound .le (.times (mkRat 10 1))))] }
 
 --| 부정수표 단속법 · L001142.A7.P2 · 형벌 (필수, 법원)
 def A7.P2 : SanctionB :=
@@ -255,6 +251,7 @@ def A7.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i : Entity, ((Sym.NormB.violatedBy A7.N1 w (x, i, a)) ∨ (Sym.NormB.violatedBy A7.N2 w (x, i, a))))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 1000000)))] }
 
 end Lawlean.Sym.L001142

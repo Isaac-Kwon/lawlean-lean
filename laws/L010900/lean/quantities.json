@@ -1,0 +1,73 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 2,
+  "typed_generic": 2,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "상시근로자수9명이하",
+   "owner": "A2.N1",
+   "src": "L010900.A2",
+   "status": "typed",
+   "stem": "상시근로자수□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 9,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "2009년7월31일이전",
+   "owner": "A4.N1",
+   "src": "L010900.A4",
+   "status": "typed",
+   "stem": "□이전",
+   "values": [
+    {
+     "day": 31,
+     "month": 7,
+     "t": "date",
+     "year": 2009
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "성립신고일이속한달다음달15일이내",
+   "owner": "A5.N2",
+   "reason": "digits not understood: '15'",
+   "src": "L010900.A5.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "보험료징수법22조의3적용",
+   "owner": "A8.N1",
+   "ref": {
+    "art": 22,
+    "branch": 3,
+    "law_unresolved": true
+   },
+   "src": "L010900.A8",
+   "status": "ref_unresolved"
+  }
+ ]
+}

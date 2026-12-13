@@ -1,0 +1,83 @@
+{
+ "counts": {
+  "index": 3,
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "자격취득31조",
+   "owner": "def:건축물에너지평가사",
+   "src": "L011557.A2.I3",
+   "status": "typed",
+   "stem": "자격취득□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011557.A31"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "def:즉시취소사유",
+   "src": "L011557.A19.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "def:즉시취소사유",
+   "src": "L011557.A19.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간5년",
+   "owner": "A7.N1",
+   "src": "L011557.A7.P1",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수1",
+   "owner": "A19.N1",
+   "src": "L011557.A19.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항사업",
+   "owner": "A36.N2",
+   "src": "L011557.A36.P2",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011557.A36.P1"
+    }
+   ]
+  }
+ ]
+}

@@ -14,7 +14,6 @@ opaque «다음해» : World → Entity → Prop
 opaque «도로구역/1» : World → Entity → Prop
 opaque «도로사업계획수립/1» : World → Entity → Prop
 opaque «도로점용/1» : World → Entity → Prop
-opaque «매년10월31일» : World → Entity → Prop
 opaque «미리» : World → Entity → Entity → Prop
 opaque «부담» : World → Entity → Entity → Prop
 opaque «부담금납부의무» : World → Entity → Entity → Prop
@@ -42,6 +41,9 @@ opaque «포함사항/2» : World → Entity → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□처분» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -416,8 +418,6 @@ opaque «허가취소» : World → Entity → Prop
 
 opaque «청문» : World → Entity → Entity → Prop
 
-opaque «제25조처분» : World → Entity → Prop
-
 opaque «도로현황» : World → Entity → Prop
 
 opaque «자료제출요구» : World → Entity → Entity → Prop
@@ -469,10 +469,6 @@ opaque «파손» : World → Entity → Entity → Prop
 opaque «효용저하» : World → Entity → Entity → Prop
 
 opaque «교통위험발생» : World → Entity → Entity → Prop
-
-opaque «징역2년이하» : World → Entity → Prop
-
-opaque «벌금2천만원이하» : World → Entity → Prop
 
 opaque «금지제한위반» : World → Entity → Entity → Prop
 
@@ -775,7 +771,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 주체: 군수 (x 는 군수)
     subject := fun w (x, c) => («군수» w x)
     --| 조건: 기본계획 (x 는 기본계획 (L000996.A6.P1 정의어, 본 조문에서는 외부 개념으로 취급)), 5년주기 (정비계획 수립이 5년 주기로 반복된다는 시간 조건)
-    cond := fun w (x, c) => ((«기본계획» w c) ∧ (Sym.evaluative2 "5년마다" "L000996.A7.P1" w x c))
+    cond := fun w (x, c) => ((«기본계획» w c) ∧ (Quantity.span .le ({ years := 5 }) w x c))
     --| 행위: 정비계획수립 (사건 e 에서 행위자가 정비계획 c 를 수립한다)
     act := fun w (x, c) => (∃ e : Entity, ((«정비계획수립» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -822,7 +818,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정비계획 (x 는 군수가 수립한 도로의 정비계획)
     cond := fun w (x, e, p) => ((«정비계획» w p) ∧ («포함» w p x))
     --| 행위: 도로사업계획수립 (e 는 군수 x 가 사업계획을 수립하는 사건), 수립기한 (사건 e 가 매년 10월 31일까지 이루어짐)
-    act := fun w (x, e, p) => (∃ e : Entity, ((«도로사업계획수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (∃ auto12 : Entity, ((«매년10월31일» w auto12) ∧ («수립기한» w e auto12))))) }
+    act := fun w (x, e, p) => (∃ e : Entity, ((«도로사업계획수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (∃ auto12 : Entity, ((«매년□» (.dayOfYear 10 31) w auto12) ∧ («수립기한» w e auto12))))) }
 
 --| 농어촌도로 정비법 · L000996.A8.P2 · 규범 N2 (obligation)
 def A8.N2 : NormB (Entity × Entity × Entity) :=
@@ -1101,7 +1097,7 @@ def A26_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 군수 (x 는 군수)
     subject := fun w (x, i, a) => («군수» w x)
     --| 조건: 허가취소 (x 는 이 법에 따른 허가 또는 승인을 취소하려는 처분 (제25조에 따른)), 제25조처분 (x 는 제25조에 따른 처분 대상이 되는 사안)
-    cond := fun w (x, i, a) => ((«허가취소» w i) ∧ («제25조처분» w i) ∧ Sym.«대상» w i x)
+    cond := fun w (x, i, a) => ((«허가취소» w i) ∧ («□처분» (.ref "L000996.A25") w i) ∧ Sym.«대상» w i x)
     --| 행위: 청문 (a 는 사건 e 로 실시되는 청문 (행정절차법 제2조 제5호의 청문과 같은 뜻으로 차용))
     act := fun w (x, i, a) => (∃ e : Entity, ((«청문/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1183,7 +1179,8 @@ def A31 : SanctionB :=
     --| 부과 요건: 금지제한위반 (x 가 사건 k 로 제16조에 따른 금지 또는 제한을 위반하여 도로를 통행한 행위를 함)
     trigger := fun w x => (∃ k : Entity, («금지제한위반» w x k))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 --| 농어촌도로 정비법 · L000996.A32 · 벌금 (필수, 법원)
 def A32.S1 : SanctionB :=
@@ -1193,6 +1190,7 @@ def A32.S1 : SanctionB :=
     --| 부과 요건: 운행제한위반 (x 는 제17조에 따른 차량의 운행 제한을 위반한 자), 명령위반 (x 는 제25조에 따른 군수의 명령을 위반한 자)
     trigger := fun w x => ((«운행제한위반» w x) ∨ («명령위반» w x))
     capOk := fun w x m => (True → m ≤ 500000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 500000)))] }
 
 end Lawlean.Sym.L000996

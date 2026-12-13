@@ -1,0 +1,353 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "index": 3,
+  "ordinal": 1,
+  "typed": 14,
+  "typed_denotes": 2,
+  "typed_generic": 11,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A64.P1.I1",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L010107.A64.P1.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A64.P1.I2",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L010107.A64.P1.I2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조제1항제1호자",
+   "owner": "def:수범자50",
+   "src": "L010107.A50",
+   "status": "typed",
+   "stem": "□자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010107.A6.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "총사업비500억이상",
+   "owner": "A5.N5",
+   "reason": "digits not understood: '500'",
+   "src": "L010107.A5.P4",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "위원장1명",
+   "owner": "A9.N17",
+   "src": "L010107.A9.P3",
+   "status": "typed",
+   "stem": "위원장□",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "명"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "인원상한25",
+   "owner": "A9.N17",
+   "src": "L010107.A9.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "해당4명",
+   "owner": "A9.N18",
+   "src": "L010107.A9.P3",
+   "status": "typed",
+   "stem": "해당□",
+   "values": [
+    {
+     "n": 4,
+     "t": "count",
+     "unit": "명"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "해당3명",
+   "owner": "A9.N18",
+   "src": "L010107.A9.P3",
+   "status": "typed",
+   "stem": "해당□",
+   "values": [
+    {
+     "n": 3,
+     "t": "count",
+     "unit": "명"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "4년",
+   "owner": "A29_2.N3",
+   "src": "L010107.A29_2.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 4
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사용대부기간20년이내",
+   "owner": "A32_2.N2",
+   "src": "L010107.A32_2.P2",
+   "status": "typed",
+   "stem": "사용대부기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 20
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사용대부기간20년이내",
+   "owner": "A32_2.N3",
+   "src": "L010107.A32_2.P2",
+   "status": "typed",
+   "stem": "사용대부기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 20
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "방위사업청장협의2",
+   "owner": "A35.N6",
+   "src": "L010107.A35.P4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A47.N1",
+   "src": "L010107.A47",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "수범자50",
+   "owner": "A50.N1",
+   "src": "L010107.A50",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "60일이내",
+   "owner": "A50_3.N2",
+   "src": "L010107.A50_3.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "수출후20일이내",
+   "owner": "A57.N6",
+   "src": "L010107.A57.P5",
+   "status": "typed",
+   "stem": "수출후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 20,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "유효기간3년",
+   "owner": "A57_2.N4",
+   "src": "L010107.A57_2.P4",
+   "status": "typed",
+   "stem": "유효기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제한기간2년초과",
+   "owner": "A59.N3",
+   "src": "L010107.A59.P3",
+   "status": "typed",
+   "stem": "제한기간□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "행위종료후5년경과",
+   "owner": "A59.N4",
+   "src": "L010107.A59.P4",
+   "status": "typed",
+   "stem": "행위종료후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제한기간7년",
+   "owner": "A59.N4",
+   "src": "L010107.A59.P4",
+   "status": "typed",
+   "stem": "제한기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 7
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "국가공무원법제7장준용",
+   "owner": "A60.N2",
+   "src": "L010107.A60.P2",
+   "status": "ordinal"
+  }
+ ]
+}

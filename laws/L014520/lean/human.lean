@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014520
 open Lawlean Lawlean.Sym
 
-opaque «6개월이내» : World → Entity → Prop
 opaque «개발사업허가/1» : World → Entity → Prop
 opaque «갱신필요» : World → Entity → Prop
 opaque «거짓지정/1» : World → Entity → Prop
@@ -43,8 +42,6 @@ opaque «자» : World → Entity → Prop
 opaque «자료제출요청/1» : World → Entity → Prop
 opaque «전문인력양성기관지정» : World → Entity → Prop
 opaque «정보제공요청받은자» : World → Entity → Prop
-opaque «제1항에따른검사» : World → Entity → Prop
-opaque «제1항에따른검사또는출입» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «지원자격/1» : World → Entity → Prop
@@ -60,6 +57,9 @@ opaque «허가받은자» : World → Entity → Prop
 opaque «허가취소/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «효력정지» : World → Entity → Prop
+
+opaque «□에따른검사» : Quantity.Value → World → Entity → Prop
+opaque «□에따른검사또는출입» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -917,7 +917,7 @@ def A7.N4 : NormB (Entity × Entity × Entity) :=
     --| 면제: 부정지정 (x 가 거짓이나 부정한 방법으로 지정을 받은 상태)
     exempt := fun w (x, y, k) => («부정지정/1» w y)
     --| 대체 이행: 사업정지 (x 가 실증사업자 y 의 사업 전부 또는 일부 정지를 명하는 행위), 기간 (x 는 기간 (시점에서 시점까지))
-    alt := fun w (x, y, k) => (∃ t : Entity, (∃ e : Entity, ((«사업정지» w e y) ∧ Sym.«행위자» w e x ∧ («기간» w t) ∧ («6개월이내» w t)))) }
+    alt := fun w (x, y, k) => (∃ t : Entity, (∃ e : Entity, ((«사업정지» w e y) ∧ Sym.«행위자» w e x ∧ («기간» w t) ∧ (Quantity.denotes w t (.bound .le (.period { months := 6 })))))) }
 
 --| 도심항공교통 활용 촉진 및 지원에 관한 법률 · L014520.A7.P6 · 규범 N6 (permission)
 def A7.N6 : NormB (Entity × Entity) :=
@@ -1583,7 +1583,7 @@ def A27.N3 : NormB (Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, e) => («공무원» w x)
     --| 조건: 검사 (x 는 검사)
-    cond := fun w (x, e) => ((«검사» w x) ∧ («제1항에따른검사» w x))
+    cond := fun w (x, e) => ((«검사» w x) ∧ («□에따른검사» (.ref "L014520.A27.P1") w x))
     --| 행위: 증표제시 (사건 e 에서 공무원 x 가 권한 증표를 관계인 y 에게 보여줌)
     act := fun w (x, e) => (∃ e c : Entity, ((«증표제시» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c ∧ Sym.«내용» w e c)) }
 
@@ -1595,7 +1595,7 @@ def A27.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, k) => («누구든지» w x)
     --| 조건: 검사출입방해 (x 가 검사 또는 출입 k 를 거부·방해·기피함)
-    cond := fun w (x, e, k) => ((«검사출입방해» w x k) ∧ («제1항에따른검사또는출입» w k))
+    cond := fun w (x, e, k) => ((«검사출입방해» w x k) ∧ («□에따른검사또는출입» (.ref "L014520.A27.P1") w k))
     --| 행위: 검사출입방해 (x 가 검사 또는 출입 k 를 거부·방해·기피함)
     act := fun w (x, e, k) => ¬ (∃ e : Entity, ((«검사출입방해» w e k) ∧ Sym.«행위자» w e x)) }
 
@@ -1631,7 +1631,8 @@ def A30.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a e i k : Entity, (Sym.NormB.unlicensed A21.N1 w (x, i, k, a, e)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 도심항공교통 활용 촉진 및 지원에 관한 법률 · L014520.A31.P1 · 과태료 (필수, 국토교통부장관)
 def A31.P1 : SanctionB :=
@@ -1641,7 +1642,8 @@ def A31.P1 : SanctionB :=
     --| 부과 요건: 버티포트 (x 는 버티포트 (국토교통부장관이 지정·고시한 이착륙·항행 시설)), 버티포트사용 (x 가 y 를 준공확인증명서 발급 전에 사용함), 사용허가받음 (x 가 y 에 대해 사용허가를 받음)
     trigger := fun w x => (∃ b : Entity, ((«버티포트» w b) ∧ («버티포트사용» w x b) ∧ ¬ («사용허가받음» w x b)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 도심항공교통 활용 촉진 및 지원에 관한 법률 · L014520 · 간주 «인허가등을 받은 것»
 def A11.P1 : Deeming :=

@@ -43,7 +43,6 @@ opaque «제14조» : World → Entity → Prop
 opaque «제15조» : World → Entity → Prop
 opaque «제15조의2» : World → Entity → Prop
 opaque «제25조제1항» : World → Entity → Prop
-opaque «제2항에의함» : World → Entity → Prop
 opaque «제36조제1항» : World → Entity → Prop
 opaque «제36조제5항» : World → Entity → Prop
 opaque «제공» : World → Entity → Entity → Prop
@@ -55,6 +54,12 @@ opaque «통지/1» : World → Entity → Prop
 opaque «하천관리청협의/1» : World → Entity → Prop
 opaque «행위가능/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□에의함» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -117,8 +122,6 @@ opaque «통지» : World → Entity → Entity → Prop
 opaque «고시» : World → Entity → Entity → Prop
 
 opaque «계획적체계적추진» : World → Entity → Entity → Prop
-
-opaque «주기5년» : World → Entity → Prop
 
 opaque «토지» : World → Entity → Prop
 
@@ -199,8 +202,6 @@ def «위탁사항정함».delegated : Delegated Unit :=
 opaque «비용» : World → Entity → Entity → Prop
 
 opaque «부담» : World → Entity → Entity → Prop
-
-opaque «제6조적용» : World → Entity → Entity → Prop
 
 opaque «지방산림청장» : World → Entity → Prop
 
@@ -464,10 +465,6 @@ opaque «벌금» : World → Entity → Prop
 
 opaque «위반» : World → Entity → Prop
 
-opaque «징역5년이하» : World → Entity → Prop
-
-opaque «벌금5천만이하» : World → Entity → Prop
-
 opaque «사방사업거부금지위반» : World → Entity → Prop
 
 --| 사방사업법 · L000398.A2.I4 · 정의 «사방지»
@@ -520,7 +517,7 @@ def A3_2.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 수립 (사건 e 에서 x 가 y 를 수립한다), 기본계획 (x 는 사방사업 기본계획), 계획적체계적추진 (사건 e 가 계획적ㆍ체계적으로 추진하기 위한 것), 주기5년 (사건 e 가 5년마다 이루어짐)
-    act := fun w (x, e) => (∃ e p : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («기본계획» w p) ∧ («계획적체계적추진» w e p) ∧ («주기5년» w e))) }
+    act := fun w (x, e) => (∃ e p : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («기본계획» w p) ∧ («계획적체계적추진» w e p) ∧ («주기□» (.period { years := 5 }) w e))) }
 
 --| 사방사업법 · L000398.A3_2.P2 · 규범 N2 (power)
 --| 주체는 원문상 기본계획이 아닌 산림청장 관련 해석 필요 — 원문 '기본계획은 …변경할 수 있다'
@@ -576,7 +573,7 @@ def A3_2.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기본계획 (x 는 사방사업 기본계획), 관할지역특성고려 (사건 e 가 관할 지역의 특성을 고려함)
     cond := fun w (x, e, p) => ((«기본계획» w p) ∧ (OT.evaluative "관할 지역의 특성을 고려하여" "L000398.A3_2.P4" w e))
     --| 행위: 수립 (사건 e 에서 x 가 y 를 수립한다), 지역사방사업계획 (x 는 지역사방사업계획), 주기5년 (사건 e 가 5년마다 이루어짐)
-    act := fun w (x, e, p) => (∃ e2 q : Entity, ((«수립/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 q ∧ («지역사방사업계획» w q) ∧ («주기5년» w e2))) }
+    act := fun w (x, e, p) => (∃ e2 q : Entity, ((«수립/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 q ∧ («지역사방사업계획» w q) ∧ («주기□» (.period { years := 5 }) w e2))) }
 
 --| 사방사업법 · L000398.A4.P1 · 규범 N2 (obligation)
 --| 시장·군수·구청장 의견 청취 부분은 주체 결속 생략
@@ -778,7 +775,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 행위: 부담 (x 가 비용 c 를 부담한다)
     act := fun w (x, c) => («부담» w x c)
     --| 면제: 제6조적용 (x 가 제6조에 따라 사방사업을 시행하는 자이다 (p 에 대해)), 시행 (x 가 사업 i 를 시행한다는 것), 부담 (x 가 비용 c 를 부담한다)
-    exempt := fun w (x, c) => (∃ y : Entity, (∃ p : Entity, ((«제6조적용» w p y) ∧ («시행» w y p) ∧ («부담» w y c)))) }
+    exempt := fun w (x, c) => (∃ y : Entity, (∃ p : Entity, ((«□적용» (.ref "L000398.A6") w p y) ∧ («시행» w y p) ∧ («부담» w y c)))) }
 
 --| 사방사업법 · L000398.A7_2.P1 · 규범 N1 (obligation)
 --| 설계ㆍ시공은 같은 사건 안의 두 행위로 보아 하나의 사건 f 로 묶음; 사방사업 술어는 정의어 대응 명사로 선언 필요
@@ -1121,7 +1118,7 @@ def A24_3.N3 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, c) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 위임위탁 (사건 e: 행위자 x 가 대상 c 를 기관 y 에 위임·위탁)
-    cond := fun w (x, c) => (∃ y e : Entity, ((«위임위탁/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («제2항에의함» w y)))
+    cond := fun w (x, c) => (∃ y e : Entity, ((«위임위탁/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («□에의함» (.ref "L000398.A24_3.P2") w y)))
     --| 행위: 행정재정지원 (x 가 y 에 대해 제공하는 필요한 행정적·재정적 지원)
     act := fun w (x, c) => (∃ z : Entity, ((«행정재정지원» w z c) ∧ («제공» w x z))) }
 
@@ -1172,8 +1169,9 @@ def A27.N1 : SanctionB :=
     subject := fun w x => (∀ x : Entity, («위반» w x))
     --| 부과 요건: 위반 (x 는 제14조제1항을 위반한 자)
     trigger := fun w x => («위반» w x)
-    capOk := fun w x m => ((«징역5년이하» w x) → m ≤ 0) ∧ ((«벌금5천만이하» w x) → m ≤ 50000000)
-    violates := [] }
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 5 })) w x) → m ≤ 0) ∧ ((«벌금□» (.bound .le (.money 50000000)) w x) → m ≤ 50000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 사방사업법 · L000398 · 형벌 (필수, 법원)
 def A28 : SanctionB :=

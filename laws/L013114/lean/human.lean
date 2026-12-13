@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013114
 open Lawlean Lawlean.Sym
 
-opaque «5년주기/1» : World → Entity → Prop
 opaque «건축물등» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
 opaque «관리주체/1» : World → Entity → Prop
@@ -41,6 +40,9 @@ opaque «지정취소/1» : World → Entity → Prop
 opaque «청문실시/1» : World → Entity → Prop
 opaque «포함» : World → Entity → Prop
 opaque «포함항목/1» : World → Entity → Prop
+
+opaque «□기관» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -131,8 +133,6 @@ opaque «관계중앙행정기관장» : World → Entity → Prop
 opaque «협의» : World → Entity → Entity → Prop
 
 opaque «기본계획수립» : World → Entity → Entity → Prop
-
-opaque «5년주기» : World → Entity → Entity → Prop
 
 opaque «실태조사가능» : World → Entity → Entity → Prop
 
@@ -227,8 +227,6 @@ opaque «지정취소» : World → Entity → Entity → Prop
 opaque «통지기관요건» : World → Entity → Prop
 def «통지기관요건».delegated : Delegated Unit :=
   { src := "L013114.A9.P2", instrument := "대통령령", what := "전문인력 양성기관 지정 요건 및 절차" }
-
-opaque «제8조기관» : World → Entity → Prop
 
 opaque «교육훈련업무» : World → Entity → Prop
 
@@ -637,7 +635,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기계설비산업 (x 는 기계설비산업), 기계설비 (x 는 기계설비)
     cond := fun w (x, e, c) => ((«기계설비산업» w c) ∧ («기계설비» w c))
     --| 행위: 수립 (사건 e 에서 x 가 대상 c 를 수립·시행한다는 행위), 5년주기 (사건 e 가 5년마다 한 번씩 실시되는 주기성)
-    act := fun w (x, e, c) => (∃ e : Entity, ((«수립» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («5년주기/1» w e))) }
+    act := fun w (x, e, c) => (∃ e : Entity, ((«수립» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («□주기» (.period { years := 5 }) w e))) }
 
 --| 기계설비법 · L013114.A5.P2 · 규범 N2 (obligation)
 --| 협의 상대 y 는 관계 중앙행정기관의 장(복수 가능, 원문에 명시 없음)
@@ -817,7 +815,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y, z) => («국토교통부장관» w x)
     --| 조건: 통지기관요건, 제8조기관 (x 는 제8조제1항에 해당하는 기관)
-    cond := fun w (x, y, z) => ((«통지기관요건» w z) ∧ («제8조기관» w y))
+    cond := fun w (x, y, z) => ((«통지기관요건» w z) ∧ («□기관» (.ref "L013114.A8") w y))
     --| 행위: 양성기관지정 (사건 e 에서 x 가 y 를 전문인력 양성기관으로 지정하는 행위)
     act := fun w (x, y, z) => (∃ e : Entity, ((«양성기관지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e z)) }
 
@@ -1333,7 +1331,8 @@ def A28.I1 : SanctionB :=
     --| 부과 요건: 위반하다 (x 가 규정 c 를 위반함)
     trigger := fun w x => (∃ c : Entity, («위반하다» w x c))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 기계설비법 · L013114.A28.I3 · 형벌 (필수, 법원)
 def A28.I3 : SanctionB :=
@@ -1343,7 +1342,8 @@ def A28.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 기계설비법 · L013114 · 간주 «착공 전 확인을 받은 것»
 def A15.P1 : Deeming :=

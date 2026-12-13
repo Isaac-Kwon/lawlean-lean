@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009595
 open Lawlean Lawlean.Sym
 
-opaque «50년» : World → Entity → Prop
 opaque «간선시설을설치하는자» : World → Entity → Prop
 opaque «감정평가/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -232,17 +231,8 @@ opaque «전산관리/3» : World → Entity → Entity → Entity → Prop
 opaque «점용료/1» : World → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제1항적용» : World → Entity → Prop
-opaque «제2항적용» : World → Entity → Prop
 opaque «제3자매각/1» : World → Entity → Prop
 opaque «제3자매각준비» : World → Entity → Entity → Prop
-opaque «제3조» : World → Entity → Prop
-opaque «제3조의2» : World → Entity → Prop
-opaque «제3항적용» : World → Entity → Prop
-opaque «제4조» : World → Entity → Prop
-opaque «제4조제1항각호자» : World → Entity → Prop
-opaque «제5조» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공누설/3» : World → Entity → Entity → Entity → Prop
 opaque «제공받은자료/1» : World → Entity → Prop
@@ -323,7 +313,6 @@ opaque «현물보상/1» : World → Entity → Prop
 opaque «현물보상받음» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의기간/1» : World → Entity → Prop
-opaque «협의기간30일/1» : World → Entity → Prop
 opaque «협의성립» : World → Entity → Prop
 opaque «협의요청/1» : World → Entity → Prop
 opaque «협의의견제출/3» : World → Entity → Entity → Entity → Prop
@@ -334,6 +323,22 @@ opaque «환경영향평가실시/1» : World → Entity → Prop
 opaque «환매/3» : World → Entity → Entity → Entity → Prop
 opaque «효율적수행» : World → Entity → Prop
 opaque «효율적추진» : World → Entity → Prop
+
+opaque «□□적용» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□각호자» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□주택건설사업» : Quantity.Value → World → Entity → Prop
+opaque «감정평가완료후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «시간불확정_□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
+opaque «준공공고후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «증액후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «협의기간□» : Quantity.Value → World → Entity → Prop
+opaque «협의요청접수후□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «건설산업기본법제41조적용» : World → Entity → Entity → Prop
+
+opaque «국가계약법10조2항» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -418,8 +423,6 @@ opaque «확정» : World → Entity → Entity → Prop
 opaque «평가실시» : World → Entity → Entity → Prop
 
 opaque «반영» : World → Entity → Entity → Prop
-
-opaque «주기5년» : World → Entity → Prop
 
 opaque «정책기준정함» : World → Entity → Entity → Prop
 
@@ -514,8 +517,6 @@ opaque «별도협의» : World → Entity → Entity → Prop
 opaque «전략환경영향평가협의» : World → Entity → Entity → Prop
 
 opaque «재해영향평가협의» : World → Entity → Entity → Prop
-
-opaque «협의기간30일» : World → Entity → Entity → Prop
 
 opaque «주택지구지정안» : World → Entity → Entity → Prop
 
@@ -929,8 +930,6 @@ opaque «토지보상단서적용배제» : World → Entity → Prop
 
 opaque «주민의견수렴준용» : World → Entity → Prop
 
-opaque «공익사업을위한토지등취득보상법63조1항단서» : World → Entity → Prop
-
 opaque «양도» : World → Entity → Entity → Prop
 
 opaque «조치» : World → Entity → Entity → Prop
@@ -1073,8 +1072,6 @@ opaque «재조정구역지정» : World → Entity → Prop
 
 opaque «지구계획변경» : World → Entity → Entity → Prop
 
-opaque «준공공고후5년이내» : World → Entity → Entity → Prop
-
 opaque «환경영향평가실시» : World → Entity → Entity → Prop
 
 opaque «재협의대체» : World → Entity → Entity → Prop
@@ -1157,8 +1154,6 @@ opaque «관계행정기관협의» : World → Entity → Entity → Prop
 
 opaque «협의의견제출» : World → Entity → Entity → Prop
 
-opaque «협의요청접수후30일이내» : World → Entity → Entity → Prop
-
 opaque «신청절차구비서류고시방법» : World → Entity → Prop
 def «신청절차구비서류고시방법».delegated : Delegated Unit :=
   { src := "L009595.A35.P7", instrument := "대통령령", what := "사업계획 승인의 신청 절차, 구비서류, 고시의 방법 등 그 밖에 필요한 사항" }
@@ -1203,8 +1198,6 @@ def «설치방법».delegated : Delegated Unit :=
 
 opaque «시공» : World → Entity → Entity → Prop
 
-opaque «건설산업기본법제41조적용» : World → Entity → Entity → Prop
-
 opaque «연도별승인호수비율» : World → Entity → Entity → Prop
 
 opaque «당사자» : World → Entity → Entity → Prop
@@ -1217,17 +1210,11 @@ opaque «경쟁입찰부담» : World → Entity → Entity → Prop
 
 opaque «낙찰자결정» : World → Entity → Entity → Prop
 
-opaque «국가계약법10조2항» : World → Entity → Entity → Prop
-
 opaque «달리계약» : World → Entity → Entity → Prop
 
 opaque «대통령령위임계약방식» : World → Entity → Prop
 def «대통령령위임계약방식».delegated : Delegated Unit :=
   { src := "L009595.A39.P2", instrument := "대통령령", what := "낙찰자 결정 및 달리 계약을 체결하는 바에 관한 사항" }
-
-opaque «제1항제2항적용» : World → Entity → Prop
-
-opaque «제38조2항주택건설사업» : World → Entity → Prop
 
 opaque «공유» : World → Entity → Prop
 
@@ -1596,8 +1583,6 @@ opaque «지원» : World → Entity → Entity → Entity → Prop
 opaque «재정» : World → Entity → Prop
 
 opaque «주택도시기금» : World → Entity → Prop
-
-opaque «제1항사업» : World → Entity → Prop
 
 opaque «임차절차» : World → Entity → Prop
 
@@ -2019,8 +2004,6 @@ opaque «이의신청» : World → Entity → Entity → Prop
 
 opaque «재산정» : World → Entity → Entity → Prop
 
-opaque «감정평가완료후1년» : World → Entity → Entity → Prop
-
 opaque «우선분양방법절차» : World → Entity → Prop
 def «우선분양방법절차».delegated : Delegated Unit :=
   { src := "L009595.A50_3.P1", instrument := "대통령령", what := "우선 분양전환의 방법·절차 등" }
@@ -2417,11 +2400,11 @@ def A2_2.N1 : NormB (Entity × Entity) :=
   { src := "L009595.A2_2.P1"
     kind := .permission
     --| 주체: -
-    subject := fun w (x, i) => («제4조제1항각호자» w x)
+    subject := fun w (x, i) => («□각호자» (.ref "L009595.A4.P1") w x)
     --| 조건: 지원받다 (x 가 y 를 재정 또는 주택도시기금으로 지원받음), 주택도시기금 (x 는 주택도시기금 (정의어)), 임대목적공급 (x 가 y 를 임대를 목적으로 공급함), 준주택 (x 는 주택법상 준주택), 공공준주택대통령령
     cond := fun w (x, i) => ((∃ auto1 : Entity, ((«주택도시기금» w auto1) ∧ («지원받다» w x auto1))) ∧ («임대목적공급» w x i) ∧ («준주택» w i) ∧ («공공준주택대통령령» w i))
     --| 행위: 준용 (x 규정을 y 에 준용할 수 있음)
-    act := fun w (x, i) => ((∃ auto2 : Entity, ((«제3조» w auto2) ∧ («준용» w auto2 i))) ∧ (∃ auto3 : Entity, ((«제3조의2» w auto3) ∧ («준용» w auto3 i))) ∧ (∃ auto4 : Entity, ((«제4조» w auto4) ∧ («준용» w auto4 i))) ∧ (∃ auto5 : Entity, ((«제5조» w auto5) ∧ («준용» w auto5 i)))) }
+    act := fun w (x, i) => ((∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ref "L009595.A3")) ∧ («준용» w auto2 i))) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L009595.A3_2")) ∧ («준용» w auto3 i))) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.ref "L009595.A4")) ∧ («준용» w auto4 i))) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L009595.A5")) ∧ («준용» w auto5 i)))) }
 
 --| 공공주택 특별법 · L009595.A2_2.P2 · 규범 N3 (obligation)
 --| 최저주거기준은 주거기본법 제17조에 따라 국토교통부장관이 공고한 것
@@ -2456,7 +2439,7 @@ def A3.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => («주거종합계획연계» w e)
     --| 행위: 공급관리계획수립 (사건 e 에서 x 가 공급ㆍ관리계획 y 를 수립함), 주기5년 (계획 수립 주기가 5년마다)
-    act := fun w (x, e) => (∃ p : Entity, ((«공급관리계획수립» w p x) ∧ («주기5년» w p))) }
+    act := fun w (x, e) => (∃ p : Entity, ((«공급관리계획수립» w p x) ∧ («주기□» (.period { years := 5 }) w p))) }
 
 --| 공공주택 특별법 · L009595.A3.P2.I1 · 규범 N3 (obligation)
 def A3.N3 : NormB (Entity × Entity) :=
@@ -2828,7 +2811,7 @@ def A8.N6 : NormB (Entity) :=
     --| 조건: 별도협의 (사건 e 가 협의 c 를 별도로 함)
     cond := fun w d => (∃ e : Entity, («별도협의» w e d))
     --| 행위: 협의기간30일 (협의기간 d 가 30일 이내)
-    act := fun w d => («협의기간30일/1» w d) }
+    act := fun w d => («협의기간□» (.period { days := 30 }) w d) }
 
 --| 공공주택 특별법 · L009595.A8.P5 · 규범 N7 (permission)
 --| 국무회의 심의 후 결정 — 순서는 act 에 생략
@@ -3293,7 +3276,7 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 특별한사유 (특별한 사유), 특별시장광역시장시장군수 (x 는 특별시장·광역시장·시장·군수), 관할 (x (법원) 는 사건 y 를 관할한다), 하수도정비기본계획승인신청접수 (사건 e 에서 x 가 y 로부터 하수도정비기본계획 승인 신청 i 를 접수함)
     cond := fun w (x, i, a) => (¬ (OT.evaluative "특별한 사유" "L009595.A20" w a) ∧ (∃ y : Entity, ((«특별시장광역시장시장군수» w y) ∧ («관할» w y i) ∧ («하수도정비기본계획승인신청접수» w a x y))))
     --| 행위: 하수도정비기본계획승인 (사건 e 로 개체 i 를 하수도정비기본계획으로 승인함), 기한40일이내 (접수한 날부터 40일 이내에)
-    act := fun w (x, i, a) => (∃ e c : Entity, ((«하수도정비기본계획승인» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Sym.timely "접수한 날부터 40일 이내에" "L009595.A21" w a e))) }
+    act := fun w (x, i, a) => (∃ e c : Entity, ((«하수도정비기본계획승인» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ days := 40 }) w a e))) }
 
 --| 공공주택 특별법 · L009595.A22.P1 · 규범 N1 (power)
 --| 해제 필요성 불확정 개념 생략
@@ -3431,7 +3414,7 @@ def A24.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 광역교통개선대책수립 (e 는 사건으로 주택지구 c 에 대한 광역교통개선대책을 국토교통부장관이 수립함), 시도지사 (x 는 시ㆍ도지사), 의견요청 (e 는 사건으로 시ㆍ도지사가 의견 제출을 요청받음)
     cond := fun w (x, c, a, e) => (∃ y : Entity, (∃ b : Entity, ((«광역교통개선대책수립» w b c) ∧ Sym.«행위자» w b x ∧ («시도지사» w y) ∧ («의견요청» w a y))))
     --| 행위: 광역교통개선대책확정 (e 는 사건으로 광역교통개선대책 c 를 1년 이내에 확정함), 시간불확정_1년 (사건 a 로부터 사건 e 까지 1년 이내)
-    act := fun w (x, c, a, e) => (∃ e : Entity, ((«광역교통개선대책확정» w e c) ∧ Sym.«행위자» w e x ∧ (Sym.timely "1년 이내" "" w a e)))
+    act := fun w (x, c, a, e) => (∃ e : Entity, ((«광역교통개선대책확정» w e c) ∧ Sym.«행위자» w e x ∧ («시간불확정_□» (.period { years := 1 }) w a e)))
     --| 면제: 도심공공주택복합사업 (x 는 도심 공공주택 복합사업)
     exempt := fun w (x, c, a, e) => ¬ (∃ b : Entity, («도심공공주택복합사업» w b)) }
 
@@ -3444,7 +3427,7 @@ def A24.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 의견요청 (e 는 사건으로 시ㆍ도지사가 의견 제출을 요청받음)
     cond := fun w (y, a, e) => (∃ x : Entity, (∃ b : Entity, ((«의견요청» w b y) ∧ Sym.«행위자» w b x ∧ Sym.«상대방» w b y)))
     --| 행위: 의견제출 (e 는 관계 행정기관 y 의 의견 제출 사건), 시간불확정_30일 (사건 a 로부터 사건 e 까지 30일 이내)
-    act := fun w (y, a, e) => (∃ b : Entity, (∃ e : Entity, ((«의견제출» w e a) ∧ Sym.«행위자» w e y ∧ (Sym.timely "30일 이내" "" w b e)))) }
+    act := fun w (y, a, e) => (∃ b : Entity, (∃ e : Entity, ((«의견제출» w e a) ∧ Sym.«행위자» w e y ∧ («시간불확정_□» (.period { days := 30 }) w b e)))) }
 
 --| 공공주택 특별법 · L009595.A24_2.P1 · 규범 N1 (permission)
 --| 「수도권정비계획법」 제7조 적용 배제 부분은 조건으로 표현되지 않음
@@ -3914,7 +3897,7 @@ def A32_7.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공공주택사업자 (x 는 공공주택사업자 (법 제4조제2항))
     subject := fun w (x, g, a, e) => («공공주택사업자» w x)
     --| 조건: 재조정구역지정 (x 는 제32조의6에 따라 지정된 재조정구역), 지구계획 (x 는 공공주택지구계획), 준공공고후5년이내 (사건 a 가 사건 e 로부터 5년 이내에 있음 (준공 공고일 기준))
-    cond := fun w (x, g, a, e) => ((«재조정구역지정» w x) ∧ («지구계획» w g) ∧ («준공공고후5년이내» w a e))
+    cond := fun w (x, g, a, e) => ((«재조정구역지정» w x) ∧ («지구계획» w g) ∧ («준공공고후□» (.bound .le (.period { years := 5 })) w a e))
     --| 행위: 지구계획승인 (사건 e 가 지구계획 c 의 승인(국토교통부장관)), 지구계획변경 (사건 e 로 지구계획 c 를 변경함)
     act := fun w (x, g, a, e) => (∃ e2 : Entity, ((«지구계획승인» w e2 g) ∧ Sym.«행위자» w e2 x ∧ («지구계획변경» w e g)))
     --| 면제: -
@@ -4138,7 +4121,7 @@ def A35.N11 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관계행정기관의장 (x 는 관계 행정기관의 장)
     subject := fun w (y, a, e) => («관계행정기관의장» w y)
     --| 조건: 협의요청 (e 는 협의요청 사건), 협의요청접수후30일이내 (사건 a 로부터 사건 e 까지 30일 이내)
-    cond := fun w (y, a, e) => ((«협의요청/1» w a) ∧ («협의요청접수후30일이내» w a e))
+    cond := fun w (y, a, e) => ((«협의요청/1» w a) ∧ («협의요청접수후□» (.bound .le (.period { days := 30 })) w a e))
     --| 행위: 협의의견제출 (사건 e 에서 관계 행정기관의 장 x 가 의견을 제출함)
     act := fun w (y, a, e) => (∃ e2 : Entity, («협의의견제출/3» w e2 y a)) }
 
@@ -4213,7 +4196,7 @@ def A38.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w e => True
     --| 행위: 연도별승인호수비율 (e 가 제35조제1항 사업계획 승인을 받는 연도별 전체 주택건설 호수의 100분의 5 범위에 해당)
-    act := fun w e => ((∃ auto29 : Entity, ((«수5» w auto29) ∧ («연도별승인호수비율» w e auto29))) → («제1항적용» w e)) }
+    act := fun w e => ((∃ auto29 : Entity, ((«수5» w auto29) ∧ («연도별승인호수비율» w e auto29))) → («□적용» (.ref "L009595.A38.P1") w e)) }
 
 --| 공공주택 특별법 · L009595.A39.P1 · 규범 N1 (permission)
 --| 공사 y 를 분할하여 계약할 수 있음
@@ -4247,11 +4230,11 @@ def A39.N3 : NormB (Entity) :=
   { src := "L009595.A39.P3"
     kind := .declaration
     --| 주체: 제1항제2항적용 (x 는 제1항 및 제2항이 적용되는 주택건설사업)
-    subject := fun w x => («제1항제2항적용» w x)
+    subject := fun w x => («□□적용» (.ref "L009595.A39.P1") (.ref "L009595.A39.P2") w x)
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제38조2항주택건설사업 (제38조제2항에 따른 주택건설사업 (연도별 전체 호수 100분의 5 범위)), 제1항제2항적용 (x 는 제1항 및 제2항이 적용되는 주택건설사업)
-    act := fun w x => (∀ x : Entity, ((«제38조2항주택건설사업» w x) → («제1항제2항적용» w x))) }
+    act := fun w x => (∀ x : Entity, ((«□주택건설사업» (.ref "L009595.A38.P2") w x) → («□□적용» (.ref "L009595.A39.P1") (.ref "L009595.A39.P2") w x))) }
 
 --| 공공주택 특별법 · L009595.A40_2.P1 · 규범 N1 (permission)
 --| 제76조 용도제한 적용 배제는 규칙 단서로 취급; 건축법 제2조제2항 용도 구분 참조
@@ -4314,7 +4297,7 @@ def A40_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공공주택사업시행지원 (x 는 제40조의2제1항 공공주택사업의 원활한 시행)
     cond := fun w (x, y, e) => ((«공공주택사업시행지원» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 사용기간 (사건 e 의 사용허가 또는 대부 기간이 c 이다), 이내 (사건 e 의 기간이 50년 이내)
-    act := fun w (x, y, e) => (∃ e2 : Entity, ((«사용기간» w e2 y) ∧ Sym.«행위자» w e2 x ∧ (∃ auto34 : Entity, ((«50년» w auto34) ∧ («이내» w e2 auto34))))) }
+    act := fun w (x, y, e) => (∃ e2 : Entity, ((«사용기간» w e2 y) ∧ Sym.«행위자» w e2 x ∧ (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.period { years := 50 })) ∧ («이내» w e2 auto34))))) }
 
 --| 공공주택 특별법 · L009595.A40_3.P1 · 규범 N3 (power)
 def A40_3.N3 : NormB (Entity × Entity × Entity) :=
@@ -4393,7 +4376,7 @@ def A40_4.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 필요성 (원활한 시행을 위하여 필요한 경우), 공공주택사업 (e 는 x 가 시행하는 공공주택사업(제40조의2제1항))
     cond := fun w (x, y, i, e) => ((OT.evaluative "필요한 경우" "L009595.A40_4.P2" w e) ∧ («공공주택사업» w e y))
     --| 행위: 점용허가 (사건 e: 행위자 x 가 상대 y 에게 철도시설 i 의 점용허가를 함), 점용기간상한 (허가 기간 e 가 50년 이내)
-    act := fun w (x, y, i, e) => (∃ g : Entity, ((«점용허가» w g x y) ∧ Sym.«대상» w g i ∧ (∃ auto40 : Entity, ((«50년» w auto40) ∧ («점용기간상한» w g auto40)))))
+    act := fun w (x, y, i, e) => (∃ g : Entity, ((«점용허가» w g x y) ∧ Sym.«대상» w g i ∧ (∃ auto40 : Entity, ((Quantity.denotes w auto40 (.period { years := 50 })) ∧ («점용기간상한» w g auto40)))))
     --| 면제: 철도사업법적용배제 (철도사업법 제42조·제44조의 적용이 배제됨)
     exempt := fun w (x, y, i, e) => («철도사업법적용배제» w y) }
 
@@ -5233,7 +5216,7 @@ def A49.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공공주택사업자 (x 는 공공주택사업자 (법 제4조제2항))
     subject := fun w (x, i, a) => («공공주택사업자» w x)
     --| 조건: 공공임대주택 (x 는 공공임대주택), 임대료증액청구 (x 가 임대료 y 의 증액을 청구함(재계약 포함)), 증액후1년이내 (증액이 있은 후 1년 이내)
-    cond := fun w (x, i, a) => ((«공공임대주택» w i) ∧ («임대료증액청구» w x i) ∧ (Sym.timely "증액이 있은 후 1년 이내" "L009595.A49.P2" w a i))
+    cond := fun w (x, i, a) => ((«공공임대주택» w i) ∧ («임대료증액청구» w x i) ∧ («증액후□» (.bound .le (.period { years := 1 })) w a i))
     --| 행위: 임대료증액청구 (x 가 임대료 y 의 증액을 청구함(재계약 포함))
     act := fun w (x, i, a) => ¬ («임대료증액청구» w x i) }
 
@@ -5269,7 +5252,7 @@ def A49.N6 : NormB (Entity × Entity) :=
     --| 조건: 소득변화임대료변경 (소득수준 등의 변화로 임대료가 변경됨)
     cond := fun w (x, i) => («소득변화임대료변경» w i)
     --| 행위: -
-    act := fun w (x, i) => (¬ («제2항적용» w i) ∧ ¬ («제3항적용» w i)) }
+    act := fun w (x, i) => (¬ («□적용» (.ref "L009595.A49.P2") w i) ∧ ¬ («□적용» (.ref "L009595.A49.P3") w i)) }
 
 --| 공공주택 특별법 · L009595.A49.P5 · 규범 N7 (obligation)
 --| 상대방 임차인
@@ -5489,7 +5472,7 @@ def A49_5.N19 : NormB (Entity × Entity) :=
     --| 조건: 지분적립형분양주택 (x 는 소유권을 공유하며 지분을 적립하여 취득하는 공공분양주택), 공공주택사업자 (x 는 공공주택사업자 (법 제4조제2항)), 공급 (사건 e 에서 개체 i 를 공공임대주택으로 공급한다)
     cond := fun w (x, i) => ((«지분적립형분양주택» w i) ∧ («공공주택사업자» w x) ∧ (∃ e : Entity, ((«취득» w e x i) ∨ («공급/3» w e x i))))
     --| 행위: 적용배제 (x 에 조문 c 를 적용하지 아니함)
-    act := fun w (x, i) => (∃ auto56 : Entity, ((«제1항» w auto56) ∧ («적용배제» w x auto56))) }
+    act := fun w (x, i) => (∃ auto56 : Entity, ((Quantity.denotes w auto56 (.ref "L009595.A49_5.P1")) ∧ («적용배제» w x auto56))) }
 
 --| 공공주택 특별법 · L009595.A49_7.P1 · 규범 N1 (permission)
 --| 병렬 1/2: 입주자 및 임차인에게 서류 등 제출 요구
@@ -5913,7 +5896,7 @@ def A50_3.N9 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공공주택사업자 (x 는 공공주택사업자 (법 제4조제2항))
     subject := fun w (x, i, a, e) => («공공주택사업자» w x)
     --| 조건: 분양전환대상 (x 는 임대 후 분양전환 목적으로 건설된 공공건설임대주택), 감정평가완료후1년 (매각 시점이 감정평가 완료일로부터 1년이 지났다)
-    cond := fun w (x, i, a, e) => ((«분양전환대상» w i) ∧ («제3자매각준비» w x i) ∧ («감정평가완료후1년» w a e))
+    cond := fun w (x, i, a, e) => ((«분양전환대상» w i) ∧ («제3자매각준비» w x i) ∧ («감정평가완료후□» (.period { years := 1 }) w a e))
     --| 행위: 재산정 (e 는 매각가격을 재산정하는 사건)
     act := fun w (x, i, a, e) => (∃ e2 : Entity, ((«재산정/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 i)) }
 
@@ -6174,7 +6157,8 @@ def A57_3.I1 : SanctionB :=
     --| 부과 요건: 부정임대 (x 가 거짓이나 그 밖의 부정한 방법으로 임대주택 y 를 임대받거나 임대받게 함)
     trigger := fun w x => (∃ c : Entity, («부정임대» w x c))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공공주택 특별법 · L009595.A58.P1.I2 · 형벌 (필수, 법원)
 def A58.P1.I2 : SanctionB :=
@@ -6184,7 +6168,8 @@ def A58.P1.I2 : SanctionB :=
     --| 부과 요건: 거주의무기간 (사건 a 가 주택 c 의 거주의무기간 중임), 거주속임 (x 가 실제 거주하지 않고 거주한 것으로 속임 (주택 c))
     trigger := fun w x => ((«거주의무기간» w x x) ∧ («거주속임» w x x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공공주택 특별법 · L009595.A58.P1.I3 · 형벌 (필수, 법원)
 def A58.P1.I3 : SanctionB :=
@@ -6194,7 +6179,8 @@ def A58.P1.I3 : SanctionB :=
     --| 부과 요건: 공공임대주택관리 (x 가 공공임대주택 c 를 관리함)
     trigger := fun w x => («공공임대주택관리» w x x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공공주택 특별법 · L009595.A58.P1.I4 · 형벌 (필수, 법원)
 def A58.P1.I4 : SanctionB :=
@@ -6204,7 +6190,8 @@ def A58.P1.I4 : SanctionB :=
     --| 부과 요건: 명령위반 (x 가 명령 c 를 위반함), 중지변경명령 (국토교통부장관 x 가 공사 c 에 대해 중지ㆍ변경 명령을 내림)
     trigger := fun w x => ((«명령위반» w x x) ∧ («중지변경명령» w x x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공공주택 특별법 · L009595 · 간주 «공공준주택»
 def A2_2.P1 : Deeming :=

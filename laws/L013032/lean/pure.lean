@@ -49,6 +49,8 @@ opaque Haesansahang : World → Entity → Prop
 opaque Hoegyegamsa1 : World → Entity → Prop
 opaque Hoeui : World → Entity → Prop
 
+opaque QGwataeryo : Quantity.Value → World → Entity → Prop
+
 opaque Gukga : World → Entity → Prop
 
 opaque Gukhoe : World → Entity → Prop
@@ -369,8 +371,6 @@ opaque Samu : World → Entity → Prop
 
 opaque Gukhoesamuchongjang : World → Entity → Prop
 
-opaque Je26jowiban : World → Entity → Prop
-
 opaque Bimildareunyongdosayong : World → Entity → Entity → Prop
 
 opaque Bimil : World → Entity → Prop
@@ -407,17 +407,11 @@ opaque Bimilnuseol : World → Entity → Prop
 
 opaque Bimilsayong : World → Entity → Prop
 
-opaque Jingyeok2nyeoniha : World → Entity → Prop
-
-opaque Beolgeum2cheonmanwoniha : World → Entity → Prop
-
 opaque Dongilmyeongchingsayong : World → Entity → Prop
 
 opaque Gwataeryo : World → Entity → Prop
 
 opaque Gwataeryobugwajingsu : World → Entity → Entity → Prop
-
-opaque Je1hanggwataeryo : World → Entity → Prop
 
 def A1.N1 : NormB (Unit) :=
   { src := "L013032.A1"
@@ -937,7 +931,7 @@ def A31.N2 : NormB (Entity × Entity) :=
   { src := "L013032.A31.P2"
     kind := .power
     subject := fun w (x, c) => (Gukhoesamuchongjang w x)
-    cond := fun w (x, c) => (Je1hanggwataeryo w c)
+    cond := fun w (x, c) => (QGwataeryo (.ref "L013032.A31.P1") w c)
     act := fun w (x, c) => (∃ e : Entity, ((Gwataeryobugwajingsu1 w e) ∧ Sym.Actor w e x ∧ Sym.Content w e c)) }
 
 def A31.P1 : SanctionB :=
@@ -945,7 +939,8 @@ def A31.P1 : SanctionB :=
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A27.N1 w (x, c)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 def A29 : Deeming :=
   { src := "L013032"

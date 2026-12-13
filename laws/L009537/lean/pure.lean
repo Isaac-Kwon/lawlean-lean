@@ -357,7 +357,7 @@ def A8.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, d, e, a, f) => (Hoejang w x)
     cond := fun w (x, d, e, a, f) => ((Daeuiwon1 w d) ∧ (Sojipyocheong w e d) ∧ (Yocheongbateum w x e) ∧ Sym.Actor w a x)
-    act := fun w (x, d, e, a, f) => (∃ g : Entity, ((Sojip1 w g) ∧ Sym.Actor w g x ∧ Sym.Object w g f ∧ (Hoeui w f) ∧ (Sym.timely "15일 이내에" "L009537.A8.P3" w e g))) }
+    act := fun w (x, d, e, a, f) => (∃ g : Entity, ((Sojip1 w g) ∧ Sym.Actor w g x ∧ Sym.Object w g f ∧ (Hoeui w f) ∧ (Quantity.span .le ({ days := 15 }) w e g))) }
 
 def A9.N1 : NormB (Entity × Entity) :=
   { src := "L009537.A9"

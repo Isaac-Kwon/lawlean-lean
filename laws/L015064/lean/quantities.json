@@ -1,0 +1,608 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "index": 4,
+  "ordinal": 4,
+  "ref_other_law": 7,
+  "ref_unresolved": 5,
+  "typed": 21,
+  "typed_denotes": 7,
+  "typed_generic": 14,
+  "unparsed": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A408.P1",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L015064.A408.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "푸드테크산업육성법제9조",
+   "owner": "def:정부권한범위",
+   "ref": {
+    "art": 9,
+    "law_unresolved": true
+   },
+   "src": "L015064.A275",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "같은법59조",
+   "owner": "def:인증농장",
+   "ref": {
+    "art": 59,
+    "law_unresolved": true
+   },
+   "src": "L015064.A287",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "지방세기본법제8조",
+   "owner": "A11.N8",
+   "ref": {
+    "art": 8
+   },
+   "src": "L015064.A11.P8",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2개월",
+   "owner": "A15.N4",
+   "src": "L015064.A15.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 2,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "예산안제출기일15일전",
+   "owner": "A28.N7",
+   "src": "L015064.A28.P6",
+   "status": "typed",
+   "stem": "예산안제출기일□전",
+   "values": [
+    {
+     "days": 15,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "예산안제출기일7일전",
+   "owner": "A28.N8",
+   "src": "L015064.A28.P7",
+   "status": "typed",
+   "stem": "예산안제출기일□전",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A36.N2",
+   "src": "L015064.A36.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "7급이하",
+   "owner": "A42.N2",
+   "src": "L015064.A42.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "7급이하",
+   "owner": "A42.N3",
+   "src": "L015064.A42.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "7급이하",
+   "owner": "A42.N3",
+   "src": "L015064.A42.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ext",
+   "name": "지방공무원법4조",
+   "owner": "A50.N1",
+   "src": "L015064.A50.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001653.A4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "5급이하일반직",
+   "owner": "A50.N2",
+   "src": "L015064.A50.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "1년경과후",
+   "owner": "A50.N4",
+   "src": "L015064.A50.P2",
+   "status": "typed",
+   "stem": "□경과후",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "찬성3분의2이상",
+   "owner": "A58.N3",
+   "src": "L015064.A58",
+   "status": "typed",
+   "stem": "찬성□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 3,
+      "num": 2,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제19조",
+   "owner": "A68.N1",
+   "ref": {
+    "art": 19
+   },
+   "src": "L015064.A68.P1",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제19조의2",
+   "owner": "A68.N1",
+   "ref": {
+    "art": 19,
+    "branch": 2
+   },
+   "src": "L015064.A68.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제24조",
+   "owner": "A68.N1",
+   "ref": {
+    "art": 24
+   },
+   "src": "L015064.A68.P1",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제26조",
+   "owner": "A68.N1",
+   "ref": {
+    "art": 26
+   },
+   "src": "L015064.A68.P1",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제29조",
+   "owner": "A68.N1",
+   "ref": {
+    "art": 29
+   },
+   "src": "L015064.A68.P1",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제46조",
+   "owner": "A68.N1",
+   "ref": {
+    "art": 46
+   },
+   "src": "L015064.A68.P1",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수2",
+   "owner": "A77.N1",
+   "src": "L015064.A77.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제38조제3항미적용",
+   "owner": "A78.N2",
+   "src": "L015064.A78.P2",
+   "status": "typed",
+   "stem": "□미적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015064.A38.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "사립학교법제4조학교",
+   "owner": "A85.N1",
+   "src": "L015064.A85.P1",
+   "status": "typed",
+   "stem": "□학교",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000888.A4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기3년",
+   "owner": "A88.N5",
+   "src": "L015064.A88.P5",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "지방공무원법31조해당",
+   "owner": "A94.N2",
+   "src": "L015064.A94.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001653.A31"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재적위원3분의2의결",
+   "owner": "A94.N3",
+   "src": "L015064.A94.P3",
+   "status": "typed",
+   "stem": "재적위원□의결",
+   "values": [
+    {
+     "den": 3,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ot",
+   "name": "면적30만이상",
+   "owner": "A106.N3",
+   "reason": "digits not understood: '30'",
+   "src": "L015064.A106.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수50",
+   "owner": "A125.N2",
+   "src": "L015064.A125.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "주기5년",
+   "owner": "A150.N24",
+   "src": "L015064.A150.P4",
+   "status": "typed",
+   "stem": "주기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30년",
+   "owner": "A167.N4",
+   "src": "L015064.A167.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 30
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제2항",
+   "owner": "A167.N14",
+   "src": "L015064.A167.P10",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015064.A167.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제3항",
+   "owner": "A167.N14",
+   "src": "L015064.A167.P10",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015064.A167.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제4항",
+   "owner": "A167.N14",
+   "src": "L015064.A167.P10",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015064.A167.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제6항",
+   "owner": "A167.N14",
+   "src": "L015064.A167.P10",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015064.A167.P6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수80",
+   "owner": "A182.N1",
+   "src": "L015064.A182",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "제출기한30일",
+   "owner": "A253.N7",
+   "src": "L015064.A253.P3",
+   "status": "typed",
+   "stem": "제출기한□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "제출기한30일",
+   "owner": "A253.N11",
+   "src": "L015064.A253.P5",
+   "status": "typed",
+   "stem": "제출기한□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "보전산지50만이상편입산지일시사용허가",
+   "owner": "A280.N3",
+   "reason": "digits not understood: '50'",
+   "src": "L015064.A280.P2.I2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "울릉도흑산도특별법제5조",
+   "owner": "A308.N1",
+   "ref": {
+    "art": 5,
+    "law_unresolved": true
+   },
+   "src": "L015064.A308",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "청년기본법제17조",
+   "owner": "A321.N1",
+   "ref": {
+    "art": 17
+   },
+   "src": "L015064.A321.P1",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항근거",
+   "owner": "A321.N2",
+   "src": "L015064.A321.P2",
+   "status": "typed",
+   "stem": "□근거",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015064.A321.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "상시근로자20명이상",
+   "owner": "A340.N3",
+   "src": "L015064.A340.P3",
+   "status": "typed",
+   "stem": "상시근로자□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 20,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "ext",
+   "name": "제12조의2설립협의",
+   "owner": "A355.N1",
+   "ref": {
+    "art": 12,
+    "branch": 2
+   },
+   "src": "L015064.A355.P1",
+   "status": "ref_unresolved"
+  }
+ ]
+}

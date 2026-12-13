@@ -1,0 +1,475 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "kept_kind": 1,
+  "ordinal": 1,
+  "ref_unresolved": 3,
+  "typed": 23,
+  "typed_age": 1,
+  "typed_denotes": 2,
+  "typed_generic": 20
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A76.P1",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L011460.A76.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호해당",
+   "owner": "def:교육지원대상자",
+   "src": "L011460.A25.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011460.A25.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항의료기관",
+   "owner": "def:제1항의료기관외",
+   "src": "L011460.A51.P2",
+   "status": "typed",
+   "stem": "□의료기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011460.A51.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4조절차적용",
+   "owner": "A4.N6",
+   "src": "L011460.A4.P5",
+   "status": "typed",
+   "stem": "□절차적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011460.A4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제12조3항1호해당",
+   "owner": "A21.N1",
+   "src": "L011460.A21",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011460.A12.P3.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제12조3항3호해당",
+   "owner": "A21.N1",
+   "src": "L011460.A21",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011460.A12.P3.I3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "30세이전",
+   "owner": "A25.N1",
+   "src": "L011460.A25.P2",
+   "status": "typed",
+   "stem": "□이전",
+   "values": [
+    {
+     "t": "age",
+     "years": 30
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1호해당",
+   "owner": "A25.N2",
+   "ref": {
+    "item": 1
+   },
+   "src": "L011460.A25.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제34조제2호해당실시기관",
+   "owner": "A39.N1",
+   "src": "L011460.A39.P1",
+   "status": "typed",
+   "stem": "□해당실시기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011460.A34.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사립학교교직원5명이상",
+   "owner": "A39.N3",
+   "src": "L011460.A39.P3",
+   "status": "typed",
+   "stem": "사립학교교직원□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 5,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항의료기관",
+   "owner": "A51.N1",
+   "src": "L011460.A51.P1",
+   "status": "typed",
+   "stem": "□의료기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011460.A51.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제1항의료기관외",
+   "owner": "A51.N2",
+   "src": "L011460.A51.P2",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "65세이상",
+   "owner": "A51.N8",
+   "src": "L011460.A51.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 65
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자제공",
+   "owner": "A53_5.N5",
+   "src": "L011460.A53_5.P5",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "남성65세이상",
+   "owner": "A54_2.N1",
+   "src": "L011460.A54_2",
+   "status": "typed",
+   "stem": "남성□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 65
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "여성60세이상",
+   "owner": "A54_2.N1",
+   "src": "L011460.A54_2",
+   "status": "typed",
+   "stem": "여성□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 60
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4항규정",
+   "owner": "A63.N3",
+   "src": "L011460.A63.P3",
+   "status": "typed",
+   "stem": "□규정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011460.A63.P4"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제68조1항2호해당",
+   "owner": "A69.N1",
+   "src": "L011460.A69.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011460.A68.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호유죄",
+   "owner": "A72.N1",
+   "src": "L011460.A72.P1",
+   "status": "typed",
+   "stem": "□유죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011460.A72.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2호유죄",
+   "owner": "A72.N1",
+   "src": "L011460.A72.P1",
+   "status": "typed",
+   "stem": "□유죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011460.A72.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3호유죄",
+   "owner": "A72.N1",
+   "src": "L011460.A72.P1",
+   "status": "typed",
+   "stem": "□유죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011460.A72.P1.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4호유죄",
+   "owner": "A72.N1",
+   "src": "L011460.A72.P1",
+   "status": "typed",
+   "stem": "□유죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011460.A72.P1.I4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호유죄",
+   "owner": "A72.N3",
+   "src": "L011460.A72.P3",
+   "status": "typed",
+   "stem": "□유죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011460.A72.P3.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2호유죄",
+   "owner": "A72.N3",
+   "src": "L011460.A72.P3",
+   "status": "typed",
+   "stem": "□유죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011460.A72.P3.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3호유죄",
+   "owner": "A72.N3",
+   "ref": {
+    "item": 3
+   },
+   "src": "L011460.A72.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제4호유죄",
+   "owner": "A72.N3",
+   "ref": {
+    "item": 4
+   },
+   "src": "L011460.A72.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2호유죄",
+   "owner": "A72.N3",
+   "src": "L011460.A72.P3",
+   "status": "typed",
+   "stem": "□유죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011460.A72.P3.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A75.P1",
+   "src": "L011460.A75.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5천만원",
+   "owner": "A75.P1",
+   "src": "L011460.A75.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 50000000
+    }
+   ]
+  }
+ ]
+}

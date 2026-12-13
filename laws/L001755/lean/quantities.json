@@ -1,0 +1,161 @@
+{
+ "counts": {
+  "index": 3,
+  "typed": 7,
+  "typed_denotes": 1,
+  "typed_generic": 4,
+  "typed_span": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "자격취소후2년미경과",
+   "owner": "def:자격결격",
+   "src": "L001755.A53.P3",
+   "status": "typed",
+   "stem": "자격취소후□미경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년단위",
+   "owner": "A15.N1",
+   "src": "L001755.A15.P1",
+   "status": "typed",
+   "stem": "□단위",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "N15",
+   "owner": "A15.N20",
+   "src": "L001755.A15.P6",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "N16",
+   "owner": "A15.N20",
+   "src": "L001755.A15.P6",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "N19",
+   "owner": "A15.N20",
+   "src": "L001755.A15.P6",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "7일전",
+   "owner": "A33.N6",
+   "src": "L001755.A33.P4",
+   "status": "typed",
+   "stem": "□전",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3항출입검사자",
+   "owner": "A33.N7",
+   "src": "L001755.A33.P5",
+   "status": "typed",
+   "stem": "□출입검사자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001755.A33.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ot",
+   "name": "6개월이상",
+   "owner": "A40.N2",
+   "src": "L001755.A40.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "기한30일이내",
+   "owner": "A49.N5",
+   "src": "L001755.A49.P3",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "기한30일이내",
+   "owner": "A49.N7",
+   "src": "L001755.A49.P5",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

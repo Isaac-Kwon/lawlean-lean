@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014516
 open Lawlean Lawlean.Sym
 
-opaque Gyeonggwa5nyeon : World → Entity → Prop
 opaque Gyehoeksurip1 : World → Entity → Prop
 opaque Gosi1 : World → Entity → Prop
 opaque Gosigwangyeeopeum : World → Entity → Entity → Prop
@@ -68,7 +67,6 @@ opaque Jaryojegongyocheong1 : World → Entity → Prop
 opaque Jaegyeolsincheongganeung : World → Entity → Entity → Prop
 opaque Jaewiim : World → Entity → Prop
 opaque Jeongrip : World → Entity → Prop
-opaque Je13jopyeongga : World → Entity → Prop
 opaque Jegong : World → Entity → Prop
 opaque Jechul3 : World → Entity → Entity → Entity → Prop
 opaque Jepumseolbi : World → Entity → Prop
@@ -87,6 +85,10 @@ opaque Heogabateunja : World → Entity → Prop
 opaque Heogabyeongyeong1 : World → Entity → Prop
 opaque Hyeopryeok : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
+
+opaque QGyeonggwa : Quantity.Value → World → Entity → Prop
+opaque QPyeongga : Quantity.Value → World → Entity → Prop
+opaque GyeonggwaQ : Quantity.Value → World → Entity → Prop
 
 opaque Mulsunhwansiseol : World → Entity → Prop
 
@@ -259,8 +261,6 @@ opaque Haengwijehanjiyeok : World → Entity → Prop
 opaque Suripbyeongyeong : World → Entity → Entity → Prop
 
 opaque Suripdoem : World → Entity → Entity → Prop
-
-opaque T5nyeongyeonggwa : World → Entity → Prop
 
 opaque Byeongyeong : World → Entity → Prop
 
@@ -779,7 +779,7 @@ def A4.N7 : NormB (Entity × Entity) :=
   { src := "L014516.A4.P4"
     kind := .permission
     subject := fun w (x, c) => (Gihueneojihwangyeongbujanggwan w x)
-    cond := fun w (x, c) => (∃ e : Entity, (((Surip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (Gyeonggwa5nyeon w c)) ∨ (OT.evaluative "변경이 필요하다고 인정하는 경우" "L014516.A4.P4" w c)))
+    cond := fun w (x, c) => (∃ e : Entity, (((Surip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (GyeonggwaQ (.period { years := 5 }) w c)) ∨ (OT.evaluative "변경이 필요하다고 인정하는 경우" "L014516.A4.P4" w c)))
     act := fun w (x, c) => (∃ e : Entity, ((Tadangseonggeomto1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (Byeongyeongganeung w c))) }
 
 def A4.N8 : NormB (Entity × Entity × Entity) :=
@@ -978,7 +978,7 @@ def A8.N9 : NormB (Entity × Entity × Entity) :=
   { src := "L014516.A8.P4"
     kind := .power
     subject := fun w (x, g, a) => (∃ b : Entity, ((Gihueneojihwangyeongbujanggwan w b) ∧ Sym.Actor w x b))
-    cond := fun w (x, g, a) => (((Suripdoem w g a) ∧ (T5nyeongyeonggwa w a)) ∨ (∃ n : Entity, ((OT.evaluative "변경이 필요하다고 인정하는 경우" "L014516.A4.P4" w n) ∧ Sym.Object w n g)))
+    cond := fun w (x, g, a) => (((Suripdoem w g a) ∧ (QGyeonggwa (.period { years := 5 }) w a)) ∨ (∃ n : Entity, ((OT.evaluative "변경이 필요하다고 인정하는 경우" "L014516.A4.P4" w n) ∧ Sym.Object w n g)))
     act := fun w (x, g, a) => (∃ e : Entity, ((Tadangseonggeomto w e g) ∧ Sym.Actor w e x ∧ (∃ h : Entity, ((Byeongyeong w h) ∧ Sym.Object w h g)))) }
 
 def A8.N10 : NormB (Entity × Entity) :=
@@ -1359,7 +1359,7 @@ def A26.N3 : NormB (Entity × Entity) :=
   { src := "L014516.A26.P2"
     kind := .obligation
     subject := fun w (x, r) => (Gukga w x)
-    cond := fun w (x, r) => ((Pyeonggagyeolgwa w r) ∧ (Je13jopyeongga w r))
+    cond := fun w (x, r) => ((Pyeonggagyeolgwa w r) ∧ (QPyeongga (.ref "L014516.A13") w r))
     act := fun w (x, r) => (∃ e : Entity, (((Jungdansakgam w e r) ∧ Sym.Actor w e x ∧ Sym.Object w e r) ∨ (∃ e2 : Entity, ((Pilyojochi w e2) ∧ Sym.Actor w e2 x))))
     alt := fun w (x, r) => (∃ b : Entity, ((Daetongryeongryeongeuro w b) ∧ (Pilyojochi w b))) }
 
@@ -1389,7 +1389,7 @@ def A28.N3 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, k, a) => (Gwanricheong w x)
     cond := fun w (x, k, a) => (Hyeopuibateum w x k)
-    act := fun w (x, k, a) => (∃ e c : Entity, ((Uigyeonjesi w e x) ∧ Sym.Actor w e x ∧ Sym.Content w e c ∧ (Sym.evaluative2 "20일 이내" "L014516.A28.P2" w a e))) }
+    act := fun w (x, k, a) => (∃ e c : Entity, ((Uigyeonjesi w e x) ∧ Sym.Actor w e x ∧ Sym.Content w e c ∧ (Quantity.span .le ({ days := 20 }) w a e))) }
 
 def A28.N5 : NormB (Entity × Entity × Entity) :=
   { src := "L014516.A28.P3"

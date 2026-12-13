@@ -7,11 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009542
 open Lawlean Lawlean.Sym
 
-opaque «1년미만» : World → Entity → Prop
-opaque «2년미만» : World → Entity → Prop
-opaque «3개월» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «3월31일까지» : World → Entity → Prop
 opaque «가입/1» : World → Entity → Prop
 opaque «감염병등사유/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -88,10 +83,6 @@ opaque «재입국고용허가신청/1» : World → Entity → Prop
 opaque «재입국취업가능/2» : World → Entity → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «정책위원회심의의결/1» : World → Entity → Prop
-opaque «제11조» : World → Entity → Prop
-opaque «제18조기간내» : World → Entity → Prop
-opaque «제6조» : World → Entity → Prop
-opaque «제7조제2항» : World → Entity → Prop
 opaque «제공정보/1» : World → Entity → Prop
 opaque «제한/1» : World → Entity → Prop
 opaque «조사검사수행» : World → Entity → Prop
@@ -121,6 +112,10 @@ opaque «필요» : World → Entity → Prop
 opaque «합의» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의회설치목적» : World → Entity → Prop
+
+opaque «□기간내» : Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□예외» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -546,19 +541,11 @@ opaque «동일업종근속기준충족» : World → Entity → Prop
 
 opaque «사업장변경정당사유» : World → Entity → Entity → Prop
 
-opaque «근로계약기간1년이상» : World → Entity → Entity → Prop
-
 opaque «책임없는사유변경» : World → Entity → Prop
 
 opaque «권익보호협의회의견» : World → Entity → Prop
 
 opaque «내국인고용곤란업장» : World → Entity → Prop
-
-opaque «재입국후근로계약1년» : World → Entity → Entity → Prop
-
-opaque «제9조준용» : World → Entity → Prop
-
-opaque «제18조등준용» : World → Entity → Prop
 
 opaque «시행규칙위임» : World → Entity → Prop
 def «시행규칙위임».delegated : Delegated Unit :=
@@ -754,10 +741,6 @@ opaque «변경허가불능사유» : World → Entity → Prop
 
 opaque «사유소멸일» : World → Entity → Entity → Prop
 
-opaque «3회이하» : World → Entity → Prop
-
-opaque «2회이하» : World → Entity → Prop
-
 opaque «공무원» : World → Entity → Prop
 
 opaque «검사» : World → Entity → Prop
@@ -802,8 +785,6 @@ opaque «관련사업» : World → Entity → Entity → Prop
 
 opaque «금품받다» : World → Entity → Entity → Prop
 
-opaque «제4항예외» : World → Entity → Prop
-
 opaque «대행근거» : World → Entity → Prop
 
 opaque «고용노동부장관지정» : World → Entity → Prop
@@ -841,8 +822,6 @@ opaque «한국산업인력공단» : World → Entity → Prop
 opaque «대통령령위탁수탁자» : World → Entity → Prop
 def «대통령령위탁수탁자».delegated : Delegated Unit :=
   { src := "L009542.A28", instrument := "대통령령", what := "권한 위탁을 받을 수 있는 자의 범위" }
-
-opaque «제21조1호사업» : World → Entity → Prop
 
 opaque «위임사무» : World → Entity → Entity → Prop
 
@@ -1108,7 +1087,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 도입계획 (x 는 제4조제2항 각 호의 사항이 포함된 외국인근로자 도입계획), 정책위원회심의의결 (사건 a 가 정책위원회의 심의ㆍ의결임)
     cond := fun w (x, i, e) => ((«도입계획» w i) ∧ («수립» w x i) ∧ («정책위원회심의의결» w e i))
     --| 행위: 공표 (사건 e 가 대통령령으로 정하는 방법으로 한 공표, 대상 x), 공표방법 (도입계획 공표의 방법)
-    act := fun w (x, i, e) => (∃ e2 : Entity, ((«공표» w e2 i) ∧ Sym.«행위자» w e2 x ∧ (∃ auto2 : Entity, ((«공표방법» w auto2) ∧ Sym.«내용» w e2 auto2)) ∧ (∃ auto3 : Entity, ((«3월31일까지» w auto3) ∧ («시기» w e2 auto3))))) }
+    act := fun w (x, i, e) => (∃ e2 : Entity, ((«공표» w e2 i) ∧ Sym.«행위자» w e2 x ∧ (∃ auto2 : Entity, ((«공표방법» w auto2) ∧ Sym.«내용» w e2 auto2)) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.bound .le (.dayOfYear 3 31))) ∧ («시기» w e2 auto3))))) }
 
 --| 외국인근로자의 고용 등에 관한 법률 · L009542.A5.P2 · 규범 N2 (power)
 --| 제1항에도 불구하고 — 제1항 공표 의무에 대한 특칙
@@ -1259,7 +1238,7 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 주체: 직업안정기관장 (x 는 직업안정기관의 장)
     subject := fun w (x, c) => («직업안정기관장» w x)
     --| 조건: 신청유효기간 (신청 c 의 효력 기간이 3개월이다), 경영악화등신규채용곤란 (일시적인 경영악화 등으로 신규 근로자를 채용할 수 없는 경우 등)
-    cond := fun w (x, c) => ((∃ auto7 : Entity, ((«3개월» w auto7) ∧ («신청유효기간» w c auto7))) ∧ (OT.evaluative "일시적인 경영악화 등으로 신규 근로자를 채용할 수 없는 경우 등" "L009542.A8.P2" w c))
+    cond := fun w (x, c) => ((∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { months := 3 })) ∧ («신청유효기간» w c auto7))) ∧ (OT.evaluative "일시적인 경영악화 등으로 신규 근로자를 채용할 수 없는 경우 등" "L009542.A8.P2" w c))
     --| 행위: 효력연장 (사건 e 로 신청 c 의 효력을 1회 연장함)
     act := fun w (x, c) => (∃ e : Entity, («효력연장» w e c)) }
 
@@ -1340,7 +1319,7 @@ def A9.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사용자 (x 는 고용 y 의 사용자), 외국인근로자 (x 는 대한민국 국적이 없는 외국인근로자(L009542.A2 정의))
     subject := fun w (x, i, a) => ((«사용자/1» w x) ∧ («외국인근로자» w i) ∧ («고용허가자» w x i))
     --| 조건: -
-    cond := fun w (x, i, a) => («제18조기간내» w a)
+    cond := fun w (x, i, a) => («□기간내» (.ref "L009542.A18") w a)
     --| 행위: 근로계약체결 (x 가 외국인근로자 y 와 근로계약을 체결한 상태)
     act := fun w (x, i, a) => (∃ e : Entity, ((«근로계약체결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ («합의» w e))) }
 
@@ -1602,9 +1581,9 @@ def A18_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 외국인근로자 (x 는 대한민국 국적이 없는 외국인근로자(L009542.A2 정의))
     subject := fun w (x, a) => («외국인근로자» w x)
     --| 조건: 한차례만 (사건 a 가 해당 근로자에 대한 첫 연장임), 취업활동기간 (x 근로자의 취업활동 기간 기한), 고용허가사용자 (사용자 x 가 제8조제4항에 따른 고용허가를 받음), 특례고용가능확인사용자 (사용자 x 가 제12조제3항에 따른 특례고용가능확인을 받음)
-    cond := fun w (x, a) => (∃ y : Entity, ((«한차례만» w a) ∧ («대상근로자» w a x) ∧ (∃ auto14 : Entity, ((«3년» w auto14) ∧ («취업활동기간» w x auto14))) ∧ ((«고용허가사용자» w x y) ∨ («특례고용가능확인사용자» w x y))))
+    cond := fun w (x, a) => (∃ y : Entity, ((«한차례만» w a) ∧ («대상근로자» w a x) ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { years := 3 })) ∧ («취업활동기간» w x auto14))) ∧ ((«고용허가사용자» w x y) ∨ («특례고용가능확인사용자» w x y))))
     --| 행위: 연장받을수있다 (x 가 사건 a 에서 취업활동 기간을 연장받을 수 있다), 연장대상기간 (사건 e 에서 연장되는 취업활동 기간)
-    act := fun w (x, a) => (∃ e : Entity, ((«연장받을수있다» w x e) ∧ (∃ auto15 : Entity, ((«2년미만» w auto15) ∧ («연장대상기간» w e auto15))))) }
+    act := fun w (x, a) => (∃ e : Entity, ((«연장받을수있다» w x e) ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.bound .lt (.period { years := 2 }))) ∧ («연장대상기간» w e auto15))))) }
 
 --| 외국인근로자의 고용 등에 관한 법률 · L009542.A18_2.P2 · 규범 N2 (power)
 --| 제1항 및 제18조에 대한 에도 불구하고 우선. 연장 기간 상한 1년 이내.
@@ -1616,7 +1595,7 @@ def A18_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 감염병등사유 (사건 k 에 감염병 확산, 천재지변 등의 사유가 있다), 입국출국곤란인정 (사유 k 로 근로자의 입국과 출국이 어렵다고 인정됨), 정책위원회심의의결 (사건 a 가 정책위원회의 심의ㆍ의결임)
     cond := fun w (g, x, a) => (∃ k : Entity, (((«감염병등사유/1» w k) ∧ (Sym.evaluative2 "입국과 출국이 어렵다고 인정되는 경우" "L009542.A18_2.P2" w k x)) ∧ («정책위원회심의의결/1» w a) ∧ («대상근로자» w a x)))
     --| 행위: 연장할수있다 (x 가 사건 a 에서 취업활동 기간을 연장할 수 있다), 연장대상기간 (사건 e 에서 연장되는 취업활동 기간)
-    act := fun w (g, x, a) => (∃ e : Entity, ((«연장할수있다» w g e) ∧ (∃ auto16 : Entity, ((«1년미만» w auto16) ∧ («연장대상기간» w e auto16))))) }
+    act := fun w (g, x, a) => (∃ e : Entity, ((«연장할수있다» w g e) ∧ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.bound .lt (.period { years := 1 }))) ∧ («연장대상기간» w e auto16))))) }
 
 --| 외국인근로자의 고용 등에 관한 법률 · L009542.A18_3 · 규범 N1 (prohibition)
 --| '이 법에 따라 다시 취업'을 재입국취업가능로 축약; 6개월 경과는 경과기간으로 표현
@@ -1651,7 +1630,7 @@ def A18_4.N2 : NormB (Entity × Entity) :=
     --| 조건: 재입국고용허가신청 (사용자 y 가 외국인근로자 x 의 재입국 후 고용허가를 신청함)
     cond := fun w (x, i) => («재입국고용허가신청» w x i)
     --| 행위: -
-    act := fun w (x, i) => (¬ (∃ auto17 : Entity, ((«제6조» w auto17) ∧ («적용» w auto17 i))) ∧ ¬ (∃ auto18 : Entity, ((«제7조제2항» w auto18) ∧ («적용» w auto18 i))) ∧ ¬ (∃ auto19 : Entity, ((«제11조» w auto19) ∧ («적용» w auto19 i)))) }
+    act := fun w (x, i) => (¬ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.ref "L009542.A6")) ∧ («적용» w auto17 i))) ∧ ¬ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.ref "L009542.A7.P2")) ∧ («적용» w auto18 i))) ∧ ¬ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.ref "L009542.A11")) ∧ («적용» w auto19 i)))) }
 
 --| 외국인근로자의 고용 등에 관한 법률 · L009542.A18_4.P3 · 규범 N3 (constitutive)
 def A18_4.N3 : NormB (Entity × Entity) :=
@@ -1686,7 +1665,7 @@ def A19.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 고용허가취소 (x 는 고용허가 또는 특례고용가능확인이 취소된 사용자), 취소일 (사건 k 가 취소된 날이 a 이다), 사용자고용 (외국인근로자 y 를 사용자 x 가 고용하고 있음)
     cond := fun w (y, k, e, z) => (∃ a : Entity, ((«고용허가취소» w y) ∧ («취소일» w k a) ∧ («사용자고용» w z y)))
     --| 행위: 근로계약종료 (사건 e 에서 사용자 x 가 외국인근로자 y 와의 근로계약을 종료함), 기간15일이내 (사건 a 로부터 사건 e 까지 15일 이내)
-    act := fun w (y, k, e, z) => (∃ a : Entity, (∃ e : Entity, ((«근로계약종료» w e z) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e z ∧ (Sym.timely "취소된 날부터 15일 이내에" "L009542.A19.P2" w a e)))) }
+    act := fun w (y, k, e, z) => (∃ a : Entity, (∃ e : Entity, ((«근로계약종료» w e z) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e z ∧ (Quantity.span .le ({ days := 15 }) w a e)))) }
 
 --| 외국인근로자의 고용 등에 관한 법률 · L009542.A20.P1 · 규범 N1 (permission)
 --| 사실 발생일부터 3년간 제한. 제1호 참조 제8조제4항 고용허가 부재 사실은 고용사실 술어의 부정으로 처리
@@ -1934,7 +1913,7 @@ def A25.N4 : NormB (Entity × Entity) :=
     --| 조건: 연장기간 (x 는 제18조의2제1항에 따라 연장된 취업활동 기간), 변경횟수 (외국인근로자 x 의 사업장 변경 횟수 n)
     cond := fun w (x, n) => (¬ («연장기간» w x) ∧ («변경횟수» w x n))
     --| 행위: 3회이하 (변경 횟수 n 이 3 이하이다)
-    act := fun w (x, n) => («3회이하» w n) }
+    act := fun w (x, n) => (Quantity.denotes w n (.bound .le (.count 3 "회"))) }
 
 --| 외국인근로자의 고용 등에 관한 법률 · L009542.A25.P4 · 규범 N5 (prohibition)
 --| 제1항제2호 사유 변경은 횟수 산입 제외 (exempt)
@@ -1946,7 +1925,7 @@ def A25.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 연장기간 (x 는 제18조의2제1항에 따라 연장된 취업활동 기간), 변경횟수 (외국인근로자 x 의 사업장 변경 횟수 n)
     cond := fun w (x, n, e) => ((«연장기간» w x) ∧ («변경횟수» w x n))
     --| 행위: 2회이하 (변경 횟수 n 이 2 이하이다)
-    act := fun w (x, n, e) => («2회이하» w n)
+    act := fun w (x, n, e) => (Quantity.denotes w n (.bound .le (.count 2 "회")))
     --| 면제: 사용자에의한 (사건 e 는 사용자의 근로조건 위반 등 제1항제2호 사유로 인한 변경), 사업장변경 (사건 e 는 외국인근로자 x 가 사업 또는 사업장을 변경하는 것)
     exempt := fun w (x, n, e) => ((«사용자에의한» w e x) ∧ («사업장변경» w e x)) }
 
@@ -2053,7 +2032,7 @@ def A27.N4 : NormB (Entity × Entity) :=
   { src := "L009542.A27.P4"
     kind := .prohibition
     --| 주체: 제4항예외 (x 는 제4항 각 호 중 하나에 해당하는 자 (제9조제2항 대행자, 제27조의2제1항 대행자, 제28조 위임ㆍ위탁받은 자))
-    subject := fun w (x, e) => ¬ («제4항예외» w x)
+    subject := fun w (x, e) => ¬ («□예외» (.ref "L009542.A27.P4") w x)
     --| 조건: 체결대행 (x 가 사용자와 외국인근로자의 근로계약 체결을 대행한다 (y 는 근로계약)), 업무대행 (x 가 외국인근로자의 고용에 관한 업무를 대행한다), 관련사업 (x 가 제21조의 외국인근로자 관련 사업을 한다)
     cond := fun w (x, e) => (∃ y : Entity, ((«체결대행» w x y) ∨ («업무대행» w x y) ∨ («관련사업» w x y)))
     --| 행위: 금품받다 (x 가 사건 e 로 대가로서 금품을 받는다)
@@ -2106,7 +2085,7 @@ def A28.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 위임사무 (사건 e 로 개체 y 에 권한 일부를 위임), 지방고용노동관서장 (x 는 지방고용노동관서의 장), 위탁사무 (사건 e 로 개체 y 에 권한 일부를 위탁), 한국산업인력공단 (x 는 한국산업인력공단), 대통령령위탁수탁자
     act := fun w (x, e, y) => (((«위임사무» w e y) ∧ («지방고용노동관서장» w y)) ∨ ((«위탁사무» w e y) ∧ ((«한국산업인력공단» w y) ∨ («대통령령위탁수탁자» w y))))
     --| 면제: 제21조1호사업 (x 는 제21조 제1호의 외국인근로자의 출입국 지원사업)
-    exempt := fun w (x, e, y) => («제21조1호사업» w e) }
+    exempt := fun w (x, e, y) => («□사업» (.ref "L009542.A21.I1") w e) }
 
 --| 외국인근로자의 고용 등에 관한 법률 · L009542.A31 · 규범 N1 (declaration)
 --| 행위자 z 를 벌하는 것은 별도 규범; 대표자는 조문상 명시되나 기호 목록에 없어 prim 으로 간주 필요
@@ -2154,7 +2133,8 @@ def A29.I1 : SanctionB :=
     --| 부과 요건: 채용개입 (사건 e 에서 x 가 외국인근로자 채용에 개입함)
     trigger := fun w x => (∃ e : Entity, («채용개입» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 외국인근로자의 고용 등에 관한 법률 · L009542.A29.I3 · 형벌 (필수, 법원)
 def A29.I3 : SanctionB :=
@@ -2164,7 +2144,8 @@ def A29.I3 : SanctionB :=
     --| 부과 요건: 근로계약미종료 (x 가 제19조제2항에 따른 근로계약 종료를 하지 아니한 상태 (사건 i))
     trigger := fun w x => (∃ i : Entity, («근로계약미종료» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 외국인근로자의 고용 등에 관한 법률 · L009542.A29.I4 · 형벌 (필수, 법원)
 def A29.I4 : SanctionB :=
@@ -2174,7 +2155,8 @@ def A29.I4 : SanctionB :=
     --| 부과 요건: 변경방해 (사건 e 에서 x 가 외국인근로자의 사업·사업장 변경을 방해함)
     trigger := fun w x => (∃ e : Entity, («변경방해» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 외국인근로자의 고용 등에 관한 법률 · L009542.A29.I5 · 형벌 (필수, 법원)
 def A29.I5 : SanctionB :=
@@ -2184,7 +2166,8 @@ def A29.I5 : SanctionB :=
     --| 부과 요건: 금품수령 (x 가 제27조제4항을 위반하여 금품을 받은 상태 (사건 i))
     trigger := fun w x => (∃ i : Entity, («금품수령» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 외국인근로자의 고용 등에 관한 법률 · L009542 · 과태료 (필수, 고용노동부장관)
 def A32.P1.I1 : SanctionB :=

@@ -32,7 +32,6 @@ opaque «인증요청/1» : World → Entity → Prop
 opaque «자료제공/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «전기공급자참여보장필요» : World → Entity → Prop
-opaque «제1항통계» : World → Entity → Prop
 opaque «제3자제공/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «제공요청/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «제공항목/1» : World → Entity → Prop
@@ -55,6 +54,8 @@ opaque «협의» : World → Entity → Entity → Entity → Prop
 opaque «확인» : World → Entity → Prop
 opaque «확인결과» : World → Entity → Prop
 opaque «활성화» : World → Entity → Prop
+
+opaque «□통계» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -981,7 +982,7 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, c) => («기후에너지환경부장관» w x)
     --| 조건: 이용촉진 (이용을 촉진하기 위하여), 통계 (x 는 지능형전력망에 관한 통계), 지능형전력망 (x 는 정보통신기술을 적용하여 실시간 정보를 교환하는 전력망)
-    cond := fun w (x, c) => (∃ p : Entity, ((Sym.evaluative2 "이용을 촉진하기 위하여" "L011391.A8.P2" w p x) ∧ («통계» w c) ∧ («지능형전력망» w c) ∧ («제1항통계» w c)))
+    cond := fun w (x, c) => (∃ p : Entity, ((Sym.evaluative2 "이용을 촉진하기 위하여" "L011391.A8.P2" w p x) ∧ («통계» w c) ∧ («지능형전력망» w c) ∧ («□통계» (.ref "L011391.A8.P1") w c)))
     --| 행위: 통계공개 (사건 e 가 통계 c 를 공개함)
     act := fun w (x, c) => (∃ e : Entity, ((«통계공개» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 면제: 비공개면제 (x 는 「공공기관의 정보공개에 관한 법률」 제9조에 따른 비공개대상정보로서 그러하지 아니하다는 면제를 받음)

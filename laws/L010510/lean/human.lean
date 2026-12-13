@@ -44,7 +44,6 @@ opaque «이의제기/1» : World → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «재심의/1» : World → Entity → Prop
 opaque «재해예방구호활동/1» : World → Entity → Prop
-opaque «제12조제2항사유» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출받음» : World → Entity → Entity → Prop
 opaque «조건/1» : World → Entity → Prop
@@ -71,6 +70,12 @@ opaque «확정/1» : World → Entity → Prop
 opaque «회비» : World → Entity → Prop
 opaque «효율관리필요» : World → Entity → Prop
 
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□예외» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «만조거리□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «보전관리» : World → Entity → Entity → Prop
 
 opaque «공공복리증진목적» : World → Entity → Prop
@@ -84,8 +89,6 @@ opaque «만조드러남» : World → Entity → Prop
 opaque «거주» : World → Entity → Prop
 
 opaque «바다» : World → Entity → Prop
-
-opaque «만조거리1km이내» : World → Entity → Entity → Prop
 
 opaque «대통령령바다» : World → Entity → Prop
 def «대통령령바다».delegated : Delegated Unit :=
@@ -358,13 +361,9 @@ opaque «행위제한준용» : World → Entity → Prop
 
 opaque «공유» : World → Entity → Prop
 
-opaque «제12조행위» : World → Entity → Entity → Prop
-
 opaque «낚시등행위» : World → Entity → Entity → Prop
 
 opaque «가축사육» : World → Entity → Entity → Prop
-
-opaque «제12조제1항제10호행위» : World → Entity → Entity → Prop
 
 opaque «허가없이행위가능» : World → Entity → Entity → Prop
 
@@ -448,8 +447,6 @@ opaque «해제» : World → Entity → Prop
 
 opaque «출입제한정» : World → Entity → Entity → Entity → Prop
 
-opaque «제13조예외» : World → Entity → Entity → Prop
-
 opaque «출입제한해제» : World → Entity → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
@@ -519,15 +516,9 @@ def «대통령령위임보고체계».delegated : Delegated Unit :=
 
 opaque «중지명령대상» : World → Entity → Prop
 
-opaque «제12조제1항위반» : World → Entity → Prop
-
 opaque «허가없이행위» : World → Entity → Entity → Prop
 
 opaque «허가조건위반행위» : World → Entity → Entity → Prop
-
-opaque «제12조의3허가없이행위» : World → Entity → Entity → Prop
-
-opaque «제12조의3허가조건위반행위» : World → Entity → Entity → Prop
 
 opaque «개발사업계획승인위반» : World → Entity → Entity → Prop
 
@@ -659,10 +650,6 @@ opaque «시군구청장» : World → Entity → Prop
 
 opaque «전년도» : World → Entity → Entity → Prop
 
-opaque «기한1월31일» : World → Entity → Entity → Prop
-
-opaque «기한2월말» : World → Entity → Entity → Prop
-
 opaque «증감현황» : World → Entity → Prop
 
 opaque «타법적용무인도서» : World → Entity → Prop
@@ -779,7 +766,7 @@ opaque «과태료» : World → Entity → Prop
 
 --| 무인도서의 보전 및 관리에 관한 법률 · L010510.A2.I2 · 정의 «주변해역»
 def «주변해역» : World → Entity → Prop :=
-  fun w x => ((«바다» w x) ∧ (∃ d : Entity, ((«무인도서» w d) ∧ («만조거리1km이내» w x d) ∧ ¬ («대통령령바다» w x))))
+  fun w x => ((«바다» w x) ∧ (∃ d : Entity, ((«무인도서» w d) ∧ («만조거리□» (.bound .le (.amount (mkRat 1 1) "km")) w x d) ∧ ¬ («대통령령바다» w x))))
 
 --| 무인도서의 보전 및 관리에 관한 법률 · L010510.A2.I3 · 정의 «간조노출지»
 def «간조노출지» : World → Entity → Prop :=
@@ -1599,7 +1586,7 @@ def A12_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, c) => («누구든지» w x)
     --| 조건: 준보전무인도서 (x 는 준보전무인도서 (보전가치 높아 행위 제한 조치 대상)), 행위제한행위 (c 는 제12조제1항 각 호의 행위 중 하나)
-    cond := fun w (x, i, c) => ((«준보전무인도서» w i) ∧ («행위제한행위/1» w c) ∧ («제12조제2항사유» w i))
+    cond := fun w (x, i, c) => ((«준보전무인도서» w i) ∧ («행위제한행위/1» w c) ∧ («□사유» (.ref "L010510.A12.P2") w i))
     --| 행위: 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐))
     act := fun w (x, i, c) => (∃ e : Entity, ((«행위» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c))
     --| 면제: -
@@ -1624,7 +1611,7 @@ def A12_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, a) => («누구든지» w x)
     --| 조건: 이용가능무인도서 (x 는 이용가능무인도서), 제12조행위 (행위 a 는 제12조제1항 각 호의 행위 중 하나), 가축사육 (행위 a 는 제12조제1항제6호의 가축을 사육하는 행위), 낚시등행위 (행위 a 는 낚시 또는 여가목적 동식물 포획·살생·채취 (낚시등행위)), 제12조제1항제10호행위 (행위 a 는 인화성 물질 조리·야영 등 제12조제1항제10호의 행위)
-    cond := fun w (x, i, a) => ((«이용가능무인도서» w i) ∧ («제12조행위» w a i) ∧ Sym.«행위자» w a x ∧ ¬ («가축사육» w a i) ∧ ¬ («낚시등행위» w a i) ∧ ¬ («제12조제1항제10호행위» w a i))
+    cond := fun w (x, i, a) => ((«이용가능무인도서» w i) ∧ («□행위» (.ref "L010510.A12") w a i) ∧ Sym.«행위자» w a x ∧ ¬ («가축사육» w a i) ∧ ¬ («낚시등행위» w a i) ∧ ¬ («□행위» (.ref "L010510.A12.P1.I10") w a i))
     --| 행위: -
     act := fun w (x, i, a) => False }
 
@@ -1674,7 +1661,7 @@ def A12_3.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 허가없이행위가능 (x 가 허가 또는 변경허가 없이 행위 a 를 할 수 있는 근거가 제12조제2항 각 호에 해당함)
     cond := fun w (x, i, a) => ((«허가없이행위가능» w a i) ∧ Sym.«행위자» w a x)
     --| 행위: 제12조행위 (행위 a 는 제12조제1항 각 호의 행위 중 하나)
-    act := fun w (x, i, a) => («제12조행위» w a i) }
+    act := fun w (x, i, a) => («□행위» (.ref "L010510.A12") w a i) }
 
 --| 무인도서의 보전 및 관리에 관한 법률 · L010510.A12_3.P4 · 규범 N6 (obligation)
 def A12_3.N6 : NormB (Entity × Entity × Entity) :=
@@ -1749,7 +1736,7 @@ def A14.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 출입제한정 (사건 e 에서 장관 x 가 준보전무인도서 i 의 전부 또는 일부에 대하여 기간 k 동안 출입을 제한하도록 정함)
     act := fun w (x, i, k) => (∃ e : Entity, ((«출입제한정/4» w e x i k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 제13조예외 (y 가 도서 i 에 대해 제13조제1항 각 호의 어느 하나에 해당함)
-    exempt := fun w (x, i, k) => (∃ y : Entity, («제13조예외» w y i)) }
+    exempt := fun w (x, i, k) => (∃ y : Entity, («□예외» (.ref "L010510.A13") w y i)) }
 
 --| 무인도서의 보전 및 관리에 관한 법률 · L010510.A14.P2 · 규범 N2 (obligation)
 --| 해양수산부령으로 정하는 바에 따라 공고
@@ -2101,7 +2088,7 @@ def A29.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 무인도서 (x 는 무인도서), 관할구역무인도서 (x 의 관할 구역 안에 무인도서 y 가 있다)
     cond := fun w (x, e, i) => (∃ i : Entity, ((«무인도서» w i) ∧ («관할구역무인도서» w x i)))
     --| 행위: 자료 (x 는 제출·보고 대상 자료(전년도 무인도서 현황)), 전년도 (자료 c 는 사건 e 기준 전년도 자료이다), 제출 (사건 e 에서 자료가 제출된다), 시도지사 (x 는 광역시장·도지사·특별자치도지사(시·도지사)), 기한1월31일 (사건 e 는 매년 1월 31일까지 이루어진다), 해양수산부령
-    act := fun w (x, e, i) => (∃ y c : Entity, ((«자료» w c) ∧ («전년도» w c e) ∧ («제출» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («시도지사» w y) ∧ («기한1월31일» w e e) ∧ («해양수산부령» w e))) }
+    act := fun w (x, e, i) => (∃ y c : Entity, ((«자료» w c) ∧ («전년도» w c e) ∧ («제출» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («시도지사» w y) ∧ («기한□» (.dayOfYear 1 31) w e e) ∧ («해양수산부령» w e))) }
 
 --| 무인도서의 보전 및 관리에 관한 법률 · L010510.A29.P2 · 규범 N2 (obligation)
 --| 제출받음(x,c) 은 N1 의 제출 결과; 원문 '제1항에 따라 제출받은' 을 조건으로 옮김
@@ -2113,7 +2100,7 @@ def A29.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 자료 (x 는 제출·보고 대상 자료(전년도 무인도서 현황))
     cond := fun w (x, e, c) => (∃ c : Entity, ((«자료» w c) ∧ («제출받음» w x c)))
     --| 행위: 보고 (사건 e 에서 자료가 보고된다), 해양수산부장관 (x 는 해양수산부장관), 기한2월말 (사건 e 는 매년 2월 말까지 이루어진다), 종합 (사건 e 에서 제출받은 자료가 종합된다)
-    act := fun w (x, e, c) => (∃ e y : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («해양수산부장관» w y) ∧ Sym.«내용» w e c ∧ («기한2월말» w e e) ∧ («종합» w e c))) }
+    act := fun w (x, e, c) => (∃ e y : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («해양수산부장관» w y) ∧ Sym.«내용» w e c ∧ («기한□» (.dayOfYear 2 0) w e e) ∧ («종합» w e c))) }
 
 --| 무인도서의 보전 및 관리에 관한 법률 · L010510.A30.P1 · 규범 N1 (permission)
 --| 주체 x 는 조문상 주어 없음; 둘 수 있는 주체를 문맥상 설정 불가하므로 subject 는 암묵
@@ -2317,7 +2304,8 @@ def A34.P1.I1 : SanctionB :=
     --| 부과 요건: 무인도서행위 (x 가 무인도서 i 에서 행위 a 를 함), 제1호에서4호행위 (행위 a 는 제12조제1항 제1호부터 제4호 중 하나)
     trigger := fun w x => (∃ i : Entity, (∃ a : Entity, ((«무인도서행위» w x i a) ∧ («제1호에서4호행위» w a) ∧ (Sym.NormB.violatedBy A12.N1 w (x, i, a)))))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 무인도서의 보전 및 관리에 관한 법률 · L010510.A34.P1.I2 · 형벌 (필수, 법원)
 def A34.P1.I2 : SanctionB :=
@@ -2327,7 +2315,8 @@ def A34.P1.I2 : SanctionB :=
     --| 부과 요건: 무인도서행위 (x 가 무인도서 i 에서 행위 a 를 함), 제1호에서4호행위 (행위 a 는 제12조제1항 제1호부터 제4호 중 하나)
     trigger := fun w x => (∃ i : Entity, (∃ a : Entity, ((«무인도서행위» w x i a) ∧ («제1호에서4호행위» w a) ∧ (Sym.NormB.unlicensed A12_2.N1 w (x, i, a)))))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 무인도서의 보전 및 관리에 관한 법률 · L010510.A34.P2.I1 · 형벌 (필수, 법원)
 def A34.P2.I1 : SanctionB :=
@@ -2337,7 +2326,8 @@ def A34.P2.I1 : SanctionB :=
     --| 부과 요건: 무인도서행위 (x 가 무인도서 i 에서 행위 a 를 함), 제1호에서4호행위 (행위 a 는 제12조제1항 제1호부터 제4호 중 하나)
     trigger := fun w x => (∃ i : Entity, (∃ a : Entity, ((«무인도서행위» w x i a) ∧ («제1호에서4호행위» w a) ∧ (Sym.NormB.unlicensed A12_3.N1 w (x, i, a)))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 무인도서의 보전 및 관리에 관한 법률 · L010510.A34.P2.I2 · 형벌 (필수, 법원)
 def A34.P2.I2 : SanctionB :=
@@ -2347,7 +2337,8 @@ def A34.P2.I2 : SanctionB :=
     --| 부과 요건: 정지변경명령 (행위 e 는 해양수산부장관이 명한 위반행위의 정지 또는 변경 명령), 따르지아님 (x 가 명령 e 를 따르지 아니함)
     trigger := fun w x => (∃ e : Entity, ((«정지변경명령» w e x) ∧ («따르지아님» w e x)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 무인도서의 보전 및 관리에 관한 법률 · L010510.A34.P2.I3 · 형벌 (필수, 법원)
 def A34.P2.I3 : SanctionB :=
@@ -2357,7 +2348,8 @@ def A34.P2.I3 : SanctionB :=
     --| 부과 요건: 중지명령 (행위 e 는 제20조제2항에 따른 중지명령 등), 따르지아님 (x 가 명령 e 를 따르지 아니함)
     trigger := fun w x => (∃ e : Entity, ((«중지명령» w e x) ∧ («따르지아님» w e x)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 무인도서의 보전 및 관리에 관한 법률 · L010510.A35.P1 · 형벌 (필수, 법원)
 def A35.P1 : SanctionB :=

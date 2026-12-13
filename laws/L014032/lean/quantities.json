@@ -1,0 +1,147 @@
+{
+ "counts": {
+  "ceilings_differ": 1,
+  "index": 2,
+  "typed": 4,
+  "typed_generic": 4,
+  "unparsed": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A22.N1",
+   "model_won": [
+    0
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L014032.A22",
+   "status": "differ"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "3조원",
+   "owner": "A4.N1",
+   "reason": "digits not understood: '3'",
+   "src": "L014032.A4",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "3조원",
+   "owner": "A4.N2",
+   "reason": "digits not understood: '3'",
+   "src": "L014032.A4",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사업8조1항",
+   "owner": "A8.N1",
+   "src": "L014032.A8.P1",
+   "status": "typed",
+   "stem": "사업□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014032.A8.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사업8조",
+   "owner": "A8.N2",
+   "src": "L014032.A8.P2",
+   "status": "typed",
+   "stem": "사업□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014032.A8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사업8조1항",
+   "owner": "A9.N1",
+   "src": "L014032.A9.P1",
+   "status": "typed",
+   "stem": "사업□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014032.A8.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사업8조",
+   "owner": "A9.N2",
+   "src": "L014032.A9.P2",
+   "status": "typed",
+   "stem": "사업□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014032.A8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "A11.N3",
+   "src": "L014032.A11.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A11.N3",
+   "src": "L014032.A11.P3",
+   "status": "index"
+  }
+ ]
+}

@@ -21,6 +21,8 @@ opaque «종사자» : World → Entity → Prop
 opaque «중대산업재해발생/2» : World → Entity → Entity → Prop
 opaque «중대재해» : World → Entity → Prop
 
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «상시근로자» : World → Entity → Prop
@@ -120,8 +122,6 @@ opaque «위반행위» : World → Entity → Prop
 opaque «행위자벌» : World → Entity → Entity → Prop
 
 opaque «양벌대상» : World → Entity → Entity → Prop
-
-opaque «제10조해당» : World → Entity → Entity → Prop
 
 opaque «범죄» : World → Entity → Prop
 
@@ -322,7 +322,7 @@ def A11.N1 : NormB (Entity × Entity) :=
     --| 주체: 양벌대상 (y 는 업무 관련 위반행위의 행위자 x 의 소속 법인 또는 기관)
     subject := fun w (x, e) => (∃ y : Entity, («양벌대상» w x y))
     --| 조건: 경영책임자등 (정의어: 경영책임자등), 위반행위 (x 는 제10조에 해당하는 위반행위), 제10조해당 (행위 e 가 제10조 위반에 해당)
-    cond := fun w (x, e) => (∃ z : Entity, ((«경영책임자등» w z) ∧ Sym.«행위자» w e z ∧ («위반행위» w e) ∧ («제10조해당» w e e)))
+    cond := fun w (x, e) => (∃ z : Entity, ((«경영책임자등» w z) ∧ Sym.«행위자» w e z ∧ («위반행위» w e) ∧ («□해당» (.ref "L013993.A10") w e e)))
     --| 행위: 벌금형 (x 는 벌금형에 처해진다)
     act := fun w (x, e) => (∃ y : Entity, (∃ f : Entity, ((«벌금형» w f) ∧ Sym.«상대방» w f y ∧ («과한다» w f))))
     --| 면제: 상당주의감독 (상당한 주의와 감독을 게을리하지 아니한)
@@ -453,7 +453,8 @@ def A6.P1 : SanctionB :=
     --| 부과 요건: 사업주 (정의어: 사업주), 위반 (x 가 사건 k 에 관해 제4조 또는 제5조를 위반함), 중대산업재해가목 (k 는 사망자 1명 이상이 발생한 중대산업재해)
     trigger := fun w x => (∃ k : Entity, (∃ b : Entity, ((«사업주» w b) ∧ («위반» w b k) ∧ («중대산업재해가목» w k))))
     capOk := fun w x m => (True → m ≤ 1000000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 1000000000))), ("징역", (.bound .ge (.period { years := 1 })))] }
 
 --| 중대재해 처벌 등에 관한 법률 · L013993.A6.P2 · 형벌 (필수, 법원)
 def A6.P2 : SanctionB :=
@@ -463,7 +464,8 @@ def A6.P2 : SanctionB :=
     --| 부과 요건: 사업주 (정의어: 사업주), 위반 (x 가 사건 k 에 관해 제4조 또는 제5조를 위반함), 중대산업재해나목다목 (k 는 제2조제2호나목 또는 다목의 중대산업재해)
     trigger := fun w x => (∃ k : Entity, (∃ b : Entity, ((«사업주» w b) ∧ («위반» w b k) ∧ («중대산업재해나목다목» w k))))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 중대재해 처벌 등에 관한 법률 · L013993 · 과태료 (필수, 고용노동부장관)
 def A8.P2 : SanctionB :=

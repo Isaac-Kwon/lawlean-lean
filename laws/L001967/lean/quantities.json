@@ -1,0 +1,103 @@
+{
+ "counts": {
+  "index": 3,
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제교원1",
+   "owner": "A2.N1",
+   "src": "L001967.A2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제교원2",
+   "owner": "A2.N1",
+   "src": "L001967.A2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제교원3",
+   "owner": "A2.N1",
+   "src": "L001967.A2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조제1호·제2호에따른교원",
+   "owner": "A4.N1",
+   "src": "L001967.A4.P1",
+   "status": "typed",
+   "stem": "□·□에따른교원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001967.A2.I1"
+    },
+    {
+     "t": "ref",
+     "uid": "L001967.A2.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조제3호에따른교원",
+   "owner": "A4.N2",
+   "src": "L001967.A4.P2",
+   "status": "typed",
+   "stem": "□에따른교원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001967.A2.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "3년마다",
+   "owner": "A5_2.N4",
+   "src": "L001967.A5_2.P3",
+   "status": "typed",
+   "stem": "□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항예외",
+   "owner": "A14.N1",
+   "src": "L001967.A14.P1",
+   "status": "typed",
+   "stem": "□예외",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001967.A14.P2"
+    }
+   ]
+  }
+ ]
+}

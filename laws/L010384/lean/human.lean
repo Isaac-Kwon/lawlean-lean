@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010384
 open Lawlean Lawlean.Sym
 
-opaque «2개월» : World → Entity → Prop
 opaque «검사방법절차» : World → Entity → Prop
 opaque «고지/1» : World → Entity → Prop
 opaque «관계인» : World → Entity → Prop
@@ -64,6 +63,9 @@ opaque «합격표시하다» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «확보노력» : World → Entity → Entity → Prop
 opaque «확인» : World → Entity → Prop
+
+opaque «정지기간□» : Quantity.Value → World → Entity → Prop
+opaque «통지기한□전» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «이» : World → Entity → Prop
 
@@ -200,8 +202,6 @@ opaque «업무정지사유» : World → Entity → Entity → Prop
 opaque «지정취소» : World → Entity → Entity → Prop
 
 opaque «업무정지명령» : World → Entity → Entity → Entity → Prop
-
-opaque «정지기간1년이내» : World → Entity → Prop
 
 opaque «중대사유» : World → Entity → Prop
 
@@ -583,8 +583,6 @@ opaque «관계공무원» : World → Entity → Prop
 
 opaque «사전통지계획» : World → Entity → Entity → Prop
 
-opaque «통지기한7일전» : World → Entity → Entity → Prop
-
 opaque «증표» : World → Entity → Prop
 
 opaque «출입문서» : World → Entity → Prop
@@ -916,7 +914,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 면제: -
     exempt := fun w (x, y, k) => False
     --| 대체 이행: 업무정지명령 (사건 e 에서 행정안전부장관 x 가 안전검사기관 y 에게 업무의 전부 또는 일부 정지를 명함, 기간 d), 정지기간1년이내 (x 는 1년 이내의 기간)
-    alt := fun w (x, y, k) => (∃ e d : Entity, ((«업무정지명령» w e x y) ∧ Sym.«행위자» w e x ∧ («정지기간1년이내» w d))) }
+    alt := fun w (x, y, k) => (∃ e d : Entity, ((«업무정지명령» w e x y) ∧ Sym.«행위자» w e x ∧ («정지기간□» (.bound .le (.period { years := 1 })) w d))) }
 
 --| 어린이놀이시설 안전관리법 · L010384.A11.P1 · 규범 N1 (obligation)
 def A11.N1 : NormB (Entity × Entity) :=
@@ -1055,11 +1053,11 @@ def A13.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 설치자 (x 는 어린이놀이시설을 설치하는 자), 관리주체 (x 는 시설 y 의 소유자로서 관리책임이 있는 자, 다른 법령상 관리자, 또는 계약상 관리책임을 진 자)
     subject := fun w (x, i, e, a) => ((«설치자» w x) ∨ («관리주체/1» w x))
     --| 조건: 통지받음 (사건 e 로 x 가 설치검사·정기시설검사 불합격 또는 안전진단 위험·보수 판정 통보를 받음), 어린이놀이시설 (x 는 어린이놀이기구가 설치된 실내·실외 놀이터, 또는 어린이놀이기구가 설치되지 않았으나 어린이에게 놀이활동을 제공하는 장소로서 대통령령으로 정하는 것), 설치검사불합격 (x 는 설치검사를 받지 아니하였거나 설치검사에 불합격된 어린이놀이시설), 정기검사불합격 (x 는 정기시설검사를 받지 아니하였거나 정기시설검사에 불합격된 어린이놀이시설), 위험보수판정 (x 는 안전진단에서 위험하거나 보수가 필요하다는 판정을 받은 어린이놀이시설)
-    cond := fun w (x, i, e, a) => ((«통지받음» w x e) ∧ («어린이놀이시설» w i) ∧ ((«설치검사불합격» w i) ∨ («정기검사불합격» w i) ∨ («위험보수판정» w i)) ∧ (∃ auto7 : Entity, ((«2개월» w auto7) ∧ («기간내» w a e auto7))))
+    cond := fun w (x, i, e, a) => ((«통지받음» w x e) ∧ («어린이놀이시설» w i) ∧ ((«설치검사불합격» w i) ∨ («정기검사불합격» w i) ∨ («위험보수판정» w i)) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { months := 2 })) ∧ («기간내» w a e auto7))))
     --| 행위: 시설개선계획서 (x 는 시설개선계획서), 관리감독기관장 (x 는 관리감독기관의 장)
     act := fun w (x, i, e, a) => (∃ z : Entity, (∃ p : Entity, ((«시설개선계획서» w p) ∧ (∃ f : Entity, ((«관리감독기관장» w z) ∧ («제출» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f z ∧ Sym.«대상» w f p ∧ (∃ g : Entity, ((«수리보수조치» w g) ∧ Sym.«행위자» w g x ∧ Sym.«대상» w g i)))))))
     --| 면제: 시설개선완료 (사건 e 로 시설 i 의 시설개선이 완료됨)
-    exempt := fun w (x, i, e, a) => (∃ h : Entity, ((«시설개선완료» w h i) ∧ (∃ auto8 : Entity, ((«2개월» w auto8) ∧ («기간내» w h e auto8))))) }
+    exempt := fun w (x, i, e, a) => (∃ h : Entity, ((«시설개선완료» w h i) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { months := 2 })) ∧ («기간내» w h e auto8))))) }
 
 --| 어린이놀이시설 안전관리법 · L010384.A13.P3 · 규범 N3 (power)
 def A13.N3 : NormB (Entity × Entity) :=
@@ -1631,7 +1629,7 @@ def A23.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 어린이놀이시설 (x 는 어린이놀이기구가 설치된 실내·실외 놀이터, 또는 어린이놀이기구가 설치되지 않았으나 어린이에게 놀이활동을 제공하는 장소로서 대통령령으로 정하는 것), 검사행위 (e 는 물건 c 를 검사하는 행위)
     cond := fun w (x, i, e) => ((«어린이놀이시설» w i) ∧ («검사행위» w e i))
     --| 행위: 사전통지계획 (c 는 검사·질문의 일시·이유·내용을 담은 계획), 통지기한7일전 (e 는 검사·질문 실시 7일 전까지 이루어진 통지), 관리주체 (x 는 시설 y 의 소유자로서 관리책임이 있는 자, 다른 법령상 관리자, 또는 계약상 관리책임을 진 자)
-    act := fun w (x, i, e) => (∃ c : Entity, ((«사전통지계획» w c i) ∧ («통지기한7일전» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto12 : Entity, ((«관리주체/1» w auto12) ∧ Sym.«상대방» w e auto12))))
+    act := fun w (x, i, e) => (∃ c : Entity, ((«사전통지계획» w c i) ∧ («통지기한□전» (.period { days := 7 }) w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto12 : Entity, ((«관리주체/1» w auto12) ∧ Sym.«상대방» w e auto12))))
     --| 면제: 긴급또는증거인멸우려 (사전통지 면제 사유)
     exempt := fun w (x, i, e) => (OT.evaluative "긴급을 요하거나 증거인멸 등으로 목적을 달성할 수 없다고 인정되는 경우" "L010384.A23.P3" w e) }
 

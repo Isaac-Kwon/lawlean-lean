@@ -62,6 +62,8 @@ opaque Hyeopjonaeyong1 : World → Entity → Prop
 opaque Hyeopjoyocheong2 : World → Entity → Entity → Prop
 opaque Hwalyong : World → Entity → Entity → Entity → Prop
 
+opaque QHacheongwanri : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Hanguksujawongongsaseolrip : World → Entity → Prop
@@ -479,8 +481,6 @@ opaque Seunginbeomwi : World → Entity → Entity → Prop
 opaque Hacheongwanrigwonhan : World → Entity → Prop
 
 opaque Hacheongwanricheonggwonhanhaengsa : World → Entity → Entity → Prop
-
-opaque Je1hanghacheongwanri : World → Entity → Entity → Prop
 
 opaque Cheukjeongmangseolchi : World → Entity → Prop
 
@@ -965,7 +965,7 @@ def A26.N2 : NormB (Entity × Entity) :=
   { src := "L001846.A26.P2"
     kind := .declaration
     subject := fun w (x, y) => (Gongsa w x)
-    cond := fun w (x, y) => (Je1hanghacheongwanri w x y)
+    cond := fun w (x, y) => (QHacheongwanri (.ref "L001846.A26.P1") w x y)
     act := fun w (x, y) => (Hacheongwanricheonggwonhanhaengsa w x y) }
 
 def A26_2.N1 : NormB (Entity × Entity) :=
@@ -1079,7 +1079,8 @@ def A41.P1 : SanctionB :=
     subject := fun w x => (∃ e : Entity, (∃ b : Entity, ((Gongsaaninja w b) ∧ Sym.Actor w e b)))
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.unlicensed A5_2.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 def A18.P1 : Deeming :=
   { src := "L001846"

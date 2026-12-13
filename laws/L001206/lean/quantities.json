@@ -1,0 +1,473 @@
+{
+ "counts": {
+  "ceilings_agree": 3,
+  "ordinal": 14,
+  "ref_other_law": 1,
+  "typed": 15,
+  "typed_generic": 15
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A67_3",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L001206.A67_3",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A67_4",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L001206.A67_4",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 1000000
+      }
+     }
+    ],
+    [
+     "금고",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A72",
+   "model_won": [
+    1000000
+   ],
+   "rule_won": [
+    1000000
+   ],
+   "src": "L001206.A72",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "4촌이내",
+   "owner": "def:사촌이내",
+   "src": "L001206.A23",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 4,
+      "t": "count",
+      "unit": "촌"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "소명이해관계제3자",
+   "owner": "A10_2.N1",
+   "src": "L001206.A10_2.P1.I1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "소명이해관계제3자",
+   "owner": "A10_2.N2",
+   "src": "L001206.A10_2.P1.I2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "소명이해관계제3자",
+   "owner": "A10_2.N3",
+   "src": "L001206.A10_2.P2.I1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "소명이해관계제3자",
+   "owner": "A10_2.N4",
+   "src": "L001206.A10_2.P2.I2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "소명이해관계제3자",
+   "owner": "A10_2.N6",
+   "src": "L001206.A10_2.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1심소송절차규정",
+   "owner": "A19.N2",
+   "src": "L001206.A19.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A21.N1",
+   "src": "L001206.A21.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자효력",
+   "owner": "A21.N1",
+   "src": "L001206.A21.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항청구배척확정",
+   "owner": "A21.N2",
+   "src": "L001206.A21.P2",
+   "status": "typed",
+   "stem": "□청구배척확정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001206.A21.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A24.N2",
+   "src": "L001206.A24.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A24.N2",
+   "src": "L001206.A24.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A24.N3",
+   "src": "L001206.A24.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A24.N3",
+   "src": "L001206.A24.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "준용_제23조",
+   "owner": "A28.N1",
+   "src": "L001206.A28",
+   "status": "typed",
+   "stem": "준용_□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001206.A23"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "준용_제24조",
+   "owner": "A28.N1",
+   "src": "L001206.A28",
+   "status": "typed",
+   "stem": "준용_□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001206.A24"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "준용_제24조",
+   "owner": "A28.N2",
+   "src": "L001206.A28",
+   "status": "typed",
+   "stem": "준용_□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001206.A24"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "준용_제25조제1항",
+   "owner": "A28.N3",
+   "src": "L001206.A28",
+   "status": "typed",
+   "stem": "준용_□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001206.A25.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제4항경우",
+   "owner": "A36.N8",
+   "src": "L001206.A36.P5",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001206.A36.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1심종국재판",
+   "owner": "A39.N1",
+   "src": "L001206.A39.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "양자13세이상",
+   "owner": "A45_9.N1",
+   "src": "L001206.A45_9.P1",
+   "status": "typed",
+   "stem": "양자□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 13
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "민사조정36조의제",
+   "owner": "A61.N1",
+   "ref": {
+    "art": 36
+   },
+   "src": "L001206.A61",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항결정",
+   "owner": "A63_3.N3",
+   "src": "L001206.A63_3.P3",
+   "status": "typed",
+   "stem": "□결정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001206.A63_3.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항담보의무",
+   "owner": "A63_3.N4",
+   "src": "L001206.A63_3.P4",
+   "status": "typed",
+   "stem": "□담보의무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001206.A63_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항담보의무",
+   "owner": "A63_3.N4",
+   "src": "L001206.A63_3.P4",
+   "status": "typed",
+   "stem": "□담보의무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001206.A63_3.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "감치기간30일범위",
+   "owner": "A67.N2",
+   "src": "L001206.A67.P2",
+   "status": "typed",
+   "stem": "감치기간□범위",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항결정",
+   "owner": "A67.N3",
+   "src": "L001206.A67.P3",
+   "status": "typed",
+   "stem": "□결정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001206.A67.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A67_2.N1",
+   "src": "L001206.A67_2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "과태료200만원이하",
+   "owner": "A67_2.N1",
+   "src": "L001206.A67_2",
+   "status": "typed",
+   "stem": "과태료□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 2000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "감치30일범위",
+   "owner": "A68.N1",
+   "src": "L001206.A68.P1",
+   "status": "typed",
+   "stem": "감치□범위",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

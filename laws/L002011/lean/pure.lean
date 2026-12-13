@@ -38,7 +38,6 @@ opaque Ilsijungjimyeongryeong1 : World → Entity → Prop
 opaque Ja : World → Entity → Prop
 opaque Jaryoyocheong4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Jayulgyuyakwiban : World → Entity → Prop
-opaque Je4hangtongbosuryeong : World → Entity → Entity → Prop
 opaque Jechul : World → Entity → Prop
 opaque Jechulyocheong1 : World → Entity → Prop
 opaque Jehansayu : World → Entity → Entity → Prop
@@ -50,6 +49,11 @@ opaque Pilyo : World → Entity → Prop
 opaque Pilyohadagoinjeong : World → Entity → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
+
+opaque QTongbosuryeong : Quantity.Value → World → Entity → Entity → Prop
+opaque TongjigihanQ : Quantity.Value → World → Entity → Entity → Prop
+
+opaque Bisong15jojeokyong : World → Entity → Prop
 
 opaque Pyosigwanggomokjeok : World → Entity → Prop
 
@@ -237,8 +241,6 @@ opaque Iuijegi : World → Entity → Entity → Entity → Prop
 
 opaque Myeongryeongsuryeong : World → Entity → Entity → Prop
 
-opaque T7ilinae : World → Entity → Entity → Prop
-
 opaque Iuijegibateum : World → Entity → Prop
 
 opaque Seoulgodeungbeopwon : World → Entity → Prop
@@ -248,8 +250,6 @@ opaque Sasiltongbo : World → Entity → Entity → Entity → Prop
 opaque Bisongjaepan : World → Entity → Entity → Prop
 
 opaque Bisongsageonjeolchabeop : World → Entity → Prop
-
-opaque Bisong15jojeokyong : World → Entity → Prop
 
 opaque Sonhae : World → Entity → Prop
 
@@ -619,7 +619,7 @@ def A8.N3 : NormB (Entity × Entity) :=
   { src := "L002011.A8.P3"
     kind := .permission
     subject := fun w (x, e0) => (Saeopjadeung w x)
-    cond := fun w (x, e0) => (∃ a0 e : Entity, ((Myeongryeong w e0) ∧ Sym.Object w e0 x ∧ (Myeongryeongsuryeong w e0 a0) ∧ (T7ilinae w e a0)))
+    cond := fun w (x, e0) => (∃ a0 e : Entity, ((Myeongryeong w e0) ∧ Sym.Object w e0 x ∧ (Myeongryeongsuryeong w e0 a0) ∧ (Quantity.span .le ({ days := 7 }) w e a0)))
     act := fun w (x, e0) => (∃ e1 y : Entity, ((Iuijegi w e1 x y) ∧ Sym.Actor w e1 x ∧ Sym.Recipient w e1 y ∧ Sym.Object w e1 e0 ∧ (∃ b : Entity, ((Gongjeonggeoraewiwonhoe w b) ∧ (y = b))))) }
 
 def A8.N4 : NormB (Entity × Entity × Entity) :=
@@ -711,7 +711,7 @@ def A14.N5 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e, c, a) => (Gongjeonggeoraewiwonhoe w x)
     cond := fun w (x, e, c, a) => ((Simsayocheongbateum w a x) ∧ Sym.Object w a c)
-    act := fun w (x, e, c, a) => (∃ e : Entity, ((Simsagyeolgwatongbo w e x) ∧ Sym.Actor w e x ∧ (Sym.timely "60일 이내" "L002011.A14.P4" w a e))) }
+    act := fun w (x, e, c, a) => (∃ e : Entity, ((Simsagyeolgwatongbo w e x) ∧ Sym.Actor w e x ∧ (TongjigihanQ (.period { days := 60 }) w a e))) }
 
 def A14.N6 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L002011.A14.P5"
@@ -817,7 +817,7 @@ def A15.N5 : NormB (Entity × Entity × Entity) :=
   { src := "L002011.A15.P5"
     kind := .obligation
     subject := fun w (z, x, c) => (Geumyungwiwonhoe w z)
-    cond := fun w (z, x, c) => (Je4hangtongbosuryeong w z c)
+    cond := fun w (z, x, c) => (QTongbosuryeong (.ref "L002011.A15.P4") w z c)
     act := fun w (z, x, c) => (∃ e c2 : Entity, ((Sym.evaluative2 "금융·보험 관계 법령에서 정하는 바에 따라 성실히 처리" "L002011.A15.P5" w e c) ∧ Sym.Actor w e z ∧ (∃ e2 : Entity, ((Cheorigyeolgwa w e2 c2) ∧ Sym.Actor w e2 z ∧ Sym.Recipient w e2 x ∧ Sym.Content w e2 c2)))) }
 
 def A16_2.N1 : NormB (Entity × Entity) :=
@@ -847,21 +847,24 @@ def A17.I1 : SanctionB :=
     subject := fun w x => (Saeopjadeung w x)
     trigger := fun w x => ((Wibanbudangpyosigwanggo w x) ∨ (∃ y : Entity, (Hagehamwiban w x y)))
     capOk := fun w x m => (True → m ≤ 150000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A17.I2 : SanctionB :=
   { src := "L002011.A17.I2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (Ja w x)
     trigger := fun w x => (∃ c : Entity, (Myeongryeongbulihaeng w x c))
     capOk := fun w x m => (True → m ≤ 150000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A18 : SanctionB :=
   { src := "L002011.A18", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A12.N1 w (x, c, e)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A19.P1 : SanctionB :=
   { src := "L002011.A19", sort := "과태료", imposer := "법원", mandatory := true

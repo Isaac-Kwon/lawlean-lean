@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001969
 open Lawlean Lawlean.Sym
 
-opaque «4년이상» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «가급적» : World → Entity → Prop
 opaque «개선조치/1» : World → Entity → Prop
 opaque «개선통보/1» : World → Entity → Prop
@@ -1118,7 +1116,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 국가표준제도확립 (x 는 국가표준제도의 확립을 위한 기본적인 사항을 규정하는 대상)
     cond := fun w (x, e, c) => («국가표준제도확립» w c)
     --| 행위: 수립 (사건 e 에서 행위자가 계획 c 를 수립한다), 기간 (c 의 수립 주기가 기간 n 이다)
-    act := fun w (x, e, c) => (∃ e c : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto4 : Entity, ((«5년» w auto4) ∧ («기간» w c auto4))))) }
+    act := fun w (x, e, c) => (∃ e c : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 5 })) ∧ («기간» w c auto4))))) }
 
 --| 국가표준기본법 · L001969.A7.P2 · 규범 N2 (declaration)
 --| 심의회 심의를 거쳐 확정하는 절차 포함
@@ -1839,7 +1837,7 @@ def A23.N5 : NormB (Entity × Entity) :=
     --| 조건: 신청평가기록 (x 는 시험ㆍ검사의 신청 및 평가 등에 관련된 기록)
     cond := fun w (x, y) => («신청평가기록» w y)
     --| 행위: 기록보관 (x 가 기록 y 를 4년 이상 보관함), 기간 (c 의 수립 주기가 기간 n 이다)
-    act := fun w (x, y) => ((«기록보관» w x y) ∧ (∃ auto20 : Entity, ((«4년이상» w auto20) ∧ («기간» w y auto20)))) }
+    act := fun w (x, y) => ((«기록보관» w x y) ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.bound .ge (.period { years := 4 }))) ∧ («기간» w y auto20)))) }
 
 --| 국가표준기본법 · L001969.A24.P1 · 규범 N1 (power)
 def A24.N1 : NormB (Entity × Entity) :=

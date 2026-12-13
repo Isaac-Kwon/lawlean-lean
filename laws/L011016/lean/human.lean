@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011016
 open Lawlean Lawlean.Sym
 
-opaque «3개월» : World → Entity → Prop
-opaque «5년마다» : World → Entity → Prop
 opaque «개발사업조성/1» : World → Entity → Prop
 opaque «검사확인/1» : World → Entity → Prop
 opaque «경관환경재난계획» : World → Entity → Prop
@@ -27,7 +25,6 @@ opaque «기간/2» : World → Entity → Entity → Prop
 opaque «기능보전필요» : World → Entity → Prop
 opaque «기본계획수립/1» : World → Entity → Prop
 opaque «기한» : World → Entity → Entity → Prop
-opaque «기한6개월이내» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «다른법률» : World → Entity → Prop
 opaque «대상지역면적» : World → Entity → Prop
@@ -68,7 +65,6 @@ opaque «심의/1» : World → Entity → Prop
 opaque «심의회» : World → Entity → Prop
 opaque «안전운항필요인정/1» : World → Entity → Prop
 opaque «압류/1» : World → Entity → Prop
-opaque «양식산업발전법제67조내지69조» : World → Entity → Prop
 opaque «업무» : World → Entity → Prop
 opaque «업무정지/1» : World → Entity → Prop
 opaque «업무주체» : World → Entity → Entity → Prop
@@ -115,6 +111,10 @@ opaque «항만공사» : World → Entity → Prop
 opaque «해양사고발생/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «환지/4» : World → Entity → Entity → Entity → Entity → Prop
+
+opaque «□내지□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -211,8 +211,6 @@ opaque «기본계획» : World → Entity → Prop
 opaque «경미변경» : World → Entity → Prop
 def «경미변경».delegated : Delegated Unit :=
   { src := "L011016.A5.P3", instrument := "대통령령", what := "기본계획의 경미한 사항 변경의 범위" }
-
-opaque «제4조준용» : World → Entity → Entity → Prop
 
 opaque «국회» : World → Entity → Prop
 
@@ -1379,7 +1377,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기본계획 (마리나항만에 관한 기본계획)
     cond := fun w (x, i, a) => ((«기본계획» w i) ∧ («주기도래» w a i))
     --| 행위: 타당성검토 (x 가 사건 e 로 기본계획 i 의 타당성을 검토하는 행위)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«타당성검토» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto5 : Entity, ((«5년마다» w auto5) ∧ («기한» w e auto5))))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«타당성검토» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto5 : Entity, ((«□마다» (.period { years := 5 }) w auto5) ∧ («기한» w e auto5))))) }
 
 --| 마리나항만의 조성 및 관리 등에 관한 법률 · L011016.A5.P1 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity × Entity) :=
@@ -1944,7 +1942,7 @@ def A15.N5 : NormB (Entity) :=
     --| 조건: 면허허가권리 (x 는 수산업법·양식산업발전법상 면허어업·허가어업·신고어업·양식업에 관한 권리)
     cond := fun w k => («면허허가권리» w k)
     --| 행위: 보상규정적용 (x 에 관한 권리에 「양식산업발전법」 제67조부터 제69조까지의 보상 규정을 적용한다)
-    act := fun w k => (∃ auto18 : Entity, ((«양식산업발전법제67조내지69조» w auto18) ∧ («보상규정적용» w k auto18))) }
+    act := fun w k => (∃ auto18 : Entity, ((«□내지□» (.ref "L013574.A67") (.ref "L013574.A69") w auto18) ∧ («보상규정적용» w k auto18))) }
 
 --| 마리나항만의 조성 및 관리 등에 관한 법률 · L011016.A16.P2 · 규범 N3 (obligation)
 --| 승인 시 협의 의무; 협의 절차 자체의 규율
@@ -2315,7 +2313,7 @@ def A28_7.N1 : NormB (Entity × Entity) :=
     --| 조건: 등록사업자 (x 는 마리나업 등록을 한 사업자), 등록부정 (사업자 x 가 등록 또는 변경등록을 거짓이나 부정한 방법으로 한 상태 (호 1)), 사업실적없음 (사업자 x 의 사업수행 실적이 기간 c 동안 없는 상태 (호 2)), 등록기준미달 (사업자 x 가 제28조의2제1항 등록기준에 미달하게 된 상태 (호 3)), 명의대여 (사업자 x 가 다른 사람 y 에게 자신의 명의로 영업을 하게 한 상태 (호 4)), 시정명령불이행 (사업자 x 가 제28조의6 시정조치 명령에 따르지 아니한 상태 (호 5)), 보험의무위반 (사업자 x 가 제28조의8 보험 또는 공제 가입의무를 위반한 상태 (호 6)), 분양의무위반 (사업자 x 가 제28조의9제2항부터 제4항까지의 의무를 위반한 상태 (호 7)), 경영부실 (사업자 x 에 대해 영업 계속이 적합하지 아니하다고 인정되는 상태 c (호 8)), 영업정지위반 (사업자 x 가 영업정지명령을 위반하여 영업정지기간 c 중 영업을 한 상태 (호 9)), 음주조종 (사람 x 가 술에 취한 상태에서 마리나선박 i 를 조종하거나 그 상태의 자에게 조종하게 한 상태 (호 10)), 약물조종 (사람 x 가 약물복용 등의 상태에서 마리나선박 i 를 조종하거나 그 상태의 자에게 조종하게 한 상태 (호 11)), 운항제한위반 (사업자 x 가 제28조의13제1항 운항구역ㆍ시간 제한 명령 또는 영업일시정지 명령을 위반한 상태 (호 12))
     cond := fun w (x, k) => (∃ c1 c2 c3 i y : Entity, ((«등록사업자» w k) ∧ ((«등록부정/1» w k) ∨ («사업실적없음» w k c1) ∨ («등록기준미달» w k) ∨ («명의대여» w k y) ∨ («시정명령불이행» w k) ∨ («보험의무위반» w k) ∨ («분양의무위반» w k) ∨ (Sym.evaluative2 "현저한 경영의 부실 또는 재무구조의 악화, 그 밖의 사유로 영업을 계속하는 것이 적합하지 아니하다고 인정될 경우" "L011016.A28_7.P1.I8" w k c2) ∨ («영업정지위반» w k c3) ∨ («음주조종» w k i) ∨ («약물조종» w k i) ∨ («운항제한위반/1» w k))))
     --| 행위: 등록취소 (사건 e 가 등록 c 를 취소하는 행위), 영업정지 (사건 e 가 영업 c 의 전부 또는 일부 정지를 명하는 행위), 정지기간 (기간 c 는 6개월 이내의 영업정지 기간)
-    act := fun w (x, k) => (∃ e : Entity, ((«등록취소/1» w e) ∨ (∃ e2 c4 : Entity, ((«영업정지/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 k ∧ («정지기간/1» w c4) ∧ («기한6개월이내» w c4)))))
+    act := fun w (x, k) => (∃ e : Entity, ((«등록취소/1» w e) ∨ (∃ e2 c4 : Entity, ((«영업정지/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 k ∧ («정지기간/1» w c4) ∧ («기한□» (.bound .le (.period { months := 6 })) w c4)))))
     --| 면제: -
     exempt := fun w (x, k) => False
     --| 대체 이행: -
@@ -2494,7 +2492,7 @@ def A28_11.N5 : NormB (Entity × Entity) :=
     --| 조건: 승선신고서 (c 는 승객 y 가 작성ㆍ제출하는 승선신고서)
     cond := fun w (x, c) => (∃ y : Entity, ((«승선신고서» w c y) ∧ («제출받음» w x c)))
     --| 행위: 보관 (e 는 제출받은 승선신고서 c 를 3개월 동안 보관하는 행위), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, c) => (∃ e : Entity, ((«보관» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto20 : Entity, ((«3개월» w auto20) ∧ («기간/2» w e auto20))))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«보관» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.period { months := 3 })) ∧ («기간/2» w e auto20))))) }
 
 --| 마리나항만의 조성 및 관리 등에 관한 법률 · L011016.A28_13.P1 · 규범 N1 (power)
 def A28_13.N1 : NormB (Entity × Entity × Entity) :=
@@ -2932,7 +2930,8 @@ def A38.I1 : SanctionB :=
     --| 부과 요건: 실시계획승인 (x 는 제13조제1항에 따라 승인·변경승인을 받은 실시계획)
     trigger := fun w x => («실시계획승인» w x)
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 마리나항만의 조성 및 관리 등에 관한 법률 · L011016.A38.I3 · 징역 (필수, 법원)
 def A38.I3 : SanctionB :=
@@ -2942,7 +2941,8 @@ def A38.I3 : SanctionB :=
     --| 부과 요건: 등록의무 (x 가 제28조의2제1항에 따라 시ㆍ도지사에게 등록하여야 하는 자 (마리나업 중 해당 업을 하려는 자)), 부정등록 (x 가 거짓이나 그 밖의 부정한 방법으로 등록함)
     trigger := fun w x => (∃ i : Entity, ((«등록의무» w x) ∧ («부정등록» w x i)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 마리나항만의 조성 및 관리 등에 관한 법률 · L011016.A38.I4 · 징역 (필수, 법원)
 def A38.I4 : SanctionB :=
@@ -2952,7 +2952,8 @@ def A38.I4 : SanctionB :=
     --| 부과 요건: 분양회원모집 (x 가 제28조의9제2항을 위반하여 분양 또는 회원 모집 행위 e 를 함)
     trigger := fun w x => (∃ e : Entity, («분양회원모집» w x e))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 마리나항만의 조성 및 관리 등에 관한 법률 · L011016.A39.I1 · 형벌 (필수, 법원)
 def A39.I1 : SanctionB :=
@@ -2962,7 +2963,8 @@ def A39.I1 : SanctionB :=
     --| 부과 요건: 마리나항만구역건축 (x 가 마리나항만구역에서 허가 없이 건축물의 건축 등 행위를 함), 허가없음 (x 가 제12조제1항에 따른 허가를 받지 아니함)
     trigger := fun w x => ((«마리나항만구역건축» w x) ∧ («허가없음» w x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마리나항만의 조성 및 관리 등에 관한 법률 · L011016.A39.I2 · 형벌 (필수, 법원)
 def A39.I2 : SanctionB :=
@@ -2972,7 +2974,8 @@ def A39.I2 : SanctionB :=
     --| 부과 요건: 원상회복제거명령위반 (x 가 제28조제1항 원상회복 또는 제거 명령을 위반함)
     trigger := fun w x => («원상회복제거명령위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마리나항만의 조성 및 관리 등에 관한 법률 · L011016.A39.I3 · 형벌 (필수, 법원)
 def A39.I3 : SanctionB :=
@@ -2982,7 +2985,8 @@ def A39.I3 : SanctionB :=
     --| 부과 요건: 처분조치명령위반 (x 가 제33조제1항 처분 또는 조치 명령을 위반함)
     trigger := fun w x => («처분조치명령위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마리나항만의 조성 및 관리 등에 관한 법률 · L011016.A39.I4 · 형벌 (필수, 법원)
 def A39.I4 : SanctionB :=
@@ -2992,7 +2996,8 @@ def A39.I4 : SanctionB :=
     --| 부과 요건: 명의대여영업 (x 가 y 로 하여금 자신의 명의로 영업을 하게 함 (제28조의5제2항제1호 위반))
     trigger := fun w x => (∃ y : Entity, («명의대여영업» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마리나항만의 조성 및 관리 등에 관한 법률 · L011016.A39.I5 · 형벌 (필수, 법원)
 def A39.I5 : SanctionB :=
@@ -3002,7 +3007,8 @@ def A39.I5 : SanctionB :=
     --| 부과 요건: 부정취득정비사자격 (x 가 거짓이나 그 밖의 부정한 방법으로 마리나선박 정비사 자격을 취득함)
     trigger := fun w x => («부정취득정비사자격» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 마리나항만의 조성 및 관리 등에 관한 법률 · L011016.A39_2 · 형벌 (필수, 법원)
 def A39_2.N1 : SanctionB :=
@@ -3012,7 +3018,8 @@ def A39_2.N1 : SanctionB :=
     --| 부과 요건: 운항구역시간제한명령위반 (x 가 제28조의13제1항에 따른 운항구역·운항시간 제한 명령 또는 영업 일시정지 명령을 위반함)
     trigger := fun w x => («운항구역시간제한명령위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 --| 마리나항만의 조성 및 관리 등에 관한 법률 · L011016 · 간주 «사업시행자로 지정된 것»
 def A9.P2 : Deeming :=

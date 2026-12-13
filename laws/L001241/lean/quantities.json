@@ -1,0 +1,51 @@
+{
+ "counts": {
+  "ordinal": 1,
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자손해",
+   "owner": "A2.N1",
+   "src": "L001241.A2.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2조적용대상",
+   "owner": "A3.N1",
+   "src": "L001241.A3",
+   "status": "typed",
+   "stem": "□적용대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001241.A2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "협정제1조피해자신분",
+   "owner": "A3.N1",
+   "src": "L001241.A3",
+   "status": "typed",
+   "stem": "협정□피해자신분",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001241.A1"
+    }
+   ]
+  }
+ ]
+}

@@ -23,6 +23,8 @@ opaque «수4» : World → Entity → Prop
 opaque «이» : World → Entity → Prop
 opaque «장부/1» : World → Entity → Prop
 
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+
 opaque «의무» : World → Entity → Prop
 
 opaque «규제» : World → Entity → Entity → Prop
@@ -130,8 +132,6 @@ opaque «휴대» : World → Entity → Entity → Prop
 opaque «사용» : World → Entity → Entity → Prop
 
 opaque «적용» : World → Entity → Entity → Prop
-
-opaque «제8조3항해당» : World → Entity → Prop
 
 opaque «장소» : World → Entity → Prop
 
@@ -339,7 +339,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 주체: 경찰공무원아님 (경찰공무원이 아닌 자)
     subject := fun w (x, i) => («경찰공무원아님» w x)
     --| 조건: 경찰제복 (x 는 경찰공무원의 제복 (L012199.A2.I1)), 경찰장비 (x 는 행정안전부령으로 정한 경찰의 직무수행 장비 (L012199.A2.I2)), 제8조3항해당 (x 가 제8조제3항 각 호의 어느 하나에 해당하는 경우)
-    cond := fun w (x, i) => (((«경찰제복» w i) ∨ («경찰장비» w i)) ∧ ¬ («제8조3항해당» w x))
+    cond := fun w (x, i) => (((«경찰제복» w i) ∨ («경찰장비» w i)) ∧ ¬ («□해당» (.ref "L012199.A8.P3") w x))
     --| 행위: 착용 (x 가 물품 i 를 착용한다), 사용 (x 가 물품 i 를 사용한다), 휴대 (x 가 물품 i 를 사용 또는 휴대한다)
     act := fun w (x, i) => ¬ ((«착용» w x i) ∨ («사용» w x i) ∨ («휴대» w x i)) }
 
@@ -351,7 +351,7 @@ def A9.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => (∃ b : Entity, ((«누구든지» w b) ∧ Sym.«행위자» w b x))
     --| 조건: 유사경찰제복 (x 는 경찰제복과 형태·색상·구조 등이 유사하여 외관상 식별이 곤란한 물품 (L012199.A2.I3)), 착용 (x 가 물품 i 를 착용한다), 제8조3항해당 (x 가 제8조제3항 각 호의 어느 하나에 해당하는 경우)
-    cond := fun w (x, i) => ((«유사경찰제복» w i) ∧ («착용» w x i) ∧ ¬ («제8조3항해당» w x))
+    cond := fun w (x, i) => ((«유사경찰제복» w i) ∧ («착용» w x i) ∧ ¬ («□해당» (.ref "L012199.A8.P3") w x))
     --| 행위: 곤란 (물품 i 가 경찰공무원과 외관상 식별이 곤란하도록 함)
     act := fun w (x, i) => ¬ (Sym.evaluative2 "식별이 곤란하도록" "L012199.A9.P2" w x i) }
 
@@ -362,7 +362,7 @@ def A9.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => (∃ b : Entity, ((«누구든지» w b) ∧ Sym.«행위자» w b x))
     --| 조건: 유사경찰장비 (x 는 경찰장비와 형태·색상·구조 등이 유사하여 외관상 식별이 곤란한 물품 (L012199.A2.I3)), 제8조3항해당 (x 가 제8조제3항 각 호의 어느 하나에 해당하는 경우)
-    cond := fun w (x, i) => ((«유사경찰장비» w i) ∧ ¬ («제8조3항해당» w x))
+    cond := fun w (x, i) => ((«유사경찰장비» w i) ∧ ¬ («□해당» (.ref "L012199.A8.P3") w x))
     --| 행위: 착용 (x 가 물품 i 를 착용한다), 사용 (x 가 물품 i 를 사용한다), 휴대 (x 가 물품 i 를 사용 또는 휴대한다)
     act := fun w (x, i) => ¬ ((«착용» w x i) ∨ («사용» w x i) ∨ («휴대» w x i)) }
 
@@ -374,7 +374,7 @@ def A9.N4 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (r, s) => True
     --| 조건: 제8조3항해당 (x 가 제8조제3항 각 호의 어느 하나에 해당하는 경우)
-    cond := fun w (r, s) => («제8조3항해당» w s)
+    cond := fun w (r, s) => («□해당» (.ref "L012199.A8.P3") w s)
     --| 행위: 적용 (규정 r 을 사건 조건 아래 적용함)
     act := fun w (r, s) => ¬ («적용» w r s) }
 

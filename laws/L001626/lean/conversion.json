@@ -1,24 +1,32 @@
 {
  "entries": [
   {
-   "ident": "T1gaewolisang",
-   "term": "<<1개월이상>>"
-  },
-  {
-   "ident": "T3gaewoliha",
-   "term": "<<3개월이하>>"
-  },
-  {
    "ident": "T5geupisangilbangunmuwon",
    "term": "<<5급이상일반군무원>>"
   },
   {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
-  },
-  {
    "ident": "T6geupihailbangunmuwon",
    "term": "<<6급이하일반군무원>>"
+  },
+  {
+   "ident": "QGakhohaedang",
+   "term": "<<□각호해당>>"
+  },
+  {
+   "ident": "QBiwi",
+   "term": "<<□비위>>"
+  },
+  {
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QEdobulgu",
+   "term": "<<□에도불구>>"
+  },
+  {
+   "ident": "QJinggyewiwonhoe",
+   "term": "<<□징계위원회>>"
   },
   {
    "ident": "Gammyeonuigyeolyocheong",
@@ -217,14 +225,6 @@
    "term": "<<국가공무원결격>>"
   },
   {
-   "ident": "Gukgagongmuwonbeop33jo5ho",
-   "term": "<<국가공무원법33조5호>>"
-  },
-  {
-   "ident": "Gukgagongmuwonbeop73joui3biwi",
-   "term": "<<국가공무원법73조의3비위>>"
-  },
-  {
    "ident": "Gukgajeongbowonjang",
    "term": "<<국가정보원장>>"
   },
@@ -365,16 +365,12 @@
    "term": "<<기간/2>>"
   },
   {
-   "ident": "Gigan15ilinae",
-   "term": "<<기간15일이내>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
-   "ident": "Gigan30ilbeomwi",
-   "term": "<<기간30일범위>>"
-  },
-  {
-   "ident": "Gigan30ilinae",
-   "term": "<<기간30일이내>>"
+   "ident": "GiganQBeomwi",
+   "term": "<<기간□범위>>"
   },
   {
    "ident": "Giganyeonjang",
@@ -981,8 +977,8 @@
    "term": "<<시험실시기관장>>"
   },
   {
-   "ident": "Sihyo3gaewolinaejaeyogu",
-   "term": "<<시효3개월이내재요구>>"
+   "ident": "SihyoQJaeyogu",
+   "term": "<<시효□재요구>>"
   },
   {
    "ident": "Sihyogigangyeonggwa",
@@ -1277,8 +1273,8 @@
    "term": "<<임용요건절차>>"
   },
   {
-   "ident": "Janyeosihyo1gaewolmiman",
-   "term": "<<잔여시효1개월미만>>"
+   "ident": "JanyeosihyoQ",
+   "term": "<<잔여시효□>>"
   },
   {
    "ident": "Jangseonggeupbudaejang",
@@ -1373,8 +1369,8 @@
    "term": "<<정년>>"
   },
   {
-   "ident": "Jeongnyeon60se",
-   "term": "<<정년60세>>"
+   "ident": "JeongnyeonQ",
+   "term": "<<정년□>>"
   },
   {
    "ident": "Jeongnyeonnaljja",
@@ -1405,44 +1401,8 @@
    "term": "<<정직감봉처분기간>>"
   },
   {
-   "ident": "Je15jo",
-   "term": "<<제15조>>"
-  },
-  {
-   "ident": "Je18jo",
-   "term": "<<제18조>>"
-  },
-  {
-   "ident": "Je1hangsayu",
-   "term": "<<제1항사유>>"
-  },
-  {
-   "ident": "Je1hangedobulgu",
-   "term": "<<제1항에도불구>>"
-  },
-  {
-   "ident": "Je30jo",
-   "term": "<<제30조>>"
-  },
-  {
-   "ident": "Je31jo",
-   "term": "<<제31조>>"
-  },
-  {
-   "ident": "Je32jo",
-   "term": "<<제32조>>"
-  },
-  {
-   "ident": "Je39joui2je1hangjinggyewiwonhoe",
-   "term": "<<제39조의2제1항징계위원회>>"
-  },
-  {
    "ident": "Je6houi2",
    "term": "<<제6호의2>>"
-  },
-  {
-   "ident": "Je7joje2hanggakhohaedang",
-   "term": "<<제7조제2항각호해당>>"
   },
   {
    "ident": "Je7ho",
@@ -1781,6 +1741,10 @@
    "term": "<<청구가능>>"
   },
   {
+   "ident": "ChenapilgyeonggwaQ",
+   "term": "<<체납일경과□>>"
+  },
+  {
    "ident": "Chujing",
    "term": "<<추징>>"
   },
@@ -1803,6 +1767,10 @@
   {
    "ident": "Tongbo1",
    "term": "<<통보/1>>"
+  },
+  {
+   "ident": "TongbogihanQ",
+   "term": "<<통보기한□>>"
   },
   {
    "ident": "Toejikhu",

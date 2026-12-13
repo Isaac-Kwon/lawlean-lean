@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014525
 open Lawlean Lawlean.Sym
 
-opaque «45일이내회신» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «검증등/1» : World → Entity → Prop
 opaque «경비지원/1» : World → Entity → Prop
@@ -27,7 +26,6 @@ opaque «규제특례부여/1» : World → Entity → Prop
 opaque «규제특례필요» : World → Entity → Prop
 opaque «기술» : World → Entity → Prop
 opaque «기업수요맞춤» : World → Entity → Entity → Prop
-opaque «기한15일이내» : World → Entity → Prop
 opaque «단체» : World → Entity → Prop
 opaque «대학» : World → Entity → Prop
 opaque «따름/1» : World → Entity → Prop
@@ -115,6 +113,14 @@ opaque «회신답변» : World → Entity → Prop
 opaque «효율적수집관리활용» : World → Entity → Prop
 opaque «효율추진» : World → Entity → Entity → Prop
 
+opaque «□시책» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «□회신» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «사용중단기간□» : Quantity.Value → World → Entity → Prop
+opaque «열람기간□» : Quantity.Value → World → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적선언» : World → Entity → Prop
 
 opaque «연구기반» : World → Entity → Prop
@@ -162,8 +168,6 @@ opaque «연구기관» : World → Entity → Prop
 opaque «정부출연» : World → Entity → Prop
 
 opaque «국공립» : World → Entity → Prop
-
-opaque «제1항시책» : World → Entity → Prop
 
 opaque «법률» : World → Entity → Prop
 
@@ -457,8 +461,6 @@ opaque «양자인공지능사업» : World → Entity → Prop
 
 opaque «지정취소요건» : World → Entity → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «성과평가대상» : World → Entity → Prop
 
 opaque «공급망취약요소진단» : World → Entity → Entity → Prop
@@ -689,8 +691,6 @@ opaque «점검» : World → Entity → Entity → Prop
 
 opaque «공개» : World → Entity → Entity → Prop
 
-opaque «주기5년» : World → Entity → Prop
-
 opaque «추진성과» : World → Entity → Prop
 
 opaque «필요사항위임» : World → Entity → Prop
@@ -712,8 +712,6 @@ opaque «심의» : World → Entity → Entity → Prop
 opaque «고시» : World → Entity → Entity → Prop
 
 opaque «열람가능» : World → Entity → Entity → Prop
-
-opaque «열람기간14일이상» : World → Entity → Prop
 
 opaque «고려» : World → Entity → Entity → Prop
 
@@ -959,7 +957,7 @@ def A3.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 정부출연 (x 는 정부가 출연한 기관), 국공립 (x 는 국공립 기관), 연구기관 (x 는 연구기관)
     subject := fun w (x, e, s) => (((«정부출연» w x) ∨ («국공립» w x)) ∧ («연구기관» w x))
     --| 조건: 제1항시책 (x 는 제1항에 따른 시책)
-    cond := fun w (x, e, s) => (∃ s : Entity, («제1항시책» w s))
+    cond := fun w (x, e, s) => (∃ s : Entity, («□시책» (.ref "L014525.A3.P1") w s))
     --| 행위: 시책협력 (x 가 사건 e 로 제1항 시책에 적극 협력한다), 적극 (적극 반영)
     act := fun w (x, e, s) => (∃ e : Entity, ((«시책협력» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (OT.evaluative "적극 반영" "L014525.A11.P2" w e))) }
 
@@ -997,7 +995,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, p) => True
     --| 행위: 수립 (사건 e 에서 개체 c 를 수립), 양자종합계획 (x 는 양자종합계획), 5년주기 (5년마다)
-    act := fun w (x, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («양자종합계획» w p) ∧ (OT.evaluative "5년마다" "L014525.A5.P1" w e))) }
+    act := fun w (x, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («양자종합계획» w p) ∧ («□주기» (.period { years := 5 }) w e))) }
 
 --| 양자과학기술 및 양자산업 육성에 관한 법률 · L014525.A5.P2.I1 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity) :=
@@ -1468,7 +1466,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, e) => («특허권자» w x)
     --| 조건: 전용실시권설정 (사건 e 에서 x 가 y 에게 특허에 대해 전용실시권(專用實施權)을 설정한다), 사용중단기간3년 (y 가 특허권 x 를 3년간 전혀 사용하지 않는다)
-    cond := fun w (x, y, e) => (∃ e0 : Entity, ((«전용실시권설정» w e0 x y) ∧ (OT.evaluative "3년간 전혀 사용하지 아니하는 경우" "L014525.A13" w y)))
+    cond := fun w (x, y, e) => (∃ e0 : Entity, ((«전용실시권설정» w e0 x y) ∧ («사용중단기간□» (.period { years := 3 }) w y)))
     --| 행위: 설정취소조건 (사건 e 에서 x 가 y 의 전용실시권 설정을 취소하는 조건을 붙인다)
     act := fun w (x, y, e) => (∃ e : Entity, («설정취소조건» w e x y)) }
 
@@ -1555,7 +1553,7 @@ def A14_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신청 (x 는 법원에 대한 신청), 신청내용 (x 는 규제개선 신청의 내용)
     cond := fun w (x, y, e) => ((«신청» w y) ∧ («신청내용» w y))
     --| 행위: 회신 (사건 e 로 결과를 문서로 회신한다), 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«회신/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto17 : Entity, ((«과학기술정보통신부장관» w auto17) ∧ Sym.«상대방» w e auto17)) ∧ Sym.«대상» w e y ∧ («기한15일이내» w e))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«회신/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto17 : Entity, ((«과학기술정보통신부장관» w auto17) ∧ Sym.«상대방» w e auto17)) ∧ Sym.«대상» w e y ∧ («기한□» (.bound .le (.period { days := 15 })) w e))) }
 
 --| 양자과학기술 및 양자산업 육성에 관한 법률 · L014525.A14_2.P2 · 규범 N4 (obligation)
 def A14_2.N4 : NormB (Entity × Entity × Entity) :=
@@ -1579,7 +1577,7 @@ def A14_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 행위: 산입 (x 는 기간 y 를 회신기간에 산입한다), 기간 (x 는 기간 (시점에서 시점까지))
     act := fun w (x, y, e) => ((∃ auto18 : Entity, ((«기간» w auto18) ∧ («산입» w e auto18))) ∧ («기간» w e) ∧ (∃ auto19 : Entity, ((«회신기간» w auto19) ∧ Sym.«대상» w e auto19)))
     --| 면제: 보완요구 (x 가 신청자 y 에게 자료 보완을 요구한다)
-    exempt := fun w (x, y, e) => ¬ ((«보완요구/3» w e x y) ∧ («45일이내회신» w e)) }
+    exempt := fun w (x, y, e) => ¬ ((«보완요구/3» w e x y) ∧ («□회신» (.bound .le (.period { days := 45 })) w e)) }
 
 --| 양자과학기술 및 양자산업 육성에 관한 법률 · L014525.A14_2.P4 · 규범 N6 (permission)
 def A14_2.N6 : NormB (Entity × Entity × Entity) :=
@@ -1683,7 +1681,7 @@ def A14_3.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 전담기관 (x 는 제1항 각 호 사업을 수행하는 전담기관), 지정 (사건 e 로 정부가 개체 y 를 양자연구센터로 지정한다)
     cond := fun w (x, t, a) => ((«전담기관» w t) ∧ («지정/1» w t))
     --| 행위: 성과평가 (사건 e 는 정부가 전담기관 y 의 성과를 평가하는 행위), 주기5년 (x 는 5년마다의 주기)
-    act := fun w (x, t, a) => (∃ e : Entity, ((«성과평가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e t ∧ Sym.«내용» w e a ∧ («주기5년» w e))) }
+    act := fun w (x, t, a) => (∃ e : Entity, ((«성과평가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e t ∧ Sym.«내용» w e a ∧ («주기□» (.period { years := 5 }) w e))) }
 
 --| 양자과학기술 및 양자산업 육성에 관한 법률 · L014525.A14_3.P4 · 규범 N4 (permission)
 --| 제1호는 취소하여야 함(obligation)으로 별도 처리 필요; 본 norm 은 재량 취소(may) 부분
@@ -2150,7 +2148,7 @@ def A24.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, p) => True
     --| 행위: 수립 (사건 e 에서 개체 c 를 수립), 양자클러스터기본계획 (x 는 양자클러스터 기본계획), 주기5년 (x 는 5년마다의 주기)
-    act := fun w (x, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («양자클러스터기본계획» w p) ∧ («주기5년» w p))) }
+    act := fun w (x, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («양자클러스터기본계획» w p) ∧ («주기□» (.period { years := 5 }) w p))) }
 
 --| 양자과학기술 및 양자산업 육성에 관한 법률 · L014525.A24.P2.I1 · 규범 N2 (obligation)
 def A24.N2 : NormB (Entity × Entity) :=
@@ -2297,7 +2295,7 @@ def A25.N7 : NormB (Entity × Entity) :=
     --| 조건: 통보 (사건 e 는 결과 y 를 통보한 사건)
     cond := fun w (x, c) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«상대방» w e x))
     --| 행위: 주민 (x 는 주민), 열람가능 (주민 y 가 내용 c 를 열람할 수 있음), 열람기간14일이상 (열람 기간이 14일 이상으로 보장됨)
-    act := fun w (x, c) => (∀ y : Entity, ((«주민» w y) → ((«열람가능» w y c) ∧ («열람기간14일이상» w c)))) }
+    act := fun w (x, c) => (∀ y : Entity, ((«주민» w y) → ((«열람가능» w y c) ∧ («열람기간□» (.bound .ge (.period { days := 14 })) w c)))) }
 
 --| 양자과학기술 및 양자산업 육성에 관한 법률 · L014525.A25.P5.I2 · 규범 N8 (obligation)
 def A25.N8 : NormB (Entity × Entity × Entity) :=

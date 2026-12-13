@@ -1,32 +1,8 @@
 {
  "entries": [
   {
-   "ident": "T100manwonchogwa",
-   "term": "<<100만원초과>>"
-  },
-  {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
-  },
-  {
-   "ident": "T1sedae",
-   "term": "<<1세대>>"
-  },
-  {
    "ident": "T1sedae1jutaek",
    "term": "<<1세대1주택>>"
-  },
-  {
-   "ident": "T1eokwon",
-   "term": "<<1억원>>"
-  },
-  {
-   "ident": "T2cheonmanwon",
-   "term": "<<2천만원>>"
-  },
-  {
-   "ident": "T4chon3chonchinjokgongjedaesang",
-   "term": "<<4촌3촌친족공제대상>>"
   },
   {
    "ident": "T5eokchogwa",
@@ -43,6 +19,22 @@
   {
    "ident": "Max",
    "term": "<<max>>"
+  },
+  {
+   "ident": "QQChinjokgongjedaesang",
+   "term": "<<□□친족공제대상>>"
+  },
+  {
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
+  },
+  {
+   "ident": "QSayuhaedang",
+   "term": "<<□사유해당>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
   },
   {
    "ident": "Gasan",
@@ -697,16 +689,16 @@
    "term": "<<납부상속세액>>"
   },
   {
-   "ident": "Napbuseaek2cheonmanwonchogwa",
-   "term": "<<납부세액2천만원초과>>"
+   "ident": "NapbuseaekQ",
+   "term": "<<납부세액□>>"
   },
   {
    "ident": "Napbuseaeksanghanchogwa",
    "term": "<<납부세액상한초과>>"
   },
   {
-   "ident": "Napbuhando1cheonmanwonchogwa",
-   "term": "<<납부한도1천만원초과>>"
+   "ident": "NapbuhandoQ",
+   "term": "<<납부한도□>>"
   },
   {
    "ident": "Napsedambo",
@@ -833,8 +825,8 @@
    "term": "<<대출기간>>"
   },
   {
-   "ident": "Daechulgigan1nyeon",
-   "term": "<<대출기간1년>>"
+   "ident": "DaechulgiganQ",
+   "term": "<<대출기간□>>"
   },
   {
    "ident": "Daechulgiganmijeong",
@@ -1785,16 +1777,12 @@
    "term": "<<상속세과세가액/1>>"
   },
   {
-   "ident": "Sangsoksegwasegaaek5eokiha",
-   "term": "<<상속세과세가액5억이하>>"
+   "ident": "SangsoksegwasegaaekQ",
+   "term": "<<상속세과세가액□>>"
   },
   {
    "ident": "Sangsoksegwasepyojunsingopoham",
    "term": "<<상속세과세표준신고포함>>"
-  },
-  {
-   "ident": "Sangsoksenapbuseaek2cheonmanwonchogwa",
-   "term": "<<상속세납부세액2천만원초과>>"
   },
   {
    "ident": "Sangsoksenapbuseaekttoneunjeungyeosenapbuseaek",
@@ -2017,8 +2005,8 @@
    "term": "<<소규모특례>>"
   },
   {
-   "ident": "Sogeup1nyeon",
-   "term": "<<소급1년>>"
+   "ident": "SogeupQ",
+   "term": "<<소급□>>"
   },
   {
    "ident": "Sodeuksebugwa",
@@ -3013,32 +3001,12 @@
    "term": "<<정하다위임>>"
   },
   {
-   "ident": "Je1hanggyeongu",
-   "term": "<<제1항경우>>"
-  },
-  {
-   "ident": "Je1hangsayuhaedang",
-   "term": "<<제1항사유해당>>"
-  },
-  {
-   "ident": "Je1hangsayuhaedang1",
-   "term": "<<제1항사유해당/1>>"
-  },
-  {
-   "ident": "Je1hangjeokyong",
-   "term": "<<제1항적용>>"
-  },
-  {
    "ident": "Je1hoebunhal",
    "term": "<<제1회분할>>"
   },
   {
    "ident": "Je3jainsubyeonje",
    "term": "<<제3자인수변제>>"
-  },
-  {
-   "ident": "Je85jo1hangjeokyongja",
-   "term": "<<제85조1항적용자>>"
   },
   {
    "ident": "Jegong",
@@ -3689,8 +3657,8 @@
    "term": "<<최대주주등의특수관계인>>"
   },
   {
-   "ident": "Choesogongjegeumaek5eok",
-   "term": "<<최소공제금액5억>>"
+   "ident": "ChoesogongjegeumaekQ",
+   "term": "<<최소공제금액□>>"
   },
   {
    "ident": "Choechogongikbeopindeunghaedang",
@@ -3703,6 +3671,10 @@
   {
    "ident": "Chulsaengil",
    "term": "<<출생일>>"
+  },
+  {
+   "ident": "ChulsaengipyangQ",
+   "term": "<<출생입양□>>"
   },
   {
    "ident": "Chulyeon",
@@ -4101,6 +4073,10 @@
    "term": "<<혼인일>>"
   },
   {
+   "ident": "HoninjeonhuQ",
+   "term": "<<혼인전후□>>"
+  },
+  {
    "ident": "Hwangeup",
    "term": "<<환급>>"
   },
@@ -4121,8 +4097,8 @@
    "term": "<<회사>>"
   },
   {
-   "ident": "Hoechaseaek1cheonmanwonchogwa",
-   "term": "<<회차세액1천만원초과>>"
+   "ident": "HoechaseaekQ",
+   "term": "<<회차세액□>>"
   },
   {
    "ident": "Hoepi",

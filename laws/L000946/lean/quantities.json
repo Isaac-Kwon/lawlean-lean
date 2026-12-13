@@ -1,0 +1,45 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 1,
+  "typed_generic": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수4",
+   "owner": "A2.N1",
+   "src": "L000946.A2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "연령17이상21미만",
+   "owner": "A3.N1",
+   "reason": "digits not understood: '17이상21'",
+   "src": "L000946.A3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항에따른",
+   "owner": "A7.N5",
+   "src": "L000946.A7.P3",
+   "status": "typed",
+   "stem": "□에따른",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000946.A7.P2"
+    }
+   ]
+  }
+ ]
+}

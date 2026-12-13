@@ -48,6 +48,8 @@ opaque «필요조치/1» : World → Entity → Prop
 opaque «향상/1» : World → Entity → Prop
 opaque «확립/1» : World → Entity → Prop
 
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «설치» : World → Entity → Entity → Prop
 
 opaque «신용제도» : World → Entity → Prop
@@ -396,10 +398,6 @@ opaque «원본» : World → Entity → Entity → Prop
 
 opaque «경과» : World → Entity → Entity → Entity → Prop
 
-opaque «5년» : World → Entity → Prop
-
-opaque «3년» : World → Entity → Prop
-
 opaque «대통령령» : World → Entity → Prop
 
 opaque «중소기업금융채권사항» : World → Entity → Prop
@@ -429,8 +427,6 @@ opaque «결산서» : World → Entity → Prop
 opaque «결산서작성» : World → Entity → Entity → Prop
 
 opaque «결산서제출» : World → Entity → Entity → Entity → Prop
-
-opaque «회계연도종료후3개월내» : World → Entity → Entity → Prop
 
 opaque «회계연도시작전» : World → Entity → Entity → Prop
 
@@ -1349,7 +1345,7 @@ def A36_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 차환발행 (사건 e 가 개체 i 를 차환하기 위한 발행), 일시적 (일시적으로), 초과발행 (사건 e 가 제36조의2제2항 금액을 초과하는 발행), 중소기업금융채권 (x 는 중소기업금융채권), 발행액면금액 (개체 y 가 사건 e 의 발행액면금액에 해당), 종전채권 (개체 c 가 발행액면금액에 해당하는 종전 중소기업금융채권)
     cond := fun w (x, e, c) => (∃ e0 i : Entity, ((«차환발행» w e0 i) ∧ Sym.«행위자» w e0 x ∧ (OT.evaluative "일시적으로" "L001545.A36_3" w e0) ∧ («초과발행» w e0 i) ∧ («중소기업금융채권» w i) ∧ Sym.«행위자» w e0 x ∧ («발행액면금액» w e0 c) ∧ («종전채권» w c e0)))
     --| 행위: 상환 (사건 e 가 개체 c 의 상환), 1개월내 (발행 후 1개월 내에)
-    act := fun w (x, e, c) => (∃ e0 : Entity, (∃ e : Entity, ((«상환/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Sym.timely "발행 후 1개월 내에" "L001545.A36_3" w e0 e)))) }
+    act := fun w (x, e, c) => (∃ e0 : Entity, (∃ e : Entity, ((«상환/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ months := 1 }) w e0 e)))) }
 
 --| 중소기업은행법 · L001545.A36_4 · 규범 N1 (permission)
 --| 주체는 원문상 명시되지 않고 발행 권한의 수범자로 중소기업은행을 둠; 할인은 발행 수단
@@ -1383,7 +1379,7 @@ def A36_6.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중소기업금융채권 (x 는 중소기업금융채권)
     subject := fun w (c, i, a) => («중소기업금융채권» w c)
     --| 조건: 중소기업금융채권 (x 는 중소기업금융채권), 원본 (개체 i 는 채권 c 의 원본), 경과 (개체 y 에 대해 시점 a 로부터 기간 z 가 경과함), 5년 (기간 x 는 5년)
-    cond := fun w (c, i, a) => (∃ b : Entity, ((«중소기업금융채권» w b) ∧ («원본» w c i) ∧ (∃ auto8 : Entity, ((«5년» w auto8) ∧ («경과» w i a auto8)))))
+    cond := fun w (c, i, a) => (∃ b : Entity, ((«중소기업금융채권» w b) ∧ («원본» w c i) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 5 })) ∧ («경과» w i a auto8)))))
     --| 행위: 소멸시효완성 (c 는 채권 x 의 소멸시효가 완성된 상태)
     act := fun w (c, i, a) => («소멸시효완성» w c i) }
 
@@ -1395,7 +1391,7 @@ def A36_6.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중소기업금융채권 (x 는 중소기업금융채권)
     subject := fun w (c, j, a) => («중소기업금융채권» w c)
     --| 조건: 중소기업금융채권 (x 는 중소기업금융채권), 이자 (x 는 원본 y 의 이자), 경과 (개체 y 에 대해 시점 a 로부터 기간 z 가 경과함), 3년 (기간 x 는 3년)
-    cond := fun w (c, j, a) => (∃ b : Entity, ((«중소기업금융채권» w b) ∧ («이자» w c j) ∧ (∃ auto9 : Entity, ((«3년» w auto9) ∧ («경과» w j a auto9)))))
+    cond := fun w (c, j, a) => (∃ b : Entity, ((«중소기업금융채권» w b) ∧ («이자» w c j) ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 3 })) ∧ («경과» w j a auto9)))))
     --| 행위: 소멸시효완성 (c 는 채권 x 의 소멸시효가 완성된 상태)
     act := fun w (c, j, a) => («소멸시효완성» w c j) }
 
@@ -1441,9 +1437,9 @@ def A37.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중소기업은행 (x 는 중소기업은행), 회계연도 (x 는 회계연도)
     subject := fun w (x, y, e) => ((«중소기업은행» w x) ∧ («회계연도» w y))
     --| 조건: 회계연도종료후3개월내 (사건 e 가 회계연도 y 종료 후 3개월 이내)
-    cond := fun w (x, y, e) => («회계연도종료후3개월내» w e y)
+    cond := fun w (x, y, e) => («회계연도종료후□» (.bound .le (.period { months := 3 })) w e y)
     --| 행위: 결산서 (x 는 결산서), 결산서작성 (사건 e 에서 x 가 결산서 y 를 작성), 결산서제출 (사건 e 에서 x 가 결산서 y 를 금융위원회에 제출), 금융위원회 (x 는 금융위원회), 회계연도종료후3개월내 (사건 e 가 회계연도 y 종료 후 3개월 이내)
-    act := fun w (x, y, e) => (∃ z : Entity, ((«결산서» w z) ∧ («결산서작성/3» w e x z) ∧ (∃ f : Entity, ((«결산서제출» w f x z) ∧ (∃ auto11 : Entity, ((«금융위원회» w auto11) ∧ Sym.«행위자» w f auto11)) ∧ («회계연도종료후3개월내» w f y))))) }
+    act := fun w (x, y, e) => (∃ z : Entity, ((«결산서» w z) ∧ («결산서작성/3» w e x z) ∧ (∃ f : Entity, ((«결산서제출» w f x z) ∧ (∃ auto11 : Entity, ((«금융위원회» w auto11) ∧ Sym.«행위자» w f auto11)) ∧ («회계연도종료후□» (.bound .le (.period { months := 3 })) w f y))))) }
 
 --| 중소기업은행법 · L001545.A42 · 규범 N1 (obligation)
 --| 다음 각 호에 따른 처리
@@ -1706,7 +1702,8 @@ def A59.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A8.N1 w (x, c)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 중소기업은행법 · L001545.A2.P2 · 간주 «중소기업자»
 def A2.P2 : Deeming :=

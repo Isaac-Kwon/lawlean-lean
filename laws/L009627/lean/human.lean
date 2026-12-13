@@ -510,13 +510,13 @@ def «인터넷주소자원» : World → Entity → Prop :=
 def «인터넷주소관리기관» : World → Entity → Prop :=
   fun w x => ((«인터넷진흥원» w x) ∨ (((«법인» w x) ∨ («단체» w x)) ∧ (∃ y : Entity, ((«인터넷진흥원» w y) ∧ («위탁» w y x)))))
 
---| 인터넷주소자원에 관한 법률 · L009627.A2.I6 · 정의 «인터넷주소관리대행자»
-def «인터넷주소관리대행자» : World → Entity → Prop :=
-  fun w x => (∃ y : Entity, ((«인터넷주소관리기관» w y) ∧ («선정» w y x)))
-
 --| 인터넷주소자원에 관한 법률 · L009627.A2.I7 · 정의 «최상위도메인등록업체»
 def «최상위도메인등록업체» : World → Entity → Prop :=
   fun w x => ((«업체» w x) ∧ («등록업무대행» w x))
+
+--| 인터넷주소자원에 관한 법률 · L009627.A2.I6 · 정의 «인터넷주소관리대행자»
+def «인터넷주소관리대행자» : World → Entity → Prop :=
+  fun w x => (∃ y : Entity, ((«인터넷주소관리기관» w y) ∧ («선정» w y x)))
 
 --| 인터넷주소자원에 관한 법률 · L009627.A2.I4 · 정의 «인터넷주소관리기관등»
 def «인터넷주소관리기관등» : World → Entity → Prop :=
@@ -1517,7 +1517,8 @@ def A25.P1 : SanctionB :=
     --| 부과 요건: 비밀 (x 는 직무상 알게 된 비밀), 누설 (x 가 상대 y 에게 비밀 c 를 누설함), 목적외사용 (x 가 비밀 c 를 직무상 목적 외 용도로 사용함)
     trigger := fun w x => (∃ c : Entity, (((OT.evaluative "비밀" "L009627.A23" w c) ∧ (∃ y : Entity, («누설» w x y c))) ∨ («목적외사용» w x c)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 인터넷주소자원에 관한 법률 · L009627.A25 · 벌금 (재량, 법원)
 def A25.P1_2 : SanctionB :=
@@ -1527,7 +1528,8 @@ def A25.P1_2 : SanctionB :=
     --| 부과 요건: 비밀 (x 는 직무상 알게 된 비밀), 누설 (x 가 상대 y 에게 비밀 c 를 누설함), 목적외사용 (x 가 비밀 c 를 직무상 목적 외 용도로 사용함)
     trigger := fun w x => (∃ c : Entity, (((OT.evaluative "비밀" "L009627.A23" w c) ∧ (∃ y : Entity, («누설» w x y c))) ∨ («목적외사용» w x c)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 인터넷주소자원에 관한 법률 · L009627 · 과태료 (필수, 과학기술정보통신부장관)
 def A27.P1.I1 : SanctionB :=

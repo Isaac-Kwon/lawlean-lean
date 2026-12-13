@@ -66,7 +66,6 @@ opaque «사업수행자/1» : World → Entity → Prop
 opaque «사용/1» : World → Entity → Prop
 opaque «사용/3» : World → Entity → Entity → Entity → Prop
 opaque «사용금지명령» : World → Entity → Prop
-opaque «상속개시후6개월» : World → Entity → Prop
 opaque «선임/3» : World → Entity → Entity → Entity → Prop
 opaque «선행» : World → Entity → Entity → Prop
 opaque «설비인증경비» : World → Entity → Prop
@@ -121,8 +120,6 @@ opaque «작성/1» : World → Entity → Prop
 opaque «장관또는시장군수구청장» : World → Entity → Prop
 opaque «점검/1» : World → Entity → Prop
 opaque «정보제공/4» : World → Entity → Entity → Entity → Entity → Prop
-opaque «제1항교육대상» : World → Entity → Prop
-opaque «제1항적용» : World → Entity → Prop
 opaque «제조/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출됨» : World → Entity → Entity → Prop
@@ -165,6 +162,12 @@ opaque «허가거부» : World → Entity → Prop
 opaque «허가신청/1» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 opaque «환경개선» : World → Entity → Prop
+
+opaque «□교육대상» : Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□요청» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «상속개시후□» : Quantity.Value → World → Entity → Prop
 
 opaque «수소안전관리» : World → Entity → Prop
 
@@ -249,8 +252,6 @@ opaque «조합» : World → Entity → Prop
 opaque «사업협약» : World → Entity → Entity → Prop
 
 opaque «사업추진» : World → Entity → Entity → Prop
-
-opaque «제7조의2사업» : World → Entity → Prop
 
 opaque «사업기관» : World → Entity → Prop
 
@@ -437,8 +438,6 @@ opaque «운영자» : World → Entity → Prop
 opaque «요청가능사유» : World → Entity → Prop
 
 opaque «설치불가» : World → Entity → Prop
-
-opaque «제1항요청» : World → Entity → Entity → Prop
 
 opaque «변경요청» : World → Entity → Entity → Prop
 
@@ -872,8 +871,6 @@ opaque «보고절차» : World → Entity → Prop
 def «보고절차».delegated : Delegated Unit :=
   { src := "L013670.A25_19.P5", instrument := "기후에너지환경부령", what := "사후관리 계획 점검사항 등 보고 절차 및 필요 사항" }
 
-opaque «연1회이상» : World → Entity → Prop
-
 opaque «사업하게함» : World → Entity → Entity → Prop
 
 opaque «사업대상» : World → Entity → Entity → Prop
@@ -1067,8 +1064,6 @@ opaque «수소용품» : World → Entity → Prop
 
 opaque «수소연료사용시설» : World → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «각호해당» : World → Entity → Entity → Prop
 
 opaque «대통령령정바» : World → Entity → Prop
@@ -1260,8 +1255,6 @@ opaque «안전교육받다(2)» : World → Entity → Entity → Prop
 opaque «고용자(2)» : World → Entity → Entity → Prop
 
 opaque «안전교육수강(2)» : World → Entity → Entity → Prop
-
-opaque «제1항교육대상(1)» : World → Entity → Prop
 
 opaque «안전교육대상범위등(1)» : World → Entity → Prop
 def «안전교육대상범위등(1)».delegated : Delegated Unit :=
@@ -1666,7 +1659,7 @@ def A7_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, k, y) => («기후에너지환경부장관» w x)
     --| 조건: 제7조의2사업 (k 는 제7조의2 각 호의 사업), 효율추진필요 (x 가 사업 k 를 효율적으로 추진하기 위해 필요하다고 인정함), 사업기관 (y 는 국가기관·지방자치단체 및 공공기관), 국공립연구기관 (y 는 국공립연구기관), 고등교육기관 (y 는 고등교육법에 따른 대학 또는 전문대학), 기업부설연구소인정 (y 는 기업부설연구소등의 연구개발 지원에 관한 법률 제7조제1항에 따라 인정받은 기업부설연구소), 산업기술연구조합 (y 는 산업기술연구조합 육성법에 따른 산업기술연구조합), 특정연구기관 (y 는 특정연구기관 육성법에 따른 특정연구기관), 인력자격충족 (y 가 기후에너지환경부령으로 정하는 인력·자격 등을 갖춤), 사업수행인정 (기후에너지환경부장관 x 가 y 에게 수소에너지 관련 사업 수행 가능을 인정함)
-    cond := fun w (x, k, y) => ((«제7조의2사업» w k) ∧ (Sym.evaluative2 "효율적으로 추진하기 위하여 필요하다고 인정하면" "L013670.A7_3.P1" w x k) ∧ ((«사업기관» w y) ∨ («국공립연구기관» w y) ∨ («고등교육기관» w y) ∨ («기업부설연구소인정» w y) ∨ («산업기술연구조합» w y) ∨ («특정연구기관» w y) ∨ ((«인력자격충족» w y) ∧ («사업수행인정» w x y))))
+    cond := fun w (x, k, y) => ((«□사업» (.ref "L013670.A7_2") w k) ∧ (Sym.evaluative2 "효율적으로 추진하기 위하여 필요하다고 인정하면" "L013670.A7_3.P1" w x k) ∧ ((«사업기관» w y) ∨ («국공립연구기관» w y) ∨ («고등교육기관» w y) ∨ («기업부설연구소인정» w y) ∨ («산업기술연구조합» w y) ∨ («특정연구기관» w y) ∨ ((«인력자격충족» w y) ∧ («사업수행인정» w x y))))
     --| 행위: 사업협약 (x 가 y 와 사업 수행 협약을 맺음 (협약 사건으로 쓰지 않고 상태 술어)), 사업수행 (x 는 제1항 각 호의 사업을 수행하는 자)
     act := fun w (x, k, y) => ((«사업협약» w x y) ∧ («사업수행» w y k)) }
 
@@ -1882,7 +1875,7 @@ def A19.N2 : NormB (Entity × Entity) :=
     --| 주체: 시설운영자 (x 는 제1항 각 호의 시설 등을 운영하는 자)
     subject := fun w (y, x) => («시설운영자» w y)
     --| 조건: 제1항요청 (x 는 y 를 제1항에 따라 요청받은 시설운영자)
-    cond := fun w (y, x) => («제1항요청» w y x)
+    cond := fun w (y, x) => («□요청» (.ref "L013670.A19.P1") w y x)
     --| 행위: 제출 (사건 e 는 안전관리규정 c 를 기관 y 에게 제출하는 행위)
     act := fun w (y, x) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e y)) }
 
@@ -1915,7 +1908,7 @@ def A19.N5 : NormB (Entity × Entity) :=
     --| 주체: 시설운영자 (x 는 제1항 각 호의 시설 등을 운영하는 자)
     subject := fun w (y, x) => («시설운영자» w y)
     --| 조건: 제1항요청 (x 는 y 를 제1항에 따라 요청받은 시설운영자), 특별한사유 (특별한 사유)
-    cond := fun w (y, x) => ((«제1항요청» w y x) ∧ ¬ (OT.evaluative "특별한 사유" "L013670.A21.P2" w x))
+    cond := fun w (y, x) => ((«□요청» (.ref "L013670.A19.P1") w y x) ∧ ¬ (OT.evaluative "특별한 사유" "L013670.A21.P2" w x))
     --| 행위: 따름 (사건 e 로 권고 c 에 따르는 행위)
     act := fun w (y, x) => (∃ e : Entity, ((«따름/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e x)) }
 
@@ -3466,7 +3459,7 @@ def A46.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 수소용품제조사업자 (x 는 수소용품 제조사업자 (L013670.A36.P3))
     subject := fun w (x, y, e) => («수소용품제조사업자» w x)
     --| 조건: -
-    cond := fun w (x, y, e) => ((«고용자» w y x) ∧ («제1항교육대상» w y))
+    cond := fun w (x, y, e) => ((«고용자» w y x) ∧ («□교육대상» (.ref "L013670.A46.P1") w y))
     --| 행위: -
     act := fun w (x, y, e) => (∃ e : Entity, ((«안전교육수강» w e y) ∧ Sym.«행위자» w e x)) }
 
@@ -3529,7 +3522,7 @@ def A49.N1 : NormB (Entity × Entity) :=
     --| 행위: 허가취소 (x 는 제49조제1항에 따른 허가 취소 처분), 사업정지제한 (x 의 사업을 정지하거나 제한하는 처분)
     act := fun w (x, i) => ((«허가취소» w i) ∨ («사업정지제한» w i))
     --| 면제: 지위승계상속인 (y 는 수소용품 제조사업자 x 의 지위를 승계한 상속인)
-    exempt := fun w (x, i) => (∃ y : Entity, ((«지위승계상속인» w y i) ∧ («상속개시후6개월» w i))) }
+    exempt := fun w (x, i) => (∃ y : Entity, ((«지위승계상속인» w y i) ∧ («상속개시후□» (.period { months := 6 }) w i))) }
 
 --| 수소경제 육성 및 수소 안전관리에 관한 법률 · L013670.A49.P2 · 규범 N2 (constitutive)
 --| 상속 개시일 또는 결격 발생일부터 6개월 동안 제1항 적용 배제
@@ -3541,7 +3534,7 @@ def A49.N2 : NormB (Entity × Entity) :=
     --| 조건: 지위승계상속인 (y 는 수소용품 제조사업자 x 의 지위를 승계한 상속인), 법인대표결격 (x 는 대표자가 제37조제1호부터 제5호 중 하나에 해당하는 법인)
     cond := fun w (x, y) => ((«지위승계상속인» w y x) ∨ («법인대표결격» w x))
     --| 행위: -
-    act := fun w (x, y) => ¬ («제1항적용» w x) }
+    act := fun w (x, y) => ¬ («□적용» (.ref "L013670.A49.P1") w x) }
 
 --| 수소경제 육성 및 수소 안전관리에 관한 법률 · L013670.A49.P3 · 규범 N3 (power)
 --| 부정등록(제1호) 은 취소 의무; 수입 제한 기간 6개월 이내

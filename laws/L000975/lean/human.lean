@@ -25,6 +25,9 @@ opaque «제시» : World → Entity → Entity → Entity → Prop
 opaque «통지» : World → Entity → Prop
 opaque «회수/1» : World → Entity → Prop
 
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+
 opaque «위험재해방지» : World → Entity → Entity → Prop
 
 opaque «발사» : World → Entity → Prop
@@ -106,10 +109,6 @@ opaque «연장» : World → Entity → Entity → Prop
 opaque «폐업» : World → Entity → Entity → Prop
 
 opaque «휴업기간» : World → Entity → Entity → Prop
-
-opaque «15일이상1년이내» : World → Entity → Prop
-
-opaque «1년이내» : World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
 
@@ -234,8 +233,6 @@ def «행정안전부령방식».delegated : Delegated Unit :=
 opaque «국민» : World → Entity → Prop
 
 opaque «사격행위» : World → Entity → Prop
-
-opaque «14세미만» : World → Entity → Prop
 
 opaque «사격경기용총기석궁예외» : World → Entity → Entity → Prop
 
@@ -497,7 +494,7 @@ def A6_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사격장설치자 (x 는 사격장설치자 (제6조제1항 설치허가를 받은 자))
     subject := fun w (x, i, c) => («사격장설치자» w x)
     --| 조건: 사격장 (사격을 할 수 있도록 시설을 갖춘 특정 장소), 1년이내 (x 는 1년 이내의 기간)
-    cond := fun w (x, i, c) => ((OT.evaluative "사격장" "L000975.A2.I2" w i) ∧ Sym.«행위자» w c x ∧ Sym.«대상» w c i ∧ («1년이내» w c))
+    cond := fun w (x, i, c) => ((OT.evaluative "사격장" "L000975.A2.I2" w i) ∧ Sym.«행위자» w c x ∧ Sym.«대상» w c i ∧ (Quantity.denotes w c (.bound .le (.period { years := 1 }))))
     --| 행위: 휴업가능 (x 가 사격장 i 를 1년 이내의 범위에서 휴업할 수 있다), 휴업 (사건 c 로 사격장 i 를 휴업함)
     act := fun w (x, i, c) => ((«휴업가능» w x i) ∧ («휴업» w c i))
     --| 면제: 정당사유 (휴업기간 연장을 정당화하는 사유)
@@ -511,7 +508,7 @@ def A6_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사격장설치자 (x 는 사격장설치자 (제6조제1항 설치허가를 받은 자))
     subject := fun w (x, i, e) => («사격장설치자» w x)
     --| 조건: 사격장 (사격을 할 수 있도록 시설을 갖춘 특정 장소), 폐업 (사건 c 로 사격장 i 를 폐업함), 휴업기간 (c 는 사격장 i 의 휴업 기간), 15일이상1년이내 (x 는 15일 이상 1년 이내의 기간)
-    cond := fun w (x, i, e) => ((OT.evaluative "사격장" "L000975.A2.I2" w i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ c : Entity, ((«폐업» w c i) ∨ (∃ c : Entity, ((«휴업기간» w c i) ∧ («15일이상1년이내» w c))))))
+    cond := fun w (x, i, e) => ((OT.evaluative "사격장" "L000975.A2.I2" w i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ c : Entity, ((«폐업» w c i) ∨ (∃ c : Entity, ((«휴업기간» w c i) ∧ («□□» (.bound .ge (.period { days := 15 })) (.bound .le (.period { years := 1 })) w c))))))
     --| 행위: 신고 (x 는 신고 행위), 허가관청, 행정안전부령방식
     act := fun w (x, i, e) => (∃ y : Entity, (∃ e : Entity, ((«신고/2» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («허가관청» w y) ∧ («행정안전부령방식» w e)))) }
 
@@ -615,7 +612,7 @@ def A10_2.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 사격장 (사격을 할 수 있도록 시설을 갖춘 특정 장소), 사격후 (k 는 사격이 끝난 뒤의 시점 또는 상태), 잔류화약등 (c 는 사격 k 후 남은 화약 등), 사격장내잔류 (c 가 사격장 l 안에 남아 있음)
     cond := fun w (x, l, k, c, a) => ((OT.evaluative "사격장" "L000975.A2.I2" w l) ∧ («사격후» w k) ∧ («잔류화약등» w c k) ∧ («사격장내잔류» w c l))
     --| 행위: 안전점검 (e 는 사격장 l 에 대한 안전점검 실시 사건), 월1회이상 (사건 a 가 사건 e 를 포함하는 월 단위 기간 안에서 1회 이상 일어남)
-    act := fun w (x, l, k, c, a) => (∃ e : Entity, ((«안전점검» w e l) ∧ Sym.«행위자» w e x ∧ (Sym.timely "월 1회 이상" "L000975.A10_2" w a e))) }
+    act := fun w (x, l, k, c, a) => (∃ e : Entity, ((«안전점검» w e l) ∧ Sym.«행위자» w e x ∧ («□» (.bound .ge (.freq 1 { months := 1 })) w a e))) }
 
 --| 사격 및 사격장 안전관리에 관한 법률 · L000975.A11.P1 · 규범 N1 (obligation)
 def A11.N1 : NormB (Entity × Entity) :=
@@ -698,7 +695,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사격장설치자 (x 는 사격장설치자 (제6조제1항 설치허가를 받은 자))
     subject := fun w (x, y, e) => («사격장설치자» w x)
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 14세미만 (x 는 14세 미만인 사람), 체육회가맹경기단체선수 (x 는 「국민체육진흥법」 제33조 대한체육회에 가맹된 사격 또는 석궁 관련 경기단체에 선수로 등록된 사람), 초중학교선수단소속 (x 는 「초ㆍ중등교육법」 제2조 초등학교와 중학교의 사격 또는 석궁 관련 선수단에 소속된 사람), 심신상실자 (x 는 심신상실자), 중증장애사리분별무능력자, 음주자 (x 는 음주자), 위해우려자 (위해를 발생하게 할 우려가 있는 사람)
-    cond := fun w (x, y, e) => ((«사람» w y) ∧ ((«14세미만» w y) ∨ («체육회가맹경기단체선수» w y) ∨ («초중학교선수단소속» w y) ∨ («심신상실자» w y) ∨ («중증장애사리분별무능력자» w y) ∨ («음주자» w y) ∨ (OT.evaluative "위해를 발생하게 할 우려가 있는 사람" "L000975.A13.I4" w y)))
+    cond := fun w (x, y, e) => ((«사람» w y) ∧ ((Quantity.ageIs .lt 14 w y) ∨ («체육회가맹경기단체선수» w y) ∨ («초중학교선수단소속» w y) ∨ («심신상실자» w y) ∨ («중증장애사리분별무능력자» w y) ∨ («음주자» w y) ∨ (OT.evaluative "위해를 발생하게 할 우려가 있는 사람" "L000975.A13.I4" w y)))
     --| 행위: 사격하게함 (사건 e 에서 행위자 x 가 사람 y 에게 사격을 하게 함, 대상(e,사격))
     act := fun w (x, y, e) => (∃ e : Entity, («사격하게함» w e x y))
     --| 면제: 사격행위 (e 는 총기 또는 석궁을 사용하여 실탄 또는 화살 등을 발사하는 행위), 사격경기용총기석궁예외 (사건 e 가 사격경기용 총기 또는 석궁으로 한 사격이고 행위자 x 가 가목 또는 나목에 해당)
@@ -852,7 +849,8 @@ def A22.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e k : Entity, (Sym.NormB.violatedBy A4.N1 w (x, e, k)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 사격 및 사격장 안전관리에 관한 법률 · L000975.A22.I2 · 징역 (필수, 법원)
 def A22.I2 : SanctionB :=
@@ -862,7 +860,8 @@ def A22.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ b k : Entity, (Sym.NormB.unlicensed A6.N1 w (x, b, k)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 사격 및 사격장 안전관리에 관한 법률 · L000975.A22.I3 · 징역 (필수, 법원)
 def A22.I3 : SanctionB :=
@@ -872,7 +871,8 @@ def A22.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ b k : Entity, (Sym.NormB.unlicensed A6.N2 w (x, b, k)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 사격 및 사격장 안전관리에 관한 법률 · L000975.A23.I1 · 벌금 (필수, 법원)
 def A23.I1 : SanctionB :=
@@ -882,7 +882,8 @@ def A23.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A9.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 사격 및 사격장 안전관리에 관한 법률 · L000975.A23.I2 · 벌금 (필수, 법원)
 def A23.I2 : SanctionB :=
@@ -892,7 +893,8 @@ def A23.I2 : SanctionB :=
     --| 부과 요건: 업무시작 (x 가 검사 합격 전에 사격장 업무를 시작하는 사건), 시설사용 (x 가 검사 합격 전에 시설ㆍ설비를 사용하는 사건)
     trigger := fun w x => (∃ e : Entity, ((«업무시작» w e x) ∨ (∃ e : Entity, («시설사용» w e x))))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 사격 및 사격장 안전관리에 관한 법률 · L000975.A23.I3 · 벌금 (필수, 법원)
 def A23.I3 : SanctionB :=
@@ -902,7 +904,8 @@ def A23.I3 : SanctionB :=
     --| 부과 요건: 사격장관리자선임위반 (x 가 사격장마다 관리자를 두지 아니한 사건)
     trigger := fun w x => (∃ e : Entity, («사격장관리자선임위반» w e x))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 사격 및 사격장 안전관리에 관한 법률 · L000975.A23.I4 · 벌금 (필수, 법원)
 def A23.I4 : SanctionB :=
@@ -912,6 +915,7 @@ def A23.I4 : SanctionB :=
     --| 부과 요건: 사격하게함 (사건 e 에서 행위자 x 가 사람 y 에게 사격을 하게 함, 대상(e,사격)), 사격제한자 (y 는 사격이 제한되는 사람)
     trigger := fun w x => (∃ e y : Entity, ((«사격하게함» w e x y) ∧ («사격제한자» w y)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 end Lawlean.Sym.L000975

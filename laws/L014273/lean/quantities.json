@@ -1,0 +1,372 @@
+{
+ "counts": {
+  "ceilings_differ": 3,
+  "ceilings_no_model_cap": 1,
+  "ordinal": 1,
+  "ref_unresolved": 1,
+  "typed": 13,
+  "typed_generic": 13
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A20.N1",
+   "model_won": [],
+   "rule_won": [],
+   "src": "L014273.A20",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A21.P1",
+   "model_won": [
+    3000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L014273.A21.P1",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A21.P2",
+   "model_won": [
+    3000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L014273.A21.P2",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A21.P3",
+   "model_won": [
+    3000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L014273.A21.P3",
+   "status": "differ"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "직위이탈1년이내",
+   "owner": "def:결격자",
+   "src": "L014273.A4",
+   "status": "typed",
+   "stem": "직위이탈□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "국공무원법33조해당",
+   "owner": "def:결격자",
+   "ref": {
+    "art": 33,
+    "law_unresolved": true
+   },
+   "src": "L014273.A4",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조제3항적용",
+   "owner": "A8.N2",
+   "src": "L014273.A8.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014273.A9.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조제4항적용",
+   "owner": "A8.N2",
+   "src": "L014273.A8.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014273.A9.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11조적용",
+   "owner": "A8.N2",
+   "src": "L014273.A8.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014273.A11"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제12조적용",
+   "owner": "A8.N2",
+   "src": "L014273.A8.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014273.A12"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조제3항적용",
+   "owner": "A8.N2",
+   "src": "L014273.A8.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014273.A9.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조제4항적용",
+   "owner": "A8.N2",
+   "src": "L014273.A8.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014273.A9.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11조적용",
+   "owner": "A8.N2",
+   "src": "L014273.A8.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014273.A11"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제12조적용",
+   "owner": "A8.N2",
+   "src": "L014273.A8.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014273.A12"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2조사건",
+   "owner": "A9.N2",
+   "src": "L014273.A9.P2",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014273.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2조사건",
+   "owner": "A9.N3",
+   "src": "L014273.A9.P2",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014273.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조위반",
+   "owner": "A15.N1",
+   "src": "L014273.A15.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014273.A8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제7조제6항경우",
+   "owner": "A15.N5",
+   "src": "L014273.A15.P3",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014273.A7.P6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1심재판",
+   "owner": "A18.N2",
+   "src": "L014273.A18.P2",
+   "status": "ordinal"
+  }
+ ]
+}

@@ -1,26 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T100bunui30",
-   "term": "<<100분의30>>"
-  },
-  {
-   "ident": "T14il",
-   "term": "<<14일>>"
-  },
-  {
-   "ident": "T15il",
-   "term": "<<15일>>"
-  },
-  {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
-  },
-  {
-   "ident": "T20bae",
-   "term": "<<20배>>"
-  },
-  {
    "ident": "T2deungbunchogwa",
    "term": "<<2등분초과>>"
   },
@@ -35,6 +15,30 @@
   {
    "ident": "DelegatedSeungin",
    "term": "<<delegated_승인>>"
+  },
+  {
+   "ident": "QBoheomryo",
+   "term": "<<□보험료>>"
+  },
+  {
+   "ident": "QUi",
+   "term": "<<□의>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJingsugeum",
+   "term": "<<□징수금>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHaejibalsaeng",
+   "term": "<<□해지발생>>"
   },
   {
    "ident": "Gasangeum",
@@ -305,8 +309,8 @@
    "term": "<<고용개시>>"
   },
   {
-   "ident": "Goyonggaesi65seihu",
-   "term": "<<고용개시65세이후>>"
+   "ident": "GoyonggaesiQIhu",
+   "term": "<<고용개시□이후>>"
   },
   {
    "ident": "Goyonggaesisingo",
@@ -657,12 +661,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan3nyeon",
-   "term": "<<기간3년>>"
-  },
-  {
-   "ident": "Gigan3nyeon1",
-   "term": "<<기간3년/1>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Giganjeongham",
@@ -773,8 +773,8 @@
    "term": "<<납부기한경과>>"
   },
   {
-   "ident": "Napbugihandaeumnal1nyeongyeonggwa",
-   "term": "<<납부기한다음날1년경과>>"
+   "ident": "NapbugihandaeumnalQGyeonggwa",
+   "term": "<<납부기한다음날□경과>>"
   },
   {
    "ident": "Napbugihanbyeongyeong",
@@ -1199,10 +1199,6 @@
   {
    "ident": "Migoyonggigan",
    "term": "<<미고용기간>>"
-  },
-  {
-   "ident": "Misayongcheotnal1nyeon",
-   "term": "<<미사용첫날1년>>"
   },
   {
    "ident": "Minbeopjunyong",
@@ -1953,10 +1949,6 @@
    "term": "<<산업재해보상보험및예방심의위원회심의>>"
   },
   {
-   "ident": "Saneopjaehaebosangboheombeopje37joje4hanghaedang",
-   "term": "<<산업재해보상보험법제37조제4항해당>>"
-  },
-  {
    "ident": "Sanjaenomujegongja",
    "term": "<<산재노무제공자>>"
   },
@@ -2081,8 +2073,8 @@
    "term": "<<성립신고해태>>"
   },
   {
-   "ident": "Seongriphu3nyeonmigyeonggwa",
-   "term": "<<성립후3년미경과>>"
+   "ident": "SeongriphuQMigyeonggwa",
+   "term": "<<성립후□미경과>>"
   },
   {
    "ident": "Seongmyeongjuso",
@@ -3121,36 +3113,12 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je13joboheomryo",
-   "term": "<<제13조보험료>>"
-  },
-  {
-   "ident": "Je17jodeungttareum",
-   "term": "<<제17조등따름>>"
-  },
-  {
-   "ident": "Je18joje2hangui",
-   "term": "<<제18조제2항의>>"
-  },
-  {
-   "ident": "Je26jojingsugeum",
-   "term": "<<제26조징수금>>"
-  },
-  {
    "ident": "Je2chanapbuuimu",
    "term": "<<제2차납부의무>>"
   },
   {
    "ident": "Je2chanapbuuimuja",
    "term": "<<제2차납부의무자>>"
-  },
-  {
-   "ident": "Je3hanghaejibalsaeng",
-   "term": "<<제3항해지발생>>"
-  },
-  {
-   "ident": "Je41jojeokyong",
-   "term": "<<제41조적용>>"
   },
   {
    "ident": "Jegong",
@@ -3513,10 +3481,6 @@
    "term": "<<체납총액500만원이상>>"
   },
   {
-   "ident": "Chenaphoetsu3hoeisang",
-   "term": "<<체납횟수3회이상>>"
-  },
-  {
    "ident": "Chogwa",
    "term": "<<초과>>"
   },
@@ -3533,8 +3497,8 @@
    "term": "<<초과액반환>>"
   },
   {
-   "ident": "Chongaek5cheonmanwonisang",
-   "term": "<<총액5천만원이상>>"
+   "ident": "ChongaekQ",
+   "term": "<<총액□>>"
   },
   {
    "ident": "Choecho",

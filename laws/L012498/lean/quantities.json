@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조지정학교",
+   "owner": "def:특수외국어전문교육기관",
+   "src": "L012498.A2.I4",
+   "status": "typed",
+   "stem": "□지정학교",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012498.A8"
+    }
+   ]
+  }
+ ]
+}

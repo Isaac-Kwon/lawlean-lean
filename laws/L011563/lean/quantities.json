@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항의료지원",
+   "owner": "A10.N2",
+   "src": "L011563.A10.P2",
+   "status": "typed",
+   "stem": "□의료지원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011563.A10.P1"
+    }
+   ]
+  }
+ ]
+}

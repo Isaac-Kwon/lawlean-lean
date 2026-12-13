@@ -20,7 +20,6 @@ opaque Gijun : World → Entity → Entity → Entity → Prop
 opaque Seonpo : World → Entity → Entity → Prop
 opaque Immyeong1 : World → Entity → Prop
 opaque Jeokyong : World → Entity → Entity → Prop
-opaque Je9joje3hangbalsaeng : World → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Jigeuptongjiseo1 : World → Entity → Prop
 opaque Jiphoeyogu1 : World → Entity → Prop
@@ -30,6 +29,8 @@ opaque Tonggo1 : World → Entity → Prop
 opaque Tongbo1 : World → Entity → Prop
 opaque Haengjeonganjeonbujanggwan : World → Entity → Prop
 opaque Hyeongeumjigeup1 : World → Entity → Prop
+
+opaque QBalsaeng : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
 
@@ -532,7 +533,7 @@ def A9_2.N1 : NormB (Entity × Entity) :=
   { src := "L000921.A9_2.P1"
     kind := .obligation
     subject := fun w (x, i) => (Gukga w x)
-    cond := fun w (x, i) => ((Sonsil w i) ∧ (Je9joje3hangbalsaeng w i))
+    cond := fun w (x, i) => ((Sonsil w i) ∧ (QBalsaeng (.ref "L000921.A9.P3") w i))
     act := fun w (x, i) => (OT.evaluative "정당한 보상" "L000921.A9_2.P1" w i)
     exempt := fun w (x, i) => (Gyojeonsangtae w i) }
 

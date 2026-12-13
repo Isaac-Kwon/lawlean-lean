@@ -33,6 +33,8 @@ opaque Pyosi : World → Entity → Prop
 opaque Pigoin1 : World → Entity → Prop
 opaque Heoga1 : World → Entity → Prop
 
+opaque QGijun : Quantity.Value → World → Entity → Prop
+
 opaque Jungdaeseonggoryeo : World → Entity → Prop
 
 opaque Teukryemokjeok : World → Entity → Prop
@@ -180,8 +182,6 @@ opaque Samubundamuigyeol : World → Entity → Prop
 opaque Daebeopwonyegyu : World → Entity → Prop
 
 opaque Guseongpilyosahang : World → Entity → Prop
-
-opaque Je1hanggijun : World → Entity → Prop
 
 opaque Maryeonsijeom : World → Entity → Entity → Prop
 
@@ -380,8 +380,8 @@ def A8.N2 : NormB (Entity) :=
   { src := "L015020.A8.P2"
     kind := .declaration
     subject := fun w x => (Samubundamwiwonhoe w x)
-    cond := fun w x => (Je1hanggijun w x)
-    act := fun w x => (∃ e : Entity, ((Samubundam w e) ∧ Sym.Actor w e x ∧ (Sym.timely "1주 내에" "L015020.A8.P2" w e x))) }
+    cond := fun w x => (QGijun (.ref "L015020.A8.P1") w x)
+    act := fun w x => (∃ e : Entity, ((Samubundam w e) ∧ Sym.Actor w e x ∧ (Quantity.span .le ({ weeks := 1 }) w e x))) }
 
 def A8.N3 : NormB (Entity × Entity) :=
   { src := "L015020.A8.P2"

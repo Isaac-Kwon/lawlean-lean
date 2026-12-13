@@ -1,0 +1,35 @@
+{
+ "counts": {
+  "kept_kind": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간1년",
+   "owner": "def:위촉위원임기1년",
+   "src": "L001972.A4",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "위촉위원임기1년",
+   "owner": "A4.N2",
+   "src": "L001972.A4.P2",
+   "status": "kept_kind"
+  }
+ ]
+}

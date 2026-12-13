@@ -1,0 +1,187 @@
+{
+ "counts": {
+  "kept_kind": 1,
+  "typed": 10,
+  "typed_generic": 10
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "준비기간상한10년",
+   "owner": "A9.N3",
+   "src": "L001854.A9.P2",
+   "status": "typed",
+   "stem": "준비기간상한□",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "신고기한30일",
+   "owner": "A9.N5",
+   "src": "L001854.A9.P4",
+   "status": "typed",
+   "stem": "신고기한□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "신고기한7일",
+   "owner": "A16_2.N6",
+   "src": "L001854.A16_2.P5",
+   "status": "typed",
+   "stem": "신고기한□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "조사7일전",
+   "owner": "A22.N4",
+   "src": "L001854.A22.P3",
+   "status": "typed",
+   "stem": "조사□전",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "유예기간6개월",
+   "owner": "A31_2.N3",
+   "src": "L001854.A31_2.P3",
+   "status": "typed",
+   "stem": "유예기간□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제43조해당",
+   "owner": "A33.N5",
+   "src": "L001854.A33.P3",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001854.A43"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제49조사업",
+   "owner": "A51.N1",
+   "src": "L001854.A51.P1",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001854.A49"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기3년",
+   "owner": "A54.N3",
+   "src": "L001854.A54.P3",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "발전설비용량50만kW이하",
+   "owner": "A92_2.N1",
+   "src": "L001854.A92_2.P1",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "징역3년이하",
+   "owner": "A101.N1",
+   "src": "L001854.A101",
+   "status": "typed",
+   "stem": "징역□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "벌금3천만원이하",
+   "owner": "A101.N1",
+   "src": "L001854.A101",
+   "status": "typed",
+   "stem": "벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 30000000
+     }
+    }
+   ]
+  }
+ ]
+}

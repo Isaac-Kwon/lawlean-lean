@@ -1,0 +1,71 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "undeclared",
+   "name": "범죄수익은닉법제4조단서",
+   "owner": "A4.N1",
+   "ref": {
+    "art": 4,
+    "law_unresolved": true
+   },
+   "src": "L010725.A4.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3조몰수",
+   "owner": "A4.N3",
+   "src": "L010725.A4.P3",
+   "status": "typed",
+   "stem": "□몰수",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010725.A3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2조3호가목해당",
+   "owner": "A6.N2",
+   "src": "L010725.A6.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010725.A2.I3.S1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2조3호가목해당",
+   "owner": "A6.N3",
+   "src": "L010725.A6.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010725.A2.I3.S1"
+    }
+   ]
+  }
+ ]
+}

@@ -201,8 +201,6 @@ opaque Uigyeonsuryeom : World → Entity → Entity → Prop
 
 opaque Gwangyejunganghaengjeonggigwan : World → Entity → Prop
 
-opaque T5nyeonjugi : World → Entity → Entity → Prop
-
 opaque Gibongyehoekpohamsahang : World → Entity → Entity → Prop
 
 opaque Yeongansihaenggyehoek : World → Entity → Prop
@@ -386,8 +384,6 @@ opaque Giyeo : World → Entity → Entity → Prop
 opaque Gasanjeombuyeo : World → Entity → Entity → Prop
 
 opaque Gyoyuksilsi : World → Entity → Entity → Prop
-
-opaque Je12josimuiwiwonhoe : World → Entity → Prop
 
 opaque Jinggyewiwonhoe : World → Entity → Prop
 

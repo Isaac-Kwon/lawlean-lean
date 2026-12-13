@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013783
 open Lawlean Lawlean.Sym
 
-opaque «1개월이상» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
 opaque «결정고시/1» : World → Entity → Prop
@@ -50,7 +48,6 @@ opaque «입지선정요청/1» : World → Entity → Prop
 opaque «입지선정위원회» : World → Entity → Prop
 opaque «입지후보지선정계획수립/1» : World → Entity → Prop
 opaque «적립/1» : World → Entity → Prop
-opaque «제31조1항2호» : World → Entity → Prop
 opaque «조성» : World → Entity → Prop
 opaque «주민/2» : World → Entity → Entity → Prop
 opaque «주민지원사항이행» : World → Entity → Prop
@@ -1083,7 +1080,7 @@ def A10.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 입지선정됨 (k 는 입지가 선정된 사건), 입지선정 (c 는 사건 k 로 선정된 공공폐자원관리시설 입지), 결정고시 (사건 e 는 입지 c 의 결정ㆍ고시 행위)
     cond := fun w (x, k, c, e) => ((«입지선정됨» w k) ∧ («입지선정» w k c) ∧ («결정고시» w e c) ∧ Sym.«행위자» w e x)
     --| 행위: 누구든지 (x 는 누구든지(모든 사람)), 열람 (사건 e 는 도면 c 의 열람 허용 행위), 도면열람기간 (사건 e 의 열람 기간이 1개월 이상임)
-    act := fun w (x, k, c, e) => (∀ y : Entity, ((«누구든지» w y) → (∃ e2 : Entity, ((«열람» w e2 c) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ (∃ auto3 : Entity, ((«1개월이상» w auto3) ∧ («도면열람기간» w e2 auto3))))))) }
+    act := fun w (x, k, c, e) => (∀ y : Entity, ((«누구든지» w y) → (∃ e2 : Entity, ((«열람» w e2 c) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.bound .ge (.period { months := 1 }))) ∧ («도면열람기간» w e2 auto3))))))) }
 
 --| 공공폐자원관리시설의 설치ㆍ운영 및 주민지원 등에 관한 특별법 · L013783.A10.P1 · 규범 N3 (declaration)
 --| 또한 같다 — 제1항 의무(결정ㆍ고시 및 1개월 열람)를 중요 사항 변경에도 동일 적용
@@ -1204,7 +1201,7 @@ def A14.N4 : NormB (Entity × Entity) :=
     --| 조건: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     cond := fun w (g, e) => (∃ m : Entity, ((«기후에너지환경부장관» w m) ∧ («협의요청받음» w m g)))
     --| 행위: 의견제출 (사건 e 에서 협의 요청에 따른 의견을 제출하였다)
-    act := fun w (g, e) => (∃ e2 : Entity, ((«의견제출/1» w e2) ∧ Sym.«행위자» w e2 g ∧ (∃ auto5 : Entity, ((«30일» w auto5) ∧ («기간내» w e2 auto5)))))
+    act := fun w (g, e) => (∃ e2 : Entity, ((«의견제출/1» w e2) ∧ Sym.«행위자» w e2 g ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { days := 30 })) ∧ («기간내» w e2 auto5)))))
     --| 면제: -
     exempt := fun w (g, e) => False }
 
@@ -1568,7 +1565,7 @@ def A30.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 투자주민 (x 는 제1항에 따라 투자한 주민)
     subject := fun w (x, y, c) => («투자주민» w x)
     --| 조건: 운영이익금 (c 는 제31조제1항제2호에 따른 운영이익금)
-    cond := fun w (x, y, c) => ((«운영이익금» w c) ∧ («제31조1항2호» w c))
+    cond := fun w (x, y, c) => ((«운영이익금» w c) ∧ (Quantity.denotes w c (.ref "L013783.A31.P1.I2")))
     --| 행위: 지급받다 (사건 e 에서 x 가 y 로부터 c 를 지급받는다)
     act := fun w (x, y, c) => (∃ e : Entity, («지급받다/4» w e x y c)) }
 
@@ -1828,7 +1825,8 @@ def A41.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A13.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 공공폐자원관리시설의 설치ㆍ운영 및 주민지원 등에 관한 특별법 · L013783 · 간주 «계획관리지역 지정 및 도시군계획시설 결정»
 def A12.N1 : Deeming :=

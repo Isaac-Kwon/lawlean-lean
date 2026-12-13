@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014150
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «거침» : World → Entity → Entity → Prop
 opaque «결성/1» : World → Entity → Prop
 opaque «경비지원/1» : World → Entity → Prop
@@ -78,7 +77,6 @@ opaque «자료제출요구/3» : World → Entity → Entity → Entity → Pro
 opaque «재정지원중단/1» : World → Entity → Prop
 opaque «정책결정참여/3» : World → Entity → Entity → Entity → Prop
 opaque «정책정보제공/3» : World → Entity → Entity → Entity → Prop
-opaque «제1항제3호업무» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
 opaque «조사결과/2» : World → Entity → Entity → Prop
 opaque «조성됨» : World → Entity → Entity → Prop
@@ -93,6 +91,9 @@ opaque «해촉/1» : World → Entity → Prop
 opaque «협의요청/1» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 opaque «활동방해/1» : World → Entity → Prop
+
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «통지받은날□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «예술창작표현자유» : World → Entity → Prop
 
@@ -700,8 +701,6 @@ opaque «시정방안요청» : World → Entity → Entity → Entity → Prop
 
 opaque «시정방안준수» : World → Entity → Entity → Prop
 
-opaque «통지받은날10일» : World → Entity → Entity → Prop
-
 opaque «문화부관련시정» : World → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
@@ -724,8 +723,6 @@ opaque «통보대상자» : World → Entity → Entity → Prop
 opaque «성폭력위반유죄확정» : World → Entity → Entity → Prop
 
 opaque «통보배제대상» : World → Entity → Entity → Prop
-
-opaque «5년이내» : World → Entity → Entity → Prop
 
 opaque «대통령령위임사항» : World → Entity → Prop
 def «대통령령위임사항».delegated : Delegated Unit :=
@@ -1679,7 +1676,7 @@ def A22.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 위원의 임기 기간 y)
-    act := fun w x => (∃ auto5 : Entity, ((«2년» w auto5) ∧ («임기» w x auto5))) }
+    act := fun w x => (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 2 })) ∧ («임기» w x auto5))) }
 
 --| 예술인의 지위와 권리의 보장에 관한 법률 · L014150.A22.P1 · 규범 N2 (permission)
 --| 한 차례만 연임 가능
@@ -1689,7 +1686,7 @@ def A22.N2 : NormB (Entity) :=
     --| 주체: 위원 (x 는 위원회의 위원)
     subject := fun w x => («위원» w x)
     --| 조건: 임기 (x 위원의 임기 기간 y)
-    cond := fun w x => (∃ auto6 : Entity, ((«2년» w auto6) ∧ («임기» w x auto6)))
+    cond := fun w x => (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 2 })) ∧ («임기» w x auto6)))
     --| 행위: 연임가능 (x 위원이 한 차례 연임할 수 있다)
     act := fun w x => («연임가능» w x) }
 
@@ -1873,7 +1870,7 @@ def A27.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호관 (x 는 소속 공무원으로서 문화체육관광부장관이 예술인보호관으로 지정한 사람)
     subject := fun w (x, y, w') => («보호관» w x)
     --| 조건: 업무 (x 는 보호관이 수행하는 업무), 수행 (x 가 업무 y 를 수행함)
-    cond := fun w (x, y, w') => ((«업무» w y) ∧ («수행» w x y) ∧ («제1항제3호업무» w y))
+    cond := fun w (x, y, w') => ((«업무» w y) ∧ («수행» w x y) ∧ («□업무» (.ref "L014150.A27.P1.I3") w y))
     --| 행위: 심의의결 (사건 e 로 위원회 x 가 사항 c 를 심의ㆍ의결하는 행위), 위원회 (x 는 예술인 권리보장 및 성희롱ㆍ성폭력 피해구제 위원회 (약칭 위원회))
     act := fun w (x, y, w') => (∃ c : Entity, ((«심의의결» w w' y) ∧ («위원회» w w') ∧ («거침» w x c))) }
 
@@ -2193,7 +2190,7 @@ def A33.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 통지받음 (y 가 통지 e 를 받음)
     cond := fun w (y, c, a, e) => ((«권고받음» w y c) ∧ («통지받음» w y a))
     --| 행위: 수락여부통지 (사건 e 로 x 가 y 에게 수락 여부를 통지), 통지받은날10일 (사건 a 가 통지받은 날부터 10일 이내에 있음)
-    act := fun w (y, c, a, e) => (∃ x : Entity, (∃ f : Entity, ((«수락여부통지» w f y x) ∧ («통지받은날10일» w a f)))) }
+    act := fun w (y, c, a, e) => (∃ x : Entity, (∃ f : Entity, ((«수락여부통지» w f y x) ∧ («통지받은날□» (.period { days := 10 }) w a f)))) }
 
 --| 예술인의 지위와 권리의 보장에 관한 법률 · L014150.A33.P3 · 규범 N3 (obligation)
 --| 수락한 국가기관등·예술지원기관·예술사업자
@@ -2240,7 +2237,7 @@ def A35.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 예술사업자 (예술인의 예술 활동을 기획·제작·유통하는 것을 업으로 하여 예술인과 계약을 체결한 자), 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 통보대상자 (y 는 문화체육관광부장관의 통보 대상이 된 자 (시정명령 불이행자 또는 예술사업자)), 성폭력위반유죄확정 (y 는 제16조제2항·제3항을 위반하여 성폭력으로 유죄 판결이 확정된 사람), 통보배제대상 (문화체육관광부장관이 재정지원 중단·배제를 통보한 사람 y)
     cond := fun w (x, y, e) => (((«예술사업자» w y) ∨ («사람» w y)) ∧ ((«통보대상자» w y x) ∨ ((«성폭력위반유죄확정» w y x) ∧ («통보배제대상» w y x))))
     --| 행위: 재정지원중단 (행위자 x 가 상대 y 에 대해 재정지원을 중단 또는 배제하는 사건 e), 재정지원 (x 는 재정지원(예술사업자·사람에 대한 재정 지원)), 5년이내 (사건 e 의 기간이 5년 이내의 범위에 있음)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«재정지원중단/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto12 : Entity, ((«재정지원» w auto12) ∧ Sym.«대상» w e auto12)) ∧ («5년이내» w e y)))
+    act := fun w (x, y, e) => (∃ e : Entity, ((«재정지원중단/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto12 : Entity, ((«재정지원» w auto12) ∧ Sym.«대상» w e auto12)) ∧ (Quantity.span .le ({ years := 5 }) w e y)))
     --| 면제: -
     exempt := fun w (x, y, e) => False }
 

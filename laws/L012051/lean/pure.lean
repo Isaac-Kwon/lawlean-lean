@@ -90,8 +90,6 @@ opaque Poham : World → Entity → Entity → Prop
 
 opaque Pohamsahang : World → Entity → Prop
 
-opaque Jugi4nyeon : World → Entity → Entity → Prop
-
 opaque Chamyeoganeunghageham : World → Entity → Entity → Prop
 
 opaque Jaryojechul : World → Entity → Prop
@@ -369,7 +367,7 @@ def A6.N1 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e, b) => (Munhwacheyukgwangwangbujanggwan w x)
     cond := fun w (x, e, b) => True
-    act := fun w (x, e, b) => (∃ b : Entity, ((Gibongyehoek w b) ∧ (Surip w e b) ∧ Sym.Actor w e x ∧ (Jugi4nyeon w e b))) }
+    act := fun w (x, e, b) => (∃ b : Entity, ((Gibongyehoek w b) ∧ (Surip w e b) ∧ Sym.Actor w e x ∧ (Quantity.span .le ({ years := 4 }) w e b))) }
 
 def A6.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L012051.A6.P2.I1"

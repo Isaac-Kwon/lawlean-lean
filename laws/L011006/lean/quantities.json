@@ -1,0 +1,81 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_denotes": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ext",
+   "name": "제42조제2호",
+   "owner": "A49_2.N1",
+   "src": "L011006.A49_2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011006.A42.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ext",
+   "name": "제43조",
+   "owner": "A49_2.N1",
+   "src": "L011006.A49_2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011006.A43"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기한2012년12월31일",
+   "owner": "A49_2.N1",
+   "src": "L011006.A49_2",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "day": 31,
+     "month": 12,
+     "t": "date",
+     "year": 2012
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항및제2항에따름",
+   "owner": "A52.N2",
+   "src": "L011006.A52.P3",
+   "status": "typed",
+   "stem": "□및□에따름",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011006.A52.P1"
+    },
+    {
+     "t": "ref",
+     "uid": "L011006.A52.P2"
+    }
+   ]
+  }
+ ]
+}

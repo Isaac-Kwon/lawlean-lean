@@ -1,0 +1,77 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "index": 1,
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ]
+   ],
+   "id": "A36.N1",
+   "model_won": [
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L015055.A36",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "회계연도개시1개월전",
+   "owner": "A15.N1",
+   "src": "L015055.A15",
+   "status": "typed",
+   "stem": "회계연도개시□전",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "열람기간14일",
+   "owner": "A28.N4",
+   "src": "L015055.A28.P2",
+   "status": "typed",
+   "stem": "열람기간□",
+   "values": [
+    {
+     "days": 14,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "대통령령사무2",
+   "owner": "A34.N4",
+   "src": "L015055.A34.P4",
+   "status": "index"
+  }
+ ]
+}

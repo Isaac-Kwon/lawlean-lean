@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012437
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «개선권고불이행/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
@@ -64,6 +63,8 @@ opaque «징수» : World → Entity → Prop
 opaque «특별규정» : World → Entity → Prop
 opaque «포상지급/1» : World → Entity → Prop
 opaque «활용가능/1» : World → Entity → Prop
+
+opaque «□죄» : Quantity.Value → World → Entity → Prop
 
 opaque «체계적보호» : World → Entity → Entity → Prop
 
@@ -562,10 +563,6 @@ opaque «음모» : World → Entity → Prop
 
 opaque «예비음모» : World → Entity → Prop
 
-opaque «제21조1항죄» : World → Entity → Prop
-
-opaque «제21조2항죄» : World → Entity → Prop
-
 opaque «처벌» : World → Entity → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
@@ -678,7 +675,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, i) => True
     --| 행위: 수립 (사건 e 로 x 가 y 를 수립), 종합계획 (x 는 방위산업기술 보호에 관한 종합계획)
-    act := fun w (x, e, i) => (∃ e : Entity, ((«수립» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («종합계획» w i) ∧ (∃ auto2 : Entity, ((«5년» w auto2) ∧ («주기» w e auto2))))) }
+    act := fun w (x, e, i) => (∃ e : Entity, ((«수립» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («종합계획» w i) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 5 })) ∧ («주기» w e auto2))))) }
 
 --| 방위산업기술 보호법 · L012437.A4.P2 · 규범 N2 (obligation)
 --| 수립 시 위원회 심의를 거쳐야 함
@@ -1582,9 +1579,10 @@ def A22.P1 : SanctionB :=
     --| 주체: 예비음모 (x 는 제21조 죄를 범할 목적으로 예비 또는 음모한 사람)
     subject := fun w x => («예비음모» w x)
     --| 부과 요건: 예비음모 (x 는 제21조 죄를 범할 목적으로 예비 또는 음모한 사람), 제21조1항죄 (방위산업기술 외국 사용 인식 행위 죄 (제21조제1항))
-    trigger := fun w x => ((«예비음모» w x) ∧ («제21조1항죄» w x))
+    trigger := fun w x => ((«예비음모» w x) ∧ («□죄» (.ref "L012437.A21.P1") w x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 방위산업기술 보호법 · L012437.A22.P2 · 형벌 (필수, 법원)
 def A22.P2 : SanctionB :=
@@ -1592,9 +1590,10 @@ def A22.P2 : SanctionB :=
     --| 주체: 예비음모 (x 는 제21조 죄를 범할 목적으로 예비 또는 음모한 사람)
     subject := fun w x => («예비음모» w x)
     --| 부과 요건: 예비음모 (x 는 제21조 죄를 범할 목적으로 예비 또는 음모한 사람), 제21조2항죄 (제10조 행위 죄 (제21조제2항))
-    trigger := fun w x => ((«예비음모» w x) ∧ («제21조2항죄» w x))
+    trigger := fun w x => ((«예비음모» w x) ∧ («□죄» (.ref "L012437.A21.P2") w x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 방위산업기술 보호법 · L012437.A24.P1 · 과태료 (필수, 방위사업청장)
 def A24.P1 : SanctionB :=

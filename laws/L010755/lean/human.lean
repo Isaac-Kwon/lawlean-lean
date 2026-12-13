@@ -40,6 +40,9 @@ opaque «해당정기간행물» : World → Entity → Prop
 opaque «현대화지원/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
 
+opaque «□예산» : Quantity.Value → World → Entity → Prop
+opaque «통지기한□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «도모» : World → Entity → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
@@ -183,8 +186,6 @@ opaque «충당» : World → Entity → Entity → Prop
 
 opaque «도서관» : World → Entity → Prop
 
-opaque «제1항예산» : World → Entity → Prop
-
 opaque «전문인력시책수립» : World → Entity → Entity → Prop
 
 opaque «전문인력양성기관지정» : World → Entity → Entity → Prop
@@ -268,8 +269,6 @@ opaque «변경신고» : World → Entity → Entity → Prop
 opaque «관할신고관청» : World → Entity → Entity → Prop
 
 opaque «신고수리통지» : World → Entity → Entity → Entity → Prop
-
-opaque «통지기한25일» : World → Entity → Entity → Prop
 
 opaque «통지기간경과» : World → Entity → Entity → Prop
 
@@ -986,7 +985,7 @@ def A13.N3 : NormB (Entity × Entity) :=
   { src := "L010755.A13.P3"
     kind := .permission
     --| 주체: 제1항예산 (x 는 제1항 및 제2항에 필요한 예산)
-    subject := fun w (x, m) => («제1항예산» w x)
+    subject := fun w (x, m) => («□예산» (.ref "L010755.A13.P1") w x)
     --| 조건: -
     cond := fun w (x, m) => True
     --| 행위: 충당 (e 는 사건 e 로서 예산을 국고로 충당하는 행위)
@@ -1139,9 +1138,9 @@ def A16.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, a, e0) => («신고수리관청» w x)
     --| 조건: 신고 (사건 e 로 x 가 사항 c 를 시장·군수·구청장에게 신고한다), 변경신고 (사건 e 로 x 가 이미 신고한 사항을 변경하여 신고한다), 통지기한25일 (사건 e 가 신고 또는 변경신고를 받은 날부터 25일 이내에 일어남)
-    cond := fun w (x, a, e0) => (∃ y : Entity, (∃ a : Entity, (((«신고/1» w a) ∨ («변경신고/1» w a)) ∧ Sym.«행위자» w a y ∧ Sym.«상대방» w a x ∧ («통지기한25일» w e0 a))))
+    cond := fun w (x, a, e0) => (∃ y : Entity, (∃ a : Entity, (((«신고/1» w a) ∨ («변경신고/1» w a)) ∧ Sym.«행위자» w a y ∧ Sym.«상대방» w a x ∧ («통지기한□» (.period { days := 25 }) w e0 a))))
     --| 행위: 신고수리통지 (사건 e 로 관청 x 가 신고인 y 에게 신고수리 또는 변경신고수리 여부를 통지한다), 통지기한25일 (사건 e 가 신고 또는 변경신고를 받은 날부터 25일 이내에 일어남)
-    act := fun w (x, a, e0) => (∃ y : Entity, (∃ e : Entity, ((«신고수리통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e a ∧ («통지기한25일» w e a)))) }
+    act := fun w (x, a, e0) => (∃ y : Entity, (∃ e : Entity, ((«신고수리통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e a ∧ («통지기한□» (.period { days := 25 }) w e a)))) }
 
 --| 잡지 등 정기간행물의 진흥에 관한 법률 · L010755.A17.P1 · 규범 N1 (obligation)
 --| 등록신고관청 지정·방식은 대통령령 위임
@@ -1272,7 +1271,7 @@ def A21.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 외국인투자신고사실 (a 는 y 가 외국인투자 촉진법 제5조에 따라 산업통상부장관에게 한 신고 사실이다), 입증서류 (c 는 a 의 신고 사실을 입증하는 서류이다)
     cond := fun w (x, y, c, a) => ((«외국인투자신고사실» w a y) ∧ («입증서류» w c a))
     --| 행위: 등록신고관청 (관청 i 는 자 x 의 등록ㆍ신고관청 (관할 시장ㆍ군수ㆍ구청장)), 기한15일이내 (신고한 날부터 15일 이내), 등록신청또는신고시 (사건 e 가 정기간행물 y 의 등록신청 또는 신고와 같은 시점에 있다)
-    act := fun w (x, y, c, a) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto11 : Entity, ((«등록신고관청/1» w auto11) ∧ Sym.«상대방» w e auto11)) ∧ Sym.«내용» w e c ∧ ((Sym.timely "신고한 날부터 15일 이내" "L010755.A21" w e a) ∨ («등록신청또는신고시» w e y)))) }
+    act := fun w (x, y, c, a) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto11 : Entity, ((«등록신고관청/1» w auto11) ∧ Sym.«상대방» w e auto11)) ∧ Sym.«내용» w e c ∧ ((Quantity.span .le ({ days := 15 }) w e a) ∨ («등록신청또는신고시» w e y)))) }
 
 --| 잡지 등 정기간행물의 진흥에 관한 법률 · L010755.A24.P1 · 규범 N1 (power)
 --| 3개월 이하(격월간 이하는 3회 이하) 기간·횟수 정함은 act 에 포함되지 않음
@@ -1489,7 +1488,8 @@ def A31.I1 : SanctionB :=
     --| 부과 요건: 정기간행물발행 (x 가 정기간행물을 발행하거나 발행하고자 하는 자이다), 등록미필 (x 가 p 에 대해 제15조제1항 또는 제16조제1항의 등록·변경등록 또는 신고·변경신고를 하지 아니하였다)
     trigger := fun w x => (∃ p : Entity, ((«정기간행물발행/2» w x p) ∧ («등록미필» w x p)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 잡지 등 정기간행물의 진흥에 관한 법률 · L010755.A31.I2 · 형벌 (필수, 법원)
 def A31.I2 : SanctionB :=
@@ -1499,7 +1499,8 @@ def A31.I2 : SanctionB :=
     --| 부과 요건: 정기간행물발행 (x 가 정기간행물을 발행하거나 발행하고자 하는 자이다), 허위등록 (x 가 거짓 또는 부정한 방법으로 제15조제1항 또는 제16조제1항의 등록·신고를 하였다)
     trigger := fun w x => (∃ p : Entity, ((«정기간행물발행/2» w x p) ∧ («허위등록» w x p)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 잡지 등 정기간행물의 진흥에 관한 법률 · L010755.A31.I3 · 형벌 (필수, 법원)
 def A31.I3 : SanctionB :=
@@ -1509,7 +1510,8 @@ def A31.I3 : SanctionB :=
     --| 부과 요건: 정기간행물발행 (x 가 정기간행물을 발행하거나 발행하고자 하는 자이다), 발행정지처분 (x 가 제24조제1항·제2항 또는 제25조에 따른 발행정지 또는 등록·신고취소 처분을 받았다)
     trigger := fun w x => (∃ p : Entity, ((«정기간행물발행/2» w x p) ∧ («발행정지처분» w x p)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 잡지 등 정기간행물의 진흥에 관한 법률 · L010755.A31.I4 · 형벌 (필수, 법원)
 def A31.I4 : SanctionB :=
@@ -1519,7 +1521,8 @@ def A31.I4 : SanctionB :=
     --| 부과 요건: 지사지국설치 (x 가 국내에 외국 정기간행물 p 의 지사 또는 지국을 설치한다), 외국간행물등록미필 (x 가 제29조에 따른 등록을 하지 아니하였다)
     trigger := fun w x => (∃ p : Entity, ((«지사지국설치» w x p) ∧ («외국간행물등록미필» w x)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 잡지 등 정기간행물의 진흥에 관한 법률 · L010755 · 과태료 (필수, 문화체육관광부장관 또는 시장ㆍ군수ㆍ구청장)
 def A33.P1.I1 : SanctionB :=

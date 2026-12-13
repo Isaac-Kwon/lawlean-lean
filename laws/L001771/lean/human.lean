@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001771
 open Lawlean Lawlean.Sym
 
-opaque «1월31일» : World → Entity → Prop
-opaque «7일전» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «검사계획» : World → Entity → Prop
 opaque «검토/1» : World → Entity → Prop
@@ -35,7 +33,6 @@ opaque «노력/1» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «다시작성/1» : World → Entity → Prop
 opaque «다음각호해당자» : World → Entity → Prop
-opaque «다음연도2월말일» : World → Entity → Prop
 opaque «대상정보» : World → Entity → Entity → Prop
 opaque «대표자선정/1» : World → Entity → Prop
 opaque «대행계약/1» : World → Entity → Prop
@@ -44,7 +41,6 @@ opaque «동일처리시설/2» : World → Entity → Entity → Prop
 opaque «등록/2» : World → Entity → Entity → Prop
 opaque «등록취소/1» : World → Entity → Prop
 opaque «마련» : World → Entity → Entity → Prop
-opaque «매년1월15일» : World → Entity → Prop
 opaque «명령대상» : World → Entity → Entity → Prop
 opaque «명령자» : World → Entity → Prop
 opaque «명칭» : World → Entity → Entity → Prop
@@ -216,6 +212,14 @@ opaque «회수» : World → Entity → Entity → Prop
 opaque «회수조치/1» : World → Entity → Prop
 opaque «회수처리방법/1» : World → Entity → Prop
 opaque «회수파기조치/1» : World → Entity → Prop
+
+opaque «□대상죄» : Quantity.Value → World → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «과징금액한도□» : Quantity.Value → World → Entity → Prop
+opaque «과징금처분후□영업정지대상» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Prop
+opaque «신고접수후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -649,8 +653,6 @@ def «정하다».delegated : Delegated Unit :=
 
 opaque «생활폐기물수집운반대행자» : World → Entity → Prop
 
-opaque «과징금액한도1억» : World → Entity → Prop
-
 opaque «과징금납부불이행» : World → Entity → Entity → Prop
 
 opaque «과징금부과처분취소» : World → Entity → Prop
@@ -1059,8 +1061,6 @@ def «사항변경신고».delegated : Delegated Unit :=
 
 opaque «변경신고수리통지» : World → Entity → Entity → Prop
 
-opaque «신고접수후20일» : World → Entity → Entity → Prop
-
 opaque «처리기간연장통지» : World → Entity → Prop
 
 opaque «등록절차정함» : World → Entity → Prop
@@ -1190,8 +1190,6 @@ def «대통령령벌금형».delegated : Delegated Unit :=
 
 opaque «분리선고» : World → Entity → Entity → Prop
 
-opaque «제63조대상죄» : World → Entity → Prop
-
 opaque «다른죄» : World → Entity → Entity → Prop
 
 opaque «취소사유» : World → Entity → Prop
@@ -1284,8 +1282,6 @@ opaque «영업정지갈음» : World → Entity → Entity → Prop
 
 opaque «위반중대» : World → Entity → Prop
 
-opaque «과징금처분후2년내영업정지대상» : World → Entity → Prop
-
 opaque «검사받음» : World → Entity → Entity → Prop
 
 opaque «정기검사받음» : World → Entity → Entity → Prop
@@ -1359,8 +1355,6 @@ opaque «공동운영기구대표자» : World → Entity → Prop
 opaque «제조수입판매자» : World → Entity → Prop
 
 opaque «장부대상영업자» : World → Entity → Prop
-
-opaque «제1항장부기록의무» : World → Entity → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
 
@@ -2767,7 +2761,7 @@ def A14_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 영업정지명령 (x 는 제27조에 따라 폐기물처리업자에게 영업의 정지를 명령하려는 행정청의 행위), 생활폐기물미처리위해 (a 는 영업정지로 생활폐기물이 처리되지 아니하고 쌓여 주민 건강에 위해가 발생하거나 발생할 우려가 있는 사건)
     cond := fun w (x, y, a) => ((«영업정지명령/2» w a y) ∧ (OT.evaluative "지역주민의 건강에 위해가 발생하거나 발생할 우려" "L001771.A14_2.P1" w a))
     --| 행위: 과징금부과 (c 는 행정청 x 가 부과하는 과징금), 영업정지갈음 (사건 a 에서 영업정지를 갈음하여 과징금을 부과하지 아니함), 과징금액한도1억 (c 는 1억원 이하의 과징금 금액)
-    act := fun w (x, y, a) => (∃ e c : Entity, ((«과징금부과» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («영업정지갈음» w e a) ∧ («과징금액한도1억» w c))) }
+    act := fun w (x, y, a) => (∃ e c : Entity, ((«과징금부과» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («영업정지갈음» w e a) ∧ («과징금액한도□» (.money 100000000) w c))) }
 
 --| 폐기물관리법 · L001771.A14_2.P2 · 규범 N2 (obligation)
 --| 단서는 exempt 로 처리; 징수 근거는 지방행정제재ㆍ부과금의 징수 등에 관한 법률
@@ -3680,7 +3674,7 @@ def A25_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, a) => (∃ y : Entity, (∃ a : Entity, ((«변경신고접수» w a) ∧ Sym.«행위자» w a y)))
     --| 행위: 변경신고수리통지 (사건 e 로 장관 x 가 변경신고수리 여부를 신고인에게 통지한다), 신고접수후20일 (사건 a 로부터 20일 이내 사건 e)
-    act := fun w (x, e, a) => (∃ e : Entity, ((«변경신고수리통지/1» w e) ∧ Sym.«행위자» w e x ∧ («신고접수후20일» w a e))) }
+    act := fun w (x, e, a) => (∃ e : Entity, ((«변경신고수리통지/1» w e) ∧ Sym.«행위자» w e x ∧ («신고접수후□» (.period { days := 20 }) w a e))) }
 
 --| 폐기물관리법 · L001771.A25_2.P6 · 규범 N8 (obligation)
 def A25_2.N8 : NormB (Entity × Entity × Entity) :=
@@ -3829,7 +3823,7 @@ def A26_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, k, c) => («법원» w x)
     --| 조건: 벌금형선고 (e 는 사건 k 에 대해 벌금형을 선고하는 사건), 제63조대상죄 (c 는 제63조부터 제66조까지에 규정된 죄), 다른죄 (c 는 k 와 경합하는 다른 죄), 경합범 (x 는 경합범)
-    cond := fun w (x, k, c) => ((«사건» w k) ∧ («벌금형선고» w x k) ∧ («제63조대상죄» w c) ∧ (∃ d : Entity, ((«다른죄» w d k) ∧ («경합범» w k))))
+    cond := fun w (x, k, c) => ((«사건» w k) ∧ («벌금형선고» w x k) ∧ («□대상죄» (.ref "L001771.A63") w c) ∧ (∃ d : Entity, ((«다른죄» w d k) ∧ («경합범» w k))))
     --| 행위: 분리선고 (사건 e 에서 벌금형 c 를 다른 죄와 분리하여 선고함)
     act := fun w (x, k, c) => (∃ e : Entity, ((«분리선고» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k))
     --| 면제: -
@@ -3941,7 +3935,7 @@ def A28.N5 : NormB (Entity × Entity) :=
     --| 주체: 행정청 (x 는 기후에너지환경부장관 또는 시도지사)
     subject := fun w (x, a) => («행정청» w x)
     --| 조건: 위반중대 (제27조제2항제1호ㆍ제14호 또는 제18호에 해당하는 위반), 과징금처분후2년내영업정지대상 (과징금 처분을 받은 날부터 2년이 경과되기 전에 영업정지 처분 대상이 되는 상태)
-    cond := fun w (x, a) => ((«위반중대» w a) ∧ («과징금처분후2년내영업정지대상» w a))
+    cond := fun w (x, a) => ((«위반중대» w a) ∧ («과징금처분후□영업정지대상» (.bound .le (.period { years := 2 })) w a))
     --| 행위: 영업정지갈음 (사건 a 에서 영업정지를 갈음하여 과징금을 부과하지 아니함)
     act := fun w (x, a) => («영업정지갈음» w a x) }
 
@@ -4090,7 +4084,7 @@ def A38.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보고서 (x 는 폐기물의 발생·처리 또는 전용용기 생산 등에 관한 보고서), 허가승인신고확인기관 (x 는 해당 허가·승인·신고 또는 확인을 한 기관)
     cond := fun w (x, d, j) => ((«보고서» w d) ∧ («허가승인신고확인기관» w j))
     --| 행위: 제출 (사건 e 로 x 가 y 에게 문서를 제출함), 기한내 (사건 e 가 법정 기한 안에 이루어짐)
-    act := fun w (x, d, j) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ Sym.«상대방» w e j ∧ (∃ auto18 : Entity, ((«다음연도2월말일» w auto18) ∧ («기한내» w e auto18))))) }
+    act := fun w (x, d, j) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ Sym.«상대방» w e j ∧ (∃ auto18 : Entity, ((«다음연도□» (.dayOfYear 2 0) w auto18) ∧ («기한내» w e auto18))))) }
 
 --| 폐기물관리법 · L001771.A38.P2 · 규범 N2 (obligation)
 --| 기후에너지환경부령 위임
@@ -4102,7 +4096,7 @@ def A38.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보고서 (x 는 폐기물의 발생·처리 또는 전용용기 생산 등에 관한 보고서), 등록기관 (x 는 전용용기 제조업 등록을 받은 기관)
     cond := fun w (x, d, r) => ((«보고서» w d) ∧ («등록기관» w r))
     --| 행위: 제출 (사건 e 로 x 가 y 에게 문서를 제출함), 기한내 (사건 e 가 법정 기한 안에 이루어짐)
-    act := fun w (x, d, r) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ Sym.«상대방» w e r ∧ (∃ auto19 : Entity, ((«다음연도2월말일» w auto19) ∧ («기한내» w e auto19))))) }
+    act := fun w (x, d, r) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ Sym.«상대방» w e r ∧ (∃ auto19 : Entity, ((«다음연도□» (.dayOfYear 2 0) w auto19) ∧ («기한내» w e auto19))))) }
 
 --| 폐기물관리법 · L001771.A38.P3 · 규범 N3 (power)
 --| 제1항 또는 제2항 의무자 대상
@@ -4126,7 +4120,7 @@ def A38.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업장폐기물위탁자 (x 는 사업장폐기물의 처리를 위탁한 자), 보고서작성자료 (x 는 보고서 작성에 필요한 자료)
     cond := fun w (x, y, z) => ((«사업장폐기물위탁자» w y) ∧ («위탁관계» w y x) ∧ («보고서작성자료» w z))
     --| 행위: 자료요구 (사건 e 로 x 가 y 에게 보고서 작성 자료를 서면으로 요구함), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, y, z) => (∃ e : Entity, ((«자료요구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e z ∧ (∃ auto21 : Entity, ((«매년1월15일» w auto21) ∧ («기한» w e auto21))) ∧ (∃ auto22 : Entity, ((«서면» w auto22) ∧ («수단» w e auto22))))) }
+    act := fun w (x, y, z) => (∃ e : Entity, ((«자료요구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e z ∧ (∃ auto21 : Entity, ((«매년□» (.dayOfYear 1 15) w auto21) ∧ («기한» w e auto21))) ∧ (∃ auto22 : Entity, ((«서면» w auto22) ∧ («수단» w e auto22))))) }
 
 --| 폐기물관리법 · L001771.A38.P4 · 규범 N5 (obligation)
 --| N4의 요구에 대응하는 제출 의무
@@ -4138,7 +4132,7 @@ def A38.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보고서작성자료 (x 는 보고서 작성에 필요한 자료), 자료요구 (사건 e 로 x 가 y 에게 보고서 작성 자료를 서면으로 요구함)
     cond := fun w (y, z, x) => (∃ e0 : Entity, ((«보고서작성자료» w z) ∧ («자료요구/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«상대방» w e0 y ∧ Sym.«대상» w e0 z))
     --| 행위: 제출 (사건 e 로 x 가 y 에게 문서를 제출함), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (y, z, x) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e z ∧ (∃ auto23 : Entity, ((«1월31일» w auto23) ∧ («기한» w e auto23))) ∧ (∃ auto24 : Entity, ((«서면» w auto24) ∧ («수단» w e auto24))))) }
+    act := fun w (y, z, x) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e z ∧ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.dayOfYear 1 31)) ∧ («기한» w e auto23))) ∧ (∃ auto24 : Entity, ((«서면» w auto24) ∧ («수단» w e auto24))))) }
 
 --| 폐기물관리법 · L001771.A38.P5 · 규범 N6 (obligation)
 --| 기후에너지환경부령 위임
@@ -4150,7 +4144,7 @@ def A38.N6 : NormB (Entity × Entity) :=
     --| 조건: 보고서 (x 는 폐기물의 발생·처리 또는 전용용기 생산 등에 관한 보고서)
     cond := fun w (x, d) => («보고서» w d)
     --| 행위: 제출 (사건 e 로 x 가 y 에게 문서를 제출함), 기후에너지환경부장관 (x 는 기후에너지환경부장관), 기한내 (사건 e 가 법정 기한 안에 이루어짐)
-    act := fun w (x, d) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ auto25 : Entity, ((«기후에너지환경부장관» w auto25) ∧ Sym.«상대방» w e auto25)) ∧ (∃ auto26 : Entity, ((«다음연도2월말일» w auto26) ∧ («기한내» w e auto26))))) }
+    act := fun w (x, d) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ auto25 : Entity, ((«기후에너지환경부장관» w auto25) ∧ Sym.«상대방» w e auto25)) ∧ (∃ auto26 : Entity, ((«다음연도□» (.dayOfYear 2 0) w auto26) ∧ («기한내» w e auto26))))) }
 
 --| 폐기물관리법 · L001771.A39.P1 · 규범 N1 (power)
 --| 시·도지사 등 기관 주체, 대상 보고자 명단은 제1항 각 호 나열
@@ -4197,7 +4191,7 @@ def A39.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 검사 (x 는 검사)
     cond := fun w (x, y, k) => ((«검사» w k) ∧ Sym.«행위자» w k x ∧ Sym.«상대방» w k y ∧ («사업자» w y))
     --| 행위: 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, y, k) => (∃ c : Entity, (∃ e : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («검사계획» w c) ∧ (∃ auto27 : Entity, ((«7일전» w auto27) ∧ («기한» w e auto27))))))
+    act := fun w (x, y, k) => (∃ c : Entity, (∃ e : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («검사계획» w c) ∧ (∃ auto27 : Entity, ((«□전» (.period { days := 7 }) w auto27) ∧ («기한» w e auto27))))))
     --| 면제: -
     exempt := fun w (x, y, k) => ((«긴급검사필요» w k) ∨ («사전알림검사목적달성불가» w k)) }
 

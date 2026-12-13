@@ -44,6 +44,8 @@ opaque «협의» : World → Entity → Prop
 opaque «협조» : World → Entity → Entity → Prop
 opaque «효율적» : World → Entity → Prop
 
+opaque «다음연도□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «시책기본사항» : World → Entity → Prop
 
 opaque «합병» : World → Entity → Prop
@@ -52,8 +54,6 @@ opaque «기업» : World → Entity → Prop
 
 opaque «소기업» : World → Entity → Prop
 
-opaque «상시근로자10명미만» : World → Entity → Prop
-
 opaque «업종기준충족» : World → Entity → Prop
 def «업종기준충족».delegated : Delegated Unit :=
   { src := "L013671.A2.P1.I2", instrument := "대통령령", what := "업종별 상시 근로자 수 등의 기준" }
@@ -61,8 +61,6 @@ def «업종기준충족».delegated : Delegated Unit :=
 opaque «비해당전환» : World → Entity → Entity → Prop
 
 opaque «사유발생연도» : World → Entity → Entity → Prop
-
-opaque «다음연도3년간» : World → Entity → Entity → Prop
 
 opaque «합병사유» : World → Entity → Prop
 
@@ -1357,7 +1355,7 @@ def A38.P1 : SanctionB :=
 def A2.P2 : Deeming :=
   { src := "L013671.A2.P2"
     --| 간주 대상: 비해당전환 (사건 e 로 x 가 소상공인에 해당하지 아니하게 됨), 사유발생연도 (사건 e 가 발생한 연도 (x 에 대해)), 다음연도3년간 (사건 e 의 다음 연도부터 3년간 e 의 기간 안), 합병사유 (x 는 소기업 외의 기업과 합병한 사유), 그밖사유 (x 는 대통령령으로 정하는 사유)
-    who := fun w x => (∃ y : Entity, (∃ e : Entity, ((«비해당전환» w e x) ∧ («사유발생연도» w e y) ∧ («다음연도3년간» w e y) ∧ ¬ ((«합병사유» w x) ∨ («그밖사유» w x)))))
+    who := fun w x => (∃ y : Entity, (∃ e : Entity, ((«비해당전환» w e x) ∧ («사유발생연도» w e y) ∧ («다음연도□» (.period { years := 3 }) w e y) ∧ ¬ ((«합병사유» w x) ∨ («그밖사유» w x)))))
     scopeUids := ["L013671.A2"] }
 
 --| 소상공인기본법 · L013671 · 간주 «공무원»

@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001351
 open Lawlean Lawlean.Sym
 
-opaque «10년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «결정확정» : World → Entity → Entity → Prop
 opaque «구속대상» : World → Entity → Entity → Prop
 opaque «국가정보원직원» : World → Entity → Prop
@@ -21,7 +18,6 @@ opaque «임용/1» : World → Entity → Prop
 opaque «임용대상자» : World → Entity → Prop
 opaque «재징계의결요구/3» : World → Entity → Entity → Entity → Prop
 opaque «적용배제» : World → Entity → Entity → Prop
-opaque «제1항제2호» : World → Entity → Prop
 opaque «제청/1» : World → Entity → Prop
 opaque «징계의결/1» : World → Entity → Prop
 opaque «징계절차진행/1» : World → Entity → Prop
@@ -519,7 +515,7 @@ def «복직» : World → Entity → Prop :=
 
 --| 국가정보원직원법 · L001351.A29.P1 · 정의 «구분시효»
 def «구분시효» : World → Entity → Prop :=
-  fun w x => ((∃ auto1 : Entity, ((«10년» w auto1) ∧ («시효기간» w x auto1))) ∨ (∃ auto2 : Entity, ((«5년» w auto2) ∧ («시효기간» w x auto2))) ∨ (∃ auto3 : Entity, ((«3년» w auto3) ∧ («시효기간» w x auto3))))
+  fun w x => ((∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 10 })) ∧ («시효기간» w x auto1))) ∨ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 5 })) ∧ («시효기간» w x auto2))) ∨ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 3 })) ∧ («시효기간» w x auto3))))
 
 --| 국가정보원직원법 · L001351.A1 · 규범 N1 (declaration)
 --| 목적 선언이므로 행위 규범이 아니며 공법 특례 관계를 선언하는 것으로만 본다
@@ -944,7 +940,7 @@ def A22.N1 : NormB (Entity) :=
     --| 행위: 강등전최고계급 (y 는 x 가 강등되기 전 계급 중 가장 높은 계급이다), 계급정년 (y 는 직원 x 의 계급 정년이다)
     act := fun w x => (∃ y : Entity, ((«강등전최고계급» w x y) ∧ («계급정년» w x y)))
     --| 면제: -
-    exempt := fun w x => (∃ b : Entity, ((«제1항제2호» w b) ∧ («적용배제» w x b))) }
+    exempt := fun w x => (∃ b : Entity, ((Quantity.denotes w b (.ref "L001351.A22.P1.I2")) ∧ («적용배제» w x b))) }
 
 --| 국가정보원직원법 · L001351.A22.P2.I1 · 규범 N2 (constitutive)
 def A22.N2 : NormB (Entity × Entity) :=

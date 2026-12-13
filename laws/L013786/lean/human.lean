@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013786
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «관계중앙행정기관장» : World → Entity → Prop
 opaque «보고요구» : World → Entity → Prop
 opaque «보조/1» : World → Entity → Prop
@@ -320,7 +318,7 @@ def «승인대상차입» : World → Entity → Entity → Prop :=
 
 --| 국토안전관리원법 · L013786.A13.P4 · 정의 «시효소멸»
 def «시효소멸» : World → Entity → Entity → Prop :=
-  fun w c a => (∃ b : Entity, ((«채권» w b) ∧ («상환일» w c a) ∧ (∃ auto1 : Entity, ((«5년» w auto1) ∧ («원금경과» w c auto1))) ∧ (∃ auto2 : Entity, ((«2년» w auto2) ∧ («이자경과» w c auto2)))))
+  fun w c a => (∃ b : Entity, ((«채권» w b) ∧ («상환일» w c a) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 5 })) ∧ («원금경과» w c auto1))) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 2 })) ∧ («이자경과» w c auto2)))))
 
 --| 국토안전관리원법 · L013786.A23.P1 · 정의 «산하기관»
 def «산하기관» : World → Entity → Prop :=
@@ -764,7 +762,8 @@ def A24.N1 : SanctionB :=
     --| 부과 요건: 비밀 (c 는 직무상 알게 된 비밀), 비밀누설 (x 가 비밀 i 를 누설하거나 도용한다)
     trigger := fun w x => (∃ c : Entity, ((«비밀» w c) ∧ («비밀누설» w x c)))
     capOk := fun w x m => (True → m ≤ 2)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 국토안전관리원법 · L013786.A20 · 간주 «공무원»
 def A20 : Deeming :=

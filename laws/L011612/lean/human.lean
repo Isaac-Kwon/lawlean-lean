@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011612
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «감독/1» : World → Entity → Prop
 opaque «개인식별번호포함자료» : World → Entity → Prop
 opaque «거래계약» : World → Entity → Prop
@@ -85,7 +83,6 @@ opaque «요구» : World → Entity → Prop
 opaque «우선» : World → Entity → Prop
 opaque «운영기본방향» : World → Entity → Prop
 opaque «의견제출기회/1» : World → Entity → Prop
-opaque «이산화탄소1톤» : World → Entity → Prop
 opaque «이의신청/1» : World → Entity → Prop
 opaque «이전» : World → Entity → Prop
 opaque «이전/2» : World → Entity → Entity → Prop
@@ -101,11 +98,6 @@ opaque «적합성평가/1» : World → Entity → Prop
 opaque «전환/1» : World → Entity → Prop
 opaque «정관변경희망» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제1항제2호사유» : World → Entity → Prop
-opaque «제1항제3호사유» : World → Entity → Prop
-opaque «제2항근거» : World → Entity → Entity → Prop
-opaque «제4항» : World → Entity → Prop
-opaque «제8조제1항제1호해당» : World → Entity → Prop
 opaque «제출/3» : World → Entity → Entity → Entity → Prop
 opaque «조치» : World → Entity → Entity → Entity → Entity → Prop
 opaque «존립하지아니함» : World → Entity → Prop
@@ -141,6 +133,15 @@ opaque «현장조사/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «협회» : World → Entity → Prop
 opaque «협회설립시도» : World → Entity → Prop
+
+opaque «□근거» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□단서해당» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «경과기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «매년이행연도종료□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «이산화탄소□» : Quantity.Value → World → Entity → Prop
+opaque «이행연도□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적달성» : World → Entity → Entity → Prop
 
@@ -333,8 +334,6 @@ opaque «존립» : World → Entity → Prop
 opaque «여부확인» : World → Entity → Entity → Prop
 
 opaque «상응배출권» : World → Entity → Entity → Prop
-
-opaque «제1항단서해당» : World → Entity → Prop
 
 opaque «보고존부무관» : World → Entity → Entity → Prop
 
@@ -623,8 +622,6 @@ opaque «조치불이행» : World → Entity → Prop
 opaque «장내거래정지» : World → Entity → Entity → Prop
 
 opaque «경고» : World → Entity → Prop
-
-opaque «6개월이내» : World → Entity → Prop
 
 opaque «거래중단명령» : World → Entity → Entity → Entity → Prop
 
@@ -1208,8 +1205,6 @@ opaque «기간연장» : World → Entity → Entity → Prop
 
 opaque «알림» : World → Prop
 
-opaque «행정기본법36조적용» : World → Entity → Prop
-
 opaque «통보된날» : World → Entity → Prop
 
 opaque «수수료대상» : World → Entity → Prop
@@ -1338,15 +1333,15 @@ def «배출권» : World → Entity → Prop :=
 
 --| 온실가스 배출권의 할당 및 거래에 관한 법률 · L011612.A2.I4 · 정의 «계획기간»
 def «계획기간» : World → Entity → Prop :=
-  fun w x => ((«기간» w x) ∧ (∃ auto1 : Entity, ((«5년» w auto1) ∧ («단위기간» w x auto1))))
+  fun w x => ((«기간» w x) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 5 })) ∧ («단위기간» w x auto1))))
 
 --| 온실가스 배출권의 할당 및 거래에 관한 법률 · L011612.A2.I5 · 정의 «이행연도»
 def «이행연도» : World → Entity → Prop :=
-  fun w x => ((«기간» w x) ∧ (∃ auto2 : Entity, ((«1년» w auto2) ∧ («단위기간» w x auto2))) ∧ (∃ p : Entity, ((«계획기간» w p) ∧ («포함» w p x))))
+  fun w x => ((«기간» w x) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 1 })) ∧ («단위기간» w x auto2))) ∧ (∃ p : Entity, ((«계획기간» w p) ∧ («포함» w p x))))
 
 --| 온실가스 배출권의 할당 및 거래에 관한 법률 · L011612.A2.I6 · 정의 «이산화탄소상당량톤»
 def «이산화탄소상당량톤» : World → Entity → Prop :=
-  fun w x => ((«양» w x) ∧ (∃ auto3 : Entity, ((«이산화탄소1톤» w auto3) ∧ («지구온난화영향동등» w x auto3))))
+  fun w x => ((«양» w x) ∧ (∃ auto3 : Entity, ((«이산화탄소□» (.amount (mkRat 1 1) "t") w auto3) ∧ («지구온난화영향동등» w x auto3))))
 
 --| 온실가스 배출권의 할당 및 거래에 관한 법률 · L011612.A2.I7 · 정의 «무상할당비율»
 def «무상할당비율» : World → Entity → Prop :=
@@ -1729,7 +1724,7 @@ def A8_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 승계 (e 는 사건 x 에 의한 할당대상업체 권리·의무의 승계)
     act := fun w (x, i, e) => («승계» w e x)
     --| 면제: 할당대상업체 (x 는 배출권 할당 대상업체)
-    exempt := fun w (x, i, e) => (∃ y : Entity, ((«분할·양수·임차» w e) ∧ ¬ («할당대상업체» w y) ∧ («제8조제1항제1호해당» w e))) }
+    exempt := fun w (x, i, e) => (∃ y : Entity, ((«분할·양수·임차» w e) ∧ ¬ («할당대상업체» w y) ∧ («□해당» (.ref "L011612.A8.P1.I1") w e))) }
 
 --| 온실가스 배출권의 할당 및 거래에 관한 법률 · L011612.A8_2.P2 · 규범 N2 (obligation)
 def A8_2.N2 : NormB (Entity × Entity × Entity) :=
@@ -1755,7 +1750,7 @@ def A8_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 여부확인 (e 는 주무관청 x 가 보고 사실 여부를 확인하는 사건), 배출권이전 (사건 e 로 배출권 y 가 이전됨), 상응배출권 (c 는 승계된 권리·의무에 상응하는 배출권)
     act := fun w (x, f, c) => (∃ e : Entity, ((«여부확인/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f ∧ (∃ d : Entity, ((«배출권이전» w d c) ∧ («상응배출권» w c f)))))
     --| 대체 이행: 제1항단서해당 (e 는 제8조의2 제1항 단서에 해당하는 승계 (할당 취소 포함 경우)), 배출권취소 (사건 e 로 배출권 y 의 할당을 취소한다)
-    alt := fun w (x, f, c) => ((«제1항단서해당» w f) ∧ (∃ e : Entity, («배출권취소» w e c))) }
+    alt := fun w (x, f, c) => ((«□단서해당» (.ref "L011612.A8_2.P1") w f) ∧ (∃ e : Entity, («배출권취소» w e c))) }
 
 --| 온실가스 배출권의 할당 및 거래에 관한 법률 · L011612.A8_2.P4 · 규범 N4 (power)
 def A8_2.N4 : NormB (Entity × Entity × Entity) :=
@@ -2039,7 +2034,7 @@ def A17.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 할당대상업체 (x 는 배출권 할당 대상업체)
     subject := fun w (x, c, e) => («할당대상업체» w x)
     --| 조건: 취소사유 (x 가 y 의 지정취소 사유에 해당한다)
-    cond := fun w (x, c, e) => (∃ c : Entity, (((«취소사유» w x c) ∧ («제1항제2호사유» w c)) ∨ («제1항제3호사유» w c)))
+    cond := fun w (x, c, e) => (∃ c : Entity, (((«취소사유» w x c) ∧ («□사유» (.ref "L011612.A17.P1.I2") w c)) ∨ («□사유» (.ref "L011612.A17.P1.I3") w c)))
     --| 행위: 보고 (사건 e 로 업체 x 가 사유 사실을 주무관청에 보고한다), 주무관청 (x 는 주무관청)
     act := fun w (x, c, e) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«주무관청» w auto9) ∧ Sym.«상대방» w e auto9)) ∧ Sym.«내용» w e c)) }
 
@@ -2202,7 +2197,7 @@ def A21.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (y, e, i) => True
     --| 조건: 배출권이전 (사건 e 로 배출권 y 가 이전됨), 등록 (e 는 상쇄등록부에 전환 내용을 등록하는 사건)
-    cond := fun w (y, e, i) => (∃ f : Entity, ((«배출권이전» w e y) ∧ («등록/2» w f i) ∧ Sym.«내용» w f e ∧ («제2항근거» w e f)))
+    cond := fun w (y, e, i) => (∃ f : Entity, ((«배출권이전» w e y) ∧ («등록/2» w f i) ∧ Sym.«내용» w f e ∧ («□근거» (.ref "L011612.A21.P2") w e f)))
     --| 행위: 효력발생 (사건 e 의 등록을 조건으로 배출권 이전의 효력이 생김)
     act := fun w (y, e, i) => (∃ f : Entity, («효력발생» w e f)) }
 
@@ -2264,7 +2259,7 @@ def A22.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 배출권거래소 (x 는 배출권 거래소), 장내거래업무위반 (x 가 배출권 장내거래 업무 정지기간 중 업무를 수행함), 운영규정미승인 (x 가 운영규정 승인을 받지 아니함), 비밀누설등 (x 가 비밀을 누설ㆍ이용하거나 특별한 이해관계를 가짐), 조치불이행 (x 가 제6항에 따른 조치를 이행하지 아니함), 정지사유
     cond := fun w (x, y, z) => ((«배출권거래소» w y) ∧ ((«장내거래업무위반» w y) ∨ («운영규정미승인» w y) ∨ («비밀누설등» w y) ∨ («조치불이행» w y) ∨ («정지사유» w y)))
     --| 행위: 경고 (x 는 경고 조치), 6개월이내 (x 는 6개월 이내의 기간), 장내거래정지 (x 가 배출권 장내거래 업무를 y 기간 정지함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, z) => (∃ e : Entity, ((«조치» w e x y z) ∧ ((∃ b : Entity, ((«경고» w b) ∧ (z = b))) ∨ (∃ p : Entity, ((«6개월이내» w p) ∧ («장내거래정지» w e y) ∧ («기간/2» w e p)))))) }
+    act := fun w (x, y, z) => (∃ e : Entity, ((«조치» w e x y z) ∧ ((∃ b : Entity, ((«경고» w b) ∧ (z = b))) ∨ (∃ p : Entity, ((Quantity.denotes w p (.bound .le (.period { months := 6 }))) ∧ («장내거래정지» w e y) ∧ («기간/2» w e p)))))) }
 
 --| 온실가스 배출권의 할당 및 거래에 관한 법률 · L011612.A22.P6 · 규범 N7 (power)
 def A22.N7 : NormB (Entity × Entity) :=
@@ -2688,7 +2683,7 @@ def A24.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업장배출량 (c 는 개체 x 의 모든 사업장에서 실제 배출된 온실가스 배출량), 배출량산정계획서기준 (c 는 배출량 산정계획서를 기준으로 한 명세서 작성 방식 (수단))
     cond := fun w (x, c, d) => ((«사업장배출량» w c x) ∧ («배출량산정계획서기준» w d x))
     --| 행위: 보고 (사건 e 로 업체 x 가 사유 사실을 주무관청에 보고한다), 명세서 (x 는 배출량 산정계획서 기준으로 작성된 명세서), 작성 (사건 e 는 x 가 문서 y 를 작성하는 행위), 매년이행연도종료3개월내 (사건 a 로부터 3개월 이내 이행연도 종료 후 보고 기한)
-    act := fun w (x, c, d) => (∃ a : Entity, (∃ e m : Entity, ((«보고» w e m) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ («명세서» w m) ∧ («작성» w e m) ∧ (Sym.timely "매 이행연도 종료일부터 3개월 이내" "L011612.A24.P1" w e a)))) }
+    act := fun w (x, c, d) => (∃ a : Entity, (∃ e m : Entity, ((«보고» w e m) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ («명세서» w m) ∧ («작성» w e m) ∧ («매년이행연도종료□» (.bound .le (.period { months := 3 })) w e a)))) }
 
 --| 온실가스 배출권의 할당 및 거래에 관한 법률 · L011612.A24_2.P1 · 규범 N1 (permission)
 --| 대통령령 기준 적합자로부터 신청받는 행위의 허용
@@ -2713,7 +2708,7 @@ def A24_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 검증기관지정 (사건 e 는 주무관청이 개체 y 를 검증기관으로 지정하는 행위)
     act := fun w (x, y, z) => (∃ e : Entity, ((«검증기관지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e z))
     --| 면제: 결격사유 (x 는 y 에 대해 검증기관 지정 제외 사유(P4 각 호)에 해당한다)
-    exempt := fun w (x, y, z) => (∃ auto21 : Entity, ((«제4항» w auto21) ∧ («결격사유» w y auto21))) }
+    exempt := fun w (x, y, z) => (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.ref "L011612.A24_2.P4")) ∧ («결격사유» w y auto21))) }
 
 --| 온실가스 배출권의 할당 및 거래에 관한 법률 · L011612.A24_2.P3 · 규범 N3 (obligation)
 def A24_2.N3 : NormB (Entity × Entity) :=
@@ -2912,7 +2907,7 @@ def A25.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 인증결과 (x 가 실제 배출량을 인증한 상태)
     cond := fun w (x, i, e) => ((«인증결과» w x) ∧ («인증» w i x))
     --| 행위: 배출권등록부등록 (사건 e 로 인증 내용을 배출권등록부에 등록), 이행연도5개월이내 (사건 e 가 이행연도 종료 후 5개월 이내에 이루어짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«배출권등록부등록» w e x) ∧ Sym.«내용» w e i ∧ (Sym.timely "이행연도 종료일부터 5개월 이내" "L011612.A25.P4" w i e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«배출권등록부등록» w e x) ∧ Sym.«내용» w e i ∧ («이행연도□» (.bound .le (.period { months := 5 })) w i e))) }
 
 --| 온실가스 배출권의 할당 및 거래에 관한 법률 · L011612.A26.P1 · 규범 N1 (constitutive)
 --| 심의 대상 사항(제25조 적합성 평가 및 배출량 인증, 제29조 상쇄)은 심의조정사항 술어로 별도 표기
@@ -3085,7 +3080,7 @@ def A32.N1 : NormB (Entity × Entity) :=
     --| 조건: 제출 (e 는 배출권을 주무관청에 제출하는 사건), 이월 (배출권 b 가 다음 이행연도로 이월되었다)
     cond := fun w (b, y) => (¬ (∃ x e : Entity, («제출/3» w x b e)) ∧ ¬ (∃ y2 c : Entity, («이월» w c b y2)))
     --| 행위: 경과기간8개월 (사건 a 가 이행연도 y 종료일부터 8개월이 경과한 시점이다), 효력소멸 (배출권 b 가 효력을 잃었다)
-    act := fun w (b, y) => (∃ a : Entity, ((Sym.evaluative2 "이행연도 종료일부터 8개월이 경과" "L011612.A32" w a y) ∧ («효력소멸» w a b))) }
+    act := fun w (b, y) => (∃ a : Entity, ((«경과기간□» (.period { months := 8 }) w a y) ∧ («효력소멸» w a b))) }
 
 --| 온실가스 배출권의 할당 및 거래에 관한 법률 · L011612.A33.P1 · 규범 N1 (permission)
 --| 부과 상한 3배는 cap 으로 처리, 부족 부분 한정
@@ -3497,7 +3492,8 @@ def A41.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A41.N3 w (x, e)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.money 100000000)), ("형벌", (.times (mkRat 3 1)))] }
 
 --| 온실가스 배출권의 할당 및 거래에 관한 법률 · L011612.A41.P3 · 형벌 (필수, 법원)
 def A41.P3 : SanctionB :=
@@ -3517,7 +3513,8 @@ def A41.P4 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A41.N14 w (x, e)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.money 100000000)), ("형벌", (.times (mkRat 3 1)))] }
 
 --| 온실가스 배출권의 할당 및 거래에 관한 법률 · L011612 · 간주 «관리업체»
 def A8.P3 : Deeming :=

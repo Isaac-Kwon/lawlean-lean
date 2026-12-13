@@ -1,0 +1,171 @@
+{
+ "counts": {
+  "typed": 8,
+  "typed_generic": 7,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제15조의3적용",
+   "owner": "A3.N2",
+   "src": "L000160.A3.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000160.A15_3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제15조의6적용",
+   "owner": "A3.N2",
+   "src": "L000160.A3.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000160.A15_6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제8조행위자",
+   "owner": "A9.N1",
+   "src": "L000160.A9.P1",
+   "status": "typed",
+   "stem": "□행위자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000160.A8"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "1개월이내",
+   "owner": "A9.N6",
+   "src": "L000160.A9.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "토지양수1996이전",
+   "owner": "A10_4.N2",
+   "reason": "digits not understood: '1996'",
+   "src": "L000160.A10_4.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임원교체3개월내",
+   "owner": "A23_10.N1",
+   "src": "L000160.A23_10.P1",
+   "status": "typed",
+   "stem": "임원교체□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "timely",
+   "name": "기한3개월내",
+   "owner": "A23_12.N2",
+   "src": "L000160.A23_12.P1",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "매년1월말까지",
+   "owner": "A26_3.N1",
+   "src": "L000160.A26_3.P1",
+   "status": "typed",
+   "stem": "매년□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 0,
+      "month": 1,
+      "t": "day"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "매년2월말까지",
+   "owner": "A26_3.N2",
+   "src": "L000160.A26_3.P2",
+   "status": "typed",
+   "stem": "매년□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 0,
+      "month": 2,
+      "t": "day"
+     }
+    }
+   ]
+  }
+ ]
+}

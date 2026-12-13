@@ -1,0 +1,53 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 1,
+  "typed_generic": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "3월까지",
+   "owner": "A8.N1",
+   "reason": "digits not understood: '3'",
+   "src": "L013671.A8.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수25",
+   "owner": "A10.N8",
+   "src": "L013671.A10.P3",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "필요시책2",
+   "owner": "A19.N2",
+   "src": "L013671.A19.P2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "다음연도3년간",
+   "owner": "A2.P2",
+   "src": "L013671.A2.P2",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  }
+ ]
+}

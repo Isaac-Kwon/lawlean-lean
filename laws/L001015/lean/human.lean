@@ -15,7 +15,6 @@ opaque «교육이수조치/1» : World → Entity → Prop
 opaque «구축/1» : World → Entity → Prop
 opaque «근무/1» : World → Entity → Prop
 opaque «금품요구/1» : World → Entity → Prop
-opaque «기간5일이내» : World → Entity → Entity → Prop
 opaque «기간내» : World → Entity → Prop
 opaque «따름» : World → Entity → Prop
 opaque «면허대상» : World → Entity → Prop
@@ -81,6 +80,9 @@ opaque «허락» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의를요청받은관계행정기관장» : World → Entity → Prop
 opaque «협의요청받음» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «폐쇄후□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -288,13 +290,9 @@ opaque «위반금고이상확정» : World → Entity → Entity → Prop
 
 opaque «집행유예기간중» : World → Entity → Prop
 
-opaque «면허취소후2년이내» : World → Entity → Prop
-
 opaque «임원결격» : World → Entity → Entity → Prop
 
 opaque «폐쇄명령후» : World → Entity → Prop
-
-opaque «폐쇄후1년경과» : World → Entity → Prop
 
 opaque «신고가능» : World → Entity → Entity → Prop
 
@@ -391,8 +389,6 @@ opaque «승객출입금지무단출입» : World → Entity → Entity → Prop
 opaque «스스로조종» : World → Entity → Entity → Prop
 
 opaque «통신장비휴대연락유지» : World → Entity → Entity → Prop
-
-opaque «제12조3항준용» : World → Prop
 
 opaque «도선» : World → Entity → Prop
 
@@ -794,8 +790,6 @@ opaque «사업폐쇄명령» : World → Entity → Entity → Prop
 
 opaque «청문실시» : World → Entity → Entity → Prop
 
-opaque «제9조사유» : World → Entity → Entity → Prop
-
 opaque «징역» : World → Entity → Prop
 
 opaque «유선도선사업» : World → Entity → Prop
@@ -1102,7 +1096,7 @@ def A5.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 갱신신고 (x 가 y 의 갱신신고를 받다)
     cond := fun w (x, y, a) => ((«갱신신고» w x y) ∧ («받은날» w a y))
     --| 행위: 통지 (x 가 y 의 수리 여부를 통지한다)
-    act := fun w (x, y, a) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («기간5일이내» w a e))) }
+    act := fun w (x, y, a) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 5 }) w a e))) }
 
 --| 유선 및 도선 사업법 · L001015.A6.P1 · 규범 N1 (prohibition)
 --| 제3조 면허·신고 대상 행위를 가리킴; 결격자 정의는 vocab 의 결격자 기호로 위임
@@ -1124,7 +1118,7 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 폐쇄명령후 (x 가 제9조제1항에 따라 폐쇄명령을 받았다)
     subject := fun w (x, t, e) => («폐쇄명령후» w x)
     --| 조건: 폐쇄명령후 (x 가 제9조제1항에 따라 폐쇄명령을 받았다), 폐쇄후1년경과 (x 의 사업이 폐쇄된 후 1년이 지나지 아니하였다 (제1항제1호 사유로 폐쇄된 경우는 제외))
-    cond := fun w (x, t, e) => ((«폐쇄명령후» w x) ∧ («폐쇄후1년경과» w x))
+    cond := fun w (x, t, e) => ((«폐쇄명령후» w x) ∧ («폐쇄후□경과» (.period { years := 1 }) w x))
     --| 행위: 신고가능 (x 가 사건 e 로 제3조 신고를 할 수 있다 (금지 대상 행위의 명사형))
     act := fun w (x, t, e) => («신고가능» w e x) }
 
@@ -2005,7 +1999,7 @@ def A37.N1 : NormB (Entity × Entity) :=
     --| 주체: 관할관청 (x 는 면허 발급·신고 수리를 하는 관할관청)
     subject := fun w (x, k) => («관할관청» w x)
     --| 조건: 제9조사유 (x 사업자가 제9조제1항 각 호 사유에 해당하여 처분 근거가 되는 사건 y)
-    cond := fun w (x, k) => (∃ j : Entity, ((«제9조사유» w j k) ∧ Sym.«행위자» w j x))
+    cond := fun w (x, k) => (∃ j : Entity, ((«□사유» (.ref "L001015.A9") w j k) ∧ Sym.«행위자» w j x))
     --| 행위: 면허취소명령 (e 는 사건 x 에 대해 면허취소를 명하는 처분), 사업폐쇄명령 (e 는 사건 x 에 대해 사업폐쇄를 명하는 처분), 사업정지명령 (x 가 사건 y 의 사업정지를 명한 것), 청문실시 (e 는 사건 x 에 대해 청문을 실시하는 절차)
     act := fun w (x, k) => (∀ e : Entity, (((«면허취소명령» w e k) ∨ («사업폐쇄명령» w e k) ∨ («사업정지명령» w e k)) → (∃ f : Entity, ((«청문실시» w f k) ∧ Sym.«행위자» w f x ∧ («선행» w f e))))) }
 

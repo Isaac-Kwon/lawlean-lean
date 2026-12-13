@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001827
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «가격형성적정필요인정» : World → Entity → Prop
 opaque «감정평가» : World → Entity → Prop
 opaque «감정평가법인등의뢰/1» : World → Entity → Prop
@@ -24,7 +23,6 @@ opaque «공시사항/1» : World → Entity → Prop
 opaque «관계인» : World → Entity → Prop
 opaque «권한표시» : World → Entity → Entity → Prop
 opaque «균형» : World → Entity → Prop
-opaque «기간30일이내» : World → Entity → Entity → Prop
 opaque «기한» : World → Entity → Entity → Prop
 opaque «발견/1» : World → Entity → Prop
 opaque «보조/1» : World → Entity → Prop
@@ -62,8 +60,6 @@ opaque «제시/1» : World → Entity → Prop
 opaque «조사산정/1» : World → Entity → Prop
 opaque «조사산정필요» : World → Entity → Prop
 opaque «주택가격정보제공» : World → Entity → Prop
-opaque «주택법제2조제1호주택» : World → Entity → Prop
-opaque «주택법제2조제3호공동주택» : World → Entity → Prop
 opaque «중앙부동산가격공시위원회심의/1» : World → Entity → Prop
 opaque «지번/2» : World → Entity → Entity → Prop
 opaque «초과» : World → Entity → Entity → Prop
@@ -73,6 +69,9 @@ opaque «포함» : World → Entity → Entity → Prop
 opaque «필요하다고인정» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «횟수» : World → Entity → Entity → Prop
+
+opaque «□공동주택» : Quantity.Value → World → Entity → Prop
+opaque «□주택» : Quantity.Value → World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -746,11 +745,11 @@ opaque «형법129to132적용» : World → Entity → Prop
 
 --| 부동산 가격공시에 관한 법률 · L001827.A2.I1 · 정의 «주택»
 def «주택» : World → Entity → Prop :=
-  fun w x => («주택법제2조제1호주택» w x)
+  fun w x => («□주택» (.ref "L001809.A2.I1") w x)
 
 --| 부동산 가격공시에 관한 법률 · L001827.A2.I2 · 정의 «공동주택»
 def «공동주택» : World → Entity → Prop :=
-  fun w x => («주택법제2조제3호공동주택» w x)
+  fun w x => («□공동주택» (.ref "L001809.A2.I3") w x)
 
 --| 부동산 가격공시에 관한 법률 · L001827.A2.I4 · 정의 «비주거용부동산»
 def «비주거용부동산» : World → Entity → Prop :=
@@ -1153,7 +1152,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 이의제기자 (x 는 개별공시지가에 이의가 있는 자)
     subject := fun w (x, i, a) => («이의제기자» w x)
     --| 조건: 개별공시지가 (x 는 개별공시지가 (개별토지의 단위면적당 가격)), 이의 (x 는 표준지공시지가에 대한 이의)
-    cond := fun w (x, i, a) => (∃ e : Entity, ((«개별공시지가» w i) ∧ («이의» w i) ∧ («결정공시기점» w a i) ∧ («기간30일이내» w a e)))
+    cond := fun w (x, i, a) => (∃ e : Entity, ((«개별공시지가» w i) ∧ («이의» w i) ∧ («결정공시기점» w a i) ∧ (Quantity.span .le ({ days := 30 }) w a e)))
     --| 행위: 이의신청 (사건 e 는 이의신청 (x 가 제기)), 시장군수구청장 (x 는 시장·군수 또는 구청장), 서면 (x 는 서면(전자문서를 포함)으로 된 것)
     act := fun w (x, i, a) => (∃ y : Entity, (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«상대방» w e y ∧ («시장군수구청장» w y) ∧ (∃ auto1 : Entity, ((«서면» w auto1) ∧ («수단» w e auto1)))))) }
 
@@ -1167,7 +1166,7 @@ def A11.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 이의신청 (사건 e 는 이의신청 (x 가 제기)), 이의신청기간만료 (사건 a 는 이의신청 기간의 만료)
     cond := fun w (y, i, e0, a) => ((«이의신청/1» w e0) ∧ Sym.«대상» w e0 i ∧ («이의신청기간만료» w a e0))
     --| 행위: 심사 (x 는 이의신청의 심사 행위), 통지 (x 는 결과의 통지 행위), 신청인 (x 는 이의를 신청한 자), 결과 (c 는 이의신청 i 의 심사 결과), 서면 (x 는 서면(전자문서를 포함)으로 된 것)
-    act := fun w (y, i, e0, a) => (∃ z : Entity, (∃ e s : Entity, ((«심사» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e e0 ∧ («기간30일이내» w a e) ∧ (∃ f c : Entity, ((«통지» w f) ∧ Sym.«행위자» w f y ∧ Sym.«상대방» w f z ∧ («신청인/2» w z e0) ∧ Sym.«내용» w f c ∧ («결과» w c e0) ∧ (∃ auto2 : Entity, ((«서면» w auto2) ∧ («수단» w f auto2)))))))) }
+    act := fun w (y, i, e0, a) => (∃ z : Entity, (∃ e s : Entity, ((«심사» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e e0 ∧ (Quantity.span .le ({ days := 30 }) w a e) ∧ (∃ f c : Entity, ((«통지» w f) ∧ Sym.«행위자» w f y ∧ Sym.«상대방» w f z ∧ («신청인/2» w z e0) ∧ Sym.«내용» w f c ∧ («결과» w c e0) ∧ (∃ auto2 : Entity, ((«서면» w auto2) ∧ («수단» w f auto2)))))))) }
 
 --| 부동산 가격공시에 관한 법률 · L001827.A11.P2 · 규범 N3 (obligation)
 --| 제10조에 따른 조정 절차 참조; 결정ㆍ공시가 조정 이후 다시 수행됨
@@ -2040,7 +2039,7 @@ def A24.N22 : NormB (Entity × Entity) :=
     --| 조건: 위원 (x 는 위원회 c 의 위원)
     cond := fun w (x, n) => («위원» w n x)
     --| 행위: 연임 (위원 x 가 임기를 한 차례 더 맡음)
-    act := fun w (x, n) => (∃ t : Entity, ((«연임» w n t) ∧ (∃ auto14 : Entity, ((«2년» w auto14) ∧ («기한» w t auto14))) ∧ (∃ auto15 : Entity, ((«수1» w auto15) ∧ («횟수» w t auto15)))))
+    act := fun w (x, n) => (∃ t : Entity, ((«연임» w n t) ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { years := 2 })) ∧ («기한» w t auto14))) ∧ (∃ auto15 : Entity, ((«수1» w auto15) ∧ («횟수» w t auto15)))))
     --| 면제: 공무원 (x 는 공무원)
     exempt := fun w (x, n) => («공무원» w n) }
 

@@ -1,0 +1,58 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제4항에따라",
+   "owner": "def:거점기관",
+   "src": "L014752.A20.P4",
+   "status": "typed",
+   "stem": "□에따라",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014752.A20.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항사업",
+   "owner": "A13.N2",
+   "src": "L014752.A13.P2",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014752.A13.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제1항과태료",
+   "owner": "A25.N2",
+   "src": "L014752.A25.P2",
+   "status": "typed",
+   "stem": "□과태료",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014752.A25.P1"
+    }
+   ]
+  }
+ ]
+}

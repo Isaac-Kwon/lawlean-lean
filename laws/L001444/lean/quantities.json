@@ -1,0 +1,398 @@
+{
+ "counts": {
+  "index": 6,
+  "typed": 18,
+  "typed_denotes": 5,
+  "typed_generic": 11,
+  "typed_span": 2,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "장기3년이상죄",
+   "owner": "A12.N6",
+   "src": "L001444.A12.P3",
+   "status": "typed",
+   "stem": "장기□죄",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "근로3권보유",
+   "owner": "A33.N1",
+   "reason": "digits not understood: '3'",
+   "src": "L001444.A33.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "근로3권보유",
+   "owner": "A33.N2",
+   "reason": "digits not understood: '3'",
+   "src": "L001444.A33.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "4년",
+   "owner": "A42.N1",
+   "src": "L001444.A42",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 4
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "100일",
+   "owner": "A47.N3",
+   "src": "L001444.A47.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 100,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "의장1인",
+   "owner": "A48.N1",
+   "src": "L001444.A48",
+   "status": "typed",
+   "stem": "의장□",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "인"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "부의장2인",
+   "owner": "A48.N1",
+   "src": "L001444.A48",
+   "status": "typed",
+   "stem": "부의장□",
+   "values": [
+    {
+     "n": 2,
+     "t": "count",
+     "unit": "인"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "개시전90일",
+   "owner": "A54.N2",
+   "src": "L001444.A54.P2",
+   "status": "typed",
+   "stem": "개시전□",
+   "values": [
+    {
+     "days": 90,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "개시전30일",
+   "owner": "A54.N3",
+   "src": "L001444.A54.P2",
+   "status": "typed",
+   "stem": "개시전□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재적3분의2찬성",
+   "owner": "A64.N4",
+   "src": "L001444.A64.P3",
+   "status": "typed",
+   "stem": "재적□찬성",
+   "values": [
+    {
+     "den": 3,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항과제3항의처분",
+   "owner": "A64.N5",
+   "src": "L001444.A64.P4",
+   "status": "typed",
+   "stem": "□과□의처분",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001444.A64.P2"
+    },
+    {
+     "t": "ref",
+     "uid": "L001444.A64.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2인이상",
+   "owner": "A67.N2",
+   "src": "L001444.A67.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "인"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1인",
+   "owner": "A67.N3",
+   "src": "L001444.A67.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "인"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3분의1이상",
+   "owner": "A67.N3",
+   "src": "L001444.A67.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 3,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "선거일현재40세",
+   "owner": "A67.N4",
+   "src": "L001444.A67.P4",
+   "status": "typed",
+   "stem": "선거일현재□",
+   "values": [
+    {
+     "t": "age",
+     "years": 40
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기5년",
+   "owner": "A70.N1",
+   "src": "L001444.A70",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수4",
+   "owner": "A98.N3",
+   "src": "L001444.A98.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수4",
+   "owner": "A98.N4",
+   "src": "L001444.A98.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A98.N4",
+   "src": "L001444.A98.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수4",
+   "owner": "A98.N6",
+   "src": "L001444.A98.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수4",
+   "owner": "A98.N7",
+   "src": "L001444.A98.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수1",
+   "owner": "A98.N7",
+   "src": "L001444.A98.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기6년",
+   "owner": "A112.N1",
+   "src": "L001444.A112.P1",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 6
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "60일이내",
+   "owner": "A130.N1",
+   "src": "L001444.A130.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "30일이내",
+   "owner": "A130.N3",
+   "src": "L001444.A130.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항찬성",
+   "owner": "A130.N4",
+   "src": "L001444.A130.P3",
+   "status": "typed",
+   "stem": "□찬성",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001444.A130.P2"
+    }
+   ]
+  }
+ ]
+}

@@ -6,16 +6,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 108,
+    "end": 105,
     "file": "laws/L001241/lean/human.lean",
-    "start": 98
+    "start": 95
    },
    "name": "Lawlean.Sym.L001241.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 103,
+    "end": 100,
     "file": "laws/L001241/lean/pure.lean",
-    "start": 98
+    "start": 95
    }
   },
   {
@@ -24,16 +24,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 120,
+    "end": 117,
     "file": "laws/L001241/lean/human.lean",
-    "start": 110
+    "start": 107
    },
    "name": "Lawlean.Sym.L001241.A2.N1",
    "norm_id": "A2.N1",
    "pure": {
-    "end": 110,
+    "end": 107,
     "file": "laws/L001241/lean/pure.lean",
-    "start": 105
+    "start": 102
    }
   },
   {
@@ -42,31 +42,31 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 132,
+    "end": 129,
     "file": "laws/L001241/lean/human.lean",
-    "start": 122
+    "start": 119
    },
    "name": "Lawlean.Sym.L001241.A3.N1",
    "norm_id": "A3.N1",
    "pure": {
-    "end": 117,
+    "end": 114,
     "file": "laws/L001241/lean/pure.lean",
-    "start": 112
+    "start": 109
    }
   },
   {
    "article": "L001241.A4",
    "human": {
-    "end": 144,
+    "end": 141,
     "file": "laws/L001241/lean/human.lean",
-    "start": 134
+    "start": 131
    },
    "name": "Lawlean.Sym.L001241.A4.N1",
    "norm_id": "A4.N1",
    "pure": {
-    "end": 124,
+    "end": 121,
     "file": "laws/L001241/lean/pure.lean",
-    "start": 119
+    "start": 116
    }
   },
   {
@@ -75,18 +75,271 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 158,
+    "end": 155,
     "file": "laws/L001241/lean/human.lean",
-    "start": 146
+    "start": 143
    },
    "name": "Lawlean.Sym.L001241.A5.N1",
    "norm_id": "A5.N1",
    "pure": {
-    "end": 132,
+    "end": 129,
     "file": "laws/L001241/lean/pure.lean",
-    "start": 126
+    "start": 123
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "□적용대상": {
+   "decl": "16 16",
+   "uses": [
+    "A3.N1 cond 113 127"
+   ]
+  },
+  "가족": {
+   "decl": "69 69",
+   "uses": []
+  },
+  "고용": {
+   "decl": "27 27",
+   "uses": []
+  },
+  "고용원": {
+   "decl": "37 37",
+   "uses": []
+  },
+  "구성원": {
+   "decl": "35 35",
+   "uses": []
+  },
+  "국가": {
+   "decl": "47 47",
+   "uses": [
+    "A2.N1 subject 105 113",
+    "A5.N1 subject 126 149"
+   ]
+  },
+  "국가배상대상": {
+   "decl": "65 65",
+   "uses": []
+  },
+  "국민": {
+   "decl": "83 83",
+   "uses": []
+  },
+  "대상": {
+   "uses": [
+    "A1.N1 act 100 105",
+    "A2.N1 act 107 117",
+    "A4.N1 act 121 141",
+    "A5.N1 act 128 153",
+    "A5.N1 alt 129 155"
+   ]
+  },
+  "목적규정": {
+   "decl": "33 33",
+   "uses": [
+    "A1.N1 act 100 105"
+   ]
+  },
+  "배상": {
+   "decl": "10 10",
+   "uses": [
+    "A2.N1 act 107 117"
+   ]
+  },
+  "배상심의회심의": {
+   "decl": "79 79",
+   "uses": [
+    "A4.N1 cond 120 139"
+   ]
+  },
+  "법무부장관": {
+   "decl": "81 81",
+   "uses": [
+    "A4.N1 subject 119 137"
+   ]
+  },
+  "상대방": {
+   "uses": [
+    "A2.N1 act 107 117"
+   ]
+  },
+  "상호": {
+   "decl": "29 29",
+   "uses": []
+  },
+  "소": {
+   "decl": "57 57",
+   "uses": []
+  },
+  "소송": {
+   "decl": "85 85",
+   "uses": []
+  },
+  "손해": {
+   "decl": "23 23",
+   "uses": []
+  },
+  "손해배상": {
+   "decl": "25 25",
+   "uses": []
+  },
+  "손해배상금사정": {
+   "decl": "77 77",
+   "uses": [
+    "A4.N1 cond 120 139"
+   ]
+  },
+  "손해배상청구": {
+   "decl": "91 91",
+   "uses": [
+    "A5.N1 cond 127 151"
+   ]
+  },
+  "손해배상청구사항": {
+   "decl": "43 43",
+   "uses": []
+  },
+  "알선": {
+   "decl": "87 87",
+   "uses": []
+  },
+  "알선/1": {
+   "decl": "11 11",
+   "uses": [
+    "A5.N1 act 128 153"
+   ]
+  },
+  "이법": {
+   "decl": "12 12",
+   "uses": [
+    "A1.N1 cond 99 103"
+   ]
+  },
+  "적용": {
+   "decl": "13 13",
+   "uses": [
+    "A3.N1 act 114 129"
+   ]
+  },
+  "점유": {
+   "decl": "53 53",
+   "uses": []
+  },
+  "정부": {
+   "decl": "49 49",
+   "uses": []
+  },
+  "제2조적용대상": {
+   "decl": "16 16",
+   "uses": [
+    "A3.N1 cond 113 127"
+   ]
+  },
+  "제3자손해": {
+   "decl": "63 63",
+   "uses": [
+    "A2.N1 cond 106 115"
+   ]
+  },
+  "조약": {
+   "decl": "21 21",
+   "uses": []
+  },
+  "주둔군대": {
+   "decl": "41 41",
+   "uses": []
+  },
+  "증원군대구성원": {
+   "decl": "39 39",
+   "uses": []
+  },
+  "지원": {
+   "decl": "89 89",
+   "uses": []
+  },
+  "지원/1": {
+   "decl": "14 14",
+   "uses": [
+    "A5.N1 alt 129 155"
+   ]
+  },
+  "직무수행": {
+   "decl": "61 61",
+   "uses": [
+    "A2.N1 cond 106 115"
+   ]
+  },
+  "청구": {
+   "decl": "31 31",
+   "uses": []
+  },
+  "청구인국민": {
+   "decl": "93 93",
+   "uses": [
+    "A5.N1 cond 127 151"
+   ]
+  },
+  "토지": {
+   "decl": "51 51",
+   "uses": []
+  },
+  "피해자": {
+   "decl": "71 71",
+   "uses": [
+    "A3.N1 cond 113 127"
+   ]
+  },
+  "하자": {
+   "decl": "55 55",
+   "uses": []
+  },
+  "하자관리시설": {
+   "decl": "67 67",
+   "uses": []
+  },
+  "합중국군대가족": {
+   "decl": "75 75",
+   "uses": []
+  },
+  "합중국군대구성원": {
+   "decl": "59 59",
+   "uses": [
+    "A2.N1 cond 106 115"
+   ]
+  },
+  "합중국군무원": {
+   "decl": "73 73",
+   "uses": []
+  },
+  "행위": {
+   "decl": "19 19",
+   "uses": []
+  },
+  "행위자": {
+   "uses": [
+    "A2.N1 act 107 117",
+    "A4.N1 act 121 141",
+    "A5.N1 act 128 153",
+    "A5.N1 alt 129 155"
+   ]
+  },
+  "협정": {
+   "decl": "45 45",
+   "uses": []
+  },
+  "협정□피해자신분": {
+   "decl": "17 17",
+   "uses": [
+    "A3.N1 act 114 129"
+   ]
+  },
+  "협정제1조피해자신분": {
+   "decl": "17 17",
+   "uses": [
+    "A3.N1 act 114 129"
+   ]
+  }
+ }
 }

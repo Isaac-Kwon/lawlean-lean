@@ -10,7 +10,6 @@ open Lawlean Lawlean.Sym
 opaque «개인징발재산매수대금처리자» : World → Entity → Prop
 opaque «경과3월/1» : World → Entity → Prop
 opaque «공고» : World → Entity → Prop
-opaque «공탁제13조/1» : World → Entity → Prop
 opaque «관리청/1» : World → Entity → Prop
 opaque «국가기관» : World → Entity → Prop
 opaque «담보말소/1» : World → Entity → Prop
@@ -44,6 +43,9 @@ opaque «한국은행» : World → Entity → Prop
 opaque «해제/3» : World → Entity → Entity → Entity → Prop
 opaque «행사» : World → Entity → Prop
 opaque «횟수» : World → Entity → Entity → Prop
+
+opaque «공탁□» : Quantity.Value → World → Entity → Prop
+opaque «신청일로부터□경과» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «해제» : World → Entity → Prop
 
@@ -100,8 +102,6 @@ opaque «송달일» : World → Entity → Entity → Prop
 opaque «피징발자» : World → Entity → Entity → Prop
 
 opaque «매도» : World → Entity → Prop
-
-opaque «30일이내» : World → Entity → Entity → Prop
 
 opaque «이의신청» : World → Entity → Entity → Prop
 
@@ -228,8 +228,6 @@ opaque «균등분할상환» : World → Entity → Entity → Prop
 opaque «상환이율» : World → Entity → Nat
 
 opaque «상환금미지급» : World → Entity → Entity → Prop
-
-opaque «공탁제13조» : World → Entity → Entity → Prop
 
 opaque «상환금» : World → Entity → Entity → Prop
 
@@ -445,7 +443,7 @@ def A5.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 징발재산 (x 는 징발법 시행당시 징발된 재산 (이하 徵發財産)), 통지서받음 (c 는 사건 e 에서 x 가 받은 통지서 (제4조의 통지서)), 통지동의 (x 가 제4조 통지서에 동의한 상태), 송달일 (사건 a 가 통지서 c 의 송달일 (송달된 날))
     cond := fun w (x, i, c, a, e) => ((«징발재산» w i) ∧ («통지서받음» w x c) ∧ («통지동의» w x) ∧ («송달일» w a c))
     --| 행위: 매도 (사건 e 는 재산을 국가에 매도하는 행위), 국가 (x 는 국가 (대한민국)), 30일이내 (사건 e 가 송달일 a 로부터 30일 이내에 일어남)
-    act := fun w (x, i, c, a, e) => (∃ e : Entity, ((«매도» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto1 : Entity, ((«국가» w auto1) ∧ Sym.«상대방» w e auto1)) ∧ Sym.«대상» w e i ∧ («30일이내» w e a))) }
+    act := fun w (x, i, c, a, e) => (∃ e : Entity, ((«매도» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto1 : Entity, ((«국가» w auto1) ∧ Sym.«상대방» w e auto1)) ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ days := 30 }) w e a))) }
 
 --| 징발재산 정리에 관한 특별조치법 · L000917.A7.P1 · 규범 N1 (permission)
 --| 허용 주체 피징발자, 기한은 통지서 송달일 기준
@@ -457,7 +455,7 @@ def A7.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 매수결정이의 (x 가 매수결정 m 에 대해 이의가 있음), 매수결정통지서송달 (사건 a 로 개체 x 에게 매수결정통지서가 송달됨)
     cond := fun w (x, m, a, e) => ((«매수결정이의» w x m) ∧ («매수결정통지서송달» w a x) ∧ Sym.«대상» w m x)
     --| 행위: 이의신청 (사건 e 로 개체 x 가 매수결정 y 에 대해 이의를 신청함), 국방부장관 (x 는 국방부장관이다), 30일내 (30일 이내)
-    act := fun w (x, m, a, e) => ((«이의신청/3» w e x m) ∧ (∃ auto2 : Entity, ((«국방부장관» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ (Sym.evaluative2 "30일 이내" "L000917.A7.P1" w a e)) }
+    act := fun w (x, m, a, e) => ((«이의신청/3» w e x m) ∧ (∃ auto2 : Entity, ((«국방부장관» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ (Quantity.span .le ({ days := 30 }) w a e)) }
 
 --| 징발재산 정리에 관한 특별조치법 · L000917.A7.P2 · 규범 N2 (obligation)
 --| 재결은 이의신청일로부터 30일 이내, 심의 거침 포함
@@ -469,7 +467,7 @@ def A7.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 이의신청 (사건 e 로 개체 x 가 매수결정 y 에 대해 이의를 신청함)
     cond := fun w (d, a, e, c, y) => (∃ a : Entity, ((«이의신청» w a y) ∧ Sym.«상대방» w a d))
     --| 행위: 심의거침 (사건 e 가 징발재산심의회의 심의를 거침), 재결 (사건 e 로 국방부장관이 이의신청 a 에 대해 다시 결정함), 재결통지서 (x 는 재결통지서 (문서)), 재결송부 (사건 e 로 재결통지서 c 를 피징발자에게 송부함), 30일내 (30일 이내)
-    act := fun w (d, a, e, c, y) => (∃ e c : Entity, ((«심의거침» w e a) ∧ («재결» w e a) ∧ Sym.«행위자» w e d ∧ («재결통지서» w c) ∧ («재결송부» w e c) ∧ Sym.«상대방» w e y ∧ (Sym.evaluative2 "30일 이내" "L000917.A7.P1" w a e))) }
+    act := fun w (d, a, e, c, y) => (∃ e c : Entity, ((«심의거침» w e a) ∧ («재결» w e a) ∧ Sym.«행위자» w e d ∧ («재결통지서» w c) ∧ («재결송부» w e c) ∧ Sym.«상대방» w e y ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 징발재산 정리에 관한 특별조치법 · L000917.A7.P3 · 규범 N3 (declaration)
 --| 제5조·제6조 적용 선언: 적용 관계는 의미적 참조로 처리
@@ -561,11 +559,11 @@ def A8_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 징발보상금지급청구소송 (x 는 징발보상금지급청구의 소송)
     subject := fun w (x, s, e, g) => («징발보상금지급청구소송» w x)
     --| 조건: 징발보상금지급신청 (사건 e 는 x 가 징발보상금의 지급을 신청한 것), 국방부장관 (x 는 국방부장관이다), 신청일로부터1년경과 (신청 사건 a 로부터 1년이 지난 시점)
-    cond := fun w (x, s, e, g) => (∃ a : Entity, ((«징발보상금지급신청/1» w a) ∧ Sym.«행위자» w a x ∧ Sym.«상대방» w a g ∧ («국방부장관» w g) ∧ ¬ (Sym.evaluative2 "징발보상금의 지급을 신청한 날로부터 1년이 경과한 때" "L000917.A8_2" w a e)))
+    cond := fun w (x, s, e, g) => (∃ a : Entity, ((«징발보상금지급신청/1» w a) ∧ Sym.«행위자» w a x ∧ Sym.«상대방» w a g ∧ («국방부장관» w g) ∧ ¬ («신청일로부터□경과» (.period { years := 1 }) w a e)))
     --| 행위: 지급결정통지 (사건 e 는 지급결정의 통지 (x 에 대한))
     act := fun w (x, s, e, g) => (∃ e2 : Entity, ((«지급결정통지/1» w e2) ∧ Sym.«상대방» w e2 x ∧ Sym.«대상» w e2 s ∧ («지급결정통지가선행» w e2 x)))
     --| 면제: 신청일로부터1년경과 (신청 사건 a 로부터 1년이 지난 시점)
-    exempt := fun w (x, s, e, g) => (∃ a : Entity, (Sym.evaluative2 "징발보상금의 지급을 신청한 날로부터 1년이 경과한 때" "L000917.A8_2" w a e)) }
+    exempt := fun w (x, s, e, g) => (∃ a : Entity, («신청일로부터□경과» (.period { years := 1 }) w a e)) }
 
 --| 징발재산 정리에 관한 특별조치법 · L000917.A8_3 · 규범 N1 (prohibition)
 --| 기준을 초과하는 청구는 금지; 기준 초과 여부는 징발법 제21조 참조
@@ -695,7 +693,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 증권발행 (x 는 이 법의 규정에 의하여 발행한 증권)
     subject := fun w (x, i, m) => («증권발행» w x)
     --| 조건: 공탁제13조 (제13조에 따라 공탁된 증권 i), 상환금미지급 (증권 i 중 상환금을 지급하지 못한 상태), 상환금 (증권 i 의 상환금 m)
-    cond := fun w (x, i, m) => ((«공탁제13조/1» w i) ∧ («상환금미지급» w i m) ∧ («상환금» w m i))
+    cond := fun w (x, i, m) => ((«공탁□» (.ref "L000917.A13") w i) ∧ («상환금미지급» w i m) ∧ («상환금» w m i))
     --| 행위: 공탁 (x 는 변제공탁 등 공탁)
     act := fun w (x, i, m) => (∃ e : Entity, ((«공탁» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ Sym.«상대방» w e x)) }
 

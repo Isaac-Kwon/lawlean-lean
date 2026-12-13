@@ -48,6 +48,9 @@ opaque «협의» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의없이설치/1» : World → Entity → Prop
 
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «재산권» : World → Entity → Prop
@@ -242,10 +245,6 @@ opaque «개발제한구역건축» : World → Entity → Prop
 
 opaque «민간투자건축» : World → Entity → Prop
 
-opaque «제8조적용» : World → Entity → Entity → Prop
-
-opaque «제9조적용» : World → Entity → Entity → Prop
-
 opaque «기존국방시설» : World → Entity → Prop
 
 opaque «대체시설» : World → Entity → Entity → Prop
@@ -267,8 +266,6 @@ opaque «방식추진사업» : World → Entity → Prop
 opaque «현황» : World → Entity → Prop
 
 opaque «보고» : World → Entity → Entity → Entity → Prop
-
-opaque «매년5월31일까지» : World → Entity → Entity → Prop
 
 opaque «공유» : World → Entity → Prop
 
@@ -941,7 +938,7 @@ def A10.N1 : NormB (Entity × Entity) :=
     --| 조건: 국방군사시설 (x 는 국방ㆍ군사시설), 건축등 (행위 e 가 건축ㆍ축조ㆍ대수선ㆍ용도변경 또는 해체에 해당하는 것 (정의어)), 군부대바깥시행 (시설 i 는 군부대주둔지 바깥에서 시행되는 것), 군인군무원가족복지시설 (시설 i 는 군인ㆍ군무원ㆍ가족의 주거ㆍ복지ㆍ체육 또는 휴양 등을 위하여 필요한 시설), 도시군계획시설결정 (시설 i 는 도시ㆍ군관리계획에 따라 도시ㆍ군계획시설로 결정되어 건축되는 시설), 지구단위계획구역건축 (시설 i 는 도시ㆍ군관리계획에 따라 지구단위계획구역으로 지정된 구역에서 건축되는 시설), 개발제한구역건축 (시설 i 는 개발제한구역으로 지정된 구역에서 건축되는 시설), 민간투자건축 (시설 i 는 사회기반시설에 대한 민간투자법에 따라 건축되는 시설)
     cond := fun w (e, i) => ((«국방군사시설» w i) ∧ («건축등» w e i) ∧ ((«군부대바깥시행» w i) ∨ («군인군무원가족복지시설» w i) ∨ («도시군계획시설결정» w i) ∨ («지구단위계획구역건축» w i) ∨ («개발제한구역건축» w i) ∨ («민간투자건축» w i)))
     --| 행위: 제8조적용 (행위 e 에 제8조(건축승인 특례)가 적용됨), 제9조적용 (행위 e 에 제9조(준공검사 특례)가 적용됨)
-    act := fun w (e, i) => (¬ («제8조적용» w e i) ∧ ¬ («제9조적용» w e i)) }
+    act := fun w (e, i) => (¬ («□적용» (.ref "L000934.A8") w e i) ∧ ¬ («□적용» (.ref "L000934.A9") w e i)) }
 
 --| 국방ㆍ군사시설 사업에 관한 법률 · L000934.A12.P1 · 규범 N1 (permission)
 def A12.N1 : NormB (Entity × Entity × Entity) :=
@@ -974,7 +971,7 @@ def A12.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 방식추진사업 (x 는 대체시설 기부와 일반재산 양여 방식으로 추진하는 국방ㆍ군사시설사업), 승인사업계획 (c 는 제4조 및 제6조에 따라 승인받은 사업계획 및 실시계획)
     cond := fun w (x, c, a) => ((«방식추진사업» w c) ∧ («승인사업계획/1» w c))
     --| 행위: 보고 (e 는 사업 관련 자료 c 를 국회 소관 상임위원회 y 에 보고하는 행위), 국회상임위원회 (x 는 국회 소관 상임위원회), 매년5월31일까지 (시점 a 가 해당 연도 5월 31일 이전이라는 기한 조건 (a=보고 사건, 기한 기준 e))
-    act := fun w (x, c, a) => (∃ e y : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («국회상임위원회» w y) ∧ Sym.«대상» w e c ∧ («매년5월31일까지» w a e))) }
+    act := fun w (x, c, a) => (∃ e y : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («국회상임위원회» w y) ∧ Sym.«대상» w e c ∧ («매년□» (.bound .le (.dayOfYear 5 31)) w a e))) }
 
 --| 국방ㆍ군사시설 사업에 관한 법률 · L000934.A13 · 규범 N1 (permission)
 --| 「국유재산법」·「공유재산 및 물품 관리법」 적용 배제(overrides)는 norms 식에 넣지 않고 issues 로 남김

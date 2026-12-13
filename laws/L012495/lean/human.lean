@@ -39,6 +39,8 @@ opaque «형성» : World → Entity → Prop
 opaque «활동계획» : World → Entity → Prop
 opaque «효율적수행» : World → Entity → Prop
 
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+
 opaque «공공외교강화» : World → Entity → Prop
 
 opaque «국가이미지위상제고» : World → Entity → Prop
@@ -110,8 +112,6 @@ opaque «기본계획확정» : World → Entity → Entity → Prop
 opaque «공공외교위원회심의» : World → Entity → Entity → Prop
 
 opaque «기본계획통보» : World → Entity → Entity → Prop
-
-opaque «5년주기» : World → Entity → Prop
 
 opaque «시도지사협의» : World → Entity → Entity → Prop
 
@@ -422,7 +422,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 주체: 외교부장관 (x 는 외교부장관)
     subject := fun w (x, e) => («외교부장관» w x)
     --| 조건: 5년주기 (x 는 5년마다 반복되는 주기)
-    cond := fun w (x, e) => («5년주기» w e)
+    cond := fun w (x, e) => («□주기» (.period { years := 5 }) w e)
     --| 행위: 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장), 기본계획수립 (사건 e 에서 x 가 기본계획을 수립한다)
     act := fun w (x, e) => (∃ b : Entity, ((«관계중앙행정기관장» w b) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ («기본계획수립» w e x))) }
 

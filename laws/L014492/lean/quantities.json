@@ -1,0 +1,60 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_denotes": 1,
+  "typed_span": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "주기5년",
+   "owner": "A5.N1",
+   "src": "L014492.A5.P1",
+   "status": "typed",
+   "stem": "주기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "주기5년",
+   "owner": "A5.N2",
+   "src": "L014492.A5.P2.I1",
+   "status": "typed",
+   "stem": "주기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6월30일",
+   "owner": "A7.N2",
+   "src": "L014492.A7.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "day": 30,
+     "month": 6,
+     "t": "day"
+    }
+   ]
+  }
+ ]
+}

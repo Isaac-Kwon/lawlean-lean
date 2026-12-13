@@ -1,0 +1,42 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제17조정보",
+   "owner": "A18.N4",
+   "src": "L014818.A18.P3",
+   "status": "typed",
+   "stem": "□정보",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014818.A17"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제17조정보",
+   "owner": "A18.N5",
+   "src": "L014818.A18.P4",
+   "status": "typed",
+   "stem": "□정보",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014818.A17"
+    }
+   ]
+  }
+ ]
+}

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013672
 open Lawlean Lawlean.Sym
 
-opaque «1주» : World → Entity → Prop
 opaque «개선권고/1» : World → Entity → Prop
 opaque «공표/1» : World → Entity → Prop
 opaque «구성» : World → Entity → Entity → Prop
@@ -288,8 +287,6 @@ opaque «사건» : World → Entity → Prop
 opaque «결정» : World → Entity → Prop
 
 opaque «정책결정참여» : World → Entity → Entity → Prop
-
-opaque «19세이상34세이하» : World → Entity → Prop
 
 opaque «중앙행정기관장» : World → Entity → Prop
 
@@ -721,7 +718,7 @@ def A7.N2 : NormB (Entity × Entity) :=
     --| 조건: 청년의날 (x 는 청년의 날이다)
     cond := fun w (x, d) => («청년의날» w d)
     --| 행위: 청년주간 (x 는 청년의 날부터 1주간인 청년주간이다), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, d) => (∃ w' : Entity, ((«청년주간» w w') ∧ («기간/2» w w' d) ∧ (∃ auto3 : Entity, ((«1주» w auto3) ∧ («기간길이» w w' auto3))))) }
+    act := fun w (x, d) => (∃ w' : Entity, ((«청년주간» w w') ∧ («기간/2» w w' d) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { weeks := 1 })) ∧ («기간길이» w w' auto3))))) }
 
 --| 청년기본법 · L013672.A8.P1 · 규범 N1 (obligation)
 --| 5년마다 주기 조건을 ⊤ 로 둠 (주기는 원문 그대로 act 에 포함하지 않음)

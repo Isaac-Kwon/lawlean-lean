@@ -185,8 +185,6 @@ opaque «결격사유해당» : World → Entity → Entity → Prop
 
 opaque «교체임명» : World → Entity → Entity → Prop
 
-opaque «기한3개월이내» : World → Entity → Entity → Prop
-
 opaque «기간» : World → Entity → Prop
 
 opaque «전자무역기반시설» : World → Entity → Prop
@@ -460,8 +458,6 @@ opaque «형» : World → Entity → Prop
 opaque «전자무역기반사업자업무종사자» : World → Entity → Prop
 
 opaque «형법적용대상» : World → Entity → Prop
-
-opaque «처벌5년징역» : World → Entity → Prop
 
 opaque «처벌5천만벌금» : World → Entity → Prop
 
@@ -750,7 +746,7 @@ def A7.N3 : NormB (Entity × Entity) :=
     --| 행위: 효력상실 (지정 x 가 시점 y 부터 효력을 잃음)
     act := fun w (x, t) => («효력상실» w x t)
     --| 면제: 임원 (y 는 법인 x 의 임원), 결격사유해당 (사람 y 가 제7조제1항 각 호 사유에 해당함), 교체임명 (법인 x 가 임원 y 를 3개월 이내 교체 임명함), 기한3개월이내 (사건 y 가 3개월 이내에 이루어짐)
-    exempt := fun w (x, t) => (∃ y : Entity, ((«임원» w x y) ∧ («결격사유해당» w x y) ∧ («교체임명» w x y) ∧ («기한3개월이내» w x y))) }
+    exempt := fun w (x, t) => (∃ y : Entity, ((«임원» w x y) ∧ («결격사유해당» w x y) ∧ («교체임명» w x y) ∧ (Quantity.span .le ({ months := 3 }) w x y))) }
 
 --| 전자무역 촉진에 관한 법률 · L000346.A8.P1 · 규범 N1 (obligation)
 --| 산업통상부장관을 상대방으로 명시하기 위해 y 는 장관으로 보며 상대방 서술 보충 필요

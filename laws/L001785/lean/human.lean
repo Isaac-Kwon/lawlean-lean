@@ -1497,7 +1497,8 @@ def A33.P2.I1 : SanctionB :=
     --| 부과 요건: 허위신고 (x 가 실태와 취업 상황을 허위로 신고함)
     trigger := fun w x => («허위신고» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 의료기사 등에 관한 법률 · L001785.A33.P2.I2 · 과태료 (필수, 행정청)
 def A33.P2.I2 : SanctionB :=
@@ -1507,7 +1508,8 @@ def A33.P2.I2 : SanctionB :=
     --| 부과 요건: 폐업신고의무 (x 가 폐업신고 또는 등록사항 변경신고를 함)
     trigger := fun w x => («폐업신고의무» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 의료기사 등에 관한 법률 · L001785.A33.P2.I3 · 과태료 (필수, 행정청)
 def A33.P2.I3 : SanctionB :=
@@ -1517,6 +1519,7 @@ def A33.P2.I3 : SanctionB :=
     --| 부과 요건: 보고검사거부 (x 가 보고를 하지 않거나 검사를 거부·기피·방해함)
     trigger := fun w x => («보고검사거부» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 end Lawlean.Sym.L001785

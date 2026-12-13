@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000928
 open Lawlean Lawlean.Sym
 
-opaque T1nyeonisang : World → Entity → Prop
-opaque T2cheonmanwoniha : World → Entity → Prop
 opaque Gajungcheobeol : World → Entity → Entity → Prop
 opaque Gaein : World → Entity → Prop
 opaque Gwanryeon : World → Entity → Entity → Prop
@@ -24,8 +22,10 @@ opaque Inji : World → Entity → Prop
 opaque Jagyeokjeongjibyeonggwa1 : World → Entity → Prop
 opaque Joe : World → Entity → Prop
 opaque Jijeong : World → Entity → Prop
-opaque Jingyeok2nyeoniha : World → Entity → Prop
 opaque Tamjisujip1 : World → Entity → Prop
+
+opaque QHaedang : Quantity.Value → World → Entity → Prop
+opaque JingyeokQ : Quantity.Value → World → Entity → Prop
 
 opaque Boho : World → Entity → Entity → Prop
 
@@ -155,8 +155,6 @@ opaque Gonggaeyocheongsangdae : World → Entity → Entity → Prop
 
 opaque Munseoyocheong : World → Entity → Prop
 
-opaque Je7jojunyong : World → Entity → Entity → Prop
-
 opaque Gonggaesageon : World → Entity → Prop
 
 opaque Jeolchagyujeongsahang : World → Entity → Prop
@@ -188,8 +186,6 @@ opaque Biingajeomyu : World → Entity → Entity → Prop
 opaque Eopmuchwigeupja : World → Entity → Prop
 
 opaque Eopmusangalgedoem : World → Entity → Entity → Prop
-
-opaque Je1hanghaedang : World → Entity → Prop
 
 opaque Eopmuoegunsagimilchwideuk : World → Entity → Entity → Prop
 
@@ -408,7 +404,7 @@ def A13.N1 : NormB (Entity × Entity × Entity × Entity) :=
 def A13.N2 : NormB (Entity × Entity) :=
   { src := "L000928.A13.P2"
     kind := .obligation
-    subject := fun w (x, i) => (¬ (Je1hanghaedang w x) ∧ (Saram w x))
+    subject := fun w (x, i) => (¬ (QHaedang (.ref "L000928.A13.P1") w x) ∧ (Saram w x))
     cond := fun w (x, i) => ((Gunsagimil w i) ∧ (Eopmusangalgedoem w x i))
     act := fun w (x, i) => True }
 
@@ -475,14 +471,16 @@ def A10.P1 : SanctionB :=
     subject := fun w x => (∃ i : Entity, (∃ b : Entity, ((Chwigeupja w b) ∧ (Gunsagimilchwigeup w b i))))
     trigger := fun w x => (∃ i : Entity, (∃ b : Entity, ((Chwigeupja w b) ∧ (OT.evaluative "정당한 사유 없이" "L000928.A10.P1" w b) ∧ (Bohojochibulihaeng w b i))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 2 })))] }
 
 def A10.P2 : SanctionB :=
   { src := "L000928.A10.P2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∃ i : Entity, (∃ b : Entity, ((Chwigeupja w b) ∧ (Gunsagimilchwigeup w b i))))
     trigger := fun w x => (∃ i : Entity, (∃ b : Entity, ((Chwigeupja w b) ∧ (OT.evaluative "정당한 사유 없이" "L000928.A10.P1" w b) ∧ ((Songoeeunnik w b i) ∨ (Hyoyonghweson w b i)))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 })))] }
 
 def A11.N1 : SanctionB :=
   { src := "L000928", sort := "형벌", imposer := "법원", mandatory := true
@@ -503,48 +501,54 @@ def A13.P1 : SanctionB :=
     subject := fun w x => (Eopmuchwigeupja w x)
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A13.N1 w (x, i, k, a)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 })))] }
 
 def A13.P2 : SanctionB :=
   { src := "L000928.A13.P2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A13.N2 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 })))] }
 
 def A16.P1 : SanctionB :=
   { src := "L000928.A16.P1", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∀ x : Entity, ((Bogwanja w x) → True))
     trigger := fun w x => (∀ x i k a : Entity, ((Bogwanja w x) → False))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A16.P2 : SanctionB :=
   { src := "L000928.A16.P2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∀ x : Entity, ((Seupdeukjegongjeomyu w x x) → True))
     trigger := fun w x => False
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A16.P3 : SanctionB :=
   { src := "L000928.A16.P3", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => True
     trigger := fun w x => False
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A17.P1 : SanctionB :=
   { src := "L000928", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A17.N1 w (x, e)))
-    capOk := fun w x m => ((∃ auto1 : Entity, ((Jingyeok2nyeoniha w auto1) ∧ (Jingyeok w auto1))) → m ≤ 0) ∧ ((∃ auto2 : Entity, ((T2cheonmanwoniha w auto2) ∧ (Beolgeum w auto2))) → m ≤ 20000000)
+    capOk := fun w x m => ((∃ auto1 : Entity, ((JingyeokQ (.bound .le (.period { years := 2 })) w auto1) ∧ (Jingyeok w auto1))) → m ≤ 0) ∧ ((∃ auto2 : Entity, ((Quantity.denotes w auto2 (.bound .le (.money 20000000))) ∧ (Beolgeum w auto2))) → m ≤ 20000000)
     violates := [] }
 
 def A17.P2 : SanctionB :=
   { src := "L000928.A17.P2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A17.N2 w (x, e, i)))
-    capOk := fun w x m => ((∃ auto3 : Entity, ((T1nyeonisang w auto3) ∧ (Yugijingyeok w auto3))) → m ≤ 0)
-    violates := [] }
+    capOk := fun w x m => ((∃ auto3 : Entity, ((Quantity.denotes w auto3 (.bound .ge (.period { years := 1 }))) ∧ (Yugijingyeok w auto3))) → m ≤ 0)
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 })))] }
 
 end Lawlean.Sym.L000928

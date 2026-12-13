@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014135
 open Lawlean Lawlean.Sym
 
-opaque «5년마다» : World → Entity → Prop
 opaque «관련» : World → Entity → Entity → Prop
 opaque «기간» : World → Entity → Entity → Prop
 opaque «기한» : World → Entity → Entity → Prop
@@ -30,6 +29,8 @@ opaque «추진» : World → Entity → Prop
 opaque «행태» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «활동» : World → Entity → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -648,7 +649,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 스포츠진흥사항 (x 는 스포츠 진흥에 관한 사항 (1~14호 본문 범주)), 진흥기본계획 (x 는 스포츠 진흥 기본계획(기본계획))
     cond := fun w (x, c, k) => ((«스포츠진흥사항» w k) ∧ («진흥기본계획» w c))
     --| 행위: 수립 (행위 e 가 개체 c 를 수립하는 사건)
-    act := fun w (x, c, k) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto3 : Entity, ((«5년마다» w auto3) ∧ («기간» w e auto3))))) }
+    act := fun w (x, c, k) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto3 : Entity, ((«□마다» (.period { years := 5 }) w auto3) ∧ («기간» w e auto3))))) }
 
 --| 스포츠기본법 · L014135.A8.P1 · 규범 N2 (obligation)
 def A8.N2 : NormB (Entity × Entity) :=

@@ -80,6 +80,10 @@ opaque «합동안전점검/1» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «고시일부터□» : Quantity.Value → World → Entity → Prop
+opaque «위탁□» : Quantity.Value → World → Entity → Prop
+opaque «재검토주기□» : Quantity.Value → World → Entity → Prop
+
 opaque «보호» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
@@ -269,8 +273,6 @@ opaque «투자비환수» : World → Entity → Entity → Prop
 
 opaque «비용충당가능» : World → Entity → Entity → Prop
 
-opaque «위탁제1항» : World → Entity → Prop
-
 opaque «필요사항» : World → Entity → Prop
 
 opaque «대통령령정함» : World → Entity → Prop
@@ -336,8 +338,6 @@ opaque «공고» : World → Entity → Entity → Prop
 opaque «통보» : World → Entity → Entity → Entity → Prop
 
 opaque «사업시행계획고시» : World → Entity → Prop
-
-opaque «고시일부터1년이내» : World → Entity → Prop
 
 opaque «시장군수구청장경유» : World → Entity → Prop
 
@@ -587,8 +587,6 @@ opaque «안전관리기준» : World → Entity → Prop
 opaque «저수지댐관리기관장» : World → Entity → Prop
 
 opaque «연구개발사업육성» : World → Entity → Prop
-
-opaque «자연재해대책법58조» : World → Entity → Prop
 
 opaque «교육훈련계획수립» : World → Entity → Entity → Prop
 
@@ -1050,7 +1048,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리 (x 는 위험저수지ㆍ댐을 관리하는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, p, c) => («관리» w x)
     --| 조건: 위탁제1항 (i 는 제1항에 따른 위탁 사건), 부대사업계획 (x 는 유지ㆍ관리 비용 충당을 위한 부대사업계획), 제출 (사건 e 는 부대사업계획을 제출하는 행위), 위탁시행자 (x 는 제11조·제13조에 따라 위탁받아 정비사업을 시행할 수 있는 자)
-    cond := fun w (x, p, c) => (∃ e0 y : Entity, ((«위탁제1항» w c) ∧ («부대사업계획» w p) ∧ («제출» w e0 p) ∧ Sym.«행위자» w e0 y ∧ («위탁시행자» w y)))
+    cond := fun w (x, p, c) => (∃ e0 y : Entity, ((«위탁□» (.ref "L010756.A11.P1") w c) ∧ («부대사업계획» w p) ∧ («제출» w e0 p) ∧ Sym.«행위자» w e0 y ∧ («위탁시행자» w y)))
     --| 행위: 결정관리자 (사건 e 는 위탁관리자를 결정하는 행위), 위탁관리자 (x 는 위험저수지ㆍ댐 위탁관리자)
     act := fun w (x, p, c) => (∃ y : Entity, (∃ e : Entity, ((«결정관리자/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («위탁관리자» w y)))) }
 
@@ -1061,7 +1059,7 @@ def A11.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리 (x 는 위험저수지ㆍ댐을 관리하는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, c, i) => («관리» w x)
     --| 조건: 위탁제1항 (i 는 제1항에 따른 위탁 사건), 위험저수지댐 (x 는 위험저수지·댐)
-    cond := fun w (x, c, i) => ((«위탁제1항» w c) ∧ («위험저수지댐» w i))
+    cond := fun w (x, c, i) => ((«위탁□» (.ref "L010756.A11.P1") w c) ∧ («위험저수지댐» w i))
     --| 행위: 비용부담 (사건 e 는 유지ㆍ관리에 필요한 비용을 부담하는 행위)
     act := fun w (x, c, i) => (∃ e : Entity, ((«비용부담/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 비용충당가능 (x 는 유지ㆍ관리 비용을 충당할 수 있는 상태), 투자비환수 (사건 e 는 부대사업으로 투자비를 환수하는 행위)
@@ -1149,7 +1147,7 @@ def A14.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 정비사업시행자 (x 는 정비사업시행자 (L010756.A13.P2))
     subject := fun w (x, c, e) => («정비사업시행자» w x)
     --| 조건: 사업시행계획고시 (사업시행계획 c 가 고시됨 (제13조제4항)), 고시일부터1년이내 (사건 e 가 고시일부터 1년 이내), 시장군수구청장경유 (사건 e 가 시장ㆍ군수ㆍ구청장을 경유하는 것)
-    cond := fun w (x, c, e) => ((«사업시행계획고시» w c) ∧ («고시일부터1년이내» w e) ∧ («시장군수구청장경유» w e))
+    cond := fun w (x, c, e) => ((«사업시행계획고시» w c) ∧ («고시일부터□» (.bound .le (.period { years := 1 })) w e) ∧ («시장군수구청장경유» w e))
     --| 행위: 착공계제출 (x 가 사건 e 에서 착공계를 제출한다), 시도지사 (x 는 시ㆍ도지사), 착수 (x 가 사건 c 에 대해 사업에 착수한다)
     act := fun w (x, c, e) => (∃ e1 : Entity, ((«착공계제출/1» w e1) ∧ Sym.«행위자» w e1 x ∧ (∃ auto2 : Entity, ((«시도지사» w auto2) ∧ Sym.«상대방» w e1 auto2)) ∧ (∃ auto3 : Entity, ((«착공계» w auto3) ∧ Sym.«대상» w e1 auto3)) ∧ («착수» w e1 x)))
     --| 면제: 특별자치시장지정 (x 는 특별자치시장으로부터 정비사업시행자로 지정된 자)
@@ -1481,7 +1479,7 @@ def A22_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 저수지댐관리자 (x 는 저수지ㆍ댐을 관리하고 있는 시장ㆍ군수ㆍ구청장 또는 한국농어촌공사ㆍ한국수자원공사ㆍ한국수력원자력주식회사)
     subject := fun w (x, p, e0) => («저수지댐관리자» w x)
     --| 조건: 비상대처계획 (x 는 저수지ㆍ댐의 재해로 인한 국민의 생명ㆍ재산 피해를 예방하고 줄이기 위한 대처계획), 재검토주기5년 (재검토 주기 5년 (수치 확정 기간))
-    cond := fun w (x, p, e0) => ((«비상대처계획» w p) ∧ («수립» w x p) ∧ (OT.evaluative "5년마다" "L010756.A22_2.P2" w e0))
+    cond := fun w (x, p, e0) => ((«비상대처계획» w p) ∧ («수립» w x p) ∧ («재검토주기□» (.period { years := 5 }) w e0))
     --| 행위: 재검토 (e 는 비상대처계획 p 에 대한 5년마다의 타당성 전반 재검토 사건), 전반적재검토 (비상대처계획의 타당성을 전반적으로 재검토한다는 불확정 개념), 정비 (e 는 재검토 결과에 따라 비상대처계획을 정비하는 사건)
     act := fun w (x, p, e0) => (∃ e : Entity, ((«재검토/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (Sym.evaluative2 "전반적으로 재검토" "L010756.A22_2.P2" w e p) ∧ («정비/1» w e) ∧ Sym.«대상» w e p)) }
 

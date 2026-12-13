@@ -1,0 +1,354 @@
+{
+ "counts": {
+  "index": 4,
+  "ordinal": 6,
+  "ref_unresolved": 2,
+  "typed": 11,
+  "typed_denotes": 2,
+  "typed_generic": 8,
+  "typed_span": 1,
+  "unparsed": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "3급이상",
+   "owner": "def:3급이상수사관",
+   "src": "L015090.A29.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연속2년이상",
+   "owner": "def:적격심사사유",
+   "src": "L015090.A29.P1",
+   "status": "typed",
+   "stem": "연속□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "동일계급3년이상",
+   "owner": "def:적격심사사유",
+   "src": "L015090.A29.P1",
+   "status": "typed",
+   "stem": "동일계급□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간2년",
+   "owner": "A7.N5",
+   "src": "L015090.A7.P4",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "7급이상수사관",
+   "owner": "A17.N1",
+   "src": "L015090.A17",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "형소197조1항직무",
+   "owner": "A17.N1",
+   "ref": {
+    "art": 197,
+    "para": 1
+   },
+   "src": "L015090.A17",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "8급이하수사관",
+   "owner": "A17.N2",
+   "src": "L015090.A17",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "형소197조2항직무",
+   "owner": "A17.N2",
+   "ref": {
+    "art": 197,
+    "para": 2
+   },
+   "src": "L015090.A17",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5급이상수사관",
+   "owner": "A18.N1",
+   "src": "L015090.A18.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "6급이하수사관",
+   "owner": "A18.N2",
+   "src": "L015090.A18.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기2년",
+   "owner": "A26.N11",
+   "src": "L015090.A26.P6",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "3급이상수사관",
+   "owner": "A29.N1",
+   "src": "L015090.A29.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "6개월이내",
+   "owner": "A29.N2",
+   "src": "L015090.A29.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재적위원3분의2찬성",
+   "owner": "A29.N3",
+   "src": "L015090.A29.P3",
+   "status": "typed",
+   "stem": "재적위원□찬성",
+   "values": [
+    {
+     "den": 3,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "면직사유1호",
+   "owner": "A30.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L015090.A30.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "면직사유2호",
+   "owner": "A30.N1",
+   "reason": "digits not understood: '2'",
+   "src": "L015090.A30.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "면직사유3호",
+   "owner": "A30.N1",
+   "reason": "digits not understood: '3'",
+   "src": "L015090.A30.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "면직사유1호",
+   "owner": "A30.N2",
+   "reason": "digits not understood: '1'",
+   "src": "L015090.A30.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "면직사유2호",
+   "owner": "A30.N2",
+   "reason": "digits not understood: '2'",
+   "src": "L015090.A30.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "국가공무원법70조1항5호",
+   "owner": "A30.N2",
+   "src": "L015090.A30.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001719.A70.P1.I5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "국가공무원법70조1항5호",
+   "owner": "A30.N2",
+   "src": "L015090.A30.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001719.A70.P1.I5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "국가공무원법69조1호해당",
+   "owner": "A31.N1",
+   "src": "L015090.A31",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001719.A69.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수7",
+   "owner": "A33.N6",
+   "src": "L015090.A33.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기1년",
+   "owner": "A33.N9",
+   "src": "L015090.A33.P6",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "위원수6",
+   "owner": "A34.N1",
+   "src": "L015090.A34.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수65",
+   "owner": "A36.N1",
+   "src": "L015090.A36.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수60",
+   "owner": "A36.N2",
+   "src": "L015090.A36.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "공소시효기간10년",
+   "owner": "A51.N2",
+   "src": "L015090.A51",
+   "status": "typed",
+   "stem": "공소시효기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  }
+ ]
+}

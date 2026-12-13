@@ -1,16 +1,8 @@
 {
  "entries": [
   {
-   "ident": "T100manwonisangchenap",
-   "term": "<<100만원이상체납>>"
-  },
-  {
-   "ident": "T1nyeon3hoeisangchenap",
-   "term": "<<1년3회이상체납>>"
-  },
-  {
-   "ident": "T3hoeisangchenap",
-   "term": "<<3회이상체납>>"
+   "ident": "QChenap",
+   "term": "<<□체납>>"
   },
   {
    "ident": "Gasangeumhangmok",
@@ -1077,12 +1069,12 @@
    "term": "<<체납>>"
   },
   {
-   "ident": "Chenap1nyeongyeonggwa",
-   "term": "<<체납1년경과>>"
-  },
-  {
    "ident": "Chenap1nyeongyeonggwahapgye1cheonmanisang",
    "term": "<<체납1년경과합계1천만이상>>"
+  },
+  {
+   "ident": "ChenapQGyeonggwa",
+   "term": "<<체납□경과>>"
   },
   {
    "ident": "Chenapgwangye",
@@ -1093,10 +1085,6 @@
    "term": "<<체납액>>"
   },
   {
-   "ident": "Chenapaek1cheonmanisang",
-   "term": "<<체납액1천만이상>>"
-  },
-  {
    "ident": "Chenapaekilbunapbu",
    "term": "<<체납액일부납부>>"
   },
@@ -1105,8 +1093,8 @@
    "term": "<<체납액징수>>"
   },
   {
-   "ident": "Chenapaekchongaek500manisang",
-   "term": "<<체납액총액500만이상>>"
+   "ident": "ChenapaekchongaekQ",
+   "term": "<<체납액총액□>>"
   },
   {
    "ident": "Chenapja",

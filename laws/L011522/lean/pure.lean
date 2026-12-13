@@ -58,8 +58,6 @@ opaque Ipjiyeogeon : World → Entity → Prop
 opaque Jaebaejeongboyeolram1 : World → Entity → Prop
 opaque Jeongdangsayu : World → Entity → Prop
 opaque Je14jo5haengwi1 : World → Entity → Prop
-opaque Je14johaengwi1 : World → Entity → Prop
-opaque Je33jogeomsa1 : World → Entity → Prop
 opaque Jonghapgyehoeksuripbyeongyeong : World → Entity → Prop
 opaque Jungonggeomsa2 : World → Entity → Entity → Prop
 opaque Jeuksi1 : World → Entity → Prop
@@ -80,6 +78,9 @@ opaque Heogadeung : World → Entity → Prop
 opaque Heogabyeongyeong : World → Entity → Prop
 opaque Heogasincheong3 : World → Entity → Entity → Entity → Prop
 opaque Heowibogo1 : World → Entity → Prop
+
+opaque QGeomsa : Quantity.Value → World → Entity → Prop
+opaque QHaengwi : Quantity.Value → World → Entity → Prop
 
 opaque Jego : World → Entity → Entity → Prop
 
@@ -475,8 +476,6 @@ opaque Gwangyegigwanjang : World → Entity → Prop
 
 opaque Junyong : World → Entity → Entity → Entity → Prop
 
-opaque Yangsiksaneopbaljeonbeop53jo : World → Entity → Prop
-
 opaque Nongrimchuksansikpumbujanggwan : World → Entity → Prop
 
 opaque Nongrimchuksansikpumburyeong : World → Entity → Prop
@@ -639,8 +638,6 @@ opaque Iyongja : World → Entity → Prop
 
 opaque Jiwongeumsuryeong : World → Entity → Entity → Prop
 
-opaque Je27jojiwon : World → Entity → Entity → Prop
-
 opaque Gwaojigeup : World → Entity → Prop
 
 opaque Dolryeobateulsuitda : World → Entity → Entity → Prop
@@ -763,8 +760,6 @@ opaque Witakeopmujongsa : World → Entity → Entity → Prop
 
 opaque Haeji : World → Entity → Prop
 
-opaque Je13johaengwi : World → Entity → Entity → Prop
-
 opaque Jungongjeonnongeoeopsayong : World → Entity → Entity → Prop
 
 opaque Sayongseungin : World → Entity → Entity → Prop
@@ -793,8 +788,6 @@ opaque Gipi : World → Entity → Entity → Prop
 
 opaque Banghaegeobu : World → Entity → Entity → Prop
 
-opaque Je14johaengwi : World → Entity → Entity → Prop
-
 opaque Je14jo5haengwi : World → Entity → Entity → Prop
 
 opaque Garomakeumbanghae : World → Entity → Entity → Prop
@@ -804,8 +797,6 @@ opaque Bogojaryojechul : World → Entity → Entity → Prop
 opaque Heowibogo : World → Entity → Entity → Prop
 
 opaque Geomsageobu : World → Entity → Entity → Prop
-
-opaque Je33jogeomsa : World → Entity → Entity → Prop
 
 opaque Tongjibuleung : World → Entity → Entity → Prop
 
@@ -1604,30 +1595,34 @@ def A36.N3 : NormB (Entity × Entity × Entity) :=
 def A40.P1.I1 : SanctionB :=
   { src := "L011522.A40.P1.I1", sort := "과태료", imposer := "농림축산식품부장관", mandatory := true
     subject := fun w x => True
-    trigger := fun w x => (∃ e : Entity, ((Banghaegeobu1 w e) ∧ Sym.Actor w e x ∧ ¬ (Jeongdangsayu w x) ∧ (Je14johaengwi1 w e)))
+    trigger := fun w x => (∃ e : Entity, ((Banghaegeobu1 w e) ∧ Sym.Actor w e x ∧ ¬ (Jeongdangsayu w x) ∧ (QHaengwi (.ref "L011522.A14") w e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A40.P1.I2 : SanctionB :=
   { src := "L011522.A40.P1.I2", sort := "과태료", imposer := "농림축산식품부장관", mandatory := true
     subject := fun w x => True
     trigger := fun w x => (∃ e : Entity, ((Garomakeumbanghae1 w e) ∧ Sym.Actor w e x ∧ ¬ (Jeongdangsayu w x) ∧ (Je14jo5haengwi1 w e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A40.P1.I3 : SanctionB :=
   { src := "L011522.A40.P1.I3", sort := "과태료", imposer := "농림축산식품부장관", mandatory := true
     subject := fun w x => True
     trigger := fun w x => (∃ e : Entity, ((Heowibogo1 w e) ∧ Sym.Actor w e x ∧ ¬ (Bogojaryojechul1 w e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A40.P1.I4 : SanctionB :=
   { src := "L011522.A40.P1.I4", sort := "과태료", imposer := "농림축산식품부장관", mandatory := true
     subject := fun w x => True
-    trigger := fun w x => (∃ e : Entity, ((Geomsageobu1 w e) ∧ Sym.Actor w e x ∧ ¬ (Jeongdangsayu w x) ∧ (Je33jogeomsa1 w e)))
+    trigger := fun w x => (∃ e : Entity, ((Geomsageobu1 w e) ∧ Sym.Actor w e x ∧ ¬ (Jeongdangsayu w x) ∧ (QGeomsa (.ref "L011522.A33") w e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A13.P7 : Deeming :=
   { src := "L011522"

@@ -20,8 +20,9 @@ opaque «승인/1» : World → Entity → Prop
 opaque «유사명칭/1» : World → Entity → Prop
 opaque «이사회의결/2» : World → Entity → Entity → Prop
 opaque «자» : World → Entity → Prop
-opaque «제6조위반» : World → Entity → Prop
 opaque «차입/1» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -558,17 +559,19 @@ def A19 : SanctionB :=
     --| 부과 요건: 비밀누설 (사건 e 에서 x 가 직무상 알게 된 비밀 c 를 누설하거나 도용한다), 직무상비밀 (c 는 직무상 알게 된 비밀이다), 비밀위반 (x 가 제9조를 위반하여 직무상 알게 된 비밀을 누설하거나 도용한다)
     trigger := fun w x => (∃ e c : Entity, ((«비밀누설» w e c) ∧ Sym.«행위자» w e x ∧ («직무상비밀» w c) ∧ («비밀위반» w x)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한국석유공사법 · L000303.A20.P1 · 과태료 (필수, 산업통상부장관)
 def A20.P1 : SanctionB :=
   { src := "L000303.A20.P1", sort := "과태료", imposer := "산업통상부장관", mandatory := true
     --| 주체: -
-    subject := fun w x => (∃ b : Entity, ((«자» w b) ∧ (∃ auto8 : Entity, ((«제6조위반» w auto8) ∧ Sym.«대상» w b auto8))))
+    subject := fun w x => (∃ b : Entity, ((«자» w b) ∧ (∃ auto8 : Entity, ((«□위반» (.ref "L000303.A6") w auto8) ∧ Sym.«대상» w b auto8))))
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A6.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 한국석유공사법 · L000303 · 간주 «국가»
 def A17.P2.deem : Deeming :=

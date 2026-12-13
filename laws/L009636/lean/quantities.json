@@ -1,0 +1,88 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "ref_unresolved": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A19.P1.I1",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L009636.A19.P1.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A19.P1.I2",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L009636.A19.P1.I2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1호각목자",
+   "owner": "A12.N9",
+   "ref": {
+    "item": 1
+   },
+   "src": "L009636.A12.P4",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "전역3개월전",
+   "owner": "A17.N2",
+   "src": "L009636.A17",
+   "status": "typed",
+   "stem": "전역□전",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

@@ -1,16 +1,28 @@
 {
  "entries": [
   {
-   "ident": "T20ilinae",
-   "term": "<<20일이내>>"
+   "ident": "QGakhohaedang",
+   "term": "<<□각호해당>>"
   },
   {
-   "ident": "T2nyeongyeonggwa",
-   "term": "<<2년경과>>"
+   "ident": "QGihan",
+   "term": "<<□기한>>"
   },
   {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QSuyongsayong",
+   "term": "<<□수용사용>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gagyeokgongsinaeyong",
@@ -105,8 +117,8 @@
    "term": "<<검증/2>>"
   },
   {
-   "ident": "Gyeolgyeokbalsaenghu6gaewol",
-   "term": "<<결격발생후6개월>>"
+   "ident": "GyeolgyeokbalsaenghuQ",
+   "term": "<<결격발생후□>>"
   },
   {
    "ident": "Gyeolgyeoksayuhaedang",
@@ -577,8 +589,8 @@
    "term": "<<기간내납부>>"
   },
   {
-   "ident": "Giganchogwa2nyeon",
-   "term": "<<기간초과2년>>"
+   "ident": "GiganchogwaQ",
+   "term": "<<기간초과□>>"
   },
   {
    "ident": "Gigwan",
@@ -981,8 +993,8 @@
    "term": "<<등록취소처분/1>>"
   },
   {
-   "ident": "Deungrokchwisohu2nyeonmigyeonggwa",
-   "term": "<<등록취소후2년미경과>>"
+   "ident": "DeungrokchwisohuQMigyeonggwa",
+   "term": "<<등록취소후□미경과>>"
   },
   {
    "ident": "Deungroktoji",
@@ -1001,8 +1013,8 @@
    "term": "<<말소토지재토지>>"
   },
   {
-   "ident": "Maenyeon12wol31il",
-   "term": "<<매년12월31일>>"
+   "ident": "MaenyeonQ",
+   "term": "<<매년□>>"
   },
   {
    "ident": "Myeonjeok",
@@ -2741,36 +2753,8 @@
    "term": "<<정확도확보>>"
   },
   {
-   "ident": "Je14jo3hanghaedang",
-   "term": "<<제14조3항해당>>"
-  },
-  {
-   "ident": "Je1hang",
-   "term": "<<제1항>>"
-  },
-  {
-   "ident": "Je1hangsuyongsayong",
-   "term": "<<제1항수용사용>>"
-  },
-  {
-   "ident": "Je1hangsuyongsayong1",
-   "term": "<<제1항수용사용/1>>"
-  },
-  {
-   "ident": "Je1hangje7hojeokyong",
-   "term": "<<제1항제7호적용>>"
-  },
-  {
    "ident": "Je3ja",
    "term": "<<제3자>>"
-  },
-  {
-   "ident": "Je47jogakhohaedang",
-   "term": "<<제47조각호해당>>"
-  },
-  {
-   "ident": "Je52josayu",
-   "term": "<<제52조사유>>"
   },
   {
    "ident": "Jegong",
@@ -3241,6 +3225,10 @@
    "term": "<<지적확정측량>>"
   },
   {
+   "ident": "JicheeopiQ",
+   "term": "<<지체없이□>>"
+  },
+  {
    "ident": "Jihyeongjaryo",
    "term": "<<지형자료>>"
   },
@@ -3277,8 +3265,8 @@
    "term": "<<집행>>"
   },
   {
-   "ident": "Jiphaengmyeonjehugyeonggwa2nyeon",
-   "term": "<<집행면제후경과2년>>"
+   "ident": "JiphaengmyeonjehugyeonggwaQ",
+   "term": "<<집행면제후경과□>>"
   },
   {
    "ident": "Jiphaengyuye",
@@ -3753,8 +3741,8 @@
    "term": "<<통지기한>>"
   },
   {
-   "ident": "Tongjigihan90il",
-   "term": "<<통지기한90일>>"
+   "ident": "TongjigihanQ",
+   "term": "<<통지기한□>>"
   },
   {
    "ident": "Tongjibatda",
@@ -3845,8 +3833,8 @@
    "term": "<<폐업기간>>"
   },
   {
-   "ident": "Pyeeopgigan1nyeonchogwa",
-   "term": "<<폐업기간1년초과>>"
+   "ident": "PyeeopgiganQ",
+   "term": "<<폐업기간□>>"
   },
   {
    "ident": "Pyeeopsayu",

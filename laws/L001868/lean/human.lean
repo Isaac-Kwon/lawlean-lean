@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001868
 open Lawlean Lawlean.Sym
 
-opaque «4500억원» : World → Entity → Prop
 opaque «과태료징수/1» : World → Entity → Prop
 opaque «누설/1» : World → Entity → Prop
 opaque «명칭사용/1» : World → Entity → Prop
@@ -29,8 +28,9 @@ opaque «이익준비금/1» : World → Entity → Prop
 opaque «이익준비금적립/1» : World → Entity → Prop
 opaque «자본금전입/1» : World → Entity → Prop
 opaque «정부보전/1» : World → Entity → Prop
-opaque «제1항과태료» : World → Entity → Prop
 opaque «지도감독» : World → Entity → Prop
+
+opaque «□과태료» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -228,7 +228,7 @@ def A4.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 자본금액 (c 는 공사 x 의 자본금 액수)
-    act := fun w x => (∃ auto1 : Entity, ((«4500억원» w auto1) ∧ («자본금액» w x auto1))) }
+    act := fun w x => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.money 450000000000)) ∧ («자본금액» w x auto1))) }
 
 --| 대한석탄공사법 · L001868.A4.P1 · 규범 N2 (constitutive)
 --| 정부와 한국산업은행이 자본금 전액을 출자한다는 구성적 규정; 정부 출자자 기호는 아래 어휘 목록의 정부 및 별도 선언 없이 처리 불가하므로 정부 출자는 note 에 남김
@@ -397,7 +397,7 @@ def A18.N2 : NormB (Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, f) => («산업통상부장관» w x)
     --| 조건: 과태료 (x 는 과태료)
-    cond := fun w (x, f) => ((«과태료» w f) ∧ («제1항과태료» w f))
+    cond := fun w (x, f) => ((«과태료» w f) ∧ («□과태료» (.ref "L001868.A18.P1") w f))
     --| 행위: 과태료징수 (사건 e 로 대상 y 에 과태료를 징수한다)
     act := fun w (x, f) => (∃ e : Entity, ((«과태료징수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f)) }
 
@@ -409,7 +409,8 @@ def A17 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A9.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 대한석탄공사법 · L001868.A18.P1 · 과태료 (필수, 산업통상부장관)
 def A18.P1 : SanctionB :=
@@ -419,6 +420,7 @@ def A18.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c i : Entity, (Sym.NormB.violatedBy A6.N1 w (x, i, c)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 end Lawlean.Sym.L001868

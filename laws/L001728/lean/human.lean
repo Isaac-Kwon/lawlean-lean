@@ -43,6 +43,13 @@ opaque «통지/1» : World → Entity → Prop
 opaque «평가액/2» : World → Entity → Entity → Prop
 opaque «합계액» : World → Entity → Prop
 
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «매년□□□□» : Quantity.Value → Quantity.Value → Quantity.Value → Quantity.Value → World → Entity → Prop
+
+opaque «민법32조설립법인» : World → Entity → Prop
+
+opaque «상법452조적용» : World → Entity → Prop
+
 opaque «재평가» : World → Entity → Prop
 
 opaque «자산» : World → Entity → Prop
@@ -89,8 +96,6 @@ opaque «매매계약국공유재산» : World → Entity → Prop
 opaque «재평가기준일» : World → Entity → Prop
 
 opaque «사업연도경과일» : World → Entity → Prop
-
-opaque «매년1일4월1일7월1일10월1일» : World → Entity → Prop
 
 opaque «개인» : World → Entity → Prop
 
@@ -220,8 +225,6 @@ opaque «법인세부과없음» : World → Entity → Prop
 
 opaque «일정기간법인세면제» : World → Entity → Prop
 
-opaque «민법32조설립법인» : World → Entity → Prop
-
 opaque «학교법인» : World → Entity → Prop
 
 opaque «대통령령정자산» : World → Entity → Entity → Prop
@@ -251,10 +254,6 @@ def «구분계산사항».delegated : Delegated Unit :=
   { src := "L001728.A13.P2", instrument := "대통령령", what := "재평가차액 과세표준의 구분계산에 관한 필요 사항" }
 
 opaque «토지재평가최초» : World → Entity → Prop
-
-opaque «세율1퍼센트» : World → Prop
-
-opaque «세율3퍼센트» : World → Prop
 
 opaque «기한» : World → Entity → Entity → Prop
 
@@ -358,8 +357,6 @@ opaque «의결승인» : World → Entity → Entity → Prop
 
 opaque «재평가자산» : World → Entity → Prop
 
-opaque «상법452조적용» : World → Entity → Prop
-
 opaque «법령» : World → Entity → Prop
 
 opaque «이익처분규정» : World → Entity → Prop
@@ -396,8 +393,6 @@ opaque «대통령령전입방법» : World → Entity → Entity → Prop
 def «대통령령전입방법».delegated : Delegated Unit :=
   { src := "L001728.A30.P4", instrument := "대통령령", what := "따로 정하는 자본전입 방법" }
 
-opaque «제37조제1항적용» : World → Entity → Prop
-
 opaque «미전입적립금» : World → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
@@ -423,10 +418,6 @@ opaque «조사원증» : World → Entity → Prop
 opaque «관계자» : World → Entity → Prop
 
 opaque «국내본점없음» : World → Entity → Prop
-
-opaque «제25조적용» : World → Entity → Prop
-
-opaque «제27조적용» : World → Entity → Prop
 
 opaque «손금산입» : World → Entity → Entity → Prop
 
@@ -590,7 +581,7 @@ def A4.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w d => True
     --| 행위: 재평가기준일 (이 법에 따른 재평가의 기준일(再評價日)), 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조)), 사업연도개시일 (x 는 각 사업연도 개시일(법인의 재평가일 대체)), 사업연도경과일 (d 는 사업연도개시일부터 3월·6월 또는 9월이 경과한 날), 개인 (x 는 개인(법인이 아닌 자연인)), 매년1일4월1일7월1일10월1일 (d 는 매년 1월 1일, 4월 1일, 7월 1일 또는 10월 1일 중 하나)
-    act := fun w d => (∃ x : Entity, (∀ d : Entity, ((«재평가기준일» w d) ↔ (((«법인» w x) ∧ («사업연도개시일» w d)) ∨ ((«법인» w x) ∧ («사업연도경과일» w d)) ∨ ((«개인» w x) ∧ («매년1일4월1일7월1일10월1일» w d)))))) }
+    act := fun w d => (∃ x : Entity, (∀ d : Entity, ((«재평가기준일» w d) ↔ (((«법인» w x) ∧ («사업연도개시일» w d)) ∨ ((«법인» w x) ∧ («사업연도경과일» w d)) ∨ ((«개인» w x) ∧ («매년□□□□» (.period { days := 1 }) (.dayOfYear 4 1) (.dayOfYear 7 1) (.dayOfYear 10 1) w d)))))) }
 
 --| 자산재평가법 · L001728.A4.P2 · 규범 N2 (permission)
 --| 대통령령이 정하는 합병을 하고자 하는 법인에 한해 매월 1일을 재평가일로 할 수 있음
@@ -996,7 +987,7 @@ def A30.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, k, a) => («자본전입하고자하는자» w x)
     --| 조건: 결정일 (x 는 제17조제1항 또는 국세기본법 제65조의 결정일), 3년이내 (결정일로부터 3년내에)
-    cond := fun w (x, i, k, a) => ((«결정일» w k) ∧ (Sym.timely "결정일로부터 3년내에" "L001728.A30.P3" w k a))
+    cond := fun w (x, i, k, a) => ((«결정일» w k) ∧ (Quantity.span .le ({ years := 3 }) w k a))
     --| 행위: 자본전입 (사건 e 는 x 의 자본전입 (재평가차액 또는 재평가적립금의 자본 전입)), 등기가능 (x 는 자본전입 완료 후 등기할 수 있는 자)
     act := fun w (x, i, k, a) => (∃ e c : Entity, ((«자본전입/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («등기가능» w x))) }
 
@@ -1018,9 +1009,9 @@ def A30.N5 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 전입미이행 (x 는 제3항의 자본전입을 하지 못한 상태), 제37조제1항적용 (x 는 제37조제1항이 적용되는 대상)
-    cond := fun w x => (∃ b : Entity, ((«전입미이행» w b) ∧ («제37조제1항적용» w x)))
+    cond := fun w x => (∃ b : Entity, ((«전입미이행» w b) ∧ («□적용» (.ref "L001728.A37.P1") w x)))
     --| 행위: 제37조제1항적용 (x 는 제37조제1항이 적용되는 대상)
-    act := fun w x => ¬ («제37조제1항적용» w x) }
+    act := fun w x => ¬ («□적용» (.ref "L001728.A37.P1") w x) }
 
 --| 자산재평가법 · L001728.A30.P5 · 규범 N6 (declaration)
 --| 법인세법 정하는 바에 의함
@@ -1070,7 +1061,7 @@ def A32.N1 : NormB (Entity) :=
     --| 조건: 국내본점없음 (x 는 국내에 본점 또는 주된 사무소를 두지 아니한 법인)
     cond := fun w x => («국내본점없음» w x)
     --| 행위: 제25조적용 (x 에 제25조가 적용된다), 제27조적용 (x 에 제27조가 적용된다)
-    act := fun w x => (¬ («제25조적용» w x) ∧ ¬ («제27조적용» w x)) }
+    act := fun w x => (¬ («□적용» (.ref "L001728.A25") w x) ∧ ¬ («□적용» (.ref "L001728.A27") w x)) }
 
 --| 자산재평가법 · L001728.A33.P1 · 규범 N1 (permission)
 --| 익금산입 후 손금산입 허용; 법인세법 소득계산 특례

@@ -47,6 +47,8 @@ opaque «청문/1» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 
+opaque «□범위» : Quantity.Value → World → Entity → Prop
+
 opaque «목적조문» : World → Entity → Prop
 
 opaque «정부» : World → Entity → Prop
@@ -328,8 +330,6 @@ opaque «부정지정» : World → Entity → Prop
 opaque «지정기준미충족» : World → Entity → Prop
 
 opaque «청문» : World → Entity → Entity → Prop
-
-opaque «1년범위» : World → Entity → Prop
 
 opaque «집행» : World → Entity → Prop
 
@@ -963,7 +963,7 @@ def A10.N6 : NormB (Entity × Entity) :=
     --| 조건: 감항인증전문기관 (x 는 군용항공기 감항인증 전문기관), 부정지정 (거짓이나 부정한 방법으로 지정을 받은 경우), 지정기준미충족 (전문기관 지정 기준을 충족하지 못하게 된 경우)
     cond := fun w (x, y) => ((«감항인증전문기관» w y) ∧ ((«부정지정» w y) ∨ («지정기준미충족» w y)))
     --| 행위: 취소 (x 는 취소의 의사표시), 업무정지 (e 는 개체 y 의 업무를 1년의 범위에서 정지하는 행위), 1년범위 (1년의 범위 이내의 기간)
-    act := fun w (x, y) => (∃ e : Entity, (((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ ((«업무정지/1» w e) ∧ Sym.«대상» w e y ∧ («1년범위» w e))))
+    act := fun w (x, y) => (∃ e : Entity, (((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ ((«업무정지/1» w e) ∧ Sym.«대상» w e y ∧ («□범위» (.period { years := 1 }) w e))))
     --| 면제: -
     exempt := fun w (x, y) => False }
 

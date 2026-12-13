@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000497
 open Lawlean Lawlean.Sym
 
-opaque «3천억원» : World → Entity → Prop
 opaque «결산» : World → Entity → Prop
 opaque «보전/1» : World → Entity → Prop
 opaque «사업/1» : World → Entity → Prop
@@ -284,7 +283,7 @@ def A4.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 자본금액 (x 는 공사 y 의 자본금 액수 (3천억원))
-    act := fun w y => (∃ auto1 : Entity, ((«3천억원» w auto1) ∧ («자본금액» w auto1 y))) }
+    act := fun w y => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.money 300000000000)) ∧ («자본금액» w auto1 y))) }
 
 --| 한국농수산식품유통공사법 · L000497.A4 · 규범 N2 (declaration)
 --| 정부가 자본금 전액을 출자한다는 선언; 정부 출자 의무 여부는 조문 문언상 명시되지 않음
@@ -528,6 +527,7 @@ def A17 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A9.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 end Lawlean.Sym.L000497

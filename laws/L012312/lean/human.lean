@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012312
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «거짓부정지정/1» : World → Entity → Prop
 opaque «검정/1» : World → Entity → Prop
 opaque «검정기관» : World → Entity → Prop
@@ -56,7 +54,6 @@ opaque «자금지원사항/1» : World → Entity → Prop
 opaque «자료제출요청/1» : World → Entity → Prop
 opaque «장관» : World → Entity → Prop
 opaque «정지기간/1» : World → Entity → Prop
-opaque «제1항적용» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «준용» : World → Entity → Prop
 opaque «증표제시/1» : World → Entity → Prop
@@ -75,6 +72,12 @@ opaque «허가취소/1» : World → Entity → Prop
 opaque «허가취소대상» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «확인평가필요» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «계속휴업□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «연장기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «위반행위제40□» : Quantity.Value → World → Entity → Prop
 
 opaque «수산업» : World → Entity → Prop
 
@@ -479,13 +482,7 @@ opaque «휴업» : World → Entity → Entity → Prop
 
 opaque «휴업기간신고» : World → Entity → Entity → Prop
 
-opaque «계속휴업1년이상» : World → Entity → Entity → Prop
-
-opaque «계속휴업2년이상» : World → Entity → Entity → Prop
-
 opaque «기간연장신고» : World → Entity → Entity → Prop
-
-opaque «연장기간1년이내» : World → Entity → Entity → Prop
 
 opaque «휴업기간만료전계속신고» : World → Entity → Entity → Prop
 
@@ -510,8 +507,6 @@ opaque «허가재발급금지기간» : World → Entity → Entity → Prop
 opaque «부정허가» : World → Entity → Prop
 
 opaque «보호품종보고불이행» : World → Entity → Prop
-
-opaque «제25조위반» : World → Entity → Prop
 
 opaque «양식산업발전법준용사유» : World → Entity → Prop
 
@@ -730,8 +725,6 @@ opaque «사용인» : World → Entity → Prop
 opaque «종업원» : World → Entity → Prop
 
 opaque «업무관련» : World → Entity → Entity → Prop
-
-opaque «위반행위제40제41조» : World → Entity → Prop
 
 opaque «벌금형» : World → Entity → Prop
 
@@ -1257,7 +1250,7 @@ def A21.N3 : NormB (Entity × Entity) :=
     --| 조건: 증식생산판매보급 (사건 e 에서 x 가 수산종자의 증식·생산·판매 또는 보급을 한다)
     cond := fun w (x, i) => (∃ e : Entity, («증식생산판매보급» w e x))
     --| 행위: -
-    act := fun w (x, i) => (∃ e : Entity, ¬ («제1항적용» w e)) }
+    act := fun w (x, i) => (∃ e : Entity, ¬ («□적용» (.ref "L012312.A21.P1") w e)) }
 
 --| 수산종자산업육성법 · L012312.A21.P4 · 규범 N4 (constitutive)
 def A21.N4 : NormB (Entity) :=
@@ -1268,7 +1261,7 @@ def A21.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w i => True
     --| 행위: 허가유효기간 (허가 i 의 유효기간이 c 이다)
-    act := fun w i => (∃ auto6 : Entity, ((«5년» w auto6) ∧ («허가유효기간» w i auto6)))
+    act := fun w i => (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 5 })) ∧ («허가유효기간» w i auto6)))
     --| 면제: 해양수산부령단축연장사유
     exempt := fun w i => (∃ c : Entity, ((«해양수산부령단축연장사유» w c) ∧ Sym.«대상» w c i)) }
 
@@ -1390,7 +1383,7 @@ def A25.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 허가받은자 (x 는 수산종자생산업의 허가를 받은 자)
     subject := fun w (x, g, e) => («허가받은자» w x)
     --| 조건: 휴업 (기간 g 동안 x 가 수산종자생산업을 휴업한다), 계속휴업1년이상 (기간 g 가 계속하여 1년 이상이다)
-    cond := fun w (x, g, e) => ((«휴업» w g x) ∧ («계속휴업1년이상» w g x))
+    cond := fun w (x, g, e) => ((«휴업» w g x) ∧ («계속휴업□» (.bound .ge (.period { years := 1 })) w g x))
     --| 행위: 휴업기간신고 (사건 e 에서 x 가 휴업기간을 정하여 신고한다), 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     act := fun w (x, g, e) => (∃ e : Entity, ((«휴업기간신고» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto11 : Entity, ((«시장군수구청장» w auto11) ∧ Sym.«상대방» w e auto11)) ∧ Sym.«대상» w e g)) }
 
@@ -1403,7 +1396,7 @@ def A25.N3 : NormB (Entity × Entity) :=
     --| 조건: 휴업 (기간 g 동안 x 가 수산종자생산업을 휴업한다)
     cond := fun w (x, g) => («휴업» w g x)
     --| 행위: 계속휴업2년이상 (기간 g 가 계속하여 2년 이상이다)
-    act := fun w (x, g) => ¬ («계속휴업2년이상» w g x) }
+    act := fun w (x, g) => ¬ («계속휴업□» (.bound .ge (.period { years := 2 })) w g x) }
 
 --| 수산종자산업육성법 · L012312.A25.P3 · 규범 N4 (permission)
 def A25.N4 : NormB (Entity × Entity) :=
@@ -1414,7 +1407,7 @@ def A25.N4 : NormB (Entity × Entity) :=
     --| 조건: 천재지변부득이사유 (천재지변이나 그 밖의 부득이한 사유로 종자를 확보할 수 없는 경우)
     cond := fun w (x, e) => (Sym.evaluative2 "천재지변이나 그 밖의 부득이한 사유로 종자를 확보할 수 없는 경우" "L012312.A25.P3" w x e)
     --| 행위: 기간연장신고 (사건 e 에서 x 가 개시기간 또는 휴업기간의 연장을 받기 위하여 미리 신고한다), 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장), 연장기간1년이내 (사건 e 의 연장 기간이 1년 이내이다)
-    act := fun w (x, e) => (∃ e2 : Entity, ((«기간연장신고» w e2 x) ∧ Sym.«행위자» w e2 x ∧ (∃ auto12 : Entity, ((«시장군수구청장» w auto12) ∧ Sym.«상대방» w e2 auto12)) ∧ («연장기간1년이내» w e2 x))) }
+    act := fun w (x, e) => (∃ e2 : Entity, ((«기간연장신고» w e2 x) ∧ Sym.«행위자» w e2 x ∧ (∃ auto12 : Entity, ((«시장군수구청장» w auto12) ∧ Sym.«상대방» w e2 auto12)) ∧ («연장기간□» (.bound .le (.period { years := 1 })) w e2 x))) }
 
 --| 수산종자산업육성법 · L012312.A25.P4 · 규범 N5 (obligation)
 def A25.N5 : NormB (Entity × Entity) :=
@@ -1447,7 +1440,7 @@ def A26.N1 : NormB (Entity × Entity × Entity × Entity × Entity × Entity × 
     --| 주체: 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, y, a, i1, i2, i3, i4, i5, i5_2, i6, i7, i8, i9, i10) => («시장군수구청장» w x)
     --| 조건: 수산종자생산업자 (x 는 수산종자생산업을 경영하는 자), 부정허가 (거짓이나 부정한 방법으로 제21조에 따른 허가를 받은 사건), 위법사유 (사건 e 의 행위자 x 가 제1항 각 호 중 하나에 해당하는 위반사유를 갖춤), 보호품종보고불이행 (식물신품종 보호법 제81조 보고 명령에 따르지 아니한 사건), 제25조위반 (제25조를 위반한 사건), 양식산업발전법준용사유 (제27조에서 준용하는 양식산업발전법 제26조제1항 사유에 해당), 수식물종자무신고생산수입 (제28조제1항을 위반하여 신고하지 않고 수산식물종자를 생산하거나 수입하거나 거짓 신고한 사건), 미신고수식물종자유통 (제28조제6항을 위반하여 수산식물종자를 소지·유통·보관·판매한 사건), 수출입제한위반 (제29조에 따라 수출입이 제한된 수산종자를 수출입하거나 국내 유통을 제한받은 종자를 유통한 사건), 수입적격성심사미필 (제30조를 위반하여 수입적격성심사를 받지 않은 수입 종자를 판매·보급한 사건), 품질표시미이행 (제31조를 위반하여 품질표시를 하지 않은 수산종자를 판매·보급한 사건), 조사수거방해 (제32조제1항 조사·수거를 거부·방해·기피한 사건), 중지명령위반생산판매 (제32조제2항에 따라 생산·판매 중지된 수산종자를 생산하거나 판매한 사건)
-    cond := fun w (x, y, a, i1, i2, i3, i4, i5, i5_2, i6, i7, i8, i9, i10) => (((«수산종자생산업자» w y) ∧ (∃ b : Entity, ((«부정허가» w b) ∧ («위법사유» w b y)))) ∨ (∃ b : Entity, ((«보호품종보고불이행» w b) ∧ («위법사유» w b y))) ∨ (∃ b : Entity, ((«제25조위반» w b) ∧ («위법사유» w b y))) ∨ (∃ b : Entity, ((«양식산업발전법준용사유» w b) ∧ («위법사유» w b y))) ∨ (∃ b : Entity, ((«수식물종자무신고생산수입» w b) ∧ («위법사유» w b y))) ∨ (∃ b : Entity, ((«미신고수식물종자유통» w b) ∧ («위법사유» w b y))) ∨ (∃ b : Entity, ((«수출입제한위반» w b) ∧ («위법사유» w b y))) ∨ (∃ b : Entity, ((«수입적격성심사미필» w b) ∧ («위법사유» w b y))) ∨ (∃ b : Entity, ((«품질표시미이행» w b) ∧ («위법사유» w b y))) ∨ (∃ b : Entity, ((«조사수거방해» w b) ∧ («위법사유» w b y))) ∨ (∃ b : Entity, ((«중지명령위반생산판매» w b) ∧ («위법사유» w b y))))
+    cond := fun w (x, y, a, i1, i2, i3, i4, i5, i5_2, i6, i7, i8, i9, i10) => (((«수산종자생산업자» w y) ∧ (∃ b : Entity, ((«부정허가» w b) ∧ («위법사유» w b y)))) ∨ (∃ b : Entity, ((«보호품종보고불이행» w b) ∧ («위법사유» w b y))) ∨ (∃ b : Entity, ((«□위반» (.ref "L012312.A25") w b) ∧ («위법사유» w b y))) ∨ (∃ b : Entity, ((«양식산업발전법준용사유» w b) ∧ («위법사유» w b y))) ∨ (∃ b : Entity, ((«수식물종자무신고생산수입» w b) ∧ («위법사유» w b y))) ∨ (∃ b : Entity, ((«미신고수식물종자유통» w b) ∧ («위법사유» w b y))) ∨ (∃ b : Entity, ((«수출입제한위반» w b) ∧ («위법사유» w b y))) ∨ (∃ b : Entity, ((«수입적격성심사미필» w b) ∧ («위법사유» w b y))) ∨ (∃ b : Entity, ((«품질표시미이행» w b) ∧ («위법사유» w b y))) ∨ (∃ b : Entity, ((«조사수거방해» w b) ∧ («위법사유» w b y))) ∨ (∃ b : Entity, ((«중지명령위반생산판매» w b) ∧ («위법사유» w b y))))
     --| 행위: 허가취소 (사건 e 로 허가 i 를 취소함), 영업정지 (사건 e 로 x 의 영업 전부 또는 일부를 정지시킴)
     act := fun w (x, y, a, i1, i2, i3, i4, i5, i5_2, i6, i7, i8, i9, i10) => ((∃ e : Entity, ((«허가취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e : Entity, ((«영업정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)))
     --| 면제: 중대위반 (제1호 위반 사건 (취소가 의무인 경우)), 위법사유 (사건 e 의 행위자 x 가 제1항 각 호 중 하나에 해당하는 위반사유를 갖춤), 허가취소 (사건 e 로 허가 i 를 취소함)
@@ -1734,7 +1727,7 @@ def A38.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c, d) => («납부일» w c d)
     --| 행위: 청구 (x 는 청구 (청구취지·청구원인으로 특정))
-    act := fun w (x, c, d) => (∃ e : Entity, ((«청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto19 : Entity, ((«3년» w auto19) ∧ («기간이내» w d e auto19))))) }
+    act := fun w (x, c, d) => (∃ e : Entity, ((«청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.period { years := 3 })) ∧ («기간이내» w d e auto19))))) }
 
 --| 수산종자산업육성법 · L012312.A39.P1 · 규범 N1 (power)
 --| 대통령령으로 정하는 바에 따라 (위임 조건은 대통령령에 위임)
@@ -1778,7 +1771,7 @@ def A42.P1 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 위반행위제40제41조 (행위 e 는 제40조 또는 제41조의 위반행위이다), 업무관련 (행위 e 가 법인 또는 개인 y 의 업무에 관한 것이다), 상당한주의감독 (상당한 주의와 감독)
-    trigger := fun w x => (∃ e x2 : Entity, ((«위반행위제40제41조» w e) ∧ Sym.«행위자» w e x2 ∧ («업무관련» w e x) ∧ ¬ (OT.evaluative "상당한 주의와 감독" "L012312.A42" w x)))
+    trigger := fun w x => (∃ e x2 : Entity, ((«위반행위제40□» (.ref "L012312.A41") w e) ∧ Sym.«행위자» w e x2 ∧ («업무관련» w e x) ∧ ¬ (OT.evaluative "상당한 주의와 감독" "L012312.A42" w x)))
     capOk := fun w x m => True
     violates := [] }
 

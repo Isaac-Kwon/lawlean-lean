@@ -78,6 +78,8 @@ opaque Haengjeongjeokjiwon1 : World → Entity → Prop
 opaque Heoga3 : World → Entity → Entity → Entity → Prop
 opaque Hoekdeuk3 : World → Entity → Entity → Entity → Prop
 
+opaque TongboijeonQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Mokjeokdalseong : World → Entity → Entity → Prop
@@ -113,8 +115,6 @@ opaque Gyehoek : World → Entity → Prop
 opaque Saeop : World → Entity → Prop
 
 opaque Gyehoeksaeopbuhap : World → Entity → Entity → Prop
-
-opaque Je3jogibonwonchik : World → Entity → Prop
 
 opaque Gukgasaengmuldayangseongjeonryak : World → Entity → Prop
 
@@ -1028,7 +1028,7 @@ def A16.N3 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y, c, e) => (Saengtaegyeseobiseujibuljegyeyakdangsaja w x)
     cond := fun w (x, y, c, e) => (∃ c : Entity, ((Saengtaegyeseobiseujibuljegyeyak w c) ∧ (Dangsaja w x c) ∧ ((Tongbobulihaeng w x c) ∨ (Haejisido w x c))))
-    act := fun w (x, y, c, e) => (∃ e : Entity, ((Tongbo1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Object w e c ∧ (Sym.timely "3개월 이전에" "L011540.A16.P3" w e c))) }
+    act := fun w (x, y, c, e) => (∃ e : Entity, ((Tongbo1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Object w e c ∧ (TongboijeonQ (.period { months := 3 }) w e c))) }
 
 def A16.N4 : NormB (Entity × Entity) :=
   { src := "L011540.A16.P4"

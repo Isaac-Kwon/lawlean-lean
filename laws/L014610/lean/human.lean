@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014610
 open Lawlean Lawlean.Sym
 
-opaque «30일이내» : World → Entity → Prop
 opaque «공표/1» : World → Entity → Prop
 opaque «관계기관» : World → Entity → Prop
 opaque «광역시장» : World → Entity → Prop
@@ -463,7 +462,7 @@ def A4.N11 : NormB (Entity × Entity × Entity) :=
     --| 조건: 협의 (사건 e 는 행위자 x 가 상대방 y 와 대상 c 에 관하여 협의하는 것), 특별한사유 (특별한 사유)
     cond := fun w (y, e, c) => (∃ e0 : Entity, ((«협의/1» w e0) ∧ Sym.«상대방» w e0 y ∧ Sym.«대상» w e0 c ∧ ¬ (OT.evaluative "특별한 사유" "L014610.A4.P5" w e0)))
     --| 행위: 제시 (사건 e 는 행위자 x 가 대상 c 에 관하여 의견을 제시하는 것)
-    act := fun w (y, e, c) => (∃ e : Entity, ((«제시/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e c ∧ (∃ auto9 : Entity, ((«30일이내» w auto9) ∧ («기한» w e auto9))))) }
+    act := fun w (y, e, c) => (∃ e : Entity, ((«제시/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e c ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.bound .le (.period { days := 30 }))) ∧ («기한» w e auto9))))) }
 
 --| 해양레저관광진흥법 · L014610.A4.P6 · 규범 N12 (power)
 --| 관계 기관 개체는 관계기관 술어 생략하고 y 로 취급

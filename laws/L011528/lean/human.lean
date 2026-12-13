@@ -7,15 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011528
 open Lawlean Lawlean.Sym
 
-opaque «100분의10» : World → Entity → Prop
-opaque «100분의40» : World → Entity → Prop
-opaque «100분의50이상» : World → Entity → Prop
-opaque «14일이내» : World → Entity → Prop
-opaque «1좌이상» : World → Entity → Prop
-opaque «20일» : World → Entity → Prop
-opaque «20일이내» : World → Entity → Prop
-opaque «60일» : World → Entity → Prop
-opaque «60일이내» : World → Entity → Prop
 opaque «N2해산등기신청» : World → Entity → Prop
 opaque «가입거절/1» : World → Entity → Prop
 opaque «가입탈퇴제명» : World → Entity → Prop
@@ -32,11 +23,9 @@ opaque «공고/1» : World → Entity → Prop
 opaque «공고방법» : World → Entity → Prop
 opaque «공고최고사실/1» : World → Entity → Prop
 opaque «공공단체» : World → Entity → Prop
-opaque «구성원3분의2동의/1» : World → Entity → Prop
 opaque «기간내» : World → Entity → Entity → Prop
 opaque «기관임원» : World → Entity → Prop
 opaque «기부» : World → Entity → Prop
-opaque «기한14일이내» : World → Entity → Prop
 opaque «납입청구/1» : World → Entity → Prop
 opaque «노력» : World → Entity → Prop
 opaque «대리인/1» : World → Entity → Prop
@@ -166,18 +155,6 @@ opaque «정관탈퇴방법» : World → Entity → Prop
 opaque «정기총회기한/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제21조» : World → Entity → Prop
-opaque «제22조» : World → Entity → Prop
-opaque «제25조» : World → Entity → Prop
-opaque «제26조» : World → Entity → Prop
-opaque «제27조» : World → Entity → Prop
-opaque «제74조» : World → Entity → Prop
-opaque «제75조» : World → Entity → Prop
-opaque «제80조» : World → Entity → Prop
-opaque «제80조의2» : World → Entity → Prop
-opaque «제81조» : World → Entity → Prop
-opaque «제89조» : World → Entity → Prop
-opaque «제90조» : World → Entity → Prop
 opaque «제명/1» : World → Entity → Prop
 opaque «제명사유/1» : World → Entity → Prop
 opaque «제명사유해당» : World → Entity → Entity → Prop
@@ -257,6 +234,34 @@ opaque «회원자격제한» : World → Entity → Entity → Prop
 opaque «흡수합병/1» : World → Entity → Prop
 opaque «흡수합병인가신청» : World → Entity → Prop
 
+opaque «□각호사항포함서류» : Quantity.Value → World → Entity → Prop
+opaque «□등기» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□배당경우» : Quantity.Value → World → Entity → Prop
+opaque «□서류» : Quantity.Value → World → Entity → Prop
+opaque «□설립» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+opaque «개최전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «구성원□» : Quantity.Value → World → Entity → Prop
+opaque «구성원□동의» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «마지막등기후□경과» : Quantity.Value → World → Entity → Prop
+opaque «벌금확정후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «사업□미수행» : Quantity.Value → World → Entity → Prop
+opaque «실형집행종료후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «조합원□» : Quantity.Value → World → Entity → Prop
+opaque «준용_□등기치환» : Quantity.Value → World → Entity → Prop
+opaque «준용_□치환» : Quantity.Value → World → Entity → Prop
+opaque «찬성□» : Quantity.Value → World → Entity → Prop
+opaque «청산인취임후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «총회□연속미개최» : Quantity.Value → World → Entity → Prop
+opaque «최저발기인미만□» : Quantity.Value → World → Entity → Prop
+opaque «회계연도말□등기» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제6호의2죄» : World → Entity → Prop
+
+opaque «제1호내지제3호해산» : World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «협동조합촉진» : World → Entity → Entity → Prop
@@ -285,13 +290,9 @@ opaque «연합» : World → Entity → Entity → Prop
 
 opaque «공동이익도모» : World → Entity → Prop
 
-opaque «제1호설립» : World → Entity → Prop
-
 opaque «지역사회사업수행» : World → Entity → Prop
 
 opaque «무영리목적» : World → Entity → Prop
-
-opaque «제3호설립» : World → Entity → Prop
 
 opaque «설립근거타법» : World → Entity → Prop
 
@@ -374,8 +375,6 @@ opaque «공직선거관여행위» : World → Entity → Prop
 opaque «특정정당지지반대» : World → Entity → Entity → Prop
 
 opaque «특정인당선도모» : World → Entity → Entity → Prop
-
-opaque «제1항행위» : World → Entity → Prop
 
 opaque «정부» : World → Entity → Prop
 
@@ -675,8 +674,6 @@ opaque «정관위임사항» : World → Entity → Prop
 def «정관위임사항».delegated : Delegated Unit :=
   { src := "L011528.A29.P1.I10", instrument := "정관", what := "총회 의결을 받도록 정하는 사항" }
 
-opaque «찬성3분의2» : World → Entity → Prop
-
 opaque «찬성과반수» : World → Entity → Prop
 
 opaque «의사록» : World → Entity → Prop
@@ -700,8 +697,6 @@ opaque «출석원과반수찬성» : World → Entity → Entity → Prop
 opaque «개의의결방법» : World → Entity → Prop
 def «개의의결방법».delegated : Delegated Unit :=
   { src := "L011528.A32.P4", instrument := "정관", what := "이사회의 개의 및 의결방법 등 운영에 필요한 사항" }
-
-opaque «조합원10인미만» : World → Entity → Prop
 
 opaque «예산안» : World → Entity → Prop
 
@@ -763,13 +758,9 @@ opaque «판결» : World → Entity → Prop
 
 opaque «파산선고받고복권안됨» : World → Entity → Prop
 
-opaque «실형집행종료후3년미경과» : World → Entity → Prop
-
 opaque «집행유예기간중» : World → Entity → Prop
 
 opaque «선고유예기간중» : World → Entity → Prop
-
-opaque «벌금확정후2년미경과» : World → Entity → Prop
 
 opaque «자격상실정지» : World → Entity → Prop
 
@@ -786,8 +777,6 @@ opaque «효력유지» : World → Entity → Prop
 opaque «경합범» : World → Entity → Prop
 
 opaque «경합범분리선고» : World → Entity → Entity → Prop
-
-opaque «제6호의2죄» : World → Entity → Prop
 
 opaque «다른죄» : World → Entity → Prop
 
@@ -937,8 +926,6 @@ opaque «정관으로정하는사항» : World → Entity → Prop
 def «정관으로정하는사항».delegated : Delegated Unit :=
   { src := "L011528.A49.P1.I5", instrument := "정관", what := "제49조 제1항 제5호의 공개 대상 사항" }
 
-opaque «제1항각호사항포함서류» : World → Entity → Prop
-
 opaque «채권자및조합원» : World → Entity → Entity → Prop
 
 opaque «경영공시» : World → Entity → Entity → Prop
@@ -994,8 +981,6 @@ opaque «납입출자배당» : World → Entity → Prop
 opaque «배당액비율» : World → Entity → Entity → Prop
 
 opaque «출자금비율초과» : World → Entity → Entity → Prop
-
-opaque «제2항배당경우» : World → Entity → Prop
 
 opaque «감사보고의견서» : World → Entity → Prop
 
@@ -1199,8 +1184,6 @@ opaque «변경등기기한내» : World → Entity → Entity → Prop
 
 opaque «회계연도말기준» : World → Entity → Entity → Prop
 
-opaque «회계연도말3개월내등기» : World → Entity → Entity → Prop
-
 opaque «등기신청서» : World → Entity → Prop
 
 opaque «변경증명서류» : World → Entity → Entity → Prop
@@ -1208,8 +1191,6 @@ opaque «변경증명서류» : World → Entity → Entity → Prop
 opaque «첨부» : World → Entity → Entity → Prop
 
 opaque «감소합병분할변경신청서» : World → Entity → Prop
-
-opaque «제4항서류» : World → Entity → Prop
 
 opaque «공고최고사실증명서류» : World → Entity → Prop
 
@@ -1284,12 +1265,6 @@ opaque «활동사항조사» : World → Entity → Entity → Prop
 opaque «실제활동안함» : World → Entity → Prop
 
 opaque «업무시정명령» : World → Entity → Entity → Prop
-
-opaque «최저발기인미만2년» : World → Entity → Prop
-
-opaque «총회2년연속미개최» : World → Entity → Prop
-
-opaque «사업2년미수행» : World → Entity → Prop
 
 opaque «창립총회개의» : World → Entity → Prop
 
@@ -1646,8 +1621,6 @@ opaque «설립인가취소» : World → Entity → Prop
 
 opaque «청산인취임» : World → Entity → Entity → Prop
 
-opaque «제1호내지제3호해산» : World → Entity → Prop
-
 opaque «파산경우» : World → Entity → Prop
 
 opaque «신고» : World → Entity → Entity → Prop
@@ -1655,8 +1628,6 @@ opaque «신고» : World → Entity → Entity → Prop
 opaque «총리령신고방식» : World → Entity → Prop
 def «총리령신고방식».delegated : Delegated Unit :=
   { src := "L011528.A102.P2", instrument := "총리령", what := "신고의 방법·절차" }
-
-opaque «마지막등기후5년경과» : World → Entity → Prop
 
 opaque «청산인선임» : World → Entity → Prop
 
@@ -1693,10 +1664,6 @@ opaque «총회결의» : World → Entity → Prop
 opaque «조직변경대상법인» : World → Entity → Prop
 
 opaque «동일법인» : World → Entity → Entity → Prop
-
-opaque «구성원200명초과» : World → Entity → Prop
-
-opaque «구성원3분의2동의» : World → Entity → Entity → Prop
 
 opaque «결의정함사항» : World → Entity → Entity → Prop
 
@@ -1749,8 +1716,6 @@ opaque «사회적합병» : World → Entity → Prop
 opaque «존속» : World → Entity → Prop
 
 opaque «신설» : World → Entity → Prop
-
-opaque «기한14일» : World → Entity → Entity → Prop
 
 opaque «주된사무소등기» : World → Entity → Entity → Prop
 
@@ -1846,13 +1811,9 @@ opaque «준용조문» : World → Entity → Entity → Prop
 
 opaque «준용_협동조합대체» : World → Entity → Prop
 
-opaque «준용_제19조1항등기치환» : World → Entity → Prop
-
 opaque «준용_제85조3항부터5항» : World → Entity → Prop
 
 opaque «준용_조합원회원치환» : World → Entity → Prop
-
-opaque «준용_제86조1항3호치환» : World → Entity → Prop
 
 opaque «회원자격결격» : World → Entity → Prop
 
@@ -1865,8 +1826,6 @@ opaque «제명» : World → Entity → Entity → Prop
 opaque «준용규정P2» : World → Entity → Entity → Prop
 
 opaque «준용규정P3» : World → Entity → Entity → Prop
-
-opaque «제115조의8제2항적용» : World → Entity → Prop
 
 opaque «의결권부여» : World → Entity → Entity → Prop
 
@@ -1906,7 +1865,7 @@ def «협동조합» : World → Entity → Prop :=
 
 --| 협동조합 기본법 · L011528.A2.I2 · 정의 «협동조합연합회»
 def «협동조합연합회» : World → Entity → Prop :=
-  fun w x => (∃ y : Entity, ((«협동조합» w y) ∧ («연합» w x y) ∧ («공동이익도모» w x) ∧ («제1호설립» w x)))
+  fun w x => (∃ y : Entity, ((«협동조합» w y) ∧ («연합» w x y) ∧ («공동이익도모» w x) ∧ («□설립» (.ref "L011528.A2.I1") w x)))
 
 --| 협동조합 기본법 · L011528.A2.I3 · 정의 «사회적협동조합»
 def «사회적협동조합» : World → Entity → Prop :=
@@ -1914,7 +1873,7 @@ def «사회적협동조합» : World → Entity → Prop :=
 
 --| 협동조합 기본법 · L011528.A2.I4 · 정의 «사회적협동조합연합회»
 def «사회적협동조합연합회» : World → Entity → Prop :=
-  fun w x => (∃ y : Entity, ((«사회적협동조합» w y) ∧ («연합» w x y) ∧ («공동이익도모» w x) ∧ («제3호설립» w x)))
+  fun w x => (∃ y : Entity, ((«사회적협동조합» w y) ∧ («연합» w x y) ∧ («공동이익도모» w x) ∧ («□설립» (.ref "L011528.A2.I3") w x)))
 
 --| 협동조합 기본법 · L011528.A2.I5 · 정의 «이종협동조합연합회»
 def «이종협동조합연합회» : World → Entity → Prop :=
@@ -1930,7 +1889,7 @@ def «동거가족» : World → Entity → Entity → Prop :=
 
 --| 협동조합 기본법 · L011528.A36 · 정의 «결격자»
 def «결격자» : World → Entity → Prop :=
-  fun w x => ((«피성년후견인» w x) ∨ («파산선고받고복권안됨» w x) ∨ («실형집행종료후3년미경과» w x) ∨ («집행유예기간중» w x) ∨ («선고유예기간중» w x) ∨ («벌금확정후2년미경과» w x) ∨ («자격상실정지» w x))
+  fun w x => ((«피성년후견인» w x) ∨ («파산선고받고복권안됨» w x) ∨ («실형집행종료후□미경과» (.period { years := 3 }) w x) ∨ («집행유예기간중» w x) ∨ («선고유예기간중» w x) ∨ («벌금확정후□미경과» (.period { years := 2 }) w x) ∨ («자격상실정지» w x))
 
 --| 협동조합 기본법 · L011528.A46 · 정의 «조합원이아닌자»
 def «조합원이아닌자» : World → Entity → Prop :=
@@ -2186,7 +2145,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 협동조합등 (x 는 협동조합등), 협동조합연합회등 (x 는 협동조합연합회등), 이용 (x 가 사업 e 를 이용하게 한다)
     cond := fun w (x, z, e) => (((«협동조합등» w z) ∨ («협동조합연합회등» w z)) ∧ («이용» w e z))
     --| 행위: 제1항행위 (사건 e 는 제9조 제1항에 규정된 공직선거 관여 행위)
-    act := fun w (x, z, e) => (∃ f : Entity, ((«제1항행위» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f z)) }
+    act := fun w (x, z, e) => (∃ f : Entity, ((«□행위» (.ref "L011528.A9.P1") w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f z)) }
 
 --| 협동조합 기본법 · L011528.A10.P1 · 규범 N1 (prohibition)
 --| 행위자 x 의 침해행위 e 로 해석
@@ -2756,7 +2715,7 @@ def A22.N1 : NormB (Entity × Entity) :=
     --| 행위: 출자하다 (x 가 사건 e 로 출자를 함 (대상은 좌))
     act := fun w (x, e) => (∃ c : Entity, ((«출자하다/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c))
     --| 면제: 정관정함 (c 는 정관으로 정하는 사항이다)
-    exempt := fun w (x, e) => ((«정관정함» w x) ∧ («1좌이상» w x)) }
+    exempt := fun w (x, e) => ((«정관정함» w x) ∧ (Quantity.denotes w x (.bound .ge (.count 1 "좌")))) }
 
 --| 협동조합 기본법 · L011528.A22.P2 · 규범 N2 (prohibition)
 --| 100분의 30 초과 금지
@@ -3042,7 +3001,7 @@ def A28.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 이사장 (x 는 협동조합의 이사장)
     subject := fun w (x, e, g) => («이사장/2» w x g)
     --| 조건: 총회 (g 는 협동조합의 총회), 개최전7일 (사건 a 가 총회 개최일 7일 이전 시점에 이루어짐)
-    cond := fun w (x, e, g) => ((«총회» w g) ∧ (Sym.timely "총회 개최 7일 전까지" "" w e g))
+    cond := fun w (x, e, g) => ((«총회» w g) ∧ («개최전□» (.period { days := 7 }) w e g))
     --| 행위: 총회소집통지 (e 는 총회 소집을 통지하는 행위), 회의목적안건일시장소 (c 는 총회 y 의 회의목적·안건·일시 및 장소), 정관방법
     act := fun w (x, e, g) => (∃ c : Entity, ((«총회소집통지» w c) ∧ («회의목적안건일시장소» w c g) ∧ («정관방법» w c))) }
 
@@ -3187,7 +3146,7 @@ def A29.N13 : NormB (Entity × Entity) :=
     --| 주체: 협동조합 (재화·용역의 구매·생산·판매·제공 등을 협동으로 영위하여 조합원의 권익을 향상하고 지역 사회에 공헌하고자 하는 사업조직)
     subject := fun w (x, e) => («협동조합» w x)
     --| 조건: 찬성3분의2 (x 는 출석자 3분의 2 이상의 찬성으로 의결된 사항)
-    cond := fun w (x, e) => («찬성3분의2» w e)
+    cond := fun w (x, e) => («찬성□» (.ratio (mkRat 2 3)) w e)
     --| 행위: 총회의결 (x 는 총회의 의결)
     act := fun w (x, e) => («총회의결/2» w e x) }
 
@@ -3287,7 +3246,7 @@ def A32.N6 : NormB (Entity × Entity) :=
     --| 주체: 협동조합 (재화·용역의 구매·생산·판매·제공 등을 협동으로 영위하여 조합원의 권익을 향상하고 지역 사회에 공헌하고자 하는 사업조직)
     subject := fun w (x, b) => («협동조합» w x)
     --| 조건: 조합원10인미만 (x 는 조합원 수가 10인 미만인 협동조합), 총회의결 (x 는 총회의 의결)
-    cond := fun w (x, b) => ((«조합원10인미만» w x) ∧ (∃ e : Entity, ((«총회의결» w e) ∧ Sym.«행위자» w e x)))
+    cond := fun w (x, b) => ((«조합원□» (.bound .lt (.count 10 "인")) w x) ∧ (∃ e : Entity, ((«총회의결» w e) ∧ Sym.«행위자» w e x)))
     --| 행위: 이사회 (x 는 회사 y 의 이사회)
     act := fun w (x, b) => ¬ (∃ b : Entity, ((«이사회/1» w b) ∧ («소유» w x b)))
     --| 면제: -
@@ -3904,7 +3863,7 @@ def A49.N6 : NormB (Entity × Entity) :=
     --| 주체: 협동조합 (재화·용역의 구매·생산·판매·제공 등을 협동으로 영위하여 조합원의 권익을 향상하고 지역 사회에 공헌하고자 하는 사업조직)
     subject := fun w (x, d) => («협동조합» w x)
     --| 조건: 제1항각호사항포함서류 (d 는 제1항 각 호의 사항이 포함된 서류)
-    cond := fun w (x, d) => («제1항각호사항포함서류» w d)
+    cond := fun w (x, d) => («□각호사항포함서류» (.ref "L011528.A49.P1") w d)
     --| 행위: 주된사무소갖춤 (사건 e 로 서류 y 를 주된 사무소에 갖추어 둠)
     act := fun w (x, d) => (∃ e : Entity, («주된사무소갖춤/3» w e x d)) }
 
@@ -3916,7 +3875,7 @@ def A49.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 채권자및조합원 (z 는 협동조합 x 의 채권자 또는 조합원)
     subject := fun w (z, x, d) => («채권자및조합원» w z x)
     --| 조건: 제1항각호사항포함서류 (d 는 제1항 각 호의 사항이 포함된 서류)
-    cond := fun w (z, x, d) => («제1항각호사항포함서류» w d)
+    cond := fun w (z, x, d) => («□각호사항포함서류» (.ref "L011528.A49.P1") w d)
     --| 행위: 열람 (사건 e 로 개체 y 를 열람함), 사본청구 (사건 e 로 서류 y 의 사본을 청구함)
     act := fun w (z, x, d) => (∃ e : Entity, ((«열람» w e d) ∨ («사본청구» w e d))) }
 
@@ -4045,9 +4004,9 @@ def A51.N4 : NormB (Entity × Entity) :=
     --| 주체: 협동조합 (재화·용역의 구매·생산·판매·제공 등을 협동으로 영위하여 조합원의 권익을 향상하고 지역 사회에 공헌하고자 하는 사업조직)
     subject := fun w (x, k) => («협동조합» w x)
     --| 조건: 잉여금배당 (사건 e 에서 주체 x 가 잉여금 k 를 조합원 y 에게 배당함), 제2항배당경우 (x 는 제2항에 따른 잉여금 배당의 경우)
-    cond := fun w (x, k) => (∃ e y : Entity, ((«잉여금배당/4» w e x k y) ∧ (∃ b : Entity, («제2항배당경우» w b))))
+    cond := fun w (x, k) => (∃ e y : Entity, ((«잉여금배당/4» w e x k y) ∧ (∃ b : Entity, («□배당경우» (.ref "L011528.A51.P2") w b))))
     --| 행위: 사업이용실적배당 (x 는 협동조합사업 이용실적에 대한 배당), 배당액비율 (배당 x 가 전체 배당액 중 비율 y 를 차지함)
-    act := fun w (x, k) => ((«사업이용실적배당» w k) ∧ (∃ auto17 : Entity, ((«100분의50이상» w auto17) ∧ («배당액비율» w k auto17)))) }
+    act := fun w (x, k) => ((«사업이용실적배당» w k) ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.bound .ge (.ratio (mkRat 50 100)))) ∧ («배당액비율» w k auto17)))) }
 
 --| 협동조합 기본법 · L011528.A51.P3 · 규범 N5 (prohibition)
 def A51.N5 : NormB (Entity × Entity) :=
@@ -4056,9 +4015,9 @@ def A51.N5 : NormB (Entity × Entity) :=
     --| 주체: 협동조합 (재화·용역의 구매·생산·판매·제공 등을 협동으로 영위하여 조합원의 권익을 향상하고 지역 사회에 공헌하고자 하는 사업조직)
     subject := fun w (x, k) => («협동조합» w x)
     --| 조건: 잉여금배당 (사건 e 에서 주체 x 가 잉여금 k 를 조합원 y 에게 배당함), 제2항배당경우 (x 는 제2항에 따른 잉여금 배당의 경우)
-    cond := fun w (x, k) => (∃ e y : Entity, ((«잉여금배당/4» w e x k y) ∧ (∃ b : Entity, («제2항배당경우» w b))))
+    cond := fun w (x, k) => (∃ e y : Entity, ((«잉여금배당/4» w e x k y) ∧ (∃ b : Entity, («□배당경우» (.ref "L011528.A51.P2") w b))))
     --| 행위: 납입출자배당 (x 는 납입출자액에 대한 배당), 출자금비율초과 (배당 x 가 납입출자금의 비율 y 를 초과함)
-    act := fun w (x, k) => ((«납입출자배당» w k) ∧ (∃ auto18 : Entity, ((«100분의10» w auto18) ∧ («출자금비율초과» w k auto18)))) }
+    act := fun w (x, k) => ((«납입출자배당» w k) ∧ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.ratio (mkRat 10 100))) ∧ («출자금비율초과» w k auto18)))) }
 
 --| 협동조합 기본법 · L011528.A52.P1 · 규범 N1 (obligation)
 --| 정기총회일 7일 전까지 감사에게 제출
@@ -4150,7 +4109,7 @@ def A56.N5 : NormB (Entity × Entity) :=
     --| 조건: 합병신고 (사건 e 는 x 가 하는 합병신고 행위이다)
     cond := fun w (x, e) => (∃ e : Entity, ((«합병신고/1» w e) ∧ Sym.«대상» w e x))
     --| 행위: 신고수리통지 (사건 e 는 시·도지사가 신고 a 의 수리 여부를 신고인에게 통지하는 행위), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e) => (∃ f : Entity, ((«신고수리통지/2» w f x) ∧ (∃ auto20 : Entity, ((«신고인» w auto20) ∧ Sym.«상대방» w f auto20)) ∧ (∃ auto21 : Entity, ((«20일이내» w auto21) ∧ («기한» w f auto21))))) }
+    act := fun w (x, e) => (∃ f : Entity, ((«신고수리통지/2» w f x) ∧ (∃ auto20 : Entity, ((«신고인» w auto20) ∧ Sym.«상대방» w f auto20)) ∧ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.bound .le (.period { days := 20 }))) ∧ («기한» w f auto21))))) }
 
 --| 협동조합 기본법 · L011528.A56.P6 · 규범 N7 (prohibition)
 def A56.N7 : NormB (Entity × Entity) :=
@@ -4185,7 +4144,7 @@ def A56.N9 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => (∃ e : Entity, ((«흡수합병인가신청» w e) ∧ Sym.«대상» w e x))
     --| 행위: 인가여부통지 (사건 e 는 인가 여부를 신청인에게 알리는 통지), 신청인 (x 는 인가 신청인), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e) => (∃ f : Entity, ((«인가여부통지» w f x) ∧ (∃ auto22 : Entity, ((«신청인» w auto22) ∧ Sym.«상대방» w f auto22)) ∧ (∃ auto23 : Entity, ((«60일이내» w auto23) ∧ («기한» w f auto23))))) }
+    act := fun w (x, e) => (∃ f : Entity, ((«인가여부통지» w f x) ∧ (∃ auto22 : Entity, ((«신청인» w auto22) ∧ Sym.«상대방» w f auto22)) ∧ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.bound .le (.period { days := 60 }))) ∧ («기한» w f auto23))))) }
 
 --| 협동조합 기본법 · L011528.A57.P1 · 규범 N1 (declaration)
 --| 열거된 사유 중 하나로 해산
@@ -4209,7 +4168,7 @@ def A57.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 협동조합 (재화·용역의 구매·생산·판매·제공 등을 협동으로 영위하여 조합원의 권익을 향상하고 지역 사회에 공헌하고자 하는 사업조직), 해산사실 (사건 e 는 협동조합 x 가 해산함), 청산인취임 (a 는 청산인 x 의 취임 사건), 파산경우 (x 의 해산이 파산에 따른 경우)
     cond := fun w (x, i, e) => ((«협동조합» w i) ∧ («해산사실» w e i) ∧ («청산인취임» w x i) ∧ ¬ («파산경우» w i))
     --| 행위: 설립신고 (사건 e 에서 청산인 x 가 시ㆍ도지사 y 에게 설립신고를 함), 시도지사 (시ㆍ도지사), 청산인취임후14일이내 (사건 e 는 청산인 x 의 취임 후 14일 이내)
-    act := fun w (x, i, e) => (∃ y : Entity, (∃ f : Entity, ((«설립신고» w f x y) ∧ («시도지사» w y) ∧ (Sym.evaluative2 "그 취임 후 14일 이내" "L011528.A57.P2" w f x))))
+    act := fun w (x, i, e) => (∃ y : Entity, (∃ f : Entity, ((«설립신고» w f x y) ∧ («시도지사» w y) ∧ («청산인취임후□» (.bound .le (.period { days := 14 })) w f x))))
     --| 면제: 파산경우 (x 의 해산이 파산에 따른 경우)
     exempt := fun w (x, i, e) => («파산경우» w i) }
 
@@ -4221,7 +4180,7 @@ def A57_2.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, a) => («법원행정처장» w x)
     --| 조건: 협동조합 (재화·용역의 구매·생산·판매·제공 등을 협동으로 영위하여 조합원의 권익을 향상하고 지역 사회에 공헌하고자 하는 사업조직), 마지막등기후5년경과 (x 는 마지막 등기 후 5년이 경과한 사회적협동조합이다)
-    cond := fun w (x, a) => ((«협동조합» w a) ∧ («마지막등기후5년경과» w a))
+    cond := fun w (x, a) => ((«협동조합» w a) ∧ («마지막등기후□경과» (.period { years := 5 }) w a))
     --| 행위: 공고 (사건 e 로 대상 c 를 관보로 공고함), 신고 (사건 e 는 신고 (x 가 y 에게 신고))
     act := fun w (x, a) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e c ∧ («신고/1» w c) ∧ Sym.«상대방» w c a)) }
 
@@ -4233,7 +4192,7 @@ def A57_2.N3 : NormB (Entity × Entity) :=
     --| 주체: 협동조합 (재화·용역의 구매·생산·판매·제공 등을 협동으로 영위하여 조합원의 권익을 향상하고 지역 사회에 공헌하고자 하는 사업조직)
     subject := fun w (x, e) => («협동조합» w x)
     --| 조건: 공고 (사건 e 로 대상 c 를 관보로 공고함), 마지막등기후5년경과 (x 는 마지막 등기 후 5년이 경과한 사회적협동조합이다), 신고기한이내 (공고일부터 2개월 이내)
-    cond := fun w (x, e) => ((«공고/1» w e) ∧ («마지막등기후5년경과» w x) ∧ (Sym.evaluative2 "공고일부터 2개월 이내" "L011528.A57_2.P2" w e x))
+    cond := fun w (x, e) => ((«공고/1» w e) ∧ («마지막등기후□경과» (.period { years := 5 }) w x) ∧ (Sym.evaluative2 "공고일부터 2개월 이내" "L011528.A57_2.P2" w e x))
     --| 행위: -
     act := fun w (x, e) => True }
 
@@ -4437,7 +4396,7 @@ def A60_2.N10 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사 (시ㆍ도지사)
     subject := fun w (y, f, a) => («시도지사» w y)
     --| 조건: 신고대상조직변경 (사건 e 는 시·도지사에게 조직변경 사항을 신고하는 행위), 기간경과 (시점 a 로부터 기간 b 가 경과함)
-    cond := fun w (y, f, a) => (∃ x : Entity, ((«신고대상조직변경» w f x) ∧ («신고접수» w a f) ∧ (∃ auto28 : Entity, ((«20일» w auto28) ∧ («기간경과» w a auto28)))))
+    cond := fun w (y, f, a) => (∃ x : Entity, ((«신고대상조직변경» w f x) ∧ («신고접수» w a f) ∧ (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.period { days := 20 })) ∧ («기간경과» w a auto28)))))
     --| 행위: 신고수리통지 (사건 e 는 시·도지사가 신고 a 의 수리 여부를 신고인에게 통지하는 행위)
     act := fun w (y, f, a) => (∃ e : Entity, ((«신고수리통지» w e y a) ∧ (∃ auto29 : Entity, ((«신고인» w auto29) ∧ Sym.«상대방» w e auto29)))) }
 
@@ -4528,9 +4487,9 @@ def A61.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: 협동조합 (재화·용역의 구매·생산·판매·제공 등을 협동으로 영위하여 조합원의 권익을 향상하고 지역 사회에 공헌하고자 하는 사업조직)
     subject := fun w (x, k, d) => («협동조합» w x)
     --| 조건: 합병분할설립등기 (x 는 합병이나 분할로 인한 협동조합의 설립등기), 제4항서류 (c 는 제4항에 따른 서류)
-    cond := fun w (x, k, d) => ((«합병분할설립등기» w k) ∧ Sym.«행위자» w k x ∧ («제4항서류» w d))
+    cond := fun w (x, k, d) => ((«합병분할설립등기» w k) ∧ Sym.«행위자» w k x ∧ («□서류» (.ref "L011528.A61.P4") w d))
     --| 행위: 첨부 (사건 e 의 서류 c 를 첨부함), 제4항서류 (c 는 제4항에 따른 서류)
-    act := fun w (x, k, d) => (∃ d : Entity, ((«첨부» w d k) ∧ («제4항서류» w d))) }
+    act := fun w (x, k, d) => (∃ d : Entity, ((«첨부» w d k) ∧ («□서류» (.ref "L011528.A61.P4") w d))) }
 
 --| 협동조합 기본법 · L011528.A61.P5.I2 · 규범 N9 (obligation)
 def A61.N9 : NormB (Entity × Entity × Entity) :=
@@ -4564,7 +4523,7 @@ def A62.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 지사무소설치 (x 가 지사무소를 설치한 상태), 주된사무소 (x 는 주된 사무소)
     cond := fun w (x, e, d, l, c) => ((«지사무소설치» w x) ∧ («주된사무소/2» w x c))
     --| 행위: 지사무소등기 (사건 e 가 지사무소의 소재지와 설치 연월일을 등기하는 행위), 21일이내 (사건 a 가 설치 후 21일 이내에 일어남)
-    act := fun w (x, e, d, l, c) => (∃ e : Entity, ((«지사무소등기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e d ∧ Sym.«내용» w e l ∧ (Sym.evaluative2 "21일 이내" "L011528.A62" w c e))) }
+    act := fun w (x, e, d, l, c) => (∃ e : Entity, ((«지사무소등기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e d ∧ Sym.«내용» w e l ∧ (Quantity.span .le ({ days := 21 }) w c e))) }
 
 --| 협동조합 기본법 · L011528.A63.P1 · 규범 N1 (obligation)
 def A63.N1 : NormB (Entity × Entity × Entity) :=
@@ -4575,7 +4534,7 @@ def A63.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 주된사무소이전 (사건 e 로 협동조합 x 가 주된 사무소를 이전함 (인자 2: 협동조합, 사건))
     cond := fun w (x, a, e) => (∃ b : Entity, («주된사무소이전» w x b))
     --| 행위: 이전등기 (사건 e 는 협동조합 x 의 이전 사항 등기 행위), 이전소재지 (장소 l 은 이전 사건 e 에서 새 소재지), 이전연월일 (날짜 d 는 이전 사건 e 의 연월일), 21일이내등기 (사건 e 가 이전 사건 a 로부터 21일 이내에 일어남)
-    act := fun w (x, a, e) => (∃ b : Entity, (∃ e : Entity, ((«이전등기/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto30 : Entity, ((«이전소재지/1» w auto30) ∧ Sym.«내용» w e auto30)) ∧ (∃ auto31 : Entity, ((«이전연월일/1» w auto31) ∧ Sym.«내용» w e auto31)) ∧ (Sym.evaluative2 "21일 이내" "L011528.A63.P1" w e b))))
+    act := fun w (x, a, e) => (∃ b : Entity, (∃ e : Entity, ((«이전등기/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto30 : Entity, ((«이전소재지/1» w auto30) ∧ Sym.«내용» w e auto30)) ∧ (∃ auto31 : Entity, ((«이전연월일/1» w auto31) ∧ Sym.«내용» w e auto31)) ∧ («□등기» (.bound .le (.period { days := 21 })) w e b))))
     --| 대체 이행: -
     alt := fun w (x, a, e) => False }
 
@@ -4588,7 +4547,7 @@ def A63.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지사무소이전 (사건 e 로 협동조합 x 가 지사무소를 이전함)
     cond := fun w (x, b, e) => (∃ c : Entity, («지사무소이전» w x c))
     --| 행위: 이전등기 (사건 e 는 협동조합 x 의 이전 사항 등기 행위), 이전소재지 (장소 l 은 이전 사건 e 에서 새 소재지), 이전연월일 (날짜 d 는 이전 사건 e 의 연월일), 21일이내등기 (사건 e 가 이전 사건 a 로부터 21일 이내에 일어남)
-    act := fun w (x, b, e) => (∃ c : Entity, (∃ e : Entity, ((«이전등기/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto32 : Entity, ((«이전소재지/1» w auto32) ∧ Sym.«내용» w e auto32)) ∧ (∃ auto33 : Entity, ((«이전연월일/1» w auto33) ∧ Sym.«내용» w e auto33)) ∧ (Sym.evaluative2 "21일 이내" "L011528.A63.P1" w e c))))
+    act := fun w (x, b, e) => (∃ c : Entity, (∃ e : Entity, ((«이전등기/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto32 : Entity, ((«이전소재지/1» w auto32) ∧ Sym.«내용» w e auto32)) ∧ (∃ auto33 : Entity, ((«이전연월일/1» w auto33) ∧ Sym.«내용» w e auto33)) ∧ («□등기» (.bound .le (.period { days := 21 })) w e c))))
     --| 대체 이행: -
     alt := fun w (x, b, e) => False }
 
@@ -4625,7 +4584,7 @@ def A64.N2 : NormB (Entity × Entity) :=
     --| 조건: 변경사항 (사건 e 에 관한 제61조제2항 각 호의 사항 c 가 변경됨), 회계연도말기준 (회계연도 c 의 말을 기준으로 함)
     cond := fun w (x, e) => ((«변경사항» w e x) ∧ («회계연도말기준» w e x))
     --| 행위: 회계연도말3개월내등기 (회계연도 c 가 끝난 후 3개월 이내 등기 사건 e)
-    act := fun w (x, e) => («회계연도말3개월내등기» w e x) }
+    act := fun w (x, e) => («회계연도말□등기» (.bound .le (.period { months := 3 })) w e x) }
 
 --| 협동조합 기본법 · L011528.A64.P3 · 규범 N3 (constitutive)
 --| 제1항·제2항 변경등기의 신청인은 이사장
@@ -4660,7 +4619,7 @@ def A64.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 감소합병분할변경신청서 (c 는 출자감소, 합병 또는 분할로 인한 변경등기신청서)
     cond := fun w (x, e, c) => ((«감소합병분할변경신청서» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 제4항서류 (c 는 제4항에 따른 서류), 첨부 (사건 e 의 서류 c 를 첨부함)
-    act := fun w (x, e, c) => (∃ c : Entity, ((«제4항서류» w c) ∧ («첨부» w e c))) }
+    act := fun w (x, e, c) => (∃ c : Entity, ((«□서류» (.ref "L011528.A64.P4") w c) ∧ («첨부» w e c))) }
 
 --| 협동조합 기본법 · L011528.A64.P5.I2 · 규범 N6 (obligation)
 --| 다음 각 호 모두 첨부(AND)
@@ -4766,7 +4725,7 @@ def A66_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 협동조합 (재화·용역의 구매·생산·판매·제공 등을 협동으로 영위하여 조합원의 권익을 향상하고 지역 사회에 공헌하고자 하는 사업조직), 계속 (협동조합 x 를 계속하는 사유 (해산 간주 후 3년 내 의결))
     cond := fun w (x, i, k) => ((«협동조합» w x) ∧ («계속» w k x))
     --| 행위: 계속등기 (c 는 협동조합 x 의 계속등기 (계속 사유를 등기)), 주된사무소소재 (사건 e 가 주된 사무소의 소재지에서 행해짐)
-    act := fun w (x, i, k) => (∃ e c : Entity, ((«계속등기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («계속등기» w c x) ∧ («주된사무소소재/1» w x) ∧ («기한14일이내» w e))) }
+    act := fun w (x, i, k) => (∃ e c : Entity, ((«계속등기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («계속등기» w c x) ∧ («주된사무소소재/1» w x) ∧ («기한□» (.bound .le (.period { days := 14 })) w e))) }
 
 --| 협동조합 기본법 · L011528.A66_2.P2 · 규범 N2 (constitutive)
 --| 새로 선임된 이사장이 신청인이 된다 (선언)
@@ -4825,7 +4784,7 @@ def A68.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 청산종료 (x 는 청산이 끝난 상태), 청산 (x 는 청산 절차), 청산인 (x 는 y 의 청산인)
     cond := fun w (x, i, e) => ((«청산종료» w i) ∧ («청산» w i) ∧ («청산인» w x i))
     --| 행위: 등기 (x 는 등기 (부동산 물권변동의 효력요건))
-    act := fun w (x, i, e) => (∃ e : Entity, ((«등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e i ∧ («14일이내» w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e i ∧ (Quantity.denotes w e (.bound .le (.period { days := 14 }))))) }
 
 --| 협동조합 기본법 · L011528.A68.P2 · 규범 N2 (obligation)
 --| 등기신청서에 서류를 첨부하는 의무; 참조 제58조제3항
@@ -4883,7 +4842,7 @@ def A70_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사 (시ㆍ도지사)
     subject := fun w (x, y, k) => («시도지사» w x)
     --| 조건: 협동조합 (재화·용역의 구매·생산·판매·제공 등을 협동으로 영위하여 조합원의 권익을 향상하고 지역 사회에 공헌하고자 하는 사업조직), 실제활동안함 (x 는 실제 활동하지 아니한다고 인정되는 협동조합), 최저발기인미만2년 (x 의 조합원 수가 제15조제1항 최저 발기인 수 미만으로 2년 이상 경과함), 총회2년연속미개최 (x 가 제28조 총회를 2년 이상 연속하여 개최하지 아니함), 사업2년미수행 (x 가 제45조 사업을 2년 이상 계속하여 수행하지 아니함)
-    cond := fun w (x, y, k) => ((«협동조합» w y) ∧ («실제활동안함» w y) ∧ ((«최저발기인미만2년» w y) ∨ («총회2년연속미개최» w y) ∨ («사업2년미수행» w y)))
+    cond := fun w (x, y, k) => ((«협동조합» w y) ∧ («실제활동안함» w y) ∧ ((«최저발기인미만□» (.period { years := 2 }) w y) ∨ («총회□연속미개최» (.period { years := 2 }) w y) ∨ («사업□미수행» (.period { years := 2 }) w y)))
     --| 행위: 업무시정명령 (사건 e 에서 x 가 협동조합 y 에 업무의 시정과 그 밖에 필요한 조치를 명함)
     act := fun w (x, y, k) => (∃ e : Entity, ((«업무시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e k)) }
 
@@ -5141,7 +5100,7 @@ def A80_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 인가신청 (x 가 인가 신청 사건 e 를 한다), 신청접수일 (시점 a 는 인가 신청 e 를 받은 날)
     cond := fun w (x, a, e) => ((«인가신청/1» w e) ∧ («신청접수일» w a e))
     --| 행위: 인가여부통지 (사건 e 는 인가 여부를 신청인에게 알리는 통지), 신청인 (x 는 인가 신청인), 지체없이 (사건 a 로부터 e 까지 지체 없이)
-    act := fun w (x, a, e) => (∃ f : Entity, ((«인가여부통지/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto37 : Entity, ((«신청인» w auto37) ∧ Sym.«상대방» w f auto37)) ∧ (Sym.timely "지체 없이" "L011528.A58.P2" w a f) ∧ (∃ auto38 : Entity, ((«60일» w auto38) ∧ («기간내» w f auto38))))) }
+    act := fun w (x, a, e) => (∃ f : Entity, ((«인가여부통지/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto37 : Entity, ((«신청인» w auto37) ∧ Sym.«상대방» w f auto37)) ∧ (Sym.timely "지체 없이" "L011528.A58.P2" w a f) ∧ (∃ auto38 : Entity, ((Quantity.denotes w auto38 (.period { days := 60 })) ∧ («기간내» w f auto38))))) }
 
 --| 협동조합 기본법 · L011528.A80_2.P6 · 규범 N7 (power)
 def A80_2.N7 : NormB (Entity) :=
@@ -5500,7 +5459,7 @@ def A93.N2 : NormB (Entity × Entity) :=
     --| 조건: 주사업 (제1항 각 호의 사업 중 하나로서 사회적협동조합의 주 사업인 사업)
     cond := fun w (x, i) => ((«주사업» w i) ∧ Sym.«행위자» w i x)
     --| 행위: 사업량비율 (사업 i 가 협동조합 전체 사업량 중 차지하는 비율 (원))
-    act := fun w (x, i) => ((∃ auto41 : Entity, ((«100분의40» w auto41) ∧ («사업량비율» w i auto41))) ∧ (∃ auto42 : Entity, ((«100분의40» w auto42) ∧ («사업량비율» w i auto42)))) }
+    act := fun w (x, i) => ((∃ auto41 : Entity, ((Quantity.denotes w auto41 (.ratio (mkRat 40 100))) ∧ («사업량비율» w i auto41))) ∧ (∃ auto42 : Entity, ((Quantity.denotes w auto42 (.ratio (mkRat 40 100))) ∧ («사업량비율» w i auto42)))) }
 
 --| 협동조합 기본법 · L011528.A94.P1 · 규범 N1 (permission)
 --| 위 act는 소액대출 가능 범위; 상호부조도 동일 구조로 허용됨. 단서 '소액대출은 출자금 총액 3분의 2 초과 불가'는 소액대출한도 술어로 반영
@@ -5836,7 +5795,7 @@ def A102_2.N1 : NormB (Entity) :=
     --| 주체: 사회적협동조합 (제1호의 협동조합 중 지역주민 권익·복리 증진 사업을 수행하거나 취약계층에 사회서비스·일자리를 제공하는 등 영리를 목적으로 하지 않는 협동조합)
     subject := fun w x => («사회적협동조합» w x)
     --| 조건: 마지막등기후5년경과 (x 는 마지막 등기 후 5년이 경과한 사회적협동조합이다)
-    cond := fun w x => («마지막등기후5년경과» w x)
+    cond := fun w x => («마지막등기후□경과» (.period { years := 5 }) w x)
     --| 행위: -
     act := fun w x => True }
 
@@ -5932,7 +5891,7 @@ def A105_2.N3 : NormB (Entity × Entity) :=
     --| 주체: 조직변경대상법인 (x 는 제105조의2제1항 각 호에 해당하는 조합 또는 법인이다)
     subject := fun w (x, y) => («조직변경대상법인» w x)
     --| 조건: 구성원200명초과 (x 의 소속 구성원이 200명을 초과한다), 구성원3분의2동의 (사건 e 가 구성원 3분의 2 이상의 동의에 따른 총회 결의이다)
-    cond := fun w (x, y) => ((«구성원200명초과» w x) ∧ («구성원3분의2동의/1» w x))
+    cond := fun w (x, y) => ((«구성원□» (.bound .gt (.count 200 "명")) w x) ∧ («구성원□동의» (.ratio (mkRat 2 3)) w x))
     --| 행위: 조직변경가능 (x 가 법인 y 를 사회적협동조합으로 조직변경할 수 있는 상태), 사회적협동조합 (제1호의 협동조합 중 지역주민 권익·복리 증진 사업을 수행하거나 취약계층에 사회서비스·일자리를 제공하는 등 영리를 목적으로 하지 않는 협동조합)
     act := fun w (x, y) => (∃ e : Entity, ((«조직변경가능» w x y) ∧ («사회적협동조합» w y)))
     --| 면제: -
@@ -6139,7 +6098,7 @@ def A106.N8 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 첨부서류 (c 는 설립등기신청서 x 에 첨부하는 서류), 제4항서류 (c 는 제4항에 따른 서류)
-    act := fun w (x, c) => ((«첨부서류» w x c) ∧ («제4항서류» w c)) }
+    act := fun w (x, c) => ((«첨부서류» w x c) ∧ («□서류» (.ref "L011528.A106.P4") w c)) }
 
 --| 협동조합 기본법 · L011528.A106.P5.I2 · 규범 N9 (obligation)
 def A106.N9 : NormB (Entity × Entity) :=
@@ -6173,7 +6132,7 @@ def A107.N1 : NormB (Entity × Entity) :=
     --| 조건: 사회적합병 (x 가 사회적협동조합으로서 합병함), 합병인가받음 (x 가 합병인가를 받은 날 시점 a)
     cond := fun w (x, a) => ((«사회적합병» w x) ∧ (∃ a : Entity, («합병인가받음» w x a)))
     --| 행위: 주된사무소등기 (사건 e 가 개체 x 의 주된 사무소 소재지에서 행해지는 등기), 기한14일 (사건 e 가 시점 a 로부터 14일 이내에 일어남), 존속 (x 는 합병 후 존속하는 사회적협동조합), 변경등기 (x 는 제61조제2항 각 호 사항의 변경등기), 소멸 (x 는 합병 또는 분할로 소멸되는 조합), 해산등기 (사건 e 의 대상인 x 에 대한 해산등기 행위), 신설 (x 는 합병으로 설립되는 사회적협동조합), 설립등기 (x 는 회사의 설립등기)
-    act := fun w (x, a) => (∃ e : Entity, ((«주된사무소등기» w e x) ∧ («기한14일» w e a) ∧ (∀ y : Entity, ((«존속» w y) → (∃ f : Entity, («변경등기/2» w f y)))) ∧ (∀ z : Entity, ((«소멸» w z) → (∃ g : Entity, («해산등기» w g z)))) ∧ (∀ w' : Entity, ((«신설» w w') → (∃ h : Entity, («설립등기/2» w h w')))))) }
+    act := fun w (x, a) => (∃ e : Entity, ((«주된사무소등기» w e x) ∧ (Quantity.span .le ({ days := 14 }) w e a) ∧ (∀ y : Entity, ((«존속» w y) → (∃ f : Entity, («변경등기/2» w f y)))) ∧ (∀ z : Entity, ((«소멸» w z) → (∃ g : Entity, («해산등기» w g z)))) ∧ (∀ w' : Entity, ((«신설» w w') → (∃ h : Entity, («설립등기/2» w h w')))))) }
 
 --| 협동조합 기본법 · L011528.A107.P2 · 규범 N2 (constitutive)
 --| 제1항에 따른 해산등기 시 소멸 조합의 이사장이 신청인이 되는 자동 효과
@@ -6329,7 +6288,7 @@ def A114.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (a, y) => («창립총회» w a)
     --| 조건: 설립동의서제출 (사회적협동조합 y 가 창립총회 개의 전까지 발기인 x 에게 설립동의서를 제출한다), 3분의2이상 (3분의 2 이상)
-    cond := fun w (a, y) => (∃ x : Entity, ((«설립동의서제출» w x y a) ∧ (OT.evaluative "3분의 2 이상" "L011528.A114.P2" w a)))
+    cond := fun w (a, y) => (∃ x : Entity, ((«설립동의서제출» w x y a) ∧ (Quantity.denotes w a (.bound .ge (.ratio (mkRat 2 3))))))
     --| 행위: 과반수 (과반수), 찬성 (y 가 의결에 찬성한다)
     act := fun w (a, y) => ((OT.evaluative "과반수" "L011528.A114.P2" w a) ∧ («찬성» w a a)) }
 
@@ -6378,7 +6337,7 @@ def A115_3.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용조문 (x 에 조문 y 를 준용함), 준용_협동조합대체 (준용 시 협동조합을 이종협동조합연합회로 읽는 치환), 준용_제19조1항등기치환 (제19조제1항의 제61조 설립등기를 제106조 설립등기로 읽는 치환)
-    act := fun w x => (∃ y : Entity, ((«준용조문» w x y) ∧ («준용_협동조합대체» w x) ∧ («준용_제19조1항등기치환» w x))) }
+    act := fun w x => (∃ y : Entity, ((«준용조문» w x y) ∧ («준용_협동조합대체» w x) ∧ («준용_□등기치환» (.ref "L011528.A19.P1") w x))) }
 
 --| 협동조합 기본법 · L011528.A115_3.P2 · 규범 N2 (constitutive)
 --| mutatis 규칙판정; 제86조·제87조 준용 및 치환을 술어로 옮김
@@ -6390,7 +6349,7 @@ def A115_3.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용_제85조3항부터5항 (제85조제3항부터 제5항까지 준용), 준용조문 (x 에 조문 y 를 준용함), 준용_조합원회원치환 (준용 시 사회적협동조합을 이종협동조합연합회로, 조합원을 회원으로 읽는 치환), 준용_제86조1항3호치환 (제86조제1항제3호의 조합원 및 대리인을 회원으로 읽는 치환)
-    act := fun w x => ((«준용_제85조3항부터5항» w x) ∧ (∃ y : Entity, ((«준용조문» w x y) ∧ («준용_조합원회원치환» w x) ∧ («준용_제86조1항3호치환» w x)))) }
+    act := fun w x => ((«준용_제85조3항부터5항» w x) ∧ (∃ y : Entity, ((«준용조문» w x y) ∧ («준용_조합원회원치환» w x) ∧ («준용_□치환» (.ref "L011528.A86.P1.I3") w x)))) }
 
 --| 협동조합 기본법 · L011528.A115_4.P1 · 규범 N1 (constitutive)
 --| 열거 호 I1~I3 의 조합 범위는 제한 없이 조합(x) 술어에 포함; 호별 구분은 생략
@@ -6425,7 +6384,7 @@ def A115_5.N1 : NormB (Entity × Entity) :=
     --| 조건: 회원 (x 는 사회적협동조합연합회의 회원 (조합원 치환 결과))
     cond := fun w (x, y) => («회원» w y)
     --| 행위: 준용규정 (x 는 제47조부터 제55조 규정을 연합회 회계에 준용하는 규범)
-    act := fun w (x, y) => ((∃ auto59 : Entity, ((«제21조» w auto59) ∧ («준용규정/2» w auto59 y))) ∧ (∃ auto60 : Entity, ((«제22조» w auto60) ∧ («준용규정/2» w auto60 y))) ∧ (∃ auto61 : Entity, ((«제25조» w auto61) ∧ («준용규정/2» w auto61 y))) ∧ (∃ auto62 : Entity, ((«제26조» w auto62) ∧ («준용규정/2» w auto62 y))) ∧ (∃ auto63 : Entity, ((«제27조» w auto63) ∧ («준용규정/2» w auto63 y)))) }
+    act := fun w (x, y) => ((∃ auto59 : Entity, ((Quantity.denotes w auto59 (.ref "L011528.A21")) ∧ («준용규정/2» w auto59 y))) ∧ (∃ auto60 : Entity, ((Quantity.denotes w auto60 (.ref "L011528.A22")) ∧ («준용규정/2» w auto60 y))) ∧ (∃ auto61 : Entity, ((Quantity.denotes w auto61 (.ref "L011528.A25")) ∧ («준용규정/2» w auto61 y))) ∧ (∃ auto62 : Entity, ((Quantity.denotes w auto62 (.ref "L011528.A26")) ∧ («준용규정/2» w auto62 y))) ∧ (∃ auto63 : Entity, ((Quantity.denotes w auto63 (.ref "L011528.A27")) ∧ («준용규정/2» w auto63 y)))) }
 
 --| 협동조합 기본법 · L011528.A115_5.P2 · 규범 N2 (permission)
 --| mutatis: 협동조합·사회적협동조합→이종협동조합연합회
@@ -6435,9 +6394,9 @@ def A115_5.N2 : NormB (Entity × Entity) :=
     --| 주체: 연합회 (협동조합연합회)
     subject := fun w (x, y) => («연합회» w x)
     --| 조건: 회원 (x 는 사회적협동조합연합회의 회원 (조합원 치환 결과)), 제115조의8제2항적용 (x 는 제115조의8제2항을 적용받는 회원)
-    cond := fun w (x, y) => ((«회원» w y) ∧ («제115조의8제2항적용» w y))
+    cond := fun w (x, y) => ((«회원» w y) ∧ («□적용» (.ref "L011528.A115_8.P2") w y))
     --| 행위: 준용규정P2 (제115조의8제2항 적용 회원 사안에 규정 x 준용)
-    act := fun w (x, y) => ((∃ auto64 : Entity, ((«제21조» w auto64) ∧ («준용규정P2» w auto64 y))) ∧ (∃ auto65 : Entity, ((«제22조» w auto65) ∧ («준용규정P2» w auto65 y))) ∧ (∃ auto66 : Entity, ((«제25조» w auto66) ∧ («준용규정P2» w auto66 y))) ∧ (∃ auto67 : Entity, ((«제89조» w auto67) ∧ («준용규정P2» w auto67 y))) ∧ (∃ auto68 : Entity, ((«제90조» w auto68) ∧ («준용규정P2» w auto68 y)))) }
+    act := fun w (x, y) => ((∃ auto64 : Entity, ((Quantity.denotes w auto64 (.ref "L011528.A21")) ∧ («준용규정P2» w auto64 y))) ∧ (∃ auto65 : Entity, ((Quantity.denotes w auto65 (.ref "L011528.A22")) ∧ («준용규정P2» w auto65 y))) ∧ (∃ auto66 : Entity, ((Quantity.denotes w auto66 (.ref "L011528.A25")) ∧ («준용규정P2» w auto66 y))) ∧ (∃ auto67 : Entity, ((Quantity.denotes w auto67 (.ref "L011528.A89")) ∧ («준용규정P2» w auto67 y))) ∧ (∃ auto68 : Entity, ((Quantity.denotes w auto68 (.ref "L011528.A90")) ∧ («준용규정P2» w auto68 y)))) }
 
 --| 협동조합 기본법 · L011528.A115_5.P3 · 규범 N3 (permission)
 --| mutatis: 연합회→이종협동조합연합회
@@ -6449,7 +6408,7 @@ def A115_5.N3 : NormB (Entity × Entity) :=
     --| 조건: 회원 (x 는 사회적협동조합연합회의 회원 (조합원 치환 결과))
     cond := fun w (x, y) => («회원» w y)
     --| 행위: 준용규정P3 (회원 탈퇴·의결권·선거권 사안에 규정 x 준용)
-    act := fun w (x, y) => ((∃ auto69 : Entity, ((«제74조» w auto69) ∧ («준용규정P3» w auto69 y))) ∧ (∃ auto70 : Entity, ((«제75조» w auto70) ∧ («준용규정P3» w auto70 y)))) }
+    act := fun w (x, y) => ((∃ auto69 : Entity, ((Quantity.denotes w auto69 (.ref "L011528.A74")) ∧ («준용규정P3» w auto69 y))) ∧ (∃ auto70 : Entity, ((Quantity.denotes w auto70 (.ref "L011528.A75")) ∧ («준용규정P3» w auto70 y)))) }
 
 --| 협동조합 기본법 · L011528.A115_6 · 규범 N1 (declaration)
 --| 준용 방식(mutatis): 원문의 치환 규칙을 읽기 변경으로 적용
@@ -6473,7 +6432,7 @@ def A115_7.N1 : NormB (Entity) :=
     --| 조건: 연합회사업 (x 는 이종협동조합연합회의 사업이다)
     cond := fun w x => («연합회사업» w x)
     --| 행위: 준용대상 (x 는 이 조가 준용하는 규정(제56조제1항부터 제6항까지 등)의 대상 조문 내용)
-    act := fun w x => ((∃ auto71 : Entity, ((«제80조» w auto71) ∧ («준용대상/2» w x auto71))) ∧ (∃ auto72 : Entity, ((«제80조의2» w auto72) ∧ («준용대상/2» w x auto72))) ∧ (∃ auto73 : Entity, ((«제81조» w auto73) ∧ («준용대상/2» w x auto73)))) }
+    act := fun w x => ((∃ auto71 : Entity, ((Quantity.denotes w auto71 (.ref "L011528.A80")) ∧ («준용대상/2» w x auto71))) ∧ (∃ auto72 : Entity, ((Quantity.denotes w auto72 (.ref "L011528.A80_2")) ∧ («준용대상/2» w x auto72))) ∧ (∃ auto73 : Entity, ((Quantity.denotes w auto73 (.ref "L011528.A81")) ∧ («준용대상/2» w x auto73)))) }
 
 --| 협동조합 기본법 · L011528.A115_8.P1 · 규범 N1 (declaration)
 --| 준용 조문 및 치환 규칙은 issues 에 기록

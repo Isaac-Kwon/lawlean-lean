@@ -1,20 +1,28 @@
 {
  "entries": [
   {
-   "ident": "T14ilisang",
-   "term": "<<14일이상>>"
+   "ident": "QGakhobeomwi",
+   "term": "<<□각호범위>>"
   },
   {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
+   "ident": "QMada",
+   "term": "<<□마다>>"
   },
   {
-   "ident": "T3nyeonhuil",
-   "term": "<<3년후일>>"
+   "ident": "QSaeop",
+   "term": "<<□사업>>"
   },
   {
-   "ident": "T5nyeonmada1",
-   "term": "<<5년마다/1>>"
+   "ident": "QSichaek",
+   "term": "<<□시책>>"
+  },
+  {
+   "ident": "QWiim",
+   "term": "<<□위임>>"
+  },
+  {
+   "ident": "QHuil",
+   "term": "<<□후일>>"
   },
   {
    "ident": "Gachukgaeryangchonggwalgigwanjang",
@@ -65,12 +73,8 @@
    "term": "<<감사수행>>"
   },
   {
-   "ident": "Gamsayejeongilijeon30il",
-   "term": "<<감사예정일이전30일>>"
-  },
-  {
-   "ident": "Gamsayejeongilijeon30il1",
-   "term": "<<감사예정일이전30일/1>>"
+   "ident": "GamsayejeongilijeonQ",
+   "term": "<<감사예정일이전□>>"
   },
   {
    "ident": "Gamsawon",
@@ -193,12 +197,12 @@
    "term": "<<검토기간>>"
   },
   {
-   "ident": "Geomtogigan2gaewolchogwa",
-   "term": "<<검토기간2개월초과>>"
+   "ident": "GeomtogiganQ",
+   "term": "<<검토기간□>>"
   },
   {
-   "ident": "Geomtogigangyeonggwahu7ilinae",
-   "term": "<<검토기간경과후7일이내>>"
+   "ident": "GeomtogigangyeonggwahuQ",
+   "term": "<<검토기간경과후□>>"
   },
   {
    "ident": "Geomtosimui",
@@ -251,6 +255,10 @@
   {
    "ident": "Gyejeongseolchi",
    "term": "<<계정설치>>"
+  },
+  {
+   "ident": "GyehoeksuriphuQ",
+   "term": "<<계획수립후□>>"
   },
   {
    "ident": "Gyehoeksichaeksurip",
@@ -1025,20 +1033,8 @@
    "term": "<<농지>>"
   },
   {
-   "ident": "Nongjibeop31jo2hangjeolcha",
-   "term": "<<농지법31조2항절차>>"
-  },
-  {
    "ident": "Nongjibeop37jo1hangsahang",
    "term": "<<농지법37조1항사항>>"
-  },
-  {
-   "ident": "Nongjibeop51jowiim",
-   "term": "<<농지법51조위임>>"
-  },
-  {
-   "ident": "Nongjibeopje15jogakhobeomwi",
-   "term": "<<농지법제15조각호범위>>"
   },
   {
    "ident": "Nongjiiyongeuljeungjinham",
@@ -1189,8 +1185,8 @@
    "term": "<<도의회의원포함>>"
   },
   {
-   "ident": "Douihoejaejeok3bunui2dongui",
-   "term": "<<도의회재적3분의2동의>>"
+   "ident": "DouihoejaejeokQDongui",
+   "term": "<<도의회재적□동의>>"
   },
   {
    "ident": "Douihoepoham",
@@ -3089,8 +3085,8 @@
    "term": "<<일부>>"
   },
   {
-   "ident": "Imgi3nyeon",
-   "term": "<<임기3년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
    "ident": "Imginae",
@@ -3317,8 +3313,8 @@
    "term": "<<재원조달계획>>"
   },
   {
-   "ident": "Jaejeok3bunui2uigyeol",
-   "term": "<<재적3분의2의결>>"
+   "ident": "JaejeokQUigyeol",
+   "term": "<<재적□의결>>"
   },
   {
    "ident": "Jaejeongjeokjiwon",
@@ -3579,18 +3575,6 @@
   {
    "ident": "Jeongham",
    "term": "<<정함>>"
-  },
-  {
-   "ident": "Je1hangsichaek",
-   "term": "<<제1항시책>>"
-  },
-  {
-   "ident": "Je53jojunyong",
-   "term": "<<제53조준용>>"
-  },
-  {
-   "ident": "Je93josaeop",
-   "term": "<<제93조사업>>"
   },
   {
    "ident": "Jegong",
@@ -4389,10 +4373,6 @@
    "term": "<<케이팝학교설립>>"
   },
   {
-   "ident": "Kontencheusaneopjinheungbeopje14jo",
-   "term": "<<콘텐츠산업진흥법제14조>>"
-  },
-  {
    "ident": "Tadangseongeopeuminjeong",
    "term": "<<타당성없음인정>>"
   },
@@ -4799,10 +4779,6 @@
   {
    "ident": "Heogaingaseungin",
    "term": "<<허가인가승인>>"
-  },
-  {
-   "ident": "HeoyonggeungeoUiryobeop33jo1hang",
-   "term": "<<허용근거_의료법33조1항>>"
   },
   {
    "ident": "Hyeoksingeumyungseobiseuyeongwi",

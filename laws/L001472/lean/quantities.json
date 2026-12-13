@@ -1,0 +1,115 @@
+{
+ "counts": {
+  "typed": 6,
+  "typed_denotes": 1,
+  "typed_generic": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제8호내지제11호해당",
+   "owner": "A23.N3",
+   "src": "L001472.A23.P4",
+   "status": "typed",
+   "stem": "□내지□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001472.A23.P4.I8"
+    },
+    {
+     "t": "ref",
+     "uid": "L001472.A23.P4.I11"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년이내",
+   "owner": "A23.N3",
+   "src": "L001472.A23.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항사업추진",
+   "owner": "A25.N7",
+   "src": "L001472.A25.P4",
+   "status": "typed",
+   "stem": "□사업추진",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001472.A25.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제38조공공기관우선구매참여자",
+   "owner": "A39.N1",
+   "src": "L001472.A39.P1",
+   "status": "typed",
+   "stem": "□공공기관우선구매참여자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001472.A38"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제40조제1호해당",
+   "owner": "A39.N4",
+   "src": "L001472.A39.P3",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001472.A40.I1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "검사7일전",
+   "owner": "A60.N4",
+   "src": "L001472.A60.P4",
+   "status": "typed",
+   "stem": "검사□전",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

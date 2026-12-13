@@ -22,7 +22,6 @@ opaque «자료제출요청/1» : World → Entity → Prop
 opaque «적용대상» : World → Entity → Entity → Prop
 opaque «점검평가/2» : World → Entity → Entity → Prop
 opaque «점검평가실시/1» : World → Entity → Prop
-opaque «제5조» : World → Entity → Prop
 opaque «제출/2» : World → Entity → Entity → Prop
 opaque «제출된» : World → Entity → Entity → Prop
 opaque «조사연구» : World → Entity → Prop
@@ -260,10 +259,6 @@ opaque «특약등기» : World → Entity → Prop
 
 opaque «양여일» : World → Entity → Entity → Prop
 
-opaque «10년경과» : World → Entity → Entity → Prop
-
-opaque «10년이내» : World → Entity → Entity → Prop
-
 opaque «지정용도» : World → Entity → Entity → Prop
 
 opaque «양여계약해제» : World → Entity → Entity → Prop
@@ -450,7 +445,7 @@ def A6.N3 : NormB (Entity × Entity) :=
     --| 조건: 심사요청 (사건 e 에서 x 가 y 에게 특례 c 의 심사를 요청함)
     cond := fun w (y, c) => (∃ x : Entity, (∃ e : Entity, ((«심사요청» w e x y) ∧ Sym.«대상» w e c)))
     --| 행위: 심사 (k 는 심사 행위), 기본원칙부합 (특례 c 의 신설등이 제5조 기본원칙에 부합함)
-    act := fun w (y, c) => (∃ k : Entity, ((«심사/1» w k) ∧ (∃ auto3 : Entity, ((«제5조» w auto3) ∧ («기본원칙부합» w c auto3))))) }
+    act := fun w (y, c) => (∃ k : Entity, ((«심사/1» w k) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L011361.A5")) ∧ («기본원칙부합» w c auto3))))) }
 
 --| 국유재산특례제한법 · L011361.A6.P4 · 규범 N4 (obligation)
 def A6.N4 : NormB (Entity × Entity) :=
@@ -470,7 +465,7 @@ def A6.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 재정경제부장관 (x 는 재정경제부장관)
     subject := fun w (y, k, c, p) => («재정경제부장관» w y)
     --| 조건: 심사 (k 는 심사 행위), 심사결과 (심사 k 의 결과 특례 c 가 원칙에 부합하지 아니함), 기본원칙부합 (특례 c 의 신설등이 제5조 기본원칙에 부합함)
-    cond := fun w (y, k, c, p) => (∃ k : Entity, ((«심사/1» w k) ∧ («심사결과» w k c) ∧ ¬ (∃ auto4 : Entity, ((«제5조» w auto4) ∧ («기본원칙부합» w c auto4)))))
+    cond := fun w (y, k, c, p) => (∃ k : Entity, ((«심사/1» w k) ∧ («심사결과» w k c) ∧ ¬ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.ref "L011361.A5")) ∧ («기본원칙부합» w c auto4)))))
     --| 행위: 재검토수정요청 (사건 e 에서 x 가 장 y 에게 계획서 p 의 재검토 또는 수정을 요청함), 장 (y 는 중앙관서의 장), 계획서
     act := fun w (y, k, c, p) => (∃ e : Entity, ((∃ auto5 : Entity, ((«장» w auto5) ∧ («재검토수정요청» w e y auto5))) ∧ («계획서» w p) ∧ Sym.«대상» w e p)) }
 
@@ -706,7 +701,7 @@ def A12.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 양여받음 (e 는 사건 a 로 개체 i 를 법률에 따라 양여받음), 국유재산 (국유재산법상 국유재산)
     cond := fun w (x, i, a) => ((«양여받음» w x i) ∧ («국유재산» w i))
     --| 행위: 양여목적사용 (e 는 사건 a 에서 개체 i 를 지정된 용도로 사용), 지정용도 (개체 i 의 지정된 용도), 10년경과 (d 부터 10년이 지남(사건 a 시점 기준))
-    act := fun w (x, i, a) => (∃ e : Entity, ((«양여목적사용» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.«내용» w e i ∧ («지정용도/1» w i)) ∧ («10년경과» w a i))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«양여목적사용» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.«내용» w e i ∧ («지정용도/1» w i)) ∧ (Quantity.span .ge ({ years := 10 }) w a i))) }
 
 --| 국유재산특례제한법 · L011361.A12.P2 · 규범 N2 (obligation)
 --| 10년 이내 양여목적외사용 시 해제 특약, 중앙관서의 장이 양여하는 경우

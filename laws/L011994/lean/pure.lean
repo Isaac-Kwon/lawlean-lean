@@ -136,8 +136,6 @@ opaque Jiwonsaeopgyehoek : World → Entity → Prop
 
 opaque Jiwon : World → Entity → Prop
 
-opaque Je6josahang : World → Entity → Prop
-
 opaque Simuidaesangwiim : World → Entity → Prop
 def Simuidaesangwiim.delegated : Delegated Unit :=
   { src := "L011994.A6.I5", instrument := "대통령령", what := "지원을 위하여 필요한 사항 중 심의 대상으로 정하는 사항" }
@@ -217,8 +215,6 @@ opaque Sihaengja : World → Entity → Entity → Prop
 opaque Jakseong : World → Entity → Entity → Prop
 
 opaque Jechul : World → Entity → Entity → Prop
-
-opaque Daeumhae2wol10ilkkaji : World → Entity → Entity → Prop
 
 opaque Gongmuwon : World → Entity → Prop
 

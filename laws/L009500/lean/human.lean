@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009500
 open Lawlean Lawlean.Sym
 
-opaque «6개월이상2년이하» : World → Entity → Prop
 opaque «감리/1» : World → Entity → Prop
 opaque «감리업무주체외자» : World → Entity → Prop
 opaque «감리원배치/1» : World → Entity → Prop
@@ -91,6 +90,13 @@ opaque «행정청» : World → Entity → Prop
 opaque «화재예방법» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 opaque «휴업폐업» : World → Entity → Prop
+
+opaque «□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□단서하도급» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□도급» : Quantity.Value → World → Entity → Prop
+opaque «등록말소후□재등록» : Quantity.Value → World → Entity → Entity → Prop
+opaque «등록취소후□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «집행종료면제후□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -202,11 +208,7 @@ opaque «피성년후견인결격» : World → Entity → Prop
 
 opaque «금고이상실형선고» : World → Entity → Prop
 
-opaque «집행종료면제후2년경과» : World → Entity → Prop
-
 opaque «집행유예중» : World → Entity → Prop
-
-opaque «등록취소후2년경과» : World → Entity → Entity → Prop
 
 opaque «대표자결격» : World → Entity → Prop
 
@@ -231,8 +233,6 @@ opaque «폐업신고» : World → Entity → Entity → Prop
 opaque «등록말소» : World → Entity → Entity → Prop
 
 opaque «공고» : World → Entity → Entity → Prop
-
-opaque «등록말소후6개월이내재등록» : World → Entity → Entity → Prop
 
 opaque «지위승계» : World → Entity → Entity → Prop
 
@@ -341,8 +341,6 @@ def «보수기간».delegated : Delegated Unit :=
 opaque «대상소방시설» : World → Entity → Prop
 def «대상소방시설».delegated : Delegated Unit :=
   { src := "L009500.A15.P1", instrument := "대통령령", what := "하자보수 대상 소방시설 종류" }
-
-opaque «3일이내» : World → Entity → Entity → Prop
 
 opaque «각호해당» : World → Entity → Prop
 
@@ -566,8 +564,6 @@ opaque «정지명령가능» : World → Entity → Entity → Prop
 
 opaque «수급인» : World → Entity → Entity → Prop
 
-opaque «제21조도급» : World → Entity → Prop
-
 opaque «하도급» : World → Entity → Entity → Prop
 
 opaque «제3자» : World → Entity → Prop
@@ -581,8 +577,6 @@ opaque «하도급받은소방시설공사» : World → Entity → Entity → P
 opaque «시공하도급허용» : World → Entity → Entity → Prop
 
 opaque «도급받은소방시설공사일부» : World → Entity → Entity → Prop
-
-opaque «제1항단서하도급» : World → Entity → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -1133,7 +1127,7 @@ def A5.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조))
     subject := fun w x => ((«사람» w x) ∨ («법인» w x))
     --| 조건: 피성년후견인결격 (x 는 피성년후견인 결격 사유에 해당), 금고이상실형선고 (x 는 관련 법령 위반으로 금고 이상 실형을 선고받은 사람), 집행종료면제후2년경과 (x 는 실형의 집행이 끝나거나 면제된 날부터 2년이 지나지 아니함), 집행유예중 (x 는 금고 이상 집행유예 선고를 받고 그 유예기간 중에 있음), 등록취소후2년경과 (x 는 y 등록이 취소된 날부터 2년이 지나지 아니함 (제1호 해당 취소 제외)), 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조)), 대표자결격 (x 법인의 대표자가 제1호 또는 제3호부터 제5호 해당), 임원결격 (x 법인의 임원이 제3호부터 제5호 해당)
-    cond := fun w x => ((«피성년후견인결격» w x) ∨ (∃ s : Entity, ((«금고이상실형선고» w x) ∧ («집행종료면제후2년경과» w x))) ∨ («집행유예중» w x) ∨ (∃ e : Entity, ((«소방시설업등록취소» w e) ∧ Sym.«대상» w e x ∧ («등록취소후2년경과» w x e))) ∨ ((«법인» w x) ∧ («대표자결격» w x)) ∨ ((«법인» w x) ∧ («임원결격» w x)))
+    cond := fun w x => ((«피성년후견인결격» w x) ∨ (∃ s : Entity, ((«금고이상실형선고» w x) ∧ («집행종료면제후□경과» (.period { years := 2 }) w x))) ∨ («집행유예중» w x) ∨ (∃ e : Entity, ((«소방시설업등록취소» w e) ∧ Sym.«대상» w e x ∧ («등록취소후□경과» (.period { years := 2 }) w x e))) ∨ ((«법인» w x) ∧ («대표자결격» w x)) ∨ ((«법인» w x) ∧ («임원결격» w x)))
     --| 행위: 소방시설업등록 (x 는 소방시설업 등록 행위)
     act := fun w x => («소방시설업등록» w x) }
 
@@ -1180,7 +1174,7 @@ def A6_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소방시설업자 (x 는 소방시설업을 경영하기 위하여 제4조에 따라 소방시설업을 등록한 자)
     subject := fun w (x, e, a) => («소방시설업자» w x)
     --| 조건: 폐업신고 (사건 e 는 x 의 폐업신고), 등록말소후6개월이내재등록 (사건 a 로부터 6개월 이내에 같은 업종 소방시설업을 제4조에 따라 다시 등록한 사건 e)
-    cond := fun w (x, e, a) => ((«폐업신고» w a x) ∧ («등록말소후6개월이내재등록» w e a))
+    cond := fun w (x, e, a) => ((«폐업신고» w a x) ∧ («등록말소후□재등록» (.bound .le (.period { months := 6 })) w e a))
     --| 행위: 지위승계 (사건 e 는 x 가 폐업신고 전 소방시설업자의 지위를 승계함)
     act := fun w (x, e, a) => («지위승계» w e x) }
 
@@ -1417,7 +1411,7 @@ def A15.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통보 (x 가 사건 y 의 사실을 알림)
     cond := fun w (x, y, e) => (∃ e0 : Entity, («통보» w e0 x))
     --| 행위: 하자보수계획 (x 는 보수 일정을 기록한 하자보수계획), 서면 (e 는 서면으로 한 행위), 3일이내 (사건 a 가 사건 e 로부터 3일 이내에 일어남), 관계인 (x 는 소방대상물의 소유자·관리자 또는 점유자(소방기본법 정의를 빌려 씀))
-    act := fun w (x, y, e) => (∃ e0 : Entity, (∃ e : Entity, ((«하자보수계획» w e) ∧ («서면» w e) ∧ («3일이내» w e e0) ∧ Sym.«상대방» w e y ∧ («관계인» w y)))) }
+    act := fun w (x, y, e) => (∃ e0 : Entity, (∃ e : Entity, ((«하자보수계획» w e) ∧ («서면» w e) ∧ (Quantity.span .le ({ days := 3 }) w e e0) ∧ Sym.«상대방» w e y ∧ («관계인» w y)))) }
 
 --| 소방시설공사업법 · L009500.A15.P4 · 규범 N4 (permission)
 def A15.N4 : NormB (Entity × Entity × Entity) :=
@@ -1889,7 +1883,7 @@ def A22.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L009500.A22.P1"
     kind := .prohibition
     --| 주체: 제21조도급 (x 는 제21조에 따라 도급을 받은 자)
-    subject := fun w (x, e, c) => («제21조도급» w x)
+    subject := fun w (x, e, c) => («□도급» (.ref "L009500.A21") w x)
     --| 조건: 하도급 (사건 e 로 개체 x 가 개체 y 의 일부 또는 전부를 제3자에게 하도급하는 행위), 소방시설설계시공감리 (x 는 소방시설의 설계, 시공, 감리 중 하나), 제3자 (x 는 도급 관계 밖의 제3자)
     cond := fun w (x, e, c) => (∃ y : Entity, ((«하도급» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («소방시설설계시공감리» w c) ∧ Sym.«상대방» w e y ∧ («제3자» w y)))
     --| 행위: -
@@ -1905,7 +1899,7 @@ def A22.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 하수급인 (x 는 하도급받은 자 (건설산업기본법 정의 참조))
     subject := fun w (x, e, c, y) => («하수급인» w x)
     --| 조건: 하도급받은소방시설공사 (x 가 하수급인 y 로부터 하도급받은 소방시설공사), 제1항단서하도급 (사건 e 가 제22조 제1항 단서에 따른 하도급), 제3자 (x 는 도급 관계 밖의 제3자)
-    cond := fun w (x, e, c, y) => (∃ z : Entity, ((«하도급받은소방시설공사» w c y) ∧ («제1항단서하도급» w c y) ∧ («제3자» w z)))
+    cond := fun w (x, e, c, y) => (∃ z : Entity, ((«하도급받은소방시설공사» w c y) ∧ («□단서하도급» (.ref "L009500.A22.P1") w c y) ∧ («제3자» w z)))
     --| 행위: -
     act := fun w (x, e, c, y) => False }
 
@@ -1990,7 +1984,7 @@ def A22_3.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 준공금받음 (e 는 수급인 x 가 발주자로부터 도급받은 공사에 대한 준공금을 받은 사건), 지급일 (d 는 대금을 받은 날)
     cond := fun w (x, e1, y, m) => (∃ e1 : Entity, ((«준공금받음» w e1 x) ∧ (∃ d : Entity, («지급일» w d e1))))
     --| 행위: 현금 (x 는 현금 지급 수단), 15일이내 (a 사건 후 e 사건이 15일 이내에 일어남)
-    act := fun w (x, e1, y, m) => (∃ e : Entity, ((«지급» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e m ∧ Sym.«내용» w e m ∧ («현금» w m) ∧ (Sym.timely "15일 이내에" "L009500.A22_3.P1" w e1 e))) }
+    act := fun w (x, e1, y, m) => (∃ e : Entity, ((«지급» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e m ∧ Sym.«내용» w e m ∧ («현금» w m) ∧ (Quantity.span .le ({ days := 15 }) w e1 e))) }
 
 --| 소방시설공사업법 · L009500.A22_3.P2 · 규범 N2 (obligation)
 --| 하도급 계약 전 선급금 수령 시 기산점은 하도급계약체결일
@@ -2002,7 +1996,7 @@ def A22_3.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 선급금받음 (e 는 수급인 x 가 발주자로부터 선급금을 받은 사건), 시작가능성 (e 는 하수급인이 하도급 공사 등을 시작할 수 있게 선금을 지급한 사건)
     cond := fun w (x, e2, y, m) => (∃ e2 : Entity, ((«선급금받음» w e2 x) ∧ («시작가능성» w e2 y)))
     --| 행위: 15일이내 (a 사건 후 e 사건이 15일 이내에 일어남)
-    act := fun w (x, e2, y, m) => (∃ e : Entity, ((«지급» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e m ∧ (Sym.timely "15일 이내에" "L009500.A22_3.P1" w e2 e))) }
+    act := fun w (x, e2, y, m) => (∃ e : Entity, ((«지급» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e m ∧ (Quantity.span .le ({ days := 15 }) w e2 e))) }
 
 --| 소방시설공사업법 · L009500.A22_3.P2 · 규범 N3 (permission)
 --| 반환 대비 보증 요구는 허용 규정
@@ -2394,7 +2388,7 @@ def A28.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 자격수첩 (x 는 소방기술 인정 자격수첩), 경력수첩 (x 는 소방기술자 경력수첩), 부정취득 (사람 y 가 거짓이나 부정한 방법으로 수첩 c 를 발급받음), 대여 (사람 y 가 수첩 c 를 다른 사람에게 빌려줌), 중복취업 (사람 y 가 동시에 둘 이상의 업체에 취업함), 법령위반 (사람 y 가 이 법 또는 그에 따른 명령을 위반함)
     cond := fun w (x, y, c) => ((«사람» w y) ∧ («발급받음» w y c) ∧ ((«자격수첩» w c) ∨ («경력수첩» w c)) ∧ ((«부정취득» w y c) ∨ («대여» w y c) ∨ («중복취업» w y) ∨ («법령위반» w y x)))
     --| 행위: 자격취소 (사건 e 에서 사람 y 의 자격을 취소함), 자격정지 (사건 e 에서 사람 y 의 자격을 정지함)
-    act := fun w (x, y, c) => (∃ e : Entity, ((«자격취소» w e y) ∨ (∃ t : Entity, ((«6개월이상2년이하» w t) ∧ («자격정지» w e y)))))
+    act := fun w (x, y, c) => (∃ e : Entity, ((«자격취소» w e y) ∨ (∃ t : Entity, ((«□□» (.bound .ge (.period { months := 6 })) (.bound .le (.period { years := 2 })) w t) ∧ («자격정지» w e y)))))
     --| 면제: 부정취득 (사람 y 가 거짓이나 부정한 방법으로 수첩 c 를 발급받음), 대여 (사람 y 가 수첩 c 를 다른 사람에게 빌려줌)
     exempt := fun w (x, y, c) => ((«부정취득» w y c) ∨ («대여» w y c)) }
 
@@ -2627,7 +2621,8 @@ def A37.I1 : SanctionB :=
     --| 부과 요건: 사용등록증빌려줌 (x 가 다른 자에게 자기 성명·상호로 공사를 수급·시공하게 하거나 등록증·등록수첩을 빌려줌)
     trigger := fun w x => (∃ y : Entity, («사용등록증빌려줌» w x y))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 소방시설공사업법 · L009500.A37.I2 · 벌금 (필수, 법원)
 def A37.I2 : SanctionB :=
@@ -2637,7 +2632,8 @@ def A37.I2 : SanctionB :=
     --| 부과 요건: 감리원미배치 (x 가 감리원을 소방시설공사 현장에 배치하지 아니함)
     trigger := fun w x => («감리원미배치» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 소방시설공사업법 · L009500.A37.I3 · 벌금 (필수, 법원)
 def A37.I3 : SanctionB :=
@@ -2647,7 +2643,8 @@ def A37.I3 : SanctionB :=
     --| 부과 요건: 보완요구불이행 (x 가 감리업자의 보완 요구에 따르지 아니함)
     trigger := fun w x => («보완요구불이행» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 소방시설공사업법 · L009500.A37.I4 · 벌금 (필수, 법원)
 def A37.I4 : SanctionB :=
@@ -2657,7 +2654,8 @@ def A37.I4 : SanctionB :=
     --| 부과 요건: 감리계약해지등불이익 (x 가 공사감리 계약을 해지하거나 대가 지급을 거부·지연하거나 불이익을 줌)
     trigger := fun w x => («감리계약해지등불이익» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 소방시설공사업법 · L009500.A37.I4_2 · 벌금 (필수, 법원)
 def A37.I4_2 : SanctionB :=
@@ -2667,7 +2665,8 @@ def A37.I4_2 : SanctionB :=
     --| 부과 요건: 분리도급미이행 (x 가 소방시설공사를 다른 업종 공사와 분리하여 도급하지 아니함)
     trigger := fun w x => («분리도급미이행» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 소방시설공사업법 · L009500.A37.I5 · 벌금 (필수, 법원)
 def A37.I5 : SanctionB :=
@@ -2677,7 +2676,8 @@ def A37.I5 : SanctionB :=
     --| 부과 요건: 자격수첩빌려줌 (x 가 자격수첩 또는 경력수첩을 빌려 줌)
     trigger := fun w x => («자격수첩빌려줌» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 소방시설공사업법 · L009500.A37.I6 · 벌금 (필수, 법원)
 def A37.I6 : SanctionB :=
@@ -2687,7 +2687,8 @@ def A37.I6 : SanctionB :=
     --| 부과 요건: 둘이상업체취업 (x 가 동시에 둘 이상의 업체에 취업함)
     trigger := fun w x => («둘이상업체취업» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 소방시설공사업법 · L009500.A37.I7 · 벌금 (필수, 법원)
 def A37.I7 : SanctionB :=
@@ -2697,7 +2698,8 @@ def A37.I7 : SanctionB :=
     --| 부과 요건: 업무방해비밀누설 (x 가 관계인의 정당한 업무를 방해하거나 업무상 알게 된 비밀을 누설함)
     trigger := fun w x => («업무방해비밀누설» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 소방시설공사업법 · L009500 · 간주 «신고수리»
 def A17.P5 : Deeming :=

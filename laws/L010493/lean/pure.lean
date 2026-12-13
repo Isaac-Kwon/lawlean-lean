@@ -25,6 +25,9 @@ opaque Jeungmyeongchwiso3 : World → Entity → Entity → Entity → Prop
 opaque Chungdol : World → Entity → Prop
 opaque Hyoryeokjeongji4 : World → Entity → Entity → Entity → Entity → Prop
 
+opaque GiganQ : Quantity.Value → World → Entity → Prop
+opaque ChwisoilbuteoQGyeonggwa : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Gigan : World → Entity → Prop
 
 opaque Gukga : World → Entity → Prop
@@ -121,11 +124,7 @@ opaque Bilryeojum : World → Entity → Entity → Entity → Prop
 
 opaque Alseon : World → Entity → Entity → Entity → Prop
 
-opaque T18semiman : World → Entity → Prop
-
 opaque Jagyeokjeungmyeongchwisocheobun : World → Entity → Entity → Prop
-
-opaque Chwisoilbuteo1nyeongyeonggwa : World → Entity → Entity → Prop
 
 opaque Oegukjeongbujagyeokjeungmyeong : World → Entity → Entity → Prop
 
@@ -156,8 +155,6 @@ opaque Hyoryeokjeongji : World → Entity → Entity → Entity → Prop
 opaque Cheobungijun : World → Entity → Entity → Prop
 def Cheobungijun.delegated : Delegated Unit :=
   { src := "L010493.A7.P2", instrument := "국방부령", what := "제1항 처분기준(사유와 위반정도 고려)" }
-
-opaque Gigan1nyeoninae : World → Entity → Prop
 
 opaque Hanggonganjeonbeopguktogyotongbujanggwanjeungmyeong : World → Entity → Entity → Prop
 
@@ -378,7 +375,7 @@ def A6.N3 : NormB (Entity) :=
   { src := "L010493.A6.P2"
     kind := .declaration
     subject := fun w x => (Saram w x)
-    cond := fun w x => (∃ c : Entity, ((T18semiman w x) ∨ (∃ c : Entity, ((Jagyeokjeungmyeongchwisocheobun w x c) ∧ ¬ (Chwisoilbuteo1nyeongyeonggwa w x c))) ∨ (Oegukjeongbujagyeokjeungmyeong w x c) ∨ (Hanggonganjeonbeopjagyeokjeungmyeong w x c)))
+    cond := fun w x => (∃ c : Entity, ((Quantity.ageIs .lt 18 w x) ∨ (∃ c : Entity, ((Jagyeokjeungmyeongchwisocheobun w x c) ∧ ¬ (ChwisoilbuteoQGyeonggwa (.period { years := 1 }) w x c))) ∨ (Oegukjeongbujagyeokjeungmyeong w x c) ∨ (Hanggonganjeonbeopjagyeokjeungmyeong w x c)))
     act := fun w x => False }
 
 def A6.N4 : NormB (Entity) :=
@@ -408,7 +405,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     subject := fun w (x, y, i) => (Gukbangbujanggwan w x)
     cond := fun w (x, y, i) => ((Jagyeokjeungmyeongbateum w i y) ∧ (∃ e : Entity, ((Chwisosayu w e i) ∧ Sym.Object w e y)))
     act := fun w (x, y, i) => (∃ e : Entity, ((Chwiso w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y))
-    alt := fun w (x, y, i) => (∃ e : Entity, (∃ z : Entity, ((Gigan1nyeoninae w z) ∧ (Hyoryeokjeongji4 w e x y z)))) }
+    alt := fun w (x, y, i) => (∃ e : Entity, (∃ z : Entity, ((GiganQ (.bound .le (.period { years := 1 })) w z) ∧ (Hyoryeokjeongji4 w e x y z)))) }
 
 def A8.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L010493.A8.P1"

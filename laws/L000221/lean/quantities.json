@@ -1,0 +1,311 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "ceilings_differ": 2,
+  "ceilings_no_rule_amount": 2,
+  "index": 1,
+  "typed": 6,
+  "typed_generic": 6
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A25.I1",
+   "model_won": [
+    0
+   ],
+   "rule_won": [],
+   "src": "L000221.A25.I1",
+   "status": "no_rule_amount"
+  },
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A25.I2",
+   "model_won": [
+    0
+   ],
+   "rule_won": [],
+   "src": "L000221.A25.I2",
+   "status": "no_rule_amount"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A26.I1",
+   "model_won": [
+    3
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L000221.A26.I1",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A26.I1-벌금",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L000221.A26.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A26.I3",
+   "model_won": [
+    3
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L000221.A26.I3",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A26.I3-벌금",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L000221.A26.I3",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "timely",
+   "name": "신고기한24시간",
+   "owner": "A5.N1",
+   "src": "L000221.A5.P1",
+   "status": "typed",
+   "stem": "신고기한□",
+   "values": [
+    {
+     "hours": 24,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "timely",
+   "name": "신고기한24시간",
+   "owner": "A5.N4",
+   "src": "L000221.A5.P2",
+   "status": "typed",
+   "stem": "신고기한□",
+   "values": [
+    {
+     "hours": 24,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "timely",
+   "name": "신고기한24시간",
+   "owner": "A5.N5",
+   "src": "L000221.A5.P3",
+   "status": "typed",
+   "stem": "신고기한□",
+   "values": [
+    {
+     "hours": 24,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "입국전1개월이내",
+   "owner": "A8.N3",
+   "src": "L000221.A8.P3",
+   "status": "typed",
+   "stem": "입국전□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "입국후72시간이내",
+   "owner": "A8.N4",
+   "src": "L000221.A8.P3",
+   "status": "typed",
+   "stem": "입국후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "hours": 72,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항강제경우",
+   "owner": "A15.N2",
+   "src": "L000221.A15.P2",
+   "status": "typed",
+   "stem": "□강제경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000221.A15.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "위반행위25",
+   "owner": "A28.N2",
+   "src": "L000221.A28",
+   "status": "index"
+  }
+ ]
+}

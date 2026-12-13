@@ -1,0 +1,64 @@
+{
+ "counts": {
+  "ceilings_differ": 1,
+  "index": 1,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A28.P1",
+   "model_won": [
+    0
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L000772.A28",
+   "status": "differ"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수11",
+   "owner": "A13_2.N6",
+   "src": "L000772.A13_2.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "11이상",
+   "owner": "A13_2.N6",
+   "reason": "digits not understood: '11'",
+   "src": "L000772.A13_2.P2",
+   "status": "unparsed"
+  }
+ ]
+}

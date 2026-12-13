@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013139
 open Lawlean Lawlean.Sym
 
-opaque «1회한정» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
 opaque «공표/1» : World → Entity → Prop
@@ -42,7 +40,6 @@ opaque «재심의검토» : World → Entity → Prop
 opaque «재심의청구/1» : World → Entity → Prop
 opaque «적합업종» : World → Entity → Prop
 opaque «정당한사유있음» : World → Entity → Entity → Prop
-opaque «제1항제1호또는제2호해당» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «지정고시/1» : World → Entity → Prop
 opaque «추천» : World → Entity → Prop
@@ -51,6 +48,13 @@ opaque «추천의견» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Entity → Prop
 opaque «해제가능/1» : World → Entity → Prop
+
+opaque «□또는□해당» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□지정근거» : Quantity.Value → World → Entity → Prop
+opaque «□한정» : Quantity.Value → World → Entity → Prop
+
+opaque «상생협력법제32조1항각호해당» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -92,13 +96,9 @@ opaque «다수소상공인영세영위» : World → Entity → Prop
 
 opaque «중소벤처기업부장관지정고시» : World → Entity → Entity → Prop
 
-opaque «제7조지정근거» : World → Entity → Prop
-
 opaque «영위» : World → Entity → Entity → Prop
 
 opaque «기업» : World → Entity → Prop
-
-opaque «상생협력법제32조1항각호해당» : World → Entity → Prop
 
 opaque «우선적용» : World → Entity → Entity → Prop
 
@@ -284,8 +284,6 @@ opaque «시행사항» : World → Entity → Prop
 def «시행사항».delegated : Delegated Unit :=
   { src := "L013139.A8_2.P5", instrument := "대통령령", what := "권고, 권고 해제, 공표 및 이행명령의 기준 및 절차 등에 필요한 사항" }
 
-opaque «제8조위반» : World → Entity → Entity → Prop
-
 opaque «시정명령발령» : World → Entity → Entity → Prop
 
 opaque «시정명령위반행위» : World → Entity → Entity → Prop
@@ -410,7 +408,7 @@ def «소상공인단체» : World → Entity → Prop :=
 
 --| 소상공인 생계형 적합업종 지정에 관한 특별법 · L013139.A2.I3 · 정의 «생계형적합업종»
 def «생계형적합업종» : World → Entity → Prop :=
-  fun w x => ((«진입장벽낮음» w x) ∧ («다수소상공인영세영위» w x) ∧ (∃ s : Entity, ((«중소벤처기업부장관지정고시» w s x) ∧ («제7조지정근거» w s))))
+  fun w x => ((«진입장벽낮음» w x) ∧ («다수소상공인영세영위» w x) ∧ (∃ s : Entity, ((«중소벤처기업부장관지정고시» w s x) ∧ («□지정근거» (.ref "L013139.A7") w s))))
 
 --| 소상공인 생계형 적합업종 지정에 관한 특별법 · L013139.A2.I4 · 정의 «생계형소상공인»
 def «생계형소상공인» : World → Entity → Prop :=
@@ -633,7 +631,7 @@ def A7.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => ((«추천의견» w c) ∧ Sym.«행위자» w x c)
     --| 행위: 중소벤처기업부장관 (x 는 중소벤처기업부장관), 추천의견포함 (추천의견 c 에 사항 y 가 포함됨), 실태조사결과 (x 는 업종·품목에 대한 실태조사 결과), 이해관계의견 (x 는 대기업등·소상공인단체·전문가 등의 의견), 합의경과 (x 는 적합업종 합의 도출 경과)
-    act := fun w (x, c) => (∃ e : Entity, ((«제시» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«중소벤처기업부장관» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ Sym.«내용» w e c ∧ (∃ auto4 : Entity, ((«실태조사결과» w auto4) ∧ («추천의견포함» w c auto4))) ∧ (∃ auto5 : Entity, ((«이해관계의견» w auto5) ∧ («추천의견포함» w c auto5))) ∧ ((«합의경과» w c) ∨ ¬ («제1항제1호또는제2호해당» w c)))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«제시» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«중소벤처기업부장관» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ Sym.«내용» w e c ∧ (∃ auto4 : Entity, ((«실태조사결과» w auto4) ∧ («추천의견포함» w c auto4))) ∧ (∃ auto5 : Entity, ((«이해관계의견» w auto5) ∧ («추천의견포함» w c auto5))) ∧ ((«합의경과» w c) ∨ ¬ («□또는□해당» (.ref "L013139.A7.P1.I1") (.ref "L013139.A7.P1.I2") w c)))) }
 
 --| 소상공인 생계형 적합업종 지정에 관한 특별법 · L013139.A7.P3 · 규범 N4 (obligation)
 def A7.N4 : NormB (Entity × Entity × Entity) :=
@@ -646,7 +644,7 @@ def A7.N4 : NormB (Entity × Entity × Entity) :=
     --| 행위: 통보 (사건 e 로 x 가 심의ㆍ의결 결과 k 를 y 에게 통보함)
     act := fun w (x, y, k) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«상대방» w e y))
     --| 면제: 연장필요인정 (필요하다고 인정하는 경우), 기간연장 (x 가 기간 c 를 1회 3개월 이내에서 연장함)
-    exempt := fun w (x, y, k) => ((OT.evaluative "필요하다고 인정하는 경우" "L013139.A7.P3" w x) ∧ (∃ e : Entity, ((«기간연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («1회한정» w e)))) }
+    exempt := fun w (x, y, k) => ((OT.evaluative "필요하다고 인정하는 경우" "L013139.A7.P3" w x) ∧ (∃ e : Entity, ((«기간연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («□한정» (.count 1 "회") w e)))) }
 
 --| 소상공인 생계형 적합업종 지정에 관한 특별법 · L013139.A7.P4 · 규범 N5 (obligation)
 def A7.N5 : NormB (Entity × Entity) :=
@@ -679,7 +677,7 @@ def A7.N7 : NormB (Entity) :=
     --| 조건: 지정고시 (x 가 y 를 생계형 적합업종으로 지정ㆍ고시함)
     cond := fun w c => («지정고시/1» w c)
     --| 행위: 지정기간 (지정 c 의 기간은 고시일부터 5년)
-    act := fun w c => (∃ auto6 : Entity, ((«5년» w auto6) ∧ («지정기간» w c auto6))) }
+    act := fun w c => (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 5 })) ∧ («지정기간» w c auto6))) }
 
 --| 소상공인 생계형 적합업종 지정에 관한 특별법 · L013139.A7.P7 · 규범 N8 (power)
 def A7.N8 : NormB (Entity × Entity) :=
@@ -813,7 +811,7 @@ def A9.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, y, k, e) => («중소벤처기업부장관» w x)
     --| 조건: 대기업등, 시정명령위반행위 (y 가 제8조를 위반하여 생계형 적합업종 사업을 인수·개시·확장한 행위 (사건 k)), 제8조위반 (x 가 제8조를 위반함 (사건 a))
-    cond := fun w (x, y, k, e) => ((«대기업등» w y) ∧ («시정명령위반행위» w k y) ∧ («제8조위반» w k x))
+    cond := fun w (x, y, k, e) => ((«대기업등» w y) ∧ («시정명령위반행위» w k y) ∧ («□위반» (.ref "L013139.A8") w k x))
     --| 행위: 시정명령발령 (사건 e 로 기관 x 가 대기업등 y 에게 시정을 명함), 시정명령기간 (대통령령으로 정하는 바에 따라 정해지는 시정명령 기간)
     act := fun w (x, y, k, e) => (∃ e : Entity, ((«시정명령발령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ (∃ d : Entity, («시정명령기간» w d e)))) }
 
@@ -925,7 +923,8 @@ def A15.I1 : SanctionB :=
     --| 부과 요건: 승인 (주체 x 가 대상 y 의 행위를 허용하는 승인), 부정방법 (x 는 거짓 또는 그 밖의 부정한 방법을 쓴 자)
     trigger := fun w x => (∃ i : Entity, ((«승인» w x i) ∧ («부정방법» w x)))
     capOk := fun w x m => (True → m ≤ 150000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 소상공인 생계형 적합업종 지정에 관한 특별법 · L013139.A15.I2 · 형벌 (필수, 법원)
 def A15.I2 : SanctionB :=
@@ -935,7 +934,8 @@ def A15.I2 : SanctionB :=
     --| 부과 요건: 시정명령 (y 는 x 가 명한 시정명령의 대상 행위·기간이 정해진 명령), 시정명령이행 (x 가 명령 y 를 이행함)
     trigger := fun w x => (∃ c : Entity, ((«시정명령» w c x) ∧ ¬ («시정명령이행» w x c)))
     capOk := fun w x m => (True → m ≤ 150000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 소상공인 생계형 적합업종 지정에 관한 특별법 · L013139.A16 · 과태료 (필수, 법원)
 def A16.N1_2 : SanctionB :=

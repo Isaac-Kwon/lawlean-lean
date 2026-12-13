@@ -1,0 +1,52 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 2,
+  "typed_denotes": 1,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제3조",
+   "owner": "A5.N3",
+   "src": "L014217.A5.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014217.A3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "2년주기",
+   "owner": "A15.N2",
+   "src": "L014217.A15.P2",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A18.N5",
+   "src": "L014217.A18.P4",
+   "status": "index"
+  }
+ ]
+}

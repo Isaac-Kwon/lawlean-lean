@@ -1,0 +1,350 @@
+{
+ "counts": {
+  "index": 1,
+  "ref_unresolved": 1,
+  "typed": 19,
+  "typed_denotes": 2,
+  "typed_generic": 17
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제10호사항",
+   "owner": "A11.N12",
+   "src": "L012067.A11.P6",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012067.A11.P6.I10"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11호사항",
+   "owner": "A11.N12",
+   "src": "L012067.A11.P6",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012067.A11.P6.I11"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제10호사항",
+   "owner": "A11.N12",
+   "src": "L012067.A11.P6",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012067.A11.P6.I10"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11호사항",
+   "owner": "A11.N12",
+   "src": "L012067.A11.P6",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012067.A11.P6.I11"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "열람기간14일이상",
+   "owner": "A16.N3",
+   "src": "L012067.A16.P2",
+   "status": "typed",
+   "stem": "열람기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수14",
+   "owner": "A23.N5",
+   "src": "L012067.A23.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제19조제1항제4호부터제6호",
+   "owner": "A30.N1",
+   "src": "L012067.A30.P1",
+   "status": "typed",
+   "stem": "□부터□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012067.A19.P1.I4"
+    },
+    {
+     "t": "ref",
+     "uid": "L012067.A19.P1.I6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제7조관련",
+   "owner": "A44.N3",
+   "src": "L012067.A44.P2.I1",
+   "status": "typed",
+   "stem": "□관련",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012067.A7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제11조관련",
+   "owner": "A44.N4",
+   "src": "L012067.A44.P2.I2",
+   "status": "typed",
+   "stem": "□관련",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012067.A11"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제22조제24조관련",
+   "owner": "A44.N5",
+   "src": "L012067.A44.P2.I3",
+   "status": "typed",
+   "stem": "□□관련",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012067.A22"
+    },
+    {
+     "t": "ref",
+     "uid": "L012067.A24"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제42조관련",
+   "owner": "A44.N6",
+   "src": "L012067.A44.P2.I4",
+   "status": "typed",
+   "stem": "□관련",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012067.A42"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제45조관련",
+   "owner": "A44.N7",
+   "src": "L012067.A44.P2.I5",
+   "status": "typed",
+   "stem": "□관련",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012067.A45"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제57조관련",
+   "owner": "A44.N8",
+   "src": "L012067.A44.P2.I6",
+   "status": "typed",
+   "stem": "□관련",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012067.A57"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제66조관련",
+   "owner": "A44.N9",
+   "src": "L012067.A44.P2.I7",
+   "status": "typed",
+   "stem": "□관련",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012067.A66"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "주택법제54조특칙",
+   "owner": "A49.N2",
+   "src": "L012067.A49.P2",
+   "status": "typed",
+   "stem": "□특칙",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001809.A54"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "50년",
+   "owner": "A52.N3",
+   "src": "L012067.A52.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 50
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "50년",
+   "owner": "A52.N5",
+   "src": "L012067.A52.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 50
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "비율2분의1",
+   "owner": "A55_2.N2",
+   "src": "L012067.A55_2.P2",
+   "status": "typed",
+   "stem": "비율□",
+   "values": [
+    {
+     "den": 2,
+     "num": 1,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "ext",
+   "name": "체육시설법제11조",
+   "owner": "A60.N1",
+   "ref": {
+    "art": 11,
+    "law_unresolved": true
+   },
+   "src": "L012067.A60",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ext",
+   "name": "의료법49조특칙",
+   "owner": "A63.N5",
+   "src": "L012067.A63.P5",
+   "status": "typed",
+   "stem": "□특칙",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001788.A49"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제19조해당시행자",
+   "owner": "A36.P1.deem",
+   "src": "L012067.A36.P1",
+   "status": "typed",
+   "stem": "□해당시행자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012067.A19"
+    }
+   ]
+  }
+ ]
+}

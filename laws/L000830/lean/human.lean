@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000830
 open Lawlean Lawlean.Sym
 
-opaque «7일이내» : World → Entity → Entity → Prop
 opaque «갖춤» : World → Entity → Entity → Prop
 opaque «개발제작/3» : World → Entity → Entity → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -112,6 +111,10 @@ opaque «협조요청/1» : World → Entity → Prop
 opaque «회의» : World → Entity → Prop
 opaque «회의소집주재/3» : World → Entity → Entity → Entity → Prop
 opaque «후임자위촉/1» : World → Entity → Prop
+
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+
+opaque «기부금품법5조2항» : World → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -338,8 +341,6 @@ opaque «추진목표방법사항» : World → Entity → Prop
 opaque «추진과제협조사항» : World → Entity → Prop
 
 opaque «감염병방역관리사항» : World → Entity → Prop
-
-opaque «5년주기» : World → Entity → Prop
 
 opaque «수립추진» : World → Entity → Entity → Prop
 
@@ -999,8 +1000,6 @@ opaque «국가지방설립도서관» : World → Entity → Prop
 
 opaque «기부있음» : World → Entity → Entity → Prop
 
-opaque «기부금품법5조2항» : World → Entity → Prop
-
 opaque «절차관리방법» : World → Entity → Prop
 def «절차관리방법».delegated : Delegated Unit :=
   { src := "L000830.A47.P3", instrument := "문화체육관광부령", what := "제1항·제2항에 따른 기부 및 접수의 절차, 관리·운영 방법 등" }
@@ -1092,8 +1091,6 @@ opaque «심의위원회위원» : World → Entity → Prop
 opaque «형법공무원의제» : World → Entity → Prop
 
 opaque «과태료» : World → Entity → Prop
-
-opaque «제21조1항위반» : World → Entity → Prop
 
 opaque «유사명칭사용» : World → Entity → Prop
 
@@ -1709,7 +1706,7 @@ def A14.N1 : NormB (Entity × Entity) :=
     --| 조건: 도서관발전종합계획 (x 는 도서관 발전을 위한 도서관발전종합계획(종합계획))
     cond := fun w (x, c) => («도서관발전종합계획» w c)
     --| 행위: 수립 (사건 e 로 종합계획 c 를 수립함 (대상 c)), 5년주기 (e 가 5년마다 반복되는 주기 행위임)
-    act := fun w (x, c) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («5년주기» w e))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («□주기» (.period { years := 5 }) w e))) }
 
 --| 도서관법 · L000830.A14.P2.I1 · 규범 N2 (obligation)
 def A14.N2 : NormB (Entity × Entity × Entity) :=
@@ -3383,7 +3380,7 @@ def A49.N2 : NormB (Entity × Entity) :=
     --| 조건: 등록취소처분 (사건 a 는 등록취소 처분), 등록공공도서관보고 (사건 a 는 개체 y 에 대한 공공도서관 등록 또는 등록취소 처분)
     cond := fun w (x, a) => ((«등록취소처분» w a x) ∨ («등록공공도서관보고» w a x))
     --| 행위: 보고 (사건 e 에서 개체 y 를 보고), 문화체육관광부장관 (x 는 문화체육관광부장관), 처분일 (사건 a 의 처분한 날)
-    act := fun w (x, a) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto17 : Entity, ((«문화체육관광부장관» w auto17) ∧ Sym.«상대방» w e auto17)) ∧ Sym.«대상» w e a ∧ («처분일» w a e) ∧ («7일이내» w a e))) }
+    act := fun w (x, a) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto17 : Entity, ((«문화체육관광부장관» w auto17) ∧ Sym.«상대방» w e auto17)) ∧ Sym.«대상» w e a ∧ («처분일» w a e) ∧ (Quantity.span .le ({ days := 7 }) w a e))) }
 
 --| 도서관법 · L000830.A49.P3 · 규범 N3 (obligation)
 --| 보고받은 현황을 공개
@@ -3489,7 +3486,8 @@ def A55.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A52.N1 w (x, c)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 도서관법 · L000830 · 간주 «공무원»
 def A54_2.P1 : Deeming :=

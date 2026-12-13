@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제10조체육시설업",
+   "owner": "A11.N2",
+   "src": "L000820.A11.P2",
+   "status": "typed",
+   "stem": "□체육시설업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000820.A10"
+    }
+   ]
+  }
+ ]
+}

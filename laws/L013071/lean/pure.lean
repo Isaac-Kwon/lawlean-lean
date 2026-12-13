@@ -240,8 +240,6 @@ opaque Sachaebalhaengpilyosahang : World → Entity → Prop
 def Sachaebalhaengpilyosahang.delegated : Delegated Unit :=
   { src := "L013071.A14.P4", instrument := "대통령령", what := "제1항부터 제3항까지 외에 사채 발행에 필요한 사항" }
 
-opaque Je1hangje3hangoe : World → Entity → Prop
-
 opaque Gukga : World → Entity → Prop
 
 opaque Bojeungganeung : World → Entity → Entity → Prop

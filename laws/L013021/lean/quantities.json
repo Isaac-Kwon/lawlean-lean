@@ -1,0 +1,69 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_denotes": 1,
+  "typed_generic": 2,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1호다목또는라목해당자",
+   "owner": "A15.N2",
+   "src": "L013021.A15.P1",
+   "status": "typed",
+   "stem": "□또는라목해당자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013021.A15.P1.I1.S3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A15.N5",
+   "src": "L013021.A15.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "취소사유제1호",
+   "owner": "A16.N1",
+   "src": "L013021.A16",
+   "status": "typed",
+   "stem": "취소사유□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013021.A16.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수량1이상",
+   "owner": "A25.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L013021.A25.P1",
+   "status": "unparsed"
+  }
+ ]
+}

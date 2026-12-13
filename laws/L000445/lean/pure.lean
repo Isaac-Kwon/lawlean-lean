@@ -20,11 +20,12 @@ opaque Sijang : World → Entity → Prop
 opaque Yang : World → Entity → Prop
 opaque Eunggeupjongsayocheong1 : World → Entity → Prop
 opaque Ilsisayong1 : World → Entity → Prop
-opaque Je2hanguigyeongu : World → Entity → Prop
 opaque Jegeobyeongyeong1 : World → Entity → Prop
 opaque Jibangjachidanchejang : World → Entity → Prop
 opaque Pilyo : World → Entity → Entity → Prop
 opaque Haean : World → Entity → Prop
+
+opaque QUigyeongu : Quantity.Value → World → Entity → Prop
 
 opaque Gancheokjibojon : World → Entity → Prop
 
@@ -273,7 +274,7 @@ def A6.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L000445.A6.P3"
     kind := .permission
     subject := fun w (x, y, z) => (Gwanribiyong1 w x)
-    cond := fun w (x, y, z) => (∃ e : Entity, ((Daehaengeopmu w y) ∧ (Daehaengdanche w z) ∧ (Je2hanguigyeongu w e)))
+    cond := fun w (x, y, z) => (∃ e : Entity, ((Daehaengeopmu w y) ∧ (Daehaengdanche w z) ∧ (QUigyeongu (.ref "L000445.A6.P2") w e)))
     act := fun w (x, y, z) => (∃ e : Entity, ((Gwanri1 w e) ∧ Sym.Actor w e z ∧ Sym.Object w e y)) }
 
 def A7.N1 : NormB (Entity × Entity) :=

@@ -1,0 +1,317 @@
+{
+ "counts": {
+  "kept_kind": 1,
+  "ordinal": 1,
+  "typed": 17,
+  "typed_denotes": 6,
+  "typed_generic": 11
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제41조업무종합영위",
+   "owner": "def:신기술사업금융업",
+   "src": "L000536.A2.I14",
+   "status": "typed",
+   "stem": "□업무종합영위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000536.A41"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "20억원",
+   "owner": "A5.N2",
+   "src": "L000536.A5.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 2000000000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "20억원",
+   "owner": "A5.N2",
+   "src": "L000536.A5.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 2000000000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "말소취소후3년경과",
+   "owner": "A6.N1",
+   "src": "L000536.A6.P1",
+   "status": "typed",
+   "stem": "말소취소후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "결정기한3개월",
+   "owner": "A7.N1",
+   "src": "L000536.A7.P1",
+   "status": "typed",
+   "stem": "결정기한□",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항업무",
+   "owner": "A13.N2",
+   "src": "L000536.A13.P2",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000536.A13.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간6개월이내",
+   "owner": "A14_4.N1",
+   "src": "L000536.A14_4.P1",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항단서계약",
+   "owner": "A17.N2",
+   "src": "L000536.A17.P2",
+   "status": "typed",
+   "stem": "□단서계약",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000536.A17.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제19조또는제20조제1항",
+   "owner": "A21.N1",
+   "src": "L000536.A21",
+   "status": "typed",
+   "stem": "□또는□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000536.A19"
+    },
+    {
+     "t": "ref",
+     "uid": "L000536.A20.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "20억원",
+   "owner": "A27_2.N2",
+   "src": "L000536.A27_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 2000000000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10억원",
+   "owner": "A27_2.N2",
+   "src": "L000536.A27_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 1000000000
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "def",
+   "name": "제1항수입",
+   "owner": "A31.N2",
+   "src": "L000536.A31.P2",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "제출1개월내",
+   "owner": "A50.N11",
+   "src": "L000536.A50.P7",
+   "status": "typed",
+   "stem": "제출□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "분기말일후1개월이내",
+   "owner": "A50_10.N4",
+   "src": "L000536.A50_10.P3",
+   "status": "typed",
+   "stem": "분기말일후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자제공",
+   "owner": "A54_5.N2",
+   "src": "L000536.A54_5.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제58조의3적용",
+   "owner": "A58_4.N1",
+   "src": "L000536.A58_4",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000536.A58_3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제53조",
+   "owner": "A66.N1",
+   "src": "L000536.A66",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000536.A53"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제53조의2",
+   "owner": "A66.N1",
+   "src": "L000536.A66",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000536.A53_2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "기부1개월전",
+   "owner": "A68.N3",
+   "src": "L000536.A68.P3",
+   "status": "typed",
+   "stem": "기부□전",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

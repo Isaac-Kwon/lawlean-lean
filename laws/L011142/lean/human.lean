@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011142
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
 opaque «노력/1» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
@@ -42,6 +41,8 @@ opaque «판단/1» : World → Entity → Prop
 opaque «평화유지활동참여관련/1» : World → Entity → Prop
 opaque «합의/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «파견기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -132,8 +133,6 @@ opaque «병력규모내» : World → Entity → Prop
 opaque «합의» : World → Entity → Entity → Prop
 
 opaque «접수국동의» : World → Entity → Prop
-
-opaque «파견기간1년이내» : World → Entity → Prop
 
 opaque «비군사임무» : World → Entity → Prop
 
@@ -495,7 +494,7 @@ def A6.N10 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, e, y, c) => («정부» w x)
     --| 조건: 병력규모내 (x 는 병력 규모 1천명 범위(기파견 병력 포함) 안에 있다), 접수국동의 (x 는 평화유지활동의 접수국 동의), 파견기간1년이내 (x 의 파견기간이 1년 이내이다), 비군사임무 (x 는 인도적 지원·재건 지원 등 비군사적 임무)
-    cond := fun w (x, e, y, c) => ((«병력규모내» w c) ∧ («접수국동의» w c) ∧ («파견기간1년이내» w c) ∧ («비군사임무» w c))
+    cond := fun w (x, e, y, c) => ((«병력규모내» w c) ∧ («접수국동의» w c) ∧ («파견기간□» (.bound .le (.period { years := 1 })) w c) ∧ («비군사임무» w c))
     --| 행위: 합의 (사건 e 에서 x 가 y 와 사항 c 에 관하여 잠정적으로 합의한다)
     act := fun w (x, e, y, c) => (∃ e : Entity, ((«합의/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c))
     --| 대체 이행: 신속파견요청 (x 는 국제연합의 신속한 파견 요청)
@@ -568,7 +567,7 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 조건: 연장기간 (x 는 제1항에 따른 파견기간 연장의 기간)
     cond := fun w (x, k) => («연장기간» w k)
     --| 행위: 원칙 (x 는 y 를 원칙으로 한다)
-    act := fun w (x, k) => (∃ auto3 : Entity, ((«1년» w auto3) ∧ («원칙» w k auto3))) }
+    act := fun w (x, k) => (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 1 })) ∧ («원칙» w k auto3))) }
 
 --| 국제연합 평화유지활동 참여에 관한 법률 · L011142.A8.P3 · 규범 N4 (obligation)
 --| 단서: 파견 종료 결정 이후 국제연합 연장 요청 시 면제
@@ -643,7 +642,7 @@ def A11.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 파견종료 (x 는 파견이 종료된 시점 e)
     cond := fun w (x, a, e, d) => ((«파견종료» w a) ∧ Sym.«대상» w a x)
     --| 행위: 활동결과보고서 (x 는 파견 종료 후 작성되는 활동결과보고서), 3개월이내 (사건 a 로부터 e 까지 3개월 이내), 제출 (x 가 파견동의안 c 를 국회에 제출한다), 국회 (x 는 국회)
-    act := fun w (x, a, e, d) => (∃ e c : Entity, ((«작성» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («활동결과보고서» w c) ∧ (Sym.timely "3개월 이내" "L011142.A11.P2" w a e) ∧ (∃ f : Entity, ((«제출/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f d ∧ Sym.«내용» w f c ∧ («국회» w d))))) }
+    act := fun w (x, a, e, d) => (∃ e c : Entity, ((«작성» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («활동결과보고서» w c) ∧ (Quantity.span .le ({ months := 3 }) w a e) ∧ (∃ f : Entity, ((«제출/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f d ∧ Sym.«내용» w f c ∧ («국회» w d))))) }
 
 --| 국제연합 평화유지활동 참여에 관한 법률 · L011142.A11.P3 · 규범 N3 (obligation)
 --| 국회는 원문 국회(1) 기본 어휘; 참여요청의 y 는 국제연합

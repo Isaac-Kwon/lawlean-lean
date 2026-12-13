@@ -80,6 +80,10 @@ opaque Hyeopjo1 : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
 opaque Hyeopjoyocheongbateum : World → Entity → Entity → Prop
 
+opaque QChenap : Quantity.Value → World → Entity → Prop
+opaque ChenapQGyeonggwa : Quantity.Value → World → Entity → Prop
+opaque ChenapaekchongaekQ : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeokseoneon : World → Entity → Prop
 
 opaque Jeokyongbeomwi : World → Entity → Prop
@@ -132,12 +136,6 @@ opaque Oegukin : World → Entity → Prop
 
 opaque Sosong : World → Entity → Prop
 
-opaque Chenapaekchongaek500manisang : World → Entity → Prop
-
-opaque Chenap1nyeongyeonggwa : World → Entity → Prop
-
-opaque T1nyeon3hoeisangchenap : World → Entity → Prop
-
 opaque Jeongriboryuja : World → Entity → Prop
 
 opaque Sinyongjeongbojipjunggigwan : World → Entity → Prop
@@ -173,8 +171,6 @@ opaque Jaryoiyong : World → Entity → Prop
 opaque Jegongjeolchajeongham : World → Entity → Prop
 def Jegongjeolchajeongham.delegated : Delegated Unit :=
   { src := "L011896.A6.P4", instrument := "대통령령", what := "제1항·제2항 자료의 제공절차 등 필요한 사항" }
-
-opaque T100manwonisangchenap : World → Entity → Prop
 
 opaque Daegeumjigeupjeongji : World → Entity → Entity → Prop
 
@@ -355,10 +351,6 @@ opaque Beopinjujusawon : World → Entity → Entity → Prop
 opaque Daetongryeongryeongchinjok : World → Entity → Entity → Prop
 def Daetongryeongryeongchinjok.delegated : Delegated Unit :=
   { src := "L011896.A11.I7", instrument := "대통령령", what := "체납자와 친족 관계에 있는 자의 범위" }
-
-opaque T3hoeisangchenap : World → Entity → Prop
-
-opaque Chenapaek1cheonmanisang : World → Entity → Prop
 
 opaque Saram : World → Entity → Prop
 
@@ -673,7 +665,7 @@ def A6.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L011896.A6.P1"
     kind := .power
     subject := fun w (x, y, i, e) => (∃ b : Entity, ((Jibangjachidancheuijang w b) ∧ (Jang w x b)))
-    cond := fun w (x, y, i, e) => ((Chenapja w i) ∧ (Chenapaekchongaek500manisang w i) ∧ ((Chenap1nyeongyeonggwa w i) ∨ (T1nyeon3hoeisangchenap w i)) ∧ (Jaryoyogu3 w e y i) ∧ ((Jegongganeunggigwan w y) ∨ (Sinyongjeongbojipjunggigwan w y)))
+    cond := fun w (x, y, i, e) => ((Chenapja w i) ∧ (ChenapaekchongaekQ (.bound .ge (.money 5000000)) w i) ∧ ((ChenapQGyeonggwa (.period { years := 1 }) w i) ∨ (QChenap (.bound .ge (.freq 3 { years := 1 })) w i)) ∧ (Jaryoyogu3 w e y i) ∧ ((Jegongganeunggigwan w y) ∨ (Sinyongjeongbojipjunggigwan w y)))
     act := fun w (x, y, i, e) => ((Jaryojegong w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Object w e i)
     exempt := fun w (x, y, i, e) => ((Gyeryujung w i) ∨ (Jegongyeoesayu w i)) }
 
@@ -681,7 +673,7 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L011896.A6.P2"
     kind := .power
     subject := fun w (x, i, e) => (∃ b : Entity, (((Haengjeonganjeonbujanggwan w b) ∨ (Jibangjachidancheuijang w b)) ∧ (Jang w x b)))
-    cond := fun w (x, i, e) => (∃ y : Entity, ((Oegukinchenapja w i) ∧ (Cheryugwanryeonheoga w i) ∧ ((Chenap1nyeongyeonggwa w i) ∨ (T1nyeon3hoeisangchenap w i)) ∧ (Beopmubujanggwan w y)))
+    cond := fun w (x, i, e) => (∃ y : Entity, ((Oegukinchenapja w i) ∧ (Cheryugwanryeonheoga w i) ∧ ((ChenapQGyeonggwa (.period { years := 1 }) w i) ∨ (QChenap (.bound .ge (.freq 3 { years := 1 })) w i)) ∧ (Beopmubujanggwan w y)))
     act := fun w (x, i, e) => (∃ y : Entity, ((Jaryojegong w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Object w e i)) }
 
 def A6.N3 : NormB (Entity × Entity × Entity) :=
@@ -695,7 +687,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011896.A7"
     kind := .power
     subject := fun w (x, y, a) => (Jibangjachidancheuijang w x)
-    cond := fun w (x, y, a) => ((T100manwonisangchenap w y) ∧ (Chenapja w y) ∧ ¬ (Wannap w y))
+    cond := fun w (x, y, a) => ((QChenap (.bound .ge (.money 1000000)) w y) ∧ (Chenapja w y) ∧ ¬ (Wannap w y))
     act := fun w (x, y, a) => (∃ e c : Entity, ((Daegeumjigeupjeongji w e y) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e c ∧ (Jigeupdaegeum w c y))) }
 
 def A7_2.N1 : NormB (Entity × Entity × Entity) :=

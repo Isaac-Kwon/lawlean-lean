@@ -9,8 +9,6 @@ open Lawlean Lawlean.Sym
 
 opaque «감정평가법인등» : World → Entity → Prop
 opaque «과» : World → Entity → Entity → Prop
-opaque «기간5년» : World → Entity → Prop
-opaque «기간5년이상» : World → Entity → Prop
 opaque «농림축산식품부장관승인/1» : World → Entity → Prop
 opaque «대부/2» : World → Entity → Entity → Prop
 opaque «대부기간/1» : World → Entity → Prop
@@ -35,6 +33,13 @@ opaque «초지조성단가» : World → Entity → Prop
 opaque «해당토지» : World → Entity → Entity → Prop
 opaque «해지/2» : World → Entity → Entity → Prop
 opaque «허가» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «초지조성완료□» : Quantity.Value → World → Entity → Prop
+opaque «허가일□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제1호해당» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -198,8 +203,6 @@ opaque «연장» : World → Entity → Entity → Prop
 
 opaque «공익직접사용» : World → Entity → Entity → Prop
 
-opaque «초지조성완료25년» : World → Entity → Prop
-
 opaque «연장불요» : World → Entity → Entity → Prop
 
 opaque «상당기간부여» : World → Entity → Entity → Prop
@@ -283,8 +286,6 @@ def «대통령령취소방법».delegated : Delegated Unit :=
   { src := "L000408.A23_2.P1", instrument := "대통령령", what := "허가취소 및 조치명령의 바에 따른 방법" }
 
 opaque «조치명령위반» : World → Entity → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
 
@@ -375,8 +376,6 @@ opaque «철거의무» : World → Entity → Entity → Prop
 opaque «철거의무기간경과» : World → Entity → Entity → Prop
 
 opaque «철거의무면제» : World → Entity → Entity → Prop
-
-opaque «초지조성완료경과25년» : World → Entity → Prop
 
 opaque «국유지설치» : World → Entity → Prop
 
@@ -659,7 +658,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, e) => True
     --| 행위: 대부신청 (e 는 x 가 재산관리청에 대부를 신청하는 사건), 허가일15일내 (허가일부터 15일 내에)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«대부신청» w e x) ∧ Sym.«대상» w e i ∧ (Sym.timely "허가일부터 15일 내에" "L000408.A17.P1" w x e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«대부신청» w e x) ∧ Sym.«대상» w e i ∧ («허가일□» (.bound .le (.period { days := 15 })) w x e))) }
 
 --| 초지법 · L000408.A17.P1 · 규범 N2 (obligation)
 --| 다른 법률의 규정에도 불구하고 — 다른 법률을 배제하는 특칙
@@ -684,7 +683,7 @@ def A17.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 대부기간 (y 는 x 에 대한 대부기간)
-    act := fun w x => ((«대부기간/1» w x) ∧ («기간5년» w x)) }
+    act := fun w x => ((«대부기간/1» w x) ∧ («기간□» (.period { years := 5 }) w x)) }
 
 --| 초지법 · L000408.A17.P3 · 규범 N4 (obligation)
 def A17.N4 : NormB (Entity × Entity × Entity) :=
@@ -695,7 +694,7 @@ def A17.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 대부기간종료 (x 대부기간이 끝남)
     cond := fun w (x, i, e) => («대부기간종료/1» w i)
     --| 행위: 연장 (e 는 대부기간을 계속 연장하는 사건)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«연장» w e i) ∧ («기간5년이상» w e)))
+    act := fun w (x, i, e) => (∃ e : Entity, ((«연장» w e i) ∧ («기간□» (.bound .ge (.period { years := 5 })) w e)))
     --| 면제: 공익직접사용 (재산관리청이 대부토지를 공익목적으로 직접 사용하려는 경우), 해지 (x 는 계속적 계약의 해지)
     exempt := fun w (x, i, e) => ((«공익직접사용» w x i) ∧ (∃ e : Entity, («해지/2» w e i))) }
 
@@ -707,7 +706,7 @@ def A17.N5 : NormB (Entity × Entity) :=
     --| 주체: 재산관리청
     subject := fun w (x, i) => («재산관리청» w x)
     --| 조건: 초지조성완료25년 (x 는 초지조성 완료 후 25년이 지난 대부토지)
-    cond := fun w (x, i) => («초지조성완료25년» w i)
+    cond := fun w (x, i) => («초지조성완료□» (.period { years := 25 }) w i)
     --| 행위: 연장 (e 는 대부기간을 계속 연장하는 사건)
     act := fun w (x, i) => ¬ (∃ e : Entity, («연장» w e i)) }
 
@@ -816,7 +815,7 @@ def A24.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 초지 (다년생개량목초 재배에 이용되는 토지 및 사료작물재배지와 목장도로·진입도로·축사 및 농림축산식품부령으로 정하는 부대시설을 위한 토지), 관리 (x 가 초지 i 를 관리한다), 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     cond := fun w (x, i, c) => ((«초지» w i) ∧ ¬ (∃ auto2 : Entity, ((«국가» w auto2) ∧ («관리» w auto2 i))) ∧ ¬ (∃ auto3 : Entity, ((«지방자치단체» w auto3) ∧ («관리» w auto3 i))))
     --| 행위: 관리실태 (c 는 초지 i 의 관리실태(실태조사 대상 사항)), 필요사항 (필요한 사항), 연1회이상 (연 1회 이상)
-    act := fun w (x, i, c) => (∃ e : Entity, ((«조사» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («관리실태» w c i) ∧ (Sym.evaluative2 "필요한 사항" "L000408.A24" w c i) ∧ (Sym.evaluative2 "연 1회 이상" "L000408.A24" w e i)))
+    act := fun w (x, i, c) => (∃ e : Entity, ((«조사» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («관리실태» w c i) ∧ (Sym.evaluative2 "필요한 사항" "L000408.A24" w c i) ∧ («□» (.bound .ge (.freq 1 { years := 1 })) w e i)))
     --| 면제: 관리 (x 가 초지 i 를 관리한다), 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     exempt := fun w (x, i, c) => ((∃ auto4 : Entity, ((«국가» w auto4) ∧ («관리» w auto4 i))) ∨ (∃ auto5 : Entity, ((«지방자치단체» w auto5) ∧ («관리» w auto5 i)))) }
 
@@ -996,7 +995,8 @@ def A30.P1 : SanctionB :=
     --| 부과 요건: 전용하다 (x 가 토지 c 를 초지 외 목적으로 사용하다)
     trigger := fun w x => (∃ t : Entity, (∃ b : Entity, ((«위반» w x b) ∧ («전용하다» w x t))))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 1 }))), ("형벌", (.bound .le (.times (mkRat 3 1))))] }
 
 --| 초지법 · L000408.A30.P2 · 형벌 (필수, 법원)
 def A30.P2 : SanctionB :=
@@ -1006,7 +1006,8 @@ def A30.P2 : SanctionB :=
     --| 부과 요건: 다른용도사용 (x 가 전용된 토지 c 를 다른 용도로 사용하다)
     trigger := fun w x => (∃ t : Entity, (∃ b : Entity, ((«위반» w x b) ∧ («다른용도사용» w x t))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 초지법 · L000408.A20.P1 · 간주 «허가·인가 등을 받은 것»
 def A20.P1 : Deeming :=

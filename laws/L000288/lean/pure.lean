@@ -31,7 +31,6 @@ opaque Inheogadeungpoham : World → Entity → Prop
 opaque Ipjugieopudaejiwon1 : World → Entity → Prop
 opaque Ja : World → Entity → Prop
 opaque Jageumjiwon1 : World → Entity → Prop
-opaque Je1hanggigan : World → Entity → Prop
 opaque Jibangjachidanchejang : World → Entity → Prop
 opaque Jiwon1 : World → Entity → Prop
 opaque Jijeong1 : World → Entity → Prop
@@ -42,6 +41,8 @@ opaque Tongbo : World → Entity → Prop
 opaque Poham : World → Entity → Entity → Prop
 opaque Haengjeonggigwan : World → Entity → Prop
 opaque Haengjeonganjeonbujanggwan : World → Entity → Prop
+
+opaque QGigan : Quantity.Value → World → Entity → Prop
 
 opaque Hyeong : World → Entity → Prop
 
@@ -683,7 +684,7 @@ def A11_2.N3 : NormB (Entity × Entity) :=
   { src := "L000288.A11_2.P2"
     kind := .prohibition
     subject := fun w (a, b) => (Gaengsingigan w b)
-    cond := fun w (a, b) => (Je1hanggigan w a)
+    cond := fun w (a, b) => (QGigan (.ref "L000288.A11_2.P1") w a)
     act := fun w (a, b) => False }
 
 def A11_3.N1 : NormB (Entity × Entity) :=

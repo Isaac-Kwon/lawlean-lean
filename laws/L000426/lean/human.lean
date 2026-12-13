@@ -33,6 +33,8 @@ opaque «통지» : World → Entity → Prop
 opaque «통지/3» : World → Entity → Entity → Entity → Prop
 opaque «회계» : World → Entity → Prop
 
+opaque «□□경우» : Quantity.Value → Quantity.Value → World → Entity → Prop
+
 opaque «형» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -182,8 +184,6 @@ opaque «충당목적» : World → Entity → Entity → Prop
 opaque «여유금운용방법» : World → Entity → Entity → Prop
 
 opaque «금융위원회승인» : World → Entity → Prop
-
-opaque «제4호제5호경우» : World → Entity → Prop
 
 opaque «관리기관예치» : World → Entity → Prop
 
@@ -679,7 +679,7 @@ def A7.N2 : NormB (Entity × Entity) :=
     --| 행위: 여유금운용방법 (방법 m 으로 기금의 여유금을 운용한다)
     act := fun w (x, m) => («여유금운용방법» w x m)
     --| 면제: 제4호제5호경우 (방법 m 이 제4호 또는 제5호에 해당하는 경우), 금융위원회승인 (x 는 금융위원회의 승인을 받은 것)
-    exempt := fun w (x, m) => ((«제4호제5호경우» w m) ∧ («금융위원회승인» w x)) }
+    exempt := fun w (x, m) => ((«□□경우» (.ref "L000426.A7.P2.I4") (.ref "L000426.A7.P2.I5") w m) ∧ («금융위원회승인» w x)) }
 
 --| 농림수산업자 신용보증법 · L000426.A8_2.P1 · 규범 N1 (obligation)
 --| 상대방 y 는 농림수산업자등 또는 그 채권자가 될 자 (선언적 열거)
@@ -948,6 +948,7 @@ def A14_2.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A5_3.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 end Lawlean.Sym.L000426

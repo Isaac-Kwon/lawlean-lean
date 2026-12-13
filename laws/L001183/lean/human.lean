@@ -21,7 +21,6 @@ opaque «변경등록신청/3» : World → Entity → Entity → Entity → Pro
 opaque «보증서/1» : World → Entity → Prop
 opaque «보증서의대상» : World → Entity → Entity → Prop
 opaque «보증인수» : World → Entity → Entity → Prop
-opaque «부동산등기법제28조불구» : World → Entity → Prop
 opaque «사건» : World → Entity → Prop
 opaque «사실상양수자/1» : World → Entity → Prop
 opaque «사실조사/1» : World → Entity → Prop
@@ -38,13 +37,15 @@ opaque «안날» : World → Entity → Entity → Prop
 opaque «이» : World → Entity → Prop
 opaque «이해당사자/1» : World → Entity → Prop
 opaque «접수/3» : World → Entity → Entity → Entity → Prop
-opaque «제1항준수» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출명령/1» : World → Entity → Prop
 opaque «첨부/1» : World → Entity → Prop
 opaque «표시변경등기신청» : World → Entity → Prop
 opaque «확인서발급신청/3» : World → Entity → Entity → Entity → Prop
 opaque «회부/1» : World → Entity → Prop
+
+opaque «□불구» : Quantity.Value → World → Entity → Prop
+opaque «□준수» : Quantity.Value → World → Entity → Prop
 
 opaque «소유자복구등록촉진» : World → Entity → Entity → Prop
 
@@ -856,7 +857,7 @@ def A15.N2 : NormB (Entity × Entity) :=
     --| 주체: 등기관 (x 는 등기관)
     subject := fun w (x, f) => («등기관» w x)
     --| 조건: 소유권보존등기신청 (x 는 제1항에 위반한 소유권보존등기신청)
-    cond := fun w (x, f) => ((«소유권보존등기신청» w f) ∧ ¬ («제1항준수» w f))
+    cond := fun w (x, f) => ((«소유권보존등기신청» w f) ∧ ¬ («□준수» (.ref "L001183.A15.P1") w f))
     --| 행위: 각하 (사건 e 에서 행위자 x 가 신청 y 를 각하한다)
     act := fun w (x, f) => (∃ e : Entity, ((«각하/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f)) }
 
@@ -868,7 +869,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사실상양수자 (x 는 부동산 y 의 사실상 양수자), 확인서발급 (c 는 개체 x 에 대해 관할소관청이 발급한 확인서)
     subject := fun w (x, y, e) => ((«사실상양수자» w x y) ∧ («확인서발급» w y y))
     --| 조건: 확인서 (x 는 확인서)
-    cond := fun w (x, y, e) => ((«확인서» w y) ∧ («부동산등기법제28조불구» w e))
+    cond := fun w (x, y, e) => ((«확인서» w y) ∧ («□불구» (.ref "L001697.A28") w e))
     --| 행위: 등기소 (x 는 등기소), 출석 (사건 e: x 가 등기소에 출석), 이전등기신청 (사건 e: 행위자가 소유권이전등기를 등기소에 신청)
     act := fun w (x, y, e) => (∃ b : Entity, ((«등기소» w b) ∧ («출석» w e x) ∧ Sym.«상대방» w e b ∧ («이전등기신청» w e y))) }
 

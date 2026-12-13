@@ -1,16 +1,28 @@
 {
  "entries": [
   {
-   "ident": "T30il",
-   "term": "<<30일>>"
+   "ident": "QGakhohaedang",
+   "term": "<<□각호해당>>"
   },
   {
-   "ident": "T3gaewolisang",
-   "term": "<<3개월이상>>"
+   "ident": "QGyuyul",
+   "term": "<<□규율>>"
   },
   {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
+   "ident": "QSeolrip",
+   "term": "<<□설립>>"
+  },
+  {
+   "ident": "QEopmu",
+   "term": "<<□업무>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJikmusuhaeng",
+   "term": "<<□직무수행>>"
   },
   {
    "ident": "Gasangeum",
@@ -69,8 +81,8 @@
    "term": "<<갱신/1>>"
   },
   {
-   "ident": "Gaengsingigan3nyeonisang",
-   "term": "<<갱신기간3년이상>>"
+   "ident": "GaengsingiganQ",
+   "term": "<<갱신기간□>>"
   },
   {
    "ident": "Gaengsinsincheong",
@@ -1057,8 +1069,12 @@
    "term": "<<사업연도말>>"
   },
   {
-   "ident": "Saeopyeondomal6wolinae",
-   "term": "<<사업연도말6월이내>>"
+   "ident": "SaeopyeondomalQ",
+   "term": "<<사업연도말□>>"
+  },
+  {
+   "ident": "SaeopyeondojongryohuQ",
+   "term": "<<사업연도종료후□>>"
   },
   {
    "ident": "Sayong",
@@ -1885,48 +1901,12 @@
    "term": "<<제1차시험합격자>>"
   },
   {
-   "ident": "Je1hanggyuyul",
-   "term": "<<제1항규율>>"
-  },
-  {
-   "ident": "Je1hangjeokyong",
-   "term": "<<제1항적용>>"
-  },
-  {
-   "ident": "Je23joseolrip",
-   "term": "<<제23조설립>>"
-  },
-  {
    "ident": "Je2chasiheom",
    "term": "<<제2차시험>>"
   },
   {
    "ident": "Je3jasajeonginji",
    "term": "<<제3자사정인지>>"
-  },
-  {
-   "ident": "Je40joui3wiban",
-   "term": "<<제40조의3위반>>"
-  },
-  {
-   "ident": "Je40joui3jikmusuhaeng",
-   "term": "<<제40조의3직무수행>>"
-  },
-  {
-   "ident": "Je48jo1hanghaedang",
-   "term": "<<제48조1항해당>>"
-  },
-  {
-   "ident": "Je48joje1hangeopmu",
-   "term": "<<제48조제1항업무>>"
-  },
-  {
-   "ident": "Je50jowiban",
-   "term": "<<제50조위반>>"
-  },
-  {
-   "ident": "Je6joje1hanggakhohaedang",
-   "term": "<<제6조제1항각호해당>>"
   },
   {
    "ident": "Jegong",
@@ -2273,6 +2253,10 @@
    "term": "<<처분사유>>"
   },
   {
+   "ident": "CheobunhuQ",
+   "term": "<<처분후□>>"
+  },
+  {
    "ident": "Cheombu",
    "term": "<<첨부>>"
   },
@@ -2467,10 +2451,6 @@
   {
    "ident": "Actor",
    "term": "<<행위자>>"
-  },
-  {
-   "ident": "Haengjeonggibonbeop36jojeokyong",
-   "term": "<<행정기본법36조적용>>"
   },
   {
    "ident": "Haengham",

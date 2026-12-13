@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013780
 open Lawlean Lawlean.Sym
 
-opaque «10명이상» : World → Entity → Prop
-opaque «15명이하» : World → Entity → Prop
-opaque «3년마다» : World → Entity → Prop
 opaque «경비지원/1» : World → Entity → Prop
 opaque «고용지원» : World → Entity → Prop
 opaque «고용하다/3» : World → Entity → Entity → Entity → Prop
@@ -45,6 +42,8 @@ opaque «추진/1» : World → Entity → Prop
 opaque «필요사항» : World → Entity → Prop
 opaque «협력망구축운영» : World → Entity → Prop
 opaque «효율적수행» : World → Entity → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
 
 opaque «문화예술활동» : World → Entity → Entity → Prop
 
@@ -554,7 +553,7 @@ def A7.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w w' => True
     --| 행위: 위원 (x 는 위원회 w 의 위원)
-    act := fun w w' => (∃ n : Entity, ((«위원» w n w') ∧ («10명이상» w w') ∧ («15명이하» w w'))) }
+    act := fun w w' => (∃ n : Entity, ((«위원» w n w') ∧ (Quantity.denotes w w' (.bound .ge (.count 10 "명"))) ∧ (Quantity.denotes w w' (.bound .le (.count 15 "명"))))) }
 
 --| 장애예술인 문화예술 활동 지원에 관한 법률 · L013780.A7.P2 · 규범 N3 (declaration)
 --| 위원 중에서 호선
@@ -601,7 +600,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, y) => True
     --| 행위: 실시 (사건 e 로 주체 x 가 실태조사 y 를 실시함), 실태조사 (x 는 장애예술인의 문화예술 활동에 대한 실태조사)
-    act := fun w (x, e, y) => (∃ e : Entity, ((«실시» w e x) ∧ Sym.«대상» w e y ∧ («실태조사» w y) ∧ (∃ auto11 : Entity, ((«3년마다» w auto11) ∧ («기한» w e auto11))))) }
+    act := fun w (x, e, y) => (∃ e : Entity, ((«실시» w e x) ∧ Sym.«대상» w e y ∧ («실태조사» w y) ∧ (∃ auto11 : Entity, ((«□마다» (.period { years := 3 }) w auto11) ∧ («기한» w e auto11))))) }
 
 --| 장애예술인 문화예술 활동 지원에 관한 법률 · L013780.A8.P1 · 규범 N2 (obligation)
 def A8.N2 : NormB (Entity × Entity × Entity) :=

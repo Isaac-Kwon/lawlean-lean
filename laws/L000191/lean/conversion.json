@@ -1,20 +1,24 @@
 {
  "entries": [
   {
-   "ident": "T60ilisang",
-   "term": "<<60일이상>>"
-  },
-  {
-   "ident": "T90ilisang",
-   "term": "<<90일이상>>"
-  },
-  {
    "ident": "CCTVmokjeokoejojak",
    "term": "<<CCTV목적외조작>>"
   },
   {
    "ident": "CCTVmokjeokoejojak1",
    "term": "<<CCTV목적외조작/1>>"
+  },
+  {
+   "ident": "Q",
+   "term": "<<□>>"
+  },
+  {
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
   },
   {
    "ident": "Gajok",
@@ -1153,8 +1157,8 @@
    "term": "<<보육정보시스템>>"
   },
   {
-   "ident": "Boyukjeongwon50myeongmiman",
-   "term": "<<보육정원50명미만>>"
+   "ident": "BoyukjeongwonQ",
+   "term": "<<보육정원□>>"
   },
   {
    "ident": "Boyukjeongchaekwiwonhoe",
@@ -1419,10 +1423,6 @@
   {
    "ident": "Sahoebokjibeopin",
    "term": "<<사회복지법인>>"
-  },
-  {
-   "ident": "Sahoebokjisaeopbeop27jo",
-   "term": "<<사회복지사업법27조>>"
   },
   {
    "ident": "Sangdamjeonmunyowon",
@@ -1803,10 +1803,6 @@
   {
    "ident": "Adonghakdaejaegyobugigan",
    "term": "<<아동학대재교부기간>>"
-  },
-  {
-   "ident": "Adonghakdaeje1ho5nyeoninae",
-   "term": "<<아동학대제1호5년이내>>"
   },
   {
    "ident": "Anjeonsagoyebang",
@@ -2541,8 +2537,8 @@
    "term": "<<자격취소가능>>"
   },
   {
-   "ident": "Janyeo2myeongisang",
-   "term": "<<자녀2명이상>>"
+   "ident": "JanyeoQ",
+   "term": "<<자녀□>>"
   },
   {
    "ident": "Jaryoyocheong",
@@ -2669,8 +2665,8 @@
    "term": "<<전자화>>"
   },
   {
-   "ident": "Jeonchewiwon2bunui1isang",
-   "term": "<<전체위원2분의1이상>>"
+   "ident": "JeonchewiwonQ",
+   "term": "<<전체위원□>>"
   },
   {
    "ident": "Jeonggwan",
@@ -2721,8 +2717,8 @@
    "term": "<<정지중자격사용>>"
   },
   {
-   "ident": "Jeongjicheobun3hoeisang",
-   "term": "<<정지처분3회이상>>"
+   "ident": "JeongjicheobunQ",
+   "term": "<<정지처분□>>"
   },
   {
    "ident": "Jeonghada",
@@ -2731,18 +2727,6 @@
   {
    "ident": "Je1hyeongdangnyoyeongyua",
    "term": "<<제1형당뇨영유아>>"
-  },
-  {
-   "ident": "Je1ho1nyeoninae",
-   "term": "<<제1호1년이내>>"
-  },
-  {
-   "ident": "Je38joui2wiban",
-   "term": "<<제38조의2위반>>"
-  },
-  {
-   "ident": "Je45joje1hangsayu",
-   "term": "<<제45조제1항사유>>"
   },
   {
    "ident": "Jesi",
@@ -2791,10 +2775,6 @@
   {
    "ident": "Jungdansayu",
    "term": "<<중단사유>>"
-  },
-  {
-   "ident": "Jungsanghae2nyeoninae",
-   "term": "<<중상해2년이내>>"
   },
   {
    "ident": "Jungangboyukjeongchaekwiwonhoe",

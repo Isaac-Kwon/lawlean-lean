@@ -808,7 +808,8 @@ def A20.N1 : SanctionB :=
     subject := fun w x => (Jikmugwanryeonja w x)
     trigger := fun w x => (∃ i : Entity, ((Jikmusangalgedoenbimil w i x) ∧ (∃ j : Entity, (((Wiban w j) ∧ (Bimilnuseol w x i)) ∨ (Bimilmokjeokoeiyong w x i)))))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A21.P1 : SanctionB :=
   { src := "L012054", sort := "과태료", imposer := "성평등가족부장관 또는 지방자치단체의 장", mandatory := true

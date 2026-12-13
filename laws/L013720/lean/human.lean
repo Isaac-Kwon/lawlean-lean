@@ -37,6 +37,10 @@ opaque «필요조치/1» : World → Entity → Prop
 opaque «확인» : World → Entity → Entity → Prop
 opaque «회의» : World → Entity → Entity → Prop
 
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «재적이사□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
+
 opaque «설립» : World → Entity → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
@@ -338,10 +342,6 @@ opaque «징역» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «비밀누설» : World → Entity → Entity → Prop
-
-opaque «징역2년이하» : World → Entity → Prop
-
-opaque «벌금2천만원이하» : World → Entity → Prop
 
 opaque «유사명칭사용» : World → Entity → Entity → Prop
 
@@ -817,7 +817,7 @@ def A12.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이사회두다 (x 는 교육원이 두는 이사회)
     cond := fun w (x, b, e) => («이사회두다» w b)
     --| 행위: 이사회의장 (y 는 이사회 x 의 의장), 재적이사3분의1이상 (y 가 재적이사 3분의 1 이상의 요구 집단인지), 소집요구 (y 가 이사회 x 의 소집을 요구함)
-    act := fun w (x, b, e) => (∃ z : Entity, (((«이사회의장» w z b) ∨ ((Sym.evaluative2 "재적이사 3분의 1 이상" "L013720.A12.P4" w z b) ∧ («소집요구» w z b))) ∧ Sym.«대상» w e b ∧ Sym.«행위자» w e z)) }
+    act := fun w (x, b, e) => (∃ z : Entity, (((«이사회의장» w z b) ∨ ((«재적이사□» (.bound .ge (.ratio (mkRat 1 3))) w z b) ∧ («소집요구» w z b))) ∧ Sym.«대상» w e b ∧ Sym.«행위자» w e z)) }
 
 --| 한국고용노동교육원법 · L013720.A12.P4 · 규범 N5 (power)
 --| [병렬 2/2] 의결 요건; 회의·의결 술어 보충 필요
@@ -1044,11 +1044,12 @@ def A22.N1 : NormB (Entity × Entity) :=
 def A24.P1 : SanctionB :=
   { src := "L013720.A24", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 비밀 (i 는 비밀 (직무상 알게 된 정보)), 임직원 (x 는 교육원의 임직원 또는 임직원이었던 사람), 징역2년이하 (x 에게 2년 이하의 징역을 부과하는 형벌 처분), 벌금2천만원이하 (x 에게 2천만원 이하의 벌금을 부과하는 형벌 처분)
-    subject := fun w x => (∀ i : Entity, ((«비밀» w i) → (∀ x : Entity, ((«임직원» w x) → ((«징역2년이하» w x) ∧ («벌금2천만원이하» w x))))))
+    subject := fun w x => (∀ i : Entity, ((«비밀» w i) → (∀ x : Entity, ((«임직원» w x) → ((«징역□» (.bound .le (.period { years := 2 })) w x) ∧ («벌금□» (.bound .le (.money 20000000)) w x))))))
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A20.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한국고용노동교육원법 · L013720.A25.P1 · 과태료 (필수, 고용노동부장관)
 def A25.P1 : SanctionB :=
@@ -1058,7 +1059,8 @@ def A25.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a b : Entity, (Sym.NormB.violatedBy A21.N1 w (x, a, b)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 한국고용노동교육원법 · L013720.A23 · 간주 «공무원»
 def A23 : Deeming :=

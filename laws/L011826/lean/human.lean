@@ -60,7 +60,6 @@ opaque «작성» : World → Entity → Entity → Prop
 opaque «장소/2» : World → Entity → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «접수번호/1» : World → Entity → Prop
-opaque «제28조제1항» : World → Entity → Prop
 opaque «제공자» : World → Entity → Entity → Prop
 opaque «종료사유/1» : World → Entity → Prop
 opaque «종료인지/1» : World → Entity → Prop
@@ -69,6 +68,10 @@ opaque «직권경정/3» : World → Entity → Entity → Entity → Prop
 opaque «직권말소/1» : World → Entity → Prop
 opaque «해당» : World → Entity → Entity → Prop
 opaque «후견등기기록기록/1» : World → Entity → Prop
+
+opaque «□벌금형» : Quantity.Value → World → Entity → Prop
+opaque «□본문상대» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□본문자» : Quantity.Value → World → Entity → Prop
 
 opaque «등기» : World → Entity → Prop
 
@@ -535,8 +538,6 @@ opaque «등기완료후» : World → Entity → Prop
 
 opaque «통지» : World → Entity → Prop
 
-opaque «제28조1항본문상대» : World → Entity → Entity → Prop
-
 opaque «집행» : World → Entity → Prop
 
 opaque «집행정지효력» : World → Entity → Prop
@@ -544,8 +545,6 @@ opaque «집행정지효력» : World → Entity → Prop
 opaque «항고» : World → Entity → Prop
 
 opaque «이의신청인» : World → Entity → Prop
-
-opaque «제28조1항본문자» : World → Entity → Prop
 
 opaque «뜻» : World → Entity → Entity → Prop
 
@@ -620,8 +619,6 @@ opaque «법인사용인» : World → Entity → Prop
 opaque «사용관계» : World → Entity → Entity → Prop
 
 opaque «업무관련위반» : World → Entity → Entity → Prop
-
-opaque «제42조벌금형» : World → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
 
@@ -1231,7 +1228,7 @@ def A28.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 변경사항 (x 는 제25조제1항 또는 제26조제1항 각 호에서 정한 사항 중 변경된 사항), 변경을알았음 (x 가 사항 c 의 변경을 안 사건 a), 촉탁등기 (x 의 등기가 촉탁에 의하여 이루어지는 경우)
     cond := fun w (x, i, c, a, e) => ((«변경사항» w c) ∧ («변경을알았음» w x a) ∧ Sym.«대상» w a c ∧ ¬ («촉탁등기» w c))
     --| 행위: 변경등기신청 (사건 e 는 x 가 사항 c 에 관해 하는 변경등기 신청), 3개월이내 (이를 안 날부터 3개월 이내)
-    act := fun w (x, i, c, a, e) => (∃ e : Entity, ((«변경등기신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Sym.evaluative2 "이를 안 날부터 3개월 이내" "L011826.A28.P1" w a e)))
+    act := fun w (x, i, c, a, e) => (∃ e : Entity, ((«변경등기신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ months := 3 }) w a e)))
     --| 면제: 촉탁등기 (x 의 등기가 촉탁에 의하여 이루어지는 경우)
     exempt := fun w (x, i, c, a, e) => («촉탁등기» w c) }
 
@@ -1328,7 +1325,7 @@ def A31.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011826.A31.P1"
     kind := .permission
     --| 주체: -
-    subject := fun w (x, k, c) => (∃ b : Entity, ((«제28조제1항» w b) ∧ («자» w x) ∧ («대상자» w b x)))
+    subject := fun w (x, k, c) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L011826.A28.P1")) ∧ («자» w x) ∧ («대상자» w b x)))
     --| 조건: 말소사유 (c 는 등기 k 를 말소할 수 있는 사유에 해당한다), 사유해당 (사건 또는 상태 c 가 제22조제2호 또는 제3호에 해당한다), 무효원인증명 (등기 k 의 사항에 무효의 원인이 있음이 증명되었다)
     cond := fun w (x, k, c) => ((«말소사유» w c k) ∧ ((«사유해당» w c k) ∨ («무효원인증명» w c k)))
     --| 행위: -
@@ -1463,7 +1460,7 @@ def A35.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 이의 (x 는 후견등기사무 처분에 대한 이의신청), 등기완료후 (등기를 마친 후에 이의신청이 있는 경우의 이의 i), 이의신청일 (사건 a 는 이의신청일 (이의 i 가 신청된 날))
     cond := fun w (x, i, a, e, y) => ((«이의» w i) ∧ («등기완료후» w i) ∧ Sym.«행위자» w a x ∧ («이의신청일» w a i))
     --| 행위: 보냄 (사건 e 는 이의신청서 i 와 의견 c 를 법원 x 에 보낸 것), 관할가정법원 (x 는 사건(사무) y 를 관할하는 가정법원), 삼일이내 (사건 a 로부터 사건 e 가 3일 이내), 제28조1항본문상대 (y 는 제28조제1항 본문에 규정된 자), 통지 (x 는 이의신청이 있다는 사실의 통지 사건)
-    act := fun w (x, i, a, e, y) => (∃ e f c : Entity, ((«보냄/4» w e i c f) ∧ Sym.«행위자» w e x ∧ («관할가정법원» w f i) ∧ (Sym.timely "3일 이내" "L011826.A35.P2" w a e) ∧ (∀ y : Entity, ((«제28조1항본문상대» w y i) → (∃ t : Entity, ((«통지» w t) ∧ Sym.«행위자» w t x ∧ Sym.«상대방» w t y ∧ Sym.«내용» w t i)))))) }
+    act := fun w (x, i, a, e, y) => (∃ e f c : Entity, ((«보냄/4» w e i c f) ∧ Sym.«행위자» w e x ∧ («관할가정법원» w f i) ∧ (Sym.timely "3일 이내" "L011826.A35.P2" w a e) ∧ (∀ y : Entity, ((«□본문상대» (.ref "L011826.A28.P1") w y i) → (∃ t : Entity, ((«통지» w t) ∧ Sym.«행위자» w t x ∧ Sym.«상대방» w t y ∧ Sym.«내용» w t i)))))) }
 
 --| 후견등기에 관한 법률 · L011826.A36 · 규범 N1 (declaration)
 --| 선언: 이의신청에는 집행정지의 효력이 없다. 의무·허용이 아니라 효력 규정
@@ -1508,7 +1505,7 @@ def A37.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이의 (x 는 후견등기사무 처분에 대한 이의신청), 이유있음 (x 는 이의가 이유 있다고 인정되는 이의)
     cond := fun w (x, i, e) => ((«이의» w i) ∧ (OT.evaluative "이의가 이유 있다고 인정" "L011826.A35.P1" w i))
     --| 행위: 통지 (x 는 이의신청이 있다는 사실의 통지 사건), 뜻 (c 는 결정에 담긴 뜻 (처분 명령 내용)), 이의신청인 (x 는 이의를 신청한 자), 제28조1항본문자
-    act := fun w (x, i, e) => (∃ e c : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («뜻» w c i) ∧ (∀ y : Entity, (((«이의신청인/2» w y i) ∨ («제28조1항본문자» w y)) → Sym.«상대방» w e y)))) }
+    act := fun w (x, i, e) => (∃ e c : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («뜻» w c i) ∧ (∀ y : Entity, (((«이의신청인/2» w y i) ∨ («□본문자» (.ref "L011826.A28.P1") w y)) → Sym.«상대방» w e y)))) }
 
 --| 후견등기에 관한 법률 · L011826.A37.P2 · 규범 N4 (permission)
 --| 비송사건절차법 준용 여부는 L001699 정의에 의존; 항고 주체 y 는 원문이 특정하지 않음
@@ -1591,7 +1588,7 @@ def A43.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 업무관련위반 (사건 e 는 x 의 업무에 관하여 제42조 각 호의 위반행위이다)
     cond := fun w (x, y, e) => («업무관련위반» w e y)
     --| 행위: 제42조벌금형 (x 에게 제42조의 벌금형을 과함)
-    act := fun w (x, y, e) => («제42조벌금형» w y)
+    act := fun w (x, y, e) => («□벌금형» (.ref "L011826.A42") w y)
     --| 면제: 상당주의감독 (y 가 위반 방지를 위해 업무에 관하여 상당한 주의와 감독을 게을리하지 않음)
     exempt := fun w (x, y, e) => (Sym.evaluative2 "상당한 주의와 감독을 게을리하지 아니한" "L011826.A43" w y e) }
 

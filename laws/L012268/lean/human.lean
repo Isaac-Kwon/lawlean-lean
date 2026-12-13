@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012268
 open Lawlean Lawlean.Sym
 
-opaque «10일» : World → Entity → Prop
 opaque «감독기관» : World → Entity → Prop
 opaque «거부의사표명» : World → Entity → Prop
 opaque «거부의사표시» : World → Entity → Prop
@@ -46,7 +45,6 @@ opaque «이법» : World → Entity → Prop
 opaque «이법업무» : World → Entity → Prop
 opaque «인도받다» : World → Entity → Prop
 opaque «적용» : World → Entity → Prop
-opaque «제1항제2호» : World → Entity → Prop
 opaque «제공자» : World → Entity → Entity → Prop
 opaque «제출» : World → Entity → Entity → Entity → Prop
 opaque «제출대상» : World → Entity → Entity → Prop
@@ -59,6 +57,9 @@ opaque «필요함» : World → Entity → Prop
 opaque «해당» : World → Entity → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «호» : World → Entity → Prop
+
+opaque «□금액초과» : Quantity.Value → World → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -214,8 +215,6 @@ opaque «제공약속» : World → Entity → Entity → Prop
 
 opaque «동일인» : World → Entity → Entity → Prop
 
-opaque «1회금액초과» : World → Entity → Prop
-
 opaque «회계연도금액초과» : World → Entity → Prop
 
 opaque «사적거래채무이행» : World → Entity → Prop
@@ -253,8 +252,6 @@ opaque «인도사유» : World → Entity → Prop
 opaque «수수금지인정» : World → Entity → Prop
 
 opaque «수사기관통보» : World → Entity → Entity → Prop
-
-opaque «제7조조치» : World → Entity → Entity → Prop
 
 opaque «배우자반환요구» : World → Entity → Entity → Entity → Prop
 
@@ -706,7 +703,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공직자등 (x 는 공직자 또는 공적 업무 종사자)
     subject := fun w (x, c, d) => («공직자등» w x)
     --| 조건: 금품등 (x 는 금품등), 동일인 (x 와 y 가 같은 사람), 1회금액초과 (금품등 c 의 1회 가액이 100만원을 초과함)
-    cond := fun w (x, c, d) => ((«금품등» w c) ∧ («동일인» w d x) ∧ («1회금액초과» w c))
+    cond := fun w (x, c, d) => ((«금품등» w c) ∧ («동일인» w d x) ∧ («□금액초과» (.count 1 "회") w c))
     --| 행위: 수수 (x 가 금품등 y 를 받거나 요구 또는 약속하는 것)
     act := fun w (x, c, d) => ¬ («수수» w x c) }
 
@@ -832,7 +829,7 @@ def A9.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 직무지장 (직무 수행에 지장이 있다고 인정되는 상태)
     cond := fun w (g, x, i) => ((∃ e : Entity, ((«수수사실알게됨» w e) ∧ Sym.«행위자» w e g ∧ Sym.«대상» w e i)) ∨ ((∃ e : Entity, ((«신고·반환·인도·통보과정» w e) ∧ Sym.«행위자» w e g ∧ Sym.«대상» w e i)) ∧ (OT.evaluative "직무의 수행에 지장이 있다고 인정하는 경우" "L012268.A9.P5" w x)))
     --| 행위: 제7조조치 (기관장 x 가 공직자등 y 에게 제7조제4항·제5항의 조치를 함)
-    act := fun w (g, x, i) => («제7조조치» w g x) }
+    act := fun w (g, x, i) => («□조치» (.ref "L012268.A7") w g x) }
 
 --| 부정청탁 및 금품등 수수의 금지에 관한 법률 · L012268.A9.P6 · 규범 N7 (permission)
 --| 제6항의 '같은 조 제2항 단서에 따른 인도' 포함
@@ -854,7 +851,7 @@ def A9.N8 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 소속기관장 (x 는 공직자등 y 가 소속된 공공기관의 장)
     subject := fun w (g, x, c, p, a) => («소속기관장/1» w g)
     --| 조건: 배우자수수알게됨 (x 가 배우자가 수수 금지 금품등 c 를 받거나 약속·의사표시를 받은 사실을 알게 되었다), 신고자 (x 가 사건 e 의 신고자), 수수금지인정 (c 가 수수 금지 금품등에 해당한다고 기관장 x 가 인정함)
-    cond := fun w (g, x, c, p, a) => ((«배우자수수알게됨» w x c) ∧ (∃ e : Entity, ((«신고받다» w e) ∧ Sym.«행위자» w e g ∧ («신고자» w e x) ∧ («제1항제2호» w e) ∧ («배우자반환거부» w c) ∧ («수수금지인정» w c))))
+    cond := fun w (g, x, c, p, a) => ((«배우자수수알게됨» w x c) ∧ (∃ e : Entity, ((«신고받다» w e) ∧ Sym.«행위자» w e g ∧ («신고자» w e x) ∧ (Quantity.denotes w e (.ref "L012268.A9.P1.I2")) ∧ («배우자반환거부» w c) ∧ («수수금지인정» w c))))
     --| 행위: 배우자반환요구 (기관장 x 가 배우자 y 에게 금품등 c 를 제공자에게 반환하도록 요구함), 지체없이 (지체 없이)
     act := fun w (g, x, c, p, a) => (∃ e : Entity, ((«배우자반환요구/1» w e) ∧ Sym.«행위자» w e g ∧ Sym.«상대방» w e p ∧ Sym.«대상» w e c ∧ (Sym.timely "지체 없이" "L012268.A10.P5" w a e))) }
 
@@ -880,7 +877,7 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 외부강의등 (e 는 사건 k 에서 행해진 외부강의등 (교육·홍보·토론회·세미나·공청회 등에서의 강의·강연·기고 등)), 사례금수수 (x 가 외부강의등 k 의 대가로 금액 m 의 사례금을 받음), 외부강의등종료 (외부강의등 k 를 마침 (날짜 a))
     cond := fun w (x, k, a) => (∃ e m : Entity, ((«외부강의등» w e k) ∧ («사례금수수» w x k m) ∧ («외부강의등종료» w k a)))
     --| 행위: 서면 (e 는 서면으로 행해진 신고), 소속기관장 (x 는 공직자등 y 가 소속된 공공기관의 장), 외부강의등요청명세
-    act := fun w (x, k, a) => (∃ e : Entity, ((«서면» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ auto7 : Entity, ((«소속기관장/1» w auto7) ∧ Sym.«상대방» w e auto7)) ∧ («외부강의등요청명세» w k) ∧ (∃ auto8 : Entity, ((«10일» w auto8) ∧ («기한내» w a e auto8)))))
+    act := fun w (x, k, a) => (∃ e : Entity, ((«서면» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ auto7 : Entity, ((«소속기관장/1» w auto7) ∧ Sym.«상대방» w e auto7)) ∧ («외부강의등요청명세» w k) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { days := 10 })) ∧ («기한내» w a e auto8)))))
     --| 면제: 국가지방자치단체요청 (외부강의등 k 를 요청한 자가 국가 또는 지방자치단체)
     exempt := fun w (x, k, a) => («국가지방자치단체요청» w k) }
 

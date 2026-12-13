@@ -3,106 +3,106 @@
   {
    "article": "L001348.A1",
    "human": {
-    "end": 142,
+    "end": 144,
     "file": "laws/L001348/lean/human.lean",
-    "start": 132
+    "start": 134
    },
    "name": "Lawlean.Sym.L001348.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 137,
+    "end": 139,
     "file": "laws/L001348/lean/pure.lean",
-    "start": 132
+    "start": 134
    }
   },
   {
    "article": "L001348.A2",
    "human": {
-    "end": 156,
+    "end": 158,
     "file": "laws/L001348/lean/human.lean",
-    "start": 144
+    "start": 146
    },
    "name": "Lawlean.Sym.L001348.A2.N1",
    "norm_id": "A2.N1",
    "pure": {
-    "end": 145,
+    "end": 147,
     "file": "laws/L001348/lean/pure.lean",
-    "start": 139
+    "start": 141
    }
   },
   {
    "article": "L001348.A2",
    "human": {
-    "end": 168,
+    "end": 170,
     "file": "laws/L001348/lean/human.lean",
-    "start": 158
+    "start": 160
    },
    "name": "Lawlean.Sym.L001348.A2.N2",
    "norm_id": "A2.N2",
    "pure": {
-    "end": 152,
+    "end": 154,
     "file": "laws/L001348/lean/pure.lean",
-    "start": 147
+    "start": 149
    }
   },
   {
    "article": "L001348.A2",
    "human": {
-    "end": 179,
+    "end": 181,
     "file": "laws/L001348/lean/human.lean",
-    "start": 170
+    "start": 172
    },
    "name": "Lawlean.Sym.L001348.A2.N3",
    "norm_id": "A2.N3",
    "pure": {
-    "end": 159,
+    "end": 161,
     "file": "laws/L001348/lean/pure.lean",
-    "start": 154
+    "start": 156
    }
   },
   {
    "article": "L001348.A2",
    "human": {
-    "end": 190,
+    "end": 192,
     "file": "laws/L001348/lean/human.lean",
-    "start": 181
+    "start": 183
    },
    "name": "Lawlean.Sym.L001348.A2.N4",
    "norm_id": "A2.N4",
    "pure": {
-    "end": 166,
+    "end": 168,
     "file": "laws/L001348/lean/pure.lean",
-    "start": 161
+    "start": 163
    }
   },
   {
    "article": "L001348.A2",
    "human": {
-    "end": 204,
+    "end": 206,
     "file": "laws/L001348/lean/human.lean",
-    "start": 192
+    "start": 194
    },
    "name": "Lawlean.Sym.L001348.A2.N5",
    "norm_id": "A2.N5",
    "pure": {
-    "end": 174,
+    "end": 176,
     "file": "laws/L001348/lean/pure.lean",
-    "start": 168
+    "start": 170
    }
   },
   {
    "article": "L001348.A2",
    "human": {
-    "end": 216,
+    "end": 218,
     "file": "laws/L001348/lean/human.lean",
-    "start": 206
+    "start": 208
    },
    "name": "Lawlean.Sym.L001348.A2.N6",
    "norm_id": "A2.N6",
    "pure": {
-    "end": 181,
+    "end": 183,
     "file": "laws/L001348/lean/pure.lean",
-    "start": 176
+    "start": 178
    }
   },
   {
@@ -111,16 +111,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 228,
+    "end": 230,
     "file": "laws/L001348/lean/human.lean",
-    "start": 218
+    "start": 220
    },
    "name": "Lawlean.Sym.L001348.A2.N7",
    "norm_id": "A2.N7",
    "pure": {
-    "end": 188,
+    "end": 190,
     "file": "laws/L001348/lean/pure.lean",
-    "start": 183
+    "start": 185
    }
   },
   {
@@ -130,16 +130,16 @@
     "shadow": 2
    },
    "human": {
-    "end": 240,
+    "end": 242,
     "file": "laws/L001348/lean/human.lean",
-    "start": 230
+    "start": 232
    },
    "name": "Lawlean.Sym.L001348.A3.N1",
    "norm_id": "A3.N1",
    "pure": {
-    "end": 195,
+    "end": 197,
     "file": "laws/L001348/lean/pure.lean",
-    "start": 190
+    "start": 192
    }
   },
   {
@@ -148,33 +148,385 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 252,
+    "end": 254,
     "file": "laws/L001348/lean/human.lean",
-    "start": 242
+    "start": 244
    },
    "name": "Lawlean.Sym.L001348.A4.N1",
    "norm_id": "A4.N1",
    "pure": {
-    "end": 202,
+    "end": 204,
     "file": "laws/L001348/lean/pure.lean",
-    "start": 197
+    "start": 199
    }
   },
   {
    "article": "L001348.A5",
    "human": {
-    "end": 264,
+    "end": 266,
     "file": "laws/L001348/lean/human.lean",
-    "start": 254
+    "start": 256
    },
    "name": "Lawlean.Sym.L001348.A5.N1",
    "norm_id": "A5.N1",
    "pure": {
-    "end": 209,
+    "end": 211,
     "file": "laws/L001348/lean/pure.lean",
-    "start": 204
+    "start": 206
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "각급기관장": {
+   "decl": "116 116",
+   "uses": [
+    "A4.N1 subject 202 250"
+   ]
+  },
+  "개인별보상액": {
+   "decl": "74 74",
+   "uses": [
+    "A2.N6 act 183 218"
+   ]
+  },
+  "공고": {
+   "decl": "100 100",
+   "uses": [
+    "A3.N1 cond 196 240"
+   ]
+  },
+  "공고일이후2월이내": {
+   "decl": "14 14",
+   "uses": [
+    "A3.N1 act 197 242"
+   ]
+  },
+  "공고일이후□": {
+   "decl": "14 14",
+   "uses": [
+    "A3.N1 act 197 242"
+   ]
+  },
+  "공무원": {
+   "decl": "18 18",
+   "uses": [
+    "A2.N1 subject 144 152"
+   ]
+  },
+  "공무원임용관계법령": {
+   "decl": "118 118",
+   "uses": [
+    "A4.N1 act 204 254"
+   ]
+  },
+  "국가": {
+   "decl": "16 16",
+   "uses": [
+    "A2.N3 subject 159 177",
+    "A2.N7 subject 188 226"
+   ]
+  },
+  "근무희망": {
+   "decl": "110 110",
+   "uses": [
+    "A4.N1 cond 203 252"
+   ]
+  },
+  "금고": {
+   "decl": "36 36",
+   "uses": []
+  },
+  "기간": {
+   "decl": "28 28",
+   "uses": []
+  },
+  "기관": {
+   "decl": "86 86",
+   "uses": []
+  },
+  "내용": {
+   "uses": [
+    "A3.N1 act 197 242"
+   ]
+  },
+  "당연퇴직파면": {
+   "decl": "58 58",
+   "uses": [
+    "A2.N2 cond 153 168"
+   ]
+  },
+  "대상": {
+   "uses": [
+    "A2.N5 exempt 176 206",
+    "A4.N1 act 204 254"
+   ]
+  },
+  "대통령": {
+   "decl": "88 88",
+   "uses": []
+  },
+  "대통령령": {
+   "decl": "90 90",
+   "uses": []
+  },
+  "면직취소": {
+   "decl": "62 62",
+   "uses": [
+    "A2.N2 cond 153 168"
+   ]
+  },
+  "목적규정": {
+   "decl": "20 20",
+   "uses": [
+    "A1.N1 act 139 144"
+   ]
+  },
+  "법령": {
+   "decl": "108 108",
+   "uses": []
+  },
+  "보상금지급": {
+   "decl": "98 98",
+   "uses": [
+    "A2.N3 act 161 181"
+   ]
+  },
+  "보상금지급/1": {
+   "decl": "10 10",
+   "uses": [
+    "A3.N1 act 197 242"
+   ]
+  },
+  "보상대상자": {
+   "decl": "44 44",
+   "uses": [
+    "A2.N1 act 146 156",
+    "A2.N2 subject 152 166"
+   ]
+  },
+  "보상대상자결정절차": {
+   "decl": "50 50",
+   "uses": [
+    "A2.N1 exempt 147 158"
+   ]
+  },
+  "보상산출기간": {
+   "decl": "66 66",
+   "uses": [
+    "A2.N5 act 175 204"
+   ]
+  },
+  "보상액산정기준": {
+   "decl": "64 64",
+   "uses": [
+    "A2.N4 act 168 192"
+   ]
+  },
+  "보상지급완료": {
+   "decl": "80 80",
+   "uses": [
+    "A2.N7 act 190 230"
+   ]
+  },
+  "보상특별채용사항": {
+   "decl": "26 26",
+   "uses": [
+    "A1.N1 act 139 144"
+   ]
+  },
+  "비위형선고": {
+   "decl": "60 60",
+   "uses": [
+    "A2.N2 cond 153 168"
+   ]
+  },
+  "사망": {
+   "decl": "30 30",
+   "uses": []
+  },
+  "사유발생": {
+   "decl": "70 70",
+   "uses": [
+    "A2.N5 exempt 176 206"
+   ]
+  },
+  "사유발생일까지": {
+   "decl": "68 68",
+   "uses": [
+    "A2.N5 exempt 176 206"
+   ]
+  },
+  "상대방": {
+   "uses": [
+    "A3.N1 act 197 242"
+   ]
+  },
+  "선고유예": {
+   "decl": "40 40",
+   "uses": []
+  },
+  "소": {
+   "decl": "92 92",
+   "uses": []
+  },
+  "소송": {
+   "decl": "42 42",
+   "uses": []
+  },
+  "시점": {
+   "decl": "11 11",
+   "uses": [
+    "A2.N7 act 190 230"
+   ]
+  },
+  "시행사항": {
+   "decl": "130 130",
+   "uses": []
+  },
+  "신청": {
+   "decl": "94 94",
+   "uses": [
+    "A3.N1 act 197 242"
+   ]
+  },
+  "신청방법": {
+   "decl": "104 104",
+   "uses": [
+    "A3.N1 act 197 242"
+   ]
+  },
+  "예산부족분": {
+   "decl": "82 82",
+   "uses": [
+    "A2.N7 cond 189 228"
+   ]
+  },
+  "이법시행일": {
+   "decl": "84 84",
+   "uses": [
+    "A2.N7 cond 189 228"
+   ]
+  },
+  "임용권자": {
+   "decl": "114 114",
+   "uses": [
+    "A4.N1 subject 202 250"
+   ]
+  },
+  "자격정지": {
+   "decl": "38 38",
+   "uses": []
+  },
+  "장관차관급보수": {
+   "decl": "56 56",
+   "uses": [
+    "A2.N2 cond 153 168"
+   ]
+  },
+  "적용제외": {
+   "decl": "54 54",
+   "uses": [
+    "A2.N2 act 154 170",
+    "A2.N3 cond 160 179"
+   ]
+  },
+  "정부": {
+   "decl": "122 122",
+   "uses": [
+    "A5.N1 subject 209 262"
+   ]
+  },
+  "정부산하기관직원": {
+   "decl": "126 126",
+   "uses": [
+    "A5.N1 cond 210 264"
+   ]
+  },
+  "정화계획": {
+   "decl": "22 22",
+   "uses": []
+  },
+  "정화계획해직": {
+   "decl": "46 46",
+   "uses": [
+    "A2.N1 cond 145 154"
+   ]
+  },
+  "정화계획해직공무원": {
+   "decl": "24 24",
+   "uses": []
+  },
+  "정화계획해직자": {
+   "decl": "128 128",
+   "uses": [
+    "A5.N1 cond 210 264"
+   ]
+  },
+  "최저한도": {
+   "decl": "76 76",
+   "uses": []
+  },
+  "취소": {
+   "decl": "32 32",
+   "uses": []
+  },
+  "퇴직당시소속기관": {
+   "decl": "102 102",
+   "uses": [
+    "A3.N1 cond 196 240"
+   ]
+  },
+  "특별채용": {
+   "decl": "112 112",
+   "uses": []
+  },
+  "특별채용/1": {
+   "decl": "12 12",
+   "uses": [
+    "A4.N1 act 204 254"
+   ]
+  },
+  "해직공무원": {
+   "decl": "96 96",
+   "uses": [
+    "A2.N3 cond 160 179",
+    "A2.N4 subject 166 188",
+    "A2.N5 subject 173 200",
+    "A2.N6 subject 181 214",
+    "A3.N1 subject 195 238",
+    "A4.N1 cond 203 252"
+   ]
+  },
+  "해직공무원상응조치": {
+   "uses": [
+    "A5.N1 act 211 266"
+   ]
+  },
+  "해직일기간외": {
+   "decl": "48 48",
+   "uses": [
+    "A2.N1 cond 145 154",
+    "A2.N1 exempt 147 158"
+   ]
+  },
+  "행위자": {
+   "uses": [
+    "A2.N3 act 161 181",
+    "A2.N7 act 190 230",
+    "A3.N1 act 197 242",
+    "A4.N1 act 204 254"
+   ]
+  },
+  "행정지도": {
+   "decl": "124 124",
+   "uses": [
+    "A5.N1 act 211 266"
+   ]
+  },
+  "형": {
+   "decl": "34 34",
+   "uses": []
+  }
+ }
 }

@@ -54,7 +54,6 @@ opaque «식별불가형태/2» : World → Entity → Entity → Prop
 opaque «신청받음» : World → Entity → Prop
 opaque «실시» : World → Entity → Prop
 opaque «실시/2» : World → Entity → Entity → Prop
-opaque «연도3월31일까지/1» : World → Entity → Prop
 opaque «열람제한/1» : World → Entity → Prop
 opaque «요건충족» : World → Entity → Entity → Entity → Prop
 opaque «요구받음/1» : World → Entity → Prop
@@ -77,7 +76,6 @@ opaque «전수조사» : World → Entity → Prop
 opaque «정기통계품질진단완료» : World → Entity → Prop
 opaque «정보보호조치» : World → Entity → Entity → Prop
 opaque «정정삭제거절/1» : World → Entity → Prop
-opaque «제2항제2호나목» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공예정» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -123,6 +121,11 @@ opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «협조요청자» : World → Entity → Prop
 opaque «협조제공/1» : World → Entity → Prop
+
+opaque «□권고에따름» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□보존» : Quantity.Value → World → Entity → Entity → Prop
+opaque «연도□» : Quantity.Value → World → Entity → Prop
+opaque «작성주기□» : Quantity.Value → World → Entity → Prop
 
 opaque «합리적수행» : World → Entity → Entity → Prop
 
@@ -310,8 +313,6 @@ opaque «준용대상» : World → Entity → Entity → Prop
 opaque «대통령령사항» : World → Entity → Prop
 def «대통령령사항».delegated : Delegated Unit :=
   { src := "L000658.A10.P4", instrument := "대통령령", what := "수시통계품질진단의 방법 및 절차 등에 관하여 필요한 사항" }
-
-opaque «작성주기1년초과» : World → Entity → Prop
 
 opaque «정기또는수시품질진단받음» : World → Entity → Entity → Prop
 
@@ -531,15 +532,11 @@ opaque «통계변경» : World → Entity → Entity → Prop
 
 opaque «통계작성중지» : World → Entity → Entity → Prop
 
-opaque «제18조승인» : World → Entity → Entity → Prop
-
 opaque «협의거침» : World → Entity → Entity → Prop
 
 opaque «경제사회환경변화» : World → Entity → Prop
 
 opaque «새통계필요» : World → Entity → Entity → Prop
-
-opaque «제1항권고에따름» : World → Entity → Entity → Prop
 
 opaque «작성필요인력기술» : World → Entity → Prop
 
@@ -739,8 +736,6 @@ opaque «통계제공기록» : World → Entity → Entity → Prop
 
 opaque «증명자료첨부» : World → Entity → Entity → Prop
 
-opaque «5년보존» : World → Entity → Entity → Prop
-
 opaque «공표예정일전날낮12시이후제공» : World → Entity → Entity → Prop
 
 opaque «대통령령예외» : World → Entity → Prop
@@ -754,8 +749,6 @@ opaque «연간점검제출» : World → Entity → Entity → Prop
 opaque «점검결과공개방법» : World → Entity → Prop
 def «점검결과공개방법».delegated : Delegated Unit :=
   { src := "L000658.A27_2.P5", instrument := "대통령령", what := "비교·점검 결과 공개 방법" }
-
-opaque «연도3월31일까지» : World → Entity → Entity → Prop
 
 opaque «통계데이터베이스구축» : World → Entity → Entity → Prop
 
@@ -1582,7 +1575,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 통계품질진단 (x 는 통계작성의 제반과정에 대한 통계품질진단)
     act := fun w (x, i, k) => (∃ k : Entity, ((«통계품질진단/2» w k i) ∧ («실시/2» w x k)))
     --| 면제: 작성주기1년초과 (i 는 작성주기가 1년을 초과하는 통계)
-    exempt := fun w (x, i, k) => ((«작성주기1년초과» w i) ∧ True) }
+    exempt := fun w (x, i, k) => ((«작성주기□» (.bound .gt (.period { years := 1 })) w i) ∧ True) }
 
 --| 통계법 · L000658.A11.P2 · 규범 N2 (permission)
 --| '실시하지 아니할 수 있다' 는 실시를 면제하는 허용; kind permission 으로 옮기고 act 는 면제 대상 행위
@@ -1938,7 +1931,7 @@ def A21.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국가데이터처장 (x 는 국가데이터처장)
     subject := fun w (x, y, s, r) => («국가데이터처장» w x)
     --| 조건: 통계작성 (x 가 통계 i 를 작성하는 행위), 제1항권고에따름 (통계 s 의 작성이 제1항 권고에 따른다), 작성필요인력기술 (r 은 통계 작성에 필요한 인력 및 기술 등)
-    cond := fun w (x, y, s, r) => ((«통계작성» w y s) ∧ («제1항권고에따름» w s x) ∧ («작성필요인력기술» w r))
+    cond := fun w (x, y, s, r) => ((«통계작성» w y s) ∧ («□권고에따름» (.ref "L000658.A21.P1") w s x) ∧ («작성필요인력기술» w r))
     --| 행위: 지원 (사건 e 는 사업 운영·사업에 필요한 경비의 일부를 기관등에 지원하는 행위)
     act := fun w (x, y, s, r) => (∃ e : Entity, ((«지원/3» w e x y) ∧ Sym.«내용» w e r)) }
 
@@ -2464,9 +2457,9 @@ def A27_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 통계작성기관
     subject := fun w (x, e, d) => («통계작성기관» w x)
     --| 조건: 제공 (사건 e 로 자료 c 가 상대방 y 에게 제공됨)
-    cond := fun w (x, e, d) => (∃ e0 c : Entity, ((«제공/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«내용» w e0 c ∧ («제2항제2호나목» w e0)))
+    cond := fun w (x, e, d) => (∃ e0 c : Entity, ((«제공/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«내용» w e0 c ∧ (Quantity.denotes w e0 (.ref "L000658.A27_2.P2.I2.S2"))))
     --| 행위: 통계제공기록 (e 는 제2항제2호나목 제공에 대해 내용·일시·제공자·방법·제공받은기관·담당자를 기록한 사건), 증명자료첨부 (사건 e 는 제공 사실을 증명할 자료를 첨부한 사건), 5년보존 (자료 d 를 5년 동안 보존한 사건 e)
-    act := fun w (x, e, d) => ((«통계제공기록» w e x) ∧ («증명자료첨부» w e x) ∧ («5년보존» w e d)) }
+    act := fun w (x, e, d) => ((«통계제공기록» w e x) ∧ («증명자료첨부» w e x) ∧ («□보존» (.period { years := 5 }) w e d)) }
 
 --| 통계법 · L000658.A27_2.P4 · 규범 N4 (obligation)
 def A27_2.N4 : NormB (Entity × Entity × Entity) :=
@@ -2475,7 +2468,7 @@ def A27_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 통계작성기관
     subject := fun w (x, e, c) => («통계작성기관» w x)
     --| 조건: 제공 (사건 e 로 자료 c 가 상대방 y 에게 제공됨)
-    cond := fun w (x, e, c) => (∃ e0 c : Entity, ((«제공/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«내용» w e0 c ∧ («제2항제2호나목» w e0)))
+    cond := fun w (x, e, c) => (∃ e0 c : Entity, ((«제공/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«내용» w e0 c ∧ (Quantity.denotes w e0 (.ref "L000658.A27_2.P2.I2.S2"))))
     --| 행위: 공표예정일전날낮12시이후제공 (사건 e 가 제2항제2호나목 통계를 공표 예정일 전날 낮 12시 이후에 제공한 사건)
     act := fun w (x, e, c) => ((«공표예정일전날낮12시이후제공» w e x) ∧ Sym.«내용» w e c)
     --| 면제: 대통령령예외
@@ -2490,9 +2483,9 @@ def A27_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 통계작성기관
     subject := fun w (x, e, c) => («통계작성기관» w x)
     --| 조건: 제공 (사건 e 로 자료 c 가 상대방 y 에게 제공됨)
-    cond := fun w (x, e, c) => (∃ e0 c : Entity, ((«제공/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«내용» w e0 c ∧ («제2항제2호나목» w e0)))
+    cond := fun w (x, e, c) => (∃ e0 c : Entity, ((«제공/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«내용» w e0 c ∧ (Quantity.denotes w e0 (.ref "L000658.A27_2.P2.I2.S2"))))
     --| 행위: 연간점검공개 (사건 e 는 전년도 작성 통계와 공표 통계 비교·점검 결과를 공개한 사건), 연도3월31일까지 (사건 e 가 매년 3월 31일까지 이루어짐), 점검결과공개방법
-    act := fun w (x, e, c) => ((«연간점검공개» w e x) ∧ Sym.«내용» w e c ∧ («연도3월31일까지/1» w e) ∧ («점검결과공개방법» w e)) }
+    act := fun w (x, e, c) => ((«연간점검공개» w e x) ∧ Sym.«내용» w e c ∧ («연도□» (.bound .le (.dayOfYear 3 31)) w e) ∧ («점검결과공개방법» w e)) }
 
 --| 통계법 · L000658.A27_2.P5 · 규범 N6 (obligation)
 def A27_2.N6 : NormB (Entity × Entity × Entity) :=
@@ -2501,9 +2494,9 @@ def A27_2.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 통계작성기관
     subject := fun w (x, e, c) => («통계작성기관» w x)
     --| 조건: 제공 (사건 e 로 자료 c 가 상대방 y 에게 제공됨)
-    cond := fun w (x, e, c) => (∃ e0 c : Entity, ((«제공/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«내용» w e0 c ∧ («제2항제2호나목» w e0)))
+    cond := fun w (x, e, c) => (∃ e0 c : Entity, ((«제공/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«내용» w e0 c ∧ (Quantity.denotes w e0 (.ref "L000658.A27_2.P2.I2.S2"))))
     --| 행위: 연간점검제출 (사건 e 는 비교·점검 결과를 국가데이터처장에게 제출한 사건), 국가데이터처장 (x 는 국가데이터처장), 연도3월31일까지 (사건 e 가 매년 3월 31일까지 이루어짐)
-    act := fun w (x, e, c) => (∃ y : Entity, ((«연간점검제출» w e x) ∧ Sym.«상대방» w e y ∧ («국가데이터처장» w y) ∧ Sym.«내용» w e c ∧ («연도3월31일까지/1» w e))) }
+    act := fun w (x, e, c) => (∃ y : Entity, ((«연간점검제출» w e x) ∧ Sym.«상대방» w e y ∧ («국가데이터처장» w y) ∧ Sym.«내용» w e c ∧ («연도□» (.bound .le (.dayOfYear 3 31)) w e))) }
 
 --| 통계법 · L000658.A28.P1 · 규범 N1 (obligation)
 --| 필요한 조치를 하여야 한다

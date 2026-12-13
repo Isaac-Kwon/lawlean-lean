@@ -1,0 +1,27 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "매년9월9일",
+   "owner": "A18_2.N1",
+   "src": "L000133.A18_2.P1",
+   "status": "typed",
+   "stem": "매년□",
+   "values": [
+    {
+     "day": 9,
+     "month": 9,
+     "t": "day"
+    }
+   ]
+  }
+ ]
+}

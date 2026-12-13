@@ -25,8 +25,6 @@ opaque «설치기관» : World → Entity → Prop
 
 opaque «전문대학» : World → Entity → Prop
 
-opaque «수업연한3년으로보다» : World → Entity → Entity → Prop
-
 opaque «전공심화과정» : World → Entity → Prop
 
 opaque «계속교육» : World → Entity → Prop

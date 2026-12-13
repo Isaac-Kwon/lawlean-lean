@@ -8,17 +8,18 @@ namespace Lawlean.Sym.L000035
 open Lawlean Lawlean.Sym
 
 opaque «갱신» : World → Entity → Entity → Prop
-opaque «계약기간이내3년» : World → Entity → Prop
-opaque «기간3년» : World → Entity → Prop
 opaque «선정» : World → Entity → Prop
 opaque «위탁계약체결/1» : World → Entity → Prop
 opaque «위탁계약체결하려는경우» : World → Entity → Prop
 opaque «위탁업무취급/1» : World → Entity → Prop
-opaque «제3조제2항각호의자» : World → Entity → Prop
 opaque «지역위탁취급/1» : World → Entity → Prop
 opaque «지정지역/1» : World → Entity → Prop
 opaque «취급/1» : World → Entity → Prop
 opaque «취급/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□각호의자» : Quantity.Value → World → Entity → Prop
+opaque «계약기간이내□» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -262,7 +263,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
     subject := fun w (x, y, e) => («과학기술정보통신부장관» w x)
     --| 조건: -
-    cond := fun w (x, y, e) => («제3조제2항각호의자» w y)
+    cond := fun w (x, y, e) => («□각호의자» (.ref "L000035.A3.P2") w y)
     --| 행위: 위탁계약체결 (사건 e 로 개체 x 가 위탁계약을 체결한 것), 지역위탁취급 (계약이 과학기술정보통신부장관이 지정하는 지역에서 우체국창구업무 취급을 내용으로 하는 것)
     act := fun w (x, y, e) => (∃ e : Entity, ((«위탁계약체결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto1 : Entity, ((«지역위탁취급/1» w auto1) ∧ Sym.«내용» w e auto1)))) }
 
@@ -290,9 +291,9 @@ def A4.N4 : NormB (Entity × Entity) :=
     --| 조건: 위탁계약체결 (사건 e 로 개체 x 가 위탁계약을 체결한 것)
     cond := fun w (x, e) => ((«위탁계약체결/1» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 위탁계약기간 (x 는 위탁계약 기간)
-    act := fun w (x, e) => (∃ c : Entity, ((«갱신» w e c) ∧ («위탁계약기간» w c) ∧ («기간3년» w c)))
+    act := fun w (x, e) => (∃ c : Entity, ((«갱신» w e c) ∧ («위탁계약기간» w c) ∧ («기간□» (.period { years := 3 }) w c)))
     --| 대체 이행: 필요한경우 (필요한 경우에는)
-    alt := fun w (x, e) => ((OT.evaluative "필요한 경우에는" "L000035.A4.P4" w e) ∧ (∃ auto3 : Entity, ((«계약기간이내3년» w auto3) ∧ («갱신» w e auto3)))) }
+    alt := fun w (x, e) => ((OT.evaluative "필요한 경우에는" "L000035.A4.P4" w e) ∧ (∃ auto3 : Entity, ((«계약기간이내□» (.period { years := 3 }) w auto3) ∧ («갱신» w e auto3)))) }
 
 --| 우체국창구업무의 위탁에 관한 법률 · L000035.A5 · 규범 N1 (obligation)
 --| 취급(e) 는 원문의 취급 행위를 사건으로 본 것; 취급 술어 선언은 필요시 추가

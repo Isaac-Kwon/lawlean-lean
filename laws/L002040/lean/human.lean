@@ -47,7 +47,6 @@ opaque «재심청구» : World → Entity → Prop
 opaque «접수/1» : World → Entity → Prop
 opaque «접수처공고/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제1항제2호보상금» : World → Entity → Prop
 opaque «제기» : World → Entity → Prop
 opaque «제주특별자치도지사소속» : World → Entity → Prop
 opaque «조항» : World → Entity → Prop
@@ -60,6 +59,10 @@ opaque «학식경험풍부» : World → Entity → Prop
 opaque «형사보상청구/1» : World → Entity → Prop
 opaque «형사소송법_적용» : World → Entity → Prop
 opaque «확정판결/2» : World → Entity → Entity → Prop
+
+opaque «□방계혈족사망» : Quantity.Value → World → Entity → Prop
+opaque «□보상금» : Quantity.Value → World → Entity → Prop
+opaque «경과□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «진상규명» : World → Entity → Prop
 
@@ -350,8 +353,6 @@ opaque «사실상배우자» : World → Entity → Entity → Prop
 
 opaque «사실혼관계» : World → Entity → Prop
 
-opaque «4촌이내방계혈족사망» : World → Entity → Prop
-
 opaque «제사무덤관리» : World → Entity → Entity → Prop
 
 opaque «제적부가족관계등록부없음» : World → Entity → Prop
@@ -368,15 +369,11 @@ opaque «장해등급노동력상실률» : World → Entity → Entity → Prop
 def «장해등급노동력상실률».delegated : Delegated Unit :=
   { src := "L002040.A16.P1.I2", instrument := "대통령령", what := "장해등급 및 노동력 상실률 (금액 결정 고려 요소)" }
 
-opaque «형사보상1일최고액» : World → Entity → Prop
-
 opaque «구금일수» : World → Entity → Entity → Prop
 
 opaque «수형구금» : World → Entity → Prop
 
 opaque «집행유예벌금형» : World → Entity → Prop
-
-opaque «제1호금액초과» : World → Entity → Prop
 
 opaque «민법준용» : World → Entity → Entity → Prop
 
@@ -1503,7 +1500,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 후유장애자사망 (x 가 그 후유장애 외의 원인으로 사망함 (a 는 사건)), 후유장애희생자 (x 는 후유장애 희생자로 결정된 사람)
     cond := fun w (x, i, e0) => ((«후유장애자사망» w e0 i) ∧ («후유장애희생자» w i))
     --| 행위: 보상금지급 (x 가 보상금을 지급받음)
-    act := fun w (x, i, e0) => (∃ e : Entity, ((«보상금지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ (∃ auto6 : Entity, ((«제1항제2호보상금» w auto6) ∧ Sym.«내용» w e auto6)))) }
+    act := fun w (x, i, e0) => (∃ e : Entity, ((«보상금지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ (∃ auto6 : Entity, ((«□보상금» (.ref "L002040.A16.P1.I2") w auto6) ∧ Sym.«내용» w e auto6)))) }
 
 --| 제주4ㆍ3사건 진상규명 및 희생자 명예회복에 관한 특별법 · L002040.A16.P4 · 규범 N4 (declaration)
 --| 단서: 희생자가 아닌 다른 사람과 혼인하거나 사실혼 관계에 있으면 제외
@@ -1527,7 +1524,7 @@ def A16.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, y, k) => («사람» w x)
     --| 조건: 4촌이내방계혈족사망 (x 는 4촌 이내 방계혈족으로 유족 결정된 사람이며 사망함), 제사무덤관리 (x 가 희생자 y 의 제사를 치르거나 무덤을 관리함)
-    cond := fun w (x, y, k) => ((«4촌이내방계혈족사망» w y) ∧ («제사무덤관리» w x k))
+    cond := fun w (x, y, k) => ((«□방계혈족사망» (.bound .le (.count 4 "촌")) w y) ∧ («제사무덤관리» w x k))
     --| 행위: 보상금지급권리 (x 가 보상금 y 를 지급받을 권리)
     act := fun w (x, y, k) => («보상금지급권리» w x k) }
 
@@ -1630,7 +1627,7 @@ def A16_3.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 요청접수 (사건 a 로 위원회 x 가 요청 r 를 받음), 심의의결요청 (사건 e 로 실무위원회 x 가 위원회에 심의ㆍ의결을 요청함)
     cond := fun w (x, r, a, f) => ((«요청접수» w a x) ∧ («요청» w r) ∧ («심의의결요청» w a r))
     --| 행위: 심의의결 (사건 e 로 위원회 x 가 요청을 심의ㆍ의결함), 90일이내 (사건 a 로부터 사건 e 까지 90일 이내)
-    act := fun w (x, r, a, f) => (∃ f : Entity, ((«심의의결» w f x) ∧ (Sym.timely "90일 이내" "L002040.A16_3.P2" w a f))) }
+    act := fun w (x, r, a, f) => (∃ f : Entity, ((«심의의결» w f x) ∧ (Quantity.span .le ({ days := 90 }) w a f))) }
 
 --| 제주4ㆍ3사건 진상규명 및 희생자 명예회복에 관한 특별법 · L002040.A16_3.P2 · 규범 N3 (obligation)
 --| 병렬 2/2
@@ -1704,7 +1701,7 @@ def A17_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보상금등지급청구 (사건 e 는 x 가 실무위원회에 보상금등의 지급을 청구하는 행위이다), 신청인 (y 는 사건 i 의 신청인), 미지급 (정해진 기한까지 보상금등이 지급되지 않음)
     cond := fun w (x, i, e0) => (∃ y : Entity, ((«보상금등지급청구» w e0 y) ∧ («신청인» w y i) ∧ («미지급» w x e0)))
     --| 행위: 지체없이 (사건 a 에서 사건 e 까지 지체 없이 (불확정 시간)), 30일이내 (30일 이내)
-    act := fun w (x, i, e0) => (∃ y : Entity, (∃ e : Entity, ((«지급» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e x ∧ (Sym.timely "지체 없이" "L002040.A27.P2" w e0 e) ∧ (Sym.evaluative2 "30일 이내" "L002040.A17_3.P2" w e0 e)))) }
+    act := fun w (x, i, e0) => (∃ y : Entity, (∃ e : Entity, ((«지급» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e x ∧ (Sym.timely "지체 없이" "L002040.A27.P2" w e0 e) ∧ (Quantity.span .le ({ days := 30 }) w e0 e)))) }
 
 --| 제주4ㆍ3사건 진상규명 및 희생자 명예회복에 관한 특별법 · L002040.A17_4 · 규범 N1 (prohibition)
 --| 세 행위 모두 금지. 권리 자체가 객체이므로 tgt_class=right
@@ -1754,7 +1751,7 @@ def A18.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 결정통지 (x 가 결정 k 의 통지를 받았다)
     cond := fun w (x, y, e, a) => («결정통지» w e y)
     --| 행위: 경과60일이내 (통지 e 를 받은 날부터 60일 이내에 소송 제기 a)
-    act := fun w (x, y, e, a) => (Sym.timely "60일 이내" "L002040.A18.P2" w e a) }
+    act := fun w (x, y, e, a) => («경과□» (.bound .le (.period { days := 60 })) w e a) }
 
 --| 제주4ㆍ3사건 진상규명 및 희생자 명예회복에 관한 특별법 · L002040.A18_2.P1 · 규범 N1 (permission)
 --| 금지하지 아니한다 — 청구가 허용됨(허용 규정)

@@ -1,14 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T2gaewol",
-   "term": "<<2개월>>"
-  },
-  {
-   "ident": "T30nyeon",
-   "term": "<<30년>>"
-  },
-  {
    "ident": "T5geupihailbanjik",
    "term": "<<5급이하일반직>>"
   },
@@ -39,6 +31,26 @@
   {
    "ident": "Xuisosok",
    "term": "<<x의소속>>"
+  },
+  {
+   "ident": "QGyeonggwahu",
+   "term": "<<□경과후>>"
+  },
+  {
+   "ident": "QGeungeo",
+   "term": "<<□근거>>"
+  },
+  {
+   "ident": "QMijeokyong",
+   "term": "<<□미적용>>"
+  },
+  {
+   "ident": "QHakgyo",
+   "term": "<<□학교>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gagamjojeongbeomwi",
@@ -2725,10 +2737,6 @@
    "term": "<<낙후지역>>"
   },
   {
-   "ident": "Nameungigan1gaewolmiman",
-   "term": "<<남은기간1개월미만>>"
-  },
-  {
    "ident": "Napbu",
    "term": "<<납부>>"
   },
@@ -3147,14 +3155,6 @@
   {
    "ident": "Dorobeopbiyongbudam",
    "term": "<<도로법비용부담>>"
-  },
-  {
-   "ident": "Dorobeopje86joje2hangJunyong",
-   "term": "<<도로법제86조제2항_준용>>"
-  },
-  {
-   "ident": "Dorobeopje8joJunyong",
-   "term": "<<도로법제8조_준용>>"
   },
   {
    "ident": "Dorosaeop",
@@ -3591,14 +3591,6 @@
   {
    "ident": "Munhwasaneopsiseol",
    "term": "<<문화산업시설>>"
-  },
-  {
-   "ident": "Munhwasaneopjinheungbeopje21jo",
-   "term": "<<문화산업진흥법제21조>>"
-  },
-  {
-   "ident": "Munhwasaneopjinheungbeopje22jo",
-   "term": "<<문화산업진흥법제22조>>"
   },
   {
    "ident": "Munhwasaneopjinheungsiseol",
@@ -4453,10 +4445,6 @@
    "term": "<<사립학교>>"
   },
   {
-   "ident": "Sariphakgyobeopje4johakgyo",
-   "term": "<<사립학교법제4조학교>>"
-  },
-  {
    "ident": "Sariphakgyoseolchigyeongyeong",
    "term": "<<사립학교설치경영>>"
   },
@@ -4997,8 +4985,8 @@
    "term": "<<상생표준화지원>>"
   },
   {
-   "ident": "Sangsigeunroja20myeongisang",
-   "term": "<<상시근로자20명이상>>"
+   "ident": "SangsigeunrojaQ",
+   "term": "<<상시근로자□>>"
   },
   {
    "ident": "Sangsil",
@@ -5679,10 +5667,6 @@
   {
    "ident": "Seumateunongeopyukseongjigu",
    "term": "<<스마트농업육성지구>>"
-  },
-  {
-   "ident": "Seumateunongeopyukseongjiwonbeopje15jo",
-   "term": "<<스마트농업육성지원법제15조>>"
   },
   {
    "ident": "Seumateudositeukhwadanji",
@@ -6605,12 +6589,8 @@
    "term": "<<예산안제출기일>>"
   },
   {
-   "ident": "Yesananjechulgiil15iljeon",
-   "term": "<<예산안제출기일15일전>>"
-  },
-  {
-   "ident": "Yesananjechulgiil7iljeon",
-   "term": "<<예산안제출기일7일전>>"
+   "ident": "YesananjechulgiilQJeon",
+   "term": "<<예산안제출기일□전>>"
   },
   {
    "ident": "Yesanancheombu",
@@ -7845,8 +7825,8 @@
    "term": "<<임기>>"
   },
   {
-   "ident": "Imgi3nyeon",
-   "term": "<<임기3년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
    "ident": "Imdae",
@@ -8301,12 +8281,8 @@
    "term": "<<재원확충>>"
   },
   {
-   "ident": "Jaejeokwiwon3bunui2uigyeol",
-   "term": "<<재적위원3분의2의결>>"
-  },
-  {
-   "ident": "Jaejeokwiwon3bunui2uigyeol1",
-   "term": "<<재적위원3분의2의결/1>>"
+   "ident": "JaejeokwiwonQUigyeol",
+   "term": "<<재적위원□의결>>"
   },
   {
    "ident": "Jaejeokuiwongwabanchulseok",
@@ -8837,10 +8813,6 @@
    "term": "<<제19조의2>>"
   },
   {
-   "ident": "Je1hanggeungeo",
-   "term": "<<제1항근거>>"
-  },
-  {
    "ident": "Je24jo",
    "term": "<<제24조>>"
   },
@@ -8853,36 +8825,12 @@
    "term": "<<제29조>>"
   },
   {
-   "ident": "Je2hang",
-   "term": "<<제2항>>"
-  },
-  {
    "ident": "Je383jojunyong",
    "term": "<<제383조준용>>"
   },
   {
-   "ident": "Je38joje3hangmijeokyong",
-   "term": "<<제38조제3항미적용>>"
-  },
-  {
-   "ident": "Je3hang",
-   "term": "<<제3항>>"
-  },
-  {
    "ident": "Je46jo",
    "term": "<<제46조>>"
-  },
-  {
-   "ident": "Je4hang",
-   "term": "<<제4항>>"
-  },
-  {
-   "ident": "Je4hangiyangsamu",
-   "term": "<<제4항이양사무>>"
-  },
-  {
-   "ident": "Je6hang",
-   "term": "<<제6항>>"
   },
   {
    "ident": "Jegeo",
@@ -8951,6 +8899,10 @@
   {
    "ident": "Jechul1",
    "term": "<<제출/1>>"
+  },
+  {
+   "ident": "JechulgihanQ",
+   "term": "<<제출기한□>>"
   },
   {
    "ident": "Jogeon",
@@ -9125,10 +9077,6 @@
    "term": "<<존속기한>>"
   },
   {
-   "ident": "Jonsokgihan20nyeon",
-   "term": "<<존속기한20년>>"
-  },
-  {
    "ident": "Jonjung",
    "term": "<<존중>>"
   },
@@ -9217,8 +9165,8 @@
    "term": "<<주거지원시책재원지원>>"
   },
   {
-   "ident": "Jugi5nyeon",
-   "term": "<<주기5년>>"
+   "ident": "JugiQ",
+   "term": "<<주기□>>"
   },
   {
    "ident": "Jumugwancheong",
@@ -9497,14 +9445,6 @@
    "term": "<<지방공무원>>"
   },
   {
-   "ident": "Jibanggongmuwonbeop31johaedang",
-   "term": "<<지방공무원법31조해당>>"
-  },
-  {
-   "ident": "Jibanggongmuwonbeop4jo",
-   "term": "<<지방공무원법4조>>"
-  },
-  {
    "ident": "Jibanggongmuwonbeopsibo",
    "term": "<<지방공무원법시보>>"
   },
@@ -9645,18 +9585,6 @@
    "term": "<<지방자치단체협력지원>>"
   },
   {
-   "ident": "Jibangjachibeop123jo6hang",
-   "term": "<<지방자치법123조6항>>"
-  },
-  {
-   "ident": "Jibangjachibeop125jo2hang",
-   "term": "<<지방자치법125조2항>>"
-  },
-  {
-   "ident": "Jibangjachibeop41joyeoe",
-   "term": "<<지방자치법41조예외>>"
-  },
-  {
    "ident": "Jibangjachibeopjeonmunwiwon",
    "term": "<<지방자치법전문위원>>"
   },
@@ -9675,10 +9603,6 @@
   {
    "ident": "Jibangjachiteukrye",
    "term": "<<지방자치특례>>"
-  },
-  {
-   "ident": "Jibangjaejeongbeop22jo1hang",
-   "term": "<<지방재정법22조1항>>"
   },
   {
    "ident": "Jibangjaejeongbeopdanseohaedang",
@@ -10453,8 +10377,8 @@
    "term": "<<착수기한경과>>"
   },
   {
-   "ident": "Chanseong3bunui2isang",
-   "term": "<<찬성3분의2이상>>"
+   "ident": "ChanseongQ",
+   "term": "<<찬성□>>"
   },
   {
    "ident": "Chamgobanyeong",

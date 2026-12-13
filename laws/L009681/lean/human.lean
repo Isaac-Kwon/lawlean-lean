@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009681
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개선명령/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -110,6 +109,9 @@ opaque «할인권고/1» : World → Entity → Prop
 opaque «해당» : World → Entity → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
+
+opaque «□단서적용» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -637,8 +639,6 @@ opaque «임면» : World → Entity → Entity → Prop
 
 opaque «비상임» : World → Entity → Prop
 
-opaque «임기2년» : World → Entity → Prop
-
 opaque «추천» : World → Entity → Entity → Prop
 
 opaque «임기» : World → Entity → Entity → Prop
@@ -750,8 +750,6 @@ opaque «보호조치» : World → Entity → Prop
 opaque «성평등가족부령정한바» : World → Entity → Prop
 def «성평등가족부령정한바».delegated : Delegated Unit :=
   { src := "L009681.A32_2.P4", instrument := "성평등가족부령", what := "보호조치의 방법" }
-
-opaque «제3항단서적용» : World → Entity → Prop
 
 opaque «자립지원조치» : World → Entity → Entity → Prop
 
@@ -2008,7 +2006,7 @@ def A26.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기2년 (x 의 임기가 2년임)
-    act := fun w x => («임기2년» w x) }
+    act := fun w x => («임기□» (.period { years := 2 }) w x) }
 
 --| 청소년복지 지원법 · L009681.A26.P4 · 규범 N5 (declaration)
 --| 임원추천위원회가 복수로 추천한 사람 중에서 임면
@@ -2031,7 +2029,7 @@ def A26.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기2년 (x 의 임기가 2년임)
-    act := fun w x => («임기2년» w x) }
+    act := fun w x => («임기□» (.period { years := 2 }) w x) }
 
 --| 청소년복지 지원법 · L009681.A27.P1 · 규범 N1 (declaration)
 --| 복수 추천 조건은 추천 사건으로 표현 가능하나 단수 추천 허용 여부는 원문에 없음
@@ -2055,7 +2053,7 @@ def A27.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 기간 t 이다)
-    act := fun w x => (∃ auto14 : Entity, ((«3년» w auto14) ∧ («임기» w x auto14))) }
+    act := fun w x => (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { years := 3 })) ∧ («임기» w x auto14))) }
 
 --| 청소년복지 지원법 · L009681.A27.P2 · 규범 N3 (power)
 def A27.N3 : NormB (Entity × Entity) :=
@@ -2224,7 +2222,7 @@ def A32_2.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 설치운영자 (x 는 청소년쉼터 y 를 설치ㆍ운영하는 자)
     subject := fun w (x, i, y, e) => («설치운영자» w x i)
     --| 조건: 청소년쉼터 (x 는 청소년쉼터), 가정밖청소년 (x 는 위기청소년 중 가정 내 사유로 보호자로부터 이탈되어 사회적 보호·지원이 필요한 청소년), 퇴소 (사건 e 에서 청소년쉼터 x 가 가정 밖 청소년 y 를 퇴소시킴), 제3항단서적용 (사건 e 가 제3항 단서에 따른 퇴소임)
-    cond := fun w (x, i, y, e) => ((«청소년쉼터» w i) ∧ («가정밖청소년» w y) ∧ («퇴소» w e i y) ∧ («제3항단서적용» w e))
+    cond := fun w (x, i, y, e) => ((«청소년쉼터» w i) ∧ («가정밖청소년» w y) ∧ («퇴소» w e i y) ∧ («□단서적용» (.ref "L009681.A32_2.P3") w e))
     --| 행위: 보호조치 (c 는 다른 청소년복지시설 입소 등 보호에 필요한 조치), 성평등가족부령정한바
     act := fun w (x, i, y, e) => (∃ c : Entity, ((«보호조치» w c) ∧ («성평등가족부령정한바» w c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c))
     --| 대체 이행: -
@@ -2466,7 +2464,8 @@ def A45.P1.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A38.N1 w (x, c)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 청소년복지 지원법 · L009681.A45.P3.I1 · 과태료 (필수, 특별자치시장·특별자치도지사 또는 시장·군수·구청장)
 def A45.P3.I1 : SanctionB :=
@@ -2476,7 +2475,8 @@ def A45.P3.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c y : Entity, (Sym.NormB.violatedBy A4.N2 w (x, y, c)))
     capOk := fun w x m => (True → m ≤ 500000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 500000)))] }
 
 --| 청소년복지 지원법 · L009681.A45.P3.I2 · 과태료 (필수, 특별자치시장·특별자치도지사 또는 시장·군수·구청장)
 def A45.P3.I2 : SanctionB :=
@@ -2486,6 +2486,7 @@ def A45.P3.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A4.N3 w (x, c)))
     capOk := fun w x m => (True → m ≤ 500000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 500000)))] }
 
 end Lawlean.Sym.L009681

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000534
 open Lawlean Lawlean.Sym
 
-opaque «3개월이내» : World → Entity → Entity → Prop
 opaque «감독상조치/1» : World → Entity → Prop
 opaque «건의/1» : World → Entity → Prop
 opaque «결정/2» : World → Entity → Entity → Prop
@@ -94,7 +93,6 @@ opaque «점검» : World → Entity → Prop
 opaque «점검사건/1» : World → Entity → Prop
 opaque «정관수입금» : World → Entity → Prop
 opaque «정한다» : World → Entity → Entity → Prop
-opaque «제1항요청» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조치수행» : World → Entity → Entity → Entity → Prop
@@ -137,6 +135,11 @@ opaque «협조/1» : World → Entity → Prop
 opaque «회계구분/1» : World → Entity → Prop
 opaque «회계처리/1» : World → Entity → Prop
 opaque «회수자금» : World → Entity → Prop
+
+opaque «□계속» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□금융기관» : Quantity.Value → World → Entity → Prop
+opaque «□요청» : Quantity.Value → World → Entity → Prop
+opaque «□처분» : Quantity.Value → World → Entity → Prop
 
 opaque «구조개선지원» : World → Entity → Entity → Prop
 
@@ -247,8 +250,6 @@ def «대통령령업무».delegated : Delegated Unit :=
 opaque «계속기간» : World → Entity → Entity → Prop
 def «계속기간».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "인가받은 업무를 계속할 수 있는 기간 (L000534.A8.P2)" }
-
-opaque «제9조제1항적용» : World → Entity → Prop
 
 opaque «이경우» : World → Entity → Prop
 
@@ -472,8 +473,6 @@ opaque «취소» : World → Entity → Prop
 
 opaque «청문» : World → Entity → Entity → Prop
 
-opaque «제14조2항처분» : World → Entity → Prop
-
 opaque «부실책임» : World → Entity → Prop
 
 opaque «재산자료» : World → Entity → Prop
@@ -487,8 +486,6 @@ def «공공기관등».delegated : Delegated Unit :=
 opaque «정리금융회사» : World → Entity → Prop
 
 opaque «계약이전받음» : World → Entity → Entity → Prop
-
-opaque «제2조1호금융기관» : World → Entity → Prop
 
 opaque «파산원인사실» : World → Entity → Prop
 
@@ -898,10 +895,6 @@ opaque «관리인» : World → Entity → Prop
 
 opaque «명령이행절차» : World → Entity → Entity → Prop
 
-opaque «제10조명령» : World → Entity → Prop
-
-opaque «제12조명령» : World → Entity → Prop
-
 opaque «해산절차» : World → Entity → Prop
 
 opaque «주식소유승인» : World → Entity → Entity → Prop
@@ -1171,7 +1164,7 @@ def A7.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 인가 (사건 e 는 금융위원회의 인가), 인가일 (d 는 인가 a 를 받은 날)
     cond := fun w (x, a, d, r) => ((«인가/1» w a) ∧ Sym.«행위자» w a x ∧ («인가일» w a d))
     --| 행위: 6개월이내 (d 에서 r 까지가 6개월 이내), 등기완료 (r 는 인가 a 의 내용에 따른 합병 또는 전환의 등기를 마친 것), 효력소멸 (a 는 효력을 잃음)
-    act := fun w (x, a, d, r) => (((Sym.evaluative2 "6개월 이내" "L000534.A7.P2" w d r) ∧ ¬ (∃ r2 : Entity, («등기완료» w r2 a))) → («효력소멸» w a))
+    act := fun w (x, a, d, r) => (((Quantity.span .le ({ months := 6 }) w d r) ∧ ¬ (∃ r2 : Entity, («등기완료» w r2 a))) → («효력소멸» w a))
     --| 면제: 불가피사유 (금융위원회 b 가 불가피한 사유 s 가 있다고 인정), 등기기간연장 (b 가 인가 a 의 등기 기간을 연장함)
     exempt := fun w (x, a, d, r) => (∃ b s : Entity, ((Sym.evaluative2 "불가피한 사유가 있다고 인정" "L000534.A7.P2" w b s) ∧ («등기기간연장» w b a))) }
 
@@ -1207,7 +1200,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융기관 (x 는 금융기관 (정의어))
     subject := fun w (x, e, a) => («금융기관» w x)
     --| 조건: 금융기관 (x 는 금융기관 (정의어)), 승계 (x 가 사건 e 로 권리·업무를 승계한다), 6개월이내계속 (6개월까지)
-    cond := fun w (x, e, a) => ((«금융기관» w x) ∧ («합병등기» w a) ∧ («승계» w e x) ∧ (Sym.timely "6개월까지" "L000534.A9.P1" w a e))
+    cond := fun w (x, e, a) => ((«금융기관» w x) ∧ («합병등기» w a) ∧ («승계» w e x) ∧ («□계속» (.bound .le (.period { months := 6 })) w a e))
     --| 행위: 계속 (x 가 사건 e 로 합병 전 업무를 계속 수행한다)
     act := fun w (x, e, a) => («계속» w e x)
     --| 면제: -
@@ -1220,7 +1213,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융기관 (x 는 금융기관 (정의어))
     subject := fun w (x, y, a) => («금융기관» w x)
     --| 조건: 동일인한도초과 (동일인 x 가 합병·전환 당시 은행 발행주식 한도 y 를 초과하여 주식을 소유하거나 사실상 지배한다), 합병또는전환 (k 는 제4조에 따른 합병 또는 전환 사건), 3년이내 (3년 이내)
-    cond := fun w (x, y, a) => ((«은행» w x) ∧ («동일인한도초과» w y x) ∧ («합병또는전환» w a) ∧ (Sym.timely "3년 이내" "L000534.A9.P2" w a x))
+    cond := fun w (x, y, a) => ((«은행» w x) ∧ («동일인한도초과» w y x) ∧ («합병또는전환» w a) ∧ (Quantity.span .le ({ years := 3 }) w a x))
     --| 행위: 적합하게함 (x 가 사건 e 로 은행법 제15조제1항에 적합하게 한다)
     act := fun w (x, y, a) => (∃ e : Entity, («적합하게함» w e x))
     --| 면제: 적합인정 (금융위원회 b 가 동일인 x 를 은행법 제15조제5항에 적합한 자로 인정한다)
@@ -1283,7 +1276,7 @@ def A9_3.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 금융체계상중요금융기관 (정의어 금융체계상 중요한 금융기관)
     subject := fun w (x, e0, p, a) => («금융체계상중요금융기관» w x)
     --| 조건: -
-    cond := fun w (x, e0, p, a) => ((«통보받음» w x e0) ∧ («3개월이내» w e0 a))
+    cond := fun w (x, e0, p, a) => ((«통보받음» w x e0) ∧ (Quantity.span .le ({ months := 3 }) w e0 a))
     --| 행위: 제출 (사건 e 에서 행위자가 상대방에게 계획을 제출하는 행위), 금융감독원장 (x 는 금융감독원장)
     act := fun w (x, e0, p, a) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«금융감독원장» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ Sym.«내용» w e p ∧ («자체정상화계획» w p))) }
 
@@ -1853,7 +1846,7 @@ def A14_4.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융위원회 (x 는 금융위원회)
     subject := fun w (x, i, e) => («금융위원회» w x)
     --| 조건: 부실금융기관 (x 는 부실금융기관), 제14조2항처분 (x 는 제14조제2항에 따른 처분 (계약이전·영업정지·인가허가 취소 등)), 취소 (x 는 취소의 의사표시)
-    cond := fun w (x, i, e) => ((«부실금융기관» w i) ∧ («제14조2항처분» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («취소» w e))
+    cond := fun w (x, i, e) => ((«부실금융기관» w i) ∧ («□처분» (.ref "L000534.A14.P2") w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («취소» w e))
     --| 행위: 청문 (x 가 사건 e 의 개체 y 에 대해 청문을 실시한다)
     act := fun w (x, i, e) => (∃ c : Entity, ((«청문/1» w c) ∧ Sym.«행위자» w c x ∧ Sym.«대상» w c i ∧ Sym.«내용» w c e)) }
 
@@ -1877,7 +1870,7 @@ def A14_7.N2 : NormB (Entity × Entity) :=
     --| 주체: 공공기관등 (x 는 대통령령으로 정하는 공공기관)
     subject := fun w (z, e) => (∃ b : Entity, ((«공공기관등» w b) ∧ («장» w z b)))
     --| 조건: 특별사유 (x 에 대해 특별한 사유가 있음)
-    cond := fun w (z, e) => (∃ e0 : Entity, ((«요청» w e0) ∧ Sym.«상대방» w e0 z ∧ («제1항요청» w e0) ∧ ¬ (OT.evaluative "특별한 사유" "L000534.A14_7.P2" w z)))
+    cond := fun w (z, e) => (∃ e0 : Entity, ((«요청» w e0) ∧ Sym.«상대방» w e0 z ∧ («□요청» (.ref "L000534.A14_7.P1") w e0) ∧ ¬ (OT.evaluative "특별한 사유" "L000534.A14_7.P2" w z)))
     --| 행위: 금융위원회 (x 는 금융위원회)
     act := fun w (z, e) => (∃ e0 : Entity, (∃ e : Entity, ((«제공» w e) ∧ Sym.«행위자» w e z ∧ (∃ auto10 : Entity, ((«금융위원회» w auto10) ∧ Sym.«상대방» w e auto10)) ∧ (Sym.«내용» w e e0 ∧ («요청내용» w e0)))))
     --| 면제: 특별사유 (x 에 대해 특별한 사유가 있음)
@@ -2646,7 +2639,7 @@ def A14_3.P5 : Deeming :=
 def A14_8 : Deeming :=
   { src := "L000534.A14_8"
     --| 간주 대상: 정리금융회사 (x 는 「예금자보호법」 제36조의3에 따라 설립된 정리금융회사), 계약이전받음 (x 가 사건 k 에서 제14조제2항에 따른 계약이전을 받음), 제2조1호금융기관 (x 는 제2조제1호에 따른 금융기관)
-    who := fun w x => (∀ x : Entity, (((«정리금융회사» w x) ∧ (∃ k : Entity, («계약이전받음» w x k))) → («제2조1호금융기관» w x)))
+    who := fun w x => (∀ x : Entity, (((«정리금융회사» w x) ∧ (∃ k : Entity, («계약이전받음» w x k))) → («□금융기관» (.ref "L000534.A2.I1") w x)))
     scopeUids := ["L000534.A2.I1"] }
 
 --| 금융산업의 구조개선에 관한 법률 · L000534 · 간주 «신고된 것»

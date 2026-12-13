@@ -78,6 +78,8 @@ opaque «행정적지원/1» : World → Entity → Prop
 opaque «허가/3» : World → Entity → Entity → Entity → Prop
 opaque «획득/3» : World → Entity → Entity → Entity → Prop
 
+opaque «통보이전□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Entity → Prop
@@ -113,8 +115,6 @@ opaque «계획» : World → Entity → Prop
 opaque «사업» : World → Entity → Prop
 
 opaque «계획사업부합» : World → Entity → Entity → Prop
-
-opaque «제3조기본원칙» : World → Entity → Prop
 
 opaque «국가생물다양성전략» : World → Entity → Prop
 
@@ -1197,7 +1197,7 @@ def A16.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 생태계서비스지불제계약 (x 는 생태계서비스지불제계약), 당사자 (x 는 계약·소송 등 y 의 당사자), 통보불이행 (x 가 계약 y 의 내용을 이행하지 아니하는 사실), 해지시도 (x 가 계약 y 를 해지하려는 상태)
     cond := fun w (x, y, c, e) => (∃ c : Entity, ((«생태계서비스지불제계약» w c) ∧ («당사자» w x c) ∧ ((«통보불이행» w x c) ∨ («해지시도» w x c))))
     --| 행위: 통보 (사건 e 로 개체 y 가 기후에너지환경부장관에게 알림), 통보이전3개월 (3개월 이전에)
-    act := fun w (x, y, c, e) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ (Sym.timely "3개월 이전에" "L011540.A16.P3" w e c))) }
+    act := fun w (x, y, c, e) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («통보이전□» (.period { months := 3 }) w e c))) }
 
 --| 생물다양성 보전 및 이용에 관한 법률 · L011540.A16.P4 · 규범 N4 (permission)
 --| 제16조의2제1항제1호 규정에도 불구하고 — override 관계

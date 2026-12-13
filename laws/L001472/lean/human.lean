@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001472
 open Lawlean Lawlean.Sym
 
-opaque «3년이내» : World → Entity → Prop
 opaque «강화» : World → Entity → Prop
 opaque «개최/1» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
@@ -90,9 +89,6 @@ opaque «전문인력시설보유/1» : World → Entity → Prop
 opaque «전문인력양성/1» : World → Entity → Prop
 opaque «전환비용지원/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제38조공공기관우선구매참여자» : World → Entity → Prop
-opaque «제40조제1호해당» : World → Entity → Prop
-opaque «제8호내지제11호해당» : World → Entity → Prop
 opaque «제공용역» : World → Entity → Prop
 opaque «제정또는개정/1» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
@@ -137,6 +133,12 @@ opaque «확인/1» : World → Entity → Prop
 opaque «확인취소/1» : World → Entity → Prop
 opaque «회계구분/1» : World → Entity → Prop
 
+opaque «□공공기관우선구매참여자» : Quantity.Value → World → Entity → Prop
+opaque «□내지□해당» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□사업추진» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «검사□전» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «창업국가» : World → Entity → Prop
 
 opaque «지분» : World → Entity → Entity → Prop
@@ -155,8 +157,6 @@ opaque «창업기업범위세부사항» : World → Entity → Prop
 def «창업기업범위세부사항».delegated : Delegated Unit :=
   { src := "L001472.A2.I3", instrument := "대통령령", what := "창업기업의 범위에 관한 세부사항 (사업 개시 사항 포함)" }
 
-opaque «7년이내경과» : World → Entity → Entity → Prop
-
 opaque «국외창업기업범위세부사항» : World → Entity → Prop
 def «국외창업기업범위세부사항».delegated : Delegated Unit :=
   { src := "L001472.A2.I3_2", instrument := "대통령령", what := "국외 창업기업의 범위에 관한 세부사항" }
@@ -168,12 +168,6 @@ def «재창업기업범위세부사항».delegated : Delegated Unit :=
 opaque «초기창업기업기준사업» : World → Entity → Prop
 def «초기창업기업기준사업».delegated : Delegated Unit :=
   { src := "L001472.A2.I10", instrument := "대통령령", what := "초기창업기업 판단의 사업 기준" }
-
-opaque «3년이내경과» : World → Entity → Entity → Prop
-
-opaque «39세이하» : World → Entity → Prop
-
-opaque «40세이상» : World → Entity → Prop
 
 opaque «창업기업대표자» : World → Entity → Entity → Prop
 
@@ -531,8 +525,6 @@ opaque «창업지원사업추진» : World → Entity → Prop
 opaque «사업기간지원» : World → Entity → Entity → Prop
 
 opaque «고시신산업창업분야중소기업» : World → Entity → Prop
-
-opaque «제2항사업추진» : World → Entity → Prop
 
 opaque «비용지원» : World → Entity → Entity → Prop
 
@@ -1040,8 +1032,6 @@ opaque «결격» : World → Entity → Prop
 
 opaque «파산선고복권미필» : World → Entity → Prop
 
-opaque «실형집행종료3년내» : World → Entity → Prop
-
 opaque «집행유예기간중» : World → Entity → Prop
 
 opaque «채무불이행자» : World → Entity → Prop
@@ -1142,8 +1132,6 @@ opaque «업무운용자료» : World → Entity → Prop
 opaque «지역창업전담기관» : World → Entity → Prop
 
 opaque «검사계획» : World → Entity → Prop
-
-opaque «검사7일전» : World → Entity → Entity → Prop
 
 opaque «권한증표» : World → Entity → Prop
 
@@ -2096,7 +2084,7 @@ def A23.N3 : NormB (Entity × Entity) :=
     --| 행위: 부담금 (x 는 면제 대상 부담금), 부과대상 (부담금 c 가 개발 사업 등 기업 x 에 대해 부과되는 관계), 면제 (x 는 채무의 면제)
     act := fun w (x, e) => (∀ c : Entity, (((«부담금» w c) ∧ («부과대상» w c x)) → («면제» w c)))
     --| 면제: 부담금 (x 는 면제 대상 부담금), 부과대상 (부담금 c 가 개발 사업 등 기업 x 에 대해 부과되는 관계), 최초부과일 (부담금 c 가 최초로 부과된 날 d)
-    exempt := fun w (x, e) => (∃ c : Entity, ((«부담금» w c) ∧ («부과대상» w c x) ∧ («제8호내지제11호해당» w c) ∧ ¬ (∃ d : Entity, ((«최초부과일» w c d) ∧ («3년이내» w d))))) }
+    exempt := fun w (x, e) => (∃ c : Entity, ((«부담금» w c) ∧ («부과대상» w c x) ∧ («□내지□해당» (.ref "L001472.A23.P4.I8") (.ref "L001472.A23.P4.I11") w c) ∧ ¬ (∃ d : Entity, ((«최초부과일» w c d) ∧ (Quantity.denotes w d (.bound .le (.period { years := 3 }))))))) }
 
 --| 중소기업창업 지원법 · L001472.A24.P1 · 규범 N1 (permission)
 --| 정보통신망을 통한 회사 설립 가능 시스템으로 한정
@@ -2208,7 +2196,7 @@ def A25.N7 : NormB (Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, y) => («정부» w x)
     --| 조건: 제2항사업추진 (x 는 제2항에 따른 사업을 추진하는 경우), 고시신산업창업분야중소기업 (x 는 중소벤처기업부장관이 정하여 고시하는 신산업 창업 분야의 중소기업)
-    cond := fun w (x, y) => ((«제2항사업추진» w x) ∧ («고시신산업창업분야중소기업» w y))
+    cond := fun w (x, y) => ((«□사업추진» (.ref "L001472.A25.P2") w x) ∧ («고시신산업창업분야중소기업» w y))
     --| 행위: 사업기간지원 (e 는 주체 x 가 신산업 창업 분야 중소기업 y 에 대해 사업 개시일부터 10년 이내 범위에서 지원하는 사건)
     act := fun w (x, y) => (∃ e : Entity, ((«사업기간지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 면제: -
@@ -2888,7 +2876,7 @@ def A39.N1 : NormB (Entity × Entity) :=
   { src := "L001472.A39.P1"
     kind := .permission
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
-    subject := fun w (x, y) => ((«중소벤처기업부장관» w x) ∨ («제38조공공기관우선구매참여자» w x))
+    subject := fun w (x, y) => ((«중소벤처기업부장관» w x) ∨ («□공공기관우선구매참여자» (.ref "L001472.A38") w x))
     --| 조건: 창업기업확인여부 (x 가 창업기업에 해당하는지 여부)
     cond := fun w (x, y) => («창업기업확인여부» w y)
     --| 행위: 신청할수있음 (x 는 y 의 신청을 할 수 있다)
@@ -2928,7 +2916,7 @@ def A39.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, r) => («창업기업확인취소자» w x)
     --| 조건: 확인취소 (행위자 x 가 확인 i 를 취소한다)
-    cond := fun w (x, y, r) => ((«확인취소/1» w x) ∧ («제40조제1호해당» w x))
+    cond := fun w (x, y, r) => ((«확인취소/1» w x) ∧ («□해당» (.ref "L001472.A40.I1") w x))
     --| 행위: 신청 (x 는 법원에 대한 신청), 신청제한기간
     act := fun w (x, y, r) => (∀ n : Entity, ((«신청» w n) → ¬ (Sym.«행위자» w n x ∧ (∃ auto6 : Entity, ((«신청제한기간» w auto6) ∧ («기간내» w n auto6)))))) }
 
@@ -4000,7 +3988,7 @@ def A60.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 검사 (x 는 검사)
     cond := fun w (x, i, e) => (∃ k : Entity, ((«검사» w k) ∧ Sym.«행위자» w k x))
     --| 행위: 검사계획 (x 는 검사 일시·목적·내용 등을 담은 검사계획), 검사7일전 (사건 e 가 검사 시작 7일 전 이전에 이루어짐 (a 는 검사))
-    act := fun w (x, i, e) => (∃ k : Entity, (∃ c : Entity, ((«검사계획» w c) ∧ Sym.«내용» w e c ∧ («검사7일전» w e k))))
+    act := fun w (x, i, e) => (∃ k : Entity, (∃ c : Entity, ((«검사계획» w c) ∧ Sym.«내용» w e c ∧ («검사□전» (.period { days := 7 }) w e k))))
     --| 면제: 검사목적달성불능 (검사 a 에 대해 긴급 또는 증거인멸 등으로 목적 달성 불가가 인정됨)
     exempt := fun w (x, i, e) => (∃ k : Entity, (Sym.evaluative2 "긴급하거나 증거인멸 등으로 검사 목적을 달성할 수 없다고 인정하는 경우" "L001472.A60.P4" w k x)) }
 

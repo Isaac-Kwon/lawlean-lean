@@ -45,6 +45,9 @@ opaque «통보/1» : World → Entity → Prop
 opaque «평가지표기준변경/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «□규정» : Quantity.Value → World → Entity → Prop
+opaque «□절차충족» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «자연환경» : World → Entity → Prop
 
 opaque «체계적보전관리» : World → Entity → Entity → Prop
@@ -159,10 +162,6 @@ opaque «계획» : World → Entity → Prop
 
 opaque «변경» : World → Entity → Entity → Prop
 
-opaque «제4조절차충족» : World → Entity → Entity → Prop
-
-opaque «제5조절차충족» : World → Entity → Entity → Prop
-
 opaque «경미사항» : World → Entity → Prop
 def «경미사항».delegated : Delegated Unit :=
   { src := "L013138.A6", instrument := "대통령령", what := "경미한 사항의 범위" }
@@ -218,10 +217,6 @@ opaque «따르다» : World → Entity → Entity → Prop
 opaque «경미한사항» : World → Entity → Prop
 def «경미한사항».delegated : Delegated Unit :=
   { src := "L013138.A11", instrument := "대통령령", what := "실시계획 변경 중 경미한 사항의 범위" }
-
-opaque «제9조규정» : World → Entity → Prop
-
-opaque «제10조규정» : World → Entity → Prop
 
 opaque «환경영향평가등협의대상계획» : World → Entity → Prop
 
@@ -519,10 +514,6 @@ opaque «명령위반» : World → Entity → Entity → Entity → Prop
 
 opaque «처분명령» : World → Entity → Entity → Prop
 
-opaque «징역1년이하» : World → Entity → Prop
-
-opaque «벌금1천만원이하» : World → Entity → Prop
-
 opaque «법인» : World → Entity → Prop
 
 opaque «대리인» : World → Entity → Entity → Prop
@@ -795,7 +786,7 @@ def A5.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 도시군관리계획결정요청 (사건 e 로 기후에너지환경부장관이 시장·도지사 등에 도시·군관리계획 결정을 요청한다)
     cond := fun w (y, m, t) => («도시군관리계획결정요청» w y m)
     --| 행위: 결정 (x 는 결정), 60일이내 (60일 이내), 심의 (사건 e 로 지방도시계획위원회가 계획을 심의한다)
-    act := fun w (y, m, t) => (∃ e : Entity, ((«결정» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e m ∧ (Sym.timely "60일 이내" "L013138.A5.P2" w t e) ∧ (∃ f : Entity, ((«심의/1» w f) ∧ (∃ auto2 : Entity, ((«지방도시계획위원회» w auto2) ∧ Sym.«행위자» w f auto2)) ∧ Sym.«대상» w f m)))) }
+    act := fun w (y, m, t) => (∃ e : Entity, ((«결정» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e m ∧ (Quantity.span .le ({ days := 60 }) w t e) ∧ (∃ f : Entity, ((«심의/1» w f) ∧ (∃ auto2 : Entity, ((«지방도시계획위원회» w auto2) ∧ Sym.«행위자» w f auto2)) ∧ Sym.«대상» w f m)))) }
 
 --| 댐 주변지역 친환경 보전 및 활용에 관한 특별법 · L013138.A5.P2 · 규범 N5 (obligation)
 def A5.N5 : NormB (Entity × Entity × Entity) :=
@@ -818,7 +809,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 조건: 계획 (x 는 댐 친환경 활용 계획), 변경 (사건 e 는 대상 계획의 변경)
     cond := fun w (x, e) => ((«계획» w e) ∧ Sym.«행위자» w e x ∧ («변경/1» w e))
     --| 행위: 제4조절차충족 (사건 e 의 계획은 제4조의 절차를 거친 것), 제5조절차충족 (사건 e 의 계획은 제5조의 절차를 거친 것)
-    act := fun w (x, e) => ((«제4조절차충족» w e x) ∧ («제5조절차충족» w e x))
+    act := fun w (x, e) => ((«□절차충족» (.ref "L013138.A4") w e x) ∧ («□절차충족» (.ref "L013138.A5") w e x))
     --| 면제: 경미사항
     exempt := fun w (x, e) => («경미사항» w e) }
 
@@ -916,7 +907,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업시행자 (x 는 댐 친환경 활용 사업의 시행자), 실시계획 (x 는 댐 친환경 활용 사업 실시계획), 실시계획변경 (사건 e 는 사업시행자 x 의 실시계획 변경 행위 (c 는 변경 대상 실시계획))
     cond := fun w (x, c, e) => ((«사업시행자» w x) ∧ («실시계획» w c) ∧ («실시계획변경» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)
     --| 행위: 따르다 (x 가 e 를 할 때 규정 r 을 따른다), 제9조규정 (실시계획의 수립 및 승인 신청 규정), 제10조규정 (실시계획의 승인 규정)
-    act := fun w (x, c, e) => ((∃ auto4 : Entity, ((«제9조규정» w auto4) ∧ («따르다» w e auto4))) ∧ (∃ auto5 : Entity, ((«제10조규정» w auto5) ∧ («따르다» w e auto5))))
+    act := fun w (x, c, e) => ((∃ auto4 : Entity, ((«□규정» (.ref "L013138.A9") w auto4) ∧ («따르다» w e auto4))) ∧ (∃ auto5 : Entity, ((«□규정» (.ref "L013138.A10") w auto5) ∧ («따르다» w e auto5))))
     --| 면제: 경미한사항
     exempt := fun w (x, c, e) => (∃ m : Entity, ((«경미한사항» w m) ∧ Sym.«대상» w e m)) }
 
@@ -1331,7 +1322,8 @@ def A29 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A25.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 댐 주변지역 친환경 보전 및 활용에 관한 특별법 · L013138 · 간주 «사업시행자 지정»
 def A5.P3 : Deeming :=

@@ -40,6 +40,37 @@ opaque «총회» : World → Entity → Prop
 opaque «특별규정» : World → Entity → Prop
 opaque «합병/2» : World → Entity → Entity → Prop
 
+opaque «경과기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «상법시행□경과» : Quantity.Value → World → Entity → Prop
+opaque «상법시행□경과후최초정기총회» : Quantity.Value → World → Entity → Prop
+opaque «시행□경과» : Quantity.Value → World → Entity → Prop
+opaque «시행일□» : Quantity.Value → World → Entity → Prop
+opaque «시행후□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «상법제31조2항적용» : World → Entity → Prop
+
+opaque «제354조적용» : World → Entity → Prop
+
+opaque «구상법229조2항적용» : World → Entity → Entity → Prop
+
+opaque «상법359조적용» : World → Entity → Entity → Prop
+
+opaque «구상법235조2항적용» : World → Entity → Entity → Prop
+
+opaque «상법제366조제1항» : World → Entity → Prop
+
+opaque «구상법제272조청구» : World → Entity → Prop
+
+opaque «구상법제272조적용» : World → Entity → Prop
+
+opaque «구상법276조1항단서» : World → Entity → Entity → Prop
+
+opaque «구상법276조2항» : World → Entity → Entity → Prop
+
+opaque «구상법276조3항» : World → Entity → Entity → Prop
+
+opaque «상법459조적용» : World → Entity → Entity → Prop
+
 opaque «법률» : World → Entity → Prop
 
 opaque «회사» : World → Entity → Prop
@@ -92,8 +123,6 @@ opaque «통산» : World → Entity → Prop
 
 opaque «상법시행기산» : World → Entity → Prop
 
-opaque «상법제31조2항적용» : World → Entity → Prop
-
 opaque «해산» : World → Entity → Prop
 
 opaque «청구» : World → Entity → Prop
@@ -140,8 +169,6 @@ opaque «정관정함10» : World → Entity → Entity → Prop
 
 opaque «구상법정관정함» : World → Entity → Entity → Prop
 
-opaque «상법344조2항정함» : World → Entity → Entity → Prop
-
 opaque «대표이사» : World → Entity → Entity → Prop
 
 opaque «상법시행전성립주식회사» : World → Entity → Prop
@@ -153,8 +180,6 @@ opaque «다른등기» : World → Entity → Entity → Prop
 opaque «등기사항변경» : World → Entity → Entity → Prop
 
 opaque «위반» : World → Entity → Entity → Prop
-
-opaque «과태료5만원» : World → Entity → Prop
 
 opaque «주금전액납입완료» : World → Entity → Prop
 
@@ -228,25 +253,15 @@ opaque «폐쇄기간종료» : World → Entity → Entity → Prop
 
 opaque «다음날» : World → Entity → Entity → Prop
 
-opaque «제354조적용» : World → Entity → Prop
-
 opaque «주권» : World → Entity → Prop
 
 opaque «상법시행전배서취득» : World → Entity → Entity → Prop
 
 opaque «상법시행후배서취득» : World → Entity → Entity → Prop
 
-opaque «구상법229조2항적용» : World → Entity → Entity → Prop
-
-opaque «상법359조적용» : World → Entity → Entity → Prop
-
 opaque «상법시행전소집» : World → Entity → Entity → Prop
 
-opaque «구상법235조2항적용» : World → Entity → Entity → Prop
-
 opaque «구상법총회소집청구» : World → Entity → Prop
-
-opaque «상법제366조제1항» : World → Entity → Prop
 
 opaque «근거» : World → Entity → Entity → Prop
 
@@ -320,10 +335,6 @@ opaque «구법책임» : World → Entity → Entity → Prop
 
 opaque «집행» : World → Entity → Prop
 
-opaque «구상법제272조청구» : World → Entity → Prop
-
-opaque «구상법제272조적용» : World → Entity → Prop
-
 opaque «정기총회종결날» : World → Entity → Entity → Prop
 
 opaque «재임감사» : World → Entity → Prop
@@ -332,15 +343,7 @@ opaque «임기만료일» : World → Entity → Entity → Prop
 
 opaque «상법시행후최초정기총회종결다음날» : World → Entity → Prop
 
-opaque «상법시행1년경과후최초정기총회» : World → Entity → Prop
-
 opaque «상법시행전감사지정» : World → Entity → Prop
-
-opaque «구상법276조1항단서» : World → Entity → Entity → Prop
-
-opaque «구상법276조2항» : World → Entity → Entity → Prop
-
-opaque «구상법276조3항» : World → Entity → Entity → Prop
 
 opaque «기한» : World → Entity → Entity → Prop
 
@@ -369,8 +372,6 @@ opaque «자본증가» : World → Entity → Prop
 opaque «액면이상발행» : World → Entity → Entity → Prop
 
 opaque «액면초과금» : World → Entity → Entity → Prop
-
-opaque «상법459조적용» : World → Entity → Entity → Prop
 
 opaque «준비금» : World → Entity → Entity → Prop
 
@@ -462,8 +463,6 @@ opaque «신주발행총수증가» : World → Entity → Prop
 
 opaque «정관기재» : World → Entity → Entity → Prop
 
-opaque «상법428조준용» : World → Entity → Prop
-
 opaque «구상법신주전환» : World → Entity → Prop
 
 opaque «구상법적용» : World → Entity → Prop
@@ -530,8 +529,6 @@ opaque «협정성립» : World → Entity → Prop
 
 opaque «협정실행가망» : World → Entity → Prop
 
-opaque «시행2년경과» : World → Entity → Prop
-
 opaque «파산선고» : World → Entity → Entity → Prop
 
 opaque «파산법» : World → Entity → Prop
@@ -553,8 +550,6 @@ opaque «합병계약서» : World → Entity → Prop
 opaque «상법시행일후합병» : World → Entity → Entity → Prop
 
 opaque «현존» : World → Entity → Entity → Prop
-
-opaque «상법시행2년경과» : World → Entity → Prop
 
 opaque «유한회사자본미달» : World → Entity → Prop
 
@@ -898,7 +893,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 구법성립주식회사 (x 는 구법에 의하여 성립한 주식회사)
     subject := fun w (x, c, a) => («구법성립주식회사» w x)
     --| 조건: 액면미만주식 (c 는 액면 5백원 미만의 주식), 주식 (x 는 회사 y 의 주식), 시행일2년내 (상법시행의 날로부터 2년내)
-    cond := fun w (x, c, a) => ((«액면미만주식» w c) ∧ («주식» w c x) ∧ (OT.evaluative "상법시행의 날로부터 2년내" "L001233.A16.P2" w a))
+    cond := fun w (x, c, a) => ((«액면미만주식» w c) ∧ («주식» w c x) ∧ («시행일□» (.bound .le (.period { years := 2 })) w a))
     --| 행위: 병합 (사건 e 는 주식 c 를 병합하는 행위), 결의주식병합 (사건 a 는 상법 제434조에 의한 결의 a 에 의한 주식 병합 결의)
     act := fun w (x, c, a) => (∃ e : Entity, ((«병합/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («결의주식병합» w a e))) }
 
@@ -1167,7 +1162,7 @@ def A31.N3 : NormB (Entity × Entity) :=
     --| 조건: 임기만료일 (d 는 감사 x 의 임기가 넘지 못하는 날이다)
     cond := fun w (x, d) => («임기만료일» w d x)
     --| 행위: 상법시행1년경과후최초정기총회 (k 는 상법시행의 날로부터 1년을 경과한 후 최초의 정기총회이다)
-    act := fun w (x, d) => ¬ (∃ auto9 : Entity, ((«상법시행1년경과후최초정기총회» w auto9) ∧ («초과» w d auto9))) }
+    act := fun w (x, d) => ¬ (∃ auto9 : Entity, ((«상법시행□경과후최초정기총회» (.period { years := 1 }) w auto9) ∧ («초과» w d auto9))) }
 
 --| 상법시행법 · L001233.A32 · 규범 N1 (declaration)
 --| 상법 시행 후에도 구상법 규정을 적용 또는 준용하는 경과규정. 적용 vs 준용 구별은 원문상 불명확하여 mutatis 로 표시하지 않고 declaration 으로 둠
@@ -1373,7 +1368,7 @@ def A47.N1 : NormB (Entity × Entity) :=
     --| 주체: 상법시행전성립회사 (x 는 상법 시행 전에 성립한 회사)
     subject := fun w (x, i) => («상법시행전성립회사» w x)
     --| 조건: 절차완료 (x 가 제15조제1항과 제16조제2항의 절차를 완료했다), 경과기간2년 (회사 x 에 대해 성립일로부터 2년이 지난 시점 e)
-    cond := fun w (x, i) => ((«절차완료/2» w x i) ∧ (Sym.evaluative2 "회사성립의 날로부터 2년을 경과한 경우" "L001233.A47" w x i))
+    cond := fun w (x, i) => ((«절차완료/2» w x i) ∧ («경과기간□» (.period { years := 2 }) w x i))
     --| 행위: 주식발행 (x 가 상법 제417조에 의한 주식 i 를 발행함)
     act := fun w (x, i) => («주식발행» w x i) }
 
@@ -1502,7 +1497,7 @@ def A55.N2 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, c) => («법원» w x)
     --| 조건: 시행2년경과 (x 는 상법시행의 날로부터 2년이 지난 시점), 협정성립 (x 는 성립된 협정), 협정실행가망 (x 는 협정 실행의 가망이 있는 상태)
-    cond := fun w (x, c) => (((«시행2년경과» w c) ∧ ¬ («협정성립» w c)) ∨ («협정실행가망» w c))
+    cond := fun w (x, c) => (((«시행□경과» (.period { years := 2 }) w c) ∧ ¬ («협정성립» w c)) ∨ («협정실행가망» w c))
     --| 행위: 파산선고 (c 는 법원 x 가 내리는 파산선고), 파산법 (x 는 채무자 회생 및 파산에 관한 법률)
     act := fun w (x, c) => (∃ e : Entity, ((«파산선고» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («파산법» w c))) }
 
@@ -1548,7 +1543,7 @@ def A56.N4 : NormB (Entity × Entity) :=
     --| 주체: 주식합자회사 (x 는 주식합자회사)
     subject := fun w (x, t) => («주식합자회사» w x)
     --| 조건: 상법시행2년경과 (시점 t 는 상법시행의 날로부터 2년이 경과한 때), 현존 (x 는 시점 t 에 현존함)
-    cond := fun w (x, t) => ((«상법시행2년경과» w t) ∧ («현존» w x t))
+    cond := fun w (x, t) => ((«상법시행□경과» (.period { years := 2 }) w t) ∧ («현존» w x t))
     --| 행위: 해산 (x 는 법인·회사의 해산)
     act := fun w (x, t) => (∃ e : Entity, ((«해산» w e) ∧ Sym.«행위자» w e x)) }
 
@@ -1562,7 +1557,7 @@ def A57.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 시행일 (a 는 상법 시행의 날이다)
     cond := fun w (x, a, e) => («시행일» w a)
     --| 행위: 증액 (e 는 사건 e 로 x 가 자본총액 또는 출자1좌의 금액을 상법 제546조 금액 이상으로 증액하는 행위이다), 2년내 (사건 a(시행일)로부터 e 까지 2년 이내)
-    act := fun w (x, a, e) => (∃ e : Entity, ((«증액» w e x) ∧ (Sym.timely "상법시행의 날로부터 2년내에" "L001233.A57" w a e))) }
+    act := fun w (x, a, e) => (∃ e : Entity, ((«증액» w e x) ∧ (Quantity.span .le ({ years := 2 }) w a e))) }
 
 --| 상법시행법 · L001233.A58 · 규범 N1 (declaration)
 --| 구유한회사법 제67조제1항 참조는 L001233 상법시행법 내 해당 조문으로 해소되지 않을 수 있음(외부 법령 참조)
@@ -1599,7 +1594,7 @@ def A59.N2 : NormB (Entity × Entity) :=
     --| 조건: 시행전 (상법시행전), 신규등기사항 (y 는 상법에 의하여 새로 등기할 것으로 된 사항 중 x)
     cond := fun w (x, y) => ((OT.evaluative "상법시행전" "L001233.A59.P1" w x) ∧ («신규등기사항» w y x))
     --| 행위: 등기 (x 는 등기 (부동산 물권변동의 효력요건)), 시행후6월내 (상법시행의 날로부터 6월 내에)
-    act := fun w (x, y) => (∃ e : Entity, ((«등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Sym.timely "상법시행의 날로부터 6월 내에" "L001233.A59.P1" w e x))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («시행후□» (.bound .le (.period { months := 6 })) w e x))) }
 
 --| 상법시행법 · L001233.A59.P2 · 규범 N3 (obligation)
 def A59.N3 : NormB (Entity) :=
@@ -1610,7 +1605,7 @@ def A59.N3 : NormB (Entity) :=
     --| 조건: 등기요건 (x 는 상법 제614조제2항과 제3항에 정한 등기를 함을 요하게 된 외국회사), 전항예외 (x 는 제1항의 경우 (전항의 경우))
     cond := fun w x => ((«등기요건» w x) ∧ ¬ («전항예외» w x))
     --| 행위: 등기 (x 는 등기 (부동산 물권변동의 효력요건)), 시행후6월내 (상법시행의 날로부터 6월 내에)
-    act := fun w x => (∃ e : Entity, ((«등기» w e) ∧ Sym.«행위자» w e x ∧ (Sym.timely "상법시행의 날로부터 6월 내에" "L001233.A59.P1" w e x))) }
+    act := fun w x => (∃ e : Entity, ((«등기» w e) ∧ Sym.«행위자» w e x ∧ («시행후□» (.bound .le (.period { months := 6 })) w e x))) }
 
 --| 상법시행법 · L001233.A60 · 규범 N1 (declaration)
 --| 준용 대상 ID(제7조)와 필요한 읽기 변경은 참조 해소 결과에 의존; 준용은 mutatis 로 처리되어 skip 표시가 원칙이나 준용 본문을 보존하기 위해 declaration 으로 기록
@@ -1656,7 +1651,8 @@ def A59.P3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => ((Sym.NormB.violatedBy A59.N2 w (x, x)) ∨ (Sym.NormB.violatedBy A59.N3 w (x)))
     capOk := fun w x m => (True → m ≤ 50000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 50000)))] }
 
 --| 상법시행법 · L001233 · 간주 «정관에 정하여진 것»
 def A10.P1 : Deeming :=

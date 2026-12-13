@@ -28,6 +28,10 @@ opaque «학위수여/1» : World → Entity → Prop
 opaque «한국과학기술원» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «대학원과정수업연한하한□» : Quantity.Value → World → Entity → Prop
+opaque «의무복무기간□» : Quantity.Value → World → Entity → Prop
+opaque «학사학위과정수업연한□» : Quantity.Value → World → Entity → Prop
+
 opaque «국방첨단과학기술사관학교» : World → Entity → Prop
 
 opaque «지정운영» : World → Entity → Entity → Prop
@@ -65,10 +69,6 @@ opaque «교육역량강화목적» : World → Entity → Prop
 opaque «장기복무지원목적» : World → Entity → Prop
 
 opaque «수업연한» : World → Entity → Entity → Prop
-
-opaque «학사학위과정수업연한4년» : World → Entity → Prop
-
-opaque «대학원과정수업연한하한2년» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
 
@@ -142,8 +142,6 @@ opaque «학위과정수업연한» : World → Entity → Entity → Prop
 
 opaque «훈련기간» : World → Entity → Entity → Prop
 
-opaque «12주이내» : World → Entity → Prop
-
 opaque «시기» : World → Entity → Entity → Prop
 
 opaque «방학기간» : World → Entity → Prop
@@ -209,8 +207,6 @@ opaque «장교임용자» : World → Entity → Prop
 opaque «의무복무» : World → Entity → Entity → Prop
 
 opaque «국방연구개발기관» : World → Entity → Prop
-
-opaque «의무복무기간6년» : World → Entity → Prop
 
 opaque «기산일등사항» : World → Entity → Prop
 def «기산일등사항».delegated : Delegated Unit :=
@@ -334,7 +330,7 @@ def A4.N1 : NormB (Entity) :=
     --| 조건: 학사학위과정 (x 는 학사학위과정 (수업연한 4년의 대학 과정))
     cond := fun w x => («학사학위과정» w x)
     --| 행위: 학사학위과정수업연한4년 (x 는 수업연한이 4년인 과학기술사관학교 학사학위과정)
-    act := fun w x => («학사학위과정수업연한4년» w x) }
+    act := fun w x => («학사학위과정수업연한□» (.period { years := 4 }) w x) }
 
 --| 국방첨단과학기술사관학교 설치법 · L014588.A4.P2 · 규범 N2 (constitutive)
 --| 각각 2년 이상 — 석사·박사 과정 각각의 하한
@@ -346,7 +342,7 @@ def A4.N2 : NormB (Entity) :=
     --| 조건: 석사학위과정 (x 는 석사학위과정), 박사학위과정 (x 는 박사학위과정)
     cond := fun w x => ((«석사학위과정» w x) ∨ («박사학위과정» w x))
     --| 행위: 대학원과정수업연한하한2년 (x 는 수업연한이 2년 이상인 대학원 석사학위과정 또는 박사학위과정)
-    act := fun w x => («대학원과정수업연한하한2년» w x) }
+    act := fun w x => («대학원과정수업연한하한□» (.period { years := 2 }) w x) }
 
 --| 국방첨단과학기술사관학교 설치법 · L014588.A5.P1 · 규범 N1 (obligation)
 --| 제대군인 연령 상한 연장은 대통령령 위임으로 처리
@@ -438,7 +434,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국방첨단과학기술사관학교 (x 는 국방첨단과학기술사관학교)
     subject := fun w (x, e, d) => («국방첨단과학기술사관학교» w x)
     --| 조건: 학생 (x 는 제6조제1항 학사학위과정을 이수하고 있는 학생), 이수중 (사람 x 가 학위과정 k 를 이수하고 있음), 학사학위과정 (x 는 학사학위과정 (수업연한 4년의 대학 과정)), 학위과정수업연한 (k 는 학위과정 g 의 전체 수업연한 (기간)), 훈련기간 (기간 d 는 사건 e 의 기초군사훈련 기간), 12주이내 (기간 d 가 12주 이내)
-    cond := fun w (x, e, d) => ((«학생» w x) ∧ (∃ auto2 : Entity, ((«학사학위과정» w auto2) ∧ («이수중» w x auto2))) ∧ (∃ auto3 : Entity, ((«학사학위과정» w auto3) ∧ (∃ auto4 : Entity, ((«전체» w auto4) ∧ («학위과정수업연한» w auto3 auto4))))) ∧ («훈련기간» w e d) ∧ («12주이내» w d))
+    cond := fun w (x, e, d) => ((«학생» w x) ∧ (∃ auto2 : Entity, ((«학사학위과정» w auto2) ∧ («이수중» w x auto2))) ∧ (∃ auto3 : Entity, ((«학사학위과정» w auto3) ∧ (∃ auto4 : Entity, ((«전체» w auto4) ∧ («학위과정수업연한» w auto3 auto4))))) ∧ («훈련기간» w e d) ∧ (Quantity.denotes w d (.bound .le (.period { weeks := 12 }))))
     --| 행위: 기초군사훈련 (x 는 기초군사훈련 (기초군사훈련을 받는 학생))
     act := fun w (x, e, d) => (∃ f : Entity, ((«기초군사훈련» w f) ∧ Sym.«대상» w e f)) }
 
@@ -546,7 +542,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 장교임용자 (x 는 제10조에 따라 장교로 임용된 사람)
     subject := fun w (x, y, e) => («장교임용자» w x)
     --| 조건: 의무복무기간6년 (x 의 의무복무기간이 6년이다 (군인사법 제7조제1항제4호 단서)), 국방연구개발기관 (x 는 국방과학연구소 등 국방연구개발 관련 기관)
-    cond := fun w (x, y, e) => ((«의무복무기간6년» w x) ∧ («국방연구개발기관» w y))
+    cond := fun w (x, y, e) => ((«의무복무기간□» (.period { years := 6 }) w x) ∧ («국방연구개발기관» w y))
     --| 행위: 의무복무 (사건 e 에서 x 가 국방연구개발 관련 기관 y 에서 의무복무함)
     act := fun w (x, y, e) => (∃ e : Entity, («의무복무/3» w e x y)) }
 

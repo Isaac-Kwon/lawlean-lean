@@ -79,8 +79,6 @@ opaque Jigeuptongjiil : World → Entity → Entity → Prop
 
 opaque Hwansanwongeum : World → Entity → Entity → Prop
 
-opaque T1nyeon : World → Entity → Prop
-
 def Dokripgongchae : World → Entity → Prop :=
   fun w x => ((Gongchae w x) ∧ (∃ auto1 : Entity, ((Imsijeongbu w auto1) ∧ (Balhaengmyeongui w x auto1))))
 
@@ -125,7 +123,7 @@ def A4.N2 : NormB (Entity × Entity × Entity) :=
     kind := .constitutive
     subject := fun w (i, x, t) => (Dokripgongchae w x)
     cond := fun w (i, x, t) => (Bokrigyesan w i x)
-    act := fun w (i, x, t) => ((Danwi w i t) ∧ (T1nyeon w t)) }
+    act := fun w (i, x, t) => ((Danwi w i t) ∧ (Quantity.denotes w t (.period { years := 1 }))) }
 
 def A4.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L000564.A4.P2"

@@ -1,0 +1,149 @@
+{
+ "counts": {
+  "index": 6,
+  "ref_unresolved": 1,
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년주기",
+   "owner": "A5.N1",
+   "src": "L014151.A5.P1",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수15",
+   "owner": "A15.N1",
+   "src": "L014151.A15.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A15.N1",
+   "src": "L014151.A15.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "해임사유1",
+   "owner": "A18.N1",
+   "src": "L014151.A18.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "해임사유2",
+   "owner": "A18.N2",
+   "src": "L014151.A18.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "해임사유1",
+   "owner": "A18.N3",
+   "src": "L014151.A18.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "해임사유2",
+   "owner": "A18.N3",
+   "src": "L014151.A18.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "회계연도개시후6개월이내",
+   "owner": "A21.N3",
+   "src": "L014151.A21.P1",
+   "status": "typed",
+   "stem": "회계연도개시후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임용후1개월이내",
+   "owner": "A21.N4",
+   "src": "L014151.A21.P2",
+   "status": "typed",
+   "stem": "임용후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "위원장포함15명이내",
+   "owner": "A28.N3",
+   "src": "L014151.A28.P2",
+   "status": "typed",
+   "stem": "위원장포함□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 15,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "형법제129조132조적용",
+   "owner": "A44",
+   "ref": {
+    "art": 129,
+    "law_unresolved": true
+   },
+   "src": "L014151.A44",
+   "status": "ref_unresolved"
+  }
+ ]
+}

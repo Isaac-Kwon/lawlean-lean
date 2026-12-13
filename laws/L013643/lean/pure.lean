@@ -1210,14 +1210,16 @@ def A37.P1 : SanctionB :=
     subject := fun w x => (∃ b : Entity, ((Saram w b) ∧ Sym.Actor w b x))
     trigger := fun w x => (∃ k y : Entity, ((Jikmusuhaengdaesang w y) ∧ ((Pokhaengttoneunhyeopbak w k y) ∨ (Wigyebanghae w k y y))))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 def A37.P2 : SanctionB :=
   { src := "L013643.A37.P2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∃ b : Entity, ((Saram w b) ∧ Sym.Actor w b x))
     trigger := fun w x => (∃ k y : Entity, ((Josadaesangjachamgoinsinwongonggae w k y) ∧ (Myeongyehweson w k y)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A37.P3 : SanctionB :=
   { src := "L013643.A37.P3", sort := "형벌", imposer := "법원", mandatory := true

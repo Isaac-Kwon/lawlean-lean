@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013235
 open Lawlean Lawlean.Sym
 
-opaque «2년이내» : World → Entity → Prop
 opaque «감독» : World → Entity → Prop
 opaque «개최공지/1» : World → Entity → Prop
 opaque «개최통지/1» : World → Entity → Prop
@@ -25,8 +24,6 @@ opaque «권고/1» : World → Entity → Prop
 opaque «금융업자» : World → Entity → Prop
 opaque «금융위원회설치법상검사대상기관» : World → Entity → Prop
 opaque «기간내» : World → Entity → Entity → Prop
-opaque «기한10일전» : World → Entity → Entity → Prop
-opaque «기한5일이내» : World → Entity → Entity → Prop
 opaque «내보임» : World → Entity → Prop
 opaque «달리정함» : World → Entity → Prop
 opaque «변경결정/1» : World → Entity → Prop
@@ -64,7 +61,6 @@ opaque «의견제시/1» : World → Entity → Prop
 opaque «의견청취/1» : World → Entity → Prop
 opaque «인허가를받은» : World → Entity → Prop
 opaque «인허가신청/1» : World → Entity → Prop
-opaque «제3항» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제한적적용/1» : World → Entity → Prop
 opaque «조치» : World → Entity → Prop
@@ -85,6 +81,11 @@ opaque «특례인정/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Prop
 opaque «필요인정» : World → Entity → Prop
 opaque «혁신금융사업자등» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Prop
+opaque «기한□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «연장□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -200,8 +201,6 @@ opaque «회신» : World → Entity → Prop
 
 opaque «관련행정기관있음» : World → Entity → Prop
 
-opaque «기한30일이내» : World → Entity → Entity → Prop
-
 opaque «혁신금융지정» : World → Entity → Entity → Prop
 
 opaque «지정결정» : World → Entity → Prop
@@ -228,8 +227,6 @@ opaque «부정지정» : World → Entity → Entity → Prop
 
 opaque «심사기준미충족» : World → Entity → Prop
 
-opaque «제18조위반» : World → Entity → Prop
-
 opaque «법명령위반» : World → Entity → Prop
 
 opaque «특례미인정위반» : World → Entity → Prop
@@ -237,8 +234,6 @@ opaque «특례미인정위반» : World → Entity → Prop
 opaque «금융질서저해» : World → Entity → Prop
 
 opaque «관련행정동의» : World → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Prop
 
 opaque «준용취소» : World → Entity → Entity → Prop
 
@@ -293,8 +288,6 @@ opaque «영향미침» : World → Entity → Entity → Entity → Prop
 opaque «손해배상청구권» : World → Entity → Entity → Prop
 
 opaque «통보받음» : World → Entity → Entity → Prop
-
-opaque «제6조준용» : World → Entity → Prop
 
 opaque «지정받다» : World → Entity → Entity → Prop
 
@@ -359,8 +352,6 @@ opaque «전체심사기간» : World → Entity → Entity → Prop
 opaque «초과» : World → Entity → Entity → Prop
 
 opaque «일수» : World → Entity → Entity → Prop
-
-opaque «연장1회» : World → Entity → Prop
 
 opaque «당사자» : World → Entity → Entity → Prop
 
@@ -1009,7 +1000,7 @@ def A5.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통보 (e 는 신청 내용을 관련 행정기관의 장에게 통보하는 행위)
     cond := fun w (y, k, r) => («통보» w k)
     --| 행위: 검토 (e 는 관련 행정기관의 장이 신청 내용을 검토하는 행위), 회신 (e 는 관련 행정기관의 장이 결과를 금융위원회에 문서로 회신하는 행위), 금융위원회 (x 는 금융위원회), 기한30일이내 (e 는 시점 a 로부터 30일 이내에 이루어진다)
-    act := fun w (y, k, r) => (∃ e : Entity, ((«검토» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e k ∧ (∃ e2 r : Entity, ((«회신» w e2) ∧ Sym.«행위자» w e2 y ∧ (∃ auto3 : Entity, ((«금융위원회» w auto3) ∧ Sym.«상대방» w e2 auto3)) ∧ Sym.«내용» w e2 r ∧ («기한30일이내» w e2 k))))) }
+    act := fun w (y, k, r) => (∃ e : Entity, ((«검토» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e k ∧ (∃ e2 r : Entity, ((«회신» w e2) ∧ Sym.«행위자» w e2 y ∧ (∃ auto3 : Entity, ((«금융위원회» w auto3) ∧ Sym.«상대방» w e2 auto3)) ∧ Sym.«내용» w e2 r ∧ (Quantity.span .le ({ days := 30 }) w e2 k))))) }
 
 --| 금융혁신지원 특별법 · L013235.A6 · 규범 N1 (obligation)
 --| 관보 게재 또는 홈페이지 등 알림 방식 선택; 처리 방식은 등으로 열린 목록
@@ -1031,7 +1022,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 주체: 금융위원회 (x 는 금융위원회)
     subject := fun w (x, e) => («금융위원회» w x)
     --| 조건: 혁신금융사업자 (x 는 혁신금융서비스 지정 신청을 한 회사로서 금융위원회가 지정한 서비스를 제공하는 회사), 부정지정 (x 가 거짓 또는 그 밖의 부정한 방법으로 제4조에 따른 지정을 받았음), 심사기준미충족 (x 가 제13조제4항 심사기준을 충족하지 못하게 됨), 제18조위반 (x 가 제18조제1항 각 호를 위반함), 법명령위반 (x 가 이 법 또는 이 법에 의한 명령을 위반함), 특례미인정위반 (x 가 특례를 인정받지 않은 규정을 위반함), 금융질서저해 (혁신금융서비스가 금융시장·금융질서 안정 또는 금융소비자 이익을 현저히 저해함), 목적달성불능 (혁신금융서비스 목적 달성이 불가능할 경우)
-    cond := fun w (x, e) => (∃ j : Entity, ((«혁신금융사업자» w j) ∧ ((«부정지정/1» w j) ∨ («심사기준미충족» w j) ∨ («제18조위반» w j) ∨ («법명령위반» w j) ∨ («특례미인정위반» w j) ∨ («금융질서저해» w e) ∨ (OT.evaluative "혁신금융서비스 목적 달성이 불가능할 경우" "L013235.A7.P1.I7" w e))))
+    cond := fun w (x, e) => (∃ j : Entity, ((«혁신금융사업자» w j) ∧ ((«부정지정/1» w j) ∨ («심사기준미충족» w j) ∨ («□위반» (.ref "L013235.A18") w j) ∨ («법명령위반» w j) ∨ («특례미인정위반» w j) ∨ («금융질서저해» w e) ∨ (OT.evaluative "혁신금융서비스 목적 달성이 불가능할 경우" "L013235.A7.P1.I7" w e))))
     --| 행위: 지정취소 (c 는 행위자 x 가 혁신금융서비스 지정을 취소하는 처분), 시정명령 (c 는 행위자 x 가 명하는 시정 조치)
     act := fun w (x, e) => ((«지정취소» w e x) ∨ («시정명령» w e x))
     --| 면제: 관련행정동의 (관련 행정기관의 동의를 거침)
@@ -1193,7 +1184,7 @@ def A11.N6 : NormB (Entity) :=
     --| 조건: 중지명령 (c 는 행위자 x 가 혁신금융사업자에게 명하는 혁신금융서비스 중지명령), 변경결정 (c 는 행위자 x 가 제4조제2항·제3항의 기존 결정 사항을 변경한 결정), 재개허용 (사건 e 로 중지된 서비스 i 의 재개를 허용함)
     cond := fun w x => (∃ e c : Entity, ((«중지명령» w e c) ∨ («변경결정» w e c) ∨ («재개허용» w e x)))
     --| 행위: 제6조준용 (제6조의 공고 규정을 준용함 (mutatis))
-    act := fun w x => («제6조준용» w x) }
+    act := fun w x => («□준용» (.ref "L013235.A6") w x) }
 
 --| 금융혁신지원 특별법 · L013235.A12 · 규범 N1 (prohibition)
 --| 주체 금융업자는 원문 '누구든지'를 축약한 것이 아니라 전 주체로 해석해야 하므로 subject 를 전칭으로 바꾸는 것이 원칙; 여기서는 subject 를 x 로 두고 금융업자 술어를 생략하기 위해 ⊤ 로 보는 것이 더 정확할 수 있음
@@ -1399,7 +1390,7 @@ def A14.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 일수 (기간 d 의 길이가 n 일), 초과 (기간 d 가 상한 n 일을 넘음)
     act := fun w (x, a, d) => ¬ (∃ n : Entity, ((«일수» w d n) ∧ («초과» w d n)))
     --| 면제: 연장1회 (e 는 전체 심사기간에 대해 1회에 한한 연장 사건)
-    exempt := fun w (x, a, d) => (∃ e : Entity, ((«연장1회» w e) ∧ Sym.«행위자» w e x)) }
+    exempt := fun w (x, a, d) => (∃ e : Entity, ((«연장□» (.count 1 "회") w e) ∧ Sym.«행위자» w e x)) }
 
 --| 금융혁신지원 특별법 · L013235.A15.P1 · 규범 N1 (permission)
 --| 이해관계인 범위: 신청자, 이해관계자, 관련 분야 전문가 등
@@ -1445,7 +1436,7 @@ def A15.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, k) => ((«토론공청개최예정» w k) ∧ Sym.«행위자» w k x)
     --| 행위: 개최통지 (e 는 토론회·공청회 개최일 10일 전까지 관련 당사자 y 에게 서면으로 통보하는 행위)
-    act := fun w (x, y, k) => (∀ y : Entity, ((«관련당사자» w y k) → (∃ e : Entity, ((«개최통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («수단서면» w e) ∧ («기한10일전» w e k))))) }
+    act := fun w (x, y, k) => (∀ y : Entity, ((«관련당사자» w y k) → (∃ e : Entity, ((«개최통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («수단서면» w e) ∧ («기한□전» (.period { days := 10 }) w e k))))) }
 
 --| 금융혁신지원 특별법 · L013235.A15.P2 · 규범 N5 (obligation)
 def A15.N5 : NormB (Entity × Entity) :=
@@ -1478,7 +1469,7 @@ def A15.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 토론공청개최 (e 는 사건 k 의 의견 청취를 위해 토론회·공청회를 개최하는 행위)
     cond := fun w (x, k, a) => ((«토론공청개최/1» w k) ∧ Sym.«행위자» w k x ∧ («시점» w a))
     --| 행위: 서면의견제출 (x 가 사건 a 로부터 5일 이내에 서면으로 의견 c 를 제출하는 행위)
-    act := fun w (x, k, a) => (∃ e c : Entity, ((«서면의견제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («기한5일이내» w e a))) }
+    act := fun w (x, k, a) => (∃ e c : Entity, ((«서면의견제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 5 }) w e a))) }
 
 --| 금융혁신지원 특별법 · L013235.A15.P4 · 규범 N8 (obligation)
 def A15.N8 : NormB (Entity × Entity × Entity) :=
@@ -1888,7 +1879,7 @@ def A25.N9 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 업무위탁기간 (x 의 업무위탁 기간이 y 를 넘지 않음 (2년 이내))
-    act := fun w x => (∃ auto19 : Entity, ((«2년이내» w auto19) ∧ («업무위탁기간» w x auto19))) }
+    act := fun w x => (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.bound .le (.period { years := 2 }))) ∧ («업무위탁기간» w x auto19))) }
 
 --| 금융혁신지원 특별법 · L013235.A25.P5 · 규범 N11 (obligation)
 def A25.N11 : NormB (Entity × Entity) :=
@@ -2025,7 +2016,7 @@ def A29.N7 : NormB (Entity × Entity) :=
     --| 조건: 검사대상기관 (x 는 금융위원회의 설치 등에 관한 법률상 검사 대상 기관), 자료제출중복 (c 는 자료제출 등이 중복되는 사항), 필요범위 (사건 e 가 필요한 범위 내에서 이루어짐)
     cond := fun w (x, i) => (∃ c e : Entity, ((«검사대상기관» w i) ∧ (OT.evaluative "자료제출 등의 중복" "L013235.A29.P6" w c) ∧ (OT.evaluative "필요한 범위 내에서" "L013235.A29.P6" w e)))
     --| 행위: 제한적적용 (e 는 제3항을 제한적으로 적용하는 사건)
-    act := fun w (x, i) => (∃ e2 : Entity, ((«제한적적용/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto24 : Entity, ((«제3항» w auto24) ∧ Sym.«대상» w e2 auto24)))) }
+    act := fun w (x, i) => (∃ e2 : Entity, ((«제한적적용/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.ref "L013235.A29.P3")) ∧ Sym.«대상» w e2 auto24)))) }
 
 --| 금융혁신지원 특별법 · L013235.A30 · 규범 N1 (constitutive)
 --| 고의·중대한 과실 판단 중 '중대한' 은 과실 기호로 흡수하지 않고 open_texture 후보

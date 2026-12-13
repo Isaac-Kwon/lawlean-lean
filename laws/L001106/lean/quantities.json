@@ -1,0 +1,44 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_denotes": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1월1일",
+   "owner": "A18.N1",
+   "src": "L001106.A18",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "day": 1,
+     "month": 1,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "12월31일",
+   "owner": "A18.N1",
+   "src": "L001106.A18",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "day": 31,
+     "month": 12,
+     "t": "day"
+    }
+   ]
+  }
+ ]
+}

@@ -50,6 +50,8 @@ opaque «확정된기본계획» : World → Entity → Prop
 opaque «확정된시행계획» : World → Entity → Prop
 opaque «확정사건» : World → Entity → Entity → Prop
 
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+
 opaque «목적달성» : World → Entity → Prop
 
 opaque «원자로» : World → Entity → Prop
@@ -99,8 +101,6 @@ opaque «우선적용» : World → Entity → Entity → Prop
 opaque «다른법률» : World → Entity → Prop
 
 opaque «기본계획수립주체» : World → Entity → Prop
-
-opaque «5년주기» : World → Entity → Prop
 
 opaque «포함사항» : World → Entity → Entity → Prop
 
@@ -525,7 +525,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 주체: 기본계획수립주체 (x 는 기본계획을 수립ㆍ시행하는 과학기술정보통신부장관)
     subject := fun w (x, e) => («기본계획수립주체» w x)
     --| 조건: 5년주기 (기본계획 수립 주기가 5년임)
-    cond := fun w (x, e) => («5년주기» w e)
+    cond := fun w (x, e) => («□주기» (.period { years := 5 }) w e)
     --| 행위: 기본계획 (소형모듈원자로시스템 개발 기본계획 (5년마다 수립))
     act := fun w (x, e) => (∃ c : Entity, ((«기본계획» w c) ∧ («수립» w e x c))) }
 
@@ -614,7 +614,7 @@ def A5.N10 : NormB (Entity × Entity) :=
     --| 주체: 기본계획수립주체 (x 는 기본계획을 수립ㆍ시행하는 과학기술정보통신부장관)
     subject := fun w (x, e) => («기본계획수립주체» w x)
     --| 조건: 5년주기 (기본계획 수립 주기가 5년임)
-    cond := fun w (x, e) => («5년주기» w e)
+    cond := fun w (x, e) => («□주기» (.period { years := 5 }) w e)
     --| 행위: 시행계획 (매년 수립ㆍ시행하는 소형모듈원자로시스템 개발 시행계획)
     act := fun w (x, e) => (∃ c : Entity, ((«시행계획» w c) ∧ («수립» w e x c))) }
 
@@ -980,7 +980,7 @@ def A9.N7 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 권고받음 (x 가 사건 y 로 권고를 받음), 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
     cond := fun w (y, a, e0, d) => ((«권고받음» w a y) ∧ (∃ x : Entity, («과학기술정보통신부장관» w x)))
     --| 행위: 이행검토 (x 가 권고 사항 y 의 이행 여부를 검토함), 30일이내 (사건 a 로부터 e 까지 30일 이내), 제출 (x 가 y 에게 z 를 제출함)
-    act := fun w (y, a, e0, d) => (∃ x : Entity, (∃ e : Entity, ((«이행검토/3» w e y d) ∧ Sym.«행위자» w e y ∧ (Sym.timely "권고를 받은 날부터 30일 이내" "L015059.A9.P4" w a e) ∧ (∃ f : Entity, ((«제출/4» w f y x d) ∧ Sym.«행위자» w f y ∧ Sym.«상대방» w f x ∧ Sym.«대상» w f d ∧ (Sym.timely "권고를 받은 날부터 30일 이내" "L015059.A9.P4" w a f)))))) }
+    act := fun w (y, a, e0, d) => (∃ x : Entity, (∃ e : Entity, ((«이행검토/3» w e y d) ∧ Sym.«행위자» w e y ∧ (Quantity.span .le ({ days := 30 }) w a e) ∧ (∃ f : Entity, ((«제출/4» w f y x d) ∧ Sym.«행위자» w f y ∧ Sym.«상대방» w f x ∧ Sym.«대상» w f d ∧ (Quantity.span .le ({ days := 30 }) w a f)))))) }
 
 --| 소형모듈원자로 개발 촉진 및 지원에 관한 특별법 · L015059.A9.P4 · 규범 N8 (obligation)
 def A9.N8 : NormB (Entity × Entity × Entity) :=

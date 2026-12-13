@@ -44,7 +44,6 @@ opaque Uigyeoncheongchwi1 : World → Entity → Prop
 opaque Ibeop : World → Entity → Prop
 opaque Jakseong1 : World → Entity → Prop
 opaque Jaejeongjiwonhwakdae2 : World → Entity → Entity → Prop
-opaque Je1hangsahangpoham : World → Entity → Prop
 opaque Je2jangbuteoje4jang : World → Entity → Prop
 opaque Jeoe1 : World → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
@@ -54,6 +53,10 @@ opaque Jijeonghaejejogeonbuseolchi1 : World → Entity → Prop
 opaque Jingsujuche : World → Entity → Entity → Prop
 opaque Pilyohadagoinjeong : World → Entity → Entity → Prop
 opaque Hyeopui : World → Entity → Prop
+
+opaque QGyehoek : Quantity.Value → World → Entity → Prop
+opaque QMada : Quantity.Value → World → Entity → Prop
+opaque QSahangpoham : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeokgyujeong : World → Entity → Prop
 
@@ -330,8 +333,6 @@ opaque Uigyeoncheongchwi : World → Entity → Entity → Prop
 opaque Seungingijun : World → Entity → Prop
 def Seungingijun.delegated : Delegated Unit :=
   { src := "", instrument := "기후에너지환경부령", what := "오염총량관리기본계획의 승인기준" }
-
-opaque Je1hanggyehoek : World → Entity → Prop
 
 opaque Oyeomchongryanggwanrisihaenggyehoek : World → Entity → Prop
 
@@ -777,8 +778,6 @@ opaque Unyonggwanrisahang : World → Entity → Prop
 def Unyonggwanrisahang.delegated : Delegated Unit :=
   { src := "L009281.A34.P4", instrument := "대통령령", what := "기금의 운용과 관리 등에 필요한 사항" }
 
-opaque T5nyeonmada : World → Entity → Prop
-
 opaque Myeongryeong : World → Entity → Prop
 
 opaque Gigeumchulnapmyeongryeonggwan : World → Entity → Prop
@@ -1058,7 +1057,7 @@ def A10.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L009281.A10.P2"
     kind := .permission
     subject := fun w (x, y, e) => (Sidojisa w x)
-    cond := fun w (x, y, e) => (Je1hanggyehoek w y)
+    cond := fun w (x, y, e) => (QGyehoek (.ref "L009281.A10.P1") w y)
     act := fun w (x, y, e) => (∃ e : Entity, ((Uigyeoncheongchwi w e y) ∧ Sym.Actor w e x ∧ (OT.evaluative "공청회 등" "" w e))) }
 
 def A11.N1 : NormB (Entity × Entity) :=
@@ -1301,7 +1300,7 @@ def A26.N2 : NormB (Entity × Entity) :=
   { src := "L009281.A26.P2"
     kind := .obligation
     subject := fun w (x, c) => (Gihueneojihwangyeongbujanggwan w x)
-    cond := fun w (x, c) => ((Gyehoek w c) ∧ (Je1hangsahangpoham w c))
+    cond := fun w (x, c) => ((Gyehoek w c) ∧ (QSahangpoham (.ref "L009281.A26.P1") w c))
     act := fun w (x, c) => (∃ e : Entity, ((Sajeonhyeopui1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c)) }
 
 def A27.N1 : NormB (Entity × Entity) :=
@@ -1429,7 +1428,7 @@ def A34.N2 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e) => (Geumgangsugyegwanriwiwonhoe w x)
     cond := fun w (x, e) => (∃ f : Entity, ((Gigeumunyong w f) ∧ Sym.Object w e f))
-    act := fun w (x, e) => (∃ p : Entity, ((Gigeumunyonggyehoek w p) ∧ (Surip w e x) ∧ Sym.Object w e p ∧ (Sihaeng w e x) ∧ (T5nyeonmada w e))) }
+    act := fun w (x, e) => (∃ p : Entity, ((Gigeumunyonggyehoek w p) ∧ (Surip w e x) ∧ Sym.Object w e p ∧ (Sihaeng w e x) ∧ (QMada (.period { years := 5 }) w e))) }
 
 def A34.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L009281.A34.P3"
@@ -1493,49 +1492,56 @@ def A43.P1.I1 : SanctionB :=
     subject := fun w x => (∃ y : Entity, (Nongyakbiryosayong w x y))
     trigger := fun w x => (∃ y : Entity, (Nongyakbiryosayong w x y))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 def A43.P1.I2 : SanctionB :=
   { src := "L009281.A43.P1.I2", sort := "과태료", imposer := "기후에너지환경부장관 또는 광역시장·특별자치시장·시장·군수", mandatory := true
     subject := fun w x => (∃ y : Entity, (Cheukjeonggigimibuchak w x y))
     trigger := fun w x => (∃ y : Entity, (Cheukjeonggigimibuchak w x y))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 def A43.P1.I3 : SanctionB :=
   { src := "L009281.A43.P1.I3", sort := "과태료", imposer := "기후에너지환경부장관 또는 광역시장·특별자치시장·시장·군수", mandatory := true
     subject := fun w x => (∃ y : Entity, (Cheukjeonggyeolgwagirokwiban w x y))
     trigger := fun w x => (∃ y : Entity, (Cheukjeonggyeolgwagirokwiban w x y))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 def A43.P2.I1 : SanctionB :=
   { src := "L009281.A43.P2.I1", sort := "과태료", imposer := "기후에너지환경부장관 또는 광역시장·특별자치시장·시장·군수", mandatory := true
     subject := fun w x => (∃ y : Entity, (Jaryojechulwiban w x y))
     trigger := fun w x => (∃ y : Entity, (Jaryojechulwiban w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A43.P2.I4 : SanctionB :=
   { src := "L009281.A43.P2.I4", sort := "과태료", imposer := "기후에너지환경부장관 또는 광역시장·특별자치시장·시장·군수", mandatory := true
     subject := fun w x => (∃ y : Entity, (Jochigirokwiban w x y))
     trigger := fun w x => (∃ y : Entity, (Jochigirokwiban w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A43.P2.I5 : SanctionB :=
   { src := "L009281.A43.P2.I5", sort := "과태료", imposer := "기후에너지환경부장관 또는 광역시장·특별자치시장·시장·군수", mandatory := true
     subject := fun w x => (∃ y : Entity, (Geomsajaryojechulwiban w x y))
     trigger := fun w x => (∃ y : Entity, (Geomsajaryojechulwiban w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A43.P2.I6 : SanctionB :=
   { src := "L009281.A43.P2.I6", sort := "과태료", imposer := "기후에너지환경부장관 또는 광역시장·특별자치시장·시장·군수", mandatory := true
     subject := fun w x => (∃ y : Entity, (Bugideunggiwiban w x y))
     trigger := fun w x => (∃ y : Entity, (Bugideunggiwiban w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A24.P2 : Deeming :=
   { src := "L009281"

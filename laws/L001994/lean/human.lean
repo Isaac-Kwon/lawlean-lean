@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001994
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «검토/1» : World → Entity → Prop
 opaque «경비» : World → Entity → Prop
@@ -73,7 +72,6 @@ opaque «자료제출요청/4» : World → Entity → Entity → Entity → Ent
 opaque «점검/1» : World → Entity → Prop
 opaque «점검평가결과/1» : World → Entity → Prop
 opaque «정비실시계획포함인허가/1» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
 opaque «조사실시» : World → Entity → Prop
 opaque «조치명령/1» : World → Entity → Prop
 opaque «주기» : World → Entity → Entity → Prop
@@ -90,6 +88,9 @@ opaque «필요함» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «효율적관리목적» : World → Entity → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□제한위반» : Quantity.Value → World → Entity → Prop
 
 opaque «연안보전» : World → Entity → Prop
 
@@ -733,10 +734,6 @@ opaque «벌금» : World → Entity → Prop
 
 opaque «명령» : World → Entity → Prop
 
-opaque «제20조의5제1항위반» : World → Entity → Prop
-
-opaque «제20조의5제2항제한위반» : World → Entity → Prop
-
 opaque «중지원상조치명령위반» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
@@ -765,13 +762,13 @@ opaque «과태료» : World → Entity → Prop
 
 opaque «출입제한기관» : World → Entity → Prop
 
---| 연안관리법 · L001994.A2.I2 · 정의 «연안해역»
-def «연안해역» : World → Entity → Prop :=
-  fun w x => ((«바닷가» w x) ∨ («바다» w x))
-
 --| 연안관리법 · L001994.A2.I3 · 정의 «연안육역»
 def «연안육역» : World → Entity → Prop :=
   fun w x => ((«무인도서» w x) ∨ («연안육지구역» w x))
+
+--| 연안관리법 · L001994.A2.I2 · 정의 «연안해역»
+def «연안해역» : World → Entity → Prop :=
+  fun w x => ((«바닷가» w x) ∨ («바다» w x))
 
 --| 연안관리법 · L001994.A2.I1 · 정의 «연안»
 def «연안» : World → Entity → Prop :=
@@ -1076,7 +1073,7 @@ def A20_2.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, i, a, b, c) => («해양수산부장관» w x)
     --| 조건: -
-    cond := fun w (x, i, a, b, c) => ((«관리구역지정시도» w x i) ∧ (∃ auto5 : Entity, ((«제1항» w auto5) ∧ («지정근거» w i auto5))))
+    cond := fun w (x, i, a, b, c) => ((«관리구역지정시도» w x i) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L001994.A20_2.P1")) ∧ («지정근거» w i auto5))))
     --| 행위: 의견청취 (사건 e 로 시ㆍ도지사의 의견을 듣는다), 지역주민 (x 는 지역주민), 협의 (c 는 사건 e 의 협의 대상), 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장), 심의 (c 는 사항 x 를 심의회 y 가 심의하는 행위의 내용), 중앙연안관리심의회 (x 는 중앙연안관리심의회이다)
     act := fun w (x, i, a, b, c) => (∃ a b : Entity, ((«의견청취/1» w a) ∧ Sym.«행위자» w a x ∧ (∃ auto6 : Entity, ((«지역주민» w auto6) ∧ Sym.«대상» w a auto6)) ∧ («협의/1» w b) ∧ Sym.«행위자» w b x ∧ (∃ auto7 : Entity, ((«관계중앙행정기관장» w auto7) ∧ Sym.«상대방» w b auto7)) ∧ (∃ c : Entity, ((«심의/1» w c) ∧ (∃ auto8 : Entity, ((«중앙연안관리심의회» w auto8) ∧ Sym.«행위자» w c auto8)) ∧ Sym.«대상» w c i)))) }
 
@@ -1388,7 +1385,7 @@ def A23.N1 : NormB (Entity × Entity) :=
     --| 조건: 검토대상 (x 는 수립·고시된 연안정비기본계획)
     cond := fun w (x, c) => («검토대상» w c)
     --| 행위: 타당성검토 (사건 e 로 계획 c 의 타당성을 5년마다 검토함)
-    act := fun w (x, c) => (∃ e : Entity, ((«타당성검토/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto13 : Entity, ((«5년» w auto13) ∧ («주기» w e auto13))))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«타당성검토/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { years := 5 })) ∧ («주기» w e auto13))))) }
 
 --| 연안관리법 · L001994.A23.P2 · 규범 N2 (power)
 def A23.N2 : NormB (Entity × Entity) :=
@@ -2092,41 +2089,45 @@ def A39.N3 : NormB (Entity × Entity × Entity) :=
 def A38_2.I1 : SanctionB :=
   { src := "L001994.A38_2.I1", sort := "징역", imposer := "법원", mandatory := true
     --| 주체: 제20조의5제1항위반 (x 는 연안관리법 제20조의5제1항(핵심관리구역 내 금지행위)을 위반한 자)
-    subject := fun w x => («제20조의5제1항위반» w x)
+    subject := fun w x => («□위반» (.ref "L001994.A20_5.P1") w x)
     --| 부과 요건: 제20조의5제1항위반 (x 는 연안관리법 제20조의5제1항(핵심관리구역 내 금지행위)을 위반한 자)
-    trigger := fun w x => («제20조의5제1항위반» w x)
+    trigger := fun w x => («□위반» (.ref "L001994.A20_5.P1") w x)
     capOk := fun w x m => (True → m ≤ 3)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 연안관리법 · L001994.A38_2.I1 · 벌금 (필수, 법원)
 def A38_2.I1_2 : SanctionB :=
   { src := "L001994.A38_2.I1", sort := "벌금", imposer := "법원", mandatory := true
     --| 주체: 제20조의5제1항위반 (x 는 연안관리법 제20조의5제1항(핵심관리구역 내 금지행위)을 위반한 자)
-    subject := fun w x => («제20조의5제1항위반» w x)
+    subject := fun w x => («□위반» (.ref "L001994.A20_5.P1") w x)
     --| 부과 요건: 제20조의5제1항위반 (x 는 연안관리법 제20조의5제1항(핵심관리구역 내 금지행위)을 위반한 자)
-    trigger := fun w x => («제20조의5제1항위반» w x)
+    trigger := fun w x => («□위반» (.ref "L001994.A20_5.P1") w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 연안관리법 · L001994.A38_2.I2 · 징역 (필수, 법원)
 def A38_2.I2 : SanctionB :=
   { src := "L001994.A38_2.I2", sort := "징역", imposer := "법원", mandatory := true
     --| 주체: 제20조의5제2항제한위반 (x 는 연안관리법 제20조의5제2항에 따른 행위 제한을 위반한 자)
-    subject := fun w x => («제20조의5제2항제한위반» w x)
+    subject := fun w x => («□제한위반» (.ref "L001994.A20_5.P2") w x)
     --| 부과 요건: 제20조의5제2항제한위반 (x 는 연안관리법 제20조의5제2항에 따른 행위 제한을 위반한 자)
-    trigger := fun w x => («제20조의5제2항제한위반» w x)
+    trigger := fun w x => («□제한위반» (.ref "L001994.A20_5.P2") w x)
     capOk := fun w x m => (True → m ≤ 3)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 연안관리법 · L001994.A38_2.I2 · 벌금 (필수, 법원)
 def A38_2.I2_2 : SanctionB :=
   { src := "L001994.A38_2.I2", sort := "벌금", imposer := "법원", mandatory := true
     --| 주체: 제20조의5제2항제한위반 (x 는 연안관리법 제20조의5제2항에 따른 행위 제한을 위반한 자)
-    subject := fun w x => («제20조의5제2항제한위반» w x)
+    subject := fun w x => («□제한위반» (.ref "L001994.A20_5.P2") w x)
     --| 부과 요건: 제20조의5제2항제한위반 (x 는 연안관리법 제20조의5제2항에 따른 행위 제한을 위반한 자)
-    trigger := fun w x => («제20조의5제2항제한위반» w x)
+    trigger := fun w x => («□제한위반» (.ref "L001994.A20_5.P2") w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 연안관리법 · L001994.A38_2.I3 · 징역 (필수, 법원)
 def A38_2.I3 : SanctionB :=
@@ -2136,7 +2137,8 @@ def A38_2.I3 : SanctionB :=
     --| 부과 요건: 중지원상조치명령위반 (x 는 연안관리법 제20조의6에 따른 중지명령·원상회복명령 또는 조치명령을 위반한 자)
     trigger := fun w x => («중지원상조치명령위반» w x)
     capOk := fun w x m => (True → m ≤ 3)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 연안관리법 · L001994.A38_2.I3 · 벌금 (필수, 법원)
 def A38_2.I3_2 : SanctionB :=
@@ -2146,7 +2148,8 @@ def A38_2.I3_2 : SanctionB :=
     --| 부과 요건: 중지원상조치명령위반 (x 는 연안관리법 제20조의6에 따른 중지명령·원상회복명령 또는 조치명령을 위반한 자)
     trigger := fun w x => («중지원상조치명령위반» w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 연안관리법 · L001994 · 과태료 (필수, 해양수산부장관, 시ㆍ도지사 또는 시장ㆍ군수ㆍ구청장)
 def A39.P1.I1 : SanctionB :=

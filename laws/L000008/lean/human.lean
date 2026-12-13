@@ -7,11 +7,9 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000008
 open Lawlean Lawlean.Sym
 
-opaque «6개월이내» : World → Entity → Entity → Prop
 opaque «건의/1» : World → Entity → Prop
 opaque «고려» : World → Entity → Prop
 opaque «공개경쟁채용시험» : World → Entity → Prop
-opaque «기한30일후» : World → Entity → Entity → Prop
 opaque «남용/1» : World → Entity → Prop
 opaque «다수인시험부적당» : World → Entity → Prop
 opaque «당연퇴직/2» : World → Entity → Entity → Prop
@@ -60,6 +58,15 @@ opaque «협의» : World → Entity → Entity → Prop
 opaque «활용» : World → Entity → Prop
 opaque «효율적수행필요» : World → Entity → Prop
 opaque «휴직중/1» : World → Entity → Prop
+
+opaque «□적용제외» : Quantity.Value → World → Entity → Prop
+opaque «기한□후» : Quantity.Value → World → Entity → Entity → Prop
+opaque «면직후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «명부□» : Quantity.Value → World → Entity → Prop
+opaque «소환□» : Quantity.Value → World → Entity → Prop
+opaque «시보□» : Quantity.Value → World → Entity → Prop
+opaque «재외공관장재직□» : Quantity.Value → World → Entity → Prop
+opaque «최하위등급□» : Quantity.Value → World → Entity → Prop
 
 opaque «특례규정» : World → Entity → Prop
 
@@ -209,10 +216,6 @@ opaque «대한민국국적» : World → Entity → Prop
 
 opaque «임기제외무공무원» : World → Entity → Prop
 
-opaque «제12조적용제외» : World → Entity → Prop
-
-opaque «제27조적용제외» : World → Entity → Prop
-
 opaque «임용요건절차» : World → Prop
 def «임용요건절차».delegated : Delegated Unit :=
   { src := "L000008.A9_2.P3", instrument := "대통령령", what := "임기제 외무공무원의 임용요건, 임용절차, 근무상한연령 및 그 밖에 필요한 사항" }
@@ -298,14 +301,6 @@ opaque «면직제청» : World → Entity → Entity → Prop
 opaque «채용후보자명부유효기간» : World → Entity → Entity → Prop
 
 opaque «채용후보자명부» : World → Entity → Prop
-
-opaque «시보1년» : World → Entity → Prop
-
-opaque «시보6개월» : World → Entity → Prop
-
-opaque «명부5년» : World → Entity → Prop
-
-opaque «명부3년» : World → Entity → Prop
 
 opaque «전직» : World → Entity → Entity → Prop
 
@@ -583,13 +578,9 @@ opaque «재직» : World → Entity → Entity → Prop
 
 opaque «사유발생» : World → Entity → Entity → Prop
 
-opaque «최하위등급3회» : World → Entity → Prop
-
 opaque «직위미부여» : World → Entity → Entity → Prop
 
 opaque «어학미달» : World → Entity → Prop
-
-opaque «소환2회» : World → Entity → Prop
 
 opaque «심사위원회» : World → Entity → Prop
 
@@ -635,8 +626,6 @@ opaque «국가공무원법퇴직사유» : World → Entity → Prop
 
 opaque «근무기간만료» : World → Entity → Prop
 
-opaque «재외공관장재직10년» : World → Entity → Prop
-
 opaque «특수지역재외공관장재직» : World → Entity → Prop
 def «특수지역재외공관장재직».delegated : Delegated Unit :=
   { src := "L000008.A26.P2", instrument := "대통령령", what := "특수지역 재외공관의 장으로 재직한 기간의 범위" }
@@ -648,8 +637,6 @@ opaque «정년초과근무가능직위보직» : World → Entity → Prop
 opaque «재외공관직위보직» : World → Entity → Prop
 
 opaque «면직일» : World → Entity → Entity → Prop
-
-opaque «면직후30일» : World → Entity → Entity → Prop
 
 opaque «직권면직가능» : World → Entity → Prop
 
@@ -688,8 +675,6 @@ opaque «재직직위» : World → Entity → Prop
 opaque «재외공관장내정자» : World → Entity → Prop
 
 opaque «정년초과근무» : World → Entity → Entity → Prop
-
-opaque «64세초과» : World → Entity → Prop
 
 opaque «1월6월사이» : World → Entity → Prop
 
@@ -740,8 +725,6 @@ opaque «특별규정» : World → Entity → Prop
 opaque «국가공무원법적용» : World → Entity → Prop
 
 opaque «공무원교육훈련법적용» : World → Entity → Prop
-
-opaque «국가공무원법28조의5» : World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -911,7 +894,7 @@ def A4.N4 : NormB (Entity × Entity) :=
     --| 조건: 재외공관장 (x 는 재외공관의 장)
     cond := fun w (i, e) => («재외공관장» w i)
     --| 행위: 재외공관장직위면함 (사건 e 에서 x 가 재외공관의 장 직위에서 면해진다), 퇴직 (사건 e 에서 x 가 퇴직함, 기한 d)
-    act := fun w (i, e) => ((«재외공관장직위면함» w e i) ∧ (∃ d : Entity, ((«기한30일후» w d e) ∧ («퇴직» w d i)))) }
+    act := fun w (i, e) => ((«재외공관장직위면함» w e i) ∧ (∃ d : Entity, ((«기한□후» (.period { days := 30 }) w d e) ∧ («퇴직» w d i)))) }
 
 --| 외무공무원법 · L000008.A5 · 규범 N1 (declaration)
 --| 대외적으로 보호ㆍ신장하는 목적 선언
@@ -1127,7 +1110,7 @@ def A9_2.N2 : NormB (Entity) :=
     --| 조건: 임기제외무공무원 (x 는 일정기간을 정하여 근무하는 임기제 외무공무원이다)
     cond := fun w x => («임기제외무공무원» w x)
     --| 행위: 제12조적용제외 (x 에 대해 제12조 전직 규정이 적용되지 아니한다), 제27조적용제외 (x 에 대해 제27조 정년 규정이 적용되지 아니한다)
-    act := fun w x => (¬ («제12조적용제외» w x) ∧ ¬ («제27조적용제외» w x)) }
+    act := fun w x => (¬ («□적용제외» (.ref "L000008.A12") w x) ∧ ¬ («□적용제외» (.ref "L000008.A27") w x)) }
 
 --| 외무공무원법 · L000008.A10.P1 · 규범 N1 (declaration)
 --| 단서 예외: 대통령령 직무등급은 외교관후보자로 채용
@@ -1220,7 +1203,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신규채용조건 (i 는 신규채용되는 외무공무원 경우 (제3조 직위 이상 제외)), 외교통상직렬 (직렬 c 는 외교통상직렬이다), 신규채용 (사건 e 로 개체 x 를 신규채용한다)
     cond := fun w (x, i, e) => ((«신규채용조건» w i) ∧ («외교통상직렬» w x) ∧ («신규채용» w e x))
     --| 행위: 시보임용 (사건 e 로 x 를 시보로 임용한다), 시보1년 (시보 기간 1년)
-    act := fun w (x, i, e) => (∃ e2 : Entity, ((«시보임용» w e2 x) ∧ Sym.«행위자» w e2 x ∧ («시보1년» w x))) }
+    act := fun w (x, i, e) => (∃ e2 : Entity, ((«시보임용» w e2 x) ∧ Sym.«행위자» w e2 x ∧ («시보□» (.period { years := 1 }) w x))) }
 
 --| 외무공무원법 · L000008.A11.P1 · 규범 N2 (obligation)
 def A11.N2 : NormB (Entity × Entity × Entity) :=
@@ -1267,7 +1250,7 @@ def A11.N5 : NormB (Entity) :=
     --| 조건: 채용후보자명부 (l 은 채용후보자 명부)
     cond := fun w l => («채용후보자명부» w l)
     --| 행위: 채용후보자명부유효기간 (명부 l 의 유효기간은 기간 p 이다), 명부5년 (명부 유효기간 5년)
-    act := fun w l => (∃ auto5 : Entity, ((«명부5년» w auto5) ∧ («채용후보자명부유효기간» w l auto5))) }
+    act := fun w l => (∃ auto5 : Entity, ((«명부□» (.period { years := 5 }) w auto5) ∧ («채용후보자명부유효기간» w l auto5))) }
 
 --| 외무공무원법 · L000008.A11.P4 · 규범 N6 (constitutive)
 def A11.N6 : NormB (Entity) :=
@@ -1278,7 +1261,7 @@ def A11.N6 : NormB (Entity) :=
     --| 조건: 채용후보자명부 (l 은 채용후보자 명부)
     cond := fun w l => («채용후보자명부» w l)
     --| 행위: 채용후보자명부유효기간 (명부 l 의 유효기간은 기간 p 이다), 명부3년 (명부 유효기간 3년)
-    act := fun w l => (∃ auto6 : Entity, ((«명부3년» w auto6) ∧ («채용후보자명부유효기간» w l auto6))) }
+    act := fun w l => (∃ auto6 : Entity, ((«명부□» (.period { years := 3 }) w auto6) ∧ («채용후보자명부유효기간» w l auto6))) }
 
 --| 외무공무원법 · L000008.A12.P1 · 규범 N1 (permission)
 --| 규칙판정=delegation; 방식은 대통령령에 위임
@@ -1710,7 +1693,7 @@ def A24.N1 : NormB (Entity × Entity) :=
     --| 주체: 외무공무원 (x 는 외무공무원)
     subject := fun w (x, t) => («외무공무원» w x)
     --| 조건: 재직 (x 가 기간 t 동안 재직 중이다), 최하위등급3회 (x 가 인사평정에서 최하위 등급을 총 3회 받았다), 직위미부여 (x 가 기간 t 동안 정당한 사유 없이 직위를 부여받지 못했다), 어학미달 (x 의 최고 어학검정 점수가 대통령령 수준에 미달한다), 소환2회 (x 가 외교부장관의 소환을 2회 받았다)
-    cond := fun w (x, t) => ((«재직» w x t) ∧ ((«최하위등급3회» w x) ∨ («직위미부여» w x t) ∨ («어학미달» w x) ∨ («소환2회» w x)))
+    cond := fun w (x, t) => ((«재직» w x t) ∧ ((«최하위등급□» (.count 3 "회") w x) ∨ («직위미부여» w x t) ∨ («어학미달» w x) ∨ («소환□» (.count 2 "회") w x)))
     --| 행위: 심사받다 (x 가 사건 e 로 외무공무원 적격심사를 받는다)
     act := fun w (x, t) => (∃ e : Entity, ((«심사받다» w e x) ∧ Sym.«대상» w e x)) }
 
@@ -1723,7 +1706,7 @@ def A24.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사유발생 (x 에 심사 사유 s 가 발생한다)
     cond := fun w (x, s, e) => («사유발생» w x s)
     --| 행위: 실시 (e 는 사건 c 를 실시하는 것)
-    act := fun w (x, s, e) => (∃ e : Entity, ((«실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x ∧ («6개월이내» w s e))) }
+    act := fun w (x, s, e) => (∃ e : Entity, ((«실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x ∧ (Quantity.span .le ({ months := 6 }) w s e))) }
 
 --| 외무공무원법 · L000008.A24.P3 · 규범 N4 (constitutive)
 def A24.N4 : NormB (Entity) :=
@@ -1765,7 +1748,7 @@ def A24.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 심사위원회 (외무공무원 적격심사위원회)
     subject := fun w (x, y, e) => («심사위원회» w x)
     --| 조건: 재직 (x 가 기간 t 동안 재직 중이다), 최하위등급3회 (x 가 인사평정에서 최하위 등급을 총 3회 받았다), 직위미부여 (x 가 기간 t 동안 정당한 사유 없이 직위를 부여받지 못했다), 어학미달 (x 의 최고 어학검정 점수가 대통령령 수준에 미달한다), 소환2회 (x 가 외교부장관의 소환을 2회 받았다), 직무수행곤란 (외무공무원의 직무를 계속 수행하게 하는 것이 곤란하다고 판단되는)
-    cond := fun w (x, y, e) => (∃ t : Entity, ((«재직» w y t) ∧ ((«최하위등급3회» w y) ∨ («직위미부여» w y t) ∨ («어학미달» w y) ∨ («소환2회» w y)) ∧ (OT.evaluative "외무공무원의 직무를 계속 수행하게 하는 것이 곤란하다고 판단되는" "L000008.A24.P5" w y)))
+    cond := fun w (x, y, e) => (∃ t : Entity, ((«재직» w y t) ∧ ((«최하위등급□» (.count 3 "회") w y) ∨ («직위미부여» w y t) ∨ («어학미달» w y) ∨ («소환□» (.count 2 "회") w y)) ∧ (OT.evaluative "외무공무원의 직무를 계속 수행하게 하는 것이 곤란하다고 판단되는" "L000008.A24.P5" w y)))
     --| 행위: 부적격자결정 (사건 e 로 위원회 x 가 사람 y 를 부적격자로 결정한다)
     act := fun w (x, y, e) => (∃ e : Entity, ((«부적격자결정» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -1880,7 +1863,7 @@ def A26.N2 : NormB (Entity × Entity) :=
     --| 주체: 외무공무원 (x 는 외무공무원)
     subject := fun w (x, e) => («외무공무원» w x)
     --| 조건: 재외공관장재직10년 (x 가 재외공관의 장으로서 합산하여 10년간 재직하였다)
-    cond := fun w (x, e) => («재외공관장재직10년» w x)
+    cond := fun w (x, e) => («재외공관장재직□» (.period { years := 10 }) w x)
     --| 행위: 당연퇴직 (x 는 당연히 퇴직한다)
     act := fun w (x, e) => (∃ e : Entity, ((«당연퇴직/2» w e x) ∧ Sym.«행위자» w e x)) }
 
@@ -1896,7 +1879,7 @@ def A26.N4 : NormB (Entity × Entity) :=
     --| 행위: 당연퇴직 (x 는 당연히 퇴직한다)
     act := fun w (x, e) => (∃ e : Entity, ((«당연퇴직/2» w e x) ∧ Sym.«행위자» w e x))
     --| 대체 이행: 재외공관직위보직 (x 는 재외공관의 직위에 보직되어 근무한다), 면직후30일 (사건 e 는 x 가 그 직위에서 면한 날부터 30일이 되는 날이다)
-    alt := fun w (x, e) => ((«재외공관직위보직» w x) ∧ (∃ e2 : Entity, («면직후30일» w e2 x))) }
+    alt := fun w (x, e) => ((«재외공관직위보직» w x) ∧ (∃ e2 : Entity, («면직후□» (.period { days := 30 }) w e2 x))) }
 
 --| 외무공무원법 · L000008.A26.P7 · 규범 N5 (declaration)
 --| 단서: 재외공관 직위 보직자는 면한 날부터 30일이 되는 날 퇴직 (alt 로 표현). 계속 다른 직위 보직 못하는 경우의 '계속' 은 원문 불확정
@@ -1910,7 +1893,7 @@ def A26.N5 : NormB (Entity × Entity) :=
     --| 행위: 당연퇴직 (x 는 당연히 퇴직한다)
     act := fun w (x, e) => (∃ e : Entity, ((«당연퇴직/2» w e x) ∧ Sym.«행위자» w e x))
     --| 대체 이행: 재외공관직위보직 (x 는 재외공관의 직위에 보직되어 근무한다), 면직후30일 (사건 e 는 x 가 그 직위에서 면한 날부터 30일이 되는 날이다)
-    alt := fun w (x, e) => ((«재외공관직위보직» w x) ∧ (∃ e2 : Entity, («면직후30일» w e2 x))) }
+    alt := fun w (x, e) => ((«재외공관직위보직» w x) ∧ (∃ e2 : Entity, («면직후□» (.period { days := 30 }) w e2 x))) }
 
 --| 외무공무원법 · L000008.A26_2.P1 · 규범 N1 (declaration)
 --| 1년 6개월 기간 계산 및 제외 기간은 원문 불확정 표현 반영; 제외 기간 판정은 대통령령에 위임
@@ -2005,7 +1988,7 @@ def A27.N4 : NormB (Entity × Entity) :=
     --| 행위: 정년초과근무 (사건 e 에서 x 가 정년을 초과하여 근무하게 됨)
     act := fun w (x, e) => (∃ e : Entity, («정년초과근무» w e x))
     --| 면제: 64세초과 (x 는 64세를 초과한 나이)
-    exempt := fun w (x, e) => («64세초과» w x) }
+    exempt := fun w (x, e) => (Quantity.ageIs .gt 64 w x) }
 
 --| 외무공무원법 · L000008.A28.P1 · 규범 N1 (permission)
 --| 조건 내 '각 호' 는 세 술어의 선언(∨)으로 표현
@@ -2055,7 +2038,7 @@ def A30.N1 : NormB (Entity) :=
     --| 행위: 국가공무원법적용 (x 에게 국가공무원법이 적용되는 대상 관계), 공무원교육훈련법적용 (x 에게 공무원교육훈련법이 적용되는 대상 관계)
     act := fun w x => ((«국가공무원법적용» w x) ∧ («공무원교육훈련법적용» w x))
     --| 면제: 국가공무원법28조의5 (국가공무원법 제28조의5 (공모 직위) 의 규율 대상)
-    exempt := fun w x => (∃ y : Entity, ((«국가공무원법28조의5» w y) ∧ Sym.«대상» w y x)) }
+    exempt := fun w x => (∃ y : Entity, ((Quantity.denotes w y (.ref "L001719.A28_5")) ∧ Sym.«대상» w y x)) }
 
 --| 외무공무원법 · L000008.A31 · 규범 N1 (declaration)
 --| 준용은 해당 조문을 그대로 적용하는 것이 아니라 준용 대상 규정을 적용하는 의미로 읽음 (mutatis); 준용 방식의 구체적 읽기 변경은 원문에 없음

@@ -1,28 +1,40 @@
 {
  "entries": [
   {
-   "ident": "T30il",
-   "term": "<<30일>>"
-  },
-  {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T3bunui1isang",
-   "term": "<<3분의1이상>>"
-  },
-  {
    "ident": "T3wol",
    "term": "<<3월>>"
   },
   {
-   "ident": "T3iljeon",
-   "term": "<<3일전>>"
-  },
-  {
    "ident": "T6wol",
    "term": "<<6월>>"
+  },
+  {
+   "ident": "Q",
+   "term": "<<□>>"
+  },
+  {
+   "ident": "QGakmokhaedang",
+   "term": "<<□각목해당>>"
+  },
+  {
+   "ident": "QWiwonhoe",
+   "term": "<<□위원회>>"
+  },
+  {
+   "ident": "QJeokyongbaeje",
+   "term": "<<□적용배제>>"
+  },
+  {
+   "ident": "QJeon",
+   "term": "<<□전>>"
+  },
+  {
+   "ident": "QTonggo",
+   "term": "<<□통고>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gaseusaeop",
@@ -141,6 +153,10 @@
    "term": "<<결정취소/3>>"
   },
   {
+   "ident": "GyeonggwagiganQ",
+   "term": "<<경과기간□>>"
+  },
+  {
    "ident": "Gyeongjesahoenodongwiwonhoe",
    "term": "<<경제사회노동위원회>>"
   },
@@ -225,8 +241,8 @@
    "term": "<<공익대표위원/2>>"
   },
   {
-   "ident": "Gongikdaepyowiwon1in",
-   "term": "<<공익대표위원1인>>"
+   "ident": "GongikdaepyowiwonQ",
+   "term": "<<공익대표위원□>>"
   },
   {
    "ident": "Gongikdaepyojojeongwiwon",
@@ -589,14 +605,6 @@
    "term": "<<기간/2>>"
   },
   {
-   "ident": "Gigan10ilinae",
-   "term": "<<기간10일이내>>"
-  },
-  {
-   "ident": "Gigan15ilinae",
-   "term": "<<기간15일이내>>"
-  },
-  {
    "ident": "Gigannae",
    "term": "<<기간내>>"
   },
@@ -933,10 +941,6 @@
    "term": "<<대통령령정함>>"
   },
   {
-   "ident": "Daepyo3bunui2isang",
-   "term": "<<대표3분의2이상>>"
-  },
-  {
    "ident": "Daepyoimwonsahang",
    "term": "<<대표임원사항>>"
   },
@@ -1001,12 +1005,8 @@
    "term": "<<따름/3>>"
   },
   {
-   "ident": "Maenyeon1wol31ilgihan",
-   "term": "<<매년1월31일기한>>"
-  },
-  {
-   "ident": "Maenyeon1hoeisang",
-   "term": "<<매년1회이상>>"
+   "ident": "MaenyeonQGihan",
+   "term": "<<매년□기한>>"
   },
   {
    "ident": "Myeonje",
@@ -1957,8 +1957,8 @@
    "term": "<<이행/1>>"
   },
   {
-   "ident": "Ihaenggihan30il",
-   "term": "<<이행기한30일>>"
+   "ident": "IhaenggihanQ",
+   "term": "<<이행기한□>>"
   },
   {
    "ident": "Ihaengmyeongryeong",
@@ -2297,32 +2297,12 @@
    "term": "<<제1항제4호제5호서류>>"
   },
   {
-   "ident": "Je2joje4hogakmokhaedang",
-   "term": "<<제2조제4호각목해당>>"
-  },
-  {
    "ident": "Je2hanghaengwi",
    "term": "<<제2항행위>>"
   },
   {
-   "ident": "Je2hanghoeui",
-   "term": "<<제2항회의>>"
-  },
-  {
-   "ident": "Je3hanghaedang",
-   "term": "<<제3항해당>>"
-  },
-  {
    "ident": "Je41joje2hangwiban",
    "term": "<<제41조제2항위반>>"
-  },
-  {
-   "ident": "Je55jo4hangwiwonhoe",
-   "term": "<<제55조4항위원회>>"
-  },
-  {
-   "ident": "Je76joje3hangtonggo",
-   "term": "<<제76조제3항통고>>"
   },
   {
    "ident": "Jesija",
@@ -2693,8 +2673,8 @@
    "term": "<<지원>>"
   },
   {
-   "ident": "Jicheeopeum7il",
-   "term": "<<지체없음7일>>"
+   "ident": "JicheeopeumQ",
+   "term": "<<지체없음□>>"
   },
   {
    "ident": "Jikgwon",
@@ -3123,10 +3103,6 @@
   {
    "ident": "Haengjeongsosong",
    "term": "<<행정소송>>"
-  },
-  {
-   "ident": "Haengjeongsosongbeopje20jojeokyongbaeje",
-   "term": "<<행정소송법제20조적용배제>>"
   },
   {
    "ident": "Haengjeongsosongjegi",

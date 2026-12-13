@@ -7,16 +7,16 @@
     "auto_declared": 2
    },
    "human": {
-    "end": 128,
+    "end": 130,
     "file": "laws/L000999/lean/human.lean",
-    "start": 118
+    "start": 120
    },
    "name": "Lawlean.Sym.L000999.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 122,
+    "end": 124,
     "file": "laws/L000999/lean/pure.lean",
-    "start": 117
+    "start": 119
    }
   },
   {
@@ -25,16 +25,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 140,
+    "end": 142,
     "file": "laws/L000999/lean/human.lean",
-    "start": 130
+    "start": 132
    },
    "name": "Lawlean.Sym.L000999.A3.N1",
    "norm_id": "A3.N1",
    "pure": {
-    "end": 129,
+    "end": 131,
     "file": "laws/L000999/lean/pure.lean",
-    "start": 124
+    "start": 126
    }
   },
   {
@@ -44,31 +44,31 @@
     "auto_declared": 3
    },
    "human": {
-    "end": 152,
+    "end": 154,
     "file": "laws/L000999/lean/human.lean",
-    "start": 142
+    "start": 144
    },
    "name": "Lawlean.Sym.L000999.A3.N2",
    "norm_id": "A3.N2",
    "pure": {
-    "end": 136,
+    "end": 138,
     "file": "laws/L000999/lean/pure.lean",
-    "start": 131
+    "start": 133
    }
   },
   {
    "article": "L000999.A4",
    "human": {
-    "end": 166,
+    "end": 168,
     "file": "laws/L000999/lean/human.lean",
-    "start": 154
+    "start": 156
    },
    "name": "Lawlean.Sym.L000999.A4.N1",
    "norm_id": "A4.N1",
    "pure": {
-    "end": 144,
+    "end": 146,
     "file": "laws/L000999/lean/pure.lean",
-    "start": 138
+    "start": 140
    }
   },
   {
@@ -77,16 +77,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 178,
+    "end": 180,
     "file": "laws/L000999/lean/human.lean",
-    "start": 168
+    "start": 170
    },
    "name": "Lawlean.Sym.L000999.A5.N1",
    "norm_id": "A5.N1",
    "pure": {
-    "end": 151,
+    "end": 153,
     "file": "laws/L000999/lean/pure.lean",
-    "start": 146
+    "start": 148
    }
   },
   {
@@ -97,16 +97,16 @@
     "shadow": 2
    },
    "human": {
-    "end": 190,
+    "end": 192,
     "file": "laws/L000999/lean/human.lean",
-    "start": 180
+    "start": 182
    },
    "name": "Lawlean.Sym.L000999.A6.N1",
    "norm_id": "A6.N1",
    "pure": {
-    "end": 158,
+    "end": 160,
     "file": "laws/L000999/lean/pure.lean",
-    "start": 153
+    "start": 155
    }
   },
   {
@@ -116,16 +116,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 202,
+    "end": 204,
     "file": "laws/L000999/lean/human.lean",
-    "start": 192
+    "start": 194
    },
    "name": "Lawlean.Sym.L000999.A7.N1",
    "norm_id": "A7.N1",
    "pure": {
-    "end": 165,
+    "end": 167,
     "file": "laws/L000999/lean/pure.lean",
-    "start": 160
+    "start": 162
    }
   },
   {
@@ -136,32 +136,401 @@
     "shadow": 1
    },
    "human": {
-    "end": 214,
+    "end": 216,
     "file": "laws/L000999/lean/human.lean",
-    "start": 204
+    "start": 206
    },
    "name": "Lawlean.Sym.L000999.A8.N1",
    "norm_id": "A8.N1",
    "pure": {
-    "end": 172,
+    "end": 174,
     "file": "laws/L000999/lean/pure.lean",
-    "start": 167
+    "start": 169
    }
   },
   {
    "article": "L000999",
    "human": {
-    "end": 116,
+    "end": 118,
     "file": "laws/L000999/lean/human.lean",
-    "start": 114
+    "start": 116
    },
    "name": "Lawlean.Sym.L000999.바르게살기운동조직",
    "pure": {
-    "end": 115,
+    "end": 117,
     "file": "laws/L000999/lean/pure.lean",
-    "start": 114
+    "start": 116
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "간행물": {
+   "decl": "10 10",
+   "uses": [
+    "A6.N1 act 160 192"
+   ]
+  },
+  "개인": {
+   "decl": "11 11",
+   "uses": [
+    "A3.N2 subject 136 150"
+   ]
+  },
+  "공유": {
+   "decl": "72 72",
+   "uses": []
+  },
+  "공유시설": {
+   "decl": "80 80",
+   "uses": [
+    "A4.N1 cond 144 164"
+   ]
+  },
+  "공유재산및물품관리법관계": {
+   "decl": "84 84",
+   "uses": []
+  },
+  "교부사용관리사항": {
+   "decl": "68 68",
+   "uses": []
+  },
+  "국가": {
+   "decl": "46 46",
+   "uses": [
+    "A3.N1 subject 129 138",
+    "A4.N1 subject 143 162"
+   ]
+  },
+  "국민": {
+   "decl": "94 94",
+   "uses": []
+  },
+  "국유시설": {
+   "decl": "78 78",
+   "uses": [
+    "A4.N1 cond 144 164"
+   ]
+  },
+  "국유재산법관계": {
+   "decl": "82 82",
+   "uses": []
+  },
+  "금전": {
+   "decl": "42 42",
+   "uses": []
+  },
+  "기관": {
+   "decl": "86 86",
+   "uses": []
+  },
+  "기부": {
+   "decl": "58 58",
+   "uses": []
+  },
+  "기부/1": {
+   "decl": "12 12",
+   "uses": [
+    "A3.N2 act 138 154"
+   ]
+  },
+  "내용": {
+   "uses": [
+    "A3.N1 act 131 142",
+    "A3.N2 act 138 154",
+    "A6.N1 act 160 192",
+    "A8.N1 act 174 216"
+   ]
+  },
+  "단체": {
+   "decl": "13 13",
+   "uses": [
+    "A3.N2 subject 136 150"
+   ]
+  },
+  "대상": {
+   "uses": [
+    "A1.N1 act 124 130",
+    "A3.N1 act 131 142",
+    "A3.N2 act 138 154",
+    "A5.N1 act 153 180"
+   ]
+  },
+  "대통령": {
+   "decl": "48 48",
+   "uses": []
+  },
+  "대통령령": {
+   "decl": "50 50",
+   "uses": []
+  },
+  "도모": {
+   "decl": "32 32",
+   "uses": []
+  },
+  "목적": {
+   "decl": "36 36",
+   "uses": [
+    "A1.N1 act 124 130"
+   ]
+  },
+  "무상사용허용": {
+   "decl": "76 76",
+   "uses": [
+    "A4.N1 act 145 166"
+   ]
+  },
+  "바르게살기운동": {
+   "decl": "26 26",
+   "uses": []
+  },
+  "바르게살기운동조직": {
+   "decl": "116 117",
+   "uses": [
+    "A3.N2 cond 137 152",
+    "A5.N1 subject 151 176",
+    "A6.N1 subject 158 188",
+    "A7.N1 subject 165 200",
+    "A8.N1 subject 172 212"
+   ]
+  },
+  "바르게살기운동중앙협의회": {
+   "decl": "38 38",
+   "uses": [
+    "바르게살기운동조직 - 117 118"
+   ]
+  },
+  "발간": {
+   "decl": "96 96",
+   "uses": []
+  },
+  "발간/1": {
+   "decl": "14 14",
+   "uses": [
+    "A6.N1 act 160 192"
+   ]
+  },
+  "법": {
+   "decl": "15 15",
+   "uses": [
+    "A1.N1 subject 122 126"
+   ]
+  },
+  "법인": {
+   "decl": "44 44",
+   "uses": [
+    "A3.N2 subject 136 150"
+   ]
+  },
+  "보조금": {
+   "decl": "60 60",
+   "uses": [
+    "A3.N1 act 131 142"
+   ]
+  },
+  "보조사업": {
+   "decl": "106 106",
+   "uses": [
+    "A8.N1 cond 173 214"
+   ]
+  },
+  "보조사업계획서": {
+   "decl": "100 100",
+   "uses": [
+    "A7.N1 act 167 204"
+   ]
+  },
+  "보조사업예산요구": {
+   "decl": "98 98",
+   "uses": [
+    "A7.N1 cond 166 202"
+   ]
+  },
+  "상대방": {
+   "uses": [
+    "A5.N1 act 153 180",
+    "A7.N1 act 167 204",
+    "A8.N1 act 174 216"
+   ]
+  },
+  "선도": {
+   "decl": "28 28",
+   "uses": []
+  },
+  "시행": {
+   "decl": "108 108",
+   "uses": [
+    "A8.N1 cond 173 214"
+   ]
+  },
+  "실적증명자료": {
+   "decl": "110 110",
+   "uses": [
+    "A8.N1 cond 173 214"
+   ]
+  },
+  "연구자료": {
+   "decl": "88 88",
+   "uses": [
+    "A5.N1 cond 152 178"
+   ]
+  },
+  "운영비용": {
+   "decl": "64 64",
+   "uses": [
+    "A3.N1 cond 130 140"
+   ]
+  },
+  "이": {
+   "decl": "16 16",
+   "uses": [
+    "A1.N1 subject 122 126"
+   ]
+  },
+  "이바지": {
+   "decl": "34 34",
+   "uses": []
+  },
+  "이바지/1": {
+   "decl": "17 17",
+   "uses": [
+    "A1.N1 act 124 130"
+   ]
+  },
+  "자료제공요청": {
+   "decl": "90 90",
+   "uses": [
+    "A5.N1 act 153 180"
+   ]
+  },
+  "작성": {
+   "decl": "102 102",
+   "uses": []
+  },
+  "작성/3": {
+   "decl": "18 18",
+   "uses": [
+    "A7.N1 act 167 204"
+   ]
+  },
+  "재산": {
+   "decl": "66 66",
+   "uses": [
+    "A3.N2 act 138 154"
+   ]
+  },
+  "제공대상기관": {
+   "decl": "92 92",
+   "uses": [
+    "A5.N1 cond 152 178"
+   ]
+  },
+  "제출": {
+   "decl": "104 104",
+   "uses": [
+    "A7.N1 act 167 204"
+   ]
+  },
+  "제출/1": {
+   "decl": "19 19",
+   "uses": [
+    "A8.N1 act 174 216"
+   ]
+  },
+  "지급": {
+   "decl": "54 54",
+   "uses": []
+  },
+  "지급/1": {
+   "decl": "20 20",
+   "uses": [
+    "A3.N1 act 131 142"
+   ]
+  },
+  "지방자치단체": {
+   "decl": "52 52",
+   "uses": [
+    "A3.N1 subject 129 138",
+    "A4.N1 subject 143 162"
+   ]
+  },
+  "지방자치단체장": {
+   "decl": "114 114",
+   "uses": [
+    "A7.N1 act 167 204",
+    "A8.N1 act 174 216"
+   ]
+  },
+  "지원육성": {
+   "decl": "74 74",
+   "uses": [
+    "A4.N1 act 145 166"
+   ]
+  },
+  "지원육성목적": {
+   "decl": "21 21",
+   "uses": [
+    "A3.N2 cond 137 152"
+   ]
+  },
+  "출연": {
+   "decl": "56 56",
+   "uses": []
+  },
+  "출연/1": {
+   "decl": "22 22",
+   "uses": [
+    "A3.N2 act 138 154"
+   ]
+  },
+  "출연금": {
+   "decl": "62 62",
+   "uses": [
+    "A3.N1 act 131 142"
+   ]
+  },
+  "하부조직": {
+   "decl": "40 40",
+   "uses": [
+    "바르게살기운동조직 - 117 118"
+   ]
+  },
+  "행위자": {
+   "uses": [
+    "A3.N1 act 131 142",
+    "A3.N2 act 138 154",
+    "A5.N1 act 153 180",
+    "A6.N1 act 160 192",
+    "A8.N1 act 174 216"
+   ]
+  },
+  "행정안전부장관": {
+   "decl": "112 112",
+   "uses": [
+    "A7.N1 act 167 204",
+    "A8.N1 act 174 216"
+   ]
+  },
+  "확산": {
+   "decl": "30 30",
+   "uses": []
+  },
+  "회계연도시작전": {
+   "uses": [
+    "A7.N1 cond 166 202"
+   ]
+  },
+  "회계연도종료후3개월이내": {
+   "decl": "24 24",
+   "uses": [
+    "A8.N1 act 174 216"
+   ]
+  },
+  "회계연도종료후□": {
+   "decl": "24 24",
+   "uses": [
+    "A8.N1 act 174 216"
+   ]
+  }
+ }
 }

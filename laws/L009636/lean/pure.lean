@@ -45,6 +45,10 @@ opaque Chwieopeulwonham : World → Entity → Prop
 opaque Hyeopjohada1 : World → Entity → Prop
 opaque Hunryeonsilsi3 : World → Entity → Entity → Entity → Prop
 
+opaque JeonyeokQJeon : Quantity.Value → World → Entity → Entity → Prop
+
+opaque Je1hogakmokja : World → Entity → Prop
+
 opaque Mokjeok : World → Entity → Prop
 
 opaque Chokjin : World → Entity → Entity → Prop
@@ -287,8 +291,6 @@ opaque Gieopdeungguseongwon : World → Entity → Prop
 
 opaque Daehakdeungguseongwon : World → Entity → Prop
 
-opaque Je1hogakmokja : World → Entity → Prop
-
 opaque Gyehoek : World → Entity → Prop
 
 opaque Gyehoeksihaeng : World → Entity → Entity → Prop
@@ -332,8 +334,6 @@ opaque Noryeok : World → Entity → Entity → Prop
 opaque Gunbokmujungcheongnyeon : World → Entity → Prop
 
 opaque Jedaehuchwieopbokjikinpeura : World → Entity → Entity → Prop
-
-opaque Jeonyeok3gaewoljeon : World → Entity → Entity → Prop
 
 opaque Byeongyeongnaechwieopgyoyuk : World → Entity → Prop
 
@@ -768,7 +768,7 @@ def A17.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L009636.A17"
     kind := .permission
     subject := fun w (x, i, a, e) => (Jeongbu w x)
-    cond := fun w (x, i, a, e) => ((Gunbokmujungcheongnyeon w i) ∧ (Jeonyeok3gaewoljeon w a e) ∧ Sym.Actor w a x)
+    cond := fun w (x, i, a, e) => ((Gunbokmujungcheongnyeon w i) ∧ (JeonyeokQJeon (.period { months := 3 }) w a e) ∧ Sym.Actor w a x)
     act := fun w (x, i, a, e) => (∃ e c : Entity, ((Chwieopgihoebuyeojochi w e c) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ (Byeongyeongnaechwieopgyoyuk w c))) }
 
 def A17_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
@@ -804,13 +804,15 @@ def A19.P1.I1 : SanctionB :=
     subject := fun w x => (∃ b : Entity, (Goyongnodongbujanggwan w b))
     trigger := fun w x => (Wibanja w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A19.P1.I2 : SanctionB :=
   { src := "L009636.A19.P1.I2", sort := "과태료", imposer := "고용노동부장관", mandatory := true
     subject := fun w x => (∃ b : Entity, (Goyongnodongbujanggwan w b))
     trigger := fun w x => (Banghaeja w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L009636

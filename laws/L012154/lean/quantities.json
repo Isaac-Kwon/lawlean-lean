@@ -1,0 +1,78 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "근로일수합60일이상",
+   "owner": "A18_4.N1",
+   "src": "L012154.A18_4.P1",
+   "status": "typed",
+   "stem": "근로일수합□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항사유",
+   "owner": "A22.N2",
+   "src": "L012154.A22.P2",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012154.A22.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제23조제2항정보",
+   "owner": "A24.N4",
+   "src": "L012154.A24.P2",
+   "status": "typed",
+   "stem": "□정보",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012154.A23.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제23조제2항정보",
+   "owner": "A24.N4",
+   "src": "L012154.A24.P2",
+   "status": "typed",
+   "stem": "□정보",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012154.A23.P2"
+    }
+   ]
+  }
+ ]
+}

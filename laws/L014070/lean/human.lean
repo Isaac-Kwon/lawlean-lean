@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014070
 open Lawlean Lawlean.Sym
 
-opaque «1개월» : World → Entity → Prop
-opaque «3개월» : World → Entity → Prop
 opaque «검찰총장» : World → Entity → Prop
 opaque «결과» : World → Entity → Prop
 opaque «결정/2» : World → Entity → Entity → Prop
@@ -53,6 +51,13 @@ opaque «통지/3» : World → Entity → Entity → Entity → Prop
 opaque «통지고지/1» : World → Entity → Prop
 opaque «피해자/1» : World → Entity → Prop
 opaque «피해자보호명령결정» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□항고가능» : Quantity.Value → World → Entity → Prop
+
+opaque «제3호의2조치결정» : World → Entity → Prop
+
+opaque «잠정조치제4호결정» : World → Entity → Prop
 
 opaque «특례» : World → Entity → Prop
 
@@ -202,8 +207,6 @@ opaque «병과» : World → Entity → Entity → Prop
 
 opaque «의견청취잠정» : World → Entity → Entity → Entity → Prop
 
-opaque «제3호의2조치결정» : World → Entity → Prop
-
 opaque «전자장치분리손상» : World → Entity → Entity → Prop
 
 opaque «전자장치전파변조» : World → Entity → Entity → Prop
@@ -221,10 +224,6 @@ opaque «잠정조치고지» : World → Entity → Entity → Entity → Prop
 opaque «잠정조치사실통지» : World → Entity → Entity → Entity → Prop
 
 opaque «변호인선임가능» : World → Entity → Prop
-
-opaque «제12조항고가능» : World → Entity → Prop
-
-opaque «잠정조치제4호결정» : World → Entity → Prop
 
 opaque «지정인» : World → Entity → Prop
 
@@ -480,8 +479,6 @@ opaque «국선보조인» : World → Entity → Prop
 
 opaque «피해자지원시설종사자» : World → Entity → Prop
 
-opaque «형사소송법33조1항사유» : World → Entity → Entity → Prop
-
 opaque «준용비용» : World → Entity → Entity → Prop
 def «준용비용».delegated : Delegated Unit :=
   { src := "L014070.A17_9.P3", instrument := "법률", what := "형사소송비용 등에 관한 법률 준용" }
@@ -547,14 +544,6 @@ opaque «벌금» : World → Entity → Prop
 opaque «스토킹범죄저지름» : World → Entity → Prop
 
 opaque «흉기위험물건이용» : World → Entity → Entity → Prop
-
-opaque «징역3년이하» : World → Entity → Prop
-
-opaque «벌금3천만원이하» : World → Entity → Prop
-
-opaque «징역5년이하» : World → Entity → Prop
-
-opaque «벌금5천만원이하» : World → Entity → Prop
 
 opaque «전자장치효용침해» : World → Entity → Entity → Prop
 
@@ -747,7 +736,7 @@ def A5.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사후승인신청 (x 는 검사에게 사후승인 청구를 요청하는 신청)
     cond := fun w (x, e, y) => ((«사후승인신청» w e) ∧ Sym.«상대방» w e x)
     --| 행위: 사후승인청구 (사건 e 는 e 의 상대방에 대해 긴급응급조치에 대한 사후승인을 청구함), 지방법원판사 (x 는 지방법원 판사), 48시간이내 (사건 a 에서 사건 e 까지 48시간 이내), 긴급응급조치 (x 는 사법경찰관이 취한 긴급응급조치)
-    act := fun w (x, e, y) => (∃ e2 : Entity, ((«사후승인청구/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ («지방법원판사» w y) ∧ (Sym.timely "48시간 이내" "L014070.A5.P2" w e e2) ∧ (∃ auto1 : Entity, ((«긴급응급조치» w auto1) ∧ Sym.«대상» w e2 auto1)))) }
+    act := fun w (x, e, y) => (∃ e2 : Entity, ((«사후승인청구/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ («지방법원판사» w y) ∧ (Quantity.span .le ({ hours := 48 }) w e e2) ∧ (∃ auto1 : Entity, ((«긴급응급조치» w auto1) ∧ Sym.«대상» w e2 auto1)))) }
 
 --| 스토킹범죄의 처벌 등에 관한 법률 · L014070.A5.P2 · 규범 N3 (obligation)
 def A5.N3 : NormB (Entity × Entity × Entity) :=
@@ -793,7 +782,7 @@ def A5.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 기간초과 (기간 x 가 기간 y 를 초과함)
-    act := fun w x => ¬ (∃ auto2 : Entity, ((«1개월» w auto2) ∧ («기간초과» w x auto2))) }
+    act := fun w x => ¬ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { months := 1 })) ∧ («기간초과» w x auto2))) }
 
 --| 스토킹범죄의 처벌 등에 관한 법률 · L014070.A6.P1 · 규범 N1 (obligation)
 --| y 는 스토킹행위의 상대방등 또는 그 법정대리인, 선택적 상대
@@ -999,7 +988,7 @@ def A9.N9 : NormB (Entity × Entity) :=
     --| 조건: 잠정조치제4호결정 (제1항제4호에 따른 잠정조치를 한 결정)
     cond := fun w (x, y) => («잠정조치제4호결정» w y)
     --| 행위: 잠정조치고지 (법원 x 가 y 에게 z 를 고지한다), 스토킹행위자 (x 는 스토킹을 한 사람), 변호인선임가능 (스토킹행위자가 변호인을 선임할 수 있음), 제12조항고가능 (제12조에 따라 항고할 수 있음)
-    act := fun w (x, y) => ((∃ auto8 : Entity, ((«스토킹행위자» w auto8) ∧ (∃ auto9 : Entity, ((«변호인선임가능» w auto9) ∧ («잠정조치고지» w x auto8 auto9))))) ∧ (∃ auto10 : Entity, ((«스토킹행위자» w auto10) ∧ (∃ auto11 : Entity, ((«제12조항고가능» w auto11) ∧ («잠정조치고지» w x auto10 auto11)))))) }
+    act := fun w (x, y) => ((∃ auto8 : Entity, ((«스토킹행위자» w auto8) ∧ (∃ auto9 : Entity, ((«변호인선임가능» w auto9) ∧ («잠정조치고지» w x auto8 auto9))))) ∧ (∃ auto10 : Entity, ((«스토킹행위자» w auto10) ∧ (∃ auto11 : Entity, ((«□항고가능» (.ref "L014070.A12") w auto11) ∧ («잠정조치고지» w x auto10 auto11)))))) }
 
 --| 스토킹범죄의 처벌 등에 관한 법률 · L014070.A9.P6 · 규범 N10 (obligation)
 --| 병렬 2/2; 변호인 있는 경우 변호인, 없는 경우 법정대리인 또는 지정인
@@ -1021,9 +1010,9 @@ def A9.N11 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, y) => («법원» w x)
     --| 조건: 잠정조치기간 (잠정조치 x 의 기간이 y 를 초과할 수 없다)
-    cond := fun w (x, y) => (∃ auto12 : Entity, ((«3개월» w auto12) ∧ («잠정조치기간» w y auto12)))
+    cond := fun w (x, y) => (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { months := 3 })) ∧ («잠정조치기간» w y auto12)))
     --| 행위: 잠정조치기간 (잠정조치 x 의 기간이 y 를 초과할 수 없다)
-    act := fun w (x, y) => (∃ auto13 : Entity, ((«3개월» w auto13) ∧ («잠정조치기간» w y auto13)))
+    act := fun w (x, y) => (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { months := 3 })) ∧ («잠정조치기간» w y auto13)))
     --| 면제: 잠정조치기간연장 (법원 x 가 피해자 보호를 위해 잠정조치 y 기간을 결정으로 연장할 수 있다 (두 차례, 각 3개월 범위)), 피해자보호필요 (법원이 피해자 보호를 위해 필요하다고 인정함)
     exempt := fun w (x, y) => (∃ e : Entity, ((«잠정조치기간연장» w e x y) ∧ (OT.evaluative "피해자의 보호를 위하여 필요하다고 인정하는 경우" "L014070.A17_6.P2" w y))) }
 
@@ -1182,7 +1171,7 @@ def A13.N2 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 항고장 (x 는 항고장), 제출 (사건 e 에서 x 가 대상 y 를 상대방 z 에게 제출함), 의견서 (x 는 의견서), 기록 (x 는 사건 기록), 항고법원 (x 는 항고법원)
     cond := fun w (x, f, c, e, a, g) => (∃ e0 h : Entity, ((«항고장» w f) ∧ («제출» w e0 f x) ∧ («의견서» w g) ∧ («기록» w h) ∧ («항고법원» w c)))
     --| 행위: 첨부 (사건 e 에서 x 가 y 를 z 에 첨부함), 3일이내 (사건 a 로부터 사건 e 까지 3일 이내), 송부 (사건 e 에서 x 가 대상 y 를 상대방 z 에게 보냄)
-    act := fun w (x, f, c, e, a, g) => (∃ h : Entity, (∃ e1 a : Entity, ((«첨부» w e1 g f) ∧ Sym.«행위자» w e1 x ∧ (Sym.timely "3일 이내에" "L014070.A13.P2" w a e1) ∧ («송부» w e h c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c))) }
+    act := fun w (x, f, c, e, a, g) => (∃ h : Entity, (∃ e1 a : Entity, ((«첨부» w e1 g f) ∧ Sym.«행위자» w e1 x ∧ (Quantity.span .le ({ days := 3 }) w a e1) ∧ («송부» w e h c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c))) }
 
 --| 스토킹범죄의 처벌 등에 관한 법률 · L014070.A14.P1 · 규범 N1 (obligation)
 --| 결정으로 기각 (수단: 결정)
@@ -1532,7 +1521,7 @@ def A17_9.N2 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, y) => («법원» w x)
     --| 조건: 스토킹행위자 (x 는 스토킹을 한 사람), 형사소송법33조1항사유
-    cond := fun w (x, y) => ((«스토킹행위자» w y) ∧ (∃ j : Entity, («형사소송법33조1항사유» w j y)))
+    cond := fun w (x, y) => ((«스토킹행위자» w y) ∧ (∃ j : Entity, («□사유» (.ref "L001671.A33.P1") w j y)))
     --| 행위: 변호사 (x 는 변호사)
     act := fun w (x, y) => (∃ e : Entity, ((«선정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e y ∧ («변호사» w y)))
     --| 면제: 직권 (x 는 법원의 직권 (당사자의 신청 없이))
@@ -1628,7 +1617,8 @@ def A18.P2 : SanctionB :=
     --| 부과 요건: 흉기위험물건이용 (x 가 흉기 또는 그 밖의 위험한 물건 y 를 휴대하거나 이용함)
     trigger := fun w x => (∃ y : Entity, («흉기위험물건이용» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 스토킹범죄의 처벌 등에 관한 법률 · L014070.A20.P1 · 형벌 (필수, 법원)
 def A20.P1 : SanctionB :=
@@ -1658,7 +1648,8 @@ def A20.P3 : SanctionB :=
     --| 부과 요건: 긴급응급조치불이행 (x 가 긴급응급조치를 이행하지 아니함 (사후승인 예외 제외)), 사후승인예외 (x 는 검사의 사후승인 청구 미실시 또는 판사의 승인 불허 경우)
     trigger := fun w x => ((«긴급응급조치불이행» w x) ∧ ¬ («사후승인예외» w x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 스토킹범죄의 처벌 등에 관한 법률 · L014070.A20.P4.I1 · 과태료 (필수, 법원)
 def A20.P4.I1 : SanctionB :=
@@ -1668,7 +1659,8 @@ def A20.P4.I1 : SanctionB :=
     --| 부과 요건: 이수명령불이행 (x 가 경고 후에도 정당한 사유 없이 이수명령 이행 지시를 따르지 아니함), 벌금형병과 (x 에 대해 벌금형이 병과된 경우)
     trigger := fun w x => ((«이수명령불이행» w x) ∧ («벌금형병과» w x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 스토킹범죄의 처벌 등에 관한 법률 · L014070.A20.P4.I2 · 형벌 (필수, 법원)
 def A20.P4.I2 : SanctionB :=
@@ -1678,6 +1670,7 @@ def A20.P4.I2 : SanctionB :=
     --| 부과 요건: 이수명령불이행 (x 가 경고 후에도 정당한 사유 없이 이수명령 이행 지시를 따르지 아니함), 실형병과 (x 에 대해 징역형의 실형이 병과된 경우)
     trigger := fun w x => ((«이수명령불이행» w x) ∧ («실형병과» w x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L014070

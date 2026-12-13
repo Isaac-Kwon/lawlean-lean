@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000061
 open Lawlean Lawlean.Sym
 
-opaque «20일이내» : World → Entity → Prop
-opaque «5년마다» : World → Entity → Prop
-opaque «60일이내» : World → Entity → Prop
 opaque «N1에따른보조또는융자» : World → Entity → Entity → Prop
 opaque «개최/1» : World → Entity → Prop
 opaque «거부방해/3» : World → Entity → Entity → Entity → Prop
@@ -95,6 +92,8 @@ opaque «허가취소/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의요청/1» : World → Entity → Prop
 opaque «효율적시행필요» : World → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -913,7 +912,7 @@ def A4_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 기본계획 (x 는 기본계획)
     cond := fun w (x, i) => ((«기본계획» w i) ∧ («수립» w x i))
     --| 행위: 검토 (e 는 해양수산부장관 x 가 항목 y 를 검토하는 사건)
-    act := fun w (x, i) => (∃ e : Entity, ((«검토/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto1 : Entity, ((«5년마다» w auto1) ∧ («기한» w e auto1))))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«검토/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto1 : Entity, ((«□마다» (.period { years := 5 }) w auto1) ∧ («기한» w e auto1))))) }
 
 --| 신항만건설 촉진법 · L000061.A4_2.P2 · 규범 N2 (permission)
 --| 제1항 검토결과 및 경제상황 변동이 각 호의 조건을 이룸
@@ -1243,7 +1242,7 @@ def A8.N20 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k, y) => («승인신청받음» w x k)
     --| 행위: 승인여부통보 (e 는 해양수산부장관 x 가 신청 k 에 대하여 승인 여부 또는 처리지연사유를 y 에게 통보하는 사건), 처리기간 (x 는 연장된 승인 신청의 처리기간(i 에 대하여))
-    act := fun w (x, k, y) => (∃ e : Entity, ((«승인여부통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ (∃ auto3 : Entity, ((«60일이내» w auto3) ∧ («처리기간» w k auto3))))) }
+    act := fun w (x, k, y) => (∃ e : Entity, ((«승인여부통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.bound .le (.period { days := 60 }))) ∧ («처리기간» w k auto3))))) }
 
 --| 신항만건설 촉진법 · L000061.A8.P8 · 규범 N22 (permission)
 def A8.N22 : NormB (Entity × Entity) :=
@@ -1254,7 +1253,7 @@ def A8.N22 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k) => («처리지연사유통보» w x k)
     --| 행위: 처리기간연장 (e 는 해양수산부장관 x 가 승인 처리 기간 k 를 20일의 범위에서 연장하는 사건), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, k) => (∃ e : Entity, ((«처리기간연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ auto4 : Entity, ((«20일이내» w auto4) ∧ («기간/2» w k auto4))))) }
+    act := fun w (x, k) => (∃ e : Entity, ((«처리기간연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.bound .le (.period { days := 20 }))) ∧ («기간/2» w k auto4))))) }
 
 --| 신항만건설 촉진법 · L000061.A9.P1 · 규범 N1 (declaration)
 --| 미리 협의한 사항에 한해 인허가가 있은 것으로 봄; 조건 미완결
@@ -1873,7 +1872,8 @@ def A24.N1 : SanctionB :=
     --| 부과 요건: 위반하다 (x 가 의무 y 를 위반한다)
     trigger := fun w x => (∃ e : Entity, («위반하다» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 신항만건설 촉진법 · L000061.A26 · 과태료 (필수, 해양수산부장관)
 def A26 : SanctionB :=
@@ -1883,7 +1883,8 @@ def A26 : SanctionB :=
     --| 부과 요건: 거부방해 (x 가 사건 e 에서 사업시행자의 행위 c 를 정당한 사유 없이 거부하거나 방해함), 사업시행행위 (c 는 사업시행자 y 가 제15조제1항에 따라 하는 행위(조사·측량, 토지 출입·일시 사용, 장애물 변경·제거)), 사업시행자 (신항만건설사업을 시행하는 자), 정당한사유 (정당한 사유)
     trigger := fun w x => (∃ e c y : Entity, ((«거부방해/3» w e x c) ∧ («사업시행행위» w c y) ∧ («사업시행자» w y) ∧ ¬ (Sym.evaluative2 "정당한 사유" "L000061.A3.P8" w e x)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 신항만건설 촉진법 · L000061 · 간주 «항만기본계획변경 및 고시»
 def A3.P6 : Deeming :=

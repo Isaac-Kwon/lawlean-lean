@@ -1,0 +1,154 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "index": 1,
+  "ref_unresolved": 1,
+  "typed": 5,
+  "typed_denotes": 3,
+  "typed_generic": 2,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A36.P1",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L012226.A36.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "제33조",
+   "owner": "def:자료제공요청업무",
+   "src": "L012226.A34_4.I1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012226.A33"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "제34조의2",
+   "owner": "def:금융정보요청업무",
+   "src": "L012226.A34_4.I2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012226.A34_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "10조원",
+   "owner": "A19.N1",
+   "reason": "digits not understood: '10'",
+   "src": "L012226.A19.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2분의1이상",
+   "owner": "A19.N2",
+   "src": "L012226.A19.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 2,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A29.N1",
+   "src": "L012226.A29.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항제2호적립",
+   "owner": "A29.N2",
+   "src": "L012226.A29.P2",
+   "status": "typed",
+   "stem": "□적립",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012226.A29.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항제3호적립",
+   "owner": "A29.N2",
+   "src": "L012226.A29.P2",
+   "status": "typed",
+   "stem": "□적립",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012226.A29.P1.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "상법제292조",
+   "owner": "A30.N1",
+   "ref": {
+    "art": 292,
+    "law_unresolved": true
+   },
+   "src": "L012226.A30",
+   "status": "ref_unresolved"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "지방재정법제17조제1항지출가능",
+   "owner": "A10.N1",
+   "src": "L012225.A10",
+   "status": "typed",
+   "stem": "□지출가능",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001652.A17.P1"
+    }
+   ]
+  }
+ ]
+}

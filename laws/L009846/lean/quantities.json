@@ -1,0 +1,303 @@
+{
+ "counts": {
+  "index": 1,
+  "ref_unresolved": 1,
+  "typed": 15,
+  "typed_denotes": 3,
+  "typed_generic": 7,
+  "typed_span": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따른면허신청자",
+   "owner": "A5.N3",
+   "src": "L009846.A5.P2",
+   "status": "typed",
+   "stem": "□에따른면허신청자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009846.A5.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3일이내",
+   "owner": "A9.N6",
+   "src": "L009846.A9.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "시행전1주",
+   "owner": "A9.N7",
+   "src": "L009846.A9.P5",
+   "status": "typed",
+   "stem": "시행전□",
+   "values": [
+    {
+     "t": "period",
+     "weeks": 1
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "시행전3일",
+   "owner": "A9_2.N2",
+   "src": "L009846.A9_2.P2",
+   "status": "typed",
+   "stem": "시행전□",
+   "values": [
+    {
+     "days": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3일이내",
+   "owner": "A11.N4",
+   "src": "L009846.A11.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "기한3일이내",
+   "owner": "A12.N4",
+   "src": "L009846.A12.P4",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3일이내",
+   "owner": "A13.N3",
+   "src": "L009846.A13.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6개월",
+   "owner": "A15.N2",
+   "src": "L009846.A15.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "상법135조",
+   "owner": "A24.N1",
+   "ref": {
+    "art": 135,
+    "law_unresolved": true
+   },
+   "src": "L009846.A24.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항보고서",
+   "owner": "A25_6.N2",
+   "src": "L009846.A25_6.P2",
+   "status": "typed",
+   "stem": "□보고서",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009846.A25_6.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "1개월이내",
+   "owner": "A38.N1",
+   "src": "L009846.A38",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수120",
+   "owner": "A44_2.N1",
+   "src": "L009846.A44_2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "10년이내",
+   "owner": "A46_2.N1",
+   "src": "L009846.A46_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "국유재산법35조적용",
+   "owner": "A46_2.N1",
+   "src": "L009846.A46_2.P1",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001598.A35"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "10년이내",
+   "owner": "A46_2.N2",
+   "src": "L009846.A46_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "1회한정",
+   "owner": "A46_2.N2",
+   "src": "L009846.A46_2.P2",
+   "status": "typed",
+   "stem": "□한정",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "국유재산법30조2항적용",
+   "owner": "A46_2.N3",
+   "src": "L009846.A46_2.P3",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001598.A30.P2"
+    }
+   ]
+  }
+ ]
+}

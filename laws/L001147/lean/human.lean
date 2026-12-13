@@ -13,9 +13,10 @@ opaque «알선/1» : World → Entity → Prop
 opaque «영리목적/1» : World → Entity → Prop
 opaque «이기» : World → Entity → Prop
 opaque «이선» : World → Entity → Prop
-opaque «제3조제1항행위» : World → Entity → Prop
 opaque «지체없이» : World → Entity → Prop
 opaque «통보» : World → Entity → Prop
+
+opaque «□행위» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -161,7 +162,7 @@ def A3.N2 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: -
-    cond := fun w x => («제3조제1항행위» w x)
+    cond := fun w x => («□행위» (.ref "L001147.A3.P1") w x)
     --| 행위: 처벌 (x 를 처벌한다 (미수범 처벌 근거)), 미수범도 (x 는 제1항 행위의 미수범이다)
     act := fun w x => ((«처벌» w x) ∧ («미수범도» w x)) }
 
@@ -244,7 +245,8 @@ def A3.P3 : SanctionB :=
     --| 부과 요건: 예비 (x 는 범죄의 예비), 음모 (x 는 범죄의 음모)
     trigger := fun w x => ((«예비» w x) ∨ («음모» w x))
     capOk := fun w x m => ((«징역형» w x) → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 밀항단속법 · L001147.A4.P1 · 형벌 (필수, 법원)
 def A4.P1 : SanctionB :=
@@ -254,7 +256,8 @@ def A4.P1 : SanctionB :=
     --| 부과 요건: 알선 (x 가 사건 e 에서 제3조제1항의 행위를 알선한다), 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐))
     trigger := fun w x => (∃ b : Entity, (∃ e a : Entity, ((«알선/1» w e) ∧ Sym.«행위자» w e a ∧ Sym.«대상» w e b ∧ («행위» w b))))
     capOk := fun w x m => (True → m ≤ 3000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 밀항단속법 · L001147.A4.P2 · 형벌 (필수, 법원)
 def A4.P2 : SanctionB :=
@@ -264,6 +267,7 @@ def A4.P2 : SanctionB :=
     --| 부과 요건: 알선 (x 가 사건 e 에서 제3조제1항의 행위를 알선한다), 영리목적 (사건 e 가 영리를 목적으로 한 것이다 (x 가 행위자)), 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐))
     trigger := fun w x => (∃ b : Entity, (∃ e a : Entity, ((«알선/1» w e) ∧ Sym.«행위자» w e a ∧ («영리목적» w e a) ∧ Sym.«대상» w e b ∧ («행위» w b))))
     capOk := fun w x m => (True → m ≤ 5000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 end Lawlean.Sym.L001147

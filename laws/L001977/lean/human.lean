@@ -42,6 +42,8 @@ opaque «통보/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «회의소집/1» : World → Entity → Prop
 
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
@@ -161,10 +163,6 @@ opaque «개의» : World → Entity → Entity → Prop
 opaque «의결» : World → Entity → Entity → Prop
 
 opaque «출석» : World → Entity → Entity → Prop
-
-opaque «3분의2이상» : World → Entity → Entity → Prop
-
-opaque «2분의1이상» : World → Entity → Entity → Prop
 
 opaque «위임» : World → Entity → Prop
 
@@ -545,7 +543,7 @@ def A7.N4 : NormB (Entity × Entity) :=
     --| 조건: 재적위원 (x 는 위원회 y 의 재적위원이다)
     cond := fun w (x, e) => (∃ y : Entity, («재적위원» w y x))
     --| 행위: 개의 (사건 e 는 위원회 회의 x 를 개의하는 행위), 3분의2이상 (사건 e 의 수 x 가 재적/출석 인원의 3분의 2 이상임)
-    act := fun w (x, e) => (∃ z : Entity, ((«개의» w e z) ∧ Sym.«행위자» w e x ∧ («3분의2이상» w e z))) }
+    act := fun w (x, e) => (∃ z : Entity, ((«개의» w e z) ∧ Sym.«행위자» w e x ∧ («□» (.bound .ge (.ratio (mkRat 2 3))) w e z))) }
 
 --| 경제사회노동위원회법 · L001977.A7.P3 · 규범 N5 (power)
 def A7.N5 : NormB (Entity × Entity) :=
@@ -556,7 +554,7 @@ def A7.N5 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 의결 (사건 e 는 위원회 회의 x 가 안건 c 를 의결하는 행위), 3분의2이상 (사건 e 의 수 x 가 재적/출석 인원의 3분의 2 이상임)
-    act := fun w (x, e) => ((«의결» w e x) ∧ Sym.«행위자» w e x ∧ («3분의2이상» w e x)) }
+    act := fun w (x, e) => ((«의결» w e x) ∧ Sym.«행위자» w e x ∧ («□» (.bound .ge (.ratio (mkRat 2 3))) w e x)) }
 
 --| 경제사회노동위원회법 · L001977.A7.P4 · 규범 N6 (obligation)
 def A7.N6 : NormB (Entity × Entity) :=
@@ -567,7 +565,7 @@ def A7.N6 : NormB (Entity × Entity) :=
     --| 조건: 의결 (사건 e 는 위원회 회의 x 가 안건 c 를 의결하는 행위)
     cond := fun w (x, e) => («의결» w e x)
     --| 행위: 근로자대표위원 (x 는 근로자를 대표하는 위원), 사용자대표위원 (x 는 사용자를 대표하는 위원), 정부대표위원 (x 는 정부를 대표하는 위원), 출석 (사건 e 는 개체 x 가 회의에 출석하는 행위), 2분의1이상 (사건 e 의 수 x 가 해당 대표 위원의 2분의 1 이상임)
-    act := fun w (x, e) => (∀ y : Entity, (((«근로자대표위원/2» w y x) ∨ («사용자대표위원/2» w y x) ∨ («정부대표위원/2» w y x)) → (∃ e2 : Entity, ((«출석» w e2 y) ∧ («2분의1이상» w e2 y))))) }
+    act := fun w (x, e) => (∀ y : Entity, (((«근로자대표위원/2» w y x) ∨ («사용자대표위원/2» w y x) ∨ («정부대표위원/2» w y x)) → (∃ e2 : Entity, ((«출석» w e2 y) ∧ («□» (.bound .ge (.ratio (mkRat 1 2))) w e2 y))))) }
 
 --| 경제사회노동위원회법 · L001977.A8.P1.I1 · 규범 N1 (constitutive)
 --| 목록 항목 1호: 처리 사항은 별도 슬롯 N1 이 아니라 N1 의 목적 절

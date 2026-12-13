@@ -8,8 +8,6 @@ namespace Lawlean.Sym.L009873
 open Lawlean Lawlean.Sym
 
 opaque «1세대1주택자간주/1» : World → Entity → Prop
-opaque «5억원» : World → Entity → Prop
-opaque «80억원» : World → Entity → Prop
 opaque «경정» : World → Entity → Prop
 opaque «경정또는재경정» : World → Entity → Prop
 opaque «고지됨» : World → Entity → Entity → Prop
@@ -53,6 +51,9 @@ opaque «토지분종합합산세액/1» : World → Entity → Prop
 opaque «토지에대한종합부동산세» : World → Entity → Prop
 opaque «통지/1» : World → Entity → Prop
 opaque «회신/1» : World → Entity → Prop
+
+opaque «공시가격□» : Quantity.Value → World → Entity → Prop
+opaque «반기종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -206,8 +207,6 @@ opaque «초과세액» : World → Entity → Entity → Prop
 
 opaque «법인으로보는단체» : World → Entity → Prop
 
-opaque «제9조제2항제3호적용» : World → Entity → Prop
-
 opaque «대통령령으로정한세액» : World → Entity → Entity → Prop
 def «대통령령으로정한세액».delegated : Delegated Unit :=
   { src := "L009873.A10", instrument := "대통령령", what := "주택에 대한 총세액상당액의 계산 방법" }
@@ -265,10 +264,6 @@ opaque «토지소유» : World → Entity → Entity → Prop
 opaque «국내소재» : World → Entity → Prop
 
 opaque «공시가격합계» : World → Entity → Entity → Nat
-
-opaque «공시가격5억초과» : World → Entity → Prop
-
-opaque «공시가격80억초과» : World → Entity → Prop
 
 opaque «종합부동산세납부의무» : World → Entity → Entity → Prop
 
@@ -433,10 +428,6 @@ opaque «허가» : World → Entity → Entity → Prop
 opaque «요건충족» : World → Entity → Entity → Prop
 
 opaque «1세대1주택자» : World → Entity → Prop
-
-opaque «만60세이상» : World → Entity → Prop
-
-opaque «보유5년이상» : World → Entity → Entity → Prop
 
 opaque «소득기준충족» : World → Entity → Prop
 
@@ -803,7 +794,7 @@ def A12.N1 : NormB (Entity × Entity) :=
     --| 주체: 재산세납세의무자 (x 는 토지분 재산세의 납세의무자)
     subject := fun w (x, t) => («재산세납세의무자» w x)
     --| 조건: 과세기준일현재 (x 는 과세기준일 현재 토지분 재산세의 납세의무자이다), 토지소유 (x 가 토지 t 를 소유한다), 토지 (x 는 토지), 종합합산과세대상 (토지 t 가 종합합산과세대상이다), 공시가격5억초과 (x 의 종합합산 과세대상토지 공시가격 합계가 5억원을 초과한다), 별도합산과세대상 (토지 t 가 별도합산과세대상이다), 공시가격80억초과 (x 의 별도합산 과세대상토지 공시가격 합계가 80억원을 초과한다)
-    cond := fun w (x, t) => ((«과세기준일현재» w x) ∧ («토지소유» w x t) ∧ («토지» w t) ∧ (((«종합합산과세대상» w t) ∧ («공시가격5억초과» w x)) ∨ ((«별도합산과세대상» w t) ∧ («공시가격80억초과» w x))))
+    cond := fun w (x, t) => ((«과세기준일현재» w x) ∧ («토지소유» w x t) ∧ («토지» w t) ∧ (((«종합합산과세대상» w t) ∧ («공시가격□» (.bound .gt (.money 500000000)) w x)) ∨ ((«별도합산과세대상» w t) ∧ («공시가격□» (.bound .gt (.money 8000000000)) w x))))
     --| 행위: 종합부동산세납부의무 (x 가 토지 t 에 대한 종합부동산세를 납부할 의무를 진다)
     act := fun w (x, t) => («종합부동산세납부의무» w x t) }
 
@@ -843,7 +834,7 @@ def A13.N1 : NormB (Entity × Entity) :=
     --| 조건: 종합합산과세대상토지 (x 는 종합합산과세대상인 토지), 소유 (x 가 주택 또는 토지 i 를 소유한다)
     cond := fun w (x, m) => (∃ t : Entity, ((«종합합산과세대상토지» w t) ∧ («소유» w x t)))
     --| 행위: 과세표준 (x 는 종합부동산세의 과세표준 금액), 공시가격합산 (x 의 과세대상토지 공시가격을 합산한 금액이 y), 공제액 (y 는 금액에서 공제되는 금액 (5억원 또는 80억원)), 공정시장가액비율
-    act := fun w (x, m) => (∃ d r s : Entity, ((«과세표준» w m) ∧ («공시가격합산» w x s) ∧ (∃ auto2 : Entity, ((«5억원» w auto2) ∧ («공제액» w auto2 d))) ∧ («공정시장가액비율» w r m))) }
+    act := fun w (x, m) => (∃ d r s : Entity, ((«과세표준» w m) ∧ («공시가격합산» w x s) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.money 500000000)) ∧ («공제액» w auto2 d))) ∧ («공정시장가액비율» w r m))) }
 
 --| 종합부동산세법 · L009873.A13.P2 · 규범 N2 (constitutive)
 --| 과세표준 = (공시가격 합산 − 80억원) × 공정시장가액비율 (대통령령)
@@ -855,7 +846,7 @@ def A13.N2 : NormB (Entity × Entity) :=
     --| 조건: 별도합산과세대상토지 (x 는 별도합산과세대상인 토지), 소유 (x 가 주택 또는 토지 i 를 소유한다)
     cond := fun w (x, m) => (∃ t : Entity, ((«별도합산과세대상토지» w t) ∧ («소유» w x t)))
     --| 행위: 과세표준 (x 는 종합부동산세의 과세표준 금액), 공시가격합산 (x 의 과세대상토지 공시가격을 합산한 금액이 y), 공제액 (y 는 금액에서 공제되는 금액 (5억원 또는 80억원)), 공정시장가액비율
-    act := fun w (x, m) => (∃ d r s : Entity, ((«과세표준» w m) ∧ («공시가격합산» w x s) ∧ (∃ auto3 : Entity, ((«80억원» w auto3) ∧ («공제액» w auto3 d))) ∧ («공정시장가액비율» w r m))) }
+    act := fun w (x, m) => (∃ d r s : Entity, ((«과세표준» w m) ∧ («공시가격합산» w x s) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.money 8000000000)) ∧ («공제액» w auto3 d))) ∧ («공정시장가액비율» w r m))) }
 
 --| 종합부동산세법 · L009873.A14.P1 · 규범 N1 (constitutive)
 --| 세율표 구간 3개 내용은 원문 표 참조
@@ -1185,7 +1176,7 @@ def A21.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 부과자료 (x 는 「지방세법」에 따른 재산세 부과자료)
     cond := fun w (x, d, e) => («부과자료» w d)
     --| 행위: 통보 (e 는 통보 행위 사건), 반기종료후10일이내 (사건 a 로부터 사건 e 까지 반기 종료 후 10일 이내)
-    act := fun w (x, d, e) => (∃ y : Entity, (∃ e : Entity, ((«통보» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e d ∧ (Sym.timely "해당 반기의 종료일부터 10일 이내" "L009873.A21.P1" w d e)))) }
+    act := fun w (x, d, e) => (∃ y : Entity, (∃ e : Entity, ((«통보» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e d ∧ («반기종료후□» (.bound .le (.period { days := 10 })) w d e)))) }
 
 --| 종합부동산세법 · L009873.A21.P6 · 규범 N6 (permission)
 --| [병렬 1/2] 관련기관장 y
@@ -1233,7 +1224,7 @@ def A22.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 의견조회요청 (사건 k 는 시장ㆍ군수 x 에게 전달된 의견조회 요청), 의견조회 (c 는 사건 k 로 과세물건 소재지 관할 시장ㆍ군수에게 요청되는 의견조회)
     cond := fun w (x, y, k, a) => ((«의견조회요청» w k x) ∧ («의견조회/1» w k) ∧ («인지» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k)
     --| 행위: 회신 (사건 e 는 의견조회 k 에 대한 회신 행위), 20일이내 (의견조회 요청을 받은 날부터 20일 이내에), 대통령령정함
-    act := fun w (x, y, k, a) => (∃ e c : Entity, ((«회신/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Sym.timely "의견조회 요청을 받은 날부터 20일 이내에" "L009873.A22.P2" w a e) ∧ («대통령령정함» w e))) }
+    act := fun w (x, y, k, a) => (∃ e c : Entity, ((«회신/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 20 }) w a e) ∧ («대통령령정함» w e))) }
 
 --| 종합부동산세법 · L009873.A23 · 규범 N1 (power)
 --| 각 호의 상대 y 는 선택적(any_of); 행위 세 가지(질문·조사·제출명령)는 병렬 선택

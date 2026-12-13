@@ -58,6 +58,8 @@ opaque «통보» : World → Entity → Prop
 opaque «필요» : World → Entity → Prop
 opaque «필요최소한업무» : World → Entity → Entity → Prop
 
+opaque «총채권액□동의» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «법률» : World → Entity → Prop
@@ -82,15 +84,9 @@ opaque «위임금융회사» : World → Entity → Prop
 def «위임금융회사».delegated : Delegated Unit :=
   { src := "L011986.A2.I1.S9", instrument := "대통령령", what := "그 밖에 다른 법률에 따라 금융업무를 하는 회사로서 대통령령으로 정하는 회사" }
 
-opaque «제4조요건» : World → Entity → Prop
-
 opaque «이법발행» : World → Entity → Prop
 
 opaque «자산집합» : World → Entity → Prop
-
-opaque «제5조구성» : World → Entity → Prop
-
-opaque «제6조등록» : World → Entity → Prop
 
 opaque «사채» : World → Entity → Entity → Prop
 
@@ -545,8 +541,6 @@ opaque «사유해소» : World → Entity → Prop
 opaque «분리» : World → Entity → Entity → Prop
 
 opaque «금융산업구조개선조치» : World → Entity → Prop
-
-opaque «총채권액100분의75이상동의» : World → Entity → Entity → Prop
 
 opaque «관련계약» : World → Entity → Entity → Prop
 
@@ -1545,7 +1539,7 @@ def A22.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 금융위원회 (x 는 금융위원회)
     subject := fun w (x, y, k, e) => («금융위원회» w x)
     --| 조건: 이중상환청구권부채권 (x 는 이중상환청구권부 채권), 총채권액100분의75이상동의 (채권자 y 가 채권 x 총채권액(상환 제외)의 100분의 75 이상을 보유하여 동의함)
-    cond := fun w (x, y, k, e) => ((«이중상환청구권부채권» w k) ∧ («총채권액100분의75이상동의» w k y))
+    cond := fun w (x, y, k, e) => ((«이중상환청구권부채권» w k) ∧ («총채권액□동의» (.bound .ge (.ratio (mkRat 75 100))) w k y))
     --| 행위: 적격발행기관이전 (사건 e 는 계약을 다른 적격 발행기관에 이전하도록 명령하는 것)
     act := fun w (x, y, k, e) => (∃ e2 : Entity, ((«적격발행기관이전» w e2 x) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 k)) }
 
@@ -1583,7 +1577,8 @@ def A24.P1 : SanctionB :=
     --| 부과 요건: 금융거래정보위반 (x 가 금융거래정보를 목적 외 용도로 사용·제공·누설함)
     trigger := fun w x => («금융거래정보위반» w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 이중상환청구권부 채권 발행에 관한 법률 · L011986.A24.P2.I1 · 형벌 (필수, 법원)
 def A24.P2.I1 : SanctionB :=
@@ -1593,7 +1588,8 @@ def A24.P2.I1 : SanctionB :=
     --| 부과 요건: 등록신청서류거짓작성 (x 가 등록신청서류를 거짓으로 작성함)
     trigger := fun w x => («등록신청서류거짓작성» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 이중상환청구권부 채권 발행에 관한 법률 · L011986.A24.P2.I2 · 형벌 (필수, 법원)
 def A24.P2.I2 : SanctionB :=
@@ -1603,7 +1599,8 @@ def A24.P2.I2 : SanctionB :=
     --| 부과 요건: 기초자산구분관리위반 (x 가 기초자산집합을 다른 자산과 구분하여 관리하지 아니함)
     trigger := fun w x => («기초자산구분관리위반» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 이중상환청구권부 채권 발행에 관한 법률 · L011986.A24.P2.I3 · 형벌 (필수, 법원)
 def A24.P2.I3 : SanctionB :=
@@ -1613,7 +1610,8 @@ def A24.P2.I3 : SanctionB :=
     --| 부과 요건: 감시인구분관리위반 (x 가 기초자산집합을 감시인의 고유재산과 구분하여 관리하지 아니함)
     trigger := fun w x => («감시인구분관리위반» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 이중상환청구권부 채권 발행에 관한 법률 · L011986.A24.P2.I4 · 형벌 (필수, 법원)
 def A24.P2.I4 : SanctionB :=
@@ -1623,7 +1621,8 @@ def A24.P2.I4 : SanctionB :=
     --| 부과 요건: 기초자산처분담보위반 (x 가 기초자산집합을 처분하거나 담보로 제공함)
     trigger := fun w x => («기초자산처분담보위반» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 이중상환청구권부 채권 발행에 관한 법률 · L011986.A24.P2.I5 · 형벌 (필수, 법원)
 def A24.P2.I5 : SanctionB :=
@@ -1633,7 +1632,8 @@ def A24.P2.I5 : SanctionB :=
     --| 부과 요건: 업무개선명령불이행 (x 가 업무개선명령을 이행하지 아니함)
     trigger := fun w x => («업무개선명령불이행» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 이중상환청구권부 채권 발행에 관한 법률 · L011986 · 과태료 (필수, 금융위원회)
 def A26.P1.I1 : SanctionB :=

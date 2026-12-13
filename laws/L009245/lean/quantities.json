@@ -1,0 +1,240 @@
+{
+ "counts": {
+  "ordinal": 2,
+  "ref_unresolved": 3,
+  "typed": 11,
+  "typed_generic": 11
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3조범죄",
+   "owner": "A8.N1",
+   "src": "L009245.A8.P1",
+   "status": "typed",
+   "stem": "□범죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009245.A3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3조범죄",
+   "owner": "A8.N1",
+   "src": "L009245.A8.P1",
+   "status": "typed",
+   "stem": "□범죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009245.A3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4조범죄",
+   "owner": "A8.N1",
+   "src": "L009245.A8.P1",
+   "status": "typed",
+   "stem": "□범죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009245.A4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3조범죄",
+   "owner": "A8.N1",
+   "src": "L009245.A8.P1",
+   "status": "typed",
+   "stem": "□범죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009245.A3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4조범죄",
+   "owner": "A8.N1",
+   "src": "L009245.A8.P1",
+   "status": "typed",
+   "stem": "□범죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009245.A4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4조단서해당",
+   "owner": "A9.N1",
+   "src": "L009245.A9.P1",
+   "status": "typed",
+   "stem": "□단서해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009245.A4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2조제6호각목의죄",
+   "owner": "A14.N1",
+   "src": "L009245.A14.P1",
+   "status": "typed",
+   "stem": "□각목의죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009245.A2.I6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2조제6호마목·바목의죄",
+   "owner": "A14.N2",
+   "src": "L009245.A14.P2",
+   "status": "typed",
+   "stem": "□·바목의죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009245.A2.I6.S5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제16조의청구를하려는",
+   "owner": "A17.N1",
+   "src": "L009245.A17.P1",
+   "status": "typed",
+   "stem": "□의청구를하려는",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009245.A16"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제16조청구",
+   "owner": "A19.N1",
+   "src": "L009245.A19",
+   "status": "typed",
+   "stem": "□청구",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009245.A16"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "결정제20조",
+   "owner": "A21.N1",
+   "src": "L009245.A21",
+   "status": "typed",
+   "stem": "결정□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009245.A20"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제6호바목범죄",
+   "owner": "A22.N2",
+   "ref": {
+    "item": 6,
+    "sub": "바"
+   },
+   "src": "L009245.A22.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자참가",
+   "owner": "A23.N1",
+   "src": "L009245.A23.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "마약특례법23조32조",
+   "owner": "A23.N1",
+   "ref": {
+    "art": 23,
+    "law_unresolved": true
+   },
+   "src": "L009245.A23.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제1심재판",
+   "owner": "A23.N1",
+   "src": "L009245.A23.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "부패특례법6조",
+   "owner": "A23.N2",
+   "ref": {
+    "art": 6,
+    "law_unresolved": true
+   },
+   "src": "L009245.A23.P2",
+   "status": "ref_unresolved"
+  }
+ ]
+}

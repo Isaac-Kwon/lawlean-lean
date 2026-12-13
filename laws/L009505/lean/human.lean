@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009505
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «거절/3» : World → Entity → Entity → Entity → Prop
 opaque «건축주» : World → Entity → Prop
@@ -100,6 +99,9 @@ opaque «화재예방필요» : World → Entity → Prop
 opaque «화재진압» : World → Entity → Prop
 opaque «회원/1» : World → Entity → Prop
 opaque «회원임직원사항» : World → Entity → Prop
+
+opaque «□설치» : Quantity.Value → World → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Prop
 
 opaque «예방경계» : World → Entity → Entity → Prop
 
@@ -200,8 +202,6 @@ opaque «화재재난구조구급상황» : World → Entity → Prop
 opaque «경찰공무원» : World → Entity → Prop
 
 opaque «정원법적용배제» : World → Entity → Entity → Prop
-
-opaque «제1항설치» : World → Entity → Prop
 
 opaque «지방자치단체국가공무원정원법» : World → Entity → Prop
 
@@ -687,8 +687,6 @@ opaque «출입제한가능» : World → Entity → Entity → Prop
 
 opaque «소방대장요청» : World → Entity → Prop
 
-opaque «제1항조치» : World → Entity → Prop
-
 opaque «구역밖» : World → Entity → Entity → Prop
 
 opaque «대통령령정하는사람» : World → Entity → Prop
@@ -1151,7 +1149,7 @@ def A4.N2 : NormB (Entity × Entity) :=
     --| 주체: 소방본부 (x 는 시ㆍ도지사 직속으로 둔 소방본부)
     subject := fun w (x, y) => («소방본부» w x)
     --| 조건: 119종합상황실 (x 는 119종합상황실), 제1항설치 (x 는 제1항에 따라 소방본부에 설치된 119종합상황실이다)
-    cond := fun w (x, y) => ((«119종합상황실» w x) ∧ («제1항설치» w x))
+    cond := fun w (x, y) => ((«119종합상황실» w x) ∧ («□설치» (.ref "L009505.A4.P1") w x))
     --| 행위: 두다 (x 는 기관 y 에 임원 자리를 둔다), 경찰공무원 (x 는 경찰공무원)
     act := fun w (x, y) => (∃ e : Entity, ((«두다» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («경찰공무원» w y)))
     --| 면제: 정원법적용배제 (사건 e 에 대해 지방자치단체국가공무원정원법의 규정이 적용되지 않는다)
@@ -1745,7 +1743,7 @@ def A17_4.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 소방안전교육사시험 (k 는 제17조의2에 따른 소방안전교육사 시험)
     cond := fun w (y, k, e, d) => («소방안전교육사시험» w k)
     --| 행위: -
-    act := fun w (y, k, e, d) => ¬ (∃ a : Entity, ((«응시» w a) ∧ Sym.«행위자» w a y ∧ Sym.«대상» w a k ∧ (∃ auto10 : Entity, ((«2년» w auto10) ∧ («기간내» w a d auto10))))) }
+    act := fun w (y, k, e, d) => ¬ (∃ a : Entity, ((«응시» w a) ∧ Sym.«행위자» w a y ∧ Sym.«대상» w a k ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 2 })) ∧ («기간내» w a d auto10))))) }
 
 --| 소방기본법 · L009505.A17_5.P1 · 규범 N1 (permission)
 --| 배치 주체는 법문상 명시되지 않음; 수범자 x 는 배치 권한을 가진 행위자로 둔 추정
@@ -2001,7 +1999,7 @@ def A23.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 소방대 (x 는 소방대 (화재를 진압하고 위급 상황에서 구조·구급 활동 등을 하기 위하여 다음 각 목의 사람으로 구성된 조직체)), 구역밖 (소방대 x 가 소방활동구역 i 에 있지 아니하다), 소방활동구역 (x 는 화재·재난 등 위급 상황 현장에 소방대장이 정한 소방활동구역)
     cond := fun w (x, i, a) => (∃ y : Entity, ((«소방대» w y) ∧ («구역밖» w y i) ∧ («소방활동구역» w i) ∧ Sym.«행위자» w a y))
     --| 행위: 제1항조치 (e 는 소방활동구역 설정에 따른 조치 사건)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«제1항조치» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
+    act := fun w (x, i, a) => (∃ e : Entity, ((«□조치» (.ref "L009505.A23.P1") w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 대체 이행: 소방대장요청 (e 는 소방대장이 요청한 사건)
     alt := fun w (x, i, a) => («소방대장요청» w a) }
 

@@ -1,56 +1,40 @@
 {
  "entries": [
   {
-   "ident": "T10nyeonisangjingyeok",
-   "term": "<<10년이상징역>>"
-  },
-  {
-   "ident": "T13semiman",
-   "term": "<<13세미만>>"
-  },
-  {
    "ident": "T19semimanpihaeja",
    "term": "<<19세미만피해자>>"
   },
   {
-   "ident": "T19semimanpihaejadeung",
-   "term": "<<19세미만피해자등>>"
+   "ident": "QGyeonggwa",
+   "term": "<<□경과>>"
   },
   {
-   "ident": "T19semimanpihaejadeungeulJeunginsinmun",
-   "term": "<<19세미만피해자등을_증인신문>>"
+   "ident": "QBeomjoe",
+   "term": "<<□범죄>>"
   },
   {
-   "ident": "T19semimanpihaejadeungjinsulyeongsangnokhwa",
-   "term": "<<19세미만피해자등진술영상녹화>>"
+   "ident": "QBeomjoe12",
+   "term": "<<□범죄/1.2>>"
   },
   {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
+   "ident": "QYugijingyeok",
+   "term": "<<□유기징역>>"
   },
   {
-   "ident": "T3gaewol",
-   "term": "<<3개월>>"
+   "ident": "QJingyeok",
+   "term": "<<□징역>>"
   },
   {
-   "ident": "T3nyeonihattoneungonggaemyeongryeong",
-   "term": "<<3년이하또는공개명령>>"
+   "ident": "QPihaejadeung",
+   "term": "<<□피해자등>>"
   },
   {
-   "ident": "T3nyeonchogwa10nyeoniha",
-   "term": "<<3년초과10년이하>>"
+   "ident": "QPihaejadeungeulJeunginsinmun",
+   "term": "<<□피해자등을_증인신문>>"
   },
   {
-   "ident": "T48sigangyeonggwa",
-   "term": "<<48시간경과>>"
-  },
-  {
-   "ident": "T5nyeonisangyugijingyeok",
-   "term": "<<5년이상유기징역>>"
-  },
-  {
-   "ident": "T7nyeonisangyugijingyeok",
-   "term": "<<7년이상유기징역>>"
+   "ident": "QPihaejadeungjinsulyeongsangnokhwa",
+   "term": "<<□피해자등진술영상녹화>>"
   },
   {
    "ident": "Gaaek",
@@ -941,10 +925,6 @@
    "term": "<<사형>>"
   },
   {
-   "ident": "Sahyeongmugi10nyeonchogwa",
-   "term": "<<사형무기10년초과>>"
-  },
-  {
    "ident": "Sahoejilseohwakrip",
    "term": "<<사회질서확립>>"
   },
@@ -1237,8 +1217,8 @@
    "term": "<<승인/2>>"
   },
   {
-   "ident": "Seungingyeonggwa48sigan",
-   "term": "<<승인경과48시간>>"
+   "ident": "SeungingyeonggwaQ",
+   "term": "<<승인경과□>>"
   },
   {
    "ident": "Sihyojinhaeng",
@@ -1725,24 +1705,8 @@
    "term": "<<정보통신망이용>>"
   },
   {
-   "ident": "Je14jobeomjoe",
-   "term": "<<제14조범죄>>"
-  },
-  {
-   "ident": "Je14joui2beomjoe",
-   "term": "<<제14조의2범죄>>"
-  },
-  {
-   "ident": "Je14joui3beomjoe",
-   "term": "<<제14조의3범죄>>"
-  },
-  {
    "ident": "Je1hojoe",
    "term": "<<제1호죄>>"
-  },
-  {
-   "ident": "Je6jobeomjoe",
-   "term": "<<제6조범죄>>"
   },
   {
    "ident": "Jeoegyujeong",
@@ -1999,18 +1963,6 @@
   {
    "ident": "Cheobeolhanda",
    "term": "<<처벌한다>>"
-  },
-  {
-   "ident": "Cheobeolhyeongmugittoneun10nyeonisangjingyeok1",
-   "term": "<<처벌형무기또는10년이상징역(1)>>"
-  },
-  {
-   "ident": "Cheobeolhyeongmugittoneun7nyeonisangjingyeok1",
-   "term": "<<처벌형무기또는7년이상징역(1)>>"
-  },
-  {
-   "ident": "Cheobeolhyeongjingyeok3nyeon",
-   "term": "<<처벌형징역3년>>"
   },
   {
    "ident": "Cheohada",
@@ -2297,8 +2249,8 @@
    "term": "<<형>>"
   },
   {
-   "ident": "Hyeong2bunui1gajung",
-   "term": "<<형2분의1가중>>"
+   "ident": "HyeongQGajung",
+   "term": "<<형□가중>>"
   },
   {
    "ident": "Hyeongbeopgamgyeongbaeje",

@@ -128,10 +128,7 @@ opaque «임무종료/2» : World → Entity → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «저당권부채권질권등기/1» : World → Entity → Prop
 opaque «저당권설정등기/1» : World → Entity → Prop
-opaque «제1항등기/1» : World → Entity → Prop
-opaque «제1항및제2항에따른등기의신청인» : World → Entity → Prop
 opaque «제5호_6호_10호_11호사항» : World → Entity → Prop
-opaque «제94조제1항적용» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «종류구조면적» : World → Entity → Prop
 opaque «주의사항기록/1» : World → Entity → Prop
@@ -160,6 +157,20 @@ opaque «표제부기록/1» : World → Entity → Prop
 opaque «합병등기» : World → Entity → Prop
 opaque «합필등기/3» : World → Entity → Entity → Entity → Prop
 opaque «해당부동산» : World → Entity → Prop
+
+opaque «□결정» : Quantity.Value → World → Entity → Prop
+opaque «□단서등기» : Quantity.Value → World → Entity → Prop
+opaque «□등기» : Quantity.Value → World → Entity → Prop
+opaque «□미적용» : Quantity.Value → World → Entity → Prop
+opaque «□및□에따른등기의신청인» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□요건» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□해당자» : Quantity.Value → World → Entity → Prop
+
+opaque «민법289조의2약정» : World → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -635,8 +646,6 @@ opaque «동일저당등기» : World → Entity → Prop
 
 opaque «동일신탁등기» : World → Entity → Prop
 
-opaque «제1항위반» : World → Entity → Prop
-
 opaque «신청각하» : World → Entity → Entity → Entity → Prop
 
 opaque «사유통지» : World → Entity → Entity → Entity → Prop
@@ -697,8 +706,6 @@ opaque «사실발생시점» : World → Entity → Entity → Prop
 
 opaque «표시등기만있는구분건물» : World → Entity → Prop
 
-opaque «제65조해당자» : World → Entity → Prop
-
 opaque «대지권변경소멸» : World → Entity → Entity → Prop
 
 opaque «1동다른구분건물명의인» : World → Entity → Entity → Prop
@@ -741,13 +748,9 @@ opaque «구분건물1동전부멸실» : World → Entity → Prop
 
 opaque «기간내미신청» : World → Entity → Entity → Prop
 
-opaque «제41조제2항준용» : World → Entity → Prop
-
 opaque «존재하지않는건물등기» : World → Entity → Prop
 
 opaque «그건물소유권등기명의인» : World → Entity → Entity → Prop
-
-opaque «제43조제2항준용» : World → Entity → Entity → Prop
 
 opaque «구분건물» : World → Entity → Prop
 
@@ -957,8 +960,6 @@ opaque «거소» : World → Entity → Entity → Prop
 
 opaque «등기후발견» : World → Entity → Entity → Prop
 
-opaque «제29조해당» : World → Entity → Prop
-
 opaque «통지기간» : World → Entity → Entity → Prop
 
 opaque «이의기간말소통지» : World → Entity → Entity → Entity → Prop
@@ -998,8 +999,6 @@ opaque «대지사용권이전등기» : World → Entity → Entity → Prop
 opaque «약정» : World → Entity → Entity → Prop
 
 opaque «동시신청» : World → Entity → Entity → Prop
-
-opaque «제1항등기» : World → Entity → Entity → Prop
 
 opaque «대지권» : World → Entity → Prop
 
@@ -1071,8 +1070,6 @@ opaque «처분제한명령» : World → Entity → Entity → Prop
 
 opaque «직권보존» : World → Entity → Entity → Prop
 
-opaque «제65조미적용» : World → Entity → Prop
-
 opaque «사용승인필요건물» : World → Entity → Prop
 
 opaque «사용승인미필» : World → Entity → Prop
@@ -1082,8 +1079,6 @@ opaque «표제부기록» : World → Entity → Entity → Prop
 opaque «사용승인» : World → Entity → Entity → Prop
 
 opaque «말소등기신청» : World → Entity → Entity → Prop
-
-opaque «제2항단서등기» : World → Entity → Prop
 
 opaque «공유자» : World → Entity → Entity → Prop
 
@@ -1120,8 +1115,6 @@ opaque «지상권존속기간» : World → Entity → Prop
 opaque «지료지급» : World → Entity → Prop
 
 opaque «지료약정» : World → Entity → Prop
-
-opaque «민법289조의2약정» : World → Entity → Prop
 
 opaque «도면번호» : World → Entity → Prop
 
@@ -1253,8 +1246,6 @@ opaque «변제기이자약정내용항목» : World → Entity → Prop
 
 opaque «변제기이자약정있음» : World → Entity → Prop
 
-opaque «제48조사항» : World → Entity → Prop
-
 opaque «금액목적아님» : World → Entity → Prop
 
 opaque «담보채권» : World → Entity → Entity → Prop
@@ -1330,8 +1321,6 @@ opaque «위탁자» : World → Entity → Prop
 opaque «대위신청» : World → Entity → Entity → Prop
 
 opaque «신탁등기대위» : World → Entity → Entity → Prop
-
-opaque «제1항적용» : World → Entity → Prop
 
 opaque «대위등기신청준용» : World → Entity → Prop
 
@@ -1425,10 +1414,6 @@ opaque «신탁된권리등기신청» : World → Entity → Entity → Prop
 
 opaque «신탁종료» : World → Entity → Prop
 
-opaque «제82조2항준용» : World → Entity → Prop
-
-opaque «제82조3항준용» : World → Entity → Prop
-
 opaque «수익자지정» : World → Entity → Entity → Prop
 
 opaque «피담보채권» : World → Entity → Entity → Prop
@@ -1440,8 +1425,6 @@ opaque «구분기록» : World → Entity → Entity → Prop
 opaque «피담보채권이전» : World → Entity → Entity → Prop
 
 opaque «저당권이전등기» : World → Entity → Prop
-
-opaque «제79조적용» : World → Entity → Prop
 
 opaque «재산관리인» : World → Entity → Entity → Prop
 
@@ -1474,8 +1457,6 @@ opaque «승낙있음» : World → Entity → Entity → Prop
 opaque «가처분명령있음» : World → Entity → Entity → Prop
 
 opaque «단독가등기신청» : World → Entity → Entity → Prop
-
-opaque «제23조1항요건» : World → Entity → Entity → Prop
 
 opaque «사건» : World → Entity → Prop
 
@@ -1663,8 +1644,6 @@ opaque «이의신청인» : World → Entity → Entity → Prop
 
 opaque «이의이유있음» : World → Entity → Prop
 
-opaque «제1항결정» : World → Entity → Prop
-
 opaque «비송사건절차법항고» : World → Entity → Entity → Prop
 
 opaque «이의부기등기» : World → Entity → Prop
@@ -1728,8 +1707,6 @@ opaque «부실등기» : World → Entity → Prop
 opaque «신청촉탁제공목적» : World → Entity → Entity → Prop
 
 opaque «사정인식» : World → Entity → Entity → Prop
-
-opaque «제111조위반» : World → Entity → Prop
 
 opaque «시행필요사항» : World → Entity → Prop
 def «시행필요사항».delegated : Delegated Unit :=
@@ -2638,7 +2615,7 @@ def A37.N2 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 등기관 (x 는 등기소의 등기관)
     subject := fun w (x, i, c, y, a, e) => («등기관» w x)
     --| 조건: 신청각하 (사건 e 에서 등기관 x 가 신청 i 를 각하한다), 제1항위반 (사유 c 는 제1항을 위반한 등기 신청이다)
-    cond := fun w (x, i, c, y, a, e) => ((«신청각하» w a x i) ∧ («제1항위반» w c))
+    cond := fun w (x, i, c, y, a, e) => ((«신청각하» w a x i) ∧ («□위반» (.ref "L001697.A37.P1") w c))
     --| 행위: 사유통지 (사건 e 에서 등기관 x 가 사유 c 를 지적소관청 y 에 알린다), 지적소관청 (x 는 지적소관청), 지체없이 (사건 a 로부터 사건 e 까지 지체 없이 이루어진다)
     act := fun w (x, i, c, y, a, e) => (∃ e : Entity, ((«사유통지/4» w e x c y) ∧ («지적소관청» w y) ∧ (Sym.timely "지체 없이" "L001697.A99.P3" w a e))) }
 
@@ -2677,7 +2654,7 @@ def A39.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 토지 (x 는 토지), 멸실 (x 는 토지가 멸실된 상태), 멸실사실 (사건 a 에서 토지 i 가 멸실된 사실이 있음)
     cond := fun w (x, i, a) => ((«토지» w i) ∧ («멸실» w i) ∧ («멸실사실» w a i))
     --| 행위: 멸실등기신청 (사건 e 는 멸실등기의 신청), 1개월이내 (사건 a 에서 e 까지 1개월 이내)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«멸실등기신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e i ∧ (Sym.timely "1개월 이내" "L001697.A66.P3" w a e))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«멸실등기신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e i ∧ (Quantity.span .le ({ months := 1 }) w a e))) }
 
 --| 부동산등기법 · L001697.A40.P1.I1 · 규범 N1 (obligation)
 def A40.N1 : NormB (Entity × Entity × Entity) :=
@@ -2805,7 +2782,7 @@ def A41.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 건물분할구분합병 (x 인 건물에 분할·구분·합병이 있었다), 등기사항변경 (사건 k 는 개체 i 의 제34조 등기사항에 생긴 변경), 사실발생시점 (시점 a 는 사건 k 의 사실이 있는 때이다)
     cond := fun w (x, k, e, a) => (∃ k : Entity, (((«건물분할구분합병» w k) ∨ («등기사항변경/1» w k)) ∧ («사실발생시점» w a k)))
     --| 행위: 변경등기신청 (e 는 변경등기 신청 행위), 1개월이내 (사건 a 에서 e 까지 1개월 이내)
-    act := fun w (x, k, e, a) => (∃ e : Entity, ((«변경등기신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Sym.timely "1개월 이내" "L001697.A66.P3" w a e))) }
+    act := fun w (x, k, e, a) => (∃ e : Entity, ((«변경등기신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Quantity.span .le ({ months := 1 }) w a e))) }
 
 --| 부동산등기법 · L001697.A41.P2 · 규범 N2 (obligation)
 --| 제1항 등기는 N1 의 등기
@@ -2813,7 +2790,7 @@ def A41.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L001697.A41.P2"
     kind := .obligation
     --| 주체: 제65조해당자 (y 는 제65조 각 호의 어느 하나에 해당하는 자이다)
-    subject := fun w (x, i, e) => («제65조해당자» w x)
+    subject := fun w (x, i, e) => («□해당자» (.ref "L001697.A65") w x)
     --| 조건: 표시등기만있는구분건물 (x 는 구분건물로서 표시등기만 있는 건물이다)
     cond := fun w (x, i, e) => («표시등기만있는구분건물» w i)
     --| 행위: 변경등기신청 (e 는 변경등기 신청 행위)
@@ -3310,7 +3287,7 @@ def A58.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 등기관 (x 는 등기소의 등기관)
     subject := fun w (x, i, k, y) => («등기관» w x)
     --| 조건: 등기관 (x 는 등기소의 등기관), 등기후발견 (등기관 x 가 등기 i 를 마친 후 제29조제1호 또는 제2호 해당을 발견함), 제29조해당 (등기 i 가 제29조제1호 또는 제2호에 해당함)
-    cond := fun w (x, i, k, y) => ((«등기관» w x) ∧ («등기후발견» w x i) ∧ («제29조해당» w i))
+    cond := fun w (x, i, k, y) => ((«등기관» w x) ∧ («등기후발견» w x i) ∧ («□해당» (.ref "L001697.A29") w i))
     --| 행위: 통지기간 (사건 e 에서 1개월 이내의 이의 진술 기간 c 를 정함), 이의기간말소통지 (사건 e 에서 이의를 진술하지 아니하면 등기 i 를 말소한다는 뜻을 상대방 y 에게 알림)
     act := fun w (x, i, k, y) => (∃ e c : Entity, ((«통지기간» w e c) ∧ («이의기간말소통지» w e i y))) }
 
@@ -3380,9 +3357,9 @@ def A60.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L001697.A60.P3"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, e, f) => («제1항및제2항에따른등기의신청인» w x)
+    subject := fun w (x, e, f) => («□및□에따른등기의신청인» (.ref "L001697.A60.P1") (.ref "L001697.A60.P2") w x)
     --| 조건: 제1항등기 (제1항 또는 제2항에 따른 등기 사건 e)
-    cond := fun w (x, e, f) => ((«제1항등기/1» w e) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, e, f) => ((«□등기» (.ref "L001697.A60.P1") w e) ∧ Sym.«행위자» w e x)
     --| 행위: 대지권등기 (건물 i 에 대한 대지권에 관한 등기 사건 e 가 있음), 동시신청 (사건 e 와 사건 f 를 동시에 신청함)
     act := fun w (x, e, f) => (∃ f : Entity, ((«대지권등기/1» w f) ∧ («동시신청» w e f))) }
 
@@ -3518,7 +3495,7 @@ def A66.N3 : NormB (Entity × Entity) :=
     --| 조건: 건물 (x 는 건물), 등기관 (x 는 등기소의 등기관), 직권보존 (e 는 등기관이 직권으로 i 에 대해 소유권보존등기를 함)
     cond := fun w (x, i) => (∃ e : Entity, ((«건물» w i) ∧ («등기관» w x) ∧ («직권보존» w e i) ∧ Sym.«행위자» w e x))
     --| 행위: 제65조미적용 (제65조 적용 제외 대상 건물 i)
-    act := fun w (x, i) => ¬ («제65조미적용» w i)
+    act := fun w (x, i) => ¬ («□미적용» (.ref "L001697.A65") w i)
     --| 면제: -
     exempt := fun w (x, i) => False }
 
@@ -3529,9 +3506,9 @@ def A66.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 등기명의인 (x 는 등기명의인)
     subject := fun w (x, i, a) => («등기명의인/2» w x i)
     --| 조건: 제2항단서등기 (x 는 제2항 단서에 따라 등기된 건물), 사용승인 (건물 i 에 대하여 「건축법」상 사용승인이 이루어짐), 등기명의인 (x 는 등기명의인)
-    cond := fun w (x, i, a) => ((«제2항단서등기» w i) ∧ («사용승인/1» w i) ∧ («등기명의인/2» w x i))
+    cond := fun w (x, i, a) => ((«□단서등기» (.ref "L001697.A66.P2") w i) ∧ («사용승인/1» w i) ∧ («등기명의인/2» w x i))
     --| 행위: 말소등기신청 (e 는 표제부 기록 말소등기를 신청함), 1개월이내 (사건 a 에서 e 까지 1개월 이내)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«말소등기신청» w e i) ∧ Sym.«행위자» w e x ∧ (Sym.timely "1개월 이내" "L001697.A66.P3" w a e))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«말소등기신청» w e i) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ months := 1 }) w a e))) }
 
 --| 부동산등기법 · L001697.A67.P1 · 규범 N1 (obligation)
 def A67.N1 : NormB (Entity × Entity × Entity) :=
@@ -4128,7 +4105,7 @@ def A76.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 등기관 (x 는 등기소의 등기관)
     subject := fun w (x, e, c) => («등기관» w x)
     --| 조건: 저당권부채권질권등기 (사건 e 는 저당권부채권에 대한 질권의 등기 (사건 e 의 대상)), 제48조사항 (c 는 제48조에서 규정한 등기사항)
-    cond := fun w (x, e, c) => ((«저당권부채권질권등기/1» w e) ∧ Sym.«행위자» w e x ∧ («제48조사항» w c))
+    cond := fun w (x, e, c) => ((«저당권부채권질권등기/1» w e) ∧ Sym.«행위자» w e x ∧ («□사항» (.ref "L001697.A48") w c))
     --| 행위: 등기사항기록 (사무 i 의 등기사항을 등기부 b 에 기록함), 채권액기록항목 (c 는 채권액 또는 채권최고액 항목)
     act := fun w (x, e, c) => (∃ e2 : Entity, ((«등기사항기록/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ («채권액기록항목» w c))) }
 
@@ -4139,7 +4116,7 @@ def A76.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 등기관 (x 는 등기소의 등기관)
     subject := fun w (x, e, c) => («등기관» w x)
     --| 조건: 저당권부채권질권등기 (사건 e 는 저당권부채권에 대한 질권의 등기 (사건 e 의 대상)), 제48조사항 (c 는 제48조에서 규정한 등기사항)
-    cond := fun w (x, e, c) => ((«저당권부채권질권등기/1» w e) ∧ Sym.«행위자» w e x ∧ («제48조사항» w c))
+    cond := fun w (x, e, c) => ((«저당권부채권질권등기/1» w e) ∧ Sym.«행위자» w e x ∧ («□사항» (.ref "L001697.A48") w c))
     --| 행위: 등기사항기록 (사무 i 의 등기사항을 등기부 b 에 기록함), 채무자표시항목 (c 는 채무자의 성명·명칭과 주소·사무소 소재지 항목)
     act := fun w (x, e, c) => (∃ e2 : Entity, ((«등기사항기록/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ («채무자표시항목» w c))) }
 
@@ -4161,7 +4138,7 @@ def A76.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 등기관 (x 는 등기소의 등기관)
     subject := fun w (x, e, c) => («등기관» w x)
     --| 조건: 채권담보권등기 (사건 e 는 채권담보권의 등기 (사건 e 의 대상)), 제48조사항 (c 는 제48조에서 규정한 등기사항)
-    cond := fun w (x, e, c) => ((«채권담보권등기/1» w e) ∧ Sym.«행위자» w e x ∧ («제48조사항» w c))
+    cond := fun w (x, e, c) => ((«채권담보권등기/1» w e) ∧ Sym.«행위자» w e x ∧ («□사항» (.ref "L001697.A48") w c))
     --| 행위: 등기사항기록 (사무 i 의 등기사항을 등기부 b 에 기록함), 채권액기록항목 (c 는 채권액 또는 채권최고액 항목)
     act := fun w (x, e, c) => (∃ e2 : Entity, ((«등기사항기록/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ («채권액기록항목» w c))) }
 
@@ -4172,7 +4149,7 @@ def A76.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 등기관 (x 는 등기소의 등기관)
     subject := fun w (x, e, c) => («등기관» w x)
     --| 조건: 채권담보권등기 (사건 e 는 채권담보권의 등기 (사건 e 의 대상)), 제48조사항 (c 는 제48조에서 규정한 등기사항)
-    cond := fun w (x, e, c) => ((«채권담보권등기/1» w e) ∧ Sym.«행위자» w e x ∧ («제48조사항» w c))
+    cond := fun w (x, e, c) => ((«채권담보권등기/1» w e) ∧ Sym.«행위자» w e x ∧ («□사항» (.ref "L001697.A48") w c))
     --| 행위: 등기사항기록 (사무 i 의 등기사항을 등기부 b 에 기록함), 채무자표시항목 (c 는 채무자의 성명·명칭과 주소·사무소 소재지 항목)
     act := fun w (x, e, c) => (∃ e2 : Entity, ((«등기사항기록/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ («채무자표시항목» w c))) }
 
@@ -4350,7 +4327,7 @@ def A82.N3 : NormB (Entity) :=
     --| 조건: 대위신청 (e 는 y 를 대위하여 한 신청), 신탁등기신청 (x 가 사건 e 로 신탁등기를 신청한다)
     cond := fun w e => (∃ x y : Entity, ((«대위신청» w e y) ∧ («신탁등기신청» w e x)))
     --| 행위: 제1항적용 (사건 e 에 제82조제1항이 적용된다)
-    act := fun w e => ¬ («제1항적용» w e) }
+    act := fun w e => ¬ («□적용» (.ref "L001697.A82.P1") w e) }
 
 --| 부동산등기법 · L001697.A82_2.P1 · 규범 N1 (obligation)
 --| 동시는 등기 신청의 동시성 관계
@@ -4476,11 +4453,11 @@ def A86.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 수탁자 (x 는 신탁 y 의 수탁자)
     subject := fun w (x, i, a, e) => («수탁자/1» w x)
     --| 조건: 제85조해당 (x 의 경우가 제85조 또는 제85조의2에 해당함), 사항변경 (c 는 제81조제1항 각 호 사항 중 하나로, 사건 e 에서 변경됨), 신탁원부 (x 는 신탁원부), 신탁원부변경등기 (c 는 부동산 i 의 신탁원부 기록 변경등기)
-    cond := fun w (x, i, a, e) => (¬ (OT.evaluative "제85조 및 제85조의2에 해당하는 경우" "L001697.A86" w i) ∧ («사항변경» w i a) ∧ («신탁원부» w i) ∧ («신탁원부변경등기» w e i) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, i, a, e) => (¬ («□해당» (.ref "L001697.A85") w i) ∧ («사항변경» w i a) ∧ («신탁원부» w i) ∧ («신탁원부변경등기» w e i) ∧ Sym.«행위자» w e x)
     --| 행위: 신청 (x 는 법원에 대한 신청), 지체없이 (사건 a 로부터 사건 e 까지 지체 없이 이루어진다)
     act := fun w (x, i, a, e) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "지체 없이" "L001697.A99.P3" w a e)))
     --| 면제: 제85조해당 (x 의 경우가 제85조 또는 제85조의2에 해당함)
-    exempt := fun w (x, i, a, e) => (OT.evaluative "제85조 및 제85조의2에 해당하는 경우" "L001697.A86" w i) }
+    exempt := fun w (x, i, a, e) => («□해당» (.ref "L001697.A85") w i) }
 
 --| 부동산등기법 · L001697.A87.P1 · 규범 N1 (obligation)
 def A87.N1 : NormB (Entity × Entity × Entity) :=
@@ -4537,7 +4514,7 @@ def A87_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 저당권이전등기 (e 는 신탁재산 저당권의 이전등기), 신탁재산 (x 는 신탁재산)
     cond := fun w (i, e) => ((«저당권이전등기» w e) ∧ («신탁재산» w i) ∧ Sym.«대상» w e i)
     --| 행위: 제79조적용 (제79조(채권일부 양도로 인한 일부이전등기) 가 적용됨)
-    act := fun w (i, e) => ¬ («제79조적용» w e) }
+    act := fun w (i, e) => ¬ («□적용» (.ref "L001697.A79") w e) }
 
 --| 부동산등기법 · L001697.A88 · 규범 N1 (permission)
 --| 의무가 아닌 허용 맥락: 가등기는 보전하려는 때에 하는 것
@@ -4571,7 +4548,7 @@ def A89.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 가등기권리자 (x 는 y 의 가등기권리자)
     subject := fun w (x, y, e, c) => («가등기권리자/1» w x)
     --| 조건: 승낙있음 (사람 y 가 가등기 사안에 대해 승낙을 했다(x 는 가등기권리자, y 는 가등기의무자)), 가처분명령있음 (법원 y 가 가등기를 명하는 가처분명령을 내렸다), 제23조1항요건 (등기는 등기권리자와 등기의무자가 공동으로 신청하는 원칙의 요건(공동신청))
-    cond := fun w (x, y, e, c) => (((«승낙있음» w x y) ∨ (∃ z : Entity, («가처분명령있음» w x z))) ∧ («제23조1항요건» w x y))
+    cond := fun w (x, y, e, c) => (((«승낙있음» w x y) ∨ (∃ z : Entity, («가처분명령있음» w x z))) ∧ («□요건» (.ref "L001697.A23.P1") w x y))
     --| 행위: 단독가등기신청 (사건 e: 가등기권리자 x 가 가등기를 단독으로 신청한다, 대상 등기 c)
     act := fun w (x, y, e, c) => (∃ c : Entity, ((«단독가등기신청/3» w e x c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 면제: 승낙있음 (사람 y 가 가등기 사안에 대해 승낙을 했다(x 는 가등기권리자, y 는 가등기의무자)), 가처분명령있음 (법원 y 가 가등기를 명하는 가처분명령을 내렸다)
@@ -4714,7 +4691,7 @@ def A95.N1 : NormB (Entity × Entity) :=
     --| 주체: 등기관 (x 는 등기소의 등기관)
     subject := fun w (x, e0) => («등기관» w x)
     --| 조건: 가처분채권자명의설정등기 (e 는 가처분채권자 명의의 소유권 외 권리 설정등기 사건이다)
-    cond := fun w (x, e0) => (∃ e0 p : Entity, ((«가처분채권자명의설정등기/1» w e0) ∧ Sym.«행위자» w e0 x ∧ («제94조제1항적용» w e0)))
+    cond := fun w (x, e0) => (∃ e0 p : Entity, ((«가처분채권자명의설정등기/1» w e0) ∧ Sym.«행위자» w e0 x ∧ («□적용» (.ref "L001697.A94.P1") w e0)))
     --| 행위: 기록 (사건 e 는 등기관이 토지 등기기록 표제부에 사항 c 를 기록하는 행위), 가처분기초표시 (c 는 등기가 가처분에 기초한 것이라는 뜻의 기록 내용이다)
     act := fun w (x, e0) => (∃ e c : Entity, ((«기록/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e e0 ∧ Sym.«내용» w e c ∧ («가처분기초표시» w c e0))) }
 
@@ -4871,7 +4848,7 @@ def A103.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이의 (x 는 등기에 대한 이의), 이유없음 (이유 없다고 인정하면)
     cond := fun w (x, i, e) => ((«이의» w i) ∧ (OT.evaluative "이유 없다고 인정하면" "L001697.A103.P2" w i))
     --| 행위: 보내다 (사건 e 에서 이의신청서 또는 정보를 관할 지방법원에 보낸다), 관할지방법원 (관할 지방법원 (이 장에서 정의)), 관할 (x (법원) 는 사건 y 를 관할한다), 기한3일이내 (3일 이내)
-    act := fun w (x, i, e) => (∃ a y : Entity, (∃ e : Entity, ((«보내다/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e i ∧ Sym.«상대방» w e y ∧ («관할지방법원/1» w y) ∧ («관할» w y i) ∧ (Sym.timely "3일 이내" "L001697.A103.P2" w a e)))) }
+    act := fun w (x, i, e) => (∃ a y : Entity, (∃ e : Entity, ((«보내다/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e i ∧ Sym.«상대방» w e y ∧ («관할지방법원/1» w y) ∧ («관할» w y i) ∧ (Quantity.span .le ({ days := 3 }) w a e)))) }
 
 --| 부동산등기법 · L001697.A103.P3 · 규범 N3 (obligation)
 def A103.N3 : NormB (Entity × Entity × Entity) :=
@@ -4882,7 +4859,7 @@ def A103.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 등기마침 (x 는 등기를 마친 사건), 이의신청사실 (x 는 이의신청 사실)
     cond := fun w (x, i, e) => ((«등기마침» w i) ∧ («이의신청사실» w i))
     --| 행위: 보내다 (사건 e 에서 이의신청서 또는 정보를 관할 지방법원에 보낸다), 관할지방법원 (관할 지방법원 (이 장에서 정의)), 관할 (x (법원) 는 사건 y 를 관할한다), 기한3일이내 (3일 이내), 알리다 (사건 e 에서 이의신청 사실을 알린다), 이해관계자 (x 는 등기상 이해관계 있는 자)
-    act := fun w (x, i, e) => (∃ a y : Entity, (∃ e : Entity, ((«보내다/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e i ∧ Sym.«상대방» w e y ∧ («관할지방법원/1» w y) ∧ («관할» w y i) ∧ (Sym.timely "3일 이내" "L001697.A103.P2" w a e) ∧ (∃ f : Entity, ((«알리다/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ z : Entity, ((«이해관계자» w z) ∧ Sym.«상대방» w f z ∧ Sym.«내용» w f i))))))) }
+    act := fun w (x, i, e) => (∃ a y : Entity, (∃ e : Entity, ((«보내다/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e i ∧ Sym.«상대방» w e y ∧ («관할지방법원/1» w y) ∧ («관할» w y i) ∧ (Quantity.span .le ({ days := 3 }) w a e) ∧ (∃ f : Entity, ((«알리다/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ z : Entity, ((«이해관계자» w z) ∧ Sym.«상대방» w f z ∧ Sym.«내용» w f i))))))) }
 
 --| 부동산등기법 · L001697.A104 · 규범 N1 (declaration)
 --| 집행정지 효력의 부정을 선언하는 규정이므로 declaration 으로 표시
@@ -4926,7 +4903,7 @@ def A105.N3 : NormB (Entity × Entity) :=
   { src := "L001697.A105.P2"
     kind := .permission
     --| 주체: 제1항결정 (x 는 제105조제1항의 결정)
-    subject := fun w (x, d) => ((«제1항결정» w d) ∧ («관련» w x d))
+    subject := fun w (x, d) => ((«□결정» (.ref "L001697.A105.P1") w d) ∧ («관련» w x d))
     --| 조건: -
     cond := fun w (x, d) => True
     --| 행위: 항고 (x 는 항고), 비송사건절차법항고 (x 는 y 를 「비송사건절차법」에 따라 항고하는 행위)
@@ -5038,9 +5015,9 @@ def A110.N3 : NormB (Entity × Entity × Entity) :=
 def A111.N1 : SanctionB :=
   { src := "L001697.A111", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 제111조위반 (x 는 제111조 각 호의 행위를 한 사람)
-    subject := fun w x => (∃ b : Entity, ((«사람» w b) ∧ («제111조위반» w b)))
+    subject := fun w x => (∃ b : Entity, ((«사람» w b) ∧ («□위반» (.ref "L001697.A111") w b)))
     --| 부과 요건: 제111조위반 (x 는 제111조 각 호의 행위를 한 사람)
-    trigger := fun w x => («제111조위반» w x)
+    trigger := fun w x => («□위반» (.ref "L001697.A111") w x)
     capOk := fun w x m => (True → m ≤ 10000000)
     violates := [] }
 

@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000955
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «결산» : World → Entity → Entity → Prop
 opaque «결산상순이익» : World → Entity → Entity → Prop
@@ -51,9 +49,6 @@ opaque «정관으로정함» : World → Entity → Entity → Prop
 opaque «정관정함/1» : World → Entity → Prop
 opaque «정정시정요구/1» : World → Entity → Prop
 opaque «정치활동/1» : World → Entity → Prop
-opaque «제17조제1항사업» : World → Entity → Prop
-opaque «제17조제2항지원사업» : World → Entity → Prop
-opaque «제17조제3항지원사업» : World → Entity → Prop
 opaque «주된사무소/2» : World → Entity → Entity → Prop
 opaque «준비금/1» : World → Entity → Prop
 opaque «준비금계상/1» : World → Entity → Prop
@@ -61,6 +56,11 @@ opaque «지원사업/1» : World → Entity → Prop
 opaque «퇴직» : World → Entity → Prop
 opaque «특별회원과» : World → Entity → Prop
 opaque «필요한경우에만» : World → Entity → Entity → Prop
+
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□지원사업» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
 
@@ -188,8 +188,6 @@ opaque «정관방식» : World → Entity → Entity → Prop
 
 opaque «정관으로정한수» : World → Entity → Prop
 
-opaque «임기3년» : World → Entity → Prop
-
 opaque «대의원» : World → Entity → Prop
 
 opaque «이사회» : World → Entity → Entity → Prop
@@ -213,8 +211,6 @@ opaque «소집» : World → Entity → Entity → Prop
 opaque «정기대의원회» : World → Entity → Prop
 
 opaque «임시대의원회» : World → Entity → Prop
-
-opaque «재적3분의1이상요구» : World → Entity → Prop
 
 opaque «부정미비발견» : World → Entity → Prop
 
@@ -354,8 +350,6 @@ opaque «보조목적» : World → Entity → Entity → Prop
 
 opaque «보호육성» : World → Entity → Prop
 
-opaque «제17조2항지원» : World → Entity → Prop
-
 opaque «사업재원» : World → Entity → Entity → Prop
 
 opaque «재원구성» : World → Entity → Entity → Entity → Prop
@@ -439,8 +433,6 @@ opaque «반환청구권리» : World → Entity → Prop
 opaque «사유발생» : World → Entity → Entity → Prop
 
 opaque «행사» : World → Entity → Entity → Prop
-
-opaque «5년경과» : World → Entity → Entity → Prop
 
 opaque «대표» : World → Entity → Entity → Prop
 
@@ -818,7 +810,7 @@ def A10.N3 : NormB (Entity) :=
     --| 조건: 대의원 (x 는 대의원이다), 임기 (x 의 임기는 기간 y 이다)
     cond := fun w x => (∃ b : Entity, ((«대의원» w b) ∧ («임기» w x b)))
     --| 행위: 임기3년 (x 는 임기가 3년인 대의원이다)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 대한소방공제회법 · L000955.A11.P1 · 규범 N1 (declaration)
 --| 구성(e,x) 에서 e 는 사건, 구성 대상은 대의원으로 한정
@@ -1045,7 +1037,7 @@ def A14.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 이사장 (x 는 이사장), 이사 (x 는 법인 y 의 이사), 임기 (x 의 임기는 기간 y 이다), 감사 (x 는 법인·회사 y 의 감사)
-    act := fun w x => (∀ x : Entity, (((«이사장» w x) ∨ («이사/1» w x)) → (((∃ auto16 : Entity, ((«3년» w auto16) ∧ («임기» w x auto16))) ∧ («감사/1» w x)) → (∃ auto17 : Entity, ((«2년» w auto17) ∧ («임기» w x auto17)))))) }
+    act := fun w x => (∀ x : Entity, (((«이사장» w x) ∨ («이사/1» w x)) → (((∃ auto16 : Entity, ((Quantity.denotes w auto16 (.period { years := 3 })) ∧ («임기» w x auto16))) ∧ («감사/1» w x)) → (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.period { years := 2 })) ∧ («임기» w x auto17)))))) }
 
 --| 대한소방공제회법 · L000955.A14.P2 · 규범 N3 (power)
 --| 정관으로 정하는 바에 따른 한 차례 한정 (범위 제한 미표현)
@@ -1251,7 +1243,7 @@ def A18.N3 : NormB (Entity) :=
     --| 주체: -
     subject := fun w r => True
     --| 조건: 사업재원 (재원 r 이 사업 p 에 필요한 재원임)
-    cond := fun w r => (∃ auto18 : Entity, ((«제17조제1항사업» w auto18) ∧ («사업재원» w r auto18)))
+    cond := fun w r => (∃ auto18 : Entity, ((«□사업» (.ref "L000955.A17.P1") w auto18) ∧ («사업재원» w r auto18)))
     --| 행위: 재원구성 (재원 r 이 구성 요소 y 로 이루어짐), 회원부담금 (x 는 회원이 부담하는 부담금), 보조금재원 (x 는 제2항 각 호의 보조금)
     act := fun w r => ((∃ auto19 : Entity, ((«회원부담금» w auto19) ∧ (∃ auto20 : Entity, ((«수익사업이익금» w auto20) ∧ («재원구성» w r auto19 auto20))))) ∧ (∃ auto21 : Entity, ((«보조금2항1호» w auto21) ∧ («보조금재원» w auto21)))) }
 
@@ -1262,7 +1254,7 @@ def A18.N4 : NormB (Entity) :=
     --| 주체: -
     subject := fun w r => True
     --| 조건: 사업재원 (재원 r 이 사업 p 에 필요한 재원임)
-    cond := fun w r => (∃ auto22 : Entity, ((«제17조제2항지원사업» w auto22) ∧ («사업재원» w r auto22)))
+    cond := fun w r => (∃ auto22 : Entity, ((«□지원사업» (.ref "L000955.A17.P2") w auto22) ∧ («사업재원» w r auto22)))
     --| 행위: 재원구성 (재원 r 이 구성 요소 y 로 이루어짐)
     act := fun w r => (∃ auto23 : Entity, ((«보조금2항2호» w auto23) ∧ («재원구성/2» w r auto23))) }
 
@@ -1285,7 +1277,7 @@ def A18.N6 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (c, k) => True
     --| 조건: 사업내용 (x 는 지원사업의 사업내용)
-    cond := fun w (c, k) => ((«사업내용» w k) ∧ («제17조제3항지원사업» w k))
+    cond := fun w (c, k) => ((«사업내용» w k) ∧ («□지원사업» (.ref "L000955.A17.P3") w k))
     --| 행위: 자발적기탁성금 (성금 c 는 사업내용 k 를 구체적으로 밝혀 자발적으로 기탁된 것)
     act := fun w (c, k) => («자발적기탁성금» w c k) }
 
@@ -1321,7 +1313,7 @@ def A20.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공제회 (x 는 대한소방공제회이다)
     subject := fun w (x, k, e) => («공제회» w x)
     --| 조건: 회계연도종료후3개월이내 (사건 e 가 회계연도 종료 후 3개월 이내에 있는지)
-    cond := fun w (x, k, e) => (Sym.evaluative2 "회계연도가 끝난 후 3개월 이내에" "L000955.A20.P2" w e k)
+    cond := fun w (x, k, e) => («회계연도종료후□» (.bound .le (.period { months := 3 })) w e k)
     --| 행위: 대의원회 (x 는 대의원회), 작성 (e 는 사건 k 로 결산보고서·재산목록·대차대조표·손익계산서를 작성하는 행위), 보고 (e 는 사건 k 로 소방청장에게 보고하는 행위), 소방청장 (x 는 소방청장)
     act := fun w (x, k, e) => (∃ b : Entity, ((«대의원회» w b) ∧ Sym.«행위자» w e b ∧ Sym.«내용» w e k ∧ («작성» w e k) ∧ («보고» w e k) ∧ (∃ auto24 : Entity, ((«소방청장» w auto24) ∧ Sym.«상대방» w e auto24)))) }
 
@@ -1431,7 +1423,7 @@ def A23.N1 : NormB (Entity × Entity) :=
     --| 조건: 급여권리 (x 는 회원의 급여를 받을 권리), 반환청구권리 (x 는 부담금의 반환을 청구할 권리), 사유발생 (사건 a 는 x 의 권리 사유가 발생한 사건)
     cond := fun w (i, a) => (((«급여권리» w i) ∨ («반환청구권리» w i)) ∧ («사유발생» w a i))
     --| 행위: 5년경과 (사유 a 가 발생한 날부터 5년이 지남 (기한 경과)), 행사 (x 가 권리 i 를 행사함), 소멸시효 (x 는 소멸시효)
-    act := fun w (i, a) => ((«5년경과» w a i) ∧ ¬ (∃ e : Entity, ((«행사» w e i) → («소멸시효» w i)))) }
+    act := fun w (i, a) => ((Quantity.span .ge ({ years := 5 }) w a i) ∧ ¬ (∃ e : Entity, ((«행사» w e i) → («소멸시효» w i)))) }
 
 --| 대한소방공제회법 · L000955.A24 · 규범 N1 (prohibition)
 --| 이사 여부는 민법 L001706.A57 정의 차용. 이사(x,공제회) 는 차용 정의를 따른 것으로 가정; 대표 행위의 세부 내용은 원문에 없음

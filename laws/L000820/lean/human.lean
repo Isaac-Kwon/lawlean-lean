@@ -76,6 +76,8 @@ opaque «특별자치시장» : World → Entity → Prop
 opaque «행정청처분» : World → Entity → Entity → Prop
 opaque «회계연도» : World → Entity → Prop
 
+opaque «□체육시설업» : Quantity.Value → World → Entity → Prop
+
 opaque «장려» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
@@ -382,8 +384,6 @@ opaque «면적제한» : World → Entity → Entity → Prop
 opaque «시설물» : World → Entity → Prop
 
 opaque «부지면적» : World → Entity → Prop
-
-opaque «제10조체육시설업» : World → Entity → Prop
 
 opaque «문화체육관광부령» : World → Entity → Prop
 def «문화체육관광부령».delegated : Delegated Unit :=
@@ -1464,7 +1464,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, s, c) => («문화체육관광부장관» w x)
     --| 조건: 제10조체육시설업 (u 는 제10조에 따른 체육시설업 종류), 육성필요인정 (c 는 체육시설업의 건전한 육성을 위해 필요하다고 x 가 인정함), 지장없는범위 (c 는 이용·운영에 지장이 없는 범위 안의 제한임)
-    cond := fun w (x, s, c) => ((«제10조체육시설업» w c) ∧ (Sym.evaluative2 "건전한 육성을 위하여 필요하다고 인정하면" "L000820" w c x) ∧ (Sym.evaluative2 "체육시설의 이용 및 운영에 지장이 없는 범위에서" "L000820" w c s))
+    cond := fun w (x, s, c) => ((«□체육시설업» (.ref "L000820.A10") w c) ∧ (Sym.evaluative2 "건전한 육성을 위하여 필요하다고 인정하면" "L000820" w c x) ∧ (Sym.evaluative2 "체육시설의 이용 및 운영에 지장이 없는 범위에서" "L000820" w c s))
     --| 행위: 면적제한 (사건 e 에서 x 가 시설물 설치 및 부지 면적을 제한함)
     act := fun w (x, s, c) => (∃ e : Entity, ((«면적제한/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s)) }
 

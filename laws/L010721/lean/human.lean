@@ -107,8 +107,6 @@ opaque «구성운영필요사항» : World → Entity → Prop
 def «구성운영필요사항».delegated : Delegated Unit :=
   { src := "L010721.A4.P6", instrument := "대통령령", what := "법교육위원회 구성·운영에 필요한 사항" }
 
-opaque «제1항제4항외» : World → Entity → Prop
-
 opaque «교육» : World → Entity → Prop
 
 opaque «법문화진흥센터» : World → Entity → Prop

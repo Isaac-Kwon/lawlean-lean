@@ -365,8 +365,6 @@ opaque Sahugwanrijosa : World → Entity → Entity → Prop
 
 opaque Injeunggieopdeung : World → Entity → Prop
 
-opaque Yeon1hoeisang : World → Entity → Prop
-
 opaque Seongpyeongdeunggajokburyeongbangsik : World → Entity → Prop
 def Seongpyeongdeunggajokburyeongbangsik.delegated : Delegated Unit :=
   { src := "L010583.A17_2", instrument := "성평등가족부령", what := "조사 방법 및 절차를 정하는 바" }
@@ -854,7 +852,7 @@ def A17_2.N1 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e) => (Seongpyeongdeunggajokbujanggwan w x)
     cond := fun w (x, e) => (∃ y : Entity, ((Injeunggieopdeung w y) ∧ Sym.Actor w e x ∧ Sym.Object w e y))
-    act := fun w (x, e) => (∃ c y : Entity, (∃ e : Entity, ((Sahugwanrijosa1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ Sym.Content w e c ∧ (Injeunggijunjeokhapyeobu w c y) ∧ (Seongpyeongdeunggajokburyeongbangsik w e) ∧ (Yeon1hoeisang w e)))) }
+    act := fun w (x, e) => (∃ c y : Entity, (∃ e : Entity, ((Sahugwanrijosa1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ Sym.Content w e c ∧ (Injeunggijunjeokhapyeobu w c y) ∧ (Seongpyeongdeunggajokburyeongbangsik w e) ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 })))))) }
 
 def A18.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L010583.A18.P1"

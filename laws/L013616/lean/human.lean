@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013616
 open Lawlean Lawlean.Sym
 
-opaque «1개월» : World → Entity → Prop
-opaque «6개월» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «겸업/1» : World → Entity → Prop
 opaque «고려» : World → Entity → Entity → Prop
@@ -57,8 +55,6 @@ opaque «정화/1» : World → Entity → Prop
 opaque «정화계획승인자» : World → Entity → Prop
 opaque «정화명령/1» : World → Entity → Prop
 opaque «정화명령받음/1» : World → Entity → Prop
-opaque «제1호해당» : World → Entity → Entity → Prop
-opaque «제4호해당» : World → Entity → Entity → Prop
 opaque «조치명령받은자» : World → Entity → Prop
 opaque «주체» : World → Entity → Entity → Prop
 opaque «중요사항변경하려» : World → Entity → Entity → Prop
@@ -70,6 +66,9 @@ opaque «행정청» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 opaque «활용하려» : World → Entity → Entity → Prop
+
+opaque «□금지» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -251,8 +250,6 @@ def «허가절차».delegated : Delegated Unit :=
 opaque «필요사항» : World → Entity → Prop
 def «필요사항».delegated : Delegated Unit :=
   { src := "L013616.A10.P4", instrument := "해양수산부령", what := "해양지중저장 및 관리에 필요한 사항" }
-
-opaque «제7조제1항금지» : World → Entity → Prop
 
 opaque «관할하천» : World → Entity → Prop
 
@@ -478,8 +475,6 @@ opaque «임원» : World → Entity → Entity → Prop
 
 opaque «해양환경관리위반» : World → Entity → Entity → Prop
 
-opaque «1년경과» : World → Entity → Prop
-
 opaque «종사» : World → Entity → Entity → Prop
 
 opaque «교육기관» : World → Entity → Prop
@@ -569,8 +564,6 @@ opaque «영업정지처분수» : World → Entity → Entity → Prop
 opaque «영업정지중영업» : World → Entity → Entity → Prop
 
 opaque «등록사항불이행» : World → Entity → Entity → Prop
-
-opaque «제21조의무위반» : World → Entity → Entity → Prop
 
 opaque «처리명령불이행» : World → Entity → Entity → Prop
 
@@ -1101,7 +1094,7 @@ def A7.N12 : NormB (Entity × Entity) :=
     --| 조건: 기간 (x 는 기간 (시점에서 시점까지))
     cond := fun w (x, e) => (∃ e0 : Entity, («기간» w e0))
     --| 행위: 승계신고 (사건 e 는 승계자 x 가 해양수산부장관에게 승계 신고하는 행위), 해양수산부장관 (x 는 해양수산부장관)
-    act := fun w (x, e) => ((«승계신고» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«해양수산부장관» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ (∃ auto4 : Entity, ((«1개월» w auto4) ∧ («기한» w e auto4)))) }
+    act := fun w (x, e) => ((«승계신고» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«해양수산부장관» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { months := 1 })) ∧ («기한» w e auto4)))) }
 
 --| 해양폐기물 및 해양오염퇴적물 관리법 · L013616.A8.P1 · 규범 N1 (permission)
 --| 제7조제1항 금지 규범의 예외 특칙
@@ -1187,7 +1180,7 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 해양지중저장 (x 가 이산화탄소 스트림 i 를 해저퇴적층에 저장하는 것)
     act := fun w (x, i, s) => («해양지중저장» w x i)
     --| 면제: 제7조제1항금지 (누구든지 폐기물을 해양에 배출해서는 아니 됨 (제7조제1항 — 제1항 본문이 배제됨))
-    exempt := fun w (x, i, s) => ¬ («제7조제1항금지» w x) }
+    exempt := fun w (x, i, s) => ¬ («□금지» (.ref "L013616.A7.P1") w x) }
 
 --| 해양폐기물 및 해양오염퇴적물 관리법 · L013616.A10.P2 · 규범 N3 (obligation)
 --| 허가절차는 대통령령 위임
@@ -1647,7 +1640,7 @@ def A24.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 등록취소 (행정청 x 가 사업자 y 의 등록을 취소하는 처분), 영업정지명령 (행정청 x 가 업자 y 에게 기간 i 동안 영업정지를 명하는 처분)
     act := fun w (x, y, k) => ((«등록취소» w x y) ∨ (∃ i : Entity, («영업정지명령» w x y i)))
     --| 면제: 등록취소 (행정청 x 가 사업자 y 의 등록을 취소하는 처분)
-    exempt := fun w (x, y, k) => (∃ k2 : Entity, (((«제1호해당» w k2 y) ∨ («제4호해당» w k2 y)) ∧ («등록취소» w x y))) }
+    exempt := fun w (x, y, k) => (∃ k2 : Entity, (((«□해당» (.ref "L013616.A24.P1.I1") w k2 y) ∨ («□해당» (.ref "L013616.A24.P1.I4") w k2 y)) ∧ («등록취소» w x y))) }
 
 --| 해양폐기물 및 해양오염퇴적물 관리법 · L013616.A25.P1 · 규범 N1 (permission)
 def A25.N1 : NormB (Entity × Entity) :=
@@ -1703,7 +1696,7 @@ def A26.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 전문기관 (x 는 해양폐기물관리업... 정의: 검사와 조사를 전문적으로 수행하기 위해 지정된 기관), 처분대상사유 (x 가 사유 i 에 해당한다 (각 호 사유 목록)), 지정 (e 는 해양수산부장관이 대상 x 를 전문기관으로 지정하는 행위)
     cond := fun w (x, e, i, k) => ((«전문기관» w e) ∧ ((«처분대상사유» w e i) ∧ («지정/1» w i)))
     --| 행위: 취소 (x 는 취소의 의사표시), 업무정지 (x 는 6개월 이내 기간의 업무정지 처분), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, e, i, k) => ((«취소» w i) ∨ ((«업무정지» w i) ∧ («기간» w k) ∧ (∃ auto10 : Entity, ((«6개월» w auto10) ∧ («기간이내» w k auto10)))))
+    act := fun w (x, e, i, k) => ((«취소» w i) ∨ ((«업무정지» w i) ∧ («기간» w k) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { months := 6 })) ∧ («기간이내» w k auto10)))))
     --| 면제: -
     exempt := fun w (x, e, i, k) => False
     --| 대체 이행: -
@@ -1929,7 +1922,8 @@ def A36.I1 : SanctionB :=
     --| 부과 요건: 과실배출 (x 가 과실로 제7조제1항을 위반하여 폐기물을 해양에 배출한 사건)
     trigger := fun w x => («과실배출» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 해양폐기물 및 해양오염퇴적물 관리법 · L013616.A36.I2 · 형벌 (필수, 법원)
 def A36.I2 : SanctionB :=
@@ -1939,7 +1933,8 @@ def A36.I2 : SanctionB :=
     --| 부과 요건: 준설물질기준위반활용 (x 가 제18조제1항 기준을 충족하지 않고 준설물질등을 활용한 사건)
     trigger := fun w x => («준설물질기준위반활용» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 해양폐기물 및 해양오염퇴적물 관리법 · L013616.A36.I3 · 형벌 (필수, 법원)
 def A36.I3 : SanctionB :=
@@ -1949,7 +1944,8 @@ def A36.I3 : SanctionB :=
     --| 부과 요건: 등록취소후영업 (x 가 제24조 등록취소 후 영업을 하였거나 영업정지기간 중 영업을 한 사건)
     trigger := fun w x => («등록취소후영업» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 해양폐기물 및 해양오염퇴적물 관리법 · L013616.A36.I4 · 형벌 (필수, 법원)
 def A36.I4 : SanctionB :=
@@ -1959,7 +1955,8 @@ def A36.I4 : SanctionB :=
     --| 부과 요건: 지정취소후업무 (x 가 제26조 지정취소 후 업무를 수행하였거나 업무정지기간 중 업무를 수행한 사건)
     trigger := fun w x => («지정취소후업무» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 해양폐기물 및 해양오염퇴적물 관리법 · L013616.A38 · 벌금형 (필수, 법원)
 def A38.N1_2 : SanctionB :=

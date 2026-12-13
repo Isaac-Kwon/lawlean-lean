@@ -86,7 +86,6 @@ opaque «자격증발급받음/1» : World → Entity → Prop
 opaque «자료또는정보제공요청받은자» : World → Entity → Prop
 opaque «재신고/1» : World → Entity → Prop
 opaque «전기통신업무제한요청/1» : World → Entity → Prop
-opaque «제19조단서구난/1» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «조난선장» : World → Entity → Prop
 opaque «조치취함» : World → Entity → Prop
@@ -118,6 +117,14 @@ opaque «협의/1» : World → Entity → Prop
 opaque «회원» : World → Entity → Entity → Prop
 opaque «효력발생/1» : World → Entity → Prop
 opaque «훈련실시/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□단서구난» : Quantity.Value → World → Entity → Prop
+opaque «□요청받음» : Quantity.Value → World → Entity → Entity → Prop
+opaque «습득일로부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «처분일로부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «취소일로부터□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «형법266조형» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -327,8 +334,6 @@ opaque «권한증표» : World → Entity → Entity → Prop
 opaque «관계인제시» : World → Entity → Entity → Entity → Prop
 
 opaque «여객선비상훈련» : World → Entity → Prop
-
-opaque «연1회이상» : World → Entity → Prop
 
 opaque «훈련시기방법정함» : World → Entity → Entity → Prop
 
@@ -578,8 +583,6 @@ opaque «구난작업시작» : World → Entity → Entity → Prop
 
 opaque «구난시작전» : World → Entity → Entity → Prop
 
-opaque «제19조단서구난» : World → Entity → Entity → Prop
-
 opaque «예인» : World → Entity → Entity → Prop
 
 opaque «파손멸실» : World → Entity → Entity → Prop
@@ -657,8 +660,6 @@ opaque «조난» : World → Entity → Prop
 opaque «중대과실없음» : World → Entity → Prop
 
 opaque «감경» : World → Entity → Entity → Prop
-
-opaque «형법266조형» : World → Entity → Prop
 
 opaque «지방자치단체» : World → Entity → Prop
 
@@ -946,11 +947,7 @@ opaque «중대사유» : World → Entity → Prop
 
 opaque «취소처분» : World → Entity → Entity → Prop
 
-opaque «처분일로부터2년이내» : World → Entity → Entity → Prop
-
 opaque «반납» : World → Entity → Entity → Prop
-
-opaque «취소일로부터15일이내» : World → Entity → Entity → Prop
 
 --| 수상에서의 수색ㆍ구조 등에 관한 법률 · L000977.A30_2.P2 · 정의 «교육기관»
 opaque «교육기관» : World → Entity → Prop
@@ -984,8 +981,6 @@ opaque «자료또는정보» : World → Entity → Prop
 opaque «보험협회등» : World → Entity → Prop
 
 opaque «제공» : World → Entity → Entity → Prop
-
-opaque «제1항요청받음» : World → Entity → Entity → Prop
 
 opaque «공제사업자» : World → Entity → Prop
 
@@ -1641,7 +1636,7 @@ def A9.N5 : NormB (Entity × Entity) :=
     --| 조건: 여객선비상훈련 (x 는 여객선비상수색구조 훈련)
     cond := fun w (x, e) => («여객선비상훈련» w x)
     --| 행위: 훈련실시 (x 가 여객선비상수색구조 훈련을 실시한다), 연1회이상 (사건 e 가 연 1회 이상 주기로 일어남), 선장 (x 는 선박 y 의 선장)
-    act := fun w (x, e) => (∃ e2 z : Entity, ((«훈련실시/3» w e2 x z) ∧ («연1회이상» w e2) ∧ («선장» w z x))) }
+    act := fun w (x, e) => (∃ e2 z : Entity, ((«훈련실시/3» w e2 x z) ∧ (Quantity.denotes w e2 (.bound .ge (.freq 1 { years := 1 }))) ∧ («선장» w z x))) }
 
 --| 수상에서의 수색ㆍ구조 등에 관한 법률 · L000977.A9.P5 · 규범 N6 (declaration)
 def A9.N6 : NormB (Entity × Entity) :=
@@ -2020,11 +2015,11 @@ def A20.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k, e) => («누구든지» w x)
     --| 조건: 조난선박 (x 는 조난된 선박), 구난 (x 가 선박등 y 를 구난하는 행위), 안전사고대비 (조건: 안전사고 및 해양오염 발생에 대비한 상황), 구난시작전 (사건 a 가 사건 e 보다 앞선다 (구난작업 시작 전)), 제19조단서구난 (구난 e 가 제19조제1항 단서에 따른 구난작업이다 (예외 해당))
-    cond := fun w (x, k, e) => (∃ a : Entity, ((«조난선박» w k) ∧ («구난» w e k) ∧ Sym.«행위자» w e x ∧ («안전사고대비» w e) ∧ («구난시작전» w e a) ∧ ¬ («제19조단서구난/1» w e)))
+    cond := fun w (x, k, e) => (∃ a : Entity, ((«조난선박» w k) ∧ («구난» w e k) ∧ Sym.«행위자» w e x ∧ («안전사고대비» w e) ∧ («구난시작전» w e a) ∧ ¬ («□단서구난» (.ref "L000977.A19") w e)))
     --| 행위: 보험가입 (x 가 보험등에 가입한다), 구난시작전 (사건 a 가 사건 e 보다 앞선다 (구난작업 시작 전))
     act := fun w (x, k, e) => (∃ a : Entity, (∃ b : Entity, ((«보험가입/2» w b x) ∧ («구난시작전» w b a))))
     --| 면제: 제19조단서구난 (구난 e 가 제19조제1항 단서에 따른 구난작업이다 (예외 해당))
-    exempt := fun w (x, k, e) => («제19조단서구난/1» w e) }
+    exempt := fun w (x, k, e) => («□단서구난» (.ref "L000977.A19") w e) }
 
 --| 수상에서의 수색ㆍ구조 등에 관한 법률 · L000977.A21 · 규범 N1 (constitutive)
 --| 예인 조건 (제1호~제3호) 은 N1 의 cond 에 포함되지 않음 — 원문 'Each 호' 는 별도 규칙으로 처리
@@ -2541,7 +2536,7 @@ def A30_8.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 취소처분 (사건 e 가 개체 x 에 대한 자격 취소 처분), 부정취득 (x 가 거짓이나 그 밖의 부정한 방법으로 자격을 취득한 사실)
     cond := fun w (x, e, a) => (∃ c : Entity, ((«취소처분» w c x) ∧ («부정취득» w x) ∧ («처분일» w c a)))
     --| 행위: 응시 (사건 e 는 x 가 시험 a 에 응시하는 행위), 처분일로부터2년이내 (사건 e 가 처분일 a 로부터 2년 이내에 있음)
-    act := fun w (x, e, a) => (∃ e2 : Entity, ((«응시» w e2 x) ∧ («처분일로부터2년이내» w e2 a))) }
+    act := fun w (x, e, a) => (∃ e2 : Entity, ((«응시» w e2 x) ∧ («처분일로부터□» (.bound .le (.period { years := 2 })) w e2 a))) }
 
 --| 수상에서의 수색ㆍ구조 등에 관한 법률 · L000977.A30_8.P3 · 규범 N3 (obligation)
 --| 제1항에 따라 취소된 사람에 한함
@@ -2553,7 +2548,7 @@ def A30_8.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 취소처분 (사건 e 가 개체 x 에 대한 자격 취소 처분)
     cond := fun w (x, k, a) => (∃ c : Entity, ((«취소처분» w c x) ∧ («처분일» w c a)))
     --| 행위: 반납 (사건 e 는 x 가 자격증을 해양경찰청장에게 반납하는 행위), 해양경찰청장 (x 는 해양경찰청장), 자격증 (x 는 수상구조사 자격증), 취소일로부터15일이내 (사건 e 가 취소일 a 로부터 15일 이내에 있음)
-    act := fun w (x, k, a) => (∃ r : Entity, ((«반납» w r x) ∧ (∃ auto25 : Entity, ((«해양경찰청장» w auto25) ∧ Sym.«상대방» w r auto25)) ∧ (∃ auto26 : Entity, ((«자격증» w auto26) ∧ Sym.«내용» w r auto26)) ∧ («취소일로부터15일이내» w r a))) }
+    act := fun w (x, k, a) => (∃ r : Entity, ((«반납» w r x) ∧ (∃ auto25 : Entity, ((«해양경찰청장» w auto25) ∧ Sym.«상대방» w r auto25)) ∧ (∃ auto26 : Entity, ((«자격증» w auto26) ∧ Sym.«내용» w r auto26)) ∧ («취소일로부터□» (.bound .le (.period { days := 15 })) w r a))) }
 
 --| 수상에서의 수색ㆍ구조 등에 관한 법률 · L000977.A30_9.P1 · 규범 N1 (obligation)
 --| 방법·절차는 대통령령 위임 (규칙판정=delegation)
@@ -2599,7 +2594,7 @@ def A30_10.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보험회사등 (보험회사등)
     subject := fun w (x, y, c) => («보험회사등» w x)
     --| 조건: 제1항요청받음 (x 는 제1항에 따라 자료 또는 정보의 제공을 요청받음)
-    cond := fun w (x, y, c) => («제1항요청받음» w x c)
+    cond := fun w (x, y, c) => («□요청받음» (.ref "L000977.A30_10.P1") w x c)
     --| 행위: 제공 (e 는 개체 y 에 대한 자료 또는 정보의 제공 행위), 자료또는정보 (c 는 자료 또는 정보)
     act := fun w (x, y, c) => (∃ e : Entity, ((«제공/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («자료또는정보» w c))) }
 
@@ -2765,7 +2760,7 @@ def A35.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 인도 (x 는 물건의 인도 (동산 물권양도의 효력요건)), 지체없이 (지체 없이)
     act := fun w (x, p, a, e) => (∃ z : Entity, (∃ e : Entity, ((«인도» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e p ∧ (Sym.timely "지체 없이" "L000977.A19.P1" w a e) ∧ («특별자치도지사시장군수구청장» w z))))
     --| 면제: 소유자확인 (y 가 물건 x 의 소유자로 확인된 상태), 금지물건 (x 는 법률에 따라 소유 또는 소지가 금지된 물건), 인도 (x 는 물건의 인도 (동산 물권양도의 효력요건)), 습득일로부터7일 (a 로부터 e 까지 7일 이내)
-    exempt := fun w (x, p, a, e) => (∃ y : Entity, ((«소유자확인» w y p) ∧ ¬ («금지물건» w p) ∧ (∃ e2 : Entity, ((«인도» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«대상» w e2 p ∧ (Sym.timely "습득한 날부터 7일 이내" "L000977.A35.P3" w a e2))))) }
+    exempt := fun w (x, p, a, e) => (∃ y : Entity, ((«소유자확인» w y p) ∧ ¬ («금지물건» w p) ∧ (∃ e2 : Entity, ((«인도» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«대상» w e2 p ∧ («습득일로부터□» (.period { days := 7 }) w a e2))))) }
 
 --| 수상에서의 수색ㆍ구조 등에 관한 법률 · L000977.A36 · 규범 N1 (obligation)
 --| 인계 사건 a 는 제35조제2항 참조로 암묵 결속
@@ -3108,6 +3103,7 @@ def A45 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A45.N1 w (x, c)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 end Lawlean.Sym.L000977

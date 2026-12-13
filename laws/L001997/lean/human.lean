@@ -22,6 +22,8 @@ opaque «지급사유소멸/1» : World → Entity → Prop
 opaque «체납처분징수/1» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
 
+opaque «연리□이자» : Quantity.Value → World → Entity → Entity → Entity → Prop
+
 opaque «법령» : World → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
@@ -47,8 +49,6 @@ opaque «근무기간시작» : World → Entity → Entity → Prop
 opaque «결격사유해소» : World → Entity → Entity → Prop
 
 opaque «제외사유해당» : World → Entity → Prop
-
-opaque «5년경과» : World → Entity → Entity → Prop
 
 opaque «형집행종료» : World → Entity → Entity → Prop
 
@@ -85,8 +85,6 @@ def «신청절차».delegated : Delegated Unit :=
 opaque «상속인순위» : World → Entity → Entity → Prop
 
 opaque «임용권자별지급» : World → Entity → Entity → Prop
-
-opaque «연리5퍼센트이자» : World → Entity → Entity → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -186,7 +184,7 @@ def A3.N2 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, s) => («사람» w x)
     --| 조건: 5년경과 (기준 시점 s 부터 5년이 경과한 시점 t (기준 시점은 형의 집행종료·면제일 또는 징계에 의한 면직처분일)), 형집행종료 (x 의 형의 집행이 시점 t 에 종료되거나 면제됨 (형의 집행종료ㆍ면제)), 징계면직 (x 가 시점 t 에 징계에 의한 면직처분을 받음)
-    cond := fun w (x, s) => (∃ s : Entity, ((«5년경과» w s x) ∧ ((«형집행종료» w x s) ∨ («징계면직» w x s))))
+    cond := fun w (x, s) => (∃ s : Entity, ((Quantity.span .ge ({ years := 5 }) w s x) ∧ ((«형집행종료» w x s) ∨ («징계면직» w x s))))
     --| 행위: 적용대상 (x 는 이 법의 적용 대상 사람임)
     act := fun w (x, s) => («적용대상» w x) }
 
@@ -236,7 +234,7 @@ def A4.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, k, e) => ((«임용결격공무원또는당연퇴직공무원» w i) ∧ («사실상근무기간» w k i))
     --| 행위: 지급 (사건 e 에서 급여 i 가 지급됨), 연리5퍼센트이자 (금액 c 는 사람 x 에게 사실상 근무기간 종료일부터 지급일까지 년 5퍼센트로 가산된 이자)
-    act := fun w (x, i, k, e) => (∃ c : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«내용» w e c ∧ («연리5퍼센트이자» w c i k))) }
+    act := fun w (x, i, k, e) => (∃ c : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«내용» w e c ∧ («연리□이자» (.ratio (mkRat 5 100)) w c i k))) }
 
 --| 임용결격공무원 등에 대한 퇴직보상금지급 등에 관한 특례법 · L001997.A5.P1 · 규범 N1 (permission)
 --| 2008년 9월 30일까지 시효에 관계없이 행사 가능 (공무원연금법 제88조제1항 등에 불구함)

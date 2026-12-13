@@ -1,0 +1,78 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 2,
+  "typed_generic": 2,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A4.N2",
+   "src": "L001183.A4.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수7",
+   "owner": "A7.N1",
+   "src": "L001183.A7.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항준수",
+   "owner": "A15.N2",
+   "src": "L001183.A15.P2",
+   "status": "typed",
+   "stem": "□준수",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001183.A15.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "부동산등기법제28조불구",
+   "owner": "A16.N1",
+   "src": "L001183.A16.P1",
+   "status": "typed",
+   "stem": "□불구",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001697.A28"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "N1대상",
+   "owner": "A18.N2",
+   "reason": "digits not understood: '1'",
+   "src": "L001183.A18.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "부동산등기법92서면",
+   "owner": "A18.N3",
+   "reason": "digits not understood: '92'",
+   "src": "L001183.A18.P3",
+   "status": "unparsed"
+  }
+ ]
+}

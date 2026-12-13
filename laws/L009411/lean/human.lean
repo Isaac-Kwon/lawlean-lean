@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009411
 open Lawlean Lawlean.Sym
 
-opaque «1년이내» : World → Entity → Prop
 opaque «2이상시도» : World → Entity → Prop
 opaque «개발계획작성자» : World → Entity → Prop
 opaque «개발사업/2» : World → Entity → Entity → Prop
@@ -109,6 +108,12 @@ opaque «협의/1» : World → Entity → Prop
 opaque «환지실시/1» : World → Entity → Prop
 opaque «환지할토지있음» : World → Entity → Prop
 
+opaque «□내지□해당» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□배제» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□외국교육기관승인» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «국유공유재산임대□» : Quantity.Value → World → Entity → Prop
+
 opaque «외국인투자» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
@@ -190,8 +195,6 @@ opaque «행정기구장» : World → Entity → Prop
 opaque «관계중앙행정기관장» : World → Entity → Prop
 
 opaque «경제자유구역위원회» : World → Entity → Prop
-
-opaque «5년경과» : World → Entity → Prop
 
 opaque «시행» : World → Entity → Entity → Prop
 
@@ -581,8 +584,6 @@ opaque «귀속규정준용» : World → Entity → Prop
 
 opaque «행정청으로보는시행자» : World → Entity → Prop
 
-opaque «제8조의3제1항제1호내지제4호해당» : World → Entity → Prop
-
 opaque «국공유토지» : World → Entity → Prop
 
 opaque «개발사업외목적» : World → Entity → Entity → Prop
@@ -598,8 +599,6 @@ opaque «농지전용» : World → Entity → Prop
 opaque «경제자유구역내전용» : World → Entity → Entity → Prop
 
 opaque «농지전용허가» : World → Entity → Entity → Prop
-
-opaque «농지법제34조2항적용» : World → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
 
@@ -794,8 +793,6 @@ opaque «고령자고용조항적용» : World → Entity → Prop
 
 opaque «수도권정비조항적용» : World → Entity → Prop
 
-opaque «근로기준법55조배제» : World → Entity → Entity → Prop
-
 opaque «무급휴일부여» : World → Entity → Entity → Prop
 
 opaque «고용노동부장관» : World → Entity → Prop
@@ -807,8 +804,6 @@ opaque «파견기간연장» : World → Entity → Prop
 opaque «경제자유구역위원회심의의결전문업종» : World → Entity → Entity → Prop
 
 opaque «주요입주기업» : World → Entity → Prop
-
-opaque «국유공유재산임대50년» : World → Entity → Prop
 
 opaque «영구시설물축조허용» : World → Entity → Prop
 
@@ -877,8 +872,6 @@ opaque «승인권자» : World → Entity → Prop
 opaque «외국학교법인» : World → Entity → Prop
 
 opaque «설립» : World → Entity → Entity → Prop
-
-opaque «제1항외국교육기관승인» : World → Entity → Entity → Prop
 
 opaque «수도권정비계획법적용제외» : World → Entity → Prop
 
@@ -983,10 +976,6 @@ opaque «종합유선방송사업자» : World → Entity → Prop
 opaque «외국방송» : World → Entity → Prop
 
 opaque «재송신채널» : World → Entity → Entity → Prop
-
-opaque «방송법제70조1항» : World → Entity → Prop
-
-opaque «방송법제70조1항적용배제» : World → Entity → Prop
 
 opaque «delegated_범위» : World → Entity → Prop
 def «delegated_범위».delegated : Delegated Unit :=
@@ -1218,17 +1207,11 @@ opaque «외국의사면허» : World → Entity → Prop
 
 opaque «종사» : World → Entity → Entity → Prop
 
-opaque «제23조제6항전단위반» : World → Entity → Prop
-
 opaque «업무범위이탈» : World → Entity → Entity → Prop
-
-opaque «제23조제6항후단위반» : World → Entity → Prop
 
 opaque «내국인» : World → Entity → Prop
 
 opaque «의약품조제판매» : World → Entity → Entity → Prop
-
-opaque «제23조제7항위반» : World → Entity → Prop
 
 opaque «약사» : World → Entity → Prop
 
@@ -1526,7 +1509,7 @@ def A3_4.N1 : NormB (Entity × Entity) :=
     --| 조건: 경제자유구역 (x 는 경제자유구역)
     cond := fun w (x, k) => («경제자유구역» w k)
     --| 행위: 수립 (사건 e 는 개체 x 의 계획 수립), 발전계획 (c 는 경제자유구역발전계획이다), 5년마다 (5년마다)
-    act := fun w (x, k) => (∃ e c : Entity, ((«수립» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («발전계획» w c) ∧ (Sym.timely "5년마다" "L009411.A3_4.P1" w e c))) }
+    act := fun w (x, k) => (∃ e c : Entity, ((«수립» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («발전계획» w c) ∧ (Quantity.span .le ({ years := 5 }) w e c))) }
 
 --| 경제자유구역의 지정 및 운영에 관한 특별법 · L009411.A3_4.P1 · 규범 N2 (obligation)
 --| 수립 과정의 절차 의무
@@ -2337,7 +2320,7 @@ def A9_4.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제8조의3제1항제1호내지제4호해당 (x 는 국가·지방자치단체 등 제8조의3제1항제1호부터 제4호까지의 어느 하나에 해당하는 자이다)
-    act := fun w x => («제8조의3제1항제1호내지제4호해당» w x) }
+    act := fun w x => («□내지□해당» (.ref "L009411.A8_3.P1.I1") (.ref "L009411.A8_3.P1.I4") w x) }
 
 --| 경제자유구역의 지정 및 운영에 관한 특별법 · L009411.A9_5 · 규범 N1 (prohibition)
 --| 경제자유구역 소재 조건(경제자유구역개발계획 수립 지역) 및 국가·지방자치단체 소유 여부는 조건 원자로 흡수; 행위자 수범자 명시되지 않음
@@ -2369,11 +2352,11 @@ def A9_6.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L009411.A9_6"
     kind := .constitutive
     --| 주체: 농지법제34조2항적용 (사건 e 에 농지법 제34조제2항의 협의 절차가 적용되는 것)
-    subject := fun w (x, e, k) => («농지법제34조2항적용» w e)
+    subject := fun w (x, e, k) => («□적용» (.ref "L000479.A34.P2") w e)
     --| 조건: 경제자유구역내전용 (x 는 사건 e 의 주체로서 경제자유구역에서 농지를 전용하려 하는 자), 농지전용허가 (사건 e 는 농지전용에 대한 허가 행위이고 대상(e,k) 인 농지전용 건)
     cond := fun w (x, e, k) => ((«경제자유구역내전용» w x k) ∧ («농지전용허가» w e k))
     --| 행위: 농지법제34조2항적용 (사건 e 에 농지법 제34조제2항의 협의 절차가 적용되는 것)
-    act := fun w (x, e, k) => ¬ («농지법제34조2항적용» w e) }
+    act := fun w (x, e, k) => ¬ («□적용» (.ref "L000479.A34.P2") w e) }
 
 --| 경제자유구역의 지정 및 운영에 관한 특별법 · L009411.A9_7.P1 · 규범 N1 (obligation)
 --| 실시계획 정함의 구체 내용은 조문 밖
@@ -2521,7 +2504,7 @@ def A12.N1 : NormB (Entity × Entity) :=
     --| 조건: 실시계획승인 (사건 e 로 개체 p(실시계획)을 승인 또는 변경승인)
     cond := fun w (x, y) => («실시계획승인» w y x)
     --| 행위: 착수기한 (x 는 개발사업 y 의 착수기한이다), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실)), 승인일 (x 는 승인 y 를 받은 날이다)
-    act := fun w (x, y) => ((«착수기한» w x y) ∧ ((∃ auto14 : Entity, ((«1년이내» w auto14) ∧ («기한» w y auto14))) ∧ («승인일/1» w y)))
+    act := fun w (x, y) => ((«착수기한» w x y) ∧ ((∃ auto14 : Entity, ((Quantity.denotes w auto14 (.bound .le (.period { years := 1 }))) ∧ («기한» w y auto14))) ∧ («승인일/1» w y)))
     --| 면제: 연기불가피 (연기가 불가피하다고 인정되는 경우), 착수기한연기가능 (x 는 사업 y 의 착수기한을 연기할 수 있다(단서 요건 충족))
     exempt := fun w (x, y) => (∃ z : Entity, ((OT.evaluative "연기가 불가피하다고 인정되는 경우" "L009411.A12.P1" w z) ∧ («착수기한연기가능» w z x))) }
 
@@ -2779,7 +2762,7 @@ def A17.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 입주외국인투자기업적용대상 (x 는 입주외국인투자기업 또는 입주국내복귀기업이다)
     subject := fun w (x, y, c) => («입주외국인투자기업적용대상» w x)
     --| 조건: 근로자 (x 는 근로자 (다른 법령 정의 후보, 맞다고 가정)), 근로기준법55조배제 (x 에 대하여 근로기준법 제55조가 배제되는 상황에서 c 는 무급휴일 부여이다)
-    cond := fun w (x, y, c) => ((«근로자» w y) ∧ («근로기준법55조배제» w c x))
+    cond := fun w (x, y, c) => ((«근로자» w y) ∧ («□배제» (.ref "L001872.A55") w c x))
     --| 행위: 무급휴일부여 (사건 e 로 x 가 근로자 y 에게 무급휴일을 준다)
     act := fun w (x, y, c) => (∃ e : Entity, («무급휴일부여/3» w e x y)) }
 
@@ -2805,7 +2788,7 @@ def A17.N5 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 국유공유재산임대50년 (사건 e 로 국·공유재산의 임대기간을 50년 이내로 한다)
-    act := fun w (x, e) => (∃ e : Entity, («국유공유재산임대50년» w e)) }
+    act := fun w (x, e) => (∃ e : Entity, («국유공유재산임대□» (.period { years := 50 }) w e)) }
 
 --| 경제자유구역의 지정 및 운영에 관한 특별법 · L009411.A17.P6 · 규범 N6 (permission)
 --| 「국유재산법」·「공유재산 및 물품 관리법」 조항에도 불구하고 영구시설물 축조하게 할 수 있음
@@ -2900,7 +2883,7 @@ def A22.N2 : NormB (Entity × Entity) :=
     --| 주체: 승인권자 (x 는 외국교육기관 설립을 승인하는 권한을 가진 자 (교육감 또는 교육부장관))
     subject := fun w (a, k) => («승인권자» w a)
     --| 조건: 제1항외국교육기관승인 (x 가 제1항에 따라 외국교육기관을 승인하려는 경우의 사건 a)
-    cond := fun w (a, k) => («제1항외국교육기관승인» w a k)
+    cond := fun w (a, k) => («□외국교육기관승인» (.ref "L009411.A22.P1") w a k)
     --| 행위: 심의의결 (기관 x 가 사항 y 를 경제자유구역위원회의 심의·의결을 거쳐 함)
     act := fun w (a, k) => (∃ e : Entity, ((«심의의결/1» w e) ∧ Sym.«행위자» w e a ∧ Sym.«대상» w e k)) }
 
@@ -3890,7 +3873,8 @@ def A30_2.I1 : SanctionB :=
     --| 부과 요건: 부정지정 (x 는 거짓이나 그 밖의 부정한 방법으로 개발사업시행자로 지정받은 자)
     trigger := fun w x => («부정지정» w x)
     capOk := fun w x m => (True → m ≤ 70000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 경제자유구역의 지정 및 운영에 관한 특별법 · L009411.A30_2.I2 · 형벌 (필수, 법원)
 def A30_2.I2 : SanctionB :=
@@ -3900,7 +3884,8 @@ def A30_2.I2 : SanctionB :=
     --| 부과 요건: 부정승인 (x 는 거짓이나 그 밖의 부정한 방법으로 경제자유구역개발계획의 변경확정 또는 실시계획의 승인을 받은 자)
     trigger := fun w x => («부정승인» w x)
     capOk := fun w x m => (True → m ≤ 70000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 경제자유구역의 지정 및 운영에 관한 특별법 · L009411.A31.I2 · 징역 (필수, 법원)
 def A31.I2 : SanctionB :=
@@ -3910,7 +3895,8 @@ def A31.I2 : SanctionB :=
     --| 부과 요건: 업무범위이탈 (x 가 의료법 제2조의 의료인 종별 업무범위를 벗어난 행위 y 를 한다)
     trigger := fun w x => (∃ y : Entity, («업무범위이탈» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 경제자유구역의 지정 및 운영에 관한 특별법 · L009411.A31.I3 · 징역 (필수, 법원)
 def A31.I3 : SanctionB :=
@@ -3920,7 +3906,8 @@ def A31.I3 : SanctionB :=
     --| 부과 요건: 의약품조제판매 (x 가 y 를 조제하거나 판매한다), 내국인 (x 는 내국인)
     trigger := fun w x => (∃ y : Entity, ((«의약품조제판매» w x y) ∧ («내국인» w y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 경제자유구역의 지정 및 운영에 관한 특별법 · L009411.A31.I4 · 징역 (필수, 법원)
 def A31.I4 : SanctionB :=
@@ -3930,7 +3917,8 @@ def A31.I4 : SanctionB :=
     --| 부과 요건: 실시계획승인 (사건 e 로 개체 p(실시계획)을 승인 또는 변경승인)
     trigger := fun w x => (∃ y : Entity, ¬ (∃ z : Entity, («실시계획승인» w z y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 경제자유구역의 지정 및 운영에 관한 특별법 · L009411.A35.P2 · 과태료 (필수, 산업통상부장관 또는 시ㆍ도지사)
 def A35.P2 : SanctionB :=

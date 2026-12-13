@@ -90,6 +90,8 @@ opaque «통지의무자» : World → Entity → Prop
 opaque «한도» : World → Entity → Entity → Prop
 opaque «환수자» : World → Entity → Entity → Prop
 
+opaque «통지후□계속» : Quantity.Value → World → Entity → Prop
+
 opaque «조건» : World → Entity → Entity → Prop
 
 opaque «수표» : World → Entity → Prop
@@ -440,8 +442,6 @@ opaque «기산» : World → Entity → Entity → Prop
 
 opaque «발행일» : World → Entity → Entity → Prop
 
-opaque «제1항부터제3항기간» : World → Entity → Prop
-
 opaque «세력달리» : World → Entity → Prop
 
 opaque «지급지세력» : World → Entity → Entity → Prop
@@ -638,13 +638,9 @@ opaque «기명날인» : World → Entity → Entity → Prop
 
 opaque «서명» : World → Entity → Entity → Prop
 
-opaque «제41조준용» : World → Entity → Prop
-
 opaque «불가항력소멸» : World → Entity → Prop
 
 opaque «거절증서작성시킴» : World → Entity → Entity → Prop
-
-opaque «통지후15일계속» : World → Entity → Prop
 
 opaque «상환청구권행사» : World → Entity → Entity → Prop
 
@@ -2139,7 +2135,7 @@ def A47.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 제시기간 (수표 i 의 지급제시기간 (시점 간 기간))
     subject := fun w (x, i, e) => (OT.evaluative "10일 내에 / 20일 내에 / 70일 내에" "L001228.A29.P1" w x)
     --| 조건: 통지후15일계속 (제2항 통지 후 15일이 지나도 불가항력이 계속됨), 불가항력 (x 는 피할 수 없는 장애로서 국가법령에 따른 금제 등 불가항력)
-    cond := fun w (x, i, e) => (∃ a : Entity, ((«통지후15일계속» w a) ∧ («불가항력» w a)))
+    cond := fun w (x, i, e) => (∃ a : Entity, ((«통지후□계속» (.period { days := 15 }) w a) ∧ («불가항력» w a)))
     --| 행위: 상환청구권행사 (x 가 상환청구권을 행사함)
     act := fun w (x, i, e) => (∃ e : Entity, («상환청구권행사» w e x))
     --| 면제: 제시 (사건 e 에서 수표 i 가 제시되었다), 수표 (x 는 수표 증권이다)

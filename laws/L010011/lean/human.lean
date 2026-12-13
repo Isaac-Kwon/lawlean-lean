@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010011
 open Lawlean Lawlean.Sym
 
-opaque «3년이내» : World → Entity → Prop
 opaque «개선조치요구/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «구매실적제출요구/1» : World → Entity → Prop
@@ -37,7 +36,6 @@ opaque «장애인기업근로자» : World → Entity → Prop
 opaque «장애인기업확인/1» : World → Entity → Prop
 opaque «장애인기업확인/3» : World → Entity → Entity → Entity → Prop
 opaque «접수» : World → Entity → Entity → Prop
-opaque «제1항에따른검사» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
 opaque «증명서발급/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -49,6 +47,8 @@ opaque «포함» : World → Entity → Prop
 opaque «필요인정» : World → Entity → Prop
 opaque «협회사무» : World → Entity → Prop
 opaque «확인취소사유해당여부점검» : World → Entity → Prop
+
+opaque «□에따른검사» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -344,8 +344,6 @@ opaque «목적사업미시행» : World → Entity → Entity → Prop
 
 opaque «대부받음» : World → Entity → Entity → Prop
 
-opaque «2년경과» : World → Entity → Entity → Prop
-
 opaque «대부계약» : World → Entity → Prop
 
 opaque «대부계약해제» : World → Entity → Entity → Prop
@@ -579,7 +577,7 @@ def A5.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, i, a, e) => («중소벤처기업부장관» w x)
     --| 조건: 장애인기업활동촉진기본계획 (x 는 장애인기업 활동 촉진을 위한 기본계획), 5년마다 (a 에서 e 까지 5년 주기 기한)
-    cond := fun w (x, i, a, e) => ((«장애인기업활동촉진기본계획» w i) ∧ (Sym.timely "5년마다" "L010011.A5.P1" w a e))
+    cond := fun w (x, i, a, e) => ((«장애인기업활동촉진기본계획» w i) ∧ (Quantity.span .le ({ years := 5 }) w a e))
     --| 행위: 기본계획수립 (사건 e 에서 x 가 기본계획 i 를 수립한다)
     act := fun w (x, i, a, e) => ((«기본계획수립» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i) }
 
@@ -1150,7 +1148,7 @@ def A15.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, y, c, e) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 협회 (협회), 대부받음 (협회 x 가 대부 i 를 받음), 2년경과 (대부 i 를 받은 날부터 2년이 지남 (사건 a 기준)), 목적사업미시행 (협회 x 가 대부받은 날부터 기간 내 목적사업을 시행하지 아니함), 대부계약 (x 는 대부계약)
-    cond := fun w (x, y, c, e) => ((«협회» w y) ∧ («대부받음» w y c) ∧ («2년경과» w y c) ∧ («목적사업미시행» w y c) ∧ («대부계약» w c))
+    cond := fun w (x, y, c, e) => ((«협회» w y) ∧ («대부받음» w y c) ∧ (Quantity.span .ge ({ years := 2 }) w y c) ∧ («목적사업미시행» w y c) ∧ («대부계약» w c))
     --| 행위: 대부계약해제 (사건 e 가 대부계약 c 의 해제), 대부계약해지 (사건 e 가 대부계약 c 의 해지)
     act := fun w (x, y, c, e) => (∃ e : Entity, (((«대부계약해제» w e c) ∨ («대부계약해지» w e c)) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -1260,7 +1258,7 @@ def A18_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, i, c, e) => («중소벤처기업부장관» w x)
     --| 조건: 장애인기업확인 (사건 e 로 x 가 기업 i 를 장애인기업으로 확인함), 유효기간
-    cond := fun w (x, i, c, e) => ((«장애인기업확인/3» w e x i) ∧ (∃ auto4 : Entity, ((«3년이내» w auto4) ∧ («유효기간» w c auto4))))
+    cond := fun w (x, i, c, e) => ((«장애인기업확인/3» w e x i) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.bound .le (.period { years := 3 }))) ∧ («유효기간» w c auto4))))
     --| 행위: 증명서발급 (사건 e 로 x 가 기업 i 에 유효기간을 명시한 증명서류 c 를 발급함)
     act := fun w (x, i, c, e) => (∃ e2 : Entity, ((«증명서발급/4» w e2 x i c) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 i)) }
 
@@ -1272,7 +1270,7 @@ def A18_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 확인취소 (x 의 장애인기업 확인이 제18조의3제1항제1호 또는 제2호의2에 따라 취소되었다), 명의대여 (x 가 장애인 또는 장애인기업 명의를 y 에게 대여하여 지원을 받게 함)
     subject := fun w (x, i, e) => ((«확인취소» w x) ∨ (∃ y : Entity, («명의대여» w x y)))
     --| 조건: 재신청제한기간
-    cond := fun w (x, i, e) => (∃ auto5 : Entity, ((«3년이내» w auto5) ∧ («재신청제한기간» w x auto5)))
+    cond := fun w (x, i, e) => (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.bound .le (.period { years := 3 }))) ∧ («재신청제한기간» w x auto5)))
     --| 행위: 신청 (x 는 법원에 대한 신청), 장애인기업여부확인 (사건 e 의 대상 기업 i 가 장애인기업에 해당하는지 여부를 확인하여 줄 것)
     act := fun w (x, i, e) => ¬ (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ (Sym.«내용» w e i ∧ («장애인기업여부확인» w x i)))) }
 
@@ -1327,7 +1325,7 @@ def A18_4.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, k, e) => («공무원» w x)
     --| 조건: 검사 (x 는 검사)
-    cond := fun w (x, k, e) => ((«검사» w k) ∧ Sym.«행위자» w k x ∧ («제1항에따른검사» w k))
+    cond := fun w (x, k, e) => ((«검사» w k) ∧ Sym.«행위자» w k x ∧ («□에따른검사» (.ref "L010011.A18_4.P1") w k))
     --| 행위: 증표제시 (e 는 공무원이 관계인에게 증표를 내보이는 사건), 권한증표 (x 는 검사 공무원의 권한을 표시하는 증표), 관계인 (x 는 관계인)
     act := fun w (x, k, e) => (∃ y : Entity, (∃ e c : Entity, ((«증표제시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («권한증표» w c) ∧ («관계인» w y)))) }
 

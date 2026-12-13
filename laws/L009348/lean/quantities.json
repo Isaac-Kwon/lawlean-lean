@@ -1,0 +1,295 @@
+{
+ "counts": {
+  "index": 3,
+  "ordinal": 2,
+  "ref_unresolved": 1,
+  "typed": 11,
+  "typed_denotes": 3,
+  "typed_generic": 8,
+  "unparsed": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "만료전3개월",
+   "owner": "A3_2.N3",
+   "src": "L009348.A3_2.P3",
+   "status": "typed",
+   "stem": "만료전□",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3조제1항에따라등록하려",
+   "owner": "A3_5.N1",
+   "src": "L009348.A3_5.P1",
+   "status": "typed",
+   "stem": "□에따라등록하려",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009348.A3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3조제2항에따라등록하려",
+   "owner": "A3_5.N2",
+   "src": "L009348.A3_5.P2",
+   "status": "typed",
+   "stem": "□에따라등록하려",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009348.A3.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자명의담보",
+   "owner": "A7_2.N1",
+   "src": "L009348.A7_2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "위반6호",
+   "owner": "A9_5.N1",
+   "reason": "digits not understood: '6'",
+   "src": "L009348.A9_5.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "위반6호",
+   "owner": "A9_5.N2",
+   "reason": "digits not understood: '6'",
+   "src": "L009348.A9_5.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "timely",
+   "name": "기간만료전3개월",
+   "owner": "A10.N7",
+   "src": "L009348.A10.P5",
+   "status": "typed",
+   "stem": "기간만료전□",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "상법54·55적용배제",
+   "owner": "A11.N3",
+   "src": "L009348.A11.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "60개월이하",
+   "owner": "A14_2.N3",
+   "src": "L009348.A14_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일",
+   "owner": "A14_4.N3",
+   "src": "L009348.A14_4.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "최근5년이내",
+   "owner": "A16_2.N1",
+   "src": "L009348.A16_2.P1",
+   "status": "typed",
+   "stem": "최근□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "별표2해당",
+   "owner": "A18_10.N1",
+   "reason": "digits not understood: '2'",
+   "src": "L009348.A18_10.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "대통령령조치1",
+   "owner": "A18_10.N1",
+   "src": "L009348.A18_10.P1",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "별표2해당",
+   "owner": "A18_10.N2",
+   "reason": "digits not understood: '2'",
+   "src": "L009348.A18_10.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "대통령령조치2",
+   "owner": "A18_10.N2",
+   "src": "L009348.A18_10.P2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "별표2해당",
+   "owner": "A18_10.N3",
+   "reason": "digits not understood: '2'",
+   "src": "L009348.A18_10.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "대통령령조치3",
+   "owner": "A18_10.N3",
+   "src": "L009348.A18_10.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "60일",
+   "owner": "A18_12.N2",
+   "src": "L009348.A18_12.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 60,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "30일범위",
+   "owner": "A18_12.N2",
+   "src": "L009348.A18_12.P2",
+   "status": "typed",
+   "stem": "□범위",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항사항",
+   "owner": "A18_12.N3",
+   "src": "L009348.A18_12.P3",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009348.A18_12.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항사항",
+   "owner": "A18_12.N3",
+   "src": "L009348.A18_12.P3",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009348.A18_12.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "행정기본법36조적용",
+   "owner": "A18_12.N3",
+   "ref": {
+    "art": 36
+   },
+   "src": "L009348.A18_12.P3",
+   "status": "ref_unresolved"
+  }
+ ]
+}

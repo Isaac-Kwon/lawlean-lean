@@ -37,12 +37,10 @@ opaque Oegukchaip1 : World → Entity → Prop
 opaque Yocheong : World → Entity → Entity → Prop
 opaque Useongonggeup4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Useonmaeip1 : World → Entity → Prop
-opaque Wongeum5nyeon : World → Entity → Prop
 opaque Uigyeol1 : World → Entity → Prop
 opaque Uiroeja : World → Entity → Entity → Prop
 opaque Isahoe1 : World → Entity → Prop
 opaque Isahoeuigyeol : World → Entity → Prop
-opaque Ija3nyeon : World → Entity → Prop
 opaque Imdae1 : World → Entity → Prop
 opaque Immyeong1 : World → Entity → Prop
 opaque Imjikwon1 : World → Entity → Prop
@@ -54,6 +52,10 @@ opaque Jinggyecheobun1 : World → Entity → Prop
 opaque Tojimaemaegwanri : World → Entity → Prop
 opaque Tongbo1 : World → Entity → Prop
 opaque Pilyojageum : World → Entity → Entity → Prop
+
+opaque QJoe : Quantity.Value → World → Entity → Prop
+opaque WongeumQ : Quantity.Value → World → Entity → Prop
+opaque IjaQ : Quantity.Value → World → Entity → Prop
 
 opaque Seolrip : World → Entity → Prop
 
@@ -535,8 +537,6 @@ opaque Jaemul : World → Entity → Prop
 
 opaque Jaesansangiik : World → Entity → Prop
 
-opaque Je28joje2hangjoe : World → Entity → Prop
-
 opaque Jaesaniik : World → Entity → Prop
 
 opaque Gaaek : World → Entity → Nat
@@ -648,7 +648,7 @@ def A10.N3 : NormB (Entity) :=
     kind := .declaration
     subject := fun w c => (Gongsachae w c)
     cond := fun w c => True
-    act := fun w c => ((∃ auto1 : Entity, ((Wongeum5nyeon w auto1) ∧ (Somyeolsihyowanseong w c auto1))) ∧ (∃ auto2 : Entity, ((Ija3nyeon w auto2) ∧ (Somyeolsihyowanseong w c auto2)))) }
+    act := fun w c => ((∃ auto1 : Entity, ((WongeumQ (.period { years := 5 }) w auto1) ∧ (Somyeolsihyowanseong w c auto1))) ∧ (∃ auto2 : Entity, ((IjaQ (.period { years := 3 }) w auto2) ∧ (Somyeolsihyowanseong w c auto2)))) }
 
 def A10.N4 : NormB (Entity × Entity) :=
   { src := "L010999.A10.P4"
@@ -948,7 +948,7 @@ def A27.N1 : NormB (Entity × Entity) :=
 def A30.N1 : NormB (Entity × Entity) :=
   { src := "L010999.A30"
     kind := .obligation
-    subject := fun w (x, i) => (Je28joje2hangjoe w x)
+    subject := fun w (x, i) => (QJoe (.ref "L010999.A28.P2") w x)
     cond := fun w (x, i) => ((Jaesaniik w i) ∧ (Chwideuk w x i) ∧ ¬ (OT.evaluative "이를 몰수할 수 없을 때에는" "L010999.A30" w i))
     act := fun w (x, i) => (Molsu w i) }
 

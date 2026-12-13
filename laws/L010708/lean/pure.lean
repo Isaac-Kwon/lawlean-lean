@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010708
 open Lawlean Lawlean.Sym
 
-opaque T6gaewolinae : World → Entity → Prop
 opaque Geonganggeomjinbogeonuiryoin : World → Entity → Prop
 opaque Geomjingigwanpyeongga1 : World → Entity → Prop
 opaque Geomjinjaryohwalyong : World → Entity → Prop
@@ -289,8 +288,6 @@ def Daetongryeongryeongsayu.delegated : Delegated Unit :=
 opaque Jijeongbateulsueopeum : World → Entity → Entity → Prop
 
 opaque Chwisonal : World → Entity → Entity → Prop
-
-opaque T2nyeoninae : World → Entity → Entity → Prop
 
 opaque Geomjingigwanjijeongchwiso : World → Entity → Prop
 
@@ -749,14 +746,14 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     kind := .power
     subject := fun w (x, i, e) => (Bogeonbokjibujanggwan w x)
     cond := fun w (x, i, e) => ((Geomjingigwan w i) ∧ (Haedang w i) ∧ (((Bujeongjijeong1 w i) ∨ (Gijunmidal w i) ∨ (Sahangwibaneopmu w i) ∨ (Geojitpanjeong w i) ∨ (Mujeokgyeoksilsi w i)) ∨ (Daetongryeongryeongsayu w i)))
-    act := fun w (x, i, e) => (∃ c : Entity, ((Jijeongchwiso w c i) ∨ (∃ f : Entity, ((Eopmujeongji w f i e) ∧ (Gigan w e) ∧ (T6gaewolinae w e))))) }
+    act := fun w (x, i, e) => (∃ c : Entity, ((Jijeongchwiso w c i) ∨ (∃ f : Entity, ((Eopmujeongji w f i e) ∧ (Gigan w e) ∧ (Quantity.denotes w e (.bound .le (.period { months := 6 }))))))) }
 
 def A16.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L010708.A16.P2"
     kind := .constitutive
     subject := fun w (i, a, e) => (Geomjingigwan w i)
     cond := fun w (i, a, e) => ((Jijeongchwisodoengeomjingigwan w i) ∧ (Chwisonal w a i))
-    act := fun w (i, a, e) => (¬ (Jijeongbateulsueopeum w i e) ∨ (T2nyeoninae w e a)) }
+    act := fun w (i, a, e) => (¬ (Jijeongbateulsueopeum w i e) ∨ (Quantity.span .le ({ years := 2 }) w e a)) }
 
 def A17.N1 : NormB (Entity × Entity) :=
   { src := "L010708.A17"

@@ -1,0 +1,51 @@
+{
+ "counts": {
+  "ref_unresolved": 2,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "ext",
+   "name": "제2조제3호에따름",
+   "owner": "def:복지시설",
+   "ref": {
+    "art": 2,
+    "item": 3
+   },
+   "src": "L000937.A2.I1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "kind": "ext",
+   "name": "제2조제4호에따름",
+   "owner": "def:체육시설",
+   "ref": {
+    "art": 2,
+    "item": 4
+   },
+   "src": "L000937.A2.I2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항의",
+   "owner": "A9.N2",
+   "src": "L000937.A9.P2",
+   "status": "typed",
+   "stem": "□의",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000937.A9.P1"
+    }
+   ]
+  }
+ ]
+}

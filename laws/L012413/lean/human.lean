@@ -37,7 +37,6 @@ opaque «인정» : World → Entity → Prop
 opaque «인지/3» : World → Entity → Entity → Entity → Prop
 opaque «재정지원/1» : World → Entity → Prop
 opaque «전문의수련» : World → Entity → Prop
-opaque «제2호» : World → Entity → Prop
 opaque «조사검사» : World → Entity → Prop
 opaque «준수/3» : World → Entity → Entity → Entity → Prop
 opaque «증표제시/1» : World → Entity → Prop
@@ -50,6 +49,8 @@ opaque «해당사유» : World → Entity → Prop
 opaque «휴직신청/1» : World → Entity → Prop
 opaque «휴직종료/1» : World → Entity → Prop
 opaque «휴직허용/1» : World → Entity → Prop
+
+opaque «취소일로부터□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -1038,7 +1039,7 @@ def A12.N3 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, a) => («사람» w x)
     --| 조건: 지정취소 (사건 a 에서 보건복지부장관의 명령에 따라 사람 x 의 지정이 취소됨), 취소일로부터3년경과 (지정이 취소된 날부터 3년이 지나지 아니한)
-    cond := fun w (x, a) => (∃ a : Entity, ((«지정취소» w a x) ∧ (OT.evaluative "지정이 취소된 날부터 3년이 지나지 아니한" "L012413.A12.P3" w a)))
+    cond := fun w (x, a) => (∃ a : Entity, ((«지정취소» w a x) ∧ («취소일로부터□경과» (.period { years := 3 }) w a)))
     --| 행위: 지정 (e 는 주체 행위자가 대상 b 를 지정하는 행위)
     act := fun w (x, a) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x)) }
 
@@ -1054,7 +1055,7 @@ def A12_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 수련환경평가위원회심의 (e 는 사건 x 에 대한 수련환경평가위원회의 심의이다), 지정취소 (사건 a 에서 보건복지부장관의 명령에 따라 사람 x 의 지정이 취소됨)
     act := fun w (x, i, j, e) => (∃ c : Entity, ((«수련환경평가위원회심의» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («지정취소» w e i)))
     --| 면제: 사유해당 (지도전문의 i 가 제12조의2제1항 각 호의 사유 j 에 해당)
-    exempt := fun w (x, i, j, e) => (∃ k : Entity, ((«사유» w k) ∧ («제2호» w k) ∧ («사유해당» w i k) ∧ («사유해당» w i j) ∧ ¬ (∃ l : Entity, ((«사유해당» w i l) ∧ ¬ («제2호» w l)))))
+    exempt := fun w (x, i, j, e) => (∃ k : Entity, ((«사유» w k) ∧ (Quantity.denotes w k (.ref "L012413.A12_2.P1.I2")) ∧ («사유해당» w i k) ∧ («사유해당» w i j) ∧ ¬ (∃ l : Entity, ((«사유해당» w i l) ∧ ¬ (Quantity.denotes w l (.ref "L012413.A12_2.P1.I2"))))))
     --| 대체 이행: 업무정지명령 (사건 e 로 지도전문의 i 의 업무를 기간 b 동안 정지하도록 명함)
     alt := fun w (x, i, j, e) => (∃ b : Entity, («업무정지명령» w e i b)) }
 

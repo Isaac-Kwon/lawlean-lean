@@ -32,7 +32,6 @@ opaque Injeungyocheong1 : World → Entity → Prop
 opaque Jaryojegong1 : World → Entity → Prop
 opaque Jeokyong : World → Entity → Entity → Prop
 opaque Jeongigonggeupjachamyeobojangpilyo : World → Entity → Prop
-opaque Je1hangtonggye : World → Entity → Prop
 opaque Je3jajegong4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Jegongyocheong4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Jegonghangmok1 : World → Entity → Prop
@@ -55,6 +54,8 @@ opaque Hyeopui : World → Entity → Entity → Entity → Prop
 opaque Hwakin : World → Entity → Prop
 opaque Hwakingyeolgwa : World → Entity → Prop
 opaque Hwalseonghwa : World → Entity → Prop
+
+opaque QTonggye : Quantity.Value → World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -836,7 +837,7 @@ def A8.N2 : NormB (Entity × Entity) :=
   { src := "L011391.A8.P2"
     kind := .obligation
     subject := fun w (x, c) => (Gihueneojihwangyeongbujanggwan w x)
-    cond := fun w (x, c) => (∃ p : Entity, ((Sym.evaluative2 "이용을 촉진하기 위하여" "L011391.A8.P2" w p x) ∧ (Tonggye w c) ∧ (Jineunghyeongjeonryeokmang w c) ∧ (Je1hangtonggye w c)))
+    cond := fun w (x, c) => (∃ p : Entity, ((Sym.evaluative2 "이용을 촉진하기 위하여" "L011391.A8.P2" w p x) ∧ (Tonggye w c) ∧ (Jineunghyeongjeonryeokmang w c) ∧ (QTonggye (.ref "L011391.A8.P1") w c)))
     act := fun w (x, c) => (∃ e : Entity, ((Tonggyegonggae w e c) ∧ Sym.Actor w e x ∧ Sym.Object w e c))
     exempt := fun w (x, c) => (Bigonggaemyeonje w c) }
 

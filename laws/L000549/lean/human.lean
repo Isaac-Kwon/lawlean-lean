@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000549
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «거래정보등제공» : World → Entity → Prop
 opaque «금융자산» : World → Entity → Prop
@@ -21,10 +20,13 @@ opaque «분석/3» : World → Entity → Entity → Entity → Prop
 opaque «수20» : World → Entity → Prop
 opaque «수90» : World → Entity → Prop
 opaque «위탁/4» : World → Entity → Entity → Entity → Entity → Prop
-opaque «제1항기록» : World → Entity → Prop
-opaque «제4조제1항제2호요구» : World → Entity → Entity → Prop
 opaque «특별법률요구자» : World → Entity → Prop
 opaque «파악/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□기록» : Quantity.Value → World → Entity → Prop
+opaque «□범위» : Quantity.Value → World → Entity → Prop
+opaque «□요구» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -73,8 +75,6 @@ opaque «비용부담» : World → Entity → Entity → Prop
 opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
   { src := "L000549.A4_2.P4", instrument := "대통령령", what := "제공사실 통보 비용 부담 방법" }
-
-opaque «제4조제1항요구» : World → Entity → Entity → Prop
 
 opaque «특별법률요구» : World → Entity → Entity → Prop
 
@@ -178,12 +178,6 @@ opaque «과태료» : World → Entity → Prop
 
 opaque «과태료부과» : World → Entity → Entity → Prop
 
-opaque «제3조위반» : World → Entity → Entity → Prop
-
-opaque «제4조의2제1항위반» : World → Entity → Entity → Prop
-
-opaque «제4조의3위반» : World → Entity → Entity → Prop
-
 opaque «임원또는직원» : World → Entity → Prop
 
 opaque «금융위원회부과징수» : World → Entity → Entity → Prop
@@ -254,7 +248,7 @@ def A4_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 거래정보제공 (c 는 금융회사등 x 가 명의인에 관해 제공한 거래정보등, e 는 그 제공 사건), 명의인 (y 는 거래정보등의 명의인 x), 제공일 (d 는 거래정보등을 제공한 날), 정당한사유 (정당한 사유)
     cond := fun w (x, y, k, d) => ((«거래정보제공» w k x) ∧ («명의인/1» w y) ∧ («제공일» w d k) ∧ (OT.evaluative "정당한 사유" "L000549.A5_2.P4" w x))
     --| 행위: 서면통보 (사건 e 에서 x 가 명의인 y 에게 사건 k 의 제공 내용을 서면으로 통보함), 10일이내 (10일 이내)
-    act := fun w (x, y, k, d) => (∃ e : Entity, ((«서면통보» w e k y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ (Sym.evaluative2 "10일 이내" "L000549.A4_2.P1" w e d)))
+    act := fun w (x, y, k, d) => (∃ e : Entity, ((«서면통보» w e k y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ (Quantity.span .le ({ days := 10 }) w e d)))
     --| 면제: 통보유예요청 (사건 e 에서 요구자 y 가 통보 대상 사건 k 에 대해 통보 유예를 서면으로 요청함), 통보유예사유 (사유 s 가 요청 사건 e 의 유예 사유(제2항 각 호)에 해당함)
     exempt := fun w (x, y, k, d) => (∃ z : Entity, (∃ e s : Entity, ((«통보유예요청» w e z) ∧ («통보유예사유» w s e)))) }
 
@@ -268,7 +262,7 @@ def A4_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 통보유예요청 (사건 e 에서 요구자 y 가 통보 대상 사건 k 에 대해 통보 유예를 서면으로 요청함), 통보유예사유 (사유 s 가 요청 사건 e 의 유예 사유(제2항 각 호)에 해당함)
     cond := fun w (x, y, k, e) => ((«통보유예요청» w e y) ∧ Sym.«대상» w e k ∧ («통보유예사유» w e y))
     --| 행위: 6개월이상 (6개월 이상인 경우)
-    act := fun w (x, y, k, e) => (∃ f : Entity, (Sym.«행위자» w f x ∧ Sym.«대상» w f k ∧ (OT.evaluative "6개월 이상인 경우" "L000549.A4_2.P2" w e))) }
+    act := fun w (x, y, k, e) => (∃ f : Entity, (Sym.«행위자» w f x ∧ Sym.«대상» w f k ∧ (Quantity.denotes w e (.bound .ge (.period { months := 6 }))))) }
 
 --| 금융실명거래 및 비밀보장에 관한 법률 · L000549.A4_2.P3 · 규범 N3 (obligation)
 --| 제2항제1호 사유는 두 차례 제한 제외; 제4조제1항제2호 요구자의 요청에는 6개월 범위 유예
@@ -280,9 +274,9 @@ def A4_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 반복요청 (사건 e 에서 요구자 y 가 유예 사유 지속을 제시하며 유예를 서면으로 반복 요청함), 사유지속 (x 는 제2항 각 호의 사유가 지속되고 있음), 두차례이내 (두 차례만)
     cond := fun w (x, y, k, e) => ((«반복요청» w e y) ∧ Sym.«대상» w e k ∧ («사유지속» w e) ∧ (OT.evaluative "두 차례만" "L000549.A4_2.P3" w e))
     --| 행위: 3개월범위 (매 1회 3개월의 범위에서)
-    act := fun w (x, y, k, e) => (∃ f : Entity, (Sym.«행위자» w f x ∧ Sym.«대상» w f k ∧ (OT.evaluative "매 1회 3개월의 범위에서" "L000549.A4_2.P3" w f)))
+    act := fun w (x, y, k, e) => (∃ f : Entity, (Sym.«행위자» w f x ∧ Sym.«대상» w f k ∧ («□범위» (.period { months := 3 }) w f)))
     --| 대체 이행: 6개월범위 (그 날부터 6개월의 범위에서)
-    alt := fun w (x, y, k, e) => (∃ e : Entity, ((«제4조제1항제2호요구» w e y) ∧ (OT.evaluative "그 날부터 6개월의 범위에서" "L000549.A4_2.P3" w e))) }
+    alt := fun w (x, y, k, e) => (∃ e : Entity, ((«□요구» (.ref "L000549.A4.P1.I2") w e y) ∧ («□범위» (.period { months := 6 }) w e))) }
 
 --| 금융실명거래 및 비밀보장에 관한 법률 · L000549.A4_2.P4 · 규범 N4 (constitutive)
 --| 비용 부담 주체는 제4조제1항 요구자, 방법은 대통령령에 위임
@@ -292,7 +286,7 @@ def A4_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융회사등 (x 는 금융회사등)
     subject := fun w (x, y, e) => («금융회사등» w x)
     --| 조건: 제4조제1항요구 (y 는 제4조제1항에 따라 거래정보등 제공을 요구한 자 (x 에 대해)), 대통령령위임
-    cond := fun w (x, y, e) => ((«제4조제1항요구» w y x) ∧ («대통령령위임» w e))
+    cond := fun w (x, y, e) => ((«□요구» (.ref "L000549.A4.P1") w y x) ∧ («대통령령위임» w e))
     --| 행위: 비용부담 (사건 e 에서 y 가 통보 비용을 부담함)
     act := fun w (x, y, e) => (∃ f : Entity, ((«비용부담» w f y) ∧ Sym.«대상» w f x)) }
 
@@ -328,9 +322,9 @@ def A4_3.N2 : NormB (Entity × Entity) :=
     --| 주체: 금융회사등 (x 는 금융회사등)
     subject := fun w (x, k) => («금융회사등» w x)
     --| 조건: -
-    cond := fun w (x, k) => ((«제1항기록» w k) ∧ Sym.«행위자» w k x)
+    cond := fun w (x, k) => ((«□기록» (.ref "L000549.A4_3.P1") w k) ∧ Sym.«행위자» w k x)
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, k) => (∃ t : Entity, ((«기간» w t) ∧ (∃ auto1 : Entity, ((«5년» w auto1) ∧ («보관기간» w t auto1))) ∧ («보관» w x k))) }
+    act := fun w (x, k) => (∃ t : Entity, ((«기간» w t) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 5 })) ∧ («보관기간» w t auto1))) ∧ («보관» w x k))) }
 
 --| 금융실명거래 및 비밀보장에 관한 법률 · L000549.A4_4 · 규범 N1 (declaration)
 --| 목적·원칙 선언에 가까움; 이 법 또는 다른 법률에 따른 요구·제공·통보·통보유예 현황으로 한정
@@ -493,8 +487,9 @@ def A7.P1 : SanctionB :=
     --| 주체: 임원또는직원 (x 는 금융회사등의 임원 또는 직원 (임원: 이사·감사))
     subject := fun w x => («임원또는직원» w x)
     --| 부과 요건: 제3조위반 (x 가 제3조 실명거래 의무를 위반한 행위 i), 제4조의2제1항위반 (x 가 제4조의2제1항(및 제5항 중 제4조의2제1항 적용 경우)을 위반한 행위 i), 제4조의3위반 (x 가 제4조의3 기록·관리 의무를 위반한 행위 i)
-    trigger := fun w x => (∃ i : Entity, ((«제3조위반» w x i) ∨ («제4조의2제1항위반» w x i) ∨ («제4조의3위반» w x i)))
+    trigger := fun w x => (∃ i : Entity, ((«□위반» (.ref "L000549.A3") w x i) ∨ («□위반» (.ref "L000549.A4_2.P1") w x i) ∨ («□위반» (.ref "L000549.A4_3") w x i)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 30000000)))] }
 
 end Lawlean.Sym.L000549

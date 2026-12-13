@@ -16,7 +16,6 @@ opaque «교육인력관리지도/1» : World → Entity → Prop
 opaque «교육자원확보개발/1» : World → Entity → Prop
 opaque «교육총괄관리/1» : World → Entity → Prop
 opaque «국가및지방자치단체» : World → Entity → Prop
-opaque «기간길이이내3년» : World → Entity → Prop
 opaque «대여/1» : World → Entity → Prop
 opaque «대여받기/1» : World → Entity → Prop
 opaque «대여받음/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -73,6 +72,12 @@ opaque «평가/1» : World → Entity → Prop
 opaque «한의사» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
+
+opaque «□결격» : Quantity.Value → World → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «기간길이이내□» : Quantity.Value → World → Entity → Prop
+opaque «최초면허후□마다» : Quantity.Value → World → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -184,8 +189,6 @@ opaque «응시» : World → Entity → Entity → Prop
 
 opaque «응시자» : World → Entity → Prop
 
-opaque «제7조결격» : World → Entity → Prop
-
 opaque «부정응시» : World → Entity → Prop
 
 opaque «부정행위» : World → Entity → Prop
@@ -290,8 +293,6 @@ opaque «간호사보조» : World → Entity → Entity → Prop
 
 opaque «업무수행» : World → Entity → Entity → Prop
 
-opaque «제12조업무» : World → Entity → Prop
-
 opaque «의료법면제» : World → Entity → Prop
 
 opaque «의원급의료기관» : World → Entity → Prop
@@ -321,8 +322,6 @@ opaque «자격인정받은사람» : World → Entity → Prop
 opaque «보건복지부장관» : World → Entity → Prop
 
 opaque «실태취업신고» : World → Entity → Entity → Prop
-
-opaque «최초면허후3년마다» : World → Entity → Prop
 
 opaque «보수교육미이수» : World → Entity → Prop
 
@@ -852,7 +851,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 주체: 응시자 (x 는 국가시험에 응시하려는 사람)
     subject := fun w (x, i) => («응시자» w x)
     --| 조건: 제7조결격 (x 는 제7조 각 호의 어느 하나에 해당하는 사람 (간호사등이 될 수 없는 결격사유))
-    cond := fun w (x, i) => («제7조결격» w x)
+    cond := fun w (x, i) => («□결격» (.ref "L014736.A7") w x)
     --| 행위: 응시 (x 가 사건 i 로 국가시험에 응시하는 행위)
     act := fun w (x, i) => («응시» w i x) }
 
@@ -912,7 +911,7 @@ def A10.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, f, t) => («보건복지부장관» w x)
     --| 조건: 면허 (x 는 제4조부터 제6조까지에 따른 면허 또는 자격인정), 보건의료시책필요 (x 를 보건의료 시책상 필요하다고 인정하는 사유), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, f, t) => ((«면허» w f) ∧ (OT.evaluative "보건의료 시책에 필요하다고 인정하면" "L014736.A10.P2" w x) ∧ («기간» w t) ∧ («기간길이이내3년» w t))
+    cond := fun w (x, f, t) => ((«면허» w f) ∧ (OT.evaluative "보건의료 시책에 필요하다고 인정하면" "L014736.A10.P2" w x) ∧ («기간» w t) ∧ («기간길이이내□» (.period { years := 3 }) w t))
     --| 행위: 조건 (x 는 법률행위 y 의 조건 (장래 불확실한 사실)), 면허조건 (x 는 면허 y 에 붙인 조건(특정 지역 또는 특정 업무 종사))
     act := fun w (x, f, t) => (∃ g : Entity, ((«조건» w g f) ∧ («면허조건» w g f))) }
 
@@ -1058,7 +1057,7 @@ def A15.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 간호조무사 (x 는 제6조에 따른 자격인정을 받은 사람)
     subject := fun w (x, e, y, u) => («간호조무사» w x)
     --| 조건: 간호사 (x 는 제4조에 따른 면허를 받은 사람), 간호사보조 (사건 e 에서 x 가 y(간호사)를 보조함), 제12조업무 (x 는 제12조제1항제1호부터 제3호까지의 업무 중 하나)
-    cond := fun w (x, e, y, u) => ((«간호사» w y) ∧ («간호사보조/3» w e x y) ∧ («제12조업무» w u))
+    cond := fun w (x, e, y, u) => ((«간호사» w y) ∧ («간호사보조/3» w e x y) ∧ («□업무» (.ref "L014736.A12") w u))
     --| 행위: 업무수행 (x 가 업무 y 를 수행함)
     act := fun w (x, e, y, u) => («업무수행» w x u)
     --| 면제: 의료법면제 (「의료법」 제27조 적용이 배제되는 사안 x)
@@ -1096,7 +1095,7 @@ def A17.N1 : NormB (Entity × Entity) :=
     --| 주체: 간호사 (x 는 제4조에 따른 면허를 받은 사람)
     subject := fun w (x, e) => («간호사» w x)
     --| 조건: 면허받은사람 (제4조 면허를 받은 사람), 최초면허후3년마다 (사건 e 가 최초 면허 후 3년마다 이루어짐)
-    cond := fun w (x, e) => ((«면허받은사람» w x) ∧ («최초면허후3년마다» w e) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, e) => ((«면허받은사람» w x) ∧ («최초면허후□마다» (.period { years := 3 }) w e) ∧ Sym.«행위자» w e x)
     --| 행위: 실태취업신고 (e 는 사람 x 의 실태·취업상황 신고 사건), 보건복지부장관 (x 는 보건복지부장관)
     act := fun w (x, e) => (∃ e2 : Entity, ((«실태취업신고» w e2 x) ∧ (∃ auto2 : Entity, ((«보건복지부장관» w auto2) ∧ Sym.«상대방» w e2 auto2)) ∧ Sym.«내용» w e2 x)) }
 
@@ -1119,7 +1118,7 @@ def A17.N4 : NormB (Entity × Entity) :=
     --| 주체: 간호조무사 (x 는 제6조에 따른 자격인정을 받은 사람)
     subject := fun w (x, e) => («간호조무사» w x)
     --| 조건: 자격인정받은사람 (제6조 자격인정을 받은 사람), 최초면허후3년마다 (사건 e 가 최초 면허 후 3년마다 이루어짐)
-    cond := fun w (x, e) => ((«자격인정받은사람» w x) ∧ («최초면허후3년마다» w e) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, e) => ((«자격인정받은사람» w x) ∧ («최초면허후□마다» (.period { years := 3 }) w e) ∧ Sym.«행위자» w e x)
     --| 행위: 실태취업신고 (e 는 사람 x 의 실태·취업상황 신고 사건), 보건복지부장관 (x 는 보건복지부장관)
     act := fun w (x, e) => (∃ e2 : Entity, ((«실태취업신고» w e2 x) ∧ (∃ auto3 : Entity, ((«보건복지부장관» w auto3) ∧ Sym.«상대방» w e2 auto3)) ∧ Sym.«내용» w e2 x)) }
 
@@ -1518,7 +1517,7 @@ def A34.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 수립 (사건 e 가 종합계획을 수립하는 행위), 종합계획 (x 는 간호종합계획), 5년마다 (사건 e 가 5년 주기로 반복됨)
-    act := fun w (x, e) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«종합계획» w auto7) ∧ Sym.«대상» w e auto7)) ∧ (OT.evaluative "5년마다" "" w e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«종합계획» w auto7) ∧ Sym.«대상» w e auto7)) ∧ («□마다» (.period { years := 5 }) w e))) }
 
 --| 간호법 · L014736.A34.P1 · 규범 N3 (obligation)
 --| 의무 표현이 '연계하여 수립한다'; 참조 법령 4개와 연계
@@ -1634,7 +1633,7 @@ def A37.N1 : NormB (Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, k) => («보건복지부장관» w x)
     --| 조건: 5년마다 (사건 e 가 5년 주기로 반복됨), 실태조사 (x 는 5년마다 간호사등에 관하여 실시되는 실태조사)
-    cond := fun w (x, k) => ((OT.evaluative "5년마다" "" w x) ∧ («실태조사» w k))
+    cond := fun w (x, k) => ((«□마다» (.period { years := 5 }) w x) ∧ («실태조사» w k))
     --| 행위: 실태결과 (c 는 사건 e 로 공표되는 실태조사 결과 내용)
     act := fun w (x, k) => (∃ e c : Entity, ((«공표» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («실태결과» w c k))) }
 

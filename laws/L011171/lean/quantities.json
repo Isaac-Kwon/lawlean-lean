@@ -1,0 +1,144 @@
+{
+ "counts": {
+  "index": 1,
+  "ordinal": 3,
+  "typed": 6,
+  "typed_generic": 6
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1종구역또는제2종구역",
+   "owner": "def:매수대상토지",
+   "src": "L011171.A12.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "제3종구역",
+   "owner": "def:매수대상토지",
+   "src": "L011171.A12.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3종구역밖지역",
+   "owner": "A11.N2",
+   "src": "L011171.A11.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제23조제1항제1호재원",
+   "owner": "A12.N4",
+   "src": "L011171.A12.P4",
+   "status": "typed",
+   "stem": "□재원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011171.A23.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제23조제1항제2호재원",
+   "owner": "A12.N4",
+   "src": "L011171.A12.P4",
+   "status": "typed",
+   "stem": "□재원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011171.A23.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "매수기한3년",
+   "owner": "A13.N2",
+   "src": "L011171.A13.P2",
+   "status": "typed",
+   "stem": "매수기한□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수75",
+   "owner": "A19.N3",
+   "src": "L011171.A19.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제6호해당",
+   "owner": "A21.N1",
+   "src": "L011171.A21.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011171.A21.P1.I6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1호내지제5호해당",
+   "owner": "A21.N1",
+   "src": "L011171.A21.P1",
+   "status": "typed",
+   "stem": "□내지□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011171.A21.P1.I1"
+    },
+    {
+     "t": "ref",
+     "uid": "L011171.A21.P1.I5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따른자금",
+   "owner": "A23.N2",
+   "src": "L011171.A23.P2",
+   "status": "typed",
+   "stem": "□에따른자금",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011171.A23.P1"
+    }
+   ]
+  }
+ ]
+}

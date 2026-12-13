@@ -30,6 +30,8 @@ opaque «필요» : World → Entity → Prop
 opaque «한국교육학술정보원» : World → Entity → Prop
 opaque «해당» : World → Entity → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «설립» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -211,8 +213,6 @@ opaque «징역» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «비밀누설» : World → Entity → Entity → Prop
-
-opaque «제20조위반» : World → Entity → Entity → Prop
 
 opaque «형벌징역» : World → Entity → Prop
 
@@ -498,9 +498,10 @@ def A24 : SanctionB :=
     --| 주체: 임직원 (x 는 교육정보원의 임직원이거나 임직원이었던 자)
     subject := fun w x => (∃ b : Entity, ((«임직원» w b) ∧ Sym.«행위자» w b b))
     --| 부과 요건: 비밀누설 (사건 e 에서 행위자 x 가 직무상 알게 된 비밀을 누설한다), 제20조위반 (사건 e 가 제20조(비밀 유지 의무)를 위반한 것이다)
-    trigger := fun w x => (∃ e : Entity, ((«비밀누설» w e x) ∧ («제20조위반» w e x)))
+    trigger := fun w x => (∃ e : Entity, ((«비밀누설» w e x) ∧ («□위반» (.ref "L002012.A20") w e x)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한국교육학술정보원법 · L002012 · 과태료 (필수, 교육부장관)
 def A25.P1 : SanctionB :=

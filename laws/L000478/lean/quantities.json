@@ -1,0 +1,395 @@
+{
+ "counts": {
+  "index": 1,
+  "ordinal": 2,
+  "ref_other_law": 2,
+  "typed": 18,
+  "typed_denotes": 5,
+  "typed_generic": 11,
+  "typed_span": 2,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "6개월이내",
+   "owner": "A24.N3",
+   "src": "L000478.A24.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "6개월이내",
+   "owner": "A24.N3",
+   "src": "L000478.A24.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "동의3분의2",
+   "owner": "A26.N3",
+   "src": "L000478.A26.P2",
+   "status": "typed",
+   "stem": "동의□",
+   "values": [
+    {
+     "den": 3,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제34조환지지정",
+   "owner": "A35.N4",
+   "src": "L000478.A35.P3",
+   "status": "typed",
+   "stem": "□환지지정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000478.A34"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2명이상",
+   "owner": "A43.N4",
+   "src": "L000478.A43.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제50조제2항경우",
+   "owner": "A51.N1",
+   "src": "L000478.A51",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000478.A50.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제50조제2항경우",
+   "owner": "A51.N2",
+   "src": "L000478.A51",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000478.A50.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "동의총수3분의2",
+   "owner": "A57.N3",
+   "src": "L000478.A57.P2",
+   "status": "typed",
+   "stem": "동의총수□",
+   "values": [
+    {
+     "den": 3,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제72조시책시행",
+   "owner": "A73.N2",
+   "src": "L000478.A73.P2",
+   "status": "typed",
+   "stem": "□시책시행",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000478.A72"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A73.N2",
+   "src": "L000478.A73.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2개월이내",
+   "owner": "A75.N4",
+   "src": "L000478.A75.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 2,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "1년이상활동안함",
+   "owner": "A75.N5",
+   "src": "L000478.A75.P5",
+   "status": "typed",
+   "stem": "□활동안함",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "신고기한1개월",
+   "owner": "A87.N4",
+   "src": "L000478.A87.P4",
+   "status": "typed",
+   "stem": "신고기한□",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3장제3절준용",
+   "owner": "A97.N1",
+   "src": "L000478.A97",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "농지법제8조적용",
+   "owner": "A100.N1",
+   "src": "L000478.A100.P1",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000479.A8"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제101절차준수",
+   "owner": "A102.N1",
+   "src": "L000478.A102",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제101조절차",
+   "owner": "A103.N2",
+   "src": "L000478.A103.P2",
+   "status": "typed",
+   "stem": "□절차",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000478.A101"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "토지이용규제기본법제8조준용",
+   "owner": "A105.N1",
+   "ref": {
+    "art": 8
+   },
+   "src": "L000478.A105",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A106.N6",
+   "src": "L000478.A106.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일이내",
+   "owner": "A106.N6",
+   "src": "L000478.A106.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "부동산등기법99조준용",
+   "owner": "A110_3.N3",
+   "src": "L000478.A110_3.P2",
+   "status": "typed",
+   "stem": "□준용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001697.A99"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "민법280281적용배제",
+   "owner": "A110_3.N5",
+   "reason": "digits not understood: '280281'",
+   "src": "L000478.A110_3.P4",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "ext",
+   "name": "토지이용규제기본법8조",
+   "owner": "A117.N5",
+   "ref": {
+    "art": 8
+   },
+   "src": "L000478.A117.P3",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "규정78_81",
+   "owner": "A121.N1",
+   "reason": "digits not understood: '78_81'",
+   "src": "L000478.A121.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "공간정보법26",
+   "owner": "A121.N1",
+   "src": "L000478.A121.P1",
+   "status": "index"
+  }
+ ]
+}

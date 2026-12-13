@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011315
 open Lawlean Lawlean.Sym
 
-opaque «100분의45» : World → Entity → Prop
 opaque «2026년까지» : World → Entity → Prop
 opaque «감사위원장» : World → Entity → Prop
 opaque «감사위원회/1» : World → Entity → Prop
@@ -49,8 +48,6 @@ opaque «인사교류협력/4» : World → Entity → Entity → Entity → Ent
 opaque «인접지역» : World → Entity → Prop
 opaque «임기» : World → Entity → Entity → Prop
 opaque «적용/1» : World → Entity → Prop
-opaque «제1항에서규정» : World → Entity → Prop
-opaque «제1항통보» : World → Entity → Prop
 opaque «조사중» : World → Entity → Prop
 opaque «조치/1» : World → Entity → Prop
 opaque «주민참여/1» : World → Entity → Prop
@@ -66,6 +63,9 @@ opaque «특례결과» : World → Entity → Prop
 opaque «특별한사정» : World → Entity → Prop
 opaque «평가/1» : World → Entity → Prop
 opaque «행정안전부장관» : World → Entity → Prop
+
+opaque «□에서규정» : Quantity.Value → World → Entity → Prop
+opaque «□통보» : Quantity.Value → World → Entity → Prop
 
 opaque «설치목적» : World → Entity → Prop
 
@@ -190,8 +190,6 @@ opaque «사무일부» : World → Entity → Entity → Prop
 opaque «위탁받는자» : World → Entity → Entity → Prop
 
 opaque «사무위탁규정» : World → Entity → Prop
-
-opaque «지방자치법168조» : World → Entity → Prop
 
 opaque «지역균형발전사업» : World → Entity → Prop
 
@@ -858,7 +856,7 @@ def A14.N4 : NormB (Entity × Entity) :=
     --| 주체: 시장 (세종특별자치시장)
     subject := fun w (x, i) => («시장» w x)
     --| 조건: -
-    cond := fun w (x, i) => ((«담배소비세» w i) ∧ (∃ auto12 : Entity, ((«100분의45» w auto12) ∧ («금액» w i auto12))))
+    cond := fun w (x, i) => ((«담배소비세» w i) ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.ratio (mkRat 45 100))) ∧ («금액» w i auto12))))
     --| 행위: 전출면제 (x 가 담배소비세 금액 i 를 교육비특별회계로 전출하지 아니할 수 있는 관계)
     act := fun w (x, i) => (∃ e : Entity, ((«전출면제» w e x) ∧ Sym.«대상» w e i ∧ (∃ auto13 : Entity, ((«교육비특별회계» w auto13) ∧ Sym.«내용» w e auto13)))) }
 
@@ -1048,11 +1046,11 @@ def A20.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: -
-    cond := fun w x => (∃ b : Entity, ((«제1항에서규정» w b) ∧ («청구사항» w b)))
+    cond := fun w x => (∃ b : Entity, ((«□에서규정» (.ref "L011315.A20.P1") w b) ∧ («청구사항» w b)))
     --| 행위: 시조례정함
     act := fun w x => (∃ e : Entity, («시조례정함» w e x))
     --| 면제: -
-    exempt := fun w x => (∃ b : Entity, ((«제1항에서규정» w b) ∧ («청구사항» w b))) }
+    exempt := fun w x => (∃ b : Entity, ((«□에서규정» (.ref "L011315.A20.P1") w b) ∧ («청구사항» w b))) }
 
 --| 세종특별자치시 설치 등에 관한 특별법 · L011315.A21.P1 · 규범 N1 (constitutive)
 def A21.N1 : NormB (Entity × Entity) :=
@@ -1207,7 +1205,7 @@ def A26.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장 (세종특별자치시장)
     subject := fun w (x, k, a) => («시장» w x)
     --| 조건: 특정사건 (x 는 감사위원회가 조사하는 특정사건), 통보받음 (사건 e 를 개체 x 가 통보받음)
-    cond := fun w (x, k, a) => ((«특정사건» w k) ∧ («조사중» w k) ∧ («통보받음» w a x) ∧ Sym.«대상» w a k ∧ («제1항통보» w a))
+    cond := fun w (x, k, a) => ((«특정사건» w k) ∧ («조사중» w k) ∧ («통보받음» w a x) ∧ Sym.«대상» w a k ∧ («□통보» (.ref "L011315.A26.P1") w a))
     --| 행위: 징계문책절차 (x 는 징계 또는 문책 절차), 진행 (주체 x 가 절차 y 를 진행함)
     act := fun w (x, k, a) => ¬ (∃ p : Entity, ((«징계문책절차» w p) ∧ («진행» w x p) ∧ Sym.«대상» w p k)) }
 

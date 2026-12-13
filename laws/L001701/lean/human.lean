@@ -7,11 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001701
 open Lawlean Lawlean.Sym
 
-opaque «2000만원이하» : World → Entity → Prop
-opaque «2년이하» : World → Entity → Prop
-opaque «3년마다» : World → Entity → Prop
-opaque «8년» : World → Entity → Prop
-opaque «8년경과» : World → Entity → Prop
 opaque «감리/1» : World → Entity → Prop
 opaque «감리개시/1» : World → Entity → Prop
 opaque «감면/3» : World → Entity → Entity → Entity → Prop
@@ -45,7 +40,6 @@ opaque «금융회사» : World → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
 opaque «기간진행중단» : World → Entity → Prop
 opaque «기재/1» : World → Entity → Prop
-opaque «다음3개사업연도전체» : World → Entity → Entity → Prop
 opaque «대형비상장주식회사» : World → Entity → Prop
 opaque «등록/1» : World → Entity → Prop
 opaque «등록결정/3» : World → Entity → Entity → Entity → Prop
@@ -58,9 +52,7 @@ opaque «복사» : World → Entity → Prop
 opaque «부과» : World → Entity → Prop
 opaque «비용부담» : World → Entity → Entity → Prop
 opaque «사실» : World → Entity → Prop
-opaque «사업보고서공시후14일» : World → Entity → Prop
 opaque «사업연도» : World → Entity → Prop
-opaque «사업연도종료후2개월내» : World → Entity → Entity → Prop
 opaque «사유» : World → Entity → Prop
 opaque «사유제출» : World → Entity → Entity → Prop
 opaque «서류열람/1» : World → Entity → Prop
@@ -105,10 +97,6 @@ opaque «재무제표/1» : World → Entity → Prop
 opaque «재무제표미제출» : World → Entity → Entity → Prop
 opaque «적용» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제26조제1항업무» : World → Entity → Prop
-opaque «제27조제1항업무» : World → Entity → Prop
-opaque «제29조제3항업무» : World → Entity → Prop
-opaque «제29조제4항업무» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제정또는개정» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -134,6 +122,15 @@ opaque «회계자료/2» : World → Entity → Entity → Prop
 opaque «회사외부감사법률» : World → Entity → Prop
 opaque «회사의대표이사» : World → Entity → Prop
 opaque «회사재무제표/1» : World → Entity → Prop
+
+opaque «□경과» : Quantity.Value → World → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «다음□업연도전체» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사업보고서공시후□» : Quantity.Value → World → Entity → Prop
+opaque «사업연도말후□» : Quantity.Value → World → Entity → Prop
+opaque «사업연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «연속□선임» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -341,8 +338,6 @@ opaque «잦은지배변경» : World → Entity → Prop
 
 opaque «공정감사특히필요» : World → Entity → Prop
 
-opaque «연속6년선임» : World → Entity → Prop
-
 opaque «감사인선임가능» : World → Entity → Entity → Prop
 
 opaque «과거감리무위반» : World → Entity → Prop
@@ -368,8 +363,6 @@ opaque «사전승인» : World → Entity → Prop
 opaque «감사인선임반영적용» : World → Entity → Prop
 
 opaque «재지정요구» : World → Entity → Prop
-
-opaque «연속6년이후지정» : World → Entity → Prop
 
 opaque «대통령령주권상장제외» : World → Entity → Prop
 
@@ -484,8 +477,6 @@ def «해지사유충족».delegated : Delegated Unit :=
   { src := "L001701.A15.P1", instrument := "대통령령", what := "감사계약을 해지할 수 있는 사유" }
 
 opaque «사업연도중» : World → Entity → Prop
-
-opaque «사업연도말후3개월이내» : World → Entity → Prop
 
 opaque «해지사유» : World → Entity → Entity → Prop
 def «해지사유».delegated : Delegated Unit :=
@@ -1245,7 +1236,7 @@ def A6.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => («재무제표미제출» w x c)
     --| 행위: 공시 (사건 e 에서 사업보고서를 공시), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, c) => (∃ e : Entity, ((«공시» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«사유» w auto8) ∧ Sym.«대상» w e auto8)) ∧ (∃ auto9 : Entity, ((«사업보고서공시후14일» w auto9) ∧ («기한» w e auto9))))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«공시» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«사유» w auto8) ∧ Sym.«대상» w e auto8)) ∧ (∃ auto9 : Entity, ((«사업보고서공시후□» (.period { days := 14 }) w auto9) ∧ («기한» w e auto9))))) }
 
 --| 주식회사 등의 외부감사에 관한 법률 · L001701.A6.P4 · 규범 N4 (obligation)
 --| 대통령령으로 정하는 회사 포함 (위임)
@@ -1401,7 +1392,7 @@ def A9.N6 : NormB (Entity × Entity × Entity) :=
     --| 행위: -
     act := fun w (a, y, k) => False
     --| 면제: 주권상장법인 (x 는 주권상장법인), 연속사업연도3 (회사 y 의 연속하는 3개 사업연도 k)
-    exempt := fun w (a, y, k) => (∃ b : Entity, (((«주권상장법인» w b) ∨ («대형비상장주식회사» w b) ∨ («금융회사» w b)) ∧ Sym.«대상» w b y ∧ («연속사업연도3» w k y) ∧ («다음3개사업연도전체» w k y))) }
+    exempt := fun w (a, y, k) => (∃ b : Entity, (((«주권상장법인» w b) ∨ («대형비상장주식회사» w b) ∨ («금융회사» w b)) ∧ Sym.«대상» w b y ∧ («연속사업연도3» w k y) ∧ («다음□업연도전체» (.count 3 "개사") w k y))) }
 
 --| 주식회사 등의 외부감사에 관한 법률 · L001701.A9.P6 · 규범 N7 (obligation)
 --| 연속 3개 사업연도 후 다음 사업연도 3분의 2 이상 교체
@@ -1493,7 +1484,7 @@ def A11.N2 : NormB (Entity × Entity) :=
     --| 주체: 증권선물위원회 (x 는 증권선물위원회)
     subject := fun w (x, y) => («증권선물위원회» w x)
     --| 조건: 회사 (x 는 상행위나 그 밖의 영리를 목적으로 하여 설립한 법인), 연속6년선임 (x 는 연속하는 6개 사업연도에 대하여 제10조제1항에 따라 감사인을 선임한 회사), 대통령령위임연속6년기준
-    cond := fun w (x, y) => ((«회사» w y) ∧ («연속6년선임» w y) ∧ («대통령령위임연속6년기준» w y))
+    cond := fun w (x, y) => ((«회사» w y) ∧ («연속□선임» (.period { years := 6 }) w y) ∧ («대통령령위임연속6년기준» w y))
     --| 행위: 감사인선임요구 (e 는 증권선물위원회가 회사 y 에 감사인 선임 또는 변경선임을 요구하는 사건), 증권선물위원회지정 (x 는 증권선물위원회가 회계법인을 감사인으로 지정한 사건 (제11조))
     act := fun w (x, y) => (∃ e : Entity, ((«감사인선임요구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto15 : Entity, ((«증권선물위원회지정» w auto15) ∧ Sym.«내용» w e auto15))))
     --| 면제: 대통령령주권상장제외 (x 는 대통령령으로 정하는 주권상장법인으로 제2항 적용에서 제외된 회사), 대주주지배비상장 (x 는 제1호 외 회사로서 자산총액 대통령령 이상, 대주주 등이 발행주식 100분의 50 이상을 소유하고 대주주 측이 대표이사인 회사)
@@ -1603,7 +1594,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 감사계약해지 (e 는 회사 x 가 감사계약 c 를 해지하는 행위)
     cond := fun w (x, c, a) => («감사계약해지» w a x)
     --| 행위: 감사인선임 (e 는 회사 y 가 감사인을 선임하는 사건), 감사인 (x 는 감사인)
-    act := fun w (x, c, a) => (∃ e d : Entity, ((«감사인선임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («감사인» w d) ∧ («사업연도종료후2개월내» w a e))) }
+    act := fun w (x, c, a) => (∃ e d : Entity, ((«감사인선임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («감사인» w d) ∧ («사업연도종료후□» (.bound .le (.period { months := 2 })) w a e))) }
 
 --| 주식회사 등의 외부감사에 관한 법률 · L001701.A13.P2 · 규범 N3 (obligation)
 --| 호별 구분(감사위원회 또는 감사)은 해임요청 술어에 흡수, 감사위원회 설치 여부 조건 생략
@@ -1615,7 +1606,7 @@ def A13.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 대통령령사유, 직무상의무위반 (x 인 감사인이 직무상 의무를 위반한 상태)
     cond := fun w (x, c, a) => ((«대통령령사유» w c a) ∧ («직무상의무위반» w c a))
     --| 행위: 감사인해임 (e 는 회사가 감사인 c 를 해임하는 행위), 사업연도종료후3개월내 (매 사업연도 종료 후 3개월 이내), 해임요청 (x 인 감사인에 대해 감사위원회 또는 감사가 해임을 요청한 상태)
-    act := fun w (x, c, a) => (∃ e : Entity, ((«감사인해임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Sym.evaluative2 "매 사업연도 종료 후 3개월 이내" "L001701.A13.P2" w a e) ∧ («해임요청» w c a))) }
+    act := fun w (x, c, a) => (∃ e : Entity, ((«감사인해임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («사업연도종료후□» (.bound .le (.period { months := 3 })) w a e) ∧ («해임요청» w c a))) }
 
 --| 주식회사 등의 외부감사에 관한 법률 · L001701.A13.P2 · 규범 N4 (obligation)
 def A13.N4 : NormB (Entity × Entity × Entity) :=
@@ -1626,7 +1617,7 @@ def A13.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 감사인해임 (e 는 회사가 감사인 c 를 해임하는 행위)
     cond := fun w (x, c, a) => («감사인해임» w a x)
     --| 행위: 감사인선임 (e 는 회사 y 가 감사인을 선임하는 사건), 감사인 (x 는 감사인)
-    act := fun w (x, c, a) => (∃ e d : Entity, ((«감사인선임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («감사인» w d) ∧ («사업연도종료후2개월내» w a e))) }
+    act := fun w (x, c, a) => (∃ e d : Entity, ((«감사인선임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («감사인» w d) ∧ («사업연도종료후□» (.bound .le (.period { months := 2 })) w a e))) }
 
 --| 주식회사 등의 외부감사에 관한 법률 · L001701.A13.P3 · 규범 N5 (obligation)
 def A13.N5 : NormB (Entity × Entity × Entity) :=
@@ -1683,7 +1674,7 @@ def A15.N2 : NormB (Entity × Entity) :=
     --| 주체: 주권상장법인 (x 는 주권상장법인)
     subject := fun w (x, e) => ((«주권상장법인» w x) ∨ («대형비상장주식회사» w x) ∨ («금융회사» w x))
     --| 조건: 부당압력 (x 는 감사의견과 관련하여 부당한 요구나 압력을 받은 경우), 해지사유, 사업연도말후3개월이내 (x 는 매 사업연도 종료 후 3개월 이내)
-    cond := fun w (x, e) => ((OT.evaluative "감사의견과 관련하여 부당한 요구나 압력을 받은 경우" "L001701.A15.P2" w x) ∧ (∃ r : Entity, ((«해지사유» w x r) ∧ («사업연도말후3개월이내» w e))))
+    cond := fun w (x, e) => ((OT.evaluative "감사의견과 관련하여 부당한 요구나 압력을 받은 경우" "L001701.A15.P2" w x) ∧ (∃ r : Entity, ((«해지사유» w x r) ∧ («사업연도말후□» (.bound .le (.period { months := 3 })) w e))))
     --| 행위: 감사계약해지 (e 는 회사 x 가 감사계약 c 를 해지하는 행위)
     act := fun w (x, e) => (∃ e : Entity, ((«감사계약해지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x)) }
 
@@ -1755,7 +1746,7 @@ def A16_2.N5 : NormB (Entity × Entity) :=
     --| 주체: 한국공인회계사회 (x 는 한국공인회계사회)
     subject := fun w (x, t) => («한국공인회계사회» w x)
     --| 조건: 주기 (3년마다), 표준감사시간타당성 (x 는 표준 감사시간의 타당성 여부), 감사환경 (x 는 감사환경 변화 등 검토 고려 사항)
-    cond := fun w (x, t) => ((∃ auto19 : Entity, ((«3년마다» w auto19) ∧ («주기/1» w auto19))) ∧ («표준감사시간타당성» w t) ∧ («감사환경» w t))
+    cond := fun w (x, t) => ((∃ auto19 : Entity, ((«□마다» (.period { years := 3 }) w auto19) ∧ («주기/1» w auto19))) ∧ («표준감사시간타당성» w t) ∧ («감사환경» w t))
     --| 행위: -
     act := fun w (x, t) => (∃ e : Entity, ((«공개» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e t)) }
 
@@ -1813,7 +1804,7 @@ def A19.N2 : NormB (Entity × Entity) :=
     --| 조건: 감사조서 (x 는 감사조서 (감사절차·정보·분석결과를 문서화한 서류)), 감사인보존 (x 가 감사조서 y 를 8년간 보존)
     cond := fun w (x, c) => ((«감사조서» w c) ∧ («감사인보존» w x c))
     --| 행위: 감사종료 (감사 종료 시점)
-    act := fun w (x, c) => (∃ t : Entity, ((«감사종료» w t) ∧ (∃ auto20 : Entity, ((«8년» w auto20) ∧ («보존기간» w t auto20))))) }
+    act := fun w (x, c) => (∃ t : Entity, ((«감사종료» w t) ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.period { years := 8 })) ∧ («보존기간» w t auto20))))) }
 
 --| 주식회사 등의 외부감사에 관한 법률 · L001701.A19.P3 · 규범 N3 (prohibition)
 def A19.N3 : NormB (Entity × Entity) :=
@@ -2106,7 +2097,7 @@ def A25.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 회계법인인감사인 (x 는 회계법인인 감사인)
     subject := fun w (x, e, r) => («회계법인인감사인» w x)
     --| 조건: 사업보고서 (x 는 제1항의 사업보고서), 사업연도종료후3개월이내 (매 사업연도 종료 후 3개월 이내에)
-    cond := fun w (x, e, r) => ((«사업보고서» w r) ∧ (Sym.timely "매 사업연도 종료 후 3개월 이내에" "L001701.A25.P1" w e r) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, e, r) => ((«사업보고서» w r) ∧ («사업연도종료후□» (.bound .le (.period { months := 3 })) w e r) ∧ Sym.«행위자» w e x)
     --| 행위: 증권선물위원회 (x 는 증권선물위원회), 제출 (사건 e 에서 행위자가 개체 x 를 제출), 한국공인회계사회 (x 는 한국공인회계사회)
     act := fun w (x, e, r) => (∃ c : Entity, ((«증권선물위원회» w c) ∧ Sym.«상대방» w e c ∧ («제출/1» w e) ∧ Sym.«대상» w e r ∧ Sym.«내용» w e r ∧ (∃ h : Entity, ((«한국공인회계사회» w h) ∧ Sym.«상대방» w e h)))) }
 
@@ -2562,7 +2553,7 @@ def A35.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융위원회 (x 는 금융위원회)
     subject := fun w (x, k, a) => («금융위원회» w x)
     --| 조건: 위반행위시점 (위반행위 k 가 있었던 시점 a)
-    cond := fun w (x, k, a) => ((«위반행위시점» w k a) ∧ («8년경과» w a))
+    cond := fun w (x, k, a) => ((«위반행위시점» w k a) ∧ («□경과» (.period { years := 8 }) w a))
     --| 행위: -
     act := fun w (x, k, a) => (∃ e : Entity, (¬ («부과» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e k))
     --| 면제: 감리개시 (사건 e 로 제26조에 따른 감리가 개시됨)
@@ -2602,7 +2593,7 @@ def A38.N2 : NormB (Entity × Entity) :=
     --| 주체: 증권선물위원회 (x 는 증권선물위원회)
     subject := fun w (x, e) => («증권선물위원회» w x)
     --| 조건: 업무전부일부 (x 는 제26조제1항 등에 따른 업무의 전부 또는 일부), 위탁방법 (대통령령으로 정하는 바에 따른 위탁 방법), 업무 (x 는 이 법에 따른 업무)
-    cond := fun w (x, e) => ((«업무전부일부» w e) ∧ («위탁방법» w x e) ∧ (∃ f : Entity, ((«제26조제1항업무» w f) ∧ («제27조제1항업무» w f) ∧ («제29조제3항업무» w f) ∧ («제29조제4항업무» w f) ∧ («업무» w f))))
+    cond := fun w (x, e) => ((«업무전부일부» w e) ∧ («위탁방법» w x e) ∧ (∃ f : Entity, ((«□업무» (.ref "L001701.A26.P1") w f) ∧ («□업무» (.ref "L001701.A27.P1") w f) ∧ («□업무» (.ref "L001701.A29.P3") w f) ∧ («□업무» (.ref "L001701.A29.P4") w f) ∧ («업무» w f))))
     --| 행위: 한국공인회계사회 (x 는 한국공인회계사회), 업무위임 (x 가 사건 e 로 업무 일부를 y 에게 위임·위탁한다)
     act := fun w (x, e) => (∃ z : Entity, ((«한국공인회계사회» w z) ∧ («업무위임» w e z))) }
 
@@ -2743,8 +2734,9 @@ def A43 : SanctionB :=
     subject := fun w x => (∃ y : Entity, (∃ e : Entity, (Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («불이익조치» w x y))))
     --| 부과 요건: -
     trigger := fun w x => (∃ a k y : Entity, (Sym.NormB.violatedBy A28.N1 w (x, y, k, a)))
-    capOk := fun w x m => (((«징역» w x) ∧ (∃ auto33 : Entity, ((«2년이하» w auto33) ∧ («기간/2» w x auto33)))) → m ≤ 0) ∧ (((«벌금» w x) ∧ (∃ auto34 : Entity, ((«2000만원이하» w auto34) ∧ («금액» w x auto34)))) → m ≤ 0)
-    violates := [] }
+    capOk := fun w x m => (((«징역» w x) ∧ (∃ auto33 : Entity, ((Quantity.denotes w auto33 (.bound .le (.period { years := 2 }))) ∧ («기간/2» w x auto33)))) → m ≤ 0) ∧ (((«벌금» w x) ∧ (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.bound .le (.money 20000000))) ∧ («금액» w x auto34)))) → m ≤ 0)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 주식회사 등의 외부감사에 관한 법률 · L001701 · 간주 «제출한 것»
 def A23.P1 : Deeming :=

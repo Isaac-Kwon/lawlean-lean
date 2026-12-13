@@ -53,6 +53,8 @@ opaque «제공» : World → Entity → Prop
 opaque «합격/1» : World → Entity → Prop
 opaque «협의조정/1» : World → Entity → Prop
 
+opaque «잔여기간□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «규정사항» : World → Entity → Prop
 
 opaque «운항안전도모» : World → Entity → Entity → Prop
@@ -210,8 +212,6 @@ opaque «응시중지» : World → Entity → Entity → Prop
 opaque «시험무효» : World → Entity → Entity → Prop
 
 opaque «응시금지» : World → Entity → Entity → Prop
-
-opaque «처분후2년» : World → Entity → Entity → Prop
 
 opaque «도선수습생전형시험» : World → Entity → Prop
 
@@ -521,27 +521,9 @@ opaque «위반행위» : World → Entity → Entity → Prop
 
 opaque «과태료부과» : World → Entity → Prop
 
-opaque «위반제4조6항» : World → Entity → Prop
-
-opaque «위반제9조3항» : World → Entity → Prop
-
-opaque «위반제13조1항» : World → Entity → Prop
-
-opaque «위반제13조2항» : World → Entity → Prop
-
-opaque «위반제18조3항» : World → Entity → Prop
-
 opaque «위반제21조1항5항» : World → Entity → Prop
 
-opaque «위반제23조» : World → Entity → Prop
-
-opaque «위반제25조1항» : World → Entity → Prop
-
-opaque «위반제26조1항» : World → Entity → Prop
-
 opaque «위반제27조3항6항» : World → Entity → Prop
-
-opaque «위반제29조1항» : World → Entity → Prop
 
 opaque «대통령령위임부과징수» : World → Prop
 def «대통령령위임부과징수».delegated : Delegated Unit :=
@@ -959,7 +941,7 @@ def A17.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 도선사 (x 는 도선사)
     subject := fun w (x, z, a) => («도선사» w x)
     --| 조건: 통합도선구 (x 는 새로 통합되는 도선구), 잔여기간3년미만 (도선사 x 가 도선구 y 통합일부터 정년일까지 3년 미만), 승인 (x 가 y 에 대해 해양수산부장관의 승인을 받음), 해양수산부장관 (x 는 해양수산부장관)
-    cond := fun w (x, z, a) => (∃ m : Entity, ((«통합도선구» w z) ∧ (Sym.evaluative2 "통합되는 날부터 정년이 되는 날까지의 기간이 3년 미만" "L000054.A17.P3" w x z) ∧ («승인» w a x) ∧ Sym.«행위자» w a m ∧ («해양수산부장관» w m)))
+    cond := fun w (x, z, a) => (∃ m : Entity, ((«통합도선구» w z) ∧ («잔여기간□» (.bound .lt (.period { years := 3 })) w x z) ∧ («승인» w a x) ∧ Sym.«행위자» w a m ∧ («해양수산부장관» w m)))
     --| 행위: 도선훈련 (x 가 도선구 y 에 대한 도선훈련을 받음)
     act := fun w (x, z, a) => ¬ («도선훈련» w x z)
     --| 면제: -

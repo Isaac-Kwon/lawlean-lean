@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010728
 open Lawlean Lawlean.Sym
 
-opaque T30ilinae : World → Entity → Entity → Prop
 opaque Gaip1 : World → Entity → Prop
 opaque Gamdokpilyo : World → Entity → Prop
 opaque Gaeseonmyeongryeong1 : World → Entity → Prop
@@ -399,8 +398,6 @@ opaque Suuigyeyak : World → Entity → Entity → Prop
 
 opaque Jaesancheobun : World → Entity → Entity → Prop
 
-opaque Je1hangnaeyong : World → Entity → Prop
-
 opaque Gaebyeolbeopjeongham : World → Entity → Prop
 def Gaebyeolbeopjeongham.delegated : Delegated Unit :=
   { src := "L010728.A35.P2", instrument := "국유재산법·공유재산 및 물품 관리법", what := "제1항 처분의 내용 및 조건" }
@@ -516,8 +513,6 @@ opaque Chwisosayu : World → Entity → Entity → Prop
 opaque Sayonggeumjisayu : World → Entity → Entity → Prop
 
 opaque Gaeseonmyeongryeongsayu : World → Entity → Entity → Prop
-
-opaque Je1hohaedang : World → Entity → Entity → Prop
 
 opaque Sayonggeumjigigan : World → Entity → Entity → Prop
 
@@ -1121,7 +1116,7 @@ def A36.N4 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (y, e2) => (Gwangyehaengjeonggigwanjang w y)
     cond := fun w (y, e2) => (Hyeopuiyocheong w e2 y)
-    act := fun w (y, e2) => (∃ c : Entity, ((Uigyeon w c) ∧ (T30ilinae w e2 c))) }
+    act := fun w (y, e2) => (∃ c : Entity, ((Uigyeon w c) ∧ (Quantity.span .le ({ days := 30 }) w e2 c))) }
 
 def A36.N5 : NormB (Entity × Entity) :=
   { src := "L010728.A36.P3"

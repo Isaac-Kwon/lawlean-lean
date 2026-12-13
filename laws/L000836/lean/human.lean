@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000836
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «경비지원/3» : World → Entity → Entity → Entity → Prop
@@ -77,6 +76,8 @@ opaque «한국문화예술위원회» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «호선/1» : World → Entity → Prop
 opaque «회계구분/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «전통문화예술» : World → Entity → Prop
 
@@ -561,8 +562,6 @@ opaque «결격사유» : World → Entity → Prop
 opaque «공무원_국가지방» : World → Entity → Prop
 
 opaque «정당당원» : World → Entity → Prop
-
-opaque «국가공무원법33조해당» : World → Entity → Prop
 
 opaque «공공기관임원해임» : World → Entity → Prop
 
@@ -1799,7 +1798,7 @@ def A27.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 공무원_국가지방 (x 는 국가공무원법 및 지방공무원법상 공무원 (교육공무원 제외)), 정당당원 (x 는 정당법에 따른 당원), 국가공무원법33조해당 (x 는 국가공무원법 제33조 각 호의 어느 하나에 해당하는 자), 공공기관임원해임 (x 는 공공기관의 운영에 관한 법률 제34조제1항제2호에 해당하는 사람)
-    cond := fun w x => ((«공무원_국가지방» w x) ∨ («정당당원» w x) ∨ («국가공무원법33조해당» w x) ∨ («공공기관임원해임» w x))
+    cond := fun w x => ((«공무원_국가지방» w x) ∨ («정당당원» w x) ∨ («□해당» (.ref "L001719.A33") w x) ∨ («공공기관임원해임» w x))
     --| 행위: 위원회위원 (x 는 문화예술진흥법상 한국문화예술위원회의 위원)
     act := fun w x => («위원회위원» w x) }
 
@@ -2053,7 +2052,7 @@ def A33.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 임기 (y 는 x 의 임기로서 기간이다)
-    act := fun w (x, y) => (∃ auto6 : Entity, ((«3년» w auto6) ∧ («임기» w y auto6))) }
+    act := fun w (x, y) => (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 3 })) ∧ («임기» w y auto6))) }
 
 --| 문화예술진흥법 · L000836.A35.P1 · 규범 N1 (obligation)
 --| 통보 의무는 별도 슬롯이 아님; 같은 조항 내 통보 절차는 vocab 통보기한 과 결합하여 표현 필요

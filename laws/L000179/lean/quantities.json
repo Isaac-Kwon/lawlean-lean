@@ -1,0 +1,96 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_generic": 4,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기한6개월이내",
+   "owner": "A16_4.N1",
+   "src": "L000179.A16_4.P1",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항훈련",
+   "owner": "A16_5.N2",
+   "src": "L000179.A16_5.P2",
+   "status": "typed",
+   "stem": "□훈련",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000179.A16_5.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "사후5일이내",
+   "owner": "A19.N4",
+   "src": "L000179.A19.P3",
+   "status": "typed",
+   "stem": "사후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 5,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "timely",
+   "name": "회계연도시작1월전",
+   "owner": "A26_2.N5",
+   "reason": "digits not understood: '1'",
+   "src": "L000179.A26_2.P4",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "회계연도종료3월이내",
+   "owner": "A26_2.N6",
+   "src": "L000179.A26_2.P4",
+   "status": "typed",
+   "stem": "회계연도종료□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -25,7 +25,6 @@ opaque Sihaeng1 : World → Entity → Prop
 opaque Sikpumuiyakpumanjeoncheojang : World → Entity → Prop
 opaque Silsi : World → Entity → Prop
 opaque Simui : World → Entity → Entity → Prop
-opaque Yaksabeopje82josusuryo : World → Entity → Entity → Prop
 opaque Yeongyehwalyong1 : World → Entity → Prop
 opaque Yebang1 : World → Entity → Prop
 opaque Yesan : World → Entity → Prop
@@ -51,6 +50,9 @@ opaque Pummokheoga : World → Entity → Prop
 opaque Huigwijilhwangwanrigyoyukhongbosaeop1 : World → Entity → Prop
 opaque Huigwijilhwanjasikpum : World → Entity → Prop
 opaque Huigwijilhwanteukseongbyeol : World → Entity → Prop
+
+opaque QSusuryo : Quantity.Value → World → Entity → Entity → Prop
+opaque YuhyogiganQ : Quantity.Value → World → Entity → Prop
 
 opaque So : World → Entity → Prop
 
@@ -415,8 +417,6 @@ opaque Pummokheogasincheong : World → Entity → Entity → Prop
 opaque Useonheoga : World → Entity → Entity → Prop
 
 opaque Heogajechuljaryogijun : World → Entity → Entity → Prop
-
-opaque Yuhyogigan10nyeon : World → Entity → Prop
 
 opaque Imsangsiheomjiwon : World → Entity → Entity → Prop
 
@@ -919,7 +919,7 @@ def A19.N4 : NormB (Entity × Entity) :=
     kind := .permission
     subject := fun w (x, i) => (Sikpumuiyakpumanjeoncheojang w x)
     cond := fun w (x, i) => ((Huigwiuiyakpum w i) ∧ (Pummokheoga w i))
-    act := fun w (x, i) => (Yuhyogigan10nyeon w i) }
+    act := fun w (x, i) => (YuhyogiganQ (.period { years := 10 }) w i) }
 
 def A19.N5 : NormB (Entity × Entity × Entity) :=
   { src := "L012443.A19.I5"
@@ -932,7 +932,7 @@ def A19.N6 : NormB (Entity × Entity × Entity) :=
   { src := "L012443.A19.I6"
     kind := .permission
     subject := fun w (x, i, c) => (Sikpumuiyakpumanjeoncheojang w x)
-    cond := fun w (x, i, c) => ((Huigwiuiyakpum w i) ∧ (Yaksabeopje82josusuryo w c i))
+    cond := fun w (x, i, c) => ((Huigwiuiyakpum w i) ∧ (QSusuryo (.ref "L001783.A82") w c i))
     act := fun w (x, i, c) => (∃ e : Entity, ((Susuryogammyeon w c i) ∧ Sym.Actor w e x)) }
 
 def A20.N1 : NormB (Entity × Entity) :=

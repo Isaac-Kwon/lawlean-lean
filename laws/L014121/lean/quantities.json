@@ -1,0 +1,75 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따름",
+   "owner": "A6.N3",
+   "src": "L014121.A6.P1.I3",
+   "status": "typed",
+   "stem": "□에따름",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014121.A6.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따름",
+   "owner": "A6.N4",
+   "src": "L014121.A6.P2",
+   "status": "typed",
+   "stem": "□에따름",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014121.A6.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항따라제출받음",
+   "owner": "A6.N5",
+   "src": "L014121.A6.P3",
+   "status": "typed",
+   "stem": "□따라제출받음",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014121.A6.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "delegated",
+   "name": "대통령령정함2",
+   "owner": "A19.N1",
+   "src": "L014121.A19.P1",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "delegated",
+   "name": "대통령령정함2",
+   "owner": "A19.N2",
+   "src": "L014121.A19.P2",
+   "status": "index"
+  }
+ ]
+}

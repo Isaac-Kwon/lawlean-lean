@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011408
 open Lawlean Lawlean.Sym
 
-opaque «6개월» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «검토» : World → Entity → Entity → Prop
 opaque «결과공표/1» : World → Entity → Prop
@@ -1283,7 +1282,7 @@ def A20_2.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => ((«보수교육기관» w i) ∧ («해당사유» w x i))
     --| 행위: 취소 (x 는 취소의 의사표시), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i) => (∃ e : Entity, (((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i) ∨ (∃ e d : Entity, ((«업무정지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간» w d) ∧ (∃ auto4 : Entity, ((«6개월» w auto4) ∧ («이내» w d auto4)))))))
+    act := fun w (x, i) => (∃ e : Entity, (((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i) ∨ (∃ e d : Entity, ((«업무정지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간» w d) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { months := 6 })) ∧ («이내» w d auto4)))))))
     --| 면제: -
     exempt := fun w (x, i) => False }
 
@@ -1489,7 +1488,8 @@ def A28.P1.I1 : SanctionB :=
     --| 부과 요건: 신고의무위반 (x 가 제11조제2항 또는 제13조제3항의 신고의무를 위반함)
     trigger := fun w x => («신고의무위반» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 노숙인 등의 복지 및 자립지원에 관한 법률 · L011408.A28.P1.I2 · 과태료 (필수, 보건복지부장관|시ㆍ도지사|시장ㆍ군수ㆍ구청장)
 def A28.P1.I2 : SanctionB :=
@@ -1499,7 +1499,8 @@ def A28.P1.I2 : SanctionB :=
     --| 부과 요건: 인권교육미이수 (x 가 제20조제1항을 위반하여 인권교육을 받지 아니함)
     trigger := fun w x => («인권교육미이수» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 노숙인 등의 복지 및 자립지원에 관한 법률 · L011408.A28.P1.I3 · 과태료 (필수, 보건복지부장관|시ㆍ도지사|시장ㆍ군수ㆍ구청장)
 def A28.P1.I3 : SanctionB :=
@@ -1509,7 +1510,8 @@ def A28.P1.I3 : SanctionB :=
     --| 부과 요건: 인권교육이수불리처우 (x 가 제20조제2항을 위반하여 인권교육 이수를 이유로 불리한 처우를 함)
     trigger := fun w x => («인권교육이수불리처우» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 노숙인 등의 복지 및 자립지원에 관한 법률 · L011408.A28.P1.I4 · 과태료 (필수, 보건복지부장관|시ㆍ도지사|시장ㆍ군수ㆍ구청장)
 def A28.P1.I4 : SanctionB :=
@@ -1519,6 +1521,7 @@ def A28.P1.I4 : SanctionB :=
     --| 부과 요건: 시설명칭무단사용 (x 가 제24조를 위반하여 노숙인시설 또는 유사 명칭을 사용함)
     trigger := fun w x => («시설명칭무단사용» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L011408

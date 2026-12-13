@@ -1,0 +1,61 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ordinal": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A21.P1",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L000274.A21.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A7.N3",
+   "src": "L000274.A7.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조위반자",
+   "owner": "A21.P1",
+   "src": "L000274.A21.P1",
+   "status": "typed",
+   "stem": "□위반자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000274.A8"
+    }
+   ]
+  }
+ ]
+}

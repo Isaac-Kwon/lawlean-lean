@@ -39,11 +39,13 @@ opaque Ingamjeungmyeongseobalgeup1 : World → Entity → Prop
 opaque Jaryoyocheongbateum : World → Entity → Entity → Prop
 opaque Jaesingo : World → Entity → Prop
 opaque Jeokyong : World → Entity → Entity → Prop
-opaque Je1hangsamu : World → Entity → Prop
 opaque Jeungmyeongcheongyocheong1 : World → Entity → Prop
 opaque Chuljangsojang : World → Entity → Prop
 opaque Teukbyeoljachisijang : World → Entity → Prop
 opaque Haengjeongcheong : World → Entity → Prop
+
+opaque Q1jong : Quantity.Value → World → Entity → Prop
+opaque QSamu : Quantity.Value → World → Entity → Prop
 
 opaque Chulwonja : World → Entity → Prop
 
@@ -132,8 +134,6 @@ def Unyeonggwanrisahang.delegated : Delegated Unit :=
   { src := "L001027.A4.P5", instrument := "대통령령", what := "전산정보처리조직의 운영 및 관리에 필요한 사항" }
 
 opaque Ingam : World → Entity → Prop
-
-opaque T1in1jong : World → Entity → Prop
 
 opaque Seongmyeongilchi : World → Entity → Entity → Prop
 
@@ -408,7 +408,7 @@ def A4.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L001027.A4.P4"
     kind := .obligation
     subject := fun w (x, a, i) => (Jeungmyeongcheong w x)
-    cond := fun w (x, a, i) => ((Ingamdaejang w i) ∧ (Samu w a) ∧ (Je1hangsamu w a))
+    cond := fun w (x, a, i) => ((Ingamdaejang w i) ∧ (Samu w a) ∧ (QSamu (.ref "L001027.A4.P1") w a))
     act := fun w (x, a, i) => (∃ e : Entity, ((Suhaeng w e) ∧ Sym.Actor w e x ∧ Sym.Object w e a ∧ (Jeonsansamu w e x))) }
 
 def A5.N1 : NormB (Entity × Entity) :=
@@ -416,7 +416,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     kind := .declaration
     subject := fun w (x, i) => (Ingamsingoja w x)
     cond := fun w (x, i) => (∃ e : Entity, ((Ingam w i) ∧ (Ingamsingo w e x) ∧ Sym.Object w e i))
-    act := fun w (x, i) => (T1in1jong w i) }
+    act := fun w (x, i) => (Q1jong (.count 1 "인") w i) }
 
 def A5.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001027.A5"

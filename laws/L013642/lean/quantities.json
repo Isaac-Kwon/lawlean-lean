@@ -1,0 +1,298 @@
+{
+ "counts": {
+  "index": 2,
+  "ref_unresolved": 1,
+  "typed": 14,
+  "typed_denotes": 1,
+  "typed_generic": 11,
+  "typed_span": 2,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "2회이상신청",
+   "owner": "A3.N4",
+   "src": "L013642.A3.P4",
+   "status": "typed",
+   "stem": "□신청",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수13",
+   "owner": "A5.N1",
+   "src": "L013642.A5.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A5.N2",
+   "src": "L013642.A5.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기3년",
+   "owner": "A6.N1",
+   "src": "L013642.A6",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기3년",
+   "owner": "A6.N2",
+   "src": "L013642.A6",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항해당",
+   "owner": "A8.N2",
+   "src": "L013642.A8.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013642.A8.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "90일이내",
+   "owner": "A13.N1",
+   "src": "L013642.A13.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "6개월범위",
+   "owner": "A19.N1",
+   "src": "L013642.A19",
+   "status": "typed",
+   "stem": "□범위",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항",
+   "owner": "A22_2.N2",
+   "src": "L013642.A22_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013642.A22_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "통틀어2년초과",
+   "owner": "A22_2.N2",
+   "src": "L013642.A22_2.P2",
+   "status": "typed",
+   "stem": "통틀어□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "기한14일",
+   "owner": "A23.N1",
+   "src": "L013642.A23",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "days": 14,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연장일수5배",
+   "owner": "A24.N1",
+   "src": "L013642.A24.P1",
+   "status": "typed",
+   "stem": "연장일수□",
+   "values": [
+    {
+     "den": 1,
+     "num": 5,
+     "t": "times"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "병역89조의2제1호",
+   "owner": "A24.N1",
+   "reason": "digits not understood: '89조의2'",
+   "src": "L013642.A24.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연장일수5일",
+   "owner": "A24.N3",
+   "src": "L013642.A24.P2",
+   "status": "typed",
+   "stem": "연장일수□",
+   "values": [
+    {
+     "days": 5,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "병역89조의3해당",
+   "owner": "A24.N3",
+   "ref": {
+    "art": 89,
+    "branch": 3
+   },
+   "src": "L013642.A24.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "복무마침후8년이내",
+   "owner": "A26.N1",
+   "src": "L013642.A26.P1",
+   "status": "typed",
+   "stem": "복무마침후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 8
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "예비군대체복무연간30일이내",
+   "owner": "A26.N1",
+   "src": "L013642.A26.P1",
+   "status": "typed",
+   "stem": "예비군대체복무연간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "병역법제6조송달준용",
+   "owner": "A26.N2",
+   "src": "L013642.A26.P2",
+   "status": "typed",
+   "stem": "□송달준용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001622.A6"
+    }
+   ]
+  }
+ ]
+}

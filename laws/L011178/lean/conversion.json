@@ -29,24 +29,8 @@
    "term": "<<1호금액>>"
   },
   {
-   "ident": "T200manwoniha",
-   "term": "<<200만원이하>>"
-  },
-  {
-   "ident": "T200manwonchogwa",
-   "term": "<<200만원초과>>"
-  },
-  {
    "ident": "T2014gammyeon",
    "term": "<<2014감면>>"
-  },
-  {
-   "ident": "T2017nyeon12wol31ilkkaji",
-   "term": "<<2017년12월31일까지>>"
-  },
-  {
-   "ident": "T2018nyeon12wol31ilijeon",
-   "term": "<<2018년12월31일이전>>"
   },
   {
    "ident": "T2018nyeonmalijeon",
@@ -73,84 +57,96 @@
    "term": "<<2021이후취득>>"
   },
   {
-   "ident": "T2026nyeon12wol31ilkkaji",
-   "term": "<<2026년12월31일까지>>"
-  },
-  {
-   "ident": "T2027nyeon12wol31ilkkaji",
-   "term": "<<2027년12월31일까지>>"
-  },
-  {
    "ident": "T2028nyeon",
    "term": "<<2028년>>"
-  },
-  {
-   "ident": "T2028nyeon12wol31il",
-   "term": "<<2028년12월31일>>"
-  },
-  {
-   "ident": "T2028nyeon12wol31ilijeon",
-   "term": "<<2028년12월31일이전>>"
   },
   {
    "ident": "T2028nyeonijeonchwideuk",
    "term": "<<2028년이전취득>>"
   },
   {
-   "ident": "T2gaewol",
-   "term": "<<2개월>>"
-  },
-  {
-   "ident": "T2gaeisanggwaseyeondo",
-   "term": "<<2개이상과세연도>>"
-  },
-  {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
-  },
-  {
-   "ident": "T2nyeonisangboyu",
-   "term": "<<2년이상보유>>"
-  },
-  {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
-  },
-  {
-   "ident": "T5nyeoninae",
-   "term": "<<5년이내>>"
-  },
-  {
-   "ident": "T5nyeonjaesansegigan",
-   "term": "<<5년재산세기간>>"
-  },
-  {
-   "ident": "T6seihagongjedaesangjanyeo",
-   "term": "<<6세이하공제대상자녀>>"
-  },
-  {
-   "ident": "T6eokwoniha",
-   "term": "<<6억원이하>>"
-  },
-  {
-   "ident": "T6eokwonchogwa",
-   "term": "<<6억원초과>>"
-  },
-  {
-   "ident": "T6eokwonhaedangjaesanseaek",
-   "term": "<<6억원해당재산세액>>"
-  },
-  {
-   "ident": "T6eokwonhaedangjaesanseaek1",
-   "term": "<<6억원해당재산세액/1>>"
-  },
-  {
    "ident": "S13",
    "term": "<<S1-3>>"
+  },
+  {
+   "ident": "QGakhogammyeon",
+   "term": "<<□각호감면>>"
+  },
+  {
+   "ident": "QGammyeon",
+   "term": "<<□감면>>"
+  },
+  {
+   "ident": "QGammyeonsincheongja",
+   "term": "<<□감면신청자>>"
+  },
+  {
+   "ident": "QGongjedaesangjanyeo",
+   "term": "<<□공제대상자녀>>"
+  },
+  {
+   "ident": "QGwaseyeondo",
+   "term": "<<□과세연도>>"
+  },
+  {
+   "ident": "QDanseoyeoe",
+   "term": "<<□단서예외>>"
+  },
+  {
+   "ident": "QBoyu",
+   "term": "<<□보유>>"
+  },
+  {
+   "ident": "QBudongsandoegeonawibangeonchuk",
+   "term": "<<□부동산되거나위반건축>>"
+  },
+  {
+   "ident": "QEopmu",
+   "term": "<<□업무>>"
+  },
+  {
+   "ident": "QEuljeokyongbateuryeoneunnaegukin",
+   "term": "<<□을적용받으려는내국인>>"
+  },
+  {
+   "ident": "QIjeon",
+   "term": "<<□이전>>"
+  },
+  {
+   "ident": "QJaesansegigan",
+   "term": "<<□재산세기간>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJeokyong11",
+   "term": "<<□적용/1.1>>"
+  },
+  {
+   "ident": "QJeokyongganeung",
+   "term": "<<□적용가능>>"
+  },
+  {
+   "ident": "QJeokyongbateum",
+   "term": "<<□적용받음>>"
+  },
+  {
+   "ident": "QJeokyongsincheongja",
+   "term": "<<□적용신청자>>"
+  },
+  {
+   "ident": "QJeokyongja",
+   "term": "<<□적용자>>"
+  },
+  {
+   "ident": "QJeokyonghuimang",
+   "term": "<<□적용희망>>"
+  },
+  {
+   "ident": "QHaedangjaesanseaek",
+   "term": "<<□해당재산세액>>"
   },
   {
    "ident": "Gaseugwan",
@@ -885,8 +881,8 @@
    "term": "<<건축물>>"
   },
   {
-   "ident": "Geonchukmulbadakmyeonjeok10baeinae",
-   "term": "<<건축물바닥면적10배이내>>"
+   "ident": "GeonchukmulbadakmyeonjeokQ",
+   "term": "<<건축물바닥면적□>>"
   },
   {
    "ident": "Geonchukmulbusoktoji",
@@ -1365,8 +1361,8 @@
    "term": "<<공제기준산출세액>>"
   },
   {
-   "ident": "Gongjenapip5nyeonisang",
-   "term": "<<공제납입5년이상>>"
+   "ident": "GongjenapipQ",
+   "term": "<<공제납입□>>"
   },
   {
    "ident": "Gongjenapipgeum",
@@ -1477,12 +1473,8 @@
    "term": "<<공제액계산사항>>"
   },
   {
-   "ident": "Gongjeiwolgigan5nyeon",
-   "term": "<<공제이월기간5년>>"
-  },
-  {
-   "ident": "Gongjeiwolgigan5nyeon1",
-   "term": "<<공제이월기간5년/1>>"
+   "ident": "GongjeiwolgiganQ",
+   "term": "<<공제이월기간□>>"
   },
   {
    "ident": "Gongjechogwamuhyo",
@@ -1935,14 +1927,6 @@
   {
    "ident": "Gigan",
    "term": "<<기간>>"
-  },
-  {
-   "ident": "Gigan2nyeonmiman",
-   "term": "<<기간2년미만>>"
-  },
-  {
-   "ident": "Gigan5nyeoninae",
-   "term": "<<기간5년이내>>"
   },
   {
    "ident": "Gigannae",
@@ -2661,12 +2645,12 @@
    "term": "<<등록면허세부담>>"
   },
   {
-   "ident": "Deungrokmyeonheoseaek300maniha",
-   "term": "<<등록면허세액300만이하>>"
+   "ident": "DeungrokmyeonheoseaekQ",
+   "term": "<<등록면허세액□>>"
   },
   {
-   "ident": "Deungrokmyeonheoseaek300manchogwa",
-   "term": "<<등록면허세액300만초과>>"
+   "ident": "DeungrokilQ",
+   "term": "<<등록일□>>"
   },
   {
    "ident": "Deungrokchwisodeungsayu",
@@ -3117,8 +3101,8 @@
    "term": "<<법인지방소득세납부>>"
   },
   {
-   "ident": "Beopinhaesan5nyeonnae",
-   "term": "<<법인해산5년내>>"
+   "ident": "BeopinhaesanQ",
+   "term": "<<법인해산□>>"
   },
   {
    "ident": "Bencheogieophwakin",
@@ -3143,10 +3127,6 @@
   {
    "ident": "Byeonghaengjeokyongteukrye",
    "term": "<<병행적용특례>>"
-  },
-  {
-   "ident": "Bogwangigan5nyeon",
-   "term": "<<보관기간5년>>"
   },
   {
    "ident": "Bogwangigwan",
@@ -3305,10 +3285,6 @@
    "term": "<<부속의료기관>>"
   },
   {
-   "ident": "Busoktoji7baeiha",
-   "term": "<<부속토지7배이하>>"
-  },
-  {
    "ident": "Busilgeumgo",
    "term": "<<부실금고>>"
   },
@@ -3327,10 +3303,6 @@
   {
    "ident": "Bunryudongil",
    "term": "<<분류동일>>"
-  },
-  {
-   "ident": "Bunyanggagyeok6eokiha",
-   "term": "<<분양가격6억이하>>"
   },
   {
    "ident": "Bunyanggagyeokinhayul",
@@ -3627,6 +3599,10 @@
   {
    "ident": "Saeopchujingyehoekseunginchwiso",
    "term": "<<사업추진계획승인취소>>"
+  },
+  {
+   "ident": "SaeopchwideukhuQ",
+   "term": "<<사업취득후□>>"
   },
   {
    "ident": "Saeoppyeeop",
@@ -4149,8 +4125,8 @@
    "term": "<<소득세법준용계산>>"
   },
   {
-   "ident": "Sodeukseyul10peosenteu",
-   "term": "<<소득세율10퍼센트>>"
+   "ident": "SodeukseyulQ",
+   "term": "<<소득세율□>>"
   },
   {
    "ident": "Somyeolsihyo",
@@ -4281,8 +4257,8 @@
    "term": "<<수량>>"
   },
   {
-   "ident": "Suryang100bunui100",
-   "term": "<<수량100분의100>>"
+   "ident": "SuryangQ",
+   "term": "<<수량□>>"
   },
   {
    "ident": "Suripdaesang",
@@ -4305,8 +4281,8 @@
    "term": "<<수익사업용>>"
   },
   {
-   "ident": "Suiksaeopchwideuk5nyeoninae",
-   "term": "<<수익사업취득5년이내>>"
+   "ident": "SuiksaeopchwideukQ",
+   "term": "<<수익사업취득□>>"
   },
   {
    "ident": "Suip",
@@ -4353,12 +4329,12 @@
    "term": "<<승차정원7_10비영업승용>>"
   },
   {
-   "ident": "Sigapyojunaek5eokiha",
-   "term": "<<시가표준액5억이하>>"
+   "ident": "SigapyojunaekQ",
+   "term": "<<시가표준액□>>"
   },
   {
-   "ident": "Sigungu1nyeongeojujeungmyeong",
-   "term": "<<시군구1년거주증명>>"
+   "ident": "SigunguQGeojujeungmyeong",
+   "term": "<<시군구□거주증명>>"
   },
   {
    "ident": "Sinaebeoseuoesaeop",
@@ -5189,10 +5165,6 @@
    "term": "<<이월공제최초근로계약>>"
   },
   {
-   "ident": "Iwolgongjechoechogeunrogyeyakcheongnyeonjangaein60seisang",
-   "term": "<<이월공제최초근로계약청년장애인60세이상>>"
-  },
-  {
    "ident": "Iwolgwase",
    "term": "<<이월과세>>"
   },
@@ -5323,10 +5295,6 @@
   {
    "ident": "Ingugamsojiyeokjumingoyong",
    "term": "<<인구감소지역주민고용>>"
-  },
-  {
-   "ident": "Ingugamsojiyeokjusogyesok6gaewol",
-   "term": "<<인구감소지역주소계속6개월>>"
   },
   {
    "ident": "Ingubogeonbokjihyeophoe",
@@ -5565,12 +5533,8 @@
    "term": "<<자동차대여사업>>"
   },
   {
-   "ident": "Jadongchadeungrokil1nyeoninae",
-   "term": "<<자동차등록일1년이내>>"
-  },
-  {
-   "ident": "Jadongchadeungrokil1nyeoninae1",
-   "term": "<<자동차등록일1년이내/1>>"
+   "ident": "JadongchadeungrokilQ",
+   "term": "<<자동차등록일□>>"
   },
   {
    "ident": "Jadongchase",
@@ -6053,6 +6017,10 @@
    "term": "<<전환인원>>"
   },
   {
+   "ident": "JeonhwanhuQ",
+   "term": "<<전환후□>>"
+  },
+  {
    "ident": "Jeolcha",
    "term": "<<절차>>"
   },
@@ -6109,92 +6077,12 @@
    "term": "<<정치자금기부>>"
   },
   {
-   "ident": "Je100jogammyeonjunyong",
-   "term": "<<제100조감면준용>>"
-  },
-  {
-   "ident": "Je103joje2hangje3ho",
-   "term": "<<제103조제2항제3호>>"
-  },
-  {
-   "ident": "Je109joje1hangje1ho",
-   "term": "<<제109조제1항제1호>>"
-  },
-  {
-   "ident": "Je109joje1hangje2ho",
-   "term": "<<제109조제1항제2호>>"
-  },
-  {
-   "ident": "Je110jo",
-   "term": "<<제110조>>"
-  },
-  {
-   "ident": "Je14joeopmu",
-   "term": "<<제14조업무>>"
-  },
-  {
    "ident": "Je14joje6hoeopmu",
    "term": "<<제14조제6호업무>>"
   },
   {
-   "ident": "Je1hang",
-   "term": "<<제1항>>"
-  },
-  {
    "ident": "Je1hang2hangjeokyong",
    "term": "<<제1항2항적용>>"
-  },
-  {
-   "ident": "Je1hanggakhogammyeon",
-   "term": "<<제1항각호감면>>"
-  },
-  {
-   "ident": "Je1hanggammyeon",
-   "term": "<<제1항감면>>"
-  },
-  {
-   "ident": "Je1hanggammyeonsincheongja",
-   "term": "<<제1항감면신청자>>"
-  },
-  {
-   "ident": "Je1hangdanseoyeoe",
-   "term": "<<제1항단서예외>>"
-  },
-  {
-   "ident": "Je1hangeuljeokyongbateuryeoneunnaegukin",
-   "term": "<<제1항을적용받으려는내국인>>"
-  },
-  {
-   "ident": "Je1hangjeokyong",
-   "term": "<<제1항적용>>"
-  },
-  {
-   "ident": "Je1hangjeokyong1",
-   "term": "<<제1항적용/1>>"
-  },
-  {
-   "ident": "Je1hangjeokyongganeung",
-   "term": "<<제1항적용가능>>"
-  },
-  {
-   "ident": "Je1hangjeokyongbateum",
-   "term": "<<제1항적용받음>>"
-  },
-  {
-   "ident": "Je1hangjeokyongsincheongja",
-   "term": "<<제1항적용신청자>>"
-  },
-  {
-   "ident": "Je1hangjeokyongja",
-   "term": "<<제1항적용자>>"
-  },
-  {
-   "ident": "Je1hangjeokyonghuimang",
-   "term": "<<제1항적용희망>>"
-  },
-  {
-   "ident": "Je1hangje1ho",
-   "term": "<<제1항제1호>>"
   },
   {
    "ident": "Je1hoseyul",
@@ -6205,20 +6093,12 @@
    "term": "<<제1호세율적용>>"
   },
   {
-   "ident": "Je2hangjeokyongsincheongja",
-   "term": "<<제2항적용신청자>>"
-  },
-  {
    "ident": "Je3jamulryujichul",
    "term": "<<제3자물류지출>>"
   },
   {
    "ident": "Je3jangjibangsodeukseteukryeyongeo",
    "term": "<<제3장지방소득세특례용어>>"
-  },
-  {
-   "ident": "Je3hoseyulbaeje",
-   "term": "<<제3호세율배제>>"
   },
   {
    "ident": "Je63joje1hangje1hoeopmu",
@@ -6231,14 +6111,6 @@
   {
    "ident": "Je90jojeokyong",
    "term": "<<제90조적용>>"
-  },
-  {
-   "ident": "Je99joje1hangje1ho",
-   "term": "<<제99조제1항제1호>>"
-  },
-  {
-   "ident": "Je99joje1hangje2ho",
-   "term": "<<제99조제1항제2호>>"
   },
   {
    "ident": "Jeroeneojiinjeung",
@@ -6283,10 +6155,6 @@
   {
    "ident": "Jechulgihan1",
    "term": "<<제출기한/1>>"
-  },
-  {
-   "ident": "Jechulgihan2wol20il",
-   "term": "<<제출기한2월20일>>"
   },
   {
    "ident": "Jehan",
@@ -6359,10 +6227,6 @@
   {
    "ident": "Johap",
    "term": "<<조합>>"
-  },
-  {
-   "ident": "Johapseolripinga3nyeonsaeopsihaengsincheongeopeum",
-   "term": "<<조합설립인가3년사업시행신청없음>>"
   },
   {
    "ident": "Johapwon",
@@ -6445,8 +6309,8 @@
    "term": "<<주문자상표부착수탁생산업>>"
   },
   {
-   "ident": "Jumindeungrok1nyeonisangipjeung",
-   "term": "<<주민등록1년이상입증>>"
+   "ident": "JumindeungrokQIpjeung",
+   "term": "<<주민등록□입증>>"
   },
   {
    "ident": "Jumindeungrokjusoji",
@@ -6505,8 +6369,8 @@
    "term": "<<주택건축착공>>"
   },
   {
-   "ident": "Jutaekgongsigagyeok5eokiha",
-   "term": "<<주택공시가격5억이하>>"
+   "ident": "JutaekgongsigagyeokQ",
+   "term": "<<주택공시가격□>>"
   },
   {
    "ident": "Jutaekdambodaechul",
@@ -6709,12 +6573,8 @@
    "term": "<<증여법인해당사유>>"
   },
   {
-   "ident": "Jigeupgihan15ilinae",
-   "term": "<<지급기한15일이내>>"
-  },
-  {
-   "ident": "Jigeupgihan15ilchogwa60ilinae",
-   "term": "<<지급기한15일초과60일이내>>"
+   "ident": "JigeupgihanQ",
+   "term": "<<지급기한□>>"
   },
   {
    "ident": "Jineunghyeonghaesanggyotongjeongboseobiseuseolbiseolchi",
@@ -6953,14 +6813,6 @@
    "term": "<<직장어린이집>>"
   },
   {
-   "ident": "Jikjeon3nyeonpyeonggyunimgeumjeunggayulpyeonggyun",
-   "term": "<<직전3년평균임금증가율평균>>"
-  },
-  {
-   "ident": "Jikjeon3nyeonpyeonggyunchogwaimgeumjeunggabun",
-   "term": "<<직전3년평균초과임금증가분>>"
-  },
-  {
    "ident": "Jikjeongwaseyeondo",
    "term": "<<직전과세연도>>"
   },
@@ -6989,12 +6841,12 @@
    "term": "<<직접사용/3>>"
   },
   {
-   "ident": "Jikjeopsayong2nyeonmimanmaegak",
-   "term": "<<직접사용2년미만매각>>"
+   "ident": "JikjeopsayongQMaegak",
+   "term": "<<직접사용□매각>>"
   },
   {
-   "ident": "Jikjeopsayong2nyeonmimancheobun",
-   "term": "<<직접사용2년미만처분>>"
+   "ident": "JikjeopsayongQCheobun",
+   "term": "<<직접사용□처분>>"
   },
   {
    "ident": "Jikjeopsayongganju",
@@ -7009,8 +6861,8 @@
    "term": "<<직접사용기간/3>>"
   },
   {
-   "ident": "Jikjeopsayonggigan2nyeonmiman",
-   "term": "<<직접사용기간2년미만>>"
+   "ident": "JikjeopsayonggiganQ",
+   "term": "<<직접사용기간□>>"
   },
   {
    "ident": "Jikjeopsayonggiganmidal",
@@ -7029,8 +6881,8 @@
    "term": "<<직접사용기간미만매각증여>>"
   },
   {
-   "ident": "Jikjeopsayongmiihaeng3nyeon",
-   "term": "<<직접사용미이행3년>>"
+   "ident": "JikjeopsayongmiihaengQ",
+   "term": "<<직접사용미이행□>>"
   },
   {
    "ident": "Jikjeopsayongsaeop",
@@ -7365,12 +7217,16 @@
    "term": "<<출자>>"
   },
   {
-   "ident": "Chuljajibunyangdo3nyeonnae",
-   "term": "<<출자지분양도3년내>>"
+   "ident": "ChuljajibunyangdoQ",
+   "term": "<<출자지분양도□>>"
   },
   {
    "ident": "Chwideuk",
    "term": "<<취득>>"
+  },
+  {
+   "ident": "ChwideukQGyeonggwa",
+   "term": "<<취득□경과>>"
   },
   {
    "ident": "Chwideukganju",
@@ -7505,12 +7361,8 @@
    "term": "<<취득세액>>"
   },
   {
-   "ident": "Chwideukseaek75maniha",
-   "term": "<<취득세액75만이하>>"
-  },
-  {
-   "ident": "Chwideukseaek75manchogwa",
-   "term": "<<취득세액75만초과>>"
+   "ident": "ChwideukseaekQ",
+   "term": "<<취득세액□>>"
   },
   {
    "ident": "Chwideuksejaesansemyeonje",
@@ -7521,20 +7373,28 @@
    "term": "<<취득세재산세절반경감>>"
   },
   {
-   "ident": "Chwideukilbuteo5nyeoninaeyangdo",
-   "term": "<<취득일부터5년이내양도>>"
+   "ident": "ChwideukilQ",
+   "term": "<<취득일□>>"
+  },
+  {
+   "ident": "ChwideukilbuteoQYangdo",
+   "term": "<<취득일부터□양도>>"
   },
   {
    "ident": "Chwideukhaengwi",
    "term": "<<취득행위>>"
   },
   {
-   "ident": "Chwideukhu5nyeon",
-   "term": "<<취득후5년>>"
+   "ident": "ChwideukhuQ",
+   "term": "<<취득후□>>"
   },
   {
-   "ident": "Chwideukhu5nyeoninaeyangdo",
-   "term": "<<취득후5년이내양도>>"
+   "ident": "ChwideukhuQGyeonggwa",
+   "term": "<<취득후□경과>>"
+  },
+  {
+   "ident": "ChwideukhuQYangdo",
+   "term": "<<취득후□양도>>"
   },
   {
    "ident": "Chwirakjeongbigyehoekgaeryang",

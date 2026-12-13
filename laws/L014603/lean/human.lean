@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014603
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «건의/1» : World → Entity → Prop
 opaque «계획» : World → Entity → Prop
 opaque «고시» : World → Entity → Prop
@@ -339,7 +338,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 수립 (x 가 계획 c 를 수립하는 행위 (주체·대상)), 기본계획 (승강기산업 진흥을 위한 종합적인 계획), 계획주기 (계획 c 가 5년마다 수립되어야 하는 주기)
-    act := fun w (x, c) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기본계획» w c) ∧ (∃ auto2 : Entity, ((«5년» w auto2) ∧ («계획주기» w c auto2))))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기본계획» w c) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 5 })) ∧ («계획주기» w c auto2))))) }
 
 --| 승강기산업 진흥법 · L014603.A4.P2.I1 · 규범 N2 (obligation)
 def A4.N2 : NormB (Entity × Entity) :=

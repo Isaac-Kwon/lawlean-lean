@@ -1,0 +1,248 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 13,
+  "typed_generic": 13
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "공공기관정보공개법제9조제1항각호해당",
+   "owner": "def:비공개정보",
+   "ref": {
+    "art": 9,
+    "law_unresolved": true,
+    "para": 1
+   },
+   "src": "L010435.A19.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기종료후10년이내",
+   "owner": "A11.N5",
+   "src": "L010435.A11.P3",
+   "status": "typed",
+   "stem": "임기종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기종료1년전",
+   "owner": "A11.N6",
+   "src": "L010435.A11.P4",
+   "status": "typed",
+   "stem": "임기종료□전",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항폐기",
+   "owner": "A13.N2",
+   "src": "L010435.A13.P2",
+   "status": "typed",
+   "stem": "□폐기",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010435.A13.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항폐기",
+   "owner": "A13.N3",
+   "src": "L010435.A13.P2",
+   "status": "typed",
+   "stem": "□폐기",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010435.A13.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "이관된날부터5년경과",
+   "owner": "A16.N3",
+   "src": "L010435.A16.P3",
+   "status": "typed",
+   "stem": "이관된날부터□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "생산연도종료후30년",
+   "owner": "A16.N4",
+   "src": "L010435.A16.P3",
+   "status": "typed",
+   "stem": "생산연도종료후□",
+   "values": [
+    {
+     "t": "period",
+     "years": 30
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재분류후30년이내",
+   "owner": "A16.N4",
+   "src": "L010435.A16.P3",
+   "status": "typed",
+   "stem": "재분류후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 30
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "생산연도종료후30년",
+   "owner": "A16.N5",
+   "src": "L010435.A16.P4",
+   "status": "typed",
+   "stem": "생산연도종료후□",
+   "values": [
+    {
+     "t": "period",
+     "years": 30
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간15년이내",
+   "owner": "A17.N4",
+   "src": "L010435.A17.P3",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 15
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간30년이내",
+   "owner": "A17.N4",
+   "src": "L010435.A17.P3",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 30
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제18조제1항각호열람등",
+   "owner": "A18_3.N1",
+   "src": "L010435.A18_3",
+   "status": "typed",
+   "stem": "□각호열람등",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010435.A18.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기5년",
+   "owner": "A23.N3",
+   "src": "L010435.A23.P2",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제22조업무",
+   "owner": "A25.N5",
+   "src": "L010435.A25.P5",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010435.A22"
+    }
+   ]
+  }
+ ]
+}

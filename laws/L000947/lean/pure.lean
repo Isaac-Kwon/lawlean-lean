@@ -17,6 +17,8 @@ opaque Jecheong1 : World → Entity → Prop
 opaque Joleop2 : World → Entity → Entity → Prop
 opaque Haksahakwisuyeo1 : World → Entity → Prop
 
+opaque SueopyeonhanQ : Quantity.Value → World → Entity → Prop
+
 opaque Yukgun3sagwanhakgyo : World → Entity → Prop
 
 opaque Janggyojagyeokja : World → Entity → Prop
@@ -26,8 +28,6 @@ opaque Gyoyukjegong : World → Entity → Entity → Prop
 opaque Seolchi : World → Entity → Entity → Prop
 
 opaque Sueopyeonhan : World → Entity → Prop
-
-opaque Sueopyeonhan2nyeon : World → Entity → Prop
 
 opaque Saram : World → Entity → Prop
 
@@ -161,7 +161,7 @@ def A2.N1 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w x => (Hakgyo w x)
     cond := fun w x => True
-    act := fun w x => (Sueopyeonhan2nyeon w x) }
+    act := fun w x => (SueopyeonhanQ (.period { years := 2 }) w x) }
 
 def A3.N1 : NormB (Entity × Entity) :=
   { src := "L000947.A3"

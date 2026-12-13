@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000237
 open Lawlean Lawlean.Sym
 
-opaque «1년이상» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
 opaque «거짓부실/1» : World → Entity → Prop
@@ -28,8 +27,6 @@ opaque «국토교통부장관또는관계행정기관장» : World → Entity �
 opaque «국토안전관리원» : World → Entity → Prop
 opaque «군수» : World → Entity → Prop
 opaque «권한» : World → Entity → Entity → Prop
-opaque «기간10일60일/1» : World → Entity → Prop
-opaque «기간1년이내» : World → Entity → Entity → Prop
 opaque «기본계획/2» : World → Entity → Entity → Prop
 opaque «기존부과금징수/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «긴급안전점검실시불이행» : World → Entity → Entity → Prop
@@ -123,8 +120,6 @@ opaque «정밀안전진단실시/2» : World → Entity → Entity → Prop
 opaque «정밀안전진단실시불이행» : World → Entity → Entity → Prop
 opaque «정밀안전진단실시예정» : World → Entity → Entity → Prop
 opaque «정밀안전진단실시중» : World → Entity → Entity → Prop
-opaque «제63조1항죄/1» : World → Entity → Prop
-opaque «제63조2항죄/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «제출대상서류» : World → Entity → Prop
@@ -160,6 +155,14 @@ opaque «하도급을한자» : World → Entity → Prop
 opaque «현장조사» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «휴업기간» : World → Entity → Entity → Prop
+
+opaque «□□위반» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□각호죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «기간□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «사실인지후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «준공후□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -313,10 +316,6 @@ opaque «국토교통부령위임» : World → Entity → Prop
 def «국토교통부령위임».delegated : Delegated Unit :=
   { src := "L000237.A9.P9", instrument := "국토교통부령", what := "서류 제출방법 등 필요 사항" }
 
-opaque «기간1개월이내» : World → Entity → Entity → Prop
-
-opaque «기간10일60일» : World → Entity → Entity → Prop
-
 opaque «설계도서열람» : World → Entity → Entity → Prop
 
 opaque «열람요청» : World → Entity → Entity → Prop
@@ -348,8 +347,6 @@ opaque «안전점검» : World → Entity → Prop
 opaque «착수» : World → Entity → Entity → Prop
 
 opaque «결과보고서제출일» : World → Entity → Entity → Prop
-
-opaque «준공후30년경과» : World → Entity → Prop
 
 opaque «정밀안전진단미수검» : World → Entity → Prop
 
@@ -711,8 +708,6 @@ opaque «통지받음» : World → Entity → Entity → Prop
 
 opaque «계약해지» : World → Entity → Entity → Prop
 
-opaque «사실인지후30일이내» : World → Entity → Entity → Prop
-
 opaque «업무승계간주» : World → Entity → Entity → Prop
 
 opaque «증거인멸» : World → Entity → Prop
@@ -778,8 +773,6 @@ opaque «영업양수합병법인» : World → Entity → Prop
 opaque «영업상속» : World → Entity → Entity → Prop
 
 opaque «등록간주» : World → Entity → Entity → Prop
-
-opaque «제1항내지제4항» : World → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -957,8 +950,6 @@ opaque «민간소관» : World → Entity → Entity → Prop
 
 opaque «시설물관리계획이행» : World → Entity → Entity → Prop
 
-opaque «연1회이상» : World → Entity → Prop
-
 opaque «권고» : World → Entity → Entity → Prop
 
 opaque «시정요청» : World → Entity → Entity → Prop
@@ -1047,35 +1038,23 @@ opaque «사고조사위원» : World → Entity → Prop
 
 opaque «비공무원위원» : World → Entity → Prop
 
-opaque «제13조2항위반» : World → Entity → Prop
-
 opaque «정당사유부재» : World → Entity → Prop
 
 opaque «긴급안전점검미실시» : World → Entity → Entity → Prop
 
 opaque «조치명령불이행» : World → Entity → Entity → Prop
 
-opaque «제20조1항위반» : World → Entity → Prop
-
 opaque «업무성실수행안함» : World → Entity → Entity → Prop
-
-opaque «제23조위반» : World → Entity → Prop
 
 opaque «안전조치미실시» : World → Entity → Entity → Prop
 
-opaque «제24조위반» : World → Entity → Prop
-
 opaque «보수보강미실시» : World → Entity → Entity → Prop
-
-opaque «제42조1항위반» : World → Entity → Prop
 
 opaque «유지관리성능평가불성실» : World → Entity → Entity → Prop
 
 opaque «중대한손괴야기» : World → Entity → Entity → Entity → Prop
 
 opaque «공공위험발생» : World → Entity → Entity → Prop
-
-opaque «제1항각호죄» : World → Entity → Entity → Prop
 
 opaque «사상야기» : World → Entity → Entity → Prop
 
@@ -1086,10 +1065,6 @@ opaque «징역» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «업무상과실범» : World → Entity → Prop
-
-opaque «제63조1항죄» : World → Entity → Entity → Prop
-
-opaque «제63조2항죄» : World → Entity → Entity → Prop
 
 opaque «사상결과» : World → Entity → Entity → Prop
 
@@ -1108,10 +1083,6 @@ opaque «대리» : World → Entity → Prop
 opaque «벌금형» : World → Entity → Prop
 
 opaque «사용인» : World → Entity → Prop
-
-opaque «제63조위반» : World → Entity → Prop
-
-opaque «제64조65조위반» : World → Entity → Prop
 
 opaque «해당조문벌금형» : World → Entity → Prop
 
@@ -1287,7 +1258,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, a, b) => True
     --| 행위: 수립 (e 는 개체 y 를 수립하는 행위), 기본계획 (x 는 시설물의 안전 및 유지관리에 관한 기본계획), 5년마다 (5년마다)
-    act := fun w (x, a, b) => (∃ e : Entity, ((«수립» w e a) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ («기본계획» w a) ∧ (Sym.timely "5년마다" "L000237.A5.P1" w e a))) }
+    act := fun w (x, a, b) => (∃ e : Entity, ((«수립» w e a) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ («기본계획» w a) ∧ (Quantity.span .le ({ years := 5 }) w e a))) }
 
 --| 시설물의 안전 및 유지관리에 관한 특별법 · L000237.A5.P2.I1 · 규범 N2 (obligation)
 --| 목록 항목 1호: 기본계획에 포함되어야 함
@@ -1621,7 +1592,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, d) => («제출대상서류» w d)
     --| 행위: 제출 (사건 e 는 계획 자료를 제출함), 국토교통부장관 (x 는 국토교통부장관), 기간1개월이내 (사건 e 가 사건 a 로부터 1개월 이내에 이루어짐), 지정 (사건 e 로 시설물 x 를 제3종시설물로 지정한다)
-    act := fun w (x, i, d) => (∃ e : Entity, ((∃ auto3 : Entity, ((«국토교통부장관» w auto3) ∧ («제출/4» w e x d auto3))) ∧ (∃ auto4 : Entity, ((«지정/1» w auto4) ∧ («기간1개월이내» w e auto4))))) }
+    act := fun w (x, i, d) => (∃ e : Entity, ((∃ auto3 : Entity, ((«국토교통부장관» w auto3) ∧ («제출/4» w e x d auto3))) ∧ (∃ auto4 : Entity, ((«지정/1» w auto4) ∧ (Quantity.span .le ({ months := 1 }) w e auto4))))) }
 
 --| 시설물의 안전 및 유지관리에 관한 특별법 · L000237.A9.P3 · 규범 N3 (permission)
 def A9.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1665,7 +1636,7 @@ def A9.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제출불이행 (x 가 제1항ㆍ제2항 또는 제4항의 서류를 제출하지 아니한 상태)
     cond := fun w (y, x, d) => («제출불이행» w x d)
     --| 행위: 제출명령 (e 는 국토교통부장관이 x 에게 기간 내 제출을 명하는 사건), 기간10일60일 (사건 e 의 기간이 10일 이상 60일 이내의 범위)
-    act := fun w (y, x, d) => (∃ e : Entity, ((«제출명령/4» w e y x d) ∧ («기간10일60일/1» w e))) }
+    act := fun w (y, x, d) => (∃ e : Entity, ((«제출명령/4» w e y x d) ∧ («기간□□» (.period { days := 10 }) (.period { days := 60 }) w e))) }
 
 --| 시설물의 안전 및 유지관리에 관한 특별법 · L000237.A9.P6 · 규범 N7 (obligation)
 def A9.N7 : NormB (Entity × Entity × Entity) :=
@@ -1700,7 +1671,7 @@ def A9.N9 : NormB (Entity × Entity × Entity) :=
     --| 조건: 준공사용승인 (e 는 관계 행정기관의 장이 시설물 i 에 준공 또는 사용승인을 하는 사건)
     cond := fun w (y, i, e) => («준공사용승인/3» w e y i)
     --| 행위: 통보 (사건 e 로 사실을 관리주체에게 통보한다), 국토교통부장관 (x 는 국토교통부장관), 기간1개월이내 (사건 e 가 사건 a 로부터 1개월 이내에 이루어짐)
-    act := fun w (y, i, e) => (∃ c : Entity, (∃ e1 : Entity, ((∃ auto8 : Entity, ((«국토교통부장관» w auto8) ∧ («통보/4» w e1 y c auto8))) ∧ («기간1개월이내» w e1 e)))) }
+    act := fun w (y, i, e) => (∃ c : Entity, (∃ e1 : Entity, ((∃ auto8 : Entity, ((«국토교통부장관» w auto8) ∧ («통보/4» w e1 y c auto8))) ∧ (Quantity.span .le ({ months := 1 }) w e1 e)))) }
 
 --| 시설물의 안전 및 유지관리에 관한 특별법 · L000237.A10.P1 · 규범 N1 (permission)
 --| 단서: 비밀유지 시설은 관리주체·관련 기관의 동의를 받아 열람할 수 있음. 동의 경우는 별도 허용 규범으로 처리
@@ -1773,7 +1744,7 @@ def A12.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 결과보고서제출일 (결과보고서 제출 사건과 그 시점)
     cond := fun w (x, i, r, e) => («결과보고서제출일» w r i)
     --| 행위: 착수 (사건 e 로 정밀안전진단을 착수함)
-    act := fun w (x, i, r, e) => (∃ e : Entity, ((«착수» w e x) ∧ Sym.«대상» w e i ∧ («기간1년이내» w e r))) }
+    act := fun w (x, i, r, e) => (∃ e : Entity, ((«착수» w e x) ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ years := 1 }) w e r))) }
 
 --| 시설물의 안전 및 유지관리에 관한 특별법 · L000237.A12.P3 · 규범 N4 (obligation)
 --| 각 호 요건 전부 충족 필요 (AND)
@@ -1783,7 +1754,7 @@ def A12.N4 : NormB (Entity × Entity) :=
     --| 주체: 관리주체 (x 는 관리주체 (정의어))
     subject := fun w (x, i) => («관리주체» w x)
     --| 조건: 준공후30년경과 (시설물 x 의 준공 후 30년이 경과함)
-    cond := fun w (x, i) => ((«준공후30년경과» w i) ∧ (∀ c : Entity, ((«요건» w c i) → («충족» w c i))))
+    cond := fun w (x, i) => ((«준공후□경과» (.period { years := 30 }) w i) ∧ (∀ c : Entity, ((«요건» w c i) → («충족» w c i))))
     --| 행위: 정밀안전진단실시 (x 가 정밀안전진단을 실시하는 행위)
     act := fun w (x, i) => (∃ e : Entity, ((«정밀안전진단실시» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -2477,7 +2448,7 @@ def A28.N6 : NormB (Entity × Entity) :=
     --| 주체: 안전진단전문기관 (x 는 시설물의 안전점검등 또는 성능평가를 대행하는 자로 등록된 기관)
     subject := fun w (x, e) => («안전진단전문기관» w x)
     --| 조건: -
-    cond := fun w (x, e) => ((∃ auto21 : Entity, ((«1년이상» w auto21) ∧ («휴업기간» w x auto21))) ∨ («재개업또는폐업하려함» w x))
+    cond := fun w (x, e) => ((∃ auto21 : Entity, ((Quantity.denotes w auto21 (.bound .ge (.period { years := 1 }))) ∧ («휴업기간» w x auto21))) ∨ («재개업또는폐업하려함» w x))
     --| 행위: 시도지사 (x 는 시ㆍ도지사), 휴업재개업폐업신고 (사건 e 는 1년 이상 휴업, 재개업 또는 폐업을 신고하는 행위)
     act := fun w (x, e) => (∃ b : Entity, ((«시도지사» w b) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ («휴업재개업폐업신고» w e x))) }
 
@@ -2571,7 +2542,7 @@ def A33.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리주체 (x 는 관리주체 (정의어))
     subject := fun w (x, y, e) => («관리주체» w x)
     --| 조건: 통지받음 (x 가 y 통지를 받거나 그 사실을 안다), 사실인지후30일이내 (사건 e 에서 인지일로부터 30일 이내)
-    cond := fun w (x, y, e) => ((«통지받음» w x y) ∨ («사실인지후30일이내» w e x))
+    cond := fun w (x, y, e) => ((«통지받음» w x y) ∨ («사실인지후□» (.bound .le (.period { days := 30 })) w e x))
     --| 행위: 계약해지 (x 가 y 계약을 해지한다)
     act := fun w (x, y, e) => («계약해지» w x y) }
 
@@ -3228,7 +3199,7 @@ def A59.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 민간관리주체 (x 는 공공관리주체 외의 관리주체), 민간소관 (시설물 y 는 민간관리주체 x 의 소관이다), 시설물 (x 는 시설물(교량·터널 등 구조물과 부대시설))
     cond := fun w (x, i, a) => (∃ y : Entity, ((«민간관리주체» w i) ∧ («민간소관» w i y) ∧ («시설물» w y)))
     --| 행위: 점검가능 (x 가 개체 y(실태)를 점검할 수 있다), 실태 (x 는 시설물 및 소규모 취약시설의 안전 및 유지관리 실태), 시설물관리계획이행 (개체 y 는 시설물관리계획의 이행 여부 확인 대상이다), 연1회이상 (행위 a 가 연 1회 이상 반복된다)
-    act := fun w (x, i, a) => (∃ y : Entity, (∃ e : Entity, ((«점검가능» w x y) ∧ («실태» w y) ∧ («시설물관리계획이행» w a y) ∧ («연1회이상» w a) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))) }
+    act := fun w (x, i, a) => (∃ y : Entity, (∃ e : Entity, ((«점검가능» w x y) ∧ («실태» w y) ∧ («시설물관리계획이행» w a y) ∧ (Quantity.denotes w a (.bound .ge (.freq 1 { years := 1 }))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))) }
 
 --| 시설물의 안전 및 유지관리에 관한 특별법 · L000237.A59.P3 · 규범 N3 (permission)
 --| 관계 행정기관장·관리주체·관계인에게 권고 또는 시정 요청 가능
@@ -3452,7 +3423,7 @@ def A66.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조))
     subject := fun w (x, a, y) => ((«법인» w x) ∨ («개인» w x))
     --| 조건: 대리인 (x 는 y (본인) 의 대리인), 사용인 (x 는 법인 또는 개인의 사용인, 그 밖의 종업원), 제64조65조위반 (x 의 행위가 제64조와 제65조 위반행위)
-    cond := fun w (x, a, y) => ((«대리인» w y x) ∨ ((«사용인» w y) ∧ («업무관련» w y x) ∧ («제64조65조위반» w a) ∧ Sym.«행위자» w a y))
+    cond := fun w (x, a, y) => ((«대리인» w y x) ∨ ((«사용인» w y) ∧ («업무관련» w y x) ∧ («□□위반» (.ref "L000237.A64") (.ref "L000237.A65") w a) ∧ Sym.«행위자» w a y))
     --| 행위: 해당조문벌금형 (x 는 해당 조문의 벌금형)
     act := fun w (x, a, y) => («해당조문벌금형» w x)
     --| 면제: 상당한주의감독 (x 가 y 의 위반행위 방지를 위해 상당한 주의와 감독을 다함)
@@ -3466,7 +3437,8 @@ def A63.P1.I1 : SanctionB :=
     --| 부과 요건: 시설물 (x 는 시설물(교량·터널 등 구조물과 부대시설)), 중대한손괴야기 (사건 e 에서 x 의 행위 a 로 시설물 i 에 중대한 손괴가 생긴다), 공공위험발생 (사건 e 로 공공의 위험이 발생한다 (x 의 행위 a 로 인함))
     trigger := fun w x => (∃ x i k : Entity, ((«시설물» w i) ∧ («중대한손괴야기» w k x i) ∧ («공공위험발생» w k i) ∧ ((«안전점검실시불이행» w x i) ∨ («정밀안전진단실시불이행» w x i) ∨ («긴급안전점검실시불이행» w x i))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 시설물의 안전 및 유지관리에 관한 특별법 · L000237.A63.P1.I2 · 형벌 (필수, 법원)
 def A63.P1.I2 : SanctionB :=
@@ -3474,9 +3446,10 @@ def A63.P1.I2 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 시설물 (x 는 시설물(교량·터널 등 구조물과 부대시설)), 제13조2항위반 (x 가 제13조제2항 또는 제6항을 위반한다), 정당사유부재 (x 에게 정당한 사유가 없다), 긴급안전점검미실시 (사건 e 에서 x 가 긴급안전점검을 실시하지 아니한다), 조치명령불이행 (사건 e 에서 x 가 필요한 조치명령을 이행하지 아니한다), 중대한손괴야기 (사건 e 에서 x 의 행위 a 로 시설물 i 에 중대한 손괴가 생긴다), 공공위험발생 (사건 e 로 공공의 위험이 발생한다 (x 의 행위 a 로 인함))
-    trigger := fun w x => (∃ x i k e : Entity, ((«시설물» w i) ∧ («제13조2항위반» w x) ∧ («정당사유부재» w x) ∧ ((«긴급안전점검미실시» w e x) ∨ («조치명령불이행» w e x)) ∧ («중대한손괴야기» w k x i) ∧ («공공위험발생» w k i)))
+    trigger := fun w x => (∃ x i k e : Entity, ((«시설물» w i) ∧ («□위반» (.ref "L000237.A13.P2") w x) ∧ («정당사유부재» w x) ∧ ((«긴급안전점검미실시» w e x) ∨ («조치명령불이행» w e x)) ∧ («중대한손괴야기» w k x i) ∧ («공공위험발생» w k i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 시설물의 안전 및 유지관리에 관한 특별법 · L000237.A63.P1.I3 · 형벌 (필수, 법원)
 def A63.P1.I3 : SanctionB :=
@@ -3484,9 +3457,10 @@ def A63.P1.I3 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 시설물 (x 는 시설물(교량·터널 등 구조물과 부대시설)), 제20조1항위반 (x 가 제20조제1항을 위반한다), 업무성실수행안함 (사건 e 에서 x 가 안전점검등의 업무를 성실하게 수행하지 아니한다), 중대한손괴야기 (사건 e 에서 x 의 행위 a 로 시설물 i 에 중대한 손괴가 생긴다), 공공위험발생 (사건 e 로 공공의 위험이 발생한다 (x 의 행위 a 로 인함))
-    trigger := fun w x => (∃ x i k e : Entity, ((«시설물» w i) ∧ («제20조1항위반» w x) ∧ («업무성실수행안함» w e x) ∧ («중대한손괴야기» w k x i) ∧ («공공위험발생» w k i)))
+    trigger := fun w x => (∃ x i k e : Entity, ((«시설물» w i) ∧ («□위반» (.ref "L000237.A20.P1") w x) ∧ («업무성실수행안함» w e x) ∧ («중대한손괴야기» w k x i) ∧ («공공위험발생» w k i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 시설물의 안전 및 유지관리에 관한 특별법 · L000237.A63.P1.I4 · 형벌 (필수, 법원)
 def A63.P1.I4 : SanctionB :=
@@ -3494,9 +3468,10 @@ def A63.P1.I4 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 시설물 (x 는 시설물(교량·터널 등 구조물과 부대시설)), 제23조위반 (x 가 제23조제1항 또는 제2항을 위반한다), 안전조치미실시 (사건 e 에서 x 가 안전조치를 하지 아니하거나 안전조치명령을 이행하지 아니한다), 중대한손괴야기 (사건 e 에서 x 의 행위 a 로 시설물 i 에 중대한 손괴가 생긴다), 공공위험발생 (사건 e 로 공공의 위험이 발생한다 (x 의 행위 a 로 인함))
-    trigger := fun w x => (∃ x i k e : Entity, ((«시설물» w i) ∧ («제23조위반» w x) ∧ («안전조치미실시» w e x) ∧ («중대한손괴야기» w k x i) ∧ («공공위험발생» w k i)))
+    trigger := fun w x => (∃ x i k e : Entity, ((«시설물» w i) ∧ («□위반» (.ref "L000237.A23") w x) ∧ («안전조치미실시» w e x) ∧ («중대한손괴야기» w k x i) ∧ («공공위험발생» w k i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 시설물의 안전 및 유지관리에 관한 특별법 · L000237.A63.P1.I5 · 형벌 (필수, 법원)
 def A63.P1.I5 : SanctionB :=
@@ -3504,9 +3479,10 @@ def A63.P1.I5 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 시설물 (x 는 시설물(교량·터널 등 구조물과 부대시설)), 제24조위반 (x 가 제24조제1항 또는 제2항을 위반한다), 보수보강미실시 (사건 e 에서 x 가 보수·보강 등 필요한 조치를 하지 아니하거나 이행·시정 명령을 이행하지 아니한다), 중대한손괴야기 (사건 e 에서 x 의 행위 a 로 시설물 i 에 중대한 손괴가 생긴다), 공공위험발생 (사건 e 로 공공의 위험이 발생한다 (x 의 행위 a 로 인함))
-    trigger := fun w x => (∃ x i k e : Entity, ((«시설물» w i) ∧ («제24조위반» w x) ∧ («보수보강미실시» w e x) ∧ («중대한손괴야기» w k x i) ∧ («공공위험발생» w k i)))
+    trigger := fun w x => (∃ x i k e : Entity, ((«시설물» w i) ∧ («□위반» (.ref "L000237.A24") w x) ∧ («보수보강미실시» w e x) ∧ («중대한손괴야기» w k x i) ∧ («공공위험발생» w k i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 시설물의 안전 및 유지관리에 관한 특별법 · L000237.A63.P1.I6 · 형벌 (필수, 법원)
 def A63.P1.I6 : SanctionB :=
@@ -3514,9 +3490,10 @@ def A63.P1.I6 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 시설물 (x 는 시설물(교량·터널 등 구조물과 부대시설)), 제42조1항위반 (x 가 제42조제1항을 위반한다), 유지관리성능평가불성실 (사건 e 에서 x 가 유지관리 또는 성능평가를 성실하게 수행하지 아니한다), 중대한손괴야기 (사건 e 에서 x 의 행위 a 로 시설물 i 에 중대한 손괴가 생긴다), 공공위험발생 (사건 e 로 공공의 위험이 발생한다 (x 의 행위 a 로 인함))
-    trigger := fun w x => (∃ x i k e : Entity, ((«시설물» w i) ∧ («제42조1항위반» w x) ∧ («유지관리성능평가불성실» w e x) ∧ («중대한손괴야기» w k x i) ∧ («공공위험발생» w k i)))
+    trigger := fun w x => (∃ x i k e : Entity, ((«시설물» w i) ∧ («□위반» (.ref "L000237.A42.P1") w x) ∧ («유지관리성능평가불성실» w e x) ∧ («중대한손괴야기» w k x i) ∧ («공공위험발생» w k i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 시설물의 안전 및 유지관리에 관한 특별법 · L000237.A63.P2 · 형벌 (필수, 법원)
 def A63.P2 : SanctionB :=
@@ -3524,49 +3501,54 @@ def A63.P2 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제1항각호죄 (x 가 범한 죄 c 는 제63조제1항 각 호의 죄이다), 사상야기 (죄 c 를 범하여 사람을 사상에 이르게 한 사건 e)
-    trigger := fun w x => (∃ x c k : Entity, ((«제1항각호죄» w x c) ∧ («사상야기» w k x)))
+    trigger := fun w x => (∃ x c k : Entity, ((«□각호죄» (.ref "L000237.A63.P1") w x c) ∧ («사상야기» w k x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 시설물의 안전 및 유지관리에 관한 특별법 · L000237.A64.P1 · 징역 (필수, 법원)
 def A64.P1 : SanctionB :=
   { src := "L000237.A64.P1", sort := "징역", imposer := "법원", mandatory := true
     --| 주체: 제63조1항죄 (x 가 범한 죄 c 는 제63조제1항 각 호의 죄)
-    subject := fun w x => (∀ c : Entity, («제63조1항죄/1» w c))
+    subject := fun w x => (∀ c : Entity, («□죄» (.ref "L000237.A63.P1") w c))
     --| 부과 요건: 업무상과실범 (x 는 업무상 과실로 범죄를 범한 자), 제63조1항죄 (x 가 범한 죄 c 는 제63조제1항 각 호의 죄)
-    trigger := fun w x => (∃ c : Entity, ((«업무상과실범» w x) ∧ («제63조1항죄/1» w c)))
+    trigger := fun w x => (∃ c : Entity, ((«업무상과실범» w x) ∧ («□죄» (.ref "L000237.A63.P1") w c)))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 시설물의 안전 및 유지관리에 관한 특별법 · L000237.A64.P1 · 벌금 (필수, 법원)
 def A64.P1_2 : SanctionB :=
   { src := "L000237.A64.P1", sort := "벌금", imposer := "법원", mandatory := true
     --| 주체: 제63조1항죄 (x 가 범한 죄 c 는 제63조제1항 각 호의 죄)
-    subject := fun w x => (∀ c : Entity, («제63조1항죄/1» w c))
+    subject := fun w x => (∀ c : Entity, («□죄» (.ref "L000237.A63.P1") w c))
     --| 부과 요건: 업무상과실범 (x 는 업무상 과실로 범죄를 범한 자), 제63조1항죄 (x 가 범한 죄 c 는 제63조제1항 각 호의 죄)
-    trigger := fun w x => (∃ c : Entity, ((«업무상과실범» w x) ∧ («제63조1항죄/1» w c)))
+    trigger := fun w x => (∃ c : Entity, ((«업무상과실범» w x) ∧ («□죄» (.ref "L000237.A63.P1") w c)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 시설물의 안전 및 유지관리에 관한 특별법 · L000237.A64.P2 · 징역 (필수, 법원)
 def A64.P2 : SanctionB :=
   { src := "L000237.A64.P2", sort := "징역", imposer := "법원", mandatory := true
     --| 주체: 제63조2항죄 (x 가 범한 죄 c 는 제63조제2항의 죄)
-    subject := fun w x => (∀ c : Entity, («제63조2항죄/1» w c))
+    subject := fun w x => (∀ c : Entity, («□죄» (.ref "L000237.A63.P2") w c))
     --| 부과 요건: 업무상과실범 (x 는 업무상 과실로 범죄를 범한 자), 제63조2항죄 (x 가 범한 죄 c 는 제63조제2항의 죄)
-    trigger := fun w x => (∃ c : Entity, ((«업무상과실범» w x) ∧ («제63조2항죄/1» w c)))
+    trigger := fun w x => (∃ c : Entity, ((«업무상과실범» w x) ∧ («□죄» (.ref "L000237.A63.P2") w c)))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 시설물의 안전 및 유지관리에 관한 특별법 · L000237.A64.P2 · 벌금 (필수, 법원)
 def A64.P2_2 : SanctionB :=
   { src := "L000237.A64.P2", sort := "벌금", imposer := "법원", mandatory := true
     --| 주체: 제63조2항죄 (x 가 범한 죄 c 는 제63조제2항의 죄)
-    subject := fun w x => (∀ c : Entity, («제63조2항죄/1» w c))
+    subject := fun w x => (∀ c : Entity, («□죄» (.ref "L000237.A63.P2") w c))
     --| 부과 요건: 업무상과실범 (x 는 업무상 과실로 범죄를 범한 자), 제63조2항죄 (x 가 범한 죄 c 는 제63조제2항의 죄)
-    trigger := fun w x => (∃ c : Entity, ((«업무상과실범» w x) ∧ («제63조2항죄/1» w c)))
+    trigger := fun w x => (∃ c : Entity, ((«업무상과실범» w x) ∧ («□죄» (.ref "L000237.A63.P2") w c)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 시설물의 안전 및 유지관리에 관한 특별법 · L000237 · 과태료 (필수, 국토교통부장관, 시·도지사 또는 시장·군수·구청장)
 def A67.P1.I1 : SanctionB :=

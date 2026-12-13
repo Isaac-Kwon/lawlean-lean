@@ -26,6 +26,8 @@ opaque Jigeupcheonggu3 : World → Entity → Entity → Entity → Prop
 opaque Pilyo : World → Entity → Prop
 opaque Hyeopui : World → Entity → Prop
 
+opaque QBalhaeng : Quantity.Value → World → Entity → Prop
+
 opaque Gukchaebeopmokjeok : World → Entity → Prop
 
 opaque Gukchaesijanggwanri : World → Entity → Prop
@@ -148,8 +150,6 @@ opaque Gwonrisomyeol : World → Entity → Prop
 
 opaque Eopmusuhaeng : World → Entity → Entity → Prop
 
-opaque Je5jobalhaeng : World → Entity → Prop
-
 opaque Jeonsandeungrok : World → Entity → Entity → Prop
 
 opaque Wongeumsanghwan : World → Entity → Prop
@@ -210,13 +210,7 @@ opaque Somyeol : World → Entity → Entity → Prop
 
 opaque Sihyowanseong : World → Entity → Prop
 
-opaque T5nyeon : World → Entity → Prop
-
-opaque T3nyeon : World → Entity → Prop
-
 opaque Gigannae : World → Entity → Entity → Prop
-
-opaque T1nyeoninae : World → Entity → Prop
 
 opaque Gukchaesamu : World → Entity → Prop
 
@@ -369,8 +363,8 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
 def A8.N1 : NormB (Entity × Entity) :=
   { src := "L000565.A8.P1"
     kind := .declaration
-    subject := fun w (x, i) => (Je5jobalhaeng w i)
-    cond := fun w (x, i) => (Je5jobalhaeng w i)
+    subject := fun w (x, i) => (QBalhaeng (.ref "L000565.A5") w i)
+    cond := fun w (x, i) => (QBalhaeng (.ref "L000565.A5") w i)
     act := fun w (x, i) => (∃ e : Entity, ((Jeonsandeungrok w e i) ∧ ¬ (Jeunggwon w i)))
     exempt := fun w (x, i) => (∃ b : Entity, ((OT.evaluative "전시ㆍ사변이나 이에 준하는 국가비상사태 등의 경우" "L000565.A8.P1" w b) ∧ (Jeunggwon w i))) }
 
@@ -416,7 +410,7 @@ def A14.N1 : NormB (Entity × Entity) :=
     subject := fun w (x, y) => ((Gukchae w y) ∧ (Wongeumbateulgwonri w x y))
     cond := fun w (x, y) => (¬ (Haengsa w x x) ∧ True)
     act := fun w (x, y) => (Somyeol w x x)
-    exempt := fun w (x, y) => ((Jeonggiija w y) ∧ (T1nyeoninae w y)) }
+    exempt := fun w (x, y) => ((Jeonggiija w y) ∧ (Quantity.denotes w y (.bound .le (.period { years := 1 })))) }
 
 def A15.N1 : NormB (Entity × Entity) :=
   { src := "L000565.A15.P1"

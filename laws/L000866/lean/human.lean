@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000866
 open Lawlean Lawlean.Sym
 
-opaque «20일» : World → Entity → Prop
 opaque «공인기간내/1» : World → Entity → Prop
 opaque «공인받은사항» : World → Entity → Entity → Prop
 opaque «공인받음/1» : World → Entity → Prop
@@ -88,6 +87,9 @@ opaque «필요지시/1» : World → Entity → Prop
 opaque «필요하다고인정» : World → Entity → Prop
 opaque «학점인정/1» : World → Entity → Prop
 opaque «호환국제통용/1» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «공인취소후□미경과» : Quantity.Value → World → Entity → Prop
 
 opaque «자격제도» : World → Entity → Prop
 
@@ -347,8 +349,6 @@ opaque «임원» : World → Entity → Entity → Prop
 
 opaque «교체됨» : World → Entity → Entity → Prop
 
-opaque «등록취소후3년내» : World → Entity → Prop
-
 opaque «행위능력입증» : World → Entity → Prop
 def «행위능력입증».delegated : Delegated Unit :=
   { src := "L000866.A18.I1", instrument := "교육부령", what := "민간자격 관리ㆍ운영에 관한 행위능력 입증 방법" }
@@ -424,8 +424,6 @@ opaque «법인관리자격» : World → Entity → Prop
 opaque «해산절차중법인운영» : World → Entity → Prop
 
 opaque «미등록자격» : World → Entity → Prop
-
-opaque «공인취소후3년미경과» : World → Entity → Prop
 
 opaque «공인기준절차» : World → Entity → Prop
 def «공인기준절차».delegated : Delegated Unit :=
@@ -532,8 +530,6 @@ opaque «공인자격관리자위반» : World → Entity → Entity → Prop
 opaque «공인취소» : World → Entity → Entity → Prop
 
 opaque «자격검정정지» : World → Entity → Entity → Prop
-
-opaque «제18조사유» : World → Entity → Entity → Prop
 
 opaque «부정공인» : World → Entity → Entity → Prop
 
@@ -747,8 +743,6 @@ opaque «자격정보부당사용» : World → Entity → Entity → Prop
 
 opaque «국가자격명칭사용» : World → Entity → Prop
 
-opaque «제14조위반» : World → Entity → Entity → Prop
-
 opaque «공인자격명칭무자격사용» : World → Entity → Prop
 
 opaque «공인증서대여양도» : World → Entity → Prop
@@ -779,7 +773,7 @@ def «결격임원단체» : World → Entity → Prop :=
 
 --| 자격기본법 · L000866.A19.P2 · 정의 «공인불가»
 def «공인불가» : World → Entity → Prop :=
-  fun w x => ((«해산절차중법인운영» w x) ∨ («미등록자격» w x) ∨ («공인취소후3년미경과» w x))
+  fun w x => ((«해산절차중법인운영» w x) ∨ («미등록자격» w x) ∨ («공인취소후□미경과» (.period { years := 3 }) w x))
 
 --| 자격기본법 · L000866.A2.I10 · 정의 «공인»
 def «공인» : World → Entity → Prop :=
@@ -1768,7 +1762,7 @@ def A26.N1 : NormB (Entity × Entity) :=
     --| 주체: 주무부장관 (x 는 주무부장관)
     subject := fun w (x, k) => («주무부장관» w x)
     --| 조건: 공인자격관리자 (x 는 공인자격을 관리하는 자), 제18조사유 (x 가 제18조 각 호 결격사유에 해당), 부정공인 (x 가 거짓이나 부정한 방법으로 공인을 받음), 명칭변경위반 (x 가 제24조제1항을 위반하여 공인자격 명칭을 변경함), 시정명령불이행 (x 가 제18조의2에 따른 주무부장관의 시정명령에 따르지 아니함)
-    cond := fun w (x, k) => (∃ i : Entity, ((«공인자격관리자» w k) ∧ ((«제18조사유» w k i) ∨ («부정공인» w k i) ∨ («명칭변경위반» w k i) ∨ («시정명령불이행» w k i))))
+    cond := fun w (x, k) => (∃ i : Entity, ((«공인자격관리자» w k) ∧ ((«□사유» (.ref "L000866.A18") w k i) ∨ («부정공인» w k i) ∨ («명칭변경위반» w k i) ∨ («시정명령불이행» w k i))))
     --| 행위: 공인취소 (e 는 사건 k 의 공인 취소 처분), 자격검정정지 (e 는 사건 k 의 자격검정등 정지 처분)
     act := fun w (x, k) => (∃ e : Entity, ((«공인취소» w e k) ∨ (∃ e : Entity, («자격검정정지» w e k))))
     --| 면제: -
@@ -1865,7 +1859,7 @@ def A28.N1 : NormB (Entity × Entity) :=
     --| 조건: 사유 (x 는 제28조 각 호 중 하나에 해당하는 사유), 사유발생 (e 는 사유 c 가 발생한 사건)
     cond := fun w (x, i) => ((«사유» w i) ∧ (∃ e : Entity, («사유발생» w e i)))
     --| 행위: 공고 (e 는 공고 행위)
-    act := fun w (x, i) => (∃ e c : Entity, ((«공고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («사유내용» w c i) ∧ (∃ auto3 : Entity, ((«20일» w auto3) ∧ («기한내» w e auto3))))) }
+    act := fun w (x, i) => (∃ e c : Entity, ((«공고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («사유내용» w c i) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { days := 20 })) ∧ («기한내» w e auto3))))) }
 
 --| 자격기본법 · L000866.A29.P1 · 규범 N1 (obligation)
 --| 매년 1회 및 공신력 제고 목적은 act 의 한정 표현으로 원문 그대로 두었음
@@ -2277,7 +2271,8 @@ def A40.I1 : SanctionB :=
     --| 부과 요건: 국가자격명칭사용 (x 는 국가자격의 명칭과 동일한 명칭을 사용한 자)
     trigger := fun w x => («국가자격명칭사용» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 자격기본법 · L000866.A40.I2 · 징역 (필수, 법원)
 def A40.I2 : SanctionB :=
@@ -2287,7 +2282,8 @@ def A40.I2 : SanctionB :=
     --| 부과 요건: 공인자격명칭무자격사용 (x 는 공인자격을 취득하지 아니하고 공인자격의 명칭과 동일한 명칭을 사용한 자)
     trigger := fun w x => («공인자격명칭무자격사용» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 자격기본법 · L000866.A40.I3 · 징역 (필수, 법원)
 def A40.I3 : SanctionB :=
@@ -2297,7 +2293,8 @@ def A40.I3 : SanctionB :=
     --| 부과 요건: 시정명령불이행 (x 가 제18조의2에 따른 주무부장관의 시정명령에 따르지 아니함)
     trigger := fun w x => («시정명령불이행/1» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 자격기본법 · L000866.A40.I4 · 징역 (필수, 법원)
 def A40.I4 : SanctionB :=
@@ -2307,7 +2304,8 @@ def A40.I4 : SanctionB :=
     --| 부과 요건: 공인증서대여양도 (x 는 공인증서를 다른 사람에게 대여하거나 양도한 자 또는 대여받거나 양도받은 자)
     trigger := fun w x => («공인증서대여양도» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 자격기본법 · L000866.A40.I5 · 징역 (필수, 법원)
 def A40.I5 : SanctionB :=
@@ -2317,6 +2315,7 @@ def A40.I5 : SanctionB :=
     --| 부과 요건: 취득자격대여 (x 는 취득한 자격을 다른 사람에게 대여한 자 또는 대여받은 자)
     trigger := fun w x => («취득자격대여» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L000866

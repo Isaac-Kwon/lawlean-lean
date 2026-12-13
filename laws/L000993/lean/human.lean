@@ -56,6 +56,9 @@ opaque «홍보/1» : World → Entity → Prop
 opaque «확충계획포함/1» : World → Entity → Prop
 opaque «활성화/1» : World → Entity → Prop
 
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□어린이» : Quantity.Value → World → Entity → Prop
+
 opaque «도모» : World → Entity → Entity → Prop
 
 opaque «이용자» : World → Entity → Entity → Prop
@@ -386,8 +389,6 @@ opaque «공사시행» : World → Entity → Entity → Prop
 
 opaque «설치승인» : World → Entity → Entity → Prop
 
-opaque «제1항사항» : World → Entity → Prop
-
 opaque «관계기관» : World → Entity → Prop
 
 opaque «사전협의» : World → Entity → Entity → Prop
@@ -514,8 +515,6 @@ opaque «등록방법규정» : World → Entity → Prop
 def «등록방법규정».delegated : Delegated Unit :=
   { src := "L000993.A22.P1", instrument := "행정안전부령", what := "자전거 등록 방법" }
 
-opaque «13세미만어린이» : World → Entity → Prop
-
 opaque «보호자» : World → Entity → Entity → Prop
 
 opaque «운행» : World → Entity → Entity → Prop
@@ -533,10 +532,6 @@ opaque «징역» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «안전요건위반개조» : World → Entity → Prop
-
-opaque «징역6개월이하» : World → Entity → Prop
-
-opaque «벌금500만원이하» : World → Entity → Prop
 
 --| 자전거 이용 활성화에 관한 법률 · L000993.A2.I1 · 정의 «자전거»
 def «자전거» : World → Entity → Prop :=
@@ -933,7 +928,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 도로관리청 (x 는 도로관리청)
     subject := fun w (x, i, e) => («도로관리청» w x)
     --| 조건: 공사시행 (사건 e 는 개체 x 의 자전거도로 공사 시행), 설치승인 (사건 e 는 제12조에 따른 자전거도로 설치 승인 신청), 제1항사항 (x 는 제14조 제1항 각 호 중 어느 하나에 해당하는 사항)
-    cond := fun w (x, i, e) => (((«공사시행» w e x) ∨ («설치승인» w e x)) ∧ (∃ j : Entity, ((«제1항사항» w j) ∧ («포함» w i j))))
+    cond := fun w (x, i, e) => (((«공사시행» w e x) ∨ («설치승인» w e x)) ∧ (∃ j : Entity, ((«□사항» (.ref "L000993.A14.P1") w j) ∧ («포함» w i j))))
     --| 행위: 관계기관 (x 는 협의 대상이 되는 관계 기관), 사전협의 (사건 e 는 관계 기관과 미리 행하는 협의)
     act := fun w (x, i, e) => (∃ y : Entity, ((«관계기관» w y) ∧ («사전협의» w e y))) }
 
@@ -1248,7 +1243,7 @@ def A22_2.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000993.A22_2"
     kind := .prohibition
     --| 주체: 보호자 (x 는 개체 y(어린이)의 보호자이다), 13세미만어린이 (x 는 13세 미만인 어린이이다)
-    subject := fun w (x, y, z) => ((«보호자» w x y) ∧ («13세미만어린이» w y))
+    subject := fun w (x, y, z) => ((«보호자» w x y) ∧ («□어린이» (.bound .lt (.age 13)) w y))
     --| 조건: 전기자전거 (x 는 전기자전거)
     cond := fun w (x, y, z) => («전기자전거» w z)
     --| 행위: 운행 (사람 y 가 기구 x 를 운행한다)

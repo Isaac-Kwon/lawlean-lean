@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014477
 open Lawlean Lawlean.Sym
 
-opaque T6gaewolinae : World → Entity → Prop
 opaque Gongpyo1 : World → Entity → Prop
 opaque Gyoyukjiwon1 : World → Entity → Prop
 opaque Gukripgukakwon : World → Entity → Prop
@@ -36,6 +35,8 @@ opaque Chaekmuihaeng : World → Entity → Prop
 opaque Pilyo : World → Entity → Prop
 opaque Hyeonjangchulip1 : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
+
+opaque QSayu : Quantity.Value → World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -188,8 +189,6 @@ opaque Jijeongchwiso : World → Entity → Prop
 opaque Eopmujeongji : World → Entity → Prop
 
 opaque Jijeongsayu : World → Entity → Entity → Prop
-
-opaque Je1hosayu : World → Entity → Prop
 
 opaque Gyoyuksilsi : World → Entity → Entity → Prop
 
@@ -531,8 +530,8 @@ def A11.N3 : NormB (Entity × Entity × Entity × Entity) :=
     subject := fun w (x, y, c, a) => (Munhwacheyukgwangwangbujanggwan w x)
     cond := fun w (x, y, c, a) => ((Yangseonggigwan w y) ∧ (Jijeongdoem w y) ∧ (∃ c : Entity, (Jijeongsayu w c y)) ∧ (Jijeongsayugaseongrip w y a))
     act := fun w (x, y, c, a) => (∃ e : Entity, ((Jijeongchwiso w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y))
-    exempt := fun w (x, y, c, a) => ¬ (Je1hosayu w y)
-    alt := fun w (x, y, c, a) => (∃ e t : Entity, ((Eopmujeongji w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ (Gigan w t) ∧ (∃ auto1 : Entity, ((T6gaewolinae w auto1) ∧ (Gigangili w t auto1))))) }
+    exempt := fun w (x, y, c, a) => ¬ (QSayu (.ref "L014477.A11.P3.I1") w y)
+    alt := fun w (x, y, c, a) => (∃ e t : Entity, ((Eopmujeongji w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ (Gigan w t) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.bound .le (.period { months := 6 }))) ∧ (Gigangili w t auto1))))) }
 
 def A12.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L014477.A12"

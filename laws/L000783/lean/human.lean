@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000783
 open Lawlean Lawlean.Sym
 
-opaque «100분의10» : World → Entity → Prop
-opaque «100분의80이내» : World → Entity → Prop
 opaque «광역시» : World → Entity → Prop
 opaque «교화사업사용/3» : World → Entity → Entity → Entity → Prop
 opaque «도» : World → Entity → Prop
@@ -297,7 +295,7 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 연수입총액 (y 는 재산에서 생기는 매년 수입 총액이다)
     cond := fun w (x, e, y) => ((«연수입총액» w y x) ∧ True)
     --| 행위: 성균관납부 (사건 e 에서 향교재단이 금액 y 를 성균관에 낸다)
-    act := fun w (x, e, y) => (∃ e2 : Entity, ((«성균관납부/3» w e2 x y) ∧ (∃ auto1 : Entity, ((«100분의10» w auto1) ∧ («수량» w y auto1))))) }
+    act := fun w (x, e, y) => (∃ e2 : Entity, ((«성균관납부/3» w e2 x y) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.ratio (mkRat 10 100))) ∧ («수량» w y auto1))))) }
 
 --| 향교재산법 · L000783.A6.P3 · 규범 N3 (obligation)
 --| 제2항 금액과 적립금 등 제외한 순수입액의 100분의 80 이내
@@ -307,7 +305,7 @@ def A6.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 향교재단 (향교재단 (정의어 L000783.A5))
     subject := fun w (x, e, y) => («향교재단» w x)
     --| 조건: 순수입 (x 는 제2항 금액과 적립금 등을 제외한 순수입액이다)
-    cond := fun w (x, e, y) => ((«순수입» w y) ∧ (∃ auto2 : Entity, ((«100분의80이내» w auto2) ∧ («수량» w y auto2))) ∧ True)
+    cond := fun w (x, e, y) => ((«순수입» w y) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.bound .le (.ratio (mkRat 80 100)))) ∧ («수량» w y auto2))) ∧ True)
     --| 행위: 교화사업사용 (사건 e 에서 향교재단이 금액 y 를 교육 또는 교화사업에 사용한다)
     act := fun w (x, e, y) => (∃ e2 : Entity, («교화사업사용/3» w e2 x y)) }
 
@@ -405,6 +403,7 @@ def A12 : SanctionB :=
     --| 부과 요건: 위반 (x 가 의무 규범 i 를 위반했다), 허가받음 (x 가 허가 사건 k 를 거짓이나 부정한 방법으로 받았다)
     trigger := fun w x => (∃ i : Entity, ((«위반» w x i) ∨ (∃ k : Entity, («허가받음» w x k))))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 end Lawlean.Sym.L000783

@@ -1,0 +1,55 @@
+{
+ "counts": {
+  "index": 2,
+  "ordinal": 2,
+  "ref_unresolved": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5급이상공무원",
+   "owner": "A3.N2",
+   "src": "L001401.A3.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5급이상공무원",
+   "owner": "A3.N3",
+   "src": "L001401.A3.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "기부금품법제5조",
+   "owner": "A11.N2",
+   "ref": {
+    "art": 5,
+    "law_unresolved": true
+   },
+   "src": "L001401.A11.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "도서관법A3",
+   "owner": "A13.N1",
+   "src": "L001401.A13.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "인적자원개발기본법A2",
+   "owner": "A13.N2",
+   "src": "L001401.A13.P2",
+   "status": "index"
+  }
+ ]
+}

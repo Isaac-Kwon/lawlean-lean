@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000286
 open Lawlean Lawlean.Sym
 
-opaque «2배한도/3» : World → Entity → Entity → Entity → Prop
-opaque «5배한도/3» : World → Entity → Entity → Entity → Prop
-opaque «6배범위발행/3» : World → Entity → Entity → Entity → Prop
 opaque «국회소관상임위원회» : World → Entity → Prop
 opaque «기후에너지환경부» : World → Entity → Prop
 opaque «두다» : World → Entity → Prop
@@ -26,6 +23,10 @@ opaque «의결» : World → Entity → Prop
 opaque «이자/1» : World → Entity → Prop
 opaque «재무개선» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□범위발행» : Quantity.Value → World → Entity → Entity → Entity → Prop
+opaque «□이전» : Quantity.Value → World → Entity → Prop
+opaque «□한도» : Quantity.Value → World → Entity → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -170,14 +171,6 @@ opaque «이사회의결» : World → Entity → Entity → Prop
 opaque «발행액» : World → Entity → Entity → Prop
 
 opaque «적립금» : World → Entity → Entity → Prop
-
-opaque «2배한도» : World → Entity → Entity → Prop
-
-opaque «6배범위발행» : World → Entity → Entity → Prop
-
-opaque «5배한도» : World → Entity → Entity → Prop
-
-opaque «2027년12월31일이전» : World → Entity → Prop
 
 opaque «보증» : World → Entity → Entity → Prop
 
@@ -426,9 +419,9 @@ def A16.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 사채 (x 는 회사 y 의 사채), 발행액 (i 는 사채 발행액, e 는 그 금액 사건), 자본금 (x 는 회사 y 의 자본금), 적립금 (r 는 공사 x 의 적립금)
     cond := fun w (x, i, e, c, r) => ((«사채/1» w i) ∧ («발행액» w i e) ∧ («자본금» w c x) ∧ («적립금» w r x))
     --| 행위: 2배한도 (e 는 자본금 c 과 적립금 r 을 합한 금액의 2배 이하)
-    act := fun w (x, i, e, c, r) => ¬ («2배한도/3» w e c r)
+    act := fun w (x, i, e, c, r) => ¬ («□한도» (.times (mkRat 2 1)) w e c r)
     --| 면제: 긴급필요승인 (사건 e 가 긴급 필요 승인에 해당한다 (x: 공사)), 6배범위발행 (e 는 자본금 c 과 적립금 r 을 합한 금액의 6배 범위 발행)
-    exempt := fun w (x, i, e, c, r) => ((Sym.evaluative2 "경영위기 상황 해소 등을 위하여 긴급하게 필요한 경우로서 기후에너지환경부장관의 승인을 받은 경우" "L000286.A16.P2" w e x) ∧ («6배범위발행/3» w e c r)) }
+    exempt := fun w (x, i, e, c, r) => ((Sym.evaluative2 "경영위기 상황 해소 등을 위하여 긴급하게 필요한 경우로서 기후에너지환경부장관의 승인을 받은 경우" "L000286.A16.P2" w e x) ∧ («□범위발행» (.times (mkRat 6 1)) w e c r)) }
 
 --| 한국전력공사법 · L000286.A16.P3 · 규범 N3 (prohibition)
 --| 제2항 본문에도 불구하고 적용되는 특칙
@@ -438,9 +431,9 @@ def A16.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 공사 (한국전력공사)
     subject := fun w (x, i, e, c, r) => («공사» w x)
     --| 조건: 사채 (x 는 회사 y 의 사채), 발행액 (i 는 사채 발행액, e 는 그 금액 사건), 자본금 (x 는 회사 y 의 자본금), 적립금 (r 는 공사 x 의 적립금), 2027년12월31일이전 (사건 e 가 2027년 12월 31일까지에 이루어짐)
-    cond := fun w (x, i, e, c, r) => ((«사채/1» w i) ∧ («발행액» w i e) ∧ («자본금» w c x) ∧ («적립금» w r x) ∧ («2027년12월31일이전» w e))
+    cond := fun w (x, i, e, c, r) => ((«사채/1» w i) ∧ («발행액» w i e) ∧ («자본금» w c x) ∧ («적립금» w r x) ∧ («□이전» (.date ⟨2027, 12, 31⟩) w e))
     --| 행위: 5배한도 (e 는 자본금 c 과 적립금 r 을 합한 금액의 5배 이하)
-    act := fun w (x, i, e, c, r) => ¬ («5배한도/3» w e c r) }
+    act := fun w (x, i, e, c, r) => ¬ («□한도» (.times (mkRat 5 1)) w e c r) }
 
 --| 한국전력공사법 · L000286.A16.P4 · 규범 N4 (permission)
 --| 공사가 발행하는 사채의 원리금 상환을 보증할 수 있다
@@ -547,7 +540,8 @@ def A20.N1 : SanctionB :=
     --| 부과 요건: 위반 (x 가 제12조 의무를 위반한다), 비밀누설도용 (x 가 직무상 알게 된 비밀 c 를 누설하거나 도용한 행위)
     trigger := fun w x => ((«위반» w x) ∧ (∃ c : Entity, («비밀누설도용» w x c)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한국전력공사법 · L000286.A21.P1 · 과태료 (필수, 기후에너지환경부장관)
 def A21.P1 : SanctionB :=
@@ -557,6 +551,7 @@ def A21.P1 : SanctionB :=
     --| 부과 요건: 명칭사용 (사건 e 에서 행위자 x 가 명칭 c 를 사용한다), 유사명칭 (x 는 한국전력공사 또는 이와 유사한 명칭)
     trigger := fun w x => (∃ e : Entity, ((«명칭사용» w e x) ∧ (∃ b : Entity, ((OT.evaluative "이와 유사한 명칭" "L000286.A21.P1" w b) ∧ Sym.«내용» w e b))))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 end Lawlean.Sym.L000286

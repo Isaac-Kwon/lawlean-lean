@@ -1,0 +1,276 @@
+{
+ "counts": {
+  "typed": 15,
+  "typed_denotes": 1,
+  "typed_generic": 9,
+  "typed_span": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "30일이내",
+   "owner": "A6.N4",
+   "src": "L001458.A6.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "30일이내",
+   "owner": "A6.N5",
+   "src": "L001458.A6.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1억원",
+   "owner": "A10.N1",
+   "src": "L001458.A10.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 100000000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "부품제조자14조3항4호",
+   "owner": "A15.N3",
+   "src": "L001458.A15.P3",
+   "status": "typed",
+   "stem": "부품제조자□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001458.A14.P3.I4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "영업사용자14조3항6호",
+   "owner": "A15.N3",
+   "src": "L001458.A15.P3",
+   "status": "typed",
+   "stem": "영업사용자□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001458.A14.P3.I6"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "취소일부터1년",
+   "owner": "A16.N3",
+   "src": "L001458.A16.P3",
+   "status": "typed",
+   "stem": "취소일부터□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2호대행자",
+   "owner": "A36.N1",
+   "src": "L001458.A36.P1",
+   "status": "typed",
+   "stem": "□대행자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001458.A36.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "지정취소후1년",
+   "owner": "A37.N5",
+   "src": "L001458.A37.P4",
+   "status": "typed",
+   "stem": "지정취소후□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "지정취소후1년",
+   "owner": "A37.N5",
+   "src": "L001458.A37.P4",
+   "status": "typed",
+   "stem": "지정취소후□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "30일이내",
+   "owner": "A39.N4",
+   "src": "L001458.A39.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "30일이내",
+   "owner": "A39.N5",
+   "src": "L001458.A39.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간1년이내",
+   "owner": "A53.N2",
+   "src": "L001458.A53.P2",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기한1년이내",
+   "owner": "A53.N3",
+   "src": "L001458.A53.P3",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제72조위반인증검사",
+   "owner": "A54.N1",
+   "src": "L001458.A54.P1",
+   "status": "typed",
+   "stem": "□위반인증검사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001458.A72"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제72조위반결과입력",
+   "owner": "A54.N1",
+   "src": "L001458.A54.P1",
+   "status": "typed",
+   "stem": "□위반결과입력",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001458.A72"
+    }
+   ]
+  }
+ ]
+}

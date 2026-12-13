@@ -35,7 +35,6 @@ opaque «자료제공» : World → Entity → Entity → Prop
 opaque «재단» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «적용/1» : World → Entity → Prop
-opaque «제1항법률» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «지원/3» : World → Entity → Entity → Entity → Prop
 opaque «지원사건/1» : World → Entity → Prop
@@ -44,6 +43,9 @@ opaque «통지» : World → Entity → Prop
 opaque «파견/1» : World → Entity → Prop
 opaque «행정재정지원/1» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
+
+opaque «□법률» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
 
@@ -195,8 +197,6 @@ opaque «사업자로봄» : World → Entity → Entity → Prop
 
 opaque «공단지원사업시행» : World → Entity → Entity → Entity → Prop
 
-opaque «제17조사업» : World → Entity → Prop
-
 opaque «지원법령» : World → Entity → Entity → Prop
 
 opaque «지원근거규정» : World → Entity → Entity → Prop
@@ -267,13 +267,9 @@ opaque «통일부장관» : World → Entity → Prop
 
 opaque «관계행정기관장» : World → Entity → Prop
 
-opaque «제1항사유» : World → Entity → Prop
-
 opaque «지원조치정함» : World → Entity → Entity → Prop
 def «지원조치정함».delegated : Delegated Unit :=
   { src := "L010451.A12_2.P1", instrument := "대통령령", what := "지원 등 필요한 조치를 정하는 바" }
-
-opaque «제12조의2사유» : World → Entity → Prop
 
 opaque «경영안정» : World → Entity → Entity → Prop
 
@@ -881,7 +877,7 @@ def A12_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 통일부장관 (x 는 통일부장관)
     subject := fun w (x, y, e, c) => («통일부장관» w x)
     --| 조건: 제1항사유 (x 는 제12조의2제1항의 사유), 요청필요인정 (x 가 사유 y 에 대해 필요하다고 인정하는 상태)
-    cond := fun w (x, y, e, c) => ((«제1항사유» w c) ∧ («요청필요인정» w x c))
+    cond := fun w (x, y, e, c) => ((«□사유» (.ref "L010451.A12_2.P1") w c) ∧ («요청필요인정» w x c))
     --| 행위: 경영정상화지원요청 (사건 e 에서 x 가 상대 y 에게 투자기업 경영정상화를 위한 지원을 요청함), 관계행정기관장 (x 는 관계 행정기관의 장)
     act := fun w (x, y, e, c) => (∃ e : Entity, ((«경영정상화지원요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («관계행정기관장» w y))) }
 
@@ -893,7 +889,7 @@ def A12_3.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, y, e, c, a) => («정부» w x)
     --| 조건: 제12조의2사유 (x 는 제12조의2제1항의 사유(남북 당국의 조치로 통행 차단 또는 사업 중단)가 발생한 상태), 투자기업 (x 는 개성공업지구 투자기업), 경영안정 (사건 a 가 개성공업지구 투자기업 x 의 경영 안정을 위한 것)
-    cond := fun w (x, y, e, c, a) => ((«제12조의2사유» w a) ∧ («투자기업» w y) ∧ («경영안정» w a y))
+    cond := fun w (x, y, e, c, a) => ((«□사유» (.ref "L010451.A12_2") w a) ∧ («투자기업» w y) ∧ («경영안정» w a y))
     --| 행위: 지원사건 (사건 e 가 자금 c 를 투자기업 y 에 지원하는 것), 남북협력기금 (남북협력기금법에 따른 남북협력기금), 사용사건 (사건 e 가 진흥기금 c 를 사용하는 것), 진흥기금 (중소기업진흥에 관한 법률에 따른 중소벤처기업창업 및 진흥기금)
     act := fun w (x, y, e, c, a) => ((∃ e c : Entity, ((«지원사건/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («남북협력기금» w c))) ∨ (∃ e c : Entity, ((«사용사건/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ («진흥기금» w c)))) }
 
@@ -1036,7 +1032,7 @@ def A15.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («권한자» w x)
     --| 조건: -
-    cond := fun w (x, y) => (∃ l : Entity, ((«제1항법률» w l) ∧ («적용/1» w l)))
+    cond := fun w (x, y) => (∃ l : Entity, ((«□법률» (.ref "L010451.A15.P1") w l) ∧ («적용/1» w l)))
     --| 행위: 위탁 (e 는 x 가 y 에게 설치를 위탁하는 사건), 관리기관 (x 는 개성공업지구 관리기관), 위탁가능
     act := fun w (x, y) => (∃ e : Entity, ((«위탁/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«관리기관» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ Sym.«내용» w e y ∧ («위탁가능» w x y))) }
 

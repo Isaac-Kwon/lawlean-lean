@@ -56,6 +56,8 @@ opaque Chulipgeomsa1 : World → Entity → Prop
 opaque Hyeopryeokyocheong1 : World → Entity → Prop
 opaque Hyeopyak1 : World → Entity → Prop
 
+opaque SijeongmyeongryeonghoetsuQ : Quantity.Value → World → Entity → Prop
+
 opaque Gisanggwanryeonsangpum : World → Entity → Prop
 
 opaque Jejogonggeup : World → Entity → Entity → Prop
@@ -381,8 +383,6 @@ opaque Myeongryeong : World → Entity → Prop
 opaque Jijeongyogeonmichungjok : World → Entity → Prop
 
 opaque Sijeongmyeongryeong : World → Entity → Entity → Prop
-
-opaque Sijeongmyeongryeonghoetsu1nyeon3hoeisang : World → Entity → Prop
 
 opaque Sijeongihaeng : World → Entity → Prop
 
@@ -870,7 +870,7 @@ def A16.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L011018.A16.P2"
     kind := .permission
     subject := fun w (x, y, e) => (Gisangcheongjang w x)
-    cond := fun w (x, y, e) => ((Gisangjeongbojiwongigwan w y) ∧ (Sijeongmyeongryeonghoetsu1nyeon3hoeisang w y) ∧ ¬ (Sijeongihaeng w y))
+    cond := fun w (x, y, e) => ((Gisangjeongbojiwongigwan w y) ∧ (SijeongmyeongryeonghoetsuQ (.bound .ge (.freq 3 { years := 1 })) w y) ∧ ¬ (Sijeongihaeng w y))
     act := fun w (x, y, e) => (∃ e2 : Entity, ((Jijeongchwiso2 w e2 y) ∧ Sym.Actor w e2 x)) }
 
 def A16.N4 : NormB (Entity × Entity × Entity) :=
@@ -978,49 +978,56 @@ def A26.P1 : SanctionB :=
     subject := fun w x => ((Gisangyebosa w x) ∨ (Gisanggamjeongsa w x))
     trigger := fun w x => (∃ e : Entity, ((Cheongtakbatda w x e) ∧ (Geumpumsusu w x e)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A26.P2.I1 : SanctionB :=
   { src := "L011018.A26.P2.I1", sort := "징역·벌금", imposer := "법원", mandatory := true
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ e : Entity, ¬ (Deungrok2 w x e))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A26.P2.I2 : SanctionB :=
   { src := "L011018.A26.P2.I2", sort := "징역·벌금", imposer := "법원", mandatory := true
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ e : Entity, (Deungrok2 w x e))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A26.P2.I3 : SanctionB :=
   { src := "L011018.A26.P2.I3", sort := "징역·벌금", imposer := "법원", mandatory := true
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ e : Entity, (Myeonheojeungdaeyeo w x e))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A26.P2.I4 : SanctionB :=
   { src := "L011018.A26.P2.I4", sort := "징역·벌금", imposer := "법원", mandatory := true
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ e : Entity, (Myeongchingsayong w x e))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A26.P2.I5 : SanctionB :=
   { src := "L011018.A26.P2.I5", sort := "징역·벌금", imposer := "법원", mandatory := true
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ e : Entity, ((Myeonheojeongjicheobun w x) ∧ (Myeongchingsayong w x e)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A26.P3 : SanctionB :=
   { src := "L011018.A26.P3", sort := "징역·벌금", imposer := "법원", mandatory := true
     subject := fun w x => (Gisanggamjeongsa w x)
     trigger := fun w x => (∃ e : Entity, (Geojitgamjeong w x e))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 def A25 : Deeming :=
   { src := "L011018.A25"

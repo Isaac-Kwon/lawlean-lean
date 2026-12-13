@@ -8,8 +8,6 @@ namespace Lawlean.Sym.L001808
 open Lawlean Lawlean.Sym
 
 opaque «2개업종이상전문공사등록» : World → Entity → Entity → Prop
-opaque «30일이내» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «감리자» : World → Entity → Prop
 opaque «강제철거등조치/1» : World → Entity → Prop
 opaque «개정» : World → Entity → Prop
@@ -50,7 +48,6 @@ opaque «공표/1» : World → Entity → Prop
 opaque «과징금부과/1» : World → Entity → Prop
 opaque «관리/1» : World → Entity → Prop
 opaque «교체요청/4» : World → Entity → Entity → Entity → Entity → Prop
-opaque «국가또는지방자치단체가자본금의100분의50이상출자한법인또는영리목적아닌법인» : World → Entity → Prop
 opaque «국토교통부» : World → Entity → Prop
 opaque «국토교통부령소정사유» : World → Entity → Prop
 opaque «권고/1» : World → Entity → Prop
@@ -59,11 +56,9 @@ opaque «규정제정/1» : World → Entity → Prop
 opaque «금액감소지급» : World → Entity → Entity → Prop
 opaque «금액증액지급» : World → Entity → Entity → Prop
 opaque «기간경과» : World → Entity → Prop
-opaque «기간만료후2년미행사» : World → Entity → Prop
 opaque «기간제척» : World → Entity → Prop
 opaque «기성금» : World → Entity → Prop
 opaque «기준설정/1» : World → Entity → Prop
-opaque «기한15일이내» : World → Entity → Entity → Prop
 opaque «내용변경해지요구/1» : World → Entity → Prop
 opaque «당사자/1» : World → Entity → Prop
 opaque «대금사용금지» : World → Entity → Prop
@@ -220,17 +215,6 @@ opaque «전자대금지급시스템을이용수령» : World → Entity → Pro
 opaque «점검확인/1» : World → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
-opaque «제1항에따라등록하려는자» : World → Entity → Prop
-opaque «제22조제5항해당» : World → Entity → Prop
-opaque «제29조해당» : World → Entity → Prop
-opaque «제2항심사» : World → Entity → Prop
-opaque «제34조제1항» : World → Entity → Prop
-opaque «제34조제8항» : World → Entity → Prop
-opaque «제34조제9항» : World → Entity → Prop
-opaque «제34조해당» : World → Entity → Prop
-opaque «제35조» : World → Entity → Prop
-opaque «제38조해당» : World → Entity → Prop
-opaque «제9항제2호건설공사» : World → Entity → Prop
 opaque «제공/3» : World → Entity → Entity → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제시받음» : World → Entity → Entity → Entity → Prop
@@ -316,6 +300,27 @@ opaque «확인검사/1» : World → Entity → Prop
 opaque «확인받음» : World → Entity → Prop
 opaque «확인필요» : World → Entity → Prop
 opaque «회신» : World → Entity → Prop
+
+opaque «□건설공사» : Quantity.Value → World → Entity → Prop
+opaque «□발주» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□심사» : Quantity.Value → World → Entity → Prop
+opaque «□에따라등록하려는자» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□위반/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반계약» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «국가또는지방자치단체가자본금의□출자한법인또는영리목적아닌법인» : Quantity.Value → World → Entity → Prop
+opaque «기간만료후□미행사» : Quantity.Value → World → Entity → Prop
+opaque «도급금액□» : Quantity.Value → World → Entity → Prop
+opaque «도급금액□과징금» : Quantity.Value → World → Entity → Entity → Prop
+opaque «요청일□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «제출기한□» : Quantity.Value → World → Entity → Prop
+opaque «제한기간□경과» : Quantity.Value → World → Entity → Prop
+opaque «지분취득일□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «지체□» : Quantity.Value → World → Entity → Prop
+
+opaque «제1호사유» : World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -620,8 +625,6 @@ opaque «결격사유해당» : World → Entity → Prop
 
 opaque «등록효력승계» : World → Entity → Entity → Entity → Prop
 
-opaque «제출기한3개월이내» : World → Entity → Prop
-
 opaque «양도하려는자» : World → Entity → Prop
 
 opaque «건설공사를하는업» : World → Entity → Prop
@@ -685,10 +688,6 @@ opaque «수급시공» : World → Entity → Entity → Entity → Prop
 opaque «알선» : World → Entity → Entity → Prop
 
 opaque «공모도급» : World → Entity → Entity → Entity → Prop
-
-opaque «제1항위반» : World → Entity → Prop
-
-opaque «제2항위반» : World → Entity → Prop
 
 opaque «국가기술자격증» : World → Entity → Prop
 
@@ -759,8 +758,6 @@ opaque «보험료비용명시» : World → Entity → Entity → Prop
 opaque «공동도급약정변경요청» : World → Entity → Entity → Prop
 
 opaque «사유서면통보» : World → Entity → Entity → Prop
-
-opaque «요청일10일전» : World → Entity → Entity → Prop
 
 opaque «공공기관외» : World → Entity → Prop
 
@@ -990,8 +987,6 @@ def «대통령령기간».delegated : Delegated Unit :=
 
 opaque «직접시공» : World → Entity → Entity → Prop
 
-opaque «도급금액100억미만» : World → Entity → Prop
-
 opaque «직접시공계획» : World → Entity → Prop
 
 opaque «노무비비율» : World → Entity → Prop
@@ -1019,8 +1014,6 @@ opaque «하도급관리» : World → Entity → Entity → Prop
 opaque «도급받은건설공사» : World → Entity → Entity → Prop
 
 opaque «하도급함» : World → Entity → Entity → Prop
-
-opaque «제29조3항위반계약» : World → Entity → Entity → Prop
 
 opaque «사유명시» : World → Entity → Entity → Prop
 
@@ -1057,8 +1050,6 @@ opaque «하수급인변경요구» : World → Entity → Entity → Entity →
 opaque «제한기간정함» : World → Entity → Prop
 def «제한기간정함».delegated : Delegated Unit :=
   { src := "L001808.A29_3.P1", instrument := "대통령령", what := "하도급 참여제한 기간(2년 이내)" }
-
-opaque «제한기간5년경과» : World → Entity → Prop
 
 opaque «하도급금액미달» : World → Entity → Prop
 def «하도급금액미달».delegated : Delegated Unit :=
@@ -1117,8 +1108,6 @@ opaque «설계도면제공» : World → Entity → Entity → Prop
 opaque «자료제공의무» : World → Entity → Entity → Prop
 
 opaque «관리» : World → Entity → Entity → Prop
-
-opaque «제2항제1호발주» : World → Entity → Prop
 
 opaque «공개방법» : World → Entity → Prop
 def «공개방법».delegated : Delegated Unit :=
@@ -1189,8 +1178,6 @@ opaque «시공부분해당» : World → Entity → Prop
 opaque «직접지급합의» : World → Entity → Entity → Prop
 
 opaque «직접지급확정판결» : World → Entity → Prop
-
-opaque «지체2회이상» : World → Entity → Prop
 
 opaque «지급보증서미교부» : World → Entity → Prop
 
@@ -1492,10 +1479,6 @@ opaque «파산선고복권미필» : World → Entity → Prop
 
 opaque «피성년후견피한정후견» : World → Entity → Prop
 
-opaque «실형집행제외5년» : World → Entity → Prop
-
-opaque «영업정지부정당처분제외5년» : World → Entity → Prop
-
 opaque «운영위원회구성운영사항» : World → Entity → Prop
 def «운영위원회구성운영사항».delegated : Delegated Unit :=
   { src := "L001808.A55_2.P4", instrument := "대통령령", what := "운영위원회의 구성, 기능 및 운영에 필요한 사항" }
@@ -1547,10 +1530,6 @@ opaque «요청에따름» : World → Entity → Entity → Prop
 opaque «세부사항» : World → Entity → Prop
 def «세부사항».delegated : Delegated Unit :=
   { src := "L001808.A58_2.P3", instrument := "대통령령", what := "제1항·제2항 요청 방법·절차·전송방식 등 세부사항" }
-
-opaque «의료법제21조» : World → Entity → Prop
-
-opaque «약사법제30조» : World → Entity → Prop
 
 opaque «공제조합» : World → Entity → Prop
 
@@ -1618,13 +1597,9 @@ opaque «담보권실행» : World → Entity → Entity → Prop
 
 opaque «출자회수양수요구» : World → Entity → Entity → Prop
 
-opaque «탈퇴후2년경과» : World → Entity → Prop
-
 opaque «출자전입단좌» : World → Entity → Prop
 
 opaque «지분취득사유» : World → Entity → Prop
-
-opaque «제1호사유» : World → Entity → Prop
 
 opaque «출자금감소절차» : World → Entity → Entity → Prop
 
@@ -1643,8 +1618,6 @@ opaque «청산금지급» : World → Entity → Entity → Prop
 opaque «지급대상자» : World → Entity → Entity → Prop
 
 opaque «청산금청구권» : World → Entity → Entity → Prop
-
-opaque «지분취득일5년경과» : World → Entity → Entity → Prop
 
 opaque «시효소멸» : World → Entity → Prop
 
@@ -1956,8 +1929,6 @@ opaque «합의» : World → Entity → Entity → Prop
 
 opaque «효력동일재판상화해» : World → Entity → Prop
 
-opaque «15일이내» : World → Entity → Entity → Prop
-
 opaque «결정» : World → Entity → Prop
 
 opaque «신청하다» : World → Entity → Prop
@@ -2072,17 +2043,7 @@ opaque «영업정지갈음과징금» : World → Entity → Entity → Prop
 
 opaque «과징금부과» : World → Entity → Entity → Prop
 
-opaque «과징금상한1억» : World → Entity → Prop
-
-opaque «영업정지기간6개월이내» : World → Entity → Prop
-
-opaque «제82조1항사유» : World → Entity → Entity → Prop
-
 opaque «영업정지명령2» : World → Entity → Entity → Prop
-
-opaque «도급금액30퍼센트과징금» : World → Entity → Entity → Prop
-
-opaque «제82조2항사유» : World → Entity → Entity → Prop
 
 opaque «체납처분징수» : World → Entity → Entity → Prop
 
@@ -2161,8 +2122,6 @@ opaque «위임받은처분» : World → Entity → Prop
 opaque «공공기관대통령령» : World → Entity → Prop
 def «공공기관대통령령».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "제83조의2제3항 통보의무를 지는 공공기관의 범위" }
-
-opaque «38조의2위반» : World → Entity → Entity → Prop
 
 opaque «등록말소영업정지과징금» : World → Entity → Entity → Prop
 
@@ -2787,7 +2746,7 @@ def A9.N2 : NormB (Entity × Entity) :=
   { src := "L001808.A9.P2"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, i) => («제1항에따라등록하려는자» w x)
+    subject := fun w (x, i) => («□에따라등록하려는자» (.ref "L001808.A9.P1") w x)
     --| 조건: 건설업등록 (x 는 건설업 등록의 대상이 되는 건설업 (건설공사를 하는 업))
     cond := fun w (x, i) => ((«건설업등록» w i) ∧ Sym.«대상» w i x)
     --| 행위: 신청 (x 는 법원에 대한 신청), 국토교통부장관 (x 는 국토교통부장관), 신청서 (x 는 국토교통부령으로 정하는 바에 따른 등록 신청)
@@ -2799,7 +2758,7 @@ def A9.N3 : NormB (Entity × Entity) :=
   { src := "L001808.A9.P3"
     kind := .prohibition
     --| 주체: -
-    subject := fun w (x, i) => («국가또는지방자치단체가자본금의100분의50이상출자한법인또는영리목적아닌법인» w x)
+    subject := fun w (x, i) => («국가또는지방자치단체가자본금의□출자한법인또는영리목적아닌법인» (.bound .ge (.ratio (mkRat 50 100))) w x)
     --| 조건: 건설업등록 (x 는 건설업 등록의 대상이 되는 건설업 (건설공사를 하는 업)), 특별규정 (x 는 다른 법률에 등록을 특별히 허용하는 규정)
     cond := fun w (x, i) => ((«건설업등록» w i) ∧ Sym.«대상» w i x ∧ ¬ («특별규정» w x))
     --| 행위: 신청 (x 는 법원에 대한 신청)
@@ -2829,7 +2788,7 @@ def A9_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 등록증등록수첩 (x 는 건설업 등록증 또는 건설업 등록수첩), 기재사항변경 (사건 a 로 기재사항 c 가 변경됨)
     cond := fun w (x, i, a) => ((«등록증등록수첩» w i) ∧ («발급받음» w x i) ∧ («기재사항변경» w a i))
     --| 행위: 변경신청 (사건 e 로 개체 y 의 기재사항 변경을 신청한다), 기한30일 (30일 이내)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«변경신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "30일 이내" "L001808.A9_2.P2" w a e))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«변경신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 건설산업기본법 · L001808.A9_2.P3 · 규범 N3 (permission)
 --| 재발급 절차 국토교통부령 위임
@@ -3027,7 +2986,7 @@ def A17.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 결격사유해당 (x 가 제13조제1항 각 호의 결격사유에 해당함)
     cond := fun w (x, y, e) => («결격사유해당» w x)
     --| 행위: 양도 (x 가 건설업 i 를 다른 사람에게 넘기는 행위), 제출기한3개월이내 (사건 e 가 3개월 이내에 이루어짐)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«양도/3» w e x y) ∧ («제출기한3개월이내» w e))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«양도/3» w e x y) ∧ («제출기한□» (.bound .le (.period { months := 3 })) w e))) }
 
 --| 건설산업기본법 · L001808.A18 · 규범 N1 (obligation)
 --| 국토교통부령 위임 사항은 명시적으로 결속하지 않고 cond 에 둠
@@ -3147,7 +3106,7 @@ def A21.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 누구든지 (x 는 누구든지 (제한 없는 수범자))
     subject := fun w (x, e, k) => («누구든지» w x)
     --| 조건: 제1항위반 (x 는 제1항을 위반한 건설사업자), 제2항위반 (x 는 제2항을 위반한 자)
-    cond := fun w (x, e, k) => (∃ e : Entity, ((«제1항위반» w e) ∨ («제2항위반» w e)))
+    cond := fun w (x, e, k) => (∃ e : Entity, ((«□위반» (.ref "L001808.A21.P1") w e) ∨ («□위반» (.ref "L001808.A21.P2") w e)))
     --| 행위: 알선 (사건 e: 행위자 x 가 제1항·제2항 금지행위를 알선함)
     act := fun w (x, e, k) => (∃ e2 : Entity, ((«알선/1» w e2) ∧ Sym.«행위자» w e2 x)) }
 
@@ -3158,7 +3117,7 @@ def A21.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 건축주 (x 는 건축주 (건축법 L001823.A2.P1.I12 의 정의를 따름))
     subject := fun w (x, y, c) => («건축주» w x)
     --| 조건: 제1항위반 (x 는 제1항을 위반한 건설사업자), 제2항위반 (x 는 제2항을 위반한 자)
-    cond := fun w (x, y, c) => ((«제1항위반» w y) ∨ («제2항위반» w y))
+    cond := fun w (x, y, c) => ((«□위반» (.ref "L001808.A21.P1") w y) ∨ («□위반» (.ref "L001808.A21.P2") w y))
     --| 행위: 공모도급 (사건 e: 건축주 x 가 상대 y 와 공모하여 건설공사 c 를 도급 또는 시공하게 함)
     act := fun w (x, y, c) => (∃ e : Entity, ((«공모도급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c)) }
 
@@ -3284,7 +3243,7 @@ def A22.N11 : NormB (Entity × Entity × Entity) :=
     --| 주체: 건설사업자 (이 법 또는 다른 법률에 따라 등록하고 건설업을 하는 자)
     subject := fun w (x, k, a) => («건설사업자» w x)
     --| 조건: 공동도급약정변경요청 (사건 e 로 약정내용 변경을 요청한다), 요청일10일전 (사건 a 는 사건 e 보다 10일 이상 앞선다)
-    cond := fun w (x, k, a) => (∃ e : Entity, ((«공동도급약정변경요청» w a x) ∧ («요청일10일전» w a e)))
+    cond := fun w (x, k, a) => (∃ e : Entity, ((«공동도급약정변경요청» w a x) ∧ («요청일□전» (.period { days := 10 }) w a e)))
     --| 행위: 사유서면통보 (사건 e 로 사유 k 를 다른 건설사업자에게 서면 통보한다), 건설사업자 (이 법 또는 다른 법률에 따라 등록하고 건설업을 하는 자)
     act := fun w (x, k, a) => (∃ e y : Entity, ((«사유서면통보» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («건설사업자» w y))) }
 
@@ -3300,7 +3259,7 @@ def A22_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 공사대금지급보증 (x 가 y(공사대금)의 지급을 보증하는 행위), 담보제공 (x 가 y 의 담보를 제공하는 행위)
     act := fun w (x, y, i, k) => ((«공사대금지급보증» w x k) ∨ («담보제공» w x k))
     --| 면제: 곤란 (x 가 지급보증·담보제공을 하기 곤란한 상태)
-    exempt := fun w (x, y, i, k) => (∃ d : Entity, ((OT.evaluative "하기 곤란한 경우" "" w x) ∧ («보험공제가입» w y d) ∧ (∃ auto7 : Entity, ((«30일이내» w auto7) ∧ («지급» w x d auto7))))) }
+    exempt := fun w (x, y, i, k) => (∃ d : Entity, ((OT.evaluative "하기 곤란한 경우" "" w x) ∧ («보험공제가입» w y d) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.bound .le (.period { days := 30 }))) ∧ («지급» w x d auto7))))) }
 
 --| 건설산업기본법 · L001808.A22_2.P2 · 규범 N2 (permission)
 def A22_2.N2 : NormB (Entity × Entity × Entity) :=
@@ -3757,7 +3716,7 @@ def A28_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 건설사업자 (이 법 또는 다른 법률에 따라 등록하고 건설업을 하는 자)
     subject := fun w (x, i) => («건설사업자» w x)
     --| 조건: 도급금액100억미만 (x 는 1건 공사 금액이 100억원 이하로서 대통령령 기준 미만인 건설공사), 도급 (x 는 도급계약)
-    cond := fun w (x, i) => ((«도급금액100억미만» w i) ∧ («도급/2» w x i))
+    cond := fun w (x, i) => ((«도급금액□» (.bound .lt (.money 10000000000)) w i) ∧ («도급/2» w x i))
     --| 행위: 직접시공 (사건 e 로 건설사업자 x 가 건설공사 y 를 직접 시공함), 노무비비율
     act := fun w (x, i) => (∃ e : Entity, ((«직접시공/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («노무비비율» w i)))
     --| 면제: 직접시공곤란 (직접 시공하기 곤란한 경우)
@@ -3895,7 +3854,7 @@ def A29_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 수급인 (x 는 도급 y 의 수급인)
     subject := fun w (x, y, c, s) => («수급인/1» w x)
     --| 조건: 제29조3항위반계약 (계약 c 는 하수급인 y 가 제29조제3항을 위반하여 체결한 도급계약), 도급 (x 는 도급계약), 사유명시 (사유 s 를 분명하게 밝힘 (요구의 근거 제시))
-    cond := fun w (x, y, c, s) => ((«제29조3항위반계약» w c y) ∧ («도급» w c) ∧ («사유명시» w s c))
+    cond := fun w (x, y, c, s) => ((«□위반계약» (.ref "L001808.A29.P3") w c y) ∧ («도급» w c) ∧ («사유명시» w s c))
     --| 행위: 내용변경해지요구 (요구 e 는 도급계약 내용의 변경 또는 해지를 구함)
     act := fun w (x, y, c, s) => (∃ e : Entity, ((«내용변경해지요구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c)) }
 
@@ -4009,7 +3968,7 @@ def A29_3.N10 : NormB (Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y) => («국토교통부장관» w x)
     --| 조건: 건설사업자 (이 법 또는 다른 법률에 따라 등록하고 건설업을 하는 자), 제한기간5년경과 (x 에 대해 정보 제공 시점부터 5년이 지났다)
-    cond := fun w (x, y) => ((«건설사업자» w y) ∧ («제한기간5년경과» w y))
+    cond := fun w (x, y) => ((«건설사업자» w y) ∧ («제한기간□경과» (.period { years := 5 }) w y))
     --| 행위: 하도급참여제한 (x 가 공사 y 의 하도급 참여가 제한된다)
     act := fun w (x, y) => ¬ (∃ e : Entity, ((«하도급참여제한» w e y) ∧ Sym.«행위자» w e x)) }
 
@@ -4054,7 +4013,7 @@ def A31.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 발주자 (건설공사를 건설사업자에게 도급하는 자)
     subject := fun w (x, y, i, e0) => («발주자» w x)
     --| 조건: -
-    cond := fun w (x, y, i, e0) => ((«제2항심사» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 i)
+    cond := fun w (x, y, i, e0) => ((«□심사» (.ref "L001808.A31.P2") w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 i)
     --| 행위: 요구 (발주자가 수급인에게 하수급인 또는 계약내용 변경을 요구하는 사건), 수급인 (x 는 도급 y 의 수급인)
     act := fun w (x, y, i, e0) => (∃ e : Entity, ((«요구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («수급인/1» w y) ∧ Sym.«대상» w e i)) }
 
@@ -4183,7 +4142,7 @@ def A31_3.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L001808.A31_3.P3"
     kind := .obligation
     --| 주체: 제2항제1호발주 (x 는 제2항제1호에 해당하는 발주자 (국가·지방자치단체·대통령령 공공기관 발주))
-    subject := fun w (x, y, k) => («제2항제1호발주» w x)
+    subject := fun w (x, y, k) => («□발주» (.ref "L001808.A31_3.P2.I1") w x)
     --| 조건: 하도급공사 (x 는 하도급된 건설공사), 수급인 (x 는 도급 y 의 수급인)
     cond := fun w (x, y, k) => ((«하도급공사» w k) ∧ («발주» w x k) ∧ («수급인» w y k))
     --| 행위: 관리 (발주자 x 가 수급인 y 의 자료제공 의무 이행을 관리한다), 자료제공의무 (수급인 y 가 하도급 부분에 대해 부담하는 자료제공 의무)
@@ -4233,7 +4192,7 @@ def A32.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용 (x 규정 y 를 공제조합에 맞게 준용한다)
-    act := fun w x => ((∃ auto16 : Entity, ((«제34조제1항» w auto16) ∧ («준용» w x auto16))) ∧ (∃ auto17 : Entity, ((«제34조제8항» w auto17) ∧ («준용» w x auto17))) ∧ (∃ auto18 : Entity, ((«제34조제9항» w auto18) ∧ («준용» w x auto18))) ∧ (∃ auto19 : Entity, ((«제35조» w auto19) ∧ («준용» w x auto19))))
+    act := fun w x => ((∃ auto16 : Entity, ((Quantity.denotes w auto16 (.ref "L001808.A34.P1")) ∧ («준용» w x auto16))) ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.ref "L001808.A34.P8")) ∧ («준용» w x auto17))) ∧ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.ref "L001808.A34.P9")) ∧ («준용» w x auto18))) ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.ref "L001808.A35")) ∧ («준용» w x auto19))))
     --| 면제: -
     exempt := fun w x => False }
 
@@ -4259,7 +4218,7 @@ def A34.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, c, e) => ((«받음» w e c) ∧ Sym.«행위자» w e x ∧ ((«준공금» w c) ∨ («기성금» w c)))
     --| 행위: 하수급인
-    act := fun w (x, y, c, e) => (∃ e2 : Entity, ((«지급/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 c ∧ («하수급인» w y) ∧ («현금» w e2) ∧ («기한15일이내» w e e2))) }
+    act := fun w (x, y, c, e) => (∃ e2 : Entity, ((«지급/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 c ∧ («하수급인» w y) ∧ («현금» w e2) ∧ (Quantity.span .le ({ days := 15 }) w e e2))) }
 
 --| 건설산업기본법 · L001808.A34.P2 · 규범 N2 (obligation)
 --| 단서는 exempt 로 표현
@@ -4295,7 +4254,7 @@ def A34.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, c, e) => ((«받음» w e c) ∧ («선급금» w c) ∧ Sym.«행위자» w e x)
     --| 행위: 하수급인
-    act := fun w (x, y, c, e) => (∃ e2 : Entity, ((«지급/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 c ∧ («하수급인» w y) ∧ («기한15일이내» w e e2))) }
+    act := fun w (x, y, c, e) => (∃ e2 : Entity, ((«지급/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 c ∧ («하수급인» w y) ∧ (Quantity.span .le ({ days := 15 }) w e e2))) }
 
 --| 건설산업기본법 · L001808.A34.P4 · 규범 N5 (permission)
 def A34.N5 : NormB (Entity × Entity × Entity × Entity) :=
@@ -4426,7 +4385,7 @@ def A34.N16 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지방자치단체장 (x 는 지방자치단체의 장)
     subject := fun w (x, c, e) => («지방자치단체장» w x)
     --| 조건: -
-    cond := fun w (x, c, e) => ((«제9항제2호건설공사» w e) ∧ («전자대금지급시스템을이용수령» w e))
+    cond := fun w (x, c, e) => ((«□건설공사» (.ref "L001808.A34.P9.I2") w e) ∧ («전자대금지급시스템을이용수령» w e))
     --| 행위: -
     act := fun w (x, c, e) => (∃ e2 : Entity, ((«지방자치단체장지원» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c)) }
 
@@ -4476,7 +4435,7 @@ def A35.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 발주자 (건설공사를 건설사업자에게 도급하는 자)
     subject := fun w (x, i, y) => («발주자» w x)
     --| 조건: 시공부분해당 (대금 i 가 하수급인이 시공한 부분에 해당한다), 직접지급합의 (발주자와 수급인 등이 하도급대금의 직접 지급을 합의함), 직접지급확정판결 (하수급인이 시공부분 대금지급을 명하는 확정판결을 받음), 지체2회이상 (수급인이 제34조제1항 지급을 2회 이상 지체함), 수급인 (x 는 도급 y 의 수급인), 직접지급요청 (하수급인 y 가 발주자 x 에게 직접 지급을 요청함), 지급불능사유 (수급인의 지급정지·파산·등록취소 등 지급불능 사유), 지급보증서미교부 (수급인이 정당한 사유 없이 하도급대금 지급보증서를 주지 않음)
-    cond := fun w (x, i, y) => ((«하도급대금» w i) ∧ («시공부분해당» w i) ∧ ((«직접지급합의» w x y) ∨ («직접지급확정판결» w y) ∨ ((∃ auto20 : Entity, ((«수급인/1» w auto20) ∧ («지체2회이상» w auto20))) ∧ («직접지급요청» w y x)) ∨ ((∃ auto21 : Entity, ((«수급인/1» w auto21) ∧ (OT.evaluative "지급정지·파산 등 수급인이 하도급대금을 지급할 수 없게 된 사유" "L001808.A35.P2.I4" w auto21))) ∧ («직접지급요청» w y x)) ∨ ((∃ auto22 : Entity, ((«수급인/1» w auto22) ∧ («지급보증서미교부» w auto22))) ∧ («직접지급요청» w y x))))
+    cond := fun w (x, i, y) => ((«하도급대금» w i) ∧ («시공부분해당» w i) ∧ ((«직접지급합의» w x y) ∨ («직접지급확정판결» w y) ∨ ((∃ auto20 : Entity, ((«수급인/1» w auto20) ∧ («지체□» (.bound .ge (.count 2 "회")) w auto20))) ∧ («직접지급요청» w y x)) ∨ ((∃ auto21 : Entity, ((«수급인/1» w auto21) ∧ (OT.evaluative "지급정지·파산 등 수급인이 하도급대금을 지급할 수 없게 된 사유" "L001808.A35.P2.I4" w auto21))) ∧ («직접지급요청» w y x)) ∨ ((∃ auto22 : Entity, ((«수급인/1» w auto22) ∧ («지급보증서미교부» w auto22))) ∧ («직접지급요청» w y x))))
     --| 행위: 직접지급가능 (발주자 x 가 하도급대금 i 를 하수급인에게 직접 지급할 수 있다)
     act := fun w (x, i, y) => (∃ e : Entity, ((«직접지급가능» w x i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i)) }
 
@@ -4711,7 +4670,7 @@ def A38_4.N1 : NormB (Entity × Entity) :=
     --| 주체: 누구든지 (x 는 누구든지 (제한 없는 수범자))
     subject := fun w (x, c) => («누구든지» w x)
     --| 조건: 신고사항 (x 는 제1항 각 호에 해당하여 신고할 수 있는 사항), 제외사건 (x 는 공정거래위원회에 신고되어 신고 대상에서 제외되는 사건)
-    cond := fun w (x, c) => ((«신고사항» w c) ∧ («제22조제5항해당» w c) ∧ ¬ («제외사건» w c))
+    cond := fun w (x, c) => ((«신고사항» w c) ∧ («□해당» (.ref "L001808.A22.P5") w c) ∧ ¬ («제외사건» w c))
     --| 행위: 신고 (사건 e 로 개체 x 가 사항 c 를 국토교통부장관에게 신고한다), 국토교통부장관 (x 는 국토교통부장관)
     act := fun w (x, c) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto26 : Entity, ((«국토교통부장관» w auto26) ∧ Sym.«상대방» w e auto26)) ∧ Sym.«내용» w e c)) }
 
@@ -4723,7 +4682,7 @@ def A38_4.N2 : NormB (Entity × Entity) :=
     --| 주체: 누구든지 (x 는 누구든지 (제한 없는 수범자))
     subject := fun w (x, c) => («누구든지» w x)
     --| 조건: 신고사항 (x 는 제1항 각 호에 해당하여 신고할 수 있는 사항), 제외사건 (x 는 공정거래위원회에 신고되어 신고 대상에서 제외되는 사건)
-    cond := fun w (x, c) => ((«신고사항» w c) ∧ («제29조해당» w c) ∧ ¬ («제외사건» w c))
+    cond := fun w (x, c) => ((«신고사항» w c) ∧ («□해당» (.ref "L001808.A29") w c) ∧ ¬ («제외사건» w c))
     --| 행위: 신고 (사건 e 로 개체 x 가 사항 c 를 국토교통부장관에게 신고한다), 국토교통부장관 (x 는 국토교통부장관)
     act := fun w (x, c) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto27 : Entity, ((«국토교통부장관» w auto27) ∧ Sym.«상대방» w e auto27)) ∧ Sym.«내용» w e c)) }
 
@@ -4735,7 +4694,7 @@ def A38_4.N3 : NormB (Entity × Entity) :=
     --| 주체: 누구든지 (x 는 누구든지 (제한 없는 수범자))
     subject := fun w (x, c) => («누구든지» w x)
     --| 조건: 신고사항 (x 는 제1항 각 호에 해당하여 신고할 수 있는 사항), 제외사건 (x 는 공정거래위원회에 신고되어 신고 대상에서 제외되는 사건)
-    cond := fun w (x, c) => ((«신고사항» w c) ∧ («제34조해당» w c) ∧ ¬ («제외사건» w c))
+    cond := fun w (x, c) => ((«신고사항» w c) ∧ («□해당» (.ref "L001808.A34") w c) ∧ ¬ («제외사건» w c))
     --| 행위: 신고 (사건 e 로 개체 x 가 사항 c 를 국토교통부장관에게 신고한다), 국토교통부장관 (x 는 국토교통부장관)
     act := fun w (x, c) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto28 : Entity, ((«국토교통부장관» w auto28) ∧ Sym.«상대방» w e auto28)) ∧ Sym.«내용» w e c)) }
 
@@ -4747,7 +4706,7 @@ def A38_4.N4 : NormB (Entity × Entity) :=
     --| 주체: 누구든지 (x 는 누구든지 (제한 없는 수범자))
     subject := fun w (x, c) => («누구든지» w x)
     --| 조건: 신고사항 (x 는 제1항 각 호에 해당하여 신고할 수 있는 사항), 제외사건 (x 는 공정거래위원회에 신고되어 신고 대상에서 제외되는 사건)
-    cond := fun w (x, c) => ((«신고사항» w c) ∧ («제38조해당» w c) ∧ ¬ («제외사건» w c))
+    cond := fun w (x, c) => ((«신고사항» w c) ∧ («□해당» (.ref "L001808.A38") w c) ∧ ¬ («제외사건» w c))
     --| 행위: 신고 (사건 e 로 개체 x 가 사항 c 를 국토교통부장관에게 신고한다), 국토교통부장관 (x 는 국토교통부장관)
     act := fun w (x, c) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto29 : Entity, ((«국토교통부장관» w auto29) ∧ Sym.«상대방» w e auto29)) ∧ Sym.«내용» w e c)) }
 
@@ -5456,7 +5415,7 @@ def A60.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 조합원 (x 는 조합 y 의 조합원)
     subject := fun w (x, y, e) => («조합원/1» w x)
     --| 조건: 지분취득일5년경과 (x 가 지분 y 를 취득한 날부터 5년간 행사하지 아니함)
-    cond := fun w (x, y, e) => ((«지분취득» w e) ∧ Sym.«행위자» w e y ∧ («지분취득일5년경과» w x e) ∧ ¬ («행사» w x))
+    cond := fun w (x, y, e) => ((«지분취득» w e) ∧ Sym.«행위자» w e y ∧ («지분취득일□경과» (.period { years := 5 }) w x e) ∧ ¬ («행사» w x))
     --| 행위: 시효소멸 (x 가 시효로 인하여 소멸함), 청산금청구권 (x 가 가지는 청산금 청구권 (지분 y 취득 관련))
     act := fun w (x, y, e) => ((«시효소멸» w y) ∧ («청산금청구권» w x y)) }
 
@@ -5799,7 +5758,7 @@ def A67.N5 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, g) => (∃ g : Entity, ((«보증금권리» w g) ∧ («보유» w x g)))
     --| 행위: 보증금권리소멸 (보증채권자 x 의 보증금 권리 y 가 보증기간 만료일부터 2년간 행사되지 아니하여 소멸함)
-    act := fun w (x, g) => (∃ e : Entity, ((«보증금권리소멸/3» w e x g) ∧ («기간만료후2년미행사» w e))) }
+    act := fun w (x, g) => (∃ e : Entity, ((«보증금권리소멸/3» w e x g) ∧ («기간만료후□미행사» (.period { years := 2 }) w e))) }
 
 --| 건설산업기본법 · L001808.A68 · 규범 N1 (declaration)
 --| 상법 주식회사 계산 규정 준용도 같은 조문 내 동일 구조; 두 준용을 하나의 규범으로 묶음 (mutatis)
@@ -5972,7 +5931,7 @@ def A70.N5 : NormB (Entity) :=
     --| 조건: 공무원아님 (x 는 공무원이 아닌 위원)
     cond := fun w x => («공무원아님» w x)
     --| 행위: 임기 (x 의 임기는 y), 연임 (x 는 연임할 수 있다)
-    act := fun w x => ((∃ auto39 : Entity, ((«3년» w auto39) ∧ («임기» w x auto39))) ∧ («연임» w x)) }
+    act := fun w x => ((∃ auto39 : Entity, ((Quantity.denotes w auto39 (.period { years := 3 })) ∧ («임기» w x auto39))) ∧ («연임» w x)) }
 
 --| 건설산업기본법 · L001808.A70.P5 · 규범 N6 (constitutive)
 def A70.N6 : NormB (Entity × Entity) :=
@@ -6087,7 +6046,7 @@ def A74.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 분쟁조정신청 (x 는 제69조제3항에 따라 분쟁 조정을 신청하는 자)
     cond := fun w (x, a, i) => ((«분쟁조정신청» w a) ∧ Sym.«행위자» w i x ∧ Sym.«대상» w i a)
     --| 행위: 심사 (발주자가 하수급인 시공능력 및 계약내용 적정성을 심사하는 사건), 60일이내 (60일 이내), 작성 (사건 e 에서 조정부가 조정안 c 를 작성함), 조정안 (x 는 조정안)
-    act := fun w (x, a, i) => (∃ e : Entity, ((«심사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (Sym.timely "60일 이내" "L001808.A74.P1" w a e) ∧ (∃ e2 y : Entity, ((«작성/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ («조정안» w y)))))
+    act := fun w (x, a, i) => (∃ e : Entity, ((«심사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (Quantity.span .le ({ days := 60 }) w a e) ∧ (∃ e2 y : Entity, ((«작성/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ («조정안» w y)))))
     --| 면제: 정당한사유 (x 가 y 에 따르지 않을 정당한 사유), 기간연장 (e 는 기간 g 를 연장함)
     exempt := fun w (x, a, i) => (∃ g : Entity, ((OT.evaluative "정당한 사유" "L001808" w g) ∧ («기간연장» w g x))) }
 
@@ -6207,7 +6166,7 @@ def A78.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 조정안 (x 는 조정안)
     cond := fun w (y, c, x, a) => ((«조정안» w c) ∧ («제시받음» w y c a))
     --| 행위: 통보 (e 는 사항 c 를 통보함), 15일이내 (사건 a 로부터 사건 e 까지 15일 이내)
-    act := fun w (y, c, x, a) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c ∧ («15일이내» w a e))) }
+    act := fun w (y, c, x, a) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 15 }) w a e))) }
 
 --| 건설산업기본법 · L001808.A78.P3 · 규범 N3 (obligation)
 def A78.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -6330,7 +6289,7 @@ def A82.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y, k) => («국토교통부장관» w x)
     --| 조건: 건설사업자 (이 법 또는 다른 법률에 따라 등록하고 건설업을 하는 자), 제82조1항사유 (건설사업자 x 가 제1항 사유 k 에 해당함)
-    cond := fun w (x, y, k) => (∃ b : Entity, ((«건설사업자» w y) ∧ («제82조1항사유» w y k)))
+    cond := fun w (x, y, k) => (∃ b : Entity, ((«건설사업자» w y) ∧ («□사유» (.ref "L001808.A82.P1") w y k)))
     --| 행위: 영업정지명령 (x 가 y 에게 영업정지를 명한 행위 (제82조제1항제5호)), 영업정지갈음과징금 (x 가 y 에게 영업정지를 갈음하여 과징금을 부과한다)
     act := fun w (x, y, k) => ((«영업정지명령» w x y) ∨ («영업정지갈음과징금» w x y)) }
 
@@ -6342,9 +6301,9 @@ def A82.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y, k) => («국토교통부장관» w x)
     --| 조건: 건설사업자 (이 법 또는 다른 법률에 따라 등록하고 건설업을 하는 자), 제82조2항사유 (건설사업자 x 가 제2항 사유 k 에 해당함)
-    cond := fun w (x, y, k) => (∃ b : Entity, ((«건설사업자» w y) ∧ («제82조2항사유» w y k)))
+    cond := fun w (x, y, k) => (∃ b : Entity, ((«건설사업자» w y) ∧ («□사유» (.ref "L001808.A82.P2") w y k)))
     --| 행위: 영업정지명령2 (x 가 y 에게 1년 이내 영업정지를 명한다), 도급금액30퍼센트과징금 (x 가 y 에 도급금액의 30퍼센트 이하 과징금을 부과한다)
-    act := fun w (x, y, k) => ((«영업정지명령2» w x y) ∨ («도급금액30퍼센트과징금» w x y)) }
+    act := fun w (x, y, k) => ((«영업정지명령2» w x y) ∨ («도급금액□과징금» (.ratio (mkRat 30 100)) w x y)) }
 
 --| 건설산업기본법 · L001808.A82.P3 · 규범 N3 (obligation)
 def A82.N3 : NormB (Entity × Entity) :=
@@ -6403,7 +6362,7 @@ def A83_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가기관 (x 는 국가기관), 지방자치단체 (x 는 지방자치단체), 공공기관대통령령
     subject := fun w (x, y, k) => ((«국가기관» w x) ∨ («지방자치단체» w x) ∨ («공공기관대통령령» w x))
     --| 조건: 38조의2위반 (x 가 제38조의2를 위반함 (사건 e))
-    cond := fun w (x, y, k) => («38조의2위반» w x k)
+    cond := fun w (x, y, k) => («□위반/1.2» (.ref "L001808.A38_2") w x k)
     --| 행위: 통보 (e 는 사항 c 를 통보함), 등록관청 (관청 g 는 건설사업자 y 의 등록관청이다), 등록말소영업정지과징금 (등록관청 x 가 제82조의2에 따라 y 에 대해 영업정지·과징금·등록말소를 할 수 있음)
     act := fun w (x, y, k) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto44 : Entity, ((«등록관청/1» w auto44) ∧ Sym.«상대방» w e auto44)) ∧ Sym.«내용» w e k ∧ (∃ auto45 : Entity, ((«등록관청/1» w auto45) ∧ («등록말소영업정지과징금» w auto45 y))))) }
 
@@ -6475,7 +6434,7 @@ def A85_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 건설사업자 (이 법 또는 다른 법률에 따라 등록하고 건설업을 하는 자)
     subject := fun w (x, y, k, a) => («건설사업자» w x)
     --| 조건: 등록말소 (x 는 건설업 등록 말소 처분), 폐업신고 (e 는 폐업 신고 사건), 재등록 (x 가 말소 후 6개월 이내 건설사업자로 다시 등록했다 (y 는 말소 전 건설사업자)), 6개월이내 (6개월 이내), 동일업종 (x 가 재등록한 업종이 말소 당시 업종과 같다), 중복업종 (x 가 재등록한 업종이 말소 당시 업종과 업무내용이 일부 중복된다), 대통령령정함
-    cond := fun w (x, y, k, a) => ((«등록말소» w y) ∧ («폐업신고/2» w a y) ∧ («재등록» w x y) ∧ (Sym.evaluative2 "6개월 이내" "L001808.A85_2.P1" w a x) ∧ ((«동일업종» w x y) ∨ ((«중복업종» w x y) ∧ («대통령령정함» w x))))
+    cond := fun w (x, y, k, a) => ((«등록말소» w y) ∧ («폐업신고/2» w a y) ∧ («재등록» w x y) ∧ (Quantity.span .le ({ months := 6 }) w a x) ∧ ((«동일업종» w x y) ∨ ((«중복업종» w x y) ∧ («대통령령정함» w x))))
     --| 행위: 지위승계 (x 가 사건 e 에서 폐업 전 건설사업자 y 의 지위를 승계한다)
     act := fun w (x, y, k, a) => («지위승계» w x y) }
 
@@ -6755,7 +6714,8 @@ def A93.P2 : SanctionB :=
     --| 부과 요건: 죄범 (사람 x 가 죄 k 를 범함), 사망또는상해 (사건 e 로 사람 y 가 죽거나 다침)
     trigger := fun w x => (∃ k : Entity, ((«죄범» w x k) ∧ («사망또는상해» w k x)))
     capOk := fun w x m => (True → m ≤ 3)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 건설산업기본법 · L001808.A94.P1 · 형벌 (필수, 법원)
 def A94.P1 : SanctionB :=
@@ -6765,7 +6725,8 @@ def A94.P1 : SanctionB :=
     --| 부과 요건: 업무상과실 (x 는 업무상 과실을 범한 자), 죄범 (사람 x 가 죄 k 를 범함)
     trigger := fun w x => (∀ x k : Entity, (((«업무상과실» w x) ∧ («죄범» w x k)) → True))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 건설산업기본법 · L001808.A94.P2 · 형벌 (필수, 법원)
 def A94.P2 : SanctionB :=
@@ -6775,7 +6736,8 @@ def A94.P2 : SanctionB :=
     --| 부과 요건: 업무상과실 (x 는 업무상 과실을 범한 자), 죄범 (사람 x 가 죄 k 를 범함), 사람죽거나다치게함 (사건 e 로 사람 y 가 죽거나 다침)
     trigger := fun w x => (∃ e : Entity, (∀ x k y : Entity, (((«업무상과실» w x) ∧ («죄범» w x k) ∧ («사람죽거나다치게함» w e y)) → True)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 건설산업기본법 · L001808.A95_2.I1 · 형벌 (필수, 법원)
 def A95_2.I1 : SanctionB :=
@@ -6785,7 +6747,8 @@ def A95_2.I1 : SanctionB :=
     --| 부과 요건: 부정등록 (x 가 부정한 방법으로 건설업 등록을 한 사실)
     trigger := fun w x => (∃ y : Entity, («부정등록» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 건설산업기본법 · L001808.A95_2.I2 · 형벌 (필수, 법원)
 def A95_2.I2 : SanctionB :=
@@ -6795,7 +6758,8 @@ def A95_2.I2 : SanctionB :=
     --| 부과 요건: 성명상호사용 (x 가 y 의 성명이나 상호를 사용하여 공사 z 를 수급 또는 시공하게 한다), 등록증대여 (x 가 건설업 등록증이나 등록수첩 y 를 빌려준다)
     trigger := fun w x => (∃ z : Entity, (∃ y : Entity, ((«성명상호사용» w x y z) ∧ («등록증대여» w x y))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 건설산업기본법 · L001808.A95_2.I3 · 형벌 (필수, 법원)
 def A95_2.I3 : SanctionB :=
@@ -6805,7 +6769,8 @@ def A95_2.I3 : SanctionB :=
     --| 부과 요건: 명의대여알선 (x 가 y 의 성명이나 상호 사용 또는 등록증 대여를 알선한다)
     trigger := fun w x => (∃ y : Entity, («명의대여알선» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 건설산업기본법 · L001808.A95_2.I4 · 형벌 (필수, 법원)
 def A95_2.I4 : SanctionB :=
@@ -6815,7 +6780,8 @@ def A95_2.I4 : SanctionB :=
     --| 부과 요건: 공모도급 (사건 e: 건축주 x 가 상대 y 와 공모하여 건설공사 c 를 도급 또는 시공하게 함)
     trigger := fun w x => (∃ y : Entity, («공모도급/2» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 건설산업기본법 · L001808.A95_2.I5 · 형벌 (필수, 법원)
 def A95_2.I5 : SanctionB :=
@@ -6825,7 +6791,8 @@ def A95_2.I5 : SanctionB :=
     --| 부과 요건: 부정청탁 (x 가 y 에 관한 부정한 청탁을 받거나 한다), 재산이익수수 (x 가 y 를 취득하거나 제공한다)
     trigger := fun w x => (∃ y : Entity, ((«부정청탁» w x y) ∨ («재산이익수수» w x y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 건설산업기본법 · L001808.A96 · 형벌 (필수, 법원)
 def A96 : SanctionB :=
@@ -6845,7 +6812,8 @@ def A97.I1 : SanctionB :=
     --| 부과 요건: 표시광고제한위반 (x 가 제11조에 따른 표시ㆍ광고의 제한을 위반함)
     trigger := fun w x => («표시광고제한위반» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 건설산업기본법 · L001808.A97.I2 · 형벌 (필수, 법원)
 def A97.I2 : SanctionB :=
@@ -6855,7 +6823,8 @@ def A97.I2 : SanctionB :=
     --| 부과 요건: 거짓제출 (x 가 실적·보유현황·재무상태 자료 y 를 거짓으로 제출함)
     trigger := fun w x => (∃ y : Entity, («거짓제출» w x y))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 건설산업기본법 · L001808.A97.I3 · 형벌 (필수, 법원)
 def A97.I3 : SanctionB :=
@@ -6865,7 +6834,8 @@ def A97.I3 : SanctionB :=
     --| 부과 요건: 건설사업관리거짓제출 (x 가 건설사업관리 실적·인력·재무상태 자료 y 를 거짓으로 제출함)
     trigger := fun w x => (∃ y : Entity, («건설사업관리거짓제출» w x y))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 건설산업기본법 · L001808.A97.I4 · 형벌 (필수, 법원)
 def A97.I4 : SanctionB :=
@@ -6875,7 +6845,8 @@ def A97.I4 : SanctionB :=
     --| 부과 요건: 현장배치미이행 (x 가 건설현장 y 에 건설기술인을 배치하지 아니함)
     trigger := fun w x => (∃ y : Entity, («현장배치미이행» w x y))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 건설산업기본법 · L001808.A98_2 · 과태료 (필수, 행정청)
 def A98_2 : SanctionB :=
@@ -6895,7 +6866,8 @@ def A98_2.I2 : SanctionB :=
     --| 부과 요건: 전자대금미이용지급 (x 가 전자대금지급시스템을 이용하지 아니하고 공사대금을 지급함)
     trigger := fun w x => («전자대금미이용지급» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 20000000)))] }
 
 --| 건설산업기본법 · L001808.A98_2.I3 · 과태료 (필수, 행정청)
 def A98_2.I3 : SanctionB :=
@@ -6905,7 +6877,8 @@ def A98_2.I3 : SanctionB :=
     --| 부과 요건: 명령미이행 (x 가 제65조의2제3항에 따른 명령을 이행하지 아니함)
     trigger := fun w x => («명령미이행» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 20000000)))] }
 
 --| 건설산업기본법 · L001808.A100.I1 · 과태료 (필수, 국토교통부장관)
 def A100.I1 : SanctionB :=
@@ -6915,7 +6888,8 @@ def A100.I1 : SanctionB :=
     --| 부과 요건: 기재사항변경신청미이행 (x 가 기재 사항 변경신청을 정하여진 기간에 하지 아니함)
     trigger := fun w x => («기재사항변경신청미이행» w x)
     capOk := fun w x m => (True → m ≤ 500000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 500000)))] }
 
 --| 건설산업기본법 · L001808.A100.I2 · 과태료 (필수, 국토교통부장관)
 def A100.I2 : SanctionB :=
@@ -6925,7 +6899,8 @@ def A100.I2 : SanctionB :=
     --| 부과 요건: 현장이탈 (x 가 건설공사 현장을 승낙 없이 정당한 사유 없이 이탈함)
     trigger := fun w x => («현장이탈» w x)
     capOk := fun w x m => (True → m ≤ 500000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 500000)))] }
 
 --| 건설산업기본법 · L001808.A100.I3 · 과태료 (필수, 국토교통부장관)
 def A100.I3 : SanctionB :=
@@ -6935,7 +6910,8 @@ def A100.I3 : SanctionB :=
     --| 부과 요건: 보고게을리 (x 가 제49조제1항에 따른 보고를 게을리 함)
     trigger := fun w x => («보고게을리» w x)
     capOk := fun w x m => (True → m ≤ 500000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 500000)))] }
 
 --| 건설산업기본법 · L001808.A100.I4 · 과태료 (필수, 국토교통부장관)
 def A100.I4 : SanctionB :=
@@ -6945,7 +6921,8 @@ def A100.I4 : SanctionB :=
     --| 부과 요건: 시정지시미이행 (x 가 제81조제8호 사유로 인한 시정명령이나 지시에 따르지 아니함)
     trigger := fun w x => («시정지시미이행» w x)
     capOk := fun w x m => (True → m ≤ 500000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 500000)))] }
 
 --| 건설산업기본법 · L001808.A16.P3.I3 · 간주 «등록기준 충족»
 def A16.P3.deem : Deeming :=

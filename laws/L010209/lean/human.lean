@@ -37,7 +37,6 @@ opaque «재건축부담금납부징수규정» : World → Entity → Prop
 opaque «재건축부담금부과/3» : World → Entity → Entity → Entity → Prop
 opaque «재건축부담금통지» : World → Entity → Prop
 opaque «적용» : World → Entity → Prop
-opaque «제11조적용» : World → Entity → Prop
 opaque «제출내역서/1» : World → Entity → Prop
 opaque «조사산정/2» : World → Entity → Entity → Prop
 opaque «조합원/1» : World → Entity → Prop
@@ -51,6 +50,8 @@ opaque «통계작성/2» : World → Entity → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «통지» : World → Entity → Prop
 opaque «합산» : World → Entity → Entity → Prop
+
+opaque «□적용» : Quantity.Value → World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
 
@@ -634,7 +635,7 @@ def A13.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 양도세액계상 (사건 e 는 양도세액 중 부과개시시점부터 양도시점까지 상당 세액을 개발비용에 계상하는 행위이다)
     act := fun w (x, i, k, e) => (∃ e : Entity, ((«양도세액계상/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k))
     --| 면제: -
-    exempt := fun w (x, i, k, e) => ¬ («제11조적용» w x) }
+    exempt := fun w (x, i, k, e) => ¬ («□적용» (.ref "L010209.A11") w x) }
 
 --| 재건축초과이익 환수에 관한 법률 · L010209.A13.P1 · 규범 N2 (obligation)
 --| N1 에 따라 공제받고자 하는 경우

@@ -28,6 +28,8 @@ opaque «제출/1» : World → Entity → Prop
 opaque «지급» : World → Entity → Prop
 opaque «출연/1» : World → Entity → Prop
 
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+
 opaque «국립대학병원» : World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Entity → Prop
@@ -208,13 +210,9 @@ opaque «총장» : World → Entity → Prop
 
 opaque «요청» : World → Entity → Entity → Prop
 
-opaque «제8조사업» : World → Entity → Prop
-
 opaque «직무보수사항» : World → Entity → Prop
 def «직무보수사항».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "관련대학 교육공무원의 대학병원 겸직 직무 및 보수 등에 관한 사항" }
-
-opaque «국가공무원법64조» : World → Entity → Prop
 
 opaque «정부» : World → Entity → Prop
 
@@ -299,8 +297,6 @@ opaque «업무» : World → Entity → Prop
 opaque «보고요구» : World → Entity → Entity → Prop
 
 opaque «서류제출요구» : World → Entity → Entity → Prop
-
-opaque «제7조위반» : World → Entity → Prop
 
 opaque «과태료부과» : World → Entity → Entity → Prop
 
@@ -583,7 +579,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 교육공무원 (x 는 관련대학에 근무하는 교육공무원)
     subject := fun w (x, i, s) => («교육공무원» w x)
     --| 조건: 관련대학 (x 는 관련대학), 사업수행필요 (사업 s 를 하기 위하여 필요한 상태 (x 는 대학병원)), 제8조사업 (x 는 대학병원의 제8조 사업)
-    cond := fun w (x, i, s) => ((«관련대학» w x) ∧ («사업수행필요» w i s) ∧ («제8조사업» w s))
+    cond := fun w (x, i, s) => ((«관련대학» w x) ∧ («사업수행필요» w i s) ∧ («□사업» (.ref "L000874.A8") w s))
     --| 행위: 직무겸직 (x 가 대학병원의 직무를 겸하는 사실 (y 는 대학병원))
     act := fun w (x, i, s) => («직무겸직» w x i)
     --| 면제: -
@@ -730,6 +726,7 @@ def A25.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A7.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L000874

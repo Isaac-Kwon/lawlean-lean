@@ -28,6 +28,10 @@ opaque «통계작성관리/1» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «□외용어» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «기간□마다» : Quantity.Value → World → Entity → Prop
+
 opaque «국가» : World → Entity → Prop
 
 opaque «육성목적» : World → Entity → Entity → Prop
@@ -65,8 +69,6 @@ opaque «항만기술산업관련사업영위자» : World → Entity → Prop
 opaque «대통령령위임자» : World → Entity → Prop
 def «대통령령위임자».delegated : Delegated Unit :=
   { src := "L014600.A2.P1.I3", instrument := "대통령령", what := "항만기술산업사업자에 해당하는 자의 범위" }
-
-opaque «제1항외용어» : World → Entity → Prop
 
 opaque «특별정의배제» : World → Entity → Prop
 
@@ -131,8 +133,6 @@ def «부수사항».delegated : Delegated Unit :=
   { src := "L014600.A5.P6", instrument := "대통령령", what := "육성계획·시행계획의 수립·시행 등에 필요한 사항" }
 
 opaque «항만기술산업육성» : World → Entity → Prop
-
-opaque «기간5년마다» : World → Entity → Prop
 
 opaque «기반조성» : World → Entity → Prop
 
@@ -205,8 +205,6 @@ opaque «거짓부정지정사유» : World → Entity → Entity → Prop
 opaque «교육과정극불량» : World → Entity → Prop
 
 opaque «업무불이행» : World → Entity → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Prop
 
 opaque «양성기관지정» : World → Entity → Prop
 
@@ -392,7 +390,7 @@ def A2.N4 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 제1항외용어 (x 는 제1항에 규정된 것 외의 용어이다), 특별정의배제 (x 는 이 법에서 특별히 정하는 경우이다)
-    cond := fun w x => ((«제1항외용어» w x) ∧ ¬ («특별정의배제» w x))
+    cond := fun w x => ((«□외용어» (.ref "L014600.A2.P1") w x) ∧ ¬ («특별정의배제» w x))
     --| 행위: 항만법용어정의 (x 는 「항만법」 제2조에 따른 용어의 정의에 따른 용어이다)
     act := fun w x => («항만법용어정의» w x) }
 
@@ -431,7 +429,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, i, p) => («해양수산부장관» w x)
     --| 조건: 항만기술산업육성 (x 는 항만기술산업의 육성 목적 사업), 기간5년마다 (i 는 5년마다 주기로 수행되는 사건), 육성계획 (x 는 항만기술산업육성계획)
-    cond := fun w (x, i, p) => ((«항만기술산업육성» w i) ∧ («기간5년마다» w i) ∧ («육성계획» w p))
+    cond := fun w (x, i, p) => ((«항만기술산업육성» w i) ∧ («기간□마다» (.period { years := 5 }) w i) ∧ («육성계획» w p))
     --| 행위: 수립시행 (행위자 x 가 계획 i 를 수립·시행한다)
     act := fun w (x, i, p) => («수립시행» w x p) }
 
@@ -705,7 +703,7 @@ def A9.N4 : NormB (Entity × Entity × Entity) :=
     --| 행위: 지정취소 (사건 e 는 장관이 개체 y 의 지정을 취소하는 행위), 업무정지 (사건 e 는 장관이 전문기관 y 에게 업무의 전부 또는 일부 정지를 명하는 행위)
     act := fun w (x, y, k) => (∃ e : Entity, ((«지정취소» w e y) ∨ (∃ e : Entity, («업무정지» w e y))))
     --| 면제: 제1호해당 (사유 k 가 제1호(거짓ㆍ부정 지정)에 해당한다)
-    exempt := fun w (x, y, k) => («제1호해당» w k) }
+    exempt := fun w (x, y, k) => («□해당» (.ref "L014600.A9.P4.I1") w k) }
 
 --| 항만기술산업의 육성 및 지원에 관한 법률 · L014600.A10.P1 · 규범 N1 (permission)
 --| 목적 조항 '육성을 위하여' 는 조건으로 기재하지 않음

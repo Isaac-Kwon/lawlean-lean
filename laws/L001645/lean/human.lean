@@ -7,13 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001645
 open Lawlean Lawlean.Sym
 
-opaque «10일» : World → Entity → Prop
-opaque «1명이상» : World → Entity → Prop
-opaque «1좌이상» : World → Entity → Prop
-opaque «2주이내» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «4년» : World → Entity → Prop
-opaque «5일이내» : World → Entity → Prop
 opaque «간부임면징계» : World → Entity → Prop
 opaque «감독검사/1» : World → Entity → Prop
 opaque «감독결과필요» : World → Entity → Prop
@@ -24,7 +17,6 @@ opaque «감사결과보고/1» : World → Entity → Prop
 opaque «갖추다/1» : World → Entity → Prop
 opaque «개의/2» : World → Entity → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
-opaque «개최일전7일/1» : World → Entity → Prop
 opaque «검사필요» : World → Entity → Entity → Prop
 opaque «경영목표» : World → Entity → Prop
 opaque «경영지도업무위탁/1» : World → Entity → Prop
@@ -51,7 +43,6 @@ opaque «금고지도사업» : World → Entity → Prop
 opaque «금융감독원장» : World → Entity → Prop
 opaque «금융위» : World → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기간2년» : World → Entity → Prop
 opaque «기관임원사항» : World → Entity → Prop
 opaque «기본방침결정» : World → Entity → Prop
 opaque «기준미충족» : World → Entity → Prop
@@ -130,7 +121,6 @@ opaque «승인갈음/1» : World → Entity → Prop
 opaque «시장» : World → Entity → Prop
 opaque «알림» : World → Entity → Prop
 opaque «업무구역사항» : World → Entity → Prop
-opaque «연1회» : World → Entity → Prop
 opaque «열람제공» : World → Entity → Entity → Prop
 opaque «완제/1» : World → Entity → Prop
 opaque «요구» : World → Entity → Entity → Prop
@@ -173,7 +163,6 @@ opaque «자료제공요청/1» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «장소/2» : World → Entity → Entity → Prop
 opaque «재산실사/1» : World → Entity → Prop
-opaque «재적10분의1동의/1» : World → Entity → Prop
 opaque «재적이사요구» : World → Entity → Entity → Prop
 opaque «적립/3» : World → Entity → Entity → Entity → Prop
 opaque «적법소지인» : World → Entity → Prop
@@ -268,6 +257,18 @@ opaque «회원권익증진업무» : World → Entity → Prop
 opaque «회원대표» : World → Entity → Prop
 opaque «회원자격사항» : World → Entity → Prop
 opaque «회원투표절차» : World → Entity → Prop
+
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «개최일전□» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «대의원임기□» : Quantity.Value → World → Entity → Prop
+opaque «도달후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사업연도경과후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «재적□동의» : Quantity.Value → World → Entity → Prop
+opaque «정기총회후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «출자□금액» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -465,8 +466,6 @@ opaque «전자통지» : World → Entity → Entity → Prop
 
 opaque «소집통지» : World → Entity → Entity → Prop
 
-opaque «개최일전7일» : World → Entity → Entity → Prop
-
 opaque «공고목적사항제시» : World → Entity → Entity → Prop
 
 opaque «정관방법공고» : World → Entity → Entity → Prop
@@ -476,8 +475,6 @@ opaque «총회를갈음대의원회둠» : World → Entity → Prop
 opaque «회원수500초과» : World → Entity → Prop
 
 opaque «대의원» : World → Entity → Prop
-
-opaque «대의원임기3년» : World → Entity → Prop
 
 opaque «재선거» : World → Entity → Prop
 
@@ -508,8 +505,6 @@ def «회원투표절차정관».delegated : Delegated Unit :=
   { src := "L001645.A16_2", instrument := "정관", what := "회원 투표의 통지·방법 및 필요한 사항" }
 
 opaque «재적과반투표» : World → Entity → Entity → Prop
-
-opaque «찬성3분의2» : World → Entity → Entity → Prop
 
 opaque «다수득표당선» : World → Entity → Entity → Prop
 
@@ -638,8 +633,6 @@ opaque «벌금형선고» : World → Entity → Prop
 opaque «분리선고» : World → Entity → Entity → Prop
 
 opaque «경합범죄» : World → Entity → Entity → Prop
-
-opaque «제21조죄» : World → Entity → Prop
 
 opaque «벌금형» : World → Entity → Prop
 
@@ -967,8 +960,6 @@ opaque «사무소소재지» : World → Entity → Prop
 
 opaque «설립인가연월일» : World → Entity → Prop
 
-opaque «출자1좌금액» : World → Entity → Prop
-
 opaque «존립해산사항» : World → Entity → Prop
 
 opaque «임원성명주소» : World → Entity → Prop
@@ -1131,8 +1122,6 @@ opaque «삼분의이찬성» : World → Entity → Entity → Prop
 
 opaque «과반수찬성» : World → Entity → Entity → Prop
 
-opaque «제59조제1항제1호사항» : World → Entity → Prop
-
 opaque «공고사항» : World → Entity → Prop
 
 opaque «긴급사항» : World → Entity → Prop
@@ -1257,8 +1246,6 @@ def «이사후보자자격정관».delegated : Delegated Unit :=
 
 opaque «제외이사» : World → Entity → Prop
 
-opaque «임기4년» : World → Entity → Entity → Prop
-
 opaque «중임» : World → Entity → Prop
 
 opaque «남은임기계속판단» : World → Entity → Entity → Prop
@@ -1367,8 +1354,6 @@ opaque «행정안전부령위임» : World → Entity → Prop
 def «행정안전부령위임».delegated : Delegated Unit :=
   { src := "L001645.A68.P2", instrument := "행정안전부령", what := "사업 실시방법, 공제계약, 공제료 등을 정하는 사항" }
 
-opaque «보험업법95조의5준용» : World → Entity → Prop
-
 opaque «공제분쟁» : World → Entity → Prop
 
 opaque «공제분쟁조정심의위원회» : World → Entity → Prop
@@ -1404,10 +1389,6 @@ opaque «결산» : World → Entity → Entity → Prop
 opaque «결산보고서» : World → Entity → Prop
 
 opaque «감사보고서» : World → Entity → Prop
-
-opaque «사업연도경과후2개월이내» : World → Entity → Entity → Prop
-
-opaque «정기총회후2주이내» : World → Entity → Entity → Prop
 
 opaque «영업» : World → Entity → Entity → Prop
 
@@ -1705,8 +1686,6 @@ opaque «국채공채매입» : World → Entity → Prop
 
 opaque «지급보증» : World → Entity → Prop
 
-opaque «제73조의4업무수행자금» : World → Entity → Entity → Prop
-
 opaque «대리» : World → Entity → Prop
 
 opaque «관리회사준용» : World → Entity → Prop
@@ -1896,8 +1875,6 @@ def «전문성요건».delegated : Delegated Unit :=
 opaque «결원생김» : World → Entity → Prop
 
 opaque «보궐선출» : World → Entity → Entity → Prop
-
-opaque «임기3년» : World → Entity → Entity → Prop
 
 opaque «남은기간» : World → Entity → Entity → Prop
 
@@ -2136,8 +2113,6 @@ opaque «검사» : World → Entity → Prop
 opaque «검사청구» : World → Entity → Entity → Prop
 
 opaque «업무회계위배» : World → Entity → Prop
-
-opaque «재적10분의1동의» : World → Entity → Entity → Prop
 
 opaque «소속금고» : World → Entity → Entity → Prop
 
@@ -2546,7 +2521,7 @@ def A10_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 회원 (x 는 금고의 회원(비회원 포함))
     cond := fun w (x, y, e) => ((«회원» w y) ∧ («제명시도» w x y))
     --| 행위: 제명사유통지 (사건 e 로 금고 x 가 회원 y 에게 제명 사유 c 를 알림), 의견진술기회 (금고 x 가 회원 y 에게 총회에서 의견을 진술할 기회를 줌 (사건 f))
-    act := fun w (x, y, e) => (∃ e c : Entity, ((«제명사유통지» w e x y c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (∃ auto1 : Entity, ((«총회개최일» w auto1) ∧ (∃ auto2 : Entity, ((«10일» w auto2) ∧ («기한전» w e auto1 auto2))))) ∧ (∃ f : Entity, ((«의견진술기회» w f x y) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y)))) }
+    act := fun w (x, y, e) => (∃ e c : Entity, ((«제명사유통지» w e x y c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (∃ auto1 : Entity, ((«총회개최일» w auto1) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { days := 10 })) ∧ («기한전» w e auto1 auto2))))) ∧ (∃ f : Entity, ((«의견진술기회» w f x y) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y)))) }
 
 --| 새마을금고법 · L001645.A10_2.P3 · 규범 N3 (permission)
 --| 제명된 날부터 2년 간 가입 제한; 기간 2년은 제명일후기간 측도로 처리
@@ -2558,7 +2533,7 @@ def A10_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제명 (제명: 회원 자격 박탈 (민법 제718조 참조, 이 법에서 쓰는 뜻을 따름))
     cond := fun w (x, y, e) => (∃ e0 : Entity, ((«제명» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 y ∧ («제명일» w e0)))
     --| 행위: 가입제한 (사건 f 로 금고 x 가 자 y 의 회원가입을 기간 c 동안 제한함)
-    act := fun w (x, y, e) => (∃ f : Entity, ((∃ auto3 : Entity, ((«기간2년» w auto3) ∧ («가입제한» w f x y auto3))) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ (∃ auto4 : Entity, ((«회원가입» w auto4) ∧ Sym.«내용» w f auto4)))) }
+    act := fun w (x, y, e) => (∃ f : Entity, ((∃ auto3 : Entity, ((«기간□» (.period { years := 2 }) w auto3) ∧ («가입제한» w f x y auto3))) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ (∃ auto4 : Entity, ((«회원가입» w auto4) ∧ Sym.«내용» w f auto4)))) }
 
 --| 새마을금고법 · L001645.A11 · 규범 N1 (declaration)
 --| 금고가 우선변제를 받는다는 주체 표현이나 조문상 회원이 우선변제를 받는 것으로 읽힘
@@ -2614,7 +2589,7 @@ def A12.N3 : NormB (Entity) :=
     --| 조건: 정기총회 (x 는 정기총회)
     cond := fun w m => («정기총회» w m)
     --| 행위: 소집 (x 가 사건 e 에서 이사회를 소집함), 정관정함 (정관으로 정한 바에 따른 것)
-    act := fun w m => (∃ e : Entity, ((«소집» w e m) ∧ («정관정함/1» w m) ∧ («연1회» w e))) }
+    act := fun w m => (∃ e : Entity, ((«소집» w e m) ∧ («정관정함/1» w m) ∧ (Quantity.denotes w e (.freq 1 { years := 1 })))) }
 
 --| 새마을금고법 · L001645.A12.P2 · 규범 N4 (declaration)
 def A12.N4 : NormB (Entity) :=
@@ -2782,7 +2757,7 @@ def A14.N3 : NormB (Entity × Entity) :=
     --| 조건: 요구있음 (x 는 총회 소집 요구가 있다)
     cond := fun w (x, y) => ((«요구있음» w y) ∧ («요구받음» w x y))
     --| 행위: 개최 (x 가 총회 y 를 개최하다), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y) => (∃ e : Entity, ((«개최» w e y) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«2주이내» w auto5) ∧ («기간/2» w e auto5))))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«개최» w e y) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.bound .le (.period { weeks := 2 }))) ∧ («기간/2» w e auto5))))) }
 
 --| 새마을금고법 · L001645.A14.P4 · 규범 N4 (obligation)
 def A14.N4 : NormB (Entity × Entity × Entity) :=
@@ -2793,7 +2768,7 @@ def A14.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 개최 (x 가 총회 y 를 개최하다), 정당한사유없음 (기간 내 개최하지 않음에 정당한 사유가 없다)
     cond := fun w (x, y, k) => (¬ («개최» w k y) ∧ (OT.evaluative "정당한 사유 없이" "L001645.A14.P4" w x))
     --| 행위: 소집 (x 가 사건 e 에서 이사회를 소집함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, k) => (∃ e : Entity, ((«소집» w e y) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«5일이내» w auto6) ∧ («기간/2» w e auto6))))) }
+    act := fun w (x, y, k) => (∃ e : Entity, ((«소집» w e y) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.bound .le (.period { days := 5 }))) ∧ («기간/2» w e auto6))))) }
 
 --| 새마을금고법 · L001645.A14.P4 · 규범 N5 (constitutive)
 def A14.N5 : NormB (Entity × Entity) :=
@@ -2882,7 +2857,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 총회 (x 는 총회), 소집 (x 가 사건 e 에서 이사회를 소집함)
     cond := fun w (x, k, e) => ((«총회» w k) ∧ («소집/1» w k))
     --| 행위: 소집통지 (사건 e 는 총회 소집 통지이다 (대상 총회 k)), 개최일전7일 (사건 e 는 총회 개최일 7일 전에 있다), 공고목적사항제시 (사건 e 로 개회 일시·장소·회의 목적사항을 제시한다), 정관방법공고 (사건 e 는 정관으로 정한 방법 m 에 따른 공고이다)
-    act := fun w (x, k, e) => (∃ e : Entity, ((«소집통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («개최일전7일/1» w e) ∧ («공고목적사항제시/1» w e) ∧ («정관방법공고/1» w e))) }
+    act := fun w (x, k, e) => (∃ e : Entity, ((«소집통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («개최일전□» (.period { days := 7 }) w e) ∧ («공고목적사항제시/1» w e) ∧ («정관방법공고/1» w e))) }
 
 --| 새마을금고법 · L001645.A16.P1 · 규범 N1 (permission)
 --| 대통령령 정하는 바에 따름; 규칙판정=delegation
@@ -2905,7 +2880,7 @@ def A16.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 대의원임기3년 (x 는 임기 3년의 대의원)
-    act := fun w x => («대의원임기3년» w x) }
+    act := fun w x => («대의원임기□» (.period { years := 3 }) w x) }
 
 --| 새마을금고법 · L001645.A16.P5 · 규범 N4 (prohibition)
 def A16.N4 : NormB (Entity × Entity) :=
@@ -3373,7 +3348,7 @@ def A20.N1 : NormB (Entity) :=
     --| 조건: 이사장 (x 는 이사장이다), 이사 (x 는 법인 y 의 이사)
     cond := fun w x => ((«이사장» w x) ∨ («이사/1» w x))
     --| 행위: 임기 (x 의 임기 y (기간))
-    act := fun w x => (∃ auto32 : Entity, ((«4년» w auto32) ∧ («임기» w x auto32))) }
+    act := fun w x => (∃ auto32 : Entity, ((Quantity.denotes w auto32 (.period { years := 4 })) ∧ («임기» w x auto32))) }
 
 --| 새마을금고법 · L001645.A20.P1 · 규범 N2 (constitutive)
 --| 감사의 임기는 3년
@@ -3385,7 +3360,7 @@ def A20.N2 : NormB (Entity) :=
     --| 조건: 감사 (x 는 법인·회사 y 의 감사)
     cond := fun w x => («감사/1» w x)
     --| 행위: 임기 (x 의 임기 y (기간))
-    act := fun w x => (∃ auto33 : Entity, ((«3년» w auto33) ∧ («임기» w x auto33))) }
+    act := fun w x => (∃ auto33 : Entity, ((Quantity.denotes w auto33 (.period { years := 3 })) ∧ («임기» w x auto33))) }
 
 --| 새마을금고법 · L001645.A20.P3 · 규범 N3 (permission)
 --| 2차에 한정하여 연임 가능
@@ -3468,7 +3443,7 @@ def A21_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 벌금형선고 (x 는 벌금형을 선고하는 경우의 사건 또는 상태)
     subject := fun w (x, c, e) => («벌금형선고» w x)
     --| 조건: 제21조죄 (x 는 제21조제1항제8호·제11호의2·제11호의3에 규정된 죄), 경합범죄 (c 는 제21조제1항제8호·제11호의2·제11호의3의 죄와 경합하는 다른 죄), 벌금형 (x 는 벌금형)
-    cond := fun w (x, c, e) => ((«제21조죄» w c) ∧ («경합범죄» w x c) ∧ («벌금형» w x))
+    cond := fun w (x, c, e) => ((«□죄» (.ref "L001645.A21") w c) ∧ («경합범죄» w x c) ∧ («벌금형» w x))
     --| 행위: 분리선고 (e 는 벌금형을 분리하여 선고하는 행위 사건이고 c 는 그 벌금형)
     act := fun w (x, c, e) => (∃ e : Entity, ((«분리선고/1» w e) ∧ Sym.«대상» w e x ∧ Sym.«행위자» w e x)) }
 
@@ -4092,7 +4067,7 @@ def A45.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금고 (x 는 금고), 설립인가 (c 는 금고의 설립인가)
     subject := fun w (x, e, i) => ((«금고» w x) ∧ («설립인가» w x))
     --| 조건: 설립인가서도달 (사건 a 로 설립인가서가 도달함), 도달후3주내 (도달한 날부터 3주간 내에)
-    cond := fun w (x, e, i) => (∃ a : Entity, ((«설립인가서도달» w a x) ∧ (Sym.evaluative2 "도달한 날부터 3주간 내에" "L001645.A45.P1" w a e)))
+    cond := fun w (x, e, i) => (∃ a : Entity, ((«설립인가서도달» w a x) ∧ («도달후□» (.bound .le (.period { weeks := 3 })) w a e)))
     --| 행위: 설립등기 (x 는 회사의 설립등기), 등기사항 (c 는 설립등기 대상 사항 목록의 항목), 목적 (x 는 목적 c 를 가진다)
     act := fun w (x, e, i) => (∃ c : Entity, ((«설립등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («등기사항» w c i) ∧ («목적/1» w i))) }
 
@@ -4103,7 +4078,7 @@ def A45.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금고 (x 는 금고), 설립인가 (c 는 금고의 설립인가)
     subject := fun w (x, e, i) => ((«금고» w x) ∧ («설립인가» w x))
     --| 조건: 설립인가서도달 (사건 a 로 설립인가서가 도달함), 도달후3주내 (도달한 날부터 3주간 내에)
-    cond := fun w (x, e, i) => (∃ a : Entity, ((«설립인가서도달» w a x) ∧ (Sym.evaluative2 "도달한 날부터 3주간 내에" "L001645.A45.P1" w a e)))
+    cond := fun w (x, e, i) => (∃ a : Entity, ((«설립인가서도달» w a x) ∧ («도달후□» (.bound .le (.period { weeks := 3 })) w a e)))
     --| 행위: 설립등기 (x 는 회사의 설립등기), 등기사항 (c 는 설립등기 대상 사항 목록의 항목), 명칭 (x 는 등기사항 중 명칭)
     act := fun w (x, e, i) => (∃ c : Entity, ((«설립등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («등기사항» w c i) ∧ («명칭» w i))) }
 
@@ -4114,7 +4089,7 @@ def A45.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금고 (x 는 금고), 설립인가 (c 는 금고의 설립인가)
     subject := fun w (x, e, i) => ((«금고» w x) ∧ («설립인가» w x))
     --| 조건: 설립인가서도달 (사건 a 로 설립인가서가 도달함), 도달후3주내 (도달한 날부터 3주간 내에)
-    cond := fun w (x, e, i) => (∃ a : Entity, ((«설립인가서도달» w a x) ∧ (Sym.evaluative2 "도달한 날부터 3주간 내에" "L001645.A45.P1" w a e)))
+    cond := fun w (x, e, i) => (∃ a : Entity, ((«설립인가서도달» w a x) ∧ («도달후□» (.bound .le (.period { weeks := 3 })) w a e)))
     --| 행위: 설립등기 (x 는 회사의 설립등기), 등기사항 (c 는 설립등기 대상 사항 목록의 항목), 업무구역 (x 는 등기사항 중 업무구역)
     act := fun w (x, e, i) => (∃ c : Entity, ((«설립등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («등기사항» w c i) ∧ («업무구역» w i))) }
 
@@ -4125,7 +4100,7 @@ def A45.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금고 (x 는 금고), 설립인가 (c 는 금고의 설립인가)
     subject := fun w (x, e, i) => ((«금고» w x) ∧ («설립인가» w x))
     --| 조건: 설립인가서도달 (사건 a 로 설립인가서가 도달함), 도달후3주내 (도달한 날부터 3주간 내에)
-    cond := fun w (x, e, i) => (∃ a : Entity, ((«설립인가서도달» w a x) ∧ (Sym.evaluative2 "도달한 날부터 3주간 내에" "L001645.A45.P1" w a e)))
+    cond := fun w (x, e, i) => (∃ a : Entity, ((«설립인가서도달» w a x) ∧ («도달후□» (.bound .le (.period { weeks := 3 })) w a e)))
     --| 행위: 설립등기 (x 는 회사의 설립등기), 등기사항 (c 는 설립등기 대상 사항 목록의 항목), 사무소소재지 (x 는 등기사항 중 사무소의 소재지)
     act := fun w (x, e, i) => (∃ c : Entity, ((«설립등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («등기사항» w c i) ∧ («사무소소재지» w i))) }
 
@@ -4136,7 +4111,7 @@ def A45.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금고 (x 는 금고), 설립인가 (c 는 금고의 설립인가)
     subject := fun w (x, e, i) => ((«금고» w x) ∧ («설립인가» w x))
     --| 조건: 설립인가서도달 (사건 a 로 설립인가서가 도달함), 도달후3주내 (도달한 날부터 3주간 내에)
-    cond := fun w (x, e, i) => (∃ a : Entity, ((«설립인가서도달» w a x) ∧ (Sym.evaluative2 "도달한 날부터 3주간 내에" "L001645.A45.P1" w a e)))
+    cond := fun w (x, e, i) => (∃ a : Entity, ((«설립인가서도달» w a x) ∧ («도달후□» (.bound .le (.period { weeks := 3 })) w a e)))
     --| 행위: 설립등기 (x 는 회사의 설립등기), 등기사항 (c 는 설립등기 대상 사항 목록의 항목), 설립인가연월일 (x 는 등기사항 중 설립인가 연월일)
     act := fun w (x, e, i) => (∃ c : Entity, ((«설립등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («등기사항» w c i) ∧ («설립인가연월일» w i))) }
 
@@ -4147,9 +4122,9 @@ def A45.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금고 (x 는 금고), 설립인가 (c 는 금고의 설립인가)
     subject := fun w (x, e, i) => ((«금고» w x) ∧ («설립인가» w x))
     --| 조건: 설립인가서도달 (사건 a 로 설립인가서가 도달함), 도달후3주내 (도달한 날부터 3주간 내에)
-    cond := fun w (x, e, i) => (∃ a : Entity, ((«설립인가서도달» w a x) ∧ (Sym.evaluative2 "도달한 날부터 3주간 내에" "L001645.A45.P1" w a e)))
+    cond := fun w (x, e, i) => (∃ a : Entity, ((«설립인가서도달» w a x) ∧ («도달후□» (.bound .le (.period { weeks := 3 })) w a e)))
     --| 행위: 설립등기 (x 는 회사의 설립등기), 등기사항 (c 는 설립등기 대상 사항 목록의 항목), 출자1좌금액 (x 는 등기사항 중 출자 1좌의 금액)
-    act := fun w (x, e, i) => (∃ c : Entity, ((«설립등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («등기사항» w c i) ∧ («출자1좌금액» w i))) }
+    act := fun w (x, e, i) => (∃ c : Entity, ((«설립등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («등기사항» w c i) ∧ («출자□금액» (.count 1 "좌") w i))) }
 
 --| 새마을금고법 · L001645.A45.P1.I7 · 규범 N7 (obligation)
 def A45.N7 : NormB (Entity × Entity × Entity) :=
@@ -4158,7 +4133,7 @@ def A45.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금고 (x 는 금고), 설립인가 (c 는 금고의 설립인가)
     subject := fun w (x, e, i) => ((«금고» w x) ∧ («설립인가» w x))
     --| 조건: 설립인가서도달 (사건 a 로 설립인가서가 도달함), 도달후3주내 (도달한 날부터 3주간 내에), 존립시기정함 (존립 시기나 해산 사유를 정함)
-    cond := fun w (x, e, i) => (∃ a : Entity, ((«설립인가서도달» w a x) ∧ (Sym.evaluative2 "도달한 날부터 3주간 내에" "L001645.A45.P1" w a e) ∧ («존립시기정함» w x)))
+    cond := fun w (x, e, i) => (∃ a : Entity, ((«설립인가서도달» w a x) ∧ («도달후□» (.bound .le (.period { weeks := 3 })) w a e) ∧ («존립시기정함» w x)))
     --| 행위: 설립등기 (x 는 회사의 설립등기), 등기사항 (c 는 설립등기 대상 사항 목록의 항목), 존립해산사항 (x 는 등기사항 중 존립 시기나 해산 사유)
     act := fun w (x, e, i) => (∃ c : Entity, ((«설립등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («등기사항» w c i) ∧ («존립해산사항» w i))) }
 
@@ -4169,7 +4144,7 @@ def A45.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금고 (x 는 금고), 설립인가 (c 는 금고의 설립인가)
     subject := fun w (x, e, i) => ((«금고» w x) ∧ («설립인가» w x))
     --| 조건: 설립인가서도달 (사건 a 로 설립인가서가 도달함), 도달후3주내 (도달한 날부터 3주간 내에)
-    cond := fun w (x, e, i) => (∃ a : Entity, ((«설립인가서도달» w a x) ∧ (Sym.evaluative2 "도달한 날부터 3주간 내에" "L001645.A45.P1" w a e)))
+    cond := fun w (x, e, i) => (∃ a : Entity, ((«설립인가서도달» w a x) ∧ («도달후□» (.bound .le (.period { weeks := 3 })) w a e)))
     --| 행위: 설립등기 (x 는 회사의 설립등기), 등기사항 (c 는 설립등기 대상 사항 목록의 항목), 임원성명주소 (x 는 등기사항 중 임원의 성명과 주소)
     act := fun w (x, e, i) => (∃ c : Entity, ((«설립등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («등기사항» w c i) ∧ («임원성명주소» w i))) }
 
@@ -4180,7 +4155,7 @@ def A45.N9 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금고 (x 는 금고), 설립인가 (c 는 금고의 설립인가)
     subject := fun w (x, e, i) => ((«금고» w x) ∧ («설립인가» w x))
     --| 조건: 설립인가서도달 (사건 a 로 설립인가서가 도달함), 도달후3주내 (도달한 날부터 3주간 내에)
-    cond := fun w (x, e, i) => (∃ a : Entity, ((«설립인가서도달» w a x) ∧ (Sym.evaluative2 "도달한 날부터 3주간 내에" "L001645.A45.P1" w a e)))
+    cond := fun w (x, e, i) => (∃ a : Entity, ((«설립인가서도달» w a x) ∧ («도달후□» (.bound .le (.period { weeks := 3 })) w a e)))
     --| 행위: 설립등기 (x 는 회사의 설립등기), 등기사항 (c 는 설립등기 대상 사항 목록의 항목), 공고방법 (x 는 등기사항 중 공고 방법)
     act := fun w (x, e, i) => (∃ c : Entity, ((«설립등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («등기사항» w c i) ∧ («공고방법» w i))) }
 
@@ -4205,7 +4180,7 @@ def A46.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 분사무소 (x 는 금고의 분사무소), 분사무소설치 (e 는 금고 x 가 분사무소를 설치한 사건)
     cond := fun w (x, i, a) => ((«분사무소» w i) ∧ («분사무소설치/3» w a x i))
     --| 행위: 주된사무소등기 (e 는 주된 사무소 소재지에서 행하는 등기 사건), 등기대상소재 (c 는 분사무소 소재지를 내용으로 하는 등기 사항), 등기대상설치일 (c 는 분사무소 설치 연월일을 내용으로 하는 등기 사항), 3주일내 (사건 a 로부터 사건 e 까지 3주일 이내)
-    act := fun w (x, i, a) => (∃ e c d : Entity, ((«주된사무소등기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («등기대상소재» w c i) ∧ Sym.«내용» w e d ∧ («등기대상설치일» w d i) ∧ (Sym.evaluative2 "3주일 내에" "L001645.A46" w a e))) }
+    act := fun w (x, i, a) => (∃ e c d : Entity, ((«주된사무소등기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («등기대상소재» w c i) ∧ Sym.«내용» w e d ∧ («등기대상설치일» w d i) ∧ (Quantity.span .le ({ weeks := 3 }) w a e))) }
 
 --| 새마을금고법 · L001645.A47.P1 · 규범 N1 (obligation)
 --| 제19조제3항 단서·제45조제1항·제46조의 등기 사항 변경 조건을 등기사항변경으로 묶음
@@ -4217,7 +4192,7 @@ def A47.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 변경등기 (x 는 제47조 제1항의 변경등기 대상 등기사항 변경), 등기사항변경 (e 는 사건 c 의 등기 사항이 변경된 사건)
     cond := fun w (x, i, a, e) => ((«변경등기» w i) ∧ («등기사항변경» w i x) ∧ («인지» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i)
     --| 행위: 서류첨부 (e 는 사건 c 의 변경 내용을 증명하는 서류를 첨부한 사건), 3주내 (3주간 내에), 변경등기 (x 는 제47조 제1항의 변경등기 대상 등기사항 변경)
-    act := fun w (x, i, a, e) => (∃ e c : Entity, ((«서류첨부» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Sym.timely "3주간 내에" "L001645.A47.P1" w a e) ∧ («변경등기» w e))) }
+    act := fun w (x, i, a, e) => (∃ e c : Entity, ((«서류첨부» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ weeks := 3 }) w a e) ∧ («변경등기» w e))) }
 
 --| 새마을금고법 · L001645.A47.P2 · 규범 N2 (obligation)
 --| 등기 장소는 종전 또는 새 소재지 중 하나로 원문상 선택적
@@ -4229,7 +4204,7 @@ def A47.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 주사무소이전 (e 는 금고의 주된 사무소 이전 사건)
     cond := fun w (x, i, a, e) => ((«주사무소이전» w i) ∧ Sym.«행위자» w i x ∧ («인지» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i)
     --| 행위: 신규소재지등기 (e 는 사건 c 의 새 소재지와 이전 연월일을 등기한 사건), 3주일내 (사건 a 로부터 사건 e 까지 3주일 이내)
-    act := fun w (x, i, a, e) => (∃ e c : Entity, ((«신규소재지등기» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Sym.evaluative2 "3주일 내에" "L001645.A46" w a e))) }
+    act := fun w (x, i, a, e) => (∃ e c : Entity, ((«신규소재지등기» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ weeks := 3 }) w a e))) }
 
 --| 새마을금고법 · L001645.A47.P3 · 규범 N3 (obligation)
 --| 주된 사무소 소재지에서 등기
@@ -4241,7 +4216,7 @@ def A47.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 분사무소이전 (e 는 금고의 분사무소 이전 사건)
     cond := fun w (x, i, a, e) => ((«분사무소이전» w i) ∧ Sym.«행위자» w i x ∧ («인지» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i)
     --| 행위: 신규소재지등기분사무소 (e 는 사건 c 의 분사무소 새 소재지와 이전 연월일을 등기한 사건), 3주일내 (사건 a 로부터 사건 e 까지 3주일 이내)
-    act := fun w (x, i, a, e) => (∃ e c : Entity, ((«신규소재지등기분사무소» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Sym.evaluative2 "3주일 내에" "L001645.A46" w a e))) }
+    act := fun w (x, i, a, e) => (∃ e c : Entity, ((«신규소재지등기분사무소» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ weeks := 3 }) w a e))) }
 
 --| 새마을금고법 · L001645.A48.P2 · 규범 N2 (obligation)
 def A48.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -4287,7 +4262,7 @@ def A50.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 금고 (x 는 금고), 해산 (x 는 법인·회사의 해산), 청산인 (x 는 y 의 청산인), 취임 (x 가 금고 y 의 임원 또는 직원이 된다), 합병파산아님 (금고 해산이 합병 또는 파산에 해당하지 않음)
     cond := fun w (x, i, k, a) => ((«금고» w i) ∧ («해산» w i) ∧ («청산인» w x i) ∧ («취임/1» w a) ∧ Sym.«행위자» w a x ∧ («합병파산아님» w i))
     --| 행위: 주된사무소소재지등기 (사건 e 는 주된 사무소 소재지에서 이루어지는 등기), 해산등기사항 (c 는 해산 사유와 해산 연월일을 포함하는 등기 사항), 3주일내 (사건 a 로부터 사건 e 까지 3주일 이내)
-    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«주된사무소소재지등기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («해산등기사항» w c i) ∧ (Sym.evaluative2 "3주일 내에" "L001645.A46" w a e))) }
+    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«주된사무소소재지등기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («해산등기사항» w c i) ∧ (Quantity.span .le ({ weeks := 3 }) w a e))) }
 
 --| 새마을금고법 · L001645.A50.P1.I2 · 규범 N2 (obligation)
 def A50.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -4298,7 +4273,7 @@ def A50.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 금고 (x 는 금고), 해산 (x 는 법인·회사의 해산), 청산인 (x 는 y 의 청산인), 취임 (x 가 금고 y 의 임원 또는 직원이 된다), 합병파산아님 (금고 해산이 합병 또는 파산에 해당하지 않음)
     cond := fun w (x, i, k, a) => ((«금고» w i) ∧ («해산» w i) ∧ («청산인» w x i) ∧ («취임/1» w a) ∧ Sym.«행위자» w a x ∧ («합병파산아님» w i))
     --| 행위: 주된사무소소재지등기 (사건 e 는 주된 사무소 소재지에서 이루어지는 등기), 청산인성명주소등기사항 (c 는 청산인의 성명과 주소를 포함하는 등기 사항), 3주일내 (사건 a 로부터 사건 e 까지 3주일 이내)
-    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«주된사무소소재지등기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («청산인성명주소등기사항» w c x) ∧ (Sym.evaluative2 "3주일 내에" "L001645.A46" w a e))) }
+    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«주된사무소소재지등기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («청산인성명주소등기사항» w c x) ∧ (Quantity.span .le ({ weeks := 3 }) w a e))) }
 
 --| 새마을금고법 · L001645.A50.P1.I3 · 규범 N3 (obligation)
 --| 대표권제한(x) 는 '청산인의 대표권을 제한한 경우' 조건을 술어로 옮긴 것; 원자 선언 필요
@@ -4310,7 +4285,7 @@ def A50.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 금고 (x 는 금고), 해산 (x 는 법인·회사의 해산), 청산인 (x 는 y 의 청산인), 취임 (x 가 금고 y 의 임원 또는 직원이 된다), 합병파산아님 (금고 해산이 합병 또는 파산에 해당하지 않음)
     cond := fun w (x, i, k, a) => ((«금고» w i) ∧ («해산» w i) ∧ («청산인» w x i) ∧ («취임/1» w a) ∧ Sym.«행위자» w a x ∧ («합병파산아님» w i) ∧ («대표권제한» w x))
     --| 행위: 주된사무소소재지등기 (사건 e 는 주된 사무소 소재지에서 이루어지는 등기), 대표권제한등기사항 (c 는 청산인 대표권 제한에 관한 등기 사항), 3주일내 (사건 a 로부터 사건 e 까지 3주일 이내)
-    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«주된사무소소재지등기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («대표권제한등기사항» w c x) ∧ (Sym.evaluative2 "3주일 내에" "L001645.A46" w a e))) }
+    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«주된사무소소재지등기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («대표권제한등기사항» w c x) ∧ (Quantity.span .le ({ weeks := 3 }) w a e))) }
 
 --| 새마을금고법 · L001645.A50.P2 · 규범 N4 (obligation)
 def A50.N4 : NormB (Entity × Entity × Entity × Entity) :=
@@ -4321,7 +4296,7 @@ def A50.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 금고 (x 는 금고), 청산인 (x 는 y 의 청산인), 청산종결 (x 는 청산이 종결된 상태)
     cond := fun w (x, i, k, a) => ((«금고» w i) ∧ («청산인» w x i) ∧ («청산종결» w i))
     --| 행위: 청산종결등기 (e 는 청산종결등기 사건), 주된사무소소재지등기 (사건 e 는 주된 사무소 소재지에서 이루어지는 등기), 2주일내 (2주일 내에)
-    act := fun w (x, i, k, a) => (∃ e : Entity, ((«청산종결등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («주된사무소소재지등기/1» w e) ∧ (Sym.timely "2주일 내에" "L001645.A50.P2" w a e))) }
+    act := fun w (x, i, k, a) => (∃ e : Entity, ((«청산종결등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («주된사무소소재지등기/1» w e) ∧ (Quantity.span .le ({ weeks := 2 }) w a e))) }
 
 --| 새마을금고법 · L001645.A51 · 규범 N1 (constitutive)
 --| 단서의 신청인 전환만 표현; 청산인 신청 의무와 첨부 의무는 별도 슬롯으로 분리되어야 하나 원문이 한 슬롯으로 제시됨
@@ -4515,7 +4490,7 @@ def A56.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => True
     --| 행위: 출자좌 (c 는 출자 1좌의 금액과 납입 방법에 관한 사항), 출자 (x 가 y 에 출자한다), 현금납입 (x 가 y 를 현금으로 납입함)
-    act := fun w (x, i) => (∃ c : Entity, ((«출자좌» w c) ∧ («출자» w x c) ∧ («1좌이상» w c) ∧ (∀ e : Entity, (((«납입» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) → (Sym.«내용» w e c ∧ («현금납입/1» w c)))))) }
+    act := fun w (x, i) => (∃ c : Entity, ((«출자좌» w c) ∧ («출자» w x c) ∧ (Quantity.denotes w c (.bound .ge (.count 1 "좌"))) ∧ (∀ e : Entity, (((«납입» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) → (Sym.«내용» w e c ∧ («현금납입/1» w c)))))) }
 
 --| 새마을금고법 · L001645.A56.P3 · 규범 N3 (constitutive)
 --| 책임 한도는 출자액
@@ -4525,7 +4500,7 @@ def A56.N3 : NormB (Entity × Entity) :=
     --| 주체: 금고 (x 는 금고)
     subject := fun w (x, c) => («금고» w x)
     --| 조건: 출자1좌금액 (x 는 등기사항 중 출자 1좌의 금액)
-    cond := fun w (x, c) => («출자1좌금액» w c)
+    cond := fun w (x, c) => («출자□금액» (.count 1 "좌") w c)
     --| 행위: 정관정함 (정관으로 정한 바에 따른 것), 정관 (x 는 법인 y 의 정관), 출자액 (x 는 금고 y 의 출자액)
     act := fun w (x, c) => ((∃ auto38 : Entity, ((«정관/1» w auto38) ∧ («정관정함» w c auto38))) ∧ (∀ y : Entity, ((«출자액» w y x) → («한도» w x y)))) }
 
@@ -4638,11 +4613,11 @@ def A58.N7 : NormB (Entity × Entity) :=
     --| 주체: 총회 (x 는 총회)
     subject := fun w (x, c) => («총회» w x)
     --| 조건: 제59조제1항제1호사항 (c 는 정관의 변경 사항)
-    cond := fun w (x, c) => ¬ («제59조제1항제1호사항» w c)
+    cond := fun w (x, c) => ¬ («□사항» (.ref "L001645.A59.P1.I1") w c)
     --| 행위: 개의 (x 는 개의된 회의), 과반수출석 (x 가 금고 과반수로 출석함), 과반수찬성 (x 가 출석 금고 과반수로 찬성함)
     act := fun w (x, c) => (∃ b : Entity, ((«개의» w b) ∧ («과반수출석» w b x) ∧ («과반수찬성» w c x)))
     --| 면제: 제59조제1항제1호사항 (c 는 정관의 변경 사항), 삼분의이출석 (x 가 금고 3분의 2 이상으로 출석함), 삼분의이찬성 (x 가 출석 금고 3분의 2 이상으로 찬성함)
-    exempt := fun w (x, c) => ((«제59조제1항제1호사항» w c) ∧ («삼분의이출석» w c x) ∧ («삼분의이찬성» w c x)) }
+    exempt := fun w (x, c) => ((«□사항» (.ref "L001645.A59.P1.I1") w c) ∧ («삼분의이출석» w c x) ∧ («삼분의이찬성» w c x)) }
 
 --| 새마을금고법 · L001645.A58.P5 · 규범 N8 (permission)
 def A58.N8 : NormB (Entity × Entity) :=
@@ -4922,7 +4897,7 @@ def A63.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 내부통제기준 (c 는 내부통제기준이다 (정의어)), 위반 (x 가 법령 y 를 위반함)
     cond := fun w (x, p, e) => (∃ c : Entity, ((«내부통제기준/1» w c) ∧ («위반/1» w c)))
     --| 행위: 준법감시인 (p 는 준법감시인 (정의어)), 점검 (사건 e 로 내부통제기준 준수를 점검한다), 조사 (사건 e 로 위반을 조사한다), 보고 (사건 e: 보고 행위)
-    act := fun w (x, p, e) => (∃ p : Entity, ((«준법감시인» w p x) ∧ («1명이상» w p) ∧ («점검» w e p) ∧ («조사» w e p) ∧ («보고/2» w e p))) }
+    act := fun w (x, p, e) => (∃ p : Entity, ((«준법감시인» w p x) ∧ (Quantity.denotes w p (.bound .ge (.count 1 "명"))) ∧ («점검» w e p) ∧ («조사» w e p) ∧ («보고/2» w e p))) }
 
 --| 새마을금고법 · L001645.A63.P3 · 규범 N3 (obligation)
 --| 의결 주체는 이사회이므로 행위자(e,x) 를 이사회 의결 사건으로 재기술 필요; 임면하려는의도 는 미선언 조건 원자
@@ -5065,7 +5040,7 @@ def A64_2.N7 : NormB (Entity) :=
     --| 주체: 회장 (x 는 중앙회 회장)
     subject := fun w x => («회장» w x)
     --| 조건: 임기4년 (x 의 임기는 기간 y(4년)이다)
-    cond := fun w x => (∃ auto41 : Entity, ((«4년» w auto41) ∧ («임기4년» w x auto41)))
+    cond := fun w x => (∃ auto41 : Entity, ((Quantity.denotes w auto41 (.period { years := 4 })) ∧ («임기□» (.period { years := 4 }) w x auto41)))
     --| 행위: 중임 (x 는 연임(중임)하는 행위)
     act := fun w x => ¬ («중임» w x)
     --| 면제: -
@@ -5389,7 +5364,7 @@ def A70.N3 : NormB (Entity × Entity) :=
     --| 조건: 사업연도 (x 는 사업연도 구간)
     cond := fun w (x, k) => («사업연도» w k)
     --| 행위: 결산 (사건 e 로 사업연도 k 의 결산을 끝낸다), 사업연도경과후2개월이내 (사건 e 는 사업연도 k 경과 후 2개월 이내에 있다), 결산보고서 (x 는 결산보고서)
-    act := fun w (x, k) => (∃ e : Entity, ((«결산» w e k) ∧ Sym.«행위자» w e x ∧ («사업연도경과후2개월이내» w e k) ∧ (∃ e2 : Entity, ((«승인» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto47 : Entity, ((«결산보고서» w auto47) ∧ («총회승인대상» w e2 auto47))))))) }
+    act := fun w (x, k) => (∃ e : Entity, ((«결산» w e k) ∧ Sym.«행위자» w e x ∧ («사업연도경과후□» (.bound .le (.period { months := 2 })) w e k) ∧ (∃ e2 : Entity, ((«승인» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto47 : Entity, ((«결산보고서» w auto47) ∧ («총회승인대상» w e2 auto47))))))) }
 
 --| 새마을금고법 · L001645.A70.P3 · 규범 N4 (obligation)
 --| 병렬 2/2 — 주무부장관 제출
@@ -5401,7 +5376,7 @@ def A70.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, k) => ((«정기총회종료» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 제출 (x 가 서면 y 를 제출하다), 주무부장관 (x 는 주무부장관), 결산보고서 (x 는 결산보고서), 감사보고서 (x 는 감사보고서), 정기총회후2주이내 (사건 e 는 정기총회 종료 후 2주 이내에 있다)
-    act := fun w (x, e, k) => (∃ e2 c : Entity, ((«제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto48 : Entity, ((«주무부장관» w auto48) ∧ Sym.«상대방» w e2 auto48)) ∧ Sym.«내용» w e2 c ∧ («결산보고서» w c) ∧ («감사보고서» w c) ∧ («정기총회후2주이내» w e2 e))) }
+    act := fun w (x, e, k) => (∃ e2 c : Entity, ((«제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto48 : Entity, ((«주무부장관» w auto48) ∧ Sym.«상대방» w e2 auto48)) ∧ Sym.«내용» w e2 c ∧ («결산보고서» w c) ∧ («감사보고서» w c) ∧ («정기총회후□» (.bound .le (.period { weeks := 2 })) w e2 e))) }
 
 --| 새마을금고법 · L001645.A70_3.P1 · 규범 N1 (obligation)
 --| 납입기일 후 지체 없이 발행
@@ -6539,7 +6514,7 @@ def A79_3.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 임기3년 (x 의 임기는 y 이다 (3년))
-    act := fun w (x, e) => (∃ auto55 : Entity, ((«3년» w auto55) ∧ («임기3년» w x auto55))) }
+    act := fun w (x, e) => (∃ auto55 : Entity, ((Quantity.denotes w auto55 (.period { years := 3 })) ∧ («임기□» (.period { years := 3 }) w x auto55))) }
 
 --| 새마을금고법 · L001645.A79_3.P5 · 규범 N4 (obligation)
 --| 제1항에 따른 선출 절차 준용
@@ -7147,7 +7122,7 @@ def A81.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 주무부장관 (x 는 주무부장관)
     subject := fun w (x, k, b, a, e) => («주무부장관» w x)
     --| 조건: 회원 (x 는 금고의 회원(비회원 포함)), 검사청구 (c 는 회원 x 가 사건 k 에 관해 검사를 청구한 사건(동의 10분의 1 이상)), 재적10분의1동의 (x 는 재적회원 10분의 1 이상의 동의를 받았다), 소속금고 (b 는 회원 x 의 소속 금고이다), 업무회계위배 (k 는 금고 또는 중앙회의 업무·회계 집행이 법령·정관·공제규정에 위배된다는 사유)
-    cond := fun w (x, k, b, a, e) => (∃ c : Entity, ((«회원» w k) ∧ («검사청구» w c k) ∧ («재적10분의1동의/1» w c) ∧ («소속금고» w b k) ∧ («업무회계위배» w c)))
+    cond := fun w (x, k, b, a, e) => (∃ c : Entity, ((«회원» w k) ∧ («검사청구» w c k) ∧ («재적□동의» (.ratio (mkRat 1 10)) w c) ∧ («소속금고» w b k) ∧ («업무회계위배» w c)))
     --| 행위: 회장 (x 는 중앙회 회장), 금고검사 (회장 r 이 금고 b 의 업무상황을 검사하는 사건 e)
     act := fun w (x, k, b, a, e) => (∃ r : Entity, ((«회장» w r) ∧ («금고검사» w e r b))) }
 
@@ -7159,7 +7134,7 @@ def A81.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 주무부장관 (x 는 주무부장관)
     subject := fun w (x, k, b, a, e) => («주무부장관» w x)
     --| 조건: 회원 (x 는 금고의 회원(비회원 포함)), 검사청구 (c 는 회원 x 가 사건 k 에 관해 검사를 청구한 사건(동의 10분의 1 이상)), 재적10분의1동의 (x 는 재적회원 10분의 1 이상의 동의를 받았다), 중앙회업무상황 (m 은 중앙회의 업무·회계 집행상황), 업무회계위배 (k 는 금고 또는 중앙회의 업무·회계 집행이 법령·정관·공제규정에 위배된다는 사유)
-    cond := fun w (x, k, b, a, e) => (∃ c m : Entity, ((«회원» w k) ∧ («검사청구» w c k) ∧ («재적10분의1동의/1» w c) ∧ («중앙회업무상황» w m) ∧ («업무회계위배» w c)))
+    cond := fun w (x, k, b, a, e) => (∃ c m : Entity, ((«회원» w k) ∧ («검사청구» w c k) ∧ («재적□동의» (.ratio (mkRat 1 10)) w c) ∧ («중앙회업무상황» w m) ∧ («업무회계위배» w c)))
     --| 행위: 중앙회검사 (금융감독원장 g 가 중앙회 b 를 검사하는 사건 e)
     act := fun w (x, k, b, a, e) => (∃ g : Entity, ((«금융감독원장» w g) ∧ («중앙회검사» w e g b))) }
 

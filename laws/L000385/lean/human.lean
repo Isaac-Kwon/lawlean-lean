@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000385
 open Lawlean Lawlean.Sym
 
-opaque «2회이상연장» : World → Entity → Prop
 opaque «같다» : World → Entity → Prop
 opaque «경비지원/1» : World → Entity → Prop
 opaque «공표/1» : World → Entity → Prop
@@ -16,7 +15,6 @@ opaque «관리현황/1» : World → Entity → Prop
 opaque «구청장» : World → Entity → Prop
 opaque «군수» : World → Entity → Prop
 opaque «금지» : World → Entity → Prop
-opaque «기간5년» : World → Entity → Prop
 opaque «내수면어업자» : World → Entity → Prop
 opaque «내수면에서/1» : World → Entity → Prop
 opaque «대집행손실보상배제/1» : World → Entity → Prop
@@ -45,7 +43,6 @@ opaque «연장허가/1» : World → Entity → Prop
 opaque «예산범위» : World → Entity → Prop
 opaque «요청» : World → Entity → Prop
 opaque «위탁/1» : World → Entity → Prop
-opaque «유효기간5년이내» : World → Entity → Prop
 opaque «의무자/1» : World → Entity → Prop
 opaque «이» : World → Entity → Prop
 opaque «이법» : World → Entity → Prop
@@ -73,6 +70,13 @@ opaque «하천» : World → Entity → Prop
 opaque «허용» : World → Entity → Entity → Prop
 opaque «협의» : World → Entity → Prop
 opaque «호수» : World → Entity → Prop
+
+opaque «□경우» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□연장» : Quantity.Value → World → Entity → Prop
+opaque «□허가» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «유효기간□» : Quantity.Value → World → Entity → Prop
+opaque «통지기간□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «내수면어업기본사항정함» : World → Entity → Prop
 
@@ -141,8 +145,6 @@ opaque «허가» : World → Entity → Entity → Prop
 opaque «타인내수면어업» : World → Entity → Entity → Prop
 
 opaque «내수면어업허가자» : World → Entity → Entity → Prop
-
-opaque «제1항허가» : World → Entity → Entity → Prop
 
 opaque «국회» : World → Entity → Prop
 
@@ -576,8 +578,6 @@ opaque «면허허가신고어업» : World → Entity → Entity → Prop
 
 opaque «제한정지취소처분» : World → Entity → Entity → Prop
 
-opaque «제16조사유» : World → Entity → Entity → Prop
-
 opaque «허가미연장» : World → Entity → Entity → Prop
 
 opaque «이전제거명령» : World → Entity → Entity → Prop
@@ -635,8 +635,6 @@ opaque «몰수» : World → Entity → Prop
 opaque «추징» : World → Entity → Prop
 
 opaque «몰수가능» : World → Entity → Entity → Prop
-
-opaque «제25조경우» : World → Entity → Entity → Prop
 
 opaque «어획물» : World → Entity → Prop
 
@@ -772,7 +770,7 @@ def A4.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 허가청 (x 는 특별자치시장·특별자치도지사·시장·군수·구청장 등 허가 권한 기관)
     subject := fun w (x, y, e) => («허가청» w x)
     --| 조건: 제1항허가 (기관 x 가 사유수면 y 에 대해 제1항에 따라 허가를 한 상태), 사유수면 (x 는 사유토지에 자연적으로 생기거나 인공적으로 조성된 내수면이다)
-    cond := fun w (x, y, e) => (∃ z : Entity, ((«제1항허가» w z y) ∧ («사유수면» w y)))
+    cond := fun w (x, y, e) => (∃ z : Entity, ((«□허가» (.ref "L000385.A4.P1") w z y) ∧ («사유수면» w y)))
     --| 행위: 내수면어업허가자 (x 는 사유수면 y 에 대한 제1항 허가를 받은 자)
     act := fun w (x, y, e) => (∀ b : Entity, ((«내수면어업허가자» w b y) ↔ ((«내수면어업허가자» w b y) ∧ («허용» w b y)))) }
 
@@ -1099,7 +1097,7 @@ def A11.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 신고받다 (x 가 신고 y 를 받는다), 신고 (x 가 사건 e 로 신고를 함, 대상 e), 신고인 (x 는 신고를 한 자이다)
     cond := fun w (x, e0, k, a) => (∃ e0 : Entity, ((«신고받다» w x e0) ∧ («신고/1» w e0) ∧ Sym.«대상» w e0 k ∧ («신고인» w a) ∧ Sym.«상대방» w e0 a))
     --| 행위: 통지기간5일 (사건 a 로부터 사건 e 까지 5일 이내)
-    act := fun w (x, e0, k, a) => (∃ e : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«상대방» w e a ∧ (Sym.evaluative2 "신고를 받은 날부터 5일 이내" "L000385.A11.P3" w e0 e))) }
+    act := fun w (x, e0, k, a) => (∃ e : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«상대방» w e a ∧ («통지기간□» (.period { days := 5 }) w e0 e))) }
 
 --| 내수면어업법 · L000385.A11.P5 · 규범 N5 (obligation)
 --| 특별자치시장·특별자치도지사는 해양수산부장관에게 직접, 시장·군수·구청장은 시·도지사를 거쳐 알림; 해양수산부령 위임
@@ -1159,11 +1157,11 @@ def A13.N1 : NormB (Entity) :=
     --| 조건: 면허어업 (x 는 면허를 받아 행하는 어업), 허가어업 (i 는 제1항 각 호의 어업 중 하나), 신고어업 (x 는 신고하여 행하는 어업)
     cond := fun w e => ((«면허어업» w e) ∨ («허가어업» w e) ∨ («신고어업» w e))
     --| 행위: 유효기간 (x 는 면허어업·허가어업·신고어업의 유효기간)
-    act := fun w e => ((«유효기간» w e) ∧ («기간5년» w e))
+    act := fun w e => ((«유효기간» w e) ∧ («기간□» (.period { years := 5 }) w e))
     --| 면제: 공익필요 (사건 e 가 공익사업 시행에 필요한 경우), 대통령령사유
     exempt := fun w e => (∃ c : Entity, ((Sym.evaluative2 "공익사업 시행에 필요한 경우" "L000385.A13.P2" w c e) ∨ («대통령령사유» w e)))
     --| 대체 이행: 공익필요 (사건 e 가 공익사업 시행에 필요한 경우)
-    alt := fun w e => (∃ c : Entity, ((Sym.evaluative2 "공익사업 시행에 필요한 경우" "L000385.A13.P2" w c e) ∧ («유효기간5년이내» w e))) }
+    alt := fun w e => (∃ c : Entity, ((Sym.evaluative2 "공익사업 시행에 필요한 경우" "L000385.A13.P2" w c e) ∧ («유효기간□» (.bound .le (.period { years := 5 })) w e))) }
 
 --| 내수면어업법 · L000385.A13.P3 · 규범 N2 (obligation)
 --| 연장 범위는 본문 기간 내 (제2항 본문 기간)
@@ -1185,7 +1183,7 @@ def A13.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (e, c) => True
     --| 조건: 연장허가 (사건 e 로 유효기간 연장을 허가), 연장총기간 (연장허가로 누적된 총연장허가기간)
-    cond := fun w (e, c) => ((«연장허가/1» w e) ∧ («연장총기간» w c e) ∧ («2회이상연장» w e))
+    cond := fun w (e, c) => ((«연장허가/1» w e) ∧ («연장총기간» w c e) ∧ («□연장» (.bound .ge (.count 2 "회")) w e))
     --| 행위: -
     act := fun w (e, c) => ¬ («연장총기간초과» w c) }
 
@@ -1498,7 +1496,7 @@ def A26.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 범인 (x 는 범죄 y 의 범인)
     subject := fun w (x, i, k) => («범인» w k x)
     --| 조건: 제25조경우 (k 는 제25조 위반 사건, x 는 그 범인), 어획물 (i 는 어획물), 어선 (i 는 어선), 어구 (i 는 어구), 폭발물 (y 는 폭발물이다), 유해성물질 (i 는 인체급성·인체만성·생태유해성물질), 소유소지 (x 가 물건 i 를 소유하거나 소지함)
-    cond := fun w (x, i, k) => ((«제25조경우» w k x) ∧ ((«어획물» w i) ∨ («어선» w i) ∨ («어구» w i) ∨ («폭발물» w i) ∨ («유해성물질» w i)) ∧ («소유소지» w x i))
+    cond := fun w (x, i, k) => ((«□경우» (.ref "L000385.A25") w k x) ∧ ((«어획물» w i) ∨ («어선» w i) ∨ («어구» w i) ∨ («폭발물» w i) ∨ («유해성물질» w i)) ∧ («소유소지» w x i))
     --| 행위: 몰수가능 (x 가 사건 k 에서 물건 i 를 몰수할 수 있음 (제25조 경우 범인 소유·소지 어획물·어선·어구·폭발물·유해성물질))
     act := fun w (x, i, k) => («몰수가능» w x i) }
 
@@ -1522,7 +1520,8 @@ def A27.P2.I1 : SanctionB :=
     --| 부과 요건: 유어질서위반 (x 가 유어질서를 위반함, 대상 y)
     trigger := fun w x => (∃ i : Entity, («유어질서위반» w x i))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 내수면어업법 · L000385.A27.P2.I1_2 · 과태료 (필수, 행정관청)
 def A27.P2.I1_2 : SanctionB :=
@@ -1532,7 +1531,8 @@ def A27.P2.I1_2 : SanctionB :=
     --| 부과 요건: 조사열람거부 (x 가 조사 또는 열람을 거부·방해·기피함, 대상 y), 정당사유 (정당한 사유가 있음)
     trigger := fun w x => (∃ i : Entity, ((«조사열람거부» w x i) ∧ ¬ (OT.evaluative "정당한 사유" "" w x)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 내수면어업법 · L000385.A27.P2.I2 · 과태료 (필수, 행정관청)
 def A27.P2.I2 : SanctionB :=
@@ -1542,7 +1542,8 @@ def A27.P2.I2 : SanctionB :=
     --| 부과 요건: 준용명령불이행 (x 가 준용되는 수산자원관리법 제16조 명령을 이행하지 아니함, 대상 y)
     trigger := fun w x => (∃ i : Entity, («준용명령불이행» w x i))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 내수면어업법 · L000385 · 간주 «신고수리»
 def A11.P4 : Deeming :=

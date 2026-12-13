@@ -1,0 +1,63 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제10조제2항기준",
+   "owner": "A14.N1",
+   "src": "L000283.A14.P1",
+   "status": "typed",
+   "stem": "□기준",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000283.A10.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11조제1호해당",
+   "owner": "A16_2.N2",
+   "src": "L000283.A16_2.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000283.A11.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "지원금10퍼센트이내",
+   "owner": "A16_5.N3",
+   "src": "L000283.A16_5.P3",
+   "status": "typed",
+   "stem": "지원금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "den": 100,
+      "num": 10,
+      "t": "ratio"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -518,8 +518,6 @@ opaque Gongmuwon : World → Entity → Prop
 
 opaque Gamjeong : World → Entity → Prop
 
-opaque Hyeongbeopje129joje132jojeokyong : World → Entity → Prop
-
 opaque Gongmuwonuije : World → Entity → Prop
 
 opaque Uiroebateunja : World → Entity → Prop

@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001362
 open Lawlean Lawlean.Sym
 
-opaque «10일이상» : World → Entity → Prop
-opaque «10일전» : World → Entity → Prop
 opaque «거부» : World → Entity → Entity → Prop
 opaque «게시» : World → Entity → Prop
 opaque «결과» : World → Entity → Prop
@@ -119,7 +117,6 @@ opaque «전자문서신청/1» : World → Entity → Prop
 opaque «절차거침» : World → Entity → Prop
 opaque «접수/1» : World → Entity → Prop
 opaque «정정/1» : World → Entity → Prop
-opaque «제1항예고» : World → Entity → Prop
 opaque «제공노력/1» : World → Entity → Prop
 opaque «제목» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -169,6 +166,13 @@ opaque «행정청입법예고» : World → Entity → Entity → Prop
 opaque «행행» : World → Entity → Entity → Prop
 opaque «헌법재판소사무처장» : World → Entity → Prop
 opaque «활성화조치/1» : World → Entity → Prop
+
+opaque «□공청회» : Quantity.Value → World → Entity → Prop
+opaque «□예고» : Quantity.Value → World → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «공고일후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «무산횟수□» : Quantity.Value → World → Entity → Prop
 
 opaque «행정절차» : World → Entity → Prop
 
@@ -812,8 +816,6 @@ opaque «단독개최» : World → Entity → Entity → Prop
 
 opaque «불가사유» : World → Entity → Entity → Prop
 
-opaque «무산횟수3회이상» : World → Entity → Prop
-
 opaque «구축운영망» : World → Entity → Entity → Prop
 
 opaque «토론참여» : World → Entity → Entity → Prop
@@ -821,10 +823,6 @@ opaque «토론참여» : World → Entity → Entity → Prop
 opaque «위임사항» : World → Entity → Prop
 def «위임사항».delegated : Delegated Unit :=
   { src := "L001362.A38_2.P5", instrument := "대통령령", what := "온라인공청회의 실시 방법 및 절차" }
-
-opaque «제22조2항1호공청회» : World → Entity → Prop
-
-opaque «제22조2항3호공청회» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
 
@@ -1036,10 +1034,6 @@ opaque «입법예고갈음» : World → Entity → Entity → Prop
 opaque «법령등입법» : World → Entity → Prop
 
 opaque «예고기간» : World → Entity → Entity → Prop
-
-opaque «기간20일이상» : World → Entity → Prop
-
-opaque «기간10일이상» : World → Entity → Prop
 
 opaque «단축» : World → Entity → Entity → Prop
 
@@ -1735,7 +1729,7 @@ def A15.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공고송달 (x 는 제14조제4항에 따라 공고로 송달하는 경우), 문서 (x 는 문서 (전자문서 포함 여부는 법령별 정의에 따름)), 특별규정 (x 는 다른 법령등에 송달 효력 발생에 관한 특별한 규정이 있는 경우)
     cond := fun w (x, i, y) => ((«공고송달» w x) ∧ («문서» w i) ∧ ¬ («특별규정» w x))
     --| 행위: 공고일후14일 (공고일부터 14일이 지난 때)
-    act := fun w (x, i, y) => (Sym.timely "공고일부터 14일이 지난 때" "L001362.A15.P3" w x i)
+    act := fun w (x, i, y) => («공고일후□» (.period { days := 14 }) w x i)
     --| 면제: 특별사유시기정 (긴급히 시행하여야 할 특별한 사유가 있어 효력 발생 시기를 달리 정하여 공고한 경우)
     exempt := fun w (x, i, y) => («특별사유시기정» w x) }
 
@@ -2110,7 +2104,7 @@ def A21.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 청문 (x 는 청문 (행정청이 처분 전 당사자등의 의견을 직접 듣고 증거를 조사하는 절차)), 청문시작 (청문 i 가 시작되는 날)
     cond := fun w (x, k, y) => (∃ t : Entity, ((«청문» w k) ∧ («주재» w k x) ∧ («청문시작/2» w k t) ∧ Sym.«대상» w k y))
     --| 행위: 청문통지 (청문 k 의 시작 전 통지 a 가 이루어진다)
-    act := fun w (x, k, y) => (∃ e : Entity, ((«청문통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ (∃ auto4 : Entity, ((«10일전» w auto4) ∧ («시기» w e auto4))))) }
+    act := fun w (x, k, y) => (∃ e : Entity, ((«청문통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ (∃ auto4 : Entity, ((«□전» (.period { days := 10 }) w auto4) ∧ («시기» w e auto4))))) }
 
 --| 행정절차법 · L001362.A21.P2 · 규범 N9 (declaration)
 --| 청문 통지 시 제4~6호 사항을 청문 필요 사항으로 갈음
@@ -2135,7 +2129,7 @@ def A21.N10 : NormB (Entity × Entity × Entity) :=
     --| 조건: 처분기한 (c 는 처분 k 의 의견제출기한)
     cond := fun w (x, k, c) => («처분기한» w c k)
     --| 행위: 의견제출기간고려 (기한 c 는 의견제출에 필요한 기간을 10일 이상으로 고려하여 정해진다)
-    act := fun w (x, k, c) => (∃ auto5 : Entity, ((«10일이상» w auto5) ∧ («의견제출기간고려» w c auto5))) }
+    act := fun w (x, k, c) => (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.bound .ge (.period { days := 10 }))) ∧ («의견제출기간고려» w c auto5))) }
 
 --| 행정절차법 · L001362.A21.P4 · 규범 N11 (permission)
 def A21.N11 : NormB (Entity × Entity × Entity) :=
@@ -2405,7 +2399,7 @@ def A27_2.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 행정청 (x 는 행정청)
     subject := fun w (x, i, y, c, e) => («행정청» w x)
     --| 조건: 처분 (x 는 처분 (행정청의 구체적 사실에 관한 공권력 행사 또는 거부)), 의견 (x 는 행정과정에서 국민이 낸 의견), 반영 (x 가 처분 k 를 할 때 제시의견 c 를 처분에 반영한 사건), 당사자등 (x 는 당사자등 (처분의 상대방 등)), 처분있음 (처분 i 가 행해짐), 설명요청 (당사자등 y 가 처분 i 의 이유 설명을 요청한 사건 e), 90일이내 (사건 a 에서 e 까지 90일 이내)
-    cond := fun w (x, i, y, c, e) => ((«처분» w i) ∧ Sym.«행위자» w i x ∧ («의견» w c) ∧ ¬ («반영/3» w x i c) ∧ («당사자등» w y) ∧ (∃ a : Entity, ((«처분있음» w a) ∧ («설명요청» w e y i) ∧ (Sym.timely "처분이 있음을 안 날부터 90일 이내" "L001362.A27_2.P2" w a e))))
+    cond := fun w (x, i, y, c, e) => ((«처분» w i) ∧ Sym.«행위자» w i x ∧ («의견» w c) ∧ ¬ («반영/3» w x i c) ∧ («당사자등» w y) ∧ (∃ a : Entity, ((«처분있음» w a) ∧ («설명요청» w e y i) ∧ (Quantity.span .le ({ days := 90 }) w a e))))
     --| 행위: 이유통지 (사건 e 로 이유를 알림), 서면 (서면 형식)
     act := fun w (x, i, y, c, e) => (∃ e2 c2 : Entity, ((«이유통지/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 c2 ∧ («서면» w e2)))
     --| 면제: 동의 (당사자등이 동의함), 방법통지가능 (말·정보통신망 등 그 밖의 방법으로 알리는 것이 허용됨)
@@ -2726,7 +2720,7 @@ def A35.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 당사자등 (x 는 당사자등 (처분의 상대방 등)), 출석불능정당 (x 당사자등이 정당한 사유로 청문기일에 출석하지 못함), 의견서불제출 (x 당사자등이 제31조제3항 의견서를 제출하지 아니함)
     cond := fun w (x, p, g) => (((«당사자등» w p) ∧ («출석불능정당/1» w p)) ∨ («의견서불제출/1» w p))
     --| 행위: 기간지정 (주재자가 기간 e 를 정함, 기간은 10일 이상), 기간 (x 는 기간 (시점에서 시점까지)), 요구 (e 는 관계 행정청에 대한 요구 사건)
-    act := fun w (x, p, g) => ((«기간지정» w x g) ∧ («기간» w g) ∧ («10일이상» w g) ∧ («요구/2» w x p)) }
+    act := fun w (x, p, g) => ((«기간지정» w x g) ∧ («기간» w g) ∧ (Quantity.denotes w g (.bound .ge (.period { days := 10 }))) ∧ («요구/2» w x p)) }
 
 --| 행정절차법 · L001362.A35.P3 · 규범 N4 (permission)
 def A35.N4 : NormB (Entity × Entity) :=
@@ -2892,11 +2886,11 @@ def A38_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 행정청 (x 는 행정청)
     subject := fun w (x, e, k) => («행정청» w x)
     --| 조건: 불가사유 (사건 k 에 대해 공청회 개최가 어려운 국민 안전·권익보호상 이유가 존재), 무산횟수3회이상 (x 에 관한 공청회가 행정청 책임 없는 사유로 무산된 횟수가 3회 이상), 의견수렴필요 (널리 의견을 수렴하기 위하여 단독으로 개최할 필요가 있다고 인정하는 경우)
-    cond := fun w (x, e, k) => ((«불가사유» w k e) ∨ («무산횟수3회이상» w k) ∨ (Sym.evaluative2 "널리 의견을 수렴하기 위하여 단독으로 개최할 필요가 있다고 인정하는 경우" "L001362.A38_2.P2.I3" w x e))
+    cond := fun w (x, e, k) => ((«불가사유» w k e) ∨ («무산횟수□» (.bound .ge (.count 3 "회")) w k) ∨ (Sym.evaluative2 "널리 의견을 수렴하기 위하여 단독으로 개최할 필요가 있다고 인정하는 경우" "L001362.A38_2.P2.I3" w x e))
     --| 행위: 단독개최 (x 가 온라인공청회 e 를 단독으로 개최), 온라인공청회 (온라인공청회)
     act := fun w (x, e, k) => ((«단독개최» w x e) ∧ («온라인공청회» w e))
     --| 면제: 제22조2항1호공청회 (x 는 다른 법령등에서 공청회를 개최하도록 규정한 공청회), 제22조2항3호공청회 (x 는 국민생활에 큰 영향을 미치는 처분에 대해 요구에 따라 실시하는 공청회), 실시 (x 가 공청회 e 를 실시)
-    exempt := fun w (x, e, k) => (∃ c : Entity, (((«제22조2항1호공청회» w c) ∨ («제22조2항3호공청회» w c)) ∧ («실시» w x c))) }
+    exempt := fun w (x, e, k) => (∃ c : Entity, (((«□공청회» (.ref "L001362.A22.P2.I1") w c) ∨ («□공청회» (.ref "L001362.A22.P2.I3") w c)) ∧ («실시» w x c))) }
 
 --| 행정절차법 · L001362.A38_2.P3 · 규범 N3 (obligation)
 --| 의견제출·토론참여 가능하도록 적절한 전자적 처리능력을 갖춘 망
@@ -3265,7 +3259,7 @@ def A42.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 행정청 (x 는 행정청)
     subject := fun w (x, i, e, c) => («행정청» w x)
     --| 조건: 입법안 (x 는 예고된 입법안)
-    cond := fun w (x, i, e, c) => ((«입법안» w i) ∧ («제1항예고» w i))
+    cond := fun w (x, i, e, c) => ((«입법안» w i) ∧ («□예고» (.ref "L001362.A42.P1") w i))
     --| 행위: 수렴 (a 는 정책토론 c 를 통해 국민의 다양하고 창의적인 의견을 수렴하는 사건), 온라인공청회 (온라인공청회)
     act := fun w (x, i, e, c) => (∃ e c : Entity, ((«수렴/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («온라인공청회» w e))) }
 
@@ -3412,7 +3406,7 @@ def A46.N3 : NormB (Entity × Entity) :=
     --| 조건: 행정예고 (x 는 행정예고)
     cond := fun w (a, d) => («행정예고» w a)
     --| 행위: 예고기간 (기간 d 는 행정예고 a 의 예고기간), 기간20일이상 (기간 d 가 20일 이상)
-    act := fun w (a, d) => (∃ d : Entity, ((«예고기간» w a d) ∧ ((«예고내용성격고려» w d) → («기간20일이상» w d)))) }
+    act := fun w (a, d) => (∃ d : Entity, ((«예고기간» w a d) ∧ ((«예고내용성격고려» w d) → («기간□» (.bound .ge (.period { days := 20 })) w d)))) }
 
 --| 행정절차법 · L001362.A46.P4 · 규범 N4 (permission)
 --| 제3항에도 불구하고 특칙
@@ -3436,7 +3430,7 @@ def A46.N5 : NormB (Entity × Entity) :=
     --| 조건: 단축 (행정예고기간 d 를 단축하는 것)
     cond := fun w (a, d) => (∃ x : Entity, («단축» w x d))
     --| 행위: 기간10일이상 (기간 d 가 10일 이상)
-    act := fun w (a, d) => («기간10일이상» w d) }
+    act := fun w (a, d) => («기간□» (.bound .ge (.period { days := 10 })) w d) }
 
 --| 행정절차법 · L001362.A47.P1 · 규범 N1 (obligation)
 --| 정책등안의 취지·주요 내용 등 — '등'의 범위는 원문 불명확

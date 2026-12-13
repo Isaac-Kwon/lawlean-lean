@@ -402,8 +402,6 @@ opaque «수산식품관련법인단체» : World → Entity → Prop
 
 opaque «임직원» : World → Entity → Prop
 
-opaque «형법129조132조적용» : World → Entity → Prop
-
 --| 김산업의 육성 및 지원에 관한 법률 · L013927.A2.I2 · 정의 «김산업»
 def «김산업» : World → Entity → Prop :=
   fun w x => («김산업정의» w x)

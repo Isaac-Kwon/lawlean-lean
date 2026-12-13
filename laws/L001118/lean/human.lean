@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001118
 open Lawlean Lawlean.Sym
 
-opaque «1개월» : World → Entity → Prop
 opaque «가능» : World → Entity → Prop
 opaque «같은순위상속인/2» : World → Entity → Entity → Prop
 opaque «같은순위상속인다수» : World → Entity → Prop
@@ -42,7 +41,6 @@ opaque «양도/1» : World → Entity → Prop
 opaque «의사확인/1» : World → Entity → Prop
 opaque «인지» : World → Entity → Prop
 opaque «재판서게재청구/1» : World → Entity → Prop
-opaque «제30조청구» : World → Entity → Prop
 opaque «지급/1» : World → Entity → Prop
 opaque «참가» : World → Entity → Prop
 opaque «청구가능» : World → Entity → Entity → Prop
@@ -50,6 +48,11 @@ opaque «청구를받은자» : World → Entity → Prop
 opaque «청구인/1» : World → Entity → Prop
 opaque «청구자» : World → Entity → Prop
 opaque «형사보상/1» : World → Entity → Prop
+
+opaque «□청구» : Quantity.Value → World → Entity → Prop
+opaque «신청일□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «형사소송247조처분» : World → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
 
@@ -384,8 +387,6 @@ opaque «불송치결정받음» : World → Entity → Entity → Prop
 opaque «보상사유있음» : World → Entity → Entity → Prop
 
 opaque «종국적처분» : World → Entity → Prop
-
-opaque «형사소송247조처분» : World → Entity → Prop
 
 opaque «거짓자백» : World → Entity → Entity → Prop
 
@@ -971,7 +972,7 @@ def A25.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 보상결정 (x 는 법원 y 가 한 보상결정), 확정 (x 는 확정된 재판 결정)
     cond := fun w (x, k, e, c) => ((«보상결정/1» w k) ∧ («확정» w k))
     --| 행위: 관보 (x 는 관보 게재 매체), 2주일내 (a 는 e 를 2주일 내에 한다)
-    act := fun w (x, k, e, c) => (∃ c : Entity, ((«관보» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ (Sym.evaluative2 "2주일 내에" "L001118.A25" w x e))) }
+    act := fun w (x, k, e, c) => (∃ c : Entity, ((«관보» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ weeks := 2 }) w x e))) }
 
 --| 형사보상 및 명예회복에 관한 법률 · L001118.A25.P1 · 규범 N2 (obligation)
 --| 두 종류 이상의 일간신문에 각각 한 번씩; 신청인이 선택
@@ -983,7 +984,7 @@ def A25.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보상결정 (x 는 법원 y 가 한 보상결정), 확정 (x 는 확정된 재판 결정), 신청 (x 는 법원에 대한 신청), 신청인 (x 는 공시를 신청한 보상결정 수령자)
     cond := fun w (x, k, e) => (∃ s y : Entity, ((«보상결정/1» w k) ∧ («확정» w k) ∧ («신청» w s) ∧ («신청인» w y) ∧ («신청인요청» w s y)))
     --| 행위: 일간신문 (x 는 일간신문 게재 매체), 신청일30일내 (a 는 e 를 신청일부터 30일 이내에 한다)
-    act := fun w (x, k, e) => (∃ c : Entity, ((«일간신문» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ (Sym.evaluative2 "신청일부터 30일 이내에" "L001118.A25" w x e))) }
+    act := fun w (x, k, e) => (∃ c : Entity, ((«일간신문» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ («신청일□» (.bound .le (.period { days := 30 })) w x e))) }
 
 --| 형사보상 및 명예회복에 관한 법률 · L001118.A26.P1 · 규범 N1 (permission)
 --| 구금 보상청구권은 피청구인인 국가에 대하여 발생
@@ -1134,7 +1135,7 @@ def A31.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 청구인 (y 는 사건 i 의 무죄재판서 게재를 청구한 피고인(청구인))
     subject := fun w (x, e, c, r) => («청구인/1» w x)
     --| 조건: 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 무죄재판서 (x 는 무죄재판서)
-    cond := fun w (x, e, c, r) => ((«청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ («무죄재판서» w r) ∧ («제30조청구» w e))
+    cond := fun w (x, e, c, r) => ((«청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ («무죄재판서» w r) ∧ («□청구» (.ref "L001118.A30") w e))
     --| 행위: 확정증명서 (x 는 그 재판의 확정증명서), 첨부 (사건 e 로 문서 y 가 보상청구서 x 에 첨부됨), 제출 (사건 e 로 문서 y 가 법원에 제출됨)
     act := fun w (x, e, c, r) => (∃ c : Entity, ((«확정증명서» w c) ∧ («첨부» w c e) ∧ («제출» w e c))) }
 
@@ -1176,7 +1177,7 @@ def A32.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 면제: -
     exempt := fun w (x, i, k, a) => False
     --| 대체 이행: 송부 (사건 e 로 확정재판기록 c 가 지방공소청에 송부됨)
-    alt := fun w (x, i, k, a) => (∃ e : Entity, (∃ j : Entity, ((«송부» w j k) ∧ (∃ auto2 : Entity, ((«1개월» w auto2) ∧ («기한내» w e j auto2)))))) }
+    alt := fun w (x, i, k, a) => (∃ e : Entity, (∃ j : Entity, ((«송부» w j k) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { months := 1 })) ∧ («기한내» w e j auto2)))))) }
 
 --| 형사보상 및 명예회복에 관한 법률 · L001118.A32.P2 · 규범 N2 (permission)
 def A32.N2 : NormB (Entity × Entity) :=

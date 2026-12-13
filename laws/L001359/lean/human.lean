@@ -98,6 +98,10 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «회신기간이내» : World → Entity → Entity → Prop
 
+opaque «□발급» : Quantity.Value → World → Entity → Entity → Prop
+opaque «근무시간기준□» : Quantity.Value → World → Entity → Prop
+opaque «처리기간□» : Quantity.Value → World → Entity → Prop
+
 opaque «규정대상» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -430,15 +434,9 @@ opaque «산입» : World → Entity → Entity → Prop
 
 opaque «공휴일토요일» : World → Entity → Prop
 
-opaque «근무시간기준1일» : World → Entity → Prop
-
 opaque «일단위계산» : World → Entity → Entity → Prop
 
 opaque «민법준용» : World → Entity → Entity → Prop
-
-opaque «처리기간5일이하» : World → Entity → Prop
-
-opaque «처리기간6일이상» : World → Entity → Prop
 
 opaque «처리기간주월연» : World → Entity → Prop
 
@@ -609,8 +607,6 @@ opaque «다른행정기관소관» : World → Entity → Prop
 opaque «감면» : World → Entity → Entity → Prop
 
 opaque «수수료» : World → Entity → Prop
-
-opaque «제1항발급» : World → Entity → Entity → Prop
 
 opaque «발급가능종류» : World → Entity → Prop
 def «발급가능종류».delegated : Delegated Unit :=
@@ -1497,7 +1493,7 @@ def A19.N1 : NormB (Entity × Entity) :=
     --| 주체: 행정기관 (x 는 국회·법원·헌법재판소·선관위의 행정사무 기관, 중앙행정기관과 그 소속기관, 지방자치단체와 그 소속기관, 공공기관, 또는 행정권한을 위임·위탁받은 자)
     subject := fun w (x, k) => («행정기관» w x)
     --| 조건: 처리기간5일이하 (민원 k 의 처리기간을 5일 이하로 정한 경우)
-    cond := fun w (x, k) => («처리기간5일이하» w k)
+    cond := fun w (x, k) => («처리기간□» (.bound .le (.period { days := 5 })) w k)
     --| 행위: 처리기간계산 (c 는 민원 k 의 처리기간을 시간 단위로 계산하는 것), 공휴일토요일 (x 는 공휴일 또는 토요일), 산입 (x 는 날 또는 시간 단위를 처리기간 계산에 산입하는 것)
     act := fun w (x, k) => ((«처리기간계산» w x k) ∧ ¬ (∃ d : Entity, ((«공휴일토요일» w d) ∧ («산입» w x d)))) }
 
@@ -1509,9 +1505,9 @@ def A19.N2 : NormB (Entity) :=
     --| 주체: 행정기관 (x 는 국회·법원·헌법재판소·선관위의 행정사무 기관, 중앙행정기관과 그 소속기관, 지방자치단체와 그 소속기관, 공공기관, 또는 행정권한을 위임·위탁받은 자)
     subject := fun w x => («행정기관» w x)
     --| 조건: 처리기간5일이하 (민원 k 의 처리기간을 5일 이하로 정한 경우)
-    cond := fun w x => (∃ k : Entity, («처리기간5일이하» w k))
+    cond := fun w x => (∃ k : Entity, («처리기간□» (.bound .le (.period { days := 5 })) w k))
     --| 행위: 근무시간기준1일 (x 는 1일을 8시간 근무시간으로 보는 기준)
-    act := fun w x => («근무시간기준1일» w x) }
+    act := fun w x => («근무시간기준□» (.period { days := 1 }) w x) }
 
 --| 민원 처리에 관한 법률 · L001359.A19.P2 · 규범 N3 (declaration)
 def A19.N3 : NormB (Entity × Entity) :=
@@ -1520,7 +1516,7 @@ def A19.N3 : NormB (Entity × Entity) :=
     --| 주체: 행정기관 (x 는 국회·법원·헌법재판소·선관위의 행정사무 기관, 중앙행정기관과 그 소속기관, 지방자치단체와 그 소속기관, 공공기관, 또는 행정권한을 위임·위탁받은 자)
     subject := fun w (x, k) => («행정기관» w x)
     --| 조건: 처리기간6일이상 (민원 k 의 처리기간을 6일 이상으로 정한 경우)
-    cond := fun w (x, k) => («처리기간6일이상» w k)
+    cond := fun w (x, k) => («처리기간□» (.bound .ge (.period { days := 6 })) w k)
     --| 행위: 일단위계산 (c 는 민원 k 의 처리기간을 일 단위로 첫날 산입하여 계산하는 것)
     act := fun w (x, k) => («일단위계산» w x k) }
 
@@ -1531,7 +1527,7 @@ def A19.N4 : NormB (Entity × Entity) :=
     --| 주체: 행정기관 (x 는 국회·법원·헌법재판소·선관위의 행정사무 기관, 중앙행정기관과 그 소속기관, 지방자치단체와 그 소속기관, 공공기관, 또는 행정권한을 위임·위탁받은 자)
     subject := fun w (x, k) => («행정기관» w x)
     --| 조건: 처리기간6일이상 (민원 k 의 처리기간을 6일 이상으로 정한 경우)
-    cond := fun w (x, k) => («처리기간6일이상» w k)
+    cond := fun w (x, k) => («처리기간□» (.bound .ge (.period { days := 6 })) w k)
     --| 행위: 산입 (x 는 날 또는 시간 단위를 처리기간 계산에 산입하는 것), 공휴일토요일 (x 는 공휴일 또는 토요일)
     act := fun w (x, k) => ((∃ auto5 : Entity, ((«첫날» w auto5) ∧ («산입» w x auto5))) ∧ ¬ (∃ d : Entity, ((«공휴일토요일» w d) ∧ («산입» w x d)))) }
 
@@ -1787,7 +1783,7 @@ def A28.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 행정기관의장 (x 는 행정기관의 장)
     subject := fun w (x, e1, c) => («행정기관의장» w x)
     --| 조건: 제1항발급 (e 는 제28조제1항에 따른 민원문서 발급 사건)
-    cond := fun w (x, e1, c) => (∃ e1 : Entity, ((«제1항발급» w e1 x) ∧ Sym.«행위자» w e1 x))
+    cond := fun w (x, e1, c) => (∃ e1 : Entity, ((«□발급» (.ref "L001359.A28.P1") w e1 x) ∧ Sym.«행위자» w e1 x))
     --| 행위: 감면 (e 는 수수료 y 를 감면하는 사건), 수수료 (x 는 민원문서 발급 수수료)
     act := fun w (x, e1, c) => (∃ e : Entity, ((«감면» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («수수료» w c)))
     --| 면제: -

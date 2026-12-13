@@ -40,6 +40,10 @@ opaque «협의/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «후보자» : World → Entity → Prop
 opaque «후보자추천/1» : World → Entity → Prop
 
+opaque «과거□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «합산□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적달성» : World → Entity → Prop
 
 opaque «시도사무» : World → Entity → Prop
@@ -76,8 +80,6 @@ opaque «사무범위» : World → Entity → Entity → Prop
 
 opaque «교육감임기» : World → Entity → Prop
 
-opaque «임기4년» : World → Entity → Prop
-
 opaque «계속재임3기한정» : World → Entity → Prop
 
 opaque «교육감선거규정» : World → Entity → Prop
@@ -111,8 +113,6 @@ opaque «교육감후보자» : World → Entity → Prop
 opaque «피선거권» : World → Entity → Entity → Prop
 
 opaque «후보자등록신청개시일» : World → Entity → Prop
-
-opaque «과거1년» : World → Entity → Entity → Prop
 
 opaque «정당당원» : World → Entity → Entity → Prop
 
@@ -704,7 +704,7 @@ def A21.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기4년 (x 의 임기는 4년이다)
-    act := fun w x => («임기4년» w x) }
+    act := fun w x => («임기□» (.period { years := 4 }) w x) }
 
 --| 지방교육자치에 관한 법률 · L000898.A21 · 규범 N2 (declaration)
 --| 계속 재임 상한을 3기로 정하는 선언
@@ -750,7 +750,7 @@ def A24.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 교육감후보자 (x 는 교육감후보자가 되려는 사람)
     subject := fun w (x, e, a) => («교육감후보자» w x)
     --| 조건: 후보자등록신청개시일 (x 는 후보자등록신청개시일), 과거1년 (사건 a 가 기준 시점 e 부터 과거 1년 이내)
-    cond := fun w (x, e, a) => ((«후보자등록신청개시일» w e) ∧ («과거1년» w a e))
+    cond := fun w (x, e, a) => ((«후보자등록신청개시일» w e) ∧ («과거□» (.period { years := 1 }) w a e))
     --| 행위: 피선거권 (x 가 y(시ㆍ도지사)의 피선거권이 있다), 시도지사 (x 는 시ㆍ도지사), 정당 (x 는 정당), 정당당원 (x 가 정당 y 의 당원이다)
     act := fun w (x, e, a) => ((∃ auto1 : Entity, ((«시도지사» w auto1) ∧ («피선거권» w x auto1))) ∧ ¬ (∃ y : Entity, ((«정당» w y) ∧ («정당당원» w x y)))) }
 
@@ -764,7 +764,7 @@ def A24.N2 : NormB (Entity × Entity) :=
     --| 조건: 후보자등록신청개시일 (x 는 후보자등록신청개시일)
     cond := fun w (x, e) => («후보자등록신청개시일» w e)
     --| 행위: 경력보유 (x 가 기준 시점 e 에 경력 c 를 보유한다), 합산3년이상 (3년 이상)
-    act := fun w (x, e) => (∃ c : Entity, ((«경력보유» w x c e) ∧ (Sym.evaluative2 "3년 이상" "L000898.A24.P2" w c e))) }
+    act := fun w (x, e) => (∃ c : Entity, ((«경력보유» w x c e) ∧ («합산□» (.bound .ge (.period { years := 3 })) w c e))) }
 
 --| 지방교육자치에 관한 법률 · L000898.A24_2.P1 · 규범 N1 (right)
 def A24_2.N1 : NormB (Entity × Entity) :=
@@ -1322,9 +1322,9 @@ def A42.N8 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 중앙행정기관장 (x 는 관계 중앙행정기관의 장)
     subject := fun w (x, a, y, e) => («중앙행정기관장» w x)
     --| 조건: 2개월이내 (통보받은 날 a 부터 검토 e 가 2개월 이내)
-    cond := fun w (x, a, y, e) => ((«통보받음» w a x) ∧ Sym.«내용» w a y ∧ (Sym.timely "2개월 이내" "L000898.A42.P5" w a e))
+    cond := fun w (x, a, y, e) => ((«통보받음» w a x) ∧ Sym.«내용» w a y ∧ (Quantity.span .le ({ months := 2 }) w a e))
     --| 행위: 타당성검토 (사건 e 는 의견·통보 내용의 타당성 검토), 2개월이내 (통보받은 날 a 부터 검토 e 가 2개월 이내)
-    act := fun w (x, a, y, e) => (∃ e2 : Entity, ((«타당성검토» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ (Sym.timely "2개월 이내" "L000898.A42.P5" w a e2))) }
+    act := fun w (x, a, y, e) => (∃ e2 : Entity, ((«타당성검토» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ (Quantity.span .le ({ months := 2 }) w a e2))) }
 
 --| 지방교육자치에 관한 법률 · L000898.A42.P5 · 규범 N9 (obligation)
 def A42.N9 : NormB (Entity × Entity × Entity) :=

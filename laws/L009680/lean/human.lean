@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009680
 open Lawlean Lawlean.Sym
 
-opaque «10년주기/1» : World → Entity → Prop
-opaque «1년» : World → Entity → Prop
-opaque «6개월» : World → Entity → Prop
 opaque «갖춤» : World → Entity → Entity → Prop
 opaque «개선명령/1» : World → Entity → Prop
 opaque «개선명령/3» : World → Entity → Entity → Entity → Prop
@@ -79,6 +76,8 @@ opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «환경오염피해발생우려» : World → Entity → Prop
 
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+
 --| 악취방지법 · L009680.A2.I1 · 정의 «악취»
 opaque «악취» : World → Entity → Prop
 
@@ -139,8 +138,6 @@ opaque «모든국민» : World → Entity → Prop
 opaque «사업활동» : World → Entity → Prop
 
 opaque «피해» : World → Entity → Entity → Prop
-
-opaque «10년주기» : World → Entity → Entity → Prop
 
 opaque «재정기술지원» : World → Entity → Prop
 
@@ -832,7 +829,7 @@ def A3.N8 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 수립시행 (사건 e 는 시책을 수립ㆍ시행), 종합시책 (x 는 악취방지에 관한 종합시책), 10년주기 (사건 e 는 10년마다 이루어짐)
-    act := fun w (x, e) => (∃ e c : Entity, ((«수립시행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («종합시책» w c) ∧ («10년주기/1» w e))) }
+    act := fun w (x, e) => (∃ e c : Entity, ((«수립시행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («종합시책» w c) ∧ («□주기» (.period { years := 10 }) w e))) }
 
 --| 악취방지법 · L009680.A4.P1 · 규범 N1 (declaration)
 --| 병렬 1/2; 조사 방법은 기후에너지환경부령 위임
@@ -986,9 +983,9 @@ def A8_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지정고시됨 (e 는 시설 y 에 대한 지정·고시 사건)
     cond := fun w (x, i, e) => ((«지정고시됨» w e i) ∧ («신고자» w x))
     --| 행위: 악취방지조치 (e 는 악취방지계획에 따라 악취방지에 필요한 조치를 하는 행위)
-    act := fun w (x, i, e) => (∃ f : Entity, ((«악취방지조치» w f x) ∧ Sym.«대상» w f i ∧ (∃ auto4 : Entity, ((«1년» w auto4) ∧ («기한내» w f e auto4)))))
+    act := fun w (x, i, e) => (∃ f : Entity, ((«악취방지조치» w f x) ∧ Sym.«대상» w f i ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 1 })) ∧ («기한내» w f e auto4)))))
     --| 대체 이행: 연장승인 (e 는 시·도지사 또는 대도시의 장이 조치기간 연장을 승인하는 행위), 특수기술필요
-    alt := fun w (x, i, e) => (∃ f : Entity, ((«연장승인» w f x) ∧ («특수기술필요» w i) ∧ (∃ auto5 : Entity, ((«6개월» w auto5) ∧ («연장» w f auto5))))) }
+    alt := fun w (x, i, e) => (∃ f : Entity, ((«연장승인» w f x) ∧ («특수기술필요» w i) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { months := 6 })) ∧ («연장» w f auto5))))) }
 
 --| 악취방지법 · L009680.A8_2.P4 · 규범 N6 (obligation)
 def A8_2.N6 : NormB (Entity × Entity) :=
@@ -1597,7 +1594,8 @@ def A27.I1 : SanctionB :=
     --| 부과 요건: 신고대상시설위반 (x 는 신고를 하지 않거나 거짓으로 신고하고 신고대상시설을 설치 또는 운영한 자)
     trigger := fun w x => («신고대상시설위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 악취방지법 · L009680.A27.I2 · 형벌 (필수, 법원)
 def A27.I2 : SanctionB :=
@@ -1607,7 +1605,8 @@ def A27.I2 : SanctionB :=
     --| 부과 요건: 기술진단미등록대행 (x 는 기술진단전문기관 등록 없이 기술진단 업무를 대행한 자)
     trigger := fun w x => («기술진단미등록대행» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 악취방지법 · L009680.A27.I3 · 형벌 (필수, 법원)
 def A27.I3 : SanctionB :=
@@ -1617,7 +1616,8 @@ def A27.I3 : SanctionB :=
     --| 부과 요건: 부정등록 (x 는 거짓이나 부정한 방법으로 기술진단전문기관 등록을 한 자)
     trigger := fun w x => («부정등록» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 악취방지법 · L009680.A25 · 간주 «공무원»
 def A25 : Deeming :=

@@ -1,0 +1,181 @@
+{
+ "counts": {
+  "typed": 10,
+  "typed_denotes": 1,
+  "typed_generic": 8,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제19조증가용적률",
+   "owner": "def:증가용적률정의",
+   "src": "L010088.A20_2",
+   "status": "typed",
+   "stem": "□증가용적률",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010088.A19"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제19조적용",
+   "owner": "A3.N3",
+   "src": "L010088.A3.P3",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010088.A19"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제20조적용",
+   "owner": "A3.N3",
+   "src": "L010088.A3.P3",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010088.A20"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "60일이내",
+   "owner": "A7.N5",
+   "src": "L010088.A7.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "사업협의회위원의2분의1이상요청",
+   "owner": "A17.N4",
+   "src": "L010088.A17.P3",
+   "status": "typed",
+   "stem": "사업협의회위원의□요청",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 2,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항기간",
+   "owner": "A18.N2",
+   "src": "L010088.A18.P2",
+   "status": "typed",
+   "stem": "□기간",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010088.A18.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항기간",
+   "owner": "A18.N3",
+   "src": "L010088.A18.P2",
+   "status": "typed",
+   "stem": "□기간",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010088.A18.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "도시개발법제32조관련규정",
+   "owner": "A21.N1",
+   "src": "L010088.A21.P1",
+   "status": "typed",
+   "stem": "□관련규정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002024.A32"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "도시개발법제32조관련규정",
+   "owner": "A21.N1",
+   "src": "L010088.A21.P1",
+   "status": "typed",
+   "stem": "□관련규정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002024.A32"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "50년",
+   "owner": "A25_2.N2",
+   "src": "L010088.A25_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 50
+    }
+   ]
+  }
+ ]
+}

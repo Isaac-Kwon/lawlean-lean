@@ -1,18 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T10il",
-   "term": "<<10일>>"
-  },
-  {
-   "ident": "T1myeongisang",
-   "term": "<<1명이상>>"
-  },
-  {
-   "ident": "T1jwaisang",
-   "term": "<<1좌이상>>"
-  },
-  {
    "ident": "T1hobuteo10hoeopmu",
    "term": "<<1호부터10호업무>>"
   },
@@ -21,20 +9,12 @@
    "term": "<<1호부터7호업무>>"
   },
   {
-   "ident": "T2juinae",
-   "term": "<<2주이내>>"
+   "ident": "QSahang",
+   "term": "<<□사항>>"
   },
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T4nyeon",
-   "term": "<<4년>>"
-  },
-  {
-   "ident": "T5ilinae",
-   "term": "<<5일이내>>"
+   "ident": "QJoe",
+   "term": "<<□죄>>"
   },
   {
    "ident": "Gaipjehan",
@@ -197,12 +177,8 @@
    "term": "<<개최>>"
   },
   {
-   "ident": "Gaechoeiljeon7il",
-   "term": "<<개최일전7일>>"
-  },
-  {
-   "ident": "Gaechoeiljeon7il1",
-   "term": "<<개최일전7일/1>>"
+   "ident": "GaechoeiljeonQ",
+   "term": "<<개최일전□>>"
   },
   {
    "ident": "Geoso",
@@ -829,8 +805,8 @@
    "term": "<<기간/2>>"
   },
   {
-   "ident": "Gigan2nyeon",
-   "term": "<<기간2년>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigwan",
@@ -1013,8 +989,8 @@
    "term": "<<대의원>>"
   },
   {
-   "ident": "Daeuiwonimgi3nyeon",
-   "term": "<<대의원임기3년>>"
+   "ident": "DaeuiwonimgiQ",
+   "term": "<<대의원임기□>>"
   },
   {
    "ident": "Daeuiwonjagyeokjeongsuseonimbangbeop",
@@ -1099,6 +1075,10 @@
   {
    "ident": "Dodal",
    "term": "<<도달>>"
+  },
+  {
+   "ident": "DodalhuQ",
+   "term": "<<도달후□>>"
   },
   {
    "ident": "Dongsan",
@@ -1517,10 +1497,6 @@
    "term": "<<보증인>>"
   },
   {
-   "ident": "Boheomeopbeop95joui5junyong",
-   "term": "<<보험업법95조의5준용>>"
-  },
-  {
    "ident": "Boheomeopbeopgyujeong",
    "term": "<<보험업법규정>>"
   },
@@ -1801,8 +1777,8 @@
    "term": "<<사업연도/2>>"
   },
   {
-   "ident": "Saeopyeondogyeonggwahu2gaewolinae",
-   "term": "<<사업연도경과후2개월이내>>"
+   "ident": "SaeopyeondogyeonggwahuQ",
+   "term": "<<사업연도경과후□>>"
   },
   {
    "ident": "Saeopiyongsiljeokbaedang",
@@ -2389,10 +2365,6 @@
    "term": "<<여유자금>>"
   },
   {
-   "ident": "Yeon1hoe",
-   "term": "<<연1회>>"
-  },
-  {
    "ident": "Yeonim",
    "term": "<<연임>>"
   },
@@ -2913,12 +2885,8 @@
    "term": "<<임기>>"
   },
   {
-   "ident": "Imgi3nyeon",
-   "term": "<<임기3년>>"
-  },
-  {
-   "ident": "Imgi4nyeon",
-   "term": "<<임기4년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
    "ident": "Imdae",
@@ -3193,12 +3161,8 @@
    "term": "<<재임>>"
   },
   {
-   "ident": "Jaejeok10bunui1dongui",
-   "term": "<<재적10분의1동의>>"
-  },
-  {
-   "ident": "Jaejeok10bunui1dongui1",
-   "term": "<<재적10분의1동의/1>>"
+   "ident": "JaejeokQDongui",
+   "term": "<<재적□동의>>"
   },
   {
    "ident": "Jaejeokgwabantupyo",
@@ -3405,8 +3369,8 @@
    "term": "<<정기총회종료>>"
   },
   {
-   "ident": "Jeonggichonghoehu2juinae",
-   "term": "<<정기총회후2주이내>>"
+   "ident": "JeonggichonghoehuQ",
+   "term": "<<정기총회후□>>"
   },
   {
    "ident": "Jeongdang",
@@ -3449,20 +3413,8 @@
    "term": "<<정함행위>>"
   },
   {
-   "ident": "Je21jojoe",
-   "term": "<<제21조죄>>"
-  },
-  {
    "ident": "Je3jadaehang",
    "term": "<<제3자대항>>"
-  },
-  {
-   "ident": "Je59joje1hangje1hosahang",
-   "term": "<<제59조제1항제1호사항>>"
-  },
-  {
-   "ident": "Je73joui4eopmusuhaengjageum",
-   "term": "<<제73조의4업무수행자금>>"
   },
   {
    "ident": "Jegongbateum",
@@ -4005,10 +3957,6 @@
    "term": "<<차입한도>>"
   },
   {
-   "ident": "Chanseong3bunui2",
-   "term": "<<찬성3분의2>>"
-  },
-  {
    "ident": "Chanseongjeongjok",
    "term": "<<찬성정족>>"
   },
@@ -4281,8 +4229,8 @@
    "term": "<<출자/1>>"
   },
   {
-   "ident": "Chulja1jwageumaek",
-   "term": "<<출자1좌금액>>"
+   "ident": "ChuljaQGeumaek",
+   "term": "<<출자□금액>>"
   },
   {
    "ident": "Chuljagamaekjabonjeungdaedeung",

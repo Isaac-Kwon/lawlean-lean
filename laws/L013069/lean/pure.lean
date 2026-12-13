@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013069
 open Lawlean Lawlean.Sym
 
-opaque T2002nyeon6wol29il : World → Entity → Prop
 opaque Gongje : World → Entity → Entity → Prop
 opaque Mokjeok : World → Entity → Prop
 opaque Balsaengil : World → Entity → Entity → Prop
@@ -105,8 +104,6 @@ opaque Iuisincheongil : World → Entity → Entity → Prop
 
 opaque Tongbobateunnal : World → Entity → Entity → Prop
 
-opaque Gihannae30il : World → Entity → Entity → Prop
-
 opaque Biyong : World → Entity → Prop
 
 opaque Jigeupgeumaek : World → Entity → Prop
@@ -166,7 +163,7 @@ def Witakbangbeop.delegated : Delegated Unit :=
   { src := "L013069.A11", instrument := "대통령령", what := "업무 위탁의 바에 따른 방법(위탁 절차·조건)" }
 
 def Je2yeonpyeonghaejeon : World → Entity → Prop :=
-  fun w e => ((Jeontu w e) ∧ (∃ auto1 : Entity, ((T2002nyeon6wol29il w auto1) ∧ (Balsaengil w e auto1))))
+  fun w e => ((Jeontu w e) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.date ⟨2002, 6, 29⟩)) ∧ (Balsaengil w e auto1))))
 
 def Yujok : World → Entity → Entity → Prop :=
   fun w y c => (∃ x : Entity, ((Jeonsagunin1 w x) ∧ (Jaesansangsokin w y x)))

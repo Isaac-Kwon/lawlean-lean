@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010383
 open Lawlean Lawlean.Sym
 
-opaque «1년이내» : World → Entity → Prop
-opaque «2년이내» : World → Entity → Prop
 opaque «고려» : World → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
 opaque «과징금» : World → Entity → Prop
@@ -39,10 +37,6 @@ opaque «이법» : World → Entity → Prop
 opaque «인지» : World → Entity → Prop
 opaque «재발방지조치명령/1» : World → Entity → Prop
 opaque «정확성확보» : World → Entity → Prop
-opaque «제11조측정망업무» : World → Entity → Prop
-opaque «제18조배출원조사업무» : World → Entity → Prop
-opaque «제27조시설업무» : World → Entity → Prop
-opaque «제29조출입검사업무» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조치불이행» : World → Entity → Entity → Prop
 opaque «주변영향조사/1» : World → Entity → Prop
@@ -68,6 +62,12 @@ opaque «행정청» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «환경기준설정/1» : World → Entity → Prop
 opaque «환경기준유지달성/1» : World → Entity → Prop
+
+opaque «□배출원조사업무» : Quantity.Value → World → Entity → Prop
+opaque «□시설업무» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «□출입검사업무» : Quantity.Value → World → Entity → Prop
+opaque «□측정망업무» : Quantity.Value → World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -148,8 +148,6 @@ opaque «시도지사» : World → Entity → Prop
 opaque «협의» : World → Entity → Entity → Prop
 
 opaque «중앙환경정책위원회심의» : World → Entity → Entity → Prop
-
-opaque «5년주기» : World → Entity → Prop
 
 opaque «변경대상사항» : World → Entity → Prop
 def «변경대상사항».delegated : Delegated Unit :=
@@ -609,10 +607,6 @@ opaque «벌금» : World → Entity → Prop
 
 opaque «폐쇄명령이행안함» : World → Entity → Prop
 
-opaque «징역5년이하» : World → Entity → Prop
-
-opaque «벌금5천만이하» : World → Entity → Prop
-
 opaque «허용용도외사용» : World → Entity → Entity → Prop
 
 opaque «취급제한잔류성오염물질» : World → Entity → Prop
@@ -749,7 +743,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, b) => («기후에너지환경부장관» w x)
     --| 조건: 5년주기 (기본계획 수립은 5년마다 이루어진다), 잔류성오염물질관리기본계획 (x 는 잔류성오염물질관리기본계획)
-    cond := fun w (x, b) => ((«5년주기» w x) ∧ («잔류성오염물질관리기본계획» w b))
+    cond := fun w (x, b) => ((«□주기» (.period { years := 5 }) w x) ∧ («잔류성오염물질관리기본계획» w b))
     --| 행위: 기본계획수립 (x 가 사건 e 로 기본계획을 수립한다 (x 는 기후에너지환경부장관)), 협의 (x 와 y 가 사건 e 로 협의를 거친다), 중앙행정기관장 (x 는 관계 중앙행정기관의 장), 중앙환경정책위원회심의 (중앙환경정책위원회가 사건 e 로 기본계획을 심의한다)
     act := fun w (x, b) => (∃ e : Entity, ((«기본계획수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ (∃ e2 y : Entity, ((«협의/1» w e2) ∧ («중앙행정기관장» w y) ∧ Sym.«상대방» w e2 y ∧ (∃ e3 : Entity, ((«중앙환경정책위원회심의/1» w e3) ∧ Sym.«대상» w e3 b)))))) }
 
@@ -1019,7 +1013,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 과징금처분 (x 에게 과징금을 부과하는 처분)
     act := fun w (x, i, a) => (∃ e : Entity, ((«과징금처분» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e a ∧ Sym.«대상» w e i))
     --| 면제: 과징금처분 (x 에게 과징금을 부과하는 처분), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    exempt := fun w (x, i, a) => (∃ e : Entity, ((«과징금처분» w e) ∧ Sym.«상대방» w e a ∧ (∃ auto4 : Entity, ((«2년이내» w auto4) ∧ («기한» w e auto4))))) }
+    exempt := fun w (x, i, a) => (∃ e : Entity, ((«과징금처분» w e) ∧ Sym.«상대방» w e a ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.bound .le (.period { years := 2 }))) ∧ («기한» w e auto4))))) }
 
 --| 잔류성오염물질 관리법 · L010383.A17.P3 · 규범 N3 (obligation)
 --| 위임 시 지방세 체납처분 예에 따름 (대안 절)
@@ -1210,7 +1204,7 @@ def A19_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 측정분석전문기관 (x 는 잔류성오염물질 측정분석 전문기관), 부정지정 (x 가 거짓이나 부정한 방법으로 지정을 받음), 정지중측정분석 (x 가 업무 정지기간 중 측정·분석 업무를 함), 지정요건미충족 (x 가 지정요건을 갖추지 못하게 됨), 허위작성 (x 가 측정·분석 결과 k 를 사실과 다르게 작성함), 고의 (x 는 행위 y 의 결과를 인식·의욕하였다 (고의). 형법 제13조와 같은 기호), 중대한과실 (중대한 과실 (불확정 개념))
     cond := fun w (x, y, k) => ((«측정분석전문기관» w y) ∧ ((«부정지정» w y) ∨ («정지중측정분석» w y) ∨ («지정요건미충족» w y) ∨ ((«허위작성» w y k) ∧ ((«고의» w y k) ∨ (OT.evaluative "중대한 과실" "L010383.A19_2.P4.I4" w y)))))
     --| 행위: 지정취소 (사건 e 로 기관 x 의 지정을 취소함), 업무정지 (사건 e 로 기관 x 에 기간 a 동안 업무 정지를 명함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, k) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e a : Entity, ((«업무정지» w e y a) ∧ Sym.«행위자» w e x ∧ («기간» w a) ∧ («1년이내» w a)))) }
+    act := fun w (x, y, k) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e a : Entity, ((«업무정지» w e y a) ∧ Sym.«행위자» w e x ∧ («기간» w a) ∧ (Quantity.denotes w a (.bound .le (.period { years := 1 })))))) }
 
 --| 잔류성오염물질 관리법 · L010383.A19_2.P5 · 규범 N5 (obligation)
 def A19_2.N5 : NormB (Entity × Entity × Entity) :=
@@ -1493,7 +1487,7 @@ def A31.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, y, z) => («기후에너지환경부장관» w x)
     --| 조건: 업무 (x 는 위탁 대상 업무), 대통령령위탁사항
-    cond := fun w (x, y, z) => (((«업무» w y) ∧ («제11조측정망업무» w y)) ∨ («제18조배출원조사업무» w y) ∨ («제27조시설업무» w y) ∨ ((«제29조출입검사업무» w y) ∧ («대통령령위탁사항» w y)))
+    cond := fun w (x, y, z) => (((«업무» w y) ∧ («□측정망업무» (.ref "L010383.A11") w y)) ∨ («□배출원조사업무» (.ref "L010383.A18") w y) ∨ («□시설업무» (.ref "L010383.A27") w y) ∨ ((«□출입검사업무» (.ref "L010383.A29") w y) ∧ («대통령령위탁사항» w y)))
     --| 행위: 관계전문기관 (x 는 한국환경공단 등 관계 전문기관)
     act := fun w (x, y, z) => (∃ z : Entity, ((«관계전문기관» w z) ∧ («위탁» w x y z))) }
 
@@ -1519,7 +1513,8 @@ def A35.P1 : SanctionB :=
     --| 부과 요건: 조치명령 (사건 e 로 소유자 y 에게 안전관리 조치를 명령함 (명령기간 포함))
     trigger := fun w x => (∃ m : Entity, (∃ e : Entity, ((«조치명령» w e m) ∧ («조치불이행» w m e))))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 1000000)))] }
 
 --| 잔류성오염물질 관리법 · L010383 · 간주 «지정폐기물»
 def A21 : Deeming :=

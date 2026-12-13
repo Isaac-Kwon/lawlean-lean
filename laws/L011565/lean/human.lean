@@ -60,7 +60,6 @@ opaque «정기총회» : World → Entity → Prop
 opaque «정당한사유» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
-opaque «주기2년» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «지원중단/1» : World → Entity → Prop
 opaque «지정취소/1» : World → Entity → Prop
@@ -82,6 +81,14 @@ opaque «해임요청/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «환급/1» : World → Entity → Prop
+
+opaque «□검사» : Quantity.Value → World → Entity → Prop
+opaque «□변경» : Quantity.Value → World → Entity → Prop
+opaque «□찬성» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□폐지» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «재적서명□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -193,8 +200,6 @@ opaque «임시총회소집사유» : World → Entity → Prop
 
 opaque «의장요구» : World → Entity → Prop
 
-opaque «재적농수산업자4분의1요구» : World → Entity → Prop
-
 opaque «위원장요구» : World → Entity → Prop
 
 opaque «장관요청» : World → Entity → Prop
@@ -213,15 +218,11 @@ opaque «총회의결» : World → Entity → Entity → Prop
 
 opaque «의무자조금설치폐지» : World → Entity → Prop
 
-opaque «제21조제4항폐지» : World → Entity → Prop
-
 opaque «의무거출금산정» : World → Entity → Prop
 
 opaque «사업자금계획결산» : World → Entity → Prop
 
 opaque «주요항목지출변경» : World → Entity → Prop
-
-opaque «10분의2이하변경» : World → Entity → Prop
 
 opaque «조성운용감사» : World → Entity → Prop
 
@@ -300,8 +301,6 @@ opaque «장관» : World → Entity → Prop
 opaque «형사처벌» : World → Entity → Entity → Prop
 
 opaque «자조금운용» : World → Entity → Prop
-
-opaque «제32조검사» : World → Entity → Prop
 
 opaque «위임» : World → Entity → Prop
 
@@ -411,8 +410,6 @@ opaque «정당» : World → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
 
-opaque «재적서명10분의1» : World → Entity → Entity → Prop
-
 opaque «폐지요청보고» : World → Entity → Entity → Prop
 
 opaque «폐지요청공표» : World → Entity → Entity → Prop
@@ -454,8 +451,6 @@ opaque «정부출연지원잔여» : World → Entity → Prop
 opaque «정부반납» : World → Entity → Entity → Prop
 
 opaque «승인받다» : World → Entity → Entity → Prop
-
-opaque «3분의2이상찬성» : World → Entity → Entity → Prop
 
 opaque «자율조절조치» : World → Entity → Entity → Prop
 
@@ -514,10 +509,6 @@ opaque «출석위원» : World → Entity → Entity → Prop
 opaque «구성기준» : World → Entity → Prop
 
 opaque «과반수구성» : World → Entity → Entity → Prop
-
-opaque «임기4년» : World → Entity → Prop
-
-opaque «임기2년» : World → Entity → Prop
 
 opaque «호선» : World → Entity → Entity → Prop
 
@@ -955,7 +946,7 @@ def A11.N1 : NormB (Entity) :=
     --| 주체: 총회 (x 는 총회)
     subject := fun w c => (∃ y : Entity, («총회» w y))
     --| 조건: 의결사항 (c 는 총회 y 가 의결하여야 할 사항), 의무자조금설치폐지 (c 는 의무자조금의 설치 또는 폐지), 제21조제4항폐지 (c 는 제21조제4항에 따라 폐지되는 경우)
-    cond := fun w c => (∃ y : Entity, ((«의결사항» w c y) ∧ («의무자조금설치폐지» w c) ∧ ¬ («제21조제4항폐지» w c)))
+    cond := fun w c => (∃ y : Entity, ((«의결사항» w c y) ∧ («의무자조금설치폐지» w c) ∧ ¬ («□폐지» (.ref "L011565.A21.P4") w c)))
     --| 행위: 총회의결 (사항 c 는 총회 y 의 의결을 거친다)
     act := fun w c => (∃ y : Entity, («총회의결» w c y)) }
 
@@ -988,7 +979,7 @@ def A11.N4 : NormB (Entity) :=
     --| 주체: 총회 (x 는 총회)
     subject := fun w c => (∃ y : Entity, («총회» w y))
     --| 조건: 의결사항 (c 는 총회 y 가 의결하여야 할 사항), 주요항목지출변경 (c 는 고시 주요항목 지출금액의 변경), 10분의2이하변경 (c 는 10분의 2 이하로 변경되는 지출금액 변경)
-    cond := fun w c => (∃ y : Entity, ((«의결사항» w c y) ∧ («주요항목지출변경» w c) ∧ ¬ («10분의2이하변경» w c)))
+    cond := fun w c => (∃ y : Entity, ((«의결사항» w c y) ∧ («주요항목지출변경» w c) ∧ ¬ («□변경» (.bound .le (.ratio (mkRat 2 10))) w c)))
     --| 행위: 총회의결 (사항 c 는 총회 y 의 의결을 거친다)
     act := fun w c => (∃ y : Entity, («총회의결» w c y)) }
 
@@ -1102,7 +1093,7 @@ def A12.N2 : NormB (Entity × Entity) :=
     --| 조건: 구성 (사건 e 는 총회 x 를 농수산업자로 구성하는 것), 대의원구성 (x 는 대의원회 c 를 구성하는 대의원)
     cond := fun w (x, c) => ((«구성» w c x) ∧ («대의원구성» w x c))
     --| 행위: 임기4년 (x 의 임기는 4년)
-    act := fun w (x, c) => («임기4년» w x) }
+    act := fun w (x, c) => («임기□» (.period { years := 4 }) w x) }
 
 --| 농수산자조금의 조성 및 운용에 관한 법률 · L011565.A13 · 규범 N1 (constitutive)
 --| 의무자조금의 효과적인 운용을 위하여 둔다는 목적 구절은 조건으로 두지 않음; 위원회를 두는 것 자체가 설치 행위
@@ -1161,7 +1152,7 @@ def A14.N5 : NormB (Entity) :=
     --| 조건: 위원 (x 는 임의자조금위원회 y 의 위원), 위원장부위원장 (x 는 위원장 또는 부위원장)
     cond := fun w x => (∃ y : Entity, ((«위원» w x y) ∧ ¬ («위원장부위원장» w x)))
     --| 행위: 임기4년 (x 의 임기는 4년)
-    act := fun w x => («임기4년» w x) }
+    act := fun w x => («임기□» (.period { years := 4 }) w x) }
 
 --| 농수산자조금의 조성 및 운용에 관한 법률 · L011565.A14.P4 · 규범 N6 (constitutive)
 def A14.N6 : NormB (Entity) :=
@@ -1172,7 +1163,7 @@ def A14.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기2년 (x 의 임기는 2년)
-    act := fun w x => («임기2년» w x) }
+    act := fun w x => («임기□» (.period { years := 2 }) w x) }
 
 --| 농수산자조금의 조성 및 운용에 관한 법률 · L011565.A14.P5 · 규범 N7 (power)
 --| 재적위원 과반수 출석으로 개의, 출석위원 과반수 찬성으로 의결
@@ -1206,7 +1197,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 장관 (x 는 농림축산식품부장관 또는 해양수산부장관)
     subject := fun w (x, i, k) => («장관» w x)
     --| 조건: 자조금운용 (k 는 자조금 운용과 관련된 사건), 형사처벌 (x 가 사건 k 로 형사상 처벌을 받았다), 제32조검사 (x 는 제32조에 따른 검사), 검사결과해임필요 (제32조 검사 결과 k 에 대해 해임이 필요하다고 인정됨)
-    cond := fun w (x, i, k) => ((∃ k : Entity, ((«자조금운용» w k) ∧ («형사처벌» w i k))) ∨ (∃ k : Entity, ((«제32조검사» w k) ∧ (Sym.evaluative2 "해임이 필요하다고 인정되는 경우" "L011565.A15.P2.I2" w k i))))
+    cond := fun w (x, i, k) => ((∃ k : Entity, ((«자조금운용» w k) ∧ («형사처벌» w i k))) ∨ (∃ k : Entity, ((«□검사» (.ref "L011565.A32") w k) ∧ (Sym.evaluative2 "해임이 필요하다고 인정되는 경우" "L011565.A15.P2.I2" w k i))))
     --| 행위: 총회 (x 는 총회), 해임요청 (사건 e 는 위원장 해임을 요청하는 사건이다), 위원장 (x 는 임의자조금위원회의 위원장이다)
     act := fun w (x, i, k) => (∃ m : Entity, ((«총회» w m) ∧ (∃ e : Entity, ((«해임요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ (∃ auto3 : Entity, ((«위원장» w auto3) ∧ Sym.«내용» w e auto3)))))) }
 
@@ -1568,7 +1559,7 @@ def A21.N1 : NormB (Entity × Entity) :=
     --| 주체: 농수산업자 (x 는 농수산업자)
     subject := fun w (x, i) => («농수산업자» w x)
     --| 조건: 농수산물 (x 는 농수산물이다), 재적서명10분의1 (x 가 농수산물 i 의 재적 농수산업자 10분의 1 이상의 서명을 받은 상태)
-    cond := fun w (x, i) => ((«농수산물» w i) ∧ («재적서명10분의1» w x i))
+    cond := fun w (x, i) => ((«농수산물» w i) ∧ («재적서명□» (.ratio (mkRat 1 10)) w x i))
     --| 행위: 폐지요청 (사건 e 는 x 가 임의자조금위원회에 임의자조금 폐지를 요청한 것), 총회 (x 는 총회)
     act := fun w (x, i) => (∃ e : Entity, ((«폐지요청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«총회» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ Sym.«대상» w e i))
     --| 면제: 목적달성곤란 (목적을 달성하기 곤란하다고 인정하는 경우)
@@ -1700,7 +1691,7 @@ def A21_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 의무자조금관리위원회 (x 는 의무자조금관리위원회)
     subject := fun w (x, p, e) => («의무자조금관리위원회» w x)
     --| 조건: 농수산물 (x 는 농수산물이다), 3분의2이상찬성 (사건 e 는 x 의 3분의 2 이상 찬성 요건이다)
-    cond := fun w (x, p, e) => ((«농수산물» w p) ∧ (∃ e1 : Entity, ((«3분의2이상찬성» w e1 p) ∧ Sym.«대상» w e1 p)))
+    cond := fun w (x, p, e) => ((«농수산물» w p) ∧ (∃ e1 : Entity, ((«□찬성» (.bound .ge (.ratio (mkRat 2 3))) w e1 p) ∧ Sym.«대상» w e1 p)))
     --| 행위: 경작출하신고 (사건 e 는 품목 p 의 경작 및 출하 신고이다)
     act := fun w (x, p, e) => (∃ e : Entity, ((«경작출하신고» w e p) ∧ Sym.«행위자» w e x)) }
 
@@ -1711,7 +1702,7 @@ def A21_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 의무자조금관리위원회 (x 는 의무자조금관리위원회)
     subject := fun w (x, p, e) => («의무자조금관리위원회» w x)
     --| 조건: 농수산물 (x 는 농수산물이다), 3분의2이상찬성 (사건 e 는 x 의 3분의 2 이상 찬성 요건이다)
-    cond := fun w (x, p, e) => ((«농수산물» w p) ∧ (∃ e1 : Entity, ((«3분의2이상찬성» w e1 p) ∧ Sym.«대상» w e1 p)))
+    cond := fun w (x, p, e) => ((«농수산물» w p) ∧ (∃ e1 : Entity, ((«□찬성» (.bound .ge (.ratio (mkRat 2 3))) w e1 p) ∧ Sym.«대상» w e1 p)))
     --| 행위: 시장출하규격설정 (사건 e 는 품목 p 의 품질ㆍ중량 등 시장출하규격 설정이다)
     act := fun w (x, p, e) => (∃ e : Entity, ((«시장출하규격설정» w e p) ∧ Sym.«행위자» w e x)) }
 
@@ -1722,7 +1713,7 @@ def A21_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 의무자조금관리위원회 (x 는 의무자조금관리위원회)
     subject := fun w (x, p, e) => («의무자조금관리위원회» w x)
     --| 조건: 농수산물 (x 는 농수산물이다), 3분의2이상찬성 (사건 e 는 x 의 3분의 2 이상 찬성 요건이다)
-    cond := fun w (x, p, e) => ((«농수산물» w p) ∧ (∃ e1 : Entity, ((«3분의2이상찬성» w e1 p) ∧ Sym.«대상» w e1 p)))
+    cond := fun w (x, p, e) => ((«농수산물» w p) ∧ (∃ e1 : Entity, ((«□찬성» (.bound .ge (.ratio (mkRat 2 3))) w e1 p) ∧ Sym.«대상» w e1 p)))
     --| 행위: 단일유통조직지정 (사건 e 는 품목 p 의 수출 등 단일 유통조직 지정이다)
     act := fun w (x, p, e) => (∃ e : Entity, ((«단일유통조직지정» w e p) ∧ Sym.«행위자» w e x)) }
 
@@ -1734,7 +1725,7 @@ def A21_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 의무자조금관리위원회 (x 는 의무자조금관리위원회)
     subject := fun w (x, p, e) => («의무자조금관리위원회» w x)
     --| 조건: 농수산물 (x 는 농수산물이다), 3분의2이상찬성 (사건 e 는 x 의 3분의 2 이상 찬성 요건이다)
-    cond := fun w (x, p, e) => ((«농수산물» w p) ∧ (∃ e1 : Entity, ((«3분의2이상찬성» w e1 p) ∧ Sym.«대상» w e1 p)))
+    cond := fun w (x, p, e) => ((«농수산물» w p) ∧ (∃ e1 : Entity, ((«□찬성» (.bound .ge (.ratio (mkRat 2 3))) w e1 p) ∧ Sym.«대상» w e1 p)))
     --| 행위: 고시사항 (사건 e 는 장관이 고시한 자율조절 사항이다)
     act := fun w (x, p, e) => (∃ e : Entity, ((«고시사항» w e p) ∧ Sym.«행위자» w e x)) }
 
@@ -1855,7 +1846,7 @@ def A25.N4 : NormB (Entity) :=
     --| 조건: 위원 (x 는 임의자조금위원회 y 의 위원), 위원장 (x 는 임의자조금위원회의 위원장이다), 부위원장 (x 는 임의자조금위원회 y 의 부위원장), 감사 (x 는 법인·회사 y 의 감사)
     cond := fun w y => (∃ x : Entity, ((«위원» w y x) ∧ ¬ («위원장/2» w y x) ∧ ¬ («부위원장» w y x) ∧ ¬ («감사» w y x)))
     --| 행위: 임기4년 (x 의 임기는 4년)
-    act := fun w y => («임기4년» w y) }
+    act := fun w y => («임기□» (.period { years := 4 }) w y) }
 
 --| 농수산자조금의 조성 및 운용에 관한 법률 · L011565.A25.P3 · 규범 N5 (constitutive)
 --| 위원장1명·부위원장1명·감사2명 각각 2년
@@ -1867,7 +1858,7 @@ def A25.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 위원장 (x 는 임의자조금위원회의 위원장이다), 부위원장 (x 는 임의자조금위원회 y 의 부위원장), 감사 (x 는 법인·회사 y 의 감사), 임기2년 (x 의 임기는 2년)
-    act := fun w x => (∃ p : Entity, ((«위원장/2» w p x) ∧ (∃ q : Entity, ((«부위원장» w q x) ∧ (∃ r : Entity, ((«감사» w r x) ∧ («임기2년» w p) ∧ («임기2년» w q) ∧ («임기2년» w r))))))) }
+    act := fun w x => (∃ p : Entity, ((«위원장/2» w p x) ∧ (∃ q : Entity, ((«부위원장» w q x) ∧ (∃ r : Entity, ((«감사» w r x) ∧ («임기□» (.period { years := 2 }) w p) ∧ («임기□» (.period { years := 2 }) w q) ∧ («임기□» (.period { years := 2 }) w r))))))) }
 
 --| 농수산자조금의 조성 및 운용에 관한 법률 · L011565.A25.P4 · 규범 N6 (declaration)
 def A25.N6 : NormB (Entity × Entity) :=
@@ -2185,7 +2176,7 @@ def A31.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, c) => True
     --| 행위: 외부전문기관 (x 는 장관이 지정하는 외부전문기관), 평가 (e 는 x 의 사업운용 및 성과에 대한 평가 행위), 평가보고서 (c 는 평가결과에 대한 보고서)
-    act := fun w (x, e, c) => (∃ y : Entity, ((«외부전문기관» w y) ∧ («평가» w e x) ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ («평가보고서» w c) ∧ («주기2년» w e))) }
+    act := fun w (x, e, c) => (∃ y : Entity, ((«외부전문기관» w y) ∧ («평가» w e x) ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ («평가보고서» w c) ∧ («주기□» (.period { years := 2 }) w e))) }
 
 --| 농수산자조금의 조성 및 운용에 관한 법률 · L011565.A31.P2 · 규범 N2 (power)
 --| 제1호 해당 시 취소하여야 한다는 단서는 별도 의무로 분리하기 어려워 본 규범에서 제외; 원문 단서 반영 필요
@@ -2285,7 +2276,8 @@ def A35.I1 : SanctionB :=
     --| 부과 요건: 회계처리위반 (x 는 제17조제3항을 위반하여 회계처리를 한 자)
     trigger := fun w x => (∀ x : Entity, ((«회계처리위반» w x) → True))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 농수산자조금의 조성 및 운용에 관한 법률 · L011565.A35.I2 · 벌금 (필수, 법원)
 def A35.I2 : SanctionB :=
@@ -2295,7 +2287,8 @@ def A35.I2 : SanctionB :=
     --| 부과 요건: 회계처리위반2 (x 는 제26조제3항을 위반하여 회계처리를 한 자)
     trigger := fun w x => (∀ x : Entity, ((«회계처리위반2» w x) → True))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 농수산자조금의 조성 및 운용에 관한 법률 · L011565 · 간주 «폐지됨»
 def A21.P4 : Deeming :=

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014069
 open Lawlean Lawlean.Sym
 
-opaque T3nyeon : World → Entity → Prop
 opaque Gaengsin1 : World → Entity → Prop
 opaque Gwonhanpyosi : World → Entity → Entity → Prop
 opaque Noryeok1 : World → Entity → Prop
@@ -36,6 +35,8 @@ opaque Chokjinmokjeok : World → Entity → Prop
 opaque Chujin1 : World → Entity → Prop
 opaque Tongjisageon1 : World → Entity → Prop
 opaque Hyeophoettoneunjeondamgigwangamdokpilyo : World → Entity → Prop
+
+opaque QWiban : Quantity.Value → World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -226,8 +227,6 @@ opaque Bulgongjeonggyeyakgangyo : World → Entity → Entity → Prop
 opaque Budangideukchwideuk : World → Entity → Entity → Prop
 
 opaque Sijeongyocheong : World → Entity → Entity → Entity → Prop
-
-opaque Je1hangwiban : World → Entity → Prop
 
 opaque Bulgongjeongsarye : World → Entity → Prop
 
@@ -484,7 +483,7 @@ def A6.N5 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w i => (Singo1 w i)
     cond := fun w i => (Singosuridoem w i)
-    act := fun w i => (∃ auto3 : Entity, ((T3nyeon w auto3) ∧ (Yuhyogigan w i auto3))) }
+    act := fun w i => (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 3 })) ∧ (Yuhyogigan w i auto3))) }
 
 def A6.N6 : NormB (Entity × Entity) :=
   { src := "L014069.A6.P5"
@@ -582,7 +581,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L014069.A11.P2"
     kind := .permission
     subject := fun w (x, y, c) => (Janggwan w x)
-    cond := fun w (x, y, c) => ((Gyeyakchegyeolja w y) ∧ (Je1hangwiban w y))
+    cond := fun w (x, y, c) => ((Gyeyakchegyeolja w y) ∧ (QWiban (.ref "L014069.A11.P1") w y))
     act := fun w (x, y, c) => (∃ e : Entity, (Sijeongyocheong4 w e x y c)) }
 
 def A11.N3 : NormB (Entity × Entity) :=

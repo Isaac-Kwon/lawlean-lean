@@ -1,0 +1,195 @@
+{
+ "counts": {
+  "typed": 11,
+  "typed_denotes": 8,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제24조제3항에따라선임",
+   "owner": "A25.N2",
+   "src": "L014189.A25.P1",
+   "status": "typed",
+   "stem": "□에따라선임",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014189.A24.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년이하",
+   "owner": "A31.N1",
+   "src": "L014189.A31.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항",
+   "owner": "A35.N2",
+   "src": "L014189.A35.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014189.A35.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제37조적용대상",
+   "owner": "A38.N1",
+   "src": "L014189.A38.P1",
+   "status": "typed",
+   "stem": "□적용대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014189.A37"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제26조제1항",
+   "owner": "A48.N2",
+   "src": "L014189.A48.P2.I1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014189.A26.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제26조제2항",
+   "owner": "A48.N3",
+   "src": "L014189.A48.P2.I2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014189.A26.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제29조제1항",
+   "owner": "A48.N4",
+   "src": "L014189.A48.P2.I3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014189.A29.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제30조제1항제1호",
+   "owner": "A48.N5",
+   "src": "L014189.A48.P2.I4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014189.A30.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제30조제2항제3항",
+   "owner": "A48.N6",
+   "src": "L014189.A48.P2.I5",
+   "status": "typed",
+   "stem": "□□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014189.A30.P2"
+    },
+    {
+     "t": "ref",
+     "uid": "L014189.A30.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제33조",
+   "owner": "A48.N7",
+   "src": "L014189.A48.P2.I6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014189.A33"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제34조",
+   "owner": "A48.N8",
+   "src": "L014189.A48.P2.I7",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014189.A34"
+    }
+   ]
+  }
+ ]
+}

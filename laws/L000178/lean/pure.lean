@@ -11,8 +11,6 @@ opaque Gyeoljeongtongbobateum : World → Entity → Entity → Prop
 opaque Gyeoljeonghada1 : World → Entity → Prop
 opaque Gwanri : World → Entity → Entity → Prop
 opaque Geumaekdongil : World → Entity → Prop
-opaque Gigan30ilinae : World → Entity → Entity → Prop
-opaque Gihan60ilinae : World → Entity → Prop
 opaque Muryoiyong1 : World → Entity → Prop
 opaque Beolchikjeokyong1 : World → Entity → Prop
 opaque Bogeonbokjiburyeongbangbeop : World → Entity → Prop
@@ -29,6 +27,8 @@ opaque Jigeupsujun1 : World → Entity → Prop
 opaque Tongbo1 : World → Entity → Prop
 opaque Haengjeongsimpancheonggu1 : World → Entity → Prop
 opaque Hwansudaesangja1 : World → Entity → Prop
+
+opaque GihanQ : Quantity.Value → World → Entity → Prop
 
 opaque Daetongryeongryeonghaedangbusang : World → Entity → Prop
 def Daetongryeongryeonghaedangbusang.delegated : Delegated Unit :=
@@ -373,7 +373,7 @@ def A6_2.N1 : NormB (Entity × Entity) :=
   { src := "L000178.A6_2.P1"
     kind := .permission
     subject := fun w (x, d) => (Iuisincheongin w x d)
-    cond := fun w (x, d) => ((Gyeoljeongtongbobateum w x d) ∧ (Gigan30ilinae w x d))
+    cond := fun w (x, d) => ((Gyeoljeongtongbobateum w x d) ∧ (Quantity.span .le ({ days := 30 }) w x d))
     act := fun w (x, d) => (∃ e : Entity, ((Iuisincheong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e d ∧ (Bogeonbokjiburyeongbangbeop w e))) }
 
 def A6_2.N2 : NormB (Entity × Entity × Entity) :=
@@ -381,7 +381,7 @@ def A6_2.N2 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y, a) => (Bogeonbokjibujanggwan w x)
     cond := fun w (x, y, a) => ((Iuisincheong1 w y) ∧ (Wiwonhoesimsauigyeol w a))
-    act := fun w (x, y, a) => (∃ e : Entity, ((Gyeoljeonghada1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ (Gihan60ilinae w e))) }
+    act := fun w (x, y, a) => (∃ e : Entity, ((Gyeoljeonghada1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ (GihanQ (.bound .le (.period { days := 60 })) w e))) }
 
 def A6_2.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L000178.A6_2.P2"
@@ -562,7 +562,8 @@ def A21.P1 : SanctionB :=
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A21.N1 w (x, e)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 def A10.P2 : Deeming :=
   { src := "L000178"

@@ -1,0 +1,167 @@
+{
+ "counts": {
+  "typed": 9,
+  "typed_denotes": 1,
+  "typed_generic": 8
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년주기",
+   "owner": "A3.N1",
+   "src": "L010302.A3.P1",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조기준관련",
+   "owner": "A7.N1",
+   "src": "L010302.A7",
+   "status": "typed",
+   "stem": "□기준관련",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010302.A6"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "지정취소후2년경과",
+   "owner": "A13.N4",
+   "src": "L010302.A13.P3",
+   "status": "typed",
+   "stem": "지정취소후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "집행종료면제후2년경과",
+   "owner": "A13.N4",
+   "src": "L010302.A13.P3",
+   "status": "typed",
+   "stem": "집행종료면제후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "20일이내",
+   "owner": "A16.N6",
+   "src": "L010302.A16.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 20,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간1년이내",
+   "owner": "A17_2.N2",
+   "src": "L010302.A17_2.P2",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제19조제3항분야",
+   "owner": "A18_2.N5",
+   "src": "L010302.A18_2.P6",
+   "status": "typed",
+   "stem": "□분야",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010302.A19.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간3년이내",
+   "owner": "A20.N1",
+   "src": "L010302.A20.P1",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제21조지정",
+   "owner": "A22.N1",
+   "src": "L010302.A22",
+   "status": "typed",
+   "stem": "□지정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010302.A21"
+    }
+   ]
+  }
+ ]
+}

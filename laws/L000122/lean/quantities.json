@@ -1,0 +1,286 @@
+{
+ "counts": {
+  "ceilings_differ": 1,
+  "typed": 14,
+  "typed_denotes": 2,
+  "typed_generic": 12
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A43_2",
+   "model_won": [
+    0,
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L000122.A43_2",
+   "status": "differ"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항위반",
+   "owner": "A5.N5",
+   "src": "L000122.A5.P5",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000122.A5.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조제3항위반",
+   "owner": "A6_2.N1",
+   "src": "L000122.A6_2.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000122.A5.P3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조위반",
+   "owner": "A6_2.N1",
+   "src": "L000122.A6_2.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000122.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제7조허가신청",
+   "owner": "A9.N1",
+   "src": "L000122.A9.P1",
+   "status": "typed",
+   "stem": "□허가신청",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000122.A7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조5항위반",
+   "owner": "A12.N1",
+   "src": "L000122.A12.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000122.A5.P5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조위반",
+   "owner": "A12.N1",
+   "src": "L000122.A12.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000122.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따른계약체결",
+   "owner": "A20.N2",
+   "src": "L000122.A20.P2",
+   "status": "typed",
+   "stem": "□에따른계약체결",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000122.A20.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제21조준수필요",
+   "owner": "A20.N2",
+   "src": "L000122.A20.P2",
+   "status": "typed",
+   "stem": "□준수필요",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000122.A21"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "상시4명이하사용",
+   "owner": "A21.N4",
+   "src": "L000122.A21.P4",
+   "status": "typed",
+   "stem": "상시□사용",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 4,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제20조계약",
+   "owner": "A30.N1",
+   "src": "L000122.A30",
+   "status": "typed",
+   "stem": "□계약",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000122.A20"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "근로기준법제15조부터제36조까지등",
+   "owner": "A34.N1",
+   "src": "L000122.A34.P1",
+   "status": "typed",
+   "stem": "□부터□까지등",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001872.A15"
+    },
+    {
+     "t": "ref",
+     "uid": "L001872.A36"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역2년이하",
+   "owner": "A43_2",
+   "src": "L000122.A43_2",
+   "status": "typed",
+   "stem": "징역□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제6조의2제1항",
+   "owner": "A46.P2",
+   "src": "L000122",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000122.A6_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제26조제1항",
+   "owner": "A46.P3",
+   "src": "L000122",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000122.A26.P1"
+    }
+   ]
+  }
+ ]
+}

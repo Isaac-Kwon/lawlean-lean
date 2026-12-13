@@ -22,6 +22,8 @@ opaque Teukjeongdongsanjeodangdeungrok : World → Entity → Prop
 opaque Haengsajeolchagaesi1 : World → Entity → Prop
 opaque Hwanga1 : World → Entity → Prop
 
+opaque QSeonbak : Quantity.Value → World → Entity → Prop
+
 opaque Deungrokdaesangdongsan : World → Entity → Prop
 
 opaque Jeodanggwongwanryeonsahang : World → Entity → Entity → Prop
@@ -47,8 +49,6 @@ opaque Geonseolgigye : World → Entity → Prop
 opaque Seonbakdeunggidaesang : World → Entity → Prop
 
 opaque Seonbakbeopsohyeong : World → Entity → Prop
-
-opaque Seonbakbeopje26joseonbak : World → Entity → Prop
 
 opaque Eoseonsohyeong : World → Entity → Prop
 
@@ -221,7 +221,7 @@ def Susuryobugwamyeonjegijun.delegated : Delegated Unit :=
 opaque Junyongdaesang : World → Entity → Prop
 
 def Sohyeongseonbak : World → Entity → Prop :=
-  fun w x => ((Seonbak w x) ∧ ¬ (Seonbakdeunggidaesang w x) ∧ (((Seonbakbeopsohyeong w x) ∧ ¬ (Seonbakbeopje26joseonbak w x)) ∨ (Eoseonsohyeong w x) ∨ (Dongryeoksusangrejeogigu w x)))
+  fun w x => ((Seonbak w x) ∧ ¬ (Seonbakdeunggidaesang w x) ∧ (((Seonbakbeopsohyeong w x) ∧ ¬ (QSeonbak (.ref "L000068.A26") w x)) ∨ (Eoseonsohyeong w x) ∨ (Dongryeoksusangrejeogigu w x)))
 
 def Teukjeongdongsan : World → Entity → Prop :=
   fun w x => ((Geonseolgigye w x) ∨ (Sohyeongseonbak w x) ∨ (Jadongcha w x) ∨ (Hanggonggi w x))

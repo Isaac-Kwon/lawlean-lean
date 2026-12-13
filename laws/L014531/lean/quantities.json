@@ -1,0 +1,62 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "분만후6개월미만",
+   "owner": "def:위기임산부",
+   "src": "L014531.A2.I1",
+   "status": "typed",
+   "stem": "분만후□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "최대6개월",
+   "owner": "A22.N1",
+   "src": "L014531.A22.P1",
+   "status": "typed",
+   "stem": "최대□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제23조위반",
+   "owner": "A26.N1",
+   "src": "L014531.A26",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014531.A23"
+    }
+   ]
+  }
+ ]
+}

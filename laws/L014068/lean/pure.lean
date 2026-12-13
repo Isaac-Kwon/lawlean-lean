@@ -30,8 +30,6 @@ opaque Witak2 : World → Entity → Entity → Prop
 opaque Ibeop : World → Entity → Prop
 opaque Jakseong1 : World → Entity → Prop
 opaque Jeondamgigwan : World → Entity → Prop
-opaque Je2hangsahang : World → Entity → Prop
-opaque Je3hangsahang : World → Entity → Prop
 opaque Julim : World → Entity → Prop
 opaque Jiwon : World → Entity → Prop
 opaque Jiwonsichaekmaryeon3 : World → Entity → Entity → Entity → Prop
@@ -47,6 +45,8 @@ opaque Tujabanghyangseoljeong : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
 opaque Hwaldong : World → Entity → Prop
+
+opaque QSahang : Quantity.Value → World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -522,7 +522,7 @@ def A8.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L014068.A8.P4"
     kind := .obligation
     subject := fun w (x, e, s) => ((Gwagijeongtongbujanggwan w x) ∨ (Junganghaengjeonggigwanjang w x) ∨ (Jibangjachidanchejang w x))
-    cond := fun w (x, e, s) => ((Chujin w e x) ∧ (Gisulgaebalsaeop w e) ∧ (∃ s : Entity, ((Sahang w s) ∧ ((Je2hangsahang w s) ∨ (Je3hangsahang w s)))))
+    cond := fun w (x, e, s) => ((Chujin w e x) ∧ (Gisulgaebalsaeop w e) ∧ (∃ s : Entity, ((Sahang w s) ∧ ((QSahang (.ref "L014068.A8.P2") w s) ∨ (QSahang (.ref "L014068.A8.P3") w s)))))
     act := fun w (x, e, s) => (∃ e2 : Entity, ((Banyeong1 w e2) ∧ Sym.Actor w e2 x ∧ Sym.Object w e2 s ∧ (OT.evaluative "적극" "L014068.A8.P4" w e2) ∧ (∃ h : Entity, ((Haeksimgisuldochul w h) ∧ Sym.Object w e2 h)))) }
 
 def A9.N1 : NormB (Entity × Entity × Entity) :=

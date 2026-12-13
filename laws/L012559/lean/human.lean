@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012559
 open Lawlean Lawlean.Sym
 
-opaque «6개월이내» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «검사위원» : World → Entity → Prop
 opaque «결산잉여금» : World → Entity → Entity → Prop
@@ -69,6 +68,9 @@ opaque «편입/1» : World → Entity → Prop
 opaque «회계관계공무원임명/1» : World → Entity → Prop
 opaque «회계별» : World → Entity → Entity → Prop
 opaque «회계처리/1» : World → Entity → Prop
+
+opaque «□결산서» : Quantity.Value → World → Entity → Prop
+opaque «전액□» : Quantity.Value → World → Entity → Prop
 
 opaque «지방회계목적» : World → Entity → Prop
 
@@ -347,8 +349,6 @@ opaque «지방자치단체장» : World → Entity → Prop
 opaque «예산혜택균등» : World → Entity → Prop
 
 opaque «결산서첨부» : World → Entity → Entity → Prop
-
-opaque «제15조결산서» : World → Entity → Prop
 
 opaque «대통령령위임사항» : World → Entity → Prop
 def «대통령령위임사항».delegated : Delegated Unit :=
@@ -839,8 +839,6 @@ opaque «계산생략» : World → Entity → Entity → Prop
 
 opaque «영처리» : World → Entity → Entity → Prop
 
-opaque «전액10원미만» : World → Entity → Prop
-
 opaque «분할징수경우» : World → Entity → Prop
 def «분할징수경우».delegated : Delegated Unit :=
   { src := "L012559.A55", instrument := "대통령령", what := "세입금을 분할하여 징수하는 등 대통령령으로 정하는 경우" }
@@ -1161,7 +1159,7 @@ def A13.N3 : NormB (Entity × Entity) :=
     --| 조건: 전문기관 (x 는 지정기준에 적합하여 지정된 전문기관), 지정 (y 는 행정안전부장관이 x 를 지정함), 부정지정 (x 는 거짓이나 그 밖의 부정한 방법으로 지정을 받은 경우), 지정기준부적합 (x 는 제1항 지정기준에 맞지 아니하게 된 상태), 법령위반 (x 가 이 법 또는 다른 법령을 위반함), 업무수행부적당 (전문기관으로서의 업무를 수행하는 것이 적당하지 아니하다고 인정되는 경우)
     cond := fun w (x, c) => ((«전문기관» w c) ∧ (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«상대방» w e c ∧ ((«부정지정» w c) ∨ («지정기준부적합» w c) ∨ ((«법령위반» w c) ∧ (OT.evaluative "전문기관으로서의 업무를 수행하는 것이 적당하지 아니하다고 인정되는 경우" "L012559.A13.P3.I3" w c))))))
     --| 행위: 지정취소 (사건 e 에서 행위자가 상대방 전문기관의 지정을 취소함), 업무정지 (사건 e 에서 행위자가 상대방 전문기관의 업무를 정지함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, c) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c)) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c ∧ (∃ auto1 : Entity, ((«6개월이내» w auto1) ∧ («기간/2» w e auto1))))))
+    act := fun w (x, c) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c)) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.bound .le (.period { months := 6 }))) ∧ («기간/2» w e auto1))))))
     --| 면제: 부정지정 (x 는 거짓이나 그 밖의 부정한 방법으로 지정을 받은 경우)
     exempt := fun w (x, c) => ¬ («부정지정» w c) }
 
@@ -1230,7 +1228,7 @@ def A14.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 통합결산서 (x 는 일반회계·특별회계·기금을 통합한 결산서), 승인요청 (사건 e 는 지방의회에 결산 승인을 요청하는 행위)
     cond := fun w (x, k, a, e) => ((«통합결산서» w k) ∧ («승인요청» w a x))
     --| 행위: 행정안전부장관 (x 는 행정안전부장관), 결산서제출 (사건 e 는 결산서를 행정안전부장관에게 제출하는 행위), 5일이내 (사건 a 에서 e 까지 5일 이내)
-    act := fun w (x, k, a, e) => (∃ r : Entity, ((«행정안전부장관» w r) ∧ («결산서제출» w e x) ∧ Sym.«상대방» w e r ∧ Sym.«대상» w e k ∧ (Sym.timely "승인 요청한 날부터 5일 이내" "L012559.A14.P5" w a e))) }
+    act := fun w (x, k, a, e) => (∃ r : Entity, ((«행정안전부장관» w r) ∧ («결산서제출» w e x) ∧ Sym.«상대방» w e r ∧ Sym.«대상» w e k ∧ (Quantity.span .le ({ days := 5 }) w a e))) }
 
 --| 지방회계법 · L012559.A15.I1 · 규범 N1 (constitutive)
 def A15.N1 : NormB (Entity × Entity) :=
@@ -1517,7 +1515,7 @@ def A18.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지방자치단체장 (x 는 지방자치단체의 장)
     subject := fun w (x, e, d) => («지방자치단체장» w x)
     --| 조건: 제15조결산서 (x 는 제15조에 따른 결산서)
-    cond := fun w (x, e, d) => ((«제15조결산서» w e) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, e, d) => ((«□결산서» (.ref "L012559.A15") w e) ∧ Sym.«행위자» w e x)
     --| 행위: 성인지결산서 (x 는 성인지 결산서), 결산서첨부 (c 는 결산서 e 에 성인지 결산서가 첨부된 상태)
     act := fun w (x, e, d) => (∃ d : Entity, ((«성인지결산서» w d) ∧ («결산서첨부» w e d))) }
 
@@ -2271,7 +2269,7 @@ def A55.N2 : NormB (Entity × Entity) :=
     --| 주체: 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, e) => («지방자치단체» w x)
     --| 조건: 전액10원미만 (x 의 전액이 10원 미만인 상태), 분할징수경우
-    cond := fun w (x, e) => ((«전액10원미만» w x) ∧ ¬ («분할징수경우» w x))
+    cond := fun w (x, e) => ((«전액□» (.bound .lt (.money 10)) w x) ∧ ¬ («분할징수경우» w x))
     --| 행위: 영처리 (사건 e 가 개체 x 의 전액 10원 미만 금액을 0으로 처리하는 행위)
     act := fun w (x, e) => (∃ e : Entity, («영처리» w e x))
     --| 면제: 분할징수경우

@@ -88,6 +88,8 @@ opaque «해제/2» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «활용» : World → Entity → Entity → Prop
 
+opaque «□부터□까지» : Quantity.Value → Quantity.Value → World → Entity → Prop
+
 opaque «육성지원» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
@@ -219,8 +221,6 @@ opaque «적용대상» : World → Entity → Prop
 opaque «특별규정존재» : World → Entity → Prop
 
 opaque «적용범위한정» : World → Entity → Entity → Prop
-
-opaque «제1조부터제9조까지» : World → Entity → Prop
 
 opaque «관계기관장» : World → Entity → Prop
 
@@ -818,13 +818,13 @@ opaque «벌금형부과» : World → Entity → Entity → Prop
 
 opaque «법인또는개인» : World → Entity → Prop
 
---| 대중교통의 육성 및 이용촉진에 관한 법률 · L009885.A2.I3 · 정의 «대중교통시설»
-def «대중교통시설» : World → Entity → Prop :=
-  fun w x => ((«운행필요시설» w x) ∧ ((«버스시설» w x) ∨ («도시철도시설» w x) ∨ («철도시설» w x) ∨ («환승시설» w x) ∨ («여객선시설» w x) ∨ («대통령령시설» w x)))
-
 --| 대중교통의 육성 및 이용촉진에 관한 법률 · L009885.A2.I2 · 정의 «대중교통수단»
 def «대중교통수단» : World → Entity → Prop :=
   fun w x => ((«운송수단» w x) ∧ («노선운행» w x) ∧ («다수운송» w x))
+
+--| 대중교통의 육성 및 이용촉진에 관한 법률 · L009885.A2.I3 · 정의 «대중교통시설»
+def «대중교통시설» : World → Entity → Prop :=
+  fun w x => ((«운행필요시설» w x) ∧ ((«버스시설» w x) ∨ («도시철도시설» w x) ∨ («철도시설» w x) ∨ («환승시설» w x) ∨ («여객선시설» w x) ∨ («대통령령시설» w x)))
 
 --| 대중교통의 육성 및 이용촉진에 관한 법률 · L009885.A2.I1 · 정의 «대중교통»
 def «대중교통» : World → Entity → Prop :=
@@ -1049,7 +1049,7 @@ def A4_2.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => True
     --| 조건: 적용대상 (x 는 제2조제2호라목·마목 대중교통수단 또는 제2조제3호마목 대중교통시설이다), 특별규정존재 (x 에 대해 이 법 또는 다른 법률의 특별한 규정이 있다), 제1조부터제9조까지 (x 는 제1조부터 제9조까지의 조문 범위이다)
-    cond := fun w (x, y) => ((«적용대상» w x) ∧ ¬ («특별규정존재» w x) ∧ («제1조부터제9조까지» w y))
+    cond := fun w (x, y) => ((«적용대상» w x) ∧ ¬ («특별규정존재» w x) ∧ («□부터□까지» (.ref "L009885.A1") (.ref "L009885.A9") w y))
     --| 행위: 적용범위한정 (x 에 대해 이 법을 y 범위(제1조부터 제9조까지)에 한정하여 적용한다)
     act := fun w (x, y) => («적용범위한정» w x y) }
 

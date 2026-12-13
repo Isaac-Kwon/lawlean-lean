@@ -365,8 +365,6 @@ opaque «사후관리조사» : World → Entity → Entity → Prop
 
 opaque «인증기업등» : World → Entity → Prop
 
-opaque «연1회이상» : World → Entity → Prop
-
 opaque «성평등가족부령방식» : World → Entity → Prop
 def «성평등가족부령방식».delegated : Delegated Unit :=
   { src := "L010583.A17_2", instrument := "성평등가족부령", what := "조사 방법 및 절차를 정하는 바" }
@@ -1108,7 +1106,7 @@ def A17_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 인증기업등 (x 는 인증을 받은 기업등 (정의어 기업등·인증 결합))
     cond := fun w (x, e) => (∃ y : Entity, ((«인증기업등» w y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 행위: 사후관리조사 (사건 e 는 기업등 x 에 대한 인증 사후관리 조사 (연 1회 이상)), 인증기준적합여부 (c 는 기업등 x 가 인증기준(제15조제6항)에 적합한지 여부에 관한 사항 (c 는 개체 e 가 아닌 조사 대상 사항)), 성평등가족부령방식, 연1회이상 (사건 e 가 연 1회 이상의 주기로 이루어짐을 나타내는 빈도 조건)
-    act := fun w (x, e) => (∃ c y : Entity, (∃ e : Entity, ((«사후관리조사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ («인증기준적합여부» w c y) ∧ («성평등가족부령방식» w e) ∧ («연1회이상» w e)))) }
+    act := fun w (x, e) => (∃ c y : Entity, (∃ e : Entity, ((«사후관리조사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ («인증기준적합여부» w c y) ∧ («성평등가족부령방식» w e) ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 })))))) }
 
 --| 가족친화 사회환경의 조성 촉진에 관한 법률 · L010583.A18.P1 · 규범 N1 (permission)
 --| 취소 절차는 성평등가족부령 위임; 제1호 해당 시 의무로 전환되는 부분은 별도 규범 주석

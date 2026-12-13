@@ -1,0 +1,291 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "typed": 13,
+  "typed_denotes": 4,
+  "typed_generic": 9
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "t": "money",
+      "won": 100000000
+     }
+    ],
+    [
+     "형벌",
+     {
+      "den": 1,
+      "num": 3,
+      "t": "times"
+     }
+    ]
+   ],
+   "id": "A41.P2",
+   "model_won": [
+    100000000
+   ],
+   "rule_won": [
+    100000000
+   ],
+   "src": "L011612.A41.P2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "t": "money",
+      "won": 100000000
+     }
+    ],
+    [
+     "형벌",
+     {
+      "den": 1,
+      "num": 3,
+      "t": "times"
+     }
+    ]
+   ],
+   "id": "A41.P4",
+   "model_won": [
+    100000000
+   ],
+   "rule_won": [
+    100000000
+   ],
+   "src": "L011612.A41.P4",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "def:계획기간",
+   "src": "L011612.A2.I4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년",
+   "owner": "def:이행연도",
+   "src": "L011612.A2.I5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "이산화탄소1톤",
+   "owner": "def:이산화탄소상당량톤",
+   "src": "L011612.A2.I6",
+   "status": "typed",
+   "stem": "이산화탄소□",
+   "values": [
+    {
+     "den": 1,
+     "num": 1,
+     "t": "amount",
+     "unit": "t"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제8조제1항제1호해당",
+   "owner": "A8_2.N1",
+   "src": "L011612.A8_2.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011612.A8.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항단서해당",
+   "owner": "A8_2.N3",
+   "src": "L011612.A8_2.P3",
+   "status": "typed",
+   "stem": "□단서해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011612.A8_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항제2호사유",
+   "owner": "A17.N2",
+   "src": "L011612.A17.P2",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011612.A17.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항제3호사유",
+   "owner": "A17.N2",
+   "src": "L011612.A17.P2",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011612.A17.P1.I3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항근거",
+   "owner": "A21.N3",
+   "src": "L011612.A21.P3",
+   "status": "typed",
+   "stem": "□근거",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011612.A21.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "6개월이내",
+   "owner": "A22.N6",
+   "src": "L011612.A22.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "매년이행연도종료3개월내",
+   "owner": "A24.N1",
+   "src": "L011612.A24.P1",
+   "status": "typed",
+   "stem": "매년이행연도종료□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제4항",
+   "owner": "A24_2.N2",
+   "src": "L011612.A24_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011612.A24_2.P4"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "이행연도5개월이내",
+   "owner": "A25.N5",
+   "src": "L011612.A25.P4",
+   "status": "typed",
+   "stem": "이행연도□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 5,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "경과기간8개월",
+   "owner": "A32.N1",
+   "src": "L011612.A32",
+   "status": "typed",
+   "stem": "경과기간□",
+   "values": [
+    {
+     "months": 8,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

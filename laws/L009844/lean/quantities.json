@@ -1,0 +1,94 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "typed": 3,
+  "typed_generic": 3,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 2000000
+      }
+     }
+    ]
+   ],
+   "id": "A39.P1",
+   "model_won": [
+    2000000
+   ],
+   "rule_won": [
+    2000000
+   ],
+   "src": "L009844.A39.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제16조제4호해당",
+   "owner": "A24_2.N1",
+   "src": "L009844.A24_2.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009844.A16.I4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "건축면적500이상",
+   "owner": "A25.N1",
+   "reason": "digits not understood: '500'",
+   "src": "L009844.A25.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "수도권정비계획법제8조배제",
+   "owner": "A26.N1",
+   "src": "L009844.A26.P1",
+   "status": "typed",
+   "stem": "□배제",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000266.A8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "수도권정비계획법제18조적용",
+   "owner": "A26.N2",
+   "src": "L009844.A26.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000266.A18"
+    }
+   ]
+  }
+ ]
+}

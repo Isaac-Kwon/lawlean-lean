@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009353
 open Lawlean Lawlean.Sym
 
-opaque «1개월» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
 opaque «갖춤» : World → Entity → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «건강기능식품안전성확보» : World → Entity → Prop
@@ -118,6 +116,10 @@ opaque «해당경비» : World → Entity → Prop
 opaque «행정처분» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «회수/1» : World → Entity → Prop
+
+opaque «□인정기준» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «위반□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -531,8 +533,6 @@ opaque «처장등» : World → Entity → Prop
 
 opaque «위생검사등실시» : World → Entity → Entity → Entity → Prop
 
-opaque «14일이내» : World → Entity → Entity → Prop
-
 opaque «결과통지» : World → Entity → Entity → Entity → Prop
 
 opaque «결과게시» : World → Entity → Entity → Prop
@@ -644,10 +644,6 @@ opaque «표시» : World → Entity → Entity → Prop
 opaque «이력추적관리표시» : World → Entity → Prop
 
 opaque «조사평가» : World → Entity → Entity → Prop
-
-opaque «3년주기» : World → Entity → Prop
-
-opaque «2년주기» : World → Entity → Prop
 
 opaque «등록단서대상» : World → Entity → Prop
 
@@ -768,10 +764,6 @@ def «압류폐기사항».delegated : Delegated Unit :=
 opaque «처분청» : World → Entity → Prop
 
 opaque «위반17조의2제3항» : World → Entity → Prop
-
-opaque «위반23조» : World → Entity → Prop
-
-opaque «위반24조» : World → Entity → Prop
 
 opaque «무허가제조» : World → Entity → Entity → Prop
 
@@ -972,8 +964,6 @@ opaque «제조정지명령위반» : World → Entity → Entity → Prop
 opaque «봉인훼손» : World → Entity → Entity → Prop
 
 opaque «관계공무원» : World → Entity → Prop
-
-opaque «징역3년이하벌금3천만원이하» : World → Prop
 
 opaque «업무관련» : World → Entity → Entity → Prop
 
@@ -1811,7 +1801,7 @@ def A15.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 필요사항정함 (e 는 제2항 인정 기준·방법·절차 등 필요한 사항 c 를 식품의약품안전처장 x 가 정하는 사건), 제2항인정기준 (제2항에 따른 인정 기준·방법 및 절차 등에 관하여 필요한 사항)
-    act := fun w (x, c) => (∃ e : Entity, ((«필요사항정함/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (OT.evaluative "제2항에 따른 인정 기준·방법 및 절차 등에 관하여 필요한 사항" "L009353.A15.P4" w c))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«필요사항정함/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («□인정기준» (.ref "L009353.A15.P2") w c))) }
 
 --| 건강기능식품에 관한 법률 · L009353.A15_2.P1 · 규범 N1 (permission)
 --| 제14조제1항·제2항 또는 제15조제1항·제2항에 따른 고시·인정 사항
@@ -1935,7 +1925,7 @@ def A20_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 위생검사요청 (사건 e 에서 소비자등 x 가 처장 등 y 에게 위생검사등 c 을 요청함)
     cond := fun w (x, e, c) => (∃ z : Entity, («위생검사요청/4» w e z x c))
     --| 행위: 14일이내 (사건 a 에서 사건 e 까지 14일 이내), 위생검사등실시 (사건 e 에서 처장 등 x 가 요청에 따라 위생검사등 c 을 실시함), 결과통지 (사건 e 에서 처장 등 x 가 결과 c 를 요청한 소비자등 y 에게 알림 (대통령령 방식)), 결과게시 (사건 e 에서 처장 등 x 가 결과 c 를 인터넷 홈페이지에 게시함)
-    act := fun w (x, e, c) => (∃ e2 g z : Entity, ((«14일이내» w e e2) ∧ («위생검사등실시» w e2 x c) ∧ (∃ f : Entity, ((«결과통지/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f z ∧ Sym.«내용» w f c ∧ («결과게시/1» w g) ∧ Sym.«행위자» w g x ∧ Sym.«내용» w g c)))) }
+    act := fun w (x, e, c) => (∃ e2 g z : Entity, ((Quantity.span .le ({ days := 14 }) w e e2) ∧ («위생검사등실시» w e2 x c) ∧ (∃ f : Entity, ((«결과통지/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f z ∧ Sym.«내용» w f c ∧ («결과게시/1» w g) ∧ Sym.«행위자» w g x ∧ Sym.«내용» w g c)))) }
 
 --| 건강기능식품에 관한 법률 · L009353.A21.P1 · 규범 N1 (declaration)
 --| 병렬 1/2: 검사 목적을 선언하는 부분으로, 실질 규범은 N2 에서 다룸
@@ -2061,7 +2051,7 @@ def A22_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 등록사항변경 (x 의 등록사항 i 가 변경된 사건 a), 변경사유발생 (사건 a 에서 변경 사유가 발생)
     cond := fun w (x, a) => ((«등록사항변경» w x a) ∧ («변경사유발생/1» w a))
     --| 행위: 신고 (x 가 사건 e 로 신고한다), 식품의약품안전처장 (x 는 식품의약품안전처장)
-    act := fun w (x, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«식품의약품안전처장» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ (∃ auto7 : Entity, ((«1개월» w auto7) ∧ («기한내» w a e auto7))))) }
+    act := fun w (x, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«식품의약품안전처장» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { months := 1 })) ∧ («기한내» w a e auto7))))) }
 
 --| 건강기능식품에 관한 법률 · L009353.A22_2.P4 · 규범 N4 (permission)
 def A22_2.N4 : NormB (Entity × Entity) :=
@@ -2084,7 +2074,7 @@ def A22_2.N5 : NormB (Entity × Entity) :=
     --| 조건: 제조판매자 (x 는 건강기능식품을 제조 또는 판매하는 자), 등록자 (x 는 제1항에 따라 등록한 자)
     cond := fun w (x, y) => ((«제조판매자» w y) ∧ («등록자» w y))
     --| 행위: 조사평가 (처장이 자 x 에 대해 준수 여부를 조사·평가한다), 3년주기 (3년마다의 주기)
-    act := fun w (x, y) => ((«조사평가» w x y) ∧ («3년주기» w y))
+    act := fun w (x, y) => ((«조사평가» w x y) ∧ («□주기» (.period { years := 3 }) w y))
     --| 면제: -
     exempt := fun w (x, y) => False }
 
@@ -2224,7 +2214,7 @@ def A27.N7 : NormB (Entity) :=
     --| 조건: 위원 (x 는 위원회의 위원)
     cond := fun w y => («위원» w y)
     --| 행위: 임기 (위원 x 의 임기 기간 y)
-    act := fun w y => (∃ auto10 : Entity, ((«2년» w auto10) ∧ («임기» w y auto10)))
+    act := fun w y => (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 2 })) ∧ («임기» w y auto10)))
     --| 면제: 공무원 (x 는 공무원), 재직 (공무원인 위원 x 가 해당 직에 재직하는 기간 y), 기간 (x 는 기간 (시점에서 시점까지))
     exempt := fun w y => ((«공무원» w y) ∧ (∃ auto11 : Entity, ((«기간» w auto11) ∧ («재직» w y auto11)))) }
 
@@ -2258,7 +2248,7 @@ def A30.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 처분청 (x 는 식품의약품안전처장 또는 특별자치시장·특별자치도지사·시장·군수·구청장), 영업자 (x 는 건강기능식품 영업자)
     subject := fun w (x, g, e) => ((«처분청» w x) ∧ («영업자» w g))
     --| 조건: 위반17조의2제3항 (x 가 제17조의2제3항을 위반함), 위반23조 (x 가 제23조를 위반함), 위반24조 (x 가 제24조를 위반함)
-    cond := fun w (x, g, e) => ((«위반17조의2제3항» w g) ∨ («위반23조» w g) ∨ («위반24조» w g))
+    cond := fun w (x, g, e) => ((«위반17조의2제3항» w g) ∨ («위반□» (.ref "L009353.A23") w g) ∨ («위반□» (.ref "L009353.A24") w g))
     --| 행위: 명하다 (사건 e 로 x 가 y 에게 명령한다), 위해제거조치 (x 는 식품위생상 위해를 제거하기 위한 조치)
     act := fun w (x, g, e) => (∃ e : Entity, ((«명하다/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e g ∧ («위해제거조치» w g)))
     --| 대체 이행: 압류 (x 가 y 를 압류한다), 폐기 (x 가 y 를 폐기한다)
@@ -2750,7 +2740,8 @@ def A45.I2 : SanctionB :=
     --| 부과 요건: 준수사항위반 (x 가 준수사항 i 를 지키지 아니함)
     trigger := fun w x => (∃ i : Entity, («준수사항위반» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 건강기능식품에 관한 법률 · L009353.A45.I3 · 징역3년이하벌금3천만원이하 (필수, 법원)
 def A45.I3 : SanctionB :=
@@ -2760,7 +2751,8 @@ def A45.I3 : SanctionB :=
     --| 부과 요건: 영업승계신고불이행 (x 가 영업승계 신고 i 를 하지 아니함)
     trigger := fun w x => (∃ i : Entity, («영업승계신고불이행» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 건강기능식품에 관한 법률 · L009353.A45.I4 · 징역3년이하벌금3천만원이하 (필수, 법원)
 def A45.I4 : SanctionB :=
@@ -2770,7 +2762,8 @@ def A45.I4 : SanctionB :=
     --| 부과 요건: 품질관리인선임불이행 (x 가 품질관리인 i 를 고용하지 아니함)
     trigger := fun w x => (∃ i : Entity, («품질관리인선임불이행» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 건강기능식품에 관한 법률 · L009353.A45.I4_2 · 징역3년이하벌금3천만원이하 (필수, 법원)
 def A45.I4_2 : SanctionB :=
@@ -2780,7 +2773,8 @@ def A45.I4_2 : SanctionB :=
     --| 부과 요건: 맞춤형관리사선임불이행 (x 가 맞춤형건강기능식품관리사 i 를 선임하지 아니함)
     trigger := fun w x => (∃ i : Entity, («맞춤형관리사선임불이행» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 건강기능식품에 관한 법률 · L009353.A45.I4_3 · 징역3년이하벌금3천만원이하 (필수, 법원)
 def A45.I4_3 : SanctionB :=
@@ -2790,7 +2784,8 @@ def A45.I4_3 : SanctionB :=
     --| 부과 요건: 표시위반판매 (x 가 유전자변형 표시 없이 물품 i 를 판매 등을 함)
     trigger := fun w x => (∃ i : Entity, («표시위반판매» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 건강기능식품에 관한 법률 · L009353.A45.I5 · 징역3년이하벌금3천만원이하 (필수, 법원)
 def A45.I5 : SanctionB :=
@@ -2800,7 +2795,8 @@ def A45.I5 : SanctionB :=
     --| 부과 요건: 출입검사수거방해 (x 가 출입·검사·수거 i 를 거부·방해·기피함)
     trigger := fun w x => (∃ i : Entity, («출입검사수거방해» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 건강기능식품에 관한 법률 · L009353.A45.I5_2 · 징역3년이하벌금3천만원이하 (필수, 법원)
 def A45.I5_2 : SanctionB :=
@@ -2810,7 +2806,8 @@ def A45.I5_2 : SanctionB :=
     --| 부과 요건: 검사기록위반 (x 가 제21조제1항·제3항 의무 i 를 위반함)
     trigger := fun w x => (∃ i : Entity, («검사기록위반» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 건강기능식품에 관한 법률 · L009353.A45.I5_3 · 징역3년이하벌금3천만원이하 (필수, 법원)
 def A45.I5_3 : SanctionB :=
@@ -2820,7 +2817,8 @@ def A45.I5_3 : SanctionB :=
     --| 부과 요건: 우수제조기준위반 (x 가 우수건강기능식품제조기준 i 를 준수하지 아니함)
     trigger := fun w x => (∃ i : Entity, («우수제조기준위반» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 건강기능식품에 관한 법률 · L009353.A45.I6 · 징역3년이하벌금3천만원이하 (필수, 법원)
 def A45.I6 : SanctionB :=
@@ -2830,7 +2828,8 @@ def A45.I6 : SanctionB :=
     --| 부과 요건: 이력추적등록불이행 (x 가 이력추적관리 등록 i 를 하지 아니함)
     trigger := fun w x => (∃ i : Entity, («이력추적등록불이행» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 건강기능식품에 관한 법률 · L009353.A45.I7 · 징역3년이하벌금3천만원이하 (필수, 법원)
 def A45.I7 : SanctionB :=
@@ -2840,7 +2839,8 @@ def A45.I7 : SanctionB :=
     --| 부과 요건: 압류폐기방해 (x 가 압류·폐기 i 를 거부·방해·기피함)
     trigger := fun w x => (∃ i : Entity, («압류폐기방해» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 건강기능식품에 관한 법률 · L009353.A45.I8 · 징역3년이하벌금3천만원이하 (필수, 법원)
 def A45.I8 : SanctionB :=
@@ -2850,7 +2850,8 @@ def A45.I8 : SanctionB :=
     --| 부과 요건: 제조정지명령위반 (x 가 품목 제조정지 명령 i 를 위반함)
     trigger := fun w x => (∃ i : Entity, («제조정지명령위반» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 건강기능식품에 관한 법률 · L009353.A45.I9 · 징역3년이하벌금3천만원이하 (필수, 법원)
 def A45.I9 : SanctionB :=
@@ -2860,7 +2861,8 @@ def A45.I9 : SanctionB :=
     --| 부과 요건: 봉인훼손 (x 가 관계 공무원이 부착한 봉인·게시문 i 를 제거·손상함)
     trigger := fun w x => (∃ i : Entity, («봉인훼손» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 건강기능식품에 관한 법률 · L009353 · 간주 «수리간주»
 def A7.P3 : Deeming :=

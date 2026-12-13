@@ -1,0 +1,294 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ceilings_no_model_cap": 3,
+  "ref_unresolved": 1,
+  "typed": 8,
+  "typed_denotes": 2,
+  "typed_generic": 5,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A81.P1",
+   "model_won": [],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L001648.A81.P1",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A81.P2",
+   "model_won": [],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L001648.A81.P2",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A81.P3",
+   "model_won": [],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L001648.A81.P3",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A83",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L001648.A83",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "관리자1명",
+   "owner": "A13.N1",
+   "src": "L001648.A13",
+   "status": "typed",
+   "stem": "관리자□",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "명"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "전년도7월31일",
+   "owner": "A23.N3",
+   "src": "L001648.A23.P3",
+   "status": "typed",
+   "stem": "전년도□",
+   "values": [
+    {
+     "day": 31,
+     "month": 7,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "timely",
+   "name": "다음달20일까지",
+   "owner": "A36.N1",
+   "reason": "digits not understood: '20'",
+   "src": "L001648.A36",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항출자",
+   "owner": "A53.N4",
+   "src": "L001648.A53.P3",
+   "status": "typed",
+   "stem": "□출자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001648.A53.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A59.N1",
+   "src": "L001648.A59.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년",
+   "owner": "A59.N3",
+   "src": "L001648.A59.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기간20일이내",
+   "owner": "A64_6.N3",
+   "src": "L001648.A64_6.P3",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 20,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2조사업",
+   "owner": "A76.N1",
+   "src": "L001648.A76.P1",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001648.A2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "평가완료후1개월",
+   "owner": "A78_2.N1",
+   "src": "L001648.A78_2.P1",
+   "status": "typed",
+   "stem": "평가완료후□",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제1항에따른의결",
+   "owner": "L001648.A40.P2",
+   "ref": {
+    "para": 1
+   },
+   "src": "L001648",
+   "status": "ref_unresolved"
+  }
+ ]
+}

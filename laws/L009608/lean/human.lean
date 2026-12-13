@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009608
 open Lawlean Lawlean.Sym
 
-opaque «5천만원» : World → Entity → Prop
 opaque «개별소제기자» : World → Entity → Prop
 opaque «게재/1» : World → Entity → Prop
 opaque «결정내용고지/1» : World → Entity → Prop
@@ -64,9 +63,6 @@ opaque «인가/1» : World → Entity → Prop
 opaque «인지금액» : World → Entity → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
-opaque «제1항결정/1» : World → Entity → Prop
-opaque «제1항결정이거나제3항결정» : World → Entity → Prop
-opaque «제1항행위목적/1» : World → Entity → Prop
 opaque «제기» : World → Entity → Entity → Prop
 opaque «제기가능» : World → Entity → Entity → Prop
 opaque «제외신고기간과방법» : World → Entity → Prop
@@ -95,6 +91,19 @@ opaque «필요하다고인정» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «허가요건충족/1» : World → Entity → Prop
 opaque «환산/1» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□결정» : Quantity.Value → World → Entity → Prop
+opaque «□결정/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□결정이거나□결정» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□신청» : Quantity.Value → World → Entity → Prop
+opaque «□행위목적» : Quantity.Value → World → Entity → Prop
+opaque «경과후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «최근□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «한□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «민소67조1항준용» : World → Entity → Entity → Prop
 
 opaque «소송» : World → Entity → Prop
 
@@ -230,8 +239,6 @@ opaque «이해충돌아님» : World → Entity → Entity → Prop
 
 opaque «집단소송관여» : World → Entity → Entity → Prop
 
-opaque «최근3년3건이상» : World → Entity → Prop
-
 opaque «권리» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
@@ -250,11 +257,7 @@ opaque «구성원보유증권» : World → Entity → Entity → Prop
 
 opaque «발행증권총수» : World → Entity → Entity → Prop
 
-opaque «1만분의1이상» : World → Entity → Entity → Prop
-
 opaque «구성원수50이상» : World → Entity → Prop
-
-opaque «제3조손해배상청구» : World → Entity → Prop
 
 opaque «소송허가신청서흠없음» : World → Entity → Prop
 
@@ -370,8 +373,6 @@ opaque «상인» : World → Entity → Prop
 
 opaque «복수대표당사자» : World → Entity → Prop
 
-opaque «민소67조1항준용» : World → Entity → Entity → Prop
-
 opaque «구성원허가대표» : World → Entity → Entity → Prop
 
 opaque «계속중» : World → Entity → Prop
@@ -393,8 +394,6 @@ opaque «수계신청» : World → Entity → Entity → Prop
 opaque «대표당사자자격부여» : World → Entity → Prop
 
 opaque «소송절차» : World → Entity → Prop
-
-opaque «제1항경우» : World → Entity → Prop
 
 opaque «중단시점» : World → Entity → Entity → Prop
 
@@ -425,8 +424,6 @@ opaque «결정내용» : World → Entity → Entity → Prop
 opaque «결정내용고지» : World → Entity → Entity → Prop
 
 opaque «신규고지사항» : World → Entity → Prop
-
-opaque «제18조준용» : World → Entity → Prop
 
 opaque «제외신고» : World → Entity → Prop
 
@@ -494,13 +491,9 @@ opaque «허가» : World → Entity → Entity → Prop
 
 opaque «효력있음» : World → Entity → Prop
 
-opaque «제1항결정» : World → Entity → Entity → Prop
-
 opaque «통지가능» : World → Entity → Entity → Prop
 
 opaque «적용됨» : World → Entity → Entity → Prop
-
-opaque «민사소송법268조» : World → Entity → Prop
 
 opaque «결의» : World → Entity → Entity → Prop
 
@@ -537,10 +530,6 @@ opaque «상소기간경과» : World → Entity → Entity → Prop
 opaque «허가일» : World → Entity → Entity → Prop
 
 opaque «상소제기» : World → Entity → Entity → Prop
-
-opaque «30일내» : World → Entity → Entity → Prop
-
-opaque «2주내» : World → Entity → Entity → Prop
 
 opaque «분배처분» : World → Entity → Prop
 
@@ -692,11 +681,7 @@ opaque «통지받은날» : World → Entity → Entity → Prop
 
 opaque «권리확인신청» : World → Entity → Entity → Prop
 
-opaque «제1항신청» : World → Entity → Prop
-
 opaque «결정재판» : World → Entity → Entity → Prop
-
-opaque «제2항결정» : World → Entity → Prop
 
 opaque «수령기간경과» : World → Entity → Prop
 
@@ -729,8 +714,6 @@ opaque «미수령» : World → Entity → Entity → Prop
 opaque «신고확인» : World → Entity → Prop
 
 opaque «출급청구가능» : World → Entity → Entity → Prop
-
-opaque «경과후6개월이내» : World → Entity → Entity → Prop
 
 opaque «출급청구기간경과» : World → Entity → Prop
 
@@ -795,8 +778,6 @@ opaque «분배관리인직무» : World → Entity → Prop
 opaque «제공이익» : World → Entity → Entity → Prop
 
 opaque «교부» : World → Entity → Entity → Entity → Prop
-
-opaque «제1항행위목적» : World → Entity → Entity → Prop
 
 opaque «교부사정인지» : World → Entity → Entity → Prop
 
@@ -935,7 +916,7 @@ def A7.N3 : NormB (Entity) :=
     --| 조건: 소장 (x 는 소 y 의 소장)
     cond := fun w k => («소장/1» w k)
     --| 행위: 인지상한 (c 는 소장 k 에 대한 인지액의 상한 5천만원)
-    act := fun w k => (∃ auto1 : Entity, ((«5천만원» w auto1) ∧ («인지상한» w auto1 k))) }
+    act := fun w k => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.money 50000000)) ∧ («인지상한» w auto1 k))) }
 
 --| 증권관련 집단소송법 · L009608.A7.P4 · 규범 N5 (obligation)
 def A7.N5 : NormB (Entity × Entity × Entity) :=
@@ -1146,7 +1127,7 @@ def A11.N3 : NormB (Entity × Entity) :=
     --| 주체: 구성원 (x 는 총원을 구성하는 피해자), 원고측소송대리인 (y 는 소송 x 의 원고측 소송대리인)
     subject := fun w (x, e) => ((«구성원» w x) ∨ («원고측소송대리인/1» w x))
     --| 조건: 집단소송관여 (x 가 사건 e 의 증권관련집단소송에 대표당사자 또는 소송대리인으로 관여함), 최근3년3건이상 (x 가 최근 3년간 3건 이상 관여함)
-    cond := fun w (x, e) => (∃ e : Entity, ((«집단소송관여» w x e) ∧ («최근3년3건이상» w x)))
+    cond := fun w (x, e) => (∃ e : Entity, ((«집단소송관여» w x e) ∧ («최근□□» (.period { years := 3 }) (.bound .ge (.count 3 "건")) w x)))
     --| 행위: -
     act := fun w (x, e) => False
     --| 면제: 요건충족지장없음 (법원이 x 가 제1항·제2항 요건 충족에 지장이 없다고 인정함)
@@ -1162,7 +1143,7 @@ def A12.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w s => True
     --| 행위: 구성원수50이상 (사건 x 의 구성원이 50인 이상), 구성원보유증권 (구성원 x 가 청구 원인 행위 당시 보유한 증권 수량), 1만분의1이상 (구성원 보유 증권 합계가 발행 증권 총수의 1만분의 1 이상), 쟁점공통 (법률상 또는 사실상의 중요한 쟁점이 모든 구성원에게 공통될 것), 적합하고효율적 (총원의 권리 실현이나 이익 보호에 적합하고 효율적인 수단일 것), 소송허가신청서흠없음 (제9조에 따른 소송허가신청서 기재사항 및 첨부서류에 흠이 없음)
-    act := fun w s => ((«구성원수50이상» w s) ∧ (∃ y : Entity, («구성원보유증권» w s y)) ∧ («1만분의1이상» w s s) ∧ (Sym.evaluative2 "법률상 또는 사실상의 중요한 쟁점이 모든 구성원에게 공통될 것" "L009608.A12.P1.I2" w s s) ∧ (Sym.evaluative2 "총원의 권리 실현이나 이익 보호에 적합하고 효율적인 수단일 것" "L009608.A12.P1.I3" w s s) ∧ («소송허가신청서흠없음» w s)) }
+    act := fun w s => ((«구성원수50이상» w s) ∧ (∃ y : Entity, («구성원보유증권» w s y)) ∧ («□» (.bound .ge (.ratio (mkRat 1 10000))) w s s) ∧ (Sym.evaluative2 "법률상 또는 사실상의 중요한 쟁점이 모든 구성원에게 공통될 것" "L009608.A12.P1.I2" w s s) ∧ (Sym.evaluative2 "총원의 권리 실현이나 이익 보호에 적합하고 효율적인 수단일 것" "L009608.A12.P1.I3" w s s) ∧ («소송허가신청서흠없음» w s)) }
 
 --| 증권관련 집단소송법 · L009608.A12.P2 · 규범 N2 (declaration)
 --| 제소 후 요건 미충족이 제소 효력에 영향 없음을 선언
@@ -1419,7 +1400,7 @@ def A15.N13 : NormB (Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, d) => («당사자/1» w x)
     --| 조건: 허가결정 (x 는 증권관련집단소송 허가 결정)
-    cond := fun w (x, d) => ((«허가결정» w d) ∧ («제1항결정이거나제3항결정» w d))
+    cond := fun w (x, d) => ((«허가결정» w d) ∧ («□결정이거나□결정» (.ref "L009608.A15.P1") (.ref "L009608.A15.P3") w d))
     --| 행위: 즉시항고가능 (결정 d 에 대하여 즉시항고할 수 있음)
     act := fun w (x, d) => (∃ e : Entity, ((«즉시항고가능» w d) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d)) }
 
@@ -1626,7 +1607,7 @@ def A21.N3 : NormB (Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, d) => («당사자/1» w x)
     --| 조건: 제1항결정 (a 는 제1항 허가에 관한 결정)
-    cond := fun w (x, d) => («제1항결정/1» w d)
+    cond := fun w (x, d) => («□결정» (.ref "L009608.A21.P1") w d)
     --| 행위: 불복 (x 결정에 대한 불복 신청)
     act := fun w (x, d) => ¬ («불복» w d) }
 
@@ -1649,7 +1630,7 @@ def A22.N2 : NormB (Entity × Entity) :=
     --| 주체: 구성원 (x 는 총원을 구성하는 피해자)
     subject := fun w (y, k) => ((«구성원» w y) ∧ («대표당사자가되려» w y))
     --| 조건: 제1항경우 (x 는 제24조제1항에 따라 소송절차가 중단된 경우), 중단 (x 소송절차가 중단된 상태)
-    cond := fun w (y, k) => ((«제1항경우» w k) ∧ («중단» w k))
+    cond := fun w (y, k) => ((«□경우» (.ref "L009608.A22.P1") w k) ∧ («중단» w k))
     --| 행위: 허가 (e 는 법원이 y 에 대해 내리는 허가), 수계 (사건 e 로 x 가 중단된 소송절차 y 를 수계함)
     act := fun w (y, k) => (∃ e : Entity, ((«허가» w e y) ∧ («수계/3» w e y k))) }
 
@@ -1889,7 +1870,7 @@ def A35.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, a, y) => («법원» w x)
     --| 조건: 증권관련집단소송 (x 는 증권관련집단소송의 소), 제1항결정 (a 는 제1항 허가에 관한 결정)
-    cond := fun w (x, a, y) => ((«증권관련집단소송» w y) ∧ («제1항결정» w a y))
+    cond := fun w (x, a, y) => ((«증권관련집단소송» w y) ∧ («□결정/1.2» (.ref "L009608.A35.P1") w a y))
     --| 행위: 구성원 (x 는 총원을 구성하는 피해자)
     act := fun w (x, a, y) => (∀ z : Entity, ((«구성원» w z) → (∃ e : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e a)))) }
 
@@ -1972,7 +1953,7 @@ def A38.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 상소기간경과 (x 의 상소제기 기간이 y 시점에 끝남 (정하여진 기간 내 미상소)), 허가받다 (x 는 법원 y 로부터 허가를 받은 구성원)
     cond := fun w (x, y, a) => ((«상소기간경과» w y a) ∧ («허가받다» w x y))
     --| 행위: 상소대표가능 (x 는 y 의 상소를 목적으로 하는 대표당사자가 될 수 있는 구성원), 30일내 (사건 e 는 시점 a 로부터 30일 이내)
-    act := fun w (x, y, a) => (∃ e : Entity, ((«상소대표가능» w x y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («30일내» w e a)))
+    act := fun w (x, y, a) => (∃ e : Entity, ((«상소대표가능» w x y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Quantity.span .le ({ days := 30 }) w e a)))
     --| 대체 이행: -
     alt := fun w (x, y, a) => False }
 
@@ -1985,7 +1966,7 @@ def A38.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 허가일 (x 는 y 가 법원의 허가를 받은 날), 상소제기 (사건 e: 행위자 x 가 상소 y 를 법원에 제기함)
     cond := fun w (x, e, a) => ((«허가일» w a x) ∧ («상소제기» w e x))
     --| 행위: 2주내 (사건 e 는 시점 a 로부터 2주 이내)
-    act := fun w (x, e, a) => («2주내» w e a) }
+    act := fun w (x, e, a) => (Quantity.span .le ({ weeks := 2 }) w e a) }
 
 --| 증권관련 집단소송법 · L009608.A39 · 규범 N1 (constitutive)
 --| 분배처분 절은 주어 역할이며 규범 주체는 제1심 수소법원 쪽으로 매핑됨
@@ -2392,7 +2373,7 @@ def A48.N2 : NormB (Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w x => («당사자/1» w x)
     --| 조건: 결정 (x 는 결정), 제1항결정 (a 는 제1항 허가에 관한 결정)
-    cond := fun w x => (∃ r : Entity, ((«결정» w r) ∧ («제1항결정/1» w r)))
+    cond := fun w x => (∃ r : Entity, ((«결정» w r) ∧ («□결정» (.ref "L009608.A48.P1") w r)))
     --| 행위: 불복할수없음 (결정 x 에 대하여 불복할 수 없다)
     act := fun w x => (∃ r : Entity, («불복할수없음» w r)) }
 
@@ -2430,7 +2411,7 @@ def A49.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고불능사유 (x 가 책임 없는 사유 i 로 신고기간 내 신고를 하지 못함), 사유종료 (사유 i 가 종료된 시점 a)
     cond := fun w (x, i, a) => ((«신고불능사유» w x i) ∧ («사유종료» w i a))
     --| 행위: 권리신고 (x 가 권리 y 를 분배관리인에게 신고함), 한1개월내 (1개월이 지나기 전에)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«권리신고/1» w e) ∧ Sym.«행위자» w e x ∧ («시기» w e a) ∧ (Sym.evaluative2 "1개월이 지나기 전에" "L009608.A49.P2" w a e)))
+    act := fun w (x, i, a) => (∃ e : Entity, ((«권리신고/1» w e) ∧ Sym.«행위자» w e x ∧ («시기» w e a) ∧ («한□» (.bound .le (.period { months := 1 })) w a e)))
     --| 면제: 출급청구기간종료전 (사건 e 가 제53조 공탁금 출급청구 기간이 끝나기 전에 있음)
     exempt := fun w (x, i, a) => (∃ e : Entity, ¬ («출급청구기간종료전/1» w e)) }
 
@@ -2479,7 +2460,7 @@ def A50.N2 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, y) => («법원» w x)
     --| 조건: 제1항신청 (x 는 제1항의 신청)
-    cond := fun w (x, y) => («제1항신청» w y)
+    cond := fun w (x, y) => («□신청» (.ref "L009608.A50.P1") w y)
     --| 행위: 결정재판 (사건 e 는 법원 x 가 신청 y 를 결정으로 재판함)
     act := fun w (x, y) => (∃ e : Entity, («결정재판/3» w e x y)) }
 
@@ -2490,7 +2471,7 @@ def A50.N3 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 제2항결정 (x 는 제2항의 결정)
-    cond := fun w x => («제2항결정» w x)
+    cond := fun w x => («□결정» (.ref "L009608.A50.P2") w x)
     --| 행위: 불복 (x 결정에 대한 불복 신청)
     act := fun w x => ¬ (∃ e y : Entity, («불복/3» w e y x)) }
 
@@ -2592,7 +2573,7 @@ def A53.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 확인된구성원 (x 는 권리가 확인된 구성원), 미수령 (x 는 분배금을 수령기간 내에 수령하지 아니한 자이고 i 는 그 분배금), 신고확인 (x 는 신고기간 후 권리를 신고하여 확인받은 자), 신고기간 (시점 a 가 제외신고 기간 내에 있음)
     subject := fun w (x, i, a) => (((«확인된구성원» w x) ∧ («미수령» w x i)) ∨ ((«신고확인» w x) ∧ (OT.evaluative "제외신고 기간 내에" "L009608.A28.P1" w x)))
     --| 조건: 공탁 (x 는 변제공탁 등 공탁), 경과후6개월이내 (시점 a 가 수령기간 경과 후 6개월 이내의 시점임)
-    cond := fun w (x, i, a) => ((«공탁» w i) ∧ («경과후6개월이내» w a i))
+    cond := fun w (x, i, a) => ((«공탁» w i) ∧ («경과후□» (.bound .le (.period { months := 6 })) w a i))
     --| 행위: 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 출급청구가능 (x 는 공탁금 i 의 출급을 청구할 수 있는 자)
     act := fun w (x, i, a) => (∃ e : Entity, ((«청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («출급청구가능» w x i))) }
 
@@ -2685,7 +2666,7 @@ def A56.N1 : NormB (Entity) :=
     --| 조건: 직무상행위 (x 는 분배관리인의 직무상 행위)
     cond := fun w r => («직무상행위» w r)
     --| 행위: 분배종료보고서 (x 는 분배종료보고서), 제출일 (날 d 는 문서 w 가 제출된 날), 2년경과 (날 d 로부터 2년이 지난 날 e), 소멸 (x 의 시효중단 효력이 소멸한다)
-    act := fun w r => (∃ e : Entity, (∃ d w' : Entity, ((«분배종료보고서» w w') ∧ («제출일» w d w') ∧ (Sym.evaluative2 "2년이 지나면" "L009608.A56" w d e) ∧ («소멸» w r))))
+    act := fun w r => (∃ e : Entity, (∃ d w' : Entity, ((«분배종료보고서» w w') ∧ («제출일» w d w') ∧ (Quantity.span .ge ({ years := 2 }) w d e) ∧ («소멸» w r))))
     --| 면제: 부정행위기인 (청구권 r 은 부정행위로 인한 것)
     exempt := fun w r => («부정행위기인» w r) }
 
@@ -2734,7 +2715,8 @@ def A61.P1 : SanctionB :=
     --| 부과 요건: 청탁 (x 가 사건 e 로 개체 y 에게 직무에 관한 부정한 청탁을 함), 제공이익 (사건 e 로 재산상 이익 c 를 약속·공여하거나 공여 의사를 표시함)
     trigger := fun w x => (∃ e c : Entity, ((«청탁/1» w e) ∧ Sym.«행위자» w e x ∧ («제공이익» w c e)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 증권관련 집단소송법 · L009608.A61.P2 · 형벌 (필수, 법원)
 def A61.P2 : SanctionB :=
@@ -2742,7 +2724,7 @@ def A61.P2 : SanctionB :=
     --| 주체: -
     subject := fun w x => (∀ x : Entity, ((«교부받은자» w x) → True))
     --| 부과 요건: 교부 (사건 e 로 x 가 y 에게 금품 c 를 교부함), 제1항행위목적 (교부 e 의 목적이 제1항 행위의 제공임), 교부사정인지 (x 가 금품 교부의 정을 알면서 교부받음)
-    trigger := fun w x => (∃ e c : Entity, ((«교부/1» w e) ∧ («제1항행위목적/1» w e) ∧ («교부사정인지» w e x)))
+    trigger := fun w x => (∃ e c : Entity, ((«교부/1» w e) ∧ («□행위목적» (.ref "L009608.A61.P1") w e) ∧ («교부사정인지» w e x)))
     capOk := fun w x m => True
     violates := [] }
 
@@ -2754,7 +2736,8 @@ def A63.I1 : SanctionB :=
     --| 부과 요건: 거짓진술 (x 는 제9조제1항제4호의 내용을 거짓으로 적은 자)
     trigger := fun w x => (∃ b : Entity, («거짓진술» w b))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 30000000)))] }
 
 --| 증권관련 집단소송법 · L009608.A63.I2 · 과태료 (필수, 법원)
 def A63.I2 : SanctionB :=
@@ -2764,7 +2747,8 @@ def A63.I2 : SanctionB :=
     --| 부과 요건: 거짓문서첨부 (x 는 제9조제2항 또는 제3항의 문서를 거짓으로 작성하여 첨부한 자)
     trigger := fun w x => (∃ b : Entity, («거짓문서첨부» w b))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 30000000)))] }
 
 --| 증권관련 집단소송법 · L009608.A63.I3 · 과태료 (필수, 법원)
 def A63.I3 : SanctionB :=
@@ -2774,7 +2758,8 @@ def A63.I3 : SanctionB :=
     --| 부과 요건: 문서제출거부 (x 는 정당한 이유 없이 제32조제2항에 따른 문서제출 명령 또는 문서송부 촉탁을 거부한 자), 정당한이유없음 (정당한 이유 없이)
     trigger := fun w x => (∃ b : Entity, ((«문서제출거부» w b) ∧ (OT.evaluative "정당한 이유 없이" "L009608.A63.I3" w b)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 30000000)))] }
 
 --| 증권관련 집단소송법 · L009608 · 간주 «취하된 것»
 def A24.P3 : Deeming :=

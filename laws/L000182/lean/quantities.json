@@ -1,0 +1,67 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_age": 1,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "18세미만",
+   "owner": "A2.N4",
+   "src": "L000182.A2.I4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 18
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "10일이내통지",
+   "owner": "A5.N4",
+   "src": "L000182.A5.P3",
+   "status": "typed",
+   "stem": "□통지",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항제3호해당",
+   "owner": "A7_3.N3",
+   "src": "L000182.A7_3.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000182.A7_3.P1.I3"
+    }
+   ]
+  }
+ ]
+}

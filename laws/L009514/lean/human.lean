@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009514
 open Lawlean Lawlean.Sym
 
-opaque «3일» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
 opaque «개체» : World → Entity → Prop
@@ -153,9 +151,6 @@ opaque «점검하다/1» : World → Entity → Prop
 opaque «정관기재변경/3» : World → Entity → Entity → Entity → Prop
 opaque «정함» : World → Entity → Prop
 opaque «제18호사유» : World → Entity → Prop
-opaque «제25조제1항심의» : World → Entity → Prop
-opaque «제2호내지제6호해당» : World → Entity → Prop
-opaque «제34조제1항해당의심» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공하다/1» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
@@ -221,6 +216,21 @@ opaque «허가인증신고» : World → Entity → Entity → Prop
 opaque «협의회업무효율수행필요» : World → Entity → Prop
 opaque «혼입원인조사/1» : World → Entity → Prop
 opaque «휴업/2» : World → Entity → Entity → Prop
+
+opaque «□내지□해당» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□심의» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□폐업휴업신고» : Quantity.Value → World → Entity → Prop
+opaque «□해당의심» : Quantity.Value → World → Entity → Prop
+opaque «수령후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «실시주기□» : Quantity.Value → World → Entity → Prop
+opaque «인체삽입□» : Quantity.Value → World → Entity → Prop
+opaque «제출일부터□» : Quantity.Value → World → Entity → Prop
+opaque «준용대상□» : Quantity.Value → World → Entity → Prop
+opaque «휴업기간□» : Quantity.Value → World → Entity → Prop
+
+opaque «민법37조적용» : World → Entity → Entity → Prop
 
 opaque «도모» : World → Entity → Prop
 
@@ -290,10 +300,6 @@ opaque «특수의료장비» : World → Entity → Prop
 
 opaque «설치운영» : World → Entity → Entity → Prop
 
-opaque «의료법37조적용» : World → Entity → Prop
-
-opaque «의료법38조적용» : World → Entity → Prop
-
 opaque «수의사법17조3적용» : World → Entity → Prop
 
 opaque «수의사법17조4적용» : World → Entity → Prop
@@ -341,8 +347,6 @@ opaque «과반수확보» : World → Entity → Entity → Prop
 opaque «임기» : World → Entity → Entity → Prop
 
 opaque «재직기간» : World → Entity → Entity → Prop
-
-opaque «2년» : World → Entity → Prop
 
 opaque «품질책임자» : World → Entity → Prop
 
@@ -694,13 +698,9 @@ opaque «통지» : World → Entity → Prop
 
 opaque «휴업기간» : World → Entity → Prop
 
-opaque «1개월미만» : World → Entity → Prop
-
 opaque «신고수리여부» : World → Entity → Prop
 
 opaque «처리기간» : World → Entity → Prop
-
-opaque «제1항제1호폐업휴업신고» : World → Entity → Prop
 
 opaque «해제» : World → Entity → Prop
 
@@ -774,8 +774,6 @@ def «견본품범위이익».delegated : Delegated Unit :=
 
 opaque «판촉영업자아님» : World → Entity → Prop
 
-opaque «준용대상13조의2» : World → Entity → Prop
-
 opaque «특수관계의료기관» : World → Entity → Entity → Prop
 
 opaque «판매임대사건» : World → Entity → Entity → Entity → Prop
@@ -787,8 +785,6 @@ opaque «계약서작성교부» : World → Entity → Entity → Entity → Pr
 opaque «표준계약서» : World → Entity → Prop
 
 opaque «거래대금지급» : World → Entity → Entity → Entity → Prop
-
-opaque «수령후6개월이내» : World → Entity → Entity → Prop
 
 opaque «지급기한예외» : World → Entity → Prop
 def «지급기한예외».delegated : Delegated Unit :=
@@ -803,8 +799,6 @@ opaque «어음대체지급» : World → Entity → Entity → Entity → Prop
 opaque «부령» : World → Entity → Prop
 
 opaque «신고사항변경» : World → Entity → Entity → Prop
-
-opaque «휴업기간1개월미만» : World → Entity → Prop
 
 opaque «결격» : World → Entity → Prop
 
@@ -838,8 +832,6 @@ opaque «판매» : World → Entity → Entity → Prop
 
 opaque «포장» : World → Entity → Prop
 
-opaque «실시주기3년» : World → Entity → Prop
-
 opaque «판매질서» : World → Entity → Prop
 
 opaque «협조» : World → Entity → Prop
@@ -861,8 +853,6 @@ opaque «식품의약품안전처장» : World → Entity → Prop
 opaque «외부포장기재의무» : World → Entity → Prop
 
 opaque «용기기재사항가려짐» : World → Entity → Entity → Prop
-
-opaque «제20조사항» : World → Entity → Entity → Prop
 
 opaque «첨부문서» : World → Entity → Prop
 
@@ -1042,8 +1032,6 @@ opaque «심의기준» : World → Entity → Entity → Prop
 
 opaque «상호협의» : World → Entity → Entity → Prop
 
-opaque «민법37조적용» : World → Entity → Entity → Prop
-
 opaque «의견제시» : World → Entity → Entity → Prop
 
 opaque «자율심의운영사항» : World → Entity → Entity → Prop
@@ -1145,8 +1133,6 @@ opaque «지키지아니함» : World → Entity → Entity → Prop
 opaque «장소» : World → Entity → Prop
 
 opaque «정하다» : World → Entity → Entity → Prop
-
-opaque «인체삽입1년이상» : World → Entity → Prop
 
 opaque «생명유지용외부사용» : World → Entity → Prop
 
@@ -1802,8 +1788,6 @@ opaque «처분또는위반사실인지» : World → Entity → Entity → Prop
 
 opaque «영업승계» : World → Entity → Entity → Prop
 
-opaque «1년» : World → Entity → Prop
-
 opaque «양수인» : World → Entity → Prop
 
 opaque «합병존속법인» : World → Entity → Prop
@@ -1865,8 +1849,6 @@ opaque «허가부정취득» : World → Entity → Entity → Prop
 opaque «보고부정» : World → Entity → Prop
 
 opaque «자료부정제출» : World → Entity → Prop
-
-opaque «제26조위반» : World → Entity → Prop
 
 opaque «적합성인정부정취득» : World → Entity → Prop
 
@@ -1944,7 +1926,7 @@ def «심사원» : World → Entity → Prop :=
 
 --| 의료기기법 · L009514.A29.P1 · 정의 «추적관리대상»
 def «추적관리대상» : World → Entity → Prop :=
-  fun w x => (((«의료기기» w x) ∧ («인체삽입1년이상» w x)) ∨ («생명유지용외부사용» w x))
+  fun w x => (((«의료기기» w x) ∧ («인체삽입□» (.bound .ge (.period { years := 1 })) w x)) ∨ («생명유지용외부사용» w x))
 
 --| 의료기기법 · L009514.A29.P2 · 정의 «장기추적조사대상»
 def «장기추적조사대상» : World → Entity → Prop :=
@@ -2034,7 +2016,7 @@ def A4.N1 : NormB (Entity) :=
     --| 조건: 진단용방사선발생장치 (x 는 진단용 방사선 발생장치이다), 특수의료장비 (x 는 특수의료장비이다)
     cond := fun w y => ((«진단용방사선발생장치» w y) ∨ («특수의료장비» w y))
     --| 행위: 진단용방사선발생장치 (x 는 진단용 방사선 발생장치이다), 특수의료장비 (x 는 특수의료장비이다), 설치운영 (x 는 y 를 설치·운영하는 행위의 대상이다), 의료법37조적용 (x 는 의료법 제37조가 적용되는 대상이다), 의료법38조적용 (x 는 의료법 제38조가 적용되는 대상이다), 수의사법17조3적용 (x 는 수의사법 제17조의3이 적용되는 대상이다), 수의사법17조4적용 (x 는 수의사법 제17조의4가 적용되는 대상이다)
-    act := fun w y => (∀ z : Entity, ((((«진단용방사선발생장치» w z) ∨ («특수의료장비» w z)) ∧ («설치운영» w z y)) → ((«의료법37조적용» w z) ∨ («의료법38조적용» w z) ∨ («수의사법17조3적용» w z) ∨ («수의사법17조4적용» w z)))) }
+    act := fun w y => (∀ z : Entity, ((((«진단용방사선발생장치» w z) ∨ («특수의료장비» w z)) ∧ («설치운영» w z y)) → ((«□적용» (.ref "L001788.A37") w z) ∨ («□적용» (.ref "L001788.A38") w z) ∨ («수의사법17조3적용» w z) ∨ («수의사법17조4적용» w z)))) }
 
 --| 의료기기법 · L009514.A4_2.P1 · 규범 N1 (obligation)
 --| 5년마다, 관계 중앙행정기관장과 협의
@@ -2215,7 +2197,7 @@ def A5.N13 : NormB (Entity × Entity) :=
     --| 주체: 위원 (y 는 협의회 x 의 위원)
     subject := fun w (x, c) => («위원/1» w x)
     --| 조건: 2년 (x 는 기간 2년)
-    cond := fun w (x, c) => («2년» w c)
+    cond := fun w (x, c) => (Quantity.denotes w c (.period { years := 2 }))
     --| 행위: 임기 (기간 c 는 위원 x 의 임기)
     act := fun w (x, c) => («임기» w c x) }
 
@@ -2432,7 +2414,7 @@ def A8_2.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 시판후조사 (e 는 의료기기 i 에 대한 안전성·유효성 시판 후 조사 실시 사건), 조사종료 (사건 a 는 시판 후 조사 기간이 끝난 날)
     cond := fun w (x, i, a, e, c) => ((«시판후조사/1» w i) ∧ («조사종료/1» w a))
     --| 행위: 자료제출 (사건 e 는 제조업자가 자료 c 를 식품의약품안전처장에게 제출하는 행위), 식품의약품안전처장 (x 는 식품의약품안전처장), 3개월이내 (사건 e 가 사건 a 로부터 3개월 이내에 있음), 검토받음 (사건 e 는 제출된 자료에 대해 식품의약품안전처장이 검토하는 행위)
-    act := fun w (x, i, a, e, c) => (∃ e c : Entity, ((«자료제출» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«식품의약품안전처장» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ (Sym.evaluative2 "3개월 이내" "L009514.A8_2.P1" w e a) ∧ («검토받음» w e c))) }
+    act := fun w (x, i, a, e, c) => (∃ e c : Entity, ((«자료제출» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«식품의약품안전처장» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ (Quantity.span .le ({ months := 3 }) w e a) ∧ («검토받음» w e c))) }
 
 --| 의료기기법 · L009514.A8_2.P2 · 규범 N2 (power)
 --| 명할 수 있다 → 권한; 자료 c 는 조건 안에서 도입된 변수
@@ -2456,7 +2438,7 @@ def A8_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 자료제출 (사건 e 는 제조업자가 자료 c 를 식품의약품안전처장에게 제출하는 행위), 제출자료 (x 는 제6조제5항에 따른 제조허가·제조인증·제조신고 등에 필요한 자료)
     cond := fun w (x, i, e, c) => ((«자료제출» w e c) ∧ Sym.«행위자» w e x ∧ («제출자료» w c))
     --| 행위: 제출일부터2년 (사건 e 의 보존 기간이 제출일로부터 2년 동안 계속됨)
-    act := fun w (x, i, e, c) => (∃ f : Entity, ((«보존» w f c) ∧ Sym.«행위자» w f x ∧ (OT.evaluative "제출한 날부터 2년간" "L009514.A8_2.P3" w f))) }
+    act := fun w (x, i, e, c) => (∃ f : Entity, ((«보존» w f c) ∧ Sym.«행위자» w f x ∧ («제출일부터□» (.period { years := 2 }) w f))) }
 
 --| 의료기기법 · L009514.A9.P1 · 규범 N1 (power)
 --| 제조허가·제조인증·제조신고된 의료기기 중 재검토 필요 개체로 한정
@@ -2824,7 +2806,7 @@ def A13_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지출보고서 (x 는 경제적 이익등 제공 내역에 관한 지출보고서)
     cond := fun w (x, i, k) => ((«지출보고서» w i) ∧ Sym.«행위자» w k x ∧ Sym.«대상» w k i)
     --| 행위: 보관 (사건 e 로 자료가 보관됨), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, k) => (∃ e : Entity, ((«보관» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto14 : Entity, ((«5년» w auto14) ∧ («기한» w e auto14))))) }
+    act := fun w (x, i, k) => (∃ e : Entity, ((«보관» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { years := 5 })) ∧ («기한» w e auto14))))) }
 
 --| 의료기기법 · L009514.A13_2.P2 · 규범 N4 (obligation)
 def A13_2.N4 : NormB (Entity × Entity × Entity) :=
@@ -2835,7 +2817,7 @@ def A13_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 위탁 (x 가 업무 y 를 관계 전문기관 또는 단체에 위탁할 수 있다), 위탁계약서 (x 는 판매 또는 임대 촉진 업무 위탁계약서)
     cond := fun w (x, i, j) => ((«위탁» w j x) ∧ («위탁계약서» w i))
     --| 행위: 보관 (사건 e 로 자료가 보관됨), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, j) => (∃ e : Entity, ((«보관» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto15 : Entity, ((«5년» w auto15) ∧ («기한» w e auto15))))) }
+    act := fun w (x, i, j) => (∃ e : Entity, ((«보관» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { years := 5 })) ∧ («기한» w e auto15))))) }
 
 --| 의료기기법 · L009514.A13_2.P3 · 규범 N5 (permission)
 def A13_2.N5 : NormB (Entity × Entity) :=
@@ -2893,7 +2875,7 @@ def A14.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 신고 (e 는 신고 사건), 식품의약품안전처장 (x 는 식품의약품안전처장)
     act := fun w (x, e, c) => (∃ s : Entity, ((«신고» w s) ∧ Sym.«행위자» w s x ∧ (∃ auto16 : Entity, ((«식품의약품안전처장» w auto16) ∧ Sym.«상대방» w s auto16))))
     --| 면제: 휴업기간 (x 는 휴업기간 (1개월 미만 판단 대상)), 1개월미만 (x 는 1개월 미만인 기간)
-    exempt := fun w (x, e, c) => ((«휴업기간» w e) ∧ («1개월미만» w e))
+    exempt := fun w (x, e, c) => ((«휴업기간» w e) ∧ (Quantity.denotes w e (.bound .lt (.period { months := 1 }))))
     --| 대체 이행: 휴업기간 (x 는 휴업기간 (1개월 미만 판단 대상)), 재개 (e 는 휴업 후 업을 재개함)
     alt := fun w (x, e, c) => ((«휴업기간» w e) ∧ («재개» w e)) }
 
@@ -2904,7 +2886,7 @@ def A14.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 식품의약품안전처장 (x 는 식품의약품안전처장)
     subject := fun w (x, s, k, a) => («식품의약품안전처장» w x)
     --| 조건: 신고수리 (e 는 신고를 수리하는 사건), 제1항제1호폐업휴업신고 (e 는 제1항제1호에 따른 폐업신고 또는 휴업신고), 신고인 (x 는 신고인)
-    cond := fun w (x, s, k, a) => (∃ y : Entity, ((«신고수리» w k) ∧ («제1항제1호폐업휴업신고» w s) ∧ («신고인» w y) ∧ Sym.«행위자» w s y ∧ Sym.«대상» w s k))
+    cond := fun w (x, s, k, a) => (∃ y : Entity, ((«신고수리» w k) ∧ («□폐업휴업신고» (.ref "L009514.A14.P1.I1") w s) ∧ («신고인» w y) ∧ Sym.«행위자» w s y ∧ Sym.«대상» w s k))
     --| 행위: 통지 (e 는 신고수리 여부를 통지하는 사건), 신고수리여부 (c 는 신고수리 여부에 관한 내용), 지체없이 (사건 a 로부터 사건 e 까지의 기한 (7일 이내))
     act := fun w (x, s, k, a) => (∃ y : Entity, (∃ e c : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («신고수리여부» w c) ∧ (Sym.timely "7일 이내" "" w a e)))) }
 
@@ -3067,7 +3049,7 @@ def A18.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용대상13조의2 (x 에 대하여 제13조의2 규정이 준용됨)
-    act := fun w x => ¬ («준용대상13조의2» w x) }
+    act := fun w x => ¬ («준용대상□» (.ref "L009514.A13_2") w x) }
 
 --| 의료기기법 · L009514.A18.P6 · 규범 N6 (prohibition)
 def A18.N6 : NormB (Entity × Entity × Entity) :=
@@ -3122,7 +3104,7 @@ def A18.N11 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 판매임대가능자 (x 는 이 법에 따라 의료기기를 판매하거나 임대할 수 있는 자(판매업자등))
     cond := fun w (x, y, c, e) => («판매임대가능자» w y)
     --| 행위: 거래대금지급 (사건 e 에서 구매자 x 가 판매자 y 에게 거래대금 c 를 지급함), 수령후6개월이내 (사건 e 는 의료기기 수령일로부터 6개월 이내에 있음 (시간 관계))
-    act := fun w (x, y, c, e) => (∃ e : Entity, ((«거래대금지급/4» w e x y c) ∧ («수령후6개월이내» w e c)))
+    act := fun w (x, y, c, e) => (∃ e : Entity, ((«거래대금지급/4» w e x y c) ∧ («수령후□» (.bound .le (.period { months := 6 })) w e c)))
     --| 면제: 거래상우월적지위없음 (거래상 우월적 지위에 있다고 인정되지 아니하는 경우), 지급기한예외
     exempt := fun w (x, y, c, e) => ((OT.evaluative "거래상 우월적 지위에 있다고 인정되지 아니하는 경우" "L009514.A18.P10" w x) ∧ («지급기한예외» w c)) }
 
@@ -3173,7 +3155,7 @@ def A18_2.N3 : NormB (Entity × Entity) :=
     --| 행위: 신고 (e 는 신고 사건)
     act := fun w (x, e) => (∃ f : Entity, ((«신고» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f e))
     --| 면제: 휴업기간1개월미만 (휴업 기간이 1개월 미만이다)
-    exempt := fun w (x, e) => («휴업기간1개월미만» w e) }
+    exempt := fun w (x, e) => («휴업기간□» (.bound .lt (.period { months := 1 })) w e) }
 
 --| 의료기기법 · L009514.A18_2.P3 · 규범 N4 (permission)
 --| 치환: 의료기기의 제조 → 판촉영업자, 제조업허가 → 신고의 수리
@@ -3197,7 +3179,7 @@ def A18_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고 (e 는 신고 사건)
     cond := fun w (x, i, e) => (∃ e : Entity, ((«신고» w e) ∧ Sym.«대상» w e i ∧ («신고수리대상» w i)))
     --| 행위: 통지 (e 는 신고수리 여부를 통지하는 사건)
-    act := fun w (x, i, e) => (∃ y : Entity, (∃ f : Entity, ((«통지» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ (∃ auto18 : Entity, ((«3일» w auto18) ∧ («기한내» w f auto18)))))) }
+    act := fun w (x, i, e) => (∃ y : Entity, (∃ f : Entity, ((«통지» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.period { days := 3 })) ∧ («기한내» w f auto18)))))) }
 
 --| 의료기기법 · L009514.A18_3.P1 · 규범 N1 (obligation)
 --| 법인 대표자·이사·종사자 포함은 판촉영업자 정의에 흡수
@@ -3266,7 +3248,7 @@ def A18_6.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, e, s) => («보건복지부장관» w x)
     --| 조건: 실태조사 (x 는 지출보고서에 관한 실태조사), 실시주기3년 (e 는 3년마다 실시되는 사건)
-    cond := fun w (x, e, s) => ((«실태조사» w s) ∧ («실시주기3년» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s)
+    cond := fun w (x, e, s) => ((«실태조사» w s) ∧ («실시주기□» (.period { years := 3 }) w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s)
     --| 행위: 공표 (사건 e 는 사실·조사결과·조치계획의 공표이다)
     act := fun w (x, e, s) => (∃ e2 c : Entity, ((«공표/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 s ∧ Sym.«내용» w e2 c)) }
 
@@ -3785,7 +3767,7 @@ def A25_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 자율심의기구 (x 는 식품의약품안전처장에게 신고한 자율심의기구)
     subject := fun w (x, y) => («자율심의기구» w x)
     --| 조건: -
-    cond := fun w (x, y) => (∃ d : Entity, ((«제25조제1항심의» w d) ∧ («적용» w d y)))
+    cond := fun w (x, y) => (∃ d : Entity, ((«□심의» (.ref "L009514.A25.P1") w d) ∧ («적용» w d y)))
     --| 행위: 심의기준 (x 가 마련한 심의기준 y (제25조제1항 심의에 적용))
     act := fun w (x, y) => («심의기준» w x y) }
 
@@ -4057,7 +4039,7 @@ def A29.N1 : NormB (Entity × Entity) :=
     --| 주체: 식품의약품안전처장 (x 는 식품의약품안전처장)
     subject := fun w (x, i) => («식품의약품안전처장» w x)
     --| 조건: 의료기기 (x 는 이 법의 의료기기), 인체삽입1년이상 (x 는 인체에 1년 이상 삽입되는 의료기기), 생명유지용외부사용 (x 는 생명 유지용 의료기기 중 의료기관 외의 장소에서 사용이 가능한 의료기기), 사용중부작용결함 (x 는 사용 중 부작용 또는 결함이 발생하여 인체에 치명적인 위해를 줄 수 있는 의료기기), 소재파악필요 (x 는 그 소재를 파악해 둘 필요가 있는 의료기기)
-    cond := fun w (x, i) => ((«의료기기» w i) ∧ ((«인체삽입1년이상» w i) ∨ («생명유지용외부사용» w i)) ∧ (OT.evaluative "사용 중 부작용 또는 결함이 발생하여 인체에 치명적인 위해를 줄 수 있어" "" w i) ∧ (OT.evaluative "그 소재를 파악해 둘 필요가 있는" "" w i))
+    cond := fun w (x, i) => ((«의료기기» w i) ∧ ((«인체삽입□» (.bound .ge (.period { years := 1 })) w i) ∨ («생명유지용외부사용» w i)) ∧ (OT.evaluative "사용 중 부작용 또는 결함이 발생하여 인체에 치명적인 위해를 줄 수 있어" "" w i) ∧ (OT.evaluative "그 소재를 파악해 둘 필요가 있는" "" w i))
     --| 행위: 정하다 (x 가 y 를 별도로 정한다 (지정)), 관리 (x 가 y 를 관리한다)
     act := fun w (x, i) => ((«정하다» w x i) ∧ («관리» w x i)) }
 
@@ -4385,7 +4367,7 @@ def A32.N2 : NormB (Entity × Entity) :=
     --| 주체: 관계공무원 (x 는 관계 공무원)
     subject := fun w (x, y) => («관계공무원» w x)
     --| 조건: 의료기기 (x 는 이 법의 의료기기)
-    cond := fun w (x, y) => ((«의료기기» w y) ∧ («제34조제1항해당의심» w y))
+    cond := fun w (x, y) => ((«의료기기» w y) ∧ («□해당의심» (.ref "L009514.A34.P1") w y))
     --| 행위: -
     act := fun w (x, y) => (∃ e : Entity, («최소량수거» w e x y)) }
 
@@ -5257,7 +5239,7 @@ def A43_8.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: -
-    act := fun w x => (∃ n : Entity, ((«위원수과반» w n) ∧ («제2호내지제6호해당» w n))) }
+    act := fun w x => (∃ n : Entity, ((«위원수과반» w n) ∧ («□내지□해당» (.ref "L009514.A43_8.P4.I2") (.ref "L009514.A43_8.P4.I6") w n))) }
 
 --| 의료기기법 · L009514.A43_8.P5 · 규범 N8 (permission)
 def A43_8.N8 : NormB (Entity × Entity) :=
@@ -5398,7 +5380,7 @@ def A48.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지위승계 (x 가 y 의 지위를 승계함 (제47조 요건 충족)), 행정처분효과 (c 는 행정처분 k 의 효과 (처분일부터 1년간 승계됨))
     cond := fun w (x, y, k) => ((«지위승계» w y x) ∧ («행정처분효과» w k x))
     --| 행위: 처분일 (k 의 처분이 있은 날 (기산점)), 1년 (기간 1년), 양수인 (영업을 양수한 자), 합병존속법인 (합병 후 존속하는 법인 또는 합병으로 설립된 법인)
-    act := fun w (x, y, k) => ((«처분일/1» w k) ∧ («1년» w k) ∧ ((«양수인» w y) ∨ («합병존속법인» w y))) }
+    act := fun w (x, y, k) => ((«처분일/1» w k) ∧ (Quantity.denotes w k (.period { years := 1 })) ∧ ((«양수인» w y) ∨ («합병존속법인» w y))) }
 
 --| 의료기기법 · L009514.A48 · 규범 N2 (permission)
 --| '그러하지 아니하다' 단서는 신규 제조업자등이 승계 시 처분·위반사실을 알지 못한 경우에 한해 면제
@@ -5424,7 +5406,7 @@ def A49.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 허가인증받음 (x 가 개체 y 에 대해 허가ㆍ인증을 받았거나 신고가 수리됨), 수출전용
     cond := fun w (x, y, a) => ((«허가인증받음» w x y) ∧ ¬ («수출전용» w y))
     --| 행위: 유효기간 (x 는 제조허가등의 유효기간), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, a) => ((«유효기간» w y) ∧ («기간» w a) ∧ («5년» w a)) }
+    act := fun w (x, y, a) => ((«유효기간» w y) ∧ («기간» w a) ∧ (Quantity.denotes w a (.period { years := 5 }))) }
 
 --| 의료기기법 · L009514.A49.P2 · 규범 N2 (constitutive)
 --| 제1항에도 불구하고: N1 을 배제 (overrides N1)
@@ -5436,7 +5418,7 @@ def A49.N2 : NormB (Entity × Entity) :=
     --| 조건: 시판후조사대상 (x 는 제8조에 따른 시판 후 조사 대상 의료기기), 검토완료 (x 에 대해 제8조의2 검토가 끝남 (시점 a))
     cond := fun w (y, a) => ((«시판후조사대상» w y) ∧ («검토완료» w y a))
     --| 행위: 유효기간 (x 는 제조허가등의 유효기간), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (y, a) => ((«유효기간» w y) ∧ («기간» w a) ∧ («5년» w a)) }
+    act := fun w (y, a) => ((«유효기간» w y) ∧ («기간» w a) ∧ (Quantity.denotes w a (.period { years := 5 }))) }
 
 --| 의료기기법 · L009514.A49.P3 · 규범 N3 (obligation)
 --| 제1항·제2항 유효기간 만료 후 계속 제조·수입 시. 갱신 신청 주체 제조업자·수입업자 각각
@@ -5532,7 +5514,8 @@ def A51.P1.I1 : SanctionB :=
     --| 부과 요건: 허가부정취득 (x 가 부정한 방법으로 사건 e 에서 허가·인증·신고를 취득함)
     trigger := fun w x => (∃ k : Entity, («허가부정취득» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 의료기기법 · L009514.A51.P1.I1_2 · 형벌 (재량, 법원)
 def A51.P1.I1_2 : SanctionB :=
@@ -5542,7 +5525,8 @@ def A51.P1.I1_2 : SanctionB :=
     --| 부과 요건: 보고부정 (x 가 부정한 방법으로 제8조제4항에 따른 보고를 함)
     trigger := fun w x => («보고부정» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 의료기기법 · L009514.A51.P1.I1_3 · 형벌 (재량, 법원)
 def A51.P1.I1_3 : SanctionB :=
@@ -5552,7 +5536,8 @@ def A51.P1.I1_3 : SanctionB :=
     --| 부과 요건: 자료부정제출 (x 가 부정한 방법으로 제8조의2제1항에 따른 자료를 제출함)
     trigger := fun w x => («자료부정제출» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 의료기기법 · L009514.A51.P1.I2 · 형벌 (재량, 법원)
 def A51.P1.I2 : SanctionB :=
@@ -5560,9 +5545,10 @@ def A51.P1.I2 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제26조위반 (x 가 제26조제1항을 위반함)
-    trigger := fun w x => («제26조위반» w x)
+    trigger := fun w x => («□위반» (.ref "L009514.A26") w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 의료기기법 · L009514.A51.P1.I2_2 · 형벌 (재량, 법원)
 def A51.P1.I2_2 : SanctionB :=
@@ -5572,7 +5558,8 @@ def A51.P1.I2_2 : SanctionB :=
     --| 부과 요건: 적합성인정부정취득 (x 가 부정한 방법으로 적합성인정(변경 포함)을 받음)
     trigger := fun w x => («적합성인정부정취득» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 의료기기법 · L009514.A51.P1.I3 · 형벌 (재량, 법원)
 def A51.P1.I3 : SanctionB :=
@@ -5582,7 +5569,8 @@ def A51.P1.I3 : SanctionB :=
     --| 부과 요건: 갱신부정취득 (x 가 부정한 방법으로 제49조제3항에 따른 갱신을 받음)
     trigger := fun w x => («갱신부정취득» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 의료기기법 · L009514.A51.P1.I3_2 · 형벌 (재량, 법원)
 def A51.P1.I3_2 : SanctionB :=
@@ -5592,7 +5580,8 @@ def A51.P1.I3_2 : SanctionB :=
     --| 부과 요건: 무갱신제조수입 (x 가 제49조제3항을 위반하여 유효기간이 끝난 의료기기를 제조 또는 수입함)
     trigger := fun w x => («무갱신제조수입» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 의료기기법 · L009514.A52.P1 · 형벌 (필수, 법원)
 def A52.P1 : SanctionB :=
@@ -5622,7 +5611,8 @@ def A54_2.P1 : SanctionB :=
     --| 부과 요건: 위반 (x 가 규정 i 를 위반했다는 사실)
     trigger := fun w x => (∃ y : Entity, («위반» w x y))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 의료기기법 · L009514.A54_2.P2.I4 · 벌금 (필수, 법원)
 def A54_2.P2.I4 : SanctionB :=
@@ -5632,7 +5622,8 @@ def A54_2.P2.I4 : SanctionB :=
     --| 부과 요건: 봉함의무대상 (i 는 봉함 의무 대상 의료기기이다), 판매 (x 가 대상 i 를 판매하는 행위), 봉함하지아니함 (x 가 i 의 용기나 포장을 봉함하지 아니한다)
     trigger := fun w x => (∃ i : Entity, ((«봉함의무대상» w i) ∧ («판매» w x i) ∧ («봉함하지아니함» w x i)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 의료기기법 · L009514.A54_2.P2.I5 · 벌금 (필수, 법원)
 def A54_2.P2.I5 : SanctionB :=
@@ -5642,7 +5633,8 @@ def A54_2.P2.I5 : SanctionB :=
     --| 부과 요건: 인과관계조사관 (x 는 인과관계조사관), 조사거부 (x 가 인과관계조사관 k 의 조사ㆍ질문을 거부하거나 방해한다)
     trigger := fun w x => (∃ k : Entity, ((«인과관계조사관» w k) ∧ («조사거부» w x k)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 의료기기법 · L009514.A55 · 벌금 (필수, 법원)
 def A55 : SanctionB :=

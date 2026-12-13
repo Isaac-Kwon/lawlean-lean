@@ -37,6 +37,9 @@ opaque «행정소송» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «휴직명령/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□본문» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «노동기본권» : World → Entity → Prop
 
 opaque «설립운영사항» : World → Entity → Prop
@@ -60,10 +63,6 @@ opaque «정당» : World → Entity → Prop
 opaque «노동조합» : World → Entity → Prop
 
 opaque «노동조합활동» : World → Entity → Entity → Prop
-
-opaque «국가공무원법66조1항본문» : World → Entity → Entity → Prop
-
-opaque «지방공무원법58조1항본문» : World → Entity → Entity → Prop
 
 opaque «정치활동» : World → Entity → Entity → Prop
 
@@ -321,8 +320,6 @@ opaque «공무원범위확장» : World → Entity → Prop
 
 opaque «노조법적용» : World → Entity → Entity → Prop
 
-opaque «제3항경우» : World → Entity → Prop
-
 opaque «준용변경» : World → Entity → Entity → Prop
 
 opaque «노조법적용배제» : World → Entity → Entity → Prop
@@ -383,7 +380,7 @@ def A3.N1 : NormB (Entity × Entity) :=
     --| 조건: 노동조합정당활동 (사건 e 가 노동조합과 관련된 정당한 활동인지 여부 (불확정))
     cond := fun w (x, e) => (Sym.evaluative2 "정당한 활동" "L009884.A3.P1" w e x)
     --| 행위: 국가공무원법66조1항본문 (x 에게 노동운동 등 집단행위 금지를 정한 규정이 적용되는 상태 (참조 대상)), 지방공무원법58조1항본문 (x 에게 노동운동 등 집단행위 금지를 정한 규정이 적용되는 상태 (참조 대상))
-    act := fun w (x, e) => (¬ («국가공무원법66조1항본문» w x e) ∧ ¬ («지방공무원법58조1항본문» w x e)) }
+    act := fun w (x, e) => (¬ («□본문» (.ref "L001719.A66.P1") w x e) ∧ ¬ («□본문» (.ref "L001653.A58.P1") w x e)) }
 
 --| 공무원의 노동조합 설립 및 운영 등에 관한 법률 · L009884.A3.P2 · 규범 N2 (prohibition)
 --| 금지 행위는 조건 ∧ 위반행위 자체. act 를 ⊥ 로 두어 해당 행위를 하지 않을 의무를 표현
@@ -885,7 +882,7 @@ def A17.N2 : NormB (Entity × Entity) :=
     --| 주체: 공무원범위확장 (x 는 제6조제1항제4호에 해당하여 이 법상 공무원으로 취급되는 사람)
     subject := fun w (x, c) => («공무원범위확장» w x)
     --| 조건: 제3항경우 (사항 c 가 제17조 제3항에서 정하는 경우에 해당한다)
-    cond := fun w (x, c) => ¬ («제3항경우» w c)
+    cond := fun w (x, c) => ¬ («□경우» (.ref "L009884.A17.P3") w c)
     --| 행위: 노조법적용 (사항 c 에 대하여 노동조합 및 노동관계조정법이 적용된다 (이 법에서 정하지 아니한 사항, 제3항 경우 제외))
     act := fun w (x, c) => («노조법적용» w x c) }
 
@@ -909,6 +906,7 @@ def A18.N1 : SanctionB :=
     --| 부과 요건: 위반행위 (사건 k 는 행위자 x 가 제11조 금지규정을 위반한 행위), 쟁의행위 (x 는 파업, 태업 또는 그 밖에 업무의 정상적인 운영을 방해하는 행위 (기존 어휘))
     trigger := fun w x => (∃ k a : Entity, ((«위반행위» w k x) ∧ Sym.«행위자» w k x ∧ («쟁의행위» w a)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 end Lawlean.Sym.L009884

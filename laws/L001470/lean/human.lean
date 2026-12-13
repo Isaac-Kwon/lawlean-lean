@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001470
 open Lawlean Lawlean.Sym
 
-opaque «100분의50» : World → Entity → Prop
 opaque «공동임명/3» : World → Entity → Entity → Entity → Prop
 opaque «공동채용/1» : World → Entity → Prop
 opaque «공동채용/3» : World → Entity → Entity → Entity → Prop
@@ -66,6 +65,12 @@ opaque «행정주체» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «협의» : World → Entity → Prop
+
+opaque «□설치» : Quantity.Value → World → Entity → Entity → Prop
+opaque «분할기간□» : Quantity.Value → World → Entity → Prop
+opaque «전기설비총규모□» : Quantity.Value → World → Entity → Prop
+opaque «접수후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «합계□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -147,8 +152,6 @@ opaque «공동설치이용조건» : World → Entity → Entity → Prop
 
 opaque «공장설립승인등처분» : World → Entity → Entity → Prop
 
-opaque «2인이상» : World → Entity → Prop
-
 opaque «공무원» : World → Entity → Prop
 
 opaque «신청» : World → Entity → Prop
@@ -168,8 +171,6 @@ opaque «전담직원» : World → Entity → Prop
 opaque «신청접수» : World → Entity → Entity → Prop
 
 opaque «결과통지» : World → Entity → Entity → Prop
-
-opaque «접수후20일이내» : World → Entity → Entity → Prop
 
 opaque «단지조성실시계획승인받음» : World → Entity → Prop
 
@@ -413,10 +414,6 @@ opaque «비율» : World → Entity → Entity → Prop
 
 opaque «균등» : World → Entity → Prop
 
-opaque «분할기간3년» : World → Entity → Prop
-
-opaque «제1항설치» : World → Entity → Entity → Prop
-
 opaque «설치완료» : World → Entity → Entity → Prop
 
 opaque «폐지재산» : World → Entity → Prop
@@ -503,8 +500,6 @@ opaque «사업장수3이하» : World → Entity → Prop
 
 opaque «보유검사대상기기합계» : World → Entity → Nat
 
-opaque «합계10대이하» : World → Entity → Prop
-
 opaque «점유» : World → Entity → Entity → Prop
 
 opaque «점유자» : World → Entity → Entity → Prop
@@ -516,8 +511,6 @@ opaque «동일산업단지사업장» : World → Entity → Prop
 opaque «자가용전기설비소유점유» : World → Entity → Prop
 
 opaque «공동선임» : World → Entity → Entity → Prop
-
-opaque «전기설비총규모1500kW미만» : World → Entity → Prop
 
 opaque «전기안전관리자선임» : World → Entity → Entity → Prop
 
@@ -1010,7 +1003,7 @@ def A9.N5 : NormB (Entity × Entity) :=
   { src := "L001470.A9.P4"
     kind := .permission
     --| 주체: 창업기업외기업 (x 는 창업기업 외의 창업기업 또는 창업기업이 아닌 중소기업자), 2인이상 (x 는 2인 이상의 공동 신청인)
-    subject := fun w (x, e) => ((«창업기업외기업» w x) ∧ («2인이상» w x))
+    subject := fun w (x, e) => ((«창업기업외기업» w x) ∧ (Quantity.denotes w x (.bound .ge (.count 2 "인"))))
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 공동설립계획신청 (사건 e 는 2인 이상 공동 공장 설립계획에 따른 공장설립승인등 신청)
@@ -1076,7 +1069,7 @@ def A10.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 신청접수 (사건 e 에서 신청 k 가 민원실에 접수됨)
     cond := fun w (x, k, a, e) => ((«신청접수» w a k) ∧ Sym.«행위자» w a x)
     --| 행위: 결과통지 (사건 e 에서 결과 c 가 신청인에게 통보됨), 접수후20일이내 (사건 e 가 접수 사건 a 로부터 20일 이내)
-    act := fun w (x, k, a, e) => (∃ e c : Entity, ((«결과통지» w e c) ∧ Sym.«행위자» w e x ∧ («접수후20일이내» w e a) ∧ Sym.«대상» w e k)) }
+    act := fun w (x, k, a, e) => (∃ e c : Entity, ((«결과통지» w e c) ∧ Sym.«행위자» w e x ∧ («접수후□» (.bound .le (.period { days := 20 })) w e a) ∧ Sym.«대상» w e k)) }
 
 --| 기업활동 규제완화에 관한 특별조치법 · L001470.A11.P3 · 규범 N2 (permission)
 --| 보다(관리권자로 볼 수 있다)는 간주가 아니라 허용적 해석; 원문 '볼 수 있다'는 재량적 간주
@@ -1294,13 +1287,13 @@ def A24.N2 : NormB (Entity × Entity) :=
     --| 주체: 전기공급자 (x 는 산업단지에 전기를 공급하는 자)
     subject := fun w (x, c) => («전기공급자» w x)
     --| 조건: 제1항설치 (y 는 제1항에 따라 설치한 시설 x)
-    cond := fun w (x, c) => («제1항설치» w c x)
+    cond := fun w (x, c) => («□설치» (.ref "L001470.A24.P1") w c x)
     --| 행위: 부담 (x 가 y 를 부담), 설치비용 (y 는 x 의 설치비용)
     act := fun w (x, c) => ((«부담» w x c) ∧ («설치비용/1» w c))
     --| 면제: 지하설치요청 (y 가 x 를 지하에 설치할 것을 요청), 요청에의한설치 (x 는 시행자·입주기업·지방자치단체 등의 요청에 의한 설치)
     exempt := fun w (x, c) => (∃ y : Entity, ((«지하설치요청» w c y) ∧ («요청에의한설치» w c)))
     --| 대체 이행: 지하설치요청 (y 가 x 를 지하에 설치할 것을 요청), 비율 (y 는 x 의 부담 비율)
-    alt := fun w (x, c) => (∃ y : Entity, ((«지하설치요청» w c y) ∧ (∃ auto7 : Entity, ((«100분의50» w auto7) ∧ («비율» w y auto7))))) }
+    alt := fun w (x, c) => (∃ y : Entity, ((«지하설치요청» w c y) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ratio (mkRat 50 100))) ∧ («비율» w y auto7))))) }
 
 --| 기업활동 규제완화에 관한 특별조치법 · L001470.A24.P3 · 규범 N3 (permission)
 --| 제2항 단서 요청자가 부담할 금액을 설치 완료일부터 3년간 균등 분할 징수할 수 있음
@@ -1312,7 +1305,7 @@ def A24.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지하설치요청 (y 가 x 를 지하에 설치할 것을 요청), 징수대상금액 (y 는 제2항 단서 요청자가 부담할 금액 x), 설치완료 (x 의 설치가 y 에 완료)
     cond := fun w (x, y, c) => ((«지하설치요청» w c y) ∧ («징수대상금액» w c y) ∧ («설치완료» w c x))
     --| 행위: 분할징수 (x 가 y 를 균등 분할하여 징수), 징수대상금액 (y 는 제2항 단서 요청자가 부담할 금액 x), 균등 (x 는 균등 분할), 분할기간3년 (x 는 3년간 분할 기간)
-    act := fun w (x, y, c) => (((«분할징수» w x y) ∧ («징수대상금액» w c y)) ∧ (∃ auto8 : Entity, ((«분할징수/1» w auto8) ∧ («균등» w auto8))) ∧ (∃ auto9 : Entity, ((«분할징수/1» w auto9) ∧ («분할기간3년» w auto9)))) }
+    act := fun w (x, y, c) => (((«분할징수» w x y) ∧ («징수대상금액» w c y)) ∧ (∃ auto8 : Entity, ((«분할징수/1» w auto8) ∧ («균등» w auto8))) ∧ (∃ auto9 : Entity, ((«분할징수/1» w auto9) ∧ («분할기간□» (.period { years := 3 }) w auto9)))) }
 
 --| 기업활동 규제완화에 관한 특별조치법 · L001470.A25 · 규범 N1 (obligation)
 --| 소유 관계와 사업시행자 결속은 조건으로 명시. 참조 조문(산업입지법 제26조제2항, 제16조제1항)은 술어에 반영하지 않음
@@ -1438,7 +1431,7 @@ def A34.N2 : NormB (Entity) :=
     --| 조건: 공동채용 (사건 e 는 집합 g 의 구성원들이 공동으로 검사대상기기관리자를 채용하는 행위)
     cond := fun w g => (∃ e : Entity, ((«공동채용/1» w e) ∧ Sym.«행위자» w e g))
     --| 행위: 합계10대이하 (집합 g 가 보유한 검사대상기기의 합계가 10대 이하)
-    act := fun w g => («합계10대이하» w g) }
+    act := fun w g => («합계□» (.bound .le (.count 10 "대")) w g) }
 
 --| 기업활동 규제완화에 관한 특별조치법 · L001470.A35 · 규범 N1 (permission)
 --| 「전기안전관리법」 제22조 단독 선임 규정에 대한 특례(overrides)
@@ -1464,7 +1457,7 @@ def A35.N2 : NormB (Entity) :=
     --| 조건: 공동선임 (사건 e 는 사업장 집합 k 가 공동으로 전기안전관리자를 선임하는 행위)
     cond := fun w k => (∃ e : Entity, («공동선임» w e k))
     --| 행위: 전기설비총규모1500kW미만 (집합 k 가 사용하는 전기설비의 총규모가 1천500킬로와트 미만)
-    act := fun w k => («전기설비총규모1500kW미만» w k) }
+    act := fun w k => («전기설비총규모□» (.bound .lt (.amount (mkRat 1500 1) "kW")) w k) }
 
 --| 기업활동 규제완화에 관한 특별조치법 · L001470.A36 · 규범 N1 (permission)
 --| 「산업안전보건법」 제17조·제18조 적용 배제는 '불구하고'의 특칙이며, 여기서는 허용 행위에 포함된 효과로 표시함

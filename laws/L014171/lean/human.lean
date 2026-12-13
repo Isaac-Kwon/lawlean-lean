@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014171
 open Lawlean Lawlean.Sym
 
-opaque «30일이내» : World → Entity → Prop
-opaque «6개월이내» : World → Entity → Prop
 opaque «각하/1» : World → Entity → Prop
 opaque «각하예정» : World → Entity → Entity → Prop
 opaque «공개비치/3» : World → Entity → Entity → Entity → Prop
@@ -37,7 +35,6 @@ opaque «시군구별구분/1» : World → Entity → Prop
 opaque «시점» : World → Entity → Prop
 opaque «신고접수» : World → Entity → Entity → Prop
 opaque «심사» : World → Entity → Prop
-opaque «열람기간종료후14일이내» : World → Entity → Entity → Prop
 opaque «요청권없음» : World → Entity → Prop
 opaque «요청기간» : World → Entity → Entity → Prop
 opaque «운영/1» : World → Entity → Prop
@@ -50,7 +47,6 @@ opaque «의장명의» : World → Entity → Prop
 opaque «장» : World → Entity → Prop
 opaque «전자서명요청/1» : World → Entity → Prop
 opaque «전자서명취소/1» : World → Entity → Prop
-opaque «제6조제2항사항» : World → Entity → Prop
 opaque «제정» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출받음» : World → Entity → Entity → Prop
@@ -74,6 +70,9 @@ opaque «홍보/1» : World → Entity → Prop
 opaque «확인곤란» : World → Entity → Prop
 opaque «활용요청/3» : World → Entity → Entity → Entity → Prop
 opaque «회의참석/1» : World → Entity → Prop
+
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «열람기간종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «청구» : World → Entity → Prop
 
@@ -641,7 +640,7 @@ def A7.N9 : NormB (Entity × Entity) :=
     --| 조건: 청구권자
     cond := fun w (x, y) => («청구권자» w y)
     --| 행위: 사항통지 (사건 e 로 x 가 제6조제2항 사항을 알림)
-    act := fun w (x, y) => (∃ e : Entity, ((«사항통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto7 : Entity, ((«제6조제2항사항» w auto7) ∧ Sym.«내용» w e auto7)))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«사항통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto7 : Entity, ((«□사항» (.ref "L014171.A6.P2") w auto7) ∧ Sym.«내용» w e auto7)))) }
 
 --| 주민조례발안에 관한 법률 · L014171.A8.P1 · 규범 N1 (obligation)
 --| 시·도는 6개월, 시·군·자치구는 3개월; 제7조제1항 참조
@@ -653,7 +652,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공표일 (시점 a 가 제6조제2항 공표가 있은 날임), 시도 (x 는 특별시·광역시·특별자치시·도 및 특별자치도), 기간 (x 는 기간 (시점에서 시점까지))
     cond := fun w (x, e, t) => (((«공표일» w t x) ∧ («시도» w x)) → («기간» w t))
     --| 행위: 서명요청 (x 가 y 에게 서명과 전자서명을 요청하는 행위의 사건), 전자서명, 요청기한 (6개월 이내/3개월 이내)
-    act := fun w (x, e, t) => (∃ e : Entity, ((«서명요청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«전자서명» w auto8) ∧ Sym.«내용» w e auto8)) ∧ (∃ auto9 : Entity, ((«6개월이내» w auto9) ∧ (Sym.evaluative2 "6개월 이내/3개월 이내" "L014171.A8.P1" w e auto9))))) }
+    act := fun w (x, e, t) => (∃ e : Entity, ((«서명요청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«전자서명» w auto8) ∧ Sym.«내용» w e auto8)) ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.bound .le (.period { months := 6 }))) ∧ (Sym.evaluative2 "6개월 이내/3개월 이내" "L014171.A8.P1" w e auto9))))) }
 
 --| 주민조례발안에 관한 법률 · L014171.A8.P1 · 규범 N2 (constitutive)
 def A8.N2 : NormB (Entity × Entity) :=
@@ -854,7 +853,7 @@ def A11.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 의장 (x 는 지방의회의 의장)
     subject := fun w (x, e0, a) => («의장» w x)
     --| 조건: 이의신청 (x 는 의장에게 한 이의신청)
-    cond := fun w (x, e0, a) => (∃ y : Entity, ((«이의신청» w e0) ∧ Sym.«행위자» w e0 y ∧ Sym.«상대방» w e0 x ∧ («열람기간종료후14일이내» w a e0)))
+    cond := fun w (x, e0, a) => (∃ y : Entity, ((«이의신청» w e0) ∧ Sym.«행위자» w e0 y ∧ Sym.«상대방» w e0 x ∧ («열람기간종료후□» (.bound .le (.period { days := 14 })) w a e0)))
     --| 행위: -
     act := fun w (x, e0, a) => (∃ e : Entity, ((«심사» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e e0 ∧ Sym.«대상» w e a)) }
 
@@ -967,7 +966,7 @@ def A12.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 의장 (x 는 지방의회의 의장)
     subject := fun w (x, c, a) => («의장» w x)
     --| 조건: 주민조례청구 (c 는 주민조례청구), 수리일 (주민조례청구 c 를 수리한 날 a)
-    cond := fun w (x, c, a) => ((«주민조례청구» w c) ∧ («수리일» w a c) ∧ («30일이내» w a))
+    cond := fun w (x, c, a) => ((«주민조례청구» w c) ∧ («수리일» w a c) ∧ (Quantity.denotes w a (.bound .le (.period { days := 30 }))))
     --| 행위: 발의 (e 는 주민청구조례안을 발의하는 사건), 주민청구조례안 (x 는 조례의 제정안ㆍ개정안ㆍ폐지안)
     act := fun w (x, c, a) => (∃ e : Entity, ((«발의/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto21 : Entity, ((«주민청구조례안» w auto21) ∧ Sym.«대상» w e auto21)) ∧ (∃ auto22 : Entity, ((«의장명의» w auto22) ∧ («수단» w e auto22))))) }
 
@@ -981,7 +980,7 @@ def A13.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 주민청구조례안 (x 는 조례의 제정안ㆍ개정안ㆍ폐지안), 수리된날 (x 가 수리된 날 y (제12조 제1항에 따른 수리)), 수리 (x 가 사건 e 로 주민조례청구 c 를 수리한다)
     cond := fun w (x, k, a, e) => ((«주민청구조례안» w k) ∧ («수리된날» w a k) ∧ («수리» w a k))
     --| 행위: 의결 (사건 e 에서 지방의회가 안건 x 를 의결함), 1년이내 (사건 a 부터 사건 e 까지 1년 이내)
-    act := fun w (x, k, a, e) => (∃ e : Entity, ((«의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Sym.timely "1년 이내" "L014171.A13.P1" w a e)))
+    act := fun w (x, k, a, e) => (∃ e : Entity, ((«의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Quantity.span .le ({ years := 1 }) w a e)))
     --| 면제: -
     exempt := fun w (x, k, a, e) => False }
 

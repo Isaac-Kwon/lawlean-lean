@@ -40,7 +40,6 @@ opaque Imgijegongmuwonimyong1 : World → Entity → Prop
 opaque Jamun : World → Entity → Prop
 opaque Jakseong : World → Entity → Prop
 opaque Jeokyonggijun : World → Entity → Entity → Prop
-opaque Je3jo : World → Entity → Prop
 opaque Jegong : World → Entity → Prop
 opaque Jesi1 : World → Entity → Prop
 opaque Johwa3 : World → Entity → Entity → Entity → Prop
@@ -216,8 +215,6 @@ def Daetongryeongryeongeurojeongham.delegated : Delegated Unit :=
 opaque Joryerojeongham : World → Entity → Prop
 def Joryerojeongham.delegated : Delegated Unit :=
   { src := "L014217.A9.P4", instrument := "조례", what := "지방추진계획 심의 절차" }
-
-opaque T5nyeonmada : World → Entity → Prop
 
 opaque Sangho : World → Entity → Entity → Prop
 
@@ -786,7 +783,7 @@ def A5.N3 : NormB (Entity × Entity) :=
   { src := "L014217.A5.P2"
     kind := .obligation
     subject := fun w (x, a) => (Saeopja w x)
-    cond := fun w (x, a) => ((Gieophwaldong w a) ∧ Sym.Actor w a x ∧ (∃ auto5 : Entity, ((Je3jo w auto5) ∧ (Gibonwonchik w auto5))) ∧ (Jisokganeunggyeongyeong w x))
+    cond := fun w (x, a) => ((Gieophwaldong w a) ∧ Sym.Actor w a x ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L014217.A3")) ∧ (Gibonwonchik w auto5))) ∧ (Jisokganeunggyeongyeong w x))
     act := fun w (x, a) => (∃ e : Entity, ((Chaekimdaham w e x) ∧ Sym.Actor w e x ∧ Sym.Object w e a)) }
 
 def A6.N1 : NormB (Entity) :=
@@ -1190,7 +1187,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, a, e) => ((Gukgawiwonhoe w x) ∨ (Jibangwiwonhoe w x))
     cond := fun w (x, a, e) => (∃ a : Entity, ((Jisokganeungbaljeonjipyo w a) ∧ (Jeokyonggijun w x a)))
-    act := fun w (x, a, e) => (∃ c : Entity, (∃ e : Entity, ((Pyeongga1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (Jisokganeungseong w c) ∧ (Sym.timely "2년마다" "L014217.A15.P2" w a e)))) }
+    act := fun w (x, a, e) => (∃ c : Entity, (∃ e : Entity, ((Pyeongga1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (Jisokganeungseong w c) ∧ (Quantity.span .le ({ years := 2 }) w a e)))) }
 
 def A16.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L014217.A16.P1"

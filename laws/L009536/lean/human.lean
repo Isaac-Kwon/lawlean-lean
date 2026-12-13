@@ -44,7 +44,6 @@ opaque «작성/1» : World → Entity → Prop
 opaque «전문인력수요조사/3» : World → Entity → Entity → Entity → Prop
 opaque «전문인력운영지원/1» : World → Entity → Prop
 opaque «정보수집관리제공자» : World → Entity → Prop
-opaque «제2항에따른» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조정신청/1» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
@@ -64,6 +63,8 @@ opaque «협의성립/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «효율성고려/1» : World → Entity → Prop
+
+opaque «□에따른» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -1138,7 +1139,7 @@ def A9.N3 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L009536.A9.P3"
     kind := .permission
     --| 주체: 철도산업전문연수기관 (x 는 철도산업전문연수기관)
-    subject := fun w (y, x, c, d) => (∃ w' : Entity, ((«철도산업전문연수기관» w w') ∧ («연수기관» w y) ∧ («제2항에따른» w y w')))
+    subject := fun w (y, x, c, d) => (∃ w' : Entity, ((«철도산업전문연수기관» w w') ∧ («연수기관» w y) ∧ («□에따른» (.ref "L009536.A9.P2") w y w')))
     --| 조건: -
     cond := fun w (y, x, c, d) => True
     --| 행위: 전문인력수요조사 (사건 e 에서 x 가 전문인력 수요조사 c 를 실시한다), 수급의견제출 (사건 e 에서 x 가 전문인력 수급 의견 c 를 y 에게 제출한다)
@@ -2075,7 +2076,8 @@ def A40.P2.I1 : SanctionB :=
     --| 부과 요건: 허가받음 (사건 e 로 x 가 관리청의 허가를 받음 (c 는 철도시설)), 부정방법 (e 는 거짓이나 그 밖의 부정한 방법에 의한 것)
     trigger := fun w x => (∃ e : Entity, ((«허가받음» w e x) ∧ («부정방법» w e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 철도산업발전기본법 · L009536.A40.P2.I2 · 형벌 (필수, 법원)
 def A40.P2.I2 : SanctionB :=
@@ -2085,7 +2087,8 @@ def A40.P2.I2 : SanctionB :=
     --| 부과 요건: 허가미취득사용 (사건 e 로 x 가 허가 없이 철도시설 c 를 사용함)
     trigger := fun w x => (∃ i : Entity, («허가미취득사용» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 철도산업발전기본법 · L009536.A40.P2.I3 · 형벌 (필수, 법원)
 def A40.P2.I3 : SanctionB :=
@@ -2095,7 +2098,8 @@ def A40.P2.I3 : SanctionB :=
     --| 부과 요건: 조치위반 (사건 e 로 x 가 제36조제1항 조정·명령 조치 c 를 위반함)
     trigger := fun w x => (∃ i : Entity, («조치위반» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 철도산업발전기본법 · L009536 · 간주 «철도의 관리청»
 def A19.P3 : Deeming :=

@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009878
 open Lawlean Lawlean.Sym
 
-opaque «14일이상» : World → Entity → Prop
-opaque «30일이내» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «거치다» : World → Entity → Prop
 opaque «검사권한/1» : World → Entity → Prop
@@ -154,6 +152,10 @@ opaque «확산목적» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 opaque «확정또는변경» : World → Entity → Prop
 opaque «활용» : World → Entity → Entity → Prop
+
+opaque «□반복» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «열람기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «특례규정» : World → Entity → Prop
 
@@ -308,8 +310,6 @@ opaque «해제내용» : World → Entity → Entity → Prop
 opaque «대통령령해제고시방법» : World → Entity → Prop
 def «대통령령해제고시방법».delegated : Delegated Unit :=
   { src := "L009878.A5_2.P3", instrument := "대통령령", what := "해제 내용의 관보 고시 방법" }
-
-opaque «기간14일이상» : World → Entity → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -1026,8 +1026,6 @@ opaque «국유재산» : World → Entity → Prop
 
 opaque «공유재산» : World → Entity → Prop
 
-opaque «제15조준용» : World → Entity → Entity → Prop
-
 opaque «옴부즈만» : World → Entity → Prop
 
 opaque «외국투자기관» : World → Entity → Prop
@@ -1119,8 +1117,6 @@ opaque «보냄» : World → Entity → Entity → Entity → Prop
 opaque «실시계획승인» : World → Entity → Entity → Prop
 
 opaque «사본» : World → Entity → Prop
-
-opaque «열람기간14일이상» : World → Entity → Prop
 
 opaque «공보» : World → Entity → Prop
 
@@ -1630,8 +1626,6 @@ opaque «사전협의» : World → Entity → Entity → Prop
 
 opaque «승인검토» : World → Entity → Prop
 
-opaque «제48조사업» : World → Entity → Prop
-
 opaque «출연» : World → Entity → Entity → Prop
 
 opaque «출자출연방법» : World → Entity → Prop
@@ -1721,10 +1715,6 @@ opaque «이행기한» : World → Entity → Entity → Prop
 opaque «이행강제금» : World → Entity → Entity → Prop
 
 opaque «양도할재산가액» : World → Entity → Entity → Nat
-
-opaque «매년1회반복» : World → Entity → Entity → Prop
-
-opaque «행정기본법31조준용» : World → Entity → Prop
 
 opaque «국회» : World → Entity → Prop
 
@@ -2148,7 +2138,7 @@ def A5.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통지 (e 는 내용 c 를 상대에게 알리는 행위)
     cond := fun w (x, f, c) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e f))
     --| 행위: 열람 (사건 e 로 자료 y 를 열람함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, f, c) => (∃ e2 : Entity, ((«열람» w e2 f) ∧ Sym.«행위자» w e2 x ∧ (∃ auto3 : Entity, ((«14일이상» w auto3) ∧ («기간» w auto3))))) }
+    act := fun w (x, f, c) => (∃ e2 : Entity, ((«열람» w e2 f) ∧ Sym.«행위자» w e2 x ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.bound .ge (.period { days := 14 }))) ∧ («기간» w auto3))))) }
 
 --| 연구개발특구의 육성에 관한 특별법 · L009878.A5_2.P2 · 규범 N2 (permission)
 --| 3년의 범위 제한; 제1항 배제 특칙(제1항에도 불구하고)
@@ -2182,7 +2172,7 @@ def A5_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 해제통지 (e 는 특구 지정 해제 내용을 시ㆍ도지사에게 통지한 사건)
     cond := fun w (y, e, c) => (∃ e0 : Entity, ((«해제통지/1» w e0) ∧ Sym.«상대방» w e0 y))
     --| 행위: 열람제공 (e 는 해제 내용을 일반인이 열람할 수 있도록 한 사건), 기간14일이상 (사건 e 가 14일 이상 열람 가능하게 되는 기간 조건)
-    act := fun w (y, e, c) => (∃ e : Entity, ((«열람제공/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«내용» w e c ∧ («기간14일이상» w e c))) }
+    act := fun w (y, e, c) => (∃ e : Entity, ((«열람제공/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«내용» w e c ∧ (Quantity.span .ge ({ days := 14 }) w e c))) }
 
 --| 연구개발특구의 육성에 관한 특별법 · L009878.A6.P1 · 규범 N1 (obligation)
 --| 5년마다 및 목적 달성 수단은 조건 원자로 두지 않음
@@ -3047,7 +3037,7 @@ def A9_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 첨단기술기업 (특구에 입주한 기업으로서 제9조에 따라 지정을 받은 기업)
     subject := fun w (x, i, k) => («첨단기술기업» w x)
     --| 조건: 부정지정 (지정 i 가 거짓이나 그 밖의 부정한 방법으로 받아진 것), 지정취소 (사건 e 는 실증특례 지정 i 의 취소), 2년이내 (지정이 취소된 날부터 2년 이내)
-    cond := fun w (x, i, k) => ((«부정지정» w x i) ∧ («지정취소» w k i) ∧ (Sym.timely "지정이 취소된 날부터 2년 이내" "L009878.A9_2.P3" w k i))
+    cond := fun w (x, i, k) => ((«부정지정» w x i) ∧ («지정취소» w k i) ∧ (Quantity.span .le ({ years := 2 }) w k i))
     --| 행위: -
     act := fun w (x, i, k) => (∃ e : Entity, ((«지정받다» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -3518,7 +3508,7 @@ def A16_3.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 유효기간만료 (시점 d 가 실증특례 p 의 유효기간 만료 시점), 적용결과 (x 는 실증특례의 적용 결과)
     cond := fun w (x, p, e, d) => ((«유효기간만료» w d p) ∧ («적용결과» w d))
     --| 행위: 제출 (사건 e 는 x 가 공정거래위원회에 c 를 제출함), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, p, e, d) => (∃ e : Entity, ((∃ auto8 : Entity, ((«장관» w auto8) ∧ («제출/3» w e d auto8))) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«30일이내» w auto9) ∧ («기한» w e auto9))))) }
+    act := fun w (x, p, e, d) => (∃ e : Entity, ((∃ auto8 : Entity, ((«장관» w auto8) ∧ («제출/3» w e d auto8))) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.bound .le (.period { days := 30 }))) ∧ («기한» w e auto9))))) }
 
 --| 연구개발특구의 육성에 관한 특별법 · L009878.A16_3.P4 · 규범 N5 (obligation)
 def A16_3.N5 : NormB (Entity × Entity) :=
@@ -4157,7 +4147,7 @@ def A28.N3 : NormB (Entity × Entity) :=
     --| 조건: 고시 (x 는 고시된 사항)
     cond := fun w (x, c) => (∃ e : Entity, ((«고시/2» w e c) ∧ Sym.«행위자» w e x))
     --| 행위: 열람가능 (시ㆍ도지사 x 가 지정 내용 c 를 14일 이상 일반인이 열람할 수 있도록 한다), 열람기간14일이상 (열람 기간이 14일 이상임)
-    act := fun w (x, c) => (∃ f : Entity, ((«열람가능» w f c) ∧ Sym.«행위자» w f x ∧ («열람기간14일이상» w f))) }
+    act := fun w (x, c) => (∃ f : Entity, ((«열람가능» w f c) ∧ Sym.«행위자» w f x ∧ («열람기간□» (.bound .ge (.period { days := 14 })) w f))) }
 
 --| 연구개발특구의 육성에 관한 특별법 · L009878.A29_2.P1 · 규범 N1 (permission)
 --| 구성 허용(may). 운영 허용은 N2 로 분리
@@ -4473,7 +4463,7 @@ def A39.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 취득 (x 가 개체 i 를 취득하는 사건 k 라는 관계), 교육연구사업화시설구역건축물 (x 는 교육ㆍ연구 및 사업화 시설구역의 건축물등)
     subject := fun w (x, i, k, e) => ((«취득/3» w x i k) ∧ («교육연구사업화시설구역건축물» w i))
     --| 조건: 취득 (x 가 개체 i 를 취득하는 사건 k 라는 관계), 취득일 (사건 k 의 취득일이 a 의 기산점이라는 관계), 입주기관 (입주기관 정의어 — 여기서는 x 가 입주기관이고 i 가 교육ㆍ연구 및 사업화 시설구역의 건축물등), 6개월이내 (사건 k 로부터 사건 e 까지 6개월 이내라는 시간 관계)
-    cond := fun w (x, i, k, e) => ((«취득/3» w x i k) ∧ («취득일» w k x) ∧ («입주기관/1» w k) ∧ (Sym.timely "6개월 이내" "L009878.A39" w k e))
+    cond := fun w (x, i, k, e) => ((«취득/3» w x i k) ∧ («취득일» w k x) ∧ («입주기관/1» w k) ∧ (Quantity.span .le ({ months := 6 }) w k e))
     --| 행위: 입주계약체결 (x 가 관리기관과 입주계약을 체결한 사건 e 의 주체 관계)
     act := fun w (x, i, k, e) => (∃ e c : Entity, ((«입주계약체결» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e k ∧ Sym.«내용» w e c)) }
 
@@ -4969,7 +4959,7 @@ def A65.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 진흥재단 (x 는 연구개발특구진흥재단)
     subject := fun w (x, k, e, c) => («진흥재단» w x)
     --| 조건: 제48조사업 (c 는 진흥재단의 제48조 사업이다), 필요 (x 는 사업 수행에 필요한 경우에 해당한다), 효율적수행 (사건 e 가 사업 k 를 효율적으로 수행한 것이다), 관련사업 (c 는 관련된 사업이다)
-    cond := fun w (x, k, e, c) => ((«제48조사업» w k) ∧ (OT.evaluative "필요한 경우" "L009878.A65" w x) ∧ (Sym.evaluative2 "효율적으로 수행" "L009878.A65" w x k) ∧ (OT.evaluative "관련된 사업" "L009878.A65" w c) ∧ Sym.«대상» w k c)
+    cond := fun w (x, k, e, c) => ((«□사업» (.ref "L009878.A48") w k) ∧ (OT.evaluative "필요한 경우" "L009878.A65" w x) ∧ (Sym.evaluative2 "효율적으로 수행" "L009878.A65" w x k) ∧ (OT.evaluative "관련된 사업" "L009878.A65" w c) ∧ Sym.«대상» w k c)
     --| 행위: 출자 (x 가 y 에 출자함), 출자출연방법
     act := fun w (x, k, e, c) => (∃ f : Entity, ((«출자/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f c ∧ («출자출연방법» w f))) }
 
@@ -5116,7 +5106,7 @@ def A70.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 과학기술정보통신부장관 (과학기술정보통신부장관)
     subject := fun w (x, y, e) => («과학기술정보통신부장관» w x)
     --| 조건: 양도명령 (장관 x 가 기관 y 에게 기간 내 건축물등 양도를 명함), 매년1회반복 (사건 e 는 양도명령 y 에 따라 매년 1회 반복되는 부과)
-    cond := fun w (x, y, e) => ((«양도명령/1» w y) ∧ («매년1회반복» w e y))
+    cond := fun w (x, y, e) => ((«양도명령/1» w y) ∧ («□반복» (.freq 1 { years := 1 }) w e y))
     --| 행위: 이행강제금 (금액 c 는 양도명령 y 에 대한 이행강제금)
     act := fun w (x, y, e) => (∃ c : Entity, ((«이행강제금» w c y) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) }
 
@@ -5202,7 +5192,8 @@ def A74.P2.I1 : SanctionB :=
     --| 부과 요건: 부정지정 (지정 i 가 거짓이나 그 밖의 부정한 방법으로 받아진 것)
     trigger := fun w x => (∃ i : Entity, («부정지정» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 연구개발특구의 육성에 관한 특별법 · L009878.A74.P2.I2 · 형벌 (필수, 법원)
 def A74.P2.I2 : SanctionB :=
@@ -5212,7 +5203,8 @@ def A74.P2.I2 : SanctionB :=
     --| 부과 요건: 부정방법 (x 가 거짓이나 부정한 방법을 사용)
     trigger := fun w x => («부정방법» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 연구개발특구의 육성에 관한 특별법 · L009878.A74.P2.I3 · 형벌 (필수, 법원)
 def A74.P2.I3 : SanctionB :=
@@ -5222,7 +5214,8 @@ def A74.P2.I3 : SanctionB :=
     --| 부과 요건: 누설 (사건 e 에서 x 가 비밀 c 를 제3자에게 누설), 도용 (사건 e 에서 x 가 비밀 c 를 도용(盜用))
     trigger := fun w x => (∃ c e : Entity, ((«누설» w e x c) ∨ («도용» w e x c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 연구개발특구의 육성에 관한 특별법 · L009878 · 간주 «정원이 따로 있는 것»
 def A9_5.P3 : Deeming :=

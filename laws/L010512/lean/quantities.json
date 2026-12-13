@@ -1,0 +1,88 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 4,
+  "typed_denotes": 1,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "5년주기",
+   "owner": "A4.N1",
+   "src": "L010512.A4.P1",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "면허유효기간10년",
+   "owner": "A14.N1",
+   "src": "L010512.A14.P1",
+   "status": "typed",
+   "stem": "면허유효기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "갱신유효기간5년",
+   "owner": "A14.N3",
+   "src": "L010512.A14.P2",
+   "status": "typed",
+   "stem": "갱신유효기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6개월이내",
+   "owner": "A23.N1",
+   "src": "L010512.A23.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A42.N3",
+   "src": "L010512.A42.P3",
+   "status": "index"
+  }
+ ]
+}

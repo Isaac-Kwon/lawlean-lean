@@ -1,44 +1,52 @@
 {
  "entries": [
   {
-   "ident": "T15myeonginae",
-   "term": "<<15명이내>>"
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
   },
   {
-   "ident": "T1gaewol",
-   "term": "<<1개월>>"
+   "ident": "QBeomjoe",
+   "term": "<<□범죄>>"
   },
   {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
+   "ident": "QByeongyeong",
+   "term": "<<□변경>>"
   },
   {
-   "ident": "T2ju",
-   "term": "<<2주>>"
+   "ident": "QSaeop",
+   "term": "<<□사업>>"
   },
   {
-   "ident": "T3gaewolinae",
-   "term": "<<3개월이내>>"
+   "ident": "QSaeopsuhaeng",
+   "term": "<<□사업수행>>"
   },
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
+   "ident": "QSahang",
+   "term": "<<□사항>>"
   },
   {
-   "ident": "T3ju",
-   "term": "<<3주>>"
+   "ident": "QSahang12",
+   "term": "<<□사항/1.2>>"
   },
   {
-   "ident": "T4nyeon",
-   "term": "<<4년>>"
+   "ident": "QSeoryu",
+   "term": "<<□서류>>"
   },
   {
-   "ident": "T60ilinae",
-   "term": "<<60일이내>>"
+   "ident": "QSeungin",
+   "term": "<<□승인>>"
   },
   {
-   "ident": "T7il",
-   "term": "<<7일>>"
+   "ident": "QChanseong",
+   "term": "<<□찬성>>"
+  },
+  {
+   "ident": "QChulja",
+   "term": "<<□출자>>"
+  },
+  {
+   "ident": "QHaesandeunggi",
+   "term": "<<□해산등기>>"
   },
   {
    "ident": "Gaip",
@@ -213,6 +221,10 @@
    "term": "<<개선필요>>"
   },
   {
+   "ident": "GaesiQJeon",
+   "term": "<<개시□전>>"
+  },
+  {
    "ident": "Gaeui",
    "term": "<<개의>>"
   },
@@ -385,8 +397,8 @@
    "term": "<<경제사업관련>>"
   },
   {
-   "ident": "Gyeongjesaeopmiiyong2nyeon",
-   "term": "<<경제사업미이용2년>>"
+   "ident": "GyeongjesaeopmiiyongQ",
+   "term": "<<경제사업미이용□>>"
   },
   {
    "ident": "Gyeongjesaeopjageum",
@@ -837,8 +849,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan2nyeon",
-   "term": "<<기간2년>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Giganchogwa",
@@ -1961,12 +1973,12 @@
    "term": "<<사업목적외자금사용대출/1>>"
   },
   {
-   "ident": "Saeopmisilsi1nyeonisang",
-   "term": "<<사업미실시1년이상>>"
+   "ident": "SaeopmisilsiQ",
+   "term": "<<사업미실시□>>"
   },
   {
-   "ident": "Saeopmiiyong1nyeon",
-   "term": "<<사업미이용1년>>"
+   "ident": "SaeopmiiyongQ",
+   "term": "<<사업미이용□>>"
   },
   {
    "ident": "Saeopbogoseo",
@@ -2173,10 +2185,6 @@
    "term": "<<상법413의2>>"
   },
   {
-   "ident": "Sangbeop467jo",
-   "term": "<<상법467조>>"
-  },
-  {
    "ident": "Sangbeopjunyongdaesang",
    "term": "<<상법준용대상>>"
   },
@@ -2305,10 +2313,6 @@
    "term": "<<서면통지/1>>"
   },
   {
-   "ident": "Seokyumitseokyudaecheyeonryosaeopbeopje10jo",
-   "term": "<<석유및석유대체연료사업법제10조>>"
-  },
-  {
    "ident": "Seongeogwanriwiwonhoe",
    "term": "<<선거관리위원회>>"
   },
@@ -2433,12 +2437,8 @@
    "term": "<<설립인가신청접수>>"
   },
   {
-   "ident": "Seolripingailrobuteo90ilgyeonggwa",
-   "term": "<<설립인가일로부터90일경과>>"
-  },
-  {
-   "ident": "Seolripingailrobuteo90ilgyeonggwa1",
-   "term": "<<설립인가일로부터90일경과/1>>"
+   "ident": "SeolripingailrobuteoQGyeonggwa",
+   "term": "<<설립인가일로부터□경과>>"
   },
   {
    "ident": "Seolripingachwiso",
@@ -2873,10 +2873,6 @@
    "term": "<<약정조합원육성계획>>"
   },
   {
-   "ident": "Yanggokgwanribeopje19jo",
-   "term": "<<양곡관리법제19조>>"
-  },
-  {
    "ident": "Eopmu",
    "term": "<<업무>>"
   },
@@ -2919,14 +2915,6 @@
   {
    "ident": "Yeoyujageum",
    "term": "<<여유자금>>"
-  },
-  {
-   "ident": "Yeon1hoeisang",
-   "term": "<<연1회이상>>"
-  },
-  {
-   "ident": "Yeon1hoeisang1",
-   "term": "<<연1회이상/1>>"
   },
   {
    "ident": "Yeonganjiwongyumo",
@@ -3617,36 +3605,32 @@
    "term": "<<임기>>"
   },
   {
-   "ident": "Imgi2nyeon",
-   "term": "<<임기2년>>"
-  },
-  {
-   "ident": "Imgi3nyeon",
-   "term": "<<임기3년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
    "ident": "Imgigigan",
    "term": "<<임기기간>>"
   },
   {
-   "ident": "Imgimanryojeon180ilgaip",
-   "term": "<<임기만료전180일가입>>"
+   "ident": "ImgimanryojeonQGaip",
+   "term": "<<임기만료전□가입>>"
   },
   {
-   "ident": "Imgimanryojeon180ilnaeseongeoilkkaji",
-   "term": "<<임기만료전180일내선거일까지>>"
+   "ident": "ImgimanryojeonQSeongeoilkkaji",
+   "term": "<<임기만료전□선거일까지>>"
   },
   {
-   "ident": "Imgisanghan2nyeon",
-   "term": "<<임기상한2년>>"
+   "ident": "ImgisanghanQ",
+   "term": "<<임기상한□>>"
   },
   {
    "ident": "Imgijeonggwanjeongham",
    "term": "<<임기정관정함>>"
   },
   {
-   "ident": "Imgijung1hoe",
-   "term": "<<임기중1회>>"
+   "ident": "ImgijungQ",
+   "term": "<<임기중□>>"
   },
   {
    "ident": "Immyeon",
@@ -3745,8 +3729,8 @@
    "term": "<<임직원징계요구의결>>"
   },
   {
-   "ident": "Ipwon60il",
-   "term": "<<입원60일>>"
+   "ident": "IpwonQ",
+   "term": "<<입원□>>"
   },
   {
    "ident": "Iphubo",
@@ -4217,68 +4201,12 @@
    "term": "<<정할수있음>>"
   },
   {
-   "ident": "Je134josaeop",
-   "term": "<<제134조사업>>"
-  },
-  {
-   "ident": "Je147jo",
-   "term": "<<제147조>>"
-  },
-  {
-   "ident": "Je161joui4saeopsuhaeng",
-   "term": "<<제161조의4사업수행>>"
-  },
-  {
-   "ident": "Je16josahang",
-   "term": "<<제16조사항>>"
-  },
-  {
-   "ident": "Je172jobeomjoe",
-   "term": "<<제172조범죄>>"
-  },
-  {
-   "ident": "Je1hangbyeongyeong",
-   "term": "<<제1항변경>>"
-  },
-  {
-   "ident": "Je1hanghaesandeunggi",
-   "term": "<<제1항해산등기>>"
-  },
-  {
-   "ident": "Je21jochulja",
-   "term": "<<제21조출자>>"
-  },
-  {
-   "ident": "Je35josahang",
-   "term": "<<제35조사항>>"
-  },
-  {
-   "ident": "Je35joje1hangje7hosahang",
-   "term": "<<제35조제1항제7호사항>>"
-  },
-  {
    "ident": "Je3ja",
    "term": "<<제3자>>"
   },
   {
    "ident": "Je3jasonhae",
    "term": "<<제3자손해>>"
-  },
-  {
-   "ident": "Je3hangseungin",
-   "term": "<<제3항승인>>"
-  },
-  {
-   "ident": "Je42jojunyongdaesang",
-   "term": "<<제42조준용대상>>"
-  },
-  {
-   "ident": "Je4hanggyeongu",
-   "term": "<<제4항경우>>"
-  },
-  {
-   "ident": "Je4hangseoryu",
-   "term": "<<제4항서류>>"
   },
   {
    "ident": "Jegisasilalrim",
@@ -5109,12 +5037,12 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok3nyeonihabeolgeum3cheonmanwoniha",
-   "term": "<<징역3년이하벌금3천만원이하>>"
+   "ident": "JingyeokQBeolgeumQ",
+   "term": "<<징역□벌금□>>"
   },
   {
-   "ident": "Jingyeokhyeongttoneun300manwonisangbeolgeum",
-   "term": "<<징역형또는300만원이상벌금>>"
+   "ident": "JingyeokhyeongttoneunQBeolgeum",
+   "term": "<<징역형또는□벌금>>"
   },
   {
    "ident": "Chaip",
@@ -5337,6 +5265,10 @@
    "term": "<<총회개회>>"
   },
   {
+   "ident": "ChonghoegaehoeQJeon",
+   "term": "<<총회개회□전>>"
+  },
+  {
    "ident": "Chonghoebogo",
    "term": "<<총회보고>>"
   },
@@ -5401,12 +5333,8 @@
    "term": "<<총회제출승인>>"
   },
   {
-   "ident": "Choegeun3nyeonnaeimjikwongeunmu",
-   "term": "<<최근3년내임직원근무>>"
-  },
-  {
-   "ident": "Choegeun3nyeonnaeimjikwongeunmu1",
-   "term": "<<최근3년내임직원근무/1>>"
+   "ident": "ChoegeunQImjikwongeunmu",
+   "term": "<<최근□임직원근무>>"
   },
   {
    "ident": "Choedadeukpyojaseonchul",
@@ -5683,10 +5611,6 @@
   {
    "ident": "Tupyobangbeopjeongham",
    "term": "<<투표방법정함>>"
-  },
-  {
-   "ident": "Tupyochanseong3bunui2",
-   "term": "<<투표찬성3분의2>>"
   },
   {
    "ident": "Tupyochanseonggwabansu",
@@ -6161,10 +6085,6 @@
    "term": "<<형>>"
   },
   {
-   "ident": "Hwamuljadongchaunsusaeopbeopje56jo",
-   "term": "<<화물자동차운수사업법제56조>>"
-  },
-  {
    "ident": "Hwakindaesang",
    "term": "<<확인대상>>"
   },
@@ -6209,8 +6129,16 @@
    "term": "<<회계연도>>"
   },
   {
+   "ident": "HoegyeyeondogyeonggwaQ",
+   "term": "<<회계연도경과□>>"
+  },
+  {
    "ident": "Hoegyeyeondomal",
    "term": "<<회계연도말>>"
+  },
+  {
+   "ident": "HoegyeyeondosijakjeonQ",
+   "term": "<<회계연도시작전□>>"
   },
   {
    "ident": "Hoegyejangbu",

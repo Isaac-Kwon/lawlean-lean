@@ -1,0 +1,35 @@
+{
+ "counts": {
+  "kept_kind": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "임기3년",
+   "owner": "A9.N1",
+   "src": "L002041.A9.P1",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기한내20일",
+   "owner": "A11.N2",
+   "src": "L002041.A11.P1",
+   "status": "typed",
+   "stem": "기한내□",
+   "values": [
+    {
+     "days": 20,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

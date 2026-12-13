@@ -1,0 +1,55 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "공공기관법4조기관",
+   "owner": "def:공공기관",
+   "ref": {
+    "art": 4,
+    "law_unresolved": true
+   },
+   "src": "L014379.A2.I8",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항사업참여",
+   "owner": "A16.N2",
+   "src": "L014379.A16.P2",
+   "status": "typed",
+   "stem": "□사업참여",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014379.A16.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항사업참여",
+   "owner": "A20.N2",
+   "src": "L014379.A20.P2",
+   "status": "typed",
+   "stem": "□사업참여",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014379.A20.P1"
+    }
+   ]
+  }
+ ]
+}

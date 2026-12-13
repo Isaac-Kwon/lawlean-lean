@@ -53,6 +53,8 @@ opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «효율적추진» : World → Entity → Prop
 
+opaque «시도당□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «구강보건» : World → Entity → Prop
 
 opaque «구강건강증진계획» : World → Entity → Prop
@@ -130,8 +132,6 @@ opaque «치과위생사» : World → Entity → Prop
 opaque «인력기술재정지원» : World → Entity → Entity → Prop
 
 opaque «관계기관단체» : World → Entity → Prop
-
-opaque «지역보건법제16조» : World → Entity → Prop
 
 opaque «시군구청장» : World → Entity → Prop
 
@@ -336,8 +336,6 @@ opaque «정보공유협력» : World → Entity → Entity → Prop
 opaque «장애인구강환자진료» : World → Entity → Entity → Prop
 
 opaque «장애인구강환자» : World → Entity → Prop
-
-opaque «시도당1개소이상» : World → Entity → Entity → Prop
 
 opaque «위탁» : World → Entity → Entity → Entity → Prop
 
@@ -1002,7 +1000,7 @@ def A15_2.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 권역장애인구강진료센터 (x 는 권역장애인구강진료센터)
     cond := fun w (x, e, c, r) => (∃ b : Entity, ((«이경우» w b) ∧ (∃ r : Entity, ((«시도» w r) ∧ («권역장애인구강진료센터» w c)))))
     --| 행위: 설치운영 (사업관리자 x 가 시설 c 를 설치 및 운영한다), 시도당1개소이상 (센터 c 가 시·도 r 에 1개소 이상 설치·운영되어 있다)
-    act := fun w (x, e, c, r) => (∃ e : Entity, ((«설치운영» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («시도당1개소이상» w c r))) }
+    act := fun w (x, e, c, r) => (∃ e : Entity, ((«설치운영» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («시도당□» (.bound .ge (.count 1 "개소")) w c r))) }
 
 --| 구강보건법 · L002020.A15_2.P3 · 규범 N6 (power)
 --| 시·도지사도 동일 권한(P3 후단)

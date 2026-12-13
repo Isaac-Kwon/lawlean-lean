@@ -25,6 +25,10 @@ opaque «직무수행부상질병사망/1» : World → Entity → Prop
 opaque «퇴직후사망/1» : World → Entity → Prop
 opaque «해당» : World → Entity → Entity → Prop
 
+opaque «나이□» : Quantity.Value → World → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적달성» : World → Entity → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
@@ -311,8 +315,6 @@ opaque «임용결격» : World → Entity → Prop
 
 opaque «배치폐지» : World → Entity → Prop
 
-opaque «나이60세» : World → Entity → Prop
-
 opaque «파산면책불허» : World → Entity → Prop
 
 opaque «금고이상선고유예» : World → Entity → Prop
@@ -328,10 +330,6 @@ opaque «벌금» : World → Entity → Prop
 opaque «쟁의행위위반» : World → Entity → Entity → Prop
 
 opaque «파업태업» : World → Entity → Prop
-
-opaque «징역1년이하» : World → Entity → Prop
-
-opaque «벌금1천만원이하» : World → Entity → Prop
 
 --| 청원경찰법 · L000979.A2 · 정의 «청원경찰»
 def «청원경찰» : World → Entity → Prop :=
@@ -669,7 +667,7 @@ def A10_6.N1 : NormB (Entity) :=
     --| 주체: 청원경찰 (x 는 청원경찰: 경비 부담을 조건으로 배치를 신청받아 기관·시설·사업장의 경비를 담당하는 경찰)
     subject := fun w x => («청원경찰» w x)
     --| 조건: 임용결격 (x 는 청원경찰로 임용될 수 없는 결격사유에 해당한다 (제5조제2항)), 배치폐지 (x 는 청원경찰 배치가 폐지되었다 (제10조의5)), 나이60세 (x 는 나이가 60세가 되었다)
-    cond := fun w x => ((«임용결격» w x) ∨ («배치폐지» w x) ∨ («나이60세» w x))
+    cond := fun w x => ((«임용결격» w x) ∨ («배치폐지» w x) ∨ («나이□» (.age 60) w x))
     --| 행위: 당연퇴직 (x 는 당연 퇴직된다)
     act := fun w x => («당연퇴직» w x) }
 
@@ -680,7 +678,8 @@ def A11 : SanctionB :=
     subject := fun w x => (∀ x : Entity, ((«사람» w x) → True))
     --| 부과 요건: 쟁의행위위반 (x 가 사건 k 에서 제9조의4 를 위반하여 쟁의행위를 한 것), 파업태업 (x 는 파업, 태업 또는 그 밖에 업무의 정상적인 운영을 방해하는 쟁의행위)
     trigger := fun w x => (∃ k : Entity, ((Sym.NormB.violatedBy A9_4.N1 w (x, k)) ∧ («쟁의행위위반» w x k) ∧ («파업태업» w k)))
-    capOk := fun w x m => (((«징역1년이하» w x) ∧ («벌금1천만원이하» w x)) → m ≤ 10000000)
-    violates := [] }
+    capOk := fun w x m => (((«징역□» (.bound .le (.period { years := 1 })) w x) ∧ («벌금□» (.bound .le (.money 10000000)) w x)) → m ≤ 10000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L000979

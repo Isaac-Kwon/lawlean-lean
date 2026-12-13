@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L015135
 open Lawlean Lawlean.Sym
 
-opaque «30일이내» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «3분의2이상» : World → Entity → Prop
 opaque «감독/1» : World → Entity → Prop
 opaque «감정인자/1» : World → Entity → Prop
 opaque «개시» : World → Entity → Prop
@@ -50,8 +47,6 @@ opaque «잘못지급/1» : World → Entity → Prop
 opaque «장» : World → Entity → Prop
 opaque «재적위원과반수찬성/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
-opaque «제6조제2항제1호» : World → Entity → Prop
-opaque «제6조제2항제3호» : World → Entity → Prop
 opaque «제청/1» : World → Entity → Prop
 opaque «조사대상자/2» : World → Entity → Entity → Prop
 opaque «중복지급/1» : World → Entity → Prop
@@ -67,6 +62,12 @@ opaque «포상금지급받은자» : World → Entity → Prop
 opaque «협조요청/3» : World → Entity → Entity → Entity → Prop
 opaque «형확정/2» : World → Entity → Entity → Prop
 opaque «환수» : World → Entity → Entity → Prop
+
+opaque «접수후□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제1호부터제5호중하나해당» : World → Entity → Prop
+
+opaque «행정기본법36조» : World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -210,8 +211,6 @@ opaque «공직선거후보등록» : World → Entity → Prop
 opaque «친일친족» : World → Entity → Prop
 
 opaque «당연퇴직» : World → Entity → Prop
-
-opaque «제1호부터제5호중하나해당» : World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
 
@@ -372,8 +371,6 @@ opaque «위원회이의결정» : World → Entity → Entity → Prop
 opaque «이의신청접수» : World → Entity → Entity → Prop
 
 opaque «이의신청절차» : World → Entity → Prop
-
-opaque «행정기본법36조» : World → Entity → Prop
 
 opaque «출석요구따름» : World → Entity → Prop
 
@@ -631,7 +628,7 @@ def A6.N4 : NormB (Entity) :=
     --| 주체: 위원 (x 는 이 법에 따른 위원)
     subject := fun w x => («위원» w x)
     --| 조건: 해당자격 (x 가 자격 y 에 해당한다)
-    cond := fun w x => (∃ auto2 : Entity, ((«제6조제2항제1호» w auto2) ∧ («해당자격» w x auto2)))
+    cond := fun w x => (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ref "L015135.A6.P2.I1")) ∧ («해당자격» w x auto2)))
     --| 행위: -
     act := fun w x => True }
 
@@ -642,7 +639,7 @@ def A6.N5 : NormB (Entity) :=
     --| 주체: 위원 (x 는 이 법에 따른 위원)
     subject := fun w x => («위원» w x)
     --| 조건: 해당자격 (x 가 자격 y 에 해당한다)
-    cond := fun w x => (∃ auto3 : Entity, ((«제6조제2항제3호» w auto3) ∧ («해당자격» w x auto3)))
+    cond := fun w x => (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L015135.A6.P2.I3")) ∧ («해당자격» w x auto3)))
     --| 행위: -
     act := fun w x => True }
 
@@ -747,7 +744,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 구성완료 (사건 e 는 위원회 x 가 구성을 마친 날 a 에 대한 것)
     cond := fun w (x, e, a) => ((«구성완료» w a x) ∧ Sym.«행위자» w a x)
     --| 행위: 활동완료 (사건 e 는 위원회 x 가 활동을 완료함)
-    act := fun w (x, e, a) => (∃ e : Entity, ((«활동완료» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«3년» w auto4) ∧ («기간내» w e a auto4))))) }
+    act := fun w (x, e, a) => (∃ e : Entity, ((«활동완료» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 3 })) ∧ («기간내» w e a auto4))))) }
 
 --| 친일반민족행위자 재산의 국가귀속 등에 관한 특별법 · L015135.A9.P2 · 규범 N2 (permission)
 --| N2 는 권한 규범; 연장 1회 한정, 2년 한정은 cond/act 에 반영되지 않음
@@ -759,7 +756,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 활동기간내완료곤란 (제1항에서 정한 기간 이내에 활동을 완료하기 어려운 경우)
     cond := fun w (x, e, g) => (OT.evaluative "제1항에서 정한 기간 이내에 활동을 완료하기 어려운 경우" "L015135.A9.P2" w x)
     --| 행위: 의결 (x 는 위원회의 의결), 연장 (사건 e 는 활동기간 p 의 연장)
-    act := fun w (x, e, g) => (∃ e : Entity, ((«의결/2» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«연장/1» w auto5) ∧ Sym.«대상» w e auto5)) ∧ (∃ auto6 : Entity, ((«3분의2이상» w auto6) ∧ («수량» w e auto6)))))
+    act := fun w (x, e, g) => (∃ e : Entity, ((«의결/2» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«연장/1» w auto5) ∧ Sym.«대상» w e auto5)) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.bound .ge (.ratio (mkRat 2 3)))) ∧ («수량» w e auto6)))))
     --| 대체 이행: 동의 (사건 e 는 국회 g 의 동의), 연장 (사건 e 는 활동기간 p 의 연장)
     alt := fun w (x, e, g) => (∃ e g : Entity, ((«동의» w e g) ∧ Sym.«상대방» w e g ∧ (∃ auto7 : Entity, ((«연장/1» w auto7) ∧ Sym.«대상» w e auto7)))) }
 
@@ -1141,7 +1138,7 @@ def A22.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이의신청접수 (e 는 위원회가 이의신청을 받은 사건)
     cond := fun w (x, g, e) => ((«이의신청접수» w e g) ∧ Sym.«행위자» w e x)
     --| 행위: 위원회이의결정 (e 는 위원회가 이의신청에 대하여 결정하는 사건), 접수후30일내 (이의신청을 받은 날부터 30일 이내), 결과통지 (e 는 이의신청 결과의 서면 통지 사건), 신청인 (x 는 이의신청을 한 자), 지체없이 (지체 없이), 서면 (x 는 서면(문서))
-    act := fun w (x, g, e) => (∃ f : Entity, ((«위원회이의결정» w f g) ∧ Sym.«행위자» w f x ∧ (Sym.evaluative2 "이의신청을 받은 날부터 30일 이내" "L015135.A22.P2" w e f) ∧ (∃ c : Entity, ((«결과통지» w c f) ∧ (∃ auto16 : Entity, ((«신청인» w auto16) ∧ Sym.«상대방» w c auto16)) ∧ (Sym.timely "지체 없이" "L015135.A22.P2" w f c) ∧ («서면» w c))))) }
+    act := fun w (x, g, e) => (∃ f : Entity, ((«위원회이의결정» w f g) ∧ Sym.«행위자» w f x ∧ («접수후□» (.bound .le (.period { days := 30 })) w e f) ∧ (∃ c : Entity, ((«결과통지» w c f) ∧ (∃ auto16 : Entity, ((«신청인» w auto16) ∧ Sym.«상대방» w c auto16)) ∧ (Sym.timely "지체 없이" "L015135.A22.P2" w f c) ∧ («서면» w c))))) }
 
 --| 친일반민족행위자 재산의 국가귀속 등에 관한 특별법 · L015135.A22.P3 · 규범 N4 (declaration)
 --| 행정기본법 제36조 참조 위임
@@ -1269,7 +1266,7 @@ def A28.N2 : NormB (Entity × Entity) :=
     --| 조건: 통지 (e 는 통지 사건), 위원회 (x 는 친일반민족행위자재산조사위원회 (이하 위원회))
     cond := fun w (y, n) => (∃ x : Entity, ((«통지» w n) ∧ Sym.«상대방» w n y ∧ Sym.«행위자» w n x ∧ («위원회» w x)))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (y, n) => (∃ p : Entity, ((«납부» w p) ∧ Sym.«행위자» w p y ∧ (∃ auto17 : Entity, ((«30일이내» w auto17) ∧ («기간/3» w p auto17 n))))) }
+    act := fun w (y, n) => (∃ p : Entity, ((«납부» w p) ∧ Sym.«행위자» w p y ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.bound .le (.period { days := 30 }))) ∧ («기간/3» w p auto17 n))))) }
 
 --| 친일반민족행위자 재산의 국가귀속 등에 관한 특별법 · L015135.A28.P2 · 규범 N3 (power)
 def A28.N3 : NormB (Entity × Entity × Entity) :=

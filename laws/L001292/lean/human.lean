@@ -7,9 +7,7 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001292
 open Lawlean Lawlean.Sym
 
-opaque «12월31일» : World → Entity → Prop
 opaque «1월에서6월사이» : World → Entity → Prop
-opaque «6월30일» : World → Entity → Prop
 opaque «7월에서12월사이» : World → Entity → Prop
 opaque «갖춤/1» : World → Entity → Prop
 opaque «게시/1» : World → Entity → Prop
@@ -18,7 +16,6 @@ opaque «기한» : World → Entity → Entity → Prop
 opaque «대행지정/1» : World → Entity → Prop
 opaque «명령/2» : World → Entity → Entity → Prop
 opaque «미리» : World → Entity → Prop
-opaque «민사집행법제5조제2항» : World → Entity → Prop
 opaque «발급/1» : World → Entity → Prop
 opaque «설치/1» : World → Entity → Prop
 opaque «소속지방법원장» : World → Entity → Prop
@@ -28,16 +25,16 @@ opaque «위임/2» : World → Entity → Entity → Prop
 opaque «임명/1» : World → Entity → Prop
 opaque «정년도래일» : World → Entity → Entity → Prop
 opaque «정직명령/1» : World → Entity → Prop
-opaque «제15조위반» : World → Entity → Prop
-opaque «제19조2항위반» : World → Entity → Prop
-opaque «제6조» : World → Entity → Prop
-opaque «제6조2호직무/1» : World → Entity → Prop
 opaque «지원소재지» : World → Entity → Prop
 opaque «지정기한» : World → Entity → Entity → Prop
 opaque «징계의결요구/1» : World → Entity → Prop
 opaque «징계종류/1» : World → Entity → Prop
 opaque «징계처분/1» : World → Entity → Prop
 opaque «통지/1» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□직무» : Quantity.Value → World → Entity → Prop
+opaque «근무경력□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -70,8 +67,6 @@ opaque «사람» : World → Entity → Prop
 opaque «형» : World → Entity → Prop
 
 opaque «임명» : World → Entity → Entity → Prop
-
-opaque «근무경력10년이상» : World → Entity → Entity → Prop
 
 opaque «법원주사보이상직급» : World → Entity → Prop
 
@@ -337,8 +332,6 @@ opaque «국고수입» : World → Entity → Prop
 
 opaque «등기사무관등» : World → Entity → Prop
 
-opaque «제6조2호직무» : World → Entity → Entity → Prop
-
 opaque «형사사건공소제기» : World → Entity → Prop
 
 opaque «직무감당불능» : World → Entity → Entity → Prop
@@ -439,7 +432,7 @@ def A3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지방법원장 (x 는 지방법원장 또는 지원장)
     subject := fun w (x, y, c) => («지방법원장» w x)
     --| 조건: 근무경력10년이상 (y 는 직급 c 로 10년 이상 근무하였다), 법원주사보이상직급 (c 는 법원주사보, 등기주사보 또는 형사법무주사보 이상의 직급이다)
-    cond := fun w (x, y, c) => ((«근무경력10년이상» w y c) ∧ («법원주사보이상직급» w c))
+    cond := fun w (x, y, c) => ((«근무경력□» (.bound .ge (.period { years := 10 })) w y c) ∧ («법원주사보이상직급» w c))
     --| 행위: 임명 (사건 e 에서 행위자 x 가 사람 y 를 집행관으로 임명한다)
     act := fun w (x, y, c) => (∃ e : Entity, ((«임명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c)) }
 
@@ -475,7 +468,7 @@ def A4.N4 : NormB (Entity × Entity) :=
     --| 조건: 정년 (x 는 집행관의 정년)
     cond := fun w (x, d) => ((«정년» w x) ∧ («정년도래일» w x d) ∧ («1월에서6월사이» w d))
     --| 행위: 퇴직 (사건 e 에서 집행관 x 가 퇴직함)
-    act := fun w (x, d) => (∃ e : Entity, ((«퇴직» w e x) ∧ (∃ auto1 : Entity, ((«6월30일» w auto1) ∧ («기한» w e auto1))))) }
+    act := fun w (x, d) => (∃ e : Entity, ((«퇴직» w e x) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.dayOfYear 6 30)) ∧ («기한» w e auto1))))) }
 
 --| 집행관법 · L001292.A4.P3 · 규범 N5 (declaration)
 def A4.N5 : NormB (Entity × Entity) :=
@@ -486,7 +479,7 @@ def A4.N5 : NormB (Entity × Entity) :=
     --| 조건: 정년 (x 는 집행관의 정년)
     cond := fun w (x, d) => ((«정년» w x) ∧ («정년도래일» w x d) ∧ («7월에서12월사이» w d))
     --| 행위: 퇴직 (사건 e 에서 집행관 x 가 퇴직함)
-    act := fun w (x, d) => (∃ e : Entity, ((«퇴직» w e x) ∧ (∃ auto2 : Entity, ((«12월31일» w auto2) ∧ («기한» w e auto2))))) }
+    act := fun w (x, d) => (∃ e : Entity, ((«퇴직» w e x) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.dayOfYear 12 31)) ∧ («기한» w e auto2))))) }
 
 --| 집행관법 · L001292.A6.I1 · 규범 N1 (obligation)
 --| 명령발령자 e는 법원 또는 검사의 명령 사건
@@ -743,7 +736,7 @@ def A17.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 경찰 (x 는 경찰)
     subject := fun w (x, y, e) => («경찰» w x)
     --| 조건: 원조요청 (e 는 요청 x 가 민사집행법 제5조제2항에 따른 원조 요청임)
-    cond := fun w (x, y, e) => ((«원조요청» w e y) ∧ Sym.«대상» w e y ∧ («민사집행법제5조제2항» w y))
+    cond := fun w (x, y, e) => ((«원조요청» w e y) ∧ Sym.«대상» w e y ∧ (Quantity.denotes w y (.ref "L009290.A5.P2")))
     --| 행위: 응함 (e 는 x 가 요청 y 에 응함)
     act := fun w (x, y, e) => (∃ f : Entity, ((«응함» w f x) ∧ Sym.«대상» w f y)) }
 
@@ -801,11 +794,11 @@ def A20.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 집행관 (x 는 집행관)
     subject := fun w (x, e, c) => («집행관» w x)
     --| 조건: 직무수행 (x 가 사건 e 의 직무를 수행하다 (위임받은 직무))
-    cond := fun w (x, e, c) => (∃ d : Entity, ((«직무수행» w d x) ∧ (∃ auto5 : Entity, ((«제6조» w auto5) ∧ Sym.«대상» w d auto5))))
+    cond := fun w (x, e, c) => (∃ d : Entity, ((«직무수행» w d x) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L001292.A6")) ∧ Sym.«대상» w d auto5))))
     --| 행위: 수수료수령 (사건 e 에서 수수료 c 를 받다), 체당금 (x 는 체당금)
     act := fun w (x, e, c) => (∃ e c : Entity, ((«수수료수령» w e x) ∧ Sym.«내용» w e c ∧ ¬ («체당금» w c)))
     --| 면제: 제6조2호직무 (사건 e 가 제6조제2호에 따른 직무이다)
-    exempt := fun w (x, e, c) => (∃ d : Entity, ((«제6조2호직무/1» w d) ∧ Sym.«행위자» w d x)) }
+    exempt := fun w (x, e, c) => (∃ d : Entity, ((«□직무» (.ref "L001292.A6.I2") w d) ∧ Sym.«행위자» w d x)) }
 
 --| 집행관법 · L001292.A21 · 규범 N1 (power)
 --| '~할 때에는'은 조건, 'may'는 재량적 권한(power)으로 처리
@@ -895,20 +888,22 @@ def A25.N1 : NormB (Entity × Entity) :=
 def A26.P1 : SanctionB :=
   { src := "L001292.A26.P1", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: -
-    subject := fun w x => (∀ x : Entity, («제15조위반» w x))
+    subject := fun w x => (∀ x : Entity, («□위반» (.ref "L001292.A15") w x))
     --| 부과 요건: -
-    trigger := fun w x => («제15조위반» w x)
+    trigger := fun w x => («□위반» (.ref "L001292.A15") w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 집행관법 · L001292.A26.P2 · 형벌 (필수, 법원)
 def A26.P2 : SanctionB :=
   { src := "L001292.A26.P2", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: -
-    subject := fun w x => (∀ x : Entity, («제19조2항위반» w x))
+    subject := fun w x => (∀ x : Entity, («□위반» (.ref "L001292.A19.P2") w x))
     --| 부과 요건: -
-    trigger := fun w x => («제19조2항위반» w x)
+    trigger := fun w x => («□위반» (.ref "L001292.A19.P2") w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 end Lawlean.Sym.L001292

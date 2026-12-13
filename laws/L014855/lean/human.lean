@@ -24,6 +24,8 @@ opaque «지정/1» : World → Entity → Prop
 opaque «출연/1» : World → Entity → Prop
 opaque «포함» : World → Entity → Entity → Prop
 
+opaque «갱신기간□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
@@ -206,11 +208,7 @@ opaque «수의계약» : World → Entity → Prop
 
 opaque «국유재산공유재산» : World → Entity → Prop
 
-opaque «기간50년이내» : World → Entity → Entity → Prop
-
 opaque «갱신» : World → Entity → Entity → Prop
-
-opaque «갱신기간50년초과» : World → Entity → Prop
 
 opaque «영구시설물축조» : World → Entity → Entity → Prop
 
@@ -561,7 +559,7 @@ def A11.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 국유재산공유재산 (x 는 국유재산 또는 공유재산)
     cond := fun w (x, i, c) => ((«국유재산공유재산» w i) ∧ Sym.«대상» w c i)
     --| 행위: 기간50년이내 (c 는 개체 y 의 사용ㆍ수익ㆍ대부 기간이 50년 이내임)
-    act := fun w (x, i, c) => («기간50년이내» w c i) }
+    act := fun w (x, i, c) => (Quantity.span .le ({ years := 50 }) w c i) }
 
 --| 대형가속기 구축 및 지원에 관한 법률 · L014855.A11.P3 · 규범 N5 (permission)
 --| 병렬 1/2: 갱신 가능
@@ -571,9 +569,9 @@ def A11.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, i, c) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 기간50년이내 (c 는 개체 y 의 사용ㆍ수익ㆍ대부 기간이 50년 이내임), 갱신 (c 는 기간 y 를 갱신함)
-    cond := fun w (x, i, c) => ((«기간50년이내» w c i) ∧ («갱신» w c i))
+    cond := fun w (x, i, c) => ((Quantity.span .le ({ years := 50 }) w c i) ∧ («갱신» w c i))
     --| 행위: 갱신 (c 는 기간 y 를 갱신함), 갱신기간50년초과 (x 는 갱신 1회당 50년을 초과한 갱신기간)
-    act := fun w (x, i, c) => ((«갱신» w c i) ∧ ¬ («갱신기간50년초과» w c)) }
+    act := fun w (x, i, c) => ((«갱신» w c i) ∧ ¬ («갱신기간□» (.bound .gt (.period { years := 50 })) w c)) }
 
 --| 대형가속기 구축 및 지원에 관한 법률 · L014855.A11.P3 · 규범 N6 (prohibition)
 --| 병렬 2/2: 갱신 1회당 50년 초과 금지
@@ -585,7 +583,7 @@ def A11.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 갱신 (c 는 기간 y 를 갱신함)
     cond := fun w (x, i, c) => («갱신» w c i)
     --| 행위: 갱신기간50년초과 (x 는 갱신 1회당 50년을 초과한 갱신기간)
-    act := fun w (x, i, c) => ¬ («갱신기간50년초과» w c) }
+    act := fun w (x, i, c) => ¬ («갱신기간□» (.bound .gt (.period { years := 50 })) w c) }
 
 --| 대형가속기 구축 및 지원에 관한 법률 · L014855.A11.P4 · 규범 N7 (permission)
 --| 국유재산법 제18조제1항 등에 불구하고 (overrides)

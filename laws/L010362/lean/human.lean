@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010362
 open Lawlean Lawlean.Sym
 
-opaque «30일이상» : World → Entity → Prop
 opaque «계약제교원직원» : World → Entity → Prop
 opaque «계약조건정하여임용» : World → Entity → Entity → Prop
 opaque «공관장의견청취/1» : World → Entity → Prop
@@ -49,7 +48,6 @@ opaque «임원선임사항» : World → Entity → Prop
 opaque «재외국민교육/2» : World → Entity → Entity → Prop
 opaque «재임기간» : World → Entity → Prop
 opaque «적용» : World → Entity → Prop
-opaque «제14조제3항» : World → Entity → Prop
 opaque «제청/2» : World → Entity → Entity → Prop
 opaque «중지» : World → Entity → Prop
 opaque «지급» : World → Entity → Prop
@@ -782,7 +780,7 @@ def A6.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 학교법인 (설립승인을 얻은 법인 또는 단체), 설립목적달성불가 (x 는 학교법인의 설립목적 달성이 불가능하게 된 상태), 설립승인조건위반 (x 는 학교법인이 설립승인 조건을 위반한 상태), 시정지시 (사건 e 는 학교법인 x 에 대한 시정 지시 (날짜 a 에 발생))
     cond := fun w (x, y, a) => ((«학교법인» w y) ∧ ((«설립목적달성불가» w y) ∨ («설립승인조건위반» w y)) ∧ («시정지시» w a y))
     --| 행위: 설립승인취소 (사건 e 는 설립승인 x 의 취소 처분), 6개월경과 (사건 a 로부터 6개월이 경과한 시점 e), 미시정 (x 는 시정 지시 후 시정하지 아니한 상태)
-    act := fun w (x, y, a) => (∃ e : Entity, ((«설립승인취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Sym.timely "6개월이 지나도" "L010362.A6.P1" w e a) ∧ («미시정» w y))) }
+    act := fun w (x, y, a) => (∃ e : Entity, ((«설립승인취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Quantity.span .ge ({ months := 6 }) w e a) ∧ («미시정» w y))) }
 
 --| 재외국민의 교육지원 등에 관한 법률 · L010362.A6.P1 · 규범 N2 (obligation)
 def A6.N2 : NormB (Entity × Entity) :=
@@ -839,7 +837,7 @@ def A7.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관이다)
     subject := fun w (x, i, k, a) => («교육부장관» w x)
     --| 조건: 한국학교 (x 는 한국학교), 시설기준위반 (x 는 제5조제6항 시설기준에 위반된 한국학교), 시정지시 (사건 e 는 학교법인 x 에 대한 시정 지시 (날짜 a 에 발생)), 1년경과 (사건 a 로부터 e 까지 1년 경과), 적합시설 (x 는 적합한 시설을 갖춘 한국학교), 공관장의견청취 (사건 e 는 교육부장관이 공관장의 의견을 듣는 행위)
-    cond := fun w (x, i, k, a) => (∃ e0 : Entity, ((«한국학교» w i) ∧ («시설기준위반» w i) ∧ («시정지시» w a i) ∧ (Sym.timely "시정지시 후 1년이 지나도" "L010362.A7.P1" w k a) ∧ ¬ («적합시설» w i) ∧ («공관장의견청취» w e0 x)))
+    cond := fun w (x, i, k, a) => (∃ e0 : Entity, ((«한국학교» w i) ∧ («시설기준위반» w i) ∧ («시정지시» w a i) ∧ (Quantity.span .ge ({ years := 1 }) w k a) ∧ ¬ («적합시설» w i) ∧ («공관장의견청취» w e0 x)))
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, i, k, a) => (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1148,7 +1146,7 @@ def A15.N4 : NormB (Entity × Entity) :=
     --| 조건: 임원 (x 는 학교법인의 임원), 사유 (사건 k 가 제3항 각 호 중 하나의 사유에 해당)
     cond := fun w (x, y) => (∃ k : Entity, ((«임원» w y) ∧ («사유» w k y)))
     --| 행위: 시정요구 (사건 e 가 임원 y 에 대한 시정요구), 시정기간 (x 는 시정을 위한 기간 (30일 이상))
-    act := fun w (x, y) => (∃ e : Entity, ((«시정요구» w e y) ∧ (∃ auto11 : Entity, ((«30일이상» w auto11) ∧ («시정기간» w e auto11))))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«시정요구» w e y) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.bound .ge (.period { days := 30 }))) ∧ («시정기간» w e auto11))))) }
 
 --| 재외국민의 교육지원 등에 관한 법률 · L010362.A15.P3 · 규범 N5 (permission)
 def A15.N5 : NormB (Entity × Entity × Entity) :=
@@ -1295,7 +1293,7 @@ def A21.N1 : NormB (Entity × Entity) :=
     --| 조건: 교원 (x 는 한국학교의 교원), 직원 (x 는 한국학교의 직원)
     cond := fun w (x, y) => ((«교원» w y) ∨ («직원» w y))
     --| 행위: 선임 (사건 e: 주체 x 가 대상 y 를 학교장으로 선임한다), 학교장 (x 는 한국학교의 학교장 (정의어)), 임원자격결격 (사람 x 는 학교법인 임원 결격 사유(제14조제3항 각 호)에 해당한다)
-    act := fun w (x, y) => (∃ e : Entity, ((«선임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («학교장» w y) ∧ ¬ (∃ auto13 : Entity, ((«제14조제3항» w auto13) ∧ («임원자격결격» w y auto13))))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«선임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («학교장» w y) ∧ ¬ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.ref "L010362.A14.P3")) ∧ («임원자격결격» w y auto13))))) }
 
 --| 재외국민의 교육지원 등에 관한 법률 · L010362.A21.P1 · 규범 N2 (declaration)
 def A21.N2 : NormB (Entity × Entity × Entity) :=
@@ -1341,7 +1339,7 @@ def A21.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 교원 (x 는 한국학교의 교원), 임면 (사건 e: 주체 x 가 교원·직원 y 를 임면한다)
     cond := fun w (x, y, z, a) => ((«교원» w y) ∧ («임면/2» w a y) ∧ Sym.«행위자» w a x)
     --| 행위: 보고 (사건 e: 학교법인 x 가 사실 y 를 상대 z 에게 보고한다), 공관장 (x 는 공관장 (정의어)), 7일이내 (7일 이내에), 임면일 (사건 a(임면)의 날짜 기준 기한 시작)
-    act := fun w (x, y, z, a) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«공관장» w auto16) ∧ Sym.«상대방» w e auto16)) ∧ Sym.«대상» w e a ∧ ((Sym.evaluative2 "7일 이내에" "L010362.A21.P3" w a e) ∧ («임면일/1» w a)))) }
+    act := fun w (x, y, z, a) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«공관장» w auto16) ∧ Sym.«상대방» w e auto16)) ∧ Sym.«대상» w e a ∧ ((Quantity.span .le ({ days := 7 }) w a e) ∧ («임면일/1» w a)))) }
 
 --| 재외국민의 교육지원 등에 관한 법률 · L010362.A22 · 규범 N1 (power)
 --| 총괄 권한, 수범자 학교장

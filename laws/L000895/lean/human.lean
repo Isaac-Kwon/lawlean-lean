@@ -24,6 +24,8 @@ opaque «필요» : World → Entity → Entity → Prop
 opaque «학교시설사업관련검사/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «교환» : World → Entity → Prop
 
 opaque «간소화절차» : World → Entity → Prop
@@ -169,8 +171,6 @@ opaque «손실받음» : World → Entity → Entity → Prop
 
 opaque «손실보상» : World → Entity → Entity → Prop
 
-opaque «제8조행위» : World → Entity → Entity → Prop
-
 opaque «권리» : World → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
@@ -208,8 +208,6 @@ opaque «부정수단승인» : World → Entity → Entity → Prop
 opaque «시행계획변경» : World → Entity → Prop
 
 opaque «청문실시» : World → Entity → Entity → Prop
-
-opaque «제11조사유» : World → Entity → Entity → Prop
 
 opaque «청문» : World → Entity → Prop
 
@@ -470,7 +468,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업시행자 (사업시행자 (정의어))
     subject := fun w (x, y, e) => («사업시행자» w x)
     --| 조건: 제8조행위 (x 가 사건 e 로 제8조에 따른 행위를 함), 손실받음 (x 가 사건 e 로 손실을 받음)
-    cond := fun w (x, y, e) => (∃ h : Entity, ((«제8조행위» w h x) ∧ («손실받음» w y h)))
+    cond := fun w (x, y, e) => (∃ h : Entity, ((«□행위» (.ref "L000895.A8") w h x) ∧ («손실받음» w y h)))
     --| 행위: 손실보상 (사건 e 로 손실 보상이 이루어짐)
     act := fun w (x, y, e) => (∃ e0 : Entity, ((«손실보상/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«상대방» w e0 y ∧ Sym.«대상» w e0 y)) }
 

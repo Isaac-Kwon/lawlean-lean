@@ -1,0 +1,46 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간5년마다",
+   "owner": "A5.N1",
+   "src": "L012571.A5.P1",
+   "status": "typed",
+   "stem": "기간□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "취소일부터1년이내",
+   "owner": "A15.N5",
+   "src": "L012571.A15.P5",
+   "status": "typed",
+   "stem": "취소일부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  }
+ ]
+}

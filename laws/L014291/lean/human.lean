@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014291
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «감사위원장/1» : World → Entity → Prop
 opaque «감사위원회/1» : World → Entity → Prop
 opaque «강원자치도미래신산업발전촉진» : World → Entity → Prop
@@ -45,7 +44,6 @@ opaque «규제심사기구설치» : World → Entity → Prop
 opaque «규제정비기본사항» : World → Entity → Prop
 opaque «규제혁신/1» : World → Entity → Prop
 opaque «규칙» : World → Entity → Prop
-opaque «기간14일이상» : World → Entity → Prop
 opaque «노력/2» : World → Entity → Entity → Prop
 opaque «단계적개발필요» : World → Entity → Prop
 opaque «대공방어협조구역» : World → Entity → Prop
@@ -150,8 +148,6 @@ opaque «전학» : World → Entity → Entity → Prop
 opaque «정하다» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
 opaque «정화기준적용/1» : World → Entity → Prop
-opaque «제1항각호사항» : World → Entity → Entity → Prop
-opaque «제2항평가» : World → Entity → Prop
 opaque «제31조제2항» : World → Entity → Prop
 opaque «제31조제3항» : World → Entity → Prop
 opaque «제8조» : World → Entity → Prop
@@ -221,6 +217,19 @@ opaque «협의요청받음» : World → Entity → Entity → Prop
 opaque «환경교육도시지정/3» : World → Entity → Entity → Entity → Prop
 opaque «환경교육실시/1» : World → Entity → Prop
 opaque «활용» : World → Entity → Entity → Prop
+
+opaque «□각호사항» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□특례» : Quantity.Value → World → Entity → Prop
+opaque «□평가» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□협의» : Quantity.Value → World → Entity → Prop
+opaque «감사예정일□이전» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «시행일후□» : Quantity.Value → World → Entity → Prop
+opaque «재적위원□의결» : Quantity.Value → World → Entity → Entity → Prop
+opaque «통보□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «건설산업기본법49조» : World → Entity → Entity → Prop
 
 opaque «강원특별자치도설치» : World → Entity → Prop
 
@@ -548,13 +557,9 @@ opaque «변경» : World → Entity → Entity → Prop
 
 opaque «주요내용» : World → Entity → Prop
 
-opaque «감사예정일30일이전» : World → Entity → Prop
-
 opaque «감사대상기관장» : World → Entity → Prop
 
 opaque «변경내용통보» : World → Entity → Entity → Entity → Prop
-
-opaque «통보2주이내» : World → Entity → Entity → Prop
 
 opaque «감사원장» : World → Entity → Prop
 
@@ -649,8 +654,6 @@ opaque «국회의원선출» : World → Entity → Prop
 opaque «감사대상임직원» : World → Entity → Prop
 
 opaque «정치운동위반» : World → Entity → Prop
-
-opaque «재적위원3분의2의결» : World → Entity → Entity → Prop
 
 opaque «정치운동» : World → Entity → Prop
 
@@ -1078,8 +1081,6 @@ opaque «계속적용결정요청» : World → Entity → Entity → Prop
 
 opaque «결정준수» : World → Entity → Entity → Prop
 
-opaque «제1항특례» : World → Entity → Prop
-
 opaque «지정받다» : World → Entity → Entity → Prop
 
 opaque «자율학교운영» : World → Entity → Entity → Prop
@@ -1414,8 +1415,6 @@ opaque «해양수산부장관» : World → Entity → Prop
 
 opaque «반영» : World → Entity → Entity → Prop
 
-opaque «항만법제5조» : World → Entity → Prop
-
 opaque «안전지침» : World → Entity → Prop
 
 opaque «도조례위임항만기본계획» : World → Entity → Prop
@@ -1574,8 +1573,6 @@ opaque «이양권한» : World → Entity → Prop
 
 opaque «소규모환경영향평가대상사업» : World → Entity → Prop
 
-opaque «제64조제1항해당» : World → Entity → Prop
-
 opaque «현지조사의뢰» : World → Entity → Entity → Prop
 
 opaque «도지사권한이전» : World → Entity → Entity → Prop
@@ -1597,8 +1594,6 @@ opaque «기후변화영향평가검토협의» : World → Entity → Entity �
 opaque «기후에너지환경부장관» : World → Entity → Prop
 
 opaque «검토» : World → Entity → Entity → Prop
-
-opaque «제1항협의» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -1882,8 +1877,6 @@ opaque «실태조사세부사항» : World → Entity → Prop
 def «실태조사세부사항».delegated : Delegated Unit :=
   { src := "L014291.A73_11.P4", instrument := "대통령령", what := "실태조사의 범위·시기 및 내용에 필요한 사항" }
 
-opaque «건설산업기본법49조» : World → Entity → Entity → Prop
-
 opaque «목적» : World → Entity → Prop
 
 opaque «방법» : World → Entity → Prop
@@ -1967,8 +1960,6 @@ opaque «산지일시사용부수토석» : World → Entity → Prop
 opaque «산지관리법적용» : World → Entity → Prop
 
 opaque «효력지속» : World → Entity → Entity → Prop
-
-opaque «시행일후3년» : World → Entity → Prop
 
 opaque «조치» : World → Entity → Prop
 
@@ -2055,8 +2046,6 @@ opaque «사정변경» : World → Entity → Prop
 opaque «개발사업불가» : World → Entity → Entity → Prop
 
 opaque «부정취득» : World → Entity → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Entity → Prop
 
 opaque «공고» : World → Entity → Prop
 
@@ -2785,7 +2774,7 @@ def A21.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기는 y 이다)
-    act := fun w x => (∃ auto17 : Entity, ((«3년» w auto17) ∧ («임기» w x auto17)))
+    act := fun w x => (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.period { years := 3 })) ∧ («임기» w x auto17)))
     --| 면제: 보궐위원 (x 는 보궐위원), 임기 (x 의 임기는 y 이다)
     exempt := fun w x => ((«보궐위원» w x) ∧ (∃ auto18 : Entity, ((«잔여기간» w auto18) ∧ («임기» w x auto18)))) }
 
@@ -2901,7 +2890,7 @@ def A24.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 자치감사계획 (x 는 자치감사계획), 주요내용 (x 는 자치감사계획의 주요내용), 감사대상기관장 (x 는 자치감사대상 기관의 장)
     cond := fun w (x, p, y) => ((«자치감사계획» w p) ∧ («주요내용» w p) ∧ («감사대상기관장» w y))
     --| 행위: 통보 (x 가 종합계획을 지원위원회와 도교육감에게 통보하는 사건 e), 감사예정일30일이전 (사건 e 가 감사예정일 30일 이전에 일어남)
-    act := fun w (x, p, y) => (∃ e : Entity, ((«통보/4» w e x y p) ∧ («감사예정일30일이전» w e)))
+    act := fun w (x, p, y) => (∃ e : Entity, ((«통보/4» w e x y p) ∧ («감사예정일□이전» (.period { days := 30 }) w e)))
     --| 면제: 급박사정 (x 에 신속한 자치감사를 요하는 급박한 사정이 있음), 부득이 (x 가 부득이한 때)
     exempt := fun w (x, p, y) => ((OT.evaluative "신속히 실시하여야 할 급박한 사정" "L014291.A24.P2" w x) ∨ (OT.evaluative "부득이한 때" "L014291.A24.P2" w x)) }
 
@@ -2925,7 +2914,7 @@ def A24.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 자치감사계획 (x 는 자치감사계획), 수립 (사건 e 에서 행위자가 대상 계획을 수립)
     cond := fun w (x, p, y, e0) => ((«자치감사계획» w p) ∧ («수립/3» w e0 x p))
     --| 행위: 통보 (x 가 종합계획을 지원위원회와 도교육감에게 통보하는 사건 e), 감사원장 (x 는 감사원장), 교육부장관 (x 는 교육부장관), 도지사 (x 는 강원자치도지사), 도교육감 (x 는 도교육감), 통보2주이내 (사건 e 가 계획 수립일로부터 2주일 이내에 일어남)
-    act := fun w (x, p, y, e0) => (∃ e : Entity, ((«통보/4» w e x y p) ∧ ((«감사원장» w y) ∨ («교육부장관» w y) ∨ («도지사» w y) ∨ («도교육감» w y)) ∧ («통보2주이내» w e e0))) }
+    act := fun w (x, p, y, e0) => (∃ e : Entity, ((«통보/4» w e x y p) ∧ ((«감사원장» w y) ∨ («교육부장관» w y) ∨ («도지사» w y) ∨ («도교육감» w y)) ∧ («통보□» (.bound .le (.period { weeks := 2 })) w e e0))) }
 
 --| 강원특별자치도 설치 및 미래산업글로벌도시 조성을 위한 특별법 · L014291.A24.P5 · 규범 N5 (power)
 def A24.N5 : NormB (Entity × Entity × Entity) :=
@@ -3068,7 +3057,7 @@ def A27.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 도지사 (x 는 강원자치도지사)
     subject := fun w (x, c, k) => («도지사» w x)
     --| 조건: 재적위원3분의2의결 (사건 e 는 감사위원회 재적위원 3분의 2 이상의 의결), 감사위원 (x 는 감사위원), 직무수행불능 (부득이한 사유로 직무를 수행할 수 없을 때)
-    cond := fun w (x, c, k) => (∃ e1 : Entity, ((«재적위원3분의2의결» w e1 c) ∧ («감사위원» w k) ∧ (OT.evaluative "부득이한 사유로 직무를 수행할 수 없을 때" "L014291.A22.P4" w k)))
+    cond := fun w (x, c, k) => (∃ e1 : Entity, ((«재적위원□의결» (.ratio (mkRat 2 3)) w e1 c) ∧ («감사위원» w k) ∧ (OT.evaluative "부득이한 사유로 직무를 수행할 수 없을 때" "L014291.A22.P4" w k)))
     --| 행위: 면직 (사건 e 로 x 가 y 에서 면직됨), 해촉 (사건 e 로 x 가 y 에서 해촉됨)
     act := fun w (x, c, k) => (∃ e : Entity, (((«면직» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e k) ∨ (∃ e : Entity, ((«해촉» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e k))))
     --| 면제: 도의회동의 (c 는 사건 k 에 대해 도의회의 동의를 받는 것)
@@ -3987,7 +3976,7 @@ def A40.N13 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (z, k) => («사본받음» w z k)
     --| 행위: 열람가능 (사건 e 에서 시장·군수 x 가 내용 c 를 14일 이상 일반인이 열람하게 함)
-    act := fun w (z, k) => (∃ e : Entity, ((«열람가능» w e k) ∧ Sym.«행위자» w e z ∧ («기간14일이상» w e))) }
+    act := fun w (z, k) => (∃ e : Entity, ((«열람가능» w e k) ∧ Sym.«행위자» w e z ∧ («기간□» (.bound .ge (.period { days := 14 })) w e))) }
 
 --| 강원특별자치도 설치 및 미래산업글로벌도시 조성을 위한 특별법 · L014291.A40.P5 · 규범 N14 (obligation)
 --| 원문 주체 '제1항 전단에 따른 승인의 신청'을 사업시행자의 신청으로 해석
@@ -4032,7 +4021,7 @@ def A41.N4 : NormB (Entity × Entity) :=
     --| 주체: 도지사 (x 는 강원자치도지사)
     subject := fun w (x, i) => («도지사» w x)
     --| 조건: 실시계획승인 (x 는 도지사가 승인 또는 변경 승인한 실시계획)
-    cond := fun w (x, i) => ((«실시계획승인» w i) ∧ Sym.«행위자» w i x ∧ (∃ y : Entity, («제1항각호사항» w y i)))
+    cond := fun w (x, i) => ((«실시계획승인» w i) ∧ Sym.«행위자» w i x ∧ (∃ y : Entity, («□각호사항» (.ref "L014291.A41.P1") w y i)))
     --| 행위: 관계행정기관협의 (e 는 도지사가 관계 행정기관의 장과 한 협의 사건, 대상은 내용 x)
     act := fun w (x, i) => (∃ e : Entity, ((«관계행정기관협의» w e i) ∧ Sym.«행위자» w e x)) }
 
@@ -4173,9 +4162,9 @@ def A44_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 도지사 (x 는 강원자치도지사)
     subject := fun w (x, e, y) => («도지사» w x)
     --| 조건: 제1항특례 (x 는 제1항의 특례)
-    cond := fun w (x, e, y) => («제1항특례» w y)
+    cond := fun w (x, e, y) => («□특례» (.ref "L014291.A44_2.P1") w y)
     --| 행위: 존속여부검토 (사건 e 에서 특례 y 의 존속여부 검토), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실)), 시행일후3년 (x 는 이 법 시행일부터 3년이 되는 날)
-    act := fun w (x, e, y) => (∃ e : Entity, ((«존속여부검토» w e y) ∧ Sym.«행위자» w e x ∧ (∃ auto36 : Entity, ((«시행일후3년» w auto36) ∧ («기한» w e auto36))))) }
+    act := fun w (x, e, y) => (∃ e : Entity, ((«존속여부검토» w e y) ∧ Sym.«행위자» w e x ∧ (∃ auto36 : Entity, ((«시행일후□» (.period { years := 3 }) w auto36) ∧ («기한» w e auto36))))) }
 
 --| 강원특별자치도 설치 및 미래산업글로벌도시 조성을 위한 특별법 · L014291.A44_2.P3 · 규범 N3 (obligation)
 --| 원문 '법무부장관에게 … 요청' 은 같은 항의 후행 의무
@@ -4187,7 +4176,7 @@ def A44_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 특례 (x 는 제49조부터 제52조까지의 특례)
     cond := fun w (x, e, y, z) => («특례» w y)
     --| 행위: 운영성과평가 (사건 e 에서 특례 y 의 운영성과 평가), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실)), 시행일후3년 (x 는 이 법 시행일부터 3년이 되는 날), 계속적용결정요청 (사건 e 에서 법무부장관에게 계속 적용여부 결정 요청)
-    act := fun w (x, e, y, z) => (∃ e : Entity, ((«운영성과평가» w e y) ∧ Sym.«행위자» w e x ∧ (∃ auto37 : Entity, ((«시행일후3년» w auto37) ∧ («기한» w e auto37))) ∧ (∃ f : Entity, ((«계속적용결정요청» w f z) ∧ Sym.«행위자» w f x ∧ (∃ auto38 : Entity, ((«법무부장관» w auto38) ∧ Sym.«상대방» w f auto38)))))) }
+    act := fun w (x, e, y, z) => (∃ e : Entity, ((«운영성과평가» w e y) ∧ Sym.«행위자» w e x ∧ (∃ auto37 : Entity, ((«시행일후□» (.period { years := 3 }) w auto37) ∧ («기한» w e auto37))) ∧ (∃ f : Entity, ((«계속적용결정요청» w f z) ∧ Sym.«행위자» w f x ∧ (∃ auto38 : Entity, ((«법무부장관» w auto38) ∧ Sym.«상대방» w f auto38)))))) }
 
 --| 강원특별자치도 설치 및 미래산업글로벌도시 조성을 위한 특별법 · L014291.A44_2.P4 · 규범 N4 (obligation)
 def A44_2.N4 : NormB (Entity × Entity × Entity) :=
@@ -5267,7 +5256,7 @@ def A65.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업자 (x 는 이 법에 따른 사업자)
     subject := fun w (x, e, y) => («사업자» w x)
     --| 조건: 소규모환경영향평가대상사업 (x 는 「환경영향평가법」 제43조에 따른 소규모 환경영향평가 대상사업), 제64조제1항해당 (x 는 제64조제1항 각 호의 어느 하나에 해당하는 사업)
-    cond := fun w (x, e, y) => ((«소규모환경영향평가대상사업» w e) ∧ ¬ («제64조제1항해당» w e))
+    cond := fun w (x, e, y) => ((«소규모환경영향평가대상사업» w e) ∧ ¬ («□해당» (.ref "L014291.A64.P1") w e))
     --| 행위: 협의요청 (사건 e 는 사업 i 에 대한 도지사 협의 요청), 도지사 (x 는 강원자치도지사)
     act := fun w (x, e, y) => (∃ e : Entity, ((«협의요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («도지사» w y))) }
 
@@ -5337,7 +5326,7 @@ def A67.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 도지사 (x 는 강원자치도지사)
     subject := fun w (x, e, r) => («도지사» w x)
     --| 조건: 협의요청 (사건 e 는 사업 i 에 대한 도지사 협의 요청), 제1항협의 (x 는 제67조제1항에 따른 협의), 검토 (사건 e 는 기후변화평가 결과 검토)
-    cond := fun w (x, e, r) => (∃ p : Entity, ((«협의요청» w p x) ∧ («제1항협의» w p) ∧ («검토» w e r) ∧ Sym.«행위자» w e x))
+    cond := fun w (x, e, r) => (∃ p : Entity, ((«협의요청» w p x) ∧ («□협의» (.ref "L014291.A67.P1") w p) ∧ («검토» w e r) ∧ Sym.«행위자» w e x))
     --| 행위: 의견청취 (사건 e 는 기후에너지환경부장관 또는 지방환경관서의 장의 의견을 듣는 행위), 기후에너지환경부장관 (x 는 기후에너지환경부장관), 의견최대반영 (사건 e 에서 의견을 최대한 반영한 정도)
     act := fun w (x, e, r) => (∃ e2 c : Entity, ((«의견청취» w e2 c) ∧ Sym.«행위자» w e2 x ∧ (∃ auto57 : Entity, ((«기후에너지환경부장관» w auto57) ∧ Sym.«대상» w e2 auto57)) ∧ (Sym.evaluative2 "그 의견을 최대한 반영" "L014291.A67.P2" w e2 c))) }
 
@@ -5349,7 +5338,7 @@ def A67.N3 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, e) => («기후에너지환경부장관» w x)
     --| 조건: 제1항협의 (x 는 제67조제1항에 따른 협의)
-    cond := fun w (x, e) => (∃ p : Entity, («제1항협의» w p))
+    cond := fun w (x, e) => (∃ p : Entity, («□협의» (.ref "L014291.A67.P1") w p))
     --| 행위: 권한 (x 가 y 에 관하여 가지는 권한), 도지사 (x 는 강원자치도지사)
     act := fun w (x, e) => (∀ y : Entity, ((«권한» w y e) → (∃ z : Entity, ((«도지사» w z) ∧ («권한» w z e))))) }
 
@@ -5425,7 +5414,7 @@ def A69.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w c => True
     --| 행위: 효력있음 (x 는 시점 y 에 효력을 가진다), 시행일후3년 (x 는 이 법 시행일부터 3년이 되는 날)
-    act := fun w c => (∃ auto60 : Entity, ((«시행일후3년» w auto60) ∧ («효력있음» w c auto60))) }
+    act := fun w c => (∃ auto60 : Entity, ((«시행일후□» (.period { years := 3 }) w auto60) ∧ («효력있음» w c auto60))) }
 
 --| 강원특별자치도 설치 및 미래산업글로벌도시 조성을 위한 특별법 · L014291.A69.P2 · 규범 N2 (obligation)
 --| 제1항 존속기한 3개월 전까지
@@ -5457,7 +5446,7 @@ def A69.N4 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, c) => («기후에너지환경부장관» w x)
     --| 조건: -
-    cond := fun w (x, c) => ((«평가자료» w c) ∧ («제2항평가» w c))
+    cond := fun w (x, c) => ((«평가자료» w c) ∧ («□평가» (.ref "L014291.A69.P2") w c))
     --| 행위: 제출요청 (사건 e 로 주체 x 가 객체 c 의 제출을 요청함), 도지사 (x 는 강원자치도지사)
     act := fun w (x, c) => (∃ e : Entity, ((«제출요청/3» w e x c) ∧ Sym.«행위자» w e x ∧ (∃ auto62 : Entity, ((«도지사» w auto62) ∧ Sym.«상대방» w e auto62)))) }
 
@@ -6118,7 +6107,7 @@ def A73_17.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w p => True
     --| 행위: 특례 (x 는 제49조부터 제52조까지의 특례), 효력지속 (특례 x 가 기간 y 동안 효력을 가진다), 시행일후3년 (x 는 이 법 시행일부터 3년이 되는 날)
-    act := fun w p => ((«특례» w p) → (∃ d : Entity, ((«효력지속» w p d) ∧ («시행일후3년» w d)))) }
+    act := fun w p => ((«특례» w p) → (∃ d : Entity, ((«효력지속» w p d) ∧ («시행일후□» (.period { years := 3 }) w d)))) }
 
 --| 강원특별자치도 설치 및 미래산업글로벌도시 조성을 위한 특별법 · L014291.A73_17.P2 · 규범 N2 (obligation)
 --| 3개월 전까지 기한 요소는 기간 제한으로 act 에 포함하지 않음 (ot 미선언)
@@ -6393,7 +6382,8 @@ def A82 : SanctionB :=
     --| 부과 요건: 보존자원매매 (e 는 x 가 보존자원을 매매하는 사건), 강원자치도밖반출 (e 는 x 가 보존자원을 강원자치도 밖으로 반출하는 사건), 허가 (e 는 도지사가 사건 k 를 허가하는 사건), 허가받다 (x 가 허가 y 를 받는다)
     trigger := fun w x => (∃ e : Entity, ((«보존자원매매» w e x) ∨ ((«강원자치도밖반출» w e x) ∧ ¬ (∃ h : Entity, ((«허가/1» w h) ∧ («허가받다» w x h))))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 강원특별자치도 설치 및 미래산업글로벌도시 조성을 위한 특별법 · L014291.A83.I2 · 형벌 (필수, 법원)
 def A83.I2 : SanctionB :=
@@ -6403,7 +6393,8 @@ def A83.I2 : SanctionB :=
     --| 부과 요건: 감사방해 (x 가 사건 e 에서 감사기구의 감사활동을 방해함), 정당사유 (정당한 사유)
     trigger := fun w x => (∃ e : Entity, ((«감사방해» w x e) ∧ ¬ (OT.evaluative "정당한 사유" "L014291.A83.I1" w x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 강원특별자치도 설치 및 미래산업글로벌도시 조성을 위한 특별법 · L014291.A83.I3 · 형벌 (필수, 법원)
 def A83.I3 : SanctionB :=
@@ -6413,7 +6404,8 @@ def A83.I3 : SanctionB :=
     --| 부과 요건: 비밀누설 (x 가 사건 e 에서 비밀유지의무 대상 정보를 누설함), 비밀유지대상 (x 는 제27조제1항의 비밀유지의무 대상 정보)
     trigger := fun w x => (∃ c e : Entity, ((«비밀누설» w x e) ∧ («비밀유지대상» w c)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 강원특별자치도 설치 및 미래산업글로벌도시 조성을 위한 특별법 · L014291.A28 · 간주 «공무원»
 def A28 : Deeming :=

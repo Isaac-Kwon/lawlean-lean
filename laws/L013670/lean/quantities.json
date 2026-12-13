@@ -1,0 +1,125 @@
+{
+ "counts": {
+  "ordinal": 1,
+  "typed": 6,
+  "typed_generic": 6,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제7조의2사업",
+   "owner": "A7_3.N1",
+   "src": "L013670.A7_3.P1",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013670.A7_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "국가재정법별표2기금",
+   "owner": "A16.N1",
+   "reason": "digits not understood: '2'",
+   "src": "L013670.A16",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항요청",
+   "owner": "A19.N2",
+   "src": "L013670.A19.P2",
+   "status": "typed",
+   "stem": "□요청",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013670.A19.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항요청",
+   "owner": "A19.N5",
+   "src": "L013670.A19.P3",
+   "status": "typed",
+   "stem": "□요청",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013670.A19.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A25_11.N1",
+   "src": "L013670.A25_11.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항교육대상",
+   "owner": "A46.N2",
+   "src": "L013670.A46.P2",
+   "status": "typed",
+   "stem": "□교육대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013670.A46.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "상속개시후6개월",
+   "owner": "A49.N1",
+   "src": "L013670.A49.P1",
+   "status": "typed",
+   "stem": "상속개시후□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항적용",
+   "owner": "A49.N2",
+   "src": "L013670.A49.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013670.A49.P1"
+    }
+   ]
+  }
+ ]
+}

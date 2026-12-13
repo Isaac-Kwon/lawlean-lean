@@ -1,26 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T10ilinae",
-   "term": "<<10일이내>>"
-  },
-  {
-   "ident": "T1nyeoninae",
-   "term": "<<1년이내>>"
-  },
-  {
-   "ident": "T2gaewol",
-   "term": "<<2개월>>"
-  },
-  {
-   "ident": "T2nyeoninae",
-   "term": "<<2년이내>>"
-  },
-  {
-   "ident": "T3gaewolinae",
-   "term": "<<3개월이내>>"
-  },
-  {
    "ident": "DelegatedMugonghaejadongcha",
    "term": "<<delegated_무공해자동차>>"
   },
@@ -31,6 +11,18 @@
   {
    "ident": "DelegatedJeogonghaejadongchasuryang",
    "term": "<<delegated_저공해자동차수량>>"
+  },
+  {
+   "ident": "QGeomsa",
+   "term": "<<□검사>>"
+  },
+  {
+   "ident": "QSingohujoeop",
+   "term": "<<□신고후조업>>"
+  },
+  {
+   "ident": "QJeokyongbaeje",
+   "term": "<<□적용배제>>"
   },
   {
    "ident": "Gadong",
@@ -977,8 +969,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan6gaewolinae",
-   "term": "<<기간6개월이내>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigannae",
@@ -1553,8 +1545,8 @@
    "term": "<<등록취소/1>>"
   },
   {
-   "ident": "Deungrokchwisohu2nyeonmigyeonggwa",
-   "term": "<<등록취소후2년미경과>>"
+   "ident": "DeungrokchwisohuQMigyeonggwa",
+   "term": "<<등록취소후□미경과>>"
   },
   {
    "ident": "Deungrokchwisohugyeonggwa",
@@ -3665,10 +3657,6 @@
    "term": "<<자동차>>"
   },
   {
-   "ident": "Jadongchagwanribeopje43joui2",
-   "term": "<<자동차관리법제43조의2>>"
-  },
-  {
    "ident": "Jadongchagyochemyeongryeongihaeng",
    "term": "<<자동차교체명령이행>>"
   },
@@ -4181,38 +4169,6 @@
    "term": "<<제19호또는제20호요건>>"
   },
   {
-   "ident": "Je1hanggeomsa",
-   "term": "<<제1항검사>>"
-  },
-  {
-   "ident": "Je2hanggeomsa",
-   "term": "<<제2항검사>>"
-  },
-  {
-   "ident": "Je30josingohujoeop",
-   "term": "<<제30조신고후조업>>"
-  },
-  {
-   "ident": "Je33jojeokyongbaeje",
-   "term": "<<제33조적용배제>>"
-  },
-  {
-   "ident": "Je34jojeokyongbaeje",
-   "term": "<<제34조적용배제>>"
-  },
-  {
-   "ident": "Je35jojeokyongbaeje",
-   "term": "<<제35조적용배제>>"
-  },
-  {
-   "ident": "Je44jojunyong",
-   "term": "<<제44조준용>>"
-  },
-  {
-   "ident": "Je4hanggeomsa",
-   "term": "<<제4항검사>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -4433,8 +4389,8 @@
    "term": "<<종합전산확인가능>>"
   },
   {
-   "ident": "Jugi10nyeon",
-   "term": "<<주기10년>>"
+   "ident": "JugiQ",
+   "term": "<<주기□>>"
   },
   {
    "ident": "Jugijeokgonggae",
@@ -4665,8 +4621,8 @@
    "term": "<<징수>>"
   },
   {
-   "ident": "Jingsugeumaek3cheonwonmiman",
-   "term": "<<징수금액3천원미만>>"
+   "ident": "JingsugeumaekQ",
+   "term": "<<징수금액□>>"
   },
   {
    "ident": "Jingsumyeonje",
@@ -4689,8 +4645,8 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeoksilhyeongwibanhuhwakjeong2nyeonmigyeonggwa",
-   "term": "<<징역실형위반후확정2년미경과>>"
+   "ident": "JingyeoksilhyeongwibanhuhwakjeongQMigyeonggwa",
+   "term": "<<징역실형위반후확정□미경과>>"
   },
   {
    "ident": "Chaaekbugwa",

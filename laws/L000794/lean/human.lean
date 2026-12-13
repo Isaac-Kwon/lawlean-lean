@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000794
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
-opaque «3개월이내» : World → Entity → Prop
-opaque «5년이상미방송» : World → Entity → Prop
 opaque «개발완료/1» : World → Entity → Prop
 opaque «결원된이사» : World → Entity → Entity → Prop
 opaque «경비» : World → Entity → Prop
@@ -38,7 +35,6 @@ opaque «금지행위/1» : World → Entity → Prop
 opaque «기록/1» : World → Entity → Prop
 opaque «기재» : World → Entity → Prop
 opaque «기한내/3» : World → Entity → Entity → Entity → Prop
-opaque «기한이내30일» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «다른법률위반» : World → Entity → Prop
 opaque «단위» : World → Entity → Entity → Prop
@@ -123,7 +119,6 @@ opaque «예산확정/2» : World → Entity → Entity → Prop
 opaque «외국방송사업자방송» : World → Entity → Prop
 opaque «요청/2» : World → Entity → Entity → Prop
 opaque «위반» : World → Entity → Entity → Prop
-opaque «위반제3항» : World → Entity → Prop
 opaque «위원장/1» : World → Entity → Prop
 opaque «위촉/1» : World → Entity → Prop
 opaque «위탁/1» : World → Entity → Prop
@@ -158,9 +153,6 @@ opaque «전년도예산준용운영/3» : World → Entity → Entity → Entit
 opaque «전문성다양성구현» : World → Entity → Prop
 opaque «정관변경» : World → Entity → Prop
 opaque «정보공개/1» : World → Entity → Prop
-opaque «제66조관련» : World → Entity → Prop
-opaque «제71조» : World → Entity → Prop
-opaque «제74조» : World → Entity → Prop
 opaque «제공/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «제정» : World → Entity → Entity → Entity → Prop
 opaque «제정/1» : World → Entity → Prop
@@ -200,6 +192,17 @@ opaque «허가대상/1» : World → Entity → Prop
 opaque «허가취소/1» : World → Entity → Prop
 opaque «허가취소후» : World → Entity → Prop
 opaque «홈페이지공개/1» : World → Entity → Prop
+
+opaque «□관련» : Quantity.Value → World → Entity → Prop
+opaque «□미방송» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기한이내□» : Quantity.Value → World → Entity → Prop
+opaque «방송후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «벌금이상형확정후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «위반□» : Quantity.Value → World → Entity → Prop
+opaque «위원□» : Quantity.Value → World → Entity → Prop
+opaque «중계음악허가취소후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «처리기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «방송자유보장» : World → Entity → Prop
 
@@ -791,8 +794,6 @@ opaque «당원» : World → Entity → Prop
 
 opaque «당원신분상실» : World → Entity → Entity → Prop
 
-opaque «국가공무원법제33조해당» : World → Entity → Entity → Prop
-
 opaque «선거공직퇴직» : World → Entity → Entity → Prop
 
 opaque «대통령선거자문» : World → Entity → Entity → Prop
@@ -810,8 +811,6 @@ def «역할범위».delegated : Delegated Unit :=
 opaque «자문고문역할» : World → Entity → Entity → Prop
 
 opaque «사기» : World → Entity → Entity → Prop
-
-opaque «위원100명이상» : World → Entity → Prop
 
 opaque «분포대표» : World → Entity → Prop
 
@@ -944,8 +943,6 @@ opaque «운영계획» : World → Entity → Prop
 opaque «수립» : World → Entity → Entity → Prop
 
 opaque «공사사장» : World → Entity → Prop
-
-opaque «2개월이내» : World → Entity → Entity → Prop
 
 opaque «부동산» : World → Entity → Prop
 
@@ -2039,7 +2036,7 @@ def «중계유선방송» : World → Entity → Prop :=
 
 --| 방송법 · L000794.A48.P1.I3 · 정의 «공무원결격»
 def «공무원결격» : World → Entity → Prop :=
-  fun w x => (∃ c : Entity, («국가공무원법제33조해당» w c x))
+  fun w x => (∃ c : Entity, («□해당» (.ref "L001719.A33") w c x))
 
 --| 방송법 · L000794.A52 · 정의 «정관에따른임면»
 def «정관에따른임면» : World → Entity → Entity → Prop :=
@@ -2741,7 +2738,7 @@ def A13.N2 : NormB (Entity) :=
   { src := "L000794.A13.P2"
     kind := .prohibition
     --| 주체: 외국인 (x 는 외국인), 외국정부단체 (x 는 외국의 정부나 단체), 미성년피성년후견 (x 는 미성년자 또는 피성년후견인), 파산복권미필 (x 는 파산선고를 받고 복권되지 아니한 자), 벌금이상형확정후3년미경과 (x 가 이 법 위반으로 벌금 이상 형을 받은 뒤 3년 미경과 또는 집행유예 중), 중계음악허가취소후2년미경과 (x 가 취소 후 2년 미경과)
-    subject := fun w x => ((«외국인» w x) ∨ («외국정부단체» w x) ∨ («미성년피성년후견» w x) ∨ («파산복권미필» w x) ∨ (OT.evaluative "이 법 위반 벌금 이상 형 집행 종료·확정 후 3년이 지나지 아니함 또는 집행유예기간 중" "L000794.A13.P2.I4" w x) ∨ (OT.evaluative "중계유선·음악유선 허가 또는 등록이 취소된 후 2년이 지나지 아니함" "L000794.A13.P2.I5" w x))
+    subject := fun w x => ((«외국인» w x) ∨ («외국정부단체» w x) ∨ («미성년피성년후견» w x) ∨ («파산복권미필» w x) ∨ («벌금이상형확정후□미경과» (.period { years := 3 }) w x) ∨ («중계음악허가취소후□미경과» (.period { years := 2 }) w x))
     --| 조건: -
     cond := fun w x => True
     --| 행위: 중계음악유선사업 (x 는 중계유선방송사업 또는 음악유선방송사업)
@@ -2753,7 +2750,7 @@ def A13.N3 : NormB (Entity) :=
   { src := "L000794.A13.P3"
     kind := .declaration
     --| 주체: 외국인 (x 는 외국인), 미성년피성년후견 (x 는 미성년자 또는 피성년후견인), 파산복권미필 (x 는 파산선고를 받고 복권되지 아니한 자), 벌금이상형확정후3년미경과 (x 가 이 법 위반으로 벌금 이상 형을 받은 뒤 3년 미경과 또는 집행유예 중), 형사범죄선고 (x 는 「형법」·「군형법」·「국가보안법」 해당 죄로 금고 이상 실형 선고를 받은 자), 보안치료처분집행중 (x 는 보안관찰처분·보호감호·치료감호 집행 중인 자), 외국법인단체대표 (x 는 외국의 법인 또는 단체의 대표자), 전송망사업대표제외 (x 가 전송망사업의 경우에 해당하지 않음)
-    subject := fun w x => ((«외국인» w x) ∨ («미성년피성년후견» w x) ∨ («파산복권미필» w x) ∨ (OT.evaluative "이 법 위반 벌금 이상 형 집행 종료·확정 후 3년이 지나지 아니함 또는 집행유예기간 중" "L000794.A13.P2.I4" w x) ∨ («형사범죄선고» w x) ∨ («보안치료처분집행중» w x) ∨ ((«외국법인단체대표» w x) ∧ («전송망사업대표제외» w x)))
+    subject := fun w x => ((«외국인» w x) ∨ («미성년피성년후견» w x) ∨ («파산복권미필» w x) ∨ («벌금이상형확정후□미경과» (.period { years := 3 }) w x) ∨ («형사범죄선고» w x) ∨ («보안치료처분집행중» w x) ∨ ((«외국법인단체대표» w x) ∧ («전송망사업대표제외» w x)))
     --| 조건: -
     cond := fun w x => True
     --| 행위: 방송편성책임자 (x 는 방송편성책임자)
@@ -2840,7 +2837,7 @@ def A18.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 허가취소 (사건 e 로 대상 허가·승인·등록·신고수리를 취소함), 사업정지 (사건 e 로 업무의 전부 또는 일부를 정지함), 광고중단명령 (사건 e 로 광고 중단을 명함), 유효기간단축명령 (사건 e 로 허가·승인 유효기간 단축을 명함)
     act := fun w (x, e, y) => (∃ e : Entity, (((«허가취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ ((«사업정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ ((«광고중단명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ ((«유효기간단축명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)))
     --| 면제: -
-    exempt := fun w (x, e, y) => (∃ z : Entity, ((«임원변경» w z y) ∧ («3개월이내» w z))) }
+    exempt := fun w (x, e, y) => (∃ z : Entity, ((«임원변경» w z y) ∧ (Quantity.denotes w z (.bound .le (.period { months := 3 }))))) }
 
 --| 방송법 · L000794.A18.P2 · 규범 N2 (power)
 def A18.N2 : NormB (Entity × Entity × Entity) :=
@@ -2860,7 +2857,7 @@ def A18.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 방송미디어통신위원회 (x 는 방송미디어통신위원회)
     subject := fun w (x, e, y) => («방송미디어통신위원회» w x)
     --| 조건: 방송채널사용사업자 (x 는 방송채널사용사업자), 폐업신고위반 (x 가 제84조제2항 신고수리 없이 폐업함)
-    cond := fun w (x, e, y) => ((«방송채널사용사업자» w y) ∧ ((«5년이상미방송» w y) ∨ («폐업신고위반» w y)))
+    cond := fun w (x, e, y) => ((«방송채널사용사업자» w y) ∧ ((«□미방송» (.bound .ge (.period { years := 5 })) w y) ∨ («폐업신고위반» w y)))
     --| 행위: 허가취소 (사건 e 로 대상 허가·승인·등록·신고수리를 취소함)
     act := fun w (x, e, y) => (∃ e : Entity, ((«허가취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -3305,7 +3302,7 @@ def A45.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 인가신청 (사건 e 는 x 가 y 에게 인가를 신청하는 사건)
     cond := fun w (x, y, a, e) => ((«인가신청/3» w a y x) ∧ (∃ auto6 : Entity, ((«인가» w auto6) ∧ Sym.«대상» w a auto6)))
     --| 행위: 인가통지 (사건 e 에서 x 가 y 에게 인가 여부를 통지함), 공사 (x 는 한국방송공사), 기한내 (사건 e 가 대통령령이 정한 기한 안에 있다)
-    act := fun w (x, y, a, e) => (∃ e2 c : Entity, ((∃ auto7 : Entity, ((«공사» w auto7) ∧ («인가통지/4» w e2 x auto7 c))) ∧ (∃ auto8 : Entity, ((«30일» w auto8) ∧ («기한내/3» w a e2 auto8))))) }
+    act := fun w (x, y, a, e) => (∃ e2 c : Entity, ((∃ auto7 : Entity, ((«공사» w auto7) ∧ («인가통지/4» w e2 x auto7 c))) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { days := 30 })) ∧ («기한내/3» w a e2 auto8))))) }
 
 --| 방송법 · L000794.A47.P1 · 규범 N1 (permission)
 --| 3년 임기, 한 차례 한정 연임 가능
@@ -3384,7 +3381,7 @@ def A50_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 사장후보국민추천위원회 (x 는 방송사업자 y 의 이사회에 둔 사장후보국민추천위원회)
     subject := fun w (x, w') => («사장후보국민추천위원회/1» w x)
     --| 조건: 위원100명이상 (x 는 100명 이상으로 구성된 위원회 위원 집합)
-    cond := fun w (x, w') => («위원100명이상» w x)
+    cond := fun w (x, w') => («위원□» (.bound .ge (.count 100 "명")) w x)
     --| 행위: 분포대표 (x 의 구성이 전체 인구의 성별·연령별·지역별 분포를 대표함)
     act := fun w (x, w') => («분포대표» w x) }
 
@@ -3649,7 +3646,7 @@ def A58.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 운영계획 (x 는 해당연도 예산에 따른 운영계획이다), 수립 (사건 e: 행위자가 운영계획 c 를 수립함), 예산확정 (x 의 예산이 이사회 의결로 확정되었다)
     cond := fun w (x, e, c, a) => ((«운영계획» w c) ∧ («수립» w a c) ∧ Sym.«행위자» w a x ∧ («예산확정» w c))
     --| 행위: 방송미디어통신위원회 (x 는 방송미디어통신위원회), 제출 (사건 e 는 개체 y 를 제출하는 것이다), 2개월이내 (사건 a 로부터 사건 e 까지 2개월 이내)
-    act := fun w (x, e, c, a) => (∃ m : Entity, ((«방송미디어통신위원회» w m) ∧ («제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e m ∧ Sym.«내용» w e c ∧ («2개월이내» w a e))) }
+    act := fun w (x, e, c, a) => (∃ m : Entity, ((«방송미디어통신위원회» w m) ∧ («제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e m ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ months := 2 }) w a e))) }
 
 --| 방송법 · L000794.A60 · 규범 N1 (obligation)
 def A60.N1 : NormB (Entity × Entity × Entity × Entity) :=
@@ -3811,7 +3808,7 @@ def A67.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공사 (x 는 한국방송공사)
     subject := fun w (x, y, e) => («공사» w x)
     --| 조건: 수신료 (x 는 공사가 징수한 수신료), 징수업무 (x 는 수신료를 징수하는 업무)
-    cond := fun w (x, y, e) => ((«수신료» w y) ∧ («징수업무» w y) ∧ («제66조관련» w y))
+    cond := fun w (x, y, e) => ((«수신료» w y) ∧ («징수업무» w y) ∧ («□관련» (.ref "L000794.A66") w y))
     --| 행위: 위탁 (사건 e 로 x 가 i 의 심의를 y 에게 위탁한다), 시도지사 (x 는 특별시장ㆍ광역시장 또는 도지사)
     act := fun w (x, y, e) => (∃ e : Entity, ((«위탁/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto18 : Entity, ((«시도지사» w auto18) ∧ Sym.«상대방» w e auto18)))) }
 
@@ -4468,7 +4465,7 @@ def A76.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고접수 (사건 e 로 x 가 신고 c 를 접수한다)
     cond := fun w (x, c, y) => (∃ e : Entity, («신고접수/3» w e x c))
     --| 행위: 분쟁조정위원회심의 (사건 e 로 방송분쟁조정위원회가 사건 c 를 심의한다), 기간60일이내 (사건 e 가 사건 a 로부터 60일 이내에 있다), 통보 (사건 e 는 통보 행위)
-    act := fun w (x, c, y) => (∃ e1 e2 : Entity, ((«분쟁조정위원회심의» w e1 c) ∧ (Sym.timely "60일 이내에" "L000794.A76.P5" w e2 e1) ∧ («통보/4» w e2 x c y))) }
+    act := fun w (x, c, y) => (∃ e1 e2 : Entity, ((«분쟁조정위원회심의» w e1 c) ∧ (Quantity.span .le ({ days := 60 }) w e2 e1) ∧ («통보/4» w e2 x c y))) }
 
 --| 방송법 · L000794.A76_2.P1 · 규범 N1 (constitutive)
 --| 두는 행위의 상대 기관 연결은 행위자 관계로 표현
@@ -4726,7 +4723,7 @@ def A78_2.N12 : NormB (Entity × Entity × Entity) :=
     --| 주체: 방송미디어통신위원회 (x 는 방송미디어통신위원회)
     subject := fun w (w', x, k) => («방송미디어통신위원회» w w')
     --| 조건: -
-    cond := fun w (w', x, k) => ((«승인받음» w x k) ∧ ((«위반제3항» w k) ∨ («승인조건불이행» w x) ∨ («다른법률위반» w k)))
+    cond := fun w (w', x, k) => ((«승인받음» w x k) ∧ ((«위반□» (.ref "L000794.A78_2.P3") w k) ∨ («승인조건불이행» w x) ∨ («다른법률위반» w k)))
     --| 행위: 승인취소 (x 는 외국방송사업자의 승인을 취소하는 처분 사건)
     act := fun w (w', x, k) => (∃ e : Entity, ((«승인취소» w e) ∧ Sym.«행위자» w e w' ∧ Sym.«대상» w e k)) }
 
@@ -4848,7 +4845,7 @@ def A83.N2 : NormB (Entity × Entity) :=
     --| 조건: 방송실시결과 (x 는 방송 실시결과이다), 특별사유 (특별한 사유)
     cond := fun w (x, k) => ((«방송실시결과» w k) ∧ ¬ (OT.evaluative "특별한 사유" "L000794.A90_3.P2" w x))
     --| 행위: 제출 (사건 e 는 개체 y 를 제출하는 것이다), 방송미디어통신위원회 (x 는 방송미디어통신위원회), 방송후1개월이내 (사건 e 가 방송 종료 후 1개월 이내에 있다)
-    act := fun w (x, k) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto27 : Entity, ((«방송미디어통신위원회» w auto27) ∧ Sym.«상대방» w e auto27)) ∧ Sym.«대상» w e k ∧ (Sym.evaluative2 "방송후 1개월 이내" "L000794.A83.P1" w e k)))
+    act := fun w (x, k) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto27 : Entity, ((«방송미디어통신위원회» w auto27) ∧ Sym.«상대방» w e auto27)) ∧ Sym.«대상» w e k ∧ («방송후□» (.bound .le (.period { months := 1 })) w e k)))
     --| 면제: 특별사유 (특별한 사유)
     exempt := fun w (x, k) => (OT.evaluative "특별한 사유" "L000794.A90_3.P2" w x) }
 
@@ -4862,7 +4859,7 @@ def A83.N3 : NormB (Entity × Entity) :=
     --| 조건: 방송프로그램 (x 는 방송프로그램), 방송광고 (x 는 방송광고이다)
     cond := fun w (x, p) => ((«방송프로그램» w p) ∨ («방송광고» w p))
     --| 행위: 보존 (사건 e 는 개체 y 를 보존하는 것이다), 원본또는사본 (x 는 방송프로그램 또는 방송광고의 원본 또는 사본이다), 방송후6개월간 (사건 e 가 방송 후 6개월 동안 지속된다)
-    act := fun w (x, p) => (∃ e : Entity, ((«보존/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («원본또는사본» w p) ∧ (Sym.evaluative2 "방송후 6개월간" "L000794.A83.P2" w e p))) }
+    act := fun w (x, p) => (∃ e : Entity, ((«보존/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («원본또는사본» w p) ∧ («방송후□» (.period { months := 6 }) w e p))) }
 
 --| 방송법 · L000794.A84.P1 · 규범 N1 (obligation)
 --| 주체는 방송사업자ㆍ중계유선방송사업자ㆍ음악유선방송사업자 및 전광판방송사업자 전체; 폐업·휴업을 나눠 한 규범으로 묶음
@@ -4908,7 +4905,7 @@ def A85.N1 : NormB (Entity × Entity) :=
     --| 주체: 방송사업자 (x 는 방송사업자), 방송프로그램별유료방송 (방송프로그램별로 대가를 받고 제공하는 유료방송)
     subject := fun w (x, r) => ((«방송사업자» w x) ∧ («방송프로그램별유료방송» w x))
     --| 조건: -
-    cond := fun w (x, r) => (∃ s : Entity, ((«규정» w r) ∧ (∃ auto28 : Entity, ((«제71조» w auto28) ∧ (∃ auto29 : Entity, ((«제74조» w auto29) ∧ («조문범위» w r auto28 auto29))))) ∧ («적용대상» w s x)))
+    cond := fun w (x, r) => (∃ s : Entity, ((«규정» w r) ∧ (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.ref "L000794.A71")) ∧ (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.ref "L000794.A74")) ∧ («조문범위» w r auto28 auto29))))) ∧ («적용대상» w s x)))
     --| 행위: 적용배제 (x 에 대해 규정 r 이 적용되지 않는다)
     act := fun w (x, r) => («적용배제» w x r) }
 
@@ -5338,7 +5335,7 @@ def A91_4.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 조정절차개시일 (사건 a 는 조정절차 k 가 개시된 날)
     cond := fun w (x, a, k, e) => («조정절차개시일» w a k)
     --| 행위: 조정안작성 (사건 e 에서 x 가 조정안 y 를 작성함), 처리기한60일 (사건 a 와 사건 e 사이가 60일 이내)
-    act := fun w (x, a, k, e) => (∃ c : Entity, (∃ e : Entity, ((«조정안작성» w e c) ∧ Sym.«행위자» w e x ∧ (Sym.evaluative2 "조정절차 개시일부터 60일 이내" "L000794.A91_4.P3" w a e))))
+    act := fun w (x, a, k, e) => (∃ c : Entity, (∃ e : Entity, ((«조정안작성» w e c) ∧ Sym.«행위자» w e x ∧ («처리기한□» (.period { days := 60 }) w a e))))
     --| 면제: 부득이한사정 (x 에 부득이한 사정이 있음), 처리기간연장 (사건 e 로 처리기간 g 이 한 차례 30일 범위에서 연장됨)
     exempt := fun w (x, a, k, e) => ((OT.evaluative "부득이한 사정이 있는 경우" "L000794.A91_4.P3" w x) ∧ («처리기간연장» w a e)) }
 
@@ -5434,7 +5431,7 @@ def A91_7.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 시청자이익저해 (시청자의 이익을 현저히 저해), 중단통보 (사건 e 로 개체 x 에게 방송 공급·송출 중단이 통보됨)
     cond := fun w (x, y, e, i) => ((OT.evaluative "시청자의 이익을 현저히 저해" "" w i) ∧ (∃ d : Entity, ((«중단통보» w d i) ∨ (OT.evaluative "시청자의 이익을 현저히 저해" "" w i))))
     --| 행위: 유지재개명령 (x 가 사건 e 로 y 에게 방송프로그램·채널 공급·송출을 유지하거나 재개할 것을 명령)
-    act := fun w (x, y, e, i) => (∃ e2 c : Entity, ((«유지재개명령» w e2 y) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 c ∧ («기한이내30일» w c)))
+    act := fun w (x, y, e, i) => (∃ e2 c : Entity, ((«유지재개명령» w e2 y) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 c ∧ («기한이내□» (.period { days := 30 }) w c)))
     --| 면제: 방송프로그램채널 (x 는 방송프로그램 또는 채널)
     exempt := fun w (x, y, e, i) => ¬ («방송프로그램채널» w i) }
 

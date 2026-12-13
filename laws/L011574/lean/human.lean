@@ -526,7 +526,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 발전계획 (x 는 군보건의료발전계획), 수립시행 (e 는 사건 e 로 개체 c 를 수립·시행하는 행위), 주기5년 (사건 e 가 5년 주기로 반복됨)
-    act := fun w (x, e) => (∃ e : Entity, ((«발전계획» w e) ∧ Sym.«행위자» w e x ∧ («수립시행» w e e) ∧ (Sym.evaluative2 "5년마다" "L011574.A6.P1" w e e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«발전계획» w e) ∧ Sym.«행위자» w e x ∧ («수립시행» w e e) ∧ (Quantity.span .le ({ years := 5 }) w e e))) }
 
 --| 군보건의료에 관한 법률 · L011574.A6.P2.I1 · 규범 N2 (obligation)
 def A6.N2 : NormB (Entity) :=
@@ -592,7 +592,7 @@ def A6.N7 : NormB (Entity × Entity) :=
     --| 조건: 발전계획 (x 는 군보건의료발전계획)
     cond := fun w (x, e) => («발전계획» w e)
     --| 행위: 시행계획 (x 는 군보건의료발전 시행계획), 수립시행 (e 는 사건 e 로 개체 c 를 수립·시행하는 행위), 주기5년 (사건 e 가 5년 주기로 반복됨)
-    act := fun w (x, e) => (∃ f : Entity, ((«시행계획» w f) ∧ Sym.«행위자» w f x ∧ («수립시행» w f f) ∧ (Sym.evaluative2 "5년마다" "L011574.A6.P1" w f f))) }
+    act := fun w (x, e) => (∃ f : Entity, ((«시행계획» w f) ∧ Sym.«행위자» w f x ∧ («수립시행» w f f) ∧ (Quantity.span .le ({ years := 5 }) w f f))) }
 
 --| 군보건의료에 관한 법률 · L011574.A6.P5 · 규범 N8 (obligation)
 def A6.N8 : NormB (Entity × Entity) :=

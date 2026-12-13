@@ -16,6 +16,8 @@ opaque «작성/1» : World → Entity → Prop
 opaque «지급» : World → Entity → Entity → Entity → Prop
 opaque «회의소집/1» : World → Entity → Prop
 
+opaque «출석□찬성» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «공유» : World → Entity → Prop
 
 opaque «상호» : World → Entity → Entity → Prop
@@ -96,8 +98,6 @@ opaque «회의소집» : World → Entity → Entity → Prop
 
 opaque «필요인정» : World → Entity → Entity → Prop
 
-opaque «3분의1이상» : World → Entity → Prop
-
 opaque «요청받음» : World → Entity → Entity → Prop
 
 opaque «정관» : World → Entity → Entity → Prop
@@ -109,8 +109,6 @@ opaque «재적과반수출석» : World → Entity → Entity → Prop
 opaque «출석과반수찬성» : World → Entity → Entity → Prop
 
 opaque «정관변경» : World → Entity → Prop
-
-opaque «출석3분의2찬성» : World → Entity → Entity → Prop
 
 opaque «의결» : World → Entity → Entity → Prop
 
@@ -334,7 +332,7 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 주체: 임시총회 (x 는 임시총회)
     subject := fun w (x, e) => («임시총회» w x)
     --| 조건: 필요인정 (x 가 회의소집이 필요하다고 인정하는 상태 (인정 주체는 회장)), 3분의1이상 (x 는 대의원 수의 3분의 1 이상을 이루는 집합), 회의소집요청 (사건 e 는 대의원 3분의 1 이상이 임시총회 회의소집을 요청하는 행위)
-    cond := fun w (x, e) => ((«필요인정» w e x) ∨ (∃ g : Entity, ((«3분의1이상» w g) ∧ («회의소집요청» w e x))))
+    cond := fun w (x, e) => ((«필요인정» w e x) ∨ (∃ g : Entity, ((Quantity.denotes w g (.bound .ge (.ratio (mkRat 1 3)))) ∧ («회의소집요청» w e x))))
     --| 행위: 회의소집 (사건 e 는 총회 회의를 소집하는 행위)
     act := fun w (x, e) => (∃ e2 : Entity, ((«회의소집/1» w e2) ∧ Sym.«행위자» w e2 x)) }
 
@@ -346,7 +344,7 @@ def A8.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 회장 (x 는 회장)
     subject := fun w (x, a, e) => («회장» w x)
     --| 조건: 대의원 (x 는 대의원), 요청받음 (사건 a 는 회장이 대의원으로부터 회의소집 요청을 받는 사건), 회의소집요청 (사건 e 는 대의원 3분의 1 이상이 임시총회 회의소집을 요청하는 행위), 15일이내 (사건 a 로부터 사건 e 까지의 기간이 15일 이내)
-    cond := fun w (x, a, e) => (∃ g : Entity, ((«대의원» w g) ∧ («요청받음» w a x) ∧ Sym.«행위자» w a g ∧ («회의소집요청» w a x) ∧ (Sym.evaluative2 "15일 이내" "L011575.A8.P3" w a e)))
+    cond := fun w (x, a, e) => (∃ g : Entity, ((«대의원» w g) ∧ («요청받음» w a x) ∧ Sym.«행위자» w a g ∧ («회의소집요청» w a x) ∧ (Quantity.span .le ({ days := 15 }) w a e)))
     --| 행위: 회의소집 (사건 e 는 총회 회의를 소집하는 행위)
     act := fun w (x, a, e) => (∃ e2 : Entity, ((«회의소집/1» w e2) ∧ Sym.«행위자» w e2 x)) }
 
@@ -362,7 +360,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 행위: 의결 (e 는 총회가 안건 c 를 의결하는 사건이다)
     act := fun w (e, c) => («의결» w e c)
     --| 면제: 정관변경 (a 는 정관의 변경 의결이다), 출석3분의2찬성 (e 의 의결에 출석 대의원 3분의 2 이상이 찬성했다)
-    exempt := fun w (e, c) => ((«정관변경» w c) ∧ ¬ («출석3분의2찬성» w e c)) }
+    exempt := fun w (e, c) => ((«정관변경» w c) ∧ ¬ («출석□찬성» (.ratio (mkRat 2 3)) w e c)) }
 
 --| 대한민국재향소방동우회법 · L011575.A10.P1 · 규범 N1 (obligation)
 --| 수범자 x 가 구체적으로 특정되지 않음

@@ -1,0 +1,529 @@
+{
+ "counts": {
+  "ordinal": 3,
+  "ref_unresolved": 2,
+  "typed": 27,
+  "typed_denotes": 11,
+  "typed_generic": 14,
+  "typed_span": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5급이상일반군무원",
+   "owner": "A6.N1",
+   "src": "L001626.A6.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "6급이하일반군무원",
+   "owner": "A6.N2",
+   "src": "L001626.A6.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제7조제2항각호해당",
+   "owner": "A7.N2",
+   "src": "L001626.A7.P2",
+   "status": "typed",
+   "stem": "□각호해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001626.A7.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제6호의2",
+   "owner": "A7.N4",
+   "ref": {
+    "item": 6,
+    "item_branch": 2
+   },
+   "src": "L001626.A7.P4",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제7호",
+   "owner": "A7.N4",
+   "ref": {
+    "item": 7
+   },
+   "src": "L001626.A7.P4",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A7.N4",
+   "src": "L001626.A7.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "6급이하일반군무원",
+   "owner": "A7_2.N2",
+   "src": "L001626.A7_2.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항에도불구",
+   "owner": "A8.N2",
+   "src": "L001626.A8.P2",
+   "status": "typed",
+   "stem": "□에도불구",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001626.A8.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ext",
+   "name": "국가공무원법33조5호",
+   "owner": "A27.N1",
+   "src": "L001626.A27",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001719.A33.I5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항사유",
+   "owner": "A28.N2",
+   "src": "L001626.A28.P2",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001626.A28.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "국가공무원법73조의3비위",
+   "owner": "A29.N1",
+   "src": "L001626.A29.P1",
+   "status": "typed",
+   "stem": "□비위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001719.A73_3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "기간3개월이내",
+   "owner": "A29.N3",
+   "src": "L001626.A29.P2",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "국가공무원법73조의3비위",
+   "owner": "A29.N5",
+   "src": "L001626.A29.P4",
+   "status": "typed",
+   "stem": "□비위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001719.A73_3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "정년60세",
+   "owner": "A31.N1",
+   "src": "L001626.A31",
+   "status": "typed",
+   "stem": "정년□",
+   "values": [
+    {
+     "t": "age",
+     "years": 60
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "통보기한10일",
+   "owner": "A33_2.N3",
+   "src": "L001626.A33_2.P2",
+   "status": "typed",
+   "stem": "통보기한□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제39조의2제1항징계위원회",
+   "owner": "A37_2.N2",
+   "src": "L001626.A37_2.P2",
+   "status": "typed",
+   "stem": "□징계위원회",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001626.A39_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제39조의2제1항징계위원회",
+   "owner": "A37_2.N3",
+   "src": "L001626.A37_2.P3",
+   "status": "typed",
+   "stem": "□징계위원회",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001626.A39_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "체납일경과5년",
+   "owner": "A37_2.N5",
+   "src": "L001626.A37_2.P5",
+   "status": "typed",
+   "stem": "체납일경과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1개월이상",
+   "owner": "A39.N4",
+   "src": "L001626.A39.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3개월이하",
+   "owner": "A39.N4",
+   "src": "L001626.A39.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1개월이상",
+   "owner": "A39.N7",
+   "src": "L001626.A39.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3개월이하",
+   "owner": "A39.N7",
+   "src": "L001626.A39.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기간30일이내",
+   "owner": "A40.N3",
+   "src": "L001626.A40.P3",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간30일범위",
+   "owner": "A40.N3",
+   "src": "L001626.A40.P3",
+   "status": "typed",
+   "stem": "기간□범위",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기간15일이내",
+   "owner": "A40.N4",
+   "src": "L001626.A40.P4",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 15,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "시효3개월이내재요구",
+   "owner": "A41.N2",
+   "src": "L001626.A41.P2",
+   "status": "typed",
+   "stem": "시효□재요구",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제15조",
+   "owner": "A45.N2",
+   "src": "L001626.A45.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001626.A15"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제18조",
+   "owner": "A45.N2",
+   "src": "L001626.A45.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001626.A18"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제30조",
+   "owner": "A45.N2",
+   "src": "L001626.A45.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001626.A30"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제31조",
+   "owner": "A45.N2",
+   "src": "L001626.A45.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001626.A31"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제32조",
+   "owner": "A45.N2",
+   "src": "L001626.A45.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001626.A32"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "잔여시효1개월미만",
+   "owner": "A41.P3",
+   "src": "L001626.A41.P3",
+   "status": "typed",
+   "stem": "잔여시효□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

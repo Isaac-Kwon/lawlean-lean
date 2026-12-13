@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013564
 open Lawlean Lawlean.Sym
 
-opaque T3nyeon : World → Entity → Prop
 opaque Gamsa1 : World → Entity → Prop
 opaque Gamsagyeolgwabogoyogu1 : World → Entity → Prop
 opaque Geonchukheogasincheong : World → Entity → Prop
@@ -118,8 +117,6 @@ opaque Haengwi : World → Entity → Prop
 opaque Gyeolgyeoksayu : World → Entity → Prop
 
 opaque Gongmuwongyeolgyeok : World → Entity → Prop
-
-opaque Haeim3nyeongyeonggwajeon : World → Entity → Prop
 
 opaque Immyeongdangsigyeolgyeok : World → Entity → Prop
 
@@ -505,7 +502,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     kind := .constitutive
     subject := fun w (x, e) => (Imwon1 w x)
     cond := fun w (x, e) => True
-    act := fun w (x, e) => ((Imgi w e x) ∧ (∃ auto7 : Entity, ((T3nyeon w auto7) ∧ (Gigan w e auto7)))) }
+    act := fun w (x, e) => ((Imgi w e x) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 3 })) ∧ (Gigan w e auto7)))) }
 
 def A7.N2 : NormB (Entity × Entity) :=
   { src := "L013564.A7.P1"
@@ -818,7 +815,8 @@ def A25.P1 : SanctionB :=
     subject := fun w x => (∃ n : Entity, ((Yusamyeongchingsayong w x n) ∧ (Gukriphanggongbakmulgwanmyeongching w n)))
     trigger := fun w x => (∃ n : Entity, (Sym.NormB.violatedBy A21.N1 w (x, n)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A23 : Deeming :=
   { src := "L013564.A23"

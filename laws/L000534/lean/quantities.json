@@ -1,0 +1,139 @@
+{
+ "counts": {
+  "typed": 7,
+  "typed_generic": 4,
+  "typed_span": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "6개월이내",
+   "owner": "A7.N2",
+   "src": "L000534.A7.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "6개월이내계속",
+   "owner": "A9.N1",
+   "src": "L000534.A9.P1",
+   "status": "typed",
+   "stem": "□계속",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3년이내",
+   "owner": "A9.N2",
+   "src": "L000534.A9.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "3개월이내",
+   "owner": "A9_3.N2",
+   "src": "L000534.A9_3.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제14조2항처분",
+   "owner": "A14_4.N1",
+   "src": "L000534.A14_4",
+   "status": "typed",
+   "stem": "□처분",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000534.A14.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항요청",
+   "owner": "A14_7.N2",
+   "src": "L000534.A14_7.P2",
+   "status": "typed",
+   "stem": "□요청",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000534.A14_7.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조1호금융기관",
+   "owner": "A14_8",
+   "src": "L000534.A14_8",
+   "status": "typed",
+   "stem": "□금융기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000534.A2.I1"
+    }
+   ]
+  }
+ ]
+}

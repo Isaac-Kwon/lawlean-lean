@@ -17,6 +17,9 @@ opaque «자장작동지뢰» : World → Entity → Prop
 opaque «장치결합/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «탐지작업» : World → Entity → Entity → Prop
 
+opaque «□요건미비» : Quantity.Value → World → Entity → Prop
+opaque «제4□위반» : Quantity.Value → World → Entity → Prop
+
 opaque «목적규정» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
@@ -106,8 +109,6 @@ opaque «경계표지» : World → Entity → Prop
 
 opaque «지뢰설치» : World → Entity → Entity → Prop
 
-opaque «제3조3호요건미비» : World → Entity → Prop
-
 opaque «감시접근차단조치» : World → Entity → Entity → Prop
 
 opaque «단서면제요건» : World → Entity → Entity → Prop
@@ -159,8 +160,6 @@ opaque «유기징역» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «금지무기사용» : World → Entity → Prop
-
-opaque «제4제5조위반» : World → Entity → Prop
 
 opaque «살해» : World → Entity → Entity → Prop
 
@@ -264,7 +263,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 군부대장 (x 는 군부대의 장), 관할 (x (법원) 는 사건 y 를 관할한다)
     subject := fun w (x, w', z) => ((«군부대장» w x) ∧ («관할» w x z))
     --| 조건: 지뢰설치 (x 가 지뢰 w 를 설치한다), 대인지뢰 (사람이 접근·접촉하면 폭발하여 사람을 죽이거나 다치게 할 목적으로 만들어진 지뢰), 원격투발지뢰 (야포·유도탄·로켓·박격포 등으로 500미터 이상 떨어진 곳으로 쏘거나 항공기에서 떨어뜨리는 지뢰), 제3조3호요건미비 (w 는 제3조제3호 각 목의 요건을 갖추지 아니한 지뢰이다)
-    cond := fun w (x, w', z) => ((«지뢰설치» w z w') ∧ («대인지뢰» w w') ∧ ¬ («원격투발지뢰» w w') ∧ («제3조3호요건미비» w w'))
+    cond := fun w (x, w', z) => ((«지뢰설치» w z w') ∧ («대인지뢰» w w') ∧ ¬ («원격투발지뢰» w w') ∧ («□요건미비» (.ref "L009475.A3.I3") w w'))
     --| 행위: 감시접근차단조치 (e 는 지뢰 설치지역 z 에 민간인이 접근할 수 없도록 하는 감시 및 접근 차단 조치이다)
     act := fun w (x, w', z) => (∃ e : Entity, ((«감시접근차단조치» w e z) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z))
     --| 면제: 단서면제요건 (지뢰 w 의 파편 각도가 수평각 90도 이하, 사용시간 72시간 이내, 설치지역 z 가 설치 군부대와 붙어 있다)
@@ -370,7 +369,7 @@ def A10.N2 : NormB (Entity × Entity) :=
   { src := "L009475.A10.P1.I1"
     kind := .obligation
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 금지무기사용 (x 는 제3조에 따라 사용이 금지되는 무기를 사용하는 행위), 제4제5조위반 (x 가 제4조 또는 제5조를 위반하는 행위)
-    subject := fun w (x, p) => ((«사람» w x) ∧ ((«금지무기사용» w x) ∨ («제4제5조위반» w x)))
+    subject := fun w (x, p) => ((«사람» w x) ∧ ((«금지무기사용» w x) ∨ («제4□위반» (.ref "L009475.A5") w x)))
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 살해 (사건 e 로 사람 p 를 죽임)
     cond := fun w (x, p) => ((«사람» w p) ∧ («살해» w x p))
     --| 행위: 사형 (x 는 사형), 형 (x 는 형 (형법 제41조의 형의 종류))
@@ -381,7 +380,7 @@ def A10.N3 : NormB (Entity × Entity) :=
   { src := "L009475.A10.P1.I2"
     kind := .obligation
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 금지무기사용 (x 는 제3조에 따라 사용이 금지되는 무기를 사용하는 행위), 제4제5조위반 (x 가 제4조 또는 제5조를 위반하는 행위)
-    subject := fun w (x, p) => ((«사람» w x) ∧ ((«금지무기사용» w x) ∨ («제4제5조위반» w x)))
+    subject := fun w (x, p) => ((«사람» w x) ∧ ((«금지무기사용» w x) ∨ («제4□위반» (.ref "L009475.A5") w x)))
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 상해사망 (사건 e 의 상해로 사람 p 가 사망에 이름)
     cond := fun w (x, p) => ((«사람» w p) ∧ («상해사망» w x p))
     --| 행위: 유기징역 (x 는 유기징역)
@@ -393,7 +392,7 @@ def A10.N4 : NormB (Entity × Entity) :=
   { src := "L009475.A10.P1.I3"
     kind := .obligation
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 금지무기사용 (x 는 제3조에 따라 사용이 금지되는 무기를 사용하는 행위), 제4제5조위반 (x 가 제4조 또는 제5조를 위반하는 행위)
-    subject := fun w (x, p) => ((«사람» w x) ∧ ((«금지무기사용» w x) ∨ («제4제5조위반» w x)))
+    subject := fun w (x, p) => ((«사람» w x) ∧ ((«금지무기사용» w x) ∨ («제4□위반» (.ref "L009475.A5") w x)))
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 상해 (사건 e 로 사람 p 의 신체를 다치게 함)
     cond := fun w (x, p) => ((«사람» w p) ∧ («상해» w x p))
     --| 행위: 징역 (x 는 징역)

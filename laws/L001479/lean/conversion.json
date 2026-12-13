@@ -1,8 +1,24 @@
 {
  "entries": [
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
+   "ident": "QDaesang",
+   "term": "<<□대상>>"
+  },
+  {
+   "ident": "QSeongeo",
+   "term": "<<□선거>>"
+  },
+  {
+   "ident": "QJeolcha",
+   "term": "<<□절차>>"
+  },
+  {
+   "ident": "QJugi",
+   "term": "<<□주기>>"
+  },
+  {
+   "ident": "QHoewon",
+   "term": "<<□회원>>"
   },
   {
    "ident": "Gaip",
@@ -73,8 +89,8 @@
    "term": "<<개선요구대상/1>>"
   },
   {
-   "ident": "Gaehoeil10iljeon",
-   "term": "<<개회일10일전>>"
+   "ident": "GaehoeilQJeon",
+   "term": "<<개회일□전>>"
   },
   {
    "ident": "Geobu",
@@ -201,12 +217,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan15ilinae",
-   "term": "<<기간15일이내>>"
-  },
-  {
-   "ident": "Gigan3nyeon",
-   "term": "<<기간3년>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigwan",
@@ -335,10 +347,6 @@
   {
    "ident": "Deunggibugongbupyosi",
    "term": "<<등기부공부표시>>"
-  },
-  {
-   "ident": "Maenyeon1hoe",
-   "term": "<<매년1회>>"
   },
   {
    "ident": "Maechuljaryo",
@@ -837,8 +845,8 @@
    "term": "<<수9>>"
   },
   {
-   "ident": "Suipgeumaek10eokisang",
-   "term": "<<수입금액10억이상>>"
+   "ident": "SuipgeumaekQ",
+   "term": "<<수입금액□>>"
   },
   {
    "ident": "Seungin",
@@ -963,6 +971,10 @@
   {
    "ident": "Yoguil1",
    "term": "<<요구일/1>>"
+  },
+  {
+   "ident": "YoguilQ",
+   "term": "<<요구일□>>"
   },
   {
    "ident": "Wiban",
@@ -1193,8 +1205,8 @@
    "term": "<<재적정원>>"
   },
   {
-   "ident": "Jaejeokjeongwon3bunui1dongui",
-   "term": "<<재적정원3분의1동의>>"
+   "ident": "JaejeokjeongwonQDongui",
+   "term": "<<재적정원□동의>>"
   },
   {
    "ident": "Jeonimja",
@@ -1293,6 +1305,10 @@
    "term": "<<정수최소>>"
   },
   {
+   "ident": "JeongwonQGyeolwon",
+   "term": "<<정원□결원>>"
+  },
+  {
    "ident": "Jeongwongyeolwon",
    "term": "<<정원결원>>"
   },
@@ -1315,26 +1331,6 @@
   {
    "ident": "Jeonghoewongwonrijehan",
    "term": "<<정회원권리제한>>"
-  },
-  {
-   "ident": "Je10joje3hangdaesang",
-   "term": "<<제10조제3항대상>>"
-  },
-  {
-   "ident": "Je10joje3hanghoewon",
-   "term": "<<제10조제3항회원>>"
-  },
-  {
-   "ident": "Je22joseongeo",
-   "term": "<<제22조선거>>"
-  },
-  {
-   "ident": "Je6jojeolcha",
-   "term": "<<제6조절차>>"
-  },
-  {
-   "ident": "Je8jojeolcha",
-   "term": "<<제8조절차>>"
   },
   {
    "ident": "Jegong",
@@ -1411,10 +1407,6 @@
   {
    "ident": "Junyongdaesang",
    "term": "<<준용대상>>"
-  },
-  {
-   "ident": "Junyongje28jo",
-   "term": "<<준용제28조>>"
   },
   {
    "ident": "Junyonghaeimgyujeong",

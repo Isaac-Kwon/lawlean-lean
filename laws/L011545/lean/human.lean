@@ -15,7 +15,6 @@ opaque «공동상속인» : World → Entity → Prop
 opaque «관련» : World → Entity → Entity → Prop
 opaque «관련사건» : World → Entity → Prop
 opaque «국내법관할» : World → Entity → Prop
-opaque «기본원칙제2조» : World → Entity → Prop
 opaque «기여분/1» : World → Entity → Prop
 opaque «기여분공제상속재산/1» : World → Entity → Prop
 opaque «기여자» : World → Entity → Prop
@@ -41,8 +40,6 @@ opaque «이해관계인» : World → Entity → Prop
 opaque «재산관리인/1» : World → Entity → Prop
 opaque «재산소재지가정법원전속/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
-opaque «제1항사유취소» : World → Entity → Prop
-opaque «제N1조대상» : World → Entity → Prop
 opaque «제기» : World → Entity → Prop
 opaque «참작» : World → Entity → Entity → Prop
 opaque «친족/1» : World → Entity → Prop
@@ -54,6 +51,11 @@ opaque «허가신청/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Entity → Prop
 opaque «협조요청을받은자» : World → Entity → Prop
 opaque «효력유지행위/1» : World → Entity → Prop
+
+opaque «□사유취소» : Quantity.Value → World → Entity → Prop
+opaque «기본원칙□» : Quantity.Value → World → Entity → Prop
+opaque «제N□대상» : Quantity.Value → World → Entity → Prop
+opaque «제기기간□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «법률» : World → Entity → Prop
 
@@ -180,8 +182,6 @@ opaque «혼인중출생자» : World → Entity → Entity → Prop
 opaque «가족관계미기록» : World → Entity → Entity → Prop
 
 opaque «친생자관계존재확인소제기권한» : World → Entity → Entity → Prop
-
-opaque «제기기간2년» : World → Entity → Entity → Prop
 
 opaque «친생자관계존재확인소제기» : World → Entity → Prop
 
@@ -718,7 +718,7 @@ def A4.N3 : NormB (Entity × Entity) :=
     --| 조건: 사건 (x 는 소송·수사 사건), 관할규정 (x 는 국내법의 관할 규정)
     cond := fun w (x, i) => ((«사건» w i) ∧ (∃ auto9 : Entity, ((«국내법관할» w auto9) ∧ («관할규정» w auto9))))
     --| 행위: 고려 (x 가 대상 y 를 고려함), 취지 (제1항의 취지)
-    act := fun w (x, i) => (∃ c : Entity, ((«참작» w x c) ∧ (∃ auto10 : Entity, ((OT.evaluative "제1항의 취지" "L011545.A4.P2" w auto10) ∧ («고려» w x auto10))) ∧ (∃ auto11 : Entity, ((«기본원칙제2조» w auto11) ∧ («고려» w x auto11))))) }
+    act := fun w (x, i) => (∃ c : Entity, ((«참작» w x c) ∧ (∃ auto10 : Entity, ((OT.evaluative "제1항의 취지" "L011545.A4.P2" w auto10) ∧ («고려» w x auto10))) ∧ (∃ auto11 : Entity, ((«기본원칙□» (.ref "L011545.A2") w auto11) ∧ («고려» w x auto11))))) }
 
 --| 남북 주민 사이의 가족관계와 상속 등에 관한 특례법 · L011545.A4.P3 · 규범 N4 (permission)
 def A4.N4 : NormB (Entity × Entity × Entity) :=
@@ -839,9 +839,9 @@ def A8.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 장애사유소멸 (사유 s 로 인해 소의 제기 장애가 없어진 시점 a)
     cond := fun w (x, a, e) => (Sym.evaluative2 "소의 제기에 장애사유가 없어진 날" "L011545.A9.P2" w a e)
     --| 행위: 친생자관계존재확인소제기 (e 는 친생자관계존재확인의 소를 제기하는 사건이다), 제기기간2년 (사건 e 가 장애사유 소멸일 a 로부터 2년 내에 이루어졌다)
-    act := fun w (x, a, e) => (∃ f : Entity, ((«친생자관계존재확인소제기» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f a ∧ («제기기간2년» w f e)))
+    act := fun w (x, a, e) => (∃ f : Entity, ((«친생자관계존재확인소제기» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f a ∧ («제기기간□» (.period { years := 2 }) w f e)))
     --| 면제: 제기기간2년 (사건 e 가 장애사유 소멸일 a 로부터 2년 내에 이루어졌다)
-    exempt := fun w (x, a, e) => (∃ f : Entity, ¬ («제기기간2년» w f e)) }
+    exempt := fun w (x, a, e) => (∃ f : Entity, ¬ («제기기간□» (.period { years := 2 }) w f e)) }
 
 --| 남북 주민 사이의 가족관계와 상속 등에 관한 특례법 · L011545.A9.P1 · 규범 N1 (permission)
 --| 주체는 북한주민 본인, 직계비속, 법정대리인으로 확장됨 (직계비속관계·법정대리관계 별도)
@@ -863,7 +863,7 @@ def A9.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 혼인외출생자 (x 는 혼인 외의 자(子)로 출생한 사람), 북한주민 (x 는 북한지역에 거주하는 주민)
     subject := fun w (x, y, s, a) => ((«혼인외출생자» w x) ∧ («북한주민» w x))
     --| 조건: 장애사유소멸 (사유 s 로 인해 소의 제기 장애가 없어진 시점 a)
-    cond := fun w (x, y, s, a) => ((Sym.evaluative2 "소의 제기에 장애사유가 없어진 날" "L011545.A9.P2" w s a) ∧ («제N1조대상» w x))
+    cond := fun w (x, y, s, a) => ((Sym.evaluative2 "소의 제기에 장애사유가 없어진 날" "L011545.A9.P2" w s a) ∧ («제N□대상» (.ref "L011545.A1") w x))
     --| 행위: 인지청구소 (e 는 인지청구의 소를 제기하는 사건), 제소기한 (사건 a 로부터 e 가 2년 내에 이루어짐)
     act := fun w (x, y, s, a) => (∃ e : Entity, ((«인지청구소» w e) ∧ Sym.«행위자» w e x ∧ (Sym.timely "장애사유가 없어진 날부터 2년 내" "L011545.A9.P2" w a e)))
     --| 면제: -
@@ -923,7 +923,7 @@ def A10.N5 : NormB (Entity) :=
     --| 주체: 실종선고취소 (x 에 대한 실종선고가 취소됨)
     subject := fun w a => («실종선고취소» w a)
     --| 조건: -
-    cond := fun w a => («제1항사유취소» w a)
+    cond := fun w a => («□사유취소» (.ref "L011545.A10.P1") w a)
     --| 행위: 효력유지행위 (행위 a 는 실종선고 취소와 무관하게 효력을 유지함)
     act := fun w a => («효력유지행위/1» w a) }
 
@@ -1377,7 +1377,8 @@ def A23.P1.I1 : SanctionB :=
     --| 부과 요건: 신고위반 (x 가 사건 e 로 법정 기간 내 신고를 하지 않거나 거짓 신고를 함)
     trigger := fun w x => (∃ e : Entity, («신고위반» w x e))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 남북 주민 사이의 가족관계와 상속 등에 관한 특례법 · L011545.A23.P1.I2 · 과태료 (필수, 법무부장관)
 def A23.P1.I2 : SanctionB :=
@@ -1387,7 +1388,8 @@ def A23.P1.I2 : SanctionB :=
     --| 부과 요건: 재산목록위반 (x 가 재산목록을 작성·보존하지 않거나 거짓으로 작성함)
     trigger := fun w x => (∃ e : Entity, («재산목록위반» w x e))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 남북 주민 사이의 가족관계와 상속 등에 관한 특례법 · L011545.A23.P1.I3 · 과태료 (필수, 법무부장관)
 def A23.P1.I3 : SanctionB :=
@@ -1397,7 +1399,8 @@ def A23.P1.I3 : SanctionB :=
     --| 부과 요건: 변동신고위반 (x 가 상속·유증재산등 변동 사항을 신고하지 않거나 거짓 신고함)
     trigger := fun w x => (∃ e : Entity, («변동신고위반» w x e))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 남북 주민 사이의 가족관계와 상속 등에 관한 특례법 · L011545.A23.P1.I4 · 과태료 (필수, 법무부장관)
 def A23.P1.I4 : SanctionB :=
@@ -1407,7 +1410,8 @@ def A23.P1.I4 : SanctionB :=
     --| 부과 요건: 조치명령불이행 (x 가 법무부장관의 조치명령에 따르지 않음)
     trigger := fun w x => (∃ e : Entity, («조치명령불이행» w x e))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 남북 주민 사이의 가족관계와 상속 등에 관한 특례법 · L011545 · 간주 «상속재산반환청구»
 def A10.P5 : Deeming :=

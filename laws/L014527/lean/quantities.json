@@ -1,0 +1,36 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제29에서31외",
+   "owner": "A4.N2",
+   "reason": "digits not understood: '31'",
+   "src": "L014527.A4.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "위반행위제29조",
+   "owner": "A30.N1",
+   "src": "L014527.A30",
+   "status": "typed",
+   "stem": "위반행위□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014527.A29"
+    }
+   ]
+  }
+ ]
+}

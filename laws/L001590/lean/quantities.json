@@ -1,0 +1,243 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ref_unresolved": 2,
+  "typed": 10,
+  "typed_denotes": 1,
+  "typed_generic": 6,
+  "typed_span": 3
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ]
+   ],
+   "id": "A30.P3",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L001590.A30.P3",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "기한15일",
+   "owner": "A7.N1",
+   "src": "L001590.A7.P1",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "days": 15,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 3,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "목적물등수령일후60일초과지급",
+   "owner": "A11.N4",
+   "src": "L001590.A11.P4",
+   "status": "typed",
+   "stem": "목적물등수령일후□지급",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항단서요구",
+   "owner": "A12_3.N2",
+   "src": "L001590.A12_3.P2",
+   "status": "typed",
+   "stem": "□단서요구",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001590.A12_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기한15일이내",
+   "owner": "A15.N1",
+   "src": "L001590.A15.P1",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 15,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기한60일이내",
+   "owner": "A15.N2",
+   "src": "L001590.A15.P2",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3조5항우선",
+   "owner": "A20.N2",
+   "src": "L001590.A20.P2",
+   "status": "typed",
+   "stem": "□우선",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001590.A3.P5"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "끝난날부터3년이내",
+   "owner": "A23.N1",
+   "src": "L001590.A23.P1",
+   "status": "typed",
+   "stem": "끝난날부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A24.N9",
+   "src": "L001590.A24.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제90조및제91조",
+   "owner": "A24_10.N1",
+   "ref": {
+    "art": 90
+   },
+   "src": "L001590.A24_10",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "통지후1개월",
+   "owner": "A25_4.N4",
+   "src": "L001590.A25_4.P4",
+   "status": "typed",
+   "stem": "통지후□",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "통지후10일이내",
+   "owner": "A25_5.N3",
+   "src": "L001590.A25_5.P2",
+   "status": "typed",
+   "stem": "통지후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "독점규제제45조1항6호",
+   "owner": "A28.N1",
+   "ref": {
+    "art": 45,
+    "item": 6,
+    "para": 1
+   },
+   "src": "L001590.A28",
+   "status": "ref_unresolved"
+  }
+ ]
+}

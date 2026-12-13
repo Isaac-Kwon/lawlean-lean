@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010162
 open Lawlean Lawlean.Sym
 
-opaque «10일이내» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «7명이내» : World → Entity → Prop
 opaque «가볍다고인정» : World → Entity → Entity → Prop
 opaque «감면조정/1» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
@@ -116,7 +113,6 @@ opaque «근무실적우수» : World → Entity → Prop
 opaque «금액» : World → Entity → Prop
 opaque «금연구역규정위반자» : World → Entity → Prop
 opaque «금품운반/1» : World → Entity → Prop
-opaque «기간10년이내» : World → Entity → Prop
 opaque «기간대체/3» : World → Entity → Entity → Entity → Prop
 opaque «기념사업을위한필요» : World → Entity → Entity → Prop
 opaque «기반시설지원/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -127,7 +123,6 @@ opaque «기술지원요청/1» : World → Entity → Prop
 opaque «기준이하미처리/1» : World → Entity → Prop
 opaque «기준절차» : World → Entity → Prop
 opaque «기초조사/1» : World → Entity → Prop
-opaque «기한7일이내» : World → Entity → Prop
 opaque «기후에너지환경부장관권한/1» : World → Entity → Prop
 opaque «납부» : World → Entity → Prop
 opaque «노동조합추천» : World → Entity → Prop
@@ -142,7 +137,6 @@ opaque «누설/1» : World → Entity → Prop
 opaque «다른법률의결정의제계획» : World → Entity → Entity → Prop
 opaque «다른산업균형» : World → Entity → Prop
 opaque «다수» : World → Entity → Prop
-opaque «다음회계연도시작1개월전/1» : World → Entity → Prop
 opaque «단체의장» : World → Entity → Prop
 opaque «대상자» : World → Entity → Entity → Prop
 opaque «대체» : World → Entity → Entity → Prop
@@ -233,7 +227,6 @@ opaque «비상사태/1» : World → Entity → Prop
 opaque «빗물이용시설» : World → Entity → Prop
 opaque «빗물이용시설미설치운영자» : World → Entity → Prop
 opaque «사건인계/1» : World → Entity → Prop
-opaque «사립학교법제40조적용» : World → Entity → Prop
 opaque «사무원직무거부유기자» : World → Entity → Prop
 opaque «사무처리기관» : World → Entity → Entity → Prop
 opaque «사업시행/1» : World → Entity → Prop
@@ -424,7 +417,6 @@ opaque «자» : World → Entity → Prop
 opaque «자격충족» : World → Entity → Prop
 opaque «자금보조융자알선/1» : World → Entity → Prop
 opaque «자금지원/1» : World → Entity → Prop
-opaque «자동차관리법제47조제1항제2항권한» : World → Entity → Prop
 opaque «자동차등록자» : World → Entity → Prop
 opaque «자동차신규변경이전등록» : World → Entity → Entity → Prop
 opaque «자료제공요청/1» : World → Entity → Prop
@@ -460,10 +452,6 @@ opaque «정하다/1» : World → Entity → Prop
 opaque «정하다/2» : World → Entity → Entity → Prop
 opaque «정할수있음» : World → Entity → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
-opaque «제198조위반» : World → Entity → Prop
-opaque «제1항에따름» : World → Entity → Prop
-opaque «제2항통보» : World → Entity → Prop
-opaque «제355조제3항위반» : World → Entity → Entity → Prop
 opaque «제4조제1항제1호학교» : World → Entity → Prop
 opaque «제4조제2항제2호해당» : World → Entity → Prop
 opaque «제4조제3항제1호학교» : World → Entity → Prop
@@ -516,7 +504,6 @@ opaque «중앙노동위원회위원장» : World → Entity → Prop
 opaque «중앙도시계획위원회» : World → Entity → Prop
 opaque «증표제시/1» : World → Entity → Prop
 opaque «지급/1» : World → Entity → Prop
-opaque «지방공기업법제49조제3항» : World → Entity → Prop
 opaque «지방노동위원회위원장» : World → Entity → Prop
 opaque «지방도시계획위원회심의/3» : World → Entity → Entity → Entity → Prop
 opaque «지방산지관리위원회» : World → Entity → Prop
@@ -673,6 +660,37 @@ opaque «효력» : World → Entity → Prop
 opaque «휴대사용» : World → Entity → Prop
 opaque «흑우반출제한위반자» : World → Entity → Prop
 opaque «흑우수정란정액반출위반자» : World → Entity → Prop
+
+opaque «□□권한» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□□적용» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□에따름» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□위반/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□자» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□적용배제» : Quantity.Value → World → Entity → Prop
+opaque «□제한위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□조치필요» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□처리절차적용» : Quantity.Value → World → Entity → Prop
+opaque «□청구» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□통보» : Quantity.Value → World → Entity → Prop
+opaque «공포전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간□단위» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «다음회계연도시작□전» : Quantity.Value → World → Entity → Prop
+opaque «변경일후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «부지사□국가공무원임명» : Quantity.Value → World → Entity → Prop
+opaque «선거구읍면동□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «재적□의결» : Quantity.Value → World → Entity → Entity → Prop
+opaque «정년□» : Quantity.Value → World → Entity → Prop
+opaque «지체없이□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «찬성□» : Quantity.Value → World → Entity → Prop
+opaque «행정시□» : Quantity.Value → World → Entity → Prop
+opaque «후보자등록신청개시일과거□» : Quantity.Value → World → Entity → Prop
 
 opaque «살림» : World → Entity → Prop
 
@@ -1038,13 +1056,7 @@ opaque «서명받음» : World → Entity → Entity → Entity → Prop
 
 opaque «행정시수충분» : World → Entity → Prop
 
-opaque «행정시2개» : World → Entity → Prop
-
-opaque «제1항청구» : World → Entity → Entity → Prop
-
 opaque «도의회의원» : World → Entity → Prop
-
-opaque «선거구읍면동3개이상» : World → Entity → Prop
 
 opaque «도지사에대한청구» : World → Entity → Prop
 
@@ -1178,8 +1190,6 @@ opaque «직속기관사업소출장소설치요건» : World → Entity → Pro
 
 opaque «하부행정기구설치» : World → Entity → Prop
 
-opaque «부지사1명국가공무원임명» : World → Entity → Prop
-
 opaque «국가공무원두지않음» : World → Entity → Entity → Prop
 
 opaque «국가공무원두기예외» : World → Entity → Entity → Prop
@@ -1219,8 +1229,6 @@ opaque «승진명부작성방법변경» : World → Entity → Entity → Prop
 opaque «심의마침» : World → Entity → Entity → Prop
 
 opaque «변경적용» : World → Entity → Entity → Prop
-
-opaque «변경일후1년» : World → Entity → Entity → Prop
 
 opaque «직위분류제실시» : World → Entity → Entity → Prop
 
@@ -1436,15 +1444,11 @@ opaque «피선거권» : World → Entity → Prop
 
 opaque «정당당원» : World → Entity → Entity → Prop
 
-opaque «후보자등록신청개시일과거1년» : World → Entity → Prop
-
 opaque «경력» : World → Entity → Entity → Prop
 
 opaque «교육경력» : World → Entity → Prop
 
 opaque «교육행정경력» : World → Entity → Prop
-
-opaque «5년이상» : World → Entity → Prop
 
 opaque «선거권» : World → Entity → Prop
 
@@ -1542,8 +1546,6 @@ opaque «증감되다» : World → Entity → Prop
 
 opaque «지원하다» : World → Entity → Entity → Entity → Prop
 
-opaque «지방교육재정교부금법제11조» : World → Prop
-
 opaque «교육비특별회계» : World → Entity → Prop
 
 opaque «일반회계예산» : World → Entity → Prop
@@ -1573,10 +1575,6 @@ def «교육부장관한도액».delegated : Delegated Unit :=
 opaque «한도초과» : World → Entity → Entity → Prop
 
 opaque «재적의원과반수출석» : World → Entity → Prop
-
-opaque «지방자치법제139조1항적용» : World → Entity → Prop
-
-opaque «지방재정법제11조적용» : World → Entity → Prop
 
 opaque «교육재정준용» : World → Entity → Entity → Prop
 
@@ -1954,8 +1952,6 @@ opaque «면직사건» : World → Entity → Entity → Prop
 
 opaque «정년» : World → Entity → Entity → Prop
 
-opaque «정년60세» : World → Entity → Prop
-
 opaque «징계의결» : World → Entity → Entity → Prop
 
 opaque «징계처분» : World → Entity → Entity → Prop
@@ -2030,8 +2026,6 @@ opaque «한도초과경우» : World → Entity → Prop
 
 opaque «재적과반출석» : World → Entity → Prop
 
-opaque «찬성3분의2» : World → Entity → Prop
-
 opaque «대통령령한도액» : World → Entity → Prop
 def «대통령령한도액».delegated : Delegated Unit :=
   { src := "L001652.A11.P2", instrument := "대통령령", what := "지방재정법 제11조제2항의 지방채 발행 한도액" }
@@ -2065,8 +2059,6 @@ opaque «독립성존중» : World → Entity → Entity → Prop
 opaque «도조례구성운영필요사항» : World → Entity → Prop
 def «도조례구성운영필요사항».delegated : Delegated Unit :=
   { src := "L010162.A131.P9", instrument := "도조례", what := "감사위원회 및 선정ㆍ추천위원회의 구성ㆍ운영 등 필요 사항" }
-
-opaque «임기3년» : World → Entity → Prop
 
 opaque «직무대행» : World → Entity → Entity → Prop
 
@@ -2185,8 +2177,6 @@ opaque «선출직» : World → Entity → Prop
 opaque «감사대상기관임직원» : World → Entity → Prop
 
 opaque «정치운동금지위반» : World → Entity → Prop
-
-opaque «재적3분의2의결» : World → Entity → Entity → Prop
 
 opaque «감사위원장» : World → Entity → Prop
 
@@ -2493,10 +2483,6 @@ opaque «공공시설귀속» : World → Entity → Entity → Prop
 opaque «생활근거상실» : World → Entity → Prop
 
 opaque «이주대책» : World → Entity → Entity → Prop
-
-opaque «산업입지법26조준용» : World → Entity → Prop
-
-opaque «공익사업법78조준용» : World → Entity → Prop
 
 opaque «개발사업지구투자» : World → Entity → Entity → Prop
 
@@ -2870,8 +2856,6 @@ opaque «사업계획서» : World → Entity → Prop
 
 opaque «예산서» : World → Entity → Prop
 
-opaque «다음회계연도시작1개월전» : World → Entity → Entity → Prop
-
 opaque «작성» : World → Entity → Entity → Prop
 
 opaque «대통령령사항» : World → Entity → Prop
@@ -3066,13 +3050,9 @@ opaque «지방출입국관서장» : World → Entity → Prop
 
 opaque «체류실태조사» : World → Entity → Prop
 
-opaque «출입국관리법81조적용» : World → Entity → Prop
-
 opaque «체류지역확대허가미수» : World → Entity → Prop
 
 opaque «다른지역이동» : World → Entity → Prop
-
-opaque «출입국관리법46조1항1호처리절차적용» : World → Entity → Prop
 
 opaque «위반한자» : World → Entity → Prop
 
@@ -3293,8 +3273,6 @@ opaque «국제학교설립승인» : World → Entity → Entity → Prop
 opaque «위탁승인» : World → Entity → Entity → Prop
 
 opaque «위탁가능자» : World → Entity → Prop
-
-opaque «제225조제1호자» : World → Entity → Prop
 
 opaque «위탁운영국제학교» : World → Entity → Prop
 
@@ -3628,8 +3606,6 @@ opaque «규모기준변경» : World → Entity → Entity → Prop
 def «규모기준변경».delegated : Delegated Unit :=
   { src := "L010162.A257_2", instrument := "대통령령", what := "미술작품 설치 의무가 적용되는 건축물의 종류별 규모 기준을 달리 정함" }
 
-opaque «문화예술진흥법제9조제1항» : World → Entity → Prop
-
 opaque «노력하다» : World → Entity → Entity → Prop
 
 opaque «영상물등급위원회권한» : World → Entity → Prop
@@ -3891,8 +3867,6 @@ opaque «제주흑우» : World → Entity → Prop
 opaque «혈통보존필요» : World → Entity → Entity → Prop
 
 opaque «반출제한» : World → Entity → Entity → Prop
-
-opaque «제1항조치필요» : World → Entity → Entity → Prop
 
 opaque «관할구역밖» : World → Entity → Prop
 
@@ -4493,12 +4467,6 @@ opaque «원상회복명령» : World → Entity → Entity → Prop
 
 opaque «명령이행» : World → Entity → Entity → Prop
 
-opaque «제355조3항위반» : World → Entity → Entity → Prop
-
-opaque «제356조2항위반» : World → Entity → Entity → Prop
-
-opaque «제358조1항제한위반» : World → Entity → Entity → Prop
-
 opaque «행정대집행» : World → Entity → Entity → Prop
 
 opaque «원상회복방법기간사항» : World → Entity → Prop
@@ -4723,15 +4691,11 @@ opaque «통합물관리위원회자문» : World → Entity → Entity → Prop
 
 opaque «계획» : World → Entity → Prop
 
-opaque «기간10년단위» : World → Entity → Prop
-
 opaque «수자원부존특성» : World → Entity → Prop
 
 opaque «수자원개발이용실태» : World → Entity → Prop
 
 opaque «수자원보전관리계획» : World → Entity → Prop
-
-opaque «지하수법제6조의2» : World → Entity → Prop
 
 opaque «지하수» : World → Entity → Prop
 
@@ -4781,8 +4745,6 @@ opaque «지정지역염지하수행위» : World → Entity → Prop
 
 opaque «영업허가취소» : World → Entity → Prop
 
-opaque «지하수법10조1항사유» : World → Entity → Prop
-
 opaque «지하수법필수취소사유» : World → Entity → Prop
 
 opaque «취수량제한» : World → Entity → Entity → Prop
@@ -4820,8 +4782,6 @@ def «지정고시필요사항».delegated : Delegated Unit :=
   { src := "L010162.A382.P3", instrument := "도조례", what := "지하수자원 특별관리구역의 지정ㆍ고시와 관리계획 수립에 필요한 사항" }
 
 opaque «지하수보전지구» : World → Entity → Prop
-
-opaque «지하수법제12조13조적용» : World → Entity → Entity → Prop
 
 opaque «지하수법» : World → Entity → Entity → Prop
 
@@ -4891,8 +4851,6 @@ opaque «지하수원수대금부과대상» : World → Entity → Prop
 
 opaque «부과징수가능» : World → Entity → Entity → Prop
 
-opaque «지하수법30조의3적용배제» : World → Entity → Prop
-
 opaque «허가받은이용자» : World → Entity → Prop
 
 opaque «온천수이용자» : World → Entity → Prop
@@ -4914,8 +4872,6 @@ opaque «지하수관리특별회계» : World → Entity → Prop
 opaque «재원» : World → Entity → Entity → Prop
 
 opaque «지하수법적용배제» : World → Entity → Entity → Prop
-
-opaque «지하수법제30조의2» : World → Entity → Prop
 
 opaque «이행보증금» : World → Entity → Prop
 
@@ -5671,8 +5627,6 @@ opaque «위반» : World → Entity → Entity → Entity → Prop
 
 opaque «집단살상위급» : World → Entity → Prop
 
-opaque «제1항경우» : World → Entity → Prop
-
 opaque «준용위반» : World → Entity → Entity → Prop
 
 opaque «금전» : World → Entity → Prop
@@ -6051,7 +6005,7 @@ def «환경교육계획» : World → Entity → Prop :=
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A378.P1 · 정의 «통합물관리기본계획»
 def «통합물관리기본계획» : World → Entity → Prop :=
-  fun w c => ((«계획» w c) ∧ («기간10년단위» w c) ∧ (∃ auto1 : Entity, ((«수자원부존특성» w auto1) ∧ («포함» w c auto1))) ∧ (∃ auto2 : Entity, ((«수자원개발이용실태» w auto2) ∧ («포함» w c auto2))) ∧ (∃ auto3 : Entity, ((«수자원보전관리계획» w auto3) ∧ («포함» w c auto3))))
+  fun w c => ((«계획» w c) ∧ («기간□단위» (.period { years := 10 }) w c) ∧ (∃ auto1 : Entity, ((«수자원부존특성» w auto1) ∧ («포함» w c auto1))) ∧ (∃ auto2 : Entity, ((«수자원개발이용실태» w auto2) ∧ («포함» w c auto2))) ∧ (∃ auto3 : Entity, ((«수자원보전관리계획» w auto3) ∧ («포함» w c auto3))))
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A386.P1 · 정의 «빗물이용시설등»
 def «빗물이용시설등» : World → Entity → Prop :=
@@ -6416,7 +6370,7 @@ def A11.N3 : NormB (Entity × Entity) :=
     --| 조건: 행정시장 (x 는 행정시장), 임명 (사람 y 를 직위 x 에 임명함)
     cond := fun w (x, y) => ((«행정시장» w y) ∧ («임명» w x y))
     --| 행위: 임기 (x 의 임기가 기간 y 이다)
-    act := fun w (x, y) => (∃ auto21 : Entity, ((«2년» w auto21) ∧ («임기» w y auto21))) }
+    act := fun w (x, y) => (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.period { years := 2 })) ∧ («임기» w y auto21))) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A11.P3 · 규범 N4 (permission)
 def A11.N4 : NormB (Entity) :=
@@ -6425,7 +6379,7 @@ def A11.N4 : NormB (Entity) :=
     --| 주체: 행정시장 (x 는 행정시장)
     subject := fun w y => («행정시장» w y)
     --| 조건: 임기 (x 의 임기가 기간 y 이다)
-    cond := fun w y => (∃ auto22 : Entity, ((«2년» w auto22) ∧ («임기» w y auto22)))
+    cond := fun w y => (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.period { years := 2 })) ∧ («임기» w y auto22)))
     --| 행위: 연임가능 (x 는 연임할 수 있다)
     act := fun w y => («연임가능» w y) }
 
@@ -6722,7 +6676,7 @@ def A19.N3 : NormB (Entity × Entity) :=
     --| 주체: 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장)
     subject := fun w (x, y) => («관계중앙행정기관장» w x)
     --| 조건: -
-    cond := fun w (x, y) => ((«통보된내용» w y) ∧ («제2항통보» w y))
+    cond := fun w (x, y) => ((«통보된내용» w y) ∧ («□통보» (.ref "L010162.A19.P2") w y))
     --| 행위: 타당성 (x 는 통보된 내용의 타당성)
     act := fun w (x, y) => (∃ e : Entity, ((«검토» w e) ∧ Sym.«행위자» w e x ∧ (Sym.«대상» w e y ∧ («타당성» w y)))) }
 
@@ -6747,7 +6701,7 @@ def A19.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 검토결과 (x 는 관계 중앙행정기관의 장이 검토한 결과)
     cond := fun w (x, y, z) => ((«검토결과» w y) ∧ («검토기간경과» w y))
     --| 행위: 통보 (사건 e 는 감사결과 등을 알리는 통보), 지원위원회 (x 는 지원위원회)
-    act := fun w (x, y, z) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto33 : Entity, ((«지원위원회» w auto33) ∧ Sym.«상대방» w e auto33)) ∧ («기한7일이내» w e))) }
+    act := fun w (x, y, z) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto33 : Entity, ((«지원위원회» w auto33) ∧ Sym.«상대방» w e auto33)) ∧ («기한□» (.bound .le (.period { days := 7 })) w e))) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A19.P4 · 규범 N6 (obligation)
 def A19.N6 : NormB (Entity × Entity) :=
@@ -7119,11 +7073,11 @@ def A31.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 행정시 (x 는 행정시)
     subject := fun w (x, e, k) => («행정시» w x)
     --| 조건: 제1항청구 (사건 e 가 제1항에 따른 도교육감 대상 청구이다), 행정시수충분 (x 행정시 총수가 3개 이상이어서 2분의 1 이상 기준이 적용되는 상태)
-    cond := fun w (x, e, k) => ((«제1항청구» w e k) ∧ («행정시수충분» w x))
+    cond := fun w (x, e, k) => ((«□청구» (.ref "L010162.A31.P1") w e k) ∧ («행정시수충분» w x))
     --| 행위: 서명받음 (x 가 사건 e 에서 개체 y 의 서명을 받는다)
     act := fun w (x, e, k) => (∃ s : Entity, («서명받음» w x s k))
     --| 면제: 행정시2개 (x 행정시 전체의 수가 2개인 경우)
-    exempt := fun w (x, e, k) => («행정시2개» w x) }
+    exempt := fun w (x, e, k) => («행정시□» (.count 2 "개") w x) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A31.P3 · 규범 N3 (declaration)
 --| 제2항 요건을 따른다 (준용)
@@ -7145,11 +7099,11 @@ def A31.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 도의회의원 (x 는 비례대표 제외 도의회의원)
     subject := fun w (x, e, k) => («도의회의원» w x)
     --| 조건: 주민소환투표청구 (x 가 사건 e 에서 대상 y 에 대해 주민소환투표를 청구함), 선거구읍면동3개이상 (x 선거구 읍ㆍ면ㆍ동 전체의 수가 3개 이상)
-    cond := fun w (x, e, k) => ((«주민소환투표청구» w x e k) ∧ («선거구읍면동3개이상» w x))
+    cond := fun w (x, e, k) => ((«주민소환투표청구» w x e k) ∧ («선거구읍면동□» (.bound .ge (.count 3 "개")) w x))
     --| 행위: 서명받음 (x 가 사건 e 에서 개체 y 의 서명을 받는다)
     act := fun w (x, e, k) => (∃ s : Entity, («서명받음» w x s k))
     --| 면제: 행정시2개 (x 행정시 전체의 수가 2개인 경우)
-    exempt := fun w (x, e, k) => («행정시2개» w x) }
+    exempt := fun w (x, e, k) => («행정시□» (.count 2 "개") w x) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A32 · 규범 N1 (power)
 --| 준용 규정 적용 시 필요한 읽기 변경 포함
@@ -7411,7 +7365,7 @@ def A44.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, b) => («부지사» w b)
     --| 행위: 부지사1명국가공무원임명 (x 는 제주자치도 부지사 1명으로서 국가공무원으로 임명된다)
-    act := fun w (x, b) => («부지사1명국가공무원임명» w b) }
+    act := fun w (x, b) => («부지사□국가공무원임명» (.count 1 "명") w b) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A44.P3 · 규범 N3 (constitutive)
 --| 단서: 도지사가 필요하다고 인정하면 행정안전부장관과 협의하여 국가공무원을 둘 수 있음 — 예외는 exempt로 표현, 단서 규범은 국가공무원두기예외(y,z)
@@ -7570,7 +7524,7 @@ def A46.N4 : NormB (Entity) :=
     --| 조건: 승진명부작성방법변경 (주체 x 가 사건 e 에서 승진후보자명부 작성방법을 변경한다)
     cond := fun w e => (∃ x : Entity, («승진명부작성방법변경» w e x))
     --| 행위: 변경적용 (사건 e 의 변경 내용이 기한 a 부터 적용된다), 변경일후1년 (사건 e 에서 변경일로부터 1년이 지난 날)
-    act := fun w e => (∃ c : Entity, ((«변경적용» w e c) ∧ («변경일후1년» w e c))) }
+    act := fun w e => (∃ c : Entity, ((«변경적용» w e c) ∧ («변경일후□» (.period { years := 1 }) w e c))) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A48.P1 · 규범 N1 (permission)
 --| 「지방공무원법」 제24조에도 불구하고 — 특례 적용; 실시 시기는 도조례로 정함
@@ -7959,7 +7913,7 @@ def A75.N1 : NormB (Entity) :=
     --| 주체: 교육감후보자 (x 는 교육감후보자가 되려는 사람)
     subject := fun w x => («교육감후보자» w x)
     --| 조건: 교육감후보자 (x 는 교육감후보자가 되려는 사람), 피선거권 (x 는 시ㆍ도지사의 피선거권이 있는 사람), 정당당원 (x 는 정당 y 의 당원이다), 후보자등록신청개시일과거1년 (x 는 후보자등록신청개시일부터 과거 1년 동안의 기간)
-    cond := fun w x => ((«교육감후보자» w x) ∧ («피선거권» w x) ∧ ¬ (∃ y : Entity, ((«정당당원» w x y) ∧ («후보자등록신청개시일과거1년» w x))))
+    cond := fun w x => ((«교육감후보자» w x) ∧ («피선거권» w x) ∧ ¬ (∃ y : Entity, ((«정당당원» w x y) ∧ («후보자등록신청개시일과거□» (.period { years := 1 }) w x))))
     --| 행위: -
     act := fun w x => True }
 
@@ -7971,7 +7925,7 @@ def A75.N2 : NormB (Entity) :=
     --| 주체: 교육감후보자 (x 는 교육감후보자가 되려는 사람)
     subject := fun w x => («교육감후보자» w x)
     --| 조건: 교육감후보자 (x 는 교육감후보자가 되려는 사람), 경력 (x 는 사람 y 의 경력), 5년이상 (x 는 5년 이상의 기간)
-    cond := fun w x => ((«교육감후보자» w x) ∧ (∃ c : Entity, ((«경력» w x c) ∧ («5년이상» w c))))
+    cond := fun w x => ((«교육감후보자» w x) ∧ (∃ c : Entity, ((«경력» w x c) ∧ (Quantity.denotes w c (.bound .ge (.period { years := 5 }))))))
     --| 행위: -
     act := fun w x => True }
 
@@ -8592,7 +8546,7 @@ def A102.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 자치경찰사무관련 (y 는 자치경찰의 사무와 운영에 관련된 조례 또는 규칙), 조례규칙제정 (x 는 자치경찰 사무 관련 조례나 규칙을 제정ㆍ개정 또는 폐지하는 행위의 주체), 지방의회이송 (a 는 조례안 x 가 지방의회에서 이송된 사건), 공포예정 (a 는 규칙안 x 의 공포 예정 사건)
     cond := fun w (x, e, t, a) => ((«자치경찰사무관련» w t) ∧ («조례규칙제정» w x) ∧ ((«지방의회이송» w a t) ∨ («공포예정» w a t)))
     --| 행위: 통보 (사건 e 는 감사결과 등을 알리는 통보), 제주자치도경찰청장 (x 는 제주자치도경찰청장이다), 전문첨부 (e 는 사건 e 에서 전문이 첨부되는 사건), 조례안 (x 는 조례안), 지체없이10일내 (사건 a 로부터 10일 이내에 사건 e 가 일어남), 규칙안 (x 는 규칙안), 공포전15일내 (사건 a 의 공포 예정 15일 전에 사건 e 가 일어남)
-    act := fun w (x, e, t, a) => (∃ y : Entity, (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e t ∧ Sym.«내용» w e t ∧ («제주자치도경찰청장» w y) ∧ («전문첨부» w e t) ∧ ((«조례안» w t) → (Sym.timely "10일 이내에" "L010162.A102" w a e)) ∧ ((«규칙안» w t) → (Sym.timely "공포 예정 15일 전에" "L010162.A102" w a e))))) }
+    act := fun w (x, e, t, a) => (∃ y : Entity, (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e t ∧ Sym.«내용» w e t ∧ («제주자치도경찰청장» w y) ∧ («전문첨부» w e t) ∧ ((«조례안» w t) → («지체없이□» (.bound .le (.period { days := 10 })) w a e)) ∧ ((«규칙안» w t) → («공포전□» (.bound .le (.period { days := 15 })) w a e))))) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A103 · 규범 N1 (permission)
 --| 제주자치도의 자치경찰 설치·운영에 필요한 경비 지원. 설치·운영 두 절로 나뉘나 하나의 허용 규범으로 기록
@@ -9028,7 +8982,7 @@ def A117.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 정년60세 (x 의 정년은 60세로 정해져 있다)
-    act := fun w x => («정년60세» w x) }
+    act := fun w x => («정년□» (.age 60) w x) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A118.P1 · 규범 N1 (declaration)
 --| 의결 후 처분이라는 순서 규정
@@ -9174,7 +9128,7 @@ def A126.N3 : NormB (Entity × Entity) :=
     --| 조건: 한도초과경우 (지방재정법 제11조제2항의 대통령령 한도액을 초과하여 지방채를 발행하는 경우)
     cond := fun w (x, e) => («한도초과경우» w e)
     --| 행위: 찬성3분의2 (출석의원 3분의 2 이상의 찬성을 받은 상태)
-    act := fun w (x, e) => («찬성3분의2» w e) }
+    act := fun w (x, e) => («찬성□» (.ratio (mkRat 2 3)) w e) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A127.P1 · 규범 N1 (obligation)
 --| 주민이 참여할 수 있도록 하는 조치 의무로 해석; 참여 주체와 도지사의 결속은 암묵적
@@ -9222,7 +9176,7 @@ def A131.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w w' => True
     --| 행위: 구성 (사건 e 는 도지사가 발전협의회를 구성함), 감사위원장 (x 는 감사위원장), 감사위원 (x 는 감사위원)
-    act := fun w w' => (∃ n : Entity, ((«구성» w w' n) ∧ («감사위원장» w n) ∧ («감사위원» w n) ∧ (∃ m : Entity, ((«7명이내» w m) ∧ («인원» w w' m))))) }
+    act := fun w w' => (∃ n : Entity, ((«구성» w w' n) ∧ («감사위원장» w n) ∧ («감사위원» w n) ∧ (∃ m : Entity, ((Quantity.denotes w m (.bound .le (.count 7 "명"))) ∧ («인원» w w' m))))) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A131.P3 · 규범 N3 (declaration)
 --| 도의회 추천 3명, 도교육감 추천 1명 부분은 별도 규범으로 쓸 수 있음
@@ -9328,7 +9282,7 @@ def A132.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년 (x 의 임기는 3년이다)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A132.P4 · 규범 N4 (constitutive)
 --| 도조례 위임: 선임 방법은 도조례로 정함
@@ -9470,7 +9424,7 @@ def A135.N1 : NormB (Entity × Entity) :=
     --| 조건: 자치감사완료 (x 자치감사를 마침), 특별한사정없음 (x 에 특별한 사정이 없음)
     cond := fun w (x, r) => ((«자치감사완료» w x) ∧ («특별한사정없음» w x))
     --| 행위: 자치감사보고 (사건 e 로 x 가 자치감사결과를 y 에게 보고함), 60일이내 (60일 이내)
-    act := fun w (x, r) => (∃ e : Entity, ((«자치감사보고» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e r ∧ Sym.«대상» w e r ∧ (Sym.evaluative2 "60일 이내" "L010162.A135.P1" w x e)))
+    act := fun w (x, r) => (∃ e : Entity, ((«자치감사보고» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e r ∧ Sym.«대상» w e r ∧ (Quantity.span .le ({ days := 60 }) w x e)))
     --| 면제: 통보 (사건 e 는 감사결과 등을 알리는 통보), 교육학예자치감사결과 (x 는 교육ㆍ학예에 관한 자치감사의 결과)
     exempt := fun w (x, r) => (∃ e : Entity, ((«통보» w e x) ∧ («교육학예자치감사결과» w x))) }
 
@@ -9508,7 +9462,7 @@ def A136.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 특정사건 (x 는 감사위원회의 특정사건 조사 대상 사건), 조사개시 (x 는 특정사건의 조사 개시 사실), 조사종료 (x 는 특정사건의 조사 종료 사실)
     cond := fun w (x, e, k, y) => ((«특정사건» w k) ∧ ((«조사개시» w k) ∨ («조사종료» w k)))
     --| 행위: 통보 (사건 e 는 감사결과 등을 알리는 통보)
-    act := fun w (x, e, k, y) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ (∃ auto68 : Entity, ((«10일이내» w auto68) ∧ («시기» w e auto68))))) }
+    act := fun w (x, e, k, y) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ (∃ auto68 : Entity, ((Quantity.denotes w auto68 (.bound .le (.period { days := 10 }))) ∧ («시기» w e auto68))))) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A136.P2 · 규범 N2 (prohibition)
 --| 진행 불가는 통보를 받은 날부터
@@ -9557,7 +9511,7 @@ def A137.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 감사위원 (x 는 감사위원), 직무수행불능 (x 가 장애로 직무를 수행할 수 없게 되었다)
     cond := fun w (x, e, b) => ((«감사위원» w e) ∧ (OT.evaluative "신체상 또는 정신상의 장애로 직무를 수행할 수 없게 된 경우" "L010162.A137.P2.I1" w e))
     --| 행위: 재적3분의2의결 (사건 e 는 감사위원회 재적위원 3분의 2 이상의 의결이다), 면직 (x 가 공무원 y 를 직권으로 면직함), 해촉 (행위 e 로 x 가 y 의 의사에 반하여 해촉된다), 감사위원장 (x 는 감사위원장), 도의회동의 (사건 e 는 지역 i 에 대한 도의회 동의이다)
-    act := fun w (x, e, b) => (∃ e1 e2 : Entity, ((«재적3분의2의결» w e1 b) ∧ ((«면직/3» w e2 x e) ∨ («해촉» w e2 x e)) ∧ ((«감사위원장» w e) → («도의회동의» w e2 b)))) }
+    act := fun w (x, e, b) => (∃ e1 e2 : Entity, ((«재적□의결» (.ratio (mkRat 2 3)) w e1 b) ∧ ((«면직/3» w e2 x e) ∨ («해촉» w e2 x e)) ∧ ((«감사위원장» w e) → («도의회동의» w e2 b)))) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A138 · 규범 N1 (declaration)
 --| 「지방공무원법」 제57조 정치운동 금지를 준용한 불가 선언
@@ -11243,7 +11197,7 @@ def A186.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업계획서 (x 는 다음 해의 사업계획서이다), 예산서 (x 는 다음 해의 예산서이다)
     cond := fun w (x, p, g) => ((«사업계획서» w p) ∨ («예산서» w p))
     --| 행위: 다음회계연도시작1개월전 (사건 e 가 다음 회계연도 시작 1개월 전까지 이루어진다), 작성 (사건 e 로 x 가 사업계획서·예산서 c 를 작성한다), 승인받다 (x 가 계획 c 에 대해 기관 b 의 승인을 받는다)
-    act := fun w (x, p, g) => (∃ e : Entity, ((«다음회계연도시작1개월전/1» w e) ∧ («작성» w e p) ∧ Sym.«행위자» w e x ∧ («승인받다/2» w e g))) }
+    act := fun w (x, p, g) => (∃ e : Entity, ((«다음회계연도시작□전» (.period { months := 1 }) w e) ∧ («작성» w e p) ∧ Sym.«행위자» w e x ∧ («승인받다/2» w e g))) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A186.P1 · 규범 N2 (obligation)
 --| y 는 도지사로 해석되나 원문 명시 기호 부재
@@ -11590,7 +11544,7 @@ def A199.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => True
     --| 조건: 외국인 (x 는 외국인), 이동완료 (외국인 y 가 대한민국의 다른 지역으로 이동하였거나 이동 중임 (x 는 행위자))
-    cond := fun w (x, y) => ((«외국인» w y) ∧ («이동완료/1» w y) ∧ («제198조위반» w y))
+    cond := fun w (x, y) => ((«외국인» w y) ∧ («이동완료/1» w y) ∧ («□위반» (.ref "L010162.A198") w y))
     --| 행위: 은닉도피 (x 가 외국인 y 를 은닉 또는 도피하게 함), 제공 (사건 e 는 금전·물품·향응·재산상 이익 또는 공사의 직을 제공하는 행위), 선박등 (선박·항공기 또는 그 밖의 교통수단)
     act := fun w (x, y) => (∃ z : Entity, (∃ e : Entity, ((«은닉도피» w x y) ∨ (∃ auto84 : Entity, ((«선박등» w auto84) ∧ («제공/3» w x z auto84)))))) }
 
@@ -11653,7 +11607,7 @@ def A202.N1 : NormB (Entity) :=
     --| 조건: 체류실태조사 (x 는 제197조에 따라 입국한 외국인의 체류실태조사)
     cond := fun w x => («체류실태조사» w x)
     --| 행위: 출입국관리법81조적용 (「출입국관리법」 제81조 (외국인 동향조사))
-    act := fun w x => («출입국관리법81조적용» w x) }
+    act := fun w x => («□적용» (.ref "L001707.A81") w x) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A202.P2 · 규범 N2 (declaration)
 def A202.N2 : NormB (Entity) :=
@@ -11664,7 +11618,7 @@ def A202.N2 : NormB (Entity) :=
     --| 조건: 체류지역확대허가미수 (x 는 제198조제1항 체류지역 확대 허가를 받지 아니함), 다른지역이동 (x 는 대한민국의 다른 지역으로 이동한 외국인)
     cond := fun w x => ((«체류지역확대허가미수» w x) ∧ («다른지역이동» w x))
     --| 행위: 출입국관리법46조1항1호처리절차적용 (「출입국관리법」 제46조제1항제1호 해당자의 처리와 절차 규정)
-    act := fun w x => («출입국관리법46조1항1호처리절차적용» w x) }
+    act := fun w x => («□처리절차적용» (.ref "L001707.A46.P1.I1") w x) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A203.P1 · 규범 N1 (declaration)
 --| 준용(mutatis)
@@ -11898,7 +11852,7 @@ def A211.N5 : NormB (Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관)
     subject := fun w x => («교육부장관» w x)
     --| 조건: 제주자치도 (x 는 제주자치도)
-    cond := fun w x => (∃ auto90 : Entity, ((«제주자치도» w auto90) ∧ («사립학교법제40조적용» w auto90)))
+    cond := fun w x => (∃ auto90 : Entity, ((«제주자치도» w auto90) ∧ («□적용» (.ref "L000888.A40") w auto90)))
     --| 행위: 교육부장관위임 (사립학교법 제40조 적용 시 교육부장관 기재가 y 를 포함하도록 확장되다), 도지사 (x 는 제주특별자치도지사이다)
     act := fun w x => (∃ auto91 : Entity, ((«도지사» w auto91) ∧ («교육부장관위임» w x auto91))) }
 
@@ -12295,7 +12249,7 @@ def A227.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L010162.A227.P2"
     kind := .permission
     --| 주체: 제225조제1호자 (y 는 국가 또는 제주자치도다)
-    subject := fun w (x, i, y) => («제225조제1호자» w x)
+    subject := fun w (x, i, y) => («□자» (.ref "L010162.A225.I1") w x)
     --| 조건: 설립 (사건 e 에서 x 가 개발센터를 설립한다), 위탁가능자 (y 는 제225조제2호의 자(도조례로 정하는 법인)다)
     cond := fun w (x, i, y) => ((«설립» w x i) ∧ («위탁가능자» w y))
     --| 행위: -
@@ -12459,7 +12413,7 @@ def A235.N4 : NormB (Entity × Entity) :=
     --| 조건: 무상사용허가 (x 가 사건 e 로 상대 y 에게 재산 c(국유재산ㆍ공유재산)를 무상으로 사용하게 한다)
     cond := fun w (x, e) => («무상사용허가/1» w e)
     --| 행위: 사용허가기간 (사건 e 로 사용허가기간 c 를 정함)
-    act := fun w (x, e) => (∃ g : Entity, ((«사용허가기간» w g e) ∧ («기간10년이내» w g))) }
+    act := fun w (x, e) => (∃ g : Entity, ((«사용허가기간» w g e) ∧ («기간□» (.bound .le (.period { years := 10 })) w g))) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A235.P5 · 규범 N5 (permission)
 def A235.N5 : NormB (Entity × Entity) :=
@@ -12470,7 +12424,7 @@ def A235.N5 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => ((«사용허가기간만료» w e) ∧ ¬ («대통령령정함경우» w e))
     --| 행위: 사용허가갱신 (사건 e 로 종전 사용허가를 갱신함)
-    act := fun w (x, e) => (∃ e2 : Entity, ((«사용허가갱신/1» w e2) ∧ Sym.«대상» w e2 e ∧ («기간10년이내» w e2))) }
+    act := fun w (x, e) => (∃ e2 : Entity, ((«사용허가갱신/1» w e2) ∧ Sym.«대상» w e2 e ∧ («기간□» (.bound .le (.period { years := 10 })) w e2))) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A235.P6 · 규범 N6 (permission)
 --| 국유재산법 제18조제1항 배제
@@ -13052,7 +13006,7 @@ def A250.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 설립 (사건 e 에서 x 가 개발센터를 설립한다), 지방공사 (x 는 제250조제1항에 따른 지방공사)
     cond := fun w (x, e, y) => (∃ e0 y0 : Entity, ((«설립/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 y0 ∧ («지방공사» w y0)))
     --| 행위: 지방공기업법적용배제 (사건 e 로 지방공기업법 조문 y 가 적용되지 않는다)
-    act := fun w (x, e, y) => (∀ z : Entity, ((«지방공기업법적용배제» w e z) ↔ («지방공기업법제49조제3항» w z))) }
+    act := fun w (x, e, y) => (∀ z : Entity, ((«지방공기업법적용배제» w e z) ↔ (Quantity.denotes w z (.ref "L001648.A49.P3")))) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A252.P1 · 규범 N1 (obligation)
 --| 제1항 후단 '시행하여야 한다'는 시책 시행 의무로 별도 기술될 수 있으나 같은 슬롯에 함께 기재됨
@@ -14164,7 +14118,7 @@ def A287.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 도지사 (x 는 제주특별자치도지사이다)
     subject := fun w (x, i, k) => («도지사» w x)
     --| 조건: 제1항조치필요 (x 가 제1항 조치를 위해 개체 y 에 대해 필요하다고 인정하는 경우 (조건)), 제주흑우 (x 는 제주흑우), 수정란정액 (x 는 제주흑우의 수정란 또는 정액)
-    cond := fun w (x, i, k) => ((«제1항조치필요» w x i) ∧ ((«제주흑우» w i) ∨ («수정란정액» w i)))
+    cond := fun w (x, i, k) => ((«□조치필요» (.ref "L010162.A287.P1") w x i) ∧ ((«제주흑우» w i) ∨ («수정란정액» w i)))
     --| 행위: 반출제한 (x 가 사건 e 로 개체 y 의 관할구역 밖 반출을 제한한다), 관할구역밖 (x 는 제주자치도 관할구역 밖), 반출 (x 가 물품 i 를 대한민국의 다른 지역으로 반출함)
     act := fun w (x, i, k) => (∃ e : Entity, ((«반출제한/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («관할구역밖» w k) ∧ («반출» w k i))) }
 
@@ -16084,7 +16038,7 @@ def A358_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 도지사 (x 는 제주특별자치도지사이다)
     subject := fun w (x, i) => («도지사» w x)
     --| 조건: 제356조2항위반 (x 가 제356조제2항을 위반한 행위 i 를 함), 제358조1항제한위반 (x 가 제358조제1항 각 호에 따른 행위의 제한을 위반함)
-    cond := fun w (x, i) => ((«제355조제3항위반» w x i) ∨ («제356조2항위반» w x i) ∨ («제358조1항제한위반» w x i))
+    cond := fun w (x, i) => ((«□위반/1.2» (.ref "L010162.A355.P3") w x i) ∨ («□위반/1.2» (.ref "L010162.A356.P2") w x i) ∨ («□제한위반» (.ref "L010162.A358.P1") w x i))
     --| 행위: 원상회복명령 (x 가 도지사 y 로부터 원상회복을 명받음 (기간 포함))
     act := fun w (x, i) => (∃ e c : Entity, ((«원상회복명령» w c x) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) }
 
@@ -16830,7 +16784,7 @@ def A378.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w e => («통합물관리기본계획의수립» w e)
     --| 행위: 적용 (규정 x 가 대상 y 에 적용된다), 지하수법제6조의2
-    act := fun w e => ¬ (∃ auto143 : Entity, ((«지하수법제6조의2» w auto143) ∧ («적용» w e auto143))) }
+    act := fun w e => ¬ (∃ auto143 : Entity, ((Quantity.denotes w auto143 (.ref "L000262.A6_2")) ∧ («적용» w e auto143))) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A378.P2 · 규범 N4 (obligation)
 --| 계획 변경도 의무 (변경하여야 한다)
@@ -16928,7 +16882,7 @@ def A380.N3 : NormB (Entity × Entity) :=
     --| 주체: 도지사 (x 는 제주특별자치도지사이다)
     subject := fun w (x, i) => («도지사» w x)
     --| 조건: 허가받은자 (x 는 제1항에 따라 허가를 받은 자), 영업허가취소 (x 는 먹는물관리법 제48조제1항에 따라 영업허가가 취소된 경우), 지하수법10조1항사유 (x 는 지하수법 제10조제1항 각 호 중 하나에 해당하는 경우)
-    cond := fun w (x, i) => ((«허가받은자» w i) ∧ ((«영업허가취소» w i) ∨ («지하수법10조1항사유» w i)))
+    cond := fun w (x, i) => ((«허가받은자» w i) ∧ ((«영업허가취소» w i) ∨ («□사유» (.ref "L000262.A10.P1") w i)))
     --| 행위: 허가취소 (사건 e 로 도지사 x 가 허가 i 를 취소한다)
     act := fun w (x, i) => (∃ e : Entity, ((«허가취소» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 지하수법필수취소사유 (x 는 지하수법 제10조제1항제1호·제7호·제8호에 해당하는 경우)
@@ -17025,7 +16979,7 @@ def A382.N5 : NormB (Entity) :=
     --| 조건: 제주자치도지정 (제주자치도가 구역 x 를 지정한 사건 e (인자: 사건, 구역)), 특별관리구역 (x 는 지하수자원 특별관리구역이다), 지하수보전지구 (x 는 제357조제2항에 따른 지하수자원보전지구이다)
     cond := fun w z => (∃ e : Entity, ((«제주자치도지정» w e z) ∧ ((«특별관리구역» w z) ∨ («지하수보전지구» w z))))
     --| 행위: 지하수법제12조13조적용 (구역 x 에 대해 「지하수법」 제12조ㆍ제13조가 적용되지 않는다 (인자: 구역, 지역))
-    act := fun w z => ¬ («지하수법제12조13조적용» w z z) }
+    act := fun w z => ¬ («□□적용» (.ref "L000262.A12") (.ref "L000262.A13") w z z) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A383.P1 · 규범 N1 (prohibition)
 --| 주입·배수·처리 세 행위를 하나의 금지로 묶음
@@ -17145,7 +17099,7 @@ def A387.N2 : NormB (Entity) :=
     --| 조건: 부과징수가능 (도지사 x 가 자 y 에게 지하수원수대금을 부과·징수할 수 있다)
     cond := fun w x => («부과징수가능» w x x)
     --| 행위: 지하수법30조의3적용배제 (x 에 대해 「지하수법」 제30조의3제1항제1호가 적용되지 아니한다)
-    act := fun w x => («지하수법30조의3적용배제» w x) }
+    act := fun w x => («□적용배제» (.ref "L000262.A30_3") w x) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A387.P2 · 규범 N3 (permission)
 --| 5배 이내 범위; 원수대금 포함
@@ -17193,7 +17147,7 @@ def A388.N2 : NormB (Entity × Entity) :=
     --| 조건: 설치 (사건 e 로 기관 x 를 둔다)
     cond := fun w (x, e) => (∃ a : Entity, ((«설치/1» w a) ∧ Sym.«행위자» w a x))
     --| 행위: 지하수법적용배제 (사건 e 로 지하수법 조문 x 가 적용되지 않는다), 지하수법제30조의2 (x 는 지하수법 제30조의2)
-    act := fun w (x, e) => ¬ (∃ auto144 : Entity, ((«지하수법제30조의2» w auto144) ∧ («지하수법적용배제» w e auto144))) }
+    act := fun w (x, e) => ¬ (∃ auto144 : Entity, ((Quantity.denotes w auto144 (.ref "L000262.A30_2")) ∧ («지하수법적용배제» w e auto144))) }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A388.P2 · 규범 N3 (constitutive)
 def A388.N3 : NormB (Entity × Entity × Entity) :=
@@ -18604,7 +18558,7 @@ def A428.N8 : NormB (Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w x => («국토교통부장관» w x)
     --| 조건: -
-    cond := fun w x => («자동차관리법제47조제1항제2항권한» w x)
+    cond := fun w x => («□□권한» (.ref "L001747.A47.P1") (.ref "L001747.A47.P2") w x)
     --| 행위: 권한이전 (x 는 y 의 권한을 가진 주체, 그 권한은 다른 주체에게 옮겨진다), 도지사 (x 는 제주특별자치도지사이다)
     act := fun w x => (∃ auto165 : Entity, ((«도지사» w auto165) ∧ («권한이전» w x auto165)))
     --| 면제: 택시미터검정
@@ -18945,7 +18899,7 @@ def A437.N3 : NormB (Entity × Entity) :=
     --| 주체: 도지사 (x 는 제주특별자치도지사이다)
     subject := fun w (x, c) => («도지사» w x)
     --| 조건: 연안정비기본계획 (계획 c 를 수립하는 것), 수립 (e 는 개체 y 를 수립하는 사건)
-    cond := fun w (x, c) => ((«연안정비기본계획/1» w c) ∧ («수립» w x c) ∧ («제1항에따름» w c))
+    cond := fun w (x, c) => ((«연안정비기본계획/1» w c) ∧ («수립» w x c) ∧ («□에따름» (.ref "L010162.A437.P1") w c))
     --| 행위: 심의 (e 는 종합계획 c 에 대한 심의 사건), 지역연안관리심의회 (x 는 지역연안관리심의회), 미리 (사건 a 가 사건 e 보다 앞섬)
     act := fun w (x, c) => (∃ e : Entity, ((«심의/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto173 : Entity, ((«지역연안관리심의회» w auto173) ∧ Sym.«대상» w e auto173)) ∧ (Sym.evaluative2 "미리" "L010162.A27.P3" w e c))) }
 
@@ -20227,7 +20181,8 @@ def A468.P1.N1 : SanctionB :=
     --| 부과 요건: 비상사태 (e 는 사건 k 의 전시·사변 등 비상사태 하에 있음), 작전수행 (e 는 사건 k 의 작전수행 중인 경우), 위반 (x 가 사건 k 에서 조항 i 를 위반함)
     trigger := fun w x => (∃ k : Entity, ((«비상사태/1» w k) ∧ («작전수행/1» w k) ∧ («위반/2» w x k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A468.P1 · 징역 (필수, 법원)
 def A468.P1.N2 : SanctionB :=
@@ -20237,7 +20192,8 @@ def A468.P1.N2 : SanctionB :=
     --| 부과 요건: 위반 (x 가 사건 k 에서 조항 i 를 위반함)
     trigger := fun w x => (∃ k : Entity, («위반/2» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A468.P2 · 징역 (필수, 법원)
 def A468.P2.N3 : SanctionB :=
@@ -20245,9 +20201,10 @@ def A468.P2.N3 : SanctionB :=
     --| 주체: 자치경찰공무원 (x 는 자치경찰공무원)
     subject := fun w x => («자치경찰공무원» w x)
     --| 부과 요건: 제1항경우 (k 는 제1항에 해당하는 경우), 집단살상위급 (e 는 집단살상의 위급사태가 발생한 경우), 위반 (x 가 사건 k 에서 조항 i 를 위반함)
-    trigger := fun w x => (∃ k : Entity, ((«제1항경우» w k) ∧ («집단살상위급» w k) ∧ («위반/2» w x k)))
+    trigger := fun w x => (∃ k : Entity, ((«□경우» (.ref "L010162.A468.P1") w k) ∧ («집단살상위급» w k) ∧ («위반/2» w x k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P1 · 형벌 (필수, 법원)
 def A469.P1 : SanctionB :=
@@ -20257,7 +20214,8 @@ def A469.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A469.N1 w (x, e)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P2.I1 · 형벌 (필수, 법원)
 def A469.P2.I1 : SanctionB :=
@@ -20267,7 +20225,8 @@ def A469.P2.I1 : SanctionB :=
     --| 부과 요건: 제공 (사건 e 는 금전·물품·향응·재산상 이익 또는 공사의 직을 제공하는 행위), 목적영향 (x 행위가 주민소환투표 결과에 영향을 미칠 목적을 가짐), 주민소환투표인 (x 는 주민소환투표인)
     trigger := fun w x => (∃ y : Entity, (∃ e : Entity, ((«제공/1» w e) ∧ Sym.«행위자» w e x ∧ («목적영향» w e x) ∧ («주민소환투표인» w y))))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P2.I2 · 형벌 (필수, 법원)
 def A469.P2.I2 : SanctionB :=
@@ -20277,7 +20236,8 @@ def A469.P2.I2 : SanctionB :=
     --| 부과 요건: 제공 (사건 e 는 금전·물품·향응·재산상 이익 또는 공사의 직을 제공하는 행위), 이용목적 (x 행위가 주민소환투표운동에 이용될 목적을 가짐), 공공단체기관 (x 는 학교·공공기관·사회단체·종교단체 등 기관·단체·시설)
     trigger := fun w x => (∃ y : Entity, (∃ e : Entity, ((«제공/1» w e) ∧ Sym.«행위자» w e x ∧ («이용목적» w e x) ∧ («공공단체기관» w y))))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P2.I3 · 형벌 (필수, 법원)
 def A469.P2.I3 : SanctionB :=
@@ -20287,7 +20247,8 @@ def A469.P2.I3 : SanctionB :=
     --| 부과 요건: 제공 (사건 e 는 금전·물품·향응·재산상 이익 또는 공사의 직을 제공하는 행위), 이용목적 (x 행위가 주민소환투표운동에 이용될 목적을 가짐), 선거구민모임 (x 는 야유회·동창회·친목회·향우회 등 선거구민 모임·행사)
     trigger := fun w x => (∃ y : Entity, (∃ e : Entity, ((«제공/1» w e) ∧ Sym.«행위자» w e x ∧ («이용목적» w e x) ∧ («선거구민모임» w y))))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P2.I4 · 형벌 (필수, 법원)
 def A469.P2.I4 : SanctionB :=
@@ -20297,7 +20258,8 @@ def A469.P2.I4 : SanctionB :=
     --| 부과 요건: 지시권유알선 (사건 e 는 제1호~제3호 행위를 지시·권유·요구·알선하는 행위)
     trigger := fun w x => (∃ e : Entity, ((«지시권유알선/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P2.I5 · 형벌 (필수, 법원)
 def A469.P2.I5 : SanctionB :=
@@ -20307,7 +20269,8 @@ def A469.P2.I5 : SanctionB :=
     --| 부과 요건: 폭행협박체포감금 (사건 e 는 폭행·협박 또는 불법 체포·감금 행위), 투표자유방해 (사건 e 는 부정한 방법으로 주민소환투표의 자유를 방해하는 행위)
     trigger := fun w x => (∃ e : Entity, (((«폭행협박체포감금/1» w e) ∨ («투표자유방해/1» w e)) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P2.I6 · 형벌 (필수, 법원)
 def A469.P2.I6 : SanctionB :=
@@ -20317,7 +20280,8 @@ def A469.P2.I6 : SanctionB :=
     --| 부과 요건: 투표함훼손 (사건 e 는 법령에 따르지 않고 투표함·투표지를 열거나 제거·파괴·훼손·은닉·탈취하는 행위)
     trigger := fun w x => (∃ e : Entity, ((«투표함훼손/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P2.I7 · 형벌 (필수, 법원)
 def A469.P2.I7 : SanctionB :=
@@ -20327,7 +20291,8 @@ def A469.P2.I7 : SanctionB :=
     --| 부과 요건: 허위사실유포 (사건 e 는 허위사실을 유포하거나 게재한 선전문서를 배포할 목적으로 소지하는 행위)
     trigger := fun w x => (∃ e : Entity, ((«허위사실유포/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P2.I8 · 형벌 (필수, 법원)
 def A469.P2.I8 : SanctionB :=
@@ -20337,7 +20302,8 @@ def A469.P2.I8 : SanctionB :=
     --| 부과 요건: 금품운반 (사건 e 는 다수 투표인에게 배부하도록 구분된 금품을 운반하는 행위), 목적영향 (x 행위가 주민소환투표 결과에 영향을 미칠 목적을 가짐)
     trigger := fun w x => (∃ e : Entity, ((«금품운반/1» w e) ∧ Sym.«행위자» w e x ∧ («목적영향» w e x)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P2.I9 · 형벌 (필수, 법원)
 def A469.P2.I9 : SanctionB :=
@@ -20347,7 +20313,8 @@ def A469.P2.I9 : SanctionB :=
     --| 부과 요건: 열람방해직무유기 (사건 e 는 주민소환투표인 명부 열람을 방해하거나 열람 직무를 유기하는 행위), 직권 (x 는 법원의 직권 (당사자의 신청 없이))
     trigger := fun w x => (∃ e : Entity, ((«열람방해직무유기/1» w e) ∧ Sym.«행위자» w e x ∧ («직권» w x)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P3.I1 · 형벌 (필수, 법원)
 def A469.P3.I1 : SanctionB :=
@@ -20357,7 +20324,8 @@ def A469.P3.I1 : SanctionB :=
     --| 부과 요건: 제공받음승낙 (사건 e 는 제2항 제1호~제3호 이익 또는 공사의 직을 제공받거나 그 의사표시를 승낙하는 행위)
     trigger := fun w x => (∃ e : Entity, ((«제공받음승낙/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P3.I2 · 형벌 (필수, 법원)
 def A469.P3.I2 : SanctionB :=
@@ -20367,7 +20335,8 @@ def A469.P3.I2 : SanctionB :=
     --| 부과 요건: 사칭변조부정투표 (사건 e 는 성명 사칭·신분증명서 위조·변조 등 부정한 방법으로 투표하는 행위)
     trigger := fun w x => (∃ e : Entity, ((«사칭변조부정투표/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P3.I3 · 형벌 (필수, 법원)
 def A469.P3.I3 : SanctionB :=
@@ -20377,7 +20346,8 @@ def A469.P3.I3 : SanctionB :=
     --| 부과 요건: 허위명부등재 (사건 e 는 허위의 방법으로 주민소환투표인 명부에 오르게 하는 행위)
     trigger := fun w x => (∃ e : Entity, ((«허위명부등재/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P3.I4 · 형벌 (필수, 법원)
 def A469.P3.I4 : SanctionB :=
@@ -20387,7 +20357,8 @@ def A469.P3.I4 : SanctionB :=
     --| 부과 요건: 공직선거후보자지지 (사건 e 는 특정 정당·공직선거 후보자를 지지·추천·반대하는 행위)
     trigger := fun w x => (∃ e : Entity, ((«공직선거후보자지지/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P4 · 형벌 (필수, 법원)
 def A469.P4 : SanctionB :=
@@ -20397,7 +20368,8 @@ def A469.P4 : SanctionB :=
     --| 부과 요건: 준용공직선거위반 (사건 e 는 준용되는 공직선거법 제85조 제3항·제4항을 위반하는 행위)
     trigger := fun w x => (∃ e : Entity, ((«준용공직선거위반/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 6000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P5.I1 · 형벌 (필수, 법원)
 def A469.P5.I1 : SanctionB :=
@@ -20407,7 +20379,8 @@ def A469.P5.I1 : SanctionB :=
     --| 부과 요건: 준용투표운동위반 (사건 e 는 준용되는 주민소환법 제20조 제1항·제2항을 위반하여 투표운동을 하는 행위)
     trigger := fun w x => (∃ e : Entity, ((«준용투표운동위반/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P5.I2 · 형벌 (필수, 법원)
 def A469.P5.I2 : SanctionB :=
@@ -20417,7 +20390,8 @@ def A469.P5.I2 : SanctionB :=
     --| 부과 요건: 준용투표운동위반 (사건 e 는 준용되는 주민소환법 제20조 제1항·제2항을 위반하여 투표운동을 하는 행위)
     trigger := fun w x => (∃ e : Entity, ((«준용투표운동위반/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P6.I1 · 형벌 (필수, 법원)
 def A469.P6.I1 : SanctionB :=
@@ -20427,7 +20401,8 @@ def A469.P6.I1 : SanctionB :=
     --| 부과 요건: 서명요청위반 (사건 e 는 주민소환법 제10조를 위반하여 서명요청을 하는 행위)
     trigger := fun w x => (∃ e : Entity, ((«서명요청위반/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P6.I2 · 형벌 (필수, 법원)
 def A469.P6.I2 : SanctionB :=
@@ -20437,7 +20412,8 @@ def A469.P6.I2 : SanctionB :=
     --| 부과 요건: 투표운동제한위반 (사건 e 는 주민소환법 제18조 운동 제한을 위반하여 투표운동을 하는 행위)
     trigger := fun w x => (∃ e : Entity, ((«투표운동제한위반/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A469.P7 · 형벌 (필수, 법원)
 def A469.P7 : SanctionB :=
@@ -20447,7 +20423,8 @@ def A469.P7 : SanctionB :=
     --| 부과 요건: 준용벌칙위반 (사건 e 는 준용되는 주민소환법 제33조 각 호에 해당하는 행위)
     trigger := fun w x => (∃ e : Entity, ((«준용벌칙위반/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162 · 형벌 (필수, 법원)
 def A471 : SanctionB :=
@@ -20467,7 +20444,8 @@ def A472.P1 : SanctionB :=
     --| 부과 요건: 외국의료기관종사 (x 가 외국의료기관 또는 외국인전용약국에 종사하는 상태), 외국인전용약국종사 (x 가 외국인전용약국에 종사하는 상태)
     trigger := fun w x => (∃ b : Entity, ((«외국의료기관종사» w x) ∨ («외국인전용약국종사» w x)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A472.P2 · 형벌 (필수, 법원)
 def A472.P2 : SanctionB :=
@@ -20477,7 +20455,8 @@ def A472.P2 : SanctionB :=
     --| 부과 요건: 표시필요 (x 는 외국인전용약국임을 표시할 의무가 있는 개설자), 표시이행 (x 가 외국인전용약국 표시를 이행한 상태)
     trigger := fun w x => ((«표시필요» w x) ∧ ¬ («표시이행» w x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A473.P1 · 형벌 (필수, 법원)
 def A473.P1 : SanctionB :=
@@ -20487,7 +20466,8 @@ def A473.P1 : SanctionB :=
     --| 부과 요건: 매매 (x 는 매매계약), 보존자원 (x 는 보존자원이다), 허가받다 (x 가 사건 e 로 허가를 받는다)
     trigger := fun w x => (∀ x : Entity, (∃ e : Entity, ((«매매/2» w e x) ∧ Sym.«행위자» w e x ∧ («보존자원» w x) ∧ ¬ (∃ a : Entity, ((«허가받다» w a x) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a x)))))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A473.P1 · 형벌 (필수, 법원)
 def A473.P1b : SanctionB :=
@@ -20497,7 +20477,8 @@ def A473.P1b : SanctionB :=
     --| 부과 요건: 반출 (x 가 물품 i 를 대한민국의 다른 지역으로 반출함), 보존자원 (x 는 보존자원이다), 허가받다 (x 가 사건 e 로 허가를 받는다)
     trigger := fun w x => (∀ x : Entity, (∃ e : Entity, ((«반출» w e x) ∧ Sym.«행위자» w e x ∧ («보존자원» w x) ∧ ¬ (∃ a : Entity, ((«허가받다» w a x) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a x)))))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A473.P2.I1 · 형벌 (필수, 법원)
 def A473.P2.I1 : SanctionB :=
@@ -20507,7 +20488,8 @@ def A473.P2.I1 : SanctionB :=
     --| 부과 요건: 절대보전지역행위 (사건 e 는 절대보전지역에서의 행위이다), 위반 (x 가 사건 k 에서 조항 i 를 위반함)
     trigger := fun w x => (∃ e : Entity, ((«절대보전지역행위/1» w e) ∧ («위반/2» w x e)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A473.P2.I2 · 형벌 (필수, 법원)
 def A473.P2.I2 : SanctionB :=
@@ -20517,7 +20499,8 @@ def A473.P2.I2 : SanctionB :=
     --| 부과 요건: 상대보전지역행위 (사건 e 는 상대보전지역에서의 행위이다), 위반 (x 가 사건 k 에서 조항 i 를 위반함)
     trigger := fun w x => (∃ e : Entity, ((«상대보전지역행위/1» w e) ∧ («위반/2» w x e)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A473.P2.I3 · 형벌 (필수, 법원)
 def A473.P2.I3 : SanctionB :=
@@ -20527,7 +20510,8 @@ def A473.P2.I3 : SanctionB :=
     --| 부과 요건: 관리보전지역행위제한위반 (사건 e 는 관리보전지역에서 행위제한 규정을 위반한 행위이다)
     trigger := fun w x => (∃ e : Entity, ((«관리보전지역행위제한위반/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A473.P2.I4 · 형벌 (필수, 법원)
 def A473.P2.I4 : SanctionB :=
@@ -20537,7 +20521,8 @@ def A473.P2.I4 : SanctionB :=
     --| 부과 요건: 지하수개발무허가 (x 가 허가 또는 변경허가를 받지 않거나 부정한 방법으로 받아 지하수 등을 개발·이용하거나 굴착행위를 함 (사건 e))
     trigger := fun w x => (∃ e : Entity, ((«지하수개발무허가» w e x) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A473.P2.I5 · 형벌 (필수, 법원)
 def A473.P2.I5 : SanctionB :=
@@ -20547,7 +20532,8 @@ def A473.P2.I5 : SanctionB :=
     --| 부과 요건: 오염물질지하주입 (x 가 사건 e 로 오염 물질을 지하로 주입·배수·처리함), 지하수오염가능물질 (x 는 지하수를 오염시킬 수 있는 물질이다)
     trigger := fun w x => (∃ e : Entity, ((«오염물질지하주입» w e x) ∧ Sym.«행위자» w e x ∧ («지하수오염가능물질» w e)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A474.I1 · 형벌 (필수, 법원)
 def A474.N1 : SanctionB :=
@@ -20557,7 +20543,8 @@ def A474.N1 : SanctionB :=
     --| 부과 요건: 감사거부 (x 가 사건 e 에서 감사를 거부함)
     trigger := fun w x => (∃ e : Entity, («감사거부» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A474.I1 · 형벌 (필수, 법원)
 def A474.N1b : SanctionB :=
@@ -20567,7 +20554,8 @@ def A474.N1b : SanctionB :=
     --| 부과 요건: 자료제출불응 (x 가 사건 e 에서 자료 제출요구에 불응함)
     trigger := fun w x => (∃ e : Entity, («자료제출불응» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A474.I2 · 형벌 (필수, 법원)
 def A474.N2 : SanctionB :=
@@ -20577,7 +20565,8 @@ def A474.N2 : SanctionB :=
     --| 부과 요건: 감사활동방해 (x 가 사건 e 에서 감사기구의 감사활동을 방해함)
     trigger := fun w x => (∃ e : Entity, («감사활동방해» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A474.I3 · 형벌 (필수, 법원)
 def A474.N3 : SanctionB :=
@@ -20587,7 +20576,8 @@ def A474.N3 : SanctionB :=
     --| 부과 요건: 비밀유지의무위반 (x 가 사건 e 에서 제137조제1항의 비밀유지의무를 위반함)
     trigger := fun w x => (∃ e : Entity, («비밀유지의무위반» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A475.P1 · 형벌 (필수, 법원)
 def A475.P1 : SanctionB :=
@@ -20607,7 +20597,8 @@ def A475.P1.I2 : SanctionB :=
     --| 부과 요건: 학교변경승인 (사건 e 로 기관 x 가 학교 y 의 변경을 승인받음)
     trigger := fun w x => ¬ (∃ e : Entity, («학교변경승인» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A475.P1.I3 · 형벌 (필수, 법원)
 def A475.P1.I3 : SanctionB :=
@@ -20617,7 +20608,8 @@ def A475.P1.I3 : SanctionB :=
     --| 부과 요건: 부정방법 (사건 e 가 거짓 또는 부정한 방법으로 이루어짐), 학교설립승인 (사건 e 로 기관 x 가 학교 y 의 설립을 승인받음)
     trigger := fun w x => (∃ e : Entity, ((«부정방법» w e x) ∧ («학교설립승인» w e x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A475.P1.I4 · 형벌 (필수, 법원)
 def A475.P1.I4 : SanctionB :=
@@ -20627,7 +20619,8 @@ def A475.P1.I4 : SanctionB :=
     --| 부과 요건: 학교폐쇄승인 (사건 e 로 기관 x 가 학교 y 의 폐쇄를 승인받음)
     trigger := fun w x => ¬ (∃ e : Entity, ((«학교폐쇄승인» w e x) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A475.P2 · 형벌 (필수, 법원)
 def A475.P2 : SanctionB :=
@@ -20637,7 +20630,8 @@ def A475.P2 : SanctionB :=
     --| 부과 요건: 시정폐쇄명령위반 (사건 e 로 x 가 시정명령 또는 폐쇄명령을 위반함)
     trigger := fun w x => (∃ e : Entity, («시정폐쇄명령위반» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A476.P1 · 형벌 (필수, 법원)
 def A476.P1 : SanctionB :=
@@ -20647,7 +20641,8 @@ def A476.P1 : SanctionB :=
     --| 부과 요건: 개발센터위반비밀누설 (x 는 개발센터의 임원·직원 또는 임직원으로 재직하였던 자로서 제179조 비밀누설 금지를 위반한 자), 직무비밀누설도용 (사건 e 로 x 가 직무상 알게 된 비밀 c 를 누설하거나 도용함)
     trigger := fun w x => (∃ e : Entity, ((«개발센터위반비밀누설» w x) ∧ («직무비밀누설도용» w e x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A476.P2 · 형벌 (필수, 법원)
 def A476.P2 : SanctionB :=
@@ -20657,7 +20652,8 @@ def A476.P2 : SanctionB :=
     --| 부과 요건: 가축반입금지위반 (x 는 제284조제2항 가축반입 금지 조치를 위반한 자)
     trigger := fun w x => («가축반입금지위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A476.P3 · 과태료 (필수, 법원)
 def A476.P3 : SanctionB :=
@@ -20667,7 +20663,8 @@ def A476.P3 : SanctionB :=
     --| 부과 요건: 차고지증명서부정제출 (사건 e 로 x 가 거짓·부정한 방법으로 차고지증명서 c 를 제출하거나 제출하게 함)
     trigger := fun w x => (∃ e : Entity, («차고지증명서부정제출» w x e))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 · L010162.A479 · 몰수 (필수, 법원)
 def A479.«몰수» : SanctionB :=

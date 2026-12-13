@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012412
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
-opaque «4년» : World → Entity → Prop
 opaque «갱신/1» : World → Entity → Prop
 opaque «경비보조가능/1» : World → Entity → Prop
 opaque «고려» : World → Entity → Entity → Prop
@@ -22,7 +20,6 @@ opaque «국외» : World → Entity → Prop
 opaque «국제교류및협력» : World → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
 opaque «기반조성» : World → Entity → Prop
-opaque «기한5년마다» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «등록/1» : World → Entity → Prop
 opaque «등록갱신/1» : World → Entity → Prop
@@ -73,7 +70,6 @@ opaque «인증마크사용정지» : World → Entity → Prop
 opaque «인증사칭/1» : World → Entity → Prop
 opaque «재위탁» : World → Entity → Prop
 opaque «재인증/1» : World → Entity → Prop
-opaque «제2항제2호및제2호의2과태료아님» : World → Entity → Prop
 opaque «제출요청받음» : World → Entity → Prop
 opaque «종합계획수립/1» : World → Entity → Prop
 opaque «준수/3» : World → Entity → Entity → Entity → Prop
@@ -91,6 +87,12 @@ opaque «투자재원조달활용계획» : World → Entity → Prop
 opaque «평가» : World → Entity → Prop
 opaque «포함/2» : World → Entity → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
+
+opaque «□및□과태료아님» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «기한□마다» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «취소후□경과» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «의료해외진출지원» : World → Entity → Prop
 
@@ -624,8 +626,6 @@ opaque «시정기간» : World → Entity → Prop
 
 opaque «신고미이행» : World → Entity → Prop
 
-opaque «제5조위반» : World → Entity → Prop
-
 opaque «등록요건미비» : World → Entity → Prop
 
 opaque «게시위반» : World → Entity → Prop
@@ -699,8 +699,6 @@ opaque «시정명령불이행» : World → Entity → Prop
 opaque «반복시정명령» : World → Entity → Prop
 
 opaque «등록취소희망» : World → Entity → Prop
-
-opaque «취소후1년경과» : World → Entity → Entity → Prop
 
 opaque «등록신청» : World → Entity → Entity → Prop
 
@@ -779,8 +777,6 @@ opaque «위반자» : World → Entity → Prop
 opaque «준용의료법의무위반» : World → Entity → Entity → Prop
 
 opaque «등록하지않음유치» : World → Entity → Prop
-
-opaque «제6조등록» : World → Entity → Prop
 
 opaque «신고허위» : World → Entity → Entity → Prop
 
@@ -906,7 +902,7 @@ def A4.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k, a, e) => ((«신고접수» w a k) ∧ Sym.«행위자» w a x)
     --| 행위: 신고자 (x 는 의료 해외진출을 하려는 제1항 각 호 해당자), 10일이내 (사건 a 로부터 사건 e 까지 10일 이내)
-    act := fun w (x, k, a, e) => (∃ e c : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«신고자» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ (∃ auto3 : Entity, ((«신고수리여부» w auto3) ∧ Sym.«대상» w e auto3)) ∧ (Sym.timely "10일 이내" "L012412.A4.P3" w a e)))
+    act := fun w (x, k, a, e) => (∃ e c : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«신고자» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ (∃ auto3 : Entity, ((«신고수리여부» w auto3) ∧ Sym.«대상» w e auto3)) ∧ (Quantity.span .le ({ days := 10 }) w a e)))
     --| 대체 이행: -
     alt := fun w (x, k, a, e) => False }
 
@@ -1010,7 +1006,7 @@ def A6.N7 : NormB (Entity) :=
     --| 조건: 등록 (사건 e 에서 행위자 x 가 시ㆍ도지사에게 등록을 신청하여 등록을 받음)
     cond := fun w g => («등록/1» w g)
     --| 행위: 등록유효기간 (등록 g 의 유효기간 (등록일부터 3년))
-    act := fun w g => (∃ auto6 : Entity, ((«3년» w auto6) ∧ («등록유효기간» w g auto6))) }
+    act := fun w g => (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 3 })) ∧ («등록유효기간» w g auto6))) }
 
 --| 의료 해외진출 및 외국인환자 유치 지원에 관한 법률 · L012412.A6.P7 · 규범 N8 (obligation)
 def A6.N8 : NormB (Entity × Entity × Entity) :=
@@ -1162,7 +1158,7 @@ def A11.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사업실적 (x 는 외국인환자 유치 전년도 사업실적)
     cond := fun w (x, e, k, a) => ((«사업실적» w k) ∧ Sym.«행위자» w a x)
     --| 행위: 보고 (사건 e 에서 행위자가 사업실적을 상대에게 보고함), 매년2월말까지 (매년 2월 말까지)
-    act := fun w (x, e, k, a) => (∃ e b : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ («시ㆍ도지사» w b) ∧ Sym.«대상» w e k ∧ (Sym.timely "매년 2월 말까지" "L012412.A11.P1" w a e))) }
+    act := fun w (x, e, k, a) => (∃ e b : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ («시ㆍ도지사» w b) ∧ Sym.«대상» w e k ∧ («매년□» (.bound .le (.dayOfYear 2 0)) w a e))) }
 
 --| 의료 해외진출 및 외국인환자 유치 지원에 관한 법률 · L012412.A11.P2 · 규범 N2 (permission)
 --| '등'의 열거 외 항목 포함 여부가 불분명하여 열거된 두 항목으로만 적음
@@ -1186,7 +1182,7 @@ def A11.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사업실적 (x 는 외국인환자 유치 전년도 사업실적), 보고받음 (x 가 사건 k 로 사업실적 보고를 받은 상태)
     cond := fun w (x, e, k, a) => ((«사업실적» w k) ∧ («보고받음» w x k))
     --| 행위: 통보 (사건 e 에서 행위자가 사업실적을 상대에게 통보함), 보건복지부장관 (x 는 보건복지부장관), 매년3월10일까지 (매년 3월 10일까지)
-    act := fun w (x, e, k, a) => (∃ e b : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ («보건복지부장관» w b) ∧ Sym.«대상» w e k ∧ (Sym.timely "매년 3월 10일까지" "L012412.A11.P3" w a e))) }
+    act := fun w (x, e, k, a) => (∃ e b : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ («보건복지부장관» w b) ∧ Sym.«대상» w e k ∧ («매년□» (.bound .le (.dayOfYear 3 10)) w a e))) }
 
 --| 의료 해외진출 및 외국인환자 유치 지원에 관한 법률 · L012412.A12 · 규범 N1 (permission)
 --| 각 호의 사업 목록은 c 가 I1~I9 중 하나임을 뜻함
@@ -1290,7 +1286,7 @@ def A14.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => True
     --| 행위: 유효기간 (x 는 인증 y 의 유효기간), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i) => ((«유효기간» w x i) ∧ (∃ auto7 : Entity, ((«4년» w auto7) ∧ («기간/2» w x auto7)))) }
+    act := fun w (x, i) => ((«유효기간» w x i) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 4 })) ∧ («기간/2» w x auto7)))) }
 
 --| 의료 해외진출 및 외국인환자 유치 지원에 관한 법률 · L012412.A14.P4 · 규범 N5 (permission)
 --| 단서: 조건부인증은 유효기간 1년, 미재인증 시 효력상실
@@ -1517,7 +1513,7 @@ def A18.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 종합계획 (x 는 의료 해외진출 및 외국인환자 유치 지원 종합계획)
     cond := fun w (x, e, c) => (OT.evaluative "종합계획" "L012412.A18.P1" w c)
     --| 행위: 수립 (e 는 주체 x 가 대상 c 를 수립하는 사건)
-    act := fun w (x, e, c) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기한5년마다» w e))) }
+    act := fun w (x, e, c) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기한□마다» (.period { years := 5 }) w e))) }
 
 --| 의료 해외진출 및 외국인환자 유치 지원에 관한 법률 · L012412.A18.P1 · 규범 N2 (permission)
 def A18.N2 : NormB (Entity × Entity × Entity) :=
@@ -1749,7 +1745,7 @@ def A22.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, i, c, e) => («보건복지부장관» w x)
     --| 조건: 의료해외진출대상 (x 는 의료 해외진출을 하려는 자), 신고미이행 (x 가 제4조제1항에 따른 신고를 하지 아니함), 의료해외진출개설자 (x 는 의료 해외진출을 하려는 의료기관의 개설자), 제5조위반 (x 가 제5조 우회투자 금지를 위반함)
-    cond := fun w (x, i, c, e) => (((«의료해외진출대상» w i) ∧ («신고미이행» w i)) ∨ ((«의료해외진출개설자» w i) ∧ («제5조위반» w i)))
+    cond := fun w (x, i, c, e) => (((«의료해외진출대상» w i) ∧ («신고미이행» w i)) ∨ ((«의료해외진출개설자» w i) ∧ («□위반» (.ref "L012412.A5") w i)))
     --| 행위: 시정명령 (행위자 x 가 사건 e 로 위반 사항 c 의 시정을 명함), 위반사항 (c 는 주체 x 가 준수하지 않은 법정 의무 사항), 시정기간 (e 는 시정하도록 정한 일정한 기간)
     act := fun w (x, i, c, e) => (∃ e : Entity, ((«시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«대상» w e c ∧ («위반사항» w c i) ∧ («시정기간» w e))) }
 
@@ -1832,7 +1828,7 @@ def A24.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («등록취소자» w x)
     --| 조건: 등록취소 (e 는 행위자 x 가 등록 g 를 취소하는 처분 사건), 취소후1년경과 (사건 e 가 등록 취소 처분 e0 로부터 1년이 지난 시점에 있음)
-    cond := fun w (x, e) => (∃ e0 : Entity, ((«등록취소/1» w e0) ∧ Sym.«대상» w e0 x ∧ ¬ («취소후1년경과» w e e0)))
+    cond := fun w (x, e) => (∃ e0 : Entity, ((«등록취소/1» w e0) ∧ Sym.«대상» w e0 x ∧ ¬ («취소후□경과» (.period { years := 1 }) w e e0)))
     --| 행위: 등록신청 (사건 e 에서 행위자가 제6조제1항ㆍ제2항에 따른 외국인환자 유치 등록을 신청함)
     act := fun w (x, e) => (∃ e2 : Entity, ((«등록신청/1» w e2) ∧ Sym.«행위자» w e2 x)) }
 
@@ -1912,7 +1908,7 @@ def A31.N8 : NormB (Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, y) => («시도지사» w x)
     --| 조건: -
-    cond := fun w (x, y) => ((«과태료부과대상» w y) ∧ («제2항제2호및제2호의2과태료아님» w y))
+    cond := fun w (x, y) => ((«과태료부과대상» w y) ∧ («□및□과태료아님» (.ref "L012412.A31.P2.I2") (.ref "L012412.A31.P2.I2_2") w y))
     --| 행위: 과태료부과 (c 는 행위자 x 가 위반자 y 에게 과태료를 부과하는 사건)
     act := fun w (x, y) => (∃ e : Entity, ((«과태료부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))
     --| 면제: 보건복지부장관 (x 는 보건복지부장관), 과태료부과징수권한
@@ -1926,7 +1922,8 @@ def A27_2.N1 : SanctionB :=
     --| 부과 요건: 위반자 (x 는 제16조의2제5항에 따라 준용되는 「의료법」 제34조의7제4항 또는 제6항을 위반한 자), 준용의료법의무위반 (x 가 i 번째 준용 조항(의료법 제34조의7제4항 또는 제6항)을 위반함)
     trigger := fun w x => (∀ x : Entity, ((«위반자» w x) → (∃ i : Entity, («준용의료법의무위반» w x i))))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 의료 해외진출 및 외국인환자 유치 지원에 관한 법률 · L012412.A29.I1 · 형벌 (필수, 법원)
 def A29.I1 : SanctionB :=
@@ -1936,7 +1933,8 @@ def A29.I1 : SanctionB :=
     --| 부과 요건: 신고허위 (x 가 사건 k 와 관련하여 의료 해외진출 신고를 허위로 함), 시정명령불이행 (x 가 제22조제2항의 시정명령을 이행하지 아니함)
     trigger := fun w x => (∃ k : Entity, ((«신고허위» w x k) ∨ («시정명령불이행/2» w x k)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 의료 해외진출 및 외국인환자 유치 지원에 관한 법률 · L012412.A29.I2 · 형벌 (필수, 법원)
 def A29.I2 : SanctionB :=
@@ -1946,7 +1944,8 @@ def A29.I2 : SanctionB :=
     --| 부과 요건: 부정등록 (x 가 거짓이나 그 밖의 부정한 방법으로 등록 k 를 받음)
     trigger := fun w x => (∃ k : Entity, («부정등록» w x k))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 의료 해외진출 및 외국인환자 유치 지원에 관한 법률 · L012412.A29.I3 · 형벌 (필수, 법원)
 def A29.I3 : SanctionB :=
@@ -1956,7 +1955,8 @@ def A29.I3 : SanctionB :=
     --| 부과 요건: 등록증양도대여 (x 가 등록증 k 를 양도 또는 대여함), 명의상호양수대여 (x 가 성명 또는 상호 k 를 사용하게 하거나 양수 또는 대여받음)
     trigger := fun w x => (∃ k : Entity, ((«등록증양도대여» w x k) ∨ («명의상호양수대여» w x k)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 의료 해외진출 및 외국인환자 유치 지원에 관한 법률 · L012412.A29.I3_2 · 형벌 (필수, 법원)
 def A29.I3_2 : SanctionB :=
@@ -1966,7 +1966,8 @@ def A29.I3_2 : SanctionB :=
     --| 부과 요건: 인증사칭 (사건 e 에서 행위자 x 가 인증 또는 조건부 인증을 사칭한다)
     trigger := fun w x => (∃ k : Entity, («인증사칭» w x k))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 의료 해외진출 및 외국인환자 유치 지원에 관한 법률 · L012412.A29.I4 · 형벌 (필수, 법원)
 def A29.I4 : SanctionB :=
@@ -1976,7 +1977,8 @@ def A29.I4 : SanctionB :=
     --| 부과 요건: 의료광고위반 (x 가 광고 k 로 제15조제1항 또는 제2항을 위반하여 의료광고를 함)
     trigger := fun w x => (∃ k : Entity, («의료광고위반» w x k))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 의료 해외진출 및 외국인환자 유치 지원에 관한 법률 · L012412 · 간주 «신고수리»
 def A4.P4 : Deeming :=

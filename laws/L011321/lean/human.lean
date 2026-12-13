@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011321
 open Lawlean Lawlean.Sym
 
-opaque «10일» : World → Entity → Prop
 opaque «각호자» : World → Entity → Entity → Prop
 opaque «개축변경이전명령/1» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
@@ -52,7 +51,6 @@ opaque «재결사건» : World → Entity → Prop
 opaque «재원확보/1» : World → Entity → Prop
 opaque «재정경제부장관» : World → Entity → Prop
 opaque «적립/1» : World → Entity → Prop
-opaque «제12조제1항» : World → Entity → Prop
 opaque «제안/1» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조성» : World → Entity → Entity → Prop
@@ -71,6 +69,9 @@ opaque «친수구역조성사업자» : World → Entity → Prop
 opaque «필요하다고인정» : World → Entity → Entity → Prop
 opaque «하천» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
+
+opaque «□검사» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «주변지역» : World → Entity → Prop
 
@@ -129,10 +130,6 @@ opaque «의견제출» : World → Entity → Entity → Prop
 opaque «기한» : World → Entity → Entity → Prop
 
 opaque «적용» : World → Entity → Entity → Prop
-
-opaque «국토계획법제8조» : World → Entity → Prop
-
-opaque «국토계획법제9조» : World → Entity → Prop
 
 opaque «중앙도시계획위원회» : World → Entity → Prop
 
@@ -260,8 +257,6 @@ opaque «한국토지주택공사» : World → Entity → Prop
 
 opaque «지방공사» : World → Entity → Prop
 
-opaque «제1항제2호자» : World → Entity → Prop
-
 opaque «출입가능» : World → Entity → Entity → Prop
 
 opaque «조사측량계획자» : World → Entity → Prop
@@ -293,8 +288,6 @@ opaque «주택» : World → Entity → Prop
 opaque «주택공급기준» : World → Entity → Prop
 
 opaque «주택공급방법» : World → Entity → Prop
-
-opaque «주택법제54조적용» : World → Entity → Entity → Prop
 
 opaque «수용사용» : World → Entity → Entity → Prop
 
@@ -460,8 +453,6 @@ opaque «기후에너지환경부령» : World → Entity → Prop
 def «기후에너지환경부령».delegated : Delegated Unit :=
   { src := "L011321.A29.P3", instrument := "기후에너지환경부령", what := "증표에 관하여 필요한 사항" }
 
-opaque «제1항검사» : World → Entity → Entity → Prop
-
 opaque «정부» : World → Entity → Prop
 
 opaque «하천관리기금» : World → Entity → Prop
@@ -507,8 +498,6 @@ opaque «기금» : World → Entity → Prop
 opaque «개발부담금조문» : World → Entity → Prop
 
 opaque «기금재원» : World → Entity → Entity → Prop
-
-opaque «제31조친수구역개발이익» : World → Entity → Prop
 
 opaque «일반회계특별회계전입금» : World → Entity → Prop
 
@@ -770,7 +759,7 @@ def A4.N4 : NormB (Entity × Entity) :=
   { src := "L011321.A4.P3"
     kind := .power
     --| 주체: -
-    subject := fun w (x, y) => (∃ b : Entity, ((«제12조제1항» w b) ∧ («각호자» w x b)))
+    subject := fun w (x, y) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L011321.A12.P1")) ∧ («각호자» w x b)))
     --| 조건: 사업계획 (x 는 사업계획)
     cond := fun w (x, y) => ((«사업계획» w y) ∧ («작성» w x y))
     --| 행위: 제안 (행위자 x 가 기후에너지환경부장관에게 사안 y 를 제안하는 행위), 기후에너지환경부장관 (x 는 기후에너지환경부장관), 지정 (사건 e 는 기후에너지환경부장관이 개체 y 를 사업시행자로 지정하는 행위), 변경 (행위자 x 가 친수구역 y 를 변경하는 행위), 해제 (x 는 계약의 해제)
@@ -824,7 +813,7 @@ def A4.N9 : NormB (Entity × Entity) :=
     --| 조건: 의견제출및협의기간 (x 는 의견제출 및 협의 기간), 요청있음 (관계 중앙행정기관장 또는 시도지사의 요청이 있음), 필요인정 (x 가 y 를 친수공간 조성·이용에 필요하다고 인정함)
     cond := fun w (x, y) => ((«의견제출및협의기간» w y) ∧ ((OT.evaluative "요청이 있는 경우 등" "L011321.A4.P7" w y) ∨ (Sym.evaluative2 "필요하다고 인정하는" "L011321.A4.P1" w x y)))
     --| 행위: 연장 (행위자 x 가 기간 y 를 연장하는 행위), 기한 (기간 x 의 한도가 y 일임)
-    act := fun w (x, y) => ((«연장» w x y) ∧ (∃ auto7 : Entity, ((«10일» w auto7) ∧ («기한» w y auto7)))) }
+    act := fun w (x, y) => ((«연장» w x y) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { days := 10 })) ∧ («기한» w y auto7)))) }
 
 --| 친수구역 활용에 관한 특별법 · L011321.A5 · 규범 N1 (obligation)
 --| 제5호는 대통령령 위임 항목으로 하위 규범에서 내용 확정
@@ -1125,7 +1114,7 @@ def A17.N1 : NormB (Entity × Entity) :=
     --| 조건: 친수구역조성사업 (x 는 친수구역을 국가하천과 조화롭게 기능을 갖추도록 조성ㆍ운영하는 사업), 목적달성필요 (사건 a 가 사업 x 의 목적 달성에 필요한 경우)
     cond := fun w (x, e) => ((«친수구역조성사업» w x) ∧ (Sym.evaluative2 "목적을 달성하기 위하여 필요한 경우" "L011321.A17.P1" w e x))
     --| 행위: 공급기준설정 (사건 e 가 주택의 공급기준을 따로 정하는 행위), 주택공급기준 (x 는 주택의 공급기준), 주택법제54조적용 (사건 a 가 주택법 제54조의 적용을 배제함)
-    act := fun w (x, e) => (∃ c : Entity, ((«공급기준설정» w e c) ∧ («주택공급기준» w c) ∧ Sym.«행위자» w e x ∧ («주택법제54조적용» w e x))) }
+    act := fun w (x, e) => (∃ c : Entity, ((«공급기준설정» w e c) ∧ («주택공급기준» w c) ∧ Sym.«행위자» w e x ∧ («□적용» (.ref "L001809.A54") w e x))) }
 
 --| 친수구역 활용에 관한 특별법 · L011321.A17.P2 · 규범 N2 (permission)
 --| 제1항에 따른 주택의 공급방법을 가리킴
@@ -1381,7 +1370,7 @@ def A29.N4 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L011321.A29.P3"
     kind := .obligation
     --| 주체: 공무원 (x 는 공무원), 제1항검사 (a 는 제1항에 따른 검사이며 x 가 수행)
-    subject := fun w (x, o, e, c) => ((«공무원» w o) ∧ («제1항검사» w e o))
+    subject := fun w (x, o, e, c) => ((«공무원» w o) ∧ («□검사» (.ref "L011321.A29.P1") w e o))
     --| 조건: 증표 (x 는 검사 권한을 표시하는 증표)
     cond := fun w (x, o, e, c) => ((«권한» w c) ∧ («증표» w c))
     --| 행위: 관계인 (x 는 관계인 (공익사업법 정의 차용 후보)), 증표 (x 는 검사 권한을 표시하는 증표)
@@ -1395,7 +1384,7 @@ def A29.N5 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관), 사업시행자 (x 는 친수구역조성사업을 시행하는 자)
     subject := fun w (x, e, y, k, a) => ((«기후에너지환경부장관» w x) ∧ («사업시행자» w y))
     --| 조건: 검사 (x 는 검사), 제1항검사 (a 는 제1항에 따른 검사이며 x 가 수행)
-    cond := fun w (x, e, y, k, a) => ((«검사» w k) ∧ («제1항검사» w a x) ∧ Sym.«대상» w a y)
+    cond := fun w (x, e, y, k, a) => ((«검사» w k) ∧ («□검사» (.ref "L011321.A29.P1") w a x) ∧ Sym.«대상» w a y)
     --| 행위: 검사계획 (x 는 검사 일시·이유·내용 등을 담은 검사계획), 기한전 (사건 e 가 검사 시작 7일 전까지 이루어짐)
     act := fun w (x, e, y, k, a) => (∃ e2 c : Entity, ((«알림» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 c ∧ («검사계획» w c) ∧ (Sym.evaluative2 "검사 7일 전까지" "L011321.A29.P4" w e2 k)))
     --| 면제: 긴급 (검사계획 사전 통지가 긴급하지 않은 경우가 아님 (불확정)), 증거인멸등 (c 를 미리 알리면 k 검사 목적 달성 불가 (불확정))

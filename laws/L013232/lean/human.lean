@@ -71,6 +71,8 @@ opaque «확정/1» : World → Entity → Prop
 opaque «확정된관리계획» : World → Entity → Prop
 opaque «활동» : World → Entity → Prop
 
+opaque «□부터다목까지» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «정의된기반시설» : World → Entity → Prop
@@ -483,8 +485,6 @@ opaque «사용절차» : World → Entity → Prop
 def «사용절차».delegated : Delegated Unit :=
   { src := "", instrument := "국토교통부령", what := "성능개선 충당금의 사용절차 등" }
 
-opaque «제2조제6호가목부터다목까지» : World → Entity → Prop
-
 opaque «특별회계» : World → Entity → Prop
 
 opaque «재원조달» : World → Entity → Entity → Prop
@@ -557,7 +557,7 @@ def «연구개발사업» : World → Entity → Prop :=
 
 --| 지속가능한 기반시설 관리 기본법 · L013232.A23.P1 · 정의 «공공관리주체»
 def «공공관리주체» : World → Entity → Prop :=
-  fun w x => ((«관리주체» w x) ∧ («제2조제6호가목부터다목까지» w x))
+  fun w x => ((«관리주체» w x) ∧ («□부터다목까지» (.ref "L013232.A2.I6.S1") w x))
 
 --| 지속가능한 기반시설 관리 기본법 · L013232.A1 · 규범 N1 (declaration)
 --| 목적 선언 조문으로 행위 규범이 아님; 위 식은 목적 내용을 술어로 나열한 것
@@ -1762,7 +1762,8 @@ def A29 : SanctionB :=
     --| 부과 요건: 업무수행 (x 가 업무 k 를 수행한다), 알게됨 (x 가 업무 k 를 수행하며 비밀 c 를 알게 된다), 비밀누설도용 (x 가 비밀 c 를 누설하거나 도용한다)
     trigger := fun w x => (∃ c k : Entity, ((«업무수행» w x k) ∧ («알게됨» w x k c) ∧ («비밀누설도용» w x c)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 지속가능한 기반시설 관리 기본법 · L013232.A9.P1 · 간주 «관리계획갈음»
 def A9.P1 : Deeming :=

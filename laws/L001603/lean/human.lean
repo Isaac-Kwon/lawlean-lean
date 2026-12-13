@@ -9,7 +9,6 @@ open Lawlean Lawlean.Sym
 
 opaque «과태료» : World → Entity → Prop
 opaque «구성» : World → Entity → Prop
-opaque «기간5년» : World → Entity → Prop
 opaque «당연퇴직/1» : World → Entity → Prop
 opaque «독촉/1» : World → Entity → Prop
 opaque «목적» : World → Entity → Prop
@@ -27,11 +26,16 @@ opaque «원자력연구개발계정» : World → Entity → Prop
 opaque «위원회» : World → Entity → Prop
 opaque «이용/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «임명당시결격» : World → Entity → Prop
-opaque «제1항에따른과태료» : World → Entity → Prop
 opaque «징수/1» : World → Entity → Prop
 opaque «통보» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
+
+opaque «□실태조사» : Quantity.Value → World → Entity → Prop
+opaque «□에따른과태료» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «납부기한□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «납부기한경과후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -316,8 +320,6 @@ opaque «원자력관련기관» : World → Entity → Prop
 
 opaque «자료요구» : World → Entity → Entity → Prop
 
-opaque «제1항실태조사» : World → Entity → Prop
-
 opaque «외국인» : World → Entity → Prop
 
 opaque «정부» : World → Entity → Prop
@@ -391,8 +393,6 @@ opaque «위탁임직원» : World → Entity → Prop
 opaque «징역» : World → Entity → Prop
 
 opaque «위반한사람» : World → Entity → Prop
-
-opaque «징역10년이하처한다» : World → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
 
@@ -660,7 +660,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
     subject := fun w (x, p, e) => («과학기술정보통신부장관» w x)
     --| 조건: 원자력이용 (x 는 원자력이용 (정의어))
-    cond := fun w (x, p, e) => ((«원자력이용» w p) ∧ («기간5년» w p))
+    cond := fun w (x, p, e) => ((«원자력이용» w p) ∧ («기간□» (.period { years := 5 }) w p))
     --| 행위: 수립 (사건 e 로 개체 c 를 수립함), 원자력진흥종합계획 (x 는 원자력이용을 위하여 5년마다 과학기술정보통신부장관이 수립하는 원자력진흥종합계획(종합계획))
     act := fun w (x, p, e) => (∃ e c : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («원자력진흥종합계획» w c))) }
 
@@ -995,7 +995,7 @@ def A14.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 과기정통부장관 (과학기술정보통신부장관)
     subject := fun w (x, i, a) => («과기정통부장관» w x)
     --| 조건: 발전용원자로운영자 (정의어 발전용원자로운영자), 부담금 (x 는 발전용원자로운영자가 부담하여야 할 금액(부담금)), 납부불이행 (x 가 부담금 i 를 납부기한 내에 납부하지 아니한 상태), 납부기한경과후7일이내 (시점 a 에서 기한 경과 후 7일 이내의 사건 e)
-    cond := fun w (x, i, a) => ((«발전용원자로운영자» w x) ∧ («부담금» w i) ∧ («납부불이행» w x i) ∧ (Sym.evaluative2 "납부기한 경과 후 7일 이내" "L001603.A14.P1" w a i))
+    cond := fun w (x, i, a) => ((«발전용원자로운영자» w x) ∧ («부담금» w i) ∧ («납부불이행» w x i) ∧ («납부기한경과후□» (.bound .le (.period { days := 7 })) w a i))
     --| 행위: 독촉 (e 는 사건, x 가 y 에게 납부를 독촉하는 행위 (y 는 행위자 상대방 역할로))
     act := fun w (x, i, a) => (∃ e : Entity, ((«독촉/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1020,7 +1020,7 @@ def A14.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 독촉장발부 (x 가 독촉장 e 를 발부한 사건)
     cond := fun w (x, i, e) => (∃ e : Entity, ((«독촉장발부» w e x) ∧ Sym.«대상» w e i))
     --| 행위: 납부기한부여 (x 가 y 에게 기한 z 를 준 사건), 납부기한10일이상60일이내 (기한 개체가 10일 이상 60일 이내의 기간)
-    act := fun w (x, i, e) => (∃ b : Entity, ((«납부기한부여» w e x b) ∧ (OT.evaluative "10일 이상 60일 이내" "L001603.A14.P3" w b))) }
+    act := fun w (x, i, e) => (∃ b : Entity, ((«납부기한부여» w e x b) ∧ («납부기한□□» (.bound .ge (.period { days := 10 })) (.bound .le (.period { days := 60 })) w b))) }
 
 --| 원자력 진흥법 · L001603.A14.P4 · 규범 N4 (permission)
 def A14.N4 : NormB (Entity × Entity × Entity) :=
@@ -1076,7 +1076,7 @@ def A16.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 장관 (x 는 과학기술정보통신부장관)
     subject := fun w (x, j, e0) => («장관» w x)
     --| 조건: 제1항실태조사 (x 는 제1항에 따른 실태조사), 필요인정 (필요한 때에는)
-    cond := fun w (x, j, e0) => ((«제1항실태조사» w j) ∧ (Sym.evaluative2 "필요한 때에는" "L001603.A17.P4" w e0 x))
+    cond := fun w (x, j, e0) => ((«□실태조사» (.ref "L001603.A16.P1") w j) ∧ (Sym.evaluative2 "필요한 때에는" "L001603.A17.P4" w e0 x))
     --| 행위: 자료요구 (사건 e 는 자료 제출·의견 진술 등의 요구), 원자력관련기관 (x 는 원자력 관련 기업·교육기관·연구기관 그 밖의 원자력 관련 기관)
     act := fun w (x, j, e0) => (∃ e y : Entity, ((«자료요구» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («원자력관련기관» w y) ∧ Sym.«대상» w e j)) }
 
@@ -1214,7 +1214,7 @@ def A23.N3 : NormB (Entity × Entity) :=
     --| 주체: 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
     subject := fun w (x, y) => («과학기술정보통신부장관» w x)
     --| 조건: -
-    cond := fun w (x, y) => ((«과태료» w y) ∧ («제1항에따른과태료» w y))
+    cond := fun w (x, y) => ((«과태료» w y) ∧ («□에따른과태료» (.ref "L001603.A23.P1") w y))
     --| 행위: 과태료부과징수 (x 가 과태료 y 를 부과·징수한다)
     act := fun w (x, y) => (∃ e : Entity, ((«과태료부과징수» w e y) ∧ Sym.«행위자» w e x)) }
 
@@ -1226,7 +1226,8 @@ def A22 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A20.N1 w (x, i, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 원자력 진흥법 · L001603.A23.P1.I1 · 과태료 (필수, 과학기술정보통신부장관)
 def A23.P1.I1 : SanctionB :=
@@ -1236,7 +1237,8 @@ def A23.P1.I1 : SanctionB :=
     --| 부과 요건: 보고하지아니함 (x 가 보고 의무를 이행하지 아니함), 거짓보고 (x 가 사건 e 로 거짓 보고함)
     trigger := fun w x => (∃ e : Entity, ((«보고하지아니함» w e x) ∨ («거짓보고» w e x)))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 원자력 진흥법 · L001603.A23.P1.I2 · 과태료 (필수, 과학기술정보통신부장관)
 def A23.P1.I2 : SanctionB :=
@@ -1246,7 +1248,8 @@ def A23.P1.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i : Entity, (Sym.NormB.violatedBy A13.N3 w (x, i, a)))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 원자력 진흥법 · L001603.A21_2 · 간주 «공무원»
 def A21_2 : Deeming :=

@@ -1,0 +1,278 @@
+{
+ "counts": {
+  "index": 8,
+  "kept_kind": 2,
+  "ordinal": 3,
+  "typed": 8,
+  "typed_denotes": 3,
+  "typed_generic": 5,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "def:신고대상정관사항",
+   "src": "L000591.A17_12",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "def:신고대상정관사항",
+   "src": "L000591.A17_12",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "def:신고대상정관사항",
+   "src": "L000591.A17_12",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수7",
+   "owner": "def:신고대상정관사항",
+   "src": "L000591.A17_12",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수10",
+   "owner": "def:신고대상정관사항",
+   "src": "L000591.A17_12",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수11",
+   "owner": "def:신고대상정관사항",
+   "src": "L000591.A17_12",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제1차합격",
+   "owner": "A6.N3",
+   "src": "L000591.A6.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제1차면제",
+   "owner": "A6.N3",
+   "src": "L000591.A6.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2조제5호부터",
+   "owner": "A9.N1",
+   "src": "L000591.A9.P1",
+   "status": "typed",
+   "stem": "□부터",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000591.A2.I5"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "def",
+   "name": "제1호행위",
+   "owner": "A13_2.N2",
+   "src": "L000591.A13_2.I2",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 4,
+   "how": "generic",
+   "kind": "prim",
+   "name": "매년1월말제출",
+   "owner": "A13_4.N2",
+   "src": "L000591.A13_4.P1",
+   "status": "typed",
+   "stem": "매년□제출",
+   "values": [
+    {
+     "day": 0,
+     "month": 1,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "출자1계좌금액",
+   "owner": "A17.N6",
+   "reason": "digits not understood: '1'",
+   "src": "L000591.A17.P2.I5",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록취소후3년경과",
+   "owner": "A17_3.N3",
+   "src": "L000591.A17_3.P3",
+   "status": "typed",
+   "stem": "등록취소후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "5명이상",
+   "owner": "A17_8.N1",
+   "src": "L000591.A17_8.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 5,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제1항사유",
+   "owner": "A17_11.N2",
+   "src": "L000591.A17_11.P2",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수1",
+   "owner": "A17_12.N1",
+   "src": "L000591.A17_12",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1호부터제3호해당",
+   "owner": "A20.N1",
+   "src": "L000591.A20",
+   "status": "typed",
+   "stem": "□부터□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000591.A20.I1"
+    },
+    {
+     "t": "ref",
+     "uid": "L000591.A20.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3개월이상",
+   "owner": "A24_2.N3",
+   "src": "L000591.A24_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년이내",
+   "owner": "A27.N4",
+   "src": "L000591.A27.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수3",
+   "owner": "A27.N5",
+   "src": "L000591.A27.P6",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제29조제3항제3호및제4호죄자",
+   "owner": "A30_2.N1",
+   "src": "L000591.A30_2",
+   "status": "typed",
+   "stem": "□및□죄자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000591.A29.P3.I3"
+    },
+    {
+     "t": "ref",
+     "uid": "L000591.A29.P3.I4"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "사정알고제3자",
+   "owner": "A30_2.N1",
+   "src": "L000591.A30_2",
+   "status": "ordinal"
+  }
+ ]
+}

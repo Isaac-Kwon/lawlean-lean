@@ -41,6 +41,9 @@ opaque «포상고용지원/2» : World → Entity → Entity → Prop
 opaque «포함사항/1» : World → Entity → Prop
 opaque «활용지원/1» : World → Entity → Prop
 
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «경개» : World → Entity → Prop
@@ -112,8 +115,6 @@ opaque «중앙행정기관장» : World → Entity → Prop
 opaque «국회상임위» : World → Entity → Prop
 
 opaque «자료» : World → Entity → Prop
-
-opaque «5년마다» : World → Entity → Prop
 
 opaque «연계» : World → Entity → Entity → Prop
 
@@ -434,8 +435,6 @@ opaque «관계전산망» : World → Entity → Prop
 
 opaque «요청기관» : World → Entity → Prop
 
-opaque «제1항업무» : World → Entity → Prop
-
 opaque «기간» : World → Entity → Prop
 
 opaque «인력지원전문기관» : World → Entity → Prop
@@ -584,7 +583,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k, a) => True
     --| 행위: 기본계획 (x 는 농어업고용인력 지원 기본계획), 수립 (x 는 기본계획 또는 시행계획 등 계획의 수립), 중앙행정기관장 (x 는 관계 중앙행정기관의 장), 5년마다 (x 는 5년 주기로 반복되는 시기)
-    act := fun w (x, k, a) => (∃ p : Entity, ((«기본계획» w p) ∧ («수립» w p) ∧ («중앙행정기관장» w a) ∧ («5년마다» w p))) }
+    act := fun w (x, k, a) => (∃ p : Entity, ((«기본계획» w p) ∧ («수립» w p) ∧ («중앙행정기관장» w a) ∧ («□마다» (.period { years := 5 }) w p))) }
 
 --| 농어업고용인력 지원 특별법 · L014397.A5.P2 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity × Entity) :=
@@ -652,7 +651,7 @@ def A5.N7 : NormB (Entity × Entity) :=
     --| 조건: 기본계획 (x 는 농어업고용인력 지원 기본계획), 특성고려 (x 계획은 상위계획과 관할 지역의 특성을 고려하여 세움)
     cond := fun w (y, p) => ((«기본계획» w p) ∧ (Sym.evaluative2 "특성을 고려하여" "L014397.A5.P6" w p y))
     --| 행위: 시도계획 (x 는 시ㆍ도계획), 수립 (x 는 기본계획 또는 시행계획 등 계획의 수립), 시행 (x 는 계획을 실행하는 행위), 5년마다 (x 는 5년 주기로 반복되는 시기)
-    act := fun w (y, p) => (∃ q : Entity, ((«시도계획» w q) ∧ («수립» w q) ∧ («시행» w q) ∧ («5년마다» w q))) }
+    act := fun w (y, p) => (∃ q : Entity, ((«시도계획» w q) ∧ («수립» w q) ∧ («시행» w q) ∧ («□마다» (.period { years := 5 }) w q))) }
 
 --| 농어업고용인력 지원 특별법 · L014397.A5.P6 · 규범 N8 (obligation)
 def A5.N8 : NormB (Entity × Entity × Entity × Entity) :=
@@ -674,7 +673,7 @@ def A5.N9 : NormB (Entity × Entity × Entity) :=
     --| 조건: 시도계획 (x 는 시ㆍ도계획), 기본계획 (x 는 농어업고용인력 지원 기본계획), 특성고려 (x 계획은 상위계획과 관할 지역의 특성을 고려하여 세움)
     cond := fun w (z, q, p) => (((«시도계획» w q) ∨ («기본계획» w q)) ∧ (Sym.evaluative2 "특성을 고려하여" "L014397.A5.P6" w p z))
     --| 행위: 시군구계획 (x 는 시ㆍ군ㆍ구계획), 수립 (x 는 기본계획 또는 시행계획 등 계획의 수립), 시행 (x 는 계획을 실행하는 행위), 5년마다 (x 는 5년 주기로 반복되는 시기)
-    act := fun w (z, q, p) => (∃ r : Entity, ((«시군구계획» w r) ∧ («수립» w r) ∧ («시행» w r) ∧ («5년마다» w r))) }
+    act := fun w (z, q, p) => (∃ r : Entity, ((«시군구계획» w r) ∧ («수립» w r) ∧ («시행» w r) ∧ («□마다» (.period { years := 5 }) w r))) }
 
 --| 농어업고용인력 지원 특별법 · L014397.A6.P1 · 규범 N1 (obligation)
 --| 주체 두 명 중 각각 실시
@@ -1304,7 +1303,7 @@ def A20.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 장관 (x 는 농림축산식품부장관 또는 해양수산부장관)
     subject := fun w (x, y, i) => («장관» w x)
     --| 조건: 제1항업무 (x 는 제1항의 업무), 요청기관 (x 는 국가기관·지방자치단체의 장 또는 관련 기관·단체의 장)
-    cond := fun w (x, y, i) => ((«제1항업무» w i) ∧ («요청기관» w y))
+    cond := fun w (x, y, i) => ((«□업무» (.ref "L014397.A20.P1") w i) ∧ («요청기관» w y))
     --| 행위: 요청 (x 는 자료 제출 요청 사건)
     act := fun w (x, y, i) => (∃ e : Entity, ((«요청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e i)) }
 

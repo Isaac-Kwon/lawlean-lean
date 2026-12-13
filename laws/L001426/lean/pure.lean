@@ -21,6 +21,8 @@ opaque Jigeup1 : World → Entity → Prop
 opaque Jiwon1 : World → Entity → Prop
 opaque Haengjeongcheong : World → Entity → Prop
 
+opaque QChucheoninjung : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Mokjeok : World → Entity → Prop
 
 opaque Seonchuljaejik : World → Entity → Entity → Prop
@@ -104,8 +106,6 @@ opaque Gyotongtongsinsamusiljiwon : World → Entity → Entity → Prop
 opaque Chiryo : World → Entity → Entity → Prop
 
 opaque Jeonjikdaetongryeongpilyoyeu : World → Entity → Entity → Prop
-
-opaque Je1hangchucheoninjung : World → Entity → Entity → Prop
 
 opaque Jeongbu : World → Entity → Prop
 
@@ -215,7 +215,7 @@ def A6.N3 : NormB (Entity × Entity × Entity) :=
     kind := .declaration
     subject := fun w (x, y, e) => (Jeonjikdaetongryeong w x)
     cond := fun w (x, y, e) => (Dulsuitneun w x y)
-    act := fun w (x, y, e) => (∃ e : Entity, ((Immyeong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ (Je1hangchucheoninjung w x y))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((Immyeong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ (QChucheoninjung (.ref "L001426.A6.P1") w x y))) }
 
 def A6.N4 : NormB (Entity × Entity) :=
   { src := "L001426.A6.P2"

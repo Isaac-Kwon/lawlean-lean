@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001607
 open Lawlean Lawlean.Sym
 
-opaque «10년이내» : World → Entity → Prop
-opaque «10년초과» : World → Entity → Prop
-opaque «30일이내» : World → Entity → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «간행배포/1» : World → Entity → Prop
 opaque «개발목적» : World → Entity → Prop
 opaque «개발사업계획/1» : World → Entity → Prop
@@ -165,7 +161,6 @@ opaque «재반입신고/1» : World → Entity → Prop
 opaque «적정성검토/1» : World → Entity → Prop
 opaque «전문인력양성/1» : World → Entity → Prop
 opaque «접수/1» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
 opaque «제1항제2호3호경비» : World → Entity → Prop
 opaque «제작또는개발» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -226,6 +221,15 @@ opaque «협조/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 opaque «훈련실시/3» : World → Entity → Entity → Entity → Prop
 opaque «훼손방지필요» : World → Entity → Entity → Prop
+
+opaque «□관리대상» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용배제» : Quantity.Value → World → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□통지» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «반출예정일□전» : Quantity.Value → World → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
+opaque «통지기간□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «보존» : World → Entity → Entity → Prop
 
@@ -359,8 +363,6 @@ opaque «수립» : World → Entity → Entity → Prop
 
 opaque «협의» : World → Entity → Entity → Prop
 
-opaque «주기5년» : World → Entity → Prop
-
 opaque «의견» : World → Entity → Prop
 
 opaque «대통령령소유자등» : World → Entity → Prop
@@ -476,8 +478,6 @@ opaque «조경공사» : World → Entity → Prop
 opaque «원형변경공사» : World → Entity → Prop
 
 opaque «건설공사시행자» : World → Entity → Prop
-
-opaque «국가유산기본법제3조제2호해당» : World → Entity → Prop
 
 opaque «보호필요» : World → Entity → Entity → Prop
 
@@ -800,8 +800,6 @@ opaque «문화유산지능정보화추진» : World → Entity → Entity → P
 opaque «문화유산데이터사업» : World → Entity → Prop
 
 opaque «메타데이터관리» : World → Entity → Entity → Prop
-
-opaque «제1항관리대상» : World → Entity → Entity → Prop
 
 opaque «문화유산데이터공동활용체계» : World → Entity → Prop
 
@@ -1209,8 +1207,6 @@ opaque «재반입조건» : World → Entity → Entity → Prop
 
 opaque «반출허가신청» : World → Entity → Entity → Prop
 
-opaque «반출예정일5개월전» : World → Entity → Prop
-
 opaque «전산시스템제출» : World → Entity → Entity → Prop
 
 opaque «반출허가신청서양식» : World → Entity → Prop
@@ -1309,8 +1305,6 @@ opaque «기록» : World → Entity → Prop
 
 opaque «연구기관» : World → Entity → Prop
 
-opaque «제44조제3항규정» : World → Entity → Prop
-
 opaque «소재불명» : World → Entity → Prop
 
 opaque «유실도난» : World → Entity → Prop
@@ -1341,19 +1335,7 @@ def «보상절차».delegated : Delegated Unit :=
 
 opaque «임시지정문화유산보호» : World → Entity → Prop
 
-opaque «제35조1항준용» : World → Entity → Entity → Prop
-
-opaque «제37조준용» : World → Entity → Entity → Prop
-
-opaque «제39조준용» : World → Entity → Entity → Prop
-
-opaque «제40조1항준용» : World → Entity → Entity → Prop
-
-opaque «제40조2항준용» : World → Entity → Entity → Prop
-
 opaque «제42조1항1호3호준용» : World → Entity → Entity → Prop
-
-opaque «제46조준용» : World → Entity → Entity → Prop
 
 opaque «법령» : World → Entity → Prop
 
@@ -1513,8 +1495,6 @@ opaque «국유문화유산관리» : World → Entity → Entity → Prop
 
 opaque «무상관리전환» : World → Entity → Entity → Prop
 
-opaque «국유재산법제17조적용배제» : World → Entity → Prop
-
 opaque «회계» : World → Entity → Prop
 
 opaque «관리청» : World → Entity → Prop
@@ -1522,8 +1502,6 @@ opaque «관리청» : World → Entity → Prop
 opaque «국유» : World → Entity → Prop
 
 opaque «따름» : World → Entity → Entity → Prop
-
-opaque «제35조1항행위» : World → Entity → Entity → Prop
 
 opaque «동의» : World → Entity → Entity → Prop
 
@@ -1752,8 +1730,6 @@ opaque «도난유실공고» : World → Entity → Prop
 opaque «출처훼손» : World → Entity → Prop
 
 opaque «자료정보요청» : World → Entity → Entity → Entity → Entity → Prop
-
-opaque «제1항통지» : World → Entity → Prop
 
 opaque «허가받은자» : World → Entity → Prop
 
@@ -2039,12 +2015,6 @@ opaque «건조물보호건조물» : World → Entity → Entity → Prop
 
 opaque «침해» : World → Entity → Entity → Prop
 
-opaque «제95조죄» : World → Entity → Prop
-
-opaque «징역10년이하» : World → Entity → Prop
-
-opaque «벌금1억원이하» : World → Entity → Prop
-
 opaque «과실» : World → Entity → Entity → Prop
 
 opaque «범죄» : World → Entity → Prop
@@ -2147,7 +2117,7 @@ def «주민지원사업» : World → Entity → Prop :=
 
 --| 문화유산의 보존 및 활용에 관한 법률 · L001607.A22_6.P4 · 정의 «인증유효»
 def «인증유효» : World → Entity → Entity → Prop :=
-  fun w y a => ((«인증/1» w y) ∧ («인증일» w a y) ∧ (∃ auto2 : Entity, ((«3년» w auto2) ∧ («유효기간» w y auto2))))
+  fun w y a => ((«인증/1» w y) ∧ («인증일» w a y) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 3 })) ∧ («유효기간» w y auto2))))
 
 --| 문화유산의 보존 및 활용에 관한 법률 · L001607.A22_17.P1 · 정의 «공공정보»
 def «공공정보» : World → Entity → Prop :=
@@ -2433,7 +2403,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 주체: 국가유산청장 (x 는 국가유산청장)
     subject := fun w (x, e) => («국가유산청장» w x)
     --| 조건: 주기5년 (x 는 5년 주기로 수행되는 사건)
-    cond := fun w (x, e) => ((«주기5년» w e) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, e) => ((«주기□» (.period { years := 5 }) w e) ∧ Sym.«행위자» w e x)
     --| 행위: 기본계획 (x 는 이 법에 따른 문화유산 종합 기본계획), 수립 (사건 e 로 기본계획 x 를 수립한다), 시도지사 (x 는 시ㆍ도지사), 협의 (사건 e 에서 관계 중앙행정기관의 장·시도지사와 협의한다)
     act := fun w (x, e) => (∃ c : Entity, ((«기본계획» w c) ∧ («수립» w e c) ∧ (∃ y : Entity, ((«시도지사» w y) ∧ («협의» w e y))))) }
 
@@ -3392,7 +3362,7 @@ def A22_10.N2 : NormB (Entity × Entity) :=
     --| 주체: 국가유산청장 (x 는 국가유산청장)
     subject := fun w (x, i) => («국가유산청장» w x)
     --| 조건: 제1항관리대상 (i 는 제1항에 따라 x 가 관리하는 문화유산데이터이다)
-    cond := fun w (x, i) => («제1항관리대상» w i x)
+    cond := fun w (x, i) => («□관리대상» (.ref "L001607.A22_10.P1") w i x)
     --| 행위: 메타데이터관리 (k 는 제1항에 따라 관리하는 문화유산데이터 i 에 대한 메타데이터 및 데이터관계도의 체계적 관리)
     act := fun w (x, i) => (∃ k : Entity, ((«메타데이터관리» w k i) ∧ Sym.«행위자» w k x)) }
 
@@ -4002,7 +3972,7 @@ def A31.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 국보보물국가민속 (x 는 국보, 보물 또는 국가민속문화유산), 통지받음 (x 는 제5항과 제28조에 따른 해제 통지를 받은 소유자)
     cond := fun w (x, y, a, e) => ((«국보보물국가민속» w y) ∧ («통지받음» w x a))
     --| 행위: 지정서반납 (사건 e 는 지정서를 국가유산청장에게 반납하는 행위), 국가유산청장 (x 는 국가유산청장), 통지기간30일 (사건 a(통지 수령)로부터 30일 이내에 사건 e(반납)가 이루어짐)
-    act := fun w (x, y, a, e) => (∃ e : Entity, ((«지정서반납» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto19 : Entity, ((«국가유산청장» w auto19) ∧ Sym.«상대방» w e auto19)) ∧ Sym.«대상» w e y ∧ (Sym.timely "그 통지를 받은 날부터 30일 이내" "L001607.A31.P6" w a e))) }
+    act := fun w (x, y, a, e) => (∃ e : Entity, ((«지정서반납» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto19 : Entity, ((«국가유산청장» w auto19) ∧ Sym.«상대방» w e auto19)) ∧ Sym.«대상» w e y ∧ («통지기간□» (.period { days := 30 }) w a e))) }
 
 --| 문화유산의 보존 및 활용에 관한 법률 · L001607.A32.P1 · 규범 N1 (permission)
 --| 국가유산청장이 임시지정할 수 있다는 권한
@@ -4127,7 +4097,7 @@ def A35.N5 : NormB (Entity × Entity × Entity) :=
     --| 행위: 허가통지 (사건 e 에서 x 가 허가 여부를 신청인 y 에게 통지한다 (z 는 허가 신청)), 허가통지기간 (신청을 받은 날부터 30일 이내 (심의기간 제외))
     act := fun w (x, i, a) => (∃ e c : Entity, ((«허가통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«내용» w e c ∧ (Sym.timely "신청을 받은 날부터 30일 이내 (심의기간 제외)" "L001607.A35.P4" w a e)))
     --| 면제: 심의종료 (국가유산위원회 심의 a 가 사건 e 로 종료됨), 7일이내 (심의가 종료된 날부터 7일 이내)
-    exempt := fun w (x, i, a) => (∃ e : Entity, ((«심의종료» w a e) ∧ (Sym.timely "심의가 종료된 날부터 7일 이내" "L001607.A35.P4" w e a))) }
+    exempt := fun w (x, i, a) => (∃ e : Entity, ((«심의종료» w a e) ∧ (Quantity.span .le ({ days := 7 }) w e a))) }
 
 --| 문화유산의 보존 및 활용에 관한 법률 · L001607.A36.P1 · 규범 N1 (obligation)
 --| 허가는 세 기준이 모두 충족될 때에만 하여야 함; 특별자치시장 등 다른 허가권자도 주체에 포함됨
@@ -4202,7 +4172,7 @@ def A39.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 반출허가신청 (사건 e 에서 x 가 반출허가신청서 y 를 제출한다), 반출허가신청서양식, 전산시스템제출 (사건 e 는 관세청장 운영 전산시스템을 통한 제출), 반출예정일5개월전 (사건 e 는 반출 예정일 5개월 전 제출 시점)
-    act := fun w (x, e) => (∃ e2 y : Entity, ((«반출허가신청» w e2 x) ∧ («반출허가신청서양식» w y) ∧ («전산시스템제출» w e2 y) ∧ («반출예정일5개월전» w e2) ∧ Sym.«대상» w e2 y)) }
+    act := fun w (x, e) => (∃ e2 y : Entity, ((«반출허가신청» w e2 x) ∧ («반출허가신청서양식» w y) ∧ («전산시스템제출» w e2 y) ∧ («반출예정일□전» (.period { months := 5 }) w e2) ∧ Sym.«대상» w e2 y)) }
 
 --| 문화유산의 보존 및 활용에 관한 법률 · L001607.A39.P2 · 규범 N3 (obligation)
 def A39.N3 : NormB (Entity × Entity) :=
@@ -4435,7 +4405,7 @@ def A47.N1 : NormB (Entity) :=
     --| 조건: 임시지정문화유산보호 (x 는 임시지정문화유산의 보호 대상 또는 그 보호 관련 사항)
     cond := fun w x => («임시지정문화유산보호» w x)
     --| 행위: 제35조1항준용, 제37조준용, 제39조준용, 제40조1항준용, 제40조2항준용, 제42조1항1호3호준용, 제46조준용
-    act := fun w x => ((«제35조1항준용» w x x) ∧ («제37조준용» w x x) ∧ («제39조준용» w x x) ∧ («제40조1항준용» w x x) ∧ («제40조2항준용» w x x) ∧ («제42조1항1호3호준용» w x x) ∧ («제46조준용» w x x)) }
+    act := fun w x => ((«□준용» (.ref "L001607.A35.P1") w x x) ∧ («□준용» (.ref "L001607.A37") w x x) ∧ («□준용» (.ref "L001607.A39") w x x) ∧ («□준용» (.ref "L001607.A40.P1") w x x) ∧ («□준용» (.ref "L001607.A40.P2") w x x) ∧ («제42조1항1호3호준용» w x x) ∧ («□준용» (.ref "L001607.A46") w x x)) }
 
 --| 문화유산의 보존 및 활용에 관한 법률 · L001607.A48.P1 · 규범 N1 (obligation)
 --| 주체가 국가지정문화유산 자체이므로 행위자 대신 대상으로 표현
@@ -4529,7 +4499,7 @@ def A48.N9 : NormB (Entity × Entity × Entity) :=
     --| 조건: 허가신청 (사건 e 에서 신청인이 허가를 신청한다), 신청인 (x 는 허가 또는 변경허가를 신청한 자)
     cond := fun w (x, a, e) => (∃ a : Entity, ((∃ auto24 : Entity, ((«신청인» w auto24) ∧ («허가신청» w a auto24))) ∧ (∃ auto25 : Entity, ((«신청인» w auto25) ∧ Sym.«행위자» w a auto25))))
     --| 행위: 통지 (x 는 임시지정의 통지 행위), 신청인 (x 는 허가 또는 변경허가를 신청한 자)
-    act := fun w (x, a, e) => (∃ e c : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto26 : Entity, ((«신청인» w auto26) ∧ Sym.«상대방» w e auto26)) ∧ Sym.«내용» w e c ∧ («허가여부» w c) ∧ («30일이내» w a e))) }
+    act := fun w (x, a, e) => (∃ e c : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto26 : Entity, ((«신청인» w auto26) ∧ Sym.«상대방» w e auto26)) ∧ Sym.«내용» w e c ∧ («허가여부» w c) ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 문화유산의 보존 및 활용에 관한 법률 · L001607.A51.P1 · 규범 N1 (permission)
 --| 보조 범위는 전부 또는 일부
@@ -4771,7 +4741,7 @@ def A63.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 국유문화유산 (i 는 국유문화유산이다), 국유문화유산관리 (x 는 개체 i(국유문화유산)를 관리하는 국가유산청장), 관리전환받음 (a 는 사건 e 로 국유문화유산을 관리하기 위해 다른 회계로부터 관리전환을 받는 것)
     cond := fun w (x, i, e) => ((«국유문화유산» w i) ∧ («국유문화유산관리» w x i) ∧ («관리전환받음» w e i) ∧ Sym.«행위자» w e x)
     --| 행위: 무상관리전환 (사건 e 가 무상 관리전환임을 나타냄 (대가 없이)), 국유재산법제17조적용배제 (사건 e 에 대해 국유재산법 제17조의 유상 원칙이 적용되지 않음)
-    act := fun w (x, i, e) => ((«무상관리전환/1» w e) ∧ («국유재산법제17조적용배제» w e)) }
+    act := fun w (x, i, e) => ((«무상관리전환/1» w e) ∧ («□적용배제» (.ref "L001598.A17") w e)) }
 
 --| 문화유산의 보존 및 활용에 관한 법률 · L001607.A64.P1 · 규범 N1 (obligation)
 --| 관리청 상대방 결속은 관리청(i) 술어로 처리; 통지 대상은 소유자·점유자, 상대는 관리청
@@ -4793,7 +4763,7 @@ def A65.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리청 (x 는 국유문화유산의 관리청(행정재산을 관리하는 중앙관서의 장 등))
     subject := fun w (x, i, a) => («관리청» w x)
     --| 조건: 국가지정문화유산 (x 는 국가유산청장이 제23조~제26조에 따라 지정한 문화유산), 임시지정문화유산 (i 는 제32조에 따른 임시지정문화유산이다), 관리 (사건 e 로 개체 i 를 관리), 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐)), 제35조1항행위 (행위 a 는 제35조제1항 각 호에 정하여진 행위이다 (i 에 관하여))
-    cond := fun w (x, i, a) => (((«국가지정문화유산» w i) ∨ («임시지정문화유산» w i)) ∧ («관리» w x i) ∧ («행위» w a) ∧ ¬ («제35조1항행위» w a i))
+    cond := fun w (x, i, a) => (((«국가지정문화유산» w i) ∨ («임시지정문화유산» w i)) ∧ («관리» w x i) ∧ («행위» w a) ∧ ¬ («□행위» (.ref "L001607.A35.P1") w a i))
     --| 행위: 동의 (사건 e 는 행위 a 에 대한 국가유산청장의 동의이다), 미리 (사건 a 이 사건 e 보다 앞섬), 국가유산청장 (x 는 국가유산청장)
     act := fun w (x, i, a) => (∃ e : Entity, ((«동의» w e a) ∧ (Sym.timely "미리" "L001607.A22_17.P1" w e a) ∧ (∃ auto32 : Entity, ((«국가유산청장» w auto32) ∧ Sym.«행위자» w e auto32)) ∧ Sym.«대상» w e a)) }
 
@@ -4833,7 +4803,7 @@ def A66_2.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => (∃ a : Entity, ((«사용허가» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a e))
     --| 행위: 국유재산사용허가기간 (사건 e 의 사용허가 기간이 10년 이내이다)
-    act := fun w (x, e) => (∃ auto34 : Entity, ((«10년이내» w auto34) ∧ («국유재산사용허가기간» w e auto34))) }
+    act := fun w (x, e) => (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.bound .le (.period { years := 10 }))) ∧ («국유재산사용허가기간» w e auto34))) }
 
 --| 문화유산의 보존 및 활용에 관한 법률 · L001607.A66_2.P2 · 규범 N3 (permission)
 def A66_2.N3 : NormB (Entity × Entity) :=
@@ -4855,7 +4825,7 @@ def A66_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, g) => (∃ a : Entity, ((«갱신» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a e ∧ («갱신기간» w g a)))
     --| 행위: 국유재산사용허가기간 (사건 e 의 사용허가 기간이 10년 이내이다)
-    act := fun w (x, e, g) => (∃ auto35 : Entity, ((«10년초과» w auto35) ∧ («국유재산사용허가기간» w g auto35))) }
+    act := fun w (x, e, g) => (∃ auto35 : Entity, ((Quantity.denotes w auto35 (.bound .gt (.period { years := 10 }))) ∧ («국유재산사용허가기간» w g auto35))) }
 
 --| 문화유산의 보존 및 활용에 관한 법률 · L001607.A66_2.P3 · 규범 N5 (permission)
 --| 「국유재산법」 제18조제1항 각 호 외 본문 배제; 목적 술어 '목적(e,i)'은 보존·관리·활용 등 위하여 필요한 경우
@@ -5344,7 +5314,7 @@ def A78_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가유산청장 (x 는 국가유산청장)
     subject := fun w (x, y, c) => («국가유산청장» w x)
     --| 조건: 알림 (x 는 기본계획 수립 사실의 통지 사건), 제1항통지 (x 는 제1항에 따른 통지 사건)
-    cond := fun w (x, y, c) => (∃ e0 : Entity, ((«알림» w e0) ∧ Sym.«대상» w e0 c ∧ («제1항통지» w e0)))
+    cond := fun w (x, y, c) => (∃ e0 : Entity, ((«알림» w e0) ∧ Sym.«대상» w e0 c ∧ («□통지» (.ref "L001607.A78_2.P1") w e0)))
     --| 행위: 자료정보요청 (사건 e 에서 x 가 y 에게 자료 또는 정보 c 의 제공을 요청한다)
     act := fun w (x, y, c) => (∃ e : Entity, («자료정보요청» w e x y c)) }
 
@@ -5689,7 +5659,7 @@ def A81.N2 : NormB (Entity × Entity) :=
     --| 조건: 관리단체지정해제 (x 는 제34조에 따른 관리단체 지정 또는 그 해제 사건)
     cond := fun w (x, y) => («관리단체지정해제» w x)
     --| 행위: 준용 (조문 a 를 이 조항에 준용)
-    act := fun w (x, y) => (∃ auto43 : Entity, ((«제1항» w auto43) ∧ («준용/1» w auto43)))
+    act := fun w (x, y) => (∃ auto43 : Entity, ((Quantity.denotes w auto43 (.ref "L001607.A81.P1")) ∧ («준용/1» w auto43)))
     --| 면제: 전속권리의무 (x 는 소유자에게 전속하는 권리 또는 의무), 소유자 (x 는 물건 y 의 소유자)
     exempt := fun w (x, y) => (∃ w' : Entity, ((«전속권리의무» w w') ∧ («소유자» w y w'))) }
 
@@ -5898,7 +5868,8 @@ def A91.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i y : Entity, (Sym.NormB.violatedBy A91.N1 w (x, e, y, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 문화유산의 보존 및 활용에 관한 법률 · L001607.A98.P1 · 벌금 (필수, 법원)
 def A98.P1 : SanctionB :=
@@ -5908,7 +5879,8 @@ def A98.P1 : SanctionB :=
     --| 부과 요건: 과실범죄 (x 는 행위 e 에서 과실로 죄 k 를 저지른 자)
     trigger := fun w x => (∃ k : Entity, («과실범죄» w x k))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 문화유산의 보존 및 활용에 관한 법률 · L001607.A98.P2 · 금고 (필수, 법원)
 def A98.P2 : SanctionB :=
@@ -5918,7 +5890,8 @@ def A98.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => («업무상과실범죄» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("금고", (.bound .le (.period { years := 3 })))] }
 
 --| 문화유산의 보존 및 활용에 관한 법률 · L001607.A99.P1 · 형벌 (필수, 법원)
 def A99.P1 : SanctionB :=
@@ -5938,7 +5911,8 @@ def A99.P1.I3 : SanctionB :=
     --| 부과 요건: 무허가영업 (x 는 제75조제1항의 문화유산매매업 허가를 받지 아니하고 영업행위를 한 자)
     trigger := fun w x => («무허가영업» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 문화유산의 보존 및 활용에 관한 법률 · L001607.A99.P2.I1 · 형벌 (필수, 법원)
 def A99.P2 : SanctionB :=
@@ -5948,7 +5922,8 @@ def A99.P2 : SanctionB :=
     --| 부과 요건: 무허가현상변경 (x 는 제35조제1항제1호 또는 제2호에 따른 허가 없이 지정문화유산 또는 임시지정문화유산의 현상을 변경하거나 그 보존에 영향을 미칠 우려가 있는 행위를 한 자), 자기문화유산 (x 는 개체 i 가 자기 소유인 자)
     trigger := fun w x => (∃ i : Entity, ((«무허가현상변경» w x) ∧ («자기문화유산» w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 문화유산의 보존 및 활용에 관한 법률 · L001607.A101_2 · 징역 (필수, 법원)
 def A101_2.N1 : SanctionB :=
@@ -5958,7 +5933,8 @@ def A101_2.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A77_2.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 문화유산의 보존 및 활용에 관한 법률 · L001607 · 간주 «해제»
 def A32.P3 : Deeming :=

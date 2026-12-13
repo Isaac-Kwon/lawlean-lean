@@ -1,22 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T1gaewolisang",
-   "term": "<<1개월이상>>"
-  },
-  {
-   "ident": "T1nyeoniha",
-   "term": "<<1년이하>>"
-  },
-  {
-   "ident": "T1hoeisang",
-   "term": "<<1회이상>>"
-  },
-  {
-   "ident": "T2myeongisang",
-   "term": "<<2명이상>>"
-  },
-  {
    "ident": "T2jong",
    "term": "<<2종>>"
   },
@@ -25,20 +9,36 @@
    "term": "<<3급이상일반직국가공무원>>"
   },
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T3ilinae",
-   "term": "<<3일이내>>"
-  },
-  {
    "ident": "T5isang",
    "term": "<<5이상>>"
   },
   {
-   "ident": "T72siganinae",
-   "term": "<<72시간이내>>"
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
+  },
+  {
+   "ident": "QSageon",
+   "term": "<<□사건>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QJagyeok",
+   "term": "<<□자격>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHaedangja",
+   "term": "<<□해당자>>"
   },
   {
    "ident": "Gakgeupsimpanwon",
@@ -2273,10 +2273,6 @@
    "term": "<<정함/3>>"
   },
   {
-   "ident": "Je14jo2hangsageon",
-   "term": "<<제14조2항사건>>"
-  },
-  {
    "ident": "Je1simsimpan",
    "term": "<<제1심심판>>"
   },
@@ -2295,10 +2291,6 @@
   {
    "ident": "Je1hoesimpangiil",
    "term": "<<제1회심판기일>>"
-  },
-  {
-   "ident": "Je29jowiban",
-   "term": "<<제29조위반>>"
   },
   {
    "ident": "Je2simsimpan",
@@ -2325,56 +2317,8 @@
    "term": "<<제2심청구자>>"
   },
   {
-   "ident": "Je2hangjeokyong",
-   "term": "<<제2항적용>>"
-  },
-  {
-   "ident": "Je2hanghaedangja",
-   "term": "<<제2항해당자>>"
-  },
-  {
    "ident": "Je2hocheobun",
    "term": "<<제2호처분>>"
-  },
-  {
-   "ident": "Je35jo3hangwiban",
-   "term": "<<제35조3항위반>>"
-  },
-  {
-   "ident": "Je35jo4hangwiban",
-   "term": "<<제35조4항위반>>"
-  },
-  {
-   "ident": "Je5joje2hanghaedang",
-   "term": "<<제5조제2항해당>>"
-  },
-  {
-   "ident": "Je62jogyeongu",
-   "term": "<<제62조경우>>"
-  },
-  {
-   "ident": "Je64jogyeongu",
-   "term": "<<제64조경우>>"
-  },
-  {
-   "ident": "Je9joui2je2hangje1hojagyeok",
-   "term": "<<제9조의2제2항제1호자격>>"
-  },
-  {
-   "ident": "Je9joui2je2hangje2hojagyeok",
-   "term": "<<제9조의2제2항제2호자격>>"
-  },
-  {
-   "ident": "Je9joui2je3hangje1hojagyeok",
-   "term": "<<제9조의2제3항제1호자격>>"
-  },
-  {
-   "ident": "Je9joui2je3hangje1hohaedang",
-   "term": "<<제9조의2제3항제1호해당>>"
-  },
-  {
-   "ident": "Je9joui2je3hangje4hojagyeok",
-   "term": "<<제9조의2제3항제4호자격>>"
   },
   {
    "ident": "Jegong",
@@ -2389,8 +2333,8 @@
    "term": "<<제기>>"
   },
   {
-   "ident": "Jegigihan30il",
-   "term": "<<제기기한30일>>"
+   "ident": "JegigihanQ",
+   "term": "<<제기기한□>>"
   },
   {
    "ident": "Jecheong",
@@ -2789,6 +2733,10 @@
    "term": "<<직원지휘>>"
   },
   {
+   "ident": "JikjeonsimpangiilihuQ",
+   "term": "<<직전심판기일이후□>>"
+  },
+  {
    "ident": "Jinsul",
    "term": "<<진술>>"
   },
@@ -3073,8 +3021,8 @@
    "term": "<<하선조치>>"
   },
   {
-   "ident": "Hapsangyeongryeok4nyeonisang",
-   "term": "<<합산경력4년이상>>"
+   "ident": "HapsangyeongryeokQ",
+   "term": "<<합산경력□>>"
   },
   {
    "ident": "Hapuiche",
@@ -3203,10 +3151,6 @@
   {
    "ident": "Haeyangsusanhaengjeonggeunmu",
    "term": "<<해양수산행정근무>>"
-  },
-  {
-   "ident": "Haeyangsusanhaengjeonggeunmu3nyeon",
-   "term": "<<해양수산행정근무3년>>"
   },
   {
    "ident": "Haeyanganjeonsimpanwon",

@@ -16,5 +16,25 @@
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "감정": {
+   "decl": "14 14",
+   "uses": []
+  },
+  "국회": {
+   "decl": "10 10",
+   "uses": []
+  },
+  "법률": {
+   "decl": "12 12",
+   "uses": []
+  },
+  "폐지": {
+   "decl": "16 16",
+   "uses": [
+    "A0.N1 act 23 28"
+   ]
+  }
+ }
 }

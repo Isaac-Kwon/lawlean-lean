@@ -73,8 +73,6 @@ opaque «이용약관의소유» : World → Entity → Entity → Prop
 opaque «점검공무원/1» : World → Entity → Prop
 opaque «정보주체» : World → Entity → Entity → Prop
 opaque «정정요구/1» : World → Entity → Prop
-opaque «제1호요건» : World → Entity → Prop
-opaque «제2항요청» : World → Entity → Prop
 opaque «제3자알림예외» : World → Entity → Prop
 opaque «제공받는자» : World → Entity → Entity → Prop
 opaque «제공받음» : World → Entity → Prop
@@ -99,6 +97,14 @@ opaque «확인요청받음» : World → Entity → Prop
 opaque «효력유지» : World → Entity → Prop
 opaque «휴업또는폐업» : World → Entity → Entity → Prop
 opaque «휴업예정» : World → Entity → Entity → Prop
+
+opaque «□아동» : Quantity.Value → World → Entity → Prop
+opaque «□요건» : Quantity.Value → World → Entity → Prop
+opaque «□요청» : Quantity.Value → World → Entity → Prop
+opaque «사업개시후□경과» : Quantity.Value → World → Entity → Prop
+opaque «폐지명령후□경과» : Quantity.Value → World → Entity → Prop
+
+opaque «제11호과태료» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -208,8 +214,6 @@ opaque «개인위치정보» : World → Entity → Prop
 
 opaque «휴업기간» : World → Entity → Prop
 
-opaque «1년초과» : World → Entity → Prop
-
 opaque «수리» : World → Entity → Entity → Prop
 
 opaque «이법적합» : World → Entity → Prop
@@ -248,13 +252,9 @@ opaque «소상공인등» : World → Entity → Prop
 
 opaque «사업개시» : World → Entity → Entity → Prop
 
-opaque «사업개시후1개월경과» : World → Entity → Prop
-
 opaque «신고사항» : World → Entity → Prop
 
 opaque «폐지명령받음» : World → Entity → Prop
-
-opaque «폐지명령후1년경과» : World → Entity → Prop
 
 opaque «신고사항변경» : World → Entity → Entity → Prop
 
@@ -516,15 +516,11 @@ opaque «법정대리인» : World → Entity → Entity → Prop
 
 opaque «대리» : World → Entity → Prop
 
-opaque «14세미만아동» : World → Entity → Prop
-
 opaque «개인위치정보수집» : World → Entity → Entity → Prop
 
 opaque «개인위치정보이용» : World → Entity → Entity → Prop
 
 opaque «개인위치정보제공» : World → Entity → Entity → Prop
-
-opaque «제21조행위» : World → Entity → Entity → Prop
 
 opaque «법정대리인동의» : World → Entity → Entity → Prop
 
@@ -781,8 +777,6 @@ opaque «긴급구조기관장» : World → Entity → Prop
 
 opaque «경찰관서장» : World → Entity → Prop
 
-opaque «제11호과태료» : World → Entity → Prop
-
 opaque «대통령령과태료절차» : World → Entity → Prop
 def «대통령령과태료절차».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "과태료 부과·징수의 방법 및 절차" }
@@ -926,7 +920,7 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 조건: 휴업 (x 가 i 를 휴업하는 행위)
     cond := fun w (x, i) => («휴업» w x i)
     --| 행위: 1년초과 (x 기간이 1년을 초과함), 휴업기간 (x 는 휴업기간)
-    act := fun w (x, i) => ((«1년초과» w i) ∧ («휴업기간» w i)) }
+    act := fun w (x, i) => ((Quantity.denotes w i (.bound .gt (.period { years := 1 }))) ∧ («휴업기간» w i)) }
 
 --| 위치정보의 보호 및 이용 등에 관한 법률 · L009882.A8.P2 · 규범 N3 (obligation)
 def A8.N3 : NormB (Entity × Entity) :=
@@ -1046,7 +1040,7 @@ def A9_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 소상공인등 (x 는 소상공인등)
     subject := fun w (x, a) => («소상공인등» w x)
     --| 조건: 위치기반서비스사업 (x 는 개인위치정보를 대상으로 하지 아니하는 위치기반서비스사업), 사업개시후1개월경과 (x 가 사업을 개시한 지 1개월이 지남), 신고사항 (c 는 상호·주된 사무소 소재지·사업의 종류 및 내용 중 하나)
-    cond := fun w (x, a) => ((«위치기반서비스사업» w x) ∧ ¬ («사업개시후1개월경과» w x) ∧ («신고사항» w x))
+    cond := fun w (x, a) => ((«위치기반서비스사업» w x) ∧ ¬ («사업개시후□경과» (.period { months := 1 }) w x) ∧ («신고사항» w x))
     --| 행위: 사업개시 (사건 e 로 x 가 위치기반서비스사업을 개시함)
     act := fun w (x, a) => (∃ e : Entity, ((«사업개시/1» w e) ∧ Sym.«행위자» w e x))
     --| 면제: -
@@ -1057,7 +1051,7 @@ def A9_2.N2 : NormB (Entity) :=
   { src := "L009882.A9_2.P2"
     kind := .prohibition
     --| 주체: 폐지명령받음 (x 는 제13조제1항에 따른 사업의 폐지명령을 받은 자), 폐지명령후1년경과 (x 가 폐지명령을 받은 후 1년이 지나지 아니함)
-    subject := fun w x => ((«폐지명령받음» w x) ∧ («폐지명령후1년경과» w x))
+    subject := fun w x => ((«폐지명령받음» w x) ∧ («폐지명령후□경과» (.period { years := 1 }) w x))
     --| 조건: -
     cond := fun w x => True
     --| 행위: 위치기반서비스사업 (x 는 개인위치정보를 대상으로 하지 아니하는 위치기반서비스사업)
@@ -1096,7 +1090,7 @@ def A11.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 위치기반서비스사업자 (x 는 위치기반서비스사업자이다(제9조제1항 신고자 또는 제9조의2제1항 사업자)), 휴업 (x 가 i 를 휴업하는 행위)
     cond := fun w (x, i, a, e) => ((«위치기반서비스사업자» w x) ∧ («휴업» w a x))
     --| 행위: 통보 (사건 e 로 사항을 정보주체에게 통보), 기한30일 (30일 이내)
-    act := fun w (x, i, a, e) => (∃ e0 : Entity, ((«통보/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 a ∧ (Sym.timely "30일 이내" "L009882.A22" w a e0))) }
+    act := fun w (x, i, a, e) => (∃ e0 : Entity, ((«통보/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 a ∧ (Quantity.span .le ({ days := 30 }) w a e0))) }
 
 --| 위치정보의 보호 및 이용 등에 관한 법률 · L009882.A11.P1 · 규범 N2 (declaration)
 --| 병렬 분할 슬롯, 1년 초과 금지 서술
@@ -1130,7 +1124,7 @@ def A11.N4 : NormB (Entity × Entity) :=
     --| 조건: 위치기반서비스사업자 (x 는 위치기반서비스사업자이다(제9조제1항 신고자 또는 제9조의2제1항 사업자)), 폐업 (x 가 i 를 폐업하는 행위)
     cond := fun w (x, a) => ((«위치기반서비스사업자» w x) ∧ («폐업» w a x))
     --| 행위: 통보 (사건 e 로 사항을 정보주체에게 통보), 기한30일 (30일 이내)
-    act := fun w (x, a) => (∃ e0 : Entity, ((«통보/1» w e0) ∧ Sym.«행위자» w e0 x ∧ (Sym.timely "30일 이내" "L009882.A22" w a e0))) }
+    act := fun w (x, a) => (∃ e0 : Entity, ((«통보/1» w e0) ∧ Sym.«행위자» w e0 x ∧ (Quantity.span .le ({ days := 30 }) w a e0))) }
 
 --| 위치정보의 보호 및 이용 등에 관한 법률 · L009882.A11.P2 · 규범 N5 (obligation)
 def A11.N5 : NormB (Entity × Entity × Entity) :=
@@ -1502,7 +1496,7 @@ def A22.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사업양도등 (x 는 y 의 사업을 양도·합병·상속 등으로 이전함), 권리의무이전 (x 가 y 의 권리와 의무를 이전받음)
     cond := fun w (x, e, y, i) => ((«사업양도등» w e y) ∧ («권리의무이전» w x y))
     --| 행위: 개인위치정보주체 (y 는 개인위치정보 x 의 주체), 통지사항 (x 는 제22조 각호에 규정된 통지 사항), 기한30일 (30일 이내)
-    act := fun w (x, e, y, i) => (∀ z : Entity, ((«개인위치정보주체» w z i) → (∃ n c : Entity, ((«통지» w n) ∧ Sym.«행위자» w n x ∧ Sym.«상대방» w n z ∧ Sym.«내용» w n c ∧ («통지사항» w c) ∧ (Sym.timely "30일 이내" "L009882.A22" w e n))))) }
+    act := fun w (x, e, y, i) => (∀ z : Entity, ((«개인위치정보주체» w z i) → (∃ n c : Entity, ((«통지» w n) ∧ Sym.«행위자» w n x ∧ Sym.«상대방» w n z ∧ Sym.«내용» w n c ∧ («통지사항» w c) ∧ (Quantity.span .le ({ days := 30 }) w e n))))) }
 
 --| 위치정보의 보호 및 이용 등에 관한 법률 · L009882.A23.P1 · 규범 N1 (obligation)
 --| 제16조제2항 확인자료 제외는 기록보존 근거 참조
@@ -1652,7 +1646,7 @@ def A25.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위치정보사업자등 (x 는 위치정보사업자등)
     subject := fun w (x, y, i) => («위치정보사업자등» w x)
     --| 조건: 14세미만아동 (x 는 14세 미만의 아동), 개인위치정보수집 (x 가 개인위치정보 i 를 수집하는 행위), 개인위치정보이용 (x 가 개인위치정보 i 를 이용하는 행위), 개인위치정보제공 (x 가 개인위치정보 i 를 제3자에게 제공하는 행위)
-    cond := fun w (x, y, i) => ((«14세미만아동» w y) ∧ (((«개인위치정보수집» w x i) ∧ Sym.«대상» w i y) ∨ ((«개인위치정보이용» w x i) ∧ Sym.«대상» w i y) ∨ ((«개인위치정보제공» w x i) ∧ Sym.«대상» w i y)))
+    cond := fun w (x, y, i) => ((«□아동» (.bound .lt (.age 14)) w y) ∧ (((«개인위치정보수집» w x i) ∧ Sym.«대상» w i y) ∨ ((«개인위치정보이용» w x i) ∧ Sym.«대상» w i y) ∨ ((«개인위치정보제공» w x i) ∧ Sym.«대상» w i y)))
     --| 행위: 법정대리인동의 (y 가 x(아동)에 대하여 동의를 한 사실)
     act := fun w (x, y, i) => («법정대리인동의» w y i) }
 
@@ -1663,7 +1657,7 @@ def A25.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위치정보사업자등 (x 는 위치정보사업자등)
     subject := fun w (x, y, i) => («위치정보사업자등» w x)
     --| 조건: 14세미만아동 (x 는 14세 미만의 아동), 개인위치정보수집 (x 가 개인위치정보 i 를 수집하는 행위), 개인위치정보이용 (x 가 개인위치정보 i 를 이용하는 행위), 개인위치정보제공 (x 가 개인위치정보 i 를 제3자에게 제공하는 행위)
-    cond := fun w (x, y, i) => ((«14세미만아동» w y) ∧ (((«개인위치정보수집» w x i) ∧ Sym.«대상» w i y) ∨ ((«개인위치정보이용» w x i) ∧ Sym.«대상» w i y) ∨ ((«개인위치정보제공» w x i) ∧ Sym.«대상» w i y)))
+    cond := fun w (x, y, i) => ((«□아동» (.bound .lt (.age 14)) w y) ∧ (((«개인위치정보수집» w x i) ∧ Sym.«대상» w i y) ∨ ((«개인위치정보이용» w x i) ∧ Sym.«대상» w i y) ∨ ((«개인위치정보제공» w x i) ∧ Sym.«대상» w i y)))
     --| 행위: 대통령령확인방법, 동의확인 (사업자 x 가 법정대리인의 동의 여부를 확인한 사실)
     act := fun w (x, y, i) => (∃ e : Entity, (∃ b : Entity, ((«대통령령확인방법» w b) ∧ («동의확인» w x y) ∧ («방법» w e b)))) }
 
@@ -1748,7 +1742,7 @@ def A29.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 위치정보사업자 (x 는 위치정보사업자), 개인위치정보 (x 는 개인위치정보)
     act := fun w (x, i, e) => (∃ y : Entity, (∃ e2 c : Entity, ((«요청» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«대상» w e2 c ∧ («위치정보사업자» w y) ∧ («개인위치정보» w c))))
     --| 면제: -
-    exempt := fun w (x, i, e) => ¬ («제1호요건» w i) }
+    exempt := fun w (x, i, e) => ¬ («□요건» (.ref "L009882.A29.P2.I1") w i) }
 
 --| 위치정보의 보호 및 이용 등에 관한 법률 · L009882.A29.P3 · 규범 N4 (obligation)
 def A29.N4 : NormB (Entity × Entity × Entity) :=
@@ -1858,7 +1852,7 @@ def A29.N13 : NormB (Entity × Entity) :=
     --| 주체: 경찰관서 (x 는 경찰관서)
     subject := fun w (x, e) => («경찰관서» w x)
     --| 조건: -
-    cond := fun w (x, e) => («제2항요청» w e)
+    cond := fun w (x, e) => («□요청» (.ref "L009882.A29.P2") w e)
     --| 행위: -
     act := fun w (x, e) => (∃ c : Entity, ((«보관» w c) ∧ Sym.«행위자» w c x ∧ Sym.«대상» w c e)) }
 
@@ -2195,7 +2189,8 @@ def A41.I1 : SanctionB :=
     --| 부과 요건: 변경신고위반 (x 가 사건 i 에서 변경신고 없이 위치정보시스템을 변경하거나 거짓·부정한 방법으로 변경신고를 한 행위)
     trigger := fun w x => (∃ i : Entity, («변경신고위반» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 위치정보의 보호 및 이용 등에 관한 법률 · L009882.A41.I2 · 징역 (필수, 법원)
 def A41.I2 : SanctionB :=
@@ -2205,7 +2200,8 @@ def A41.I2 : SanctionB :=
     --| 부과 요건: 파기위반 (x 가 사건 i 에서 제8조제4항 또는 제11조제1항·제2항에 따른 위치정보 파기를 하지 않은 행위)
     trigger := fun w x => (∃ i : Entity, («파기위반» w x i))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 위치정보의 보호 및 이용 등에 관한 법률 · L009882.A41.I3 · 징역 (필수, 법원)
 def A41.I3 : SanctionB :=
@@ -2215,7 +2211,8 @@ def A41.I3 : SanctionB :=
     --| 부과 요건: 정지명령위반 (x 가 사건 i 에서 제13조제1항에 따른 사업의 정지명령을 위반한 행위)
     trigger := fun w x => (∃ i : Entity, («정지명령위반» w x i))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 위치정보의 보호 및 이용 등에 관한 법률 · L009882.A41.I4 · 징역 (필수, 법원)
 def A41.I4 : SanctionB :=
@@ -2225,7 +2222,8 @@ def A41.I4 : SanctionB :=
     --| 부과 요건: 기술관리조치위반 (x 가 사건 i 에서 제16조제1항의 기술적·관리적 조치를 하지 않은 행위)
     trigger := fun w x => (∃ i : Entity, («기술관리조치위반» w x i))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 위치정보의 보호 및 이용 등에 관한 법률 · L009882.A41.I4_2 · 징역 (필수, 법원)
 def A41.I4_2 : SanctionB :=
@@ -2235,7 +2233,8 @@ def A41.I4_2 : SanctionB :=
     --| 부과 요건: 자동기록위반 (x 가 사건 i 에서 제16조제2항의 확인자료 자동 기록·보존을 하게 하지 않은 행위)
     trigger := fun w x => (∃ i : Entity, («자동기록위반» w x i))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 위치정보의 보호 및 이용 등에 관한 법률 · L009882.A41.I5 · 징역 (필수, 법원)
 def A41.I5 : SanctionB :=
@@ -2245,7 +2244,8 @@ def A41.I5 : SanctionB :=
     --| 부과 요건: 요청거부위반 (x 가 사건 i 에서 제29조제5항의 요청을 거부하거나 제29조제7항의 경보발송을 거부한 행위)
     trigger := fun w x => (∃ i : Entity, («요청거부위반» w x i))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 위치정보의 보호 및 이용 등에 관한 법률 · L009882 · 간주 «신고한 것»
 def A9.P4 : Deeming :=

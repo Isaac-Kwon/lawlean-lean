@@ -9,7 +9,6 @@ open Lawlean Lawlean.Sym
 
 opaque Gongpo1 : World → Entity → Prop
 opaque Gongpoil2 : World → Entity → Entity → Prop
-opaque Gukhoebeop98jo3hangjeondan : World → Entity → Prop
 opaque Naeyonghaeseokjeokyongsigi : World → Entity → Prop
 opaque Dulisang : World → Entity → Prop
 opaque Beop : World → Entity → Prop
@@ -24,6 +23,9 @@ opaque Jeonmuncheombu1 : World → Entity → Prop
 opaque Jeonja : World → Entity → Prop
 opaque Jongi : World → Entity → Prop
 opaque Pyosi1 : World → Entity → Prop
+
+opaque QBeonho : Quantity.Value → World → Entity → Prop
+opaque QJeondan : Quantity.Value → World → Entity → Prop
 
 opaque Beopryeong : World → Entity → Prop
 
@@ -134,8 +136,6 @@ opaque Pyoji : World → Entity → Entity → Prop
 opaque Gukhoegyuchik : World → Entity → Prop
 def Gukhoegyuchik.delegated : Delegated Unit :=
   { src := "L001430.A10.P2", instrument := "국회규칙", what := "국회의장 공포 법률 번호의 따로 표시 방식" }
-
-opaque Je1hangbeonho : World → Entity → Prop
 
 opaque Joyak : World → Entity → Prop
 
@@ -299,7 +299,7 @@ def A10.N2 : NormB (Entity × Entity) :=
   { src := "L001430.A10.P2"
     kind := .declaration
     subject := fun w (x, c) => ((Beopryul w x) ∨ (Daetongryeongryeong w x) ∨ (Chongriryeong w x) ∨ (Buryeong w x))
-    cond := fun w (x, c) => (Je1hangbeonho w c)
+    cond := fun w (x, c) => (QBeonho (.ref "L001430.A10.P1") w c)
     act := fun w (x, c) => (∃ e : Entity, ((Pyosi1 w e) ∧ Sym.Actor w e x ∧ Sym.Content w e c))
     exempt := fun w (x, c) => (∃ e : Entity, (∃ y : Entity, ((Gukhoeuijanggongpo w y) ∧ Sym.Object w e y))) }
 
@@ -314,7 +314,7 @@ def A11.N2 : NormB (Entity × Entity) :=
   { src := "L001430.A11.P2"
     kind := .declaration
     subject := fun w (e, m) => (∃ x : Entity, (Gukhoeuijang w x))
-    cond := fun w (e, m) => (∃ c x : Entity, ((Gukhoebeop98jo3hangjeondan w e) ∧ Sym.Actor w e x ∧ (Beopryul w c) ∧ Sym.Content w e c))
+    cond := fun w (e, m) => (∃ c x : Entity, ((QJeondan (.ref "L001416.A98.P3") w e) ∧ Sym.Actor w e x ∧ (Beopryul w c) ∧ Sym.Content w e c))
     act := fun w (e, m) => (∃ c : Entity, (∃ n : Entity, ((Ilgansinmun w n) ∧ (Seoulteukbyeolsibalhaeng w n) ∧ (Dulisang w n) ∧ (Gejae w e c n)))) }
 
 def A11.N3 : NormB (Entity) :=

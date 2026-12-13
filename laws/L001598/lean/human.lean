@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001598
 open Lawlean Lawlean.Sym
 
-opaque «10년» : World → Entity → Prop
-opaque «1월31일» : World → Entity → Prop
-opaque «3년이내» : World → Entity → Prop
 opaque «가산금» : World → Entity → Prop
 opaque «가치이용도처분곤란» : World → Entity → Prop
 opaque «감면» : World → Entity → Entity → Prop
@@ -51,16 +48,12 @@ opaque «권리자» : World → Entity → Prop
 opaque «규모·이유·의견» : World → Entity → Prop
 opaque «균등지분/1» : World → Entity → Prop
 opaque «금액» : World → Entity → Prop
-opaque «기간10년이내» : World → Entity → Prop
 opaque «기부/1» : World → Entity → Prop
 opaque «납부/1» : World → Entity → Prop
 opaque «납부대행기관을통한» : World → Entity → Prop
 opaque «납부자/1» : World → Entity → Prop
 opaque «내보임/1» : World → Entity → Prop
 opaque «다른정함» : World → Entity → Entity → Prop
-opaque «다음연도2월말일» : World → Entity → Prop
-opaque «다음연도4월10일» : World → Entity → Prop
-opaque «다음연도5월31일» : World → Entity → Prop
 opaque «대부계약갱신신청자» : World → Entity → Prop
 opaque «대부기간종료» : World → Entity → Prop
 opaque «대부료감면/1» : World → Entity → Prop
@@ -165,16 +158,7 @@ opaque «저작권등사용허가등받은자» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «정당한사유있는이행» : World → Entity → Entity → Prop
 opaque «정부배당결정/1» : World → Entity → Prop
-opaque «제1항에따라경쟁» : World → Entity → Prop
-opaque «제1항조치» : World → Entity → Prop
-opaque «제1항조치대상» : World → Entity → Prop
-opaque «제34조제1항사항» : World → Entity → Prop
 opaque «제3호양여» : World → Entity → Prop
-opaque «제47조제1항사항» : World → Entity → Prop
-opaque «제68조/1» : World → Entity → Prop
-opaque «제69조/1» : World → Entity → Prop
-opaque «제70조/1» : World → Entity → Prop
-opaque «제80조» : World → Entity → Prop
 opaque «제외» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출/2» : World → Entity → Entity → Prop
@@ -224,6 +208,24 @@ opaque «협의개발승인/3» : World → Entity → Entity → Entity → Pro
 opaque «확정/1» : World → Entity → Prop
 opaque «효용성관리필요» : World → Entity → Prop
 opaque «효율적운영» : World → Entity → Prop
+
+opaque «□갱신한정» : Quantity.Value → World → Entity → Prop
+opaque «□기계» : Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□에따라경쟁» : Quantity.Value → World → Entity → Prop
+opaque «□재산» : Quantity.Value → World → Entity → Prop
+opaque «□전시점» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Prop
+opaque «□조치대상» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Prop
+opaque «대부기간만료전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «등기후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Prop
+opaque «사용료□□적용» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «용도폐지후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «해당연도□» : Quantity.Value → World → Entity → Prop
+opaque «회계연도개시□전까지» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -296,8 +298,6 @@ opaque «처분법» : World → Entity → Prop
 opaque «따름» : World → Entity → Entity → Prop
 
 opaque «기업폐지» : World → Entity → Entity → Prop
-
-opaque «제1항3호기계» : World → Entity → Prop
 
 opaque «기한» : World → Entity → Entity → Prop
 
@@ -397,14 +397,6 @@ opaque «조정하려함» : World → Entity → Entity → Prop
 
 opaque «국무회의심의» : World → Entity → Prop
 
-opaque «회계연도개시120일전까지» : World → Entity → Prop
-
-opaque «해당연도1월31일까지» : World → Entity → Prop
-
-opaque «매년6월30일까지» : World → Entity → Prop
-
-opaque «매년4월30일까지» : World → Entity → Prop
-
 opaque «장» : World → Entity → Prop
 
 opaque «건물» : World → Entity → Prop
@@ -455,8 +447,6 @@ opaque «취득» : World → Entity → Entity → Prop
 
 opaque «이의제기가능» : World → Entity → Entity → Prop
 
-opaque «기간6개월이상» : World → Entity → Prop
-
 opaque «이의없음» : World → Entity → Entity → Prop
 
 opaque «공고입증서류» : World → Entity → Entity → Prop
@@ -470,8 +460,6 @@ opaque «등기일» : World → Entity → Entity → Prop
 opaque «특별한사유» : World → Entity → Prop
 def «특별한사유».delegated : Delegated Unit :=
   { src := "L001598.A12.P4", instrument := "대통령령", what := "처분 금지 예외가 되는 특별한 사유" }
-
-opaque «등기후10년» : World → Entity → Entity → Prop
 
 opaque «조건» : World → Entity → Entity → Prop
 
@@ -1013,8 +1001,6 @@ opaque «인계» : World → Entity → Entity → Prop
 
 opaque «인계면제사유» : World → Entity → Prop
 
-opaque «제5조제1항제2호재산» : World → Entity → Prop
-
 opaque «시설운영필요재산» : World → Entity → Prop
 
 opaque «총괄청지정재산» : World → Entity → Prop
@@ -1022,8 +1008,6 @@ opaque «총괄청지정재산» : World → Entity → Prop
 opaque «우선사용예약신청» : World → Entity → Entity → Prop
 
 opaque «우선사용예약승인» : World → Entity → Entity → Prop
-
-opaque «용도폐지후1개월이내» : World → Entity → Entity → Prop
 
 opaque «사용승인요청» : World → Entity → Entity → Prop
 
@@ -1130,8 +1114,6 @@ opaque «이내» : World → Entity → Entity → Prop
 opaque «영구시설물축조» : World → Entity → Prop
 
 opaque «갱신신청» : World → Entity → Entity → Prop
-
-opaque «대부기간만료전1개월» : World → Entity → Entity → Prop
 
 opaque «개발재산» : World → Entity → Prop
 
@@ -1543,8 +1525,6 @@ opaque «사용료또는대부료» : World → Entity → Prop
 
 opaque «동일인계속사용수익» : World → Entity → Entity → Prop
 
-opaque «사용료제33조47조적용» : World → Entity → Prop
-
 opaque «감면사유해당» : World → Entity → Entity → Prop
 
 opaque «사용료대부료감면» : World → Entity → Entity → Prop
@@ -1570,8 +1550,6 @@ opaque «사용허가기간종료» : World → Entity → Prop
 opaque «제35조2항대통령령재산» : World → Entity → Prop
 def «제35조2항대통령령재산».delegated : Delegated Unit :=
   { src := "L001598.A65_11.P2", instrument := "대통령령", what := "제35조제2항 본문 및 제46조제2항에 따라 갱신 제외 지식재산의 범위" }
-
-opaque «1회갱신한정» : World → Entity → Prop
 
 opaque «저작물제작계약» : World → Entity → Prop
 
@@ -1672,12 +1650,6 @@ opaque «국방부장관» : World → Entity → Prop
 opaque «관리» : World → Entity → Entity → Prop
 
 opaque «규정적용» : World → Entity → Entity → Prop
-
-opaque «제68조» : World → Prop
-
-opaque «제69조» : World → Prop
-
-opaque «제70조» : World → Prop
 
 opaque «관할» : World → Entity → Entity → Prop
 
@@ -1795,8 +1767,6 @@ opaque «승인일» : World → Entity → Entity → Prop
 
 opaque «납부일» : World → Entity → Entity → Prop
 
-opaque «제1항신용카드납부» : World → Entity → Entity → Prop
-
 opaque «수수료» : World → Entity → Entity → Prop
 
 opaque «납부자» : World → Entity → Entity → Prop
@@ -1874,8 +1844,6 @@ opaque «임무위반행위» : World → Entity → Entity → Prop
 opaque «재산손해» : World → Entity → Entity → Prop
 
 opaque «변상책임있음» : World → Entity → Prop
-
-opaque «제1항변상책임» : World → Entity → Prop
 
 opaque «회계관계직원규정준용» : World → Entity → Prop
 
@@ -1983,7 +1951,7 @@ def «이해관계인» : World → Entity → Entity → Prop :=
 
 --| 국유재산법 · L001598.A71 · 정의 «적용제외재산»
 def «적용제외재산» : World → Entity → Prop :=
-  fun w x => (((«재산» w x) ∧ (∃ y : Entity, ((«국방부장관» w y) ∧ («관리» w y x) ∧ («제5조제1항제2호재산» w x)))) ∨ (OT.evaluative "중앙관서의 장이 총괄청과 협의하여 정하는 재산" "L001598.A71" w x))
+  fun w x => (((«재산» w x) ∧ (∃ y : Entity, ((«국방부장관» w y) ∧ («관리» w y x) ∧ («□재산» (.ref "L001598.A5.P1.I2") w x)))) ∨ (OT.evaluative "중앙관서의 장이 총괄청과 협의하여 정하는 재산" "L001598.A71" w x))
 
 --| 국유재산법 · L001598.A73_4.P1 · 정의 «사용료등»
 def «사용료등» : World → Entity → Prop :=
@@ -2031,7 +1999,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (c, b, e) => True
     --| 조건: 제1항3호기계 (x 는 정부기업이나 정부시설에서 사용하는 기계·기구 중 대통령령으로 정하는 것), 용도폐지 (x 가 재산 i 의 용도를 폐지한 사건), 기업폐지 (사건 e 로 정부기업 또는 정부시설 b 가 폐지됨)
-    cond := fun w (c, b, e) => ((«제1항3호기계» w c) ∧ («용도폐지» w e c) ∧ («기업폐지» w e b) ∧ Sym.«행위자» w e b ∧ Sym.«대상» w e c)
+    cond := fun w (c, b, e) => ((«□기계» (.ref "L001598.A5.P1.I3") w c) ∧ («용도폐지» w e c) ∧ («기업폐지» w e b) ∧ Sym.«행위자» w e b ∧ Sym.«대상» w e c)
     --| 행위: 국유재산 (x 는 국가의 부담, 기부채납이나 법령 또는 조약에 따라 국가 소유로 된 제5조제1항 각 호의 재산)
     act := fun w (c, b, e) => («국유재산» w c) }
 
@@ -2147,7 +2115,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 조건: 다음연도계획 (x 는 다음 연도의 국유재산 관리·처분 계획)
     cond := fun w (x, g) => («다음연도계획» w g)
     --| 행위: 통보 (e 는 x 가 상대 y 에게 c 를 알리는 사건), 장 (x 는 중앙관서의 장), 지침 (x 는 다음 연도 계획 작성을 위한 지침), 매년4월30일까지 (e 가 매년 4월 30일까지 이루어진다)
-    act := fun w (x, g) => (∃ e c : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«장» w auto5) ∧ Sym.«상대방» w e auto5)) ∧ Sym.«내용» w e c ∧ («지침» w c) ∧ («매년4월30일까지» w e))) }
+    act := fun w (x, g) => (∃ e c : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«장» w auto5) ∧ Sym.«상대방» w e auto5)) ∧ Sym.«내용» w e c ∧ («지침» w c) ∧ («매년□» (.bound .le (.dayOfYear 4 30)) w e))) }
 
 --| 국유재산법 · L001598.A9.P2 · 규범 N2 (obligation)
 def A9.N2 : NormB (Entity × Entity) :=
@@ -2158,7 +2126,7 @@ def A9.N2 : NormB (Entity × Entity) :=
     --| 조건: 지침 (x 는 다음 연도 계획 작성을 위한 지침), 수령 (x 가 지침 c 를 받았다)
     cond := fun w (x, c) => ((«지침» w c) ∧ («수령» w x c))
     --| 행위: 작성 (사건 e 에서 x 가 보고서 y 를 작성), 다음연도계획 (x 는 다음 연도의 국유재산 관리·처분 계획), 제출 (e 는 x 가 자료 i 를 y 에게 제출하는 행위), 총괄청 (x 는 재정경제부장관), 매년6월30일까지 (e 가 매년 6월 30일까지 이루어진다)
-    act := fun w (x, c) => (∃ e p : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («다음연도계획» w p) ∧ (∃ f : Entity, ((«제출/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto6 : Entity, ((«총괄청» w auto6) ∧ Sym.«상대방» w f auto6)) ∧ Sym.«대상» w f p ∧ («매년6월30일까지» w f))))) }
+    act := fun w (x, c) => (∃ e p : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («다음연도계획» w p) ∧ (∃ f : Entity, ((«제출/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto6 : Entity, ((«총괄청» w auto6) ∧ Sym.«상대방» w f auto6)) ∧ Sym.«대상» w f p ∧ («매년□» (.bound .le (.dayOfYear 6 30)) w f))))) }
 
 --| 국유재산법 · L001598.A9.P3 · 규범 N3 (declaration)
 def A9.N3 : NormB (Entity × Entity) :=
@@ -2180,7 +2148,7 @@ def A9.N4 : NormB (Entity × Entity) :=
     --| 조건: 확정된국유재산종합계획 (x 는 확정된 국유재산종합계획)
     cond := fun w (x, q) => («확정된국유재산종합계획» w q)
     --| 행위: 제출 (e 는 x 가 자료 i 를 y 에게 제출하는 행위), 국회 (x 는 국회), 회계연도개시120일전까지 (e 가 회계연도 개시 120일 전까지 이루어진다)
-    act := fun w (x, q) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«국회» w auto8) ∧ Sym.«상대방» w e auto8)) ∧ Sym.«대상» w e q ∧ («회계연도개시120일전까지» w e))) }
+    act := fun w (x, q) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«국회» w auto8) ∧ Sym.«상대방» w e auto8)) ∧ Sym.«대상» w e q ∧ («회계연도개시□전까지» (.period { days := 120 }) w e))) }
 
 --| 국유재산법 · L001598.A9.P4.I1 · 규범 N5 (obligation)
 def A9.N5 : NormB (Entity × Entity) :=
@@ -2257,7 +2225,7 @@ def A9.N12 : NormB (Entity × Entity) :=
     --| 조건: 확정된국유재산종합계획 (x 는 확정된 국유재산종합계획)
     cond := fun w (x, q) => («확정된국유재산종합계획» w q)
     --| 행위: 수립 (e 는 x 가 대상 y 를 수립하는 사건), 반기별집행계획 (x 는 확정 계획의 반기별 집행계획), 제출 (e 는 x 가 자료 i 를 y 에게 제출하는 행위), 총괄청 (x 는 재정경제부장관), 해당연도1월31일까지 (e 가 해당 연도 1월 31일까지 이루어진다)
-    act := fun w (x, q) => (∃ e r : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ («반기별집행계획» w r) ∧ (∃ f : Entity, ((«제출/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto10 : Entity, ((«총괄청» w auto10) ∧ Sym.«상대방» w f auto10)) ∧ Sym.«대상» w f r ∧ («해당연도1월31일까지» w f))))) }
+    act := fun w (x, q) => (∃ e r : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ («반기별집행계획» w r) ∧ (∃ f : Entity, ((«제출/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto10 : Entity, ((«총괄청» w auto10) ∧ Sym.«상대방» w f auto10)) ∧ Sym.«대상» w f r ∧ («해당연도□» (.bound .le (.dayOfYear 1 31)) w f))))) }
 
 --| 국유재산법 · L001598.A9.P8 · 규범 N13 (obligation)
 --| 최대한 존중
@@ -2375,7 +2343,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 총괄청 (x 는 재정경제부장관), 중앙관서장 (x 는 중앙관서의 장)
     subject := fun w (x, i, e) => ((«총괄청» w x) ∨ («중앙관서장» w x))
     --| 조건: 소유자없는부동산 (x 는 소유자 없는 부동산), 취득 (x 가 y 를 국유재산으로 취득하는 행위), 기간6개월이상 (x 는 6개월 이상의 기간)
-    cond := fun w (x, i, e) => ((«소유자없는부동산» w i) ∧ («취득» w x i) ∧ («기간6개월이상» w e))
+    cond := fun w (x, i, e) => ((«소유자없는부동산» w i) ∧ («취득» w x i) ∧ («기간□» (.bound .ge (.period { months := 6 })) w e))
     --| 행위: 공고 (x 는 공고 (그 뜻을 공고)), 이의제기가능 (기간 e 에 정당한 권리자 등이 이의를 제기할 수 있음)
     act := fun w (x, i, e) => (∃ c : Entity, ((«공고/2» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («이의제기가능» w e c))) }
 
@@ -2399,7 +2367,7 @@ def A12.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 총괄청 (x 는 재정경제부장관), 중앙관서장 (x 는 중앙관서의 장)
     subject := fun w (x, i, k, a) => ((«총괄청» w x) ∨ («중앙관서장» w x))
     --| 조건: 국유재산 (x 는 국가의 부담, 기부채납이나 법령 또는 조약에 따라 국가 소유로 된 제5조제1항 각 호의 재산), 취득 (x 가 y 를 국유재산으로 취득하는 행위), 등기일 (부동산 i 의 등기일), 등기후10년 (시점 a 가 등기일 이후 10년 이내)
-    cond := fun w (x, i, k, a) => ((«국유재산» w i) ∧ («취득» w x i) ∧ (∃ r : Entity, ((«등기일» w r i) ∧ («등기후10년» w a r))))
+    cond := fun w (x, i, k, a) => ((«국유재산» w i) ∧ («취득» w x i) ∧ (∃ r : Entity, ((«등기일» w r i) ∧ («등기후□» (.period { years := 10 }) w a r))))
     --| 행위: 처분 (x 가 부동산 k 를 처분하는 사건)
     act := fun w (x, i, k, a) => ¬ (∃ e : Entity, ((«처분/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 특별한사유
@@ -2649,7 +2617,7 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 유휴행정재산현황 (x 는 소관 행정재산 중 대통령령으로 정하는 유휴 행정재산의 현황)
     cond := fun w (x, i, e) => (∃ b : Entity, ((«소관행정재산» w b) ∧ («유휴행정재산현황» w i)))
     --| 행위: 보고 (사건 e 는 사건 내용 c 의 국회 보고이다), 총괄청 (x 는 재정경제부장관), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, e) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto15 : Entity, ((«총괄청» w auto15) ∧ Sym.«상대방» w e auto15)) ∧ Sym.«내용» w e i ∧ (∃ auto16 : Entity, ((«1월31일» w auto16) ∧ («기한» w e auto16))))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto15 : Entity, ((«총괄청» w auto15) ∧ Sym.«상대방» w e auto15)) ∧ Sym.«내용» w e i ∧ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.dayOfYear 1 31)) ∧ («기한» w e auto16))))) }
 
 --| 국유재산법 · L001598.A21.P3 · 규범 N3 (permission)
 def A21.N3 : NormB (Entity × Entity × Entity) :=
@@ -2693,7 +2661,7 @@ def A22.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 총괄청 (x 는 재정경제부장관)
     subject := fun w (x, y, c, e) => («총괄청» w x)
     --| 조건: 중앙관서의장
-    cond := fun w (x, y, c, e) => ((«제1항조치» w c) ∧ («중앙관서의장» w y))
+    cond := fun w (x, y, c, e) => ((«□조치» (.ref "L001598.A22.P1") w c) ∧ («중앙관서의장» w y))
     --| 행위: 조치사전통보 (사건 e 로 조치 c 의 내용을 상대방 y 에게 미리 통보), 의견제출기회 (c 는 상대방이 의견을 제출할 기회)
     act := fun w (x, y, c, e) => (∃ e : Entity, ((«조치사전통보» w e c y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («의견제출기회» w c y))) }
 
@@ -2705,7 +2673,7 @@ def A22.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 총괄청 (x 는 재정경제부장관)
     subject := fun w (x, y, i) => («총괄청» w x)
     --| 조건: 중앙관서의장
-    cond := fun w (x, y, i) => ((«중앙관서의장» w y) ∧ («제1항조치대상» w i) ∧ ¬ («정당한사유있는이행» w y i))
+    cond := fun w (x, y, i) => ((«중앙관서의장» w y) ∧ («□조치대상» (.ref "L001598.A22.P1") w i) ∧ ¬ («정당한사유있는이행» w y i))
     --| 행위: 직권용도폐지 (사건 e 로 재산 i 를 직권으로 용도폐지)
     act := fun w (x, y, i) => (∃ e : Entity, ((«직권용도폐지» w e i) ∧ Sym.«행위자» w e x)) }
 
@@ -3123,7 +3091,7 @@ def A31.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 총괄청 (x 는 재정경제부장관)
     subject := fun w (x, i, e) => («총괄청» w x)
     --| 조건: 정보처리장치 (x 는 총괄청이 지정·고시한 정보처리장치)
-    cond := fun w (x, i, e) => ((«정보처리장치» w i) ∧ Sym.«행위자» w i x ∧ («지정고시» w x i) ∧ («제1항에따라경쟁» w x))
+    cond := fun w (x, i, e) => ((«정보처리장치» w i) ∧ Sym.«행위자» w i x ∧ («지정고시» w x i) ∧ («□에따라경쟁» (.ref "L001598.A31.P1") w x))
     --| 행위: 입찰공고개찰낙찰 (사건 e: 정보처리장치를 이용한 입찰공고·개찰·낙찰선언 행위)
     act := fun w (x, i, e) => (∃ e : Entity, ((«입찰공고개찰낙찰/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -3280,7 +3248,7 @@ def A35.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, a, e) => («갱신받으려는자» w x)
     --| 조건: 허가기간만료 (a 는 허가기간 만료 시점), 1개월전시점 (허가기간이 끝나기 1개월 전)
-    cond := fun w (x, a, e) => ((«허가기간만료/1» w a) ∧ (Sym.timely "허가기간이 끝나기 1개월 전" "L001598.A35.P3" w a e))
+    cond := fun w (x, a, e) => ((«허가기간만료/1» w a) ∧ («□전시점» (.period { months := 1 }) w a e))
     --| 행위: 중앙관서의장, 사용허가신청 (e 는 갱신 받으려는 자가 중앙관서의 장에게 하는 신청)
     act := fun w (x, a, e) => (∃ b : Entity, ((«중앙관서의장» w b) ∧ («사용허가신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b)) }
 
@@ -3346,7 +3314,7 @@ def A40.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 인계 (사건 e 로 재산 i 를 총괄청에 인계한 것), 총괄청 (x 는 재정경제부장관), 지체없이 (즉시에 가까운 시점에)
     act := fun w (x, i, e0) => (∃ e : Entity, ((«인계/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto22 : Entity, ((«총괄청» w auto22) ∧ Sym.«상대방» w e auto22)) ∧ Sym.«대상» w e i ∧ (Sym.evaluative2 "지체 없이" "L001598.A9.P6" w e0 e)))
     --| 면제: 인계면제사유 (재산 i 가 관리전환·교환·양여의 목적으로 용도폐지된 재산), 제5조제1항제2호재산 (재산 i 가 제5조제1항제2호의 재산(선박 등)), 시설운영필요재산 (재산 i 가 공항·항만·산업단지에 있고 그 시설운영에 필요한 재산), 총괄청지정재산 (재산 i 가 총괄청이 중앙관서의 장에게 관리·처분하도록 하거나 다른 중앙관서의 장에게 인계하도록 지정한 재산)
-    exempt := fun w (x, i, e0) => ((«인계면제사유» w i) ∨ («제5조제1항제2호재산» w i) ∨ («시설운영필요재산» w i) ∨ («총괄청지정재산» w i)) }
+    exempt := fun w (x, i, e0) => ((«인계면제사유» w i) ∨ («□재산» (.ref "L001598.A5.P1.I2") w i) ∨ («시설운영필요재산» w i) ∨ («총괄청지정재산» w i)) }
 
 --| 국유재산법 · L001598.A40_2.P1 · 규범 N1 (permission)
 --| 신청 방법은 대통령령에 위임
@@ -3356,7 +3324,7 @@ def A40_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙관서장 (x 는 중앙관서의 장)
     subject := fun w (x, i, a) => («중앙관서장» w x)
     --| 조건: 행정재산 (x 는 행정재산), 용도폐지 (x 가 재산 i 의 용도를 폐지한 사건), 용도폐지후1개월이내 (사건 e 가 재산 i 의 용도폐지된 날부터 1개월 이내에 있다)
-    cond := fun w (x, i, a) => ((«행정재산» w i) ∧ («용도폐지» w x i) ∧ («용도폐지후1개월이내» w a i))
+    cond := fun w (x, i, a) => ((«행정재산» w i) ∧ («용도폐지» w x i) ∧ («용도폐지후□» (.bound .le (.period { months := 1 })) w a i))
     --| 행위: 우선사용예약신청 (사건 e 에서 x 가 우선사용예약을 총괄청에 신청한다), 총괄청 (x 는 재정경제부장관)
     act := fun w (x, i, a) => (∃ e : Entity, ((«우선사용예약신청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto23 : Entity, ((«총괄청» w auto23) ∧ Sym.«상대방» w e auto23)) ∧ Sym.«내용» w e i)) }
 
@@ -3379,7 +3347,7 @@ def A40_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 우선사용예약 (x 는 우선사용예약)
     subject := fun w (x, e, i) => («우선사용예약» w x)
     --| 조건: 우선사용예약승인 (사건 e 에서 총괄청 x 가 우선사용예약 y 를 승인한다), 사용승인수령 (중앙관서의장 x 가 총괄청으로부터 사용승인 y 를 받는다)
-    cond := fun w (x, e, i) => ((«우선사용예약승인» w e x) ∧ (∃ a : Entity, ((«3년이내» w a) ∧ ¬ (∃ e2 y : Entity, («사용승인수령/3» w e2 x y)))))
+    cond := fun w (x, e, i) => ((«우선사용예약승인» w e x) ∧ (∃ a : Entity, ((Quantity.denotes w a (.bound .le (.period { years := 3 }))) ∧ ¬ (∃ e2 y : Entity, («사용승인수령/3» w e2 x y)))))
     --| 행위: 효력상실 (우선사용예약 x 가 기간 e 내 사용승인을 받지 아니하여 효력을 잃는다)
     act := fun w (x, e, i) => («효력상실» w x i) }
 
@@ -3524,7 +3492,7 @@ def A46.N1 : NormB (Entity) :=
     --| 행위: 대부기간 (x 는 대부기간), 이내 (x 의 기간이 y 이내이다)
     act := fun w x => (∃ d : Entity, ((«대부기간» w d) ∧ («이내» w d x)))
     --| 면제: 영구시설물축조 (x 가 제18조제1항 단서에 따라 영구시설물을 축조하는 경우), 이내 (x 의 기간이 y 이내이다)
-    exempt := fun w x => ((«영구시설물축조» w x) ∧ (∃ auto24 : Entity, ((«10년» w auto24) ∧ («이내» w x auto24)))) }
+    exempt := fun w x => ((«영구시설물축조» w x) ∧ (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.period { years := 10 })) ∧ («이내» w x auto24)))) }
 
 --| 국유재산법 · L001598.A46.P2 · 규범 N2 (power)
 def A46.N2 : NormB (Entity × Entity) :=
@@ -3546,7 +3514,7 @@ def A46.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c, a) => («대부계약갱신신청자» w x)
     --| 조건: 대부기간만료전1개월 (시점 a 가 대부기간 종료 1개월 전이다)
-    cond := fun w (x, c, a) => ((«대부기간종료» w c) ∧ («대부기간만료전1개월» w a c))
+    cond := fun w (x, c, a) => ((«대부기간종료» w c) ∧ («대부기간만료전□» (.period { months := 1 }) w a c))
     --| 행위: 갱신신청 (사건 e 에서 x 가 c 의 갱신을 신청한다)
     act := fun w (x, c, a) => (∃ e : Entity, ((«갱신신청» w e x) ∧ Sym.«대상» w e c)) }
 
@@ -3785,7 +3753,7 @@ def A55.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙관서의장등 (x 는 중앙관서의 장 또는 제42조제1항에 따라 일반재산 관리ㆍ처분 사무를 위임ㆍ위탁받은 자)
     subject := fun w (x, i, e) => («중앙관서의장등» w x)
     --| 조건: 양여가능일반재산 (x 는 대통령령으로 정하는 일반재산으로서 공용 또는 공공용으로 사용하려는 지방자치단체에 양여할 수 있는 재산), 양여목적외사용 (사건 e 에서 재산 x 가 양여목적과 달리 사용됨 (10년 내))
-    cond := fun w (x, i, e) => ((«양여가능일반재산» w i) ∧ («양여목적외사용» w e i) ∧ («기간10년이내» w e))
+    cond := fun w (x, i, e) => ((«양여가능일반재산» w i) ∧ («양여목적외사용» w e i) ∧ («기간□» (.bound .le (.period { years := 10 })) w e))
     --| 행위: 양여취소 (행위자 x 가 재산 y 의 양여를 취소하는 사건 e)
     act := fun w (x, i, e) => («양여취소» w x i) }
 
@@ -4329,7 +4297,7 @@ def A65_9.N2 : NormB (Entity × Entity) :=
     --| 조건: 동일인계속사용수익 (동일인 x 가 같은 지식재산 y 를 계속 사용ㆍ수익하는 상태)
     cond := fun w (x, y) => («동일인계속사용수익» w x y)
     --| 행위: 사용료제33조47조적용 (x 는 제33조 및 제47조제1항이 적용되는 규정)
-    act := fun w (x, y) => ¬ («사용료제33조47조적용» w y) }
+    act := fun w (x, y) => ¬ («사용료□□적용» (.ref "L001598.A33") (.ref "L001598.A47") w y) }
 
 --| 국유재산법 · L001598.A65_10 · 규범 N1 (permission)
 --| '감면할 수 있다' 는 permission; 대통령령 위임 부분은 감면방법범위(delegated) 로 분리; 제34조제1항·제47조제1항 사항 외라는 단서는 ¬ 로 표현
@@ -4339,7 +4307,7 @@ def A65_10.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙관서의장등 (x 는 중앙관서의 장 또는 제42조제1항에 따라 일반재산 관리ㆍ처분 사무를 위임ㆍ위탁받은 자)
     subject := fun w (x, i, c) => («중앙관서의장등» w x)
     --| 조건: 지식재산 (x 는 지식재산), 감면사유해당 (사건 c 가 지식재산 i 의 사용료 또는 대부료 감면 사유 중 하나에 해당함)
-    cond := fun w (x, i, c) => ((«지식재산» w i) ∧ (∃ c : Entity, ((«감면사유해당» w c i) ∧ ¬ («제34조제1항사항» w i) ∧ ¬ («제47조제1항사항» w i))))
+    cond := fun w (x, i, c) => ((«지식재산» w i) ∧ (∃ c : Entity, ((«감면사유해당» w c i) ∧ ¬ («□사항» (.ref "L001598.A34.P1") w i) ∧ ¬ («□사항» (.ref "L001598.A47.P1") w i))))
     --| 행위: 사용료대부료감면 (사건 e 에서 지식재산 i 의 사용료 또는 대부료를 감면함)
     act := fun w (x, i, c) => (∃ e : Entity, ((«사용료대부료감면/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -4355,7 +4323,7 @@ def A65_11.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 갱신 (사건 e 는 개체 x 의 사용허가 갱신), 갱신가능기간 (x 는 제1항의 사용허가기간 또는 대부기간을 초과하지 아니하는 범위)
     act := fun w (x, i, k) => (∃ e : Entity, ((«갱신/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («갱신가능기간» w k)))
     --| 면제: 1회갱신한정 (x 는 제65조의8제4항에 따른 사용허가등 (1회만 갱신)), 갱신 (사건 e 는 개체 x 의 사용허가 갱신)
-    exempt := fun w (x, i, k) => ((«1회갱신한정» w k) ∧ ¬ (∃ e : Entity, ((«갱신/1» w e) ∧ Sym.«대상» w e k))) }
+    exempt := fun w (x, i, k) => ((«□갱신한정» (.count 1 "회") w k) ∧ ¬ (∃ e : Entity, ((«갱신/1» w e) ∧ Sym.«대상» w e k))) }
 
 --| 국유재산법 · L001598.A65_12.P1 · 규범 N1 (obligation)
 def A65_12.N1 : NormB (Entity × Entity × Entity) :=
@@ -4553,7 +4521,7 @@ def A69.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 관리운용보고서 (x 는 국유재산관리운용보고서), 관련 (관련하여)
     cond := fun w (x, i, r, e) => ((«관리운용보고서» w r) ∧ (Sym.evaluative2 "관련하여" "" w r i))
     --| 행위: 작성 (사건 e 에서 x 가 보고서 y 를 작성), 보고제출 (사건 e 에서 x 가 보고서 y 를 z 에게 제출), 총괄청 (x 는 재정경제부장관), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, r, e) => (∃ e : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ (∃ auto30 : Entity, ((«총괄청» w auto30) ∧ («보고제출» w e r auto30))) ∧ (∃ auto31 : Entity, ((«다음연도2월말일» w auto31) ∧ («기한» w e auto31))))) }
+    act := fun w (x, i, r, e) => (∃ e : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ (∃ auto30 : Entity, ((«총괄청» w auto30) ∧ («보고제출» w e r auto30))) ∧ (∃ auto31 : Entity, ((«다음연도□» (.dayOfYear 2 0) w auto31) ∧ («기한» w e auto31))))) }
 
 --| 국유재산법 · L001598.A69.P2 · 규범 N3 (obligation)
 def A69.N3 : NormB (Entity × Entity) :=
@@ -4575,7 +4543,7 @@ def A69.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 관리운용총보고서 (x 는 국유재산관리운용총보고서)
     cond := fun w (x, r, e) => («관리운용총보고서» w r)
     --| 행위: 보고제출 (사건 e 에서 x 가 보고서 y 를 z 에게 제출), 감사원 (x 는 감사원), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실)), 검사 (x 는 검사)
-    act := fun w (x, r, e) => (∃ e : Entity, ((∃ auto32 : Entity, ((«감사원» w auto32) ∧ («보고제출» w e r auto32))) ∧ Sym.«행위자» w e x ∧ (∃ auto33 : Entity, ((«다음연도4월10일» w auto33) ∧ («기한» w e auto33))) ∧ («검사» w e))) }
+    act := fun w (x, r, e) => (∃ e : Entity, ((∃ auto32 : Entity, ((«감사원» w auto32) ∧ («보고제출» w e r auto32))) ∧ Sym.«행위자» w e x ∧ (∃ auto33 : Entity, ((«다음연도□» (.dayOfYear 4 10) w auto33) ∧ («기한» w e auto33))) ∧ («검사» w e))) }
 
 --| 국유재산법 · L001598.A69.P4 · 규범 N5 (obligation)
 def A69.N5 : NormB (Entity × Entity × Entity × Entity) :=
@@ -4586,7 +4554,7 @@ def A69.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 관리운용총보고서 (x 는 국유재산관리운용총보고서)
     cond := fun w (x, r, d, e) => ((«관리운용총보고서» w r) ∧ («검사보고서» w d) ∧ («검사완료» w r))
     --| 행위: 보고제출 (사건 e 에서 x 가 보고서 y 를 z 에게 제출), 국회 (x 는 국회), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, r, d, e) => (∃ e : Entity, ((∃ auto34 : Entity, ((«국회» w auto34) ∧ («보고제출» w e r auto34))) ∧ (∃ auto35 : Entity, ((«국회» w auto35) ∧ («보고제출» w e d auto35))) ∧ Sym.«행위자» w e x ∧ (∃ auto36 : Entity, ((«다음연도5월31일» w auto36) ∧ («기한» w e auto36))))) }
+    act := fun w (x, r, d, e) => (∃ e : Entity, ((∃ auto34 : Entity, ((«국회» w auto34) ∧ («보고제출» w e r auto34))) ∧ (∃ auto35 : Entity, ((«국회» w auto35) ∧ («보고제출» w e d auto35))) ∧ Sym.«행위자» w e x ∧ (∃ auto36 : Entity, ((«다음연도□» (.dayOfYear 5 31) w auto36) ∧ («기한» w e auto36))))) }
 
 --| 국유재산법 · L001598.A70 · 규범 N1 (obligation)
 --| 총괄청 보고와 감사원 보고를 같은 내용·같은 기한의 두 사건으로 기술
@@ -4610,7 +4578,7 @@ def A71.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 규정적용 (x 에 규정 y 가 적용된다 (제68조~제70조 대상)), 제68조 (가격평가 등 회계처리 규정), 제69조 (제69조 규정), 제70조 (멸실 등의 보고 규정)
-    act := fun w x => ¬ ((∃ auto39 : Entity, ((«제68조/1» w auto39) ∧ («규정적용» w x auto39))) ∨ (∃ auto40 : Entity, ((«제69조/1» w auto40) ∧ («규정적용» w x auto40))) ∨ (∃ auto41 : Entity, ((«제70조/1» w auto41) ∧ («규정적용» w x auto41)))) }
+    act := fun w x => ¬ ((∃ auto39 : Entity, ((Quantity.denotes w auto39 (.ref "L001598.A68")) ∧ («규정적용» w x auto39))) ∨ (∃ auto40 : Entity, ((Quantity.denotes w auto40 (.ref "L001598.A69")) ∧ («규정적용» w x auto40))) ∨ (∃ auto41 : Entity, ((Quantity.denotes w auto41 (.ref "L001598.A70")) ∧ («규정적용» w x auto41)))) }
 
 --| 국유재산법 · L001598.A73.P1 · 규범 N1 (power)
 --| 대통령령으로 정하는 바에 따라 징수(위임). 이자는 제외
@@ -4892,7 +4860,7 @@ def A81.N1 : NormB (Entity) :=
     --| 조건: 본점소재이북 (x 는 본점이나 주사무소가 군사분계선 이북지역에 있는 회사), 청산절차 (x 는 회사의 청산절차)
     cond := fun w x => ((«본점소재이북» w x) ∧ («청산절차» w x))
     --| 행위: 청산준용 (x 가 y 의 청산에 관해 상법과 제80조를 준용한다)
-    act := fun w x => ((∃ auto42 : Entity, ((«상법» w auto42) ∧ («청산준용» w x auto42))) ∧ (∃ auto43 : Entity, ((«제80조» w auto43) ∧ («청산준용» w x auto43))))
+    act := fun w x => ((∃ auto42 : Entity, ((«상법» w auto42) ∧ («청산준용» w x auto42))) ∧ (∃ auto43 : Entity, ((Quantity.denotes w auto43 (.ref "L001598.A80")) ∧ («청산준용» w x auto43))))
     --| 면제: 해산등기 (x 는 회사의 해산등기 (면제 대상))
     exempt := fun w x => (∃ y : Entity, ((«해산등기» w y) ∧ Sym.«행위자» w y x)) }
 

@@ -7,17 +7,7 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001740
 open Lawlean Lawlean.Sym
 
-opaque «120일분승선평균임금» : World → Entity → Prop
-opaque «14시간» : World → Entity → Prop
-opaque «16세미만알선/1» : World → Entity → Prop
-opaque «1년이상» : World → Entity → Prop
-opaque «1일» : World → Entity → Prop
-opaque «1일8시간» : World → Entity → Prop
 opaque «1주40시간» : World → Entity → Prop
-opaque «3개월범위/1» : World → Entity → Prop
-opaque «6개월이내» : World → Entity → Prop
-opaque «6시간이내» : World → Entity → Prop
-opaque «8시간이내» : World → Entity → Prop
 opaque «강제저축약정/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
@@ -67,7 +57,6 @@ opaque «두다» : World → Entity → Entity → Prop
 opaque «두다/1» : World → Entity → Prop
 opaque «따름» : World → Entity → Entity → Prop
 opaque «마련/1» : World → Entity → Prop
-opaque «매월1회이상» : World → Entity → Prop
 opaque «명하다» : World → Entity → Prop
 opaque «발급/2» : World → Entity → Entity → Prop
 opaque «발생» : World → Entity → Prop
@@ -147,7 +136,6 @@ opaque «승무종료» : World → Entity → Prop
 opaque «승무중선원» : World → Entity → Prop
 opaque «승선예정» : World → Entity → Prop
 opaque «승선전신고» : World → Entity → Prop
-opaque «승선평균임금3개월» : World → Entity → Prop
 opaque «승인/1» : World → Entity → Prop
 opaque «승인/2» : World → Entity → Entity → Prop
 opaque «시간외근로수당지급/3» : World → Entity → Entity → Entity → Prop
@@ -186,8 +174,6 @@ opaque «위해방지조치/1» : World → Entity → Prop
 opaque «유급휴가» : World → Entity → Prop
 opaque «유급휴가/2» : World → Entity → Entity → Prop
 opaque «유급휴가부여» : World → Entity → Prop
-opaque «유급휴가일수5일/1» : World → Entity → Prop
-opaque «유급휴가일수6일/1» : World → Entity → Prop
 opaque «유급휴가일추가/3» : World → Entity → Entity → Entity → Prop
 opaque «유족보상지급/1» : World → Entity → Prop
 opaque «유족보상지급2/1» : World → Entity → Prop
@@ -228,10 +214,6 @@ opaque «점검중» : World → Entity → Prop
 opaque «정보» : World → Entity → Prop
 opaque «정원» : World → Entity → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제1항의경우» : World → Entity → Prop
-opaque «제1항제1호의2부터제3호까지» : World → Entity → Prop
-opaque «제1항해당» : World → Entity → Prop
-opaque «제66조의2» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제복제공/1» : World → Entity → Prop
 opaque «제복착용근무/3» : World → Entity → Entity → Entity → Prop
@@ -281,8 +263,6 @@ opaque «취업규칙작성자» : World → Entity → Prop
 opaque «취업규칙정함» : World → Entity → Entity → Prop
 opaque «통계분석/1» : World → Entity → Prop
 opaque «통계유지관리/1» : World → Entity → Prop
-opaque «통상임금1개월» : World → Entity → Prop
-opaque «통상임금70퍼센트/1» : World → Entity → Prop
 opaque «통상임금상당/1» : World → Entity → Prop
 opaque «통상임금지급예고/3» : World → Entity → Entity → Entity → Prop
 opaque «통지» : World → Entity → Prop
@@ -317,6 +297,41 @@ opaque «협정체결/4» : World → Entity → Entity → Entity → Entity �
 opaque «협조/1» : World → Entity → Prop
 opaque «횟수» : World → Entity → Entity → Prop
 opaque «휴가부여/1» : World → Entity → Prop
+
+opaque «□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□벌칙» : Quantity.Value → World → Entity → Prop
+opaque «□범위» : Quantity.Value → World → Entity → Prop
+opaque «□본문위반» : Quantity.Value → World → Entity → Prop
+opaque «□부터□까지» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□분승선평균임금» : Quantity.Value → World → Entity → Prop
+opaque «□선원» : Quantity.Value → World → Entity → Prop
+opaque «□시간외근로» : Quantity.Value → World → Entity → Prop
+opaque «□알선» : Quantity.Value → World → Entity → Prop
+opaque «□예외» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□의경우» : Quantity.Value → World → Entity → Prop
+opaque «□의료조언» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «계속근로□» : Quantity.Value → World → Entity → Prop
+opaque «계속근로□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «계속승무□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «승선평균임금□» : Quantity.Value → World → Entity → Prop
+opaque «승선평균임금□분» : Quantity.Value → World → Entity → Entity → Prop
+opaque «야간최소□» : Quantity.Value → World → Entity → Prop
+opaque «여객선□» : Quantity.Value → World → Entity → Prop
+opaque «연속□» : Quantity.Value → World → Entity → Prop
+opaque «요양기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «유급휴가일수□» : Quantity.Value → World → Entity → Prop
+opaque «일항해시간□» : Quantity.Value → World → Entity → Prop
+opaque «임의□중휴식» : Quantity.Value → World → Entity → Prop
+opaque «임의□휴식» : Quantity.Value → World → Entity → Entity → Prop
+opaque «주기관추진력□» : Quantity.Value → World → Entity → Prop
+opaque «총톤수□» : Quantity.Value → World → Entity → Prop
+opaque «최종□임금» : Quantity.Value → World → Entity → Prop
+opaque «최종□퇴직금» : Quantity.Value → World → Entity → Prop
+opaque «통상임금□» : Quantity.Value → World → Entity → Prop
+opaque «통상임금□/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «통상임금□분» : Quantity.Value → World → Entity → Prop
+opaque «휴가일수가산□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -696,8 +711,6 @@ opaque «직무상부상질병치료요양» : World → Entity → Entity → P
 
 opaque «출산전후작업중지» : World → Entity → Entity → Prop
 
-opaque «기한30일» : World → Entity → Entity → Prop
-
 opaque «일시보상» : World → Entity → Entity → Prop
 
 opaque «예고기간» : World → Entity → Entity → Prop
@@ -738,8 +751,6 @@ opaque «신선박소유자» : World → Entity → Entity → Prop
 
 opaque «종전조건동일신계약» : World → Entity → Entity → Entity → Prop
 
-opaque «72시간이상예고» : World → Entity → Prop
-
 opaque «서면알림» : World → Entity → Entity → Prop
 
 opaque «책임돌림사유» : World → Entity → Prop
@@ -749,8 +760,6 @@ opaque «근로조건사실상이» : World → Entity → Prop
 opaque «사업계속불가» : World → Entity → Prop
 
 opaque «실업수당» : World → Entity → Entity → Prop
-
-opaque «통상임금2개월분» : World → Entity → Prop
 
 opaque «해지사건» : World → Entity → Entity → Prop
 
@@ -765,8 +774,6 @@ opaque «송환대체비용지급» : World → Entity → Entity → Prop
 opaque «송환일수» : World → Entity → Entity → Prop
 
 opaque «통상임금액» : World → Entity → Entity → Prop
-
-opaque «제38조2항예외» : World → Entity → Entity → Prop
 
 opaque «송환요청» : World → Entity → Entity → Prop
 
@@ -991,8 +998,6 @@ opaque «퇴직금지급의무» : World → Entity → Entity → Prop
 
 opaque «퇴직금제도마련» : World → Entity → Prop
 
-opaque «계속근로1년이상» : World → Entity → Prop
-
 opaque «퇴직» : World → Entity → Prop
 
 opaque «퇴직금제도대체» : World → Entity → Entity → Prop
@@ -1007,21 +1012,9 @@ opaque «정산후기간새산정» : World → Entity → Entity → Prop
 
 opaque «계속근로기간산정» : World → Entity → Entity → Prop
 
-opaque «6개월미만» : World → Entity → Prop
-
-opaque «6개월이상» : World → Entity → Prop
-
-opaque «계속근로6개월이상1년미만» : World → Entity → Prop
-
 opaque «선원근로계약기간만료» : World → Entity → Entity → Prop
 
 opaque «선원책임없는해지» : World → Entity → Entity → Prop
-
-opaque «승선평균임금20일분» : World → Entity → Entity → Prop
-
-opaque «승선평균임금30일분» : World → Entity → Entity → Prop
-
-opaque «계속근로기간1년단위» : World → Entity → Entity → Prop
 
 opaque «계산단체협약취업규칙달리정함» : World → Entity → Prop
 
@@ -1104,8 +1097,6 @@ opaque «체불임금지급보장» : World → Entity → Entity → Prop
 opaque «체불임금대신지급» : World → Entity → Entity → Entity → Prop
 
 opaque «체불임금청구» : World → Entity → Entity → Prop
-
-opaque «민법469조적용배제» : World → Prop
 
 opaque «대위» : World → Entity → Entity → Entity → Prop
 
@@ -1209,10 +1200,6 @@ opaque «보호» : World → Entity → Entity → Prop
 
 opaque «실습시간» : World → Entity → Prop
 
-opaque «임의24시간중휴식» : World → Entity → Prop
-
-opaque «연속8시간이상» : World → Entity → Prop
-
 opaque «항해당직훈련목적» : World → Entity → Prop
 
 opaque «인명선박화물안전도모» : World → Entity → Entity → Prop
@@ -1237,8 +1224,6 @@ opaque «수당사항기재» : World → Entity → Entity → Prop
 
 opaque «기록서류사본제공» : World → Entity → Entity → Prop
 
-opaque «4시간시간외근로» : World → Entity → Prop
-
 opaque «유급휴가일추가» : World → Entity → Entity → Prop
 
 opaque «해양수산부령기록방법» : World → Entity → Prop
@@ -1259,19 +1244,13 @@ opaque «선상훈련평가계획» : World → Entity → Entity → Prop
 
 opaque «항해당직부원» : World → Entity → Prop
 
-opaque «총톤수500톤이상» : World → Entity → Prop
-
 opaque «갑판부» : World → Entity → Prop
-
-opaque «주기관추진력750kW이상» : World → Entity → Prop
 
 opaque «기관부» : World → Entity → Prop
 
 opaque «대통령령선박» : World → Entity → Prop
 def «대통령령선박».delegated : Delegated Unit :=
   { src := "L001740.A64.P1", instrument := "대통령령", what := "제64조제1항 단서의 면제 대상 선박" }
-
-opaque «일항해시간16시간이상» : World → Entity → Prop
 
 opaque «위험화물적재선박» : World → Entity → Prop
 def «위험화물적재선박».delegated : Delegated Unit :=
@@ -1337,8 +1316,6 @@ opaque «적용대상(1)» : World → Entity → Entity → Prop
 
 opaque «유급휴가부여기한» : World → Entity → Entity → Prop
 
-opaque «계속승무8개월» : World → Entity → Entity → Prop
-
 opaque «연기가능항해중» : World → Entity → Entity → Prop
 
 opaque «여행기간승무간주» : World → Entity → Entity → Prop
@@ -1361,23 +1338,11 @@ opaque «휴가부여» : World → Entity → Entity → Prop
 
 opaque «유급휴가기간사용» : World → Entity → Entity → Prop
 
-opaque «제1항위반» : World → Entity → Prop
-
 opaque «출산전후휴가위반벌칙» : World → Entity → Prop
 
 opaque «계속승무» : World → Entity → Entity → Prop
 
-opaque «유급휴가일수6일» : World → Entity → Entity → Prop
-
 opaque «연해구역항해선박» : World → Entity → Prop
-
-opaque «유급휴가일수5일» : World → Entity → Entity → Prop
-
-opaque «계속근로2년이상» : World → Entity → Prop
-
-opaque «초과계속근로1년단위» : World → Entity → Entity → Prop
-
-opaque «휴가일수가산1일» : World → Entity → Entity → Prop
 
 opaque «휴업휴가계산방법» : World → Entity → Entity → Prop
 def «휴업휴가계산방법».delegated : Delegated Unit :=
@@ -1386,8 +1351,6 @@ def «휴업휴가계산방법».delegated : Delegated Unit :=
 opaque «승무부분기간» : World → Entity → Entity → Prop
 
 opaque «비율계산» : World → Entity → Entity → Prop
-
-opaque «1일미만절상» : World → Entity → Prop
 
 opaque «법령» : World → Entity → Prop
 
@@ -1436,8 +1399,6 @@ opaque «중지» : World → Entity → Entity → Prop
 opaque «고의중대과실» : World → Entity → Entity → Prop
 
 opaque «중지기간» : World → Entity → Entity → Prop
-
-opaque «30일이하» : World → Entity → Prop
 
 opaque «공급» : World → Entity → Entity → Prop
 
@@ -1595,8 +1556,6 @@ opaque «응급처치담당자» : World → Entity → Prop
 
 opaque «연해구역이상항해선박» : World → Entity → Prop
 
-opaque «여객선13명이상» : World → Entity → Prop
-
 opaque «의사의료관리자무승선가능» : World → Entity → Prop
 
 opaque «교육이수» : World → Entity → Entity → Prop
@@ -1639,8 +1598,6 @@ opaque «협조요청» : World → Entity → Entity → Prop
 
 opaque «협조제공» : World → Entity → Entity → Prop
 
-opaque «제1항의료조언» : World → Entity → Prop
-
 opaque «진료요청» : World → Entity → Entity → Prop
 
 opaque «성년» : World → Entity → Prop
@@ -1651,11 +1608,7 @@ opaque «선원이되다» : World → Entity → Entity → Prop
 
 opaque «동의받다» : World → Entity → Entity → Entity → Prop
 
-opaque «18세미만선원» : World → Entity → Prop
-
 opaque «야간작업종사» : World → Entity → Entity → Prop
-
-opaque «야간최소9시간» : World → Entity → Prop
 
 opaque «시기» : World → Entity → Entity → Prop
 
@@ -1691,8 +1644,6 @@ opaque «부담면제» : World → Entity → Entity → Prop
 
 opaque «요양비용» : World → Entity → Prop
 
-opaque «3개월범위» : World → Entity → Entity → Prop
-
 opaque «직무외승무중» : World → Entity → Entity → Prop
 
 opaque «요양중선원» : World → Entity → Prop
@@ -1700,10 +1651,6 @@ opaque «요양중선원» : World → Entity → Prop
 opaque «상병보상지급» : World → Entity → Entity → Entity → Prop
 
 opaque «통상임금상당» : World → Entity → Entity → Prop
-
-opaque «통상임금70퍼센트» : World → Entity → Entity → Prop
-
-opaque «요양기간3개월이내» : World → Entity → Entity → Prop
 
 opaque «최저임금액» : World → Entity → Prop
 
@@ -1790,8 +1737,6 @@ opaque «소지품» : World → Entity → Prop
 opaque «가액» : World → Entity → Entity → Prop
 
 opaque «통상임금» : World → Entity → Entity → Prop
-
-opaque «통상임금2개월이내» : World → Entity → Entity → Prop
 
 opaque «재해보상청구권리» : World → Entity → Prop
 
@@ -1930,8 +1875,6 @@ opaque «포함사항» : World → Entity → Entity → Prop
 opaque «준수사항» : World → Entity → Entity → Prop
 
 opaque «지급사항» : World → Entity → Prop
-
-opaque «16세미만알선» : World → Entity → Entity → Prop
 
 opaque «점검» : World → Entity → Entity → Prop
 
@@ -2521,10 +2464,6 @@ opaque «담보채권» : World → Entity → Entity → Prop
 
 opaque «우선변제» : World → Entity → Entity → Prop
 
-opaque «최종4개월임금» : World → Entity → Prop
-
-opaque «최종4년퇴직금» : World → Entity → Prop
-
 opaque «담보우선조세» : World → Entity → Entity → Prop
 
 opaque «보존» : World → Entity → Entity → Prop
@@ -2634,8 +2573,6 @@ opaque «인명구조조치미이행사망» : World → Entity → Entity → P
 opaque «인명구조조치미이행상해» : World → Entity → Entity → Prop
 
 opaque «선박구조조치미이행» : World → Entity → Entity → Prop
-
-opaque «제12조본문위반» : World → Entity → Prop
 
 opaque «위반(2)» : World → Entity → Entity → Prop
 
@@ -2756,8 +2693,6 @@ opaque «타인수첩대여사용» : World → Entity → Prop
 opaque «부당사용대여» : World → Entity → Prop
 
 opaque «출항정지위반» : World → Entity → Prop
-
-opaque «제53조벌칙» : World → Entity → Prop
 
 opaque «피해자의사» : World → Entity → Entity → Prop
 
@@ -3668,7 +3603,7 @@ def A37.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 선원 (x 는 이 법이 적용되는 선박에서 근로를 제공하기 위하여 고용된 사람 (대통령령으로 정하는 사람 제외)), 선원근로계약해지 (e 는 선박소유자 x 가 선원 y 와의 선원근로계약을 해지한 사건), 책임돌림사유 (x 는 선원에게 책임을 돌릴 사유가 있는 상태), 근로조건사실상이 (x 는 선원근로계약에서 정한 근로조건이 사실과 다른 상태), 사업계속불가 (x 는 선박 침몰·멸실 등 부득이한 사유로 사업을 계속할 수 없는 상태)
     cond := fun w (x, y, e, c) => ((«선원» w y) ∧ («선원근로계약해지/1» w e) ∧ Sym.«행위자» w e x ∧ ((«책임돌림사유» w e) ∨ («근로조건사실상이» w e) ∨ («사업계속불가» w e)))
     --| 행위: 실업수당 (c 는 사건 e 에서 지급되는 실업수당 (통상임금 2개월분 상당액)), 통상임금2개월분 (c 는 통상임금의 2개월분에 상당하는 금액), 지급 (x 가 y 를 z 에게 지급하는 행위 (사건 e 로 표현))
-    act := fun w (x, y, e, c) => (∃ f c : Entity, ((«실업수당» w f c) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («통상임금2개월분» w c) ∧ («지급/1» w f))) }
+    act := fun w (x, y, e, c) => (∃ f c : Entity, ((«실업수당» w f c) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («통상임금□분» (.period { months := 2 }) w c) ∧ («지급/1» w f))) }
 
 --| 선원법 · L001740.A39 · 규범 N1 (obligation)
 --| 지급액은 송환일수에 따라 통상임금에 상당한 금액; 금액 산식은 암묵적 결속
@@ -3678,7 +3613,7 @@ def A39.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 선박소유자 (x 는 선박 y 의 소유자)
     subject := fun w (x, y, e) => («선박소유자/1» w x)
     --| 조건: 하선선원 (x 는 하선한 선원), 제38조2항예외 (x 가 y 에 대해 제38조제2항 각 호의 경우에 해당)
-    cond := fun w (x, y, e) => ((«하선선원» w y) ∧ ¬ («제38조2항예외» w x y))
+    cond := fun w (x, y, e) => ((«하선선원» w y) ∧ ¬ («□예외» (.ref "L001740.A38.P2") w x y))
     --| 행위: 송환수당지급 (사건 e 로 x 가 개인 y 에게 송환수당을 지급)
     act := fun w (x, y, e) => (∃ e : Entity, ((«송환수당지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e y)) }
 
@@ -3805,7 +3740,7 @@ def A43.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 선박소유자 (x 는 선박 y 의 소유자), 선원근로계약체결 (x 는 선원 y 과 선원근로계약을 체결함)
     subject := fun w (x, y, d) => ((«선박소유자/1» w x) ∧ («선원근로계약체결» w x y))
     --| 조건: 반복체결 (x 는 같은 내용의 선원근로계약이 여러 번 반복하여 체결되는 계약), 사전신고 (계약 y 의 내용을 미리 신고함 (행위자 x))
-    cond := fun w (x, y, d) => ((«반복체결» w d) ∧ («사전신고» w x d) ∧ («제1항의경우» w x))
+    cond := fun w (x, y, d) => ((«반복체결» w d) ∧ («사전신고» w x d) ∧ («□의경우» (.ref "L001740.A43.P1") w x))
     --| 행위: 계약체결증명서류 (x 는 계약체결을 증명하는 서류)
     act := fun w (x, y, d) => («계약체결증명서류» w d) }
 
@@ -3983,7 +3918,7 @@ def A52.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 임금 (선박소유자가 근로의 대가로 선원에게 지급하는 모든 금전)
     cond := fun w (x, i, e) => («임금» w i)
     --| 행위: 지급주기 (사건 e 가 매월 1회 이상 일정한 날짜를 정하여 지급하는 주기임)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«지급주기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e i ∧ («매월1회이상» w e)))
+    act := fun w (x, i, e) => (∃ e : Entity, ((«지급주기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { months := 1 })))))
     --| 면제: 임시지급 (x 가 임시로 지급하는 임금·수당 등 (대통령령 위임 대상)), 대통령령지급예외
     exempt := fun w (x, i, e) => ((«임시지급» w i) ∧ («대통령령지급예외» w i)) }
 
@@ -4045,7 +3980,7 @@ def A55.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, c) => («개인정보처리자» w x)
     --| 조건: 선원 (x 는 이 법이 적용되는 선박에서 근로를 제공하기 위하여 고용된 사람 (대통령령으로 정하는 사람 제외)), 계속근로1년이상 (x 는 계속근로기간이 1년 이상인 선원이다), 퇴직 (x 가 퇴직한다)
-    cond := fun w (x, y, c) => ((«선원» w y) ∧ («계속근로1년이상» w y) ∧ («퇴직» w y))
+    cond := fun w (x, y, c) => ((«선원» w y) ∧ («계속근로□» (.bound .ge (.period { years := 1 })) w y) ∧ («퇴직» w y))
     --| 행위: 퇴직금제도마련 (x 가 퇴직금제도를 마련한다)
     act := fun w (x, y, c) => («퇴직금제도마련» w x)
     --| 면제: 퇴직금제도대체 (x 가 y 를 두고 퇴직금제도를 갈음하는 제도를 시행한다), 선원노동위원회승인 (기관 x 가 y 의 시행에 승인을 한다), 기관 (x 는 국가·지방자치단체 등의 기관)
@@ -4094,9 +4029,9 @@ def A55.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 선박소유자 (x 는 선박 y 의 소유자)
     subject := fun w (x, y, c) => («선박소유자/1» w x)
     --| 조건: 계속근로6개월이상1년미만 (x 는 계속근로기간이 6개월 이상 1년 미만인 선원이다), 선원근로계약기간만료 (선원 y 의 선원근로계약 기간이 끝난다), 선원책임없는해지 (선원 y 에게 책임이 없는 사유로 선원근로계약 c 가 해지된다), 퇴직 (x 가 퇴직한다)
-    cond := fun w (x, y, c) => (((«계속근로6개월이상1년미만» w y) ∧ («선원근로계약기간만료» w y c)) ∨ ((«선원책임없는해지» w y c) ∧ («퇴직» w y)))
+    cond := fun w (x, y, c) => (((«계속근로□□» (.bound .ge (.period { months := 6 })) (.bound .lt (.period { years := 1 })) w y) ∧ («선원근로계약기간만료» w y c)) ∨ ((«선원책임없는해지» w y c) ∧ («퇴직» w y)))
     --| 행위: 승선평균임금20일분 (c 는 승선평균임금의 20일분에 상당하는 금액이다), 퇴직금지급의무 (x 가 선원 y 에게 퇴직금을 지급할 의무가 있다)
-    act := fun w (x, y, c) => (∃ m : Entity, ((«승선평균임금20일분» w m y) ∧ («퇴직금지급의무» w x y))) }
+    act := fun w (x, y, c) => (∃ m : Entity, ((«승선평균임금□분» (.period { days := 20 }) w m y) ∧ («퇴직금지급의무» w x y))) }
 
 --| 선원법 · L001740.A55_2 · 규범 N1 (obligation)
 --| 단서의 기일 연장은 당사자 합의를 전제로 함; 14일 기준은 기한내지급 timely 술어가 처리
@@ -4223,7 +4158,7 @@ def A56.N2 : NormB (Entity × Entity) :=
     --| 조건: 체불임금 (c 는 퇴직 선원이 받지 못한 임금 및 퇴직금), 보험공제기금가입 (x 는 체불임금 지급을 보장하는 보험·공제에 가입하거나 기금을 조성함)
     cond := fun w (b, c) => (∃ x : Entity, ((«체불임금/1» w c) ∧ («보험공제기금가입» w x)))
     --| 행위: 최종4개월임금 (x 는 임금의 최종 4개월분), 체불임금 (c 는 퇴직 선원이 받지 못한 임금 및 퇴직금), 체불임금지급보장 (보험·공제·기금 b 가 체불임금 c 의 지급을 보장함), 최종4년퇴직금 (x 는 퇴직금의 최종 4년분)
-    act := fun w (b, c) => (∀ w' : Entity, (((«최종4개월임금» w w') ∧ («체불임금/1» w c)) → ((«체불임금지급보장» w b c) ∧ (∀ v : Entity, (((«최종4년퇴직금» w v) ∧ («체불임금/1» w c)) → («체불임금지급보장» w b c)))))) }
+    act := fun w (b, c) => (∀ w' : Entity, (((«최종□임금» (.period { months := 4 }) w w') ∧ («체불임금/1» w c)) → ((«체불임금지급보장» w b c) ∧ (∀ v : Entity, (((«최종□퇴직금» (.period { years := 4 }) w v) ∧ («체불임금/1» w c)) → («체불임금지급보장» w b c)))))) }
 
 --| 선원법 · L001740.A56.P3 · 규범 N3 (obligation)
 --| 「민법」 제469조 적용을 배제한다는 단서 포함
@@ -4386,7 +4321,7 @@ def A60.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: -
-    act := fun w x => ((«근로시간» w x) ∧ (∃ auto13 : Entity, ((«1일8시간» w auto13) ∧ («기한» w x auto13))) ∧ (∃ auto14 : Entity, ((«1주40시간» w auto14) ∧ («기한» w x auto14))))
+    act := fun w x => ((«근로시간» w x) ∧ (∃ auto13 : Entity, ((«□□» (.period { days := 1 }) (.period { hours := 8 }) w auto13) ∧ («기한» w x auto13))) ∧ (∃ auto14 : Entity, ((«1주40시간» w auto14) ∧ («기한» w x auto14))))
     --| 면제: -
     exempt := fun w x => («합의연장» w x) }
 
@@ -4410,7 +4345,7 @@ def A60.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 선박소유자 (x 는 선박 y 의 소유자)
     subject := fun w (x, s, i) => («선박소유자/1» w x)
     --| 조건: 선원 (x 는 이 법이 적용되는 선박에서 근로를 제공하기 위하여 고용된 사람 (대통령령으로 정하는 사람 제외)), 임의24시간휴식 (임의의 24시간에 10시간 이상의 휴식)
-    cond := fun w (x, s, i) => ((«선원» w s) ∧ (Sym.evaluative2 "임의의 24시간에 10시간 이상의 휴식" "L001740.A60.P3" w s i))
+    cond := fun w (x, s, i) => ((«선원» w s) ∧ («임의□휴식» (.period { hours := 24 }) w s i))
     --| 행위: 휴식시간 (x 는 제60조제3항에 따른 휴식을 취하는 시간)
     act := fun w (x, s, i) => (∃ e : Entity, ((«주다» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e s ∧ (∃ auto16 : Entity, ((«휴식시간» w auto16) ∧ Sym.«대상» w e auto16)))) }
 
@@ -4436,7 +4371,7 @@ def A60.N5 : NormB (Entity × Entity) :=
     --| 조건: 휴식간격 (x 는 연속적인 휴식시간 사이의 간격)
     cond := fun w (x, i) => («휴식간격» w i)
     --| 행위: -
-    act := fun w (x, i) => (∃ auto18 : Entity, ((«14시간» w auto18) ∧ («초과» w i auto18))) }
+    act := fun w (x, i) => (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.period { hours := 14 })) ∧ («초과» w i auto18))) }
 
 --| 선원법 · L001740.A60.P4 · 규범 N6 (permission)
 --| 입항출항 빈도·업무특성 고려, 당직·단기항해 선원 대상
@@ -4535,9 +4470,9 @@ def A61_2.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, t) => («실습선원» w x)
     --| 행위: 실습시간 (x 는 실습선원이 실습하는 시간)
-    act := fun w (x, t) => ((«실습시간» w t) → ((«1일» w t) ∧ («8시간이내» w t)))
+    act := fun w (x, t) => ((«실습시간» w t) → ((Quantity.denotes w t (.period { days := 1 })) ∧ (Quantity.denotes w t (.bound .le (.period { hours := 8 })))))
     --| 면제: 항해당직훈련목적 (x 는 항해당직훈련을 목적으로 하는 실습)
-    exempt := fun w (x, t) => ((«항해당직훈련목적» w t) ∧ («1일» w t) ∧ («6시간이내» w t)) }
+    exempt := fun w (x, t) => ((«항해당직훈련목적» w t) ∧ (Quantity.denotes w t (.period { days := 1 })) ∧ (Quantity.denotes w t (.bound .le (.period { hours := 6 })))) }
 
 --| 선원법 · L001740.A61_2.P2 · 규범 N2 (obligation)
 --| 제1항 실습시간을 제외한 모든 시간
@@ -4558,9 +4493,9 @@ def A61_2.N3 : NormB (Entity) :=
     --| 주체: 휴식시간 (x 는 제60조제3항에 따른 휴식을 취하는 시간)
     subject := fun w r => («휴식시간» w r)
     --| 조건: 임의24시간중휴식 (x 는 임의의 24시간 중 한 차례의 휴식시간)
-    cond := fun w r => («임의24시간중휴식» w r)
+    cond := fun w r => («임의□중휴식» (.period { hours := 24 }) w r)
     --| 행위: 연속8시간이상 (x 는 8시간 이상 연속된 휴식시간)
-    act := fun w r => («연속8시간이상» w r) }
+    act := fun w r => («연속□» (.bound .ge (.period { hours := 8 })) w r) }
 
 --| 선원법 · L001740.A61_2.P3 · 규범 N4 (obligation)
 --| 1주간에 최소 1일 이상
@@ -4646,7 +4581,7 @@ def A62.N5 : NormB (Entity × Entity) :=
     --| 주체: 선박소유자 (x 는 선박 y 의 소유자)
     subject := fun w (x, y) => («선박소유자/1» w x)
     --| 조건: 4시간시간외근로 (y 는 1주간 4시간 한도 시간외근로이다), 선원 (x 는 이 법이 적용되는 선박에서 근로를 제공하기 위하여 고용된 사람 (대통령령으로 정하는 사람 제외))
-    cond := fun w (x, y) => ((«4시간시간외근로» w y) ∧ («선원» w y))
+    cond := fun w (x, y) => ((«□시간외근로» (.period { hours := 4 }) w y) ∧ («선원» w y))
     --| 행위: 유급휴가일추가 (사건 e 로 선박소유자 x 가 선원 y 에게 1개월 승무기간마다 1일을 유급휴가에 추가한다)
     act := fun w (x, y) => (∃ e : Entity, («유급휴가일추가/3» w e x y))
     --| 대체 이행: 시간외근로수당지급 (사건 e 로 선박소유자 x 가 선원 y 에게 시간외근로수당을 지급한다)
@@ -4705,7 +4640,7 @@ def A64.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 선박소유자 (x 는 선박 y 의 소유자)
     subject := fun w (x, y, s) => («선박소유자/1» w x)
     --| 조건: 선박 (x 는 선박 (상법상: 상행위나 그 밖의 영리를 목적으로 항해에 사용하는 선박)), 총톤수500톤이상 (x 는 총톤수 500톤 이상인 선박이다), 갑판부 (x 는 갑판부 항해당직 부원의 직무 영역이다), 주기관추진력750kW이상 (x 는 주기관 추진력(최대연속정격출력 합)이 750킬로와트 이상인 선박이다), 기관부 (x 는 기관부 항해당직 부원의 직무 영역이다)
-    cond := fun w (x, y, s) => ((«선박» w s) ∧ (((«총톤수500톤이상» w s) ∧ («갑판부» w y)) ∨ ((«주기관추진력750kW이상» w s) ∧ («기관부» w y))))
+    cond := fun w (x, y, s) => ((«선박» w s) ∧ (((«총톤수□» (.bound .ge (.amount (mkRat 500 1) "t")) w s) ∧ («갑판부» w y)) ∨ ((«주기관추진력□» (.bound .ge (.amount (mkRat 750 1) "kW")) w s) ∧ («기관부» w y))))
     --| 행위: 승무 (사건 e: 행위자가 개체를 선박에 승무시킴)
     act := fun w (x, y, s) => (∃ e : Entity, ((«승무/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («자격요건충족» w y)))
     --| 면제: 대통령령선박
@@ -4719,7 +4654,7 @@ def A64.N2 : NormB (Entity × Entity) :=
     --| 주체: 선박소유자 (x 는 선박 y 의 소유자)
     subject := fun w (x, s) => («선박소유자/1» w x)
     --| 조건: 선박 (x 는 선박 (상법상: 상행위나 그 밖의 영리를 목적으로 항해에 사용하는 선박)), 총톤수500톤이상 (x 는 총톤수 500톤 이상인 선박이다), 일항해시간16시간이상 (x 는 1일 항해시간이 16시간 이상인 선박이다)
-    cond := fun w (x, s) => ((«선박» w s) ∧ («총톤수500톤이상» w s) ∧ («일항해시간16시간이상» w s))
+    cond := fun w (x, s) => ((«선박» w s) ∧ («총톤수□» (.bound .ge (.amount (mkRat 500 1) "t")) w s) ∧ («일항해시간□» (.bound .ge (.period { hours := 16 })) w s))
     --| 행위: 선원 (x 는 이 법이 적용되는 선박에서 근로를 제공하기 위하여 고용된 사람 (대통령령으로 정하는 사람 제외)), 승무 (사건 e: 행위자가 개체를 선박에 승무시킴), 갑판부 (x 는 갑판부 항해당직 부원의 직무 영역이다)
     act := fun w (x, s) => (∃ y1 y2 y3 : Entity, ((«선원» w y1) ∧ («선원» w y2) ∧ («선원» w y3) ∧ (y1 ≠ y2) ∧ (y2 ≠ y3) ∧ (y1 ≠ y3) ∧ («자격요건충족» w y1) ∧ («자격요건충족» w y2) ∧ («자격요건충족» w y3) ∧ («승무/1» w y1) ∧ («승무/1» w y2) ∧ («승무/1» w y3) ∧ («갑판부» w y1) ∧ («갑판부» w y2) ∧ («갑판부» w y3))) }
 
@@ -4889,7 +4824,7 @@ def A68.N1 : NormB (Entity × Entity) :=
     --| 행위: -
     act := fun w (x, y) => ¬ («적용대상» w x y)
     --| 면제: -
-    exempt := fun w (x, y) => ((«예선» w x) ∨ («제66조의2» w y)) }
+    exempt := fun w (x, y) => ((«예선» w x) ∨ (Quantity.denotes w y (.ref "L001740.A66_2"))) }
 
 --| 선원법 · L001740.A68.P2 · 규범 N2 (power)
 --| 별도 기준 설정 권한, 재량 판단 필요성 인정 불확정
@@ -4899,7 +4834,7 @@ def A68.N2 : NormB (Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, i) => («해양수산부장관» w x)
     --| 조건: 선박 (x 는 선박 (상법상: 상행위나 그 밖의 영리를 목적으로 항해에 사용하는 선박))
-    cond := fun w (x, i) => ((«필요하다고인정» w x) ∧ («선박» w i) ∧ («제1항해당» w i))
+    cond := fun w (x, i) => ((«필요하다고인정» w x) ∧ («선박» w i) ∧ («□해당» (.ref "L001740.A68.P1") w i))
     --| 행위: -
     act := fun w (x, i) => (∃ e c : Entity, ((«정함» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («근로기준최소승무정원» w c) ∧ («적용대상» w c i))) }
 
@@ -4911,7 +4846,7 @@ def A69.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 선박소유자 (x 는 선박 y 의 소유자)
     subject := fun w (x, y, e, a) => («선박소유자/1» w x)
     --| 조건: 선원 (x 는 이 법이 적용되는 선박에서 근로를 제공하기 위하여 고용된 사람 (대통령령으로 정하는 사람 제외)), 계속승무8개월 (선원 x 가 선박 y 에 8개월간 계속하여 승무함)
-    cond := fun w (x, y, e, a) => ((«선원» w y) ∧ («계속승무8개월» w y x) ∧ («승무종료» w a))
+    cond := fun w (x, y, e, a) => ((«선원» w y) ∧ («계속승무□» (.period { months := 8 }) w y x) ∧ («승무종료» w a))
     --| 행위: 유급휴가부여기한 (사건 a 로부터 4개월 이내에 사건 e 로 유급휴가가 주어짐)
     act := fun w (x, y, e, a) => (∃ e : Entity, ((«유급휴가부여» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («유급휴가부여기한» w a e)))
     --| 면제: -
@@ -4965,7 +4900,7 @@ def A70.N1 : NormB (Entity × Entity) :=
     --| 조건: 계속승무 (사건 e 로 선원 x 가 기간 c 동안 계속하여 승무함)
     cond := fun w (x, c) => (∃ e : Entity, («계속승무/3» w e x c))
     --| 행위: 유급휴가일수6일 (기간 c 에 대해 유급휴가 일수가 6일로 정해짐 (c 는 1개월 기간))
-    act := fun w (x, c) => («유급휴가일수6일/1» w c) }
+    act := fun w (x, c) => («유급휴가일수□» (.period { days := 6 }) w c) }
 
 --| 선원법 · L001740.A70.P2 · 규범 N2 (constitutive)
 --| 제1항 우선 (제1항에도 불구하고)
@@ -4977,7 +4912,7 @@ def A70.N2 : NormB (Entity × Entity) :=
     --| 조건: 연해구역항해선박 (x 는 연해구역을 항해구역으로 하는 선박이거나 15일 이내 기간마다 국내 항에 기항하는 선박), 계속승무 (사건 e 로 선원 x 가 기간 c 동안 계속하여 승무함)
     cond := fun w (x, c) => (∃ e : Entity, ((«연해구역항해선박» w x) ∧ («계속승무/3» w e x c)))
     --| 행위: 유급휴가일수5일 (기간 c 에 대해 유급휴가 일수가 5일로 정해짐)
-    act := fun w (x, c) => («유급휴가일수5일/1» w c) }
+    act := fun w (x, c) => («유급휴가일수□» (.period { days := 5 }) w c) }
 
 --| 선원법 · L001740.A70.P3 · 규범 N3 (declaration)
 def A70.N3 : NormB (Entity) :=
@@ -4986,9 +4921,9 @@ def A70.N3 : NormB (Entity) :=
     --| 주체: 선원 (x 는 이 법이 적용되는 선박에서 근로를 제공하기 위하여 고용된 사람 (대통령령으로 정하는 사람 제외))
     subject := fun w x => («선원» w x)
     --| 조건: 계속근로2년이상 (x 는 2년 이상 계속 근로한 선원)
-    cond := fun w x => («계속근로2년이상» w x)
+    cond := fun w x => («계속근로□» (.bound .ge (.period { years := 2 })) w x)
     --| 행위: 휴가일수가산1일 (사건 e 로 선원 x 의 휴가 일수에 1일이 더해짐)
-    act := fun w x => (∃ e : Entity, («휴가일수가산1일» w e x)) }
+    act := fun w x => (∃ e : Entity, («휴가일수가산□» (.period { days := 1 }) w e x)) }
 
 --| 선원법 · L001740.A70.P5 · 규범 N5 (declaration)
 --| 1일 미만은 1일로 계산
@@ -5048,7 +4983,7 @@ def A74.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 선박소유자 (x 는 선박 y 의 소유자)
     subject := fun w (x, y, z, e) => («선박소유자/1» w x)
     --| 조건: 어업종사어선, 어획물운반선 (y 는 어획물 운반선이다 (제1항 괄호로 제외)), 선원 (x 는 이 법이 적용되는 선박에서 근로를 제공하기 위하여 고용된 사람 (대통령령으로 정하는 사람 제외)), 사업체동일 (선원 z 와 어선 y 가 같은 사업체에 속한다), 계속승무 (사건 e 로 선원 x 가 기간 c 동안 계속하여 승무함)
-    cond := fun w (x, y, z, e) => ((«어업종사어선» w y) ∧ ¬ («어획물운반선» w y) ∧ («선원» w z) ∧ («사업체동일» w y z) ∧ (∃ auto23 : Entity, ((«1년이상» w auto23) ∧ («계속승무/3» w e z auto23))))
+    cond := fun w (x, y, z, e) => ((«어업종사어선» w y) ∧ ¬ («어획물운반선» w y) ∧ («선원» w z) ∧ («사업체동일» w y z) ∧ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.bound .ge (.period { years := 1 }))) ∧ («계속승무/3» w e z auto23))))
     --| 행위: -
     act := fun w (x, y, z, e) => (∃ e2 c : Entity, ((«유급휴가/2» w e2 z) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 z)) }
 
@@ -5495,7 +5430,7 @@ def A86.N1 : NormB (Entity × Entity) :=
     --| 주체: 선박소유자 (x 는 선박 y 의 소유자)
     subject := fun w (x, i) => («선박소유자/1» w x)
     --| 조건: 선박 (x 는 선박 (상법상: 상행위나 그 밖의 영리를 목적으로 항해에 사용하는 선박)), 소유자 (x 는 물건 y 의 소유자), 의사의료관리자무승선가능 (x 는 제84조 또는 제85조제1항에 따른 의사나 의료관리자를 승무시키지 아니할 수 있는 선박), 연해구역이상항해선박 (x 는 연해구역 이상을 항해구역으로 하고 어선이 아닌 선박), 여객선13명이상 (x 는 여객정원이 13명 이상인 여객선)
-    cond := fun w (x, i) => (∃ s : Entity, ((«선박» w s) ∧ («소유자» w x s) ∧ («의사의료관리자무승선가능» w s) ∧ ((«연해구역이상항해선박» w s) ∨ («여객선13명이상» w s))))
+    cond := fun w (x, i) => (∃ s : Entity, ((«선박» w s) ∧ («소유자» w x s) ∧ («의사의료관리자무승선가능» w s) ∧ ((«연해구역이상항해선박» w s) ∨ («여객선□» (.bound .ge (.count 13 "명")) w s))))
     --| 행위: 응급처치담당자 (x 는 응급처치 담당자 (선박에 응급처치를 담당하는 선원))
     act := fun w (x, i) => (∃ e s : Entity, (∃ p : Entity, ((«응급처치담당자» w p) ∧ Sym.«대상» w e s ∧ («두다» w s p)))) }
 
@@ -5543,7 +5478,7 @@ def A88.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, y, k) => («해양수산부장관» w x)
     --| 조건: 제1항의료조언 (x 는 제88조 제1항에 따른 의료조언이다), 응급의료정보센터설치 (x 가 응급의료정보센터를 설치ㆍ운영하는 보건복지부장관이다)
-    cond := fun w (x, y, k) => (∃ m : Entity, ((«제1항의료조언» w m) ∧ («응급의료정보센터설치» w y) ∧ Sym.«대상» w k m))
+    cond := fun w (x, y, k) => (∃ m : Entity, ((«□의료조언» (.ref "L001740.A88.P1") w m) ∧ («응급의료정보센터설치» w y) ∧ Sym.«대상» w k m))
     --| 행위: 협조요청 (사건 e 로 해양수산부장관 x 가 보건복지부장관에게 협조를 요청한다)
     act := fun w (x, y, k) => (∃ e : Entity, ((«협조요청» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k)) }
 
@@ -5604,7 +5539,7 @@ def A92.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 선박소유자 (x 는 선박 y 의 소유자)
     subject := fun w (x, y, e, f) => («선박소유자/1» w x)
     --| 조건: 18세미만선원 (x 는 18세 미만의 선원), 야간최소9시간 (e 는 자정부터 오전 5시까지를 포함하는 최소 9시간 동안의 시간대이다)
-    cond := fun w (x, y, e, f) => ((«18세미만선원» w y) ∧ («야간최소9시간» w e))
+    cond := fun w (x, y, e, f) => ((«□선원» (.bound .lt (.age 18)) w y) ∧ («야간최소□» (.period { hours := 9 }) w e))
     --| 행위: 야간작업종사 (사건 e 에서 x 가 사람 y 를 작업에 종사시킨다), 시기 (사건 f 가 시간대 e 에 이루어진다)
     act := fun w (x, y, e, f) => ((«야간작업종사/3» w f x y) ∧ («시기» w f e)) }
 
@@ -5640,7 +5575,7 @@ def A94.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 선박소유자 (x 는 선박 y 의 소유자)
     subject := fun w (x, i, a, t) => («선박소유자/1» w x)
     --| 조건: 선원 (x 는 이 법이 적용되는 선박에서 근로를 제공하기 위하여 고용된 사람 (대통령령으로 정하는 사람 제외)), 승무중직무외질병 (선원 x 가 승무 중 직무 외 원인으로 부상 또는 질병 y 가 발생한 상태), 3개월범위 (기간 c 는 3개월 범위 안의 기간이다)
-    cond := fun w (x, i, a, t) => ((«선원» w i) ∧ («승무중직무외질병» w i a) ∧ («3개월범위/1» w t))
+    cond := fun w (x, i, a, t) => ((«선원» w i) ∧ («승무중직무외질병» w i a) ∧ («□범위» (.period { months := 3 }) w t))
     --| 행위: 요양비용지급 (사건 e 에서 x 가 y 를 위해 요양 비용 c 를 지급한다), 요양비용 (c 는 요양에 필요한 비용), 기간 (x 는 기간 (시점에서 시점까지))
     act := fun w (x, i, a, t) => (∃ e c : Entity, ((«요양비용지급» w e x i) ∧ («요양비용» w c) ∧ Sym.«대상» w e c ∧ («기간» w t))) }
 
@@ -5712,7 +5647,7 @@ def A96.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 선박소유자 (x 는 선박 y 의 소유자)
     subject := fun w (x, y, c) => («선박소유자/1» w x)
     --| 조건: 선원 (x 는 이 법이 적용되는 선박에서 근로를 제공하기 위하여 고용된 사람 (대통령령으로 정하는 사람 제외)), 요양중선원 (x 는 제94조제1항에 따라 요양 중인 선원), 사개월경과 (사건 a 로부터 4개월이 지난 시점 e), 치유전 (x 의 부상 또는 질병이 치유되지 아니함), 통상임금70퍼센트 (c 는 통상임금의 100분의 70에 상당하는 금액)
-    cond := fun w (x, y, c) => (∃ a e : Entity, ((«선원» w y) ∧ («요양중선원» w y) ∧ (Sym.timely "4개월이 지나도" "" w a e) ∧ (OT.evaluative "치유될 때까지" "" w y) ∧ («통상임금70퍼센트/1» w c)))
+    cond := fun w (x, y, c) => (∃ a e : Entity, ((«선원» w y) ∧ («요양중선원» w y) ∧ (Sym.timely "4개월이 지나도" "" w a e) ∧ (OT.evaluative "치유될 때까지" "" w y) ∧ («통상임금□» (.ratio (mkRat 70 100)) w c)))
     --| 행위: 상병보상지급 (사건 e 로 선박소유자 x 가 선원 y 에게 상병보상 c 를 지급한다)
     act := fun w (x, y, c) => (∃ e : Entity, («상병보상지급/4» w e x y c)) }
 
@@ -5724,7 +5659,7 @@ def A96.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 선박소유자 (x 는 선박 y 의 소유자)
     subject := fun w (x, y, c) => («선박소유자/1» w x)
     --| 조건: 선원 (x 는 이 법이 적용되는 선박에서 근로를 제공하기 위하여 고용된 사람 (대통령령으로 정하는 사람 제외)), 요양중선원 (x 는 제94조제1항에 따라 요양 중인 선원), 요양기간3개월이내 (요양기간 t 는 3개월의 범위로 한정됨), 통상임금70퍼센트 (c 는 통상임금의 100분의 70에 상당하는 금액)
-    cond := fun w (x, y, c) => (∃ t : Entity, ((«선원» w y) ∧ («요양중선원» w y) ∧ («요양기간3개월이내» w t y) ∧ («통상임금70퍼센트/1» w c)))
+    cond := fun w (x, y, c) => (∃ t : Entity, ((«선원» w y) ∧ («요양중선원» w y) ∧ («요양기간□» (.bound .le (.period { months := 3 })) w t y) ∧ («통상임금□» (.ratio (mkRat 70 100)) w c)))
     --| 행위: 상병보상지급 (사건 e 로 선박소유자 x 가 선원 y 에게 상병보상 c 를 지급한다)
     act := fun w (x, y, c) => (∃ e : Entity, («상병보상지급/4» w e x y c)) }
 
@@ -5801,7 +5736,7 @@ def A100.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 선원 (x 는 이 법이 적용되는 선박에서 근로를 제공하기 위하여 고용된 사람 (대통령령으로 정하는 사람 제외)), 사망 (x 는 사망 (사건)), 대통령령유족, 장례를지냄 (y 가 사망자 x 의 장례를 실제로 지냄)
     cond := fun w (x, i, y, c) => ((«선원» w i) ∧ («사망» w i) ∧ («대통령령유족» w i y) ∧ («장례를지냄» w i y))
     --| 행위: 지급 (x 가 y 를 z 에게 지급하는 행위 (사건 e 로 표현)), 장례비 (금액 c 는 사망자 i 에 대한 장례비), 지체없이 (사건 a 와 사건 e 사이 지체 없이 관계), 사망 (x 는 사망 (사건))
-    act := fun w (x, i, y, c) => (∃ e : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («장례비» w c i) ∧ (∃ auto28 : Entity, ((«120일분승선평균임금» w auto28) ∧ («금액» w c auto28))) ∧ (∃ auto29 : Entity, ((«사망» w auto29) ∧ (Sym.timely "지체 없이" "L001740.A99.P1" w auto29 e))))) }
+    act := fun w (x, i, y, c) => (∃ e : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («장례비» w c i) ∧ (∃ auto28 : Entity, ((«□분승선평균임금» (.period { days := 120 }) w auto28) ∧ («금액» w c auto28))) ∧ (∃ auto29 : Entity, ((«사망» w auto29) ∧ (Sym.timely "지체 없이" "L001740.A99.P1" w auto29 e))))) }
 
 --| 선원법 · L001740.A100.P2 · 규범 N2 (obligation)
 --| 제1항 의무 주체 및 금액 기준을 그대로 준용하는 것으로 읽히나 원문은 지급 대상만 명시
@@ -5824,7 +5759,7 @@ def A101.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 선원 (x 는 이 법이 적용되는 선박에서 근로를 제공하기 위하여 고용된 사람 (대통령령으로 정하는 사람 제외)), 행방불명 (x 는 해상에서 행방불명된 선원)
     cond := fun w (x, y, e) => ((«선원» w y) ∧ («행방불명» w y) ∧ («해상» w y))
     --| 행위: 행방불명보상 (사건 e 로 개체 x 가 선원 y 에게 행방불명보상을 함), 피부양자범위
-    act := fun w (x, y, e) => (∃ e c : Entity, ((«행방불명보상/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («피부양자범위» w y) ∧ («통상임금1개월» w c) ∧ («승선평균임금3개월» w c))) }
+    act := fun w (x, y, e) => (∃ e c : Entity, ((«행방불명보상/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («피부양자범위» w y) ∧ («통상임금□» (.period { months := 1 }) w c) ∧ («승선평균임금□» (.period { months := 3 }) w c))) }
 
 --| 선원법 · L001740.A101.P2 · 규범 N2 (declaration)
 --| 적용 관계 선언
@@ -5848,7 +5783,7 @@ def A102.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 선원 (x 는 이 법이 적용되는 선박에서 근로를 제공하기 위하여 고용된 사람 (대통령령으로 정하는 사람 제외)), 승선 (y 가 사람 x 를 승선시킴 (승선 전 단계 포함)), 해양사고 (x 는 선박의 충돌·침몰·멸실·화재·좌초, 기관의 손상 등 해양사고), 소지품유실 (사건 k 로 개체 i 가 유실됨 (소지품 유실)), 소지품 (x 는 선원의 소지품), 가액 (금액 c 는 소지품 i 의 가액에 상당하는 금액)
     cond := fun w (x, y, k, i, c) => ((«선원» w y) ∧ («승선» w y x) ∧ («해양사고» w k) ∧ («소지품유실» w k i) ∧ («소지품» w i) ∧ («가액» w c i))
     --| 행위: 통상임금2개월이내 (금액 c 가 통상임금의 2개월분 범위 이내)
-    act := fun w (x, y, k, i, c) => (∃ e : Entity, ((«보상» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («통상임금2개월이내» w c y))) }
+    act := fun w (x, y, k, i, c) => (∃ e : Entity, ((«보상» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («통상임금□/1.2» (.bound .le (.period { months := 2 })) w c y))) }
 
 --| 선원법 · L001740.A103.P1 · 규범 N1 (declaration)
 --| 면책 범위는 급여 가액 한도로, 가액 범위 안의 금액 c 로 표현
@@ -6160,7 +6095,7 @@ def A112.N12 : NormB (Entity × Entity) :=
     --| 조건: 준수사항 (c 는 선원관리사업자가 준수해야 하는 사항)
     cond := fun w (x, y) => (∃ c : Entity, («준수사항» w c x))
     --| 행위: 16세미만알선 (사건 e 는 16세 미만인 사람을 선원으로 알선하는 행위)
-    act := fun w (x, y) => (∃ e : Entity, (¬ («16세미만알선/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
+    act := fun w (x, y) => (∃ e : Entity, (¬ («□알선» (.bound .lt (.age 16)) w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 
 --| 선원법 · L001740.A112.P10 · 규범 N13 (power)
 def A112.N13 : NormB (Entity × Entity × Entity) :=
@@ -6992,7 +6927,7 @@ def A140.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 인증검사대행기관 (x 는 인증검사 대행기관(지정된 대행기관)이다), 부정지정 (x 는 거짓이나 그 밖의 부정한 방법으로 지정을 받은 대행기관이다), 지정기준미충족 (x 는 지정기준을 충족하지 못하게 된 대행기관이다), 업무수행능력없음 (x 는 인증검사 업무를 수행할 능력이 없다고 인정된 대행기관이다), 승인없이수수료징수 (x 는 수수료 승인 또는 변경승인을 받지 않고 수수료를 징수한 대행기관이다), 보고미이행 (x 가 제21조에 따른 보고를 하지 아니한다), 정지중대행 (x 는 업무정지처분 기간 중 대행업무를 계속한 대행기관이다)
     cond := fun w (x, y, e) => ((«인증검사대행기관» w y) ∧ ((«부정지정» w y) ∨ («지정기준미충족» w y) ∨ («업무수행능력없음» w y) ∨ («승인없이수수료징수» w y) ∨ («보고미이행» w y) ∨ («정지중대행» w y)))
     --| 행위: 지정취소 (사건 e 에서 장관 x 가 대행기관 y 의 지정을 취소한다), 업무정지 (사건 e 에서 장관 x 가 대행기관 y 의 업무를 기간 z 동안 정지한다)
-    act := fun w (x, y, e) => (∃ g : Entity, ((«지정취소/3» w g x y) ∨ (∃ h : Entity, (∃ auto54 : Entity, ((«6개월이내» w auto54) ∧ («업무정지/4» w h x y auto54))))))
+    act := fun w (x, y, e) => (∃ g : Entity, ((«지정취소/3» w g x y) ∨ (∃ h : Entity, (∃ auto54 : Entity, ((Quantity.denotes w auto54 (.bound .le (.period { months := 6 }))) ∧ («업무정지/4» w h x y auto54))))))
     --| 면제: 부정지정 (x 는 거짓이나 그 밖의 부정한 방법으로 지정을 받은 대행기관이다), 승인없이수수료징수 (x 는 수수료 승인 또는 변경승인을 받지 않고 수수료를 징수한 대행기관이다), 정지중대행 (x 는 업무정지처분 기간 중 대행업무를 계속한 대행기관이다)
     exempt := fun w (x, y, e) => ((«부정지정» w y) ∨ («승인없이수수료징수» w y) ∨ («정지중대행» w y)) }
 
@@ -7318,7 +7253,7 @@ def A152_3.N2 : NormB (Entity × Entity) :=
   { src := "L001740.A152_3.P2"
     kind := .obligation
     --| 주체: 채권 (x 는 채권 (특정인에게 급부를 청구할 권리)), 최종4개월임금 (x 는 임금의 최종 4개월분), 최종4년퇴직금 (x 는 퇴직금의 최종 4년분), 요양보상채권 (x 는 제94조~제102조 요양비용·보상·장례비 채권)
-    subject := fun w (x, c) => ((«채권» w c) ∧ ((«최종4개월임금» w c) ∨ («최종4년퇴직금» w c) ∨ («요양보상채권» w c)))
+    subject := fun w (x, c) => ((«채권» w c) ∧ ((«최종□임금» (.period { months := 4 }) w c) ∨ («최종□퇴직금» (.period { years := 4 }) w c) ∨ («요양보상채권» w c)))
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 우선변제 (채권 c 가 조세·공과금·다른 채권보다 먼저 변제됨)
@@ -7484,7 +7419,7 @@ def A162.N1 : NormB (Entity) :=
   { src := "L001740.A162"
     kind := .declaration
     --| 주체: 제12조본문위반 (x 가 제12조 본문을 위반함)
-    subject := fun w x => («제12조본문위반» w x)
+    subject := fun w x => («□본문위반» (.ref "L001740.A12") w x)
     --| 조건: -
     cond := fun w x => True
     --| 행위: 처벌 (x 는 처벌받는다)
@@ -7548,7 +7483,7 @@ def A168.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 검사 (x 는 검사)
     subject := fun w (x, k, y) => («검사» w x)
     --| 조건: 피해자 (x 는 범죄·불법행위 y 의 피해자), 명시의사 (피해자 y 가 명시한 의사 k)
-    cond := fun w (x, k, y) => ((«범죄» w k) ∧ («피해자» w y k) ∧ («명시의사» w y k) ∧ («제1항제1호의2부터제3호까지» w k))
+    cond := fun w (x, k, y) => ((«범죄» w k) ∧ («피해자» w y k) ∧ («명시의사» w y k) ∧ («□부터□까지» (.ref "L001740.A168.P1.I1_2") (.ref "L001740.A168.P1.I3") w k))
     --| 행위: 공소제기 (x 가 범죄 k 에 대해 공소를 제기한다), 의사반대 (공소제기 e 가 피해자의 명시 의사 k 에 반한다)
     act := fun w (x, k, y) => (∃ e : Entity, ((«공소제기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («의사반대» w e k))) }
 
@@ -7572,7 +7507,7 @@ def A175.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, y) => Sym.«행위자» w e x
     --| 조건: 제53조벌칙 (x 는 제53조의 벌칙 대상 행위), 피해자의사 (x 가 명시한 의사 (피해자 y))
-    cond := fun w (x, e, y) => ((«제53조벌칙» w e) ∧ («피해자의사» w y e))
+    cond := fun w (x, e, y) => ((«□벌칙» (.ref "L001740.A53") w e) ∧ («피해자의사» w y e))
     --| 행위: 공소 (x 는 공소), 공소제기 (x 가 범죄 k 에 대해 공소를 제기한다)
     act := fun w (x, e, y) => (∃ c : Entity, ((«공소» w c) ∧ («공소제기» w e c))) }
 
@@ -7632,7 +7567,8 @@ def A160.N1 : SanctionB :=
     --| 부과 요건: 남용 (사건 e 에서 행위자 x 가 권한 d 를 남용한다), 선원권한 (x 는 선장이 가지는 권한)
     trigger := fun w x => (∃ e d : Entity, ((«남용/3» w e x d) ∧ («선원권한» w d)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .ge (.money 10000000))), ("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 선원법 · L001740.A161.I1 · 형벌 (필수, 법원)
 def A161.I1 : SanctionB :=
@@ -7712,7 +7648,8 @@ def A171 : SanctionB :=
     --| 부과 요건: 직업소개사업 (x 는 선원의 직업소개사업)
     trigger := fun w x => (∃ e : Entity, («직업소개사업» w e))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 선원법 · L001740.A165.P1 · 형벌 (필수, 법원)
 def A165.P1 : SanctionB :=
@@ -7722,7 +7659,8 @@ def A165.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A165.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 선원법 · L001740.A165.P2.I1 · 형벌 (필수, 법원)
 def A165.P2.I1 : SanctionB :=
@@ -7772,7 +7710,8 @@ def A170.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c k : Entity, (Sym.NormB.violatedBy A30.N1 w (x, c, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 선원법 · L001740.A172 · 형벌 (필수, 법원)
 def A172.N1 : SanctionB :=
@@ -7782,7 +7721,8 @@ def A172.N1 : SanctionB :=
     --| 부과 요건: 선박소유자위반 (x 는 제7조제4항 또는 제82조제1항부터 제3항까지의 규정을 위반한 선박소유자)
     trigger := fun w x => («선박소유자위반» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 선원법 · L001740.A174 · 형벌 (필수, 법원)
 def A174 : SanctionB :=
@@ -7790,7 +7730,7 @@ def A174 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => (∃ b : Entity, ((«사람» w b) ∧ Sym.«대상» w b x))
     --| 부과 요건: 거짓신고 (x 가 제129조제1항에 따른 신고를 거짓으로 한다), 부정수첩발급 (x 가 거짓·부정한 방법으로 선원수첩 발급 또는 선원신분증명서 발급·정정을 받음), 타인수첩대여사용 (x 가 다른 사람의 선원수첩 또는 선원신분증명서를 대여받거나 사용함), 부당사용대여 (x 가 선원수첩 또는 선원신분증명서를 부당하게 사용하거나 다른 사람에게 대여함), 16세미만알선 (사건 e 는 16세 미만인 사람을 선원으로 알선하는 행위), 시정명령불이행 (x 가 제56조의2제3항의 시정명령을 따르지 아니한다), 출항정지위반 (x 가 항해정지 또는 출항정지명령을 따르지 아니함 (제124조제2항 전단, 제133조제4항 위반))
-    trigger := fun w x => ((«거짓신고» w x) ∨ («부정수첩발급» w x) ∨ («타인수첩대여사용» w x) ∨ («부당사용대여» w x) ∨ («16세미만알선/1» w x) ∨ («시정명령불이행» w x) ∨ («출항정지위반» w x))
+    trigger := fun w x => ((«거짓신고» w x) ∨ («부정수첩발급» w x) ∨ («타인수첩대여사용» w x) ∨ («부당사용대여» w x) ∨ («□알선» (.bound .lt (.age 16)) w x) ∨ («시정명령불이행» w x) ∨ («출항정지위반» w x))
     capOk := fun w x m => (True → m ≤ 10000000)
     violates := [] }
 

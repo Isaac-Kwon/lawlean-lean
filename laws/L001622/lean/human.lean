@@ -7,17 +7,10 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001622
 open Lawlean Lawlean.Sym
 
-opaque «14일» : World → Entity → Prop
-opaque «14일이내/1» : World → Entity → Prop
-opaque «2년6개월» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «5급» : World → Entity → Prop
 opaque «5배기간» : World → Entity → Prop
-opaque «6개월» : World → Entity → Prop
-opaque «6개월미만/1» : World → Entity → Prop
 opaque «6급» : World → Entity → Prop
 opaque «7급» : World → Entity → Prop
-opaque «7년이하» : World → Entity → Prop
 opaque «가족사망» : World → Entity → Prop
 opaque «감액견책/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -37,7 +30,6 @@ opaque «공동이용/1» : World → Entity → Prop
 opaque «공상군경» : World → Entity → Prop
 opaque «공익목적외복무» : World → Entity → Entity → Prop
 opaque «관리» : World → Entity → Entity → Prop
-opaque «관리기간3년/1» : World → Entity → Prop
 opaque «관할지방병무청장/2» : World → Entity → Entity → Prop
 opaque «교부/1» : World → Entity → Prop
 opaque «구분» : World → Entity → Prop
@@ -62,14 +54,12 @@ opaque «귀가됨» : World → Entity → Prop
 opaque «근거» : World → Entity → Entity → Prop
 opaque «금품제공/3» : World → Entity → Entity → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기간5배» : World → Entity → Entity → Prop
 opaque «기간끝» : World → Entity → Prop
 opaque «기간시작» : World → Entity → Prop
 opaque «기간연장허가/1» : World → Entity → Prop
 opaque «기관장/1» : World → Entity → Prop
 opaque «기업체장» : World → Entity → Prop
 opaque «기피/3» : World → Entity → Entity → Entity → Prop
-opaque «기한7일» : World → Entity → Prop
 opaque «나이18이상» : World → Entity → Prop
 opaque «농림축산식품부장관» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
@@ -85,7 +75,6 @@ opaque «대체역편입법» : World → Entity → Prop
 opaque «대한민국» : World → Entity → Prop
 opaque «대한민국국민» : World → Entity → Prop
 opaque «대한민국헌법» : World → Entity → Prop
-opaque «매년18세남성» : World → Entity → Prop
 opaque «면제/2» : World → Entity → Entity → Prop
 opaque «면제또는해제» : World → Entity → Entity → Prop
 opaque «면허» : World → Entity → Prop
@@ -159,7 +148,6 @@ opaque «비용을받음» : World → Entity → Entity → Prop
 opaque «사실질문/1» : World → Entity → Prop
 opaque «사용/2» : World → Entity → Entity → Prop
 opaque «사유/2» : World → Entity → Entity → Prop
-opaque «사유33조2항6호/1» : World → Entity → Prop
 opaque «사유발생/1» : World → Entity → Prop
 opaque «사유있음» : World → Entity → Entity → Prop
 opaque «사유해당/1» : World → Entity → Prop
@@ -217,7 +205,6 @@ opaque «알게됨» : World → Entity → Entity → Prop
 opaque «알림» : World → Entity → Prop
 opaque «업무위탁/1» : World → Entity → Prop
 opaque «업무해당» : World → Entity → Prop
-opaque «연간30일초과/1» : World → Entity → Prop
 opaque «연기» : World → Entity → Prop
 opaque «연기된사람» : World → Entity → Prop
 opaque «연기사유/2» : World → Entity → Entity → Prop
@@ -284,7 +271,6 @@ opaque «자료제출을요구받은사람» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «장» : World → Entity → Entity → Prop
 opaque «장교» : World → Entity → Prop
-opaque «장기의2분의1» : World → Entity → Prop
 opaque «재병역판정검사대상» : World → Entity → Prop
 opaque «재소집/1» : World → Entity → Prop
 opaque «재소집/3» : World → Entity → Entity → Entity → Prop
@@ -311,20 +297,9 @@ opaque «정하다/1» : World → Entity → Prop
 opaque «정하다/3» : World → Entity → Entity → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
 opaque «정확성심의목적» : World → Entity → Prop
-opaque «제1항적용» : World → Entity → Prop
-opaque «제1항제1호» : World → Entity → Prop
-opaque «제1항제2호» : World → Entity → Prop
-opaque «제1호» : World → Entity → Prop
-opaque «제1호와제2호해당» : World → Entity → Prop
-opaque «제1호해당자_6급» : World → Entity → Prop
-opaque «제21조의2제1항제2호해당» : World → Entity → Prop
-opaque «제34조의3제4호사유» : World → Entity → Prop
 opaque «제3호» : World → Entity → Prop
-opaque «제5호해당» : World → Entity → Prop
-opaque «제65조제1항제2호해당» : World → Entity → Prop
 opaque «제대상» : World → Entity → Entity → Prop
 opaque «제대상2» : World → Entity → Entity → Prop
-opaque «제제88조1항본문죄» : World → Entity → Prop
 opaque «제출/2» : World → Entity → Entity → Prop
 opaque «제출요구/1» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
@@ -363,7 +338,6 @@ opaque «취소처분» : World → Entity → Prop
 opaque «치료받음/1» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «통보/4» : World → Entity → Entity → Entity → Entity → Prop
-opaque «통보기한14일/1» : World → Entity → Prop
 opaque «통지/1» : World → Entity → Prop
 opaque «통지/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «파견/2» : World → Entity → Entity → Prop
@@ -410,6 +384,36 @@ opaque «협조요청받음» : World → Entity → Entity → Prop
 opaque «홍보교육/1» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 opaque «휴직» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□□근거» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□범죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□본문죄» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사유/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□와□해당» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□조건» : Quantity.Value → World → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□해당자_6급» : Quantity.Value → World → Entity → Prop
+opaque «□현역병지원자» : Quantity.Value → World → Entity → Prop
+opaque «관리기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «남은복무□» : Quantity.Value → World → Entity → Prop
+opaque «남은복무기간□» : Quantity.Value → World → Entity → Prop
+opaque «매년□남성» : Quantity.Value → World → Entity → Prop
+opaque «병역준비역_□해당» : Quantity.Value → World → Entity → Prop
+opaque «복무기간□» : Quantity.Value → World → Entity → Prop
+opaque «사유□» : Quantity.Value → World → Entity → Prop
+opaque «연간□» : Quantity.Value → World → Entity → Prop
+opaque «입영한날부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «장기의□» : Quantity.Value → World → Entity → Prop
+opaque «제□본문죄» : Quantity.Value → World → Entity → Prop
+opaque «징역□처분» : Quantity.Value → World → Entity → Prop
+opaque «통보기한□» : Quantity.Value → World → Entity → Prop
+opaque «통틀어□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -675,8 +679,6 @@ opaque «현역병지원신체검사수검» : World → Entity → Entity → P
 
 opaque «신체등급5또는6급» : World → Entity → Prop
 
-opaque «18세» : World → Entity → Prop
-
 opaque «대통령령위임사항» : World → Entity → Prop
 def «대통령령위임사항».delegated : Delegated Unit :=
   { src := "L001622.A11.P4", instrument := "대통령령", what := "제4항·제5항 의료기관 위탁의 방법 (정하는 바에 따라)" }
@@ -714,8 +716,6 @@ def «심의위원회구성사항».delegated : Delegated Unit :=
 opaque «재검사» : World → Entity → Entity → Entity → Prop
 
 opaque «7급판정» : World → Entity → Prop
-
-opaque «18세현역병지원자» : World → Entity → Prop
 
 opaque «재검사기한» : World → Entity → Entity → Prop
 
@@ -777,11 +777,7 @@ def «대통령령으로정하는사항».delegated : Delegated Unit :=
 
 opaque «재검사절차방법» : World → Entity → Prop
 
-opaque «제10조14조규정» : World → Entity → Prop
-
 opaque «연기계속» : World → Entity → Entity → Prop
-
-opaque «제60조2항제61조1항해당» : World → Entity → Entity → Prop
 
 opaque «입영판정검사» : World → Entity → Prop
 
@@ -1062,8 +1058,6 @@ def «남은복무기간».delegated : Delegated Unit :=
 
 opaque «현역입영» : World → Entity → Entity → Prop
 
-opaque «6개월미만» : World → Entity → Entity → Prop
-
 opaque «재편입» : World → Entity → Entity → Prop
 
 opaque «병역의무이행» : World → Entity → Entity → Prop
@@ -1252,10 +1246,6 @@ opaque «분할복무기준절차» : World → Entity → Prop
 def «분할복무기준절차».delegated : Delegated Unit :=
   { src := "L001622.A31_3.P3", instrument := "대통령령", what := "분할복무의 구체적인 기준 및 절차 등" }
 
-opaque «통틀어2년» : World → Entity → Prop
-
-opaque «통틀어6개월» : World → Entity → Prop
-
 opaque «치료기간추가» : World → Entity → Entity → Prop
 
 opaque «직무상명령» : World → Entity → Entity → Prop
@@ -1320,8 +1310,6 @@ opaque «배정받은사회복지시설장» : World → Entity → Entity → P
 
 opaque «시군구경유» : World → Entity → Prop
 
-opaque «기한14일이내» : World → Entity → Entity → Prop
-
 opaque «복무기관새지정» : World → Entity → Entity → Prop
 
 opaque «신상변동통보수령» : World → Entity → Entity → Prop
@@ -1331,8 +1319,6 @@ opaque «복무분야근무지지정» : World → Entity → Entity → Prop
 opaque «수사개시» : World → Entity → Entity → Prop
 
 opaque «수사종결» : World → Entity → Entity → Prop
-
-opaque «제29조범죄» : World → Entity → Entity → Prop
 
 opaque «공소제기결정» : World → Entity → Entity → Prop
 
@@ -1374,10 +1360,6 @@ opaque «이탈일수» : World → Entity → Entity → Prop
 
 opaque «연장복무기간» : World → Entity → Entity → Prop
 
-opaque «제89조의2제1호해당» : World → Entity → Prop
-
-opaque «제89조의3해당» : World → Entity → Prop
-
 opaque «경고처분» : World → Entity → Entity → Prop
 
 opaque «경고처분횟수» : World → Entity → Entity → Prop
@@ -1413,8 +1395,6 @@ opaque «복무기본교육» : World → Entity → Entity → Prop
 opaque «직무교육» : World → Entity → Entity → Prop
 
 opaque «복무지도교육» : World → Entity → Entity → Prop
-
-opaque «제33조제2항사유» : World → Entity → Entity → Prop
 
 opaque «실시» : World → Entity → Entity → Prop
 
@@ -1606,10 +1586,6 @@ opaque «직무교육명령불응» : World → Entity → Prop
 
 opaque «근무지역이탈일수» : World → Entity → Entity → Prop
 
-opaque «8일이상» : World → Entity → Prop
-
-opaque «7일이내» : World → Entity → Prop
-
 opaque «국가공무원결격사유» : World → Entity → Prop
 
 opaque «편입되기전신분복귀» : World → Entity → Entity → Prop
@@ -1628,8 +1604,6 @@ opaque «결격사유발생» : World → Entity → Prop
 
 opaque «편입취소후복귀» : World → Entity → Entity → Prop
 
-opaque «남은복무기간6개월미만» : World → Entity → Prop
-
 opaque «남은복무기간산정기준» : World → Entity → Entity → Prop
 def «남은복무기간산정기준».delegated : Delegated Unit :=
   { src := "L001622.A35_2.P3", instrument := "대통령령", what := "남은 복무기간 산정 기준" }
@@ -1639,8 +1613,6 @@ opaque «사회복무배정» : World → Entity → Entity → Prop
 opaque «사면» : World → Entity → Prop
 
 opaque «편입취소사유» : World → Entity → Entity → Prop
-
-opaque «복무기간6개월미만» : World → Entity → Prop
 
 opaque «연장근무기간» : World → Entity → Entity → Prop
 
@@ -1682,8 +1654,6 @@ opaque «혈족» : World → Entity → Entity → Prop
 
 opaque «대표이사» : World → Entity → Entity → Prop
 
-opaque «4촌이내» : World → Entity → Entity → Prop
-
 opaque «전직» : World → Entity → Entity → Prop
 
 opaque «모기업» : World → Entity → Entity → Prop
@@ -1714,8 +1684,6 @@ opaque «병역지정업체장» : World → Entity → Prop
 
 opaque «무단결근» : World → Entity → Entity → Prop
 
-opaque «의무복무기간중8일이상» : World → Entity → Prop
-
 opaque «자격취소정지상실» : World → Entity → Entity → Prop
 
 opaque «휴직정직전입» : World → Entity → Entity → Prop
@@ -1740,8 +1708,6 @@ opaque «연장사유» : World → Entity → Entity → Prop
 
 opaque «현역입영처분» : World → Entity → Prop
 
-opaque «남은복무6개월미만» : World → Entity → Prop
-
 opaque «사회복무소집처분» : World → Entity → Prop
 
 opaque «편입취소유보» : World → Entity → Entity → Prop
@@ -1753,8 +1719,6 @@ opaque «국무회의» : World → Entity → Prop
 opaque «조건» : World → Entity → Entity → Prop
 
 opaque «복무기간조정» : World → Entity → Entity → Prop
-
-opaque «제1항조건» : World → Entity → Prop
 
 opaque «국무회의심의승인» : World → Entity → Entity → Prop
 
@@ -1824,10 +1788,6 @@ opaque «병력동원소집대상자» : World → Entity → Prop
 
 opaque «훈련점검» : World → Entity → Prop
 
-opaque «연간30일이내» : World → Entity → Prop
-
-opaque «연간180일이내» : World → Entity → Prop
-
 opaque «예비역진급교육이수» : World → Entity → Prop
 
 opaque «특별재난지역거주» : World → Entity → Prop
@@ -1887,8 +1847,6 @@ opaque «군사교육소집제외» : World → Entity → Prop
 opaque «점검» : World → Entity → Entity → Prop
 
 opaque «점검기간» : World → Entity → Entity → Prop
-
-opaque «연간2일이내» : World → Entity → Prop
 
 opaque «대체복무행위» : World → Entity → Entity → Prop
 
@@ -2120,13 +2078,9 @@ opaque «심신장애병역불감당» : World → Entity → Prop
 
 opaque «군사분계선이북이주자» : World → Entity → Prop
 
-opaque «제65조사유해당» : World → Entity → Prop
-
 opaque «장애정도조정» : World → Entity → Entity → Prop
 
 opaque «장애인등록증반환사유발생» : World → Entity → Prop
-
-opaque «장애상태변경19세이전» : World → Entity → Prop
 
 opaque «병역면제처분» : World → Entity → Entity → Prop
 
@@ -2135,14 +2089,6 @@ opaque «전시근로역편입처분» : World → Entity → Entity → Prop
 opaque «처분취소» : World → Entity → Entity → Prop
 
 opaque «병역판정검사수행» : World → Entity → Entity → Prop
-
-opaque «병역준비역_제1호해당» : World → Entity → Prop
-
-opaque «병역준비역_제2호해당» : World → Entity → Prop
-
-opaque «병역준비역_제3호해당» : World → Entity → Prop
-
-opaque «제1항범위사유» : World → Entity → Prop
 
 opaque «대통령령범위출원절차» : World → Entity → Prop
 def «대통령령범위출원절차».delegated : Delegated Unit :=
@@ -2398,8 +2344,6 @@ opaque «상비예비군» : World → Entity → Prop
 
 opaque «훈련소집기간» : World → Entity → Entity → Prop
 
-opaque «연간30일초과» : World → Entity → Entity → Prop
-
 opaque «병력동원소집등관련학업보장적용» : World → Entity → Entity → Prop
 
 opaque «병력동원소집등관련직장보장적용» : World → Entity → Entity → Prop
@@ -2467,8 +2411,6 @@ opaque «휴업보상금지급» : World → Entity → Entity → Prop
 opaque «준용» : World → Entity → Entity → Entity → Prop
 
 opaque «재해보상금및휴업보상금» : World → Entity → Prop
-
-opaque «예비군법8조의2» : World → Entity → Prop
 
 opaque «사회복무대체복무중» : World → Entity → Prop
 
@@ -2778,8 +2720,6 @@ opaque «제공» : World → Entity → Prop
 
 opaque «취득» : World → Entity → Entity → Prop
 
-opaque «제2항제3항근거» : World → Entity → Prop
-
 opaque «따름» : World → Entity → Entity → Prop
 
 opaque «게시» : World → Entity → Entity → Prop
@@ -2837,8 +2777,6 @@ opaque «이수» : World → Entity → Entity → Prop
 opaque «경비국고부담» : World → Entity → Prop
 
 opaque «구청장» : World → Entity → Prop
-
-opaque «제6호조치» : World → Entity → Prop
 
 opaque «임명» : World → Entity → Entity → Entity → Prop
 
@@ -2906,10 +2844,6 @@ opaque «죄범» : World → Entity → Entity → Prop
 
 opaque «가중형기» : World → Entity → Entity → Prop
 
-opaque «징역7년이하처분» : World → Entity → Prop
-
-opaque «제88조1항본문죄» : World → Entity → Prop
-
 opaque «거짓진술» : World → Entity → Prop
 
 opaque «대체역편입목적» : World → Entity → Entity → Prop
@@ -2922,23 +2856,11 @@ opaque «복무대상» : World → Entity → Entity → Prop
 
 opaque «복무이탈» : World → Entity → Prop
 
-opaque «사유33조2항6호» : World → Entity → Entity → Prop
-
 opaque «사유33조2항1to3호및기타» : World → Entity → Entity → Prop
 
 opaque «사유무단이탈계열» : World → Entity → Entity → Prop
 
 opaque «사유33조의10제2항6호» : World → Entity → Entity → Prop
-
-opaque «통틀어2회이상» : World → Entity → Entity → Prop
-
-opaque «통틀어4회이상» : World → Entity → Entity → Prop
-
-opaque «통틀어8회이상» : World → Entity → Entity → Prop
-
-opaque «경고처분사유3회» : World → Entity → Prop
-
-opaque «1년이하징역» : World → Entity → Prop
 
 opaque «타인정보» : World → Entity → Prop
 
@@ -3062,7 +2984,7 @@ def «복무기관내괴롭힘» : World → Entity → Entity → Prop :=
 
 --| 병역법 · L001622.A38_2 · 정의 «대표이사4촌이내혈족»
 def «대표이사4촌이내혈족» : World → Entity → Entity → Prop :=
-  fun w x y => (∃ z : Entity, ((«대표이사» w z y) ∧ («혈족» w x z) ∧ («4촌이내» w x z)))
+  fun w x y => (∃ z : Entity, ((«대표이사» w z y) ∧ («혈족» w x z) ∧ («□» (.bound .le (.count 4 "촌")) w x z)))
 
 --| 병역법 · L001622.A62.P1.I1 · 정의 «가족생계유지자»
 def «가족생계유지자» : World → Entity → Entity → Prop :=
@@ -3301,7 +3223,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 행정안전부장관 (x 는 행정안전부장관)
     subject := fun w (x, e, c) => («행정안전부장관» w x)
     --| 조건: -
-    cond := fun w (x, e, c) => («매년18세남성» w c)
+    cond := fun w (x, e, c) => («매년□남성» (.age 18) w c)
     --| 행위: 통보 (사건 e 로 x 가 y 에게 사유 c 를 통보한다), 병무청장 (x 는 병무청장 또는 지방병무청장(병무지청장 포함)), 주민등록정보화자료 (x 는 주민등록 정보화자료)
     act := fun w (x, e, c) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«병무청장» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ Sym.«내용» w e c ∧ («주민등록정보화자료» w c))) }
 
@@ -3557,7 +3479,7 @@ def A12.N3 : NormB (Entity × Entity) :=
     --| 주체: 지방병무청장 (x 는 지방병무청장)
     subject := fun w (x, y) => («지방병무청장» w x)
     --| 조건: 7급판정 (x 는 제1항제4호에 따라 7급 판정을 받은 사람), 18세현역병지원자 (x 는 현역병지원 신체검사를 받은 18세인 사람)
-    cond := fun w (x, y) => ((«7급판정» w y) ∧ ¬ («18세현역병지원자» w y))
+    cond := fun w (x, y) => ((«7급판정» w y) ∧ ¬ («□현역병지원자» (.age 18) w y))
     --| 행위: 재검사 (사건 e 는 지방병무청장 x 가 사람 y 에게 다시 신체검사를 받게 하는 행위), 치유기간 (치유를 위한 기간 (원문 불확정 표현))
     act := fun w (x, y) => (∃ e : Entity, ((«재검사» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto7 : Entity, ((OT.evaluative "치유기간" "L001622.A12.P3" w auto7) ∧ Sym.«내용» w e auto7)))) }
 
@@ -3839,7 +3761,7 @@ def A19.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관)
     subject := fun w (x, e, c) => («국방부장관» w x)
     --| 조건: 조정 (사건 e 에서 x 가 복무기간 c 를 조정함)
-    cond := fun w (x, e, c) => (∃ e0 c0 : Entity, ((«조정» w e0 c0) ∧ Sym.«행위자» w e0 x ∧ ((«제1호» w c0) ∨ («제3호» w c0))))
+    cond := fun w (x, e, c) => (∃ e0 c0 : Entity, ((«조정» w e0 c0) ∧ Sym.«행위자» w e0 x ∧ ((Quantity.denotes w c0 (.ref "L001622.A19.P1.I1")) ∨ (Quantity.denotes w c0 (.ref "L001622.A19.P1.I3")))))
     --| 행위: 승인 (지방병무청장 x 가 y 의 옮겨 복무를 승인함)
     act := fun w (x, e, c) => (∃ e : Entity, ((«승인» w e c) ∧ Sym.«행위자» w e x)) }
 
@@ -3850,7 +3772,7 @@ def A19.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관)
     subject := fun w (x, y, e, c) => («국방부장관» w x)
     --| 조건: 연장 (사건 e 에서 x 가 복무기간 c 를 연장함)
-    cond := fun w (x, y, e, c) => (∃ e0 : Entity, ((«연장» w e0 c) ∧ Sym.«행위자» w e0 x ∧ («제1항제2호» w e0)))
+    cond := fun w (x, y, e, c) => (∃ e0 : Entity, ((«연장» w e0 c) ∧ Sym.«행위자» w e0 x ∧ (Quantity.denotes w e0 (.ref "L001622.A19.P1.I2"))))
     --| 행위: 통지 (사건 e 는 개체 c 의 통지 행위)
     act := fun w (x, y, e, c) => (∃ e : Entity, ((«통지/4» w e x y c) ∧ Sym.«상대방» w e y)) }
 
@@ -3885,7 +3807,7 @@ def A19.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관)
     subject := fun w (x, e, c, y) => («국방부장관» w x)
     --| 조건: 연장 (사건 e 에서 x 가 복무기간 c 를 연장함)
-    cond := fun w (x, e, c, y) => (∃ e0 : Entity, ((«연장» w e0 c) ∧ Sym.«행위자» w e0 x ∧ ((«제1항제1호» w e0) ∨ («제3호» w e0))))
+    cond := fun w (x, e, c, y) => (∃ e0 : Entity, ((«연장» w e0 c) ∧ Sym.«행위자» w e0 x ∧ ((Quantity.denotes w e0 (.ref "L001622.A19.P1.I1")) ∨ («제3호» w e0))))
     --| 행위: 보고 (사건 e 에서 x 가 대상 c 를 y 에게 보고함), 상임위보고대상 (기간·사유·대책방안이 국회 소관 상임위원회 보고 대상), 미리 (사건 a 가 사건 e 보다 앞섬)
     act := fun w (x, e, c, y) => (∃ e0 : Entity, (∃ e : Entity, ((«보고/4» w e x y c) ∧ Sym.«상대방» w e y ∧ («상임위보고대상» w c) ∧ (Sym.evaluative2 "미리" "L001622.A46.P2" w e e0))))
     --| 면제: 전시사변준사태 (전시·사변에 준하는 사태가 발생함), 특별재난지역선포 (x 는 특별재난지역으로 선포된 상태)
@@ -4210,7 +4132,7 @@ def A23.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 복무기간 (x 는 복무기간)
-    act := fun w x => (∃ c : Entity, ((«기간» w c) ∧ («복무기간/2» w c x) ∧ (∃ auto16 : Entity, ((«2년6개월» w auto16) ∧ («이내» w c auto16))))) }
+    act := fun w x => (∃ c : Entity, ((«기간» w c) ∧ («복무기간/2» w c x) ∧ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.period { years := 2, months := 6 })) ∧ («이내» w c auto16))))) }
 
 --| 병역법 · L001622.A23.P1 · 규범 N2 (declaration)
 def A23.N2 : NormB (Entity × Entity) :=
@@ -4286,7 +4208,7 @@ def A23_2.N3 : NormB (Entity × Entity) :=
     --| 주체: 승선근무예비역편입 (x 가 승선근무예비역으로 편입된 상태)
     subject := fun w (x, e) => («승선근무예비역편입» w x)
     --| 조건: -
-    cond := fun w (x, e) => («제21조의2제1항제2호해당» w x)
+    cond := fun w (x, e) => («□해당» (.ref "L001622.A21_2.P1.I2") w x)
     --| 행위: 군사교육소집 (사건 e 에서 x 를 군사교육을 위해 소집하는 행위)
     act := fun w (x, e) => (∃ e : Entity, («군사교육소집» w e x)) }
 
@@ -4297,7 +4219,7 @@ def A23_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 승선근무예비역편입 (x 가 승선근무예비역으로 편입된 상태)
     subject := fun w (x, p, q) => («승선근무예비역편입» w x)
     --| 조건: 승선근무기간 (기간 p 가 x 의 승선근무기간인 관계)
-    cond := fun w (x, p, q) => ((«제21조의2제1항제2호해당» w x) ∧ («승선근무기간» w q x))
+    cond := fun w (x, p, q) => ((«□해당» (.ref "L001622.A21_2.P1.I2") w x) ∧ («승선근무기간» w q x))
     --| 행위: 산입 (기간 p 를 기간 q 에 산입하는 관계)
     act := fun w (x, p, q) => («산입» w p q) }
 
@@ -4361,7 +4283,7 @@ def A23_4.N3 : NormB (Entity × Entity) :=
     --| 주체: 관할지방병무청장 (x 는 해운업체의 주된 사무소 관할 지방병무청장 또는 병무지청장)
     subject := fun w (x, i) => («관할지방병무청장» w x)
     --| 조건: 6개월미만 (x 의 남은 복무기간이 6개월 미만)
-    cond := fun w (x, i) => ((«현역입영대상» w i) ∧ («6개월미만/1» w i))
+    cond := fun w (x, i) => ((«현역입영대상» w i) ∧ (Quantity.denotes w i (.bound .lt (.period { months := 6 }))))
     --| 행위: 사회복무소집 (x 가 사회복무요원으로 소집된 사건 e (y 대상))
     act := fun w (x, i) => (∃ e : Entity, («사회복무소집» w e i)) }
 
@@ -4934,7 +4856,7 @@ def A32.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신상변동사유해당 (사람 i 가 제1항 각 호 중 하나에 해당하게 됨 (x 기준))
     cond := fun w (x, i, e) => («신상변동사유해당» w i x)
     --| 행위: 신상변동통보 (사건 e 에서 x 가 y 의 신상변동사항 c 를 통보한다), 지방병무청장 (x 는 지방병무청장), 기한14일이내 (사건 e 가 사건 a 로부터 14일 이내에 행해짐)
-    act := fun w (x, i, e) => (∃ c : Entity, ((∃ auto27 : Entity, ((«지방병무청장» w auto27) ∧ («신상변동통보» w e x auto27))) ∧ Sym.«행위자» w e x ∧ (∃ auto28 : Entity, ((«지방병무청장» w auto28) ∧ Sym.«상대방» w e auto28)) ∧ Sym.«내용» w e c ∧ («기한14일이내» w e e))) }
+    act := fun w (x, i, e) => (∃ c : Entity, ((∃ auto27 : Entity, ((«지방병무청장» w auto27) ∧ («신상변동통보» w e x auto27))) ∧ Sym.«행위자» w e x ∧ (∃ auto28 : Entity, ((«지방병무청장» w auto28) ∧ Sym.«상대방» w e auto28)) ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 14 }) w e e))) }
 
 --| 병역법 · L001622.A32.P2 · 규범 N2 (obligation)
 def A32.N2 : NormB (Entity × Entity × Entity) :=
@@ -4945,7 +4867,7 @@ def A32.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신상변동사유해당 (사람 i 가 제1항 각 호 중 하나에 해당하게 됨 (x 기준))
     cond := fun w (x, i, e) => («신상변동사유해당» w i x)
     --| 행위: 신상변동통보 (사건 e 에서 x 가 y 의 신상변동사항 c 를 통보한다), 지방병무청장 (x 는 지방병무청장), 시군구경유 (사건 e 가 시장·군수·구청장을 거치는 절차), 기한14일이내 (사건 e 가 사건 a 로부터 14일 이내에 행해짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((∃ auto29 : Entity, ((«지방병무청장» w auto29) ∧ («신상변동통보» w e x auto29))) ∧ Sym.«행위자» w e x ∧ (∃ auto30 : Entity, ((«지방병무청장» w auto30) ∧ Sym.«상대방» w e auto30)) ∧ («시군구경유» w e) ∧ («기한14일이내» w e e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((∃ auto29 : Entity, ((«지방병무청장» w auto29) ∧ («신상변동통보» w e x auto29))) ∧ Sym.«행위자» w e x ∧ (∃ auto30 : Entity, ((«지방병무청장» w auto30) ∧ Sym.«상대방» w e auto30)) ∧ («시군구경유» w e) ∧ (Quantity.span .le ({ days := 14 }) w e e))) }
 
 --| 병역법 · L001622.A32.P4 · 규범 N3 (power)
 def A32.N3 : NormB (Entity × Entity) :=
@@ -4978,7 +4900,7 @@ def A32.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 복무기관새지정 (x 가 사회복무요원 i 에 대하여 복무기관을 새로 지정함)
     cond := fun w (x, i, e) => («복무기관새지정» w e i)
     --| 행위: 신상변동통보 (사건 e 에서 x 가 y 의 신상변동사항 c 를 통보한다), 지방병무청장 (x 는 지방병무청장), 기한14일이내 (사건 e 가 사건 a 로부터 14일 이내에 행해짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((∃ auto31 : Entity, ((«지방병무청장» w auto31) ∧ («신상변동통보» w e x auto31))) ∧ Sym.«행위자» w e x ∧ (∃ auto32 : Entity, ((«지방병무청장» w auto32) ∧ Sym.«상대방» w e auto32)) ∧ («기한14일이내» w e e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((∃ auto31 : Entity, ((«지방병무청장» w auto31) ∧ («신상변동통보» w e x auto31))) ∧ Sym.«행위자» w e x ∧ (∃ auto32 : Entity, ((«지방병무청장» w auto32) ∧ Sym.«상대방» w e auto32)) ∧ (Quantity.span .le ({ days := 14 }) w e e))) }
 
 --| 병역법 · L001622.A32_2.P1 · 규범 N1 (obligation)
 --| 공소청 경우 종료는 공소제기 여부 결정 시점. 괄호 안 '이하 같다' 로 공소청 정의 확장됨
@@ -4988,7 +4910,7 @@ def A32_2.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 공소청 (x 는 공소청 (각급 공소청)), 수사기관 (x 는 수사기관 (검사·사법경찰관리))
     subject := fun w (x, i, a, e, c) => ((«공소청» w x) ∨ («수사기관» w x))
     --| 조건: 제29조범죄 (x 는 사회복무요원 y 의 제29조제4항 각 호의 범죄), 수사개시 (e 는 사건 x 에 대하여 수사 기관이 수사를 시작한 사건), 수사종결 (e 는 사건 x 에 대하여 수사를 마친 사건), 공소제기결정 (e 는 사건 x 에 대하여 공소제기 여부를 결정한 사건 (공소청 경우))
-    cond := fun w (x, i, a, e, c) => (∃ y : Entity, ((«제29조범죄» w i y) ∧ ((«수사개시» w a i) ∨ («수사종결» w a i) ∨ («공소제기결정» w a i)) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i))
+    cond := fun w (x, i, a, e, c) => (∃ y : Entity, ((«□범죄» (.ref "L001622.A29") w i y) ∧ ((«수사개시» w a i) ∨ («수사종결» w a i) ∨ («공소제기결정» w a i)) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i))
     --| 행위: 통보 (사건 e 로 x 가 y 에게 사유 c 를 통보한다), 통보기한내 (사건 a 로부터 사건 e 까지 10일 이내), 복무기관장 (x 는 복무기관의 장), 지방병무청장 (x 는 지방병무청장)
     act := fun w (x, i, a, e, c) => (∃ y : Entity, (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ Sym.«대상» w e a ∧ (Sym.timely "10일 이내" "L001622.A32_2.P1" w a e) ∧ (∃ b : Entity, (((«복무기관장/2» w b y) ∨ («지방병무청장» w b)) ∧ Sym.«상대방» w e b))))) }
 
@@ -5052,7 +4974,7 @@ def A33.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 연장복무기간 (x 에게 연장되어 복무하게 하는 기간 c)
     act := fun w (x, i, c) => (∃ e : Entity, ((«연장복무기간» w e c) ∧ Sym.«행위자» w e x))
     --| 면제: 제89조의2제1호해당
-    exempt := fun w (x, i, c) => («제89조의2제1호해당» w x) }
+    exempt := fun w (x, i, c) => («□해당» (.ref "L001622.A89_2.I1") w x) }
 
 --| 병역법 · L001622.A33.P2 · 규범 N2 (declaration)
 --| 경고처분 횟수 1회마다 c = 5 일 누적 연장
@@ -5066,7 +4988,7 @@ def A33.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 경고처분 (사건 e 로 x 에게 경고처분), 경고처분횟수 (x 의 경고처분 누적 횟수 n), 연장복무기간 (x 에게 연장되어 복무하게 하는 기간 c)
     act := fun w (x, n, c) => (∃ e : Entity, ((«경고처분» w e x) ∧ («경고처분횟수» w x n) ∧ («연장복무기간» w e c)))
     --| 면제: 제89조의3해당
-    exempt := fun w (x, n, c) => («제89조의3해당» w x) }
+    exempt := fun w (x, n, c) => («□해당» (.ref "L001622.A89_3") w x) }
 
 --| 병역법 · L001622.A33.P4 · 규범 N3 (declaration)
 --| 제65조제1항제2호 및 제3호 해당자는 소집하지 아니함
@@ -5080,7 +5002,7 @@ def A33.N3 : NormB (Entity × Entity) :=
     --| 행위: 남은복무기간, 복무기간방식
     act := fun w (x, c) => ((«남은복무기간» w x c) ∧ («복무기간방식» w x c))
     --| 면제: -
-    exempt := fun w (x, c) => («제65조제1항제2호해당» w x)
+    exempt := fun w (x, c) => («□해당» (.ref "L001622.A65.P1.I2") w x)
     --| 대체 이행: 소집 (c 는 국가 x 가 대상 y 에게 군복무 또는 공익복무 의무를 부과하는 행위)
     alt := fun w (x, c) => («소집/1» w x) }
 
@@ -5120,7 +5042,7 @@ def A33_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 병무청장 (x 는 병무청장 또는 지방병무청장(병무지청장 포함)), 지방병무청장 (x 는 지방병무청장)
     subject := fun w (x, y, c) => ((«병무청장» w x) ∨ («지방병무청장» w x))
     --| 조건: 사회복무요원 (x 는 국가기관·지방자치단체·공공단체·사회복지시설 등의 공익목적 업무 지원을 위해 소집되어 공익 분야에 복무하는 사람), 복무지도교육 (c 는 병무청장이 복무지도교육이 필요하다고 인정한 사회복무요원에 대한 복무지도교육), 복무지도필요인정 (병무청장이 복무지도교육 필요를 인정한 상태), 복무이탈 (x 는 정당한 사유 없이 통틀어 8일 이상 복무를 이탈하거나 해당 분야에 복무하지 아니한 사람), 제33조제2항사유 (사회복무요원이 제33조제2항 각 호의 어느 하나에 해당하는 상태), 복무부적합사유 (현역병 복무 부적합으로 보충역 변경 등 대통령령 정한 사유)
-    cond := fun w (x, y, c) => ((«사회복무요원» w y) ∧ («복무지도교육/1» w c) ∧ (Sym.evaluative2 "복무지도교육이 필요하다고 인정한" "L001622.A33_2.P3" w x y) ∧ ((«복무이탈/2» w x y) ∨ («제33조제2항사유» w x y) ∨ (Sym.evaluative2 "현역병 복무가 부적합하다고 판단되어 보충역으로 병역처분이 변경된 경우 등 대통령령으로 정하는 사유" "L001622.A33_2.P3.I3" w x y)))
+    cond := fun w (x, y, c) => ((«사회복무요원» w y) ∧ («복무지도교육/1» w c) ∧ (Sym.evaluative2 "복무지도교육이 필요하다고 인정한" "L001622.A33_2.P3" w x y) ∧ ((«복무이탈/2» w x y) ∨ («□사유» (.ref "L001622.A33.P2") w x y) ∨ (Sym.evaluative2 "현역병 복무가 부적합하다고 판단되어 보충역으로 병역처분이 변경된 경우 등 대통령령으로 정하는 사유" "L001622.A33_2.P3.I3" w x y)))
     --| 행위: 실시 (e 는 교육 c 의 실시 사건으로 행위자 x 가 수행), 대통령령위임교육방법
     act := fun w (x, y, c) => (∃ e : Entity, ((«실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («대통령령위임교육방법» w c))) }
 
@@ -5295,7 +5217,7 @@ def A34.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 해당분야 (x 는 예술ㆍ체육요원이 복무해야 하는 분야이다), 복무 (x 는 복무 y 를 하고 있음 (소집·입영 등에 의한 복무)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w x => (∃ d : Entity, ((«해당분야» w d) ∧ («복무» w x d) ∧ (∃ auto36 : Entity, ((«3년» w auto36) ∧ («기간/2» w d auto36))))) }
+    act := fun w x => (∃ d : Entity, ((«해당분야» w d) ∧ («복무» w x d) ∧ (∃ auto36 : Entity, ((Quantity.denotes w auto36 (.period { years := 3 })) ∧ («기간/2» w d auto36))))) }
 
 --| 병역법 · L001622.A34.P3 · 규범 N5 (constitutive)
 def A34.N5 : NormB (Entity) :=
@@ -5477,7 +5399,7 @@ def A34_4.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 연장복무 (사건 e 로 x 가 기간 c 를 연장하여 복무한다)
     act := fun w (x, y, c) => (∃ e : Entity, ((«연장복무/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e c))
     --| 면제: 신분박탈 (x 가 사유 y 로 신분을 박탈당함)
-    exempt := fun w (x, y, c) => ((«신분박탈» w y c) ∧ («제34조의3제4호사유» w c)) }
+    exempt := fun w (x, y, c) => ((«신분박탈» w y c) ∧ («□사유/1.1» (.ref "L001622.A34_3.I4") w c)) }
 
 --| 병역법 · L001622.A34_4.P4 · 규범 N4 (power)
 --| 연장복무 또는 봉급 3분의 1 이하 감액 또는 견책 중 선택
@@ -5540,7 +5462,7 @@ def A34_6.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 복무 (x 는 복무 y 를 하고 있음 (소집·입영 등에 의한 복무)), 공익법무관 (x 는 변호사 자격자로 법률구조업무 등에 복무하는 사람), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w y => (∃ e : Entity, ((«복무» w e y) ∧ (∃ auto44 : Entity, ((«공익법무관» w auto44) ∧ («분야» w e auto44))) ∧ (∃ auto45 : Entity, ((«3년» w auto45) ∧ («기간/2» w e auto45))))) }
+    act := fun w y => (∃ e : Entity, ((«복무» w e y) ∧ (∃ auto44 : Entity, ((«공익법무관» w auto44) ∧ («분야» w e auto44))) ∧ (∃ auto45 : Entity, ((Quantity.denotes w auto45 (.period { years := 3 })) ∧ («기간/2» w e auto45))))) }
 
 --| 병역법 · L001622.A34_6.P3 · 규범 N5 (constitutive)
 --| 군사교육소집(제55조) 을 하되 기간은 복무기간에 산입하지 않음
@@ -5564,7 +5486,7 @@ def A35.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공중보건의사 (x 는 의사·치과의사·한의사 자격자로 공중보건업무에 복무하는 사람), 병역판정검사전담의사 (x 는 의사·치과의사 자격자로 제34조에 따라 편입되어 신체검사업무에 복무하는 사람), 사유발생 (x 에게 사유 c 가 발생함), 면허취소정지 (x 는 항해사·기관사 면허가 취소되거나 정지된 사람), 직무교육명령불응 (x 가 농어촌 보건의료 특별조치법상 직무교육명령에 응하지 아니함), 근무지역이탈일수 (x 가 정당한 사유 없이 근무지역을 이탈하거나 해당 분야 업무에 복무하지 아니한 기간 c), 국가공무원결격사유 (x 가 국가공무원법 제33조 각 호 사유에 해당함 (ext))
     cond := fun w (x, i, a) => (((«공중보건의사» w i) ∨ («병역판정검사전담의사» w i)) ∧ (∃ c : Entity, ((«사유발생» w c i) ∧ ((«면허취소정지» w i) ∨ («직무교육명령불응» w i) ∨ («근무지역이탈일수» w i a) ∨ («국가공무원결격사유» w i)))))
     --| 행위: 통보 (사건 e 로 x 가 y 에게 사유 c 를 통보한다), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실)), 14일이내 (14일 이내에)
-    act := fun w (x, i, a) => (∃ c : Entity, (∃ e : Entity, ((«통보/4» w e x i c) ∧ (∃ auto47 : Entity, ((«14일이내/1» w auto47) ∧ («기한» w e auto47)))))) }
+    act := fun w (x, i, a) => (∃ c : Entity, (∃ e : Entity, ((«통보/4» w e x i c) ∧ (∃ auto47 : Entity, ((Quantity.denotes w auto47 (.bound .le (.period { days := 14 }))) ∧ («기한» w e auto47)))))) }
 
 --| 병역법 · L001622.A35.P2 · 규범 N2 (declaration)
 --| 병렬 1/2: 제1항제1·2·3·6호 및 제34조의3 해당 시 편입 취소 (제34조의3 사유 생략)
@@ -5574,7 +5496,7 @@ def A35.N2 : NormB (Entity × Entity) :=
     --| 주체: 병무청장 (x 는 병무청장 또는 지방병무청장(병무지청장 포함))
     subject := fun w (x, i) => («병무청장» w x)
     --| 조건: 공중보건의사 (x 는 의사·치과의사·한의사 자격자로 공중보건업무에 복무하는 사람), 병역판정검사전담의사 (x 는 의사·치과의사 자격자로 제34조에 따라 편입되어 신체검사업무에 복무하는 사람), 면허취소정지 (x 는 항해사·기관사 면허가 취소되거나 정지된 사람), 직무교육명령불응 (x 가 농어촌 보건의료 특별조치법상 직무교육명령에 응하지 아니함), 근무지역이탈일수 (x 가 정당한 사유 없이 근무지역을 이탈하거나 해당 분야 업무에 복무하지 아니한 기간 c), 8일이상 (기간 c 가 8일 이상), 국가공무원결격사유 (x 가 국가공무원법 제33조 각 호 사유에 해당함 (ext))
-    cond := fun w (x, i) => (((«공중보건의사» w i) ∨ («병역판정검사전담의사» w i)) ∧ ((«면허취소정지» w i) ∨ («직무교육명령불응» w i) ∨ (∃ auto48 : Entity, ((«8일이상» w auto48) ∧ («근무지역이탈일수» w i auto48))) ∨ («국가공무원결격사유» w i)))
+    cond := fun w (x, i) => (((«공중보건의사» w i) ∨ («병역판정검사전담의사» w i)) ∧ ((«면허취소정지» w i) ∨ («직무교육명령불응» w i) ∨ (∃ auto48 : Entity, ((Quantity.denotes w auto48 (.bound .ge (.period { days := 8 }))) ∧ («근무지역이탈일수» w i auto48))) ∨ («국가공무원결격사유» w i)))
     --| 행위: 편입취소 (x 가 승선근무예비역 편입을 취소당함(사건 e 가 취소, 대상 y 는 편입))
     act := fun w (x, i) => (∃ e : Entity, («편입취소» w e i)) }
 
@@ -5586,7 +5508,7 @@ def A35.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 병무청장 (x 는 병무청장 또는 지방병무청장(병무지청장 포함))
     subject := fun w (x, i, d) => («병무청장» w x)
     --| 조건: 공중보건의사 (x 는 의사·치과의사·한의사 자격자로 공중보건업무에 복무하는 사람), 병역판정검사전담의사 (x 는 의사·치과의사 자격자로 제34조에 따라 편입되어 신체검사업무에 복무하는 사람), 근무지역이탈일수 (x 가 정당한 사유 없이 근무지역을 이탈하거나 해당 분야 업무에 복무하지 아니한 기간 c), 7일이내 (기간 c 가 7일 이내)
-    cond := fun w (x, i, d) => (((«공중보건의사» w i) ∨ («병역판정검사전담의사» w i)) ∧ («근무지역이탈일수» w i d) ∧ («7일이내» w d))
+    cond := fun w (x, i, d) => (((«공중보건의사» w i) ∨ («병역판정검사전담의사» w i)) ∧ («근무지역이탈일수» w i d) ∧ (Quantity.denotes w d (.bound .le (.period { days := 7 }))))
     --| 행위: 연장근무 (x 는 연장근무)
     act := fun w (x, i, d) => (∃ e : Entity, ((«연장근무/3» w e i d) ∧ («5배기간» w d))) }
 
@@ -5610,7 +5532,7 @@ def A35.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 병무청장 (x 는 병무청장 또는 지방병무청장(병무지청장 포함))
     subject := fun w (x, i, c) => («병무청장» w x)
     --| 조건: 현역병입영 (사건 e 로 x 를 현역병으로 입영하게 함 (대상 y)), 남은복무기간기준 (x 의 남은 복무기간 c 는 대통령령 기준에 따름), 6개월미만 (x 의 남은 복무기간이 6개월 미만)
-    cond := fun w (x, i, c) => ((«현역병입영» w x i) ∧ («남은복무기간기준» w i c) ∧ («6개월미만/1» w c))
+    cond := fun w (x, i, c) => ((«현역병입영» w x i) ∧ («남은복무기간기준» w i c) ∧ (Quantity.denotes w c (.bound .lt (.period { months := 6 }))))
     --| 행위: 사회복무요원소집 (사건 e 로 x 를 사회복무요원으로 소집함)
     act := fun w (x, i, c) => (∃ e : Entity, («사회복무요원소집» w e i)) }
 
@@ -5624,7 +5546,7 @@ def A35_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공익법무관편입 (x 는 제1항에 따라 공익법무관에 편입된 사람), 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 직무교육미이수 (x 가 정당한 사유 없이 직무교육을 받지 아니함), 공익법무관임명불가 (x 가 공익법무관으로 임명되지 못함), 신분박탈상실 (x 가 공중방역수의사의 신분을 박탈당하거나 상실함), 근무이탈 (x 가 정당한 사유 없이 통틀어 7일 이내 기간 근무기관 또는 근무지역을 이탈함), 결격사유발생 (x 가 국가공무원법 제33조 각 호 사유에 해당하게 됨)
     cond := fun w (x, i, e) => ((«공익법무관편입» w i) ∧ («사람» w i) ∧ ((«직무교육미이수» w i) ∨ («공익법무관임명불가» w i) ∨ («신분박탈상실» w i) ∨ («근무이탈» w i) ∨ («결격사유발생» w i)))
     --| 행위: 통보사건 (e 는 법무부장관 x 가 개체 y 에 관한 신상변동을 병무청장에게 통보하는 행위), 14일이내 (14일 이내에)
-    act := fun w (x, i, e) => (∃ y : Entity, (∃ c : Entity, ((«통보사건» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («14일이내/1» w e)))) }
+    act := fun w (x, i, e) => (∃ y : Entity, (∃ c : Entity, ((«통보사건» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Quantity.denotes w e (.bound .le (.period { days := 14 })))))) }
 
 --| 병역법 · L001622.A35_2.P2 · 규범 N2 (power)
 --| 제1항제1호·제2호·제3호·제5호 사유 (병렬 1/2)
@@ -5648,7 +5570,7 @@ def A35_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 공익법무관편입 (x 는 제1항에 따라 공익법무관에 편입된 사람), 근무이탈 (x 가 정당한 사유 없이 통틀어 7일 이내 기간 근무기관 또는 근무지역을 이탈함)
     cond := fun w (x, i, e, c) => ((«공익법무관편입» w i) ∧ («근무이탈» w i))
     --| 행위: 연장근무 (x 는 연장근무), 이탈일수 (x 의 복무 이탈 일수 i)
-    act := fun w (x, i, e, c) => ((«연장근무/2» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ (∃ auto49 : Entity, ((«이탈일수/1» w auto49) ∧ («기간5배» w c auto49)))) }
+    act := fun w (x, i, e, c) => ((«연장근무/2» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ (∃ auto49 : Entity, ((«이탈일수/1» w auto49) ∧ («기간□» (.times (mkRat 5 1)) w c auto49)))) }
 
 --| 병역법 · L001622.A35_2.P3 · 규범 N4 (obligation)
 --| 남은 복무기간 6개월 미만 여부에 따라 현역 또는 사회복무 소집; 주체는 원문상 편입 취소된 사람이 복귀하는 것이므로 병무청장 행위로 해석
@@ -5670,7 +5592,7 @@ def A35_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 병무청장 (x 는 병무청장 또는 지방병무청장(병무지청장 포함))
     subject := fun w (x, i, e) => («병무청장» w x)
     --| 조건: 남은복무기간6개월미만 (x 의 남은 복무기간이 6개월 미만), 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
-    cond := fun w (x, i, e) => ((«남은복무기간6개월미만» w i) ∧ («사람» w i))
+    cond := fun w (x, i, e) => ((«남은복무기간□» (.bound .lt (.period { months := 6 })) w i) ∧ («사람» w i))
     --| 행위: 사회복무배정 (e 는 사건으로 사람 y 를 사회복무요원으로 소집하여 복무하게 함 (허용))
     act := fun w (x, i, e) => ((«사회복무배정» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i) }
 
@@ -5711,7 +5633,7 @@ def A35_3.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공중방역수의사편입 (x 는 공중방역수의사로 편입된 사람), 수의사면허취소정지 (x 의 수의사 면허가 취소되거나 효력이 정지됨 (수의사법)), 직무교육미이수 (x 가 정당한 사유 없이 직무교육을 받지 아니함), 임용안됨 (x 가 공중방역수의사로 임용되지 아니함), 신분박탈상실 (x 가 공중방역수의사의 신분을 박탈당하거나 상실함), 국가공무원결격 (x 가 국가공무원법 제33조 각 호 사유에 해당하게 됨 (제2호·제5호는 제69조제1호 단서에 한정))
     cond := fun w (x, k, j) => ((«공중방역수의사편입» w k) ∧ ((«수의사면허취소정지» w k) ∨ («직무교육미이수» w k) ∨ («임용안됨» w k) ∨ («신분박탈상실» w k) ∨ («국가공무원결격» w k)))
     --| 행위: 현역병입영 (사건 e 로 x 를 현역병으로 입영하게 함 (대상 y)), 남은복무기간, 복무기간6개월미만 (x 의 남은 복무기간이 6개월 미만), 사회복무소집 (x 가 사회복무요원으로 소집된 사건 e (y 대상))
-    act := fun w (x, k, j) => (∃ e : Entity, (((«현역병입영/3» w e x k) ∧ («남은복무기간» w j k) ∧ ¬ («복무기간6개월미만» w k)) ∨ (∃ e : Entity, ((«사회복무소집/3» w e x k) ∧ («남은복무기간» w j k))))) }
+    act := fun w (x, k, j) => (∃ e : Entity, (((«현역병입영/3» w e x k) ∧ («남은복무기간» w j k) ∧ ¬ («복무기간□» (.bound .lt (.period { months := 6 })) w k)) ∨ (∃ e : Entity, ((«사회복무소집/3» w e x k) ∧ («남은복무기간» w j k))))) }
 
 --| 병역법 · L001622.A35_3.P2 · 규범 N4 (permission)
 def A35_3.N4 : NormB (Entity × Entity) :=
@@ -5720,7 +5642,7 @@ def A35_3.N4 : NormB (Entity × Entity) :=
     --| 주체: 병무청장 (x 는 병무청장 또는 지방병무청장(병무지청장 포함))
     subject := fun w (x, k) => («병무청장» w x)
     --| 조건: 공중방역수의사편입 (x 는 공중방역수의사로 편입된 사람), 복무기간6개월미만 (x 의 남은 복무기간이 6개월 미만), 수의사면허취소정지 (x 의 수의사 면허가 취소되거나 효력이 정지됨 (수의사법)), 직무교육미이수 (x 가 정당한 사유 없이 직무교육을 받지 아니함), 임용안됨 (x 가 공중방역수의사로 임용되지 아니함), 신분박탈상실 (x 가 공중방역수의사의 신분을 박탈당하거나 상실함), 국가공무원결격 (x 가 국가공무원법 제33조 각 호 사유에 해당하게 됨 (제2호·제5호는 제69조제1호 단서에 한정))
-    cond := fun w (x, k) => ((«공중방역수의사편입» w k) ∧ («복무기간6개월미만» w k) ∧ ((«수의사면허취소정지» w k) ∨ («직무교육미이수» w k) ∨ («임용안됨» w k) ∨ («신분박탈상실» w k) ∨ («국가공무원결격» w k)))
+    cond := fun w (x, k) => ((«공중방역수의사편입» w k) ∧ («복무기간□» (.bound .lt (.period { months := 6 })) w k) ∧ ((«수의사면허취소정지» w k) ∨ («직무교육미이수» w k) ∨ («임용안됨» w k) ∨ («신분박탈상실» w k) ∨ («국가공무원결격» w k)))
     --| 행위: 사회복무소집 (x 가 사회복무요원으로 소집된 사건 e (y 대상))
     act := fun w (x, k) => (∃ e : Entity, («사회복무소집/3» w e x k)) }
 
@@ -5841,7 +5763,7 @@ def A38.N2 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, i) => («사람» w x)
     --| 조건: -
-    cond := fun w (x, i) => ((«제1호와제2호해당» w x) ∨ («제5호해당» w x))
+    cond := fun w (x, i) => ((«□와□해당» (.ref "L001622.A38.P1.I1") (.ref "L001622.A38.P1.I2") w x) ∨ («□해당» (.ref "L001622.A38.P1.I5") w x))
     --| 행위: 기술자격갖춤 (사람 x 가 대통령령으로 정하는 기술자격이나 면허 y 를 갖춘다)
     act := fun w (x, i) => (∃ auto53 : Entity, ((«면허» w auto53) ∧ («기술자격갖춤» w x auto53)))
     --| 면제: 사회복무요원 (x 는 국가기관·지방자치단체·공공단체·사회복지시설 등의 공익목적 업무 지원을 위해 소집되어 공익 분야에 복무하는 사람)
@@ -5943,7 +5865,7 @@ def A40.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 병역지정업체 (x 는 전문연구요원·산업기능요원이 복무할 업체 (목별 업체)), 전문연구요원 (x 는 연구를 위해 제36조에 따라 편입되어 연구업무에 복무하는 사람), 통보사유 (x 에 대해 사유 y 가 발생했다 (대통령령 위임 사유))
     cond := fun w (x, i, k, a) => ((«병역지정업체» w i) ∧ («전문연구요원» w k) ∧ («통보사유» w a x))
     --| 행위: 통보 (사건 e 로 x 가 y 에게 사유 c 를 통보한다), 관할지방병무청장 (x 는 해운업체의 주된 사무소 관할 지방병무청장 또는 병무지청장), 기한내 (사유 s 발생 시점부터 사건 e 까지 14일 이내이다)
-    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto55 : Entity, ((«관할지방병무청장» w auto55) ∧ Sym.«상대방» w e auto55)) ∧ Sym.«내용» w e c ∧ (∃ auto56 : Entity, ((«14일» w auto56) ∧ (Sym.timely "14일 이내에" "L001622.A33_9" w auto56 e))))) }
+    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto55 : Entity, ((«관할지방병무청장» w auto55) ∧ Sym.«상대방» w e auto55)) ∧ Sym.«내용» w e c ∧ (∃ auto56 : Entity, ((Quantity.denotes w auto56 (.period { days := 14 })) ∧ (Sym.timely "14일 이내에" "L001622.A33_9" w auto56 e))))) }
 
 --| 병역법 · L001622.A41.P1 · 규범 N1 (obligation)
 --| 단서의 유보·연장 허용은 별도 슬롯으로 두지 않고 exempt 로만 표시
@@ -5989,7 +5911,7 @@ def A41.N4 : NormB (Entity × Entity) :=
     --| 주체: 관할지방병무청장 (x 는 해운업체의 주된 사무소 관할 지방병무청장 또는 병무지청장)
     subject := fun w (x, y) => («관할지방병무청장» w x)
     --| 조건: 현역입영처분 (x 는 편입 취소 후 현역병으로 입영하게 되는 사람), 남은복무6개월미만 (x 의 남은 복무기간이 6개월 미만)
-    cond := fun w (x, y) => ((«현역입영처분» w y) ∧ («남은복무6개월미만» w y))
+    cond := fun w (x, y) => ((«현역입영처분» w y) ∧ («남은복무□» (.bound .lt (.period { months := 6 })) w y))
     --| 행위: 사회복무소집 (x 가 사회복무요원으로 소집된 사건 e (y 대상))
     act := fun w (x, y) => (∃ e : Entity, ((«사회복무소집/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -6001,7 +5923,7 @@ def A42.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관)
     subject := fun w (x, y, e) => («국방부장관» w x)
     --| 조건: 제1항조건 (x 는 제1항 각호(현역병 단축·근무조건·병역자원 수급) 중 하나에 해당하는 경우)
-    cond := fun w (x, y, e) => («제1항조건» w e)
+    cond := fun w (x, y, e) => («□조건» (.ref "L001622.A42.P1") w e)
     --| 행위: 복무기간조정 (e 는 사건 e 에서 주체 x 가 복무 y 의 기간을 조정하는 행위)
     act := fun w (x, y, e) => (∃ e : Entity, ((«복무기간조정» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -6025,7 +5947,7 @@ def A42.N3 : NormB (Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관)
     subject := fun w (x, e) => («국방부장관» w x)
     --| 조건: 제1항조건 (x 는 제1항 각호(현역병 단축·근무조건·병역자원 수급) 중 하나에 해당하는 경우)
-    cond := fun w (x, e) => (∃ e : Entity, («제1항조건» w e))
+    cond := fun w (x, e) => (∃ e : Entity, («□조건» (.ref "L001622.A42.P1") w e))
     --| 행위: 국무회의심의승인 (e 는 x 에 대해 국무회의 심의를 거쳐 대통령의 승인을 받는 사건)
     act := fun w (x, e) => (∃ e2 c : Entity, ((«국무회의심의승인» w e2 x) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c)) }
 
@@ -6144,7 +6066,7 @@ def A47.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 병력동원소집대상자 (x 는 병력동원소집 대상자), 입영 (x 가 징집·소집·지원에 의하여 군부대에 들어가는 행위)
     cond := fun w (x, i, k) => ((«병력동원소집대상자» w i) ∧ («입영» w k i))
     --| 행위: 신체검사 (사건 e 로 사람 x 가 신체검사를 받음), 입영한날부터2일이내 (사건 a 로부터 사건 e 까지 2일 이내)
-    act := fun w (x, i, k) => (∃ e : Entity, ((«신체검사» w e i) ∧ Sym.«행위자» w e x ∧ (Sym.timely "입영한 날부터 2일 이내에" "L001622.A47.P1" w k e))) }
+    act := fun w (x, i, k) => (∃ e : Entity, ((«신체검사» w e i) ∧ Sym.«행위자» w e x ∧ («입영한날부터□» (.bound .le (.period { days := 2 })) w k e))) }
 
 --| 병역법 · L001622.A47.P2 · 규범 N2 (power)
 --| 신체검사 결과 복무 부적합 또는 15일 이상 치유기간 필요 인정 시 신체등급 또는 치유기간 명시하여 귀가 가능
@@ -6203,9 +6125,9 @@ def A49.N1 : NormB (Entity) :=
     --| 조건: 병력동원소집대상자 (x 는 병력동원소집 대상자)
     cond := fun w x => («병력동원소집대상자» w x)
     --| 행위: 훈련점검 (x 는 병력동원소집에 대비한 훈련 또는 점검), 병력동원훈련소집 (x 는 병력동원훈련소집 (병력동원소집에 대비한 훈련·점검을 위한 소집)), 연간30일이내 (x 는 연간 30일 이내의 기간)
-    act := fun w x => (∃ e : Entity, ((«훈련점검» w e) ∧ («병력동원훈련소집» w e) ∧ Sym.«대상» w e x ∧ («연간30일이내» w e)))
+    act := fun w x => (∃ e : Entity, ((«훈련점검» w e) ∧ («병력동원훈련소집» w e) ∧ Sym.«대상» w e x ∧ («연간□» (.bound .le (.period { days := 30 })) w e)))
     --| 면제: 상비예비군 (x 는 예비군법 제3조의3에 따라 선발된 상비예비군), 연간180일이내 (x 는 연간 180일 이내의 기간)
-    exempt := fun w x => (∃ e : Entity, ((«상비예비군» w x) ∧ («연간180일이내» w e))) }
+    exempt := fun w x => (∃ e : Entity, ((«상비예비군» w x) ∧ («연간□» (.bound .le (.period { days := 180 })) w e))) }
 
 --| 병역법 · L001622.A49.P2 · 규범 N2 (permission)
 --| 제1항에도 불구하고; 대통령령 위임 면제 바 포함
@@ -6413,7 +6335,7 @@ def A53.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 점검 (사건 e 는 개체 x 에 대한 전시근로소집에 대비한 점검)
     cond := fun w (x, e, p) => («점검» w e x)
     --| 행위: 점검기간 (기간 p 가 점검 e 의 기간 (연간 2일 이내)), 연간2일이내 (x 는 연간 2일 이내의 기간)
-    act := fun w (x, e, p) => ((«점검기간» w p e) ∧ («연간2일이내» w p)) }
+    act := fun w (x, e, p) => ((«점검기간» w p e) ∧ («연간□» (.bound .le (.period { days := 2 })) w p)) }
 
 --| 병역법 · L001622.A54.P1 · 규범 N1 (permission)
 --| mutatis: 제45조부터 제48조를 준용하되 치환(병력동원소집→전시근로소집)을 적용
@@ -6688,7 +6610,7 @@ def A58.N8 : NormB (Entity × Entity) :=
     --| 조건: 군부대입영 (x 가 군부대에 입영하여 군사교육을 받는 사건)
     cond := fun w (x, e) => (∃ y : Entity, («군부대입영» w y x))
     --| 행위: 입영신체검사 (c 는 사건 k 에 의한 입영 사람에 대한 신체검사 (입영부대의 장이 입영한 날부터 2일 이내에 실시))
-    act := fun w (x, e) => (∃ y : Entity, ((«입영신체검사» w e y) ∧ («기한7일» w e))) }
+    act := fun w (x, e) => (∃ y : Entity, ((«입영신체검사» w e y) ∧ («기한□» (.period { days := 7 }) w e))) }
 
 --| 병역법 · L001622.A58.P5 · 규범 N9 (obligation)
 --| 질병 정도·치유기간 명시 의무 포함
@@ -6892,7 +6814,7 @@ def A63.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 복무중 (x 가 대체복무요원으로 복무 중인 상태)
     cond := fun w (x, i, p) => ((«복무중» w x) ∧ («제대상2» w x i) ∧ («복무자» w x))
     --| 행위: 단축 (사건 e 에서 x 가 복무기간 c 를 단축함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i, p) => (∃ e : Entity, ((«단축/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («기간» w p) ∧ (∃ auto70 : Entity, ((«6개월» w auto70) ∧ («수단» w e auto70))))) }
+    act := fun w (x, i, p) => (∃ e : Entity, ((«단축/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («기간» w p) ∧ (∃ auto70 : Entity, ((Quantity.denotes w auto70 (.period { months := 6 })) ∧ («수단» w e auto70))))) }
 
 --| 병역법 · L001622.A63.P2 · 규범 N3 (declaration)
 def A63.N3 : NormB (Entity × Entity) :=
@@ -6973,7 +6895,7 @@ def A64.N1 : NormB (Entity × Entity) :=
     --| 주체: 지방병무청장 (x 는 지방병무청장)
     subject := fun w (x, e) => («지방병무청장» w x)
     --| 조건: 병역준비역_제1호해당 (x 는 병역준비역으로서 제1호 해당자), 병역준비역_제2호해당 (x 는 병역준비역으로서 제2호 해당자), 병역준비역 (x 는 병역준비역 (현역·예비역·보충역·전시근로역·대체역이 아닌 병역의무자))
-    cond := fun w (x, e) => ((«병역준비역_제1호해당» w x) ∨ («병역준비역_제2호해당» w x) ∨ ((«병역준비역» w x) ∧ («제1호해당자_6급» w x)))
+    cond := fun w (x, e) => ((«병역준비역_□해당» (.ref "L001622.A64.P1.I1") w x) ∨ («병역준비역_□해당» (.ref "L001622.A64.P1.I2") w x) ∨ ((«병역준비역» w x) ∧ («□해당자_6급» (.ref "L001622.A64.P1.I1") w x)))
     --| 행위: 병역면제처분 (e 는 x 에 대한 병역면제 처분), 병역판정검사수행 (e 는 x 에 대한 병역판정검사 실시)
     act := fun w (x, e) => ((«병역면제처분» w e x) ∧ ¬ («병역판정검사수행» w e x))
     --| 면제: 원함 (x 가 편입을 원함)
@@ -6987,7 +6909,7 @@ def A64.N2 : NormB (Entity × Entity) :=
     --| 주체: 지방병무청장 (x 는 지방병무청장)
     subject := fun w (x, e) => («지방병무청장» w x)
     --| 조건: 병역준비역_제1호해당 (x 는 병역준비역으로서 제1호 해당자), 신체등급5급 (x 의 신체등급이 5급), 병역준비역_제3호해당 (x 는 병역준비역으로서 제3호 해당자)
-    cond := fun w (x, e) => (((«병역준비역_제1호해당» w x) ∧ («신체등급5급» w x)) ∨ («병역준비역_제3호해당» w x))
+    cond := fun w (x, e) => (((«병역준비역_□해당» (.ref "L001622.A64.P1.I1") w x) ∧ («신체등급5급» w x)) ∨ («병역준비역_□해당» (.ref "L001622.A64.P1.I3") w x))
     --| 행위: 전시근로역편입처분 (e 는 x 에 대한 전시근로역 편입 처분), 병역판정검사수행 (e 는 x 에 대한 병역판정검사 실시)
     act := fun w (x, e) => ((«전시근로역편입처분» w e x) ∧ ¬ («병역판정검사수행» w e x))
     --| 면제: 원함 (x 가 편입을 원함)
@@ -7323,7 +7245,7 @@ def A69.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 거주지이동 (사건 e 로 개체 x 가 다른 시·군·구로 거주지를 이동함)
     cond := fun w (x, i, k) => («거주지이동» w x i)
     --| 행위: 전입신고 (사건 e 에서 x 가 신거주지에 전입신고를 한다), 14일이내 (14일 이내에)
-    act := fun w (x, i, k) => (∃ e : Entity, ((«전입신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («14일이내/1» w e))) }
+    act := fun w (x, i, k) => (∃ e : Entity, ((«전입신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Quantity.denotes w e (.bound .le (.period { days := 14 }))))) }
 
 --| 병역법 · L001622.A69.P2 · 규범 N2 (obligation)
 def A69.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -7478,7 +7400,7 @@ def A71.N4 : NormB (Entity) :=
     --| 조건: 입영취소편입 (x 는 제33조의10제4항제1호·제2호의 사유로 편입이 취소된 사람)
     cond := fun w x => («입영취소편입» w x)
     --| 행위: -
-    act := fun w x => ¬ («제1항적용» w x) }
+    act := fun w x => ¬ («□적용» (.ref "L001622.A71.P1") w x) }
 
 --| 병역법 · L001622.A72.P1 · 규범 N1 (obligation)
 def A72.N1 : NormB (Entity) :=
@@ -7708,7 +7630,7 @@ def A74_5.N1 : NormB (Entity × Entity) :=
     --| 주체: 국가기관 (x 는 국가기관)
     subject := fun w (x, c) => («국가기관» w x)
     --| 조건: 상비예비군 (x 는 예비군법 제3조의3에 따라 선발된 상비예비군), 훈련소집기간 (c 는 사람 x 의 훈련 소집기간), 연간30일초과 (기간 c 가 연간 30일을 초과한 기간)
-    cond := fun w (x, c) => ((«상비예비군» w x) ∧ («훈련소집기간» w x c) ∧ («연간30일초과/1» w c))
+    cond := fun w (x, c) => ((«상비예비군» w x) ∧ («훈련소집기간» w x c) ∧ («연간□» (.bound .gt (.period { days := 30 })) w c))
     --| 행위: 병력동원소집등관련학업보장적용 (제74조의3 적용 대상 관계: 학교장 규율에 대해 적용 제외 가능), 병력동원소집등관련직장보장적용 (제74조의4 적용 대상 관계: 고용주 규율에 대해 적용 제외 가능)
     act := fun w (x, c) => (¬ («병력동원소집등관련학업보장적용» w c x) ∧ ¬ («병력동원소집등관련직장보장적용» w c x)) }
 
@@ -8109,7 +8031,7 @@ def A77_4.N5 : NormB (Entity × Entity) :=
     --| 조건: 계약변동 (x 가 i 와 새로 계약하거나 계약이 종료됨)
     cond := fun w (x, e) => (∃ i : Entity, («계약변동» w x i))
     --| 행위: 변동통보 (x 가 y 에게 계약 변동사항 c 를 통보함), 병무청장 (x 는 병무청장 또는 지방병무청장(병무지청장 포함)), 통보기한14일 (사유 발생일부터 14일 이내)
-    act := fun w (x, e) => (∃ e : Entity, ((«변동통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto86 : Entity, ((«병무청장» w auto86) ∧ Sym.«상대방» w e auto86)) ∧ («통보기한14일/1» w e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«변동통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto86 : Entity, ((«병무청장» w auto86) ∧ Sym.«상대방» w e auto86)) ∧ («통보기한□» (.period { days := 14 }) w e))) }
 
 --| 병역법 · L001622.A77_4.P4 · 규범 N6 (obligation)
 def A77_4.N6 : NormB (Entity × Entity) :=
@@ -8131,7 +8053,7 @@ def A77_4.N7 : NormB (Entity × Entity) :=
     --| 조건: 재처분대상 (제14조·제14조의2·제14조의3·제64조·제65조 등에 따라 전시근로역 편입 또는 병역면제된 사람), 치료기록확인필요 (그 질병·심신장애 등의 치료 기록을 지속적으로 확인할 필요가 있는 경우), 관리해제 (대통령령 기준에 따라 병적 관리를 해제함)
     cond := fun w (x, i) => ((«재처분대상» w i) ∧ (OT.evaluative "그 질병·심신장애 등의 치료 기록을 지속적으로 확인할 필요가 있는 경우" "L001622.A77_4.P5" w i) ∧ ¬ («관리해제» w i))
     --| 행위: 병적관리 (x 가 대상 y 의 병적을 따로 분류하여 관리함), 관리기간3년 (병역처분된 날부터 3년 동안)
-    act := fun w (x, i) => ((«병적관리» w x i) ∧ («관리기간3년/1» w i))
+    act := fun w (x, i) => ((«병적관리» w x i) ∧ («관리기간□» (.period { years := 3 }) w i))
     --| 면제: 관리해제사유
     exempt := fun w (x, i) => («관리해제사유» w i) }
 
@@ -8490,7 +8412,7 @@ def A81.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 병무청장 (x 는 병무청장 또는 지방병무청장(병무지청장 포함))
     subject := fun w (x, i, e) => («병무청장» w x)
     --| 조건: 취득 (x 가 자료 i 를 제2항·제3항에 따라 취득함), 제2항제3항근거 (자료 취득이 제2항 또는 제3항에 따른 것)
-    cond := fun w (x, i, e) => ((«취득» w x i) ∧ («제2항제3항근거» w i))
+    cond := fun w (x, i, e) => ((«취득» w x i) ∧ («□□근거» (.ref "L001622.A81.P2") (.ref "L001622.A81.P3") w i))
     --| 행위: 사용 (사건 e 는 자료를 사용하는 행위), 예방단속목적 (x 는 병무사범 예방 및 단속 목적), 제공 (사건 e 는 자료를 다른 기관에 제공하는 행위), 국가기관 (x 는 국가기관)
     act := fun w (x, i, e) => (¬ ((«사용» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ ¬ («예방단속목적» w e)) ∧ ¬ (∃ e2 y : Entity, ((«제공» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«대상» w e2 i ∧ ¬ («국가기관» w y)))) }
 
@@ -8600,7 +8522,7 @@ def A83.N2 : NormB (Entity × Entity) :=
     --| 조건: 전시사변동원령선포 (x 는 전시ㆍ사변 또는 동원령이 선포된 상황), 국방상필요 (국방상 필요한 경우)
     cond := fun w (x, e) => ((«전시사변동원령선포» w e) ∧ (OT.evaluative "국방상 필요한 경우" "L001622.A83.P1" w e))
     --| 행위: 제6호조치 (x 는 제6호의 조치)
-    act := fun w (x, e) => («제6호조치» w x) }
+    act := fun w (x, e) => («□조치» (.ref "L001622.A83.P1.I6") w x) }
 
 --| 병역법 · L001622.A83.P2.I1 · 규범 N3 (permission)
 def A83.N3 : NormB (Entity × Entity) :=
@@ -8953,7 +8875,7 @@ def A88.N1 : NormB (Entity × Entity) :=
     --| 행위: 가중형기 (죄 c 에 대해 가중된 형의 장기 범위 (2분의 1 가중))
     act := fun w (x, c) => («가중형기» w c x)
     --| 면제: -
-    exempt := fun w (x, c) => («제제88조1항본문죄» w c) }
+    exempt := fun w (x, c) => («제□본문죄» (.ref "L001622.A88.P1") w c) }
 
 --| 병역법 · L001622.A88.P2 · 규범 N2 (obligation)
 --| 법원 등 처분 주체는 원문에 없음
@@ -8963,9 +8885,9 @@ def A88.N2 : NormB (Entity × Entity) :=
     --| 주체: 죄범 (x 가 죄 c 를 지은 사람)
     subject := fun w (x, c) => («죄범» w x c)
     --| 조건: 전시사변동원령선포 (x 는 전시ㆍ사변 또는 동원령이 선포된 상황), 제88조1항본문죄 (c 는 제88조제1항 본문에 규정된 죄)
-    cond := fun w (x, c) => ((«전시사변동원령선포» w c) ∧ («제88조1항본문죄» w c))
+    cond := fun w (x, c) => ((«전시사변동원령선포» w c) ∧ («□본문죄» (.ref "L001622.A88.P1") w c))
     --| 행위: 징역7년이하처분 (x 를 7년 이하의 징역에 처한다)
-    act := fun w (x, c) => («징역7년이하처분» w x) }
+    act := fun w (x, c) => («징역□처분» (.bound .le (.period { years := 7 })) w x) }
 
 --| 병역법 · L001622.A88_2 · 규범 N1 (prohibition)
 --| 대체역으로 편입될 목적으로 서류를 거짓으로 작성·제출하거나 거짓으로 진술하는 행위
@@ -9165,9 +9087,9 @@ def A97.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 전시사변동원령선포 (x 는 전시ㆍ사변 또는 동원령이 선포된 상황), 죄범함 (x 가 죄 k 를 지은 사건)
     cond := fun w (x, k, e) => ((«전시사변동원령선포» w e) ∧ («죄범함» w x k))
     --| 행위: 가중 (형 c 의 장기가 2분의 1까지 가중됨)
-    act := fun w (x, k, e) => (∃ auto99 : Entity, ((«장기의2분의1» w auto99) ∧ («가중» w k auto99)))
+    act := fun w (x, k, e) => (∃ auto99 : Entity, ((«장기의□» (.ratio (mkRat 1 2)) w auto99) ∧ («가중» w k auto99)))
     --| 면제: 제88조1항본문죄 (c 는 제88조제1항 본문에 규정된 죄), 징역처함 (x 를 징역형에 처함 (기간 c))
-    exempt := fun w (x, k, e) => ((«제88조1항본문죄» w k) ∧ (∃ auto100 : Entity, ((«7년이하» w auto100) ∧ («징역처함» w x auto100)))) }
+    exempt := fun w (x, k, e) => ((«□본문죄» (.ref "L001622.A88.P1") w k) ∧ (∃ auto100 : Entity, ((Quantity.denotes w auto100 (.bound .le (.period { years := 7 }))) ∧ («징역처함» w x auto100)))) }
 
 --| 병역법 · L001622.A84.P1 · 형벌 (필수, 법원)
 def A84.P1 : SanctionB :=
@@ -9187,7 +9109,8 @@ def A84.P2 : SanctionB :=
     --| 부과 요건: 정당한사유없음 (정당한 사유 없이), 전입신고 (사건 e 에서 x 가 신거주지에 전입신고를 한다)
     trigger := fun w x => ((OT.evaluative "정당한 사유 없이" "L001622.A52.P2" w x) ∧ ¬ («전입신고/1» w x))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 병역법 · L001622.A85 · 형벌 (필수, 법원)
 def A85 : SanctionB :=
@@ -9197,7 +9120,8 @@ def A85 : SanctionB :=
     --| 부과 요건: 수령거부 (x 가 통지서 i 의 수령을 거부한 사건)
     trigger := fun w x => (∃ i : Entity, (∃ e : Entity, ((«수령거부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 --| 병역법 · L001622.A86 · 형벌 (필수, 법원)
 def A86 : SanctionB :=
@@ -9207,7 +9131,8 @@ def A86 : SanctionB :=
     --| 부과 요건: 도망 (사람 x 가 장소·처분을 피해 도망간 행위), 행방은폐 (사람 x 가 행방을 감춘 행위), 신체손상 (사람 x 가 자기 신체를 손상한 행위), 속임수 (사람 x 가 속임수를 쓴 행위), 감면목적 (x 의 행위 e 가 병역의무 기피 또는 감면받을 목적임)
     trigger := fun w x => (∃ e : Entity, (((«도망» w e x) ∨ («행방은폐» w e x) ∨ («신체손상» w e x) ∨ («속임수» w e x)) ∧ («감면목적» w e x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 병역법 · L001622.A87.P1 · 형벌 (필수, 법원)
 def A87.P1 : SanctionB :=
@@ -9217,7 +9142,8 @@ def A87.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A87.N1 w (x, y)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 병역법 · L001622.A87.P3 · 형벌 (필수, 법원)
 def A87.P3 : SanctionB :=
@@ -9227,7 +9153,8 @@ def A87.P3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ d i : Entity, (Sym.NormB.violatedBy A87.N2 w (x, i, d)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { months := 6 })))] }
 
 --| 병역법 · L001622 · 형벌 (필수, 법원)
 def A87_2 : SanctionB :=
@@ -9247,7 +9174,8 @@ def A88_2.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A88_2.N1 w (x, y, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 병역법 · L001622.A89 · 형벌 (필수, 법원)
 def A89 : SanctionB :=
@@ -9257,7 +9185,8 @@ def A89 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A89.N1 w (x, y, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 병역법 · L001622.A89_2 · 형벌 (필수, 법원)
 def A89_2 : SanctionB :=
@@ -9275,7 +9204,7 @@ def A89_3 : SanctionB :=
     --| 주체: 사회복무요원 (x 는 국가기관·지방자치단체·공공단체·사회복지시설 등의 공익목적 업무 지원을 위해 소집되어 공익 분야에 복무하는 사람), 예술체육요원 (x 는 예술·체육 특기자로 제33조의7에 따라 편입되어 해당 업무에 복무하는 사람), 대체복무요원 (x 는 대체역으로 편입되어 대체복무기관에 소집되어 공익 분야에 복무하는 사람)
     subject := fun w x => (∀ x : Entity, (((«사회복무요원» w x) ∨ («예술체육요원» w x) ∨ («대체복무요원» w x)) → True))
     --| 부과 요건: 경고처분 (사건 e 로 x 에게 경고처분), 통틀어2회이상 (x 가 사유 y 로 통틀어 2회 이상 경고처분을 받음), 사유33조2항6호 (x 의 사건 e 가 제33조제2항제6호 사유에 해당함)
-    trigger := fun w x => (∃ e : Entity, ((«경고처분» w e x) ∧ (∃ auto101 : Entity, ((«사유33조2항6호/1» w auto101) ∧ («통틀어2회이상» w x auto101)))))
+    trigger := fun w x => (∃ e : Entity, ((«경고처분» w e x) ∧ (∃ auto101 : Entity, ((«사유□» (.ref "L001622.A33.P2.I6") w auto101) ∧ («통틀어□» (.bound .ge (.count 2 "회")) w x auto101)))))
     capOk := fun w x m => (True → m ≤ 1)
     violates := [] }
 
@@ -9287,7 +9216,8 @@ def A89_4.P1 : SanctionB :=
     --| 부과 요건: 복무중 (x 가 대체복무요원으로 복무 중인 상태), 취득 (x 가 자료 i 를 제2항·제3항에 따라 취득함), 타인정보 (i 는 다른 사람의 정보), 무단 (무단으로), 유출또는이용 (사건 e 에서 x 가 정보 i 를 유출하거나 이용)
     trigger := fun w x => (∃ e : Entity, (∃ a i : Entity, ((«복무중/2» w a x) ∧ («취득/3» w a x i) ∧ («타인정보» w i) ∧ (Sym.evaluative2 "무단으로" "L001622.A89_4" w a e) ∧ («유출또는이용» w e x i))))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 병역법 · L001622.A90.P1 · 형벌 (필수, 법원)
 def A90.P1 : SanctionB :=
@@ -9317,7 +9247,8 @@ def A92.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A92.N1 w (x, y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .ge (.money 2000000))), ("벌금", (.bound .le (.money 20000000)))] }
 
 --| 병역법 · L001622.A92.P2 · 형벌 (필수, 법원)
 def A92.P2 : SanctionB :=
@@ -9327,7 +9258,8 @@ def A92.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A92.N3 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 병역법 · L001622.A92.P3 · 형벌 (필수, 법원)
 def A92.P3 : SanctionB :=
@@ -9337,7 +9269,8 @@ def A92.P3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A92.N4 w (x, y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 병역법 · L001622.A92.P4 · 형벌 (필수, 법원)
 def A92.P4 : SanctionB :=
@@ -9347,7 +9280,8 @@ def A92.P4 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A92.N5 w (x, y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 병역법 · L001622.A92.P5 · 형벌 (필수, 법원)
 def A92.P5 : SanctionB :=
@@ -9357,7 +9291,8 @@ def A92.P5 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A92.N6 w (x, y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 병역법 · L001622.A92_2 · 형벌 (필수, 법원)
 def A92_2.N1 : SanctionB :=
@@ -9367,7 +9302,8 @@ def A92_2.N1 : SanctionB :=
     --| 부과 요건: 정당사유없음 (정당한 사유 없이)
     trigger := fun w x => (∃ y : Entity, ((«공익목적외복무» w x y) ∧ (OT.evaluative "정당한 사유 없이" "L001622.A33.P1" w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 --| 병역법 · L001622.A93.P1 · 형벌 (필수, 법원)
 def A93.P1 : SanctionB :=
@@ -9377,7 +9313,8 @@ def A93.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A93.N1 w (x, y, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .ge (.money 2000000))), ("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 --| 병역법 · L001622.A93.P2 · 형벌 (필수, 법원)
 def A93.P2 : SanctionB :=
@@ -9397,7 +9334,8 @@ def A93.P3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A93.N3 w (x, y, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .ge (.money 3000000))), ("벌금", (.bound .le (.money 30000000)))] }
 
 --| 병역법 · L001622 · 형벌 (필수, 법원)
 def A93_2 : SanctionB :=
@@ -9417,7 +9355,8 @@ def A94.P1 : SanctionB :=
     --| 부과 요건: 허가없이출국 (x 는 제70조 허가를 받지 아니하고 출국한 사람), 국외체류 (x 는 국외에 체류하고 있는 사람), 병역기피목적 (x 가 사건 e 를 병역의무 기피 또는 감면받을 목적으로 한다)
     trigger := fun w x => (∃ e : Entity, (((«허가없이출국» w x) ∨ («국외체류» w x)) ∧ («병역기피목적» w e x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 병역법 · L001622.A94.P2 · 징역 (필수, 법원)
 def A94.P2 : SanctionB :=
@@ -9427,7 +9366,8 @@ def A94.P2 : SanctionB :=
     --| 부과 요건: 허가없이출국 (x 는 제70조 허가를 받지 아니하고 출국한 사람), 국외체류 (x 는 국외에 체류하고 있는 사람), 귀국명령위반 (x 는 제83조제2항제10호 귀국명령을 위반하여 귀국하지 아니한 사람), 정당한사유 (거부를 정당화하는 사유가 있음), 허가기간내귀국 (x 가 허가된 기간 내에 귀국하였다)
     trigger := fun w x => (((«허가없이출국» w x) ∨ («국외체류» w x) ∨ ((«귀국명령위반» w x) ∧ ¬ (Sym.evaluative2 "정당한 사유" "L001622.A80.P2" w x x))) ∧ ¬ («허가기간내귀국» w x x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 병역법 · L001622.A96 · 벌금 (필수, 법원)
 def A96.P1 : SanctionB :=

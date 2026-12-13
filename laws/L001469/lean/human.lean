@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001469
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3분의2이상» : World → Entity → Prop
-opaque «5년마다» : World → Entity → Prop
-opaque «5분의3이상» : World → Entity → Prop
 opaque «개선권고/1» : World → Entity → Prop
 opaque «개설계획예고/1» : World → Entity → Prop
 opaque «개설등록신청» : World → Entity → Prop
@@ -62,7 +58,6 @@ opaque «사용료등/1» : World → Entity → Prop
 opaque «산업» : World → Entity → Prop
 opaque «상가단지» : World → Entity → Prop
 opaque «상생협력» : World → Entity → Prop
-opaque «상속개시후6개월» : World → Entity → Entity → Prop
 opaque «서명/1» : World → Entity → Prop
 opaque «서비스» : World → Entity → Prop
 opaque «설비» : World → Entity → Prop
@@ -161,6 +156,15 @@ opaque «협조요청/1» : World → Entity → Prop
 opaque «회계감사/1» : World → Entity → Prop
 opaque «회계처리» : World → Entity → Prop
 opaque «효율적수립추진» : World → Entity → Entity → Entity → Prop
+
+opaque «□기준적용» : Quantity.Value → World → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□해당법인» : Quantity.Value → World → Entity → Prop
+opaque «보관기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «상속개시후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «요청접수후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «지정날부터□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -404,10 +408,6 @@ opaque «개설계획» : World → Entity → Prop
 
 opaque «개설지역시기» : World → Entity → Entity → Prop
 
-opaque «영업개시전60일» : World → Entity → Entity → Prop
-
-opaque «영업시작전30일» : World → Entity → Entity → Prop
-
 opaque «산업통상부령정함» : World → Entity → Entity → Prop
 def «산업통상부령정함».delegated : Delegated Unit :=
   { src := "L001469.A8_3", instrument := "산업통상부령", what := "예고의 방법 및 절차" }
@@ -419,8 +419,6 @@ opaque «협의완료» : World → Entity → Entity → Prop
 opaque «대규모점포등등록» : World → Entity → Prop
 
 opaque «허가등» : World → Entity → Entity → Prop
-
-opaque «제9조기준적용» : World → Entity → Prop
 
 opaque «성년» : World → Entity → Prop
 
@@ -595,8 +593,6 @@ opaque «계약체결일» : World → Entity → Entity → Prop
 opaque «금전» : World → Entity → Prop
 
 opaque «장부작성» : World → Entity → Entity → Prop
-
-opaque «보관기간5년» : World → Entity → Entity → Prop
 
 opaque «고유재산분리» : World → Entity → Entity → Prop
 
@@ -1033,8 +1029,6 @@ opaque «인허가협의요청» : World → Entity → Entity → Prop
 
 opaque «의견제출» : World → Entity → Entity → Prop
 
-opaque «요청접수후30일» : World → Entity → Entity → Prop
-
 opaque «행정기본법준용» : World → Entity → Entity → Prop
 
 opaque «지정받은센터» : World → Entity → Prop
@@ -1095,8 +1089,6 @@ opaque «대통령령사유» : World → Entity → Prop
 def «대통령령사유».delegated : Delegated Unit :=
   { src := "L001469.A33.P2.I4", instrument := "대통령령", what := "파산 등 사업추진 곤란 사유" }
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «집단설치촉진» : World → Entity → Entity → Prop
 
 opaque «효율배치» : World → Entity → Entity → Prop
@@ -1112,8 +1104,6 @@ def «산업통상부령요건».delegated : Delegated Unit :=
 opaque «시도지사추천» : World → Entity → Entity → Prop
 
 opaque «자금등지원사항» : World → Entity → Prop
-
-opaque «제29조제1항지정요건» : World → Entity → Prop
 
 opaque «공유» : World → Entity → Prop
 
@@ -1233,8 +1223,6 @@ opaque «판매사업중단권고» : World → Entity → Entity → Prop
 
 opaque «판매사업현황자료» : World → Entity → Entity → Prop
 
-opaque «제1항해당법인» : World → Entity → Prop
-
 opaque «유통부문» : World → Entity → Prop
 
 opaque «상거래이루어짐» : World → Entity → Entity → Prop
@@ -1280,8 +1268,6 @@ opaque «공무원» : World → Entity → Prop
 opaque «임원» : World → Entity → Prop
 
 opaque «직원» : World → Entity → Prop
-
-opaque «제129조적용» : World → Entity → Prop
 
 opaque «개설등록하려는자» : World → Entity → Prop
 
@@ -1681,7 +1667,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, e) => («산업통상부장관» w x)
     --| 조건: -
-    cond := fun w (x, e) => («5년마다» w x)
+    cond := fun w (x, e) => («□마다» (.period { years := 5 }) w x)
     --| 행위: 협의 (기관 x 와 기관 y 가 협의함), 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장), 유통산업발전기본계획 (x 는 5년마다 산업통상부장관이 세우는 유통산업발전기본계획)
     act := fun w (x, e) => (∃ e : Entity, ((«협의/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«관계중앙행정기관장» w auto3) ∧ Sym.«대상» w e auto3)) ∧ (∃ auto4 : Entity, ((«유통산업발전기본계획» w auto4) ∧ Sym.«내용» w e auto4)))) }
 
@@ -2118,7 +2104,7 @@ def A9.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제9조기준적용 (x 의 허가등 의제 기준 및 효과에 행정기본법 제24조·제26조가 적용됨)
-    act := fun w x => («제9조기준적용» w x) }
+    act := fun w x => («□기준적용» (.ref "L001469.A9") w x) }
 
 --| 유통산업발전법 · L001469.A10 · 규범 N1 (prohibition)
 --| 제1호 제2호 제3호 제4호 제5호 제6호를 선언적으로 묶음; 등록결격 는 전체 결격의 술어
@@ -2144,7 +2130,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, i, e) => ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)
     --| 면제: 법인결격 (x 가 제10조제6호(대표자 결격)에 해당하게 된 법인이다)
-    exempt := fun w (x, i, e) => ((«상속개시후6개월» w e e) ∧ («법인결격» w i)) }
+    exempt := fun w (x, i, e) => ((«상속개시후□» (.period { months := 6 }) w e e) ∧ («법인결격» w i)) }
 
 --| 유통산업발전법 · L001469.A11.P1 · 규범 N2 (obligation)
 --| 관련행정기관장 y 는 제9조제1항 관련 행정기관장으로 가정; 행정기관장 술어 미선언이라 관련사항(c,y) 를 prim 으로 둠
@@ -2170,7 +2156,7 @@ def A11.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: -
     act := fun w (x, i, a) => True
     --| 면제: -
-    exempt := fun w (x, i, a) => («상속개시후6개월» w a a) }
+    exempt := fun w (x, i, a) => («상속개시후□» (.period { months := 6 }) w a a) }
 
 --| 유통산업발전법 · L001469.A12.P1.I1 · 규범 N1 (power)
 def A12.N1 : NormB (Entity × Entity) :=
@@ -2361,7 +2347,7 @@ def A12_3.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 대규모점포등, 관리 (사건 e 에서 x 가 대규모점포등 c 를 관리한다)
     cond := fun w (x, e, c, k) => ((«계약체결» w e c) ∧ Sym.«행위자» w e x ∧ («대규모점포등» w k) ∧ («관리» w x k))
     --| 행위: 계약서공개 (사건 e 는 계약 c 의 계약서를 k 의 인터넷 홈페이지에 공개한 사건), 1개월이내 (계약체결일부터 1개월 이내에)
-    act := fun w (x, e, c, k) => (∃ f : Entity, ((«계약서공개/3» w f c k) ∧ Sym.«행위자» w f x ∧ (Sym.timely "계약체결일부터 1개월 이내에" "L001469.A12_3.P6" w e f))) }
+    act := fun w (x, e, c, k) => (∃ f : Entity, ((«계약서공개/3» w f c k) ∧ Sym.«행위자» w f x ∧ (Quantity.span .le ({ months := 1 }) w e f))) }
 
 --| 유통산업발전법 · L001469.A12_3.P6 · 규범 N7 (obligation)
 --| 제12조의4제3항제1호 정보는 제외하고 공개
@@ -2385,7 +2371,7 @@ def A12_4.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 금전 (x 는 금전)
     cond := fun w (x, c, k) => ((«금전» w c) ∧ («청구수령» w x c))
     --| 행위: 장부작성 (x 가 거래 내역 장부 c 를 월별로 작성한다), 보관기간5년 (x 가 장부 c 를 회계연도 종료일부터 5년간 보관한다)
-    act := fun w (x, c, k) => (∃ b : Entity, ((«장부작성/1» w b) ∧ Sym.«행위자» w b x ∧ («보관기간5년» w b k))) }
+    act := fun w (x, c, k) => (∃ b : Entity, ((«장부작성/1» w b) ∧ Sym.«행위자» w b x ∧ («보관기간□» (.period { years := 5 }) w b k))) }
 
 --| 유통산업발전법 · L001469.A12_4.P2 · 규범 N2 (obligation)
 --| 조건 직영자존재는 제12조제2항제1호 참조
@@ -2918,9 +2904,9 @@ def A18.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 조합원자격 (x 는 상점가진흥조합의 조합원이 될 수 있는 자격이 있는 자 (상점영업자이면서 중소기업자)), 상점가진흥조합 (x 는 상점가진흥조합)
     cond := fun w (c, x, d) => ((«조합원자격» w x) ∧ («상점가진흥조합» w c))
     --| 행위: 결성동의 (사건 d 에서 조합원 자격자 x 가 조합 결성에 동의한다), 동일업종비율기준초과 (조합원 자격자 중 같은 업종 경영자가 2분의 1 이상인 상태)
-    act := fun w (c, x, d) => (∃ d : Entity, ((«결성동의» w d x) ∧ ((¬ (OT.evaluative "같은 업종을 경영하는 자가 2분의 1 이상인 경우" "L001469.A18.P3" w c) → («3분의2이상» w d)) ∧ ((OT.evaluative "같은 업종을 경영하는 자가 2분의 1 이상인 경우" "L001469.A18.P3" w c) → («5분의3이상» w d)))))
+    act := fun w (c, x, d) => (∃ d : Entity, ((«결성동의» w d x) ∧ ((¬ (OT.evaluative "같은 업종을 경영하는 자가 2분의 1 이상인 경우" "L001469.A18.P3" w c) → (Quantity.denotes w d (.bound .ge (.ratio (mkRat 2 3))))) ∧ ((OT.evaluative "같은 업종을 경영하는 자가 2분의 1 이상인 경우" "L001469.A18.P3" w c) → (Quantity.denotes w d (.bound .ge (.ratio (mkRat 3 5))))))))
     --| 면제: 동일업종비율기준초과 (조합원 자격자 중 같은 업종 경영자가 2분의 1 이상인 상태)
-    exempt := fun w (c, x, d) => ((OT.evaluative "같은 업종을 경영하는 자가 2분의 1 이상인 경우" "L001469.A18.P3" w c) ∧ («5분의3이상» w d)) }
+    exempt := fun w (c, x, d) => ((OT.evaluative "같은 업종을 경영하는 자가 2분의 1 이상인 경우" "L001469.A18.P3" w c) ∧ (Quantity.denotes w d (.bound .ge (.ratio (mkRat 3 5))))) }
 
 --| 유통산업발전법 · L001469.A18.P4 · 규범 N4 (constitutive)
 def A18.N4 : NormB (Entity) :=
@@ -3307,7 +3293,7 @@ def A30.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 인허가협의요청 (사건 e 는 인ㆍ허가등의 협의 요청이다)
     cond := fun w (x, e, a) => ((«인허가협의요청» w e x) ∧ Sym.«대상» w e a)
     --| 행위: 의견제출 (사건 e 로 x 가 의견을 y 에 제출한다), 요청접수후30일 (사건 e 는 사건 a 로부터 30일 이내이다)
-    act := fun w (x, e, a) => (∃ f : Entity, ((«의견제출» w f x) ∧ Sym.«행위자» w f x ∧ («요청접수후30일» w f e))) }
+    act := fun w (x, e, a) => (∃ f : Entity, ((«의견제출» w f x) ∧ Sym.«행위자» w f x ∧ («요청접수후□» (.period { days := 30 }) w f e))) }
 
 --| 유통산업발전법 · L001469.A30.P3 · 규범 N3 (declaration)
 --| 선언적 준용; 제24조제4항 후단 제외
@@ -3365,7 +3351,7 @@ def A32.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신탁계약 (x 는 신탁계약), 신탁계약체결 (사건 e 로 x 가 신탁업자와 신탁계약 c 를 체결함)
     cond := fun w (x, e, c) => ((«신탁계약» w c) ∧ («신탁계약체결/1» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 제출 (사건 e 로 사본 c 를 기한 내에 제출함), 산업통상부장관 (x 는 산업통상부장관), 14일이내 (사건 a 에서 사건 e 까지 14일 이내)
-    act := fun w (x, e, c) => (∃ f : Entity, ((«제출/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto13 : Entity, ((«산업통상부장관» w auto13) ∧ Sym.«상대방» w f auto13)) ∧ Sym.«내용» w f c ∧ (Sym.timely "계약체결일부터 14일 이내에" "L001469.A32.P2" w e f))) }
+    act := fun w (x, e, c) => (∃ f : Entity, ((«제출/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto13 : Entity, ((«산업통상부장관» w auto13) ∧ Sym.«상대방» w f auto13)) ∧ Sym.«내용» w f c ∧ (Quantity.span .le ({ days := 14 }) w e f))) }
 
 --| 유통산업발전법 · L001469.A33.P1 · 규범 N1 (power)
 --| 산업통상부령에 따른 방법·절차는 위임 슬롯 참조
@@ -3387,7 +3373,7 @@ def A33.N2 : NormB (Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, i) => («산업통상부장관» w x)
     --| 조건: 공동집배송센터 (x 는 여러 유통사업자·제조업자가 공동 사용하도록 집배송시설 및 부대업무시설이 설치된 지역 및 시설물), 부정방법지정 (x 가 y 를 거짓이나 그 밖의 부정한 방법으로 지정받음), 제1호해당 (x 가 제1호(부정방법지정)에 해당), 지정날부터3년이내 (사건 a(지정)로부터 3년 이내), 정당사유없음 (x 에 정당한 사유가 없음), 시공 (x 를 시공함), 시정명령이행 (사람 x 가 시정명령 y 를 이행), 이행 (x 는 채무 y 의 이행 행위), 파산등사유 (x 는 파산 등 대통령령으로 정하는 사유), 정상사업추진곤란 (x 에 대해 정상적인 사업추진이 곤란하다고 인정됨)
-    cond := fun w (x, i) => (∃ a : Entity, (((«공동집배송센터» w i) ∧ (∃ j : Entity, ((«부정방법지정» w j i) ∧ («제1호해당» w j)))) ∨ ((Sym.evaluative2 "지정을 받은 날부터 3년 이내" "L001469.A33.P2.I2" w a i) ∧ (OT.evaluative "정당한 사유 없이" "L001469.A33.P2.I2" w a) ∧ («시공» w i)) ∨ (∃ f : Entity, ((«시정명령이행» w f i) ∧ ¬ («이행/1» w f))) ∨ ((«파산등사유» w i) ∧ (OT.evaluative "정상적인 사업추진이 곤란하다고 인정되는 경우" "L001469.A33.P2.I4" w i))))
+    cond := fun w (x, i) => (∃ a : Entity, (((«공동집배송센터» w i) ∧ (∃ j : Entity, ((«부정방법지정» w j i) ∧ («□해당» (.ref "L001469.A33.P2.I1") w j)))) ∨ ((«지정날부터□» (.bound .le (.period { years := 3 })) w a i) ∧ (OT.evaluative "정당한 사유 없이" "L001469.A33.P2.I2" w a) ∧ («시공» w i)) ∨ (∃ f : Entity, ((«시정명령이행» w f i) ∧ ¬ («이행/1» w f))) ∨ ((«파산등사유» w i) ∧ (OT.evaluative "정상적인 사업추진이 곤란하다고 인정되는 경우" "L001469.A33.P2.I4" w i))))
     --| 행위: 지정취소 (사건 e 에서 행위자 x 가 개체 y(공동집배송센터의 지정)를 취소)
     act := fun w (x, i) => (∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: -
@@ -3556,7 +3542,7 @@ def A36.N5 : NormB (Entity × Entity) :=
     --| 조건: 위원 (y 는 위원회 x 의 위원), 공무원아닌위원 (x 는 공무원이 아닌 위원)
     cond := fun w (u, y) => ((«위원» w u y) ∧ («공무원아닌위원» w y))
     --| 행위: 임기 (위원 y 의 임기가 기간 z 이다 (공무원 아닌 위원은 2년))
-    act := fun w (u, y) => (∃ auto18 : Entity, ((«2년» w auto18) ∧ («임기» w u y auto18))) }
+    act := fun w (u, y) => (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.period { years := 2 })) ∧ («임기» w u y auto18))) }
 
 --| 유통산업발전법 · L001469.A37.P1 · 규범 N1 (permission)
 def A37.N1 : NormB (Entity × Entity) :=
@@ -3685,7 +3671,7 @@ def A39.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 제시 (e 는 위원회가 조정안 c 를 당사자 y 에게 제시한 사건)
     cond := fun w (x, i, e0, e) => ((«제시/1» w e0) ∧ Sym.«상대방» w e0 x ∧ Sym.«내용» w e0 i)
     --| 행위: 수락통보 (e 는 당사자가 조정안 수락 여부를 위원회에 통보한 사건), 위원회 (x 는 분쟁조정을 하는 위원회), 15일이내 (15일 이내)
-    act := fun w (x, i, e0, e) => (∃ e : Entity, ((«수락통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto22 : Entity, ((«위원회» w auto22) ∧ Sym.«상대방» w e auto22)) ∧ Sym.«내용» w e i ∧ (Sym.timely "15일 이내" "L001469.A39.P2" w e0 e))) }
+    act := fun w (x, i, e0, e) => (∃ e : Entity, ((«수락통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto22 : Entity, ((«위원회» w auto22) ∧ Sym.«상대방» w e auto22)) ∧ Sym.«내용» w e i ∧ (Quantity.span .le ({ days := 15 }) w e0 e))) }
 
 --| 유통산업발전법 · L001469.A39.P3 · 규범 N3 (obligation)
 --| 병렬 1/2
@@ -3766,7 +3752,7 @@ def A42.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 지방자치단체의장 (x 는 지방자치단체의 장)
     subject := fun w (x, y, c, e) => («지방자치단체의장» w x)
     --| 조건: 제1항해당법인 (x 는 제42조제1항에 해당하는 비영리법인이다)
-    cond := fun w (x, y, c, e) => («제1항해당법인» w y)
+    cond := fun w (x, y, c, e) => («□해당법인» (.ref "L001469.A42.P1") w y)
     --| 행위: 판매사업현황자료 (자료 c 는 비영리법인 y 의 판매사업에 관한 현황 등이다)
     act := fun w (x, y, c, e) => ((«판매사업현황자료» w c y) ∧ («요청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c) }
 
@@ -4139,7 +4125,8 @@ def A49.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A22.N1 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 유통산업발전법 · L001469.A49.P2.I1 · 형벌 (필수, 법원)
 def A49.P2.I1 : SanctionB :=
@@ -4149,7 +4136,8 @@ def A49.P2.I1 : SanctionB :=
     --| 부과 요건: 등록누락개설 (x 가 등록 없이 또는 부정한 방법으로 대규모점포등 i 를 개설한다)
     trigger := fun w x => (∃ i : Entity, («등록누락개설» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 유통산업발전법 · L001469.A49.P2.I2 · 형벌 (필수, 법원)
 def A49.P2.I2 : SanctionB :=
@@ -4159,7 +4147,8 @@ def A49.P2.I2 : SanctionB :=
     --| 부과 요건: 업무수행신고누락 (x 가 신고 없이 또는 부정한 방법으로 대규모점포등개설자 업무를 수행한다)
     trigger := fun w x => (∃ i : Entity, («업무수행신고누락» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 유통산업발전법 · L001469.A49.P3 · 형벌 (필수, 법원)
 def A49.P3 : SanctionB :=
@@ -4169,7 +4158,8 @@ def A49.P3 : SanctionB :=
     --| 부과 요건: 보관의무위반 (x 가 유통표준전자문서 i 를 보관기간 동안 보관하지 아니한다)
     trigger := fun w x => (∃ i : Entity, («보관의무위반» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 유통산업발전법 · L001469 · 간주 «허가등을 받은 것»
 def A9.P1 : Deeming :=

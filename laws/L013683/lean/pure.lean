@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013683
 open Lawlean Lawlean.Sym
 
-opaque T1nyeon : World → Entity → Prop
-opaque T3nyeon : World → Entity → Prop
 opaque Geojitbujeonginjeung1 : World → Entity → Prop
 opaque Geojitbujeongjijeong : World → Entity → Prop
 opaque Geomto1 : World → Entity → Prop
@@ -126,6 +124,8 @@ opaque Hyeopui1 : World → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
 opaque Honhappanmae1 : World → Entity → Prop
 opaque Hoesudaesangjageum : World → Entity → Prop
+
+opaque JijeongchwisohuQGyeonggwa : Quantity.Value → World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -768,8 +768,6 @@ opaque Usususansikpumdeunginjeunggigwan : World → Entity → Prop
 opaque Inryeoksiseolgubi : World → Entity → Prop
 
 opaque Jijeongsincheong : World → Entity → Entity → Prop
-
-opaque Jijeongchwisohu2nyeongyeonggwa : World → Entity → Prop
 
 opaque Yuhyogigan : World → Entity → Entity → Prop
 
@@ -1858,9 +1856,9 @@ def A31.N2 : NormB (Entity × Entity) :=
   { src := "L013683.A31.P2"
     kind := .obligation
     subject := fun w (x, e) => (∃ b : Entity, ((Usususansikpumdeunginjeunggigwan w b) ∧ (Jijeongbateuryeoneunja w x b)))
-    cond := fun w (x, e) => ¬ (Jijeongchwisohu2nyeongyeonggwa w x)
+    cond := fun w (x, e) => ¬ (JijeongchwisohuQGyeonggwa (.period { years := 2 }) w x)
     act := fun w (x, e) => (∃ e : Entity, ((Jijeongsincheong1 w e) ∧ Sym.Actor w e x ∧ (∃ auto13 : Entity, ((Haeyangsusanbujanggwan w auto13) ∧ Sym.Recipient w e auto13))))
-    exempt := fun w (x, e) => (Jijeongchwisohu2nyeongyeonggwa w x) }
+    exempt := fun w (x, e) => (JijeongchwisohuQGyeonggwa (.period { years := 2 }) w x) }
 
 def A31.N3 : NormB (Entity) :=
   { src := "L013683.A31.P3"
@@ -2167,14 +2165,14 @@ def A45.P1 : SanctionB :=
   { src := "L013683", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A33.N1 w (x, i)))
-    capOk := fun w x m => ((∃ auto18 : Entity, ((T3nyeon w auto18) ∧ (Jingyeokhyeong w auto18))) → m ≤ 3000000)
+    capOk := fun w x m => ((∃ auto18 : Entity, ((Quantity.denotes w auto18 (.period { years := 3 })) ∧ (Jingyeokhyeong w auto18))) → m ≤ 3000000)
     violates := [] }
 
 def A45.P2 : SanctionB :=
   { src := "L013683", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A31.N1 w (x, i)))
-    capOk := fun w x m => ((∃ auto19 : Entity, ((T1nyeon w auto19) ∧ (Jingyeokhyeong w auto19))) → m ≤ 10000000)
+    capOk := fun w x m => ((∃ auto19 : Entity, ((Quantity.denotes w auto19 (.period { years := 1 })) ∧ (Jingyeokhyeong w auto19))) → m ≤ 10000000)
     violates := [] }
 
 def A46.N1_2 : SanctionB :=

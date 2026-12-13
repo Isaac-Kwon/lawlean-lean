@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014518
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «결산서작성/1» : World → Entity → Prop
 opaque «결산서제출/1» : World → Entity → Prop
@@ -36,7 +34,6 @@ opaque «작성/1» : World → Entity → Prop
 opaque «전대» : World → Entity → Prop
 opaque «전대받은자» : World → Entity → Prop
 opaque «전대받음» : World → Entity → Entity → Prop
-opaque «제7조사업필요자금» : World → Entity → Prop
 opaque «지도감독/3» : World → Entity → Entity → Entity → Prop
 opaque «직원/1» : World → Entity → Prop
 opaque «징수/1» : World → Entity → Prop
@@ -46,6 +43,9 @@ opaque «축조/1» : World → Entity → Prop
 opaque «토지등» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «회의» : World → Entity → Prop
+
+opaque «□사업필요자금» : Quantity.Value → World → Entity → Prop
+opaque «다음사업연도□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «설립» : World → Entity → Entity → Prop
 
@@ -981,7 +981,7 @@ def A22.N2 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 사업연도 (x 는 공단의 사업연도), 세입세출결산서 (x 는 세입ㆍ세출결산서), 결산서작성 (사건 e 로 개체 c(세입ㆍ세출결산서) 를 작성함)
     cond := fun w (x, c, y, e, k, b) => ((«사업연도» w c) ∧ («세입세출결산서» w k) ∧ («결산서작성» w e k) ∧ Sym.«행위자» w e x)
     --| 행위: 회계감사선정 (사건 e 로 개체 y(공인회계사 또는 회계법인) 를 회계감사인으로 선정함), 감사원규칙방식, 공인회계사 (x 는 공인회계사), 회계법인 (x 는 「공인회계사법」 제23조에 따라 설립된 회계법인), 회계감사 (x 는 회계감사), 결산서제출 (사건 e 로 개체 c(결산서) 를 개체 y(국토교통부장관) 에게 제출함, 기한 b), 다음사업연도2월말 (다음 사업연도 2월 말일까지)
-    act := fun w (x, c, y, e, k, b) => (∃ z : Entity, ((«회계감사선정» w z y) ∧ («감사원규칙방식» w z) ∧ Sym.«행위자» w z x ∧ ((«공인회계사» w y) ∨ («회계법인» w y)) ∧ (∃ f : Entity, ((«회계감사» w f) ∧ Sym.«상대방» w f x ∧ Sym.«대상» w f k ∧ (∃ g : Entity, ((«결산서제출/1» w g) ∧ Sym.«행위자» w g x ∧ Sym.«대상» w g k ∧ Sym.«상대방» w g y ∧ (Sym.evaluative2 "다음 사업연도 2월 말일까지" "L014518.A22" w g c))))))) }
+    act := fun w (x, c, y, e, k, b) => (∃ z : Entity, ((«회계감사선정» w z y) ∧ («감사원규칙방식» w z) ∧ Sym.«행위자» w z x ∧ ((«공인회계사» w y) ∨ («회계법인» w y)) ∧ (∃ f : Entity, ((«회계감사» w f) ∧ Sym.«상대방» w f x ∧ Sym.«대상» w f k ∧ (∃ g : Entity, ((«결산서제출/1» w g) ∧ Sym.«행위자» w g x ∧ Sym.«대상» w g k ∧ Sym.«상대방» w g y ∧ («다음사업연도□» (.dayOfYear 2 0) w g c))))))) }
 
 --| 가덕도신공항건설공단법 · L014518.A23 · 규범 N1 (declaration)
 --| 공단의 사업연도는 정부의 회계연도에 따른다 — 선언적 규정; 공단 정의어(L014518.A3) 사용
@@ -1091,7 +1091,7 @@ def A28.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공단 (x 는 가덕도신공항건설공단)
     subject := fun w (x, f, c) => («공단» w x)
     --| 조건: 자금조달목적 (채권 c 발행이 자금 f 를 조달하기 위한 것이다 (제7조 사업에 필요한 자금))
-    cond := fun w (x, f, c) => ((«제7조사업필요자금» w f) ∧ («자금조달목적» w c f))
+    cond := fun w (x, f, c) => ((«□사업필요자금» (.ref "L014518.A7") w f) ∧ («자금조달목적» w c f))
     --| 행위: 채권발행가능 (x 가 사건 e 에서 채권 c 를 발행할 수 있다)
     act := fun w (x, f, c) => (∃ e : Entity, ((«채권발행가능» w x c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -1149,7 +1149,7 @@ def A28.N6 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (c, a) => («상환일» w a)
     --| 행위: 채권소멸시효기산 (채권 c 의 소멸시효는 사건 a(상환일)부터 기산한다), 원금소멸시효 (채권 c 의 원금 소멸시효는 5년 경과로 완성한다), 이자소멸시효 (채권 c 의 이자 소멸시효는 2년 경과로 완성한다)
-    act := fun w (c, a) => ((«채권소멸시효기산» w a c) ∧ (∃ auto2 : Entity, ((«5년» w auto2) ∧ («원금소멸시효» w c auto2))) ∧ (∃ auto3 : Entity, ((«2년» w auto3) ∧ («이자소멸시효» w c auto3)))) }
+    act := fun w (c, a) => ((«채권소멸시효기산» w a c) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 5 })) ∧ («원금소멸시효» w c auto2))) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 2 })) ∧ («이자소멸시효» w c auto3)))) }
 
 --| 가덕도신공항건설공단법 · L014518.A29 · 규범 N1 (obligation)
 --| 각 호의 순서 (이월결손금 보전 → 100분의 90 시설준비금 적립 → 국고 납입)는 순서준수 술어로 표시, 별도 norms 아님
@@ -1277,7 +1277,8 @@ def A38.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ n : Entity, (Sym.NormB.violatedBy A34.N1 w (x, n)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 가덕도신공항건설공단법 · L014518.A36 · 간주 «공무원»
 def A36 : Deeming :=

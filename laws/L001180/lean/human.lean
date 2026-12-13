@@ -7,6 +7,8 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001180
 open Lawlean Lawlean.Sym
 
+opaque «총톤수□» : Quantity.Value → World → Entity → Prop
+
 opaque «선박» : World → Entity → Prop
 
 opaque «적용대상» : World → Entity → Prop
@@ -16,10 +18,6 @@ opaque «기선» : World → Entity → Prop
 opaque «범선» : World → Entity → Prop
 
 opaque «부선» : World → Entity → Prop
-
-opaque «총톤수20톤이상» : World → Entity → Prop
-
-opaque «총톤수100톤이상» : World → Entity → Prop
 
 opaque «선박계류용부선» : World → Entity → Prop
 
@@ -77,7 +75,7 @@ def A2.N1 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 기선 (x 는 기선(機船)이다), 총톤수20톤이상 (x 의 총톤수가 20톤 이상이다), 범선 (x 는 범선(帆船)이다), 부선 (x 는 부선(艀船)이다), 총톤수100톤이상 (x 의 총톤수가 100톤 이상이다)
-    cond := fun w x => (((«기선» w x) ∧ («총톤수20톤이상» w x)) ∨ ((«범선» w x) ∧ («총톤수20톤이상» w x)) ∨ ((«부선» w x) ∧ («총톤수100톤이상» w x)))
+    cond := fun w x => (((«기선» w x) ∧ («총톤수□» (.bound .ge (.amount (mkRat 20 1) "t")) w x)) ∨ ((«범선» w x) ∧ («총톤수□» (.bound .ge (.amount (mkRat 20 1) "t")) w x)) ∨ ((«부선» w x) ∧ («총톤수□» (.bound .ge (.amount (mkRat 100 1) "t")) w x)))
     --| 행위: 적용대상 (x 는 이 법의 적용을 받는 선박이다)
     act := fun w x => («적용대상» w x)
     --| 면제: 부선 (x 는 부선(艀船)이다), 선박계류용부선 (x 는 「선박법」 제26조제4호 본문에 따른 부선이다)

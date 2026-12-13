@@ -1,0 +1,147 @@
+{
+ "counts": {
+  "ordinal": 9,
+  "typed": 4,
+  "typed_denotes": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10년",
+   "owner": "def:구분시효",
+   "src": "L001351.A29.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "def:구분시효",
+   "src": "L001351.A29.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "def:구분시효",
+   "src": "L001351.A29.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5급이상직원",
+   "owner": "A7.N1",
+   "src": "L001351.A7.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "6급이하직원",
+   "owner": "A7.N2",
+   "src": "L001351.A7.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "6급직원",
+   "owner": "A10.N1",
+   "src": "L001351.A10.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "5급직원승진임용",
+   "owner": "A10.N1",
+   "src": "L001351.A10.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1급직원",
+   "owner": "A19.N1",
+   "src": "L001351.A19",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "국가정보원2급이상직원",
+   "owner": "A21_2.N3",
+   "src": "L001351.A21_2.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항제2호",
+   "owner": "A22.N1",
+   "src": "L001351.A22.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001351.A22.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1급직원강등처분",
+   "owner": "A22.N2",
+   "src": "L001351.A22.P2.I1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1급직원강등처분",
+   "owner": "A22.N2",
+   "src": "L001351.A22.P2.I1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "3급이상직원",
+   "owner": "A26.N1",
+   "src": "L001351.A26",
+   "status": "ordinal"
+  }
+ ]
+}

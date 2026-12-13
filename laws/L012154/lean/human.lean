@@ -59,7 +59,6 @@ opaque «자치구구청장» : World → Entity → Prop
 opaque «적합인정/1» : World → Entity → Prop
 opaque «정주여건» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제23조제2항정보» : World → Entity → Prop
 opaque «제출/2» : World → Entity → Entity → Prop
 opaque «조건불리지역직접지불금» : World → Entity → Prop
 opaque «조달/1» : World → Entity → Prop
@@ -81,6 +80,10 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «확인조사필요» : World → Entity → Prop
 opaque «힘씀/1» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□정보» : Quantity.Value → World → Entity → Prop
+opaque «근로일수합□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -450,8 +453,6 @@ opaque «어선소유자» : World → Entity → Prop
 
 opaque «고용관계유지» : World → Entity → Entity → Prop
 
-opaque «근로일수합60일이상» : World → Entity → Entity → Prop
-
 opaque «가족어선원» : World → Entity → Prop
 
 opaque «어업외종합소득금액미만» : World → Entity → Prop
@@ -555,8 +556,6 @@ opaque «부당이득금» : World → Entity → Entity → Prop
 opaque «환수» : World → Entity → Prop
 
 opaque «제재부가금» : World → Entity → Entity → Prop
-
-opaque «제1항사유» : World → Entity → Prop
 
 opaque «징수» : World → Entity → Prop
 
@@ -745,8 +744,6 @@ opaque «내용거짓» : World → Entity → Prop
 opaque «거짓알고증명» : World → Entity → Entity → Prop
 
 opaque «제공누설» : World → Entity → Entity → Prop
-
-opaque «제24조제2항위반» : World → Entity → Prop
 
 opaque «대리인» : World → Entity → Entity → Prop
 
@@ -1426,7 +1423,7 @@ def A18_4.N1 : NormB (Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, y) => («해양수산부장관» w x)
     --| 조건: 어선원 (x 는 임금을 받을 목적으로 어선에서 근로를 제공하기 위해 고용된 사람), 대한민국국적 (x 는 대한민국 국적을 가진 사람), 어선소유자 (x 는 어선의 소유자 (어선원을 고용하여 임금을 지급하거나 직접 어업을 하는 자)), 고용관계유지 (x 와 y 가 1년 중 6개월 이상 고용관계를 유지), 근로일수합60일이상 (x 가 해당 어선에 승선하여 1년 중 근로를 제공한 날의 합이 60일 이상), 가족어선원 (x 는 어선소유자의 배우자·직계존속비속으로 그 어선에서 근로를 제공하는 사람), 어업외종합소득금액미만, 세대구성원어업외소득합미만
-    cond := fun w (x, y) => ((«어선원» w y) ∧ («대한민국국적» w y) ∧ (∃ s : Entity, ((«어선소유자» w s) ∧ («고용관계유지» w s y))) ∧ («근로일수합60일이상» w y y) ∧ ¬ («가족어선원» w y) ∧ («어업외종합소득금액미만» w y) ∧ («세대구성원어업외소득합미만» w y))
+    cond := fun w (x, y) => ((«어선원» w y) ∧ («대한민국국적» w y) ∧ (∃ s : Entity, ((«어선소유자» w s) ∧ («고용관계유지» w s y))) ∧ («근로일수합□» (.bound .ge (.period { days := 60 })) w y y) ∧ ¬ («가족어선원» w y) ∧ («어업외종합소득금액미만» w y) ∧ («세대구성원어업외소득합미만» w y))
     --| 행위: 직접지불금지급 (사건 e 로 해양수산부장관 x 가 사람 y 에게 어선원 직접지불금 c 를 지급)
     act := fun w (x, y) => (∃ e c : Entity, («직접지불금지급/4» w e x y c)) }
 
@@ -1608,7 +1605,7 @@ def A22.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, i, k, a) => («해양수산부장관» w x)
     --| 조건: 제1항사유 (제21조제1항제1호 또는 제2호의 사유), 지급 (사건 e 로 금액 c 를 지급함)
-    cond := fun w (x, i, k, a) => ((«제1항사유» w i) ∧ («지급» w x i))
+    cond := fun w (x, i, k, a) => ((«□사유» (.ref "L012154.A22.P1") w i) ∧ («지급» w x i))
     --| 행위: 징수 (e 는 부당이득금 또는 제재부가금을 징수하는 행위), 제재부가금 (c 는 이미 지급한 금액의 5배 이내의 제재부가금)
     act := fun w (x, i, k, a) => (∃ e c : Entity, ((«징수» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («제재부가금» w c i))) }
 
@@ -1751,11 +1748,11 @@ def A24.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공익직접지불금수령자 (x 는 공익직접지불금을 지급받으려는 자)
     subject := fun w (x, i, e) => («공익직접지불금수령자» w x)
     --| 조건: 직무정보 (i 는 사람 x 가 직무상 알게 된 정보), 공개정보 (c 는 제24조제1항에 따라 공개한 정보)
-    cond := fun w (x, i, e) => ((«직무정보» w x i) ∧ ¬ («공개정보» w i) ∧ ¬ («제23조제2항정보» w i))
+    cond := fun w (x, i, e) => ((«직무정보» w x i) ∧ ¬ («공개정보» w i) ∧ ¬ («□정보» (.ref "L012154.A23.P2") w i))
     --| 행위: -
     act := fun w (x, i, e) => (∃ e : Entity, ((«누설» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 공개정보 (c 는 제24조제1항에 따라 공개한 정보)
-    exempt := fun w (x, i, e) => ((«공개정보» w i) ∨ («제23조제2항정보» w i)) }
+    exempt := fun w (x, i, e) => ((«공개정보» w i) ∨ («□정보» (.ref "L012154.A23.P2") w i)) }
 
 --| 수산업ㆍ어촌 공익기능 증진을 위한 직접지불제도 운영에 관한 법률 · L012154.A24.P3 · 규범 N5 (obligation)
 --| 이의신청자에게 결과 통보

@@ -1,0 +1,43 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항사업",
+   "owner": "A30.N2",
+   "src": "L012311.A30.P2",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012311.A30.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수산물유통납입금2",
+   "owner": "A47.N1",
+   "src": "L012311.A47.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수산물유통납입금3",
+   "owner": "A47.N1",
+   "src": "L012311.A47.P1",
+   "status": "index"
+  }
+ ]
+}

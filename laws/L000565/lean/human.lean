@@ -26,6 +26,8 @@ opaque «지급청구/3» : World → Entity → Entity → Entity → Prop
 opaque «필요» : World → Entity → Prop
 opaque «협의» : World → Entity → Prop
 
+opaque «□발행» : Quantity.Value → World → Entity → Prop
+
 opaque «국채법목적» : World → Entity → Prop
 
 opaque «국채시장관리» : World → Entity → Prop
@@ -148,8 +150,6 @@ opaque «권리소멸» : World → Entity → Prop
 
 opaque «업무수행» : World → Entity → Entity → Prop
 
-opaque «제5조발행» : World → Entity → Prop
-
 opaque «전산등록» : World → Entity → Entity → Prop
 
 opaque «원금상환» : World → Entity → Prop
@@ -210,13 +210,7 @@ opaque «소멸» : World → Entity → Entity → Prop
 
 opaque «시효완성» : World → Entity → Prop
 
-opaque «5년» : World → Entity → Prop
-
-opaque «3년» : World → Entity → Prop
-
 opaque «기간내» : World → Entity → Entity → Prop
-
-opaque «1년이내» : World → Entity → Prop
 
 opaque «국채사무» : World → Entity → Prop
 
@@ -442,9 +436,9 @@ def A8.N1 : NormB (Entity × Entity) :=
   { src := "L000565.A8.P1"
     kind := .declaration
     --| 주체: 제5조발행 (x 는 제5조에 따라 발행된 국채)
-    subject := fun w (x, i) => («제5조발행» w i)
+    subject := fun w (x, i) => («□발행» (.ref "L000565.A5") w i)
     --| 조건: 제5조발행 (x 는 제5조에 따라 발행된 국채)
-    cond := fun w (x, i) => («제5조발행» w i)
+    cond := fun w (x, i) => («□발행» (.ref "L000565.A5") w i)
     --| 행위: 전산등록 (사건 e 로 국채 c 가 전산정보처리조직을 이용하여 전자적 방식으로 등록됨), 증권 (x 는 증권(국채 증서))
     act := fun w (x, i) => (∃ e : Entity, ((«전산등록» w e i) ∧ ¬ («증권» w i)))
     --| 면제: 비상사태 (전시ㆍ사변이나 이에 준하는 국가비상사태 등의 경우), 증권 (x 는 증권(국채 증서))
@@ -524,7 +518,7 @@ def A14.N1 : NormB (Entity × Entity) :=
     --| 행위: 소멸 (권리 y 가 사건 e 의 시효완성으로 소멸함)
     act := fun w (x, y) => («소멸» w x x)
     --| 면제: 정기이자 (x 는 1년 이내의 기간에 정기적으로 지급되는 이자), 1년이내 (x 는 1년 이내의 기간)
-    exempt := fun w (x, y) => ((«정기이자» w y) ∧ («1년이내» w y)) }
+    exempt := fun w (x, y) => ((«정기이자» w y) ∧ (Quantity.denotes w y (.bound .le (.period { years := 1 })))) }
 
 --| 국채법 · L000565.A15.P1 · 규범 N1 (power)
 --| 개인투자용국채 사무는 전자등록기관에 한정; 나머지는 한국은행

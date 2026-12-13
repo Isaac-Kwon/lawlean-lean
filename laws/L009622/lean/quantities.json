@@ -1,0 +1,67 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 2,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "5월이내",
+   "owner": "A9.N1",
+   "src": "L009622.A9",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 5,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "지급신청후5월경과",
+   "owner": "A15.N1",
+   "src": "L009622.A15.P1",
+   "status": "typed",
+   "stem": "지급신청후□경과",
+   "values": [
+    {
+     "months": 5,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "송달후60일이내",
+   "owner": "A15.N2",
+   "src": "L009622.A15.P2",
+   "status": "typed",
+   "stem": "송달후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

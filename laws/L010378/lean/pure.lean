@@ -30,6 +30,8 @@ opaque Jiphaengbeopwon : World → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
 opaque Hoesuija3 : World → Entity → Entity → Entity → Prop
 
+opaque QSeoryu : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeokdalseong : World → Entity → Prop
 
 opaque Jeomyu : World → Entity → Entity → Prop
@@ -284,8 +286,6 @@ opaque Seoryujechul : World → Entity → Entity → Prop
 
 opaque Geojit : World → Entity → Prop
 
-opaque Je6jo2hangseoryu : World → Entity → Prop
-
 def Budoimdaejutaek : World → Entity → Prop :=
   fun w x => ((Imdaejutaek w x) ∧ (Budo w x))
 
@@ -514,9 +514,10 @@ def A16.N2 : NormB (Entity) :=
 def A17 : SanctionB :=
   { src := "L010378.A17", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∃ b : Entity, ((Imdaesaeopja w b) ∧ Sym.Actor w b x))
-    trigger := fun w x => (∃ e i : Entity, ((Seoryujakseong w x i) ∧ (Geojit w e) ∧ (Je6jo2hangseoryu w i) ∧ (Seoryujechul w x i) ∧ Sym.Actor w e x ∧ Sym.Object w e i))
+    trigger := fun w x => (∃ e i : Entity, ((Seoryujakseong w x i) ∧ (Geojit w e) ∧ (QSeoryu (.ref "L010378.A6.P2") w i) ∧ (Seoryujechul w x i) ∧ Sym.Actor w e x ∧ Sym.Object w e i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A12.N1_2 : Deeming :=
   { src := "L010378"

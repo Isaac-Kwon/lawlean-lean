@@ -8,7 +8,6 @@ namespace Lawlean.Sym.L012804
 open Lawlean Lawlean.Sym
 
 opaque «10억» : World → Entity → Prop
-opaque «1개월이상» : World → Entity → Prop
 opaque «가습기살균제건강피해손해배상청구권확정목적» : World → Entity → Entity → Prop
 opaque «가습기살균제노출확인자» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
@@ -53,7 +52,6 @@ opaque «사용» : World → Entity → Prop
 opaque «설립/1» : World → Entity → Prop
 opaque «손해배상금수령희망자» : World → Entity → Prop
 opaque «손해배상청구받음» : World → Entity → Prop
-opaque «시행후6개월이내/1» : World → Entity → Prop
 opaque «실시» : World → Entity → Prop
 opaque «심의» : World → Entity → Entity → Prop
 opaque «연대납부책임/1» : World → Entity → Prop
@@ -108,6 +106,9 @@ opaque «현저곤란» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «환수» : World → Entity → Entity → Prop
+
+opaque «시행후□» : Quantity.Value → World → Entity → Prop
+opaque «연□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «독성판명» : World → Entity → Prop
 
@@ -1153,7 +1154,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, a) => («손해배상금수령희망자» w x)
     --| 행위: 신청서 (x 는 심의위원회에 서면으로 제출하는 신청서), 심의위원회 (x 는 심의위원회), 시행후6개월이내 (사건 a 가 이 법 시행 후 6개월 이내에 있다)
-    act := fun w (x, e, a) => (∃ e : Entity, ((«신청서» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«심의위원회» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ («시행후6개월이내/1» w a)))
+    act := fun w (x, e, a) => (∃ e : Entity, ((«신청서» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«심의위원회» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ («시행후□» (.bound .le (.period { months := 6 })) w a)))
     --| 대체 이행: 국외거주특별사유 (x 에게 기간 내 신청을 불가능하게 한 특별한 사유 k), 사유해소 (사건 k 의 사유가 해소되었다), 사유해소일이내 (사건 a 가 사유 해소일로부터 6개월 이내에 있다)
     alt := fun w (x, e, a) => (∃ k : Entity, ((Sym.evaluative2 "일정 기간 이상 국외에 거주하는 등 특별한 사유" "L012804.A12.P2" w x k) ∧ («사유해소» w k) ∧ (Sym.timely "사유가 해소된 날부터 6개월 이내" "L012804.A12.P2" w a k))) }
 
@@ -1419,7 +1420,7 @@ def A24.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 피해자고용 (x 가 피해자 y 를 고용하고 있음), 피해자 (x 는 범죄·불법행위 y 의 피해자), 치료휴가신청 (사건 e 에서 x 가 치료휴가를 신청함, 대상 i), 치료목적휴가 (휴가 i 는 피해자 k 가 가습기살균제 건강피해를 치료하기 위한 것)
     cond := fun w (x, y, e, i) => ((«피해자고용» w x y) ∧ («피해자/1» w y) ∧ (∃ s : Entity, ((«치료휴가신청» w s y) ∧ Sym.«행위자» w s y ∧ Sym.«대상» w s i ∧ («치료목적휴가» w i y))))
     --| 행위: 치료휴가부여 (사건 e 에서 x 가 y 에게 치료휴가를 줌), 연12일이내 (사건 a 가 사건 e 에 대해 연 12일 이내에 있음)
-    act := fun w (x, y, e, i) => (∃ e : Entity, ((«치료휴가부여/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Sym.timely "연 12일 이내" "L012804.A24" w e e))) }
+    act := fun w (x, y, e, i) => (∃ e : Entity, ((«치료휴가부여/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («연□» (.bound .le (.period { days := 12 })) w e e))) }
 
 --| 가습기살균제 피해구제 및 지원을 위한 특별법 · L012804.A25.P1 · 규범 N1 (obligation)
 def A25.N1 : NormB (Entity × Entity × Entity) :=
@@ -1797,7 +1798,7 @@ def A37.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공표대상사업자 (x 는 명단공표 대상 사업자)
     cond := fun w (x, z, c) => («공표대상사업자» w z)
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 소명기회 (x 에게 주어진 소명 기회 c)
-    act := fun w (x, z, c) => (∃ c : Entity, ((«기간» w c) ∧ («소명기회» w c z) ∧ (∃ auto15 : Entity, ((«1개월이상» w auto15) ∧ («기간길이» w c auto15))))) }
+    act := fun w (x, z, c) => (∃ c : Entity, ((«기간» w c) ∧ («소명기회» w c z) ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.bound .ge (.period { months := 1 }))) ∧ («기간길이» w c auto15))))) }
 
 --| 가습기살균제 피해구제 및 지원을 위한 특별법 · L012804.A38.P1.I1 · 규범 N1 (power)
 --| 관계 기관 포함 사업자등 대상 제출 요청 권한

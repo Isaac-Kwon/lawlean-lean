@@ -1,0 +1,146 @@
+{
+ "counts": {
+  "typed": 8,
+  "typed_denotes": 2,
+  "typed_generic": 5,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "5년주기",
+   "owner": "A5.N1",
+   "src": "L013784.A5.P1",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1개월이내",
+   "owner": "A12.N3",
+   "src": "L013784.A12.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "7일",
+   "owner": "A12.N3",
+   "src": "L013784.A12.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "1년후",
+   "owner": "A15.N1",
+   "src": "L013784.A15.P1",
+   "status": "typed",
+   "stem": "□후",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "정지횟수3회",
+   "owner": "A21.N6",
+   "src": "L013784.A21.P5",
+   "status": "typed",
+   "stem": "정지횟수□",
+   "values": [
+    {
+     "n": 3,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "정지횟수3회",
+   "owner": "A21.N7",
+   "src": "L013784.A21.P5",
+   "status": "typed",
+   "stem": "정지횟수□",
+   "values": [
+    {
+     "n": 3,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항책임",
+   "owner": "A28.N3",
+   "src": "L013784.A28.P3",
+   "status": "typed",
+   "stem": "□책임",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013784.A28.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항책임",
+   "owner": "A28.N3",
+   "src": "L013784.A28.P3",
+   "status": "typed",
+   "stem": "□책임",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013784.A28.P2"
+    }
+   ]
+  }
+ ]
+}

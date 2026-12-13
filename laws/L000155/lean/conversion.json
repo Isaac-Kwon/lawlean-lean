@@ -1,10 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T1hoeyongbongtupanmae",
-   "term": "<<1회용봉투판매>>"
-  },
-  {
    "ident": "T1hoeyongkeoppanmaeeopjong",
    "term": "<<1회용컵판매업종>>"
   },
@@ -13,20 +9,24 @@
    "term": "<<1회용품>>"
   },
   {
-   "ident": "T1hoeyongpummusangjegong",
-   "term": "<<1회용품무상제공>>"
+   "ident": "QMokjeok",
+   "term": "<<□목적>>"
   },
   {
-   "ident": "T1hoeyongpumsayong",
-   "term": "<<1회용품사용>>"
+   "ident": "QYongbongtupanmae",
+   "term": "<<□용봉투판매>>"
   },
   {
-   "ident": "T1hoeyongpumsayongeokje",
-   "term": "<<1회용품사용억제>>"
+   "ident": "QYongpummusangjegong",
+   "term": "<<□용품무상제공>>"
   },
   {
-   "ident": "T30ilisang",
-   "term": "<<30일이상>>"
+   "ident": "QYongpumsayong",
+   "term": "<<□용품사용>>"
+  },
+  {
+   "ident": "QYongpumsayongeokje",
+   "term": "<<□용품사용억제>>"
   },
   {
    "ident": "Gasangeumbugwa",
@@ -153,8 +153,8 @@
    "term": "<<계약체결>>"
   },
   {
-   "ident": "Gogaek1hoeyongpumseontaek",
-   "term": "<<고객1회용품선택>>"
+   "ident": "GogaekQYongpumseontaek",
+   "term": "<<고객□용품선택>>"
   },
   {
    "ident": "Goryeo",
@@ -993,6 +993,10 @@
    "term": "<<보존/1>>"
   },
   {
+   "ident": "BojongiganQ",
+   "term": "<<보존기간□>>"
+  },
+  {
    "ident": "Bojeunggeumdaesangsaeopja",
    "term": "<<보증금대상사업자>>"
   },
@@ -1161,8 +1165,8 @@
    "term": "<<사업연도마다>>"
   },
   {
-   "ident": "Saeopyeondojongryohu2gaewolinae",
-   "term": "<<사업연도종료후2개월이내>>"
+   "ident": "SaeopyeondojongryohuQ",
+   "term": "<<사업연도종료후□>>"
   },
   {
    "ident": "Saeopja",
@@ -2451,10 +2455,6 @@
   {
    "ident": "Jeonghaneungigwan",
    "term": "<<정하는기관>>"
-  },
-  {
-   "ident": "Je1hangmokjeok",
-   "term": "<<제1항목적>>"
   },
   {
    "ident": "Jejottoneunsuip",

@@ -87,6 +87,8 @@ opaque Hwangyeongbogeongyoyuksilsi1 : World → Entity → Prop
 opaque Hwangyeongbogeonwiwonhoesimui : World → Entity → Prop
 opaque Hwangyeongyuhaeinjasiheomgeomsa : World → Entity → Prop
 
+opaque GiganQ : Quantity.Value → World → Entity → Prop
+
 opaque Hwangyeongoyeom : World → Entity → Prop
 
 opaque Yuhaehwahakmuljil : World → Entity → Prop
@@ -106,8 +108,6 @@ opaque Juligidaechaek : World → Entity → Prop
 opaque Geonjeonseongbohoyuji : World → Entity → Entity → Prop
 
 opaque Saram : World → Entity → Prop
-
-opaque T13semiman : World → Entity → Prop
 
 opaque Jeongui : World → Entity → Entity → Prop
 
@@ -897,8 +897,6 @@ opaque Pyeonggasilsigeungeo : World → Entity → Prop
 
 opaque Pyeonggagijun : World → Entity → Prop
 
-opaque Yeon1hoe : World → Entity → Prop
-
 opaque Daetongryeongryeongwiim : World → Entity → Prop
 def Daetongryeongryeongwiim.delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "평가의 기준, 시기 등을 알리는 바" }
@@ -925,8 +923,6 @@ opaque Jijeongmokjeokdalseong : World → Entity → Prop
 
 opaque Sayuhaedang : World → Entity → Entity → Prop
 
-opaque Je1hoje3hoihuhaedang : World → Entity → Prop
-
 opaque Jijeongchwisocheobun : World → Entity → Prop
 
 opaque Je27jo2hangsihaengsahang : World → Entity → Prop
@@ -936,8 +932,6 @@ def Je27jo2hangsihaengsahang.delegated : Delegated Unit :=
 opaque Jijeongchwisojeolchagijun : World → Entity → Prop
 def Jijeongchwisojeolchagijun.delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "제27조제1항의 지정취소 및 업무정지의 절차와 기준" }
-
-opaque Gigan6gaewolinae : World → Entity → Prop
 
 opaque Sakje : World → Entity → Prop
 
@@ -1056,7 +1050,7 @@ def Suyongche : World → Entity → Prop :=
   fun w x => True
 
 def Eorini : World → Entity → Prop :=
-  fun w x => ((Saram w x) ∧ (T13semiman w x))
+  fun w x => ((Saram w x) ∧ (Quantity.ageIs .lt 13 w x))
 
 def Hwangyeongbogeoniyonggwon : World → Entity → Prop :=
   fun w x => True
@@ -2140,7 +2134,7 @@ def A27.N1 : NormB (Entity × Entity × Entity) :=
     kind := .power
     subject := fun w (x, k, i) => (Gihueneojihwangyeongbujanggwan w x)
     cond := fun w (x, k, i) => ((Senteo w k) ∧ (Hwangyeongbogeonsenteo w k) ∧ (Sayuhaedang w k i))
-    act := fun w (x, k, i) => (∃ e : Entity, (((Jijeongchwiso1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e k) ∨ (∃ e : Entity, ((Eopmujeongji1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e k ∧ (Gigan6gaewolinae w e)))))
+    act := fun w (x, k, i) => (∃ e : Entity, (((Jijeongchwiso1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e k) ∨ (∃ e : Entity, ((Eopmujeongji1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e k ∧ (GiganQ (.bound .le (.period { months := 6 })) w e)))))
     exempt := fun w (x, k, i) => False
     alt := fun w (x, k, i) => False }
 

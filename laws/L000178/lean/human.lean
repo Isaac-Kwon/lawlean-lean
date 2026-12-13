@@ -11,8 +11,6 @@ opaque «결정통보받음» : World → Entity → Entity → Prop
 opaque «결정하다/1» : World → Entity → Prop
 opaque «관리» : World → Entity → Entity → Prop
 opaque «금액동일» : World → Entity → Prop
-opaque «기간30일이내» : World → Entity → Entity → Prop
-opaque «기한60일이내» : World → Entity → Prop
 opaque «무료이용/1» : World → Entity → Prop
 opaque «벌칙적용/1» : World → Entity → Prop
 opaque «보건복지부령방법» : World → Entity → Prop
@@ -29,6 +27,8 @@ opaque «지급수준/1» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «행정심판청구/1» : World → Entity → Prop
 opaque «환수대상자/1» : World → Entity → Prop
+
+opaque «기한□» : Quantity.Value → World → Entity → Prop
 
 opaque «대통령령해당부상» : World → Entity → Prop
 def «대통령령해당부상».delegated : Delegated Unit :=
@@ -394,7 +394,7 @@ def A6_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 이의신청인 (사람 x 가 결정 d 에 대해 이의가 있음)
     subject := fun w (x, d) => («이의신청인» w x d)
     --| 조건: -
-    cond := fun w (x, d) => ((«결정통보받음» w x d) ∧ («기간30일이내» w x d))
+    cond := fun w (x, d) => ((«결정통보받음» w x d) ∧ (Quantity.span .le ({ days := 30 }) w x d))
     --| 행위: 이의신청 (x 가 사건 e 에서 결정 d 에 대해 이의를 신청함)
     act := fun w (x, d) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («보건복지부령방법» w e))) }
 
@@ -407,7 +407,7 @@ def A6_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이의신청 (x 가 사건 e 에서 결정 d 에 대해 이의를 신청함)
     cond := fun w (x, y, a) => ((«이의신청/1» w y) ∧ («위원회심사의결» w a))
     --| 행위: 결정하다 (x 가 대상 y(이의신청)에 대해 결정함)
-    act := fun w (x, y, a) => (∃ e : Entity, ((«결정하다/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기한60일이내» w e))) }
+    act := fun w (x, y, a) => (∃ e : Entity, ((«결정하다/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기한□» (.bound .le (.period { days := 60 })) w e))) }
 
 --| 의사상자 등 예우 및 지원에 관한 법률 · L000178.A6_2.P2 · 규범 N3 (obligation)
 def A6_2.N3 : NormB (Entity × Entity × Entity) :=
@@ -714,7 +714,8 @@ def A21.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A21.N1 w (x, e)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 의사상자 등 예우 및 지원에 관한 법률 · L000178 · 간주 «이미 출생한 것»
 def A10.P2 : Deeming :=

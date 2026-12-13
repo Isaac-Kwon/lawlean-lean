@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001106
 open Lawlean Lawlean.Sym
 
-opaque T12wol31il : World → Entity → Prop
-opaque T1wol1il : World → Entity → Prop
 opaque Gamsa1 : World → Entity → Prop
 opaque Gyeolui1 : World → Entity → Prop
 opaque Gongsidaesangsahang1 : World → Entity → Prop
@@ -899,7 +897,7 @@ def A18.N1 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w x => (Gongjehoe w x)
     cond := fun w x => True
-    act := fun w x => (∃ f : Entity, ((Hoegyeyeondo w f) ∧ Sym.Actor w f x ∧ (∃ auto4 : Entity, ((T1wol1il w auto4) ∧ (Hoegyeyeondosijak w f auto4))) ∧ (∃ auto5 : Entity, ((T12wol31il w auto5) ∧ (Hoegyeyeondokkeut w f auto5))))) }
+    act := fun w x => (∃ f : Entity, ((Hoegyeyeondo w f) ∧ Sym.Actor w f x ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.dayOfYear 1 1)) ∧ (Hoegyeyeondosijak w f auto4))) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.dayOfYear 12 31)) ∧ (Hoegyeyeondokkeut w f auto5))))) }
 
 def A19.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001106.A19.P1"

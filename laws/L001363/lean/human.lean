@@ -9,7 +9,6 @@ open Lawlean Lawlean.Sym
 
 opaque «1차» : World → Entity → Prop
 opaque «2차» : World → Entity → Prop
-opaque «7일이내» : World → Entity → Prop
 opaque «각하/2» : World → Entity → Entity → Prop
 opaque «간이통지/1» : World → Entity → Prop
 opaque «간접강제결정강제집행» : World → Entity → Prop
@@ -25,7 +24,6 @@ opaque «권한승계사유발생» : World → Entity → Prop
 opaque «기간경과이행안함» : World → Entity → Prop
 opaque «기간지정» : World → Entity → Prop
 opaque «기피신청» : World → Entity → Prop
-opaque «기한3일이내» : World → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Prop
 opaque «기한내/3» : World → Entity → Entity → Entity → Prop
 opaque «기한전» : World → Entity → Entity → Entity → Prop
@@ -41,7 +39,6 @@ opaque «등재/3» : World → Entity → Entity → Entity → Prop
 opaque «따름/1» : World → Entity → Prop
 opaque «명하다» : World → Entity → Entity → Entity → Entity → Prop
 opaque «무효확인» : World → Entity → Prop
-opaque «민사집행법제33조제34조제44조제45조대상» : World → Entity → Prop
 opaque «반환/1» : World → Entity → Prop
 opaque «벌칙적용대상» : World → Entity → Prop
 opaque «법률제정/1» : World → Entity → Prop
@@ -113,7 +110,6 @@ opaque «전자문서제출/1» : World → Entity → Prop
 opaque «접수/3» : World → Entity → Entity → Entity → Prop
 opaque «정본수령» : World → Entity → Entity → Prop
 opaque «정지목적달성가능» : World → Entity → Prop
-opaque «제1항본문» : World → Entity → Prop
 opaque «제척신청» : World → Entity → Prop
 opaque «제출/2» : World → Entity → Entity → Prop
 opaque «제출기한/1» : World → Entity → Prop
@@ -167,6 +163,10 @@ opaque «협조/1» : World → Entity → Prop
 opaque «회피/1» : World → Entity → Prop
 opaque «효력있음» : World → Entity → Entity → Prop
 opaque «흠보정/1» : World → Entity → Prop
+
+opaque «□□□□대상» : Quantity.Value → Quantity.Value → Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□본문» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
 
 opaque «구제» : World → Entity → Entity → Prop
 
@@ -347,8 +347,6 @@ opaque «3급이상공무원» : World → Entity → Prop
 
 opaque «행정심판지식경험» : World → Entity → Prop
 
-opaque «제7조제4항자» : World → Entity → Prop
-
 opaque «위임사항» : World → Entity → Prop
 def «위임사항».delegated : Delegated Unit :=
   { src := "L001363.A8.P9", instrument := "대통령령", what := "중앙행정심판위원회, 소위원회 및 전문위원회의 조직과 운영 등에 필요한 사항" }
@@ -365,11 +363,7 @@ opaque «임명상임위원» : World → Entity → Prop
 
 opaque «임기» : World → Entity → Entity → Prop
 
-opaque «3년» : World → Entity → Prop
-
 opaque «연임» : World → Entity → Entity → Prop
-
-opaque «2년» : World → Entity → Prop
 
 opaque «결격자» : World → Entity → Prop
 
@@ -1709,7 +1703,7 @@ def A9.N2 : NormB (Entity × Entity) :=
     --| 주체: 임명상임위원 (x 는 제8조제3항에 따라 임명된 중앙행정심판위원회 상임위원)
     subject := fun w (x, y) => («임명상임위원» w x)
     --| 조건: 3년 (y 는 3년 기간)
-    cond := fun w (x, y) => («3년» w y)
+    cond := fun w (x, y) => (Quantity.denotes w y (.period { years := 3 }))
     --| 행위: 임기 (x 의 임기가 기간 y 로 정해짐)
     act := fun w (x, y) => («임기» w x y) }
 
@@ -1733,7 +1727,7 @@ def A9.N4 : NormB (Entity) :=
     --| 주체: 위촉위원 (x 는 위촉된 위원이다)
     subject := fun w x => («위촉위원» w x)
     --| 조건: 2년 (y 는 2년 기간), 임기 (x 의 임기가 기간 y 로 정해짐)
-    cond := fun w x => (∃ y : Entity, ((«2년» w y) ∧ («임기» w x y)))
+    cond := fun w x => (∃ y : Entity, ((Quantity.denotes w y (.period { years := 2 })) ∧ («임기» w x y)))
     --| 행위: 연임 (x 가 임기 만료 후 연임할 수 있음 (y: 차수))
     act := fun w x => (∃ auto5 : Entity, ((«2차» w auto5) ∧ («연임» w x auto5)))
     --| 면제: 단서기관위원 (x 는 제6조제1항제2호에 규정된 기관에 두는 행정심판위원회의 위촉위원), 국회규칙위임, 대법원규칙위임, 헌법재판소규칙위임, 중앙선거관리위원회규칙위임
@@ -1822,7 +1816,7 @@ def A10.N4 : NormB (Entity × Entity) :=
     --| 행위: 문서 (x 는 문서 (전자문서 포함 여부는 법령별 정의에 따름)), 소명 (사유 y 를 x 가 소명하다 (증명 정도가 아닌 일응의 증명)), 사유 (부득이한 사유)
     act := fun w (x, k) => ((«문서» w k) ∧ (∃ auto7 : Entity, ((OT.evaluative "부득이한 사유" "" w auto7) ∧ (Sym.evaluative2 "소명" "L001363.A10.P3" w k auto7))))
     --| 면제: 불가피 (x 는 불가피한 경우), 제출 (e 는 위원회에 대한 제출 사건), 신청인 (x 는 제척·기피 신청인)
-    exempt := fun w (x, k) => ((OT.evaluative "불가피한 경우" "L001363.A10.P3" w k) ∧ (∃ e : Entity, ((«제출» w e) ∧ (∃ auto8 : Entity, ((«신청인» w auto8) ∧ Sym.«행위자» w e auto8)) ∧ («기한3일이내» w e)))) }
+    exempt := fun w (x, k) => ((OT.evaluative "불가피한 경우" "L001363.A10.P3" w k) ∧ (∃ e : Entity, ((«제출» w e) ∧ (∃ auto8 : Entity, ((«신청인» w auto8) ∧ Sym.«행위자» w e auto8)) ∧ («기한□» (.bound .le (.period { days := 3 })) w e)))) }
 
 --| 행정심판법 · L001363.A10.P4 · 규범 N5 (obligation)
 --| 제3항 위반 시 각하; 조건 생략된 '위반하였을 때'를 cond 에 반영
@@ -2408,7 +2402,7 @@ def A20.N9 : NormB (Entity × Entity × Entity) :=
     --| 주체: 신청인 (x 는 제척·기피 신청인)
     subject := fun w (x, k, e) => («신청인» w x)
     --| 조건: 송달 (x 는 송달), 결정서 (x 는 결정서 정본 또는 등본)
-    cond := fun w (x, k, e) => (∃ e : Entity, ((«송달» w e) ∧ Sym.«상대방» w e x ∧ (∃ auto24 : Entity, ((«결정서» w auto24) ∧ Sym.«대상» w e auto24)) ∧ («날» w e) ∧ («7일이내» w e)))
+    cond := fun w (x, k, e) => (∃ e : Entity, ((«송달» w e) ∧ Sym.«상대방» w e x ∧ (∃ auto24 : Entity, ((«결정서» w auto24) ∧ Sym.«대상» w e auto24)) ∧ («날» w e) ∧ (Quantity.denotes w e (.bound .le (.period { days := 7 })))))
     --| 행위: 위원회 (x 는 행정심판위원회)
     act := fun w (x, k, e) => (∃ f : Entity, ((«이의신청» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto25 : Entity, ((«위원회» w auto25) ∧ Sym.«상대방» w f auto25)))) }
 
@@ -3925,7 +3919,7 @@ def A50_2.N8 : NormB (Entity × Entity × Entity) :=
     --| 행위: 민사집행법준용 (사항 s 에 민사집행법 규정을 준용함)
     act := fun w (s, k, y) => («민사집행법준용» w s)
     --| 대체 이행: 관할법원 (사건 k 의 관할 법원이 y 임)
-    alt := fun w (s, k, y) => ((«민사집행법제33조제34조제44조제45조대상» w k) → («관할법원» w k y)) }
+    alt := fun w (s, k, y) => ((«□□□□대상» (.ref "L009290.A33") (.ref "L009290.A34") (.ref "L009290.A44") (.ref "L009290.A45") w k) → («관할법원» w k y)) }
 
 --| 행정심판법 · L001363.A51 · 규범 N1 (prohibition)
 --| 재결 및 같은 처분 또는 부작위에 대한 재청구 금지
@@ -3995,7 +3989,7 @@ def A54.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 행정심판위원회)
     subject := fun w (x, k, e) => («위원회» w x)
     --| 조건: 서류 (x 는 재결서 또는 이 법에 따른 각종 서류), 등재 (사건 e 로 서류 k 를 전자정보처리조직에 입력하여 등재함)
-    cond := fun w (x, k, e) => (∃ e0 : Entity, ((«서류» w k) ∧ («등재/3» w e0 x k) ∧ («제1항본문» w e0)))
+    cond := fun w (x, k, e) => (∃ e0 : Entity, ((«서류» w k) ∧ («등재/3» w e0 x k) ∧ («□본문» (.ref "L001363.A54.P1") w e0)))
     --| 행위: 등재사실통지 (사건 e 로 등재 사실을 전자우편 등으로 알림), 방법정함
     act := fun w (x, k, e) => (∃ e c : Entity, ((«등재사실통지» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («방법정함» w c e))) }
 

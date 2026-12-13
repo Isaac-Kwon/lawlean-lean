@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013779
 open Lawlean Lawlean.Sym
 
-opaque T10ilbeomwi : World → Entity → Prop
-opaque T20il : World → Entity → Prop
 opaque Gosi1 : World → Entity → Prop
 opaque Gwataeryojingsu1 : World → Entity → Prop
 opaque Gwanhalsidojisagyeongyu : World → Entity → Prop
@@ -74,6 +72,8 @@ opaque Haejesayupoham : World → Entity → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hyeopuigigan1 : World → Entity → Prop
 opaque Hwangyeongbojeongyehoekoyeombangjigyehoek : World → Entity → Prop
+
+opaque QBeomwi : Quantity.Value → World → Entity → Prop
 
 opaque Munhwayusan : World → Entity → Prop
 
@@ -1210,8 +1210,8 @@ def A17.N18 : NormB (Entity × Entity) :=
   { src := "L013779.A17.P3"
     kind := .permission
     subject := fun w (y, e) => (Gukgayusancheongjang w y)
-    cond := fun w (y, e) => ((Hyeopuigigan1 w e) ∧ (∃ auto15 : Entity, ((T20il w auto15) ∧ (Gigan2 w e auto15))))
-    act := fun w (y, e) => (∃ auto16 : Entity, ((T10ilbeomwi w auto16) ∧ (Hyeopuigiganyeonjang w e auto16))) }
+    cond := fun w (y, e) => ((Hyeopuigigan1 w e) ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { days := 20 })) ∧ (Gigan2 w e auto15))))
+    act := fun w (y, e) => (∃ auto16 : Entity, ((QBeomwi (.period { days := 10 }) w auto16) ∧ (Hyeopuigiganyeonjang w e auto16))) }
 
 def A17.N20 : NormB (Entity × Entity) :=
   { src := "L013779.A17.P4"
@@ -1515,14 +1515,16 @@ def A35.P1.I1 : SanctionB :=
     subject := fun w x => (∃ b : Entity, ((Gigwan w b) ∧ Sym.Actor w x b))
     trigger := fun w x => (∃ a : Entity, (Cheobunmyeongryeongihaenganham w a x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 def A35.P1.I2 : SanctionB :=
   { src := "L013779.A35.P1.I2", sort := "과태료", imposer := "국가유산청장 또는 시도지사 또는 시장군수구청장", mandatory := true
     subject := fun w x => (∃ b : Entity, ((Gigwan w b) ∧ Sym.Actor w x b))
     trigger := fun w x => (∃ a : Entity, (Bogogeomsageobu w a x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 def A6.P5 : Deeming :=
   { src := "L013779.A6.P5"

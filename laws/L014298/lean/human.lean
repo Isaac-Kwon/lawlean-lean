@@ -26,11 +26,16 @@ opaque «위탁/1» : World → Entity → Prop
 opaque «이사/1» : World → Entity → Prop
 opaque «이사회/1» : World → Entity → Prop
 opaque «임면/1» : World → Entity → Prop
-opaque «제2항» : World → Entity → Prop
 opaque «직무/2» : World → Entity → Entity → Prop
 opaque «차입/1» : World → Entity → Prop
 opaque «필요조치/1» : World → Entity → Prop
 opaque «허가/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□위탁받음» : Quantity.Value → World → Entity → Entity → Prop
+opaque «공공기관해임후□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «재적이사□찬성» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «설립됨» : World → Entity → Prop
 
@@ -59,8 +64,6 @@ opaque «고의» : World → Entity → Entity → Prop
 opaque «집행» : World → Entity → Prop
 
 opaque «정관포함사항» : World → Entity → Entity → Prop
-
-opaque «재적이사3분의2찬성» : World → Entity → Entity → Prop
 
 opaque «정관기재사항변경» : World → Entity → Entity → Prop
 
@@ -95,8 +98,6 @@ def «정관정함».delegated : Delegated Unit :=
   { src := "L014298.A7.P2", instrument := "정관", what := "이사장 임면 및 이사·감사·직원 임면의 방법" }
 
 opaque «임원» : World → Entity → Prop
-
-opaque «임기3년» : World → Entity → Prop
 
 opaque «연임» : World → Entity → Entity → Prop
 
@@ -141,8 +142,6 @@ opaque «법률» : World → Entity → Prop
 opaque «결격사유» : World → Entity → Prop
 
 opaque «국가공무원법결격» : World → Entity → Prop
-
-opaque «공공기관해임후3년» : World → Entity → Prop
 
 opaque «퇴직» : World → Entity → Prop
 
@@ -288,8 +287,6 @@ opaque «선량한관리자주의» : World → Entity → Entity → Prop
 
 opaque «임직원» : World → Entity → Prop
 
-opaque «제17조제1항위탁받음» : World → Entity → Entity → Prop
-
 opaque «물품관리법적용배제» : World → Entity → Prop
 
 opaque «관계기관» : World → Entity → Prop
@@ -385,8 +382,6 @@ opaque «기피» : World → Entity → Entity → Prop
 opaque «검사거부방해기피» : World → Entity → Entity → Prop
 
 opaque «명칭사용» : World → Entity → Entity → Prop
-
-opaque «제22조위반» : World → Entity → Prop
 
 opaque «과태료금액» : World → Entity → Entity → Nat
 
@@ -571,7 +566,7 @@ def A5.N13 : NormB (Entity × Entity) :=
     --| 조건: 정관기재사항변경 (사건 e 는 지원센터 x 가 정관 기재사항을 변경하려는 것)
     cond := fun w (x, e) => («정관기재사항변경» w e x)
     --| 행위: 재적이사3분의2찬성 (사건 e 는 지원센터 x 의 이사회 재적이사 3분의 2 이상 찬성 의결)
-    act := fun w (x, e) => («재적이사3분의2찬성» w e x) }
+    act := fun w (x, e) => («재적이사□찬성» (.ratio (mkRat 2 3)) w e x) }
 
 --| 행정중심복합도시 국립박물관단지 운영 및 지원에 관한 법률 · L014298.A5.P2 · 규범 N14 (obligation)
 def A5.N14 : NormB (Entity × Entity × Entity) :=
@@ -639,7 +634,7 @@ def A8.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 임기3년 (e 는 임원 임기가 3년으로 정해진 사건이다)
-    act := fun w (x, e) => ((«임기3년» w e) ∧ Sym.«대상» w e x) }
+    act := fun w (x, e) => ((«임기□» (.period { years := 3 }) w e) ∧ Sym.«대상» w e x) }
 
 --| 행정중심복합도시 국립박물관단지 운영 및 지원에 관한 법률 · L014298.A8.P1 · 규범 N2 (permission)
 --| 1년 단위 연임 허용
@@ -649,7 +644,7 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 주체: 임원 (x 는 이 법에 따른 임원이다)
     subject := fun w (x, e) => («임원» w x)
     --| 조건: 임기3년 (e 는 임원 임기가 3년으로 정해진 사건이다)
-    cond := fun w (x, e) => ((«임기3년» w e) ∧ Sym.«대상» w e x)
+    cond := fun w (x, e) => ((«임기□» (.period { years := 3 }) w e) ∧ Sym.«대상» w e x)
     --| 행위: 연임 (x 는 임기 만료 후 임원으로 다시 선임될 수 있다(1년 단위))
     act := fun w (x, e) => («연임» w x e) }
 
@@ -752,7 +747,7 @@ def A10.N1 : NormB (Entity) :=
   { src := "L014298.A10.P1"
     kind := .declaration
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 결격사유 (x 는 임원이 될 수 없게 하는 사유에 해당하는 사람), 국가공무원법결격 (x 는 국가공무원법 제33조 각 호의 어느 하나에 해당하는 사람), 공공기관해임후3년 (x 는 공공기관의 운영에 관한 법률에 따라 해임된 날부터 3년이 지나지 아니한 사람)
-    subject := fun w x => ((«사람» w x) ∧ ((«결격사유» w x) ∨ («국가공무원법결격» w x) ∨ («공공기관해임후3년» w x)))
+    subject := fun w x => ((«사람» w x) ∧ ((«결격사유» w x) ∨ («국가공무원법결격» w x) ∨ («공공기관해임후□» (.period { years := 3 }) w x)))
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임원 (x 는 이 법에 따른 임원이다)
@@ -935,7 +930,7 @@ def A16.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 후원회 (x 는 지원센터가 둘 수 있는 회원 구성 후원회)
     subject := fun w (x, e, c, y) => («후원회» w x)
     --| 조건: 후원금받다 (사건 e 에서 후원회 x 가 회원 y 로부터 후원금 c 를 받는다), 모집 (사건 e 에서 후원회 x 가 지원센터에 필요한 물품 c 를 모집한다)
-    cond := fun w (x, e, c, y) => (∃ e0 c0 y0 : Entity, (((«후원금받다» w e0 x y0 c0) ∨ («모집» w e0 x c0)) ∧ («제2항» w e0)))
+    cond := fun w (x, e, c, y) => (∃ e0 c0 y0 : Entity, (((«후원금받다» w e0 x y0 c0) ∨ («모집» w e0 x c0)) ∧ (Quantity.denotes w e0 (.ref "L014298.A16.P2"))))
     --| 행위: 인계 (사건 e 에서 후원회 x 가 후원금 또는 물품 c 를 지원센터 y 에 넘긴다), 지원센터 (x 는 지원센터), 정하는바 (건설청장이 정한 방식에 따름), 건설청장 (정의어: 건설청장)
     act := fun w (x, e, c, y) => (∃ e c : Entity, ((«인계» w e x c y) ∧ («지원센터» w y) ∧ (∃ auto5 : Entity, ((«건설청장» w auto5) ∧ («정하는바» w e auto5))))) }
 
@@ -961,7 +956,7 @@ def A17.N2 : NormB (Entity × Entity) :=
     --| 주체: 임직원 (x 는 지원센터의 임직원)
     subject := fun w (x, i) => («임직원» w x)
     --| 조건: 지원센터 (x 는 지원센터), 박물관자료관리 (x 가 개체 i 인 박물관자료를 관리하는 업무를 수행함), 제17조제1항위탁받음 (x 가 제17조제1항에 따라 국가로부터 개체 i 의 관리 위탁을 받음)
-    cond := fun w (x, i) => (∃ y : Entity, ((«지원센터» w y) ∧ («박물관자료관리» w x i) ∧ («제17조제1항위탁받음» w x i)))
+    cond := fun w (x, i) => (∃ y : Entity, ((«지원센터» w y) ∧ («박물관자료관리» w x i) ∧ («□위탁받음» (.ref "L014298.A17.P1") w x i)))
     --| 행위: 관리법령준수 (x 가 박물관자료의 관리에 관한 법령 및 관련 규정을 준수함), 선량한관리자주의 (x 가 업무 i 를 선량한 관리자의 주의로 수행함)
     act := fun w (x, i) => ((«관리법령준수» w x i) ∧ («선량한관리자주의» w x i)) }
 
@@ -1114,7 +1109,8 @@ def A25.P1 : SanctionB :=
     --| 부과 요건: 위반 (x 가 규범 대상 i 를 위반한 행위 c)
     trigger := fun w x => (∃ i c : Entity, («위반/3» w x i c))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 행정중심복합도시 국립박물관단지 운영 및 지원에 관한 법률 · L014298.A26.P1.I1 · 과태료 (필수, 건설청장)
 def A26.P1.I1 : SanctionB :=
@@ -1124,7 +1120,8 @@ def A26.P1.I1 : SanctionB :=
     --| 부과 요건: 정당한사유없음 (x 가 정당한 사유 없이 행위한 상태 (불확정 개념)), 검사거부방해기피 (x 가 y 에 대해 제20조제3항에 따른 검사를 거부·방해하거나 기피함)
     trigger := fun w x => (∃ y : Entity, ((OT.evaluative "정당한 사유 없이" "L014298.A26.P1.I1" w x) ∧ («검사거부방해기피» w x y)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 행정중심복합도시 국립박물관단지 운영 및 지원에 관한 법률 · L014298.A26.P1.I2 · 과태료 (필수, 건설청장)
 def A26.P1.I2 : SanctionB :=
@@ -1132,9 +1129,10 @@ def A26.P1.I2 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제22조위반 (제22조(유사명칭의 사용금지) 규정을 위반함), 명칭사용 (x 가 명칭 y(지원센터 또는 유사명칭)를 사용함)
-    trigger := fun w x => (∃ y : Entity, ((«제22조위반» w x) ∧ («명칭사용» w x y)))
+    trigger := fun w x => (∃ y : Entity, ((«□위반» (.ref "L014298.A22") w x) ∧ («명칭사용» w x y)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 행정중심복합도시 국립박물관단지 운영 및 지원에 관한 법률 · L014298.A24 · 간주 «공무원»
 def A24 : Deeming :=

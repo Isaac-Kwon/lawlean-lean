@@ -94,6 +94,9 @@ opaque «행정청» : World → Entity → Prop
 opaque «홍보» : World → Entity → Entity → Prop
 opaque «회부/1» : World → Entity → Prop
 
+opaque «조사□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «취소후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «적정합리산업표준» : World → Entity → Prop
 
 opaque «산업표준제정보급» : World → Entity → Entity → Prop
@@ -677,8 +680,6 @@ opaque «산업표준화촉진» : World → Entity → Prop
 
 opaque «사업» : World → Entity → Prop
 
-opaque «제29조제3항» : World → Entity → Prop
-
 opaque «표준화사업» : World → Entity → Prop
 
 opaque «민간부문표준화촉진사업» : World → Entity → Prop
@@ -961,7 +962,7 @@ def «국제표준화협력» : World → Entity → Prop :=
 
 --| 산업표준화법 · L001460.A31.I1 · 정의 «국제표준화협력촉진사업»
 def «국제표준화협력촉진사업» : World → Entity → Prop :=
-  fun w x => (∃ e : Entity, ((«사업» w x) ∧ («제29조제3항» w x)))
+  fun w x => (∃ e : Entity, ((«사업» w x) ∧ (Quantity.denotes w x (.ref "L001460.A29.P3"))))
 
 --| 산업표준화법 · L001460.A31_5.P1 · 정의 «우수기업등»
 def «우수기업등» : World → Entity → Prop :=
@@ -1250,7 +1251,7 @@ def A10.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, i, a, e, y) => («산업통상부장관» w x)
     --| 조건: 산업표준 (x 는 산업표준화를 위한 기준), 제정또는개정일 (산업표준 i 가 제정 또는 개정된 날 a), 경과5년 (사건 a 로부터 e 까지 5년 주기 도래), 개정폐지절차진행중 (산업표준 i 에 대해 제5조제1항 절차가 진행 중)
-    cond := fun w (x, i, a, e, y) => ((«산업표준» w i) ∧ («제정또는개정일» w i a) ∧ (Sym.timely "5년마다" "L001460.A10.P1" w a e) ∧ ¬ («개정폐지절차진행중» w i a))
+    cond := fun w (x, i, a, e, y) => ((«산업표준» w i) ∧ («제정또는개정일» w i a) ∧ (Quantity.span .ge ({ years := 5 }) w a e) ∧ ¬ («개정폐지절차진행중» w i a))
     --| 행위: 심의 (사건 e 에서 심의회 y 가 산업표준 i 를 심의), 산업통상부장관 (x 는 산업통상부장관), 심의회 (x 는 심의회), 적부확인 (사건 e 에서 x 가 산업표준 i 의 적부를 확인)
     act := fun w (x, i, a, e, y) => (∃ e : Entity, ((«심의» w e y i) ∧ («산업통상부장관» w x) ∧ («심의회» w y) ∧ («적부확인» w e x i)))
     --| 면제: 개정폐지절차진행중 (산업표준 i 에 대해 제5조제1항 절차가 진행 중)
@@ -1599,7 +1600,7 @@ def A20.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 현장조사 (x 는 인증받은자의 공장 또는 사업장에서 제품 또는 서비스를 조사하는 행위), 조사 (사건 e 는 사실관계를 조사하는 행위), 확인조사 (x 는 제15조제3항·제4항 또는 제16조제3항 위반 여부를 확인하는 조사), 조사대상 (사건 k 의 조사 대상 개체 o)
     cond := fun w (x, k, y, e0) => ((«현장조사» w k) ∨ («조사» w k) ∨ ((«확인조사» w k) ∧ («조사대상» w k y)))
     --| 행위: 조사계획 (x 는 조사일시·조사이유·조사내용 등을 담은 계획), 조사7일전 (조사 7일 전까지)
-    act := fun w (x, k, y, e0) => (∃ e c : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («조사계획» w c) ∧ (Sym.timely "조사 7일 전까지" "L001460.A20.P5" w e0 e)))
+    act := fun w (x, k, y, e0) => (∃ e c : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («조사계획» w c) ∧ («조사□전» (.period { days := 7 }) w e0 e)))
     --| 면제: 긴급 (긴급을 요하는 경우), 증거인멸우려 (증거인멸 등으로 조사의 목적을 달성할 수 없다고 인정하는 경우)
     exempt := fun w (x, k, y, e0) => ((OT.evaluative "긴급을 요하는 경우" "L001460.A20.P5" w k) ∨ (OT.evaluative "증거인멸 등으로 조사의 목적을 달성할 수 없다고 인정하는 경우" "L001460.A20.P5" w k)) }
 
@@ -1764,7 +1765,7 @@ def A22.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 인증기관 (x 는 산업표준화법상 인증기관 (지정받은 자))
     subject := fun w (x, y, c, a) => («인증기관» w x)
     --| 조건: 취소처분 (사건 e 로 인증기관 x 가 인증받은자 y 의 인증을 취소한다), 취소후1년이내 (시각 a 가 인증취소 사건 e 후 1년 이내)
-    cond := fun w (x, y, c, a) => (∃ e : Entity, ((«취소처분/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Sym.evaluative2 "인증이 취소된 날부터 1년 이내" "L001460.A35.P1" w a e)))
+    cond := fun w (x, y, c, a) => (∃ e : Entity, ((«취소처분/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («취소후□» (.bound .le (.period { years := 1 })) w a e)))
     --| 행위: 인증 (사건 e 로 개체 x 에 대해 인증한다), 취소된제품 (x 는 인증기관이 제1항에 따라 인증을 취소한 제품이다)
     act := fun w (x, y, c, a) => (∃ e2 : Entity, ((«인증/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c ∧ («취소된제품» w c))) }
 
@@ -2304,7 +2305,7 @@ def A35.N1 : NormB (Entity × Entity) :=
     --| 행위: -
     act := fun w (x, k) => (∃ auto12 : Entity, ((«지위» w auto12) ∧ («승계» w x auto12)))
     --| 면제: 인증취소 (사건 e 는 인증기관이 인증받은자의 인증을 취소한 처분 (제22조제1항)), 취소후1년이내 (시각 a 가 인증취소 사건 e 후 1년 이내), 제품서비스동일 (c 와 d 는 동일한 제품·서비스)
-    exempt := fun w (x, k) => (∃ a c d : Entity, (∃ e : Entity, ((«인증취소» w e x) ∧ (Sym.evaluative2 "인증이 취소된 날부터 1년 이내" "L001460.A35.P1" w a e) ∧ («제품서비스동일» w c d)))) }
+    exempt := fun w (x, k) => (∃ a c d : Entity, (∃ e : Entity, ((«인증취소» w e x) ∧ («취소후□» (.bound .le (.period { years := 1 })) w a e) ∧ («제품서비스동일» w c d)))) }
 
 --| 산업표준화법 · L001460.A35.P2 · 규범 N2 (declaration)
 --| 병렬 1/2

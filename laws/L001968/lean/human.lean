@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001968
 open Lawlean Lawlean.Sym
 
-opaque «14일이상» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
 opaque «감면» : World → Entity → Entity → Prop
 opaque «감정평가액고려» : World → Entity → Prop
 opaque «개발/3» : World → Entity → Entity → Entity → Prop
@@ -51,12 +49,9 @@ opaque «국제연계운영협력» : World → Entity → Prop
 opaque «국토교통부장관또는시도지사» : World → Entity → Prop
 opaque «권고/1» : World → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기간5년이내» : World → Entity → Prop
-opaque «기간6개월이내» : World → Entity → Prop
 opaque «기관단체사업자» : World → Entity → Prop
 opaque «기준» : World → Entity → Entity → Prop
 opaque «기초자료활용/1» : World → Entity → Prop
-opaque «기한30일이내» : World → Entity → Entity → Prop
 opaque «대행/1» : World → Entity → Prop
 opaque «대행/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «두다» : World → Entity → Prop
@@ -64,7 +59,6 @@ opaque «등록» : World → Entity → Prop
 opaque «등록증» : World → Entity → Prop
 opaque «따름/1» : World → Entity → Prop
 opaque «마련/1» : World → Entity → Prop
-opaque «매년2월말» : World → Entity → Prop
 opaque «명의» : World → Entity → Prop
 opaque «명의대여/1» : World → Entity → Prop
 opaque «목적/2» : World → Entity → Entity → Prop
@@ -206,6 +200,15 @@ opaque «환지/1» : World → Entity → Prop
 opaque «활성화» : World → Entity → Entity → Prop
 opaque «효율적추진필요» : World → Entity → Entity → Prop
 opaque «휴대전화교통조사/1» : World → Entity → Prop
+
+opaque «□지침» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Prop
+opaque «위촉임기□» : Quantity.Value → World → Entity → Prop
+opaque «조사□전» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «부동산거래신고11조적용» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -642,8 +645,6 @@ opaque «행정처분기준» : World → Entity → Prop
 def «행정처분기준».delegated : Delegated Unit :=
   { src := "L001968.A25.P3", instrument := "국토교통부령", what := "행정처분의 기준 및 절차와 그 밖에 필요한 사항" }
 
-opaque «6개월이내» : World → Entity → Prop
-
 opaque «계속가능» : World → Entity → Entity → Prop
 
 opaque «처분받음» : World → Entity → Entity → Prop
@@ -701,8 +702,6 @@ def «국토교통부령».delegated : Delegated Unit :=
 opaque «공고» : World → Entity → Prop
 
 opaque «행정처분내용» : World → Entity → Prop
-
-opaque «기한1월31일» : World → Entity → Prop
 
 opaque «정관» : World → Entity → Entity → Prop
 
@@ -882,8 +881,6 @@ opaque «관련계획» : World → Entity → Prop
 
 opaque «관련대책» : World → Entity → Prop
 
-opaque «제1항지침» : World → Entity → Prop
-
 opaque «도로노선인정» : World → Entity → Entity → Prop
 
 opaque «구축대책» : World → Entity → Prop
@@ -943,8 +940,6 @@ opaque «수립변경절차» : World → Entity → Prop
 opaque «변경» : World → Entity → Entity → Prop
 
 opaque «환승센터구축» : World → Entity → Prop
-
-opaque «기한5년» : World → Entity → Prop
 
 opaque «수립지침정함» : World → Entity → Entity → Prop
 
@@ -1105,8 +1100,6 @@ opaque «토지거래계약» : World → Entity → Prop
 opaque «복합환승센터안토지» : World → Entity → Prop
 
 opaque «개발실시계획승인» : World → Entity → Entity → Prop
-
-opaque «부동산거래신고11조적용» : World → Entity → Prop
 
 opaque «건축제한기준» : World → Entity → Prop
 
@@ -1857,8 +1850,6 @@ opaque «당연직위원» : World → Entity → Prop
 opaque «위촉직위원» : World → Entity → Prop
 
 opaque «국토교통부제2차관» : World → Entity → Prop
-
-opaque «위촉임기2년» : World → Entity → Prop
 
 opaque «관계행정기관차관» : World → Entity → Prop
 def «관계행정기관차관».delegated : Delegated Unit :=
@@ -2841,7 +2832,7 @@ def A16.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 개별교통조사 (x 는 제16조제1항에 따른 개별교통조사), 완료 (x 인 개별교통조사가 완료되었다)
     cond := fun w (x, i, e, a) => ((«개별교통조사» w i) ∧ («완료» w i) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i)
     --| 행위: 결과통보 (사건 e 가 개별교통조사 결과를 통보하는 행위), 국토교통부장관 (x 는 국토교통부장관)
-    act := fun w (x, i, e, a) => (∃ r : Entity, ((«결과통보» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«국토교통부장관» w auto7) ∧ Sym.«상대방» w e auto7)) ∧ Sym.«내용» w e r ∧ (∃ auto8 : Entity, ((«30일» w auto8) ∧ («시간내» w a e auto8))))) }
+    act := fun w (x, i, e, a) => (∃ r : Entity, ((«결과통보» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«국토교통부장관» w auto7) ∧ Sym.«상대방» w e auto7)) ∧ Sym.«내용» w e r ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { days := 30 })) ∧ («시간내» w a e auto8))))) }
 
 --| 국가통합교통체계효율화법 · L001968.A17.P1 · 규범 N1 (declaration)
 --| 목적절 '체계적·종합적으로 수집·분석·제공하기 위하여' 는 목적 선언
@@ -2993,7 +2984,7 @@ def A18.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k) => ((«평가대상사업목록» w k) ∧ Sym.«행위자» w x k)
     --| 행위: 제출 (사건 e 가 시행계획을 국토교통부장관에게 제출하는 행위), 국토교통부장관 (x 는 국토교통부장관), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, k) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«국토교통부장관» w auto10) ∧ Sym.«상대방» w e auto10)) ∧ Sym.«내용» w e k ∧ (∃ auto11 : Entity, ((«매년2월말» w auto11) ∧ («기한» w e auto11))))) }
+    act := fun w (x, k) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«국토교통부장관» w auto10) ∧ Sym.«상대방» w e auto10)) ∧ Sym.«내용» w e k ∧ (∃ auto11 : Entity, ((«매년□» (.dayOfYear 2 0) w auto11) ∧ («기한» w e auto11))))) }
 
 --| 국가통합교통체계효율화법 · L001968.A18.P3 · 규범 N4 (obligation)
 def A18.N4 : NormB (Entity × Entity) :=
@@ -3186,7 +3177,7 @@ def A25.N1 : NormB (Entity × Entity) :=
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, e) => (∃ r : Entity, ((«등록» w r) ∧ («취소/2» w x r)))
     --| 면제: 결격해당 (x 가 제22조 각 호의 결격사유 r 에 해당함), 임원변경 (x 가 6개월 이내에 임원 r 을 바꾸어 임명함), 6개월이내 (기간 r 이 6개월 이내임)
-    exempt := fun w (x, e) => (∃ r : Entity, ((«결격해당» w e r) ∧ («임원변경» w e r) ∧ («6개월이내» w r))) }
+    exempt := fun w (x, e) => (∃ r : Entity, ((«결격해당» w e r) ∧ («임원변경» w e r) ∧ (Quantity.denotes w r (.bound .le (.period { months := 6 }))))) }
 
 --| 국가통합교통체계효율화법 · L001968.A25.P2 · 규범 N2 (power)
 def A25.N2 : NormB (Entity × Entity) :=
@@ -3197,7 +3188,7 @@ def A25.N2 : NormB (Entity × Entity) :=
     --| 조건: 평가대행자 (x 는 공공교통시설 개발사업 타당성 평가대행자(평가대행자) 로 등록된 자), 등록기준미달 (x 가 제21조제2항 등록기준 r 을 갖추지 못함), 중요변경미등록 (x 가 중요 사항 r 의 변경등록을 하지 않음), 자료미보존 (x 가 평가서·자료 r 을 보존하지 않음), 평가서무단복제 (x 가 다른 평가서 r 의 내용을 무단 복제하여 평가서를 작성함), 평가서거짓부실작성 (x 가 평가서·자료 r 을 거짓으로 또는 부실하게 작성함), 명의대여또는일괄하도급 (x 가 등록증·명의를 빌려 주거나 도급 업무 r 을 일괄 하도급함), 업무미개시또는실적없음 (x 가 등록 후 2년 내 업무를 시작하지 않거나 3년 이상 실적이 없음)
     cond := fun w (x, e) => ((«평가대행자» w e) ∧ ((«등록기준미달» w e x) ∨ («중요변경미등록» w e x) ∨ («자료미보존» w e x) ∨ («평가서무단복제» w e x) ∨ («평가서거짓부실작성» w e x) ∨ («명의대여또는일괄하도급» w e x) ∨ («업무미개시또는실적없음» w e x)))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 6개월이내 (기간 r 이 6개월 이내임)
-    act := fun w (x, e) => (∃ p : Entity, ((«기간» w p) ∧ («6개월이내» w p) ∧ («정지명령» w x e p)))
+    act := fun w (x, e) => (∃ p : Entity, ((«기간» w p) ∧ (Quantity.denotes w p (.bound .le (.period { months := 6 }))) ∧ («정지명령» w x e p)))
     --| 대체 이행: 취소 (x 는 취소의 의사표시)
     alt := fun w (x, e) => (∃ r : Entity, («취소/2» w x r)) }
 
@@ -3260,7 +3251,7 @@ def A28.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 조사실시 (사건 e 는 주체 x 가 대상에 관하여 조사를 실시하는 행위이다)
     cond := fun w (x, e, y) => ((«조사실시/1» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 조사계획통지 (사건 e 는 조사 이유 및 내용 등에 관한 조사계획을 상대방에게 알리는 행위이다), 평가대행자 (x 는 공공교통시설 개발사업 타당성 평가대행자(평가대행자) 로 등록된 자), 조사7일전 (조사 7일 전까지)
-    act := fun w (x, e, y) => (∃ e2 c : Entity, ((«조사계획통지/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto18 : Entity, ((«평가대행자» w auto18) ∧ Sym.«상대방» w e2 auto18)) ∧ Sym.«내용» w e2 c ∧ (Sym.timely "조사 7일 전까지" "L001968.A28.P3" w e2 e)))
+    act := fun w (x, e, y) => (∃ e2 c : Entity, ((«조사계획통지/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto18 : Entity, ((«평가대행자» w auto18) ∧ Sym.«상대방» w e2 auto18)) ∧ Sym.«내용» w e2 c ∧ («조사□전» (.period { days := 7 }) w e2 e)))
     --| 면제: 긴급처리필요 (긴급히 처리할 필요), 사전통지목적달성불가 (사전 통지를 하면 조사의 목적을 달성할 수 없다고 판단되는 경우), 증거인멸우려 (증거인멸 등으로 조사의 목적을 달성할 수 없다고 판단되는 경우)
     exempt := fun w (x, e, y) => ((OT.evaluative "긴급히 처리할 필요" "L001968.A28.P3" w e) ∨ ((OT.evaluative "사전 통지를 하면 조사의 목적을 달성할 수 없다고 판단되는 경우" "L001968.A28.P3" w e) ∧ (OT.evaluative "증거인멸 등으로 조사의 목적을 달성할 수 없다고 판단되는 경우" "L001968.A28.P3" w e))) }
 
@@ -3274,7 +3265,7 @@ def A29.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 실적 (c 는 전년도 타당성 평가대행 실적)
     cond := fun w (x, k, e) => (∃ c : Entity, ((«실적» w c) ∧ Sym.«대상» w e c))
     --| 행위: 국토교통부장관 (x 는 국토교통부장관), 보고 (e 는 실적을 국토교통부장관에게 보고하는 사건), 기한1월31일 (매년 1월 31일까지), 국토교통부령
-    act := fun w (x, k, e) => (∃ y : Entity, ((«국토교통부장관» w y) ∧ («보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ («기한1월31일» w e) ∧ («국토교통부령» w k))) }
+    act := fun w (x, k, e) => (∃ y : Entity, ((«국토교통부장관» w y) ∧ («보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ («기한□» (.dayOfYear 1 31) w e) ∧ («국토교통부령» w k))) }
 
 --| 국가통합교통체계효율화법 · L001968.A29.P2 · 규범 N2 (obligation)
 --| 매년 한 번 이상 공고; 공고 방법은 국토교통부령에 위임
@@ -3648,7 +3639,7 @@ def A41.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관계행정기관장 (x 는 관계 행정기관의 장 (L001968.A4.P3))
     subject := fun w (x, e, c) => («관계행정기관장» w x)
     --| 조건: 제1항지침 (c 는 제1항에 따른 연계교통체계지침)
-    cond := fun w (x, e, c) => («제1항지침» w c)
+    cond := fun w (x, e, c) => («□지침» (.ref "L001968.A41.P1") w c)
     --| 행위: 추진 (e 는 관련 개발사업·계획·대책을 지침에 따라 추진하는 사건), 관련개발사업 (c 는 관련 개발사업), 관련계획 (c 는 관련 계획), 관련대책 (c 는 관련 대책)
     act := fun w (x, e, c) => (∃ e : Entity, ((«추진» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («관련개발사업» w c) ∧ («관련계획» w c) ∧ («관련대책» w c))) }
 
@@ -3731,7 +3722,7 @@ def A44.N1 : NormB (Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, p) => («국토교통부장관» w x)
     --| 조건: 기한5년 (p 는 5년 단위로 수립된다), 환승센터구축 (x 는 환승센터 및 복합환승센터의 구축)
-    cond := fun w (x, p) => ((«기한5년» w p) ∧ («환승센터구축» w p))
+    cond := fun w (x, p) => ((«기한□» (.period { years := 5 }) w p) ∧ («환승센터구축» w p))
     --| 행위: 심의 (위원회 x 가 사항 c 를 심의하는 사건), 국가교통위원회 (x 는 국가교통위원회), 수립 (e 는 x 가 중기투자계획을 세우는 행위)
     act := fun w (x, p) => (∃ e b : Entity, ((«심의/1» w e) ∧ («국가교통위원회» w b) ∧ Sym.«대상» w e p ∧ Sym.«행위자» w e b ∧ (∃ f : Entity, ((«수립/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«내용» w f p)))) }
 
@@ -4019,7 +4010,7 @@ def A51.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사본송부 (사건 e 에서 x 가 관계 서류 사본 c 를 y 에게 보냄), 지정권자 (복합환승센터를 지정하는 권한을 가진 자)
     cond := fun w (x, c, e) => (∃ e0 c0 : Entity, (∃ auto20 : Entity, ((«지정권자» w auto20) ∧ («사본송부/4» w e0 auto20 c0 x))))
     --| 행위: 열람제공 (사건 e 에서 x 가 사본 c 를 일반인이 14일 이상 열람할 수 있게 함)
-    act := fun w (x, c, e) => (∃ e : Entity, (∃ auto21 : Entity, ((«14일이상» w auto21) ∧ («열람제공/4» w e x c auto21)))) }
+    act := fun w (x, c, e) => (∃ e : Entity, (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.bound .ge (.period { days := 14 }))) ∧ («열람제공/4» w e x c auto21)))) }
 
 --| 국가통합교통체계효율화법 · L001968.A52.P1 · 규범 N1 (declaration)
 --| 제2항 협의 완료 사항에 한함
@@ -4249,7 +4240,7 @@ def A58.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 요청일 (a 는 e 가 요청된 날)
     cond := fun w (x, h, e, a) => ((«협의요청» w h) ∧ («요청일» w a h) ∧ Sym.«행위자» w h x)
     --| 행위: 조치 (사건 e 에서 주체가 중기투자계획 추진을 위한 조치를 한다), 지체없이 (사건 a 로부터 사건 e 까지 지체 없이)
-    act := fun w (x, h, e, a) => (∃ e : Entity, ((«조치/1» w e) ∧ Sym.«행위자» w e x ∧ (Sym.timely "지체 없이" "L001968.A81.P1" w a e) ∧ («기한30일이내» w a e))) }
+    act := fun w (x, h, e, a) => (∃ e : Entity, ((«조치/1» w e) ∧ Sym.«행위자» w e x ∧ (Sym.timely "지체 없이" "L001968.A81.P1" w a e) ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 국가통합교통체계효율화법 · L001968.A58.P4 · 규범 N5 (declaration)
 --| 다른 법령에도 불구하고 적용
@@ -4900,7 +4891,7 @@ def A85.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 표준인증기관 (x 는 지능형교통체계 표준인증기관), 품질인증기관 (x 는 지능형교통체계 품질인증기관)
     cond := fun w (x, y, e) => ((«표준인증기관» w y) ∨ («품질인증기관» w y))
     --| 행위: 지정취소 (사건 e 로 기관 y 의 지정이 취소되었다), 업무정지명령 (사건 e 로 기관 y 에게 업무의 전부 또는 일부 정지를 명하였다), 업무정지기간 (기간 p 는 기관 y 의 업무정지 기간이다)
-    act := fun w (x, y, e) => (∃ e : Entity, (((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ (∃ e2 p : Entity, ((«업무정지명령/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ («업무정지기간» w p y) ∧ («기간6개월이내» w p)))))
+    act := fun w (x, y, e) => (∃ e : Entity, (((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ (∃ e2 p : Entity, ((«업무정지명령/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ («업무정지기간» w p y) ∧ («기간□» (.bound .le (.period { months := 6 })) w p)))))
     --| 면제: -
     exempt := fun w (x, y, e) => False }
 
@@ -5292,7 +5283,7 @@ def A99.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 교통기술연구개발사업 (x 는 교통기술 연구ㆍ개발사업), 참여 (x 가 사업 y 에 참여한다), 연구개발불량 (x 의 연구개발 결과가 극히 불량하다), 누설 (x 가 내용 y 를 누설한다), 정당한사유없음 (x 에게 정당한 사유가 없다), 유출 (x 가 내용 y 를 유출한다), 연구개발과제 (x 는 교통기술 연구ㆍ개발과제), 수행포기 (x 가 과제 y 의 수행을 포기한다), 사용용도외사용 (x 가 연구개발비 y 를 사용 용도 외의 용도로 사용한다), 지식재산권명의출원등록 (x 가 지식재산권 y 를 임직원 명의로 출원하거나 등록한다), 연구부정행위 (x 가 연구개발의 자료나 결과를 위조·변조·표절하는 등 연구 부정행위를 한다), 기술료미납 (x 가 기술료 y 를 내지 아니한다)
     cond := fun w (x, p, s) => (∃ p : Entity, ((«교통기술연구개발사업» w s) ∧ («참여» w p s) ∧ ((«연구개발불량» w p) ∨ (∃ c : Entity, ((«누설» w p c) ∧ (OT.evaluative "정당한 사유 없이" "" w p))) ∨ (∃ c : Entity, ((«유출» w p c) ∧ (OT.evaluative "정당한 사유 없이" "" w p))) ∨ (∃ j : Entity, ((«연구개발과제» w j) ∧ («수행포기» w p j) ∧ (OT.evaluative "정당한 사유 없이" "" w p))) ∨ (∃ b : Entity, («사용용도외사용» w p b)) ∨ (∃ w' : Entity, ((«지식재산권명의출원등록» w p w') ∧ (OT.evaluative "정당한 사유 없이" "" w p))) ∨ («연구부정행위» w p) ∨ (∃ f : Entity, ((«기술료미납» w p f) ∧ (OT.evaluative "정당한 사유 없이" "" w p))))))
     --| 행위: 참여제한 (사건 e 로 주체 x 가 사업 y 의 참여를 제한한다 (z 는 기간)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, p, s) => (∃ e z : Entity, ((«참여제한» w e p s) ∧ Sym.«행위자» w e x ∧ («기간5년이내» w z) ∧ («기간/2» w e z))) }
+    act := fun w (x, p, s) => (∃ e z : Entity, ((«참여제한» w e p s) ∧ Sym.«행위자» w e x ∧ («기간□» (.bound .le (.period { years := 5 })) w z) ∧ («기간/2» w e z))) }
 
 --| 국가통합교통체계효율화법 · L001968.A99.P2 · 규범 N2 (obligation)
 def A99.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -5724,7 +5715,7 @@ def A107.N5 : NormB (Entity) :=
     --| 조건: 위촉직위원 (x 는 교통 관련 분야 전문지식과 경험이 풍부한 사람 중 위원장이 위촉한 위원)
     cond := fun w x => («위촉직위원» w x)
     --| 행위: 위촉임기2년 (x 위촉직 위원의 임기는 2년이다)
-    act := fun w x => («위촉임기2년» w x) }
+    act := fun w x => («위촉임기□» (.period { years := 2 }) w x) }
 
 --| 국가통합교통체계효율화법 · L001968.A108.P1 · 규범 N1 (constitutive)
 --| 구성원 자격(관계 행정기관 공무원, 교통 전문지식자)은 cond 가 아니라 구성 조건으로 vocab 에 있음
@@ -5878,7 +5869,8 @@ def A117.I1 : SanctionB :=
     --| 부과 요건: 표준인증품질인증받음 (x 가 거짓이나 부정한 방법으로 표준인증 또는 품질인증을 받았다)
     trigger := fun w x => («표준인증품질인증받음» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 국가통합교통체계효율화법 · L001968.A117.I2 · 형벌 (필수, 법원)
 def A117.I2 : SanctionB :=
@@ -5888,7 +5880,8 @@ def A117.I2 : SanctionB :=
     --| 부과 요건: 표준인증기관품질인증기관지정받음 (x 가 거짓이나 부정한 방법으로 표준인증기관 또는 품질인증기관 지정을 받았다)
     trigger := fun w x => («표준인증기관품질인증기관지정받음» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 국가통합교통체계효율화법 · L001968.A117.I3 · 형벌 (필수, 법원)
 def A117.I3 : SanctionB :=
@@ -5898,7 +5891,8 @@ def A117.I3 : SanctionB :=
     --| 부과 요건: 인증표시위반판매진열 (x 가 인증표시 위반 장비·제품을 판매하거나 진열·홍보하였다)
     trigger := fun w x => («인증표시위반판매진열» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 국가통합교통체계효율화법 · L001968.A117.I4 · 형벌 (필수, 법원)
 def A117.I4 : SanctionB :=
@@ -5908,7 +5902,8 @@ def A117.I4 : SanctionB :=
     --| 부과 요건: 시정명령불이행 (x 가 시정 명령을 이행하지 아니하였다)
     trigger := fun w x => («시정명령불이행» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 국가통합교통체계효율화법 · L001968.A117.I5 · 형벌 (필수, 법원)
 def A117.I5 : SanctionB :=
@@ -5918,7 +5913,8 @@ def A117.I5 : SanctionB :=
     --| 부과 요건: 업무정지중업무수행 (x 가 업무정지 기간 중 해당 업무를 수행하였다)
     trigger := fun w x => («업무정지중업무수행» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 국가통합교통체계효율화법 · L001968.A117.I6 · 형벌 (필수, 법원)
 def A117.I6 : SanctionB :=
@@ -5928,7 +5924,8 @@ def A117.I6 : SanctionB :=
     --| 부과 요건: 철거이전파손 (x 가 정당한 사유 없이 지능형교통체계를 철거·이전하거나 파손하였다)
     trigger := fun w x => («철거이전파손» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 국가통합교통체계효율화법 · L001968.A117.I7 · 형벌 (필수, 법원)
 def A117.I7 : SanctionB :=
@@ -5938,7 +5935,8 @@ def A117.I7 : SanctionB :=
     --| 부과 요건: 교통정보위작변작행사 (x 가 교통정보를 위작·변작하거나 위작·변작된 기록을 행사하였다)
     trigger := fun w x => («교통정보위작변작행사» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 국가통합교통체계효율화법 · L001968.A118.I1 · 형벌 (필수, 법원)
 def A118.I1 : SanctionB :=
@@ -5948,7 +5946,8 @@ def A118.I1 : SanctionB :=
     --| 부과 요건: 사업시행자지정받음 (x 가 거짓이나 그 밖의 부정한 방법으로 사업시행자 지정을 받음 (사건 e)), 부정수단 (사건 e 를 거짓이나 그 밖의 부정한 방법으로 얻은 것)
     trigger := fun w x => (∃ e : Entity, ((«사업시행자지정받음» w x e) ∧ («부정수단» w x e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국가통합교통체계효율화법 · L001968.A118.I2 · 형벌 (필수, 법원)
 def A118.I2 : SanctionB :=
@@ -5958,7 +5957,8 @@ def A118.I2 : SanctionB :=
     --| 부과 요건: 실시계획승인받음 (x 가 거짓이나 그 밖의 부정한 방법으로 복합환승센터개발실시계획 승인을 받음 (사건 e)), 부정수단 (사건 e 를 거짓이나 그 밖의 부정한 방법으로 얻은 것)
     trigger := fun w x => (∃ e : Entity, ((«실시계획승인받음» w x e) ∧ («부정수단» w x e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국가통합교통체계효율화법 · L001968.A118.I3 · 형벌 (필수, 법원)
 def A118.I3 : SanctionB :=
@@ -5968,7 +5968,8 @@ def A118.I3 : SanctionB :=
     --| 부과 요건: 준공인가받음 (x 가 거짓이나 그 밖의 부정한 방법으로 준공인가를 받음 (사건 e)), 부정수단 (사건 e 를 거짓이나 그 밖의 부정한 방법으로 얻은 것)
     trigger := fun w x => (∃ e : Entity, ((«준공인가받음» w x e) ∧ («부정수단» w x e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국가통합교통체계효율화법 · L001968.A118.I4 · 형벌 (필수, 법원)
 def A118.I4 : SanctionB :=
@@ -5978,7 +5979,8 @@ def A118.I4 : SanctionB :=
     --| 부과 요건: 처분 (x 가 개체 i 를 처분함), 처분위반 (x 가 환승시설 설치 완료 전 분양받은 토지ㆍ시설을 y 로 처분함)
     trigger := fun w x => (∃ y : Entity, ((«처분/1» w y) ∧ («처분위반» w x y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국가통합교통체계효율화법 · L001968.A121 · 벌금 (필수, 법원)
 def A121 : SanctionB :=

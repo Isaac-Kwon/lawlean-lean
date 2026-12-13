@@ -131,12 +131,10 @@ opaque «전통적방식» : World → Entity → Prop
 opaque «점검/1» : World → Entity → Prop
 opaque «정부와지방자치단체장» : World → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
-opaque «제26조의4» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제시받음» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
-opaque «조사주기3년/1» : World → Entity → Prop
 opaque «조정각하/1» : World → Entity → Prop
 opaque «조정안작성/1» : World → Entity → Prop
 opaque «조정안제시/1» : World → Entity → Prop
@@ -194,6 +192,15 @@ opaque «화재안전노력/3» : World → Entity → Entity → Entity → Pro
 opaque «환전/1» : World → Entity → Prop
 opaque «환지» : World → Entity → Prop
 opaque «회의» : World → Entity → Prop
+
+opaque «□각호용도» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□고객» : Quantity.Value → World → Entity → Prop
+opaque «□권한» : Quantity.Value → World → Entity → Prop
+opaque «□평가자» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «고시후□미시행» : Quantity.Value → World → Entity → Entity → Prop
+opaque «수평거리□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «조사주기□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -355,8 +362,6 @@ opaque «평가결과» : World → Entity → Prop
 
 opaque «평가결과제출» : World → Entity → Entity → Prop
 
-opaque «제1항평가자» : World → Entity → Prop
-
 opaque «평가대상절차위임» : World → Prop
 def «평가대상절차위임».delegated : Delegated Unit :=
   { src := "L009767.A8.P3", instrument := "중소벤처기업부령", what := "평가대상의 범위, 평가절차 등에 관한 사항" }
@@ -404,12 +409,6 @@ def «조례정함범위».delegated : Delegated Unit :=
   { src := "L009767.A9_2.P3", instrument := "대통령령", what := "대통령령으로 정하는 범위" }
 
 opaque «인정취소» : World → Entity → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Prop
-
-opaque «제2호해당» : World → Entity → Prop
-
-opaque «제3호해당» : World → Entity → Prop
 
 opaque «청문» : World → Entity → Entity → Prop
 
@@ -548,13 +547,9 @@ opaque «빈점포» : World → Entity → Prop
 
 opaque «활용» : World → Entity → Entity → Prop
 
-opaque «제1항각호용도» : World → Entity → Entity → Prop
-
 opaque «비용지원» : World → Entity → Entity → Entity → Prop
 
 opaque «문화교육프로그램» : World → Entity → Prop
-
-opaque «제1항2호의3고객» : World → Entity → Prop
 
 opaque «상거래현대화시범점포» : World → Entity → Prop
 
@@ -727,8 +722,6 @@ def «사업계획승인관련사항».delegated : Delegated Unit :=
 opaque «승인취소가능» : World → Entity → Entity → Prop
 
 opaque «취소사유» : World → Entity → Entity → Prop
-
-opaque «고시후3년미시행» : World → Entity → Entity → Prop
 
 opaque «시정명령미이행» : World → Entity → Entity → Prop
 
@@ -1024,8 +1017,6 @@ opaque «비용지원가능» : World → Entity → Entity → Prop
 
 opaque «유통실태» : World → Entity → Prop
 
-opaque «조사주기3년» : World → Entity → Entity → Prop
-
 opaque «요청대상기관» : World → Entity → Prop
 
 opaque «조사실시» : World → Entity → Entity → Prop
@@ -1216,8 +1207,6 @@ opaque «한국토지주택공사» : World → Entity → Prop
 
 opaque «지방공사» : World → Entity → Prop
 
-opaque «제41조제3항해당» : World → Entity → Prop
-
 opaque «시장정비구역범위» : World → Entity → Prop
 
 opaque «시장정비사업필요성» : World → Entity → Prop
@@ -1249,10 +1238,6 @@ opaque «동의받음» : World → Entity → Entity → Prop
 opaque «시장정비구역토지» : World → Entity → Entity → Prop
 
 opaque «동의받음대상» : World → Entity → Entity → Prop
-
-opaque «토지면적5분의3이상소유동의» : World → Entity → Entity → Prop
-
-opaque «동의자5분의3이상» : World → Entity → Entity → Prop
 
 opaque «다른법률불구» : World → Entity → Prop
 
@@ -1506,8 +1491,6 @@ def «대통령령요건».delegated : Delegated Unit :=
   { src := "L009767.A49.P6", instrument := "대통령령", what := "입점상인 중 무주택자 요건" }
 
 opaque «1세대1주택» : World → Entity → Prop
-
-opaque «주택법54조요건» : World → Entity → Prop
 
 opaque «수의계약일시사용허용» : World → Entity → Entity → Entity → Prop
 
@@ -1802,8 +1785,6 @@ opaque «포상금지급» : World → Entity → Prop
 
 opaque «신고접수처리업무» : World → Entity → Entity → Prop
 
-opaque «연1회이상» : World → Entity → Prop
-
 opaque «위임» : World → Entity → Prop
 
 opaque «권한일부» : World → Entity → Prop
@@ -1822,8 +1803,6 @@ opaque «연합회대표» : World → Entity → Prop
 
 opaque «공단대표» : World → Entity → Prop
 
-opaque «제16조1항권한» : World → Entity → Prop
-
 opaque «행위» : World → Entity → Prop
 
 opaque «징역» : World → Entity → Prop
@@ -1834,19 +1813,9 @@ opaque «명령» : World → Entity → Prop
 
 opaque «명령위반» : World → Entity → Prop
 
-opaque «징역1년이하» : World → Entity → Prop
-
-opaque «벌금3천만원이하» : World → Entity → Prop
-
 opaque «등록없이부정유통» : World → Entity → Prop
 
 opaque «개별가맹점미등록수취» : World → Entity → Prop
-
-opaque «벌금2천만원이하» : World → Entity → Prop
-
-opaque «제66조명령위반» : World → Entity → Prop
-
-opaque «벌금1천만원이하» : World → Entity → Prop
 
 opaque «대리인» : World → Entity → Entity → Prop
 
@@ -2143,7 +2112,7 @@ def A8.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L009767.A8.P2"
     kind := .obligation
     --| 주체: 제1항평가자 (x 는 제1항에 따라 지원사업 효과를 평가한 지방자치단체의 장)
-    subject := fun w (x, r, e) => («제1항평가자» w x)
+    subject := fun w (x, r, e) => («□평가자» (.ref "L009767.A8.P1") w x)
     --| 조건: 평가결과 (x 는 사업 효과 평가의 결과)
     cond := fun w (x, r, e) => ((«평가결과» w r) ∧ Sym.«행위자» w e x)
     --| 행위: 평가결과제출 (x 가 평가 결과 c 를 중소벤처기업부장관에게 제출한 사건), 중소벤처기업부장관 (x 는 중소벤처기업부장관)
@@ -2283,11 +2252,11 @@ def A10_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장·군수·구청장)
     subject := fun w (x, i, k) => («시장군수구청장» w x)
     --| 조건: 시장인정 (k 는 시장 i 의 인정을 받은 상태), 제1호해당 (i 는 거짓이나 그 밖의 부정한 방법으로 시장을 인정받은 경우), 제2호해당 (i 는 제2조제1호에 따른 인정요건을 충족하지 못하는 경우), 제3호해당 (i 는 시장의 영업을 정당한 사유 없이 1년 이상 계속하여 휴업하는 경우)
-    cond := fun w (x, i, k) => ((«시장인정» w i k) ∧ ((«제1호해당» w i) ∨ («제2호해당» w i) ∨ («제3호해당» w i)))
+    cond := fun w (x, i, k) => ((«시장인정» w i k) ∧ ((«□해당» (.ref "L009767.A10_2.P1.I1") w i) ∨ («□해당» (.ref "L009767.A10_2.P1.I2") w i) ∨ («□해당» (.ref "L009767.A10_2.P1.I3") w i)))
     --| 행위: 인정취소 (e 는 시장 k 의 인정을 취소하는 사건)
     act := fun w (x, i, k) => (∃ e : Entity, ((«인정취소» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 제1호해당 (i 는 거짓이나 그 밖의 부정한 방법으로 시장을 인정받은 경우), 제2호해당 (i 는 제2조제1호에 따른 인정요건을 충족하지 못하는 경우), 제3호해당 (i 는 시장의 영업을 정당한 사유 없이 1년 이상 계속하여 휴업하는 경우)
-    exempt := fun w (x, i, k) => ¬ ((«제1호해당» w i) ∨ («제2호해당» w i) ∨ («제3호해당» w i)) }
+    exempt := fun w (x, i, k) => ¬ ((«□해당» (.ref "L009767.A10_2.P1.I1") w i) ∨ («□해당» (.ref "L009767.A10_2.P1.I2") w i) ∨ («□해당» (.ref "L009767.A10_2.P1.I3") w i)) }
 
 --| 전통시장 및 상점가 육성을 위한 특별법 · L009767.A10_2.P2 · 규범 N2 (obligation)
 --| 제1항에 따라 인정을 취소하려는 경우의 선행 절차
@@ -2607,7 +2576,7 @@ def A17.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, y, c) => ((«정부» w x) ∨ («지방자치단체» w x))
     --| 조건: 비영리법인 (x 는 학술·종교·자선 등 영리 아닌 사업을 목적으로 하는 법인), 제1항각호용도 (c 는 점포 y 의 제1항 각 호 용도), 활용 (x 가 점포 y 를 제1항 각 호의 장소로 활용함)
-    cond := fun w (x, y, c) => ((«비영리법인» w y) ∨ ((«개인» w y) ∧ («제1항각호용도» w c y) ∧ («활용» w y c)))
+    cond := fun w (x, y, c) => ((«비영리법인» w y) ∨ ((«개인» w y) ∧ («□각호용도» (.ref "L009767.A17.P1") w c y) ∧ («활용» w y c)))
     --| 행위: 비용지원 (주체 x 가 대상 y 의 비용을 예산 범위에서 지원하거나 보조함), 예산범위 (예산의 범위에서)
     act := fun w (x, y, c) => ((«비용지원» w x y c) ∧ (OT.evaluative "예산의 범위에서" "L009767.A25.P2" w c)) }
 
@@ -2618,7 +2587,7 @@ def A17.N3 : NormB (Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, y) => ((«정부» w x) ∨ («지방자치단체» w x))
     --| 조건: 제1항2호의3고객 (x 는 제1항제2호의3 프로그램을 이용하는 장애인·노인·임산부·저소득층 등 고객)
-    cond := fun w (x, y) => («제1항2호의3고객» w y)
+    cond := fun w (x, y) => («□고객» (.ref "L009767.A17.P1.I2_3") w y)
     --| 행위: 비용지원 (주체 x 가 대상 y 의 비용을 예산 범위에서 지원하거나 보조함), 문화교육프로그램 (x 는 장애인·노인·임산부 등 고객을 위한 문화·교육 프로그램), 예산범위 (예산의 범위에서)
     act := fun w (x, y) => ((∃ auto5 : Entity, ((«문화교육프로그램» w auto5) ∧ («비용지원» w x y auto5))) ∧ (OT.evaluative "예산의 범위에서" "L009767.A25.P2" w y)) }
 
@@ -2893,7 +2862,7 @@ def A19_6.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, y, k) => («중소벤처기업부장관» w x)
     --| 조건: 취소사유 (i 는 제19조의6제1항 각 호 중 하나에 해당하는 취소 사유, k 는 승인), 고시후3년미시행 (승인 k 가 고시된 날부터 3년 내에 사업 i 가 시행되지 않음), 시정명령미이행 (사업 i 에 대한 시정명령이 시정기간 내에 이행되지 않음)
-    cond := fun w (x, y, k) => (∃ i : Entity, ((«취소사유» w i k) ∧ ((«고시후3년미시행» w i k) ∨ («시정명령미이행» w i k))))
+    cond := fun w (x, y, k) => (∃ i : Entity, ((«취소사유» w i k) ∧ ((«고시후□미시행» (.period { years := 3 }) w i k) ∨ («시정명령미이행» w i k))))
     --| 행위: 권고 (사건 e 로 x 가 y 에게 대상 c 를 권고한다)
     act := fun w (x, y, k) => (∃ e c : Entity, ((«권고» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ Sym.«대상» w c k)) }
 
@@ -3441,7 +3410,7 @@ def A26_8.N1 : NormB (Entity × Entity) :=
     --| 조건: 유통실태 (x 는 온누리상품권의 사용 및 환전 등 유통 실태)
     cond := fun w (x, i) => («유통실태» w i)
     --| 행위: 조사 (e 는 조사 사건, 대상 c 에 대한 조사), 조사주기3년 (사건 e 는 3년마다 이루어지는 조사)
-    act := fun w (x, i) => (∃ e : Entity, ((«조사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («조사주기3년/1» w e))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«조사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («조사주기□» (.period { years := 3 }) w e))) }
 
 --| 전통시장 및 상점가 육성을 위한 특별법 · L009767.A26_8.P2 · 규범 N2 (permission)
 --| 제1항에 따른 조사를 하는 경우의 조건을 cond 에 암묵적으로 둠
@@ -3609,7 +3578,7 @@ def A26_13.N1 : NormB (Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, c) => («중소벤처기업부장관» w x)
     --| 조건: -
-    cond := fun w (x, c) => ((«가맹점등록» w c) ∧ («제26조의4» w c))
+    cond := fun w (x, c) => ((«가맹점등록» w c) ∧ (Quantity.denotes w c (.ref "L009767.A26_4")))
     --| 행위: 주기적점검 (사건 e 는 주체 x 가 대상 c 에 대해 주기적으로 점검하는 행위)
     act := fun w (x, c) => (∃ e : Entity, ((«주기적점검» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -4427,7 +4396,7 @@ def A53.N1 : NormB (Entity × Entity) :=
     --| 조건: 복합형상가건물, 시장정비사업시행인가 (x 는 시장정비사업 시행인가를 받은 자), 대통령령지역
     cond := fun w (x, i) => ((«복합형상가건물» w i) ∧ («시장정비사업시행인가» w x) ∧ («대통령령지역» w i))
     --| 행위: 건축법높이제한배제 (건축법 제61조제2항 적용이 i 에 대해 배제됨), 수평거리4배이하 (채광높이가 인접 수평거리의 4배 이하)
-    act := fun w (x, i) => ((«건축법높이제한배제» w x i) ∧ (Sym.evaluative2 "수평거리의 4배 이하의 범위" "L009767.A53" w i i)) }
+    act := fun w (x, i) => ((«건축법높이제한배제» w x i) ∧ («수평거리□» (.bound .le (.times (mkRat 4 1))) w i i)) }
 
 --| 전통시장 및 상점가 육성을 위한 특별법 · L009767.A53_2 · 규범 N1 (declaration)
 --| 대통령령이 6미터 이내 범위에서 정할 내용을 선언; 위임 내용은 vocab 의 delegated 로 기록
@@ -4934,7 +4903,7 @@ def A70_3.N6 : NormB (Entity) :=
     --| 주체: 심의위원회 (x 는 시ㆍ도에 둔 시장정비사업 심의위원회)
     subject := fun w x => («심의위원회» w x)
     --| 조건: 연1회이상 (x 는 연 1회 이상 개최되는 주기 (심의위원회 회의 개최 주기))
-    cond := fun w x => (∃ t : Entity, («연1회이상» w t))
+    cond := fun w x => (∃ t : Entity, (Quantity.denotes w t (.bound .ge (.freq 1 { years := 1 }))))
     --| 행위: -
     act := fun w x => (∃ e : Entity, ((«개최» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto25 : Entity, ((«회의» w auto25) ∧ Sym.«대상» w e auto25)))) }
 
@@ -4970,7 +4939,7 @@ def A71.N3 : NormB (Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, c) => («중소벤처기업부장관» w x)
     --| 조건: 제16조1항권한 (x 는 제16조제1항에 따른 권한의 일부)
-    cond := fun w (x, c) => («제16조1항권한» w c)
+    cond := fun w (x, c) => («□권한» (.ref "L009767.A16.P1") w c)
     --| 행위: 위탁하다 (a 가 b 에게 권한 c 를 위탁하다), 전문기관 (x 는 전문성을 보유한 기관 (한국전기안전공사 등 열거 기관))
     act := fun w (x, c) => (∃ e y : Entity, ((«위탁하다» w x y c) ∧ («전문기관» w y))) }
 

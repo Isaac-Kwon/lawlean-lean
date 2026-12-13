@@ -1,0 +1,472 @@
+{
+ "counts": {
+  "index": 2,
+  "ordinal": 1,
+  "ref_unresolved": 2,
+  "typed": 22,
+  "typed_denotes": 5,
+  "typed_generic": 16,
+  "typed_span": 1,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자인수변제",
+   "owner": "def:면제등",
+   "src": "L001561.A36.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "비율이상30",
+   "owner": "def:특정법인",
+   "src": "L001561.A45_5.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항경우",
+   "owner": "A19.N5",
+   "src": "L001561.A19.P4",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001561.A19.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "최소공제금액5억",
+   "owner": "A19.N5",
+   "src": "L001561.A19.P4",
+   "status": "typed",
+   "stem": "최소공제금액□",
+   "values": [
+    {
+     "t": "money",
+     "won": 500000000
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "delegated",
+   "name": "1세대1주택",
+   "owner": "A23_2.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L001561.A23_2.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5억초과",
+   "owner": "A24.N1",
+   "reason": "digits not understood: '5'",
+   "src": "L001561.A24",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "제3호적용",
+   "owner": "A24.N1",
+   "src": "L001561.A24",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001561.A24.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "상속세과세가액5억이하",
+   "owner": "A28.N1",
+   "src": "L001561.A28.P1",
+   "status": "typed",
+   "stem": "상속세과세가액□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 500000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항적용",
+   "owner": "A33.N2",
+   "src": "L001561.A33.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001561.A33.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항적용",
+   "owner": "A34.N2",
+   "src": "L001561.A34.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001561.A34.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "대출기간1년",
+   "owner": "A41_4.N2",
+   "src": "L001561.A41_4.P2",
+   "status": "typed",
+   "stem": "대출기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년",
+   "owner": "A42.N2",
+   "src": "L001561.A42.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "5년이내",
+   "owner": "A42_3.N1",
+   "src": "L001561.A42_3.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항적용",
+   "owner": "A42_3.N4",
+   "src": "L001561.A42_3.P3",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001561.A42_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "소급1년",
+   "owner": "A43.N2",
+   "src": "L001561.A43.P2",
+   "status": "typed",
+   "stem": "소급□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "100만원초과",
+   "owner": "A50_2.N1",
+   "src": "L001561.A50_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 1000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항사유해당",
+   "owner": "A50_2.N2",
+   "src": "L001561.A50_2.P2",
+   "status": "typed",
+   "stem": "□사유해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001561.A50_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "4촌3촌친족공제대상",
+   "owner": "A53.N1",
+   "src": "L001561.A53",
+   "status": "typed",
+   "stem": "□□친족공제대상",
+   "values": [
+    {
+     "n": 4,
+     "t": "count",
+     "unit": "촌"
+    },
+    {
+     "n": 3,
+     "t": "count",
+     "unit": "촌"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2천만원",
+   "owner": "A53.N3",
+   "src": "L001561.A53.I2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 20000000
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "혼인전후2년이내",
+   "owner": "A53_2.N1",
+   "src": "L001561.A53_2.P1",
+   "status": "typed",
+   "stem": "혼인전후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1억원",
+   "owner": "A53_2.N1",
+   "src": "L001561.A53_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 100000000
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "출생입양2년이내",
+   "owner": "A53_2.N3",
+   "src": "L001561.A53_2.P2",
+   "status": "typed",
+   "stem": "출생입양□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1억원",
+   "owner": "A53_2.N3",
+   "src": "L001561.A53_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 100000000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수20",
+   "owner": "A63.N5",
+   "src": "L001561.A63.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "납부한도1천만원초과",
+   "owner": "A70.N2",
+   "src": "L001561.A70.P2",
+   "status": "typed",
+   "stem": "납부한도□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 10000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "납부세액2천만원초과",
+   "owner": "A71.N1",
+   "src": "L001561.A71.P1",
+   "status": "typed",
+   "stem": "납부세액□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 20000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "회차세액1천만원초과",
+   "owner": "A71.N4",
+   "src": "L001561.A71.P2",
+   "status": "typed",
+   "stem": "회차세액□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 10000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "국세기본법제81조의13해당",
+   "owner": "A85.N2",
+   "ref": {
+    "art": 81,
+    "branch": 13
+   },
+   "src": "L001561.A85.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "국세기본법제81조의13해당",
+   "owner": "A85.N3",
+   "ref": {
+    "art": 81,
+    "branch": 13
+   },
+   "src": "L001561.A85.P2",
+   "status": "ref_unresolved"
+  }
+ ]
+}

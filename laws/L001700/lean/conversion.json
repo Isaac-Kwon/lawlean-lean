@@ -1,28 +1,128 @@
 {
  "entries": [
   {
-   "ident": "T14ilinae",
-   "term": "<<14일이내>>"
-  },
-  {
-   "ident": "T1hoehanjeong",
-   "term": "<<1회한정>>"
-  },
-  {
    "ident": "T2wol",
    "term": "<<2월>>"
   },
   {
-   "ident": "T2ju",
-   "term": "<<2주>>"
-  },
-  {
-   "ident": "T30ilgigan",
-   "term": "<<30일기간>>"
-  },
-  {
    "ident": "N1",
    "term": "<<N1'>>"
+  },
+  {
+   "ident": "QQGwanhal",
+   "term": "<<□□관할>>"
+  },
+  {
+   "ident": "QGakhoin",
+   "term": "<<□각호인>>"
+  },
+  {
+   "ident": "QGyeoljeong",
+   "term": "<<□결정>>"
+  },
+  {
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
+  },
+  {
+   "ident": "QGigan",
+   "term": "<<□기간>>"
+  },
+  {
+   "ident": "QDanseogyeongu",
+   "term": "<<□단서경우>>"
+  },
+  {
+   "ident": "QDangsaja",
+   "term": "<<□당사자>>"
+  },
+  {
+   "ident": "QDaesang",
+   "term": "<<□대상>>"
+  },
+  {
+   "ident": "QMyeongryeong",
+   "term": "<<□명령>>"
+  },
+  {
+   "ident": "QBeopwon",
+   "term": "<<□법원>>"
+  },
+  {
+   "ident": "QBonmun",
+   "term": "<<□본문>>"
+  },
+  {
+   "ident": "QBonmunjeokyong",
+   "term": "<<□본문적용>>"
+  },
+  {
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QSanggo",
+   "term": "<<□상고>>"
+  },
+  {
+   "ident": "QSongdal",
+   "term": "<<□송달>>"
+  },
+  {
+   "ident": "QSincheong",
+   "term": "<<□신청>>"
+  },
+  {
+   "ident": "QYogeonchungjokyeobu",
+   "term": "<<□요건충족여부>>"
+  },
+  {
+   "ident": "QIuijaepan",
+   "term": "<<□이의재판>>"
+  },
+  {
+   "ident": "QJaepan",
+   "term": "<<□재판>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJeokyongbaeje",
+   "term": "<<□적용배제>>"
+  },
+  {
+   "ident": "QJeokyongyeonghyangeopeum",
+   "term": "<<□적용영향없음>>"
+  },
+  {
+   "ident": "QJunyong",
+   "term": "<<□준용>>"
+  },
+  {
+   "ident": "QJunyong12",
+   "term": "<<□준용/1.2>>"
+  },
+  {
+   "ident": "QChuin",
+   "term": "<<□추인>>"
+  },
+  {
+   "ident": "QChwiji",
+   "term": "<<□취지>>"
+  },
+  {
+   "ident": "QHanjeong",
+   "term": "<<□한정>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHaedangpandanpilyo",
+   "term": "<<□해당판단필요>>"
   },
   {
    "ident": "Gajeongbeopwon",
@@ -385,10 +485,6 @@
    "term": "<<경고/1>>"
   },
   {
-   "ident": "Gyeonggwa5nyeon",
-   "term": "<<경과5년>>"
-  },
-  {
    "ident": "Gyeongjeong",
    "term": "<<경정>>"
   },
@@ -545,8 +641,8 @@
    "term": "<<공고/1>>"
   },
   {
-   "ident": "Gonggogakkeutnannalbuteo3woldwi",
-   "term": "<<공고가끝난날부터3월뒤>>"
+   "ident": "GonggogakkeutnannalbuteoQDwi",
+   "term": "<<공고가끝난날부터□뒤>>"
   },
   {
    "ident": "Gonggogakkeutnam",
@@ -1185,16 +1281,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan1ju",
-   "term": "<<기간1주>>"
-  },
-  {
-   "ident": "Gigan2ju",
-   "term": "<<기간2주>>"
-  },
-  {
-   "ident": "Gigan30il",
-   "term": "<<기간30일>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigangyesan",
@@ -1261,8 +1349,8 @@
    "term": "<<기록>>"
   },
   {
-   "ident": "Girokbateunnalbuteo5wolinaeseongo1",
-   "term": "<<기록받은날부터5월이내선고/1>>"
+   "ident": "GirokbateunnalbuteoQSeongo",
+   "term": "<<기록받은날부터□선고>>"
   },
   {
    "ident": "Girokbalsonghu",
@@ -1423,10 +1511,6 @@
   {
    "ident": "Gihan",
    "term": "<<기한>>"
-  },
-  {
-   "ident": "Gihan30il",
-   "term": "<<기한30일>>"
   },
   {
    "ident": "Gihannae",
@@ -4613,6 +4697,10 @@
    "term": "<<소송행위>>"
   },
   {
+   "ident": "SosonghaengwiQ",
+   "term": "<<소송행위□>>"
+  },
+  {
    "ident": "Sosonghaengwibanghae",
    "term": "<<소송행위방해>>"
   },
@@ -4631,10 +4719,6 @@
   {
    "ident": "Sosonghaengwija",
    "term": "<<소송행위자>>"
-  },
-  {
-   "ident": "Sosonghaengwije56jo2hang",
-   "term": "<<소송행위제56조2항>>"
   },
   {
    "ident": "Sosonghaengwipilyo",
@@ -4933,8 +5017,8 @@
    "term": "<<송달효력>>"
   },
   {
-   "ident": "Songdalhu2juinae",
-   "term": "<<송달후2주이내>>"
+   "ident": "SongdalhuQ",
+   "term": "<<송달후□>>"
   },
   {
    "ident": "Songbu",
@@ -6633,8 +6717,8 @@
    "term": "<<재판적>>"
   },
   {
-   "ident": "Jaepanjeon6wolgyeonggwa",
-   "term": "<<재판전6월경과>>"
+   "ident": "JaepanjeonQGyeonggwa",
+   "term": "<<재판전□경과>>"
   },
   {
    "ident": "Jaepanjung",
@@ -6901,22 +6985,6 @@
    "term": "<<제10호사항이유재심>>"
   },
   {
-   "ident": "Je144jomyeongryeong",
-   "term": "<<제144조명령>>"
-  },
-  {
-   "ident": "Je155joje1hangbonmun",
-   "term": "<<제155조제1항본문>>"
-  },
-  {
-   "ident": "Je15jobeopwon",
-   "term": "<<제15조법원>>"
-  },
-  {
-   "ident": "Je172jojeokyongbaeje",
-   "term": "<<제172조적용배제>>"
-  },
-  {
    "ident": "Je1simgwanhalbeopwon",
    "term": "<<제1심관할법원>>"
   },
@@ -6977,10 +7045,6 @@
    "term": "<<제1장규정>>"
   },
   {
-   "ident": "Je1hang",
-   "term": "<<제1항>>"
-  },
-  {
    "ident": "Je1hang2hangjeonggigan",
    "term": "<<제1항2항정기간>>"
   },
@@ -6989,76 +7053,8 @@
    "term": "<<제1항2항정기간/1>>"
   },
   {
-   "ident": "Je1hanggyeoljeong",
-   "term": "<<제1항결정>>"
-  },
-  {
-   "ident": "Je1hanggyeoljeong1",
-   "term": "<<제1항결정/1>>"
-  },
-  {
-   "ident": "Je1hanggyeongu",
-   "term": "<<제1항경우>>"
-  },
-  {
-   "ident": "Je1hanggigan",
-   "term": "<<제1항기간>>"
-  },
-  {
-   "ident": "Je1hangbonmunjeokyong",
-   "term": "<<제1항본문적용>>"
-  },
-  {
    "ident": "Je1hangseomyeon",
    "term": "<<제1항서면>>"
-  },
-  {
-   "ident": "Je1hangsongdal",
-   "term": "<<제1항송달>>"
-  },
-  {
-   "ident": "Je1hangyogeonchungjokyeobu",
-   "term": "<<제1항요건충족여부>>"
-  },
-  {
-   "ident": "Je1hangiuijaepan",
-   "term": "<<제1항이의재판>>"
-  },
-  {
-   "ident": "Je1hangjaepan",
-   "term": "<<제1항재판>>"
-  },
-  {
-   "ident": "Je1hangjeokyongyeonghyangeopeum",
-   "term": "<<제1항적용영향없음>>"
-  },
-  {
-   "ident": "Je1hangje2hanggwanhal",
-   "term": "<<제1항제2항관할>>"
-  },
-  {
-   "ident": "Je1hangje2hohaedang",
-   "term": "<<제1항제2호해당>>"
-  },
-  {
-   "ident": "Je1hangchwiji",
-   "term": "<<제1항취지>>"
-  },
-  {
-   "ident": "Je226josincheong",
-   "term": "<<제226조신청>>"
-  },
-  {
-   "ident": "Je22johaedang",
-   "term": "<<제22조해당>>"
-  },
-  {
-   "ident": "Je24joui2je3hangjeokyong",
-   "term": "<<제24조의2제3항적용>>"
-  },
-  {
-   "ident": "Je25jogyujeong",
-   "term": "<<제25조규정>>"
   },
   {
    "ident": "Je279mokjeokjeunggeojosa",
@@ -7077,52 +7073,8 @@
    "term": "<<제2장규정>>"
   },
   {
-   "ident": "Je2jogyujeong",
-   "term": "<<제2조규정>>"
-  },
-  {
-   "ident": "Je2jonaejije23jogwanhal",
-   "term": "<<제2조내지제23조관할>>"
-  },
-  {
-   "ident": "Je2hanggyeoljeong",
-   "term": "<<제2항결정>>"
-  },
-  {
-   "ident": "Je2hangjaepan",
-   "term": "<<제2항재판>>"
-  },
-  {
-   "ident": "Je2hangjeokyong",
-   "term": "<<제2항적용>>"
-  },
-  {
-   "ident": "Je304jodaesang",
-   "term": "<<제304조대상>>"
-  },
-  {
-   "ident": "Je305jodaesang",
-   "term": "<<제305조대상>>"
-  },
-  {
    "ident": "Je314gwangye",
    "term": "<<제314관계>>"
-  },
-  {
-   "ident": "Je314jogakhoin",
-   "term": "<<제314조각호인>>"
-  },
-  {
-   "ident": "Je318jojunyong",
-   "term": "<<제318조준용>>"
-  },
-  {
-   "ident": "Je322johaedang",
-   "term": "<<제322조해당>>"
-  },
-  {
-   "ident": "Je342jocheobun",
-   "term": "<<제342조처분>>"
   },
   {
    "ident": "Je3ja",
@@ -7133,48 +7085,8 @@
    "term": "<<제3자참가>>"
   },
   {
-   "ident": "Je3hangjeokyong",
-   "term": "<<제3항적용>>"
-  },
-  {
-   "ident": "Je422jo2hangsanggo",
-   "term": "<<제422조2항상고>>"
-  },
-  {
-   "ident": "Je431jo",
-   "term": "<<제431조>>"
-  },
-  {
-   "ident": "Je433jo",
-   "term": "<<제433조>>"
-  },
-  {
-   "ident": "Je472jogyeongu",
-   "term": "<<제472조경우>>"
-  },
-  {
-   "ident": "Je490josayu",
-   "term": "<<제490조사유>>"
-  },
-  {
-   "ident": "Je492jogyeongu",
-   "term": "<<제492조경우>>"
-  },
-  {
-   "ident": "Je493jo",
-   "term": "<<제493조>>"
-  },
-  {
-   "ident": "Je497jo",
-   "term": "<<제497조>>"
-  },
-  {
    "ident": "Je4je7hosayu",
    "term": "<<제4제7호사유>>"
-  },
-  {
-   "ident": "Je4hanggyeoljeong",
-   "term": "<<제4항결정>>"
   },
   {
    "ident": "Je4ho7hosayu",
@@ -7185,60 +7097,8 @@
    "term": "<<제4호규정적용>>"
   },
   {
-   "ident": "Je52johaedang",
-   "term": "<<제52조해당>>"
-  },
-  {
-   "ident": "Je53jodangsaja",
-   "term": "<<제53조당사자>>"
-  },
-  {
-   "ident": "Je56joje1hang",
-   "term": "<<제56조제1항>>"
-  },
-  {
-   "ident": "Je56jojunyong",
-   "term": "<<제56조준용>>"
-  },
-  {
-   "ident": "Je59jojunyong",
-   "term": "<<제59조준용>>"
-  },
-  {
-   "ident": "Je60jojunyong",
-   "term": "<<제60조준용>>"
-  },
-  {
-   "ident": "Je60jochuin",
-   "term": "<<제60조추인>>"
-  },
-  {
-   "ident": "Je62jojunyong",
-   "term": "<<제62조준용>>"
-  },
-  {
-   "ident": "Je72jojunyong",
-   "term": "<<제72조준용>>"
-  },
-  {
-   "ident": "Je77jojeokyong",
-   "term": "<<제77조적용>>"
-  },
-  {
    "ident": "Je7jo24jogyujeong",
    "term": "<<제7조_24조규정>>"
-  },
-  {
-   "ident": "Je90jojeokyong",
-   "term": "<<제90조적용>>"
-  },
-  {
-   "ident": "Je91jojeokyong",
-   "term": "<<제91조적용>>"
-  },
-  {
-   "ident": "Je97jochuin",
-   "term": "<<제97조추인>>"
   },
   {
    "ident": "Jegong",
@@ -7301,8 +7161,8 @@
    "term": "<<제기기간>>"
   },
   {
-   "ident": "Jegidoennalbuteo5wolinaeseongo1",
-   "term": "<<제기된날부터5월이내선고/1>>"
+   "ident": "JegidoennalbuteoQSeongo",
+   "term": "<<제기된날부터□선고>>"
   },
   {
    "ident": "Jegibulga",
@@ -7737,16 +7597,8 @@
    "term": "<<준용67조69조>>"
   },
   {
-   "ident": "JunyongJe138jo",
-   "term": "<<준용_제138조>>"
-  },
-  {
-   "ident": "JunyongJe138jo1",
-   "term": "<<준용_제138조/1>>"
-  },
-  {
-   "ident": "JunyongJe327joui2",
-   "term": "<<준용_제327조의2>>"
+   "ident": "JunyongQ",
+   "term": "<<준용_□>>"
   },
   {
    "ident": "Junyonggyujeong",
@@ -9179,6 +9031,10 @@
   {
    "ident": "Tongjichwiji",
    "term": "<<통지취지>>"
+  },
+  {
+   "ident": "TongjihuQ",
+   "term": "<<통지후□>>"
   },
   {
    "ident": "Toejangmyeongryeong",

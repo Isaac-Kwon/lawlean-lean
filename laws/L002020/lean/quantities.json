@@ -1,0 +1,31 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "시도당1개소이상",
+   "owner": "A15_2.N5",
+   "src": "L002020.A15_2.P2",
+   "status": "typed",
+   "stem": "시도당□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "t": "count",
+      "unit": "개소"
+     }
+    }
+   ]
+  }
+ ]
+}

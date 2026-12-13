@@ -1,0 +1,80 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_age": 1,
+  "typed_denotes": 2,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "34세이하",
+   "owner": "def:위기아동청년",
+   "src": "L014862.A2.I1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 34
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항심리상담제공",
+   "owner": "A15.N4",
+   "src": "L014862.A15.P3",
+   "status": "typed",
+   "stem": "□심리상담제공",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014862.A15.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A27.N1",
+   "src": "L014862.A27.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A27.N4",
+   "src": "L014862.A27.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  }
+ ]
+}

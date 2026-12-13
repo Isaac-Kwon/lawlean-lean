@@ -11,7 +11,6 @@ opaque «3급이상» : World → Entity → Prop
 opaque «개인정보» : World → Entity → Prop
 opaque «계급» : World → Entity → Entity → Prop
 opaque «국제협력활동/1» : World → Entity → Prop
-opaque «기간2년» : World → Entity → Prop
 opaque «기관장» : World → Entity → Prop
 opaque «기준따름» : World → Entity → Entity → Prop
 opaque «두기/1» : World → Entity → Prop
@@ -59,6 +58,18 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «후보추천위원회추천» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «공소시효기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «동일계급□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «연속□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «재적위원□찬성» : Quantity.Value → World → Entity → Prop
+
+opaque «형소197조1항직무» : World → Entity → Prop
+
+opaque «형소197조2항직무» : World → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -168,8 +179,6 @@ opaque «공인연구기관» : World → Entity → Prop
 
 opaque «공공기관» : World → Entity → Prop
 
-opaque «15년이상» : World → Entity → Entity → Prop
-
 opaque «대리» : World → Entity → Prop
 
 opaque «지방중대범죄수사청장» : World → Entity → Prop
@@ -223,10 +232,6 @@ opaque «수사관직무수행» : World → Entity → Entity → Prop
 opaque «7급이상수사관» : World → Entity → Prop
 
 opaque «8급이하수사관» : World → Entity → Prop
-
-opaque «형소197조1항직무» : World → Entity → Prop
-
-opaque «형소197조2항직무» : World → Entity → Prop
 
 opaque «임용권» : World → Entity → Entity → Prop
 
@@ -346,8 +351,6 @@ opaque «전보방법» : World → Entity → Prop
 
 opaque «신규임용방법» : World → Entity → Prop
 
-opaque «임기2년» : World → Entity → Prop
-
 opaque «연임금지» : World → Entity → Prop
 
 opaque «임기종료» : World → Entity → Prop
@@ -380,10 +383,6 @@ opaque «청장의견» : World → Entity → Prop
 
 opaque «최하위평정» : World → Entity → Entity → Prop
 
-opaque «연속2년이상» : World → Entity → Prop
-
-opaque «동일계급3년이상» : World → Entity → Entity → Prop
-
 opaque «수사관적격심사» : World → Entity → Prop
 
 opaque «사유발생일» : World → Entity → Entity → Prop
@@ -391,8 +390,6 @@ opaque «사유발생일» : World → Entity → Entity → Prop
 opaque «적격심사위원회» : World → Entity → Prop
 
 opaque «부적격결정» : World → Entity → Entity → Prop
-
-opaque «재적위원3분의2찬성» : World → Entity → Prop
 
 opaque «면직건의» : World → Entity → Entity → Prop
 
@@ -414,15 +411,11 @@ opaque «면직사유2호» : World → Entity → Prop
 
 opaque «면직사유3호» : World → Entity → Prop
 
-opaque «국가공무원법70조1항5호» : World → Entity → Prop
-
 opaque «동의» : World → Entity → Entity → Prop
 
 opaque «금고» : World → Entity → Prop
 
 opaque «당연퇴직» : World → Entity → Prop
-
-opaque «국가공무원법69조1호해당» : World → Entity → Prop
 
 opaque «금고이상형선고» : World → Entity → Prop
 
@@ -467,8 +460,6 @@ opaque «지명» : World → Entity → Entity → Prop
 opaque «위촉» : World → Entity → Entity → Prop
 
 opaque «추천» : World → Entity → Entity → Prop
-
-opaque «임기1년» : World → Entity → Prop
 
 opaque «의결» : World → Entity → Entity → Prop
 
@@ -738,8 +729,6 @@ opaque «정당가입» : World → Entity → Entity → Prop
 
 opaque «정치활동관여» : World → Entity → Entity → Prop
 
-opaque «공소시효기간10년» : World → Entity → Prop
-
 --| 중대범죄수사청 조직 및 운영에 관한 법률 · L015090.A2.I1 · 정의 «중대범죄»
 def «중대범죄» : World → Entity → Prop :=
   fun w x => True
@@ -754,7 +743,7 @@ def «3급이상수사관» : World → Entity → Prop :=
 
 --| 중대범죄수사청 조직 및 운영에 관한 법률 · L015090.A29.P1 · 정의 «적격심사사유»
 def «적격심사사유» : World → Entity → Entity → Prop :=
-  fun w x a => (((«최하위평정» w x a) ∧ («연속2년이상» w a)) ∨ («동일계급3년이상» w x a))
+  fun w x a => (((«최하위평정» w x a) ∧ («연속□» (.bound .ge (.period { years := 2 })) w a)) ∨ («동일계급□» (.bound .ge (.period { years := 3 })) w x a))
 
 --| 중대범죄수사청 조직 및 운영에 관한 법률 · L015090.A1 · 규범 N1 (declaration)
 --| 목적 선언 조문으로 규범적 의무·권한을 부과하지 않음
@@ -920,7 +909,7 @@ def A7.N5 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 임기 (기간 c 는 x 의 임기)
-    act := fun w (x, c) => (∃ e : Entity, ((«임기/1» w c) ∧ Sym.«대상» w e x ∧ («기간2년» w c))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«임기/1» w c) ∧ Sym.«대상» w e x ∧ («기간□» (.period { years := 2 }) w c))) }
 
 --| 중대범죄수사청 조직 및 운영에 관한 법률 · L015090.A7.P5 · 규범 N6 (prohibition)
 def A7.N6 : NormB (Entity × Entity) :=
@@ -1430,7 +1419,7 @@ def A26.N11 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기2년 (x 의 임기는 2년이다)
-    act := fun w x => («임기2년» w x) }
+    act := fun w x => («임기□» (.period { years := 2 }) w x) }
 
 --| 중대범죄수사청 조직 및 운영에 관한 법률 · L015090.A26.P6 · 규범 N12 (prohibition)
 def A26.N12 : NormB (Entity) :=
@@ -1500,7 +1489,7 @@ def A29.N2 : NormB (Entity × Entity) :=
     --| 조건: 사유발생일 (a 가 사유에 해당하게 된 날)
     cond := fun w (a, e) => (∃ x : Entity, («사유발생일» w x a))
     --| 행위: 6개월이내 (사건 e 가 사유발생일로부터 6개월 이내에 있음), 적격심사위원회 (x 는 적격심사위원회)
-    act := fun w (a, e) => (∃ c : Entity, ((Sym.evaluative2 "6개월 이내" "L015090.A29.P2" w e a) ∧ («적격심사위원회» w c) ∧ Sym.«행위자» w e c)) }
+    act := fun w (a, e) => (∃ c : Entity, ((Quantity.span .le ({ months := 6 }) w e a) ∧ («적격심사위원회» w c) ∧ Sym.«행위자» w e c)) }
 
 --| 중대범죄수사청 조직 및 운영에 관한 법률 · L015090.A29.P3 · 규범 N3 (declaration)
 def A29.N3 : NormB (Entity × Entity × Entity) :=
@@ -1509,7 +1498,7 @@ def A29.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 적격심사위원회 (x 는 적격심사위원회)
     subject := fun w (c, x, e) => («적격심사위원회» w c)
     --| 조건: 직무수행곤란 (x 가 수사관의 직무를 계속 수행하기 곤란하다고 인정됨), 재적위원3분의2찬성 (e 가 재적위원 3분의 2 이상의 찬성을 얻은 의결)
-    cond := fun w (c, x, e) => ((Sym.evaluative2 "직무를 계속 수행하게 하는 것이 곤란하다고 인정되는" "L015090.A29.P3" w c x) ∧ («재적위원3분의2찬성» w e) ∧ Sym.«행위자» w e c ∧ Sym.«대상» w e x)
+    cond := fun w (c, x, e) => ((Sym.evaluative2 "직무를 계속 수행하게 하는 것이 곤란하다고 인정되는" "L015090.A29.P3" w c x) ∧ («재적위원□찬성» (.ratio (mkRat 2 3)) w e) ∧ Sym.«행위자» w e c ∧ Sym.«대상» w e x)
     --| 행위: 부적격결정 (e 는 x 를 부적격자로 결정하는 사건)
     act := fun w (c, x, e) => («부적격결정» w e x) }
 
@@ -1570,9 +1559,9 @@ def A30.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 징계위원회 (x 는 수사관 징계 의결을 하는 징계위원회), 심의 (사건 e 에서 x 가 사항 c 를 심의한다), 대통령령위임
     act := fun w (x, y, e) => (∃ c : Entity, ((«징계위원회» w c) ∧ («심의» w e c) ∧ («대통령령위임» w e)))
     --| 면제: 국가공무원법70조1항5호 (x 는 국가공무원법 제70조제1항제5호에 해당하는 수사관)
-    exempt := fun w (x, y, e) => («국가공무원법70조1항5호» w y)
+    exempt := fun w (x, y, e) => (Quantity.denotes w y (.ref "L001719.A70.P1.I5"))
     --| 대체 이행: 국가공무원법70조1항5호 (x 는 국가공무원법 제70조제1항제5호에 해당하는 수사관), 징계위원회 (x 는 수사관 징계 의결을 하는 징계위원회), 동의 (사건 e 에서 징계위원회 c 의 동의를 받는다)
-    alt := fun w (x, y, e) => ((«국가공무원법70조1항5호» w y) ∧ (∃ c : Entity, ((«징계위원회» w c) ∧ («동의» w e c)))) }
+    alt := fun w (x, y, e) => ((Quantity.denotes w y (.ref "L001719.A70.P1.I5")) ∧ (∃ c : Entity, ((«징계위원회» w c) ∧ («동의» w e c)))) }
 
 --| 중대범죄수사청 조직 및 운영에 관한 법률 · L015090.A31 · 규범 N1 (declaration)
 --| 선언적 규정: 두 호 중 하나에 해당하면 당연히 퇴직
@@ -1582,7 +1571,7 @@ def A31.N1 : NormB (Entity) :=
     --| 주체: 수사관 (x 는 수사관)
     subject := fun w x => («수사관» w x)
     --| 조건: 국가공무원법69조1호해당 (x 는 국가공무원법 제69조제1호에 해당하는 사람), 금고이상형선고 (x 는 금고 이상의 형을 선고받았다)
-    cond := fun w x => ((«국가공무원법69조1호해당» w x) ∨ («금고이상형선고» w x))
+    cond := fun w x => ((«□해당» (.ref "L001719.A69.I1") w x) ∨ («금고이상형선고» w x))
     --| 행위: 당연퇴직 (x 는 당연히 퇴직하는 수사관)
     act := fun w x => («당연퇴직» w x) }
 
@@ -1697,7 +1686,7 @@ def A33.N9 : NormB (Entity) :=
     --| 조건: 위원 (x 는 인사위원회 y 의 위원)
     cond := fun w x => (∃ y : Entity, («위원» w y x))
     --| 행위: 임기1년 (x 위원의 임기는 1년)
-    act := fun w x => (∃ y : Entity, («임기1년» w y)) }
+    act := fun w x => (∃ y : Entity, («임기□» (.period { years := 1 }) w y)) }
 
 --| 중대범죄수사청 조직 및 운영에 관한 법률 · L015090.A33.P7 · 규범 N10 (power)
 def A33.N10 : NormB (Entity × Entity) :=
@@ -2145,6 +2134,6 @@ def A51.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 공소시효기간10년 (x 는 제51조 정치관여죄에 대해 형사소송법 제249조제1항에도 불구하고 적용되는 공소시효 기간(10년))
-    act := fun w x => («공소시효기간10년» w x) }
+    act := fun w x => («공소시효기간□» (.period { years := 10 }) w x) }
 
 end Lawlean.Sym.L015090

@@ -148,6 +148,10 @@ opaque «확인조사/1» : World → Entity → Prop
 opaque «확인필요» : World → Entity → Prop
 opaque «회신/1» : World → Entity → Prop
 
+opaque «□경과» : Quantity.Value → World → Entity → Prop
+opaque «검사개시전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «지정취소후□경과» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «경개» : World → Entity → Prop
@@ -338,10 +342,6 @@ opaque «교통안전운송질서조건» : World → Entity → Prop
 
 opaque «협의» : World → Entity → Entity → Prop
 
-opaque «여객자동차법제81조» : World → Entity → Prop
-
-opaque «여객자동차법제4조» : World → Entity → Prop
-
 opaque «수사» : World → Entity → Prop
 
 opaque «자율주행활용» : World → Entity → Entity → Prop
@@ -349,8 +349,6 @@ opaque «자율주행활용» : World → Entity → Entity → Prop
 opaque «유상화물운송» : World → Entity → Entity → Prop
 
 opaque «허가» : World → Entity → Entity → Prop
-
-opaque «화물자동차운수사업법제3조» : World → Entity → Prop
 
 opaque «적용배제» : World → Entity → Entity → Prop
 
@@ -690,8 +688,6 @@ def «지정기준위임».delegated : Delegated Unit :=
 opaque «지정자격» : World → Entity → Prop
 
 opaque «결격임원법인» : World → Entity → Prop
-
-opaque «지정취소후2년경과» : World → Entity → Prop
 
 opaque «귀속» : World → Entity → Entity → Prop
 
@@ -1942,7 +1938,7 @@ def A14.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 규제확인요청받음 (사건 e 로 국토교통부장관 x 가 규제확인 요청을 받는다는 사건), 요청일 (사건 e 의 요청을 받은 날 (30일 기산 시점))
     cond := fun w (x, e, a) => ((«규제확인요청받음» w e x) ∧ («요청일» w a e))
     --| 행위: 회신 (사건 e 로 요청을 받은 자가 요청자에게 회신한다는 행위), 30일이내 (사건 a 에서 사건 e 까지 30일 이내)
-    act := fun w (x, e, a) => (∃ f : Entity, ((«회신/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f e ∧ (Sym.timely "30일 이내에" "L013480.A14.P2" w a f))) }
+    act := fun w (x, e, a) => (∃ f : Entity, ((«회신/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f e ∧ (Quantity.span .le ({ days := 30 }) w a f))) }
 
 --| 자율주행자동차 상용화 촉진 및 지원에 관한 법률 · L013480.A14.P3 · 규범 N4 (obligation)
 def A14.N4 : NormB (Entity × Entity × Entity) :=
@@ -1965,7 +1961,7 @@ def A14.N5 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 통보받음 (사건 e 로 행정기관장이 제3항 통보를 받는다는 사건), 요청일 (사건 e 의 요청을 받은 날 (30일 기산 시점))
     cond := fun w (y, f, a, x, e) => ((«통보받음» w f y) ∧ («요청일» w a f))
     --| 행위: 검토 (사건 e 로 해당 행정기관의 장이 통보받은 요청을 검토한다는 행위), 30일이내 (사건 a 에서 사건 e 까지 30일 이내), 회신 (사건 e 로 요청을 받은 자가 요청자에게 회신한다는 행위)
-    act := fun w (y, f, a, x, e) => (∃ g : Entity, ((«검토/1» w g) ∧ Sym.«행위자» w g y ∧ Sym.«대상» w g f ∧ (Sym.timely "30일 이내에" "L013480.A14.P2" w a g) ∧ (∃ h : Entity, ((«회신/1» w h) ∧ Sym.«행위자» w h y ∧ Sym.«상대방» w h x ∧ Sym.«대상» w h e)))) }
+    act := fun w (y, f, a, x, e) => (∃ g : Entity, ((«검토/1» w g) ∧ Sym.«행위자» w g y ∧ Sym.«대상» w g f ∧ (Quantity.span .le ({ days := 30 }) w a g) ∧ (∃ h : Entity, ((«회신/1» w h) ∧ Sym.«행위자» w h y ∧ Sym.«상대방» w h x ∧ Sym.«대상» w h e)))) }
 
 --| 자율주행자동차 상용화 촉진 및 지원에 관한 법률 · L013480.A15 · 규범 N1 (power)
 --| 심의·의결은 제16조 위원회 절차; 제1호 해당 시 필수 배제는 N1 단서로 별도 처리
@@ -2196,7 +2192,7 @@ def A20_2.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 자율주행자동차제작자등 (x 는 임시운행허가를 받은 자 (이 법의 약칭 정의))
     subject := fun w (x, i, a, e) => («자율주행자동차제작자등» w x)
     --| 조건: 영상정보 (i 는 자율주행 영상정보처리기기로 촬영된 영상 등의 정보), 수집 (사건 e 로 개체 i 를 자율주행자동차 운행 과정에서 수집한다), 수집한날 (개체 i 를 수집한 날 a), 5년경과 (수집한 날부터 5년이 지나면)
-    cond := fun w (x, i, a, e) => ((«영상정보» w i) ∧ («수집» w x i) ∧ («수집한날» w a i) ∧ (OT.evaluative "수집한 날부터 5년이 지나면" "L013480.A20_2.P4" w a))
+    cond := fun w (x, i, a, e) => ((«영상정보» w i) ∧ («수집» w x i) ∧ («수집한날» w a i) ∧ («□경과» (.period { years := 5 }) w a))
     --| 행위: 파기 (x 가 개체 i 를 파기함), 지체없이 (지체 없이), 대통령령에따른조치
     act := fun w (x, i, a, e) => (∃ e : Entity, ((«파기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "지체 없이" "L013480.A45.P1" w a e) ∧ («대통령령에따른조치» w e))) }
 
@@ -2487,7 +2483,7 @@ def A28.N2 : NormB (Entity) :=
     --| 행위: 지정자격 (x 는 인증기관으로 지정받을 수 있는 자 (지방자치단체·공공기관·법인))
     act := fun w x => («지정자격» w x)
     --| 면제: 결격임원법인 (x 법인의 임원 중 결격사유(금고 이상 실형·집행유예·자격상실·지정취소 당시 임원)에 해당하는 사람이 있음), 지정취소후2년경과 (x 법인은 제32조에 따른 지정취소 후 2년이 지나지 아니함)
-    exempt := fun w x => ((«결격임원법인» w x) ∨ («지정취소후2년경과» w x)) }
+    exempt := fun w x => ((«결격임원법인» w x) ∨ («지정취소후□경과» (.period { years := 2 }) w x)) }
 
 --| 자율주행자동차 상용화 촉진 및 지원에 관한 법률 · L013480.A28.P3 · 규범 N3 (obligation)
 --| 지정기준은 대통령령 위임
@@ -2725,7 +2721,7 @@ def A34.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 검사 (x 는 검사)
     cond := fun w (x, y, e0) => (∃ e0 : Entity, ((«검사» w e0) ∧ Sym.«행위자» w e0 x))
     --| 행위: 검사계획통지 (사건 e: 공무원 x 가 검사계획을 y 에게 통지), 검사개시전7일 (검사를 개시하기 7일 전까지)
-    act := fun w (x, y, e0) => (∃ e : Entity, ((«검사계획통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e e0 ∧ (Sym.timely "검사를 개시하기 7일 전까지" "L013480.A34.P4" w e e0)))
+    act := fun w (x, y, e0) => (∃ e : Entity, ((«검사계획통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e e0 ∧ («검사개시전□» (.period { days := 7 }) w e e0)))
     --| 면제: 긴급검사필요 (x 검사가 긴급히 필요함), 사전통지검사목적불달 (사전 통지 시 검사목적 달성 불가 인정)
     exempt := fun w (x, y, e0) => ((OT.evaluative "긴급히 검사하여야 하거나" "L013480.A34.P4" w e0) ∨ (OT.evaluative "사전에 알리면 검사목적을 달성할 수 없다고 인정하는 경우" "L013480.A34.P4" w e0)) }
 
@@ -3307,7 +3303,8 @@ def A54.P2 : SanctionB :=
     --| 부과 요건: 식별목적이용 (x 가 영상정보 i 를 특정 개인 식별 목적으로 이용), 목적외이용제공 (x 가 영상정보 i 를 법 정한 목적 외 용도로 이용·제공)
     trigger := fun w x => (∃ i : Entity, ((«식별목적이용» w x i) ∨ («목적외이용제공» w x i)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 자율주행자동차 상용화 촉진 및 지원에 관한 법률 · L013480.A54.P5.I1 · 형벌 (필수, 법원)
 def A54.P5.I1 : SanctionB :=
@@ -3317,7 +3314,8 @@ def A54.P5.I1 : SanctionB :=
     --| 부과 요건: 부정성능인증 (x 가 성능인증을 거짓 또는 부정한 방법으로 받음)
     trigger := fun w x => («부정성능인증» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 자율주행자동차 상용화 촉진 및 지원에 관한 법률 · L013480.A54.P5.I2 · 형벌 (필수, 법원)
 def A54.P5.I2 : SanctionB :=
@@ -3327,7 +3325,8 @@ def A54.P5.I2 : SanctionB :=
     --| 부과 요건: 명령위반 (x 가 제42조제2항·제3항 또는 제44조제2항 명령을 위반)
     trigger := fun w x => («명령위반» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 자율주행자동차 상용화 촉진 및 지원에 관한 법률 · L013480.A45.P2 · 간주 «전담기관»
 def A45.P2.deem : Deeming :=

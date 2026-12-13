@@ -1,0 +1,216 @@
+{
+ "counts": {
+  "ordinal": 2,
+  "typed": 10,
+  "typed_denotes": 5,
+  "typed_generic": 5,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3조적용",
+   "owner": "A4.N1",
+   "src": "L001746.A4",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001746.A3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "기간10에서15일",
+   "owner": "A6.N3",
+   "reason": "digits not understood: '10'",
+   "src": "L001746.A6.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A15_2.N5",
+   "src": "L001746.A15_2.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "매년1회이상",
+   "owner": "A15_2.N6",
+   "src": "L001746.A15_2.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "9월30일",
+   "owner": "A15_2.N7",
+   "src": "L001746.A15_2.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "day": 30,
+     "month": 9,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "60일",
+   "owner": "A15_2.N8",
+   "src": "L001746.A15_2.P7",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 60,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조제4항자동차",
+   "owner": "A25.N1",
+   "src": "L001746.A25",
+   "status": "typed",
+   "stem": "□자동차",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001746.A5.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "시정명령불이행3회",
+   "owner": "A33.N1",
+   "src": "L001746.A33.P1",
+   "status": "typed",
+   "stem": "시정명령불이행□",
+   "values": [
+    {
+     "n": 3,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자배상금액",
+   "owner": "A36.N1",
+   "src": "L001746.A36.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자배상금액",
+   "owner": "A36.N2",
+   "src": "L001746.A36.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제30조제1항제1호또는제2호해당",
+   "owner": "A37.N4",
+   "src": "L001746.A37.P4",
+   "status": "typed",
+   "stem": "□또는□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001746.A30.P1.I1"
+    },
+    {
+     "t": "ref",
+     "uid": "L001746.A30.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A45_2.N2",
+   "src": "L001746.A45_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사유소멸후5일내",
+   "owner": "A52.N1",
+   "src": "L001746.A52.P1",
+   "status": "typed",
+   "stem": "사유소멸후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 5,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

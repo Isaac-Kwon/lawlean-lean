@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009513
 open Lawlean Lawlean.Sym
 
-opaque «4월30일» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개인정보» : World → Entity → Prop
 opaque «개인정보포함/1» : World → Entity → Prop
@@ -63,7 +62,6 @@ opaque «장/2» : World → Entity → Entity → Prop
 opaque «재산» : World → Entity → Prop
 opaque «전대/1» : World → Entity → Prop
 opaque «정관변경/1» : World → Entity → Prop
-opaque «제2항요청» : World → Entity → Prop
 opaque «제3자제공/1» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «지원대상비용/1» : World → Entity → Prop
@@ -82,6 +80,11 @@ opaque «통보/1» : World → Entity → Prop
 opaque «통보/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «협의/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «회계감사받음/1» : World → Entity → Prop
+
+opaque «□개발결과» : Quantity.Value → World → Entity → Prop
+opaque «□경우» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□요청» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «정책수립시행» : World → Entity → Prop
 
@@ -246,8 +249,6 @@ opaque «신기술활용촉진» : World → Entity → Prop
 opaque «지원시책» : World → Entity → Prop
 
 opaque «마련» : World → Entity → Entity → Prop
-
-opaque «제1항개발결과» : World → Entity → Prop
 
 opaque «암예방사업» : World → Entity → Entity → Prop
 
@@ -480,8 +481,6 @@ opaque «종합분석» : World → Entity → Entity → Entity → Prop
 opaque «전년도암등록통계사업결과» : World → Entity → Prop
 
 opaque «보고» : World → Entity → Entity → Entity → Prop
-
-opaque «다음연도2월말일» : World → Entity → Entity → Prop
 
 opaque «공표» : World → Entity → Entity → Entity → Prop
 
@@ -818,8 +817,6 @@ opaque «암관리사업에종사» : World → Entity → Prop
 opaque «과거암관리사업종사» : World → Entity → Prop
 
 opaque «업무상알게됨» : World → Entity → Entity → Prop
-
-opaque «개인정보보호법제18조2항경우» : World → Entity → Entity → Prop
 
 opaque «목적외사용» : World → Entity → Entity → Prop
 
@@ -1293,7 +1290,7 @@ def A9_2.N4 : NormB (Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관이다)
     subject := fun w (x, c) => («보건복지부장관» w x)
     --| 조건: -
-    cond := fun w (x, c) => («제2항요청» w x)
+    cond := fun w (x, c) => («□요청» (.ref "L009513.A9_2.P2") w x)
     --| 행위: 요청 (e 는 자료 제공 요청 사건), 개인정보포함 (c 는 자료에 개인정보가 포함됨 (개인정보 i 관련))
     act := fun w (x, c) => (∃ r : Entity, ((«요청» w r) ∧ Sym.«행위자» w r x ∧ Sym.«대상» w r c ∧ («개인정보포함/1» w c))) }
 
@@ -1363,7 +1360,7 @@ def A10.N2 : NormB (Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관이다)
     subject := fun w (x, e) => («보건복지부장관» w x)
     --| 조건: 제1항개발결과 (x 는 제1항에 따라 개발한 암의 예방 및 진료방법 등이다)
-    cond := fun w (x, e) => (∃ c : Entity, («제1항개발결과» w c))
+    cond := fun w (x, e) => (∃ c : Entity, («□개발결과» (.ref "L009513.A10.P1") w c))
     --| 행위: 마련 (e 는 개체 x 를 마련하는 행위의 사건이다), 지원시책 (x 는 신기술 활용 촉진을 위한 지원시책이다), 신기술활용촉진 (x 는 신기술의 활용을 촉진하는 사항이다)
     act := fun w (x, e) => (∃ e m : Entity, ((«마련» w e m) ∧ Sym.«행위자» w e x ∧ («지원시책» w m) ∧ («신기술활용촉진» w m))) }
 
@@ -1738,7 +1735,7 @@ def A18.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 전년도암등록통계사업결과 (x 는 전년도의 암등록통계사업 결과)
     cond := fun w (x, e, c) => («전년도암등록통계사업결과» w c)
     --| 행위: 종합분석 (사건 e 에서 행위자가 대상을 종합ㆍ분석함), 보고 (사건 e 에서 행위자가 상대방에게 대상을 보고함), 보건복지부장관 (x 는 보건복지부장관이다), 다음연도2월말일 (사건 e 의 기한이 그 다음 연도 2월 말일임), 공표 (사건 e 에서 행위자가 대상을 공표함)
-    act := fun w (x, e, c) => (∃ e1 : Entity, ((«종합분석» w e1 x c) ∧ (∃ e2 b : Entity, ((«보고» w e2 x b) ∧ («보건복지부장관» w b) ∧ («다음연도2월말일» w e2 b) ∧ (∃ e3 : Entity, ((«공표» w e3 x c) ∧ («매년» w e3))))))) }
+    act := fun w (x, e, c) => (∃ e1 : Entity, ((«종합분석» w e1 x c) ∧ (∃ e2 b : Entity, ((«보고» w e2 x b) ∧ («보건복지부장관» w b) ∧ («다음연도□» (.dayOfYear 2 0) w e2 b) ∧ (∃ e3 : Entity, ((«공표» w e3 x c) ∧ («매년» w e3))))))) }
 
 --| 암관리법 · L009513.A18.P3 · 규범 N3 (obligation)
 def A18.N3 : NormB (Entity × Entity × Entity) :=
@@ -2343,7 +2340,7 @@ def A37.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 출연금예산요구서 (x 는 매 사업연도 다음 연도의 출연금예산요구서)
     cond := fun w (x, e, d, a) => ((«출연금예산요구서» w d) ∧ Sym.«대상» w a d)
     --| 행위: 요구서제출 (사건 e 는 출연금예산요구서 제출이다), 보건복지부장관 (x 는 보건복지부장관이다), 제출기한 (사건 a 의 기한이 사업연도 4월 30일까지이다)
-    act := fun w (x, e, d, a) => (∃ e : Entity, ((«요구서제출» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ auto30 : Entity, ((«보건복지부장관» w auto30) ∧ Sym.«상대방» w e auto30)) ∧ (∃ auto31 : Entity, ((«4월30일» w auto31) ∧ («제출기한» w a auto31))) ∧ («대통령령에의함» w e))) }
+    act := fun w (x, e, d, a) => (∃ e : Entity, ((«요구서제출» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ auto30 : Entity, ((«보건복지부장관» w auto30) ∧ Sym.«상대방» w e auto30)) ∧ (∃ auto31 : Entity, ((Quantity.denotes w auto31 (.dayOfYear 4 30)) ∧ («제출기한» w a auto31))) ∧ («대통령령에의함» w e))) }
 
 --| 암관리법 · L009513.A38.P1 · 규범 N1 (permission)
 --| 「국유재산법」 적용 배제(불구하고)는 면제가 아니라 특칙이므로 exempt 없음; 국유재산법 규정 배제는 overrides 로 처리 필요
@@ -2584,11 +2581,11 @@ def A49.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 암관리사업종사 (x 는 이 법에 따라 암관리사업에 종사하거나 종사하였던 사람)
     subject := fun w (x, i, e) => («암관리사업종사» w x)
     --| 조건: 업무상알게됨 (x 가 업무 수행 중 개인정보 i 를 알게 되었다), 개인정보보호법제18조2항경우 (개인정보보호법 제18조제2항에 따라 목적 외 이용·제공이 허용되는 경우 (사건 e 또는 상황 c))
-    cond := fun w (x, i, e) => ((«개인정보» w i) ∧ («업무상알게됨» w x i) ∧ ¬ («개인정보보호법제18조2항경우» w e i))
+    cond := fun w (x, i, e) => ((«개인정보» w i) ∧ («업무상알게됨» w x i) ∧ ¬ («□경우» (.ref "L011357.A18.P2") w e i))
     --| 행위: 타인제공누설 (x 가 개인정보 i 를 타인에게 제공 또는 누설하는 사건 e), 목적외사용 (x 가 개인정보 i 를 목적 외의 용도로 사용하는 사건 e)
     act := fun w (x, i, e) => ¬ (∃ e : Entity, ((«타인제공누설/3» w e x i) ∨ («목적외사용/3» w e x i)))
     --| 면제: 개인정보보호법제18조2항경우 (개인정보보호법 제18조제2항에 따라 목적 외 이용·제공이 허용되는 경우 (사건 e 또는 상황 c))
-    exempt := fun w (x, i, e) => («개인정보보호법제18조2항경우» w e i) }
+    exempt := fun w (x, i, e) => («□경우» (.ref "L011357.A18.P2") w e i) }
 
 --| 암관리법 · L009513.A50.P1 · 규범 N1 (permission)
 --| 위임 상대는 시ㆍ도지사 또는 시장ㆍ군수ㆍ구청장
@@ -2632,7 +2629,8 @@ def A52.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A43.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 암관리법 · L009513 · 간주 «전문기관»
 def A18_2.P1 : Deeming :=

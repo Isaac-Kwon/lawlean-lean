@@ -59,6 +59,10 @@ opaque «협조요청/1» : World → Entity → Prop
 opaque «화학무기금지협약시행필요» : World → Entity → Prop
 opaque «획득» : World → Entity → Entity → Prop
 
+opaque «□적용배제» : Quantity.Value → World → Entity → Entity → Prop
+opaque «인수□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «정지기간□» : Quantity.Value → World → Entity → Prop
+
 opaque «국제의무» : World → Entity → Prop
 
 opaque «협약시행» : World → Entity → Entity → Prop
@@ -211,13 +215,9 @@ opaque «상속개시» : World → Entity → Entity → Prop
 
 opaque «법인임원결격» : World → Entity → Entity → Prop
 
-opaque «제1항적용배제» : World → Entity → Entity → Prop
-
 opaque «위반사유» : World → Entity → Prop
 
 opaque «제조폐쇄명령» : World → Entity → Entity → Prop
-
-opaque «정지기간3개월이내» : World → Entity → Prop
 
 opaque «제조정지명령상습» : World → Entity → Prop
 
@@ -252,8 +252,6 @@ def «인수신고방법절차».delegated : Delegated Unit :=
 opaque «인수예외» : World → Entity → Prop
 def «인수예외».delegated : Delegated Unit :=
   { src := "L000317.A12.P2", instrument := "대통령령", what := "수입 목적과 수입량 등을 고려한 40일 전 신고 면제 경우" }
-
-opaque «인수40일전» : World → Entity → Entity → Prop
 
 opaque «제1종화학물질» : World → Entity → Prop
 
@@ -563,12 +561,6 @@ opaque «비밀목적사용누설» : World → Entity → Entity → Prop
 
 opaque «기술사무국» : World → Entity → Prop
 
-opaque «위반제4조의2제2항» : World → Entity → Entity → Prop
-
-opaque «위반제17조제4항» : World → Entity → Entity → Prop
-
-opaque «위반제20조» : World → Entity → Entity → Prop
-
 opaque «미수범처벌» : World → Entity → Prop
 
 opaque «폐기» : World → Entity → Entity → Prop
@@ -841,11 +833,11 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, y, k, e) => («산업통상부장관» w x)
     --| 조건: 허가제조자 (제5조제1항에 따른 1종화학물질 제조허가를 받은 자), 취소사유 (사유 k 는 허가제조자 y 에 대해 허가취소 또는 제조정지명령을 할 수 있는 제1호부터 제19호까지의 사유 중 하나), 제1항적용배제 (사건 a 로부터 3개월 동안 제8조제1항이 적용되지 않는 상태)
-    cond := fun w (x, y, k, e) => ((«허가제조자» w y) ∧ («취소사유» w k y) ∧ ¬ («제1항적용배제» w k y))
+    cond := fun w (x, y, k, e) => ((«허가제조자» w y) ∧ («취소사유» w k y) ∧ ¬ («□적용배제» (.ref "L000317.A8.P1") w k y))
     --| 행위: 제조허가취소 (산업통상부장관이 사건 e 로 허가제조자 y 의 제5조제1항 제조허가를 취소하는 처분), 제조정지명령 (사건 e 는 산업통상부장관이 허가제조자 y 에게 제조행위의 전부 또는 일부 정지를 명하는 처분)
     act := fun w (x, y, k, e) => (∃ e : Entity, ((«제조허가취소» w e y) ∨ («제조정지명령» w e y)))
     --| 면제: 제1항적용배제 (사건 a 로부터 3개월 동안 제8조제1항이 적용되지 않는 상태)
-    exempt := fun w (x, y, k, e) => («제1항적용배제» w k y)
+    exempt := fun w (x, y, k, e) => («□적용배제» (.ref "L000317.A8.P1") w k y)
     --| 대체 이행: 제조정지명령 (사건 e 는 산업통상부장관이 허가제조자 y 에게 제조행위의 전부 또는 일부 정지를 명하는 처분), 제조정지기간 (기간 e 는 제조정지명령에서 정한 3개월 이내의 정지 기간)
     alt := fun w (x, y, k, e) => (∃ e : Entity, ((«제조정지명령» w e y) ∧ («제조정지기간» w e y))) }
 
@@ -859,7 +851,7 @@ def A8.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 허가제조자 (제5조제1항에 따른 1종화학물질 제조허가를 받은 자), 상속개시 (사건 a 로 허가제조자 y 의 상속이 개시됨), 법인임원결격 (사건 a 로 법인 y 가 제6조제6호에 해당하게 됨)
     cond := fun w (x, y, a) => ((«허가제조자» w y) ∧ ((«상속개시» w a y) ∨ («법인임원결격» w a y)))
     --| 행위: 제1항적용배제 (사건 a 로부터 3개월 동안 제8조제1항이 적용되지 않는 상태)
-    act := fun w (x, y, a) => («제1항적용배제» w a y) }
+    act := fun w (x, y, a) => («□적용배제» (.ref "L000317.A8.P1") w a y) }
 
 --| 화학무기ㆍ생물무기의 금지와 특정화학물질ㆍ생물작용제 등의 제조ㆍ수출입 규제 등에 관한 법률 · L000317.A8_2.P1 · 규범 N1 (power)
 --| 제1호·제3호·제16호·제17호 해당 시 제조폐쇄명령을 하여야 하는 의무는 별도 규범으로 두어야 하나 본 슬롯은 명령 권한만 기술. 위반사유(y)의 세부 호는 vocab 에 개별 선언하지 않음
@@ -871,7 +863,7 @@ def A8_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고제조자 (x 는 제5조의2에 따른 신고를 한 자), 위반사유 (x 가 제8조의2제1항 각 호 중 하나에 해당하는 사유가 있음)
     cond := fun w (x, y, e) => ((«신고제조자» w y) ∧ («위반사유» w y))
     --| 행위: 제조정지명령 (사건 e 는 산업통상부장관이 허가제조자 y 에게 제조행위의 전부 또는 일부 정지를 명하는 처분), 제조폐쇄명령 (사건 e 로 산업통상부장관이 신고제조자 y 에게 제조시설의 폐쇄를 명함), 정지기간3개월이내 (제조정지기간이 3개월 이내의 기간임)
-    act := fun w (x, y, e) => (∃ c : Entity, (((«제조정지명령» w e y) ∨ («제조폐쇄명령» w e y)) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ ((«정지기간3개월이내» w c) ∨ True)))
+    act := fun w (x, y, e) => (∃ c : Entity, (((«제조정지명령» w e y) ∨ («제조폐쇄명령» w e y)) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ ((«정지기간□» (.bound .le (.period { months := 3 })) w c) ∨ True)))
     --| 면제: -
     exempt := fun w (x, y, e) => False
     --| 대체 이행: -
@@ -935,7 +927,7 @@ def A12.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 수입허가 (x 가 개체 i 에 대해 산업통상부장관의 수입허가를 받는다), 인수예외
     cond := fun w (x, i, a) => ((«수입허가» w x i) ∧ ¬ («인수예외» w i))
     --| 행위: 수입신고 (사건 e 로 x 가 물질 i 의 인수를 산업통상부장관에게 미리 신고한다), 산업통상부장관 (x 는 산업통상부장관), 인수40일전 (사건 e 가 인수 40일 전까지 이루어진다)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«수입신고» w e x i) ∧ (∃ auto6 : Entity, ((«산업통상부장관» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ («인수40일전» w e a)))
+    act := fun w (x, i, a) => (∃ e : Entity, ((«수입신고» w e x i) ∧ (∃ auto6 : Entity, ((«산업통상부장관» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ («인수□전» (.period { days := 40 }) w e a)))
     --| 대체 이행: 인수예외
     alt := fun w (x, i, a) => («인수예외» w i) }
 
@@ -949,7 +941,7 @@ def A12.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제1종화학물질
     cond := fun w (x, i, a) => («제1종화학물질» w i)
     --| 행위: 수입신고 (사건 e 로 x 가 물질 i 의 인수를 산업통상부장관에게 미리 신고한다), 산업통상부장관 (x 는 산업통상부장관), 인수40일전 (사건 e 가 인수 40일 전까지 이루어진다)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«수입신고» w e x i) ∧ (∃ auto7 : Entity, ((«산업통상부장관» w auto7) ∧ Sym.«상대방» w e auto7)) ∧ («인수40일전» w e a)))
+    act := fun w (x, i, a) => (∃ e : Entity, ((«수입신고» w e x i) ∧ (∃ auto7 : Entity, ((«산업통상부장관» w auto7) ∧ Sym.«상대방» w e auto7)) ∧ («인수□전» (.period { days := 40 }) w e a)))
     --| 면제: 인수예외
     exempt := fun w (x, i, a) => («인수예외» w i) }
 
@@ -1575,7 +1567,8 @@ def A27.I1 : SanctionB :=
     --| 부과 요건: 생물작용제등 (x 는 화학무기ㆍ생물무기의 금지 등에 관한 법률의 생물작용제등), 제조 (행위자 x 가 물질 i 를 제조하는 사건), 신고하지않음 (x 가 i 에 대해 신고하지 않았다)
     trigger := fun w x => (∃ i : Entity, ((«생물작용제등» w i) ∧ («제조» w x i) ∧ («신고하지않음» w x i)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 화학무기ㆍ생물무기의 금지와 특정화학물질ㆍ생물작용제 등의 제조ㆍ수출입 규제 등에 관한 법률 · L000317.A27.I2 · 형벌 (필수, 법원)
 def A27.I2 : SanctionB :=
@@ -1585,7 +1578,8 @@ def A27.I2 : SanctionB :=
     --| 부과 요건: 폐기하지않음 (x 가 i 를 기한 내 폐기하지 않았다), 1종화학물질 (개체 i 가 1종화학물질이다), 생물작용제등 (x 는 화학무기ㆍ생물무기의 금지 등에 관한 법률의 생물작용제등)
     trigger := fun w x => (∃ i : Entity, ((«폐기하지않음» w x i) ∧ ((«1종화학물질» w i) ∨ («생물작용제등» w i))))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 화학무기ㆍ생물무기의 금지와 특정화학물질ㆍ생물작용제 등의 제조ㆍ수출입 규제 등에 관한 법률 · L000317.A27.I3 · 형벌 (필수, 법원)
 def A27.I3 : SanctionB :=
@@ -1595,7 +1589,8 @@ def A27.I3 : SanctionB :=
     --| 부과 요건: 특정화학물질 (x 는 특정화학물질), 생물작용제등 (x 는 화학무기ㆍ생물무기의 금지 등에 관한 법률의 생물작용제등), 수출 (x 가 i 를 수출한다), 수입 (x 가 i 를 수입한다)
     trigger := fun w x => (∃ i : Entity, (((«특정화학물질» w i) ∨ («생물작용제등» w i)) ∧ ((«수출» w x i) ∨ («수입» w x i))))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 화학무기ㆍ생물무기의 금지와 특정화학물질ㆍ생물작용제 등의 제조ㆍ수출입 규제 등에 관한 법률 · L000317.A27.I4 · 형벌 (필수, 법원)
 def A27.I4 : SanctionB :=
@@ -1605,7 +1600,8 @@ def A27.I4 : SanctionB :=
     --| 부과 요건: 행정감독조치 (i 는 행정감독상 필요한 조치이다), 거부방해기피 (x 가 조치 i 를 거부·방해하거나 기피한다)
     trigger := fun w x => (∃ i : Entity, ((«행정감독조치» w i) ∧ («거부방해기피» w x i)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 화학무기ㆍ생물무기의 금지와 특정화학물질ㆍ생물작용제 등의 제조ㆍ수출입 규제 등에 관한 법률 · L000317.A5.P4 · 간주 «등록유해성위해성마친것»
 def A5.P4 : Deeming :=

@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000798
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
-opaque «5배» : World → Entity → Prop
-opaque «70년» : World → Entity → Prop
 opaque «가짐» : World → Entity → Entity → Prop
 opaque «감독방해기피/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -21,14 +18,12 @@ opaque «게시판서비스정지/1» : World → Entity → Prop
 opaque «결과통지/2» : World → Entity → Entity → Prop
 opaque «결원» : World → Entity → Prop
 opaque «경고/4» : World → Entity → Entity → Entity → Entity → Prop
-opaque «경과5년» : World → Entity → Entity → Prop
 opaque «경정/1» : World → Entity → Prop
 opaque «계정정지/1» : World → Entity → Prop
 opaque «고려» : World → Entity → Entity → Prop
 opaque «고시금액지급/1» : World → Entity → Prop
 opaque «고의또는과실» : World → Entity → Prop
 opaque «고의또는과실/2» : World → Entity → Entity → Prop
-opaque «공고경과10년» : World → Entity → Prop
 opaque «공동실연자» : World → Entity → Prop
 opaque «공연/2» : World → Entity → Entity → Prop
 opaque «공중송신/1» : World → Entity → Prop
@@ -280,18 +275,6 @@ opaque «정당권한이용/1» : World → Entity → Prop
 opaque «정당한권한있음» : World → Entity → Prop
 opaque «정보통신망게시/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제104조제1항필요조치미이행» : World → Entity → Prop
-opaque «제1항복제/1» : World → Entity → Prop
-opaque «제1항이용» : World → Entity → Entity → Prop
-opaque «제1항제2항경우» : World → Entity → Prop
-opaque «제1항청구» : World → Entity → Prop
-opaque «제3항경우» : World → Entity → Prop
-opaque «제57조» : World → Entity → Prop
-opaque «제58조» : World → Entity → Prop
-opaque «제59조» : World → Entity → Prop
-opaque «제60조» : World → Entity → Prop
-opaque «제61조» : World → Entity → Prop
-opaque «제62조» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공/3» : World → Entity → Entity → Entity → Prop
 opaque «제작» : World → Entity → Entity → Prop
@@ -368,6 +351,27 @@ opaque «협의성립/2» : World → Entity → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «회복» : World → Entity → Prop
 opaque «회원/2» : World → Entity → Entity → Prop
+
+opaque «□□경우» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□권리행사» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□기간내» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□복제» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□의무이행» : Quantity.Value → World → Entity → Prop
+opaque «□이용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□청구» : Quantity.Value → World → Entity → Prop
+opaque «□필요조치미이행» : Quantity.Value → World → Entity → Prop
+opaque «공고경과□» : Quantity.Value → World → Entity → Prop
+opaque «공표□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «등록일□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «보호기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «보호기간□적용» : Quantity.Value → World → Entity → Prop
+opaque «상업용음반우리나라판매□경과» : Quantity.Value → World → Entity → Prop
+opaque «지급후□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제1호제2호제4호권고» : World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -504,8 +508,6 @@ opaque «상시거주» : World → Entity → Prop
 opaque «외국법인주사무소» : World → Entity → Prop
 
 opaque «최초국내공표» : World → Entity → Entity → Prop
-
-opaque «공표30일이내» : World → Entity → Entity → Prop
 
 opaque «상응제한» : World → Entity → Entity → Prop
 
@@ -961,14 +963,6 @@ opaque «실명이명명시» : World → Entity → Entity → Prop
 
 opaque «적용제외» : World → Entity → Entity → Prop
 
-opaque «제23조» : World → Entity → Prop
-
-opaque «제25조» : World → Entity → Prop
-
-opaque «제30조» : World → Entity → Prop
-
-opaque «제32조» : World → Entity → Prop
-
 opaque «관각조규정» : World → Entity → Prop
 
 opaque «저작인격권영향» : World → Entity → Entity → Prop
@@ -976,8 +970,6 @@ opaque «저작인격권영향» : World → Entity → Entity → Prop
 opaque «해석» : World → Entity → Entity → Prop
 
 opaque «무명이명저작물» : World → Entity → Prop
-
-opaque «공표후70년» : World → Entity → Entity → Prop
 
 opaque «저작자사망» : World → Entity → Entity → Prop
 
@@ -987,10 +979,6 @@ opaque «실명밝혀짐» : World → Entity → Entity → Prop
 
 opaque «실명등록» : World → Entity → Entity → Prop
 
-opaque «제1항기간내» : World → Entity → Entity → Prop
-
-opaque «보호기간제1항적용» : World → Entity → Prop
-
 opaque «업무상작성» : World → Entity → Prop
 
 opaque «공표미경과» : World → Entity → Entity → Prop
@@ -998,12 +986,6 @@ opaque «공표미경과» : World → Entity → Entity → Prop
 opaque «저작재산권존속» : World → Entity → Entity → Prop
 
 opaque «공표미필» : World → Entity → Prop
-
-opaque «보호기간70년» : World → Entity → Entity → Prop
-
-opaque «제39조기간» : World → Entity → Prop
-
-opaque «제40조기간» : World → Entity → Prop
 
 opaque «공표시기» : World → Entity → Prop
 
@@ -1106,8 +1088,6 @@ def «대통령령절차».delegated : Delegated Unit :=
 opaque «문화부장관기준» : World → Entity → Prop
 def «문화부장관기준».delegated : Delegated Unit :=
   { src := "L000798.A51", instrument := "문화체육관광부장관 고시 등", what := "보상금 산정 기준" }
-
-opaque «상업용음반우리나라판매3년경과» : World → Entity → Prop
 
 opaque «음반녹음저작물» : World → Entity → Entity → Prop
 
@@ -1490,8 +1470,6 @@ opaque «독창독주함께실연» : World → Entity → Prop
 
 opaque «독창독주자» : World → Entity → Prop
 
-opaque «제1항권리행사» : World → Entity → Entity → Prop
-
 opaque «음반복제물» : World → Entity → Prop
 
 opaque «영리목적대여» : World → Entity → Entity → Prop
@@ -1529,8 +1507,6 @@ opaque «실연사건» : World → Entity → Prop
 opaque «음반고정사건» : World → Entity → Prop
 
 opaque «방송사건» : World → Entity → Prop
-
-opaque «보호기간50년» : World → Entity → Prop
 
 opaque «저작인접권» : World → Entity → Prop
 
@@ -1694,8 +1670,6 @@ opaque «소지이용권리상실» : World → Entity → Entity → Prop
 
 opaque «저작재산권자의특별의사표시» : World → Entity → Entity → Prop
 
-opaque «제1항복제» : World → Entity → Entity → Prop
-
 opaque «폐기» : World → Entity → Prop
 
 opaque «멸실상실» : World → Entity → Entity → Prop
@@ -1763,8 +1737,6 @@ def «표준기술조치».delegated : Delegated Unit :=
 opaque «수용방해하지않음» : World → Entity → Entity → Prop
 
 opaque «효율접근» : World → Entity → Entity → Prop
-
-opaque «제1호요건충족» : World → Entity → Prop
 
 opaque «접근조건준수» : World → Entity → Entity → Prop
 
@@ -1919,8 +1891,6 @@ opaque «복제물취득» : World → Entity → Entity → Prop
 opaque «금지장치» : World → Entity → Prop
 
 opaque «제공» : World → Entity → Entity → Prop
-
-opaque «예외효력3년» : World → Entity → Prop
 
 opaque «고시예외» : World → Entity → Prop
 def «고시예외».delegated : Delegated Unit :=
@@ -2505,12 +2475,6 @@ opaque «구성운영사항» : World → Entity → Prop
 
 opaque «균형» : World → Entity → Prop
 
-opaque «제103조의3심의» : World → Entity → Prop
-
-opaque «제133조의2심의» : World → Entity → Prop
-
-opaque «제133조의3심의» : World → Entity → Prop
-
 opaque «위임사항» : World → Entity → Prop
 def «위임사항».delegated : Delegated Unit :=
   { src := "L000798.A122_6.P8", instrument := "대통령령", what := "심의위원회의 구성과 운영에 필요한 사항" }
@@ -2617,8 +2581,6 @@ opaque «배상금액» : World → Entity → Entity → Prop
 
 opaque «편집2차적» : World → Entity → Prop
 
-opaque «제1항적용» : World → Entity → Prop
-
 opaque «사실심변론종결» : World → Entity → Entity → Prop
 
 opaque «인정» : World → Entity → Entity → Prop
@@ -2654,8 +2616,6 @@ opaque «유족» : World → Entity → Entity → Prop
 opaque «유언집행자자격» : World → Entity → Entity → Prop
 
 opaque «저작인격권침해우려» : World → Entity → Entity → Prop
-
-opaque «제14조2항위반» : World → Entity → Entity → Prop
 
 opaque «저작인격권침해» : World → Entity → Entity → Prop
 
@@ -2805,10 +2765,6 @@ opaque «권고목적달성불가» : World → Entity → Prop
 
 opaque «권고받음» : World → Entity → Entity → Prop
 
-opaque «제1호제2호제4호권고» : World → Entity → Prop
-
-opaque «제3호권고» : World → Entity → Prop
-
 opaque «명령요청» : World → Entity → Entity → Prop
 
 opaque «권고불이행» : World → Entity → Prop
@@ -2854,8 +2810,6 @@ def «명령방법절차».delegated : Delegated Unit :=
 opaque «게시자관련책임자» : World → Entity → Prop
 
 opaque «접속차단조치» : World → Entity → Entity → Prop
-
-opaque «5일이내» : World → Entity → Entity → Prop
 
 opaque «사업» : World → Entity → Entity → Prop
 
@@ -2926,8 +2880,6 @@ opaque «양벌대상» : World → Entity → Prop
 opaque «과태료부과» : World → Entity → Entity → Prop
 
 opaque «명령이행의무» : World → Entity → Prop
-
-opaque «제106조의무이행» : World → Entity → Prop
 
 opaque «이용허락거부금지위반» : World → Entity → Prop
 
@@ -3094,7 +3046,7 @@ def A3.N2 : NormB (Entity × Entity) :=
     --| 주체: 외국인저작물 (i 는 외국인 x 의 저작물)
     subject := fun w (x, i) => («외국인저작물» w x i)
     --| 조건: 상시거주 (x 는 대한민국 내에 상시 거주하는 외국인 또는 무국적자가 아님 (보호 대상 판정용 사실)), 외국법인주사무소 (x 는 대한민국 내에 주된 사무소가 있는 외국법인), 최초국내공표 (i 는 x 의 저작물로 맨 처음 대한민국 내에서 공표됨), 공표30일이내 (i 는 외국에서 공표된 날부터 30일 이내에 대한민국 내에서 공표된 저작물)
-    cond := fun w (x, i) => ((«상시거주» w x) ∨ («외국법인주사무소» w x) ∨ («최초국내공표» w x i) ∨ («공표30일이내» w x i))
+    cond := fun w (x, i) => ((«상시거주» w x) ∨ («외국법인주사무소» w x) ∨ («최초국내공표» w x i) ∨ («공표□» (.bound .le (.period { days := 30 })) w x i))
     --| 행위: 보호 (x 는 이 법에 따라 보호된다)
     act := fun w (x, i) => («보호/2» w x i) }
 
@@ -3228,7 +3180,7 @@ def A10.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 특별규정 (x 는 이 관의 특별한 규정이 있는 경우)
     cond := fun w (r, x, d) => ¬ («특별규정» w r)
     --| 행위: 저작자 (x 는 저작물을 창작한 자), 사망 (x 는 사망 (사건)), 생존 (x 는 생존 상태에 있다), 존속 (x 의 권리가 기간 동안 존속함(기간 5년, 그 다음 해부터 기산))
-    act := fun w (r, x, d) => (∃ b : Entity, ((«저작자» w b) ∧ («사망» w b) ∧ («생존» w x) ∧ («저작자» w x) ∧ (∃ auto1 : Entity, ((«70년» w auto1) ∧ («존속» w r auto1))))) }
+    act := fun w (r, x, d) => (∃ b : Entity, ((«저작자» w b) ∧ («사망» w b) ∧ («생존» w x) ∧ («저작자» w x) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 70 })) ∧ («존속» w r auto1))))) }
 
 --| 저작권법 · L000798.A10.P2 · 규범 N2 (declaration)
 def A10.N2 : NormB (Entity × Entity) :=
@@ -3239,7 +3191,7 @@ def A10.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (r, x) => True
     --| 행위: 저작자 (x 는 저작물을 창작한 자), 사망 (x 는 사망 (사건)), 존속 (x 의 권리가 기간 동안 존속함(기간 5년, 그 다음 해부터 기산))
-    act := fun w (r, x) => (∃ b : Entity, ((«저작자» w b) ∧ («사망» w b) ∧ (∃ auto2 : Entity, ((«70년» w auto2) ∧ («존속» w r auto2))))) }
+    act := fun w (r, x) => (∃ b : Entity, ((«저작자» w b) ∧ («사망» w b) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 70 })) ∧ («존속» w r auto2))))) }
 
 --| 저작권법 · L000798.A11.P1 · 규범 N1 (right)
 --| 공표하거나 공표하지 아니할 것을 결정할 권리
@@ -3706,7 +3658,7 @@ def A25.N13 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보상권리행사단체 (x 는 제7항 각 호 요건을 갖추고 문화체육관광부장관이 지정한 단체)
     subject := fun w (x, c, k) => («보상권리행사단체» w x)
     --| 조건: 미분배보상금사용 (단체 x 가 공고일부터 10년 경과 미분배 보상금 c 를 장관 승인 후 목적에 사용한다)
-    cond := fun w (x, c, k) => ((«미분배보상금사용» w x c) ∧ («공고경과10년» w c))
+    cond := fun w (x, c, k) => ((«미분배보상금사용» w x c) ∧ («공고경과□» (.period { years := 10 }) w c))
     --| 행위: 승인 (기관 b 가 사건 a 에 대해 승인을 한다)
     act := fun w (x, c, k) => (∃ f : Entity, ((«승인» w f x) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f c)) }
 
@@ -4039,7 +3991,7 @@ def A35_4.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 저작재산권자 (x 는 저작재산권자)
     subject := fun w (y, x, c, e) => («저작재산권자» w y)
     --| 조건: 문화시설 (x 는 대통령령으로 정하는 문화시설 (국가·지방자치단체 운영, 문화예술 활동에 지속적으로 이용되는 시설, 그 장을 포함))
-    cond := fun w (y, x, c, e) => ((«문화시설» w x) ∧ («제1항이용» w x c))
+    cond := fun w (y, x, c, e) => ((«문화시설» w x) ∧ («□이용» (.ref "L000798.A35_4.P1") w x c))
     --| 행위: 보상금청구 (사건 e 로 x 가 이용에 대해 보상금을 청구)
     act := fun w (y, x, c, e) => (∃ e : Entity, ((«보상금청구/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e c)) }
 
@@ -4085,7 +4037,7 @@ def A35_4.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화시설 (x 는 대통령령으로 정하는 문화시설 (국가·지방자치단체 운영, 문화예술 활동에 지속적으로 이용되는 시설, 그 장을 포함))
     subject := fun w (x, c, e) => («문화시설» w x)
     --| 조건: -
-    cond := fun w (x, c, e) => («제1항이용» w x c)
+    cond := fun w (x, c, e) => («□이용» (.ref "L000798.A35_4.P1") w x c)
     --| 행위: 복제방지조치 (사건 e 로 x 가 목록·내용 정보의 게시 및 복제방지조치 등 필요한 조치를 함)
     act := fun w (x, c, e) => (∃ e : Entity, ((«복제방지조치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -4215,7 +4167,7 @@ def A37_2.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 적용제외 (x 에 대해 조문 y 가 적용되지 않는다 (x 는 프로그램, y 는 적용받지 않는 규정)), 제23조 (재판 등에서의 복제 규정), 제25조 (학교교육 목적 등에의 이용 규정), 제30조 (사적이용을 위한 복제 규정), 제32조 (시험문제를 위한 복제 등 규정)
-    act := fun w x => ((∃ auto7 : Entity, ((«제23조» w auto7) ∧ («적용제외» w x auto7))) ∧ (∃ auto8 : Entity, ((«제25조» w auto8) ∧ («적용제외» w x auto8))) ∧ (∃ auto9 : Entity, ((«제30조» w auto9) ∧ («적용제외» w x auto9))) ∧ (∃ auto10 : Entity, ((«제32조» w auto10) ∧ («적용제외» w x auto10)))) }
+    act := fun w x => ((∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ref "L000798.A23")) ∧ («적용제외» w x auto7))) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.ref "L000798.A25")) ∧ («적용제외» w x auto8))) ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.ref "L000798.A30")) ∧ («적용제외» w x auto9))) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.ref "L000798.A32")) ∧ («적용제외» w x auto10)))) }
 
 --| 저작권법 · L000798.A38 · 규범 N1 (prohibition)
 --| 주체는 이 관 각 조의 규정, 해석 행위가 금지됨
@@ -4251,9 +4203,9 @@ def A40.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => True
     --| 조건: 제1항기간내 (사건 e 가 저작물 x 의 제1항 보호기간 이내에 일어남)
-    cond := fun w (x, e) => («제1항기간내» w e x)
+    cond := fun w (x, e) => («□기간내» (.ref "L000798.A40.P1") w e x)
     --| 행위: 보호기간제1항적용 (저작물 x 에 제40조제1항을 적용함)
-    act := fun w (x, e) => ¬ («보호기간제1항적용» w x)
+    act := fun w (x, e) => ¬ («보호기간□적용» (.ref "L000798.A40.P1") w x)
     --| 면제: 실명밝혀짐 (저작물 x 의 저작자 실명 또는 널리 알려진 이명이 기간 내 밝혀짐), 실명등록 (저작물 x 에 대해 제53조제1항에 따른 저작자 실명등록이 기간 내 있음)
     exempt := fun w (x, e) => (∃ e : Entity, ((«실명밝혀짐» w e x) ∨ («실명등록» w e x))) }
 
@@ -4281,7 +4233,7 @@ def A42.N1 : NormB (Entity × Entity) :=
     --| 조건: 공표 (행위 e 는 저작물을 공연·공중송신·전시 등으로 공중에게 공개하거나 발행함)
     cond := fun w (x, e) => («공표» w e x)
     --| 행위: 보호기간70년 (사건 e 이후 70년간 x 의 저작재산권이 존속한다)
-    act := fun w (x, e) => («보호기간70년» w e x)
+    act := fun w (x, e) => («보호기간□» (.period { years := 70 }) w e x)
     --| 면제: 공표미필 (x 가 창작한 때부터 50년 이내에 공표되지 아니하였다), 창작 (x 는 저작물 y 를 창작하였다)
     exempt := fun w (x, e) => ((«공표미필» w x) ∧ («창작» w e x))
     --| 대체 이행: -
@@ -4463,7 +4415,7 @@ def A50.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 한국저작권위원회(위원회))
     subject := fun w (x, c, a, e) => («위원회» w x)
     --| 조건: 미분배보상금 (x 는 미분배 보상금), 지급후10년 (보상금 지급 사건 a 로부터 10년이 지난 시점에 사건 e 가 일어난다)
-    cond := fun w (x, c, a, e) => ((«미분배보상금» w c) ∧ (Sym.timely "10년이 지난" "L000798.A50.P6" w a e))
+    cond := fun w (x, c, a, e) => ((«미분배보상금» w c) ∧ («지급후□» (.period { years := 10 }) w a e))
     --| 행위: 목적사용 (사건 e 로 미분배 보상금 c 를 제25조제11항 목적에 사용한다)
     act := fun w (x, c, a, e) => (∃ e : Entity, ((«목적사용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -4487,7 +4439,7 @@ def A52.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 음반제작자 (x 는 음반을 최초로 제작하는 데 있어 전체를 기획하고 책임을 지는 자)
     subject := fun w (x, w', i, e) => («음반제작자» w x)
     --| 조건: 상업용음반우리나라판매3년경과 (x 는 우리나라에서 처음 판매되어 3년이 지난 상업용 음반이다), 음반녹음저작물 (사건 e 는 음반 i 에 저작물 w 를 녹음하는 행위이다)
-    cond := fun w (x, w', i, e) => ((«상업용음반우리나라판매3년경과» w i) ∧ («음반녹음저작물» w e w'))
+    cond := fun w (x, w', i, e) => ((«상업용음반우리나라판매□경과» (.period { years := 3 }) w i) ∧ («음반녹음저작물» w e w'))
     --| 행위: 다른음반제작 (사건 e 는 다른 상업용 음반을 제작하는 행위이다)
     act := fun w (x, w', i, e) => (∃ e2 : Entity, ((«다른음반제작» w e2 x) ∧ Sym.«행위자» w e2 x)) }
 
@@ -4562,7 +4514,7 @@ def A55.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 반려 (사건 e 로 신청 x 를 반려), 신청 (x 는 법원에 대한 신청), 신청인 (x 는 조정 신청인)
     cond := fun w (x, i, a) => ((«반려» w a i) ∧ («신청» w i) ∧ («신청인/2» w x i))
     --| 행위: 이의신청 (신청자 x 가 위원회에 이의 사건 e 를 신청 (이의신청은 형사소송법 정의어 차용 후보)), 위원회 (x 는 한국저작권위원회(위원회)), 등록일1개월 (1개월 이내)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto17 : Entity, ((«위원회» w auto17) ∧ Sym.«상대방» w e auto17)) ∧ Sym.«대상» w e i ∧ (∃ auto18 : Entity, ((«반려일» w auto18) ∧ (Sym.evaluative2 "1개월 이내" "L000798.A55.P3" w auto18 e))))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto17 : Entity, ((«위원회» w auto17) ∧ Sym.«상대방» w e auto17)) ∧ Sym.«대상» w e i ∧ (∃ auto18 : Entity, ((«반려일» w auto18) ∧ («등록일□» (.period { months := 1 }) w auto18 e))))) }
 
 --| 저작권법 · L000798.A55.P4 · 규범 N4 (obligation)
 def A55.N4 : NormB (Entity × Entity) :=
@@ -4573,7 +4525,7 @@ def A55.N4 : NormB (Entity × Entity) :=
     --| 조건: 이의신청 (신청자 x 가 위원회에 이의 사건 e 를 신청 (이의신청은 형사소송법 정의어 차용 후보))
     cond := fun w (x, e) => ((«이의신청/1» w e) ∧ Sym.«상대방» w e x)
     --| 행위: 심사 (위원회 x 가 이의신청 e 를 심사), 등록일1개월 (1개월 이내), 결과통지 (사건 e 로 결과 c 를 상대방 y 에게 통지), 신청인 (x 는 조정 신청인)
-    act := fun w (x, e) => (∃ t : Entity, (∃ s c : Entity, ((«심사/1» w s) ∧ Sym.«행위자» w s x ∧ Sym.«대상» w s e ∧ (∃ auto19 : Entity, ((«접수일» w auto19) ∧ (Sym.evaluative2 "1개월 이내" "L000798.A55.P3" w auto19 s))) ∧ («결과통지/2» w t c) ∧ Sym.«행위자» w t x ∧ (Sym.«상대방» w t e ∧ («신청인» w e)) ∧ Sym.«대상» w t e))) }
+    act := fun w (x, e) => (∃ t : Entity, (∃ s c : Entity, ((«심사/1» w s) ∧ Sym.«행위자» w s x ∧ Sym.«대상» w s e ∧ (∃ auto19 : Entity, ((«접수일» w auto19) ∧ («등록일□» (.period { months := 1 }) w auto19 s))) ∧ («결과통지/2» w t c) ∧ Sym.«행위자» w t x ∧ (Sym.«상대방» w t e ∧ («신청인» w e)) ∧ Sym.«대상» w t e))) }
 
 --| 저작권법 · L000798.A55.P5 · 규범 N5 (obligation)
 def A55.N5 : NormB (Entity × Entity) :=
@@ -4823,7 +4775,7 @@ def A58.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 특약있음 (설정행위에 특약이 있음), 저작물 (x 는 저작물), 원고등물건 (x 는 배타적발행권의 목적인 저작물을 복제하기 위하여 필요한 원고 또는 이에 상응하는 물건)
     cond := fun w (x, c, a, e, k) => (¬ («특약있음» w x) ∧ («저작물» w c) ∧ («원고등물건» w k) ∧ («받음» w a x k))
     --| 행위: 이용 (x 가 저작물 i 를 이용한다), 9개월이내 (사건 a 에서 사건 e 까지 9개월 이내)
-    act := fun w (x, c, a, e, k) => (∃ e : Entity, ((«이용» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Sym.evaluative2 "9개월 이내" "L000798.A58.P1" w a e))) }
+    act := fun w (x, c, a, e, k) => (∃ e : Entity, ((«이용» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ months := 9 }) w a e))) }
 
 --| 저작권법 · L000798.A58.P2 · 규범 N2 (obligation)
 def A58.N2 : NormB (Entity × Entity) :=
@@ -4884,7 +4836,7 @@ def A59.N1 : NormB (Entity × Entity) :=
     --| 조건: 배타적발행권 (x 는 배타적발행권 (제63조 출판권 제외)), 설정행위특약 (x 는 설정행위에 특약이 있는 상태)
     cond := fun w (r, d) => ((«배타적발행권» w r) ∧ ¬ (∃ s : Entity, ((«설정행위특약» w s) ∧ Sym.«대상» w s r)))
     --| 행위: 존속기간 (권리 r 의 존속기간 기산 시점 또는 기간 d)
-    act := fun w (r, d) => ((«존속기간» w r d) ∧ («3년» w d))
+    act := fun w (r, d) => ((«존속기간» w r d) ∧ (Quantity.denotes w d (.period { years := 3 })))
     --| 면제: 영상화설정 (사건 e 는 저작물 w 의 영상화를 위한 배타적발행권 설정)
     exempt := fun w (r, d) => (∃ e w' : Entity, ((«영상화설정» w e w') ∧ Sym.«대상» w e r)) }
 
@@ -4934,7 +4886,7 @@ def A60.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 저작재산권자 (x 는 저작재산권자)
     subject := fun w (x, y, r) => («저작재산권자» w x)
     --| 조건: 소멸통지효력 (사건 e 의 통지를 개체 y 가 받은 때에 배타적발행권 r 이 소멸한다)
-    cond := fun w (x, y, r) => (∃ e : Entity, ((«소멸통지효력/3» w e y r) ∧ (∃ b : Entity, ((«제3항경우» w b) ∧ Sym.«대상» w b e))))
+    cond := fun w (x, y, r) => (∃ e : Entity, ((«소멸통지효력/3» w e y r) ∧ (∃ b : Entity, ((«□경우» (.ref "L000798.A60.P3") w b) ∧ Sym.«대상» w b e))))
     --| 행위: 원상회복청구가능 (x 가 y 에게 원상회복을 청구할 수 있다), 발행중지손해배상청구가능 (x 가 y 에게 발행등 중지로 인한 손해배상을 청구할 수 있다)
     act := fun w (x, y, r) => ((«원상회복청구가능» w x y) ∧ («발행중지손해배상청구가능» w x y)) }
 
@@ -5288,7 +5240,7 @@ def A77.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («실연권리행사자» w x)
     --| 조건: 제1항권리행사 (사건 e 가 제1항의 규정에 따른 실연자 권리 행사이다), 독창독주함께실연 (독창 또는 독주가 공동실연과 함께 실연됨)
-    cond := fun w (x, e) => ((«제1항권리행사» w e x) ∧ («독창독주함께실연» w e))
+    cond := fun w (x, e) => ((«□권리행사» (.ref "L000798.A77.P1") w e x) ∧ («독창독주함께실연» w e))
     --| 행위: 독창독주자 (x 는 독창자 또는 독주자), 동의얻음 (x 가 당사자 y 의 동의를 얻음)
     act := fun w (x, e) => (∃ y : Entity, ((«독창독주자» w y) ∧ («동의얻음» w x y))) }
 
@@ -5477,7 +5429,7 @@ def A88.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용대상 (x 는 제53조부터 제55조까지 및 제55조의2부터 제55조의5까지의 규정 중 하나)
-    act := fun w x => ((∃ auto25 : Entity, ((«제57조» w auto25) ∧ («준용대상/2» w x auto25))) ∧ (∃ auto26 : Entity, ((«제58조» w auto26) ∧ («준용대상/2» w x auto26))) ∧ (∃ auto27 : Entity, ((«제59조» w auto27) ∧ («준용대상/2» w x auto27))) ∧ (∃ auto28 : Entity, ((«제60조» w auto28) ∧ («준용대상/2» w x auto28))) ∧ (∃ auto29 : Entity, ((«제61조» w auto29) ∧ («준용대상/2» w x auto29))) ∧ (∃ auto30 : Entity, ((«제62조» w auto30) ∧ («준용대상/2» w x auto30)))) }
+    act := fun w x => ((∃ auto25 : Entity, ((Quantity.denotes w auto25 (.ref "L000798.A57")) ∧ («준용대상/2» w x auto25))) ∧ (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.ref "L000798.A58")) ∧ («준용대상/2» w x auto26))) ∧ (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.ref "L000798.A59")) ∧ («준용대상/2» w x auto27))) ∧ (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.ref "L000798.A60")) ∧ («준용대상/2» w x auto28))) ∧ (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.ref "L000798.A61")) ∧ («준용대상/2» w x auto29))) ∧ (∃ auto30 : Entity, ((Quantity.denotes w auto30 (.ref "L000798.A62")) ∧ («준용대상/2» w x auto30)))) }
 
 --| 저작권법 · L000798.A91.P1 · 규범 N1 (declaration)
 --| 제1호(국민)와 제2호(조약에 따른 외국인)의 선언. 제2호 외국인 부분은 '보호대상(y,t)' 이라는 조약 보호 관계로 단순화했으며 원문의 '가입 또는 체결한 조약에 따라 보호되는'은 술어 해석이 불완전함
@@ -5671,7 +5623,7 @@ def A99.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 저작재산권자 (x 는 저작재산권자)
     subject := fun w (x, y, b, a) => («저작재산권자» w x)
     --| 조건: 저작물 (x 는 저작물), 영상화허락 (x 가 y 의 저작물 영상화를 허락한 상태 (사건 a 로 허락)), 특약있음 (설정행위에 특약이 있음), 허락날 (사건 a 가 일어난 날짜 기준 기간 경과 시점 관계 (x 기준 5년 경과))
-    cond := fun w (x, y, b, a) => ((«저작물» w y) ∧ («영상화허락» w a x) ∧ ¬ («특약있음» w a) ∧ («허락날» w b a) ∧ («경과5년» w b a))
+    cond := fun w (x, y, b, a) => ((«저작물» w y) ∧ («영상화허락» w a x) ∧ ¬ («특약있음» w a) ∧ («허락날» w b a) ∧ (Quantity.span .ge ({ years := 5 }) w b a))
     --| 행위: 허락 (사건 e 는 저작재산권자 y 의 허락)
     act := fun w (x, y, b, a) => (∃ e : Entity, ((«허락/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto32 : Entity, ((«다른영상저작물영상화» w auto32) ∧ Sym.«내용» w e auto32)))) }
 
@@ -5836,7 +5788,7 @@ def A101_5.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 복제물 (c 는 저작물 x 의 복제물), 소지이용권리상실 (x 가 복제물 i 를 소지ㆍ이용할 권리를 상실한다)
     subject := fun w (x, i, e, k) => ((«복제물/1» w i) ∧ («소지이용권리상실» w x i))
     --| 조건: 복제물 (c 는 저작물 x 의 복제물), 저작재산권자의특별의사표시 (프로그램 k 의 저작재산권자가 특별한 의사표시를 한다), 제1항복제 (사건 e 는 제101조의5 제1항에 따른 복제이다)
-    cond := fun w (x, i, e, k) => ((«복제물/1» w i) ∧ ¬ («저작재산권자의특별의사표시/1» w k) ∧ (∃ e0 : Entity, ((«제1항복제/1» w e0) ∧ Sym.«대상» w e0 i)))
+    cond := fun w (x, i, e, k) => ((«복제물/1» w i) ∧ ¬ («저작재산권자의특별의사표시/1» w k) ∧ (∃ e0 : Entity, ((«□복제» (.ref "L000798.A101_5.P1") w e0) ∧ Sym.«대상» w e0 i)))
     --| 행위: 폐기 (x 는 폐기 행위)
     act := fun w (x, i, e, k) => (∃ e : Entity, ((«폐기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 멸실상실 (복제물 i 의 멸실로 인하여 소지ㆍ이용 권리가 상실된다)
@@ -6214,7 +6166,7 @@ def A104_3.N2 : NormB (Entity) :=
     --| 조건: 법집행안보등필요 (국가의 법집행·합법적 정보수집·안전보장 등 필요 상황)
     cond := fun w x => (OT.evaluative "국가의 법집행, 합법적인 정보수집 또는 안전보장 등을 위하여 필요한 경우" "L000798.A104_3.P2" w x)
     --| 행위: 제1항적용 (제1항을 적용하는 경우)
-    act := fun w x => ¬ (∃ b : Entity, ((«제1항적용» w b) ∧ («적용대상» w b))) }
+    act := fun w x => ¬ (∃ b : Entity, ((«□적용» (.ref "L000798.A104_3.P1") w b) ∧ («적용대상» w b))) }
 
 --| 저작권법 · L000798.A104_4 · 규범 N1 (prohibition)
 --| 원문 N1 전체 — 제1호·제2호·제3호 선택 행위를 하나의 금지로 두고 세부는 issues 로 처리
@@ -7414,7 +7366,7 @@ def A123.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호권리가짐 (x 는 이 법에 따라 보호되는 권리 r 을 가진다)
     subject := fun w (x, i, e) => (∃ r : Entity, («보호권리가짐» w x r))
     --| 조건: 침해행위물건 (개체 i 는 침해행위에 의하여 만들어진 물건이다)
-    cond := fun w (x, i, e) => ((«제1항청구» w e) ∧ («침해행위물건/1» w i))
+    cond := fun w (x, i, e) => ((«□청구» (.ref "L000798.A123.P1") w e) ∧ («침해행위물건/1» w i))
     --| 행위: 폐기필요조치 (x 는 폐기 그 밖의 필요한 조치이다)
     act := fun w (x, i, e) => (∃ c : Entity, («폐기필요조치» w c)) }
 
@@ -7436,7 +7388,7 @@ def A123.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, c, e) => («법원» w x)
     --| 조건: 신청 (x 는 법원에 대한 신청)
-    cond := fun w (x, c, e) => ((«신청» w e) ∧ («제1항제2항경우» w e))
+    cond := fun w (x, c, e) => ((«신청» w e) ∧ («□□경우» (.ref "L000798.A123.P1") (.ref "L000798.A123.P2") w e))
     --| 행위: 임시조치 (법원 x 가 임시 조치 c 를 명한다)
     act := fun w (x, c, e) => («임시조치» w x c) }
 
@@ -7495,7 +7447,7 @@ def A125.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 고의침해 (침해행위 e 가 고의적인 것으로 인정된다)
     cond := fun w («법원'», e, c) => («고의침해» w e)
     --| 행위: 배상액한도 (배상액 c 는 손해로 인정된 금액의 5배를 넘지 않는다), 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
-    act := fun w («법원'», e, c) => (∃ c : Entity, ((∃ auto37 : Entity, ((«5배» w auto37) ∧ («배상액한도» w c auto37))) ∧ («배상액정함» w «법원'» c))) }
+    act := fun w («법원'», e, c) => (∃ c : Entity, ((∃ auto37 : Entity, ((Quantity.denotes w auto37 (.times (mkRat 5 1))) ∧ («배상액한도» w c auto37))) ∧ («배상액정함» w «법원'» c))) }
 
 --| 저작권법 · L000798.A125.P6 · 규범 N12 (presumption)
 def A125.N12 : NormB (Entity × Entity) :=
@@ -7589,7 +7541,7 @@ def A128.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 유족 (x 는 저작자 y 의 유족(배우자·자·부모·손·조부모·형제자매)), 유언집행자자격 (x 는 유언집행자로서 y 저작자의 저작물에 관한 권한을 가진다)
     subject := fun w (x, y, w') => ((«유족» w x y) ∨ («유언집행자자격» w x y))
     --| 조건: 저작물 (x 는 저작물), 저작인격권침해 (x 행위 y 는 저작인격권을 침해한 행위), 제14조2항위반 (x 행위 y 는 제14조제2항을 위반한 행위)
-    cond := fun w (x, y, w') => ((«저작물» w w') ∧ (∃ z : Entity, (((«저작인격권침해» w z w') ∧ («고의또는과실/2» w z w')) ∨ («제14조2항위반» w z w'))))
+    cond := fun w (x, y, w') => ((«저작물» w w') ∧ (∃ z : Entity, (((«저작인격권침해» w z w') ∧ («고의또는과실/2» w z w')) ∨ («□위반» (.ref "L000798.A14.P2") w z w'))))
     --| 행위: 명예회복청구 (제127조에 따른 손해배상 갈음 또는 명예회복 조치 청구)
     act := fun w (x, y, w') => (∃ z : Entity, (∃ e : Entity, ((«명예회복청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z)))
     --| 대체 이행: 손해배상 (x 가 사건 e 로 생긴 손해를 배상)
@@ -8075,7 +8027,7 @@ def A133_4.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 긴급차단 (사건 e 는 불법복제물등 c 에 대한 접속을 차단하는 긴급차단 행위), 차단일 (사건 k 가 일어난 날(차단된 날))
     cond := fun w (x, i, a) => (∃ e : Entity, ((«긴급차단» w e i) ∧ Sym.«대상» w e i ∧ («차단일» w a e)))
     --| 행위: 이의제기 (저작재산권자 x 가 저작물 i 의 법정허락 승인 이전에 이의를 제기한다), 5일이내 (사건 a 로부터 사건 e 까지 5일 이내)
-    act := fun w (x, i, a) => (∃ e : Entity, (∃ f : Entity, ((«이의제기/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f e ∧ («5일이내» w a f)))) }
+    act := fun w (x, i, a) => (∃ e : Entity, (∃ f : Entity, ((«이의제기/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f e ∧ (Quantity.span .le ({ days := 5 }) w a f)))) }
 
 --| 저작권법 · L000798.A133_4.P4 · 규범 N5 (obligation)
 def A133_4.N5 : NormB (Entity × Entity × Entity) :=
@@ -8097,7 +8049,7 @@ def A133_4.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통지 (사건 e 로 x 가 y 에게 c 를 통지함), 긴급차단 (사건 e 는 불법복제물등 c 에 대한 접속을 차단하는 긴급차단 행위)
     cond := fun w (x, k, a) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«상대방» w e x ∧ (∃ auto54 : Entity, ((«긴급차단/1» w auto54) ∧ Sym.«대상» w e auto54))))
     --| 행위: 심의 (x 가 사항 c 를 심의한다), 접속차단조치 (사건 e 는 불법복제물등에 대한 접속차단 조치), 5일이내 (사건 a 로부터 사건 e 까지 5일 이내), 통지 (사건 e 로 x 가 y 에게 c 를 통지함), 문화체육관광부장관 (x 는 문화체육관광부장관)
-    act := fun w (x, k, a) => (∃ s c : Entity, ((«심의/1» w s) ∧ Sym.«행위자» w s x ∧ (∃ auto55 : Entity, ((«접속차단조치/1» w auto55) ∧ Sym.«대상» w s auto55)) ∧ («5일이내» w a s) ∧ (∃ g : Entity, ((«통지/1» w g) ∧ Sym.«행위자» w g x ∧ (∃ auto56 : Entity, ((«문화체육관광부장관» w auto56) ∧ Sym.«상대방» w g auto56)) ∧ Sym.«내용» w g c)))) }
+    act := fun w (x, k, a) => (∃ s c : Entity, ((«심의/1» w s) ∧ Sym.«행위자» w s x ∧ (∃ auto55 : Entity, ((«접속차단조치/1» w auto55) ∧ Sym.«대상» w s auto55)) ∧ (Quantity.span .le ({ days := 5 }) w a s) ∧ (∃ g : Entity, ((«통지/1» w g) ∧ Sym.«행위자» w g x ∧ (∃ auto56 : Entity, ((«문화체육관광부장관» w auto56) ∧ Sym.«상대방» w g auto56)) ∧ Sym.«내용» w g c)))) }
 
 --| 저작권법 · L000798.A133_4.P6 · 규범 N7 (obligation)
 def A133_4.N7 : NormB (Entity × Entity × Entity) :=
@@ -8229,7 +8181,7 @@ def A142.N1 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: -
-    cond := fun w x => («제104조제1항필요조치미이행» w x)
+    cond := fun w x => («□필요조치미이행» (.ref "L000798.A104.P1") w x)
     --| 행위: 과태료부과 (x 가 y 에게 과태료를 부과함)
     act := fun w x => (∃ e : Entity, ((«과태료부과/1» w e) ∧ Sym.«행위자» w e x)) }
 
@@ -8251,7 +8203,7 @@ def A142.N3 : NormB (Entity) :=
   { src := "L000798.A142.P2.I2"
     kind := .constitutive
     --| 주체: 제106조의무이행 (x 는 제106조에 따른 의무를 이행해야 할 자)
-    subject := fun w x => («제106조의무이행» w x)
+    subject := fun w x => («□의무이행» (.ref "L000798.A106") w x)
     --| 조건: -
     cond := fun w x => ¬ («의무이행» w x)
     --| 행위: 과태료부과 (x 가 y 에게 과태료를 부과함)

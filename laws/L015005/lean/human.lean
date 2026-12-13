@@ -27,6 +27,12 @@ opaque «통계관리/1» : World → Entity → Prop
 opaque «통계작성/1» : World → Entity → Prop
 opaque «통계작성업무/1» : World → Entity → Prop
 
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «독점규제법제40조1항9호» : World → Entity → Prop
+
+opaque «독점규제법제40조5항» : World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «석유화학산업기반구축» : World → Entity → Entity → Prop
@@ -135,10 +141,6 @@ opaque «공정위알림» : World → Entity → Entity → Prop
 
 opaque «독점규제법인가» : World → Entity → Entity → Prop
 
-opaque «독점규제법제40조1항9호» : World → Entity → Prop
-
-opaque «독점규제법제40조5항» : World → Entity → Prop
-
 opaque «사업재편절차정함» : World → Entity → Prop
 def «사업재편절차정함».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "사업재편 정보교환의 범위와 방식 및 특례 적용에 필요한 세부 기준과 절차" }
@@ -156,8 +158,6 @@ opaque «사업재편기간» : World → Entity → Prop
 opaque «집단에너지공급자» : World → Entity → Prop
 
 opaque «집단에너지열공급» : World → Entity → Entity → Prop
-
-opaque «집단에너지사업법9조2항4호적용» : World → Entity → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
 
@@ -499,7 +499,7 @@ def A10.N1 : NormB (Entity × Entity) :=
     --| 조건: 사업재편승인기업 (x 는 「기업 활력 제고를 위한 특별법」 제10조에 따라 사업재편계획의 승인을 받은 석유화학사업자), 사업재편기간 (x 는 사업재편 승인기업의 사업재편기간 (기간))
     cond := fun w (x, t) => ((«사업재편승인기업» w x) ∧ («사업재편기간» w t))
     --| 행위: 집단에너지사업법9조2항4호적용 (x 에게 「집단에너지사업법」 제9조제2항제4호를 적용하는 것 (적용 배제 대상의 적용 관계))
-    act := fun w (x, t) => ¬ («집단에너지사업법9조2항4호적용» w x t) }
+    act := fun w (x, t) => ¬ («□적용» (.ref "L001866.A9.P2.I4") w x t) }
 
 --| 석유화학산업의 경쟁력 강화 및 지원에 관한 특별법 · L015005.A11.P1 · 규범 N1 (permission)
 --| 각 호 사업은 같은 추진 행위의 내용으로 본다

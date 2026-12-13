@@ -1,0 +1,134 @@
+{
+ "counts": {
+  "typed": 7,
+  "typed_denotes": 1,
+  "typed_generic": 6,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "10억이상",
+   "owner": "def:특정지방보조사업자",
+   "reason": "digits not understood: '10'",
+   "src": "L013988.A18.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항의신청",
+   "owner": "A7.N2",
+   "src": "L013988.A7.P2",
+   "status": "typed",
+   "stem": "□의신청",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013988.A7.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1호조건",
+   "owner": "A28_4.N4",
+   "src": "L013988.A28_4.P3",
+   "status": "typed",
+   "stem": "□조건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013988.A28_4.P3.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제28조정보",
+   "owner": "A28_5.N2",
+   "src": "L013988.A28_5.P2",
+   "status": "typed",
+   "stem": "□정보",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013988.A28"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3월31일",
+   "owner": "A30.N1",
+   "src": "L013988.A30.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "day": 31,
+     "month": 3,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항제2호사유",
+   "owner": "A35.N2",
+   "src": "L013988.A35.P2",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013988.A35.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "이내20일",
+   "owner": "A36_2.N1",
+   "src": "L013988.A36_2.P1",
+   "status": "typed",
+   "stem": "이내□",
+   "values": [
+    {
+     "days": 20,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "이내20일",
+   "owner": "A36_2.N2",
+   "src": "L013988.A36_2.P2",
+   "status": "typed",
+   "stem": "이내□",
+   "values": [
+    {
+     "days": 20,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

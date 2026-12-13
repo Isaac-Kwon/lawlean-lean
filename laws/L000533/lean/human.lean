@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000533
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «건전성향상/1» : World → Entity → Prop
 opaque «검사를하다» : World → Entity → Prop
@@ -65,6 +64,12 @@ opaque «한국은행외» : World → Entity → Prop
 opaque «해당법령정함» : World → Entity → Entity → Prop
 opaque «해임/1» : World → Entity → Prop
 opaque «효율적정리조치/1» : World → Entity → Prop
+
+opaque «□과태료» : Quantity.Value → World → Entity → Prop
+opaque «□방법» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□보증» : Quantity.Value → World → Entity → Entity → Prop
+opaque «회계연도경과후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «촉진» : World → Entity → Entity → Prop
 
@@ -670,8 +675,6 @@ opaque «여유자금» : World → Entity → Prop
 
 opaque «운용» : World → Entity → Entity → Entity → Prop
 
-opaque «제35조방법» : World → Entity → Entity → Prop
-
 opaque «대통령령부실징후기업» : World → Entity → Prop
 def «대통령령부실징후기업».delegated : Delegated Unit :=
   { src := "L000533.A41.P2.I1", instrument := "대통령령", what := "부실징후기업의 범위" }
@@ -766,8 +769,6 @@ opaque «지급확약서» : World → Entity → Prop
 
 opaque «담보제공» : World → Entity → Entity → Entity → Prop
 
-opaque «민사집행법113조보증» : World → Entity → Entity → Prop
-
 opaque «인수» : World → Entity → Entity → Prop
 
 opaque «특별조치특례» : World → Entity → Entity → Prop
@@ -823,8 +824,6 @@ opaque «유사명칭사용» : World → Entity → Entity → Prop
 opaque «과태료» : World → Entity → Prop
 
 opaque «과태료부과징수» : World → Entity → Entity → Prop
-
-opaque «제1항과태료» : World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
 
@@ -1303,7 +1302,7 @@ def A15.N2 : NormB (Entity × Entity) :=
     --| 조건: 위원 (x 는 위원회 k 의 위원), 금융위위촉자 (x 는 금융산업·기업경영 경험과 지식이 풍부한 사람으로서 가목 또는 나목에 해당하며 금융위원회가 위촉한 사람)
     cond := fun w (x, k) => ((«위원» w x k) ∧ («금융위위촉자» w x))
     --| 행위: 임기 (c 는 위원 x 의 임기 (3년))
-    act := fun w (x, k) => (∃ auto7 : Entity, ((«3년» w auto7) ∧ («임기» w x auto7))) }
+    act := fun w (x, k) => (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 3 })) ∧ («임기» w x auto7))) }
 
 --| 한국자산관리공사 설립 등에 관한 법률 · L000533.A16.P1 · 규범 N1 (constitutive)
 def A16.N1 : NormB (Entity) :=
@@ -1846,7 +1845,7 @@ def A30.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, c) => True
     --| 행위: 회계연도경과후3개월이내 (사건 a 가 사건 e 보다 회계연도 종료 후 3개월 이내에 일어남), 승인 (사건 e 로 기관 y 가 사항 x 를 승인한다)
-    act := fun w (x, e, c) => (∃ a : Entity, ((Sym.timely "매 회계연도가 끝난 후 3개월 이내에" "L000533.A30.P2" w a e) ∧ («승인» w e c) ∧ Sym.«행위자» w e x)) }
+    act := fun w (x, e, c) => (∃ a : Entity, ((«회계연도경과후□» (.bound .le (.period { months := 3 })) w a e) ∧ («승인» w e c) ∧ Sym.«행위자» w e x)) }
 
 --| 한국자산관리공사 설립 등에 관한 법률 · L000533.A30.P3 · 규범 N3 (obligation)
 --| 제1항·제2항 대상(업무계획, 예산, 결산보고서)을 c 로 받음
@@ -2129,7 +2128,7 @@ def A41.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 운용 (x 가 기금 i 의 여유자금을 방법 m 으로 운용한다)
     act := fun w (x, i, m) => («운용» w x i m)
     --| 대체 이행: 제35조방법 (m 은 제35조에 따른 여유자금 운용 방법이다 (x 는 운용 주체))
-    alt := fun w (x, i, m) => («제35조방법» w x m) }
+    alt := fun w (x, i, m) => («□방법» (.ref "L000533.A35") w x m) }
 
 --| 한국자산관리공사 설립 등에 관한 법률 · L000533.A42.P1 · 규범 N1 (obligation)
 --| 확정 행위(위원회 의결)는 같은 슬롯 내 별도 규범이므로 act 에 포함하지 않음
@@ -2151,7 +2150,7 @@ def A42.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공사 (x 는 한국자산관리공사)
     subject := fun w (x, e, c, b) => («공사» w x)
     --| 조건: 결산서류 (c 는 기금 결산서, 재무상태표, 손익계산서), 회계연도종료후2개월이내 (매 회계연도가 끝난 후 2개월 이내에)
-    cond := fun w (x, e, c, b) => ((«결산서류» w c) ∧ (Sym.timely "매 회계연도가 끝난 후 2개월 이내에" "L000533.A42.P2" w e b))
+    cond := fun w (x, e, c, b) => ((«결산서류» w c) ∧ («회계연도종료후□» (.bound .le (.period { months := 2 })) w e b))
     --| 행위: 결산서작성 (사건 e 가 기금 결산서·재무상태표·손익계산서를 작성하는 행위), 결산보고 (사건 e 가 결산서류를 위원회에 보고하는 행위), 결산제출 (사건 e 가 결산서류를 금융위원회에 제출하는 행위)
     act := fun w (x, e, c, b) => (∃ e1 e2 e3 : Entity, ((«결산서작성/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 c ∧ («결산보고/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 b ∧ Sym.«대상» w e2 c ∧ («결산제출/1» w e3) ∧ Sym.«행위자» w e3 x ∧ Sym.«상대방» w e3 b ∧ Sym.«대상» w e3 c)) }
 
@@ -2245,7 +2244,7 @@ def A45.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 매수신고인 (x 는 경매절차에서 매수신고인이 되려는 자), 지급확약서 (i 는 공사가 발행한 지급확약서), 발행 (행위자 x 가 사채 y 를 발행함)
     cond := fun w (x, i, e) => ((«매수신고인» w x) ∧ («지급확약서» w i) ∧ («발행» w x i))
     --| 행위: 담보제공 (사건 e 에서 x 가 i 를 담보로 제공함), 민사집행법113조보증 (c 는 집행법원이 정한 보증 제공 의무의 대상)
-    act := fun w (x, i, e) => (∃ e c : Entity, ((«담보제공» w e x i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («민사집행법113조보증» w c i)))
+    act := fun w (x, i, e) => (∃ e c : Entity, ((«담보제공» w e x i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («□보증» (.ref "L009290.A113") w c i)))
     --| 면제: -
     exempt := fun w (x, i, e) => False }
 
@@ -2327,7 +2326,7 @@ def A49_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 금융위원회 (x 는 금융위원회)
     subject := fun w (x, f) => (∃ b : Entity, ((«금융위원회» w b) ∧ Sym.«행위자» w b x))
     --| 조건: 과태료 (x 는 과태료 (1천만원 이하)), 제1항과태료 (x 는 제1항에 따른 과태료)
-    cond := fun w (x, f) => ((«과태료» w f) ∧ («제1항과태료» w f))
+    cond := fun w (x, f) => ((«과태료» w f) ∧ («□과태료» (.ref "L000533.A49_2.P1") w f))
     --| 행위: 과태료부과징수 (사건 e 로 금융위원회가 과태료를 부과·징수)
     act := fun w (x, f) => (∃ e : Entity, ((«과태료부과징수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f)) }
 
@@ -2349,7 +2348,8 @@ def A49_2.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ n : Entity, (Sym.NormB.violatedBy A13.N1 w (x, n)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 한국자산관리공사 설립 등에 관한 법률 · L000533 · 간주 «신탁업 인가를 받은 것»
 def A26.P3 : Deeming :=

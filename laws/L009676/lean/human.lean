@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009676
 open Lawlean Lawlean.Sym
 
-opaque «4년이내» : World → Entity → Prop
 opaque «공동수행/1» : World → Entity → Prop
 opaque «관장/1» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
@@ -21,7 +20,6 @@ opaque «비밀준수의무» : World → Entity → Prop
 opaque «시기» : World → Entity → Entity → Prop
 opaque «업무상행위» : World → Entity → Prop
 opaque «업무수행진술» : World → Entity → Prop
-opaque «연장기간6개월» : World → Entity → Prop
 opaque «열람청구/1» : World → Entity → Prop
 opaque «위원/1» : World → Entity → Prop
 opaque «위원·직원·감정인» : World → Entity → Prop
@@ -32,7 +30,6 @@ opaque «의견진술기회부여/1» : World → Entity → Prop
 opaque «의결/1» : World → Entity → Prop
 opaque «이» : World → Entity → Prop
 opaque «일본제국주의협력행위조사» : World → Entity → Prop
-opaque «임기4년» : World → Entity → Prop
 opaque «임명/1» : World → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
 opaque «제청/1» : World → Entity → Prop
@@ -43,6 +40,12 @@ opaque «지휘/1» : World → Entity → Prop
 opaque «퇴직/1» : World → Entity → Prop
 opaque «편찬/1» : World → Entity → Prop
 opaque «활동기간연장/1» : World → Entity → Prop
+
+opaque «□기간내완료곤란» : Quantity.Value → World → Entity → Prop
+opaque «연장□한정» : Quantity.Value → World → Entity → Prop
+opaque «연장기간□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «재적위원□찬성» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «진상규명» : World → Entity → Entity → Prop
 
@@ -133,10 +136,6 @@ opaque «구성완료» : World → Entity → Entity → Prop
 opaque «활동완료» : World → Entity → Entity → Prop
 
 opaque «활동기간연장» : World → Entity → Entity → Prop
-
-opaque «재적위원3분의2찬성» : World → Entity → Entity → Prop
-
-opaque «연장1회한정» : World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -529,7 +528,7 @@ def A5.N6 : NormB (Entity × Entity) :=
     --| 조건: 위원 (y 는 위원회 x 의 위원)
     cond := fun w (x, y) => («위원» w x y)
     --| 행위: -
-    act := fun w (x, y) => («임기4년» w y)
+    act := fun w (x, y) => («임기□» (.period { years := 4 }) w y)
     --| 면제: 활동기간연장 (사건 e 로 위원회 x 가 활동기간을 연장했다)
     exempt := fun w (x, y) => («활동기간연장/1» w x) }
 
@@ -580,7 +579,7 @@ def A8.N1 : NormB (Entity × Entity) :=
     --| 조건: 구성완료 (사건 a 로 위원회 x 가 구성을 마쳤다)
     cond := fun w (x, a) => («구성완료» w a x)
     --| 행위: 활동완료 (사건 e 로 위원회 x 가 활동을 완료했다), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, a) => (∃ e : Entity, ((«활동완료» w e x) ∧ («시기» w e a) ∧ («기간» w e) ∧ («4년이내» w e))) }
+    act := fun w (x, a) => (∃ e : Entity, ((«활동완료» w e x) ∧ («시기» w e a) ∧ («기간» w e) ∧ (Quantity.denotes w e (.bound .le (.period { years := 4 }))))) }
 
 --| 일제강점하 반민족행위 진상규명에 관한 특별법 · L009676.A8.P2 · 규범 N2 (permission)
 --| 연장기간 6개월은 기간 술어 연장기간6개월로 둠 (vocab 미선언 시 보완 필요)
@@ -590,9 +589,9 @@ def A8.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 친일반민족행위진상규명위원회(위원회))
     subject := fun w (x, e, b) => («위원회» w x)
     --| 조건: 제1항기간내완료곤란 (제1항에서 정한 기간 이내에 활동을 완료하기 어려운 경우), 재적위원3분의2찬성 (사건 e 의 의결이 재적위원 3분의 2 이상 찬성으로 이루어졌다)
-    cond := fun w (x, e, b) => ((OT.evaluative "제1항에서 정한 기간 이내에 활동을 완료하기 어려운 경우" "L009676.A8.P2" w x) ∧ («재적위원3분의2찬성» w e b) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, e, b) => ((«□기간내완료곤란» (.ref "L009676.A8.P1") w x) ∧ («재적위원□찬성» (.ratio (mkRat 2 3)) w e b) ∧ Sym.«행위자» w e x)
     --| 행위: 활동기간연장 (사건 e 로 위원회 x 가 활동기간을 연장했다), 연장1회한정 (활동기간 연장이 1회에 한한다)
-    act := fun w (x, e, b) => ((«활동기간연장» w e x) ∧ («연장1회한정» w e) ∧ («연장기간6개월» w e)) }
+    act := fun w (x, e, b) => ((«활동기간연장» w e x) ∧ («연장□한정» (.count 1 "회") w e) ∧ («연장기간□» (.period { months := 6 }) w e)) }
 
 --| 일제강점하 반민족행위 진상규명에 관한 특별법 · L009676.A9.P1 · 규범 N1 (declaration)
 --| ‘될 수 없다’는 자격 결격의 선언. 각 호의 OR 로 결격사유(x) 를 정의: 결격사유(x) ↔ ¬ 국민(x) ∨ 국가공무원(x) ∨ 당원(x) ∨ 후보자등록(x) ∨ (∃ y. 직계존속(y,x) ∧ 친일반민족행위(y))

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013794
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «가산금징수/1» : World → Entity → Prop
 opaque «개인또는기업단체» : World → Entity → Prop
 opaque «공표/1» : World → Entity → Prop
@@ -59,6 +58,8 @@ opaque «탄소흡수원인정/1» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «포상/1» : World → Entity → Prop
 opaque «필요한경우» : World → Entity → Prop
+
+opaque «주기□» : Quantity.Value → World → Entity → Prop
 
 opaque «정하다» : World → Entity → Entity → Prop
 
@@ -179,8 +180,6 @@ opaque «기본계획» : World → Entity → Prop
 opaque «관할지역» : World → Entity → Entity → Prop
 
 opaque «도시숲등계획» : World → Entity → Prop
-
-opaque «주기10년» : World → Entity → Prop
 
 opaque «도지사구청장광역군수» : World → Entity → Prop
 
@@ -386,8 +385,6 @@ opaque «지정요건부적합» : World → Entity → Prop
 opaque «부정지정» : World → Entity → Prop
 
 opaque «사업시작» : World → Entity → Prop
-
-opaque «1년이상운영» : World → Entity → Prop
 
 opaque «지정취소대상» : World → Entity → Prop
 
@@ -807,7 +804,7 @@ def A6.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 기본계획 (x 는 도시숲등 기본계획), 관할지역 (지역 y 는 지방자치단체장 x 의 관할 지역)
     cond := fun w (x, c, k, r) => ((«기본계획» w r) ∧ («관할지역» w x k))
     --| 행위: 수립 (사건 e 로 기본계획 b 를 수립함), 도시숲등계획 (x 는 도시숲등 조성ㆍ관리계획), 주기10년 (사건 e 는 10년마다 반복되는 주기를 가진다)
-    act := fun w (x, c, k, r) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («도시숲등계획» w c) ∧ («주기10년» w e) ∧ Sym.«대상» w e k))
+    act := fun w (x, c, k, r) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («도시숲등계획» w c) ∧ («주기□» (.period { years := 10 }) w e) ∧ Sym.«대상» w e k))
     --| 면제: 도지사구청장광역군수 (x 는 도지사, 구청장 또는 광역시의 군수)
     exempt := fun w (x, c, k, r) => («도지사구청장광역군수» w x)
     --| 대체 이행: -
@@ -1235,7 +1232,7 @@ def A16.N4 : NormB (Entity × Entity × Entity) :=
     --| 행위: 지정 (행위자 e 가 대상 y 를 도시숲지원센터로 지정하는 사건), 도시숲지원센터 (x 는 도시숲지원센터로 지정된 기관 또는 단체)
     act := fun w (x, y, z) => ¬ (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («도시숲지원센터» w y)))
     --| 면제: 부정사유취소 (지정이 제3항제1호 사유로 취소된 상태)
-    exempt := fun w (x, y, z) => ((«부정사유취소» w z) ∧ (∃ b : Entity, ((«3년» w b) ∧ («기간적용» w b z)))) }
+    exempt := fun w (x, y, z) => ((«부정사유취소» w z) ∧ (∃ b : Entity, ((Quantity.denotes w b (.period { years := 3 })) ∧ («기간적용» w b z)))) }
 
 --| 도시숲 등의 조성 및 관리에 관한 법률 · L013794.A17.P1 · 규범 N1 (permission)
 --| 산림청장 또는 지방자치단체의 장 주체 권한; 운영 포함 문장을 구성/장려 두 행위로 분해

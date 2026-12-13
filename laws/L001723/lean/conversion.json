@@ -1,20 +1,28 @@
 {
  "entries": [
   {
-   "ident": "T10il",
-   "term": "<<10일>>"
+   "ident": "QWiban",
+   "term": "<<□위반>>"
   },
   {
-   "ident": "T1in1pyo",
-   "term": "<<1인1표>>"
+   "ident": "QIhagigwandanche",
+   "term": "<<□이하기관단체>>"
   },
   {
-   "ident": "T50il",
-   "term": "<<50일>>"
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
   },
   {
-   "ident": "T60il",
-   "term": "<<60일>>"
+   "ident": "QHaedanggigwan",
+   "term": "<<□해당기관>>"
+  },
+  {
+   "ident": "QHaengwi",
+   "term": "<<□행위>>"
+  },
+  {
+   "ident": "QHaengwi11",
+   "term": "<<□행위/1.1>>"
   },
   {
    "ident": "Ganeung",
@@ -621,8 +629,8 @@
    "term": "<<국민투표일/1>>"
   },
   {
-   "ident": "Gukmintupyoil34ilhu",
-   "term": "<<국민투표일34일후>>"
+   "ident": "GukmintupyoilQHu",
+   "term": "<<국민투표일□후>>"
   },
   {
    "ident": "Gukmintupyoilgonggo",
@@ -749,8 +757,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan1nyeon",
-   "term": "<<기간1년>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigannae",
@@ -833,8 +841,8 @@
    "term": "<<납부>>"
   },
   {
-   "ident": "Napbugihan30il",
-   "term": "<<납부기한30일>>"
+   "ident": "NapbugihanQ",
+   "term": "<<납부기한□>>"
   },
   {
    "ident": "Napbugihanminap",
@@ -955,10 +963,6 @@
   {
    "ident": "Daepyoja",
    "term": "<<대표자>>"
-  },
-  {
-   "ident": "Daehanmingukheonbeopje72jojeokyong",
-   "term": "<<대한민국헌법제72조적용>>"
   },
   {
    "ident": "Dochak",
@@ -1889,8 +1893,8 @@
    "term": "<<신고완료>>"
   },
   {
-   "ident": "Singoinwon8myeongchogwa",
-   "term": "<<신고인원8명초과>>"
+   "ident": "SingoinwonQ",
+   "term": "<<신고인원□>>"
   },
   {
    "ident": "Singoja",
@@ -1901,12 +1905,12 @@
    "term": "<<신고자/2>>"
   },
   {
-   "ident": "Singojeongdangsu8gaemidal",
-   "term": "<<신고정당수8개미달>>"
+   "ident": "SingojeongdangsuQ",
+   "term": "<<신고정당수□>>"
   },
   {
-   "ident": "Singojeongdangsu8gaechogwa",
-   "term": "<<신고정당수8개초과>>"
+   "ident": "SingojeongdangsuQMidal",
+   "term": "<<신고정당수□미달>>"
   },
   {
    "ident": "Singojechuldaesang",
@@ -2673,48 +2677,12 @@
    "term": "<<제1심재판>>"
   },
   {
-   "ident": "Je1hang",
-   "term": "<<제1항>>"
-  },
-  {
-   "ident": "Je1hanghaengwi",
-   "term": "<<제1항행위>>"
-  },
-  {
-   "ident": "Je1hanghaengwi1",
-   "term": "<<제1항행위/1>>"
-  },
-  {
-   "ident": "Je24joje5hoihagigwandanche",
-   "term": "<<제24조제5호이하기관단체>>"
-  },
-  {
-   "ident": "Je25johaedanggigwan",
-   "term": "<<제25조해당기관>>"
-  },
-  {
-   "ident": "Je2hang",
-   "term": "<<제2항>>"
-  },
-  {
-   "ident": "Je31jojunyong",
-   "term": "<<제31조준용>>"
-  },
-  {
    "ident": "Je3jahaengwibosang",
    "term": "<<제3자행위보상>>"
   },
   {
    "ident": "Je3jahaengwibosang1",
    "term": "<<제3자행위보상/1>>"
-  },
-  {
-   "ident": "Je94joje1hangwiban",
-   "term": "<<제94조제1항위반>>"
-  },
-  {
-   "ident": "Je96johaengwi",
-   "term": "<<제96조행위>>"
   },
   {
    "ident": "Jegi",
@@ -3043,18 +3011,6 @@
   {
    "ident": "Jingyeok",
    "term": "<<징역>>"
-  },
-  {
-   "ident": "Jingyeok10nyeonihabeolgeum",
-   "term": "<<징역10년이하벌금>>"
-  },
-  {
-   "ident": "Jingyeok1nyeonisang10nyeoniha",
-   "term": "<<징역1년이상10년이하>>"
-  },
-  {
-   "ident": "Jingyeok2nyeonisang10nyeoniha",
-   "term": "<<징역2년이상10년이하>>"
   },
   {
    "ident": "Chanbanyudo",
@@ -3721,8 +3677,8 @@
    "term": "<<해산명령>>"
   },
   {
-   "ident": "Haesanmyeongryeong3hoeisang",
-   "term": "<<해산명령3회이상>>"
+   "ident": "HaesanmyeongryeongQ",
+   "term": "<<해산명령□>>"
   },
   {
    "ident": "Haesanmokjeokjiphap",

@@ -1,0 +1,68 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 3,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항기금관리운용",
+   "owner": "A27.N7",
+   "src": "L011172.A27.P5",
+   "status": "typed",
+   "stem": "□기금관리운용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011172.A27.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제28조제10항위반",
+   "owner": "A31.N2",
+   "src": "L011172.A31.P2",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011172.A28.P10"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항채택",
+   "owner": "A32.N2",
+   "src": "L011172.A32.P2",
+   "status": "typed",
+   "stem": "□채택",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011172.A32.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제35조1항2호3호사업자",
+   "owner": "A38.N2",
+   "reason": "digits not understood: '3'",
+   "src": "L011172.A38.P2",
+   "status": "unparsed"
+  }
+ ]
+}

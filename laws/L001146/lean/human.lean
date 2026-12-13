@@ -12,6 +12,8 @@ opaque «수1967» : World → Entity → Prop
 opaque «수2» : World → Entity → Prop
 opaque «수4» : World → Entity → Prop
 
+opaque «□규정» : Quantity.Value → World → Entity → Prop
+
 opaque «벌금» : World → Entity → Prop
 
 opaque «과료» : World → Entity → Prop
@@ -41,8 +43,6 @@ opaque «규정금액배수» : World → Entity → Entity → Prop
 opaque «배수산정» : World → Entity → Prop
 
 opaque «적용» : World → Entity → Entity → Prop
-
-opaque «제4조규정» : World → Entity → Prop
 
 --| 벌금 등 임시조치법 · L001146.A3 · 정의 «다액하한»
 def «다액하한» : World → Entity → Prop :=
@@ -102,7 +102,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, r) => True
     --| 조건: 배수산정 (x 는 벌금·과료·과태료의 금액을 일정한 금액에 배수를 곱하여 정하는 경우이다), 제4조규정 (r 은 L001146.A4(벌금 등의 적용) 규정이다)
-    cond := fun w (x, r) => ((«배수산정» w x) ∧ («제4조규정» w r))
+    cond := fun w (x, r) => ((«배수산정» w x) ∧ («□규정» (.ref "L001146.A4") w r))
     --| 행위: 적용 (c 는 규정 r 을 적용한다 (적용 관계))
     act := fun w (x, r) => ¬ («적용» w x r) }
 

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013566
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «구체지휘감독중단» : World → Entity → Entity → Prop
 opaque «국민안전위협» : World → Entity → Prop
 opaque «근거» : World → Entity → Prop
@@ -50,6 +49,8 @@ opaque «해양에서» : World → Entity → Entity → Prop
 opaque «헌법법률준거/1» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «협약/3» : World → Entity → Entity → Entity → Prop
+
+opaque «해양경찰경력□» : Quantity.Value → World → Entity → Prop
 
 opaque «주권» : World → Entity → Prop
 
@@ -295,8 +296,6 @@ def «긴급중요사건범위».delegated : Delegated Unit :=
 
 opaque «해양경찰청장» : World → Entity → Prop
 
-opaque «해양경찰경력15년이상» : World → Entity → Prop
-
 opaque «치안감이상경찰공무원» : World → Entity → Prop
 
 opaque «해양경찰청장임명» : World → Entity → Entity → Prop
@@ -424,10 +423,6 @@ opaque «내부임명» : World → Entity → Entity → Prop
 opaque «기간만료» : World → Entity → Prop
 
 opaque «장임용» : World → Entity → Entity → Prop
-
-opaque «참조경찰공무원법제10조제3항» : World → Entity → Prop
-
-opaque «참조경찰공무원법제30조» : World → Entity → Prop
 
 opaque «교육훈련체계» : World → Entity → Prop
 
@@ -890,7 +885,7 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 재의요구 (e 는 심의·의결 내용 c 에 대한 재의 요구 사건), 의결날 (a 는 의결이 있었던 사건, 날짜 기준점)
     cond := fun w (x, d, e, a) => ((«재의요구/1» w d) ∧ («의결날» w a d))
     --| 행위: 재의요구서 (x 는 재의요구서 문서), 위원회 (x 는 해양경찰법 제5조에 따라 해양수산부에 둔 해양경찰위원회), 10일이내 (사건 a 에서 사건 e 까지 10일 이내)
-    act := fun w (x, d, e, a) => (∃ f : Entity, ((«재의요구서» w f) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f ∧ (∃ auto4 : Entity, ((«위원회» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ (Sym.timely "의결한 날부터 10일 이내에" "L013566.A8.P1" w a e))) }
+    act := fun w (x, d, e, a) => (∃ f : Entity, ((«재의요구서» w f) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f ∧ (∃ auto4 : Entity, ((«위원회» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ (Quantity.span .le ({ days := 10 }) w a e))) }
 
 --| 해양경찰법 · L013566.A8.P2 · 규범 N2 (obligation)
 --| 회의 소집 후 다시 의결하는 행위를 포함하나 의결 의무는 원문상 같은 시한의 연속 의무로 읽음
@@ -902,7 +897,7 @@ def A8.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 재의요구 (e 는 심의·의결 내용 c 에 대한 재의 요구 사건), 재의요구받은날 (a 는 재의요구를 받은 사건)
     cond := fun w (x, r, e, a) => ((«재의요구/1» w r) ∧ («재의요구받은날» w a r) ∧ Sym.«행위자» w a x)
     --| 행위: 회의 (x 는 소집되는 위원회 회의), 7일이내 (사건 a 에서 사건 e 까지 7일 이내)
-    act := fun w (x, r, e, a) => (∃ e : Entity, ((«회의» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ (Sym.timely "그 요구를 받은 날부터 7일 이내에" "L013566.A8.P2" w a e))) }
+    act := fun w (x, r, e, a) => (∃ e : Entity, ((«회의» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ (Quantity.span .le ({ days := 7 }) w a e))) }
 
 --| 해양경찰법 · L013566.A9.P1 · 규범 N1 (permission)
 --| 행위 e 를 사건 변수로 둘 것이 더 정확하나 술어 인자 수 규칙에 맞춰 c 를 내용 변수로 사용
@@ -1015,7 +1010,7 @@ def A11.N6 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 임기 (x 는 위원의 임기 (3년)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, c) => ((«임기/2» w c x) ∧ («기간» w c) ∧ («2년» w c)) }
+    act := fun w (x, c) => ((«임기/2» w c x) ∧ («기간» w c) ∧ (Quantity.denotes w c (.period { years := 2 }))) }
 
 --| 해양경찰법 · L013566.A11.P4 · 규범 N7 (prohibition)
 def A11.N7 : NormB (Entity × Entity) :=
@@ -1082,7 +1077,7 @@ def A12.N1 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, e) => («사람» w x)
     --| 조건: 해양경찰경력15년이상 (x 는 해양경찰에서 15년 이상 경찰공무원으로 재직한 자), 치안감이상경찰공무원 (x 는 치안감 이상 경찰공무원으로 재직 중이거나 재직했던 자)
-    cond := fun w (x, e) => ((«해양경찰경력15년이상» w x) ∧ («치안감이상경찰공무원» w x))
+    cond := fun w (x, e) => ((«해양경찰경력□» (.bound .ge (.period { years := 15 })) w x) ∧ («치안감이상경찰공무원» w x))
     --| 행위: 해양경찰청장임명 (사건 e 로 개체 x 가 해양경찰청장으로 임명된다)
     act := fun w (x, e) => ((«해양경찰청장임명» w e x) ∧ Sym.«행위자» w e x) }
 
@@ -1289,7 +1284,7 @@ def A15_2.N6 : NormB (Entity) :=
     --| 주체: 수사부서장 (x 는 수사부서의 장)
     subject := fun w x => («수사부서장» w x)
     --| 조건: 외부모집임용 (사건 e 에서 x 가 y 를 해양경찰청 외부 모집으로 임용), 장임기 (x 의 임기 y), 기간만료 (x 의 임기가 끝남)
-    cond := fun w x => (∃ y : Entity, ((«외부모집임용» w y x) ∧ (∃ auto5 : Entity, ((«2년» w auto5) ∧ («장임기» w x auto5))) ∧ («기간만료» w x)))
+    cond := fun w x => (∃ y : Entity, ((«외부모집임용» w y x) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 2 })) ∧ («장임기» w x auto5))) ∧ («기간만료» w x)))
     --| 행위: 당연퇴직 (x 가 임기 만료로 당연 퇴직)
     act := fun w x => («당연퇴직» w x) }
 
@@ -1302,7 +1297,7 @@ def A15_2.N7 : NormB (Entity) :=
     --| 조건: 내부임명 (사건 e 에서 x 가 y 를 해양경찰청 내부 대상으로 임명)
     cond := fun w x => (∃ y : Entity, («내부임명» w y x))
     --| 행위: 장임기 (x 의 임기 y)
-    act := fun w x => (∃ auto6 : Entity, ((«2년» w auto6) ∧ («장임기» w x auto6))) }
+    act := fun w x => (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 2 })) ∧ («장임기» w x auto6))) }
 
 --| 해양경찰법 · L013566.A16.P1 · 규범 N1 (obligation)
 --| 원활대응 술어는 vocab 에 없어 act 내 결합으로 남김

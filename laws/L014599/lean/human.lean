@@ -22,7 +22,6 @@ opaque «변경/1» : World → Entity → Prop
 opaque «사업계획고시» : World → Entity → Entity → Prop
 opaque «사업계획승인/2» : World → Entity → Entity → Prop
 opaque «수립/1» : World → Entity → Prop
-opaque «승인일부터2년이내/1» : World → Entity → Prop
 opaque «시장군수구청장» : World → Entity → Prop
 opaque «시행/1» : World → Entity → Prop
 opaque «심의거침/1» : World → Entity → Prop
@@ -36,9 +35,6 @@ opaque «자료요청/1» : World → Entity → Prop
 opaque «자료제공/1» : World → Entity → Prop
 opaque «재해복구응급조치자» : World → Entity → Prop
 opaque «적극» : World → Entity → Prop
-opaque «제20조제1항» : World → Entity → Prop
-opaque «제21조» : World → Entity → Prop
-opaque «제21조를위반한자» : World → Entity → Prop
 opaque «조사보고서작성/1» : World → Entity → Prop
 opaque «조사보고서제출/1» : World → Entity → Prop
 opaque «조사요청/1» : World → Entity → Prop
@@ -58,6 +54,9 @@ opaque «허가/1» : World → Entity → Prop
 opaque «허가받은사항변경» : World → Entity → Entity → Prop
 opaque «허가위반» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□를위반한자» : Quantity.Value → World → Entity → Prop
+opaque «승인일부터□» : Quantity.Value → World → Entity → Prop
 
 opaque «지속가능해양관광자원활용» : World → Entity → Entity → Prop
 
@@ -778,7 +777,7 @@ def A11.N14 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관이다)
     subject := fun w (z, p, x) => («해양수산부장관» w z)
     --| 조건: 사업시행자 (x 는 등대해양문화공간 조성사업을 시행하는 자), 사업미시행 (사업시행자 x 가 사업을 시행하지 아니함), 정당한사유 (정당한 사유), 승인일부터2년이내 (사업계획의 승인일부터 2년 이내)
-    cond := fun w (z, p, x) => ((«사업시행자» w x) ∧ («사업미시행» w x) ∧ ¬ (OT.evaluative "정당한 사유" "" w x) ∧ («승인일부터2년이내/1» w p))
+    cond := fun w (z, p, x) => ((«사업시행자» w x) ∧ («사업미시행» w x) ∧ ¬ (OT.evaluative "정당한 사유" "" w x) ∧ («승인일부터□» (.bound .le (.period { years := 2 })) w p))
     --| 행위: 사업추진조사 (해양수산부장관 x 가 사업 y 의 추진 현황 및 지연 사유를 조사한다), 사업계획변경명령 (해양수산부장관 x 가 사업시행자 y 로 하여금 사업계획을 변경하게 한다), 승인취소 (해양수산부장관 x 가 승인 y 를 취소한다)
     act := fun w (z, p, x) => ((«사업추진조사» w z p) ∨ (∃ q : Entity, ((«사업계획변경명령» w z q) ∨ («승인취소» w z p)))) }
 
@@ -1011,7 +1010,7 @@ def A19.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관이다)
     subject := fun w (x, y, e, b) => («해양수산부장관» w x)
     --| 조건: 위탁받은자 (y 는 제20조제1항에 따라 이 법상 권한의 위탁을 받은 자이다 (인자: 위탁, 개체)), 추진 (x 가 사건 e 로 업무를 추진한다 (인자: 사건, 주체))
-    cond := fun w (x, y, e, b) => (∃ y : Entity, ((∃ auto4 : Entity, ((«제20조제1항» w auto4) ∧ («위탁받은자» w y auto4))) ∧ («추진» w e y)))
+    cond := fun w (x, y, e, b) => (∃ y : Entity, ((∃ auto4 : Entity, ((Quantity.denotes w auto4 (.ref "L014599.A20.P1")) ∧ («위탁받은자» w y auto4))) ∧ («추진» w e y)))
     --| 행위: 지원 (사건 e 는 비용을 지원하는 행위이다 (인자: 사건, 비용)), 필요한비용 (필요하다고 인정하는 비용의 전부 또는 일부), 예산범위 (예산의 범위에서)
     act := fun w (x, y, e, b) => (∃ e b : Entity, ((«지원» w e b) ∧ Sym.«행위자» w e x ∧ (OT.evaluative "필요하다고 인정하는 비용의 전부 또는 일부" "L014599.A19.P2" w b) ∧ (OT.evaluative "예산의 범위에서" "L014599.A19.P2" w e))) }
 
@@ -1055,7 +1054,7 @@ def A21.N1 : NormB (Entity × Entity) :=
 def A22.P1 : SanctionB :=
   { src := "L014599", sort := "과태료", imposer := "해양수산부장관", mandatory := true
     --| 주체: 위반 (x 가 조문 i 를 위반하다)
-    subject := fun w x => (∃ b : Entity, ((«제21조를위반한자» w b) ∧ (∃ auto5 : Entity, ((«제21조» w auto5) ∧ («위반» w b auto5)))))
+    subject := fun w x => (∃ b : Entity, ((«□를위반한자» (.ref "L014599.A21") w b) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L014599.A21")) ∧ («위반» w b auto5)))))
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A21.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)

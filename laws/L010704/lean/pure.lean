@@ -307,8 +307,6 @@ opaque Oegukintujagieopttoneunchulyeonbiyeongri : World → Entity → Prop
 
 opaque Chuljaseolripbeopin : World → Entity → Prop
 
-opaque Je1hobuteoje3houi2haedang : World → Entity → Prop
-
 opaque Chwiso : World → Entity → Prop
 
 opaque So : World → Entity → Prop
@@ -592,7 +590,7 @@ def A15.N5 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (y, d, e) => (Gwanhaldojisasijang w y)
     cond := fun w (y, d, e) => ((Sabonsongbubateum w y d) ∧ (Songbu w e d))
-    act := fun w (y, d, e) => (∀ z : Entity, ((Ilbanin w z) → (∃ e1 : Entity, ((Yeolramheoyong w e1 d) ∧ Sym.Actor w e1 y ∧ Sym.Recipient w e1 z ∧ (Gigan w e1) ∧ (Sym.timely "14일 이상" "L010704.A18.P2" w e1 e))))) }
+    act := fun w (y, d, e) => (∀ z : Entity, ((Ilbanin w z) → (∃ e1 : Entity, ((Yeolramheoyong w e1 d) ∧ Sym.Actor w e1 y ∧ Sym.Recipient w e1 z ∧ (Gigan w e1) ∧ (Quantity.span .ge ({ days := 14 }) w e1 e))))) }
 
 def A15_2.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L010704.A15_2.P1"
@@ -686,7 +684,7 @@ def A18.N5 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (y, d) => (Gwanhaldojisasijang w y)
     cond := fun w (y, d) => ((Gwanhaldojisasijang w y) ∧ (Sabon w d) ∧ (Songbubateum w y d))
-    act := fun w (y, d) => (∀ z : Entity, ((Ilbanin w z) → (∃ e : Entity, ((Yeolram1 w e) ∧ Sym.Actor w e y ∧ Sym.Recipient w e z ∧ Sym.Object w e d ∧ (Sym.timely "14일 이상" "L010704.A18.P2" w e e))))) }
+    act := fun w (y, d) => (∀ z : Entity, ((Ilbanin w z) → (∃ e : Entity, ((Yeolram1 w e) ∧ Sym.Actor w e y ∧ Sym.Recipient w e z ∧ Sym.Object w e d ∧ (Quantity.span .ge ({ days := 14 }) w e e))))) }
 
 def A21.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L010704.A21"

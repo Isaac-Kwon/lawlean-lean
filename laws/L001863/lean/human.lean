@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001863
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «7일전» : World → Entity → Prop
 opaque «공익사업법» : World → Entity → Prop
 opaque «공표/1» : World → Entity → Prop
 opaque «권한» : World → Entity → Prop
@@ -58,6 +56,9 @@ opaque «해저조광권취소» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «현장조사/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -461,8 +462,6 @@ opaque «자가소비천연가스수입자» : World → Entity → Prop
 
 opaque «판매» : World → Entity → Entity → Prop
 
-opaque «도시가스사업법제3조제1항적용» : World → Entity → Entity → Prop
-
 opaque «이행» : World → Entity → Entity → Prop
 
 opaque «취소권행사» : World → Entity → Entity → Prop
@@ -720,7 +719,7 @@ def A2_3.N11 : NormB (Entity) :=
     --| 조건: 위촉위원 (x 는 제4항제2호에 따라 위원장이 위촉한 위원이다)
     cond := fun w p => («위촉위원» w p)
     --| 행위: 임기 (x 는 위촉 위원의 임기(2년)이다)
-    act := fun w p => (∃ auto4 : Entity, ((«2년» w auto4) ∧ («임기/2» w p auto4))) }
+    act := fun w p => (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 2 })) ∧ («임기/2» w p auto4))) }
 
 --| 해저광물자원 개발법 · L001863.A2_3.P5 · 규범 N12 (permission)
 def A2_3.N12 : NormB (Entity) :=
@@ -1320,7 +1319,7 @@ def A26.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, y, e) => («산업통상부장관» w x)
     --| 조건: 현장조사 (사건 e 는 행위자 x 가 공무원 y 에게 하게 하는 현장조사이다)
-    cond := fun w (x, y, e) => ((«현장조사/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto20 : Entity, ((«7일전» w auto20) ∧ («기한» w e auto20))))
+    cond := fun w (x, y, e) => ((«현장조사/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto20 : Entity, ((«□전» (.period { days := 7 }) w auto20) ∧ («기한» w e auto20))))
     --| 행위: 조사받을자 (x 는 조사를 받을 자), 조사계획통지 (사건 e 는 행위자 x 가 조사를 받을 자 y 에게 조사계획을 알리는 것이다), 조사계획 (c 는 일시·이유·내용 등을 포함한 조사계획이다)
     act := fun w (x, y, e) => (∀ y : Entity, ((«조사받을자» w y) → (∃ e2 c : Entity, ((«조사계획통지/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 c ∧ («조사계획» w c)))))
     --| 면제: 긴급 (현장조사가 긴급한 경우), 목적달성불가 (사전 통지 시 자료 파기 우려 등으로 조사 목적 달성이 불가능하다고 인정되는 상태)
@@ -1403,7 +1402,7 @@ def A31.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 판매 (x 가 y 에게 천연가스를 판매하는 행위), 천연가스 (i 는 천연가스인 해저광물), 채취 (x 가 해저광물 i 를 채취했다)
     cond := fun w (x, y, i) => ((«판매» w x y) ∧ («천연가스» w i) ∧ («채취» w x i))
     --| 행위: 도시가스사업법제3조제1항적용 (i 에 도시가스사업법 제3조제1항이 적용됨)
-    act := fun w (x, y, i) => ¬ («도시가스사업법제3조제1항적용» w i i) }
+    act := fun w (x, y, i) => ¬ («□적용» (.ref "L001851.A3.P1") w i i) }
 
 --| 해저광물자원 개발법 · L001863.A32 · 규범 N1 (permission)
 --| 각 호 OR. 'y'는 탐사권자 또는 채취권자인 권리자, k 는 해당 권리
@@ -1451,6 +1450,7 @@ def A36 : SanctionB :=
     --| 부과 요건: 해저광물 (x 는 대한민국 대륙붕에 부존하는 석유·천연가스 등 천연자원), 탐사권설정허가 (a 는 탐사권 설정허가 행정처분 사건, k 는 탐사권의 설정), 탐사 (x 가 개체 i 를 탐사하였다)
     trigger := fun w x => (∃ i : Entity, ((«해저광물» w i) ∧ ¬ («탐사권설정허가/1» w x) ∧ («탐사» w x i)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 end Lawlean.Sym.L001863

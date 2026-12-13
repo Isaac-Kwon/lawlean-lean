@@ -1,32 +1,44 @@
 {
  "entries": [
   {
-   "ident": "T15ilinae",
-   "term": "<<15일이내>>"
+   "ident": "QDeungwiban",
+   "term": "<<□등위반>>"
   },
   {
-   "ident": "T16jo2hang",
-   "term": "<<16조2항>>"
+   "ident": "QSayu",
+   "term": "<<□사유>>"
   },
   {
-   "ident": "T19jo1hang",
-   "term": "<<19조1항>>"
+   "ident": "QSayuhaedang",
+   "term": "<<□사유해당>>"
   },
   {
-   "ident": "T1eokwon",
-   "term": "<<1억원>>"
+   "ident": "QSeolchipyoji",
+   "term": "<<□설치표지>>"
   },
   {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
+   "ident": "QEttareunbangryugonran",
+   "term": "<<□에따른방류곤란>>"
   },
   {
-   "ident": "T88jo1hang",
-   "term": "<<88조1항>>"
+   "ident": "QUigyeongu",
+   "term": "<<□의경우>>"
   },
   {
-   "ident": "T90il",
-   "term": "<<90일>>"
+   "ident": "QJogeon",
+   "term": "<<□조건>>"
+  },
+  {
+   "ident": "QJoe",
+   "term": "<<□죄>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHeogajeongsu",
+   "term": "<<□허가정수>>"
   },
   {
    "ident": "Gagongsaeop",
@@ -181,8 +193,8 @@
    "term": "<<계속휴업>>"
   },
   {
-   "ident": "Gyesokhyueop2nyeonisang",
-   "term": "<<계속휴업2년이상>>"
+   "ident": "GyesokhyueopQ",
+   "term": "<<계속휴업□>>"
   },
   {
    "ident": "Gyewon",
@@ -561,8 +573,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan1nyeonisang",
-   "term": "<<기간1년이상>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Giganjeongham",
@@ -2057,10 +2069,6 @@
    "term": "<<신청서>>"
   },
   {
-   "ident": "Sincheongeoeopgyeongyeong5nyeon",
-   "term": "<<신청어업경영5년>>"
-  },
-  {
    "ident": "Sincheongettareunyeonjang",
    "term": "<<신청에따른연장>>"
   },
@@ -3109,10 +3117,6 @@
    "term": "<<인접>>"
   },
   {
-   "ident": "Injeopjuso1nyeon",
-   "term": "<<인접주소1년>>"
-  },
-  {
    "ident": "Ilbu",
    "term": "<<일부>>"
   },
@@ -3469,142 +3473,6 @@
    "term": "<<정함/1>>"
   },
   {
-   "ident": "Je11jo",
-   "term": "<<제11조>>"
-  },
-  {
-   "ident": "Je12jo",
-   "term": "<<제12조>>"
-  },
-  {
-   "ident": "Je1hangseolchipyoji",
-   "term": "<<제1항설치표지>>"
-  },
-  {
-   "ident": "Je1hangettareunbangryugonran",
-   "term": "<<제1항에따른방류곤란>>"
-  },
-  {
-   "ident": "Je1hanguigyeongu",
-   "term": "<<제1항의경우>>"
-  },
-  {
-   "ident": "Je1hangjogeon",
-   "term": "<<제1항조건>>"
-  },
-  {
-   "ident": "Je29joje1hang",
-   "term": "<<제29조제1항>>"
-  },
-  {
-   "ident": "Je29joje2hang",
-   "term": "<<제29조제2항>>"
-  },
-  {
-   "ident": "Je29joje3hang",
-   "term": "<<제29조제3항>>"
-  },
-  {
-   "ident": "Je30joje1hang",
-   "term": "<<제30조제1항>>"
-  },
-  {
-   "ident": "Je30joje3hang",
-   "term": "<<제30조제3항>>"
-  },
-  {
-   "ident": "Je31jo",
-   "term": "<<제31조>>"
-  },
-  {
-   "ident": "Je33josayuhaedang",
-   "term": "<<제33조사유해당>>"
-  },
-  {
-   "ident": "Je33joje1hangsayu",
-   "term": "<<제33조제1항사유>>"
-  },
-  {
-   "ident": "Je33joje1hangje2ho",
-   "term": "<<제33조제1항제2호>>"
-  },
-  {
-   "ident": "Je33joje1hangje3ho",
-   "term": "<<제33조제1항제3호>>"
-  },
-  {
-   "ident": "Je33joje1hangje7ho",
-   "term": "<<제33조제1항제7호>>"
-  },
-  {
-   "ident": "Je33johaedang",
-   "term": "<<제33조해당>>"
-  },
-  {
-   "ident": "Je34josayu",
-   "term": "<<제34조사유>>"
-  },
-  {
-   "ident": "Je34joje1ho",
-   "term": "<<제34조제1호>>"
-  },
-  {
-   "ident": "Je34joje3ho",
-   "term": "<<제34조제3호>>"
-  },
-  {
-   "ident": "Je34joje4ho",
-   "term": "<<제34조제4호>>"
-  },
-  {
-   "ident": "Je40joje4hangje2hoheogajeongsu",
-   "term": "<<제40조제4항제2호허가정수>>"
-  },
-  {
-   "ident": "Je40joje5hang",
-   "term": "<<제40조제5항>>"
-  },
-  {
-   "ident": "Je40johaedangeoeopgyeongyeong5nyeon",
-   "term": "<<제40조해당어업경영5년>>"
-  },
-  {
-   "ident": "Je43jo",
-   "term": "<<제43조>>"
-  },
-  {
-   "ident": "Je44jo",
-   "term": "<<제44조>>"
-  },
-  {
-   "ident": "Je48joje5hang",
-   "term": "<<제48조제5항>>"
-  },
-  {
-   "ident": "Je49joje1hang",
-   "term": "<<제49조제1항>>"
-  },
-  {
-   "ident": "Je49joje3hang",
-   "term": "<<제49조제3항>>"
-  },
-  {
-   "ident": "Je49joje4hang",
-   "term": "<<제49조제4항>>"
-  },
-  {
-   "ident": "Je51jodeungwiban",
-   "term": "<<제51조등위반>>"
-  },
-  {
-   "ident": "Je9joje3hojoe",
-   "term": "<<제9조제3호죄>>"
-  },
-  {
-   "ident": "Je9joje45hojoe",
-   "term": "<<제9조제4·5호죄>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -3767,10 +3635,6 @@
   {
    "ident": "Juso",
    "term": "<<주소>>"
-  },
-  {
-   "ident": "Jusogeoju1nyeon",
-   "term": "<<주소거주1년>>"
   },
   {
    "ident": "Jusoduda",
@@ -4097,8 +3961,8 @@
    "term": "<<취소/2>>"
   },
   {
-   "ident": "Chwisohoetsu2hoeisang",
-   "term": "<<취소횟수2회이상>>"
+   "ident": "ChwisohoetsuQ",
+   "term": "<<취소횟수□>>"
   },
   {
    "ident": "Cheukryanggeomsaganeung",

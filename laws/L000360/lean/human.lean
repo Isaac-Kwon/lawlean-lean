@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000360
 open Lawlean Lawlean.Sym
 
-opaque «15명이하» : World → Entity → Prop
 opaque «가이드라인마련/3» : World → Entity → Entity → Entity → Prop
 opaque «결과통지/1» : World → Entity → Prop
 opaque «고려/2» : World → Entity → Entity → Prop
@@ -89,6 +88,8 @@ opaque «홍보전시개최» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
 opaque «환수/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «효율추진필요» : World → Entity → Prop
+
+opaque «제2호제3호사업실시» : World → Entity → Prop
 
 opaque «특별규정» : World → Entity → Prop
 
@@ -315,8 +316,6 @@ opaque «안전설비설치지원» : World → Entity → Prop
 opaque «지방자치단체장» : World → Entity → Prop
 
 opaque «지방자치단체장이사업실시» : World → Entity → Prop
-
-opaque «제2호제3호사업실시» : World → Entity → Prop
 
 opaque «우선지원» : World → Entity → Entity → Prop
 
@@ -1086,7 +1085,7 @@ def A12_4.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 위원 (x 는 y 의 위원)
-    act := fun w x => (∃ n : Entity, ((«위원» w n x) ∧ («15명이하» w n))) }
+    act := fun w x => (∃ n : Entity, ((«위원» w n x) ∧ (Quantity.denotes w n (.bound .le (.count 15 "명"))))) }
 
 --| 소상공인 보호 및 지원에 관한 법률 · L000360.A12_4.P2 · 규범 N3 (constitutive)
 def A12_4.N3 : NormB (Entity × Entity) :=

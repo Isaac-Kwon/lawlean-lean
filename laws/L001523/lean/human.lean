@@ -51,7 +51,6 @@ opaque «업무계획승인신청» : World → Entity → Prop
 opaque «예산서/1» : World → Entity → Prop
 opaque «우선보증내용/1» : World → Entity → Prop
 opaque «위반/1» : World → Entity → Prop
-opaque «위원12명» : World → Entity → Prop
 opaque «의견진술/1» : World → Entity → Prop
 opaque «의결/1» : World → Entity → Prop
 opaque «의결선행» : World → Entity → Entity → Prop
@@ -71,10 +70,6 @@ opaque «작성/1» : World → Entity → Prop
 opaque «재판상행위/1» : World → Entity → Prop
 opaque «재판외행위/1» : World → Entity → Prop
 opaque «적립/1» : World → Entity → Prop
-opaque «제1항제1호위원» : World → Entity → Prop
-opaque «제1항제5호위원» : World → Entity → Prop
-opaque «제1항제8호위원» : World → Entity → Prop
-opaque «제3호및제4호» : World → Entity → Prop
 opaque «제8호위원» : World → Entity → Prop
 opaque «제9호위원» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -96,6 +91,16 @@ opaque «해당기관임원또는직원» : World → Entity → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «회계» : World → Entity → Prop
 opaque «회계처리/1» : World → Entity → Prop
+
+opaque «□및□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□위원» : Quantity.Value → World → Entity → Prop
+opaque «개시□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «연도경과후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «위원□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+
+opaque «중소기업기본법_제2조» : World → Entity → Prop
 
 opaque «담보능력미약기업» : World → Entity → Prop
 
@@ -124,8 +129,6 @@ opaque «신용보증대상» : World → Entity → Prop
 opaque «우선적» : World → Entity → Entity → Prop
 
 opaque «신용보증행위» : World → Entity → Prop
-
-opaque «중소기업기본법_제2조» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -241,8 +244,6 @@ opaque «전임자» : World → Entity → Entity → Prop
 
 opaque «남은기간» : World → Entity → Entity → Prop
 
-opaque «2년» : World → Entity → Prop
-
 opaque «운영위원회운영사항» : World → Entity → Prop
 def «운영위원회운영사항».delegated : Delegated Unit :=
   { src := "L001523", instrument := "대통령령", what := "운영위원회의 운영에 필요한 사항" }
@@ -286,8 +287,6 @@ opaque «신용보증기금임원» : World → Entity → Prop
 opaque «금융위원회» : World → Entity → Prop
 
 opaque «제청» : World → Entity → Entity → Prop
-
-opaque «임기3년» : World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
 
@@ -368,8 +367,6 @@ opaque «회사채등유동화신탁업무» : World → Entity → Prop
 opaque «부수업무승인» : World → Entity → Entity → Prop
 
 opaque «재보증업무» : World → Entity → Prop
-
-opaque «제1항업무» : World → Entity → Prop
 
 opaque «법률» : World → Entity → Prop
 
@@ -605,8 +602,6 @@ opaque «통지일» : World → Entity → Entity → Prop
 
 opaque «신용보증관계성립» : World → Entity → Prop
 
-opaque «기한60일» : World → Entity → Entity → Prop
-
 opaque «채권자» : World → Entity → Entity → Prop
 
 opaque «보증채무이행청구» : World → Entity → Entity → Prop
@@ -728,8 +723,6 @@ opaque «위탁업무일부» : World → Entity → Prop
 opaque «수수료받다» : World → Entity → Entity → Prop
 
 opaque «업무수행» : World → Entity → Entity → Prop
-
-opaque «제23조업무» : World → Entity → Prop
 
 opaque «수수료기준» : World → Entity → Prop
 def «수수료기준».delegated : Delegated Unit :=
@@ -1267,7 +1260,7 @@ def A11.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 구성 (x 는 위원 y 로 구성된다)
-    act := fun w x => (∃ i : Entity, ((«구성» w x i) ∧ («위원12명» w i))) }
+    act := fun w x => (∃ i : Entity, ((«구성» w x i) ∧ («위원□» (.count 12 "명") w i))) }
 
 --| 신용보증기금법 · L001523.A11.P2 · 규범 N2 (declaration)
 --| 제9호 위원은 산업통상부장관과 합의하여 위촉; 합의 조건은 별도 원문 단서
@@ -1299,7 +1292,7 @@ def A11.N4 : NormB (Entity × Entity) :=
   { src := "L001523.A11.P4"
     kind := .permission
     --| 주체: -
-    subject := fun w (x, y) => (∃ b : Entity, (((«제1항제1호위원» w b) ∧ («제1항제5호위원» w b) ∧ («제1항제8호위원» w b)) ∨ («제1항제1호위원» w x)))
+    subject := fun w (x, y) => (∃ b : Entity, (((«□위원» (.ref "L001523.A11.P1.I1") w b) ∧ («□위원» (.ref "L001523.A11.P1.I5") w b) ∧ («□위원» (.ref "L001523.A11.P1.I8") w b)) ∨ («□위원» (.ref "L001523.A11.P1.I1") w x)))
     --| 조건: -
     cond := fun w (x, y) => (∃ b : Entity, («해당기관임원또는직원» w b y))
     --| 행위: 대리위원 (x 가 y 를 대리위원으로 지정한다), 직무대행 (x 가 y 의 직무를 대행한다)
@@ -1315,7 +1308,7 @@ def A12.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 2년 (기간 c 는 2년이다), 임기 (x 의 임기가 기간 c 이다)
-    act := fun w (x, c) => ((«2년» w c) ∧ («임기» w x c))
+    act := fun w (x, c) => ((Quantity.denotes w c (.period { years := 2 })) ∧ («임기» w x c))
     --| 면제: 보궐위원 (x 는 보궐위원이다), 전임자 (x 는 y 의 전임자이다), 남은기간 (기간 c 는 전임자 임기의 남은 기간이다), 임기 (x 의 임기가 기간 c 이다)
     exempt := fun w (x, c) => ((«보궐위원» w x) ∧ (∃ z : Entity, ((«전임자» w x z) ∧ (∃ c2 : Entity, ((«남은기간» w c2 z) ∧ («임기» w x c2)))))) }
 
@@ -1530,7 +1523,7 @@ def A17.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년 (x 의 임기는 3년이다)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 신용보증기금법 · L001523.A18 · 규범 N1 (declaration)
 --| 각 호 선택 조건은 cond 에서 OR; 해임 주체 x 는 금융위원회
@@ -2032,7 +2025,7 @@ def A28.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, d, d2) => («신용보증관계» w x)
     --| 조건: 통지일 (사건 e 가 제1항에 따른 통지이고 그 날짜가 d 임), 기한60일 (날짜 d 로부터 60일 내 기간에 해당하는 날짜 d2), 주된채권채무성립 (기업 x 와 채권자 y 사이에 주된 채권채무관계가 성립함)
-    cond := fun w (x, e, d, d2) => (∃ y : Entity, (∃ e d : Entity, ((«통지일» w e d) ∧ (∃ d2 : Entity, ((«기한60일» w d d2) ∧ ¬ («주된채권채무성립» w x y) ∧ («시점» w d2))))))
+    cond := fun w (x, e, d, d2) => (∃ y : Entity, (∃ e d : Entity, ((«통지일» w e d) ∧ (∃ d2 : Entity, ((Quantity.span .le ({ days := 60 }) w d d2) ∧ ¬ («주된채권채무성립» w x y) ∧ («시점» w d2))))))
     --| 행위: 신용보증관계성립 (신용보증관계 x 가 성립함)
     act := fun w (x, e, d, d2) => ¬ («신용보증관계성립» w x) }
 
@@ -2168,7 +2161,7 @@ def A33_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기금 (x 는 신용보증기금)
     subject := fun w (x, w', e) => («기금» w x)
     --| 조건: 업무수행 (x 가 업무 w 를 수행한다 (w 는 제23조제1항제3호·제4호·제8호·제9호의 업무)), 제23조업무 (w 는 제23조제1항제3호·제4호·제8호·제9호 중 하나에 해당하는 업무이다)
-    cond := fun w (x, w', e) => ((«업무수행» w x w') ∧ («제23조업무» w w'))
+    cond := fun w (x, w', e) => ((«업무수행» w x w') ∧ («□업무» (.ref "L001523.A23") w w'))
     --| 행위: 수수료받다 (x 가 사건 e 로 수수료를 받는다 (x=기금, e=수수료 수령 사건)), 수수료기준
     act := fun w (x, w', e) => (∃ e c : Entity, ((«수수료받다/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e c ∧ («수수료기준» w c))) }
 
@@ -2254,7 +2247,7 @@ def A38.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 예산서 (c 는 해당 연도 예산서이다)
     cond := fun w (x, c, a) => ((«예산서/1» w c) ∧ («승인요청» w x c))
     --| 행위: 제출 (x 가 개체 i 를 금융위원회에 제출하다), 금융위원회 (x 는 금융위원회), 개시1개월전 (사건 a 가 연도 개시 1개월 전까지 이루어짐)
-    act := fun w (x, c, a) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto11 : Entity, ((«금융위원회» w auto11) ∧ Sym.«상대방» w e auto11)) ∧ Sym.«내용» w e c ∧ (Sym.evaluative2 "해당 연도 개시 1개월 전까지" "L001523.A38.P2" w a e))) }
+    act := fun w (x, c, a) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto11 : Entity, ((«금융위원회» w auto11) ∧ Sym.«상대방» w e auto11)) ∧ Sym.«내용» w e c ∧ («개시□전» (.period { months := 1 }) w a e))) }
 
 --| 신용보증기금법 · L001523.A38.P3 · 규범 N3 (obligation)
 --| 예산 변경 시 운영위원회 의결 및 금융위원회 승인
@@ -2277,7 +2270,7 @@ def A39.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 회계연도 (x 는 회계연도 개념의 대상(기금의 회계연도)), 결산보고서 (x 는 결산보고서이다), 재무상태표 (x 는 재무상태표이다), 손익계산서 (x 는 손익계산서이다), 기본재산계산서 (x 는 기본재산계산서이다), 작성 (e 는 행위자 x 가 업무방법서 c 를 작성하는 행위)
     cond := fun w (x, r, d, e) => ((«회계연도» w r) ∧ («결산보고서» w d) ∧ («재무상태표» w d) ∧ («손익계산서» w d) ∧ («기본재산계산서» w d) ∧ («작성» w e d) ∧ Sym.«행위자» w e x)
     --| 행위: 제출 (x 가 개체 i 를 금융위원회에 제출하다), 금융위원회 (x 는 금융위원회), 연도경과후2개월내 (사건 a 가 해당 연도 경과 후 2개월 내에 일어났다)
-    act := fun w (x, r, d, e) => (∃ f : Entity, ((«제출» w f d) ∧ Sym.«행위자» w f x ∧ (∃ auto12 : Entity, ((«금융위원회» w auto12) ∧ Sym.«대상» w f auto12)) ∧ (Sym.evaluative2 "해당 연도경과 후 2개월 내에" "L001523.A39" w f r))) }
+    act := fun w (x, r, d, e) => (∃ f : Entity, ((«제출» w f d) ∧ Sym.«행위자» w f x ∧ (∃ auto12 : Entity, ((«금융위원회» w auto12) ∧ Sym.«대상» w f auto12)) ∧ («연도경과후□» (.bound .le (.period { months := 2 })) w f r))) }
 
 --| 신용보증기금법 · L001523.A40.P1 · 규범 N1 (declaration)
 --| 단서 적용 시 승인 필요. 다른 호에 대한 면제 아님
@@ -2291,7 +2284,7 @@ def A40.N1 : NormB (Entity × Entity) :=
     --| 행위: 여유금 (x 는 기본재산 중 업무 운영 지출에 쓰고 남은 금액), 운용방법 (c 는 여유금 운용방법으로서 방법 m (제1항 각 호))
     act := fun w (x, m) => (∃ c : Entity, ((«여유금» w c) ∧ («운용방법» w c m)))
     --| 면제: 금융위원회승인 (x 의 예산에 관하여 금융위원회가 승인한다)
-    exempt := fun w (x, m) => (∃ a : Entity, ((«금융위원회승인» w a x) ∧ («제3호및제4호» w a))) }
+    exempt := fun w (x, m) => (∃ a : Entity, ((«금융위원회승인» w a x) ∧ («□및□» (.ref "L001523.A40.P1.I3") (.ref "L001523.A40.P1.I4") w a))) }
 
 --| 신용보증기금법 · L001523.A40.P2 · 규범 N2 (permission)
 --| 제1항에도 불구하고 특칙
@@ -2492,7 +2485,8 @@ def A49.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c k : Entity, (Sym.NormB.violatedBy A19.N1 w (x, c, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 신용보증기금법 · L001523.A49.P2 · 형벌 (필수, 법원)
 def A49.P2 : SanctionB :=
@@ -2502,7 +2496,8 @@ def A49.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ n : Entity, (Sym.NormB.violatedBy A9.N1 w (x, n)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 신용보증기금법 · L001523.A23_6.P3 · 간주 «인가를 받은 것»
 def A23_6.P3 : Deeming :=

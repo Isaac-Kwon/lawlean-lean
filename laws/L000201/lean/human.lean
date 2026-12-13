@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000201
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3개월경과» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «공고/2» : World → Entity → Entity → Prop
@@ -64,6 +62,9 @@ opaque «청취/1» : World → Entity → Prop
 opaque «청취/3» : World → Entity → Entity → Entity → Prop
 opaque «포함/1» : World → Entity → Prop
 opaque «행사/1» : World → Entity → Prop
+
+opaque «□경과» : Quantity.Value → World → Entity → Prop
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «사회복지증진목적» : World → Entity → Prop
 
@@ -1052,7 +1053,7 @@ def A13.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 기간 y 이다)
-    act := fun w x => (∃ auto8 : Entity, ((«2년» w auto8) ∧ («임기» w x auto8))) }
+    act := fun w x => (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 2 })) ∧ («임기» w x auto8))) }
 
 --| 사회복지공동모금회법 · L000201.A13.P4 · 규범 N6 (permission)
 def A13.N6 : NormB (Entity × Entity) :=
@@ -1325,7 +1326,7 @@ def A18_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 지급일 (b 는 당첨금 권리 x 의 지급일)
     cond := fun w (x, b) => («지급일» w b x)
     --| 행위: 소멸시효완성 (x 의 소멸시효가 완성됨), 행사 (사건 e 가 권리 x 의 행사 행위)
-    act := fun w (x, b) => ((«소멸시효완성» w x) ↔ (¬ («행사/1» w x) ∧ («3개월경과» w b))) }
+    act := fun w (x, b) => ((«소멸시효완성» w x) ↔ (¬ («행사/1» w x) ∧ («□경과» (.period { months := 3 }) w b))) }
 
 --| 사회복지공동모금회법 · L000201.A18_2.P3 · 규범 N4 (constitutive)
 --| 공동모금재원은 정의어
@@ -1643,7 +1644,7 @@ def A26.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 모금회 (x 는 사회복지공동모금회(모금회)이다)
     subject := fun w (x, e, y) => («모금회» w x)
     --| 조건: 회계연도종료후3개월이내 (사건 a 가 사건 e 보다 회계연도 종료 후 3개월 이내에 일어남)
-    cond := fun w (x, e, y) => (∃ a : Entity, (Sym.timely "회계연도 종료 후 3개월 이내에" "L000201.A26.P3" w a e))
+    cond := fun w (x, e, y) => (∃ a : Entity, («회계연도종료후□» (.bound .le (.period { months := 3 })) w a e))
     --| 행위: 작성 (사건 e 에서 행위자가 대상 y 를 작성하는 사건), 결산서 (x 는 세입·세출 결산서)
     act := fun w (x, e, y) => (∃ e : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («결산서» w y))) }
 

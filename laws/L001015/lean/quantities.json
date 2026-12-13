@@ -1,0 +1,90 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 3,
+  "typed_generic": 2,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수10",
+   "owner": "A5.N1",
+   "src": "L001015.A5.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "A5.N2",
+   "src": "L001015.A5.P1",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기간5일이내",
+   "owner": "A5.N4",
+   "src": "L001015.A5.P3",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 5,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "폐쇄후1년경과",
+   "owner": "A6.N2",
+   "src": "L001015.A6.P2",
+   "status": "typed",
+   "stem": "폐쇄후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제12조5항7호9호해당",
+   "owner": "A13.N7",
+   "reason": "digits not understood: '9'",
+   "src": "L001015.A13.P2.I5",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조사유",
+   "owner": "A37.N1",
+   "src": "L001015.A37",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001015.A9"
+    }
+   ]
+  }
+ ]
+}

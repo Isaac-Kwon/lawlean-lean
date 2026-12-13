@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000890
 open Lawlean Lawlean.Sym
 
-opaque «3년이하» : World → Entity → Prop
 opaque «개선필요» : World → Entity → Prop
 opaque «거부/1» : World → Entity → Prop
 opaque «건강검사/2» : World → Entity → Entity → Prop
@@ -54,7 +53,6 @@ opaque «작성/1» : World → Entity → Prop
 opaque «장비» : World → Entity → Prop
 opaque «정신건강상태» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제2조제3호가목학교» : World → Entity → Prop
 opaque «참관요청» : World → Entity → Prop
 opaque «체계적» : World → Entity → Prop
 opaque «프로그램» : World → Entity → Prop
@@ -68,6 +66,9 @@ opaque «행위근거» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□적용제외» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□학교» : Quantity.Value → World → Entity → Prop
 
 opaque «보건관리사항» : World → Entity → Prop
 
@@ -237,8 +238,6 @@ opaque «학교의사약사» : World → Entity → Prop
 opaque «건강검사결과» : World → Entity → Prop
 
 opaque «지원방안» : World → Entity → Prop
-
-opaque «제11조조치» : World → Entity → Prop
 
 opaque «기본계획» : World → Entity → Prop
 
@@ -460,8 +459,6 @@ opaque «시장군수구청장» : World → Entity → Prop
 
 opaque «예방접종관리법적용» : World → Entity → Entity → Prop
 
-opaque «의료법27조1항» : World → Entity → Prop
-
 opaque «의료법적용배제» : World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
@@ -529,8 +526,6 @@ opaque «자문받다» : World → Entity → Entity → Prop
 opaque «응급처치» : World → Entity → Prop
 
 opaque «제1형당뇨저혈당아나필락시스» : World → Entity → Prop
-
-opaque «의료법27조1항적용제외» : World → Entity → Entity → Prop
 
 opaque «형사책임» : World → Entity → Entity → Prop
 
@@ -1455,11 +1450,11 @@ def A14.N2 : NormB (Entity × Entity) :=
     --| 주체: 관할청 (x 는 y 의 지도·감독기관)
     subject := fun w (x, y) => («관할청/1» w x)
     --| 조건: 필요 (감염병 예방과 학교의 보건에 필요한 상황), 교육부장관 (x 는 교육부장관)
-    cond := fun w (x, y) => ((OT.evaluative "필요하면" "L000890.A14.P1" w y) ∧ ¬ (∃ z : Entity, ((«교육부장관» w x) ∧ («제2조제3호가목학교» w y))) ∧ True)
+    cond := fun w (x, y) => ((OT.evaluative "필요하면" "L000890.A14.P1" w y) ∧ ¬ (∃ z : Entity, ((«교육부장관» w x) ∧ («□학교» (.ref "L000890.A2.I3.S1") w y))) ∧ True)
     --| 행위: 명령가능 (x 가 y 에 대하여 감염병 예방과 학교 보건에 필요한 조치를 명할 수 있다)
     act := fun w (x, y) => («명령가능» w x y)
     --| 면제: 교육부장관 (x 는 교육부장관), 위임가능 (x 가 y 에게 그 권한을 위임할 수 있다)
-    exempt := fun w (x, y) => ((«교육부장관» w x) ∧ («제2조제3호가목학교» w y) ∧ («위임가능» w x y)) }
+    exempt := fun w (x, y) => ((«교육부장관» w x) ∧ («□학교» (.ref "L000890.A2.I3.S1") w y) ∧ («위임가능» w x y)) }
 
 --| 학교보건법 · L000890.A14.P3 · 규범 N3 (obligation)
 --| 교육감의 경우 교육부장관 동의로 대체되는 특칙 포함 (교육감 주체는 별도 규범으로 표현 가능)
@@ -1495,7 +1490,7 @@ def A14_2.N2 : NormB (Entity) :=
     --| 조건: 위촉 (사건 e 에서 행위자 x 가 개체 y 를 접종요원으로 위촉한다), 보건교사 (x 는 보건교사)
     cond := fun w x => (∃ e : Entity, ((«위촉/1» w e) ∧ Sym.«상대방» w e x ∧ («보건교사» w x)))
     --| 행위: 의료법27조1항 (「의료법」 제27조제1항(무면허 의료행위 금지) 규정)
-    act := fun w x => ¬ («의료법27조1항» w x) }
+    act := fun w x => ¬ (Quantity.denotes w x (.ref "L001788.A27.P1")) }
 
 --| 학교보건법 · L000890.A14_4.P1 · 규범 N1 (obligation)
 --| 작성과 배포를 한 규범의 두 행위로 묶음
@@ -1569,7 +1564,7 @@ def A15_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 보건교사등 (제15조제2항·제3항에 따른 보건교사 또는 순회 보건교사)
     subject := fun w (x, y) => («보건교사등» w x)
     --| 조건: 의료법27조1항적용제외 (의료법 제27조제1항의 적용이 배제된다 (x 에 대하여, 규정 y))
-    cond := fun w (x, y) => (∃ r : Entity, («의료법27조1항적용제외» w x r))
+    cond := fun w (x, y) => (∃ r : Entity, («□적용제외» (.ref "L001788.A27.P1") w x r))
     --| 행위: -
     act := fun w (x, y) => True }
 
@@ -1735,7 +1730,8 @@ def A19.P1 : SanctionB :=
     subject := fun w x => («사람» w x)
     --| 부과 요건: 비밀누설위반 (x 가 제18조의2를 위반함 (사건 e))
     trigger := fun w x => (∃ e : Entity, («비밀누설위반» w e x))
-    capOk := fun w x m => ((∃ auto11 : Entity, ((«3년이하» w auto11) ∧ («기간» w x auto11))) → m ≤ 30000000)
-    violates := [] }
+    capOk := fun w x m => ((∃ auto11 : Entity, ((Quantity.denotes w auto11 (.bound .le (.period { years := 3 }))) ∧ («기간» w x auto11))) → m ≤ 30000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 end Lawlean.Sym.L000890

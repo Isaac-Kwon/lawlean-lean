@@ -1,0 +1,79 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제4조요건충족",
+   "owner": "A5.N1",
+   "src": "L014514.A5.P1",
+   "status": "typed",
+   "stem": "□요건충족",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014514.A4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "형사소송법247조처분",
+   "owner": "A6.N1",
+   "src": "L014514.A6.P1",
+   "status": "typed",
+   "stem": "□처분",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001671.A247"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "형사소송법247조처분",
+   "owner": "A6.N1",
+   "src": "L014514.A6.P1",
+   "status": "typed",
+   "stem": "□처분",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001671.A247"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "위원장포함10인이내",
+   "owner": "A8.N2",
+   "src": "L014514.A8.P2",
+   "status": "typed",
+   "stem": "위원장포함□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 10,
+      "t": "count",
+      "unit": "인"
+     }
+    }
+   ]
+  }
+ ]
+}

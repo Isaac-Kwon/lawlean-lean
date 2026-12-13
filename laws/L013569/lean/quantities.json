@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제15조단체",
+   "owner": "A7.N2",
+   "src": "L013569.A7.P2",
+   "status": "typed",
+   "stem": "□단체",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013569.A15"
+    }
+   ]
+  }
+ ]
+}

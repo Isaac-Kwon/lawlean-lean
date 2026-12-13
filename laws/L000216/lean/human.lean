@@ -22,6 +22,9 @@ opaque «졸업까지/1» : World → Entity → Prop
 opaque «청문/1» : World → Entity → Prop
 opaque «추천받음/1» : World → Entity → Prop
 
+opaque «졸업후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «취소후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «이법» : World → Entity → Prop
@@ -193,8 +196,6 @@ opaque «장학금수령» : World → Entity → Entity → Prop
 opaque «졸업» : World → Entity → Entity → Prop
 
 opaque «국가시험합격» : World → Entity → Entity → Prop
-
-opaque «졸업후3년이내» : World → Entity → Entity → Prop
 
 opaque «조건위반» : World → Entity → Prop
 
@@ -479,7 +480,7 @@ def A8.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 졸업 (x 가 학교 y 를 졸업함)
     subject := fun w (x, i, a) => («졸업» w x i)
     --| 조건: 졸업후3년이내 (사건 a 가 졸업 e 로부터 3년 이내에 있음), 국가시험합격 (x 가 국가시험 y 에 합격함)
-    cond := fun w (x, i, a) => ((«졸업후3년이내» w a i) ∧ ¬ («국가시험합격» w x i))
+    cond := fun w (x, i, a) => ((«졸업후□» (.bound .le (.period { years := 3 })) w a i) ∧ ¬ («국가시험합격» w x i))
     --| 행위: -
     act := fun w (x, i, a) => True }
 
@@ -575,7 +576,7 @@ def A10.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, i, a, e) => («보건복지부장관» w x)
     --| 조건: 면허 (x 는 의사·치과의사·간호사 면허), 면허취소 (x 가 y 의 면허를 취소하려는 처분), 취소후5년이내 (시점 e 가 면허 취소 사건 a 로부터 5년 이내에 있음)
-    cond := fun w (x, i, a, e) => ((«면허» w i) ∧ (∃ a : Entity, ((«면허취소» w a i) ∧ (Sym.evaluative2 "면허가 취소된 날부터 5년 이내에는" "L000216.A10.P2" w e a))))
+    cond := fun w (x, i, a, e) => ((«면허» w i) ∧ (∃ a : Entity, ((«면허취소» w a i) ∧ («취소후□» (.bound .le (.period { years := 5 })) w e a))))
     --| 행위: 면허재발급 (사건 e 는 면허 y 를 재발급하는 행위)
     act := fun w (x, i, a, e) => (∃ f : Entity, ((«면허재발급» w f i) ∧ Sym.«행위자» w f x)) }
 

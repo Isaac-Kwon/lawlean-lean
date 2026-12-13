@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010945
 open Lawlean Lawlean.Sym
 
-opaque «30년이상/1» : World → Entity → Prop
-opaque «50년이상/1» : World → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
 opaque «공급/1» : World → Entity → Prop
 opaque «관리대상» : World → Entity → Entity → Prop
@@ -35,6 +33,9 @@ opaque «차액/1» : World → Entity → Prop
 opaque «참여촉진/1» : World → Entity → Prop
 opaque «표준임대조건/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «기본계획□수립» : Quantity.Value → World → Entity → Prop
 
 opaque «경개» : World → Entity → Prop
 
@@ -65,10 +66,6 @@ opaque «주택도시기금» : World → Entity → Prop
 opaque «지원받음» : World → Entity → Entity → Prop
 
 opaque «임대기간» : World → Entity → Entity → Prop
-
-opaque «30년이상» : World → Prop
-
-opaque «50년이상» : World → Prop
 
 --| 장기공공임대주택 입주자 삶의 질 향상 지원법 · L010945.A2.I2 · 정의 «장기공공임대주택입주자»
 opaque «장기공공임대주택입주자» : World → Entity → Entity → Prop
@@ -130,10 +127,6 @@ opaque «관계중앙행정기관장» : World → Entity → Prop
 opaque «국토교통부장관» : World → Entity → Prop
 
 opaque «지방자치단체장» : World → Entity → Prop
-
-opaque «기본계획제1항수립» : World → Entity → Prop
-
-opaque «5년마다» : World → Entity → Prop
 
 opaque «기본계획» : World → Entity → Prop
 
@@ -343,7 +336,7 @@ opaque «공공주택특별법적용» : World → Entity → Prop
 
 --| 장기공공임대주택 입주자 삶의 질 향상 지원법 · L010945.A2.I1 · 정의 «장기공공임대주택»
 def «장기공공임대주택» : World → Entity → Prop :=
-  fun w x => ((«주택» w x) ∧ ((∃ f : Entity, ((«주택도시기금» w f) ∧ («지원받음» w x f) ∧ (∃ auto1 : Entity, ((«30년이상/1» w auto1) ∧ («임대기간» w x auto1))))) ∨ (∃ f : Entity, ((«주택도시기금» w f) ∧ («지원받음» w x f) ∧ (∃ auto2 : Entity, ((«50년이상/1» w auto2) ∧ («임대기간» w x auto2)))))))
+  fun w x => ((«주택» w x) ∧ ((∃ f : Entity, ((«주택도시기금» w f) ∧ («지원받음» w x f) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.bound .ge (.period { years := 30 }))) ∧ («임대기간» w x auto1))))) ∨ (∃ f : Entity, ((«주택도시기금» w f) ∧ («지원받음» w x f) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.bound .ge (.period { years := 50 }))) ∧ («임대기간» w x auto2)))))))
 
 --| 장기공공임대주택 입주자 삶의 질 향상 지원법 · L010945.A2.I3 · 정의 «사업주체»
 def «사업주체» : World → Entity → Prop :=
@@ -375,7 +368,7 @@ def A3.N1 : NormB (Entity × Entity) :=
     --| 조건: 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장), 협의 (사건 e 는 사업계획에 대한 협의)
     cond := fun w (x, e) => (∃ b : Entity, ((«관계중앙행정기관장» w b) ∧ («협의» w e b)))
     --| 행위: 입주자삶질향상기본계획 (x 는 입주자 삶의 질 향상 기본계획), 수립 (사건 e 로 개체 y 를 수립), 5년마다 (사건 e 가 5년 주기로 반복됨)
-    act := fun w (x, e) => (∃ p : Entity, ((«입주자삶질향상기본계획» w p) ∧ («수립» w e p) ∧ («5년마다» w e))) }
+    act := fun w (x, e) => (∃ p : Entity, ((«입주자삶질향상기본계획» w p) ∧ («수립» w e p) ∧ («□마다» (.period { years := 5 }) w e))) }
 
 --| 장기공공임대주택 입주자 삶의 질 향상 지원법 · L010945.A3.P2.I1 · 규범 N2 (obligation)
 --| 목록 항목 I1: 기본계획에 포함되어야 할 사항
@@ -456,7 +449,7 @@ def A3.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, e, p) => («국토교통부장관» w x)
     --| 조건: 입주자삶질향상기본계획 (x 는 입주자 삶의 질 향상 기본계획), 수립 (사건 e 로 개체 y 를 수립), 기본계획제1항수립 (x 는 제1항에 따라 기본계획을 수립한 때)
-    cond := fun w (x, e, p) => (∃ q : Entity, ((«입주자삶질향상기본계획» w q) ∧ («수립» w e q) ∧ («기본계획제1항수립» w x)))
+    cond := fun w (x, e, p) => (∃ q : Entity, ((«입주자삶질향상기본계획» w q) ∧ («수립» w e q) ∧ («기본계획□수립» (.ref "L010945.A3.P1") w x)))
     --| 행위: 국회소관상임위원회 (x 는 국회 소관 상임위원회), 보고 (사건 e 로 개체 y 를 국회 소관 상임위원회에 보고)
     act := fun w (x, e, p) => (∃ b : Entity, ((«국회소관상임위원회» w b) ∧ («보고» w e b))) }
 

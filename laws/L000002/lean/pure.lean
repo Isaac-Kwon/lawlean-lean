@@ -17,6 +17,8 @@ opaque I : World → Entity → Prop
 opaque Chwideuk1 : World → Entity → Prop
 opaque Hankkeobeone : World → Entity → Prop
 
+opaque QJeokyongbaeje : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeok : World → Entity → Entity → Prop
 
 opaque Teukryegyujeong : World → Entity → Entity → Prop
@@ -76,8 +78,6 @@ opaque Yujibojon : World → Entity → Entity → Prop
 opaque Suseongyehoek : World → Entity → Prop
 
 opaque Surip : World → Entity → Entity → Prop
-
-opaque Gukyujaesanbeopje8joje1hangjeokyongbaeje : World → Entity → Prop
 
 opaque Gukoeilbanjaesan : World → Entity → Prop
 
@@ -143,7 +143,7 @@ def A5_2.N1 : NormB (Entity × Entity × Entity) :=
     subject := fun w (x, e, b) => (Oegyobujanggwan w x)
     cond := fun w (x, e, b) => (Jaeoegonggwanyongbudongsan w b)
     act := fun w (x, e, b) => (∃ e : Entity, (((Unyong w e b) ∨ (Yujibojon w e b)) ∧ Sym.Actor w e x))
-    exempt := fun w (x, e, b) => (∃ y : Entity, (Gukyujaesanbeopje8joje1hangjeokyongbaeje w y)) }
+    exempt := fun w (x, e, b) => (∃ y : Entity, (QJeokyongbaeje (.ref "L001598.A8.P1") w y)) }
 
 def A5_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L000002.A5_2.P2"

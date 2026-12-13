@@ -1,0 +1,190 @@
+{
+ "counts": {
+  "ordinal": 5,
+  "typed": 6,
+  "typed_generic": 6,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "체납액총액500만이상",
+   "owner": "A6.N1",
+   "src": "L011896.A6.P1",
+   "status": "typed",
+   "stem": "체납액총액□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 5000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "체납1년경과",
+   "owner": "A6.N1",
+   "src": "L011896.A6.P1",
+   "status": "typed",
+   "stem": "체납□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "1년3회이상체납",
+   "owner": "A6.N1",
+   "src": "L011896.A6.P1",
+   "status": "typed",
+   "stem": "□체납",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 3,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "체납1년경과",
+   "owner": "A6.N2",
+   "src": "L011896.A6.P2",
+   "status": "typed",
+   "stem": "체납□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "1년3회이상체납",
+   "owner": "A6.N2",
+   "src": "L011896.A6.P2",
+   "status": "typed",
+   "stem": "□체납",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 3,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "100만원이상체납",
+   "owner": "A7.N1",
+   "src": "L011896.A7",
+   "status": "typed",
+   "stem": "□체납",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 1000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ot",
+   "name": "체납1년경과1천만이상",
+   "owner": "A7_3.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L011896.A7_3.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "체납1년경과합계1천만이상",
+   "owner": "A7_3.N7",
+   "reason": "digits not understood: '1'",
+   "src": "L011896.A7_3.P6",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "납부의무자가아닌제3자",
+   "owner": "A7_8.N1",
+   "src": "L011896.A7_8.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제3자",
+   "owner": "A7_8.N2",
+   "src": "L011896.A7_8.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A7_8.N3",
+   "src": "L011896.A7_8.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "ot",
+   "name": "제3자소유권주장",
+   "owner": "A14.N1",
+   "src": "L011896.A14.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자승소판결",
+   "owner": "A14.N1",
+   "src": "L011896.A14.P1",
+   "status": "ordinal"
+  }
+ ]
+}

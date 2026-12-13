@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001723
 open Lawlean Lawlean.Sym
 
-opaque «10일» : World → Entity → Prop
-opaque «50일» : World → Entity → Prop
-opaque «60일» : World → Entity → Prop
 opaque «가능» : World → Entity → Prop
 opaque «각급선거관리위원회위원직원» : World → Entity → Prop
 opaque «같은의견» : World → Entity → Prop
@@ -48,7 +45,6 @@ opaque «다음각호해당» : World → Entity → Prop
 opaque «다음날» : World → Entity → Prop
 opaque «단체» : World → Entity → Prop
 opaque «답변/1» : World → Entity → Prop
-opaque «대한민국헌법제72조적용» : World → Entity → Prop
 opaque «동시실시/2» : World → Entity → Entity → Prop
 opaque «등기우편처리/3» : World → Entity → Entity → Entity → Prop
 opaque «등록기준지» : World → Entity → Prop
@@ -125,11 +121,7 @@ opaque «정당신고없음» : World → Entity → Prop
 opaque «정보게시자/1» : World → Entity → Prop
 opaque «정보관리기관장» : World → Entity → Prop
 opaque «정확» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제1항행위/1» : World → Entity → Prop
-opaque «제2항» : World → Entity → Prop
 opaque «제3자행위보상/1» : World → Entity → Prop
-opaque «제94조제1항위반» : World → Entity → Prop
 opaque «제기» : World → Entity → Prop
 opaque «제출방식허용/1» : World → Entity → Prop
 opaque «주민등록/3» : World → Entity → Entity → Entity → Prop
@@ -183,6 +175,20 @@ opaque «홈페이지관리운영자/1» : World → Entity → Prop
 opaque «홍보» : World → Entity → Prop
 opaque «확성장치설치/1» : World → Entity → Prop
 opaque «효력소송계속» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□이하기관단체» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□해당기관» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□행위/1.1» : Quantity.Value → World → Entity → Prop
+opaque «국민투표일□후» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «납부기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «신고인원□» : Quantity.Value → World → Entity → Prop
+opaque «신고정당수□» : Quantity.Value → World → Entity → Prop
+opaque «신고정당수□미달» : Quantity.Value → World → Entity → Prop
+opaque «해산명령□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -510,8 +516,6 @@ opaque «명의» : World → Entity → Entity → Prop
 
 opaque «국가지방자치단체» : World → Entity → Prop
 
-opaque «제24조제5호이하기관단체» : World → Entity → Prop
-
 opaque «동호인사적모임» : World → Entity → Prop
 
 opaque «사회운동조직» : World → Entity → Prop
@@ -554,8 +558,6 @@ opaque «대담토론회» : World → Entity → Prop
 
 opaque «언론기관» : World → Entity → Prop
 
-opaque «제25조해당기관» : World → Entity → Prop
-
 opaque «투표운동자» : World → Entity → Prop
 
 opaque «대담토론자» : World → Entity → Prop
@@ -571,8 +573,6 @@ opaque «토론자» : World → Entity → Prop
 opaque «공정진행» : World → Entity → Entity → Prop
 
 opaque «비용부담» : World → Entity → Entity → Prop
-
-opaque «제31조준용» : World → Entity → Prop
 
 opaque «토론회개최» : World → Entity → Entity → Prop
 
@@ -674,8 +674,6 @@ opaque «직접투표» : World → Entity → Prop
 
 opaque «우편투표» : World → Entity → Prop
 
-opaque «1인1표» : World → Entity → Prop
-
 opaque «투표인추정표시» : World → Entity → Entity → Prop
 
 opaque «표시기재» : World → Entity → Entity → Prop
@@ -719,12 +717,6 @@ opaque «국민투표일공고일현재» : World → Entity → Prop
 opaque «투표참관인선정신고» : World → Entity → Prop
 
 opaque «투표참관인선정신고기한» : World → Entity → Prop
-
-opaque «신고인원8명초과» : World → Entity → Prop
-
-opaque «신고정당수8개초과» : World → Entity → Prop
-
-opaque «신고정당수8개미달» : World → Entity → Prop
 
 opaque «투표참관인추첨지정» : World → Entity → Entity → Prop
 
@@ -828,8 +820,6 @@ opaque «보관» : World → Entity → Entity → Prop
 
 opaque «보관기간» : World → Entity → Prop
 
-opaque «기간1년» : World → Entity → Entity → Prop
-
 opaque «효력소송» : World → Entity → Entity → Prop
 
 opaque «투표권자» : World → Entity → Prop
@@ -903,8 +893,6 @@ opaque «열람등» : World → Entity → Entity → Prop
 opaque «준용공직선거법» : World → Entity → Prop
 
 opaque «작성기간만료일» : World → Entity → Entity → Prop
-
-opaque «국민투표일34일후» : World → Entity → Prop
 
 opaque «열람기간부재» : World → Entity → Prop
 
@@ -1412,8 +1400,6 @@ opaque «선거관리위원회직원» : World → Entity → Prop
 
 opaque «투표사무공무원» : World → Entity → Prop
 
-opaque «제1항행위» : World → Entity → Entity → Prop
-
 opaque «장소» : World → Entity → Prop
 
 opaque «물건» : World → Entity → Prop
@@ -1468,8 +1454,6 @@ opaque «수사기관» : World → Entity → Prop
 
 opaque «군인» : World → Entity → Prop
 
-opaque «제96조행위» : World → Entity → Prop
-
 opaque «투표권방해» : World → Entity → Entity → Prop
 
 opaque «투표운동영향» : World → Entity → Entity → Prop
@@ -1489,10 +1473,6 @@ opaque «입회인미입회» : World → Entity → Entity → Prop
 opaque «봉투미보관» : World → Entity → Entity → Prop
 
 opaque «관리기록부미작성또는미제출» : World → Entity → Entity → Prop
-
-opaque «징역1년이상10년이하» : World → Entity → Prop
-
-opaque «징역10년이하벌금» : World → Entity → Prop
 
 opaque «훼손철거» : World → Entity → Entity → Prop
 
@@ -1548,8 +1528,6 @@ opaque «투표물은닉» : World → Entity → Entity → Prop
 
 opaque «검사경찰등» : World → Entity → Prop
 
-opaque «징역2년이상10년이하» : World → Entity → Prop
-
 opaque «국민투표사무관계자» : World → Entity → Prop
 
 opaque «폭행협박유인체포감금» : World → Entity → Entity → Prop
@@ -1571,8 +1549,6 @@ opaque «투표방해행위2» : World → Entity → Entity → Prop
 opaque «해산목적집합» : World → Entity → Entity → Prop
 
 opaque «해산명령» : World → Entity → Entity → Prop
-
-opaque «해산명령3회이상» : World → Entity → Prop
 
 opaque «주도적행위» : World → Entity → Entity → Prop
 
@@ -1740,8 +1716,6 @@ opaque «반환통지» : World → Entity → Entity → Entity → Prop
 
 opaque «반환납부» : World → Entity → Entity → Prop
 
-opaque «납부기한30일» : World → Entity → Entity → Prop
-
 opaque «징수위탁» : World → Entity → Entity → Prop
 
 opaque «국세강제징수» : World → Entity → Entity → Prop
@@ -1776,7 +1750,7 @@ def «국민투표권자» : World → Entity → Prop :=
 
 --| 국민투표법 · L001723.A15.P1 · 정의 «중요정책»
 def «중요정책» : World → Entity → Prop :=
-  fun w x => ((«외교국방통일기타국가안위에관한정책» w x) ∧ («대한민국헌법제72조적용» w x))
+  fun w x => ((«외교국방통일기타국가안위에관한정책» w x) ∧ («□적용» (.ref "L001444.A72") w x))
 
 --| 국민투표법 · L001723.A22.P1 · 정의 «국민투표운동»
 def «국민투표운동» : World → Entity → Prop :=
@@ -2269,7 +2243,7 @@ def A25.N1 : NormB (Entity × Entity) :=
   { src := "L001723.A25"
     kind := .prohibition
     --| 주체: 기관단체 (x 는 기관 또는 단체 (그 대표자·임직원·구성원 포함)), 국가지방자치단체 (x 는 국가 또는 지방자치단체 (제25조 제1호)), 제24조제5호이하기관단체 (제24조 제5호부터 제7호까지에 규정된 기관·단체), 동호인사적모임 (x 는 향우회·종친회·동창회·산악회 등 동호인회·계모임 등 개인 간의 사적 모임), 사회운동조직 (바르게살기운동조직·새마을운동조직·한국자유총연맹 (각 육성법에 따른 단체)), 정치활동금지 (x 는 법령에 따라 정치활동이나 공직선거 관여가 금지된 단체), 투표운동불가구성 (x 는 구성원의 과반수가 투표운동을 할 수 없는 사람으로 이루어진 기관·단체)
-    subject := fun w (x, e) => ((«기관단체» w x) ∧ ((«국가지방자치단체» w x) ∨ («제24조제5호이하기관단체» w x) ∨ («동호인사적모임» w x) ∨ («사회운동조직» w x) ∨ («정치활동금지» w x) ∨ («투표운동불가구성» w x)))
+    subject := fun w (x, e) => ((«기관단체» w x) ∧ ((«국가지방자치단체» w x) ∨ («□이하기관단체» (.ref "L001723.A24.I5") w x) ∨ («동호인사적모임» w x) ∨ («사회운동조직» w x) ∨ («정치활동금지» w x) ∨ («투표운동불가구성» w x)))
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 투표운동 (x 는 국민투표 운동 행위), 명의 (행위 e 가 기관 x 의 명의(또는 그 대표의 명의)로 이루어짐)
@@ -2341,7 +2315,7 @@ def A32.N1 : NormB (Entity × Entity) :=
   { src := "L001723.A32.P1"
     kind := .permission
     --| 주체: 투표운동자 (x 는 투표운동을 할 수 있는 사람), 언론기관 (x 는 공직선거법 제82조제1항에 따른 언론기관), 제25조해당기관 (x 는 제25조 각 호의 어느 하나에 해당하는 기관ㆍ단체)
-    subject := fun w (x, y) => ((«투표운동자» w y) ∧ ((«언론기관» w x) ∨ («제25조해당기관» w x)))
+    subject := fun w (x, y) => ((«투표운동자» w y) ∧ ((«언론기관» w x) ∨ («□해당기관» (.ref "L001723.A25") w x)))
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 초청 (사건 e 로 x 가 y 를 대담ㆍ토론자로 초청함), 옥내개최 (사건 e 가 옥내에서 대담ㆍ토론회를 개최함)
@@ -2353,7 +2327,7 @@ def A32.N4 : NormB (Entity × Entity) :=
   { src := "L001723.A32.P3"
     kind := .obligation
     --| 주체: 언론기관 (x 는 공직선거법 제82조제1항에 따른 언론기관), 제25조해당기관 (x 는 제25조 각 호의 어느 하나에 해당하는 기관ㆍ단체)
-    subject := fun w (x, i) => ((«언론기관» w x) ∨ («제25조해당기관» w x))
+    subject := fun w (x, i) => ((«언론기관» w x) ∨ («□해당기관» (.ref "L001723.A25") w x))
     --| 조건: 대담토론회 (x 는 국민투표안에 대한 대담ㆍ토론회)
     cond := fun w (x, i) => ((«대담토론회» w i) ∧ («개최» w x i))
     --| 행위: 공정진행 (사건 e 가 찬성 또는 반대별로 대담ㆍ토론을 공정하게 진행함)
@@ -2364,7 +2338,7 @@ def A32.N5 : NormB (Entity × Entity) :=
   { src := "L001723.A32.P4"
     kind := .constitutive
     --| 주체: 언론기관 (x 는 공직선거법 제82조제1항에 따른 언론기관), 제25조해당기관 (x 는 제25조 각 호의 어느 하나에 해당하는 기관ㆍ단체)
-    subject := fun w (x, i) => ((«언론기관» w x) ∨ («제25조해당기관» w x))
+    subject := fun w (x, i) => ((«언론기관» w x) ∨ («□해당기관» (.ref "L001723.A25") w x))
     --| 조건: 대담토론회 (x 는 국민투표안에 대한 대담ㆍ토론회)
     cond := fun w (x, i) => ((«대담토론회» w i) ∧ («개최» w x i))
     --| 행위: 비용부담 (x 가 대담ㆍ토론회 개최 비용을 부담함)
@@ -2638,7 +2612,7 @@ def A39.N4 : NormB (Entity) :=
     --| 조건: 동시실시 (x 는 국민투표와 선거 또는 교육감선거를 같은 날 실시하는 것)
     cond := fun w x => (∃ e : Entity, («동시실시/2» w x e))
     --| 행위: 투표시간규정적용 (보궐선거등 x 의 투표시간은 제1항 및 제2항에 따른다)
-    act := fun w x => ((∃ auto7 : Entity, ((«제1항» w auto7) ∧ («투표시간규정적용» w x auto7))) ∧ (∃ auto8 : Entity, ((«제2항» w auto8) ∧ («투표시간규정적용» w x auto8)))) }
+    act := fun w x => ((∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ref "L001723.A39.P1")) ∧ («투표시간규정적용» w x auto7))) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.ref "L001723.A39.P2")) ∧ («투표시간규정적용» w x auto8)))) }
 
 --| 국민투표법 · L001723.A40.P1 · 규범 N1 (declaration)
 --| 선택형 형식 선언
@@ -2684,7 +2658,7 @@ def A41.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 각급선거관리위원회 (x 는 읍ㆍ면ㆍ동선거관리위원회를 제외한 각급 선거관리위원회)
     subject := fun w (x, e, c) => («각급선거관리위원회» w x)
     --| 조건: 신고인원8명초과 (c 의 신고 인원이 투표소·사전투표소마다 8명을 넘는 상태)
-    cond := fun w (x, e, c) => («신고인원8명초과» w c)
+    cond := fun w (x, e, c) => («신고인원□» (.bound .gt (.count 8 "명")) w c)
     --| 행위: 투표참관인추첨지정 (사건 e 에서 선관위 x 가 추첨으로 투표참관인등을 지정함)
     act := fun w (x, e, c) => («투표참관인추첨지정» w e x) }
 
@@ -2696,7 +2670,7 @@ def A41.N3 : NormB (Entity × Entity) :=
     --| 주체: 정당보조금배분대상 (x 는 정치자금법 제27조의 보조금 배분대상 정당)
     subject := fun w (x, c) => («정당보조금배분대상» w x)
     --| 조건: 신고정당수8개초과 (신고한 정당의 수가 8개를 넘는 상태)
-    cond := fun w (x, c) => («신고정당수8개초과» w c)
+    cond := fun w (x, c) => («신고정당수□» (.bound .gt (.count 8 "개")) w c)
     --| 행위: -
     act := fun w (x, c) => True }
 
@@ -2708,7 +2682,7 @@ def A41.N4 : NormB (Entity × Entity) :=
     --| 주체: 정당보조금배분대상 (x 는 정치자금법 제27조의 보조금 배분대상 정당)
     subject := fun w (x, c) => («정당보조금배분대상» w x)
     --| 조건: 신고정당수8개미달 (신고한 정당의 수가 8개에 미달하는 상태), 신고인원8명초과 (c 의 신고 인원이 투표소·사전투표소마다 8명을 넘는 상태)
-    cond := fun w (x, c) => ((«신고정당수8개미달» w c) ∧ («신고인원8명초과» w c))
+    cond := fun w (x, c) => ((«신고정당수□미달» (.count 8 "개") w c) ∧ («신고인원□» (.bound .gt (.count 8 "명")) w c))
     --| 행위: -
     act := fun w (x, c) => True }
 
@@ -2903,7 +2877,7 @@ def A48.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 서류 (x 는 투표지·투표록·개표록 등 국민투표에 관한 서류), 국민투표일 (날 d 는 사건 e 의 대상이 되는 국민투표일), 관리 (x 가 사무 y 를 관리한다)
     cond := fun w (x, i, t) => ((«서류» w i) ∧ («국민투표에관한» w i) ∧ («국민투표일/1» w t) ∧ («관리» w x i))
     --| 행위: 보관 (c 는 개체 i 를 보관하는 행위의 주체 x), 기간1년 (e 는 시점 t 부터 1년 동안의 기간)
-    act := fun w (x, i, t) => (∃ e c : Entity, ((«보관/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간1년» w c t)))
+    act := fun w (x, i, t) => (∃ e c : Entity, ((«보관/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간□» (.period { years := 1 }) w c t)))
     --| 면제: 소송계속 (x 는 계속 중인 소송)
     exempt := fun w (x, i, t) => (∃ k : Entity, ((«효력소송계속» w k) ∧ («소송관련» w k i) ∧ ¬ («소송계속» w k))) }
 
@@ -3043,7 +3017,7 @@ def A55.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, t) => True
     --| 조건: 작성기간만료일 (시점 t 는 재외투표인명부등 작성기간 만료일), 국민투표일34일후 (시점 t 는 국민투표일 전 34일 후)
-    cond := fun w (x, t) => ((«작성기간만료일» w t x) ∧ («국민투표일34일후» w t))
+    cond := fun w (x, t) => ((«작성기간만료일» w t x) ∧ («국민투표일□후» (.period { days := 34 }) w t))
     --| 행위: 열람기간부재 (x 에 대해 열람등을 위한 기간을 따로 두지 않는다)
     act := fun w (x, t) => («열람기간부재» w x) }
 
@@ -3058,7 +3032,7 @@ def A55.N3 : NormB (Entity × Entity) :=
     --| 행위: 확정 (시점 t 에 재외투표인명부등 x 가 확정된다), 작성기간만료일 (시점 t 는 재외투표인명부등 작성기간 만료일)
     act := fun w (x, t) => (∃ s : Entity, ((«확정» w s x) ∧ («작성기간만료일» w s x)))
     --| 면제: 국민투표일34일후 (시점 t 는 국민투표일 전 34일 후)
-    exempt := fun w (x, t) => («국민투표일34일후» w t) }
+    exempt := fun w (x, t) => («국민투표일□후» (.period { days := 34 }) w t) }
 
 --| 국민투표법 · L001723.A55.P4 · 규범 N4 (declaration)
 def A55.N4 : NormB (Entity × Entity) :=
@@ -3542,7 +3516,7 @@ def A80.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, d, a) => («국민투표전부무효판결확정» w a)
     --| 행위: 재투표실시 (사건 e 로 투표구 k 의 재투표를 실시한다), 재투표 (사건 e 로 투표구 k 의 투표를 다시 실시)
-    act := fun w (x, d, a) => (∃ e : Entity, ((«재투표실시/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto17 : Entity, ((«재투표/1» w auto17) ∧ Sym.«대상» w e auto17)) ∧ (∃ auto18 : Entity, ((«60일» w auto18) ∧ («기간내» w e a auto18))))) }
+    act := fun w (x, d, a) => (∃ e : Entity, ((«재투표실시/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto17 : Entity, ((«재투표/1» w auto17) ∧ Sym.«대상» w e auto17)) ∧ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.period { days := 60 })) ∧ («기간내» w e a auto18))))) }
 
 --| 국민투표법 · L001723.A80.P1 · 규범 N2 (obligation)
 --| 재투표일 전 50일까지 공고
@@ -3554,7 +3528,7 @@ def A80.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, d, a) => («국민투표전부무효판결확정» w a)
     --| 행위: 공고 (x 는 대통령이 공고한 헌법개정안(공고 행위의 대상)), 재투표일 (x 는 재투표일), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, d, a) => (∃ e : Entity, ((«공고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto19 : Entity, ((«재투표일» w auto19) ∧ Sym.«대상» w e auto19)) ∧ (∃ auto20 : Entity, ((«재투표일» w auto20) ∧ (∃ auto21 : Entity, ((«50일» w auto21) ∧ («기한/3» w e auto20 auto21))))))) }
+    act := fun w (x, d, a) => (∃ e : Entity, ((«공고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto19 : Entity, ((«재투표일» w auto19) ∧ Sym.«대상» w e auto19)) ∧ (∃ auto20 : Entity, ((«재투표일» w auto20) ∧ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.period { days := 50 })) ∧ («기한/3» w e auto20 auto21))))))) }
 
 --| 국민투표법 · L001723.A80.P2 · 규범 N3 (declaration)
 --| 제10장 중요정책 국민투표의 예에 따름
@@ -3578,7 +3552,7 @@ def A80.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, a) => («국민투표전부무효판결확정» w a)
     --| 행위: 설치 (x 가 y 를 설치한다), 재외국민투표관리위원회 (x 는 제52조의 재외국민투표관리위원회)
-    act := fun w (x, a) => (∃ e : Entity, ((«설치/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto22 : Entity, ((«재외국민투표관리위원회» w auto22) ∧ Sym.«대상» w e auto22)) ∧ (∃ auto23 : Entity, ((«10일» w auto23) ∧ («기간내» w e a auto23))))) }
+    act := fun w (x, a) => (∃ e : Entity, ((«설치/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto22 : Entity, ((«재외국민투표관리위원회» w auto22) ∧ Sym.«대상» w e auto22)) ∧ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.period { days := 10 })) ∧ («기간내» w e a auto23))))) }
 
 --| 국민투표법 · L001723.A80.P2 · 규범 N5 (obligation)
 --| 판결확정 다음 날부터 국민투표일 전 40일까지 신청
@@ -4187,7 +4161,7 @@ def A100.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 투표사무관계공무원 (x 는 선거관리위원회의 위원·직원 또는 투표사무와 관계있는 공무원·경찰공무원(사법경찰관리·군사법경찰관리 포함))
     subject := fun w (x, i, e) => («투표사무관계공무원» w x)
     --| 조건: 제1항행위 (x 가 사람 y 에 대해 제1항 각 호의 행위를 하거나 하게 한다), 하게함 (x 가 사건 e 로 타인이 제1항 행위를 하게 함)
-    cond := fun w (x, i, e) => (∃ e : Entity, ((«제1항행위» w e x) ∨ («하게함» w e x)))
+    cond := fun w (x, i, e) => (∃ e : Entity, ((«□행위» (.ref "L001723.A100.P1") w e x) ∨ («하게함» w e x)))
     --| 행위: -
     act := fun w (x, i, e) => False }
 
@@ -4247,9 +4221,9 @@ def A104.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 검사경찰등 (x 는 검사, 경찰공무원, 사법경찰관리 또는 군수사기관소속 군무원 등 군인)
     subject := fun w (x, y, e) => («검사경찰등» w x)
     --| 조건: 제1항행위 (x 가 사람 y 에 대해 제1항 각 호의 행위를 하거나 하게 한다)
-    cond := fun w (x, y, e) => (∃ e1 : Entity, ((«제1항행위» w e1 y) ∧ Sym.«행위자» w e1 y ∧ Sym.«행위자» w e1 x))
+    cond := fun w (x, y, e) => (∃ e1 : Entity, ((«□행위» (.ref "L001723.A104.P1") w e1 y) ∧ Sym.«행위자» w e1 y ∧ Sym.«행위자» w e1 x))
     --| 행위: 제1항행위 (x 가 사람 y 에 대해 제1항 각 호의 행위를 하거나 하게 한다), 행위하게함 (사건 e 가 제1항 각 호의 행위를 x 가 하거나 하게 하는 것이다)
-    act := fun w (x, y, e) => ((«제1항행위» w e x) ∨ («행위하게함/3» w e x y)) }
+    act := fun w (x, y, e) => ((«□행위» (.ref "L001723.A104.P1") w e x) ∨ («행위하게함/3» w e x y)) }
 
 --| 국민투표법 · L001723.A107.P1 · 규범 N1 (declaration)
 --| 다음 각 호의 구분에 따라 처벌한다 — 구분 기준만 선언
@@ -4307,9 +4281,9 @@ def A109.N2 : NormB (Entity) :=
     --| 주체: 투표사무관계자 (x 는 선거관리위원회 위원·직원 또는 투표사무와 관계있는 공무원(투표사무원·사전투표사무원·개표사무원 포함))
     subject := fun w x => («투표사무관계자» w x)
     --| 조건: 제1항행위 (x 가 사람 y 에 대해 제1항 각 호의 행위를 하거나 하게 한다)
-    cond := fun w x => («제1항행위/1» w x)
+    cond := fun w x => («□행위/1.1» (.ref "L001723.A109.P1") w x)
     --| 행위: 제1항행위 (x 가 사람 y 에 대해 제1항 각 호의 행위를 하거나 하게 한다)
-    act := fun w x => («제1항행위/1» w x) }
+    act := fun w x => («□행위/1.1» (.ref "L001723.A109.P1") w x) }
 
 --| 국민투표법 · L001723.A110.P1 · 규범 N1 (prohibition)
 --| 위조 또는 증감 행위 자체를 형벌로 규율
@@ -4393,7 +4367,7 @@ def A117.N1 : NormB (Entity × Entity) :=
     --| 주체: 자수자 (x 는 자수한 사람 (제117조 제1항 조건))
     subject := fun w (x, y) => («자수자» w x)
     --| 조건: 자수자 (x 는 자수한 사람 (제117조 제1항 조건)), 허위이익제외 (x 는 거짓의 방법으로 이익을 받거나 받기로 승낙한 사람이 아님), 지시받은자 (x 가 y 의 지시에 따라 행위함)
-    cond := fun w (x, y) => (((«자수자» w x) ∧ ((«제94조제1항위반» w x) ∧ («이익수령자» w x) ∧ («허위이익제외» w x))) ∨ ((«지시받은자» w x y) ∧ («제94조제1항위반» w x)))
+    cond := fun w (x, y) => (((«자수자» w x) ∧ ((«□위반» (.ref "L001723.A94.P1") w x) ∧ («이익수령자» w x) ∧ («허위이익제외» w x))) ∨ ((«지시받은자» w x y) ∧ («□위반» (.ref "L001723.A94.P1") w x)))
     --| 행위: 감경또는면제 (x 에 대해 형 y 를 감경 또는 면제)
     act := fun w (x, y) => («감경또는면제» w x y) }
 
@@ -4480,7 +4454,7 @@ def A119.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (s, e0, p) => («반환통지받음» w s e0)
     --| 행위: 반환납부 (사건 e 에서 신고자 x 가 금액을 선관위에 납부한다), 납부기한30일 (사건 a 로부터 e 까지 30일 이내)
-    act := fun w (s, e0, p) => (∃ e : Entity, ((«반환납부/1» w e) ∧ Sym.«행위자» w e s ∧ Sym.«대상» w e p ∧ («납부기한30일» w e0 e))) }
+    act := fun w (s, e0, p) => (∃ e : Entity, ((«반환납부/1» w e) ∧ Sym.«행위자» w e s ∧ Sym.«대상» w e p ∧ («납부기한□» (.period { days := 30 }) w e0 e))) }
 
 --| 국민투표법 · L001723.A119.P5 · 규범 N6 (constitutive)
 def A119.N6 : NormB (Entity × Entity × Entity) :=
@@ -4520,9 +4494,10 @@ def A94.P2 : SanctionB :=
     --| 주체: 선거관리위원회직원 (x 는 선거관리위원회의 위원 또는 직원 (투표관리관·사전투표관리관 포함)), 투표사무공무원 (x 는 투표사무와 관계있는 공무원 (선장 포함) 또는 경찰공무원 (사법경찰관리·군사법경찰관리 포함))
     subject := fun w x => ((«선거관리위원회직원» w x) ∨ («투표사무공무원» w x))
     --| 부과 요건: 제1항행위 (x 가 사람 y 에 대해 제1항 각 호의 행위를 하거나 하게 한다)
-    trigger := fun w x => (∃ y : Entity, («제1항행위» w x y))
+    trigger := fun w x => (∃ y : Entity, («□행위» (.ref "L001723.A94.P1") w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 국민투표법 · L001723.A96.P1 · 형벌 (필수, 법원)
 def A96.P1 : SanctionB :=
@@ -4542,7 +4517,8 @@ def A96.P2 : SanctionB :=
     --| 부과 요건: 행위하게함 (사건 e 가 제1항 각 호의 행위를 x 가 하거나 하게 하는 것이다)
     trigger := fun w x => (∃ e : Entity, («행위하게함» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 국민투표법 · L001723.A97 · 징역 (필수, 법원)
 def A97 : SanctionB :=
@@ -4550,9 +4526,10 @@ def A97 : SanctionB :=
     --| 주체: 군인 (x 는 군인(군수사기관소속 군무원 포함))
     subject := fun w x => («군인» w x)
     --| 부과 요건: 제96조행위 (x 는 제96조제1항 각 호의 어느 하나에 규정된 행위), 투표권방해 (사건 e 가 행위자 x 에 의해 피해자 y 의 투표권 행사를 폭행·협박 등으로 방해하는 것), 투표운동영향 (y 가 x 의 영향 아래 있는 자(투표운동 목적))
-    trigger := fun w x => (∃ e i : Entity, (((«제96조행위» w i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i) ∨ (∃ e y : Entity, ((«투표권방해» w e y) ∧ Sym.«행위자» w e x ∧ («투표운동영향» w y x)))))
+    trigger := fun w x => (∃ e i : Entity, (((«□행위/1.1» (.ref "L001723.A96") w i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i) ∨ (∃ e y : Entity, ((«투표권방해» w e y) ∧ Sym.«행위자» w e x ∧ («투표운동영향» w y x)))))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 국민투표법 · L001723.A99.P1 · 형벌 (필수, 법원)
 def A99.P1 : SanctionB :=
@@ -4582,7 +4559,8 @@ def A100.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A100.N1 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 4000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 국민투표법 · L001723.A100.P2 · 형벌 (필수, 법원)
 def A100.P2 : SanctionB :=
@@ -4592,7 +4570,8 @@ def A100.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A100.N2 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 6000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국민투표법 · L001723.A101.P1 · 형벌 (필수, 법원)
 def A101.P1 : SanctionB :=
@@ -4612,7 +4591,8 @@ def A101.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A101.N1 w (x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 국민투표법 · L001723.A102.P1 · 형벌 (필수, 법원)
 def A102.P1 : SanctionB :=
@@ -4632,7 +4612,8 @@ def A102.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a : Entity, (Sym.NormB.violatedBy A102.N2 w (x, a)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 국민투표법 · L001723.A102.P3 · 형벌 (필수, 법원)
 def A102.P3 : SanctionB :=
@@ -4642,7 +4623,8 @@ def A102.P3 : SanctionB :=
     --| 부과 요건: 투표방해행위 (x 가 사건 a 로 제102조 제1항 각 호의 행위(i)를 함)
     trigger := fun w x => (∃ a : Entity, (∃ i : Entity, («투표방해행위» w x i a)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 국민투표법 · L001723.A103.P1 · 형벌 (필수, 법원)
 def A103.P1 : SanctionB :=
@@ -4652,7 +4634,8 @@ def A103.P1 : SanctionB :=
     --| 부과 요건: 재외사무간섭 (e 는 재외국민투표관리위원회 위원 또는 공무원에게 재외투표사무 처리와 관련해 부당한 영향력을 행사한 사건, 행위자는 공무원), 국민투표결과영향목적 (행위 a 가 국민투표 결과에 영향을 미치게 할 목적으로 이루어짐)
     trigger := fun w x => (∃ e : Entity, ((«재외사무간섭/1» w e) ∧ Sym.«행위자» w e x ∧ («국민투표결과영향목적» w e x)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 6000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국민투표법 · L001723.A103.P2 · 형벌 (필수, 법원)
 def A103.P2 : SanctionB :=
@@ -4662,7 +4645,8 @@ def A103.P2 : SanctionB :=
     --| 부과 요건: 재외사무간섭 (e 는 재외국민투표관리위원회 위원 또는 공무원에게 재외투표사무 처리와 관련해 부당한 영향력을 행사한 사건, 행위자는 공무원), 지휘감독 (x 가 y 를 지휘·감독하는 관계), 공무원 (x 는 공무원)
     trigger := fun w x => (∃ e y : Entity, ((«재외사무간섭/1» w e) ∧ Sym.«행위자» w e x ∧ («지휘감독» w x y) ∧ («공무원» w y)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 국민투표법 · L001723.A104.P1 · 형벌 (필수, 법원)
 def A104.P1 : SanctionB :=
@@ -4672,7 +4656,8 @@ def A104.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A104.N1 w (x, k, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 국민투표법 · L001723.A104.P2 · 형벌 (필수, 법원)
 def A104.P2 : SanctionB :=
@@ -4682,7 +4667,8 @@ def A104.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A104.N2 w (x, y, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 국민투표법 · L001723.A105 · 형벌 (필수, 법원)
 def A105 : SanctionB :=
@@ -4700,9 +4686,10 @@ def A107.P2 : SanctionB :=
     --| 주체: 주도적행위 (x 가 집합 k 에서 주도적 행위를 함)
     subject := fun w x => (∃ k : Entity, («주도적행위» w x k))
     --| 부과 요건: 해산목적집합 (집합 e 가 제104조부터 제106조까지의 행위를 할 목적으로 이루어진 것이다), 해산명령3회이상 (집합 k 가 관계 공무원으로부터 3회 이상 해산명령을 받음), 해산 (x 는 법인·회사의 해산)
-    trigger := fun w x => (∃ e k : Entity, ((«해산목적집합» w k e) ∧ («해산명령3회이상» w k) ∧ ¬ («해산» w x)))
+    trigger := fun w x => (∃ e k : Entity, ((«해산목적집합» w k e) ∧ («해산명령□» (.bound .ge (.count 3 "회")) w k) ∧ ¬ («해산» w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000))), ("징역", (.bound .le (.period { years := 5 }))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국민투표법 · L001723.A108.P1 · 징역 (필수, 법원)
 def A108.P1 : SanctionB :=
@@ -4722,7 +4709,8 @@ def A108.P2 : SanctionB :=
     --| 부과 요건: 투표인명부관계자 (x 는 선거관리위원회의 위원·직원, 국민투표사무에 종사하는 공무원, 또는 투표인명부 작성과 관계있는 사람), 고의미등재 (x 가 투표인명부에 고의로 투표권자를 올리지 아니하거나 거짓 사실을 적거나 적게 한 행위를 한 사실 (개체 y 와 관계))
     trigger := fun w x => (∃ y : Entity, ((«투표인명부관계자» w x) ∧ («고의미등재» w x y)))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 국민투표법 · L001723.A110.P1 · 형벌 (필수, 법원)
 def A110.P1 : SanctionB :=
@@ -4732,7 +4720,8 @@ def A110.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ t : Entity, (Sym.NormB.violatedBy A110.N1 w (x, t)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 국민투표법 · L001723.A110.P2 · 형벌 (필수, 법원)
 def A110.P2 : SanctionB :=
@@ -4742,7 +4731,8 @@ def A110.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ t : Entity, (Sym.NormB.violatedBy A110.N2 w (x, t)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 국민투표법 · L001723.A112 · 형벌 (필수, 법원)
 def A112.N1_2 : SanctionB :=
@@ -4752,7 +4742,8 @@ def A112.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A112.N1 w (x, e, c)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 국민투표법 · L001723.A113 · 형벌 (필수, 법원)
 def A113.P1 : SanctionB :=
@@ -4762,7 +4753,8 @@ def A113.P1 : SanctionB :=
     --| 부과 요건: 선동 (e 는 사람 x 가 사건 k 의 죄를 범하도록 선동하는 행위), 국민투표범죄 (x 는 국민투표에 관한 범죄(제15장 벌칙 죄))
     trigger := fun w x => (∃ e k : Entity, ((«선동» w e x) ∧ Sym.«행위자» w e x ∧ («국민투표범죄» w k) ∧ Sym.«내용» w e k))
     capOk := fun w x m => (True → m ≤ 600)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 6000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국민투표법 · L001723.A115.P2 · 벌금 (필수, 법원)
 def A115.P2 : SanctionB :=
@@ -4772,7 +4764,8 @@ def A115.P2 : SanctionB :=
     --| 부과 요건: 위반행위 (c 는 단체등 k 의 업무에 관한 위반행위(제94조제1항 등 열거 조문))
     trigger := fun w x => (∃ c k : Entity, («위반행위» w c k))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000)))] }
 
 --| 국민투표법 · L001723 · 간주 «공정국민투표지원단 및 사이버공정국민투표지원단»
 def A6.P3 : Deeming :=

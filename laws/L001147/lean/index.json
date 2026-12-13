@@ -3,49 +3,46 @@
   {
    "article": "L001147.A1",
    "human": {
-    "end": 154,
+    "end": 155,
     "file": "laws/L001147/lean/human.lean",
-    "start": 144
+    "start": 145
    },
    "name": "Lawlean.Sym.L001147.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 145,
+    "end": 146,
     "file": "laws/L001147/lean/pure.lean",
-    "start": 140
+    "start": 141
    }
   },
   {
    "article": "L001147.A3",
-   "fixes": {
-    "auto_declared": 1
-   },
    "human": {
-    "end": 166,
+    "end": 167,
     "file": "laws/L001147/lean/human.lean",
-    "start": 156
+    "start": 157
    },
    "name": "Lawlean.Sym.L001147.A3.N2",
    "norm_id": "A3.N2",
    "pure": {
-    "end": 152,
+    "end": 153,
     "file": "laws/L001147/lean/pure.lean",
-    "start": 147
+    "start": 148
    }
   },
   {
    "article": "L001147.A3",
    "human": {
-    "end": 247,
+    "end": 249,
     "file": "laws/L001147/lean/human.lean",
-    "start": 239
+    "start": 240
    },
    "name": "Lawlean.Sym.L001147.A3.P3",
    "norm_id": "A3.P3",
    "pure": {
-    "end": 201,
+    "end": 203,
     "file": "laws/L001147/lean/pure.lean",
-    "start": 196
+    "start": 197
    }
   },
   {
@@ -55,16 +52,16 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 257,
+    "end": 260,
     "file": "laws/L001147/lean/human.lean",
-    "start": 249
+    "start": 251
    },
    "name": "Lawlean.Sym.L001147.A4.P1",
    "norm_id": "A4.P1",
    "pure": {
-    "end": 208,
+    "end": 211,
     "file": "laws/L001147/lean/pure.lean",
-    "start": 203
+    "start": 205
    }
   },
   {
@@ -74,16 +71,16 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 267,
+    "end": 271,
     "file": "laws/L001147/lean/human.lean",
-    "start": 259
+    "start": 262
    },
    "name": "Lawlean.Sym.L001147.A4.P2",
    "norm_id": "A4.P2",
    "pure": {
-    "end": 215,
+    "end": 219,
     "file": "laws/L001147/lean/pure.lean",
-    "start": 210
+    "start": 213
    }
   },
   {
@@ -93,16 +90,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 178,
+    "end": 179,
     "file": "laws/L001147/lean/human.lean",
-    "start": 168
+    "start": 169
    },
    "name": "Lawlean.Sym.L001147.A4_2.N1",
    "norm_id": "A4_2.N1",
    "pure": {
-    "end": 159,
+    "end": 160,
     "file": "laws/L001147/lean/pure.lean",
-    "start": 154
+    "start": 155
    }
   },
   {
@@ -111,46 +108,46 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 190,
+    "end": 191,
     "file": "laws/L001147/lean/human.lean",
-    "start": 180
+    "start": 181
    },
    "name": "Lawlean.Sym.L001147.A4_2.N2",
    "norm_id": "A4_2.N2",
    "pure": {
-    "end": 166,
+    "end": 167,
     "file": "laws/L001147/lean/pure.lean",
-    "start": 161
+    "start": 162
    }
   },
   {
    "article": "L001147.A4_2",
    "human": {
-    "end": 202,
+    "end": 203,
     "file": "laws/L001147/lean/human.lean",
-    "start": 192
+    "start": 193
    },
    "name": "Lawlean.Sym.L001147.A4_2.N3",
    "norm_id": "A4_2.N3",
    "pure": {
-    "end": 173,
+    "end": 174,
     "file": "laws/L001147/lean/pure.lean",
-    "start": 168
+    "start": 169
    }
   },
   {
    "article": "L001147.A5",
    "human": {
-    "end": 214,
+    "end": 215,
     "file": "laws/L001147/lean/human.lean",
-    "start": 204
+    "start": 205
    },
    "name": "Lawlean.Sym.L001147.A5.N1",
    "norm_id": "A5.N1",
    "pure": {
-    "end": 180,
+    "end": 181,
     "file": "laws/L001147/lean/pure.lean",
-    "start": 175
+    "start": 176
    }
   },
   {
@@ -159,16 +156,16 @@
     "auto_declared": 2
    },
    "human": {
-    "end": 225,
+    "end": 226,
     "file": "laws/L001147/lean/human.lean",
-    "start": 216
+    "start": 217
    },
    "name": "Lawlean.Sym.L001147.A7.N1",
    "norm_id": "A7.N1",
    "pure": {
-    "end": 187,
+    "end": 188,
     "file": "laws/L001147/lean/pure.lean",
-    "start": 182
+    "start": 183
    }
   },
   {
@@ -177,74 +174,476 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 237,
+    "end": 238,
     "file": "laws/L001147/lean/human.lean",
-    "start": 227
+    "start": 228
    },
    "name": "Lawlean.Sym.L001147.A7.N2",
    "norm_id": "A7.N2",
    "pure": {
-    "end": 194,
+    "end": 195,
     "file": "laws/L001147/lean/pure.lean",
-    "start": 189
+    "start": 190
    }
   },
   {
    "article": "L001147.A2",
    "human": {
-    "end": 130,
+    "end": 131,
     "file": "laws/L001147/lean/human.lean",
-    "start": 128
+    "start": 129
    },
    "name": "Lawlean.Sym.L001147.밀항",
    "pure": {
-    "end": 129,
+    "end": 130,
     "file": "laws/L001147/lean/pure.lean",
-    "start": 128
+    "start": 129
    }
   },
   {
    "article": "L001147.A2",
    "human": {
-    "end": 134,
+    "end": 135,
     "file": "laws/L001147/lean/human.lean",
-    "start": 132
+    "start": 133
    },
    "name": "Lawlean.Sym.L001147.이선이기",
    "pure": {
-    "end": 132,
+    "end": 133,
     "file": "laws/L001147/lean/pure.lean",
-    "start": 131
+    "start": 132
    }
   },
   {
    "article": "L001147.A3",
    "human": {
-    "end": 138,
+    "end": 139,
     "file": "laws/L001147/lean/human.lean",
-    "start": 136
+    "start": 137
    },
    "name": "Lawlean.Sym.L001147.제3조죄",
    "pure": {
-    "end": 135,
+    "end": 136,
     "file": "laws/L001147/lean/pure.lean",
-    "start": 134
+    "start": 135
    }
   },
   {
    "article": "L001147.A4",
    "human": {
-    "end": 142,
+    "end": 143,
     "file": "laws/L001147/lean/human.lean",
-    "start": 140
+    "start": 141
    },
    "name": "Lawlean.Sym.L001147.제4조죄",
    "pure": {
-    "end": 138,
+    "end": 139,
     "file": "laws/L001147/lean/pure.lean",
-    "start": 137
+    "start": 138
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "□행위": {
+   "decl": "19 19",
+   "uses": [
+    "A3.N2 cond 152 165"
+   ]
+  },
+  "가액": {
+   "decl": "89 89",
+   "uses": [
+    "A4_2.N3 cond 173 201"
+   ]
+  },
+  "가중형": {
+   "decl": "99 99",
+   "uses": [
+    "A5.N1 act 181 215"
+   ]
+  },
+  "관할": {
+   "decl": "107 107",
+   "uses": []
+  },
+  "관할외국인관서": {
+   "decl": "123 123",
+   "uses": [
+    "A7.N1 act 188 226",
+    "A7.N2 cond 194 236"
+   ]
+  },
+  "국민": {
+   "decl": "21 21",
+   "uses": [
+    "A1.N1 subject 144 151"
+   ]
+  },
+  "기관": {
+   "decl": "29 29",
+   "uses": []
+  },
+  "대상": {
+   "uses": [
+    "A4.P1 trigger 208 257",
+    "A4.P2 trigger 216 268",
+    "A7.N1 act 188 226"
+   ]
+  },
+  "도구": {
+   "decl": "81 81",
+   "uses": [
+    "A4_2.N1 cond 159 177"
+   ]
+  },
+  "도항": {
+   "decl": "25 25",
+   "uses": []
+  },
+  "도항또는국경통과": {
+   "decl": "37 37",
+   "uses": [
+    "밀항 - 130 131"
+   ]
+  },
+  "도항방지목적": {
+   "decl": "27 27",
+   "uses": []
+  },
+  "따름": {
+   "decl": "10 10",
+   "uses": [
+    "A7.N2 act 195 238"
+   ]
+  },
+  "몰수": {
+   "decl": "73 73",
+   "uses": [
+    "A4_2.N1 act 160 179",
+    "A4_2.N2 act 167 191"
+   ]
+  },
+  "몰수불가": {
+   "decl": "91 91",
+   "uses": [
+    "A4_2.N3 cond 173 201"
+   ]
+  },
+  "무단이탈또는미귀환": {
+   "decl": "41 41",
+   "uses": [
+    "이선이기 - 133 135"
+   ]
+  },
+  "미수범": {
+   "decl": "49 49",
+   "uses": []
+  },
+  "미수범도": {
+   "decl": "61 61",
+   "uses": [
+    "A3.N2 act 153 167"
+   ]
+  },
+  "밀항": {
+   "decl": "129 130",
+   "uses": [
+    "제3조죄 - 136 139"
+   ]
+  },
+  "받음": {
+   "decl": "87 87",
+   "uses": [
+    "A4_2.N2 cond 166 189"
+   ]
+  },
+  "벌금": {
+   "decl": "47 47",
+   "uses": []
+  },
+  "벌금형": {
+   "decl": "57 57",
+   "uses": []
+  },
+  "범인": {
+   "decl": "71 71",
+   "uses": []
+  },
+  "범인/1": {
+   "decl": "11 11",
+   "uses": [
+    "A4_2.N1 subject 158 175",
+    "A4_2.N2 subject 165 187"
+   ]
+  },
+  "범인이외소유아님": {
+   "decl": "83 83",
+   "uses": [
+    "A4_2.N1 cond 159 177"
+   ]
+  },
+  "범죄": {
+   "decl": "69 69",
+   "uses": [
+    "A4_2.N1 cond 159 177"
+   ]
+  },
+  "보수": {
+   "decl": "85 85",
+   "uses": [
+    "A4_2.N2 cond 166 189"
+   ]
+  },
+  "사건": {
+   "decl": "109 109",
+   "uses": []
+  },
+  "사기": {
+   "decl": "105 105",
+   "uses": []
+  },
+  "사람": {
+   "decl": "93 93",
+   "uses": [
+    "A3.N2 subject 151 163",
+    "A3.P3 subject 199 244",
+    "A4.P1 subject 207 255",
+    "A4.P2 subject 215 266",
+    "A5.N1 subject 179 211"
+   ]
+  },
+  "사법경찰관": {
+   "decl": "111 111",
+   "uses": []
+  },
+  "사법경찰관리": {
+   "decl": "113 113",
+   "uses": [
+    "A7.N1 subject 186 222"
+   ]
+  },
+  "상대방": {
+   "uses": [
+    "A7.N1 act 188 226"
+   ]
+  },
+  "상습범": {
+   "uses": [
+    "A5.N1 cond 180 213"
+   ]
+  },
+  "선박": {
+   "decl": "31 31",
+   "uses": []
+  },
+  "선장": {
+   "decl": "33 33",
+   "uses": []
+  },
+  "소": {
+   "decl": "77 77",
+   "uses": []
+  },
+  "수사": {
+   "decl": "117 117",
+   "uses": []
+  },
+  "수사기관": {
+   "decl": "115 115",
+   "uses": [
+    "A7.N2 subject 193 234"
+   ]
+  },
+  "알선": {
+   "decl": "65 65",
+   "uses": []
+  },
+  "알선/1": {
+   "decl": "12 12",
+   "uses": [
+    "A4.P1 subject 207 255",
+    "A4.P1 trigger 208 257",
+    "A4.P2 trigger 216 268",
+    "제4조죄 - 139 143"
+   ]
+  },
+  "영리목적": {
+   "decl": "67 67",
+   "uses": [
+    "A4.P2 trigger 216 268"
+   ]
+  },
+  "영리목적/1": {
+   "decl": "13 13",
+   "uses": [
+    "A4.P2 subject 215 266"
+   ]
+  },
+  "예비": {
+   "decl": "51 51",
+   "uses": [
+    "A3.P3 trigger 200 246"
+   ]
+  },
+  "외국인": {
+   "decl": "103 103",
+   "uses": []
+  },
+  "위반사건": {
+   "decl": "119 119",
+   "uses": [
+    "A7.N1 cond 187 224",
+    "A7.N2 cond 194 236"
+   ]
+  },
+  "위반수사": {
+   "decl": "121 121",
+   "uses": [
+    "A7.N1 cond 187 224",
+    "A7.N2 cond 194 236"
+   ]
+  },
+  "음모": {
+   "decl": "53 53",
+   "uses": [
+    "A3.P3 trigger 200 246"
+   ]
+  },
+  "이기": {
+   "decl": "14 14",
+   "uses": [
+    "제3조죄 - 136 139"
+   ]
+  },
+  "이선": {
+   "decl": "15 15",
+   "uses": [
+    "제3조죄 - 136 139"
+   ]
+  },
+  "이선이기": {
+   "decl": "132 134",
+   "uses": []
+  },
+  "자료제출요구": {
+   "decl": "127 127",
+   "uses": [
+    "A7.N2 cond 194 236",
+    "A7.N2 act 195 238"
+   ]
+  },
+  "적법절차": {
+   "decl": "23 23",
+   "uses": []
+  },
+  "정한형": {
+   "decl": "101 101",
+   "uses": [
+    "A5.N1 act 181 215"
+   ]
+  },
+  "제3조제1항행위": {
+   "decl": "19 19",
+   "uses": [
+    "A3.N2 cond 152 165"
+   ]
+  },
+  "제3조죄": {
+   "decl": "135 138",
+   "uses": [
+    "A5.N1 cond 180 213"
+   ]
+  },
+  "제4조죄": {
+   "decl": "138 142",
+   "uses": [
+    "A5.N1 cond 180 213"
+   ]
+  },
+  "제공되었다": {
+   "decl": "79 79",
+   "uses": [
+    "A4_2.N1 cond 159 177"
+   ]
+  },
+  "죄범": {
+   "decl": "97 97",
+   "uses": [
+    "A5.N1 cond 180 213"
+   ]
+  },
+  "지체없이": {
+   "decl": "16 16",
+   "uses": [
+    "A7.N1 act 188 226"
+   ]
+  },
+  "징역": {
+   "decl": "45 45",
+   "uses": []
+  },
+  "징역형": {
+   "decl": "55 55",
+   "uses": [
+    "A3.P3 capOk 201 247"
+   ]
+  },
+  "책임자지정시간": {
+   "decl": "43 43",
+   "uses": []
+  },
+  "처벌": {
+   "decl": "59 59",
+   "uses": [
+    "A3.N2 act 153 167"
+   ]
+  },
+  "추징": {
+   "decl": "75 75",
+   "uses": [
+    "A4_2.N3 act 174 203"
+   ]
+  },
+  "출국증명": {
+   "decl": "39 39",
+   "uses": []
+  },
+  "출입국자료": {
+   "decl": "125 125",
+   "uses": [
+    "A7.N2 cond 194 236"
+   ]
+  },
+  "통보": {
+   "decl": "17 17",
+   "uses": [
+    "A7.N1 act 188 226"
+   ]
+  },
+  "항공기": {
+   "decl": "35 35",
+   "uses": []
+  },
+  "행위": {
+   "decl": "63 63",
+   "uses": [
+    "A4.P1 trigger 208 257",
+    "A4.P2 trigger 216 268"
+   ]
+  },
+  "행위자": {
+   "uses": [
+    "A4.P1 trigger 208 257",
+    "A4.P2 trigger 216 268",
+    "A7.N1 act 188 226",
+    "밀항 - 130 131",
+    "이선이기 - 133 135"
+   ]
+  },
+  "형": {
+   "decl": "95 95",
+   "uses": []
+  }
+ }
 }

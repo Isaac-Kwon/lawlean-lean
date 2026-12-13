@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L002028
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
 opaque «건의/1» : World → Entity → Prop
 opaque «결정/2» : World → Entity → Entity → Prop
@@ -68,6 +66,11 @@ opaque «호선/1» : World → Entity → Prop
 opaque «환수/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «횟수» : World → Entity → Entity → Prop
 opaque «희망» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «구금□» : Quantity.Value → World → Entity → Prop
+opaque «재심의기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «재직기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «주주» : World → Entity → Entity → Prop
 
@@ -373,10 +376,6 @@ opaque «보상받지못함» : World → Entity → Prop
 
 opaque «해직됨» : World → Entity → Entity → Prop
 
-opaque «재직기간1년이상» : World → Entity → Prop
-
-opaque «구금30일이상» : World → Entity → Prop
-
 opaque «기부됨» : World → Entity → Prop
 
 opaque «재원일부지원» : World → Entity → Entity → Prop
@@ -422,8 +421,6 @@ opaque «재심의신청» : World → Entity → Entity → Prop
 opaque «이의있음» : World → Entity → Entity → Prop
 
 opaque «결정서송달받음» : World → Entity → Entity → Prop
-
-opaque «준용60일» : World → Entity → Prop
 
 opaque «청구» : World → Entity → Prop
 
@@ -575,8 +572,6 @@ opaque «보상금받게함» : World → Entity → Entity → Prop
 
 opaque «미수범처벌» : World → Entity → Prop
 
-opaque «제25조위반» : World → Entity → Prop
-
 --| 민주화운동 관련자 명예회복 및 보상 등에 관한 법률 · L002028.A2.I1 · 정의 «민주화운동»
 def «민주화운동» : World → Entity → Prop :=
   fun w x => ((«활동» w x) ∧ («항거» w x))
@@ -700,7 +695,7 @@ def A5.N5 : NormB (Entity × Entity) :=
     --| 조건: 위원회 (x 는 민주화운동관련자명예회복및보상심의위원회 (국무총리 소속, 이하 위원회))
     cond := fun w (x, e) => (∃ y : Entity, («위원회» w y))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 임기 (x 의 임기 (기간 e 로서 2년))
-    act := fun w (x, e) => (∃ e «기간'» : Entity, ((«임기» w e x) ∧ (∃ auto1 : Entity, ((«2년» w auto1) ∧ («기간/2» w e auto1))))) }
+    act := fun w (x, e) => (∃ e «기간'» : Entity, ((«임기» w e x) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 2 })) ∧ («기간/2» w e auto1))))) }
 
 --| 민주화운동 관련자 명예회복 및 보상 등에 관한 법률 · L002028.A5.P3 · 규범 N6 (permission)
 def A5.N6 : NormB (Entity × Entity) :=
@@ -805,7 +800,7 @@ def A5_4.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 권고사항 (c 는 사건 e 의 권고사항)
     cond := fun w (x, c, e, f) => («권고사항» w c e)
     --| 행위: 이행여부설명 (사건 e 는 권고내용 c 의 이행 여부를 위원회에 문서로 설명하는 행위), 위원회 (x 는 민주화운동관련자명예회복및보상심의위원회 (국무총리 소속, 이하 위원회)), 3개월이내 (3개월 이내에)
-    act := fun w (x, c, e, f) => (∃ f : Entity, ((«이행여부설명» w f c x) ∧ Sym.«행위자» w f x ∧ (∃ auto5 : Entity, ((«위원회» w auto5) ∧ Sym.«상대방» w f auto5)) ∧ (Sym.evaluative2 "3개월 이내에" "L002028.A5_4.P3" w e f))) }
+    act := fun w (x, c, e, f) => (∃ f : Entity, ((«이행여부설명» w f c x) ∧ Sym.«행위자» w f x ∧ (∃ auto5 : Entity, ((«위원회» w auto5) ∧ Sym.«상대방» w f auto5)) ∧ (Quantity.span .le ({ months := 3 }) w e f))) }
 
 --| 민주화운동 관련자 명예회복 및 보상 등에 관한 법률 · L002028.A5_4.P3 · 규범 N4 (obligation)
 --| N3 의 '이 경우' 를 미이행 조건으로 해석
@@ -983,7 +978,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 민주화운동관련자명예회복및보상심의위원회 (국무총리 소속, 이하 위원회))
     subject := fun w (e, x, y) => («위원회» w x)
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 구금됨 (x 는 사유 y(민주화운동) 로 30일 이상 구금되었다), 구금30일이상 (x 는 30일 이상 구금되었다), 상이입음 (x 는 민주화운동과 관련하여 상이를 입은 사람), 보상받지못함 (x 는 제7조제1항제2호나목에 따른 보상을 받지 못하였다), 해직됨 (x 는 민주화운동을 이유로 해직되었다), 재직기간1년이상 (x 의 재직기간이 1년 이상이다)
-    cond := fun w (e, x, y) => (((«사람» w y) ∧ (∃ d : Entity, ((«구금됨» w y d) ∧ («구금30일이상» w y)))) ∨ (∃ d : Entity, ((«상이입음/2» w y d) ∧ («보상받지못함» w y))) ∨ (∃ d : Entity, ((«해직됨» w y d) ∧ («재직기간1년이상» w y))))
+    cond := fun w (e, x, y) => (((«사람» w y) ∧ (∃ d : Entity, ((«구금됨» w y d) ∧ («구금□» (.bound .ge (.period { days := 30 })) w y)))) ∨ (∃ d : Entity, ((«상이입음/2» w y d) ∧ («보상받지못함» w y))) ∨ (∃ d : Entity, ((«해직됨» w y d) ∧ («재직기간□» (.bound .ge (.period { years := 1 })) w y))))
     --| 행위: 지급 (사건 e 에서 행위자가 상대방에게 대상을 한꺼번에 지급함), 지원금 (x 는 생활을 보조하기 위한 지원금)
     act := fun w (e, x, y) => (∃ e2 c : Entity, ((«지급/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c ∧ («지원금» w c) ∧ Sym.«상대방» w e2 y)) }
 
@@ -1047,7 +1042,7 @@ def A12.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 위원회결정 (x 는 위원회의 보상금등 지급·불지급 결정), 결정 (x 는 결정), 결정서정본 (x 는 보상금등 지급 결정의 결정서 정본), 신청인 (y 는 사건 i 의 신청인)
     cond := fun w (x, d, e, y) => ((«위원회결정» w d) ∧ («결정/2» w e x) ∧ Sym.«대상» w e d ∧ («결정서정본» w d) ∧ («신청인» w y d))
     --| 행위: 송달 (x 는 송달), 기한내 (사건 a 에서 사건 e 까지 기한 이내에 이루어짐)
-    act := fun w (x, d, e, y) => (∃ s : Entity, ((«송달» w s) ∧ Sym.«행위자» w s x ∧ Sym.«상대방» w s y ∧ Sym.«대상» w s d ∧ (∃ auto10 : Entity, ((«30일» w auto10) ∧ («기한내/3» w e s auto10))))) }
+    act := fun w (x, d, e, y) => (∃ s : Entity, ((«송달» w s) ∧ Sym.«행위자» w s x ∧ Sym.«상대방» w s y ∧ Sym.«대상» w s d ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { days := 30 })) ∧ («기한내/3» w e s auto10))))) }
 
 --| 민주화운동 관련자 명예회복 및 보상 등에 관한 법률 · L002028.A13.P1 · 규범 N1 (permission)
 --| 위원회 b 는 ∃ b. 위원회(b) 로 묶음; 관련자 또는 유족 주체는 정의어 참조
@@ -1059,7 +1054,7 @@ def A13.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 위원회결정 (x 는 위원회의 보상금등 지급·불지급 결정), 이의있음 (x 가 위원회 결정 k 에 대하여 이의가 있다), 결정서송달받음 (x 가 결정 k 의 결정서를 송달받았다), 송달 (x 는 송달)
     cond := fun w (x, k, a, e) => ((«위원회결정» w k) ∧ («이의있음» w x k) ∧ («결정서송달받음» w x k) ∧ («송달» w a) ∧ Sym.«대상» w a k)
     --| 행위: 재심의신청 (사건 e 는 x 가 결정 사항 k 에 대해 위원회에 재심의를 신청하는 행위), 재심의기한30일 (사건 a(송달)로부터 사건 e(신청)까지 30일 이내)
-    act := fun w (x, k, a, e) => (∃ b : Entity, (∃ e : Entity, ((«재심의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e k ∧ (Sym.timely "30일 이내" "L002028.A13.P1" w a e)))) }
+    act := fun w (x, k, a, e) => (∃ b : Entity, (∃ e : Entity, ((«재심의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e k ∧ («재심의기한□» (.period { days := 30 }) w a e)))) }
 
 --| 민주화운동 관련자 명예회복 및 보상 등에 관한 법률 · L002028.A14.P1 · 규범 N1 (obligation)
 --| 첨부와 청구를 하나의 사건으로 묶음; 원문상 동의서 첨부가 청구의 수단
@@ -1287,11 +1282,12 @@ def A26.N2 : NormB (Entity) :=
 def A26.P3 : SanctionB :=
   { src := "L002028.A26.P3", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 제25조위반 (x 는 제25조(관련자 지원단체 조직의 제한)를 위반하였다)
-    subject := fun w x => («제25조위반» w x)
+    subject := fun w x => («□위반» (.ref "L002028.A25") w x)
     --| 부과 요건: 제25조위반 (x 는 제25조(관련자 지원단체 조직의 제한)를 위반하였다)
-    trigger := fun w x => («제25조위반» w x)
+    trigger := fun w x => («□위반» (.ref "L002028.A25") w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 민주화운동 관련자 명예회복 및 보상 등에 관한 법률 · L002028 · 간주 «재판상 화해 성립»
 def A18.P2 : Deeming :=

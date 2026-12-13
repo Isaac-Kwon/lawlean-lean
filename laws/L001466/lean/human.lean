@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001466
 open Lawlean Lawlean.Sym
 
-opaque «3개월내» : World → Entity → Prop
-opaque «60개월» : World → Entity → Prop
 opaque «가공» : World → Entity → Entity → Prop
 opaque «감정/2» : World → Entity → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
@@ -23,8 +21,6 @@ opaque «관리업무» : World → Entity → Prop
 opaque «관리운영업무/1» : World → Entity → Prop
 opaque «관세등면제/1» : World → Entity → Prop
 opaque «관세법적용/1» : World → Entity → Prop
-opaque «관세법제157조» : World → Entity → Prop
-opaque «관세법제247조제2항대상» : World → Entity → Prop
 opaque «관세법준용대상» : World → Entity → Prop
 opaque «관세청장» : World → Entity → Prop
 opaque «국내외가격차상당율» : World → Entity → Prop
@@ -113,9 +109,6 @@ opaque «재생에너지이용촉진/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «적재/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제10조의2» : World → Entity → Prop
-opaque «제1항본문에따른» : World → Entity → Prop
-opaque «제8조제2항» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조건부가/1» : World → Entity → Prop
 opaque «지가상승분기부/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -144,6 +137,14 @@ opaque «행정청» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «효율적» : World → Entity → Prop
+
+opaque «□감면» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□대상» : Quantity.Value → World → Entity → Prop
+opaque «□본문에따른» : Quantity.Value → World → Entity → Prop
+opaque «□전량국외반출조건반입» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□지역» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+opaque «제출일로부터□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «지정운영» : World → Entity → Entity → Prop
 
@@ -229,8 +230,6 @@ opaque «결정» : World → Entity → Prop
 
 opaque «예정지역» : World → Entity → Prop
 
-opaque «제5조제1호지역» : World → Entity → Prop
-
 opaque «중앙행정기관장또는시도지사» : World → Entity → Prop
 
 opaque «위치경계면적변경» : World → Entity → Prop
@@ -246,8 +245,6 @@ opaque «지정하지아니하기결정» : World → Entity → Prop
 opaque «경미사항» : World → Entity → Prop
 def «경미사항».delegated : Delegated Unit :=
   { src := "L001466.A7.P6", instrument := "대통령령", what := "면적의 일부 변경 등 경미한 사항의 범위" }
-
-opaque «제4조제3항본문준용배제» : World → Entity → Prop
 
 opaque «사업활동지원» : World → Entity → Entity → Prop
 
@@ -358,8 +355,6 @@ def «양도기간».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "입입계약 미체결 시 토지 또는 공장등을 양도하여야 하는 기간" }
 
 opaque «양도금액» : World → Entity → Entity → Prop
-
-opaque «제26조제1항취득» : World → Entity → Entity → Prop
 
 opaque «입주계약필요사항» : World → Entity → Prop
 def «입주계약필요사항».delegated : Delegated Unit :=
@@ -476,8 +471,6 @@ opaque «외국인투자지역입주» : World → Entity → Prop
 opaque «임대료감면» : World → Entity → Entity → Entity → Prop
 
 opaque «추가감면대상» : World → Entity → Prop
-
-opaque «제1항감면» : World → Entity → Entity → Prop
 
 opaque «독촉» : World → Entity → Entity → Prop
 
@@ -645,8 +638,6 @@ opaque «그대로반출» : World → Entity → Entity → Prop
 
 opaque «내국물품반입확인» : World → Entity → Prop
 
-opaque «제10조의2전량국외반출조건반입» : World → Entity → Entity → Prop
-
 opaque «수출신고수리자료제출» : World → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
@@ -716,8 +707,6 @@ opaque «보관» : World → Entity → Entity → Prop
 opaque «보관기간» : World → Entity → Prop
 def «보관기간».delegated : Delegated Unit :=
   { src := "L001466.A31.P3", instrument := "대통령령", what := "반출목록신고서 제출일로부터 5년 이내 범위의 보관 기간" }
-
-opaque «제출일로부터5년이내» : World → Entity → Entity → Prop
 
 opaque «수입제한물품» : World → Entity → Prop
 
@@ -1195,12 +1184,6 @@ opaque «교사» : World → Entity → Entity → Prop
 
 opaque «방조» : World → Entity → Entity → Prop
 
-opaque «제56조행위» : World → Entity → Prop
-
-opaque «제57조행위» : World → Entity → Prop
-
-opaque «제59조행위» : World → Entity → Prop
-
 opaque «정범준처벌» : World → Entity → Entity → Prop
 
 opaque «예비목적» : World → Entity → Entity → Prop
@@ -1240,8 +1223,6 @@ opaque «정지하지아니함» : World → Entity → Entity → Prop
 opaque «범인» : World → Entity → Entity → Prop
 
 opaque «특수가공» : World → Entity → Prop
-
-opaque «제56조죄» : World → Entity → Prop
 
 opaque «범죄사용물» : World → Entity → Entity → Prop
 
@@ -1369,7 +1350,7 @@ def «국외반출신고자» : World → Entity → Prop :=
 
 --| 자유무역지역의 지정 및 운영에 관한 법률 · L001466.A65.P1 · 정의 «밀수품»
 def «밀수품» : World → Entity → Prop :=
-  fun w i => (∃ j : Entity, (((«제56조행위» w j) ∧ Sym.«대상» w j i) ∨ (∃ j : Entity, (((«제57조행위» w j) ∧ Sym.«대상» w j i) ∨ (∃ j : Entity, ((«제59조행위» w j) ∧ Sym.«대상» w j i))))))
+  fun w i => (∃ j : Entity, (((«□행위» (.ref "L001466.A56") w j) ∧ Sym.«대상» w j i) ∨ (∃ j : Entity, (((«□행위» (.ref "L001466.A57") w j) ∧ Sym.«대상» w j i) ∨ (∃ j : Entity, ((«□행위» (.ref "L001466.A59") w j) ∧ Sym.«대상» w j i))))))
 
 --| 자유무역지역의 지정 및 운영에 관한 법률 · L001466.A1 · 규범 N1 (constitutive)
 --| 법 자체가 행위자, 목적 조항의 선언적 서술
@@ -1689,7 +1670,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, y, e) => («산업통상부장관» w x)
     --| 조건: 제5조제1호지역 (x 는 제5조제1호 각 목에 해당하는 지역(그 예정지 포함))
-    cond := fun w (x, y, e) => ((«제5조제1호지역» w y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)
+    cond := fun w (x, y, e) => ((«□지역» (.ref "L001466.A5.I1") w y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)
     --| 행위: 지정 (x 가 대상 y 를 자유무역지역으로 지정한다)
     act := fun w (x, y, e) => (∃ e : Entity, ((«지정» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -1908,7 +1889,7 @@ def A11.N8 : NormB (Entity × Entity) :=
     --| 조건: 토지또는공장등취득 (x 가 자유무역지역의 토지 또는 공장등 y 를 취득함), 사용가능기간개시 (토지 또는 공장등 y 의 사용 가능 기간이 사건 e 로 개시됨)
     cond := fun w (x, y) => ((«토지또는공장등취득» w x y) ∨ («사용가능기간개시» w x y))
     --| 행위: 입주계약 (x 는 관리권자와 체결한 입주에 관한 계약(변경계약 포함))
-    act := fun w (x, y) => (∃ e : Entity, ((«체결» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«입주계약» w auto10) ∧ Sym.«내용» w e auto10)) ∧ («3개월내» w e)))
+    act := fun w (x, y) => (∃ e : Entity, ((«체결» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«입주계약» w auto10) ∧ Sym.«내용» w e auto10)) ∧ (Quantity.denotes w e (.bound .le (.period { months := 3 })))))
     --| 면제: 사전협의기간 (x 는 제4항 세관장과의 사전 협의를 위한 기간 (3개월 산정에서 제외))
     exempt := fun w (x, y) => («사전협의기간» w y) }
 
@@ -2197,7 +2178,7 @@ def A20.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리권자 (자유무역지역의 구분별 관리권자)
     subject := fun w (x, y, i) => ((«관리권자» w x) ∨ («지방자치단체장» w x))
     --| 조건: 외국인투자기업 (x 는 외국인투자기업 (외국인투자 촉진법 제2조제1항제6호의 기업으로, 외국인투자가 제한되지 않는 업종을 경영하는 기업)), 추가감면대상 (x 는 조세특례제한법 제121조의2제1항제1호의 신성장동력산업 기술을 수반하는 사업을 하는 외국인투자기업), 제1항감면 (x 가 y 에 대해 제1항에 따른 감면을 이미 한 상태)
-    cond := fun w (x, y, i) => ((«외국인투자기업» w y) ∧ («추가감면대상» w y) ∧ («제1항감면» w x y))
+    cond := fun w (x, y, i) => ((«외국인투자기업» w y) ∧ («추가감면대상» w y) ∧ («□감면» (.ref "L001466.A20.P1") w x y))
     --| 행위: 임대료감면 (관리권자 또는 지방자치단체의 장 x 가 기업 y 에 대해 토지등 i 의 임대료를 감면하는 행위)
     act := fun w (x, y, i) => («임대료감면» w x y i) }
 
@@ -2362,7 +2343,7 @@ def A26_3.N3 : NormB (Entity) :=
     --| 조건: 가산금징수기간 (p 는 가산금을 징수하는 기간)
     cond := fun w p => («가산금징수기간» w p)
     --| 행위: 초과 (p 의 기간이 기준 c 를 초과함)
-    act := fun w p => ¬ (∃ auto17 : Entity, ((«60개월» w auto17) ∧ («초과» w p auto17))) }
+    act := fun w p => ¬ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.period { months := 60 })) ∧ («초과» w p auto17))) }
 
 --| 자유무역지역의 지정 및 운영에 관한 법률 · L001466.A26_3.P3 · 규범 N4 (declaration)
 --| 독촉 절차 선행 조건(병렬 1/2)
@@ -2508,7 +2489,7 @@ def A28_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 효율관리필요 (x 가 자유무역지역 c 를 효율적으로 관리하기 위하여 필요한 경우)
     cond := fun w (x, c) => (Sym.evaluative2 "효율적으로 관리하기 위하여 필요한 경우" "L001466.A28_2.P2" w x c)
     --| 행위: 공고 (사건 e 는 입주관리 요령 c 를 공고하는 것), 입주관리요령 (x 는 입주관리 요령), 업무포함요령 (요령 c 가 제8조제2항 각 호의 업무를 포함함)
-    act := fun w (x, c) => (∃ e : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («입주관리요령» w c) ∧ (∃ auto18 : Entity, ((«제8조제2항» w auto18) ∧ («업무포함요령» w c auto18))))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («입주관리요령» w c) ∧ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.ref "L001466.A8.P2")) ∧ («업무포함요령» w c auto18))))) }
 
 --| 자유무역지역의 지정 및 운영에 관한 법률 · L001466.A28_2.P2 · 규범 N4 (obligation)
 --| 「또한 같다」 는 변경 시 N3 과 동일한 절차 준용으로 읽음
@@ -2615,7 +2596,7 @@ def A29.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, e) => («자» w x)
     --| 조건: 제10조의2전량국외반출조건반입 (제10조의2 단서에 따라 전량 국외반출을 조건으로 반입한 원재료 또는 그 제조·가공물 i 를 행위자 x 가 보유함)
-    cond := fun w (x, i, e) => («제10조의2전량국외반출조건반입» w x i)
+    cond := fun w (x, i, e) => («□전량국외반출조건반입» (.ref "L001466.A10_2") w x i)
     --| 행위: 관세영역반출 (사건 e 로 개체 i 가 관세영역으로 반출됨)
     act := fun w (x, i, e) => (∃ e : Entity, ((«관세영역반출» w e i) ∧ Sym.«행위자» w e x)) }
 
@@ -2665,7 +2646,7 @@ def A30.N2 : NormB (Entity × Entity) :=
     --| 주체: 세관장 (x 는 세관장)
     subject := fun w (x, k) => («세관장» w x)
     --| 조건: 신고 (x 는 신고 (행정기관에 대한 신고 행위))
-    cond := fun w (x, k) => ((«신고» w k) ∧ («제1항본문에따른» w k))
+    cond := fun w (x, k) => ((«신고» w k) ∧ («□본문에따른» (.ref "L001466.A30.P1") w k))
     --| 행위: 수리 (사건 e 는 신고 k 를 수리하는 사건), 적합 (x 는 이 법에 적합한 신고)
     act := fun w (x, k) => (∃ e : Entity, ((«수리» w e k) ∧ Sym.«행위자» w e x ∧ («적합» w k))) }
 
@@ -2716,7 +2697,7 @@ def A31.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 반출목록신고서 (x 는 관세청장이 정하는 내국물품 반출목록신고서이다), 제출 (사건 e 로 서류 d 를 세관장에게 제출한다)
     cond := fun w (x, s, d, t, e) => ((«반출목록신고서» w s) ∧ («제출» w e s))
     --| 행위: 내국물품반입증명서류 (x 는 내국물품으로 반입된 사실을 증명하는 서류(내국물품 확인서, 세금계산서 등)이다), 보관 (사건 e 로 서류 d 를 보관한다), 보관기간, 제출일로부터5년이내 (기간 d 가 신고 제출일 t 로부터 5년 이내이다)
-    act := fun w (x, s, d, t, e) => (∃ e2 : Entity, (∃ d : Entity, ((«내국물품반입증명서류» w d) ∧ («보관» w e2 d) ∧ («보관기간» w d) ∧ («제출일로부터5년이내» w d t)))) }
+    act := fun w (x, s, d, t, e) => (∃ e2 : Entity, (∃ d : Entity, ((«내국물품반입증명서류» w d) ∧ («보관» w e2 d) ∧ («보관기간» w d) ∧ («제출일로부터□» (.bound .le (.period { years := 5 })) w d t)))) }
 
 --| 자유무역지역의 지정 및 운영에 관한 법률 · L001466.A32.P1 · 규범 N1 (obligation)
 --| 반입·반출 주체 x 는 자유무역지역 반입·반출자, 조건의 '물품' 은 정의어 아님
@@ -2786,7 +2767,7 @@ def A34.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 입주기업체 (x 는 입주기업체 (제10조제1항제1호~제5호 및 제2항의 입주 자격을 갖추고 제11조에 따라 입주계약을 체결한 자))
     subject := fun w (x, i, e) => («입주기업체» w x)
     --| 조건: 외국물품등 (x 는 외국물품등), 관세영역반출 (사건 e 로 개체 i 가 관세영역으로 반출됨)
-    cond := fun w (x, i, e) => ((«외국물품등» w i) ∧ («가공» w x i) ∧ («관세영역반출» w x i) ∧ ¬ (∃ b : Entity, ((«제10조의2» w b) ∧ (∃ d : Entity, ((«단서에따른입주기업체» w d) ∧ Sym.«행위자» w d x)))))
+    cond := fun w (x, i, e) => ((«외국물품등» w i) ∧ («가공» w x i) ∧ («관세영역반출» w x i) ∧ ¬ (∃ b : Entity, ((Quantity.denotes w b (.ref "L001466.A10_2")) ∧ (∃ d : Entity, ((«단서에따른입주기업체» w d) ∧ Sym.«행위자» w d x)))))
     --| 행위: 신고 (x 는 신고 (행정기관에 대한 신고 행위)), 세관장 (x 는 세관장), 역외작업 (x 는 입주기업체가 외국물품등을 관세영역에서 가공 또는 보수하는 작업 (역외작업)), 반출장소 (x 는 반출장소)
     act := fun w (x, i, e) => (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto27 : Entity, ((«세관장» w auto27) ∧ Sym.«상대방» w e auto27)) ∧ (∃ auto28 : Entity, ((«역외작업» w auto28) ∧ Sym.«대상» w e auto28)) ∧ (∃ auto29 : Entity, ((«반출장소» w auto29) ∧ Sym.«내용» w e auto29)))) }
 
@@ -2896,7 +2877,7 @@ def A37.N2 : NormB (Entity) :=
     --| 조건: 반출신고 (x 는 역외작업 물품의 반출신고)
     cond := fun w x => («반출신고» w x)
     --| 행위: 준용 (규정 y 를 이 상황에 맞게 준용 적용)
-    act := fun w x => (∃ y : Entity, ((«준용» w x y) ∧ («관세법제157조» w y))) }
+    act := fun w x => (∃ y : Entity, ((«준용» w x y) ∧ (Quantity.denotes w y (.ref "L001556.A157")))) }
 
 --| 자유무역지역의 지정 및 운영에 관한 법률 · L001466.A37.P2 · 규범 N3 (declaration)
 --| 치환 규칙(보세구역→자유무역지역 등)은 issues
@@ -3591,7 +3572,7 @@ def A62.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, e, k) => («사람» w x)
     --| 조건: 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐)), 제56조행위 (k 는 제56조 제41조제1항 위반 행위(물품 반입·반출)), 제57조행위 (k 는 제57조가 정하는 위반 행위), 제59조행위 (k 는 제59조가 정하는 위반 행위(국외 반출 조건 불구비)), 정황인지 (a 는 사건 e 의 정황을 알고 있는 사건 a (x 의 인식)), 교사 (e 는 사건 k(위반행위)를 교사한 사건), 방조 (e 는 사건 k(위반행위)를 방조한 사건)
-    cond := fun w (x, e, k) => ((«행위» w k) ∧ ((«제56조행위» w k) ∨ («제57조행위» w k) ∨ («제59조행위» w k)) ∧ («정황인지» w x k) ∧ ((«교사» w e k) ∨ («방조» w e k)) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, e, k) => ((«행위» w k) ∧ ((«□행위» (.ref "L001466.A56") w k) ∨ («□행위» (.ref "L001466.A57") w k) ∨ («□행위» (.ref "L001466.A59") w k)) ∧ («정황인지» w x k) ∧ ((«교사» w e k) ∨ («방조» w e k)) ∧ Sym.«행위자» w e x)
     --| 행위: 정범준처벌 (x 는 정범에 준하여 처벌받는다 (사건 k 기준))
     act := fun w (x, e, k) => («정범준처벌» w x k) }
 
@@ -3603,7 +3584,7 @@ def A62.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, e, k) => («사람» w x)
     --| 조건: 제56조행위 (k 는 제56조 제41조제1항 위반 행위(물품 반입·반출)), 제57조행위 (k 는 제57조가 정하는 위반 행위), 제59조행위 (k 는 제59조가 정하는 위반 행위(국외 반출 조건 불구비)), 예비목적 (e 는 x 가 죄 k 를 범할 목적으로 한 예비 행위), 미수 (x 는 죄 k 의 미수범 (형법 제25조 미수범 준용))
-    cond := fun w (x, e, k) => ((((«제56조행위» w k) ∨ («제57조행위» w k) ∨ («제59조행위» w k)) ∧ («예비목적» w e k) ∧ Sym.«행위자» w e x) ∨ (((«제56조행위» w k) ∨ («제57조행위» w k) ∨ («제59조행위» w k)) ∧ («미수» w x k)))
+    cond := fun w (x, e, k) => ((((«□행위» (.ref "L001466.A56") w k) ∨ («□행위» (.ref "L001466.A57") w k) ∨ («□행위» (.ref "L001466.A59") w k)) ∧ («예비목적» w e k) ∧ Sym.«행위자» w e x) ∨ (((«□행위» (.ref "L001466.A56") w k) ∨ («□행위» (.ref "L001466.A57") w k) ∨ («□행위» (.ref "L001466.A59") w k)) ∧ («미수» w x k)))
     --| 행위: 본죄준처벌 (x 는 본죄(죄 k)에 준하여 처벌받는다)
     act := fun w (x, e, k) => («본죄준처벌» w x k) }
 
@@ -3955,7 +3936,8 @@ def A59 : SanctionB :=
     --| 부과 요건: 반출실행 (x 가 사건 e 로 국외 반출을 실행함), 국외반출 (e 는 물품을 국외로 반출하는 사건), 반출요건 (c 는 자 x 가 국외 반출에 대해 법령상 요구되는 허가·승인·추천·증명 또는 그 밖의 조건), 요건구비 (x 가 요건 c 를 구비함), 부정구비 (x 가 요건 c 를 부정한 방법으로 구비함)
     trigger := fun w x => (∃ e c : Entity, ((«반출실행/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto35 : Entity, ((«국외반출/1» w auto35) ∧ Sym.«대상» w e auto35)) ∧ («반출요건» w c x) ∧ (¬ («요건구비» w x c) ∨ («부정구비» w x c))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 자유무역지역의 지정 및 운영에 관한 법률 · L001466 · 형벌 (필수, 법원)
 def A65.P1 : SanctionB :=
@@ -4006,7 +3988,7 @@ def A32.P1.deem : Deeming :=
 def A36.P2.deem : Deeming :=
   { src := "L001466.A36.P2"
     --| 간주 대상: 보세구역 (x 는 관세법상 보세구역)
-    who := fun w x => (∃ y : Entity, ((«보세구역» w y) ∧ («관세법제247조제2항대상» w y)))
+    who := fun w x => (∃ y : Entity, ((«보세구역» w y) ∧ («□대상» (.ref "L001556.A247.P2") w y)))
     scopeUids := ["L001556.A247.P2"] }
 
 --| 자유무역지역의 지정 및 운영에 관한 법률 · L001466 · 간주 «매각요청물품»

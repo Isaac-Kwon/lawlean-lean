@@ -139,6 +139,9 @@ opaque «혼합의무관리정보» : World → Entity → Prop
 opaque «혼합의무이행실적» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
 
+opaque «□기관» : Quantity.Value → World → Entity → Prop
+opaque «전년대비증가□산정» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «소» : World → Entity → Prop
@@ -591,8 +594,6 @@ opaque «공고총용량결정» : World → Entity → Entity → Prop
 
 opaque «공고총용량고려사항» : World → Entity → Entity → Prop
 
-opaque «전년대비증가5년산정» : World → Entity → Entity → Prop
-
 opaque «계약결과수요경쟁률고려» : World → Entity → Entity → Prop
 
 opaque «자원안보» : World → Entity → Prop
@@ -999,8 +1000,6 @@ opaque «재생에너지설비설치자» : World → Entity → Prop
 
 opaque «재생에너지설비사용자» : World → Entity → Prop
 
-opaque «제11조제1항기관» : World → Entity → Prop
-
 opaque «통계작성업무위탁» : World → Entity → Entity → Prop
 
 opaque «전문기관» : World → Entity → Prop
@@ -1315,7 +1314,7 @@ def «주차장설치운영자» : World → Entity → Prop :=
 
 --| 신에너지 및 재생에너지 개발ㆍ이용ㆍ보급 촉진법 · L000299.A25.P1 · 정의 «정보제공자»
 def «정보제공자» : World → Entity → Prop :=
-  fun w x => ((«재생에너지설비생산자» w x) ∨ («재생에너지설비설치자» w x) ∨ («재생에너지설비사용자» w x) ∨ («제11조제1항기관» w x))
+  fun w x => ((«재생에너지설비생산자» w x) ∨ («재생에너지설비설치자» w x) ∨ («재생에너지설비사용자» w x) ∨ («□기관» (.ref "L000299.A11.P1") w x))
 
 --| 신에너지 및 재생에너지 개발ㆍ이용ㆍ보급 촉진법 · L000299.A2.I4 · 정의 «재생에너지발전사업»
 def «재생에너지발전사업» : World → Entity → Prop :=
@@ -2144,7 +2143,7 @@ def A12_14.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공고총용량고려사항 (c 는 공고 총용량 결정 시 고려하는 사항 k 의 하나이다), 계약시장제도 (x 는 계약시장제도)
     cond := fun w (x, e, k) => ((«공고총용량고려사항» w k x) ∧ («계약시장제도» w e))
     --| 행위: 공고총용량결정 (사건 e 에서 주체 x 가 계약시장제도로 도입할 재생에너지 설비의 총용량과 에너지원별 용량을 정하여 공고함), 전년대비증가5년산정 (사건 e 에서 공고 총용량이 전년 대비 증가하도록 5년 단위로 전망치를 산정함), 계약결과수요경쟁률고려 (사건 e 에서 최근 계약 결과, 계약 수요 및 경쟁률 등을 고려하여 공고 총용량을 정함)
-    act := fun w (x, e, k) => (∃ c : Entity, ((«공고총용량결정» w e x) ∧ Sym.«내용» w e c ∧ («전년대비증가5년산정» w e x) ∧ («계약결과수요경쟁률고려» w e x))) }
+    act := fun w (x, e, k) => (∃ c : Entity, ((«공고총용량결정» w e x) ∧ Sym.«내용» w e c ∧ («전년대비증가□산정» (.period { years := 5 }) w e x) ∧ («계약결과수요경쟁률고려» w e x))) }
 
 --| 신에너지 및 재생에너지 개발ㆍ이용ㆍ보급 촉진법 · L000299.A12_14.P3 · 규범 N8 (permission)
 --| 고시 조건은 고시 바에 따름 — 고시 술어는 생략 가능
@@ -3242,7 +3241,7 @@ def A30_4.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 고시설비 (x 는 기후에너지환경부장관이 정하여 고시한 재생에너지 설비)
     cond := fun w (x, s, k) => («고시설비» w s)
     --| 행위: 사후관리실시 (사건 e 에서 시공자 x 가 설비 y 에 대해 연 1회 이상 사후관리를 실시함), 연1회이상 (연 1회 이상)
-    act := fun w (x, s, k) => (∃ e : Entity, ((«사후관리실시/3» w e x s) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (OT.evaluative "연 1회 이상" "L000299.A30_4.P3" w e))) }
+    act := fun w (x, s, k) => (∃ e : Entity, ((«사후관리실시/3» w e x s) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 신에너지 및 재생에너지 개발ㆍ이용ㆍ보급 촉진법 · L000299.A30_4.P4 · 규범 N5 (obligation)
 def A30_4.N5 : NormB (Entity × Entity × Entity) :=
@@ -3368,7 +3367,8 @@ def A34.N1 : SanctionB :=
     --| 부과 요건: 발전차액지급인지 (x 는 부정지원 사실을 알면서 발전차액을 지급한 자)
     trigger := fun w x => («발전차액지급인지» w x)
     capOk := fun w x m => (True → m * 1 ≤ 3 * «지원금액» w x)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 }))), ("형벌", (.bound .le (.times (mkRat 3 1))))] }
 
 --| 신에너지 및 재생에너지 개발ㆍ이용ㆍ보급 촉진법 · L000299.A34.P2 · 형벌 (필수, 법원)
 def A34.N2 : SanctionB :=
@@ -3378,7 +3378,8 @@ def A34.N2 : SanctionB :=
     --| 부과 요건: 공급인증서발급인지 (x 는 부정발급 사실을 알면서 공급인증서를 발급한 자)
     trigger := fun w x => («공급인증서발급인지» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 신에너지 및 재생에너지 개발ㆍ이용ㆍ보급 촉진법 · L000299.A35.P1 · 과태료 (필수, 기후에너지환경부장관)
 def A35.P1 : SanctionB :=

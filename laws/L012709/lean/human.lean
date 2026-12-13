@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012709
 open Lawlean Lawlean.Sym
 
-opaque «6개월이내» : World → Entity → Prop
-opaque «7일전까지» : World → Entity → Entity → Prop
 opaque «ot» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «갱신허가/1» : World → Entity → Prop
@@ -123,6 +121,9 @@ opaque «해양수산부령서류» : World → Entity → Prop
 opaque «행정재정지원/1» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
+
+opaque «□전까지» : Quantity.Value → World → Entity → Entity → Prop
+opaque «채용일□경과» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «생명재산보호» : World → Entity → Prop
 
@@ -697,8 +698,6 @@ def «해양수산부령기간».delegated : Delegated Unit :=
   { src := "L012709.A27.P1", instrument := "해양수산부령", what := "고용관리대장 보관 기간" }
 
 opaque «평가» : World → Entity → Entity → Prop
-
-opaque «채용일1년경과» : World → Entity → Entity → Prop
 
 opaque «종사» : World → Entity → Entity → Prop
 
@@ -1513,7 +1512,7 @@ def A12_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 점검 (x 가 y 를 점검한다 (사건 개체 e 가 아니라 개체 y 대상)), 점검자 (y 는 점검을 하는 사람 x 의 점검자)
     cond := fun w (x, y, k, e) => ((«점검» w e x) ∧ («점검자» w y x))
     --| 행위: 점검계획 (c 는 점검자·일시·이유·내용이 포함된 점검계획), 통보 (사건 e 가 신고내용을 관계 중앙행정기관의 장에 통보하는 행위)
-    act := fun w (x, y, k, e) => (∃ c : Entity, ((«점검계획/1» w c) ∧ Sym.«내용» w c k ∧ («통보/1» w c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («7일전까지» w c e)))
+    act := fun w (x, y, k, e) => (∃ c : Entity, ((«점검계획/1» w c) ∧ Sym.«내용» w c k ∧ («통보/1» w c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («□전까지» (.period { days := 7 }) w c e)))
     --| 면제: 점검통보생략 (통보 절차를 생략할 수 있는 사정 (긴급 또는 증거인멸로 목적달성 곤란))
     exempt := fun w (x, y, k, e) => («점검통보생략» w e) }
 
@@ -1722,7 +1721,7 @@ def A18.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 전문기관 (x 는 해양수산부장관이 지정한 전문기관), 지정 (x 는 해양수산부장관의 지정 행위), 심사대행기관 (x 는 제1항에 따라 지정된 전문기관 (심사대행기관)), 위반사유 (x 가 사유 y 에 해당 (I1~I5 중 하나))
     cond := fun w (x, b, e, k) => ((«전문기관» w b) ∧ («지정» w b) ∧ («심사대행기관» w b) ∧ (∃ j : Entity, («위반사유» w b j)))
     --| 행위: 지정취소 (사건 e 는 개체 y 의 지정을 취소하는 처분), 업무정지 (사건 e 는 개체 y 의 업무를 6개월 이내 기간 정지하는 처분), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, b, e, k) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b)) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («기간» w k) ∧ («6개월이내» w k))))
+    act := fun w (x, b, e, k) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b)) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («기간» w k) ∧ (Quantity.denotes w k (.bound .le (.period { months := 6 }))))))
     --| 면제: 위반사유 (x 가 사유 y 에 해당 (I1~I5 중 하나))
     exempt := fun w (x, b, e, k) => ¬ (∃ j : Entity, («위반사유» w b j)) }
 
@@ -2025,7 +2024,7 @@ def A27.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해상특수경비업자 (x 는 해상특수경비업자)
     subject := fun w (x, i, a) => («해상특수경비업자» w x)
     --| 조건: 해상특수경비원 (x 는 무기를 휴대한 해상특수경비원), 고용 (x 는 고용계약), 채용일1년경과 (사건 e 가 채용일부터 1년마다 도래함)
-    cond := fun w (x, i, a) => ((«해상특수경비원» w i) ∧ («고용/2» w x i) ∧ («채용일1년경과» w a i))
+    cond := fun w (x, i, a) => ((«해상특수경비원» w i) ∧ («고용/2» w x i) ∧ («채용일□경과» (.period { years := 1 }) w a i))
     --| 행위: 평가 (e 는 사건 x 가 y 에 대해 자격기준 및 직무수행능력을 평가하는 행위)
     act := fun w (x, i, a) => (∃ e : Entity, ((«평가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«대상» w e a)) }
 

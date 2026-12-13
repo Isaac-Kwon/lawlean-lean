@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013012
 open Lawlean Lawlean.Sym
 
-opaque «2000만원» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «공고» : World → Entity → Prop
 opaque «내부규정» : World → Entity → Prop
@@ -867,8 +865,9 @@ def A25 : SanctionB :=
     subject := fun w x => (∀ x : Entity, ((«사람» w x) → («사람» w x)))
     --| 부과 요건: 위반 (x 는 제21조를 위반한 행위(사건)이다), 누설행위 (e 는 사람 x 가 직무상 알게 된 비밀을 누설한 사건이다)
     trigger := fun w x => (∃ e : Entity, ((«위반» w e) ∧ («누설행위» w e x)))
-    capOk := fun w x m => ((∃ f : Entity, ((«징역» w f) ∧ (∃ auto6 : Entity, ((«2년» w auto6) ∧ («징역기간상한» w f auto6))))) → m ≤ 0) ∧ ((∃ f : Entity, ((«벌금» w f) ∧ (∃ auto7 : Entity, ((«2000만원» w auto7) ∧ («벌금금액상한» w f auto7))))) → m ≤ 0)
-    violates := [] }
+    capOk := fun w x m => ((∃ f : Entity, ((«징역» w f) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 2 })) ∧ («징역기간상한» w f auto6))))) → m ≤ 0) ∧ ((∃ f : Entity, ((«벌금» w f) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.money 20000000)) ∧ («벌금금액상한» w f auto7))))) → m ≤ 0)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한ㆍ아프리카재단법 · L013012.A26.P1 · 과태료 (필수, 외교부장관)
 def A26.P1 : SanctionB :=
@@ -878,7 +877,8 @@ def A26.P1 : SanctionB :=
     --| 부과 요건: 재단위반명칭사용 (x 는 제22조를 위반하여 재단 명칭 또는 유사 명칭을 사용한 자)
     trigger := fun w x => («재단위반명칭사용» w x)
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 한ㆍ아프리카재단법 · L013012.A24 · 간주 «공무원»
 def A24 : Deeming :=

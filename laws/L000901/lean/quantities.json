@@ -1,0 +1,35 @@
+{
+ "counts": {
+  "ordinal": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항에따름",
+   "owner": "A8.N2",
+   "src": "L000901.A8.P2",
+   "status": "typed",
+   "stem": "□에따름",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000901.A8.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A23_3.N3",
+   "src": "L000901.A23_3.P3",
+   "status": "ordinal"
+  }
+ ]
+}

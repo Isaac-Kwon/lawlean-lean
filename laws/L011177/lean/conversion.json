@@ -1,8 +1,60 @@
 {
  "entries": [
   {
-   "ident": "T45manwonmiman",
-   "term": "<<45만원미만>>"
+   "ident": "QGyeoljeonggigan",
+   "term": "<<□결정기간>>"
+  },
+  {
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
+  },
+  {
+   "ident": "QGigannae",
+   "term": "<<□기간내>>"
+  },
+  {
+   "ident": "QDanseogyeongu",
+   "term": "<<□단서경우>>"
+  },
+  {
+   "ident": "QDanseobateunja",
+   "term": "<<□단서받은자>>"
+  },
+  {
+   "ident": "QDose",
+   "term": "<<□도세>>"
+  },
+  {
+   "ident": "QBeopjeonggiil",
+   "term": "<<□법정기일>>"
+  },
+  {
+   "ident": "QBonmunjeokyong",
+   "term": "<<□본문적용>>"
+  },
+  {
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QSayuhaedang",
+   "term": "<<□사유해당>>"
+  },
+  {
+   "ident": "QOesahang",
+   "term": "<<□외사항>>"
+  },
+  {
+   "ident": "QJaryo",
+   "term": "<<□자료>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QTeukrye",
+   "term": "<<□특례>>"
   },
   {
    "ident": "Gadongjeongji",
@@ -69,12 +121,8 @@
    "term": "<<가산세위임사항>>"
   },
   {
-   "ident": "Gasanseyul20peosenteu",
-   "term": "<<가산세율20퍼센트>>"
-  },
-  {
-   "ident": "Gasanseyul40peosenteu",
-   "term": "<<가산세율40퍼센트>>"
+   "ident": "GasanseyulQ",
+   "term": "<<가산세율□>>"
   },
   {
    "ident": "Gajok",
@@ -277,8 +325,8 @@
    "term": "<<결정통지/2>>"
   },
   {
-   "ident": "Gyeoljeongtongji90ilinae",
-   "term": "<<결정통지90일이내>>"
+   "ident": "GyeoljeongtongjiQ",
+   "term": "<<결정통지□>>"
   },
   {
    "ident": "Gyeoljeongtongjibateum",
@@ -933,8 +981,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan5nyeon",
-   "term": "<<기간5년>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigangyeonggwa",
@@ -993,12 +1041,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan14ilinae",
-   "term": "<<기한14일이내>>"
-  },
-  {
-   "ident": "Gihan2gaewol",
-   "term": "<<기한2개월>>"
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
   },
   {
    "ident": "Gihanyeonjangsayu",
@@ -1105,8 +1149,8 @@
    "term": "<<납세고지서별세목별세액>>"
   },
   {
-   "ident": "Napsegojiseoseaek45manwonmiman",
-   "term": "<<납세고지서세액45만원미만>>"
+   "ident": "NapsegojiseoseaekQ",
+   "term": "<<납세고지서세액□>>"
   },
   {
    "ident": "Napsegwanriin",
@@ -1973,8 +2017,8 @@
    "term": "<<부과가산세>>"
   },
   {
-   "ident": "Bugwagigan60gaewol",
-   "term": "<<부과기간60개월>>"
+   "ident": "BugwagiganQ",
+   "term": "<<부과기간□>>"
   },
   {
    "ident": "Bugwagijun",
@@ -2815,6 +2859,10 @@
   {
    "ident": "Sincheonggeumaekmiman",
    "term": "<<신청금액미만>>"
+  },
+  {
+   "ident": "SincheonggihanQ",
+   "term": "<<신청기한□>>"
   },
   {
    "ident": "Sincheongbateum",
@@ -3685,12 +3733,12 @@
    "term": "<<재조사예외사유>>"
   },
   {
-   "ident": "Jaejosahugyeoljeongtongji90il",
-   "term": "<<재조사후결정통지90일>>"
+   "ident": "JaejosahugyeoljeongtongjiQ",
+   "term": "<<재조사후결정통지□>>"
   },
   {
-   "ident": "Jaejosahucheobungyeolgwatongji90il",
-   "term": "<<재조사후처분결과통지90일>>"
+   "ident": "JaejosahucheobungyeolgwatongjiQ",
+   "term": "<<재조사후처분결과통지□>>"
   },
   {
    "ident": "Jeodanggwon",
@@ -3889,22 +3937,6 @@
    "term": "<<정함/1>>"
   },
   {
-   "ident": "Je128jojaryo",
-   "term": "<<제128조자료>>"
-  },
-  {
-   "ident": "Je1hangdanseogyeongu",
-   "term": "<<제1항단서경우>>"
-  },
-  {
-   "ident": "Je1hangdanseobateunja",
-   "term": "<<제1항단서받은자>>"
-  },
-  {
-   "ident": "Je1hangbonmunjeokyong",
-   "term": "<<제1항본문적용>>"
-  },
-  {
    "ident": "Je2chanapseuimu",
    "term": "<<제2차납세의무>>"
   },
@@ -3921,64 +3953,8 @@
    "term": "<<제2차납세한도>>"
   },
   {
-   "ident": "Je2hangdose",
-   "term": "<<제2항도세>>"
-  },
-  {
-   "ident": "Je33johaedang",
-   "term": "<<제33조해당>>"
-  },
-  {
-   "ident": "Je38jogigannae",
-   "term": "<<제38조기간내>>"
-  },
-  {
    "ident": "Je3hogasansejeokyong",
    "term": "<<제3호가산세적용>>"
-  },
-  {
-   "ident": "Je42joje1hanggyeongu",
-   "term": "<<제42조제1항경우>>"
-  },
-  {
-   "ident": "Je60joje6hangjeokyong",
-   "term": "<<제60조제6항적용>>"
-  },
-  {
-   "ident": "Je62jojeokyong",
-   "term": "<<제62조적용>>"
-  },
-  {
-   "ident": "Je71jo1hang3hobeopjeonggiil",
-   "term": "<<제71조1항3호법정기일>>"
-  },
-  {
-   "ident": "Je73jojeokyong",
-   "term": "<<제73조적용>>"
-  },
-  {
-   "ident": "Je74jodambouseon",
-   "term": "<<제74조담보우선>>"
-  },
-  {
-   "ident": "Je82joje2hangsayu",
-   "term": "<<제82조제2항사유>>"
-  },
-  {
-   "ident": "Je82joje2hangsayuhaedang",
-   "term": "<<제82조제2항사유해당>>"
-  },
-  {
-   "ident": "Je85jooesahang",
-   "term": "<<제85조외사항>>"
-  },
-  {
-   "ident": "Je8joteukrye",
-   "term": "<<제8조특례>>"
-  },
-  {
-   "ident": "Je96jogyeoljeonggigan",
-   "term": "<<제96조결정기간>>"
   },
   {
    "ident": "Jegong",
@@ -4215,10 +4191,6 @@
   {
    "ident": "Junyong1",
    "term": "<<준용/1>>"
-  },
-  {
-   "ident": "JunyongJe1hangbuteoje4hang",
-   "term": "<<준용_제1항부터제4항>>"
   },
   {
    "ident": "Junyongdaesang",
@@ -5265,8 +5237,8 @@
    "term": "<<한도>>"
   },
   {
-   "ident": "Hando75peosenteu",
-   "term": "<<한도75퍼센트>>"
+   "ident": "HandoQ",
+   "term": "<<한도□>>"
   },
   {
    "ident": "Handosanchul",
@@ -5457,8 +5429,8 @@
    "term": "<<환급대상>>"
   },
   {
-   "ident": "HwangeupbangsikJe60jo",
-   "term": "<<환급방식_제60조>>"
+   "ident": "HwangeupbangsikQ",
+   "term": "<<환급방식_□>>"
   },
   {
    "ident": "Hwangeupiyulgigan",

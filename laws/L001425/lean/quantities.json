@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_denotes": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5일",
+   "owner": "A4.N3",
+   "src": "L001425.A4.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 5,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

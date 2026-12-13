@@ -45,11 +45,6 @@ opaque «자금» : World → Entity → Prop
 opaque «재원/1» : World → Entity → Prop
 opaque «재원조성/1» : World → Entity → Prop
 opaque «저소음운항/1» : World → Entity → Prop
-opaque «제1항에따른자금» : World → Entity → Prop
-opaque «제1호내지제5호해당» : World → Entity → Prop
-opaque «제23조제1항제1호재원» : World → Entity → Prop
-opaque «제23조제1항제2호재원» : World → Entity → Prop
-opaque «제6호해당» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
 opaque «중기계획/1» : World → Entity → Prop
 opaque «지원» : World → Entity → Prop
@@ -64,6 +59,12 @@ opaque «통지/1» : World → Entity → Prop
 opaque «특별자치도지사» : World → Entity → Prop
 opaque «포함/1» : World → Entity → Prop
 opaque «항공안전법상항공기» : World → Entity → Prop
+
+opaque «□내지□해당» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□에따른자금» : Quantity.Value → World → Entity → Prop
+opaque «□재원» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «매수기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «공항소음방지» : World → Entity → Prop
 
@@ -1087,7 +1088,7 @@ def A12.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => (∃ d : Entity, ((«매수» w d) ∧ Sym.«행위자» w d x ∧ Sym.«대상» w d i))
     --| 행위: 재원 (r 는 대책 k 에 드는 재원)
-    act := fun w (x, i) => (∃ r : Entity, ((«재원/1» w r) ∧ («사용» w x r) ∧ ((«제23조제1항제1호재원» w r) ∨ («제23조제1항제2호재원» w r)))) }
+    act := fun w (x, i) => (∃ r : Entity, ((«재원/1» w r) ∧ («사용» w x r) ∧ ((«□재원» (.ref "L011171.A23.P1.I1") w r) ∨ («□재원» (.ref "L011171.A23.P1.I2") w r)))) }
 
 --| 공항소음 방지 및 소음대책지역 지원에 관한 법률 · L011171.A13.P1 · 규범 N1 (obligation)
 --| 주체 선택적 표현. 매수예상가격 산정은 대통령령으로 위임되어 있음
@@ -1110,7 +1111,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 매수대상토지 (제5조제1항 제1종·제2종 구역 또는 국토교통부령 제3종 구역에 있는 토지), 매수대상토지통보 (e 는 토지 c 가 매수대상토지인지 여부와 매수예상가격을 매수청구인에게 통보하는 사건)
     cond := fun w (x, t, i) => ((«매수대상토지» w i) ∧ («매수대상토지통보» w t i))
     --| 행위: 매수완료 (e 는 사건 으로 토지 c 를 매수함), 매수기한3년 (통보일부터 3년 이내에)
-    act := fun w (x, t, i) => (∃ e : Entity, ((«매수완료» w e i) ∧ Sym.«행위자» w e x ∧ (Sym.timely "통보일부터 3년 이내에" "" w t e))) }
+    act := fun w (x, t, i) => (∃ e : Entity, ((«매수완료» w e i) ∧ Sym.«행위자» w e x ∧ («매수기한□» (.period { years := 3 }) w t e))) }
 
 --| 공항소음 방지 및 소음대책지역 지원에 관한 법률 · L011171.A13.P3 · 규범 N3 (constitutive)
 def A13.N3 : NormB (Entity × Entity) :=
@@ -1421,7 +1422,7 @@ def A21.N1 : NormB (Entity × Entity) :=
     --| 행위: 지정 (x 가 y 를 지정한다 (지정권자의 지정)), 시행 (x 가 주민지원사업 k 를 시행)
     act := fun w (x, y) => (∀ z : Entity, ((«시행자자격» w z) → ((«지정» w x z) → («시행» w z y))))
     --| 면제: 공동시행 (x 가 y 와 공동으로 시행)
-    exempt := fun w (x, y) => (∃ z : Entity, ((«제6호해당» w z) ∧ ¬ (∃ w' : Entity, ((«제1호내지제5호해당» w w') ∧ ¬ («공동시행» w z w'))))) }
+    exempt := fun w (x, y) => (∃ z : Entity, ((«□해당» (.ref "L011171.A21.P1.I6") w z) ∧ ¬ (∃ w' : Entity, ((«□내지□해당» (.ref "L011171.A21.P1.I1") (.ref "L011171.A21.P1.I5") w w') ∧ ¬ («공동시행» w z w'))))) }
 
 --| 공항소음 방지 및 소음대책지역 지원에 관한 법률 · L011171.A22.P1 · 규범 N1 (constitutive)
 --| 주체 시설관리자/사업시행자는 선택적(any_of) — 원문상 각자 또는 한 명인지 불분명, 확인 필요
@@ -1467,7 +1468,7 @@ def A23.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시설관리자 (x 는 시설관리자), 사업시행자 (x 는 사업시행자)
     subject := fun w (x, i, p) => ((«시설관리자» w x) ∨ («사업시행자» w x))
     --| 조건: -
-    cond := fun w (x, i, p) => ((«자금» w i) ∧ (∃ b : Entity, ((«제1항에따른자금» w b) ∧ («동일자금» w i b))))
+    cond := fun w (x, i, p) => ((«자금» w i) ∧ (∃ b : Entity, ((«□에따른자금» (.ref "L011171.A23.P1") w b) ∧ («동일자금» w i b))))
     --| 행위: 사용자금 (사건 e 로 자금 i 를 사업 p 에 사용한다), 사업대상 (사용 가능한 사업 (공항소음대책사업 또는 주민지원사업 등)), 대통령령사항
     act := fun w (x, i, p) => (∃ e : Entity, ((«사용자금/3» w e i p) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ ((«사업대상» w p) ∨ («대통령령사항» w p)))) }
 

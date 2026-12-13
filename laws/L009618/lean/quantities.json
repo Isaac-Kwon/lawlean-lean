@@ -1,0 +1,63 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 1,
+  "typed_span": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "3년경과",
+   "owner": "A2_2.N2",
+   "src": "L009618.A2_2.P2",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "5월이내",
+   "owner": "A11.N1",
+   "src": "L009618.A11",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 5,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "5월경과",
+   "owner": "A17.N1",
+   "src": "L009618.A17.P1",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "months": 5,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

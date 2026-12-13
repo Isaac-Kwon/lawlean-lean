@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014069
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «갱신/1» : World → Entity → Prop
 opaque «권한표시» : World → Entity → Entity → Prop
 opaque «노력/1» : World → Entity → Prop
@@ -36,6 +35,8 @@ opaque «촉진목적» : World → Entity → Prop
 opaque «추진/1» : World → Entity → Prop
 opaque «통지사건/1» : World → Entity → Prop
 opaque «협회또는전담기관감독필요» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -226,8 +227,6 @@ opaque «불공정계약강요» : World → Entity → Entity → Prop
 opaque «부당이득취득» : World → Entity → Entity → Prop
 
 opaque «시정요청» : World → Entity → Entity → Entity → Prop
-
-opaque «제1항위반» : World → Entity → Prop
 
 opaque «불공정사례» : World → Entity → Prop
 
@@ -573,7 +572,7 @@ def A6.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w i => («신고수리됨» w i)
     --| 행위: 유효기간 (신고 c 의 유효기간)
-    act := fun w i => (∃ auto3 : Entity, ((«3년» w auto3) ∧ («유효기간» w i auto3))) }
+    act := fun w i => (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 3 })) ∧ («유효기간» w i auto3))) }
 
 --| 연구산업진흥법 · L014069.A6.P5 · 규범 N6 (obligation)
 def A6.N6 : NormB (Entity × Entity) :=
@@ -735,7 +734,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, c) => («장관» w x)
     --| 조건: 계약체결자 (x 는 연구사업자와 계약을 체결하는 자), 제1항위반 (x 는 제1항을 위반한 계약체결자)
-    cond := fun w (x, y, c) => ((«계약체결자» w y) ∧ («제1항위반» w y))
+    cond := fun w (x, y, c) => ((«계약체결자» w y) ∧ («□위반» (.ref "L014069.A11.P1") w y))
     --| 행위: 시정요청 (사건 e 에서 장관 x 가 기관장 y 에게 조치 c 를 요청한다)
     act := fun w (x, y, c) => (∃ e : Entity, («시정요청/4» w e x y c)) }
 

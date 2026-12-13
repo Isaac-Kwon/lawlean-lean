@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014781
 open Lawlean Lawlean.Sym
 
-opaque T5peosenteumanjeom : World → Entity → Prop
 opaque Gajeom1 : World → Entity → Prop
 opaque Gammyeon1 : World → Entity → Prop
 opaque Gammyeondaesang1 : World → Entity → Prop
@@ -18,6 +17,8 @@ opaque Witak : World → Entity → Prop
 opaque Jeongbojegongsangdam1 : World → Entity → Prop
 opaque Jiwon1 : World → Entity → Prop
 opaque Jinryo1 : World → Entity → Prop
+
+opaque QManjeom : Quantity.Value → World → Entity → Prop
 
 opaque Samang : World → Entity → Prop
 
@@ -224,7 +225,7 @@ def A8.N2 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y, e, c) => (Chwieopjiwonsilsigigwan w x)
     cond := fun w (x, y, e, c) => (∃ e0 : Entity, ((Chaeyongsiheom w y) ∧ Sym.Actor w e0 x ∧ Sym.Object w e0 y ∧ (∃ z : Entity, ((Eungsi w z y) ∧ (Saengjonjangbyeong w z)))))
-    act := fun w (x, y, e, c) => (∃ z : Entity, (∃ e c : Entity, ((Gajeom1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e z ∧ Sym.Content w e c ∧ (∃ auto5 : Entity, ((T5peosenteumanjeom w auto5) ∧ (Suryang w c auto5)))))) }
+    act := fun w (x, y, e, c) => (∃ z : Entity, (∃ e c : Entity, ((Gajeom1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e z ∧ Sym.Content w e c ∧ (∃ auto5 : Entity, ((QManjeom (.ratio (mkRat 5 100)) w auto5) ∧ (Suryang w c auto5)))))) }
 
 def A8.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L014781.A8.P4"

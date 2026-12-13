@@ -597,6 +597,7 @@ def A20.P1 : SanctionB :=
     --| 부과 요건: 위반 (x 가 의무 i 를 위반함)
     trigger := fun w x => (∃ e : Entity, («위반» w x e))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L009594

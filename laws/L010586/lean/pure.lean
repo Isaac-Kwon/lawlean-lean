@@ -23,7 +23,6 @@ opaque Daeriin1 : World → Entity → Prop
 opaque Daehanminguk : World → Entity → Prop
 opaque Deungrokjeunggyobu1 : World → Entity → Prop
 opaque Deungrokhanja2 : World → Entity → Entity → Prop
-opaque Maenyeon1hoeisang : World → Entity → Prop
 opaque Miseongnyeon : World → Entity → Prop
 opaque Baepo1 : World → Entity → Prop
 opaque Byeongyeonghagojahada : World → Entity → Entity → Prop
@@ -47,7 +46,6 @@ opaque Iyongjaseolmyeong1 : World → Entity → Prop
 opaque Inteonetgesi1 : World → Entity → Prop
 opaque Ja : World → Entity → Prop
 opaque Jakseong1 : World → Entity → Prop
-opaque Je1hanggakhohaedang : World → Entity → Prop
 opaque Jegongttoneunnuseol4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Junsu3 : World → Entity → Entity → Entity → Prop
 opaque Junggaesamusoanbogiswiungot1 : World → Entity → Prop
@@ -59,6 +57,9 @@ opaque Haengjeongcheobun : World → Entity → Prop
 opaque Haengjeongcheong : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
 opaque Hyeopjoeungdap1 : World → Entity → Prop
+
+opaque QQHaedang : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque QGakhohaedang : Quantity.Value → World → Entity → Prop
 
 opaque Geonjeonhanjidogwanri : World → Entity → Prop
 
@@ -173,8 +174,6 @@ opaque Singodeungrokhyoryeok : World → Entity → Prop
 opaque Hyoryeoksangsil : World → Entity → Entity → Prop
 
 opaque Yeongeopjeongjisayu : World → Entity → Entity → Prop
-
-opaque Hyueopgiganjongryohu1nyeongyeonggwa : World → Entity → Entity → Prop
 
 opaque Jaegaesingoeopeum : World → Entity → Prop
 
@@ -418,8 +417,6 @@ opaque Seomyeongyeyak : World → Entity → Entity → Prop
 
 opaque Junsusahang : World → Entity → Entity → Prop
 
-opaque Je6joje7johaedang : World → Entity → Prop
-
 opaque Gigwan : World → Entity → Prop
 
 opaque Jibangjachidanche : World → Entity → Prop
@@ -507,8 +504,6 @@ opaque Sokhaengganeung : World → Entity → Entity → Prop
 opaque Cheobunmyeongryeong : World → Entity → Prop
 
 opaque Wibansasilinjimotham : World → Entity → Entity → Prop
-
-opaque Je18joje1hangcheobun : World → Entity → Prop
 
 opaque Pyeeopsingo : World → Entity → Prop
 
@@ -750,7 +745,7 @@ def A4_3.N1 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e, i) => (Teukbyeoljachisijangdeung w x)
     cond := fun w (x, e, i) => ((Deungrokdoengukjegyeolhonjunggaeeop w i) ∧ (Deungroksahangeopmusahang w i))
-    act := fun w (x, e, i) => (∃ e : Entity, ((Jidojeomgeom w e i) ∧ Sym.Actor w e x ∧ (Maenyeon1hoeisang w e))) }
+    act := fun w (x, e, i) => (∃ e : Entity, ((Jidojeomgeom w e i) ∧ Sym.Actor w e x ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 def A5.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L010586.A5.P1"
@@ -1012,7 +1007,7 @@ def A14_2.N6 : NormB (Entity × Entity) :=
   { src := "L010586.A14_2.P3"
     kind := .prohibition
     subject := fun w (x, y) => (Gukjegyeolhonjunggaeeopja w x)
-    cond := fun w (x, y) => ((Eopmujehyu w x y) ∧ (Je6joje7johaedang w y))
+    cond := fun w (x, y) => ((Eopmujehyu w x y) ∧ (QQHaedang (.ref "L010586.A6") (.ref "L010586.A7") w y))
     act := fun w (x, y) => False }
 
 def A16.N1 : NormB (Entity × Entity × Entity) :=
@@ -1063,14 +1058,14 @@ def A21.N2 : NormB (Entity × Entity) :=
   { src := "L010586.A21.P2"
     kind := .power
     subject := fun w (x, k) => (Haengjeongcheong w x)
-    cond := fun w (x, k) => (∃ z : Entity, ((Ja w z) ∧ (Je1hanggakhohaedang w z) ∧ (Jinhaengjungcheobunjeolcha w k z)))
+    cond := fun w (x, k) => (∃ z : Entity, ((Ja w z) ∧ (QGakhohaedang (.ref "L010586.A21.P1") w z) ∧ (Jinhaengjungcheobunjeolcha w k z)))
     act := fun w (x, k) => (∃ z : Entity, ((Ja w z) ∧ (Sokhaengganeung w x k) ∧ Sym.Object w k z)) }
 
 def A21.N3 : NormB (Entity × Entity) :=
   { src := "L010586.A21.P3"
     kind := .declaration
     subject := fun w (x, y) => (Ja w x)
-    cond := fun w (x, y) => ((Je1hanggakhohaedang w x) ∧ ((Cheobunmyeongryeong w y) ∨ (Wibansasil w y)) ∧ (Wibansasilinjimotham w x y))
+    cond := fun w (x, y) => ((QGakhohaedang (.ref "L010586.A21.P1") w x) ∧ ((Cheobunmyeongryeong w y) ∨ (Wibansasil w y)) ∧ (Wibansasilinjimotham w x y))
     act := fun w (x, y) => True
     exempt := fun w (x, y) => (Wibansasilinjimotham w x y) }
 

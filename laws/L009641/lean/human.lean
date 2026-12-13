@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009641
 open Lawlean Lawlean.Sym
 
-opaque «14일이상» : World → Entity → Prop
-opaque «30일이내» : World → Entity → Prop
-opaque «5년간» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
 opaque «결정통보/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -41,7 +38,6 @@ opaque «기간/2» : World → Entity → Entity → Prop
 opaque «기관장» : World → Entity → Prop
 opaque «기재표시» : World → Entity → Entity → Prop
 opaque «기한» : World → Entity → Entity → Prop
-opaque «기한이상2개월» : World → Entity → Prop
 opaque «농림축산식품부장관» : World → Entity → Prop
 opaque «도매시장» : World → Entity → Prop
 opaque «동의받다» : World → Entity → Entity → Prop
@@ -93,7 +89,6 @@ opaque «심의의결/3» : World → Entity → Entity → Entity → Prop
 opaque «심의의결거침/1» : World → Entity → Prop
 opaque «안건» : World → Entity → Prop
 opaque «업무수행필요» : World → Entity → Prop
-opaque «연1회이상/1» : World → Entity → Prop
 opaque «연계교통체계구축대책» : World → Entity → Prop
 opaque «열람가능/1» : World → Entity → Prop
 opaque «영업제한/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -126,11 +121,8 @@ opaque «점검/1» : World → Entity → Prop
 opaque «점용사용가능/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제1항개설/1» : World → Entity → Prop
 opaque «제38조제1항의무» : World → Entity → Entity → Prop
 opaque «제38조제1항적용대상» : World → Entity → Prop
-opaque «제98조제1항각호사업» : World → Entity → Entity → Prop
-opaque «제9조제1항사항» : World → Entity → Prop
 opaque «제안/1» : World → Entity → Prop
 opaque «제출/2» : World → Entity → Entity → Prop
 opaque «제출/3» : World → Entity → Entity → Entity → Prop
@@ -211,6 +203,23 @@ opaque «호선» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
 opaque «환경영향평가실시» : World → Entity → Entity → Prop
 opaque «휴직기간연장» : World → Entity → Entity → Prop
+
+opaque «□각호사업» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□개설» : Quantity.Value → World → Entity → Prop
+opaque «□기준» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□법정사항» : Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□위탁» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «고시후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기한이상□» : Quantity.Value → World → Entity → Prop
+opaque «통보기한□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «토지이용규제기본법제8조» : World → Entity → Prop
+
+opaque «유통산업발전법_제29조제1항» : World → Entity → Entity → Prop
+
+opaque «공유재산법제21조단서기간» : World → Entity → Prop
 
 opaque «지역특구» : World → Entity → Prop
 
@@ -316,8 +325,6 @@ opaque «재원조달방법» : World → Entity → Prop
 
 opaque «부동산가격안정방안» : World → Entity → Prop
 
-opaque «제8호법정사항» : World → Entity → Prop
-
 opaque «회원모집계획» : World → Entity → Prop
 
 opaque «회원모집시도» : World → Entity → Prop
@@ -329,8 +336,6 @@ def «지정필요사항».delegated : Delegated Unit :=
 opaque «특화특구토지이용계획제출» : World → Entity → Entity → Entity → Prop
 
 opaque «승인받음» : World → Entity → Entity → Prop
-
-opaque «준용11조» : World → Entity → Entity → Prop
 
 --| 규제자유특구 및 지역특화발전특구에 관한 규제특례법 · L009641.A5.P1 · 정의 «특화특구계획»
 opaque «특화특구계획» : World → Entity → Prop
@@ -376,8 +381,6 @@ def «지정에필요한사항».delegated : Delegated Unit :=
   { src := "L009641.A11.P4", instrument := "대통령령", what := "특화특구의 지정에 필요한 사항" }
 
 opaque «지형도면고시등» : World → Entity → Prop
-
-opaque «토지이용규제기본법제8조» : World → Entity → Prop
 
 opaque «특화특구심의사항» : World → Entity → Prop
 
@@ -623,8 +626,6 @@ opaque «특화특구사항» : World → Entity → Prop
 
 opaque «규제특례필요» : World → Entity → Prop
 
-opaque «연1회이상» : World → Entity → Entity → Prop
-
 opaque «필요사항정함» : World → Entity → Entity → Prop
 def «필요사항정함».delegated : Delegated Unit :=
   { src := "L009641.A27.P3", instrument := "대통령령", what := "수요조사 및 조사결과 검토에 필요한 사항" }
@@ -694,8 +695,6 @@ def «교육감정바».delegated : Delegated Unit :=
   { src := "L009641.A30.P2", instrument := "교육감", what := "지정 연장의 방법" }
 
 opaque «관할교육감» : World → Entity → Prop
-
-opaque «5년이내» : World → Entity → Prop
 
 opaque «외국인확인사증발급» : World → Entity → Prop
 
@@ -785,8 +784,6 @@ opaque «임도설치사실» : World → Entity → Entity → Prop
 
 opaque «임도법특례» : World → Entity → Prop
 
-opaque «산지관리법제18조» : World → Entity → Prop
-
 opaque «산지전용허가기준» : World → Entity → Prop
 
 opaque «달리정함» : World → Entity → Entity → Prop
@@ -799,13 +796,9 @@ opaque «개설하다» : World → Entity → Entity → Prop
 
 opaque «지방도매시장개설자» : World → Entity → Entity → Prop
 
-opaque «제1항개설» : World → Entity → Entity → Prop
-
 opaque «한약도매상» : World → Entity → Prop
 
 opaque «공동약사둠» : World → Entity → Entity → Prop
-
-opaque «약사법제45조5항적용» : World → Entity → Entity → Prop
 
 opaque «졸업자» : World → Entity → Prop
 
@@ -933,8 +926,6 @@ opaque «특화사업설립운영자» : World → Entity → Prop
 
 opaque «학예사두기» : World → Entity → Entity → Entity → Prop
 
-opaque «박물관진흥법16조특례» : World → Prop
-
 opaque «지리적표시등록신청» : World → Entity → Entity → Prop
 
 opaque «농업관련특화특구» : World → Entity → Prop
@@ -944,10 +935,6 @@ opaque «종자업자» : World → Entity → Entity → Prop
 opaque «시설기준특례» : World → Entity → Entity → Prop
 
 opaque «공동종자관리사» : World → Entity → Entity → Prop
-
-opaque «종자산업법제37조1항» : World → Prop
-
-opaque «종자산업법제37조2항» : World → Prop
 
 opaque «시설기준» : World → Entity → Prop
 
@@ -1001,8 +988,6 @@ opaque «조례규정» : World → Entity → Entity → Prop
 
 opaque «주택» : World → Entity → Prop
 
-opaque «주택법제54조기준» : World → Entity → Entity → Prop
-
 opaque «특별시광역시» : World → Entity → Prop
 
 opaque «투기과열지구» : World → Entity → Prop
@@ -1036,8 +1021,6 @@ opaque «투자심사» : World → Entity → Entity → Prop
 opaque «부지면적상한변경» : World → Entity → Entity → Prop
 
 opaque «공동집배송센터» : World → Entity → Prop
-
-opaque «유통산업발전법_제29조제1항» : World → Entity → Entity → Prop
 
 opaque «도시계획위원회심의» : World → Entity → Entity → Prop
 
@@ -1188,8 +1171,6 @@ def «지정신청절차사항».delegated : Delegated Unit :=
   { src := "L009641.A72.P5", instrument := "대통령령", what := "규제자유특구 지정신청의 구체적인 내용, 절차 등에 필요한 사항" }
 
 opaque «수용» : World → Entity → Entity → Prop
-
-opaque «제74조제1항사항» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
 
@@ -1543,8 +1524,6 @@ opaque «특별건축구역» : World → Entity → Prop
 
 opaque «특별건축구역지정» : World → Entity → Entity → Prop
 
-opaque «건축법제69조제1항제2호적용배제» : World → Entity → Prop
-
 opaque «공장» : World → Entity → Prop
 
 opaque «규제자유특구소재» : World → Entity → Entity → Prop
@@ -1552,8 +1531,6 @@ opaque «규제자유특구소재» : World → Entity → Entity → Prop
 opaque «돌출부있음» : World → Entity → Prop
 
 opaque «건축면적산정기준» : World → Entity → Prop
-
-opaque «건축법제84조적용배제» : World → Entity → Prop
 
 opaque «지정가능구역» : World → Entity → Prop
 
@@ -1706,17 +1683,11 @@ opaque «중대미비재보완» : World → Entity → Entity → Prop
 
 opaque «환경영향조사» : World → Entity → Entity → Entity → Prop
 
-opaque «연2회이하» : World → Entity → Prop
-
 opaque «전략협의» : World → Entity → Prop
 
 opaque «평가협의» : World → Entity → Prop
 
 opaque «서류» : World → Entity → Prop
-
-opaque «통보기한30일» : World → Entity → Entity → Prop
-
-opaque «통보기한45일» : World → Entity → Entity → Prop
 
 opaque «사업인허가고시» : World → Entity → Prop
 
@@ -1878,8 +1849,6 @@ opaque «수소배관시설» : World → Entity → Prop
 
 opaque «도로굴착수반» : World → Entity → Prop
 
-opaque «도로법제61조3항달리정함» : World → Entity → Entity → Prop
-
 opaque «승인면제» : World → Entity → Prop
 
 opaque «통신기기제조업영위» : World → Entity → Entity → Prop
@@ -2006,8 +1975,6 @@ opaque «마리나항만부대시설» : World → Entity → Prop
 
 opaque «사용기간미적용» : World → Entity → Entity → Prop
 
-opaque «공유재산법제21조단서기간» : World → Entity → Prop
-
 opaque «국가지정문화유산» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
@@ -2049,10 +2016,6 @@ opaque «기능성심사» : World → Entity → Prop
 opaque «생산보고» : World → Entity → Prop
 
 opaque «바코드표시» : World → Entity → Prop
-
-opaque «화장품법제5조제4항» : World → Entity → Prop
-
-opaque «화장품법제10조» : World → Entity → Prop
 
 opaque «포장방법달리정함» : World → Entity → Entity → Prop
 
@@ -2227,8 +2190,6 @@ opaque «관계전문기관» : World → Entity → Prop
 opaque «위탁받은자» : World → Entity → Prop
 
 opaque «경비지원» : World → Entity → Prop
-
-opaque «제2항위탁» : World → Entity → Prop
 
 opaque «위탁» : World → Entity → Entity → Prop
 
@@ -2435,7 +2396,7 @@ def A6.N2 : NormB (Entity × Entity) :=
     --| 조건: 제안 (사건 e 는 특화특구계획 c 를 제안하는 행위)
     cond := fun w (x, c) => (∃ e c : Entity, ((«제안/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 행위: 포함 (계획 c 가 토지이용계획 t 를 포함한다)
-    act := fun w (x, c) => (∀ k : Entity, ((«제9조제1항사항» w k) → («포함» w c k))) }
+    act := fun w (x, c) => (∀ k : Entity, ((«□사항» (.ref "L009641.A9.P1") w k) → («포함» w c k))) }
 
 --| 규제자유특구 및 지역특화발전특구에 관한 규제특례법 · L009641.A6.P3 · 규범 N4 (obligation)
 --| 위임 대통령령정함 포함; 고려사항 1~4호 조건은 cond 에 흡수
@@ -2560,7 +2521,7 @@ def A9.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 특화특구계획 (x 는 특화특구계획)
     cond := fun w (x, i, p) => («특화특구계획» w p)
     --| 행위: 포함 (계획 c 가 토지이용계획 t 를 포함한다), 제8호법정사항 (i 는 제32조제2항 등 개별 조문에 따라 특화특구계획에 포함되어야 하는 사항)
-    act := fun w (x, i, p) => ((«포함» w p i) ∧ («제8호법정사항» w i)) }
+    act := fun w (x, i, p) => ((«포함» w p i) ∧ («□법정사항» (.ref "L009641.A9.P1.I8") w i)) }
 
 --| 규제자유특구 및 지역특화발전특구에 관한 규제특례법 · L009641.A9.P1.I9 · 규범 N9 (obligation)
 --| 조건의 회원모집시도는 원문 '회원을 모집하려는 경우'의 조건으로, 주체 결속은 암묵적
@@ -2597,7 +2558,7 @@ def A9.N11 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 신청지방자치단체장 (x 는 신청지방자치단체의 장), 지정신청 (사건 k 의 규제자유특구 지정신청), 제출곤란 (특화특구토지이용계획을 제출하기 어려우면), 특화특구토지이용계획 (x 는 특화특구토지이용계획 (정의어))
     cond := fun w (x, e, p, y) => ((«신청지방자치단체장» w x) ∧ («지정신청» w e x) ∧ (OT.evaluative "특화특구토지이용계획을 제출하기 어려우면" "L009641.A9.P2" w p) ∧ («특화특구토지이용계획» w p))
     --| 행위: 특화특구토지이용계획제출 (사건 e 에서 주체 x 가 특화특구토지이용계획 p 를 상대 y 에게 제출한다), 고시후2년이내 (특화특구지정 고시일부터 2년 이내에), 중소벤처기업부장관 (x 는 중소벤처기업부장관)
-    act := fun w (x, e, p, y) => (∃ e2 : Entity, ((«특화특구토지이용계획제출/4» w e2 x p y) ∧ (Sym.timely "특화특구지정 고시일부터 2년 이내에" "L009641.A9.P2" w e e2) ∧ («중소벤처기업부장관» w y))) }
+    act := fun w (x, e, p, y) => (∃ e2 : Entity, ((«특화특구토지이용계획제출/4» w e2 x p y) ∧ («고시후□» (.bound .le (.period { years := 2 })) w e e2) ∧ («중소벤처기업부장관» w y))) }
 
 --| 규제자유특구 및 지역특화발전특구에 관한 규제특례법 · L009641.A10.P1 · 규범 N1 (obligation)
 def A10.N1 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2676,7 +2637,7 @@ def A11.N5 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => (∃ e : Entity, ((«통지받음» w e) ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c))
     --| 행위: 열람가능 (사건 e 로 주민이 내용을 열람할 수 있도록 한다), 기간 (x 는 기간 (시점에서 시점까지)), 주민 (x 는 주민)
-    act := fun w (x, c) => (∃ e : Entity, ((«열람가능/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto8 : Entity, ((«14일이상» w auto8) ∧ («기간/2» w e auto8))) ∧ (∃ auto9 : Entity, ((«주민» w auto9) ∧ Sym.«상대방» w e auto9)))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«열람가능/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.bound .ge (.period { days := 14 }))) ∧ («기간/2» w e auto8))) ∧ (∃ auto9 : Entity, ((«주민» w auto9) ∧ Sym.«상대방» w e auto9)))) }
 
 --| 규제자유특구 및 지역특화발전특구에 관한 규제특례법 · L009641.A12.P1.I1 · 규범 N1 (constitutive)
 --| 목록 항목 1 — 기본정책과 제도에 관한 사항
@@ -3380,7 +3341,7 @@ def A27.N1 : NormB (Entity × Entity) :=
     --| 조건: 수요조사방식 (대통령령으로 정하는 바에 따라), 규제특례필요 (x 는 규제특례가 필요한 규제)
     cond := fun w (x, i) => ((«수요조사방식» w i) ∧ («규제특례필요» w i))
     --| 행위: 수요조사 (x 는 규제특례가 필요한 규제 및 특화특구운영에 필요한 사항에 대한 수요조사), 연1회이상 (e 는 연 1회 이상 실시되는 사건)
-    act := fun w (x, i) => (∃ e c : Entity, ((«수요조사» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («연1회이상/1» w e))) }
+    act := fun w (x, i) => (∃ e c : Entity, ((«수요조사» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 규제자유특구 및 지역특화발전특구에 관한 규제특례법 · L009641.A27.P2 · 규범 N2 (obligation)
 def A27.N2 : NormB (Entity × Entity × Entity) :=
@@ -3645,7 +3606,7 @@ def A38.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, c) => («행정권한자» w x)
     --| 조건: 특화사업 (x 는 지역특화발전특구계획에 따라 추진하는 사업), 산지관리법제18조 (x 는 산지관리법 제18조가 정한 산지전용허가기준의 적용을 받는다)
-    cond := fun w (x, i, c) => ((«특화사업» w i) ∧ («필요함» w x i) ∧ («산지관리법제18조» w c))
+    cond := fun w (x, i, c) => ((«특화사업» w i) ∧ («필요함» w x i) ∧ (Quantity.denotes w c (.ref "L009412.A18")))
     --| 행위: 달리정함 (c 는 대통령령으로 달리 정하는 산지전용허가기준 내용이다), 산지전용허가기준 (x 는 산지전용허가에 적용되는 기준이다)
     act := fun w (x, i, c) => (∃ d : Entity, ((«달리정함» w d c) ∧ («산지전용허가기준» w d))) }
 
@@ -3671,7 +3632,7 @@ def A41.N1 : NormB (Entity × Entity) :=
     --| 주체: 한약관련특화특구 (한약 관련 특화특구), 한약도매상 (x 는 한약도매상)
     subject := fun w (x, y) => ((«한약관련특화특구» w x) ∧ («한약도매상» w x))
     --| 조건: 약사법제45조5항적용 (x 에 대해 약사법 제45조제5항 각 호 외의 부분 본문이 적용됨)
-    cond := fun w (x, y) => («약사법제45조5항적용» w x y)
+    cond := fun w (x, y) => («□적용» (.ref "L001783.A45.P5") w x y)
     --| 행위: 공동약사둠 (x 가 공동으로 y 를 둔다 (약사·한약사·한약업사·한약관련학과 졸업자))
     act := fun w (x, y) => («공동약사둠» w x y)
     --| 면제: -
@@ -3713,7 +3674,7 @@ def A43.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 특화사업위한필요 (필요하면), 특화사업 (x 는 지역특화발전특구계획에 따라 추진하는 사업)
     cond := fun w (x, i, t) => ((Sym.evaluative2 "필요하면" "L009641.A43.P1" w x i) ∧ («특화사업» w i))
     --| 행위: 통보기간 (x 는 개장을 위해 설치자·연고자에게 알리는 기간), 허용기간 (기간 y 는 개장 통보기간으로 정해질 수 있는 기간 (x 에 대해))
-    act := fun w (x, i, t) => (∃ t : Entity, ((«통보기간» w t) ∧ («허용기간» w t x) ∧ («기한이상2개월» w t))) }
+    act := fun w (x, i, t) => (∃ t : Entity, ((«통보기간» w t) ∧ («허용기간» w t x) ∧ («기한이상□» (.period { months := 2 }) w t))) }
 
 --| 규제자유특구 및 지역특화발전특구에 관한 규제특례법 · L009641.A43.P2 · 규범 N2 (permission)
 --| 장사 등에 관한 법률 제27조제5항 규정에 우선 적용 (overrides)
@@ -4009,7 +3970,7 @@ def A58.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 특화사업대상 (x 는 지역특화발전특구계획에 따라 추진되는 사업), 필요 (x 가 사업 k 에 대해 필요하다)
     cond := fun w (x, k, c) => ((«특화사업대상» w k) ∧ (Sym.evaluative2 "필요하면" "L009641.A58" w x k) ∧ Sym.«행위자» w k x)
     --| 행위: 공급기준 (c 는 주택 공급기준이다), 조례규정 (조례 c 가 공급기준을 정한다), 주택법제54조기준 (c 는 주택법 제54조에 따른 공급기준이다)
-    act := fun w (x, k, c) => (∃ c : Entity, ((«공급기준/1» w c) ∧ («조례규정» w c c) ∧ («주택법제54조기준» w c c)))
+    act := fun w (x, k, c) => (∃ c : Entity, ((«공급기준/1» w c) ∧ («조례규정» w c c) ∧ («□기준» (.ref "L001809.A54") w c c)))
     --| 면제: 특별시광역시 (x 는 특별시 또는 광역시이다), 투기과열지구 (x 는 주택법 제63조에 따라 투기과열지구로 지정된 지역이다)
     exempt := fun w (x, k, c) => (∃ r : Entity, (((«특별시광역시» w r) ∨ («투기과열지구» w r)) ∧ Sym.«대상» w k r)) }
 
@@ -4515,7 +4476,7 @@ def A73.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 민간기업등 (x 는 민간기업등)
     subject := fun w (x, c, i) => («민간기업등» w x)
     --| 조건: 규제자유특구계획 (x 는 규제자유특구계획), 제74조제1항사항 (i 는 제74조제1항 각 호의 사항)
-    cond := fun w (x, c, i) => ((«규제자유특구계획» w c) ∧ («제74조제1항사항» w i))
+    cond := fun w (x, c, i) => ((«규제자유특구계획» w c) ∧ («□사항» (.ref "L009641.A74.P1") w i))
     --| 행위: 포함 (계획 c 가 토지이용계획 t 를 포함한다)
     act := fun w (x, c, i) => («포함» w c i) }
 
@@ -4540,7 +4501,7 @@ def A75.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 통보받음 (관계 기관이 사건 e 의 통보를 받음), 규제자유특구계획 (x 는 규제자유특구계획)
     cond := fun w (y, k, e, c, g) => ((«통보받음» w e k) ∧ («규제자유특구계획» w k) ∧ Sym.«행위자» w e y)
     --| 행위: 검토 (계획 k 의 타당성·필요성을 검토), 회신 (검토 결과 c 를 문서로 회신하는 사건), 중소벤처기업부장관 (x 는 중소벤처기업부장관)
-    act := fun w (y, k, e, c, g) => (∃ e2 c : Entity, ((«검토» w e2 k) ∧ Sym.«행위자» w e2 y ∧ (∃ e3 c : Entity, ((«회신» w e3 c) ∧ Sym.«행위자» w e3 y ∧ (∃ auto30 : Entity, ((«중소벤처기업부장관» w auto30) ∧ Sym.«상대방» w e3 auto30)) ∧ Sym.«내용» w e3 c ∧ (∃ auto31 : Entity, ((«30일이내» w auto31) ∧ («기한» w e3 auto31)))))))
+    act := fun w (y, k, e, c, g) => (∃ e2 c : Entity, ((«검토» w e2 k) ∧ Sym.«행위자» w e2 y ∧ (∃ e3 c : Entity, ((«회신» w e3 c) ∧ Sym.«행위자» w e3 y ∧ (∃ auto30 : Entity, ((«중소벤처기업부장관» w auto30) ∧ Sym.«상대방» w e3 auto30)) ∧ Sym.«내용» w e3 c ∧ (∃ auto31 : Entity, ((Quantity.denotes w auto31 (.bound .le (.period { days := 30 }))) ∧ («기한» w e3 auto31)))))))
     --| 면제: 자료보완요구 (검토 중 자료 보완을 요구한 사건), 산입제외 (보완에 걸린 기간 g 을 회신 기간에서 제외)
     exempt := fun w (y, k, e, c, g) => (∃ e4 : Entity, ((«자료보완요구» w e4 k) ∧ («산입제외» w e4 g))) }
 
@@ -5197,7 +5158,7 @@ def A92.N2 : NormB (Entity × Entity) :=
     --| 조건: 위치 (x 가 특구 y 내에 위치한다), 혁신사업전략산업 (x 는 혁신사업 또는 전략산업등 (정의어 L009641.A2.I15))
     cond := fun w (x, z) => ((∃ auto47 : Entity, ((«특구» w auto47) ∧ («위치» w z auto47))) ∧ («혁신사업전략산업» w z))
     --| 행위: 휴직기간 (x 연구원의 휴직기간이 y 이다), 5년이내 (기간 x 는 5년 이내)
-    act := fun w (x, z) => (∃ auto48 : Entity, ((«5년이내» w auto48) ∧ («휴직기간» w z auto48))) }
+    act := fun w (x, z) => (∃ auto48 : Entity, ((Quantity.denotes w auto48 (.bound .le (.period { years := 5 }))) ∧ («휴직기간» w z auto48))) }
 
 --| 규제자유특구 및 지역특화발전특구에 관한 규제특례법 · L009641.A92.P2 · 규범 N3 (permission)
 def A92.N3 : NormB (Entity × Entity) :=
@@ -5208,7 +5169,7 @@ def A92.N3 : NormB (Entity × Entity) :=
     --| 조건: 연장허가 (기관장 x 가 기간 연장을 허가한다)
     cond := fun w (x, z) => («연장허가» w x z)
     --| 행위: -
-    act := fun w (x, z) => (∃ auto49 : Entity, ((«5년간» w auto49) ∧ («휴직기간연장» w z auto49))) }
+    act := fun w (x, z) => (∃ auto49 : Entity, ((Quantity.denotes w auto49 (.period { years := 5 })) ∧ («휴직기간연장» w z auto49))) }
 
 --| 규제자유특구 및 지역특화발전특구에 관한 규제특례법 · L009641.A92.P3 · 규범 N4 (permission)
 --| 연구개발특구법 제36조 적용 배제
@@ -5464,7 +5425,7 @@ def A102.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 전략협의요청 (사건 e 는 사업 p 에 대해 전략환경영향평가 협의를 요청받은 것 (x 는 행정기관장)), 사업인허가 (x 는 제98조제1항 각 호에 따른 사업인ㆍ허가)
     cond := fun w (x, e, p, y) => (∃ e0 : Entity, ((«전략협의요청» w e0 p) ∧ Sym.«행위자» w e0 x ∧ («사업인허가» w p)))
     --| 행위: 협의의견통보 (사건 e 로 x 가 y 에게 협의 의견을 통보함 (상대 y는 지정권자)), 통보기한30일 (사건 e 의 기한이 협의요청일부터 30일 이내), 지정권자 (x 는 규제자유특구 지정권자)
-    act := fun w (x, e, p, y) => (∃ e0 : Entity, (∃ e c : Entity, ((«협의의견통보» w e x y) ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («통보기한30일» w e0 e) ∧ («지정권자» w y)))) }
+    act := fun w (x, e, p, y) => (∃ e0 : Entity, (∃ e c : Entity, ((«협의의견통보» w e x y) ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («통보기한□» (.period { days := 30 }) w e0 e) ∧ («지정권자» w y)))) }
 
 --| 규제자유특구 및 지역특화발전특구에 관한 규제특례법 · L009641.A102.P2 · 규범 N2 (obligation)
 --| 환경영향평가서를 접수한 날부터 45일 이내
@@ -5476,7 +5437,7 @@ def A102.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사업인허가 (x 는 제98조제1항 각 호에 따른 사업인ㆍ허가)
     cond := fun w (x, e, p, y) => (∃ e0 : Entity, ((«평가서협의요청» w e0 p) ∧ Sym.«행위자» w e0 x ∧ («사업인허가» w p)))
     --| 행위: 협의의견통보 (사건 e 로 x 가 y 에게 협의 의견을 통보함 (상대 y는 지정권자)), 통보기한45일 (사건 e 의 기한이 서류 접수일부터 45일 이내), 지정권자 (x 는 규제자유특구 지정권자)
-    act := fun w (x, e, p, y) => (∃ e0 : Entity, (∃ e c : Entity, ((«협의의견통보» w e x y) ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («통보기한45일» w e0 e) ∧ («지정권자» w y)))) }
+    act := fun w (x, e, p, y) => (∃ e0 : Entity, (∃ e c : Entity, ((«협의의견통보» w e x y) ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («통보기한□» (.period { days := 45 }) w e0 e) ∧ («지정권자» w y)))) }
 
 --| 규제자유특구 및 지역특화발전특구에 관한 규제특례법 · L009641.A102.P3 · 규범 N3 (permission)
 --| 한 차례만 요청 가능
@@ -5514,7 +5475,7 @@ def A102.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, p) => (∃ e0 : Entity, ((«전략환경영향평가실시» w e0 p) ∨ («환경영향평가실시» w e0 p)))
     --| 행위: 환경영향조사 (사건 e 로 x 가 사업 p 로 인한 환경영향을 y 회 이하 조사함), 연2회이하 (조사 횟수가 연 2회 이하)
-    act := fun w (x, e, p) => (∃ e : Entity, ((«환경영향조사» w e x p) ∧ («연2회이하» w e))) }
+    act := fun w (x, e, p) => (∃ e : Entity, ((«환경영향조사» w e x p) ∧ (Quantity.denotes w e (.bound .le (.freq 2 { years := 1 }))))) }
 
 --| 규제자유특구 및 지역특화발전특구에 관한 규제특례법 · L009641.A103.P2 · 규범 N2 (obligation)
 --| 처리(x,i) 등 결속은 원문에 없음
@@ -5534,9 +5495,9 @@ def A104.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L009641.A104"
     kind := .permission
     --| 주체: 사업시행자 (x 는 사업시행자)
-    subject := fun w (x, k, e) => ((«사업시행자» w x) ∧ («제98조제1항각호사업» w x k))
+    subject := fun w (x, k, e) => ((«사업시행자» w x) ∧ («□각호사업» (.ref "L009641.A98.P1") w x k))
     --| 조건: 사업시행자 (x 는 사업시행자)
-    cond := fun w (x, k, e) => ((«사업시행자» w x) ∧ («제98조제1항각호사업» w x k) ∧ («제38조제1항적용대상» w k))
+    cond := fun w (x, k, e) => ((«사업시행자» w x) ∧ («□각호사업» (.ref "L009641.A98.P1") w x k) ∧ («제38조제1항적용대상» w k))
     --| 행위: 제출 (e 는 제출 사건), 관계행정기관장 (x 는 관계 행정기관의 장)
     act := fun w (x, k, e) => (∃ e c : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto55 : Entity, ((«관계행정기관장» w auto55) ∧ Sym.«상대방» w e auto55)) ∧ Sym.«대상» w e c ∧ Sym.«내용» w e c ∧ («연계교통체계구축대책» w c) ∧ («수립» w x c)))
     --| 면제: -
@@ -5762,7 +5723,7 @@ def A122.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 신청 (x 는 법원에 대한 신청), 유전자변형생물체 (x 는 유전자변형생물체), 개발실험승인사항 (사건 e 가 유전자변형생물체 개발ㆍ실험의 승인 및 변경승인 사항이다)
     cond := fun w (x, k, a, e, c) => ((«신청» w k) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k ∧ («유전자변형생물체» w k) ∧ («개발실험승인사항» w a k))
     --| 행위: 신청인 (x 는 승인을 신청한 자), 통보기한30일 (사건 e 의 기한이 협의요청일부터 30일 이내)
-    act := fun w (x, k, a, e, c) => (∃ e : Entity, (Sym.«행위자» w e x ∧ (∃ auto58 : Entity, ((«신청인» w auto58) ∧ Sym.«상대방» w e auto58)) ∧ Sym.«내용» w e c ∧ («통보기한30일» w a e))) }
+    act := fun w (x, k, a, e, c) => (∃ e : Entity, (Sym.«행위자» w e x ∧ (∃ auto58 : Entity, ((«신청인» w auto58) ∧ Sym.«상대방» w e auto58)) ∧ Sym.«내용» w e c ∧ («통보기한□» (.period { days := 30 }) w a e))) }
 
 --| 규제자유특구 및 지역특화발전특구에 관한 규제특례법 · L009641.A123 · 규범 N1 (permission)
 --| '공역 이외에'는 ¬공역(z) 로 옮김. 무인비행장치 등은 대상 설명이므로 조건에 넣지 않음
@@ -5967,7 +5928,7 @@ def A133.N4 : NormB (Entity × Entity) :=
     --| 조건: 규제특구특례 (x 는 규제자유특구 내 화장품책임판매업자 등 이 조문의 특례 수범자), 공동품질관리자 (x 는 식품의약품안전처장 또는 규제자유특구 관할 시ㆍ도지사가 화장품의 품질 및 안전 등을 관리하는 전담인력), 생산보고 (c 는 생산실적 또는 수입실적, 원료 목록 등 보고 서류), 제출 (e 는 제출 사건)
     cond := fun w (x, c) => ((«규제특구특례» w x) ∧ (∃ g : Entity, ((«공동품질관리자» w g) ∧ («생산보고» w c) ∧ («제출/3» w x g c))))
     --| 행위: 화장품법제5조제4항 (x 는 화장품법 제5조제4항의 규율 대상)
-    act := fun w (x, c) => ¬ (∃ auto61 : Entity, ((«화장품법제5조제4항» w auto61) ∧ («적용/2» w auto61 x))) }
+    act := fun w (x, c) => ¬ (∃ auto61 : Entity, ((Quantity.denotes w auto61 (.ref "L002015.A5.P4")) ∧ («적용/2» w auto61 x))) }
 
 --| 규제자유특구 및 지역특화발전특구에 관한 규제특례법 · L009641.A133.P4 · 규범 N5 (permission)
 --| 조건의 '대통령령으로 정하는 바에 따라'는 위임 사항으로 open_texture 처리 필요
@@ -5979,7 +5940,7 @@ def A133.N5 : NormB (Entity × Entity) :=
     --| 조건: 바코드표시 (c 는 대통령령으로 정하는 바에 따른 바코드 등 기재ㆍ표시)
     cond := fun w (x, c) => ((«바코드표시» w c) ∧ («기재표시» w x c))
     --| 행위: 화장품법제10조 (x 는 화장품법 제10조의 규율 대상(화장품의 기재사항))
-    act := fun w (x, c) => ¬ (∃ auto62 : Entity, ((«화장품법제10조» w auto62) ∧ («적용/2» w auto62 x))) }
+    act := fun w (x, c) => ¬ (∃ auto62 : Entity, ((Quantity.denotes w auto62 (.ref "L002015.A10")) ∧ («적용/2» w auto62 x))) }
 
 --| 규제자유특구 및 지역특화발전특구에 관한 규제특례법 · L009641.A134 · 규범 N1 (power)
 --| 「자원의 절약과 재활용촉진에 관한 법률」 제9조제1항제1호의 기준에도 불구하고 대통령령으로 달리 정할 수 있음 (overrides 관계); 화장품책임판매업자 정의는 화장품법 제4조제1항 참조
@@ -6216,7 +6177,7 @@ def A141_5.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, e, i) => («중소벤처기업부장관» w x)
     --| 조건: 중소벤처기업부장관 (x 는 중소벤처기업부장관), 제2항위탁 (x 는 제2항에 따른 업무 위탁)
-    cond := fun w (x, e, i) => ((«중소벤처기업부장관» w x) ∧ («제2항위탁» w i))
+    cond := fun w (x, e, i) => ((«중소벤처기업부장관» w x) ∧ («□위탁» (.ref "L009641.A141_5.P2") w i))
     --| 행위: 지원 (사건 e 는 x 가 y 에게 경비를 지원하는 행위), 경비지원 (x 는 위탁에 필요한 경비의 전부 또는 일부)
     act := fun w (x, e, i) => (∃ e : Entity, ((«지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («경비지원» w i))) }
 
@@ -6240,7 +6201,8 @@ def A142.I1 : SanctionB :=
     --| 부과 요건: 부정방법받음 (x 가 사건 e 에서 거짓이나 그 밖의 부정한 방법으로 실증특례(제86조)를 받았다)
     trigger := fun w x => (∃ e : Entity, («부정방법받음» w x e))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 규제자유특구 및 지역특화발전특구에 관한 규제특례법 · L009641.A142.I2 · 형벌 (필수, 법원)
 def A142.I2 : SanctionB :=
@@ -6250,7 +6212,8 @@ def A142.I2 : SanctionB :=
     --| 부과 요건: 부정방법임시허가받음 (x 가 사건 e 에서 거짓이나 그 밖의 부정한 방법으로 임시허가(제90조)를 받았다)
     trigger := fun w x => (∃ e : Entity, («부정방법임시허가받음» w x e))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 규제자유특구 및 지역특화발전특구에 관한 규제특례법 · L009641 · 간주 «특화사업자 지정 신청»
 def A6.P2 : Deeming :=
@@ -6298,7 +6261,7 @@ def A29.P1 : Deeming :=
 def A40.P2 : Deeming :=
   { src := "L009641.A40.P2"
     --| 간주 대상: 지방도매시장개설자 (x 는 시장 y 의 지방도매시장 개설자), 제1항개설 (시장 y 가 이 조 제1항에 따라 개설되었다), 특화특구관할지방자치단체 (x 는 특화특구를 관할하는 지방자치단체)
-    who := fun w x => (∃ i : Entity, (∀ x : Entity, (((«지방도매시장개설자» w x i) ∧ («제1항개설/1» w i)) → («특화특구관할지방자치단체» w x))))
+    who := fun w x => (∃ i : Entity, (∀ x : Entity, (((«지방도매시장개설자» w x i) ∧ («□개설» (.ref "L009641.A40.P1") w i)) → («특화특구관할지방자치단체» w x))))
     scopeUids := ["L000433"] }
 
 --| 규제자유특구 및 지역특화발전특구에 관한 규제특례법 · L009641 · 간주 «공정거래위원회 인가»

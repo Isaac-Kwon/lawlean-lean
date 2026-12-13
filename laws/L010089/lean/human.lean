@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010089
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «2의2» : World → Entity → Prop
 opaque «개선요청/1» : World → Entity → Prop
 opaque «검사실시/1» : World → Entity → Prop
@@ -70,6 +69,8 @@ opaque «품질관리업무» : World → Entity → Prop
 opaque «형식승인/1» : World → Entity → Prop
 opaque «형식승인수령자» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -330,8 +331,6 @@ opaque «중요사항변경» : World → Entity → Entity → Prop
 opaque «표시부정확» : World → Entity → Entity → Prop
 
 opaque «승인내용불일치제작» : World → Entity → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Prop
 
 opaque «세부기준» : World → Entity → Prop
 def «세부기준».delegated : Delegated Unit :=
@@ -1292,7 +1291,7 @@ def A12_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 중지명령 (사건 e 로 기상측기 x 의 제작·수입 중지를 명함)
     act := fun w (x, y, i) => (∃ e : Entity, ((«중지명령» w e i) ∧ Sym.«행위자» w e x))
     --| 면제: 제1호해당 (사건 또는 상태 x 가 제1호에 해당함)
-    exempt := fun w (x, y, i) => ¬ («제1호해당» w y) }
+    exempt := fun w (x, y, i) => ¬ («□해당» (.ref "L010089.A12_3.P1.I1") w y) }
 
 --| 기상관측표준화법 · L010089.A12_4.P1 · 규범 N1 (power)
 --| 지정·대행 가능성은 권한(may). 요건 세부는 I1~I3 및 대행 범위는 vocab 에 반영
@@ -1843,7 +1842,7 @@ def A21.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w c => True
     --| 행위: 임기 (x 의 임기가 기간 y 이다)
-    act := fun w c => (∃ auto21 : Entity, ((«2년» w auto21) ∧ («임기» w c auto21))) }
+    act := fun w c => (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.period { years := 2 })) ∧ («임기» w c auto21))) }
 
 --| 기상관측표준화법 · L010089.A21.P5 · 규범 N6 (constitutive)
 def A21.N6 : NormB (Entity) :=

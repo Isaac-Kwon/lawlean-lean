@@ -81,6 +81,9 @@ opaque Toejikgongjegeumjigeup2 : World → Entity → Entity → Prop
 opaque Pigongjeja2 : World → Entity → Entity → Prop
 opaque Heoga1 : World → Entity → Prop
 
+opaque SihyogiganQ : Quantity.Value → World → Entity → Entity → Prop
+opaque HoegyeyeondojongryohuQ : Quantity.Value → World → Entity → Prop
+
 opaque Goyonganjeongjiwon : World → Entity → Prop
 
 opaque Jikeopneungryeokgaebaljiwon : World → Entity → Prop
@@ -689,8 +692,6 @@ opaque Haengsa : World → Entity → Entity → Prop
 
 opaque Somyeol : World → Entity → Entity → Prop
 
-opaque Sihyogigan5nyeon : World → Entity → Entity → Prop
-
 opaque Minbeopsomyeolsihyogyujeong : World → Prop
 
 opaque Jeongbu : World → Entity → Prop
@@ -1191,7 +1192,7 @@ def A9_5.N3 : NormB (Entity × Entity) :=
     kind := .declaration
     subject := fun w (x, e) => (Gongjehoe w x)
     cond := fun w (x, e) => True
-    act := fun w (x, e) => (∃ e : Entity, ((Jakseong w e x) ∧ (Gamsa1 w e) ∧ (OT.evaluative "회계연도 종료 후 2개월 이내" "L000120.A9_5.P2" w e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((Jakseong w e x) ∧ (Gamsa1 w e) ∧ (HoegyeyeondojongryohuQ (.bound .le (.period { months := 2 })) w e))) }
 
 def A9_5.N4 : NormB (Entity × Entity) :=
   { src := "L000120.A9_5.P2"
@@ -1256,7 +1257,7 @@ def A10_4.N1 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, w', c) => (Dangyeongaipja w x)
     cond := fun w (x, w', c) => ((Geonseolgongsa w w') ∧ (Saeopsijak w w' x))
-    act := fun w (x, w', c) => (∃ e : Entity, ((Singo w e) ∧ Sym.Actor w e x ∧ (∃ auto23 : Entity, ((Gongjehoe w auto23) ∧ Sym.Recipient w e auto23)) ∧ Sym.Content w e c ∧ (Toejikgongjegwangye w c x) ∧ (Seongrip w c) ∧ (∃ auto24 : Entity, ((Saeopsijakil w auto24) ∧ (Sym.timely "사업시작일부터 14일 이내에" "L000120.A10_4.P1" w auto24 e))))) }
+    act := fun w (x, w', c) => (∃ e : Entity, ((Singo w e) ∧ Sym.Actor w e x ∧ (∃ auto23 : Entity, ((Gongjehoe w auto23) ∧ Sym.Recipient w e auto23)) ∧ Sym.Content w e c ∧ (Toejikgongjegwangye w c x) ∧ (Seongrip w c) ∧ (∃ auto24 : Entity, ((Saeopsijakil w auto24) ∧ (Quantity.span .le ({ days := 14 }) w auto24 e))))) }
 
 def A10_4.N2 : NormB (Entity × Entity) :=
   { src := "L000120.A10_4.P2"
@@ -1437,7 +1438,7 @@ def A21.N1 : NormB (Entity) :=
     kind := .declaration
     subject := fun w x => (Gwonri w x)
     cond := fun w x => ((Toejikgongjegeumjigeupgwonri w x) ∨ (Banhwangeumjingsugwonri w x))
-    act := fun w x => (∃ e : Entity, (((Haengsa w e x) ∧ ¬ (Sihyogigan5nyeon w e x)) → True)) }
+    act := fun w x => (∃ e : Entity, (((Haengsa w e x) ∧ ¬ (SihyogiganQ (.period { years := 5 }) w e x)) → True)) }
 
 def A21.N2 : NormB (Entity) :=
   { src := "L000120.A21.P2"

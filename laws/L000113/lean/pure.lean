@@ -240,8 +240,6 @@ opaque Jijeongseunginsaeop : World → Entity → Prop
 
 opaque Myeongchingsayong : World → Entity → Entity → Prop
 
-opaque Je30jowiban : World → Entity → Prop
-
 opaque Yusamyeongchingsayong : World → Entity → Entity → Prop
 
 opaque Gwataeryobugwa : World → Entity → Entity → Prop

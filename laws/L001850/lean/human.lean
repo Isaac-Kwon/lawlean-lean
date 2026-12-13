@@ -58,7 +58,6 @@ opaque «사고발생/1» : World → Entity → Prop
 opaque «사무소비치/3» : World → Entity → Entity → Entity → Prop
 opaque «사업개시전» : World → Entity → Prop
 opaque «사업시작/1» : World → Entity → Prop
-opaque «사업연도종료후3개월이내» : World → Entity → Prop
 opaque «사업정지제한처분/1» : World → Entity → Prop
 opaque «사용전» : World → Entity → Prop
 opaque «사용전/2» : World → Entity → Entity → Prop
@@ -121,11 +120,9 @@ opaque «저장운송보관/3» : World → Entity → Entity → Entity → Pro
 opaque «전문성경험» : World → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
-opaque «제공기한7일/1» : World → Entity → Prop
 opaque «제조수입» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출자와종사자» : World → Entity → Prop
-opaque «주기3년» : World → Entity → Prop
 opaque «준수/1» : World → Entity → Prop
 opaque «지급/1» : World → Entity → Prop
 opaque «지도감독/1» : World → Entity → Prop
@@ -163,6 +160,15 @@ opaque «확인/1» : World → Entity → Prop
 opaque «확인결과매설배관없음» : World → Entity → Prop
 opaque «확인결과매설있음/1» : World → Entity → Prop
 opaque «확인평가/1» : World → Entity → Prop
+
+opaque «□기간» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «사업연도종료후□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «제공기한□» : Quantity.Value → World → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
+
+opaque «석유법10조» : World → Entity → Prop
 
 opaque «위해방지» : World → Entity → Prop
 
@@ -449,8 +455,6 @@ opaque «회수명령위반» : World → Entity → Prop
 opaque «등록취소사유» : World → Entity → Entity → Prop
 
 opaque «국내수입제한» : World → Entity → Entity → Prop
-
-opaque «6개월이내기간» : World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -858,8 +862,6 @@ opaque «경찰서장소방서장» : World → Entity → Prop
 
 opaque «관할소방서장» : World → Entity → Prop
 
-opaque «기한7일이내» : World → Entity → Prop
-
 opaque «경미한수입» : World → Entity → Prop
 def «경미한수입».delegated : Delegated Unit :=
   { src := "L001850.A21", instrument := "산업통상부령", what := "일정한 용량 미만이거나 다른 법령에 따라 수입 현황이 파악되는 경우" }
@@ -931,8 +933,6 @@ opaque «요청» : World → Entity → Entity → Entity → Prop
 opaque «사업소밖배관보유사업자» : World → Entity → Prop
 
 opaque «사업소경계밖지하배관보유» : World → Entity → Entity → Prop
-
-opaque «제1항요청접수» : World → Entity → Entity → Prop
 
 opaque «확인» : World → Entity → Entity → Entity → Prop
 
@@ -1164,8 +1164,6 @@ opaque «호선» : World → Entity → Prop
 
 opaque «위촉» : World → Entity → Entity → Prop
 
-opaque «임기3년» : World → Entity → Prop
-
 opaque «연임가능» : World → Entity → Prop
 
 opaque «분과위원회» : World → Entity → Prop
@@ -1387,8 +1385,6 @@ opaque «액화석유가스법» : World → Entity → Prop
 opaque «도시가스법» : World → Entity → Prop
 
 opaque «석유법» : World → Entity → Prop
-
-opaque «석유법10조» : World → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
 
@@ -1947,7 +1943,7 @@ def A9_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, i, e) => (∃ p : Entity, (∃ c : Entity, ((«취소» w c) ∧ Sym.«행위자» w c x ∧ Sym.«대상» w c p)))
     --| 대체 이행: 기간 (x 는 기간 (시점에서 시점까지)), 6개월이내기간 (x 는 6개월 이내의 기간), 국내수입제한 (사건 e 로 용기등 수입을 6개월 이내 기간 동안 제한)
-    alt := fun w (x, i, e) => (∃ d : Entity, ((«기간» w d) ∧ («6개월이내기간» w d) ∧ («국내수입제한» w e d))) }
+    alt := fun w (x, i, e) => (∃ d : Entity, ((«기간» w d) ∧ («□기간» (.bound .le (.period { months := 6 })) w d) ∧ («국내수입제한» w e d))) }
 
 --| 고압가스 안전관리법 · L001850.A11.P1 · 규범 N1 (obligation)
 --| 정하는 사항은 산업통상부령 위임
@@ -2109,7 +2105,7 @@ def A13_2.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 안전성향상계획 (x 는 안전성향상계획), 허가관청제출받음 (x 가 안전성향상계획 y 를 제출받음)
     cond := fun w (y, p, e, c) => ((«안전성향상계획» w p) ∧ («허가관청제출받음» w y p))
     --| 행위: 소방서장제공 (사건 e 에서 x 가 사항 c 를 관할 소방서장에게 제공함), 제공기한7일 (7일 이내에), 산업통상부령제공사항
-    act := fun w (y, p, e, c) => (∃ e : Entity, ((«소방서장제공» w e y c) ∧ Sym.«내용» w e c ∧ («제공기한7일/1» w e) ∧ («산업통상부령제공사항» w c))) }
+    act := fun w (y, p, e, c) => (∃ e : Entity, ((«소방서장제공» w e y c) ∧ Sym.«내용» w e c ∧ («제공기한□» (.period { days := 7 }) w e) ∧ («산업통상부령제공사항» w c))) }
 
 --| 고압가스 안전관리법 · L001850.A15.P1 · 규범 N1 (obligation)
 --| ‘직무’ 대상은 목적절로 act 에 포함하지 않음
@@ -2616,7 +2612,7 @@ def A20.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 신고받음 (관청 x 가 사건 e 의 신고를 받다)
     cond := fun w (x, e, f, y) => («신고받음» w x e)
     --| 행위: 신고사항소방서통지 (사건 e 로 관청 x 가 신고사항을 소방서장 y 에게 알림), 관할소방서장 (x 는 관할 소방서장), 기한7일이내 (사건 e 가 신고를 받은 날부터 7일 이내)
-    act := fun w (x, e, f, y) => (∃ f : Entity, ((«신고사항소방서통지» w f e) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («관할소방서장» w y) ∧ («기한7일이내» w f))) }
+    act := fun w (x, e, f, y) => (∃ f : Entity, ((«신고사항소방서통지» w f e) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («관할소방서장» w y) ∧ («기한□» (.bound .le (.period { days := 7 })) w f))) }
 
 --| 고압가스 안전관리법 · L001850.A20.P3 · 규범 N3 (obligation)
 --| 산업통상부령 기준 참조 (delegation 위임 대상)
@@ -3001,7 +2997,7 @@ def A25.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, e, b) => («산업통상부장관» w x)
     --| 조건: 보험사업자 (x 는 보험사업자)
-    cond := fun w (x, e, b) => ((«금융위원회와협의» w x) ∧ («주기3년» w x) ∧ («사업연도종료후3개월이내» w x) ∧ («보험사업자» w b))
+    cond := fun w (x, e, b) => ((«금융위원회와협의» w x) ∧ («주기□» (.period { years := 3 }) w x) ∧ («사업연도종료후□» (.bound .le (.period { months := 3 })) w x) ∧ («보험사업자» w b))
     --| 행위: 수익금지원 (사건 e 는 보험 수익금 일부를 예방사업자에게 지원하는 행위)
     act := fun w (x, e, b) => (∃ e : Entity, ((«수익금지원/1» w e) ∧ Sym.«행위자» w e b ∧ Sym.«상대방» w e x)) }
 
@@ -3298,7 +3294,7 @@ def A33_2.N11 : NormB (Entity) :=
     --| 조건: 위원 (y 는 위원회 x 의 위원)
     cond := fun w y => (∃ x : Entity, («위원» w x y))
     --| 행위: 임기3년 (임기가 3년임)
-    act := fun w y => («임기3년» w y) }
+    act := fun w y => («임기□» (.period { years := 3 }) w y) }
 
 --| 고압가스 안전관리법 · L001850.A33_2.P5 · 규범 N12 (permission)
 def A33_2.N12 : NormB (Entity) :=
@@ -3678,7 +3674,8 @@ def A40.I1 : SanctionB :=
     --| 부과 요건: 변경허가위반 (x 가 허가받은 사항 y 를 변경허가 없이 변경함(상호·대표자 제외))
     trigger := fun w x => (∃ y : Entity, («변경허가위반» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 고압가스 안전관리법 · L001850.A40.I2 · 형벌 (필수, 법원)
 def A40.I2 : SanctionB :=
@@ -3688,7 +3685,8 @@ def A40.I2 : SanctionB :=
     --| 부과 요건: 변경등록위반 (x 가 등록받은 사항 y 를 변경등록 없이 변경함(상호·대표자 제외))
     trigger := fun w x => (∃ y : Entity, («변경등록위반» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 고압가스 안전관리법 · L001850.A40.I3 · 형벌 (필수, 법원)
 def A40.I3 : SanctionB :=
@@ -3698,7 +3696,8 @@ def A40.I3 : SanctionB :=
     --| 부과 요건: 안전점검미실시 (x 가 수요자 시설 y 에 대한 안전점검을 실시하지 아니함)
     trigger := fun w x => (∃ y : Entity, («안전점검미실시» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 고압가스 안전관리법 · L001850.A40.I4 · 형벌 (필수, 법원)
 def A40.I4 : SanctionB :=
@@ -3708,7 +3707,8 @@ def A40.I4 : SanctionB :=
     --| 부과 요건: 안전성평가미실시 (x 가 시설 y 에 대한 안전성 평가 또는 안전성향상계획 제출을 하지 아니함)
     trigger := fun w x => (∃ y : Entity, («안전성평가미실시» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 고압가스 안전관리법 · L001850.A40.I5 · 형벌 (필수, 법원)
 def A40.I5 : SanctionB :=
@@ -3718,7 +3718,8 @@ def A40.I5 : SanctionB :=
     --| 부과 요건: 안전성향상계획미이행 (x 가 작성·제출한 안전성향상계획 y 를 이행하지 아니함)
     trigger := fun w x => (∃ y : Entity, («안전성향상계획미이행» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 고압가스 안전관리법 · L001850.A40.I6 · 형벌 (필수, 법원)
 def A40.I6 : SanctionB :=
@@ -3728,7 +3729,8 @@ def A40.I6 : SanctionB :=
     --| 부과 요건: 검사감리미수검 (x 가 시설 y 에 대한 검사·감리를 받지 아니함)
     trigger := fun w x => (∃ y : Entity, («검사감리미수검» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 고압가스 안전관리법 · L001850.A40.I7 · 형벌 (필수, 법원)
 def A40.I7 : SanctionB :=
@@ -3738,7 +3740,8 @@ def A40.I7 : SanctionB :=
     --| 부과 요건: 검사미합격사용진열 (x 가 검사·재검사를 받지 않은 용기등 y 를 양도·사용·판매목적 진열함)
     trigger := fun w x => (∃ y : Entity, («검사미합격사용진열» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 고압가스 안전관리법 · L001850.A40.I8 · 형벌 (필수, 법원)
 def A40.I8 : SanctionB :=
@@ -3748,7 +3751,8 @@ def A40.I8 : SanctionB :=
     --| 부과 요건: 품질기준미달판매 (x 가 품질기준 미달 고압가스 y 를 판매·인도하거나 그 목적으로 저장·운송·보관함)
     trigger := fun w x => (∃ y : Entity, («품질기준미달판매» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 고압가스 안전관리법 · L001850.A40.I9 · 형벌 (필수, 법원)
 def A40.I9 : SanctionB :=
@@ -3758,7 +3762,8 @@ def A40.I9 : SanctionB :=
     --| 부과 요건: 품질검사미수검 (x 가 고압가스 y 에 대한 품질검사를 받지 아니하거나 거부·방해·기피함)
     trigger := fun w x => (∃ y : Entity, («품질검사미수검» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 고압가스 안전관리법 · L001850.A40.I9_2 · 형벌 (필수, 법원)
 def A40.I9_2 : SanctionB :=
@@ -3768,7 +3773,8 @@ def A40.I9_2 : SanctionB :=
     --| 부과 요건: 인증미취득안전설비 (x 가 인증을 받지 아니한 안전설비 y 를 양도·임대·사용 또는 판매목적 진열함)
     trigger := fun w x => (∃ y : Entity, («인증미취득안전설비» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 고압가스 안전관리법 · L001850.A40.I10 · 형벌 (필수, 법원)
 def A40.I10 : SanctionB :=
@@ -3778,7 +3784,8 @@ def A40.I10 : SanctionB :=
     --| 부과 요건: 매설확인미협조 (x 가 굴착공사 관련 매설상황 확인을 하여 주지 아니함)
     trigger := fun w x => (∃ y : Entity, («매설확인미협조» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 고압가스 안전관리법 · L001850.A40.I11 · 형벌 (필수, 법원)
 def A40.I11 : SanctionB :=
@@ -3788,7 +3795,8 @@ def A40.I11 : SanctionB :=
     --| 부과 요건: 굴착조치미이행 (x 가 굴착공사 전 제23조의3제4항 각 호 조치를 하지 아니함)
     trigger := fun w x => (∃ y : Entity, («굴착조치미이행» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 고압가스 안전관리법 · L001850.A40.I12 · 형벌 (필수, 법원)
 def A40.I12 : SanctionB :=
@@ -3798,7 +3806,8 @@ def A40.I12 : SanctionB :=
     --| 부과 요건: 개시통보전굴착 (x 가 굴착공사 개시통보를 받기 전에 굴착공사 y 를 함)
     trigger := fun w x => (∃ y : Entity, («개시통보전굴착» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 고압가스 안전관리법 · L001850 · 형벌 (필수, 법원)
 def A42.I1 : SanctionB :=

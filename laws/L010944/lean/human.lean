@@ -7,18 +7,13 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010944
 open Lawlean Lawlean.Sym
 
-opaque «7일» : World → Entity → Prop
-opaque «7일이내» : World → Entity → Prop
 opaque «거부» : World → Entity → Entity → Prop
 opaque «거부/1» : World → Entity → Prop
 opaque «결정고지/1» : World → Entity → Prop
 opaque «기각» : World → Entity → Prop
 opaque «기각결정» : World → Entity → Entity → Prop
-opaque «기간15일이내» : World → Entity → Entity → Prop
-opaque «기간15일이내/1» : World → Entity → Prop
 opaque «기간내» : World → Entity → Entity → Entity → Prop
 opaque «기한» : World → Entity → Entity → Prop
-opaque «기한3일이내» : World → Entity → Entity → Prop
 opaque «노역장유치/2» : World → Entity → Entity → Prop
 opaque «노역장유치기간» : World → Entity → Prop
 opaque «대상자» : World → Entity → Prop
@@ -58,6 +53,10 @@ opaque «필요/1» : World → Entity → Prop
 opaque «항고제기/1» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «허가청구/1» : World → Entity → Prop
+
+opaque «□집행제외» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «허가기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -99,8 +98,6 @@ opaque «허가청구» : World → Entity → Entity → Prop
 
 opaque «허가여부결정» : World → Entity → Entity → Prop
 
-opaque «허가기한14일» : World → Entity → Entity → Prop
-
 opaque «출석자료요구기간» : World → Entity → Prop
 
 opaque «허가불가» : World → Entity → Entity → Prop
@@ -118,8 +115,6 @@ opaque «출석자료요구» : World → Entity → Entity → Prop
 opaque «제3자자료요구» : World → Entity → Entity → Entity → Prop
 
 opaque «시간산정» : World → Entity → Entity → Prop
-
-opaque «1시간미만집행제외» : World → Entity → Prop
 
 opaque «벌금납부의무» : World → Entity → Entity → Prop
 
@@ -398,7 +393,7 @@ def A5.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신청 (x 는 법원에 대한 신청)
     cond := fun w (x, k, a) => ((«신청» w k) ∧ («접수» w a k) ∧ Sym.«행위자» w a x)
     --| 행위: 결정 (x 는 결정)
-    act := fun w (x, k, a) => (∃ e c : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («청구여부» w c) ∧ (∃ auto3 : Entity, ((«7일» w auto3) ∧ («기간내» w a e auto3)))))
+    act := fun w (x, k, a) => (∃ e c : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («청구여부» w c) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { days := 7 })) ∧ («기간내» w a e auto3)))))
     --| 면제: 자료제출요구 (법원 x 가 자료 y 의 제출을 요구함)
     exempt := fun w (x, k, a) => (∃ e : Entity, ((«출석요구» w e) ∨ («자료제출요구/1» w e))) }
 
@@ -423,7 +418,7 @@ def A6.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 허가청구 (x 가 y 에 대해 사회봉사 허가를 청구함), 검사 (x 는 검사)
     cond := fun w (x, a, e) => ((«허가청구/1» w a) ∧ (∃ auto4 : Entity, ((«검사» w auto4) ∧ Sym.«행위자» w a auto4)))
     --| 행위: 허가여부결정 (법원 x 가 사건 y 에 대해 허가 여부를 결정함), 허가기한14일 (사건 a 로부터 사건 e 까지 14일 이내), 경제적능력 (대상자 x 의 경제적 능력 (불확정)), 신체적능력 (대상자 x 의 사회봉사 이행에 필요한 신체적 능력 (불확정)), 주거안정성 (대상자 x 의 주거 안정성 (불확정))
-    act := fun w (x, a, e) => (∃ e : Entity, ((«허가여부결정» w e x) ∧ Sym.«대상» w e a ∧ («허가기한14일» w a e) ∧ (Sym.evaluative2 "경제적 능력" "L010944.A6.P1" w e x) ∧ (Sym.evaluative2 "신체적 능력" "L010944.A6.P1" w e x) ∧ (Sym.evaluative2 "주거의 안정성 등" "L010944.A6.P1" w e x)))
+    act := fun w (x, a, e) => (∃ e : Entity, ((«허가여부결정» w e x) ∧ Sym.«대상» w e a ∧ («허가기한□» (.period { days := 14 }) w a e) ∧ (Sym.evaluative2 "경제적 능력" "L010944.A6.P1" w e x) ∧ (Sym.evaluative2 "신체적 능력" "L010944.A6.P1" w e x) ∧ (Sym.evaluative2 "주거의 안정성 등" "L010944.A6.P1" w e x)))
     --| 면제: 출석자료요구기간 (제3항 출석·자료제출 요구에 걸린 기간 (기한 산정에서 제외))
     exempt := fun w (x, a, e) => («출석자료요구기간» w e) }
 
@@ -463,7 +458,7 @@ def A6.N4 : NormB (Entity × Entity) :=
     --| 행위: 시간산정 (법원 x 가 노역장 유치 기간에 상응하는 사회봉사시간 y 를 산정함), 상응벌금액 (c 는 시간 t 에 상응하는 벌금액)
     act := fun w (x, t) => (∃ t : Entity, ((«시간산정» w t x) ∧ («상응벌금액» w t x)))
     --| 면제: 1시간미만집행제외 (산정된 사회봉사시간 중 1시간 미만 부분 (집행하지 아니함))
-    exempt := fun w (x, t) => («1시간미만집행제외» w t) }
+    exempt := fun w (x, t) => («□집행제외» (.bound .lt (.period { hours := 1 })) w t) }
 
 --| 벌금 미납자의 사회봉사 집행에 관한 특례법 · L010944.A6.P5 · 규범 N5 (obligation)
 def A6.N5 : NormB (Entity × Entity × Entity) :=
@@ -474,7 +469,7 @@ def A6.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 고지 (행위자가 상대방에게 c 를 알림 (고지의 의미는 행정절차법 고지에 준함))
     cond := fun w (x, b, e) => («고지» w e x)
     --| 행위: 벌금납부의무 (사회봉사 불허가 미납자 x 가 결정 고지일로부터 15일 이내에 벌금 y 를 냄)
-    act := fun w (x, b, e) => (∃ e2 : Entity, ((«벌금납부의무/3» w e2 x b) ∧ («기간15일이내» w e e2))) }
+    act := fun w (x, b, e) => (∃ e2 : Entity, ((«벌금납부의무/3» w e2 x b) ∧ (Quantity.span .le ({ days := 15 }) w e e2))) }
 
 --| 벌금 미납자의 사회봉사 집행에 관한 특례법 · L010944.A6.P5 · 규범 N6 (declaration)
 def A6.N6 : NormB (Entity × Entity) :=
@@ -483,7 +478,7 @@ def A6.N6 : NormB (Entity × Entity) :=
     --| 주체: 벌금미납자 (벌금 미납자)
     subject := fun w (x, e) => («벌금미납자» w x)
     --| 조건: 벌금납부의무 (사회봉사 불허가 미납자 x 가 결정 고지일로부터 15일 이내에 벌금 y 를 냄)
-    cond := fun w (x, e) => (¬ («벌금납부의무» w e x) ∧ («기간15일이내/1» w e))
+    cond := fun w (x, e) => (¬ («벌금납부의무» w e x) ∧ («기간□» (.bound .le (.period { days := 15 })) w e))
     --| 행위: 노역장유치 (기간 내 미납벌금을 내지 아니한 대상자의 노역장 유치)
     act := fun w (x, e) => (∃ e2 : Entity, («노역장유치/2» w e2 x))
     --| 면제: 벌금납입기간경과 (형법 제69조제1항 벌금 납입기간이 지남)
@@ -511,7 +506,7 @@ def A7.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 허가확정 (a 는 사회봉사 허가가 확정된 사건, i 는 대상자), 허가 (법원 y 가 사람 x 에게 사회봉사를 허가함)
     cond := fun w (x, a, i, k, e) => ((«허가확정» w a i) ∧ («허가» w x i))
     --| 행위: 송부 (e 는 서류 c 를 보내는 사건), 서류 (x 는 사회봉사 집행에 필요한 서류 (허가서, 판결문 등본, 약식명령 등본 등)), 주거지관할 (x 는 대상자 i 의 주거지를 관할하는 보호관찰소의 장)
-    act := fun w (x, a, i, k, e) => (∃ e c : Entity, ((«송부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e k ∧ Sym.«내용» w e c ∧ («서류» w c) ∧ («주거지관할» w k i) ∧ («기한3일이내» w a e))) }
+    act := fun w (x, a, i, k, e) => (∃ e c : Entity, ((«송부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e k ∧ Sym.«내용» w e c ∧ («서류» w c) ∧ («주거지관할» w k i) ∧ (Quantity.span .le ({ days := 3 }) w a e))) }
 
 --| 벌금 미납자의 사회봉사 집행에 관한 특례법 · L010944.A8.P1 · 규범 N1 (obligation)
 --| 상대방 y 는 주거지관할 보호관찰소장으로 결속. 신고대상정보는 주거·직업 및 대통령령사항 포함
@@ -594,7 +589,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사회봉사허가 (x 는 사회봉사가 허가된 날(시점))
     cond := fun w (x, s, a) => ((«사회봉사허가» w s) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a s)
     --| 행위: 마침 (사건 e 가 사회봉사의 집행을 마치는 것, 대상 개체는 사회봉사), 6개월이내 (시점 a 에서 사건 e 까지의 경과가 6개월 이내)
-    act := fun w (x, s, a) => (∃ e : Entity, ((«마침» w e s) ∧ (Sym.timely "6개월 이내에" "L010944.A11" w s e)))
+    act := fun w (x, s, a) => (∃ e : Entity, ((«마침» w e s) ∧ (Quantity.span .le ({ months := 6 }) w s e)))
     --| 면제: -
     exempt := fun w (x, s, a) => False }
 
@@ -736,7 +731,7 @@ def A14.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, e) => (∃ e : Entity, ((«취소통지» w e) ∧ Sym.«상대방» w e x))
     --| 행위: 미납벌금납부 (대상자 x 가 취소통지 후 7일 내 남은 사회봉사시간 해당 미납벌금을 냄)
-    act := fun w (x, i, e) => (∃ f : Entity, ((«미납벌금납부» w f x) ∧ (∃ auto10 : Entity, ((«7일이내» w auto10) ∧ («기한» w f auto10))))) }
+    act := fun w (x, i, e) => (∃ f : Entity, ((«미납벌금납부» w f x) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.bound .le (.period { days := 7 }))) ∧ («기한» w f auto10))))) }
 
 --| 벌금 미납자의 사회봉사 집행에 관한 특례법 · L010944.A14.P7 · 규범 N8 (declaration)
 def A14.N8 : NormB (Entity) :=

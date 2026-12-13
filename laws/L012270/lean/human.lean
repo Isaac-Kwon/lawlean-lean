@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012270
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «거부» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
@@ -697,8 +696,6 @@ opaque «승인취소» : World → Entity → Entity → Prop
 opaque «거짓부정승인» : World → Entity → Entity → Prop
 
 opaque «사업시작» : World → Entity → Entity → Prop
-
-opaque «5년경과» : World → Entity → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -1421,7 +1418,7 @@ def A8.N11 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (위원 x 의 임기는 y)
-    act := fun w x => (∃ auto12 : Entity, ((«2년» w auto12) ∧ («임기» w x auto12)))
+    act := fun w x => (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { years := 2 })) ∧ («임기» w x auto12)))
     --| 면제: 재직재임 (x 는 그 직위에 재직하는 기간 동안 재임하는 공무원인 위원)
     exempt := fun w x => («재직재임» w x) }
 
@@ -2198,7 +2195,7 @@ def A36.N1 : NormB (Entity × Entity) :=
     --| 주체: 산림청장 (x 는 산림청장)
     subject := fun w (x, i) => («산림청장» w x)
     --| 조건: 사업시행자 (x 는 산림복지단지를 조성하는 사업시행자), 승인받음 (x 가 실시계획 승인 i 를 받음), 거짓부정승인 (x 가 거짓이나 부정한 방법으로 승인 i 를 받음), 5년경과 (승인 i 를 받은 날부터 5년이 지남), 정당사유없음 (정당한 사유 없이)
-    cond := fun w (x, i) => (∃ y : Entity, ((«사업시행자» w y) ∧ («승인받음» w y i) ∧ ((«거짓부정승인» w y i) ∨ ((«5년경과» w y i) ∧ (Sym.evaluative2 "정당한 사유 없이" "L012270.A36.I2" w y i)))))
+    cond := fun w (x, i) => (∃ y : Entity, ((«사업시행자» w y) ∧ («승인받음» w y i) ∧ ((«거짓부정승인» w y i) ∨ ((Quantity.span .ge ({ years := 5 }) w y i) ∧ (Sym.evaluative2 "정당한 사유 없이" "L012270.A36.I2" w y i)))))
     --| 행위: 승인취소 (x 의 승인 i 를 취소하는 행위)
     act := fun w (x, i) => (∃ e : Entity, ((«승인취소» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 

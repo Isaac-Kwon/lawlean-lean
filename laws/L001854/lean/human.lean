@@ -196,8 +196,6 @@ opaque «전선» : World → Entity → Prop
 opaque «전선로설치자» : World → Entity → Prop
 opaque «전선지지시설» : World → Entity → Prop
 opaque «정보» : World → Entity → Prop
-opaque «제43조해당» : World → Entity → Prop
-opaque «제49조사업» : World → Entity → Prop
 opaque «제공» : World → Entity → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공받음» : World → Entity → Entity → Prop
@@ -244,6 +242,17 @@ opaque «협의/2» : World → Entity → Entity → Prop
 opaque «협의내용» : World → Entity → Prop
 opaque «환경보존조치마련/1» : World → Entity → Prop
 opaque «흐름품질유지/1» : World → Entity → Prop
+
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «신고기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «신고기한□/1.1» : Quantity.Value → World → Entity → Prop
+opaque «유예기간□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «조사□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «준비기간상한□» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
 
 opaque «기본제도» : World → Entity → Prop
 
@@ -470,8 +479,6 @@ opaque «허가준비기간» : World → Entity → Entity → Prop
 opaque «준비기간지정» : World → Entity → Entity → Prop
 
 opaque «준비기간연장» : World → Entity → Entity → Prop
-
-opaque «준비기간상한10년» : World → Entity → Prop
 
 opaque «사업시작사실» : World → Entity → Prop
 
@@ -719,8 +726,6 @@ opaque «약관작성» : World → Entity → Entity → Prop
 
 opaque «보완공급약관» : World → Entity → Prop
 
-opaque «제16조제2항적용» : World → Entity → Prop
-
 opaque «재생에너지생산» : World → Entity → Entity → Prop
 
 opaque «전력시장거래» : World → Entity → Entity → Prop
@@ -878,8 +883,6 @@ opaque «위탁취급자» : World → Entity → Prop
 opaque «조사계획통지» : World → Entity → Entity → Prop
 
 opaque «조사계획내용» : World → Entity → Entity → Prop
-
-opaque «조사7일전» : World → Entity → Entity → Prop
 
 opaque «조사권한증표» : World → Entity → Entity → Prop
 
@@ -1144,8 +1147,6 @@ opaque «중간복구명령» : World → Entity → Entity → Prop
 opaque «사업정지요청» : World → Entity → Entity → Prop
 
 opaque «유예» : World → Entity → Entity → Entity → Prop
-
-opaque «유예기간6개월» : World → Entity → Prop
 
 opaque «사업정지방법절차» : World → Entity → Prop
 def «사업정지방법절차».delegated : Delegated Unit :=
@@ -1548,8 +1549,6 @@ opaque «단체경력자» : World → Entity → Prop
 opaque «재직기간합산» : World → Entity → Prop
 
 opaque «공무원아님» : World → Entity → Prop
-
-opaque «임기3년» : World → Entity → Prop
 
 opaque «연임가능» : World → Entity → Prop
 
@@ -2009,10 +2008,6 @@ opaque «시장외거래» : World → Entity → Prop
 
 opaque «물밑선로손상행위» : World → Entity → Prop
 
-opaque «징역3년이하» : World → Entity → Prop
-
-opaque «벌금3천만원이하» : World → Entity → Prop
-
 opaque «병과가능» : World → Entity → Prop
 
 opaque «등록변경미이행» : World → Entity → Prop
@@ -2063,57 +2058,57 @@ opaque «대통령령과태료기준» : World → Entity → Prop
 def «대통령령과태료기준».delegated : Delegated Unit :=
   { src := "L001854.A108.P3", instrument := "대통령령", what := "과태료 부과·징수의 방법" }
 
+--| 전기사업법 · L001854.A2.I3 · 정의 «발전사업»
+def «발전사업» : World → Entity → Prop :=
+  fun w x => ((«사업» w x) ∧ (∃ auto1 : Entity, ((«생산공급/1» w auto1) ∧ («목적» w x auto1))))
+
 --| 전기사업법 · L001854.A2.I11 · 정의 «구역전기사업»
 def «구역전기사업» : World → Entity → Prop :=
-  fun w x => ((«사업» w x) ∧ (∃ auto1 : Entity, ((«구역공급/1» w auto1) ∧ («목적» w x auto1))))
-
---| 전기사업법 · L001854.A2.I7 · 정의 «배전사업»
-def «배전사업» : World → Entity → Prop :=
-  fun w x => ((«사업» w x) ∧ (∃ auto2 : Entity, ((«배전설비운용/1» w auto2) ∧ («목적» w x auto2))))
-
---| 전기사업법 · L001854.A2.I12_4 · 정의 «전기자동차충전사업»
-def «전기자동차충전사업» : World → Entity → Prop :=
-  fun w x => ((«사업» w x) ∧ (∃ auto3 : Entity, ((«전기자동차유상공급/1» w auto3) ∧ («목적» w x auto3))))
+  fun w x => ((«사업» w x) ∧ (∃ auto2 : Entity, ((«구역공급/1» w auto2) ∧ («목적» w x auto2))))
 
 --| 전기사업법 · L001854.A2.I12_8 · 정의 «재생에너지전기공급사업»
 def «재생에너지전기공급사업» : World → Entity → Prop :=
-  fun w x => ((«사업» w x) ∧ (∃ auto4 : Entity, ((«재생에너지전기공급/1» w auto4) ∧ («목적» w x auto4))))
+  fun w x => ((«사업» w x) ∧ (∃ auto3 : Entity, ((«재생에너지전기공급/1» w auto3) ∧ («목적» w x auto3))))
+
+--| 전기사업법 · L001854.A2.I12_4 · 정의 «전기자동차충전사업»
+def «전기자동차충전사업» : World → Entity → Prop :=
+  fun w x => ((«사업» w x) ∧ (∃ auto4 : Entity, ((«전기자동차유상공급/1» w auto4) ∧ («목적» w x auto4))))
 
 --| 전기사업법 · L001854.A2.I9 · 정의 «전기판매사업»
 def «전기판매사업» : World → Entity → Prop :=
   fun w x => ((«사업» w x) ∧ (∃ auto5 : Entity, ((«전기공급/1» w auto5) ∧ («목적» w x auto5))) ∧ ¬ («전기자동차충전사업» w x) ∧ ¬ («재생에너지전기공급사업» w x) ∧ ¬ («재생에너지전기저장판매사업» w x))
 
---| 전기사업법 · L001854.A2.I3 · 정의 «발전사업»
-def «발전사업» : World → Entity → Prop :=
-  fun w x => ((«사업» w x) ∧ (∃ auto6 : Entity, ((«생산공급/1» w auto6) ∧ («목적» w x auto6))))
-
 --| 전기사업법 · L001854.A2.I5 · 정의 «송전사업»
 def «송전사업» : World → Entity → Prop :=
-  fun w x => ((«사업» w x) ∧ (∃ auto7 : Entity, ((«송전설비관리/1» w auto7) ∧ («목적» w x auto7))))
+  fun w x => ((«사업» w x) ∧ (∃ auto6 : Entity, ((«송전설비관리/1» w auto6) ∧ («목적» w x auto6))))
+
+--| 전기사업법 · L001854.A2.I7 · 정의 «배전사업»
+def «배전사업» : World → Entity → Prop :=
+  fun w x => ((«사업» w x) ∧ (∃ auto7 : Entity, ((«배전설비운용/1» w auto7) ∧ («목적» w x auto7))))
 
 --| 전기사업법 · L001854.A2.I1 · 정의 «전기사업»
 def «전기사업» : World → Entity → Prop :=
   fun w x => ((«발전사업» w x) ∨ («송전사업» w x) ∨ («배전사업» w x) ∨ («전기판매사업» w x) ∨ («구역전기사업» w x))
 
---| 전기사업법 · L001854.A2.I12 · 정의 «구역전기사업자»
-def «구역전기사업자» : World → Entity → Prop :=
-  fun w x => (∃ auto8 : Entity, ((«구역전기사업» w auto8) ∧ («허가받음» w x auto8)))
+--| 전기사업법 · L001854.A2.I10 · 정의 «전기판매사업자»
+def «전기판매사업자» : World → Entity → Prop :=
+  fun w x => (∃ auto8 : Entity, ((«전기판매사업» w auto8) ∧ («허가받음» w x auto8)))
 
 --| 전기사업법 · L001854.A2.I6 · 정의 «송전사업자»
 def «송전사업자» : World → Entity → Prop :=
   fun w x => (∃ auto9 : Entity, ((«송전사업» w auto9) ∧ («허가받음» w x auto9)))
 
+--| 전기사업법 · L001854.A2.I12 · 정의 «구역전기사업자»
+def «구역전기사업자» : World → Entity → Prop :=
+  fun w x => (∃ auto10 : Entity, ((«구역전기사업» w auto10) ∧ («허가받음» w x auto10)))
+
 --| 전기사업법 · L001854.A2.I4 · 정의 «발전사업자»
 def «발전사업자» : World → Entity → Prop :=
-  fun w x => (∃ auto10 : Entity, ((«발전사업» w auto10) ∧ («허가받음» w x auto10)))
+  fun w x => (∃ auto11 : Entity, ((«발전사업» w auto11) ∧ («허가받음» w x auto11)))
 
 --| 전기사업법 · L001854.A2.I8 · 정의 «배전사업자»
 def «배전사업자» : World → Entity → Prop :=
-  fun w x => (∃ auto11 : Entity, ((«배전사업» w auto11) ∧ («허가받음» w x auto11)))
-
---| 전기사업법 · L001854.A2.I10 · 정의 «전기판매사업자»
-def «전기판매사업자» : World → Entity → Prop :=
-  fun w x => (∃ auto12 : Entity, ((«전기판매사업» w auto12) ∧ («허가받음» w x auto12)))
+  fun w x => (∃ auto12 : Entity, ((«배전사업» w auto12) ∧ («허가받음» w x auto12)))
 
 --| 전기사업법 · L001854.A2.I2 · 정의 «전기사업자»
 def «전기사업자» : World → Entity → Prop :=
@@ -2123,41 +2118,41 @@ def «전기사업자» : World → Entity → Prop :=
 def «재생에너지공동접속설비건설사업자» : World → Entity → Prop :=
   fun w x => (∃ auto13 : Entity, ((«재생에너지공동접속설비건설사업» w auto13) ∧ («허가받음» w x auto13)))
 
---| 전기사업법 · L001854.A2.I12_6 · 정의 «소규모전력중개사업»
-def «소규모전력중개사업» : World → Entity → Prop :=
-  fun w x => ((«사업» w x) ∧ (∃ auto14 : Entity, ((«소규모전력거래/1» w auto14) ∧ («목적» w x auto14))))
-
 --| 전기사업법 · L001854.A2.I12_14 · 정의 «송전제약발생지역전기공급사업»
 def «송전제약발생지역전기공급사업» : World → Entity → Prop :=
-  fun w x => ((«사업» w x) ∧ (∃ auto15 : Entity, ((«송전제약전기공급/1» w auto15) ∧ («목적» w x auto15))))
+  fun w x => ((«사업» w x) ∧ (∃ auto14 : Entity, ((«송전제약전기공급/1» w auto14) ∧ («목적» w x auto14))))
+
+--| 전기사업법 · L001854.A2.I12_6 · 정의 «소규모전력중개사업»
+def «소규모전력중개사업» : World → Entity → Prop :=
+  fun w x => ((«사업» w x) ∧ (∃ auto15 : Entity, ((«소규모전력거래/1» w auto15) ∧ («목적» w x auto15))))
 
 --| 전기사업법 · L001854.A2.I12_2 · 정의 «전기신사업»
 def «전기신사업» : World → Entity → Prop :=
   fun w x => ((«전기자동차충전사업» w x) ∨ («소규모전력중개사업» w x) ∨ («재생에너지전기공급사업» w x) ∨ («통합발전소사업» w x) ∨ («재생에너지전기저장판매사업» w x) ∨ («송전제약발생지역전기공급사업» w x))
 
---| 전기사업법 · L001854.A2.I12_13 · 정의 «재생에너지전기저장판매사업자»
-def «재생에너지전기저장판매사업자» : World → Entity → Prop :=
-  fun w x => (∃ auto16 : Entity, ((«재생에너지전기저장판매사업» w auto16) ∧ («등록함» w x auto16)))
+--| 전기사업법 · L001854.A2.I12_11 · 정의 «통합발전소사업자»
+def «통합발전소사업자» : World → Entity → Prop :=
+  fun w x => (∃ auto16 : Entity, ((«통합발전소사업» w auto16) ∧ («등록함» w x auto16)))
 
 --| 전기사업법 · L001854.A2.I12_5 · 정의 «전기자동차충전사업자»
 def «전기자동차충전사업자» : World → Entity → Prop :=
   fun w x => (∃ auto17 : Entity, ((«전기자동차충전사업» w auto17) ∧ («등록함» w x auto17)))
 
---| 전기사업법 · L001854.A2.I12_15 · 정의 «송전제약발생지역전기공급사업자»
-def «송전제약발생지역전기공급사업자» : World → Entity → Prop :=
-  fun w x => (∃ auto18 : Entity, ((«송전제약발생지역전기공급사업» w auto18) ∧ («등록함» w x auto18)))
-
 --| 전기사업법 · L001854.A2.I12_7 · 정의 «소규모전력중개사업자»
 def «소규모전력중개사업자» : World → Entity → Prop :=
-  fun w x => (∃ auto19 : Entity, ((«소규모전력중개사업» w auto19) ∧ («등록함» w x auto19)))
+  fun w x => (∃ auto18 : Entity, ((«소규모전력중개사업» w auto18) ∧ («등록함» w x auto18)))
 
 --| 전기사업법 · L001854.A2.I12_9 · 정의 «재생에너지전기공급사업자»
 def «재생에너지전기공급사업자» : World → Entity → Prop :=
-  fun w x => (∃ auto20 : Entity, ((«재생에너지전기공급사업» w auto20) ∧ («등록함» w x auto20)))
+  fun w x => (∃ auto19 : Entity, ((«재생에너지전기공급사업» w auto19) ∧ («등록함» w x auto19)))
 
---| 전기사업법 · L001854.A2.I12_11 · 정의 «통합발전소사업자»
-def «통합발전소사업자» : World → Entity → Prop :=
-  fun w x => (∃ auto21 : Entity, ((«통합발전소사업» w auto21) ∧ («등록함» w x auto21)))
+--| 전기사업법 · L001854.A2.I12_15 · 정의 «송전제약발생지역전기공급사업자»
+def «송전제약발생지역전기공급사업자» : World → Entity → Prop :=
+  fun w x => (∃ auto20 : Entity, ((«송전제약발생지역전기공급사업» w auto20) ∧ («등록함» w x auto20)))
+
+--| 전기사업법 · L001854.A2.I12_13 · 정의 «재생에너지전기저장판매사업자»
+def «재생에너지전기저장판매사업자» : World → Entity → Prop :=
+  fun w x => (∃ auto21 : Entity, ((«재생에너지전기저장판매사업» w auto21) ∧ («등록함» w x auto21)))
 
 --| 전기사업법 · L001854.A2.I12_3 · 정의 «전기신사업자»
 def «전기신사업자» : World → Entity → Prop :=
@@ -2533,7 +2528,7 @@ def A9.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, p) => True
     --| 행위: 준비기간상한10년 (준비기간은 10년의 범위 내 기후에너지환경부장관 고시 기간을 넘을 수 없음)
-    act := fun w (x, p) => («준비기간상한10년» w p)
+    act := fun w (x, p) => («준비기간상한□» (.period { years := 10 }) w p)
     --| 면제: 정당사유인정 (정당한 사유가 있다고 인정하는 경우)
     exempt := fun w (x, p) => (OT.evaluative "정당한 사유가 있다고 인정하는 경우" "L001854.A9.P2" w x) }
 
@@ -2560,7 +2555,7 @@ def A9.N5 : NormB (Entity × Entity × Entity) :=
     --| 행위: 신고 (사건 e 에서 수수료 결정 내용 c 를 기후에너지환경부장관에게 신고함), 지체없이 (즉시)
     act := fun w (x, e0, d) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e e0 ∧ (Sym.timely "즉시" "L001854.A87.P3" w e0 e)))
     --| 면제: 최초전력거래 (발전사업자 x 가 날짜 d 에 최초로 전력거래를 함), 신고기한30일 (30일 이내), 발전사업자 (x 는 제7조제1항에 따라 발전사업 허가를 받은 자)
-    exempt := fun w (x, e0, d) => (∃ e : Entity, (∃ d : Entity, ((«최초전력거래» w x d) ∧ (Sym.evaluative2 "30일 이내" "L001854.A9.P4" w d e) ∧ ¬ («발전사업자» w x)))) }
+    exempt := fun w (x, e0, d) => (∃ e : Entity, (∃ d : Entity, ((«최초전력거래» w x d) ∧ («신고기한□» (.period { days := 30 }) w d e) ∧ ¬ («발전사업자» w x)))) }
 
 --| 전기사업법 · L001854.A10.P1 · 규범 N1 (obligation)
 --| 기후에너지환경부령 위임 절차 적용
@@ -2952,7 +2947,7 @@ def A16_2.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, e, n) => («기후에너지환경부장관» w x)
     --| 조건: 신고 (사건 e 에서 수수료 결정 내용 c 를 기후에너지환경부장관에게 신고함), 신고기한7일 (7일 이내에 통지)
-    cond := fun w (x, e, n) => (∃ s : Entity, ((«신고/1» w s) ∧ Sym.«대상» w e s ∧ (OT.evaluative "7일 이내에 통지" "L001854.A16_2.P5" w e)))
+    cond := fun w (x, e, n) => (∃ s : Entity, ((«신고/1» w s) ∧ Sym.«대상» w e s ∧ («신고기한□/1.1» (.period { days := 7 }) w e)))
     --| 행위: 통지 (x 가 y 에게 사실을 통지한다)
     act := fun w (x, e, n) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e n)) }
 
@@ -3338,7 +3333,7 @@ def A22.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, e, c) => («조사» w i)
     --| 행위: 조사계획통지 (사건 e 로 조사계획 c 를 조사대상자에게 알림), 조사계획내용 (c 는 조사 일시·이유·내용 등을 포함한 조사계획), 조사7일전 (사건 e 가 조사 a 의 7일 전에 일어남)
-    act := fun w (x, i, e, c) => (∃ e c : Entity, ((«조사계획통지» w e c) ∧ Sym.«행위자» w e x ∧ («조사계획내용» w c i) ∧ («조사7일전» w e i) ∧ (∃ auto36 : Entity, ((«조사대상자» w auto36) ∧ Sym.«상대방» w e auto36))))
+    act := fun w (x, i, e, c) => (∃ e c : Entity, ((«조사계획통지» w e c) ∧ Sym.«행위자» w e x ∧ («조사계획내용» w c i) ∧ («조사□전» (.period { days := 7 }) w e i) ∧ (∃ auto36 : Entity, ((«조사대상자» w auto36) ∧ Sym.«상대방» w e auto36))))
     --| 면제: 긴급또는증거인멸우려 (긴급한 경우나 사전에 알리면 증거인멸 등으로 조사목적을 달성할 수 없다고 인정하는 경우)
     exempt := fun w (x, i, e, c) => (OT.evaluative "긴급한 경우나 사전에 알리면 증거인멸 등으로 조사목적을 달성할 수 없다고 인정하는 경우" "L001854.A22.P3" w i) }
 
@@ -4076,7 +4071,7 @@ def A31_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 발전사업자 (x 는 제7조제1항에 따라 발전사업 허가를 받은 자), 중간복구준공사유 (계절적 요인으로 복구준공이 불가피하게 지연되거나 부분 복구준공이 가능한 경우 등 대통령령으로 정하는 사유)
     cond := fun w (g, x, c) => ((«발전사업자» w x) ∧ (OT.evaluative "계절적 요인으로 복구준공이 불가피하게 지연되거나 부분 복구준공이 가능한 경우 등 대통령령으로 정하는 사유" "L001854.A31_2.P3" w x))
     --| 행위: 유예 (사건 e 에서 g 가 명령 c 를 유예함), 유예기간6개월 (c 는 6개월의 범위 내 유예 기간)
-    act := fun w (g, x, c) => (∃ e : Entity, ((«유예» w e g c) ∧ («유예기간6개월» w c))) }
+    act := fun w (g, x, c) => (∃ e : Entity, ((«유예» w e g c) ∧ («유예기간□» (.period { months := 6 }) w c))) }
 
 --| 전기사업법 · L001854.A32 · 규범 N1 (prohibition)
 --| 면제는 대통령령 위임 규모 기준으로 판정
@@ -4146,7 +4141,7 @@ def A33.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 전력거래정산 (x 는 전력거래의 정산)
     subject := fun w (x, m, r) => («전력거래정산» w x)
     --| 조건: 전력시장운영규칙 (x 는 전력시장운영규칙(전력시장 및 전력계통의 운영에 관한 규칙))
-    cond := fun w (x, m, r) => ((«전력시장운영규칙» w r) ∧ («제43조해당» w r))
+    cond := fun w (x, m, r) => ((«전력시장운영규칙» w r) ∧ («□해당» (.ref "L001854.A43") w r))
     --| 행위: 정산방법 (정산 x 의 구체적 방법은 m 이다), 따름 (m 은 규칙 r 에 따른다)
     act := fun w (x, m, r) => ((«정산방법» w x m) ∧ («따름» w m r)) }
 
@@ -5015,7 +5010,7 @@ def A51.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, y, e) => («기후에너지환경부장관» w x)
     --| 조건: 사업수행목적 (사건 e 가 제49조 사업 수행을 위한 것임), 전기사용 (x 가 전기 y 를 사용함)
-    cond := fun w (x, y, e) => ((∃ auto55 : Entity, ((«제49조사업» w auto55) ∧ («사업수행목적» w e auto55))) ∧ («전기사용» w e y))
+    cond := fun w (x, y, e) => ((∃ auto55 : Entity, ((«□사업» (.ref "L001854.A49") w auto55) ∧ («사업수행목적» w e auto55))) ∧ («전기사용» w e y))
     --| 행위: 부담금부과징수 (사건 e 에서 x 가 개체 y(부담금)를 부과·징수함)
     act := fun w (x, y, e) => (∃ d : Entity, ((«부담금부과징수» w x d) ∧ Sym.«대상» w d y))
     --| 면제: -
@@ -5206,7 +5201,7 @@ def A54.N3 : NormB (Entity) :=
     --| 조건: 전기위원회위원 (x 는 전기위원회 위원)
     cond := fun w x => («전기위원회위원» w x)
     --| 행위: 임기3년 (x 의 임기는 3년이다), 연임가능 (x 는 연임할 수 있다)
-    act := fun w x => ((«임기3년» w x) ∧ («연임가능» w x)) }
+    act := fun w x => ((«임기□» (.period { years := 3 }) w x) ∧ («연임가능» w x)) }
 
 --| 전기사업법 · L001854.A55 · 규범 N1 (prohibition)
 --| 의사에 반하는 해임·해촉 금지; 예외는 각 호
@@ -6254,7 +6249,7 @@ def A101.N1 : NormB (Entity) :=
     --| 조건: 허가받지아니함 (x 가 y 의 허가 또는 변경허가를 받지 아니함), 허가 (x 는 사업 y 에 대한 허가(허가권자가 부여)), 금지행위한자 (x 가 제21조제1항의 금지행위를 함), 명령불이행 (x 가 제23조의 명령을 이행하지 아니함), 승인없이연료제공 (x 가 승인 또는 변경승인 없이 원자력발전연료를 제조·공급함), 시장외거래 (x 가 제31조제1항·제2항 또는 제32조를 위반하여 전력시장 외에서 전력거래를 함), 물밑선로손상행위 (x 가 제70조 위반으로 물밑선로를 손상하거나 손상할 우려 행위를 함)
     cond := fun w x => ((∃ auto69 : Entity, ((«허가/1» w auto69) ∧ («허가받지아니함» w x auto69))) ∨ («금지행위한자» w x) ∨ («명령불이행» w x) ∨ («승인없이연료제공» w x) ∨ («시장외거래» w x) ∨ («물밑선로손상행위» w x))
     --| 행위: 징역3년이하 (3년 이하의 징역), 벌금3천만원이하 (3천만원 이하의 벌금)
-    act := fun w x => ((«징역3년이하» w x) ∧ («벌금3천만원이하» w x)) }
+    act := fun w x => ((«징역□» (.bound .le (.period { years := 3 })) w x) ∧ («벌금□» (.bound .le (.money 30000000)) w x)) }
 
 --| 전기사업법 · L001854.A107 · 규범 N1 (declaration)
 --| 행위자 벌함 외에 법인 또는 개인에게도 벌금형 과함; 단서 면책

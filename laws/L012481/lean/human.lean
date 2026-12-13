@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012481
 open Lawlean Lawlean.Sym
 
-opaque «20일범위» : World → Entity → Prop
-opaque «20일이내» : World → Entity → Prop
-opaque «3년이상» : World → Entity → Prop
 opaque «감정평가법인설립» : World → Entity → Prop
 opaque «감정평가사사무소» : World → Entity → Prop
 opaque «감정평가사인발기인» : World → Entity → Prop
@@ -31,7 +28,6 @@ opaque «국가등의뢰감정평가관련정보» : World → Entity → Prop
 opaque «그밖필요사항» : World → Entity → Prop
 opaque «기간연장/1» : World → Entity → Prop
 opaque «기간연장통지/1» : World → Entity → Prop
-opaque «기한3개월» : World → Entity → Prop
 opaque «납부/1» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «대표사원» : World → Entity → Entity → Prop
@@ -101,12 +97,6 @@ opaque «전자기록매체수록/1» : World → Entity → Prop
 opaque «접수» : World → Entity → Entity → Prop
 opaque «정관변경» : World → Entity → Prop
 opaque «정관인가/1» : World → Entity → Prop
-opaque «제10조업무» : World → Entity → Prop
-opaque «제18조제1항제1호» : World → Entity → Prop
-opaque «제18조제1항제5호» : World → Entity → Prop
-opaque «제18조제1항해당» : World → Entity → Prop
-opaque «제21조제2항제2호해당» : World → Entity → Prop
-opaque «제2항기준» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제한» : World → Entity → Prop
 opaque «조직적수행» : World → Entity → Prop
@@ -129,6 +119,20 @@ opaque «회원권리의무» : World → Entity → Prop
 opaque «회원지도관리» : World → Entity → Prop
 opaque «회칙변경/1» : World → Entity → Prop
 opaque «회칙정함/1» : World → Entity → Prop
+
+opaque «□결격» : Quantity.Value → World → Entity → Prop
+opaque «□결정이의» : Quantity.Value → World → Entity → Prop
+opaque «□기준» : Quantity.Value → World → Entity → Prop
+opaque «□내지□업무» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□범위» : Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□업무수행» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□업무수행자» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «공개기간□» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «등록취소후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «사무소□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -318,8 +322,6 @@ opaque «다른법령허용업무» : World → Entity → Prop
 
 opaque «부수업무» : World → Entity → Entity → Prop
 
-opaque «제1호내지제8호업무» : World → Entity → Prop
-
 opaque «감정평가사시험합격» : World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
@@ -347,8 +349,6 @@ opaque «집행유예선고» : World → Entity → Entity → Prop
 opaque «선고유예선고» : World → Entity → Entity → Prop
 
 opaque «자격취소» : World → Entity → Entity → Prop
-
-opaque «제39조취소사유» : World → Entity → Prop
 
 opaque «확인자료» : World → Entity → Entity → Prop
 
@@ -482,8 +482,6 @@ opaque «결격사유해당» : World → Entity → Prop
 
 opaque «실무수습미이수» : World → Entity → Prop
 
-opaque «등록취소후3년미경과» : World → Entity → Prop
-
 opaque «업무정지중» : World → Entity → Prop
 
 opaque «미성년또는피후견» : World → Entity → Prop
@@ -516,8 +514,6 @@ opaque «개설» : World → Entity → Entity → Prop
 
 opaque «감정평가업하려함» : World → Entity → Prop
 
-opaque «제18조결격» : World → Entity → Prop
-
 opaque «설립인가취소업무정지사원이사» : World → Entity → Prop
 
 opaque «업무정지감정평가사» : World → Entity → Prop
@@ -527,8 +523,6 @@ opaque «합동사무소» : World → Entity → Prop
 opaque «감정평가사수충족» : World → Entity → Entity → Prop
 def «감정평가사수충족».delegated : Delegated Unit :=
   { src := "L012481.A21.P3", instrument := "대통령령", what := "합동사무소에 두어야 하는 감정평가사의 수" }
-
-opaque «사무소1개» : World → Entity → Prop
 
 opaque «둠» : World → Entity → Entity → Prop
 
@@ -572,13 +566,7 @@ opaque «사무직원결격» : World → Entity → Prop
 
 opaque «유죄판결받음» : World → Entity → Prop
 
-opaque «형확정후3년미경과» : World → Entity → Prop
-
-opaque «집행유예기간경과1년미경과» : World → Entity → Prop
-
 opaque «선고유예기간중» : World → Entity → Prop
-
-opaque «자격취소후1년미경과» : World → Entity → Prop
 
 opaque «업무정지기간중» : World → Entity → Prop
 
@@ -840,8 +828,6 @@ opaque «정보» : World → Entity → Prop
 
 opaque «관보등게시» : World → Entity → Entity → Prop
 
-opaque «공개기간3개월이상» : World → Entity → Prop
-
 opaque «공개범위» : World → Entity → Prop
 def «공개범위».delegated : Delegated Unit :=
   { src := "L012481.A39_2.P4", instrument := "대통령령", what := "징계 정보의 공개 범위, 시행·열람의 방법 및 절차" }
@@ -901,8 +887,6 @@ opaque «통보» : World → Entity → Entity → Prop
 opaque «기간연장» : World → Entity → Entity → Prop
 
 opaque «행정심판» : World → Entity → Prop
-
-opaque «제2항결정이의» : World → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
 
@@ -1010,8 +994,6 @@ opaque «출입검사권한» : World → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
 
-opaque «제10조업무수행» : World → Entity → Entity → Prop
-
 opaque «위원회위원» : World → Entity → Prop
 
 opaque «위탁업무종사» : World → Entity → Entity → Prop
@@ -1027,8 +1009,6 @@ opaque «감정평가업무수행» : World → Entity → Prop
 opaque «등록부정» : World → Entity → Prop
 
 opaque «등록거부취소» : World → Entity → Prop
-
-opaque «제10조업무수행자» : World → Entity → Prop
 
 opaque «품위유지위반» : World → Entity → Prop
 
@@ -1437,9 +1417,9 @@ def A10.N9 : NormB (Entity × Entity) :=
     --| 주체: 감정평가법인등 (x 는 감정평가법인등 (제21조 사무소 개설 감정평가사 또는 제29조 인가 감정평가법인))
     subject := fun w (x, u) => («감정평가법인등» w x)
     --| 조건: 제1호내지제8호업무 (x 는 제1호부터 제8호까지의 업무 중 하나)
-    cond := fun w (x, u) => (∃ v : Entity, («제1호내지제8호업무» w v))
+    cond := fun w (x, u) => (∃ v : Entity, («□내지□업무» (.ref "L012481.A10.I1") (.ref "L012481.A10.I8") w v))
     --| 행위: 업무 (x 는 감정평가법인등이 하는 업무 (제10조)), 제1호내지제8호업무 (x 는 제1호부터 제8호까지의 업무 중 하나), 부수업무 (y 는 업무 x 에 부수되는 업무)
-    act := fun w (x, u) => ((«업무» w u) ∧ (∃ v : Entity, ((«제1호내지제8호업무» w v) ∧ («부수업무» w v u)))) }
+    act := fun w (x, u) => ((«업무» w u) ∧ (∃ v : Entity, ((«□내지□업무» (.ref "L012481.A10.I1") (.ref "L012481.A10.I8") w v) ∧ («부수업무» w v u)))) }
 
 --| 감정평가 및 감정평가사에 관한 법률 · L012481.A11 · 규범 N1 (declaration)
 --| 시험 합격 요건이 충족되면 자격이 있다는 선언적 규정으로 옮겼다; 제14조의 시험 절차 자체는 다른 조문 소관
@@ -1624,7 +1604,7 @@ def A16.N2 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 처분받음 (사람 x 가 사건 e 에서 제1항 처분을 받음)
     subject := fun w (x, e) => ((«사람» w x) ∧ (∃ e0 : Entity, («처분받음» w x e0)))
     --| 조건: 처분일 (사건 e 의 날짜 (처분 사건 e 가 일어난 날)), 5년경과 (사건 e 로부터 5년 기간 내 여부 (기간 계산))
-    cond := fun w (x, e) => (∃ d e0 : Entity, ((«처분일» w e0 d) ∧ (Sym.evaluative2 "5년간" "L012481.A16.P2" w e0 e)))
+    cond := fun w (x, e) => (∃ d e0 : Entity, ((«처분일» w e0 d) ∧ (Quantity.span .ge ({ years := 5 }) w e0 e)))
     --| 행위: 응시 (사람 x 가 시험 y 에 응시한다), 시험 (x 는 감정평가사시험(약칭 시험))
     act := fun w (x, e) => (∃ y : Entity, ¬ (∃ e1 : Entity, ((«응시/3» w e1 x y) ∧ («시험» w y)))) }
 
@@ -1661,7 +1641,7 @@ def A17.N3 : NormB (Entity) :=
     --| 조건: 갱신기간 (x 는 갱신기간 (3년 이상))
     cond := fun w g => («갱신기간» w g)
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w g => ((«기간» w g) ∧ («3년이상» w g)) }
+    act := fun w g => ((«기간» w g) ∧ (Quantity.denotes w g (.bound .ge (.period { years := 3 })))) }
 
 --| 감정평가 및 감정평가사에 관한 법률 · L012481.A17.P3 · 규범 N4 (declaration)
 def A17.N4 : NormB (Entity) :=
@@ -1682,7 +1662,7 @@ def A18.N1 : NormB (Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, p) => («국토교통부장관» w x)
     --| 조건: 등록신청 (x 가 y 등록을 신청함), 결격사유해당 (x 는 제12조 각 호의 결격사유에 해당), 실무수습미이수 (x 는 제17조제1항 실무수습 또는 교육연수를 받지 아니함), 등록취소후3년미경과 (x 는 제39조에 따라 등록이 취소된 후 3년이 지나지 아니함), 업무정지중 (x 는 제39조에 따라 업무가 정지되고 그 업무정지 기간이 지나지 아니함), 미성년또는피후견 (x 는 미성년자 또는 피성년후견인·피한정후견인)
-    cond := fun w (x, p) => ((«등록신청» w p x) ∧ ((«결격사유해당» w p) ∨ («실무수습미이수» w p) ∨ («등록취소후3년미경과» w p) ∨ («업무정지중» w p) ∨ («미성년또는피후견» w p)))
+    cond := fun w (x, p) => ((«등록신청» w p x) ∧ ((«결격사유해당» w p) ∨ («실무수습미이수» w p) ∨ («등록취소후□미경과» (.period { years := 3 }) w p) ∨ («업무정지중» w p) ∨ («미성년또는피후견» w p)))
     --| 행위: 등록거부 (x 는 등록 또는 갱신등록의 거부 처분)
     act := fun w (x, p) => («등록거부» w p) }
 
@@ -1774,7 +1754,7 @@ def A21.N2 : NormB (Entity) :=
   { src := "L012481.A21.P2"
     kind := .prohibition
     --| 주체: 제18조결격 (x 는 제18조제1항 각 호의 어느 하나에 해당하는 사람)
-    subject := fun w x => («제18조결격» w x)
+    subject := fun w x => («□결격» (.ref "L012481.A18") w x)
     --| 조건: -
     cond := fun w x => True
     --| 행위: 개설 (e 는 x 가 감정평가사사무소를 개설하는 사건)
@@ -1811,7 +1791,7 @@ def A21.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 사무소1개 (x 는 감정평가업을 위해 설치한 사무소가 1개인 상태)
-    act := fun w x => («사무소1개» w x) }
+    act := fun w x => («사무소□» (.count 1 "개") w x) }
 
 --| 감정평가 및 감정평가사에 관한 법률 · L012481.A21.P5 · 규범 N6 (permission)
 def A21.N6 : NormB (Entity × Entity) :=
@@ -1833,7 +1813,7 @@ def A21.N7 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (y, x) => True
     --| 행위: 제18조결격 (x 는 제18조제1항 각 호의 어느 하나에 해당하는 사람)
-    act := fun w (y, x) => ¬ («제18조결격» w y) }
+    act := fun w (y, x) => ¬ («□결격» (.ref "L012481.A18") w y) }
 
 --| 감정평가 및 감정평가사에 관한 법률 · L012481.A21.P5 · 규범 N8 (prohibition)
 def A21.N8 : NormB (Entity × Entity) :=
@@ -1926,7 +1906,7 @@ def A23.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 감정평가법인등 (x 는 감정평가법인등 (제21조 사무소 개설 감정평가사 또는 제29조 인가 감정평가법인))
     subject := fun w (x, y, s) => («감정평가법인등» w x)
     --| 조건: 의뢰인 (y 는 감정평가 의뢰인)
-    cond := fun w (x, y, s) => ((«의뢰인/1» w y) ∧ («수수료기준» w s) ∧ («제2항기준» w s))
+    cond := fun w (x, y, s) => ((«의뢰인/1» w y) ∧ («수수료기준» w s) ∧ («□기준» (.ref "L012481.A23.P2") w s))
     --| 행위: 수수료기준준수 (x 가 y 와 함께 수수료 요율 및 실비 기준을 준수하여야 함)
     act := fun w (x, y, s) => ((«수수료기준준수» w x s) ∧ («수수료기준준수» w y s)) }
 
@@ -1986,7 +1966,7 @@ def A25.N1 : NormB (Entity × Entity) :=
     --| 주체: 감정평가법인등 (x 는 감정평가법인등 (제21조 사무소 개설 감정평가사 또는 제29조 인가 감정평가법인)), 소속 (y 는 감정평가법인등 x 의 소속 감정평가사)
     subject := fun w (x, e) => (∃ b : Entity, ((«감정평가법인등» w b) ∧ («소속» w x b)))
     --| 조건: 업무수행 (x 가 업무 y 를 하려고 한다)
-    cond := fun w (x, e) => ((«업무수행» w e x) ∧ («제10조업무» w e))
+    cond := fun w (x, e) => ((«업무수행» w e x) ∧ («□업무» (.ref "L012481.A10") w e))
     --| 행위: -
     act := fun w (x, e) => («품위유지» w e x) }
 
@@ -1998,7 +1978,7 @@ def A25.N2 : NormB (Entity × Entity) :=
     --| 주체: 감정평가법인등 (x 는 감정평가법인등 (제21조 사무소 개설 감정평가사 또는 제29조 인가 감정평가법인)), 소속 (y 는 감정평가법인등 x 의 소속 감정평가사)
     subject := fun w (x, e) => (∃ b : Entity, ((«감정평가법인등» w b) ∧ («소속» w x b)))
     --| 조건: 업무수행 (x 가 업무 y 를 하려고 한다)
-    cond := fun w (x, e) => ((«업무수행» w e x) ∧ («제10조업무» w e))
+    cond := fun w (x, e) => ((«업무수행» w e x) ∧ («□업무» (.ref "L012481.A10") w e))
     --| 행위: 공정하게수행 (사건 e 를 공정하고 객관적으로 수행한다)
     act := fun w (x, e) => («공정하게수행/1» w e) }
 
@@ -2009,7 +1989,7 @@ def A25.N3 : NormB (Entity × Entity) :=
     --| 주체: 감정평가법인등 (x 는 감정평가법인등 (제21조 사무소 개설 감정평가사 또는 제29조 인가 감정평가법인)), 소속 (y 는 감정평가법인등 x 의 소속 감정평가사)
     subject := fun w (x, e) => (∃ b : Entity, ((«감정평가법인등» w b) ∧ («소속» w x b)))
     --| 조건: 업무수행 (x 가 업무 y 를 하려고 한다)
-    cond := fun w (x, e) => ((«업무수행» w e x) ∧ («제10조업무» w e))
+    cond := fun w (x, e) => ((«업무수행» w e x) ∧ («□업무» (.ref "L012481.A10") w e))
     --| 행위: 고의중대과실업무잘못 (x 가 사건 e 에서 고의 또는 중대한 과실로 업무를 잘못함)
     act := fun w (x, e) => («고의중대과실업무잘못» w x e) }
 
@@ -2189,7 +2169,7 @@ def A29.N3 : NormB (Entity × Entity) :=
     --| 조건: 사원 (x 는 사단·회사 y 의 사원), 이사 (x 는 법인 y 의 이사), 감정평가사 (x 는 제1항에 따라 등록한 감정평가사)
     cond := fun w (x, y) => ((«사원» w y x) ∨ ((«이사» w y x) ∧ ¬ («감정평가사» w y)))
     --| 행위: 감정평가사아닌사원이사자격 (x 는 토지등 전문성 등 대통령령 자격을 갖춘 감정평가사 아닌 사원·이사)
-    act := fun w (x, y) => ¬ ((«감정평가사아닌사원이사자격» w y) ∧ ((«제18조제1항제1호» w y) ∨ («제18조제1항제5호» w y))) }
+    act := fun w (x, y) => ¬ ((«감정평가사아닌사원이사자격» w y) ∧ ((Quantity.denotes w y (.ref "L012481.A18.P1.I1")) ∨ (Quantity.denotes w y (.ref "L012481.A18.P1.I5")))) }
 
 --| 감정평가 및 감정평가사에 관한 법률 · L012481.A29.P3 · 규범 N4 (obligation)
 def A29.N4 : NormB (Entity × Entity) :=
@@ -2222,7 +2202,7 @@ def A29.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: -
-    act := fun w x => ¬ ((«제18조제1항해당» w x) ∨ («제21조제2항제2호해당» w x)) }
+    act := fun w x => ¬ ((«□해당» (.ref "L012481.A18.P1") w x) ∨ («□해당» (.ref "L012481.A21.P2.I2") w x)) }
 
 --| 감정평가 및 감정평가사에 관한 법률 · L012481.A29.P5 · 규범 N7 (obligation)
 def A29.N7 : NormB (Entity × Entity × Entity) :=
@@ -2258,7 +2238,7 @@ def A29.N9 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, s) => («인가신청» w s y)
     --| 행위: 인가여부통지 (사건 e 로 인가 여부를 신청인에게 알림)
-    act := fun w (x, y, s) => (∀ z : Entity, ((«신청인» w z s) → (∃ e : Entity, ((«인가여부통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e s ∧ («20일이내» w e))))) }
+    act := fun w (x, y, s) => (∀ z : Entity, ((«신청인» w z s) → (∃ e : Entity, ((«인가여부통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e s ∧ (Quantity.denotes w e (.bound .le (.period { days := 20 }))))))) }
 
 --| 감정평가 및 감정평가사에 관한 법률 · L012481.A29.P7 · 규범 N10 (permission)
 def A29.N10 : NormB (Entity × Entity) :=
@@ -2269,7 +2249,7 @@ def A29.N10 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, s) => ¬ («통지가능기간내» w x s)
     --| 행위: 기간연장 (e 는 결정 기간을 30일 범위에서 연장한 사건)
-    act := fun w (x, s) => (∃ e : Entity, ((«기간연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ («20일범위» w e))) }
+    act := fun w (x, s) => (∃ e : Entity, ((«기간연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ («□범위» (.period { days := 20 }) w e))) }
 
 --| 감정평가 및 감정평가사에 관한 법률 · L012481.A29.P7 · 규범 N11 (obligation)
 --| 문서는 전자문서 포함 (정의 후보 행정절차법)
@@ -2301,7 +2281,7 @@ def A29.N13 : NormB (Entity × Entity × Entity) :=
     --| 주체: 감정평가법인 (x 는 제29조 인가를 받은 감정평가법인)
     subject := fun w (x, z, y) => («감정평가법인» w x)
     --| 조건: 소속감정평가사 (y 는 감정평가법인등 x 의 소속 감정평가사)
-    cond := fun w (x, z, y) => (¬ («소속감정평가사» w z x) ∧ («제10조업무» w y))
+    cond := fun w (x, z, y) => (¬ («소속감정평가사» w z x) ∧ («□업무» (.ref "L012481.A10") w y))
     --| 행위: 업무위임금지 (x 법인이 y 에게 제10조 업무를 하게 함)
     act := fun w (x, z, y) => (∃ e : Entity, ((«업무위임금지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e y)) }
 
@@ -2325,7 +2305,7 @@ def A29.N15 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, e0) => («재무제표작성» w e0 x)
     --| 행위: 재무제표제출 (사건 e 로 x 가 재무제표 y 를 국토교통부장관에게 제출), 국토교통부장관 (x 는 국토교통부장관)
-    act := fun w (x, y, e0) => (∃ e : Entity, ((«재무제표제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto9 : Entity, ((«국토교통부장관» w auto9) ∧ Sym.«상대방» w e auto9)) ∧ («기한3개월» w e))) }
+    act := fun w (x, y, e0) => (∃ e : Entity, ((«재무제표제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto9 : Entity, ((«국토교통부장관» w auto9) ∧ Sym.«상대방» w e auto9)) ∧ («기한□» (.period { months := 3 }) w e))) }
 
 --| 감정평가 및 감정평가사에 관한 법률 · L012481.A29.P12 · 규범 N16 (permission)
 def A29.N16 : NormB (Entity × Entity) :=
@@ -2650,7 +2630,7 @@ def A39_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 징계통보 (사건 e 는 협회가 징계 내용을 통보받은 행위), 징계내용 (x 는 징계의 내용)
     cond := fun w (x, c, e0) => ((«징계통보» w e0 x) ∧ Sym.«대상» w e0 c ∧ («징계내용» w c))
     --| 행위: 징계공개 (사건 e 는 협회 인터넷홈페이지에 징계 내용을 3개월 이상 게재하는 행위), 공개기간3개월이상 (사건 e 는 3개월 이상 게재되는 공개)
-    act := fun w (x, c, e0) => (∃ e : Entity, ((«징계공개/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e c ∧ («공개기간3개월이상» w e))) }
+    act := fun w (x, c, e0) => (∃ e : Entity, ((«징계공개/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e c ∧ («공개기간□» (.bound .ge (.period { months := 3 })) w e))) }
 
 --| 감정평가 및 감정평가사에 관한 법률 · L012481.A39_2.P3 · 규범 N3 (obligation)
 def A39_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2790,7 +2770,7 @@ def A42.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L012481.A42.P3"
     kind := .permission
     --| 주체: 제2항결정이의 (x 는 제42조②에 따른 결정에 대한 이의)
-    subject := fun w (x, d, e) => («제2항결정이의» w x)
+    subject := fun w (x, d, e) => («□결정이의» (.ref "L012481.A42.P2") w x)
     --| 조건: 결정 (x 는 결정)
     cond := fun w (x, d, e) => (∃ d : Entity, ((«결정» w d) ∧ Sym.«대상» w d x))
     --| 행위: 행정심판 (x 는 행정심판법에 따른 행정심판 청구 (행정심판법 참조)), 청구 (x 는 청구 (청구취지·청구원인으로 특정))
@@ -3051,7 +3031,8 @@ def A49.I1 : SanctionB :=
     --| 부과 요건: 자격취득부정 (x 는 부정한 방법으로 감정평가사 자격을 취득한 사람)
     trigger := fun w x => («자격취득부정» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 감정평가 및 감정평가사에 관한 법률 · L012481.A49.I2 · 형벌 (재량, 법원)
 def A49.I2 : SanctionB :=
@@ -3061,7 +3042,8 @@ def A49.I2 : SanctionB :=
     --| 부과 요건: 감정평가업무수행 (x 는 감정평가법인등이 아닌 자로서 감정평가업을 한 자)
     trigger := fun w x => («감정평가업무수행» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 감정평가 및 감정평가사에 관한 법률 · L012481.A49.I3 · 형벌 (재량, 법원)
 def A49.I3 : SanctionB :=
@@ -3071,17 +3053,19 @@ def A49.I3 : SanctionB :=
     --| 부과 요건: 등록부정 (x 는 부정한 방법으로 제17조에 따른 등록 또는 갱신등록을 한 사람)
     trigger := fun w x => («등록부정» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 감정평가 및 감정평가사에 관한 법률 · L012481.A49.I4 · 형벌 (재량, 법원)
 def A49.I4 : SanctionB :=
   { src := "L012481.A49.I4", sort := "형벌", imposer := "법원", mandatory := false
     --| 주체: 등록거부취소 (x 는 등록 또는 갱신등록이 거부되었거나 자격·등록이 취소된 사람), 제10조업무수행자 (x 는 제10조의 업무를 한 사람)
-    subject := fun w x => ((«등록거부취소» w x) ∧ («제10조업무수행자» w x))
+    subject := fun w x => ((«등록거부취소» w x) ∧ («□업무수행자» (.ref "L012481.A10") w x))
     --| 부과 요건: 등록거부취소 (x 는 등록 또는 갱신등록이 거부되었거나 자격·등록이 취소된 사람), 제10조업무수행자 (x 는 제10조의 업무를 한 사람)
-    trigger := fun w x => ((«등록거부취소» w x) ∧ («제10조업무수행자» w x))
+    trigger := fun w x => ((«등록거부취소» w x) ∧ («□업무수행자» (.ref "L012481.A10") w x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 감정평가 및 감정평가사에 관한 법률 · L012481.A49.I5 · 형벌 (재량, 법원)
 def A49.I5 : SanctionB :=
@@ -3091,7 +3075,8 @@ def A49.I5 : SanctionB :=
     --| 부과 요건: 품위유지위반 (x 는 제25조제1항을 위반하여 고의로 업무를 잘못한 자), 유도요구따름 (x 는 제25조제6항을 위반하여 제28조의2의 유도 또는 요구에 따른 자)
     trigger := fun w x => ((«품위유지위반» w x) ∨ («유도요구따름» w x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 감정평가 및 감정평가사에 관한 법률 · L012481.A49.I6 · 형벌 (재량, 법원)
 def A49.I6 : SanctionB :=
@@ -3101,7 +3086,8 @@ def A49.I6 : SanctionB :=
     --| 부과 요건: 대가이익제공 (x 는 제25조제4항을 위반하여 업무 대가를 받거나 감정평가 수주 대가로 이익을 제공·약속한 자)
     trigger := fun w x => («대가이익제공» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 감정평가 및 감정평가사에 관한 법률 · L012481.A49.I6_2 · 형벌 (재량, 법원)
 def A49.I6_2 : SanctionB :=
@@ -3111,7 +3097,8 @@ def A49.I6_2 : SanctionB :=
     --| 부과 요건: 특정가액유도요구 (x 는 제28조의2를 위반하여 특정 가액으로 감정평가를 유도 또는 요구한 자)
     trigger := fun w x => («특정가액유도요구» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 감정평가 및 감정평가사에 관한 법률 · L012481.A49.I7 · 형벌 (재량, 법원)
 def A49.I7 : SanctionB :=
@@ -3121,7 +3108,8 @@ def A49.I7 : SanctionB :=
     --| 부과 요건: 정관거짓인가 (x 는 정관을 거짓으로 작성하는 등 부정한 방법으로 제29조 인가를 받은 자)
     trigger := fun w x => («정관거짓인가» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 감정평가 및 감정평가사에 관한 법률 · L012481 · 형벌 (필수, 법원)
 def A50 : SanctionB :=
@@ -3137,7 +3125,7 @@ def A50 : SanctionB :=
 def A48.P1 : Deeming :=
   { src := "L012481.A48"
     --| 간주 대상: 감정평가사 (x 는 제1항에 따라 등록한 감정평가사), 제10조업무수행 (x 는 사건/업무 k 를 제10조제1호·제2호 업무로 수행한다), 위원회위원 (x 는 제40조 위원회의 위원), 공무원 (x 는 공무원), 협회임직원 (x 는 협회의 임직원), 위탁업무 (k 는 제46조에 따라 위탁된 업무), 위탁업무종사 (x 는 제46조 위탁업무에 종사한다 (업무 k))
-    who := fun w x => (∃ k : Entity, (∃ q : Entity, (((«감정평가사» w q) ∧ («제10조업무수행» w q k) ∧ (x = q)) ∨ ((«위원회위원» w x) ∧ ¬ («공무원» w x)) ∨ ((«협회임직원» w x) ∧ (∃ k : Entity, ((«위탁업무» w k) ∧ («위탁업무종사» w x k)))))))
+    who := fun w x => (∃ k : Entity, (∃ q : Entity, (((«감정평가사» w q) ∧ («□업무수행» (.ref "L012481.A10") w q k) ∧ (x = q)) ∨ ((«위원회위원» w x) ∧ ¬ («공무원» w x)) ∨ ((«협회임직원» w x) ∧ (∃ k : Entity, ((«위탁업무» w k) ∧ («위탁업무종사» w x k)))))))
     scopeUids := ["L001692.A129", "L001692.A130", "L001692.A131", "L001692.A132"] }
 
 end Lawlean.Sym.L012481

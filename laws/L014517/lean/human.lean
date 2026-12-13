@@ -29,6 +29,8 @@ opaque «진단/1» : World → Entity → Prop
 opaque «피해발생가능/1» : World → Entity → Prop
 opaque «효과의견/1» : World → Entity → Prop
 
+opaque «□부터□까지부합» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+
 opaque «소» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -84,8 +86,6 @@ opaque «정책반영» : World → Entity → Entity → Prop
 opaque «성실이행» : World → Entity → Entity → Prop
 
 opaque «행정계획정책» : World → Entity → Prop
-
-opaque «제1항부터제5항까지부합» : World → Entity → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -449,7 +449,7 @@ def A3.N6 : NormB (Entity × Entity) :=
     --| 조건: 행정계획정책 (x 는 다른 법령에 따라 수립하는 행정계획 또는 정책 (행정절차법 L001362.A40_4 참조))
     cond := fun w (x, y) => («행정계획정책» w y)
     --| 행위: 제1항부터제5항까지부합 (x 는 y(제1항부터 제5항까지의 원칙)에 부합함)
-    act := fun w (x, y) => («제1항부터제5항까지부합» w y x) }
+    act := fun w (x, y) => («□부터□까지부합» (.ref "L014517.A3.P1") (.ref "L014517.A3.P5") w y x) }
 
 --| 산업전환에 따른 고용안정 지원 등에 관한 법률 · L014517.A4.P1 · 규범 N1 (obligation)
 --| 제7조 기본계획 포함 시책 강구; 참조 L014517.A7

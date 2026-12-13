@@ -32,6 +32,8 @@ opaque «표창/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협회설립목적» : World → Entity → Prop
 
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «재난안전산업진흥목적» : World → Entity → Prop
@@ -276,8 +278,6 @@ opaque «기준불일치» : World → Entity → Prop
 opaque «생산곤란» : World → Entity → Prop
 
 opaque «권리침해» : World → Entity → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Prop
 
 opaque «취소절차» : World → Entity → Prop
 def «취소절차».delegated : Delegated Unit :=
@@ -842,7 +842,7 @@ def A18.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, k, c) => (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k))
     --| 면제: 제1호해당 (인증 k 가 제1호(거짓·부정 방법)에 해당), 방법부정 (인증 k 를 거짓 또는 부정한 방법으로 받음)
-    exempt := fun w (x, k, c) => ¬ ((«제1호해당» w k) ∨ («방법부정» w k c)) }
+    exempt := fun w (x, k, c) => ¬ ((«□해당» (.ref "L014215.A18.P1.I1") w k) ∨ («방법부정» w k c)) }
 
 --| 재난안전산업 진흥법 · L014215.A20.P1 · 규범 N1 (permission)
 --| 예산의 범위에서 필요한 비용 등을 지원할 수 있다; 지원 대상 창업자 개체는 원문에 없음

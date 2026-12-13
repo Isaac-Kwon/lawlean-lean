@@ -1,0 +1,81 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_denotes": 1,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A10.N5",
+   "src": "L009506.A10.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "이사정수3분의2찬성",
+   "owner": "A10.N8",
+   "src": "L009506.A10.P7",
+   "status": "typed",
+   "stem": "이사정수□찬성",
+   "values": [
+    {
+     "den": 3,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사업연도시작전20일",
+   "owner": "A18.N1",
+   "src": "L009506.A18",
+   "status": "typed",
+   "stem": "사업연도시작전□",
+   "values": [
+    {
+     "days": 20,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "다음연도2월말일까지",
+   "owner": "A19.N1",
+   "src": "L009506.A19",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 0,
+      "month": 2,
+      "t": "day"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -27,6 +27,8 @@ opaque «현역병» : World → Entity → Prop
 opaque «현역병입영/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
 
+opaque «복무기간□» : Quantity.Value → World → Entity → Prop
+
 opaque «사람» : World → Entity → Prop
 
 opaque «현역병입영» : World → Entity → Entity → Prop
@@ -62,8 +64,6 @@ opaque «각군참모총장» : World → Entity → Prop
 opaque «해병대사령관» : World → Entity → Prop
 
 opaque «입영» : World → Entity → Prop
-
-opaque «복무기간30개월이상» : World → Entity → Prop
 
 opaque «전역시상등병» : World → Entity → Prop
 
@@ -131,7 +131,7 @@ opaque «특별진급계급예우» : World → Entity → Entity → Prop
 
 --| 30개월 이상 복무한 상등병 만기전역자의 특별진급을 위한 특별법 · L014061.A2.I1 · 정의 «상등병만기전역자»
 def «상등병만기전역자» : World → Entity → Prop :=
-  fun w x => (∃ e : Entity, ((«입영» w e) ∧ Sym.«행위자» w e x ∧ («현역병» w x) ∧ («복무기간30개월이상» w x) ∧ («전역당시상등병» w x)))
+  fun w x => (∃ e : Entity, ((«입영» w e) ∧ Sym.«행위자» w e x ∧ («현역병» w x) ∧ («복무기간□» (.bound .ge (.period { months := 30 })) w x) ∧ («전역당시상등병» w x)))
 
 --| 30개월 이상 복무한 상등병 만기전역자의 특별진급을 위한 특별법 · L014061.A2.I2 · 정의 «특별진급»
 def «특별진급» : World → Entity → Entity → Prop :=
@@ -255,7 +255,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 주체: 신청인 (x 는 이의신청을 할 수 있는 신청인)
     subject := fun w (x, e) => («신청인» w x)
     --| 조건: 결정 (x 는 결정), 통보받은날 (개체 a 에 대하여 사건 e 가 통보받은 날(시점)), 60일이내 (60일 이내)
-    cond := fun w (x, e) => (∃ a d : Entity, ((«결정» w d) ∧ Sym.«대상» w e d ∧ («통보받은날» w a x) ∧ (Sym.evaluative2 "60일 이내" "L014061.A9.P1" w a e)))
+    cond := fun w (x, e) => (∃ a d : Entity, ((«결정» w d) ∧ Sym.«대상» w e d ∧ («통보받은날» w a x) ∧ (Quantity.span .le ({ days := 60 }) w a e)))
     --| 행위: 증명서류첨부 (사건 e 로 개체 x 가 관계 증명서류를 첨부함), 서면 (e 가 서면으로 이루어짐), 이의신청 (사건 e 로 개체 x 가 결정에 대하여 이의를 신청함), 복무기관장 (x 는 상등병 만기전역자가 복무한 각군 참모총장 또는 해병대사령관)
     act := fun w (x, e) => (∃ c : Entity, ((«증명서류첨부» w e x) ∧ («서면» w e) ∧ («이의신청» w e x) ∧ (∃ auto4 : Entity, ((«복무기관장» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ Sym.«내용» w e c)) }
 
@@ -269,7 +269,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이의신청있음 (제1항에 따른 이의신청이 있는 경우 (조건))
     cond := fun w (x, y, e) => («이의신청있음» w y)
     --| 행위: 재심사 (사건 e 로 복무기관장 x 가 특별진급 여부를 다시 심사함), 결정 (x 는 결정), 통보 (사건 e 로 복무기관장 x 가 신청인에게 서면 통보함), 신청인 (x 는 이의신청을 할 수 있는 신청인), 서면 (e 가 서면으로 이루어짐), 60일이내 (60일 이내)
-    act := fun w (x, y, e) => (∃ a : Entity, (∃ e : Entity, ((«재심사» w e x) ∧ (∃ auto5 : Entity, ((«결정» w auto5) ∧ Sym.«대상» w e auto5)) ∧ («통보» w e x) ∧ (∃ auto6 : Entity, ((«신청인» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ («서면» w e) ∧ (Sym.evaluative2 "60일 이내" "L014061.A9.P1" w a e)))) }
+    act := fun w (x, y, e) => (∃ a : Entity, (∃ e : Entity, ((«재심사» w e x) ∧ (∃ auto5 : Entity, ((«결정» w auto5) ∧ Sym.«대상» w e auto5)) ∧ («통보» w e x) ∧ (∃ auto6 : Entity, ((«신청인» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ («서면» w e) ∧ (Quantity.span .le ({ days := 60 }) w a e)))) }
 
 --| 30개월 이상 복무한 상등병 만기전역자의 특별진급을 위한 특별법 · L014061.A10 · 규범 N1 (prohibition)
 --| 지급하지 아니하고: 특별진급 전 계급 외 급여의 지급 금지

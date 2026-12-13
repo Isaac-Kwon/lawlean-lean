@@ -10,7 +10,6 @@ open Lawlean Lawlean.Sym
 opaque Geojitbujeongjijeong3 : World → Entity → Entity → Entity → Prop
 opaque Gyeolsoncheobun1 : World → Entity → Prop
 opaque Gyesang1 : World → Entity → Prop
-opaque Gigan2nyeon : World → Entity → Prop
 opaque Mokjeokdalseongpilyo : World → Entity → Prop
 opaque Byeoldohoegye1 : World → Entity → Prop
 opaque Bosangjigeup1 : World → Entity → Prop
@@ -42,6 +41,8 @@ opaque Jijeongchwiso1 : World → Entity → Prop
 opaque Cheyukyugongja : World → Entity → Prop
 opaque Hyeopdongjohap : World → Entity → Prop
 opaque Hwansu1 : World → Entity → Prop
+
+opaque GiganQ : Quantity.Value → World → Entity → Prop
 
 opaque Seonsu : World → Entity → Prop
 
@@ -521,8 +522,6 @@ opaque Gwanryeonhyeophoe : World → Entity → Prop
 
 opaque Witakeopmusuhaeng : World → Entity → Entity → Prop
 
-opaque Hyeongbeop129jo132jojeokyong : World → Entity → Prop
-
 opaque Jingyeok : World → Entity → Prop
 
 opaque Beolgeum : World → Entity → Prop
@@ -534,8 +533,6 @@ opaque Bosangjiwonbujeongsuryeong : World → Entity → Entity → Prop
 opaque Bosangjiwon : World → Entity → Prop
 
 opaque Jaryojeongbomokjeokoesayong : World → Entity → Entity → Prop
-
-opaque Je24jojaryojeongbo : World → Entity → Prop
 
 def Cheyukin : World → Entity → Prop :=
   fun w x => (∃ c : Entity, ((Cheyukhwaldong w x) ∧ Sym.Object w c x))
@@ -645,7 +642,7 @@ def A7.N7 : NormB (Entity × Entity) :=
     kind := .constitutive
     subject := fun w (x, c) => (Wiwon w x)
     cond := fun w (x, c) => True
-    act := fun w (x, c) => ((Imgi w x c) ∧ (Gigan2nyeon w c)) }
+    act := fun w (x, c) => ((Imgi w x c) ∧ (GiganQ (.period { years := 2 }) w c)) }
 
 def A7.N8 : NormB (Entity) :=
   { src := "L014136.A7.P5"
@@ -930,7 +927,8 @@ def A28.I1 : SanctionB :=
     subject := fun w x => (∃ i : Entity, (Bosangjiwonbujeongsuryeong w x i))
     trigger := fun w x => (∃ i : Entity, (Bosangjiwonbujeongsuryeong w x i))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 def A27 : Deeming :=
   { src := "L014136.A27"

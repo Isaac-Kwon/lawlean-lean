@@ -35,6 +35,9 @@ opaque Pyeongga1 : World → Entity → Prop
 opaque Pilyoham : World → Entity → Prop
 opaque Haksikgyeongheomja : World → Entity → Prop
 
+opaque QWiban : Quantity.Value → World → Entity → Prop
+opaque MaenyeonQ : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Mokjeokdalseong : World → Entity → Prop
@@ -60,8 +63,6 @@ opaque Jibangjachidanche : World → Entity → Prop
 opaque Buhap : World → Entity → Prop
 
 opaque Nal : World → Entity → Prop
-
-opaque Maenyeon11wol1il : World → Entity → Prop
 
 opaque Haengsa : World → Entity → Prop
 
@@ -283,8 +284,6 @@ opaque Daetongryeongryeongwiim : World → Entity → Prop
 def Daetongryeongryeongwiim.delegated : Delegated Unit :=
   { src := "L014598.A16.P1", instrument := "대통령령", what := "위임·위탁의 방법과 범위" }
 
-opaque Je17jowiban : World → Entity → Prop
-
 opaque Bimilnuseolttoneunyongdooesayong : World → Entity → Prop
 
 def Sonsang : World → Entity → Prop :=
@@ -294,7 +293,7 @@ def Sonsanggwanri : World → Entity → Prop :=
   fun w x => ((Hwaldong w x) ∧ (∃ h : Entity, ((Wiheomyoin w h) ∧ (Sonsangchorae w h) ∧ (∃ auto1 : Entity, ((Sonsangyebanggwanri1 w auto1) ∧ (Mokjeok w x auto1))))))
 
 def Sonsangyebanguinal : World → Entity → Prop :=
-  fun w x => ((Nal w x) ∧ (Maenyeon11wol1il w x))
+  fun w x => ((Nal w x) ∧ (MaenyeonQ (.dayOfYear 11 1) w x))
 
 def Sonsangyeongusaeop : World → Entity → Prop :=
   fun w x => ((Saeop w x) ∧ (∃ auto2 : Entity, ((Jilbyeonggwanricheongjang w auto2) ∧ (Sihaengja w x auto2))) ∧ (∃ auto3 : Entity, ((Sonsangwiheomyoingyumyeong1 w auto3) ∧ (Mokjeok w x auto3))) ∧ (∃ auto4 : Entity, ((Sonsanggisulbaljeon1 w auto4) ∧ (Mokjeok w x auto4))))
@@ -612,8 +611,9 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
 def A18.N1 : SanctionB :=
   { src := "L014598.A18", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (Jongsaja w x)
-    trigger := fun w x => (Je17jowiban w x)
+    trigger := fun w x => (QWiban (.ref "L014598.A17") w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 end Lawlean.Sym.L014598

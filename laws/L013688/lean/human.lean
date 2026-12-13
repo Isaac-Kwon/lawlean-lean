@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013688
 open Lawlean Lawlean.Sym
 
-opaque «14일이상» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
-opaque «5년주기/1» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «검토/1» : World → Entity → Prop
 opaque «경비지원/1» : World → Entity → Prop
@@ -72,7 +69,6 @@ opaque «자료요청/1» : World → Entity → Prop
 opaque «자료제출/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «전달/1» : World → Entity → Prop
-opaque «제2항업무수행경비» : World → Entity → Prop
 opaque «조사실시» : World → Entity → Entity → Prop
 opaque «조성운영» : World → Entity → Entity → Prop
 opaque «조치» : World → Entity → Prop
@@ -94,6 +90,10 @@ opaque «해양치유자원연구개발및공동연구» : World → Entity → 
 opaque «해양치유자원의조사및관리» : World → Entity → Prop
 opaque «해양치유촉진사업» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□업무수행경비» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «□지원시» : Quantity.Value → World → Entity → Prop
 
 opaque «해양치유자원관리» : World → Entity → Prop
 
@@ -169,8 +169,6 @@ def «공청회사항».delegated : Delegated Unit :=
   { src := "L013688.A6.P5", instrument := "대통령령", what := "지역계획 수립·변경, 추진실적 평가 등에 필요한 사항" }
 
 opaque «기초조사» : World → Entity → Prop
-
-opaque «5년주기» : World → Entity → Entity → Prop
 
 opaque «수시조사» : World → Entity → Prop
 
@@ -458,8 +456,6 @@ opaque «해양치유관리단» : World → Entity → Prop
 
 opaque «설립지정» : World → Entity → Entity → Prop
 
-opaque «제22조사업» : World → Entity → Entity → Prop
-
 opaque «사업개시» : World → Entity → Entity → Prop
 
 opaque «설립지정기준적합» : World → Entity → Prop
@@ -553,8 +549,6 @@ opaque «제공» : World → Entity → Entity → Prop
 opaque «어업경영체» : World → Entity → Prop
 
 opaque «우대» : World → Entity → Entity → Prop
-
-opaque «제1항지원시» : World → Entity → Prop
 
 opaque «대통령령에따름» : World → Entity → Entity → Prop
 def «대통령령에따름».delegated : Delegated Unit :=
@@ -858,7 +852,7 @@ def A7.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 해양치유자원 (x 는 갯벌, 소금, 해양심층수, 해조류, 해양경관, 해양기후 등 해양치유에 활용될 수 있는 해양자원이다)
     cond := fun w (x, i, k, e) => ((«해양치유자원» w i) ∧ («관리목적» w k i))
     --| 행위: 기초조사 (x 는 해양치유자원 현황 및 활용실태에 관한 기초조사), 5년주기 (사건 e 가 5년마다 반복되는 주기로 실시됨)
-    act := fun w (x, i, k, e) => (∃ e : Entity, ((«실시» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («기초조사» w k) ∧ («5년주기/1» w e))) }
+    act := fun w (x, i, k, e) => (∃ e : Entity, ((«실시» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («기초조사» w k) ∧ («□주기» (.period { years := 5 }) w e))) }
 
 --| 해양치유자원의 관리 및 활용에 관한 법률 · L013688.A7.P2 · 규범 N2 (permission)
 --| x 는 선택적 주체; 제9조 지정은 정의어 해양치유지구
@@ -1032,7 +1026,7 @@ def A11.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 고시내용 (x 는 제1항에 따라 고시한 내용)
     cond := fun w (x, e, k) => («고시내용» w k)
     --| 행위: 열람 (기관 y 가 기간 a 동안 일반인에게 서류 c 를 열람하게 한다), 일반인 (x 는 일반인), 열람기간 (열람 기간이 고시 후 14일 이상이다)
-    act := fun w (x, e, k) => (∃ e : Entity, ((«열람/2» w e k) ∧ Sym.«행위자» w e x ∧ (∀ y : Entity, ((«일반인» w y) → (Sym.«상대방» w e y ∧ (∃ auto7 : Entity, ((«14일이상» w auto7) ∧ (Sym.timely "14일 이상" "L013688.A11.P2" w e auto7)))))))) }
+    act := fun w (x, e, k) => (∃ e : Entity, ((«열람/2» w e k) ∧ Sym.«행위자» w e x ∧ (∀ y : Entity, ((«일반인» w y) → (Sym.«상대방» w e y ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.bound .ge (.period { days := 14 }))) ∧ (Sym.timely "14일 이상" "L013688.A11.P2" w e auto7)))))))) }
 
 --| 해양치유자원의 관리 및 활용에 관한 법률 · L013688.A12.P1 · 규범 N1 (permission)
 --| 위원회 심의를 거친 경우에 한함
@@ -1262,7 +1256,7 @@ def A14.N12 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 협의 (e 는 관계 중앙행정기관의 장과의 협의 사건), 특별사유 (특별한 사유), 요청받음 (y 가 e0 의 협의 요청을 시점 t 에 받음)
     cond := fun w (y, e, c, t) => (∃ e0 : Entity, ((«협의/1» w e0) ∧ Sym.«상대방» w e0 y ∧ ¬ (∃ b : Entity, ((OT.evaluative "특별한 사유" "L013688.A7.P4" w b) ∧ («요청받음» w y e0 t)))))
     --| 행위: 의견제시 (e 는 협의 요청에 대한 의견 제시 사건), 기한내 (사건 e 가 시점 t 로부터 기간 안에 이루어짐)
-    act := fun w (y, e, c, t) => (∃ e : Entity, ((«의견제시/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e c ∧ (∃ auto11 : Entity, ((«30일» w auto11) ∧ («기한내» w e t auto11))))) }
+    act := fun w (y, e, c, t) => (∃ e : Entity, ((«의견제시/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e c ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { days := 30 })) ∧ («기한내» w e t auto11))))) }
 
 --| 해양치유자원의 관리 및 활용에 관한 법률 · L013688.A14.P5 · 규범 N13 (permission)
 def A14.N13 : NormB (Entity × Entity × Entity) :=
@@ -1580,7 +1574,7 @@ def A22.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 해양치유관리단 (x 는 해양수산부장관이 설립하거나 지정한 해양치유관리단), 예산범위내 (예산의 범위에서)
     cond := fun w (x, y, e) => (∃ b : Entity, ((«해양치유관리단» w b) ∧ Sym.«대상» w b y ∧ (OT.evaluative "예산의 범위에서" "L013688.A22.P3" w b)))
     --| 행위: 경비지원 (사건 e 로 경비 y 를 해양치유관리단 x 에게 지원함)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«경비지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto20 : Entity, ((«제2항업무수행경비» w auto20) ∧ Sym.«대상» w e auto20)))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«경비지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto20 : Entity, ((«□업무수행경비» (.ref "L013688.A22.P2") w auto20) ∧ Sym.«대상» w e auto20)))) }
 
 --| 해양치유자원의 관리 및 활용에 관한 법률 · L013688.A23 · 규범 N1 (permission)
 --| 단서 제1호 취소 의무는 N2 에서 다룸
@@ -1723,7 +1717,7 @@ def A26_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, a) => («해양수산부장관» w x)
     --| 조건: 제1항지원시 (e 는 제1항 각 호에 따른 지원을 하는 사건)
-    cond := fun w (x, a) => (∃ e : Entity, ((«제1항지원시» w e) ∧ Sym.«행위자» w e x))
+    cond := fun w (x, a) => (∃ e : Entity, ((«□지원시» (.ref "L013688.A26_2.P1") w e) ∧ Sym.«행위자» w e x))
     --| 행위: 우대 (e 는 해양수산부장관이 개체 y 를 우대하는 사건), 어업경영체 (x 는 어업인과 어업법인으로서 농어업경영체 육성 및 지원에 관한 법률의 어업경영체)
     act := fun w (x, a) => (∃ e : Entity, ((«우대/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ («어업경영체» w a))) }
 

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013218
 open Lawlean Lawlean.Sym
 
-opaque «2029년4월24일» : World → Entity → Prop
 opaque «개의/1» : World → Entity → Prop
 opaque «구성/1» : World → Entity → Prop
 opaque «농식품안정공급국민먹거리» : World → Entity → Prop
@@ -752,6 +751,6 @@ def A13.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 존속 (c 는 개체 x 가 기한 전까지 존속함)
-    act := fun w x => (∃ auto13 : Entity, ((«2029년4월24일» w auto13) ∧ («존속» w x auto13))) }
+    act := fun w x => (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.date ⟨2029, 4, 24⟩)) ∧ («존속» w x auto13))) }
 
 end Lawlean.Sym.L013218

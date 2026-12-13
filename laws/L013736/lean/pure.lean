@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013736
 open Lawlean Lawlean.Sym
 
-opaque T5nyeon : World → Entity → Prop
 opaque Gaein : World → Entity → Prop
 opaque Geojitbujeongjijeong1 : World → Entity → Prop
 opaque Gwanbogonggo1 : World → Entity → Prop
@@ -59,6 +58,11 @@ opaque Chwisohugigan1 : World → Entity → Prop
 opaque Tongbo : World → Entity → Prop
 opaque Hwakrip : World → Entity → Prop
 
+opaque QSayubalsaeng : Quantity.Value → World → Entity → Entity → Prop
+opaque SilhyeonghwakjeonghuQMigyeonggwa : Quantity.Value → World → Entity → Prop
+
+opaque Je3hosamang : World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Jedo : World → Entity → Prop
@@ -106,8 +110,6 @@ opaque Jiphaengyuye : World → Entity → Prop
 opaque Jiphaeng : World → Entity → Prop
 
 opaque Pasanmibokgwon : World → Entity → Prop
-
-opaque Silhyeonghwakjeonghu2nyeonmigyeonggwa : World → Entity → Prop
 
 opaque Jiphaengyuyejung : World → Entity → Prop
 
@@ -228,10 +230,6 @@ opaque Samang : World → Entity → Prop
 opaque Deungrokchwisosayu : World → Entity → Entity → Prop
 
 opaque Deungrokbannap : World → Entity → Entity → Prop
-
-opaque Je3hosamang : World → Entity → Prop
-
-opaque T2nyeoninae : World → Entity → Prop
 
 opaque Deungrokjeung : World → Entity → Prop
 
@@ -527,8 +525,6 @@ opaque Pasan : World → Entity → Prop
 
 opaque Beopwonmyeongryeongpangyeol : World → Entity → Prop
 
-opaque Je1hangsayubalsaeng : World → Entity → Entity → Prop
-
 opaque Tongbosasil : World → Entity → Entity → Prop
 
 opaque Jeonggwanbyeongyeongsahang : World → Entity → Entity → Prop
@@ -628,7 +624,7 @@ opaque Eopmugwanryeon : World → Entity → Entity → Prop
 opaque Beolgeumhyeongbugwa : World → Entity → Entity → Prop
 
 def Gyeolgyeokja : World → Entity → Prop :=
-  fun w x => ((Piseongnyeonhugyeonin w x) ∨ (Pasanmibokgwon w x) ∨ (Silhyeonghwakjeonghu2nyeonmigyeonggwa w x) ∨ (Jiphaengyuyejung w x))
+  fun w x => ((Piseongnyeonhugyeonin w x) ∨ (Pasanmibokgwon w x) ∨ (SilhyeonghwakjeonghuQMigyeonggwa (.period { years := 2 }) w x) ∨ (Jiphaengyuyejung w x))
 
 def Piseongnyeonhugyeoningyeolgyeok : World → Entity → Prop :=
   fun w x => (Piseongnyeonhugyeonin w x)
@@ -753,7 +749,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     kind := .power
     subject := fun w (x, y, e) => (Jungsobencheogieopbujanggwan w x)
     cond := fun w (x, y, e) => ((Cheobun w e) ∧ Sym.Actor w e x)
-    act := fun w (x, y, e) => (∃ f : Entity, ((Eungsijagyeokjeongji1 w f) ∧ Sym.Actor w f x ∧ Sym.Recipient w f y ∧ (∃ auto6 : Entity, ((T5nyeon w auto6) ∧ (Jeongjigigan w f auto6))))) }
+    act := fun w (x, y, e) => (∃ f : Entity, ((Eungsijagyeokjeongji1 w f) ∧ Sym.Actor w f x ∧ Sym.Recipient w f y ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 5 })) ∧ (Jeongjigigan w f auto6))))) }
 
 def A9.N1 : NormB (Entity × Entity) :=
   { src := "L013736.A9.P1"
@@ -774,7 +770,7 @@ def A10.N1 : NormB (Entity × Entity) :=
     kind := .permission
     subject := fun w (x, i) => (Jungsobencheogieopbujanggwan w x)
     cond := fun w (x, i) => ((Deungrokjidosa w i) ∧ (∃ a : Entity, (Deungrokchwisosayu w i a)))
-    act := fun w (x, i) => (∃ e : Entity, ((Deungrokchwiso3 w e x i) ∨ (∃ e b : Entity, ((Eopmujeongji4 w e x i b) ∧ (T2nyeoninae w b))))) }
+    act := fun w (x, i) => (∃ e : Entity, ((Deungrokchwiso3 w e x i) ∨ (∃ e b : Entity, ((Eopmujeongji4 w e x i b) ∧ (Quantity.denotes w b (.bound .le (.period { years := 2 }))))))) }
 
 def A10.N2 : NormB (Entity × Entity) :=
   { src := "L013736.A10.P2"
@@ -1036,7 +1032,7 @@ def A34.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L013736.A34.P2"
     kind := .obligation
     subject := fun w (x, c, e, m) => (Jidobeopin w x)
-    cond := fun w (x, c, e, m) => ((Jidobeopin w x) ∧ (Je1hangsayubalsaeng w c x) ∧ ¬ (Deungrokchwiso1 w c))
+    cond := fun w (x, c, e, m) => ((Jidobeopin w x) ∧ (QSayubalsaeng (.ref "L013736.A34.P1") w c x) ∧ ¬ (Deungrokchwiso1 w c))
     act := fun w (x, c, e, m) => (∃ e m : Entity, ((Tongbo w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e m ∧ (Jungsobencheogieopbujanggwan w m) ∧ Sym.Content w e c)) }
 
 def A35.N1 : NormB (Entity × Entity × Entity × Entity) :=

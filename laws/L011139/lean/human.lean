@@ -38,6 +38,8 @@ opaque «협의회정함/1» : World → Entity → Prop
 opaque «형사사법포털» : World → Entity → Prop
 opaque «활용가능» : World → Entity → Prop
 
+opaque «□개최» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «촉진» : World → Entity → Prop
@@ -233,8 +235,6 @@ opaque «호선» : World → Entity → Entity → Prop
 opaque «변호사» : World → Entity → Prop
 
 opaque «정기회의» : World → Entity → Prop
-
-opaque «반기1회개최» : World → Entity → Prop
 
 opaque «임시협의회» : World → Entity → Prop
 
@@ -607,7 +607,7 @@ def A11.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 정기회의 (x 는 협의회의 정기회의), 반기1회개최 (x 는 반기에 1회 개최되는 회의)
-    act := fun w x => (∀ m : Entity, ((«정기회의» w m) → («반기1회개최» w m))) }
+    act := fun w x => (∀ m : Entity, ((«정기회의» w m) → («□개최» (.freq 1 { months := 6 }) w m))) }
 
 --| 형사사법절차 전자화 촉진법 · L011139.A11.P2 · 규범 N2 (permission)
 --| 상대 위원장(x)은 위원장 개체로 두며 위원장(x) 결속은 암묵적
@@ -822,7 +822,8 @@ def A15.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A15.N1 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 형사사법절차 전자화 촉진법 · L011139.A16 · 간주 «공무원»
 def A16 : Deeming :=

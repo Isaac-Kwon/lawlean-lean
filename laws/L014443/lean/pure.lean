@@ -48,6 +48,8 @@ opaque Chujin1 : World → Entity → Prop
 opaque Hyeopryeokyocheong1 : World → Entity → Prop
 opaque Hyeopjo : World → Entity → Prop
 
+opaque Hyeongbeopje129jobuteo132jojeokyong : World → Entity → Prop
+
 opaque Gukgayusanjeongchaek : World → Entity → Prop
 
 opaque Insik : World → Entity → Entity → Prop
@@ -494,16 +496,14 @@ opaque Gongmuwon : World → Entity → Prop
 
 opaque Gukgayusanwiwon : World → Entity → Prop
 
-opaque Hyeongbeopje129jobuteo132jojeokyong : World → Entity → Prop
-
-def Muhyeongyusan : World → Entity → Prop :=
-  fun w x => (Muhyeongmunhwayusan w x)
+def Munhwayusan : World → Entity → Prop :=
+  fun w x => (Yuhyeongmunhwayusan w x)
 
 def Jayeonyusan : World → Entity → Prop :=
   fun w x => (Jayeonmulyusan w x)
 
-def Munhwayusan : World → Entity → Prop :=
-  fun w x => (Yuhyeongmunhwayusan w x)
+def Muhyeongyusan : World → Entity → Prop :=
+  fun w x => (Muhyeongmunhwayusan w x)
 
 def Gukgayusan : World → Entity → Prop :=
   fun w x => ((Munhwayusan w x) ∨ (Jayeonyusan w x) ∨ (Muhyeongyusan w x))

@@ -1,0 +1,241 @@
+{
+ "counts": {
+  "ordinal": 2,
+  "typed": 13,
+  "typed_denotes": 5,
+  "typed_generic": 7,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항적용",
+   "owner": "A9.N3",
+   "src": "L001132.A9.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001132.A9.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "24시간내",
+   "owner": "A13.N1",
+   "src": "L001132.A13.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "hours": 24,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제46조송치",
+   "owner": "A16.N1",
+   "src": "L001132.A16",
+   "status": "typed",
+   "stem": "□송치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001132.A46"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2호송치",
+   "owner": "A17.N1",
+   "src": "L001132.A17.P1",
+   "status": "typed",
+   "stem": "□송치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001132.A17.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2호송치",
+   "owner": "A17.N1",
+   "src": "L001132.A17.P1",
+   "status": "typed",
+   "stem": "□송치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001132.A17.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "동행영장미집행1년",
+   "owner": "A27.N2",
+   "src": "L001132.A27.P2",
+   "status": "typed",
+   "stem": "동행영장미집행□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "형사소송법33조1항사유",
+   "owner": "A28.N4",
+   "src": "L001132.A28.P4",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001671.A33.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제40조처분",
+   "owner": "A41.N1",
+   "src": "L001132.A41",
+   "status": "typed",
+   "stem": "□처분",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001132.A40"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "200시간",
+   "owner": "A41.N2",
+   "src": "L001132.A41",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "hours": 200,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년",
+   "owner": "A55_3.N1",
+   "src": "L001132.A55_3.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A55_3.N2",
+   "src": "L001132.A55_3.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "undeclared",
+   "name": "제1심법원",
+   "owner": "A56.N1",
+   "src": "L001132.A56.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1심결정유지",
+   "owner": "A60.N3",
+   "src": "L001132.A60.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "7일",
+   "owner": "A60.N5",
+   "src": "L001132.A60.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "민사소송법162조2항",
+   "owner": "A62.N1",
+   "src": "L001132.A62",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001700.A162.P2"
+    }
+   ]
+  }
+ ]
+}

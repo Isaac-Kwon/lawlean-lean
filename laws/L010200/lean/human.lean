@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010200
 open Lawlean Lawlean.Sym
 
-opaque «15세» : World → Entity → Prop
-opaque «20일이상» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «가입자» : World → Entity → Prop
 opaque «간섭» : World → Entity → Prop
 opaque «같음» : World → Entity → Entity → Prop
@@ -111,7 +108,6 @@ opaque «심의의결/1» : World → Entity → Prop
 opaque «양도» : World → Entity → Entity → Prop
 opaque «업무개선» : World → Entity → Prop
 opaque «없음» : World → Entity → Prop
-opaque «연1회» : World → Entity → Prop
 opaque «연임한차례초과» : World → Entity → Prop
 opaque «영사/1» : World → Entity → Prop
 opaque «영상문화산업발전목적» : World → Entity → Prop
@@ -164,8 +160,6 @@ opaque «적합» : World → Entity → Prop
 opaque «접근보장조치/2» : World → Entity → Entity → Prop
 opaque «접대부고용알선» : World → Entity → Prop
 opaque «접수일» : World → Entity → Entity → Prop
-opaque «제1항제13호사업» : World → Entity → Prop
-opaque «제50조제1항등급분류신청/1» : World → Entity → Prop
 opaque «제공/3» : World → Entity → Entity → Entity → Prop
 opaque «제작자등» : World → Entity → Prop
 opaque «제한관람가비디오물소극장업» : World → Entity → Prop
@@ -219,6 +213,18 @@ opaque «확인받음/1» : World → Entity → Prop
 opaque «활용» : World → Entity → Entity → Prop
 opaque «회의공개/2» : World → Entity → Entity → Prop
 opaque «효과적수행» : World → Entity → Entity → Prop
+
+opaque «□과태료» : Quantity.Value → World → Entity → Prop
+opaque «□기준» : Quantity.Value → World → Entity → Prop
+opaque «□등급분류신청» : Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Prop
+opaque «□직무» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «영화업자위원□» : Quantity.Value → World → Entity → Prop
+opaque «폐업후□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «사유제1호취소» : World → Entity → Entity → Prop
 
 opaque «영화비디오질향상» : World → Entity → Prop
 
@@ -364,8 +370,6 @@ opaque «안전사고» : World → Entity → Entity → Prop
 
 opaque «보호조치» : World → Entity → Entity → Prop
 
-opaque «제1항조치» : World → Entity → Prop
-
 opaque «예산범위지원» : World → Entity → Entity → Prop
 
 opaque «영화제작업자» : World → Entity → Prop
@@ -408,8 +412,6 @@ opaque «배제» : World → Entity → Entity → Prop
 
 opaque «표준계약서미사용» : World → Entity → Prop
 
-opaque «제3조의4위반» : World → Entity → Prop
-
 opaque «영화근로자임금» : World → Entity → Entity → Prop
 
 opaque «영화제작기간» : World → Entity → Prop
@@ -431,8 +433,6 @@ opaque «영화진흥위원회» : World → Entity → Prop
 opaque «영화산업진흥» : World → Entity → Prop
 
 opaque «문화체육관광부산하» : World → Entity → Prop
-
-opaque «영화업자위원3인이상» : World → Entity → Prop
 
 opaque «구성운영사항» : World → Entity → Prop
 def «구성운영사항».delegated : Delegated Unit :=
@@ -555,8 +555,6 @@ opaque «위원» : World → Entity → Entity → Prop
 opaque «연구기관설립운영» : World → Entity → Entity → Prop
 
 opaque «연구기관» : World → Entity → Prop
-
-opaque «제14조제1항제6호직무» : World → Entity → Prop
 
 opaque «규정으로정함» : World → Entity → Entity → Prop
 def «규정으로정함».delegated : Delegated Unit :=
@@ -737,8 +735,6 @@ opaque «직권말소» : World → Entity → Entity → Prop
 opaque «신고사항» : World → Entity → Entity → Prop
 
 opaque «관할시장» : World → Entity → Entity → Prop
-
-opaque «30일이내» : World → Entity → Entity → Prop
 
 opaque «폐업신고부령» : World → Entity → Prop
 def «폐업신고부령».delegated : Delegated Unit :=
@@ -1180,8 +1176,6 @@ opaque «회생환가» : World → Entity → Prop
 
 opaque «압류재산매각» : World → Entity → Prop
 
-opaque «폐업후30일내» : World → Entity → Entity → Prop
-
 opaque «폐업신고방법» : World → Prop
 def «폐업신고방법».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "폐업신고의 방법" }
@@ -1360,8 +1354,6 @@ opaque «시정조치» : World → Entity → Entity → Prop
 
 opaque «등급분류효력» : World → Entity → Entity → Prop
 
-opaque «사유제1호취소» : World → Entity → Entity → Prop
-
 opaque «부정지정» : World → Entity → Prop
 
 opaque «조치불이행» : World → Entity → Entity → Prop
@@ -1425,8 +1417,6 @@ opaque «정당권리» : World → Entity → Entity → Prop
 opaque «확인받음» : World → Entity → Entity → Prop
 
 opaque «확인증명서» : World → Entity → Prop
-
-opaque «제50조제1항등급분류신청» : World → Entity → Entity → Prop
 
 opaque «필요사항규정» : World → Entity → Prop
 def «필요사항규정».delegated : Delegated Unit :=
@@ -1524,8 +1514,6 @@ opaque «규정위임» : World → Entity → Prop
 def «규정위임».delegated : Delegated Unit :=
   { src := "", instrument := "영상물등급위원회규정", what := "이의신청의 절차·방법 및 통지 등에 필요한 사항" }
 
-opaque «15일이내» : World → Entity → Entity → Prop
-
 opaque «통지» : World → Entity → Entity → Prop
 
 opaque «공고» : World → Entity → Entity → Prop
@@ -1565,8 +1553,6 @@ opaque «기념목적제작» : World → Entity → Entity → Prop
 opaque «정보통신망전용제작배급» : World → Entity → Entity → Prop
 
 opaque «비대상목적제작» : World → Entity → Entity → Prop
-
-opaque «제50조제1항해당» : World → Entity → Prop
 
 opaque «공중유통» : World → Entity → Entity → Prop
 
@@ -1703,8 +1689,6 @@ opaque «광고선전물» : World → Entity → Prop
 opaque «확인결과» : World → Entity → Entity → Prop
 
 opaque «배포게시» : World → Entity → Entity → Prop
-
-opaque «제50조제3항제5호해당» : World → Entity → Prop
 
 opaque «효력발생» : World → Entity → Entity → Prop
 
@@ -1870,8 +1854,6 @@ def «보수지급규정».delegated : Delegated Unit :=
 
 opaque «공무원» : World → Entity → Prop
 
-opaque «국가공무원법제33조해당» : World → Entity → Prop
-
 opaque «영상물등급위원회위원» : World → Entity → Prop
 
 opaque «위원자격» : World → Entity → Entity → Prop
@@ -1933,8 +1915,6 @@ opaque «등급분류기준» : World → Entity → Prop
 opaque «등급분류기준정변경» : World → Entity → Entity → Prop
 
 opaque «의견수렴» : World → Entity → Entity → Prop
-
-opaque «제50조제6항기준» : World → Entity → Prop
 
 opaque «경비» : World → Entity → Prop
 
@@ -2030,8 +2010,6 @@ opaque «비디오물소극장업소» : World → Entity → Prop
 
 opaque «출입위반» : World → Entity → Entity → Prop
 
-opaque «제62조제1항제2호위반» : World → Entity → Prop
-
 opaque «벌금» : World → Entity → Prop
 
 opaque «신고하지않고영업» : World → Entity → Prop
@@ -2055,8 +2033,6 @@ opaque «벌금형과» : World → Entity → Entity → Prop
 opaque «과태료» : World → Entity → Prop
 
 opaque «부과징수» : World → Entity → Entity → Prop
-
-opaque «제98조과태료» : World → Entity → Prop
 
 opaque «과태료부과» : World → Entity → Entity → Prop
 
@@ -2106,7 +2082,7 @@ def «영상물등급위원회» : World → Entity → Prop :=
 
 --| 영화 및 비디오물의 진흥에 관한 법률 · L010200.A81 · 정의 «결격자»
 def «결격자» : World → Entity → Prop :=
-  fun w x => (∃ a : Entity, ((«공무원» w x) ∨ («국가공무원법제33조해당» w x)))
+  fun w x => (∃ a : Entity, ((«공무원» w x) ∨ («□해당» (.ref "L001719.A33") w x)))
 
 --| 영화 및 비디오물의 진흥에 관한 법률 · L010200.A1 · 규범 N1 (declaration)
 --| 목적 선언 조문으로 규범력 없음
@@ -2503,7 +2479,7 @@ def A3_6.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, c, e, y) => («국가» w x)
     --| 조건: 제1항조치 (c 는 제3조의6 제1항에 따른 조치), 국가지원가능 (국가가 조치를 위해 지원이 필요하다고 인정됨)
-    cond := fun w (x, c, e, y) => ((«제1항조치» w c) ∧ (OT.evaluative "필요한 지원" "L010200.A3_6.P2" w c))
+    cond := fun w (x, c, e, y) => ((«□조치» (.ref "L010200.A3_6.P1") w c) ∧ (OT.evaluative "필요한 지원" "L010200.A3_6.P2" w c))
     --| 행위: 예산범위지원 (사건 e 는 예산의 범위에서 필요한 지원)
     act := fun w (x, c, e, y) => (∃ e2 : Entity, ((«예산범위지원» w e2 c) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c)) }
 
@@ -2686,7 +2662,7 @@ def A8.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 구성 (사건 e 에서 x 가 영화노사정협의회 c 를 구성한다), 위원 (x 는 소위원회 y 의 위원이다), 성연령전문성균형고려 (성과 연령, 전문성 등을 균형 있게 고려)
     act := fun w (x, e, y) => (∃ e c : Entity, ((«구성/3» w e y c) ∧ («위원/1» w c) ∧ (OT.evaluative "성과 연령, 전문성 등을 균형 있게 고려" "L010200.A8.P2" w e)))
     --| 면제: 영화업자위원3인이상 (x 가 위원 중 영화업자 3인 이상 포함 여부 (금지))
-    exempt := fun w (x, e, y) => («영화업자위원3인이상» w y) }
+    exempt := fun w (x, e, y) => («영화업자위원□» (.bound .ge (.count 3 "인")) w y) }
 
 --| 영화 및 비디오물의 진흥에 관한 법률 · L010200.A8.P3 · 규범 N3 (declaration)
 def A8.N3 : NormB (Entity × Entity × Entity) :=
@@ -2709,7 +2685,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 조건: 임기기간 (사건 e 의 임기 기간이 기간 y 이다)
     cond := fun w (x, e) => («임기기간» w e x)
     --| 행위: 임기기간 (사건 e 의 임기 기간이 기간 y 이다)
-    act := fun w (x, e) => (∃ auto4 : Entity, ((«3년» w auto4) ∧ («임기기간» w e auto4))) }
+    act := fun w (x, e) => (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 3 })) ∧ («임기기간» w e auto4))) }
 
 --| 영화 및 비디오물의 진흥에 관한 법률 · L010200.A9.P1 · 규범 N2 (permission)
 --| 한 차례만 연임 가능 — 상한은 act 의 한정으로 표현
@@ -3079,7 +3055,7 @@ def A17.N4 : NormB (Entity × Entity) :=
     --| 주체: 영화진흥위원회 (x 는 영화진흥위원회이다)
     subject := fun w (x, y) => («영화진흥위원회» w x)
     --| 조건: 제14조제1항제6호직무 (x 는 제14조제1항제6호의 직무)
-    cond := fun w (x, y) => («제14조제1항제6호직무» w y)
+    cond := fun w (x, y) => («□직무» (.ref "L010200.A14.P1.I6") w y)
     --| 행위: 연구기관 (x 는 연구기관), 연구기관설립운영 (x 가 직무 y 를 수행하게 하기 위하여 연구기관을 설립ㆍ운영한다)
     act := fun w (x, y) => (∃ r : Entity, ((«연구기관» w r) ∧ («연구기관설립운영» w x y) ∧ Sym.«대상» w x r)) }
 
@@ -3221,7 +3197,7 @@ def A25.N2 : NormB (Entity × Entity) :=
     --| 주체: 기금 (x 는 영화발전기금)
     subject := fun w (x, k) => («기금» w x)
     --| 조건: -
-    cond := fun w (x, k) => («제1항제13호사업» w k)
+    cond := fun w (x, k) => («□사업» (.ref "L010200.A25.P1.I13") w k)
     --| 행위: -
     act := fun w (x, k) => ¬ («초과» w k x) }
 
@@ -3363,7 +3339,7 @@ def A28_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 폐업 (x 가 사건 k 로 영화업을 폐업한다), 폐업일 (사건 k 의 폐업한 날)
     cond := fun w (x, k, e, a) => ((«폐업» w x k) ∧ («폐업일» w a k))
     --| 행위: 관할시장 (x 는 y 를 관할하는 시장ㆍ군수ㆍ구청장), 폐업신고 (사건 e 는 폐업신고 행위다), 30일이내 (사건 a 가 폐업일로부터 30일 이내에 있다), 폐업신고부령
-    act := fun w (x, k, e, a) => (∃ c : Entity, ((«관할시장» w c x) ∧ («폐업신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c ∧ Sym.«대상» w e k ∧ («30일이내» w e a) ∧ («폐업신고부령» w e))) }
+    act := fun w (x, k, e, a) => (∃ c : Entity, ((«관할시장» w c x) ∧ («폐업신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c ∧ Sym.«대상» w e k ∧ (Quantity.span .le ({ days := 30 }) w e a) ∧ («폐업신고부령» w e))) }
 
 --| 영화 및 비디오물의 진흥에 관한 법률 · L010200.A28_2.P2 · 규범 N2 (permission)
 --| 직권말소는 확인 후에 할 수 있다는 가능 규정
@@ -3495,7 +3471,7 @@ def A29.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, i) => («누구든지» w x)
     --| 조건: 영화 (x 는 영화 (정의 1호)), 관람연령 (c 는 영화 i 의 상영등급(전체관람가·12·15세·청소년불가·제한상영가)), 청소년 (x 는 청소년 (청소년 보호법 제2조제1호)), 관람가능 (사람 y 는 영화 i 를 관람할 수 있는 연령에 도달함)
-    cond := fun w (x, y, i) => ((«영화» w i) ∧ ((∃ auto10 : Entity, ((«청소년불가» w auto10) ∧ («관람연령» w auto10 i))) ∨ (∃ auto11 : Entity, ((«15세» w auto11) ∧ («관람연령» w auto11 i)))) ∧ («청소년» w y) ∧ ¬ («관람가능» w y i))
+    cond := fun w (x, y, i) => ((«영화» w i) ∧ ((∃ auto10 : Entity, ((«청소년불가» w auto10) ∧ («관람연령» w auto10 i))) ∨ (∃ auto11 : Entity, ((Quantity.ageIs .eq 15 w auto11) ∧ («관람연령» w auto11 i)))) ∧ («청소년» w y) ∧ ¬ («관람가능» w y i))
     --| 행위: 입장 (사건 e: x 가 y 를 영화 i 상영장에 입장시킴)
     act := fun w (x, y, i) => (∃ e : Entity, («입장/4» w e x y i))
     --| 면제: 보호자동반 (사람 y 가 보호자와 함께 영화 i 를 관람함)
@@ -4266,7 +4242,7 @@ def A46_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 등록자 (x 는 제36조에 따라 등록을 한 자), 폐업 (x 가 사건 k 로 영화업을 폐업한다)
     subject := fun w (x, e, a) => ((«등록자» w x) ∧ («폐업» w a x))
     --| 조건: 폐업일 (사건 k 의 폐업한 날), 폐업후30일내 (사건 e 가 폐업일 a 로부터 30일 이내에 있음)
-    cond := fun w (x, e, a) => ((«폐업일/1» w a) ∧ («폐업후30일내» w e a))
+    cond := fun w (x, e, a) => ((«폐업일/1» w a) ∧ («폐업후□» (.bound .le (.period { days := 30 })) w e a))
     --| 행위: 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장), 폐업신고 (사건 e 는 폐업신고 행위다)
     act := fun w (x, e, a) => (∃ b : Entity, ((«시장군수구청장» w b) ∧ («폐업신고» w e x) ∧ Sym.«상대방» w e b)) }
 
@@ -4828,7 +4804,7 @@ def A50_8.N4 : NormB (Entity × Entity) :=
     --| 주체: 영상물등급위원회 (영상물등급위원회(위원회))
     subject := fun w (x, e) => («영상물등급위원회» w x)
     --| 조건: -
-    cond := fun w (x, e) => ((«연1회» w x) ∧ («자체등급분류업무적정성유지» w x))
+    cond := fun w (x, e) => ((Quantity.denotes w x (.freq 1 { years := 1 })) ∧ («자체등급분류업무적정성유지» w x))
     --| 행위: 평가 (사건 e 는 준수 여부에 대한 연 1회 평가), 통보 (사건 e 는 평가 결과를 자체등급분류사업자에게 통보), 자체등급분류사업자 (x 는 제50조의3제1항에 따라 지정받은 자체등급분류사업자)
     act := fun w (x, e) => (∃ e : Entity, ((«평가/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto34 : Entity, ((«준수여부» w auto34) ∧ Sym.«대상» w e auto34)) ∧ («통보/1» w e) ∧ (∃ auto35 : Entity, ((«자체등급분류사업자» w auto35) ∧ Sym.«상대방» w e auto35)))) }
 
@@ -4856,7 +4832,7 @@ def A51.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 확인받음 (사건 e 에서 x 가 영상물등급위원회로부터 i 에 관해 확인받음), 동일내용 (비디오물 i 와 j 의 내용이 같음)
     act := fun w (x, i, j) => (∃ e : Entity, ((«확인받음/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («동일내용» w i j)))
     --| 면제: 제50조제1항등급분류신청 (사건 e 는 제50조제1항에 따른 등급분류신청), 정당권리 (x 가 비디오물 i 의 복제 또는 배급에 관한 정당한 권리를 가짐), 확인받음 (사건 e 에서 x 가 영상물등급위원회로부터 i 에 관해 확인받음)
-    exempt := fun w (x, i, j) => (∃ e : Entity, ((«제50조제1항등급분류신청/1» w e) ∧ Sym.«행위자» w e x ∧ («정당권리» w x i) ∧ («확인받음/1» w e) ∧ Sym.«대상» w e i)) }
+    exempt := fun w (x, i, j) => (∃ e : Entity, ((«□등급분류신청» (.ref "L010200.A50.P1") w e) ∧ Sym.«행위자» w e x ∧ («정당권리» w x i) ∧ («확인받음/1» w e) ∧ Sym.«대상» w e i)) }
 
 --| 영화 및 비디오물의 진흥에 관한 법률 · L010200.A51.P2 · 규범 N2 (obligation)
 --| 제1항 규정에 따라 정당한 권리자이며 동일내용인 것을 확인한 경우; y 는 제작자등
@@ -4892,7 +4868,7 @@ def A52.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 등급분류취소 (사건 e 는 등급분류 또는 확인의 취소이다), 취소통보 (사건 a 로 x 가 취소 e 를 통보받았다), 등급분류증명서 (x 는 상영등급과 내용정보를 기재한 등급분류증명서), 취소처분수령 (x 는 취소처분을 받은 자이다)
     cond := fun w (x, a, e, c) => ((«등급분류취소» w e) ∧ («취소통보» w a e) ∧ Sym.«행위자» w a x ∧ («등급분류증명서» w c) ∧ («취소처분수령/1» w x))
     --| 행위: 증명서반납 (사건 e 로 x 가 증명서 c 를 영상물등급위원회에 반납한다), 7일이내 (그 취소를 통보받은 날부터 7일 이내에)
-    act := fun w (x, a, e, c) => (∃ e2 : Entity, ((«증명서반납» w e2 x) ∧ (Sym.timely "그 취소를 통보받은 날부터 7일 이내에" "L010200.A52.P2" w a e2))) }
+    act := fun w (x, a, e, c) => (∃ e2 : Entity, ((«증명서반납» w e2 x) ∧ (Quantity.span .le ({ days := 7 }) w a e2))) }
 
 --| 영화 및 비디오물의 진흥에 관한 법률 · L010200.A53.P1 · 규범 N1 (prohibition)
 --| 제작·유통·시청제공·진열보관 중 하나를 하는 것의 금지; 유통은 법 정의어(공급ㆍ판매ㆍ대여)
@@ -4974,7 +4950,7 @@ def A54.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 대리인 (x 는 y (본인) 의 대리인)
     subject := fun w (x, d, a) => ((«대리인» w x d) ∨ («등급분류이의자» w x))
     --| 조건: 등급분류 (e 는 개체 x 에 대한 등급분류 행위), 결정통지 (사건 e 로 결정이 x 에게 통지됨), 30일이내 (사건 a 가 폐업일로부터 30일 이내에 있다)
-    cond := fun w (x, d, a) => (∃ e : Entity, ((«등급분류/1» w d) ∧ («결정통지» w a x) ∧ («30일이내» w a e)))
+    cond := fun w (x, d, a) => (∃ e : Entity, ((«등급분류/1» w d) ∧ («결정통지» w a x) ∧ (Quantity.span .le ({ days := 30 }) w a e)))
     --| 행위: 이의신청 (x 는 상영등급 분류에 대한 영상물등급위원회 이의신청), 사유명시 (사건 e 가 구체적 사유를 명시한 이의신청)
     act := fun w (x, d, a) => (∃ e i : Entity, ((«이의신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ Sym.«내용» w e i ∧ («사유명시» w e i))) }
 
@@ -4988,7 +4964,7 @@ def A54.N2 : NormB (Entity × Entity) :=
     --| 조건: 이의신청 (x 는 상영등급 분류에 대한 영상물등급위원회 이의신청), 접수 (이의신청 k 를 접수받음), 이유있음 (x 는 이유 있는 이의신청)
     cond := fun w (k, c) => ((«이의신청» w k) ∧ («접수» w c k) ∧ («이유있음» w k))
     --| 행위: 재분류 (사건 e 로 등급을 다시 분류), 15일이내 (사건 e 가 신청 접수일로부터 15일 이내), 통지 (c 는 사건 e 로 상대방에게 전해진 결정 내용)
-    act := fun w (k, c) => (∃ e : Entity, ((«재분류/1» w e) ∧ Sym.«행위자» w e c ∧ Sym.«대상» w e k ∧ («15일이내» w k e) ∧ (∃ y : Entity, ((«통지/1» w y) ∧ Sym.«상대방» w y k ∧ Sym.«행위자» w y c)))) }
+    act := fun w (k, c) => (∃ e : Entity, ((«재분류/1» w e) ∧ Sym.«행위자» w e c ∧ Sym.«대상» w e k ∧ (Quantity.span .le ({ days := 15 }) w k e) ∧ (∃ y : Entity, ((«통지/1» w y) ∧ Sym.«상대방» w y k ∧ Sym.«행위자» w y c)))) }
 
 --| 영화 및 비디오물의 진흥에 관한 법률 · L010200.A54.P2 · 규범 N3 (obligation)
 --| 이유 없음 통지; 15일 기한은 조문상 N2 와 병렬로 해석
@@ -5061,7 +5037,7 @@ def A57.N1 : NormB (Entity × Entity) :=
     --| 행위: 신고 (사건 e 는 대상 개체를 행정기관에 신고하는 행위), 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     act := fun w (x, y) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («시장군수구청장» w y)))
     --| 면제: 국가지자체제작 (x 가 비디오물 y 를 제작함 (국가 또는 지방자치단체)), 교육연수목적사용제작 (x 가 비디오물 y 를 교육 또는 연수 목적으로 제작함), 방송목적제작 (x 가 비디오물 y 를 방송 목적으로 제작함), 홍보목적제작 (x 가 비디오물 y 를 사업 홍보 목적으로 제작함), 기념목적제작 (x 가 비디오물 y 를 관혼상제 등 기념 목적으로 제작함), 공중유통 (x 가 비디오물 y 를 공중에게 유통시킴), 정보통신망전용제작배급 (x 가 비디오물 y 를 정보통신망만 이용하여 시청 제공할 목적으로 제작ㆍ배급함), 비대상목적제작 (x 가 비디오물 y 를 불특정 다수 유통이나 시청 제공 외의 목적으로 제작함), 제50조제1항해당 (x 는 제50조제1항 각 호에 해당하는 비디오물)
-    exempt := fun w (x, y) => ((«국가지자체제작» w x y) ∨ («교육연수목적사용제작» w x y) ∨ («방송목적제작» w x y) ∨ («홍보목적제작» w x y) ∨ ((«기념목적제작» w x y) ∧ ¬ («공중유통» w x y)) ∨ («정보통신망전용제작배급» w x y) ∨ («비대상목적제작» w x y) ∨ («제50조제1항해당» w y)) }
+    exempt := fun w (x, y) => ((«국가지자체제작» w x y) ∨ («교육연수목적사용제작» w x y) ∨ («방송목적제작» w x y) ∨ («홍보목적제작» w x y) ∨ ((«기념목적제작» w x y) ∧ ¬ («공중유통» w x y)) ∨ («정보통신망전용제작배급» w x y) ∨ («비대상목적제작» w x y) ∨ («□해당» (.ref "L010200.A50.P1") w y)) }
 
 --| 영화 및 비디오물의 진흥에 관한 법률 · L010200.A58.P1 · 규범 N1 (obligation)
 --| 구비 시설 i 는 문화체육관광부령으로 정함. 면제·대체 조건은 단서 두 호 중 하나에 해당하는 경우
@@ -5314,7 +5290,7 @@ def A66_2.N3 : NormB (Entity × Entity) :=
     --| 주체: 자체등급분류 (사업자 x 가 온라인비디오물 i 에 대해 자체적으로 등급분류 결정을 함)
     subject := fun w (x, i) => («자체등급분류/1» w x)
     --| 조건: 광고선전물 (x 는 광고·선전물이다), 제50조제3항제5호해당 (x 는 제한관람가 등 제50조제3항제5호에 해당하는 것으로 보이는 광고·선전물이다)
-    cond := fun w (x, i) => ((«광고선전물» w i) ∧ («제50조제3항제5호해당» w i))
+    cond := fun w (x, i) => ((«광고선전물» w i) ∧ («□해당» (.ref "L010200.A50.P3.I5") w i))
     --| 행위: 통보 (사건 e 는 평가 결과를 자체등급분류사업자에게 통보), 영상물등급위원회 (영상물등급위원회(위원회)), 지체없이 (사건 a 에서 사건 e 까지 지체 없이 이루어짐)
     act := fun w (x, i) => (∃ a : Entity, (∃ f : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto42 : Entity, ((«영상물등급위원회» w auto42) ∧ Sym.«상대방» w f auto42)) ∧ Sym.«내용» w f i ∧ (Sym.timely "지체 없이" "L010200.A50_7.P3" w a f))))
     --| 면제: 유해성확인 (사건 e 가 청소년 유해성 여부의 자체 확인임)
@@ -5853,7 +5829,7 @@ def A85.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 영상물등급규정 (x 는 영상물등급위원회규정), 규정제정개정폐지 (a 는 규정 c 를 제정ㆍ개정 또는 폐지한 사건)
     cond := fun w (x, c, a, e) => ((«영상물등급규정» w c) ∧ («규정제정개정폐지» w a c) ∧ Sym.«행위자» w a x)
     --| 행위: 규정안예고 (e 는 사건 a 의 규정 제정ㆍ개정ㆍ폐지안을 관보 등에 20일 이상 예고하는 행위)
-    act := fun w (x, c, a, e) => (∃ e : Entity, ((∃ auto46 : Entity, ((«20일이상» w auto46) ∧ («규정안예고» w e a auto46))) ∧ Sym.«행위자» w e x)) }
+    act := fun w (x, c, a, e) => (∃ e : Entity, ((∃ auto46 : Entity, ((Quantity.denotes w auto46 (.bound .ge (.period { days := 20 }))) ∧ («규정안예고» w e a auto46))) ∧ Sym.«행위자» w e x)) }
 
 --| 영화 및 비디오물의 진흥에 관한 법률 · L010200.A85.P1 · 규범 N2 (obligation)
 --| 병렬 2/2: 게재와 공포를 묶어 표기; 원문은 '게재ㆍ공포' 병렬
@@ -5875,7 +5851,7 @@ def A85.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 영상물등급위원회 (영상물등급위원회(위원회))
     subject := fun w (x, c, a, e) => («영상물등급위원회» w x)
     --| 조건: 등급분류기준 (x 는 등급분류의 기준), 제50조제6항기준 (x 는 제50조제6항에 따라 등급분류의 기준을 정하는 경우), 등급분류기준정변경 (a 는 기준 c 를 정하거나 변경하는 사건)
-    cond := fun w (x, c, a, e) => ((«등급분류기준» w c) ∧ («제50조제6항기준» w x) ∧ («등급분류기준정변경» w a c) ∧ Sym.«행위자» w a x)
+    cond := fun w (x, c, a, e) => ((«등급분류기준» w c) ∧ («□기준» (.ref "L010200.A50.P6") w x) ∧ («등급분류기준정변경» w a c) ∧ Sym.«행위자» w a x)
     --| 행위: 의견수렴 (e 는 사건 a 에 관하여 의견을 수렴하는 행위)
     act := fun w (x, c, a, e) => (∃ e : Entity, ((«의견수렴» w e a) ∧ Sym.«행위자» w e x)) }
 
@@ -6033,7 +6009,7 @@ def A99.N1 : NormB (Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관), 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, y) => ((«문화체육관광부장관» w x) ∨ («시장군수구청장» w x))
     --| 조건: 제98조과태료 (x 는 제98조에 따라 부과되는 과태료)
-    cond := fun w (x, y) => («제98조과태료» w y)
+    cond := fun w (x, y) => («□과태료» (.ref "L010200.A98") w y)
     --| 행위: 부과징수 (x 가 y 에 과태료를 부과ㆍ징수한다)
     act := fun w (x, y) => («부과징수» w x y) }
 
@@ -6045,7 +6021,8 @@ def A96.I1 : SanctionB :=
     --| 부과 요건: 신고하지않고영업 (x 가 신고 없이 영업을 한 행위의 주체임)
     trigger := fun w x => («신고하지않고영업» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 영화 및 비디오물의 진흥에 관한 법률 · L010200.A96.I2 · 벌금 (필수, 법원)
 def A96.I2 : SanctionB :=
@@ -6055,7 +6032,8 @@ def A96.I2 : SanctionB :=
     --| 부과 요건: 정지명령위반영업 (x 가 영업정지명령을 위반하여 영업을 계속한 자)
     trigger := fun w x => («정지명령위반영업» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 영화 및 비디오물의 진흥에 관한 법률 · L010200.A96.I3 · 벌금 (필수, 법원)
 def A96.I3 : SanctionB :=
@@ -6065,7 +6043,8 @@ def A96.I3 : SanctionB :=
     --| 부과 요건: 조치거부방해기피 (x 가 관계공무원의 조치를 거부·방해 또는 기피한 자)
     trigger := fun w x => («조치거부방해기피» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 영화 및 비디오물의 진흥에 관한 법률 · L010200.A96_2 · 형벌 (필수, 법원)
 def A96_2 : SanctionB :=
@@ -6075,7 +6054,8 @@ def A96_2 : SanctionB :=
     --| 부과 요건: 근로계약위반체결 (x 가 제3조의4를 위반하여 근로계약을 체결함)
     trigger := fun w x => (∃ y : Entity, («근로계약위반체결» w y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 영화 및 비디오물의 진흥에 관한 법률 · L010200 · 간주 «기금운용심의회»
 def A14.P2 : Deeming :=

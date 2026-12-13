@@ -2112,14 +2112,16 @@ def A47.N1 : SanctionB :=
     subject := fun w x => (Bunjaengjojeongeopmujongsaja w x)
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A41.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 def A47.N1_2 : SanctionB :=
   { src := "L014168.A47", sort := "벌금", imposer := "법원", mandatory := true
     subject := fun w x => (Bunjaengjojeongeopmujongsaja w x)
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A41.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 def A45 : Deeming :=
   { src := "L014168.A45"

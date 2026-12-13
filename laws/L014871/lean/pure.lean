@@ -60,6 +60,8 @@ opaque Hyeopjo1 : World → Entity → Prop
 opaque Hwakbo : World → Entity → Prop
 opaque Hwalyongpilyo : World → Entity → Entity → Prop
 
+opaque QJakseong : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Gisul : World → Entity → Prop
@@ -275,8 +277,6 @@ opaque Gisuljidojakseong : World → Entity → Entity → Prop
 opaque Junganghaengjeonggigwanuigyeon : World → Entity → Entity → Prop
 
 opaque Gisuljidobanyeong : World → Entity → Entity → Entity → Prop
-
-opaque Je3hangjakseong : World → Entity → Prop
 
 opaque Haeksimgisuldochul : World → Entity → Prop
 
@@ -798,7 +798,7 @@ def A14.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L014871.A14.P4"
     kind := .obligation
     subject := fun w (x, i, c) => (Junganghaengjeonggigwanjang w x)
-    cond := fun w (x, i, c) => ((Hapseongsaengmulhakgwanryeon w i) ∧ (Gukgayeongugaebalsaeop w i) ∧ (Chujin w x i) ∧ (Je3hangjakseong w c))
+    cond := fun w (x, i, c) => ((Hapseongsaengmulhakgwanryeon w i) ∧ (Gukgayeongugaebalsaeop w i) ∧ (Chujin w x i) ∧ (QJakseong (.ref "L014871.A14.P3") w c))
     act := fun w (x, i, c) => (∃ e : Entity, ((Gisuljidobanyeong w e x c) ∧ Sym.Actor w e x ∧ Sym.Content w e c ∧ (Haeksimgisuldochul w c))) }
 
 def A16.N1 : NormB (Entity × Entity × Entity) :=

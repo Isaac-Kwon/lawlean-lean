@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L002038
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «고려/1» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
 opaque «고시일» : World → Entity → Prop
@@ -39,8 +37,6 @@ opaque «의견청취/1» : World → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «접경지역지원법» : World → Entity → Prop
-opaque «제13조사업시행승인일» : World → Entity → Prop
-opaque «제1항에따른» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
@@ -58,6 +54,11 @@ opaque «포함/1» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «□사업시행승인일» : Quantity.Value → World → Entity → Prop
+opaque «□수립» : Quantity.Value → World → Entity → Prop
+opaque «□에따른» : Quantity.Value → World → Entity → Prop
+opaque «□지정고시» : Quantity.Value → World → Entity → Prop
+
 opaque «목적달성» : World → Entity → Prop
 
 opaque «대통령» : World → Entity → Prop
@@ -72,11 +73,7 @@ def «대통령령으로정한시군».delegated : Delegated Unit :=
 
 opaque «계획» : World → Entity → Prop
 
-opaque «제5조수립» : World → Entity → Prop
-
 opaque «지역» : World → Entity → Prop
-
-opaque «제17조지정고시» : World → Entity → Prop
 
 opaque «군사정전협정» : World → Prop
 
@@ -346,8 +343,6 @@ opaque «사업대상토지면적삼분의이매입» : World → Entity → Ent
 
 opaque «토지소유자동의» : World → Entity → Entity → Prop
 
-opaque «제12조사업시행자» : World → Entity → Prop
-
 opaque «사업시행계획포함» : World → Entity → Entity → Prop
 
 opaque «시행필요» : World → Entity → Entity → Prop
@@ -433,8 +428,6 @@ opaque «관계시도지사» : World → Entity → Prop
 opaque «대통령령정함» : World → Entity → Prop
 def «대통령령정함».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "사업시행계획 고시 방법 및 지정ㆍ고시ㆍ해제 고시 방법, 지정ㆍ고시에 관한 구체적 사항" }
-
-opaque «제13조사업시행승인» : World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -675,11 +668,11 @@ def «접경지역» : World → Entity → Prop :=
 
 --| 접경지역 지원 특별법 · L002038.A2.I2 · 정의 «접경지역발전종합계획»
 def «접경지역발전종합계획» : World → Entity → Prop :=
-  fun w x => ((«계획» w x) ∧ («제5조수립» w x))
+  fun w x => ((«계획» w x) ∧ («□수립» (.ref "L002038.A5") w x))
 
 --| 접경지역 지원 특별법 · L002038.A2.I3 · 정의 «접경특화발전지구»
 def «접경특화발전지구» : World → Entity → Prop :=
-  fun w x => ((«지역» w x) ∧ («제17조지정고시» w x))
+  fun w x => ((«지역» w x) ∧ («□지정고시» (.ref "L002038.A17") w x))
 
 --| 접경지역 지원 특별법 · L002038.A15.P1 · 정의 «토지등»
 def «토지등» : World → Entity → Prop :=
@@ -1652,7 +1645,7 @@ def A17.N3 : NormB (Entity) :=
     --| 주체: 접경특화발전지구 (x 는 접경특화발전지구 (제2조제3호))
     subject := fun w i => («접경특화발전지구» w i)
     --| 조건: 접경특화발전지구 (x 는 접경특화발전지구 (제2조제3호)), 기간경과 (사건 a 로부터 기간 안에 있지 않음(고시일 5년 또는 승인일 3년))
-    cond := fun w i => ((«접경특화발전지구» w i) ∧ ((∃ auto4 : Entity, ((«고시일» w auto4) ∧ (∃ auto5 : Entity, ((«5년» w auto5) ∧ («기간경과» w auto4 auto5))))) ∨ (∃ auto6 : Entity, ((«제13조사업시행승인일» w auto6) ∧ (∃ auto7 : Entity, ((«3년» w auto7) ∧ («기간경과» w auto6 auto7)))))))
+    cond := fun w i => ((«접경특화발전지구» w i) ∧ ((∃ auto4 : Entity, ((«고시일» w auto4) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 5 })) ∧ («기간경과» w auto4 auto5))))) ∨ (∃ auto6 : Entity, ((«□사업시행승인일» (.ref "L002038.A13") w auto6) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 3 })) ∧ («기간경과» w auto6 auto7)))))))
     --| 행위: 효력상실 (사업시행 승인 효력이 사건 e 로 상실됨), 사업시행승인 (x 에 대한 사업시행 승인 효력)
     act := fun w i => (∃ auto8 : Entity, ((«사업시행승인/1» w auto8) ∧ («효력상실» w auto8 i))) }
 
@@ -2002,7 +1995,7 @@ def A31.N3 : NormB (Entity × Entity) :=
     --| 주체: 사업승인권자
     subject := fun w (x, f) => («사업승인권자» w x)
     --| 조건: -
-    cond := fun w (x, f) => ((«과태료» w f) ∧ («제1항에따른» w f))
+    cond := fun w (x, f) => ((«과태료» w f) ∧ («□에따른» (.ref "L002038.A31.P1") w f))
     --| 행위: -
     act := fun w (x, f) => ((«부과» w x f) ∧ («징수» w x f)) }
 

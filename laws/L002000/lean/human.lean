@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L002000
 open Lawlean Lawlean.Sym
 
-opaque «45일이내» : World → Entity → Prop
-opaque «6개월이내» : World → Entity → Prop
 opaque «개인처리자» : World → Entity → Prop
 opaque «거래/1» : World → Entity → Prop
 opaque «검사/3» : World → Entity → Entity → Entity → Prop
@@ -131,6 +129,13 @@ opaque «효과적수립시행» : World → Entity → Prop
 opaque «효력» : World → Entity → Prop
 opaque «효율적체계적» : World → Entity → Prop
 
+opaque «□□사유» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□규정» : Quantity.Value → World → Entity → Prop
+opaque «□단서» : Quantity.Value → World → Entity → Prop
+opaque «권고받은날부터□동의여부의사표시없음» : Quantity.Value → World → Entity → Prop
+opaque «연임□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «법률관계» : World → Entity → Prop
@@ -236,10 +241,6 @@ opaque «수신확인통지부재» : World → Entity → Entity → Prop
 opaque «송신철회» : World → Entity → Entity → Prop
 
 opaque «약정» : World → Entity → Entity → Prop
-
-opaque «제6조규정» : World → Entity → Prop
-
-opaque «제9조규정» : World → Entity → Prop
 
 opaque «전자서명에관한사항» : World → Entity → Prop
 
@@ -617,8 +618,6 @@ opaque «폐기» : World → Entity → Entity → Prop
 
 opaque «구겨짐노후화» : World → Entity → Prop
 
-opaque «제5조제2항단서» : World → Entity → Prop
-
 opaque «보관기간» : World → Entity → Prop
 
 opaque «공인전자문서센터에보관» : World → Entity → Prop
@@ -845,10 +844,6 @@ opaque «임명» : World → Entity → Entity → Prop
 
 opaque «비상임» : World → Entity → Prop
 
-opaque «임기3년» : World → Entity → Prop
-
-opaque «연임1회» : World → Entity → Prop
-
 opaque «자격정지형선고» : World → Entity → Prop
 
 opaque «심신장애직무불능» : World → Entity → Prop
@@ -903,8 +898,6 @@ opaque «의결참여» : World → Entity → Entity → Prop
 
 opaque «회피의무» : World → Entity → Entity → Prop
 
-opaque «제1항제2항사유» : World → Entity → Prop
-
 opaque «의사표시» : World → Entity → Prop
 
 opaque «기한» : World → Entity → Entity → Prop
@@ -940,8 +933,6 @@ opaque «동의여부통지» : World → Entity → Entity → Entity → Prop
 opaque «조정절차필요사항» : World → Prop
 def «조정절차필요사항».delegated : Delegated Unit :=
   { src := "L002000", instrument := "대통령령", what := "조정절차에 관한 필요 사항" }
-
-opaque «권고받은날부터15일이내동의여부의사표시없음» : World → Entity → Prop
 
 opaque «위법사실» : World → Entity → Prop
 
@@ -1195,7 +1186,7 @@ def «전자문서보관등» : World → Entity → Entity → Prop :=
 
 --| 전자문서 및 전자거래 기본법 · L002000 · 정의 «수락간주»
 def «수락간주» : World → Entity → Prop :=
-  fun w x => («권고받은날부터15일이내동의여부의사표시없음» w x)
+  fun w x => («권고받은날부터□동의여부의사표시없음» (.bound .le (.period { days := 15 })) w x)
 
 --| 전자문서 및 전자거래 기본법 · L002000.A35.P3 · 정의 «재판상화해효력»
 def «재판상화해효력» : World → Entity → Prop :=
@@ -1333,7 +1324,7 @@ def A10.N1 : NormB (Entity × Entity) :=
     --| 조건: 특별규정 (다른 법령에 이 갈음을 배제하는 특별한 규정이 있다), 수신자 (x 는 작성자가 전자문서를 송신하는 상대방이다)
     cond := fun w (x, y) => (¬ («특별규정» w y) ∧ («수신자» w y))
     --| 행위: 약정 (x 와 y 가 약정을 맺음 (arity 2: 주체 x, 대상 개체)), 제6조규정 (송신ㆍ수신의 시기 및 장소 규정), 제9조규정 (송신 철회 규정)
-    act := fun w (x, y) => (∃ e : Entity, ((«약정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto2 : Entity, ((«제6조규정» w auto2) ∧ Sym.«내용» w e auto2)) ∧ (∃ auto3 : Entity, ((«제9조규정» w auto3) ∧ Sym.«대상» w e auto3)))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«약정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto2 : Entity, ((«□규정» (.ref "L002000.A6") w auto2) ∧ Sym.«내용» w e auto2)) ∧ (∃ auto3 : Entity, ((«□규정» (.ref "L002000.A9") w auto3) ∧ Sym.«대상» w e auto3)))) }
 
 --| 전자문서 및 전자거래 기본법 · L002000.A11 · 규범 N1 (declaration)
 --| 「전자서명법」(L009413) 에서 정하는 바에 따른다 — 준거 지정, 내용은 외부 법령 참조
@@ -2048,7 +2039,7 @@ def A31_4.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공인전자문서센터 (x 는 공인전자문서센터), 지정기준부적합 (x 가 제30조제3항 지정기준에 적합하지 아니하게 됨), 임원등결격 (x 는 공인전자문서센터이며 임원등이 제31조의3제1호 각 목에 해당하게 된 상태), 업무준칙미신고 (x 는 공인전자문서센터이며 업무준칙 신고를 하지 아니한 상태), 업무준칙변경미신고 (x 는 공인전자문서센터이며 업무준칙 변경신고를 하지 아니한 상태), 서비스거부 (x 는 공인전자문서센터이며 정당한 사유 없이 서비스 제공을 거부한 상태), 부당차별 (x 는 공인전자문서센터이며 이용자를 부당하게 차별한 상태), 무결성조치미이행 (x 는 공인전자문서센터이며 보관 전자문서의 훼손·변경 방지 조치를 하지 아니한 상태), 안전성저해우려 (x 는 공인전자문서센터이며 업무수행 방법·절차가 보관·송수신 안전성 또는 증명 정확성을 저해할 우려가 있는 상태), 보험미가입 (x 는 공인전자문서센터이며 제31조의16제2항에 따른 보험에 가입하지 아니한 상태)
     cond := fun w (x, e, y) => ((«공인전자문서센터» w y) ∧ ((«지정기준부적합/2» w y e) ∨ («임원등결격» w y e) ∨ («업무준칙미신고» w y e) ∨ («업무준칙변경미신고» w y e) ∨ («서비스거부» w y e) ∨ («부당차별» w y e) ∨ («무결성조치미이행» w y e) ∨ («안전성저해우려» w y e) ∨ («보험미가입» w y e)))
     --| 행위: 시정명령 (e 는 과학기술정보통신부장관이 중계자 x 에게 시정을 명하는 행위), 시정기간 (e 는 시정을 명하면서 정한 6개월 이내의 기간이며 b 는 그 기간이 적용되는 개체), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e, y) => (∃ e2 c : Entity, ((«시정명령/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«대상» w e2 c ∧ («시정기간» w c y) ∧ (∃ auto11 : Entity, ((«6개월이내» w auto11) ∧ («기한» w c auto11))))) }
+    act := fun w (x, e, y) => (∃ e2 c : Entity, ((«시정명령/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«대상» w e2 c ∧ («시정기간» w c y) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.bound .le (.period { months := 6 }))) ∧ («기한» w c auto11))))) }
 
 --| 전자문서 및 전자거래 기본법 · L002000.A31_6.P2 · 규범 N2 (permission)
 def A31_6.N2 : NormB (Entity × Entity) :=
@@ -2061,7 +2052,7 @@ def A31_6.N2 : NormB (Entity × Entity) :=
     --| 행위: 폐기 (사건 e 로 x 가 전자화대상문서 i 를 폐기함)
     act := fun w (x, i) => (∃ e : Entity, ((«폐기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 구겨짐노후화 (x 가 구겨지거나 노후화되어 있음), 가독성확보불능 (전자화문서의 가독성을 확보할 수 없는 경우), 제5조제2항단서
-    exempt := fun w (x, i) => ((«구겨짐노후화» w i) ∨ (OT.evaluative "전자화문서의 가독성을 확보할 수 없는 경우" "L002000.A31_6.P2.I1" w i) ∨ («제5조제2항단서» w i)) }
+    exempt := fun w (x, i) => ((«구겨짐노후화» w i) ∨ (OT.evaluative "전자화문서의 가독성을 확보할 수 없는 경우" "L002000.A31_6.P2.I1" w i) ∨ («□단서» (.ref "L002000.A5.P2") w i)) }
 
 --| 전자문서 및 전자거래 기본법 · L002000.A31_7.P1 · 규범 N1 (presumption)
 --| 보관 주체 x 의 관계는 암묵적 결속
@@ -2476,7 +2467,7 @@ def A32.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년 (x 는 임기 3년의 위원)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 전자문서 및 전자거래 기본법 · L002000.A32.P4 · 규범 N7 (permission)
 def A32.N7 : NormB (Entity) :=
@@ -2487,7 +2478,7 @@ def A32.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 연임1회 (x 는 한차례 연임할 수 있는 위원)
-    act := fun w x => («연임1회» w x) }
+    act := fun w x => («연임□» (.count 1 "회") w x) }
 
 --| 전자문서 및 전자거래 기본법 · L002000.A32.P5 · 규범 N8 (prohibition)
 --| 의사에 반하는 면직·해촉 금지
@@ -2568,7 +2559,7 @@ def A32_2.N5 : NormB (Entity × Entity) :=
     --| 주체: 위원 (x 는 위원회의 위원)
     subject := fun w (x, k) => («위원» w x)
     --| 조건: 위원 (x 는 위원회의 위원), 사건 (x 는 소송·수사 사건), 제1항제2항사유 (x 는 제1항 또는 제2항의 사유에 해당함), 제척가능 (x 는 사건 k 의 조정에서 제척된다)
-    cond := fun w (x, k) => ((«위원» w x) ∧ («사건» w k) ∧ ((«제1항제2항사유» w x) ∨ («제척가능» w x k)))
+    cond := fun w (x, k) => ((«위원» w x) ∧ («사건» w k) ∧ ((«□□사유» (.ref "L002000.A32_2.P1") (.ref "L002000.A32_2.P2") w x) ∨ («제척가능» w x k)))
     --| 행위: 회피의무 (위원 x 가 사건 k 의 조정을 스스로 회피함)
     act := fun w (x, k) => («회피의무» w x k) }
 
@@ -2620,7 +2611,7 @@ def A33.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k, y) => (∃ d : Entity, ((«분쟁조정신청접수» w k) ∧ («신청접수일» w k d)))
     --| 행위: 조정안작성 (x 가 사건 k 의 조정안을 작성한다), 분쟁당사자 (x 는 분쟁조정 사건 k 의 당사자), 권고 (x 가 y 에게 조정안 z 를 권고한다), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, k, y) => (∃ e : Entity, ((«조정안작성» w x k) ∧ (∀ y : Entity, ((«분쟁당사자/1» w y) → ((«권고» w x y k) ∧ (∃ auto20 : Entity, ((«45일이내» w auto20) ∧ («기한» w e auto20))))))))
+    act := fun w (x, k, y) => (∃ e : Entity, ((«조정안작성» w x k) ∧ (∀ y : Entity, ((«분쟁당사자/1» w y) → ((«권고» w x y k) ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.bound .le (.period { days := 45 }))) ∧ («기한» w e auto20))))))))
     --| 면제: -
     exempt := fun w (x, k, y) => («부득이한사정기한연장» w x k)
     --| 대체 이행: -

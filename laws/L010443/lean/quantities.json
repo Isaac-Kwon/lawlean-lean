@@ -1,0 +1,108 @@
+{
+ "counts": {
+  "ordinal": 2,
+  "typed": 5,
+  "typed_generic": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제3자보호",
+   "owner": "A8.N4",
+   "src": "L010443.A8.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "1회출석",
+   "owner": "A9.N4",
+   "src": "L010443.A9.P3",
+   "status": "typed",
+   "stem": "□출석",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항조건",
+   "owner": "A14.N2",
+   "src": "L010443.A14.P2",
+   "status": "typed",
+   "stem": "□조건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010443.A14.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "통지기한7일",
+   "owner": "A18.N3",
+   "src": "L010443.A18.P3",
+   "status": "typed",
+   "stem": "통지기한□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "통지기한7일",
+   "owner": "A18.N3",
+   "src": "L010443.A18.P3",
+   "status": "typed",
+   "stem": "통지기한□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자보충조사허용",
+   "owner": "A19.N1",
+   "src": "L010443.A19.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "통지기한7일",
+   "owner": "A24.N1",
+   "src": "L010443.A24",
+   "status": "typed",
+   "stem": "통지기한□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

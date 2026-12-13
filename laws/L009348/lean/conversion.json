@@ -1,24 +1,20 @@
 {
  "entries": [
   {
-   "ident": "T10il",
-   "term": "<<10일>>"
-  },
-  {
-   "ident": "T30ilbeomwi",
-   "term": "<<30일범위>>"
-  },
-  {
-   "ident": "T60gaewoliha",
-   "term": "<<60개월이하>>"
-  },
-  {
-   "ident": "T60il",
-   "term": "<<60일>>"
-  },
-  {
    "ident": "DelegatedSeolripdeunggibangbeop",
    "term": "<<delegated_설립등기방법>>"
+  },
+  {
+   "ident": "QBeomwi",
+   "term": "<<□범위>>"
+  },
+  {
+   "ident": "QSahang",
+   "term": "<<□사항>>"
+  },
+  {
+   "ident": "QEttaradeungrokharyeo",
+   "term": "<<□에따라등록하려>>"
   },
   {
    "ident": "Gasangeum",
@@ -425,8 +421,8 @@
    "term": "<<기간내>>"
   },
   {
-   "ident": "Giganmanryojeon3gaewol1",
-   "term": "<<기간만료전3개월/1>>"
+   "ident": "GiganmanryojeonQ",
+   "term": "<<기간만료전□>>"
   },
   {
    "ident": "Giganyeonjang",
@@ -901,8 +897,8 @@
    "term": "<<마련>>"
   },
   {
-   "ident": "Manryojeon3gaewol",
-   "term": "<<만료전3개월>>"
+   "ident": "ManryojeonQ",
+   "term": "<<만료전□>>"
   },
   {
    "ident": "Myeonje",
@@ -2065,28 +2061,8 @@
    "term": "<<정해진용도외>>"
   },
   {
-   "ident": "Je1hangsahang",
-   "term": "<<제1항사항>>"
-  },
-  {
-   "ident": "Je2hangsahang",
-   "term": "<<제2항사항>>"
-  },
-  {
    "ident": "Je3jamyeonguidambo",
    "term": "<<제3자명의담보>>"
-  },
-  {
-   "ident": "Je3joje1hangettaradeungrokharyeo",
-   "term": "<<제3조제1항에따라등록하려>>"
-  },
-  {
-   "ident": "Je3joje2hangettaradeungrokharyeo",
-   "term": "<<제3조제2항에따라등록하려>>"
-  },
-  {
-   "ident": "Je6joui2sahang",
-   "term": "<<제6조의2사항>>"
   },
   {
    "ident": "Jegong",
@@ -2375,6 +2351,10 @@
   {
    "ident": "Chongjasanhandochogwa",
    "term": "<<총자산한도초과>>"
+  },
+  {
+   "ident": "ChoegeunQ",
+   "term": "<<최근□>>"
   },
   {
    "ident": "Choedaejuju",

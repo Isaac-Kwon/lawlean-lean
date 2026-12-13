@@ -16,6 +16,8 @@ opaque Jeokyong : World → Entity → Entity → Prop
 opaque Jegi : World → Entity → Prop
 opaque Teukbyeoljaesimsayusijeom1 : World → Entity → Prop
 
+opaque SihaenghuQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Haengwi : World → Entity → Prop
 
 opaque Cheongsan : World → Entity → Prop
@@ -152,7 +154,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e, a) => (Jaesimcheongguin w x)
     cond := fun w (x, e, a) => ((Jaesimuisojegi w e) ∨ ((Gukgabaesangcheonggu1 w e) ∧ Sym.Actor w a x ∧ Sym.Object w a e))
-    act := fun w (x, e, a) => (Sym.timely "시행일부터 3년 이내에" "L015199.A5" w e a) }
+    act := fun w (x, e, a) => (SihaenghuQ (.bound .le (.period { years := 3 })) w e a) }
 
 def A6.N1 : NormB (Entity) :=
   { src := "L015199.A6"

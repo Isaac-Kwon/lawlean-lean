@@ -31,6 +31,8 @@ opaque Junyong : World → Entity → Entity → Prop
 opaque Chagwan : World → Entity → Prop
 opaque Heoga1 : World → Entity → Prop
 
+opaque Gibugeumpumbeopje5jo : World → Entity → Prop
+
 opaque Mokjeok : World → Entity → Prop
 
 opaque Doseogwanseobiseujegong : World → Entity → Entity → Prop
@@ -212,8 +214,6 @@ opaque Gibu : World → Entity → Entity → Prop
 opaque Geumpum : World → Entity → Prop
 
 opaque Jeopsu : World → Entity → Entity → Prop
-
-opaque Gibugeumpumbeopje5jo : World → Entity → Prop
 
 opaque Jaryoyocheong : World → Entity → Entity → Prop
 

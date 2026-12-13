@@ -77,6 +77,9 @@ opaque «화해안작성» : World → Entity → Entity → Prop
 opaque «효력발생/1» : World → Entity → Prop
 opaque «후임자임명/1» : World → Entity → Prop
 
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□상임위원» : Quantity.Value → World → Entity → Prop
+
 opaque «설치» : World → Entity → Entity → Prop
 
 opaque «노동관계판정조정업무» : World → Entity → Prop
@@ -124,24 +127,6 @@ opaque «관계법률사항» : World → Entity → Prop
 opaque «관장» : World → Entity → Entity → Prop
 
 opaque «적용하지아니함» : World → Entity → Entity → Prop
-
-opaque «제6조제3항» : World → Entity → Prop
-
-opaque «제6조제4항» : World → Entity → Prop
-
-opaque «제6조제5항» : World → Entity → Prop
-
-opaque «제6조제6항» : World → Entity → Prop
-
-opaque «제6조제7항» : World → Entity → Prop
-
-opaque «제9조제2항» : World → Entity → Prop
-
-opaque «제9조제4항» : World → Entity → Prop
-
-opaque «제6조제2항사항» : World → Entity → Prop
-
-opaque «제11조상임위원» : World → Entity → Prop
 
 opaque «설치근거법률» : World → Entity → Entity → Prop
 
@@ -265,8 +250,6 @@ opaque «노동관계업무종사조정덕망» : World → Entity → Entity �
 
 opaque «고등교육부교수이상_지방» : World → Entity → Prop
 
-opaque «판사검사군법무관변호사노무사재직_3년» : World → Entity → Entity → Prop
-
 opaque «노동관계업무3급이상공무원» : World → Entity → Entity → Prop
 
 opaque «노동관계업무4급이상공무원» : World → Entity → Entity → Prop
@@ -365,8 +348,6 @@ opaque «반하다» : World → Entity → Entity → Prop
 opaque «면직» : World → Entity → Entity → Prop
 
 opaque «위촉해제» : World → Entity → Entity → Prop
-
-opaque «국가공무원법33조사유» : World → Entity → Prop
 
 opaque «심신쇠약직무불능» : World → Entity → Entity → Prop
 
@@ -815,7 +796,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 제6조제3항 (제6조제3항 규정), 제6조제4항 (제6조제4항 규정), 제6조제5항 (제6조제5항 규정), 제6조제6항 (제6조제6항 규정), 제6조제7항 (제6조제7항 규정), 제9조제2항 (제9조제2항 규정), 제9조제4항 (제9조제4항 규정), 적용하지아니함 (조문 c 가 대상 x 에 적용되지 아니함)
-    act := fun w (x, c) => (((«제6조제3항» w c) ∨ («제6조제4항» w c) ∨ («제6조제5항» w c) ∨ («제6조제6항» w c) ∨ («제6조제7항» w c) ∨ («제9조제2항» w c) ∨ («제9조제4항» w c)) → («적용하지아니함» w c x)) }
+    act := fun w (x, c) => (((Quantity.denotes w c (.ref "L000139.A6.P3")) ∨ (Quantity.denotes w c (.ref "L000139.A6.P4")) ∨ (Quantity.denotes w c (.ref "L000139.A6.P5")) ∨ (Quantity.denotes w c (.ref "L000139.A6.P6")) ∨ (Quantity.denotes w c (.ref "L000139.A6.P7")) ∨ (Quantity.denotes w c (.ref "L000139.A9.P2")) ∨ (Quantity.denotes w c (.ref "L000139.A9.P4"))) → («적용하지아니함» w c x)) }
 
 --| 노동위원회법 · L000139.A5.P2 · 규범 N2 (permission)
 --| 사항 c 를 설치 근거 법률에서 다르게 정할 수 있음
@@ -825,7 +806,7 @@ def A5.N2 : NormB (Entity × Entity) :=
     --| 주체: 특별노동위원회 (x 는 특별노동위원회)
     subject := fun w (x, c) => («특별노동위원회» w x)
     --| 조건: 제6조제2항사항 (c 는 제6조제2항에 따른 근로자위원·사용자위원·공익위원의 수), 제11조상임위원 (c 는 제11조에 따른 상임위원)
-    cond := fun w (x, c) => ((«제6조제2항사항» w c) ∨ («제11조상임위원» w c))
+    cond := fun w (x, c) => ((«□사항» (.ref "L000139.A6.P2") w c) ∨ («□상임위원» (.ref "L000139.A11") w c))
     --| 행위: 달리정함 (사건 e 로 사항 c 를 설치 근거 법률에서 다르게 정할 수 있다)
     act := fun w (x, c) => (∃ e : Entity, ((«달리정함» w e c) ∧ Sym.«행위자» w e x)) }
 
@@ -2037,7 +2018,8 @@ def A30 : SanctionB :=
     --| 부과 요건: 비밀엄수대상 (x 는 제28조 비밀엄수 의무의 수범자 (노동위원회의 위원·직원 또는 그 직을 지낸 사람)), 위반하다 (x 가 조문 c 를 위반한다)
     trigger := fun w x => (∃ b : Entity, ((«비밀엄수대상» w b) ∧ («위반하다» w x b)))
     capOk := fun w x m => ((«징역» w x) → m ≤ 1) ∧ ((«벌금» w x) → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 노동위원회법 · L000139 · 과태료 (필수, 노동위원회)
 def A33.P1 : SanctionB :=

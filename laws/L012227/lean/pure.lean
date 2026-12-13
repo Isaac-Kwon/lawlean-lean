@@ -64,6 +64,9 @@ opaque Pilyo1 : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hwalseonghwa : World → Entity → Prop
 
+opaque QMadasurip : Quantity.Value → World → Entity → Entity → Prop
+opaque ChakgonghuQ : Quantity.Value → World → Entity → Prop
+
 opaque Hwalryeokjeungjin : World → Entity → Prop
 
 opaque Gonggongyeokhaljiwon : World → Entity → Prop
@@ -87,8 +90,6 @@ opaque Daetongryeongryeong : World → Entity → Prop
 opaque Hyeong : World → Entity → Prop
 
 opaque Saneopdanji : World → Entity → Prop
-
-opaque Chakgonghu20nyeonisang : World → Entity → Prop
 
 opaque Geojeomsaneopdanji : World → Entity → Prop
 
@@ -227,8 +228,6 @@ def Hyeopuihoeseolripjeolchaguseongunyeong.delegated : Delegated Unit :=
 opaque Jeonryakgyehoeksurip : World → Entity → Prop
 
 opaque Jeonryakgyehoek : World → Entity → Prop
-
-opaque T5nyeonmadasurip : World → Entity → Entity → Prop
 
 opaque Jeonryakgyehoekpohamsahang : World → Entity → Entity → Prop
 
@@ -587,7 +586,7 @@ opaque Seolchi : World → Entity → Entity → Entity → Prop
 opaque Sahoegibansiseol : World → Entity → Prop
 
 def Nohugeojeomsaneopdanji : World → Entity → Prop :=
-  fun w x => ((Saneopdanji w x) ∧ (Chakgonghu20nyeonisang w x) ∧ (Geojeomsaneopdanji w x))
+  fun w x => ((Saneopdanji w x) ∧ (ChakgonghuQ (.bound .ge (.period { years := 20 })) w x) ∧ (Geojeomsaneopdanji w x))
 
 def Yeongyejiyeok : World → Entity → Prop :=
   fun w x => ((Jiyeok w x) ∧ (Nohugeojeomsaneopdanjiwayeongyejiwon w x) ∧ (Gyeongjaengryeokganghwasaeopjigujijeonggosi w x))
@@ -753,7 +752,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e) => (Jeonryakgyehoeksuripgwonja w x)
     cond := fun w (x, e) => True
-    act := fun w (x, e) => (∃ p : Entity, ((T5nyeonmadasurip w e p) ∧ Sym.Actor w e x ∧ Sym.Object w e p)) }
+    act := fun w (x, e) => (∃ p : Entity, ((QMadasurip (.period { years := 5 }) w e p) ∧ Sym.Actor w e x ∧ Sym.Object w e p)) }
 
 def A9.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L012227.A9.P2.I1"

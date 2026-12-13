@@ -1,88 +1,148 @@
 {
  "entries": [
   {
-   "ident": "T15nyeon",
-   "term": "<<15년>>"
-  },
-  {
-   "ident": "T15il",
-   "term": "<<15일>>"
-  },
-  {
-   "ident": "T1hoeisang",
-   "term": "<<1회이상>>"
-  },
-  {
-   "ident": "T2gaewol",
-   "term": "<<2개월>>"
-  },
-  {
-   "ident": "T2nyeongyeonggwa",
-   "term": "<<2년경과>>"
-  },
-  {
-   "ident": "T2il",
-   "term": "<<2일>>"
-  },
-  {
    "ident": "T2jowonisang",
    "term": "<<2조원이상>>"
   },
   {
-   "ident": "T2ju",
-   "term": "<<2주>>"
-  },
-  {
-   "ident": "T2juinae",
-   "term": "<<2주이내>>"
-  },
-  {
-   "ident": "T30ilinae",
-   "term": "<<30일이내>>"
-  },
-  {
-   "ident": "T3gaewolmada",
-   "term": "<<3개월마다>>"
-  },
-  {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
-  },
-  {
-   "ident": "T5nyeongyeonggwa",
-   "term": "<<5년경과>>"
-  },
-  {
-   "ident": "T5nyeoninae",
-   "term": "<<5년이내>>"
-  },
-  {
-   "ident": "T5il",
-   "term": "<<5일>>"
-  },
-  {
-   "ident": "T6gaewolijeongyeyak",
-   "term": "<<6개월이전계약>>"
-  },
-  {
-   "ident": "T6gaewolijeongyeyak1",
-   "term": "<<6개월이전계약/1>>"
-  },
-  {
-   "ident": "T6ju",
-   "term": "<<6주>>"
-  },
-  {
-   "ident": "T7nyeoninae",
-   "term": "<<7년이내>>"
-  },
-  {
    "ident": "ExemptDanseo",
    "term": "<<exempt_단서>>"
+  },
+  {
+   "ident": "QQ",
+   "term": "<<□·□>>"
+  },
+  {
+   "ident": "QGakho",
+   "term": "<<□각호>>"
+  },
+  {
+   "ident": "QGakhojeongbo",
+   "term": "<<□각호정보>>"
+  },
+  {
+   "ident": "QGyeonggwa",
+   "term": "<<□경과>>"
+  },
+  {
+   "ident": "QDanseoeopmusuhaeng",
+   "term": "<<□단서업무수행>>"
+  },
+  {
+   "ident": "QDanseohaengwi",
+   "term": "<<□단서행위>>"
+  },
+  {
+   "ident": "QMada",
+   "term": "<<□마다>>"
+  },
+  {
+   "ident": "QMunseo",
+   "term": "<<□문서>>"
+  },
+  {
+   "ident": "QBangsik",
+   "term": "<<□방식>>"
+  },
+  {
+   "ident": "QBangsikrobalhaeng",
+   "term": "<<□방식로발행>>"
+  },
+  {
+   "ident": "QBangsiksinjubaejeong",
+   "term": "<<□방식신주배정>>"
+  },
+  {
+   "ident": "QBeopin",
+   "term": "<<□법인>>"
+  },
+  {
+   "ident": "QButeoQKkaji",
+   "term": "<<□부터□까지>>"
+  },
+  {
+   "ident": "QButeoQEopmu",
+   "term": "<<□부터□업무>>"
+  },
+  {
+   "ident": "QButeoQWiban",
+   "term": "<<□부터□위반>>"
+  },
+  {
+   "ident": "QSamo",
+   "term": "<<□사모>>"
+  },
+  {
+   "ident": "QSahang",
+   "term": "<<□사항>>"
+  },
+  {
+   "ident": "QSangjang",
+   "term": "<<□상장>>"
+  },
+  {
+   "ident": "QEopmu",
+   "term": "<<□업무>>"
+  },
+  {
+   "ident": "QEseojeongham",
+   "term": "<<□에서정함>>"
+  },
+  {
+   "ident": "QOeeopmugyujeong",
+   "term": "<<□외업무규정>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QWibanchwideuk",
+   "term": "<<□위반취득>>"
+  },
+  {
+   "ident": "QWibanhwakinpilyo",
+   "term": "<<□위반확인필요>>"
+  },
+  {
+   "ident": "QUigyeonjinsuldeung",
+   "term": "<<□의견진술등>>"
+  },
+  {
+   "ident": "QIjeongyeyak",
+   "term": "<<□이전계약>>"
+  },
+  {
+   "ident": "QJaesan",
+   "term": "<<□재산>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJeokyongjeoe",
+   "term": "<<□적용제외>>"
+  },
+  {
+   "ident": "QJochi",
+   "term": "<<□조치>>"
+  },
+  {
+   "ident": "QTujagwanggo",
+   "term": "<<□투자광고>>"
+  },
+  {
+   "ident": "QHanjeong",
+   "term": "<<□한정>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHudanbyeongyeong",
+   "term": "<<□후단변경>>"
   },
   {
    "ident": "Gagyeokyeonghyanguisagyeoljeong",
@@ -1697,16 +1757,8 @@
    "term": "<<공표게시명령249_21>>"
   },
   {
-   "ident": "Gongpyohu24sigannaemaemae",
-   "term": "<<공표후24시간내매매>>"
-  },
-  {
    "ident": "Gonghyuilttoneungosiil",
    "term": "<<공휴일또는고시일>>"
-  },
-  {
-   "ident": "Gwabansu4bunui1",
-   "term": "<<과반수·4분의1>>"
   },
   {
    "ident": "Gwabanchulseokchanseong",
@@ -2917,8 +2969,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan2juinae",
-   "term": "<<기한2주이내>>"
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
   },
   {
    "ident": "Gihannae",
@@ -2929,8 +2981,8 @@
    "term": "<<기한내/3>>"
   },
   {
-   "ident": "Gihannae2ju",
-   "term": "<<기한내2주>>"
+   "ident": "GihannaeQ",
+   "term": "<<기한내□>>"
   },
   {
    "ident": "Gihanseonhaeng",
@@ -2953,8 +3005,8 @@
    "term": "<<날>>"
   },
   {
-   "ident": "Nalbuteo2juinae",
-   "term": "<<날부터2주이내>>"
+   "ident": "NalbuteoQ",
+   "term": "<<날부터□>>"
   },
   {
    "ident": "Namyong",
@@ -4777,12 +4829,8 @@
    "term": "<<발행주식총수/1>>"
   },
   {
-   "ident": "Balhaengjusikchongsu4bunui1isang",
-   "term": "<<발행주식총수4분의1이상>>"
-  },
-  {
-   "ident": "Balhaengjusikchongsu5bunui1isang",
-   "term": "<<발행주식총수5분의1이상>>"
+   "ident": "BalhaengjusikchongsuQ",
+   "term": "<<발행주식총수□>>"
   },
   {
    "ident": "Balhaengjeunggwon",
@@ -5325,16 +5373,12 @@
    "term": "<<보고기간>>"
   },
   {
-   "ident": "Bogogigan5il",
-   "term": "<<보고기간5일>>"
-  },
-  {
    "ident": "Bogogigannae",
    "term": "<<보고기간내>>"
   },
   {
-   "ident": "Bogogihan5il",
-   "term": "<<보고기한5일>>"
+   "ident": "BogogihanQ",
+   "term": "<<보고기한□>>"
   },
   {
    "ident": "Bogogihannae",
@@ -6209,6 +6253,10 @@
    "term": "<<사실인지>>"
   },
   {
+   "ident": "SasilinjihuQ",
+   "term": "<<사실인지후□>>"
+  },
+  {
    "ident": "Sasiltongji",
    "term": "<<사실통지>>"
   },
@@ -6287,6 +6335,10 @@
   {
    "ident": "Saeopyeondogyeonggwagigan1",
    "term": "<<사업연도경과기간/1>>"
+  },
+  {
+   "ident": "SaeopyeondogyeonggwahuQ",
+   "term": "<<사업연도경과후□>>"
   },
   {
    "ident": "Saeopjadeungrokmalso",
@@ -6419,10 +6471,6 @@
   {
    "ident": "Sawonchuljamokjeok",
    "term": "<<사원출자목적>>"
-  },
-  {
-   "ident": "Sayu1gaewolinae",
-   "term": "<<사유1개월이내>>"
   },
   {
    "ident": "Sayubalsaeng",
@@ -6645,20 +6693,12 @@
    "term": "<<상법401조의2자>>"
   },
   {
-   "ident": "Sangbeop401joui2haedang",
-   "term": "<<상법401조의2해당>>"
-  },
-  {
    "ident": "Sangbeop418jo4hangjeokyong",
    "term": "<<상법418조4항적용>>"
   },
   {
    "ident": "Sangbeop418jojeokyong",
    "term": "<<상법418조적용>>"
-  },
-  {
-   "ident": "Sangbeop418jojeokyongbaeje",
-   "term": "<<상법418조적용배제>>"
   },
   {
    "ident": "Sangbeop82jo3hang",
@@ -7025,8 +7065,8 @@
    "term": "<<설립하고자함>>"
   },
   {
-   "ident": "Seolriphu2juinae",
-   "term": "<<설립후2주이내>>"
+   "ident": "SeolriphuQ",
+   "term": "<<설립후□>>"
   },
   {
    "ident": "Seolriphuseoryucheombu",
@@ -7089,8 +7129,8 @@
    "term": "<<설정주체>>"
   },
   {
-   "ident": "Seoljeonghu30ilinaesangjang",
-   "term": "<<설정후30일이내상장>>"
+   "ident": "SeoljeonghuQSangjang",
+   "term": "<<설정후□상장>>"
   },
   {
    "ident": "Seolchi",
@@ -7617,8 +7657,8 @@
    "term": "<<수익자청구>>"
   },
   {
-   "ident": "Suikjachongsu1in",
-   "term": "<<수익자총수1인>>"
+   "ident": "SuikjachongsuQ",
+   "term": "<<수익자총수□>>"
   },
   {
    "ident": "Suikjachonghoe",
@@ -8037,8 +8077,8 @@
    "term": "<<신고공시필요사항/1>>"
   },
   {
-   "ident": "Singogihan7iljeon",
-   "term": "<<신고기한7일전>>"
+   "ident": "SingogihanQJeon",
+   "term": "<<신고기한□전>>"
   },
   {
    "ident": "Singonaeyonggongsi",
@@ -8433,28 +8473,8 @@
    "term": "<<신탁문자>>"
   },
   {
-   "ident": "Sintakbeop12jo",
-   "term": "<<신탁법12조>>"
-  },
-  {
-   "ident": "Sintakbeop21jo2hang",
-   "term": "<<신탁법21조2항>>"
-  },
-  {
-   "ident": "Sintakbeop21jo3hang",
-   "term": "<<신탁법21조3항>>"
-  },
-  {
-   "ident": "Sintakbeop36jojeokyong",
-   "term": "<<신탁법36조적용>>"
-  },
-  {
    "ident": "Sintakbeop3jang",
    "term": "<<신탁법3장>>"
-  },
-  {
-   "ident": "Sintakbeopje34jo2hang",
-   "term": "<<신탁법제34조2항>>"
   },
   {
    "ident": "Sintaksuikgwonpyosi",
@@ -8677,8 +8697,8 @@
    "term": "<<심사기간>>"
   },
   {
-   "ident": "Simsagigan2gaewolinae1",
-   "term": "<<심사기간2개월이내/1>>"
+   "ident": "SimsagiganQ",
+   "term": "<<심사기간□>>"
   },
   {
    "ident": "Simsagigansanipjeoe",
@@ -9083,10 +9103,6 @@
   {
    "ident": "Yeokoetujajamuneopja",
    "term": "<<역외투자자문업자>>"
-  },
-  {
-   "ident": "Yeon1hoehanjeong",
-   "term": "<<연1회한정>>"
   },
   {
    "ident": "Yeongyeolgijunjakseong",
@@ -10629,8 +10645,8 @@
    "term": "<<이내>>"
   },
   {
-   "ident": "Inae2gaewol",
-   "term": "<<이내2개월>>"
+   "ident": "InaeQ",
+   "term": "<<이내□>>"
   },
   {
    "ident": "Ibeopwiban",
@@ -11305,8 +11321,8 @@
    "term": "<<인수증권매수>>"
   },
   {
-   "ident": "Insuhu3gaewolinae3",
-   "term": "<<인수후3개월이내/3>>"
+   "ident": "InsuhuQ",
+   "term": "<<인수후□>>"
   },
   {
    "ident": "Inwon",
@@ -13017,188 +13033,12 @@
    "term": "<<정함/3>>"
   },
   {
-   "ident": "Je103jogyeyak",
-   "term": "<<제103조계약>>"
-  },
-  {
-   "ident": "Je103jojaesan",
-   "term": "<<제103조재산>>"
-  },
-  {
-   "ident": "Je116jo",
-   "term": "<<제116조>>"
-  },
-  {
-   "ident": "Je117jo",
-   "term": "<<제117조>>"
-  },
-  {
-   "ident": "Je119jo1hangjeokyong",
-   "term": "<<제119조1항적용>>"
-  },
-  {
-   "ident": "Je119joje1hangjeokyong",
-   "term": "<<제119조제1항적용>>"
-  },
-  {
-   "ident": "Je11jojeokyongjeoe",
-   "term": "<<제11조적용제외>>"
-  },
-  {
-   "ident": "Je125joje1hanggakho",
-   "term": "<<제125조제1항각호>>"
-  },
-  {
-   "ident": "Je12joje2hangje6ho",
-   "term": "<<제12조제2항제6호>>"
-  },
-  {
-   "ident": "Je130jojochimiihaeng",
-   "term": "<<제130조조치미이행>>"
-  },
-  {
-   "ident": "Je138jomunseo",
-   "term": "<<제138조문서>>"
-  },
-  {
-   "ident": "Je142joje1hanggakho",
-   "term": "<<제142조제1항각호>>"
-  },
-  {
-   "ident": "Je14jojeokyong",
-   "term": "<<제14조적용>>"
-  },
-  {
-   "ident": "Je14jojeokyong1",
-   "term": "<<제14조적용/1>>"
-  },
-  {
-   "ident": "Je15jo",
-   "term": "<<제15조>>"
-  },
-  {
-   "ident": "Je165joui16yeoe",
-   "term": "<<제165조의16예외>>"
-  },
-  {
-   "ident": "Je165joui18yeoe",
-   "term": "<<제165조의18예외>>"
-  },
-  {
-   "ident": "Je173joui2je2hanghaedang",
-   "term": "<<제173조의2제2항해당>>"
-  },
-  {
-   "ident": "Je174johaedang",
-   "term": "<<제174조해당>>"
-  },
-  {
-   "ident": "Je176johaedang",
-   "term": "<<제176조해당>>"
-  },
-  {
-   "ident": "Je178joui2wibanhwakin",
-   "term": "<<제178조의2위반확인>>"
-  },
-  {
-   "ident": "Je178joui2wibanhwakinpilyo",
-   "term": "<<제178조의2위반확인필요>>"
-  },
-  {
-   "ident": "Je178johaedang",
-   "term": "<<제178조해당>>"
-  },
-  {
-   "ident": "Je1hangdanseoeopmusuhaeng",
-   "term": "<<제1항단서업무수행>>"
-  },
-  {
    "ident": "Je1hangsayu",
    "term": "<<제1항사유>>"
   },
   {
-   "ident": "Je1hangsahang",
-   "term": "<<제1항사항>>"
-  },
-  {
-   "ident": "Je1hangsangjang",
-   "term": "<<제1항상장>>"
-  },
-  {
    "ident": "Je1hangeopmu",
    "term": "<<제1항업무>>"
-  },
-  {
-   "ident": "Je1hangeseojeongham",
-   "term": "<<제1항에서정함>>"
-  },
-  {
-   "ident": "Je1hangoeeopmugyujeong",
-   "term": "<<제1항외업무규정>>"
-  },
-  {
-   "ident": "Je1hangwibanchwideuk",
-   "term": "<<제1항위반취득>>"
-  },
-  {
-   "ident": "Je1hangje1hobangsik",
-   "term": "<<제1항제1호방식>>"
-  },
-  {
-   "ident": "Je1hangje1hobangsikrobalhaeng",
-   "term": "<<제1항제1호방식로발행>>"
-  },
-  {
-   "ident": "Je1hangje2hodanseohaengwi",
-   "term": "<<제1항제2호단서행위>>"
-  },
-  {
-   "ident": "Je1hangje3hobangsiksinjubaejeong",
-   "term": "<<제1항제3호방식신주배정>>"
-  },
-  {
-   "ident": "Je1hangjochi",
-   "term": "<<제1항조치>>"
-  },
-  {
-   "ident": "Je1hangtujagwanggo",
-   "term": "<<제1항투자광고>>"
-  },
-  {
-   "ident": "Je1ho",
-   "term": "<<제1호>>"
-  },
-  {
-   "ident": "Je1hohaedang",
-   "term": "<<제1호해당>>"
-  },
-  {
-   "ident": "Je1hohaengwi",
-   "term": "<<제1호행위>>"
-  },
-  {
-   "ident": "Je237jojeokyong",
-   "term": "<<제237조적용>>"
-  },
-  {
-   "ident": "Je238joje7hang",
-   "term": "<<제238조제7항>>"
-  },
-  {
-   "ident": "Je23joje1hangyogeon",
-   "term": "<<제23조제1항요건>>"
-  },
-  {
-   "ident": "Je240joje3hangbuteoje8hangkkaji",
-   "term": "<<제240조제3항부터제8항까지>>"
-  },
-  {
-   "ident": "Je248jo",
-   "term": "<<제248조>>"
-  },
-  {
-   "ident": "Je280jowiban",
-   "term": "<<제280조위반>>"
   },
   {
    "ident": "Je2pyeonje2jang",
@@ -13209,92 +13049,8 @@
    "term": "<<제2편제4장제2절제4관>>"
   },
   {
-   "ident": "Je2hanguigyeonjinsuldeung",
-   "term": "<<제2항의견진술등>>"
-  },
-  {
-   "ident": "Je2hanghudanbyeongyeong",
-   "term": "<<제2항후단변경>>"
-  },
-  {
-   "ident": "Je2ho",
-   "term": "<<제2호>>"
-  },
-  {
-   "ident": "Je2hobuteoje5hoeopmu",
-   "term": "<<제2호부터제5호업무>>"
-  },
-  {
-   "ident": "Je2hohaengwi",
-   "term": "<<제2호행위>>"
-  },
-  {
-   "ident": "Je309joje5hang",
-   "term": "<<제309조제5항>>"
-  },
-  {
-   "ident": "Je30jowiban",
-   "term": "<<제30조위반>>"
-  },
-  {
-   "ident": "Je310jo",
-   "term": "<<제310조>>"
-  },
-  {
-   "ident": "Je313jo",
-   "term": "<<제313조>>"
-  },
-  {
-   "ident": "Je314joje6hang",
-   "term": "<<제314조제6항>>"
-  },
-  {
-   "ident": "Je315jo",
-   "term": "<<제315조>>"
-  },
-  {
-   "ident": "Je316jo",
-   "term": "<<제316조>>"
-  },
-  {
-   "ident": "Je316joje3hang",
-   "term": "<<제316조제3항>>"
-  },
-  {
-   "ident": "Je318jo",
-   "term": "<<제318조>>"
-  },
-  {
-   "ident": "Je31jo",
-   "term": "<<제31조>>"
-  },
-  {
-   "ident": "Je323joui5jeokyong",
-   "term": "<<제323조의5적용>>"
-  },
-  {
    "ident": "Je336joeopmu",
    "term": "<<제336조업무>>"
-  },
-  {
-   "ident": "Je339joje2hangje3hojeoe",
-   "term": "<<제339조제2항제3호제외>>"
-  },
-  {
-   "ident": "Je33jo",
-   "term": "<<제33조>>"
-  },
-  {
-   "ident": "Je34jowiban",
-   "term": "<<제34조위반>>"
-  },
-  {
-   "ident": "Je355jo1hangjunggae",
-   "term": "<<제355조1항중개>>"
-  },
-  {
-   "ident": "Je39jobuteoje45jokkaji",
-   "term": "<<제39조부터제45조까지>>"
   },
   {
    "ident": "Je3jang",
@@ -13309,152 +13065,12 @@
    "term": "<<제3편제3장적용>>"
   },
   {
-   "ident": "Je3hang",
-   "term": "<<제3항>>"
-  },
-  {
-   "ident": "Je3ho",
-   "term": "<<제3호>>"
-  },
-  {
-   "ident": "Je3hohaengwi",
-   "term": "<<제3호행위>>"
-  },
-  {
-   "ident": "Je402joeopmu",
-   "term": "<<제402조업무>>"
-  },
-  {
-   "ident": "Je416jo",
-   "term": "<<제416조>>"
-  },
-  {
    "ident": "Je419jo2hangnaeji4hangmit8hang",
    "term": "<<제419조2항내지4항및8항>>"
   },
   {
-   "ident": "Je419jogeomsajunyong",
-   "term": "<<제419조검사준용>>"
-  },
-  {
-   "ident": "Je419jojunyong",
-   "term": "<<제419조준용>>"
-  },
-  {
-   "ident": "Je41jojunyong",
-   "term": "<<제41조준용>>"
-  },
-  {
-   "ident": "Je443jo",
-   "term": "<<제443조>>"
-  },
-  {
-   "ident": "Je443joje1hangje10ho",
-   "term": "<<제443조제1항제10호>>"
-  },
-  {
-   "ident": "Je444jo",
-   "term": "<<제444조>>"
-  },
-  {
-   "ident": "Je445jo",
-   "term": "<<제445조>>"
-  },
-  {
-   "ident": "Je446jo",
-   "term": "<<제446조>>"
-  },
-  {
    "ident": "Je4jangje2jeolje1gwan",
    "term": "<<제4장제2절제1관>>"
-  },
-  {
-   "ident": "Je4ho",
-   "term": "<<제4호>>"
-  },
-  {
-   "ident": "Je4hohaedang",
-   "term": "<<제4호해당>>"
-  },
-  {
-   "ident": "Je51jobuteoje53jokkaji",
-   "term": "<<제51조부터제53조까지>>"
-  },
-  {
-   "ident": "Je56jo",
-   "term": "<<제56조>>"
-  },
-  {
-   "ident": "Je58jo",
-   "term": "<<제58조>>"
-  },
-  {
-   "ident": "Je5ho",
-   "term": "<<제5호>>"
-  },
-  {
-   "ident": "Je5hogyeongu",
-   "term": "<<제5호경우>>"
-  },
-  {
-   "ident": "Je61jobuteoje65jokkaji",
-   "term": "<<제61조부터제65조까지>>"
-  },
-  {
-   "ident": "Je64joje1hangjeokyong",
-   "term": "<<제64조제1항적용>>"
-  },
-  {
-   "ident": "Je6jo5hang1hosamo",
-   "term": "<<제6조5항1호사모>>"
-  },
-  {
-   "ident": "Je6joje5hangje1hosamo",
-   "term": "<<제6조제5항제1호사모>>"
-  },
-  {
-   "ident": "Je6ho",
-   "term": "<<제6호>>"
-  },
-  {
-   "ident": "Je77joui3je5hangbuteoje7hangwiban",
-   "term": "<<제77조의3제5항부터제7항위반>>"
-  },
-  {
-   "ident": "Je7hanggakhojeongbo",
-   "term": "<<제7항각호정보>>"
-  },
-  {
-   "ident": "Je7ho",
-   "term": "<<제7호>>"
-  },
-  {
-   "ident": "Je81jo",
-   "term": "<<제81조>>"
-  },
-  {
-   "ident": "Je81joje1hangje3ho",
-   "term": "<<제81조제1항제3호>>"
-  },
-  {
-   "ident": "Je88jo",
-   "term": "<<제88조>>"
-  },
-  {
-   "ident": "Je8ho",
-   "term": "<<제8호>>"
-  },
-  {
-   "ident": "Je8hohaengwi",
-   "term": "<<제8호행위>>"
-  },
-  {
-   "ident": "Je9jo15hang3honamokbeopin",
-   "term": "<<제9조15항3호나목법인>>"
-  },
-  {
-   "ident": "Je9ho",
-   "term": "<<제9호>>"
   },
   {
    "ident": "Jegong",
@@ -14441,20 +14057,8 @@
    "term": "<<준용>>"
   },
   {
-   "ident": "Junyong131jo2hang",
-   "term": "<<준용131조2항>>"
-  },
-  {
-   "ident": "Junyong33jojujugyujeong",
-   "term": "<<준용33조주주규정>>"
-  },
-  {
    "ident": "Junyong249113",
    "term": "<<준용_249_11_3>>"
-  },
-  {
-   "ident": "JunyongJe198joje1hangJe4hangJe5hang",
-   "term": "<<준용_제198조제1항ㆍ제4항ㆍ제5항>>"
   },
   {
    "ident": "Junyonggeomsa",
@@ -14947,10 +14551,6 @@
   {
    "ident": "Jibaegwangye",
    "term": "<<지배관계>>"
-  },
-  {
-   "ident": "Jibaegujobeopje5jojeokhap",
-   "term": "<<지배구조법제5조적합>>"
   },
   {
    "ident": "Jibaejongsokgwangyedaetongryeongryeong",
@@ -16323,6 +15923,10 @@
   {
    "ident": "Cheongyakgwonyubangbeopwiban",
    "term": "<<청약권유방법위반>>"
+  },
+  {
+   "ident": "CheongyakgiganjongryohuQ",
+   "term": "<<청약기간종료후□>>"
   },
   {
    "ident": "Cheongyakseungnakganeung",

@@ -69,7 +69,6 @@ opaque «준수확인필요» : World → Entity → Prop
 opaque «증표제시/3» : World → Entity → Entity → Entity → Prop
 opaque «지방환경관서장» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
-opaque «지정고시후3년경과/1» : World → Entity → Prop
 opaque «처리/1» : World → Entity → Prop
 opaque «측정결과기록보존/3» : World → Entity → Entity → Entity → Prop
 opaque «측정기기가동/1» : World → Entity → Prop
@@ -84,6 +83,10 @@ opaque «하천유지용수사용» : World → Entity → Prop
 opaque «할당받음» : World → Entity → Entity → Entity → Prop
 opaque «할당받음/1» : World → Entity → Prop
 opaque «협의» : World → Entity → Prop
+
+opaque «지정고시후□경과» : Quantity.Value → World → Entity → Prop
+
+opaque «토지이용규제기본법8조» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -372,8 +375,6 @@ opaque «고시» : World → Entity → Prop
 opaque «제한지역기간대상» : World → Entity → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Prop
-
-opaque «토지이용규제기본법8조» : World → Entity → Prop
 
 opaque «오염총량관리기본계획수립시행» : World → Entity → Entity → Prop
 
@@ -896,8 +897,6 @@ opaque «사무국임직원» : World → Entity → Prop
 
 opaque «위탁업무종사기관임직원» : World → Entity → Prop
 
-opaque «형법129조132조적용» : World → Entity → Prop
-
 opaque «명령» : World → Entity → Prop
 
 opaque «행위제한위반» : World → Entity → Prop
@@ -1098,7 +1097,7 @@ def A5.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, s, e) => («이미설치시설관리자» w x)
     --| 조건: 이미설치시설 (x 는 수변구역 지정·고시 당시 이미 설치되어 있는 제1항제3호부터 제8호까지의 시설 등), 지정고시후3년경과 (수변구역으로 지정·고시된 후 3년이 지난 날)
-    cond := fun w (x, s, e) => ((«이미설치시설» w s) ∧ («관리자» w x s) ∧ («수변구역지정고시» w e) ∧ («지정고시후3년경과/1» w e))
+    cond := fun w (x, s, e) => ((«이미설치시설» w s) ∧ («관리자» w x s) ∧ («수변구역지정고시» w e) ∧ («지정고시후□경과» (.period { years := 3 }) w e))
     --| 행위: 오수처리방류 (사건 e 가 개체 x 의 오수를 기준에 맞게 처리하여 방류하는 행위)
     act := fun w (x, s, e) => (∃ f : Entity, ((«오수처리방류/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f s)) }
 
@@ -2427,7 +2426,8 @@ def A41.P1.I1 : SanctionB :=
     --| 부과 요건: 행위제한위반 (x 는 제5조제1항의 행위제한을 위반한 자)
     trigger := fun w x => («행위제한위반» w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 영산강ㆍ섬진강수계 물관리 및 주민지원 등에 관한 법률 · L009286.A41.P1.I2 · 형벌 (필수, 법원)
 def A41.P1.I2 : SanctionB :=
@@ -2437,7 +2437,8 @@ def A41.P1.I2 : SanctionB :=
     --| 부과 요건: 허가없이설치 (x 는 제5조제2항의 허가를 받지 아니하고 시설 i 를 설치한 자)
     trigger := fun w x => (∃ i : Entity, («허가없이설치» w x i))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 영산강ㆍ섬진강수계 물관리 및 주민지원 등에 관한 법률 · L009286.A41.P1.I3 · 형벌 (필수, 법원)
 def A41.P1.I3 : SanctionB :=
@@ -2447,7 +2448,8 @@ def A41.P1.I3 : SanctionB :=
     --| 부과 요건: 조업정지폐쇄명령위반 (x 는 제12조제8항에 따른 조업정지ㆍ폐쇄명령을 위반한 자)
     trigger := fun w x => («조업정지폐쇄명령위반» w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 영산강ㆍ섬진강수계 물관리 및 주민지원 등에 관한 법률 · L009286.A41.P2.I2 · 형벌 (필수, 법원)
 def A41.P2.I2 : SanctionB :=
@@ -2457,7 +2459,8 @@ def A41.P2.I2 : SanctionB :=
     --| 부과 요건: 개선명령불이행 (x 는 제19조제3항에 따른 시설의 개선명령 등을 이행하지 아니한 자)
     trigger := fun w x => («개선명령불이행» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 영산강ㆍ섬진강수계 물관리 및 주민지원 등에 관한 법률 · L009286 · 과태료 (필수, 기후에너지환경부장관 또는 광역시장ㆍ시장ㆍ군수)
 def A43.P1 : SanctionB :=

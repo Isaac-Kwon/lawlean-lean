@@ -42,7 +42,6 @@ opaque «작성» : World → Entity → Entity → Prop
 opaque «전달체계영향» : World → Entity → Prop
 opaque «점검» : World → Entity → Prop
 opaque «조달행위/1» : World → Entity → Prop
-opaque «주기3년/1» : World → Entity → Prop
 opaque «중복성» : World → Entity → Prop
 opaque «중앙행정기관» : World → Entity → Prop
 opaque «지원투자확대/1» : World → Entity → Prop
@@ -57,6 +56,11 @@ opaque «협의/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «확보/1» : World → Entity → Prop
+
+opaque «□업무» : Quantity.Value → World → Entity → Entity → Prop
+opaque «권고받은날부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
+opaque «지정취소후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -209,10 +213,6 @@ opaque «제공요청받음» : World → Entity → Entity → Prop
 opaque «중소기업지원사업수행» : World → Entity → Prop
 
 opaque «자료정보» : World → Entity → Prop
-
-opaque «제2항제3호» : World → Entity → Prop
-
-opaque «제2항제5호» : World → Entity → Prop
 
 opaque «제공» : World → Entity → Entity → Entity → Prop
 
@@ -442,8 +442,6 @@ opaque «이해관계자» : World → Entity → Prop
 
 opaque «관련단체장» : World → Entity → Prop
 
-opaque «제22조2항업무» : World → Entity → Entity → Prop
-
 opaque «의견» : World → Entity → Prop
 
 opaque «의견제출방법처리절차» : World → Entity → Prop
@@ -511,8 +509,6 @@ opaque «거짓부정지정» : World → Entity → Entity → Prop
 opaque «지정기준적합» : World → Entity → Entity → Prop
 
 opaque «청문» : World → Entity → Prop
-
-opaque «지정취소후2년» : World → Entity → Entity → Prop
 
 opaque «지정기준절차운영» : World → Entity → Prop
 def «지정기준절차운영».delegated : Delegated Unit :=
@@ -931,7 +927,7 @@ def A19_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 중소기업육성 (x 는 중소기업 육성에 관한 사항), 성장지원 (x 가 y 의 창의적·자주적 성장을 지원하는 목적)
     cond := fun w (x, e, p) => ((«중소기업육성» w p) ∧ («성장지원» w x p))
     --| 행위: 수립 (사건 e 에서 x 가 y 를 수립한다), 주기3년 (사건 주기가 3년 간격임)
-    act := fun w (x, e, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («주기3년/1» w e))) }
+    act := fun w (x, e, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («주기□» (.period { years := 3 }) w e))) }
 
 --| 중소기업기본법 · L001477.A19_2.P2 · 규범 N2 (obligation)
 --| 단서 예외 exempt: 대통령령 경미 변경
@@ -1113,7 +1109,7 @@ def A20_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, y, d) => («중소벤처기업부장관» w x)
     --| 조건: 중소기업지원사업수행 (x 는 중소기업 지원사업을 수행하는 중앙행정기관의 장등), 자료정보 (x 는 자료·정보), 제2항제3호 (x 는 제2항제3호에 해당하는 자료·정보 (과세정보)), 제2항제5호 (x 는 제2항제5호에 해당하는 자료·정보 (관세 과세정보))
-    cond := fun w (x, y, d) => ((«중소기업지원사업수행» w y) ∧ («자료정보» w d) ∧ ¬ ((«제2항제3호» w d) ∨ («제2항제5호» w d)))
+    cond := fun w (x, y, d) => ((«중소기업지원사업수행» w y) ∧ («자료정보» w d) ∧ ¬ ((Quantity.denotes w d (.ref "L001477.A20_2.P2.I3")) ∨ (Quantity.denotes w d (.ref "L001477.A20_2.P2.I5"))))
     --| 행위: 제공 (x 가 y 에게 자료·정보 d 를 제공함)
     act := fun w (x, y, d) => («제공» w x y d) }
 
@@ -1599,7 +1595,7 @@ def A22.N9 : NormB (Entity × Entity × Entity) :=
     --| 조건: 권고 (사건 e 는 개체 y 에 대한 개선 권고), 이행계획 (x 는 이행계획)
     cond := fun w (y, r, p) => ((«권고/1» w r) ∧ Sym.«상대방» w r y ∧ («이행계획» w p))
     --| 행위: 제출 (사건 e 는 의견 제출 행위), 옴부즈만 (x 는 중소기업 옴부즈만), 권고받은날부터30일이내 (사건 a 로부터 e 까지 30일 이내)
-    act := fun w (y, r, p) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e p ∧ (∃ auto2 : Entity, ((«옴부즈만» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ (Sym.timely "권고를 받은 날부터 30일 이내" "L001477.A22.P6" w r e))) }
+    act := fun w (y, r, p) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e p ∧ (∃ auto2 : Entity, ((«옴부즈만» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ («권고받은날부터□» (.bound .le (.period { days := 30 })) w r e))) }
 
 --| 중소기업기본법 · L001477.A22.P6 · 규범 N10 (obligation)
 def A22.N10 : NormB (Entity × Entity × Entity) :=
@@ -1652,7 +1648,7 @@ def A23.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중소기업자 (x 는 중소기업자), 이해관계자 (x 는 이해관계자), 관련단체장 (x 는 관련 단체의 장)
     subject := fun w (x, e, y) => ((«중소기업자» w x) ∨ («이해관계자» w x) ∨ («관련단체장» w x))
     --| 조건: 중소기업옴부즈만 (x 는 중소기업 옴부즈만), 제22조2항업무 (사건 e 는 업무 x 와 관련된다 (제22조제2항에 따른 업무))
-    cond := fun w (x, e, y) => (∃ b : Entity, ((«중소기업옴부즈만» w b) ∧ («제22조2항업무» w e b)))
+    cond := fun w (x, e, y) => (∃ b : Entity, ((«중소기업옴부즈만» w b) ∧ («□업무» (.ref "L001477.A22.P2") w e b)))
     --| 행위: 제출 (사건 e 는 의견 제출 행위), 의견 (x 는 의견 (규제 개선 등에 관한 의견 포함))
     act := fun w (x, e, y) => ((«제출» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e y ∧ («의견» w y)) }
 
@@ -1768,7 +1764,7 @@ def A25.N5 : NormB (Entity) :=
     --| 주체: 전문연구평가기관 (중소벤처기업부장관이 지정한 조사·연구·평가 기관)
     subject := fun w f => («전문연구평가기관» w f)
     --| 조건: 지정취소후2년 (x 가 y 의 지정취소일부터 2년 이내인 상태)
-    cond := fun w f => («지정취소후2년» w f f)
+    cond := fun w f => («지정취소후□» (.period { years := 2 }) w f f)
     --| 행위: 지정 (x 는 전문연구평가기관으로의 지정 행위)
     act := fun w f => ¬ («지정» w f) }
 

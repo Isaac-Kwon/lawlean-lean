@@ -8,7 +8,6 @@ namespace Lawlean.Sym.L000885
 open Lawlean Lawlean.Sym
 
 opaque «감사/1» : World → Entity → Prop
-opaque «경과5년» : World → Entity → Prop
 opaque «고유식별정보처리가능/3» : World → Entity → Entity → Entity → Prop
 opaque «귀속» : World → Entity → Entity → Prop
 opaque «당사자동의» : World → Entity → Entity → Prop
@@ -30,8 +29,6 @@ opaque «이용수수료받음» : World → Entity → Prop
 opaque «적립/1» : World → Entity → Prop
 opaque «정관변경/1» : World → Entity → Prop
 opaque «정관선출» : World → Entity → Prop
-opaque «제11조사업/1» : World → Entity → Prop
-opaque «제1항제4호사업» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «처리» : World → Entity → Entity → Prop
 opaque «편성/1» : World → Entity → Prop
@@ -49,6 +46,9 @@ opaque «항목회계» : World → Entity → Prop
 opaque «항목회원권리의무» : World → Entity → Prop
 opaque «항목회원자격» : World → Entity → Prop
 opaque «행정승인받음» : World → Entity → Entity → Prop
+
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «경과□» : Quantity.Value → World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
 
@@ -151,8 +151,6 @@ opaque «정기대의원회» : World → Entity → Prop
 opaque «임시대의원회» : World → Entity → Prop
 
 opaque «이사장» : World → Entity → Prop
-
-opaque «대의원3분의1이상요구» : World → Entity → Prop
 
 opaque «소집사유인정» : World → Entity → Entity → Prop
 
@@ -283,8 +281,6 @@ opaque «적립» : World → Entity → Entity → Entity → Prop
 opaque «적립금» : World → Entity → Entity → Prop
 
 opaque «손실보전» : World → Entity → Entity → Prop
-
-opaque «제11조사업» : World → Entity → Entity → Prop
 
 opaque «사용» : World → Entity → Entity → Entity → Prop
 
@@ -814,7 +810,7 @@ def A11.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공제회 (x 는 한국교직원공제회)
     subject := fun w (x, k, a, e) => («공제회» w x)
     --| 조건: 사업 (x 는 공제회가 하는 사업), 승인 (c 는 사업 k 에 관해 교육부장관이 한 승인)
-    cond := fun w (x, k, a, e) => ((«사업» w k) ∧ («제1항제4호사업» w k) ∧ («승인» w a k) ∧ («행정승인받음» w x k))
+    cond := fun w (x, k, a, e) => ((«사업» w k) ∧ («□사업» (.ref "L000885.A11.P1.I4") w k) ∧ («승인» w a k) ∧ («행정승인받음» w x k))
     --| 행위: -
     act := fun w (x, k, a, e) => (∃ e c : Entity, ((«이용수수료받음» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c ∧ Sym.«대상» w e k)) }
 
@@ -1040,7 +1036,7 @@ def A24.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 사용 (x 가 금액 c 를 사용하는 행위 e)
     act := fun w (x, c, e) => (∃ u : Entity, ((«사용/1» w u) ∧ Sym.«행위자» w u x ∧ Sym.«대상» w u c))
     --| 면제: 손실보전 (c 를 손실금 보전에 쓰는 행위 e), 제11조사업 (e 는 제11조제1항제2호 사업의 시행)
-    exempt := fun w (x, c, e) => (∃ l : Entity, ((«손실보전» w l c) ∨ (∃ j : Entity, ((«제11조사업/1» w j) ∧ Sym.«대상» w j c)))) }
+    exempt := fun w (x, c, e) => (∃ l : Entity, ((«손실보전» w l c) ∨ (∃ j : Entity, ((«□사업» (.ref "L000885.A11") w j) ∧ Sym.«대상» w j c)))) }
 
 --| 한국교직원공제회법 · L000885.A24_2 · 규범 N1 (declaration)
 --| 소멸 효과 선언; 단서 exempt 는 상법 준용 대상. 반환청구권리도 같은 슬롯 안에서 함께 규율
@@ -1050,7 +1046,7 @@ def A24_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 회원 (x 는 공제회의 회원이다)
     subject := fun w (r, x, d) => («회원» w x)
     --| 조건: 급여권리 (x 는 회원의 급여를 받을 권리), 사유발생 (사건 e 의 사유가 발생한 날 a), 행사 (x 가 권리 r 을 행사한다)
-    cond := fun w (r, x, d) => (∃ e : Entity, ((«급여권리» w r) ∧ («귀속» w r x) ∧ («사유발생» w e d) ∧ ¬ («행사» w x r) ∧ («경과5년» w d)))
+    cond := fun w (r, x, d) => (∃ e : Entity, ((«급여권리» w r) ∧ («귀속» w r x) ∧ («사유발생» w e d) ∧ ¬ («행사» w x r) ∧ («경과□» (.period { years := 5 }) w d)))
     --| 행위: 시효소멸 (x 는 시효의 완성으로 소멸한다)
     act := fun w (r, x, d) => («시효소멸» w r)
     --| 면제: 보험성격급여 (x 는 보험성격의 급여)
@@ -1126,7 +1122,8 @@ def A27.N1 : SanctionB :=
     --| 부과 요건: 위반 (x 가 준용되는 보험업법 제102조의7제5항을 위반한다), 누설 (x 가 업무 과정에서 알게 된 정보 또는 자료를 누설한다), 사용보관 (x 가 서류 전송 업무 외의 용도로 정보 또는 자료를 사용하거나 보관한다)
     trigger := fun w x => ((«위반» w x) ∨ («누설» w x) ∨ («사용보관» w x))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 한국교직원공제회법 · L000885.A28 · 과태료 (필수, 교육부장관)
 def A28.P1 : SanctionB :=

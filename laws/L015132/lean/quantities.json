@@ -1,0 +1,119 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "ordinal": 1,
+  "ref_unresolved": 1,
+  "typed": 2,
+  "typed_denotes": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A49.P1",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L015132.A49.P1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A49.P2",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L015132.A49.P2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항제1호부터제4호까지해당",
+   "owner": "A8.N1",
+   "src": "L015132.A8.P1",
+   "status": "typed",
+   "stem": "□부터□까지해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015132.A8.P2.I1"
+    },
+    {
+     "t": "ref",
+     "uid": "L015132.A8.P2.I4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A8.N3",
+   "src": "L015132.A8.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자출연자",
+   "owner": "A18.N1",
+   "src": "L015132.A18.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제2항제1호부터제4호까지해당",
+   "owner": "A8.P1",
+   "ref": {
+    "item": 1,
+    "para": 2
+   },
+   "src": "L015132",
+   "status": "ref_unresolved"
+  }
+ ]
+}

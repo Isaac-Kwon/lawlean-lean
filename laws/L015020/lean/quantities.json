@@ -1,0 +1,89 @@
+{
+ "counts": {
+  "kept_kind": 1,
+  "ordinal": 4,
+  "typed": 2,
+  "typed_generic": 1,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1심재판",
+   "owner": "A5.N2",
+   "src": "L015020.A5.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "delegated",
+   "name": "제8조절차",
+   "owner": "A7.N4",
+   "src": "L015020.A7.P3",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항기준",
+   "owner": "A8.N2",
+   "src": "L015020.A8.P2",
+   "status": "typed",
+   "stem": "□기준",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015020.A8.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "1주내",
+   "owner": "A8.N2",
+   "src": "L015020.A8.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "weeks": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1심재판",
+   "owner": "A11.N1",
+   "src": "L015020.A11.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1심재판",
+   "owner": "A11.N1",
+   "src": "L015020.A11.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1심재판",
+   "owner": "A11.N2",
+   "src": "L015020.A11.P2",
+   "status": "ordinal"
+  }
+ ]
+}

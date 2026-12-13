@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001532
 open Lawlean Lawlean.Sym
 
-opaque «2주» : World → Entity → Prop
-opaque «2주이내공고» : World → Entity → Prop
 opaque «가액» : World → Entity → Prop
 opaque «같은부수업무» : World → Entity → Entity → Prop
 opaque «같은종류» : World → Entity → Entity → Prop
@@ -43,9 +41,6 @@ opaque «금리인하가능성고지/1» : World → Entity → Prop
 opaque «금소법제51조제1항제3호부터제5호해당» : World → Entity → Prop
 opaque «금소법제51조제2항해당» : World → Entity → Prop
 opaque «금액» : World → Entity → Entity → Prop
-opaque «금액10억이상» : World → Entity → Prop
-opaque «금액300억이상» : World → Entity → Prop
-opaque «금액3분의2이상» : World → Entity → Prop
 opaque «금융감독원» : World → Entity → Prop
 opaque «금융소비자법명령처분» : World → Entity → Prop
 opaque «금융위원회승인/1» : World → Entity → Prop
@@ -211,7 +206,6 @@ opaque «위탁/1» : World → Entity → Prop
 opaque «위탁업무수행필요» : World → Entity → Prop
 opaque «유동성확보/1» : World → Entity → Prop
 opaque «유사사항» : World → Entity → Entity → Prop
-opaque «은행법제65조의4_8» : World → Entity → Prop
 opaque «의결권사분의삼찬성/1» : World → Entity → Prop
 opaque «의결권행사/1» : World → Entity → Prop
 opaque «이내» : World → Entity → Entity → Entity → Prop
@@ -255,38 +249,7 @@ opaque «정보자료제공/1» : World → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
 opaque «정하다/2» : World → Entity → Entity → Prop
-opaque «제100조» : World → Entity → Prop
-opaque «제101조» : World → Entity → Prop
-opaque «제102조의2» : World → Entity → Prop
-opaque «제102조의3» : World → Entity → Prop
-opaque «제106조» : World → Entity → Prop
-opaque «제10조» : World → Entity → Prop
-opaque «제110조의3제2항» : World → Entity → Prop
-opaque «제111조제2항» : World → Entity → Prop
-opaque «제11조» : World → Entity → Prop
-opaque «제184조의3» : World → Entity → Prop
-opaque «제184조제7항» : World → Entity → Prop
-opaque «제187조의2» : World → Entity → Prop
-opaque «제196조제1항대상» : World → Entity → Prop
-opaque «제196조제3항대상» : World → Entity → Prop
-opaque «제1호면제» : World → Entity → Prop
-opaque «제1호업무» : World → Entity → Prop
-opaque «제21조결의/1» : World → Entity → Prop
-opaque «제2항» : World → Entity → Prop
-opaque «제2항신고또는제5항준용» : World → Entity → Prop
-opaque «제34조각호사항» : World → Entity → Prop
 opaque «제3자/1» : World → Entity → Prop
-opaque «제3조» : World → Entity → Prop
-opaque «제3항» : World → Entity → Prop
-opaque «제3항행위» : World → Entity → Prop
-opaque «제3호업무» : World → Entity → Prop
-opaque «제83조제2항» : World → Entity → Prop
-opaque «제85조의4» : World → Entity → Prop
-opaque «제85조제2항» : World → Entity → Prop
-opaque «제86조» : World → Entity → Prop
-opaque «제89조의3제1항» : World → Entity → Prop
-opaque «제95조의5» : World → Entity → Prop
-opaque «제9조적용면제» : World → Entity → Prop
 opaque «제공목적이용» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출서류/1» : World → Entity → Prop
@@ -362,6 +325,53 @@ opaque «회계처리/1» : World → Entity → Prop
 opaque «회사자산» : World → Entity → Prop
 opaque «후행» : World → Entity → Entity → Prop
 
+opaque «□_8» : Quantity.Value → World → Entity → Prop
+opaque «□각호사항» : Quantity.Value → World → Entity → Prop
+opaque «□결격» : Quantity.Value → World → Entity → Prop
+opaque «□결의» : Quantity.Value → World → Entity → Prop
+opaque «□결의동의» : Quantity.Value → World → Entity → Prop
+opaque «□공고» : Quantity.Value → World → Entity → Prop
+opaque «□기간» : Quantity.Value → World → Entity → Prop
+opaque «□대상» : Quantity.Value → World → Entity → Prop
+opaque «□면제» : Quantity.Value → World → Entity → Prop
+opaque «□모집가능자» : Quantity.Value → World → Entity → Prop
+opaque «□부터□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□신고또는□준용» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□위반취득» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□의경우» : Quantity.Value → World → Entity → Prop
+opaque «□이의» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□적용면제» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+opaque «금액□» : Quantity.Value → World → Entity → Prop
+opaque «기한□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «등록취소□» : Quantity.Value → World → Entity → Prop
+opaque «등록취소후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «변경후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사업연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사유발생일로부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사유발생해산후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «설치후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «유용후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «집행면제후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «최종등록취소후□미경과» : Quantity.Value → World → Entity → Prop
+
+opaque «상법232조절차증명» : World → Entity → Prop
+
+opaque «민법107조단서» : World → Entity → Prop
+
+opaque «지배구조33조준용» : World → Entity → Prop
+
+opaque «상법400조준용» : World → Entity → Prop
+
+opaque «지배구조33조» : World → Entity → Prop
+
+opaque «지배구조법33조7항해당» : World → Entity → Prop
+
 opaque «도모» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -401,8 +411,6 @@ opaque «결과통지» : World → Entity → Entity → Prop
 opaque «보험종목대통령령» : World → Entity → Prop
 def «보험종목대통령령».delegated : Delegated Unit :=
   { src := "L001532.A4.P1", instrument := "대통령령", what := "생명보험·손해보험·제3보험의 기타 보험종목" }
-
-opaque «보험회사제9조2항2호» : World → Entity → Prop
 
 opaque «조건부허가» : World → Entity → Prop
 
@@ -620,8 +628,6 @@ opaque «손실보전» : World → Entity → Entity → Prop
 
 opaque «준비금적립» : World → Entity → Entity → Prop
 
-opaque «제1항의경우» : World → Entity → Prop
-
 opaque «질권» : World → Entity → Prop
 
 opaque «주주명부» : World → Entity → Entity → Prop
@@ -678,8 +684,6 @@ opaque «사항결의» : World → Entity → Entity → Prop
 
 opaque «정관변경사항» : World → Entity → Prop
 
-opaque «제21조결의» : World → Entity → Entity → Prop
-
 opaque «결의변경가능» : World → Entity → Entity → Prop
 
 opaque «채권자이익» : World → Entity → Entity → Prop
@@ -690,19 +694,9 @@ opaque «손해입힘» : World → Entity → Entity → Prop
 
 opaque «주주총회동의» : World → Entity → Entity → Prop
 
-opaque «상법316조2항» : World → Entity → Prop
-
 opaque «주된사무소등기» : World → Entity → Entity → Prop
 
 opaque «신청서첨부» : World → Entity → Entity → Prop
-
-opaque «제22조공고» : World → Entity → Prop
-
-opaque «제28조결의동의» : World → Entity → Prop
-
-opaque «제141조이의» : World → Entity → Prop
-
-opaque «상법232조절차증명» : World → Entity → Prop
 
 opaque «주된사무소소재지» : World → Entity → Prop
 
@@ -762,8 +756,6 @@ opaque «비치» : World → Entity → Entity → Prop
 
 opaque «성립전» : World → Entity → Prop
 
-opaque «민법107조단서» : World → Entity → Prop
-
 opaque «기금납입완료» : World → Entity → Prop
 
 opaque «사원수충족» : World → Entity → Prop
@@ -787,10 +779,6 @@ opaque «관할등기소» : World → Entity → Prop
 opaque «상호회사등기부» : World → Entity → Prop
 
 opaque «상호회사발기인» : World → Entity → Prop
-
-opaque «지배구조33조준용» : World → Entity → Prop
-
-opaque «상법400조준용» : World → Entity → Prop
 
 opaque «상법준용» : World → Entity → Prop
 
@@ -894,8 +882,6 @@ opaque «비용납부» : World → Entity → Entity → Prop
 
 opaque «준용됨» : World → Entity → Entity → Prop
 
-opaque «지배구조33조» : World → Entity → Prop
-
 opaque «상호회사관계» : World → Entity → Prop
 
 opaque «사원총수치환» : World → Prop
@@ -989,8 +975,6 @@ opaque «인가일» : World → Entity → Entity → Prop
 opaque «상법규정» : World → Entity → Prop
 
 opaque «설립위원선임» : World → Entity → Prop
-
-opaque «보험업법제40조» : World → Entity → Prop
 
 opaque «상호회사해산» : World → Entity → Prop
 
@@ -1098,31 +1082,9 @@ opaque «상업등기준용» : World → Entity → Entity → Prop
 
 opaque «주주총회등결의있음» : World → Entity → Entity → Prop
 
-opaque «제141조적용» : World → Entity → Prop
-
 opaque «외국국내지점적용» : World → Entity → Entity → Prop
 
-opaque «제8조» : World → Entity → Prop
-
-opaque «제138조» : World → Entity → Prop
-
-opaque «제139조» : World → Entity → Prop
-
 opaque «해산합병부분» : World → Entity → Prop
-
-opaque «제141조4항» : World → Entity → Prop
-
-opaque «제148조» : World → Entity → Prop
-
-opaque «제149조» : World → Entity → Prop
-
-opaque «제151조부터154조» : World → Entity → Prop
-
-opaque «제156조» : World → Entity → Prop
-
-opaque «제157조» : World → Entity → Prop
-
-opaque «제159조부터161조» : World → Entity → Prop
 
 opaque «총회결의규정» : World → Entity → Prop
 
@@ -1162,8 +1124,6 @@ opaque «집행종료또는면제» : World → Entity → Entity → Prop
 
 opaque «집행유예기간중» : World → Entity → Prop
 
-opaque «등록취소2회이상» : World → Entity → Prop
-
 opaque «과태료과징금미납등» : World → Entity → Prop
 
 opaque «미성년자법정대리인결격» : World → Entity → Entity → Prop
@@ -1197,8 +1157,6 @@ opaque «외국법령취급» : World → Entity → Prop
 opaque «불공정모집우려» : World → Entity → Prop
 def «불공정모집우려».delegated : Delegated Unit :=
   { src := "L001532.A87.P2.I5", instrument := "대통령령", what := "경쟁을 실질적으로 제한하는 등 불공정한 모집행위를 할 우려가 있는 자" }
-
-opaque «제84조2항결격» : World → Entity → Prop
 
 opaque «예탁» : World → Entity → Entity → Prop
 
@@ -1266,8 +1224,6 @@ opaque «결격당시해당» : World → Entity → Entity → Prop
 
 opaque «제87조3위반» : World → Entity → Entity → Prop
 
-opaque «제101조위반» : World → Entity → Entity → Prop
-
 opaque «모집위반» : World → Entity → Entity → Prop
 
 opaque «사기관여» : World → Entity → Entity → Prop
@@ -1280,10 +1236,6 @@ opaque «금소법위반» : World → Entity → Entity → Prop
 
 opaque «금소법조치» : World → Entity → Entity → Prop
 
-opaque «제86조준용» : World → Entity → Prop
-
-opaque «6개월이내» : World → Entity → Prop
-
 opaque «구분등록방식» : World → Entity → Entity → Prop
 def «구분등록방식».delegated : Delegated Unit :=
   { src := "L001532.A89.P1", instrument := "대통령령", what := "개인과 법인을 구분하여 등록하는 방법" }
@@ -1295,10 +1247,6 @@ opaque «등록결격» : World → Entity → Prop
 opaque «피성년후견인등» : World → Entity → Prop
 
 opaque «다른보험회사임직원» : World → Entity → Prop
-
-opaque «제87조제2항제4호해당» : World → Entity → Prop
-
-opaque «제87조제2항제5호해당» : World → Entity → Prop
 
 opaque «부채초과» : World → Entity → Prop
 
@@ -1608,8 +1556,6 @@ opaque «동의받음» : World → Entity → Entity → Prop
 
 opaque «보험료포함» : World → Entity → Entity → Prop
 
-opaque «제83조모집가능자» : World → Entity → Prop
-
 opaque «점포외장소» : World → Entity → Entity → Prop
 
 opaque «개인정보» : World → Entity → Prop
@@ -1784,8 +1730,6 @@ opaque «대통령령행위» : World → Entity → Prop
 def «대통령령행위».delegated : Delegated Unit :=
   { src := "L001532.A105.I7", instrument := "대통령령", what := "안정성을 해치는 행위의 범위" }
 
-opaque «제106조적용» : World → Entity → Prop
-
 opaque «각호해당» : World → Entity → Prop
 
 opaque «자산운용비율초과» : World → Entity → Entity → Prop
@@ -1815,8 +1759,6 @@ opaque «자기주식취득제한회피» : World → Entity → Entity → Prop
 opaque «교차취득» : World → Entity → Entity → Prop
 
 opaque «의결권행사불가» : World → Entity → Entity → Prop
-
-opaque «제1항위반취득» : World → Entity → Entity → Prop
 
 opaque «처분회수명령» : World → Entity → Entity → Entity → Prop
 
@@ -1867,8 +1809,6 @@ def «대통령령신용공여취득사항».delegated : Delegated Unit :=
 opaque «영향력행사» : World → Entity → Entity → Entity → Prop
 
 opaque «비공개자료» : World → Entity → Prop
-
-opaque «지배구조법33조7항해당» : World → Entity → Prop
 
 opaque «담합영향력행사» : World → Entity → Entity → Entity → Prop
 
@@ -2276,8 +2216,6 @@ def «금융위원회기준».delegated : Delegated Unit :=
 
 opaque «작성변경» : World → Entity → Entity → Prop
 
-opaque «제127조해당» : World → Entity → Prop
-
 opaque «준수추정» : World → Entity → Entity → Prop
 
 opaque «평가» : World → Entity → Entity → Prop
@@ -2496,8 +2434,6 @@ opaque «이전결의가능» : World → Entity → Entity → Prop
 
 opaque «이전결의기한» : World → Entity → Entity → Prop
 
-opaque «제158조적용» : World → Entity → Prop
-
 opaque «보험계약이전안함» : World → Entity → Prop
 
 opaque «첨부» : World → Entity → Entity → Prop
@@ -2588,8 +2524,6 @@ opaque «해임청구자» : World → Entity → Prop
 
 opaque «정관기준» : World → Entity → Entity → Prop
 
-opaque «준용_상법255조2항» : World → Entity → Prop
-
 opaque «청산인선임» : World → Entity → Entity → Prop
 
 opaque «보수지급» : World → Entity → Entity → Entity → Prop
@@ -2599,8 +2533,6 @@ opaque «금융위원회정함보수» : World → Entity → Prop
 opaque «보험금지급사유» : World → Entity → Prop
 
 opaque «해산사유보험금» : World → Entity → Entity → Prop
-
-opaque «사유발생해산후3개월이내» : World → Entity → Entity → Prop
 
 opaque «지급» : World → Entity → Entity → Prop
 
@@ -2657,8 +2589,6 @@ opaque «제출게을리» : World → Entity → Entity → Prop
 opaque «소속단체장» : World → Entity → Entity → Prop
 
 opaque «문책요구» : World → Entity → Entity → Prop
-
-opaque «제133조제4항준용» : World → Entity → Prop
 
 opaque «보험조사협의회» : World → Entity → Prop
 
@@ -3307,8 +3237,6 @@ opaque «제3자취득» : World → Entity → Entity → Entity → Prop
 
 opaque «보험계약자또는사원» : World → Entity → Prop
 
-opaque «제199조위반» : World → Entity → Prop
-
 opaque «상호회사설립부실보고» : World → Entity → Entity → Prop
 
 opaque «부정취득» : World → Entity → Entity → Prop
@@ -3335,8 +3263,6 @@ opaque «징역» : World → Entity → Prop
 
 opaque «자본감소» : World → Entity → Prop
 
-opaque «제75조위반» : World → Entity → Prop
-
 opaque «금품등제공» : World → Entity → Entity → Prop
 
 opaque «수수요구» : World → Entity → Entity → Prop
@@ -3351,12 +3277,6 @@ opaque «보험계리업등록위반» : World → Entity → Prop
 
 opaque «거짓등록» : World → Entity → Prop
 
-opaque «보험업법제189조위반» : World → Entity → Prop
-
-opaque «징역3년이하» : World → Prop
-
-opaque «벌금3천만원이하» : World → Prop
-
 opaque «부정청탁받음» : World → Entity → Entity → Prop
 
 opaque «재산상이익수수요구약속» : World → Entity → Entity → Prop
@@ -3367,8 +3287,6 @@ opaque «소권리행사» : World → Entity → Entity → Prop
 
 opaque «이익약속공여의사» : World → Entity → Entity → Prop
 
-opaque «제203조1항위반» : World → Entity → Prop
-
 opaque «보험업법위반자» : World → Entity → Prop
 
 opaque «미수범» : World → Entity → Prop
@@ -3376,8 +3294,6 @@ opaque «미수범» : World → Entity → Prop
 opaque «처벌대상» : World → Entity → Prop
 
 opaque «병과가능» : World → Entity → Prop
-
-opaque «제197조위반» : World → Entity → Entity → Prop
 
 opaque «범인» : World → Entity → Entity → Prop
 
@@ -3608,7 +3524,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 첨부 (x 가 신청서 y 에 서류를 첨부한다), 정관서류 (x 는 허가신청서에 첨부하는 정관 서류)
     act := fun w (x, s, n) => (∃ e : Entity, ((«첨부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ Sym.«내용» w e n ∧ («정관서류» w s)))
     --| 면제: -
-    exempt := fun w (x, s, n) => ((«보험종목추가신청» w n) ∧ («제1호면제» w n)) }
+    exempt := fun w (x, s, n) => ((«보험종목추가신청» w n) ∧ («□면제» (.ref "L001532.A5.I1") w n)) }
 
 --| 보험업법 · L001532.A5.I2 · 규범 N2 (obligation)
 --| 기간(3년) 은 사업계획서 내용에 포함
@@ -3774,7 +3690,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 주체: 보험회사 (제4조에 따른 허가를 받아 보험업을 경영하는 자)
     subject := fun w (x, c) => («보험회사» w x)
     --| 조건: 자본금기금납입 (사건 e 에서 x 가 자본금 또는 기금 c 를 납입함)
-    cond := fun w (x, c) => ((«자본금기금납입» w x c) ∧ («금액300억이상» w c))
+    cond := fun w (x, c) => ((«자본금기금납입» w x c) ∧ («금액□» (.bound .ge (.money 30000000000)) w c))
     --| 행위: 보험업시작 (사건 e 로 x 가 보험업을 시작함)
     act := fun w (x, c) => («보험업시작» w x c)
     --| 면제: 보험종목일부취급 (x 는 제4조제1항 보험종목의 일부만 취급하려는 보험회사), 자본금액수정함 (대통령령으로 자본금 또는 기금의 액수를 다르게 정함)
@@ -3788,7 +3704,7 @@ def A9.N2 : NormB (Entity × Entity) :=
     --| 주체: 모집한정보험회사 (x 는 모집수단 또는 모집상품이 한정된 보험회사)
     subject := fun w (x, c) => («모집한정보험회사» w x)
     --| 조건: 통신수단모집 (사건 e 가 전화ㆍ우편ㆍ컴퓨터통신 등 통신수단을 이용한 모집이며 행위자는 x), 자본금기금납입 (사건 e 에서 x 가 자본금 또는 기금 c 를 납입함), 소액단기전문보험회사 (x 는 소액단기전문보험회사)
-    cond := fun w (x, c) => (((«통신수단모집/1» w x) ∧ («자본금기금납입» w x c) ∧ («금액3분의2이상» w c)) ∨ ((«소액단기전문보험회사» w x) ∧ («자본금기금납입» w x c) ∧ («금액10억이상» w c)))
+    cond := fun w (x, c) => (((«통신수단모집/1» w x) ∧ («자본금기금납입» w x c) ∧ («금액□» (.bound .ge (.ratio (mkRat 2 3))) w c)) ∨ ((«소액단기전문보험회사» w x) ∧ («자본금기금납입» w x c) ∧ («금액□» (.bound .ge (.money 1000000000)) w c)))
     --| 행위: 보험업시작 (사건 e 로 x 가 보험업을 시작함)
     act := fun w (x, c) => («보험업시작» w x c) }
 
@@ -3814,7 +3730,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보험회사 (제4조에 따른 허가를 받아 보험업을 경영하는 자)
     subject := fun w (x, c, e) => («보험회사» w x)
     --| 조건: 업무 (x 가 업무 y 를 한다), 업무수행 (사건 w 는 선임계리사 x 의 업무 수행)
-    cond := fun w (x, c, e) => ((∃ w' : Entity, ((«제1호업무» w c) ∨ («제3호업무» w c))) ∧ («업무/1» w c) ∧ («업무수행» w x c))
+    cond := fun w (x, c, e) => ((∃ w' : Entity, ((«□업무» (.ref "L001532.A11.I1") w c) ∨ («□업무» (.ref "L001532.A11.I3") w c))) ∧ («업무/1» w c) ∧ («업무수행» w x c))
     --| 행위: 신고 (x 가 y 를 금융위원회에 신고한다), 금융위원회 (금융위원회 (행정기관)), 기한내 (신고 e 가 시작예정일 기준 7일 전까지 이루어졌다)
     act := fun w (x, c, e) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«금융위원회» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ Sym.«내용» w e c ∧ (Sym.evaluative2 "7일 전까지" "L001532.A11" w e c))) }
 
@@ -3861,7 +3777,7 @@ def A11_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 부수업무 (x 는 보험업에 부수하는 업무)
     cond := fun w (x, i, e) => ((«부수업무» w i) ∧ («보험업관련» w i))
     --| 행위: 신고 (x 가 y 를 금융위원회에 신고한다), 기한7일전 (그 업무를 하려는 날의 7일 전까지)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "그 업무를 하려는 날의 7일 전까지" "L001532.A11_2.P1" w e i)))
+    act := fun w (x, i, e) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기한□전» (.period { days := 7 }) w e i)))
     --| 면제: 공고 (e 는 개체 y 에 대한 공고 (결의 요지·재무상태표))
     exempt := fun w (x, i, e) => (∃ j : Entity, ((«공고/1» w j) ∧ («같은부수업무» w i j) ∧ Sym.«행위자» w j x)) }
 
@@ -3944,7 +3860,7 @@ def A12.N2 : NormB (Entity × Entity) :=
     --| 조건: 국내사무소 (x 는 국내사무소), 설치 (x 가 사무소 y 를 설치하는 사건(개체 y))
     cond := fun w (x, e) => (∃ b : Entity, ((«국내사무소» w b) ∧ Sym.«행위자» w x b ∧ («설치» w x b)))
     --| 행위: 신고 (x 가 y 를 금융위원회에 신고한다), 설치후30일이내 (그 설치한 날부터 30일 이내에)
-    act := fun w (x, e) => (∃ e2 : Entity, ((«신고/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (Sym.evaluative2 "그 설치한 날부터 30일 이내에" "L001532.A12.P2" w e2 e))) }
+    act := fun w (x, e) => (∃ e2 : Entity, ((«신고/1» w e2) ∧ Sym.«행위자» w e2 x ∧ («설치후□» (.bound .le (.period { days := 30 })) w e2 e))) }
 
 --| 보험업법 · L001532.A12.P3 · 규범 N3 (prohibition)
 def A12.N3 : NormB (Entity × Entity) :=
@@ -3975,7 +3891,7 @@ def A12.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융위원회 (금융위원회 (행정기관))
     subject := fun w (x, i, e) => («금융위원회» w x)
     --| 조건: 국내사무소 (x 는 국내사무소), 명령처분위반 (x 가 이 법에 따른 명령이나 처분을 위반함), 6개월이내기간 (6개월 이내의 기간)
-    cond := fun w (x, i, e) => ((«국내사무소» w i) ∧ («명령처분위반» w i e) ∧ (OT.evaluative "6개월 이내의 기간" "L001532.A12.P5" w e))
+    cond := fun w (x, i, e) => ((«국내사무소» w i) ∧ («명령처분위반» w i e) ∧ («□기간» (.bound .le (.period { months := 6 })) w e))
     --| 행위: 업무정지명령 (사건 e 는 금융위원회가 국내사무소 y 에 업무정지를 명하는 처분), 폐쇄명령 (사건 e 는 금융위원회가 국내사무소 y 의 폐쇄를 명하는 처분)
     act := fun w (x, i, e) => ((«업무정지명령» w e i) ∨ («폐쇄명령» w e i)) }
 
@@ -4027,7 +3943,7 @@ def A20.N2 : NormB (Entity × Entity) :=
     --| 행위: 기금설정 (회사 x 가 기금을 설정하는 상태)
     act := fun w (x, i) => (∃ e : Entity, ((«기금설정» w e x) ∧ Sym.«행위자» w e x))
     --| 면제: -
-    exempt := fun w (x, i) => («제9조적용면제» w x)
+    exempt := fun w (x, i) => («□적용면제» (.ref "L001532.A9") w x)
     --| 대체 이행: 기금미만300억 (회사 x 의 기금 총액이 300억원 미만인 상태)
     alt := fun w (x, i) => («기금미만300억/1» w x) }
 
@@ -4037,9 +3953,9 @@ def A20.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L001532.A20.P3"
     kind := .obligation
     --| 주체: 제1항의경우 (제1항의 조직 변경 행위가 있는 경우 x)
-    subject := fun w (x, c, a) => («제1항의경우» w x)
+    subject := fun w (x, c, a) => («□의경우» (.ref "L001532.A20.P1") w x)
     --| 조건: 제1항의경우 (제1항의 조직 변경 행위가 있는 경우 x), 필요인정금액 (금융위원회가 손실 보전에 필요하다고 인정하는 금액 c)
-    cond := fun w (x, c, a) => ((«제1항의경우» w x) ∧ (Sym.evaluative2 "금융위원회가 필요하다고 인정하는" "L001532.A20.P3" w c x))
+    cond := fun w (x, c, a) => ((«□의경우» (.ref "L001532.A20.P1") w x) ∧ (Sym.evaluative2 "금융위원회가 필요하다고 인정하는" "L001532.A20.P3" w c x))
     --| 행위: 준비금적립 (c 를 준비금으로 적립하는 행위 e), 손실보전 (c 는 회사 x 의 손실 보전(補塡)에 충당되는 금액)
     act := fun w (x, c, a) => (∃ e : Entity, ((«준비금적립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («손실보전» w c x))) }
 
@@ -4065,7 +3981,7 @@ def A24.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 공고 (e 는 개체 y 에 대한 공고 (결의 요지·재무상태표)), 이의제출 (보험계약자 y 가 기간 내 이의를 제출함 (x 는 사건)), 이의기간 (x 는 제141조제2항의 이의 제출 기간), 이의비율초과 (x 의 이의 제출 수 또는 보험금이 제141조제3항 비율을 초과함), 절차종료 (x 는 상법 제232조에 따른 채권자 이의 절차가 끝난 것)
     cond := fun w (x, i, k, a) => ((«공고/1» w a) ∧ («이의제출» w k i) ∧ («이의기간» w a) ∧ («이의비율초과» w k) ∧ («절차종료» w a))
     --| 행위: 총회 (x 는 보험계약자 총회), 소집 (사건 e 에서 행위자가 총회 y 를 소집함), 7일이내 (사건 e 가 사건 a 로부터 7일 이내에 일어남)
-    act := fun w (x, i, k, a) => (∃ e y : Entity, ((«총회» w y) ∧ («소집» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Sym.evaluative2 "7일 이내" "L001532.A24.P1" w e a))) }
+    act := fun w (x, i, k, a) => (∃ e y : Entity, ((«총회» w y) ∧ («소집» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Quantity.span .le ({ days := 7 }) w e a))) }
 
 --| 보험업법 · L001532.A25.P1 · 규범 N1 (permission)
 def A25.N1 : NormB (Entity × Entity) :=
@@ -4132,7 +4048,7 @@ def A28.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L001532.A28.P2"
     kind := .permission
     --| 주체: 제21조결의 (x 가 제21조제1항에 따른 결의 (주식회사 조직 변경 결의)이다)
-    subject := fun w (x, e, f) => («제21조결의/1» w x)
+    subject := fun w (x, e, f) => («□결의» (.ref "L001532.A21") w x)
     --| 조건: -
     cond := fun w (x, e, f) => True
     --| 행위: 결의변경가능 (결의 e 가 결의 f 로 변경될 수 있다)
@@ -4172,7 +4088,7 @@ def A29.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 주식회사조직변경 (x 는 주식회사의 조직 변경 (상법 준용 대상 행위의 주체 개체))
     cond := fun w (x, i, e) => ((«주식회사조직변경» w i) ∧ Sym.«행위자» w i x)
     --| 행위: 등기 (x 는 등기 (부동산 물권변동의 효력요건)), 2주이내 (2주 이내)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«등기» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«해산의등기» w auto6) ∧ Sym.«대상» w e auto6)) ∧ (Sym.evaluative2 "2주 이내" "L001532.A69.P1" w i e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«등기» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«해산의등기» w auto6) ∧ Sym.«대상» w e auto6)) ∧ (Quantity.span .le ({ weeks := 2 }) w i e))) }
 
 --| 보험업법 · L001532.A29.P2.I1 · 규범 N2 (obligation)
 --| 목록 항목 I1 ~ I5 의 서류 첨부 의무를 하나로 묶음
@@ -4184,7 +4100,7 @@ def A29.N2 : NormB (Entity × Entity) :=
     --| 조건: 등기 (x 는 등기 (부동산 물권변동의 효력요건))
     cond := fun w (x, j) => ((«등기» w j) ∧ Sym.«행위자» w j x)
     --| 행위: 신청서첨부 (x 등기신청서에 서류 y 를 첨부한다), 정관 (x 는 법인 y 의 정관), 제21조결의 (x 가 제21조제1항에 따른 결의 (주식회사 조직 변경 결의)이다)
-    act := fun w (x, j) => ((∃ auto7 : Entity, ((«정관/1» w auto7) ∧ («신청서첨부» w j auto7))) ∧ (∃ auto8 : Entity, ((«제21조결의/1» w auto8) ∧ («신청서첨부» w j auto8)))) }
+    act := fun w (x, j) => ((∃ auto7 : Entity, ((«정관/1» w auto7) ∧ («신청서첨부» w j auto7))) ∧ (∃ auto8 : Entity, ((«□결의» (.ref "L001532.A21") w auto8) ∧ («신청서첨부» w j auto8)))) }
 
 --| 보험업법 · L001532.A29.P2.I2 · 규범 N3 (obligation)
 def A29.N3 : NormB (Entity × Entity) :=
@@ -4195,7 +4111,7 @@ def A29.N3 : NormB (Entity × Entity) :=
     --| 조건: 등기 (x 는 등기 (부동산 물권변동의 효력요건))
     cond := fun w (x, j) => ((«등기» w j) ∧ Sym.«행위자» w j x)
     --| 행위: 신청서첨부 (x 등기신청서에 서류 y 를 첨부한다), 제22조공고 (x 는 제22조제1항의 공고)
-    act := fun w (x, j) => (∃ auto9 : Entity, ((«제22조공고» w auto9) ∧ («신청서첨부» w j auto9))) }
+    act := fun w (x, j) => (∃ auto9 : Entity, ((«□공고» (.ref "L001532.A22") w auto9) ∧ («신청서첨부» w j auto9))) }
 
 --| 보험업법 · L001532.A29.P2.I3 · 규범 N4 (obligation)
 def A29.N4 : NormB (Entity × Entity) :=
@@ -4206,7 +4122,7 @@ def A29.N4 : NormB (Entity × Entity) :=
     --| 조건: 등기 (x 는 등기 (부동산 물권변동의 효력요건))
     cond := fun w (x, j) => ((«등기» w j) ∧ Sym.«행위자» w j x)
     --| 행위: 신청서첨부 (x 등기신청서에 서류 y 를 첨부한다), 제28조결의동의 (x 는 제28조의 결의 및 동의)
-    act := fun w (x, j) => (∃ auto10 : Entity, ((«제28조결의동의» w auto10) ∧ («신청서첨부» w j auto10))) }
+    act := fun w (x, j) => (∃ auto10 : Entity, ((«□결의동의» (.ref "L001532.A28") w auto10) ∧ («신청서첨부» w j auto10))) }
 
 --| 보험업법 · L001532.A29.P2.I4 · 규범 N5 (obligation)
 def A29.N5 : NormB (Entity × Entity) :=
@@ -4217,7 +4133,7 @@ def A29.N5 : NormB (Entity × Entity) :=
     --| 조건: 등기 (x 는 등기 (부동산 물권변동의 효력요건))
     cond := fun w (x, j) => ((«등기» w j) ∧ Sym.«행위자» w j x)
     --| 행위: 신청서첨부 (x 등기신청서에 서류 y 를 첨부한다), 제141조이의 (x 는 제141조제3항의 이의)
-    act := fun w (x, j) => (∃ auto11 : Entity, ((«제141조이의» w auto11) ∧ («신청서첨부» w j auto11))) }
+    act := fun w (x, j) => (∃ auto11 : Entity, ((«□이의» (.ref "L001532.A141") w auto11) ∧ («신청서첨부» w j auto11))) }
 
 --| 보험업법 · L001532.A29.P2.I5 · 규범 N6 (obligation)
 def A29.N6 : NormB (Entity × Entity) :=
@@ -4357,7 +4273,7 @@ def A38.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 발기인자격 (x 는 상호회사 y 의 발기인)
     subject := fun w (x, f, c) => (∃ y : Entity, («발기인자격» w x y))
     --| 조건: 입사청약서 (x 는 입사청약서), 입사청약사항 (c 는 입사청약서 k 에 적을 사항)
-    cond := fun w (x, f, c) => ((«입사청약서» w f) ∧ («입사청약사항» w c f) ∧ («제34조각호사항» w c))
+    cond := fun w (x, f, c) => ((«입사청약서» w f) ∧ («입사청약사항» w c f) ∧ («□각호사항» (.ref "L001532.A34") w c))
     --| 행위: 비치 (x 가 입사청약서 y 를 비치함), 기재 (사건 e 가 사원명부에 항목을 적는 행위)
     act := fun w (x, f, c) => ((«비치» w x f) ∧ («기재» w f c)) }
 
@@ -4851,7 +4767,7 @@ def A69.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 해산결의 (x 가 사건 k 로 해산을 결의한 것), 인가 (e 는 상호협정 s 에 대한 금융위원회의 인가)
     cond := fun w (x, k, a, e) => ((«해산결의» w x k) ∧ («인가» w k a))
     --| 행위: 결의요지 (x 는 결의의 요지), 재무상태표 (x 는 재무상태표), 공고 (e 는 개체 y 에 대한 공고 (결의 요지·재무상태표)), 2주이내 (2주 이내)
-    act := fun w (x, k, a, e) => (∃ c d : Entity, ((«결의요지» w c) ∧ («재무상태표» w d) ∧ («공고» w e c) ∧ («공고» w e d) ∧ Sym.«행위자» w e x ∧ (Sym.evaluative2 "2주 이내" "L001532.A69.P1" w a e))) }
+    act := fun w (x, k, a, e) => (∃ c d : Entity, ((«결의요지» w c) ∧ («재무상태표» w d) ∧ («공고» w e c) ∧ («공고» w e d) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ weeks := 2 }) w a e))) }
 
 --| 보험업법 · L001532.A71 · 규범 N1 (obligation)
 --| 청산 주체 및 세부 절차는 관 규정에 따름
@@ -5054,7 +4970,7 @@ def A82.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 외국국내지점적용 (x 규정이 개체 y 에 적용됨), 제8조 (제8조 규정 (상호 또는 명칭)), 해산합병부분 (x 는 제139조 중 해산 및 합병에 관한 부분), 제141조4항 (제141조제4항 규정), 제148조 (제148조 규정 (해산 후의 계약 이전 결의)), 제149조 (제149조 규정 (해산등기의 신청)), 제151조부터154조 (제151조부터 제154조까지 규정), 제156조 (제156조 규정 (청산인)), 제157조 (제157조 규정 (청산인의 보수)), 제159조부터161조 (제159조부터 제161조까지 규정)
-    act := fun w x => (¬ (∃ auto25 : Entity, ((«제8조» w auto25) ∧ («외국국내지점적용» w x auto25))) ∧ ¬ (∃ auto26 : Entity, ((«해산합병부분» w auto26) ∧ («외국국내지점적용» w x auto26))) ∧ ¬ (∃ auto27 : Entity, ((«제141조4항» w auto27) ∧ («외국국내지점적용» w x auto27))) ∧ ¬ (∃ auto28 : Entity, ((«제148조» w auto28) ∧ («외국국내지점적용» w x auto28))) ∧ ¬ (∃ auto29 : Entity, ((«제149조» w auto29) ∧ («외국국내지점적용» w x auto29))) ∧ ¬ (∃ auto30 : Entity, ((«제151조부터154조» w auto30) ∧ («외국국내지점적용» w x auto30))) ∧ ¬ (∃ auto31 : Entity, ((«제156조» w auto31) ∧ («외국국내지점적용» w x auto31))) ∧ ¬ (∃ auto32 : Entity, ((«제157조» w auto32) ∧ («외국국내지점적용» w x auto32))) ∧ ¬ (∃ auto33 : Entity, ((«제159조부터161조» w auto33) ∧ («외국국내지점적용» w x auto33)))) }
+    act := fun w x => (¬ (∃ auto25 : Entity, ((Quantity.denotes w auto25 (.ref "L001532.A8")) ∧ («외국국내지점적용» w x auto25))) ∧ ¬ (∃ auto26 : Entity, ((«해산합병부분» w auto26) ∧ («외국국내지점적용» w x auto26))) ∧ ¬ (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.ref "L001532.A141.P4")) ∧ («외국국내지점적용» w x auto27))) ∧ ¬ (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.ref "L001532.A148")) ∧ («외국국내지점적용» w x auto28))) ∧ ¬ (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.ref "L001532.A149")) ∧ («외국국내지점적용» w x auto29))) ∧ ¬ (∃ auto30 : Entity, ((«□부터□» (.ref "L001532.A151") (.ref "L001532.A154") w auto30) ∧ («외국국내지점적용» w x auto30))) ∧ ¬ (∃ auto31 : Entity, ((Quantity.denotes w auto31 (.ref "L001532.A156")) ∧ («외국국내지점적용» w x auto31))) ∧ ¬ (∃ auto32 : Entity, ((Quantity.denotes w auto32 (.ref "L001532.A157")) ∧ («외국국내지점적용» w x auto32))) ∧ ¬ (∃ auto33 : Entity, ((«□부터□» (.ref "L001532.A159") (.ref "L001532.A161") w auto33) ∧ («외국국내지점적용» w x auto33)))) }
 
 --| 보험업법 · L001532.A82.P2 · 규범 N2 (constitutive)
 --| 제8장 중 총회 결의 규정 적용 제외
@@ -5114,7 +5030,7 @@ def A84.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 파산선고복권미필 (x 는 파산선고를 받고 복권되지 아니한 자), 벌금이상형선고 (x 가 이 법 또는 금융관계법률에 따라 벌금 이상의 형을 선고받음), 집행종료또는면제 (x 에 대한 형의 집행이 끝나거나(집행 종료로 보는 경우 포함) 집행이 면제됨), 집행면제후2년미경과 (x 에 대해 집행 종료 또는 면제 후 2년이 지나지 않음), 집행유예기간중 (x 가 금고 이상 형의 집행유예를 선고받고 그 유예기간 중에 있음), 등록취소 (x 의 등록을 취소함), 등록취소후2년미경과 (x 의 등록취소 후 2년이 지나지 않음), 등록취소2회이상 (x 가 이 법에 따라 등록취소 처분을 2회 이상 받음), 최종등록취소후3년미경과 (x 의 최종 등록취소 후 3년이 지나지 않음), 과태료과징금미납등 (x 가 과태료·과징금 처분을 받고 납부하지 않았거나, 업무정지·등록취소 처분을 받은 보험대리점·보험중개사 소속 임직원이었던 자(대통령령 정하는 책임자)), 미성년자법정대리인결격 (x 는 영업에 관하여 성년자와 같은 능력이 없는 미성년자이고 그 법정대리인 y 가 제1호~제7호 중 하나에 해당함), 임원관리인결격 (x 는 법인 또는 법인이 아닌 사단·재단이고 그 임원이나 관리인 y 가 제1호~제7호 중 하나에 해당함), 유용 (x 가 모집과 관련하여 받은 보험료·대출금·보험금 y 를 다른 용도에 유용함), 유용후3년미경과 (x 의 유용 후 3년이 지나지 않음)
-    cond := fun w x => (∃ y : Entity, ((«피성년후견인또는피한정후견인» w x) ∨ («파산선고복권미필» w x) ∨ (∃ f : Entity, (((«벌금이상형선고» w x f) ∧ («집행종료또는면제» w x f) ∧ (OT.evaluative "집행이 끝나거나 면제된 날부터 2년이 지나지 아니한" "" w x)) ∨ («집행유예기간중» w x) ∨ (∃ g : Entity, (((«등록취소» w x) ∧ (OT.evaluative "등록이 취소된 후 2년이 지나지 아니한" "" w x)) ∨ ((«등록취소2회이상» w x) ∧ (OT.evaluative "최종 등록취소 처분을 받은 날부터 3년이 지나지 아니한" "" w x)) ∨ («과태료과징금미납등» w x) ∨ (∃ y : Entity, ((«미성년자법정대리인결격» w x y) ∨ (∃ y : Entity, ((«임원관리인결격» w x y) ∨ (∃ y : Entity, ((«유용» w x y) ∧ (OT.evaluative "유용 후 3년이 지나지 아니한" "" w x)))))))))))))
+    cond := fun w x => (∃ y : Entity, ((«피성년후견인또는피한정후견인» w x) ∨ («파산선고복권미필» w x) ∨ (∃ f : Entity, (((«벌금이상형선고» w x f) ∧ («집행종료또는면제» w x f) ∧ («집행면제후□미경과» (.period { years := 2 }) w x)) ∨ («집행유예기간중» w x) ∨ (∃ g : Entity, (((«등록취소» w x) ∧ («등록취소후□미경과» (.period { years := 2 }) w x)) ∨ ((«등록취소□» (.bound .ge (.count 2 "회")) w x) ∧ («최종등록취소후□미경과» (.period { years := 3 }) w x)) ∨ («과태료과징금미납등» w x) ∨ (∃ y : Entity, ((«미성년자법정대리인결격» w x y) ∨ (∃ y : Entity, ((«임원관리인결격» w x y) ∨ (∃ y : Entity, ((«유용» w x y) ∧ («유용후□미경과» (.period { years := 3 }) w x)))))))))))))
     --| 행위: 보험설계사 (보험계약 체결을 중개하고 제84조에 따라 등록된 자)
     act := fun w x => (∃ z : Entity, ((«보험설계사» w z) ∧ («지위» w x z))) }
 
@@ -5162,7 +5078,7 @@ def A87.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 제84조2항결격 (제84조제2항 각 호의 어느 하나에 해당하는 자), 보험설계사 (보험계약 체결을 중개하고 제84조에 따라 등록된 자), 보험중개사 (독립적으로 보험계약 체결을 중개하고 제89조에 따라 등록된 자), 보험회사등임직원 (다른 보험회사등의 임직원), 외국법령취급 (외국의 법령에 따라 제84조제2항제1호에 해당하는 것으로 취급되는 자), 불공정모집우려
-    cond := fun w x => ((«제84조2항결격» w x) ∨ («보험설계사» w x) ∨ («보험중개사» w x) ∨ («보험회사등임직원» w x) ∨ («외국법령취급» w x) ∨ («불공정모집우려» w x))
+    cond := fun w x => ((«□결격» (.ref "L001532.A84.P2") w x) ∨ («보험설계사» w x) ∨ («보험중개사» w x) ∨ («보험회사등임직원» w x) ∨ («외국법령취급» w x) ∨ («불공정모집우려» w x))
     --| 행위: 보험대리점 (보험회사를 위하여 보험계약 체결을 대리하고 제87조에 따라 등록된 자)
     act := fun w x => ¬ («보험대리점» w x) }
 
@@ -5223,7 +5139,7 @@ def A88.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융위원회 (금융위원회 (행정기관))
     subject := fun w (x, e, y) => («금융위원회» w x)
     --| 조건: 보험대리점 (보험회사를 위하여 보험계약 체결을 대리하고 제87조에 따라 등록된 자), 사유해당 (x 가 제87조제2항 각 호의 자격 결격 사유에 해당하게 됨), 결격당시해당 (x 가 등록 당시 제87조제2항 각 호의 결격 사유에 해당하였음이 밝혀짐), 부정등록 (거짓이나 부정한 방법으로 등록함), 제87조3위반 (x 가 제87조의3제1항을 위반함), 제101조위반 (x 가 제101조를 위반함)
-    cond := fun w (x, e, y) => (∃ c1 c2 c3 c4 c5 : Entity, ((«보험대리점» w y) ∧ ((«사유해당» w y c1) ∨ («결격당시해당» w y c2) ∨ («부정등록/2» w y c3) ∨ («제87조3위반» w y c4) ∨ («제101조위반» w y c5))))
+    cond := fun w (x, e, y) => (∃ c1 c2 c3 c4 c5 : Entity, ((«보험대리점» w y) ∧ ((«사유해당» w y c1) ∨ («결격당시해당» w y c2) ∨ («부정등록/2» w y c3) ∨ («제87조3위반» w y c4) ∨ («□위반» (.ref "L001532.A101") w y c5))))
     --| 행위: 등록취소 (x 의 등록을 취소함)
     act := fun w (x, e, y) => (∃ e : Entity, ((«등록취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -5237,7 +5153,7 @@ def A88.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보험대리점 (보험회사를 위하여 보험계약 체결을 대리하고 제87조에 따라 등록된 자), 모집위반 (x 가 모집에 관한 이 법의 규정을 위반함), 사기관여 (x 가 보험계약자 등으로서 제102조의2를 위반함), 사기알선 (x 가 제102조의3을 위반함), 명령처분위반 (x 가 이 법에 따른 명령이나 처분을 위반함), 금소법위반 (x 가 금융소비자 보호에 관한 법률 제51조제1항제3호부터 제5호까지에 해당함), 금소법조치 (x 가 금융소비자 보호에 관한 법률 제51조제2항 본문 중 대통령령으로 정하는 경우에 해당함(업무정지 명령 경우 한정)), 소속설계사위반 (소속 보험설계사가 제1호·제4~6호에 해당)
     cond := fun w (x, e, y) => (∃ d1 d2 d3 d4 d5 d6 d7 : Entity, ((«보험대리점» w y) ∧ ((«모집위반» w y d1) ∨ («사기관여» w y d2) ∨ («사기알선» w y d3) ∨ («명령처분위반» w y d4) ∨ («금소법위반» w y d5) ∨ («금소법조치» w y d6) ∨ («소속설계사위반/2» w y d7))))
     --| 행위: 업무정지 (x 에 대한 6개월 이내 업무정지 명령), 6개월이내 (x 는 6개월 이내의 기간), 등록취소 (x 의 등록을 취소함)
-    act := fun w (x, e, y) => (∃ e f : Entity, (((«업무정지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («6개월이내» w f)) ∨ ((«등록취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)))
+    act := fun w (x, e, y) => (∃ e f : Entity, (((«업무정지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Quantity.denotes w f (.bound .le (.period { months := 6 })))) ∨ ((«등록취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)))
     --| 대체 이행: -
     alt := fun w (x, e, y) => False }
 
@@ -5261,7 +5177,7 @@ def A89.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («자» w x)
     --| 조건: 등록결격 (x 는 제89조제2항 각 호 중 어느 하나에 해당하여 보험중개사가 되지 못하는 자), 피성년후견인등 (x 는 제84조제2항 각 호에 해당하는 자), 보험설계사 (보험계약 체결을 중개하고 제84조에 따라 등록된 자), 보험대리점 (보험회사를 위하여 보험계약 체결을 대리하고 제87조에 따라 등록된 자), 다른보험회사임직원 (x 는 다른 보험회사등의 임직원), 제87조제2항제4호해당 (x 는 외국 법령에 따라 제1호에 해당하는 것으로 취급되는 자), 제87조제2항제5호해당 (x 는 경쟁을 실질적으로 제한하는 등 불공정한 모집행위를 할 우려가 있는 자로서 대통령령이 정한 자), 부채초과 (x 는 부채가 자산을 초과하는 법인)
-    cond := fun w x => ((«등록결격» w x) ∧ ((«피성년후견인등» w x) ∨ («보험설계사» w x) ∨ («보험대리점» w x) ∨ («다른보험회사임직원» w x) ∨ ((«제87조제2항제4호해당» w x) ∨ («제87조제2항제5호해당» w x)) ∨ («부채초과» w x)))
+    cond := fun w x => ((«등록결격» w x) ∧ ((«피성년후견인등» w x) ∨ («보험설계사» w x) ∨ («보험대리점» w x) ∨ («다른보험회사임직원» w x) ∨ ((«□해당» (.ref "L001532.A87.P2.I4") w x) ∨ («□해당» (.ref "L001532.A87.P2.I5") w x)) ∨ («부채초과» w x)))
     --| 행위: -
     act := fun w x => False }
 
@@ -5337,7 +5253,7 @@ def A90.N1 : NormB (Entity × Entity) :=
     --| 주체: 금융위원회 (금융위원회 (행정기관))
     subject := fun w (x, i) => («금융위원회» w x)
     --| 조건: 보험중개사 (독립적으로 보험계약 체결을 중개하고 제89조에 따라 등록된 자), 결격사유 (x 는 제87조의2제1항 각 호에 해당하는 자(임원 자격 결격)), 등록당시결격 (등록 당시 제89조제2항 결격자였음), 부정등록 (거짓이나 부정한 방법으로 등록함), 위반 (행위 e 는 개체 y 에 관한 법규 위반), 일시부채초과법인 (일시적으로 부채가 자산을 초과하는 법인으로서 대통령령으로 정하는 법인)
-    cond := fun w (x, i) => ((«보험중개사» w i) ∧ ((«결격사유» w i) ∨ («등록당시결격» w i) ∨ («부정등록» w i) ∨ (∃ auto39 : Entity, ((«제89조의3제1항» w auto39) ∧ («위반» w i auto39))) ∨ (∃ auto40 : Entity, ((«제101조» w auto40) ∧ («위반» w i auto40)))) ∧ ¬ ((OT.evaluative "일시적으로 부채가 자산을 초과하는 법인으로서 대통령령으로 정하는 법인" "L001532.A90.P1.I1" w i) ∧ («결격사유» w i)))
+    cond := fun w (x, i) => ((«보험중개사» w i) ∧ ((«결격사유» w i) ∨ («등록당시결격» w i) ∨ («부정등록» w i) ∨ (∃ auto39 : Entity, ((Quantity.denotes w auto39 (.ref "L001532.A89_3.P1")) ∧ («위반» w i auto39))) ∨ (∃ auto40 : Entity, ((Quantity.denotes w auto40 (.ref "L001532.A101")) ∧ («위반» w i auto40)))) ∧ ¬ ((OT.evaluative "일시적으로 부채가 자산을 초과하는 법인으로서 대통령령으로 정하는 법인" "L001532.A90.P1.I1" w i) ∧ («결격사유» w i)))
     --| 행위: 등록취소 (x 의 등록을 취소함)
     act := fun w (x, i) => («등록취소» w i)
     --| 면제: 일시부채초과법인 (일시적으로 부채가 자산을 초과하는 법인으로서 대통령령으로 정하는 법인), 결격사유 (x 는 제87조의2제1항 각 호에 해당하는 자(임원 자격 결격))
@@ -5350,7 +5266,7 @@ def A90.N2 : NormB (Entity × Entity) :=
     --| 주체: 금융위원회 (금융위원회 (행정기관))
     subject := fun w (x, i) => («금융위원회» w x)
     --| 조건: 보험중개사 (독립적으로 보험계약 체결을 중개하고 제89조에 따라 등록된 자), 위반 (행위 e 는 개체 y 에 관한 법규 위반), 소속설계사위반 (소속 보험설계사가 제1호·제4~6호에 해당)
-    cond := fun w (x, i) => ((«보험중개사» w i) ∧ ((∃ auto41 : Entity, ((«이법모집규정» w auto41) ∧ («위반» w i auto41))) ∨ (∃ auto42 : Entity, ((«제102조의2» w auto42) ∧ («위반» w i auto42))) ∨ (∃ auto43 : Entity, ((«제102조의3» w auto43) ∧ («위반» w i auto43))) ∨ (∃ auto44 : Entity, ((«이법명령처분» w auto44) ∧ («위반» w i auto44))) ∨ («금소법제51조제1항제3호부터제5호해당» w i) ∨ («금소법제51조제2항해당» w i) ∨ («소속설계사위반» w i)))
+    cond := fun w (x, i) => ((«보험중개사» w i) ∧ ((∃ auto41 : Entity, ((«이법모집규정» w auto41) ∧ («위반» w i auto41))) ∨ (∃ auto42 : Entity, ((Quantity.denotes w auto42 (.ref "L001532.A102_2")) ∧ («위반» w i auto42))) ∨ (∃ auto43 : Entity, ((Quantity.denotes w auto43 (.ref "L001532.A102_3")) ∧ («위반» w i auto43))) ∨ (∃ auto44 : Entity, ((«이법명령처분» w auto44) ∧ («위반» w i auto44))) ∨ («금소법제51조제1항제3호부터제5호해당» w i) ∨ («금소법제51조제2항해당» w i) ∨ («소속설계사위반» w i)))
     --| 행위: 업무정지 (x 에 대한 6개월 이내 업무정지 명령), 등록취소 (x 의 등록을 취소함)
     act := fun w (x, i) => ((«업무정지» w i) ∨ («등록취소» w i)) }
 
@@ -5700,7 +5616,7 @@ def A100.N1 : NormB (Entity × Entity) :=
     --| 조건: 모집 (x 는 모집 행위 (정의어, 보험계약 체결 중개·대리))
     cond := fun w (x, y) => ((«모집» w y) ∧ Sym.«행위자» w y x)
     --| 행위: 대출등 (x 는 대출등 거래 (이 조 약칭 정의)), 제공용역 (x 는 금융기관 y 가 제공하는 용역(대출 등)), 동의받음 (개인 y 로부터 사안 x 에 대한 동의를 미리 받은 상태), 보험료포함 (보험료 x 를 대출등 거래 y 에 포함시킴), 임직원 (x 는 보험회사의 소속 임직원), 제83조모집가능자 (x 는 제83조에 따라 모집할 수 있는 자), 모집 (x 는 모집 행위 (정의어, 보험계약 체결 중개·대리)), 점포외장소 (장소 x 는 금융기관 y 의 점포 외의 장소), 장소 (x 는 장소), 개인정보 (x 는 개인정보), 금융거래취득 (개인정보 x 를 금융거래 y 를 통해 취득), 모집이용 (정보 x 를 모집에 이용), 비슷한행위 (제2호부터 제5호까지의 행위와 비슷한 행위), 대통령령정함
-    act := fun w (x, y) => (∃ z : Entity, (((«대출등» w z) ∧ («제공용역» w z x) ∧ ¬ («동의받음» w z y) ∧ («보험료포함» w y z)) ∨ (∃ w' : Entity, (((«임직원/2» w w' x) ∧ ¬ («제83조모집가능자» w w') ∧ («모집» w y) ∧ Sym.«행위자» w y w') ∨ (∃ p : Entity, (((«점포외장소» w p x) ∧ («모집» w y) ∧ («장소/2» w y p)) ∨ (∃ d : Entity, (((«개인정보» w d) ∧ («금융거래취득» w d x) ∧ ¬ («동의받음» w d y) ∧ («모집이용» w d y)) ∨ ((OT.evaluative "제2호부터 제5호까지의 행위와 비슷한 행위" "L001532.A100.P1.I6" w y) ∧ («대통령령정함» w y)))))))))) }
+    act := fun w (x, y) => (∃ z : Entity, (((«대출등» w z) ∧ («제공용역» w z x) ∧ ¬ («동의받음» w z y) ∧ («보험료포함» w y z)) ∨ (∃ w' : Entity, (((«임직원/2» w w' x) ∧ ¬ («□모집가능자» (.ref "L001532.A83") w w') ∧ («모집» w y) ∧ Sym.«행위자» w y w') ∨ (∃ p : Entity, (((«점포외장소» w p x) ∧ («모집» w y) ∧ («장소/2» w y p)) ∨ (∃ d : Entity, (((«개인정보» w d) ∧ («금융거래취득» w d x) ∧ ¬ («동의받음» w d y) ∧ («모집이용» w d y)) ∨ ((OT.evaluative "제2호부터 제5호까지의 행위와 비슷한 행위" "L001532.A100.P1.I6" w y) ∧ («대통령령정함» w y)))))))))) }
 
 --| 보험업법 · L001532.A100.P2.I1 · 규범 N2 (obligation)
 def A100.N2 : NormB (Entity × Entity) :=
@@ -5764,7 +5680,7 @@ def A100.N7 : NormB (Entity) :=
     --| 주체: 금융위원회 (금융위원회 (행정기관))
     subject := fun w w' => («금융위원회» w w')
     --| 조건: -
-    cond := fun w w' => («제3항행위» w w')
+    cond := fun w w' => («□행위» (.ref "L001532.A100.P3") w w')
     --| 행위: 금융위원회정함
     act := fun w w' => (∃ r : Entity, ((«금융위원회정함» w r) ∧ («구체기준» w r w'))) }
 
@@ -5994,7 +5910,7 @@ def A107.N1 : NormB (Entity) :=
     --| 조건: 각호해당 (x 가 다음 각 호의 어느 하나에 해당하는 사유가 있음)
     cond := fun w x => («각호해당» w x)
     --| 행위: 제106조적용 (x 에 대해 제106조를 적용함)
-    act := fun w x => ¬ («제106조적용» w x) }
+    act := fun w x => ¬ («□적용» (.ref "L001532.A106") w x) }
 
 --| 보험업법 · L001532.A107.P2 · 규범 N2 (obligation)
 --| 기간 이내 조건(1년/3년)은 P2.I1/I2 의 기한 원자로 cond 에 포함해야 하나 위 슬롯에서는 생략
@@ -6056,7 +5972,7 @@ def A110.N4 : NormB (Entity × Entity) :=
     --| 주체: 보험회사 (제4조에 따른 허가를 받아 보험업을 경영하는 자)
     subject := fun w (x, y) => («보험회사» w x)
     --| 조건: 제1항위반취득 (x 가 주식 y 를 제110조제1항을 위반하여 취득함)
-    cond := fun w (x, y) => («제1항위반취득» w x y)
+    cond := fun w (x, y) => («□위반취득» (.ref "L001532.A110.P1") w x y)
     --| 행위: 의결권행사불가 (x 는 주식 y 에 대해 의결권을 행사할 수 없음)
     act := fun w (x, y) => («의결권행사불가» w x y) }
 
@@ -6245,7 +6161,7 @@ def A112.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 금융위원회 (금융위원회 (행정기관))
     subject := fun w (x, y, c, e) => («금융위원회» w x)
     --| 조건: 허가받은보험업경영 (x 는 제4조에 따른 허가를 받아 보험업을 경영한다), 대주주 (금융회사지배구조법 제2조제6호에 따른 주주 (L001532.A2.I17); 보험회사 y 의 대주주 x), 위반혐의 (개체 x 가 조항 조문 y (제106조·제111조) 를 위반한 혐의가 있다), 혐의있음 (위반 혐의가 있다고 인정되는 상태)
-    cond := fun w (x, y, c, e) => (∃ z : Entity, (((«허가받은보험업경영» w y) ∨ («대주주» w z y)) ∧ (∃ auto51 : Entity, ((«제106조» w auto51) ∧ («위반혐의» w y auto51))) ∧ (OT.evaluative "위반한 혐의가 있다고 인정되는 경우" "L001532" w y)))
+    cond := fun w (x, y, c, e) => (∃ z : Entity, (((«허가받은보험업경영» w y) ∨ («대주주» w z y)) ∧ (∃ auto51 : Entity, ((Quantity.denotes w auto51 (.ref "L001532.A106")) ∧ («위반혐의» w y auto51))) ∧ (OT.evaluative "위반한 혐의가 있다고 인정되는 경우" "L001532" w y)))
     --| 행위: 자료제출요구 (사건 e 에서 금융위원회 x 가 개체 y 에게 자료 c 의 제출을 요구한다), 필요자료 (자료 c 는 혐의 확인에 필요한 자료다)
     act := fun w (x, y, c, e) => (∃ e c : Entity, ((«자료제출요구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Sym.evaluative2 "필요한 자료" "L001532" w c y))) }
 
@@ -6406,7 +6322,7 @@ def A115.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융위원회 (금융위원회 (행정기관))
     subject := fun w (b, x, e) => («금융위원회» w b)
     --| 조건: 신고 (x 가 y 를 금융위원회에 신고한다)
-    cond := fun w (b, x, e) => (∃ e : Entity, ((«신고» w e x) ∧ («제2항신고또는제5항준용» w e)))
+    cond := fun w (b, x, e) => (∃ e : Entity, ((«신고» w e x) ∧ («□신고또는□준용» (.ref "L001532.A115.P2") (.ref "L001532.A115.P5") w e)))
     --| 행위: 이법적합 (신고 내용이 이 법에 적합함), 신고수리 (x 신고를 수리함)
     act := fun w (b, x, e) => (∃ f : Entity, ((«검토» w f b e) ∧ («이법적합» w e) ∧ («신고수리/2» w b e))) }
 
@@ -6468,7 +6384,7 @@ def A117.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 자회사 (x 는 회사 y 의 자회사), 사업연도종료 (사건 a 는 퇴사한 날이 속하는 사업연도의 종료)
     cond := fun w (x, i, k, a) => ((«자회사/1» w i) ∧ («보험회사소유» w x i) ∧ («사업연도종료» w a i))
     --| 행위: 제출 (x 가 대상 c 를 금융위원회 등에 제출한다), 금융위원회 (금융위원회 (행정기관)), 재무상태표 (x 는 재무상태표), 제출서류 (사건 e 의 내용 c 가 제출 서류 항목 k 에 해당), 대통령령서류, 사업연도종료후3개월 (사건 a 와 e 사이가 3개월 이내)
-    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto53 : Entity, ((«금융위원회» w auto53) ∧ Sym.«대상» w e auto53)) ∧ Sym.«내용» w e c ∧ («재무상태표» w c) ∧ («제출서류» w c k) ∧ («대통령령서류» w k) ∧ (Sym.evaluative2 "3개월 이내" "L001532.A117.P2" w a e))) }
+    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto53 : Entity, ((«금융위원회» w auto53) ∧ Sym.«대상» w e auto53)) ∧ Sym.«내용» w e c ∧ («재무상태표» w c) ∧ («제출서류» w c k) ∧ («대통령령서류» w k) ∧ («사업연도종료후□» (.period { months := 3 }) w a e))) }
 
 --| 보험업법 · L001532.A117.P3 · 규범 N3 (permission)
 --| 제1항·제2항 제출서류 일부를 대통령령 방식에 따라 제출하지 않을 수 있음; 허용형 규범으로 표현
@@ -6494,7 +6410,7 @@ def A118.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, r, c, a) => ((«장부» w r) ∧ («폐쇄» w a r) ∧ Sym.«행위자» w a x)
     --| 행위: 제출 (x 가 대상 c 를 금융위원회 등에 제출한다), 재무제표 (x 는 회사 y 의 재무제표), 사업보고서 (x 는 사업보고서), 기한3개월이내 (장부를 폐쇄한 날부터 3개월 이내), 금융위원회정함방법
-    act := fun w (x, r, c, a) => (∃ e c2 : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c2 ∧ Sym.«내용» w e c2 ∧ ((«재무제표/1» w c2) ∨ («사업보고서» w c2)) ∧ (Sym.timely "장부를 폐쇄한 날부터 3개월 이내" "L001532.A118.P1" w a e) ∧ («금융위원회정함방법» w e))) }
+    act := fun w (x, r, c, a) => (∃ e c2 : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c2 ∧ Sym.«내용» w e c2 ∧ ((«재무제표/1» w c2) ∨ («사업보고서» w c2)) ∧ (Quantity.span .le ({ months := 3 }) w a e) ∧ («금융위원회정함방법» w e))) }
 
 --| 보험업법 · L001532.A118.P2 · 규범 N2 (obligation)
 def A118.N2 : NormB (Entity × Entity × Entity) :=
@@ -6742,7 +6658,7 @@ def A126.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 정관 (x 는 법인 y 의 정관), 정관변경 (x 가 법인 y 의 정관을 변경한 사건 e)
     cond := fun w (x, a, e, c) => (∃ d : Entity, ((«정관» w d x) ∧ («정관변경» w a x) ∧ Sym.«대상» w a d))
     --| 행위: 변경보고 (사건 e 가 변경한 정관을 금융위원회에 알리는 보고), 금융위원회 (금융위원회 (행정기관)), 변경후7일이내 (사건 a 로부터 e 가 7일 이내에 이루어짐)
-    act := fun w (x, a, e, c) => (∃ d : Entity, (∃ e c : Entity, ((«변경보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c ∧ («금융위원회» w c) ∧ Sym.«내용» w e d ∧ (Sym.timely "변경한 날부터 7일 이내에" "L001532.A126" w a e)))) }
+    act := fun w (x, a, e, c) => (∃ d : Entity, (∃ e c : Entity, ((«변경보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c ∧ («금융위원회» w c) ∧ Sym.«내용» w e d ∧ («변경후□» (.bound .le (.period { days := 7 })) w a e)))) }
 
 --| 보험업법 · L001532.A127.P1 · 규범 N1 (obligation)
 def A127.N1 : NormB (Entity × Entity) :=
@@ -6970,7 +6886,7 @@ def A128_3.N4 : NormB (Entity × Entity) :=
     --| 주체: 보험회사 (제4조에 따른 허가를 받아 보험업을 경영하는 자)
     subject := fun w (x, i) => («보험회사» w x)
     --| 조건: 기초서류 (x 는 기초서류), 작성변경 (사건 e 에서 보험회사 x 가 기초서류 i 를 작성·변경함), 제127조해당 (내용 c 가 제127조제2항 각 호의 어느 하나에 해당한다)
-    cond := fun w (x, i) => (∃ e : Entity, ((«기초서류» w i) ∧ («작성변경/3» w e x i) ∧ ¬ («제127조해당» w i)))
+    cond := fun w (x, i) => (∃ e : Entity, ((«기초서류» w i) ∧ («작성변경/3» w e x i) ∧ ¬ («□해당» (.ref "L001532.A127") w i)))
     --| 행위: 준수추정 (사건 e 에서 제1항 각 호의 사항을 지켜 작성·변경한 것으로 추정됨)
     act := fun w (x, i) => (∃ e : Entity, («준수추정/3» w e x i)) }
 
@@ -7077,7 +6993,7 @@ def A130.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 사유 (c 는 보고 사유 항목 (호 중 하나)), 사유발생 (사건 e 는 보험금 지급 사유가 발생한 사건)
     cond := fun w (x, c, d, a, e) => ((«사유/1» w c) ∧ («사유발생» w c d) ∧ («발생» w a c) ∧ Sym.«행위자» w a x)
     --| 행위: 금융위원회 (금융위원회 (행정기관)), 보고 (c 는 개체 y 에게 사건 e 를 알린 행위 (x 가 y 에게 c 를 보고)), 사유발생일로부터5일이내 (사건 a 로부터 e 가 5일 이내)
-    act := fun w (x, c, d, a, e) => (∃ g : Entity, ((«금융위원회» w g) ∧ («보고» w e x c) ∧ Sym.«상대방» w e g ∧ Sym.«내용» w e c ∧ (Sym.timely "발생한 날부터 5일 이내" "L001532.A130" w a e))) }
+    act := fun w (x, c, d, a, e) => (∃ g : Entity, ((«금융위원회» w g) ∧ («보고» w e x c) ∧ Sym.«상대방» w e g ∧ Sym.«내용» w e c ∧ («사유발생일로부터□» (.bound .le (.period { days := 5 })) w a e))) }
 
 --| 보험업법 · L001532.A131.P1 · 규범 N1 (power)
 --| 열거 조치 여섯 가지 중 하나를 명할 수 있다
@@ -7271,7 +7187,7 @@ def A141.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보험회사 (제4조에 따른 허가를 받아 보험업을 경영하는 자)
     subject := fun w (x, e, c) => («보험회사» w x)
     --| 조건: 2주이내 (2주 이내)
-    cond := fun w (x, e, c) => (∃ a t : Entity, ((«보험계약이전결의» w e x) ∧ («결의일» w e a) ∧ (Sym.evaluative2 "2주 이내" "L001532.A69.P1" w a t)))
+    cond := fun w (x, e, c) => (∃ a t : Entity, ((«보험계약이전결의» w e x) ∧ («결의일» w e a) ∧ (Quantity.span .le ({ weeks := 2 }) w a t)))
     --| 행위: 공고 (e 는 개체 y 에 대한 공고 (결의 요지·재무상태표)), 재무상태표 (x 는 재무상태표)
     act := fun w (x, e, c) => (∃ f : Entity, ((«공고/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«내용» w f c ∧ («이전요지» w c) ∧ («재무상태표» w c))) }
 
@@ -7283,7 +7199,7 @@ def A141.N2 : NormB (Entity × Entity) :=
     --| 주체: 보험회사 (제4조에 따른 허가를 받아 보험업을 경영하는 자)
     subject := fun w (x, e) => («보험회사» w x)
     --| 조건: -
-    cond := fun w (x, e) => ((«보험계약이전결의» w e x) ∧ («2주이내공고» w x))
+    cond := fun w (x, e) => ((«보험계약이전결의» w e x) ∧ («□공고» (.bound .le (.period { weeks := 2 })) w x))
     --| 행위: 보험계약자 (x 는 보험계약 y 의 보험계약자), 통지 (사건 e 는 보험계약자에 대한 통지)
     act := fun w (x, e) => (∀ y : Entity, ((«보험계약자/1» w y) → (∃ f : Entity, ((«통지/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («방법대통령령» w f))))) }
 
@@ -7335,7 +7251,7 @@ def A141.N6 : NormB (Entity × Entity) :=
     --| 조건: 결의 (x 는 회의체 y 의 결의), 주체기관준거 (x 는 제54조제1항의 기관에 의한 결의)
     cond := fun w (x, e) => ((«결의» w e x) ∧ («주체기관준거» w e))
     --| 행위: -
-    act := fun w (x, e) => (¬ (∃ auto59 : Entity, ((«제2항» w auto59) ∧ («적용» w auto59 x))) ∧ ¬ (∃ auto60 : Entity, ((«제3항» w auto60) ∧ («적용» w auto60 x)))) }
+    act := fun w (x, e) => (¬ (∃ auto59 : Entity, ((Quantity.denotes w auto59 (.ref "L001532.A141.P2")) ∧ («적용» w auto59 x))) ∧ ¬ (∃ auto60 : Entity, ((Quantity.denotes w auto60 (.ref "L001532.A141.P3")) ∧ («적용» w auto60 x)))) }
 
 --| 보험업법 · L001532.A142 · 규범 N1 (prohibition)
 --| 이전 완료 또는 이전 중단 시까지 지속되는 기간 조건은 '이후' 로 표현
@@ -7517,7 +7433,7 @@ def A148.N2 : NormB (Entity × Entity) :=
     --| 조건: 이전결의가능 (사건 e 는 x 가 보험계약 c 의 이전을 결의하는 것)
     cond := fun w (x, c) => (∃ e : Entity, ((«이전결의가능» w e c) ∧ Sym.«행위자» w e x))
     --| 행위: 제158조적용 (제158조가 적용됨 (c 는 사건))
-    act := fun w (x, c) => ((«제158조적용» w c) ↔ False)
+    act := fun w (x, c) => ((«□적용» (.ref "L001532.A158") w c) ↔ False)
     --| 면제: 보험계약이전안함 (보험계약을 이전하지 아니하게 된 경우)
     exempt := fun w (x, c) => («보험계약이전안함» w c) }
 
@@ -7587,7 +7503,7 @@ def A151.N1 : NormB (Entity × Entity) :=
     --| 조건: 합병결의 (x 는 보험회사가 합병을 결의한 사건)
     cond := fun w (x, a) => ((«합병결의» w a) ∧ Sym.«행위자» w a x)
     --| 행위: 공고 (e 는 개체 y 에 대한 공고 (결의 요지·재무상태표)), 합병계약요지 (x 는 합병계약의 요지), 재무상태표 (x 는 재무상태표)
-    act := fun w (x, a) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («합병계약요지» w c) ∧ («재무상태표» w c) ∧ (∃ auto63 : Entity, ((«2주» w auto63) ∧ («이내» w a e auto63))))) }
+    act := fun w (x, a) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («합병계약요지» w c) ∧ («재무상태표» w c) ∧ (∃ auto63 : Entity, ((Quantity.denotes w auto63 (.period { weeks := 2 })) ∧ («이내» w a e auto63))))) }
 
 --| 보험업법 · L001532.A151.P3 · 규범 N3 (declaration)
 --| 효력이 미치는 범위 선언
@@ -7796,7 +7712,7 @@ def A158.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 지급 (사건 e 에서 보험금을 지급함)
     act := fun w (x, k, a) => (∃ e : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e k))
     --| 면제: 사유발생해산후3개월이내 (사건 a 가 해산한 날부터 3개월 이내에 발생함 (시간))
-    exempt := fun w (x, k, a) => ¬ (∃ a : Entity, («사유발생해산후3개월이내» w a x)) }
+    exempt := fun w (x, k, a) => ¬ (∃ a : Entity, («사유발생해산후□» (.bound .le (.period { months := 3 })) w a x)) }
 
 --| 보험업법 · L001532.A158.P2 · 규범 N2 (obligation)
 --| c 의 대상이 되는 피보험자 y 는 적립금(c,y)·미경과보험료(c,y) 의 인자로 두고 ∃ y 로 묶어야 함; 위 act 의 ∨ 는 인자 위치가 아님. 기간경과 a 와 제1항 기간의 결속은 암묵적
@@ -9000,7 +8916,7 @@ def A190.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용 (규정 r 이 이 조문에 준용되는 것)
-    act := fun w x => (∃ auto80 : Entity, ((«제86조» w auto80) ∧ («준용» w x auto80))) }
+    act := fun w x => (∃ auto80 : Entity, ((Quantity.denotes w auto80 (.ref "L001532.A86")) ∧ («준용» w x auto80))) }
 
 --| 보험업법 · L001532.A191 · 규범 N1 (power)
 --| 금융위원회가 지정하는 기관에의 자산 예탁·보험 가입·그 밖의 필요한 조치를 하게 할 수 있다는 권한 규정; 고의·과실은 손해발생 술어의 전제로 둠
@@ -9267,7 +9183,7 @@ def A196.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융위원회 (금융위원회 (행정기관))
     subject := fun w (x, y, k) => («금융위원회» w x)
     --| 조건: 보험회사 (제4조에 따른 허가를 받아 보험업을 경영하는 자), 위반 (행위 e 는 개체 y 에 관한 법규 위반)
-    cond := fun w (x, y, k) => (∃ r : Entity, ((«보험회사» w y) ∧ («위반/3» w y k r) ∧ («제196조제1항대상» w r)))
+    cond := fun w (x, y, k) => (∃ r : Entity, ((«보험회사» w y) ∧ («위반/3» w y k r) ∧ («□대상» (.ref "L001532.A196.P1") w r)))
     --| 행위: 과징금부과 (행위자 x 가 위반자 y 에게 사건 k 에 대해 과징금을 부과하는 것)
     act := fun w (x, y, k) => («과징금부과» w x y k) }
 
@@ -9293,7 +9209,7 @@ def A196.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융위원회 (금융위원회 (행정기관))
     subject := fun w (x, y, k) => («금융위원회» w x)
     --| 조건: 위반 (행위 e 는 개체 y 에 관한 법규 위반)
-    cond := fun w (x, y, k) => (∃ r : Entity, ((«위반/3» w y k r) ∧ («제196조제3항대상» w r)))
+    cond := fun w (x, y, k) => (∃ r : Entity, ((«위반/3» w y k r) ∧ («□대상» (.ref "L001532.A196.P3") w r)))
     --| 행위: 과징금부과 (행위자 x 가 위반자 y 에게 사건 k 에 대해 과징금을 부과하는 것)
     act := fun w (x, y, k) => ((«과징금부과» w x y k) ∧ («벌칙병과» w x y k)) }
 
@@ -9319,7 +9235,7 @@ def A196.N5 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k) => («과징금부과절차» w k)
     --| 행위: 준용 (규정 r 이 이 조문에 준용되는 것)
-    act := fun w (x, k) => (∃ auto82 : Entity, ((«은행법제65조의4_8» w auto82) ∧ («준용/3» w x k auto82))) }
+    act := fun w (x, k) => (∃ auto82 : Entity, ((«□_8» (.ref "L001549.A65_4") w auto82) ∧ («준용/3» w x k auto82))) }
 
 --| 보험업법 · L001532.A197.P2 · 규범 N2 (declaration)
 --| 제1항 준용 선언
@@ -9363,9 +9279,9 @@ def A206.N1 : NormB (Entity × Entity) :=
   { src := "L001532.A206"
     kind := .permission
     --| 주체: 제197조위반 (x 가 죄 i 를 범함 (제197조부터 제205조까지 규정된 죄))
-    subject := fun w (x, i) => («제197조위반» w x i)
+    subject := fun w (x, i) => («□위반» (.ref "L001532.A197") w x i)
     --| 조건: 제197조위반 (x 가 죄 i 를 범함 (제197조부터 제205조까지 규정된 죄))
-    cond := fun w (x, i) => («제197조위반» w x i)
+    cond := fun w (x, i) => («□위반» (.ref "L001532.A197") w x i)
     --| 행위: 병과가능 (x 에게 징역과 벌금을 함께 부과할 수 있는 상태(재량)), 정상 (정상)
     act := fun w (x, i) => ((«병과가능» w x) ∧ (∃ c : Entity, ((Sym.evaluative2 "정상" "L001532.A206" w c x) ∧ («병과근거» w c)))) }
 
@@ -9426,7 +9342,7 @@ def A209.N2 : NormB (Entity) :=
     --| 주체: 금융기관보험대리점등 (x 는 금융기관보험대리점등 (정의어))
     subject := fun w x => («금융기관보험대리점등» w x)
     --| 조건: 위반 (행위 e 는 개체 y 에 관한 법규 위반)
-    cond := fun w x => ((∃ auto86 : Entity, ((«제83조제2항» w auto86) ∧ («위반» w x auto86))) ∨ (∃ auto87 : Entity, ((«제100조» w auto87) ∧ («위반» w x auto87))))
+    cond := fun w x => ((∃ auto86 : Entity, ((Quantity.denotes w auto86 (.ref "L001532.A83.P2")) ∧ («위반» w x auto86))) ∨ (∃ auto87 : Entity, ((Quantity.denotes w auto87 (.ref "L001532.A100")) ∧ («위반» w x auto87))))
     --| 행위: 과태료부과 (x 에게 과태료를 부과한다)
     act := fun w x => («과태료부과» w x) }
 
@@ -9437,7 +9353,7 @@ def A209.N3 : NormB (Entity) :=
     --| 주체: 보험회사 (제4조에 따른 허가를 받아 보험업을 경영하는 자)
     subject := fun w x => («보험회사» w x)
     --| 조건: 위반 (행위 e 는 개체 y 에 관한 법규 위반)
-    cond := fun w x => (∃ auto88 : Entity, ((«제95조의5» w auto88) ∧ («위반» w x auto88)))
+    cond := fun w x => (∃ auto88 : Entity, ((Quantity.denotes w auto88 (.ref "L001532.A95_5")) ∧ («위반» w x auto88)))
     --| 행위: 과태료부과 (x 에게 과태료를 부과한다)
     act := fun w x => («과태료부과» w x) }
 
@@ -9448,7 +9364,7 @@ def A209.N4 : NormB (Entity) :=
     --| 주체: 보험회사 (제4조에 따른 허가를 받아 보험업을 경영하는 자)
     subject := fun w x => («보험회사» w x)
     --| 조건: 위반 (행위 e 는 개체 y 에 관한 법규 위반)
-    cond := fun w x => ((∃ auto89 : Entity, ((«제85조의4» w auto89) ∧ («위반» w x auto89))) ∨ (∃ auto90 : Entity, ((«제184조제7항» w auto90) ∧ («위반» w x auto90))) ∨ (∃ auto91 : Entity, ((«제184조의3» w auto91) ∧ («위반» w x auto91))))
+    cond := fun w x => ((∃ auto89 : Entity, ((Quantity.denotes w auto89 (.ref "L001532.A85_4")) ∧ («위반» w x auto89))) ∨ (∃ auto90 : Entity, ((Quantity.denotes w auto90 (.ref "L001532.A184.P7")) ∧ («위반» w x auto90))) ∨ (∃ auto91 : Entity, ((Quantity.denotes w auto91 (.ref "L001532.A184_3")) ∧ («위반» w x auto91))))
     --| 행위: 과태료부과 (x 에게 과태료를 부과한다)
     act := fun w x => («과태료부과» w x) }
 
@@ -9459,7 +9375,7 @@ def A209.N5 : NormB (Entity) :=
     --| 주체: 보험회사 (제4조에 따른 허가를 받아 보험업을 경영하는 자)
     subject := fun w x => («보험회사» w x)
     --| 조건: 위반 (행위 e 는 개체 y 에 관한 법규 위반)
-    cond := fun w x => (∃ auto92 : Entity, ((«제110조의3제2항» w auto92) ∧ («위반» w x auto92)))
+    cond := fun w x => (∃ auto92 : Entity, ((Quantity.denotes w auto92 (.ref "L001532.A110_3.P2")) ∧ («위반» w x auto92)))
     --| 행위: 과태료부과 (x 에게 과태료를 부과한다)
     act := fun w x => («과태료부과» w x) }
 
@@ -9515,7 +9431,8 @@ def A201.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A201.N1 w (x, e, c)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 보험업법 · L001532.A202.I1 · 형벌 (필수, 법원)
 def A202.I1 : SanctionB :=
@@ -9525,7 +9442,8 @@ def A202.I1 : SanctionB :=
     --| 부과 요건: 자본감소결의 (x 는 보험회사인 주식회사가 자본감소를 결의한 사건), 승인받음 (x 가 사건 e 에서 금융위원회 승인을 받음)
     trigger := fun w x => ((«자본감소결의» w x) ∧ ¬ («승인받음/1» w x))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 보험업법 · L001532.A202.I2 · 형벌 (필수, 법원)
 def A202.I2 : SanctionB :=
@@ -9533,9 +9451,10 @@ def A202.I2 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제75조위반 (x 는 국내자산 보유의무를 위반하였다)
-    trigger := fun w x => («제75조위반» w x)
+    trigger := fun w x => («□위반/1.1» (.ref "L001532.A75") w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 보험업법 · L001532.A202.I3 · 형벌 (필수, 법원)
 def A202.I3 : SanctionB :=
@@ -9545,7 +9464,8 @@ def A202.I3 : SanctionB :=
     --| 부과 요건: 금품등제공 (x 가 y 에게 특별이익(금품 등)을 제공하거나 제공을 약속하였다), 수수요구 (y 가 금품 등을 요구하여 수수하였다)
     trigger := fun w x => (∃ y : Entity, ((«금품등제공» w y x) ∨ («수수요구» w x y)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 보험업법 · L001532.A202.I3_2 · 형벌 (필수, 법원)
 def A202.I3_2 : SanctionB :=
@@ -9555,7 +9475,8 @@ def A202.I3_2 : SanctionB :=
     --| 부과 요건: 정보누설사용보관 (x 가 y 정보·자료를 누설하거나 서류전송 외 용도로 사용·보관하였다)
     trigger := fun w x => (∃ y : Entity, («정보누설사용보관» w x y))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 보험업법 · L001532.A202.I4 · 형벌 (필수, 법원)
 def A202.I4 : SanctionB :=
@@ -9565,7 +9486,8 @@ def A202.I4 : SanctionB :=
     --| 부과 요건: 신용공여위반 (x 가 i 를 위반하여 신용공여를 한 사건)
     trigger := fun w x => («신용공여위반/1» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 보험업법 · L001532.A202.I5 · 형벌 (필수, 법원)
 def A202.I5 : SanctionB :=
@@ -9575,7 +9497,8 @@ def A202.I5 : SanctionB :=
     --| 부과 요건: 개인정보누설 (x 가 업무상 알게 된 개인정보 y 를 누설했다)
     trigger := fun w x => («개인정보누설/1» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 보험업법 · L001532.A202.I6 · 형벌 (필수, 법원)
 def A202.I6 : SanctionB :=
@@ -9585,7 +9508,8 @@ def A202.I6 : SanctionB :=
     --| 부과 요건: 보험계리업등록위반 (x 가 등록 없이 보험계리업 또는 손해사정업을 하였다)
     trigger := fun w x => («보험계리업등록위반» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 보험업법 · L001532.A202.I7 · 형벌 (필수, 법원)
 def A202.I7 : SanctionB :=
@@ -9595,7 +9519,8 @@ def A202.I7 : SanctionB :=
     --| 부과 요건: 거짓등록 (x 가 거짓·부정한 방법으로 등록을 하였다)
     trigger := fun w x => («거짓등록» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 보험업법 · L001532.A202.I8 · 형벌 (필수, 법원)
 def A202.I8 : SanctionB :=
@@ -9603,9 +9528,10 @@ def A202.I8 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 보험업법제189조위반 (x 가 업무상 알게 된 보험계약자 등 개인정보를 누설하였다)
-    trigger := fun w x => («보험업법제189조위반» w x)
+    trigger := fun w x => («□위반/1.1» (.ref "L001532.A189") w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 보험업법 · L001532.A204.P1 · 형벌 (필수, 법원)
 def A204.P1 : SanctionB :=
@@ -9633,7 +9559,7 @@ def A209.P1 : SanctionB :=
     --| 주체: 보험회사 (제4조에 따른 허가를 받아 보험업을 경영하는 자)
     subject := fun w x => («보험회사» w x)
     --| 부과 요건: 위반 (행위 e 는 개체 y 에 관한 법규 위반)
-    trigger := fun w x => ((∃ auto93 : Entity, ((«제10조» w auto93) ∧ («위반» w x auto93))) ∨ (∃ auto94 : Entity, ((«제11조» w auto94) ∧ («위반» w x auto94))))
+    trigger := fun w x => ((∃ auto93 : Entity, ((Quantity.denotes w auto93 (.ref "L001532.A10")) ∧ («위반» w x auto93))) ∨ (∃ auto94 : Entity, ((Quantity.denotes w auto94 (.ref "L001532.A11")) ∧ («위반» w x auto94))))
     capOk := fun w x m => (True → m ≤ 100000000)
     violates := [] }
 
@@ -9643,7 +9569,7 @@ def A209.P1.I7_3 : SanctionB :=
     --| 주체: 보험회사 (제4조에 따른 허가를 받아 보험업을 경영하는 자)
     subject := fun w x => («보험회사» w x)
     --| 부과 요건: 위반 (행위 e 는 개체 y 에 관한 법규 위반)
-    trigger := fun w x => (∃ auto95 : Entity, ((«제111조제2항» w auto95) ∧ («위반» w x auto95)))
+    trigger := fun w x => (∃ auto95 : Entity, ((Quantity.denotes w auto95 (.ref "L001532.A111.P2")) ∧ («위반» w x auto95)))
     capOk := fun w x m => (True → m ≤ 100000000)
     violates := [] }
 
@@ -9653,7 +9579,7 @@ def A209.P7.I1 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 위반 (행위 e 는 개체 y 에 관한 법규 위반)
-    trigger := fun w x => (∃ auto96 : Entity, ((«제3조» w auto96) ∧ («위반» w x auto96)))
+    trigger := fun w x => (∃ auto96 : Entity, ((Quantity.denotes w auto96 (.ref "L001532.A3")) ∧ («위반» w x auto96)))
     capOk := fun w x m => (True → m ≤ 10000000)
     violates := [] }
 
@@ -9663,7 +9589,7 @@ def A209.P7.I2 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 위반 (행위 e 는 개체 y 에 관한 법규 위반)
-    trigger := fun w x => (∃ auto97 : Entity, ((«제85조제2항» w auto97) ∧ («위반» w x auto97)))
+    trigger := fun w x => (∃ auto97 : Entity, ((Quantity.denotes w auto97 (.ref "L001532.A85.P2")) ∧ («위반» w x auto97)))
     capOk := fun w x m => (True → m ≤ 10000000)
     violates := [] }
 
@@ -9673,7 +9599,7 @@ def A209.P8 : SanctionB :=
     --| 주체: 유사명칭사용 (x 가 손해사정사 등 유사 명칭을 사용한다)
     subject := fun w x => («유사명칭사용» w x)
     --| 부과 요건: 위반 (행위 e 는 개체 y 에 관한 법규 위반)
-    trigger := fun w x => (∃ auto98 : Entity, ((«제187조의2» w auto98) ∧ («위반» w x auto98)))
+    trigger := fun w x => (∃ auto98 : Entity, ((Quantity.denotes w auto98 (.ref "L001532.A187_2")) ∧ («위반» w x auto98)))
     capOk := fun w x m => (True → m ≤ 5000000)
     violates := [] }
 

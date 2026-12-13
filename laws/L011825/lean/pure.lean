@@ -72,6 +72,9 @@ opaque Hawi : World → Entity → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hyeopui3 : World → Entity → Entity → Entity → Prop
 
+opaque QGosi : Quantity.Value → World → Entity → Prop
+opaque QSeonjeong : Quantity.Value → World → Entity → Prop
+
 opaque Gungonghangijeonsaeop : World → Entity → Prop
 
 opaque Jiwonchegyemaryeon : World → Entity → Prop
@@ -114,8 +117,6 @@ opaque Jiwonwigyeoljeonggosi : World → Entity → Prop
 def Jiwonwigyeoljeonggosi.delegated : Delegated Unit :=
   { src := "L011825.A2.I5", instrument := "대통령령", what := "군 공항 이전사업 지원위원회의 결정 및 국방부장관의 고시" }
 
-opaque Je5hogosi : World → Entity → Prop
-
 opaque Jiwonmokjeok : World → Entity → Entity → Prop
 
 opaque Saeop : World → Entity → Prop
@@ -149,8 +150,6 @@ opaque Gwangyejibangjachidanchejang : World → Entity → Prop
 opaque Seonjeonggyeolgwatongbo : World → Entity → Entity → Prop
 
 opaque Seonjeong : World → Entity → Entity → Prop
-
-opaque Je2hangseonjeong : World → Entity → Prop
 
 opaque Ijeonhubojiseonjeong : World → Entity → Entity → Prop
 
@@ -504,7 +503,7 @@ def Ijeonsaeop : World → Entity → Prop :=
   fun w x => ((Gungonghang w x) ∧ (∃ y : Entity, ((Ijeonbuji w y) ∧ (Ijeondaesang w x y))))
 
 def Ijeonjubyeonjiyeokjibangjachidanche : World → Entity → Prop :=
-  fun w x => ((Sigungu w x) ∧ (Je5hogosi w x))
+  fun w x => ((Sigungu w x) ∧ (QGosi (.ref "L011825.A2.I5") w x))
 
 def Jiwonsaeop : World → Entity → Prop :=
   fun w x => ((Saeop w x) ∧ (∃ r : Entity, ((Ijeonjubyeonjiyeok w r) ∧ (Jiwonmokjeok w x r))))
@@ -563,7 +562,7 @@ def A2.N7 : NormB (Entity) :=
     kind := .declaration
     subject := fun w x => True
     cond := fun w x => True
-    act := fun w x => (∀ x : Entity, ((Ijeonjubyeonjiyeokjibangjachidanche w x) ↔ ((Sigungu w x) ∧ (Je5hogosi w x)))) }
+    act := fun w x => (∀ x : Entity, ((Ijeonjubyeonjiyeokjibangjachidanche w x) ↔ ((Sigungu w x) ∧ (QGosi (.ref "L011825.A2.I5") w x)))) }
 
 def A2.N8 : NormB (Entity) :=
   { src := "L011825.A2.I8"
@@ -597,7 +596,7 @@ def A4.N3 : NormB (Entity × Entity) :=
   { src := "L011825.A4.P3"
     kind := .declaration
     subject := fun w (x, e) => (Gukbangbujanggwan w x)
-    cond := fun w (x, e) => (∃ c : Entity, ((Seonjeong w e c) ∧ (Je2hangseonjeong w x)))
+    cond := fun w (x, e) => (∃ c : Entity, ((Seonjeong w e c) ∧ (QSeonjeong (.ref "L011825.A4.P2") w x)))
     act := fun w (x, e) => (∃ c : Entity, (∃ e1 e2 y : Entity, ((Hyeopui w e1 y) ∧ Sym.Actor w e1 x ∧ Sym.Recipient w e1 y ∧ (Gwangyejibangjachidanchejang w y) ∧ Sym.Object w e1 c ∧ (Seonjeonggyeolgwatongbo w e2 c) ∧ Sym.Actor w e2 x))) }
 
 def A5.N1 : NormB (Entity × Entity × Entity) :=

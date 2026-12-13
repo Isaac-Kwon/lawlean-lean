@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012196
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «감사수행/1» : World → Entity → Prop
 opaque «공개/1» : World → Entity → Prop
 opaque «관련산업/2» : World → Entity → Entity → Prop
@@ -1037,7 +1036,7 @@ def A15.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 재산등록의무자 (x 는 제14조제1항의 재산등록 의무자 (원자력발전공공기관 임원 또는 대통령령 정하는 직원))
     subject := fun w (x, e, y, z, d) => («재산등록의무자» w x)
     --| 조건: 퇴직 (사건 e 는 개체 x 의 퇴직)
-    cond := fun w (x, e, y, z, d) => ((«퇴직» w d x) ∧ Sym.«행위자» w d x ∧ Sym.«대상» w d z ∧ (∃ auto2 : Entity, ((«3년» w auto2) ∧ («기간내» w e d auto2))))
+    cond := fun w (x, e, y, z, d) => ((«퇴직» w d x) ∧ Sym.«행위자» w d x ∧ Sym.«대상» w d z ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 3 })) ∧ («기간내» w e d auto2))))
     --| 행위: 취업 (사건 e 는 개체 x 의 기관 y 에의 취업), 업무밀접관련 (기관 y 가 기관 z 의 업무와 밀접한 관련이 있음)
     act := fun w (x, e, y, z, d) => (∃ e : Entity, ((«취업/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Sym.evaluative2 "업무와 밀접한 관련이 있는" "L012196.A15.P1" w y z))) }
 
@@ -1528,7 +1527,8 @@ def A30.P1 : SanctionB :=
     --| 부과 요건: 위조변조 (사건 e 는 x 가 문서 d 를 위조 또는 변조하는 행위), 공급물품증명문서 (x 는 원자력발전사업자등에 공급하는 물품등의 성능을 증명하는 문서)
     trigger := fun w x => (∀ x : Entity, (∃ e d : Entity, (((«위조변조/3» w e x d) ∧ («공급물품증명문서» w d)) → True)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 원전비리 방지를 위한 원자력발전사업자등의 관리ㆍ감독에 관한 법률 · L012196.A30.P2.I1 · 형벌 (필수, 법원)
 def A30.P2.I1 : SanctionB :=
@@ -1538,7 +1538,8 @@ def A30.P2.I1 : SanctionB :=
     --| 부과 요건: 원자력발전공공기관임직원 (x 는 원자력발전공공기관의 임직원)
     trigger := fun w x => (∀ x : Entity, ((«원자력발전공공기관임직원» w x) → True))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 원전비리 방지를 위한 원자력발전사업자등의 관리ㆍ감독에 관한 법률 · L012196.A30.P2.I2 · 형벌 (필수, 법원)
 def A30.P2.I2 : SanctionB :=
@@ -1548,7 +1549,8 @@ def A30.P2.I2 : SanctionB :=
     --| 부과 요건: 협력업체임직원 (x 는 협력업체의 임직원)
     trigger := fun w x => (∀ x : Entity, ((«협력업체임직원» w x) → True))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 원전비리 방지를 위한 원자력발전사업자등의 관리ㆍ감독에 관한 법률 · L012196.A29 · 간주 «공무원»
 def A29 : Deeming :=

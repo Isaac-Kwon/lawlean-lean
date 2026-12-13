@@ -7,16 +7,7 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001870
 open Lawlean Lawlean.Sym
 
-opaque «10년» : World → Entity → Prop
 opaque «1상표1출원» : World → Entity → Prop
-opaque «30일이내» : World → Entity → Prop
-opaque «3개월» : World → Entity → Prop
-opaque «3년경과» : World → Entity → Entity → Prop
-opaque «3일이내» : World → Entity → Prop
-opaque «40조1항1호» : World → Entity → Prop
-opaque «40조2항4호» : World → Entity → Prop
-opaque «41조1항2호의2» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «각하/2» : World → Entity → Entity → Prop
 opaque «각하결정/1» : World → Entity → Prop
 opaque «각하재판» : World → Entity → Prop
@@ -43,7 +34,6 @@ opaque «공유통상사용권설정/1» : World → Entity → Prop
 opaque «관계사항» : World → Entity → Entity → Prop
 opaque «국가기관» : World → Entity → Prop
 opaque «국제등록명의인/1» : World → Entity → Prop
-opaque «국제등록일후10년/1» : World → Entity → Prop
 opaque «국제사무국납부/1» : World → Entity → Prop
 opaque «국제출원/2» : World → Entity → Entity → Prop
 opaque «국제출원서» : World → Entity → Prop
@@ -52,10 +42,8 @@ opaque «권리자» : World → Entity → Entity → Prop
 opaque «귀속» : World → Entity → Entity → Prop
 opaque «기각재판» : World → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기간6개월이내» : World → Entity → Prop
 opaque «기간내/1» : World → Entity → Prop
 opaque «기간내/3» : World → Entity → Entity → Entity → Prop
-opaque «기간만료후2개월내» : World → Entity → Prop
 opaque «기간정함/2» : World → Entity → Entity → Prop
 opaque «기재» : World → Entity → Prop
 opaque «기한내취하» : World → Entity → Prop
@@ -239,23 +227,7 @@ opaque «전용통상사용권등록/1» : World → Entity → Prop
 opaque «전환등록/1» : World → Entity → Prop
 opaque «정본부여/3» : World → Entity → Entity → Entity → Prop
 opaque «정정발급/1» : World → Entity → Prop
-opaque «제108조제1항행위» : World → Entity → Prop
-opaque «제108조제2항행위» : World → Entity → Prop
-opaque «제1항기간적용» : World → Entity → Entity → Prop
-opaque «제1항상표사용권자» : World → Entity → Prop
-opaque «제1항업무효과적수행필요» : World → Entity → Prop
-opaque «제1항제1호요건» : World → Entity → Entity → Prop
-opaque «제23조각호해당자» : World → Entity → Prop
-opaque «제34조예외등록상표권» : World → Entity → Prop
 opaque «제3자» : World → Entity → Prop
-opaque «제3항기간적용» : World → Entity → Entity → Prop
-opaque «제48조제3항» : World → Entity → Prop
-opaque «제54조» : World → Entity → Prop
-opaque «제54조해당/1» : World → Entity → Prop
-opaque «제55조» : World → Entity → Prop
-opaque «제57조» : World → Entity → Prop
-opaque «제60조_제67조» : World → Entity → Prop
-opaque «제72조적용배제/1» : World → Entity → Prop
 opaque «제거청구/1» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제기» : World → Entity → Prop
@@ -361,6 +333,50 @@ opaque «회부/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «회수/1» : World → Entity → Prop
 opaque «회피/1» : World → Entity → Prop
 opaque «효력발생/1» : World → Entity → Prop
+
+opaque «□_□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□각호해당자» : Quantity.Value → World → Entity → Prop
+opaque «□거절결정» : Quantity.Value → World → Entity → Prop
+opaque «□규정적용» : Quantity.Value → World → Entity → Prop
+opaque «□기간적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□등심판» : Quantity.Value → World → Entity → Prop
+opaque «□상표사용권자» : Quantity.Value → World → Entity → Prop
+opaque «□업무효과적수행필요» : Quantity.Value → World → Entity → Prop
+opaque «□에따른소» : Quantity.Value → World → Entity → Prop
+opaque «□예외등록상표권» : Quantity.Value → World → Entity → Prop
+opaque «□외처분» : Quantity.Value → World → Entity → Prop
+opaque «□요건» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□요건충족» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□위반행위» : Quantity.Value → World → Entity → Prop
+opaque «□의2» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□적용배제» : Quantity.Value → World → Entity → Prop
+opaque «□준비서면열람등» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□청구» : Quantity.Value → World → Entity → Prop
+opaque «□청구/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+opaque «거절이유□» : Quantity.Value → World → Entity → Prop
+opaque «공고일후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «국제등록일후□» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간만료후□» : Quantity.Value → World → Entity → Prop
+opaque «기간만료후□절차속행» : Quantity.Value → World → Entity → Entity → Prop
+opaque «만료후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «만료후□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «상표등록일로부터□경과» : Quantity.Value → World → Entity → Prop
+opaque «제출기한만료후□» : Quantity.Value → World → Entity → Prop
+opaque «존속기간만료전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «존속기간만료후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «출원공고후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «취소사유소멸로부터□경과» : Quantity.Value → World → Entity → Prop
+opaque «통지후□경과» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제3호취소사유» : World → Entity → Prop
+
+opaque «제4호제6호사유» : World → Entity → Prop
 
 opaque «보호» : World → Entity → Entity → Prop
 
@@ -641,8 +657,6 @@ opaque «보정기간내보정» : World → Entity → Entity → Prop
 opaque «절차무효처분» : World → Entity → Entity → Prop
 
 opaque «사유소멸일» : World → Entity → Entity → Prop
-
-opaque «만료후1년경과» : World → Entity → Entity → Prop
 
 opaque «무효처분취소» : World → Entity → Entity → Prop
 
@@ -942,10 +956,6 @@ opaque «거절이유사항심판» : World → Entity → Entity → Prop
 
 opaque «이의신청사항보정» : World → Entity → Entity → Prop
 
-opaque «제40조제2항해당» : World → Entity → Prop
-
-opaque «제40조제2항해당아님인정» : World → Entity → Prop
-
 opaque «설정등록간주» : World → Entity → Entity → Prop
 
 opaque «보정» : World → Entity → Prop
@@ -1007,8 +1017,6 @@ opaque «우선권주장» : World → Entity → Entity → Prop
 opaque «취하» : World → Entity → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Prop
-
-opaque «제46조우선권» : World → Entity → Prop
 
 opaque «분할기초출원» : World → Entity → Prop
 
@@ -1182,8 +1190,6 @@ opaque «총리령기간» : World → Entity → Prop
 def «총리령기간».delegated : Delegated Unit :=
   { src := "", instrument := "총리령", what := "의견서 제출 기간" }
 
-opaque «제출기한만료후2개월» : World → Entity → Prop
-
 opaque «미제출» : World → Entity → Entity → Prop
 
 opaque «송달» : World → Entity → Prop
@@ -1232,8 +1238,6 @@ opaque «상표공보게재» : World → Entity → Entity → Prop
 
 opaque «열람가능» : World → Entity → Entity → Prop
 
-opaque «출원공고후30일» : World → Entity → Entity → Prop
-
 opaque «피해자» : World → Entity → Entity → Prop
 
 opaque «경고» : World → Entity → Entity → Prop
@@ -1269,8 +1273,6 @@ opaque «기간내» : World → Entity → Entity → Prop
 opaque «처음부터무효» : World → Entity → Prop
 
 opaque «출원공고결정취소» : World → Entity → Prop
-
-opaque «공고일후30일이내» : World → Entity → Entity → Prop
 
 opaque «이의신청가능» : World → Entity → Entity → Prop
 
@@ -1338,8 +1340,6 @@ opaque «이의신청병존» : World → Entity → Prop
 
 opaque «이의신청결정생략» : World → Entity → Prop
 
-opaque «제1항거절결정» : World → Entity → Prop
-
 opaque «이의신청인송달» : World → Entity → Entity → Prop
 
 opaque «상표등록결정» : World → Entity → Entity → Prop
@@ -1347,8 +1347,6 @@ opaque «상표등록결정» : World → Entity → Entity → Prop
 opaque «명백거절이유발견» : World → Entity → Prop
 
 opaque «상표등록결정취소» : World → Entity → Entity → Prop
-
-opaque «거절이유38조1항» : World → Entity → Prop
 
 opaque «설정등록됨» : World → Entity → Prop
 
@@ -1526,21 +1524,13 @@ opaque «상표등록료보전명령» : World → Entity → Entity → Prop
 
 opaque «보전기간내미보전» : World → Entity → Entity → Prop
 
-opaque «제77조해당» : World → Entity → Entity → Prop
-
 opaque «존속기간갱신등록신청서» : World → Entity → Prop
-
-opaque «존속기간만료전1년이내» : World → Entity → Entity → Prop
-
-opaque «존속기간만료후6개월이내» : World → Entity → Entity → Prop
 
 opaque «갱신신청안함» : World → Entity → Entity → Prop
 
 opaque «총리령사항» : World → Entity → Prop
 def «총리령사항».delegated : Delegated Unit :=
   { src := "L001870.A84.P4", instrument := "총리령", what := "존속기간갱신등록신청에 필요한 사항" }
-
-opaque «제84조제2항기간내» : World → Entity → Prop
 
 opaque «원등록효력종료» : World → Entity → Prop
 
@@ -1556,13 +1546,9 @@ opaque «만료일» : World → Entity → Entity → Prop
 
 opaque «추가지정상품» : World → Entity → Entity → Prop
 
-opaque «제54조해당» : World → Entity → Entity → Prop
-
 opaque «추가등록출원인아님» : World → Entity → Entity → Prop
 
 opaque «등록소멸등» : World → Entity → Entity → Prop
-
-opaque «기간만료후2개월내절차속행» : World → Entity → Entity → Prop
 
 opaque «지정상품별구체거절근거» : World → Entity → Entity → Entity → Prop
 
@@ -1614,8 +1600,6 @@ opaque «공유통상사용권설정» : World → Entity → Entity → Prop
 
 opaque «업무표장권양도» : World → Entity → Entity → Prop
 
-opaque «제34조제1항예외등록상표권» : World → Entity → Prop
-
 opaque «표장관련업무» : World → Entity → Entity → Prop
 
 opaque «질권설정대상» : World → Entity → Prop
@@ -1655,10 +1639,6 @@ opaque «명칭표시» : World → Entity → Entity → Prop
 opaque «이전» : World → Entity → Entity → Prop
 
 opaque «통상사용권» : World → Entity → Prop
-
-opaque «제93조2항규정» : World → Entity → Prop
-
-opaque «제93조3항규정» : World → Entity → Prop
 
 opaque «혼동» : World → Entity → Prop
 
@@ -1768,8 +1748,6 @@ opaque «제거청구» : World → Entity → Entity → Prop
 
 opaque «필요조치청구» : World → Entity → Entity → Prop
 
-opaque «제1항청구» : World → Entity → Prop
-
 opaque «본소제기» : World → Entity → Prop
 
 opaque «공소제기» : World → Entity → Prop
@@ -1799,8 +1777,6 @@ opaque «고의침해» : World → Entity → Entity → Prop
 opaque «청구변경» : World → Entity → Entity → Entity → Prop
 
 opaque «변론종결전» : World → Entity → Entity → Prop
-
-opaque «제109조청구» : World → Entity → Entity → Prop
 
 opaque «등록상표임표시» : World → Entity → Entity → Prop
 
@@ -1892,15 +1868,11 @@ opaque «취지» : World → Entity → Prop
 
 opaque «등록상표사유» : World → Entity → Prop
 
-opaque «제3호취소사유» : World → Entity → Prop
-
 opaque «취소면» : World → Entity → Entity → Prop
 
 opaque «정당사용증명» : World → Entity → Entity → Prop
 
 opaque «사유해소» : World → Entity → Prop
-
-opaque «제4호제6호사유» : World → Entity → Prop
 
 opaque «취소결정확정» : World → Entity → Prop
 
@@ -1911,8 +1883,6 @@ opaque «전용통상사용권자» : World → Entity → Prop
 opaque «취소» : World → Entity → Prop
 
 opaque «취소심판청구» : World → Entity → Entity → Prop
-
-opaque «제119조위반행위» : World → Entity → Prop
 
 opaque «등록» : World → Entity → Prop
 
@@ -1929,10 +1899,6 @@ opaque «상표권자» : World → Entity → Prop
 opaque «권리범위확인심판» : World → Entity → Prop
 
 opaque «지정상품복수» : World → Entity → Prop
-
-opaque «상표등록일로부터5년경과» : World → Entity → Prop
-
-opaque «취소사유소멸로부터3년경과» : World → Entity → Prop
 
 opaque «무효사유» : World → Entity → Entity → Prop
 
@@ -2130,10 +2096,6 @@ def «긴급사유».delegated : Delegated Unit :=
   { src := "L001870.A139", instrument := "대통령령", what := "심판절차 중지의 예외가 되는 긴급한 사유" }
 
 opaque «회피» : World → Entity → Entity → Prop
-
-opaque «제134조해당» : World → Entity → Prop
-
-opaque «제136조해당» : World → Entity → Prop
 
 opaque «허가» : World → Entity → Entity → Prop
 
@@ -2411,10 +2373,6 @@ opaque «피고» : World → Entity → Entity → Prop
 
 opaque «피고지정» : World → Entity → Entity → Prop
 
-opaque «제162조제1항에따른소» : World → Entity → Prop
-
-opaque «제117조제1항등심판» : World → Entity → Prop
-
 opaque «청구인피청구인» : World → Entity → Entity → Prop
 
 opaque «재판» : World → Entity → Prop
@@ -2479,8 +2437,6 @@ opaque «사후지정신청» : World → Entity → Entity → Prop
 
 opaque «사후지정범위» : World → Entity → Entity → Prop
 
-opaque «제1항요건충족» : World → Entity → Prop
-
 opaque «총리령정함» : World → Entity → Prop
 def «총리령정함».delegated : Delegated Unit :=
   { src := "L001870.A172.P1", instrument := "총리령", what := "사후지정 신청의 방법·절차" }
@@ -2506,8 +2462,6 @@ def «필요사항».delegated : Delegated Unit :=
   { src := "L001870.A175.P2", instrument := "총리령", what := "수수료, 그 납부방법 및 납부기간 등에 관하여 필요한 사항" }
 
 opaque «수수료미납» : World → Entity → Entity → Prop
-
-opaque «제175조해당» : World → Entity → Prop
 
 opaque «지정기간내» : World → Entity → Entity → Prop
 
@@ -2567,8 +2521,6 @@ opaque «우선권인정» : World → Entity → Entity → Prop
 
 opaque «취소소멸» : World → Entity → Entity → Prop
 
-opaque «제119조취소사유» : World → Entity → Prop
-
 opaque «취소심결확정» : World → Entity → Prop
 
 opaque «취소심판청구후소멸» : World → Entity → Entity → Prop
@@ -2599,19 +2551,13 @@ opaque «국제등록명의변경» : World → Entity → Entity → Prop
 
 opaque «보정적용» : World → Entity → Entity → Prop
 
-opaque «제40조1항보정» : World → Entity → Prop
-
 opaque «거절이유통지» : World → Entity → Entity → Prop
 
 opaque «지정상품한정» : World → Entity → Entity → Prop
 
-opaque «제44조규정적용» : World → Entity → Prop
-
 opaque «적용배제» : World → Entity → Entity → Prop
 
 opaque «분할출원» : World → Entity → Prop
-
-opaque «제45조제4항적용» : World → Entity → Prop
 
 opaque «국제상표등록출원인» : World → Entity → Prop
 
@@ -2619,19 +2565,11 @@ opaque «파리협약우선권주장» : World → Entity → Entity → Prop
 
 opaque «우선권주장효력상실» : World → Entity → Prop
 
-opaque «제46조제4항적용» : World → Entity → Prop
-
-opaque «제46조제5항적용» : World → Entity → Prop
-
 opaque «출원취지서면» : World → Entity → Prop
-
-opaque «제53조2항적용배제» : World → Entity → Prop
 
 opaque «거절이유통지적용» : World → Entity → Prop
 
 opaque «국제사무국경유» : World → Entity → Entity → Prop
-
-opaque «제55조제3항적용» : World → Entity → Prop
 
 opaque «국제출원적용» : World → Entity → Prop
 
@@ -2641,17 +2579,7 @@ opaque «상표등록출원사본» : World → Entity → Prop
 
 opaque «거절이유발견불가» : World → Entity → Prop
 
-opaque «제68조적용» : World → Entity → Entity → Prop
-
-opaque «제59조적용» : World → Entity → Prop
-
-opaque «제68조의2적용» : World → Entity → Prop
-
 opaque «재심사청구대상» : World → Entity → Entity → Prop
-
-opaque «제55조의2적용» : World → Entity → Prop
-
-opaque «제69조제2항적용» : World → Entity → Prop
 
 opaque «상표등록여부결정문구확장» : World → Entity → Prop
 
@@ -2662,8 +2590,6 @@ opaque «개별수수료» : World → Entity → Prop
 opaque «국제사무국납부» : World → Entity → Entity → Prop
 
 opaque «존속기간갱신» : World → Entity → Prop
-
-opaque «제72조적용배제» : World → Entity → Entity → Prop
 
 opaque «개별수수료사항» : World → Entity → Prop
 def «개별수수료사항».delegated : Delegated Unit :=
@@ -2685,25 +2611,11 @@ opaque «국제상표등록출원적용» : World → Entity → Prop
 
 opaque «상표등록결정있음» : World → Entity → Prop
 
-opaque «제82조2항해당» : World → Entity → Prop
-
 opaque «갱신» : World → Entity → Entity → Prop
 
 opaque «갱신된것으로본다» : World → Entity → Prop
 
-opaque «국제등록일후10년» : World → Entity → Entity → Prop
-
-opaque «제86조적용» : World → Entity → Prop
-
-opaque «제87조적용» : World → Entity → Prop
-
-opaque «제88조2항적용» : World → Entity → Prop
-
 opaque «적용» : World → Entity → Entity → Prop
-
-opaque «제96조제1항제1호» : World → Entity → Prop
-
-opaque «제96조제2항» : World → Entity → Prop
 
 opaque «질권객체» : World → Entity → Prop
 
@@ -2718,10 +2630,6 @@ opaque «소멸범위» : World → Entity → Entity → Entity → Prop
 opaque «취하효과발생» : World → Entity → Entity → Prop
 
 opaque «국제상표등록부소멸일» : World → Entity → Entity → Prop
-
-opaque «제102조1항적용» : World → Entity → Prop
-
-opaque «제103조적용» : World → Entity → Prop
 
 opaque «무효심판적용» : World → Entity → Prop
 
@@ -2819,8 +2727,6 @@ opaque «지정상품이탈» : World → Entity → Entity → Prop
 
 opaque «비상표권자신청» : World → Entity → Entity → Prop
 
-opaque «제209조3항위반» : World → Entity → Prop
-
 opaque «무효심결» : World → Entity → Entity → Prop
 
 opaque «열람허가신청» : World → Entity → Entity → Prop
@@ -2903,8 +2809,6 @@ opaque «다른법률불복» : World → Entity → Entity → Prop
 
 opaque «이법불복불가처분» : World → Entity → Prop
 
-opaque «제1항외처분» : World → Entity → Prop
-
 opaque «행정심판법적용» : World → Entity → Entity → Prop
 
 opaque «행정소송법적용» : World → Entity → Entity → Prop
@@ -2922,8 +2826,6 @@ opaque «신청서기» : World → Entity → Prop
 opaque «명시사항» : World → Entity → Entity → Prop
 
 opaque «결정서» : World → Entity → Prop
-
-opaque «제1호준비서면열람등» : World → Entity → Entity → Prop
 
 opaque «소송기록» : World → Entity → Entity → Prop
 
@@ -3647,7 +3549,7 @@ def A18.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 행위: 무효처분취소 (사건 e 가 무효처분을 취소하는 처분이다)
     act := fun w (x, i, e, a, k) => ((«무효처분취소» w e a) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a)
     --| 면제: 만료후1년경과 (지정기간 만료일부터 1년이 지났다)
-    exempt := fun w (x, i, e, a, k) => («만료후1년경과» w x i) }
+    exempt := fun w (x, i, e, a, k) => («만료후□경과» (.period { years := 1 }) w x i) }
 
 --| 상표법 · L001870.A18.P3 · 규범 N3 (obligation)
 --| 송달은 행정절차법 L001362.A14 의 송달로 보이나 암묵정의 확인 필요
@@ -3673,7 +3575,7 @@ def A19.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 절차보완 (e 는 개체 y 에 관한 지키지 못한 절차를 추후 보완하는 사건)
     act := fun w (x, d, a, e) => (∃ p : Entity, ((«절차보완» w p x) ∧ Sym.«행위자» w p x))
     --| 면제: 만료후1년경과 (지정기간 만료일부터 1년이 지났다)
-    exempt := fun w (x, d, a, e) => (∃ d2 : Entity, («만료후1년경과» w d d2)) }
+    exempt := fun w (x, d, a, e) => (∃ d2 : Entity, («만료후□경과» (.period { years := 1 }) w d d2)) }
 
 --| 상표법 · L001870.A20 · 규범 N1 (declaration)
 --| 상표권 또는 상표에 관한 권리의 승계 관계를 조건으로 한 자동 효과
@@ -3731,7 +3633,7 @@ def A24.N1 : NormB (Entity) :=
   { src := "L001870.A24.P1"
     kind := .permission
     --| 주체: -
-    subject := fun w x => («제23조각호해당자» w x)
+    subject := fun w x => («□각호해당자» (.ref "L001870.A23") w x)
     --| 조건: 중단절차 (x 는 지식재산처 또는 특허심판원에 계속 중이다가 제22조 사유로 중단된 절차)
     cond := fun w x => («중단절차» w x)
     --| 행위: 수계신청 (x 는 중단된 절차에 관한 수계신청)
@@ -4422,7 +4324,7 @@ def A45.N5 : NormB (Entity × Entity) :=
     --| 조건: 분할출원취하가능 (x 는 제3항에 따라 우선권 주장을 한 것으로 보는 분할출원), 우선권주장 (출원 x 에서 우선권 주장 y 가 이루어졌다)
     cond := fun w (x, w') => ((«분할출원취하가능» w x) ∧ («우선권주장» w w' x))
     --| 행위: 취하 (사건 e 에서 우선권 주장 y 의 전부 또는 일부가 취하된다), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, w') => (∃ e : Entity, ((«취하/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e w' ∧ (∃ auto24 : Entity, ((«30일이내» w auto24) ∧ («기한» w e auto24))))) }
+    act := fun w (x, w') => (∃ e : Entity, ((«취하/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e w' ∧ (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.bound .le (.period { days := 30 }))) ∧ («기한» w e auto24))))) }
 
 --| 상표법 · L001870.A46.P1 · 규범 N2 (declaration)
 --| 대한민국 국민 역방향 출원에도 같음
@@ -4658,7 +4560,7 @@ def A51.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지식재산처장 (x 는 지식재산처장)
     subject := fun w (x, y, z) => («지식재산처장» w x)
     --| 조건: -
-    cond := fun w (x, y, z) => («제1항업무효과적수행필요» w x)
+    cond := fun w (x, y, z) => («□업무효과적수행필요» (.ref "L001870.A51.P1") w x)
     --| 행위: 전담기관대행 (사건 e 에서 지식재산처장 x 가 전담기관 y 로 하여금 업무 z 를 대행하게 함), 전담기관 (x 는 대통령령으로 정하는 전담기관), 전문기관관리평가업무 (x 는 전문기관 업무에 대한 관리 및 평가에 관한 업무)
     act := fun w (x, y, z) => (∃ e : Entity, ((«전담기관대행/4» w e x y z) ∧ («전담기관» w y) ∧ («전문기관관리평가업무» w z))) }
 
@@ -4708,7 +4610,7 @@ def A52.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 전문기관 (x 는 제51조 상표전문기관), 등록기준부적합 (x 는 제51조제6항 등록기준에 적합하지 아니하게 된 전문기관)
     cond := fun w (x, f, p) => ((«전문기관» w f) ∧ («등록기준부적합» w f))
     --| 행위: 전문기관등록취소 (x 는 상표전문기관의 등록을 취소하는 처분), 업무정지 (x 에 대해 업무정지 y 를 명함)
-    act := fun w (x, f, p) => (∃ e : Entity, (((«전문기관등록취소» w e) ∨ (∃ p : Entity, ((«업무정지» w p f) ∧ («기간6개월이내» w p)))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f)) }
+    act := fun w (x, f, p) => (∃ e : Entity, (((«전문기관등록취소» w e) ∨ (∃ p : Entity, ((«업무정지» w p f) ∧ («기간□» (.bound .le (.period { months := 6 })) w p)))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f)) }
 
 --| 상표법 · L001870.A52.P2 · 규범 N3 (obligation)
 --| 제1항 처분 시 청문 의무
@@ -4801,7 +4703,7 @@ def A55.N5 : NormB (Entity × Entity) :=
     --| 주체: 출원인 (x 는 출원 i 의 출원인)
     subject := fun w (x, i) => («출원인/1» w x)
     --| 조건: 미제출 (x 는 기간 내 의견서를 제출하지 못함), 제출기한만료후2개월 (x 는 제1항 후단 기간 만료일부터 2개월 내)
-    cond := fun w (x, i) => ((«미제출/1» w x) ∧ («제출기한만료후2개월» w x))
+    cond := fun w (x, i) => ((«미제출/1» w x) ∧ («제출기한만료후□» (.period { months := 2 }) w x))
     --| 행위: 제출 (e 는 의견서를 기간 내에 제출하는 행위), 의견서 (x 는 거절이유에 대한 의견서)
     act := fun w (x, i) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto31 : Entity, ((«의견서» w auto31) ∧ Sym.«대상» w e auto31)))) }
 
@@ -4898,7 +4800,7 @@ def A57.N4 : NormB (Entity × Entity) :=
     --| 주체: 지식재산처장 (x 는 지식재산처장)
     subject := fun w (x, i) => («지식재산처장» w x)
     --| 조건: 출원공고 (e 는 상표등록출원에 대한 출원공고 사건), 출원공고후30일 (a 는 출원공고일로부터 30일 기간)
-    cond := fun w (x, i) => (∃ a e0 : Entity, ((«출원공고/3» w e0 x i) ∧ («출원공고후30일» w a e0)))
+    cond := fun w (x, i) => (∃ a e0 : Entity, ((«출원공고/3» w e0 x i) ∧ («출원공고후□» (.period { days := 30 }) w a e0)))
     --| 행위: 열람가능 (e 는 일반인이 상표등록출원 서류를 열람할 수 있게 하는 사건)
     act := fun w (x, i) => (∃ e : Entity, («열람가능/3» w e x i)) }
 
@@ -5018,7 +4920,7 @@ def A60.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, s, a) => («누구든지» w x)
     --| 조건: 출원공고있음 (x 에 대해 이미 출원공고가 있는 상태), 공고일후30일이내 (사건 a 가 출원 s 의 출원공고일부터 30일 이내에 이루어졌다)
-    cond := fun w (x, i, s, a) => ((«출원공고있음» w s) ∧ («공고일후30일이내» w a s))
+    cond := fun w (x, i, s, a) => ((«출원공고있음» w s) ∧ («공고일후□» (.bound .le (.period { days := 30 })) w a s))
     --| 행위: 이의신청가능 (x 가 출원 s 에 대해 이의신청을 할 수 있다), 거절이유해당 (이유 i 가 출원 s 에 대한 제54조 또는 제87조제1항 거절이유에 해당한다)
     act := fun w (x, i, s, a) => ((«이의신청가능» w x s) ∧ («거절이유해당» w i s)) }
 
@@ -5274,7 +5176,7 @@ def A67.N2 : NormB (Entity × Entity) :=
     --| 주체: 심사관 (x 는 심사관 (정의어 L001870.A17.P2))
     subject := fun w (x, i) => («심사관» w x)
     --| 조건: 직권거절결정 (사건 e 에서 심사관 x 가 출원 y 에 대해 직권으로 상표등록거절결정을 함), 제1항거절결정 (x 는 제1항에 따라 상표등록거절결정을 한 경우), 이의신청병존 (x 에 대해 이의신청이 있는 상태)
-    cond := fun w (x, i) => (∃ e : Entity, ((«직권거절결정» w e i) ∧ Sym.«행위자» w e x ∧ («제1항거절결정» w e) ∧ («이의신청병존» w i)))
+    cond := fun w (x, i) => (∃ e : Entity, ((«직권거절결정» w e i) ∧ Sym.«행위자» w e x ∧ («□거절결정» (.ref "L001870.A67.P1") w e) ∧ («이의신청병존» w i)))
     --| 행위: 이의신청결정생략 (x 에 대해 이의신청 결정을 하지 않음)
     act := fun w (x, i) => («이의신청결정생략» w i) }
 
@@ -5323,7 +5225,7 @@ def A68_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 상표등록결정취소 (심사관 x 가 상표등록결정 y 를 취소함), 직권재심사 (x 는 제68조의2제1항에 따른 직권 재심사)
     act := fun w (x, i, d) => (∃ e : Entity, ((«상표등록결정취소» w x d) ∧ («직권재심사/2» w x i)))
     --| 면제: 거절이유38조1항 (x 의 거절이유가 제38조제1항에 해당함), 설정등록됨 (x 상표권이 설정등록됨), 출원취하포기 (x 가 출원 y 를 출원 후 1개월 이내에 취하하거나 포기함)
-    exempt := fun w (x, i, d) => (∃ r : Entity, ((«거절이유38조1항» w r) ∨ («설정등록됨» w d) ∨ («출원취하포기/1» w i))) }
+    exempt := fun w (x, i, d) => (∃ r : Entity, ((«거절이유□» (.ref "L001870.A38.P1") w r) ∨ («설정등록됨» w d) ∨ («출원취하포기/1» w i))) }
 
 --| 상표법 · L001870.A68_2.P2 · 규범 N3 (obligation)
 def A68_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -5559,7 +5461,7 @@ def A79.N3 : NormB (Entity × Entity) :=
     --| 조건: 통지수령 (사건 e 는 제2항에 따른 통지를 받은 일)
     cond := fun w (x, e) => (∃ e : Entity, ((«통지수령/1» w e) ∧ Sym.«상대방» w e x))
     --| 행위: 반환청구 (사건 e 는 상표등록료 및 수수료의 반환을 청구하는 행위), 통지후5년경과 (사건 e 로부터 5년이 경과함)
-    act := fun w (x, e) => ¬ (∃ f : Entity, ((«반환청구/1» w f) ∧ Sym.«행위자» w f x ∧ (Sym.evaluative2 "통지를 받은 날부터 5년이 지나면" "L001870.A79.P3" w f e))) }
+    act := fun w (x, e) => ¬ (∃ f : Entity, ((«반환청구/1» w f) ∧ Sym.«행위자» w f x ∧ («통지후□경과» (.period { years := 5 }) w f e))) }
 
 --| 상표법 · L001870.A80.P1.I1 · 규범 N1 (declaration)
 --| 상표원부 갖춤·등록 행위의 목록 항목
@@ -5643,7 +5545,7 @@ def A83.N1 : NormB (Entity × Entity) :=
     --| 조건: 설정등록 (사건 e 로 상표권 설정등록이 됨 (상표등록출원 x 에 대해))
     cond := fun w (x, d) => («설정등록» w d x)
     --| 행위: 존속기간 (기간 y 는 상표권 x 의 존속기간)
-    act := fun w (x, d) => (∃ auto42 : Entity, ((«10년» w auto42) ∧ («존속기간» w x auto42))) }
+    act := fun w (x, d) => (∃ auto42 : Entity, ((Quantity.denotes w auto42 (.period { years := 10 })) ∧ («존속기간» w x auto42))) }
 
 --| 상표법 · L001870.A83.P2 · 규범 N2 (permission)
 --| 갱신은 신청에 의하여 10년씩
@@ -5655,7 +5557,7 @@ def A83.N2 : NormB (Entity × Entity) :=
     --| 조건: 존속기간갱신등록신청 (x 는 존속기간갱신등록신청)
     cond := fun w (x, e) => («존속기간갱신등록신청/2» w e x)
     --| 행위: 존속기간갱신등록 (e 는 상표권 x 의 존속기간갱신등록), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, e) => ((«존속기간갱신등록» w e x) ∧ (∃ auto43 : Entity, ((«10년» w auto43) ∧ («기간» w auto43)))) }
+    act := fun w (x, e) => ((«존속기간갱신등록» w e x) ∧ (∃ auto43 : Entity, ((Quantity.denotes w auto43 (.period { years := 10 })) ∧ («기간» w auto43)))) }
 
 --| 상표법 · L001870.A83.P3 · 규범 N3 (constitutive)
 --| 설정등록일 또는 존속기간갱신등록일부터 5년이 지나면 소멸. 제3호의 해당기간 내 미납은 제77조제1항 단서 등 면제 여지 있음
@@ -5665,9 +5567,9 @@ def A83.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 상표권 (x 는 상표권)
     subject := fun w (x, d, e) => («상표권» w x)
     --| 조건: 상표등록료미납 (x 가 납부기간 내 상표등록료 일부를 내지 아니함 (i: 사건)), 상표등록료보전명령 (e 는 지식재산처장이 x 에게 상표등록료 보전을 명한 사건), 보전기간내미보전 (e 는 x 가 보전기간 내에 보전하지 아니한 사건), 제77조해당 (x 가 제77조제1항 각 호에 해당하는 사건)
-    cond := fun w (x, d, e) => ((«상표등록료미납» w e x) ∨ ((«상표등록료보전명령» w e x) ∧ («보전기간내미보전» w e x)) ∨ ((«제77조해당» w e x) ∧ («상표등록료미납» w e x)))
+    cond := fun w (x, d, e) => ((«상표등록료미납» w e x) ∨ ((«상표등록료보전명령» w e x) ∧ («보전기간내미보전» w e x)) ∨ ((«□해당» (.ref "L001870.A77") w e x) ∧ («상표등록료미납» w e x)))
     --| 행위: 상표권소멸 (x 상표권이 소멸되었다), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, d, e) => ((«상표권소멸/2» w e x) ∧ (∃ auto44 : Entity, ((«5년» w auto44) ∧ («기간/2» w d auto44))) ∧ («경과» w d x))
+    act := fun w (x, d, e) => ((«상표권소멸/2» w e x) ∧ (∃ auto44 : Entity, ((Quantity.denotes w auto44 (.period { years := 5 })) ∧ («기간/2» w d auto44))) ∧ («경과» w d x))
     --| 면제: 상표등록료미납 (x 가 납부기간 내 상표등록료 일부를 내지 아니함 (i: 사건))
     exempt := fun w (x, d, e) => ¬ («상표등록료미납» w e x) }
 
@@ -5729,9 +5631,9 @@ def A84.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 존속기간갱신등록신청서 (x 는 존속기간갱신등록신청서)
     cond := fun w (x, e, a) => («존속기간갱신등록신청서» w a)
     --| 행위: 제출 (e 는 의견서를 기간 내에 제출하는 행위), 존속기간만료전1년이내 (사건 e 가 상표권 x 의 존속기간 만료 전 1년 이내에 이루어짐), 상표권 (x 는 상표권)
-    act := fun w (x, e, a) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (∃ auto53 : Entity, ((«상표권» w auto53) ∧ («존속기간만료전1년이내» w e auto53)))))
+    act := fun w (x, e, a) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (∃ auto53 : Entity, ((«상표권» w auto53) ∧ («존속기간만료전□» (.bound .le (.period { years := 1 })) w e auto53)))))
     --| 면제: 존속기간만료후6개월이내 (사건 e 가 상표권 x 의 존속기간 만료 후 6개월 이내에 이루어짐)
-    exempt := fun w (x, e, a) => (∃ e2 b : Entity, ((«존속기간만료후6개월이내» w e2 b) ∧ Sym.«행위자» w e2 x)) }
+    exempt := fun w (x, e, a) => (∃ e2 b : Entity, ((«존속기간만료후□» (.bound .le (.period { months := 6 })) w e2 b) ∧ Sym.«행위자» w e2 x)) }
 
 --| 상표법 · L001870.A85.P2 · 규범 N2 (declaration)
 def A85.N2 : NormB (Entity) :=
@@ -5811,7 +5713,7 @@ def A87.N1 : NormB (Entity × Entity) :=
     --| 주체: 심사관 (x 는 심사관 (정의어 L001870.A17.P2))
     subject := fun w (x, i) => («심사관» w x)
     --| 조건: 지정상품추가등록출원 (x 는 지정상품추가등록출원), 제54조해당 (출원 i 가 제54조 각 호의 어느 하나에 해당함), 추가등록출원인아님 (x 가 출원 i 의 추가등록출원인이 해당 상표권자 또는 출원인이 아님), 등록소멸등 (등록상표 또는 상표등록출원 i 가 소멸·포기·취하·무효·거절결정확정 상태에 이름)
-    cond := fun w (x, i) => ((«지정상품추가등록출원» w i) ∧ ((«제54조해당/1» w i) ∨ («추가등록출원인아님» w x i) ∨ («등록소멸등/1» w i)))
+    cond := fun w (x, i) => ((«지정상품추가등록출원» w i) ∧ ((«□해당/1.1» (.ref "L001870.A54") w i) ∨ («추가등록출원인아님» w x i) ∨ («등록소멸등/1» w i)))
     --| 행위: 지정상품추가등록거절결정 (x 는 지정상품추가등록출원에 대한 거절결정)
     act := fun w (x, i) => (∃ e : Entity, ((«지정상품추가등록거절결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -5823,7 +5725,7 @@ def A87.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 심사관 (x 는 심사관 (정의어 L001870.A17.P2))
     subject := fun w (x, i, p) => («심사관» w x)
     --| 조건: 지정상품추가등록출원 (x 는 지정상품추가등록출원), 지정상품 (x 는 상표권의 지정상품), 제54조해당 (출원 i 가 제54조 각 호의 어느 하나에 해당함), 추가등록출원인아님 (x 가 출원 i 의 추가등록출원인이 해당 상표권자 또는 출원인이 아님)
-    cond := fun w (x, i, p) => ((«지정상품추가등록출원» w i) ∧ («지정상품/2» w p i) ∧ ((«제54조해당» w i p) ∨ («추가등록출원인아님» w x i)))
+    cond := fun w (x, i, p) => ((«지정상품추가등록출원» w i) ∧ («지정상품/2» w p i) ∧ ((«□해당» (.ref "L001870.A54") w i p) ∨ («추가등록출원인아님» w x i)))
     --| 행위: 지정상품추가등록거절결정 (x 는 지정상품추가등록출원에 대한 거절결정)
     act := fun w (x, i, p) => (∃ e : Entity, ((«지정상품추가등록거절결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p)) }
 
@@ -5858,7 +5760,7 @@ def A87.N5 : NormB (Entity) :=
     --| 주체: 출원인 (x 는 출원 i 의 출원인)
     subject := fun w x => («출원인/1» w x)
     --| 조건: 의견서제출 (사건 e 로 개체 x 가 의견서를 제출함)
-    cond := fun w x => (∃ e : Entity, ((«의견서제출/1» w e) ∧ Sym.«행위자» w e x ∧ («기간만료후2개월내» w e)))
+    cond := fun w x => (∃ e : Entity, ((«의견서제출/1» w e) ∧ Sym.«행위자» w e x ∧ («기간만료후□» (.bound .le (.period { months := 2 })) w e)))
     --| 행위: -
     act := fun w x => True }
 
@@ -5869,7 +5771,7 @@ def A87.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 출원인 (x 는 출원 i 의 출원인)
     subject := fun w (x, i, c) => («출원인/1» w x)
     --| 조건: 미제출 (x 는 기간 내 의견서를 제출하지 못함), 기간만료후2개월내절차속행 (출원인 x 가 기간 만료일부터 2개월 이내에 절차 속행을 신청함)
-    cond := fun w (x, i, c) => ((«미제출» w x i) ∧ («기간만료후2개월내절차속행» w x i))
+    cond := fun w (x, i, c) => ((«미제출» w x i) ∧ («기간만료후□절차속행» (.bound .le (.period { months := 2 })) w x i))
     --| 행위: 의견서제출 (사건 e 로 개체 x 가 의견서를 제출함)
     act := fun w (x, i, c) => (∃ e : Entity, ((«의견서제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) }
 
@@ -6052,7 +5954,7 @@ def A93.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 상표권자 (x 는 상표권자)
     subject := fun w (x, i, e) => («상표권자» w x)
     --| 조건: -
-    cond := fun w (x, i, e) => ((«제34조예외등록상표권» w i) ∧ («보유» w x i))
+    cond := fun w (x, i, e) => ((«□예외등록상표권» (.ref "L001870.A34") w i) ∧ («보유» w x i))
     --| 행위: 이전 (사건 e 는 권리 x 를 이전하는 행위)
     act := fun w (x, i, e) => ¬ (∃ e : Entity, ((«이전/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 표장관련업무 (사건 e 가 상표 y 의 명칭·약칭·표장과 관련된 업무에 해당함), 업무와함께양도 (출원 x 를 업무 y 와 함께 양도하는 사건 e)
@@ -6305,7 +6207,7 @@ def A99.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 승계자 (x 는 y 의 지위를 승계한 자)
     subject := fun w (x, y, c) => ((«자기성명상호사용» w x y) ∧ («승계자» w x y))
     --| 조건: -
-    cond := fun w (x, y, c) => ((«자기성명상호사용» w x y) ∧ («제1항제1호요건» w x y))
+    cond := fun w (x, y, c) => ((«자기성명상호사용» w x y) ∧ («□요건» (.ref "L001870.A99.P1.I1") w x y))
     --| 행위: 계속사용 (x 가 상표 y 를 상품에 계속 사용함)
     act := fun w (x, y, c) => («계속사용» w x y) }
 
@@ -6317,7 +6219,7 @@ def A99.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 상표권자 (x 는 상표권자), 전용사용권자 (x 는 해당 상표권의 전용사용권자 또는 상표 권리 등록자)
     subject := fun w (x, y, s) => ((«상표권자» w x) ∨ («전용사용권자» w x))
     --| 조건: -
-    cond := fun w (x, y, s) => («제1항상표사용권자» w y)
+    cond := fun w (x, y, s) => («□상표사용권자» (.ref "L001870.A99.P1") w y)
     --| 행위: 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 출처혼동방지표시 (출처의 오인이나 혼동을 방지하는 데 필요한 표시)
     act := fun w (x, y, s) => (∃ e : Entity, ((«청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto67 : Entity, ((OT.evaluative "출처의 오인이나 혼동을 방지하는 데 필요한 표시" "L001870.A99.P3" w auto67) ∧ Sym.«내용» w e auto67)))) }
 
@@ -6534,7 +6436,7 @@ def A107.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 상표권자 (x 는 상표권자), 전용사용권자 (x 는 해당 상표권의 전용사용권자 또는 상표 권리 등록자)
     subject := fun w (x, c, e) => ((«상표권자» w x) ∨ («전용사용권자» w x))
     --| 조건: 제1항청구 (x 가 제1항에 따른 청구를 함)
-    cond := fun w (x, c, e) => («제1항청구» w x)
+    cond := fun w (x, c, e) => («□청구» (.ref "L001870.A107.P1") w x)
     --| 행위: 폐기청구 (e 는 침해행위를 조성한 물건 c 의 폐기를 청구하는 사건), 제거청구 (e 는 침해행위에 제공된 설비의 제거를 청구하는 사건), 필요조치청구 (e 는 그 밖에 필요한 조치를 청구하는 사건)
     act := fun w (x, c, e) => (∃ e : Entity, (((«폐기청구» w e c) ∧ Sym.«행위자» w e x) ∨ ((«제거청구/1» w e) ∧ Sym.«행위자» w e x) ∨ ((«필요조치청구/1» w e) ∧ Sym.«행위자» w e x))) }
 
@@ -6608,7 +6510,7 @@ def A111.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 상표권자 (x 는 상표권자), 전용사용권자 (x 는 해당 상표권의 전용사용권자 또는 상표 권리 등록자)
     subject := fun w (x, i, j, a) => ((«상표권자» w x) ∨ («전용사용권자» w x))
     --| 조건: 제109조청구 (x 가 제109조에 따라 침해 y 에 대해 손해배상을 청구함), 상표권침해고의과실 (행위자 x 가 상표권 또는 전용사용권 y 를 고의 또는 과실로 침해함), 변론종결전 (사건 a 가 변론 종결 이전에 이루어짐 (시점 b))
-    cond := fun w (x, i, j, a) => ((«제109조청구» w x i) ∧ («상표권침해고의과실» w x i) ∧ («변론종결전/1» w a))
+    cond := fun w (x, i, j, a) => ((«□청구/1.2» (.ref "L001870.A109") w x i) ∧ («상표권침해고의과실» w x i) ∧ («변론종결전/1» w a))
     --| 행위: 청구변경 (x 가 사건 y 의 청구를 청구 z (제1항) 으로 변경함)
     act := fun w (x, i, j, a) => («청구변경» w x j i) }
 
@@ -6660,7 +6562,7 @@ def A115.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 보정각하결정 (x 는 제42조제1항에 따른 보정각하결정)
     subject := fun w (x, d, t, p) => ((«보정각하결정» w d) ∧ («결정받음» w x d))
     --| 조건: 불복 (e 는 결정에 대한 불복), 결정등본송달 (x 가 결정 d 의 등본을 송달받음), 송달일 (날짜 t 는 결정 d 의 등본을 송달받은 날), 기간내 (e 는 제57조제3항 기간 안에 이루어짐), 심판 (x 는 심판)
-    cond := fun w (x, d, t, p) => (∃ u : Entity, ((«불복/2» w x d) ∧ («결정등본송달» w x d) ∧ («송달일» w t d) ∧ (∃ auto69 : Entity, ((«3개월» w auto69) ∧ («기간내/3» w t u auto69))) ∧ («심판» w p)))
+    cond := fun w (x, d, t, p) => (∃ u : Entity, ((«불복/2» w x d) ∧ («결정등본송달» w x d) ∧ («송달일» w t d) ∧ (∃ auto69 : Entity, ((Quantity.denotes w auto69 (.period { months := 3 })) ∧ («기간내/3» w t u auto69))) ∧ («심판» w p)))
     --| 행위: 심판청구 (x 는 심판청구)
     act := fun w (x, d, t, p) => (∃ e : Entity, ((«심판청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ Sym.«내용» w e d)) }
 
@@ -6814,7 +6716,7 @@ def A120.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 전용사용권자 (x 는 해당 상표권의 전용사용권자 또는 상표 권리 등록자), 통상사용권자 (x 는 통상사용권을 설정받은 자)
     subject := fun w (x, e, r) => ((«전용사용권자» w x) ∨ («통상사용권자» w x))
     --| 조건: 제119조위반행위 (x 가 지정상품에 등록상표를 사용하여 품질 오인 또는 혼동을 일으킨 행위), 등록 (x 는 전용사용권 또는 통상사용권 등록)
-    cond := fun w (x, e, r) => ((«제119조위반행위» w x) ∧ («등록» w r) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r)
+    cond := fun w (x, e, r) => ((«□위반행위» (.ref "L001870.A119") w x) ∧ («등록» w r) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r)
     --| 행위: 청구 (x 는 청구 (청구취지·청구원인으로 특정))
     act := fun w (x, e, r) => (∃ e : Entity, ((«청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r)) }
 
@@ -6902,7 +6804,7 @@ def A122.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 무효심판청구 (사건 k 에 대해 제117조제1항 무효심판이 청구되어 있다)
     act := fun w (x, c, e) => ((«무효심판청구» w e c) ∧ Sym.«행위자» w e x)
     --| 면제: 상표등록일로부터5년경과 (x 의 상표등록일부터 5년이 지났다)
-    exempt := fun w (x, c, e) => ¬ («상표등록일로부터5년경과» w c) }
+    exempt := fun w (x, c, e) => ¬ («상표등록일로부터□경과» (.period { years := 5 }) w c) }
 
 --| 상표법 · L001870.A122.P2 · 규범 N2 (prohibition)
 --| 제122조제2항: 취소사유 소멸 후 3년 경과 시 취소심판 청구 금지
@@ -6916,7 +6818,7 @@ def A122.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 취소심판청구 (x 가 등록 e 의 취소심판을 청구할 수 있는 자격 (사건 대신 개체 쌍))
     act := fun w (x, c, e) => ((«취소심판청구» w e c) ∧ Sym.«행위자» w e x)
     --| 면제: 취소사유소멸로부터3년경과 (x 의 취소사유에 해당하는 사실이 없어진 날부터 3년이 지났다)
-    exempt := fun w (x, c, e) => ¬ («취소사유소멸로부터3년경과» w c) }
+    exempt := fun w (x, c, e) => ¬ («취소사유소멸로부터□경과» (.period { years := 3 }) w c) }
 
 --| 상표법 · L001870.A123.P1 · 규범 N1 (declaration)
 --| 준용 목록(제41·42·45·55·57~68·87②③·210②③조)은 준용대상 인스턴스로 열거됨
@@ -6940,7 +6842,7 @@ def A123.N2 : NormB (Entity) :=
     --| 조건: 상표등록거절결정심판 (x 는 제54조에 따른 상표등록거절결정에 대한 심판), 지정상품추가등록출원 (x 는 지정상품추가등록출원), 출원공고있음 (x 에 대해 이미 출원공고가 있는 상태)
     cond := fun w x => ((«상표등록거절결정심판» w x) ∧ («지정상품추가등록출원» w x) ∧ («출원공고있음» w x))
     --| 행위: 준용적용 (규정 r 을 대상 x 에 준용하여 적용함)
-    act := fun w x => ¬ (∃ b : Entity, ((«제57조» w b) ∧ («준용적용» w b x))) }
+    act := fun w x => ¬ (∃ b : Entity, ((Quantity.denotes w b (.ref "L001870.A57")) ∧ («준용적용» w b x))) }
 
 --| 상표법 · L001870.A124.P1 · 규범 N1 (permission)
 --| 2인 이상이면 각자 또는 공동으로 청구할 수 있음
@@ -7265,7 +7167,7 @@ def A127.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 수용불가 (직권보정 사항을 받아들일 수 없음), 통지 (사건 e 는 취지 c 를 상대방에게 통지하는 행위)
     cond := fun w (y, k, x) => ((OT.evaluative "받아들일 수 없으면" "L001870.A127.P5" w k) ∧ (∃ e : Entity, ((«통지/3» w e x y) ∧ Sym.«대상» w e k)))
     --| 행위: 제출 (e 는 의견서를 기간 내에 제출하는 행위), 의견서 (x 는 거절이유에 대한 의견서), 7일이내 (사건 a 부터 사건 e 까지 7일 이내)
-    act := fun w (y, k, x) => (∃ a : Entity, (∃ e c : Entity, ((«제출» w e y) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c ∧ («의견서» w c) ∧ (Sym.timely "7일 이내에" "L001870.A127.P5" w a e)))) }
+    act := fun w (y, k, x) => (∃ a : Entity, (∃ e c : Entity, ((«제출» w e y) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c ∧ («의견서» w c) ∧ (Quantity.span .le ({ days := 7 }) w a e)))) }
 
 --| 상표법 · L001870.A128 · 규범 N1 (permission)
 --| 제133조제1항 의 답변기회 부여를 생략할 수 있음(에도 불구하고). 주체 '심결' 기관은 원문에 명시되지 않아 심판장으로 가정함
@@ -7483,7 +7385,7 @@ def A137.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제척기피원인 (r 는 제척 또는 기피의 원인), 신청일 (사건 a 는 신청한 날 (기준 시점))
     cond := fun w (r, e, a) => ((«제척기피원인» w r) ∧ («신청일» w a r))
     --| 행위: 소명 (사건 e 로 원인 r 이 소명됨), 지체없이 (지체 없이), 기간 (x 는 기간 (시점에서 시점까지)), 기간내 (e 는 제57조제3항 기간 안에 이루어짐)
-    act := fun w (r, e, a) => (∃ e2 : Entity, ((«소명/1» w e2) ∧ Sym.«대상» w e2 r ∧ (Sym.evaluative2 "지체 없이" "L001870.A96.P2" w a e2) ∧ (∃ n : Entity, ((«기간» w n) ∧ («기간내/3» w a e2 n) ∧ («3일이내» w n))))) }
+    act := fun w (r, e, a) => (∃ e2 : Entity, ((«소명/1» w e2) ∧ Sym.«대상» w e2 r ∧ (Sym.evaluative2 "지체 없이" "L001870.A96.P2" w a e2) ∧ (∃ n : Entity, ((«기간» w n) ∧ («기간내/3» w a e2 n) ∧ (Quantity.denotes w n (.bound .le (.period { days := 3 }))))))) }
 
 --| 상표법 · L001870.A138.P1 · 규범 N1 (obligation)
 --| '심판으로'가 심판관 주체인지 기관 주체인지 원문상 불명확; 주체는 심판관으로 임시 지정
@@ -7556,7 +7458,7 @@ def A140.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 심판관 (x 는 심판관 (L001870.A24.P3 정의))
     subject := fun w (x, k, b) => («심판관» w x)
     --| 조건: 제134조해당 (x 가 제134조(심판관의 제척) 에 해당하는 사유가 있다), 제136조해당 (x 가 제136조(심판관의 기피) 에 해당하는 사유가 있다), 사건 (x 는 소송·수사 사건), 특허심판원장 (x 는 특허심판원장), 허가 (e 는 특허심판원장 b 가 심판관 x 에게 준 허가)
-    cond := fun w (x, k, b) => (((«제134조해당» w x) ∨ («제136조해당» w x)) ∧ («사건» w k) ∧ («특허심판원장» w b) ∧ (∃ e : Entity, ((«허가/1» w e) ∧ Sym.«행위자» w e b ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e k)))
+    cond := fun w (x, k, b) => (((«□해당/1.1» (.ref "L001870.A134") w x) ∨ («□해당/1.1» (.ref "L001870.A136") w x)) ∧ («사건» w k) ∧ («특허심판원장» w b) ∧ (∃ e : Entity, ((«허가/1» w e) ∧ Sym.«행위자» w e b ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e k)))
     --| 행위: 회피 (x 는 사건 y 의 회피)
     act := fun w (x, k, b) => (∃ e : Entity, ((«회피/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -8197,7 +8099,7 @@ def A159.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, k, e) => («당사자/1» w x)
     --| 조건: 심결확정 (사건 k 의 심결이 확정되었다), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, k, e) => ((«심결확정» w k) ∧ (∃ a : Entity, ((«기간» w a) ∧ («3년경과» w k e))))
+    cond := fun w (x, k, e) => ((«심결확정» w k) ∧ (∃ a : Entity, ((«기간» w a) ∧ (Quantity.span .ge ({ years := 3 }) w k e))))
     --| 행위: 재심청구 (사건 e 는 재심청구 행위이고 그 대상은 심결 y)
     act := fun w (x, k, e) => (∃ e2 : Entity, («재심청구/3» w e2 x k)) }
 
@@ -8210,7 +8112,7 @@ def A159.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 확정심결저촉 (재심 i 는 해당 심결 이전 확정심결에 저촉되는 사유)
     cond := fun w (x, i, k) => («확정심결저촉» w i k)
     --| 행위: -
-    act := fun w (x, i, k) => ¬ ((«제1항기간적용» w x i) ∧ («제3항기간적용» w x i)) }
+    act := fun w (x, i, k) => ¬ ((«□기간적용» (.ref "L001870.A159.P1") w x i) ∧ («□기간적용» (.ref "L001870.A159.P3") w x i)) }
 
 --| 상표법 · L001870.A160 · 규범 N1 (constitutive)
 --| A160 본문: 효력이 해당 행위에 미치지 아니함 (제한); 호 구분은 조건 식에 함께 반영
@@ -8224,7 +8126,7 @@ def A160.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 상표권효력미침 (상표권의 효력이 행위 e 에 미치지 아니함)
     act := fun w (x, i, e) => («상표권효력미침/1» w e)
     --| 면제: 선의사용 (x 가 사건 e 에서 등록상표 i 와 같은 상표를 그 지정상품과 같은 상품에 선의로 사용함)
-    exempt := fun w (x, i, e) => ¬ ((«선의사용» w e i) ∨ («제108조제1항행위» w e) ∨ («제108조제2항행위» w e)) }
+    exempt := fun w (x, i, e) => ¬ ((«선의사용» w e i) ∨ («□행위» (.ref "L001870.A108.P1") w e) ∨ («□행위» (.ref "L001870.A108.P2") w e)) }
 
 --| 상표법 · L001870.A161 · 규범 N1 (declaration)
 --| 준용: 심판절차규정을 재심절차에 필요한 읽기 변경을 거쳐 적용
@@ -8244,13 +8146,13 @@ def A163.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001870.A163"
     kind := .obligation
     --| 주체: 제162조제1항에따른소 (x 는 제162조제1항에 따른 소)
-    subject := fun w (x, s, f) => («제162조제1항에따른소» w s)
+    subject := fun w (x, s, f) => («□에따른소» (.ref "L001870.A162.P1") w s)
     --| 조건: 제162조제1항에따른소 (x 는 제162조제1항에 따른 소), 지식재산처장 (x 는 지식재산처장)
-    cond := fun w (x, s, f) => ((«제162조제1항에따른소» w s) ∧ («지식재산처장» w f))
+    cond := fun w (x, s, f) => ((«□에따른소» (.ref "L001870.A162.P1") w s) ∧ («지식재산처장» w f))
     --| 행위: 피고지정 (x 가 소 y 의 피고가 됨 (지식재산처장 또는 청구인·피청구인))
     act := fun w (x, s, f) => (∃ e : Entity, ((«제기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ («피고지정» w f s)))
     --| 면제: 제117조제1항등심판 (x 는 제117조제1항·제118조제1항·제119조제1항·제2항·제120조제1항·제121조·제214조제1항에 따른 심판 또는 그 재심)
-    exempt := fun w (x, s, f) => (∃ d : Entity, ((«제117조제1항등심판» w d) ∧ Sym.«대상» w s d)) }
+    exempt := fun w (x, s, f) => (∃ d : Entity, ((«□등심판» (.ref "L001870.A117.P1") w d) ∧ Sym.«대상» w s d)) }
 
 --| 상표법 · L001870.A164.P1 · 규범 N1 (obligation)
 --| 상대방 y 는 특허심판원장으로 ∃ y. 특허심판원장(y) 결속 필요
@@ -8401,7 +8303,7 @@ def A172.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국제등록명의인 (x 는 출원 i 의 국제등록명의인)
     subject := fun w (x, g, a) => («국제등록명의인/1» w x)
     --| 조건: 제1항요건충족 (사건 a 에서 제1항을 적용하는 경우의 조건이 성립함), 지정상품 (x 는 상표권의 지정상품)
-    cond := fun w (x, g, a) => ((«제1항요건충족» w a) ∧ («지정상품» w g) ∧ Sym.«행위자» w a x)
+    cond := fun w (x, g, a) => ((«□요건충족» (.ref "L001870.A172.P1") w a) ∧ («지정상품» w g) ∧ Sym.«행위자» w a x)
     --| 행위: 사후지정 (x 는 출원 i 에 대해 사후지정된 국가), 사후지정범위 (사건 e 의 사후지정 범위가 지정상품 g 의 전부 또는 일부임)
     act := fun w (x, g, a) => (∃ e : Entity, ((«사후지정» w e x) ∧ Sym.«행위자» w e x ∧ («사후지정범위» w e g))) }
 
@@ -8472,7 +8374,7 @@ def A176.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지식재산처장 (x 는 지식재산처장)
     subject := fun w (x, i, e) => («지식재산처장» w x)
     --| 조건: 제175조해당 (x 는 제175조제1항 각 호 중 하나에 해당하는 자), 수수료미납 (x 는 개체 i 에 대해 수수료를 내지 않은 자)
-    cond := fun w (x, i, e) => ((«제175조해당» w i) ∧ («수수료미납» w i x))
+    cond := fun w (x, i, e) => ((«□해당/1.1» (.ref "L001870.A175") w i) ∧ («수수료미납» w i x))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 보정기간 (사건 e 에서 정해진 기간 c), 보정명령 (사건 e 는 기관 x 가 절차 k 에 대해 보정을 명하는 행위 (기간 a 를 정함))
     act := fun w (x, i, e) => (∃ g : Entity, ((«기간» w g) ∧ («보정기간» w e g) ∧ («보정명령/2» w e i) ∧ Sym.«행위자» w e x)) }
 
@@ -8614,7 +8516,7 @@ def A184.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 적용 (규정 r 을 개체 x 에 적용함)
-    act := fun w x => ¬ (∃ auto90 : Entity, ((«제48조제3항» w auto90) ∧ («적용» w auto90 x))) }
+    act := fun w x => ¬ (∃ auto90 : Entity, ((Quantity.denotes w auto90 (.ref "L001870.A48.P3")) ∧ («적용» w auto90 x))) }
 
 --| 상표법 · L001870.A185.P2 · 규범 N2 (constitutive)
 --| 적용하지 아니한다 — 적용 배제
@@ -8626,7 +8528,7 @@ def A185.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w i => True
     --| 행위: 보정적용 (조항 k 가 국제상표등록출원 i 에 적용되는 상태)
-    act := fun w i => (¬ (∃ auto91 : Entity, ((«40조1항1호» w auto91) ∧ («보정적용» w auto91 i))) ∧ ¬ (∃ auto92 : Entity, ((«40조2항4호» w auto92) ∧ («보정적용» w auto92 i))) ∧ ¬ (∃ auto93 : Entity, ((«41조1항2호의2» w auto93) ∧ («보정적용» w auto93 i)))) }
+    act := fun w i => (¬ (∃ auto91 : Entity, ((Quantity.denotes w auto91 (.ref "L001870.A40.P1.I1")) ∧ («보정적용» w auto91 i))) ∧ ¬ (∃ auto92 : Entity, ((Quantity.denotes w auto92 (.ref "L001870.A40.P2.I4")) ∧ («보정적용» w auto92 i))) ∧ ¬ (∃ auto93 : Entity, ((«□의2» (.ref "L001870.A41.P1.I2") w auto93) ∧ («보정적용» w auto93 i)))) }
 
 --| 상표법 · L001870.A186 · 규범 N1 (constitutive)
 --| 국제상표등록출원에 대해 제44조제1항부터 제7항까지의 규정을 적용하지 아니한다는 효력 규정
@@ -8636,7 +8538,7 @@ def A186.N1 : NormB (Entity × Entity) :=
     --| 주체: 국제상표등록출원 (제1항에 따라 상표등록출원으로 보는 국제출원)
     subject := fun w (x, r) => («국제상표등록출원» w x)
     --| 조건: 제44조규정적용 (r 은 제44조제1항부터 제7항까지의 규정이다)
-    cond := fun w (x, r) => («제44조규정적용» w r)
+    cond := fun w (x, r) => («□규정적용» (.ref "L001870.A44") w r)
     --| 행위: 적용 (규정 r 을 개체 x 에 적용함)
     act := fun w (x, r) => ¬ («적용» w r x) }
 
@@ -8650,7 +8552,7 @@ def A187.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제45조제4항적용 (x 에 제45조제4항이 적용된다)
-    act := fun w x => ¬ («제45조제4항적용» w x) }
+    act := fun w x => ¬ («□적용» (.ref "L001870.A45.P4") w x) }
 
 --| 상표법 · L001870.A188 · 규범 N1 (constitutive)
 --| 파리협약에 따른 우선권 주장 사건 e 에 한해 제46조제4항·제5항의 적용을 배제함(적용하지 아니한다 = 배제 효과)
@@ -8662,7 +8564,7 @@ def A188.N1 : NormB (Entity × Entity) :=
     --| 조건: 파리협약우선권주장 (x 가 사건 e 에서 파리협약에 따른 우선권을 주장한다)
     cond := fun w (x, e) => (∃ e : Entity, («파리협약우선권주장» w x e))
     --| 행위: 제46조제4항적용 (제46조제4항의 서류 제출 의무 규정), 제46조제5항적용 (제46조제5항의 효력 상실 규정)
-    act := fun w (x, e) => (¬ («제46조제4항적용» w x) ∧ ¬ («제46조제5항적용» w x)) }
+    act := fun w (x, e) => (¬ («□적용» (.ref "L001870.A46.P4") w x) ∧ ¬ («□적용» (.ref "L001870.A46.P5") w x)) }
 
 --| 상표법 · L001870.A189.P1 · 규범 N1 (declaration)
 --| 제47조제2항 적용 시 기간 문구의 읽기 변경(상표등록출원서·30일 → 서면·총리령 기간)
@@ -8685,7 +8587,7 @@ def A189.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w i => True
     --| 행위: 제53조2항적용배제 (x 에 제53조제2항이 적용되지 아니함)
-    act := fun w i => («제53조2항적용배제» w i) }
+    act := fun w i => («□적용배제» (.ref "L001870.A53.P2") w i) }
 
 --| 상표법 · L001870.A193.P2 · 규범 N2 (constitutive)
 def A193.N2 : NormB (Entity) :=
@@ -8696,7 +8598,7 @@ def A193.N2 : NormB (Entity) :=
     --| 조건: 국제상표등록출원 (제1항에 따라 상표등록출원으로 보는 국제출원)
     cond := fun w i => («국제상표등록출원» w i)
     --| 행위: 제59조적용 (제59조를 출원 i 에 적용함)
-    act := fun w i => ¬ («제59조적용» w i) }
+    act := fun w i => ¬ («□적용» (.ref "L001870.A59") w i) }
 
 --| 상표법 · L001870.A193.P3 · 규범 N3 (constitutive)
 def A193.N3 : NormB (Entity) :=
@@ -8707,7 +8609,7 @@ def A193.N3 : NormB (Entity) :=
     --| 조건: 국제상표등록출원 (제1항에 따라 상표등록출원으로 보는 국제출원)
     cond := fun w i => («국제상표등록출원» w i)
     --| 행위: 제68조의2적용 (제68조의2를 출원 i 에 적용함)
-    act := fun w i => ¬ («제68조의2적용» w i) }
+    act := fun w i => ¬ («□적용» (.ref "L001870.A68_2") w i) }
 
 --| 상표법 · L001870.A193_2 · 규범 N1 (constitutive)
 --| 제55조의2 의 적용을 배제하는 특례 규정
@@ -8719,7 +8621,7 @@ def A193_2.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제55조의2적용 (제55조의2 가 적용된다)
-    act := fun w x => ¬ («제55조의2적용» w x) }
+    act := fun w x => ¬ («□적용» (.ref "L001870.A55_2") w x) }
 
 --| 상표법 · L001870.A193_3 · 규범 N1 (declaration)
 --| deeming 이지만 읽기 변경을 선언하는 규칙이므로 declaration 으로 표기; 제54조 참조는 괄호 단서로 문구에 포함됨
@@ -8729,7 +8631,7 @@ def A193_3.N1 : NormB (Entity) :=
     --| 주체: -
     subject := fun w c => True
     --| 조건: 국제상표등록출원 (제1항에 따라 상표등록출원으로 보는 국제출원), 제69조제2항적용 (c 에 제69조제2항을 적용하는 조건)
-    cond := fun w c => ((«국제상표등록출원» w c) ∧ («제69조제2항적용» w c))
+    cond := fun w c => ((«국제상표등록출원» w c) ∧ («□적용» (.ref "L001870.A69.P2") w c))
     --| 행위: 상표등록여부결정문구확장 (c 의 '상표등록여부결정' 문구가 제54조 후단 제외 괄호를 포함하는 것으로 읽힘), 출원인송달경유 (c 의 '출원인에게' 문구가 국제사무국을 통하는 것으로 읽힘)
     act := fun w c => ((«상표등록여부결정문구확장» w c) ∧ («출원인송달경유» w c)) }
 
@@ -8754,7 +8656,7 @@ def A194.N3 : NormB (Entity) :=
     --| 조건: 국제상표출원 (국제상표등록출원을 하려는 자), 국제등록기초상표권 (x 는 국제등록기초상표권)
     cond := fun w y => (∃ z : Entity, ((«국제상표출원» w z) ∨ («국제등록기초상표권» w z)))
     --| 행위: 제72조적용배제 (개체 y 에 대해 제72조부터 제77조까지의 규정이 적용되지 않음)
-    act := fun w y => (∀ y : Entity, («제72조적용배제/1» w y)) }
+    act := fun w y => (∀ y : Entity, («□적용배제» (.ref "L001870.A72") w y)) }
 
 --| 상표법 · L001870.A196.P2 · 규범 N2 (declaration)
 --| 선언적 규정: 상태 변동은 국제상표등록부 기재에 따른다는 취지
@@ -8778,7 +8680,7 @@ def A197.N1 : NormB (Entity) :=
     --| 조건: 국제상표등록출원적용 (국제상표등록출원 x 에 제82조제2항 각 호 외의 부분이 적용되는 경우)
     cond := fun w x => («국제상표등록출원적용» w x)
     --| 행위: 제82조2항해당 (제82조제2항 각 호 중 하나에 해당하는 경우), 상표등록결정있음 (상표등록결정이 있는 경우)
-    act := fun w x => ((«제82조2항해당» w x) → («상표등록결정있음» w x)) }
+    act := fun w x => ((«□해당/1.1» (.ref "L001870.A82.P2") w x) → («상표등록결정있음» w x)) }
 
 --| 상표법 · L001870.A198.P1 · 규범 N1 (constitutive)
 --| 존속기간의 시작과 끝을 정하는 구성적 규정
@@ -8790,7 +8692,7 @@ def A198.N1 : NormB (Entity × Entity) :=
     --| 조건: 설정등록 (사건 e 로 상표권 설정등록이 됨 (상표등록출원 x 에 대해))
     cond := fun w (x, e) => («설정등록» w e x)
     --| 행위: 존속기간 (기간 y 는 상표권 x 의 존속기간), 국제등록일후10년 (기간 y 는 설정등록일부터 국제등록일 후 10년이 되는 날까지의 기간이다)
-    act := fun w (x, e) => (∃ auto94 : Entity, ((«국제등록일후10년/1» w auto94) ∧ («존속기간» w x auto94))) }
+    act := fun w (x, e) => (∃ auto94 : Entity, ((«국제등록일후□» (.period { years := 10 }) w auto94) ∧ («존속기간» w x auto94))) }
 
 --| 상표법 · L001870.A198.P2 · 규범 N2 (permission)
 --| 10년씩 갱신 가능
@@ -8814,7 +8716,7 @@ def A199.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제86조적용 (x 에 대해 지정상품추가등록출원 조항(제86조)이 적용된다), 제87조적용 (x 에 대해 지정상품추가등록거절결정 조항(제87조)이 적용된다), 제88조2항적용 (x 에 대해 제88조제2항 준용 조항이 적용된다)
-    act := fun w x => (¬ («제86조적용» w x) ∧ ¬ («제87조적용» w x) ∧ ¬ («제88조2항적용» w x)) }
+    act := fun w x => (¬ («□적용» (.ref "L001870.A86") w x) ∧ ¬ («□적용» (.ref "L001870.A87") w x) ∧ ¬ («□적용» (.ref "L001870.A88.P2") w x)) }
 
 --| 상표법 · L001870.A201.P1 · 규범 N1 (constitutive)
 --| 조건의 이전·변경·포기·소멸·갱신은 등록을 전제로 한 효력발생 요건 (효력발생 조건)
@@ -8840,7 +8742,7 @@ def A201.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 적용 (규정 r 을 개체 x 에 적용함), 제96조제1항제1호 (r 은 제96조제1항제1호 규정)
-    act := fun w x => ¬ (∃ auto95 : Entity, ((«제96조제1항제1호» w auto95) ∧ («적용» w auto95 x)))
+    act := fun w x => ¬ (∃ auto95 : Entity, ((Quantity.denotes w auto95 (.ref "L001870.A96.P1.I1")) ∧ («적용» w auto95 x)))
     --| 면제: 처분제한 (x 는 처분의 제한)
     exempt := fun w x => («처분제한» w x) }
 
@@ -8866,7 +8768,7 @@ def A203.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제102조1항적용 (x 에 대해 제102조제1항(상표권 포기 시 동의 요건)이 적용된다)
-    act := fun w x => ¬ («제102조1항적용» w x) }
+    act := fun w x => ¬ («□적용» (.ref "L001870.A102.P1") w x) }
 
 --| 상표법 · L001870.A204 · 규범 N1 (constitutive)
 --| '적용하지 아니한다'는 자동 배제 효과(constitutive)이며 제118조·제214조를 국제등록기초상표권에 대해 배제하는 특칙이다. 조문 자체가 'x 에 대해' 범위를 명시하므로 x 는 국제등록기초상표권으로 한정한다.
@@ -8926,7 +8828,7 @@ def A207.N1 : NormB (Entity × Entity) :=
     --| 조건: 설정등록재출원 (x 는 제197조에 따라 설정등록되었던 등록상표에 관한 상표등록출원), 본인출원 (x 는 재출원의 대상이 된 본인의 상표등록출원)
     cond := fun w (x, y) => ((«설정등록재출원» w y) ∧ («본인출원» w x))
     --| 행위: 조약위반거절 (x 는 제54조제2호 (조약에 위반된 경우) 에 해당하는 상표등록출원), 적용 (규정 r 을 개체 x 에 적용함)
-    act := fun w (x, y) => (¬ («조약위반거절» w x) ∧ ¬ (∃ auto98 : Entity, ((«제54조» w auto98) ∧ («적용» w auto98 x))) ∧ ¬ (∃ auto99 : Entity, ((«제55조» w auto99) ∧ («적용» w auto99 x))) ∧ ¬ (∃ auto100 : Entity, ((«제57조» w auto100) ∧ («적용» w auto100 x))) ∧ ¬ (∃ auto101 : Entity, ((«제60조_제67조» w auto101) ∧ («적용» w auto101 x))))
+    act := fun w (x, y) => (¬ («조약위반거절» w x) ∧ ¬ (∃ auto98 : Entity, ((Quantity.denotes w auto98 (.ref "L001870.A54")) ∧ («적용» w auto98 x))) ∧ ¬ (∃ auto99 : Entity, ((Quantity.denotes w auto99 (.ref "L001870.A55")) ∧ («적용» w auto99 x))) ∧ ¬ (∃ auto100 : Entity, ((Quantity.denotes w auto100 (.ref "L001870.A57")) ∧ («적용» w auto100 x))) ∧ ¬ (∃ auto101 : Entity, ((«□_□» (.ref "L001870.A60") (.ref "L001870.A67") w auto101) ∧ («적용» w auto101 x))))
     --| 면제: 조약위반거절 (x 는 제54조제2호 (조약에 위반된 경우) 에 해당하는 상표등록출원)
     exempt := fun w (x, y) => («조약위반거절» w x) }
 
@@ -9020,7 +8922,7 @@ def A210.N4 : NormB (Entity × Entity) :=
     --| 조건: 의견서제출기간, 의견서제출 (사건 e 로 개체 x 가 의견서를 제출함)
     cond := fun w (x, k) => (∃ e : Entity, ((«의견서제출기간» w e) ∧ ¬ («의견서제출» w e k)))
     --| 행위: 절차속행신청 (x 가 상품분류전환등록 절차 속행을 신청함), 만료후2개월이내 (그 기간이 만료된 후 2개월 이내)
-    act := fun w (x, k) => (∃ e : Entity, ((«절차속행신청» w x k) ∧ (Sym.timely "그 기간이 만료된 후 2개월 이내" "L001870.A210.P3" w e k))) }
+    act := fun w (x, k) => (∃ e : Entity, ((«절차속행신청» w x k) ∧ («만료후□» (.bound .le (.period { months := 2 })) w e k))) }
 
 --| 상표법 · L001870.A210.P3 · 규범 N5 (permission)
 def A210.N5 : NormB (Entity × Entity) :=
@@ -9092,7 +8994,7 @@ def A214.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 이해관계인 (x 는 이해관계인), 심사관 (x 는 심사관 (정의어 L001870.A17.P2))
     subject := fun w (x, c, k) => ((«이해관계인» w x) ∨ («심사관» w x))
     --| 조건: 상품분류전환등록 (x 는 상품분류전환등록), 등록상표 (x 는 등록상표: 상표등록을 받은 상표), 지정상품이탈 (상품분류전환등록 c 가 등록상표 k 의 지정상품이 아닌 상품으로 된다), 지정범위실질확장 (지정상품의 범위가 실질적으로 확장된 경우), 비상표권자신청 (상품분류전환등록 c 가 상표권자가 아닌 자의 신청으로 이루어졌다), 제209조3항위반 (x 가 제209조제3항에 위반된다)
-    cond := fun w (x, c, k) => ((«상품분류전환등록» w k) ∧ («등록상표» w c) ∧ ((«지정상품이탈» w k c) ∨ (Sym.evaluative2 "지정상품의 범위가 실질적으로 확장된 경우" "L001870.A214.P1.I1" w k c) ∨ («비상표권자신청» w k c) ∨ («제209조3항위반» w k)))
+    cond := fun w (x, c, k) => ((«상품분류전환등록» w k) ∧ («등록상표» w c) ∧ ((«지정상품이탈» w k c) ∨ (Sym.evaluative2 "지정상품의 범위가 실질적으로 확장된 경우" "L001870.A214.P1.I1" w k c) ∨ («비상표권자신청» w k c) ∨ («□위반» (.ref "L001870.A209.P3") w k)))
     --| 행위: 무효심판청구 (사건 k 에 대해 제117조제1항 무효심판이 청구되어 있다)
     act := fun w (x, c, k) => (∃ e : Entity, ((«무효심판청구» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -9293,7 +9195,7 @@ def A226.N3 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 제1항외처분 (x 는 제1항에 따른 처분 외의 처분)
-    cond := fun w x => («제1항외처분» w x)
+    cond := fun w x => («□외처분» (.ref "L001870.A226.P1") w x)
     --| 행위: 행정심판법적용 (x 에 대한 불복은 행정심판법에 따른다), 행정소송법적용 (x 에 대한 불복은 행정소송법에 따른다)
     act := fun w x => (∃ e : Entity, ((«행정심판법적용» w e x) ∨ («행정소송법적용» w e x))) }
 
@@ -9309,7 +9211,7 @@ def A227.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 명령 (x 는 명령 (재판장·수명법관 등의 재판))
     act := fun w (x, i, e) => (∃ c : Entity, ((«명령» w c) ∧ Sym.«대상» w c i))
     --| 면제: 당사자 (x 는 계약·소송 등 y 의 당사자), 제1호준비서면열람등 (영업비밀을 준비서면 열람이나 증거조사 외의 방법으로 이미 취득한 상태(단서))
-    exempt := fun w (x, i, e) => (∃ p : Entity, ((«당사자» w p e) ∧ («제1호준비서면열람등» w p i))) }
+    exempt := fun w (x, i, e) => (∃ p : Entity, ((«당사자» w p e) ∧ («□준비서면열람등» (.ref "L001870.A227.P1.I1") w p i))) }
 
 --| 상표법 · L001870.A227.P3 · 규범 N5 (obligation)
 --| 송달 수령자 y 는 비밀유지명령을 받은 자
@@ -9580,7 +9482,8 @@ def A233 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A224.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 상표법 · L001870.A234 · 형벌 (필수, 법원)
 def A234 : SanctionB :=
@@ -9590,7 +9493,8 @@ def A234 : SanctionB :=
     --| 부과 요건: 거짓행위 (x 가 사건 e 에서 거짓이나 그 밖의 부정한 행위를 함), 등록받음 (행위자 x 가 표장 y 에 대해 상표등록을 받을 수 있다 (허용))
     trigger := fun w x => (∃ e : Entity, ((«거짓행위» w x e) ∧ (∃ f : Entity, («등록받음» w f x))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 상표법 · L001870.A235.I1 · 벌금 (필수, 법원)
 def A235.I1 : SanctionB :=
@@ -9741,7 +9645,7 @@ def A201.P3 : Deeming :=
 def A203.P2 : Deeming :=
   { src := "L001870.A203.P2"
     --| 간주 대상: 국제등록기초상표권 (x 는 국제등록기초상표권), 제103조적용 (x 에 대해 제103조(포기의 효과)가 적용된다)
-    who := fun w x => (∀ x : Entity, ((«국제등록기초상표권» w x) → («제103조적용» w x)))
+    who := fun w x => (∀ x : Entity, ((«국제등록기초상표권» w x) → («□적용» (.ref "L001870.A103") w x)))
     scopeUids := ["L001870.A103"] }
 
 --| 상표법 · L001870 · 간주 «처음부터없음»

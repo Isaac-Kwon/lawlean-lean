@@ -28,6 +28,8 @@ opaque «폐기/1» : World → Entity → Prop
 opaque «포함» : World → Entity → Prop
 opaque «필요» : World → Entity → Entity → Prop
 
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «수사» : World → Entity → Prop
@@ -107,8 +109,6 @@ opaque «디엔에이감식시료채취» : World → Entity → Entity → Prop
 opaque «감식시료» : World → Entity → Prop
 
 opaque «신원확인정보수록» : World → Entity → Prop
-
-opaque «제5조죄» : World → Entity → Prop
 
 opaque «경합범죄» : World → Entity → Entity → Prop
 
@@ -353,7 +353,7 @@ def A6.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 검사 (x 는 검사), 사법경찰관 (x 는 사법경찰관)
     subject := fun w (x, y, j, i) => ((«검사» w x) ∨ («사법경찰관» w x))
     --| 조건: 구속피의자등 (x 는 구속피의자등 (구속된 피의자 또는 보호구속된 치료감호대상자)), 제5조죄 (x 는 제5조제1항 각 호의 어느 하나에 해당하는 죄 또는 이와 경합된 죄), 범죄 (x 는 범죄 (구성요건에 해당하고 위법·유책한 행위)), 신원확인정보수록 (x 에 대해 제5조에 따른 디엔에이신원확인정보가 이미 수록되어 있음)
-    cond := fun w (x, y, j, i) => ((«구속피의자등» w y) ∧ («제5조죄» w j) ∧ ((«범죄» w j) ∧ («범하여» w y j)) ∧ ¬ («신원확인정보수록» w y))
+    cond := fun w (x, y, j, i) => ((«구속피의자등» w y) ∧ («□죄» (.ref "L011143.A5") w j) ∧ ((«범죄» w j) ∧ («범하여» w y j)) ∧ ¬ («신원확인정보수록» w y))
     --| 행위: 디엔에이감식시료채취 (x 가 사람 y 로부터 디엔에이감식시료를 채취함)
     act := fun w (x, y, j, i) => («디엔에이감식시료채취» w x y)
     --| 면제: 신원확인정보수록 (x 에 대해 제5조에 따른 디엔에이신원확인정보가 이미 수록되어 있음)

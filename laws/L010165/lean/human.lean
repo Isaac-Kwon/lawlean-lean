@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010165
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «감정촉탁/1» : World → Entity → Prop
 opaque «개의의결정족수/3» : World → Entity → Entity → Entity → Prop
 opaque «결정/3» : World → Entity → Entity → Entity → Prop
@@ -66,7 +65,6 @@ opaque «사실조사/1» : World → Entity → Prop
 opaque «사실통지/1» : World → Entity → Prop
 opaque «사업/1» : World → Entity → Prop
 opaque «사업인수확장이전» : World → Entity → Prop
-opaque «사업인수확장후180일경과» : World → Entity → Prop
 opaque «사업정지/1» : World → Entity → Prop
 opaque «사업조정» : World → Entity → Prop
 opaque «사업조정신청/1» : World → Entity → Prop
@@ -141,7 +139,6 @@ opaque «적다» : World → Entity → Entity → Prop
 opaque «접수» : World → Entity → Entity → Prop
 opaque «정당입수» : World → Entity → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
-opaque «제25조제2항» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공전» : World → Entity → Entity → Prop
 opaque «제시명령» : World → Entity → Prop
@@ -155,7 +152,6 @@ opaque «제품» : World → Entity → Prop
 opaque «조사계획» : World → Entity → Prop
 opaque «조사권한행사» : World → Entity → Prop
 opaque «조사대상제외» : World → Entity → Entity → Prop
-opaque «조사일자7일전» : World → Entity → Prop
 opaque «조사중지/1» : World → Entity → Prop
 opaque «조사진행» : World → Entity → Entity → Prop
 opaque «조정철회/1» : World → Entity → Prop
@@ -185,6 +181,10 @@ opaque «협의/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «확인필요» : World → Entity → Prop
 opaque «회의» : World → Entity → Prop
 opaque «효력발생/1» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «사업인수확장후□경과» : Quantity.Value → World → Entity → Prop
+opaque «조사일자□전» : Quantity.Value → World → Entity → Prop
 
 opaque «상생협력관계공고» : World → Entity → Prop
 
@@ -780,8 +780,6 @@ opaque «수령일» : World → Entity → Prop
 
 opaque «초과기간» : World → Entity → Prop
 
-opaque «제1항위반» : World → Entity → Prop
-
 opaque «납품대금연동확산» : World → Entity → Prop
 
 opaque «납품대금연동우수기업» : World → Entity → Prop
@@ -980,8 +978,6 @@ opaque «명령불이행» : World → Entity → Prop
 
 opaque «공정거래위원회조치요구» : World → Entity → Entity → Prop
 
-opaque «제26조해당» : World → Entity → Prop
-
 opaque «벌점부과» : World → Entity → Entity → Entity → Prop
 
 opaque «위반행위위탁기업» : World → Entity → Entity → Prop
@@ -1023,8 +1019,6 @@ opaque «보조» : World → Entity → Entity → Prop
 opaque «운영경비» : World → Entity → Prop
 
 opaque «전부또는일부» : World → Entity → Prop
-
-opaque «위원장1명포함30명이내구성» : World → Entity → Entity → Prop
 
 opaque «위원자격» : World → Entity → Entity → Prop
 
@@ -1323,8 +1317,6 @@ opaque «증표표시» : World → Entity → Entity → Prop
 opaque «문서교부» : World → Entity → Entity → Prop
 
 opaque «기록송부요구» : World → Entity → Entity → Prop
-
-opaque «민사소송법344조2항» : World → Entity → Prop
 
 opaque «영업비밀자료» : World → Entity → Prop
 
@@ -1666,7 +1658,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 조건: 기본계획 (x 는 대ㆍ중소기업 상생협력 추진 기본계획)
     cond := fun w (x, p) => («기본계획» w p)
     --| 행위: 수립 (e 는 지원시책 c 를 수립하는 것), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (∃ auto1 : Entity, ((«3년» w auto1) ∧ («기한» w e auto1))))) }
+    act := fun w (x, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 3 })) ∧ («기한» w e auto1))))) }
 
 --| 대ㆍ중소기업 상생협력 촉진에 관한 법률 · L010165.A4.P2.I1 · 규범 N2 (obligation)
 def A4.N2 : NormB (Entity × Entity) :=
@@ -3099,7 +3091,7 @@ def A28.N4 : NormB (Entity × Entity × Entity) :=
     --| 행위: 공표 (사건 e 가 지수를 공표하는 행위)
     act := fun w (y, x, k) => (∃ e : Entity, ((«공표» w e x) ∧ Sym.«행위자» w e y ∧ (∃ auto33 : Entity, ((«명칭» w auto33) ∧ Sym.«대상» w e auto33)) ∧ (∃ auto34 : Entity, ((«요지» w auto34) ∧ Sym.«내용» w e auto34))))
     --| 면제: 제26조해당 (x 의 행위가 제26조에 해당함), 공정거래위원회조치요구 (사건 e 에서 공정거래위원회에 필요한 조치를 요구함)
-    exempt := fun w (y, x, k) => ((«제26조해당» w x) ∧ (∃ e : Entity, ((«공정거래위원회조치요구» w e y) ∧ Sym.«행위자» w e y))) }
+    exempt := fun w (y, x, k) => ((«□해당» (.ref "L010165.A26") w x) ∧ (∃ e : Entity, ((«공정거래위원회조치요구» w e y) ∧ Sym.«행위자» w e y))) }
 
 --| 대ㆍ중소기업 상생협력 촉진에 관한 법률 · L010165.A28_3.P1 · 규범 N1 (permission)
 --| 조사 개시 전 피해 구제 시 개선요구등을 아니할 수 있음 (재량). act 는 개선요구등을 하지 않는 것
@@ -3447,7 +3439,7 @@ def A32.N3 : NormB (Entity × Entity) :=
     --| 행위: 사업조정신청 (x 가 사업조정 y 를 신청하는 행위의 사건)
     act := fun w (x, e) => ((«사업조정신청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto43 : Entity, ((«사업인수확장이전» w auto43) ∧ («시점» w e auto43))))
     --| 면제: -
-    exempt := fun w (x, e) => («사업인수확장후180일경과» w e) }
+    exempt := fun w (x, e) => («사업인수확장후□경과» (.period { days := 180 }) w e) }
 
 --| 대ㆍ중소기업 상생협력 촉진에 관한 법률 · L010165.A32.P3 · 규범 N4 (obligation)
 def A32.N4 : NormB (Entity × Entity) :=
@@ -3713,7 +3705,7 @@ def A40.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, e) => («출입조사예정» w x e)
     --| 행위: 사전알림 (사건 e 는 조사 7일 전 조사계획의 알림)
-    act := fun w (x, y, e) => (∃ p : Entity, ((«조사계획» w p) ∧ («사전알림/3» w e p y) ∧ («조사일자7일전» w e)))
+    act := fun w (x, y, e) => (∃ p : Entity, ((«조사계획» w p) ∧ («사전알림/3» w e p y) ∧ («조사일자□전» (.period { days := 7 }) w e)))
     --| 면제: 긴급조사 (긴급히 조사하여야 하거나), 증거인멸우려 (증거인멸 등으로 조사 목적을 달성할 수 없다고 인정되는 경우)
     exempt := fun w (x, y, e) => ((OT.evaluative "긴급히 조사하여야 하거나" "L010165.A40.P2" w e) ∨ (OT.evaluative "증거인멸 등으로 조사 목적을 달성할 수 없다고 인정되는 경우" "L010165.A40.P2" w e)) }
 
@@ -3941,7 +3933,7 @@ def A40_3.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, i, k, y, c) => («법원» w x)
     --| 조건: 위탁기업 (x 는 위탁기업), 수탁기업 (y 는 수탁기업), 수탁기업손해배상청구 (e 는 수탁기업 y 가 위탁기업 x 의 제25조제2항 위반을 이유로 하는 손해배상청구), 위반 (x 가 사항 c 를 위반함), 손해액인정가능 (x 는 손해액으로 인정될 수 있는 금액 (법원 재량))
-    cond := fun w (x, i, k, y, c) => ((«위탁기업» w i) ∧ («수탁기업» w y) ∧ («수탁기업손해배상청구/3» w k i y) ∧ (∃ auto46 : Entity, ((«제25조제2항» w auto46) ∧ («위반» w i auto46))) ∧ («손해액인정가능» w c))
+    cond := fun w (x, i, k, y, c) => ((«위탁기업» w i) ∧ («수탁기업» w y) ∧ («수탁기업손해배상청구/3» w k i y) ∧ (∃ auto46 : Entity, ((Quantity.denotes w auto46 (.ref "L010165.A25.P2")) ∧ («위반» w i auto46))) ∧ («손해액인정가능» w c))
     --| 행위: -
     act := fun w (x, i, k, y, c) => (∃ e : Entity, (Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e c))
     --| 면제: -
@@ -4238,7 +4230,8 @@ def A41.P1 : SanctionB :=
     --| 부과 요건: 입수 (x 가 기술자료 c 를 절취 등 부정한 방법으로 입수함), 등록행위 (x 가 기술자료 c 에 관해 제24조의3 등록을 함)
     trigger := fun w x => (∃ c : Entity, ((«입수» w x c) ∧ («등록행위» w x c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 }))), ("형벌", (.bound .ge (.times (mkRat 2 1)))), ("형벌", (.bound .le (.times (mkRat 10 1))))] }
 
 --| 대ㆍ중소기업 상생협력 촉진에 관한 법률 · L010165.A41.P2 · 형벌 (필수, 법원)
 def A41.P2 : SanctionB :=
@@ -4248,7 +4241,8 @@ def A41.P2 : SanctionB :=
     --| 부과 요건: 명령이행 (x 가 명령 c 를 이행함)
     trigger := fun w x => (∃ m : Entity, («명령이행» w x m))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 대ㆍ중소기업 상생협력 촉진에 관한 법률 · L010165.A41.P3.I1 · 형벌 (필수, 법원)
 def A41.P3.I1 : SanctionB :=
@@ -4258,7 +4252,8 @@ def A41.P3.I1 : SanctionB :=
     --| 부과 요건: 비밀유지위반 (x 가 직무상 비밀 c 를 누설함)
     trigger := fun w x => (∃ c : Entity, («비밀유지위반» w x c))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 대ㆍ중소기업 상생협력 촉진에 관한 법률 · L010165.A41.P3.I1_2 · 형벌 (필수, 법원)
 def A41.P3.I1_2 : SanctionB :=
@@ -4268,7 +4263,8 @@ def A41.P3.I1_2 : SanctionB :=
     --| 부과 요건: 명령이행 (x 가 명령 c 를 이행함)
     trigger := fun w x => (∃ m : Entity, («명령이행» w x m))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 대ㆍ중소기업 상생협력 촉진에 관한 법률 · L010165.A41.P3.I2 · 형벌 (필수, 법원)
 def A41.P3.I2 : SanctionB :=
@@ -4278,7 +4274,8 @@ def A41.P3.I2 : SanctionB :=
     --| 부과 요건: 명령이행 (x 가 명령 c 를 이행함)
     trigger := fun w x => (∃ m : Entity, («명령이행» w x m))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 대ㆍ중소기업 상생협력 촉진에 관한 법률 · L010165.A41.P3.I4 · 형벌 (필수, 법원)
 def A41.P3.I4 : SanctionB :=
@@ -4288,7 +4285,8 @@ def A41.P3.I4 : SanctionB :=
     --| 부과 요건: 비밀유지위반 (x 가 직무상 비밀 c 를 누설함)
     trigger := fun w x => (∃ c : Entity, («비밀유지위반» w x c))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 대ㆍ중소기업 상생협력 촉진에 관한 법률 · L010165.A41.P4 · 형벌 (필수, 법원)
 def A41.P4 : SanctionB :=
@@ -4298,7 +4296,8 @@ def A41.P4 : SanctionB :=
     --| 부과 요건: 자료보전명령위반 (x 가 자료보전명령 c 를 위반함), 자료훼손 (x 가 자료 c 를 고의로 훼손함)
     trigger := fun w x => (∃ c : Entity, ((«자료보전명령위반» w x c) ∧ («자료훼손» w x c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 대ㆍ중소기업 상생협력 촉진에 관한 법률 · L010165.A41.P5.I1 · 형벌 (필수, 법원)
 def A41.P5.I1 : SanctionB :=
@@ -4308,7 +4307,8 @@ def A41.P5.I1 : SanctionB :=
     --| 부과 요건: 비밀유지위반 (x 가 직무상 비밀 c 를 누설함)
     trigger := fun w x => (∃ c : Entity, («비밀유지위반» w x c))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 대ㆍ중소기업 상생협력 촉진에 관한 법률 · L010165.A41.P5.I2 · 형벌 (필수, 법원)
 def A41.P5.I2 : SanctionB :=
@@ -4318,7 +4318,8 @@ def A41.P5.I2 : SanctionB :=
     --| 부과 요건: 허위진술 (x 가 법원에 대해 거짓으로 진술·감정·통역함)
     trigger := fun w x => (∃ c : Entity, («허위진술» w x c))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 대ㆍ중소기업 상생협력 촉진에 관한 법률 · L010165.A41.P6 · 형벌 (필수, 법원)
 def A41.P6 : SanctionB :=
@@ -4328,7 +4329,8 @@ def A41.P6 : SanctionB :=
     --| 부과 요건: 허위진술 (x 가 법원에 대해 거짓으로 진술·감정·통역함)
     trigger := fun w x => (∃ c : Entity, («허위진술» w x c))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 대ㆍ중소기업 상생협력 촉진에 관한 법률 · L010165 · 벌금 (필수, 법원)
 def A42.P1 : SanctionB :=

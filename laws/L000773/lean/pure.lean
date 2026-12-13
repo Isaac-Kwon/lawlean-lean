@@ -56,6 +56,8 @@ opaque Hyeopui1 : World → Entity → Prop
 opaque Hoegye : World → Entity → Prop
 opaque Heupsuhapbyeong1 : World → Entity → Prop
 
+opaque QWiban : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Yangseong : World → Entity → Prop
 
 opaque Gogeupgwahakgisulinjae : World → Entity → Prop
@@ -545,8 +547,6 @@ opaque Bimil : World → Entity → Prop
 opaque Bimilnuseol : World → Entity → Entity → Prop
 
 opaque Bimildoyong : World → Entity → Entity → Prop
-
-opaque Je23jowiban : World → Entity → Entity → Prop
 
 opaque Gongmuwon : World → Entity → Prop
 
@@ -1106,7 +1106,7 @@ def A15_4.N2 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e, c) => (Chongjang w x)
     cond := fun w (x, e, c) => (∃ e0 z : Entity, ((Gyowonimyong w e0 x) ∧ (Gwahakgisuljeongbotongsinbujanggwan w z) ∧ (Imyonggyehoek1 w c)))
-    act := fun w (x, e, c) => (∃ e0 e2 z : Entity, (∃ e1 : Entity, ((Hyeopui1 w e1) ∧ Sym.Actor w e1 x ∧ Sym.Recipient w e1 z ∧ Sym.Content w e1 c ∧ (Imyonggyehoeksurip1 w e2) ∧ Sym.Actor w e2 x ∧ Sym.Content w e2 c ∧ (Sym.timely "3년마다" "L000773.A15_4.P2" w e2 e0)))) }
+    act := fun w (x, e, c) => (∃ e0 e2 z : Entity, (∃ e1 : Entity, ((Hyeopui1 w e1) ∧ Sym.Actor w e1 x ∧ Sym.Recipient w e1 z ∧ Sym.Content w e1 c ∧ (Imyonggyehoeksurip1 w e2) ∧ Sym.Actor w e2 x ∧ Sym.Content w e2 c ∧ (Quantity.span .le ({ years := 3 }) w e2 e0)))) }
 
 def A15_4.N3 : NormB (Entity × Entity) :=
   { src := "L000773.A15_4.P2"
@@ -1239,9 +1239,10 @@ def A27.N2 : NormB (Entity × Entity) :=
 def A25.P1 : SanctionB :=
   { src := "L000773.A25", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => True
-    trigger := fun w x => (∃ e : Entity, ((Je23jowiban w e x) ∧ (∃ d : Entity, ((Bimilnuseol w e d) ∨ (Bimildoyong w e d)))))
+    trigger := fun w x => (∃ e : Entity, ((QWiban (.ref "L000773.A23") w e x) ∧ (∃ d : Entity, ((Bimilnuseol w e d) ∨ (Bimildoyong w e d)))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A27.P1 : SanctionB :=
   { src := "L000773", sort := "과태료", imposer := "과학기술정보통신부장관", mandatory := true

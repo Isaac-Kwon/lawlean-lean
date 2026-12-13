@@ -57,6 +57,8 @@ opaque «출석요구받음» : World → Entity → Entity → Prop
 opaque «출석요구서류» : World → Entity → Prop
 opaque «출석하지아니한증인» : World → Entity → Prop
 
+opaque «범위□» : Quantity.Value → World → Entity → Prop
+
 opaque «국회» : World → Entity → Prop
 
 opaque «감사» : World → Entity → Entity → Prop
@@ -208,8 +210,6 @@ opaque «최초공시송달» : World → Entity → Prop
 opaque «뒤공시송달» : World → Entity → Prop
 
 opaque «공시일다음날» : World → Entity → Prop
-
-opaque «7일경과» : World → Entity → Entity → Prop
 
 opaque «승낙» : World → Entity → Prop
 
@@ -390,8 +390,6 @@ opaque «보고불분명위원회» : World → Entity → Prop
 opaque «본회의보고» : World → Entity → Entity → Prop
 
 opaque «수사기간내종결불능» : World → Entity → Prop
-
-opaque «범위2개월» : World → Entity → Prop
 
 opaque «수사기간» : World → Entity → Prop
 
@@ -655,7 +653,7 @@ def A5_3.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공시한날 (d 는 사건 e 의 공시한 날)
     cond := fun w (e, d, a) => («공시한날» w d e)
     --| 행위: 7일경과 (사건 a 로부터 7일이 지남 (시간 경과 술어)), 효력발생 (사건 e 의 효력이 발생함)
-    act := fun w (e, d, a) => ((«7일경과» w a e) ∧ («효력발생» w e a))
+    act := fun w (e, d, a) => ((Quantity.span .ge ({ days := 7 }) w a e) ∧ («효력발생» w e a))
     --| 면제: 뒤공시송달 (x 는 같은 증인에 대한 그 뒤의 공시송달), 공시일다음날 (x 는 공시한 날의 다음 날)
     exempt := fun w (e, d, a) => ((«뒤공시송달» w e) ∧ («공시일다음날» w e)) }
 
@@ -901,7 +899,7 @@ def A15_2.N5 : NormB (Entity × Entity) :=
     --| 조건: 중간보고 (e 는 수사기관의 장이 본회의 또는 위원회에 하는 중간보고)
     cond := fun w (y, k) => ((«중간보고» w k) ∧ («수사기간연장요청» w k))
     --| 행위: 수사기간연장 (e 는 수사기간 k 를 연장함), 범위2개월 (연장 범위는 2개월 이내)
-    act := fun w (y, k) => (∃ e : Entity, ((«수사기간연장» w e k) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e k ∧ («범위2개월» w e))) }
+    act := fun w (y, k) => (∃ e : Entity, ((«수사기간연장» w e k) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e k ∧ («범위□» (.period { months := 2 }) w e))) }
 
 --| 국회에서의 증언ㆍ감정 등에 관한 법률 · L001410.A15_2.P4 · 규범 N6 (power)
 --| 원문은 해명 출석 요구 또는 징계 등 조치 요구를 선택적으로 정함; alt 로 해명 출석 표시
@@ -981,7 +979,8 @@ def A12.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A12.N1 w (x))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .ge (.money 10000000))), ("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국회에서의 증언ㆍ감정 등에 관한 법률 · L001410 · 형벌 (필수, 법원)
 def A14.P1 : SanctionB :=

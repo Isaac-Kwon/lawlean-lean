@@ -1,0 +1,269 @@
+{
+ "counts": {
+  "ordinal": 4,
+  "typed": 11,
+  "typed_denotes": 1,
+  "typed_generic": 10,
+  "unparsed": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "인구50만이상시",
+   "owner": "def:시도",
+   "reason": "digits not understood: '50'",
+   "src": "L002016.A42.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항계획",
+   "owner": "A9.N1",
+   "src": "L002016.A9.P1",
+   "status": "typed",
+   "stem": "□계획",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002016.A9.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "보완횟수2회이하",
+   "owner": "A17.N5",
+   "src": "L002016.A17.P3",
+   "status": "typed",
+   "stem": "보완횟수□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제20조각호해당",
+   "owner": "A21.N1",
+   "src": "L002016.A21.P1",
+   "status": "typed",
+   "stem": "□각호해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002016.A20"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제32조제1항해당",
+   "owner": "A33.N1",
+   "src": "L002016.A33.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002016.A32.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항제2호해당",
+   "owner": "A41.N4",
+   "src": "L002016.A41.P4",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002016.A41.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항제2호해당",
+   "owner": "A41.N5",
+   "src": "L002016.A41.P4",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002016.A41.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "인구50만이상시",
+   "owner": "A42.N2",
+   "reason": "digits not understood: '50'",
+   "src": "L002016.A42.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "준용37조",
+   "owner": "A48.N1",
+   "src": "L002016.A48",
+   "status": "typed",
+   "stem": "준용□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002016.A37"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항출입조사",
+   "owner": "A60.N3",
+   "src": "L002016.A60.P2",
+   "status": "typed",
+   "stem": "□출입조사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002016.A60.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "매년1회이상",
+   "owner": "A61.N3",
+   "src": "L002016.A61.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제62조의2제1항각호해당",
+   "owner": "A62_3.N3",
+   "src": "L002016.A62_3.P2",
+   "status": "typed",
+   "stem": "□각호해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002016.A62_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "매년1회이상",
+   "owner": "A63_2.N1",
+   "src": "L002016.A63_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1차시험",
+   "owner": "A63_2.N2",
+   "src": "L002016.A63_2.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제2차시험",
+   "owner": "A63_2.N2",
+   "src": "L002016.A63_2.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1차시험",
+   "owner": "A63_2.N5",
+   "src": "L002016.A63_2.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1차시험",
+   "owner": "A63_2.N5",
+   "src": "L002016.A63_2.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "위반행위73_74",
+   "owner": "A75.N1",
+   "reason": "digits not understood: '73_74'",
+   "src": "L002016.A75",
+   "status": "unparsed"
+  }
+ ]
+}

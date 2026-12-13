@@ -1,0 +1,252 @@
+{
+ "counts": {
+  "index": 1,
+  "ref_unresolved": 1,
+  "typed": 12,
+  "typed_denotes": 1,
+  "typed_generic": 10,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항사무",
+   "owner": "A7_2.N4",
+   "src": "L011532.A7_2.P3",
+   "status": "typed",
+   "stem": "□사무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011532.A7_2.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "개시전1개월",
+   "owner": "A21.N1",
+   "src": "L011532.A21",
+   "status": "typed",
+   "stem": "개시전□",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "다음연도3월말까지",
+   "owner": "A22.N1",
+   "src": "L011532.A22",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 0,
+      "month": 3,
+      "t": "day"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "전용면적85초과",
+   "owner": "A28.N9",
+   "reason": "digits not understood: '85'",
+   "src": "L011532.A28.P7",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2조제3호가목시설",
+   "owner": "A30.N1",
+   "src": "L011532.A30.P1",
+   "status": "typed",
+   "stem": "□시설",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011532.A2.I3.S1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "14일이상",
+   "owner": "A31.N5",
+   "src": "L011532.A31.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "timely",
+   "name": "기한내2018",
+   "owner": "A35_4.N1",
+   "src": "L011532.A35_4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항내용",
+   "owner": "A41.N14",
+   "src": "L011532.A41.P2",
+   "status": "typed",
+   "stem": "□내용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011532.A41.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "열람기간14일이상",
+   "owner": "A50.N2",
+   "src": "L011532.A50.P2",
+   "status": "typed",
+   "stem": "열람기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기간30일이내",
+   "owner": "A57.N4",
+   "src": "L011532.A57.P2",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "경과기간10년",
+   "owner": "A82.N2",
+   "src": "L011532.A82.P2",
+   "status": "typed",
+   "stem": "경과기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "경과기간10년",
+   "owner": "A82.N2",
+   "src": "L011532.A82.P2",
+   "status": "typed",
+   "stem": "경과기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제24조의무",
+   "owner": "A92.P1",
+   "src": "L011532",
+   "status": "typed",
+   "stem": "□의무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011532.A24"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제25조의2의무",
+   "owner": "A92.P1",
+   "src": "L011532",
+   "status": "typed",
+   "stem": "□의무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011532.A25_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1항시행자사업",
+   "owner": "A30.P3",
+   "ref": {
+    "para": 1
+   },
+   "src": "L011532",
+   "status": "ref_unresolved"
+  }
+ ]
+}

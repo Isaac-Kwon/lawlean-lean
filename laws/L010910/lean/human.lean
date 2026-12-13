@@ -28,8 +28,6 @@ opaque «입금계좌» : World → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «전» : World → Entity → Entity → Prop
 opaque «절차미진행거짓표시» : World → Entity → Prop
-opaque «제2조제1호가목» : World → Entity → Prop
-opaque «제2조제1호라목» : World → Entity → Prop
 opaque «진행중» : World → Entity → Prop
 opaque «채권자/1» : World → Entity → Prop
 opaque «채권추심위임/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -42,6 +40,9 @@ opaque «추심의사표시» : World → Entity → Entity → Prop
 opaque «취득» : World → Entity → Entity → Prop
 opaque «통신비용발생/1» : World → Entity → Prop
 opaque «표지사용» : World → Entity → Entity → Prop
+
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+opaque «삭제기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -161,8 +162,6 @@ opaque «소송인지» : World → Entity → Entity → Prop
 
 opaque «신용정보전산시스템등록» : World → Entity → Entity → Entity → Prop
 
-opaque «삭제기한30일» : World → Entity → Entity → Prop
-
 opaque «법인» : World → Entity → Prop
 
 opaque «대리인» : World → Entity → Entity → Prop
@@ -243,8 +242,6 @@ opaque «엽서변제요구» : World → Entity → Entity → Entity → Prop
 
 opaque «채무사실노출» : World → Entity → Entity → Prop
 
-opaque «제9조7호행위» : World → Entity → Prop
-
 opaque «의무» : World → Entity → Prop
 
 opaque «지급의무없음» : World → Entity → Entity → Prop
@@ -307,7 +304,7 @@ def «채무자관계인» : World → Entity → Prop :=
 
 --| 채권의 공정한 추심에 관한 법률 · L010910.A13_2.P1 · 정의 «사업자»
 def «사업자» : World → Entity → Prop :=
-  fun w x => (∃ d : Entity, ((«채권추심자» w x) ∧ ((«제2조제1호가목» w x) ∨ («제2조제1호라목» w x) ∨ («고용/2» w d x) ∨ («도급/2» w d x) ∨ («위임/2» w d x))))
+  fun w x => (∃ d : Entity, ((«채권추심자» w x) ∧ ((Quantity.denotes w x (.ref "L010910.A2.I1.S1")) ∨ (Quantity.denotes w x (.ref "L010910.A2.I1.S4")) ∨ («고용/2» w d x) ∨ («도급/2» w d x) ∨ («위임/2» w d x))))
 
 --| 채권의 공정한 추심에 관한 법률 · L010910.A1 · 규범 N1 (declaration)
 --| 목적 조항의 선언적 서술
@@ -485,7 +482,7 @@ def A8.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 채무자 (x 는 채무 y 의 채무자), 채무불이행자등록 (c 는 채무자 y 를 채무불이행자로 등록하는 신용정보 등록 행위), 채무존재다툼소송 (k 는 y 에 대해 채무의 존재를 다투는 소송으로, 진행 중인 소송), 소송인지 (a 는 소송 k 가 제기되어 진행 중임을 채권추심자가 안 사건)
     cond := fun w (x, y, k, a) => (∃ e0 : Entity, ((«채무자/1» w y) ∧ («채무불이행자등록» w e0 y) ∧ Sym.«행위자» w e0 x ∧ («채무존재다툼소송» w k y) ∧ («소송인지» w a k) ∧ Sym.«행위자» w a x))
     --| 행위: 등록삭제 (c 는 y 에 대한 채무불이행자 등록을 삭제하는 행위), 삭제기한30일 (a 로부터 30일 이내의 기간 안에 e 가 일어남), 지체없이 (지체 없이)
-    act := fun w (x, y, k, a) => (∃ e : Entity, ((«등록삭제» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («삭제기한30일» w a e) ∧ (Sym.evaluative2 "지체 없이" "L010910.A8" w a e))) }
+    act := fun w (x, y, k, a) => (∃ e : Entity, ((«등록삭제» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («삭제기한□» (.period { days := 30 }) w a e) ∧ (Sym.evaluative2 "지체 없이" "L010910.A8" w a e))) }
 
 --| 채권의 공정한 추심에 관한 법률 · L010910.A8_2 · 규범 N1 (prohibition)
 --| 단서 '그러하지 아니하다'를 exempt 로, 제외 호는 주체 조건으로 처리
@@ -547,7 +544,7 @@ def A12.N1 : NormB (Entity × Entity) :=
     --| 조건: 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐)), 채권추심 (x 는 채권추심 행위)
     cond := fun w (x, e) => ((«행위» w e) ∧ Sym.«행위자» w e x ∧ («채권추심» w e))
     --| 행위: 추심의사공개 (사건 e 는 e 행위자 x 가 채무자 또는 관계인에게 채권추심 의사를 공개적으로 표시하는 행위), 곤란사정 (i 에 대해 채무자가 채권추심에 응하기 곤란한 사정이 있다), 소재문의 (사건 e 는 x 가 관계인 y 에게 채무자 i 의 소재·연락처 등을 문의하는 행위), 소재파악곤란 (채무자 i 의 소재파악이 곤란하다), 통신비용발생 (사건 e 는 x 가 정당한 사유 없이 통신비용을 채무자 y 에게 발생하게 하는 행위), 정당한사유 (정당한 사유), 반복적변제요구 (사건 e 는 x 가 채무자 y 에게 채무변제를 반복적으로 요구하는 행위), 회생파산면책 (채무자 i 의 개인회생채권에 대한 변제 등 행위가 중지·금지되었다), 법령정한절차 (사건 e 가 법령으로 정한 절차에 의한다), 면책확정 (채무자 i 가 회생·파산·개인회생절차에 따라 전부 또는 일부 면책되었다), 엽서변제요구 (사건 e 는 x 가 채무자 외의 자가 채무사실을 알 수 있게 하는 방법(엽서 등)으로 채무변제를 요구하는 행위), 채무사실노출 (사건 e 로 채무 i 의 사실이 채무자 외의 자에게 알려진다), 제9조7호행위 (사건 e 는 제9조제7호에 해당하는 행위이다)
-    act := fun w (x, e) => (∃ e1 : Entity, (((«추심의사공개/1» w e1) ∧ Sym.«행위자» w e1 x ∧ (OT.evaluative "혼인, 장례 등 채무자가 채권추심에 응하기 곤란한 사정" "L010910.A12.I1" w e1)) ∨ ((«소재문의/1» w e1) ∧ Sym.«행위자» w e1 x ∧ ¬ (OT.evaluative "연락두절 등 소재파악이 곤란한 경우" "L010910.A12.I2" w e1)) ∨ ((«통신비용발생/1» w e1) ∧ Sym.«행위자» w e1 x ∧ ¬ (OT.evaluative "정당한 사유" "L010910.A5.P1" w e1)) ∨ ((«반복적변제요구/1» w e1) ∧ Sym.«행위자» w e1 x ∧ («회생파산면책» w e1 e1) ∧ ¬ (OT.evaluative "법령으로 정한 절차" "L010910.A12.I3_2" w e1)) ∨ ((«반복적변제요구/1» w e1) ∧ Sym.«행위자» w e1 x ∧ («면책확정» w e1 e1) ∧ ¬ (OT.evaluative "법령으로 정한 절차" "L010910.A12.I3_2" w e1)) ∨ ((«엽서변제요구/1» w e1) ∧ Sym.«행위자» w e1 x ∧ («채무사실노출» w e1 e1) ∧ ¬ («제9조7호행위» w e1)))) }
+    act := fun w (x, e) => (∃ e1 : Entity, (((«추심의사공개/1» w e1) ∧ Sym.«행위자» w e1 x ∧ (OT.evaluative "혼인, 장례 등 채무자가 채권추심에 응하기 곤란한 사정" "L010910.A12.I1" w e1)) ∨ ((«소재문의/1» w e1) ∧ Sym.«행위자» w e1 x ∧ ¬ (OT.evaluative "연락두절 등 소재파악이 곤란한 경우" "L010910.A12.I2" w e1)) ∨ ((«통신비용발생/1» w e1) ∧ Sym.«행위자» w e1 x ∧ ¬ (OT.evaluative "정당한 사유" "L010910.A5.P1" w e1)) ∨ ((«반복적변제요구/1» w e1) ∧ Sym.«행위자» w e1 x ∧ («회생파산면책» w e1 e1) ∧ ¬ (OT.evaluative "법령으로 정한 절차" "L010910.A12.I3_2" w e1)) ∨ ((«반복적변제요구/1» w e1) ∧ Sym.«행위자» w e1 x ∧ («면책확정» w e1 e1) ∧ ¬ (OT.evaluative "법령으로 정한 절차" "L010910.A12.I3_2" w e1)) ∨ ((«엽서변제요구/1» w e1) ∧ Sym.«행위자» w e1 x ∧ («채무사실노출» w e1 e1) ∧ ¬ («□행위» (.ref "L010910.A9.I7") w e1)))) }
 
 --| 채권의 공정한 추심에 관한 법률 · L010910.A13.P1 · 규범 N1 (prohibition)
 --| 제1항 본문: 지급의무 없거나 실제 사용 금액을 초과한 청구 금지

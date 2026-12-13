@@ -1,0 +1,68 @@
+{
+ "counts": {
+  "ceilings_no_model_cap": 1,
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "ge",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A3_2",
+   "model_won": [],
+   "rule_won": [],
+   "src": "L001144.A3_2",
+   "status": "no_model_cap"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "취소일부터5년",
+   "owner": "A7.N2",
+   "src": "L001144.A7.P2",
+   "status": "typed",
+   "stem": "취소일부터□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역2년이상",
+   "owner": "A5.N1",
+   "src": "L001144",
+   "status": "typed",
+   "stem": "징역□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  }
+ ]
+}

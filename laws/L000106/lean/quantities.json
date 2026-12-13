@@ -1,0 +1,92 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 4,
+  "typed_denotes": 1,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8호사업",
+   "owner": "A11_2.N2",
+   "src": "L000106.A11_2.P2",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000106.A11_2.P2.I8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호내지제7호해당",
+   "owner": "A11_2.N2",
+   "src": "L000106.A11_2.P2",
+   "status": "typed",
+   "stem": "□내지□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000106.A11_2.P2.I1"
+    },
+    {
+     "t": "ref",
+     "uid": "L000106.A11_2.P2.I7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수75",
+   "owner": "A11_2.N2",
+   "src": "L000106.A11_2.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호내지제7호해당",
+   "owner": "A11_2.N2",
+   "src": "L000106.A11_2.P2",
+   "status": "typed",
+   "stem": "□내지□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000106.A11_2.P2.I1"
+    },
+    {
+     "t": "ref",
+     "uid": "L000106.A11_2.P2.I7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제11조제1항제7호",
+   "owner": "A11_3.N2",
+   "src": "L000106.A11_3.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000106.A11.P1.I7"
+    }
+   ]
+  }
+ ]
+}

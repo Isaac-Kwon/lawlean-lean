@@ -1,0 +1,152 @@
+{
+ "counts": {
+  "ordinal": 1,
+  "typed": 8,
+  "typed_denotes": 2,
+  "typed_generic": 6
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항조치",
+   "owner": "A4.N2",
+   "src": "L001467.A4.P2",
+   "status": "typed",
+   "stem": "□조치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001467.A4.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "1년",
+   "owner": "A11.N3",
+   "src": "L001467.A11.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제11조제6항적용",
+   "owner": "A16.N1",
+   "src": "L001467.A16.P1",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001467.A11.P6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제17조승인",
+   "owner": "A16.N3",
+   "src": "L001467.A16.P3",
+   "status": "typed",
+   "stem": "□승인",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001467.A17"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제16조제1항수입",
+   "owner": "A17.N1",
+   "src": "L001467.A17.P1",
+   "status": "typed",
+   "stem": "□수입",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001467.A16.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제16조제1항수입",
+   "owner": "A17.N2",
+   "src": "L001467.A17.P2",
+   "status": "typed",
+   "stem": "□수입",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001467.A16.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3국수출",
+   "owner": "A19_5.N1",
+   "src": "L001467.A19_5",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "4년초과",
+   "owner": "A39.N5",
+   "src": "L001467.A39.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 4
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항대상자",
+   "owner": "A48.N3",
+   "src": "L001467.A48.P3",
+   "status": "typed",
+   "stem": "□대상자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001467.A48.P1"
+    }
+   ]
+  }
+ ]
+}

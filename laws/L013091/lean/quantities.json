@@ -1,0 +1,101 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 5,
+  "typed_denotes": 1,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A8.N1",
+   "src": "L013091.A8.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항제1호경우",
+   "owner": "A11.N3",
+   "src": "L013091.A11.P3",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013091.A11.P2.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재적3분의2찬성의결",
+   "owner": "A11.N3",
+   "src": "L013091.A11.P3",
+   "status": "typed",
+   "stem": "재적□찬성의결",
+   "values": [
+    {
+     "den": 3,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "제3조해당근거",
+   "owner": "A22.N1",
+   "src": "L013091.A22.P1",
+   "status": "typed",
+   "stem": "□해당근거",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013091.A3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항신청",
+   "owner": "A54.N3",
+   "src": "L013091.A54.P3",
+   "status": "typed",
+   "stem": "□신청",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013091.A54.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "위반행위67",
+   "owner": "A68.N1",
+   "src": "L013091.A68",
+   "status": "index"
+  }
+ ]
+}

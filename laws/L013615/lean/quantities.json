@@ -1,0 +1,100 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A19",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L013615.A19",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조의3위반",
+   "owner": "A10_2.N1",
+   "src": "L013615.A10_2",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013615.A9_3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "임기기간2년",
+   "owner": "A16.N7",
+   "src": "L013615.A16.P5",
+   "status": "typed",
+   "stem": "임기기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제17조위반",
+   "owner": "A20.P1",
+   "src": "L013615",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013615.A17"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제17조후단위반",
+   "owner": "A20.P2",
+   "src": "L013615",
+   "status": "typed",
+   "stem": "□후단위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013615.A17"
+    }
+   ]
+  }
+ ]
+}

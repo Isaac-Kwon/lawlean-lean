@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013986
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
 opaque «검증조사/1» : World → Entity → Prop
 opaque «결정내용/1» : World → Entity → Prop
 opaque «경력사항/1» : World → Entity → Prop
@@ -29,10 +28,11 @@ opaque «인사기록/1» : World → Entity → Prop
 opaque «인사포상관련/1» : World → Entity → Prop
 opaque «임명위촉/1» : World → Entity → Prop
 opaque «재심의신청/1» : World → Entity → Prop
-opaque «제3조제2항사항» : World → Entity → Prop
 opaque «통보/2» : World → Entity → Entity → Prop
 opaque «퇴직급여추가재원필요» : World → Entity → Prop
 opaque «포함» : World → Entity → Entity → Prop
+
+opaque «□사항» : Quantity.Value → World → Entity → Prop
 
 opaque «해직» : World → Entity → Prop
 
@@ -177,8 +177,6 @@ opaque «재심의신청» : World → Entity → Entity → Prop
 opaque «위원회결정이의» : World → Entity → Entity → Prop
 
 opaque «송달받음» : World → Entity → Entity → Entity → Prop
-
-opaque «기간30일이내» : World → Entity → Entity → Prop
 
 opaque «재심의신청접수» : World → Entity → Entity → Prop
 
@@ -475,7 +473,7 @@ def A7.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 신청사건 (x 는 제5조에 따른 신청 사건), 위원회심의결정 (위원회 x 가 사건 k 에 대해 제6조에 따른 결정을 함), 결정일 (사건 a 가 결정 k 를 한 날), 결정서정본 (x 는 결정서의 정본), 신청인 (y 는 사건 k 의 신청인)
     cond := fun w (x, k, a, e, y) => (∃ c : Entity, ((«신청사건» w k) ∧ («위원회심의결정» w x k) ∧ («결정일» w a k) ∧ («결정서정본» w c) ∧ («신청인» w y k)))
     --| 행위: 송달 (x 는 송달), 30일이내 (사건 a 가 결정일로부터 30일 이내 사건 e)
-    act := fun w (x, k, a, e, y) => (∃ c : Entity, (∃ e : Entity, ((«송달» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ (Sym.timely "30일 이내" "L013986.A7.P1" w a e)))) }
+    act := fun w (x, k, a, e, y) => (∃ c : Entity, (∃ e : Entity, ((«송달» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ days := 30 }) w a e)))) }
 
 --| 공무원 노동조합 관련 해직공무원등의 복직 등에 관한 특별법 · L013986.A8.P1 · 규범 N1 (obligation)
 --| 송달받은 날부터 30일 이내
@@ -485,7 +483,7 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 신청인 (y 는 사건 k 의 신청인), 위원회결정이의 (x 가 위원회 결정 d 에 이의가 있음)
     subject := fun w (x, d, t, e) => ((«신청인/1» w x) ∧ («위원회결정이의» w x d))
     --| 조건: 결정서정본 (x 는 결정서의 정본), 송달받음 (x 가 d 를 시점 t 에 송달받음), 기간30일이내 (사건 e 가 시점 t 로부터 30일 이내에 있음)
-    cond := fun w (x, d, t, e) => ((«결정서정본» w d) ∧ («송달받음» w x d t) ∧ («기간30일이내» w t e))
+    cond := fun w (x, d, t, e) => ((«결정서정본» w d) ∧ («송달받음» w x d t) ∧ (Quantity.span .le ({ days := 30 }) w t e))
     --| 행위: 재심의신청 (e 는 신청인 x 가 위원회 결정 d 에 대해 재심의를 신청하는 사건), 위원회 (x 는 이 법의 위원회)
     act := fun w (x, d, t, e) => (∃ e2 c : Entity, ((«재심의신청/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto2 : Entity, ((«위원회» w auto2) ∧ Sym.«상대방» w e2 auto2)) ∧ Sym.«내용» w e2 c ∧ Sym.«대상» w e2 d)) }
 
@@ -497,7 +495,7 @@ def A8.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 이 법의 위원회)
     subject := fun w (x, a, t, e, k) => (∃ w' : Entity, («위원회» w w'))
     --| 조건: 재심의신청 (e 는 신청인 x 가 위원회 결정 d 에 대해 재심의를 신청하는 사건), 재심의신청접수 (위원회가 재심의 신청 a 를 받은 사건 t), 기간30일이내 (사건 e 가 시점 t 로부터 30일 이내에 있음), 정당한사유 (사건 k 가 기간 내 결정 불가의 정당한 사유임)
-    cond := fun w (x, a, t, e, k) => ((«재심의신청/1» w a) ∧ («재심의신청접수» w t a) ∧ («기간30일이내» w t e) ∧ ¬ (Sym.evaluative2 "정당한 사유" "L013986.A8.P2" w k a))
+    cond := fun w (x, a, t, e, k) => ((«재심의신청/1» w a) ∧ («재심의신청접수» w t a) ∧ (Quantity.span .le ({ days := 30 }) w t e) ∧ ¬ (Sym.evaluative2 "정당한 사유" "L013986.A8.P2" w k a))
     --| 행위: 재심의결정 (e 는 위원회가 재심의 신청 a 에 대해 재심의·결정하는 사건)
     act := fun w (x, a, t, e, k) => (∃ e2 c : Entity, ((«재심의결정» w e2 a) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 a ∧ Sym.«내용» w e2 c))
     --| 면제: 정당한사유 (사건 k 가 기간 내 결정 불가의 정당한 사유임), 결정기간연장 (e 는 위원회가 재심의 결정기간을 30일 범위에서 한 차례 연장하는 사건)
@@ -549,9 +547,9 @@ def A10.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 이 법의 위원회)
     subject := fun w (x, k, d, e) => («위원회» w x)
     --| 조건: 위원회결정 (위원회가 사항 d 에 대해 결정함), 결정일 (사건 a 가 결정 k 를 한 날)
-    cond := fun w (x, k, d, e) => ((«위원회결정» w x d) ∧ («제3조제2항사항» w d) ∧ («결정일» w d k))
+    cond := fun w (x, k, d, e) => ((«위원회결정» w x d) ∧ («□사항» (.ref "L013986.A3.P2") w d) ∧ («결정일» w d k))
     --| 행위: 결정내용 (c 는 위원회의 결정 내용), 통보 (사건 e 로 결정 내용 c 를 상대 y 에게 통보함)
-    act := fun w (x, k, d, e) => (∃ y : Entity, (∃ c : Entity, ((«결정내용/1» w c) ∧ («통보/2» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ (∃ auto3 : Entity, ((«30일» w auto3) ∧ («기한» w e k auto3)))))) }
+    act := fun w (x, k, d, e) => (∃ y : Entity, (∃ c : Entity, ((«결정내용/1» w c) ∧ («통보/2» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { days := 30 })) ∧ («기한» w e k auto3)))))) }
 
 --| 공무원 노동조합 관련 해직공무원등의 복직 등에 관한 특별법 · L013986.A10.P1 · 규범 N2 (obligation)
 --| 이 경우 = N1 의 통보 조건

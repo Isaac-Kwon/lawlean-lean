@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001427
 open Lawlean Lawlean.Sym
 
-opaque «60일이내» : World → Entity → Entity → Prop
 opaque «공적기록/1» : World → Entity → Prop
 opaque «관보게재/1» : World → Entity → Prop
 opaque «국방부장관» : World → Entity → Prop
@@ -623,7 +622,7 @@ def A8_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 서훈확정 (x 는 제7조 또는 제8조에 따라 서훈이 확정 또는 취소된 경우), 서훈취소 (x 는 제8조에 따라 서훈이 취소된 사람), 서훈대상자 (x 는 서훈 대상자)
     cond := fun w (x, i, a) => (∃ y : Entity, ((«서훈확정» w i) ∨ ((«서훈취소» w i) ∧ («서훈대상자/2» w y i))))
     --| 행위: 관보게재 (e 는 관보 게재 사건으로 대상 c 를 게재), 서훈대상자 (x 는 서훈 대상자), 서훈사유 (c 는 서훈 y 의 사유)
-    act := fun w (x, i, a) => (∃ y : Entity, (∃ e c : Entity, ((«관보게재/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («서훈대상자/2» w y i) ∧ («서훈사유» w c i) ∧ («60일이내» w a e)))) }
+    act := fun w (x, i, a) => (∃ y : Entity, (∃ e c : Entity, ((«관보게재/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («서훈대상자/2» w y i) ∧ («서훈사유» w c i) ∧ (Quantity.span .le ({ days := 60 }) w a e)))) }
 
 --| 상훈법 · L001427.A8_2.P2 · 규범 N2 (declaration)
 --| 병렬 1/2 — 원문 '등재하고'
@@ -1300,7 +1299,8 @@ def A38.P2 : SanctionB :=
     --| 부과 요건: 거짓작성제출목적 (x 가 y 를 받거나 받지 못하게 할 목적으로 기록·서류 c 를 거짓으로 작성하여 제출한 사건 e), 공적심사자료거짓기재 (x 가 기록·서류 c 를 공적심사 자료에 거짓으로 기재·입력한 사건 e)
     trigger := fun w x => (∃ e c : Entity, ((«거짓작성제출목적» w e x c) ∨ («공적심사자료거짓기재» w e c)))
     capOk := fun w x m => ((«징역» w x) → m ≤ 5) ∧ ((«벌금액» w x) → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 상훈법 · L001427.A39 · 징역 (필수, 법원)
 def A39 : SanctionB :=
@@ -1310,6 +1310,7 @@ def A39 : SanctionB :=
     --| 부과 요건: 훈장포장 (x 는 훈장 또는 포장이다), 패용 (x 가 훈장 또는 포장 y 를 패용한다), 수여받음 (x 가 훈장 또는 포장 y 를 받았다)
     trigger := fun w x => (∃ z : Entity, ((«훈장포장» w z) ∧ («패용» w x z) ∧ ¬ («수여받음» w x z)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 end Lawlean.Sym.L001427

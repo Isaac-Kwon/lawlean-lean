@@ -23,8 +23,6 @@ opaque Yangseonggigwanjijeong2 : World → Entity → Entity → Prop
 opaque Useonjiwon2 : World → Entity → Entity → Prop
 opaque Usuchiyugwangwangsiseolinjeung1 : World → Entity → Prop
 opaque Injeungsasilhongbo1 : World → Entity → Prop
-opaque Je19jo : World → Entity → Prop
-opaque Je8jo : World → Entity → Prop
 opaque Jegong : World → Entity → Entity → Prop
 opaque Jegong1 : World → Entity → Prop
 opaque Jonghapjeongbochegyeguchukunyeong1 : World → Entity → Prop
@@ -419,10 +417,10 @@ def Chiyugwangwangsaeop : World → Entity → Prop :=
   fun w x => (((Eop w x) ∧ (∃ s : Entity, ((Chiyugwangwangseobiseu w s) ∧ (Jegong w x s) ∧ (Wihangwangwanggaek w x)))) ∨ (∃ f : Entity, ((Chiyugwangwangsiseol w f) ∧ (Gubi w x f) ∧ (Iyonghageham w x f))))
 
 def Chiyugwangwangsaeopja : World → Entity → Prop :=
-  fun w x => ((Ja w x) ∧ (Chiyugwangwangsaeopsuhaengmokjeok w x) ∧ (∃ auto3 : Entity, ((Je8jo w auto3) ∧ (Deungrok w x auto3))))
+  fun w x => ((Ja w x) ∧ (Chiyugwangwangsaeopsuhaengmokjeok w x) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L014867.A8")) ∧ (Deungrok w x auto3))))
 
 def Chiyugwangwangsaneopjigu : World → Entity → Prop :=
-  fun w x => ((Jiyeok w x) ∧ (OT.evaluative "육성할 필요가 있다고 인정되는" "L014867" w x) ∧ (∃ auto4 : Entity, ((Je19jo w auto4) ∧ (Jijeonggosi w x auto4))))
+  fun w x => ((Jiyeok w x) ∧ (OT.evaluative "육성할 필요가 있다고 인정되는" "L014867" w x) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.ref "L014867.A19")) ∧ (Jijeonggosi w x auto4))))
 
 def Jijeonghaejesayu : World → Entity → Entity → Prop :=
   fun w i k => ((Chiyugwangwangsaneopjigu w i) ∧ ((Gaebalhaengwijehan w k i) ∨ ¬ (Jijeongmokjeokdalseongganeung w i) ∨ ((OT.evaluative "제1호 및 제2호에 준하는 사유" "L014867.A20.P1.I3" w k) ∧ (Daetongryeongryeongsayu w k))))
@@ -843,7 +841,8 @@ def A24 : SanctionB :=
     subject := fun w x => (∃ i : Entity, (Bujeongbangbeopinjeung w x i))
     trigger := fun w x => (∃ i : Entity, ((Bujeongbangbeopinjeung w x i) ∧ (Usuchiyugwangwangsiseolinjeung1 w i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 def A26.P1 : SanctionB :=
   { src := "L014867", sort := "과태료", imposer := "문화체육관광부장관", mandatory := true

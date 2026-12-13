@@ -1,12 +1,40 @@
 {
  "entries": [
   {
-   "ident": "T13semiman",
-   "term": "<<13세미만>>"
+   "ident": "QQCheori",
+   "term": "<<□□처리>>"
   },
   {
-   "ident": "T1gaewol",
-   "term": "<<1개월>>"
+   "ident": "QGwataeryo",
+   "term": "<<□과태료>>"
+  },
+  {
+   "ident": "QBalgeup",
+   "term": "<<□발급>>"
+  },
+  {
+   "ident": "QBonmunsingo",
+   "term": "<<□본문신고>>"
+  },
+  {
+   "ident": "QSaram",
+   "term": "<<□사람>>"
+  },
+  {
+   "ident": "QSeoryu",
+   "term": "<<□서류>>"
+  },
+  {
+   "ident": "QUigyeongu",
+   "term": "<<□의경우>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJunyong",
+   "term": "<<□준용>>"
   },
   {
    "ident": "Gajeongbeopwon",
@@ -1107,10 +1135,6 @@
   {
    "ident": "Minbeop781jo6hangheoga",
    "term": "<<민법781조6항허가>>"
-  },
-  {
-   "ident": "Minbeopje27jo",
-   "term": "<<민법제27조>>"
   },
   {
    "ident": "Balgeup",
@@ -2745,64 +2769,8 @@
    "term": "<<정하다>>"
   },
   {
-   "ident": "Je121jogwataeryo",
-   "term": "<<제121조과태료>>"
-  },
-  {
-   "ident": "Je122jogwataeryo",
-   "term": "<<제122조과태료>>"
-  },
-  {
-   "ident": "Je1hangbalgeup",
-   "term": "<<제1항발급>>"
-  },
-  {
-   "ident": "Je1hangbalgeup1",
-   "term": "<<제1항발급/1>>"
-  },
-  {
-   "ident": "Je1hangbonmunsingo",
-   "term": "<<제1항본문신고>>"
-  },
-  {
-   "ident": "Je1hanguigyeongu",
-   "term": "<<제1항의경우>>"
-  },
-  {
-   "ident": "Je1hangjeokyong",
-   "term": "<<제1항적용>>"
-  },
-  {
-   "ident": "Je1hangje2hangcheori",
-   "term": "<<제1항제2항처리>>"
-  },
-  {
-   "ident": "Je3hangseoryu",
-   "term": "<<제3항서류>>"
-  },
-  {
-   "ident": "Je3hogyeongu",
-   "term": "<<제3호경우>>"
-  },
-  {
    "ident": "Je4hoje5hogyeongu",
    "term": "<<제4호제5호경우>>"
-  },
-  {
-   "ident": "Je58jojunyong",
-   "term": "<<제58조준용>>"
-  },
-  {
-   "ident": "Je74jojunyong",
-   "term": "<<제74조준용>>"
-  },
-  {
-   "ident": "Je85josaram",
-   "term": "<<제85조사람>>"
-  },
-  {
-   "ident": "Je9joje2hangsahangoe",
-   "term": "<<제9조제2항사항외>>"
   },
   {
    "ident": "Jesi",
@@ -2905,6 +2873,10 @@
    "term": "<<준용>>"
   },
   {
+   "ident": "JunyongQ",
+   "term": "<<준용□>>"
+  },
+  {
    "ident": "Junyonggyujeong",
    "term": "<<준용규정>>"
   },
@@ -2923,10 +2895,6 @@
   {
    "ident": "Junyongsimrigyujeong",
    "term": "<<준용심리규정>>"
-  },
-  {
-   "ident": "Junyongje58jo",
-   "term": "<<준용제58조>>"
   },
   {
    "ident": "Junganggwanrisososokgongmuwon",
@@ -3261,6 +3229,10 @@
    "term": "<<출생확인필요>>"
   },
   {
+   "ident": "ChulsaenghuQ",
+   "term": "<<출생후□>>"
+  },
+  {
    "ident": "Chulseok",
    "term": "<<출석>>"
   },
@@ -3417,6 +3389,10 @@
    "term": "<<통지/1>>"
   },
   {
+   "ident": "TongjigihanQ",
+   "term": "<<통지기한□>>"
+  },
+  {
    "ident": "Tongjibateum",
    "term": "<<통지받음>>"
   },
@@ -3467,6 +3443,10 @@
   {
    "ident": "Pangyeolhwakjeongil",
    "term": "<<판결확정일>>"
+  },
+  {
+   "ident": "PangyeolhwakjeongilihuQ",
+   "term": "<<판결확정일이후□>>"
   },
   {
    "ident": "Piseongnyeonhugyeonin",
@@ -3689,8 +3669,8 @@
    "term": "<<확정판결일>>"
   },
   {
-   "ident": "Hwakjeonghu1gaewolinae",
-   "term": "<<확정후1개월이내>>"
+   "ident": "HwakjeonghuQ",
+   "term": "<<확정후□>>"
   },
   {
    "ident": "Hoebo",

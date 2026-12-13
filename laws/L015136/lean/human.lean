@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L015136
 open Lawlean Lawlean.Sym
 
-opaque «40명이내» : World → Entity → Prop
 opaque «갖추기/1» : World → Entity → Prop
 opaque «객관적» : World → Entity → Prop
 opaque «공동» : World → Entity → Prop
@@ -25,7 +24,6 @@ opaque «법령추진/1» : World → Entity → Prop
 opaque «변경/1» : World → Entity → Prop
 opaque «보고서작성의결/1» : World → Entity → Prop
 opaque «보장/1» : World → Entity → Prop
-opaque «부위원장2명» : World → Entity → Prop
 opaque «비용지원/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «사고조사/1» : World → Entity → Prop
 opaque «사업/1» : World → Entity → Prop
@@ -40,7 +38,6 @@ opaque «안전사고원인제공» : World → Entity → Entity → Prop
 opaque «안전영향계획/1» : World → Entity → Prop
 opaque «요구받은자» : World → Entity → Prop
 opaque «요청에따름/1» : World → Entity → Prop
-opaque «위원장1명» : World → Entity → Prop
 opaque «위촉위원» : World → Entity → Prop
 opaque «위촉임명/1» : World → Entity → Prop
 opaque «위탁/1» : World → Entity → Prop
@@ -48,7 +45,6 @@ opaque «위탁/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «위험» : World → Entity → Prop
 opaque «의견반영/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «이법권리» : World → Entity → Prop
-opaque «임기2년» : World → Entity → Prop
 opaque «자료요청/1» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «전문적» : World → Entity → Prop
@@ -74,6 +70,11 @@ opaque «협력/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 opaque «회복조치/1» : World → Entity → Prop
 opaque «훼손/1» : World → Entity → Prop
+
+opaque «부위원장□» : Quantity.Value → World → Entity → Prop
+opaque «위원장□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «재직기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적취지» : World → Entity → Prop
 
@@ -482,8 +483,6 @@ opaque «공무원간주» : World → Entity → Prop
 opaque «구성» : World → Entity → Entity → Prop
 
 opaque «재해재난관리종사» : World → Entity → Entity → Prop
-
-opaque «재직기간10년이상» : World → Entity → Prop
 
 opaque «시책» : World → Entity → Prop
 
@@ -906,7 +905,7 @@ def A9.N10 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 위원구성 (y 는 생명안전위원회 x 의 위원으로 구성됨)
-    act := fun w (x, y) => ((«위원구성» w y x) ∧ («위원장1명» w y) ∧ («부위원장2명» w y) ∧ («40명이내» w y)) }
+    act := fun w (x, y) => ((«위원구성» w y x) ∧ («위원장□» (.count 1 "명") w y) ∧ («부위원장□» (.count 2 "명") w y) ∧ (Quantity.denotes w y (.bound .le (.count 40 "명")))) }
 
 --| 생명안전기본법 · L015136.A9.P4 · 규범 N11 (declaration)
 def A9.N11 : NormB (Entity × Entity) :=
@@ -926,7 +925,7 @@ def A9.N12 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («위촉위원» w x)
     --| 조건: -
-    cond := fun w (x, e) => («임기2년» w x)
+    cond := fun w (x, e) => («임기□» (.period { years := 2 }) w x)
     --| 행위: 임기연임 (사건 e 에서 위촉위원 x 가 연임한다(한 차례 한정))
     act := fun w (x, e) => ((«임기연임» w e x) ∧ («한차례한정» w e)) }
 
@@ -1574,7 +1573,7 @@ def A19.N2 : NormB (Entity × Entity) :=
     --| 주체: 조사위원회 (x 는 국무총리 소속 국가안전사고조사위원회)
     subject := fun w (x, y) => («조사위원회» w x)
     --| 조건: 위원 (x 는 조사위원회의 위원), 고위공무원 (고위공무원단에 속하는 공무원), 재직기간10년이상 (x 가 판사·검사·군법무관·변호사 등의 직에 10년 이상 재직한 사람)
-    cond := fun w (x, y) => ((«위원» w y) ∧ ((«고위공무원» w y) ∨ («판사검사군법무관변호사재직» w y)) ∧ («재직기간10년이상» w y))
+    cond := fun w (x, y) => ((«위원» w y) ∧ ((«고위공무원» w y) ∨ («판사검사군법무관변호사재직» w y)) ∧ («재직기간□» (.bound .ge (.period { years := 10 })) w y))
     --| 행위: 임명 (사건 e 에서 x 가 y 를 임명한다)
     act := fun w (x, y) => (∃ e : Entity, ((«임명» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 

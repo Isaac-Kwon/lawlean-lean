@@ -31,7 +31,6 @@ opaque «인증/1» : World → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «자료제출요구/1» : World → Entity → Prop
 opaque «자료제출요구/2» : World → Entity → Entity → Prop
-opaque «제1항업무» : World → Entity → Prop
 opaque «존재» : World → Entity → Prop
 opaque «지원» : World → Entity → Prop
 opaque «창업촉진/1» : World → Entity → Prop
@@ -41,6 +40,9 @@ opaque «필요» : World → Entity → Prop
 opaque «행정지원/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -201,8 +203,6 @@ opaque «부정지정» : World → Entity → Prop
 opaque «지정요건미달» : World → Entity → Entity → Prop
 
 opaque «미이수처리» : World → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Prop
 
 opaque «통계작성» : World → Entity → Entity → Prop
 
@@ -910,7 +910,7 @@ def A12.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, b, g) => («국토교통부장관» w x)
     --| 조건: 양성기관 (x 는 전문인력 양성기관으로 지정된 기관), 지정 (c 는 개체 y 에 대한 지정 행위(처분)), 제1호해당 (지정 g 가 제1호(거짓·부정한 방법 지정)에 해당함), 지정요건미달 (양성기관 b 가 지정 요건에 기간 d 동안 계속 미달함), 3개월이상 (기간 d 가 3개월 이상임), 미이수처리 (양성기관 b 가 교육훈련을 이수하지 아니한 사람을 이수한 것으로 처리함)
-    cond := fun w (x, b, g) => (∃ d : Entity, ((«양성기관» w b) ∧ («지정» w g b) ∧ ((«제1호해당» w g) ∨ ((«지정요건미달» w b d) ∧ (OT.evaluative "계속하여 3개월 이상" "L013041.A12.P5.I2" w d)) ∨ («미이수처리» w b))))
+    cond := fun w (x, b, g) => (∃ d : Entity, ((«양성기관» w b) ∧ («지정» w g b) ∧ ((«□해당» (.ref "L013041.A12.P5.I1") w g) ∨ ((«지정요건미달» w b d) ∧ (Quantity.denotes w d (.bound .ge (.period { months := 3 })))) ∨ («미이수처리» w b))))
     --| 행위: 지정취소 (x 는 심사대행기관의 지정취소 처분)
     act := fun w (x, b, g) => (∃ e : Entity, ((«지정취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e g)) }
 
@@ -1109,7 +1109,7 @@ def A17.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, k) => («심사대행기관의장» w x)
     --| 조건: -
-    cond := fun w (x, y, k) => (∃ a : Entity, ((«제1항업무» w a) ∧ («수행» w x a) ∧ («필요» w a)))
+    cond := fun w (x, y, k) => (∃ a : Entity, ((«□업무» (.ref "L013041.A17.P1") w a) ∧ («수행» w x a) ∧ («필요» w a)))
     --| 행위: 협조요청 (e 는 행위자 x 가 중앙행정기관등 y 에 데이터 제출 등 협조를 요청하는 행위)
     act := fun w (x, y, k) => (∃ e : Entity, ((«협조요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e y)) }
 

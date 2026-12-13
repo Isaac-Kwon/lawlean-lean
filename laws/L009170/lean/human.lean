@@ -74,7 +74,6 @@ opaque «적용대상» : World → Entity → Entity → Prop
 opaque «절차준수/1» : World → Entity → Prop
 opaque «정보공개/3» : World → Entity → Entity → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제1항에따라승인을받은자» : World → Entity → Prop
 opaque «제보고대상» : World → Entity → Prop
 opaque «제한» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
@@ -100,6 +99,9 @@ opaque «허가받거나신고한자» : World → Entity → Entity → Prop
 opaque «허가받은자» : World → Entity → Entity → Prop
 opaque «협의/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «효율적운영» : World → Entity → Prop
+
+opaque «□에따라승인을받은자» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «시행필요사항» : World → Entity → Prop
 
@@ -200,8 +202,6 @@ opaque «지정» : World → Entity → Entity → Prop
 opaque «의정서이행업무» : World → Entity → Entity → Prop
 
 opaque «의정서» : World → Entity → Prop
-
-opaque «제19조해당» : World → Entity → Prop
 
 opaque «업무수행방법» : World → Entity → Entity → Prop
 def «업무수행방법».delegated : Delegated Unit :=
@@ -508,8 +508,6 @@ opaque «폐쇄명령» : World → Entity → Entity → Prop
 opaque «운영정지명령» : World → Entity → Entity → Entity → Prop
 
 opaque «허가취소» : World → Entity → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Prop
 
 opaque «부정수단허가» : World → Entity → Entity → Prop
 
@@ -962,7 +960,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (e, a) => True
     --| 조건: 의정서 (x 는 「바이오안전성에 관한 카르타헤나 의정서」), 제19조해당 (x 는 의정서 제19조가 규정하는 사항)
-    cond := fun w (e, a) => ((«의정서» w a) ∧ («제19조해당» w a))
+    cond := fun w (e, a) => ((«의정서» w a) ∧ («□해당» (.ref "L009170.A19") w a))
     --| 행위: 국가연락기관 (x 는 의정서 제19조에 따른 국가연락기관), 외교부 (x 는 외교부), 지정 (e 는 기관 x 를 역할 y 로 지정하는 행위)
     act := fun w (e, a) => (∃ b : Entity, ((«국가연락기관» w b) ∧ («외교부» w b) ∧ («지정» w e b) ∧ Sym.«대상» w e a)) }
 
@@ -1373,7 +1371,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L009170.A12.P2"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, c, e) => («제1항에따라승인을받은자» w x)
+    subject := fun w (x, c, e) => («□에따라승인을받은자» (.ref "L009170.A12.P1") w x)
     --| 조건: 승인사항 (c 는 행위자 x 가 받은 승인의 사항)
     cond := fun w (x, c, e) => ((«승인사항» w c x) ∧ («변경» w x c))
     --| 행위: 변경승인 (사건 e 에서 승인받은 사항 k 에 대한 변경승인)
@@ -1630,7 +1628,7 @@ def A23.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 허가취소 (사건 e 는 개체 i 의 허가를 취소하는 처분이다), 폐쇄명령 (사건 e 는 시설 i 의 폐쇄를 명하는 처분이다), 운영정지명령 (사건 e 는 시설 i 의 운영을 기간 p 동안 정지하도록 명하는 처분이다)
     act := fun w (x, i, p) => (∃ e : Entity, ((«허가취소» w e i) ∨ («폐쇄명령» w e i) ∨ («운영정지명령» w e i p)))
     --| 면제: 제1호해당 (x 가 제1항 제1호(속임수·부정한 방법으로 허가·신고)에 해당한다), 부정수단허가 (x 가 속임수·부정한 방법으로 개체 i 의 허가 또는 신고를 받았다)
-    exempt := fun w (x, i, p) => (¬ ((«제1호해당» w x) ∧ («부정수단허가» w x i)) ∧ True) }
+    exempt := fun w (x, i, p) => (¬ ((«□해당» (.ref "L009170.A23.P1.I1") w x) ∧ («부정수단허가» w x i)) ∧ True) }
 
 --| 유전자변형생물체의 국가간 이동 등에 관한 법률 · L009170.A23.P2 · 규범 N2 (power)
 --| 단서: 제1호 또는 제2호 해당 시 취소·폐쇄 명령은 의무임.
@@ -1644,7 +1642,7 @@ def A23.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 허가취소 (사건 e 는 개체 i 의 허가를 취소하는 처분이다), 폐쇄명령 (사건 e 는 시설 i 의 폐쇄를 명하는 처분이다), 운영정지명령 (사건 e 는 시설 i 의 운영을 기간 p 동안 정지하도록 명하는 처분이다)
     act := fun w (x, i, p) => (∃ e : Entity, ((«허가취소» w e i) ∨ («폐쇄명령» w e i) ∨ («운영정지명령» w e i p)))
     --| 면제: 제1호해당 (x 가 제1항 제1호(속임수·부정한 방법으로 허가·신고)에 해당한다), 부정수단허가 (x 가 속임수·부정한 방법으로 개체 i 의 허가 또는 신고를 받았다)
-    exempt := fun w (x, i, p) => (¬ ((«제1호해당» w x) ∧ («부정수단허가» w x i)) ∧ True) }
+    exempt := fun w (x, i, p) => (¬ ((«□해당» (.ref "L009170.A23.P2.I1") w x) ∧ («부정수단허가» w x i)) ∧ True) }
 
 --| 유전자변형생물체의 국가간 이동 등에 관한 법률 · L009170.A23.P3 · 규범 N3 (power)
 def A23.N3 : NormB (Entity × Entity × Entity) :=
@@ -2135,7 +2133,8 @@ def A39.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A14.N1 w (x, y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 유전자변형생물체의 국가간 이동 등에 관한 법률 · L009170.A39.I2 · 형벌 (필수, 법원)
 def A39.I2 : SanctionB :=
@@ -2145,7 +2144,8 @@ def A39.I2 : SanctionB :=
     --| 부과 요건: 승인취소유전자변형생물체 (x 는 제17조제1항제1호에 따라 승인이 취소된 유전자변형생물체), 수입생산 (x 가 y 를 수입하거나 생산함)
     trigger := fun w x => (∃ y : Entity, ((«승인취소유전자변형생물체» w y) ∧ («수입생산» w x y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 유전자변형생물체의 국가간 이동 등에 관한 법률 · L009170.A39.I3 · 형벌 (필수, 법원)
 def A39.I3 : SanctionB :=
@@ -2155,7 +2155,8 @@ def A39.I3 : SanctionB :=
     --| 부과 요건: 폐기반송명령위반유통 (x 가 제23조의2제1항의 폐기·반송 명령을 위반하여 생물체 y 를 국내에 유통하게 함)
     trigger := fun w x => (∃ y : Entity, («폐기반송명령위반유통» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 유전자변형생물체의 국가간 이동 등에 관한 법률 · L009170.A40.I1 · 형벌 (필수, 법원)
 def A40.I1 : SanctionB :=
@@ -2165,7 +2166,8 @@ def A40.I1 : SanctionB :=
     --| 부과 요건: 유전자변형생물체 (x 는 현대생명공학기술을 이용하여 새롭게 조합된 유전물질을 포함하고 있는 생물체), 수입 (x 가 y 를 수입하는 행위 (사건 아님: 행위자·객체 관계)), 생산 (x 는 유전자변형생물체를 생산하는 행위), 승인받음 (x 가 i 에 대해 승인 또는 변경승인을 받았다)
     trigger := fun w x => (∃ i : Entity, ((«유전자변형생물체» w i) ∧ ((«수입» w x i) ∨ («생산/2» w x i)) ∧ ¬ («승인받음» w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 유전자변형생물체의 국가간 이동 등에 관한 법률 · L009170.A40.I2 · 형벌 (필수, 법원)
 def A40.I2 : SanctionB :=
@@ -2175,7 +2177,8 @@ def A40.I2 : SanctionB :=
     --| 부과 요건: 유전자변형생물체 (x 는 현대생명공학기술을 이용하여 새롭게 조합된 유전물질을 포함하고 있는 생물체), 승인취소 (행정청 x 가 승인 y 를 취소하는 처분), 수입 (x 가 y 를 수입하는 행위 (사건 아님: 행위자·객체 관계)), 생산 (x 는 유전자변형생물체를 생산하는 행위)
     trigger := fun w x => (∃ i : Entity, ((«유전자변형생물체» w i) ∧ («승인취소/1» w i) ∧ ((«수입» w x i) ∨ («생산/2» w x i))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 유전자변형생물체의 국가간 이동 등에 관한 법률 · L009170.A40.I3 · 형벌 (필수, 법원)
 def A40.I3 : SanctionB :=
@@ -2185,7 +2188,8 @@ def A40.I3 : SanctionB :=
     --| 부과 요건: 연구시설 (x 는 유전자변형생물체를 개발하거나 실험하는 시설), 허가받음 (x 가 f 에 대해 허가 또는 변경허가를 받았다), 연구시설운영 (x 가 연구시설 f 를 설치ㆍ운영한다)
     trigger := fun w x => (∃ f : Entity, ((«연구시설» w f) ∧ ¬ («허가받음» w x f) ∧ («연구시설운영» w x f)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 유전자변형생물체의 국가간 이동 등에 관한 법률 · L009170.A40.I4 · 형벌 (필수, 법원)
 def A40.I4 : SanctionB :=
@@ -2195,7 +2199,8 @@ def A40.I4 : SanctionB :=
     --| 부과 요건: 유전자변형생물체 (x 는 현대생명공학기술을 이용하여 새롭게 조합된 유전물질을 포함하고 있는 생물체), 승인받음 (x 가 i 에 대해 승인 또는 변경승인을 받았다), 개발실험 (x 가 생물체 i 를 개발ㆍ실험함)
     trigger := fun w x => (∃ i : Entity, ((«유전자변형생물체» w i) ∧ ¬ («승인받음» w x i) ∧ («개발실험» w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 유전자변형생물체의 국가간 이동 등에 관한 법률 · L009170.A40.I5 · 형벌 (필수, 법원)
 def A40.I5 : SanctionB :=
@@ -2205,7 +2210,8 @@ def A40.I5 : SanctionB :=
     --| 부과 요건: 생산공정이용시설 (x 는 생산공정 중에 유전자변형생물체를 이용하는 시설), 생산공정허가받음 (x 가 g 에 대해 허가 또는 변경허가를 받았다), 생산공정시설운영 (x 가 생산공정이용시설 g 를 설치ㆍ운영한다)
     trigger := fun w x => (∃ g : Entity, ((«생산공정이용시설» w g) ∧ ¬ («생산공정허가받음» w x g) ∧ («생산공정시설운영» w x g)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 유전자변형생물체의 국가간 이동 등에 관한 법률 · L009170.A40.I6 · 형벌 (필수, 법원)
 def A40.I6 : SanctionB :=
@@ -2215,7 +2221,8 @@ def A40.I6 : SanctionB :=
     --| 부과 요건: 유전자변형생물체 (x 는 현대생명공학기술을 이용하여 새롭게 조합된 유전물질을 포함하고 있는 생물체), 승인받음 (x 가 i 에 대해 승인 또는 변경승인을 받았다), 생산공정이용 (x 가 생물체 i 를 생산공정이용시설에서 이용한다)
     trigger := fun w x => (∃ i : Entity, ((«유전자변형생물체» w i) ∧ ¬ («승인받음» w x i) ∧ («생산공정이용» w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 유전자변형생물체의 국가간 이동 등에 관한 법률 · L009170.A41 · 형벌 (필수, 법원)
 def A41 : SanctionB :=
@@ -2235,7 +2242,8 @@ def A42.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A24.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 유전자변형생물체의 국가간 이동 등에 관한 법률 · L009170.A42.I2 · 징역 (필수, 법원)
 def A42.N2 : SanctionB :=
@@ -2245,7 +2253,8 @@ def A42.N2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A25.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 유전자변형생물체의 국가간 이동 등에 관한 법률 · L009170.A44.P1 · 과태료 (필수, 관계 중앙행정기관 또는 국가책임기관의 장)
 def A44.P1 : SanctionB :=

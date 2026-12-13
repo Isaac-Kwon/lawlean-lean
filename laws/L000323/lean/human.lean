@@ -68,6 +68,10 @@ opaque «협력/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «회수» : World → Entity → Entity → Prop
 
+opaque «□기관» : Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+
 opaque «환경친화적산업구조구축» : World → Entity → Prop
 
 opaque «에너지자원절약» : World → Entity → Prop
@@ -326,8 +330,6 @@ opaque «사업추진» : World → Entity → Entity → Prop
 
 opaque «사업지원» : World → Entity → Entity → Prop
 
-opaque «제2항사업» : World → Entity → Prop
-
 opaque «기관단체사업자» : World → Entity → Prop
 
 opaque «국제환경규제대응시책» : World → Entity → Prop
@@ -451,8 +453,6 @@ opaque «생태산업육성» : World → Entity → Prop
 opaque «금속자원재자원화지원» : World → Entity → Prop
 
 opaque «제품설계공정지원» : World → Entity → Prop
-
-opaque «제6조제2항기관» : World → Entity → Prop
 
 opaque «사업수행» : World → Entity → Entity → Prop
 
@@ -667,8 +667,6 @@ opaque «벌금» : World → Entity → Prop
 opaque «위반행위» : World → Entity → Entity → Prop
 
 opaque «사업자위반» : World → Entity → Entity → Prop
-
-opaque «제29조위반» : World → Entity → Prop
 
 opaque «업무관련» : World → Entity → Entity → Prop
 
@@ -1242,7 +1240,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, e, y) => («산업통상부장관» w x)
     --| 조건: 제2항사업 (x 는 제9조제2항에 따른 사업이다), 기관단체사업자 (x 는 기관·단체·사업자 등이다)
-    cond := fun w (x, e, y) => ((«제2항사업» w y) ∧ («기관단체사업자» w y))
+    cond := fun w (x, e, y) => ((«□사업» (.ref "L000323.A9.P2") w y) ∧ («기관단체사업자» w y))
     --| 행위: 사업지원 (사건 e 에서 x 가 사업을 하는 기관·단체·사업자 y 에게 필요한 지원을 한다), 필요지원 (필요한 지원)
     act := fun w (x, e, y) => (∃ e : Entity, ((«사업지원/3» w e x y) ∧ (OT.evaluative "필요한 지원" "L000323.A6.P2" w e))) }
 
@@ -1470,7 +1468,7 @@ def A20.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, y, p) => («산업통상부장관» w x)
     --| 조건: 제6조제2항기관 (x 는 제6조제2항에 따른 기관·단체·사업자 등), 사업수행 (주체 y 가 사업 z 를 수행함), 순환경제촉진사업 (x 는 산업부문 순환경제 촉진을 위한 사업)
-    cond := fun w (x, y, p) => ((«제6조제2항기관» w y) ∧ («사업수행» w y p) ∧ («순환경제촉진사업» w p))
+    cond := fun w (x, y, p) => ((«□기관» (.ref "L000323.A6.P2") w y) ∧ («사업수행» w y p) ∧ («순환경제촉진사업» w p))
     --| 행위: 자금출연보조 (c 는 자금을 출연 또는 보조함), 지원 (x 가 y 에 대해 필요한 지원을 하는 행위)
     act := fun w (x, y, p) => (∃ e c : Entity, (((«자금출연보조/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c) ∨ ((«지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)))
     --| 면제: -
@@ -1823,7 +1821,7 @@ def A30.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법인대표자 (x 는 법인의 대표자), 법인대리인 (x 는 법인의 대리인), 법인사용인 (x 는 법인의 사용인), 법인종업원 (x 는 법인의 그 밖의 종업원)
     subject := fun w (e, x, y) => ((«법인대표자» w x) ∨ («법인대리인» w x) ∨ («법인사용인» w x) ∨ («법인종업원» w x))
     --| 조건: 위반행위 (x 가 대상 조문 제29조의 위반행위를 함 (사건 e)), 제29조위반 (e 가 제29조 위반행위), 업무관련 (사건 e 가 개체 y 의 업무에 관하여 이루어짐), 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조))
-    cond := fun w (e, x, y) => ((«위반행위» w e x) ∧ («제29조위반» w e) ∧ («업무관련» w e y) ∧ («법인» w y))
+    cond := fun w (e, x, y) => ((«위반행위» w e x) ∧ («□위반» (.ref "L000323.A29") w e) ∧ («업무관련» w e y) ∧ («법인» w y))
     --| 행위: 벌금형부과 (사건 e 에서 대상 개체 y 에 벌금형을 과함)
     act := fun w (e, x, y) => («벌금형부과» w e y)
     --| 면제: 상당한주의감독 (법인·개인이 위반행위 방지를 위해 상당한 주의와 감독을 게을리 하지 않음 (불확정 개념))

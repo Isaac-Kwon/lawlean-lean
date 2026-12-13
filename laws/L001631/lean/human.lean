@@ -44,6 +44,9 @@ opaque «치료» : World → Entity → Prop
 opaque «필요하다고인정» : World → Entity → Prop
 opaque «확정계획통지/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□민방위사태» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+
 opaque «목적규정» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
@@ -352,8 +355,6 @@ opaque «중앙민방위협의회심의» : World → Entity → Entity → Prop
 
 opaque «확대조직» : World → Entity → Entity → Prop
 
-opaque «제2조제1호가목해당» : World → Entity → Prop
-
 opaque «검열» : World → Entity → Entity → Prop
 
 opaque «민방위대운영개선발전» : World → Entity → Prop
@@ -623,8 +624,6 @@ def «지원기준절차방법».delegated : Delegated Unit :=
 opaque «위해행위위임» : World → Entity → Prop
 def «위해행위위임».delegated : Delegated Unit :=
   { src := "L001631.A32_3.P1", instrument := "대통령령", what := "민방위사태에 이르지 아니한 적의 직접적 위해 행위 중 지원 대상이 되는 것" }
-
-opaque «제2조제1호나목민방위사태» : World → Entity → Prop
 
 opaque «건물» : World → Entity → Prop
 
@@ -1139,7 +1138,7 @@ def A18.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국무총리 (x 는 국무총리)
     subject := fun w (x, i, s) => («국무총리» w x)
     --| 조건: 비상사태 (x 는 전시ㆍ사변 또는 이에 준하는 비상사태 (제2조제1호가목)), 발생 (k 가 발생함), 제2조제1호가목해당 (x 는 제2조제1호가목 상황에 해당함), 중앙민방위협의회심의 (사건 e: 중앙민방위협의회가 대상 i 를 심의함)
-    cond := fun w (x, i, s) => (∃ s : Entity, ((«비상사태» w s) ∧ («발생» w s) ∧ («제2조제1호가목해당» w s) ∧ (∃ e : Entity, ((«중앙민방위협의회심의» w e i) ∧ Sym.«행위자» w e x))))
+    cond := fun w (x, i, s) => (∃ s : Entity, ((«비상사태» w s) ∧ («발생» w s) ∧ («□해당» (.ref "L001631.A2.I1.S1") w s) ∧ (∃ e : Entity, ((«중앙민방위협의회심의» w e i) ∧ Sym.«행위자» w e x))))
     --| 행위: 확대조직 (사건 e: 민방위대를 50세 해까지의 남성으로 조직함), 민방위대 (x 는 민방위대이다)
     act := fun w (x, i, s) => (∃ e : Entity, ((∃ auto3 : Entity, ((«민방위대» w auto3) ∧ («확대조직» w e auto3))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1557,7 +1556,7 @@ def A32_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, y, e) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 피해 (사람 y 가 사건 e 로 생명·신체·재산 피해를 입었다), 제2조제1호나목민방위사태 (x 는 제2조제1호나목에 해당하는 민방위사태 (「통합방위법」 제2조제3호 통합방위사태)), 적의위해행위 (사건 e 는 민방위사태에 이르지 아니한 적(敵)의 직접적인 위해 행위이다 (대통령령 위해 행위에 해당)), 위해행위위임
-    cond := fun w (x, y, e) => (∃ f : Entity, ((«피해» w y f) ∧ ((«제2조제1호나목민방위사태» w f) ∨ («적의위해행위/1» w f)) ∧ («위해행위위임» w f)))
+    cond := fun w (x, y, e) => (∃ f : Entity, ((«피해» w y f) ∧ ((«□민방위사태» (.ref "L001631.A2.I1.S2") w f) ∨ («적의위해행위/1» w f)) ∧ («위해행위위임» w f)))
     --| 행위: 피해액 (c 는 피해 e 의 피해액), 지원 (사건 e 는 주체 x 가 피해자 y 에게 피해액의 일부 또는 전부를 지원하는 행위이다)
     act := fun w (x, y, e) => (∃ f : Entity, (∃ c : Entity, ((«피해액» w c f) ∧ («지원» w e x y) ∧ Sym.«대상» w e c ∧ Sym.«내용» w e c))) }
 
@@ -1615,7 +1614,8 @@ def A36.I1 : SanctionB :=
     --| 부과 요건: 동원명령 (사건 e 는 개인 x 에게 민방위대 동원을 명하는 명령이다), 동원응함 (사건 e 에서 x 가 동원명령 e 에 응한다), 민방위사태발생우려 (x 는 민방위사태가 발생할 우려가 있는 상황이다)
     trigger := fun w x => (∃ e : Entity, ((«동원명령» w e x) ∧ ¬ («동원응함» w x e) ∧ («민방위사태발생우려» w x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 민방위기본법 · L001631.A36.I2 · 징역 (필수, 법원)
 def A36.I2 : SanctionB :=
@@ -1625,7 +1625,8 @@ def A36.I2 : SanctionB :=
     --| 부과 요건: 명령이행 (사건 e 에서 x 가 명령 대상 e 를 이행한다), 민방위사태발생우려 (x 는 민방위사태가 발생할 우려가 있는 상황이다)
     trigger := fun w x => (∃ e : Entity, ((«명령이행» w x e) ∧ («민방위사태발생우려» w x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 민방위기본법 · L001631.A36.I3 · 징역 (필수, 법원)
 def A36.I3 : SanctionB :=
@@ -1635,7 +1636,8 @@ def A36.I3 : SanctionB :=
     --| 부과 요건: 불이익처우 (사건 e 에서 x 가 민방위대원 y 에게 불이익한 처우를 행한다)
     trigger := fun w x => (∃ e y : Entity, («불이익처우/3» w e x y))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 민방위기본법 · L001631.A37.I1 · 징역 (필수, 법원)
 def A37.I1 : SanctionB :=
@@ -1645,6 +1647,7 @@ def A37.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A15.N1 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 end Lawlean.Sym.L001631

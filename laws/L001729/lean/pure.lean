@@ -25,6 +25,9 @@ opaque Ibeopjeongui : World → Entity → Entity → Prop
 opaque Jingsu : World → Entity → Prop
 opaque Haengjeongcheong : World → Entity → Prop
 
+opaque SaeopyeondoQ : Quantity.Value → World → Entity → Prop
+opaque JungganyenapgiganjongryohuQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Mokjeok : World → Entity → Entity → Prop
 
 opaque Yongeotteut : World → Entity → Prop
@@ -149,8 +152,6 @@ opaque Jungganyenapseaeknapbu : World → Entity → Entity → Entity → Prop
 
 opaque Jungganyenapgigan : World → Entity → Entity → Prop
 
-opaque Jungganyenapgiganjongryohu2gaewolinae : World → Entity → Entity → Prop
-
 opaque Jikjeongwasegigansanchulseaekhwakjeong : World → Entity → Entity → Prop
 
 opaque Jungganyenapseaek : World → Entity → Entity → Prop
@@ -172,8 +173,6 @@ def Jungganyenapbangbeop.delegated : Delegated Unit :=
 opaque Jungganyenapteukrye : World → Entity → Entity → Prop
 def Jungganyenapteukrye.delegated : Delegated Unit :=
   { src := "L001729.A8_2.P2", instrument := "대통령령", what := "합병·분할·사업연도 변경 등이 있는 경우의 중간예납" }
-
-opaque Saeopyeondo3gaewoliha : World → Entity → Prop
 
 opaque Sinseolbeopin : World → Entity → Prop
 
@@ -369,8 +368,8 @@ def A8.N2 : NormB (Entity × Entity) :=
 def A8_2.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
   { src := "L001729.A8_2.P1"
     kind := .obligation
-    subject := fun w (x, k, p, t, b) => ((Geumyungboheomeopja w x) ∧ ¬ (Saeopyeondo3gaewoliha w x))
-    cond := fun w (x, k, p, t, b) => ((Jungganyenapgigan w p k) ∧ (Jungganyenapgiganjongryohu2gaewolinae w p t) ∧ (Gwanhalsemuseohangukeunhaengchesingwanseo w b))
+    subject := fun w (x, k, p, t, b) => ((Geumyungboheomeopja w x) ∧ ¬ (SaeopyeondoQ (.bound .le (.period { months := 3 })) w x))
+    cond := fun w (x, k, p, t, b) => ((Jungganyenapgigan w p k) ∧ (JungganyenapgiganjongryohuQ (.bound .le (.period { months := 2 })) w p t) ∧ (Gwanhalsemuseohangukeunhaengchesingwanseo w b))
     act := fun w (x, k, p, t, b) => (∃ c : Entity, ((Jungganyenapseaek w c k) ∧ (Jungganyenapseaeksanjeong w x k) ∧ (Jungganyenapseaeknapbu w x k b)))
     exempt := fun w (x, k, p, t, b) => (Jungganyenapseaekmyeonjesayu w x k) }
 

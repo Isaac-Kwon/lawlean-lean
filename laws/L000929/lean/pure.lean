@@ -55,8 +55,6 @@ opaque Gwanrijeonhwan : World → Entity → Entity → Prop
 
 opaque Musang : World → Entity → Prop
 
-opaque Gukyujaesanbeop17jo : World → Entity → Prop
-
 opaque Daeyeo : World → Entity → Entity → Prop
 
 opaque Jijachejaesan : World → Entity → Prop

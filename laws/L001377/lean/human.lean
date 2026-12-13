@@ -10,8 +10,6 @@ open Lawlean Lawlean.Sym
 opaque «경호처» : World → Entity → Prop
 opaque «계급정년산정» : World → Entity → Prop
 opaque «공표/1» : World → Entity → Prop
-opaque «국가공무원법제17조적용» : World → Entity → Prop
-opaque «국가공무원법제18조적용» : World → Entity → Prop
 opaque «두다/1» : World → Entity → Prop
 opaque «배치» : World → Entity → Prop
 opaque «법» : World → Entity → Prop
@@ -31,6 +29,10 @@ opaque «지정/1» : World → Entity → Prop
 opaque «차장/2» : World → Entity → Entity → Prop
 opaque «차장수» : World → Entity → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□외» : Quantity.Value → World → Entity → Prop
+opaque «□요건충족» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -139,8 +141,6 @@ opaque «5급이상» : World → Entity → Prop
 opaque «5급상당이상» : World → Entity → Prop
 
 opaque «임용권» : World → Entity → Entity → Prop
-
-opaque «제1항외» : World → Entity → Prop
 
 opaque «전보등사항» : World → Entity → Prop
 
@@ -276,10 +276,6 @@ opaque «국가공무원법준용» : World → Entity → Entity → Prop
 
 opaque «특별규정» : World → Entity → Prop
 
-opaque «국가공무원법제17조적용배제» : World → Entity → Prop
-
-opaque «국가공무원법제18조적용배제» : World → Entity → Prop
-
 opaque «협조요청» : World → Entity → Entity → Prop
 
 opaque «국가기관장» : World → Entity → Prop
@@ -347,8 +343,6 @@ opaque «8급이하» : World → Entity → Prop
 opaque «사법경찰관직무» : World → Entity → Entity → Prop
 
 opaque «사법경찰리직무» : World → Entity → Entity → Prop
-
-opaque «제1항요건충족» : World → Entity → Prop
 
 opaque «징역» : World → Entity → Prop
 
@@ -575,7 +569,7 @@ def A7.N2 : NormB (Entity × Entity) :=
     --| 조건: 경호공무원 (x 는 경호공무원 (처장의 제청으로 서울중앙지방공소청장이 지명한 자)), 별정직국가공무원 (x 는 별정직 국가공무원)
     cond := fun w (x, y) => ((«경호공무원» w y) ∨ («별정직국가공무원» w y))
     --| 행위: 임용권 (x 가 y 에 대한 임용권을 가진다), 제1항외 (사건 e 가 제1항 외의 임용권 행사이다)
-    act := fun w (x, y) => ((«임용권» w x y) ∧ ¬ («제1항외» w x)) }
+    act := fun w (x, y) => ((«임용권» w x y) ∧ ¬ («□외» (.ref "L001377.A7.P1") w x)) }
 
 --| 대통령 등의 경호에 관한 법률 · L001377.A8.P1 · 규범 N1 (declaration)
 --| 임용 자격 선언
@@ -845,7 +839,7 @@ def A14.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: -
-    act := fun w x => (¬ («국가공무원법제17조적용» w x) ∧ ¬ («국가공무원법제18조적용» w x)) }
+    act := fun w x => (¬ («□적용» (.ref "L001719.A17") w x) ∧ ¬ («□적용» (.ref "L001719.A18") w x)) }
 
 --| 대통령 등의 경호에 관한 법률 · L001377.A15 · 규범 N1 (power)
 --| 파견 대상 공무원·직원은 내용 개체로 포함; 요청은 재량적 권한(may)
@@ -983,7 +977,7 @@ def A17.N2 : NormB (Entity × Entity) :=
     --| 주체: 7급이상 (x 는 7급 이상 경호공무원)
     subject := fun w (x, c) => («7급이상» w x)
     --| 조건: 제1항요건충족 (제1항 요건이 충족된 경우 (조건 c 는 제1항 요건이 충족된 상태))
-    cond := fun w (x, c) => («제1항요건충족» w c)
+    cond := fun w (x, c) => («□요건충족» (.ref "L001377.A17.P1") w c)
     --| 행위: 사법경찰관직무 (사건 e 는 사법경찰관 직무의 수행)
     act := fun w (x, c) => (∃ e : Entity, ((«사법경찰관직무/1» w e) ∧ Sym.«행위자» w e x)) }
 
@@ -994,7 +988,7 @@ def A17.N3 : NormB (Entity × Entity) :=
     --| 주체: 8급이하 (x 는 8급 이하 경호공무원)
     subject := fun w (x, c) => («8급이하» w x)
     --| 조건: 제1항요건충족 (제1항 요건이 충족된 경우 (조건 c 는 제1항 요건이 충족된 상태))
-    cond := fun w (x, c) => («제1항요건충족» w c)
+    cond := fun w (x, c) => («□요건충족» (.ref "L001377.A17.P1") w c)
     --| 행위: 사법경찰리직무 (사건 e 는 사법경찰리 직무의 수행)
     act := fun w (x, c) => (∃ e : Entity, ((«사법경찰리직무/1» w e) ∧ Sym.«행위자» w e x)) }
 

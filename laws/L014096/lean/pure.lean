@@ -835,6 +835,7 @@ def A23.P1 : SanctionB :=
     subject := fun w x => (∀ x : Entity, ((OT.evaluative "정당한 사유 없이" "L014096.A23.P1" w x) → (∃ n : Entity, (Yusamyeongchingsayong w x n))))
     trigger := fun w x => (∃ n : Entity, (Sym.NormB.violatedBy A19.N1 w (x, n)))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 end Lawlean.Sym.L014096

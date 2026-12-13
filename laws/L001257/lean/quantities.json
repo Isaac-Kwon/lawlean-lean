@@ -1,0 +1,42 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "변제기도과10년",
+   "owner": "A11.N1",
+   "src": "L001257.A11",
+   "status": "typed",
+   "stem": "변제기도과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "변제기도과10년",
+   "owner": "A11.N1",
+   "src": "L001257.A11",
+   "status": "typed",
+   "stem": "변제기도과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  }
+ ]
+}

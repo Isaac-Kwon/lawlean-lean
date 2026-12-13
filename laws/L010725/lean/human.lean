@@ -30,6 +30,9 @@ opaque «혼합재산/1» : World → Entity → Prop
 opaque «환가/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «환부/1» : World → Entity → Prop
 
+opaque «□몰수» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+
 opaque «목적선언» : World → Entity → Prop
 
 opaque «부패범죄방지» : World → Entity → Prop
@@ -78,8 +81,6 @@ opaque «몰수가능» : World → Entity → Entity → Prop
 
 opaque «존속» : World → Entity → Prop
 
-opaque «제3조몰수» : World → Entity → Entity → Prop
-
 opaque «일부몰수» : World → Entity → Prop
 
 opaque «추징가능» : World → Entity → Entity → Prop
@@ -115,8 +116,6 @@ opaque «집행» : World → Entity → Prop
 opaque «검사» : World → Entity → Prop
 
 opaque «몰수추징가능» : World → Entity → Prop
-
-opaque «제2조3호가목해당» : World → Entity → Prop
 
 opaque «몰수추징집행» : World → Entity → Prop
 
@@ -412,7 +411,7 @@ def A4.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 권리존재 (권리 r 이 재산 y 위에 존재함 (지상권·저당권 등))
     subject := fun w (r, y, x) => («권리존재» w r y)
     --| 조건: 제3조몰수 (x 가 재산 y 를 제3조에 따라 몰수하는 행위), 범죄전권리취득 (x 가 범죄 전에 권리 r 을 취득함), 정모르고권리취득 (x 가 범죄 후 정을 알지 못하고 권리 r 을 취득함)
-    cond := fun w (r, y, x) => ((«제3조몰수» w x y) ∧ ((«범죄전권리취득» w x r) ∨ («정모르고권리취득» w x r)))
+    cond := fun w (r, y, x) => ((«□몰수» (.ref "L010725.A3") w x y) ∧ ((«범죄전권리취득» w x r) ∨ («정모르고권리취득» w x r)))
     --| 행위: 존속 (권리 r 이 몰수 후에도 존속함)
     act := fun w (r, y, x) => («존속» w r) }
 
@@ -448,7 +447,7 @@ def A6.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => True
     --| 조건: 범죄피해재산 (정의어: 별표 죄의 범죄행위로 피해자로부터 취득한 재산 또는 그 보유ㆍ처분에 의하여 얻은 재산), 제2조3호가목해당 (x 는 범죄피해재산으로서 제2조제3호가목에 해당하는 재산)
-    cond := fun w (x, i) => ((«범죄피해재산» w i) ∧ («제2조3호가목해당» w i))
+    cond := fun w (x, i) => ((«범죄피해재산» w i) ∧ («□해당» (.ref "L010725.A2.I3.S1") w i))
     --| 행위: -
     act := fun w (x, i) => True }
 
@@ -460,7 +459,7 @@ def A6.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => True
     --| 조건: 범죄피해재산 (정의어: 별표 죄의 범죄행위로 피해자로부터 취득한 재산 또는 그 보유ㆍ처분에 의하여 얻은 재산), 제2조3호가목해당 (x 는 범죄피해재산으로서 제2조제3호가목에 해당하는 재산), 피해회복곤란 (재산 i 에 관하여 피해자 x 가 범인에 대한 재산반환청구권 또는 손해배상청구권 등을 행사할 수 없는 등 피해회복이 심히 곤란함)
-    cond := fun w (x, i) => ((«범죄피해재산» w i) ∧ («제2조3호가목해당» w i) ∧ (Sym.evaluative2 "피해회복이 심히 곤란하다고 인정되는 경우" "L010725.A6.P1" w x i))
+    cond := fun w (x, i) => ((«범죄피해재산» w i) ∧ («□해당» (.ref "L010725.A2.I3.S1") w i) ∧ (Sym.evaluative2 "피해회복이 심히 곤란하다고 인정되는 경우" "L010725.A6.P1" w x i))
     --| 행위: 몰수추징가능 (x 는 제3조 재산으로서 피해회복이 심히 곤란하다고 인정되어 몰수ㆍ추징할 수 있는 대상)
     act := fun w (x, i) => («몰수추징가능» w i) }
 

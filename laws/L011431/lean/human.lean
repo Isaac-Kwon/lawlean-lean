@@ -88,8 +88,6 @@ opaque «원자력안전업무» : World → Entity → Prop
 
 opaque «중앙행정기관» : World → Entity → Prop
 
-opaque «정부조직법제18조적용» : World → Entity → Entity → Prop
-
 opaque «원자력이용자허가등사항» : World → Entity → Prop
 
 opaque «원자력안전기술원임원사항» : World → Entity → Prop
@@ -175,8 +173,6 @@ opaque «허가기관» : World → Entity → Prop
 opaque «임직원» : World → Entity → Entity → Prop
 
 opaque «근무» : World → Entity → Entity → Prop
-
-opaque «퇴직후3년내» : World → Entity → Entity → Prop
 
 opaque «용역수탁» : World → Entity → Entity → Prop
 
@@ -1007,7 +1003,8 @@ def A19.P1 : SanctionB :=
     --| 부과 요건: 위반 (사건 a 에서 사람 x 가 조문 L011431.A18 을 위반함)
     trigger := fun w x => (∃ a : Entity, («위반» w a x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 원자력안전위원회의 설치 및 운영에 관한 법률 · L011431.A3.P2 · 간주 «중앙행정기관»
 def A3.P2 : Deeming :=

@@ -1,0 +1,59 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 2,
+  "typed_denotes": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항및제2항계획수립",
+   "owner": "A6.N3",
+   "src": "L014984.A6.P3",
+   "status": "typed",
+   "stem": "□및□계획수립",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014984.A6.P1"
+    },
+    {
+     "t": "ref",
+     "uid": "L014984.A6.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제2항제1호",
+   "owner": "A10.N7",
+   "src": "L014984.A10.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014984.A10.P2.I1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제78조불구",
+   "owner": "A10.N7",
+   "ref": {
+    "art": 78
+   },
+   "src": "L014984.A10.P3",
+   "status": "ref_unresolved"
+  }
+ ]
+}

@@ -57,8 +57,6 @@ opaque Imyong : World → Entity → Entity → Prop
 
 opaque Imyongyejeongja : World → Entity → Prop
 
-opaque Man18seisang : World → Entity → Prop
-
 opaque Hyeonyeokjingjipgyeoljeong : World → Entity → Prop
 
 opaque Chucheon : World → Entity → Entity → Prop
@@ -214,7 +212,7 @@ def Jihwigwanbeomwi.delegated : Delegated Unit :=
   { src := "L009231.A11.P2", instrument := "대통령령", what := "제1항의 지휘관의 범위와 고발에 관한 사항" }
 
 def Jeonhwanbokmudaesangja : World → Entity → Prop :=
-  fun w x => ((Imyongyejeongja w x) ∧ (Man18seisang w x) ∧ ¬ (Hyeonyeokjingjipgyeoljeong w x))
+  fun w x => ((Imyongyejeongja w x) ∧ (Quantity.ageIs .ge 18 w x) ∧ ¬ (Hyeonyeokjingjipgyeoljeong w x))
 
 def A1.N1 : NormB (Entity) :=
   { src := "L009231.A1"

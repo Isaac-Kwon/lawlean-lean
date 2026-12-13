@@ -1,0 +1,391 @@
+{
+ "counts": {
+  "ceilings_agree": 4,
+  "index": 3,
+  "ref_unresolved": 13,
+  "typed": 4,
+  "typed_generic": 3,
+  "typed_span": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A47.I1",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L001860.A47.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A47.I2",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L001860.A47.I2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A47.I3",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L001860.A47.I3",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A47.I4",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L001860.A47.I4",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "예측기간5년",
+   "owner": "A3.N1",
+   "src": "L001860.A3",
+   "status": "typed",
+   "stem": "예측기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "7일이내",
+   "owner": "A5.N5",
+   "src": "L001860.A5.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 7,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제1호",
+   "owner": "A35.N1",
+   "ref": {
+    "item": 1
+   },
+   "src": "L001860.A35.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제1호의2",
+   "owner": "A35.N1",
+   "ref": {
+    "item": 1,
+    "item_branch": 2
+   },
+   "src": "L001860.A35.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제2호",
+   "owner": "A35.N1",
+   "ref": {
+    "item": 2
+   },
+   "src": "L001860.A35.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제3호",
+   "owner": "A35.N1",
+   "ref": {
+    "item": 3
+   },
+   "src": "L001860.A35.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제10호",
+   "owner": "A35.N1",
+   "ref": {
+    "item": 10
+   },
+   "src": "L001860.A35.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제11호",
+   "owner": "A35.N1",
+   "ref": {
+    "item": 11
+   },
+   "src": "L001860.A35.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1호",
+   "owner": "A35.N1",
+   "ref": {
+    "item": 1
+   },
+   "src": "L001860.A35.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제2호",
+   "owner": "A35.N1",
+   "ref": {
+    "item": 2
+   },
+   "src": "L001860.A35.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3호",
+   "owner": "A35.N1",
+   "ref": {
+    "item": 3
+   },
+   "src": "L001860.A35.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제8호",
+   "owner": "A35.N1",
+   "ref": {
+    "item": 8
+   },
+   "src": "L001860.A35.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제10호",
+   "owner": "A35.N1",
+   "ref": {
+    "item": 10
+   },
+   "src": "L001860.A35.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제11호",
+   "owner": "A35.N1",
+   "ref": {
+    "item": 11
+   },
+   "src": "L001860.A35.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제8호",
+   "owner": "A35.N2",
+   "ref": {
+    "item": 8
+   },
+   "src": "L001860.A35.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제22조조치",
+   "owner": "A38.N2",
+   "src": "L001860.A38.P2",
+   "status": "typed",
+   "stem": "□조치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001860.A22"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제10조6항미정판매업행위",
+   "owner": "A39.N3",
+   "src": "L001860.A39.P2",
+   "status": "typed",
+   "stem": "□미정판매업행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001860.A10.P6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "변경등록위반2",
+   "owner": "A49.N4",
+   "src": "L001860.A49.P1.I4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "변경등록위반3",
+   "owner": "A49.N11",
+   "src": "L001860.A49.P2.I3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "보고명령위반2",
+   "owner": "A49.N12",
+   "src": "L001860.A49.P2.I4",
+   "status": "index"
+  }
+ ]
+}

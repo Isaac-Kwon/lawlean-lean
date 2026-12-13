@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001648
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «결산완료/1» : World → Entity → Prop
 opaque «결손금보전» : World → Entity → Prop
@@ -40,7 +38,6 @@ opaque «국채지방채취득/1» : World → Entity → Prop
 opaque «근무성적» : World → Entity → Prop
 opaque «금액이하» : World → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기간20일이내» : World → Entity → Entity → Prop
 opaque «기준작성/1» : World → Entity → Prop
 opaque «기타필요사항» : World → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Prop
@@ -139,8 +136,6 @@ opaque «적립/1» : World → Entity → Prop
 opaque «적용대상» : World → Entity → Entity → Prop
 opaque «정관상사유/1» : World → Entity → Prop
 opaque «제1항에따른의결» : World → Entity → Prop
-opaque «제2조사업» : World → Entity → Prop
-opaque «제2항출자» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «종사공무원/1» : World → Entity → Prop
 opaque «주민» : World → Entity → Prop
@@ -197,6 +192,12 @@ opaque «협의» : World → Entity → Entity → Entity → Prop
 opaque «회계연도소속구분/1» : World → Entity → Prop
 opaque «회계연도시작전» : World → Entity → Prop
 opaque «효율적수행필요» : World → Entity → Prop
+
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□출자» : Quantity.Value → World → Entity → Prop
+opaque «관리자□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «전년도□» : Quantity.Value → World → Entity → Prop
+opaque «평가완료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «설치경영» : World → Entity → Entity → Prop
 
@@ -369,8 +370,6 @@ opaque «특별회계» : World → Entity → Prop
 opaque «특별회계설치» : World → Entity → Entity → Prop
 
 opaque «사업마다» : World → Entity → Prop
-
-opaque «관리자1명» : World → Entity → Entity → Prop
 
 opaque «하나의특별회계» : World → Entity → Prop
 
@@ -2154,7 +2153,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 특별회계설치 (사업 k 에 대해 특별회계 c 를 설치하는 사건 e), 특별회계 (x 는 지방직영기업 사업에 대해 설치되는 특별회계)
     act := fun w (x, i, c) => (∃ e : Entity, ((«특별회계설치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («특별회계» w c)))
     --| 면제: 관리자1명 (둘 이상의 사업 k 에 관리자 1명만 둔 상태 a)
-    exempt := fun w (x, i, c) => (∃ k : Entity, («관리자1명» w k i)) }
+    exempt := fun w (x, i, c) => (∃ k : Entity, («관리자□» (.count 1 "명") w k i)) }
 
 --| 지방공기업법 · L001648.A14.P1 · 규범 N1 (obligation)
 --| 단서 부담 경우는 exempt 로 처리; 그 경우 일반회계부담이 별도로 성립
@@ -2499,7 +2498,7 @@ def A23.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기본지침 (c 는 지방직영기업의 예산편성 기본지침이다), 행정안전부장관기준 (c 는 행정안전부장관이 정하는 기준이다)
     cond := fun w (x, c, y) => ((«기본지침» w c) ∧ («행정안전부장관기준» w c))
     --| 행위: 통지 (사건 e 는 개체 c 를 알리는 행위다), 전년도7월31일 (사건 e 가 전년도 7월 31일까지 이루어짐)
-    act := fun w (x, c, y) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ (OT.evaluative "전년도 7월 31일까지" "L001648" w e))) }
+    act := fun w (x, c, y) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («전년도□» (.dayOfYear 7 31) w e))) }
 
 --| 지방공기업법 · L001648.A24 · 규범 N1 (obligation)
 --| 구분 기준(운영계획과 기능)은 행위의 수단으로 act 에 함께 적음
@@ -3313,7 +3312,7 @@ def A53.N4 : NormB (Entity) :=
     --| 주체: 공사 (x 는 지방공사)
     subject := fun w x => («공사» w x)
     --| 조건: 출자 (x 가 사건 e 로 법인 y 에 출자한다)
-    cond := fun w x => (∃ m : Entity, ((«출자» w m x) ∧ («제2항출자» w m)))
+    cond := fun w x => (∃ m : Entity, ((«출자» w m x) ∧ («□출자» (.ref "L001648.A53.P2") w m)))
     --| 행위: 주식분할발행 (사건 e 에서 공사 x 의 자본금이 주식으로 분할되어 발행됨)
     act := fun w x => (∃ e : Entity, («주식분할발행» w e x)) }
 
@@ -3712,7 +3711,7 @@ def A59.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, t) => True
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, t) => ((«임기» w x t) ∧ (∃ auto20 : Entity, ((«3년» w auto20) ∧ («기간/2» w t auto20)))) }
+    act := fun w (x, t) => ((«임기» w x t) ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.period { years := 3 })) ∧ («기간/2» w t auto20)))) }
 
 --| 지방공기업법 · L001648.A59.P1 · 규범 N2 (permission)
 --| 후임자 임명 전까지 직무 수행하게 할 수 있음
@@ -3735,7 +3734,7 @@ def A59.N3 : NormB (Entity × Entity) :=
     --| 주체: 사장 (x 는 사장), 이사 (x 는 법인 y 의 이사), 감사 (x 는 법인·회사 y 의 감사)
     subject := fun w (x, u) => ((«사장» w x) ∨ («이사/1» w x) ∨ («감사/1» w x))
     --| 조건: -
-    cond := fun w (x, u) => (∃ auto22 : Entity, ((«1년» w auto22) ∧ («단위» w u auto22)))
+    cond := fun w (x, u) => (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.period { years := 1 })) ∧ («단위» w u auto22)))
     --| 행위: 연임 (x 가 y 를 연임시킨다)
     act := fun w (x, u) => («연임» w x u) }
 
@@ -4354,7 +4353,7 @@ def A64_6.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => (∃ c : Entity, («이의신청결과통지» w c x))
     --| 조건: 통지 (사건 e 는 개체 c 를 알리는 행위다)
-    cond := fun w (x, e) => (∃ e0 : Entity, ((«통지» w e0 x) ∧ («기간20일이내» w e0 e)))
+    cond := fun w (x, e) => (∃ e0 : Entity, ((«통지» w e0 x) ∧ (Quantity.span .le ({ days := 20 }) w e0 e)))
     --| 행위: 재심청구 (사건 e 에서 x 가 대상 c 에 대해 재심을 청구한다), 지방계약심의조정위원회
     act := fun w (x, e) => (∃ e2 b : Entity, ((«재심청구/3» w e2 x b) ∧ (∃ h : Entity, ((«지방계약심의조정위원회» w h) ∧ Sym.«상대방» w e2 h)))) }
 
@@ -4881,7 +4880,7 @@ def A76.N1 : NormB (Entity × Entity) :=
     --| 주체: 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, e) => («지방자치단체» w x)
     --| 조건: -
-    cond := fun w (x, e) => ((∃ auto39 : Entity, ((«수행필요» w auto39) ∧ («제2조사업» w auto39))) ∧ («효율적수행필요» w x))
+    cond := fun w (x, e) => ((∃ auto39 : Entity, ((«수행필요» w auto39) ∧ («□사업» (.ref "L001648.A2") w auto39))) ∧ («효율적수행필요» w x))
     --| 행위: 공단 (x 는 이 법에 따라 설립된 지방공단(공단)), 지방공단설립 (사건 e 는 지방자치단체 x 가 지방공단(공단)을 설립하는 행위)
     act := fun w (x, e) => (∃ c : Entity, ((«공단» w c) ∧ («지방공단설립» w e x) ∧ Sym.«대상» w e c)) }
 
@@ -4929,7 +4928,7 @@ def A78_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 경영평가 (x 가 사건 y 로 지방공기업 경영평가를 함)
     cond := fun w (x, k, e) => («경영평가» w x k)
     --| 행위: 제출 (사건 e 에서 계획 c 가 지방자치단체의 장과 의회에 제출됨), 행정안전부장관 (x 는 행정안전부장관), 서류 (x 는 제출 대상 서류 (경영평가보고서, 재무제표, 대통령령 서류)), 평가완료후1개월 (평가가 끝난 후 1개월 이내)
-    act := fun w (x, k, e) => (∃ e c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto41 : Entity, ((«행정안전부장관» w auto41) ∧ Sym.«상대방» w e auto41)) ∧ Sym.«내용» w e c ∧ («서류» w c) ∧ (Sym.timely "평가가 끝난 후 1개월 이내" "L001648.A78_2.P1" w k e))) }
+    act := fun w (x, k, e) => (∃ e c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto41 : Entity, ((«행정안전부장관» w auto41) ∧ Sym.«상대방» w e auto41)) ∧ Sym.«내용» w e c ∧ («서류» w c) ∧ («평가완료후□» (.period { months := 1 }) w k e))) }
 
 --| 지방공기업법 · L001648.A78_2.P2 · 규범 N2 (declaration)
 def A78_2.N2 : NormB (Entity) :=
@@ -5177,7 +5176,8 @@ def A81.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ f : Entity, (Sym.NormB.violatedBy A81.N1 w (x, f)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 지방공기업법 · L001648.A81.P2 · 형벌 (필수, 법원)
 def A81.P2 : SanctionB :=
@@ -5187,7 +5187,8 @@ def A81.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A81.N2 w (x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 지방공기업법 · L001648.A81.P3 · 형벌 (필수, 법원)
 def A81.P3 : SanctionB :=
@@ -5197,7 +5198,8 @@ def A81.P3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A81.N3 w (x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 지방공기업법 · L001648.A81.P4 · 형벌 (필수, 법원)
 def A81.P4 : SanctionB :=
@@ -5217,7 +5219,8 @@ def A83 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A65.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 지방공기업법 · L001648 · 과태료 (필수, 행정안전부장관)
 def A84.P1 : SanctionB :=

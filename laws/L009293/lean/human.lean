@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009293
 open Lawlean Lawlean.Sym
 
-opaque «30일이내» : World → Entity → Prop
 opaque «계획수립집행» : World → Entity → Entity → Prop
 opaque «공간정보제작» : World → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
@@ -57,9 +56,6 @@ opaque «의견청취/1» : World → Entity → Prop
 opaque «의뢰/1» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «재검토/1» : World → Entity → Prop
-opaque «제1항지표충분고려» : World → Entity → Prop
-opaque «제1항처분사업조정요청/1» : World → Entity → Prop
-opaque «제2항에따라받음» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출받음» : World → Entity → Entity → Prop
 opaque «제출요청/1» : World → Entity → Prop
@@ -76,6 +72,13 @@ opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «협의요청/3» : World → Entity → Entity → Entity → Prop
 opaque «홍보» : World → Entity → Prop
 opaque «효율적조사필요» : World → Entity → Prop
+
+opaque «□에따라받음» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□조정» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «□지표충분고려» : Quantity.Value → World → Entity → Prop
+opaque «□처분사업조정요청» : Quantity.Value → World → Entity → Prop
+opaque «□처분사업조정요청/1.2» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -415,8 +418,6 @@ opaque «재검토» : World → Entity → Entity → Prop
 
 opaque «정비» : World → Entity → Entity → Prop
 
-opaque «5년주기» : World → Entity → Prop
-
 opaque «국토계획평가대상» : World → Entity → Prop
 
 opaque «국토관리이념준수» : World → Entity → Entity → Prop
@@ -485,13 +486,9 @@ opaque «처분사업조정» : World → Entity → Entity → Prop
 
 opaque «국토정책위원회심의» : World → Entity → Prop
 
-opaque «제1항처분사업조정요청» : World → Entity → Entity → Prop
-
 opaque «관계기관장» : World → Entity → Prop
 
 opaque «사전의견청취» : World → Entity → Entity → Prop
-
-opaque «제1항조정» : World → Entity → Prop
 
 opaque «마련» : World → Entity → Entity → Prop
 
@@ -857,7 +854,7 @@ def A5_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 지역특수성고려 (지역 특수성을 고려하여 필요하다고 인정되는 상황), 필요인정 (x 가 정비나 개발을 위하여 필요하다고 인정하는 상태 (정도 불확정))
     cond := fun w (x, e) => ((OT.evaluative "지역의 특수성을 고려하여 필요하다고 인정할 때" "L009293.A5_2" w x) ∧ (OT.evaluative "필요하다고 인정하면" "L009293.A16.P1" w x))
     --| 행위: 지표설정공고 (사건 e 가 지표 및 기준을 공고하는 사건임)
-    act := fun w (x, e) => (∃ c : Entity, ((«지속관리지표설정» w c e) ∧ («지표설정공고» w e c) ∧ Sym.«행위자» w e x ∧ («제1항지표충분고려» w e))) }
+    act := fun w (x, e) => (∃ c : Entity, ((«지속관리지표설정» w c e) ∧ («지표설정공고» w e c) ∧ Sym.«행위자» w e x ∧ («□지표충분고려» (.ref "L009293.A5_2.P1") w e))) }
 
 --| 국토기본법 · L009293.A5_2.P2 · 규범 N4 (obligation)
 --| 도시계획법 제113조 지방도시계획위원회 참조
@@ -1111,9 +1108,9 @@ def A12.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장), 시도지사 (x 는 특별시장·광역시장·특별자치시장·도지사 또는 특별자치도지사)
     subject := fun w (x, c, a) => ((«관계중앙행정기관장» w x) ∨ («시도지사» w x))
     --| 조건: 심의안 (x 는 국토정책위원회의 심의안), 특별한사유 (x 는 특별한 사유 (불확정 개념))
-    cond := fun w (x, c, a) => ((«심의안» w c) ∧ («제2항에따라받음» w x c) ∧ ¬ (OT.evaluative "특별한 사유" "L009293.A9.P2" w x))
+    cond := fun w (x, c, a) => ((«심의안» w c) ∧ («□에따라받음» (.ref "L009293.A12.P2") w x c) ∧ ¬ (OT.evaluative "특별한 사유" "L009293.A9.P2" w x))
     --| 행위: 의견제시 (e 는 사건 c 에서 심의안에 대해 의견을 제시한 일), 국토교통부장관 (x 는 국토교통부장관), 지체없이 (사건 a 로부터 사건 e 까지 지체 없이 이루어짐), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, c, a) => (∃ e : Entity, ((«의견제시/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«국토교통부장관» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ Sym.«대상» w e c ∧ (Sym.timely "지체 없이" "L009293.A17" w a e) ∧ (∃ auto7 : Entity, ((«30일이내» w auto7) ∧ («기간/2» w a auto7))))) }
+    act := fun w (x, c, a) => (∃ e : Entity, ((«의견제시/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«국토교통부장관» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ Sym.«대상» w e c ∧ (Sym.timely "지체 없이" "L009293.A17" w a e) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.bound .le (.period { days := 30 }))) ∧ («기간/2» w a auto7))))) }
 
 --| 국토기본법 · L009293.A12.P4 · 규범 N5 (obligation)
 --| 광역시 군수 제외 및 이 장에서 같다 는 시장군수 정의어로 처리
@@ -1419,7 +1416,7 @@ def A19.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, c, e, a, p) => («국토교통부장관» w x)
     --| 조건: 국토종합계획 (x 는 국토 전역을 대상으로 장기 발전 방향을 제시하는 종합계획), 여건변화 (c 는 사회적ㆍ경제적 여건 변화이다), 평가결과 (e 는 제18조제3항에 따른 평가 결과이고 c 는 그 평가 대상 국토종합계획이다), 5년주기 (사건 e 는 5년마다 이루어지는 시기 규정을 가진다)
-    cond := fun w (x, c, e, a, p) => ((«국토종합계획» w c) ∧ («여건변화/1» w p) ∧ (∃ f : Entity, ((«평가결과» w f c) ∧ («5년주기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)))
+    cond := fun w (x, c, e, a, p) => ((«국토종합계획» w c) ∧ («여건변화/1» w p) ∧ (∃ f : Entity, ((«평가결과» w f c) ∧ («□주기» (.period { years := 5 }) w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)))
     --| 행위: 재검토 (사건 e 는 국토종합계획 c 를 전반적으로 재검토하는 행위이다), 전반적 (전반적으로)
     act := fun w (x, c, e, a, p) => (∃ e2 : Entity, ((«재검토/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c ∧ Sym.«내용» w e2 p ∧ (OT.evaluative "전반적으로" "L009293.A19" w e2))) }
 
@@ -1549,9 +1546,9 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관계기관장 (x 는 관계 중앙행정기관의 장 또는 지방자치단체의 장)
     subject := fun w (y, c, e) => («관계기관장» w y)
     --| 조건: 제1항처분사업조정요청 (e 는 제1항에 따른 처분이나 사업의 조정을 요청하는 행위)
-    cond := fun w (y, c, e) => («제1항처분사업조정요청/1» w c)
+    cond := fun w (y, c, e) => («□처분사업조정요청» (.ref "L009293.A21.P1") w c)
     --| 행위: 제1항처분사업조정요청 (e 는 제1항에 따른 처분이나 사업의 조정을 요청하는 행위), 국토교통부장관 (x 는 국토교통부장관)
-    act := fun w (y, c, e) => (∃ e : Entity, ((«제1항처분사업조정요청» w e c) ∧ Sym.«행위자» w e y ∧ (∃ auto17 : Entity, ((«국토교통부장관» w auto17) ∧ Sym.«상대방» w e auto17)))) }
+    act := fun w (y, c, e) => (∃ e : Entity, ((«□처분사업조정요청/1.2» (.ref "L009293.A21.P1") w e c) ∧ Sym.«행위자» w e y ∧ (∃ auto17 : Entity, ((«국토교통부장관» w auto17) ∧ Sym.«상대방» w e auto17)))) }
 
 --| 국토기본법 · L009293.A21.P3 · 규범 N3 (obligation)
 --| 미리(사전) 조건은 사전의견청취 술어에 포함
@@ -1561,7 +1558,7 @@ def A21.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, c, a, e, y) => («국토교통부장관» w x)
     --| 조건: 제1항조정 (c 는 제1항에 따른 조정)
-    cond := fun w (x, c, a, e, y) => («제1항조정» w c)
+    cond := fun w (x, c, a, e, y) => («□조정» (.ref "L009293.A21.P1") w c)
     --| 행위: 사전의견청취 (e 는 사건 c 에 관하여 미리 관계 기관의 장의 의견을 듣는 행위), 관계기관장 (x 는 관계 중앙행정기관의 장 또는 지방자치단체의 장)
     act := fun w (x, c, a, e, y) => (∃ e : Entity, ((«사전의견청취» w e c) ∧ Sym.«행위자» w e x ∧ (∀ y : Entity, ((«관계기관장» w y) → Sym.«상대방» w e y)))) }
 

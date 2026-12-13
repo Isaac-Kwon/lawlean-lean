@@ -1,0 +1,44 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 2000000
+      }
+     }
+    ]
+   ],
+   "id": "A20.P1",
+   "model_won": [
+    2000000
+   ],
+   "rule_won": [
+    2000000
+   ],
+   "src": "L012246.A20.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "국제총톤수2만이상",
+   "owner": "A11.N1",
+   "reason": "digits not understood: '2'",
+   "src": "L012246.A11.P1",
+   "status": "unparsed"
+  }
+ ]
+}

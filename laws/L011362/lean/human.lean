@@ -15,11 +15,12 @@ opaque «보고/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «보고기한/1» : World → Entity → Prop
 opaque «보조/1» : World → Entity → Prop
 opaque «예산범위내» : World → Entity → Entity → Prop
-opaque «제N1조적용» : World → Entity → Prop
 opaque «조직활동/1» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «지자체» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
+
+opaque «제N□적용» : Quantity.Value → World → Entity → Prop
 
 opaque «사단법인» : World → Entity → Prop
 
@@ -322,7 +323,7 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (r, z) => True
     --| 조건: 결산보고서 (x 는 매 회계연도의 수입ㆍ지출 결산보고서)
-    cond := fun w (r, z) => ((«결산보고서» w r) ∧ («제N1조적용» w r))
+    cond := fun w (r, z) => ((«결산보고서» w r) ∧ («제N□적용» (.ref "L011362.A1") w r))
     --| 행위: 감사보고서 (x 는 공인회계사의 감사보고서), 지정공인회계사 (x 는 보건복지부장관이 지정하는 공인회계사), 첨부 (보고서 x 에 문서 y 를 첨부한다)
     act := fun w (r, z) => (∃ z : Entity, ((«감사보고서» w z) ∧ («지정공인회계사» w z) ∧ («첨부» w r z))) }
 

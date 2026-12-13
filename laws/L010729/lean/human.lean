@@ -1571,7 +1571,8 @@ def A31.I1 : SanctionB :=
     --| 부과 요건: 공급받음 (x 가 y 로부터 실험동물을 공급받음), 허용공급자 (x 는 다른 동물실험시설, 우수실험동물생산시설, 등록실험동물공급자 중 하나)
     trigger := fun w x => (∃ y : Entity, ((«공급받음» w x y) ∧ ¬ («허용공급자» w y)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 실험동물에 관한 법률 · L010729.A31.I2 · 벌금 (필수, 법원)
 def A31.I2 : SanctionB :=
@@ -1581,7 +1582,8 @@ def A31.I2 : SanctionB :=
     --| 부과 요건: 현장조사거부 (x 가 현장조사를 정당한 사유 없이 거부·기피·방해함), 정당한사유 (정당한 사유), 자료제출거짓 (x 가 자료제출 요구에 응하지 않거나 거짓 자료를 제출함)
     trigger := fun w x => (∃ e : Entity, (((«현장조사거부» w x e) ∧ ¬ (OT.evaluative "정당한 사유" "L010729.A28.P4" w e)) ∨ (∃ e : Entity, («자료제출거짓» w x e))))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 실험동물에 관한 법률 · L010729.A30 · 벌금 (필수, 법원)
 def A30 : SanctionB :=
@@ -1591,7 +1593,8 @@ def A30 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A12.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 실험동물에 관한 법률 · L010729.A33.P1.I1 · 과태료 (필수, 식품의약품안전처장)
 def A33.P1.I1 : SanctionB :=
@@ -1601,7 +1604,8 @@ def A33.P1.I1 : SanctionB :=
     --| 부과 요건: 운영위원회미설치운영 (x 가 제7조제1항을 위반하여 실험동물운영위원회를 설치·운영하지 아니함)
     trigger := fun w x => («운영위원회미설치운영» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 실험동물에 관한 법률 · L010729.A33.P1.I2 · 과태료 (필수, 식품의약품안전처장)
 def A33.P1.I2 : SanctionB :=
@@ -1611,7 +1615,8 @@ def A33.P1.I2 : SanctionB :=
     --| 부과 요건: 심의미거침 (x 가 제7조제4항을 위반하여 실험동물운영위원회의 심의를 거치지 아니함)
     trigger := fun w x => («심의미거침» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 실험동물에 관한 법률 · L010729.A33.P2.I1 · 과태료 (필수, 식품의약품안전처장)
 def A33.P2.I1 : SanctionB :=
@@ -1621,7 +1626,8 @@ def A33.P2.I1 : SanctionB :=
     --| 부과 요건: 등록변경보고누락 (x 가 제8조에 따른 등록·변경등록 또는 변경보고를 하지 아니함)
     trigger := fun w x => («등록변경보고누락» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 실험동물에 관한 법률 · L010729.A33.P2.I1_2 · 과태료 (필수, 식품의약품안전처장)
 def A33.P2.I1_2 : SanctionB :=
@@ -1631,7 +1637,8 @@ def A33.P2.I1_2 : SanctionB :=
     --| 부과 요건: 변경보고누락 (x 가 제12조제2항 단서에 따른 변경보고를 하지 아니함)
     trigger := fun w x => («변경보고누락» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 실험동물에 관한 법률 · L010729.A33.P2.I2 · 과태료 (필수, 식품의약품안전처장)
 def A33.P2.I2 : SanctionB :=
@@ -1641,7 +1648,8 @@ def A33.P2.I2 : SanctionB :=
     --| 부과 요건: 표지부정부착 (x 가 우수실험동물생산시설 또는 이와 유사한 표지를 부착하거나 홍보함)
     trigger := fun w x => («표지부정부착» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 실험동물에 관한 법률 · L010729.A33.P2.I3 · 과태료 (필수, 식품의약품안전처장)
 def A33.P2.I3 : SanctionB :=
@@ -1651,7 +1659,8 @@ def A33.P2.I3 : SanctionB :=
     --| 부과 요건: 교육미이수 (x 가 제17조제1항에 따른 교육을 받지 아니함)
     trigger := fun w x => («교육미이수» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 실험동물에 관한 법률 · L010729.A33.P2.I4 · 과태료 (필수, 식품의약품안전처장)
 def A33.P2.I4 : SanctionB :=
@@ -1661,7 +1670,8 @@ def A33.P2.I4 : SanctionB :=
     --| 부과 요건: 허위보고 (x 가 제18조제2항·제3항 또는 제19조제1항에 따른 보고를 하지 아니하거나 거짓으로 보고함)
     trigger := fun w x => («허위보고» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 실험동물에 관한 법률 · L010729.A33.P2.I5 · 과태료 (필수, 식품의약품안전처장)
 def A33.P2.I5 : SanctionB :=
@@ -1671,7 +1681,8 @@ def A33.P2.I5 : SanctionB :=
     --| 부과 요건: 허위보고2 (x 가 제13조제3호 및 제21조제2항에 따른 보고를 하지 아니하거나 거짓으로 보고함)
     trigger := fun w x => («허위보고2» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 실험동물에 관한 법률 · L010729 · 간주 «실험동물운영위원회»
 def A7.P1 : Deeming :=

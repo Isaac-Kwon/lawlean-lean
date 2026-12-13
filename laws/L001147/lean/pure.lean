@@ -13,9 +13,10 @@ opaque Alseon1 : World → Entity → Prop
 opaque Yeongrimokjeok1 : World → Entity → Prop
 opaque Igi : World → Entity → Prop
 opaque Iseon : World → Entity → Prop
-opaque Je3joje1hanghaengwi : World → Entity → Prop
 opaque Jicheeopi : World → Entity → Prop
 opaque Tongbo : World → Entity → Prop
+
+opaque QHaengwi : Quantity.Value → World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -148,7 +149,7 @@ def A3.N2 : NormB (Entity) :=
   { src := "L001147.A3.P2"
     kind := .declaration
     subject := fun w x => (Saram w x)
-    cond := fun w x => (Je3joje1hanghaengwi w x)
+    cond := fun w x => (QHaengwi (.ref "L001147.A3.P1") w x)
     act := fun w x => ((Cheobeol w x) ∧ (Misubeomdo w x)) }
 
 def A4_2.N1 : NormB (Entity × Entity × Entity) :=
@@ -198,20 +199,23 @@ def A3.P3 : SanctionB :=
     subject := fun w x => (Saram w x)
     trigger := fun w x => ((Yebi w x) ∨ (Eummo w x))
     capOk := fun w x m => ((Jingyeokhyeong w x) → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 def A4.P1 : SanctionB :=
   { src := "L001147.A4.P1", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∃ a : Entity, ((Saram w a) ∧ (Alseon1 w a)))
     trigger := fun w x => (∃ b : Entity, (∃ e a : Entity, ((Alseon1 w e) ∧ Sym.Actor w e a ∧ Sym.Object w e b ∧ (Haengwi w b))))
     capOk := fun w x m => (True → m ≤ 3000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A4.P2 : SanctionB :=
   { src := "L001147.A4.P2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∃ a : Entity, ((Saram w a) ∧ (Yeongrimokjeok1 w a)))
     trigger := fun w x => (∃ b : Entity, (∃ e a : Entity, ((Alseon1 w e) ∧ Sym.Actor w e a ∧ (Yeongrimokjeok w e a) ∧ Sym.Object w e b ∧ (Haengwi w b))))
     capOk := fun w x m => (True → m ≤ 5000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 end Lawlean.Sym.L001147

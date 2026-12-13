@@ -1,16 +1,32 @@
 {
  "entries": [
   {
-   "ident": "T1in1pyo",
-   "term": "<<1인1표>>"
+   "ident": "QQ",
+   "term": "<<□□>>"
   },
   {
-   "ident": "T3il",
-   "term": "<<3일>>"
+   "ident": "QQBangbeop",
+   "term": "<<□□방법>>"
   },
   {
-   "ident": "T7il",
-   "term": "<<7일>>"
+   "ident": "QBangbeop",
+   "term": "<<□방법>>"
+  },
+  {
+   "ident": "QBaeje",
+   "term": "<<□배제>>"
+  },
+  {
+   "ident": "QSeongeoundong",
+   "term": "<<□선거운동>>"
+  },
+  {
+   "ident": "QYeoeseongeoundong",
+   "term": "<<□예외선거운동>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gasangeum",
@@ -525,10 +541,6 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan14il",
-   "term": "<<기간14일>>"
-  },
-  {
    "ident": "Gigannae",
    "term": "<<기간내>>"
   },
@@ -627,6 +639,10 @@
   {
    "ident": "Dareunhuboja",
    "term": "<<다른후보자>>"
+  },
+  {
+   "ident": "DaeumyeondoQ",
+   "term": "<<다음연도□>>"
   },
   {
    "ident": "Dansoksamu",
@@ -981,12 +997,8 @@
    "term": "<<벌금>>"
   },
   {
-   "ident": "Beolgeumaek100manisang",
-   "term": "<<벌금액100만이상>>"
-  },
-  {
-   "ident": "Beolgeumaek300manisang",
-   "term": "<<벌금액300만이상>>"
+   "ident": "BeolgeumaekQ",
+   "term": "<<벌금액□>>"
   },
   {
    "ident": "Beolgeumhyeong",
@@ -1261,8 +1273,8 @@
    "term": "<<삭제요청/1>>"
   },
   {
-   "ident": "Sakjeilbuteo3ilinae",
-   "term": "<<삭제일부터3일이내>>"
+   "ident": "SakjeilbuteoQ",
+   "term": "<<삭제일부터□>>"
   },
   {
    "ident": "Sanchulgijun",
@@ -1375,6 +1387,10 @@
   {
    "ident": "Seongeogigan",
    "term": "<<선거기간>>"
+  },
+  {
+   "ident": "SeongeogigangaesiiljeonQIhu",
+   "term": "<<선거기간개시일전□이후>>"
   },
   {
    "ident": "Seongeogiganbeomwi",
@@ -1513,8 +1529,8 @@
    "term": "<<선거인명부작성개시일>>"
   },
   {
-   "ident": "Seongeoinmyeongbujakseonggaesiil30iljeon",
-   "term": "<<선거인명부작성개시일30일전>>"
+   "ident": "SeongeoinmyeongbujakseonggaesiilQJeon",
+   "term": "<<선거인명부작성개시일□전>>"
   },
   {
    "ident": "Seongeoinmyeongbujakseonggwangyeja",
@@ -1541,8 +1557,8 @@
    "term": "<<선거인명부확정일전일>>"
   },
   {
-   "ident": "Seongeoinmyeongbuhwakjeongilhu3il",
-   "term": "<<선거인명부확정일후3일>>"
+   "ident": "SeongeoinmyeongbuhwakjeongilhuQ",
+   "term": "<<선거인명부확정일후□>>"
   },
   {
    "ident": "Seongeoinmoigeham",
@@ -1563,14 +1579,6 @@
   {
    "ident": "Seongeoiljaejijeong1",
    "term": "<<선거일재지정/1>>"
-  },
-  {
-   "ident": "Seongeoiljeon10ilhwakjeong",
-   "term": "<<선거일전10일확정>>"
-  },
-  {
-   "ident": "Seongeoiljeon19il5ilinae",
-   "term": "<<선거일전19일5일이내>>"
   },
   {
    "ident": "Seongeoiltupyosoipgu",
@@ -1713,12 +1721,8 @@
    "term": "<<시점전>>"
   },
   {
-   "ident": "Sihyo3nyeon",
-   "term": "<<시효3년>>"
-  },
-  {
-   "ident": "Sihyogyeonggwa6gaewol",
-   "term": "<<시효경과6개월>>"
+   "ident": "SihyogyeonggwaQ",
+   "term": "<<시효경과□>>"
   },
   {
    "ident": "Singo",
@@ -1841,6 +1845,10 @@
    "term": "<<예비후보자등록신청>>"
   },
   {
+   "ident": "YebihubojadeungroksincheonggaesiiljeonQIhu",
+   "term": "<<예비후보자등록신청개시일전□이후>>"
+  },
+  {
    "ident": "Yebihubojadeungroksincheongseoseosiksahang",
    "term": "<<예비후보자등록신청서서식사항>>"
   },
@@ -1849,8 +1857,8 @@
    "term": "<<예비후보자등록을신청하는사람>>"
   },
   {
-   "ident": "Yebihubojajijeong1myeong",
-   "term": "<<예비후보자지정1명>>"
+   "ident": "YebihubojajijeongQ",
+   "term": "<<예비후보자지정□>>"
   },
   {
    "ident": "Yeoeyebihubohwaldong",
@@ -2185,6 +2193,10 @@
    "term": "<<임기만료>>"
   },
   {
+   "ident": "ImgimanryojeonQ",
+   "term": "<<임기만료전□>>"
+  },
+  {
    "ident": "Imgimanryojeongihan",
    "term": "<<임기만료전기한>>"
   },
@@ -2357,40 +2369,8 @@
    "term": "<<제10장적용대상>>"
   },
   {
-   "ident": "Je15jo3hangbaeje",
-   "term": "<<제15조3항배제>>"
-  },
-  {
    "ident": "Je1hanghaengwi",
    "term": "<<제1항행위>>"
-  },
-  {
-   "ident": "Je24joyeoeseongeoundong",
-   "term": "<<제24조예외선거운동>>"
-  },
-  {
-   "ident": "Je28jo29jobangbeop",
-   "term": "<<제28조29조방법>>"
-  },
-  {
-   "ident": "Je28joseongeoundong",
-   "term": "<<제28조선거운동>>"
-  },
-  {
-   "ident": "Je30joui4bangbeop",
-   "term": "<<제30조의4방법>>"
-  },
-  {
-   "ident": "Je31jojeokyong",
-   "term": "<<제31조적용>>"
-  },
-  {
-   "ident": "Je3jo1hogamokhaedang",
-   "term": "<<제3조1호가목해당>>"
-  },
-  {
-   "ident": "Je3jo1hodamokhaedang",
-   "term": "<<제3조1호다목해당>>"
   },
   {
    "ident": "Je58je59wiban",
@@ -2453,8 +2433,8 @@
    "term": "<<제출마감일>>"
   },
   {
-   "ident": "Jechulmagamilhu2ilkkaji",
-   "term": "<<제출마감일후2일까지>>"
+   "ident": "JechulmagamilhuQ",
+   "term": "<<제출마감일후□>>"
   },
   {
    "ident": "Jogeon",
@@ -2901,8 +2881,8 @@
    "term": "<<투표소>>"
   },
   {
-   "ident": "Tupyoso1gaesoseolchi",
-   "term": "<<투표소1개소설치>>"
+   "ident": "TupyosoQSeolchi",
+   "term": "<<투표소□설치>>"
   },
   {
    "ident": "Tupyosogaepyososamusosoyogyoran",
@@ -3189,8 +3169,8 @@
    "term": "<<후보자>>"
   },
   {
-   "ident": "Huboja1myeong",
-   "term": "<<후보자1명>>"
+   "ident": "HubojaQ",
+   "term": "<<후보자□>>"
   },
   {
    "ident": "Hubojagadoeryeoneunsaram",

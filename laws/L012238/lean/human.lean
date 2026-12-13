@@ -18,7 +18,6 @@ opaque «위탁/1» : World → Entity → Prop
 opaque «자료제출» : World → Entity → Prop
 opaque «정보제공/3» : World → Entity → Entity → Entity → Prop
 opaque «정착지원사업/1» : World → Entity → Prop
-opaque «제4항각호사업» : World → Entity → Prop
 opaque «조성» : World → Entity → Prop
 opaque «증표제시/1» : World → Entity → Prop
 opaque «지방자치단체의장» : World → Entity → Prop
@@ -29,6 +28,8 @@ opaque «추진/1» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
+
+opaque «□각호사업» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -119,8 +120,6 @@ opaque «계획변경» : World → Entity → Entity → Prop
 opaque «심의거침» : World → Entity → Entity → Prop
 
 opaque «통보» : World → Entity → Entity → Prop
-
-opaque «5년주기» : World → Entity → Entity → Prop
 
 opaque «필요사항» : World → Entity → Prop
 def «필요사항».delegated : Delegated Unit :=
@@ -458,7 +457,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관), 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, e, g) => ((«농림축산식품부장관» w x) ∨ («해양수산부장관» w x))
     --| 조건: 종합계획 (c 는 종합계획), 5년마다 (5년마다)
-    cond := fun w (x, e, g) => ((«종합계획» w g) ∧ (Sym.timely "5년마다" "L012238.A5.P1" w e e))
+    cond := fun w (x, e, g) => ((«종합계획» w g) ∧ (Quantity.span .le ({ years := 5 }) w e e))
     --| 행위: 수립 (e 는 계획 x 를 세움)
     act := fun w (x, e, g) => ((«수립» w e g) ∧ Sym.«행위자» w e x) }
 
@@ -627,7 +626,7 @@ def A6.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, e, c) => («시도지사» w x)
     --| 조건: 5년주기 (사건 e 가 5년마다 이루어짐), 시도계획 (c 는 시ㆍ도계획)
-    cond := fun w (x, e, c) => ((«5년주기» w e x) ∧ («시도계획» w c))
+    cond := fun w (x, e, c) => ((Quantity.span .le ({ years := 5 }) w e x) ∧ («시도계획» w c))
     --| 행위: 계획수립 (e 는 계획 c 를 세우고 시행하는 사건)
     act := fun w (x, e, c) => (∃ e : Entity, ((«계획수립» w e c) ∧ Sym.«행위자» w e x)) }
 
@@ -638,7 +637,7 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시군구장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, e, c) => («시군구장» w x)
     --| 조건: 5년주기 (사건 e 가 5년마다 이루어짐), 시군구계획 (c 는 시ㆍ군ㆍ구계획)
-    cond := fun w (x, e, c) => ((«5년주기» w e x) ∧ («시군구계획» w c))
+    cond := fun w (x, e, c) => ((Quantity.span .le ({ years := 5 }) w e x) ∧ («시군구계획» w c))
     --| 행위: 계획수립 (e 는 계획 c 를 세우고 시행하는 사건)
     act := fun w (x, e, c) => (∃ e : Entity, ((«계획수립» w e c) ∧ Sym.«행위자» w e x)) }
 
@@ -817,7 +816,7 @@ def A10.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 사업수행 (사건 e 는 x 가 사업 c 를 수행하는 행위)
-    act := fun w (x, c) => (∀ c : Entity, (((«사업» w c) ∧ («제4항각호사업» w c)) → («사업수행» w x c))) }
+    act := fun w (x, c) => (∀ c : Entity, (((«사업» w c) ∧ («□각호사업» (.ref "L012238.A10.P4") w c)) → («사업수행» w x c))) }
 
 --| 귀농어ㆍ귀촌 활성화 및 지원에 관한 법률 · L012238.A10.P5 · 규범 N5 (permission)
 --| 전부 또는 일부 지원
@@ -1229,7 +1228,8 @@ def A28.P1 : SanctionB :=
     --| 부과 요건: 부정수령 (x 가 거짓이나 그 밖의 부정한 방법으로 지원금 i 를 받음), 타인수령 (x 가 타인 y 로 하여금 지원금 i 를 받게 함)
     trigger := fun w x => (∃ i : Entity, ((«부정수령» w x i) ∨ (∃ y : Entity, ((«타인수령» w x y i) ∧ («부정수령» w y i)))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 귀농어ㆍ귀촌 활성화 및 지원에 관한 법률 · L012238.A27 · 간주 «공무원»
 def A27 : Deeming :=

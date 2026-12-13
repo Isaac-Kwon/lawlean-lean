@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014126
 open Lawlean Lawlean.Sym
 
-opaque «12월31일» : World → Entity → Prop
 opaque «거침» : World → Entity → Entity → Prop
 opaque «결정사항» : World → Entity → Entity → Prop
 opaque «경비» : World → Entity → Prop
@@ -59,8 +58,6 @@ opaque «작성/1» : World → Entity → Prop
 opaque «재정적지원» : World → Entity → Prop
 opaque «전달/1» : World → Entity → Prop
 opaque «절감» : World → Entity → Entity → Prop
-opaque «제1항사업» : World → Entity → Prop
-opaque «제31조기관» : World → Entity → Prop
 opaque «제출/2» : World → Entity → Entity → Prop
 opaque «조사연구수행» : World → Entity → Prop
 opaque «중소기업특별지원지역관할» : World → Entity → Entity → Prop
@@ -88,6 +85,12 @@ opaque «혁신지구내» : World → Entity → Entity → Prop
 opaque «혁신지구와관련된시도지사» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «효율적추진지원책마련/1» : World → Entity → Prop
+
+opaque «□기관» : Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□사업수행» : Quantity.Value → World → Entity → Prop
+opaque «상시근로□» : Quantity.Value → World → Entity → Prop
+opaque «존속□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «확충» : World → Entity → Entity → Prop
 
@@ -547,8 +550,6 @@ opaque «중소벤처기업진흥공단» : World → Entity → Prop
 
 opaque «공장» : World → Entity → Prop
 
-opaque «제1항사업수행» : World → Entity → Prop
-
 opaque «장관» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
@@ -584,10 +585,6 @@ opaque «공유재산및물품관리법» : World → Entity → Prop
 opaque «정부» : World → Entity → Prop
 
 opaque «시도관할» : World → Entity → Entity → Prop
-
-opaque «존속20년» : World → Entity → Entity → Prop
-
-opaque «상시근로20명이상» : World → Entity → Prop
 
 opaque «기여도기준충족» : World → Entity → Prop
 def «기여도기준충족».delegated : Delegated Unit :=
@@ -683,7 +680,7 @@ def «중소기업특별지원지역» : World → Entity → Prop :=
 
 --| 지역중소기업 육성 및 혁신촉진 등에 관한 법률 · L014126.A29.P1 · 정의 «향토기업»
 def «향토기업» : World → Entity → Prop :=
-  fun w x => ((«지역중소기업» w x) ∧ (∃ l : Entity, ((«시도관할» w x l) ∧ («존속20년» w x l) ∧ («상시근로20명이상» w x) ∧ («기여도기준충족» w x))))
+  fun w x => ((«지역중소기업» w x) ∧ (∃ l : Entity, ((«시도관할» w x l) ∧ («존속□» (.period { years := 20 }) w x l) ∧ («상시근로□» (.bound .ge (.count 20 "명")) w x) ∧ («기여도기준충족» w x))))
 
 --| 지역중소기업 육성 및 혁신촉진 등에 관한 법률 · L014126.A32.P1 · 정의 «전담관리기관»
 def «전담관리기관» : World → Entity → Prop :=
@@ -904,7 +901,7 @@ def A5.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 기본지침 (x 는 기본지침), 시도지사 (x 는 시ㆍ도지사)
     cond := fun w (x, c, y, e) => ((«기본지침» w c) ∧ («시도지사» w y))
     --| 행위: 전달 (e 는 기본지침을 시ㆍ도지사에게 전달하는 행위)
-    act := fun w (x, c, y, e) => (∃ e : Entity, ((«전달/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (∃ auto8 : Entity, ((«12월31일» w auto8) ∧ («기한» w e auto8))))) }
+    act := fun w (x, c, y, e) => (∃ e : Entity, ((«전달/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.dayOfYear 12 31)) ∧ («기한» w e auto8))))) }
 
 --| 지역중소기업 육성 및 혁신촉진 등에 관한 법률 · L014126.A7.P1 · 규범 N1 (permission)
 --| 상대방 y 는 시ㆍ도지사; 제10조 정책협의회 심의 결과 조건은 상충시책에 흡수
@@ -1271,7 +1268,7 @@ def A12.N2 : NormB (Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, c) => («중소벤처기업부장관» w x)
     --| 조건: 사업 (사건 e 에서 행위자가 사업을 함 (대상은 각 호의 사항))
-    cond := fun w (x, c) => (∃ e : Entity, ((«사업/1» w e) ∧ («제1항사업» w e)))
+    cond := fun w (x, c) => (∃ e : Entity, ((«사업/1» w e) ∧ («□사업» (.ref "L014126.A12.P1") w e)))
     --| 행위: 지원 (사건 e 에서 행위자가 대상 사업을 행정적·재정적으로 지원함)
     act := fun w (x, c) => (∃ s : Entity, ((«지원/1» w s) ∧ Sym.«행위자» w s x ∧ Sym.«대상» w s c ∧ ((«행정적지원» w s) ∨ («재정적지원» w s)))) }
 
@@ -1372,7 +1369,7 @@ def A15.N4 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 지정신청접수 (사건 a 는 중소벤처기업부장관이 지정 신청을 받은 행위), 혁신지구 (x 는 지역중소기업 스마트혁신지구)
     cond := fun w (y, i, a, b, c) => ((«지정신청접수» w a) ∧ Sym.«행위자» w a y ∧ Sym.«대상» w a i ∧ («혁신지구» w i))
     --| 행위: 전문연구기관의견청취 (사건 e 는 제31조 전문연구기관 의견을 듣는 행위), 협의 (사건 e 로 x 가 y 와 협의한다), 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장), 결정지정사항 (사건 e 는 지정 여부·지정 기간·지원 내용을 결정하는 행위), 통보 (사건 e 는 통보), 시도지사 (x 는 시ㆍ도지사), 지정사항 (c 는 지정 여부·지정 기간·지원 내용 중 하나)
-    act := fun w (y, i, a, b, c) => (∃ e : Entity, ((«전문연구기관의견청취» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto14 : Entity, ((«제31조기관» w auto14) ∧ Sym.«대상» w e auto14)) ∧ (∃ f : Entity, ((«협의/1» w f) ∧ Sym.«행위자» w f y ∧ (∃ auto15 : Entity, ((«관계중앙행정기관장» w auto15) ∧ Sym.«상대방» w f auto15)) ∧ (∃ g : Entity, ((«결정지정사항» w g) ∧ Sym.«행위자» w g y ∧ Sym.«대상» w g i ∧ (∃ h : Entity, ((«통보» w h) ∧ Sym.«행위자» w h y ∧ (∃ auto16 : Entity, ((«시도지사» w auto16) ∧ Sym.«상대방» w h auto16)) ∧ Sym.«내용» w h c ∧ («지정사항» w c i))))))))) }
+    act := fun w (y, i, a, b, c) => (∃ e : Entity, ((«전문연구기관의견청취» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto14 : Entity, ((«□기관» (.ref "L014126.A31") w auto14) ∧ Sym.«대상» w e auto14)) ∧ (∃ f : Entity, ((«협의/1» w f) ∧ Sym.«행위자» w f y ∧ (∃ auto15 : Entity, ((«관계중앙행정기관장» w auto15) ∧ Sym.«상대방» w f auto15)) ∧ (∃ g : Entity, ((«결정지정사항» w g) ∧ Sym.«행위자» w g y ∧ Sym.«대상» w g i ∧ (∃ h : Entity, ((«통보» w h) ∧ Sym.«행위자» w h y ∧ (∃ auto16 : Entity, ((«시도지사» w auto16) ∧ Sym.«상대방» w h auto16)) ∧ Sym.«내용» w h c ∧ («지정사항» w c i))))))))) }
 
 --| 지역중소기업 육성 및 혁신촉진 등에 관한 법률 · L014126.A16 · 규범 N1 (permission)
 --| 대통령령위임지정해제 는 절차 위임; 협의·심의는 조건 충족과 함께 필요한 절차적 요건으로 act 에 포함
@@ -1897,7 +1894,7 @@ def A27.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중소벤처기업진흥공단 (법 정의어 (중소기업진흥에 관한 법률 제68조에 따른 공단))
     subject := fun w (x, i, k) => («중소벤처기업진흥공단» w x)
     --| 조건: 공장양도 (사건 e 에서 공장 i 를 양도함), 제1항사업수행 (x 는 제27조 제1항에 따른 사업을 수행하는 상황)
-    cond := fun w (x, i, k) => ((«공장양도» w k i) ∧ Sym.«행위자» w k x ∧ («제1항사업수행» w k))
+    cond := fun w (x, i, k) => ((«공장양도» w k i) ∧ Sym.«행위자» w k x ∧ («□사업수행» (.ref "L014126.A27.P1") w k))
     --| 행위: 양도대금 (x 는 공장 양도에 따른 대금), 장기분할기간
     act := fun w (x, i, k) => (∃ e : Entity, (∃ d : Entity, ((«양도대금» w d) ∧ Sym.«대상» w e d ∧ («장기분할기간» w d) ∧ («징수» w e x)))) }
 
@@ -1909,7 +1906,7 @@ def A27.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중소벤처기업진흥공단 (법 정의어 (중소기업진흥에 관한 법률 제68조에 따른 공단))
     subject := fun w (x, i, a) => («중소벤처기업진흥공단» w x)
     --| 조건: 제1항사업수행 (x 는 제27조 제1항에 따른 사업을 수행하는 상황)
-    cond := fun w (x, i, a) => ((«제1항사업수행» w a) ∧ Sym.«행위자» w a x)
+    cond := fun w (x, i, a) => ((«□사업수행» (.ref "L014126.A27.P1") w a) ∧ Sym.«행위자» w a x)
     --| 행위: 공장설립비용 (x 는 지역중소기업의 공장 설립에 따른 비용)
     act := fun w (x, i, a) => (∃ c : Entity, ((«공장설립비용» w c) ∧ («절감» w x c))) }
 
@@ -2158,7 +2155,8 @@ def A35 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A30.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 지역중소기업 육성 및 혁신촉진 등에 관한 법률 · L014126.A34 · 간주 «공무원»
 def A34.P1 : Deeming :=

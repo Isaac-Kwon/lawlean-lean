@@ -232,7 +232,7 @@ def A5.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 지원금지급신청 (x 는 지원금 지급신청), 지급신청접수일 (개체 c 의 지급신청을 받은 날 a)
     cond := fun w (x, c, a, e) => ((«지원금지급신청» w c) ∧ («지급신청접수일» w a c))
     --| 행위: 사실관계조사 (사건 e 는 사실관계 조사이고 행위자 x 가 수행, 대상 c 는 지원금 지급신청), 30일이내 (사건 a 와 사건 e 사이의 기한 조건), 지원금지급결정 (사건 e 는 지원금 지급 여부와 금액 결정)
-    act := fun w (x, c, a, e) => (∃ e : Entity, ((«사실관계조사» w e x) ∧ Sym.«대상» w e c ∧ (Sym.evaluative2 "30일 이내" "L013755.A5" w a e) ∧ (∃ d : Entity, ((«지원금지급결정» w d x) ∧ Sym.«대상» w d c ∧ (Sym.evaluative2 "30일 이내" "L013755.A5" w a d))))) }
+    act := fun w (x, c, a, e) => (∃ e : Entity, ((«사실관계조사» w e x) ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ days := 30 }) w a e) ∧ (∃ d : Entity, ((«지원금지급결정» w d x) ∧ Sym.«대상» w d c ∧ (Quantity.span .le ({ days := 30 }) w a d))))) }
 
 --| 주한미군 소속 한국인 근로자의 지원을 위한 특별법 · L013755.A6.P1 · 규범 N1 (obligation)
 --| 기한 '7일 이내'는 timely 가 아닌 수량 기한으로 원문 그대로 둠; 상대방 y 는 신청인(y 는 k 의 신청인)

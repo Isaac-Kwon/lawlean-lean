@@ -1,0 +1,58 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "수업연한4년",
+   "owner": "A2.N1",
+   "src": "L000948.A2.P1",
+   "status": "typed",
+   "stem": "수업연한□",
+   "values": [
+    {
+     "t": "period",
+     "years": 4
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "수업연한2년",
+   "owner": "A2.N2",
+   "src": "L000948.A2.P2",
+   "status": "typed",
+   "stem": "수업연한□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "고등교육법33조2항학력",
+   "owner": "A3.N2",
+   "src": "L000948.A3.P2",
+   "status": "typed",
+   "stem": "□학력",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000899.A33.P2"
+    }
+   ]
+  }
+ ]
+}

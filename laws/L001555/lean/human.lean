@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001555
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
-opaque «4년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «감사사건/1» : World → Entity → Prop
 opaque «결격사유밝혀짐» : World → Entity → Prop
@@ -50,7 +48,6 @@ opaque «재산상이익» : World → Entity → Prop
 opaque «재임중/1» : World → Entity → Prop
 opaque «정기총회제출/1» : World → Entity → Prop
 opaque «제18조제3항제2호부터제8호까지및제4항» : World → Entity → Prop
-opaque «제19조의2제1항» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조직화목적/1» : World → Entity → Prop
 opaque «조합원/1» : World → Entity → Prop
@@ -64,6 +61,9 @@ opaque «첨부/1» : World → Entity → Prop
 opaque «총회선출/1» : World → Entity → Prop
 opaque «필요조치명령/3» : World → Entity → Entity → Entity → Prop
 opaque «회의체» : World → Entity → Prop
+
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -108,8 +108,6 @@ opaque «지지» : World → Entity → Entity → Prop
 opaque «당선도모» : World → Entity → Entity → Entity → Prop
 
 opaque «당선저지» : World → Entity → Entity → Entity → Prop
-
-opaque «제1항행위» : World → Entity → Entity → Prop
 
 opaque «이용» : World → Entity → Entity → Prop
 
@@ -455,8 +453,6 @@ opaque «당선무효확정» : World → Entity → Prop
 
 opaque «조합원자격취득» : World → Entity → Entity → Prop
 
-opaque «설립합병후2년미만» : World → Entity → Prop
-
 opaque «퇴직» : World → Entity → Prop
 
 opaque «결격해당» : World → Entity → Prop
@@ -476,8 +472,6 @@ opaque «경합범죄» : World → Entity → Entity → Prop
 opaque «직계존속비속배우자» : World → Entity → Entity → Prop
 
 opaque «선거죄» : World → Entity → Prop
-
-opaque «징역형벌금300만원이상» : World → Entity → Prop
 
 opaque «감사» : World → Entity → Entity → Prop
 
@@ -657,8 +651,6 @@ opaque «진술» : World → Entity → Entity → Prop
 
 opaque «의견» : World → Entity → Prop
 
-opaque «제22조» : World → Entity → Prop
-
 opaque «정관순서» : World → Entity → Entity → Prop
 def «정관순서».delegated : Delegated Unit :=
   { src := "L001555.A36.P2", instrument := "정관", what := "회장 직무 대행 순서" }
@@ -666,10 +658,6 @@ def «정관순서».delegated : Delegated Unit :=
 opaque «정관방법» : World → Entity → Entity → Prop
 def «정관방법».delegated : Delegated Unit :=
   { src := "L001555.A36.P5", instrument := "정관", what := "회장에게 총회 소집을 요구하거나 총회를 소집하는 방법" }
-
-opaque «임기4년» : World → Entity → Prop
-
-opaque «임기3년» : World → Entity → Prop
 
 opaque «중임가능» : World → Entity → Prop
 
@@ -851,7 +839,7 @@ def A5.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이용 (x 가 개체 y(조합 또는 중앙회)를 이용함), 조합 (x 는 조합 (조합계약 및 그 조합체)), 중앙회 (x 는 엽연초생산협동조합중앙회 (약칭 '중앙회'))
     cond := fun w (x, y, e) => ((«이용» w x y) ∧ ((«조합» w y) ∨ («중앙회» w y)))
     --| 행위: 제1항행위 (사건 e 가 제5조 제1항 금지 행위에 해당함, 행위자 x)
-    act := fun w (x, y, e) => («제1항행위» w e y) }
+    act := fun w (x, y, e) => («□행위» (.ref "L001555.A5.P1") w e y) }
 
 --| 엽연초생산협동조합법 · L001555.A8 · 규범 N1 (obligation)
 --| 주체 정부·공공단체 병렬; 조합·중앙회 를 b 로 묶음
@@ -1818,7 +1806,7 @@ def A23.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 기간 c 이다)
-    act := fun w x => (∃ auto27 : Entity, ((«4년» w auto27) ∧ («임기» w x auto27))) }
+    act := fun w x => (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.period { years := 4 })) ∧ («임기» w x auto27))) }
 
 --| 엽연초생산협동조합법 · L001555.A23.P1 · 규범 N2 (constitutive)
 --| 감사
@@ -1830,7 +1818,7 @@ def A23.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 기간 c 이다)
-    act := fun w x => (∃ auto28 : Entity, ((«3년» w auto28) ∧ («임기» w x auto28))) }
+    act := fun w x => (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.period { years := 3 })) ∧ («임기» w x auto28))) }
 
 --| 엽연초생산협동조합법 · L001555.A23.P2 · 규범 N3 (constitutive)
 def A23.N3 : NormB (Entity) :=
@@ -2272,7 +2260,7 @@ def A37.N1 : NormB (Entity) :=
     --| 조건: 회장 (중앙회의 회장), 부회장 (x 는 중앙회의 부회장), 이사 (x 는 법인 y 의 이사), 중앙회 (x 는 엽연초생산협동조합중앙회 (약칭 '중앙회'))
     cond := fun w x => ((«회장» w x) ∨ («부회장» w x) ∨ (∃ auto47 : Entity, ((«중앙회» w auto47) ∧ («이사» w x auto47))))
     --| 행위: 임기4년 (x 의 임기는 4년이다)
-    act := fun w x => («임기4년» w x) }
+    act := fun w x => («임기□» (.period { years := 4 }) w x) }
 
 --| 엽연초생산협동조합법 · L001555.A37.P1 · 규범 N2 (constitutive)
 --| 병렬 2/2 — 감사ㆍ전무이사 및 상무이사 임기 3년
@@ -2284,7 +2272,7 @@ def A37.N2 : NormB (Entity) :=
     --| 조건: 감사 (x 는 법인·회사 y 의 감사), 중앙회 (x 는 엽연초생산협동조합중앙회 (약칭 '중앙회')), 전무이사 (x 는 조합의 전무이사), 상무이사 (x 는 중앙회의 상무이사)
     cond := fun w x => ((∃ auto48 : Entity, ((«중앙회» w auto48) ∧ («감사» w x auto48))) ∨ («전무이사» w x) ∨ («상무이사» w x))
     --| 행위: 임기3년 (x 의 임기는 3년이다)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 엽연초생산협동조합법 · L001555.A37.P2 · 규범 N3 (permission)
 --| 한 차례만 중임 가능 — 제한은 예외 조건으로 표현
@@ -2346,7 +2334,7 @@ def A43.N1 : NormB (Entity × Entity) :=
     --| 주체: 임원선거 (x 는 조합 또는 중앙회의 임원 선거)
     subject := fun w (x, y) => («임원선거» w y)
     --| 조건: 당선인 (x 는 선거 y 의 당선인), 선거죄 (제42조제3항제2호 또는 제3호의 죄), 징역벌금형 (x 가 죄 y 로 징역형 또는 100만원 이상 벌금형을 선고받음), 직계존비속배우자 (y 는 당선인 x 의 직계 존속·비속 또는 배우자), 선거위반 (x 가 선거 y 에서 조문 z(제19조의2제1항 또는 제19조의3)를 위반함), 징역벌금300 (x 가 죄 y 로 징역형 또는 300만원 이상 벌금형을 선고받음)
-    cond := fun w (x, y) => (∃ x : Entity, ((«당선인» w x y) ∧ (((«선거죄/2» w x y) ∧ («징역벌금형» w x y)) ∨ (∃ z : Entity, ((«직계존비속배우자» w z x) ∧ (∃ auto50 : Entity, ((«제19조의2제1항» w auto50) ∧ («선거위반» w z y auto50))) ∧ («징역벌금300» w z y))))))
+    cond := fun w (x, y) => (∃ x : Entity, ((«당선인» w x y) ∧ (((«선거죄/2» w x y) ∧ («징역벌금형» w x y)) ∨ (∃ z : Entity, ((«직계존비속배우자» w z x) ∧ (∃ auto50 : Entity, ((Quantity.denotes w auto50 (.ref "L001555.A19_2.P1")) ∧ («선거위반» w z y auto50))) ∧ («징역벌금300» w z y))))))
     --| 행위: 당선무효 (사건 y 의 당선을 무효로 함 (x 는 당선인))
     act := fun w (x, y) => («당선무효» w x y)
     --| 면제: 직계존비속배우자 (y 는 당선인 x 의 직계 존속·비속 또는 배우자), 유도도발 (x 의 죄가 다른 사람의 유도 또는 도발에 의한 것임 (단서))

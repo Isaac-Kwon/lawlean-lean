@@ -17,13 +17,10 @@ opaque «근로미실시» : World → Entity → Entity → Prop
 opaque «근로자과반수/1» : World → Entity → Prop
 opaque «기능수행/1» : World → Entity → Prop
 opaque «남은기간» : World → Entity → Prop
-opaque «다음연도1월1일» : World → Entity → Prop
 opaque «당사자» : World → Entity → Entity → Entity → Prop
 opaque «도급사업/3» : World → Entity → Entity → Entity → Prop
 opaque «도급인/1» : World → Entity → Prop
 opaque «두다» : World → Entity → Prop
-opaque «매년8월5일까지/1» : World → Entity → Prop
-opaque «매월1회이상» : World → Entity → Prop
 opaque «물건검사/1» : World → Entity → Prop
 opaque «발언» : World → Entity → Prop
 opaque «법» : World → Entity → Entity → Prop
@@ -56,8 +53,6 @@ opaque «적용» : World → Entity → Entity → Prop
 opaque «적용대상/1» : World → Entity → Prop
 opaque «정기지급» : World → Entity → Prop
 opaque «정당사유미근로시킴/3» : World → Entity → Entity → Entity → Prop
-opaque «제13조기능» : World → Entity → Prop
-opaque «제6조적용제외/1» : World → Entity → Prop
 opaque «제정/1» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «제출받음/1» : World → Entity → Prop
@@ -72,6 +67,13 @@ opaque «출석요구/2» : World → Entity → Entity → Prop
 opaque «택시운전근로자» : World → Entity → Prop
 opaque «회의» : World → Entity → Prop
 opaque «후임» : World → Entity → Entity → Prop
+
+opaque «□권한» : Quantity.Value → World → Entity → Prop
+opaque «□기능» : Quantity.Value → World → Entity → Prop
+opaque «□적용제외» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Prop
+opaque «출석□찬성» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -239,8 +241,6 @@ opaque «인가절차» : World → Entity → Prop
 def «인가절차».delegated : Delegated Unit :=
   { src := "L000129.A7", instrument := "대통령령", what := "사용자가 인가를 받는 절차와 방법" }
 
-opaque «제6조적용제외» : World → Entity → Entity → Prop
-
 opaque «결정» : World → Entity → Prop
 
 opaque «재심» : World → Entity → Prop
@@ -267,8 +267,6 @@ opaque «재심의기간» : World → Entity → Prop
 
 opaque «재적과반출석» : World → Entity → Prop
 
-opaque «출석3분의2찬성» : World → Entity → Prop
-
 opaque «당초최저임금안» : World → Entity → Prop
 
 opaque «최저임금이유밝힘» : World → Entity → Prop
@@ -288,8 +286,6 @@ opaque «이의제기» : World → Entity → Prop
 opaque «근로자대표» : World → Entity → Prop
 
 opaque «사용자대표» : World → Entity → Prop
-
-opaque «10일이내» : World → Entity → Entity → Prop
 
 opaque «이의범위» : World → Entity → Prop
 def «이의범위».delegated : Delegated Unit :=
@@ -508,8 +504,6 @@ opaque «노동감독관» : World → Entity → Prop
 
 opaque «장관» : World → Entity → Prop
 
-opaque «제1항권한» : World → Entity → Prop
-
 opaque «위임사무범위» : World → Entity → Prop
 def «위임사무범위».delegated : Delegated Unit :=
   { src := "L000129.A26.P1", instrument := "대통령령", what := "노동감독관에게 관장하도록 할 사무의 범위와 방법" }
@@ -711,7 +705,7 @@ def A6.N5 : NormB (Entity) :=
     --| 주체: -
     subject := fun w c => True
     --| 조건: -
-    cond := fun w c => ((«임금» w c) ∧ («정기지급» w c) ∧ («매월1회이상» w c))
+    cond := fun w c => ((«임금» w c) ∧ («정기지급» w c) ∧ (Quantity.denotes w c (.bound .ge (.freq 1 { months := 1 }))))
     --| 행위: 산입임금 (임금 c 는 최저임금 산정에 산입된다 (매월 1회 이상 정기 지급))
     act := fun w c => («산입임금/1» w c)
     --| 면제: 산입제외임금 (임금 c 는 최저임금 산정에서 산입되지 아니한다 (각 호 해당))
@@ -772,7 +766,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 정신장애근로능력저하 (x 는 정신장애나 신체장애로 근로능력이 현저히 낮은 사람), 적용부적당 (x 에 대해 최저임금을 적용하는 것이 적당하지 아니하다고 인정되는 사람 (불확정 개념)), 고용 (x 는 고용계약), 사용자 (x 는 고용 y 의 사용자), 인가절차
     cond := fun w (x, y) => (∃ z : Entity, ((«사람» w x) ∧ ((«정신장애근로능력저하» w x) ∨ (OT.evaluative "최저임금을 적용하는 것이 적당하지 아니하다고 인정되는" "L000129.A7.I2" w x)) ∧ («고용» w z) ∧ («사용자» w y z) ∧ («인가절차» w x)))
     --| 행위: 인가 (장관 y 가 사람 x 에 대해 인가를 함 (고용노동부장관의 인가)), 제6조적용제외 (사람 x 에 대해 제6조가 적용되지 않는다 (제외 효과))
-    act := fun w (x, y) => ((«인가» w x y) ∧ («제6조적용제외/1» w x)) }
+    act := fun w (x, y) => ((«인가» w x y) ∧ («□적용제외» (.ref "L000129.A6") w x)) }
 
 --| 최저임금법 · L000129.A8.P1 · 규범 N1 (obligation)
 def A8.N1 : NormB (Entity × Entity) :=
@@ -783,7 +777,7 @@ def A8.N1 : NormB (Entity × Entity) :=
     --| 조건: 최저임금 (x 는 이 법의 최저임금 (정의어 임금의 한 유형이 아니라 최저임금액 기준의 임금))
     cond := fun w (x, k) => («최저임금» w k)
     --| 행위: 결정 (x 는 결정), 매년8월5일까지 (매년 8월 5일까지)
-    act := fun w (x, k) => (∃ e : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («매년8월5일까지/1» w e))) }
+    act := fun w (x, k) => (∃ e : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («매년□» (.bound .le (.dayOfYear 8 5)) w e))) }
 
 --| 최저임금법 · L000129.A8.P1 · 규범 N2 (declaration)
 def A8.N2 : NormB (Entity) :=
@@ -827,7 +821,7 @@ def A8.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 심의요청 (x 는 고용노동부장관이 위원회에 한 심의 요청), 최저임금안 (x 는 위원회가 심의·의결한 최저임금안), 의결 (x 는 위원회의 의결)
     cond := fun w (x, k, a) => ((«심의요청» w k) ∧ («최저임금안» w a) ∧ («의결» w a))
     --| 행위: 고용노동부장관 (x 는 고용노동부장관), 90일이내 (심의 요청을 받은 날부터 90일 이내)
-    act := fun w (x, k, a) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«고용노동부장관» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ Sym.«대상» w e a ∧ (Sym.timely "심의 요청을 받은 날부터 90일 이내" "L000129.A8.P2" w e k))) }
+    act := fun w (x, k, a) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«고용노동부장관» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ Sym.«대상» w e a ∧ (Quantity.span .le ({ days := 90 }) w e k))) }
 
 --| 최저임금법 · L000129.A8.P3 · 규범 N6 (power)
 def A8.N6 : NormB (Entity × Entity) :=
@@ -838,7 +832,7 @@ def A8.N6 : NormB (Entity × Entity) :=
     --| 조건: 결정곤란인정 (결정하기가 어렵다고 인정되면)
     cond := fun w (x, k) => (OT.evaluative "결정하기가 어렵다고 인정되면" "L000129.A8.P3" w k)
     --| 행위: 재심의요청 (x 는 고용노동부장관이 위원회에 한 재심의 요청), 위원회 (x 는 최저임금위원회), 20일이내 (20일 이내), 재심의기간 (x 는 위원회에 정한 10일 이상의 재심의 기간)
-    act := fun w (x, k) => (∃ e r : Entity, ((«재심의요청» w r) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«위원회» w auto5) ∧ Sym.«상대방» w e auto5)) ∧ Sym.«대상» w e r ∧ (Sym.timely "20일 이내" "L000129.A8.P3" w e k) ∧ («재심의기간» w r))) }
+    act := fun w (x, k) => (∃ e r : Entity, ((«재심의요청» w r) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«위원회» w auto5) ∧ Sym.«상대방» w e auto5)) ∧ Sym.«대상» w e r ∧ (Quantity.span .le ({ days := 20 }) w e k) ∧ («재심의기간» w r))) }
 
 --| 최저임금법 · L000129.A8.P4 · 규범 N7 (obligation)
 def A8.N7 : NormB (Entity × Entity) :=
@@ -858,7 +852,7 @@ def A8.N8 : NormB (Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관)
     subject := fun w (x, k) => («고용노동부장관» w x)
     --| 조건: 재적과반출석 (x 는 재적위원 과반수의 출석), 출석3분의2찬성 (x 는 출석위원 3분의 2 이상의 찬성), 당초최저임금안 (x 는 제2항에 따른 당초의 최저임금안)
-    cond := fun w (x, k) => ((«재적과반출석» w k) ∧ («출석3분의2찬성» w k) ∧ («당초최저임금안» w k))
+    cond := fun w (x, k) => ((«재적과반출석» w k) ∧ («출석□찬성» (.ratio (mkRat 2 3)) w k) ∧ («당초최저임금안» w k))
     --| 행위: 결정 (x 는 결정), 최저임금 (x 는 이 법의 최저임금 (정의어 임금의 한 유형이 아니라 최저임금액 기준의 임금))
     act := fun w (x, k) => (∃ e : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («최저임금» w k))) }
 
@@ -882,7 +876,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 근로자대표 (x 는 근로자를 대표하는 자), 사용자대표 (x 는 사용자를 대표하는 자)
     subject := fun w (x, c, f) => ((«근로자대표» w x) ∨ («사용자대표» w x))
     --| 조건: 고시일 (사건 e 가 최저임금안 c 의 고시일), 최저임금안 (x 는 위원회가 심의·의결한 최저임금안), 이의범위, 10일이내 (사건 e 가 고시일로부터 10일 이내에 이루어짐 (사건 e, 고시 c))
-    cond := fun w (x, c, f) => (∃ g : Entity, ((«고시일» w g c) ∧ («최저임금안» w c) ∧ («이의범위» w x) ∧ («10일이내» w f g)))
+    cond := fun w (x, c, f) => (∃ g : Entity, ((«고시일» w g c) ∧ («최저임금안» w c) ∧ («이의범위» w x) ∧ (Quantity.span .le ({ days := 10 }) w f g)))
     --| 행위: 이의제기 (사건 e 에서 이의를 고용노동부장관에게 제기함), 고용노동부장관 (x 는 고용노동부장관), 이의 (x 가 고시된 최저임금안 c 에 대해 가지는 이의)
     act := fun w (x, c, f) => (∃ e : Entity, ((«이의제기» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«고용노동부장관» w auto7) ∧ Sym.«상대방» w e auto7)) ∧ Sym.«대상» w e c ∧ («이의» w x c))) }
 
@@ -930,7 +924,7 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 고시 (사건 e 에서 행위자 x 가 내용 c 를 고시한다)
     cond := fun w (m, e, x) => (∃ a : Entity, ((«고시/1» w a) ∧ Sym.«대상» w a m))
     --| 행위: 효력발생 (개체 m 의 효력이 사건 e 로 발생한다)
-    act := fun w (m, e, x) => (∃ e : Entity, ((«효력발생» w m e) ∧ (∃ auto9 : Entity, ((«다음연도1월1일» w auto9) ∧ («시점» w e auto9)))))
+    act := fun w (m, e, x) => (∃ e : Entity, ((«효력발생» w m e) ∧ (∃ auto9 : Entity, ((«다음연도□» (.dayOfYear 1 1) w auto9) ∧ («시점» w e auto9)))))
     --| 면제: 고용노동부장관 (x 는 고용노동부장관), 필요인정 (x 가 그 업무 수행에 필요하다고 인정함), 효력발생시기정함 (사건 e 에서 행위자 x 가 효력발생 시기를 따로 정한다)
     exempt := fun w (m, e, x) => (∃ x : Entity, ((«고용노동부장관» w x) ∧ (OT.evaluative "필요하다고 인정하면" "L000129.A18" w x) ∧ («효력발생시기정함» w e x))) }
 
@@ -1215,7 +1209,7 @@ def A19.N2 : NormB (Entity × Entity) :=
     --| 조건: 위원회권한위임 (전문위원회 x 가 위원회 권한의 일부를 위임받음)
     cond := fun w (x, c) => (∃ w' : Entity, («위원회권한위임» w x w'))
     --| 행위: 위원회기능수행 (전문위원회 x 가 제13조 각 호의 기능 c 를 수행함)
-    act := fun w (x, c) => (∃ e : Entity, ((«위원회기능수행» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («제13조기능» w c))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«위원회기능수행» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («□기능» (.ref "L000129.A13") w c))) }
 
 --| 최저임금법 · L000129.A19.P3 · 규범 N3 (declaration)
 def A19.N3 : NormB (Entity) :=
@@ -1334,7 +1328,7 @@ def A26.N2 : NormB (Entity × Entity) :=
     --| 주체: 노동감독관 (x 는 노동감독관)
     subject := fun w (x, p) => («노동감독관» w x)
     --| 조건: 제1항권한 (x 는 제1항에 따른 권한)
-    cond := fun w (x, p) => («제1항권한» w x)
+    cond := fun w (x, p) => («□권한» (.ref "L000129.A26.P1") w x)
     --| 행위: 사업장출입 (x 가 사업장 p 에 출입함), 제출요구 (사건 e 로 장부와 서류 d 의 제출을 요구함)
     act := fun w (x, p) => ((«사업장출입» w x p) ∧ (∃ e d : Entity, ((«제출요구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d))) }
 
@@ -1346,7 +1340,7 @@ def A26.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 노동감독관 (x 는 노동감독관)
     subject := fun w (x, g, y) => («노동감독관» w x)
     --| 조건: 제1항권한 (x 는 제1항에 따른 권한), 물건 (x 는 물건 (유체물 및 전기 기타 관리할 수 있는 자연력))
-    cond := fun w (x, g, y) => ((«제1항권한» w x) ∧ («물건» w g))
+    cond := fun w (x, g, y) => ((«□권한» (.ref "L000129.A26.P1") w x) ∧ («물건» w g))
     --| 행위: 물건검사 (사건 e 로 물건 g 를 검사함), 관계인질문 (사건 e 로 관계인에게 질문함), 관계인 (x 는 관계 근로자·사용자 또는 그 밖의 관계인)
     act := fun w (x, g, y) => (∃ e : Entity, ((«물건검사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e g ∧ (∃ e2 : Entity, ((«관계인질문/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ (OT.evaluative "관계 근로자와 사용자, 그 밖의 관계인" "L000129.A18" w y))))) }
 

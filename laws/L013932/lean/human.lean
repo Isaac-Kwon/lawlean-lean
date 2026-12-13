@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013932
 open Lawlean Lawlean.Sym
 
-opaque «30일범위» : World → Entity → Prop
-opaque «60일이내» : World → Entity → Prop
 opaque «감독효율» : World → Entity → Prop
 opaque «거래상대방» : World → Entity → Prop
 opaque «게시» : World → Entity → Prop
@@ -47,7 +45,6 @@ opaque «점검» : World → Entity → Prop
 opaque «정기점검/1» : World → Entity → Prop
 opaque «정보주체» : World → Entity → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제1항검사/1» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제공/2» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -58,7 +55,6 @@ opaque «조치수신자» : World → Entity → Prop
 opaque «주체» : World → Entity → Entity → Prop
 opaque «증권총액정보등» : World → Entity → Prop
 opaque «지정/1» : World → Entity → Prop
-opaque «지정일1개월이내/1» : World → Entity → Prop
 opaque «지정해제/1» : World → Entity → Prop
 opaque «집단» : World → Entity → Prop
 opaque «통보» : World → Entity → Prop
@@ -67,6 +63,12 @@ opaque «투자매매업자또는투자중개업자» : World → Entity → Pro
 opaque «평가» : World → Entity → Prop
 opaque «해임요구» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□검사» : Quantity.Value → World → Entity → Prop
+opaque «□범위» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «고지일부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «지정일□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -223,8 +225,6 @@ opaque «지정» : World → Entity → Entity → Prop
 opaque «대통령령기준» : World → Entity → Prop
 def «대통령령기준».delegated : Delegated Unit :=
   { src := "L013932.A7.P1", instrument := "대통령령", what := "대표금융회사 선정 기준 (출자관계, 자산·자본총액, 소유·지배구조)" }
-
-opaque «지정일1개월이내» : World → Entity → Entity → Prop
 
 opaque «업무» : World → Entity → Prop
 
@@ -390,8 +390,6 @@ opaque «검사받다» : World → Entity → Entity → Prop
 
 opaque «금융복합기업집단업무» : World → Entity → Entity → Prop
 
-opaque «제1항검사» : World → Entity → Entity → Prop
-
 opaque «보고자료요구» : World → Entity → Entity → Prop
 
 opaque «검사권한증표» : World → Entity → Prop
@@ -524,8 +522,6 @@ opaque «고지» : World → Entity → Entity → Prop
 
 opaque «사유» : World → Entity → Entity → Prop
 
-opaque «고지일부터30일이내» : World → Entity → Entity → Prop
-
 opaque «결정기한» : World → Entity → Entity → Prop
 
 opaque «연장» : World → Entity → Entity → Prop
@@ -619,8 +615,6 @@ def «위탁범위».delegated : Delegated Unit :=
 opaque «징역» : World → Entity → Prop
 
 opaque «비공개정보» : World → Entity → Prop
-
-opaque «제24조위반» : World → Entity → Prop
 
 opaque «업무외이용» : World → Entity → Entity → Prop
 
@@ -836,7 +830,7 @@ def A7.N2 : NormB (Entity × Entity) :=
     --| 주체: 금융위원회 (x 는 금융위원회)
     subject := fun w (x, y) => («금융위원회» w x)
     --| 조건: 금융복합기업집단 (x 는 동일 기업집단에 속한 둘 이상의 금융회사로 구성되어 제5조제1항에 따라 지정된 집단), 지정일1개월이내 (기간 조건: 지정일로부터 1개월 이내), 대표금융회사 (y 는 집단 x 를 대표하는 금융회사 (선정된 것)), 소속금융회사 (y 는 금융복합기업집단 x 에 속하는 금융회사)
-    cond := fun w (x, y) => (∃ z : Entity, ((«금융복합기업집단» w z) ∧ («지정일1개월이내/1» w z) ∧ ¬ (∃ y : Entity, ((«대표금융회사» w z y) ∧ («소속금융회사» w z y)))))
+    cond := fun w (x, y) => (∃ z : Entity, ((«금융복합기업집단» w z) ∧ («지정일□» (.bound .le (.period { months := 1 })) w z) ∧ ¬ (∃ y : Entity, ((«대표금융회사» w z y) ∧ («소속금융회사» w z y)))))
     --| 행위: 선정 (e 는 대표금융회사 선정 행위 (행위자 x, 대상 y)), 대표금융회사 (y 는 집단 x 를 대표하는 금융회사 (선정된 것))
     act := fun w (x, y) => (∃ z : Entity, (∃ e : Entity, ((«선정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («대표금융회사» w z y)))) }
 
@@ -1357,7 +1351,7 @@ def A18.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융감독원장 (x 는 금융감독원장)
     subject := fun w (x, e, c) => («금융감독원장» w x)
     --| 조건: 제1항검사 (사건 e 는 제18조제1항에 따른 검사), 필요성 (검사 e 를 위하여 요구가 필요하다 (불확정 개념))
-    cond := fun w (x, e, c) => (∃ k : Entity, ((«제1항검사/1» w k) ∧ (Sym.evaluative2 "필요한 경우" "L013932.A18.P2" w k x)))
+    cond := fun w (x, e, c) => (∃ k : Entity, ((«□검사» (.ref "L013932.A18.P1") w k) ∧ (Sym.evaluative2 "필요한 경우" "L013932.A18.P2" w k x)))
     --| 행위: 보고자료요구 (사건 e 는 업무 또는 재산에 관한 보고, 자료 제출, 관계자 출석·진술을 요구하는 행위), 대표금융회사 (y 는 집단 x 를 대표하는 금융회사 (선정된 것))
     act := fun w (x, e, c) => (∃ e c : Entity, ((«보고자료요구» w e x) ∧ (∃ auto4 : Entity, ((«대표금융회사/1» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ Sym.«내용» w e c)) }
 
@@ -1368,7 +1362,7 @@ def A18.N3 : NormB (Entity × Entity) :=
     --| 주체: 검사인 (x 는 제1항에 따라 검사를 하는 사람)
     subject := fun w (x, y) => («검사인» w x)
     --| 조건: 제1항검사 (사건 e 는 제18조제1항에 따른 검사)
-    cond := fun w (x, y) => (∃ k : Entity, ((«제1항검사/1» w k) ∧ Sym.«행위자» w k x))
+    cond := fun w (x, y) => (∃ k : Entity, ((«□검사» (.ref "L013932.A18.P1") w k) ∧ Sym.«행위자» w k x))
     --| 행위: 검사권한증표 (x 는 검사 권한을 표시하는 증표), 관계인 (x 는 관계인)
     act := fun w (x, y) => (∃ e : Entity, (Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto5 : Entity, ((«검사권한증표» w auto5) ∧ Sym.«대상» w e auto5)) ∧ («관계인» w y))) }
 
@@ -1379,7 +1373,7 @@ def A18.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융감독원장 (x 는 금융감독원장)
     subject := fun w (x, k, e) => («금융감독원장» w x)
     --| 조건: 제1항검사 (사건 e 는 제18조제1항에 따른 검사), 보고서 (x 는 제1항에 따른 검사의 보고서)
-    cond := fun w (x, k, e) => (∃ r : Entity, (∃ k : Entity, ((«제1항검사/1» w k) ∧ Sym.«행위자» w k x ∧ («보고서» w r) ∧ Sym.«대상» w k r)))
+    cond := fun w (x, k, e) => (∃ r : Entity, (∃ k : Entity, ((«□검사» (.ref "L013932.A18.P1") w k) ∧ Sym.«행위자» w k x ∧ («보고서» w r) ∧ Sym.«대상» w k r)))
     --| 행위: 보고제출 (사건 e 는 검사 보고서를 금융위원회에 제출하는 행위), 금융위원회 (x 는 금융위원회)
     act := fun w (x, k, e) => (∃ r : Entity, (∃ e : Entity, ((«보고제출» w e x) ∧ (∃ auto6 : Entity, ((«금융위원회» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ Sym.«대상» w e r))) }
 
@@ -1680,7 +1674,7 @@ def A27.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c, i) => («조치수신자» w x)
     --| 조건: 조치 (e 는 사건 k 에 대한 제25조 조치 또는 조치 요구 또는 통보), 고지 (조치 c 가 사람 x 에게 고지됨), 불복 (사람 x 가 조치 또는 조치요구 c 에 불복함), 기간 (x 는 기간 (시점에서 시점까지)), 고지일부터30일이내 (기간 d 는 x 에게 조치가 고지된 날부터 30일 이내)
-    cond := fun w (x, c, i) => ((«조치/1» w c) ∧ («고지» w c x) ∧ («불복» w x c) ∧ (∃ d : Entity, ((«기간» w d) ∧ («고지일부터30일이내» w d x))))
+    cond := fun w (x, c, i) => ((«조치/1» w c) ∧ («고지» w c x) ∧ («불복» w x c) ∧ (∃ d : Entity, ((«기간» w d) ∧ («고지일부터□» (.bound .le (.period { days := 30 })) w d x))))
     --| 행위: 이의신청 (x 는 제25조제1항의 조치에 대하여 금융위원회에 한 이의신청), 사유 (사유 r 는 이의신청에 갖추어 제출된 사유)
     act := fun w (x, c, i) => (∃ e r : Entity, ((«이의신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e r ∧ («사유» w r x)))
     --| 면제: -
@@ -1696,9 +1690,9 @@ def A27.N2 : NormB (Entity × Entity) :=
     --| 조건: 이의신청 (x 는 제25조제1항의 조치에 대하여 금융위원회에 한 이의신청)
     cond := fun w (a, e) => (∃ g : Entity, ((«이의신청» w e) ∧ Sym.«행위자» w e a ∧ Sym.«대상» w e g))
     --| 행위: 결정 (x 는 결정), 결정기한 (사건 a 의 결정이 60일 이내에 이루어져야 함)
-    act := fun w (a, e) => (∃ d : Entity, ((«결정» w d) ∧ Sym.«행위자» w d a ∧ Sym.«대상» w d e ∧ (∃ auto9 : Entity, ((«60일이내» w auto9) ∧ («결정기한» w d auto9)))))
+    act := fun w (a, e) => (∃ d : Entity, ((«결정» w d) ∧ Sym.«행위자» w d a ∧ Sym.«대상» w d e ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.bound .le (.period { days := 60 }))) ∧ («결정기한» w d auto9)))))
     --| 대체 이행: 부득이사정 (기간 이내 결정이 불가능한 부득이한 사정), 기간 (x 는 기간 (시점에서 시점까지)), 연장 (기간 g 를 30일의 범위에서 연장함)
-    alt := fun w (a, e) => ((OT.evaluative "부득이한 사정" "L013932.A27.P2" w e) ∧ (∃ g : Entity, ((«기간» w g) ∧ (∃ auto10 : Entity, ((«30일범위» w auto10) ∧ («연장» w g auto10)))))) }
+    alt := fun w (a, e) => ((OT.evaluative "부득이한 사정" "L013932.A27.P2" w e) ∧ (∃ g : Entity, ((«기간» w g) ∧ (∃ auto10 : Entity, ((«□범위» (.period { days := 30 }) w auto10) ∧ («연장» w g auto10)))))) }
 
 --| 금융복합기업집단의 감독에 관한 법률 · L013932.A28 · 규범 N1 (obligation)
 --| 금관법 규정 불구(non-obstante); 조건의 각 호 항은 별도 슬롯 생략 — 호별 선택지는 cond 의 ∨ 로 표현 필요
@@ -1850,10 +1844,11 @@ def A33.N1 : NormB (Entity × Entity × Entity) :=
 def A32 : SanctionB :=
   { src := "L013932.A32", sort := "징역", imposer := "법원", mandatory := true
     --| 주체: 제24조위반 (x 는 제24조(비공개정보 누설 등의 금지)를 위반한 자)
-    subject := fun w x => (∃ e : Entity, ((«제24조위반» w x) ∧ Sym.«행위자» w e x))
+    subject := fun w x => (∃ e : Entity, ((«□위반» (.ref "L013932.A24") w x) ∧ Sym.«행위자» w e x))
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A24.N1 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 315360000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 500000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 end Lawlean.Sym.L013932

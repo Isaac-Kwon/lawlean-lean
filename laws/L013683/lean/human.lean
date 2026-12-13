@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013683
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «거짓부정인증/1» : World → Entity → Prop
 opaque «거짓부정지정» : World → Entity → Prop
 opaque «검토/1» : World → Entity → Prop
@@ -126,6 +124,8 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «혼합판매/1» : World → Entity → Prop
 opaque «회수대상자금» : World → Entity → Prop
+
+opaque «지정취소후□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -768,8 +768,6 @@ opaque «우수수산식품등인증기관» : World → Entity → Prop
 opaque «인력시설구비» : World → Entity → Prop
 
 opaque «지정신청» : World → Entity → Entity → Prop
-
-opaque «지정취소후2년경과» : World → Entity → Prop
 
 opaque «유효기간» : World → Entity → Entity → Prop
 
@@ -2391,11 +2389,11 @@ def A31.N2 : NormB (Entity × Entity) :=
     --| 주체: 우수수산식품등인증기관 (x 는 우수수산식품등인증기관으로 지정된 자)
     subject := fun w (x, e) => (∃ b : Entity, ((«우수수산식품등인증기관» w b) ∧ («지정받으려는자» w x b)))
     --| 조건: 지정취소후2년경과 (x 는 제32조제1항에 따라 지정이 취소된 후 2년이 지나지 아니한 자)
-    cond := fun w (x, e) => ¬ («지정취소후2년경과» w x)
+    cond := fun w (x, e) => ¬ («지정취소후□경과» (.period { years := 2 }) w x)
     --| 행위: 지정신청 (e 는 x 가 해양수산부장관에게 우수수산식품등인증기관 지정을 신청하는 행위), 해양수산부장관 (x 는 해양수산부장관)
     act := fun w (x, e) => (∃ e : Entity, ((«지정신청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto13 : Entity, ((«해양수산부장관» w auto13) ∧ Sym.«상대방» w e auto13))))
     --| 면제: 지정취소후2년경과 (x 는 제32조제1항에 따라 지정이 취소된 후 2년이 지나지 아니한 자)
-    exempt := fun w (x, e) => («지정취소후2년경과» w x) }
+    exempt := fun w (x, e) => («지정취소후□경과» (.period { years := 2 }) w x) }
 
 --| 수산식품산업의 육성 및 지원에 관한 법률 · L013683.A31.P3 · 규범 N3 (constitutive)
 def A31.N3 : NormB (Entity) :=
@@ -2911,7 +2909,7 @@ def A45.P1 : SanctionB :=
     subject := fun w x => («사람» w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A33.N1 w (x, i)))
-    capOk := fun w x m => ((∃ auto18 : Entity, ((«3년» w auto18) ∧ («징역형» w auto18))) → m ≤ 3000000)
+    capOk := fun w x m => ((∃ auto18 : Entity, ((Quantity.denotes w auto18 (.period { years := 3 })) ∧ («징역형» w auto18))) → m ≤ 3000000)
     violates := [] }
 
 --| 수산식품산업의 육성 및 지원에 관한 법률 · L013683 · 형벌 (필수, 법원)
@@ -2921,7 +2919,7 @@ def A45.P2 : SanctionB :=
     subject := fun w x => («사람» w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A31.N1 w (x, i)))
-    capOk := fun w x m => ((∃ auto19 : Entity, ((«1년» w auto19) ∧ («징역형» w auto19))) → m ≤ 10000000)
+    capOk := fun w x m => ((∃ auto19 : Entity, ((Quantity.denotes w auto19 (.period { years := 1 })) ∧ («징역형» w auto19))) → m ≤ 10000000)
     violates := [] }
 
 --| 수산식품산업의 육성 및 지원에 관한 법률 · L013683.A46 · 벌금형 (필수, 법원)

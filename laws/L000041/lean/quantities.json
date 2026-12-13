@@ -1,0 +1,145 @@
+{
+ "counts": {
+  "kept_kind": 1,
+  "ordinal": 1,
+  "typed": 7,
+  "typed_denotes": 1,
+  "typed_generic": 6
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기2년",
+   "owner": "A4.N5",
+   "src": "L000041.A4.P5",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A6_2.N3",
+   "src": "L000041.A6_2.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항채용퇴직",
+   "owner": "A6_2.N5",
+   "src": "L000041.A6_2.P5",
+   "status": "typed",
+   "stem": "□채용퇴직",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000041.A6_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "우정사업조직6급이하",
+   "owner": "A7_4.N1",
+   "src": "L000041.A7_4.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "국가공무원법34조특칙",
+   "owner": "A8.N1",
+   "src": "L000041.A8.P1",
+   "status": "typed",
+   "stem": "□특칙",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001719.A34"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "교육훈련기간6개월미만",
+   "owner": "A8_2.N2",
+   "src": "L000041.A8_2.P1",
+   "status": "typed",
+   "stem": "교육훈련기간□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항에의한서식제정개정",
+   "owner": "A9_3.N2",
+   "src": "L000041.A9_3.P2",
+   "status": "typed",
+   "stem": "□에의한서식제정개정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000041.A9_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항용도",
+   "owner": "A14_2.N3",
+   "src": "L000041.A14_2.P3",
+   "status": "typed",
+   "stem": "□용도",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000041.A14_2.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제1항위탁",
+   "owner": "A17.N3",
+   "src": "L000041.A17.P2",
+   "status": "kept_kind"
+  }
+ ]
+}

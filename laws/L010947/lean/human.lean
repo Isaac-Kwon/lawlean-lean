@@ -7,12 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010947
 open Lawlean Lawlean.Sym
 
-opaque «1년이내» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
-opaque «5천만원이하» : World → Entity → Prop
-opaque «7년이하» : World → Entity → Prop
-opaque «90일이상» : World → Entity → Prop
 opaque «가입예정» : World → Entity → Entity → Prop
 opaque «간사» : World → Entity → Prop
 opaque «감독받다/1» : World → Entity → Prop
@@ -35,7 +29,6 @@ opaque «구성운영규정» : World → Entity → Prop
 opaque «구성원/2» : World → Entity → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
 opaque «기간길이» : World → Entity → Entity → Prop
-opaque «기간길이3년이상» : World → Entity → Prop
 opaque «기간내» : World → Entity → Entity → Prop
 opaque «기재» : World → Entity → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Prop
@@ -67,7 +60,6 @@ opaque «밝힘/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «법령위반업무/1» : World → Entity → Prop
 opaque «변경신고/1» : World → Entity → Prop
 opaque «변호사법규정» : World → Entity → Prop
-opaque «변호사자격취득후10년미경과» : World → Entity → Prop
 opaque «보고/1» : World → Entity → Prop
 opaque «보관의무/3» : World → Entity → Entity → Entity → Prop
 opaque «보수분배/1» : World → Entity → Prop
@@ -120,7 +112,6 @@ opaque «의무위반» : World → Entity → Entity → Prop
 opaque «의장행위» : World → Entity → Prop
 opaque «이법규정» : World → Entity → Prop
 opaque «인가» : World → Entity → Prop
-opaque «인가일로부터5년/1» : World → Entity → Prop
 opaque «인지» : World → Entity → Prop
 opaque «일년에백팔십일이상» : World → Entity → Prop
 opaque «임기/1» : World → Entity → Prop
@@ -137,9 +128,6 @@ opaque «적용법» : World → Entity → Entity → Prop
 opaque «전년도계약/2» : World → Entity → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정관변경인가신청» : World → Entity → Prop
-opaque «제1항기간/1» : World → Entity → Prop
-opaque «제1항외국법자문사» : World → Entity → Prop
-opaque «제24조업무/1» : World → Entity → Prop
 opaque «제외상법조문» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «준용제외» : World → Entity → Prop
@@ -167,6 +155,20 @@ opaque «협회장» : World → Entity → Prop
 opaque «활동» : World → Entity → Prop
 opaque «회의소집/1» : World → Entity → Prop
 opaque «효력발생/1» : World → Entity → Prop
+
+opaque «□기간» : Quantity.Value → World → Entity → Prop
+opaque «□사무처리» : Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□업무범위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□업무처리» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□외국법자문사» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «기간길이□» : Quantity.Value → World → Entity → Prop
+opaque «변호사자격취득후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «산입한도□» : Quantity.Value → World → Entity → Prop
+opaque «인가일로부터□» : Quantity.Value → World → Entity → Prop
+
+opaque «제16조3호요건» : World → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -272,8 +274,6 @@ opaque «경력» : World → Entity → Entity → Prop
 
 opaque «원자격국외사무» : World → Entity → Entity → Prop
 
-opaque «제1항기간» : World → Entity → Entity → Prop
-
 opaque «산입» : World → Entity → Entity → Entity → Prop
 
 opaque «대통령령산입방법» : World → Entity → Prop
@@ -283,8 +283,6 @@ def «대통령령산입방법».delegated : Delegated Unit :=
 opaque «고용사무» : World → Entity → Entity → Prop
 
 opaque «업무수행기간» : World → Entity → Entity → Prop
-
-opaque «산입한도2년» : World → Entity → Prop
 
 opaque «대통령령산입기간» : World → Entity → Prop
 def «대통령령산입기간».delegated : Delegated Unit :=
@@ -316,17 +314,11 @@ opaque «확정후경과기간» : World → Entity → Entity → Prop
 
 opaque «집행유예선고» : World → Entity → Prop
 
-opaque «유예기간중또는경과후2년이내» : World → Entity → Prop
-
 opaque «선고유예중» : World → Entity → Prop
 
 opaque «탄핵파면» : World → Entity → Prop
 
-opaque «파면후5년이내» : World → Entity → Prop
-
 opaque «징계해임이상» : World → Entity → Prop
-
-opaque «해임후3년이내» : World → Entity → Prop
 
 opaque «변호사법처분상당처분실효전» : World → Entity → Prop
 
@@ -483,8 +475,6 @@ opaque «설립» : World → Entity → Entity → Prop
 opaque «본점사무소소속» : World → Entity → Entity → Prop
 
 opaque «대표자» : World → Entity → Entity → Prop
-
-opaque «제16조3호요건» : World → Entity → Prop
 
 opaque «설립인가신청» : World → Entity → Prop
 
@@ -710,11 +700,7 @@ opaque «수익분배» : World → Entity → Entity → Prop
 
 opaque «구성원또는소속외국법자문사» : World → Entity → Prop
 
-opaque «제1항업무처리» : World → Entity → Entity → Prop
-
 opaque «소속변호사처리법률사무» : World → Entity → Entity → Prop
-
-opaque «제24조업무범위» : World → Entity → Entity → Prop
 
 opaque «신청하다» : World → Entity → Entity → Prop
 
@@ -775,8 +761,6 @@ def «증명서류».delegated : Delegated Unit :=
   { src := "L010947.A35_3.P2", instrument := "대통령령", what := "설립인가 또는 정관변경 인가 신청 시 첨부하는 증명서류" }
 
 opaque «서면신청» : World → Entity → Entity → Prop
-
-opaque «인가일로부터5년» : World → Entity → Entity → Prop
 
 opaque «갱신신청가능» : World → Entity → Entity → Prop
 
@@ -969,8 +953,6 @@ opaque «저촉없음» : World → Entity → Prop
 opaque «합작법무법인내» : World → Entity → Prop
 
 opaque «법률사무취급» : World → Entity → Entity → Prop
-
-opaque «제24조업무» : World → Entity → Entity → Prop
 
 opaque «합작법무법인변호사» : World → Entity → Prop
 
@@ -1264,8 +1246,6 @@ opaque «외국변호사사무수행» : World → Entity → Prop
 
 opaque «법률사건취급» : World → Entity → Entity → Prop
 
-opaque «제24조사무처리» : World → Entity → Prop
-
 opaque «소송사건» : World → Entity → Prop
 
 opaque «행정불복사건» : World → Entity → Prop
@@ -1323,8 +1303,6 @@ opaque «처벌» : World → Entity → Prop
 opaque «병과» : World → Entity → Entity → Prop
 
 opaque «상습범» : World → Entity → Prop
-
-opaque «제46조죄» : World → Entity → Prop
 
 opaque «면제» : World → Entity → Prop
 
@@ -1464,7 +1442,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 조건: 자격승인신청 (사건 e 는 x 가 외국법자문사 자격승인을 법무부장관에게 신청하는 행위), 외국변호사자격취득 (x 가 외국변호사의 자격을 취득함)
     cond := fun w (x, p) => ((«자격승인신청/1» w x) ∧ (∃ c : Entity, («외국변호사자격취득» w x c)))
     --| 행위: 원자격국사무 (사건 e 로 x 가 원자격국에서 법률 사무를 수행함), 경력 (x 가 기간 p 동안 원자격국 법률 사무 경력을 가짐)
-    act := fun w (x, p) => (∃ p : Entity, ((«원자격국사무» w x p) ∧ («경력» w x p) ∧ («기간길이3년이상» w p))) }
+    act := fun w (x, p) => (∃ p : Entity, ((«원자격국사무» w x p) ∧ («경력» w x p) ∧ («기간길이□» (.bound .ge (.period { years := 3 })) w p))) }
 
 --| 외국법자문사법 · L010947.A4.P2 · 규범 N2 (permission)
 def A4.N2 : NormB (Entity × Entity × Entity) :=
@@ -1475,7 +1453,7 @@ def A4.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 원자격국외사무 (사건 e 로 x 가 원자격국 외 외국에서 원자격국 법령에 관한 법률 사무를 수행함), 기간 (x 는 기간 (시점에서 시점까지))
     cond := fun w (x, e, p) => ((«원자격국외사무» w e x) ∧ («기간» w p) ∧ Sym.«대상» w e p)
     --| 행위: 산입 (사건 e 의 기간 p 를 제1항 기간에 산입함 (x 주체)), 제1항기간 (기간 p 가 제1항의 3년 이상 경력 기간 요건에 해당함)
-    act := fun w (x, e, p) => ((«산입» w e x p) ∧ («제1항기간/1» w p))
+    act := fun w (x, e, p) => ((«산입» w e x p) ∧ («□기간» (.ref "L010947.A4.P1") w p))
     --| 면제: -
     exempt := fun w (x, e, p) => False }
 
@@ -1486,9 +1464,9 @@ def A4.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 신청인 (x 는 신청인)
     subject := fun w (x, e, p) => («신청인» w x)
     --| 조건: 고용사무 (사건 e 로 x 가 고용계약에 따라 사용자에 대해 원자격국 법령 조사ㆍ연구ㆍ보고 사무를 근로자 주된 업무로 수행함), 업무수행기간 (기간 p 가 고용사무의 업무수행 기간임), 산입한도2년 (기간 p 가 2년 이내 범위임)
-    cond := fun w (x, e, p) => ((«고용사무» w e x) ∧ («업무수행기간» w p e) ∧ («산입한도2년» w p))
+    cond := fun w (x, e, p) => ((«고용사무» w e x) ∧ («업무수행기간» w p e) ∧ («산입한도□» (.period { years := 2 }) w p))
     --| 행위: 산입 (사건 e 의 기간 p 를 제1항 기간에 산입함 (x 주체)), 제1항기간 (기간 p 가 제1항의 3년 이상 경력 기간 요건에 해당함)
-    act := fun w (x, e, p) => ((«산입» w e x p) ∧ («제1항기간/1» w p)) }
+    act := fun w (x, e, p) => ((«산입» w e x p) ∧ («□기간» (.ref "L010947.A4.P1") w p)) }
 
 --| 외국법자문사법 · L010947.A5 · 규범 N1 (prohibition)
 --| 조문 본문은 외국법자문사가 될 수 없다는 결격 규정. 결격(x) 은 각 호 중 하나를 만족하는 조건의 선언 (아래 defs 에 명시하지 않음, 호별 조건은 vocab 참조)
@@ -1721,7 +1699,7 @@ def A11.N4 : NormB (Entity) :=
     --| 조건: 등록 (사건 e 는 외국법자문사 명부에 신청을 등록하는 행위)
     cond := fun w r => («등록/1» w r)
     --| 행위: 유효기간 (기간 p 는 등록 r 의 유효기간), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w r => (∃ p : Entity, ((«유효기간» w p r) ∧ («기간» w p) ∧ (∃ auto12 : Entity, ((«5년» w auto12) ∧ («기간길이» w p auto12))))) }
+    act := fun w r => (∃ p : Entity, ((«유효기간» w p r) ∧ («기간» w p) ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { years := 5 })) ∧ («기간길이» w p auto12))))) }
 
 --| 외국법자문사법 · L010947.A11.P3 · 규범 N5 (permission)
 def A11.N5 : NormB (Entity × Entity × Entity) :=
@@ -1916,7 +1894,7 @@ def A15.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L010947.A15.P3"
     kind := .prohibition
     --| 주체: 외국법자문사 (x 는 외국법자문사)
-    subject := fun w (x, i, e) => ((«외국법자문사» w x) ∧ («제1항외국법자문사» w x))
+    subject := fun w (x, i, e) => ((«외국법자문사» w x) ∧ («□외국법자문사» (.ref "L010947.A15.P1") w x))
     --| 조건: 설립 (사건 e 가 사무소 y 의 설립 행위), 외국법자문법률사무소 (x 는 외국법자문법률사무소)
     cond := fun w (x, i, e) => ((«설립/1» w e) ∧ Sym.«행위자» w e x ∧ («외국법자문법률사무소» w i) ∧ Sym.«대상» w e i)
     --| 행위: 외국법자문법률사무소 (x 는 외국법자문법률사무소), 설립 (사건 e 가 사무소 y 의 설립 행위)
@@ -1955,7 +1933,7 @@ def A16.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 대표자결원 (사무소 y 의 대표자가 결원된 상태 (결원 사건 e))
     cond := fun w (x, y, e) => («대표자결원» w e x)
     --| 행위: 보충 (사건 e 로 사무소 y 의 대표자 결원을 보충함), 3개월이내 (사건 a 가 사건 e 로부터 3개월 이내에 일어남)
-    act := fun w (x, y, e) => (∃ e2 : Entity, ((«보충» w e2 x) ∧ (Sym.evaluative2 "3개월 이내에" "L010947.A16.P3" w e e2))) }
+    act := fun w (x, y, e) => (∃ e2 : Entity, ((«보충» w e2 x) ∧ (Quantity.span .le ({ months := 3 }) w e e2))) }
 
 --| 외국법자문사법 · L010947.A17.P1 · 규범 N1 (obligation)
 --| 통지 상대는 제15조제2항의 신청인과 대한변호사협회이며 세 번째 주체 결속은 원문 병렬 구조에서 옮김
@@ -1999,7 +1977,7 @@ def A18.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k, a) => («설립인가받음» w x)
     --| 조건: 고시있음 (사건 e 는 x 에 대한 설립인가 고시가 있었던 시점), 3개월이내 (사건 a 가 사건 e 로부터 3개월 이내에 일어남)
-    cond := fun w (x, k, a) => (∃ e : Entity, ((«고시있음» w a x) ∧ (Sym.evaluative2 "3개월 이내에" "L010947.A16.P3" w a e)))
+    cond := fun w (x, k, a) => (∃ e : Entity, ((«고시있음» w a x) ∧ (Quantity.span .le ({ months := 3 }) w a e)))
     --| 행위: 등록신청 (사건 e 는 외국법자문법률사무소 등록의 신청 행위)
     act := fun w (x, k, a) => (∃ e : Entity, ((«등록신청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«협회» w auto16) ∧ Sym.«상대방» w e auto16)) ∧ Sym.«대상» w e k)) }
 
@@ -2226,7 +2204,7 @@ def A24_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 외국변호사 (x 는 외국변호사), 외국법사무수행 (x 는 제24조제3호의 사무(국제중재사건 대리)를 수행하는 행위의 주체)
     subject := fun w (x, c) => ((«외국변호사» w x) ∧ («외국법사무수행» w x))
     --| 조건: 체류 (x 가 기간 c 동안 대한민국에 체류), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, c) => ((«체류» w x c) ∧ («기간» w c) ∧ («1년이내» w c) ∧ («90일이상» w c))
+    cond := fun w (x, c) => ((«체류» w x c) ∧ («기간» w c) ∧ (Quantity.denotes w c (.bound .le (.period { years := 1 }))) ∧ (Quantity.denotes w c (.bound .ge (.period { days := 90 }))))
     --| 행위: -
     act := fun w (x, c) => False
     --| 면제: 체류기간산정제외 (기간 c 가 체류기간 산정에서 제외됨 (부상·질병·간호·부득이한 사정))
@@ -2572,9 +2550,9 @@ def A34_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 구성원또는소속외국법자문사 (x 는 외국법자문법률사무소의 구성원 또는 구성원이 아닌 소속 외국법자문사)
     subject := fun w (x, y, l) => («구성원또는소속외국법자문사» w x)
     --| 조건: 제1항업무처리 (사건 e 에서 y 가 제1항에 따른 업무를 처리함)
-    cond := fun w (x, y, l) => («제1항업무처리» w x y)
+    cond := fun w (x, y, l) => («□업무처리» (.ref "L010947.A34_2.P1") w x y)
     --| 행위: 부당관여 (사건 e 는 부당한 관여이다), 소속변호사처리법률사무 (법률사무 l 는 법률사무소·법무법인 등 소속 변호사가 처리하는 것), 제24조업무범위 (사무 l 가 제24조 각 호의 업무 범위 안에 있음)
-    act := fun w (x, y, l) => (∃ e : Entity, ((«부당관여» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e l ∧ («소속변호사처리법률사무/1» w l) ∧ ¬ («제24조업무범위» w x l))) }
+    act := fun w (x, y, l) => (∃ e : Entity, ((«부당관여» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e l ∧ («소속변호사처리법률사무/1» w l) ∧ ¬ («□업무범위» (.ref "L010947.A24") w x l))) }
 
 --| 외국법자문사법 · L010947.A34_3.P1 · 규범 N1 (obligation)
 --| 서면 요건은 act 의 수단으로 표시하지 않고 원문 그대로 둠
@@ -2753,7 +2731,7 @@ def A35_3.N4 : NormB (Entity) :=
     --| 조건: 설립인가 (사건 e 가 사무소 y 에 대한 법무부장관의 설립인가 행위)
     cond := fun w c => (∃ i : Entity, («설립인가» w c i))
     --| 행위: 인가일로부터5년 (인가 c 의 유효기간은 설립인가일로부터 5년이다)
-    act := fun w c => («인가일로부터5년/1» w c) }
+    act := fun w c => («인가일로부터□» (.period { years := 5 }) w c) }
 
 --| 외국법자문사법 · L010947.A35_3.P4 · 규범 N5 (permission)
 --| 유효기간 만료 10개월 전부터 5개월 전까지 신청 가능
@@ -3082,7 +3060,7 @@ def A35_11.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 합작법무법인 (x 는 외국법사무와 국내법사무를 수행하기 위하여 이 법에 따라 설립된 법인), 인원수요건미충족 (법인 f 가 선임 인원수 요건을 충족하지 못하게 됨)
     cond := fun w (f, a, e) => ((«합작법무법인» w f) ∧ («인원수요건미충족» w f))
     --| 행위: 보완 (사건 e 에서 법인 f 가 인원수 요건을 보완함), 3개월이내 (사건 a 가 사건 e 로부터 3개월 이내에 일어남)
-    act := fun w (f, a, e) => (∃ e : Entity, ((«보완/1» w e) ∧ Sym.«행위자» w e f ∧ Sym.«대상» w e f ∧ (Sym.evaluative2 "3개월 이내에" "L010947.A16.P3" w e a))) }
+    act := fun w (f, a, e) => (∃ e : Entity, ((«보완/1» w e) ∧ Sym.«행위자» w e f ∧ Sym.«대상» w e f ∧ (Quantity.span .le ({ months := 3 }) w e a))) }
 
 --| 외국법자문사법 · L010947.A35_12.P1 · 규범 N1 (permission)
 --| 선임변호사 아닌 소속변호사도 함께 둘 수 있으나 N1 은 소속 외국법자문사 부분을 규율
@@ -3261,7 +3239,7 @@ def A35_21.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 외국법자문사 (x 는 외국법자문사), 합작법무법인내 (x 는 합작법무법인 내에 속한다)
     subject := fun w (x, y, e, a) => ((«외국법자문사» w x) ∧ («합작법무법인내» w x))
     --| 조건: 법률사무취급 (주체 x 가 사건 e 에서 법률사무를 취급하다), 제24조업무 (사건 e 가 제24조 각 호에 규정된 업무이다(L010947.A24)), 합작법무법인변호사 (x 는 합작법무법인 내 변호사)
-    cond := fun w (x, y, e, a) => ((«법률사무취급» w x e) ∧ ¬ («제24조업무/1» w e) ∧ («합작법무법인변호사» w y))
+    cond := fun w (x, y, e, a) => ((«법률사무취급» w x e) ∧ ¬ («□업무» (.ref "L010947.A24") w e) ∧ («합작법무법인변호사» w y))
     --| 행위: 업무상명령 (사건 e 는 업무상 명령이다), 부당관여 (사건 e 는 부당한 관여이다)
     act := fun w (x, y, e, a) => (∃ e2 : Entity, (((«업무상명령» w e2) ∨ («부당관여» w e2)) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y)) }
 
@@ -3598,7 +3576,7 @@ def A39.N5 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 검사 (x 는 검사), 변호사 (x 는 변호사)
-    cond := fun w x => ((«변호사자격취득후10년미경과» w x) ∧ ((«판사» w x) ∨ («검사» w x) ∨ («변호사» w x)))
+    cond := fun w x => ((«변호사자격취득후□미경과» (.period { years := 10 }) w x) ∧ ((«판사» w x) ∨ («검사» w x) ∨ («변호사» w x)))
     --| 행위: 위원 (x 는 변협징계위원회의 위원), 예비위원 (x 는 법무부징계위원회의 예비위원)
     act := fun w x => ((«위원» w x) ∨ («예비위원» w x)) }
 
@@ -3611,7 +3589,7 @@ def A39.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (사건 e 에서 개체 y 의 임기가 기간 c 이다), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w x => ((«임기/1» w x) ∧ (∃ auto31 : Entity, ((«2년» w auto31) ∧ («기간/2» w x auto31)))) }
+    act := fun w x => ((«임기/1» w x) ∧ (∃ auto31 : Entity, ((Quantity.denotes w auto31 (.period { years := 2 })) ∧ («기간/2» w x auto31)))) }
 
 --| 외국법자문사법 · L010947.A39.P6 · 규범 N7 (power)
 def A39.N7 : NormB (Entity) :=
@@ -3728,7 +3706,7 @@ def A40.N8 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (사건 e 에서 개체 y 의 임기가 기간 c 이다), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w x => (∃ e : Entity, (∃ c : Entity, ((«임기» w e x) ∧ Sym.«내용» w e c ∧ (∃ auto39 : Entity, ((«2년» w auto39) ∧ («기간/2» w c auto39)))))) }
+    act := fun w x => (∃ e : Entity, (∃ c : Entity, ((«임기» w e x) ∧ Sym.«내용» w e c ∧ (∃ auto39 : Entity, ((Quantity.denotes w auto39 (.period { years := 2 })) ∧ («기간/2» w c auto39)))))) }
 
 --| 외국법자문사법 · L010947.A40.P5 · 규범 N9 (power)
 --| 병렬 1/2
@@ -3887,7 +3865,7 @@ def A43.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 징계개시청구 (c 는 사건 k 에 대해 징계개시를 청구하는 행위의 내용 (x 는 협회장))
     cond := fun w (x, k, a) => ((«징계개시청구/1» w k) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k)
     --| 행위: 징계결정 (d 는 변협징계위원회의 징계 결정), 6개월이내 (6개월 이내)
-    act := fun w (x, k, a) => (∃ e g : Entity, ((«징계결정» w e k) ∧ Sym.«행위자» w e x ∧ (Sym.timely "6개월 이내" "L010947.A43.P1" w a e)))
+    act := fun w (x, k, a) => (∃ e g : Entity, ((«징계결정» w e k) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ months := 6 }) w a e)))
     --| 면제: 부득이한사유 (부득이한 사유가 있을 때)
     exempt := fun w (x, k, a) => (OT.evaluative "부득이한 사유가 있을 때" "L010947.A43.P1" w a)
     --| 대체 이행: 기간연장 (e 는 기간 g 의 연장), 의결 (사건 e 에서 법무부징계위원회가 결정을 의결한다)
@@ -3982,8 +3960,8 @@ def A46.P1 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 부과 요건: 외국법사무취급 (사람 x 가 외국법사무 i 를 취급하거나 알선함), 이익수수 (사람 x 가 이익 i 를 받거나 받을 것을 약속함), 준용위반 (x 가 제24·25·34조 또는 제35조 준용 변호사법 제33·34조를 위반한 상태), 법률사건취급 (사람 x 가 사건 k 에 관하여 감정·대리·중재·화해·청탁·법률상담·문서작성 등 법률사무를 취급하거나 알선함), 제24조사무처리 (x 는 제24조 각 호의 사무를 처리하는 경우)
-    trigger := fun w x => (∃ i k : Entity, (((«외국법사무취급» w x i) ∧ («이익수수» w x i)) ∨ («준용위반» w x) ∨ ((«법률사건취급» w x k) ∧ («이익수수» w x i) ∧ ¬ («제24조사무처리» w k))))
-    capOk := fun w x m => ((∃ b : Entity, ((«처벌징역» w b) ∧ («7년이하» w b) ∧ Sym.«대상» w b x)) → m ≤ 0) ∧ ((∃ b : Entity, ((«제재벌금» w b) ∧ («5천만원이하» w b) ∧ Sym.«대상» w b x)) → m ≤ 50000000)
+    trigger := fun w x => (∃ i k : Entity, (((«외국법사무취급» w x i) ∧ («이익수수» w x i)) ∨ («준용위반» w x) ∨ ((«법률사건취급» w x k) ∧ («이익수수» w x i) ∧ ¬ («□사무처리» (.ref "L010947.A24") w k))))
+    capOk := fun w x m => ((∃ b : Entity, ((«처벌징역» w b) ∧ (Quantity.denotes w b (.bound .le (.period { years := 7 }))) ∧ Sym.«대상» w b x)) → m ≤ 0) ∧ ((∃ b : Entity, ((«제재벌금» w b) ∧ (Quantity.denotes w b (.bound .le (.money 50000000))) ∧ Sym.«대상» w b x)) → m ≤ 50000000)
     violates := [] }
 
 --| 외국법자문사법 · L010947 · 형벌 (필수, 법원)
@@ -4002,9 +3980,10 @@ def A50 : SanctionB :=
     --| 주체: 상습범 (x 가 상습적으로 제46조의 죄를 지은 사람이다), 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => (∀ x : Entity, ((«상습범» w x) → («사람» w x)))
     --| 부과 요건: 상습범 (x 가 상습적으로 제46조의 죄를 지은 사람이다), 제46조죄 (x 가 제46조의 죄를 범한 사람이다)
-    trigger := fun w x => (∀ x : Entity, ((«상습범» w x) → («제46조죄» w x)))
+    trigger := fun w x => (∀ x : Entity, ((«상습범» w x) → («□죄» (.ref "L010947.A46") w x)))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 외국법자문사법 · L010947 · 간주 «대한변호사협회 등록취소»
 def A19.P3 : Deeming :=

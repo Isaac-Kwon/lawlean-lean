@@ -1,18 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T2nyeoninae",
-   "term": "<<2년이내>>"
-  },
-  {
-   "ident": "T6gaewolinae",
-   "term": "<<6개월이내>>"
-  },
-  {
-   "ident": "T7ilinae",
-   "term": "<<7일이내>>"
-  },
-  {
    "ident": "Gamjeong",
    "term": "<<감정>>"
   },
@@ -545,8 +533,8 @@
    "term": "<<등록하려>>"
   },
   {
-   "ident": "Deungrokhu3nyeongyeonggwa",
-   "term": "<<등록후3년경과>>"
+   "ident": "DeungrokhuQGyeonggwa",
+   "term": "<<등록후□경과>>"
   },
   {
    "ident": "Ttareum",
@@ -765,8 +753,8 @@
    "term": "<<보고>>"
   },
   {
-   "ident": "Bogogihandaeumhae1wol20il",
-   "term": "<<보고기한다음해1월20일>>"
+   "ident": "BogogihandaeumhaeQ",
+   "term": "<<보고기한다음해□>>"
   },
   {
    "ident": "Bogohyeonhwang",
@@ -1205,8 +1193,8 @@
    "term": "<<신청인통보>>"
   },
   {
-   "ident": "Sincheongilrobuteo40ilinae",
-   "term": "<<신청일로부터40일이내>>"
+   "ident": "SincheongilrobuteoQ",
+   "term": "<<신청일로부터□>>"
   },
   {
    "ident": "Siltaejosa",
@@ -1767,6 +1755,10 @@
   {
    "ident": "Cheobunsasil",
    "term": "<<처분사실>>"
+  },
+  {
+   "ident": "CheobunilrobuteoQ",
+   "term": "<<처분일로부터□>>"
   },
   {
    "ident": "Cheonjaejibyeondeungbudeukisayu",

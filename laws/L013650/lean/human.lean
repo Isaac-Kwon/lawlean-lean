@@ -7,13 +7,7 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013650
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
-opaque «60일» : World → Entity → Prop
-opaque «63세» : World → Entity → Prop
-opaque «65세» : World → Entity → Prop
-opaque «7명» : World → Entity → Prop
 opaque «간섭/1» : World → Entity → Prop
-opaque «경력5년이상» : World → Entity → Prop
 opaque «관보게재/1» : World → Entity → Prop
 opaque «기재» : World → Entity → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
@@ -85,6 +79,14 @@ opaque «통지» : World → Entity → Prop
 opaque «통지받은날/1» : World → Entity → Prop
 opaque «퇴직명령» : World → Entity → Entity → Entity → Prop
 opaque «회신/1» : World → Entity → Prop
+
+opaque «□결격» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «경력□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «정년□» : Quantity.Value → World → Entity → Prop
+opaque «퇴직후□경과» : Quantity.Value → World → Entity → Prop
+opaque «파면후□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «고위공직자범죄수사처설치운영사항» : World → Entity → Prop
 
@@ -246,10 +248,6 @@ opaque «일반직보임» : World → Entity → Entity → Prop
 
 opaque «수사처수사관정원» : World → Entity → Entity → Prop
 
-opaque «임기6년» : World → Entity → Prop
-
-opaque «정년60세» : World → Entity → Prop
-
 opaque «임기만료» : World → Entity → Prop
 
 opaque «행정사무» : World → Entity → Prop
@@ -301,8 +299,6 @@ opaque «검사신분» : World → Entity → Prop
 opaque «선고금고이상» : World → Entity → Entity → Prop
 
 opaque «국민아님» : World → Entity → Prop
-
-opaque «국가공무원법33조결격» : World → Entity → Prop
 
 opaque «파면» : World → Entity → Prop
 
@@ -592,8 +588,6 @@ opaque «징계심의» : World → Entity → Prop
 
 opaque «징계청구» : World → Entity → Prop
 
-opaque «제32조행위» : World → Entity → Entity → Prop
-
 opaque «서면제출» : World → Entity → Entity → Prop
 
 opaque «징계부가금의결청구» : World → Entity → Entity → Prop
@@ -838,7 +832,7 @@ def A5.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 처장임기 (처장 x 의 임기가 기간 y 이다), 중임가능 (x 는 중임할 수 있음)
-    act := fun w y => ((∃ auto1 : Entity, ((«3년» w auto1) ∧ («처장임기» w y auto1))) ∧ ¬ («중임가능» w y)) }
+    act := fun w y => ((∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 3 })) ∧ («처장임기» w y auto1))) ∧ ¬ («중임가능» w y)) }
 
 --| 고위공직자범죄수사처 설치 및 운영에 관한 법률 · L013650.A5.P3 · 규범 N5 (constitutive)
 def A5.N5 : NormB (Entity) :=
@@ -849,7 +843,7 @@ def A5.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 처장정년 (처장 x 의 정년이 연령 y 이다)
-    act := fun w y => (∃ auto2 : Entity, ((«65세» w auto2) ∧ («처장정년» w y auto2))) }
+    act := fun w y => (∃ auto2 : Entity, ((Quantity.ageIs .eq 65 w auto2) ∧ («처장정년» w y auto2))) }
 
 --| 고위공직자범죄수사처 설치 및 운영에 관한 법률 · L013650.A5.P4 · 규범 N6 (obligation)
 --| 제1항 절차 준용
@@ -861,7 +855,7 @@ def A5.N6 : NormB (Entity × Entity) :=
     --| 조건: 궐위 (x 직이 궐위된 상태), 처장 (x 는 수사처 처장)
     cond := fun w (x, e) => (∃ auto3 : Entity, ((«처장» w auto3) ∧ («궐위» w auto3)))
     --| 행위: 후임처장임명 (사건 e 로 사람 y 를 후임 처장으로 임명한다), 임명기한 (사건 e 는 궐위일로부터 기간 y 이내에 이루어진다)
-    act := fun w (x, e) => (∃ e2 y : Entity, ((«후임처장임명» w e2 y) ∧ Sym.«행위자» w e2 x ∧ (∃ auto4 : Entity, ((«60일» w auto4) ∧ («임명기한» w e2 auto4))))) }
+    act := fun w (x, e) => (∃ e2 y : Entity, ((«후임처장임명» w e2 y) ∧ Sym.«행위자» w e2 x ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { days := 60 })) ∧ («임명기한» w e2 auto4))))) }
 
 --| 고위공직자범죄수사처 설치 및 운영에 관한 법률 · L013650.A5.P4 · 규범 N7 (constitutive)
 def A5.N7 : NormB (Entity × Entity) :=
@@ -916,7 +910,7 @@ def A8.N1 : NormB (Entity) :=
     --| 주체: 수사처검사 (x 는 수사처검사)
     subject := fun w x => («수사처검사» w x)
     --| 조건: -
-    cond := fun w x => ((«변호사자격» w x) ∧ («경력5년이상» w x))
+    cond := fun w x => ((«변호사자격» w x) ∧ («경력□» (.bound .ge (.period { years := 5 })) w x))
     --| 행위: 임명추천절차 (x 를 y 로 임명하기 위해 인사위원회의 추천을 거친다), 대통령 (x 는 대통령)
     act := fun w x => (∃ e : Entity, ((«임명추천절차» w x e) ∧ (∃ auto8 : Entity, ((«대통령» w auto8) ∧ Sym.«행위자» w e auto8)))) }
 
@@ -964,7 +958,7 @@ def A8.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (차장 x 의 임기가 기간 n 임)
-    act := fun w x => (∃ auto10 : Entity, ((«3년» w auto10) ∧ («임기» w x auto10))) }
+    act := fun w x => (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 3 })) ∧ («임기» w x auto10))) }
 
 --| 고위공직자범죄수사처 설치 및 운영에 관한 법률 · L013650.A8.P3 · 규범 N6 (permission)
 --| 3회 한정
@@ -987,7 +981,7 @@ def A8.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 정년 (차장 x 의 정년이 연령 n 임)
-    act := fun w x => (∃ auto11 : Entity, ((«63세» w auto11) ∧ («정년» w x auto11))) }
+    act := fun w x => (∃ auto11 : Entity, ((Quantity.ageIs .eq 63 w auto11) ∧ («정년» w x auto11))) }
 
 --| 고위공직자범죄수사처 설치 및 운영에 관한 법률 · L013650.A8.P4 · 규범 N8 (permission)
 --| 공소청법 제4조 및 군사법원법 제37조의 직무
@@ -1023,7 +1017,7 @@ def A9.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 위원구성 (사건 e 로 인사위원회가 위원으로 구성된다)
-    act := fun w x => (∃ auto13 : Entity, ((«7명» w auto13) ∧ («위원구성» w x auto13))) }
+    act := fun w x => (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.count 7 "명")) ∧ («위원구성» w x auto13))) }
 
 --| 고위공직자범죄수사처 설치 및 운영에 관한 법률 · L013650.A9.P2 · 규범 N3 (constitutive)
 --| 처장이 위원장이 됨
@@ -1047,7 +1041,7 @@ def A9.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 위원임기 (위원 x 의 임기가 기간 y 이다)
-    act := fun w x => (∃ auto15 : Entity, ((«3년» w auto15) ∧ («위원임기» w x auto15))) }
+    act := fun w x => (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { years := 3 })) ∧ («위원임기» w x auto15))) }
 
 --| 고위공직자범죄수사처 설치 및 운영에 관한 법률 · L013650.A9.P5 · 규범 N5 (power)
 --| 재적위원 과반수 찬성 의결
@@ -1104,7 +1098,7 @@ def A10.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기6년 (x 의 임기가 6년이다)
-    act := fun w x => («임기6년» w x) }
+    act := fun w x => («임기□» (.period { years := 6 }) w x) }
 
 --| 고위공직자범죄수사처 설치 및 운영에 관한 법률 · L013650.A10.P3 · 규범 N5 (permission)
 def A10.N5 : NormB (Entity) :=
@@ -1126,7 +1120,7 @@ def A10.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 정년60세 (x 의 정년이 60세이다)
-    act := fun w x => («정년60세» w x) }
+    act := fun w x => («정년□» (.age 60) w x) }
 
 --| 고위공직자범죄수사처 설치 및 운영에 관한 법률 · L013650.A11.P1 · 규범 N1 (permission)
 --| 수사처 직원을 둘 수 있다는 허용; 상대방·내용 없음
@@ -1204,7 +1198,7 @@ def A13.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 국민아님 (x 는 대한민국 국민이 아님), 국가공무원법33조결격 (x 는 국가공무원법 제33조 각 호의 어느 하나에 해당함), 선고금고이상 (사람 x 가 사건 i 에서 금고 이상의 형을 선고받음), 탄핵파면 (x 는 사람 i 가 탄핵결정에 의하여 파면된 사람), 파면후5년경과 (x 의 파면 후 5년이 지나지 않은 상태), 대통령비서실근무 (x 는 대통령비서실 소속 공무원으로서 사람 i 였던 사람), 퇴직후2년경과 (x 의 퇴직 후 2년이 지나지 않은 상태)
-    cond := fun w x => ((«국민아님» w x) ∨ («국가공무원법33조결격» w x) ∨ (∃ i : Entity, («선고금고이상» w x i)) ∨ (∃ i : Entity, ((«탄핵파면» w x i) ∧ (OT.evaluative "파면된 후 5년이 지나지 아니한" "L013650.A13" w x))) ∨ (∃ i : Entity, ((«대통령비서실근무» w x i) ∧ (OT.evaluative "퇴직 후 2년이 지나지 아니한" "L013650.A13" w x))))
+    cond := fun w x => ((«국민아님» w x) ∨ («□결격» (.ref "L001719.A33") w x) ∨ (∃ i : Entity, («선고금고이상» w x i)) ∨ (∃ i : Entity, ((«탄핵파면» w x i) ∧ («파면후□경과» (.period { years := 5 }) w x))) ∨ (∃ i : Entity, ((«대통령비서실근무» w x i) ∧ («퇴직후□경과» (.period { years := 2 }) w x))))
     --| 행위: 임명가능 (x 는 처장·차장·수사처검사·수사처수사관으로 임명될 수 있는 사람)
     act := fun w x => ¬ («임명가능» w x) }
 
@@ -1216,7 +1210,7 @@ def A13.N2 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 검사신분 (x 는 검사 (퇴직 전 신분)), 퇴직후3년경과 (x 의 퇴직 후 3년이 지나지 않은 상태)
-    cond := fun w x => ((«검사신분» w x) ∧ (OT.evaluative "퇴직 후 3년이 지나지 아니하면" "L013650.A13" w x))
+    cond := fun w x => ((«검사신분» w x) ∧ («퇴직후□경과» (.period { years := 3 }) w x))
     --| 행위: 처장 (x 는 수사처 처장)
     act := fun w x => ¬ («처장» w x) }
 
@@ -1228,7 +1222,7 @@ def A13.N3 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 검사신분 (x 는 검사 (퇴직 전 신분)), 퇴직후1년경과 (x 의 퇴직 후 1년이 지나지 않은 상태)
-    cond := fun w x => ((«검사신분» w x) ∧ (OT.evaluative "퇴직 후 1년이 지나지 아니하면" "L013650.A13" w x))
+    cond := fun w x => ((«검사신분» w x) ∧ («퇴직후□경과» (.period { years := 1 }) w x))
     --| 행위: 차장 (x 는 수사처 차장)
     act := fun w x => ¬ («차장» w x) }
 
@@ -1783,7 +1777,7 @@ def A34.N4 : NormB (Entity) :=
     --| 조건: 위촉위원 (x 는 위원장이 위촉한 위원 (변호사·법학교수·학식과 경험이 풍부한 사람))
     cond := fun w y => («위촉위원» w y)
     --| 행위: 임기 (차장 x 의 임기가 기간 n 임)
-    act := fun w y => (∃ auto26 : Entity, ((«3년» w auto26) ∧ («임기» w y auto26))) }
+    act := fun w y => (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.period { years := 3 })) ∧ («임기» w y auto26))) }
 
 --| 고위공직자범죄수사처 설치 및 운영에 관한 법률 · L013650.A34.P5 · 규범 N5 (power)
 def A34.N5 : NormB (Entity × Entity) :=
@@ -1896,7 +1890,7 @@ def A36.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 처장 (x 는 수사처 처장)
     subject := fun w (x, y, e) => («처장» w x)
     --| 조건: 수사처검사 (x 는 수사처검사), 제32조행위 (x 는 수사처검사 y 가 제32조 각 호 중 하나에 해당하는 행위를 한 사건), 징계사유인정 (처장이 수사처검사의 제32조 행위를 인정함)
-    cond := fun w (x, y, e) => ((«수사처검사» w y) ∧ («제32조행위» w e y) ∧ (Sym.evaluative2 "인정할 때" "L013650.A36.P2" w x e))
+    cond := fun w (x, y, e) => ((«수사처검사» w y) ∧ («□행위» (.ref "L013650.A32") w e y) ∧ (Sym.evaluative2 "인정할 때" "L013650.A36.P2" w x e))
     --| 행위: 징계청구 (x 는 징계의 청구 행위)
     act := fun w (x, y, e) => (∃ c : Entity, ((«징계청구» w c) ∧ Sym.«행위자» w c x ∧ Sym.«대상» w c y)) }
 
@@ -1948,7 +1942,7 @@ def A38.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 확정 (판결 k 가 확정됨 (확정일 a))
     cond := fun w (x, k, a, e) => ((«확정» w k a) ∧ («재징계청구대상» w k))
     --| 행위: 재징계청구 (x 가 사건 k 에 대해 징계등을 다시 청구함), 3개월이내 (확정일 a 로부터 사건 e 까지 3개월 이내)
-    act := fun w (x, k, a, e) => (∃ e : Entity, ((«재징계청구» w e k) ∧ Sym.«행위자» w e x ∧ (Sym.timely "3개월 이내에" "L013650.A38.P2" w a e))) }
+    act := fun w (x, k, a, e) => (∃ e : Entity, ((«재징계청구» w e k) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ months := 3 }) w a e))) }
 
 --| 고위공직자범죄수사처 설치 및 운영에 관한 법률 · L013650.A38.P2 · 규범 N3 (obligation)
 --| 다른 징계사건에 우선

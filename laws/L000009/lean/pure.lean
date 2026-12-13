@@ -182,8 +182,6 @@ opaque Gujojojeongsihaeng : World → Entity → Entity → Prop
 
 opaque Sihaengnaeyong : World → Entity → Entity → Prop
 
-opaque Yeon1hoe : World → Entity → Prop
-
 opaque Jeongbubogo : World → Entity → Entity → Entity → Prop
 
 def Hyeopjeong : World → Entity → Prop :=
@@ -300,7 +298,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L000009.A13"
     kind := .obligation
     subject := fun w (x, k, e) => (Jeongbu w x)
-    cond := fun w (x, k, e) => ((Hyeopjeongbalhyohu w k) ∧ (Sihaengnaeyong1 w k) ∧ (Yeon1hoe w e))
+    cond := fun w (x, k, e) => ((Hyeopjeongbalhyohu w k) ∧ (Sihaengnaeyong1 w k) ∧ (Quantity.denotes w e (.freq 1 { years := 1 })))
     act := fun w (x, k, e) => (∃ e c : Entity, ((Jeongbubogo w e x c) ∧ Sym.Actor w e x ∧ (∃ auto2 : Entity, ((Gukhoe w auto2) ∧ Sym.Recipient w e auto2)) ∧ Sym.Content w e k)) }
 
 end Lawlean.Sym.L000009

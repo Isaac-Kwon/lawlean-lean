@@ -695,8 +695,6 @@ opaque «육아자녀» : World → Entity → Entity → Prop
 
 opaque «육아기근로시간단축요청» : World → Entity → Entity → Prop
 
-opaque «3년이내» : World → Entity → Prop
-
 opaque «지침» : World → Entity → Prop
 
 opaque «협의» : World → Entity → Entity → Prop
@@ -1921,7 +1919,7 @@ def A24_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 육아자녀 (x 는 개체 y 인 8세 이하 또는 초등학교 2학년 이하의 자녀를 양육하는 연구인력이다), 연구인력 (x 는 연구기관에 소속된 연구인력), 육아기근로시간단축요청 (사건 e 에서 연구인력 x 가 제19조의2에 따른 육아기 근로시간 단축을 요청한다)
     cond := fun w (x, y, e) => ((«육아자녀» w y x) ∧ («연구인력» w y) ∧ («육아기근로시간단축요청» w e y))
     --| 행위: 3년이내 (허용 기간이 3년 이내임)
-    act := fun w (x, y, e) => ((«허용» w x e) ∧ («3년이내» w e)) }
+    act := fun w (x, y, e) => ((«허용» w x e) ∧ (Quantity.denotes w e (.bound .le (.period { years := 3 })))) }
 
 --| 국가과학기술 경쟁력 강화를 위한 이공계지원 특별법 · L009677.A24_2.P4 · 규범 N4 (power)
 def A24_2.N4 : NormB (Entity × Entity × Entity) :=

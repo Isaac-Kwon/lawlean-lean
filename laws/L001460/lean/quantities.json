@@ -1,0 +1,117 @@
+{
+ "counts": {
+  "kept_kind": 2,
+  "typed": 5,
+  "typed_denotes": 1,
+  "typed_generic": 3,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "제29조제3항",
+   "owner": "def:국제표준화협력촉진사업",
+   "src": "L001460.A31.I1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001460.A29.P3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "경과5년",
+   "owner": "A10.N1",
+   "src": "L001460.A10.P1",
+   "status": "typed",
+   "stem": "경과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "def",
+   "name": "제1항인증",
+   "owner": "A15.N2",
+   "src": "L001460.A15.P2",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 2,
+   "kind": "def",
+   "name": "제1항인증",
+   "owner": "A15.N3",
+   "src": "L001460.A15.P3",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "조사7일전",
+   "owner": "A20.N5",
+   "src": "L001460.A20.P5",
+   "status": "typed",
+   "stem": "조사□전",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "취소후1년이내",
+   "owner": "A22.N5",
+   "src": "L001460.A22.P3",
+   "status": "typed",
+   "stem": "취소후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "취소후1년이내",
+   "owner": "A35.N1",
+   "src": "L001460.A35.P1",
+   "status": "typed",
+   "stem": "취소후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  }
+ ]
+}

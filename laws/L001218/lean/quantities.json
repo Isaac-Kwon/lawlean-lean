@@ -1,0 +1,205 @@
+{
+ "counts": {
+  "kept_kind": 1,
+  "ordinal": 5,
+  "typed": 9,
+  "typed_denotes": 2,
+  "typed_generic": 7
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "민사소송법제34조제1항적용",
+   "owner": "A7.N1",
+   "src": "L001218.A7",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001700.A34.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제13조사유",
+   "owner": "A14.N6",
+   "src": "L001218.A14.P6",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001218.A13"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A16.N1",
+   "src": "L001218.A16.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A16.N2",
+   "src": "L001218.A16.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항결정",
+   "owner": "A17.N2",
+   "src": "L001218.A17.P2",
+   "status": "typed",
+   "stem": "□결정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001218.A17.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항사유",
+   "owner": "A18.N4",
+   "src": "L001218.A18.P4",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001218.A18.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3항사유",
+   "owner": "A18.N4",
+   "src": "L001218.A18.P4",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001218.A18.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "60일",
+   "owner": "A22.N2",
+   "src": "L001218.A22.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 60,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ext",
+   "name": "제30조제1항",
+   "owner": "A23.N7",
+   "src": "L001218.A23.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001218.A30.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A29.N1",
+   "src": "L001218.A29.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "침해받은제3자",
+   "owner": "A31.N1",
+   "src": "L001218.A31.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제1항청구",
+   "owner": "A31.N2",
+   "src": "L001218.A31.P2",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항기간",
+   "owner": "A31.N3",
+   "src": "L001218.A31.P3",
+   "status": "typed",
+   "stem": "□기간",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001218.A31.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제1심수소법원",
+   "owner": "A34.N1",
+   "src": "L001218.A34.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항규정소송",
+   "owner": "A46.N3",
+   "src": "L001218.A46.P3",
+   "status": "typed",
+   "stem": "□규정소송",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001218.A46.P1"
+    }
+   ]
+  }
+ ]
+}

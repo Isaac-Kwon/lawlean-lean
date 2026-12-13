@@ -1373,28 +1373,32 @@ def A32.I1 : SanctionB :=
     subject := fun w x => (∃ b : Entity, ((Ja w b) ∧ Sym.Actor w b x))
     trigger := fun w x => (∃ i : Entity, (∃ e : Entity, ((Haengwi w e) ∧ Sym.Actor w e x ∧ (Sym.evaluative2 "거짓이나 그 밖의 부정한 방법" "L012317.A32.I1" w e i) ∧ (Jijeongbateum w x i))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A32.I2 : SanctionB :=
   { src := "L012317.A32.I2", sort := "징역", imposer := "법원", mandatory := true
     subject := fun w x => (∃ b : Entity, ((Ja w b) ∧ Sym.Actor w b x))
     trigger := fun w x => (∃ e c : Entity, ((Haengwi w e) ∧ Sym.Actor w e x ∧ (Jijeongpyosi w c) ∧ (Jijeongoinpyosi w e c) ∧ ¬ (Jijeongbateum w x c)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A34.P2.I1 : SanctionB :=
   { src := "L012317.A34.P2.I1", sort := "과태료", imposer := "농림축산식품부장관", mandatory := true
     subject := fun w x => (∃ b : Entity, ((Saram w b) ∧ (x = b)))
     trigger := fun w x => (Josayogugeobu w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 def A34.P2.I2 : SanctionB :=
   { src := "L012317.A34.P2.I2", sort := "과태료", imposer := "농림축산식품부장관", mandatory := true
     subject := fun w x => (∃ b : Entity, ((Saram w b) ∧ (x = b)))
     trigger := fun w x => (Seoryubogwanuimuwiban w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 def A31 : Deeming :=
   { src := "L012317.A31"

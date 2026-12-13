@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011857
 open Lawlean Lawlean.Sym
 
-opaque «60개월초과» : World → Entity → Prop
 opaque «가산금징수» : World → Entity → Entity → Entity → Prop
 opaque «거짓부정지정/1» : World → Entity → Prop
 opaque «검토/1» : World → Entity → Prop
@@ -18,7 +17,6 @@ opaque «공동제출» : World → Entity → Prop
 opaque «국가시책» : World → Entity → Prop
 opaque «국세체납처분징수» : World → Entity → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기간1년이내» : World → Entity → Prop
 opaque «기간내/1» : World → Entity → Prop
 opaque «납부기한내미납» : World → Entity → Prop
 opaque «노출정보변경/1» : World → Entity → Prop
@@ -147,6 +145,11 @@ opaque «협의/1» : World → Entity → Prop
 opaque «호선/3» : World → Entity → Entity → Entity → Prop
 opaque «확인» : World → Entity → Prop
 opaque «활용» : World → Entity → Entity → Prop
+
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «등록된지□경과» : Quantity.Value → World → Entity → Prop
+opaque «연간□» : Quantity.Value → World → Entity → Prop
+opaque «연간량□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -360,10 +363,6 @@ opaque «변경신고» : World → Entity → Entity → Prop
 
 opaque «제조수입» : World → Entity → Entity → Prop
 
-opaque «연간1톤이상» : World → Entity → Prop
-
-opaque «연간1톤미만» : World → Entity → Prop
-
 opaque «등록유예대상» : World → Entity → Prop
 
 opaque «신고사항» : World → Entity → Prop
@@ -490,8 +489,6 @@ opaque «우선확보» : World → Entity → Entity → Prop
 
 opaque «위해성자료» : World → Entity → Prop
 
-opaque «연간10톤이상» : World → Entity → Prop
-
 opaque «영업» : World → Entity → Entity → Prop
 
 opaque «협의체» : World → Entity → Prop
@@ -519,8 +516,6 @@ opaque «소유자» : World → Entity → Entity → Prop
 opaque «사용동의받다» : World → Entity → Entity → Prop
 
 opaque «등록신청목적활용» : World → Entity → Entity → Prop
-
-opaque «등록된지15년경과» : World → Entity → Prop
 
 opaque «등록신청자료» : World → Entity → Prop
 
@@ -875,8 +870,6 @@ opaque «유해성심사결과» : World → Entity → Entity → Prop
 
 opaque «위해성평가필요인정» : World → Entity → Prop
 
-opaque «연간10톤이상제조수입» : World → Entity → Prop
-
 opaque «위해성평가자료» : World → Entity → Entity → Prop
 
 opaque «자료제출명령» : World → Entity → Entity → Prop
@@ -1036,8 +1029,6 @@ opaque «용도변경» : World → Entity → Entity → Prop
 opaque «함유량변경» : World → Entity → Entity → Prop
 
 opaque «신고대상변경» : World → Entity → Entity → Prop
-
-opaque «연간량1톤이하» : World → Entity → Prop
 
 opaque «신고한자» : World → Entity → Entity → Prop
 
@@ -1338,8 +1329,6 @@ opaque «부정승인» : World → Entity → Prop
 opaque «정보제공의무» : World → Entity → Entity → Prop
 
 opaque «정보미제공» : World → Entity → Entity → Prop
-
-opaque «제30조정보의무» : World → Entity → Prop
 
 opaque «소비자정보의무» : World → Entity → Entity → Prop
 
@@ -1823,7 +1812,7 @@ def A10.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011857.A10.P1"
     kind := .obligation
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 기존화학물질 (x 는 기존화학물질), 연간1톤이상 (x 의 연간 제조·수입량이 1톤 이상), 제조수입 (x 가 화학물질 y 를 제조 또는 수입함)
-    subject := fun w (x, c, e) => ((«사람» w x) ∧ («기존화학물질» w c) ∧ («연간1톤이상» w c) ∧ («제조수입» w x c))
+    subject := fun w (x, c, e) => ((«사람» w x) ∧ («기존화학물질» w c) ∧ («연간□» (.bound .ge (.amount (mkRat 1 1) "t")) w c) ∧ («제조수입» w x c))
     --| 조건: 등록유예기간내 (x 가 화학물질 y 를 등록유예기간 이내에 제조·수입함)
     cond := fun w (x, c, e) => ¬ (∃ y : Entity, («등록유예기간내» w x c))
     --| 행위: 등록 (x 가 화학물질 y 를 등록함)
@@ -1867,7 +1856,7 @@ def A10.N5 : NormB (Entity × Entity × Entity) :=
   { src := "L011857.A10.P4"
     kind := .obligation
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 신규화학물질 (기존화학물질을 제외한 화학물질), 연간1톤미만 (x 의 연간 제조·수입량이 1톤 미만)
-    subject := fun w (x, c, e) => ((«사람» w x) ∧ («신규화학물질» w c) ∧ («연간1톤미만» w c))
+    subject := fun w (x, c, e) => ((«사람» w x) ∧ («신규화학물질» w c) ∧ («연간□» (.bound .lt (.amount (mkRat 1 1) "t")) w c))
     --| 조건: 제조수입 (x 가 화학물질 y 를 제조 또는 수입함)
     cond := fun w (x, c, e) => («제조수입» w x c)
     --| 행위: 신고 (x 가 사건 e 로 신고를 함), 장관 (x 는 기후에너지환경부장관)
@@ -2156,7 +2145,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 사용동의받다 (x 가 대상 c 의 소유자에게 사용동의를 받았다)
     act := fun w (x, d, c) => (∃ e : Entity, ((«사용동의받다» w x d) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d))
     --| 면제: 등록된지15년경과 (자료 c 가 등록된 지 15년이 지났다)
-    exempt := fun w (x, d, c) => («등록된지15년경과» w d) }
+    exempt := fun w (x, d, c) => («등록된지□경과» (.period { years := 15 }) w d) }
 
 --| 화학물질의 등록 및 평가 등에 관한 법률 · L011857.A16.P2 · 규범 N2 (permission)
 def A16.N2 : NormB (Entity × Entity × Entity) :=
@@ -2296,7 +2285,7 @@ def A16_4.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제출유예신청 (x 가 사건 e 로 제출유예를 신청한다)
     cond := fun w (x, r, g) => (∃ e : Entity, ((«제출유예신청/1» w e) ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e r))
     --| 행위: 제출유예승인 (장관 x 가 신청 e 에 대해 제출유예를 승인한다), 제출유예기간 (기간 g 은 승인 r 의 제출유예 기간)
-    act := fun w (x, r, g) => (∃ e : Entity, ((«제출유예승인/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ («제출유예기간» w g r) ∧ («기간1년이내» w g))) }
+    act := fun w (x, r, g) => (∃ e : Entity, ((«제출유예승인/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ («제출유예기간» w g r) ∧ («기간□» (.bound .le (.period { years := 1 })) w g))) }
 
 --| 화학물질의 등록 및 평가 등에 관한 법률 · L011857.A16_4.P4 · 규범 N5 (permission)
 def A16_4.N5 : NormB (Entity × Entity × Entity) :=
@@ -2307,7 +2296,7 @@ def A16_4.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 장관재량조정 (장관이 필요하다고 인정하는 경우), 제출유예기간 (기간 g 은 승인 r 의 제출유예 기간)
     cond := fun w (x, r, g) => ((«장관재량조정» w x) ∧ («제출유예기간» w g r))
     --| 행위: 제출유예기간 (기간 g 은 승인 r 의 제출유예 기간)
-    act := fun w (x, r, g) => (∃ g2 : Entity, ((«제출유예기간» w g2 r) ∧ ((«단축» w g2 g) ∨ ((«기간1년이내» w g2) ∧ («연장» w g2 g))))) }
+    act := fun w (x, r, g) => (∃ g2 : Entity, ((«제출유예기간» w g2 r) ∧ ((«단축» w g2 g) ∨ ((«기간□» (.bound .le (.period { years := 1 })) w g2) ∧ («연장» w g2 g))))) }
 
 --| 화학물질의 등록 및 평가 등에 관한 법률 · L011857.A16_4.P5 · 규범 N6 (obligation)
 def A16_4.N6 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2370,7 +2359,7 @@ def A17.N2 : NormB (Entity × Entity) :=
     --| 행위: 사용동의받음 (x 가 자료 i 의 소유자에게 사용동의를 받음), 활용함 (x 가 자료 i 를 자신의 등록신청 목적으로 활용함)
     act := fun w (x, i) => (∃ e : Entity, ((«사용동의받음» w x i) ∧ («활용함» w x i)))
     --| 면제: 등록된지15년경과 (자료 c 가 등록된 지 15년이 지났다), 등록신청자료 (등록신청자료 (제14조제1항에 따라 제출된 자료))
-    exempt := fun w (x, i) => ((«등록된지15년경과» w i) ∧ («등록신청자료» w i)) }
+    exempt := fun w (x, i) => ((«등록된지□경과» (.period { years := 15 }) w i) ∧ («등록신청자료» w i)) }
 
 --| 화학물질의 등록 및 평가 등에 관한 법률 · L011857.A17.P3 · 규범 N3 (permission)
 --| 단서는 장관의 생산 명령 권한
@@ -2432,7 +2421,7 @@ def A17_3.N2 : NormB (Entity × Entity) :=
     --| 조건: 가산금징수기간 (기간 t 는 가산금 징수 기간)
     cond := fun w (x, t) => (∃ c : Entity, («가산금징수기간» w t c))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, t) => ((«기간» w t) ∧ («60개월초과» w t)) }
+    act := fun w (x, t) => ((«기간» w t) ∧ (Quantity.denotes w t (.bound .gt (.period { months := 60 })))) }
 
 --| 화학물질의 등록 및 평가 등에 관한 법률 · L011857.A17_3.P2 · 규범 N3 (declaration)
 def A17_3.N3 : NormB (Entity × Entity) :=
@@ -2934,7 +2923,7 @@ def A29.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 변경사항발생 (제공된 정보 i 에 기후에너지환경부령으로 정하는 변경사항이 발생함), 변경사실인지 (x 가 변경사실을 안 날 a)
     cond := fun w (x, y, i, a) => ((«변경사항발생/1» w i) ∧ («변경사실인지» w a x))
     --| 행위: 1개월이내 (변경사실을 안 날부터 1개월 이내), 기후에너지환경부령
-    act := fun w (x, y, i, a) => (∃ e c : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ (Sym.timely "변경사실을 안 날부터 1개월 이내" "L011857.A29.P3" w a e) ∧ («기후에너지환경부령» w c))) }
+    act := fun w (x, y, i, a) => (∃ e c : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ months := 1 }) w a e) ∧ («기후에너지환경부령» w c))) }
 
 --| 화학물질의 등록 및 평가 등에 관한 법률 · L011857.A29.P4 · 규범 N4 (declaration)
 def A29.N4 : NormB (Entity) :=
@@ -3038,7 +3027,7 @@ def A33.N2 : NormB (Entity × Entity) :=
     --| 주체: 신고한자 (x 가 제32조에 따라 신고한 자 (제32조 신고 주체))
     subject := fun w (x, c) => («신고한자/1» w x)
     --| 조건: 연간량1톤이하 (x 의 중점관리물질 연간 생산량·수입량이 1톤을 초과하지 아니함)
-    cond := fun w (x, c) => («연간량1톤이하» w c)
+    cond := fun w (x, c) => («연간량□» (.bound .le (.amount (mkRat 1 1) "t")) w c)
     --| 행위: 신고 (x 가 사건 e 로 신고를 함)
     act := fun w (x, c) => (∃ e : Entity, (¬ («신고/1» w e) ∧ Sym.«행위자» w e x))
     --| 면제: -

@@ -42,6 +42,8 @@ opaque Hwansu1 : World → Entity → Prop
 opaque Hoegyeyeondogyeolsan : World → Entity → Entity → Prop
 opaque Hoegyeyeondobyeol : World → Entity → Entity → Prop
 
+opaque DaeumhoegyeyeondoQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Hyeong : World → Entity → Prop
 
 opaque Jaesanhyeongseong : World → Entity → Prop
@@ -505,7 +507,7 @@ def A12.N1 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, c, e, g) => (Geumyungwiwonhoe w x)
     cond := fun w (x, c, e, g) => ((Gigeum w g) ∧ (Hoegyeyeondogyeolsan w x g))
-    act := fun w (x, c, e, g) => (∃ e2 e3 : Entity, (∃ e : Entity, ((Gyeolsanbogoseojakseong w e c) ∧ Sym.Actor w e x ∧ Sym.Object w e g ∧ (Simui w e2 c) ∧ (Seungin w e3 c) ∧ (Sym.timely "다음 회계연도 3월 31일까지" "L000502.A12.P1" w e3 e)))) }
+    act := fun w (x, c, e, g) => (∃ e2 e3 : Entity, (∃ e : Entity, ((Gyeolsanbogoseojakseong w e c) ∧ Sym.Actor w e x ∧ Sym.Object w e g ∧ (Simui w e2 c) ∧ (Seungin w e3 c) ∧ (DaeumhoegyeyeondoQ (.bound .le (.dayOfYear 3 31)) w e3 e)))) }
 
 def A12.N2 : NormB (Entity) :=
   { src := "L000502.A12.P2"

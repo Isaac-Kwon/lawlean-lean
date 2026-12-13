@@ -721,7 +721,7 @@ def A6_3.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 보류사유소멸 (x 에게 면직ㆍ퇴직ㆍ제적 등으로 보류 사유가 없어진 사건 k (날짜 d 에 발생))
     cond := fun w (x, k, y, e) => («보류사유소멸» w k x)
     --| 행위: 신고 (사건 e 는 보류 사유 소멸 사실을 y 에게 신고하는 사건), 신고사실 (c 는 보류 사유 소멸 사실 (신고 내용)), 거주지지역예비군중대장 (y 는 거주지의 지역예비군중대장 (직장예비군 편성 직장 근무자는 직장예비군중대장)), 14일이내 (사건 k 의 발생일부터 신고 사건 e 까지 14일 이내)
-    act := fun w (x, k, y, e) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («신고사실» w c k) ∧ («거주지지역예비군중대장» w y) ∧ (Sym.evaluative2 "그 날부터 14일 이내" "L001619.A6_3.P2" w k e))) }
+    act := fun w (x, k, y, e) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («신고사실» w c k) ∧ («거주지지역예비군중대장» w y) ∧ (Quantity.span .le ({ days := 14 }) w k e))) }
 
 --| 예비군법 · L001619.A7.P1 · 규범 N1 (permission)
 def A7.N1 : NormB (Entity) :=

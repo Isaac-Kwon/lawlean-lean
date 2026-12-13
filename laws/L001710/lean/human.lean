@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001710
 open Lawlean Lawlean.Sym
 
-opaque «10년» : World → Entity → Prop
-opaque «3년이내» : World → Entity → Prop
-opaque «6년» : World → Entity → Prop
 opaque «각급법원» : World → Entity → Prop
 opaque «감독/3» : World → Entity → Entity → Entity → Prop
 opaque «개정/1» : World → Entity → Prop
@@ -146,6 +143,18 @@ opaque «허가» : World → Entity → Prop
 opaque «회생법원합의부» : World → Entity → Prop
 opaque «휴직허가/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□□사항» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Prop
+opaque «□직» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «고지후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «수습기간□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «지원□단서» : Quantity.Value → World → Entity → Prop
+opaque «퇴직후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «판사□합의부» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «공탁» : World → Entity → Prop
@@ -215,8 +224,6 @@ opaque «대법원장허가» : World → Entity → Entity → Prop
 opaque «직무대리허가» : World → Entity → Entity → Prop
 
 opaque «전담심판» : World → Entity → Entity → Prop
-
-opaque «판사3명합의부» : World → Entity → Prop
 
 opaque «상급법원» : World → Entity → Prop
 
@@ -610,8 +617,6 @@ opaque «가정법원» : World → Entity → Prop
 
 opaque «소속지원» : World → Entity → Entity → Prop
 
-opaque «지원1개단서» : World → Entity → Prop
-
 opaque «가사소년가족사무» : World → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Prop
@@ -647,8 +652,6 @@ opaque «합의부권한사건» : World → Entity → Prop
 opaque «가정법원단독판사재판» : World → Entity → Entity → Prop
 
 opaque «항소항고» : World → Entity → Prop
-
-opaque «제28조제2호해당» : World → Entity → Prop
 
 opaque «행정법원장» : World → Entity → Prop
 
@@ -784,10 +787,6 @@ opaque «보고» : World → Entity → Entity → Entity → Prop
 
 opaque «매년» : World → Entity → Prop
 
-opaque «20년이상» : World → Entity → Prop
-
-opaque «5년이상» : World → Entity → Prop
-
 opaque «법관임용» : World → Entity → Prop
 
 opaque «재직기간합산» : World → Entity → Prop
@@ -810,16 +809,6 @@ opaque «공무원임용제한» : World → Entity → Prop
 
 opaque «금고이상선고» : World → Entity → Prop
 
-opaque «탄핵파면후5년미경과» : World → Entity → Prop
-
-opaque «대통령비서실퇴직3년미경과» : World → Entity → Prop
-
-opaque «정당당원신분상실3년미경과» : World → Entity → Prop
-
-opaque «후보등록5년미경과» : World → Entity → Prop
-
-opaque «대통령선거자문고문3년미경과» : World → Entity → Prop
-
 opaque «구체적범위정함» : World → Entity → Prop
 def «구체적범위정함».delegated : Delegated Unit :=
   { src := "L001710.A43.P2", instrument := "대법원규칙", what := "제1항제7호에 따른 자문·고문 역할을 한 사람의 구체적인 범위" }
@@ -831,8 +820,6 @@ opaque «보직임명» : World → Entity → Entity → Prop
 opaque «보직대상» : World → Entity → Entity → Prop
 
 opaque «보직대상직» : World → Entity → Prop
-
-opaque «제42조직» : World → Entity → Prop
 
 opaque «재직경력» : World → Entity → Entity → Prop
 
@@ -953,8 +940,6 @@ opaque «대통령비서실파견» : World → Entity → Entity → Prop
 opaque «대통령비서실직위겸임» : World → Entity → Entity → Prop
 
 opaque «대통령비서실직위임용» : World → Entity → Entity → Prop
-
-opaque «퇴직후2년미경과» : World → Entity → Prop
 
 opaque «본인» : World → Entity → Entity → Prop
 
@@ -1116,8 +1101,6 @@ opaque «위험물건» : World → Entity → Prop
 
 opaque «경고» : World → Entity → Entity → Prop
 
-opaque «제2항조치» : World → Entity → Prop
-
 opaque «대법원규칙위임» : World → Entity → Prop
 def «대법원규칙위임».delegated : Delegated Unit :=
   { src := "L001710.A55_2.P1", instrument := "대법원규칙", what := "법원보안관리대의 설치와 조직 및 분장사무" }
@@ -1192,10 +1175,6 @@ opaque «국제재판부» : World → Entity → Prop
 
 opaque «전담지정» : World → Entity → Entity → Prop
 
-opaque «민사소송법143조1항적용» : World → Entity → Prop
-
-opaque «민사소송법277조적용» : World → Entity → Prop
-
 opaque «허가절차» : World → Entity → Prop
 def «허가절차».delegated : Delegated Unit :=
   { src := "L001710.A62_2.P3", instrument := "대법원규칙", what := "제1항에 따른 허가의 절차" }
@@ -1251,8 +1230,6 @@ opaque «피고인유리» : World → Entity → Entity → Prop
 opaque «원심재판변경» : World → Entity → Prop
 
 opaque «이설분열» : World → Entity → Prop
-
-opaque «제7조과반수사항» : World → Entity → Prop
 
 opaque «처장» : World → Entity → Prop
 
@@ -1354,8 +1331,6 @@ opaque «공개모집» : World → Entity → Entity → Prop
 
 opaque «적격자» : World → Entity → Prop
 
-opaque «임기2년» : World → Entity → Prop
-
 opaque «연임가능» : World → Entity → Prop
 
 opaque «진술기회부여» : World → Entity → Entity → Prop
@@ -1367,8 +1342,6 @@ opaque «변호인» : World → Entity → Entity → Prop
 opaque «사법연수생» : World → Entity → Prop
 
 opaque «사법시험합격» : World → Entity → Prop
-
-opaque «수습기간2년» : World → Entity → Prop
 
 opaque «결격사유» : World → Entity → Prop
 
@@ -1925,7 +1898,7 @@ def A7.N4 : NormB (Entity × Entity) :=
     --| 조건: 사건 (x 는 소송·수사 사건)
     cond := fun w (x, k) => («사건» w k)
     --| 행위: 판사3명합의부 (x 는 판사 3명으로 구성된 합의부)
-    act := fun w (x, k) => («판사3명합의부» w x)
+    act := fun w (x, k) => («판사□합의부» (.count 3 "명") w x)
     --| 면제: 합의부결정사건 (x 는 합의부에서 심판할 것으로 합의부가 결정한 사건)
     exempt := fun w (x, k) => («합의부결정사건» w k) }
 
@@ -1949,7 +1922,7 @@ def A7.N6 : NormB (Entity × Entity) :=
     --| 조건: 합의심판 (x 는 합의로 심판하는 사건)
     cond := fun w (x, k) => («합의심판» w k)
     --| 행위: 판사3명합의부 (x 는 판사 3명으로 구성된 합의부)
-    act := fun w (x, k) => («판사3명합의부» w x) }
+    act := fun w (x, k) => («판사□합의부» (.count 3 "명") w x) }
 
 --| 법원조직법 · L001710.A7.P6 · 규범 N7 (declaration)
 def A7.N7 : NormB (Entity × Entity) :=
@@ -1960,7 +1933,7 @@ def A7.N7 : NormB (Entity × Entity) :=
     --| 조건: 사건 (x 는 소송·수사 사건), 해사행정사건 (x 는 해사행정사건(제2호))
     cond := fun w (x, k) => ((«사건» w k) ∧ («해사행정사건» w k))
     --| 행위: 판사3명합의부 (x 는 판사 3명으로 구성된 합의부)
-    act := fun w (x, k) => («판사3명합의부» w x)
+    act := fun w (x, k) => («판사□합의부» (.count 3 "명") w x)
     --| 면제: 합의부결정사건 (x 는 합의부에서 심판할 것으로 합의부가 결정한 사건)
     exempt := fun w (x, k) => («합의부결정사건» w k) }
 
@@ -3159,7 +3132,7 @@ def A35.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 피고인 (x 는 사건 y 의 피고인)
     subject := fun w (x, k, a, c) => («피고인» w x k)
     --| 조건: 즉결심판 (x 가 사건 y 에 대해 즉결심판을 한다), 즉결심판고지사건 (a 는 즉결심판 k 를 피고인에게 고지한 사건), 고지후7일이내 (고지를 받은 날부터 7일 이내에)
-    cond := fun w (x, k, a, c) => ((«즉결심판/1» w k) ∧ («즉결심판고지사건» w a k) ∧ Sym.«대상» w a x ∧ (Sym.timely "고지를 받은 날부터 7일 이내에" "L001710.A35" w a c))
+    cond := fun w (x, k, a, c) => ((«즉결심판/1» w k) ∧ («즉결심판고지사건» w a k) ∧ Sym.«대상» w a x ∧ («고지후□» (.bound .le (.period { days := 7 })) w a c))
     --| 행위: 정식재판청구 (c 는 즉결심판 k 에 대해 피고인 x 가 정식재판을 청구하는 사건 (a 는 고지 사건))
     act := fun w (x, k, a, c) => (∃ c : Entity, ((«정식재판청구» w c x k) ∧ Sym.«행위자» w c x ∧ Sym.«대상» w c k)) }
 
@@ -3251,7 +3224,7 @@ def A37.N4 : NormB (Entity × Entity) :=
     --| 행위: 지휘감독 (x 가 소속 직원 y 를 지휘·감독)
     act := fun w (x, y) => («지휘감독» w x y)
     --| 면제: 지원1개단서 (제3조제2항 단서에 따라 1개의 지원을 두는 경우), 가사소년가족사무 (x 는 가사사건, 소년보호 및 가족관계등록에 관한 사무)
-    exempt := fun w (x, y) => (∃ z : Entity, ((«지원1개단서» w z) ∧ («가사소년가족사무» w y))) }
+    exempt := fun w (x, y) => (∃ z : Entity, ((«지원□단서» (.count 1 "개") w z) ∧ («가사소년가족사무» w y))) }
 
 --| 법원조직법 · L001710.A38.P1 · 규범 N1 (constitutive)
 def A38.N1 : NormB (Entity) :=
@@ -3321,7 +3294,7 @@ def A40.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 가정법원단독판사재판 (x 는 사건 y 에 관한 가정법원단독판사의 판결·심판·결정·명령), 항소항고 (x 는 항소 또는 항고 사건)
     cond := fun w (x, y, z) => (∃ z : Entity, ((«가정법원단독판사재판» w z y) ∧ («항소항고» w y)))
     --| 행위: 제28조제2호해당 (x 는 제28조제2호에 해당하는 사건 (형사사건 제외, 대법원규칙 정함)), 제2심심판 (x 는 사건 y 를 제2심으로 심판한다)
-    act := fun w (x, y, z) => (¬ («제28조제2호해당» w y) → («제2심심판» w x y)) }
+    act := fun w (x, y, z) => (¬ («□해당» (.ref "L001710.A28.I2") w y) → («제2심심판» w x y)) }
 
 --| 법원조직법 · L001710.A40_2.P1 · 규범 N1 (constitutive)
 def A40_2.N1 : NormB (Entity) :=
@@ -3594,7 +3567,7 @@ def A42.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 임용 (x 가 y 를 대법원장·대법관·판사로 임용한다 (인자: 임용자, 피임용자)), 직에있던 (y 가 직 x 에 연수 기간 동안 있었다 (제1항 각 호의 직)), 20년이상 (x 기간이 20년 이상이다), 연령45이상 (x 의 나이가 45세 이상이다)
-    act := fun w (x, y) => (∃ z : Entity, ((«임용» w x y) ∧ («직에있던» w z y) ∧ («20년이상» w z) ∧ («연령45이상» w y))) }
+    act := fun w (x, y) => (∃ z : Entity, ((«임용» w x y) ∧ («직에있던» w z y) ∧ (Quantity.denotes w z (.bound .ge (.period { years := 20 }))) ∧ («연령45이상» w y))) }
 
 --| 법원조직법 · L001710.A42.P2 · 규범 N2 (declaration)
 def A42.N2 : NormB (Entity × Entity) :=
@@ -3605,7 +3578,7 @@ def A42.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 임용 (x 가 y 를 대법원장·대법관·판사로 임용한다 (인자: 임용자, 피임용자)), 직에있던 (y 가 직 x 에 연수 기간 동안 있었다 (제1항 각 호의 직)), 5년이상 (x 기간이 5년 이상이다)
-    act := fun w (x, y) => (∃ z : Entity, ((«임용» w x y) ∧ («직에있던» w z y) ∧ («5년이상» w z))) }
+    act := fun w (x, y) => (∃ z : Entity, ((«임용» w x y) ∧ («직에있던» w z y) ∧ (Quantity.denotes w z (.bound .ge (.period { years := 5 }))))) }
 
 --| 법원조직법 · L001710.A42.P2 · 규범 N3 (permission)
 --| 주체가 조문상 명시되지 않음; 판사 임용 주체로 보는 것은 원문 해석 필요
@@ -3615,7 +3588,7 @@ def A42.N3 : NormB (Entity × Entity) :=
     --| 주체: 대법원장 (x 는 대법원장), 대법관 (x 는 대법관)
     subject := fun w (x, y) => ((«대법원장» w x) ∨ («대법관» w x))
     --| 조건: 재판사무전담 (x 는 특정 재판사무만을 담당하는 판사), 직에있던 (y 가 직 x 에 연수 기간 동안 있었다 (제1항 각 호의 직)), 20년이상 (x 기간이 20년 이상이다)
-    cond := fun w (x, y) => (∃ z : Entity, ((«재판사무전담» w y) ∧ («직에있던» w z y) ∧ («20년이상» w z)))
+    cond := fun w (x, y) => (∃ z : Entity, ((«재판사무전담» w y) ∧ («직에있던» w z y) ∧ (Quantity.denotes w z (.bound .ge (.period { years := 20 })))))
     --| 행위: 임용 (x 가 y 를 대법원장·대법관·판사로 임용한다 (인자: 임용자, 피임용자))
     act := fun w (x, y) => (∃ z : Entity, («임용» w x y))
     --| 대체 이행: -
@@ -3728,7 +3701,7 @@ def A44.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사법연수원장 (x 는 사법연수원장), 고등법원장 (x 는 고등법원장), 특허법원장 (x 는 특허법원장), 법원행정처차장 (x 는 법원행정처차장), 지방법원장 (x 는 소속 지방법원의 장), 가정법원장 (x 는 가정법원장 또는 그 지원장), 행정법원장 (x 는 행정법원장 (행정법원에 두는 장)), 회생법원장 (x 는 회생법원장), 해사국제상사법원장 (x 는 해사국제상사법원장 (해사국제상사법원에 둔 법원장))
     subject := fun w (x, y, z) => ((«사법연수원장» w x) ∨ («고등법원장» w x) ∨ («특허법원장» w x) ∨ («법원행정처차장» w x) ∨ («지방법원장» w x) ∨ («가정법원장» w x) ∨ («행정법원장» w x) ∨ («회생법원장» w x) ∨ («해사국제상사법원장» w x))
     --| 조건: 보직대상직 (x 는 제44조 제2항의 보직 대상 직), 재직경력 (y 가 x 로서 15년 이상 재직한 경력), 제42조직 (x 는 제42조제1항 각 호의 직(판사·검사·변호사 등)에 있던 자격)
-    cond := fun w (x, y, z) => ((«보직대상직» w y) ∧ («재직경력» w y z) ∧ («제42조직» w z))
+    cond := fun w (x, y, z) => ((«보직대상직» w y) ∧ («재직경력» w y z) ∧ («□직» (.ref "L001710.A42") w z))
     --| 행위: 보직임명 (x 가 y(판사)를 보직하는 행위)
     act := fun w (x, y, z) => (∃ e : Entity, ((«보직임명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -3801,7 +3774,7 @@ def A45.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (c 는 개체 x 의 임기(기간))
-    act := fun w x => (∃ auto31 : Entity, ((«6년» w auto31) ∧ («임기» w x auto31))) }
+    act := fun w x => (∃ auto31 : Entity, ((Quantity.denotes w auto31 (.period { years := 6 })) ∧ («임기» w x auto31))) }
 
 --| 법원조직법 · L001710.A45.P1 · 규범 N2 (prohibition)
 def A45.N2 : NormB (Entity) :=
@@ -3823,7 +3796,7 @@ def A45.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (c 는 개체 x 의 임기(기간))
-    act := fun w x => (∃ auto32 : Entity, ((«6년» w auto32) ∧ («임기» w x auto32))) }
+    act := fun w x => (∃ auto32 : Entity, ((Quantity.denotes w auto32 (.period { years := 6 })) ∧ («임기» w x auto32))) }
 
 --| 법원조직법 · L001710.A45.P2 · 규범 N4 (permission)
 def A45.N4 : NormB (Entity) :=
@@ -3845,7 +3818,7 @@ def A45.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (c 는 개체 x 의 임기(기간))
-    act := fun w x => (∃ auto33 : Entity, ((«10년» w auto33) ∧ («임기» w x auto33))) }
+    act := fun w x => (∃ auto33 : Entity, ((Quantity.denotes w auto33 (.period { years := 10 })) ∧ («임기» w x auto33))) }
 
 --| 법원조직법 · L001710.A45.P3 · 규범 N6 (permission)
 def A45.N6 : NormB (Entity) :=
@@ -4069,7 +4042,7 @@ def A50_2.N2 : NormB (Entity × Entity) :=
   { src := "L001710.A50_2.P2"
     kind := .declaration
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 퇴직후2년미경과 (x 는 법관으로서 퇴직 후 2년이 지나지 아니한 사람이다)
-    subject := fun w (x, y) => ((«사람» w x) ∧ («퇴직후2년미경과» w x))
+    subject := fun w (x, y) => ((«사람» w x) ∧ («퇴직후□미경과» (.period { years := 2 }) w x))
     --| 조건: 법관 (x 는 법관)
     cond := fun w (x, y) => («법관» w x)
     --| 행위: 대통령비서실직위임용 (x 가 대통령비서실의 직위 y 에 임용된다)
@@ -4199,7 +4172,7 @@ def A53_2.N5 : NormB (Entity × Entity) :=
     --| 조건: 재판연구원 (x 는 각급 법원에 두어진 재판연구원)
     cond := fun w (x, y) => («재판연구원» w y)
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 채용기간 (y 는 x 를 채용할 때 정한 기간 (3년 이내))
-    act := fun w (x, y) => (∃ g : Entity, ((«기간» w g) ∧ («채용기간» w g y) ∧ («3년이내» w g))) }
+    act := fun w (x, y) => (∃ g : Entity, ((«기간» w g) ∧ («채용기간» w g y) ∧ (Quantity.denotes w g (.bound .le (.period { years := 3 }))))) }
 
 --| 법원조직법 · L001710.A54.P1 · 규범 N1 (power)
 def A54.N1 : NormB (Entity) :=
@@ -4489,7 +4462,7 @@ def A55_2.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 대원 (x 는 y 의 대원 (법원보안관리대의 대원)), 법원보안관리대 (x 는 법원보안관리대)
     subject := fun w (x, y, e, a) => (∃ auto47 : Entity, ((«법원보안관리대» w auto47) ∧ («대원» w x auto47)))
     --| 조건: 제2항조치 (x 는 제2항에 따른 조치), 긴급상황 (긴급하여 경고할 시간적 여유가 없는 상황 x)
-    cond := fun w (x, y, e, a) => ((«제2항조치» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ ¬ (OT.evaluative "긴급한 상황으로서 경고를 할 만한 시간적 여유가 없는 경우" "L001710.A55_2.P4" w e))
+    cond := fun w (x, y, e, a) => ((«□조치» (.ref "L001710.A55_2.P2") w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ ¬ (OT.evaluative "긴급한 상황으로서 경고를 할 만한 시간적 여유가 없는 경우" "L001710.A55_2.P4" w e))
     --| 행위: 경고 (사건 e 에서 행위자 y 에게 경고함), 미리 (조치 e 보다 앞서 경고 a)
     act := fun w (x, y, e, a) => (∃ c : Entity, ((«경고/1» w c) ∧ Sym.«행위자» w c x ∧ Sym.«상대방» w c y ∧ (Sym.timely "미리" "L001710.A55_2.P4" w a e) ∧ Sym.«행위자» w a x))
     --| 면제: 긴급상황 (긴급하여 경고할 시간적 여유가 없는 상황 x)
@@ -4675,7 +4648,7 @@ def A62_2.N2 : NormB (Entity × Entity) :=
     --| 조건: 외국어변론허가 (사건 e 에서 당사자 y 의 외국어 변론을 허가함)
     cond := fun w (x, c) => (∃ e : Entity, («외국어변론허가» w e c))
     --| 행위: 민사소송법143조1항적용 (x 사건에 민사소송법 제143조제1항이 적용됨 (통역 규정)), 민사소송법277조적용 (x 사건에 민사소송법 제277조가 적용됨 (번역문 첨부 규정))
-    act := fun w (x, c) => (¬ («민사소송법143조1항적용» w c) ∧ ¬ («민사소송법277조적용» w c)) }
+    act := fun w (x, c) => (¬ («□적용» (.ref "L001700.A143.P1") w c) ∧ ¬ («□적용» (.ref "L001700.A277") w c)) }
 
 --| 법원조직법 · L001710.A62_2.P2 · 규범 N3 (permission)
 def A62_2.N3 : NormB (Entity × Entity × Entity) :=
@@ -4782,7 +4755,7 @@ def A66.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k) => True
     --| 조건: 이설분열 (k 의 의견이 2개의 설로 나뉘어 각 설이 과반수에 이르지 못함), 제7조과반수사항 (제7조제1항에 따른 과반수 결정사항)
-    cond := fun w (x, k) => ((«이설분열» w k) ∧ («제7조과반수사항» w k))
+    cond := fun w (x, k) => ((«이설분열» w k) ∧ («□□사항» (.ref "L001710.A7") (.bound .gt (.ratio (mkRat 1 2))) w k))
     --| 행위: 원심재판변경 (k 는 원심재판을 변경하는 행위)
     act := fun w (x, k) => ¬ («원심재판변경» w k) }
 
@@ -5031,7 +5004,7 @@ def A71_2.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기2년 (x 의 임기는 2년이다), 연임가능 (x 는 연임할 수 있다)
-    act := fun w x => ((«임기2년» w x) ∧ («연임가능» w x)) }
+    act := fun w x => ((«임기□» (.period { years := 2 }) w x) ∧ («연임가능» w x)) }
 
 --| 법원조직법 · L001710.A71_2.P5 · 규범 N5 (power)
 def A71_2.N5 : NormB (Entity × Entity × Entity) :=
@@ -5086,7 +5059,7 @@ def A72.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 수습기간2년 (x 의 수습기간은 2년이다)
-    act := fun w x => («수습기간2년» w x)
+    act := fun w x => («수습기간□» (.period { years := 2 }) w x)
     --| 면제: 수습기간변경 (필요한 경우에는 대법원규칙으로 정하는 바에 따라 수습기간을 변경할 수 있다)
     exempt := fun w x => (OT.evaluative "필요한 경우에는 대법원규칙으로 정하는 바에 따라 수습기간을 변경할 수 있다" "L001710.A72.P2" w x) }
 
@@ -5269,7 +5242,7 @@ def A74_2.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 임기 (c 는 개체 x 의 임기(기간)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, c) => ((«임기» w c x) ∧ («기간» w c) ∧ («10년» w c)) }
+    act := fun w (x, c) => ((«임기» w c x) ∧ («기간» w c) ∧ (Quantity.denotes w c (.period { years := 10 }))) }
 
 --| 법원조직법 · L001710.A74_2.P2 · 규범 N3 (permission)
 def A74_2.N3 : NormB (Entity) :=

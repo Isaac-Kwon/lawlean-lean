@@ -37,6 +37,8 @@ opaque «지정취소/1» : World → Entity → Prop
 opaque «처분에해당/1» : World → Entity → Prop
 opaque «청문» : World → Entity → Prop
 
+opaque «지정취소후□» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «치유농업연구개발및육성사항» : World → Entity → Prop
@@ -865,7 +867,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농촌진흥청장 (x 는 농촌진흥청장)
     subject := fun w (x, y, e) => («농촌진흥청장» w x)
     --| 조건: 지정취소 (사건 e 로 지정 c 가 취소됨), 지정취소후1년 (지정이 취소된 날부터 1년 이내)
-    cond := fun w (x, y, e) => (∃ e0 : Entity, (∃ i : Entity, ((«지정취소» w e0 i) ∧ («대상자» w i y) ∧ (OT.evaluative "지정이 취소된 날부터 1년 이내" "L013703.A14.P2" w y))))
+    cond := fun w (x, y, e) => (∃ e0 : Entity, (∃ i : Entity, ((«지정취소» w e0 i) ∧ («대상자» w i y) ∧ («지정취소후□» (.period { years := 1 }) w y))))
     --| 행위: 양성기관지정 (c 는 기관 x 의 양성기관 지정)
     act := fun w (x, y, e) => (∃ j : Entity, ((«양성기관지정» w j y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e j)) }
 
@@ -986,7 +988,8 @@ def A19.I1 : SanctionB :=
     --| 부과 요건: 부정취득자격 (x 가 제11조제1항을 위반하여 거짓이나 부정한 방법으로 치유농업사 자격을 취득한 자)
     trigger := fun w x => («부정취득자격» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 치유농업 연구개발 및 육성에 관한 법률 · L013703.A19.I2 · 형벌 (재량, 법원)
 def A19.I2 : SanctionB :=
@@ -996,7 +999,8 @@ def A19.I2 : SanctionB :=
     --| 부과 요건: 자격증대여알선 (x 가 제11조제6항을 위반하여 자격증 대여를 알선함)
     trigger := fun w x => («자격증대여알선» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 치유농업 연구개발 및 육성에 관한 법률 · L013703.A19.I3 · 형벌 (재량, 법원)
 def A19.I3 : SanctionB :=
@@ -1006,7 +1010,8 @@ def A19.I3 : SanctionB :=
     --| 부과 요건: 부정지정양성기관 (x 가 거짓이나 부정한 방법으로 제13조제1항에 따라 양성기관으로 지정받은 자)
     trigger := fun w x => («부정지정양성기관» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 치유농업 연구개발 및 육성에 관한 법률 · L013703.A20.P1.I1 · 과태료 (필수, 농촌진흥청장)
 def A20.P1.I1 : SanctionB :=
@@ -1016,7 +1021,8 @@ def A20.P1.I1 : SanctionB :=
     --| 부과 요건: 치유농업사자격취득 (사건 e 에서 x 가 치유농업사 자격을 취득함 (제11조제3항 위반 상태))
     trigger := fun w x => (∃ e : Entity, («치유농업사자격취득» w e x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 치유농업 연구개발 및 육성에 관한 법률 · L013703.A20.P1.I2 · 과태료 (필수, 농촌진흥청장)
 def A20.P1.I2 : SanctionB :=
@@ -1026,7 +1032,8 @@ def A20.P1.I2 : SanctionB :=
     --| 부과 요건: 명칭사용위반 (사건 e 에서 x 가 치유농업사 명칭 또는 유사 명칭을 사용함 (제11조제5항 위반))
     trigger := fun w x => (∃ e : Entity, («명칭사용위반» w e x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 치유농업 연구개발 및 육성에 관한 법률 · L013703.A20.P2 · 과태료 (필수, 농촌진흥청장)
 def A20.P2 : SanctionB :=
@@ -1036,6 +1043,7 @@ def A20.P2 : SanctionB :=
     --| 부과 요건: 인증없는표시 (사건 e 에서 x 가 인증을 받지 않고 인증 표시 또는 유사 표시를 함 (제15조제5항 위반))
     trigger := fun w x => (∃ e : Entity, («인증없는표시» w e x))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 end Lawlean.Sym.L013703

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014481
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «갖춘자» : World → Entity → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «갱신/1» : World → Entity → Prop
@@ -15,8 +14,6 @@ opaque «경과» : World → Entity → Entity → Prop
 opaque «공표/1» : World → Entity → Prop
 opaque «국제협력추진/1» : World → Entity → Prop
 opaque «규제완화/1» : World → Entity → Prop
-opaque «기간2개월이내» : World → Entity → Prop
-opaque «기간이하10년» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «미리/1» : World → Entity → Prop
 opaque «보유자/1» : World → Entity → Prop
@@ -54,6 +51,10 @@ opaque «취소된날» : World → Entity → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «활용» : World → Entity → Entity → Prop
+
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간이하□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -518,7 +519,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, c) => («농림축산식품부장관» w x)
     --| 조건: 기본계획 (x 는 스마트농업 육성을 위한 기본계획), 5년주기 (5년마다)
-    cond := fun w (x, c) => ((«기본계획» w c) ∧ (OT.evaluative "5년마다" "L014481.A4.P1" w c))
+    cond := fun w (x, c) => ((«기본계획» w c) ∧ («□주기» (.period { years := 5 }) w c))
     --| 행위: 계획수립 (사건 e 에서 행위자가 계획 c 를 수립함)
     act := fun w (x, c) => (∃ e : Entity, ((«계획수립» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -887,7 +888,7 @@ def A8.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지정 (사건 e 에서 행위자가 상대방을 스마트농업 지원센터로 지정함), 교육능력부족 (x 가 교육을 수행할 능력이 없다고 인정되는 상태), 지정요건불충족 (x 가 제1항의 지정요건에 맞지 아니하게 된 상태)
     cond := fun w (x, y, a) => (∃ s : Entity, ((«지정/1» w s) ∧ Sym.«대상» w s y ∧ ((OT.evaluative "전문인력 양성 교육을 수행할 능력이 없다고 인정되거나" "L014481.A8.P4" w y) ∨ («지정요건불충족» w y))))
     --| 행위: 시정명령 (사건 e 는 장관이 x 에게 2개월 이내 기간을 정하여 하는 시정명령)
-    act := fun w (x, y, a) => (∃ e : Entity, ((«시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto4 : Entity, ((«기간2개월이내» w auto4) ∧ Sym.«내용» w e auto4)))) }
+    act := fun w (x, y, a) => (∃ e : Entity, ((«시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto4 : Entity, ((«기간□» (.bound .le (.period { months := 2 })) w auto4) ∧ Sym.«내용» w e auto4)))) }
 
 --| 스마트농업 육성 및 지원에 관한 법률 · L014481.A8.P5 · 규범 N5 (power)
 def A8.N5 : NormB (Entity × Entity × Entity) :=
@@ -995,7 +996,7 @@ def A10.N2 : NormB (Entity × Entity) :=
     --| 행위: -
     act := fun w (x, a) => (∃ e : Entity, («취득» w e x))
     --| 면제: 기간 (x 는 기간 (시점에서 시점까지))
-    exempt := fun w (x, a) => (∃ d : Entity, ((«기간» w d) ∧ («경과» w a d) ∧ («3년» w d))) }
+    exempt := fun w (x, a) => (∃ d : Entity, ((«기간» w d) ∧ («경과» w a d) ∧ (Quantity.denotes w d (.period { years := 3 })))) }
 
 --| 스마트농업 육성 및 지원에 관한 법률 · L014481.A11.P1 · 규범 N1 (obligation)
 def A11.N1 : NormB (Entity) :=
@@ -1323,7 +1324,7 @@ def A22.N2 : NormB (Entity × Entity) :=
     --| 조건: 사용허가 (x 가 대상 i 에 대하여 사용허가를 함 (사건)), 관리위탁 (x 가 대상 i 에 대하여 관리위탁을 함), 대부 (x 가 대상 i 에 대하여 대부를 함)
     cond := fun w (x, i) => (∃ c : Entity, ((«사용허가» w x i) ∨ («관리위탁» w x i) ∨ («대부» w x i)))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i) => ((«기간» w i) → («기간이하10년» w i)) }
+    act := fun w (x, i) => ((«기간» w i) → («기간이하□» (.period { years := 10 }) w i)) }
 
 --| 스마트농업 육성 및 지원에 관한 법률 · L014481.A22.P2 · 규범 N3 (permission)
 --| 병렬 2/2; 필요하다고 인정하는 경우 조건(목적달성필요 유사 개념) 명시
@@ -1333,9 +1334,9 @@ def A22.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, t) => («시도지사또는시장군수구청장» w x)
     --| 조건: 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, i, t) => ((«기간» w i) ∧ («기간이하10년» w i))
+    cond := fun w (x, i, t) => ((«기간» w i) ∧ («기간이하□» (.period { years := 10 }) w i))
     --| 행위: 갱신 (x 를 기간 y 에서 갱신함)
-    act := fun w (x, i, t) => (∃ e : Entity, ((«갱신/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간이하10년» w t))) }
+    act := fun w (x, i, t) => (∃ e : Entity, ((«갱신/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기간이하□» (.period { years := 10 }) w t))) }
 
 --| 스마트농업 육성 및 지원에 관한 법률 · L014481.A22.P3 · 규범 N4 (permission)
 --| 「공유재산 및 물품 관리법」 제13조 적용 배제

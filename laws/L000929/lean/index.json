@@ -3,16 +3,16 @@
   {
    "article": "L000929.A1",
    "human": {
-    "end": 94,
+    "end": 92,
     "file": "laws/L000929/lean/human.lean",
-    "start": 84
+    "start": 82
    },
    "name": "Lawlean.Sym.L000929.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 88,
+    "end": 86,
     "file": "laws/L000929/lean/pure.lean",
-    "start": 83
+    "start": 81
    }
   },
   {
@@ -21,16 +21,16 @@
     "implicit_exists": 2
    },
    "human": {
-    "end": 106,
+    "end": 104,
     "file": "laws/L000929/lean/human.lean",
-    "start": 96
+    "start": 94
    },
    "name": "Lawlean.Sym.L000929.A2.N1",
    "norm_id": "A2.N1",
    "pure": {
-    "end": 95,
+    "end": 93,
     "file": "laws/L000929/lean/pure.lean",
-    "start": 90
+    "start": 88
    }
   },
   {
@@ -39,16 +39,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 118,
+    "end": 116,
     "file": "laws/L000929/lean/human.lean",
-    "start": 108
+    "start": 106
    },
    "name": "Lawlean.Sym.L000929.A2.N2",
    "norm_id": "A2.N2",
    "pure": {
-    "end": 102,
+    "end": 100,
     "file": "laws/L000929/lean/pure.lean",
-    "start": 97
+    "start": 95
    }
   },
   {
@@ -57,16 +57,16 @@
     "implicit_exists": 2
    },
    "human": {
-    "end": 129,
+    "end": 127,
     "file": "laws/L000929/lean/human.lean",
-    "start": 120
+    "start": 118
    },
    "name": "Lawlean.Sym.L000929.A3.N1",
    "norm_id": "A3.N1",
    "pure": {
-    "end": 109,
+    "end": 107,
     "file": "laws/L000929/lean/pure.lean",
-    "start": 104
+    "start": 102
    }
   },
   {
@@ -76,31 +76,31 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 141,
+    "end": 139,
     "file": "laws/L000929/lean/human.lean",
-    "start": 131
+    "start": 129
    },
    "name": "Lawlean.Sym.L000929.A4.N1",
    "norm_id": "A4.N1",
    "pure": {
-    "end": 116,
+    "end": 114,
     "file": "laws/L000929/lean/pure.lean",
-    "start": 111
+    "start": 109
    }
   },
   {
    "article": "L000929.A4",
    "human": {
-    "end": 155,
+    "end": 153,
     "file": "laws/L000929/lean/human.lean",
-    "start": 143
+    "start": 141
    },
    "name": "Lawlean.Sym.L000929.A4.N2",
    "norm_id": "A4.N2",
    "pure": {
-    "end": 124,
+    "end": 122,
     "file": "laws/L000929/lean/pure.lean",
-    "start": 118
+    "start": 116
    }
   },
   {
@@ -109,16 +109,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 167,
+    "end": 165,
     "file": "laws/L000929/lean/human.lean",
-    "start": 157
+    "start": 155
    },
    "name": "Lawlean.Sym.L000929.A5.N1",
    "norm_id": "A5.N1",
    "pure": {
-    "end": 131,
+    "end": 129,
     "file": "laws/L000929/lean/pure.lean",
-    "start": 126
+    "start": 124
    }
   },
   {
@@ -127,16 +127,16 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 179,
+    "end": 177,
     "file": "laws/L000929/lean/human.lean",
-    "start": 169
+    "start": 167
    },
    "name": "Lawlean.Sym.L000929.A5.N2",
    "norm_id": "A5.N2",
    "pure": {
-    "end": 138,
+    "end": 136,
     "file": "laws/L000929/lean/pure.lean",
-    "start": 133
+    "start": 131
    }
   },
   {
@@ -146,16 +146,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 195,
+    "end": 193,
     "file": "laws/L000929/lean/human.lean",
-    "start": 181
+    "start": 179
    },
    "name": "Lawlean.Sym.L000929.A6.N1",
    "norm_id": "A6.N1",
    "pure": {
-    "end": 147,
+    "end": 145,
     "file": "laws/L000929/lean/pure.lean",
-    "start": 140
+    "start": 138
    }
   },
   {
@@ -165,32 +165,300 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 207,
+    "end": 205,
     "file": "laws/L000929/lean/human.lean",
-    "start": 197
+    "start": 195
    },
    "name": "Lawlean.Sym.L000929.A6.N2",
    "norm_id": "A6.N2",
    "pure": {
-    "end": 154,
+    "end": 152,
     "file": "laws/L000929/lean/pure.lean",
-    "start": 149
+    "start": 147
    }
   },
   {
    "article": "L000929.A6",
    "human": {
-    "end": 82,
+    "end": 80,
     "file": "laws/L000929/lean/human.lean",
-    "start": 80
+    "start": 78
    },
    "name": "Lawlean.Sym.L000929.관리전환조건",
    "pure": {
-    "end": 81,
+    "end": 79,
     "file": "laws/L000929/lean/pure.lean",
-    "start": 80
+    "start": 78
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "결정": {
+   "decl": "24 24",
+   "uses": []
+  },
+  "공여결정": {
+   "decl": "26 26",
+   "uses": [
+    "A2.N1 cond 92 102",
+    "A2.N2 cond 99 114"
+   ]
+  },
+  "공여기간중": {
+   "decl": "42 42",
+   "uses": [
+    "A3.N1 cond 106 125"
+   ]
+  },
+  "공여된재산": {
+   "decl": "40 40",
+   "uses": [
+    "A3.N1 cond 106 125"
+   ]
+  },
+  "공여조치": {
+   "decl": "36 36",
+   "uses": [
+    "A2.N2 act 100 116"
+   ]
+  },
+  "관리": {
+   "decl": "44 44",
+   "uses": [
+    "A3.N1 act 107 127"
+   ]
+  },
+  "관리권": {
+   "decl": "52 52",
+   "uses": [
+    "A4.N1 cond 113 137"
+   ]
+  },
+  "관리전환": {
+   "decl": "54 54",
+   "uses": [
+    "A4.N1 act 114 139",
+    "A4.N2 cond 120 149"
+   ]
+  },
+  "관리전환/1": {
+   "decl": "10 10",
+   "uses": [
+    "A6.N1 act 143 189",
+    "A6.N2 cond 151 203"
+   ]
+  },
+  "관리전환조건": {
+   "decl": "78 79",
+   "uses": []
+  },
+  "관리중": {
+   "decl": "72 72",
+   "uses": [
+    "A6.N1 cond 142 187"
+   ]
+  },
+  "국가": {
+   "decl": "18 18",
+   "uses": []
+  },
+  "국가재산": {
+   "decl": "46 46",
+   "uses": [
+    "A4.N1 cond 113 137"
+   ]
+  },
+  "국방부장관": {
+   "decl": "34 34",
+   "uses": [
+    "A2.N1 subject 91 100",
+    "A2.N2 subject 98 112",
+    "A3.N1 subject 105 123",
+    "A4.N1 act 114 139",
+    "A5.N1 act 129 165",
+    "A6.N1 subject 141 185",
+    "A6.N2 subject 150 201"
+   ]
+  },
+  "군사상필요": {
+   "uses": [
+    "A6.N1 exempt 144 191"
+   ]
+  },
+  "기간": {
+   "decl": "38 38",
+   "uses": [
+    "A3.N1 cond 106 125"
+   ]
+  },
+  "내용": {
+   "uses": [
+    "A2.N1 act 93 104"
+   ]
+  },
+  "대상": {
+   "uses": [
+    "A2.N2 act 100 116",
+    "A4.N1 cond 113 137",
+    "A4.N1 act 114 139",
+    "A6.N1 act 143 189",
+    "A6.N1 alt 145 193",
+    "A6.N2 cond 151 203"
+   ]
+  },
+  "대여": {
+   "decl": "58 58",
+   "uses": [
+    "A5.N1 act 129 165",
+    "A5.N2 cond 135 175"
+   ]
+  },
+  "무상": {
+   "decl": "56 56",
+   "uses": [
+    "A4.N2 act 121 151",
+    "A5.N2 act 136 177"
+   ]
+  },
+  "반환": {
+   "decl": "11 11",
+   "uses": [
+    "A6.N1 alt 145 193"
+   ]
+  },
+  "반환됨": {
+   "decl": "70 70",
+   "uses": []
+  },
+  "반환됨/1": {
+   "decl": "12 12",
+   "uses": [
+    "A6.N1 cond 142 187"
+   ]
+  },
+  "상대방": {
+   "uses": [
+    "A4.N1 act 114 139",
+    "A5.N1 act 129 165",
+    "A6.N1 act 143 189"
+   ]
+  },
+  "원관서": {
+   "decl": "74 74",
+   "uses": []
+  },
+  "원상회복": {
+   "decl": "66 66",
+   "uses": []
+  },
+  "재사용유보": {
+   "decl": "68 68",
+   "uses": [
+    "A6.N1 cond 142 187"
+   ]
+  },
+  "재산": {
+   "decl": "13 13",
+   "uses": [
+    "관리전환조건 - 79 80"
+   ]
+  },
+  "조건": {
+   "decl": "64 64",
+   "uses": []
+  },
+  "중앙관서장": {
+   "decl": "30 30",
+   "uses": []
+  },
+  "중앙관서장/2": {
+   "decl": "14 14",
+   "uses": [
+    "A4.N1 subject 112 135"
+   ]
+  },
+  "지방자치단체": {
+   "decl": "20 20",
+   "uses": []
+  },
+  "지방자치단체장": {
+   "decl": "62 62",
+   "uses": [
+    "A5.N1 subject 127 161"
+   ]
+  },
+  "지자체장": {
+   "decl": "32 32",
+   "uses": []
+  },
+  "지자체재산": {
+   "decl": "60 60",
+   "uses": [
+    "A5.N1 cond 128 163"
+   ]
+  },
+  "지체없이": {
+   "uses": [
+    "A4.N1 act 114 139",
+    "A5.N1 act 129 165"
+   ]
+  },
+  "책임": {
+   "decl": "76 76",
+   "uses": [
+    "A6.N2 act 152 205"
+   ]
+  },
+  "통보": {
+   "decl": "50 50",
+   "uses": [
+    "A2.N1 act 93 104",
+    "A4.N1 cond 113 137",
+    "A5.N1 cond 128 163"
+   ]
+  },
+  "통보받음": {
+   "decl": "48 48",
+   "uses": [
+    "A4.N1 cond 113 137",
+    "A5.N1 cond 128 163"
+   ]
+  },
+  "통보사실": {
+   "decl": "28 28",
+   "uses": []
+  },
+  "특례규정목적": {
+   "decl": "22 22",
+   "uses": [
+    "A1.N1 act 86 92"
+   ]
+  },
+  "행위자": {
+   "uses": [
+    "A2.N1 act 93 104",
+    "A2.N2 act 100 116",
+    "A4.N1 act 114 139",
+    "A5.N1 cond 128 163",
+    "A5.N1 act 129 165",
+    "A5.N2 cond 135 175",
+    "A6.N1 act 143 189",
+    "A6.N1 alt 145 193",
+    "A6.N2 cond 151 203"
+   ]
+  },
+  "협의": {
+   "decl": "15 15",
+   "uses": [
+    "A2.N2 act 100 116"
+   ]
+  },
+  "협의/2": {
+   "decl": "16 16",
+   "uses": [
+    "A6.N1 exempt 144 191"
+   ]
+  }
+ }
 }

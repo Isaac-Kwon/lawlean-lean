@@ -1183,6 +1183,7 @@ def A26 : SanctionB :=
     --| 부과 요건: 요청불이행 (사건 k 에서 x 가 제11조제2항 요청에 따르지 아니함), 소방청장등요청 (사건 k 가 소방청장등의 제11조제2항 요청)
     trigger := fun w x => (∀ x k : Entity, (((«요청불이행» w x k) ∧ («소방청장등요청» w k)) → True))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L014566

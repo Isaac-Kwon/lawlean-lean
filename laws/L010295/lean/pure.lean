@@ -25,8 +25,6 @@ opaque Seolchigigwan : World → Entity → Prop
 
 opaque Jeonmundaehak : World → Entity → Prop
 
-opaque Sueopyeonhan3nyeoneuroboda : World → Entity → Entity → Prop
-
 opaque Jeongongsimhwagwajeong : World → Entity → Prop
 
 opaque Gyesokgyoyuk : World → Entity → Prop

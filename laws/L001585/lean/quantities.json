@@ -1,0 +1,610 @@
+{
+ "counts": {
+  "ordinal": 18,
+  "typed": 22,
+  "typed_denotes": 3,
+  "typed_generic": 15,
+  "typed_span": 4,
+  "unparsed": 8
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기간10일이내",
+   "owner": "A10.N1",
+   "src": "L001585.A10.P1",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기간20일이내",
+   "owner": "A10.N2",
+   "src": "L001585.A10.P2",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 20,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A11.N2",
+   "src": "L001585.A11.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "14일경과",
+   "owner": "A17.N1",
+   "src": "L001585.A17.P1",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "days": 14,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A28.N1",
+   "src": "L001585.A28.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "undeclared",
+   "name": "제3자소유권반환청구정당",
+   "owner": "A28.N3",
+   "src": "L001585.A28.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "ot",
+   "name": "체납발생후1년경과국세합계2억이상",
+   "owner": "A30.N1",
+   "reason": "digits not understood: '2'",
+   "src": "L001585.A30.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "압류경과3개월국세미확정",
+   "owner": "A31.N5",
+   "src": "L001585.A31.P4",
+   "status": "typed",
+   "stem": "압류경과□국세미확정",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자권리",
+   "owner": "A33.N1",
+   "src": "L001585.A33",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A35.N3",
+   "src": "L001585.A35.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A35.N3",
+   "src": "L001585.A35.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항적용",
+   "owner": "A37.N2",
+   "src": "L001585.A37.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001585.A37.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "통지일로부터10일이내",
+   "owner": "A40.N2",
+   "src": "L001585.A40.P2",
+   "status": "typed",
+   "stem": "통지일로부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3채무자",
+   "owner": "A43.N2",
+   "src": "L001585.A43.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제56조의2제1항구분자",
+   "owner": "A43.N3",
+   "src": "L001585.A43.P3",
+   "status": "typed",
+   "stem": "□구분자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001585.A56_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제56조의3제1항각호구분자",
+   "owner": "A43.N4",
+   "src": "L001585.A43.P3",
+   "status": "typed",
+   "stem": "□각호구분자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001585.A56_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제56조의3제1항구분자",
+   "owner": "A43.N4",
+   "src": "L001585.A43.P3",
+   "status": "typed",
+   "stem": "□구분자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001585.A56_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자점유",
+   "owner": "A48.N3",
+   "src": "L001585.A48.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3채무자",
+   "owner": "A51.N1",
+   "src": "L001585.A51.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3채무자있음",
+   "owner": "A55.N3",
+   "src": "L001585.A55.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3채무자",
+   "owner": "A55.N3",
+   "src": "L001585.A55.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3채무자있음",
+   "owner": "A55.N3",
+   "src": "L001585.A55.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "가상자산보관제3자",
+   "owner": "A55.N4",
+   "src": "L001585.A55.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "가상자산보관제3자",
+   "owner": "A55.N5",
+   "src": "L001585.A55.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제52조제3항·제4항",
+   "owner": "A55.N7",
+   "src": "L001585.A55.P5",
+   "status": "typed",
+   "stem": "□·□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001585.A52.P3"
+    },
+    {
+     "t": "ref",
+     "uid": "L001585.A52.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자재산",
+   "owner": "A57.N1",
+   "src": "L001585.A57.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항참가압류",
+   "owner": "A61.N2",
+   "src": "L001585.A61.P2",
+   "status": "typed",
+   "stem": "□참가압류",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001585.A61.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3채무자",
+   "owner": "A61.N2",
+   "src": "L001585.A61.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제3자보관",
+   "owner": "A62.N4",
+   "src": "L001585.A62.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년",
+   "owner": "A64.N1",
+   "src": "L001585.A64.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제31조제2항압류",
+   "owner": "A66.N4",
+   "src": "L001585.A66.P4",
+   "status": "typed",
+   "stem": "□압류",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001585.A31.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제67조제2호해당",
+   "owner": "A66.N5",
+   "src": "L001585.A66.P5",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001585.A67.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "추산가격1천만원미만",
+   "owner": "A67.N1",
+   "src": "L001585.A67",
+   "status": "typed",
+   "stem": "추산가격□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 10000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "공매1년5회미매각",
+   "owner": "A67.N1",
+   "src": "L001585.A67",
+   "status": "typed",
+   "stem": "공매□미매각",
+   "values": [
+    {
+     "n": 5,
+     "per": {
+      "t": "period",
+      "years": 1
+     },
+     "t": "freq"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "사실경과2년",
+   "owner": "A81.N1",
+   "src": "L001585.A81",
+   "status": "typed",
+   "stem": "사실경과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "사실경과2년",
+   "owner": "A81.N2",
+   "src": "L001585.A81",
+   "status": "typed",
+   "stem": "사실경과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "사유86조2호3호",
+   "owner": "A83.N1",
+   "reason": "digits not understood: '3'",
+   "src": "L001585.A83.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "차순위매수신청자수2이상",
+   "owner": "A83.N2",
+   "reason": "digits not understood: '2'",
+   "src": "L001585.A83.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "차순위매수신청자수2이상",
+   "owner": "A83.N3",
+   "reason": "digits not understood: '2'",
+   "src": "L001585.A83.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "최고액매수신청인수2이상",
+   "owner": "A83.N3",
+   "reason": "digits not understood: '2'",
+   "src": "L001585.A83.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "사유86조2호3호",
+   "owner": "A83.N4",
+   "reason": "digits not understood: '3'",
+   "src": "L001585.A83.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기한3일이내",
+   "owner": "A83.N4",
+   "src": "L001585.A83.P3",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "사유84조1항",
+   "owner": "A83.N4",
+   "src": "L001585.A83.P3",
+   "status": "typed",
+   "stem": "사유□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001585.A84.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일",
+   "owner": "A84.N2",
+   "src": "L001585.A84.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "7일",
+   "owner": "A84.N5",
+   "src": "L001585.A84.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "N1소멸담보물권",
+   "owner": "A92.N2",
+   "reason": "digits not understood: '1'",
+   "src": "L001585.A92.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "N1소멸담보물권",
+   "owner": "A92.N3",
+   "reason": "digits not understood: '1'",
+   "src": "L001585.A92.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3채무자",
+   "owner": "A95.N1",
+   "src": "L001585.A95.P1",
+   "status": "ordinal"
+  }
+ ]
+}

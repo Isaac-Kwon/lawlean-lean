@@ -94,8 +94,6 @@ opaque Jijeongjuche : World → Entity → Entity → Prop
 
 opaque Sanrimcheongjang : World → Entity → Prop
 
-opaque Je6jochamjo : World → Entity → Prop
-
 opaque Beopryul : World → Entity → Prop
 
 opaque Useonjeokyong : World → Entity → Entity → Prop
@@ -702,14 +700,16 @@ def A17.P1 : SanctionB :=
     subject := fun w x => (Haeksimguyeokheoyongdoejianneunhaengwi w x)
     trigger := fun w x => (Wiban w x)
     capOk := fun w x m => (True → m ≤ 70000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 def A17.P2 : SanctionB :=
   { src := "L009588.A17.P2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (Wanchungguyeokheoyongdoejianneunhaengwi w x)
     trigger := fun w x => (Wiban w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 def A13.P2 : Deeming :=
   { src := "L009588"

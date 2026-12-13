@@ -7,18 +7,9 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001725
 open Lawlean Lawlean.Sym
 
-opaque «100만원» : World → Entity → Prop
 opaque «10월첫째수요일에실시» : World → Entity → Prop
-opaque «24시간» : World → Entity → Prop
-opaque «2개이상당적» : World → Entity → Prop
-opaque «2배수» : World → Entity → Prop
-opaque «30일이내» : World → Entity → Prop
-opaque «3월1일부터8월31일까지실시사유확정» : World → Entity → Prop
-opaque «3월1일이후실시사유확정» : World → Entity → Entity → Prop
 opaque «4월첫째수요일» : World → Entity → Prop
 opaque «4월첫째수요일에실시» : World → Entity → Prop
-opaque «50일전이전» : World → Entity → Prop
-opaque «8인» : World → Entity → Prop
 opaque «가산» : World → Entity → Entity → Prop
 opaque «가장나중접수» : World → Entity → Prop
 opaque «각급선거방송토론위원회» : World → Entity → Prop
@@ -26,7 +17,6 @@ opaque «각호기준» : World → Entity → Prop
 opaque «감시/1» : World → Entity → Prop
 opaque «강제집행» : World → Entity → Prop
 opaque «갖춤/1» : World → Entity → Prop
-opaque «같은정당추천2인이상» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «개체» : World → Entity → Prop
 opaque «개최/3» : World → Entity → Entity → Entity → Prop
@@ -64,7 +54,6 @@ opaque «계상» : World → Entity → Prop
 opaque «고등법원제소/1» : World → Entity → Prop
 opaque «고발/2» : World → Entity → Entity → Prop
 opaque «고용주» : World → Entity → Prop
-opaque «고지받은날후10일이내/1» : World → Entity → Prop
 opaque «고지벽보표지첩부게시» : World → Entity → Prop
 opaque «공개장소배부» : World → Entity → Prop
 opaque «공개장소연설» : World → Entity → Prop
@@ -169,8 +158,6 @@ opaque «기재» : World → Entity → Entity → Prop
 opaque «기표/1» : World → Entity → Prop
 opaque «기표소입장/1» : World → Entity → Prop
 opaque «기표은폐봉함/1» : World → Entity → Prop
-opaque «기한12시간이내» : World → Entity → Prop
-opaque «기한14일» : World → Entity → Prop
 opaque «기호표시» : World → Entity → Entity → Prop
 opaque «나이18이상» : World → Entity → Prop
 opaque «날인/1» : World → Entity → Prop
@@ -228,8 +215,6 @@ opaque «따르다» : World → Entity → Entity → Prop
 opaque «마련» : World → Entity → Entity → Prop
 opaque «말» : World → Entity → Prop
 opaque «말소» : World → Entity → Entity → Prop
-opaque «매년1회실시» : World → Entity → Prop
-opaque «매년2회실시» : World → Entity → Prop
 opaque «매수죄범» : World → Entity → Prop
 opaque «명단대조/1» : World → Entity → Prop
 opaque «명부삭제/1» : World → Entity → Prop
@@ -290,8 +275,6 @@ opaque «보고사항» : World → Entity → Prop
 opaque «보관/1» : World → Entity → Prop
 opaque «보관/3» : World → Entity → Entity → Entity → Prop
 opaque «보궐선거실시사유확정/1» : World → Entity → Prop
-opaque «보도공표있음을안날후10일이내» : World → Entity → Prop
-opaque «보도있음을안날후10일이내» : World → Entity → Prop
 opaque «보상» : World → Entity → Prop
 opaque «보완기한경과» : World → Entity → Entity → Prop
 opaque «보호조치/1» : World → Entity → Prop
@@ -375,15 +358,9 @@ opaque «선거유형» : World → Entity → Prop
 opaque «선거일/1» : World → Entity → Prop
 opaque «선거일공고/3» : World → Entity → Entity → Entity → Prop
 opaque «선거일전/1» : World → Entity → Prop
-opaque «선거일전10일이후» : World → Entity → Prop
-opaque «선거일전120일내» : World → Entity → Entity → Prop
-opaque «선거일전30일부터선거일까지» : World → Entity → Prop
-opaque «선거일전90일부터» : World → Entity → Prop
-opaque «선거일전90일이후/1» : World → Entity → Prop
 opaque «선거일전일까지» : World → Entity → Prop
 opaque «선거일현재/1» : World → Entity → Prop
 opaque «선거일후/1» : World → Entity → Prop
-opaque «선거일후30일이내/1» : World → Entity → Prop
 opaque «선거일후6시» : World → Entity → Prop
 opaque «선거일후기간/1» : World → Entity → Prop
 opaque «선거참여» : World → Entity → Prop
@@ -469,7 +446,6 @@ opaque «업무수행필요» : World → Entity → Prop
 opaque «업무수행필요인정» : World → Entity → Prop
 opaque «여권발급» : World → Entity → Prop
 opaque «여권번호누락/1» : World → Entity → Prop
-opaque «연1회» : World → Entity → Prop
 opaque «연설» : World → Entity → Prop
 opaque «연설모습» : World → Entity → Prop
 opaque «연설요지» : World → Entity → Prop
@@ -536,7 +512,6 @@ opaque «인구행정구역지세교통고려» : World → Entity → Prop
 opaque «인쇄업자» : World → Entity → Prop
 opaque «인수» : World → Entity → Entity → Prop
 opaque «인용결정/1» : World → Entity → Prop
-opaque «인원10명이내» : World → Entity → Prop
 opaque «인접» : World → Entity → Prop
 opaque «인정» : World → Entity → Entity → Prop
 opaque «인지» : World → Entity → Prop
@@ -564,7 +539,6 @@ opaque «재선거일공고/3» : World → Entity → Entity → Entity → Pro
 opaque «재외선거인등록신청/1» : World → Entity → Prop
 opaque «재외선거인등재/1» : World → Entity → Prop
 opaque «재외투표기간/1» : World → Entity → Prop
-opaque «재외투표기간개시전2일까지» : World → Entity → Prop
 opaque «재외투표기간경과» : World → Entity → Prop
 opaque «재외투표기간중/1» : World → Entity → Prop
 opaque «재외투표소투표참관인선정» : World → Entity → Prop
@@ -583,7 +557,6 @@ opaque «전과기록조회/4» : World → Entity → Entity → Entity → Ent
 opaque «전과기록증명서류» : World → Entity → Prop
 opaque «전과기록진위회보» : World → Entity → Entity → Entity → Prop
 opaque «전과기록회보/4» : World → Entity → Entity → Entity → Entity → Prop
-opaque «전년도9월1일부터2월말일까지실시사유확정» : World → Entity → Prop
 opaque «전산전송/1» : World → Entity → Prop
 opaque «전산조직송부받음» : World → Entity → Prop
 opaque «전자우편계정개설/1» : World → Entity → Prop
@@ -612,10 +585,6 @@ opaque «정정/1» : World → Entity → Prop
 opaque «정정보도문게재명령/3» : World → Entity → Entity → Entity → Prop
 opaque «정책선거촉진활동» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Entity → Prop
-opaque «제26조제2항» : World → Entity → Prop
-opaque «제2호후단경우» : World → Entity → Prop
-opaque «제6항경우» : World → Entity → Prop
-opaque «제8조의2제2항» : World → Entity → Prop
 opaque «제9항1호4호기관장» : World → Entity → Prop
 opaque «제공/3» : World → Entity → Entity → Entity → Prop
 opaque «제시» : World → Entity → Prop
@@ -686,9 +655,7 @@ opaque «집행/2» : World → Entity → Entity → Prop
 opaque «집회장소제공/3» : World → Entity → Entity → Entity → Prop
 opaque «징수위탁/1» : World → Entity → Prop
 opaque «징수위탁됨» : World → Entity → Prop
-opaque «징역1년이상» : World → Entity → Prop
 opaque «참관거부/1» : World → Entity → Prop
-opaque «참관인수당10만원» : World → Entity → Prop
 opaque «창당개편대회개최/1» : World → Entity → Prop
 opaque «책임위원날인/1» : World → Entity → Prop
 opaque «처리» : World → Entity → Prop
@@ -795,7 +762,6 @@ opaque «후보자가되고자하는자또는정당» : World → Entity → Pro
 opaque «후보자가족/1» : World → Entity → Prop
 opaque «후보자등록/2» : World → Entity → Entity → Prop
 opaque «후보자등록기간» : World → Entity → Prop
-opaque «후보자등록기간개시일전5일» : World → Entity → Prop
 opaque «후보자등록무효사건» : World → Entity → Entity → Prop
 opaque «후보자등록사건» : World → Entity → Prop
 opaque «후보자등록신청/1» : World → Entity → Prop
@@ -808,6 +774,80 @@ opaque «후보자위선거운동자» : World → Entity → Prop
 opaque «후보자추천» : World → Entity → Entity → Prop
 opaque «후보자추천/1» : World → Entity → Prop
 opaque «휴대용확성장치» : World → Entity → Prop
+
+opaque «□_징역형선고대상범죄» : Quantity.Value → World → Entity → Prop
+opaque «□□이익» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□단체» : Quantity.Value → World → Entity → Prop
+opaque «□당적» : Quantity.Value → World → Entity → Prop
+opaque «□부터□실시사유확정» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□실시» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□이후실시사유확정» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□전이전» : Quantity.Value → World → Entity → Prop
+opaque «□절차진행» : Quantity.Value → World → Entity → Prop
+opaque «□출석» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□후단경우» : Quantity.Value → World → Entity → Prop
+opaque «같은정당추천□» : Quantity.Value → World → Entity → Prop
+opaque «개시일전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «개최일전□» : Quantity.Value → World → Entity → Prop
+opaque «개표소□설치» : Quantity.Value → World → Entity → Prop
+opaque «경과□» : Quantity.Value → World → Entity → Prop
+opaque «고지받은날후□» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간만료전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «당선인결정일부터□» : Quantity.Value → World → Entity → Prop
+opaque «동시선거□» : Quantity.Value → World → Entity → Prop
+opaque «동일정당추천□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «매회□» : Quantity.Value → World → Entity → Prop
+opaque «보도공표있음을안날후□» : Quantity.Value → World → Entity → Prop
+opaque «보도있음을안날후□» : Quantity.Value → World → Entity → Prop
+opaque «선거권자총수□득표» : Quantity.Value → World → Entity → Prop
+opaque «선거기간개시이후선거일전□» : Quantity.Value → World → Entity → Prop
+opaque «선거기간개시일전□» : Quantity.Value → World → Entity → Prop
+opaque «선거인명부작성기준일전□» : Quantity.Value → World → Entity → Prop
+opaque «선거일전□» : Quantity.Value → World → Entity → Prop
+opaque «선거일전□/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «선거일전□부터» : Quantity.Value → World → Entity → Prop
+opaque «선거일전□부터선거일까지» : Quantity.Value → World → Entity → Prop
+opaque «선거일전□부터후보자등록신청개시일전일까지» : Quantity.Value → World → Entity → Prop
+opaque «선거일전□이후» : Quantity.Value → World → Entity → Prop
+opaque «선거일전□이후/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «선거일전□현재최종주소지등록기준지» : Quantity.Value → World → Entity → Prop
+opaque «선거일후□» : Quantity.Value → World → Entity → Prop
+opaque «선거일후□이경과» : Quantity.Value → World → Entity → Prop
+opaque «소속지역구의원□» : Quantity.Value → World → Entity → Prop
+opaque «소제기기한□» : Quantity.Value → World → Entity → Prop
+opaque «송부기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «신고가능선거일전□» : Quantity.Value → World → Entity → Prop
+opaque «위원임기□» : Quantity.Value → World → Entity → Prop
+opaque «인원□» : Quantity.Value → World → Entity → Prop
+opaque «인원□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «임기만료□» : Quantity.Value → World → Entity → Prop
+opaque «재외투표기간개시전□» : Quantity.Value → World → Entity → Prop
+opaque «재적위원□찬성» : Quantity.Value → World → Entity → Prop
+opaque «전년도□부터□실시사유확정» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «제소기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «지역구시도의원정수□» : Quantity.Value → World → Entity → Prop
+opaque «직전선거득표□» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
+opaque «징역□벌금» : Quantity.Value → World → Entity → Prop
+opaque «징역형또는벌금형□선고» : Quantity.Value → World → Entity → Entity → Prop
+opaque «참가인원□» : Quantity.Value → World → Entity → Prop
+opaque «참관인수당□» : Quantity.Value → World → Entity → Prop
+opaque «최고득표□» : Quantity.Value → World → Entity → Prop
+opaque «투표중사퇴□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «해산명령횟수□» : Quantity.Value → World → Entity → Prop
+opaque «후보자□» : Quantity.Value → World → Entity → Prop
+opaque «후보자등록기간개시일전□» : Quantity.Value → World → Entity → Prop
+opaque «후보자등록마감시각후보자□» : Quantity.Value → World → Entity → Prop
+
+opaque «방송광고판매대행5조» : World → Entity → Prop
 
 opaque «선거공정» : World → Entity → Prop
 
@@ -931,8 +971,6 @@ opaque «방송보도» : World → Entity → Prop
 
 opaque «피해» : World → Entity → Entity → Prop
 
-opaque «경과30일» : World → Entity → Prop
-
 opaque «협의» : World → Entity → Entity → Prop
 
 opaque «청구받음» : World → Entity → Entity → Prop
@@ -978,8 +1016,6 @@ opaque «선거보도» : World → Entity → Prop
 opaque «공정성유지» : World → Entity → Entity → Prop
 
 opaque «위원구성» : World → Entity → Entity → Prop
-
-opaque «임기3년» : World → Entity → Prop
 
 opaque «상임위원» : World → Entity → Prop
 
@@ -1040,8 +1076,6 @@ def «구성운영세칙위임».delegated : Delegated Unit :=
   { src := "L001725.A8_7.P10", instrument := "중앙선거관리위원회규칙", what := "각급선거방송토론위원회의 구성·운영, 위원·상임위원 대우, 사무국 조직·직무범위 등 필요 사항" }
 
 opaque «선거여론조사심의위원회구성» : World → Entity → Prop
-
-opaque «위원임기3년» : World → Entity → Prop
 
 opaque «상임위원지명» : World → Entity → Entity → Prop
 
@@ -1207,8 +1241,6 @@ def «공정선거지원단구성방법규칙정함».delegated : Delegated Unit
 
 opaque «사이버공정선거지원단» : World → Entity → Prop
 
-opaque «인원5인이상10인이하» : World → Entity → Prop
-
 opaque «중립공정자» : World → Entity → Prop
 
 opaque «취소» : World → Entity → Prop
@@ -1291,8 +1323,6 @@ opaque «주민등록표계속등재» : World → Entity → Entity → Prop
 
 opaque «외국인등록대장등재» : World → Entity → Entity → Prop
 
-opaque «영주체류자격취득후3년경과» : World → Entity → Prop
-
 opaque «국회의원지역선거구» : World → Entity → Entity → Prop
 
 opaque «피선거권» : World → Entity → Prop
@@ -1316,8 +1346,6 @@ opaque «선거인명부작성기준일» : World → Entity → Prop
 opaque «연령이상» : World → Entity → Entity → Prop
 
 opaque «거주기간이상» : World → Entity → Entity → Entity → Prop
-
-opaque «제28조구역변경» : World → Entity → Prop
 
 opaque «설치폐지분할합병» : World → Entity → Prop
 
@@ -1353,8 +1381,6 @@ opaque «통모지출» : World → Entity → Entity → Prop
 
 opaque «후보자친족» : World → Entity → Prop
 
-opaque «징역300만원이상벌금» : World → Entity → Prop
-
 opaque «금고» : World → Entity → Prop
 
 opaque «피선거권없음» : World → Entity → Prop
@@ -1378,10 +1404,6 @@ opaque «징역형집행면제» : World → Entity → Entity → Prop
 opaque «경과기간» : World → Entity → Entity → Entity → Prop
 
 opaque «선거범죄벌금선고확정» : World → Entity → Entity → Prop
-
-opaque «제230조6항죄» : World → Entity → Entity → Prop
-
-opaque «10년경과아님» : World → Entity → Entity → Prop
 
 opaque «비례대표시도의원» : World → Entity → Prop
 
@@ -1428,8 +1450,6 @@ opaque «비례대표정수» : World → Entity → Prop
 opaque «단수로본다» : World → Entity → Prop
 
 opaque «비례정수3인최소» : World → Entity → Prop
-
-opaque «지방자치법10조2항통합» : World → Entity → Entity → Prop
 
 opaque «자치구의회정수» : World → Entity → Prop
 
@@ -1485,16 +1505,6 @@ opaque «사무» : World → Entity → Prop
 
 opaque «운영등사항» : World → Entity → Prop
 
-opaque «기간18개월» : World → Entity → Prop
-
-opaque «기간13개월» : World → Entity → Prop
-
-opaque «기간30일» : World → Entity → Prop
-
-opaque «기간10일» : World → Entity → Prop
-
-opaque «기간1년» : World → Entity → Prop
-
 opaque «명예직» : World → Entity → Prop
 
 opaque «일비여비실비» : World → Entity → Prop
@@ -1508,8 +1518,6 @@ opaque «선거구법률안» : World → Entity → Prop
 opaque «선거구법률안포함법률안» : World → Entity → Prop
 
 opaque «획정기준위반» : World → Entity → Entity → Prop
-
-opaque «재적위원3분의2찬성» : World → Entity → Prop
 
 opaque «재제출요구» : World → Entity → Entity → Prop
 
@@ -1562,8 +1570,6 @@ opaque «노력» : World → Entity → Entity → Prop
 opaque «명칭구역별표» : World → Entity → Entity → Prop
 
 opaque «조건» : World → Entity → Entity → Prop
-
-opaque «지역구시도의원정수1명» : World → Entity → Prop
 
 opaque «시도의원지역구명칭관할구역별표2» : World → Entity → Prop
 
@@ -1745,8 +1751,6 @@ opaque «재선거일공고» : World → Entity → Entity → Prop
 
 opaque «선거일후보» : World → Entity → Prop
 
-opaque «제34조제2항준용» : World → Entity → Prop
-
 opaque «연기선거» : World → Entity → Prop
 
 opaque «재투표실시» : World → Entity → Entity → Prop
@@ -1764,8 +1768,6 @@ opaque «거소투표신고» : World → Entity → Entity → Prop
 opaque «선상투표신고» : World → Entity → Entity → Prop
 
 opaque «선거인명부등재자격» : World → Entity → Prop
-
-opaque «제4항해당» : World → Entity → Entity → Prop
 
 opaque «외국인선거권제외» : World → Entity → Prop
 
@@ -1804,8 +1806,6 @@ opaque «등록장애인» : World → Entity → Prop
 opaque «안내문» : World → Entity → Prop
 
 opaque «거소투표신고서» : World → Entity → Prop
-
-opaque «선거인명부작성기준일전10일» : World → Entity → Prop
 
 opaque «신고사항적시» : World → Entity → Entity → Prop
 
@@ -1995,8 +1995,6 @@ opaque «제공간주» : World → Entity → Entity → Prop
 
 opaque «지시권유요구알선» : World → Entity → Entity → Entity → Prop
 
-opaque «제1항행위» : World → Entity → Entity → Prop
-
 opaque «무소속추천» : World → Entity → Entity → Prop
 
 opaque «관할선거구주민등록선거권자» : World → Entity → Prop
@@ -2054,8 +2052,6 @@ opaque «전과기록열람» : World → Entity → Entity → Prop
 opaque «서류공개» : World → Entity → Entity → Prop
 
 opaque «선거일이후» : World → Entity → Prop
-
-opaque «선거기간개시일전150일» : World → Entity → Prop
 
 opaque «등록된후보자» : World → Entity → Entity → Prop
 
@@ -2372,8 +2368,6 @@ opaque «중앙당시도당대표자» : World → Entity → Prop
 
 opaque «정당선거사무소소장» : World → Entity → Prop
 
-opaque «선거일후30일이경과» : World → Entity → Prop
-
 opaque «선거사무원두기» : World → Entity → Entity → Prop
 
 opaque «예비후보자선거사무원» : World → Entity → Entity → Prop
@@ -2516,8 +2510,6 @@ def «규격금액범위내».delegated : Delegated Unit :=
 
 opaque «신문광고인증서» : World → Entity → Prop
 
-opaque «선거기간개시이후선거일전2일까지» : World → Entity → Prop
-
 opaque «신문광고가능사항» : World → Entity → Prop
 
 opaque «일간신문» : World → Entity → Prop
@@ -2527,8 +2519,6 @@ opaque «신문광고회수» : World → Entity → Entity → Entity → Prop
 opaque «광고회수상한» : World → Entity → Entity → Prop
 
 opaque «인구초과추가회수» : World → Entity → Entity → Prop
-
-opaque «동일정당추천2인이상» : World → Entity → Entity → Prop
 
 opaque «광고분담약정» : World → Entity → Entity → Prop
 
@@ -2575,10 +2565,6 @@ opaque «광고비용청구» : World → Entity → Entity → Prop
 opaque «방송광고분» : World → Entity → Prop
 
 opaque «방송망동시이용» : World → Entity → Prop
-
-opaque «방송법73조2항» : World → Entity → Prop
-
-opaque «방송광고판매대행5조» : World → Entity → Prop
 
 opaque «합유» : World → Entity → Prop
 
@@ -2652,8 +2638,6 @@ opaque «중계방송준용» : World → Entity → Prop
 
 opaque «경력방송실시» : World → Entity → Entity → Prop
 
-opaque «매회2분이내» : World → Entity → Prop
-
 opaque «방송횟수상한» : World → Entity → Entity → Prop
 
 opaque «공평방송» : World → Entity → Entity → Prop
@@ -2722,8 +2706,6 @@ opaque «초청대상» : World → Entity → Entity → Prop
 
 opaque «대담토론회» : World → Entity → Prop
 
-opaque «선거일전60일이후» : World → Entity → Prop
-
 opaque «선거기간개시일전일까지» : World → Entity → Prop
 
 opaque «방송» : World → Entity → Entity → Prop
@@ -2750,10 +2732,6 @@ opaque «선거방송토론위원회공영지상파» : World → Entity → Pro
 
 opaque «정책토론회준용» : World → Entity → Prop
 
-opaque «5인이상소속의원정당» : World → Entity → Prop
-
-opaque «직전선거득표3퍼센트이상정당» : World → Entity → Prop
-
 opaque «선거에참여하지않음공표정당» : World → Entity → Prop
 
 opaque «계약» : World → Entity → Prop
@@ -2774,15 +2752,11 @@ opaque «비용분담약정» : World → Entity → Entity → Prop
 
 opaque «분담내역명시» : World → Entity → Entity → Prop
 
-opaque «제1항경우» : World → Entity → Prop
-
 opaque «광고표시방법» : World → Entity → Prop
 def «광고표시방법».delegated : Delegated Unit :=
   { src := "L001725.A82_7.P6", instrument := "중앙선거관리위원회규칙", what := "광고근거 표시방법 그 밖에 필요한 사항" }
 
 opaque «딥페이크영상등» : World → Entity → Prop
-
-opaque «선거일전90일이후» : World → Entity → Entity → Prop
 
 opaque «제작편집유포상영게시» : World → Entity → Entity → Prop
 
@@ -2869,8 +2843,6 @@ opaque «선거사무소설치후보자» : World → Entity → Prop
 opaque «후원회» : World → Entity → Prop
 
 opaque «정당후보자기관» : World → Entity → Prop
-
-opaque «선거일전180일이후» : World → Entity → Entity → Prop
 
 opaque «선거구민대상영향행위» : World → Entity → Prop
 
@@ -3022,8 +2994,6 @@ opaque «가족관계회사» : World → Entity → Prop
 
 opaque «이익수수» : World → Entity → Entity → Prop
 
-opaque «제1항제2항이익» : World → Entity → Prop
-
 opaque «선거운동방송» : World → Entity → Entity → Prop
 
 opaque «방송시설이용» : World → Entity → Entity → Prop
@@ -3067,8 +3037,6 @@ opaque «주민자치위원회» : World → Entity → Prop
 opaque «회의모임개최» : World → Entity → Entity → Prop
 
 opaque «향우회종친회동창회단합대회야유회» : World → Entity → Prop
-
-opaque «참가인원25명초과» : World → Entity → Prop
 
 opaque «반상회» : World → Entity → Prop
 
@@ -3148,13 +3116,9 @@ opaque «요청서송부» : World → Entity → Entity → Entity → Prop
 
 opaque «요청서기재사항» : World → Entity → Entity → Prop
 
-opaque «가상번호총수30배이하» : World → Entity → Entity → Prop
-
 opaque «휴대전화가상번호» : World → Entity → Prop
 
 opaque «이동통신사업자» : World → Entity → Prop
-
-opaque «제87조제1항단체» : World → Entity → Prop
 
 opaque «비교평가» : World → Entity → Entity → Entity → Prop
 
@@ -3344,8 +3308,6 @@ opaque «선거일후잔무비용» : World → Entity → Prop
 
 opaque «여론조사비용» : World → Entity → Prop
 
-opaque «예비후보등록개시이후선거일까지4회초과여론조사» : World → Entity → Prop
-
 opaque «전신료» : World → Entity → Prop
 
 opaque «연설원» : World → Entity → Prop
@@ -3357,8 +3319,6 @@ opaque «사무소» : World → Entity → Prop
 opaque «다과류음식물» : World → Entity → Prop
 
 opaque «예비후보자등록신청개시일» : World → Entity → Prop
-
-opaque «제112조제2항기부아님» : World → Entity → Prop
 
 opaque «보험료» : World → Entity → Entity → Prop
 
@@ -3439,8 +3399,6 @@ opaque «참관인수당식비» : World → Entity → Prop
 opaque «개표참관인수당식비» : World → Entity → Prop
 
 opaque «개표참관인» : World → Entity → Prop
-
-opaque «6시간이상출석» : World → Entity → Prop
 
 opaque «참관인» : World → Entity → Prop
 
@@ -3600,8 +3558,6 @@ opaque «우편투표» : World → Entity → Prop
 
 opaque «1표행사» : World → Entity → Entity → Prop
 
-opaque «지역구비례대표선거별1표» : World → Entity → Prop
-
 opaque «선거인추정표시» : World → Entity → Entity → Prop
 
 opaque «표시행위» : World → Entity → Entity → Prop
@@ -3721,10 +3677,6 @@ opaque «추천후보자» : World → Entity → Entity → Prop
 opaque «게재순위» : World → Entity → Entity → Prop
 
 opaque «전국통일기호우선» : World → Entity → Prop
-
-opaque «소속지역구의원5명이상» : World → Entity → Prop
-
-opaque «직전선거득표3퍼센트이상» : World → Entity → Prop
 
 opaque «다수의석» : World → Entity → Entity → Prop
 
@@ -4004,8 +3956,6 @@ opaque «동행거부» : World → Entity → Entity → Prop
 
 opaque «사전투표함직접인계» : World → Entity → Entity → Entity → Entity → Prop
 
-opaque «제170조송부준용» : World → Entity → Prop
-
 opaque «투표용지비교부사유» : World → Entity → Prop
 
 opaque «투표소출입준용» : World → Entity → Prop
@@ -4157,8 +4107,6 @@ opaque «인계» : World → Entity → Entity → Entity → Prop
 opaque «구시군선관위행함» : World → Entity → Prop
 
 opaque «개표소위원배치» : World → Entity → Entity → Prop
-
-opaque «개표소2개이상설치» : World → Entity → Prop
 
 opaque «개표관리의결사항» : World → Entity → Entity → Prop
 
@@ -4380,10 +4328,6 @@ opaque «국회의장통지» : World → Entity → Entity → Prop
 
 opaque «유효다수득표» : World → Entity → Entity → Prop
 
-opaque «후보자1인» : World → Entity → Prop
-
-opaque «선거권자총수3분의1이상득표» : World → Entity → Prop
-
 opaque «최고득표동률» : World → Entity → Prop
 
 opaque «재적과반출석공개회의» : World → Entity → Entity → Prop
@@ -4400,13 +4344,7 @@ opaque «선거구선관위» : World → Entity → Prop
 
 opaque «지역구국회의원선거» : World → Entity → Prop
 
-opaque «후보자등록마감시각후보자1인» : World → Entity → Prop
-
-opaque «후보자사퇴사망무효1인» : World → Entity → Entity → Prop
-
 opaque «선거일당선결정» : World → Entity → Entity → Prop
-
-opaque «투표중사퇴1인» : World → Entity → Entity → Prop
 
 opaque «투표당선결정» : World → Entity → Entity → Prop
 
@@ -4451,8 +4389,6 @@ opaque «지방자치단체장선거» : World → Entity → Prop
 opaque «유효투표다수득표자» : World → Entity → Prop
 
 opaque «당해지방의회의장» : World → Entity → Prop
-
-opaque «최고득표2인이상» : World → Entity → Prop
 
 opaque «임기개시전사퇴» : World → Entity → Prop
 
@@ -4555,8 +4491,6 @@ opaque «승계자결정» : World → Entity → Entity → Prop
 opaque «정당후보자명부순위» : World → Entity → Entity → Prop
 
 opaque «정당해산승계불가» : World → Entity → Prop
-
-opaque «임기만료120일이내» : World → Entity → Prop
 
 opaque «궐위통보» : World → Entity → Entity → Prop
 
@@ -4668,19 +4602,9 @@ opaque «추첨» : World → Entity → Prop
 
 opaque «우선지정» : World → Entity → Prop
 
-opaque «8명이내» : World → Entity → Prop
-
-opaque «8명초과» : World → Entity → Prop
-
 opaque «동수» : World → Entity → Prop
 
-opaque «1인» : World → Entity → Prop
-
 opaque «본다» : World → Entity → Entity → Prop
-
-opaque «제161조제4항» : World → Entity → Prop
-
-opaque «제150조제3항부터제5항» : World → Entity → Prop
 
 opaque «8명» : World → Entity → Nat
 
@@ -4709,8 +4633,6 @@ opaque «개표동시실시» : World → Entity → Prop
 opaque «사용가능자동차휴대용확성장치» : World → Entity → Entity → Prop
 
 opaque «지역구시군구후보자» : World → Entity → Prop
-
-opaque «동시선거4개이상» : World → Entity → Prop
 
 opaque «소음기준초과» : World → Entity → Entity → Prop
 
@@ -5134,8 +5056,6 @@ opaque «재외투표상황» : World → Entity → Prop
 
 opaque «투표참관인신고» : World → Entity → Entity → Prop
 
-opaque «신고가능선거일전17일» : World → Entity → Prop
-
 opaque «신고권자대통령후보자» : World → Entity → Prop
 
 opaque «보조금배분정당» : World → Entity → Prop
@@ -5321,8 +5241,6 @@ opaque «서면요청» : World → Entity → Entity → Prop
 opaque «제한기간» : World → Entity → Entity → Prop
 
 opaque «기간연장요청» : World → Entity → Entity → Prop
-
-opaque «기간만료전30일» : World → Entity → Entity → Prop
 
 opaque «제한해제요청» : World → Entity → Entity → Prop
 
@@ -5624,12 +5542,6 @@ opaque «개표소내행위» : World → Entity → Entity → Prop
 
 opaque «수사기관행위» : World → Entity → Prop
 
-opaque «처벌징역3년이하» : World → Entity → Prop
-
-opaque «처벌징역5년이하» : World → Entity → Prop
-
-opaque «처벌징역1년이상10년이하» : World → Entity → Prop
-
 opaque «재외선거사무간섭» : World → Entity → Entity → Prop
 
 opaque «재외선거관리위원» : World → Entity → Prop
@@ -5696,8 +5608,6 @@ opaque «부화행동자» : World → Entity → Prop
 
 opaque «해산명령» : World → Entity → Entity → Prop
 
-opaque «해산명령횟수3회이상» : World → Entity → Prop
-
 opaque «주도적행위자» : World → Entity → Prop
 
 opaque «기타행위자» : World → Entity → Prop
@@ -5752,10 +5662,6 @@ opaque «당선목적표시» : World → Entity → Entity → Prop
 
 opaque «통신» : World → Entity → Entity → Prop
 
-opaque «징역형3년이하» : World → Entity → Prop
-
-opaque «벌금형600만원이하» : World → Entity → Prop
-
 opaque «선거운동을할수없음» : World → Entity → Prop
 
 opaque «선거사무장등선임» : World → Entity → Entity → Prop
@@ -5769,8 +5675,6 @@ opaque «초청대담토론회개최» : World → Entity → Entity → Prop
 opaque «언론기관대담토론회개최» : World → Entity → Entity → Prop
 
 opaque «공무원등위반행위» : World → Entity → Entity → Prop
-
-opaque «제86조위반행위» : World → Entity → Entity → Prop
 
 opaque «기관단체선거운동» : World → Entity → Entity → Prop
 
@@ -5833,8 +5737,6 @@ opaque «간부당원» : World → Entity → Entity → Prop
 opaque «업무관련» : World → Entity → Entity → Prop
 
 opaque «벌금형» : World → Entity → Prop
-
-opaque «벌금3천만원» : World → Entity → Prop
 
 opaque «행위자벌» : World → Entity → Entity → Prop
 
@@ -6008,13 +5910,7 @@ opaque «선거사무소회계책임자» : World → Entity → Prop
 
 opaque «유도도발지출» : World → Entity → Entity → Prop
 
-opaque «징역형또는벌금형300만원이상선고» : World → Entity → Entity → Prop
-
-opaque «정치자금법49조위반» : World → Entity → Entity → Prop
-
 opaque «비례대표후보자제외» : World → Entity → Prop
-
-opaque «제1항단서준용» : World → Entity → Prop
 
 opaque «200분의1이상» : World → Entity → Nat
 
@@ -6029,8 +5925,6 @@ opaque «당선무효» : World → Entity → Entity → Prop
 opaque «선고받음» : World → Entity → Entity → Prop
 
 opaque «징역형벌» : World → Entity → Prop
-
-opaque «벌금100만원이상» : World → Entity → Prop
 
 opaque «후보자직계존비속배우자» : World → Entity → Prop
 
@@ -6069,8 +5963,6 @@ opaque «귀속금» : World → Entity → Entity → Prop
 opaque «고지방법규칙» : World → Entity → Prop
 def «고지방법규칙».delegated : Delegated Unit :=
   { src := "", instrument := "중앙선거관리위원회규칙", what := "제2항의 고지방법·절차 기타 필요한 사항" }
-
-opaque «제266조_징역형선고대상범죄» : World → Entity → Prop
 
 opaque «공무담임제한직» : World → Entity → Entity → Prop
 
@@ -6201,8 +6093,6 @@ opaque «재기일지정» : World → Entity → Entity → Prop
 opaque «출석없이진행» : World → Entity → Entity → Prop
 
 opaque «재정기일또는후속공판기일» : World → Entity → Entity → Prop
-
-opaque «제2항절차진행» : World → Entity → Prop
 
 opaque «의견청취» : World → Entity → Entity → Prop
 
@@ -6404,7 +6294,7 @@ def «지역방송시설» : World → Entity → Prop :=
 
 --| 공직선거법 · L001725.A81.P1 · 정의 «제87조제1항해당»
 def «제87조제1항해당» : World → Entity → Prop :=
-  fun w x => (∃ g : Entity, ((«제87조제1항단체» w g) ∧ («해당» w x g)))
+  fun w x => (∃ g : Entity, ((«□단체» (.ref "L001725.A87.P1") w g) ∧ («해당» w x g)))
 
 --| 공직선거법 · L001725.A95.P2 · 정의 «선거에관한기사»
 def «선거에관한기사» : World → Entity → Prop :=
@@ -6420,7 +6310,7 @@ def «선거기간중» : World → Entity → Prop :=
 
 --| 공직선거법 · L001725.A108_3.P1 · 정의 «언론기관등»
 def «언론기관등» : World → Entity → Prop :=
-  fun w x => ((«언론기관» w x) ∨ (∃ g : Entity, ((«제87조제1항단체» w g) ∧ («동일» w x g))))
+  fun w x => ((«언론기관» w x) ∨ (∃ g : Entity, ((«□단체» (.ref "L001725.A87.P1") w g) ∧ («동일» w x g))))
 
 --| 공직선거법 · L001725.A10.P1.I3 · 정의 «후보자가족»
 def «후보자가족» : World → Entity → Entity → Prop :=
@@ -6791,7 +6681,7 @@ def A8_4.N1 : NormB (Entity × Entity) :=
     --| 행위: 반론보도청구 (사건 e 에서 x 가 인터넷언론사 y 에 반론보도 z 를 서면으로 청구함)
     act := fun w (x, e0) => (∃ e : Entity, ((«반론보도청구/2» w e x) ∧ Sym.«대상» w e e0))
     --| 면제: 경과30일 (공표 e 가 있은 날부터 30일이 경과함)
-    exempt := fun w (x, e0) => («경과30일» w e0) }
+    exempt := fun w (x, e0) => («경과□» (.period { days := 30 }) w e0) }
 
 --| 공직선거법 · L001725.A8_4.P2 · 규범 N2 (obligation)
 --| 협의 후 48시간 이내 무료 반론보도 방송
@@ -6906,7 +6796,7 @@ def A8_5.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년 (x 의 임기는 3년)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 공직선거법 · L001725.A8_5.P2 · 규범 N6 (constitutive)
 def A8_5.N6 : NormB (Entity) :=
@@ -6917,7 +6807,7 @@ def A8_5.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용 (규정 y 를 사례 x 에 준용한다)
-    act := fun w x => (∃ e : Entity, ((«준용/1» w e) ∧ (∃ auto11 : Entity, ((«제8조의2제2항» w auto11) ∧ Sym.«대상» w e auto11)))) }
+    act := fun w x => (∃ e : Entity, ((«준용/1» w e) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.ref "L001725.A8_2.P2")) ∧ Sym.«대상» w e auto11)))) }
 
 --| 공직선거법 · L001725.A8_5.P3 · 규범 N7 (constitutive)
 def A8_5.N7 : NormB (Entity) :=
@@ -7017,7 +6907,7 @@ def A8_6.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 정당후보자 (x 는 정당 또는 후보자)
     subject := fun w (x, y, e) => («정당후보자» w x)
     --| 조건: 인터넷언론사 (x 는 인터넷언론사), 선거보도 (x 는 인터넷언론사 홈페이지에 게재된 선거보도), 공정하지않음 (x 는 공정하지 아니한 선거보도)
-    cond := fun w (x, y, e) => (∃ z : Entity, ((«인터넷언론사» w z) ∧ («선거보도» w y) ∧ («공정하지않음» w y) ∧ («보도있음을안날후10일이내» w e)))
+    cond := fun w (x, y, e) => (∃ z : Entity, ((«인터넷언론사» w z) ∧ («선거보도» w y) ∧ («공정하지않음» w y) ∧ («보도있음을안날후□» (.bound .le (.period { days := 10 })) w e)))
     --| 행위: 이의신청 (사건 e 에서 x 가 보도 y 에 대해 이의신청함), 인터넷선거보도심의위원회 (x 는 인터넷선거보도심의위원회)
     act := fun w (x, y, e) => (∃ e2 : Entity, ((«이의신청/3» w e2 x y) ∧ Sym.«행위자» w e2 x ∧ (∃ auto13 : Entity, ((«인터넷선거보도심의위원회» w auto13) ∧ Sym.«상대방» w e2 auto13)))) }
 
@@ -7053,7 +6943,7 @@ def A8_6.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 정당후보자 (x 는 정당 또는 후보자)
     subject := fun w (x, y, e) => («정당후보자» w x)
     --| 조건: 왜곡보도피해 (정당·후보자 x 가 인터넷언론사 y 의 왜곡된 선거보도로 피해를 받음)
-    cond := fun w (x, y, e) => ((«왜곡보도피해» w x y) ∧ («보도공표있음을안날후10일이내» w e))
+    cond := fun w (x, y, e) => ((«왜곡보도피해» w x y) ∧ («보도공표있음을안날후□» (.bound .le (.period { days := 10 })) w e))
     --| 행위: 반론보도청구 (사건 e 에서 x 가 인터넷언론사 y 에 반론보도 z 를 서면으로 청구함)
     act := fun w (x, y, e) => (∃ e2 z : Entity, («반론보도청구/4» w e2 x y z)) }
 
@@ -7078,7 +6968,7 @@ def A8_6.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 반론보도청구 (사건 e 에서 x 가 인터넷언론사 y 에 반론보도 z 를 서면으로 청구함)
     cond := fun w (x, y, z) => («반론보도청구» w y x z)
     --| 행위: 반론보도협의 (사건 e 에서 인터넷언론사 x 가 정당·후보자 y 등과 반론보도 형식·내용·크기·횟수를 협의함), 반론보도이행 (사건 e 에서 x 가 y 의 부담으로 반론보도 z 를 함)
-    act := fun w (x, y, z) => (∃ e : Entity, ((«반론보도협의» w e x y) ∧ (∃ e2 : Entity, ((«반론보도이행/4» w e2 x y z) ∧ («기한12시간이내» w e2))))) }
+    act := fun w (x, y, z) => (∃ e : Entity, ((«반론보도협의» w e x y) ∧ (∃ e2 : Entity, ((«반론보도이행/4» w e2 x y z) ∧ («기한□» (.bound .le (.period { hours := 12 })) w e2))))) }
 
 --| 공직선거법 · L001725.A8_6.P6 · 규범 N9 (permission)
 def A8_6.N9 : NormB (Entity × Entity) :=
@@ -7155,9 +7045,9 @@ def A8_7.N3 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («각급선거방송토론위원회» w x)
     --| 조건: -
-    cond := fun w x => ¬ («제2호후단경우» w x)
+    cond := fun w x => ¬ («□후단경우» (.ref "L001725.A8_7.P2.I2") w x)
     --| 행위: 위원임기3년 (x 위원의 임기는 3년)
-    act := fun w x => («위원임기3년» w x) }
+    act := fun w x => («위원임기□» (.period { years := 3 }) w x) }
 
 --| 공직선거법 · L001725.A8_7.P3 · 규범 N5 (declaration)
 --| 구ㆍ시ㆍ군 위원장은 해당 선관위 위원장이 겸한다는 단서를 별도 처리 필요
@@ -7280,7 +7170,7 @@ def A8_8.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 위원임기3년 (x 위원의 임기는 3년)
-    act := fun w y => («위원임기3년» w y) }
+    act := fun w y => («위원임기□» (.period { years := 3 }) w y) }
 
 --| 공직선거법 · L001725.A8_8.P3 · 규범 N5 (declaration)
 def A8_8.N5 : NormB (Entity × Entity) :=
@@ -7431,7 +7321,7 @@ def A8_9.N5 : NormB (Entity × Entity) :=
     --| 조건: 등록신청사항변경 (x 에 등록신청 사항 중 변경이 생김)
     cond := fun w (x, y) => («등록신청사항변경» w x)
     --| 행위: 변경등록신청 (사건 e 로 x 가 등록신청 사항 변경을 y 에게 신청함), 14일이내 (14일 이내)
-    act := fun w (x, y) => (∃ e : Entity, ((«변경등록신청» w e x y) ∧ (OT.evaluative "14일 이내" "L001725.A8_9.P4" w e))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«변경등록신청» w e x y) ∧ (Quantity.denotes w e (.bound .le (.period { days := 14 }))))) }
 
 --| 공직선거법 · L001725.A8_9.P5 · 규범 N6 (declaration)
 def A8_9.N6 : NormB (Entity × Entity × Entity) :=
@@ -7453,7 +7343,7 @@ def A8_9.N7 : NormB (Entity × Entity) :=
     --| 조건: 취소 (x 는 취소의 의사표시), 여론조사관련죄벌 (x 가 선거 여론조사 관련 죄로 징역형 또는 100만원 이상 벌금형을 선고받음)
     cond := fun w (x, k) => (∃ e : Entity, ((«취소» w e) ∧ Sym.«대상» w e x ∧ («여론조사관련죄벌» w k)))
     --| 행위: 등록신청 (사건 e 로 x 가 관할 선거여론조사심의위원회 y 에 서면으로 등록 c 를 신청함), 1년이내 (1년 이내)
-    act := fun w (x, k) => (∃ e : Entity, ((«등록신청/2» w e x) ∧ (OT.evaluative "1년 이내" "L001725.A8_9.P5" w e))) }
+    act := fun w (x, k) => (∃ e : Entity, ((«등록신청/2» w e x) ∧ (Quantity.denotes w e (.bound .le (.period { years := 1 }))))) }
 
 --| 공직선거법 · L001725.A8_9.P6 · 규범 N8 (obligation)
 def A8_9.N8 : NormB (Entity) :=
@@ -7587,7 +7477,7 @@ def A10_2.N3 : NormB (Entity) :=
     --| 조건: 선거운동을할수있는사람 (x 는 선거운동을 할 수 있는 사람), 정당당원 (x 는 정당의 당원)
     cond := fun w x => ((«선거운동을할수있는사람» w x) ∧ ¬ («정당당원» w x))
     --| 행위: 구성 (x 가 지역구 y 를 구성한다)
-    act := fun w x => (∃ e : Entity, ((«구성/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«인원10명이내» w auto16) ∧ Sym.«대상» w e auto16))))
+    act := fun w x => (∃ e : Entity, ((«구성/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«인원□» (.bound .le (.count 10 "명")) w auto16) ∧ Sym.«대상» w e auto16))))
     --| 면제: -
     exempt := fun w x => True }
 
@@ -7624,7 +7514,7 @@ def A10_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사이버공정선거지원단 (x 는 사이버공정선거지원단)
     cond := fun w (x, e, g) => («사이버공정선거지원단» w g)
     --| 행위: 설치 (사건 e 에서 x 가 y 를 설치한다), 운영 (사건 e 에서 x 가 y 를 운영한다), 인원5인이상10인이하 (x 는 5인 이상 10인 이하의 인원), 감시 (e 는 x 가 하는 선거부정 감시 행위)
-    act := fun w (x, e, g) => (∃ e : Entity, ((«설치» w e g) ∧ Sym.«행위자» w e x ∧ («운영» w e g) ∧ («인원5인이상10인이하» w g) ∧ («감시» w x g))) }
+    act := fun w (x, e, g) => (∃ e : Entity, ((«설치» w e g) ∧ Sym.«행위자» w e x ∧ («운영» w e g) ∧ («인원□□» (.bound .ge (.count 5 "인")) (.bound .le (.count 10 "인")) w g) ∧ («감시» w x g))) }
 
 --| 공직선거법 · L001725.A10_3.P2 · 규범 N2 (obligation)
 --| 선거일전 120일부터 선거일까지 30인 이내
@@ -7913,7 +7803,7 @@ def A18.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 선거일현재 (사건 a 의 시점에서 선거일 d 가 현재이다), 선고 (x 가 죄 y 의 형을 선고받음), 집행유예 (x 는 형의 집행유예), 선거범 (x 는 선거범 (공직선거법상 선거범죄의 범인)), 선거권정지상실 (x 는 판결 또는 다른 법률에 의해 선거권이 정지 또는 상실됨)
-    cond := fun w x => (∃ y : Entity, (((«선거일현재/1» w x) ∧ (∃ e : Entity, ((«선고» w e x) ∧ Sym.«대상» w e y ∧ («죄» w y) ∧ («징역1년이상» w y) ∧ ¬ («집행유예» w y)))) ∨ ((«선거범» w x) ∧ («선거권정지상실» w x))))
+    cond := fun w x => (∃ y : Entity, (((«선거일현재/1» w x) ∧ (∃ e : Entity, ((«선고» w e x) ∧ Sym.«대상» w e y ∧ («죄» w y) ∧ («징역□» (.bound .ge (.period { years := 1 })) w y) ∧ ¬ («집행유예» w y)))) ∨ ((«선거범» w x) ∧ («선거권정지상실» w x))))
     --| 행위: 선거권없음 (x 는 선거권이 없다)
     act := fun w x => («선거권없음» w x) }
 
@@ -7937,7 +7827,7 @@ def A18.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, y, z) => («사람» w x)
     --| 조건: 선거사무장회계책임자 (x 는 선거사무장 또는 선거사무소 회계책임자), 후보자친족 (x 는 후보자(또는 후보자가 되려는 사람)의 직계존비속 또는 배우자), 통모지출 (x 가 후보자와 통모하여 선거비용 금액을 지출하고 그 금액이 제한액 3분의 1 이상), 징역300만원이상벌금 (x 는 징역형 또는 300만원 이상 벌금형), 경합범죄 (죄 x 와 죄 y 는 경합범), 선거범죄 (x 는 제16장 벌칙에 규정된 죄(과태료 위법행위 포함)와 국민투표법 위반의 죄)
-    cond := fun w (x, y, z) => (∃ w' : Entity, (((«선거사무장회계책임자» w x) ∨ («후보자친족» w x)) ∧ («통모지출» w x z) ∧ («징역300만원이상벌금» w y) ∧ («경합범죄» w y w') ∧ («선거범죄» w w')))
+    cond := fun w (x, y, z) => (∃ w' : Entity, (((«선거사무장회계책임자» w x) ∨ («후보자친족» w x)) ∧ («통모지출» w x z) ∧ («징역□벌금» (.bound .ge (.money 3000000)) w y) ∧ («경합범죄» w y w') ∧ («선거범죄» w w')))
     --| 행위: 분리선고 (선고 e 가 죄 c 와 다른 죄를 분리하여 선고함)
     act := fun w (x, y, z) => (∃ w' : Entity, (∃ e : Entity, («분리선고/3» w e y w'))) }
 
@@ -8171,7 +8061,7 @@ def A24.N4 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k) => («위원회» w x)
     --| 조건: 기간10일 (x 는 설치일 전 10일 기간)
-    cond := fun w (x, k) => («기간10일» w k)
+    cond := fun w (x, k) => («기간□» (.period { days := 10 }) w k)
     --| 행위: 통보 (사건 e 가 보완 요청 통보임), 국회의원선거구획정위원회 (x 는 국회의원선거구획정위원회)
     act := fun w (x, k) => (∃ e : Entity, ((«선정» w e x) ∧ («통보» w e x) ∧ («국회의원선거구획정위원회» w x))) }
 
@@ -8248,9 +8138,9 @@ def A24.N12 : NormB (Entity × Entity) :=
     --| 주체: 국회의원선거구획정위원회 (x 는 국회의원선거구획정위원회)
     subject := fun w (x, y) => («국회의원선거구획정위원회» w x)
     --| 조건: 재적위원3분의2찬성 (사건 e 가 재적위원 3분의 2 이상의 찬성으로 의결됨), 선거구획정안 (x 는 선거구획정안)
-    cond := fun w (x, y) => ((«재적위원3분의2찬성» w x) ∧ («선거구획정안» w y))
+    cond := fun w (x, y) => ((«재적위원□찬성» (.ratio (mkRat 2 3)) w x) ∧ («선거구획정안» w y))
     --| 행위: 제출 (사건 e 에서 x 가 y 를 관할선거관리위원회에 제출함), 국회의장 (x 는 국회의장), 기간13개월 (x 는 선거일 전 13개월 기간)
-    act := fun w (x, y) => (∃ e : Entity, ((∃ auto31 : Entity, ((«국회의장» w auto31) ∧ («제출/4» w e x y auto31))) ∧ («기간13개월» w e))) }
+    act := fun w (x, y) => (∃ e : Entity, ((∃ auto31 : Entity, ((«국회의장» w auto31) ∧ («제출/4» w e x y auto31))) ∧ («기간□» (.period { months := 13 }) w e))) }
 
 --| 공직선거법 · L001725.A24.P12 · 규범 N13 (permission)
 def A24.N13 : NormB (Entity × Entity) :=
@@ -8259,7 +8149,7 @@ def A24.N13 : NormB (Entity × Entity) :=
     --| 주체: 국회의원선거구획정위원회 (x 는 국회의원선거구획정위원회)
     subject := fun w (x, y) => («국회의원선거구획정위원회» w x)
     --| 조건: 기간30일 (x 는 설치일 전 30일 기간)
-    cond := fun w (x, y) => («기간30일» w y)
+    cond := fun w (x, y) => («기간□» (.period { days := 30 }) w y)
     --| 행위: 지원조직설치 (사건 e 에서 x 가 지원 조직 y 를 둠), 지원조직 (x 는 지원 조직)
     act := fun w (x, y) => (∃ e : Entity, (∃ auto32 : Entity, ((«지원조직» w auto32) ∧ («지원조직설치/3» w e x auto32)))) }
 
@@ -8305,7 +8195,7 @@ def A24_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 국회의원지역구확정 (x 는 국회의원지역구를 확정하는 행위의 주체 개체)
     cond := fun w (x, c) => («국회의원지역구확정» w c)
     --| 행위: 확정 (사건 e 로 명부 x 가 선거일 전 30일에 확정됨), 선거일전1년 (선거일 전 1년까지)
-    act := fun w (x, c) => (∃ e : Entity, ((«확정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (OT.evaluative "선거일 전 1년까지" "L001725.A24_2.P1" w e))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«확정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («선거일전□» (.period { years := 1 }) w e))) }
 
 --| 공직선거법 · L001725.A24_2.P2 · 규범 N2 (obligation)
 --| 제24조제11항 제출 전제
@@ -8338,7 +8228,7 @@ def A24_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, s, e) => («위원회» w x)
     --| 조건: 선거구획정안 (x 는 선거구획정안), 획정기준위반 (선거구획정안 c 가 제25조제1항 기준에 명백히 위반됨 (판단 주체 x)), 재적위원3분의2찬성 (사건 e 가 재적위원 3분의 2 이상의 찬성으로 의결됨)
-    cond := fun w (x, s, e) => ((«선거구획정안» w s) ∧ («획정기준위반/1» w s) ∧ («재적위원3분의2찬성» w e) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, s, e) => ((«선거구획정안» w s) ∧ («획정기준위반/1» w s) ∧ («재적위원□찬성» (.ratio (mkRat 2 3)) w e) ∧ Sym.«행위자» w e x)
     --| 행위: 재제출요구 (사건 e 로 선거구획정안을 다시 제출하여 줄 것을 요구함), 국회의원선거구획정위원회 (x 는 국회의원선거구획정위원회)
     act := fun w (x, s, e) => (∃ e2 : Entity, ((«재제출요구/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto34 : Entity, ((«국회의원선거구획정위원회» w auto34) ∧ Sym.«상대방» w e2 auto34)) ∧ Sym.«대상» w e2 s)) }
 
@@ -8349,7 +8239,7 @@ def A24_2.N5 : NormB (Entity × Entity) :=
     --| 주체: 국회의원선거구획정위원회 (x 는 국회의원선거구획정위원회)
     subject := fun w (x, s) => («국회의원선거구획정위원회» w x)
     --| 조건: 10일이내 (그 요구를 받은 날부터 10일 이내에)
-    cond := fun w (x, s) => ((«재제출요구받음» w x) ∧ («요구일» w x) ∧ (Sym.timely "그 요구를 받은 날부터 10일 이내에" "L001725.A24_2.P4" w x x))
+    cond := fun w (x, s) => ((«재제출요구받음» w x) ∧ («요구일» w x) ∧ (Quantity.span .le ({ days := 10 }) w x x))
     --| 행위: 제출 (사건 e 에서 x 가 y 를 관할선거관리위원회에 제출함), 국회의장 (x 는 국회의장), 선거구획정안 (x 는 선거구획정안)
     act := fun w (x, s) => (∃ e s2 : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto35 : Entity, ((«국회의장» w auto35) ∧ Sym.«상대방» w e auto35)) ∧ Sym.«대상» w e s2 ∧ («선거구획정안» w s2))) }
 
@@ -8449,7 +8339,7 @@ def A24_3.N5 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, a) => True
     --| 행위: 선거구획정안 (x 는 선거구획정안)
-    act := fun w (x, a) => (∃ a : Entity, ((«선거구획정안» w a) ∧ («마련» w x a) ∧ (∃ auto38 : Entity, ((«제26조제2항» w auto38) ∧ («준거» w a auto38))))) }
+    act := fun w (x, a) => (∃ a : Entity, ((«선거구획정안» w a) ∧ («마련» w x a) ∧ (∃ auto38 : Entity, ((Quantity.denotes w auto38 (.ref "L001725.A26.P2")) ∧ («준거» w a auto38))))) }
 
 --| 공직선거법 · L001725.A24_3.P5 · 규범 N6 (obligation)
 --| 병렬 2/2; 제출 술어 미선언, 시기 제한은 선거일전6개월 timely 로 표현
@@ -8461,7 +8351,7 @@ def A24_3.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 선거구획정안 (x 는 선거구획정안), 보고서 (x 는 그 이유나 그 밖의 필요한 사항을 기재한 보고서), 첨부 (사건 e 에 서류 c 가 첨부됨)
     cond := fun w (x, a, r, e) => ((«선거구획정안» w a) ∧ («보고서» w r) ∧ («첨부» w r a))
     --| 행위: 제출 (사건 e 에서 x 가 y 를 관할선거관리위원회에 제출함), 시도지사 (x 는 시ㆍ도지사), 선거일전6개월 (임기만료에 따른 자치구ㆍ시ㆍ군의원선거의 선거일 전 6개월까지)
-    act := fun w (x, a, r, e) => (∃ s : Entity, (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto39 : Entity, ((«시도지사» w auto39) ∧ Sym.«상대방» w e auto39)) ∧ Sym.«대상» w e r ∧ (Sym.timely "임기만료에 따른 자치구ㆍ시ㆍ군의원선거의 선거일 전 6개월까지" "L001725.A24_3.P5" w e s)))) }
+    act := fun w (x, a, r, e) => (∃ s : Entity, (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto39 : Entity, ((«시도지사» w auto39) ∧ Sym.«상대방» w e auto39)) ∧ Sym.«대상» w e r ∧ («선거일전□/1.2» (.period { months := 6 }) w e s)))) }
 
 --| 공직선거법 · L001725.A24_3.P6 · 규범 N7 (obligation)
 --| 존중 술어 미선언; 주체는 시ㆍ도의회
@@ -8522,7 +8412,7 @@ def A26.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 지역구시도의원정수1명 (x 는 하나의 시ㆍ도의원지역구에서 선출할 지역구시ㆍ도의원정수가 1명인 상태)
-    act := fun w x => («지역구시도의원정수1명» w x) }
+    act := fun w x => («지역구시도의원정수□» (.count 1 "명") w x) }
 
 --| 공직선거법 · L001725.A26.P1 · 규범 N2 (declaration)
 --| 병렬 2/2; 별표 2 참조
@@ -8632,7 +8522,7 @@ def A28.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 구역변경 (e 는 지방자치단체의 구역변경 또는 설치·폐지·분할·합병), 편입 (사건 e 로 선거구 구역 전부 또는 일부가 다른 지방자치단체에 편입됨), 주민등록 (x 가 구역 y 에 주민등록이 되어 있음)
     cond := fun w (x, y, e) => ((«구역변경» w e) ∧ («편입» w e y) ∧ («주민등록» w x y))
     --| 행위: 주민등록이전 (x 가 주민등록을 y 관할구역으로 이전함)
-    act := fun w (x, y, e) => (∃ e2 : Entity, ((«주민등록이전» w x y) ∧ Sym.«행위자» w e2 x ∧ («기한14일» w e2))) }
+    act := fun w (x, y, e) => (∃ e2 : Entity, ((«주민등록이전» w x y) ∧ Sym.«행위자» w e2 x ∧ («기한□» (.period { days := 14 }) w e2))) }
 
 --| 공직선거법 · L001725.A28.I2 · 규범 N6 (declaration)
 --| [병렬 1/2] 같은 종류 새 지방자치단체 의원으로 잔임기간 재임
@@ -8692,7 +8582,7 @@ def A28.N10 : NormB (Entity × Entity × Entity) :=
     --| 조건: 분할설치 (x 는 하나의 지방자치단체가 분할되어 설치된 지방자치단체), 분할설치일 (사건 a 는 자치구·시·군 또는 시·도가 분할·설치된 날)
     cond := fun w (x, e, a) => ((«분할설치» w e) ∧ («분할설치일» w a e) ∧ Sym.«행위자» w a x)
     --| 행위: 선택신고 (사건 e 는 속할 지방의회를 선택하여 서면 신고함)
-    act := fun w (x, e, a) => (∃ e2 : Entity, ((«선택신고» w e2 x) ∧ Sym.«행위자» w e2 x ∧ («기한14일» w e2))) }
+    act := fun w (x, e, a) => (∃ e2 : Entity, ((«선택신고» w e2 x) ∧ Sym.«행위자» w e2 x ∧ («기한□» (.period { days := 14 }) w e2))) }
 
 --| 공직선거법 · L001725.A28.I3 · 규범 N11 (obligation)
 --| [병렬 2/2] 자치구·시·군의원: 14일 이내 자치구·시·군의회 선택·서면 신고; 단서: 3분의 2 미달 시 증원선거(N-규칙)
@@ -8704,7 +8594,7 @@ def A28.N11 : NormB (Entity × Entity × Entity) :=
     --| 조건: 분할설치 (x 는 하나의 지방자치단체가 분할되어 설치된 지방자치단체), 분할설치일 (사건 a 는 자치구·시·군 또는 시·도가 분할·설치된 날), 재직의원미달 (x 는 재직의원수가 새 의원정수의 3분의 2에 미달하는 지방의회)
     cond := fun w (x, e, a) => ((«분할설치» w e) ∧ («분할설치일» w a e) ∧ Sym.«행위자» w a x ∧ ¬ («재직의원미달» w e))
     --| 행위: 선택신고 (사건 e 는 속할 지방의회를 선택하여 서면 신고함)
-    act := fun w (x, e, a) => (∃ e2 : Entity, ((«선택신고» w e2 x) ∧ Sym.«행위자» w e2 x ∧ («기한14일» w e2)))
+    act := fun w (x, e, a) => (∃ e2 : Entity, ((«선택신고» w e2 x) ∧ Sym.«행위자» w e2 x ∧ («기한□» (.period { days := 14 }) w e2)))
     --| 면제: 재직의원미달 (x 는 재직의원수가 새 의원정수의 3분의 2에 미달하는 지방의회)
     exempt := fun w (x, e, a) => («재직의원미달» w e) }
 
@@ -9057,7 +8947,7 @@ def A35.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 궐위선거실시 (x 는 대통령 궐위로 인한 선거 또는 재선거), 실시사유확정 (선거 k 의 실시사유가 시점 t 까지 확정됨)
     cond := fun w (x, e, d) => (∃ a : Entity, ((«궐위선거실시» w e) ∧ («실시사유확정» w a e)))
     --| 행위: 선거일공고 (사건 e 에서 행위자 x 가 선거일 d 를 공고함), 선거일 (c 는 선거 e 의 선거일)
-    act := fun w (x, e, d) => (∃ d : Entity, ((«선거일공고/3» w x e d) ∧ («선거일/1» w d) ∧ (∃ auto43 : Entity, ((«50일전이전» w auto43) ∧ («공고시기» w d auto43))))) }
+    act := fun w (x, e, d) => (∃ d : Entity, ((«선거일공고/3» w x e d) ∧ («선거일/1» w d) ∧ (∃ auto43 : Entity, ((«□전이전» (.period { days := 50 }) w auto43) ∧ («공고시기» w d auto43))))) }
 
 --| 공직선거법 · L001725.A35.P2.I1 · 규범 N2 (declaration)
 def A35.N2 : NormB (Entity) :=
@@ -9068,7 +8958,7 @@ def A35.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w e => True
     --| 행위: -
-    act := fun w e => («매년1회실시» w e) }
+    act := fun w e => («□실시» (.freq 1 { years := 1 }) w e) }
 
 --| 공직선거법 · L001725.A35.P2.I1 · 규범 N3 (declaration)
 def A35.N3 : NormB (Entity) :=
@@ -9079,7 +8969,7 @@ def A35.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w e => True
     --| 행위: -
-    act := fun w e => («매년2회실시» w e) }
+    act := fun w e => («□실시» (.freq 2 { years := 1 }) w e) }
 
 --| 공직선거법 · L001725.A35.P2.I1.S1 · 규범 N5 (declaration)
 def A35.N5 : NormB (Entity) :=
@@ -9092,7 +8982,7 @@ def A35.N5 : NormB (Entity) :=
     --| 행위: 선거일후보 (x 는 4월 첫 번째 수요일 선거일 후보일), 실시 (사건 e 는 선거의 실시이다)
     act := fun w e => (∃ d : Entity, ((«선거일후보» w d) ∧ («4월첫째수요일» w d) ∧ («실시/2» w e d)))
     --| 면제: -
-    exempt := fun w e => (∃ a : Entity, («3월1일이후실시사유확정» w a e)) }
+    exempt := fun w e => (∃ a : Entity, («□이후실시사유확정» (.dayOfYear 3 1) w a e)) }
 
 --| 공직선거법 · L001725.A35.P2.I1.S2 · 규범 N6 (declaration)
 def A35.N6 : NormB (Entity) :=
@@ -9101,7 +8991,7 @@ def A35.N6 : NormB (Entity) :=
     --| 주체: 지방장보궐재선거 (x 는 지방자치단체의 장의 보궐선거·재선거)
     subject := fun w e => («지방장보궐재선거» w e)
     --| 조건: -
-    cond := fun w e => («전년도9월1일부터2월말일까지실시사유확정» w e)
+    cond := fun w e => («전년도□부터□실시사유확정» (.dayOfYear 9 1) (.bound .le (.dayOfYear 2 0)) w e)
     --| 행위: -
     act := fun w e => («4월첫째수요일에실시» w e) }
 
@@ -9112,7 +9002,7 @@ def A35.N7 : NormB (Entity) :=
     --| 주체: 지방장보궐재선거 (x 는 지방자치단체의 장의 보궐선거·재선거)
     subject := fun w e => («지방장보궐재선거» w e)
     --| 조건: -
-    cond := fun w e => («3월1일부터8월31일까지실시사유확정» w e)
+    cond := fun w e => («□부터□실시사유확정» (.dayOfYear 3 1) (.bound .le (.dayOfYear 8 31)) w e)
     --| 행위: -
     act := fun w e => («10월첫째수요일에실시» w e) }
 
@@ -9126,7 +9016,7 @@ def A35.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재선거 (x 는 재선거)
     cond := fun w (x, e, d) => (∃ a : Entity, ((«재선거» w e) ∧ («확정판결또는결정통지» w a e)))
     --| 행위: 재선거일공고 (사건 e 에서 관할선거구선거관리위원회가 재선거일을 공고함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, e, d) => (∃ d : Entity, ((«재선거일공고/3» w x e d) ∧ (∃ auto44 : Entity, ((«30일이내» w auto44) ∧ («기간/2» w d auto44))))) }
+    act := fun w (x, e, d) => (∃ d : Entity, ((«재선거일공고/3» w x e d) ∧ (∃ auto44 : Entity, ((Quantity.denotes w auto44 (.bound .le (.period { days := 30 }))) ∧ («기간/2» w d auto44))))) }
 
 --| 공직선거법 · L001725.A36 · 규범 N1 (obligation)
 --| 대통령선거·국회의원선거에서는 주체가 대통령이므로 별도 규범. 본 슬롯은 지방선거 분기만 옮김 (N1 원문 병렬 구조 '각각'의 두 번째 주체 적용)
@@ -9158,7 +9048,7 @@ def A38.N1 : NormB (Entity × Entity) :=
   { src := "L001725.A38.P1"
     kind := .permission
     --| 주체: 선거인명부등재자격 (x 는 선거인명부에 오를 자격이 있는 사람), 국내거주 (x 가 기간 e 동안 국내에 거주함), 제4항해당 (x 가 제4항 각 호 중 하나에 해당하는 사람(y 는 호 번호))
-    subject := fun w (x, e) => (∃ y : Entity, ((«선거인명부등재자격» w x) ∧ («국내거주/1» w x) ∧ («제4항해당» w x y)))
+    subject := fun w (x, e) => (∃ y : Entity, ((«선거인명부등재자격» w x) ∧ («국내거주/1» w x) ∧ («□해당» (.ref "L001725.A38.P4") w x y)))
     --| 조건: 선거인명부작성기간중 (사건 e 가 선거인명부작성기간 중에 일어남)
     cond := fun w (x, e) => («선거인명부작성기간중» w e)
     --| 행위: 거소투표신고 (x 가 사건 e 로 거소투표를 신고함)
@@ -9208,7 +9098,7 @@ def A38.N6 : NormB (Entity × Entity × Entity) :=
   { src := "L001725.A38.P3"
     kind := .obligation
     --| 주체: 제4항해당 (x 가 제4항 각 호 중 하나에 해당하는 사람(y 는 호 번호))
-    subject := fun w (x, e, y) => («제4항해당» w x y)
+    subject := fun w (x, e, y) => («□해당» (.ref "L001725.A38.P4") w x y)
     --| 조건: -
     cond := fun w (x, e, y) => True
     --| 행위: 확인받음 (사건 e 에서 x 가 확인자의 확인을 받음)
@@ -9222,7 +9112,7 @@ def A38.N7 : NormB (Entity × Entity) :=
     --| 주체: 구시군장 (x 는 구·시·군의 장)
     subject := fun w (e, x) => («구시군장» w x)
     --| 조건: 선거인명부작성기준일전10일 (사건 e 가 선거인명부작성기준일 전 10일까지에 일어남), 등록장애인 (x 는 장애인복지법 제32조에 따라 등록된 장애인)
-    cond := fun w (e, x) => (∃ z : Entity, (∃ e : Entity, ((«선거인명부작성기준일전10일» w e) ∧ («등록장애인» w z))))
+    cond := fun w (e, x) => (∃ z : Entity, (∃ e : Entity, ((«선거인명부작성기준일전□» (.period { days := 10 }) w e) ∧ («등록장애인» w z))))
     --| 행위: 발송 (사건 e 는 개체 y 에게 투표안내문 c 를 발송하는 것)
     act := fun w (e, x) => (∃ z : Entity, (∃ e : Entity, ((«발송» w e x z) ∧ («안내문발송» w e) ∧ («거소투표신고서발송» w e)))) }
 
@@ -9232,7 +9122,7 @@ def A38.N8 : NormB (Entity × Entity) :=
   { src := "L001725.A38.P4"
     kind := .permission
     --| 주체: 제4항해당 (x 가 제4항 각 호 중 하나에 해당하는 사람(y 는 호 번호))
-    subject := fun w (x, e) => (∃ y : Entity, («제4항해당» w x y))
+    subject := fun w (x, e) => (∃ y : Entity, («□해당» (.ref "L001725.A38.P4") w x y))
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 투표 (x 는 투표 행위)
@@ -9572,7 +9462,7 @@ def A46.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 선거인명부사본 (x 는 작성된 선거인명부 또는 거소·선상투표신고인명부의 사본이나 전산자료복사본), 신청인 (x 는 교부를 신청한 사람), 신청 (x 는 법원에 대한 신청)
     cond := fun w (x, i, k, a) => ((«선거인명부사본» w i) ∧ («신청인» w k) ∧ («신청» w a) ∧ Sym.«행위자» w a k ∧ Sym.«대상» w a i)
     --| 행위: 교부 (사건 e 에서 구·시·군의 장이 대상 사본을 신청인에게 교부함), 기한내 (7일 이내)
-    act := fun w (x, i, k, a) => (∃ e : Entity, ((«교부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e k ∧ Sym.«대상» w e i ∧ (∃ auto55 : Entity, ((«24시간» w auto55) ∧ (Sym.evaluative2 "7일 이내" "L001725.A8_9.P2" w e auto55))))) }
+    act := fun w (x, i, k, a) => (∃ e : Entity, ((«교부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e k ∧ Sym.«대상» w e i ∧ (∃ auto55 : Entity, ((Quantity.denotes w auto55 (.period { hours := 24 })) ∧ (Sym.evaluative2 "7일 이내" "L001725.A8_9.P2" w e auto55))))) }
 
 --| 공직선거법 · L001725.A46.P2 · 규범 N2 (obligation)
 --| y 는 해당 구·시·군의 장
@@ -9689,7 +9579,7 @@ def A47_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 누구든지 (x 는 누구든지(모든 사람))
     subject := fun w (x, y, c) => («누구든지» w x)
     --| 조건: 제1항행위 (c 는 제1항에 규정된 행위 (제공·의사표시·약속·수령·승낙 중 하나))
-    cond := fun w (x, y, c) => («제1항행위» w c y)
+    cond := fun w (x, y, c) => («□행위» (.ref "L001725.A47_2.P1") w c y)
     --| 행위: 지시권유요구알선 (x 가 y 에게 제1항 행위를 지시·권유·요구·알선하는 행위 (c 는 행위 대상))
     act := fun w (x, y, c) => (∃ e : Entity, («지시권유요구알선/4» w e x y c)) }
 
@@ -9904,7 +9794,7 @@ def A49.N15 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («정당의당원» w x)
     --| 조건: 당원 (x 는 정당의 당원)
-    cond := fun w (x, e) => ((«당원» w x) ∧ («2개이상당적» w x))
+    cond := fun w (x, e) => ((«당원» w x) ∧ («□당적» (.bound .ge (.count 2 "개")) w x))
     --| 행위: 후보자등록 (x 는 후보자등록 행위)
     act := fun w (x, e) => ¬ («후보자등록» w x) }
 
@@ -9952,7 +9842,7 @@ def A49.N19 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, y) => («후보자가되고자하는자또는정당» w x)
     --| 조건: 선거기간개시일전150일 (시점 a 는 선거기간개시일 전 150일부터의 기간 안)
-    cond := fun w (x, e, y) => (∃ a : Entity, («선거기간개시일전150일» w a))
+    cond := fun w (x, e, y) => (∃ a : Entity, («선거기간개시일전□» (.period { days := 150 }) w a))
     --| 행위: 전과기록조회 (사건 e 에서 x 가 y 의 전과기록을 z 에게 조회함), 장 (x 는 지방자치단체 y 의 장이다)
     act := fun w (x, e, y) => (∃ e : Entity, (∃ auto58 : Entity, ((«장/1» w auto58) ∧ («전과기록조회/4» w e x y auto58)))) }
 
@@ -10183,7 +10073,7 @@ def A57.N1 : NormB (Entity × Entity) :=
     --| 조건: 기탁금 (x 는 기탁금)
     cond := fun w (x, k) => («기탁금» w k)
     --| 행위: 반환 (x 가 y 를 반환함), 선거일후30일이내 (선거일 후 30일 이내)
-    act := fun w (x, k) => (∃ e : Entity, ((«반환/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («선거일후30일이내/1» w e))) }
+    act := fun w (x, k) => (∃ e : Entity, ((«반환/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («선거일후□» (.bound .le (.period { days := 30 })) w e))) }
 
 --| 공직선거법 · L001725.A57.P1 · 규범 N2 (declaration)
 def A57.N2 : NormB (Entity × Entity) :=
@@ -10205,7 +10095,7 @@ def A57.N3 : NormB (Entity × Entity) :=
     --| 조건: 부담비용 (x 가 기탁금에서 부담하여야 할 비용 y)
     cond := fun w (x, k) => («부담비용/1» w k)
     --| 행위: 납부 (사건 e: 경비 c 를 행위자가 선거관리위원회에 납부), 고지받은날후10일이내 (고지를 받은 날부터 10일 이내)
-    act := fun w (x, k) => (∃ e : Entity, ((«납부/1» w e) ∧ Sym.«행위자» w e x ∧ («고지받은날후10일이내/1» w e))) }
+    act := fun w (x, k) => (∃ e : Entity, ((«납부/1» w e) ∧ Sym.«행위자» w e x ∧ («고지받은날후□» (.bound .le (.period { days := 10 })) w e))) }
 
 --| 공직선거법 · L001725.A57.P3 · 규범 N4 (declaration)
 def A57.N4 : NormB (Entity × Entity) :=
@@ -10490,7 +10380,7 @@ def A60_3.N5 : NormB (Entity × Entity) :=
     --| 조건: 세대주명단교부신청 (x 가 세대주명단 교부를 구·시·군의 장 y 에게 신청함)
     cond := fun w (x, e) => («세대주명단교부신청» w e x)
     --| 행위: 서면 (e 는 서면으로 이루어진 사건이다), 신청 (x 는 법원에 대한 신청), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e) => (∃ f : Entity, ((«서면» w f) ∧ («신청/2» w f e) ∧ (∃ auto64 : Entity, ((«후보자등록기간개시일전5일» w auto64) ∧ («기한» w f auto64))))) }
+    act := fun w (x, e) => (∃ f : Entity, ((«서면» w f) ∧ («신청/2» w f e) ∧ (∃ auto64 : Entity, ((«후보자등록기간개시일전□» (.period { days := 5 }) w auto64) ∧ («기한» w f auto64))))) }
 
 --| 공직선거법 · L001725.A60_3.P4 · 규범 N6 (obligation)
 --| [병렬 2/2] 작성비용 함께 납부
@@ -10729,7 +10619,7 @@ def A61_2.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: 정당 (x 는 정당)
     subject := fun w (x, e, a) => («정당» w x)
     --| 조건: 선거일후30일이경과 (사건 a 로 선거일후 30일이 지남), 정당선거사무소 (x 는 정당선거사무소)
-    cond := fun w (x, e, a) => (∃ y : Entity, ((«선거일후30일이경과» w a) ∧ («정당선거사무소» w y)))
+    cond := fun w (x, e, a) => (∃ y : Entity, ((«선거일후□이경과» (.period { days := 30 }) w a) ∧ («정당선거사무소» w y)))
     --| 행위: 폐쇄 (사건 e 로 x 를 폐쇄), 지체없이 (사건 a 와 사건 e 사이에 지체 없이 관계)
     act := fun w (x, e, a) => (∃ y : Entity, (∃ e : Entity, ((«폐쇄» w e y) ∧ Sym.«행위자» w e x ∧ (Sym.timely "지체없이" "L001725.A13.P6" w a e)))) }
 
@@ -10851,7 +10741,7 @@ def A63.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k) => («교체선임» w x k)
     --| 행위: 교체선임가능수 (x 가 교체선임할 수 있는 선거사무원의 수가 y 이하이다 (상한 2배수))
-    act := fun w (x, k) => (∃ auto67 : Entity, ((«2배수» w auto67) ∧ («교체선임가능수» w x auto67))) }
+    act := fun w (x, k) => (∃ auto67 : Entity, ((Quantity.denotes w auto67 (.times (mkRat 2 1))) ∧ («교체선임가능수» w x auto67))) }
 
 --| 공직선거법 · L001725.A63.P2 · 규범 N3 (obligation)
 --| 회계책임자 포함
@@ -11327,7 +11217,7 @@ def A69.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 후보자 (x 는 후보자 (정당추천후보자 포함))
     subject := fun w (x, a, c) => («후보자» w x)
     --| 조건: 신문광고가능사항 (c 는 소속정당의 정강·정책, 후보자의 정견, 정치자금모금(대통령선거), 기타 홍보에 필요한 사항), 선거기간개시이후선거일전2일까지 (사건 a 가 선거기간개시일부터 선거일 전 2일까지의 기간에 속함)
-    cond := fun w (x, a, c) => ((«신문광고가능사항» w c) ∧ («선거기간개시이후선거일전2일까지» w a))
+    cond := fun w (x, a, c) => ((«신문광고가능사항» w c) ∧ («선거기간개시이후선거일전□» (.bound .le (.period { days := 2 })) w a))
     --| 행위: 게재 (정책공약집 y 에 사항 x 를 게재함)
     act := fun w (x, a, c) => (∃ e : Entity, ((«게재/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -11347,7 +11237,7 @@ def A69.N4 : NormB (Entity × Entity) :=
   { src := "L001725.A69.P3"
     kind := .permission
     --| 주체: 동일정당추천2인이상 (후보자 x 들은 같은 정당의 추천을 받은 2인 이상이다 (y 는 그 정당))
-    subject := fun w (xs, e) => (∃ p : Entity, («동일정당추천2인이상» w xs p))
+    subject := fun w (xs, e) => (∃ p : Entity, («동일정당추천□» (.bound .ge (.count 2 "인")) w xs p))
     --| 조건: -
     cond := fun w (xs, e) => («시·도지사선거» w e)
     --| 행위: 합동광고 (x 가 y 와 합동으로 인터넷광고를 함)
@@ -11430,7 +11320,7 @@ def A70.N5 : NormB (Entity) :=
     --| 조건: 방송광고 (x 는 선거운동을 위한 방송광고)
     cond := fun w i => («방송광고» w i)
     --| 행위: 적용 (사건 e 에서 선거기간이 긴 선거의 예에 따름), 방송법73조2항 (방송법 제73조제2항(방송광고 종류 등)), 방송광고판매대행5조 (방송광고판매대행 등에 관한 법률 제5조(방송광고의 판매대행))
-    act := fun w i => (¬ (∃ auto69 : Entity, ((«방송법73조2항» w auto69) ∧ («적용» w auto69 i))) ∧ ¬ (∃ auto70 : Entity, ((«방송광고판매대행5조» w auto70) ∧ («적용» w auto70 i)))) }
+    act := fun w i => (¬ (∃ auto69 : Entity, ((Quantity.denotes w auto69 (.ref "L000794.A73.P2")) ∧ («적용» w auto69 i))) ∧ ¬ (∃ auto70 : Entity, ((«방송광고판매대행5조» w auto70) ∧ («적용» w auto70 i)))) }
 
 --| 공직선거법 · L001725.A70.P5 · 규범 N6 (obligation)
 --| 방송시간대·방송권역 고려
@@ -11711,7 +11601,7 @@ def A73.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 선거운동기간중 (사건 e 가 선거운동기간 중에 일어남)
     cond := fun w (x, i, k) => ((«선거운동기간중» w i) ∧ («선거유형» w k))
     --| 행위: 후보자 (x 는 후보자 (정당추천후보자 포함)), 경력방송실시 (사건 e 로 방송사 x 가 후보자 y 의 경력방송을 실시함), 방송시설이용 (e 가 방송시설을 이용하는 행위임), 매회2분이내 (방송 1회의 길이가 2분 이내임)
-    act := fun w (x, i, k) => (∀ y : Entity, ((«후보자» w y) → (∃ e : Entity, ((«경력방송실시» w e y) ∧ Sym.«행위자» w e x ∧ («방송시설이용» w e x) ∧ («매회2분이내» w e))))) }
+    act := fun w (x, i, k) => (∀ y : Entity, ((«후보자» w y) → (∃ e : Entity, ((«경력방송실시» w e y) ∧ Sym.«행위자» w e x ∧ («방송시설이용» w e x) ∧ («매회□» (.bound .le (.period { minutes := 2 })) w e))))) }
 
 --| 공직선거법 · L001725.A73.P1 · 규범 N2 (permission)
 def A73.N2 : NormB (Entity × Entity) :=
@@ -11776,7 +11666,7 @@ def A81.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001725.A81.P1"
     kind := .permission
     --| 주체: 제87조제1항단체 (x 는 제87조제1항 각 호의 어느 하나에 해당하는 기관·단체)
-    subject := fun w (x, y, e) => (∃ g : Entity, ((«제87조제1항단체» w g) ∧ ¬ («해당» w x g)))
+    subject := fun w (x, y, e) => (∃ g : Entity, ((«□단체» (.ref "L001725.A87.P1") w g) ∧ ¬ («해당» w x g)))
     --| 조건: 후보자대담토론자 (x 는 후보자 또는 대담·토론자(대통령선거·시도지사선거, 선거사무소마다 지명된 1인)), 초청 (사건 e 에서 x 가 y 를 대담·토론회에 초청한다)
     cond := fun w (x, y, e) => ((«후보자대담토론자» w y) ∧ («초청» w e x y))
     --| 행위: 대담토론회 (x 는 소속정당의 정강정책 또는 후보자의 정견 등을 알아보기 위한 대담토론회), 개최 (사건 e 에서 x 가 대담·토론회 y 를 옥내에서 개최한다), 옥내 (x 는 옥내 장소)
@@ -11814,11 +11704,11 @@ def A81.N4 : NormB (Entity × Entity) :=
   { src := "L001725.A81.P3"
     kind := .obligation
     --| 주체: 제87조제1항단체 (x 는 제87조제1항 각 호의 어느 하나에 해당하는 기관·단체)
-    subject := fun w (x, e) => (∃ g : Entity, ((«제87조제1항단체» w g) ∧ ¬ («해당» w x g)))
+    subject := fun w (x, e) => (∃ g : Entity, ((«□단체» (.ref "L001725.A87.P1") w g) ∧ ¬ («해당» w x g)))
     --| 조건: 대담토론회 (x 는 소속정당의 정강정책 또는 후보자의 정견 등을 알아보기 위한 대담토론회)
     cond := fun w (x, e) => («대담토론회» w e)
     --| 행위: 신고 (사건 e 에서 x 가 y 에게 서면으로 신고한다 (대상 개체 c)), 주최단체 (x 는 대담·토론회를 개최하고자 하는 단체), 개최일전2일 (개최일전 2일까지)
-    act := fun w (x, e) => (∃ e2 c : Entity, ((«신고» w e2 x c) ∧ («주최단체» w c) ∧ (OT.evaluative "개최일전 2일까지" "L001725.A81.P3" w e2))) }
+    act := fun w (x, e) => (∃ e2 c : Entity, ((«신고» w e2 x c) ∧ («주최단체» w c) ∧ («개최일전□» (.period { days := 2 }) w e2))) }
 
 --| 공직선거법 · L001725.A81.P3 · 규범 N5 (obligation)
 --| 신고 시 첨부 의무 (첨부)
@@ -11826,7 +11716,7 @@ def A81.N5 : NormB (Entity) :=
   { src := "L001725.A81.P3"
     kind := .obligation
     --| 주체: 제87조제1항단체 (x 는 제87조제1항 각 호의 어느 하나에 해당하는 기관·단체)
-    subject := fun w x => (∃ g : Entity, ((«제87조제1항단체» w g) ∧ ¬ («해당» w x g)))
+    subject := fun w x => (∃ g : Entity, ((«□단체» (.ref "L001725.A87.P1") w g) ∧ ¬ («해당» w x g)))
     --| 조건: 대담토론회 (x 는 소속정당의 정강정책 또는 후보자의 정견 등을 알아보기 위한 대담토론회)
     cond := fun w x => («대담토론회» w x)
     --| 행위: 참석승낙서 (x 는 초청된 후보자 또는 대담·토론자의 참석승낙서), 게시첩부 (사건 e 에서 x 가 표지 y 를 게시 또는 첩부한다)
@@ -11838,7 +11728,7 @@ def A81.N6 : NormB (Entity × Entity) :=
   { src := "L001725.A81.P4"
     kind := .obligation
     --| 주체: 제87조제1항단체 (x 는 제87조제1항 각 호의 어느 하나에 해당하는 기관·단체)
-    subject := fun w (x, e) => (∃ g : Entity, ((«제87조제1항단체» w g) ∧ ¬ («해당» w x g)))
+    subject := fun w (x, e) => (∃ g : Entity, ((«□단체» (.ref "L001725.A87.P1") w g) ∧ ¬ («해당» w x g)))
     --| 조건: 대담토론회 (x 는 소속정당의 정강정책 또는 후보자의 정견 등을 알아보기 위한 대담토론회), 개최 (사건 e 에서 x 가 대담·토론회 y 를 옥내에서 개최한다)
     cond := fun w (x, e) => ((«대담토론회» w e) ∧ («개최» w e e))
     --| 행위: 표지 (x 는 관할선거관리위원회가 교부한 표지), 게시첩부 (사건 e 에서 x 가 표지 y 를 게시 또는 첩부한다)
@@ -11850,7 +11740,7 @@ def A81.N7 : NormB (Entity × Entity × Entity) :=
   { src := "L001725.A81.P5"
     kind := .constitutive
     --| 주체: 제87조제1항단체 (x 는 제87조제1항 각 호의 어느 하나에 해당하는 기관·단체)
-    subject := fun w (x, y, e) => (∃ g : Entity, ((«제87조제1항단체» w g) ∧ ¬ («해당» w x g)))
+    subject := fun w (x, y, e) => (∃ g : Entity, ((«□단체» (.ref "L001725.A87.P1") w g) ∧ ¬ («해당» w x g)))
     --| 조건: 대담토론회 (x 는 소속정당의 정강정책 또는 후보자의 정견 등을 알아보기 위한 대담토론회), 초청 (사건 e 에서 x 가 y 를 대담·토론회에 초청한다)
     cond := fun w (x, y, e) => ((«대담토론회» w e) ∧ («초청» w e x y))
     --| 행위: 공평실시 (사건 e 에서 x 가 대담·토론을 모든 후보자에게 공평하게 실시한다)
@@ -11863,7 +11753,7 @@ def A81.N8 : NormB (Entity × Entity) :=
   { src := "L001725.A81.P5"
     kind := .obligation
     --| 주체: 제87조제1항단체 (x 는 제87조제1항 각 호의 어느 하나에 해당하는 기관·단체)
-    subject := fun w (x, e) => (∃ g : Entity, ((«제87조제1항단체» w g) ∧ ¬ («해당» w x g)))
+    subject := fun w (x, e) => (∃ g : Entity, ((«□단체» (.ref "L001725.A87.P1") w g) ∧ ¬ («해당» w x g)))
     --| 조건: 대담토론회 (x 는 소속정당의 정강정책 또는 후보자의 정견 등을 알아보기 위한 대담토론회), 개최 (사건 e 에서 x 가 대담·토론회 y 를 옥내에서 개최한다)
     cond := fun w (x, e) => ((«대담토론회» w e) ∧ («개최» w e e))
     --| 행위: 공정진행 (사건 e 에서 대담·토론이 공정하게 진행된다)
@@ -11887,7 +11777,7 @@ def A81.N10 : NormB (Entity × Entity × Entity) :=
   { src := "L001725.A81.P7"
     kind := .declaration
     --| 주체: 제87조제1항단체 (x 는 제87조제1항 각 호의 어느 하나에 해당하는 기관·단체)
-    subject := fun w (x, y, c) => (∃ g : Entity, ((«제87조제1항단체» w g) ∧ ¬ («해당» w x g)))
+    subject := fun w (x, y, c) => (∃ g : Entity, ((«□단체» (.ref "L001725.A87.P1") w g) ∧ ¬ («해당» w x g)))
     --| 조건: 대담토론회 (x 는 소속정당의 정강정책 또는 후보자의 정견 등을 알아보기 위한 대담토론회), 개최 (사건 e 에서 x 가 대담·토론회 y 를 옥내에서 개최한다)
     cond := fun w (x, y, c) => ((«대담토론회» w y) ∧ («개최» w x y))
     --| 행위: 비용부담 (사건 e 에서 x 가 y 에게 비용 c 를 부담시킨다)
@@ -11963,7 +11853,7 @@ def A82_3.N1 : NormB (Entity × Entity) :=
     --| 조건: 중앙선거방송토론위원회 (x 는 중앙선거방송토론위원회), 선거에참여하지않음공표정당 (x 는 선거에 참여하지 아니할 것을 공표한 정당)
     cond := fun w (x, e) => ((«중앙선거방송토론위원회» w x) ∧ ¬ («선거에참여하지않음공표정당» w x))
     --| 행위: 정책토론회개최 (사건 e 로 x 가 정책토론회 c 를 개최한다), 방송통한정강정책전달 (정당 x 가 방송을 통하여 정강ㆍ정책 c 를 알릴 수 있도록 함), 선거일전90일부터후보자등록신청개시일전일까지 (선거일전 90일부터 후보자등록신청개시일 전일까지)
-    act := fun w (x, e) => (∃ c : Entity, ((«정책토론회개최» w x c) ∧ («방송통한정강정책전달» w x c) ∧ (OT.evaluative "선거일전 90일부터 후보자등록신청개시일 전일까지" "L001725.A82_3.P1" w e))) }
+    act := fun w (x, e) => (∃ c : Entity, ((«정책토론회개최» w x c) ∧ («방송통한정강정책전달» w x c) ∧ («선거일전□부터후보자등록신청개시일전일까지» (.period { days := 90 }) w e))) }
 
 --| 공직선거법 · L001725.A82_7.P1 · 규범 N1 (permission)
 --| 주체는 후보자 (대통령선거 정당추천후보자 등 확장 포함); 게재 장소는 인터넷언론사 홈페이지
@@ -12025,7 +11915,7 @@ def A82_7.N5 : NormB (Entity × Entity) :=
     --| 행위: -
     act := fun w (x, i) => (∃ e : Entity, ((«인터넷광고게재» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 제1항경우 (x 는 인터넷광고 제1항의 경우 (후보자가 인터넷언론사 홈페이지에 광고하는 경우))
-    exempt := fun w (x, i) => («제1항경우» w i) }
+    exempt := fun w (x, i) => («□경우» (.ref "L001725.A82_7.P1") w i) }
 
 --| 공직선거법 · L001725.A82_8.P1 · 규범 N1 (prohibition)
 def A82_8.N1 : NormB (Entity × Entity × Entity × Entity) :=
@@ -12034,7 +11924,7 @@ def A82_8.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 누구든지 (x 는 누구든지(모든 사람))
     subject := fun w (x, a, e, y) => («누구든지» w x)
     --| 조건: 선거일전90일이후 (사건 a 가 선거일 전 90일부터 선거일까지 기간에 속함), 딥페이크영상등 (x 는 인공지능 기술 등을 이용하여 만든 실제와 구분하기 어려운 가상의 음향·이미지·영상 등), 선거운동 (사건 e 는 선거운동 행위이다)
-    cond := fun w (x, a, e, y) => ((«선거일전90일이후/1» w a) ∧ («딥페이크영상등» w y) ∧ («선거운동» w e x))
+    cond := fun w (x, a, e, y) => ((«선거일전□이후» (.period { days := 90 }) w a) ∧ («딥페이크영상등» w y) ∧ («선거운동» w e x))
     --| 행위: 제작편집유포상영게시 (사건 e 는 개체 y 를 제작·편집·유포·상영 또는 게시하는 행위)
     act := fun w (x, a, e, y) => («제작편집유포상영게시» w e y) }
 
@@ -12046,7 +11936,7 @@ def A82_8.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 누구든지 (x 는 누구든지(모든 사람))
     subject := fun w (x, e, y, c) => («누구든지» w x)
     --| 조건: 선거일전90일이후 (사건 a 가 선거일 전 90일부터 선거일까지 기간에 속함), 선거운동 (사건 e 는 선거운동 행위이다), 딥페이크영상등 (x 는 인공지능 기술 등을 이용하여 만든 실제와 구분하기 어려운 가상의 음향·이미지·영상 등), 제작편집유포상영게시 (사건 e 는 개체 y 를 제작·편집·유포·상영 또는 게시하는 행위)
-    cond := fun w (x, e, y, c) => (∃ a : Entity, (¬ («선거일전90일이후/1» w a) ∧ («선거운동» w e x) ∧ («딥페이크영상등» w y) ∧ («제작편집유포상영게시» w e y)))
+    cond := fun w (x, e, y, c) => (∃ a : Entity, (¬ («선거일전□이후» (.period { days := 90 }) w a) ∧ («선거운동» w e x) ∧ («딥페이크영상등» w y) ∧ («제작편집유포상영게시» w e y)))
     --| 행위: 가상정보표시 (사건 e 에서 개체 c 가 인공지능 기술로 만든 가상의 정보라는 사실을 명확히 인식할 수 있도록 표시됨)
     act := fun w (x, e, y, c) => (∃ f : Entity, ((«가상정보표시» w f c) ∧ Sym.«대상» w f y)) }
 
@@ -12209,7 +12099,7 @@ def A89.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 정당 (x 는 정당), 후보자 (x 는 후보자 (정당추천후보자 포함))
     subject := fun w (x, e, a) => ((«정당» w x) ∨ («후보자» w x))
     --| 조건: 정당후보자기관 (x 는 정당이나 후보자(후보자가 되려는 사람 포함)가 설립·운영하는 기관·단체·조직·시설), 선거일전180일이후 (사건 a 이 선거일전 180일(보궐선거등은 선거 실시사유 확정 시)부터 선거일까지 기간에 속함)
-    cond := fun w (x, e, a) => ((«정당후보자기관» w a) ∧ Sym.«행위자» w e x ∧ («선거일전180일이후» w e a))
+    cond := fun w (x, e, a) => ((«정당후보자기관» w a) ∧ Sym.«행위자» w e x ∧ («선거일전□이후/1.2» (.period { days := 180 }) w e a))
     --| 행위: 선전 (사건 e 로 개체 x 를 명의 유추 방법으로 벽보·현수막·방송·신문·통신·잡지·인쇄물 등을 이용하거나 그 밖의 방법으로 선전), 선거구민대상영향행위 (x 는 당해 선거구민을 대상으로 선거에 영향을 미치는 행위)
     act := fun w (x, e, a) => ¬ (∃ e2 : Entity, ((«선전» w e2 a) ∧ Sym.«행위자» w e2 x ∧ («선거구민대상영향행위» w a)))
     --| 면제: 모금고지광고 (x 는 정치자금법 제15조에 따른 모금을 위한 고지·광고)
@@ -12223,7 +12113,7 @@ def A90.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, e, k) => («사람» w x)
     --| 조건: -
-    cond := fun w (x, e, k) => ((«선거» w k) ∧ («선거일전120일내» w e k))
+    cond := fun w (x, e, k) => ((«선거» w k) ∧ («선거일전□/1.2» (.bound .le (.period { days := 120 })) w e k))
     --| 행위: 시설물설치 (x 가 사건 e 로 광고물·광고시설·표시물·상징물 등을 설치·진열·게시·배부·착용·제작·판매한다), 선거영향목적 (사건 e 가 선거에 영향을 미치게 하기 위한 것이다), 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐)), 광고시설 (x 는 화환·풍선·간판·현수막·애드벌룬·기구류·선전탑·그 밖의 광고물 또는 광고시설이다), 표시물 (x 는 표찰 그 밖의 표시물이다), 후보자상징물 (x 는 후보자를 상징하는 인형·마스코트 등 상징물이다)
     act := fun w (x, e, k) => (((«시설물설치» w x e) ∧ («선거영향목적» w e k) ∧ ¬ («행위» w e) ∧ («광고시설» w e)) ∨ («표시물» w e) ∨ («후보자상징물» w e))
     --| 면제: 통상정당활동 (e 는 정당법 제37조제2항에 따른 통상적인 정당활동이다), 의례직무행위 (e 는 의례적이거나 직무상·업무상의 행위이다)
@@ -12427,7 +12317,7 @@ def A97.N3 : NormB (Entity × Entity) :=
     --| 주체: 간행물종사자 (x 는 방송·신문·통신·잡지 등 간행물을 경영·관리하거나 편집·취재·집필·보도하는 자)
     subject := fun w (x, c) => («간행물종사자» w x)
     --| 조건: 제1항제2항이익 (c 는 제1항 및 제2항의 규정에 의한 금품·향응 기타 이익)
-    cond := fun w (x, c) => («제1항제2항이익» w c)
+    cond := fun w (x, c) => («□□이익» (.ref "L001725.A97.P1") (.ref "L001725.A97.P2") w c)
     --| 행위: 이익수수 (x 가 이익 c 를 받거나 권유·요구·약속함)
     act := fun w (x, c) => («이익수수» w x c) }
 
@@ -12540,7 +12430,7 @@ def A103.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 누구든지 (x 는 누구든지(모든 사람))
     subject := fun w (x, e, c) => («누구든지» w x)
     --| 조건: 선거기간중 (시점 t 가 선거기간 중), 선거영향목적 (사건 e 가 선거에 영향을 미치게 하기 위한 것이다), 향우회종친회동창회단합대회야유회 (c 는 향우회·종친회·동창회·단합대회·야유회 등 모임), 참가인원25명초과 (c 는 참가 인원이 25명을 초과하는 모임), 집회모임개최 (사건 e 가 집회 또는 모임 c 를 개최하는 행위)
-    cond := fun w (x, e, c) => ((«선거기간중» w e) ∧ («선거영향목적» w e x) ∧ ((«향우회종친회동창회단합대회야유회» w c) ∨ («참가인원25명초과» w c)) ∧ («집회모임개최» w e c))
+    cond := fun w (x, e, c) => ((«선거기간중» w e) ∧ («선거영향목적» w e x) ∧ ((«향우회종친회동창회단합대회야유회» w c) ∨ («참가인원□» (.bound .gt (.count 25 "명")) w c)) ∧ («집회모임개최» w e c))
     --| 행위: -
     act := fun w (x, e, c) => False }
 
@@ -12563,7 +12453,7 @@ def A103.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 누구든지 (x 는 누구든지(모든 사람))
     subject := fun w (x, e, c, a) => («누구든지» w x)
     --| 조건: 선거일전90일이후 (사건 a 가 선거일 전 90일부터 선거일까지 기간에 속함), 후보자관련저서 (c 는 후보자(되고자 하는 자 포함)와 관련있는 저서), 출판기념회 (c 는 저서의 출판기념회)
-    cond := fun w (x, e, c, a) => ((«선거일전90일이후/1» w a) ∧ («후보자관련저서» w c x) ∧ («출판기념회» w c))
+    cond := fun w (x, e, c, a) => ((«선거일전□이후» (.period { days := 90 }) w a) ∧ («후보자관련저서» w c x) ∧ («출판기념회» w c))
     --| 행위: -
     act := fun w (x, e, c, a) => False }
 
@@ -12686,7 +12576,7 @@ def A108_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 선거여론조사기관 (x 는 등록증을 교부받은 여론조사 기관·단체)
     subject := fun w (x, r, s) => («선거여론조사기관» w x)
     --| 조건: 선거여론조사실시 (x 가 공표·보도 목적으로 전화를 이용하여 선거 여론조사 k 를 실시한다), 개시일전5일이내 (여론조사 개시일 전 5일까지), 관할선거여론조사심의위원회 (x 는 관할 선거여론조사심의위원회)
-    cond := fun w (x, r, s) => (∃ k t : Entity, ((«선거여론조사실시» w x k) ∧ (Sym.timely "여론조사 개시일 전 5일까지" "L001725.A108_2.P3" w k t) ∧ («관할선거여론조사심의위원회» w s)))
+    cond := fun w (x, r, s) => (∃ k t : Entity, ((«선거여론조사실시» w x k) ∧ («개시일전□» (.bound .le (.period { days := 5 })) w k t) ∧ («관할선거여론조사심의위원회» w s)))
     --| 행위: 요청서제출 (사건 e 에서 x 가 기관 y 에 요청서 z 를 제출한다)
     act := fun w (x, r, s) => (∃ e : Entity, ((«요청서제출» w e x r) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e s ∧ Sym.«대상» w e r)) }
 
@@ -12699,7 +12589,7 @@ def A108_2.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, r, c, e0) => ((«요청서» w r) ∧ («제출받음» w x r e0))
     --| 행위: 요청서송부 (사건 e 에서 x 가 사업자 y 에게 요청서 z 를 송부한다), 이동통신사업자 (x 는 이동통신사업자), 송부기한2일 (제출받은 날부터 2일 이내)
-    act := fun w (x, r, c, e0) => (∃ e : Entity, ((«요청서송부» w e x r) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c ∧ («이동통신사업자» w c) ∧ Sym.«대상» w e r ∧ (Sym.timely "제출받은 날부터 2일 이내" "L001725.A108_2.P3" w e0 e))) }
+    act := fun w (x, r, c, e0) => (∃ e : Entity, ((«요청서송부» w e x r) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c ∧ («이동통신사업자» w c) ∧ Sym.«대상» w e r ∧ («송부기한□» (.period { days := 2 }) w e0 e))) }
 
 --| 공직선거법 · L001725.A108_2.P4 · 규범 N5 (obligation)
 def A108_2.N5 : NormB (Entity × Entity) :=
@@ -12869,9 +12759,9 @@ def A111.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c, a) => True
     --| 행위: 의정활동보고 (사건 e 로 국회의원 또는 지방의회의원 x 가 의정활동 c 를 보고함), 선거일전90일이후 (사건 a 가 선거일 전 90일부터 선거일까지 기간에 속함), 전자우편문자메시지 (x 는 전자우편 또는 문자메시지)
-    act := fun w (x, c, a) => (∃ e : Entity, ((«의정활동보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ ¬ ((«선거일전90일이후/1» w a) ∧ ¬ ((«인터넷홈페이지게시» w e) ∨ («전자우편문자메시지» w e)))))
+    act := fun w (x, c, a) => (∃ e : Entity, ((«의정활동보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ ¬ ((«선거일전□이후» (.period { days := 90 }) w a) ∧ ¬ ((«인터넷홈페이지게시» w e) ∨ («전자우편문자메시지» w e)))))
     --| 면제: 선거일전90일이후 (사건 a 가 선거일 전 90일부터 선거일까지 기간에 속함), 전자우편문자메시지 (x 는 전자우편 또는 문자메시지)
-    exempt := fun w (x, c, a) => (∃ e : Entity, ((«선거일전90일이후/1» w a) ∧ ¬ ((«인터넷홈페이지게시» w e) ∨ («전자우편문자메시지» w e)))) }
+    exempt := fun w (x, c, a) => (∃ e : Entity, ((«선거일전□이후» (.period { days := 90 }) w a) ∧ ¬ ((«인터넷홈페이지게시» w e) ∨ («전자우편문자메시지» w e)))) }
 
 --| 공직선거법 · L001725.A111.P2 · 규범 N2 (permission)
 --| 조건은 의정보고회를 개최하는 때; 주최 술어는 vocab에 없으나 의정보고회 개최자를 가리킴
@@ -12919,7 +12809,7 @@ def A111.N5 : NormB (Entity × Entity) :=
     --| 조건: 보고서우편발송 (x 가 보고서를 우편으로 발송함), 발송수량범위 (c 는 보고서 발송 수량의 범위 안에 있음 (개체 y)), 선거구민 (x 는 선거구의 주민(선거구민))
     cond := fun w (x, s) => (∃ y : Entity, ((«보고서우편발송» w x s) ∧ («발송수량범위» w s x) ∧ («선거구민» w y) ∧ («세대주» w y)))
     --| 행위: 신청 (x 는 법원에 대한 신청), 장 (x 는 지방자치단체 y 의 장이다), 서면 (e 는 서면으로 이루어진 사건이다), 세대주명단 (x 는 선거구민인 세대주의 성명·주소 명단)
-    act := fun w (x, s) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto77 : Entity, ((«장/1» w auto77) ∧ Sym.«상대방» w e auto77)) ∧ (∃ auto78 : Entity, ((«서면» w auto78) ∧ («수단» w e auto78))) ∧ (∃ auto79 : Entity, ((«세대주명단» w auto79) ∧ Sym.«대상» w e auto79)) ∧ («연1회» w e))) }
+    act := fun w (x, s) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto77 : Entity, ((«장/1» w auto77) ∧ Sym.«상대방» w e auto77)) ∧ (∃ auto78 : Entity, ((«서면» w auto78) ∧ («수단» w e auto78))) ∧ (∃ auto79 : Entity, ((«세대주명단» w auto79) ∧ Sym.«대상» w e auto79)) ∧ (Quantity.denotes w e (.freq 1 { years := 1 })))) }
 
 --| 공직선거법 · L001725.A111.P3 · 규범 N6 (obligation)
 --| 다른 법률 규정에도 불구하고 — overrides 확인 필요; 작성·교부 두 의무를 연언으로 묶음
@@ -12977,7 +12867,7 @@ def A113.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, c) => True
     --| 조건: 제1항행위 (c 는 제1항에 규정된 행위 (제공·의사표시·약속·수령·승낙 중 하나))
-    cond := fun w (x, y, c) => («제1항행위» w c y)
+    cond := fun w (x, y, c) => («□행위» (.ref "L001725.A113.P1") w c y)
     --| 행위: 약속지시권유알선요구 (x 가 y 에게 제1항 행위를 약속·지시·권유·알선·요구함)
     act := fun w (x, y, c) => («약속지시권유알선요구» w x y c) }
 
@@ -13151,7 +13041,7 @@ def A121.N2 : NormB (Entity × Entity) :=
     --| 조건: 단수 (x 는 100만원 미만의 단수 금액), 선거비용제한액 (x 는 선거비용제한액), 단수정산 (c 는 단수 x 를 100만원으로 정산한 금액)
     cond := fun w (c, e) => (∃ b : Entity, ((«단수» w b) ∧ («선거비용제한액/2» w c e) ∧ («단수정산» w c b)))
     --| 행위: 단수 (x 는 100만원 미만의 단수 금액), 단수정산 (c 는 단수 x 를 100만원으로 정산한 금액)
-    act := fun w (c, e) => (∀ b : Entity, ((«단수» w b) → (∃ auto83 : Entity, ((«100만원» w auto83) ∧ («단수정산» w b auto83))))) }
+    act := fun w (c, e) => (∀ b : Entity, ((«단수» w b) → (∃ auto83 : Entity, ((Quantity.denotes w auto83 (.money 1000000)) ∧ («단수정산» w b auto83))))) }
 
 --| 공직선거법 · L001725.A121.P2 · 규범 N4 (declaration)
 --| 해당 선거 때마다 정함
@@ -13246,7 +13136,7 @@ def A122_2.N5 : NormB (Entity) :=
     --| 조건: 투표참관인 (x 는 투표참관인), 사전투표참관인 (x 는 사전투표참관인이다)
     cond := fun w x => ((«투표참관인» w x) ∨ («사전투표참관인» w x))
     --| 행위: 지급 (사건 e 에서 x 가 y 에게 수당 또는 실비를 지급함)
-    act := fun w x => (∃ e : Entity, ((«지급/1» w e) ∧ Sym.«대상» w e x ∧ (∃ auto84 : Entity, ((«참관인수당10만원» w auto84) ∧ Sym.«내용» w e auto84)))) }
+    act := fun w x => (∃ e : Entity, ((«지급/1» w e) ∧ Sym.«대상» w e x ∧ (∃ auto84 : Entity, ((«참관인수당□» (.money 100000) w auto84) ∧ Sym.«내용» w e auto84)))) }
 
 --| 공직선거법 · L001725.A122_2.P4 · 규범 N6 (declaration)
 def A122_2.N6 : NormB (Entity) :=
@@ -13257,7 +13147,7 @@ def A122_2.N6 : NormB (Entity) :=
     --| 조건: 개표참관인 (x 는 개표참관인이다)
     cond := fun w x => («개표참관인» w x)
     --| 행위: 지급 (사건 e 에서 x 가 y 에게 수당 또는 실비를 지급함)
-    act := fun w x => (∃ e : Entity, ((«지급/1» w e) ∧ Sym.«대상» w e x ∧ (∃ auto85 : Entity, ((«참관인수당10만원» w auto85) ∧ Sym.«내용» w e auto85)))) }
+    act := fun w x => (∃ e : Entity, ((«지급/1» w e) ∧ Sym.«대상» w e x ∧ (∃ auto85 : Entity, ((«참관인수당□» (.money 100000) w auto85) ∧ Sym.«내용» w e auto85)))) }
 
 --| 공직선거법 · L001725.A122_2.P4 · 규범 N7 (obligation)
 --| 개표참관 중 교체 수당도 같은 조건
@@ -13269,7 +13159,7 @@ def A122_2.N7 : NormB (Entity) :=
     --| 조건: 투표참관인 (x 는 투표참관인), 사전투표참관인 (x 는 사전투표참관인이다), 개표참관인 (x 는 개표참관인이다)
     cond := fun w x => ((«투표참관인» w x) ∨ («사전투표참관인» w x) ∨ («개표참관인» w x))
     --| 행위: 6시간이상출석 (x 는 6시간 이상 출석한 사람이다), 지급 (사건 e 에서 x 가 y 에게 수당 또는 실비를 지급함)
-    act := fun w x => ((«6시간이상출석» w x) → (∃ e : Entity, ((«지급/1» w e) ∧ Sym.«대상» w e x))) }
+    act := fun w x => ((«□출석» (.bound .ge (.period { hours := 6 })) w x) → (∃ e : Entity, ((«지급/1» w e) ∧ Sym.«대상» w e x))) }
 
 --| 공직선거법 · L001725.A135.P1 · 규범 N1 (permission)
 --| 주체는 원문상 명시되지 않음; 지급 주체를 선거관리위원회로 추정하지 않고 x 로 둠
@@ -13618,7 +13508,7 @@ def A141.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 정당 (x 는 정당)
     subject := fun w (x, k, d) => («정당» w x)
     --| 조건: 선거실시중선거구민당원 (x 는 선거가 실시중인 선거구 안이나 선거구민인 당원), 당원집회 (x 는 당원수련회 등 당원집회)
-    cond := fun w (x, k, d) => ((«선거일전30일부터선거일까지» w d) ∧ (∃ y : Entity, ((«선거실시중선거구민당원» w y) ∧ («당원집회» w k))))
+    cond := fun w (x, k, d) => ((«선거일전□부터선거일까지» (.period { days := 30 }) w d) ∧ (∃ y : Entity, ((«선거실시중선거구민당원» w y) ∧ («당원집회» w k))))
     --| 행위: 당원집회개최 (사건 e 가 당원집회 x 를 개최하는 행위)
     act := fun w (x, k, d) => (∃ e : Entity, ((«당원집회개최» w e k) ∧ Sym.«행위자» w e x))
     --| 면제: 당원간면접 (x 는 당무 연락·지시 등을 위해 일시적으로 이루어지는 당원 간 면접)
@@ -13632,7 +13522,7 @@ def A141.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 정당 (x 는 정당)
     subject := fun w (x, k, l) => («정당» w x)
     --| 조건: 당원집회 (x 는 당원수련회 등 당원집회)
-    cond := fun w (x, k, l) => ((«선거일전90일부터» w k) ∧ («당원집회» w k) ∧ («개최지역» w l) ∧ ¬ («중앙당연수시설개최» w k))
+    cond := fun w (x, k, l) => ((«선거일전□부터» (.period { days := 90 }) w k) ∧ («당원집회» w k) ∧ («개최지역» w l) ∧ ¬ («중앙당연수시설개최» w k))
     --| 행위: 신고완료 (사건 x 에 대해 개최지역 관할 구·시·군선거관리위원회에 신고가 이루어짐)
     act := fun w (x, k, l) => (∃ e : Entity, ((«신고완료» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k))
     --| 대체 이행: 허용개최장소 (x 는 정당 사무소·주민회관·공공기관 사무소 등 공공시설 또는 다수인 왕래장소가 아닌 공개된 장소)
@@ -13983,7 +13873,7 @@ def A150.N6 : NormB (Entity × Entity) :=
     --| 주체: 관할선거관리위원회 (x 는 정당 y 의 등록사무를 처리하는 관할선거관리위원회)
     subject := fun w (x, p) => (∃ b : Entity, («관할선거관리위원회/1» w b))
     --| 조건: 의석보유정당 (x 는 국회에 의석을 가진 정당), 소속지역구의원5명이상 (x 는 국회에 5명 이상의 소속 지역구국회의원을 가진 정당), 직전선거득표3퍼센트이상 (x 는 직전 선거에서 전국 유효투표총수의 100분의 3 이상을 득표한 정당)
-    cond := fun w (x, p) => ((«의석보유정당» w p) ∧ ((«소속지역구의원5명이상» w p) ∨ («직전선거득표3퍼센트이상» w p)))
+    cond := fun w (x, p) => ((«의석보유정당» w p) ∧ ((«소속지역구의원□» (.bound .ge (.count 5 "명")) w p) ∨ («직전선거득표□» (.bound .ge (.ratio (mkRat 3 100))) w p)))
     --| 행위: 전국통일기호우선 (x 는 전국적으로 통일된 기호를 우선하여 부여받는 정당)
     act := fun w (x, p) => («전국통일기호우선» w p) }
 
@@ -14202,7 +14092,7 @@ def A152.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 투표용지모형 (x 는 투표용지의 모형)
     cond := fun w (x, m, e) => («투표용지모형» w m)
     --| 행위: 공고 (사건 e 가 사전투표소 설치 공고 (명칭ㆍ소재지ㆍ설치운영기간)), 선거일전7일 (선거일전 7일까지)
-    act := fun w (x, m, e) => (∃ e : Entity, ((«공고» w e m) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e m ∧ (OT.evaluative "선거일전 7일까지" "L001725.A152.P1" w e))) }
+    act := fun w (x, m, e) => (∃ e : Entity, ((«공고» w e m) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e m ∧ («선거일전□» (.period { days := 7 }) w e))) }
 
 --| 공직선거법 · L001725.A152.P2 · 규범 N2 (obligation)
 def A152.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -14270,7 +14160,7 @@ def A154.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 거소투표자 (x 는 거소투표자 (정의어)), 거소투표용지 (x 는 거소투표용지)
     cond := fun w (x, i, k) => ((«거소투표자» w i) ∧ («거소투표용지» w k))
     --| 행위: 발송 (사건 e 는 개체 y 에게 투표안내문 c 를 발송하는 것), 선거일전10일 (선거일 전 10일까지)
-    act := fun w (x, i, k) => (∃ e : Entity, ((«발송/2» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ (OT.evaluative "선거일 전 10일까지" "L001725.A154.P1" w e))) }
+    act := fun w (x, i, k) => (∃ e : Entity, ((«발송/2» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ («선거일전□» (.period { days := 10 }) w e))) }
 
 --| 공직선거법 · L001725.A154.P2 · 규범 N3 (power)
 def A154.N3 : NormB (Entity × Entity × Entity) :=
@@ -14642,9 +14532,9 @@ def A157.N9 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 동시입장 (사건 e 에서 2인 이상이 같은 기표소에 동시에 들어간다)
-    act := fun w x => ¬ (∃ e : Entity, ((«동시입장» w e x) ∧ ¬ («제6항경우» w e)))
+    act := fun w x => ¬ (∃ e : Entity, ((«동시입장» w e x) ∧ ¬ («□경우» (.ref "L001725.A157.P6") w e)))
     --| 면제: -
-    exempt := fun w x => (∃ e : Entity, («제6항경우» w e)) }
+    exempt := fun w x => (∃ e : Entity, («□경우» (.ref "L001725.A157.P6") w e)) }
 
 --| 공직선거법 · L001725.A158.P1 · 규범 N1 (permission)
 def A158.N1 : NormB (Entity × Entity) :=
@@ -15105,7 +14995,7 @@ def A172.N2 : NormB (Entity × Entity) :=
     --| 주체: 구시군선관위 (x 는 구ㆍ시ㆍ군선거관리위원회)
     subject := fun w (x, y) => («구시군선관위» w x)
     --| 조건: 개표소2개이상설치 (x 는 제173조제2항에 따라 2개 이상 설치된 개표소이다)
-    cond := fun w (x, y) => («개표소2개이상설치» w y)
+    cond := fun w (x, y) => («개표소□설치» (.bound .ge (.count 2 "개")) w y)
     --| 행위: 개표소위원배치 (사건 e 에서 구시군위원 x 를 개표소 y 에 비등하게 지정ㆍ배치한다)
     act := fun w (x, y) => (∃ e : Entity, ((«개표소위원배치» w e y) ∧ Sym.«행위자» w e x)) }
 
@@ -15676,7 +15566,7 @@ def A187.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 국회의장통지 (사건 e 에서 x 가 국회의장에게 결정 결과를 통지한다)
     act := fun w (x, y, e) => (∃ f : Entity, («국회의장통지/3» w f x y))
     --| 면제: 후보자1인 (x 는 후보자가 1인인 선거이다), 선거권자총수3분의1이상득표 (x 의 득표수가 선거권자총수의 3분의 1 이상이다)
-    exempt := fun w (x, y, e) => (∃ k : Entity, ((«후보자1인» w k) ∧ ¬ («선거권자총수3분의1이상득표» w y))) }
+    exempt := fun w (x, y, e) => (∃ k : Entity, ((«후보자□» (.count 1 "인") w k) ∧ ¬ («선거권자총수□득표» (.bound .ge (.ratio (mkRat 1 3))) w y))) }
 
 --| 공직선거법 · L001725.A187.P2 · 규범 N3 (declaration)
 --| 중앙선거관리위원회의 통지가 선행 조건
@@ -15744,7 +15634,7 @@ def A188.N2 : NormB (Entity × Entity) :=
     --| 주체: 선거구선관위 (x 는 선거구선거관리위원회)
     subject := fun w (x, i) => («선거구선관위» w x)
     --| 조건: 후보자등록마감시각후보자1인 (등록마감시각에 지역구국회의원후보자가 1인이다)
-    cond := fun w (x, i) => («후보자등록마감시각후보자1인» w i)
+    cond := fun w (x, i) => («후보자등록마감시각후보자□» (.count 1 "인") w i)
     --| 행위: 투표실시 (e 는 선거구 y 에서의 투표 실시)
     act := fun w (x, i) => ¬ («투표실시/1» w i) }
 
@@ -15755,7 +15645,7 @@ def A188.N3 : NormB (Entity × Entity) :=
     --| 주체: 선거구선관위 (x 는 선거구선거관리위원회)
     subject := fun w (x, i) => («선거구선관위» w x)
     --| 조건: 후보자등록마감시각후보자1인 (등록마감시각에 지역구국회의원후보자가 1인이다)
-    cond := fun w (x, i) => («후보자등록마감시각후보자1인» w i)
+    cond := fun w (x, i) => («후보자등록마감시각후보자□» (.count 1 "인") w i)
     --| 행위: 선거일당선결정 (선거일에 x 를 당선인으로 결정한다)
     act := fun w (x, i) => (∃ e : Entity, («선거일당선결정» w e i)) }
 
@@ -15766,7 +15656,7 @@ def A188.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 선거구선관위 (x 는 선거구선거관리위원회)
     subject := fun w (x, i, k) => («선거구선관위» w x)
     --| 조건: 투표중사퇴1인 (투표시간 중 후보자 x 가 사퇴 등으로 후보자수가 1인이 됨 (사건 k))
-    cond := fun w (x, i, k) => («투표중사퇴1인» w k i)
+    cond := fun w (x, i, k) => («투표중사퇴□» (.count 1 "인") w k i)
     --| 행위: 투표실시 (e 는 선거구 y 에서의 투표 실시), 투표당선결정 (나머지 투표 없이 x 를 당선인으로 결정한다 (사건 e))
     act := fun w (x, i, k) => (¬ («투표실시/1» w k) ∧ (∃ e : Entity, («투표당선결정» w e i))) }
 
@@ -15898,7 +15788,7 @@ def A191.N2 : NormB (Entity × Entity) :=
     --| 행위: 통지 (사건 e 가 선거사무장 또는 선거연락소장에 대한 통지), 당해지방의회의장 (x 는 당해 지방의회의장)
     act := fun w (x, y) => (∃ e z : Entity, ((«통지/3» w e x z) ∧ («당해지방의회의장» w z)))
     --| 면제: 최고득표2인이상 (사건 e 에서 최고득표자가 2인 이상이다)
-    exempt := fun w (x, y) => (∃ b : Entity, («최고득표2인이상» w b)) }
+    exempt := fun w (x, y) => (∃ b : Entity, («최고득표□» (.bound .ge (.count 2 "인")) w b)) }
 
 --| 공직선거법 · L001725.A191_2 · 규범 N1 (obligation)
 --| 신고 상대는 해당 선거구선거관리위원회 (원문상 상대방으로 명시)
@@ -16179,7 +16069,7 @@ def A200.N3 : NormB (Entity × Entity) :=
     --| 주체: 선거구선거관리위원회 (x 는 선거구선거사무를 행하는 선거관리위원회이다)
     subject := fun w (x, a) => («선거구선거관리위원회» w x)
     --| 조건: 비례대표궐원 (x 는 비례대표국회의원 또는 비례대표지방의회의원에 생긴 궐원), 정당해산승계불가 (의석을 승계할 후보자를 추천한 정당이 해산됨 또는 임기만료 전 120일 이내 궐원), 임기만료120일이내 (임기만료일 전 120일 이내)
-    cond := fun w (x, a) => ((«비례대표궐원» w a) ∧ ((«정당해산승계불가» w a) ∨ («임기만료120일이내» w a)))
+    cond := fun w (x, a) => ((«비례대표궐원» w a) ∧ ((«정당해산승계불가» w a) ∨ («임기만료□» (.bound .le (.period { days := 120 })) w a)))
     --| 행위: 승계자결정 (사건 e 로 y 를 x 의 의석 승계자로 결정함)
     act := fun w (x, a) => ¬ (∃ e : Entity, ((«승계자결정» w e a) ∧ Sym.«행위자» w e x)) }
 
@@ -16328,7 +16218,7 @@ def A205.N1 : NormB (Entity) :=
   { src := "L001725.A205.P1"
     kind := .permission
     --| 주체: 후보자 (x 는 후보자 (정당추천후보자 포함))
-    subject := fun w x => ((«후보자» w x) ∧ («동시선거후보자» w x) ∧ («같은정당추천2인이상» w x))
+    subject := fun w x => ((«후보자» w x) ∧ («동시선거후보자» w x) ∧ («같은정당추천□» (.bound .ge (.count 2 "인")) w x))
     --| 조건: -
     cond := fun w x => True
     --| 행위: 설치 (사건 e 에서 x 가 y 를 설치한다), 공동설치가능 (x 는 같은 정당 추천을 받은 2인 이상 후보자가 공동 설치 가능한 선거사무소·선거연락소)
@@ -16339,7 +16229,7 @@ def A205.N2 : NormB (Entity) :=
   { src := "L001725.A205.P2"
     kind := .permission
     --| 주체: 후보자 (x 는 후보자 (정당추천후보자 포함))
-    subject := fun w x => ((«후보자» w x) ∧ («동시선거후보자» w x) ∧ («같은정당추천2인이상» w x))
+    subject := fun w x => ((«후보자» w x) ∧ («동시선거후보자» w x) ∧ («같은정당추천□» (.bound .ge (.count 2 "인")) w x))
     --| 조건: -
     cond := fun w x => True
     --| 행위: 선임 (사건 e 에서 주체 x 가 개체 y 를 선거사무장등으로 선임한다), 공동선임가능 (x 는 같은 정당 추천을 받은 2인 이상 후보자가 공동 선임 가능한 선거사무장·선거연락소장·선거사무원)
@@ -16523,7 +16413,7 @@ def A213.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 참여 (x 가 사건 e 에 참여함), 정당 (x 는 정당), 무소속후보자 (x 는 무소속후보자이다)
     cond := fun w (x, y, e) => (((«참여» w y x) ∧ («정당» w y)) ∨ («무소속후보자» w y))
     --| 행위: 선정신고 (사건 e 는 x 가 y 를 선정ㆍ신고하는 행위이다), 정당 (x 는 정당), 선정신고인원 (사건 e 에서 정당 또는 무소속후보자 x 가 선정ㆍ신고한 인원 수가 y 이다), 동수 (x 는 2인이다), 무소속후보자 (x 는 무소속후보자이다), 1인 (x 는 1인이다)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«선정신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ ((«정당» w y) → (∃ auto116 : Entity, ((«동수» w auto116) ∧ («선정신고인원» w e auto116)))) ∧ ((«무소속후보자» w y) → (∃ auto117 : Entity, ((«1인» w auto117) ∧ («선정신고인원» w e auto117)))))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«선정신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ ((«정당» w y) → (∃ auto116 : Entity, ((«동수» w auto116) ∧ («선정신고인원» w e auto116)))) ∧ ((«무소속후보자» w y) → (∃ auto117 : Entity, ((Quantity.denotes w auto117 (.count 1 "인")) ∧ («선정신고인원» w e auto117)))))) }
 
 --| 공직선거법 · L001725.A213.P4 · 규범 N4 (declaration)
 def A213.N4 : NormB (Entity × Entity) :=
@@ -16532,7 +16422,7 @@ def A213.N4 : NormB (Entity × Entity) :=
     --| 주체: 관할선거관리위원회 (x 는 정당 y 의 등록사무를 처리하는 관할선거관리위원회)
     subject := fun w (x, e) => («관할선거관리위원회/1» w x)
     --| 조건: 사전투표참관인 (x 는 사전투표참관인이다), 8명이내 (인원 수 x 가 8명 이내이다), 8명초과 (인원 수 x 가 8명을 넘는다)
-    cond := fun w (x, e) => ((«사전투표참관인» w e) ∧ («8명이내» w e) ∧ («8명초과» w e))
+    cond := fun w (x, e) => ((«사전투표참관인» w e) ∧ (Quantity.denotes w e (.bound .le (.count 8 "명"))) ∧ (Quantity.denotes w e (.bound .gt (.count 8 "명"))))
     --| 행위: 지정 (x 가 y 를 사전투표관리관으로 지정한다), 우선지정 (사건 e 는 우선 지정이다)
     act := fun w (x, e) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ («우선지정» w e))) }
 
@@ -16543,7 +16433,7 @@ def A213.N5 : NormB (Entity × Entity) :=
     --| 주체: 관할선거관리위원회 (x 는 정당 y 의 등록사무를 처리하는 관할선거관리위원회)
     subject := fun w (x, e) => («관할선거관리위원회/1» w x)
     --| 조건: 정당순위 (정당 x 가 정당순위 y 에서 앞순위이다), 8명초과 (인원 수 x 가 8명을 넘는다)
-    cond := fun w (x, e) => (∃ y : Entity, ((«정당순위» w y x) ∧ («8명초과» w e)))
+    cond := fun w (x, e) => (∃ y : Entity, ((«정당순위» w y x) ∧ (Quantity.denotes w e (.bound .gt (.count 8 "명")))))
     --| 행위: 지정 (x 가 y 를 사전투표관리관으로 지정한다), 추첨 (사건 e 는 추첨에 의한 지정이다)
     act := fun w (x, e) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ («추첨» w e))) }
 
@@ -16569,7 +16459,7 @@ def A215.N1 : NormB (Entity × Entity) :=
     --| 조건: 정당후보추천 (정당 x 가 후보자 y 를 추천함)
     cond := fun w (x, p) => ((«정당후보추천/1» w p) ∧ («후보자추천/1» w p))
     --| 행위: 개표참관인선정 (사건 e 에서 x 가 개표참관인을 y 명에 해당하게 선정함)
-    act := fun w (x, p) => (∃ e : Entity, ((«개표참관인선정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (∃ auto118 : Entity, ((«8인» w auto118) ∧ Sym.«내용» w e auto118))))
+    act := fun w (x, p) => (∃ e : Entity, ((«개표참관인선정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (∃ auto118 : Entity, ((Quantity.denotes w auto118 (.count 8 "인")) ∧ Sym.«내용» w e auto118))))
     --| 면제: -
     exempt := fun w (x, p) => False }
 
@@ -16593,7 +16483,7 @@ def A216.N1 : NormB (Entity × Entity) :=
     --| 주체: 지역구시군구후보자 (x 는 4개 이상 동시선거의 지역구자치구ㆍ시ㆍ군의원선거 후보자이다)
     subject := fun w (x, e) => («지역구시군구후보자» w x)
     --| 조건: 동시선거4개이상 (x 는 4개 이상 선거를 동시에 실시하는 경우이다)
-    cond := fun w (x, e) => («동시선거4개이상» w e)
+    cond := fun w (x, e) => («동시선거□» (.bound .ge (.count 4 "개")) w e)
     --| 행위: 사용가능자동차휴대용확성장치 (x 는 y 를 사용할 수 있다 (자동차 1대와 휴대용 확성장치 1조))
     act := fun w (x, e) => («사용가능자동차휴대용확성장치» w x e) }
 
@@ -16605,7 +16495,7 @@ def A216.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => («휴대용확성장치» w x)
     --| 조건: 동시선거4개이상 (x 는 4개 이상 선거를 동시에 실시하는 경우이다)
-    cond := fun w (x, i) => («동시선거4개이상» w i)
+    cond := fun w (x, i) => («동시선거□» (.bound .ge (.count 4 "개")) w i)
     --| 행위: 소음기준초과 (x 의 소음이 y 의 소음기준을 초과한다)
     act := fun w (x, i) => («소음기준초과» w x i) }
 
@@ -16998,7 +16888,7 @@ def A218_8.N1 : NormB (Entity × Entity) :=
     --| 주체: 중앙선거관리위원회 (x 는 중앙선거관리위원회이다)
     subject := fun w (x, d) => («중앙선거관리위원회» w x)
     --| 조건: 선거일전60일현재최종주소지등록기준지 (선거일 전 60일 현재의 최종주소지 또는 등록기준지)
-    cond := fun w (x, d) => ((«선거» w d) ∧ (OT.evaluative "선거일 전 60일 현재의 최종주소지 또는 등록기준지" "L001725.A218_8.P1" w d))
+    cond := fun w (x, d) => ((«선거» w d) ∧ («선거일전□현재최종주소지등록기준지» (.period { days := 60 }) w d))
     --| 행위: 작성 (사건 e 는 투표안내문을 작성하는 것)
     act := fun w (x, d) => (∃ e : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ Sym.«내용» w e d)) }
 
@@ -17528,7 +17418,7 @@ def A218_18.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 투표용지원고 (x 는 제151조제1항에 따라 작성한 투표용지원고)
     cond := fun w (x, c, y) => («투표용지원고» w c)
     --| 행위: 전산조직송부 (사건 e 로 개체 c 를 전산조직을 이용하여 상대방 y 에게 보냄), 재외투표관리관 (x 는 재외투표관리관)
-    act := fun w (x, c, y) => (∃ e : Entity, ((«전산조직송부» w e c y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («재외투표관리관» w y) ∧ («재외투표기간개시전2일까지» w e))) }
+    act := fun w (x, c, y) => (∃ e : Entity, ((«전산조직송부» w e c y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («재외투표관리관» w y) ∧ («재외투표기간개시전□» (.bound .le (.period { days := 2 })) w e))) }
 
 --| 공직선거법 · L001725.A218_18.P3 · 규범 N4 (obligation)
 def A218_18.N4 : NormB (Entity × Entity) :=
@@ -17633,7 +17523,7 @@ def A218_20.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 신고권자대통령후보자 (x 는 대통령선거의 후보자(정당추천후보자의 경우 추천 정당))
     subject := fun w (x, y, k) => («신고권자대통령후보자» w x)
     --| 조건: 신고가능선거일전17일 (사건 a 가 선거일 전 17일까지의 시점임)
-    cond := fun w (x, y, k) => («신고가능선거일전17일» w k)
+    cond := fun w (x, y, k) => («신고가능선거일전□» (.period { days := 17 }) w k)
     --| 행위: 투표참관인신고 (사건 e 로 x 가 재외투표소별 투표참관인 y 를 재외선거관리위원회에 신고함)
     act := fun w (x, y, k) => (∃ e : Entity, ((«투표참관인신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 대체 이행: 국회의원선거 (e 는 국회의원 선거), 보조금배분정당 (x 는 「정치자금법」 제27조에 따라 보조금 배분 대상이 되는 정당)
@@ -17830,7 +17720,7 @@ def A218_23.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 구시군선거관리위원회 (x 는 구·시·군선거관리위원회)
     subject := fun w (x, y, e) => («구시군선거관리위원회» w x)
     --| 조건: -
-    cond := fun w (x, y, e) => («선거일전10일이후» w e)
+    cond := fun w (x, y, e) => («선거일전□이후» (.period { days := 10 }) w e)
     --| 행위: 갖춤 (사건 e 는 x 가 재외투표함 y 를 갖추어 놓는 행위), 재외투표함 (x 는 국외부재자 투표함 또는 재외선거인 투표함, 즉 재외투표함)
     act := fun w (x, y, e) => (∃ e : Entity, ((«갖춤/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («재외투표함» w y))) }
 
@@ -18113,7 +18003,7 @@ def A218_30.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 여권발급제한요청자 (x 는 중앙선거관리위원회·검사·사법경찰관 중 하나)
     subject := fun w (x, c, e) => («여권발급제한요청자» w x)
     --| 조건: 기간만료전30일 (사건 e 가 기간 c 만료일 전 30일까지에 일어남)
-    cond := fun w (x, c, e) => ((«기간필요» w c) ∧ («기간만료전30일» w e c))
+    cond := fun w (x, c, e) => ((«기간필요» w c) ∧ («기간만료전□» (.period { days := 30 }) w e c))
     --| 행위: 기간연장요청 (사건 e 로 제한기간 또는 보관기간 c 의 연장을 서면으로 요청함)
     act := fun w (x, c, e) => (∃ e2 : Entity, («기간연장요청» w e2 c)) }
 
@@ -18163,7 +18053,7 @@ def A220.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 소청접수 (사건 a 로 기관 x 가 소청 y 를 접수함)
     cond := fun w (x, y, a, e) => ((«소청» w y) ∧ («소청접수/3» w a x y))
     --| 행위: 소청결정 (사건 e 에서 소청 y 에 대한 결정을 함), 60일이내 (사건 a 와 사건 e 사이가 60일 이내)
-    act := fun w (x, y, a, e) => (∃ e : Entity, ((«소청결정» w e y) ∧ Sym.«행위자» w e x ∧ (Sym.evaluative2 "60일 이내" "L001725.A220.P1" w a e))) }
+    act := fun w (x, y, a, e) => (∃ e : Entity, ((«소청결정» w e y) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 60 }) w a e))) }
 
 --| 공직선거법 · L001725.A220.P2 · 규범 N2 (obligation)
 def A220.N2 : NormB (Entity × Entity × Entity) :=
@@ -18266,7 +18156,7 @@ def A222.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 기각각하결정 (x 소청에 대해 기각 또는 각하 결정이 있음), 소청결정불복 (x 가 사건 k 의 제220조 결정에 불복이 있다)
     cond := fun w (x, k, e, a) => ((«기각각하결정» w k) ∧ («소청결정불복» w x k))
     --| 행위: 고등법원제소 (x 가 선거구 y 를 관할하는 고등법원에 소를 제기함), 제소기간10일 (사건 a 에서 사건 e 까지 10일 이내)
-    act := fun w (x, k, e, a) => (∃ e : Entity, ((«고등법원제소/1» w e) ∧ Sym.«행위자» w e x ∧ (Sym.timely "10일 이내" "L001725.A222.P2" w a e))) }
+    act := fun w (x, k, e, a) => (∃ e : Entity, ((«고등법원제소/1» w e) ∧ Sym.«행위자» w e x ∧ («제소기간□» (.period { days := 10 }) w a e))) }
 
 --| 공직선거법 · L001725.A222.P3 · 규범 N3 (constitutive)
 def A222.N3 : NormB (Entity × Entity) :=
@@ -18287,7 +18177,7 @@ def A223.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 당선효력이의 (x 가 사건 k 의 당선 효력에 이의가 있다)
     subject := fun w (x, k, y) => («당선효력이의» w x k)
     --| 조건: 당선인결정일부터30일이내 (x 가 당선인결정일부터 30일 이내 제기한다는 기한 조건), 당선소송사유 (사건 k 가 제52조제1항·제3항 또는 제192조제1항~제3항의 사유에 해당한다), 당선결정위법 (사건 k 가 제187조·제188조·제189조·제194조제4항 결정의 위법에 해당한다)
-    cond := fun w (x, k, y) => ((OT.evaluative "당선인결정일부터 30일이내" "L001725.A223.P1" w k) ∧ ((«당선소송사유» w k y) ∨ («당선결정위법» w k y)))
+    cond := fun w (x, k, y) => ((«당선인결정일부터□» (.bound .le (.period { days := 30 })) w k) ∧ ((«당선소송사유» w k y) ∨ («당선결정위법» w k y)))
     --| 행위: 당선소송제기 (e 는 사건 k 에 대해 대법원에 소를 제기하는 행위), 결정위원장 (y 는 사건 k 에서 당선인을 결정한 중앙선거관리위원회위원장 또는 국회의장 또는 당해 선거구선거관리위원회위원장이다)
     act := fun w (x, k, y) => (∃ e : Entity, ((«당선소송제기» w e k) ∧ Sym.«행위자» w e x ∧ (Sym.«대상» w e k ∧ («결정위원장/1» w k)))) }
 
@@ -18299,7 +18189,7 @@ def A223.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소청결정불복 (x 가 사건 k 의 제220조 결정에 불복이 있다)
     subject := fun w (x, k, y) => («소청결정불복» w x k)
     --| 조건: 소청기각각하인용 (사건 k 의 소청에 대해 기각·각하 또는 인용결정이 있다), 소제기기한10일 (결정서를 받은 날부터 10일 이내 소를 제기한다는 기한 조건)
-    cond := fun w (x, k, y) => ((«소청기각각하인용/1» w k) ∧ (OT.evaluative "그 결정서를 받은 날부터 10일 이내" "L001725.A223.P2" w k))
+    cond := fun w (x, k, y) => ((«소청기각각하인용/1» w k) ∧ («소제기기한□» (.period { days := 10 }) w k))
     --| 행위: 당선소송제기 (e 는 사건 k 에 대해 대법원에 소를 제기하는 행위), 고등법원관할 (y 는 사건 k 의 선거구를 관할하는 고등법원이다)
     act := fun w (x, k, y) => (∃ e : Entity, ((«당선소송제기» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («고등법원관할» w y k))) }
 
@@ -18532,7 +18422,7 @@ def A242_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, y, k) => («공무원» w x)
     --| 조건: 공무원 (x 는 공무원), 지휘감독 (x 가 y 를 자신의 지휘ㆍ감독 하에 둠), 제1항행위 (c 는 제1항에 규정된 행위 (제공·의사표시·약속·수령·승낙 중 하나))
-    cond := fun w (x, y, k) => ((«공무원» w y) ∧ («지휘감독» w x y) ∧ (∃ k0 : Entity, («제1항행위» w k k0)))
+    cond := fun w (x, y, k) => ((«공무원» w y) ∧ («지휘감독» w x y) ∧ (∃ k0 : Entity, («□행위» (.ref "L001725.A242_2.P1") w k k0)))
     --| 행위: -
     act := fun w (x, y, k) => False }
 
@@ -18556,7 +18446,7 @@ def A243.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 수사주체 (x 는 검사·경찰공무원·사법경찰관리·군인(군수사기관소속 군무원 포함))
     subject := fun w (x, y, e) => («수사주체» w x)
     --| 조건: 수사주체 (x 는 검사·경찰공무원·사법경찰관리·군인(군수사기관소속 군무원 포함)), 제1항행위 (c 는 제1항에 규정된 행위 (제공·의사표시·약속·수령·승낙 중 하나))
-    cond := fun w (x, y, e) => ((«수사주체» w x) ∧ («제1항행위» w x e))
+    cond := fun w (x, y, e) => ((«수사주체» w x) ∧ («□행위» (.ref "L001725.A243.P1") w x e))
     --| 행위: -
     act := fun w (x, y, e) => True }
 
@@ -18700,7 +18590,7 @@ def A255.N10 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, e) => («사람» w x)
     --| 조건: 제86조위반행위 (사건 e 에서 x 가 제86조 위반 행위 y 를 함)
-    cond := fun w (x, e) => (∃ e : Entity, («제86조위반행위» w e x))
+    cond := fun w (x, e) => (∃ e : Entity, («□위반행위» (.ref "L001725.A86") w e x))
     --| 행위: -
     act := fun w (x, e) => False }
 
@@ -19091,7 +18981,7 @@ def A263.N1 : NormB (Entity × Entity) :=
     --| 주체: 선거사무장 (x 는 선거사무장 또는 선거연락소장), 선거사무소회계책임자 (x 는 선거사무소의 회계책임자)
     subject := fun w (x, k) => ((«선거사무장» w x) ∨ («선거사무소회계책임자» w x))
     --| 조건: 선거비용초과지출 (사건 k 에서 개체 x 가 선거비용제한액의 200분의 1 이상을 초과지출함), 징역형또는벌금형300만원이상선고 (x 가 사건 k 와 관련하여 징역형 또는 300만원 이상 벌금형의 선고를 받음)
-    cond := fun w (x, k) => ((«선거비용초과지출» w x k) ∧ («징역형또는벌금형300만원이상선고» w x k))
+    cond := fun w (x, k) => ((«선거비용초과지출» w x k) ∧ («징역형또는벌금형□선고» (.bound .ge (.money 3000000)) w x k))
     --| 행위: 당선무효 (사건 e 로 x 의 당선이 무효가 됨)
     act := fun w (x, k) => (∃ c : Entity, («당선무효/1» w c))
     --| 면제: 유도도발지출 (사건 k 가 다른 사람의 유도 또는 도발에 의하여 당선을 무효로 되게 하기 위한 지출임)
@@ -19105,7 +18995,7 @@ def A263.N2 : NormB (Entity × Entity) :=
     --| 주체: 선거사무소회계책임자 (x 는 선거사무소의 회계책임자)
     subject := fun w (x, k) => («선거사무소회계책임자» w x)
     --| 조건: 정치자금법49조위반 (x 가 정치자금법 제49조 제1항 또는 제2항제6호의 죄를 범함), 징역형또는벌금형300만원이상선고 (x 가 사건 k 와 관련하여 징역형 또는 300만원 이상 벌금형의 선고를 받음), 비례대표후보자제외 (x 는 대통령후보자, 비례대표국회의원후보자 또는 비례대표지방의회의원후보자)
-    cond := fun w (x, k) => ((«정치자금법49조위반» w x k) ∧ («징역형또는벌금형300만원이상선고» w x k) ∧ ¬ («비례대표후보자제외» w x))
+    cond := fun w (x, k) => ((«□위반» (.ref "L001721.A49") w x k) ∧ («징역형또는벌금형□선고» (.bound .ge (.money 3000000)) w x k) ∧ ¬ («비례대표후보자제외» w x))
     --| 행위: 당선무효 (사건 e 로 x 의 당선이 무효가 됨)
     act := fun w (x, k) => (∃ c : Entity, («당선무효/1» w c)) }
 
@@ -19235,7 +19125,7 @@ def A266.N1 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, k) => («사람» w x)
     --| 조건: 제266조_징역형선고대상범죄 (x 는 제230조부터 제234조까지, 제237조부터 제255조까지, 제256조제1항부터 제3항까지, 제257조부터 제259조까지 또는 정치자금법 제49조의 죄(당내경선 관련 죄 제외)를 범하여 징역형을 선고받은 사람)
-    cond := fun w (x, k) => («제266조_징역형선고대상범죄» w x)
+    cond := fun w (x, k) => («□_징역형선고대상범죄» (.ref "L001725.A266") w x)
     --| 행위: 공무담임제한직 (y 는 x 가 취임하거나 임용될 수 없는 직(제53조제1항 각 호의 직, 제60조제1항제6호~제8호의 직, 공직자윤리법 제3조제1항제12호·제13호의 기관·단체 임·직원, 사립학교법상 교원, 방송미디어통신심의위원회 위원))
     act := fun w (x, k) => («공무담임제한직» w k x) }
 
@@ -19247,7 +19137,7 @@ def A266.N2 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, k) => («사람» w x)
     --| 조건: 제266조_징역형선고대상범죄 (x 는 제230조부터 제234조까지, 제237조부터 제255조까지, 제256조제1항부터 제3항까지, 제257조부터 제259조까지 또는 정치자금법 제49조의 죄(당내경선 관련 죄 제외)를 범하여 징역형을 선고받은 사람), 공무담임제한직 (y 는 x 가 취임하거나 임용될 수 없는 직(제53조제1항 각 호의 직, 제60조제1항제6호~제8호의 직, 공직자윤리법 제3조제1항제12호·제13호의 기관·단체 임·직원, 사립학교법상 교원, 방송미디어통신심의위원회 위원))
-    cond := fun w (x, k) => ((«제266조_징역형선고대상범죄» w x) ∧ («공무담임제한직» w k x))
+    cond := fun w (x, k) => ((«□_징역형선고대상범죄» (.ref "L001725.A266") w x) ∧ («공무담임제한직» w k x))
     --| 행위: -
     act := fun w (x, k) => True }
 
@@ -19405,7 +19295,7 @@ def A270_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, i, y) => («법원» w x)
     --| 조건: 제2항절차진행 (x 는 제2항에 따라 공판절차를 진행하는 경우)
-    cond := fun w (x, i, y) => («제2항절차진행» w x)
+    cond := fun w (x, i, y) => («□절차진행» (.ref "L001725.A270_2.P2") w x)
     --| 행위: 검사 (x 는 검사), 변호인 (x 는 피의자·피고인 y 의 변호인), 출석 (x 는 기일 y 에 출석함), 의견청취 (법원 x 가 출석한 검사·변호인 y 의 의견을 들음)
     act := fun w (x, i, y) => (∀ z : Entity, ((((«검사» w z) ∨ («변호인» w z i)) ∧ («출석» w z y)) → («의견청취» w x z))) }
 
@@ -19417,7 +19307,7 @@ def A270_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, i, c) => («법원» w x)
     --| 조건: 판결선고 (사건 e 는 사건 a 에 대한 판결의 선고 행위), 제2항절차진행 (x 는 제2항에 따라 공판절차를 진행하는 경우)
-    cond := fun w (x, i, c) => ((«판결선고» w x i) ∧ («제2항절차진행» w x))
+    cond := fun w (x, i, c) => ((«판결선고» w x i) ∧ («□절차진행» (.ref "L001725.A270_2.P2") w x))
     --| 행위: 피고인 (x 는 사건 y 의 피고인), 변호인 (x 는 피의자·피고인 y 의 변호인), 사실통지 (x 가 상대방 y 에게 사실 c 를 전화 기타 신속한 방법으로 통지함), 신속한방법 (통지 수단이 전화 기타 신속한 방법임)
     act := fun w (x, i, c) => (∀ y : Entity, (((«피고인» w y i) ∨ («변호인» w y i)) → (∃ e : Entity, ((«사실통지/4» w e x y c) ∧ (OT.evaluative "전화 기타 신속한 방법" "L001725.A270_2.P4" w e)))))
     --| 대체 이행: -
@@ -19850,7 +19740,8 @@ def A235.P1 : SanctionB :=
     --| 부과 요건: 방송신문불법이용 (x 는 제97조 제1항·제3항(방송·신문의 불법이용을 위한 행위 제한)에 위반한 행위를 한 자)
     trigger := fun w x => (∃ y : Entity, («방송신문불법이용» w x))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 공직선거법 · L001725.A235.P2 · 형벌 (필수, 법원)
 def A235.P2 : SanctionB :=
@@ -19860,7 +19751,8 @@ def A235.P2 : SanctionB :=
     --| 부과 요건: 방송신문불법이용 (x 는 제97조 제1항·제3항(방송·신문의 불법이용을 위한 행위 제한)에 위반한 행위를 한 자)
     trigger := fun w x => (∃ y : Entity, («방송신문불법이용» w x))
     capOk := fun w x m => (True → m ≤ 7)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 공직선거법 · L001725.A238 · 형벌 (필수, 법원)
 def A238.N1_2 : SanctionB :=
@@ -19870,7 +19762,8 @@ def A238.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A238.N1 w (x, e, c)))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 공직선거법 · L001725 · 형벌 (필수, 법원)
 def A239_2.P1 : SanctionB :=
@@ -19940,7 +19833,8 @@ def A242.P2 : SanctionB :=
     --| 부과 요건: 통신설비훼손 (x 는 통신설비 y 를 파괴 또는 훼손한 행위), 개표소내행위 (x 의 행위 y 는 개표소에서 이루어짐)
     trigger := fun w x => (∃ y : Entity, ((«통신설비훼손» w x y) ∧ («개표소내행위» w x y)))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 공직선거법 · L001725.A242.P3 · 형벌 (필수, 법원)
 def A242.P3 : SanctionB :=
@@ -19948,9 +19842,10 @@ def A242.P3 : SanctionB :=
     --| 주체: 수사기관행위 (x 는 검사·경찰공무원(사법경찰관리 포함)·군인(군수사기관소속 군무원 포함))
     subject := fun w x => («수사기관행위» w x)
     --| 부과 요건: 제1항행위 (c 는 제1항에 규정된 행위 (제공·의사표시·약속·수령·승낙 중 하나))
-    trigger := fun w x => (∃ y : Entity, («제1항행위» w x y))
+    trigger := fun w x => (∃ y : Entity, («□행위» (.ref "L001725.A242.P1") w x y))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 공직선거법 · L001725.A242_2.P1 · 형벌 (필수, 법원)
 def A242_2.P1 : SanctionB :=
@@ -19960,7 +19855,8 @@ def A242_2.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ k y : Entity, (Sym.NormB.violatedBy A242_2.N1 w (x, y, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 6000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공직선거법 · L001725.A242_2.P2 · 형벌 (필수, 법원)
 def A242_2.P2 : SanctionB :=
@@ -19970,7 +19866,8 @@ def A242_2.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ k y : Entity, (Sym.NormB.violatedBy A242_2.N2 w (x, y, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 공직선거법 · L001725.A243.P1 · 형벌 (필수, 법원)
 def A243.P1 : SanctionB :=
@@ -19980,7 +19877,8 @@ def A243.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A243.N1 w (x, i, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 공직선거법 · L001725.A243.P2 · 형벌 (필수, 법원)
 def A243.P2 : SanctionB :=
@@ -19990,7 +19888,8 @@ def A243.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A243.N2 w (x, y, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 공직선거법 · L001725.A244.P1 · 징역 (필수, 법원)
 def A244.P1 : SanctionB :=
@@ -20000,7 +19899,8 @@ def A244.P1 : SanctionB :=
     --| 부과 요건: 폭행협박유인체포감금소요교란은닉 (제244조제1항에 열거된 행위 전체)
     trigger := fun w x => (∀ x y : Entity, ((«폭행협박유인체포감금소요교란은닉/2» w x y) → True))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .ge (.money 5000000))), ("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 공직선거법 · L001725.A244.P1 · 벌금 (필수, 법원)
 def A244.«P1-B» : SanctionB :=
@@ -20010,7 +19910,8 @@ def A244.«P1-B» : SanctionB :=
     --| 부과 요건: 폭행협박유인체포감금소요교란은닉 (제244조제1항에 열거된 행위 전체)
     trigger := fun w x => (∀ x y : Entity, ((«폭행협박유인체포감금소요교란은닉/2» w x y) → True))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .ge (.money 5000000))), ("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 공직선거법 · L001725.A244.P2 · 징역 (필수, 법원)
 def A244.P2 : SanctionB :=
@@ -20020,7 +19921,8 @@ def A244.P2 : SanctionB :=
     --| 부과 요건: 제244조제1항행위 (x 가 한 행위가 제244조제1항에 규정된 행위에 해당함)
     trigger := fun w x => (∀ x : Entity, ((«제244조제1항행위» w x) → True))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 공직선거법 · L001725.A246.P1.I1 · 형벌 (필수, 법원)
 def A246.P1.I1 : SanctionB :=
@@ -20058,9 +19960,10 @@ def A246.P2.N2 : SanctionB :=
     --| 주체: 주도적행위자 (x 는 집합 다수인의 주도적 행위자)
     subject := fun w x => («주도적행위자» w x)
     --| 부과 요건: 해산명령 (e 는 관계공무원이 집합 다수인에게 내린 해산명령 사건), 해산명령횟수3회이상 (c 는 3회 이상 반복된 해산명령), 해산하지아니함 (x 가 해산명령 e 에 불구하고 해산하지 아니함)
-    trigger := fun w x => (∃ e : Entity, ((«해산명령» w e x) ∧ («해산명령횟수3회이상» w e) ∧ («해산하지아니함» w x e)))
+    trigger := fun w x => (∃ e : Entity, ((«해산명령» w e x) ∧ («해산명령횟수□» (.bound .ge (.count 3 "회")) w e) ∧ («해산하지아니함» w x e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000))), ("징역", (.bound .le (.period { years := 5 }))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공직선거법 · L001725.A246.P2 · 형벌 (필수, 법원)
 def A246.P2.N3 : SanctionB :=
@@ -20068,9 +19971,10 @@ def A246.P2.N3 : SanctionB :=
     --| 주체: 기타행위자 (x 는 주도적 행위자 외의 집합 구성원)
     subject := fun w x => («기타행위자» w x)
     --| 부과 요건: 해산명령 (e 는 관계공무원이 집합 다수인에게 내린 해산명령 사건), 해산명령횟수3회이상 (c 는 3회 이상 반복된 해산명령), 해산하지아니함 (x 가 해산명령 e 에 불구하고 해산하지 아니함)
-    trigger := fun w x => (∃ e : Entity, ((«해산명령» w e x) ∧ («해산명령횟수3회이상» w e) ∧ («해산하지아니함» w x e)))
+    trigger := fun w x => (∃ e : Entity, ((«해산명령» w e x) ∧ («해산명령횟수□» (.bound .ge (.count 3 "회")) w e) ∧ («해산하지아니함» w x e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000))), ("징역", (.bound .le (.period { years := 5 }))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공직선거법 · L001725.A250.P1 · 형벌 (필수, 법원)
 def A250.P1 : SanctionB :=
@@ -20080,7 +19984,8 @@ def A250.P1 : SanctionB :=
     --| 부과 요건: 허위사실공표 (사건 e 에서 주체 x 가 허위 사실 c 를 공표함), 당선목적 (사건 e 가 후보자 p 를 당선되게 할 목적), 후보자허위사실 (c 는 후보자 등의 출생지·가족관계·신분·직업·경력·재산·행위 등에 관한 허위 사실)
     trigger := fun w x => (∃ p : Entity, (∃ e c : Entity, ((«허위사실공표» w e x) ∧ («당선목적» w e p) ∧ («후보자허위사실» w c p))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 공직선거법 · L001725.A252.P1 · 형벌 (필수, 법원)
 def A252.P1 : SanctionB :=
@@ -20090,7 +19995,8 @@ def A252.P1 : SanctionB :=
     --| 부과 요건: 방송신문부정이용 (x 는 제96조 위반 행위(여론조사 왜곡·허위보도 등)를 한 자)
     trigger := fun w x => («방송신문부정이용» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .ge (.money 5000000))), ("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 공직선거법 · L001725.A252.P2 · 형벌 (필수, 법원)
 def A252.P2 : SanctionB :=
@@ -20100,7 +20006,8 @@ def A252.P2 : SanctionB :=
     --| 부과 요건: 방송신문부정이용 (x 는 제96조 위반 행위(여론조사 왜곡·허위보도 등)를 한 자)
     trigger := fun w x => («방송신문부정이용» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .ge (.money 3000000))), ("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 공직선거법 · L001725.A252.P3 · 형벌 (필수, 법원)
 def A252.P3 : SanctionB :=
@@ -20110,7 +20017,8 @@ def A252.P3 : SanctionB :=
     --| 부과 요건: 방송광고위반 (x 는 제82조의7·제94조·제95조·제98조·제99조 위반 행위를 한 자)
     trigger := fun w x => («방송광고위반» w x)
     capOk := fun w x m => (True → m ≤ 6000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 6000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공직선거법 · L001725.A252.P4 · 형벌 (필수, 법원)
 def A252.P4 : SanctionB :=
@@ -20120,7 +20028,8 @@ def A252.P4 : SanctionB :=
     --| 부과 요건: 방송연설위반 (x 는 제71조·제82조의2 등 방송연설·대담토론회 규정을 위반한 자)
     trigger := fun w x => («방송연설위반» w x)
     capOk := fun w x m => (True → m ≤ 4000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 4000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 공직선거법 · L001725.A253 · 형벌 (재량, 법원)
 def A253.N1 : SanctionB :=
@@ -20130,7 +20039,8 @@ def A253.N1 : SanctionB :=
     --| 부과 요건: 통신 (사건 e 는 우편·전보·전화 등 전기통신 방법에 의한 통신), 진실에반하는표시 (c 는 x 가 한 진실에 반하는 성명·명칭·신분 표시), 당선목적표시 (사건 e 는 당선되거나 되게 하거나 되지 못하게 할 목적의 표시)
     trigger := fun w x => (∃ e c : Entity, ((«통신/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («진실에반하는표시» w c x) ∧ («당선목적표시» w e x)))
     capOk := fun w x m => (True → m ≤ 6000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 6000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공직선거법 · L001725.A258.P1 · 형벌 (재량, 법원)
 def A258.P1 : SanctionB :=
@@ -20170,7 +20080,8 @@ def A261.P1 : SanctionB :=
     --| 부과 요건: 조건부재산상이익요구 (사건 e 에서 x 가 정당·후보자 y 에게 특정 행위를 조건으로 재산상 이익이나 공사의 직 제공을 요구함)
     trigger := fun w x => (∃ y : Entity, («조건부재산상이익요구» w x y))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 50000000)))] }
 
 --| 공직선거법 · L001725 · 간주 «포함»
 def A12.P4 : Deeming :=

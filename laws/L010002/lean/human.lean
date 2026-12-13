@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010002
 open Lawlean Lawlean.Sym
 
-opaque «100분의10이상» : World → Entity → Entity → Prop
-opaque «10인이상» : World → Entity → Prop
 opaque «감독/1» : World → Entity → Prop
 opaque «감독을하는자» : World → Entity → Prop
 opaque «감독조서/1» : World → Entity → Prop
@@ -46,7 +44,6 @@ opaque «법령정함» : World → Entity → Prop
 opaque «법인등기부상» : World → Entity → Prop
 opaque «부과/1» : World → Entity → Prop
 opaque «부득이사유» : World → Entity → Prop
-opaque «부정당행위종료후5년경과» : World → Entity → Prop
 opaque «사용» : World → Entity → Entity → Prop
 opaque «사후정산/1» : World → Entity → Prop
 opaque «세입세출외처리/1» : World → Entity → Prop
@@ -86,7 +83,6 @@ opaque «전임자의남은기간» : World → Entity → Prop
 opaque «접수» : World → Entity → Entity → Prop
 opaque «정하다» : World → Entity → Prop
 opaque «정하다/2» : World → Entity → Entity → Prop
-opaque «제31조제5항준용/1» : World → Entity → Prop
 opaque «제한기간» : World → Entity → Prop
 opaque «제한내용공개» : World → Entity → Entity → Prop
 opaque «조정신청/1» : World → Entity → Prop
@@ -110,6 +106,14 @@ opaque «하자보수대상계약» : World → Entity → Entity → Prop
 opaque «해결방법합의/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
 opaque «확정예산범위/1» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Prop
+opaque «부정당행위종료후□경과» : Quantity.Value → World → Entity → Prop
+opaque «예정가격□공사» : Quantity.Value → World → Entity → Prop
+opaque «추정가격□» : Quantity.Value → World → Entity → Prop
+opaque «확정후□경과» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -285,8 +289,6 @@ opaque «열람허용» : World → Entity → Entity → Prop
 
 opaque «의견제시» : World → Entity → Entity → Prop
 
-opaque «추정가격5천만원미만» : World → Entity → Prop
-
 opaque «대통령령물품» : World → Entity → Prop
 def «대통령령물품».delegated : Delegated Unit :=
   { src := "L010002.A9_2.P1", instrument := "대통령령", what := "사전공개를 생략할 수 있는 물품·용역의 범위" }
@@ -370,8 +372,6 @@ opaque «대통령령기준낙찰» : World → Entity → Entity → Prop
 opaque «대통령령정함낙찰기준» : World → Entity → Prop
 def «대통령령정함낙찰기준».delegated : Delegated Unit :=
   { src := "L010002.A13.P1", instrument := "대통령령", what := "최고가격 낙찰 예외 기준, 적용대상·낙찰자 선정기준·절차" }
-
-opaque «예정가격100억미만공사» : World → Entity → Prop
 
 opaque «비용합계액» : World → Entity → Entity → Prop
 
@@ -726,8 +726,6 @@ opaque «수입귀속» : World → Entity → Entity → Prop
 
 opaque «부과징수» : World → Entity → Entity → Prop
 
-opaque «제31조제1항사유» : World → Entity → Prop
-
 opaque «과징금부과대상» : World → Entity → Prop
 
 opaque «과징금사항정함» : World → Entity → Prop
@@ -760,15 +758,11 @@ opaque «조세포탈자» : World → Entity → Prop
 
 opaque «유죄확정» : World → Entity → Entity → Prop
 
-opaque «확정후2년경과» : World → Entity → Entity → Prop
-
 opaque «제한대상여부확인» : World → Entity → Entity → Prop
 
 opaque «자료요청» : World → Entity → Entity → Prop
 
 opaque «관계행정기관장» : World → Entity → Prop
-
-opaque «제31조제5항준용» : World → Entity → Entity → Prop
 
 opaque «요청에따름» : World → Entity → Entity → Prop
 
@@ -1223,7 +1217,7 @@ def A9_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 사전공개 (사건 e 로 x 가 구매규격을 입찰 공고 전에 관련 업체에 사전공개한다), 구매규격 (x 는 물품·용역의 구매규격)
     act := fun w (x, i, e) => (∃ e2 c : Entity, ((«사전공개» w e2 i) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ («구매규격» w i)))
     --| 면제: 긴급수요물자 (긴급 수요물자), 비밀물자 (비밀물자), 추정가격5천만원미만 (x 는 추정가격이 5천만원 미만인 물품·용역), 대통령령물품
-    exempt := fun w (x, i, e) => ((OT.evaluative "긴급 수요물자" "L010002.A9_2.P1" w i) ∨ (OT.evaluative "비밀물자" "L010002.A9_2.P1" w i) ∨ ((«추정가격5천만원미만» w i) ∧ («대통령령물품» w i))) }
+    exempt := fun w (x, i, e) => ((OT.evaluative "긴급 수요물자" "L010002.A9_2.P1" w i) ∨ (OT.evaluative "비밀물자" "L010002.A9_2.P1" w i) ∨ ((«추정가격□» (.bound .lt (.money 50000000)) w i) ∧ («대통령령물품» w i))) }
 
 --| 지방자치단체를 당사자로 하는 계약에 관한 법률 · L010002.A10.P1 · 규범 N1 (obligation)
 --| 공고 또는 통지 중 하나 이상을 하여야 함
@@ -1325,7 +1319,7 @@ def A13.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지방자치단체의장또는계약담당자 (x 는 지방자치단체의 장 또는 계약담당자이다)
     subject := fun w (x, b, c) => («지방자치단체의장또는계약담당자» w x)
     --| 조건: 예정가격100억미만공사 (b 는 경쟁입찰 예정가격이 100억원 미만인 공사), 비용합계액 (c 는 입찰 b 의 재료비·노무비·경비 및 그 부가가치세의 합계액)
-    cond := fun w (x, b, c) => ((«예정가격100억미만공사» w b) ∧ («비용합계액» w c b))
+    cond := fun w (x, b, c) => ((«예정가격□공사» (.bound .lt (.money 10000000000)) w b) ∧ («비용합계액» w c b))
     --| 행위: 최저입찰제한 (입찰 b 가 비용합계액 c 의 100분의 98 미만으로 이루어짐)
     act := fun w (x, b, c) => ¬ («최저입찰제한» w b c) }
 
@@ -1756,7 +1750,7 @@ def A29.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 관할지역 (지역 y 는 공사현장 x 를 관할하는 특별시ㆍ광역시 등 지역), 본점소재 (y 는 법인등기부상 본점소재지가 x 지역에 있는 자), 구성원 (y 는 공동수급체 x 의 구성원)
     act := fun w (x, y, z) => (∃ z : Entity, ((«관할지역» w z y) ∧ (∃ b : Entity, ((«본점소재» w b z) ∧ («구성원» w b y)))))
     --| 면제: 관할지역 (지역 y 는 공사현장 x 를 관할하는 특별시ㆍ광역시 등 지역), 해당지역자격자 (자 y 는 지역 x 에서 공사 이행에 필요한 자격을 갖춘 자)
-    exempt := fun w (x, y, z) => (∃ z : Entity, ((«관할지역» w z y) ∧ ¬ (∃ n : Entity, ((«해당지역자격자» w n z) ∧ («10인이상» w n))))) }
+    exempt := fun w (x, y, z) => (∃ z : Entity, ((«관할지역» w z y) ∧ ¬ (∃ n : Entity, ((«해당지역자격자» w n z) ∧ (Quantity.denotes w n (.bound .ge (.count 10 "인"))))))) }
 
 --| 지방자치단체를 당사자로 하는 계약에 관한 법률 · L010002.A29.P3 · 규범 N3 (declaration)
 --| 제2항 적용 배제 조건을 선언적으로 기술
@@ -1813,7 +1807,7 @@ def A30.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지방자치단체의장 (x 는 지방자치단체의 장 또는 계약담당자), 계약담당자 (x 는 지방자치단체의 장 또는 위임·위탁을 받은 계약담당자)
     subject := fun w (x, b, y) => (∃ z : Entity, ((«지방자치단체의장» w z) ∧ («계약담당자» w x)))
     --| 조건: 지연배상금징수사유 (계약 y 에 지연배상금 징수사유 x 가 발생했다), 계약금액 (y 는 계약 x 의 계약금액), 계약해제또는해지 (x 가 계약 y 를 제30조의2에 따라 해제 또는 해지함)
-    cond := fun w (x, b, y) => (∃ c : Entity, ((«지연배상금징수사유» w c y) ∧ (∃ g : Entity, ((«계약금액» w g y) ∧ («100분의10이상» w c g) ∧ ¬ («계약해제또는해지» w x y)))))
+    cond := fun w (x, b, y) => (∃ c : Entity, ((«지연배상금징수사유» w c y) ∧ (∃ g : Entity, ((«계약금액» w g y) ∧ («□» (.bound .ge (.ratio (mkRat 10 100))) w c g) ∧ ¬ («계약해제또는해지» w x y)))))
     --| 행위: -
     act := fun w (x, b, y) => (∃ e : Entity, ((«계약보증금추가납부» w e) ∧ Sym.«행위자» w e b ∧ Sym.«대상» w e y)) }
 
@@ -1887,7 +1881,7 @@ def A31.N7 : NormB (Entity × Entity) :=
     --| 주체: 지방자치단체의장 (x 는 지방자치단체의 장 또는 계약담당자)
     subject := fun w (x, a) => («지방자치단체의장» w x)
     --| 조건: -
-    cond := fun w (x, a) => («부정당행위종료후5년경과» w a)
+    cond := fun w (x, a) => («부정당행위종료후□경과» (.period { years := 5 }) w a)
     --| 행위: -
     act := fun w (x, a) => («입찰참가자격제한» w x a) }
 
@@ -1910,7 +1904,7 @@ def A31_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지방자치단체장 (x 는 지방자치단체의 장)
     subject := fun w (x, y, c) => («지방자치단체장» w x)
     --| 조건: 제한대상 (x 는 입찰 참가자격 제한 대상 부정당업자), 제31조제1항사유 (x 는 제31조제1항에 따른 입찰 참가자격 제한 사유), 과징금부과대상 (x 는 과징금 부과 대상 (입찰 참가자격 제한을 하여야 하는 경우)), 경미책임 (부정당업자의 책임이 경미하다고 인정되는 경우), 경쟁입찰불성립 (입찰 참가자격 제한으로 유효한 경쟁입찰이 명백히 성립하지 않는 경우), 신청 (x 는 법원에 대한 신청)
-    cond := fun w (x, y, c) => ((«제한대상» w y) ∧ («제31조제1항사유» w c) ∧ («과징금부과대상» w y) ∧ ((OT.evaluative "책임이 경미한 경우" "L010002.A31_2.P1.I1" w c) ∨ (OT.evaluative "유효한 경쟁입찰이 명백히 성립하지 아니하는 경우" "L010002.A31_2.P1.I2" w c)) ∧ (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e y)))
+    cond := fun w (x, y, c) => ((«제한대상» w y) ∧ («□사유» (.ref "L010002.A31.P1") w c) ∧ («과징금부과대상» w y) ∧ ((OT.evaluative "책임이 경미한 경우" "L010002.A31_2.P1.I1" w c) ∨ (OT.evaluative "유효한 경쟁입찰이 명백히 성립하지 아니하는 경우" "L010002.A31_2.P1.I2" w c)) ∧ (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e y)))
     --| 행위: 부과 (x 가 상대 y 에게 과징금을 부과함), 과징금 (x 는 과징금)
     act := fun w (x, y, c) => (∃ e : Entity, ((«부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto6 : Entity, ((«과징금» w auto6) ∧ Sym.«내용» w e auto6))))
     --| 면제: 대통령령정함
@@ -2002,7 +1996,7 @@ def A31_5.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 지방자치단체의장 (x 는 지방자치단체의 장 또는 계약담당자)
     subject := fun w (x, y, k, a) => («지방자치단체의장» w x)
     --| 조건: 조세포탈자 (x 는 대통령령으로 정하는 조세포탈 등을 한 자), 유죄확정 (사람 x 가 판결 k 로 유죄판결이 확정됨), 확정후2년경과 (판결 k 의 확정일로부터 2년이 지나지 아니함의 반대: x 에 대해 확정 후 2년 경과)
-    cond := fun w (x, y, k, a) => ((«조세포탈자» w y) ∧ («유죄확정» w y k) ∧ («확정후2년경과» w y k))
+    cond := fun w (x, y, k, a) => ((«조세포탈자» w y) ∧ («유죄확정» w y k) ∧ («확정후□경과» (.period { years := 2 }) w y k))
     --| 행위: 참가자격제한 (x 는 시공능력·실적·기술보유상황·본점소재지 등으로 입찰 참가자격을 제한한다)
     act := fun w (x, y, k, a) => (∃ a : Entity, ((«참가자격제한» w a y) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a y)) }
 
@@ -2016,7 +2010,7 @@ def A31_5.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 참가자격제한 (x 는 시공능력·실적·기술보유상황·본점소재지 등으로 입찰 참가자격을 제한한다)
     cond := fun w (x, y, e) => (∃ a : Entity, («참가자격제한» w a y))
     --| 행위: 제31조제5항준용 (사건 e 에 제31조제5항을 준용함)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«제31조제5항준용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«□준용» (.ref "L010002.A31.P5") w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
 --| 지방자치단체를 당사자로 하는 계약에 관한 법률 · L010002.A31_5.P3 · 규범 N3 (permission)
 --| 대통령령으로 정하는 자료의 내용은 위임 대상

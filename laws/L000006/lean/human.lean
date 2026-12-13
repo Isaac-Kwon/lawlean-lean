@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000006
 open Lawlean Lawlean.Sym
 
-opaque «1회» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
 opaque «가중감경» : World → Entity → Entity → Prop
 opaque «가중감경대상기간» : World → Entity → Prop
 opaque «거부/2» : World → Entity → Entity → Prop
@@ -55,6 +53,10 @@ opaque «협조요청/1» : World → Entity → Prop
 opaque «확인기간/1» : World → Entity → Prop
 opaque «회수/1» : World → Entity → Prop
 opaque «효율적추진» : World → Entity → Prop
+
+opaque «여권발급근거_□» : Quantity.Value → World → Entity → Prop
+opaque «여권발급근거_□단서» : Quantity.Value → World → Entity → Prop
+opaque «유효기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -163,17 +165,11 @@ def «조사필요사항».delegated : Delegated Unit :=
 
 opaque «관련기관장» : World → Entity → Prop
 
-opaque «유효기간1년이내» : World → Entity → Prop
-
 opaque «여권발급신청인» : World → Entity → Prop
 
 opaque «요청» : World → Entity → Entity → Prop
 
 opaque «재발급확인기간내국외여행필요» : World → Entity → Prop
-
-opaque «여권발급근거_제12조의3» : World → Entity → Prop
-
-opaque «여권발급근거_제9조제4항단서» : World → Entity → Prop
 
 opaque «세부사항» : World → Entity → Prop
 def «세부사항».delegated : Delegated Unit :=
@@ -372,12 +368,6 @@ opaque «집행유예유예기간경과» : World → Entity → Prop
 opaque «위법행위유죄확정» : World → Entity → Entity → Prop
 
 opaque «외국강제조치» : World → Entity → Entity → Prop
-
-opaque «법정형단기1년이상» : World → Entity → Entity → Prop
-
-opaque «법정형단기미만장기3년이상» : World → Entity → Entity → Prop
-
-opaque «법정형단기미만장기3년미만» : World → Entity → Entity → Prop
 
 opaque «인도» : World → Entity → Prop
 
@@ -659,7 +649,7 @@ opaque «여권등» : World → Entity → Prop
 
 --| 여권법 · L000006.A4.P2 · 정의 «단수여권»
 def «단수여권» : World → Entity → Prop :=
-  fun w x => ((«여권» w x) ∧ (∃ auto1 : Entity, ((«1회» w auto1) ∧ («외국여행가능횟수» w x auto1))))
+  fun w x => ((«여권» w x) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.count 1 "회")) ∧ («외국여행가능횟수» w x auto1))))
 
 --| 여권법 · L000006.A4.P2 · 정의 «복수여권»
 def «복수여권» : World → Entity → Prop :=
@@ -801,9 +791,9 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 주체: 외교부장관 (x 는 외교부장관)
     subject := fun w (x, i) => («외교부장관» w x)
     --| 조건: 여권발급신청인 (x 는 여권발급을 신청한 사람), 요청 (x 가 단수여권 발급을 요청한 사건), 여권발급근거_제12조의3 (제12조의3에 따라 여권을 발급하는 경우), 재발급확인기간내국외여행필요 (x 는 제11조제2항 확인기간 내 학사일정 등 부득이한 사유로 국외여행 필요가 인정되는 사람), 긴급여권 (x 는 긴급여권), 여권발급근거_제9조제4항단서 (제9조제4항 단서에 따라 여권을 발급하는 경우)
-    cond := fun w (x, i) => (((«여권발급신청인» w i) ∧ («요청/1» w i)) ∨ («여권발급근거_제12조의3» w i) ∨ («재발급확인기간내국외여행필요» w i) ∨ («긴급여권» w i) ∨ («여권발급근거_제9조제4항단서» w i))
+    cond := fun w (x, i) => (((«여권발급신청인» w i) ∧ («요청/1» w i)) ∨ («여권발급근거_□» (.ref "L000006.A12_3") w i) ∨ («재발급확인기간내국외여행필요» w i) ∨ («긴급여권» w i) ∨ («여권발급근거_□단서» (.ref "L000006.A9.P4") w i))
     --| 행위: 발급 (행위자 e 가 대상 y 에게 외교관여권을 발급하는 사건), 단수여권 (1회에 한정하여 외국여행을 할 수 있는 여권), 유효기간1년이내 (x 의 유효기간이 1년 이내로 설정됨)
-    act := fun w (x, i) => ((«발급» w x i) ∧ («단수여권» w i) ∧ («유효기간1년이내» w i)) }
+    act := fun w (x, i) => ((«발급» w x i) ∧ («단수여권» w i) ∧ («유효기간□» (.bound .le (.period { years := 1 })) w i)) }
 
 --| 여권법 · L000006.A7.P2 · 규범 N1 (declaration)
 --| 제1항 각 호 정보를 대통령령에 따라 인쇄하고 전자적으로 수록한다는 선언. 단서는 전자적 수록 면제(alt/exempt)로 처리
@@ -996,7 +986,7 @@ def A11.N3 : NormB (Entity × Entity) :=
     --| 조건: 확인기간 (확인기간 c 는 재발급 신청일부터 30일 이내), 재발급신청 (사건 e 는 여권 재발급 또는 효력상실 후 재발급을 요구하는 사람 y 의 신청)
     cond := fun w (e, c) => ((«확인기간/1» w c) ∧ («재발급신청/1» w e))
     --| 행위: -
-    act := fun w (e, c) => (∃ auto7 : Entity, ((«30일» w auto7) ∧ («기간이내» w c auto7))) }
+    act := fun w (e, c) => (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { days := 30 })) ∧ («기간이내» w c auto7))) }
 
 --| 여권법 · L000006.A12.P1 · 규범 N1 (permission)
 --| 제1항 본문: 각 호 중 하나에 해당하는 사람에 대하여 거부할 수 있다는 재량 권한. 호별 조건은 vocab 별도 선언

@@ -611,7 +611,7 @@ def A11.N5 : NormB (Entity × Entity × Entity) :=
     --| 행위: 대여금지 (x 가 기간 내 기금을 대여받거나 보조받을 수 없음)
     act := fun w (x, i, a) => («대여금지» w x i)
     --| 대체 이행: 5년이내 (사건 a 로부터 e 까지 5년 이내)
-    alt := fun w (x, i, a) => (∃ e : Entity, (Sym.timely "5년 이내" "L000083.A11.P4" w a e)) }
+    alt := fun w (x, i, a) => (∃ e : Entity, (Quantity.span .le ({ years := 5 }) w a e)) }
 
 --| 관광진흥개발기금법 · L000083.A12.P1 · 규범 N1 (permission)
 --| 지정 주체는 관계 중앙행정기관의 장과 협의; 협의 요건은 open texture

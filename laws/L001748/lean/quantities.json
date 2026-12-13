@@ -1,0 +1,164 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 8,
+  "typed_denotes": 1,
+  "typed_generic": 7
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제19조제1항",
+   "owner": "A21.N1",
+   "src": "L001748.A21.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001748.A19.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제28조준용신고",
+   "owner": "A26.N3",
+   "src": "L001748.A26.P3",
+   "status": "typed",
+   "stem": "□준용신고",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001748.A28"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년범위기간",
+   "owner": "A34_5.N3",
+   "src": "L001748.A34_5.P4",
+   "status": "typed",
+   "stem": "□범위기간",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항사항포함",
+   "owner": "A46_4.N3",
+   "src": "L001748.A46_4.P2",
+   "status": "typed",
+   "stem": "□사항포함",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001748.A46_4.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수25",
+   "owner": "A51_4.N3",
+   "src": "L001748.A51_4.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항제1호부터제4호까지",
+   "owner": "A51_6.N7",
+   "src": "L001748.A51_6.P5",
+   "status": "typed",
+   "stem": "□부터□까지",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001748.A51_6.P1.I1"
+    },
+    {
+     "t": "ref",
+     "uid": "L001748.A51_6.P1.I4"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "신고_10일이내",
+   "owner": "A55.N3",
+   "src": "L001748.A55.P2",
+   "status": "typed",
+   "stem": "신고_□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제11조제15항단서",
+   "owner": "A58.N1",
+   "src": "L001748.A58",
+   "status": "typed",
+   "stem": "□단서",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001748.A11.P15"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "교육매년1회이상",
+   "owner": "A59.N1",
+   "src": "L001748.A59.P1",
+   "status": "typed",
+   "stem": "교육□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011494
 open Lawlean Lawlean.Sym
 
-opaque «5년마다» : World → Entity → Prop
 opaque «개설/1» : World → Entity → Prop
 opaque «개최/1» : World → Entity → Prop
 opaque «경비지원/3» : World → Entity → Entity → Entity → Prop
@@ -60,6 +59,10 @@ opaque «폐쇄예정통보/1» : World → Entity → Prop
 opaque «포함/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Prop
 opaque «학습체험/1» : World → Entity → Prop
+
+opaque «□계속» : Quantity.Value → World → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «폐쇄예정일□전» : Quantity.Value → World → Entity → Prop
 
 opaque «마련함» : World → Entity → Entity → Prop
 
@@ -219,8 +222,6 @@ opaque «전문인력양성기관» : World → Entity → Prop
 
 opaque «양성업무중단» : World → Entity → Entity → Prop
 
-opaque «1년이상계속» : World → Entity → Prop
-
 opaque «기관» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
@@ -332,8 +333,6 @@ opaque «사전통보» : World → Entity → Entity → Prop
 opaque «폐쇄» : World → Entity → Entity → Prop
 
 opaque «폐쇄예정통보» : World → Entity → Entity → Prop
-
-opaque «폐쇄예정일3개월전» : World → Entity → Prop
 
 opaque «위임세부사항» : World → Entity → Prop
 def «위임세부사항».delegated : Delegated Unit :=
@@ -622,7 +621,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, p) => («농림축산식품부장관» w x)
     --| 조건: -
-    cond := fun w (x, p) => («5년마다» w x)
+    cond := fun w (x, p) => («□마다» (.period { years := 5 }) w x)
     --| 행위: 수립 (e 는 x 가 대상 y 를 세우는 사건), 종합계획 (x 는 도시농업 종합계획)
     act := fun w (x, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («종합계획» w p))) }
 
@@ -967,7 +966,7 @@ def A11.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, y, b) => ((«농림축산식품부장관» w x) ∨ («지방자치단체장» w x))
     --| 조건: 전문인력양성기관 (x 는 전문인력 양성기관으로 지정된 기관·단체), 지정 (e 는 기관·단체 y 를 도시농업지원센터로 지정하는 사건), 부정지정 (x 가 거짓 또는 부정한 방법으로 지정을 받은 사실), 지정요건부적합 (x 가 지정요건에 적합하지 아니하게 된 상태), 양성업무중단 (기관 y 가 기간 f 동안 전문인력 양성업무를 하지 아니한 상태), 정당한사유 (정당한 사유), 1년이상계속 (기간 f 가 1년 이상 계속됨)
-    cond := fun w (x, y, b) => ((«전문인력양성기관» w y) ∧ («지정/1» w b) ∧ Sym.«대상» w b y ∧ ((∃ f : Entity, («부정지정» w y f)) ∨ («지정요건부적합» w y) ∨ (∃ f : Entity, ((«양성업무중단» w y f) ∧ ¬ (OT.evaluative "정당한 사유" "L011494.A10.P4.I4" w f) ∧ («1년이상계속» w f)))))
+    cond := fun w (x, y, b) => ((«전문인력양성기관» w y) ∧ («지정/1» w b) ∧ Sym.«대상» w b y ∧ ((∃ f : Entity, («부정지정» w y f)) ∨ («지정요건부적합» w y) ∨ (∃ f : Entity, ((«양성업무중단» w y f) ∧ ¬ (OT.evaluative "정당한 사유" "L011494.A10.P4.I4" w f) ∧ («□계속» (.bound .ge (.period { years := 1 })) w f)))))
     --| 행위: 지정취소 (e 는 지정 c 를 취소하는 사건), 시정명령 (e 는 센터 y 에 시정을 명하는 사건)
     act := fun w (x, y, b) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b)) ∨ (∃ e : Entity, ((«시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))) }
 
@@ -1205,7 +1204,7 @@ def A14.N5 : NormB (Entity × Entity) :=
     --| 조건: 공영농장 (x 는 공영도시농업농장), 폐쇄 (e 는 공영농장 폐쇄 사건)
     cond := fun w (x, e) => ((«공영농장» w x) ∧ («폐쇄» w e x))
     --| 행위: 폐쇄예정통보 (e 는 폐쇄 예정 통보 사건), 농림축산식품부장관 (x 는 농림축산식품부장관), 폐쇄예정일3개월전 (x 는 폐쇄 예정일 3개월 전 시점)
-    act := fun w (x, e) => (∃ e2 : Entity, ((«폐쇄예정통보/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto9 : Entity, ((«농림축산식품부장관» w auto9) ∧ Sym.«상대방» w e2 auto9)) ∧ («폐쇄예정일3개월전» w e2))) }
+    act := fun w (x, e) => (∃ e2 : Entity, ((«폐쇄예정통보/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto9 : Entity, ((«농림축산식품부장관» w auto9) ∧ Sym.«상대방» w e2 auto9)) ∧ («폐쇄예정일□전» (.period { months := 3 }) w e2))) }
 
 --| 도시농업의 육성 및 지원에 관한 법률 · L011494.A15.P1 · 규범 N1 (permission)
 --| 매수 또는 교환 중 택일 가능한 권한. 계약 상대방 소유자와의 계약 필요(원문 '계약에 따라'). 매수 act 와 교환 alt 를 분리 표기

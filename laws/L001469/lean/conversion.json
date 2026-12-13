@@ -1,20 +1,20 @@
 {
  "entries": [
   {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
+   "ident": "QGijunjeokyong",
+   "term": "<<□기준적용>>"
   },
   {
-   "ident": "T3bunui2isang",
-   "term": "<<3분의2이상>>"
+   "ident": "QMada",
+   "term": "<<□마다>>"
   },
   {
-   "ident": "T5nyeonmada",
-   "term": "<<5년마다>>"
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
-   "ident": "T5bunui3isang",
-   "term": "<<5분의3이상>>"
+   "ident": "QHaedangbeopin",
+   "term": "<<□해당법인>>"
   },
   {
    "ident": "Gachuksijang",
@@ -897,8 +897,8 @@
    "term": "<<보관기간>>"
   },
   {
-   "ident": "Bogwangigan5nyeon",
-   "term": "<<보관기간5년>>"
+   "ident": "BogwangiganQ",
+   "term": "<<보관기간□>>"
   },
   {
    "ident": "Bogwanuimuwiban",
@@ -1117,8 +1117,8 @@
    "term": "<<상속개시>>"
   },
   {
-   "ident": "Sangsokgaesihu6gaewol",
-   "term": "<<상속개시후6개월>>"
+   "ident": "SangsokgaesihuQ",
+   "term": "<<상속개시후□>>"
   },
   {
    "ident": "Sangsokin",
@@ -1573,10 +1573,6 @@
    "term": "<<영업>>"
   },
   {
-   "ident": "Yeongeopgaesijeon60il",
-   "term": "<<영업개시전60일>>"
-  },
-  {
    "ident": "Yeongeopsiganbeomwi",
    "term": "<<영업시간범위>>"
   },
@@ -1591,10 +1587,6 @@
   {
    "ident": "Yeongeopsiganjehangijun",
    "term": "<<영업시간제한기준>>"
-  },
-  {
-   "ident": "Yeongeopsijakjeon30il",
-   "term": "<<영업시작전30일>>"
   },
   {
    "ident": "Yeongeopjeongjigigan",
@@ -1629,8 +1621,8 @@
    "term": "<<요청응답>>"
   },
   {
-   "ident": "Yocheongjeopsuhu30il",
-   "term": "<<요청접수후30일>>"
+   "ident": "YocheongjeopsuhuQ",
+   "term": "<<요청접수후□>>"
   },
   {
    "ident": "Yongyeokjegongjangsobeomwi",
@@ -2161,28 +2153,8 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je129jojeokyong",
-   "term": "<<제129조적용>>"
-  },
-  {
    "ident": "Je12hochwiso",
    "term": "<<제1·2호취소>>"
-  },
-  {
-   "ident": "Je1hanghaedangbeopin",
-   "term": "<<제1항해당법인>>"
-  },
-  {
-   "ident": "Je1hohaedang",
-   "term": "<<제1호해당>>"
-  },
-  {
-   "ident": "Je29joje1hangjijeongyogeon",
-   "term": "<<제29조제1항지정요건>>"
-  },
-  {
-   "ident": "Je9jogijunjeokyong",
-   "term": "<<제9조기준적용>>"
   },
   {
    "ident": "Jesi",
@@ -2479,6 +2451,10 @@
   {
    "ident": "Jijeongganeung",
    "term": "<<지정가능>>"
+  },
+  {
+   "ident": "JijeongnalbuteoQ",
+   "term": "<<지정날부터□>>"
   },
   {
    "ident": "Jijeongttoneunbyeongyeongjijeong",

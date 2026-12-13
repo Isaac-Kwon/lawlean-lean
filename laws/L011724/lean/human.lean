@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011724
 open Lawlean Lawlean.Sym
 
-opaque «1년단위» : World → Entity → Prop
-opaque «20일이내» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «감독» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개발계획내용포함» : World → Entity → Prop
@@ -21,7 +17,6 @@ opaque «거래당사자» : World → Entity → Entity → Prop
 opaque «거치다» : World → Entity → Prop
 opaque «건축법사무» : World → Entity → Prop
 opaque «건축법적용» : World → Entity → Prop
-opaque «건축법제69조적용배제» : World → Entity → Prop
 opaque «건축위원회» : World → Entity → Prop
 opaque «검토/1» : World → Entity → Prop
 opaque «검토대상사항/1» : World → Entity → Prop
@@ -42,7 +37,6 @@ opaque «관리/1» : World → Entity → Prop
 opaque «관리자지정된공공기관» : World → Entity → Prop
 opaque «관장» : World → Entity → Prop
 opaque «구성» : World → Entity → Entity → Prop
-opaque «국유재산법제18조적용» : World → Entity → Entity → Prop
 opaque «권고명령/1» : World → Entity → Prop
 opaque «권한» : World → Entity → Prop
 opaque «근로자/1» : World → Entity → Prop
@@ -51,7 +45,6 @@ opaque «기금» : World → Entity → Prop
 opaque «기반시설설치계획» : World → Entity → Prop
 opaque «기본계획수립변경주체/3» : World → Entity → Entity → Entity → Prop
 opaque «기한» : World → Entity → Entity → Prop
-opaque «기한50년» : World → Entity → Prop
 opaque «노력/2» : World → Entity → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «단체» : World → Entity → Prop
@@ -102,7 +95,6 @@ opaque «사전협의/1» : World → Entity → Prop
 opaque «사항제안/2» : World → Entity → Entity → Prop
 opaque «사항제안/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «산림청장» : World → Entity → Prop
-opaque «산지관리법제6조제3항적용» : World → Entity → Entity → Prop
 opaque «상임이사» : World → Entity → Prop
 opaque «상환조성토지등/1» : World → Entity → Prop
 opaque «상환현금/1» : World → Entity → Prop
@@ -185,8 +177,6 @@ opaque «점용허가/1» : World → Entity → Prop
 opaque «점용허가권자가따로있음» : World → Entity → Entity → Prop
 opaque «접수/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제6조» : World → Entity → Prop
-opaque «제8조제1항제4호또는제5호» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출받음/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -216,7 +206,6 @@ opaque «지출/1» : World → Entity → Prop
 opaque «징계처분/1» : World → Entity → Prop
 opaque «첨부/1» : World → Entity → Prop
 opaque «초과특별공급가능» : World → Entity → Entity → Entity → Prop
-opaque «추천요청받은날부터7일이내/1» : World → Entity → Prop
 opaque «출석위원과반수찬성» : World → Entity → Prop
 opaque «출연/1» : World → Entity → Prop
 opaque «카지노업허가신청자» : World → Entity → Prop
@@ -246,6 +235,25 @@ opaque «환경영향평가» : World → Entity → Prop
 opaque «환경영향평가받음/3» : World → Entity → Entity → Entity → Prop
 opaque «회계소속» : World → Entity → Entity → Prop
 opaque «회의내용» : World → Entity → Prop
+
+opaque «□단위» : Quantity.Value → World → Entity → Prop
+opaque «□또는□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□위임받음» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용배제» : Quantity.Value → World → Entity → Prop
+opaque «계약갱신□» : Quantity.Value → World → Entity → Entity → Entity → Prop
+opaque «기간상한□» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «사용허가□» : Quantity.Value → World → Entity → Entity → Entity → Prop
+opaque «재적이사□찬성» : Quantity.Value → World → Entity → Entity → Prop
+opaque «추천요청받은날부터□» : Quantity.Value → World → Entity → Prop
+
+opaque «공유수면매립법제46조배제» : World → Entity → Prop
+
+opaque «체육시설법제11조2항» : World → Entity → Entity → Prop
+
+opaque «규제특례법제72조» : World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
 
@@ -539,8 +547,6 @@ opaque «투자자» : World → Entity → Prop
 
 opaque «이행기간연장» : World → Entity → Entity → Prop
 
-opaque «기간상한6개월» : World → Entity → Prop
-
 opaque «청문실시» : World → Entity → Entity → Prop
 
 opaque «해제절차위임» : World → Entity → Prop
@@ -651,17 +657,9 @@ opaque «매립면허취득» : World → Entity → Prop
 
 opaque «공공시행토지조성» : World → Entity → Entity → Prop
 
-opaque «공유수면매립법제46조배제» : World → Entity → Prop
-
 opaque «귀속» : World → Entity → Entity → Prop
 
 opaque «잔여매립지» : World → Entity → Prop
-
-opaque «사용허가50년» : World → Entity → Entity → Entity → Prop
-
-opaque «대부50년» : World → Entity → Entity → Entity → Prop
-
-opaque «계약갱신1회» : World → Entity → Entity → Entity → Prop
 
 opaque «매수청구기간내» : World → Entity → Entity → Prop
 
@@ -722,8 +720,6 @@ opaque «관계법률인허가» : World → Entity → Entity → Prop
 opaque «지원대상시설» : World → Entity → Prop
 
 opaque «설치비용» : World → Entity → Entity → Prop
-
-opaque «도시개발법55조» : World → Prop
 
 opaque «대통령령정시설» : World → Entity → Prop
 def «대통령령정시설».delegated : Delegated Unit :=
@@ -1341,8 +1337,6 @@ opaque «공급받게하다» : World → Entity → Entity → Entity → Prop
 
 opaque «공사주택토지» : World → Entity → Prop
 
-opaque «제1항위반» : World → Entity → Prop
-
 opaque «징계처분» : World → Entity → Entity → Prop
 
 opaque «정관내부규정» : World → Entity → Prop
@@ -1400,8 +1394,6 @@ opaque «연도내» : World → Entity → Prop
 opaque «이월» : World → Entity → Entity → Prop
 
 opaque «사용» : World → Entity → Entity → Prop
-
-opaque «국가재정법48조요건» : World → Entity → Prop
 
 opaque «결산잉여금» : World → Entity → Prop
 
@@ -1465,8 +1457,6 @@ opaque «실시계획정함» : World → Entity → Entity → Prop
 
 opaque «개발사업시행» : World → Entity → Entity → Prop
 
-opaque «체육시설법제11조2항» : World → Entity → Entity → Prop
-
 opaque «점용허가» : World → Entity → Entity → Prop
 
 opaque «매입업무대행» : World → Entity → Entity → Prop
@@ -1492,8 +1482,6 @@ opaque «특별건축구역» : World → Entity → Prop
 opaque «건축» : World → Entity → Entity → Prop
 
 opaque «건축물» : World → Entity → Prop
-
-opaque «건축법제69조부터77조» : World → Entity → Prop
 
 opaque «건축물포함» : World → Entity → Entity → Prop
 
@@ -1553,8 +1541,6 @@ opaque «중소벤처기업부장관» : World → Entity → Prop
 
 opaque «특례적용» : World → Entity → Entity → Prop
 
-opaque «규제특례법제72조» : World → Entity → Prop
-
 opaque «계약» : World → Entity → Prop
 
 opaque «영업» : World → Entity → Entity → Prop
@@ -1598,8 +1584,6 @@ opaque «정관이사회사항» : World → Entity → Prop
 opaque «정관변경사항» : World → Entity → Prop
 
 opaque «공고방법사항» : World → Entity → Prop
-
-opaque «재적이사3분의2찬성» : World → Entity → Entity → Prop
 
 opaque «기재사항변경» : World → Entity → Entity → Prop
 
@@ -2119,8 +2103,6 @@ opaque «시장군수» : World → Entity → Prop
 
 opaque «전북도지사권한» : World → Entity → Prop
 
-opaque «제1항위임받음» : World → Entity → Entity → Prop
-
 opaque «재위임가능» : World → Entity → Entity → Prop
 
 opaque «농림장관새만금청장권한» : World → Entity → Prop
@@ -2144,8 +2126,6 @@ opaque «대리» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «양벌대상행위» : World → Entity → Entity → Prop
-
-opaque «제75조위반» : World → Entity → Prop
 
 opaque «업무관련» : World → Entity → Entity → Prop
 
@@ -3085,7 +3065,7 @@ def A11_3.N12 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 위원추천요청 (위원장 x 가 위원 추천을 요청하는 사건 e 의 상대 y 와 대상 c)
     cond := fun w (x, y, a, e) => («위원추천요청» w a y x)
     --| 행위: 위원추천 (위원장 x 가 위원 y 를 추천하는 사건 e), 추천요청받은날부터7일이내 (위원 추천을 요청받은 날부터 7일 이내에)
-    act := fun w (x, y, a, e) => (∃ e : Entity, ((«위원추천/1» w e) ∧ Sym.«행위자» w e x ∧ («추천요청받은날부터7일이내/1» w e))) }
+    act := fun w (x, y, a, e) => (∃ e : Entity, ((«위원추천/1» w e) ∧ Sym.«행위자» w e x ∧ («추천요청받은날부터□» (.bound .le (.period { days := 7 })) w e))) }
 
 --| 새만금사업 추진 및 지원에 관한 특별법 · L011724.A11_3.P5 · 규범 N13 (declaration)
 def A11_3.N13 : NormB (Entity × Entity) :=
@@ -3244,7 +3224,7 @@ def A11_6.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 투자진흥지구지정해제 (x 는 투자진흥지구의 지정ㆍ해제 사항), 투자자 (투자진흥지구의 투자자)
     cond := fun w (x, y, c, e) => (∃ e0 : Entity, ((«투자진흥지구지정해제/3» w e0 x c) ∧ («투자자» w y)))
     --| 행위: 보완기준요구 (사건 e 에서 새만금청장 x 가 투자자 y 에게 기준 c 를 갖출 것을 요구함), 기간상한6개월 (기간 c 가 6개월 범위 안에 있음)
-    act := fun w (x, y, c, e) => (∃ e : Entity, ((«보완기준요구/4» w e x y c) ∧ («기간상한6개월» w c)))
+    act := fun w (x, y, c, e) => (∃ e : Entity, ((«보완기준요구/4» w e x y c) ∧ («기간상한□» (.period { months := 6 }) w c)))
     --| 면제: 정당한사유인정 (정당한 사유가 있다고 인정되는 경우)
     exempt := fun w (x, y, c, e) => (OT.evaluative "정당한 사유가 있다고 인정되는 경우" "L011724.A11_6.P2" w c)
     --| 대체 이행: 이행기간연장 (사건 e 로 이행기간 c 를 연장함)
@@ -3496,7 +3476,7 @@ def A14.N6 : NormB (Entity × Entity) :=
     --| 조건: 잔여매립지 (x 는 국가가 취득한 잔여매립지)
     cond := fun w (x, k) => («잔여매립지» w k)
     --| 행위: 사용허가50년 (행위자 x 가 상대 y 에게 잔여매립지 c 를 50년 범위에서 사용허가 함)
-    act := fun w (x, k) => (∃ y : Entity, («사용허가50년» w x y k)) }
+    act := fun w (x, k) => (∃ y : Entity, («사용허가□» (.period { years := 50 }) w x y k)) }
 
 --| 새만금사업 추진 및 지원에 관한 특별법 · L011724.A14.P5 · 규범 N7 (permission)
 def A14.N7 : NormB (Entity × Entity) :=
@@ -3507,7 +3487,7 @@ def A14.N7 : NormB (Entity × Entity) :=
     --| 조건: 잔여매립지 (x 는 국가가 취득한 잔여매립지)
     cond := fun w (x, k) => («잔여매립지» w k)
     --| 행위: 계약갱신1회 (행위자 x 가 종전 사용허가·대부계약 c 를 50년 범위 내 한 차례 갱신함)
-    act := fun w (x, k) => (∃ c : Entity, («계약갱신1회» w x c k)) }
+    act := fun w (x, k) => (∃ c : Entity, («계약갱신□» (.count 1 "회") w x c k)) }
 
 --| 새만금사업 추진 및 지원에 관한 특별법 · L011724.A14.P6 · 규범 N8 (permission)
 def A14.N8 : NormB (Entity × Entity × Entity) :=
@@ -3642,7 +3622,7 @@ def A17.N5 : NormB (Entity × Entity) :=
     --| 조건: 협의요청접수 (협의요청을 받은 날부터 20일 이내)
     cond := fun w (y, c) => (Sym.evaluative2 "협의요청을 받은 날부터 20일 이내" "L011724.A17.P4" w y c)
     --| 행위: 의견제출 (사건 e 는 협의요청에 대한 의견 제출 행위)
-    act := fun w (y, c) => (∃ e : Entity, ((«의견제출» w e y) ∧ Sym.«행위자» w e y ∧ (∃ auto12 : Entity, ((«20일이내» w auto12) ∧ («기한» w e auto12)))))
+    act := fun w (y, c) => (∃ e : Entity, ((«의견제출» w e y) ∧ Sym.«행위자» w e y ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.bound .le (.period { days := 20 }))) ∧ («기한» w e auto12)))))
     --| 면제: -
     exempt := fun w (y, c) => False }
 
@@ -4995,7 +4975,7 @@ def A36_11.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w i => True
     --| 행위: 소멸시효완성 (권리 y 의 소멸시효가 기간 x 를 지나 완성됨)
-    act := fun w i => ((∃ auto29 : Entity, ((«5년» w auto29) ∧ («소멸시효완성» w auto29 i))) ∧ (∃ auto30 : Entity, ((«3년» w auto30) ∧ («소멸시효완성» w auto30 i)))) }
+    act := fun w i => ((∃ auto29 : Entity, ((Quantity.denotes w auto29 (.period { years := 5 })) ∧ («소멸시효완성» w auto29 i))) ∧ (∃ auto30 : Entity, ((Quantity.denotes w auto30 (.period { years := 3 })) ∧ («소멸시효완성» w auto30 i)))) }
 
 --| 새만금사업 추진 및 지원에 관한 특별법 · L011724.A36_11.P4 · 규범 N4 (declaration)
 def A36_11.N4 : NormB (Entity × Entity) :=
@@ -5220,7 +5200,7 @@ def A36_20.N2 : NormB (Entity × Entity) :=
     --| 주체: 공사 (x 는 새만금개발공사)
     subject := fun w (x, y) => («공사» w x)
     --| 조건: 제1항위반 (x 가 제36조의20제1항을 위반), 임직원 (x 는 공사의 임직원이거나 임직원이었던 사람)
-    cond := fun w (x, y) => (∃ z : Entity, ((«제1항위반» w z) ∧ («임직원» w z) ∧ Sym.«대상» w z y))
+    cond := fun w (x, y) => (∃ z : Entity, ((«□위반» (.ref "L011724.A36_20.P1") w z) ∧ («임직원» w z) ∧ Sym.«대상» w z y))
     --| 행위: 징계처분 (공사 x 가 y 에 대해 징계처분), 정관내부규정 (정관 또는 내부규정으로 정하는 바)
     act := fun w (x, y) => (∃ e : Entity, ((«징계처분/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («정관내부규정» w e))) }
 
@@ -5398,7 +5378,7 @@ def A46.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 필요인정 (필요하다고 인정하는 경우), 새만금사업지역입주기업 (x 는 새만금사업지역에 입주하는 기업·연구기관으로서 대통령령으로 정하는 것), 국공유토지건물 (x 는 대통령령으로 정하는 새만금사업지역의 국공유 토지 또는 건물 등)
     cond := fun w (x, y, i) => ((OT.evaluative "필요하다고 인정하는 경우" "L011724.A46.P1" w x) ∧ («새만금사업지역입주기업» w y) ∧ («국공유토지건물» w i))
     --| 행위: 사용허가등 (x 는 사용허가등(국공유 토지·건물 등의 사용허가)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, i) => (∃ c e : Entity, ((«사용허가등» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ («기간» w c) ∧ («기한50년» w c))) }
+    act := fun w (x, y, i) => (∃ c e : Entity, ((«사용허가등» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ («기간» w c) ∧ («기한□» (.period { years := 50 }) w c))) }
 
 --| 새만금사업 추진 및 지원에 관한 특별법 · L011724.A46.P1 · 규범 N2 (power)
 --| 주체는 제1항의 기관으로 추정(원문 생략)
@@ -5410,7 +5390,7 @@ def A46.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사용허가등 (x 는 사용허가등(국공유 토지·건물 등의 사용허가)), 기간 (x 는 기간 (시점에서 시점까지))
     cond := fun w (x, e, c) => (∃ i : Entity, ((«사용허가등» w i) ∧ («기간» w c)))
     --| 행위: 기간연장 (사건 e 가 사용허가등 기간 c 를 50년의 범위에서 연장하는 것)
-    act := fun w (x, e, c) => ((«기간연장» w e c) ∧ Sym.«행위자» w e x ∧ («기한50년» w c)) }
+    act := fun w (x, e, c) => ((«기간연장» w e c) ∧ Sym.«행위자» w e x ∧ («기한□» (.period { years := 50 }) w c)) }
 
 --| 새만금사업 추진 및 지원에 관한 특별법 · L011724.A46.P2 · 규범 N3 (power)
 --| 「국유재산법」 제18조·「공유재산 및 물품 관리법」 제13조 특례; 축조 술어는 원문 '축조'를 행위로 사용
@@ -5424,7 +5404,7 @@ def A46.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 영구시설물 (x 는 공장 또는 그 밖의 영구시설물), 축조 (x 가 y 를 축조한다)
     act := fun w (x, i, s) => ((«영구시설물» w s) ∧ («축조» w x s) ∧ («위치» w s i))
     --| 면제: -
-    exempt := fun w (x, i, s) => (¬ («국유재산법제18조적용» w x i) ∧ ¬ («공유재산법제13조적용» w x i)) }
+    exempt := fun w (x, i, s) => (¬ («□적용» (.ref "L001598.A18") w x i) ∧ ¬ («공유재산법제13조적용» w x i)) }
 
 --| 새만금사업 추진 및 지원에 관한 특별법 · L011724.A46.P2 · 규범 N4 (obligation)
 --| 주체는 국가 및 지방자치단체 (원문 '여야 한다' 의무)
@@ -5534,7 +5514,7 @@ def A49.N1 : NormB (Entity × Entity) :=
     --| 행위: 새만금사업지역, 특별건축구역 (특별건축구역), 지정 (사건 e 로 개체 y 를 총괄사업관리자 등으로 지정한다)
     act := fun w (x, i) => (∃ y z : Entity, ((«새만금사업지역» w y) ∧ («일부» w z y) ∧ («특별건축구역» w z) ∧ («지정» w x z)))
     --| 면제: -
-    exempt := fun w (x, i) => («건축법제69조적용배제» w x) }
+    exempt := fun w (x, i) => («□적용배제» (.ref "L001823.A69") w x) }
 
 --| 새만금사업 추진 및 지원에 관한 특별법 · L011724.A49.P3 · 규범 N3 (permission)
 --| 건축법 제70조에도 불구하고
@@ -5544,7 +5524,7 @@ def A49.N3 : NormB (Entity × Entity) :=
     --| 주체: 새만금청장 (x 는 새만금청장)
     subject := fun w (x, d) => («새만금청장» w x)
     --| 조건: 사업시행자 (x 는 새만금사업의 시행자로 지정된 자), 건축 (건축물을 신축ㆍ증축ㆍ개축ㆍ재축하는 행위), 건축물 (토지에 정착하는 공작물)
-    cond := fun w (x, d) => ((«사업시행자» w d) ∧ («제8조제1항제4호또는제5호» w d) ∧ (∃ auto34 : Entity, ((«건축물» w auto34) ∧ («건축» w d auto34))))
+    cond := fun w (x, d) => ((«사업시행자» w d) ∧ («□또는□» (.ref "L011724.A8.P1.I4") (.ref "L011724.A8.P1.I5") w d) ∧ (∃ auto34 : Entity, ((«건축물» w auto34) ∧ («건축» w d auto34))))
     --| 행위: 건축물 (토지에 정착하는 공작물), 건축물포함 (건축물 c 를 특별건축구역에서 건축할 수 있는 건축물에 포함시킴)
     act := fun w (x, d) => (∃ b : Entity, ((«건축물» w b) ∧ («건축물포함» w x b))) }
 
@@ -5568,7 +5548,7 @@ def A50.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => («산림청장» w x)
     --| 조건: 새만금사업지역, 새만금사업지역개발필요 (효율적인 개발을 위하여 필요한 경우)
-    cond := fun w (x, i) => ((«새만금사업지역» w i) ∧ (Sym.evaluative2 "효율적인 개발을 위하여 필요한 경우" "L011724.A50" w x i) ∧ ¬ («산지관리법제6조제3항적용» w x i))
+    cond := fun w (x, i) => ((«새만금사업지역» w i) ∧ (Sym.evaluative2 "효율적인 개발을 위하여 필요한 경우" "L011724.A50" w x i) ∧ ¬ («□적용» (.ref "L009412.A6.P3") w x i))
     --| 행위: 보전산지지정해제 (x 는 새만금사업지역의 보전산지 지정을 해제할 수 있는 대상)
     act := fun w (x, i) => («보전산지지정해제» w i) }
 
@@ -5786,7 +5766,7 @@ def A53_3.N11 : NormB (Entity × Entity) :=
     --| 조건: 기재사항변경 (사건 e 가 박물관 x 의 정관 기재사항을 변경하려는 것)
     cond := fun w (x, i) => (∃ e : Entity, ((«기재사항변경» w e i) ∧ Sym.«행위자» w e x))
     --| 행위: 재적이사3분의2찬성 (사건 e 가 이사회 x 에서 재적이사 3분의 2 이상의 찬성으로 의결된 것)
-    act := fun w (x, i) => (∃ e : Entity, («재적이사3분의2찬성» w e x)) }
+    act := fun w (x, i) => (∃ e : Entity, («재적이사□찬성» (.ratio (mkRat 2 3)) w e x)) }
 
 --| 새만금사업 추진 및 지원에 관한 특별법 · L011724.A53_3.P2 · 규범 N12 (obligation)
 def A53_3.N12 : NormB (Entity × Entity × Entity) :=
@@ -5867,7 +5847,7 @@ def A53_6.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기기간 (c 는 임원 x 의 임기 기간이다)
-    act := fun w x => (∃ auto38 : Entity, ((«3년» w auto38) ∧ («임기기간» w x auto38))) }
+    act := fun w x => (∃ auto38 : Entity, ((Quantity.denotes w auto38 (.period { years := 3 })) ∧ («임기기간» w x auto38))) }
 
 --| 새만금사업 추진 및 지원에 관한 특별법 · L011724.A53_6.P1 · 규범 N2 (permission)
 def A53_6.N2 : NormB (Entity) :=
@@ -5878,7 +5858,7 @@ def A53_6.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 연임가능 (x 는 임기 만료 후 연임할 수 있다 (1년 단위))
-    act := fun w x => (∃ auto39 : Entity, ((«1년단위» w auto39) ∧ («연임가능» w x auto39))) }
+    act := fun w x => (∃ auto39 : Entity, ((«□단위» (.period { years := 1 }) w auto39) ∧ («연임가능» w x auto39))) }
 
 --| 새만금사업 추진 및 지원에 관한 특별법 · L011724.A53_6.P2 · 규범 N3 (declaration)
 def A53_6.N3 : NormB (Entity) :=
@@ -6132,7 +6112,7 @@ def A54.N2 : NormB (Entity × Entity) :=
     --| 조건: 시행 (사건 e 에서 x 가 c 를 시행함)
     cond := fun w (x, e) => (∃ e : Entity, ((«시행» w x e) ∧ («이경우» w e)))
     --| 행위: 기본계획부합 (시행 x 는 제6조 기본계획에 부합한다)
-    act := fun w (x, e) => (∃ auto44 : Entity, ((«제6조» w auto44) ∧ («기본계획부합» w e auto44))) }
+    act := fun w (x, e) => (∃ auto44 : Entity, ((Quantity.denotes w auto44 (.ref "L011724.A6")) ∧ («기본계획부합» w e auto44))) }
 
 --| 새만금사업 추진 및 지원에 관한 특별법 · L011724.A55.P1 · 규범 N1 (obligation)
 def A55.N1 : NormB (Entity × Entity) :=
@@ -6869,7 +6849,7 @@ def A74.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 전북도지사권한 (x 는 이 법에 따른 전북특별자치도지사의 권한)
     subject := fun w (x, y, z) => («전북도지사권한» w x)
     --| 조건: 제1항위임받음 (x 가 제1항에 따라 y 의 권한을 위임받음)
-    cond := fun w (x, y, z) => («제1항위임받음» w x y)
+    cond := fun w (x, y, z) => («□위임받음» (.ref "L011724.A74.P1") w x y)
     --| 행위: 승인 (사건 e 는 대상 개발계획 y 에 대한 승인 행위), 시장군수 (x 는 시장ㆍ군수), 재위임가능 (x 가 y 의 일부를 재위임할 수 있는 권한 보유)
     act := fun w (x, y, z) => (∃ e : Entity, ((«승인» w e y) ∧ Sym.«행위자» w e x ∧ (∃ w' : Entity, ((«시장군수» w w') ∧ («재위임가능» w x y) ∧ Sym.«상대방» w e w')))) }
 
@@ -6904,7 +6884,7 @@ def A76.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조))
     subject := fun w (x, y, e) => ((«법인» w x) ∨ («개인» w x))
     --| 조건: 대리인 (x 는 y (본인) 의 대리인), 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐)), 제75조위반 (a 는 제75조 각 호의 위반행위), 업무관련 (행위 e 가 법인 또는 개인 x 의 업무에 관한 것)
-    cond := fun w (x, y, e) => (∃ b : Entity, (Sym.«행위자» w e b ∧ («대리인» w b x) ∧ («행위» w e) ∧ («제75조위반» w e) ∧ («업무관련» w e x)))
+    cond := fun w (x, y, e) => (∃ b : Entity, (Sym.«행위자» w e b ∧ («대리인» w b x) ∧ («행위» w e) ∧ («□위반» (.ref "L011724.A75") w e) ∧ («업무관련» w e x)))
     --| 행위: -
     act := fun w (x, y, e) => («벌금형과» w x)
     --| 면제: 상당주의감독 (x 가 y 의 위반행위 방지를 위해 상당한 주의와 감독을 다함)
@@ -6916,7 +6896,7 @@ def A76.N1_2 : SanctionB :=
     --| 주체: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조))
     subject := fun w x => ((«법인» w x) ∨ («개인» w x))
     --| 부과 요건: 양벌대상행위 (x 가 사람 y 의 업무에 관하여 제75조 위반행위를 한 사실), 제75조위반 (a 는 제75조 각 호의 위반행위)
-    trigger := fun w x => (∃ e : Entity, ((«양벌대상행위» w e x) ∧ («제75조위반» w e)))
+    trigger := fun w x => (∃ e : Entity, ((«양벌대상행위» w e x) ∧ («□위반» (.ref "L011724.A75") w e)))
     capOk := fun w x m => True
     violates := [] }
 

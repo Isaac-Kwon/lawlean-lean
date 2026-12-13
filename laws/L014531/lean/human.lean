@@ -60,7 +60,6 @@ opaque «자료제출요청» : World → Entity → Prop
 opaque «자료제출협조/1» : World → Entity → Prop
 opaque «작성» : World → Entity → Entity → Prop
 opaque «정보입력완료» : World → Entity → Entity → Prop
-opaque «제23조위반/1» : World → Entity → Prop
 opaque «제외» : World → Entity → Entity → Prop
 opaque «제외사유» : World → Entity → Prop
 opaque «종사» : World → Entity → Entity → Prop
@@ -90,6 +89,10 @@ opaque «통지/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «분만후□» : Quantity.Value → World → Entity → Prop
+opaque «최대□» : Quantity.Value → World → Entity → Prop
+
 opaque «보장» : World → Entity → Entity → Prop
 
 opaque «이바지» : World → Entity → Entity → Prop
@@ -107,8 +110,6 @@ opaque «친권자» : World → Entity → Entity → Prop
 opaque «부양» : World → Entity → Prop
 
 opaque «임신중» : World → Entity → Prop
-
-opaque «분만후6개월미만» : World → Entity → Prop
 
 opaque «지정됨» : World → Entity → Prop
 def «지정됨».delegated : Delegated Unit :=
@@ -586,8 +587,6 @@ opaque «지정취소기준절차» : World → Entity → Prop
 def «지정취소기준절차».delegated : Delegated Unit :=
   { src := "L014531.A22.P2", instrument := "대통령령", what := "중앙상담지원기관 또는 지역상담기관의 지정취소의 기준 및 절차, 그 밖에 필요한 사항" }
 
-opaque «최대6개월» : World → Entity → Prop
-
 opaque «위임» : World → Entity → Prop
 
 opaque «보건복지부장관권한» : World → Entity → Prop
@@ -614,8 +613,6 @@ opaque «벌금» : World → Entity → Prop
 
 opaque «위반행위자» : World → Entity → Prop
 
-opaque «제23조위반» : World → Entity → Entity → Prop
-
 opaque «업무관련» : World → Entity → Entity → Prop
 
 --| 위기 임신 및 보호출산 지원과 아동 보호에 관한 특별법 · L014531.A2.I2 · 정의 «상담기관»
@@ -636,7 +633,7 @@ def «보호출산» : World → Entity → Prop :=
 
 --| 위기 임신 및 보호출산 지원과 아동 보호에 관한 특별법 · L014531.A2.I1 · 정의 «위기임산부»
 def «위기임산부» : World → Entity → Prop :=
-  fun w x => ((«여성» w x) ∧ ((«임신중» w x) ∨ («분만후6개월미만» w x)) ∧ (OT.evaluative "경제적ㆍ심리적ㆍ신체적 사유 등으로 인하여 출산 및 양육에 어려움을 겪고 있는" "L014531.A2.I1" w x))
+  fun w x => ((«여성» w x) ∧ ((«임신중» w x) ∨ («분만후□» (.bound .lt (.period { months := 6 })) w x)) ∧ (OT.evaluative "경제적ㆍ심리적ㆍ신체적 사유 등으로 인하여 출산 및 양육에 어려움을 겪고 있는" "L014531.A2.I1" w x))
 
 --| 위기 임신 및 보호출산 지원과 아동 보호에 관한 특별법 · L014531.A1 · 규범 N1 (declaration)
 --| 목적 조항으로 규범 효력 없음; 개념 열거용
@@ -1568,7 +1565,7 @@ def A22.N1 : NormB (Entity × Entity) :=
     --| 조건: 중앙상담지원기관 (x 는 보건복지부장관이 제6조 제1항에 따라 지정한 중앙상담지원기관), 지역상담기관 (x 는 지역상담기관), 지정사항위반 (x 가 지정받은 사항을 위반하여 업무 e 를 행함), 지정기준부적합 (x 가 지정기준에 적합하지 아니하게 됨), 부정방법 (a 는 지정을 받는 부정한 방법)
     cond := fun w (x, k) => (((«중앙상담지원기관» w k) ∨ («지역상담기관» w k)) ∧ ((«지정사항위반» w k x) ∨ («지정기준부적합» w k x) ∨ («부정방법» w k x)))
     --| 행위: 지정취소 (기관 g 의 지정이 제22조제1항에 따라 취소됨 (사건 k)), 업무정지 (c 는 사건 k 에 대한 업무정지 처분), 기간 (x 는 기간 (시점에서 시점까지)), 최대6개월 (x 는 6개월의 범위 이내의 기간)
-    act := fun w (x, k) => ((«지정취소/1» w k) ∨ (∃ d : Entity, ((«업무정지» w d k) ∧ («기간» w d) ∧ («최대6개월» w d))))
+    act := fun w (x, k) => ((«지정취소/1» w k) ∨ (∃ d : Entity, ((«업무정지» w d k) ∧ («기간» w d) ∧ («최대□» (.period { months := 6 }) w d))))
     --| 면제: 지정받음 (x 가 기관 i 의 지정을 받음)
     exempt := fun w (x, k) => ¬ («지정받음» w k x) }
 
@@ -1592,7 +1589,7 @@ def A26.N1 : NormB (Entity × Entity) :=
     --| 주체: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조))
     subject := fun w (x, e) => ((«법인» w x) ∨ («개인» w x))
     --| 조건: 위반행위자 (x 는 제23조를 위반한 행위자(법인 대표자·대리인·사용인·종업원)), 업무관련 (행위 e 가 법인 또는 개인 x 의 업무에 관한 것임), 제23조위반 (행위 e 가 제23조 비밀누설 금지 위반에 해당함)
-    cond := fun w (x, e) => (∃ b : Entity, ((«위반행위자» w b) ∧ Sym.«행위자» w e b ∧ («업무관련» w e x) ∧ («제23조위반/1» w e)))
+    cond := fun w (x, e) => (∃ b : Entity, ((«위반행위자» w b) ∧ Sym.«행위자» w e b ∧ («업무관련» w e x) ∧ («□위반» (.ref "L014531.A23") w e)))
     --| 행위: -
     act := fun w (x, e) => («과벌금형» w x)
     --| 면제: 상당한주의감독 (x 가 위반 방지를 위해 상당한 주의와 감독을 게을리하지 아니함)

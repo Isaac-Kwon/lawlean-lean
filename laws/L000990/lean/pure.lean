@@ -13,6 +13,8 @@ opaque Seolchi3 : World → Entity → Entity → Entity → Prop
 opaque Hakwi : World → Entity → Prop
 opaque Hakwisuyeo1 : World → Entity → Prop
 
+opaque BokmugiganQ : Quantity.Value → World → Entity → Prop
+
 opaque Jangso : World → Entity → Prop
 
 opaque Saram : World → Entity → Prop
@@ -38,8 +40,6 @@ opaque Simsindanryeon : World → Entity → Entity → Prop
 opaque Yeongubaljeongyoyuk : World → Entity → Entity → Prop
 
 opaque Jeonmuninryeokyangseong : World → Entity → Entity → Prop
-
-opaque Godeunggyoyukbeop31jo : World → Entity → Prop
 
 opaque Iphakganeung : World → Entity → Prop
 
@@ -125,8 +125,6 @@ opaque Gyeongchalgongmuwonimyong : World → Entity → Prop
 
 opaque Uimubokmugigan : World → Entity → Entity → Prop
 
-opaque Bokmugigan6nyeon : World → Entity → Prop
-
 opaque Bokmuihaeng : World → Entity → Entity → Prop
 
 opaque Pamyeonhaeim : World → Entity → Prop
@@ -164,8 +162,6 @@ def Gosibangbeopwiim.delegated : Delegated Unit :=
   { src := "L000990.A10.P5", instrument := "대통령령", what := "경비의 고시 방법" }
 
 opaque Gunsagyoyuk : World → Entity → Prop
-
-opaque Byeongyeokbeop57jo : World → Entity → Prop
 
 opaque Gigwan : World → Entity → Prop
 
@@ -266,7 +262,7 @@ def A10.N1 : NormB (Entity × Entity) :=
   { src := "L000990.A10.P1"
     kind := .obligation
     subject := fun w (x, e) => ((Saram w x) ∧ (Gyeongchalgongmuwonimyong w x))
-    cond := fun w (x, e) => (∃ b : Entity, ((Bokmugigan6nyeon w b) ∧ (Uimubokmugigan w x b)))
+    cond := fun w (x, e) => (∃ b : Entity, ((BokmugiganQ (.period { years := 6 }) w b) ∧ (Uimubokmugigan w x b)))
     act := fun w (x, e) => ((Bokmu w e x) ∧ Sym.Actor w e x) }
 
 def A10.N3 : NormB (Entity × Entity × Entity) :=

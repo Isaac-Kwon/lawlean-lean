@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001112
 open Lawlean Lawlean.Sym
 
-opaque «3일» : World → Entity → Prop
 opaque «고려» : World → Entity → Prop
 opaque «고용/2» : World → Entity → Entity → Prop
 opaque «구금장소장» : World → Entity → Prop
@@ -58,7 +57,6 @@ opaque «인도청구서송부/1» : World → Entity → Prop
 opaque «인도후발생/1» : World → Entity → Prop
 opaque «적법» : World → Entity → Prop
 opaque «적부심사청구/1» : World → Entity → Prop
-opaque «제24조서류송부» : World → Entity → Prop
 opaque «준용/1» : World → Entity → Prop
 opaque «지체없이보고/1» : World → Entity → Prop
 opaque «첨부» : World → Entity → Prop
@@ -72,6 +70,12 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «호송/1» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
+
+opaque «□건의» : Quantity.Value → World → Entity → Prop
+opaque «□결정» : Quantity.Value → World → Entity → Prop
+opaque «□또는□통지» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «□서류송부» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -130,8 +134,6 @@ opaque «금고» : World → Entity → Prop
 opaque «인도범죄사형무기징역등해당» : World → Entity → Prop
 
 opaque «대한민국청구국법률에따름» : World → Entity → Entity → Prop
-
-opaque «장기1년이상» : World → Entity → Prop
 
 opaque «공소시효» : World → Entity → Prop
 
@@ -192,10 +194,6 @@ opaque «인도후범죄» : World → Entity → Entity → Prop
 opaque «동의요청» : World → Entity → Entity → Prop
 
 opaque «승인가능» : World → Entity → Entity → Prop
-
-opaque «제7조해당» : World → Entity → Prop
-
-opaque «제8조해당» : World → Entity → Prop
 
 opaque «승인» : World → Entity → Entity → Prop
 
@@ -283,13 +281,9 @@ opaque «서면제출» : World → Entity → Entity → Prop
 
 opaque «인도심사결정» : World → Entity → Entity → Prop
 
-opaque «제9조해당» : World → Entity → Prop
-
 opaque «명령결정» : World → Entity → Entity → Prop
 
 opaque «인도허가결정있음» : World → Entity → Prop
-
-opaque «제1항결정» : World → Entity → Prop
 
 opaque «둘이상국가청구» : World → Entity → Entity → Prop
 
@@ -433,8 +427,6 @@ opaque «석방내용» : World → Entity → Prop
 
 opaque «석방명령내용» : World → Entity → Prop
 
-opaque «제12조1항단서해당» : World → Entity → Entity → Prop
-
 opaque «석방명령있음» : World → Entity → Prop
 
 opaque «긴급인도구속영장구속» : World → Entity → Entity → Prop
@@ -447,17 +439,9 @@ opaque «사실» : World → Entity → Prop
 
 opaque «인도심사청구명령없음» : World → Entity → Entity → Prop
 
-opaque «2개월이내» : World → Entity → Prop
-
 opaque «구속집행정지» : World → Entity → Entity → Prop
 
 opaque «긴급인도구속영장효력» : World → Entity → Prop
-
-opaque «제28조통지» : World → Entity → Entity → Prop
-
-opaque «제27조2항또는제29조3항통지» : World → Entity → Entity → Prop
-
-opaque «구속후2개월내제28조통지없음» : World → Entity → Prop
 
 opaque «석방사유» : World → Entity → Entity → Prop
 
@@ -614,8 +598,6 @@ opaque «서면첨부» : World → Entity → Entity → Prop
 opaque «인도조약» : World → Entity → Prop
 
 opaque «지정사항» : World → Entity → Prop
-
-opaque «제1항건의» : World → Entity → Prop
 
 opaque «외국처벌동의요청가능» : World → Entity → Entity → Prop
 
@@ -895,7 +877,7 @@ def A10_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 승인 (x 가 요청 c 를 승인하는 행위 사건 e)
     act := fun w (x, c, k) => (∃ e : Entity, ((«승인/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 면제: 제7조해당 (요청 대상 범죄가 제7조 각 호에 해당), 제8조해당 (요청 대상 범죄가 제8조에 해당)
-    exempt := fun w (x, c, k) => ((«제7조해당» w k) ∨ («제8조해당» w k)) }
+    exempt := fun w (x, c, k) => ((«□해당» (.ref "L001112.A7") w k) ∨ («□해당» (.ref "L001112.A8") w k)) }
 
 --| 범죄인 인도법 · L001112.A11 · 규범 N1 (obligation)
 --| 청구국은 정의어 L001112.A2.I2; 범죄인 인도청구 자체는 정의어 범죄인과 연결된 청구로 암묵 처리
@@ -959,7 +941,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 범죄인 (x 는 범죄인 (인도범죄에 관해 청구국에서 수사·재판을 받거나 유죄 재판을 받은 사람)), 인도구속영장구속 (j 범죄인이 e 사건으로 인도구속영장에 의하여 구속되었음)
     cond := fun w (x, j, e) => ((«범죄인» w j) ∧ («인도구속영장구속» w j e))
     --| 행위: 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 인도심사 (x 는 이 법에 규정된 범죄인 인도심사), 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
-    act := fun w (x, j, e) => (∃ c : Entity, ((«청구» w c) ∧ Sym.«행위자» w c x ∧ (∃ auto8 : Entity, ((«인도심사» w auto8) ∧ Sym.«대상» w c auto8)) ∧ (∃ auto9 : Entity, ((«법원» w auto9) ∧ Sym.«상대방» w c auto9)) ∧ (∃ auto10 : Entity, ((«3일» w auto10) ∧ («기한이내» w e c auto10))))) }
+    act := fun w (x, j, e) => (∃ c : Entity, ((«청구» w c) ∧ Sym.«행위자» w c x ∧ (∃ auto8 : Entity, ((«인도심사» w auto8) ∧ Sym.«대상» w c auto8)) ∧ (∃ auto9 : Entity, ((«법원» w auto9) ∧ Sym.«상대방» w c auto9)) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { days := 3 })) ∧ («기한이내» w e c auto10))))) }
 
 --| 범죄인 인도법 · L001112.A13.P3 · 규범 N3 (obligation)
 --| 첨부 주체는 원문상 인도심사 청구, 검사로 가정
@@ -1060,7 +1042,7 @@ def A15_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, k, d) => («법원» w x)
     --| 조건: 동의 (사람 x 가 청구국으로 인도되는 것에 동의함, 사건 k), 제9조해당 (사유 x 가 제9조 각 호에 해당함)
-    cond := fun w (x, k, d) => (∃ p : Entity, ((«동의» w p k) ∧ («제9조해당» w k)))
+    cond := fun w (x, k, d) => (∃ p : Entity, ((«동의» w p k) ∧ («□해당» (.ref "L001112.A9") w k)))
     --| 행위: 인도거절결정 (x 는 인도거절 결정)
     act := fun w (x, k, d) => (∃ d : Entity, ((«인도거절결정» w d) ∧ Sym.«행위자» w d x)) }
 
@@ -1096,7 +1078,7 @@ def A15_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법무부장관 (x 는 법무부장관)
     subject := fun w (x, k, d) => («법무부장관» w x)
     --| 조건: 제1항결정 (제15조의2 제1항에 따른 결정이 있음)
-    cond := fun w (x, k, d) => («제1항결정» w k)
+    cond := fun w (x, k, d) => («□결정» (.ref "L001112.A15_2.P1") w k)
     --| 행위: 명령결정 (법무부장관 x 가 제34조제1항 명령 여부 결정 d 를 함), 신속 (사건 a 가 신속하게 이루어짐)
     act := fun w (x, k, d) => (∃ d : Entity, ((«명령결정» w d k) ∧ Sym.«행위자» w d x ∧ (Sym.evaluative2 "신속하게" "" w d d))) }
 
@@ -1395,7 +1377,7 @@ def A25.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법무부장관 (x 는 법무부장관)
     subject := fun w (x, i, s, e) => («법무부장관» w x)
     --| 조건: 범죄인 (x 는 범죄인 (인도범죄에 관해 청구국에서 수사·재판을 받거나 유죄 재판을 받은 사람)), 긴급인도구속타당 (x 가 범죄인 i 의 긴급인도구속이 타당하다고 인정함), 긴급인도구속청구 (사건 e 는 개체 i 에 대한 긴급인도구속청구 (상대 국가 y))
-    cond := fun w (x, i, s, e) => ((«범죄인» w i) ∧ («서류» w s) ∧ («제24조서류송부» w s) ∧ (Sym.evaluative2 "타당하다고 인정할 때" "L001112.A25" w x i) ∧ («긴급인도구속청구/1» w s))
+    cond := fun w (x, i, s, e) => ((«범죄인» w i) ∧ («서류» w s) ∧ («□서류송부» (.ref "L001112.A24") w s) ∧ (Sym.evaluative2 "타당하다고 인정할 때" "L001112.A25" w x i) ∧ («긴급인도구속청구/1» w s))
     --| 행위: 서류송부 (e 는 x 가 서류 i 를 서울광역공소청장에게 송부하는 사건)
     act := fun w (x, i, s, e) => (∃ e : Entity, ((«서류송부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (∃ auto16 : Entity, ((«서울광역공소청장» w auto16) ∧ Sym.«상대방» w e auto16))))
     --| 면제: 구속영장발부 (c 는 청구국에서 범죄인을 구속하여야 할 뜻의 영장이 발부되었음), 형선고있음 (c 는 형의 선고가 있었음)
@@ -1514,7 +1496,7 @@ def A30.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 검사 (x 는 검사)
     subject := fun w (x, i, e) => («검사» w x)
     --| 조건: 긴급인도구속영장 (x 는 긴급인도구속영장 (제26조)), 구속된범죄인 (x 는 인도구속영장에 의하여 구속된 범죄인), 인도심사청구명령없음 (x 는 범죄인 i 에 대해 구속된 날부터 2개월 이내에 법무부장관의 인도심사청구명령이 없었음), 2개월이내 (e 는 구속된 날부터 2개월 이내의 사건)
-    cond := fun w (x, i, e) => ((«긴급인도구속영장» w i) ∧ («구속된범죄인» w i) ∧ («인도심사청구명령없음» w x i) ∧ («2개월이내» w e))
+    cond := fun w (x, i, e) => ((«긴급인도구속영장» w i) ∧ («구속된범죄인» w i) ∧ («인도심사청구명령없음» w x i) ∧ (Quantity.denotes w e (.bound .le (.period { months := 2 }))))
     --| 행위: 석방 (x 를 석방하는 행위)
     act := fun w (x, i, e) => («석방/2» w x i) }
 
@@ -1526,7 +1508,7 @@ def A30.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 검사 (x 는 검사)
     subject := fun w (x, i, e, b) => («검사» w x)
     --| 조건: 긴급인도구속영장 (x 는 긴급인도구속영장 (제26조)), 구속된범죄인 (x 는 인도구속영장에 의하여 구속된 범죄인), 인도심사청구명령없음 (x 는 범죄인 i 에 대해 구속된 날부터 2개월 이내에 법무부장관의 인도심사청구명령이 없었음), 2개월이내 (e 는 구속된 날부터 2개월 이내의 사건)
-    cond := fun w (x, i, e, b) => ((«긴급인도구속영장» w i) ∧ («구속된범죄인» w i) ∧ («인도심사청구명령없음» w x i) ∧ («2개월이내» w e))
+    cond := fun w (x, i, e, b) => ((«긴급인도구속영장» w i) ∧ («구속된범죄인» w i) ∧ («인도심사청구명령없음» w x i) ∧ (Quantity.denotes w e (.bound .le (.period { months := 2 }))))
     --| 행위: 법무부장관 (x 는 법무부장관), 보고 (사건 e 에서 x 가 법무부장관에게 내용 c 를 보고함)
     act := fun w (x, i, e, b) => (∃ b : Entity, ((«법무부장관» w b) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«내용» w e i ∧ («보고/1» w e))) }
 
@@ -1538,7 +1520,7 @@ def A31.N2 : NormB (Entity × Entity) :=
     --| 주체: 긴급인도구속영장효력 (x 는 긴급인도구속영장 (효력 상실 대상))
     subject := fun w (x, e) => («긴급인도구속영장효력» w x)
     --| 조건: 범죄인 (x 는 범죄인 (인도범죄에 관해 청구국에서 수사·재판을 받거나 유죄 재판을 받은 사람)), 제27조2항또는제29조3항통지 (사건 e 로 범죄인 y 에게 제27조제2항 또는 제29조제3항 통지가 있음)
-    cond := fun w (x, e) => (∃ y : Entity, ((«범죄인» w y) ∧ Sym.«대상» w e y ∧ («제27조2항또는제29조3항통지» w e y)))
+    cond := fun w (x, e) => (∃ y : Entity, ((«범죄인» w y) ∧ Sym.«대상» w e y ∧ («□또는□통지» (.ref "L001112.A27.P2") (.ref "L001112.A29.P3") w e y)))
     --| 행위: 효력상실 (인도구속영장 v 가 효력을 잃음)
     act := fun w (x, e) => («효력상실» w x)
     --| 대체 이행: -
@@ -1651,7 +1633,7 @@ def A34.N5 : NormB (Entity × Entity × Entity) :=
     --| 행위: 명하다 (x 가 사건 e 로 명령을 한다)
     act := fun w (x, e, y) => ¬ («명하다» w e y)
     --| 면제: 인도조약특별규정없음 (인도조약 b 에 범죄인 인도청구에 관한 특별한 규정이 없다), 제9조해당 (사유 x 가 제9조 각 호에 해당함)
-    exempt := fun w (x, e, y) => ((«인도조약특별규정없음» w e) ∨ ¬ («제9조해당» w e)) }
+    exempt := fun w (x, e, y) => ((«인도조약특별규정없음» w e) ∨ ¬ («□해당» (.ref "L001112.A9") w e)) }
 
 --| 범죄인 인도법 · L001112.A35.P1 · 규범 N1 (declaration)
 --| 구속된 교도소·구치소 등 지정 장소에서 인도
@@ -2036,7 +2018,7 @@ def A42_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 검사 (x 는 검사)
     subject := fun w (x, e, c) => («검사» w x)
     --| 조건: 제1항건의 (x 는 제1항에 따른 건의가 이루어진 경우의 사건)
-    cond := fun w (x, e, c) => («제1항건의» w x)
+    cond := fun w (x, e, c) => («□건의» (.ref "L001112.A42_3.P1") w x)
     --| 행위: 서면첨부 (c 는 사건 e 에 첨부되는 인도조약 및 지정 사항을 적은 서면과 관련 자료), 인도조약, 지정사항
     act := fun w (x, e, c) => (∃ e c : Entity, ((«서면첨부» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («인도조약» w c) ∧ («지정사항» w c))) }
 

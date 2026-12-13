@@ -729,9 +729,9 @@ def A9.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 보상금지급신청 (c 는 개체 k 에 관한 보상금등 지급 신청 사건), 신청접수일 (사건 a 의 시점이 신청 c 를 접수한 날이다), 행방불명자 (y 는 행방불명된 사람이다)
     cond := fun w (x, c, e, a) => (∃ k : Entity, (((«보상금지급신청» w c k) ∧ («신청접수일» w a c) ∧ («행방불명자» w k)) → False))
     --| 행위: 지급여부금액결정 (사건 e 가 신청 c 에 대한 지급 여부와 금액의 결정이다), 90일이내 (90일 이내에)
-    act := fun w (x, c, e, a) => ((«지급여부금액결정» w e c) ∧ Sym.«행위자» w e x ∧ (Sym.timely "90일 이내에" "L001234.A9" w a e))
+    act := fun w (x, c, e, a) => ((«지급여부금액결정» w e c) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 90 }) w a e))
     --| 면제: 행방불명자 (y 는 행방불명된 사람이다), 보상금지급신청 (c 는 개체 k 에 관한 보상금등 지급 신청 사건), 120일이내 (120일 이내로)
-    exempt := fun w (x, c, e, a) => (∃ k : Entity, ((«행방불명자» w k) ∧ («보상금지급신청» w c k) ∧ (Sym.timely "120일 이내로" "L001234.A9" w a e))) }
+    exempt := fun w (x, c, e, a) => (∃ k : Entity, ((«행방불명자» w k) ∧ («보상금지급신청» w c k) ∧ (Quantity.span .le ({ days := 120 }) w a e))) }
 
 --| 5ㆍ18민주화운동 관련자 보상 등에 관한 법률 · L001234.A10.P1 · 규범 N1 (obligation)
 def A10.N1 : NormB (Entity × Entity × Entity × Entity) :=

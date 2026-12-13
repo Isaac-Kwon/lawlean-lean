@@ -6,16 +6,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 75,
+    "end": 73,
     "file": "laws/L001033/lean/human.lean",
-    "start": 65
+    "start": 63
    },
    "name": "Lawlean.Sym.L001033.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 70,
+    "end": 68,
     "file": "laws/L001033/lean/pure.lean",
-    "start": 65
+    "start": 63
    }
   },
   {
@@ -25,16 +25,16 @@
     "shadow": 2
    },
    "human": {
-    "end": 86,
+    "end": 84,
     "file": "laws/L001033/lean/human.lean",
-    "start": 77
+    "start": 75
    },
    "name": "Lawlean.Sym.L001033.A2.N1",
    "norm_id": "A2.N1",
    "pure": {
-    "end": 77,
+    "end": 75,
     "file": "laws/L001033/lean/pure.lean",
-    "start": 72
+    "start": 70
    }
   },
   {
@@ -43,16 +43,16 @@
     "shadow": 2
    },
    "human": {
-    "end": 97,
+    "end": 95,
     "file": "laws/L001033/lean/human.lean",
-    "start": 88
+    "start": 86
    },
    "name": "Lawlean.Sym.L001033.A2.N2",
    "norm_id": "A2.N2",
    "pure": {
-    "end": 84,
+    "end": 82,
     "file": "laws/L001033/lean/pure.lean",
-    "start": 79
+    "start": 77
    }
   },
   {
@@ -61,31 +61,31 @@
     "shadow": 1
    },
    "human": {
-    "end": 109,
+    "end": 107,
     "file": "laws/L001033/lean/human.lean",
-    "start": 99
+    "start": 97
    },
    "name": "Lawlean.Sym.L001033.A3.N1",
    "norm_id": "A3.N1",
    "pure": {
-    "end": 91,
+    "end": 89,
     "file": "laws/L001033/lean/pure.lean",
-    "start": 86
+    "start": 84
    }
   },
   {
    "article": "L001033.A5",
    "human": {
-    "end": 120,
+    "end": 118,
     "file": "laws/L001033/lean/human.lean",
-    "start": 111
+    "start": 109
    },
    "name": "Lawlean.Sym.L001033.A5.N1",
    "norm_id": "A5.N1",
    "pure": {
-    "end": 98,
+    "end": 96,
     "file": "laws/L001033/lean/pure.lean",
-    "start": 93
+    "start": 91
    }
   },
   {
@@ -94,16 +94,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 131,
+    "end": 129,
     "file": "laws/L001033/lean/human.lean",
-    "start": 122
+    "start": 120
    },
    "name": "Lawlean.Sym.L001033.A5.N2",
    "norm_id": "A5.N2",
    "pure": {
-    "end": 105,
+    "end": 103,
     "file": "laws/L001033/lean/pure.lean",
-    "start": 100
+    "start": 98
    }
   },
   {
@@ -112,16 +112,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 145,
+    "end": 143,
     "file": "laws/L001033/lean/human.lean",
-    "start": 133
+    "start": 131
    },
    "name": "Lawlean.Sym.L001033.A6.N1",
    "norm_id": "A6.N1",
    "pure": {
-    "end": 113,
+    "end": 111,
     "file": "laws/L001033/lean/pure.lean",
-    "start": 107
+    "start": 105
    }
   },
   {
@@ -130,18 +130,213 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 159,
+    "end": 157,
     "file": "laws/L001033/lean/human.lean",
-    "start": 147
+    "start": 145
    },
    "name": "Lawlean.Sym.L001033.A6.N2",
    "norm_id": "A6.N2",
    "pure": {
-    "end": 121,
+    "end": 119,
     "file": "laws/L001033/lean/pure.lean",
-    "start": 115
+    "start": 113
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "□재산": {
+   "decl": "15 15",
+   "uses": [
+    "A6.N1 cond 109 139",
+    "A6.N1 exempt 111 143"
+   ]
+  },
+  "공공시설재산": {
+   "decl": "10 10",
+   "uses": [
+    "A6.N1 cond 109 139"
+   ]
+  },
+  "관장사무": {
+   "decl": "41 41",
+   "uses": [
+    "A5.N1 cond 95 116"
+   ]
+  },
+  "관할": {
+   "decl": "31 31",
+   "uses": []
+  },
+  "관할구역내재산": {
+   "decl": "53 53",
+   "uses": [
+    "A6.N1 cond 109 139"
+   ]
+  },
+  "관할구역사무": {
+   "decl": "39 39",
+   "uses": [
+    "A5.N1 cond 95 116"
+   ]
+  },
+  "구또는군": {
+   "decl": "61 61",
+   "uses": [
+    "A6.N2 subject 116 151"
+   ]
+  },
+  "구분곤란사무": {
+   "decl": "45 45",
+   "uses": [
+    "A5.N2 cond 102 127"
+   ]
+  },
+  "내무부장관": {
+   "decl": "11 11",
+   "uses": [
+    "A5.N2 subject 101 125"
+   ]
+  },
+  "내무부장관지정": {
+   "decl": "57 57",
+   "uses": [
+    "A6.N1 cond 109 139",
+    "A6.N1 exempt 111 143"
+   ]
+  },
+  "대상": {
+   "uses": [
+    "A2.N1 act 75 84",
+    "A2.N2 act 82 95"
+   ]
+  },
+  "설치": {
+   "decl": "25 25",
+   "uses": [
+    "A2.N1 act 75 84"
+   ]
+  },
+  "설치목적관할국한": {
+   "decl": "55 55",
+   "uses": [
+    "A6.N1 cond 109 139",
+    "A6.N1 exempt 111 143"
+   ]
+  },
+  "소": {
+   "decl": "37 37",
+   "uses": []
+  },
+  "소속": {
+   "decl": "12 12",
+   "uses": [
+    "A6.N2 subject 116 151"
+   ]
+  },
+  "승계": {
+   "decl": "49 49",
+   "uses": [
+    "A5.N1 act 96 118",
+    "A6.N1 act 110 141",
+    "A6.N2 act 118 155"
+   ]
+  },
+  "승계부적당": {
+   "uses": [
+    "A6.N1 cond 109 139",
+    "A6.N1 exempt 111 143"
+   ]
+  },
+  "승계사무": {
+   "decl": "43 43",
+   "uses": []
+  },
+  "승계사무범위": {
+   "decl": "47 47",
+   "uses": [
+    "A5.N2 act 103 129"
+   ]
+  },
+  "울산광역시": {
+   "decl": "23 23",
+   "uses": [
+    "A2.N1 act 75 84",
+    "A5.N1 act 96 118",
+    "A6.N1 subject 108 137",
+    "A6.N2 subject 116 151"
+   ]
+  },
+  "울산광역시관할구역": {
+   "decl": "33 33",
+   "uses": [
+    "A3.N1 act 89 107"
+   ]
+  },
+  "울산광역시설치목적": {
+   "decl": "19 19",
+   "uses": [
+    "A1.N1 act 68 73"
+   ]
+  },
+  "울산시": {
+   "decl": "27 27",
+   "uses": [
+    "A2.N2 act 82 95"
+   ]
+  },
+  "울산시소속재산": {
+   "decl": "51 51",
+   "uses": [
+    "A6.N1 cond 109 139"
+   ]
+  },
+  "이": {
+   "decl": "13 13",
+   "uses": [
+    "A1.N1 subject 66 69"
+   ]
+  },
+  "정부": {
+   "decl": "21 21",
+   "uses": [
+    "A2.N1 cond 74 82"
+   ]
+  },
+  "제2호재산": {
+   "decl": "15 15",
+   "uses": [
+    "A6.N1 cond 109 139",
+    "A6.N1 exempt 111 143"
+   ]
+  },
+  "종전울산시일원": {
+   "decl": "35 35",
+   "uses": [
+    "A3.N1 act 89 107"
+   ]
+  },
+  "폐지": {
+   "decl": "29 29",
+   "uses": [
+    "A2.N2 act 82 95"
+   ]
+  },
+  "행위자": {
+   "uses": [
+    "A2.N1 act 75 84"
+   ]
+  },
+  "행정목적직접사용": {
+   "decl": "59 59",
+   "uses": [
+    "A6.N2 cond 117 153",
+    "A6.N2 alt 119 157"
+   ]
+  },
+  "형": {
+   "decl": "17 17",
+   "uses": []
+  }
+ }
 }

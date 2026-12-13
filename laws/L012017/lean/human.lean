@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012017
 open Lawlean Lawlean.Sym
 
-opaque «15명이내» : World → Entity → Prop
 opaque «교육과정정상화심의위원회» : World → Entity → Prop
 opaque «교육적조언상담/1» : World → Entity → Prop
 opaque «교육지원청» : World → Entity → Prop
@@ -26,6 +25,10 @@ opaque «지체없이» : World → Entity → Prop
 opaque «통보» : World → Entity → Prop
 opaque «학부모» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
+
+opaque «□대학별고사실시» : Quantity.Value → World → Entity → Prop
+
+opaque «제3항조치» : World → Entity → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -217,8 +220,6 @@ opaque «대학등의장» : World → Entity → Prop
 
 opaque «대학등» : World → Entity → Prop
 
-opaque «제1항대학별고사실시» : World → Entity → Prop
-
 opaque «결과» : World → Entity → Prop
 
 opaque «계획» : World → Entity → Prop
@@ -317,8 +318,6 @@ opaque «이의신청» : World → Entity → Entity → Prop
 
 opaque «시정변경명령» : World → Entity → Entity → Prop
 
-opaque «제3항조치» : World → Entity → Entity → Prop
-
 opaque «적용» : World → Entity → Prop
 
 opaque «영재교육기관영재교육» : World → Entity → Prop
@@ -343,13 +342,13 @@ opaque «교육장» : World → Entity → Prop
 def «학교» : World → Entity → Prop :=
   fun w x => ((«초등학교» w x) ∨ («중학교» w x) ∨ («고등학교» w x) ∨ («각종학교» w x))
 
---| 공교육 정상화 촉진 및 선행교육 규제에 관한 특별법 · L012017.A2.I2.S2 · 정의 «시도교육과정»
-def «시도교육과정» : World → Entity → Prop :=
-  fun w x => ((«교육과정» w x) ∧ (∃ e y : Entity, ((«정함» w e) ∧ Sym.«행위자» w e y ∧ («교육감» w y) ∧ Sym.«대상» w e x ∧ («초중등교육과정» w x))))
-
 --| 공교육 정상화 촉진 및 선행교육 규제에 관한 특별법 · L012017.A2.I2.S1 · 정의 «국가교육과정»
 def «국가교육과정» : World → Entity → Prop :=
   fun w x => ((«교육과정» w x) ∧ (∃ e : Entity, ((«정함» w e) ∧ (∃ auto1 : Entity, ((«국가교육위원회» w auto1) ∧ Sym.«행위자» w e auto1)) ∧ Sym.«대상» w e x ∧ («초중등교육과정» w x))))
+
+--| 공교육 정상화 촉진 및 선행교육 규제에 관한 특별법 · L012017.A2.I2.S2 · 정의 «시도교육과정»
+def «시도교육과정» : World → Entity → Prop :=
+  fun w x => ((«교육과정» w x) ∧ (∃ e y : Entity, ((«정함» w e) ∧ Sym.«행위자» w e y ∧ («교육감» w y) ∧ Sym.«대상» w e x ∧ («초중등교육과정» w x))))
 
 --| 공교육 정상화 촉진 및 선행교육 규제에 관한 특별법 · L012017.A2.I2 · 정의 «선행교육»
 def «선행교육» : World → Entity → Prop :=
@@ -643,7 +642,7 @@ def A10.N2 : NormB (Entity × Entity) :=
     --| 주체: 대학등의장 (x 는 대학등의 장)
     subject := fun w (x, e) => («대학등의장» w x)
     --| 조건: 제1항대학별고사실시 (x 는 제1항의 대학별고사를 실시한 경우)
-    cond := fun w (x, e) => («제1항대학별고사실시» w x)
+    cond := fun w (x, e) => («□대학별고사실시» (.ref "L012017.A10.P1") w x)
     --| 행위: 영향평가위원회심의 (e 는 입학전형 영향평가위원회(제10조의2)의 심의), 선행학습유발 (x 는 선행학습을 유발하는 것)
     act := fun w (x, e) => (∃ e : Entity, ((«영향평가위원회심의» w e x) ∧ («선행학습유발» w e))) }
 
@@ -655,7 +654,7 @@ def A10.N3 : NormB (Entity × Entity) :=
     --| 주체: 대학등의장 (x 는 대학등의 장)
     subject := fun w (x, r) => («대학등의장» w x)
     --| 조건: 제1항대학별고사실시 (x 는 제1항의 대학별고사를 실시한 경우), 영향평가결과 (x 는 선행학습 유발 여부에 대한 영향평가 결과)
-    cond := fun w (x, r) => ((«제1항대학별고사실시» w x) ∧ («영향평가결과» w r))
+    cond := fun w (x, r) => ((«□대학별고사실시» (.ref "L012017.A10.P1") w x) ∧ («영향평가결과» w r))
     --| 행위: 다음연도입학전형 (e 는 다음 연도 입학전형에 해당하는 시기 (x 기준))
     act := fun w (x, r) => (∃ e : Entity, ((«다음연도입학전형» w e x) ∧ («반영» w e r))) }
 
@@ -796,7 +795,7 @@ def A12.N10 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 위원수 (x 는 시ㆍ도교육과정위원회의 위원, c 는 15명 이내 구성 조건을 만족)
-    act := fun w x => (∃ auto3 : Entity, ((«15명이내» w auto3) ∧ («위원수» w x auto3))) }
+    act := fun w x => (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.bound .le (.count 15 "명"))) ∧ («위원수» w x auto3))) }
 
 --| 공교육 정상화 촉진 및 선행교육 규제에 관한 특별법 · L012017.A13.P1 · 규범 N1 (permission)
 --| 주체 선택적(any_of): 교육부장관 또는 교육감 중 각자 가능한지 불명확. 대통령령 위임으로 방법 결정

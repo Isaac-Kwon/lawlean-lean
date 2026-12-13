@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010941
 open Lawlean Lawlean.Sym
 
-opaque T3000manwon : World → Entity → Prop
-opaque T3nyeon : World → Entity → Prop
 opaque Gaeui1 : World → Entity → Prop
 opaque Gwanri1 : World → Entity → Prop
 opaque Dugi : World → Entity → Prop
@@ -672,8 +670,9 @@ def A22.N1 : SanctionB :=
   { src := "L010941.A22", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A18.N1 w (x, i, k)))
-    capOk := fun w x m => ((∃ auto12 : Entity, ((T3nyeon w auto12) ∧ (Jingyeokgigan w auto12))) → m ≤ 0) ∧ ((∃ auto13 : Entity, ((T3000manwon w auto13) ∧ (Beolgeumaek w auto13))) → m ≤ 30000000)
-    violates := [] }
+    capOk := fun w x m => ((∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { years := 3 })) ∧ (Jingyeokgigan w auto12))) → m ≤ 0) ∧ ((∃ auto13 : Entity, ((Quantity.denotes w auto13 (.money 30000000)) ∧ (Beolgeumaek w auto13))) → m ≤ 30000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A23.P1 : SanctionB :=
   { src := "L010941", sort := "과태료", imposer := "과학기술정보통신부장관", mandatory := true

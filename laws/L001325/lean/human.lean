@@ -46,6 +46,12 @@ opaque «진료/1» : World → Entity → Prop
 opaque «진료비감면/1» : World → Entity → Prop
 opaque «출입조사질문/1» : World → Entity → Prop
 
+opaque «□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□지원» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제42조제2항의료기관» : World → Entity → Prop
+
 opaque «국토방위임무수행» : World → Entity → Prop
 
 opaque «사회복귀돕기» : World → Entity → Entity → Prop
@@ -61,12 +67,6 @@ opaque «해제» : World → Entity → Prop
 opaque «복무» : World → Entity → Prop
 
 opaque «현역기간» : World → Entity → Entity → Prop
-
-opaque «10년이상» : World → Entity → Prop
-
-opaque «5년이상10년미만» : World → Entity → Prop
-
-opaque «5년미만» : World → Entity → Prop
 
 opaque «복무기간» : World → Entity → Entity → Prop
 
@@ -121,8 +121,6 @@ def «위임사항».delegated : Delegated Unit :=
 opaque «결정» : World → Entity → Prop
 
 opaque «지원받으려함» : World → Entity → Prop
-
-opaque «제16조지원» : World → Entity → Prop
 
 opaque «지원자격» : World → Entity → Entity → Prop
 
@@ -249,8 +247,6 @@ opaque «중기복무제대군인» : World → Entity → Prop
 opaque «전상공상의무복무제대군인» : World → Entity → Prop
 
 opaque «의무복무» : World → Entity → Prop
-
-opaque «전역후3년미만» : World → Entity → Prop
 
 opaque «지원필요고시대상» : World → Entity → Prop
 
@@ -410,8 +406,6 @@ opaque «국가의료기관» : World → Entity → Prop
 
 opaque «지방자치단체의료기관» : World → Entity → Prop
 
-opaque «제42조제2항의료기관» : World → Entity → Prop
-
 opaque «진료비감면» : World → Entity → Entity → Prop
 
 opaque «지급» : World → Entity → Prop
@@ -544,8 +538,6 @@ opaque «제외적용» : World → Entity → Prop
 
 opaque «적용대상» : World → Entity → Prop
 
-opaque «제1항제2호해당» : World → Entity → Entity → Prop
-
 opaque «독립유공자예우적용» : World → Entity → Prop
 
 opaque «국가유공자예우적용» : World → Entity → Prop
@@ -664,7 +656,7 @@ def A2.N3 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 현역기간 (f 는 사람 x 의 현역 복무 기간), 10년이상 (f 는 10년 이상의 기간)
-    cond := fun w x => (∃ f : Entity, ((«현역기간» w f x) ∧ («10년이상» w f)))
+    cond := fun w x => (∃ f : Entity, ((«현역기간» w f x) ∧ (Quantity.denotes w f (.bound .ge (.period { years := 10 })))))
     --| 행위: 장교준사관부사관전역 (x 는 장교·준사관·부사관으로 전역한 사람)
     act := fun w x => («장교준사관부사관전역» w x) }
 
@@ -676,7 +668,7 @@ def A2.N5 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 현역기간 (f 는 사람 x 의 현역 복무 기간), 5년이상10년미만 (f 는 5년 이상 10년 미만의 기간)
-    cond := fun w x => (∃ f : Entity, ((«현역기간» w f x) ∧ («5년이상10년미만» w f)))
+    cond := fun w x => (∃ f : Entity, ((«현역기간» w f x) ∧ («□□» (.bound .ge (.period { years := 5 })) (.bound .lt (.period { years := 10 })) w f)))
     --| 행위: 장교준사관부사관전역 (x 는 장교·준사관·부사관으로 전역한 사람)
     act := fun w x => («장교준사관부사관전역» w x) }
 
@@ -787,7 +779,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 행위: 국가보훈부장관 (x 는 국가보훈부장관), 지원신청 (사건 e 는 x 가 국가보훈부장관에게 한 지원신청)
     act := fun w (x, e) => (∃ b : Entity, ((«국가보훈부장관» w b) ∧ (∃ c : Entity, ((«지원신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«내용» w e c))))
     --| 면제: 제16조지원 (x 가 제16조에 따른 지원을 받으려는 경우)
-    exempt := fun w (x, e) => («제16조지원» w x) }
+    exempt := fun w (x, e) => («□지원» (.ref "L001325.A16") w x) }
 
 --| 제대군인지원에 관한 법률 · L001325.A4.P2 · 규범 N2 (obligation)
 --| 지원자격 확인을 결정의 전제로 묶음
@@ -951,7 +943,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제대군인 (군 또는 공익 분야 복무를 마치고 전역한 사람), 효율적수행 (효율적으로 수행하기 위하여)
     cond := fun w (x, y, e) => ((«제대군인» w y) ∧ (OT.evaluative "효율적으로 수행하기 위하여" "L001325.A8.P1" w x))
     --| 행위: 실태조사 (e 는 사건 c 로서 제대군인의 생활정도 등에 대한 실태 조사), 생활정도 (c 는 개체 y 의 생활정도 등 실태), 3년마다 (3년마다)
-    act := fun w (x, y, e) => (∃ c : Entity, ((«실태조사» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («생활정도» w c y) ∧ (Sym.timely "3년마다" "L001325.A8.P1" w e y))) }
+    act := fun w (x, y, e) => (∃ c : Entity, ((«실태조사» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («생활정도» w c y) ∧ (Quantity.span .le ({ years := 3 }) w e y))) }
 
 --| 제대군인지원에 관한 법률 · L001325.A13.P1 · 규범 N1 (permission)
 --| 대상 p 는 중·장기복무 전역 예정자 포함
@@ -1393,7 +1385,7 @@ def A25.N2 : NormB (Entity × Entity) :=
     --| 행위: 보훈심사위원회심의의결 (사건 e 에 대해 보훈심사위원회의 심의·의결이 있음), 적용대상자결정 (x 는 이 법의 적용대상자로 결정됨)
     act := fun w (x, a) => (∃ e : Entity, ((«보훈심사위원회심의의결» w e) ∧ («적용대상자결정» w x)))
     --| 면제: 제1항제2호해당 (x 의 죄 i 가 제1항제2호에 해당함 (단서 요건))
-    exempt := fun w (x, a) => (∃ i : Entity, («제1항제2호해당» w x i)) }
+    exempt := fun w (x, a) => (∃ i : Entity, («□해당» (.ref "L001325.A25.P1.I2") w x i)) }
 
 --| 제대군인지원에 관한 법률 · L001325.A25.P3 · 규범 N3 (power)
 --| 제24조에 따른 지원 정지 또는 제1항에 따른 제외를 하려는 경우에 한해 요청 가능 (조건 전제)

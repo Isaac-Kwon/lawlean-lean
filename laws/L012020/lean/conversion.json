@@ -1,20 +1,28 @@
 {
  "entries": [
   {
-   "ident": "T3nyeonihajingyeok",
-   "term": "<<3년이하징역>>"
+   "ident": "QBeolgeum",
+   "term": "<<□벌금>>"
   },
   {
-   "ident": "T5nyeonihajagyeokjeongji",
-   "term": "<<5년이하자격정지>>"
+   "ident": "QWiban",
+   "term": "<<□위반>>"
   },
   {
-   "ident": "T5nyeonihajingyeok",
-   "term": "<<5년이하징역>>"
+   "ident": "QJagyeokjeongji",
+   "term": "<<□자격정지>>"
   },
   {
-   "ident": "T5cheonmanwonihabeolgeum",
-   "term": "<<5천만원이하벌금>>"
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJingyeok",
+   "term": "<<□징역>>"
+  },
+  {
+   "ident": "QHaeim",
+   "term": "<<□해임>>"
   },
   {
    "ident": "Geomsa",
@@ -153,8 +161,8 @@
    "term": "<<구속하다>>"
   },
   {
-   "ident": "Gusokhu10ilnae",
-   "term": "<<구속후10일내>>"
+   "ident": "GusokhuQ",
+   "term": "<<구속후□>>"
   },
   {
    "ident": "Guin",
@@ -633,6 +641,10 @@
    "term": "<<의뢰수령>>"
   },
   {
+   "ident": "UiroeilQ",
+   "term": "<<의뢰일□>>"
+  },
+  {
    "ident": "Uimu",
    "term": "<<의무>>"
   },
@@ -743,26 +755,6 @@
   {
    "ident": "Je2hosageon",
    "term": "<<제2호사건>>"
-  },
-  {
-   "ident": "Je4hang",
-   "term": "<<제4항>>"
-  },
-  {
-   "ident": "Je8jo6hanghaeim",
-   "term": "<<제8조6항해임>>"
-  },
-  {
-   "ident": "Je8joui2jeokyong",
-   "term": "<<제8조의2적용>>"
-  },
-  {
-   "ident": "Je8hang",
-   "term": "<<제8항>>"
-  },
-  {
-   "ident": "Je9jowiban",
-   "term": "<<제9조위반>>"
   },
   {
    "ident": "Jongsa",
@@ -931,6 +923,10 @@
   {
    "ident": "Chucheonsuryeong",
    "term": "<<추천수령>>"
+  },
+  {
+   "ident": "ChucheonilQ",
+   "term": "<<추천일□>>"
   },
   {
    "ident": "Tanhaekseongo",

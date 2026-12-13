@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "선박법제26조선박",
+   "owner": "def:소형선박",
+   "src": "L010946.A3.I2",
+   "status": "typed",
+   "stem": "□선박",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000068.A26"
+    }
+   ]
+  }
+ ]
+}

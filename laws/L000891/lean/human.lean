@@ -28,6 +28,8 @@ opaque «학위수여/1» : World → Entity → Prop
 opaque «학위취소/1» : World → Entity → Prop
 opaque «학점인정/1» : World → Entity → Prop
 
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적구현» : World → Entity → Entity → Prop
 
 opaque «평생교육이념» : World → Entity → Prop
@@ -111,8 +113,6 @@ opaque «평가인정기준미달» : World → Entity → Entity → Prop
 opaque «운영규정위반» : World → Entity → Entity → Prop
 
 opaque «시정변경명령위반» : World → Entity → Entity → Prop
-
-opaque «제1호사유» : World → Entity → Entity → Prop
 
 opaque «시정명령» : World → Entity → Entity → Prop
 
@@ -427,7 +427,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관)
     subject := fun w (x, i, e) => («교육부장관» w x)
     --| 조건: 교육훈련기관 (x 는 교육훈련기관), 평가인정 (c 는 교육부장관 x 가 학습과정 k 를 학점인정 학습과정으로 인정하는 행위(평가인정) 이다), 학습과정 (x 는 교육훈련기관이 설치·운영하는 학습과정), 운영 (교육훈련기관 x 가 학습과정 k 를 운영한다), 제1호사유 (x 가 거짓이나 부정한 방법으로 평가인정을 받음), 평가인정사항변경 (사건 e 는 교육훈련기관 x 가 평가인정사항을 변경하는 행위), 평가인정기준미달 (x 가 평가인정 기준에 미달하여 학습과정 i 를 운영함), 운영규정위반 (x 가 학습과정 운영규정을 준수하지 아니함), 시정변경명령위반 (x 가 교육부장관의 시정 또는 변경 명령을 위반함)
-    cond := fun w (x, i, e) => ((«교육훈련기관» w i) ∧ («평가인정/1» w e) ∧ (∃ t : Entity, ((«학습과정» w t) ∧ («운영» w i t))) ∧ ((«제1호사유» w i e) ∨ («평가인정사항변경» w i e) ∨ («평가인정기준미달» w i e) ∨ («운영규정위반» w i e) ∨ («시정변경명령위반» w i e)))
+    cond := fun w (x, i, e) => ((«교육훈련기관» w i) ∧ («평가인정/1» w e) ∧ (∃ t : Entity, ((«학습과정» w t) ∧ («운영» w i t))) ∧ ((«□사유» (.ref "L000891.A5.P1.I1") w i e) ∨ («평가인정사항변경» w i e) ∨ («평가인정기준미달» w i e) ∨ («운영규정위반» w i e) ∨ («시정변경명령위반» w i e)))
     --| 행위: 평가인정취소 (사건 e 는 교육부장관이 평가인정을 취소하는 행위), 학습과정운영정지 (사건 e 는 교육부장관이 학습과정 운영을 정지시키는 조치), 평가인정신청제한 (사건 e 는 교육부장관이 평가인정 신청을 제한하는 조치)
     act := fun w (x, i, e) => ((«평가인정취소» w e i) ∨ («학습과정운영정지» w e i) ∨ («평가인정신청제한» w e i))
     --| 면제: -

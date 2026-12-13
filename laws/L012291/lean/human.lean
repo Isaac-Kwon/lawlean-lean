@@ -15,7 +15,6 @@ opaque «공동참여/1» : World → Entity → Prop
 opaque «관계기관협의» : World → Entity → Entity → Prop
 opaque «규제정합성검토/1» : World → Entity → Prop
 opaque «규제정합성검토요청/1» : World → Entity → Prop
-opaque «기간5년마다» : World → Entity → Prop
 opaque «기술» : World → Entity → Prop
 opaque «기준부적합/1» : World → Entity → Prop
 opaque «보완발전» : World → Entity → Prop
@@ -46,6 +45,8 @@ opaque «혁신제품개발지원» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «희망» : World → Entity → Prop
+
+opaque «기간□마다» : Quantity.Value → World → Entity → Prop
 
 opaque «기반» : World → Entity → Entity → Prop
 
@@ -283,8 +284,6 @@ opaque «전문인력교육» : World → Entity → Prop
 
 opaque «기관지정사유» : World → Entity → Prop
 
-opaque «기간1년이내» : World → Entity → Prop
-
 opaque «delegated_지정기준절차» : World → Entity → Prop
 def «delegated_지정기준절차».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "전문인력 양성기관의 지정 기준ㆍ절차 및 지정 취소 등 조치에 관한 사항" }
@@ -403,7 +402,7 @@ def A5.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 규제과학혁신기본계획수립 (c 는 사건 k 에서 수립된 규제과학혁신 기본계획의 내용 (5년마다))
-    act := fun w x => (∃ e c : Entity, ((«규제과학혁신기본계획수립» w e c) ∧ Sym.«행위자» w e x ∧ («관계기관협의» w e x) ∧ («기간5년마다» w e))) }
+    act := fun w x => (∃ e c : Entity, ((«규제과학혁신기본계획수립» w e c) ∧ Sym.«행위자» w e x ∧ («관계기관협의» w e x) ∧ («기간□마다» (.period { years := 5 }) w e))) }
 
 --| 식품ㆍ의약품 등의 안전 및 제품화 지원에 관한 규제과학혁신법 · L012291.A5.P1 · 규범 N2 (obligation)
 --| 식품ㆍ의약품규제과학혁신위원회(제6조) 및 국가과학기술자문회의 심의

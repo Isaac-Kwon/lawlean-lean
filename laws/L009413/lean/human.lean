@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009413
 open Lawlean Lawlean.Sym
 
-opaque «7일전» : World → Entity → Prop
 opaque «가입자/2» : World → Entity → Entity → Prop
 opaque «검사계획» : World → Entity → Prop
 opaque «검사계획통지/1» : World → Entity → Prop
@@ -30,7 +29,6 @@ opaque «인정기관신청/1» : World → Entity → Prop
 opaque «인정여부결정/1» : World → Entity → Prop
 opaque «자료제출/1» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
-opaque «제1항출입검사» : World → Entity → Prop
 opaque «조정신청/1» : World → Entity → Prop
 opaque «조정신청가능자격» : World → Entity → Prop
 opaque «증명서기재/1» : World → Entity → Prop
@@ -45,6 +43,9 @@ opaque «평가결과제출/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Prop
 opaque «한국인터넷진흥원» : World → Entity → Prop
 opaque «효력부인» : World → Entity → Prop
+
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «□출입검사» : Quantity.Value → World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -809,7 +810,7 @@ def A16.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 검사 (x 는 검사)
     cond := fun w (x, i, c) => ((«검사» w c) ∧ («검사계획» w c))
     --| 행위: 검사계획통지 (사건 e 에서 x 가 검사계획 c 를 알림)
-    act := fun w (x, i, c) => (∃ e : Entity, ((«검사계획통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«내용» w e c ∧ (∃ auto3 : Entity, ((«7일전» w auto3) ∧ («기한» w e auto3))))) }
+    act := fun w (x, i, c) => (∃ e : Entity, ((«검사계획통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«내용» w e c ∧ (∃ auto3 : Entity, ((«□전» (.period { days := 7 }) w auto3) ∧ («기한» w e auto3))))) }
 
 --| 전자서명법 · L009413.A16.P3 · 규범 N4 (obligation)
 def A16.N4 : NormB (Entity × Entity × Entity) :=
@@ -818,7 +819,7 @@ def A16.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (y, x, c) => («공무원» w y)
     --| 조건: -
-    cond := fun w (y, x, c) => («제1항출입검사» w y)
+    cond := fun w (y, x, c) => («□출입검사» (.ref "L009413.A16.P1") w y)
     --| 행위: 증표제시 (사건 e 에서 x 가 권한증표 c 를 관계인에게 보여줌)
     act := fun w (y, x, c) => (∃ e : Entity, ((«증표제시/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c)) }
 
@@ -829,7 +830,7 @@ def A16.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (y, x, c) => («공무원» w y)
     --| 조건: -
-    cond := fun w (y, x, c) => («제1항출입검사» w y)
+    cond := fun w (y, x, c) => («□출입검사» (.ref "L009413.A16.P1") w y)
     --| 행위: 출입문서교부 (사건 e 에서 x 가 출입 사항을 적은 문서 c 를 관계인에게 내줌)
     act := fun w (y, x, c) => (∃ e : Entity, ((«출입문서교부/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c)) }
 

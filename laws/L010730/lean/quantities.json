@@ -1,0 +1,260 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "index": 1,
+  "typed": 10,
+  "typed_denotes": 1,
+  "typed_generic": 9
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A54.I1",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L010730.A54.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A54.I2",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L010730.A54.I2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제43조지정",
+   "owner": "def:혁신성장진흥구역",
+   "src": "L010730.A2.I8",
+   "status": "typed",
+   "stem": "□지정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010730.A43"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제49조임시승인",
+   "owner": "def:스마트혁신사업",
+   "src": "L010730.A2.I10",
+   "status": "typed",
+   "stem": "□임시승인",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010730.A49"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제50조승인",
+   "owner": "def:스마트실증사업",
+   "src": "L010730.A2.I11",
+   "status": "typed",
+   "stem": "□승인",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010730.A50"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제14조",
+   "owner": "A9_2.N5",
+   "src": "L010730.A9_2.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010730.A14"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항제2호부터제6호해당",
+   "owner": "A12.N2",
+   "src": "L010730.A12.P2",
+   "status": "typed",
+   "stem": "□부터□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010730.A12.P1.I2"
+    },
+    {
+     "t": "ref",
+     "uid": "L010730.A12.P1.I6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항근거",
+   "owner": "A19_2.N2",
+   "src": "L010730.A19_2.P2",
+   "status": "typed",
+   "stem": "□근거",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010730.A19_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제12조제1항제1호부터제3호해당",
+   "owner": "A22.N2",
+   "src": "L010730.A22.P2",
+   "status": "typed",
+   "stem": "□부터□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010730.A12.P1.I1"
+    },
+    {
+     "t": "ref",
+     "uid": "L010730.A12.P1.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "위임사항2",
+   "owner": "A38.N2",
+   "src": "L010730.A38.P2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "도로교통법제49조1항적용제외",
+   "owner": "A39.N1",
+   "src": "L010730.A39",
+   "status": "typed",
+   "stem": "□적용제외",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001638.A49.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제48조적용제외",
+   "owner": "A41.N1",
+   "src": "L010730.A41.P1",
+   "status": "typed",
+   "stem": "□적용제외",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010730.A48"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제48조적용제외",
+   "owner": "A41.N2",
+   "src": "L010730.A41.P2",
+   "status": "typed",
+   "stem": "□적용제외",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010730.A48"
+    }
+   ]
+  }
+ ]
+}

@@ -35,6 +35,8 @@ opaque Jibangjachidancheuijang : World → Entity → Prop
 opaque Chulyeon1 : World → Entity → Prop
 opaque Pagyeon1 : World → Entity → Prop
 
+opaque HoegyeyeondojongryohuQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Mokjeok : World → Entity → Prop
 
 opaque Beopin : World → Entity → Prop
@@ -317,8 +319,6 @@ opaque Jingyeok : World → Entity → Prop
 
 opaque Nuseoldoyong : World → Entity → Prop
 
-opaque Jingyeok2nyeon : World → Prop
-
 def Hyeongbeop129jojeokyong : World → Entity → Prop :=
   fun w x => (Suroedaesang w x)
 
@@ -481,7 +481,7 @@ def A13.N4 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e, c, a) => (Gwanjang w x)
     cond := fun w (x, e, c, a) => ((∃ auto5 : Entity, ((Saeopsiljeokbogoseo w auto5) ∧ (Hoegyegamsa w a auto5))) ∧ (Isahoeuigyeol w c))
-    act := fun w (x, e, c, a) => (∃ e : Entity, ((Bogo1 w e) ∧ Sym.Actor w e x ∧ (∃ auto6 : Entity, ((Nongrimchuksansikpumbujanggwan w auto6) ∧ Sym.Recipient w e auto6)) ∧ (∃ auto7 : Entity, ((Gyeolsanseo w auto7) ∧ Sym.Content w e auto7)) ∧ (Sym.timely "매 회계연도 종료 후 2개월 이내에" "L014097.A13.P3" w a e) ∧ (Daetongryeongryeongwiim w e))) }
+    act := fun w (x, e, c, a) => (∃ e : Entity, ((Bogo1 w e) ∧ Sym.Actor w e x ∧ (∃ auto6 : Entity, ((Nongrimchuksansikpumbujanggwan w auto6) ∧ Sym.Recipient w e auto6)) ∧ (∃ auto7 : Entity, ((Gyeolsanseo w auto7) ∧ Sym.Content w e auto7)) ∧ (HoegyeyeondojongryohuQ (.bound .le (.period { months := 2 })) w a e) ∧ (Daetongryeongryeongwiim w e))) }
 
 def A14.N1 : NormB (Entity × Entity) :=
   { src := "L014097.A14.P1"
@@ -595,7 +595,8 @@ def A24.P1 : SanctionB :=
     subject := fun w x => (∃ e : Entity, (∃ b : Entity, ((Saram w b) ∧ Sym.Actor w e b)))
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A20.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A23 : Deeming :=
   { src := "L014097.A23"

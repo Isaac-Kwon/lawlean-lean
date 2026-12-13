@@ -29,6 +29,8 @@ opaque Jicheeopi : World → Entity → Entity → Prop
 opaque Haengjeongcheong : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 
+opaque Cheyuksiseolbeopje11jo2hangjeokyong : World → Entity → Prop
+
 opaque Mokjeok : World → Entity → Prop
 
 opaque Haeji : World → Entity → Prop
@@ -305,8 +307,6 @@ opaque Ijeonsaeoppilyo : World → Entity → Entity → Prop
 
 opaque Gaebalsaeop : World → Entity → Prop
 
-opaque Cheyuksiseolbeopje11jo2hangjeokyong : World → Entity → Prop
-
 opaque Yocheong : World → Entity → Entity → Prop
 
 opaque Hwalseonghwamokjeok : World → Entity → Entity → Prop
@@ -314,8 +314,6 @@ opaque Hwalseonghwamokjeok : World → Entity → Entity → Prop
 opaque Gineungbyeongyeong : World → Entity → Entity → Prop
 
 opaque Jongryujeonhwan : World → Entity → Entity → Prop
-
-opaque Saneopipjibeop13joui2jeokyong : World → Entity → Prop
 
 opaque Gwangyeokjibangjachidanchejang : World → Entity → Prop
 

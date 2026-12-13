@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000066
 open Lawlean Lawlean.Sym
 
-opaque «기간_1개월이내/1» : World → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Entity → Prop
 opaque «단체협약에따름» : World → Entity → Entity → Prop
 opaque «등록» : World → Entity → Entity → Prop
@@ -29,6 +28,8 @@ opaque «이» : World → Entity → Prop
 opaque «자격증명서» : World → Entity → Prop
 opaque «자격증명서미취득/1» : World → Entity → Prop
 opaque «체결» : World → Entity → Prop
+
+opaque «기간_□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -371,13 +372,13 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, i, e0) => («해양수산부장관» w x)
     --| 조건: 국제선박 (x 는 국제항행을 하는 상선으로서 국제선박등록부에 등록된 선박), 말소신청 (e 는 국제선박 등록말소 신청 행위), 부정등록 (x 가 거짓이나 부정한 방법으로 국제선박 등록을 함), 말소신청미이행 (x 가 y 기간 내에 말소등록을 신청하지 아니함), 기간_1개월이내 (1개월 이내의 기간)
-    cond := fun w (x, i, e0) => ((«국제선박» w i) ∧ (((«말소신청» w e0) ∧ Sym.«대상» w e0 i) ∨ («부정등록» w e0 i) ∨ («등록대상에해당아님» w i) ∨ (¬ (∃ e1 : Entity, ((«말소신청» w e1) ∧ Sym.«대상» w e1 i)) ∧ (∃ auto5 : Entity, ((«기간_1개월이내/1» w auto5) ∧ («말소신청미이행» w i auto5))))))
+    cond := fun w (x, i, e0) => ((«국제선박» w i) ∧ (((«말소신청» w e0) ∧ Sym.«대상» w e0 i) ∨ («부정등록» w e0 i) ∨ («등록대상에해당아님» w i) ∨ (¬ (∃ e1 : Entity, ((«말소신청» w e1) ∧ Sym.«대상» w e1 i)) ∧ (∃ auto5 : Entity, ((«기간_□» (.bound .le (.period { months := 1 })) w auto5) ∧ («말소신청미이행» w i auto5))))))
     --| 행위: 말소 (e 는 국제선박 등록을 말소하는 행위)
     act := fun w (x, i, e0) => (∃ e : Entity, ((«말소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 말소신청 (e 는 국제선박 등록말소 신청 행위), 등록대상제외 (x 는 국유·공유 선박 또는 어선으로 등록대상에서 제외됨)
     exempt := fun w (x, i, e0) => (¬ («말소신청» w e0) ∧ («등록대상제외» w i) ∧ False)
     --| 대체 이행: 독촉 (e 는 말소등록 신청을 독촉하는 행위), 기간_1개월이내 (1개월 이내의 기간)
-    alt := fun w (x, i, e0) => (∃ e : Entity, ((«독촉» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ («기간_1개월이내/1» w e))) }
+    alt := fun w (x, i, e0) => (∃ e : Entity, ((«독촉» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ («기간_□» (.bound .le (.period { months := 1 })) w e))) }
 
 --| 국제선박등록법 · L000066.A11 · 규범 N1 (obligation)
 --| 제10조제2항제2호·제3호 사유에 따른 말소 처분에 한정. 청문 절차 주체·대상의 결속은 원문에 따름
@@ -411,6 +412,7 @@ def A12.P3 : SanctionB :=
     --| 부과 요건: 외국인선원 (x 는 국제선박에 승무하는 외국인 선원), 승무고용 (x 가 y 를 국제선박에 승무하게 하기 위하여 고용함), 자격증명서미취득 (c 는 해양수산부장관이 인정하는 자격요건을 갖추지 아니한 외국인 선원)
     trigger := fun w x => (∃ i : Entity, ((«외국인선원» w i) ∧ («승무고용» w x i) ∧ («자격증명서미취득/1» w i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L000066

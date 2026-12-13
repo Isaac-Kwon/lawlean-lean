@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001550
 open Lawlean Lawlean.Sym
 
-opaque «1회» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «4년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개시» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
@@ -91,11 +88,6 @@ opaque «정관/1» : World → Entity → Prop
 opaque «정책» : World → Entity → Prop
 opaque «정책수립필요» : World → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제1항에» : World → Entity → Prop
-opaque «제1항에따른» : World → Entity → Prop
-opaque «제1항여신/1» : World → Entity → Prop
-opaque «제1항지급준비금» : World → Entity → Prop
 opaque «제공/3» : World → Entity → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제한» : World → Entity → Prop
@@ -125,6 +117,17 @@ opaque «회계연도» : World → Entity → Prop
 opaque «회계연도종료/1» : World → Entity → Prop
 opaque «회수/1» : World → Entity → Prop
 opaque «회수가능» : World → Entity → Prop
+
+opaque «□보고서» : Quantity.Value → World → Entity → Prop
+opaque «□사유해임» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□에» : Quantity.Value → World → Entity → Prop
+opaque «□에따른» : Quantity.Value → World → Entity → Prop
+opaque «□여신» : Quantity.Value → World → Entity → Prop
+opaque «□지급준비금» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «감사□» : Quantity.Value → World → Entity → Prop
+opaque «개최후□경과» : Quantity.Value → World → Entity → Prop
+opaque «재적위원□찬성의결» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «설립» : World → Entity → Prop
 
@@ -292,8 +295,6 @@ opaque «결격사유» : World → Entity → Prop
 
 opaque «대한민국국민» : World → Entity → Prop
 
-opaque «국가공무원법33조사유» : World → Entity → Prop
-
 opaque «의무» : World → Entity → Prop
 
 opaque «임기중» : World → Entity → Prop
@@ -306,15 +307,11 @@ opaque «해임전행위» : World → Entity → Entity → Prop
 
 opaque «효력상실» : World → Entity → Prop
 
-opaque «제1항사유해임» : World → Entity → Entity → Prop
-
 opaque «정당» : World → Entity → Prop
 
 opaque «정치운동관여» : World → Entity → Entity → Prop
 
 opaque «정당가입» : World → Entity → Entity → Prop
-
-opaque «정당법_제22조_불구» : World → Prop
 
 opaque «국회의원» : World → Entity → Prop
 
@@ -389,8 +386,6 @@ opaque «요구상임위» : World → Entity → Entity → Prop
 opaque «비공개제출» : World → Entity → Entity → Prop
 
 opaque «익명처리의사록» : World → Entity → Prop
-
-opaque «개최후4년경과» : World → Entity → Prop
 
 opaque «비공개자료» : World → Entity → Prop
 
@@ -608,8 +603,6 @@ opaque «두다» : World → Entity → Prop
 
 opaque «재정경제부장관추천» : World → Entity → Entity → Prop
 
-opaque «감사1명» : World → Entity → Prop
-
 opaque «상시감사» : World → Entity → Entity → Prop
 
 opaque «감사결과» : World → Entity → Entity → Prop
@@ -812,8 +805,6 @@ opaque «재할인할인매매» : World → Entity → Entity → Prop
 
 opaque «취득» : World → Entity → Entity → Prop
 
-opaque «만기1년이내» : World → Entity → Prop
-
 opaque «담보부기한대출» : World → Entity → Entity → Prop
 
 opaque «적격담보증권» : World → Entity → Prop
@@ -867,8 +858,6 @@ opaque «여신허용» : World → Entity → Entity → Prop
 opaque «융자거부가능» : World → Entity → Entity → Prop
 
 opaque «이율인상가능» : World → Entity → Entity → Prop
-
-opaque «제1항해당» : World → Entity → Prop
 
 opaque «할인율또는이율» : World → Entity → Prop
 
@@ -1020,8 +1009,6 @@ def «여신지정조건».delegated : Delegated Unit :=
 
 opaque «여신준수» : World → Entity → Entity → Prop
 
-opaque «제1항여신» : World → Entity → Entity → Prop
-
 opaque «지급결제제도» : World → Entity → Prop
 
 opaque «운영기관» : World → Entity → Prop
@@ -1132,8 +1119,6 @@ opaque «이의» : World → Entity → Entity → Prop
 
 opaque «재의요구» : World → Entity → Entity → Prop
 
-opaque «재적위원3분의2찬성의결» : World → Entity → Entity → Prop
-
 opaque «조치확정» : World → Entity → Prop
 
 opaque «국무회의출석» : World → Entity → Entity → Prop
@@ -1187,8 +1172,6 @@ opaque «평가보고서» : World → Entity → Prop
 opaque «국회제출» : World → Entity → Entity → Prop
 
 opaque «거시금융안정» : World → Entity → Prop
-
-opaque «제1항보고서» : World → Entity → Prop
 
 opaque «출석요구» : World → Entity → Entity → Prop
 
@@ -1688,7 +1671,7 @@ def A15.N1 : NormB (Entity) :=
     --| 조건: 위원 (x 는 금융통화위원회 위원 (한국은행법 제13조 제4항 정의어))
     cond := fun w x => («위원» w x)
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 임기기간 (기간 p 는 위원 y 의 임기이다)
-    act := fun w x => (∃ p : Entity, ((«기간» w p) ∧ («임기기간» w p x) ∧ («4년» w p))) }
+    act := fun w x => (∃ p : Entity, ((«기간» w p) ∧ («임기기간» w p x) ∧ (Quantity.denotes w p (.period { years := 4 })))) }
 
 --| 한국은행법 · L001550.A15.P1 · 규범 N2 (permission)
 def A15.N2 : NormB (Entity) :=
@@ -1759,7 +1742,7 @@ def A18.N2 : NormB (Entity × Entity) :=
     --| 주체: 위원 (x 는 금융통화위원회 위원 (한국은행법 제13조 제4항 정의어))
     subject := fun w (x, a) => («위원» w x)
     --| 조건: 제1항사유해임 (위원 x 가 제18조 제1항의 사유로 해임되는 경우 (사건 e)), 해임전행위 (행위 a 는 위원 x 가 해임되기 전에 위원으로서 한 행위)
-    cond := fun w (x, a) => (∃ e : Entity, ((«제1항사유해임» w e x) ∧ («해임전행위» w a x)))
+    cond := fun w (x, a) => (∃ e : Entity, ((«□사유해임» (.ref "L001550.A18.P1") w e x) ∧ («해임전행위» w a x)))
     --| 행위: 효력상실 (행위 a 의 효력이 상실되는 상태)
     act := fun w (x, a) => ¬ («효력상실» w a) }
 
@@ -1922,7 +1905,7 @@ def A24.N4 : NormB (Entity × Entity × Entity) :=
     --| 행위: 비공개제출 (e 는 금융통화위원회가 자료 c 를 비공개로 제출하는 사건)
     act := fun w (x, e, c) => (∃ k : Entity, (∃ e2 : Entity, ((«비공개제출» w e2 c) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 k ∧ Sym.«대상» w e2 c)))
     --| 면제: 익명처리의사록 (x 는 익명으로 처리된 금융통화위원회 의사록 전문), 개최후4년경과 (x 는 해당 금융통화위원회 개최 후 4년이 지난 경우)
-    exempt := fun w (x, e, c) => ((«익명처리의사록» w c) ∧ ¬ (∃ d : Entity, («개최후4년경과» w d))) }
+    exempt := fun w (x, e, c) => ((«익명처리의사록» w c) ∧ ¬ (∃ d : Entity, («개최후□경과» (.period { years := 4 }) w d))) }
 
 --| 한국은행법 · L001550.A25.P1 · 규범 N1 (declaration)
 --| 연대책임(연대) 은 개인별 책임의 결합으로 보아 declaration 으로 표기; 연대 자체는 open_texture 후보
@@ -2336,7 +2319,7 @@ def A33.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (기간 p 는 위원 y 의 임기)
-    act := fun w x => (∃ auto4 : Entity, ((«4년» w auto4) ∧ («임기» w x auto4))) }
+    act := fun w x => (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 4 })) ∧ («임기» w x auto4))) }
 
 --| 한국은행법 · L001550.A33.P2 · 규범 N3 (permission)
 --| 한 차례만 가능하다는 제한을 1회(e)로 표기
@@ -2348,7 +2331,7 @@ def A33.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 연임 (x 가 y 를 한 차례 더 맡는 것)
-    act := fun w x => (∃ e : Entity, ((«연임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x ∧ («1회» w e))) }
+    act := fun w x => (∃ e : Entity, ((«연임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x ∧ (Quantity.denotes w e (.count 1 "회")))) }
 
 --| 한국은행법 · L001550.A34.P1 · 규범 N1 (power)
 def A34.N1 : NormB (Entity × Entity) :=
@@ -2462,7 +2445,7 @@ def A36.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (기간 p 는 위원 y 의 임기)
-    act := fun w x => (∃ auto6 : Entity, ((«3년» w auto6) ∧ («임기» w x auto6))) }
+    act := fun w x => (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 3 })) ∧ («임기» w x auto6))) }
 
 --| 한국은행법 · L001550.A36.P2 · 규범 N3 (permission)
 --| 한 차례로 제한됨; 횟수 제한은 연임 사건의 기존 횟수로 표현 필요
@@ -2472,7 +2455,7 @@ def A36.N3 : NormB (Entity × Entity) :=
     --| 주체: 부총재 (x 는 한국은행의 부총재)
     subject := fun w (x, e) => («부총재» w x)
     --| 조건: 임기 (기간 p 는 위원 y 의 임기)
-    cond := fun w (x, e) => ((∃ auto7 : Entity, ((«3년» w auto7) ∧ («임기» w x auto7))) ∧ («임기만료» w x))
+    cond := fun w (x, e) => ((∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 3 })) ∧ («임기» w x auto7))) ∧ («임기만료» w x))
     --| 행위: 연임 (x 가 y 를 한 차례 더 맡는 것)
     act := fun w (x, e) => (∃ e : Entity, ((«연임/1» w e) ∧ Sym.«행위자» w e x))
     --| 면제: -
@@ -2498,7 +2481,7 @@ def A36_2.N2 : NormB (Entity × Entity) :=
     --| 조건: 기간 (x 는 기간 (시점에서 시점까지)), 임기 (기간 p 는 위원 y 의 임기)
     cond := fun w (x, p) => ((«기간» w p) ∧ («임기» w p x))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 임기 (기간 p 는 위원 y 의 임기)
-    act := fun w (x, p) => ((«기간» w p) ∧ («임기» w p x) ∧ («3년» w p)) }
+    act := fun w (x, p) => ((«기간» w p) ∧ («임기» w p x) ∧ (Quantity.denotes w p (.period { years := 3 }))) }
 
 --| 한국은행법 · L001550.A36_2.P2 · 규범 N3 (permission)
 def A36_2.N3 : NormB (Entity × Entity) :=
@@ -2651,7 +2634,7 @@ def A43.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 감사 (x 는 법인·회사 y 의 감사), 감사1명 (한국은행의 감사 자리는 정확히 1명)
-    act := fun w x => (∃ p : Entity, ((«감사/1» w p) ∧ («감사1명» w p))) }
+    act := fun w x => (∃ p : Entity, ((«감사/1» w p) ∧ («감사□» (.count 1 "명") w p))) }
 
 --| 한국은행법 · L001550.A43.P2 · 규범 N2 (declaration)
 def A43.N2 : NormB (Entity × Entity) :=
@@ -2972,7 +2955,7 @@ def A55.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 금융통화위원회 (x 는 금융통화위원회이다)
     subject := fun w (x, e, c, i) => («금융통화위원회» w x)
     --| 조건: 지급준비금 (x 는 지급준비금)
-    cond := fun w (x, e, c, i) => ((«지급준비금» w c) ∧ («제1항지급준비금» w c))
+    cond := fun w (x, e, c, i) => ((«지급준비금» w c) ∧ («□지급준비금» (.ref "L001550.A55.P1") w c))
     --| 행위: 이자지급 (사건 e 에서 지급준비금 c 에 이자를 지급한다)
     act := fun w (x, e, c, i) => (∃ e : Entity, ((«이자지급» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -3247,7 +3230,7 @@ def A66.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융통화위원회 (x 는 금융통화위원회이다)
     subject := fun w (x, i, e) => («금융통화위원회» w x)
     --| 조건: 제1항해당 (x 는 제66조 제1항에 해당되는 금융기관이다), 여신허용 (e 는 금융통화위원회가 금융기관 x 에 여신을 허용하는 사건)
-    cond := fun w (x, i, e) => ((«제1항해당» w i) ∧ («여신허용» w e i) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, i, e) => ((«□해당» (.ref "L001550.A66.P1") w i) ∧ («여신허용» w e i) ∧ Sym.«행위자» w e x)
     --| 행위: 이율인상가능 (x 는 y 의 할인율 또는 이율을 인상할 수 있는 한국은행이다), 할인율또는이율 (x 는 할인율 또는 이율)
     act := fun w (x, i, e) => (∃ e2 y : Entity, ((«이율인상가능» w y i) ∧ Sym.«대상» w e2 y ∧ Sym.«행위자» w e2 y ∧ («할인율또는이율» w y))) }
 
@@ -3510,7 +3493,7 @@ def A77.N3 : NormB (Entity) :=
     --| 주체: 한국은행 (x 는 한국은행이다)
     subject := fun w c => (∃ x : Entity, («한국은행» w x))
     --| 조건: -
-    cond := fun w c => (∃ b : Entity, ((«제1항에» w b) ∧ («대출» w c)))
+    cond := fun w c => (∃ b : Entity, ((«□에» (.ref "L001550.A77.P1") w b) ∧ («대출» w c)))
     --| 행위: 원리금정부보증 (c 는 정부가 원리금 상환을 보증한 대출 y 에 해당하는 경우)
     act := fun w c => («원리금정부보증/1» w c) }
 
@@ -3561,7 +3544,7 @@ def A80.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 금융기관신용공여위축 (x 는 금융기관의 신용공여가 크게 위축되는 등 자금조달 애로가 발생했거나 발생할 가능성이 높은 상황), 영리기업 (x 는 금융기관이 아닌 자로서 금융업을 하는 자 등 영리기업), 위원찬성 (사건 e 에서 금융통화위원회 위원 4명 이상이 찬성함)
     cond := fun w (x, y, e) => ((«금융기관신용공여위축» w y) ∧ («영리기업» w y) ∧ («위원찬성» w e x))
     --| 행위: 제1항여신 (사건 e 는 제80조제1항에 따른 여신)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«제1항여신/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«□여신» (.ref "L001550.A80.P1") w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 
 --| 한국은행법 · L001550.A80.P2 · 규범 N2 (obligation)
 def A80.N2 : NormB (Entity × Entity × Entity) :=
@@ -3570,7 +3553,7 @@ def A80.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, c) => («여신자» w x)
     --| 조건: 제1항여신 (사건 e 는 제80조제1항에 따른 여신)
-    cond := fun w (x, e, c) => ((«제1항여신/1» w e) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, e, c) => ((«□여신» (.ref "L001550.A80.P1") w e) ∧ Sym.«행위자» w e x)
     --| 행위: 여신지정조건, 여신준수 (사건 e 에서 여신 조건을 준수함)
     act := fun w (x, e, c) => (∃ c : Entity, ((«여신지정조건» w c e) ∧ («여신준수» w e c))) }
 
@@ -3790,7 +3773,7 @@ def A89.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, e) => («금융위원회» w x)
     --| 조건: 재의요구 (x 가 사건 e 로 조치 i 에 대해 재의를 요구한다), 재적위원3분의2찬성의결 (x 가 재적위원 3분의 2 이상 찬성으로 사건 e 의 의결을 한다)
-    cond := fun w (x, i, e) => ((«재의요구» w e i) ∧ Sym.«행위자» w e x ∧ («재적위원3분의2찬성의결» w e x))
+    cond := fun w (x, i, e) => ((«재의요구» w e i) ∧ Sym.«행위자» w e x ∧ («재적위원□찬성의결» (.ratio (mkRat 2 3)) w e x))
     --| 행위: 조치확정 (조치 i 가 확정된다)
     act := fun w (x, i, e) => («조치확정» w i) }
 
@@ -3936,7 +3919,7 @@ def A96.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 총재 (x 는 한국은행의 총재)
     subject := fun w (x, e, i) => («총재» w x)
     --| 조건: 출석요구 (사건 e 에서 국회 또는 그 위원회가 총재에게 출석을 요구함), 제1항보고서 (x 는 제96조제1항에 따라 제출된 보고서), 관련보고서 (출석요구 사건 e 의 대상이 되는 보고서 i 가 제1항 보고서와 관련됨)
-    cond := fun w (x, e, i) => (∃ e0 g : Entity, ((«출석요구» w e0 g) ∧ Sym.«상대방» w e0 x ∧ (∃ i2 : Entity, ((«제1항보고서» w i2) ∧ («관련보고서» w e0 i2)))))
+    cond := fun w (x, e, i) => (∃ e0 g : Entity, ((«출석요구» w e0 g) ∧ Sym.«상대방» w e0 x ∧ (∃ i2 : Entity, ((«□보고서» (.ref "L001550.A96.P1") w i2) ∧ («관련보고서» w e0 i2)))))
     --| 행위: 출석답변 (사건 e 에서 총재가 출석하여 답변함)
     act := fun w (x, e, i) => (∃ e1 : Entity, ((«출석답변» w e1) ∧ Sym.«행위자» w e1 x)) }
 
@@ -4101,7 +4084,7 @@ def A101.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 한국은행 (x 는 한국은행이다)
     subject := fun w (x, e, b) => («한국은행» w x)
     --| 조건: 대차대조표 (x 는 자산 및 부채를 일정한 항목으로 표시한 대차대조표)
-    cond := fun w (x, e, b) => (∃ f : Entity, ((«대차대조표» w f) ∧ («제1항» w f)))
+    cond := fun w (x, e, b) => (∃ f : Entity, ((«대차대조표» w f) ∧ (Quantity.denotes w f (.ref "L001550.A101.P1"))))
     --| 행위: 기명날인서명 (e 는 개체 x 가 문서 y 에 기명하고 날인 또는 서명하는 사건), 감사 (x 는 법인·회사 y 의 감사), 작성담당책임자 (x 는 대차대조표의 작성 담당 책임자)
     act := fun w (x, e, b) => (∃ f : Entity, (∃ e : Entity, ((«기명날인서명» w e b f) ∧ Sym.«행위자» w e b ∧ Sym.«대상» w e f ∧ (∃ t : Entity, ((«한국은행총재» w t) ∧ Sym.«상대방» w e t ∧ («감사/1» w b) ∧ («작성담당책임자» w b)))))) }
 
@@ -4137,7 +4120,7 @@ def A102.N3 : NormB (Entity × Entity) :=
     --| 주체: 한국은행 (x 는 한국은행이다)
     subject := fun w (x, c) => («한국은행» w x)
     --| 조건: 연차보고서 (x 는 한국은행이 매 회계연도 후 정부에 제출·공표하는 연차보고서)
-    cond := fun w (x, c) => ((«연차보고서» w c) ∧ («제1항에따른» w c))
+    cond := fun w (x, c) => ((«연차보고서» w c) ∧ («□에따른» (.ref "L001550.A102.P1") w c))
     --| 행위: 의결거침 (보고서 c 가 금융통화위원회 의결을 거친다)
     act := fun w (x, c) => («의결거침/1» w c) }
 
@@ -4177,7 +4160,8 @@ def A104 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A42.N1 w (x, i, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 한국은행법 · L001550.A105_2 · 형벌 (필수, 법원)
 def A105_2.N1 : SanctionB :=
@@ -4187,7 +4171,8 @@ def A105_2.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A53_2.N1 w (x, i, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 한국은행법 · L001550 · 간주 «임기개시»
 def A15.P2 : Deeming :=

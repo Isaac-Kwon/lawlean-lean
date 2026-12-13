@@ -3,16 +3,16 @@
   {
    "article": "L001425.A1",
    "human": {
-    "end": 113,
+    "end": 112,
     "file": "laws/L001425/lean/human.lean",
-    "start": 103
+    "start": 102
    },
    "name": "Lawlean.Sym.L001425.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 108,
+    "end": 107,
     "file": "laws/L001425/lean/pure.lean",
-    "start": 103
+    "start": 102
    }
   },
   {
@@ -21,16 +21,16 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 125,
+    "end": 124,
     "file": "laws/L001425/lean/human.lean",
-    "start": 115
+    "start": 114
    },
    "name": "Lawlean.Sym.L001425.A2.N1",
    "norm_id": "A2.N1",
    "pure": {
-    "end": 115,
+    "end": 114,
     "file": "laws/L001425/lean/pure.lean",
-    "start": 110
+    "start": 109
    }
   },
   {
@@ -39,16 +39,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 137,
+    "end": 136,
     "file": "laws/L001425/lean/human.lean",
-    "start": 127
+    "start": 126
    },
    "name": "Lawlean.Sym.L001425.A3.N1",
    "norm_id": "A3.N1",
    "pure": {
-    "end": 122,
+    "end": 121,
     "file": "laws/L001425/lean/pure.lean",
-    "start": 117
+    "start": 116
    }
   },
   {
@@ -57,16 +57,16 @@
     "arity_variant": 3
    },
    "human": {
-    "end": 149,
+    "end": 148,
     "file": "laws/L001425/lean/human.lean",
-    "start": 139
+    "start": 138
    },
    "name": "Lawlean.Sym.L001425.A4.N1",
    "norm_id": "A4.N1",
    "pure": {
-    "end": 129,
+    "end": 128,
     "file": "laws/L001425/lean/pure.lean",
-    "start": 124
+    "start": 123
    }
   },
   {
@@ -75,36 +75,36 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 160,
+    "end": 159,
     "file": "laws/L001425/lean/human.lean",
-    "start": 151
+    "start": 150
    },
    "name": "Lawlean.Sym.L001425.A4.N2",
    "norm_id": "A4.N2",
    "pure": {
-    "end": 136,
+    "end": 135,
     "file": "laws/L001425/lean/pure.lean",
-    "start": 131
+    "start": 130
    }
   },
   {
    "article": "L001425.A4",
    "fixes": {
     "arity_variant": 1,
-    "auto_declared": 3,
+    "auto_declared": 2,
     "constant_arg": 1
    },
    "human": {
-    "end": 176,
+    "end": 175,
     "file": "laws/L001425/lean/human.lean",
-    "start": 162
+    "start": 161
    },
    "name": "Lawlean.Sym.L001425.A4.N3",
    "norm_id": "A4.N3",
    "pure": {
-    "end": 145,
+    "end": 144,
     "file": "laws/L001425/lean/pure.lean",
-    "start": 138
+    "start": 137
    }
   },
   {
@@ -114,33 +114,326 @@
     "implicit_exists": 2
    },
    "human": {
-    "end": 190,
+    "end": 189,
     "file": "laws/L001425/lean/human.lean",
-    "start": 178
+    "start": 177
    },
    "name": "Lawlean.Sym.L001425.A5.N1",
    "norm_id": "A5.N1",
    "pure": {
-    "end": 153,
+    "end": 152,
     "file": "laws/L001425/lean/pure.lean",
-    "start": 147
+    "start": 146
    }
   },
   {
    "article": "L001425.A6",
    "human": {
-    "end": 202,
+    "end": 201,
     "file": "laws/L001425/lean/human.lean",
-    "start": 192
+    "start": 191
    },
    "name": "Lawlean.Sym.L001425.A6.N1",
    "norm_id": "A6.N1",
    "pure": {
-    "end": 160,
+    "end": 159,
     "file": "laws/L001425/lean/pure.lean",
-    "start": 155
+    "start": 154
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "5일": {
+   "uses": [
+    "A4.N3 act 142 171"
+   ]
+  },
+  "결정": {
+   "decl": "38 38",
+   "uses": []
+  },
+  "구성운영사항": {
+   "decl": "66 66",
+   "uses": []
+  },
+  "국가": {
+   "decl": "30 30",
+   "uses": [
+    "A3.N1 subject 119 132"
+   ]
+  },
+  "국가사회공훈자": {
+   "uses": [
+    "A2.N1 cond 113 122"
+   ]
+  },
+  "국가장": {
+   "decl": "54 54",
+   "uses": [
+    "A2.N1 act 114 124",
+    "A3.N1 cond 120 134",
+    "A5.N1 cond 150 185"
+   ]
+  },
+  "국가장결정": {
+   "decl": "48 48",
+   "uses": [
+    "A2.N1 act 114 124"
+   ]
+  },
+  "국가장결정/1": {
+   "decl": "10 10",
+   "uses": [
+    "A4.N1 cond 127 146"
+   ]
+  },
+  "국가장기간": {
+   "decl": "98 98",
+   "uses": [
+    "A6.N1 cond 158 199"
+   ]
+  },
+  "국가장장례위원회": {
+   "decl": "62 62",
+   "uses": [
+    "A3.N1 act 121 136"
+   ]
+  },
+  "국가장집행": {
+   "decl": "64 64",
+   "uses": [
+    "A3.N1 act 121 136"
+   ]
+  },
+  "국고부담": {
+   "decl": "90 90",
+   "uses": [
+    "A5.N1 act 151 187"
+   ]
+  },
+  "국무회의": {
+   "decl": "36 36",
+   "uses": [
+    "A4.N3 exempt 143 173"
+   ]
+  },
+  "국민": {
+   "decl": "32 32",
+   "uses": []
+  },
+  "국민통합목적": {
+   "decl": "26 26",
+   "uses": [
+    "A1.N1 act 107 112"
+   ]
+  },
+  "기간": {
+   "decl": "96 96",
+   "uses": []
+  },
+  "기간내": {
+   "decl": "11 11",
+   "uses": [
+    "A4.N3 act 142 171"
+   ]
+  },
+  "대상": {
+   "uses": [
+    "A2.N1 act 114 124",
+    "A4.N1 act 128 148",
+    "A4.N3 alt 144 175"
+   ]
+  },
+  "대통령": {
+   "decl": "34 34",
+   "uses": [
+    "A2.N1 subject 112 120"
+   ]
+  },
+  "대통령당선인": {
+   "decl": "44 44",
+   "uses": [
+    "A2.N1 cond 113 122"
+   ]
+  },
+  "대통령령": {
+   "decl": "58 58",
+   "uses": []
+  },
+  "두다": {
+   "decl": "12 12",
+   "uses": [
+    "A3.N1 act 121 136"
+   ]
+  },
+  "분향소설치운영": {
+   "decl": "78 78",
+   "uses": []
+  },
+  "분향소설치운영/1": {
+   "decl": "13 13",
+   "uses": [
+    "A4.N2 act 135 159"
+   ]
+  },
+  "불가피사유": {
+   "uses": [
+    "A4.N3 exempt 143 173"
+   ]
+  },
+  "빈소설치운영": {
+   "decl": "74 74",
+   "uses": []
+  },
+  "빈소설치운영/1": {
+   "decl": "14 14",
+   "uses": [
+    "A4.N1 act 128 148"
+   ]
+  },
+  "사람": {
+   "decl": "28 28",
+   "uses": []
+  },
+  "서거": {
+   "decl": "22 22",
+   "uses": []
+  },
+  "서거자": {
+   "decl": "40 40",
+   "uses": [
+    "A2.N1 cond 113 122"
+   ]
+  },
+  "소": {
+   "decl": "72 72",
+   "uses": []
+  },
+  "심의": {
+   "decl": "52 52",
+   "uses": [
+    "A4.N3 exempt 143 173"
+   ]
+  },
+  "심의/1": {
+   "decl": "15 15",
+   "uses": [
+    "A2.N1 cond 113 122"
+   ]
+  },
+  "유족의견고려": {
+   "decl": "46 46",
+   "uses": [
+    "A2.N1 cond 113 122"
+   ]
+  },
+  "장례기간": {
+   "decl": "16 16",
+   "uses": [
+    "A4.N3 act 142 171"
+   ]
+  },
+  "장례기간연장": {
+   "decl": "84 84",
+   "uses": []
+  },
+  "장례기간연장/1": {
+   "decl": "17 17",
+   "uses": [
+    "A4.N3 alt 144 175"
+   ]
+  },
+  "장례비용": {
+   "decl": "88 88",
+   "uses": [
+    "A5.N1 cond 150 185"
+   ]
+  },
+  "장례주관": {
+   "decl": "76 76",
+   "uses": []
+  },
+  "장례주관/1": {
+   "decl": "18 18",
+   "uses": [
+    "A4.N1 act 128 148"
+   ]
+  },
+  "장례집행": {
+   "decl": "24 24",
+   "uses": []
+  },
+  "재외공관장": {
+   "decl": "80 80",
+   "uses": [
+    "A4.N2 subject 133 155"
+   ]
+  },
+  "전직현직대통령": {
+   "decl": "42 42",
+   "uses": [
+    "A2.N1 cond 113 122"
+   ]
+  },
+  "정부": {
+   "decl": "86 86",
+   "uses": [
+    "A4.N1 subject 126 144",
+    "A5.N1 subject 149 183"
+   ]
+  },
+  "제청": {
+   "decl": "50 50",
+   "uses": []
+  },
+  "제청/1": {
+   "decl": "19 19",
+   "uses": [
+    "A2.N1 cond 113 122"
+   ]
+  },
+  "조기게양": {
+   "decl": "100 100",
+   "uses": [
+    "A6.N1 act 159 201"
+   ]
+  },
+  "조문객식사비": {
+   "decl": "92 92",
+   "uses": [
+    "A5.N1 exempt 152 189"
+   ]
+  },
+  "주관": {
+   "decl": "20 20",
+   "uses": [
+    "A5.N1 cond 150 185"
+   ]
+  },
+  "지방자치단체": {
+   "decl": "70 70",
+   "uses": []
+  },
+  "지자체장": {
+   "decl": "82 82",
+   "uses": [
+    "A4.N2 subject 133 155"
+   ]
+  },
+  "집행": {
+   "decl": "60 60",
+   "uses": []
+  },
+  "행위자": {
+   "uses": [
+    "A4.N1 act 128 148",
+    "A4.N2 act 135 159"
+   ]
+  },
+  "행정안전부장관": {
+   "decl": "56 56",
+   "uses": []
+  }
+ }
 }

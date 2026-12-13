@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009543
 open Lawlean Lawlean.Sym
 
-opaque «20명이내» : World → Entity → Prop
 opaque «과학화정보화촉진/1» : World → Entity → Prop
 opaque «관계중앙행정기관장» : World → Entity → Prop
 opaque «기타중앙행정기관» : World → Entity → Prop
@@ -23,7 +22,6 @@ opaque «심의/1» : World → Entity → Prop
 opaque «위원수» : World → Entity → Entity → Prop
 opaque «위원장1명부위원장1명» : World → Entity → Prop
 opaque «정책개발집행과정» : World → Entity → Prop
-opaque «제10조제3항해당» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «지정/1» : World → Entity → Prop
 opaque «한방의료행위» : World → Entity → Prop
@@ -31,6 +29,8 @@ opaque «한약관리기준마련/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -442,7 +442,7 @@ def A6.N10 : NormB (Entity) :=
     --| 조건: -
     cond := fun w c => True
     --| 행위: 구성 (위원회가 위원으로 구성된다)
-    act := fun w c => ((∃ auto13 : Entity, ((«위원장1명부위원장1명» w auto13) ∧ («구성» w c auto13))) ∧ (∃ auto14 : Entity, ((«20명이내» w auto14) ∧ («위원수» w c auto14)))) }
+    act := fun w c => ((∃ auto13 : Entity, ((«위원장1명부위원장1명» w auto13) ∧ («구성» w c auto13))) ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.bound .le (.count 20 "명"))) ∧ («위원수» w c auto14)))) }
 
 --| 한의약 육성법 · L009543.A6.P4 · 규범 N11 (obligation)
 --| 과반수 비율은 원문 '과반수'를 그대로 사용
@@ -607,7 +607,7 @@ def A11.N1 : NormB (Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, e) => («보건복지부장관» w x)
     --| 조건: 임상시험 (x 는 한방의료 및 한의약 관련 제품에 관한 임상시험)
-    cond := fun w (x, e) => ((«임상시험» w e) ∧ («제10조제3항해당» w e))
+    cond := fun w (x, e) => ((«임상시험» w e) ∧ («□해당» (.ref "L009543.A10.P3") w e))
     --| 행위: 한방임상센터 (x 는 한방임상센터), 설치 (사건 e 로 개체 x 를 설치)
     act := fun w (x, e) => (∃ c : Entity, ((«한방임상센터» w c) ∧ («설치» w e x) ∧ Sym.«대상» w e c)) }
 

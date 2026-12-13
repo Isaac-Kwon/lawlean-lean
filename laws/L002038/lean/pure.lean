@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L002038
 open Lawlean Lawlean.Sym
 
-opaque T3nyeon : World → Entity → Prop
-opaque T5nyeon : World → Entity → Prop
 opaque Goryeo1 : World → Entity → Prop
 opaque Gosi1 : World → Entity → Prop
 opaque Gosiil : World → Entity → Prop
@@ -39,8 +37,6 @@ opaque Uigyeoncheongchwi1 : World → Entity → Prop
 opaque Ja : World → Entity → Prop
 opaque Jakseong1 : World → Entity → Prop
 opaque Jeopgyeongjiyeokjiwonbeop : World → Entity → Prop
-opaque Je13josaeopsihaengseunginil : World → Entity → Prop
-opaque Je1hangettareun : World → Entity → Prop
 opaque Jegong1 : World → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Josa1 : World → Entity → Prop
@@ -58,6 +54,11 @@ opaque Poham1 : World → Entity → Prop
 opaque Haengjeongcheong : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 
+opaque QSaeopsihaengseunginil : Quantity.Value → World → Entity → Prop
+opaque QSurip : Quantity.Value → World → Entity → Prop
+opaque QEttareun : Quantity.Value → World → Entity → Prop
+opaque QJijeonggosi : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeokdalseong : World → Entity → Prop
 
 opaque Daetongryeong : World → Entity → Prop
@@ -72,11 +73,7 @@ def Daetongryeongryeongeurojeonghansigun.delegated : Delegated Unit :=
 
 opaque Gyehoek : World → Entity → Prop
 
-opaque Je5josurip : World → Entity → Prop
-
 opaque Jiyeok : World → Entity → Prop
-
-opaque Je17jojijeonggosi : World → Entity → Prop
 
 opaque Gunsajeongjeonhyeopjeong : World → Prop
 
@@ -346,8 +343,6 @@ opaque Saeopdaesangtojimyeonjeoksambunuiimaeip : World → Entity → Entity →
 
 opaque Tojisoyujadongui : World → Entity → Entity → Prop
 
-opaque Je12josaeopsihaengja : World → Entity → Prop
-
 opaque Saeopsihaenggyehoekpoham : World → Entity → Entity → Prop
 
 opaque Sihaengpilyo : World → Entity → Entity → Prop
@@ -433,8 +428,6 @@ opaque Gwangyesidojisa : World → Entity → Prop
 opaque Daetongryeongryeongjeongham : World → Entity → Prop
 def Daetongryeongryeongjeongham.delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "사업시행계획 고시 방법 및 지정ㆍ고시ㆍ해제 고시 방법, 지정ㆍ고시에 관한 구체적 사항" }
-
-opaque Je13josaeopsihaengseungin : World → Entity → Prop
 
 opaque Gukga : World → Entity → Prop
 
@@ -672,10 +665,10 @@ def Jeopgyeongjiyeok : World → Entity → Prop :=
   fun w x => ((Sigun w x) ∧ (Daetongryeongryeongeurojeonghansigun w x))
 
 def Jeopgyeongjiyeokbaljeonjonghapgyehoek : World → Entity → Prop :=
-  fun w x => ((Gyehoek w x) ∧ (Je5josurip w x))
+  fun w x => ((Gyehoek w x) ∧ (QSurip (.ref "L002038.A5") w x))
 
 def Jeopgyeongteukhwabaljeonjigu : World → Entity → Prop :=
-  fun w x => ((Jiyeok w x) ∧ (Je17jojijeonggosi w x))
+  fun w x => ((Jiyeok w x) ∧ (QJijeonggosi (.ref "L002038.A17") w x))
 
 def Tojideung : World → Entity → Prop :=
   fun w x => ((Toji w x) ∨ (Mulgeon w x) ∨ (Gwonri w x))
@@ -1272,7 +1265,7 @@ def A17.N3 : NormB (Entity) :=
   { src := "L002038.A17.P3"
     kind := .declaration
     subject := fun w i => (Jeopgyeongteukhwabaljeonjigu w i)
-    cond := fun w i => ((Jeopgyeongteukhwabaljeonjigu w i) ∧ ((∃ auto4 : Entity, ((Gosiil w auto4) ∧ (∃ auto5 : Entity, ((T5nyeon w auto5) ∧ (Gigangyeonggwa w auto4 auto5))))) ∨ (∃ auto6 : Entity, ((Je13josaeopsihaengseunginil w auto6) ∧ (∃ auto7 : Entity, ((T3nyeon w auto7) ∧ (Gigangyeonggwa w auto6 auto7)))))))
+    cond := fun w i => ((Jeopgyeongteukhwabaljeonjigu w i) ∧ ((∃ auto4 : Entity, ((Gosiil w auto4) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 5 })) ∧ (Gigangyeonggwa w auto4 auto5))))) ∨ (∃ auto6 : Entity, ((QSaeopsihaengseunginil (.ref "L002038.A13") w auto6) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 3 })) ∧ (Gigangyeonggwa w auto6 auto7)))))))
     act := fun w i => (∃ auto8 : Entity, ((Saeopsihaengseungin1 w auto8) ∧ (Hyoryeoksangsil w auto8 i))) }
 
 def A17.N5 : NormB (Entity × Entity × Entity) :=
@@ -1478,7 +1471,7 @@ def A31.N3 : NormB (Entity × Entity) :=
   { src := "L002038.A31.P2"
     kind := .constitutive
     subject := fun w (x, f) => (Saeopseungingwonja w x)
-    cond := fun w (x, f) => ((Gwataeryo w f) ∧ (Je1hangettareun w f))
+    cond := fun w (x, f) => ((Gwataeryo w f) ∧ (QEttareun (.ref "L002038.A31.P1") w f))
     act := fun w (x, f) => ((Bugwa w x f) ∧ (Jingsu w x f)) }
 
 def A14.P1 : Deeming :=

@@ -42,6 +42,9 @@ opaque «지원/1» : World → Entity → Prop
 opaque «지원수행» : World → Entity → Prop
 opaque «필요한경우» : World → Entity → Prop
 
+opaque «□기준충족» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+
 opaque «위기상황처함» : World → Entity → Prop
 
 opaque «도움필요» : World → Entity → Prop
@@ -125,8 +128,6 @@ opaque «체류» : World → Entity → Entity → Prop
 opaque «외국인대통령령자» : World → Entity → Prop
 def «외국인대통령령자».delegated : Delegated Unit :=
   { src := "L010111.A5_2", instrument := "대통령령", what := "국내에 체류하는 외국인 중 긴급지원대상자가 될 수 있는 사람의 범위" }
-
-opaque «제5조기준충족» : World → Entity → Entity → Prop
 
 opaque «관할» : World → Entity → Entity → Prop
 
@@ -404,8 +405,6 @@ opaque «생계유지목적» : World → Entity → Prop
 
 opaque «이법에따른지급» : World → Entity → Prop
 
-opaque «제13조제7항위반» : World → Entity → Prop
-
 --| 긴급복지지원법 · L010111.A2 · 정의 «위기상황»
 def «위기상황» : World → Entity → Prop :=
   fun w x => (∃ y : Entity, («사유» w y x))
@@ -536,7 +535,7 @@ def A5_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 외국인 (x 는 외국인)
     subject := fun w (x, y, c) => («외국인» w x)
     --| 조건: 국내 (x 는 대한민국 국내), 체류 (x 가 y(국내)에 체류하고 있음), 외국인대통령령자, 제5조기준충족 (x 가 제5조의 긴급지원대상자 요건에 해당함 (c 는 해당 사유))
-    cond := fun w (x, y, c) => ((«국내» w y) ∧ («체류» w x y) ∧ («외국인대통령령자» w x) ∧ («제5조기준충족» w x c))
+    cond := fun w (x, y, c) => ((«국내» w y) ∧ («체류» w x y) ∧ («외국인대통령령자» w x) ∧ («□기준충족» (.ref "L010111.A5") w x c))
     --| 행위: 긴급지원대상자 (x 는 긴급지원대상자)
     act := fun w (x, y, c) => («긴급지원대상자» w x) }
 
@@ -1132,9 +1131,9 @@ def A18.N3 : NormB (Entity × Entity × Entity) :=
 def A19 : SanctionB :=
   { src := "L010111", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 제13조제7항위반 (x 는 제13조제7항을 위반한 사람)
-    subject := fun w x => («제13조제7항위반» w x)
+    subject := fun w x => («□위반» (.ref "L010111.A13.P7") w x)
     --| 부과 요건: 제13조제7항위반 (x 는 제13조제7항을 위반한 사람)
-    trigger := fun w x => («제13조제7항위반» w x)
+    trigger := fun w x => («□위반» (.ref "L010111.A13.P7") w x)
     capOk := fun w x m => (True → m ≤ 30000000)
     violates := [] }
 

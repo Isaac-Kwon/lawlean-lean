@@ -1,0 +1,55 @@
+{
+ "counts": {
+  "ordinal": 3,
+  "typed": 1,
+  "typed_age": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1등급기준",
+   "owner": "A6.N3",
+   "src": "L010176.A6.P3.I1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "2등급기준",
+   "owner": "A6.N4",
+   "src": "L010176.A6.P3.I2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "3등급기준",
+   "owner": "A6.N5",
+   "src": "L010176.A6.P3.I3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "60세초과",
+   "owner": "A9.N1",
+   "src": "L010176.A9.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 60
+     }
+    }
+   ]
+  }
+ ]
+}

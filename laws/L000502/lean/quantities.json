@@ -1,0 +1,31 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "다음회계연도3월31일까지",
+   "owner": "A12.N1",
+   "src": "L000502.A12.P1",
+   "status": "typed",
+   "stem": "다음회계연도□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 31,
+      "month": 3,
+      "t": "day"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -82,10 +82,6 @@ opaque «재원» : World → Entity → Prop
 opaque «저수/1» : World → Entity → Prop
 opaque «정하거나승인» : World → Entity → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제13조제3항에따른관계행정기관장» : World → Entity → Prop
-opaque «제1항해당자» : World → Entity → Prop
-opaque «제4조의2적용» : World → Entity → Prop
-opaque «제4조적용» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출된» : World → Entity → Prop
 opaque «조성됨» : World → Entity → Prop
@@ -106,6 +102,11 @@ opaque «포함» : World → Entity → Entity → Prop
 opaque «필요» : World → Entity → Entity → Prop
 opaque «허가받은자로부터징수가능» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□에따른관계행정기관장» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□해당자» : Quantity.Value → World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -917,8 +918,6 @@ opaque «보조가능» : World → Entity → Entity → Prop
 
 opaque «댐건설사업비용» : World → Entity → Prop
 
-opaque «제8조위반» : World → Entity → Prop
-
 opaque «공공피해발생» : World → Entity → Prop
 
 opaque «치수장해발생» : World → Entity → Prop
@@ -994,7 +993,7 @@ def A3.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w i => True
     --| 행위: 건설자 (x 는 댐 i 를 건설하는 자), 심의거침 (x 는 전원개발사업추진위원회의 심의를 거친 댐), 발전용댐 (x 는 발전용 댐)
-    act := fun w i => (∀ i : Entity, (((∃ x : Entity, ((«건설자» w x i) ∧ («제1항해당자» w x))) ∨ ((«심의거침» w i) ∧ («발전용댐» w i))) → ((«제4조적용» w i) ∧ («제4조의2적용» w i)))) }
+    act := fun w i => (∀ i : Entity, (((∃ x : Entity, ((«건설자» w x i) ∧ («□해당자» (.ref "L001981.A3.P1") w x))) ∨ ((«심의거침» w i) ∧ («발전용댐» w i))) → ((«□적용» (.ref "L001981.A4") w i) ∧ («□적용» (.ref "L001981.A4_2") w i)))) }
 
 --| 댐건설ㆍ관리 및 주변지역지원 등에 관한 법률 · L001981.A5.P1 · 규범 N1 (declaration)
 --| 단서 예외 주체는 시ㆍ도지사 또는 시장ㆍ군수 y
@@ -1336,7 +1335,7 @@ def A13_2.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L001981.A13_2.P2"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, y, k) => («제13조제3항에따른관계행정기관장» w x)
+    subject := fun w (x, y, k) => («□에따른관계행정기관장» (.ref "L001981.A13.P3") w x)
     --| 조건: 일괄협의회 (x 는 해당 관계 행정기관 모두로 구성된 일괄협의회), 구성기관 (y 는 일괄협의회를 구성하는 관계 행정기관), 공무원 (x 는 공무원), 소속 (y 는 기관 x 에 소속된 공무원)
     cond := fun w (x, y, k) => ((«일괄협의회» w k) ∧ («구성기관» w k x) ∧ («공무원» w y) ∧ («소속» w y x))
     --| 행위: 참석 (e 는 공무원 y 를 일괄협의회에 참석하게 하는 행위)
@@ -2485,9 +2484,10 @@ def A49 : SanctionB :=
     --| 주체: 댐수탁관리자 (x 는 댐수탁관리자)
     subject := fun w x => (∃ d : Entity, ((«댐수탁관리자» w d) ∧ («임직원» w x d)))
     --| 부과 요건: 제8조위반 (x 가 제8조(방류 시 위해방지 조치 의무)를 위반한 것), 공공피해발생 (x 의 위반으로 공공의 피해가 발생한 것), 치수장해발생 (x 의 위반으로 치수(治水)에 장해가 일어난 것)
-    trigger := fun w x => (∃ i : Entity, ((«제8조위반» w x) ∧ («공공피해발생» w x) ∧ («치수장해발생» w x)))
+    trigger := fun w x => (∃ i : Entity, ((«□위반» (.ref "L001981.A8") w x) ∧ («공공피해발생» w x) ∧ («치수장해발생» w x)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 댐건설ㆍ관리 및 주변지역지원 등에 관한 법률 · L001981.A52 · 형벌 (필수, 법원)
 def A52.P1 : SanctionB :=

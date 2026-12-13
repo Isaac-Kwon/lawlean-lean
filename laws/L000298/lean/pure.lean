@@ -23,6 +23,8 @@ opaque Teukbyeolhoegyegijunyeondo : World → Entity → Prop
 opaque Teukbyeolhoegyesamu : World → Entity → Prop
 opaque Hoegyegwangyejikwonimmyeong1 : World → Entity → Prop
 
+opaque QButeoQSaeopgwanryeonyeongugaebalbudaesaeop : Quantity.Value → Quantity.Value → World → Entity → Prop
+
 opaque Teukbyeolhoegyeseolchi : World → Entity → Entity → Prop
 
 opaque Haja : World → Entity → Entity → Prop
@@ -36,8 +38,6 @@ opaque Eneojijeolyakmitsinjaesaengeneojisaeop : World → Entity → Prop
 opaque Gaseuanjeongwanrimityutonggaeseonsaeop : World → Entity → Prop
 
 opaque Eneojibokjisaeop : World → Entity → Prop
-
-opaque Je1hobuteoje5hosaeopgwanryeonyeongugaebalbudaesaeop : World → Entity → Prop
 
 opaque Eneojimitjawonsaeopteukbyeolhoegye : World → Entity → Prop
 
@@ -178,7 +178,7 @@ opaque Bogoseoryumyeongryeong : World → Entity → Entity → Entity → Prop
 opaque Gamdokgongmuwon : World → Entity → Entity → Entity → Prop
 
 def Eneojimitjawongwanryeonsaeop : World → Entity → Prop :=
-  fun w x => ((Eneojimitjihajawongaebaldeungsaeop w x) ∨ (Eneojimitjawonsaneopgujojojeongsaeop w x) ∨ (Eneojijeolyakmitsinjaesaengeneojisaeop w x) ∨ (Gaseuanjeongwanrimityutonggaeseonsaeop w x) ∨ (Eneojibokjisaeop w x) ∨ (Je1hobuteoje5hosaeopgwanryeonyeongugaebalbudaesaeop w x))
+  fun w x => ((Eneojimitjihajawongaebaldeungsaeop w x) ∨ (Eneojimitjawonsaneopgujojojeongsaeop w x) ∨ (Eneojijeolyakmitsinjaesaengeneojisaeop w x) ∨ (Gaseuanjeongwanrimityutonggaeseonsaeop w x) ∨ (Eneojibokjisaeop w x) ∨ (QButeoQSaeopgwanryeonyeongugaebalbudaesaeop (.ref "L000298.A2.I1") (.ref "L000298.A2.I5") w x))
 
 def A1.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000298.A1"

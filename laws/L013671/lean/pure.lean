@@ -44,6 +44,8 @@ opaque Hyeopui : World → Entity → Prop
 opaque Hyeopjo : World → Entity → Entity → Prop
 opaque Hyoyuljeok : World → Entity → Prop
 
+opaque DaeumyeondoQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Sichaekgibonsahang : World → Entity → Prop
 
 opaque Hapbyeong : World → Entity → Prop
@@ -52,8 +54,6 @@ opaque Gieop : World → Entity → Prop
 
 opaque Sogieop : World → Entity → Prop
 
-opaque Sangsigeunroja10myeongmiman : World → Entity → Prop
-
 opaque Eopjonggijunchungjok : World → Entity → Prop
 def Eopjonggijunchungjok.delegated : Delegated Unit :=
   { src := "L013671.A2.P1.I2", instrument := "대통령령", what := "업종별 상시 근로자 수 등의 기준" }
@@ -61,8 +61,6 @@ def Eopjonggijunchungjok.delegated : Delegated Unit :=
 opaque Bihaedangjeonhwan : World → Entity → Entity → Prop
 
 opaque Sayubalsaengyeondo : World → Entity → Entity → Prop
-
-opaque Daeumyeondo3nyeongan : World → Entity → Entity → Prop
 
 opaque Hapbyeongsayu : World → Entity → Prop
 
@@ -1002,7 +1000,7 @@ def A38.P1 : SanctionB :=
 
 def A2.P2 : Deeming :=
   { src := "L013671.A2.P2"
-    who := fun w x => (∃ y : Entity, (∃ e : Entity, ((Bihaedangjeonhwan w e x) ∧ (Sayubalsaengyeondo w e y) ∧ (Daeumyeondo3nyeongan w e y) ∧ ¬ ((Hapbyeongsayu w x) ∨ (Geubaksayu w x)))))
+    who := fun w x => (∃ y : Entity, (∃ e : Entity, ((Bihaedangjeonhwan w e x) ∧ (Sayubalsaengyeondo w e y) ∧ (DaeumyeondoQ (.period { years := 3 }) w e y) ∧ ¬ ((Hapbyeongsayu w x) ∨ (Geubaksayu w x)))))
     scopeUids := ["L013671.A2"] }
 
 def A36_2 : Deeming :=

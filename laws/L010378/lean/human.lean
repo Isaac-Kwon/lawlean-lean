@@ -30,6 +30,8 @@ opaque «집행법원» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «회수이자/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□서류» : Quantity.Value → World → Entity → Prop
+
 opaque «목적달성» : World → Entity → Prop
 
 opaque «점유» : World → Entity → Entity → Prop
@@ -286,9 +288,6 @@ opaque «서류작성» : World → Entity → Entity → Prop
 opaque «서류제출» : World → Entity → Entity → Prop
 
 opaque «거짓» : World → Entity → Prop
-
---| 부도공공건설임대주택 임차인 보호를 위한 특별법 · L010378.A6.P2 · 정의 «제6조2항서류»
-opaque «제6조2항서류» : World → Entity → Prop
 
 --| 부도공공건설임대주택 임차인 보호를 위한 특별법 · L010378.A3 · 정의 «부도임대주택»
 def «부도임대주택» : World → Entity → Prop :=
@@ -668,9 +667,10 @@ def A17 : SanctionB :=
     --| 주체: 임대사업자 (x 는 임대사업자다)
     subject := fun w x => (∃ b : Entity, ((«임대사업자» w b) ∧ Sym.«행위자» w b x))
     --| 부과 요건: 서류작성 (x 가 서류 i 를 작성함), 거짓 (사건 e 의 내용이 거짓임), 제6조2항서류 (제6조제2항 각 호에 규정된 서류), 서류제출 (x 가 서류 i 를 제출함)
-    trigger := fun w x => (∃ e i : Entity, ((«서류작성» w x i) ∧ («거짓» w e) ∧ («제6조2항서류» w i) ∧ («서류제출» w x i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
+    trigger := fun w x => (∃ e i : Entity, ((«서류작성» w x i) ∧ («거짓» w e) ∧ («□서류» (.ref "L010378.A6.P2") w i) ∧ («서류제출» w x i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 부도공공건설임대주택 임차인 보호를 위한 특별법 · L010378 · 간주 «우선매수권양도»
 def A12.N1_2 : Deeming :=

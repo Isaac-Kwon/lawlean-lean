@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000058
 open Lawlean Lawlean.Sym
 
-opaque «10년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «개정/1» : World → Entity → Prop
 opaque «거짓부정지정/1» : World → Entity → Prop
 opaque «국민의해양안전의식» : World → Entity → Prop
@@ -650,9 +648,9 @@ def A7.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 기본계획 (x 는 해사안전 증진을 위한 국가해사안전기본계획(이하 기본계획)), 수립 (e 는 개체 y 를 수립하는 행위 (y 는 기본계획 또는 그 중 항행환경개선 계획))
     cond := fun w (x, i, k, a) => ((«기본계획» w i) ∧ («수립/1» w i))
     --| 행위: 수립 (e 는 개체 y 를 수립하는 행위 (y 는 기본계획 또는 그 중 항행환경개선 계획))
-    act := fun w (x, i, k, a) => (∃ e : Entity, ((«수립» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto6 : Entity, ((«5년» w auto6) ∧ («기한» w e auto6)))))
+    act := fun w (x, i, k, a) => (∃ e : Entity, ((«수립» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 5 })) ∧ («기한» w e auto6)))))
     --| 면제: 항행환경계획 (x 는 기본계획 중 항행환경개선에 관한 계획)
-    exempt := fun w (x, i, k, a) => ((«항행환경계획» w i) ∧ (∃ auto7 : Entity, ((«10년» w auto7) ∧ («기한» w i auto7)))) }
+    exempt := fun w (x, i, k, a) => ((«항행환경계획» w i) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 10 })) ∧ («기한» w i auto7)))) }
 
 --| 해사안전기본법 · L000058.A7.P2 · 규범 N2 (obligation)
 def A7.N2 : NormB (Entity × Entity × Entity × Entity) :=

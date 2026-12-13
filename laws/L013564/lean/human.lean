@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013564
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «감사결과보고요구/1» : World → Entity → Prop
 opaque «건축허가신청» : World → Entity → Prop
@@ -118,8 +117,6 @@ opaque «행위» : World → Entity → Prop
 opaque «결격사유» : World → Entity → Prop
 
 opaque «공무원결격» : World → Entity → Prop
-
-opaque «해임3년경과전» : World → Entity → Prop
 
 opaque «임명당시결격» : World → Entity → Prop
 
@@ -601,7 +598,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 임기 (임기 e 는 임원 x 의 임기다)
-    act := fun w (x, e) => ((«임기» w e x) ∧ (∃ auto7 : Entity, ((«3년» w auto7) ∧ («기간» w e auto7)))) }
+    act := fun w (x, e) => ((«임기» w e x) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 3 })) ∧ («기간» w e auto7)))) }
 
 --| 국립항공박물관법 · L013564.A7.P1 · 규범 N2 (permission)
 --| 1년 단위로 연임할 수 있음 (단위 1년)
@@ -1122,7 +1119,8 @@ def A25.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ n : Entity, (Sym.NormB.violatedBy A21.N1 w (x, n)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 국립항공박물관법 · L013564.A23 · 간주 «공무원»
 def A23 : Deeming :=

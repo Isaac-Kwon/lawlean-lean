@@ -1,20 +1,36 @@
 {
  "entries": [
   {
-   "ident": "T10nyeon",
-   "term": "<<10년>>"
+   "ident": "QGaengsinhanjeong",
+   "term": "<<□갱신한정>>"
   },
   {
-   "ident": "T1wol31il",
-   "term": "<<1월31일>>"
+   "ident": "QGigye",
+   "term": "<<□기계>>"
   },
   {
-   "ident": "T1hoegaengsinhanjeong",
-   "term": "<<1회갱신한정>>"
+   "ident": "QSahang",
+   "term": "<<□사항>>"
   },
   {
-   "ident": "T3nyeoninae",
-   "term": "<<3년이내>>"
+   "ident": "QEttaragyeongjaeng",
+   "term": "<<□에따라경쟁>>"
+  },
+  {
+   "ident": "QJaesan",
+   "term": "<<□재산>>"
+  },
+  {
+   "ident": "QJeonsijeom",
+   "term": "<<□전시점>>"
+  },
+  {
+   "ident": "QJochi",
+   "term": "<<□조치>>"
+  },
+  {
+   "ident": "QJochidaesang",
+   "term": "<<□조치대상>>"
   },
   {
    "ident": "Gagyeokpyeonggahoegyecheori",
@@ -757,12 +773,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan10nyeoninae",
-   "term": "<<기간10년이내>>"
-  },
-  {
-   "ident": "Gigan6gaewolisang",
-   "term": "<<기간6개월이상>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigwan",
@@ -917,16 +929,8 @@
    "term": "<<다음연도>>"
   },
   {
-   "ident": "Daeumyeondo2wolmalil",
-   "term": "<<다음연도2월말일>>"
-  },
-  {
-   "ident": "Daeumyeondo4wol10il",
-   "term": "<<다음연도4월10일>>"
-  },
-  {
-   "ident": "Daeumyeondo5wol31il",
-   "term": "<<다음연도5월31일>>"
+   "ident": "DaeumyeondoQ",
+   "term": "<<다음연도□>>"
   },
   {
    "ident": "Daeumyeondogyehoek",
@@ -961,8 +965,8 @@
    "term": "<<대부기간만료>>"
   },
   {
-   "ident": "Daebugiganmanryojeon1gaewol",
-   "term": "<<대부기간만료전1개월>>"
+   "ident": "DaebugiganmanryojeonQ",
+   "term": "<<대부기간만료전□>>"
   },
   {
    "ident": "Daebugiganjongryo",
@@ -1217,8 +1221,8 @@
    "term": "<<등기촉탁>>"
   },
   {
-   "ident": "Deunggihu10nyeon",
-   "term": "<<등기후10년>>"
+   "ident": "DeunggihuQ",
+   "term": "<<등기후□>>"
   },
   {
    "ident": "Deungroksincheong",
@@ -1269,12 +1273,8 @@
    "term": "<<매년>>"
   },
   {
-   "ident": "Maenyeon4wol30ilkkaji",
-   "term": "<<매년4월30일까지>>"
-  },
-  {
-   "ident": "Maenyeon6wol30ilkkaji",
-   "term": "<<매년6월30일까지>>"
+   "ident": "MaenyeonQ",
+   "term": "<<매년□>>"
   },
   {
    "ident": "Maesugagyeokgyeoljeong",
@@ -1737,6 +1737,10 @@
    "term": "<<사용료>>"
   },
   {
+   "ident": "SayongryoQQJeokyong",
+   "term": "<<사용료□□적용>>"
+  },
+  {
    "ident": "Sayongryodaeburyogammyeon",
    "term": "<<사용료대부료감면>>"
   },
@@ -1771,10 +1775,6 @@
   {
    "ident": "Sayongryoyoyulsanchul",
    "term": "<<사용료요율산출>>"
-  },
-  {
-   "ident": "Sayongryoje33jo47jojeokyong",
-   "term": "<<사용료제33조47조적용>>"
   },
   {
    "ident": "Sayongryojojeong",
@@ -2457,8 +2457,8 @@
    "term": "<<용도폐지요구>>"
   },
   {
-   "ident": "Yongdopyejihu1gaewolinae",
-   "term": "<<용도폐지후1개월이내>>"
+   "ident": "YongdopyejihuQ",
+   "term": "<<용도폐지후□>>"
   },
   {
    "ident": "Useonsayongyeyak",
@@ -3097,76 +3097,12 @@
    "term": "<<정함없음>>"
   },
   {
-   "ident": "Je1hang3hogigye",
-   "term": "<<제1항3호기계>>"
-  },
-  {
-   "ident": "Je1hangbyeonsangchaekim",
-   "term": "<<제1항변상책임>>"
-  },
-  {
-   "ident": "Je1hangsinyongkadeunapbu",
-   "term": "<<제1항신용카드납부>>"
-  },
-  {
-   "ident": "Je1hangettaragyeongjaeng",
-   "term": "<<제1항에따라경쟁>>"
-  },
-  {
-   "ident": "Je1hangjochi",
-   "term": "<<제1항조치>>"
-  },
-  {
-   "ident": "Je1hangjochidaesang",
-   "term": "<<제1항조치대상>>"
-  },
-  {
-   "ident": "Je34joje1hangsahang",
-   "term": "<<제34조제1항사항>>"
-  },
-  {
    "ident": "Je35jo2hangdaetongryeongryeongjaesan",
    "term": "<<제35조2항대통령령재산>>"
   },
   {
    "ident": "Je3hoyangyeo",
    "term": "<<제3호양여>>"
-  },
-  {
-   "ident": "Je47joje1hangsahang",
-   "term": "<<제47조제1항사항>>"
-  },
-  {
-   "ident": "Je5joje1hangje2hojaesan",
-   "term": "<<제5조제1항제2호재산>>"
-  },
-  {
-   "ident": "Je68jo",
-   "term": "<<제68조>>"
-  },
-  {
-   "ident": "Je68jo1",
-   "term": "<<제68조/1>>"
-  },
-  {
-   "ident": "Je69jo",
-   "term": "<<제69조>>"
-  },
-  {
-   "ident": "Je69jo1",
-   "term": "<<제69조/1>>"
-  },
-  {
-   "ident": "Je70jo",
-   "term": "<<제70조>>"
-  },
-  {
-   "ident": "Je70jo1",
-   "term": "<<제70조/1>>"
-  },
-  {
-   "ident": "Je80jo",
-   "term": "<<제80조>>"
   },
   {
    "ident": "Jeoe",
@@ -3917,8 +3853,8 @@
    "term": "<<합병>>"
   },
   {
-   "ident": "Haedangyeondo1wol31ilkkaji",
-   "term": "<<해당연도1월31일까지>>"
+   "ident": "HaedangyeondoQ",
+   "term": "<<해당연도□>>"
   },
   {
    "ident": "Haesan",
@@ -4081,8 +4017,8 @@
    "term": "<<회계연도>>"
   },
   {
-   "ident": "Hoegyeyeondogaesi120iljeonkkaji",
-   "term": "<<회계연도개시120일전까지>>"
+   "ident": "HoegyeyeondogaesiQJeonkkaji",
+   "term": "<<회계연도개시□전까지>>"
   },
   {
    "ident": "Hoesa",

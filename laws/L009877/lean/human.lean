@@ -46,6 +46,8 @@ opaque «협의/1» : World → Entity → Prop
 opaque «호선/1» : World → Entity → Prop
 opaque «회의개최/1» : World → Entity → Prop
 
+opaque «□정책» : Quantity.Value → World → Entity → Prop
+
 opaque «국어사용촉진» : World → Entity → Prop
 
 opaque «국어기반마련» : World → Entity → Prop
@@ -294,8 +296,6 @@ opaque «소관전문용어» : World → Entity → Entity → Prop
 
 opaque «회의개최» : World → Entity → Entity → Prop
 
-opaque «연1회이상» : World → Entity → Prop
-
 opaque «필요사항» : World → Entity → Entity → Prop
 
 opaque «표준화절차» : World → Entity → Prop
@@ -425,8 +425,6 @@ opaque «협의기구» : World → Entity → Prop
 opaque «협의기구운영사항» : World → Entity → Prop
 def «협의기구운영사항».delegated : Delegated Unit :=
   { src := "L009877.A22.P3", instrument := "대통령령", what := "협의기구의 구성과 운영에 필요한 사항" }
-
-opaque «제1항정책» : World → Entity → Prop
 
 opaque «검정» : World → Entity → Entity → Prop
 
@@ -1106,7 +1104,7 @@ def A17.N3 : NormB (Entity × Entity) :=
     --| 조건: 소관전문용어 (개체 c 는 기관 x 의 소관 분야 전문용어)
     cond := fun w (h, e) => (∃ c : Entity, («소관전문용어» w c h))
     --| 행위: 회의개최 (행위자 x 가 회의 e 를 개최함), 연1회이상 (회의 e 가 연 1회 이상 개최되는 빈도 요건), 심의 (e 는 심의 사건)
-    act := fun w (h, e) => (∃ e : Entity, ((«회의개최/1» w e) ∧ Sym.«행위자» w e h ∧ («연1회이상» w e) ∧ (∃ c2 : Entity, («심의/2» w e c2)))) }
+    act := fun w (h, e) => (∃ e : Entity, ((«회의개최/1» w e) ∧ Sym.«행위자» w e h ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))) ∧ (∃ c2 : Entity, («심의/2» w e c2)))) }
 
 --| 국어기본법 · L009877.A18 · 규범 N1 (obligation)
 --| 검정·인정 경우에 한해 준수 의무가 걸린다
@@ -1372,7 +1370,7 @@ def A22.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기관 (x 는 국가·지방자치단체 등의 기관), 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, g, c) => ((«기관» w x) ∧ ((«국가» w x) ∨ («지방자치단체» w x)))
     --| 조건: 제1항정책 (제1항에 따른 정책 c), 효율적추진 (정책 c 를 효율적으로 추진하기 위한 목적 관계), 중앙행정기관 (x 는 중앙행정기관)
-    cond := fun w (x, g, c) => ((«제1항정책» w c) ∧ (Sym.evaluative2 "효율적으로 추진하기 위하여" "L009877.A22.P2" w x c) ∧ («중앙행정기관» w x))
+    cond := fun w (x, g, c) => ((«□정책» (.ref "L009877.A22.P1") w c) ∧ (Sym.evaluative2 "효율적으로 추진하기 위하여" "L009877.A22.P2" w x c) ∧ («중앙행정기관» w x))
     --| 행위: 구성운영 (e 는 협의회 x 를 구성하여 운영하는 사건), 협의기구 (x 는 관계 중앙행정기관 간의 협의기구)
     act := fun w (x, g, c) => (∃ e : Entity, ((«구성운영» w e x) ∧ Sym.«대상» w e g ∧ («협의기구» w g))) }
 

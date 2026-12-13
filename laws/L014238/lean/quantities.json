@@ -1,0 +1,62 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항승인받음",
+   "owner": "A12.N3",
+   "src": "L014238.A12.P3",
+   "status": "typed",
+   "stem": "□승인받음",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014238.A12.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "임대기간20년이내",
+   "owner": "A21.N3",
+   "src": "L014238.A21.P3",
+   "status": "typed",
+   "stem": "임대기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 20
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항지정기관",
+   "owner": "A38.N1",
+   "src": "L014238.A38.P1",
+   "status": "typed",
+   "stem": "□지정기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014238.A38.P1"
+    }
+   ]
+  }
+ ]
+}

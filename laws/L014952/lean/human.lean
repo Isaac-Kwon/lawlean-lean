@@ -22,7 +22,6 @@ opaque «규정» : World → Entity → Prop
 opaque «기본계획수립/3» : World → Entity → Entity → Entity → Prop
 opaque «농림어업인» : World → Entity → Prop
 opaque «농어업인» : World → Entity → Prop
-opaque «농어업재해대책법제4조적용» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «대규모재해복구사업» : World → Entity → Prop
 opaque «대부/2» : World → Entity → Entity → Prop
@@ -146,6 +145,10 @@ opaque «협의/1» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 opaque «효율적준공검사필요» : World → Entity → Prop
 opaque «희생자추모목적» : World → Entity → Prop
+
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+
+opaque «형법제129조등적용» : World → Entity → Prop
 
 opaque «초대형산불피해구제목적» : World → Entity → Prop
 
@@ -1145,8 +1148,6 @@ opaque «피해지원» : World → Entity → Entity → Prop
 
 opaque «위원회위원» : World → Entity → Prop
 
-opaque «형법제129조등적용» : World → Entity → Prop
-
 --| 경북ㆍ경남ㆍ울산 초대형산불 피해구제 및 지원 등을 위한 특별법 · L014952.A2.I6 · 정의 «임시주거시설»
 def «임시주거시설» : World → Entity → Entity → Prop :=
   fun w s x => ((«시설» w s) ∧ («주거제공» w s x) ∧ («대통령령숙박시설» w s))
@@ -1576,7 +1577,7 @@ def A17.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가등 (x 는 국가등 (국가, 지방자치단체 등))
     subject := fun w (x, i, e) => («국가등» w x)
     --| 조건: 피해지역 (x 는 피해지역)
-    cond := fun w (x, i, e) => ((«피해지역» w i) ∧ («농어업인» w i) ∧ ¬ («농어업재해대책법제4조적용» w i))
+    cond := fun w (x, i, e) => ((«피해지역» w i) ∧ («농어업인» w i) ∧ ¬ («□적용» (.ref "L000446.A4") w i))
     --| 행위: 재해복구비지원확대 (x 가 사건 e 로 피해지역 농어업인에 대한 재해복구비 지원 대상과 범위를 확대한다)
     act := fun w (x, i, e) => (∃ e : Entity, ((«재해복구비지원확대/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 

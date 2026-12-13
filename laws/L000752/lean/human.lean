@@ -7,21 +7,21 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000752
 open Lawlean Lawlean.Sym
 
-opaque «20년» : World → Entity → Prop
-opaque «50년» : World → Entity → Prop
 opaque «경비충당목적» : World → Entity → Entity → Prop
 opaque «매입» : World → Entity → Entity → Prop
 opaque «분할납부/3» : World → Entity → Entity → Entity → Prop
 opaque «요청받음/1» : World → Entity → Prop
 opaque «이법» : World → Entity → Prop
 opaque «장» : World → Entity → Entity → Prop
-opaque «제1항부터제5항까지» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «지방자치단체의» : World → Entity → Prop
 opaque «축조/3» : World → Entity → Entity → Entity → Prop
 opaque «출연금지급/1» : World → Entity → Prop
 opaque «출연금지급/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «회계검사받다» : World → Entity → Entity → Prop
+
+opaque «□부터□까지» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
 
 opaque «목적규정» : World → Entity → Entity → Prop
 
@@ -219,10 +219,6 @@ opaque «징역» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
 
-opaque «제7조위반» : World → Entity → Prop
-
-opaque «제7조위반벌칙» : World → Entity → Prop
-
 --| 특정연구기관 육성법 · L000752.A2 · 정의 «특정연구기관»
 def «특정연구기관» : World → Entity → Prop :=
   fun w x => ((«연구기관» w x) ∧ ((«특별법설립연구기관» w x) ∨ («재단법인연구기관» w x)) ∧ («지정» w x))
@@ -299,7 +295,7 @@ def A4.N3 : NormB (Entity × Entity) :=
     --| 조건: 국유재산 (c 는 국유재산), 공유재산 (c 는 공유재산)
     cond := fun w (x, c) => ((«국유재산» w c) ∨ («공유재산» w c))
     --| 행위: 기간이내 (기간 c 가 기한 y 이내), 사용허가대부 (사건 e 로 개체 c 에 대한 사용허가 또는 대부)
-    act := fun w (x, c) => (∃ e : Entity, ((∃ auto1 : Entity, ((«20년» w auto1) ∧ («기간이내» w c auto1))) ∧ («사용허가대부» w e c))) }
+    act := fun w (x, c) => (∃ e : Entity, ((∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 20 })) ∧ («기간이내» w c auto1))) ∧ («사용허가대부» w e c))) }
 
 --| 특정연구기관 육성법 · L000752.A4.P3 · 규범 N4 (permission)
 --| 병렬 1/2
@@ -309,7 +305,7 @@ def A4.N4 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, c) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 기간이내 (기간 c 가 기한 y 이내)
-    cond := fun w (x, c) => (∃ auto2 : Entity, ((«20년» w auto2) ∧ («기간이내» w c auto2)))
+    cond := fun w (x, c) => (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 20 })) ∧ («기간이내» w c auto2)))
     --| 행위: 갱신 (c 를 갱신)
     act := fun w (x, c) => («갱신» w c) }
 
@@ -323,7 +319,7 @@ def A4.N5 : NormB (Entity × Entity) :=
     --| 조건: 갱신 (c 를 갱신)
     cond := fun w (x, c) => («갱신» w c)
     --| 행위: 초과 (기간 c 가 기한 y 를 초과)
-    act := fun w (x, c) => ¬ (∃ auto3 : Entity, ((«20년» w auto3) ∧ («초과» w c auto3))) }
+    act := fun w (x, c) => ¬ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 20 })) ∧ («초과» w c auto3))) }
 
 --| 특정연구기관 육성법 · L000752.A4.P4 · 규범 N6 (permission)
 --| 「공유재산 및 물품 관리법」 제13조 배제; 기간 종료 시 토지 매입 조건
@@ -347,7 +343,7 @@ def A4.N7 : NormB (Entity × Entity) :=
     --| 조건: 축조 (사건 e 로 개체 c 를 토지 y 위에 축조)
     cond := fun w (x, c) => (∃ e y : Entity, («축조/3» w e y c))
     --| 행위: 갱신 (c 를 갱신), 기간이내 (기간 c 가 기한 y 이내)
-    act := fun w (x, c) => ((«갱신» w c) ∧ (∃ auto4 : Entity, ((«50년» w auto4) ∧ («기간이내» w c auto4)))) }
+    act := fun w (x, c) => ((«갱신» w c) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 50 })) ∧ («기간이내» w c auto4)))) }
 
 --| 특정연구기관 육성법 · L000752.A4.P5 · 규범 N8 (permission)
 --| 「공유재산 및 물품 관리법」 제37조 배제
@@ -359,7 +355,7 @@ def A4.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 특정연구기관 (x 는 이 법에 따라 정부의 보호·육성을 받을 수 있는 연구기관으로, 특별법에 따라 설립된 연구기관이거나 재단법인인 연구기관으로서 대통령령으로 지정된 연구기관이다)
     cond := fun w (x, y, c) => (∃ y : Entity, ((«특정연구기관» w y) ∧ («매입» w y c)))
     --| 행위: 분할납부 (사건 e 로 c 를 기간 y 에 걸쳐 분할납부)
-    act := fun w (x, y, c) => (∃ e : Entity, (∃ auto5 : Entity, ((«20년» w auto5) ∧ («분할납부/3» w e c auto5)))) }
+    act := fun w (x, y, c) => (∃ e : Entity, (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 20 })) ∧ («분할납부/3» w e c auto5)))) }
 
 --| 특정연구기관 육성법 · L000752.A4.P6 · 규범 N9 (declaration)
 --| 특별법 우선 선언
@@ -369,7 +365,7 @@ def A4.N9 : NormB (Entity) :=
     --| 주체: -
     subject := fun w c => True
     --| 조건: 저촉 (다른 법률 c 가 규정 y 에 저촉)
-    cond := fun w c => (∃ auto6 : Entity, ((«제1항부터제5항까지» w auto6) ∧ («저촉» w c auto6)))
+    cond := fun w c => (∃ auto6 : Entity, ((«□부터□까지» (.ref "L000752.A4.P1") (.ref "L000752.A4.P5") w auto6) ∧ («저촉» w c auto6)))
     --| 행위: -
     act := fun w c => True }
 
@@ -524,10 +520,11 @@ def A8_4.N1 : NormB (Entity × Entity × Entity) :=
 def A9 : SanctionB :=
   { src := "L000752.A9", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 제7조위반 (x 는 특정연구기관 육성법 제7조(비밀엄수의 의무)를 위반한 사람)
-    subject := fun w x => (∃ b : Entity, ((«사람» w b) ∧ («제7조위반» w b)))
+    subject := fun w x => (∃ b : Entity, ((«사람» w b) ∧ («□위반» (.ref "L000752.A7") w b)))
     --| 부과 요건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 제7조위반 (x 는 특정연구기관 육성법 제7조(비밀엄수의 의무)를 위반한 사람)
-    trigger := fun w x => (∃ b : Entity, ((«사람» w b) ∧ («제7조위반» w b)))
+    trigger := fun w x => (∃ b : Entity, ((«사람» w b) ∧ («□위반» (.ref "L000752.A7") w b)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 end Lawlean.Sym.L000752

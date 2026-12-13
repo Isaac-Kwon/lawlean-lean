@@ -20,7 +20,6 @@ opaque Gubunjijeong1 : World → Entity → Prop
 opaque Gukgamitjibangjachidanche : World → Entity → Prop
 opaque Guktogyotongbu : World → Entity → Prop
 opaque Geurinrimodelringsaeopjadeungrokhuimangja : World → Entity → Prop
-opaque Gigan5nyeon : World → Entity → Prop
 opaque Gijae : World → Entity → Prop
 opaque Gijunjeongham1 : World → Entity → Prop
 opaque Noksaekgeonchukmuljoseonggwanryeonsahang : World → Entity → Prop
@@ -72,7 +71,6 @@ opaque Jaejeongjiwon1 : World → Entity → Prop
 opaque Jeokyongjeoe : World → Entity → Entity → Prop
 opaque Jeolcha : World → Entity → Prop
 opaque Jeongham : World → Entity → Prop
-opaque Je1hangsaeop : World → Entity → Prop
 opaque Jejeong : World → Entity → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Jehan1 : World → Entity → Prop
@@ -91,6 +89,10 @@ opaque Tainmyeonguisayong2 : World → Entity → Entity → Prop
 opaque Tongbo2 : World → Entity → Entity → Prop
 opaque Heoyonggijun3 : World → Entity → Entity → Entity → Prop
 
+opaque QSaeop : Quantity.Value → World → Entity → Prop
+opaque GiganQ : Quantity.Value → World → Entity → Prop
+opaque JagyeokchwideukQ : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Geonchukmulonsilgaseubaechulryanggamchuk : World → Entity → Prop
@@ -105,13 +107,9 @@ opaque Noksaekgeonchukmuljoseongsahang : World → Entity → Prop
 def Noksaekgeonchukmuljoseongsahang.delegated : Delegated Unit :=
   { src := "L011557", instrument := "법률", what := "녹색건축물의 조성에 필요한 사항" }
 
-opaque Gihuwigidaeeungbeopjeong31jogeonchukmul : World → Entity → Prop
-
 opaque Geonchukhwaldong : World → Entity → Prop
 
 opaque Jeonhwanhwaldong : World → Entity → Prop
-
-opaque Jagyeokchwideuk31jo : World → Entity → Prop
 
 opaque Gibonwonchik : World → Entity → Prop
 
@@ -906,7 +904,7 @@ def Noksaekgeonchukmuljoseong : World → Entity → Prop :=
   fun w x => ((Geonchukhwaldong w x) ∨ (Jeonhwanhwaldong w x))
 
 def Geonchukmuleneojipyeonggasa : World → Entity → Prop :=
-  fun w x => ((Saram w x) ∧ (Jagyeokchwideuk31jo w x) ∧ (OT.evaluative "건축물의 건축·기계·전기·신재생 분야의 효율적인 에너지 관리를 위한 업무를 하는" "L011557.A2.I3" w x))
+  fun w x => ((Saram w x) ∧ (JagyeokchwideukQ (.ref "L011557.A31") w x) ∧ (OT.evaluative "건축물의 건축·기계·전기·신재생 분야의 효율적인 에너지 관리를 위한 업무를 하는" "L011557.A2.I3" w x))
 
 def Jeroeneojigeonchukmul : World → Entity → Prop :=
   fun w x => ((Noksaekgeonchukmul w x) ∧ (OT.evaluative "건축물에 필요한 에너지 부하를 최소화하고" "L011557.A2.I4" w x) ∧ (OT.evaluative "신에너지 및 재생에너지를 활용하여 에너지 소요량을 최소화하는" "L011557.A2.I4" w x))
@@ -1061,7 +1059,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, c) => (Sidojisa w x)
     cond := fun w (x, c) => (Gibongyehoekettareun w c x)
-    act := fun w (x, c) => (∃ c : Entity, ((Joseonggyehoek w c) ∧ (Surip w x c) ∧ (Gigan5nyeon w c))) }
+    act := fun w (x, c) => (∃ c : Entity, ((Joseonggyehoek w c) ∧ (Surip w x c) ∧ (GiganQ (.period { years := 5 }) w c))) }
 
 def A7.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L011557.A7.P2"
@@ -1843,7 +1841,7 @@ def A36.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L011557.A36.P2"
     kind := .power
     subject := fun w (x, e, y) => (Guktogyotongbujanggwan w x)
-    cond := fun w (x, e, y) => ((OT.evaluative "효율적으로 지원하기 위하여" "" w e) ∧ (Je1hangsaeop w e))
+    cond := fun w (x, e, y) => ((OT.evaluative "효율적으로 지원하기 위하여" "" w e) ∧ (QSaeop (.ref "L011557.A36.P1") w e))
     act := fun w (x, e, y) => (∃ e y : Entity, ((Witak w e y) ∧ Sym.Actor w e x ∧ (Gwanryeongigwandanche w y) ∧ (∃ auto26 : Entity, ((Saeop w auto26) ∧ Sym.Object w e auto26)))) }
 
 def A36.N3 : NormB (Entity × Entity × Entity) :=

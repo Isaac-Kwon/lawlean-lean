@@ -498,7 +498,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e) => (Gukbangbujanggwan w x)
     cond := fun w (x, e) => True
-    act := fun w (x, e) => (∃ e : Entity, ((Baljeongyehoek w e) ∧ Sym.Actor w e x ∧ (Suripsihaeng w e e) ∧ (Sym.evaluative2 "5년마다" "L011574.A6.P1" w e e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((Baljeongyehoek w e) ∧ Sym.Actor w e x ∧ (Suripsihaeng w e e) ∧ (Quantity.span .le ({ years := 5 }) w e e))) }
 
 def A6.N2 : NormB (Entity) :=
   { src := "L011574.A6.P2.I1"
@@ -540,7 +540,7 @@ def A6.N7 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e) => (Gukbangbujanggwan w x)
     cond := fun w (x, e) => (Baljeongyehoek w e)
-    act := fun w (x, e) => (∃ f : Entity, ((Sihaenggyehoek w f) ∧ Sym.Actor w f x ∧ (Suripsihaeng w f f) ∧ (Sym.evaluative2 "5년마다" "L011574.A6.P1" w f f))) }
+    act := fun w (x, e) => (∃ f : Entity, ((Sihaenggyehoek w f) ∧ Sym.Actor w f x ∧ (Suripsihaeng w f f) ∧ (Quantity.span .le ({ years := 5 }) w f f))) }
 
 def A6.N8 : NormB (Entity × Entity) :=
   { src := "L011574.A6.P5"

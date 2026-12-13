@@ -1,0 +1,30 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호부터제5호사업관련연구개발부대사업",
+   "owner": "def:에너지및자원관련사업",
+   "src": "L000298.A2",
+   "status": "typed",
+   "stem": "□부터□사업관련연구개발부대사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000298.A2.I1"
+    },
+    {
+     "t": "ref",
+     "uid": "L000298.A2.I5"
+    }
+   ]
+  }
+ ]
+}

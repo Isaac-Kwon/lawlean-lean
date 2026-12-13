@@ -5,6 +5,22 @@
    "term": "<<delegated_해양수산부령>>"
   },
   {
+   "ident": "QBonmun",
+   "term": "<<□본문>>"
+  },
+  {
+   "ident": "QSahang",
+   "term": "<<□사항>>"
+  },
+  {
+   "ident": "QSeonbaktujahoesa",
+   "term": "<<□선박투자회사>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
    "ident": "Gaip",
    "term": "<<가입>>"
   },
@@ -305,12 +321,16 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan2nyeonisang",
-   "term": "<<기간2년이상>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Giganyeonjang",
    "term": "<<기간연장>>"
+  },
+  {
+   "ident": "GiganyeonjangbeomwiQ",
+   "term": "<<기간연장범위□>>"
   },
   {
    "ident": "Gigwan",
@@ -467,10 +487,6 @@
   {
    "ident": "Ttareum",
    "term": "<<따름>>"
-  },
-  {
-   "ident": "Maenyeon1hoeisang",
-   "term": "<<매년1회이상>>"
   },
   {
    "ident": "Maemae",
@@ -755,10 +771,6 @@
   {
    "ident": "Recipient",
    "term": "<<상대방>>"
-  },
-  {
-   "ident": "Sangbeop290jo2ho",
-   "term": "<<상법290조2호>>"
   },
   {
    "ident": "Sangbeopjeokyong",
@@ -1405,8 +1417,8 @@
    "term": "<<인가신청/1>>"
   },
   {
-   "ident": "Ingailbuteo6gaewolgyeonggwa",
-   "term": "<<인가일부터6개월경과>>"
+   "ident": "IngailbuteoQGyeonggwa",
+   "term": "<<인가일부터□경과>>"
   },
   {
    "ident": "Ingachwiso",
@@ -1625,60 +1637,8 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je10jo",
-   "term": "<<제10조>>"
-  },
-  {
-   "ident": "Je15joje2hang",
-   "term": "<<제15조제2항>>"
-  },
-  {
-   "ident": "Je1hangseonbaktujahoesa",
-   "term": "<<제1항선박투자회사>>"
-  },
-  {
-   "ident": "Je1hangwitak",
-   "term": "<<제1항위탁>>"
-  },
-  {
-   "ident": "Je25joje2hang",
-   "term": "<<제25조제2항>>"
-  },
-  {
-   "ident": "Je26joje1hang",
-   "term": "<<제26조제1항>>"
-  },
-  {
-   "ident": "Je27joje1hang",
-   "term": "<<제27조제1항>>"
-  },
-  {
-   "ident": "Je28jobonmun",
-   "term": "<<제28조본문>>"
-  },
-  {
    "ident": "Je3jabogwanjasan",
    "term": "<<제3자보관자산>>"
-  },
-  {
-   "ident": "Je3joje3hang",
-   "term": "<<제3조제3항>>"
-  },
-  {
-   "ident": "Je40jojeokyong",
-   "term": "<<제40조적용>>"
-  },
-  {
-   "ident": "Je6jo",
-   "term": "<<제6조>>"
-  },
-  {
-   "ident": "Je7jo2hangjeokyong",
-   "term": "<<제7조2항적용>>"
-  },
-  {
-   "ident": "Je8joje1hangsahang",
-   "term": "<<제8조제1항사항>>"
   },
   {
    "ident": "Jechul",
@@ -1897,8 +1857,8 @@
    "term": "<<주총승인받음>>"
   },
   {
-   "ident": "Juchonghoeuiil4jujeon",
-   "term": "<<주총회의일4주전>>"
+   "ident": "JuchonghoeuiilQJeon",
+   "term": "<<주총회의일□전>>"
   },
   {
    "ident": "Junbigeum",
@@ -2245,8 +2205,8 @@
    "term": "<<허가거부사유>>"
   },
   {
-   "ident": "Heogagyeonggwa1nyeon",
-   "term": "<<허가경과1년>>"
+   "ident": "HeogagyeonggwaQ",
+   "term": "<<허가경과□>>"
   },
   {
    "ident": "Heogabateum",

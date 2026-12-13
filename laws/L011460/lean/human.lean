@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011460
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
-opaque «5천만원» : World → Entity → Prop
 opaque «가족/1» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «결정/2» : World → Entity → Entity → Prop
@@ -108,7 +106,6 @@ opaque «전역전신청» : World → Entity → Prop
 opaque «정보보호조치미이행» : World → Entity → Prop
 opaque «정보통신망이용/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제34조제2호해당실시기관» : World → Entity → Prop
 opaque «제3자제공/1» : World → Entity → Prop
 opaque «제공받음» : World → Entity → Entity → Prop
 opaque «제공이행» : World → Entity → Prop
@@ -148,6 +145,24 @@ opaque «현금지급» : World → Entity → Entity → Prop
 opaque «형사사법정보목적외사용/1» : World → Entity → Prop
 opaque «환수/3» : World → Entity → Entity → Entity → Prop
 opaque «훈련수강/1» : World → Entity → Prop
+
+opaque «□규정» : Quantity.Value → World → Entity → Prop
+opaque «□유죄» : Quantity.Value → World → Entity → Prop
+opaque «□의료기관» : Quantity.Value → World → Entity → Prop
+opaque «□이전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□절차적용» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□해당/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당실시기관» : Quantity.Value → World → Entity → Prop
+opaque «남성□» : Quantity.Value → World → Entity → Prop
+opaque «사립학교교직원□» : Quantity.Value → World → Entity → Prop
+opaque «여성□» : Quantity.Value → World → Entity → Prop
+
+opaque «제1호해당» : World → Entity → Prop
+
+opaque «제3호유죄» : World → Entity → Prop
+
+opaque «제4호유죄» : World → Entity → Prop
 
 opaque «복지향상» : World → Entity → Prop
 
@@ -220,8 +235,6 @@ opaque «심의의결» : World → Entity → Entity → Prop
 opaque «심의의결생략» : World → Entity → Entity → Prop
 
 opaque «다른법률지원대상» : World → Entity → Prop
-
-opaque «제4조절차적용» : World → Entity → Prop
 
 opaque «등록신청방법» : World → Prop
 def «등록신청방법».delegated : Delegated Unit :=
@@ -589,10 +602,6 @@ opaque «명의예금계좌개설» : World → Entity → Entity → Prop
 
 opaque «보상금과수당받을자» : World → Entity → Prop
 
-opaque «제12조3항1호해당» : World → Entity → Prop
-
-opaque «제12조3항3호해당» : World → Entity → Prop
-
 opaque «지급확정» : World → Entity → Entity → Prop
 
 opaque «사망일시금지급예» : World → Entity → Entity → Prop
@@ -639,15 +648,11 @@ opaque «재해사망군경» : World → Entity → Prop
 
 opaque «재해사망공무원» : World → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «자녀» : World → Entity → Entity → Prop
 
 opaque «미성년제매» : World → Entity → Prop
 
 opaque «취학» : World → Entity → Entity → Prop
-
-opaque «30세이전» : World → Entity → Entity → Prop
 
 opaque «상이등급미만» : World → Entity → Prop
 def «상이등급미만».delegated : Delegated Unit :=
@@ -783,8 +788,6 @@ def «고용비율».delegated : Delegated Unit :=
 
 opaque «확대가능» : World → Entity → Prop
 
-opaque «사립학교교직원5명이상» : World → Entity → Prop
-
 opaque «교원제외고용» : World → Entity → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
@@ -909,8 +912,6 @@ opaque «진료필요» : World → Entity → Entity → Prop
 
 opaque «질병» : World → Entity → Entity → Prop
 
-opaque «제1항의료기관» : World → Entity → Prop
-
 opaque «국가의료기관» : World → Entity → Prop
 
 opaque «지방자치단체의료기관» : World → Entity → Prop
@@ -922,8 +923,6 @@ opaque «부담» : World → Entity → Entity → Prop
 opaque «본인부담» : World → Entity → Entity → Prop
 
 opaque «감면» : World → Entity → Entity → Prop
-
-opaque «65세이상» : World → Entity → Prop
 
 opaque «보상금수급재해사망군경배우자» : World → Entity → Prop
 
@@ -1071,10 +1070,6 @@ opaque «의무» : World → Entity → Prop
 
 opaque «배우자» : World → Entity → Entity → Prop
 
-opaque «남성65세이상» : World → Entity → Prop
-
-opaque «여성60세이상» : World → Entity → Prop
-
 opaque «부양능력없음» : World → Entity → Prop
 def «부양능력없음».delegated : Delegated Unit :=
   { src := "L011642", instrument := "대통령령", what := "부양의무자가 있으나 부양능력이 없는 경우의 기준" }
@@ -1092,8 +1087,6 @@ opaque «양육지원받다» : World → Entity → Prop
 opaque «양육지원» : World → Entity → Prop
 
 opaque «재학중» : World → Entity → Prop
-
-opaque «19세도달» : World → Entity → Prop
 
 opaque «입학예정» : World → Entity → Prop
 
@@ -1263,8 +1256,6 @@ def «대통령령으로정함».delegated : Delegated Unit :=
 
 opaque «준용» : World → Entity → Entity → Prop
 
-opaque «제4항규정» : World → Entity → Prop
-
 opaque «상계» : World → Entity → Prop
 
 opaque «대부원리금» : World → Entity → Prop
@@ -1286,8 +1277,6 @@ opaque «채무인수» : World → Entity → Entity → Entity → Prop
 opaque «매수대금납부대신» : World → Entity → Entity → Prop
 
 opaque «대부로본다» : World → Entity → Prop
-
-opaque «제63조2항준용» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -1357,11 +1346,7 @@ opaque «보상원인» : World → Entity → Entity → Prop
 
 opaque «책임없는사유» : World → Entity → Entity → Prop
 
-opaque «제68조1항2호해당» : World → Entity → Entity → Prop
-
 opaque «보훈급여금등» : World → Entity → Entity → Prop
-
-opaque «제68조적용» : World → Entity → Prop
 
 opaque «면제범위» : World → Entity → Entity → Prop
 def «면제범위».delegated : Delegated Unit :=
@@ -1412,14 +1397,6 @@ opaque «적용받다» : World → Entity → Prop
 opaque «적용배제» : World → Entity → Prop
 
 opaque «보상정지» : World → Entity → Entity → Prop
-
-opaque «제1호유죄» : World → Entity → Prop
-
-opaque «제2호유죄» : World → Entity → Prop
-
-opaque «제3호유죄» : World → Entity → Prop
-
-opaque «제4호유죄» : World → Entity → Prop
 
 opaque «품위손상상습» : World → Entity → Prop
 
@@ -1501,15 +1478,11 @@ opaque «처벌됨» : World → Entity → Prop
 
 opaque «고용이행» : World → Entity → Entity → Prop
 
-opaque «과태료1000만» : World → Entity → Prop
-
 opaque «신고의무» : World → Entity → Entity → Prop
 
 opaque «설명자료요구이행» : World → Entity → Entity → Prop
 
 opaque «시정요구이행» : World → Entity → Entity → Prop
-
-opaque «과태료300만» : World → Entity → Prop
 
 opaque «부과징수» : World → Entity → Entity → Prop
 
@@ -1535,11 +1508,11 @@ def «교육기관» : World → Entity → Prop :=
 
 --| 보훈보상대상자 지원에 관한 법률 · L011460.A25.P1 · 정의 «교육지원대상자»
 def «교육지원대상자» : World → Entity → Prop :=
-  fun w x => ((«재해부상군경» w x) ∨ («재해부상공무원» w x) ∨ (∃ y : Entity, ((«재해부상군경» w y) ∧ («자녀» w x y) ∧ («제1호해당» w x))))
+  fun w x => ((«재해부상군경» w x) ∨ («재해부상공무원» w x) ∨ (∃ y : Entity, ((«재해부상군경» w y) ∧ («자녀» w x y) ∧ («□해당» (.ref "L011460.A25.P1.I1") w x))))
 
 --| 보훈보상대상자 지원에 관한 법률 · L011460.A51.P2 · 정의 «제1항의료기관외»
 def «제1항의료기관외» : World → Entity → Prop :=
-  fun w x => ((«의료기관» w x) ∧ ¬ («제1항의료기관» w x))
+  fun w x => ((«의료기관» w x) ∧ ¬ («□의료기관» (.ref "L011460.A51.P1") w x))
 
 --| 보훈보상대상자 지원에 관한 법률 · L011460.A51_2 · 정의 «위탁의료기관»
 def «위탁의료기관» : World → Entity → Prop :=
@@ -1666,7 +1639,7 @@ def A4.N6 : NormB (Entity) :=
     --| 조건: 다른법률지원대상 (x 는 다른 법률에서 이 법의 지원 등을 받도록 규정된 사람)
     cond := fun w x => («다른법률지원대상» w x)
     --| 행위: 제4조절차적용 (x 에 대하여 제1항부터 제4항까지가 적용됨)
-    act := fun w x => («제4조절차적용» w x) }
+    act := fun w x => («□절차적용» (.ref "L011460.A4") w x) }
 
 --| 보훈보상대상자 지원에 관한 법률 · L011460.A5.P1 · 규범 N1 (obligation)
 --| 행위자 x 는 보훈보상대상자·유족·가족 중 하나; 유족가족해당 인자 관계는 조문 전반의 결속 생략
@@ -2350,7 +2323,7 @@ def A21.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보상금과수당받을자 (x 는 보상금과 수당을 받을 사람)
     subject := fun w (x, y, e) => («보상금과수당받을자» w x)
     --| 조건: 제12조3항1호해당 (x 는 사망한 경우에 해당한다 (제12조제3항제1호)), 제12조3항3호해당 (x 는 1년 이상 계속하여 행방불명인 경우에 해당한다 (제12조제3항제3호)), 지급확정 (e 는 개체 y 의 보상금과 수당 지급이 확정된 상태이다)
-    cond := fun w (x, y, e) => (((«제12조3항1호해당» w x) ∨ («제12조3항3호해당» w x)) ∧ («지급확정» w e y))
+    cond := fun w (x, y, e) => (((«□해당» (.ref "L011460.A12.P3.I1") w x) ∨ («□해당» (.ref "L011460.A12.P3.I3") w x)) ∧ («지급확정» w e y))
     --| 행위: 사망일시금지급예 (사건 e 의 지급은 제20조제1항 또는 제2항에 따른 사망일시금 지급의 예에 따른다)
     act := fun w (x, y, e) => (∃ e2 : Entity, ((«사망일시금지급예» w e2 y) ∧ Sym.«대상» w e2 y ∧ Sym.«행위자» w e2 x)) }
 
@@ -2438,7 +2411,7 @@ def A25.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 자녀 (x 는 y 의 자녀), 재해부상군경 (x 는 재해부상군경), 재해부상공무원 (x 는 재해부상공무원), 재해사망군경 (x 는 재해사망군경), 재해사망공무원 (x 는 재해사망공무원)
     cond := fun w (x, e, c) => (∃ y : Entity, ((«자녀» w x y) ∧ ((«재해부상군경» w y) ∨ («재해부상공무원» w y) ∨ («재해사망군경» w y) ∨ («재해사망공무원» w y))))
     --| 행위: 취학 (사건 e 에서 x 가 교육기관 c 에 취학(입학·재입학·편입학·전입학 포함)), 30세이전 (x 가 사건 e 시점에 30세 이전), 교육지원실시 (사건 e 에서 교육지원 실시)
-    act := fun w (x, e, c) => (((«취학» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («30세이전» w e x)) → («교육지원실시» w e x)) }
+    act := fun w (x, e, c) => (((«취학» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («□이전» (.age 30) w e x)) → («교육지원실시» w e x)) }
 
 --| 보훈보상대상자 지원에 관한 법률 · L011460.A25.P3 · 규범 N2 (permission)
 --| 대통령령 위임 및 생활수준 불확정 개념 포함
@@ -2651,7 +2624,7 @@ def A39.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011460.A39.P1"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, y, e) => («제34조제2호해당실시기관» w x)
+    subject := fun w (x, y, e) => («□해당실시기관» (.ref "L011460.A34.I2") w x)
     --| 조건: -
     cond := fun w (x, y, e) => True
     --| 행위: 우선고용 (c 는 업체등 x 가 사건 e 에서 취업지원 대상자 i 를 우선고용한 사실 (cond 에서 사용))
@@ -2677,7 +2650,7 @@ def A39.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, e) => («사립학교» w x)
     --| 조건: 사립학교교직원5명이상 (x 는 교원을 제외한 교직원 정원이 5명 이상인 사립학교)
-    cond := fun w (x, y, e) => («사립학교교직원5명이상» w x)
+    cond := fun w (x, y, e) => («사립학교교직원□» (.bound .ge (.count 5 "명")) w x)
     --| 행위: 우선고용 (c 는 업체등 x 가 사건 e 에서 취업지원 대상자 i 를 우선고용한 사실 (cond 에서 사용))
     act := fun w (x, y, e) => (∃ e : Entity, ((«우선고용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e y)) }
 
@@ -2872,7 +2845,7 @@ def A51.N1 : NormB (Entity × Entity) :=
     --| 조건: 재해부상군경 (x 는 재해부상군경), 진료필요 (x 가 y(상이처 또는 질병)에 대한 진료를 필요로 한다), 본인 (x 는 대리 관계 y 의 본인 (대리의 효과가 귀속하는 자)), 고의 (x 는 행위 y 의 결과를 인식·의욕하였다 (고의). 형법 제13조와 같은 기호)
     cond := fun w (x, i) => (∃ y : Entity, ((«재해부상군경» w y) ∧ («진료필요» w y i) ∧ ¬ (∃ z : Entity, ((«본인» w z y) ∧ («고의» w z i)))))
     --| 행위: 진료 (e 는 사람 x 에 대한 진료 사건 (상이처 y 에 대한)), 제1항의료기관 (x 는 제51조제1항 각 호의 의료기관(국가·지자체·공공단체 의료기관))
-    act := fun w (x, i) => (∃ y : Entity, (∃ e c : Entity, ((«진료/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («제1항의료기관» w c))))
+    act := fun w (x, i) => (∃ y : Entity, (∃ e c : Entity, ((«진료/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («□의료기관» (.ref "L011460.A51.P1") w c))))
     --| 면제: 본인 (x 는 대리 관계 y 의 본인 (대리의 효과가 귀속하는 자)), 고의 (x 는 행위 y 의 결과를 인식·의욕하였다 (고의). 형법 제13조와 같은 기호)
     exempt := fun w (x, i) => (∃ y : Entity, ((«본인» w y x) ∧ («고의» w y i))) }
 
@@ -2950,7 +2923,7 @@ def A51.N8 : NormB (Entity × Entity) :=
   { src := "L011460.A51.P6"
     kind := .permission
     --| 주체: 65세이상 (x 는 65세 이상)
-    subject := fun w (y, c) => («65세이상» w y)
+    subject := fun w (y, c) => (Quantity.ageIs .ge 65 w y)
     --| 조건: 보상금수급재해사망군경배우자 (x 는 제11조제1항제2호에 해당되어 보상금을 받는 재해사망군경의 배우자), 보상금수급사망재해부상군경배우자 (x 는 제11조제1항제3호에 해당되어 보상금을 받는 사망한 재해부상군경의 배우자)
     cond := fun w (y, c) => (∃ z : Entity, ((«보상금수급재해사망군경배우자» w y) ∨ («보상금수급사망재해부상군경배우자» w y)))
     --| 행위: 지정위탁 (사건 e: 국가보훈부장관이 의료기관을 지정하여 진료 위탁)
@@ -3268,7 +3241,7 @@ def A54_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, y) => («국가» w x)
     --| 조건: 보훈보상대상자 (x 는 보훈보상대상자), 남성65세이상 (x 는 65세 이상의 남성), 여성60세이상 (x 는 60세 이상의 여성), 부양의무자 (y 는 x 의 부양의무자 (배우자, 부모, 자녀 및 그 배우자)), 부양능력없음
-    cond := fun w (x, y) => ((«보훈보상대상자» w y) ∧ ((«남성65세이상» w y) ∨ («여성60세이상» w y)) ∧ ¬ (∃ z : Entity, ((«부양의무자» w z y) ∨ («부양능력없음» w y))))
+    cond := fun w (x, y) => ((«보훈보상대상자» w y) ∧ ((«남성□» (.bound .ge (.age 65)) w y) ∨ («여성□» (.bound .ge (.age 60)) w y)) ∧ ¬ (∃ z : Entity, ((«부양의무자» w z y) ∨ («부양능력없음» w y))))
     --| 행위: 지원 (사건 e 는 x 가 y 에게 양로지원을 제공하는 행위), 양로시설 (x 는 국가의 양로시설)
     act := fun w (x, y) => (∃ e : Entity, ((«지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («양로시설» w x))) }
 
@@ -3489,7 +3462,7 @@ def A63.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 주택구입대부 (x 는 주택구입대부), 아파트등공동주택 (x 는 아파트 등 공동주택), 대부받는자 (y 는 대부 i 를 받는 사람), 등기지연 (재산 c 의 소유권 등기가 상당 기간 지연될 것이 예상됨 (대부 i 관련)), 등기지연책임사유 (y 가 등기지연에 대해 책임을 져야 할 사유가 있음), 상당기간 (상당 기간)
     cond := fun w (x, i, y, c) => ((«주택구입대부» w i) ∧ («아파트등공동주택» w c) ∧ («대부받는자» w y i) ∧ («등기지연» w c i) ∧ ¬ («등기지연책임사유» w y c) ∧ (OT.evaluative "상당 기간" "L011460.A63.P3" w c))
     --| 행위: 준용 (규정 n 을 사건에 준용함), 제4항규정 (제63조제4항의 담보 제공 규정), 담보제공 (사건 e 에서 y 가 재산 c 를 국가에 담보로 제공함)
-    act := fun w (x, i, y, c) => (∃ e : Entity, ((∃ auto17 : Entity, ((«제4항규정» w auto17) ∧ («준용» w e auto17))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ d : Entity, («담보제공» w d y c)))) }
+    act := fun w (x, i, y, c) => (∃ e : Entity, ((∃ auto17 : Entity, ((«□규정» (.ref "L011460.A63.P4") w auto17) ∧ («준용» w e auto17))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ d : Entity, («담보제공» w d y c)))) }
 
 --| 보훈보상대상자 지원에 관한 법률 · L011460.A63.P4 · 규범 N4 (obligation)
 def A63.N4 : NormB (Entity × Entity × Entity) :=
@@ -3708,7 +3681,7 @@ def A69.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국가보훈부장관 (x 는 국가보훈부장관)
     subject := fun w (x, i, c, s) => («국가보훈부장관» w x)
     --| 조건: 보상받음 (x 가 보상 i 를 받은 사람이다 (보훈보상대상자)), 제68조1항2호해당 (x 가 보상을 받은 후 그 보상을 받게 된 사유가 소급하여 소멸한 경우에 해당한다), 보상원인 (사유 s 가 보상 i 의 원인이다), 책임없는사유 (사유 s 가 보상 원인으로서 그에게 책임이 없는 사유이다), 보훈급여금등 (c 는 x 가 받은 보훈급여금 등이다)
-    cond := fun w (x, i, c, s) => (∃ y : Entity, ((«보상받음» w y i) ∧ («제68조1항2호해당» w y i) ∧ («보상원인» w s i) ∧ («책임없는사유» w s i) ∧ («보훈급여금등» w c y)))
+    cond := fun w (x, i, c, s) => (∃ y : Entity, ((«보상받음» w y i) ∧ («□해당/1.2» (.ref "L011460.A68.P1.I2") w y i) ∧ («보상원인» w s i) ∧ («책임없는사유» w s i) ∧ («보훈급여금등» w c y)))
     --| 행위: 환수 (국가보훈부장관이 보훈급여금 등을 환수함), 면제 (x 는 채무의 면제)
     act := fun w (x, i, c, s) => (∃ y : Entity, (¬ («환수/3» w x y c) ∧ («면제/3» w x y c))) }
 
@@ -3744,7 +3717,7 @@ def A72.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가보훈부장관 (x 는 국가보훈부장관)
     subject := fun w (x, b, e) => («국가보훈부장관» w x)
     --| 조건: 적용받다 (x 는 이 법의 적용을 받고 있거나 받을 보훈보상대상자이다), 보훈보상대상자 (x 는 보훈보상대상자), 제1호유죄 (x 는 국가보안법 위반으로 금고 이상 실형이 확정된 사람), 제2호유죄 (x 는 형법 내란·외환 등 조문 위반으로 금고 이상 실형이 확정된 사람), 제3호유죄 (x 는 제3호 각 목 죄로 금고 1년 이상 실형이 확정된 사람), 제4호유죄 (x 는 재직 중 직무 관련 범죄로 금고 1년 이상 형이 확정된 공무원 등), 품위손상상습 (x 는 상습적으로 대통령령으로 정하는 품위손상행위를 한 사람)
-    cond := fun w (x, b, e) => (∃ p : Entity, ((«적용받다» w p) ∧ («보훈보상대상자» w p) ∧ ((«제1호유죄» w p) ∨ («제2호유죄» w p) ∨ («제3호유죄» w p) ∨ («제4호유죄» w p) ∨ («품위손상상습» w p))))
+    cond := fun w (x, b, e) => (∃ p : Entity, ((«적용받다» w p) ∧ («보훈보상대상자» w p) ∧ ((«□유죄» (.ref "L011460.A72.P1.I1") w p) ∨ («□유죄» (.ref "L011460.A72.P1.I2") w p) ∨ («□유죄» (.ref "L011460.A72.P1.I3") w p) ∨ («□유죄» (.ref "L011460.A72.P1.I4") w p) ∨ («품위손상상습» w p))))
     --| 행위: 적용배제 (x 는 이 법의 적용 대상에서 제외된 사람이다), 보상정지 (사건 e 로 x 가 y 에 대한 보상을 하지 아니한다)
     act := fun w (x, b, e) => (∃ y : Entity, ((«적용배제» w y) ∧ («보상정지/3» w e x y))) }
 
@@ -3768,11 +3741,11 @@ def A72.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가보훈부장관 (x 는 국가보훈부장관)
     subject := fun w (x, p, e) => («국가보훈부장관» w x)
     --| 조건: 적용배제 (x 는 이 법의 적용 대상에서 제외된 사람이다), 제1호유죄 (x 는 국가보안법 위반으로 금고 이상 실형이 확정된 사람), 제2호유죄 (x 는 형법 내란·외환 등 조문 위반으로 금고 이상 실형이 확정된 사람), 제3호유죄 (x 는 제3호 각 목 죄로 금고 1년 이상 실형이 확정된 사람), 제4호유죄 (x 는 재직 중 직무 관련 범죄로 금고 1년 이상 형이 확정된 공무원 등), 품위손상상습 (x 는 상습적으로 대통령령으로 정하는 품위손상행위를 한 사람)
-    cond := fun w (x, p, e) => ((«적용배제» w p) ∧ ((«제1호유죄» w p) ∨ («제2호유죄» w p) ∨ («제3호유죄» w p) ∨ («제4호유죄» w p) ∨ («품위손상상습» w p)))
+    cond := fun w (x, p, e) => ((«적용배제» w p) ∧ ((«□유죄» (.ref "L011460.A72.P3.I1") w p) ∨ («□유죄» (.ref "L011460.A72.P3.I2") w p) ∨ («제3호유죄» w p) ∨ («제4호유죄» w p) ∨ («품위손상상습» w p)))
     --| 행위: 등록신청재결정 (사건 e 로 국가보훈부장관이 x 의 등록신청을 받아 적용대상자로 결정함), 결정 (x 는 결정)
     act := fun w (x, p, e) => (∃ q : Entity, ((«등록신청재결정» w e p) ∧ («결정/2» w e p)))
     --| 면제: 제2호유죄 (x 는 형법 내란·외환 등 조문 위반으로 금고 이상 실형이 확정된 사람), 형집행종료 (x 의 형 집행이 끝나거나 집행을 받지 아니하기로 확정된 날 d), 배제후경과 (x 가 적용 대상에서 제외된 날부터 2년이 지남)
-    exempt := fun w (x, p, e) => (∃ y : Entity, ((«제2호유죄» w p) ∧ ¬ (∃ d : Entity, ((«형집행종료» w d p) ∧ («배제후경과» w d p))))) }
+    exempt := fun w (x, p, e) => (∃ y : Entity, ((«□유죄» (.ref "L011460.A72.P3.I2") w p) ∧ ¬ (∃ d : Entity, ((«형집행종료» w d p) ∧ («배제후경과» w d p))))) }
 
 --| 보훈보상대상자 지원에 관한 법률 · L011460.A72.P4 · 규범 N4 (obligation)
 --| 제외 및 재결정 모두 의결 필요; 원문 '제1항제5호에 해당하는 사유로 제외하거나 제3항에 따라 재결정할 때' 를 OR 로 옮김
@@ -3853,7 +3826,7 @@ def A75.P1 : SanctionB :=
     subject := fun w x => (∀ x : Entity, (((«보상부정수령/1» w x) ∨ («금융정보등위반/1» w x) ∨ («형사사법정보목적외사용/1» w x) ∨ («자료정보위반/1» w x)) → («처벌됨» w x)))
     --| 부과 요건: 보상부정수령 (x 가 사건 e 로 거짓이나 그 밖의 부정한 방법으로 이 법에 따른 보상을 받거나 보상을 받게 함), 금융정보등위반 (x 가 사건 e 로 제16조제6항(제25조제4항 후단 및 제67조의2제3항 후단 준용 포함)을 위반하여 금융정보등을 사용·제공 또는 누설함), 형사사법정보목적외사용 (x 가 사건 e 로 제53조의5제5항을 위반하여 형사사법정보를 목적 외 용도로 사용하거나 제3자에게 제공함), 자료정보위반 (x 가 사건 e 로 제70조제3항을 위반하여 자료 또는 정보를 조회·사용·제공 또는 누설함)
     trigger := fun w x => (∃ e : Entity, ((«보상부정수령/1» w e) ∨ («금융정보등위반/1» w e) ∨ («형사사법정보목적외사용/1» w e) ∨ («자료정보위반/1» w e)))
-    capOk := fun w x m => (((«징역» w x) ∧ («기간» w x) ∧ (∃ auto21 : Entity, ((«5년» w auto21) ∧ («상한» w x auto21)))) → m ≤ 0) ∧ (((«벌금» w x) ∧ (∃ auto22 : Entity, ((«5천만원» w auto22) ∧ («금액» w x auto22)))) → m ≤ 0)
+    capOk := fun w x m => (((«징역» w x) ∧ («기간» w x) ∧ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.period { years := 5 })) ∧ («상한» w x auto21)))) → m ≤ 0) ∧ (((«벌금» w x) ∧ (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.money 50000000)) ∧ («금액» w x auto22)))) → m ≤ 0)
     violates := [] }
 
 --| 보훈보상대상자 지원에 관한 법률 · L011460.A76.P1 · 과태료 (필수, 국가보훈부장관)
@@ -3864,7 +3837,8 @@ def A76.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A41.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 보훈보상대상자 지원에 관한 법률 · L011460.A3.P3 · 간주 «자녀»
 def A3.P3 : Deeming :=

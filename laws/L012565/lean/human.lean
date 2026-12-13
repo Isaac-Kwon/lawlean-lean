@@ -896,6 +896,7 @@ def A26 : SanctionB :=
     --| 부과 요건: 비밀누설도용 (x 는 직무상 알게 된 비밀을 누설하거나 도용한 사람)
     trigger := fun w x => («비밀누설도용» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 end Lawlean.Sym.L012565

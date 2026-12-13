@@ -1,0 +1,220 @@
+{
+ "counts": {
+  "index": 9,
+  "ordinal": 3,
+  "typed": 7,
+  "typed_generic": 7
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "퇴직후3년경과",
+   "owner": "A6.N1",
+   "src": "L001399.A6.P1",
+   "status": "typed",
+   "stem": "퇴직후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "법관검사변호사5년",
+   "owner": "A6.N3",
+   "src": "L001399.A6.P3",
+   "status": "typed",
+   "stem": "법관검사변호사□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "행정학정치학법률학교수5년",
+   "owner": "A6.N3",
+   "src": "L001399.A6.P3",
+   "status": "typed",
+   "stem": "행정학정치학법률학교수□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "3급이상공무원2년",
+   "owner": "A6.N3",
+   "src": "L001399.A6.P3",
+   "status": "typed",
+   "stem": "3급이상공무원□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "근무상한60세",
+   "owner": "A6.N3",
+   "src": "L001399.A6.P3",
+   "status": "typed",
+   "stem": "근무상한□",
+   "values": [
+    {
+     "t": "age",
+     "years": 60
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기6년",
+   "owner": "A8.N1",
+   "src": "L001399.A8",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 6
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기3년",
+   "owner": "A8.N1",
+   "src": "L001399.A8",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A15.N10",
+   "src": "L001399.A15.P9",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A15.N10",
+   "src": "L001399.A15.P9",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수2",
+   "owner": "A15.N10",
+   "src": "L001399.A15.P9",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A15.N10",
+   "src": "L001399.A15.P9",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수3",
+   "owner": "A15.N10",
+   "src": "L001399.A15.P9",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수2",
+   "owner": "A15.N11",
+   "src": "L001399.A15.P10",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수4",
+   "owner": "A15.N11",
+   "src": "L001399.A15.P10",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수4",
+   "owner": "A15.N12",
+   "src": "L001399.A15.P11",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수4",
+   "owner": "A15.N12",
+   "src": "L001399.A15.P11",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5급이상공무원",
+   "owner": "A15.N13",
+   "src": "L001399.A15.P12",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "2급",
+   "owner": "A15_2.N3",
+   "src": "L001399.A15_2.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "3급",
+   "owner": "A15_2.N3",
+   "src": "L001399.A15_2.P2",
+   "status": "ordinal"
+  }
+ ]
+}

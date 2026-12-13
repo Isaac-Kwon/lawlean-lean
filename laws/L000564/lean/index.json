@@ -7,16 +7,16 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 98,
+    "end": 96,
     "file": "laws/L000564/lean/human.lean",
-    "start": 88
+    "start": 86
    },
    "name": "Lawlean.Sym.L000564.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 92,
+    "end": 90,
     "file": "laws/L000564/lean/pure.lean",
-    "start": 87
+    "start": 85
    }
   },
   {
@@ -25,16 +25,16 @@
     "auto_declared": 2
    },
    "human": {
-    "end": 110,
+    "end": 108,
     "file": "laws/L000564/lean/human.lean",
-    "start": 100
+    "start": 98
    },
    "name": "Lawlean.Sym.L000564.A3.N1",
    "norm_id": "A3.N1",
    "pure": {
-    "end": 99,
+    "end": 97,
     "file": "laws/L000564/lean/pure.lean",
-    "start": 94
+    "start": 92
    }
   },
   {
@@ -44,16 +44,16 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 121,
+    "end": 119,
     "file": "laws/L000564/lean/human.lean",
-    "start": 112
+    "start": 110
    },
    "name": "Lawlean.Sym.L000564.A3.N2",
    "norm_id": "A3.N2",
    "pure": {
-    "end": 106,
+    "end": 104,
     "file": "laws/L000564/lean/pure.lean",
-    "start": 101
+    "start": 99
    }
   },
   {
@@ -64,16 +64,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 135,
+    "end": 133,
     "file": "laws/L000564/lean/human.lean",
-    "start": 123
+    "start": 121
    },
    "name": "Lawlean.Sym.L000564.A3.N3",
    "norm_id": "A3.N3",
    "pure": {
-    "end": 114,
+    "end": 112,
     "file": "laws/L000564/lean/pure.lean",
-    "start": 108
+    "start": 106
    }
   },
   {
@@ -82,31 +82,31 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 147,
+    "end": 145,
     "file": "laws/L000564/lean/human.lean",
-    "start": 137
+    "start": 135
    },
    "name": "Lawlean.Sym.L000564.A4.N1",
    "norm_id": "A4.N1",
    "pure": {
-    "end": 121,
+    "end": 119,
     "file": "laws/L000564/lean/pure.lean",
-    "start": 116
+    "start": 114
    }
   },
   {
    "article": "L000564.A4",
    "human": {
-    "end": 159,
+    "end": 157,
     "file": "laws/L000564/lean/human.lean",
-    "start": 149
+    "start": 147
    },
    "name": "Lawlean.Sym.L000564.A4.N2",
    "norm_id": "A4.N2",
    "pure": {
-    "end": 128,
+    "end": 126,
     "file": "laws/L000564/lean/pure.lean",
-    "start": 123
+    "start": 121
    }
   },
   {
@@ -115,32 +115,283 @@
     "auto_declared": 2
    },
    "human": {
-    "end": 171,
+    "end": 169,
     "file": "laws/L000564/lean/human.lean",
-    "start": 161
+    "start": 159
    },
    "name": "Lawlean.Sym.L000564.A4.N3",
    "norm_id": "A4.N3",
    "pure": {
-    "end": 135,
+    "end": 133,
     "file": "laws/L000564/lean/pure.lean",
-    "start": 130
+    "start": 128
    }
   },
   {
    "article": "L000564",
    "human": {
-    "end": 86,
+    "end": 84,
     "file": "laws/L000564/lean/human.lean",
-    "start": 84
+    "start": 82
    },
    "name": "Lawlean.Sym.L000564.독립공채",
    "pure": {
-    "end": 85,
+    "end": 83,
     "file": "laws/L000564/lean/pure.lean",
-    "start": 84
+    "start": 82
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "1년": {
+   "uses": [
+    "A4.N2 act 126 157"
+   ]
+  },
+  "공채": {
+   "decl": "22 22",
+   "uses": [
+    "독립공채 - 83 84"
+   ]
+  },
+  "기간": {
+   "decl": "28 28",
+   "uses": [
+    "A4.N3 act 133 169"
+   ]
+  },
+  "기한내": {
+   "decl": "10 10",
+   "uses": [
+    "A3.N3 act 111 131"
+   ]
+  },
+  "끝": {
+   "decl": "11 11",
+   "uses": [
+    "A4.N3 act 133 169"
+   ]
+  },
+  "단위": {
+   "decl": "72 72",
+   "uses": [
+    "A4.N2 act 126 157"
+   ]
+  },
+  "대상": {
+   "uses": [
+    "A4.N1 act 119 145"
+   ]
+  },
+  "대통령": {
+   "decl": "30 30",
+   "uses": []
+  },
+  "대통령령": {
+   "decl": "32 32",
+   "uses": []
+  },
+  "독립공채": {
+   "decl": "82 83",
+   "uses": [
+    "A4.N1 subject 117 141",
+    "A4.N2 subject 124 153",
+    "A4.N3 subject 131 165"
+   ]
+  },
+  "독립공채상환신고": {
+   "decl": "34 34",
+   "uses": [
+    "A3.N1 act 97 108",
+    "A3.N3 act 111 131"
+   ]
+  },
+  "독립공채상환자": {
+   "decl": "12 12",
+   "uses": [
+    "A3.N1 subject 95 104",
+    "A3.N3 subject 109 127"
+   ]
+  },
+  "독립공채상환희망": {
+   "decl": "13 13",
+   "uses": [
+    "A3.N1 cond 96 106",
+    "A3.N3 cond 110 129"
+   ]
+  },
+  "목적": {
+   "decl": "14 14",
+   "uses": [
+    "A1.N1 act 90 96"
+   ]
+  },
+  "미화표시": {
+   "decl": "60 60",
+   "uses": [
+    "A4.N1 cond 118 143",
+    "A4.N1 act 119 145"
+   ]
+  },
+  "발행명의": {
+   "decl": "26 26",
+   "uses": [
+    "독립공채 - 83 84"
+   ]
+  },
+  "발행일": {
+   "decl": "76 76",
+   "uses": [
+    "A4.N3 act 133 169"
+   ]
+  },
+  "법": {
+   "decl": "15 15",
+   "uses": [
+    "A1.N1 act 90 96"
+   ]
+  },
+  "복리계산": {
+   "decl": "70 70",
+   "uses": [
+    "A4.N2 cond 125 155"
+   ]
+  },
+  "상대방": {
+   "uses": [
+    "A3.N1 act 97 108",
+    "A3.N2 act 104 119"
+   ]
+  },
+  "상환": {
+   "decl": "16 16",
+   "uses": [
+    "A4.N1 act 119 145"
+   ]
+  },
+  "송부": {
+   "decl": "38 38",
+   "uses": [
+    "A3.N2 act 104 119"
+   ]
+  },
+  "시작": {
+   "decl": "17 17",
+   "uses": [
+    "A4.N3 act 133 169"
+   ]
+  },
+  "신고기간지정": {
+   "decl": "48 48",
+   "uses": []
+  },
+  "신고기한": {
+   "decl": "44 44",
+   "uses": [
+    "A3.N3 act 111 131"
+   ]
+  },
+  "신고됨": {
+   "decl": "58 58",
+   "uses": [
+    "A4.N1 subject 117 141"
+   ]
+  },
+  "신고불능자": {
+   "decl": "46 46",
+   "uses": [
+    "A3.N3 exempt 112 133"
+   ]
+  },
+  "신고사항지정": {
+   "decl": "52 52",
+   "uses": []
+  },
+  "신고서": {
+   "decl": "36 36",
+   "uses": [
+    "A3.N2 cond 103 117"
+   ]
+  },
+  "신고접수": {
+   "decl": "18 18",
+   "uses": [
+    "A3.N2 cond 103 117"
+   ]
+  },
+  "원금": {
+   "decl": "64 64",
+   "uses": []
+  },
+  "원화표시": {
+   "decl": "62 62",
+   "uses": [
+    "A4.N1 cond 118 143",
+    "A4.N1 act 119 145"
+   ]
+  },
+  "이율정함": {
+   "decl": "68 68",
+   "uses": []
+  },
+  "이자": {
+   "decl": "56 56",
+   "uses": []
+  },
+  "이자가산금": {
+   "decl": "66 66",
+   "uses": [
+    "A4.N1 act 119 145"
+   ]
+  },
+  "이자계산기간": {
+   "decl": "74 74",
+   "uses": [
+    "A4.N3 cond 132 167"
+   ]
+  },
+  "임시정부": {
+   "decl": "24 24",
+   "uses": [
+    "독립공채 - 83 84"
+   ]
+  },
+  "재외공관장": {
+   "decl": "40 40",
+   "uses": [
+    "A3.N1 act 97 108",
+    "A3.N2 subject 102 115"
+   ]
+  },
+  "재정경제부장관": {
+   "decl": "42 42",
+   "uses": [
+    "A3.N1 act 97 108",
+    "A3.N2 act 104 119"
+   ]
+  },
+  "정부": {
+   "decl": "20 20",
+   "uses": []
+  },
+  "지급통지일": {
+   "decl": "78 78",
+   "uses": [
+    "A4.N3 act 133 169"
+   ]
+  },
+  "행위자": {
+   "uses": [
+    "A3.N2 act 104 119",
+    "A4.N1 act 119 145"
+   ]
+  },
+  "환산원금": {
+   "decl": "80 80",
+   "uses": [
+    "A4.N1 act 119 145"
+   ]
+  }
+ }
 }

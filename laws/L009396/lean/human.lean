@@ -27,6 +27,8 @@ opaque «채무변경조치/1» : World → Entity → Prop
 opaque «출연/2» : World → Entity → Entity → Prop
 opaque «한국은행» : World → Entity → Prop
 
+opaque «차입기간□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적규정» : World → Entity → Prop
 
 opaque «대통령» : World → Entity → Prop
@@ -204,8 +206,6 @@ opaque «기관» : World → Entity → Prop
 opaque «기간» : World → Entity → Prop
 
 opaque «일시차입» : World → Entity → Entity → Prop
-
-opaque «차입기간1년이내» : World → Entity → Entity → Prop
 
 opaque «차입자금» : World → Entity → Entity → Prop
 
@@ -617,7 +617,7 @@ def A9.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 기금 (x 는 공적자금상환기금), 자금부족 (기금 운용상 일시적으로 자금이 부족할 때)
     cond := fun w (x, k, c, y) => (∃ f : Entity, ((«기금» w f) ∧ (OT.evaluative "기금 운용상 일시적으로 자금이 부족할 때" "L009396.A9" w x)))
     --| 행위: 일시차입 (c 는 사건 k 로 기금 운용 자금을 일시차입하는 행위), 차입기간1년이내 (e 의 차입기간이 1년 이내), 정부 (x 는 정부 (대통령을 수반으로 하는 행정부)), 대통령령차입기관
-    act := fun w (x, k, c, y) => (∃ f : Entity, (∃ e : Entity, ((«일시차입/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f ∧ Sym.«내용» w e c ∧ Sym.«상대방» w e y ∧ («차입기간1년이내» w e e) ∧ ((«정부» w y) ∨ («한국은행» w y) ∨ («대통령령차입기관» w y))))) }
+    act := fun w (x, k, c, y) => (∃ f : Entity, (∃ e : Entity, ((«일시차입/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f ∧ Sym.«내용» w e c ∧ Sym.«상대방» w e y ∧ («차입기간□» (.bound .le (.period { years := 1 })) w e e) ∧ ((«정부» w y) ∨ («한국은행» w y) ∨ («대통령령차입기관» w y))))) }
 
 --| 공적자금상환기금법 · L009396.A10.P1 · 규범 N1 (constitutive)
 def A10.N1 : NormB (Entity) :=

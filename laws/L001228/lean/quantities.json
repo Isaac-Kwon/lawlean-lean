@@ -1,0 +1,99 @@
+{
+ "counts": {
+  "ordinal": 9,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "def:제3자계산수표",
+   "src": "L001228.A6.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제3계산수표",
+   "owner": "A6.N2",
+   "src": "L001228.A6.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자방지급",
+   "owner": "A8.N1",
+   "src": "L001228.A8",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A8.N2",
+   "src": "L001228.A8",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자방지급",
+   "owner": "A8.N2",
+   "src": "L001228.A8",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자방지급",
+   "owner": "A8.N2",
+   "src": "L001228.A8",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A8.N2",
+   "src": "L001228.A8",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제1거래일",
+   "owner": "A40.N2",
+   "src": "L001228.A40.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "통지후15일계속",
+   "owner": "A47.N6",
+   "src": "L001228.A47.P4",
+   "status": "typed",
+   "stem": "통지후□계속",
+   "values": [
+    {
+     "days": 15,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "ot",
+   "name": "제1거래일후",
+   "owner": "A60.N2",
+   "src": "L001228.A60.P2",
+   "status": "ordinal"
+  }
+ ]
+}

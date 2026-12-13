@@ -1,0 +1,94 @@
+{
+ "counts": {
+  "index": 1,
+  "kept_kind": 1,
+  "ordinal": 2,
+  "typed": 3,
+  "typed_denotes": 1,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "119종합상황실",
+   "owner": "A4.N1",
+   "src": "L009505.A4.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "119종합상황실",
+   "owner": "A4.N2",
+   "src": "L009505.A4.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항설치",
+   "owner": "A4.N2",
+   "src": "L009505.A4.P2",
+   "status": "typed",
+   "stem": "□설치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009505.A4.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A17_4.N2",
+   "src": "L009505.A17_4.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항조치",
+   "owner": "A23.N2",
+   "src": "L009505.A23.P2",
+   "status": "typed",
+   "stem": "□조치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009505.A23.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제1항기관",
+   "owner": "A39_6.N1",
+   "src": "L009505.A39_6.P1",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수9",
+   "owner": "A44_2.N1",
+   "src": "L009505.A44_2.P1",
+   "status": "index"
+  }
+ ]
+}

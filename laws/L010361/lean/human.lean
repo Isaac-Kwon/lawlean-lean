@@ -7,11 +7,13 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010361
 open Lawlean Lawlean.Sym
 
-opaque «국유재산법제17조적용» : World → Entity → Prop
 opaque «이입/1» : World → Entity → Prop
 opaque «일시차입금의원리금» : World → Entity → Entity → Prop
 opaque «주체» : World → Entity → Entity → Prop
 opaque «행정주체» : World → Entity → Prop
+
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -66,8 +68,6 @@ opaque «사유재산» : World → Entity → Prop
 opaque «공유재산» : World → Entity → Prop
 
 opaque «매수보상사항» : World → Entity → Prop
-
-opaque «매년5월31일» : World → Entity → Prop
 
 opaque «사용» : World → Entity → Entity → Prop
 
@@ -161,7 +161,7 @@ def A7_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 무상관리전환 (사건 e 의 관리전환이 무상으로 이루어짐)
     act := fun w (x, i, e) => («무상관리전환» w e i)
     --| 면제: -
-    exempt := fun w (x, i, e) => ¬ («국유재산법제17조적용» w e) }
+    exempt := fun w (x, i, e) => ¬ («□적용» (.ref "L001598.A17") w e) }
 
 --| 국방ㆍ군사시설이전 특별회계법 · L010361.A8 · 규범 N1 (constitutive)
 --| 조문 자체가 소속을 새로 부여하는 구성적 규범이며 수범자 주체는 재산이다
@@ -183,7 +183,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관)
     subject := fun w (x, i, e) => («국방부장관» w x)
     --| 조건: 군사시설이전사업 (x 는 국방ㆍ군사시설이전사업), 매수보상사항 (x 는 군이 사용하는 사유재산 및 공유재산의 매수ㆍ보상에 관한 사항), 매년5월31일 (e 가 매년 5월 31일까지 행해져야 하는 기한 사건)
-    cond := fun w (x, i, e) => (((«군사시설이전사업» w i) ∨ («매수보상사항» w i)) ∧ («매년5월31일» w e))
+    cond := fun w (x, i, e) => (((«군사시설이전사업» w i) ∨ («매수보상사항» w i)) ∧ («매년□» (.dayOfYear 5 31) w e))
     --| 행위: 보고 (e 는 보고 사건), 국회 (x 는 국회)
     act := fun w (x, i, e) => (∃ e0 c : Entity, ((«보고» w e0) ∧ Sym.«행위자» w e0 x ∧ (∃ auto1 : Entity, ((«국회» w auto1) ∧ Sym.«상대방» w e0 auto1)) ∧ Sym.«대상» w e0 i ∧ Sym.«내용» w e0 c)) }
 

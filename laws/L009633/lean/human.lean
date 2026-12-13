@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009633
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3월31일» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «N2_제2항_보고» : World → Entity → Prop
 opaque «건강검진비용지원» : World → Entity → Entity → Prop
 opaque «경관보전사업/1» : World → Entity → Prop
@@ -121,6 +118,9 @@ opaque «행정주체» : World → Entity → Prop
 opaque «협약체결마을/1» : World → Entity → Prop
 opaque «활성화/1» : World → Entity → Prop
 
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+
 opaque «목적달성» : World → Entity → Prop
 
 opaque «생활격차» : World → Entity → Prop
@@ -212,8 +212,6 @@ opaque «시군구계획시행» : World → Entity → Entity → Prop
 opaque «시장군수구청장» : World → Entity → Prop
 
 opaque «기본계획준거» : World → Entity → Entity → Prop
-
-opaque «5년주기» : World → Entity → Prop
 
 opaque «심의거침» : World → Entity → Entity → Entity → Prop
 
@@ -661,8 +659,6 @@ opaque «공익적기능반영» : World → Entity → Entity → Prop
 
 opaque «사업추진» : World → Entity → Entity → Prop
 
-opaque «제1항사업» : World → Entity → Prop
-
 opaque «도시가스미공급농어촌» : World → Entity → Prop
 
 opaque «관할» : World → Entity → Entity → Prop
@@ -1081,7 +1077,7 @@ def «공공서비스» : World → Entity → Prop :=
 
 --| 농어업인 삶의 질 향상 및 농어촌지역 개발촉진에 관한 특별법 · L009633.A5.P1 · 정의 «기본계획»
 def «기본계획» : World → Entity → Prop :=
-  fun w x => ((«계획» w x) ∧ (∃ s : Entity, ((«수립주체» w s) ∧ (∃ auto1 : Entity, ((«5년» w auto1) ∧ («주기» w x auto1))) ∧ (∃ auto2 : Entity, ((«농어업인복지사항» w auto2) ∧ («포함» w x auto2))))))
+  fun w x => ((«계획» w x) ∧ (∃ s : Entity, ((«수립주체» w s) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 5 })) ∧ («주기» w x auto1))) ∧ (∃ auto2 : Entity, ((«농어업인복지사항» w auto2) ∧ («포함» w x auto2))))))
 
 --| 농어업인 삶의 질 향상 및 농어촌지역 개발촉진에 관한 특별법 · L009633.A3.I4 · 정의 «농어촌학교»
 def «농어촌학교» : World → Entity → Prop :=
@@ -1175,7 +1171,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, p) => («정부» w x)
     --| 조건: 5년주기 (x 는 5년마다 이루어지는 행위)
-    cond := fun w (x, p) => ((«5년주기» w p) ∧ («농어업인복지증진» w p) ∧ («농어촌교육여건개선» w p))
+    cond := fun w (x, p) => ((«□주기» (.period { years := 5 }) w p) ∧ («농어업인복지증진» w p) ∧ («농어촌교육여건개선» w p))
     --| 행위: 수립 (사건 e 는 계획 c 를 수립하는 행위), 기본계획 (x 는 농어업인 삶의 질 향상 및 농어촌 지역개발 기본계획)
     act := fun w (x, p) => (∃ e c : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e c ∧ («기본계획» w c))) }
 
@@ -1213,7 +1209,7 @@ def A6.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 전년도추진실적 (추진실적 r 이 전년도 시행계획의 추진실적), 시행계획 (x 는 농어업인 삶의 질 향상 및 농어촌 지역개발 시행계획)
     cond := fun w (x, r, p, o) => ((«전년도추진실적» w r p) ∧ («시행계획» w p))
     --| 행위: 제출 (사건 e 는 제출 행위), 위원회 (x 는 위원회), 제출기한 (사건 e 의 기한이 매년 3월 31일)
-    act := fun w (x, r, p, o) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e o ∧ («위원회» w o) ∧ Sym.«대상» w e r ∧ (∃ auto3 : Entity, ((«3월31일» w auto3) ∧ («제출기한» w e auto3))))) }
+    act := fun w (x, r, p, o) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e o ∧ («위원회» w o) ∧ Sym.«대상» w e r ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.dayOfYear 3 31)) ∧ («제출기한» w e auto3))))) }
 
 --| 농어업인 삶의 질 향상 및 농어촌지역 개발촉진에 관한 특별법 · L009633.A6_2.P1 · 규범 N1 (obligation)
 --| 공표 의무는 대통령령위임 술어로 별도 표기; 통보 의무만 본 슬롯 act 에 반영
@@ -1258,7 +1254,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 주체: 시도지사 (x 는 광역시장·특별자치시장·도지사·특별자치도지사)
     subject := fun w (x, p) => («시도지사» w x)
     --| 조건: 기본계획준거 (계획 p 가 기본계획에 따라 세워짐), 5년주기 (x 는 5년마다 이루어지는 행위)
-    cond := fun w (x, p) => ((«기본계획준거» w p x) ∧ («5년주기» w p))
+    cond := fun w (x, p) => ((«기본계획준거» w p x) ∧ («□주기» (.period { years := 5 }) w p))
     --| 행위: 시도계획수립 (x 는 시ㆍ도계획 p 를 세운다), 시도계획시행 (x 는 시ㆍ도계획 p 를 시행한다)
     act := fun w (x, p) => ((«시도계획수립» w x p) ∧ («시도계획시행» w x p)) }
 
@@ -1269,7 +1265,7 @@ def A7.N2 : NormB (Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, q) => («시장군수구청장» w x)
     --| 조건: 5년주기 (x 는 5년마다 이루어지는 행위)
-    cond := fun w (x, q) => ((«시도계획준거» w q x) ∧ («5년주기» w q))
+    cond := fun w (x, q) => ((«시도계획준거» w q x) ∧ («□주기» (.period { years := 5 }) w q))
     --| 행위: 시군구계획수립 (x 는 시ㆍ군ㆍ구계획 q 를 세운다), 시군구계획시행 (x 는 시ㆍ군ㆍ구계획 q 를 시행한다)
     act := fun w (x, q) => ((«시군구계획수립» w x q) ∧ («시군구계획시행» w x q)) }
 
@@ -1544,7 +1540,7 @@ def A10.N11 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (위원 x 의 임기 y)
-    act := fun w x => (∃ auto10 : Entity, ((«2년» w auto10) ∧ («임기» w x auto10))) }
+    act := fun w x => (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 2 })) ∧ («임기» w x auto10))) }
 
 --| 농어업인 삶의 질 향상 및 농어촌지역 개발촉진에 관한 특별법 · L009633.A10.P6 · 규범 N12 (constitutive)
 def A10.N12 : NormB (Entity × Entity) :=
@@ -2165,7 +2161,7 @@ def A29.N4 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, y) => («국가» w x)
     --| 조건: 제1항사업 (x 는 제29조제1항 각 호의 사업)
-    cond := fun w (x, y) => («제1항사업» w y)
+    cond := fun w (x, y) => («□사업» (.ref "L009633.A29.P1") w y)
     --| 행위: 공익적기능반영 (사업 y 가 농어촌의 공익적 기능과 지역 특성을 반영한다), 사업추진 (사업 y 가 추진된다)
     act := fun w (x, y) => ((«공익적기능반영» w x y) ∧ («사업추진» w x y)) }
 

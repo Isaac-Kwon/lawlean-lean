@@ -28,6 +28,8 @@ opaque «징수된수수료» : World → Entity → Prop
 opaque «특별지원금» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «공사금액□» : Quantity.Value → World → Entity → Prop
+
 opaque «지원체계» : World → Entity → Prop
 
 opaque «발전목적» : World → Entity → Prop
@@ -254,8 +256,6 @@ opaque «영업» : World → Entity → Entity → Prop
 opaque «영업소» : World → Entity → Entity → Prop
 
 opaque «유치지역관할자» : World → Entity → Prop
-
-opaque «공사금액50억미만» : World → Entity → Prop
 
 opaque «입찰참가자격제한» : World → Entity → Entity → Prop
 
@@ -665,7 +665,7 @@ def A13.N1 : NormB (Entity × Entity) :=
     --| 주체: 유치지역관할자 (x 는 유치지역을 관할하는 시장·군수 또는 구청장)
     subject := fun w (x, i) => («유치지역관할자» w x)
     --| 조건: 사업 (e 는 처분시설의 설치ㆍ운영ㆍ지원을 위하여 시행하는 사업 x), 공사금액50억미만 (x 사업의 공사금액이 50억원 미만이다)
-    cond := fun w (x, i) => ((«사업/1» w i) ∧ («공사금액50억미만» w i))
+    cond := fun w (x, i) => ((«사업/1» w i) ∧ («공사금액□» (.bound .lt (.money 5000000000)) w i))
     --| 행위: 입찰참가자격제한 (x 가 사업 y 의 공사 입찰 참가자격을 제한하는 행위), 주된영업소유치지역 (x 는 유치지역에 주된 영업소가 있는 자)
     act := fun w (x, i) => (∃ e : Entity, ((«입찰참가자격제한» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto2 : Entity, ((«주된영업소유치지역» w auto2) ∧ Sym.«내용» w e auto2))))
     --| 면제: -

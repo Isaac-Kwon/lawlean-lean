@@ -7,11 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009322
 open Lawlean Lawlean.Sym
 
-opaque «10분의2이하변경/1» : World → Entity → Prop
-opaque «17명이상» : World → Entity → Prop
-opaque «25명이하» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «4년» : World → Entity → Prop
 opaque «가축축산물» : World → Entity → Prop
 opaque «개의/1» : World → Entity → Prop
 opaque «검사/2» : World → Entity → Entity → Prop
@@ -32,7 +27,6 @@ opaque «두다» : World → Entity → Prop
 opaque «발표/1» : World → Entity → Prop
 opaque «보고/1» : World → Entity → Prop
 opaque «부위원장/1» : World → Entity → Prop
-opaque «부위원장2명» : World → Entity → Prop
 opaque «사무국설치/1» : World → Entity → Prop
 opaque «사업계획결산/1» : World → Entity → Prop
 opaque «사업별구분/1» : World → Entity → Prop
@@ -54,7 +48,6 @@ opaque «운용계획» : World → Entity → Prop
 opaque «위원/1» : World → Entity → Prop
 opaque «위원선출/1» : World → Entity → Prop
 opaque «위원장/2» : World → Entity → Entity → Prop
-opaque «위원장1명» : World → Entity → Prop
 opaque «위원장해임/1» : World → Entity → Prop
 opaque «위원회» : World → Entity → Prop
 opaque «의결/2» : World → Entity → Entity → Prop
@@ -92,6 +85,16 @@ opaque «행정통계보고/2» : World → Entity → Entity → Prop
 opaque «호선/1» : World → Entity → Prop
 opaque «환급/1» : World → Entity → Prop
 opaque «회계처리/1» : World → Entity → Prop
+
+opaque «□변경» : Quantity.Value → World → Entity → Prop
+opaque «날부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «남은임기□» : Quantity.Value → World → Entity → Prop
+opaque «부위원장□» : Quantity.Value → World → Entity → Prop
+opaque «위원장□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «재적위원□출석» : Quantity.Value → World → Entity → Prop
+opaque «출석위원□찬성» : Quantity.Value → World → Entity → Prop
+opaque «투표일□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -239,8 +242,6 @@ opaque «대의원자격» : World → Entity → Prop
 
 opaque «선출비용지출» : World → Entity → Entity → Prop
 
-opaque «임기4년» : World → Entity → Prop
-
 opaque «대의원총수» : World → Entity → Entity → Prop
 def «대의원총수».delegated : Delegated Unit :=
   { src := "L009322.A8.P3", instrument := "대통령령", what := "대의원의 총수 (30명 이상 250명 이하 범위)" }
@@ -293,8 +294,6 @@ opaque «추천» : World → Entity → Entity → Prop
 
 opaque «지명» : World → Entity → Entity → Prop
 
-opaque «임기2년» : World → Entity → Prop
-
 opaque «대표» : World → Entity → Entity → Prop
 
 opaque «정리» : World → Entity → Entity → Prop
@@ -328,8 +327,6 @@ opaque «운영규정제개정» : World → Entity → Entity → Prop
 opaque «폐지요건» : World → Entity → Prop
 
 opaque «주요항목지출» : World → Entity → Entity → Prop
-
-opaque «10분의2이하변경» : World → Entity → Entity → Prop
 
 opaque «의무자조금설치» : World → Entity → Entity → Prop
 
@@ -396,8 +393,6 @@ opaque «판매» : World → Entity → Entity → Prop
 opaque «도축용» : World → Entity → Prop
 
 opaque «의무자조금설치됨» : World → Entity → Prop
-
-opaque «날부터30일이내» : World → Entity → Entity → Prop
 
 opaque «중도매인등» : World → Entity → Prop
 
@@ -649,8 +644,6 @@ opaque «축산단체대표자» : World → Entity → Entity → Prop
 
 opaque «축산단체종업원» : World → Entity → Entity → Prop
 
-opaque «제33조위반행위» : World → Entity → Entity → Prop
-
 opaque «벌금형과» : World → Entity → Prop
 
 --| 축산자조금의 조성 및 운용에 관한 법률 · L009322.A2.I1 · 정의 «축산물»
@@ -801,7 +794,7 @@ def A5.N4 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 투표 (e 는 사건 k 에 관한 투표 행위)
     cond := fun w (x, k, y, a, e0) => ((«투표/1» w k) ∧ Sym.«행위자» w k x)
     --| 행위: 보고 (e 는 사건 k 의 투표 결과를 농림축산식품부장관에게 보고한 것), 투표결과 (c 는 사건 k 에 관한 투표 결과), 지체없이 (사건 a 로부터 사건 e 까지 지체 없이 이루어짐), 공표 (e 는 사건 k 의 투표 결과를 공표한 것), 투표일10일이내 (사건 투표 로부터 사건 e 까지 10일 이내), 공표절차
-    act := fun w (x, k, y, a, e0) => (∃ e c : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ («투표결과» w c k) ∧ (Sym.timely "지체 없이" "L009322.A5.P2" w a e) ∧ (∃ f : Entity, ((«공표/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f k ∧ (Sym.timely "투표일부터 10일 이내에" "L009322.A5.P2" w e0 f) ∧ («공표절차» w f))))) }
+    act := fun w (x, k, y, a, e0) => (∃ e c : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ («투표결과» w c k) ∧ (Sym.timely "지체 없이" "L009322.A5.P2" w a e) ∧ (∃ f : Entity, ((«공표/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f k ∧ («투표일□» (.bound .le (.period { days := 10 })) w e0 f) ∧ («공표절차» w f))))) }
 
 --| 축산자조금의 조성 및 운용에 관한 법률 · L009322.A6 · 규범 N1 (declaration)
 --| 재원 열거 목록(호 1~4)을 선택지 전체로 본다; 호 외의 재원은 원문에 없음
@@ -873,7 +866,7 @@ def A8.N3 : NormB (Entity) :=
     --| 조건: 선출 (사건 e: 대의원회가 개체 y 를 선출하는 행위)
     cond := fun w y => (∃ x : Entity, («선출» w x y))
     --| 행위: 임기4년 (x 의 임기는 4년)
-    act := fun w y => («임기4년» w y) }
+    act := fun w y => («임기□» (.period { years := 4 }) w y) }
 
 --| 축산자조금의 조성 및 운용에 관한 법률 · L009322.A8.P4 · 규범 N5 (obligation)
 def A8.N5 : NormB (Entity × Entity) :=
@@ -937,7 +930,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 보궐선거 (e 는 보궐선거)
     act := fun w (x, k, c) => (∃ e : Entity, ((«보궐선거» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k))
     --| 면제: 남은임기1년미만 (그 남은 임기가 1년 미만인 경우에는)
-    exempt := fun w (x, k, c) => (OT.evaluative "그 남은 임기가 1년 미만인 경우에는" "L009322.A9.P1" w c) }
+    exempt := fun w (x, k, c) => («남은임기□» (.bound .lt (.period { years := 1 })) w c) }
 
 --| 축산자조금의 조성 및 운용에 관한 법률 · L009322.A9.P2 · 규범 N2 (constitutive)
 --| '전임자 임기의 남은 기간' 은 measure 전임자임기잔여 로 처리하며 임기 술어와 결합은 암묵적
@@ -994,7 +987,7 @@ def A11.N3 : NormB (Entity) :=
     --| 조건: 의장 (x 는 의장)
     cond := fun w y => («의장» w y)
     --| 행위: 임기2년 (x 의 임기는 2년)
-    act := fun w y => («임기2년» w y) }
+    act := fun w y => («임기□» (.period { years := 2 }) w y) }
 
 --| 축산자조금의 조성 및 운용에 관한 법률 · L009322.A11.P3 · 규범 N4 (constitutive)
 def A11.N4 : NormB (Entity × Entity) :=
@@ -1038,7 +1031,7 @@ def A11.N7 : NormB (Entity) :=
     --| 조건: 감사직 (x 는 대의원회의 감사 (2명 이상 5명 이하))
     cond := fun w y => («감사직» w y)
     --| 행위: 임기2년 (x 의 임기는 2년)
-    act := fun w y => («임기2년» w y) }
+    act := fun w y => («임기□» (.period { years := 2 }) w y) }
 
 --| 축산자조금의 조성 및 운용에 관한 법률 · L009322.A12.P1 · 규범 N1 (power)
 def A12.N1 : NormB (Entity × Entity) :=
@@ -1157,7 +1150,7 @@ def A13.N4 : NormB (Entity × Entity) :=
     --| 행위: 의결 (e 는 의무자조금 폐지 의결 사건)
     act := fun w (x, c) => («의결/2» w x c)
     --| 면제: 10분의2이하변경 (c 의 지출금액 변경 비율이 10분의 2 이하임)
-    exempt := fun w (x, c) => («10분의2이하변경/1» w c) }
+    exempt := fun w (x, c) => («□변경» (.bound .le (.ratio (mkRat 2 10))) w c) }
 
 --| 축산자조금의 조성 및 운용에 관한 법률 · L009322.A13.I5 · 규범 N5 (power)
 def A13.N5 : NormB (Entity × Entity) :=
@@ -1237,7 +1230,7 @@ def A15.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (m, n) => True
     --| 행위: 위원 (x 는 관리위원회 y 의 위원)
-    act := fun w (m, n) => (∃ n : Entity, ((«위원» w n m) ∧ («17명이상» w n) ∧ («25명이하» w n))) }
+    act := fun w (m, n) => (∃ n : Entity, ((«위원» w n m) ∧ (Quantity.denotes w n (.bound .ge (.count 17 "명"))) ∧ (Quantity.denotes w n (.bound .le (.count 25 "명"))))) }
 
 --| 축산자조금의 조성 및 운용에 관한 법률 · L009322.A15.P1 · 규범 N2 (constitutive)
 def A15.N2 : NormB (Entity × Entity) :=
@@ -1270,7 +1263,7 @@ def A15.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w m => True
     --| 행위: 위원장 (x 는 위원회의 위원장), 부위원장 (x 는 관리위원회 y 의 부위원장)
-    act := fun w m => (∃ c : Entity, ((«위원장/2» w c m) ∧ (∃ d : Entity, ((«부위원장» w d m) ∧ («위원장1명» w c) ∧ («부위원장2명» w d))))) }
+    act := fun w m => (∃ c : Entity, ((«위원장/2» w c m) ∧ (∃ d : Entity, ((«부위원장» w d m) ∧ («위원장□» (.count 1 "명") w c) ∧ («부위원장□» (.count 2 "명") w d))))) }
 
 --| 축산자조금의 조성 및 운용에 관한 법률 · L009322.A15.P3 · 규범 N5 (declaration)
 def A15.N5 : NormB (Entity × Entity × Entity) :=
@@ -1292,7 +1285,7 @@ def A15.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w c => True
     --| 행위: 임기 (x 의 임기가 y 이다)
-    act := fun w c => (∃ auto7 : Entity, ((«2년» w auto7) ∧ («임기» w c auto7))) }
+    act := fun w c => (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 2 })) ∧ («임기» w c auto7))) }
 
 --| 축산자조금의 조성 및 운용에 관한 법률 · L009322.A15.P4 · 규범 N7 (declaration)
 def A15.N7 : NormB (Entity × Entity × Entity) :=
@@ -1314,7 +1307,7 @@ def A15.N8 : NormB (Entity) :=
     --| 조건: -
     cond := fun w d => True
     --| 행위: 임기 (x 의 임기가 y 이다)
-    act := fun w d => (∃ auto8 : Entity, ((«2년» w auto8) ∧ («임기» w d auto8))) }
+    act := fun w d => (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 2 })) ∧ («임기» w d auto8))) }
 
 --| 축산자조금의 조성 및 운용에 관한 법률 · L009322.A15.P5 · 규범 N9 (constitutive)
 def A15.N9 : NormB (Entity × Entity) :=
@@ -1325,7 +1318,7 @@ def A15.N9 : NormB (Entity × Entity) :=
     --| 조건: 위원 (x 는 관리위원회 y 의 위원), 위원장 (x 는 위원회의 위원장), 부위원장 (x 는 관리위원회 y 의 부위원장)
     cond := fun w (n, m) => ((«위원» w n m) ∧ ¬ («위원장/2» w n m) ∧ ¬ («부위원장» w n m))
     --| 행위: 임기 (x 의 임기가 y 이다)
-    act := fun w (n, m) => (∃ auto9 : Entity, ((«4년» w auto9) ∧ («임기» w n auto9))) }
+    act := fun w (n, m) => (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 4 })) ∧ («임기» w n auto9))) }
 
 --| 축산자조금의 조성 및 운용에 관한 법률 · L009322.A15.P6 · 규범 N10 (permission)
 --| 관리위원회 규정으로 정하는 조건부
@@ -1404,7 +1397,7 @@ def A18.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 축산업자 (x 는 국내에서 축산물을 생산하거나 생산하기 위한 가축을 사육하는 자)
     subject := fun w (x, i, k, e) => («축산업자» w x)
     --| 조건: 의무자조금설치됨 (x 인 의무자조금이 설치된 상태), 도축 (사건 e 에서 축산업자 x 가 가축 y 를 도축함), 날부터30일이내 (사건 a 로부터 사건 e 까지 30일 이내), 판매 (사건 e 에서 x 가 y(가축 또는 축산물)를 판매함(위탁 판매 포함)), 도축용 (e 의 판매가 도축용 판매임)
-    cond := fun w (x, i, k, e) => ((«의무자조금설치됨» w i) ∧ (∃ d : Entity, (((«도축/3» w d x k) ∧ («날부터30일이내» w e d)) ∨ ((«판매/3» w d x k) ∧ («도축용» w d) ∧ («날부터30일이내» w e d)))))
+    cond := fun w (x, i, k, e) => ((«의무자조금설치됨» w i) ∧ (∃ d : Entity, (((«도축/3» w d x k) ∧ («날부터□» (.bound .le (.period { days := 30 })) w e d)) ∨ ((«판매/3» w d x k) ∧ («도축용» w d) ∧ («날부터□» (.bound .le (.period { days := 30 })) w e d)))))
     --| 행위: 의무거출금 (x 는 축산업자가 의무적으로 납부하는 자금)
     act := fun w (x, i, k, e) => (∃ c : Entity, ((«의무거출금» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e c)) }
 
@@ -1919,7 +1912,7 @@ def A27.N5 : NormB (Entity × Entity) :=
     --| 조건: 위원 (x 는 관리위원회 y 의 위원)
     cond := fun w (x, y) => («위원» w x y)
     --| 행위: 호선 (x 가 위원 중에서 y 를 호선함), 임기2년 (x 의 임기는 2년)
-    act := fun w (x, y) => ((«호선» w x y) ∧ («임기2년» w y)) }
+    act := fun w (x, y) => ((«호선» w x y) ∧ («임기□» (.period { years := 2 }) w y)) }
 
 --| 축산자조금의 조성 및 운용에 관한 법률 · L009322.A27.P4 · 규범 N6 (constitutive)
 def A27.N6 : NormB (Entity × Entity) :=
@@ -1930,7 +1923,7 @@ def A27.N6 : NormB (Entity × Entity) :=
     --| 조건: 위원 (x 는 관리위원회 y 의 위원), 위원장 (x 는 위원회의 위원장), 부위원장 (x 는 관리위원회 y 의 부위원장), 감사 (x 는 법인·회사 y 의 감사)
     cond := fun w (x, y) => ((«위원» w x y) ∧ ¬ («위원장/2» w x y) ∧ ¬ («부위원장» w x y) ∧ ¬ («감사» w x y))
     --| 행위: 임기4년 (x 의 임기는 4년)
-    act := fun w (x, y) => («임기4년» w y) }
+    act := fun w (x, y) => («임기□» (.period { years := 4 }) w y) }
 
 --| 축산자조금의 조성 및 운용에 관한 법률 · L009322.A27.P5 · 규범 N7 (declaration)
 def A27.N7 : NormB (Entity) :=
@@ -1954,7 +1947,7 @@ def A27.N8 : NormB (Entity) :=
     --| 행위: 의결 (e 는 의무자조금 폐지 의결 사건), 출석위원과반수찬성 (출석위원 과반수의 찬성)
     act := fun w x => ((«의결» w x) ↔ (OT.evaluative "출석위원 과반수의 찬성" "L009322.A27.P5" w x))
     --| 면제: 재적위원3분의2출석 (재적위원 3분의 2 이상의 출석), 출석위원3분의2찬성 (출석위원 3분의 2 이상의 찬성)
-    exempt := fun w x => ((OT.evaluative "재적위원 3분의 2 이상의 출석" "L009322.A27.P5" w x) ∧ (OT.evaluative "출석위원 3분의 2 이상의 찬성" "L009322.A27.P5" w x)) }
+    exempt := fun w x => ((«재적위원□출석» (.ratio (mkRat 2 3)) w x) ∧ («출석위원□찬성» (.ratio (mkRat 2 3)) w x)) }
 
 --| 축산자조금의 조성 및 운용에 관한 법률 · L009322.A27.P6 · 규범 N9 (declaration)
 --| 위원회가 스스로 정하는 위임 사항
@@ -2140,6 +2133,7 @@ def A33 : SanctionB :=
     --| 부과 요건: 축산단체 (x 는 민법 제32조 비영리법인으로서 축산업자 전부 또는 일부를 회원으로 하는 전국단위 단체, 또는 농업협동조합중앙회), 회계처리 (x 가 회계 g 를 회계처리한다), 임의자조금회계위반 (x 가 임의자조금에 관한 회계를 다른 회계와 구분하지 않거나 명확히 하지 않은 상태 (제28조제3항 위반))
     trigger := fun w x => (∃ b : Entity, ((«축산단체» w b) ∧ («회계처리/1» w b) ∧ («임의자조금회계위반» w b)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L009322

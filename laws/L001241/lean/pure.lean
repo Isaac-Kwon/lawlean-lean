@@ -13,6 +13,9 @@ opaque Ibeop : World → Entity → Prop
 opaque Jeokyong : World → Entity → Prop
 opaque Jiwon1 : World → Entity → Prop
 
+opaque QJeokyongdaesang : Quantity.Value → World → Entity → Prop
+opaque HyeopjeongQPihaejasinbun : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Haengwi : World → Entity → Prop
 
 opaque Joyak : World → Entity → Prop
@@ -38,8 +41,6 @@ opaque Jeungwongundaeguseongwon : World → Entity → Entity → Prop
 opaque Judungundae : World → Entity → Prop
 
 opaque Sonhaebaesangcheonggusahang : World → Entity → Entity → Prop
-
-opaque Hyeopjeongje23josahang : World → Entity → Prop
 
 opaque Hyeopjeong : World → Entity → Prop
 
@@ -68,10 +69,6 @@ opaque Hajagwanrisiseol : World → Entity → Entity → Prop
 opaque Gajok : World → Entity → Entity → Prop
 
 opaque Pihaeja : World → Entity → Entity → Prop
-
-opaque Je2jojeokyongdaesang : World → Entity → Prop
-
-opaque Hyeopjeongje1jopihaejasinbun : World → Entity → Entity → Prop
 
 opaque Hapjunggukgunmuwon : World → Entity → Prop
 
@@ -113,8 +110,8 @@ def A3.N1 : NormB (Entity × Entity) :=
   { src := "L001241.A3"
     kind := .constitutive
     subject := fun w (x, y) => True
-    cond := fun w (x, y) => ((Pihaeja w y x) ∧ (Je2jojeokyongdaesang w x))
-    act := fun w (x, y) => (∀ z : Entity, ((Hyeopjeongje1jopihaejasinbun w z y) → ¬ (Jeokyong w x))) }
+    cond := fun w (x, y) => ((Pihaeja w y x) ∧ (QJeokyongdaesang (.ref "L001241.A2") w x))
+    act := fun w (x, y) => (∀ z : Entity, ((HyeopjeongQPihaejasinbun (.ref "L001241.A1") w z y) → ¬ (Jeokyong w x))) }
 
 def A4.N1 : NormB (Entity × Entity) :=
   { src := "L001241.A4"

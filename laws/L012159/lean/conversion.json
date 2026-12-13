@@ -1,16 +1,8 @@
 {
  "entries": [
   {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
-  },
-  {
    "ident": "T3geupisanggongmuwon",
    "term": "<<3급이상공무원>>"
-  },
-  {
-   "ident": "T3iljeonkkaji",
-   "term": "<<3일전까지>>"
   },
   {
    "ident": "T416sewolhochamsa",
@@ -23,6 +15,26 @@
   {
    "ident": "T6geupihagongmuwon",
    "term": "<<6급이하공무원>>"
+  },
+  {
+   "ident": "QEopmu",
+   "term": "<<□업무>>"
+  },
+  {
+   "ident": "QEttarageomjeung",
+   "term": "<<□에따라검증>>"
+  },
+  {
+   "ident": "QEttareungeomjeungsilsitongboseo",
+   "term": "<<□에따른검증실시통보서>>"
+  },
+  {
+   "ident": "QUigyeongu",
+   "term": "<<□의경우>>"
+  },
+  {
+   "ident": "QJeonkkaji",
+   "term": "<<□전까지>>"
   },
   {
    "ident": "Gajok",
@@ -1309,12 +1321,8 @@
    "term": "<<재적위원>>"
   },
   {
-   "ident": "Jaejeokwiwon3bunui2chanseong",
-   "term": "<<재적위원3분의2찬성>>"
-  },
-  {
-   "ident": "Jaejeokwiwon3bunui2chanseong1",
-   "term": "<<재적위원3분의2찬성/1>>"
+   "ident": "JaejeokwiwonQChanseong",
+   "term": "<<재적위원□찬성>>"
   },
   {
    "ident": "Jaejikjung",
@@ -1365,24 +1373,8 @@
    "term": "<<제1심판결선고>>"
   },
   {
-   "ident": "Je1hangettarageomjeung",
-   "term": "<<제1항에따라검증>>"
-  },
-  {
-   "ident": "Je1hanguigyeongu",
-   "term": "<<제1항의경우>>"
-  },
-  {
    "ident": "Je2simje3simpangyeolseongo",
    "term": "<<제2심제3심판결선고>>"
-  },
-  {
-   "ident": "Je2hangettareungeomjeungsilsitongboseo",
-   "term": "<<제2항에따른검증실시통보서>>"
-  },
-  {
-   "ident": "Je5joeopmu",
-   "term": "<<제5조업무>>"
   },
   {
    "ident": "Jegongiyu",
@@ -1929,8 +1921,8 @@
    "term": "<<형>>"
   },
   {
-   "ident": "Hyeongsasosonggigan7il",
-   "term": "<<형사소송기간7일>>"
+   "ident": "HyeongsasosonggiganQ",
+   "term": "<<형사소송기간□>>"
   },
   {
    "ident": "Hyeongseongohwakjeong",

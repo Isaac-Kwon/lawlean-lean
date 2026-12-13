@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001357
 open Lawlean Lawlean.Sym
 
-opaque «30일이상» : World → Entity → Prop
-opaque «7일이내» : World → Entity → Prop
 opaque «개최» : World → Entity → Prop
 opaque «고의지연/1» : World → Entity → Prop
 opaque «공개/1» : World → Entity → Prop
@@ -30,7 +28,6 @@ opaque «기관보유관리» : World → Entity → Entity → Prop
 opaque «기록됨» : World → Entity → Prop
 opaque «기명날인/1» : World → Entity → Prop
 opaque «기한» : World → Entity → Entity → Prop
-opaque «기한이내3일» : World → Entity → Prop
 opaque «날짜» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «따름» : World → Entity → Prop
@@ -89,6 +86,8 @@ opaque «평가결과보고/1» : World → Entity → Prop
 opaque «필요함» : World → Entity → Prop
 opaque «행정소송» : World → Entity → Prop
 opaque «협의» : World → Entity → Entity → Prop
+
+opaque «기한이내□» : Quantity.Value → World → Entity → Prop
 
 opaque «투명성확보» : World → Entity → Prop
 
@@ -355,8 +354,6 @@ opaque «위원지명위촉» : World → Entity → Entity → Prop
 opaque «외부전문가위촉» : World → Entity → Entity → Prop
 
 opaque «위원장지명» : World → Entity → Entity → Prop
-
-opaque «제23조준용» : World → Entity → Prop
 
 opaque «운영사항위임» : World → Entity → Prop
 def «운영사항위임».delegated : Delegated Unit :=
@@ -1355,7 +1352,7 @@ def A21.N1 : NormB (Entity × Entity) :=
     --| 조건: 통지받음 (제3자 y 가 공개 청구 사실을 통지받음 (정보 i 관련))
     cond := fun w (y, i) => («통지받음» w y i)
     --| 행위: -
-    act := fun w (y, i) => (∃ x : Entity, (∃ e : Entity, ((«요청» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e i ∧ («기한이내3일» w e)))) }
+    act := fun w (y, i) => (∃ x : Entity, (∃ e : Entity, ((«요청» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e i ∧ («기한이내□» (.period { days := 3 }) w e)))) }
 
 --| 공공기관의 정보공개에 관한 법률 · L001357.A21.P2 · 규범 N2 (obligation)
 def A21.N2 : NormB (Entity × Entity × Entity) :=
@@ -1390,7 +1387,7 @@ def A21.N4 : NormB (Entity × Entity) :=
     --| 조건: 통지받음 (제3자 y 가 공개 청구 사실을 통지받음 (정보 i 관련))
     cond := fun w (y, c) => (∃ i : Entity, («통지받음» w y i))
     --| 행위: -
-    act := fun w (y, c) => (∃ auto7 : Entity, ((«7일이내» w auto7) ∧ («기한» w c auto7))) }
+    act := fun w (y, c) => (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.bound .le (.period { days := 7 }))) ∧ («기한» w c auto7))) }
 
 --| 공공기관의 정보공개에 관한 법률 · L001357.A21.P3 · 규범 N5 (obligation)
 def A21.N5 : NormB (Entity × Entity × Entity) :=
@@ -1401,7 +1398,7 @@ def A21.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공개결정 (기관 x 가 정보 i 의 공개를 결정한 사건 e), 공개실시일 (사건 e 에서 정한 공개 실시 날짜 d)
     cond := fun w (x, e1, e2) => (∃ d i : Entity, ((«공개결정/3» w e1 x i) ∧ («공개실시일» w e2 d)))
     --| 행위: 간격 (공개 결정일 e1 과 실시일 e2 사이의 간격)
-    act := fun w (x, e1, e2) => (∃ auto8 : Entity, ((«30일이상» w auto8) ∧ («간격» w e1 e2 auto8))) }
+    act := fun w (x, e1, e2) => (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.bound .ge (.period { days := 30 }))) ∧ («간격» w e1 e2 auto8))) }
 
 --| 공공기관의 정보공개에 관한 법률 · L001357.A22.I1 · 규범 N1 (constitutive)
 def A22.N1 : NormB (Entity) :=

@@ -47,6 +47,8 @@ opaque Haengjeongjaejeongjiwonbangan : World → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
 opaque Hwakdaeyocheong1 : World → Entity → Prop
 
+opaque QJugi : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeok : World → Entity → Prop
 
 opaque Saram : World → Entity → Prop
@@ -174,8 +176,6 @@ opaque Teukseonghwajijeong : World → Entity → Prop
 opaque Daetongryeongryeongwiim : World → Entity → Prop
 def Daetongryeongryeongwiim.delegated : Delegated Unit :=
   { src := "L011996.A6_2.P5", instrument := "대통령령", what := "지원전략의 내용, 수립절차 등 필요 사항" }
-
-opaque T5nyeonjugi : World → Entity → Prop
 
 opaque Sebujiwonjeonryak : World → Entity → Prop
 
@@ -569,7 +569,7 @@ def A6_2.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011996.A6_2.P1"
     kind := .obligation
     subject := fun w (x, e, c) => (Jeongbu w x)
-    cond := fun w (x, e, c) => (((Sidogibongyehoek w c) ∨ (Sidosihaenggyehoek w c)) ∧ (T5nyeonjugi w e))
+    cond := fun w (x, e, c) => (((Sidogibongyehoek w c) ∨ (Sidosihaenggyehoek w c)) ∧ (QJugi (.period { years := 5 }) w e))
     act := fun w (x, e, c) => ((Surip w e c) ∧ Sym.Actor w e x ∧ (Jiwonjeonryak w c)) }
 
 def A6_2.N2 : NormB (Entity × Entity × Entity) :=

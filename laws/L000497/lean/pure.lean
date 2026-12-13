@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000497
 open Lawlean Lawlean.Sym
 
-opaque T3cheoneokwon : World → Entity → Prop
 opaque Gyeolsan : World → Entity → Prop
 opaque Bojeon1 : World → Entity → Prop
 opaque Saeop1 : World → Entity → Prop
@@ -260,7 +259,7 @@ def A4.N1 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w y => (Gongsa w y)
     cond := fun w y => True
-    act := fun w y => (∃ auto1 : Entity, ((T3cheoneokwon w auto1) ∧ (Jabongeumaek w auto1 y))) }
+    act := fun w y => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.money 300000000000)) ∧ (Jabongeumaek w auto1 y))) }
 
 def A4.N2 : NormB (Entity) :=
   { src := "L000497.A4"
@@ -407,6 +406,7 @@ def A17 : SanctionB :=
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A9.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 end Lawlean.Sym.L000497

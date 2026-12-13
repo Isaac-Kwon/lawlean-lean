@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013970
 open Lawlean Lawlean.Sym
 
-opaque «30일이내» : World → Entity → Prop
 opaque «같이» : World → Entity → Entity → Prop
 opaque «개발행위자» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -98,7 +97,6 @@ opaque «작성또는인가» : World → Entity → Entity → Entity → Prop
 opaque «재결신청/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «전부환지방식시행» : World → Entity → Prop
-opaque «제1항각호사항» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제안/1» : World → Entity → Prop
 opaque «제안자» : World → Entity → Entity → Prop
@@ -136,6 +134,19 @@ opaque «협의요청접수/1» : World → Entity → Prop
 opaque «협의회참석요청» : World → Entity → Prop
 opaque «환지/1» : World → Entity → Prop
 opaque «환지방식사업시행» : World → Entity → Prop
+
+opaque «□각호사항» : Quantity.Value → World → Entity → Prop
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□해당사항포함» : Quantity.Value → World → Entity → Prop
+opaque «기한내□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
+opaque «통지후□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «토지이용규제기본법8조준용» : World → Entity → Prop
+
+opaque «공익사업법제23조제1항적용배제» : World → Entity → Prop
+
+opaque «공익사업법제28조제1항적용배제» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -301,8 +312,6 @@ opaque «정비» : World → Entity → Entity → Prop
 
 opaque «여건변화» : World → Entity → Entity → Prop
 
-opaque «주기5년» : World → Entity → Prop
-
 opaque «공업지역기본계획수립» : World → Entity → Prop
 
 opaque «정관» : World → Entity → Entity → Prop
@@ -440,8 +449,6 @@ opaque «요청일» : World → Entity → Entity → Prop
 
 opaque «의견없음» : World → Entity → Prop
 
-opaque «30일경과» : World → Entity → Entity → Prop
-
 opaque «의무» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
@@ -547,8 +554,6 @@ opaque «관계서류송부» : World → Entity → Entity → Prop
 opaque «일반열람» : World → Entity → Entity → Prop
 
 opaque «지형도면고시» : World → Entity → Prop
-
-opaque «토지이용규제기본법8조준용» : World → Entity → Prop
 
 opaque «협의요청접수» : World → Entity → Entity → Prop
 
@@ -672,8 +677,6 @@ opaque «산업정비구역내공업지역정비사업» : World → Entity → 
 
 opaque «위탁등사항» : World → Entity → Prop
 
-opaque «도시개발법제12조» : World → Entity → Entity → Prop
-
 opaque «법인» : World → Entity → Prop
 
 opaque «지분» : World → Entity → Entity → Prop
@@ -771,10 +774,6 @@ opaque «사업인정받음» : World → Entity → Entity → Prop
 
 opaque «재결신청» : World → Entity → Entity → Prop
 
-opaque «공익사업법제23조제1항적용배제» : World → Entity → Prop
-
-opaque «공익사업법제28조제1항적용배제» : World → Entity → Prop
-
 opaque «환지받을자» : World → Entity → Prop
 
 opaque «환지» : World → Entity → Entity → Prop
@@ -786,8 +785,6 @@ opaque «사업완료» : World → Entity → Prop
 opaque «공업지역정비구역토지소유자» : World → Entity → Prop
 
 opaque «적합시설설치자» : World → Entity → Entity → Prop
-
-opaque «제27조사업시행자토지소유자» : World → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Prop
 
@@ -954,8 +951,6 @@ opaque «사업시행» : World → Entity → Entity → Prop
 opaque «공업지역정비사업» : World → Entity → Prop
 
 opaque «공공기관등» : World → Entity → Prop
-
-opaque «제23조제5항경우» : World → Entity → Prop
 
 opaque «심의대상계획» : World → Entity → Prop
 
@@ -1148,8 +1143,6 @@ opaque «감정가격이하공급» : World → Entity → Prop
 opaque «복합개발촉진» : World → Entity → Prop
 
 opaque «완화적용» : World → Entity → Entity → Prop
-
-opaque «제1항해당사항포함» : World → Entity → Prop
 
 opaque «완화기준정함» : World → Entity → Entity → Prop
 
@@ -1552,7 +1545,7 @@ def A9.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 공업지역기본계획 (x 는 제4조 국가공업지역기본방침에 따라 공업지역 전부에 대해 관리·활성화 정책방향을 수립하는 계획), 통지 (시장군수등 x 가 계획 p 를 통지한다), 시장군수등 (x 는 시장·군수 또는 구청장 등 기초 지방자치단체장)
     cond := fun w (x, p, c, a, e) => ((«공업지역기본계획» w p) ∧ («통지» w a p) ∧ (∃ auto1 : Entity, ((«시장군수등» w auto1) ∧ Sym.«행위자» w a auto1)) ∧ Sym.«상대방» w a x)
     --| 행위: 제시 (지방의회 x 가 의견 c 를 제시한다), 통지후60일내 (사건 a 로부터 e 까지 60일 이내)
-    act := fun w (x, p, c, a, e) => (∃ e c : Entity, ((«제시» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ Sym.«내용» w e c ∧ (Sym.timely "통지한 날부터 60일 이내에" "L013970" w a e))) }
+    act := fun w (x, p, c, a, e) => (∃ e c : Entity, ((«제시» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ Sym.«내용» w e c ∧ («통지후□» (.bound .le (.period { days := 60 })) w a e))) }
 
 --| 도시 공업지역의 관리 및 활성화에 관한 특별법 · L013970.A10.P1 · 규범 N1 (obligation)
 --| 확정·공고 절차 전체를 한 규범으로 묶음; 대통령령 위임 부분 포함
@@ -1612,7 +1605,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 관할 (x (법원) 는 사건 y 를 관할한다), 공업지역기본계획 (x 는 제4조 국가공업지역기본방침에 따라 공업지역 전부에 대해 관리·활성화 정책방향을 수립하는 계획)
     cond := fun w (x, c, e) => ((«관할» w x c) ∧ («공업지역기본계획» w c))
     --| 행위: 타당성검토 (e 는 계획 c 의 타당성 여부를 검토하는 행위), 주기5년 (5년 주기로 도래하는 시점)
-    act := fun w (x, c, e) => (∃ e : Entity, ((«타당성검토/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («주기5년» w e)))
+    act := fun w (x, c, e) => (∃ e : Entity, ((«타당성검토/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («주기□» (.period { years := 5 }) w e)))
     --| 면제: 여건변화 (지역 여건변화 등 고려 사유가 발생함)
     exempt := fun w (x, c, e) => (∃ e : Entity, ((«여건변화/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -2020,7 +2013,7 @@ def A19.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 협의요청 (사건 e 는 관계 행정기관장에게 제1항에 따른 협의 요청이 도달한 것), 요청일 (개체 d 는 협의 요청 k 를 받은 날)
     cond := fun w (x, k, d, e) => ((«협의요청» w k x) ∧ («요청일» w d k))
     --| 행위: 의견제시 (사건 e 는 협의 요청에 대해 의견을 제시하는 행위), 기한내30일 (30일 이내)
-    act := fun w (x, k, d, e) => (∃ e : Entity, ((«의견제시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Sym.timely "30일 이내" "L013970.A19.P2" w d e))) }
+    act := fun w (x, k, d, e) => (∃ e : Entity, ((«의견제시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («기한내□» (.period { days := 30 }) w d e))) }
 
 --| 도시 공업지역의 관리 및 활성화에 관한 특별법 · L013970.A20.P1 · 규범 N1 (obligation)
 --| 대통령령으로 정하는 바에 따라 공보에 고시
@@ -2841,7 +2834,7 @@ def A32.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수등 (x 는 시장·군수 또는 구청장 등 기초 지방자치단체장)
     subject := fun w (x, i, a) => («시장군수등» w x)
     --| 조건: 실시계획 (c 는 사업 e 에 관한 실시계획 문서), 사항 (x 는 계획에 포함되어야 할 사항)
-    cond := fun w (x, i, a) => ((«실시계획/1» w i) ∧ («작성또는인가» w a x i) ∧ («사항» w i) ∧ («제1항각호사항» w i))
+    cond := fun w (x, i, a) => ((«실시계획/1» w i) ∧ («작성또는인가» w a x i) ∧ («사항» w i) ∧ («□각호사항» (.ref "L013970.A32.P1") w i))
     --| 행위: 협의 (사건 e 는 관계 행정기관장과의 협의 절차), 미리 (사건 a 이전에 사건 e 가 있었음)
     act := fun w (x, i, a) => (∃ e : Entity, ((«협의/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.evaluative2 "미리" "L013970.A41.P3" w e a))) }
 
@@ -2854,7 +2847,7 @@ def A32.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 협의요청 (사건 e 는 관계 행정기관장에게 제1항에 따른 협의 요청이 도달한 것)
     cond := fun w (x, r, e) => ((«협의요청/1» w r) ∧ («받음» w x r))
     --| 행위: 의견 (x 는 협의에 대한 의견), 제시 (지방의회 x 가 의견 c 를 제시한다)
-    act := fun w (x, r, e) => (∃ c : Entity, ((«의견» w c) ∧ («제시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto29 : Entity, ((«30일이내» w auto29) ∧ («기한» w e auto29))))) }
+    act := fun w (x, r, e) => (∃ c : Entity, ((«의견» w c) ∧ («제시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.bound .le (.period { days := 30 }))) ∧ («기한» w e auto29))))) }
 
 --| 도시 공업지역의 관리 및 활성화에 관한 특별법 · L013970.A32.P4 · 규범 N7 (permission)
 --| 구성 방법은 대통령령에 위임
@@ -3300,7 +3293,7 @@ def A50.N2 : NormB (Entity × Entity) :=
     --| 주체: 공공기관등 (x 는 한국토지주택공사 등 공공기관 및 지방공기업이다)
     subject := fun w (x, e) => («공공기관등» w x)
     --| 조건: 공업지역정비사업 (x 는 산업정비구역 또는 산업혁신구역에서 수립·시행하는 공업지역정비사업이다), 산업혁신거점개발 (공공기관등의 동시 수립 목적 요건), 제23조제5항경우 (산업정비구역계획 수립이 제23조제5항의 경우에 해당한다)
-    cond := fun w (x, e) => ((«공업지역정비사업» w e) ∧ (OT.evaluative "산업혁신 거점개발 등 효율적인 사업시행을 위하여" "L013970.A50.P2" w e) ∧ ((«제23조제5항경우» w e) ∨ ¬ («제23조제5항경우» w e)))
+    cond := fun w (x, e) => ((«공업지역정비사업» w e) ∧ (OT.evaluative "산업혁신 거점개발 등 효율적인 사업시행을 위하여" "L013970.A50.P2" w e) ∧ ((«□경우» (.ref "L013970.A23.P5") w e) ∨ ¬ («□경우» (.ref "L013970.A23.P5") w e)))
     --| 행위: 동시수립가능 (x 는 산업정비구역계획·산업혁신구역계획·실시계획을 동시에 수립할 수 있는 행위의 주체다), 사업시행 (사건 e 는 공업지역정비사업의 시행이다)
     act := fun w (x, e) => (∃ e : Entity, ((«동시수립가능» w x) ∧ («사업시행» w e x))) }
 
@@ -3763,7 +3756,7 @@ def A69.N2 : NormB (Entity × Entity) :=
     --| 주체: 시장군수등 (x 는 시장·군수 또는 구청장 등 기초 지방자치단체장), 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, i) => ((«시장군수등» w x) ∨ («국토교통부장관» w x))
     --| 조건: 사업 (공업지역정비사업의 대상이 되는 사업 개체), 제1항해당사항포함 (x 는 제1항 각 호의 어느 하나에 해당하는 사항이 포함된 사업), 효율적시행필요 (효율 목적상 필요성)
-    cond := fun w (x, i) => ((«사업» w i) ∧ (∃ b : Entity, ((«제1항해당사항포함» w b) ∧ («포함됨» w b i) ∧ (Sym.evaluative2 "효율적인 준공검사를 위하여 필요하면" "L013970.A39.P2" w x i))))
+    cond := fun w (x, i) => ((«사업» w i) ∧ (∃ b : Entity, ((«□해당사항포함» (.ref "L013970.A69.P1") w b) ∧ («포함됨» w b i) ∧ (Sym.evaluative2 "효율적인 준공검사를 위하여 필요하면" "L013970.A39.P2" w x i))))
     --| 행위: 완화기준정함 (x 가 사항 y 에 대하여 완화된 기준을 정하여 시행함)
     act := fun w (x, i) => (∃ c : Entity, («완화기준정함» w x c)) }
 
@@ -3910,7 +3903,8 @@ def A82.P1.I1 : SanctionB :=
     --| 부과 요건: 조사측량방해 (x 가 y 에 대한 조사 또는 측량을 거부하거나 방해함)
     trigger := fun w x => («조사측량방해» w x x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 도시 공업지역의 관리 및 활성화에 관한 특별법 · L013970.A82.P1.I2 · 과태료 (필수, 국토교통부장관 또는 시장·군수등)
 def A82.P1.I2 : SanctionB :=
@@ -3920,7 +3914,8 @@ def A82.P1.I2 : SanctionB :=
     --| 부과 요건: 검사방해 (x 가 y 에 대한 검사를 거부·방해·기피함)
     trigger := fun w x => («검사방해» w x x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 도시 공업지역의 관리 및 활성화에 관한 특별법 · L013970.A82.P2.I1 · 과태료 (필수, 국토교통부장관 또는 시장·군수등)
 def A82.P2.I1 : SanctionB :=
@@ -3930,7 +3925,8 @@ def A82.P2.I1 : SanctionB :=
     --| 부과 요건: 업무외업무 (x 가 공업지역정비사업이 아닌 업무 y 를 수행함)
     trigger := fun w x => («업무외업무» w x x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 도시 공업지역의 관리 및 활성화에 관한 특별법 · L013970.A82.P2.I2 · 과태료 (필수, 국토교통부장관 또는 시장·군수등)
 def A82.P2.I2 : SanctionB :=
@@ -3940,7 +3936,8 @@ def A82.P2.I2 : SanctionB :=
     --| 부과 요건: 무단출입 (x 가 y 토지에 제63조제1항의 출입 요건 없이 출입함)
     trigger := fun w x => («무단출입» w x x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 도시 공업지역의 관리 및 활성화에 관한 특별법 · L013970.A82.P2.I3 · 과태료 (필수, 국토교통부장관 또는 시장·군수등)
 def A82.P2.I3 : SanctionB :=
@@ -3950,7 +3947,8 @@ def A82.P2.I3 : SanctionB :=
     --| 부과 요건: 서류미제출 (x 가 y 서류 또는 도면을 넘기지 아니함)
     trigger := fun w x => («서류미제출» w x x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 도시 공업지역의 관리 및 활성화에 관한 특별법 · L013970.A82.P2.I4 · 과태료 (필수, 국토교통부장관 또는 시장·군수등)
 def A82.P2.I4 : SanctionB :=
@@ -3960,7 +3958,8 @@ def A82.P2.I4 : SanctionB :=
     --| 부과 요건: 보고불이행 (x 가 y 보고를 하지 않거나 거짓 보고함)
     trigger := fun w x => («보고불이행» w x x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 도시 공업지역의 관리 및 활성화에 관한 특별법 · L013970.A82.P2.I5 · 과태료 (필수, 국토교통부장관 또는 시장·군수등)
 def A82.P2.I5 : SanctionB :=
@@ -3970,7 +3969,8 @@ def A82.P2.I5 : SanctionB :=
     --| 부과 요건: 자료불이행 (x 가 y 자료를 제출하지 않거나 거짓 제출함)
     trigger := fun w x => («자료불이행» w x x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 도시 공업지역의 관리 및 활성화에 관한 특별법 · L013970 · 간주 «의견없음»
 def A9.P2 : Deeming :=

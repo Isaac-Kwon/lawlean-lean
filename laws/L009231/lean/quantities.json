@@ -1,0 +1,30 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_age": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "만18세이상",
+   "owner": "def:전환복무대상자",
+   "src": "L009231.A3.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 18
+     }
+    }
+   ]
+  }
+ ]
+}

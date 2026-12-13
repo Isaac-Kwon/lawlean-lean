@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011366
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «고시지역/1» : World → Entity → Prop
 opaque «관계기관» : World → Entity → Prop
 opaque «관련정보지원/1» : World → Entity → Prop
@@ -312,8 +311,6 @@ opaque «취소» : World → Entity → Prop
 
 opaque «인증취소의사» : World → Entity → Entity → Prop
 
-opaque «제9조제1항처분» : World → Entity → Prop
-
 opaque «청문» : World → Entity → Prop
 
 opaque «청문실시» : World → Entity → Entity → Prop
@@ -610,7 +607,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, p) => True
     --| 행위: 종합계획 (x 는 제약산업육성ㆍ지원종합계획(종합계획)), 수립 (x 는 종합계획을 수립하는 행위의 주체 자리), 5년주기 (사건 a 가 5년 주기로 반복됨)
-    act := fun w (x, p) => (∃ p : Entity, ((«종합계획» w p) ∧ («수립» w p) ∧ (Sym.evaluative2 "5년마다" "L011366.A4.P1" w p p) ∧ Sym.«행위자» w p x)) }
+    act := fun w (x, p) => (∃ p : Entity, ((«종합계획» w p) ∧ («수립» w p) ∧ (Quantity.span .le ({ years := 5 }) w p p) ∧ Sym.«행위자» w p x)) }
 
 --| 제약산업 육성 및 지원에 관한 특별법 · L011366.A4.P2.I1 · 규범 N2 (obligation)
 def A4.N2 : NormB (Entity × Entity × Entity) :=
@@ -962,7 +959,7 @@ def A8.N1 : NormB (Entity × Entity) :=
     --| 조건: 인증 (a 는 혁신형 제약기업 인증 행위)
     cond := fun w (i, a) => ((«인증» w i) ∧ («인증받은날» w a i))
     --| 행위: 인증유효 (인증 i 가 사건 e 시점에 유효하다), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (i, a) => (∃ e : Entity, ((«인증유효» w e i) ∧ («기간» w e) ∧ («시작» w e a) ∧ (∃ auto14 : Entity, ((«3년» w auto14) ∧ («길이» w e auto14))))) }
+    act := fun w (i, a) => (∃ e : Entity, ((«인증유효» w e i) ∧ («기간» w e) ∧ («시작» w e a) ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { years := 3 })) ∧ («길이» w e auto14))))) }
 
 --| 제약산업 육성 및 지원에 관한 특별법 · L011366.A8.P2 · 규범 N2 (power)
 --| 주체 x 는 원문에 명시되지 않아 암묵 결속; 연장 여부는 재평가 결과에 따른 재량

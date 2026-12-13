@@ -11,9 +11,9 @@ opaque Seolchi1 : World → Entity → Prop
 opaque I : World → Entity → Prop
 opaque Jeongham1 : World → Entity → Prop
 
-opaque Gakgeupbeopwonseolchigwanhaljeongham : World → Entity → Entity → Prop
-
 opaque Beopjojikbeopje3jo3hang : World → Entity → Prop
+
+opaque Gakgeupbeopwonseolchigwanhaljeongham : World → Entity → Entity → Prop
 
 opaque Beopwon : World → Entity → Prop
 
@@ -50,10 +50,6 @@ opaque Jeongham : World → Entity → Entity → Prop
 opaque Gakgeupbeopwon : World → Entity → Prop
 
 opaque Jibangbeopwonttoneunjiwon : World → Entity → Prop
-
-opaque Je34jo1hang1hosageon : World → Entity → Prop
-
-opaque Je34jo1hang2hosageon : World → Entity → Prop
 
 opaque Sigunbeopwonseolchi : World → Entity → Entity → Prop
 

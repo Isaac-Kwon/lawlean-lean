@@ -1,0 +1,35 @@
+{
+ "counts": {
+  "kept_kind": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항의경우",
+   "owner": "A6.N4",
+   "src": "L000445.A6.P3",
+   "status": "typed",
+   "stem": "□의경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000445.A6.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "def",
+   "name": "제10조행위",
+   "owner": "A11.N1",
+   "src": "L000445.A11.P1",
+   "status": "kept_kind"
+  }
+ ]
+}

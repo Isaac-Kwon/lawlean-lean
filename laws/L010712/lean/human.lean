@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010712
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «공개» : World → Entity → Entity → Prop
 opaque «관계기관장» : World → Entity → Prop
 opaque «교육과정이수/1» : World → Entity → Prop
@@ -45,6 +43,9 @@ opaque «환경교육도시지정/1» : World → Entity → Prop
 opaque «환경교육수행/1» : World → Entity → Prop
 opaque «환경교육주간지정/1» : World → Entity → Prop
 opaque «활용» : World → Entity → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «환경학습권보장» : World → Entity → Prop
 
@@ -465,8 +466,6 @@ opaque «부정지정» : World → Entity → Entity → Prop
 
 opaque «지정요건불충족» : World → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «환경교육주간» : World → Entity → Prop
 
 opaque «환경교육주간지정» : World → Entity → Entity → Prop
@@ -594,10 +593,6 @@ opaque «징역» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «처벌대상» : World → Entity → Prop
-
-opaque «제16조6항위반» : World → Entity → Entity → Prop
-
-opaque «제16조7항위반» : World → Entity → Entity → Prop
 
 opaque «명칭사용금지» : World → Entity → Prop
 
@@ -761,7 +756,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: 환경교육 (환경교육 (정의어))
     cond := fun w (x, i) => («환경교육» w i)
     --| 행위: 국가계획수립 (사건 e 에서 x 가 국가계획 i 를 수립한다)
-    act := fun w (x, i) => (∃ e : Entity, ((«국가계획수립» w e x) ∧ Sym.«대상» w e i ∧ (∃ auto1 : Entity, ((«5년» w auto1) ∧ («주기» w e auto1))))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«국가계획수립» w e x) ∧ Sym.«대상» w e i ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 5 })) ∧ («주기» w e auto1))))) }
 
 --| 환경교육의 활성화 및 지원에 관한 법률 · L010712.A5.P2 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity × Entity) :=
@@ -1625,7 +1620,7 @@ def A21.N4 : NormB (Entity) :=
     --| 조건: 지정 (c 는 기관 x 가 받은 환경교육사 양성기관 지정)
     cond := fun w p => (∃ x : Entity, («지정» w x p))
     --| 행위: 유효기간 (x 의 지정 유효기간이 y 이다)
-    act := fun w p => (∃ auto8 : Entity, ((«3년» w auto8) ∧ («유효기간» w p auto8))) }
+    act := fun w p => (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 3 })) ∧ («유효기간» w p auto8))) }
 
 --| 환경교육의 활성화 및 지원에 관한 법률 · L010712.A21.P5 · 규범 N5 (power)
 def A21.N5 : NormB (Entity × Entity) :=
@@ -1657,7 +1652,7 @@ def A22.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, p, i) => («기후에너지환경부장관» w x)
     --| 조건: 우수프로그램 (x 는 우수 환경교육프로그램), 제1호해당 (x 는 제1호(부정한 방법 지정)에 해당하는 프로그램), 지정요건불충족 (x 는 제21조제7항에 따른 지정요건을 충족하지 못하게 된 프로그램)
-    cond := fun w (x, p, i) => ((«우수프로그램» w p) ∧ ((«제1호해당» w p) ∨ («지정요건불충족» w p)))
+    cond := fun w (x, p, i) => ((«우수프로그램» w p) ∧ ((«□해당» (.ref "L010712.A22.P1.I1") w p) ∨ («지정요건불충족» w p)))
     --| 행위: 취소 (x 는 취소의 의사표시), 지정 (c 는 기관 x 가 받은 환경교육사 양성기관 지정)
     act := fun w (x, p, i) => (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«지정/1» w auto9) ∧ Sym.«대상» w e auto9)) ∧ Sym.«내용» w e p))
     --| 면제: -
@@ -1916,7 +1911,7 @@ def A33.P1 : SanctionB :=
     --| 주체: 처벌대상 (x 는 제33조 각 호에 해당하여 처벌받는 사람), 징역 (x 는 징역), 벌금 (x 는 벌금)
     subject := fun w x => (∀ x : Entity, ((«처벌대상» w x) → ((«징역» w x) ∨ («벌금» w x))))
     --| 부과 요건: 제16조6항위반 (x 가 사건 e 로 제16조제6항을 위반함(자격증을 다른 사람에게 빌려줌)), 제16조7항위반 (x 가 사건 e 로 제16조제7항을 위반함(자격증을 빌리거나 대여를 알선함)), 처벌대상 (x 는 제33조 각 호에 해당하여 처벌받는 사람)
-    trigger := fun w x => (∀ x : Entity, (((∃ e : Entity, («제16조6항위반» w e x)) ∨ (∃ e : Entity, («제16조7항위반» w e x))) → («처벌대상» w x)))
+    trigger := fun w x => (∀ x : Entity, (((∃ e : Entity, («□위반» (.ref "L010712.A16.P6") w e x)) ∨ (∃ e : Entity, («□위반» (.ref "L010712.A16.P7") w e x))) → («처벌대상» w x)))
     capOk := fun w x m => True
     violates := [] }
 

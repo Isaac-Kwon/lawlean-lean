@@ -36,6 +36,9 @@ opaque «행위» : World → Entity → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 opaque «활동» : World → Entity → Prop
 
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+
 opaque «제고» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
@@ -206,8 +209,6 @@ opaque «분야별심층조사» : World → Entity → Prop
 opaque «실태조사방법등» : World → Entity → Prop
 def «실태조사방법등».delegated : Delegated Unit :=
   { src := "L013470.A7.P3", instrument := "보건복지부령", what := "실태조사의 내용과 방법 등에 필요한 사항" }
-
-opaque «3년주기» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
 
@@ -418,8 +419,6 @@ opaque «보고자료제출» : World → Entity → Entity → Prop
 opaque «출입검사» : World → Entity → Entity → Entity → Prop
 
 opaque «관계공무원» : World → Entity → Prop
-
-opaque «제1항해당» : World → Entity → Prop
 
 opaque «증표» : World → Entity → Prop
 
@@ -749,7 +748,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, i, k) => («보건복지부장관» w x)
     --| 조건: 보건의료인력등 (x 는 보건의료인력등(보건의료인력 및 관련 인력)), 3년주기 (실태조사가 3년마다 행해짐)
-    cond := fun w (x, i, k) => ((«보건의료인력등» w i) ∧ («3년주기» w k))
+    cond := fun w (x, i, k) => ((«보건의료인력등» w i) ∧ («□주기» (.period { years := 3 }) w k))
     --| 행위: 실태조사 (c 는 사건 k 에 대한 실태조사 결과), 조사항목 (c 는 실태조사 항목 중 하나로 열거된 사항)
     act := fun w (x, i, k) => (∃ c : Entity, (∃ e : Entity, ((«실태조사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («조사항목» w c i)))) }
 
@@ -1268,7 +1267,7 @@ def A19.N3 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L013470.A19.P2"
     kind := .obligation
     --| 주체: 관계공무원 (x 는 관계 공무원), 제1항해당 (x 는 제1항에 따라 출입ㆍ검사하는 자)
-    subject := fun w (x, c, e, y) => ((«관계공무원» w x) ∧ («제1항해당» w x))
+    subject := fun w (x, c, e, y) => ((«관계공무원» w x) ∧ («□해당» (.ref "L013470.A19.P1") w x))
     --| 조건: 증표 (x 는 출입ㆍ검사 권한을 표시하는 증표), 권한표시 (증표 c 가 사람 x 의 출입ㆍ검사 권한을 표시한다)
     cond := fun w (x, c, e, y) => ((«증표» w c) ∧ («권한표시» w c x))
     --| 행위: 제시 (사건 e 는 증표를 관계인에게 내보이는 행위), 관계인 (x 는 관계인)

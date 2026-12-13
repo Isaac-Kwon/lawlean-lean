@@ -505,11 +505,11 @@ def Inteonetjusojawon : World → Entity → Prop :=
 def Inteonetjusogwanrigigwan : World → Entity → Prop :=
   fun w x => ((Inteonetjinheungwon w x) ∨ (((Beopin w x) ∨ (Danche w x)) ∧ (∃ y : Entity, ((Inteonetjinheungwon w y) ∧ (Witak w y x)))))
 
-def Inteonetjusogwanridaehaengja : World → Entity → Prop :=
-  fun w x => (∃ y : Entity, ((Inteonetjusogwanrigigwan w y) ∧ (Seonjeong w y x)))
-
 def Choesangwidomeindeungrokeopche : World → Entity → Prop :=
   fun w x => ((Eopche w x) ∧ (Deungrokeopmudaehaeng w x))
+
+def Inteonetjusogwanridaehaengja : World → Entity → Prop :=
+  fun w x => (∃ y : Entity, ((Inteonetjusogwanrigigwan w y) ∧ (Seonjeong w y x)))
 
 def Inteonetjusogwanrigigwandeung : World → Entity → Prop :=
   fun w x => ((Inteonetjusogwanrigigwan w x) ∨ (Inteonetjusogwanridaehaengja w x) ∨ (Choesangwidomeindeungrokeopche w x))
@@ -1115,14 +1115,16 @@ def A25.P1 : SanctionB :=
     subject := fun w x => (Bunjaengjojeongwiwon w x)
     trigger := fun w x => (∃ c : Entity, (((OT.evaluative "비밀" "L009627.A23" w c) ∧ (∃ y : Entity, (Nuseol w x y c))) ∨ (Mokjeokoesayong w x c)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 def A25.P1_2 : SanctionB :=
   { src := "L009627.A25", sort := "벌금", imposer := "법원", mandatory := false
     subject := fun w x => (Bunjaengjojeongwiwon w x)
     trigger := fun w x => (∃ c : Entity, (((OT.evaluative "비밀" "L009627.A23" w c) ∧ (∃ y : Entity, (Nuseol w x y c))) ∨ (Mokjeokoesayong w x c)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 def A27.P1.I1 : SanctionB :=
   { src := "L009627", sort := "과태료", imposer := "과학기술정보통신부장관", mandatory := true

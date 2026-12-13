@@ -42,7 +42,6 @@ opaque «적용» : World → Entity → Entity → Prop
 opaque «적용대상» : World → Entity → Prop
 opaque «적용대상/2» : World → Entity → Entity → Prop
 opaque «정보이용제공/2» : World → Entity → Entity → Prop
-opaque «제1항조건» : World → Entity → Prop
 opaque «제3자보호» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출/2» : World → Entity → Entity → Prop
@@ -56,6 +55,10 @@ opaque «행정조사반영/1» : World → Entity → Prop
 opaque «행정조사실시/2» : World → Entity → Entity → Prop
 opaque «행정조사활동/1» : World → Entity → Prop
 opaque «현장조사실시/1» : World → Entity → Prop
+
+opaque «□조건» : Quantity.Value → World → Entity → Prop
+opaque «□출석» : Quantity.Value → World → Entity → Entity → Prop
+opaque «통지기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -248,8 +251,6 @@ opaque «목적달성불능» : World → Entity → Prop
 opaque «조사원» : World → Entity → Prop
 
 opaque «종결» : World → Entity → Entity → Prop
-
-opaque «1회출석» : World → Entity → Entity → Prop
 
 opaque «이행안함» : World → Entity → Entity → Prop
 
@@ -871,7 +872,7 @@ def A9.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 조사원 (x 는 조사원)
     subject := fun w (x, k, y, s) => («조사원» w x)
     --| 조건: 이행안함 (y 가 출석요구서 s 의 내용을 이행하지 아니한다), 목적달성불능 (행정조사의 목적을 달성할 수 없다), 1회출석 (조사 k 가 조사대상자 y 의 1회 출석으로 이루어진다)
-    cond := fun w (x, k, y, s) => (¬ ((«이행안함» w y s) ∧ («목적달성불능» w k)) ∧ («1회출석» w k y))
+    cond := fun w (x, k, y, s) => (¬ ((«이행안함» w y s) ∧ («목적달성불능» w k)) ∧ («□출석» (.count 1 "회") w k y))
     --| 행위: 종결 (사건 e 에서 x 가 조사 k 를 종결한다)
     act := fun w (x, k, y, s) => (∃ e : Entity, ((«종결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -979,7 +980,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 조사대상자 (x 는 행정조사의 대상이 되는 법인ㆍ단체 또는 그 기관이나 개인)
     subject := fun w (y, x, i) => («조사대상자» w y)
     --| 조건: 사전통지 (x 는 행정조사의 사전통지)
-    cond := fun w (y, x, i) => (∃ n : Entity, ((«사전통지» w n) ∧ Sym.«대상» w n i ∧ Sym.«상대방» w n y ∧ («제1항조건» w i)))
+    cond := fun w (y, x, i) => (∃ n : Entity, ((«사전통지» w n) ∧ Sym.«대상» w n i ∧ Sym.«상대방» w n y ∧ («□조건» (.ref "L010443.A14.P1") w i)))
     --| 행위: 신청 (x 는 법원에 대한 신청), 장 (x 는 행정기관의 장)
     act := fun w (y, x, i) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ (∃ auto18 : Entity, ((«공동조사실시» w auto18) ∧ Sym.«대상» w e auto18)) ∧ («장» w x))) }
 
@@ -1106,7 +1107,7 @@ def A18.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 연기요청받음 (기관 x 가 연기요청 r 을 받음), 연기신청서 (x 는 연기하고자 하는 기간과 사유가 포함된 연기신청서)
     cond := fun w (x, r, y, a, e) => ((«연기요청받음» w x r) ∧ («연기신청서» w r) ∧ («시점» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a r)
     --| 행위: 연기여부결정 (사건 e 가 연기요청 r 에 대해 연기 여부를 결정함), 통지기한7일 (사건 a 로부터 사건 e 까지 7일 이내), 조사대상자 (x 는 행정조사의 대상이 되는 법인ㆍ단체 또는 그 기관이나 개인), 연기여부통지 (사건 e 가 조사대상자 y 에게 연기 여부를 통지함)
-    act := fun w (x, r, y, a, e) => (∃ e : Entity, ((«연기여부결정» w e r) ∧ Sym.«행위자» w e x ∧ (Sym.timely "연기요청을 받은 날부터 7일 이내에" "L010443.A18.P3" w a e) ∧ (∀ y : Entity, ((«조사대상자» w y) → (∃ f : Entity, ((«연기여부통지» w f y) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ (Sym.timely "연기요청을 받은 날부터 7일 이내에" "L010443.A18.P3" w a f))))))) }
+    act := fun w (x, r, y, a, e) => (∃ e : Entity, ((«연기여부결정» w e r) ∧ Sym.«행위자» w e x ∧ («통지기한□» (.period { days := 7 }) w a e) ∧ (∀ y : Entity, ((«조사대상자» w y) → (∃ f : Entity, ((«연기여부통지» w f y) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («통지기한□» (.period { days := 7 }) w a f))))))) }
 
 --| 행정조사기본법 · L010443.A19.P1 · 규범 N1 (permission)
 --| '제3자' 는 명시 주체 미정; 과도한 비용 술어는 vocab 에 없어 공백
@@ -1315,7 +1316,7 @@ def A24.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 행정조사 (x 는 정책결정 등을 위해 정보나 자료를 수집하는 행정조사), 결과확정 (사건 k 의 조사결과 확정), 결과 (c 는 행정조사의 결과), 특별규정있음 (x 에 관하여 y 법률에 특별한 규정이 있다)
     cond := fun w (x, k, c, a, e) => ((«행정조사» w k) ∧ («결과확정» w a k) ∧ («결과» w c) ∧ ¬ («특별규정있음» w x k))
     --| 행위: 조사대상자 (x 는 행정조사의 대상이 되는 법인ㆍ단체 또는 그 기관이나 개인), 결과통지 (사건 e 가 행정조사 결과 c 를 조사대상자에게 통지하는 행위), 통지기한7일 (사건 a 로부터 사건 e 까지 7일 이내)
-    act := fun w (x, k, c, a, e) => (∃ y : Entity, ((«조사대상자» w y) ∧ (∃ e : Entity, ((«결과통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Sym.timely "연기요청을 받은 날부터 7일 이내에" "L010443.A18.P3" w a e)))))
+    act := fun w (x, k, c, a, e) => (∃ y : Entity, ((«조사대상자» w y) ∧ (∃ e : Entity, ((«결과통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («통지기한□» (.period { days := 7 }) w a e)))))
     --| 면제: 특별규정있음 (x 에 관하여 y 법률에 특별한 규정이 있다)
     exempt := fun w (x, k, c, a, e) => («특별규정있음» w x k) }
 

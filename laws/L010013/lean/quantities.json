@@ -1,0 +1,60 @@
+{
+ "counts": {
+  "index": 1,
+  "ref_unresolved": 2,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "제1호가목해당",
+   "owner": "A8.N1",
+   "ref": {
+    "item": 1,
+    "sub": "가"
+   },
+   "src": "L010013.A8",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "제1호가목해당",
+   "owner": "A8.N1",
+   "ref": {
+    "item": 1,
+    "sub": "가"
+   },
+   "src": "L010013.A8",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수60",
+   "owner": "A15.N1",
+   "src": "L010013.A15.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "사망경과60년",
+   "owner": "A15.N2",
+   "src": "L010013.A15.P1",
+   "status": "typed",
+   "stem": "사망경과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 60
+    }
+   ]
+  }
+ ]
+}

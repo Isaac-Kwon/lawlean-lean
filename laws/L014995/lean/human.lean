@@ -34,10 +34,6 @@ opaque «의무복무규정적용» : World → Entity → Prop
 opaque «의무복무위반/1» : World → Entity → Prop
 opaque «의무복무지역/2» : World → Entity → Entity → Prop
 opaque «입학한» : World → Entity → Entity → Prop
-opaque «제2항2호사유» : World → Entity → Prop
-opaque «제2항3호사유» : World → Entity → Prop
-opaque «제2항각호사유» : World → Entity → Prop
-opaque «졸업후3년이내국가시험불합격» : World → Entity → Prop
 opaque «중단» : World → Entity → Entity → Entity → Prop
 opaque «지방자치단체장» : World → Entity → Prop
 opaque «지역의사선발전형으로» : World → Entity → Prop
@@ -49,6 +45,11 @@ opaque «행정재정지원/1» : World → Entity → Prop
 opaque «향상/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «환급/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□각호사유» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «면허정지횟수□» : Quantity.Value → World → Entity → Prop
+opaque «졸업후□국가시험불합격» : Quantity.Value → World → Entity → Prop
 
 opaque «의사» : World → Entity → Prop
 
@@ -292,8 +293,6 @@ opaque «계약기간만료» : World → Entity → Entity → Prop
 
 opaque «의료기관지역» : World → Entity → Entity → Prop
 
-opaque «제7조3항의료기관» : World → Entity → Prop
-
 opaque «계약기관» : World → Entity → Entity → Prop
 
 opaque «근무» : World → Entity → Entity → Prop
@@ -323,8 +322,6 @@ opaque «근무불능» : World → Entity → Entity → Prop
 opaque «중단사유» : World → Entity → Entity → Prop
 
 opaque «지원중단» : World → Entity → Entity → Prop
-
-opaque «제2호사유» : World → Entity → Prop
 
 opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
@@ -393,8 +390,6 @@ opaque «면허취소» : World → Entity → Prop
 opaque «시정명령이행불이행» : World → Entity → Entity → Prop
 
 opaque «의무복무위반» : World → Entity → Entity → Prop
-
-opaque «면허정지횟수3회이상» : World → Entity → Prop
 
 opaque «청문» : World → Entity → Prop
 
@@ -569,7 +564,7 @@ def A6.N2 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, c) => («사람» w x)
     --| 조건: 제적 (x 가 퇴학 등으로 제적된 상태), 자퇴 (x 가 자퇴한 상태), 의무복무기간중면허취소 (x 가 제7조 의무복무 기간 중 의사 면허가 취소된 상태), 의무복무위반 (x 가 제7조 의무복무를 이행하지 아니함 (사건 i 와 무관하게 x 의 상태))
-    cond := fun w (x, c) => ((«학비등지원받음» w x) ∧ ((«제적» w x) ∨ («자퇴» w x) ∨ («졸업후3년이내국가시험불합격» w x) ∨ («의무복무기간중면허취소» w x) ∨ («의무복무위반/1» w x)))
+    cond := fun w (x, c) => ((«학비등지원받음» w x) ∧ ((«제적» w x) ∨ («자퇴» w x) ∨ («졸업후□국가시험불합격» (.bound .le (.period { years := 3 })) w x) ∨ («의무복무기간중면허취소» w x) ∨ («의무복무위반/1» w x)))
     --| 행위: 반환금반환의무 (x 가 반환금 y 를 반환하여야 함)
     act := fun w (x, c) => («반환금반환의무» w x c)
     --| 면제: -
@@ -582,7 +577,7 @@ def A6.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (e, x, c) => («국가» w x)
     --| 조건: -
-    cond := fun w (e, x, c) => (∃ l : Entity, ((«반환금납부» w x l) ∧ («제2항2호사유» w x)))
+    cond := fun w (e, x, c) => (∃ l : Entity, ((«반환금납부» w x l) ∧ («□사유» (.ref "L014995.A6.P2.I2") w x)))
     --| 행위: 환급 (e 는 납부된 반환금을 사람에게 환급하는 행위)
     act := fun w (e, x, c) => (∃ e : Entity, ((«환급/3» w e x c) ∧ («의무복무규정적용» w x))) }
 
@@ -594,7 +589,7 @@ def A6.N4 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, c) => («국가» w x)
     --| 조건: 부득이사유 (사유 s 가 부득이한 사유에 해당)
-    cond := fun w (x, c) => ((«제2항각호사유» w x) ∧ (OT.evaluative "부득이한 사유" "" w x))
+    cond := fun w (x, c) => ((«□각호사유» (.ref "L014995.A6.P2") w x) ∧ (OT.evaluative "부득이한 사유" "" w x))
     --| 행위: -
     act := fun w (x, c) => («반환금부분면제» w x c) }
 
@@ -606,7 +601,7 @@ def A6.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (e, x, c) => («보건복지부장관» w x)
     --| 조건: -
-    cond := fun w (e, x, c) => («제2항3호사유» w c)
+    cond := fun w (e, x, c) => («□사유» (.ref "L014995.A6.P2.I3") w c)
     --| 행위: 반환금감면 (보건복지부장관이 반환금 y 를 감면하는 행위 (의무복무 기간 고려))
     act := fun w (e, x, c) => (∃ e : Entity, («반환금감면/3» w e x c)) }
 
@@ -956,7 +951,7 @@ def A17.N2 : NormB (Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, i) => («보건복지부장관» w x)
     --| 조건: 복무형지역의사 (x 는 복무형 지역의사), 면허정지횟수3회이상 (x 가 제1항에 따른 면허 자격 정지를 3회 이상 받음), 의무복무위반 (x 가 제7조 의무복무를 이행하지 아니함 (사건 i 와 무관하게 x 의 상태))
-    cond := fun w (x, i) => ((«복무형지역의사» w i) ∧ ((«면허정지횟수3회이상» w i) ∨ («의무복무위반» w i x)))
+    cond := fun w (x, i) => ((«복무형지역의사» w i) ∧ ((«면허정지횟수□» (.bound .ge (.count 3 "회")) w i) ∨ («의무복무위반» w i x)))
     --| 행위: 면허취소 (x 는 의사 면허가 취소된 상태)
     act := fun w (x, i) => (∃ e : Entity, ((«면허취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 

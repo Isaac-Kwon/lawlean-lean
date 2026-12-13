@@ -107,8 +107,6 @@ opaque Guseongunyeongpilyosahang : World → Entity → Prop
 def Guseongunyeongpilyosahang.delegated : Delegated Unit :=
   { src := "L010721.A4.P6", instrument := "대통령령", what := "법교육위원회 구성·운영에 필요한 사항" }
 
-opaque Je1hangje4hangoe : World → Entity → Prop
-
 opaque Gyoyuk : World → Entity → Prop
 
 opaque Beopmunhwajinheungsenteo : World → Entity → Prop

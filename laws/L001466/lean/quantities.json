@@ -1,0 +1,450 @@
+{
+ "counts": {
+  "ceilings_differ": 1,
+  "index": 2,
+  "ordinal": 1,
+  "typed": 23,
+  "typed_denotes": 5,
+  "typed_generic": 18
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A59",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L001466.A59",
+   "status": "differ"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제56조행위",
+   "owner": "def:밀수품",
+   "src": "L001466.A65.P1",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001466.A56"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제57조행위",
+   "owner": "def:밀수품",
+   "src": "L001466.A65.P1",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001466.A57"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제59조행위",
+   "owner": "def:밀수품",
+   "src": "L001466.A65.P1",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001466.A59"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조제1호지역",
+   "owner": "A7.N1",
+   "src": "L001466.A7.P1",
+   "status": "typed",
+   "stem": "□지역",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001466.A5.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3개월내",
+   "owner": "A11.N8",
+   "src": "L001466.A11.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수50",
+   "owner": "A17.N5",
+   "src": "L001466.A17.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수10",
+   "owner": "A17.N8",
+   "src": "L001466.A17.P5",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항감면",
+   "owner": "A20.N2",
+   "src": "L001466.A20.P2",
+   "status": "typed",
+   "stem": "□감면",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001466.A20.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "60개월",
+   "owner": "A26_3.N3",
+   "src": "L001466.A26_3.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 60,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제8조제2항",
+   "owner": "A28_2.N3",
+   "src": "L001466.A28_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001466.A8.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제10조의2전량국외반출조건반입",
+   "owner": "A29.N8",
+   "src": "L001466.A29.P7",
+   "status": "typed",
+   "stem": "□전량국외반출조건반입",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001466.A10_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항본문에따른",
+   "owner": "A30.N2",
+   "src": "L001466.A30.P2",
+   "status": "typed",
+   "stem": "□본문에따른",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001466.A30.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제출일로부터5년이내",
+   "owner": "A31.N3",
+   "src": "L001466.A31.P3",
+   "status": "typed",
+   "stem": "제출일로부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제10조의2",
+   "owner": "A34.N1",
+   "src": "L001466.A34.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001466.A10_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "관세법제157조",
+   "owner": "A37.N2",
+   "src": "L001466.A37.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A157"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "관세법제234물품",
+   "owner": "A41.N1",
+   "src": "L001466.A41.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제56조행위",
+   "owner": "A62.N1",
+   "src": "L001466.A62.P1",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001466.A56"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제57조행위",
+   "owner": "A62.N1",
+   "src": "L001466.A62.P1",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001466.A57"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제59조행위",
+   "owner": "A62.N1",
+   "src": "L001466.A62.P1",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001466.A59"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제56조행위",
+   "owner": "A62.N2",
+   "src": "L001466.A62.P2",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001466.A56"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제57조행위",
+   "owner": "A62.N2",
+   "src": "L001466.A62.P2",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001466.A57"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제59조행위",
+   "owner": "A62.N2",
+   "src": "L001466.A62.P2",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001466.A59"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제56조행위",
+   "owner": "A62.N2",
+   "src": "L001466.A62.P2",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001466.A56"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제57조행위",
+   "owner": "A62.N2",
+   "src": "L001466.A62.P2",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001466.A57"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제59조행위",
+   "owner": "A62.N2",
+   "src": "L001466.A62.P2",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001466.A59"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "관세법제247조제2항대상",
+   "owner": "L001466.A36.P2.deem",
+   "src": "L001466.A36.P2",
+   "status": "typed",
+   "stem": "□대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001556.A247.P2"
+    }
+   ]
+  }
+ ]
+}

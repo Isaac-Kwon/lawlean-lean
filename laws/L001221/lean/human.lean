@@ -19,6 +19,9 @@ opaque «지휘/1» : World → Entity → Prop
 opaque «지휘감독/1» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 
+opaque «□준용» : Quantity.Value → World → Entity → Prop
+opaque «□지정선임» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적달성도모» : World → Entity → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
@@ -96,8 +99,6 @@ opaque «행정청장지휘받음» : World → Entity → Prop
 opaque «수행자지정» : World → Entity → Entity → Prop
 
 opaque «공익법무관지정대상» : World → Entity → Prop
-
-opaque «제5조지정선임» : World → Entity → Entity → Prop
 
 opaque «해임» : World → Entity → Entity → Prop
 
@@ -194,20 +195,6 @@ opaque «조정사건» : World → Entity → Prop
 opaque «중재사건» : World → Entity → Prop
 
 opaque «비송사건» : World → Entity → Prop
-
-opaque «제2조준용» : World → Entity → Prop
-
-opaque «제3조준용» : World → Entity → Prop
-
-opaque «제4조준용» : World → Entity → Prop
-
-opaque «제5조준용» : World → Entity → Prop
-
-opaque «제6조준용» : World → Entity → Prop
-
-opaque «제7조준용» : World → Entity → Prop
-
-opaque «제8조준용» : World → Entity → Prop
 
 opaque «권한» : World → Entity → Prop
 
@@ -333,7 +320,7 @@ def A6.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법무부장관 (x 는 법무부장관)
     subject := fun w (x, y, z) => («법무부장관» w x)
     --| 조건: 제5조지정선임 (x 가 제5조제1항 또는 제2항에 따라 y 를 지정하거나 선임했다)
-    cond := fun w (x, y, z) => («제5조지정선임» w z y)
+    cond := fun w (x, y, z) => («□지정선임» (.ref "L001221.A5") w z y)
     --| 행위: 해임 (사건 e 로 법무부장관이 y 의 해임을 하게 한다)
     act := fun w (x, y, z) => (∃ e : Entity, ((«해임» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z)) }
 
@@ -446,7 +433,7 @@ def A12.N1 : NormB (Entity) :=
     --| 조건: 조정사건 (x 는 조정사건이다), 중재사건 (x 는 중재사건이다), 비송사건 (x 는 그 밖의 비송사건이다)
     cond := fun w x => ((«조정사건» w x) ∨ («중재사건» w x) ∨ («비송사건» w x))
     --| 행위: 제2조준용 (x 에 제2조(국가의 대표자)가 준용된다), 제3조준용 (x 에 제3조가 준용된다), 제4조준용 (x 에 제4조가 준용된다), 제5조준용 (x 에 제5조가 준용된다), 제6조준용 (x 에 제6조가 준용된다), 제7조준용 (x 에 제7조가 준용된다), 제8조준용 (x 에 제8조(소송총괄관의 임명)가 준용된다)
-    act := fun w x => ((«제2조준용» w x) ∧ («제3조준용» w x) ∧ («제4조준용» w x) ∧ («제5조준용» w x) ∧ («제6조준용» w x) ∧ («제7조준용» w x) ∧ («제8조준용» w x)) }
+    act := fun w x => ((«□준용» (.ref "L001221.A2") w x) ∧ («□준용» (.ref "L001221.A3") w x) ∧ («□준용» (.ref "L001221.A4") w x) ∧ («□준용» (.ref "L001221.A5") w x) ∧ («□준용» (.ref "L001221.A6") w x) ∧ («□준용» (.ref "L001221.A7") w x) ∧ («□준용» (.ref "L001221.A8") w x)) }
 
 --| 국가를 당사자로 하는 소송에 관한 법률 · L001221.A13 · 규범 N1 (permission)
 --| 위임 권한의 범위는 제3조·제6조·제8조제2항에 한정되며, 위임방식은 대통령령으로 정함

@@ -9,8 +9,6 @@ open Lawlean Lawlean.Sym
 
 opaque «1종항만배후단지내/1» : World → Entity → Prop
 opaque «1종항만배후단지입주» : World → Entity → Prop
-opaque «20일» : World → Entity → Prop
-opaque «30년이내» : World → Entity → Prop
 opaque «개발사업포함» : World → Entity → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «개최» : World → Entity → Prop
@@ -39,7 +37,6 @@ opaque «국가취득토지/1» : World → Entity → Prop
 opaque «권리설정처분/1» : World → Entity → Prop
 opaque «귀속대상» : World → Entity → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기간10년단위» : World → Entity → Prop
 opaque «기간경과» : World → Entity → Entity → Prop
 opaque «기관장» : World → Entity → Prop
 opaque «노무제공» : World → Entity → Prop
@@ -134,8 +131,6 @@ opaque «전문성기관» : World → Entity → Prop
 opaque «정보관리민원» : World → Entity → Prop
 opaque «정보관리필요/1» : World → Entity → Prop
 opaque «정비보수조치/1» : World → Entity → Prop
-opaque «제41조제1항제2항적용» : World → Entity → Prop
-opaque «제93조준용/1» : World → Entity → Prop
 opaque «제안/1» : World → Entity → Prop
 opaque «제안자» : World → Entity → Prop
 opaque «제작일» : World → Entity → Entity → Prop
@@ -208,6 +203,16 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «협조요청/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «환지/1» : World → Entity → Prop
+
+opaque «□□적용» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□단서해당» : Quantity.Value → World → Entity → Prop
+opaque «□무상사용중» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□자격» : Quantity.Value → World → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Prop
+opaque «□한정» : Quantity.Value → World → Entity → Prop
+opaque «경과□» : Quantity.Value → World → Entity → Prop
+opaque «기간□단위» : Quantity.Value → World → Entity → Prop
+opaque «일부□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -316,8 +321,6 @@ opaque «반영» : World → Entity → Entity → Prop
 opaque «검토» : World → Entity → Entity → Prop
 
 opaque «수립됨» : World → Entity → Prop
-
-opaque «경과5년» : World → Entity → Prop
 
 opaque «항만기본계획» : World → Entity → Prop
 
@@ -430,8 +433,6 @@ opaque «산입» : World → Entity → Entity → Prop
 opaque «성실유지관리» : World → Entity → Entity → Prop
 
 opaque «타인사용허용» : World → Entity → Entity → Entity → Prop
-
-opaque «제3항무상사용중» : World → Entity → Entity → Prop
 
 opaque «국가또는시도» : World → Entity → Prop
 
@@ -1045,8 +1046,6 @@ opaque «제안» : World → Entity → Entity → Prop
 
 opaque «수립제안» : World → Entity → Prop
 
-opaque «제50조자격» : World → Entity → Prop
-
 opaque «종합계획미수립지역» : World → Entity → Prop
 
 opaque «처리결과통지» : World → Entity → Entity → Prop
@@ -1084,8 +1083,6 @@ opaque «수용사용대상» : World → Entity → Entity → Prop
 opaque «권리자» : World → Entity → Prop
 
 opaque «통지» : World → Entity → Entity → Prop
-
-opaque «제46조제2항단서해당» : World → Entity → Prop
 
 opaque «고시후별도고시» : World → Entity → Entity → Prop
 
@@ -1197,8 +1194,6 @@ opaque «대통령령고시절차» : World → Entity → Prop
 def «대통령령고시절차».delegated : Delegated Unit :=
   { src := "L001737.A51.P5", instrument := "대통령령", what := "고시 및 서류 송부의 방법" }
 
-opaque «제1항실시계획» : World → Entity → Prop
-
 opaque «도시군관리계획결정사항» : World → Entity → Prop
 
 opaque «보존» : World → Entity → Entity → Prop
@@ -1285,8 +1280,6 @@ opaque «자연친화적개발» : World → Entity → Prop
 
 opaque «입체적개발» : World → Entity → Prop
 
-opaque «일부3분의1이내» : World → Entity → Prop
-
 opaque «국가기관» : World → Entity → Prop
 
 opaque «항만공사» : World → Entity → Prop
@@ -1322,8 +1315,6 @@ opaque «요청받음» : World → Entity → Entity → Prop
 opaque «조치» : World → Entity → Entity → Prop
 
 opaque «요청일» : World → Entity → Entity → Prop
-
-opaque «30일이내» : World → Entity → Entity → Prop
 
 opaque «공유재산» : World → Entity → Prop
 
@@ -1364,8 +1355,6 @@ opaque «사용허가대부종료시» : World → Entity → Entity → Prop
 opaque «시설물종류고려» : World → Entity → Entity → Prop
 
 opaque «갱신» : World → Entity → Entity → Prop
-
-opaque «1회한정» : World → Entity → Prop
 
 opaque «기간내한정» : World → Entity → Entity → Prop
 
@@ -1647,8 +1636,6 @@ opaque «필요기반시설» : World → Entity → Prop
 
 opaque «우선지원» : World → Entity → Entity → Prop
 
-opaque «도시개발법제55조준용» : World → Entity → Entity → Prop
-
 opaque «자금지원조치» : World → Entity → Entity → Prop
 
 opaque «입주기업체» : World → Entity → Prop
@@ -1832,8 +1819,6 @@ opaque «관할시도지사» : World → Entity → Prop
 opaque «관계중앙행정기관장» : World → Entity → Prop
 
 opaque «손실보상대상» : World → Entity → Entity → Prop
-
-opaque «제93조준용» : World → Entity → Entity → Prop
 
 opaque «사업» : World → Entity → Prop
 
@@ -2260,7 +2245,7 @@ def A5.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c, e) => True
     --| 행위: 항만기본계획수립 (x 가 항만기본계획 c 를 10년 단위로 수립하는 사건 e)
-    act := fun w (x, c, e) => (∃ e c : Entity, ((«항만기본계획수립» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («기간10년단위» w c))) }
+    act := fun w (x, c, e) => (∃ e c : Entity, ((«항만기본계획수립» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («기간□단위» (.period { years := 10 }) w c))) }
 
 --| 항만법 · L001737.A5.P2 · 규범 N3 (obligation)
 def A5.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2461,7 +2446,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, p, t) => («해양수산부장관» w x)
     --| 조건: 항만기본계획 (x 는 항만기본계획 (제5조 제2항 정의)), 수립됨 (x 는 항만기본계획으로서 수립된 상태이다), 경과5년 (x 는 수립된 날부터 5년이 지난 시점이다)
-    cond := fun w (x, p, t) => ((«항만기본계획» w p) ∧ («수립됨» w p) ∧ («경과5년» w t))
+    cond := fun w (x, p, t) => ((«항만기본계획» w p) ∧ («수립됨» w p) ∧ («경과□» (.period { years := 5 }) w t))
     --| 행위: 검토 (사건 e 에서 x 가 개체 y(타당성)를 검토한다)
     act := fun w (x, p, t) => (∃ e : Entity, ((«검토/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e t ∧ Sym.«내용» w e p)) }
 
@@ -2543,7 +2528,7 @@ def A9.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리청 (x 는 항만의 개발 및 관리에 관한 행정업무를 수행하는 행정관청 (관리청))
     subject := fun w (x, y, e) => (∃ b : Entity, ((«관리청» w b) ∧ («주체» w x b)))
     --| 조건: 허가신청 (사건 e 에서 x 가 허가를 신청함)
-    cond := fun w (x, y, e) => ((«허가신청/1» w y) ∧ (∃ auto2 : Entity, ((«20일» w auto2) ∧ («기간경과» w y auto2))))
+    cond := fun w (x, y, e) => ((«허가신청/1» w y) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { days := 20 })) ∧ («기간경과» w y auto2))))
     --| 행위: 허가여부통지 (사건 e 에서 x 가 신청에 대한 허가 여부를 통지함)
     act := fun w (x, y, e) => (∃ e : Entity, ((«허가여부통지» w x e) ∧ Sym.«상대방» w e y))
     --| 대체 이행: -
@@ -2785,7 +2770,7 @@ def A15.N5 : NormB (Entity × Entity) :=
     --| 주체: 비관리청 (x 는 관리청이 아닌 항만개발 주체이다)
     subject := fun w (x, y) => («비관리청» w x)
     --| 조건: 제3항무상사용중 (x 가 제3항에 따라 항만시설 y 를 무상으로 사용하고 있음)
-    cond := fun w (x, y) => («제3항무상사용중» w x y)
+    cond := fun w (x, y) => («□무상사용중» (.ref "L001737.A15.P3") w x y)
     --| 행위: 성실유지관리 (x 가 무상사용 중인 항만시설 y 를 성실하게 유지·관리함)
     act := fun w (x, y) => («성실유지관리» w x y) }
 
@@ -2796,7 +2781,7 @@ def A15.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 비관리청 (x 는 관리청이 아닌 항만개발 주체이다)
     subject := fun w (x, y, z) => («비관리청» w x)
     --| 조건: 제3항무상사용중 (x 가 제3항에 따라 항만시설 y 를 무상으로 사용하고 있음)
-    cond := fun w (x, y, z) => («제3항무상사용중» w x y)
+    cond := fun w (x, y, z) => («□무상사용중» (.ref "L001737.A15.P3") w x y)
     --| 행위: 타인사용허용 (x 가 무상사용 중인 항만시설 y 를 타인 z 에게 사용하게 함)
     act := fun w (x, y, z) => («타인사용허용» w x y z) }
 
@@ -3513,7 +3498,7 @@ def A42.N1 : NormB (Entity × Entity) :=
     --| 주체: 관리청 (x 는 항만의 개발 및 관리에 관한 행정업무를 수행하는 행정관청 (관리청))
     subject := fun w (x, y) => ((«관리청» w x) ∨ («항만시설운영자» w x) ∨ («임대계약자» w x))
     --| 조건: 사용 (y 가 토지 또는 시설 i 를 사용한다)
-    cond := fun w (x, y) => ((«항만시설사용자» w y) ∧ («사용/1» w y) ∧ («제41조제1항제2항적용» w y))
+    cond := fun w (x, y) => ((«항만시설사용자» w y) ∧ («사용/1» w y) ∧ («□□적용» (.ref "L001737.A41.P1") (.ref "L001737.A41.P2") w y))
     --| 행위: 사용료징수가능 (x 가 항만시설 사용자로부터 사용료를 징수할 수 있는 상태)
     act := fun w (x, y) => («사용료징수가능» w x)
     --| 면제: 사용료면제가능 (x 가 대통령령으로 정하는 자 y 에 대해 사용료의 전부 또는 일부를 면제할 수 있음)
@@ -3937,7 +3922,7 @@ def A47.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001737.A47.P1"
     kind := .permission
     --| 주체: 제50조자격 (x 는 제50조제1항 각 호의 어느 하나에 해당하는 자)
-    subject := fun w (x, a, e, y) => («제50조자격» w x)
+    subject := fun w (x, a, e, y) => («□자격» (.ref "L001737.A50") w x)
     --| 조건: 종합계획적합범위 (종합계획에 적합한 범위에서), 종합계획미수립지역 (지역 a 는 종합계획이 수립되지 아니한 지역)
     cond := fun w (x, a, e, y) => ((Sym.evaluative2 "종합계획에 적합한 범위에서" "L001737.A47.P1" w x a) ∨ («종합계획미수립지역» w a))
     --| 행위: 제안 (e 는 개체 y(수립 또는 변경 수립)에 대한 제안 행위), 장관 (x 는 해양수산부장관), 수립제안 (y 는 항만배후단지개발계획의 수립 또는 변경 수립)
@@ -4022,7 +4007,7 @@ def A48.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, z, i) => («해양수산부장관» w x)
     --| 조건: 제46조제2항단서해당 (x 는 제46조제2항 단서에 해당하는 경우), 구역 (x 는 항만배후단지 구역), 고시 (사건 e 가 고시 행위), 수용사용대상 (x 는 개발사업 y 를 위해 수용하거나 사용할 토지·물건·권리)
-    cond := fun w (x, z, i) => ((«제46조제2항단서해당» w i) ∧ («구역» w z) ∧ («고시» w z) ∧ (∃ y : Entity, («수용사용대상» w y i)))
+    cond := fun w (x, z, i) => ((«□단서해당» (.ref "L001737.A46.P2") w i) ∧ («구역» w z) ∧ («고시» w z) ∧ (∃ y : Entity, («수용사용대상» w y i)))
     --| 행위: 고시후별도고시 (x 가 지정 고시 후 세부목록 y 를 별도로 고시한다)
     act := fun w (x, z, i) => (∃ y : Entity, (∃ e : Entity, ((«고시후별도고시» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))) }
 
@@ -4304,7 +4289,7 @@ def A54.N1 : NormB (Entity × Entity) :=
     --| 주체: 사업시행자 (x 는 사업시행자)
     subject := fun w (x, y) => («사업시행자» w x)
     --| 조건: 일부3분의1이내 (x 는 항만배후단지 전체 면적의 3분의 1 이내의 일부)
-    cond := fun w (x, y) => ((«항만배후단지일부» w y) ∧ («일부3분의1이내» w y))
+    cond := fun w (x, y) => ((«항만배후단지일부» w y) ∧ («일부□» (.bound .le (.ratio (mkRat 1 3))) w y))
     --| 행위: 원형지 (x 는 조성되지 아니한 상태의 토지), 공급계획승인 (사건 e 로 해양수산부장관이 공급계획 c 를 승인함), 공급계약체결 (사건 e 로 사업시행자 x 가 원형지개발자 y 와 공급계약 k 를 체결함), 개발 (사건 e 에서 x 가 항만배후단지 일부 y 를 개발함)
     act := fun w (x, y) => (∃ c e z : Entity, ((«원형지» w c) ∧ («공급계획승인» w e c) ∧ («공급계약체결» w e x z) ∧ («개발» w e z y))) }
 
@@ -4445,7 +4430,7 @@ def A55.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 요청받음 (기관 x 가 사건 e 의 요청을 받는다), 요청일 (사건 e 는 사건 r 의 요청을 받은 날이다)
     cond := fun w (z, r, c) => ((«요청받음» w z r) ∧ («요청일» w r c))
     --| 행위: 조치 (사건 e 에서 x 가 협의에 필요한 조치를 한다), 30일이내 (사건 a 에서 사건 e 까지 30일 이내)
-    act := fun w (z, r, c) => (∃ a : Entity, ((«조치» w a z) ∧ («30일이내» w c a))) }
+    act := fun w (z, r, c) => (∃ a : Entity, ((«조치» w a z) ∧ (Quantity.span .le ({ days := 30 }) w c a))) }
 
 --| 항만법 · L001737.A56.P1 · 규범 N1 (permission)
 --| 조건(개발완료)은 조건 원자로 취급; 매각예약 행위는 permission
@@ -4469,7 +4454,7 @@ def A57.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 항만배후단지개발사업 (x 는 항만배후단지를 개발하는 사업), 원활시행 (원활한 시행을 위하여), 특필요성 (특히 필요하다고 인정하는 경우), 사업시행자 (x 는 사업시행자), 항만배후단지내국유재산 (x 는 항만배후단지에 있는 국유재산)
     cond := fun w (x, y, z) => ((«항만배후단지개발사업» w z) ∧ (OT.evaluative "원활한 시행을 위하여" "L001737.A57.P1" w x) ∧ (OT.evaluative "특히 필요하다고 인정하는 경우" "L001737.A57.P1" w x) ∧ («사업시행자» w y) ∧ («항만배후단지내국유재산» w z))
     --| 행위: 대부 (대부: 일반재산을 일정 기간 국가 외의 자에게 대부함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, z) => (∃ e : Entity, ((«대부» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z ∧ (∃ auto11 : Entity, ((«30년이내» w auto11) ∧ («기간/2» w e auto11)))))
+    act := fun w (x, y, z) => (∃ e : Entity, ((«대부» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.bound .le (.period { years := 30 }))) ∧ («기간/2» w e auto11)))))
     --| 면제: -
     exempt := fun w (x, y, z) => False
     --| 대체 이행: -
@@ -4483,7 +4468,7 @@ def A57.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, k, e0) => («국가» w x)
     --| 조건: 기간종료 (x 는 사용허가 또는 대부 기간이 끝난 국유재산), 최초기간 (x 는 최초의 사용허가 또는 대부 기간), 1회한정 (사건 e 가 1회에 한정됨)
-    cond := fun w (x, k, e0) => ((«기간종료» w k) ∧ («최초기간» w k) ∧ («1회한정» w e0))
+    cond := fun w (x, k, e0) => ((«기간종료» w k) ∧ («최초기간» w k) ∧ («□한정» (.count 1 "회") w e0))
     --| 행위: 갱신 (사건 e: 종전 사용허가 또는 대부계약을 갱신함), 기간내한정 (사건 e 의 기간이 최초 기간을 초과하지 않음)
     act := fun w (x, k, e0) => (∃ e : Entity, ((«갱신» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e k ∧ («기간내한정» w e k))) }
 
@@ -4618,7 +4603,7 @@ def A61.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 준공확인증명서발급 (사건 e 로 개체 x 가 준공확인증명서를 발급받음), 국가취득토지 (개체 y 가 국가가 취득한 토지임 (사업시행으로)), 대통령령토지 (대통령령으로 정하는 토지)
     cond := fun w (x, y, e) => ((«준공확인증명서발급» w e x) ∧ («국가취득토지/1» w y) ∧ («대통령령토지» w y))
     --| 행위: 매도청구 (x 는 토지 매도를 청구하는 청구(권)), 1년이내 (사건 a 에서 사건 e 까지 1년 이내)
-    act := fun w (x, y, e) => ((«매도청구» w y) ∧ (Sym.timely "1년 이내" "L001737.A61.P1" w e y)) }
+    act := fun w (x, y, e) => ((«매도청구» w y) ∧ (Quantity.span .le ({ years := 1 }) w e y)) }
 
 --| 항만법 · L001737.A61.P1 · 규범 N2 (prohibition)
 --| 국가 거절 금지; 사용 경우 제외는 exempt
@@ -5507,7 +5492,7 @@ def A94.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 처분 (x 가 i 를 처분함)
     cond := fun w (x, k, a) => ((«처분/1» w k) ∧ Sym.«행위자» w k x)
     --| 행위: 제93조준용 (사건 a 에 제93조제1항부터 제4항까지를 준용하여 적용한다)
-    act := fun w (x, k, a) => (∃ e : Entity, ((«제93조준용/1» w e) ∧ Sym.«대상» w e a)) }
+    act := fun w (x, k, a) => (∃ e : Entity, ((«□준용» (.ref "L001737.A93") w e) ∧ Sym.«대상» w e a)) }
 
 --| 항만법 · L001737.A95.P1 · 규범 N1 (obligation)
 --| 손실을 받은 자 y 는 조건 안에서 존재 양화되었으나 act 와 직접 결속되지 않음
@@ -6043,7 +6028,8 @@ def A107.N1 : SanctionB :=
     --| 부과 요건: 항만시설변경 (사건 e 에서 x 가 항만시설 i 의 구조 또는 위치를 변경함)
     trigger := fun w x => (∃ e i k : Entity, ((«항만시설변경» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 항만법 · L001737.A108.I1 · 형벌 (필수, 법원)
 def A108.I1 : SanctionB :=
@@ -6053,7 +6039,8 @@ def A108.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A108.N1 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 항만법 · L001737.A108.I2 · 형벌 (필수, 법원)
 def A108.I2 : SanctionB :=
@@ -6063,7 +6050,8 @@ def A108.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A108.N2 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 항만법 · L001737.A108.I3 · 형벌 (필수, 법원)
 def A108.I3 : SanctionB :=
@@ -6073,7 +6061,8 @@ def A108.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A108.N3 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 항만법 · L001737.A108.I4 · 형벌 (필수, 법원)
 def A108.I4 : SanctionB :=
@@ -6083,7 +6072,8 @@ def A108.I4 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A108.N4 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 항만법 · L001737.A108.I5 · 형벌 (필수, 법원)
 def A108.I5 : SanctionB :=
@@ -6093,7 +6083,8 @@ def A108.I5 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A108.N5 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 항만법 · L001737.A109.I3 · 형벌 (필수, 법원)
 def A109.I3 : SanctionB :=
@@ -6103,7 +6094,8 @@ def A109.I3 : SanctionB :=
     --| 부과 요건: 항만시설사용 (x 가 항만시설 i 를 타인에게 사용하게 함), 목적외사용 (x 가 i 를 허가 목적·용도와 다르게 사용함)
     trigger := fun w x => (∀ x i : Entity, (((«항만시설사용» w x i) ∧ («목적외사용» w x i)) → (Sym.NormB.violatedBy A17.N1 w (x, i))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 항만법 · L001737.A109.I5 · 형벌 (필수, 법원)
 def A109.I5 : SanctionB :=
@@ -6113,7 +6105,8 @@ def A109.I5 : SanctionB :=
     --| 부과 요건: 금지행위 (x 가 항만에서 금지행위 i 를 함)
     trigger := fun w x => (∀ x i : Entity, ((«금지행위» w x i) → (Sym.NormB.violatedBy A28.N1 w (x, i))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 항만법 · L001737.A109.I7 · 형벌 (필수, 법원)
 def A109.I7 : SanctionB :=
@@ -6123,7 +6116,8 @@ def A109.I7 : SanctionB :=
     --| 부과 요건: 부정수단 (x 가 i 를 거짓·부정한 방법으로 받음), 사용허가받다 (x 가 항만시설 i 에 관해 사용허가를 받음)
     trigger := fun w x => (∀ x i : Entity, (((«부정수단» w x i) ∧ («사용허가받다» w x i)) → True))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 항만법 · L001737.A109.I9 · 형벌 (필수, 법원)
 def A109.I9 : SanctionB :=
@@ -6133,7 +6127,8 @@ def A109.I9 : SanctionB :=
     --| 부과 요건: 처분방해 (x 가 행위·처분 i 를 정당한 사유 없이 거부·방해함)
     trigger := fun w x => (∀ x i : Entity, ((«처분방해» w x i) → True))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 항만법 · L001737.A109.I10 · 형벌 (필수, 법원)
 def A109.I10 : SanctionB :=
@@ -6143,7 +6138,8 @@ def A109.I10 : SanctionB :=
     --| 부과 요건: 부정수단 (x 가 i 를 거짓·부정한 방법으로 받음), 변경허가받다 (x 가 i 에 관해 허가 또는 변경허가를 받음)
     trigger := fun w x => (∀ x i : Entity, (((«부정수단» w x i) ∧ («변경허가받다» w x i)) → True))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 항만법 · L001737 · 간주 «중앙심의회에서 심의한 사항»
 def A4.P2 : Deeming :=

@@ -6,31 +6,31 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 147,
+    "end": 145,
     "file": "laws/L001247/lean/human.lean",
-    "start": 137
+    "start": 135
    },
    "name": "Lawlean.Sym.L001247.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 141,
+    "end": 139,
     "file": "laws/L001247/lean/pure.lean",
-    "start": 136
+    "start": 134
    }
   },
   {
    "article": "L001247.A3",
    "human": {
-    "end": 159,
+    "end": 157,
     "file": "laws/L001247/lean/human.lean",
-    "start": 149
+    "start": 147
    },
    "name": "Lawlean.Sym.L001247.A3.N1",
    "norm_id": "A3.N1",
    "pure": {
-    "end": 148,
+    "end": 146,
     "file": "laws/L001247/lean/pure.lean",
-    "start": 143
+    "start": 141
    }
   },
   {
@@ -39,16 +39,16 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 171,
+    "end": 169,
     "file": "laws/L001247/lean/human.lean",
-    "start": 161
+    "start": 159
    },
    "name": "Lawlean.Sym.L001247.A3.N2",
    "norm_id": "A3.N2",
    "pure": {
-    "end": 155,
+    "end": 153,
     "file": "laws/L001247/lean/pure.lean",
-    "start": 150
+    "start": 148
    }
   },
   {
@@ -57,16 +57,16 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 183,
+    "end": 181,
     "file": "laws/L001247/lean/human.lean",
-    "start": 173
+    "start": 171
    },
    "name": "Lawlean.Sym.L001247.A3.N3",
    "norm_id": "A3.N3",
    "pure": {
-    "end": 162,
+    "end": 160,
     "file": "laws/L001247/lean/pure.lean",
-    "start": 157
+    "start": 155
    }
   },
   {
@@ -75,16 +75,16 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 197,
+    "end": 195,
     "file": "laws/L001247/lean/human.lean",
-    "start": 185
+    "start": 183
    },
    "name": "Lawlean.Sym.L001247.A3.N4",
    "norm_id": "A3.N4",
    "pure": {
-    "end": 170,
+    "end": 168,
     "file": "laws/L001247/lean/pure.lean",
-    "start": 164
+    "start": 162
    }
   },
   {
@@ -94,31 +94,31 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 209,
+    "end": 207,
     "file": "laws/L001247/lean/human.lean",
-    "start": 199
+    "start": 197
    },
    "name": "Lawlean.Sym.L001247.A4.N1",
    "norm_id": "A4.N1",
    "pure": {
-    "end": 177,
+    "end": 175,
     "file": "laws/L001247/lean/pure.lean",
-    "start": 172
+    "start": 170
    }
   },
   {
    "article": "L001247.A4",
    "human": {
-    "end": 221,
+    "end": 219,
     "file": "laws/L001247/lean/human.lean",
-    "start": 211
+    "start": 209
    },
    "name": "Lawlean.Sym.L001247.A4.N2",
    "norm_id": "A4.N2",
    "pure": {
-    "end": 184,
+    "end": 182,
     "file": "laws/L001247/lean/pure.lean",
-    "start": 179
+    "start": 177
    }
   },
   {
@@ -128,16 +128,16 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 233,
+    "end": 231,
     "file": "laws/L001247/lean/human.lean",
-    "start": 223
+    "start": 221
    },
    "name": "Lawlean.Sym.L001247.A5.N1",
    "norm_id": "A5.N1",
    "pure": {
-    "end": 191,
+    "end": 189,
     "file": "laws/L001247/lean/pure.lean",
-    "start": 186
+    "start": 184
    }
   },
   {
@@ -147,31 +147,31 @@
     "implicit_exists": 2
    },
    "human": {
-    "end": 245,
+    "end": 243,
     "file": "laws/L001247/lean/human.lean",
-    "start": 235
+    "start": 233
    },
    "name": "Lawlean.Sym.L001247.A6.N1",
    "norm_id": "A6.N1",
    "pure": {
-    "end": 198,
+    "end": 196,
     "file": "laws/L001247/lean/pure.lean",
-    "start": 193
+    "start": 191
    }
   },
   {
    "article": "L001247.A6",
    "human": {
-    "end": 257,
+    "end": 255,
     "file": "laws/L001247/lean/human.lean",
-    "start": 247
+    "start": 245
    },
    "name": "Lawlean.Sym.L001247.A6.N2",
    "norm_id": "A6.N2",
    "pure": {
-    "end": 205,
+    "end": 203,
     "file": "laws/L001247/lean/pure.lean",
-    "start": 200
+    "start": 198
    }
   },
   {
@@ -180,62 +180,488 @@
     "arity_variant": 4
    },
    "human": {
-    "end": 269,
+    "end": 267,
     "file": "laws/L001247/lean/human.lean",
-    "start": 259
+    "start": 257
    },
    "name": "Lawlean.Sym.L001247.A6.N3",
    "norm_id": "A6.N3",
    "pure": {
-    "end": 212,
+    "end": 210,
     "file": "laws/L001247/lean/pure.lean",
-    "start": 207
+    "start": 205
    }
   },
   {
    "article": "L001247.A7",
    "human": {
-    "end": 281,
+    "end": 279,
     "file": "laws/L001247/lean/human.lean",
-    "start": 271
+    "start": 269
    },
    "name": "Lawlean.Sym.L001247.A7.N1",
    "norm_id": "A7.N1",
    "pure": {
-    "end": 219,
+    "end": 217,
     "file": "laws/L001247/lean/pure.lean",
-    "start": 214
+    "start": 212
    }
   },
   {
    "article": "L001247.A8",
    "human": {
-    "end": 293,
+    "end": 291,
     "file": "laws/L001247/lean/human.lean",
-    "start": 283
+    "start": 281
    },
    "name": "Lawlean.Sym.L001247.A8.N1",
    "norm_id": "A8.N1",
    "pure": {
-    "end": 226,
+    "end": 224,
     "file": "laws/L001247/lean/pure.lean",
-    "start": 221
+    "start": 219
    }
   },
   {
    "article": "L001247.A2",
    "human": {
-    "end": 135,
+    "end": 133,
     "file": "laws/L001247/lean/human.lean",
-    "start": 133
+    "start": 131
    },
    "name": "Lawlean.Sym.L001247.신원보증계약",
    "pure": {
-    "end": 134,
+    "end": 132,
     "file": "laws/L001247/lean/pure.lean",
-    "start": 133
+    "start": 131
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "2년": {
+   "uses": [
+    "A3.N2 act 153 169",
+    "A3.N3 act 160 181",
+    "A3.N4 exempt 168 195"
+   ]
+  },
+  "감독과실": {
+   "decl": "117 117",
+   "uses": []
+  },
+  "감독과실/1": {
+   "decl": "10 10",
+   "uses": [
+    "A6.N3 act 210 267"
+   ]
+  },
+  "갱신": {
+   "decl": "47 47",
+   "uses": [
+    "A3.N4 act 167 193"
+   ]
+  },
+  "갱신일": {
+   "decl": "49 49",
+   "uses": [
+    "A3.N4 exempt 168 195"
+   ]
+  },
+  "계약": {
+   "decl": "25 25",
+   "uses": [
+    "A3.N1 subject 144 153",
+    "A3.N2 subject 151 165",
+    "A3.N2 cond 152 167",
+    "A3.N3 subject 158 177",
+    "A3.N4 subject 165 189",
+    "A3.N4 cond 166 191",
+    "A5.N1 act 189 231"
+   ]
+  },
+  "고려사항": {
+   "decl": "115 115",
+   "uses": [
+    "A6.N3 act 210 267"
+   ]
+  },
+  "고의": {
+   "decl": "75 75",
+   "uses": []
+  },
+  "고의행위": {
+   "decl": "11 11",
+   "uses": [
+    "A6.N1 cond 195 241"
+   ]
+  },
+  "과실": {
+   "decl": "73 73",
+   "uses": []
+  },
+  "그밖의사정": {
+   "uses": [
+    "A6.N3 act 210 267"
+   ]
+  },
+  "기간": {
+   "decl": "31 31",
+   "uses": [
+    "A3.N1 act 146 157"
+   ]
+  },
+  "기간미정": {
+   "decl": "37 37",
+   "uses": [
+    "A3.N1 cond 145 155"
+   ]
+  },
+  "내용": {
+   "uses": [
+    "A4.N1 act 175 207"
+   ]
+  },
+  "단축": {
+   "decl": "45 45",
+   "uses": [
+    "A3.N3 act 160 181"
+   ]
+  },
+  "대상": {
+   "uses": [
+    "A5.N1 act 189 231"
+   ]
+  },
+  "목적": {
+   "decl": "19 19",
+   "uses": [
+    "A1.N1 act 139 145"
+   ]
+  },
+  "발생손해": {
+   "decl": "107 107",
+   "uses": [
+    "A6.N1 cond 195 241"
+   ]
+  },
+  "배상": {
+   "decl": "91 91",
+   "uses": [
+    "A5.N1 cond 188 229"
+   ]
+  },
+  "배상액산정": {
+   "decl": "113 113",
+   "uses": [
+    "A6.N3 cond 209 265"
+   ]
+  },
+  "법원": {
+   "decl": "95 95",
+   "uses": [
+    "A6.N3 subject 208 263"
+   ]
+  },
+  "보증인": {
+   "decl": "77 77",
+   "uses": [
+    "A7.N1 cond 216 277"
+   ]
+  },
+  "복수신원보증인": {
+   "decl": "111 111",
+   "uses": [
+    "A6.N2 cond 202 253"
+   ]
+  },
+  "부적격자": {
+   "decl": "57 57",
+   "uses": [
+    "A4.N1 cond 174 205"
+   ]
+  },
+  "불리한특약": {
+   "decl": "129 129",
+   "uses": [
+    "A8.N1 cond 223 289"
+   ]
+  },
+  "사망": {
+   "decl": "123 123",
+   "uses": [
+    "A7.N1 cond 216 277"
+   ]
+  },
+  "사용자": {
+   "decl": "27 27",
+   "uses": [
+    "신원보증계약 - 132 133"
+   ]
+  },
+  "사용자/1": {
+   "decl": "12 12",
+   "uses": [
+    "A4.N1 subject 173 203"
+   ]
+  },
+  "사유인지": {
+   "decl": "89 89",
+   "uses": [
+    "A5.N1 cond 188 229"
+   ]
+  },
+  "상대방": {
+   "uses": [
+    "A4.N1 act 175 207"
+   ]
+  },
+  "상인": {
+   "decl": "101 101",
+   "uses": []
+  },
+  "성립": {
+   "decl": "35 35",
+   "uses": [
+    "A3.N1 cond 145 155",
+    "A3.N1 act 146 157"
+   ]
+  },
+  "소": {
+   "decl": "55 55",
+   "uses": []
+  },
+  "손해": {
+   "decl": "23 23",
+   "uses": []
+  },
+  "손해배상": {
+   "decl": "99 99",
+   "uses": []
+  },
+  "손해배상약정": {
+   "decl": "13 13",
+   "uses": [
+    "신원보증계약 - 132 133"
+   ]
+  },
+  "손해한도면책": {
+   "decl": "69 69",
+   "uses": [
+    "A4.N2 act 182 219"
+   ]
+  },
+  "신원보증계약": {
+   "decl": "131 132",
+   "uses": [
+    "A7.N1 subject 215 275",
+    "A7.N1 cond 216 277"
+   ]
+  },
+  "신원보증관계규율": {
+   "decl": "21 21",
+   "uses": [
+    "A1.N1 act 139 145"
+   ]
+  },
+  "신원보증사정": {
+   "decl": "119 119",
+   "uses": []
+  },
+  "신원보증사정/1": {
+   "decl": "14 14",
+   "uses": [
+    "A6.N3 act 210 267"
+   ]
+  },
+  "신원보증인": {
+   "decl": "83 83",
+   "uses": [
+    "A4.N1 act 175 207",
+    "A4.N2 subject 180 215",
+    "A5.N1 subject 187 227",
+    "A6.N1 subject 194 239",
+    "A6.N2 subject 201 251",
+    "A7.N1 cond 216 277",
+    "A8.N1 subject 222 287"
+   ]
+  },
+  "신원보증인사망": {
+   "decl": "127 127",
+   "uses": []
+  },
+  "신원보증인책임": {
+   "decl": "103 103",
+   "uses": [
+    "A6.N1 act 196 243"
+   ]
+  },
+  "업무변경": {
+   "decl": "61 61",
+   "uses": [
+    "A4.N1 cond 174 205"
+   ]
+  },
+  "업무수행": {
+   "decl": "15 15",
+   "uses": [
+    "신원보증계약 - 132 133"
+   ]
+  },
+  "업무신원변화": {
+   "decl": "121 121",
+   "uses": []
+  },
+  "업무신원변화/1": {
+   "decl": "16 16",
+   "uses": [
+    "A6.N3 act 210 267"
+   ]
+  },
+  "의무": {
+   "decl": "51 51",
+   "uses": []
+  },
+  "의무분담비율": {
+   "decl": "109 109",
+   "uses": [
+    "A6.N2 act 203 255"
+   ]
+  },
+  "의사표시": {
+   "decl": "97 97",
+   "uses": []
+  },
+  "장기간정함": {
+   "decl": "43 43",
+   "uses": [
+    "A3.N3 cond 159 179"
+   ]
+  },
+  "장소": {
+   "decl": "53 53",
+   "uses": []
+  },
+  "존속": {
+   "decl": "39 39",
+   "uses": [
+    "A3.N2 act 153 169",
+    "A3.N3 act 160 181",
+    "A3.N4 exempt 168 195"
+   ]
+  },
+  "종료": {
+   "decl": "125 125",
+   "uses": [
+    "A7.N1 act 217 279"
+   ]
+  },
+  "중과실행위": {
+   "decl": "105 105",
+   "uses": [
+    "A6.N1 cond 195 241"
+   ]
+  },
+  "중대변경": {
+   "uses": [
+    "A5.N1 cond 188 229"
+   ]
+  },
+  "증인": {
+   "decl": "81 81",
+   "uses": []
+  },
+  "책임가중": {
+   "decl": "63 63",
+   "uses": [
+    "A4.N1 cond 174 205"
+   ]
+  },
+  "책임야기우려": {
+   "decl": "59 59",
+   "uses": [
+    "A4.N1 cond 174 205"
+   ]
+  },
+  "초과": {
+   "decl": "41 41",
+   "uses": [
+    "A3.N2 act 153 169",
+    "A3.N4 exempt 168 195"
+   ]
+  },
+  "통지": {
+   "decl": "17 17",
+   "uses": [
+    "A4.N1 act 175 207"
+   ]
+  },
+  "통지받음": {
+   "decl": "87 87",
+   "uses": [
+    "A5.N1 cond 188 229"
+   ]
+  },
+  "통지의무게을리": {
+   "decl": "65 65",
+   "uses": [
+    "A4.N2 cond 181 217"
+   ]
+  },
+  "특별의사표시": {
+   "uses": [
+    "A6.N2 cond 202 253"
+   ]
+  },
+  "피용자": {
+   "decl": "29 29",
+   "uses": [
+    "A4.N1 cond 174 205",
+    "A6.N1 cond 195 241",
+    "신원보증계약 - 132 133"
+   ]
+  },
+  "피용자손해": {
+   "decl": "93 93",
+   "uses": [
+    "A5.N1 cond 188 229"
+   ]
+  },
+  "해지": {
+   "decl": "79 79",
+   "uses": [
+    "A5.N1 act 189 231"
+   ]
+  },
+  "해지권행사불능": {
+   "decl": "67 67",
+   "uses": [
+    "A4.N2 cond 181 217"
+   ]
+  },
+  "해지사유": {
+   "decl": "85 85",
+   "uses": [
+    "A5.N1 cond 188 229"
+   ]
+  },
+  "행위": {
+   "decl": "71 71",
+   "uses": []
+  },
+  "행위자": {
+   "uses": [
+    "A4.N1 act 175 207",
+    "A5.N1 act 189 231",
+    "A7.N1 cond 216 277"
+   ]
+  },
+  "효력": {
+   "decl": "33 33",
+   "uses": [
+    "A3.N1 act 146 157",
+    "A8.N1 act 224 291"
+   ]
+  }
+ }
 }

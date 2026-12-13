@@ -1,0 +1,42 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "유효기간10년",
+   "owner": "A19.N4",
+   "src": "L012443.A19.I3",
+   "status": "typed",
+   "stem": "유효기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "약사법제82조수수료",
+   "owner": "A19.N6",
+   "src": "L012443.A19.I6",
+   "status": "typed",
+   "stem": "□수수료",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001783.A82"
+    }
+   ]
+  }
+ ]
+}

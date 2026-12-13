@@ -1,24 +1,52 @@
 {
  "entries": [
   {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
-  },
-  {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
-  },
-  {
-   "ident": "T5nyeonjugi",
-   "term": "<<5년주기>>"
-  },
-  {
-   "ident": "T7il",
-   "term": "<<7일>>"
-  },
-  {
    "ident": "Geupmyeoljongwigiyasaengsaengmul",
    "term": "<<Ⅰ급멸종위기야생생물>>"
+  },
+  {
+   "ident": "QWibanhaengwi",
+   "term": "<<□_위반행위>>"
+  },
+  {
+   "ident": "QDanseo",
+   "term": "<<□단서>>"
+  },
+  {
+   "ident": "QDeungrokdaesang",
+   "term": "<<□등록대상>>"
+  },
+  {
+   "ident": "QMada",
+   "term": "<<□마다>>"
+  },
+  {
+   "ident": "QMyeonje",
+   "term": "<<□면제>>"
+  },
+  {
+   "ident": "QEttarasaengmuljawonbojeonsiseoleuldeungrokhanja",
+   "term": "<<□에따라생물자원보전시설을등록한자>>"
+  },
+  {
+   "ident": "QJochihayeoteum",
+   "term": "<<□조치하였음>>"
+  },
+  {
+   "ident": "QJugi",
+   "term": "<<□주기>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHeoga",
+   "term": "<<□허가>>"
+  },
+  {
+   "ident": "QHeogadaesang",
+   "term": "<<□허가대상>>"
   },
   {
    "ident": "Gagong",
@@ -2781,12 +2809,8 @@
    "term": "<<실형선고/2>>"
   },
   {
-   "ident": "Silhyeongjiphaengjongryohumigyeonggwa3nyeonmiman",
-   "term": "<<실형집행종료후미경과3년미만>>"
-  },
-  {
-   "ident": "Silhyeongjiphaengjongryohumigyeonggwa5nyeonmiman",
-   "term": "<<실형집행종료후미경과5년미만>>"
+   "ident": "SilhyeongjiphaengjongryohumigyeonggwaQ",
+   "term": "<<실형집행종료후미경과□>>"
   },
   {
    "ident": "Simgakpihaeinjeong",
@@ -3733,124 +3757,12 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je10jowiban",
-   "term": "<<제10조위반>>"
-  },
-  {
-   "ident": "Je14joje1hangwiban",
-   "term": "<<제14조제1항위반>>"
-  },
-  {
-   "ident": "Je14joje4hangwiban",
-   "term": "<<제14조제4항위반>>"
-  },
-  {
-   "ident": "Je16jomyeonje",
-   "term": "<<제16조면제>>"
-  },
-  {
-   "ident": "Je16joui2deungrokdaesang",
-   "term": "<<제16조의2등록대상>>"
-  },
-  {
-   "ident": "Je16joje1hangwiban",
-   "term": "<<제16조제1항위반>>"
-  },
-  {
-   "ident": "Je16joheoga",
-   "term": "<<제16조허가>>"
-  },
-  {
-   "ident": "Je16joheogadaesang",
-   "term": "<<제16조허가대상>>"
-  },
-  {
-   "ident": "Je19joje1hangwiban",
-   "term": "<<제19조제1항위반>>"
-  },
-  {
-   "ident": "Je19joje3hangwiban",
-   "term": "<<제19조제3항위반>>"
-  },
-  {
    "ident": "Je1jongsuryeopmyeonheo",
    "term": "<<제1종수렵면허>>"
   },
   {
-   "ident": "Je1hangdanseo",
-   "term": "<<제1항단서>>"
-  },
-  {
-   "ident": "Je1hangettarasaengmuljawonbojeonsiseoleuldeungrokhanja",
-   "term": "<<제1항에따라생물자원보전시설을등록한자>>"
-  },
-  {
-   "ident": "Je1hangjochihayeoteum",
-   "term": "<<제1항조치하였음>>"
-  },
-  {
-   "ident": "Je1hangcheobun",
-   "term": "<<제1항처분>>"
-  },
-  {
-   "ident": "Je1hohaedang",
-   "term": "<<제1호해당>>"
-  },
-  {
-   "ident": "Je21joje1hangwiban",
-   "term": "<<제21조제1항위반>>"
-  },
-  {
-   "ident": "Je22joui2je1hangwiban",
-   "term": "<<제22조의2제1항위반>>"
-  },
-  {
-   "ident": "Je22joui5je1hangwiban",
-   "term": "<<제22조의5제1항위반>>"
-  },
-  {
-   "ident": "Je22joui8wiban",
-   "term": "<<제22조의8위반>>"
-  },
-  {
    "ident": "Je2jongsuryeopmyeonheo",
    "term": "<<제2종수렵면허>>"
-  },
-  {
-   "ident": "Je34joui10je1hangwiban",
-   "term": "<<제34조의10제1항위반>>"
-  },
-  {
-   "ident": "Je34joui18je1hangwiban",
-   "term": "<<제34조의18제1항위반>>"
-  },
-  {
-   "ident": "Je46johaedang",
-   "term": "<<제46조해당>>"
-  },
-  {
-   "ident": "Je55jowiban",
-   "term": "<<제55조위반>>"
-  },
-  {
-   "ident": "Je67joWibanhaengwi",
-   "term": "<<제67조_위반행위>>"
-  },
-  {
-   "ident": "Je68joWibanhaengwi",
-   "term": "<<제68조_위반행위>>"
-  },
-  {
-   "ident": "Je69joWibanhaengwi",
-   "term": "<<제69조_위반행위>>"
-  },
-  {
-   "ident": "Je70joWibanhaengwi",
-   "term": "<<제70조_위반행위>>"
-  },
-  {
-   "ident": "Je9joje1hangwiban",
-   "term": "<<제9조제1항위반>>"
   },
   {
    "ident": "Jejak",
@@ -4325,10 +4237,6 @@
    "term": "<<집행종료또는면제>>"
   },
   {
-   "ident": "Jiphaengjongryohu3nyeongyeonggwa",
-   "term": "<<집행종료후3년경과>>"
-  },
-  {
    "ident": "Jingsu",
    "term": "<<징수>>"
   },
@@ -4391,6 +4299,10 @@
   {
    "ident": "Cheobunhyogwaseunggye",
    "term": "<<처분효과승계>>"
+  },
+  {
+   "ident": "CheobunhuQ",
+   "term": "<<처분후□>>"
   },
   {
    "ident": "Cheonyeonginyeommul",
@@ -5053,8 +4965,8 @@
    "term": "<<허가취소의무>>"
   },
   {
-   "ident": "Heogachwisohu1nyeonmigyeonggwadongjongeopjongsincheong",
-   "term": "<<허가취소후1년미경과동종업종신청>>"
+   "ident": "HeogachwisohuQMigyeonggwadongjongeopjongsincheong",
+   "term": "<<허가취소후□미경과동종업종신청>>"
   },
   {
    "ident": "Heogapilyo",
@@ -5125,8 +5037,8 @@
    "term": "<<확산방지목적>>"
   },
   {
-   "ident": "Hwakjeonghu3nyeonmiman",
-   "term": "<<확정후3년미만>>"
+   "ident": "HwakjeonghuQ",
+   "term": "<<확정후□>>"
   },
   {
    "ident": "Hwangyeonggaeseonteukbyeolhoegyeseip",

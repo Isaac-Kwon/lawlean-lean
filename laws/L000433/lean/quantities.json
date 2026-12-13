@@ -1,0 +1,281 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 14,
+  "typed_denotes": 3,
+  "typed_generic": 10,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "3월말까지",
+   "owner": "A13_2.N1",
+   "src": "L000433.A13_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 0,
+      "month": 3,
+      "t": "day"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "1월말까지",
+   "owner": "A13_2.N2",
+   "src": "L000433.A13_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 0,
+      "month": 1,
+      "t": "day"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "위원정원15명이내",
+   "owner": "A15_2.N7",
+   "src": "L000433.A15_2.P2",
+   "status": "typed",
+   "stem": "위원정원□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 15,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수15",
+   "owner": "A16_5.N4",
+   "src": "L000433.A16_5.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2호해당자",
+   "owner": "A16_5.N7",
+   "src": "L000433.A16_5.P3",
+   "status": "typed",
+   "stem": "□해당자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000433.A16_5.P3.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간범위5년10년",
+   "owner": "A23.N2",
+   "src": "L000433.A23.P1",
+   "status": "typed",
+   "stem": "기간범위□□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    },
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기한90일전",
+   "owner": "A23.N7",
+   "src": "L000433.A23.P6",
+   "status": "typed",
+   "stem": "기한□전",
+   "values": [
+    {
+     "days": 90,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간범위3년5년",
+   "owner": "A23.N8",
+   "src": "L000433.A23.P7",
+   "status": "typed",
+   "stem": "기간범위□□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    },
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "90일이내",
+   "owner": "A42.N4",
+   "src": "L000433.A42.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년",
+   "owner": "A60.N5",
+   "src": "L000433.A60.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "다음연도2월말",
+   "owner": "A61.N1",
+   "src": "L000433.A61",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수9",
+   "owner": "A70_3.N2",
+   "src": "L000433.A70_3.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제82조제2항",
+   "owner": "A83.N1",
+   "src": "L000433.A83.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000433.A82.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제82조제5항",
+   "owner": "A83.N1",
+   "src": "L000433.A83.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000433.A82.P5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제29조등록출입권한",
+   "owner": "A85.N2",
+   "src": "L000433.A85.P2",
+   "status": "typed",
+   "stem": "□등록출입권한",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000433.A29"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제79조제2항보고명령권한",
+   "owner": "A85.N2",
+   "src": "L000433.A85.P2",
+   "status": "typed",
+   "stem": "□보고명령권한",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000433.A79.P2"
+    }
+   ]
+  }
+ ]
+}

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010381
 open Lawlean Lawlean.Sym
 
-opaque «3대2» : World → Entity → Prop
 opaque «가능한한연중게양» : World → Entity → Entity → Entity → Prop
 opaque «게양/1» : World → Entity → Prop
 opaque «게양중» : World → Entity → Entity → Entity → Prop
@@ -31,6 +30,8 @@ opaque «조명» : World → Entity → Prop
 opaque «조명설치» : World → Entity → Entity → Entity → Prop
 opaque «청사» : World → Entity → Entity → Prop
 opaque «함께» : World → Entity → Prop
+
+opaque «□2» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -355,7 +356,7 @@ def A7.N5 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, p) => True
     --| 행위: 깃면비례 (x 의 길이와 너비가 y 비례 (3대 2))
-    act := fun w (x, p) => (∃ auto1 : Entity, ((«3대2» w auto1) ∧ («깃면비례» w p auto1)))
+    act := fun w (x, p) => (∃ auto1 : Entity, ((«□2» (.count 3 "대") w auto1) ∧ («깃면비례» w p auto1)))
     --| 면제: 경축행사등 (x 는 경축행사 등 대통령령이 정하는 경우)
     exempt := fun w (x, p) => («경축행사등» w x) }
 

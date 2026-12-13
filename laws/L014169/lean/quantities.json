@@ -1,0 +1,96 @@
+{
+ "counts": {
+  "ceilings_differ": 1,
+  "typed": 3,
+  "typed_generic": 2,
+  "typed_span": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A22.N1",
+   "model_won": [
+    1000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L014169.A22",
+   "status": "differ"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조제1항제출",
+   "owner": "A9.N4",
+   "src": "L014169.A9.P3",
+   "status": "typed",
+   "stem": "□제출",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014169.A5.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5조제1항제출",
+   "owner": "A9.N5",
+   "src": "L014169.A9.P4",
+   "status": "typed",
+   "stem": "□제출",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014169.A5.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "14일경과",
+   "owner": "A14.N5",
+   "src": "L014169.A14.P5",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "days": 14,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

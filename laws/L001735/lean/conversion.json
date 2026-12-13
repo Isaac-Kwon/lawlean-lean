@@ -1,10 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
-  },
-  {
    "ident": "T1cheonmanwon",
    "term": "<<1천만원>>"
   },
@@ -15,6 +11,18 @@
   {
    "ident": "T5cheonmanwon",
    "term": "<<5천만원>>"
+  },
+  {
+   "ident": "QQGyeongu",
+   "term": "<<□□경우>>"
+  },
+  {
+   "ident": "QSeosinsongdaleop",
+   "term": "<<□서신송달업>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
   },
   {
    "ident": "Gasan",
@@ -309,8 +317,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan7iljeon",
-   "term": "<<기한7일전>>"
+   "ident": "GihanQJeon",
+   "term": "<<기한□전>>"
   },
   {
    "ident": "Napbuuimu",
@@ -683,10 +691,6 @@
   {
    "ident": "Beolgeum",
    "term": "<<벌금>>"
-  },
-  {
-   "ident": "Beolgeum2cheonmanwoniha",
-   "term": "<<벌금2천만원이하>>"
   },
   {
    "ident": "Beolgeumcheoham",
@@ -1713,16 +1717,8 @@
    "term": "<<정하다>>"
   },
   {
-   "ident": "Je1hangje5hanggyeongu",
-   "term": "<<제1항제5항경우>>"
-  },
-  {
    "ident": "Je1hanghaengwi",
    "term": "<<제1항행위>>"
-  },
-  {
-   "ident": "Je45joui2seosinsongdaleop",
-   "term": "<<제45조의2서신송달업>>"
   },
   {
    "ident": "Jegong",
@@ -1997,10 +1993,6 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok2nyeoniha",
-   "term": "<<징역2년이하>>"
-  },
-  {
    "ident": "Jingyeokcheoham",
    "term": "<<징역처함>>"
   },
@@ -2145,6 +2137,10 @@
    "term": "<<통지일>>"
   },
   {
+   "ident": "TongjihuQ",
+   "term": "<<통지후□>>"
+  },
+  {
    "ident": "Tonghaeng",
    "term": "<<통행>>"
   },
@@ -2259,10 +2255,6 @@
   {
    "ident": "Hyeong",
    "term": "<<형>>"
-  },
-  {
-   "ident": "Hwamuljadongchaunsusaeopbeopje56jojeokyong",
-   "term": "<<화물자동차운수사업법제56조적용>>"
   },
   {
    "ident": "Hweson",

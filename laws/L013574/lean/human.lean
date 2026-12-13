@@ -7,12 +7,9 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013574
 open Lawlean Lawlean.Sym
 
-opaque «1년경과» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «검사토지하게하다/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «경영/2» : World → Entity → Entity → Prop
-opaque «계속1년이상» : World → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
 opaque «관리선보유아님» : World → Entity → Prop
 opaque «관리선사용수면/3» : World → Entity → Entity → Entity → Prop
@@ -111,7 +108,6 @@ opaque «지정기준적합불가» : World → Entity → Prop
 opaque «지정받다/1» : World → Entity → Prop
 opaque «지정양식단지/1» : World → Entity → Prop
 opaque «지정취소/1» : World → Entity → Prop
-opaque «지체없음1년이내» : World → Entity → Entity → Prop
 opaque «직무수행/1» : World → Entity → Prop
 opaque «징수/1» : World → Entity → Prop
 opaque «처분/1» : World → Entity → Prop
@@ -137,6 +133,20 @@ opaque «해수로조성육상수면» : World → Entity → Prop
 opaque «행사료» : World → Entity → Prop
 opaque «행사방법» : World → Entity → Prop
 opaque «허가처분/1» : World → Entity → Prop
+
+opaque «□경과» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «계속□» : Quantity.Value → World → Entity → Prop
+opaque «벌금형확정□» : Quantity.Value → World → Entity → Prop
+opaque «승계후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «유효기간□» : Quantity.Value → World → Entity → Prop
+opaque «유효기간만료후□» : Quantity.Value → World → Entity → Prop
+opaque «지체없음□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제5호죄» : World → Entity → Prop
+
+opaque «공유수면매립법46조적용» : World → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -396,8 +406,6 @@ def «패류어류양식품종».delegated : Delegated Unit :=
 
 opaque «심사미달» : World → Entity → Prop
 
-opaque «유효기간만료후2년내» : World → Entity → Prop
-
 opaque «어장환경개선완료» : World → Entity → Prop
 
 opaque «관계법위반» : World → Entity → Prop
@@ -406,13 +414,9 @@ opaque «금고이상형확정집행종료» : World → Entity → Prop
 
 opaque «집행유예기간중» : World → Entity → Prop
 
-opaque «벌금형확정2년내» : World → Entity → Prop
-
 opaque «면허허가» : World → Entity → Entity → Prop
 
 opaque «경합범» : World → Entity → Prop
-
-opaque «제5호죄» : World → Entity → Prop
 
 opaque «분리선고» : World → Entity → Entity → Prop
 
@@ -423,8 +427,6 @@ opaque «경합범관계» : World → Entity → Entity → Prop
 opaque «면허대상» : World → Entity → Prop
 
 opaque «면허사유» : World → Entity → Entity → Prop
-
-opaque «제26조사유» : World → Entity → Prop
 
 opaque «조건부면허» : World → Entity → Prop
 
@@ -471,8 +473,6 @@ opaque «대표자변경» : World → Entity → Prop
 opaque «신고불이행» : World → Entity → Prop
 
 opaque «유효기간» : World → Entity → Prop
-
-opaque «유효기간10년» : World → Entity → Prop
 
 opaque «연장신청» : World → Entity → Entity → Prop
 
@@ -529,8 +529,6 @@ opaque «관계행정기관» : World → Entity → Prop
 opaque «공유» : World → Entity → Prop
 
 opaque «공유수면행위허용» : World → Entity → Entity → Prop
-
-opaque «공유수면매립법46조적용» : World → Entity → Prop
 
 opaque «양식업개시» : World → Entity → Entity → Prop
 
@@ -741,8 +739,6 @@ opaque «등록후일년경과» : World → Entity → Entity → Prop
 opaque «면허권자인가» : World → Entity → Entity → Prop
 
 opaque «결격해당» : World → Entity → Prop
-
-opaque «제13조해당» : World → Entity → Prop
 
 opaque «어촌계등특례» : World → Entity → Prop
 
@@ -1518,8 +1514,6 @@ opaque «공고일» : World → Entity → Entity → Prop
 
 opaque «다음날» : World → Entity → Entity → Prop
 
-opaque «30일경과» : World → Entity → Entity → Prop
-
 opaque «대통령령에따름» : World → Entity → Entity → Prop
 def «대통령령에따름».delegated : Delegated Unit :=
   { src := "L013574.A73.P1", instrument := "대통령령", what := "공고의 방법과 절차" }
@@ -2027,7 +2021,7 @@ def A12.N1 : NormB (Entity × Entity) :=
     --| 주체: 면허권자 (면허를 하는 시도지사 또는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, y) => («면허권자» w x)
     --| 조건: 면허결격 (x 는 면허 결격사유에 해당하는 자), 법인또는단체 (x 는 법인이나 단체), 양식업목적 (x 는 y 를 목적으로 하는 자), 양식업 (x 는 양식업 (수산동식물을 양식하는 사업)), 양식업권취득 (x 가 양식업권을 취득한 양식장 y), 신규면허신청 (x 가 새로 면허를 신청한 양식장 y), 면적합 (양식장 y, z 면적의 합이 기준 면적 이상인 자 x), 면적기준, 계열기업기준, 복합양식업 (y 는 복합양식업), 외해양식업 (양식업 i 는 외해양식업), 패류어류양식품종, 심사미달 (x 가 제25조 심사ㆍ평가 기준에 미달), 유효기간만료후2년내 (x 면허 유효기간 만료 후 2년이 지나지 않음), 어장환경개선완료 (x 가 기간 내 어장환경개선조치 등을 완료), 관계법위반 (x 가 이 법 및 열거된 수산 관계법을 위반), 금고이상형확정집행종료 (x 가 금고 이상 형 확정 후 집행 종료 또는 집행 면제 후 2년 미경과), 집행유예기간중 (x 가 금고 이상 형 집행유예 기간 중), 벌금형확정2년내 (x 가 100만원 이상 벌금형 확정 후 2년 미경과)
-    cond := fun w (x, y) => ((«면허결격» w y) ∨ ((«법인또는단체» w y) ∧ ¬ (∃ auto6 : Entity, ((«양식업» w auto6) ∧ («양식업목적» w y auto6)))) ∨ (∃ z : Entity, (((«양식업권취득» w y z) ∧ («신규면허신청» w y z) ∧ (∃ auto7 : Entity, ((«면적기준» w auto7) ∧ («면적합» w y z auto7)))) ∨ ((«계열기업기준» w y) ∧ ¬ ((∃ auto8 : Entity, ((«양식업» w auto8) ∧ («복합양식업» w auto8))) ∨ (∃ auto9 : Entity, ((«양식업» w auto9) ∧ («외해양식업» w auto9))) ∨ (∃ auto10 : Entity, ((«양식업» w auto10) ∧ («패류어류양식품종» w auto10))))) ∨ ((«심사미달» w y) ∧ («유효기간만료후2년내» w y) ∧ ¬ («어장환경개선완료» w y)) ∨ ((«관계법위반» w y) ∧ ((«금고이상형확정집행종료» w y) ∨ («집행유예기간중» w y) ∨ («벌금형확정2년내» w y))))))
+    cond := fun w (x, y) => ((«면허결격» w y) ∨ ((«법인또는단체» w y) ∧ ¬ (∃ auto6 : Entity, ((«양식업» w auto6) ∧ («양식업목적» w y auto6)))) ∨ (∃ z : Entity, (((«양식업권취득» w y z) ∧ («신규면허신청» w y z) ∧ (∃ auto7 : Entity, ((«면적기준» w auto7) ∧ («면적합» w y z auto7)))) ∨ ((«계열기업기준» w y) ∧ ¬ ((∃ auto8 : Entity, ((«양식업» w auto8) ∧ («복합양식업» w auto8))) ∨ (∃ auto9 : Entity, ((«양식업» w auto9) ∧ («외해양식업» w auto9))) ∨ (∃ auto10 : Entity, ((«양식업» w auto10) ∧ («패류어류양식품종» w auto10))))) ∨ ((«심사미달» w y) ∧ («유효기간만료후□» (.bound .le (.period { years := 2 })) w y) ∧ ¬ («어장환경개선완료» w y)) ∨ ((«관계법위반» w y) ∧ ((«금고이상형확정집행종료» w y) ∨ («집행유예기간중» w y) ∨ («벌금형확정□» (.bound .le (.period { years := 2 })) w y))))))
     --| 행위: 면허허가 (면허권자 x 가 y 에게 면허를 함)
     act := fun w (x, y) => («면허허가» w x y) }
 
@@ -2057,7 +2051,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 면허 (x 는 양식업 면허)
     act := fun w (x, y, e) => ¬ (∃ e2 : Entity, ((«면허» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y))
     --| 면제: 제26조사유 (x 는 제26조제1항제1호부터 제7호까지의 어느 하나에 해당하는 수면)
-    exempt := fun w (x, y, e) => (∃ s : Entity, ((«제26조사유» w s) ∧ Sym.«대상» w e s)) }
+    exempt := fun w (x, y, e) => (∃ s : Entity, ((«□사유» (.ref "L013574.A26") w s) ∧ Sym.«대상» w e s)) }
 
 --| 양식산업발전법 · L013574.A13.P2 · 규범 N2 (permission)
 --| 허가 거부의 재량(면허하지 아니할 수 있다)을 권한 형식으로 표현; 거부가 가능하다는 것이지 의무가 아님
@@ -2067,7 +2061,7 @@ def A13.N2 : NormB (Entity × Entity) :=
     --| 주체: 면허권자 (면허를 하는 시도지사 또는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, y) => («면허권자» w x)
     --| 조건: 면허대상 (x 는 면허(양식업 면허)의 대상자 또는 수면), 제26조사유 (x 는 제26조제1항제1호부터 제7호까지의 어느 하나에 해당하는 수면)
-    cond := fun w (x, y) => ((«면허대상» w y) ∧ Sym.«대상» w y y ∧ («제26조사유» w y))
+    cond := fun w (x, y) => ((«면허대상» w y) ∧ Sym.«대상» w y y ∧ («□사유» (.ref "L013574.A26") w y))
     --| 행위: 면허 (x 는 양식업 면허)
     act := fun w (x, y) => ¬ (∃ e : Entity, ((«면허» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -2187,7 +2181,7 @@ def A17.N1 : NormB (Entity × Entity) :=
     --| 조건: 면허 (x 는 양식업 면허), 최장사유 (제1항 각 호 사유 중 하나 (유효기간 10년 이내로 할 수 있는 사유))
     cond := fun w (x, f) => ((«면허» w f) ∧ («최장사유» w f))
     --| 행위: 유효기간10년 (x 의 유효기간은 10년이다)
-    act := fun w (x, f) => («유효기간10년» w f)
+    act := fun w (x, f) => («유효기간□» (.period { years := 10 }) w f)
     --| 면제: 최장사유 (제1항 각 호 사유 중 하나 (유효기간 10년 이내로 할 수 있는 사유))
     exempt := fun w (x, f) => ¬ («최장사유» w f)
     --| 대체 이행: -
@@ -2315,7 +2309,7 @@ def A21.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 양식업권취득 (x 가 양식업권을 취득한 양식장 y), 기간연장 (사건 e 는 면허권자가 제1항 기간을 2년의 범위에서 연장함)
     cond := fun w (x, i, e) => ((«양식업권취득/3» w e x i) ∧ ¬ (∃ d : Entity, («기간연장» w d i)))
     --| 행위: 양식업개시 (사건 e 는 양식업권자 x 가 양식업을 시작함)
-    act := fun w (x, i, e) => (∃ f : Entity, ((«양식업개시» w f x) ∧ («지체없음1년이내» w e f)))
+    act := fun w (x, i, e) => (∃ f : Entity, ((«양식업개시» w f x) ∧ («지체없음□» (.bound .le (.period { years := 1 })) w e f)))
     --| 면제: 대통령령정함
     exempt := fun w (x, i, e) => («대통령령정함» w i) }
 
@@ -2327,7 +2321,7 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 면허권자 (면허를 하는 시도지사 또는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, i, e) => («면허권자» w x)
     --| 조건: 양식업개시 (사건 e 는 양식업권자 x 가 양식업을 시작함), 양식업권자 (x 는 양식업권자), 양식장종합이용불능 (양식장을 종합적으로 이용하지 못함)
-    cond := fun w (x, i, e) => (∃ y : Entity, ((«양식업개시» w e y) ∧ («양식업권자/2» w y i) ∧ («1년경과» w e) ∧ («양식장휴업» w i) ∧ («양식장종합이용불능» w i)))
+    cond := fun w (x, i, e) => (∃ y : Entity, ((«양식업개시» w e y) ∧ («양식업권자/2» w y i) ∧ («□경과» (.period { years := 1 }) w e) ∧ («양식장휴업» w i) ∧ («양식장종합이용불능» w i)))
     --| 행위: 면허변경 (x 가 면허 y 의 사항을 변경함), 면허취소 (사건 e 는 면허 i 의 취소)
     act := fun w (x, i, e) => (∃ f : Entity, ((«면허변경» w f i) ∨ («면허취소» w f i))) }
 
@@ -2351,7 +2345,7 @@ def A22.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 양식업권자 (x 는 양식업권자)
     subject := fun w (x, i, k, a) => («양식업권자» w x)
     --| 조건: 휴업기간 (c 는 휴업기간 k 의 기간), 휴업 (x 가 사건 e 로 양식업을 계속 1년 이상 쉬는 것), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, i, k, a) => ((«휴업기간» w k i) ∧ («휴업» w i x) ∧ («기간» w i) ∧ («계속1년이상» w i))
+    cond := fun w (x, i, k, a) => ((«휴업기간» w k i) ∧ («휴업» w i x) ∧ («기간» w i) ∧ («계속□» (.bound .ge (.period { years := 1 })) w i))
     --| 행위: 신고 (사건 e 는 신고), 면허권자 (면허를 하는 시도지사 또는 시장ㆍ군수ㆍ구청장)
     act := fun w (x, i, k, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto11 : Entity, ((«면허권자» w auto11) ∧ Sym.«상대방» w e auto11)) ∧ Sym.«내용» w e k))
     --| 면제: 양식업시작전 (양식업을 아직 시작하지 않은 상태), 어장휴식기간 (c 는 어장관리법 제9조에 따른 어장휴식 기간)
@@ -2625,7 +2619,7 @@ def A30.N2 : NormB (Entity × Entity) :=
     --| 주체: 면허권자 (면허를 하는 시도지사 또는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, e) => («면허권자» w x)
     --| 조건: 인가대상 (사건 e 는 면허권자의 양식업권 이전·분할·변경 인가이다), 결격해당 (x 는 제12조 각 호의 결격사유 중 하나에 해당한다), 제13조해당 (x 는 제13조제1항의 면허 제한 사유에 해당한다)
-    cond := fun w (x, e) => (∃ b : Entity, ((«인가대상» w e b) ∧ Sym.«행위자» w e x ∧ ((«결격해당» w b) ∨ («제13조해당» w b))))
+    cond := fun w (x, e) => (∃ b : Entity, ((«인가대상» w e b) ∧ Sym.«행위자» w e x ∧ ((«결격해당» w b) ∨ («□해당» (.ref "L013574.A13") w b))))
     --| 행위: -
     act := fun w (x, e) => False }
 
@@ -2740,7 +2734,7 @@ def A36.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 양식업권 (x 는 양식업권 (제10조 면허에 따라 양식업을 경영할 수 있는 권리)), 면허취소 (사건 e 는 면허 i 의 취소), 통지받음 (x 는 면허 취소에 따른 통지(제27조제2항)를 받음)
     cond := fun w (x, i, k) => ((«양식업권» w i) ∧ («면허취소/1» w i) ∧ («통지받음» w x i))
     --| 행위: 경매신청 (사건 e 는 양식업권 i 에 대한 경매 신청)
-    act := fun w (x, i, k) => (∃ e : Entity, ((«경매신청» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto16 : Entity, ((«30일» w auto16) ∧ («기간내» w e auto16))))) }
+    act := fun w (x, i, k) => (∃ e : Entity, ((«경매신청» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.period { days := 30 })) ∧ («기간내» w e auto16))))) }
 
 --| 양식산업발전법 · L013574.A37 · 규범 N1 (declaration)
 --| 조건 절이 제17조제1항·제2항·제3항 연장 면허의 유효기간 만료 및 제27조 취소를 가리킨다. 자동 효과(소멸)이므로 constitutive 성격이나 원문 '소멸한다'의 선언적 서술로 declaration 에 둔다.
@@ -3091,7 +3085,7 @@ def A50.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, e) => True
     --| 행위: 승계신고 (사건 e 에서 x 가 승계 사실을 신고한다), 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장), 승계후30일내 (승계를 받은 날부터 30일 이내에), 해양수산부령정함
-    act := fun w (x, y, e) => (∃ e : Entity, ((«승계신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto24 : Entity, ((«시장군수구청장» w auto24) ∧ Sym.«상대방» w e auto24)) ∧ (Sym.timely "승계를 받은 날부터 30일 이내에" "L013574.A50.P3" w y e) ∧ («해양수산부령정함» w e))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«승계신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto24 : Entity, ((«시장군수구청장» w auto24) ∧ Sym.«상대방» w e auto24)) ∧ («승계후□» (.bound .le (.period { days := 30 })) w y e) ∧ («해양수산부령정함» w e))) }
 
 --| 양식산업발전법 · L013574.A50.P3 · 규범 N4 (obligation)
 def A50.N4 : NormB (Entity × Entity × Entity) :=
@@ -3102,7 +3096,7 @@ def A50.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, e) => True
     --| 행위: 시설기준자격 (x 가 y 의 시설기준 및 자격을 갖춘다), 승계후90일내 (승계를 받은 날부터 90일 이내에)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«시설기준자격» w x y) ∧ (Sym.timely "승계를 받은 날부터 90일 이내에" "L013574.A50.P3" w y e))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«시설기준자격» w x y) ∧ («승계후□» (.bound .le (.period { days := 90 })) w y e))) }
 
 --| 양식산업발전법 · L013574.A50.P4 · 규범 N5 (obligation)
 def A50.N5 : NormB (Entity × Entity) :=
@@ -3750,7 +3744,7 @@ def A67.N1 : NormB (Entity × Entity) :=
     --| 행위: 보상청구 (x 가 사건 k 에 대해 보상을 청구한다)
     act := fun w (x, k) => (∃ e : Entity, ((«보상청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k))
     --| 면제: 제26조사유 (x 는 제26조제1항제1호부터 제7호까지의 어느 하나에 해당하는 수면), 허가처분 (사건 e 에서 허가 y 에 대해 기간을 설정하는 처분)
-    exempt := fun w (x, k) => ((«제26조사유» w k) ∧ («허가처분/1» w k)) }
+    exempt := fun w (x, k) => ((«□사유» (.ref "L013574.A26") w k) ∧ («허가처분/1» w k)) }
 
 --| 양식산업발전법 · L013574.A67.P2 · 규범 N2 (power)
 --| 이익 범위 한정 조건 생략
@@ -4035,7 +4029,7 @@ def A33.P3 : Deeming :=
 def A73.P2 : Deeming :=
   { src := "L013574.A73.P2"
     --| 간주 대상: 공고 (c 는 사건 k 로 공고된 서류의 내용), 공고일 (날짜 d 는 공고 사건 e 의 공고일), 다음날 (날짜 d2 는 날짜 d 의 다음 날), 30일경과 (날짜 d 가 기준일 d0 로부터 30일이 지난 날), 도달 (x 가 서류 i 를 도달받은 것)
-    who := fun w x => (∀ x : Entity, (∀ i : Entity, (∀ e : Entity, (((«공고» w e i) ∧ Sym.«행위자» w e x) → (∃ d d2 : Entity, ((«공고일» w d e) ∧ («다음날» w d2 d) ∧ («30일경과» w d2 d) ∧ («도달» w i x)))))))
+    who := fun w x => (∀ x : Entity, (∀ i : Entity, (∀ e : Entity, (((«공고» w e i) ∧ Sym.«행위자» w e x) → (∃ d d2 : Entity, ((«공고일» w d e) ∧ («다음날» w d2 d) ∧ (Quantity.span .ge ({ days := 30 }) w d2 d) ∧ («도달» w i x)))))))
     scopeUids := ["L013574.A73"] }
 
 --| 양식산업발전법 · L013574.A77 · 간주 «공무원»

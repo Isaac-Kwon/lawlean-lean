@@ -1,0 +1,162 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "index": 4,
+  "ref_other_law": 2,
+  "ref_unresolved": 2,
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A58.P1.I1",
+   "model_won": [
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L010372.A58.P1.I1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "지방자치분권_및_균형성장에_관한_특별법_제2조제14호의_기관",
+   "owner": "def:공공기관",
+   "ref": {
+    "art": 2,
+    "item": 14
+   },
+   "src": "L010372.A2.I1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제7조에_따라_혁신도시개발사업을_위해_지정_고시된_지구",
+   "owner": "def:혁신도시개발예정지구",
+   "src": "L010372.A2.I4",
+   "status": "typed",
+   "stem": "□에_따라_혁신도시개발사업을_위해_지정_고시된_지구",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010372.A7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "국토의_계획_및_이용에_관한_법률_제2조제6호의_기반시설",
+   "owner": "def:기반시설",
+   "ref": {
+    "art": 2,
+    "item": 6
+   },
+   "src": "L010372.A2.I7",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "국토의_계획_및_이용에_관한_법률_제2조제13호의_공공시설",
+   "owner": "def:공공시설",
+   "ref": {
+    "art": 2,
+    "item": 13
+   },
+   "src": "L010372.A2.I8",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수도권정비계획법_제2조제1호의_지역",
+   "owner": "def:수도권",
+   "ref": {
+    "art": 2,
+    "item": 1
+   },
+   "src": "L010372.A2.I9",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제10조대상자",
+   "owner": "A6.N2",
+   "src": "L010372.A6.P2",
+   "status": "typed",
+   "stem": "□대상자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010372.A10"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A31.N11",
+   "src": "L010372.A31.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수20",
+   "owner": "A31.N11",
+   "src": "L010372.A31.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A31.N12",
+   "src": "L010372.A31.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수30",
+   "owner": "A31.N12",
+   "src": "L010372.A31.P3",
+   "status": "index"
+  }
+ ]
+}

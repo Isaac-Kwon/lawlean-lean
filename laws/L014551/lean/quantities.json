@@ -1,0 +1,194 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ceilings_no_model_cap": 1,
+  "index": 7,
+  "ordinal": 1,
+  "ref_unresolved": 2,
+  "typed": 1,
+  "typed_span": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 100000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A49.P1",
+   "model_won": [],
+   "rule_won": [
+    100000000
+   ],
+   "src": "L014551.A49.P1",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 100000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A50",
+   "model_won": [
+    100000000
+   ],
+   "rule_won": [
+    100000000
+   ],
+   "src": "L014551.A50",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A13.N5",
+   "src": "L014551.A13.P3.I1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A13.N6",
+   "src": "L014551.A13.P3.I2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A13.N7",
+   "src": "L014551.A13.P3.I3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수4",
+   "owner": "A13.N8",
+   "src": "L014551.A13.P3.I4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "A13.N9",
+   "src": "L014551.A13.P3.I5",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수6",
+   "owner": "A13.N10",
+   "src": "L014551.A13.P3.I6",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수7",
+   "owner": "A13.N11",
+   "src": "L014551.A13.P3.I7",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "20일이내",
+   "owner": "A18.N2",
+   "src": "L014551.A18.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 20,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "undeclared",
+   "name": "조달사업법제11조제1항본문적용",
+   "owner": "A35.N2",
+   "ref": {
+    "art": 11,
+    "law_unresolved": true,
+    "para": 1
+   },
+   "src": "L014551.A35.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "kind": "undeclared",
+   "name": "국가계약법제7조제1항본문적용",
+   "owner": "A35.N3",
+   "ref": {
+    "art": 7,
+    "law_unresolved": true,
+    "para": 1
+   },
+   "src": "L014551.A35.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제6장업무",
+   "owner": "A45_2.N1",
+   "src": "L014551.A45_2",
+   "status": "ordinal"
+  }
+ ]
+}

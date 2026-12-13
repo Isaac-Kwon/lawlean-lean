@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000813
 open Lawlean Lawlean.Sym
 
-opaque «10년이하» : World → Entity → Prop
 opaque «경고표기/1» : World → Entity → Prop
 opaque «경륜» : World → Entity → Prop
 opaque «경정» : World → Entity → Prop
@@ -46,8 +45,6 @@ opaque «자격정지기간» : World → Entity → Entity → Prop
 opaque «장관» : World → Entity → Prop
 opaque «적립/1» : World → Entity → Prop
 opaque «전자승자투표권발매» : World → Entity → Prop
-opaque «제29조» : World → Entity → Prop
-opaque «제31조» : World → Entity → Prop
 opaque «제출» : World → Entity → Entity → Prop
 opaque «조세감면/1» : World → Entity → Prop
 opaque «죄» : World → Entity → Entity → Prop
@@ -61,7 +58,10 @@ opaque «필요인정» : World → Entity → Prop
 opaque «해당» : World → Entity → Entity → Prop
 opaque «행사» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
-opaque «허가후1년경과/1» : World → Entity → Prop
+
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «금고이상실형집행종료□미경과» : Quantity.Value → World → Entity → Prop
+opaque «허가후□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «경륜경정시행» : World → Entity → Entity → Prop
 
@@ -137,8 +137,6 @@ opaque «허가취소» : World → Entity → Entity → Prop
 
 opaque «설치시작» : World → Entity → Entity → Prop
 
-opaque «허가후1년경과» : World → Entity → Entity → Prop
-
 opaque «경주장설치허가» : World → Entity → Prop
 
 opaque «설치허가취소의사» : World → Entity → Entity → Prop
@@ -184,8 +182,6 @@ opaque «피성년후견인여부» : World → Entity → Prop
 opaque «파산복권미필» : World → Entity → Prop
 
 opaque «이법위반벌금이상형» : World → Entity → Prop
-
-opaque «금고이상실형집행종료5년미경과» : World → Entity → Prop
 
 opaque «집행유예기간중» : World → Entity → Prop
 
@@ -587,8 +583,6 @@ opaque «병과가능» : World → Entity → Prop
 
 opaque «수수요구약속» : World → Entity → Entity → Entity → Prop
 
-opaque «제1항죄» : World → Entity → Prop
-
 opaque «부정행위» : World → Entity → Entity → Prop
 
 opaque «재산상이익» : World → Entity → Prop
@@ -722,7 +716,7 @@ def A5.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, i, e) => («문화체육관광부장관» w x)
     --| 조건: 허가 (c 는 허가 사건 e 의 대상이 되는 허가 (사건 e 에서 주체 x 가 허가를 받음)), 허가후1년경과 (허가 a 를 받은 날부터 1년이 지남 (기간 조건)), 설치시작 (x 가 경주장 설치를 시작함), 정당한사유없음 (x 의 불이행에 정당한 사유가 없음)
-    cond := fun w (x, i, e) => ((«허가/1» w i) ∧ («허가후1년경과/1» w i) ∧ ¬ («설치시작/1» w i) ∧ ¬ (OT.evaluative "정당한 사유 없이" "L000813.A5.P3" w i))
+    cond := fun w (x, i, e) => ((«허가/1» w i) ∧ («허가후□경과» (.period { years := 1 }) w i) ∧ ¬ («설치시작/1» w i) ∧ ¬ (OT.evaluative "정당한 사유 없이" "L000813.A5.P3" w i))
     --| 행위: 허가취소 (사건 e 로 허가 c 를 취소함)
     act := fun w (x, i, e) => (∃ c : Entity, ((«허가취소» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c))
     --| 면제: 정당한사유없음 (x 의 불이행에 정당한 사유가 없음)
@@ -746,13 +740,13 @@ def A7.N1 : NormB (Entity) :=
   { src := "L000813.A7.P1"
     kind := .obligation
     --| 주체: 선수출전 (x 는 경주에 선수로 출전하는 사람), 심판종사 (x 는 경주에 심판으로 종사하려는 사람), 피성년후견인여부 (x 는 피성년후견인), 파산복권미필 (x 는 파산선고를 받고 복권되지 아니한 사람), 이법위반벌금이상형 (x 는 이 법을 위반하여 벌금 이상의 형을 선고받은 사람), 금고이상실형집행종료5년미경과 (x 는 금고 이상의 실형 집행이 끝나거나 면제된 날부터 5년이 지나지 아니한 사람), 집행유예기간중 (x 는 금고 이상 형의 집행유예 선고를 받고 그 유예기간 중에 있는 사람)
-    subject := fun w x => (((«선수출전» w x) ∨ («심판종사» w x)) ∧ ¬ («피성년후견인여부» w x) ∧ ¬ («파산복권미필» w x) ∧ ¬ («이법위반벌금이상형» w x) ∧ ¬ («금고이상실형집행종료5년미경과» w x) ∧ ¬ («집행유예기간중» w x))
+    subject := fun w x => (((«선수출전» w x) ∨ («심판종사» w x)) ∧ ¬ («피성년후견인여부» w x) ∧ ¬ («파산복권미필» w x) ∧ ¬ («이법위반벌금이상형» w x) ∧ ¬ («금고이상실형집행종료□미경과» (.period { years := 5 }) w x) ∧ ¬ («집행유예기간중» w x))
     --| 조건: -
     cond := fun w x => True
     --| 행위: 진흥공단 (x 는 진흥공단)
     act := fun w x => (∃ e : Entity, ((«등록» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«진흥공단» w auto2) ∧ Sym.«상대방» w e auto2))))
     --| 면제: 피성년후견인여부 (x 는 피성년후견인), 파산복권미필 (x 는 파산선고를 받고 복권되지 아니한 사람), 이법위반벌금이상형 (x 는 이 법을 위반하여 벌금 이상의 형을 선고받은 사람), 금고이상실형집행종료5년미경과 (x 는 금고 이상의 실형 집행이 끝나거나 면제된 날부터 5년이 지나지 아니한 사람), 집행유예기간중 (x 는 금고 이상 형의 집행유예 선고를 받고 그 유예기간 중에 있는 사람)
-    exempt := fun w x => ((«피성년후견인여부» w x) ∨ («파산복권미필» w x) ∨ («이법위반벌금이상형» w x) ∨ («금고이상실형집행종료5년미경과» w x) ∨ («집행유예기간중» w x)) }
+    exempt := fun w x => ((«피성년후견인여부» w x) ∨ («파산복권미필» w x) ∨ («이법위반벌금이상형» w x) ∨ («금고이상실형집행종료□미경과» (.period { years := 5 }) w x) ∨ («집행유예기간중» w x)) }
 
 --| 경륜ㆍ경정법 · L000813.A7.P3 · 규범 N3 (obligation)
 def A7.N3 : NormB (Entity) :=
@@ -1398,7 +1392,7 @@ def A29.N2 : NormB (Entity × Entity) :=
     --| 주체: 선수심판 (x 는 선수 또는 심판이다)
     subject := fun w (x, e) => («선수심판» w x)
     --| 조건: 제1항죄 (k 는 제29조제1항의 죄이다), 부정행위 (사건 e 는 x 가 저지른 부정한 행위이다)
-    cond := fun w (x, e) => (∃ k : Entity, ((«제1항죄» w k) ∧ Sym.«행위자» w k x ∧ («부정행위» w e x)))
+    cond := fun w (x, e) => (∃ k : Entity, ((«□죄» (.ref "L000813.A29.P1") w k) ∧ Sym.«행위자» w k x ∧ («부정행위» w e x)))
     --| 행위: -
     act := fun w (x, e) => True }
 
@@ -1436,9 +1430,9 @@ def A33.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, c) => («법원» w x)
     --| 조건: -
-    cond := fun w (x, e, c) => (((«죄» w e c) ∧ (∃ j : Entity, ((«제29조» w j) ∧ («해당» w c j)))) ∨ (∃ j : Entity, ((«제31조» w j) ∧ («해당» w c j))))
+    cond := fun w (x, e, c) => (((«죄» w e c) ∧ (∃ j : Entity, ((Quantity.denotes w j (.ref "L000813.A29")) ∧ («해당» w c j)))) ∨ (∃ j : Entity, ((Quantity.denotes w j (.ref "L000813.A31")) ∧ («해당» w c j))))
     --| 행위: 자격정지 (x 는 자격정지)
-    act := fun w (x, e, c) => (∃ p : Entity, ((«병과» w p x c) ∧ («자격정지» w p) ∧ (∃ auto11 : Entity, ((«10년이하» w auto11) ∧ («자격정지기간» w p auto11))))) }
+    act := fun w (x, e, c) => (∃ p : Entity, ((«병과» w p x c) ∧ («자격정지» w p) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.bound .le (.period { years := 10 }))) ∧ («자격정지기간» w p auto11))))) }
 
 --| 경륜ㆍ경정법 · L000813.A27 · 형벌 (필수, 법원)
 def A27 : SanctionB :=
@@ -1458,7 +1452,8 @@ def A27.I1 : SanctionB :=
     --| 부과 요건: 위계사용 (x 는 위계(僞計)를 사용하는 행위의 주체), 위력사용 (x 는 위력(威力)을 사용하는 행위의 주체), 공정해침 (사건 e 는 경주의 공정(公正)을 해치는 행위이다), 시행방해 (사건 e 는 경주의 공정한 시행을 방해하는 행위이다)
     trigger := fun w x => (∃ e : Entity, (((«위계사용» w x) ∨ («위력사용» w x)) ∧ Sym.«행위자» w e x ∧ ((«공정해침» w e x) ∨ («시행방해» w e x))))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 경륜ㆍ경정법 · L000813.A27.I2 · 형벌 (필수, 법원)
 def A27.I2 : SanctionB :=
@@ -1468,7 +1463,8 @@ def A27.I2 : SanctionB :=
     --| 부과 요건: 무단진입 (사건 e 는 경기장 안으로 무단 진입하는 행위이다), 이물질투척 (사건 e 는 이물질 등을 던지는 행위이다), 경주시행방해 (사건 e 는 원활한 경주시행을 방해하는 행위이다), 안전위협 (사건 e 는 선수·심판 등 경주종사자의 안전을 위협하는 행위이다), 경주종사자 (x 는 선수·심판 등 경주종사자)
     trigger := fun w x => (∃ y : Entity, (∃ e : Entity, (((«무단진입/1» w e) ∨ ((«이물질투척/1» w e) ∧ («경주시행방해/1» w e))) ∨ ((«안전위협/1» w e) ∧ Sym.«행위자» w e x ∧ («경주종사자» w y)))))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 경륜ㆍ경정법 · L000813.A27.I3 · 형벌 (필수, 법원)
 def A27.I3 : SanctionB :=
@@ -1478,7 +1474,8 @@ def A27.I3 : SanctionB :=
     --| 부과 요건: 유사행위상대 (x 는 제24조제1항 또는 제2항에 따른 유사행위 등의 상대가 된 자)
     trigger := fun w x => («유사행위상대» w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 경륜ㆍ경정법 · L000813.A27.I4 · 형벌 (필수, 법원)
 def A27.I4 : SanctionB :=
@@ -1488,7 +1485,8 @@ def A27.I4 : SanctionB :=
     --| 부과 요건: 설계제작유통제공 (사건 e 는 제24조제3항제2호 위반 시스템을 설계·제작·유통 또는 제공하는 행위이다)
     trigger := fun w x => (∃ e : Entity, ((«설계제작유통제공» w e x) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 경륜ㆍ경정법 · L000813.A27.I5 · 형벌 (필수, 법원)
 def A27.I5 : SanctionB :=
@@ -1498,7 +1496,8 @@ def A27.I5 : SanctionB :=
     --| 부과 요건: 승자투표권구매주선양도 (사건 e 는 제25조제2항 위반으로 승자투표권을 구매·주선 또는 양도받는 행위이다)
     trigger := fun w x => (∃ e : Entity, ((«승자투표권구매주선양도» w e x) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 경륜ㆍ경정법 · L000813.A29.P1 · 형벌 (필수, 법원)
 def A29.P1 : SanctionB :=
@@ -1508,7 +1507,8 @@ def A29.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ k : Entity, (Sym.NormB.violatedBy A29.N1 w (x, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 경륜ㆍ경정법 · L000813.A29.P2 · 형벌 (필수, 법원)
 def A29.P2 : SanctionB :=
@@ -1518,7 +1518,8 @@ def A29.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A29.N2 w (x, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 경륜ㆍ경정법 · L000813.A30 · 형벌 (필수, 법원)
 def A30 : SanctionB :=
@@ -1528,7 +1529,8 @@ def A30 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c k y : Entity, (Sym.NormB.violatedBy A30.N1 w (x, k, y, c)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 경륜ㆍ경정법 · L000813 · 징역 (필수, 법원)
 def A34.I1 : SanctionB :=

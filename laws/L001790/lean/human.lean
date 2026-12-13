@@ -109,6 +109,9 @@ opaque «협조요청/3» : World → Entity → Entity → Entity → Prop
 opaque «화장조치» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 
+opaque «□조치» : Quantity.Value → World → Entity → Entity → Prop
+opaque «제27□조치» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «검역대상» : World → Entity → Prop
@@ -896,10 +899,6 @@ opaque «수수료» : World → Entity → Prop
 
 opaque «검역감염병조치» : World → Entity → Entity → Prop
 
-opaque «제25조4항조치» : World → Entity → Entity → Prop
-
-opaque «제27제28조조치» : World → Entity → Entity → Prop
-
 opaque «지정취소의사» : World → Entity → Entity → Prop
 
 opaque «청문실시» : World → Entity → Entity → Prop
@@ -919,10 +918,6 @@ opaque «질병관리조직» : World → Entity → Prop
 opaque «사무맡김» : World → Entity → Entity → Prop
 
 opaque «조직설치운영» : World → Entity → Entity → Prop
-
-opaque «정부조직법제3조» : World → Entity → Prop
-
-opaque «정부조직법제4조» : World → Entity → Prop
 
 opaque «위임» : World → Entity → Prop
 
@@ -995,8 +990,6 @@ opaque «거짓자료제출» : World → Entity → Prop
 opaque «검역통보» : World → Entity → Entity → Prop
 
 opaque «거짓통보» : World → Entity → Prop
-
-opaque «제12조의2조치불이행» : World → Entity → Prop
 
 opaque «검역전승선» : World → Entity → Entity → Prop
 
@@ -2816,7 +2809,7 @@ def A34.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 질병관리청장 (x 는 질병관리청장)
     subject := fun w (x, e, c) => («질병관리청장» w x)
     --| 조건: 조치 (사건 e 가 조치 또는 증명서 발급 행위), 검역감염병조치 (사건 e 가 제15조제1항 각 호 조치(제3·4·4의2·7·8호)에 해당), 제25조4항조치 (사건 e 가 제25조제4항에 따른 조치), 제27제28조조치 (사건 e 가 제27·28·28조의2에 따른 조치 또는 증명서 발급)
-    cond := fun w (x, e, c) => (∃ e : Entity, ((«조치» w e c) ∧ ((«검역감염병조치» w e c) ∨ («제25조4항조치» w e c) ∨ («제27제28조조치» w e c))))
+    cond := fun w (x, e, c) => (∃ e : Entity, ((«조치» w e c) ∧ ((«검역감염병조치» w e c) ∨ («□조치» (.ref "L001790.A25.P4") w e c) ∨ («제27□조치» (.ref "L001790.A28") w e c))))
     --| 행위: 운송수단의장, 화물소유자 (x 는 화물 y 의 소유자 또는 관리자), 승객승무원 (x 는 승객 또는 승무원 등), 수수료받다 (x 가 사건 e 로 수수료를 받는다), 보건복지부령정함
     act := fun w (x, e, c) => (∀ y : Entity, (((«운송수단의장» w y) ∨ («화물소유자» w y c) ∨ («승객승무원» w y)) → (∃ f : Entity, ((«수수료받다» w f y) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f c ∧ («보건복지부령정함» w f))))) }
 
@@ -2856,7 +2849,7 @@ def A36.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 조직설치운영 (사건 e 로 조직 x 를 설치ㆍ운영한다)
     act := fun w (x, s, o) => (∃ e : Entity, ((«조직설치운영» w e o) ∧ Sym.«행위자» w e x))
     --| 면제: 정부조직법제3조 (특별지방행정기관 설치 규정 (배제 대상)), 정부조직법제4조 (부속기관 설치 규정 (배제 대상))
-    exempt := fun w (x, s, o) => (∃ b : Entity, ((«정부조직법제3조» w b) ∨ (∃ b : Entity, («정부조직법제4조» w b)))) }
+    exempt := fun w (x, s, o) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L001720.A3")) ∨ (∃ b : Entity, (Quantity.denotes w b (.ref "L001720.A4"))))) }
 
 --| 검역법 · L001790.A37 · 규범 N1 (permission)
 --| 대통령령 위임 조건은 cond 의 위임규정으로 옮김

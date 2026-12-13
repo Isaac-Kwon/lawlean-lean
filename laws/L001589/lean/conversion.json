@@ -1,12 +1,24 @@
 {
  "entries": [
   {
-   "ident": "T60ilinae",
-   "term": "<<60일이내>>"
-  },
-  {
    "ident": "DelegatedJeolchagyuchik",
    "term": "<<delegated_절차규칙>>"
+  },
+  {
+   "ident": "QDanseo",
+   "term": "<<□단서>>"
+  },
+  {
+   "ident": "QSahang",
+   "term": "<<□사항>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJochi",
+   "term": "<<□조치>>"
   },
   {
    "ident": "Gansawiwon",
@@ -581,16 +593,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan10wol31il",
-   "term": "<<기한10월31일>>"
-  },
-  {
-   "ident": "Gihan11wol30il",
-   "term": "<<기한11월30일>>"
-  },
-  {
-   "ident": "Gihan12wol31il",
-   "term": "<<기한12월31일>>"
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
   },
   {
    "ident": "Gihannae",
@@ -1601,8 +1605,8 @@
    "term": "<<소장/1>>"
   },
   {
-   "ident": "Sojang1in",
-   "term": "<<소장1인>>"
+   "ident": "SojangQ",
+   "term": "<<소장□>>"
   },
   {
    "ident": "Sojegi",
@@ -1661,8 +1665,8 @@
    "term": "<<수락하지않음>>"
   },
   {
-   "ident": "Suryang3myeongiha",
-   "term": "<<수량3명이하>>"
+   "ident": "SuryangQ",
+   "term": "<<수량□>>"
   },
   {
    "ident": "Surip",
@@ -2421,8 +2425,8 @@
    "term": "<<일부소제기>>"
   },
   {
-   "ident": "Imgi3nyeon",
-   "term": "<<임기3년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
    "ident": "Immyeongwichok",
@@ -2723,22 +2727,6 @@
   {
    "ident": "Jeonghoewoncheonmyeongisang",
    "term": "<<정회원천명이상>>"
-  },
-  {
-   "ident": "Je19jojochi",
-   "term": "<<제19조조치>>"
-  },
-  {
-   "ident": "Je1hangsahang",
-   "term": "<<제1항사항>>"
-  },
-  {
-   "ident": "Je1hangjeokyong",
-   "term": "<<제1항적용>>"
-  },
-  {
-   "ident": "Je50jo1hangdanseo",
-   "term": "<<제50조1항단서>>"
   },
   {
    "ident": "Jegong",

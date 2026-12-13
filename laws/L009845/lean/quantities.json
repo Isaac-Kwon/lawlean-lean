@@ -1,0 +1,118 @@
+{
+ "counts": {
+  "typed": 6,
+  "typed_generic": 6
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "회계연도시작후2개월내",
+   "owner": "A8.N1",
+   "src": "L009845.A8.P1",
+   "status": "typed",
+   "stem": "회계연도시작후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 2,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "회계연도종료후3개월내",
+   "owner": "A9.N1",
+   "src": "L009845.A9.P1",
+   "status": "typed",
+   "stem": "회계연도종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "요청후15일내",
+   "owner": "A9.N4",
+   "src": "L009845.A9.P3",
+   "status": "typed",
+   "stem": "요청후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 15,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제18조제1항사업자",
+   "owner": "A18_2.N1",
+   "src": "L009845.A18_2.P1",
+   "status": "typed",
+   "stem": "□사업자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009845.A18.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제18조제1항사업자",
+   "owner": "A18_2.N2",
+   "src": "L009845.A18_2.P1",
+   "status": "typed",
+   "stem": "□사업자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009845.A18.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따른출입검사",
+   "owner": "A18_2.N3",
+   "src": "L009845.A18_2.P2",
+   "status": "typed",
+   "stem": "□에따른출입검사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009845.A18_2.P1"
+    }
+   ]
+  }
+ ]
+}

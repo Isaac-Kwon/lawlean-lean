@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L015067
 open Lawlean Lawlean.Sym
 
-opaque «1명» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «30명이내» : World → Entity → Prop
 opaque «개의/1» : World → Entity → Prop
 opaque «공무직발전협의회» : World → Entity → Prop
 opaque «과반수/1» : World → Entity → Prop
@@ -353,7 +350,7 @@ def A4.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 구성 (c 는 위원회 k 의 구성원(위원) 수 규정)
-    act := fun w x => ((∃ auto1 : Entity, ((«1명» w auto1) ∧ («구성» w x auto1))) ∧ (∃ auto2 : Entity, ((«30명이내» w auto2) ∧ («구성» w x auto2)))) }
+    act := fun w x => ((∃ auto1 : Entity, ((Quantity.denotes w auto1 (.count 1 "명")) ∧ («구성» w x auto1))) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.bound .le (.count 30 "명"))) ∧ («구성» w x auto2)))) }
 
 --| 공무직위원회 설치 및 운영에 관한 법률 · L015067.A4.P2 · 규범 N2 (constitutive)
 def A4.N2 : NormB (Entity × Entity) :=
@@ -484,7 +481,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: 위촉위원 (x 는 제4조제2항제2호·제3호 및 제5항제3호·제4호에 따라 위촉된 위원이다)
     cond := fun w (x, t) => («위촉위원» w x)
     --| 행위: 임기 (x 의 임기가 y 이다 (직무 존속 기간)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, t) => ((«임기» w x t) ∧ («기간» w t) ∧ («2년» w t)) }
+    act := fun w (x, t) => ((«임기» w x t) ∧ («기간» w t) ∧ (Quantity.denotes w t (.period { years := 2 }))) }
 
 --| 공무직위원회 설치 및 운영에 관한 법률 · L015067.A5.P1 · 규범 N2 (permission)
 --| 단서: 위원회·실무위원회 위원장과 제4조제2항제1호·제5항제1·2호 위원은 임기가 재직 기간이므로 연임 허용 대상이 아님(면제로 표현)

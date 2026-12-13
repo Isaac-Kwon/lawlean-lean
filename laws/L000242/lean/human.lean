@@ -11,7 +11,6 @@ opaque «개인» : World → Entity → Prop
 opaque «공시» : World → Entity → Prop
 opaque «광역시장» : World → Entity → Prop
 opaque «국토교통부장관» : World → Entity → Prop
-opaque «기한7일전» : World → Entity → Entity → Prop
 opaque «도지사» : World → Entity → Prop
 opaque «동의» : World → Entity → Prop
 opaque «면허» : World → Entity → Prop
@@ -36,7 +35,6 @@ opaque «작성» : World → Entity → Entity → Prop
 opaque «장» : World → Entity → Prop
 opaque «재결» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제3조» : World → Entity → Prop
 opaque «제안» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
 opaque «조사예정» : World → Entity → Prop
@@ -58,6 +56,8 @@ opaque «허가» : World → Entity → Prop
 opaque «협의» : World → Entity → Prop
 opaque «협의요청/1» : World → Entity → Prop
 opaque «효율적시행필요» : World → Entity → Entity → Prop
+
+opaque «기한□전» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -1084,7 +1084,7 @@ def A24.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 출입조사 (x 가 사건 e 로 사업장 등에 출입하여 조사한다), 긴급 (조사를 긴급히 해야 하는 상태), 증거인멸우려 (사전 통지 시 증거인멸 등으로 조사목적 달성이 불가능하다고 인정되는 상태)
     cond := fun w (x, y, k, a) => (∃ e : Entity, ((«출입조사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («조사예정» w k) ∧ ¬ ((OT.evaluative "긴급한 경우" "L000242.A24.P3" w k) ∨ (Sym.evaluative2 "사전에 알리면 증거인멸 등으로 조사목적을 달성할 수 없다고 인정되는 경우" "L000242.A24.P3" w k a))))
     --| 행위: 통지 (사건 e 에서 상대방 y 에게 내용 c 를 알림), 시행자 (y 는 사업 x 의 시행자), 조사계획 (조사 일시, 조사 이유 및 조사 내용 등이 담긴 계획)
-    act := fun w (x, y, k, a) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto11 : Entity, ((«시행자/1» w auto11) ∧ Sym.«상대방» w e auto11)) ∧ Sym.«내용» w e c ∧ («조사계획» w c) ∧ («기한7일전» w e k)))
+    act := fun w (x, y, k, a) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto11 : Entity, ((«시행자/1» w auto11) ∧ Sym.«상대방» w e auto11)) ∧ Sym.«내용» w e c ∧ («조사계획» w c) ∧ («기한□전» (.period { days := 7 }) w e k)))
     --| 면제: 긴급 (조사를 긴급히 해야 하는 상태), 증거인멸우려 (사전 통지 시 증거인멸 등으로 조사목적 달성이 불가능하다고 인정되는 상태)
     exempt := fun w (x, y, k, a) => ((OT.evaluative "긴급한 경우" "L000242.A24.P3" w k) ∨ (Sym.evaluative2 "사전에 알리면 증거인멸 등으로 조사목적을 달성할 수 없다고 인정되는 경우" "L000242.A24.P3" w k a)) }
 
@@ -1170,7 +1170,7 @@ def A30_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 택지개발지구인근 (x 가 택지개발지구의 인근 지역에 있음), 기반시설설치 (사업 b 가 택지개발지구 이용에 제공되는 기반시설 설치를 포함함), 택지개발사업관련 (사업 b 가 택지개발사업과 직접 관련됨), 시행필요 (사업 b 의 시행이 필요함)
     cond := fun w (x, b) => ((OT.evaluative "인근 지역" "L000242.A30_2" w b) ∧ («기반시설설치» w b b) ∧ (Sym.evaluative2 "직접 관련되는 사업" "L000242.A30_2" w b b) ∧ (OT.evaluative "필요한 경우" "L000242.A30_2" w b))
     --| 행위: 준용 (조문 A14 가 「주택법」 제28조를 간선시설 설치에 필요한 읽기 변경을 두고 적용한다)
-    act := fun w (x, b) => (∃ b : Entity, ((«제3조» w b) ∧ («준용» w b b) ∧ («준용» w b b))) }
+    act := fun w (x, b) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L000242.A3")) ∧ («준용» w b b) ∧ («준용» w b b))) }
 
 --| 택지개발촉진법 · L000242.A34 · 규범 N1 (declaration)
 --| 행위자 벌 외에 법인·개인에게도 벌금형을 과한다는 양벌규정; 단서는 면제 예외
@@ -1194,7 +1194,8 @@ def A31_2.I1 : SanctionB :=
     --| 부과 요건: 전매행위 (x 가 제19조의2제1항·제2항이 금지하는 전매(명의변경·매매 등 권리변동을 수반하는 행위)를 한 사건)
     trigger := fun w x => (∃ e : Entity, ((«전매행위» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 3) ∧ (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 택지개발촉진법 · L000242.A31_2.I2 · 형벌 (필수, 법원)
 def A31_2.I2 : SanctionB :=
@@ -1204,7 +1205,8 @@ def A31_2.I2 : SanctionB :=
     --| 부과 요건: 전매받음 (x 가 택지 또는 공급받을 수 있는 권리 y 를 전매받은 사건 e), 금지인지 (x 가 그 전매가 금지됨을 알고 있음 (사건 e 에 대한 인지))
     trigger := fun w x => (∃ e y : Entity, ((«전매받음» w e y) ∧ Sym.«행위자» w e x ∧ («금지인지» w e x)))
     capOk := fun w x m => (True → m ≤ 3) ∧ (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 택지개발촉진법 · L000242 · 간주 «인허가등을 받은 것»
 def A11.P1 : Deeming :=

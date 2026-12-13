@@ -82,7 +82,6 @@ opaque «임명» : World → Entity → Entity → Prop
 opaque «재결신청/1» : World → Entity → Prop
 opaque «재정지원중단축소/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
-opaque «제11조제1항제7호» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출받음» : World → Entity → Entity → Prop
 opaque «조정» : World → Entity → Entity → Prop
@@ -104,6 +103,9 @@ opaque «행정청» : World → Entity → Prop
 opaque «협의/2» : World → Entity → Entity → Prop
 opaque «확정» : World → Entity → Entity → Prop
 opaque «확충» : World → Entity → Prop
+
+opaque «□내지□해당» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -837,10 +839,6 @@ opaque «경감대상» : World → Entity → Prop
 opaque «경감» : World → Entity → Entity → Prop
 
 opaque «감면비율» : World → Entity → Entity → Prop
-
-opaque «제8호사업» : World → Entity → Prop
-
-opaque «제1호내지제7호해당» : World → Entity → Prop
 
 opaque «부담금산정» : World → Entity → Entity → Prop
 
@@ -2556,11 +2554,11 @@ def A11_2.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («행정청» w x)
     --| 조건: 사업 (x 는 제1항 각 호의 사업), 경감대상 (x 는 제11조의2제2항 각 호에 해당하여 부담금이 경감되는 사업), 제8호사업 (x 는 국토의 계획 및 이용에 관한 법률 제6조제1호 도시지역에서 시행되는 제11조제1항 각 호의 사업), 제1호내지제7호해당 (x 는 제2항 제1호부터 제7호까지에 해당하는 사업)
-    cond := fun w (x, y) => ((«사업» w y) ∧ («경감대상» w y) ∧ («제8호사업» w y) ∧ («제1호내지제7호해당» w y))
+    cond := fun w (x, y) => ((«사업» w y) ∧ («경감대상» w y) ∧ («□사업» (.ref "L000106.A11_2.P2.I8") w y) ∧ («□내지□해당» (.ref "L000106.A11_2.P2.I1") (.ref "L000106.A11_2.P2.I7") w y))
     --| 행위: 경감 (사건 e 로 사업 x 의 부담금을 경감하는 행위), 감면비율 (사업 x 에 적용되는 경감 비율 r (50 또는 75 퍼센트))
     act := fun w (x, y) => ((«경감» w x y) ∧ (∃ auto26 : Entity, ((«수75» w auto26) ∧ («감면비율» w y auto26))))
     --| 면제: 사업 (x 는 제1항 각 호의 사업), 경감대상 (x 는 제11조의2제2항 각 호에 해당하여 부담금이 경감되는 사업), 제1호내지제7호해당 (x 는 제2항 제1호부터 제7호까지에 해당하는 사업)
-    exempt := fun w (x, y) => ((«사업» w y) ∧ («경감대상» w y) ∧ ¬ («제1호내지제7호해당» w y)) }
+    exempt := fun w (x, y) => ((«사업» w y) ∧ («경감대상» w y) ∧ ¬ («□내지□해당» (.ref "L000106.A11_2.P2.I1") (.ref "L000106.A11_2.P2.I7") w y)) }
 
 --| 대도시권 광역교통 관리에 관한 특별법 · L000106.A11_3.P1 · 규범 N1 (constitutive)
 --| 계산식 자체는 measure 식으로 별도 기재
@@ -2582,7 +2580,7 @@ def A11_3.N2 : NormB (Entity × Entity) :=
     --| 주체: 사업시행 (x 가 사업 e 를 시행한다)
     subject := fun w (x, e) => («사업시행» w x e)
     --| 조건: 사업 (x 는 제1항 각 호의 사업)
-    cond := fun w (x, e) => ((«사업» w e) ∧ («제11조제1항제7호» w e))
+    cond := fun w (x, e) => ((«사업» w e) ∧ (Quantity.denotes w e (.ref "L000106.A11.P1.I7")))
     --| 행위: 사업유사
     act := fun w (x, e) => («사업유사» w e) }
 

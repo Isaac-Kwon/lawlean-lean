@@ -27,11 +27,12 @@ opaque «위원/1» : World → Entity → Prop
 opaque «위촉/1» : World → Entity → Prop
 opaque «이» : World → Entity → Prop
 opaque «전문가» : World → Entity → Prop
-opaque «제1항사료제공» : World → Entity → Entity → Prop
 opaque «주체» : World → Entity → Entity → Prop
 opaque «지급» : World → Entity → Entity → Entity → Prop
 opaque «편찬/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
+
+opaque «□사료제공» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «한국사연구» : World → Entity → Prop
 
@@ -758,7 +759,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 국사편찬위원회)
     subject := fun w (y, i, e) => («위원회» w y)
     --| 조건: 사료제공 (x 가 사료 i 를 제공함), 요구 (x 가 사료 i 제공에 대해 비용 지급을 요구함)
-    cond := fun w (y, i, e) => (∃ x : Entity, ((«사료제공» w x i) ∧ («요구» w x i) ∧ («제1항사료제공» w x i)))
+    cond := fun w (y, i, e) => (∃ x : Entity, ((«사료제공» w x i) ∧ («요구» w x i) ∧ («□사료제공» (.ref "L000852.A14.P1") w x i)))
     --| 행위: 필요비용 (개체 c 는 해당 개인·단체에게 필요한 비용)
     act := fun w (y, i, e) => (∃ x : Entity, (∃ c : Entity, ((«필요비용» w c x) ∧ («지급» w y c x)))) }
 

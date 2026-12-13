@@ -51,6 +51,8 @@ opaque Haengjeongjeokjaejeongjeokgisuljeokjiwon1 : World → Entity → Prop
 opaque Hyeonhwangjosasilsi1 : World → Entity → Prop
 opaque Hyeopjo : World → Entity → Prop
 
+opaque QGwataeryo : Quantity.Value → World → Entity → Prop
+
 opaque Jayulunhangseonbakmokjeok : World → Entity → Prop
 
 opaque Jayulunhangsiseutem : World → Entity → Prop
@@ -512,8 +514,6 @@ opaque Seungineopiunhang : World → Entity → Entity → Prop
 opaque Gwataeryobugwa : World → Entity → Entity → Prop
 
 opaque Gwataeryojingsu : World → Entity → Entity → Prop
-
-opaque Je1hanggwataeryo : World → Entity → Prop
 
 opaque Gwataeryobugwajeongsubangbeop : World → Entity → Prop
 def Gwataeryobugwajeongsubangbeop.delegated : Delegated Unit :=
@@ -1062,7 +1062,7 @@ def A29.N3 : NormB (Entity × Entity) :=
   { src := "L014568.A29.P2"
     kind := .obligation
     subject := fun w (x, f) => (∃ b : Entity, ((Haeyangsusanbujanggwan w b) ∧ Sym.Actor w x b))
-    cond := fun w (x, f) => (Je1hanggwataeryo w f)
+    cond := fun w (x, f) => (QGwataeryo (.ref "L014568.A29.P1") w f)
     act := fun w (x, f) => (∃ e : Entity, ((Gwataeryojingsu1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e f ∧ (Gwataeryobugwajeongsubangbeop w e))) }
 
 def A27 : Deeming :=

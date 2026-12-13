@@ -1,0 +1,151 @@
+{
+ "counts": {
+  "index": 3,
+  "kept_kind": 2,
+  "ordinal": 1,
+  "typed": 5,
+  "typed_denotes": 1,
+  "typed_generic": 2,
+  "typed_span": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "주택법제2조제1호주택",
+   "owner": "def:주택",
+   "src": "L001827.A2.I1",
+   "status": "typed",
+   "stem": "□주택",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001809.A2.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "주택법제2조제3호공동주택",
+   "owner": "def:공동주택",
+   "src": "L001827.A2.I2",
+   "status": "typed",
+   "stem": "□공동주택",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001809.A2.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제1호주체",
+   "owner": "A8.N1",
+   "src": "L001827.A8",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 2,
+   "kind": "def",
+   "name": "제2호목적",
+   "owner": "A8.N1",
+   "src": "L001827.A8",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기간30일이내",
+   "owner": "A11.N1",
+   "src": "L001827.A11.P1",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기간30일이내",
+   "owner": "A11.N2",
+   "src": "L001827.A11.P2",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수20",
+   "owner": "A24.N19",
+   "src": "L001827.A24.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수20",
+   "owner": "A24.N19",
+   "src": "L001827.A24.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제1차관",
+   "owner": "A24.N20",
+   "src": "L001827.A24.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A24.N22",
+   "src": "L001827.A24.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A24.N22",
+   "src": "L001827.A24.P5",
+   "status": "index"
+  }
+ ]
+}

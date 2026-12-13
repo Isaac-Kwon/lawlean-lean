@@ -45,11 +45,7 @@ opaque «원폭투하사건» : World → Entity → Prop
 
 opaque «히로시마나가사키지역내있었던자» : World → Entity → Entity → Prop
 
-opaque «투하후2주내중심3.5km이내있었던자» : World → Entity → Entity → Prop
-
 opaque «사체처리구호등방사능영향자» : World → Entity → Entity → Prop
-
-opaque «제1호부터제3호사유해당자» : World → Entity → Prop
 
 opaque «당시임신중태아» : World → Entity → Entity → Prop
 

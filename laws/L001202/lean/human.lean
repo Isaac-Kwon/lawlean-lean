@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001202
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «2년이내» : World → Entity → Prop
 opaque «각하결정/1» : World → Entity → Prop
 opaque «고려» : World → Entity → Entity → Prop
 opaque «고지» : World → Entity → Prop
@@ -41,8 +39,6 @@ opaque «인정» : World → Entity → Prop
 opaque «인지보정» : World → Entity → Entity → Prop
 opaque «일부» : World → Entity → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
-opaque «제2항명령» : World → Entity → Prop
-opaque «제36조1항조정신청» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «조서/1» : World → Entity → Prop
 opaque «조서등본/1» : World → Entity → Prop
@@ -57,6 +53,10 @@ opaque «지급자» : World → Entity → Prop
 opaque «진술/1» : World → Entity → Prop
 opaque «참가명령/1» : World → Entity → Prop
 opaque «피신청인/1» : World → Entity → Prop
+
+opaque «□명령» : Quantity.Value → World → Entity → Prop
+opaque «□조정신청» : Quantity.Value → World → Entity → Prop
+opaque «□조정위원» : Quantity.Value → World → Entity → Prop
 
 opaque «민사분쟁» : World → Entity → Prop
 
@@ -235,8 +235,6 @@ opaque «사람» : World → Entity → Prop
 opaque «조정위원회구성조정위원» : World → Entity → Prop
 
 opaque «합의선정» : World → Entity → Entity → Prop
-
-opaque «제10조1항조정위원» : World → Entity → Prop
 
 opaque «사건조정장지정» : World → Entity → Entity → Entity → Prop
 
@@ -820,11 +818,11 @@ def A10.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, p) => True
     --| 행위: 임기 (y 는 조정위원 x 의 임기), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, p) => ((«임기» w p x) ∧ (∃ auto8 : Entity, ((«2년» w auto8) ∧ («기간/2» w p auto8))))
+    act := fun w (x, p) => ((«임기» w p x) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 2 })) ∧ («기간/2» w p auto8))))
     --| 면제: 특별한사정 (x 는 특별한 사정)
     exempt := fun w (x, p) => (∃ b : Entity, (OT.evaluative "특별한 사정" "L001202.A15.P3" w b))
     --| 대체 이행: 임기 (y 는 조정위원 x 의 임기), 기간 (x 는 기간 (시점에서 시점까지))
-    alt := fun w (x, p) => ((«임기» w p x) ∧ (∃ auto9 : Entity, ((«2년이내» w auto9) ∧ («기간/2» w p auto9)))) }
+    alt := fun w (x, p) => ((«임기» w p x) ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.bound .le (.period { years := 2 }))) ∧ («기간/2» w p auto9)))) }
 
 --| 민사조정법 · L001202.A10.P3.I1 · 규범 N3 (power)
 def A10.N3 : NormB (Entity × Entity) :=
@@ -868,7 +866,7 @@ def A10_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 조정위원회구성조정위원 (x 는 조정위원회를 구성하는 조정위원이다)
     subject := fun w (x, k, j) => («조정위원회구성조정위원» w x)
     --| 조건: 당사자 (x 는 계약·소송 등 y 의 당사자), 합의선정 (x 는 당사자가 합의하여 선정한 사람이다(사건 y 에 대해)), 제10조1항조정위원 (x 는 제10조제1항의 조정위원이다)
-    cond := fun w (x, k, j) => (∃ p : Entity, (((«당사자» w p k) ∧ («합의선정» w x k)) ∨ («제10조1항조정위원» w x)))
+    cond := fun w (x, k, j) => (∃ p : Entity, (((«당사자» w p k) ∧ («합의선정» w x k)) ∨ («□조정위원» (.ref "L001202.A10.P1") w x)))
     --| 행위: 사건조정장지정 (사건 k 에 대해 조정장 j 가 조정위원 x 를 지정한다)
     act := fun w (x, k, j) => («사건조정장지정» w k j x) }
 
@@ -963,7 +961,7 @@ def A13.N3 : NormB (Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w e => (∃ x : Entity, («당사자/1» w x))
     --| 조건: 명령 (x 는 명령 (재판장·수명법관 등의 재판))
-    cond := fun w e => ((«명령» w e) ∧ («제2항명령» w e))
+    cond := fun w e => ((«명령» w e) ∧ («□명령» (.ref "L001202.A13.P2") w e))
     --| 행위: 즉시항고가능 (명령 e 에 대하여 즉시항고를 할 수 있는 상태)
     act := fun w e => («즉시항고가능» w e) }
 
@@ -1413,7 +1411,7 @@ def A36.N2 : NormB (Entity × Entity) :=
   { src := "L001202.A36.P2"
     kind := .obligation
     --| 주체: 신청인 (x 는 조정신청의 신청인), 조정이행 (x 는 조정신청이 제36조제1항에 따라 소송으로 이행된 사건)
-    subject := fun w (x, k) => ((«신청인» w x) ∧ («조정이행» w k) ∧ («제36조1항조정신청» w k))
+    subject := fun w (x, k) => ((«신청인» w x) ∧ («조정이행» w k) ∧ («□조정신청» (.ref "L001202.A36.P1") w k))
     --| 조건: -
     cond := fun w (x, k) => («소장제출» w x k)
     --| 행위: 인지차액 (c 는 소장에 붙여야 할 인지액에서 조정신청서에 붙인 인지액을 뺀 금액)

@@ -64,6 +64,8 @@ opaque Hongboyeongsangbaepo4 : World → Entity → Entity → Entity → Entity
 opaque Hongboyeongsangsongchul3 : World → Entity → Entity → Entity → Prop
 opaque Hongboyeongsangjejak3 : World → Entity → Entity → Entity → Prop
 
+opaque JugiQ : Quantity.Value → World → Entity → Prop
+
 opaque Damunhwagajokguseongwon : World → Entity → Prop
 
 opaque Anjeongjeokgajoksaenghwalyeongwi : World → Entity → Prop
@@ -782,7 +784,7 @@ def A4.N2 : NormB (Entity × Entity) :=
   { src := "L010718.A4.P1"
     kind := .obligation
     subject := fun w (x, e) => (Seongpyeongdeunggajokbujanggwan w x)
-    cond := fun w (x, e) => (OT.evaluative "3년마다" "L010718.A4.P1" w e)
+    cond := fun w (x, e) => (JugiQ (.period { years := 3 }) w e)
     act := fun w (x, e) => (∃ e2 c : Entity, ((Siltaejosagyeolgwagongpyo1 w e2) ∧ Sym.Actor w e2 x ∧ Sym.Content w e2 c)) }
 
 def A4.N3 : NormB (Entity × Entity) :=

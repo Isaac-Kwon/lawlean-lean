@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000454
 open Lawlean Lawlean.Sym
 
-opaque «15명이내» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «가격초과판매» : World → Entity → Entity → Prop
 opaque «개발보급농업기계» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
@@ -107,6 +105,10 @@ opaque «폐기실행/3» : World → Entity → Entity → Entity → Prop
 opaque «폐기요청/3» : World → Entity → Entity → Entity → Prop
 opaque «폐기확인서류발급/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «필요» : World → Entity → Prop
+
+opaque «□업무수행» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□처분사유» : Quantity.Value → World → Entity → Prop
+opaque «인도후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «촉진» : World → Entity → Entity → Prop
 
@@ -490,8 +492,6 @@ opaque «재활용현황» : World → Entity → Prop
 
 opaque «기록관리보관» : World → Entity → Entity → Entity → Prop
 
-opaque «제4항업무수행» : World → Entity → Entity → Prop
-
 opaque «폐기농업기계실태조사» : World → Entity → Entity → Prop
 
 opaque «폐기신고사항절차» : World → Entity → Prop
@@ -507,8 +507,6 @@ def «농림축산식품부령으로 정한 사항».delegated : Delegated Unit 
   { src := "L000454.A9_5.P2", instrument := "농림축산식품부령", what := "농업기계해체재활용업자의 시설ㆍ장비 등의 기준 및 지정 절차 등" }
 
 opaque «농업기계해체재활용업자지정» : World → Entity → Prop
-
-opaque «6개월이내» : World → Entity → Prop
 
 opaque «부정금품행위» : World → Entity → Prop
 
@@ -751,8 +749,6 @@ opaque «청문실시» : World → Entity → Entity → Prop
 opaque «신기술지정취소사유» : World → Entity → Prop
 
 opaque «해체재활용업자지정취소업무정지사유» : World → Entity → Prop
-
-opaque «제10조제2항처분사유» : World → Entity → Prop
 
 opaque «검정대행기관지정취소업무정지사유» : World → Entity → Prop
 
@@ -1282,7 +1278,7 @@ def A6_3.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 위원장 (x 는 심의회 y 의 위원장), 위원 (x 는 심의회 y 의 위원)
-    act := fun w x => (∃ n : Entity, ((«위원장» w n x) ∧ («위원» w n x) ∧ («15명이내» w x))) }
+    act := fun w x => (∃ n : Entity, ((«위원장» w n x) ∧ («위원» w n x) ∧ (Quantity.denotes w x (.bound .le (.count 15 "명"))))) }
 
 --| 농업기계화 촉진법 · L000454.A6_3.P4 · 규범 N7 (constitutive)
 def A6_3.N7 : NormB (Entity × Entity) :=
@@ -1759,7 +1755,7 @@ def A9_4.N6 : NormB (Entity × Entity) :=
     --| 주체: 농업기계해체재활용업자
     subject := fun w (x, e) => («농업기계해체재활용업자» w x)
     --| 조건: 제4항업무수행 (사건 a 에서 x 가 제4항에 따른 업무를 수행함)
-    cond := fun w (x, e) => (∃ a : Entity, («제4항업무수행» w a x))
+    cond := fun w (x, e) => (∃ a : Entity, («□업무수행» (.ref "L000454.A9_4.P4") w a x))
     --| 행위: 기록관리보관 (사건 e 에서 x 가 c 를 전산정보처리시스템에 기록·관리·보관함), 중고부품판매내역 (x 는 중고부품 판매내역), 재활용현황 (x 는 재활용 현황)
     act := fun w (x, e) => (∃ c : Entity, ((«기록관리보관» w e x c) ∧ («중고부품판매내역» w c) ∧ («재활용현황» w c))) }
 
@@ -1801,7 +1797,7 @@ def A9_6.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 지정취소 (e 는 지정 c 를 취소하는 처분)
     act := fun w (x, e, y) => ((«지정취소» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)
     --| 대체 이행: 업무정지 (e 는 검정대행기관 x 의 업무 c 를 기간 d 동안 정지하는 처분), 6개월이내 (x 는 6개월 이내의 기간)
-    alt := fun w (x, e, y) => (∃ e2 c d : Entity, ((«업무정지/4» w e2 y c d) ∧ («6개월이내» w d) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y)) }
+    alt := fun w (x, e, y) => (∃ e2 c d : Entity, ((«업무정지/4» w e2 y c d) ∧ (Quantity.denotes w d (.bound .le (.period { months := 6 }))) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y)) }
 
 --| 농업기계화 촉진법 · L000454.A9_6.P2 · 규범 N2 (obligation)
 --| 제9조의3제2항 시스템 참조
@@ -1913,7 +1909,7 @@ def A11_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 농업기계소유자 (x 는 농업기계 k 의 소유자)
     subject := fun w (x, k, e, c) => («농업기계소유자» w x k)
     --| 조건: 검정판매 (x 가 제9조에 따른 검정을 받아 판매됨), 서면계약판매 (x 가 하자 시 교환·환불을 보장하는 서면계약에 따라 판매됨), 수리횟수충족 (x 가 제2호 가목 또는 나목의 수리 횟수·누적 수리기간 요건을 충족함), 인도후2년이내 (인도된 날부터 2년 이내)
-    cond := fun w (x, k, e, c) => (∃ a : Entity, ((«검정판매» w k) ∧ («서면계약판매» w k) ∧ («수리횟수충족» w k) ∧ (Sym.timely "인도된 날부터 2년 이내" "L000454.A11_2.P1" w k a)))
+    cond := fun w (x, k, e, c) => (∃ a : Entity, ((«검정판매» w k) ∧ («서면계약판매» w k) ∧ («수리횟수충족» w k) ∧ («인도후□» (.bound .le (.period { years := 2 })) w k a)))
     --| 행위: 교환요구 (사건 c 가 기계 k 에 대한 교환 또는 환불 요구이다), 농업기계제조업자등
     act := fun w (x, k, e, c) => (∃ y : Entity, (∃ e c : Entity, ((«교환요구» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ («농업기계제조업자등» w y)))) }
 
@@ -2050,7 +2046,7 @@ def A12_3.N3 : NormB (Entity) :=
     --| 조건: 지정 (e 는 주체 x 가 개체 y 를 농업기계해체재활용업자로 지정하는 행위)
     cond := fun w e => («지정/1» w e)
     --| 행위: 지정유효기간 (지정 e 의 유효기간이 x 로부터 3년)
-    act := fun w e => (∃ auto9 : Entity, ((«3년» w auto9) ∧ («지정유효기간» w e auto9))) }
+    act := fun w e => (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 3 })) ∧ («지정유효기간» w e auto9))) }
 
 --| 농업기계화 촉진법 · L000454.A12_3.P4 · 규범 N4 (obligation)
 --| 재지정 신청 주체·방법은 원문에 명시되지 않음; 재지정 행위 주체를 장관으로 해석
@@ -2150,7 +2146,7 @@ def A15.N1 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, e) => («농림축산식품부장관» w x)
     --| 조건: 신기술지정취소사유 (x 는 제7조의3에 따른 신기술 농업기계 지정 취소 사유에 해당하는 경우), 해체재활용업자지정취소업무정지사유 (x 는 제9조의6에 따른 농업기계해체재활용업자 지정 취소 또는 업무정지 사유에 해당하는 경우), 제10조제2항처분사유 (x 는 제10조제2항에 따른 처분 사유에 해당하는 경우), 검정대행기관지정취소업무정지사유 (x 는 제12조의4제1항에 따른 검정대행기관 지정 취소 또는 업무정지 사유에 해당하는 경우)
-    cond := fun w (x, e) => ((«신기술지정취소사유» w x) ∨ («해체재활용업자지정취소업무정지사유» w x) ∨ («제10조제2항처분사유» w x) ∨ («검정대행기관지정취소업무정지사유» w x))
+    cond := fun w (x, e) => ((«신기술지정취소사유» w x) ∨ («해체재활용업자지정취소업무정지사유» w x) ∨ («□처분사유» (.ref "L000454.A10.P2") w x) ∨ («검정대행기관지정취소업무정지사유» w x))
     --| 행위: 청문실시 (e 는 개체 x 에 대해 청문을 실시하는 사건)
     act := fun w (x, e) => (∃ e : Entity, ((«청문실시/1» w e) ∧ Sym.«행위자» w e x)) }
 

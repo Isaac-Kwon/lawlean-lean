@@ -414,10 +414,6 @@ opaque «정보유출» : World → Entity → Entity → Prop
 
 opaque «위반금지행위» : World → Entity → Entity → Prop
 
-opaque «징역5년이하» : World → Entity → Prop
-
-opaque «벌금5천만이하» : World → Entity → Prop
-
 opaque «행위» : World → Entity → Prop
 
 opaque «검사» : World → Entity → Prop

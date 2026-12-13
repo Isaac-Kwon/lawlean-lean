@@ -1,0 +1,102 @@
+{
+ "counts": {
+  "typed": 5,
+  "typed_denotes": 1,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "위원장1명",
+   "owner": "A9.N10",
+   "src": "L015136.A9.P3",
+   "status": "typed",
+   "stem": "위원장□",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "명"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "부위원장2명",
+   "owner": "A9.N10",
+   "src": "L015136.A9.P3",
+   "status": "typed",
+   "stem": "부위원장□",
+   "values": [
+    {
+     "n": 2,
+     "t": "count",
+     "unit": "명"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "40명이내",
+   "owner": "A9.N10",
+   "src": "L015136.A9.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 40,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "임기2년",
+   "owner": "A9.N12",
+   "src": "L015136.A9.P5",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재직기간10년이상",
+   "owner": "A19.N2",
+   "src": "L015136.A19.P2",
+   "status": "typed",
+   "stem": "재직기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  }
+ ]
+}

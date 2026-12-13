@@ -25,7 +25,6 @@ opaque «시행계획점검/3» : World → Entity → Entity → Entity → Pro
 opaque «시행계획제출/3» : World → Entity → Entity → Entity → Prop
 opaque «시행계획조정요청/3» : World → Entity → Entity → Entity → Prop
 opaque «실시/1» : World → Entity → Prop
-opaque «위반행위제29조/1» : World → Entity → Prop
 opaque «위탁가능» : World → Entity → Entity → Prop
 opaque «자료처리» : World → Entity → Prop
 opaque «전문가자문/1» : World → Entity → Prop
@@ -39,6 +38,8 @@ opaque «포함» : World → Entity → Entity → Prop
 opaque «포함실시» : World → Entity → Prop
 opaque «현장적응직무수행역량필요» : World → Entity → Prop
 opaque «협의» : World → Entity → Entity → Prop
+
+opaque «위반행위□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -437,8 +438,6 @@ opaque «법인단체대표자» : World → Entity → Prop
 opaque «사용인종업원» : World → Entity → Prop
 
 opaque «개인대리인» : World → Entity → Prop
-
-opaque «위반행위제29조» : World → Entity → Entity → Prop
 
 opaque «업무관련» : World → Entity → Entity → Prop
 
@@ -1277,7 +1276,7 @@ def A30.N1 : NormB (Entity × Entity) :=
     --| 주체: 법인단체대표자 (x 는 법인ㆍ단체의 대표자), 개인대리인 (x 는 법인ㆍ단체 또는 개인의 대리인 (행정절차법 L001362.A12 대리인 후보)), 사용인종업원 (x 는 법인ㆍ단체 또는 개인의 사용인, 그 밖의 종업원)
     subject := fun w (x, e) => ((«법인단체대표자» w x) ∨ («개인대리인» w x) ∨ («사용인종업원» w x))
     --| 조건: 위반행위제29조 (사건 e 는 제29조의 위반행위이다), 업무관련 (사건 e 가 개체 y 의 업무에 관한 것이다)
-    cond := fun w (x, e) => ((«위반행위제29조/1» w e) ∧ («업무관련» w e x))
+    cond := fun w (x, e) => ((«위반행위□» (.ref "L014527.A29") w e) ∧ («업무관련» w e x))
     --| 행위: -
     act := fun w (x, e) => True
     --| 면제: 상당한주의감독 (x 가 위반행위 방지를 위해 상당한 주의와 감독을 다했다는 불확정 개념)

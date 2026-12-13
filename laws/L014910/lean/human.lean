@@ -51,6 +51,8 @@ opaque «행정안전부» : World → Entity → Prop
 opaque «행정안전부장관권한» : World → Entity → Prop
 opaque «행정적지원» : World → Entity → Prop
 
+opaque «기간□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «육성지원» : World → Entity → Entity → Prop
 
 opaque «창출목표» : World → Entity → Entity → Prop
@@ -287,8 +289,6 @@ opaque «마을기업의날» : World → Entity → Prop
 def «마을기업의날».delegated : Delegated Unit :=
   { src := "L014910.A14.P1", instrument := "대통령령", what := "마을기업의 날로 정할 날" }
 
-opaque «기간1주» : World → Entity → Entity → Prop
-
 opaque «마을기업이해증진» : World → Entity → Prop
 
 opaque «마을기업활동장려» : World → Entity → Prop
@@ -401,7 +401,7 @@ def «지정취소사유» : World → Entity → Entity → Prop :=
 
 --| 마을기업 육성 및 지원에 관한 법률 · L014910.A14.P1 · 정의 «마을기업주간»
 def «마을기업주간» : World → Entity → Entity → Prop :=
-  fun w d e => ((«마을기업의날» w d) ∧ («기간1주» w e d))
+  fun w d e => ((«마을기업의날» w d) ∧ («기간□» (.period { weeks := 1 }) w e d))
 
 --| 마을기업 육성 및 지원에 관한 법률 · L014910.A1 · 규범 N1 (constitutive)
 --| 목적 조항으로 규범적 의무가 아닌 법의 목적 선언; kind 는 constitutive 로 기록
@@ -1221,7 +1221,8 @@ def A22.P1.I1 : SanctionB :=
     --| 부과 요건: 거짓부정지정 (x 는 거짓 또는 부정한 방법으로 제11조에 따른 마을기업 지정을 받은 자)
     trigger := fun w x => («거짓부정지정» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 마을기업 육성 및 지원에 관한 법률 · L014910.A22.P1.I2 · 과태료 (필수, 행정안전부장관)
 def A22.P1.I2 : SanctionB :=
@@ -1231,7 +1232,8 @@ def A22.P1.I2 : SanctionB :=
     --| 부과 요건: 시정명령이행아님 (x 는 제19조제3항에 따른 시정명령을 이행하지 아니한 자)
     trigger := fun w x => («시정명령이행아님» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 마을기업 육성 및 지원에 관한 법률 · L014910.A22.P2 · 과태료 (필수, 행정안전부장관)
 def A22.P2 : SanctionB :=
@@ -1241,6 +1243,7 @@ def A22.P2 : SanctionB :=
     --| 부과 요건: 마을기업명칭사용 (x 는 제21조를 위반하여 마을기업 명칭을 사용한 자)
     trigger := fun w x => («마을기업명칭사용» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 end Lawlean.Sym.L014910

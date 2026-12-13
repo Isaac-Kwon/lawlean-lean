@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009846
 open Lawlean Lawlean.Sym
 
-opaque «1회한정» : World → Entity → Prop
-opaque «6개월» : World → Entity → Prop
 opaque «감면기간대상정함/1» : World → Entity → Prop
 opaque «감면사항/2» : World → Entity → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -24,8 +22,6 @@ opaque «공공성안전강화목적» : World → Entity → Prop
 opaque «과징금부과/1» : World → Entity → Prop
 opaque «관리운영권설정» : World → Entity → Entity → Prop
 opaque «국세강제징수/1» : World → Entity → Prop
-opaque «국유재산법30조2항적용» : World → Entity → Prop
-opaque «국유재산법35조적용» : World → Entity → Prop
 opaque «국제운송/1» : World → Entity → Prop
 opaque «기간길이초과» : World → Entity → Entity → Prop
 opaque «기준준수/1» : World → Entity → Prop
@@ -90,7 +86,6 @@ opaque «점용허가자» : World → Entity → Entity → Prop
 opaque «정보요청/1» : World → Entity → Prop
 opaque «정지명령/1» : World → Entity → Prop
 opaque «정지사유» : World → Entity → Entity → Prop
-opaque «제1항에따른면허신청자» : World → Entity → Prop
 opaque «제공» : World → Entity → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -125,6 +120,12 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «홍보/2» : World → Entity → Entity → Prop
 opaque «화물/1» : World → Entity → Prop
+
+opaque «□보고서» : Quantity.Value → World → Entity → Prop
+opaque «□에따른면허신청자» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□한정» : Quantity.Value → World → Entity → Prop
+opaque «시행전□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -275,17 +276,11 @@ opaque «법위반실형선고» : World → Entity → Entity → Prop
 
 opaque «실형집행종료» : World → Entity → Entity → Prop
 
-opaque «실형면제종료후2년미경과» : World → Entity → Entity → Prop
-
 opaque «법위반집행유예» : World → Entity → Entity → Prop
 
 opaque «집행유예기간중» : World → Entity → Prop
 
 opaque «철도사업면허취소» : World → Entity → Entity → Prop
-
-opaque «취소일로부터2년미경과» : World → Entity → Prop
-
-opaque «제1호가목나목해당취소» : World → Entity → Prop
 
 opaque «대통령령철도관계법령» : World → Prop
 def «대통령령철도관계법령».delegated : Delegated Unit :=
@@ -326,8 +321,6 @@ opaque «철도차량유형고려» : World → Entity → Prop
 opaque «재정경제부장관» : World → Entity → Prop
 
 opaque «신고수리여부통지» : World → Entity → Entity → Entity → Prop
-
-opaque «시행전1주» : World → Entity → Entity → Prop
 
 opaque «영업소» : World → Entity → Entity → Prop
 
@@ -446,8 +439,6 @@ opaque «설립되거나존속» : World → Entity → Entity → Prop
 opaque «소멸» : World → Entity → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Prop
-
-opaque «제7조결격» : World → Entity → Prop
 
 opaque «휴업폐업하려다» : World → Entity → Entity → Prop
 
@@ -807,8 +798,6 @@ opaque «자료요구» : World → Entity → Entity → Prop
 
 opaque «필요자료» : World → Entity → Prop
 
-opaque «제1항보고서» : World → Entity → Prop
-
 opaque «사회기반시설» : World → Entity → Prop
 
 opaque «철도서비스» : World → Entity → Prop
@@ -943,8 +932,6 @@ opaque «등록취소» : World → Entity → Entity → Prop
 
 opaque «취소일» : World → Entity → Entity → Prop
 
-opaque «1년경과» : World → Entity → Entity → Prop
-
 opaque «신고» : World → Entity → Entity → Prop
 
 opaque «양도양수» : World → Entity → Entity → Prop
@@ -976,10 +963,6 @@ opaque «등록기준미달» : World → Entity → Entity → Prop
 opaque «부담미이행» : World → Entity → Entity → Prop
 
 opaque «미운영» : World → Entity → Entity → Prop
-
-opaque «3개월이상» : World → Entity → Prop
-
-opaque «1년이내» : World → Entity → Prop
 
 opaque «준용대상» : World → Entity → Entity → Prop
 
@@ -1084,8 +1067,6 @@ opaque «국가귀속» : World → Entity → Prop
 opaque «사용허가» : World → Entity → Entity → Prop
 
 opaque «허가기간» : World → Entity → Entity → Prop
-
-opaque «10년이내» : World → Entity → Prop
 
 opaque «허가기간만료» : World → Entity → Prop
 
@@ -1328,7 +1309,7 @@ def A5.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L009846.A5.P2"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, s, e) => («제1항에따른면허신청자» w x)
+    subject := fun w (x, s, e) => («□에따른면허신청자» (.ref "L009846.A5.P1") w x)
     --| 조건: 사업계획서 (x 는 철도사업자 y 의 사업계획서)
     cond := fun w (x, s, e) => ((«면허받으려» w x) ∧ («사업계획서/1» w s))
     --| 행위: 제출 (e 는 보고서 제출 사건), 국토교통부장관 (x 는 국토교통부장관), 면허신청서첨부 (x 는 사업계획서를 첨부한 면허신청서)
@@ -1437,7 +1418,7 @@ def A9.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 신고인 (y 는 신고를 한 자 (사건 e 의 신고인)), 신고접수일 (a 는 신고 또는 변경신고를 받은 날)
     cond := fun w (x, y, a, e) => ((«신고인/1» w y) ∧ («신고접수일/2» w a y))
     --| 행위: 신고수리여부통지 (사건 e: x 가 y(신고인)에게 신고수리 여부를 통지한다 (c 는 신고 대상)), 3일이내 (3일 이내)
-    act := fun w (x, y, a, e) => (∃ e : Entity, ((«신고수리여부통지» w e x y) ∧ (Sym.timely "3일 이내" "L009846.A11.P3" w e a))) }
+    act := fun w (x, y, a, e) => (∃ e : Entity, ((«신고수리여부통지» w e x y) ∧ (Quantity.span .le ({ days := 3 }) w e a))) }
 
 --| 철도사업법 · L009846.A9.P5 · 규범 N7 (obligation)
 def A9.N7 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1448,7 +1429,7 @@ def A9.N7 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 변경신고 (x 가 y 를 변경하여 신고한다), 여객운임요금 (x 는 여객 운임ㆍ요금이다)
     cond := fun w (x, y, z, e) => ((«변경신고» w x y) ∧ («여객운임요금» w y))
     --| 행위: 게시 (e 는 문서 c 를 인터넷 홈페이지에 게시하는 사건), 게시장소 (y 는 인터넷 홈페이지, 관계 역ㆍ영업소 및 사업소 등 일반인이 잘 볼 수 있는 곳), 시행전1주 (사건 e 가 y 의 시행일보다 1주일 이전이다)
-    act := fun w (x, y, z, e) => (∃ e : Entity, ((«게시/4» w e x y z) ∧ («게시장소/1» w z) ∧ («시행전1주» w e y))) }
+    act := fun w (x, y, z, e) => (∃ e : Entity, ((«게시/4» w e x y z) ∧ («게시장소/1» w z) ∧ («시행전□» (.period { weeks := 1 }) w e y))) }
 
 --| 철도사업법 · L009846.A9_2.P1 · 규범 N1 (permission)
 --| 제9조제1항 신고 운임 감면 가능
@@ -1472,7 +1453,7 @@ def A9_2.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 감면신고운임 (x 는 제9조제1항에 따라 신고한 여객 운임ㆍ요금 y), 감면사항 (x 는 감면 사항)
     cond := fun w (x, i, e0, a, c) => ((«감면신고운임» w i x) ∧ («감면사항/2» w e0 c) ∧ Sym.«행위자» w e0 x)
     --| 행위: 게시 (e 는 문서 c 를 인터넷 홈페이지에 게시하는 사건), 시행전3일 (사건 a 가 시행 3일 이전에 있음), 게시장소 (y 는 인터넷 홈페이지, 관계 역ㆍ영업소 및 사업소 등 일반인이 잘 볼 수 있는 곳)
-    act := fun w (x, i, e0, a, c) => (∃ e : Entity, ((«게시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Sym.timely "시행 3일 이전" "L009846.A9_2.P2" w a e) ∧ (∃ p : Entity, ((«게시장소» w p x) ∧ Sym.«대상» w e p))))
+    act := fun w (x, i, e0, a, c) => (∃ e : Entity, ((«게시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («시행전□» (.period { days := 3 }) w a e) ∧ (∃ p : Entity, ((«게시장소» w p x) ∧ Sym.«대상» w e p))))
     --| 면제: 긴급 (x 는 긴급한 경우)
     exempt := fun w (x, i, e0, a, c) => (OT.evaluative "긴급한 경우" "L009846.A9_2.P2" w e0) }
 
@@ -1586,7 +1567,7 @@ def A11.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고접수일 (a 는 신고 또는 변경신고를 받은 날), 신고인 (y 는 신고를 한 자 (사건 e 의 신고인))
     cond := fun w (y, a, e) => (∃ z : Entity, ((«신고접수일» w a) ∧ («신고인/1» w z) ∧ Sym.«행위자» w a z))
     --| 행위: 통지 (국토교통부장관이 신고인에게 신고수리 여부를 알리는 사건), 3일이내 (3일 이내)
-    act := fun w (y, a, e) => (∃ z : Entity, (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e z ∧ (Sym.timely "3일 이내" "L009846.A11.P3" w a e)))) }
+    act := fun w (y, a, e) => (∃ z : Entity, (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e z ∧ (Quantity.span .le ({ days := 3 }) w a e)))) }
 
 --| 철도사업법 · L009846.A12.P1 · 규범 N1 (obligation)
 --| 단서(중요사항, 인가)는 아래 N1 단서 조건으로 처리
@@ -1621,7 +1602,7 @@ def A12.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 신고접수 (k 는 제1항 본문에 따라 접수된 신고), 신고받은날 (a 는 신고 k 를 받은 날)
     cond := fun w (x, k, a, e) => ((«신고접수» w k) ∧ («신고받은날» w a k) ∧ Sym.«행위자» w a x)
     --| 행위: 통지 (국토교통부장관이 신고인에게 신고수리 여부를 알리는 사건), 신고인 (y 는 신고를 한 자 (사건 e 의 신고인)), 신고수리여부 (신고 s 에 대한 수리 여부 c 를 사건 e 로 통지), 기한3일이내 (3일 이내에)
-    act := fun w (x, k, a, e) => (∃ c y : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («신고인» w y k) ∧ Sym.«내용» w e c ∧ («신고수리여부/2» w c k) ∧ (Sym.timely "3일 이내에" "L009846.A12.P4" w a e))) }
+    act := fun w (x, k, a, e) => (∃ c y : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («신고인» w y k) ∧ Sym.«내용» w e c ∧ («신고수리여부/2» w c k) ∧ (Quantity.span .le ({ days := 3 }) w a e))) }
 
 --| 철도사업법 · L009846.A13.P1 · 규범 N1 (obligation)
 --| 인가 의무와 신고 예외를 한 슬롯에 담음; 단서 신고 경로는 N1 의 exempt 로 처리하지 않고 별도 기술 불가하여 생략
@@ -1659,7 +1640,7 @@ def A13.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고받음 (a 는 국토교통부장관이 신고 e 를 받은 사건), 신고 (c 는 사건 e 로 이루어진 국토교통부장관에 대한 신고)
     cond := fun w (x, e, a) => ((«신고받음» w a e) ∧ Sym.«행위자» w a x ∧ («신고/1» w e))
     --| 행위: 신고수리 (사건 e 의 신고가 수리되었음), 신고인 (y 는 신고를 한 자 (사건 e 의 신고인)), 3일이내 (3일 이내)
-    act := fun w (x, e, a) => (∃ f y : Entity, ((«신고수리/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («신고인/1» w y) ∧ (Sym.timely "3일 이내" "L009846.A11.P3" w a f))) }
+    act := fun w (x, e, a) => (∃ f y : Entity, ((«신고수리/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («신고인/1» w y) ∧ (Quantity.span .le ({ days := 3 }) w a f))) }
 
 --| 철도사업법 · L009846.A14.P1 · 규범 N1 (obligation)
 --| 양도·양수하려는 경우 사전 인가
@@ -1732,7 +1713,7 @@ def A15.N2 : NormB (Entity × Entity) :=
     --| 조건: 휴업기간 (기간 p 는 사업 k 의 휴업기간)
     cond := fun w (p, k) => («휴업기간» w p k)
     --| 행위: -
-    act := fun w (p, k) => ¬ (∃ auto12 : Entity, ((«6개월» w auto12) ∧ («기간길이초과» w p auto12)))
+    act := fun w (p, k) => ¬ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { months := 6 })) ∧ («기간길이초과» w p auto12)))
     --| 면제: 정당한사유휴업 (정당한 사유)
     exempt := fun w (p, k) => (∃ x : Entity, (Sym.evaluative2 "정당한 사유" "L009846.A15.P1" w x k)) }
 
@@ -2350,7 +2331,7 @@ def A25_6.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, e, y, d) => («국토교통부장관» w x)
     --| 조건: 제1항보고서 (x 는 제25조의6 제1항에 따른 보고서), 민자철도사업자 (x 는 민자철도의 관리운영권을 설정받은 자)
-    cond := fun w (x, e, y, d) => ((«제1항보고서» w d) ∧ («민자철도사업자» w y))
+    cond := fun w (x, e, y, d) => ((«□보고서» (.ref "L009846.A25_6.P1") w d) ∧ («민자철도사업자» w y))
     --| 행위: 자료요구 (e 는 필요한 자료의 제출을 요구하는 사건), 필요자료 (x 는 제1항 보고서 작성을 위해 필요한 자료)
     act := fun w (x, e, y, d) => (∃ e : Entity, ((«자료요구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e d ∧ («필요자료» w d))) }
 
@@ -2638,7 +2619,7 @@ def A38.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 전용철도운영 (x 가 전용철도를 운영한다), 휴업폐업 (x 가 운영 i 의 전부 또는 일부를 휴업 또는 폐업한다)
     cond := fun w (x, i, a) => ((«전용철도운영» w x i) ∧ («휴업폐업» w x i) ∧ («인지» w a) ∧ Sym.«행위자» w a x)
     --| 행위: 신고 (c 는 사건 e 로 이루어진 국토교통부장관에 대한 신고), 국토교통부장관 (x 는 국토교통부장관), 1개월이내 (사건 a 로부터 사건 e 까지 1개월 이내)
-    act := fun w (x, i, a) => (∃ e y : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («국토교통부장관» w y) ∧ (Sym.timely "1개월 이내에" "L009846" w a e))) }
+    act := fun w (x, i, a) => (∃ e y : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («국토교통부장관» w y) ∧ (Quantity.span .le ({ months := 1 }) w a e))) }
 
 --| 철도사업법 · L009846.A39.I1 · 규범 N1 (power)
 --| 명할 수 있다 — 재량적 권한. 명령의 상대방 y 는 전용철도운영자
@@ -2865,7 +2846,7 @@ def A46_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 국가귀속 (x 는 제46조제3항에 따라 국가귀속된 시설물)
     cond := fun w (x, i) => ((«국가귀속» w i) ∧ («사용허가예정» w x i))
     --| 행위: 사용허가 (c 는 시설물 x 에 대한 국유재산법상 사용허가), 허가기간 (기간 t 는 사용허가 c 의 허가기간), 10년이내 (t 는 10년 이내의 기간)
-    act := fun w (x, i) => (∃ c t : Entity, ((«사용허가» w c i) ∧ («허가기간» w t c) ∧ («10년이내» w t) ∧ ¬ («국유재산법35조적용» w t))) }
+    act := fun w (x, i) => (∃ c t : Entity, ((«사용허가» w c i) ∧ («허가기간» w t c) ∧ (Quantity.denotes w t (.bound .le (.period { years := 10 }))) ∧ ¬ («□적용» (.ref "L001598.A35") w t))) }
 
 --| 철도사업법 · L009846.A46_2.P2 · 규범 N2 (permission)
 --| 갱신 기간 10년 초과 불가; 1회 한정은 1회한정 술어로 표기
@@ -2875,9 +2856,9 @@ def A46_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, c, i) => («국가» w x)
     --| 조건: 허가기간만료 (사용허가 c 의 허가기간이 끝남), 사용허가 (c 는 시설물 x 에 대한 국유재산법상 사용허가), 10년이내 (t 는 10년 이내의 기간)
-    cond := fun w (x, c, i) => ((«허가기간만료» w c) ∧ («사용허가» w c i) ∧ («10년이내» w c))
+    cond := fun w (x, c, i) => ((«허가기간만료» w c) ∧ («사용허가» w c i) ∧ (Quantity.denotes w c (.bound .le (.period { years := 10 }))))
     --| 행위: 종전사용허가 (c 는 갱신의 대상이 되는 종전 사용허가)
-    act := fun w (x, c, i) => (∃ e c2 : Entity, ((«갱신» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c2 ∧ («종전사용허가» w c2 c) ∧ («1회한정» w e))) }
+    act := fun w (x, c, i) => (∃ e c2 : Entity, ((«갱신» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c2 ∧ («종전사용허가» w c2 c) ∧ («□한정» (.count 1 "회") w e))) }
 
 --| 철도사업법 · L009846.A46_2.P3 · 규범 N3 (permission)
 --| 사용허가를받은자 는 제1항 사용허가의 피허가자 관계로 결속; 국유재산법 제30조제2항 배제는 ¬ 국유재산법30조2항적용 로 표기
@@ -2887,7 +2868,7 @@ def A46_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (y, x, c, i) => («사용허가를받은자» w y c)
     --| 조건: 사용허가 (c 는 시설물 x 에 대한 국유재산법상 사용허가), 국가귀속 (x 는 제46조제3항에 따라 국가귀속된 시설물)
-    cond := fun w (y, x, c, i) => ((«사용허가» w c i) ∧ («국가귀속» w i) ∧ ¬ («국유재산법30조2항적용» w c))
+    cond := fun w (y, x, c, i) => ((«사용허가» w c i) ∧ («국가귀속» w i) ∧ ¬ («□적용» (.ref "L001598.A30.P2") w c))
     --| 행위: 승인 (사건 e 는 국토교통부장관이 x 의 요청에 대해 내리는 승인이다), 국토교통부장관 (x 는 국토교통부장관), 용도목적위배아님 (사용수익이 사용허가 c 의 용도나 목적에 위배되지 않음), 사용수익 (사람 y 가 시설물 x 의 일부를 사용ㆍ수익함 (c 는 근거 사용허가))
     act := fun w (y, x, c, i) => (∃ e : Entity, ((«승인/1» w e) ∧ (∃ auto24 : Entity, ((«국토교통부장관» w auto24) ∧ Sym.«행위자» w e auto24)) ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ ((«용도목적위배아님» w c y) ∧ («사용수익» w x i y))))
     --| 면제: -

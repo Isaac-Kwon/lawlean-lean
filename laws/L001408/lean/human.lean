@@ -17,7 +17,6 @@ opaque «상해당사자» : World → Entity → Entity → Prop
 opaque «설치» : World → Entity → Prop
 opaque «수당/2» : World → Entity → Entity → Prop
 opaque «수당1년분/1» : World → Entity → Prop
-opaque «수당6개월분/1» : World → Entity → Prop
 opaque «수당조정» : World → Entity → Prop
 opaque «수당지급/1» : World → Entity → Prop
 opaque «신고대상» : World → Entity → Prop
@@ -30,6 +29,11 @@ opaque «치료비지급/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «회기중» : World → Entity → Prop
+
+opaque «□범죄확정벌금» : Quantity.Value → World → Entity → Prop
+opaque «수당□분» : Quantity.Value → World → Entity → Prop
+
+opaque «공무원법69조사유» : World → Entity → Prop
 
 opaque «소» : World → Entity → Prop
 
@@ -68,8 +72,6 @@ opaque «국가공무원법결격» : World → Entity → Prop
 
 opaque «국회법죄벌금확정» : World → Entity → Prop
 
-opaque «확정후5년미경과» : World → Entity → Prop
-
 opaque «친족결격» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
@@ -85,10 +87,6 @@ opaque «형» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «당연퇴직» : World → Entity → Prop
-
-opaque «공무원법69조사유» : World → Entity → Prop
-
-opaque «국회법166조범죄확정벌금» : World → Entity → Prop
 
 opaque «국회의원배우자친족» : World → Entity → Prop
 
@@ -226,8 +224,6 @@ opaque «상해» : World → Entity → Prop
 
 opaque «치료비지급» : World → Entity → Entity → Prop
 
-opaque «수당6개월분» : World → Entity → Entity → Prop
-
 opaque «수당1년분» : World → Entity → Entity → Prop
 
 opaque «직무상상해» : World → Entity → Prop
@@ -310,7 +306,7 @@ def A4.N1 : NormB (Entity) :=
     --| 주체: 보좌직원 (x 는 입법활동을 지원하는 보좌관 등 보좌직원)
     subject := fun w x => («보좌직원» w x)
     --| 조건: 공무원법69조사유 (국가공무원법 제69조 각 호 중 하나에 해당함), 국회법166조범죄확정벌금 (국회법 제166조의 죄를 범하여 500만원 이상의 벌금형이 확정됨), 제3조1항3호해당 (국회의원의 배우자 또는 4촌 이내의 혈족·인척으로서 그 국회의원의 보좌직원으로 임용되고자 하는 사람에 해당함)
-    cond := fun w x => ((«공무원법69조사유» w x) ∨ («국회법166조범죄확정벌금» w x) ∨ («제3조1항3호해당» w x))
+    cond := fun w x => ((«공무원법69조사유» w x) ∨ («□범죄확정벌금» (.ref "L001416.A166") w x) ∨ («제3조1항3호해당» w x))
     --| 행위: 당연퇴직 (x 는 보좌직원이 당연히 퇴직하는 대상(당연퇴직 사유에 해당하는 보좌직원))
     act := fun w x => («당연퇴직» w x) }
 
@@ -547,6 +543,6 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 직무상상해 (x 는 직무로 인하여 신체에 상해를 입은 사건)
     cond := fun w (x, i, e) => ((«직무상상해» w i) ∧ («상해당사자» w i x))
     --| 행위: 신체장애인 (x 는 상해로 신체장애인이 된 상태), 수당6개월분 (e 는 상해로 신체장애인이 된 사람에게 수당의 6개월분 상당액을 지급하는 사건), 직무상질병사망 (x 는 상해 또는 직무로 인한 질병으로 사망한 사건), 수당1년분 (e 는 상해 또는 직무로 인한 질병으로 사망한 사람에게 수당의 1년분 상당액을 지급하는 사건)
-    act := fun w (x, i, e) => (((«신체장애인» w x) → (∃ e : Entity, ((«수당6개월분/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))) ∧ ((«직무상질병사망» w x) → (∃ e : Entity, ((«수당1년분/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)))) }
+    act := fun w (x, i, e) => (((«신체장애인» w x) → (∃ e : Entity, ((«수당□분» (.period { months := 6 }) w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))) ∧ ((«직무상질병사망» w x) → (∃ e : Entity, ((«수당1년분/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)))) }
 
 end Lawlean.Sym.L001408

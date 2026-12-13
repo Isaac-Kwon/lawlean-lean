@@ -65,10 +65,6 @@ opaque «정보요청/1» : World → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
 opaque «정보주체» : World → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
-opaque «제1항국제협약외항공보안협약» : World → Entity → Prop
-opaque «제1호요건» : World → Entity → Entity → Prop
-opaque «제2호요건» : World → Entity → Entity → Prop
-opaque «제3호요건» : World → Entity → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «조작방해/3» : World → Entity → Entity → Entity → Prop
@@ -91,6 +87,10 @@ opaque «협의/1» : World → Entity → Prop
 opaque «호송방법» : World → Entity → Prop
 opaque «호송이유» : World → Entity → Prop
 opaque «화물터미널보호구역/1» : World → Entity → Prop
+
+opaque «□국제협약외항공보안협약» : Quantity.Value → World → Entity → Prop
+opaque «□요건» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -844,8 +844,6 @@ opaque «파손» : World → Entity → Entity → Prop
 
 opaque «계류중» : World → Entity → Prop
 
-opaque «항공안전법138조1항해당» : World → Entity → Prop
-
 opaque «범죄» : World → Entity → Prop
 
 opaque «무기징역» : World → Entity → Prop
@@ -871,8 +869,6 @@ opaque «항공시설» : World → Entity → Prop
 opaque «조작방해» : World → Entity → Entity → Prop
 
 opaque «안전운항해침» : World → Entity → Entity → Prop
-
-opaque «항공안전법제140조해당» : World → Entity → Prop
 
 opaque «사상» : World → Entity → Entity → Prop
 
@@ -1060,7 +1056,7 @@ def A3.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: -
-    cond := fun w x => («제1항국제협약외항공보안협약» w x)
+    cond := fun w x => («□국제협약외항공보안협약» (.ref "L000088.A3.P1") w x)
     --| 행위: 항공보안관련국제협약 (x 는 항공보안에 관련된 다른 국제협약)
     act := fun w x => (∀ y : Entity, ((«항공보안관련국제협약» w y) → («따름» w x y))) }
 
@@ -1673,7 +1669,7 @@ def A17_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 보안검색면제 (사건 e: 사람 y 와 그 물품에 대해 보안검색 규정 중 일부 또는 전부를 면제함)
     act := fun w (x, y, g, e) => (∃ f : Entity, ((«보안검색면제» w f y g) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«대상» w f g))
     --| 면제: -
-    exempt := fun w (x, y, g, e) => (¬ (∀ j : Entity, ((«제1호요건» w j y) ∧ («제2호요건» w j y) ∧ («제3호요건» w j y))) → False) }
+    exempt := fun w (x, y, g, e) => (¬ (∀ j : Entity, ((«□요건» (.ref "L000088.A17_2.I1") w j y) ∧ («□요건» (.ref "L000088.A17_2.I2") w j y) ∧ («□요건» (.ref "L000088.A17_2.I3") w j y))) → False) }
 
 --| 항공보안법 · L000088.A17_3 · 규범 N1 (obligation)
 --| 요청 주체는 국토교통부장관; 요청받음은 주어진 조건으로 처리 (N1 의 cond 는 요청 사건을 포함)
@@ -2338,7 +2334,7 @@ def A39.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, i, k) => («사람» w x)
     --| 조건: 항공기 (x 는 항공기 (상법상: 영리를 목적으로 운항에 사용하는 항공기)), 운항중 (x 는 운항중이다: 승객 탑승 후 모든 문이 닫힌 때부터 내리기 위해 문을 열 때까지), 파손 (행위자 x 가 항공기 i 를 파손함), 안전위해 (항공기 i 의 안전을 해칠 정도의 파손 k), 항공안전법138조1항해당 (x 는 「항공안전법」 제138조제1항에 해당하는 사람)
-    cond := fun w (x, i, k) => ((«항공기» w i) ∧ («운항중» w i) ∧ («파손» w x i) ∧ (Sym.evaluative2 "안전을 해칠 정도" "L000088.A39.P1" w k i) ∧ ¬ («항공안전법138조1항해당» w x))
+    cond := fun w (x, i, k) => ((«항공기» w i) ∧ («운항중» w i) ∧ («파손» w x i) ∧ (Sym.evaluative2 "안전을 해칠 정도" "L000088.A39.P1" w k i) ∧ ¬ («□해당» (.ref "L012524.A138.P1") w x))
     --| 행위: -
     act := fun w (x, i, k) => True }
 
@@ -2398,7 +2394,7 @@ def A41.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000088.A41.P1"
     kind := .prohibition
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 항공안전법제140조해당 (x 는 항공안전법 제140조 항공상 위험 발생 등의 죄에 해당하는 사람)
-    subject := fun w (x, i, k) => ((«사람» w x) ∧ ¬ («항공안전법제140조해당» w x))
+    subject := fun w (x, i, k) => ((«사람» w x) ∧ ¬ («□해당» (.ref "L012524.A140") w x))
     --| 조건: 항공시설 (x 는 항공기 운항과 관련된 항공시설), 안전운항해침 (x 의 행위가 항공기 i 의 안전운항을 해친다)
     cond := fun w (x, i, k) => ((«항공시설» w i) ∧ («안전운항해침» w x k))
     --| 행위: 파손 (행위자 x 가 항공기 i 를 파손함), 조작방해 (사건 e 에서 x 가 개체 i 의 조작을 방해한다)
@@ -2536,7 +2532,8 @@ def A41.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A41.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 항공보안법 · L000088.A41.P2 · 형벌 (필수, 법원)
 def A41.P2 : SanctionB :=
@@ -2546,7 +2543,8 @@ def A41.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k y : Entity, (Sym.NormB.violatedBy A41.N2 w (x, y, i, k)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 7 })))] }
 
 --| 항공보안법 · L000088.A42 · 형벌 (필수, 법원)
 def A42 : SanctionB :=
@@ -2556,7 +2554,8 @@ def A42 : SanctionB :=
     --| 부과 요건: 항로변경 (c 는 사건 k 로 항로가 변경된 항공기), 정상운항방해 (사건 k 로 정상 운항이 방해된 항공기 c), 위계 (위계), 위력 (위력), 운항중 (x 는 운항중이다: 승객 탑승 후 모든 문이 닫힌 때부터 내리기 위해 문을 열 때까지)
     trigger := fun w x => (∃ k c : Entity, ((«항로변경» w k c) ∧ («정상운항방해» w k c) ∧ (∃ a : Entity, ((Sym.evaluative2 "위계" "L000088.A42" w a x) ∨ ((Sym.evaluative2 "위력" "L000088.A42" w a x) ∧ Sym.«행위자» w k x ∧ Sym.«대상» w k c ∧ («운항중» w c))))))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 항공보안법 · L000088.A43 · 형벌 (필수, 법원)
 def A43 : SanctionB :=
@@ -2566,7 +2565,8 @@ def A43 : SanctionB :=
     --| 부과 요건: 직무집행방해 (사건 e 에서 x 가 기장등의 정당한 직무집행을 폭행·협박·위계로 방해한다), 항공기승객안전해침 (사건 k 로 항공기와 승객의 안전이 해쳐진다)
     trigger := fun w x => (∃ e k : Entity, ((«직무집행방해» w e x k) ∧ («항공기승객안전해침» w k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 항공보안법 · L000088.A44 · 형벌 (필수, 법원)
 def A44 : SanctionB :=
@@ -2576,7 +2576,8 @@ def A44 : SanctionB :=
     --| 부과 요건: 휴대또는탑재금지 (x 는 제21조에 따라 항공기에 휴대 또는 탑재가 금지된 물건), 휴대또는탑재 (x 가 항공기 c 에 물건을 휴대 또는 탑재함)
     trigger := fun w x => (∃ k m : Entity, ((«휴대또는탑재금지» w m) ∧ («휴대또는탑재» w x k)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .ge (.money 20000000))), ("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 항공보안법 · L000088.A45 · 형벌 (필수, 법원)
 def A45.S1 : SanctionB :=
@@ -2586,7 +2587,8 @@ def A45.S1 : SanctionB :=
     --| 부과 요건: 공항운영방해 (사건 k 에서 행위자 x 가 공항운영을 방해함), 거짓사실유포 (x 가 사건 e 로 거짓된 사실을 유포함), 위계방해 (x 가 위계로써 공항운영을 방해함)
     trigger := fun w x => (∃ k : Entity, ((«공항운영방해» w k x) ∧ ((«거짓사실유포» w k x) ∨ («위계방해» w k x))))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 항공보안법 · L000088.A48 · 형벌 (필수, 법원)
 def A48.N1 : SanctionB :=
@@ -2596,7 +2598,8 @@ def A48.N1 : SanctionB :=
     --| 부과 요건: 운항방해정보제공 (x 는 항공운항을 방해할 목적으로 거짓된 정보를 제공한 사람)
     trigger := fun w x => («운항방해정보제공» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 항공보안법 · L000088.A49.P1 · 징역 (필수, 법원)
 def A49.P1 : SanctionB :=
@@ -2606,7 +2609,8 @@ def A49.P1 : SanctionB :=
     --| 부과 요건: 기장등업무방해 (x 가 기장등의 업무를 위계 또는 위력으로 방해한 사람)
     trigger := fun w x => («기장등업무방해» w x)
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 항공보안법 · L000088.A49.P1 · 벌금 (필수, 법원)
 def A49.P1.«벌금» : SanctionB :=
@@ -2616,7 +2620,8 @@ def A49.P1.«벌금» : SanctionB :=
     --| 부과 요건: 기장등업무방해 (x 가 기장등의 업무를 위계 또는 위력으로 방해한 사람)
     trigger := fun w x => («기장등업무방해» w x)
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 항공보안법 · L000088.A49.P2 · 징역 (필수, 법원)
 def A49.P2 : SanctionB :=

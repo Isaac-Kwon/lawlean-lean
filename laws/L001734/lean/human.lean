@@ -9,8 +9,6 @@ open Lawlean Lawlean.Sym
 
 opaque «강구/1» : World → Entity → Prop
 opaque «송신수신방식» : World → Entity → Prop
-opaque «제2항제4호» : World → Entity → Prop
-opaque «제2항제5호» : World → Entity → Prop
 opaque «허위통신행위» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
@@ -324,7 +322,7 @@ def A5.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 과학기술정보통신부장관 (x 는 과학기술정보통신부장관이다)
     subject := fun w (x, i, e, y) => («과학기술정보통신부장관» w x)
     --| 조건: 수립하고자함 (x 가 기본계획 i 를 수립하려고 한다), 사항분류 (사항 k 는 기본계획 i 의 호 분야이다)
-    cond := fun w (x, i, e, y) => (∃ k : Entity, ((«수립하고자함» w x i) ∧ (((«사항분류» w k i) ∧ («제2항제4호» w k)) ∨ ((«사항분류» w k i) ∧ («제2항제5호» w k)))))
+    cond := fun w (x, i, e, y) => (∃ k : Entity, ((«수립하고자함» w x i) ∧ (((«사항분류» w k i) ∧ (Quantity.denotes w k (.ref "L001734.A5.P2.I4"))) ∨ ((«사항분류» w k i) ∧ (Quantity.denotes w k (.ref "L001734.A5.P2.I5"))))))
     --| 행위: 협의 (사건 e 에서 행위자가 상대방과 협의한다), 관계행정기관 (x 는 관계행정기관의 장), 미리 (미리)
     act := fun w (x, i, e, y) => (∃ e : Entity, ((«협의/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («관계행정기관» w y) ∧ Sym.«대상» w e i ∧ (Sym.evaluative2 "미리" "L001734.A5.P3" w e i))) }
 
@@ -360,7 +358,8 @@ def A47.P2 : SanctionB :=
     --| 부과 요건: 허위통신 (c 는 행위자 x 가 전기통신설비로 공연히 한 허위의 통신), 목적이익 (x 가 자기 또는 타인에게 이익을 줄 목적), 목적손해 (x 가 타인에게 손해를 가할 목적)
     trigger := fun w x => (∃ c : Entity, (((«허위통신» w c x) ∧ («목적이익» w c x)) ∨ («목적손해» w c x)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 전기통신기본법 · L001734.A47.P3 · 형벌 (필수, 법원)
 def A47.P3 : SanctionB :=
@@ -370,7 +369,8 @@ def A47.P3 : SanctionB :=
     --| 부과 요건: 허위통신 (c 는 행위자 x 가 전기통신설비로 공연히 한 허위의 통신), 전신환허위 (허위의 통신 c 가 전신환에 관한 것), 목적이익 (x 가 자기 또는 타인에게 이익을 줄 목적), 목적손해 (x 가 타인에게 손해를 가할 목적)
     trigger := fun w x => (∃ c : Entity, ((«허위통신» w c x) ∧ («전신환허위» w c) ∧ ((«목적이익» w c x) ∨ («목적손해» w c x))))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 전기통신기본법 · L001734.A47.P4 · 형벌 (필수, 법원)
 def A47.P4.a : SanctionB :=
@@ -380,7 +380,8 @@ def A47.P4.a : SanctionB :=
     --| 부과 요건: 허위통신 (c 는 행위자 x 가 전기통신설비로 공연히 한 허위의 통신), 전신환허위 (허위의 통신 c 가 전신환에 관한 것), 목적이익 (x 가 자기 또는 타인에게 이익을 줄 목적), 목적손해 (x 가 타인에게 손해를 가할 목적)
     trigger := fun w x => (∃ c : Entity, ((«허위통신» w c x) ∧ («전신환허위» w c) ∧ ((«목적이익» w c x) ∨ («목적손해» w c x))))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 10 }))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 전기통신기본법 · L001734.A47.P4 · 형벌 (필수, 법원)
 def A47.P4.b : SanctionB :=
@@ -390,6 +391,7 @@ def A47.P4.b : SanctionB :=
     --| 부과 요건: 허위통신 (c 는 행위자 x 가 전기통신설비로 공연히 한 허위의 통신), 목적이익 (x 가 자기 또는 타인에게 이익을 줄 목적), 목적손해 (x 가 타인에게 손해를 가할 목적)
     trigger := fun w x => (∃ c : Entity, ((«허위통신» w c x) ∧ ((«목적이익» w c x) ∨ («목적손해» w c x))))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 10 }))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 end Lawlean.Sym.L001734

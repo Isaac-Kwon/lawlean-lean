@@ -128,6 +128,17 @@ opaque «허가받다» : World → Entity → Prop
 opaque «허가받음» : World → Entity → Prop
 opaque «휴직기간/1» : World → Entity → Prop
 
+opaque «□□적용배제» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□요건» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «교원□휴직» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «명부순위□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «재적위원□출석» : Quantity.Value → World → Entity → Prop
+opaque «재직기간총□» : Quantity.Value → World → Entity → Prop
+
+opaque «제61조학교장» : World → Entity → Prop
+
 opaque «특례규정» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -281,8 +292,6 @@ opaque «채용가능교원» : World → Entity → Prop
 opaque «직무수행의결» : World → Entity → Entity → Prop
 
 opaque «반성정도고려» : World → Entity → Entity → Prop
-
-opaque «재적위원3분의2출석» : World → Entity → Prop
 
 opaque «출석위원과반찬성» : World → Entity → Prop
 
@@ -500,8 +509,6 @@ opaque «휴직만료퇴직» : World → Entity → Prop
 
 opaque «재직직위상당» : World → Entity → Entity → Prop
 
-opaque «연구근무실적3년이상» : World → Entity → Entity → Prop
-
 opaque «특수지역특수교과» : World → Entity → Prop
 
 opaque «교육경력있음» : World → Entity → Prop
@@ -520,19 +527,13 @@ opaque «결원직위» : World → Entity → Prop
 
 opaque «승진임용인원» : World → Entity → Entity → Prop
 
-opaque «명부순위3배수내» : World → Entity → Entity → Prop
-
 opaque «특수자격» : World → Entity → Prop
 def «특수자격».delegated : Delegated Unit :=
   { src := "L001616.A14.P2", instrument := "대통령령", what := "승진임용 단서에 해당하는 특수자격의 범위" }
 
-opaque «제13조요건» : World → Entity → Entity → Prop
-
 opaque «사망» : World → Entity → Prop
 
 opaque «특별승진임용가능» : World → Entity → Entity → Prop
-
-opaque «제13조14조적용배제» : World → Entity → Prop
 
 opaque «특별승진요건대통령령» : World → Prop
 def «특별승진요건대통령령».delegated : Delegated Unit :=
@@ -748,8 +749,6 @@ opaque «비방» : World → Entity → Entity → Prop
 
 opaque «허용방법» : World → Entity → Entity → Prop
 
-opaque «선거일전180일» : World → Entity → Prop
-
 opaque «선거관리위원회» : World → Entity → Prop
 
 opaque «관할» : World → Entity → Entity → Prop
@@ -863,8 +862,6 @@ opaque «학교운영위원회심의» : World → Entity → Entity → Prop
 opaque «교장자격증소지» : World → Entity → Prop
 
 opaque «원장자격증소지» : World → Entity → Prop
-
-opaque «제61조학교장» : World → Entity → Prop
 
 opaque «공모교장자격기준» : World → Entity → Prop
 def «공모교장자격기준».delegated : Delegated Unit :=
@@ -1138,21 +1135,11 @@ opaque «휴직사유» : World → Entity → Entity → Prop
 
 opaque «복무기간종료» : World → Entity → Prop
 
-opaque «기한3개월이내» : World → Entity → Prop
-
-opaque «기한3년이내» : World → Entity → Prop
-
 opaque «학위취득목적» : World → Entity → Prop
 
 opaque «고용기간» : World → Entity → Prop
 
 opaque «분할휴직» : World → Entity → Prop
-
-opaque «기한6개월이내» : World → Entity → Prop
-
-opaque «기한1년이내» : World → Entity → Prop
-
-opaque «재직기간총3년초과» : World → Entity → Prop
 
 opaque «배우자기간초과» : World → Entity → Prop
 
@@ -1163,8 +1150,6 @@ opaque «재직중한차례한정» : World → Entity → Prop
 opaque «대학재직» : World → Entity → Prop
 
 opaque «재임용예외휴직» : World → Entity → Prop
-
-opaque «교원2년이상휴직» : World → Entity → Prop
 
 opaque «연수받음» : World → Entity → Prop
 
@@ -1236,12 +1221,6 @@ opaque «요구» : World → Entity → Entity → Prop
 
 opaque «교원소청심사위원회절차적용» : World → Entity → Prop
 
-opaque «국가공무원법제16조제1항적용» : World → Entity → Prop
-
-opaque «국가공무원법제43조제1항적용» : World → Entity → Prop
-
-opaque «교육공무원법제44조제1항적용» : World → Entity → Prop
-
 opaque «직제개폐학교포함» : World → Entity → Prop
 
 opaque «국가기관장임용권자해석» : World → Entity → Prop
@@ -1276,8 +1255,6 @@ opaque «구성불가» : World → Entity → Prop
 
 opaque «권한일부» : World → Entity → Entity → Prop
 
-opaque «제2항권한» : World → Entity → Prop
-
 opaque «지방교육공무원인사위원회» : World → Entity → Prop
 
 opaque «공립대학» : World → Entity → Prop
@@ -1305,8 +1282,6 @@ opaque «임기중» : World → Entity → Entity → Prop
 opaque «조례정함» : World → Entity → Entity → Prop
 def «조례정함».delegated : Delegated Unit :=
   { src := "L001616.A55.P5", instrument := "조례", what := "권한 일부의 위임 방법" }
-
-opaque «준용제24조7항» : World → Entity → Entity → Prop
 
 opaque «통지갈음조치» : World → Entity → Prop
 
@@ -1675,7 +1650,7 @@ def A10_3.N2 : NormB (Entity) :=
     --| 조건: 징계위원회의결 (x 는 제50조제1항 교육공무원징계위원회의 의결)
     cond := fun w e => («징계위원회의결» w e)
     --| 행위: 재적위원3분의2출석 (x 는 재적위원 3분의 2 이상의 출석을 얻은 의결), 출석위원과반찬성 (x 는 출석위원 과반수의 찬성을 얻은 의결)
-    act := fun w e => ((«재적위원3분의2출석» w e) ∧ («출석위원과반찬성» w e)) }
+    act := fun w e => ((«재적위원□출석» (.ratio (mkRat 2 3)) w e) ∧ («출석위원과반찬성» w e)) }
 
 --| 교육공무원법 · L001616.A10_4 · 규범 N1 (prohibition)
 --| 결격사유 해당자에 대한 임용 금지. 'x 임용 불가'를 금지로 읽음
@@ -1979,7 +1954,7 @@ def A14.N1 : NormB (Entity × Entity) :=
     --| 조건: 교육공무원 (x 는 이 법의 교육공무원), 임용권자 (x 는 임용권자)
     cond := fun w (x, k) => ((«교육공무원» w k) ∧ («임용권자» w x))
     --| 행위: 승진후보자명부 (c 는 자격 k 에 대한 승진후보자 명부), 명부순위 (명부 c 가 순위에 따라 작성되어 있음 (k 는 자격)), 제13조요건 (제13조 요건에 따른 승진 자격 충족 (k 는 자격))
-    act := fun w (x, k) => (∃ c : Entity, ((«승진후보자명부» w c k) ∧ («명부순위» w c k) ∧ («제13조요건» w c k))) }
+    act := fun w (x, k) => (∃ c : Entity, ((«승진후보자명부» w c k) ∧ («명부순위» w c k) ∧ («□요건» (.ref "L001616.A13") w c k))) }
 
 --| 교육공무원법 · L001616.A14.P2 · 규범 N2 (obligation)
 --| 승진임용 및 승진임용 제청 모두 포함; 단서는 특수자격자에 대한 면제
@@ -1991,7 +1966,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 결원직위 (x 는 결원된 직위), 승진임용인원 (직위 집합 g 중 승진으로 임용하려는 인원 n)
     cond := fun w (x, y, g) => (∃ n : Entity, ((«결원직위» w g) ∧ («승진임용인원» w g n)))
     --| 행위: 승진임용 (x 는 교육공무원의 승진임용 행위), 명부순위3배수내 (사람 y 의 명부 순위가 결원직위 중 승진임용 인원의 3배수 이내)
-    act := fun w (x, y, g) => (∃ e : Entity, (∀ y : Entity, ((«승진임용/2» w e y) → («명부순위3배수내» w y g))))
+    act := fun w (x, y, g) => (∃ e : Entity, (∀ y : Entity, ((«승진임용/2» w e y) → («명부순위□» (.bound .le (.times (mkRat 3 1))) w y g))))
     --| 면제: 특수자격
     exempt := fun w (x, y, g) => («특수자격» w y) }
 
@@ -2007,7 +1982,7 @@ def A15.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 특별승진임용가능 (x 는 조건 하에서 y 를 특별 승진임용할 수 있다)
     act := fun w (x, j, q, a) => («특별승진임용가능» w x a)
     --| 면제: 제13조14조적용배제 (x 의 승진에 제13조·제14조 대신 특별 승진 규정을 적용한다)
-    exempt := fun w (x, j, q, a) => ¬ («제13조14조적용배제» w x)
+    exempt := fun w (x, j, q, a) => ¬ («□□적용배제» (.ref "L001616.A13") (.ref "L001616.A14") w x)
     --| 대체 이행: 호번호4 (j 는 제4호이다), 호번호5 (j 는 제5호이다), 해당 (x 가 제1항 각 호 중 j 호에 해당한다), 특별승진임용가능 (x 는 조건 하에서 y 를 특별 승진임용할 수 있다)
     alt := fun w (x, j, q, a) => (∃ j : Entity, (((«호번호4» w j) ∨ («호번호5» w j)) ∧ («해당» w x j) ∧ («특별승진임용가능» w x a))) }
 
@@ -3087,7 +3062,7 @@ def A45.N1 : NormB (Entity × Entity) :=
     --| 조건: 휴직사유 (c 는 사건 y 의 휴직 사유)
     cond := fun w (x, k) => («휴직사유» w k x)
     --| 행위: 휴직기간 (기간 c 는 사건 e 의 휴직기간이다), 부득이한경우 (부득이한 경우), 기한1년이내 (x 의 휴직기간은 1년 이내), 연장가능 (x 는 1년의 범위에서 연장할 수 있는 휴직기간)
-    act := fun w (x, k) => (((«휴직기간/1» w x) ∧ ¬ (OT.evaluative "부득이한 경우" "L001616.A45.P1.I1" w x)) → ((«기한1년이내» w x) ∧ ((OT.evaluative "부득이한 경우" "L001616.A45.P1.I1" w x) → («연장가능» w x)))) }
+    act := fun w (x, k) => (((«휴직기간/1» w x) ∧ ¬ (OT.evaluative "부득이한 경우" "L001616.A45.P1.I1" w x)) → ((«기한□» (.bound .le (.period { years := 1 })) w x) ∧ ((OT.evaluative "부득이한 경우" "L001616.A45.P1.I1" w x) → («연장가능» w x)))) }
 
 --| 교육공무원법 · L001616.A45.P1.I2 · 규범 N2 (constitutive)
 def A45.N2 : NormB (Entity × Entity) :=
@@ -3109,7 +3084,7 @@ def A45.N3 : NormB (Entity × Entity) :=
     --| 조건: 휴직사유 (c 는 사건 y 의 휴직 사유)
     cond := fun w (x, k) => («휴직사유» w k x)
     --| 행위: 휴직기간 (기간 c 는 사건 e 의 휴직기간이다), 기한3개월이내 (x 의 휴직기간은 3개월 이내)
-    act := fun w (x, k) => ((«휴직기간/1» w x) ∧ («기한3개월이내» w x)) }
+    act := fun w (x, k) => ((«휴직기간/1» w x) ∧ («기한□» (.bound .le (.period { months := 3 })) w x)) }
 
 --| 교육공무원법 · L001616.A45.P1.I4 · 규범 N4 (constitutive)
 --| 단서: 학위취득을 하려는 경우 3년의 범위에서 연장
@@ -3121,7 +3096,7 @@ def A45.N4 : NormB (Entity × Entity) :=
     --| 조건: 휴직사유 (c 는 사건 y 의 휴직 사유)
     cond := fun w (x, k) => («휴직사유» w k x)
     --| 행위: 휴직기간 (기간 c 는 사건 e 의 휴직기간이다), 기한3년이내 (x 의 휴직기간은 3년 이내)
-    act := fun w (x, k) => ((«휴직기간/1» w x) ∧ («기한3년이내» w x))
+    act := fun w (x, k) => ((«휴직기간/1» w x) ∧ («기한□» (.bound .le (.period { years := 3 })) w x))
     --| 면제: 학위취득목적 (x 는 학위취득을 하려는 경우)
     exempt := fun w (x, k) => ¬ («학위취득목적» w x) }
 
@@ -3146,7 +3121,7 @@ def A45.N6 : NormB (Entity × Entity) :=
     --| 조건: 휴직사유 (c 는 사건 y 의 휴직 사유)
     cond := fun w (x, k) => («휴직사유» w k x)
     --| 행위: 분할휴직 (x 는 분할하여 휴직할 수 있다), 기한3년이내 (x 의 휴직기간은 3년 이내)
-    act := fun w (x, k) => ((«분할휴직» w x) ∧ («기한3년이내» w x)) }
+    act := fun w (x, k) => ((«분할휴직» w x) ∧ («기한□» (.bound .le (.period { years := 3 })) w x)) }
 
 --| 교육공무원법 · L001616.A45.P1.I6_2 · 규범 N7 (constitutive)
 def A45.N7 : NormB (Entity × Entity) :=
@@ -3157,7 +3132,7 @@ def A45.N7 : NormB (Entity × Entity) :=
     --| 조건: 휴직사유 (c 는 사건 y 의 휴직 사유)
     cond := fun w (x, k) => («휴직사유» w k x)
     --| 행위: 휴직기간 (기간 c 는 사건 e 의 휴직기간이다), 기한6개월이내 (x 의 휴직기간은 입양자녀 1명에 대하여 6개월 이내)
-    act := fun w (x, k) => ((«휴직기간/1» w x) ∧ («기한6개월이내» w x)) }
+    act := fun w (x, k) => ((«휴직기간/1» w x) ∧ («기한□» (.bound .le (.period { months := 6 })) w x)) }
 
 --| 교육공무원법 · L001616.A45.P1.I7 · 규범 N8 (permission)
 def A45.N8 : NormB (Entity × Entity) :=
@@ -3168,7 +3143,7 @@ def A45.N8 : NormB (Entity × Entity) :=
     --| 조건: 휴직사유 (c 는 사건 y 의 휴직 사유)
     cond := fun w (x, k) => («휴직사유» w k x)
     --| 행위: 분할휴직 (x 는 분할하여 휴직할 수 있다), 기한3년이내 (x 의 휴직기간은 3년 이내)
-    act := fun w (x, k) => ((«분할휴직» w x) ∧ («기한3년이내» w x)) }
+    act := fun w (x, k) => ((«분할휴직» w x) ∧ («기한□» (.bound .le (.period { years := 3 })) w x)) }
 
 --| 교육공무원법 · L001616.A45.P1.I8 · 규범 N9 (prohibition)
 def A45.N9 : NormB (Entity × Entity) :=
@@ -3179,7 +3154,7 @@ def A45.N9 : NormB (Entity × Entity) :=
     --| 조건: 휴직사유 (c 는 사건 y 의 휴직 사유)
     cond := fun w (x, k) => («휴직사유» w k x)
     --| 행위: 기한1년이내 (x 의 휴직기간은 1년 이내), 재직기간총3년초과 (x 의 재직기간 중 휴직 합계가 3년을 초과)
-    act := fun w (x, k) => ((«기한1년이내» w x) ∧ ¬ («재직기간총3년초과» w x)) }
+    act := fun w (x, k) => ((«기한□» (.bound .le (.period { years := 1 })) w x) ∧ ¬ («재직기간총□» (.bound .gt (.period { years := 3 })) w x)) }
 
 --| 교육공무원법 · L001616.A45.P1.I9 · 규범 N10 (permission)
 --| 단서: 총 휴직기간은 배우자 기간 초과 불가
@@ -3191,7 +3166,7 @@ def A45.N10 : NormB (Entity × Entity) :=
     --| 조건: 휴직사유 (c 는 사건 y 의 휴직 사유)
     cond := fun w (x, k) => («휴직사유» w k x)
     --| 행위: 기한3년이내 (x 의 휴직기간은 3년 이내), 연장가능 (x 는 1년의 범위에서 연장할 수 있는 휴직기간), 배우자기간초과 (x 의 총 휴직기간이 배우자 국외근무·유학 기간을 초과)
-    act := fun w (x, k) => ((«기한3년이내» w x) ∧ («연장가능» w x) ∧ ¬ («배우자기간초과» w x)) }
+    act := fun w (x, k) => ((«기한□» (.bound .le (.period { years := 3 })) w x) ∧ («연장가능» w x) ∧ ¬ («배우자기간초과» w x)) }
 
 --| 교육공무원법 · L001616.A45.P1.I10 · 규범 N11 (constitutive)
 def A45.N11 : NormB (Entity × Entity) :=
@@ -3213,7 +3188,7 @@ def A45.N12 : NormB (Entity × Entity) :=
     --| 조건: 휴직사유 (c 는 사건 y 의 휴직 사유)
     cond := fun w (x, k) => («휴직사유» w k x)
     --| 행위: 기한1년이내 (x 의 휴직기간은 1년 이내), 재직중한차례한정 (x 의 휴직은 재직기간 중 한 차례에 한정)
-    act := fun w (x, k) => ((«기한1년이내» w x) ∧ («재직중한차례한정» w x)) }
+    act := fun w (x, k) => ((«기한□» (.bound .le (.period { years := 1 })) w x) ∧ («재직중한차례한정» w x)) }
 
 --| 교육공무원법 · L001616.A45.P2 · 규범 N13 (prohibition)
 --| 제2항 단서 휴직은 제외
@@ -3237,7 +3212,7 @@ def A45.N14 : NormB (Entity) :=
     --| 주체: 교원 (x 는 교원)
     subject := fun w x => («교원» w x)
     --| 조건: 교원2년이상휴직 (x 는 제1항제6호 또는 제9호에 따라 2년 이상 휴직한 교원)
-    cond := fun w x => («교원2년이상휴직» w x)
+    cond := fun w x => («교원□휴직» (.bound .ge (.period { years := 2 })) w x)
     --| 행위: 연수받음 (x 는 복직 전 대통령령에 따른 연수를 받음), 대통령령정함 (x 가 대통령령으로 정하는 바)
     act := fun w x => (∃ e : Entity, ((«연수받음» w x) ∧ Sym.«행위자» w e x ∧ («대통령령정함» w e x))) }
 
@@ -3353,9 +3328,9 @@ def A53.N2 : NormB (Entity) :=
     --| 주체: 교육공무원 (x 는 이 법의 교육공무원)
     subject := fun w x => («교육공무원» w x)
     --| 조건: 국가공무원법제43조제1항적용 (x 는 교육공무원에게 「국가공무원법」 제43조제1항이 적용되는 사건)
-    cond := fun w x => («국가공무원법제43조제1항적용» w x)
+    cond := fun w x => («□적용» (.ref "L001719.A43.P1") w x)
     --| 행위: 교육공무원법제44조제1항적용 (x 는 「교육공무원법」 제44조제1항 각 호 사유로 대체되어 적용되는 사건)
-    act := fun w x => («교육공무원법제44조제1항적용» w x) }
+    act := fun w x => («□적용» (.ref "L001616.A44.P1") w x) }
 
 --| 교육공무원법 · L001616.A53.P5 · 규범 N6 (constitutive)
 --| 교원(공립대학 교원 제외)에게 제76조 적용 배제 — 적용 배제 목록
@@ -3698,7 +3673,8 @@ def A63.P1 : SanctionB :=
     --| 부과 요건: 출석요구 (x 는 「공공단체등 위탁선거에 관한 법률」 제73조제4항에 따른 출석 요구), 정당한사유없이따르지아니함 (사람 x 가 요구 i 를 정당한 사유 없이 따르지 아니함)
     trigger := fun w x => (∃ i : Entity, ((«출석요구» w i) ∧ (Sym.evaluative2 "정당한 사유 없이" "L001616.A63.P1" w x i)))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 교육공무원법 · L001616.A24.P7 · 간주 «교원»
 def A24.P7 : Deeming :=

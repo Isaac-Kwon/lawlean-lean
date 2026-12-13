@@ -39,6 +39,8 @@ opaque Cheongmun1 : World → Entity → Prop
 opaque Tongbo1 : World → Entity → Prop
 opaque Hwakjeong1 : World → Entity → Prop
 
+opaque QHaedangjanyeo : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Guninbokjimokjeok : World → Entity → Prop
 
 opaque Bonin : World → Entity → Entity → Prop
@@ -321,8 +323,6 @@ opaque Suksiksiseol : World → Entity → Prop
 
 opaque Suksiksiseoljegong : World → Entity → Entity → Entity → Entity → Prop
 
-opaque Je3hanghaedangjanyeo : World → Entity → Entity → Prop
-
 opaque Gojolihahakryeok : World → Entity → Prop
 
 opaque Hakryeokchwideukhakseup : World → Entity → Entity → Prop
@@ -408,11 +408,11 @@ opaque Guningajoksaeop : World → Entity → Entity → Prop
 def Gunin : World → Entity → Prop :=
   fun w x => ((Hyeonyeok w x) ∧ ((Janggyo w x) ∨ (Junsagwan w x) ∨ (Busagwan w x) ∨ (Byeong w x)))
 
-def Boninjikgyejonsok : World → Entity → Entity → Prop :=
-  fun w x y => ((Jikgyejonsok w x y) ∧ (Bonin w y y))
-
 def Boninjikgyebisok : World → Entity → Entity → Prop :=
   fun w x y => ((Jikgyebisok w x y) ∧ (Bonin w y y))
+
+def Boninjikgyejonsok : World → Entity → Entity → Prop :=
+  fun w x y => ((Jikgyejonsok w x y) ∧ (Bonin w y y))
 
 def Guningajok : World → Entity → Prop :=
   fun w x => (∃ y : Entity, ((Gunin w y) ∧ ((Baeuja w x y) ∨ (Boninjikgyejonsok w x y) ∨ (Boninjikgyebisok w x y))))
@@ -713,7 +713,7 @@ def A11.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L010595.A11.P3"
     kind := .permission
     subject := fun w (x, y, s) => (Gukbangbujanggwan w x)
-    cond := fun w (x, y, s) => ((Guninjanyeo2 w y x) ∧ (Je3hanghaedangjanyeo w y x) ∧ (Guknaehakseupja w y) ∧ (Suksiksiseol w s))
+    cond := fun w (x, y, s) => ((Guninjanyeo2 w y x) ∧ (QHaedangjanyeo (.ref "L010595.A11.P3") w y x) ∧ (Guknaehakseupja w y) ∧ (Suksiksiseol w s))
     act := fun w (x, y, s) => (∃ e : Entity, (Suksiksiseoljegong w e x y s)) }
 
 def A11.N4 : NormB (Entity × Entity × Entity) :=

@@ -1,0 +1,183 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ceilings_differ": 2,
+  "ref_other_law": 1,
+  "typed": 3,
+  "typed_generic": 2,
+  "typed_span": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A17.I1",
+   "model_won": [
+    150000000
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L002011.A17.I1",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A17.I2",
+   "model_won": [
+    150000000
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L002011.A17.I2",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A18",
+   "model_won": [
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L002011.A18",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "7일이내",
+   "owner": "A8.N3",
+   "src": "L002011.A8.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 7,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "비송15조적용",
+   "owner": "A8.N6",
+   "ref": {
+    "art": 15
+   },
+   "src": "L002011.A8.P5",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "통지기한60일",
+   "owner": "A14.N5",
+   "src": "L002011.A14.P4",
+   "status": "typed",
+   "stem": "통지기한□",
+   "values": [
+    {
+     "days": 60,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제4항통보수령",
+   "owner": "A15.N5",
+   "src": "L002011.A15.P5",
+   "status": "typed",
+   "stem": "□통보수령",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002011.A15.P4"
+    }
+   ]
+  }
+ ]
+}

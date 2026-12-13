@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제9조제3항발생",
+   "owner": "A9_2.N1",
+   "src": "L000921.A9_2.P1",
+   "status": "typed",
+   "stem": "□발생",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000921.A9.P3"
+    }
+   ]
+  }
+ ]
+}

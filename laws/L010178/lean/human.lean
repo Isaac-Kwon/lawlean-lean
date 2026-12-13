@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010178
 open Lawlean Lawlean.Sym
 
-opaque «90일이내» : World → Entity → Prop
 opaque «감사검사» : World → Entity → Prop
 opaque «계획수립확정전/1» : World → Entity → Prop
 opaque «공개/1» : World → Entity → Prop
@@ -56,7 +55,6 @@ opaque «작성/1» : World → Entity → Prop
 opaque «점검평가/3» : World → Entity → Entity → Entity → Prop
 opaque «정관변경/1» : World → Entity → Prop
 opaque «정관변경사항» : World → Entity → Prop
-opaque «제19조» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
 opaque «조사결과» : World → Entity → Prop
@@ -72,6 +70,8 @@ opaque «협약체결/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «회계연도종료전» : World → Entity → Prop
 opaque «회원/1» : World → Entity → Prop
+
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -634,7 +634,7 @@ def A4.N14 : NormB (Entity × Entity) :=
     --| 조건: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조)), 정관 (x 는 법인 y 의 정관)
     cond := fun w (x, y) => ((«법인» w x) ∧ («정관» w y x))
     --| 행위: 정관기재사항 (x 는 법인 y 의 정관에 기재되어야 할 사항 c), 보전협약요건 (c 는 제19조 보전협약의 요건·내용·절차)
-    act := fun w (x, y) => (∃ e c : Entity, ((«기재» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ («정관기재사항» w c x) ∧ (∃ auto1 : Entity, ((«제19조» w auto1) ∧ («보전협약요건» w c auto1))))) }
+    act := fun w (x, y) => (∃ e c : Entity, ((«기재» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ («정관기재사항» w c x) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.ref "L010178.A19")) ∧ («보전협약요건» w c auto1))))) }
 
 --| 문화유산과 자연환경자산에 관한 국민신탁법 · L010178.A4.P1.I15 · 규범 N15 (obligation)
 def A4.N15 : NormB (Entity × Entity) :=
@@ -951,7 +951,7 @@ def A14.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 회계연도 (x 는 회계연도 단위), 결산서 (x 는 결산서)
     cond := fun w (x, y, e) => ((«회계연도» w y) ∧ («결산서» w e))
     --| 행위: 제출 (사건 e 는 x 가 y 를 제출하는 행위), 중앙행정기관장 (y 는 해당중앙행정기관의 장)
-    act := fun w (x, y, e) => (∃ e2 : Entity, ((«제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto4 : Entity, ((«중앙행정기관장» w auto4) ∧ Sym.«상대방» w e2 auto4)) ∧ Sym.«대상» w e2 e ∧ («90일이내» w e2))) }
+    act := fun w (x, y, e) => (∃ e2 : Entity, ((«제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto4 : Entity, ((«중앙행정기관장» w auto4) ∧ Sym.«상대방» w e2 auto4)) ∧ Sym.«대상» w e2 e ∧ (Quantity.denotes w e2 (.bound .le (.period { days := 90 }))))) }
 
 --| 문화유산과 자연환경자산에 관한 국민신탁법 · L010178.A14.P6 · 규범 N6 (obligation)
 def A14.N6 : NormB (Entity × Entity) :=
@@ -1252,7 +1252,7 @@ def A20_4.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 재정지원받음 (x 가 사건 e 로 국가 및 지방자치단체로부터 재정지원을 받음)
     cond := fun w (x, c, e, a) => ((«재정지원받음» w x e) ∧ Sym.«행위자» w e x)
     --| 행위: 작성 (사건 e 로 개체 y 를 목록으로 작성한다), 결산서 (x 는 결산서), 회계연도종료후90일이내 (정부의 회계연도 종료 후 90일 이내)
-    act := fun w (x, c, e, a) => (∃ e2 c2 : Entity, ((«작성/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c2 ∧ («결산서» w c2) ∧ (Sym.timely "정부의 회계연도 종료 후 90일 이내" "L010178.A20_4.P1" w a e2))) }
+    act := fun w (x, c, e, a) => (∃ e2 c2 : Entity, ((«작성/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c2 ∧ («결산서» w c2) ∧ («회계연도종료후□» (.bound .le (.period { days := 90 })) w a e2))) }
 
 --| 문화유산과 자연환경자산에 관한 국민신탁법 · L010178.A20_4.P2 · 규범 N2 (obligation)
 def A20_4.N2 : NormB (Entity × Entity × Entity) :=

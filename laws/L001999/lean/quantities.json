@@ -1,0 +1,143 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 7,
+  "typed_generic": 7
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호해당",
+   "owner": "A5.N2",
+   "src": "L001999.A5.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001999.A5.P2.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "41세해",
+   "owner": "A5.N2",
+   "src": "L001999.A5.P2",
+   "status": "typed",
+   "stem": "□해",
+   "values": [
+    {
+     "t": "age",
+     "years": 41
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "신고기한14일",
+   "owner": "A6.N2",
+   "src": "L001999.A6.P2",
+   "status": "typed",
+   "stem": "신고기한□",
+   "values": [
+    {
+     "days": 14,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A10.N1",
+   "src": "L001999.A10.P1",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "최장3년",
+   "owner": "A10.N1",
+   "src": "L001999.A10.P1",
+   "status": "typed",
+   "stem": "최장□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "A10.N2",
+   "src": "L001999.A10.P2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "부동산거래신고등에관한법률제9조제1항제1호해당",
+   "owner": "A11.N1",
+   "src": "L001999.A11.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012480.A9.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제12조적용",
+   "owner": "A11.N2",
+   "src": "L001999.A11.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001999.A12"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "체류기간90일이상",
+   "owner": "A14.N1",
+   "src": "L001999.A14",
+   "status": "typed",
+   "stem": "체류기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

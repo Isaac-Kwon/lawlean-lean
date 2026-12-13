@@ -59,6 +59,8 @@ opaque Hyeopjo1 : World → Entity → Prop
 opaque Hyeopjo3 : World → Entity → Entity → Entity → Prop
 opaque Hwalyong2 : World → Entity → Entity → Prop
 
+opaque QSayu : Quantity.Value → World → Entity → Prop
+
 opaque Hyeong : World → Entity → Prop
 
 opaque Haksulsahang : World → Entity → Prop
@@ -404,8 +406,6 @@ opaque Guksejingsujeolchajunyong : World → Entity → Prop
 opaque Guchegijunwiim : World → Prop
 def Guchegijunwiim.delegated : Delegated Unit :=
   { src := "L000857.A19.P4", instrument := "대통령령", what := "사업비 환수의 구체적인 기준, 규모 등" }
-
-opaque Je19josayu : World → Entity → Prop
 
 opaque Seonjeongjeoe : World → Entity → Entity → Prop
 
@@ -881,7 +881,7 @@ def A20.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000857.A20.P1"
     kind := .obligation
     subject := fun w (x, y, e) => (Gyoyukbujanggwan w x)
-    cond := fun w (x, y, e) => ((Yeonguja w y) ∨ ((Daehakdeung w y) ∧ (Je19josayu w y)))
+    cond := fun w (x, y, e) => ((Yeonguja w y) ∨ ((Daehakdeung w y) ∧ (QSayu (.ref "L000857.A19") w y)))
     act := fun w (x, y, e) => (∃ e : Entity, ((∃ auto5 : Entity, ((OT.evaluative "1년 이상 10년 이하의 범위에서" "L000857.A20.P1" w auto5) ∧ (Seonjeongjeoe3 w e y auto5))) ∧ Sym.Actor w e x ∧ Sym.Object w e y))
     exempt := fun w (x, y, e) => False }
 

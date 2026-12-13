@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000167
 open Lawlean Lawlean.Sym
 
-opaque «6개월이내» : World → Entity → Prop
 opaque «갈음» : World → Entity → Entity → Prop
 opaque «개선명령/1» : World → Entity → Prop
 opaque «개선명령을받은자» : World → Entity → Prop
@@ -91,11 +90,6 @@ opaque «전차» : World → Entity → Prop
 opaque «점검방해/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제15조» : World → Entity → Prop
-opaque «제16조» : World → Entity → Prop
-opaque «제17조제6호» : World → Entity → Prop
-opaque «제1항의» : World → Entity → Prop
-opaque «제60조제2항제2호» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
 opaque «조업정지명령/2» : World → Entity → Entity → Prop
@@ -137,6 +131,9 @@ opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «협의하다» : World → Entity → Entity → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «확인검사대행자» : World → Entity → Prop
+
+opaque «□결격» : Quantity.Value → World → Entity → Prop
+opaque «□의» : Quantity.Value → World → Entity → Prop
 
 opaque «방지» : World → Entity → Entity → Prop
 
@@ -354,8 +351,6 @@ opaque «폐쇄명령» : World → Entity → Prop
 
 opaque «위반사유» : World → Entity → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «법률» : World → Entity → Prop
 
 opaque «신고대상» : World → Entity → Prop
@@ -534,8 +529,6 @@ opaque «요청따름» : World → Entity → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Prop
 
-opaque «도로법2조1호도로» : World → Entity → Prop
-
 opaque «자동차전용도로고속도로» : World → Entity → Prop
 
 opaque «부령시설» : World → Entity → Prop
@@ -651,8 +644,6 @@ opaque «사업양도» : World → Entity → Entity → Prop
 opaque «권리의무승계» : World → Entity → Entity → Prop
 
 opaque «승계자신고» : World → Entity → Prop
-
-opaque «제10조준용» : World → Entity → Entity → Prop
 
 opaque «장소» : World → Entity → Prop
 
@@ -855,8 +846,6 @@ opaque «다른법률설치기준규정» : World → Entity → Prop
 opaque «등록취소» : World → Entity → Entity → Prop
 
 opaque «업무정지명령» : World → Entity → Entity → Entity → Prop
-
-opaque «제42조결격» : World → Entity → Prop
 
 opaque «임원결격교체» : World → Entity → Entity → Prop
 
@@ -1648,7 +1637,7 @@ def A14.N2 : NormB (Entity × Entity) :=
     --| 조건: 사업자 (x 는 배출시설의 설치 또는 변경에 대한 신고를 하거나 허가를 받은 자), 기후에너지환경부령기간
     cond := fun w (x, t) => ((«사업자» w x) ∧ («기후에너지환경부령기간» w t))
     --| 행위: 적용제외 (기간 t 동안 조문 r 이 사업자 x 에게 적용되지 않음)
-    act := fun w (x, t) => (¬ (∃ auto12 : Entity, ((«제15조» w auto12) ∧ («적용제외» w t auto12))) ∧ ¬ (∃ auto13 : Entity, ((«제16조» w auto13) ∧ («적용제외» w t auto13))) ∧ ¬ (∃ auto14 : Entity, ((«제17조제6호» w auto14) ∧ («적용제외» w t auto14))) ∧ ¬ (∃ auto15 : Entity, ((«제60조제2항제2호» w auto15) ∧ («적용제외» w t auto15)))) }
+    act := fun w (x, t) => (¬ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.ref "L000167.A15")) ∧ («적용제외» w t auto12))) ∧ ¬ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.ref "L000167.A16")) ∧ («적용제외» w t auto13))) ∧ ¬ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.ref "L000167.A17.I6")) ∧ («적용제외» w t auto14))) ∧ ¬ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.ref "L000167.A60.P2.I2")) ∧ («적용제외» w t auto15)))) }
 
 --| 소음ㆍ진동관리법 · L000167.A15 · 규범 N1 (power)
 --| 주체 특별자치시장ㆍ특별자치도지사 또는 시장ㆍ군수ㆍ구청장 중 하나(any_of, 각자 권한으로 해석). 기간은 기후에너지환경부령에 따라 정하며 위임 사항, 상대방 y 는 사업자 x 와 결속된 사업자
@@ -1857,7 +1846,7 @@ def A21_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, p, y) => («기후에너지환경부장관» w x)
     --| 조건: 필요 (x 는 피해 예방·분쟁 해결을 위하여 필요한 경우), 전문기관 (x 는 관계 전문기관)
-    cond := fun w (x, p, y) => (∃ b : Entity, ((OT.evaluative "필요한 경우" "L000167.A21_2.P2" w b) ∧ («피해예방분쟁해결목적» w b p) ∧ («제1항의» w p) ∧ («전문기관» w y)))
+    cond := fun w (x, p, y) => (∃ b : Entity, ((OT.evaluative "필요한 경우" "L000167.A21_2.P2" w b) ∧ («피해예방분쟁해결목적» w b p) ∧ («□의» (.ref "L000167.A21_2.P1") w p) ∧ («전문기관» w y)))
     --| 행위: 실시 (사건 e: 기관 y 가 층간소음 측정·조사·상담·피해조정지원을 실시한다)
     act := fun w (x, p, y) => (∃ e : Entity, ((«실시/1» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto18 : Entity, ((«층간소음측정·조사·상담·피해조정지원» w auto18) ∧ Sym.«대상» w e auto18)) ∧ («대통령령으로정하는바에따름» w e))) }
 
@@ -2157,7 +2146,7 @@ def A31_3.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 인증시험대행기관, 부정지정 (x 가 거짓이나 그 밖의 부정한 방법으로 지정을 받은 사실), 시험절차위반 (x 가 제31조제4항에 따른 인증의 시험방법과 절차를 위반하여 인증시험을 한 사실), 금지행위 (x 가 제31조의2제2항 각 호의 금지행위를 한 사실), 지정기준미충족 (x 가 제31조의2제3항에 따른 지정기준을 충족하지 못한 사실)
     cond := fun w (x, y, e, i, k) => ((«인증시험대행기관» w y) ∧ ((«부정지정» w y i) ∨ («시험절차위반» w y k) ∨ («금지행위» w y k) ∨ («지정기준미충족» w y k)))
     --| 행위: 지정취소 (c 는 사건 e 로 취소되는 인증시험대행기관 x 의 지정), 업무정지 (c 는 사건 e 로 정지를 명하는 업무의 전부 또는 일부), 정지기간 (6개월 이내의 기간)
-    act := fun w (x, y, e, i, k) => (∃ e c : Entity, (((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c) ∨ (∃ e c : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ (∃ auto23 : Entity, ((«6개월이내» w auto23) ∧ (Sym.evaluative2 "6개월 이내의 기간" "L000167.A31_3" w c auto23)))))))
+    act := fun w (x, y, e, i, k) => (∃ e c : Entity, (((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c) ∨ (∃ e c : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.bound .le (.period { months := 6 }))) ∧ (Sym.evaluative2 "6개월 이내의 기간" "L000167.A31_3" w c auto23)))))))
     --| 면제: -
     exempt := fun w (x, y, e, i, k) => False
     --| 대체 이행: -
@@ -2623,11 +2612,11 @@ def A43.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («행정청» w x)
     --| 조건: 제42조결격 (x 는 제42조 각 호의 결격 사유에 해당함), 부정등록 (x 가 속임수나 그 밖의 부정한 방법으로 y 를 등록함), 등록증대여 (x 가 다른 사람 y 에게 등록증을 빌려줌), 업무정지처분횟수초과 (x 가 1년에 2회 이상 업무정지처분을 받음), 부실대행 (x 가 고의 또는 중대한 과실로 확인검사 대행업무를 부실하게 함), 업무미개시 (x 가 등록 후 2년 이내 업무를 시작하지 않거나 계속 2년 이상 업무실적이 없음), 등록기준미달 (x 가 제41조제1항 등록기준에 미달하게 됨), 준수사항위반 (사건 e 가 준수사항 c 를 위반하는 행위)
-    cond := fun w (x, y) => (∃ z : Entity, ((«확인검사대행자» w y) ∧ ((«제42조결격» w y) ∨ («부정등록» w y z) ∨ («등록증대여» w y z) ∨ («업무정지처분횟수초과» w y) ∨ («부실대행» w y z) ∨ («업무미개시» w y) ∨ («등록기준미달» w y) ∨ («준수사항위반/1» w y))))
+    cond := fun w (x, y) => (∃ z : Entity, ((«확인검사대행자» w y) ∧ ((«□결격» (.ref "L000167.A42") w y) ∨ («부정등록» w y z) ∨ («등록증대여» w y z) ∨ («업무정지처분횟수초과» w y) ∨ («부실대행» w y z) ∨ («업무미개시» w y) ∨ («등록기준미달» w y) ∨ («준수사항위반/1» w y))))
     --| 행위: 등록취소 (행정청 x 가 확인검사대행자 y 의 등록을 취소함), 업무정지명령 (행정청 x 가 확인검사대행자 y 에 기간 g 동안 업무정지를 명함)
     act := fun w (x, y) => ((«등록취소» w x y) ∨ (∃ g : Entity, («업무정지명령» w x y g)))
     --| 면제: 제42조결격 (x 는 제42조 각 호의 결격 사유에 해당함), 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조)), 임원결격교체 (법인 y 의 임원 중 제42조제5호 해당자를 6개월 이내 교체 임명함), 등록취소 (행정청 x 가 확인검사대행자 y 의 등록을 취소함)
-    exempt := fun w (x, y) => (∃ z : Entity, (((«제42조결격» w y) ∧ («법인» w y) ∧ («임원결격교체» w y z)) ∧ ¬ («등록취소» w x y))) }
+    exempt := fun w (x, y) => (∃ z : Entity, (((«□결격» (.ref "L000167.A42") w y) ∧ («법인» w y) ∧ («임원결격교체» w y z)) ∧ ¬ («등록취소» w x y))) }
 
 --| 소음ㆍ진동관리법 · L000167.A44.P1 · 규범 N1 (obligation)
 --| 주체는 제작 또는 수입하려는 자 (any_of)
@@ -3127,7 +3116,8 @@ def A57.N2 : SanctionB :=
     --| 부과 요건: 허가부정취득 (x 가 거짓이나 그 밖의 부정한 방법으로 제8조제1항 허가를 받는다)
     trigger := fun w x => (∃ i : Entity, («허가부정취득» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 소음ㆍ진동관리법 · L000167.A57.I3 · 형벌 (필수, 법원)
 def A57.N3 : SanctionB :=
@@ -3137,7 +3127,8 @@ def A57.N3 : SanctionB :=
     --| 부과 요건: 조업정지명령위반 (x 가 제16조 또는 제17조에 따른 조업정지명령 등을 위반한다)
     trigger := fun w x => (∃ i : Entity, («조업정지명령위반» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 소음ㆍ진동관리법 · L000167.A57.I4 · 형벌 (필수, 법원)
 def A57.N4 : SanctionB :=
@@ -3147,7 +3138,8 @@ def A57.N4 : SanctionB :=
     --| 부과 요건: 사용금지등명령위반 (x 가 제23조제4항에 따른 사용금지·공사중지·폐쇄명령을 위반한다)
     trigger := fun w x => (∃ i : Entity, («사용금지등명령위반» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 소음ㆍ진동관리법 · L000167.A57.I5 · 형벌 (필수, 법원)
 def A57.N5 : SanctionB :=
@@ -3157,7 +3149,8 @@ def A57.N5 : SanctionB :=
     --| 부과 요건: 변경인증없이제작 (x 가 제31조제2항 변경인증을 받지 아니하고 자동차 c 를 제작한다)
     trigger := fun w x => (∃ i : Entity, («변경인증없이제작» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 소음ㆍ진동관리법 · L000167.A57.I5_2 · 형벌 (필수, 법원)
 def A57.N6 : SanctionB :=
@@ -3167,7 +3160,8 @@ def A57.N6 : SanctionB :=
     --| 부과 요건: 금지행위 (x 가 제31조의2제2항 각 호의 금지행위를 한 사실)
     trigger := fun w x => (∃ i : Entity, («금지행위» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 소음ㆍ진동관리법 · L000167.A57.I5_3 · 형벌 (필수, 법원)
 def A57.N7 : SanctionB :=
@@ -3177,7 +3171,8 @@ def A57.N7 : SanctionB :=
     --| 부과 요건: 타이어금지명령위반 (x 가 제34조의3제3항 제작·수입·판매·사용 금지명령을 위반한다)
     trigger := fun w x => (∃ i : Entity, («타이어금지명령위반» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 소음ㆍ진동관리법 · L000167.A57.I5_4 · 형벌 (필수, 법원)
 def A57.N8 : SanctionB :=
@@ -3187,7 +3182,8 @@ def A57.N8 : SanctionB :=
     --| 부과 요건: 건설기계금지명령위반 (x 가 제44조제6항 제작·수입 또는 판매·사용 금지명령을 위반한다)
     trigger := fun w x => (∃ i : Entity, («건설기계금지명령위반» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 소음ㆍ진동관리법 · L000167.A57.I6 · 형벌 (필수, 법원)
 def A57.N9 : SanctionB :=
@@ -3197,7 +3193,8 @@ def A57.N9 : SanctionB :=
     --| 부과 요건: 소음도표지위반 (x 가 제44조제7항 소음도표지를 붙이지 아니하거나 거짓 표지를 붙인다)
     trigger := fun w x => (∃ i : Entity, («소음도표지위반» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 소음ㆍ진동관리법 · L000167.A58 · 형벌 (필수, 법원)
 def A58.N1 : SanctionB :=

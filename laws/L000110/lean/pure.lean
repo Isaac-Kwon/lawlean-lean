@@ -30,6 +30,8 @@ opaque Jeongbusoyujusik1 : World → Entity → Prop
 opaque Jikmusangalgedoem : World → Entity → Entity → Prop
 opaque Cheori1 : World → Entity → Prop
 
+opaque QSaeop : Quantity.Value → World → Entity → Prop
+
 opaque Hangukgwangwanggongsa : World → Entity → Prop
 
 opaque Gwangwangsaeopsuhaeng : World → Entity → Entity → Prop
@@ -143,8 +145,6 @@ opaque Isahoeuigyeol : World → Entity → Entity → Prop
 opaque Witaksihaeng : World → Entity → Entity → Prop
 
 opaque Witakganeunggigwan : World → Entity → Prop
-
-opaque Je1hangsaeop : World → Entity → Prop
 
 opaque Gongsa : World → Entity → Prop
 
@@ -268,14 +268,14 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L000110.A12.P2"
     kind := .permission
     subject := fun w (x, k, b) => (Gongsa w x)
-    cond := fun w (x, k, b) => ((Je1hangsaeop w k) ∧ (Pilyoinjeongsaeop w k))
+    cond := fun w (x, k, b) => ((QSaeop (.ref "L000110.A12.P1") w k) ∧ (Pilyoinjeongsaeop w k))
     act := fun w (x, k, b) => (∃ b : Entity, ((Isahoe1 w b) ∧ (Isahoeuigyeol w b k) ∧ (Witakgyeongyeong w x k))) }
 
 def A12.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L000110.A12.P3"
     kind := .permission
     subject := fun w (x, k, y) => (Gongsa w x)
-    cond := fun w (x, k, y) => ((Witakganeunggigwan w y) ∧ (Je1hangsaeop w k))
+    cond := fun w (x, k, y) => ((Witakganeunggigwan w y) ∧ (QSaeop (.ref "L000110.A12.P1") w k))
     act := fun w (x, k, y) => (Witaksihaeng w x k) }
 
 def A13.N1 : NormB (Entity × Entity) :=
@@ -339,6 +339,7 @@ def A18.N1 : SanctionB :=
     subject := fun w x => (∀ x : Entity, ((Imjikwon w x) → (Cheobeoldaesang w x)))
     trigger := fun w x => (∃ i e : Entity, ((Jikmusangalgedoem w x i) ∧ (Bimil w i) ∧ (((Nuseol w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i) ∨ ((Doyong w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 end Lawlean.Sym.L000110

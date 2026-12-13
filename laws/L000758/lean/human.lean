@@ -70,6 +70,12 @@ opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «확인서류발급/1» : World → Entity → Prop
 
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «처분일부터□» : Quantity.Value → World → Entity → Prop
+
+opaque «제9호사업» : World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
@@ -133,8 +139,6 @@ def «지정지방공기업».delegated : Delegated Unit :=
   { src := "L000758.A2.I7.S5", instrument := "대통령령", what := "지방공사·지방공단 등 발주청이 되는 자" }
 
 opaque «사회기반시설사업시행자» : World → Entity → Prop
-
-opaque «제21조신고» : World → Entity → Prop
 
 opaque «시책수립» : World → Entity → Entity → Prop
 
@@ -289,8 +293,6 @@ opaque «부정지정» : World → Entity → Entity → Prop
 opaque «업무미수행» : World → Entity → Entity → Prop
 
 opaque «시정명령불이행» : World → Entity → Entity → Prop
-
-opaque «기간3개월이내» : World → Entity → Prop
 
 opaque «양성기관지정» : World → Entity → Entity → Prop
 
@@ -462,8 +464,6 @@ opaque «산업통상부령정함» : World → Entity → Prop
 def «산업통상부령정함».delegated : Delegated Unit :=
   { src := "L000758.A25.P3", instrument := "산업통상부령", what := "확인 절차 및 서류 발급 방법" }
 
-opaque «처분일부터1년이내» : World → Entity → Prop
-
 opaque «사업참여자» : World → Entity → Prop
 
 opaque «사업수행능력» : World → Entity → Prop
@@ -559,10 +559,6 @@ opaque «사업수행» : World → Entity → Entity → Prop
 opaque «차입» : World → Entity → Entity → Prop
 
 opaque «금융회사등» : World → Entity → Prop
-
-opaque «제2항사업» : World → Entity → Prop
-
-opaque «제9호사업» : World → Entity → Prop
 
 opaque «정관정함» : World → Entity → Prop
 def «정관정함».delegated : Delegated Unit :=
@@ -1255,7 +1251,7 @@ def A12.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, y, t) => («산업통상부장관» w x)
     --| 조건: 엔지니어링기술지원센터 (x 는 산업통상부장관이 지정한 엔지니어링기술지원센터), 요건미달 (x 센터가 지정요건에 미달하는 상태), 기간3개월이내 (x 는 3개월 이내의 기간)
-    cond := fun w (x, y, t) => (∃ y : Entity, ((«엔지니어링기술지원센터» w y) ∧ («요건미달» w y x) ∧ («기간3개월이내» w t)))
+    cond := fun w (x, y, t) => (∃ y : Entity, ((«엔지니어링기술지원센터» w y) ∧ («요건미달» w y x) ∧ («기간□» (.bound .le (.period { months := 3 })) w t)))
     --| 행위: 시정명령 (x 가 y 에게 시정을 명하는 행위)
     act := fun w (x, y, t) => («시정명령» w x y) }
 
@@ -1521,7 +1517,7 @@ def A25.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 양수인등 (양수인등 정의)
     subject := fun w (x, y, e) => («양수인등» w y)
     --| 조건: 처분일부터1년이내 (사건 e 의 효과가 처분일부터 1년 안에 있다)
-    cond := fun w (x, y, e) => ((«지위승계» w x) ∧ («행정처분» w e) ∧ («처분일부터1년이내» w e))
+    cond := fun w (x, y, e) => ((«지위승계» w x) ∧ («행정처분» w e) ∧ («처분일부터□» (.bound .le (.period { years := 1 })) w e))
     --| 행위: 처분효과승계 (사건 e 의 행정처분 효과가 개체 y 에 1년간 승계된다)
     act := fun w (x, y, e) => («처분효과승계» w e y) }
 
@@ -1731,7 +1727,7 @@ def A34.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, j) => True
     --| 행위: 제2항사업 (x 는 제2항 각 호의 사업), 사업수행 (사건 e 에서 x 가 사업 y 를 수행한다)
-    act := fun w (x, j) => (∀ j : Entity, ((«제2항사업» w j) → (∃ e : Entity, ((«사업수행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e j)))) }
+    act := fun w (x, j) => (∀ j : Entity, ((«□사업» (.ref "L000758.A34.P2") w j) → (∃ e : Entity, ((«사업수행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e j)))) }
 
 --| 엔지니어링산업 진흥법 · L000758.A34.P3 · 규범 N3 (permission)
 --| 차입 상대방은 금융회사등; 제9호 사업 제외 조건은 cond 에 포함
@@ -1741,7 +1737,7 @@ def A34.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공제조합 (x 는 공제조합)
     subject := fun w (x, i, f) => («공제조합» w x)
     --| 조건: 제2항사업 (x 는 제2항 각 호의 사업), 제9호사업 (x 는 제2항 제9호의 사업 (제17조 집합투자기구 출자)), 필요 (필요한)
-    cond := fun w (x, i, f) => ((«제2항사업» w i) ∧ ¬ («제9호사업» w i) ∧ (OT.evaluative "필요한" "L000758.A14.P1" w x))
+    cond := fun w (x, i, f) => ((«□사업» (.ref "L000758.A34.P2") w i) ∧ ¬ («제9호사업» w i) ∧ (OT.evaluative "필요한" "L000758.A14.P1" w x))
     --| 행위: 차입 (사건 e 에서 x 가 y(자금)를 차입한다), 금융회사등 (x 는 한국자산관리공사법 제2조제1호의 금융회사등)
     act := fun w (x, i, f) => (∃ e : Entity, ((«차입/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f ∧ («금융회사등» w f))) }
 

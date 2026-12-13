@@ -28,7 +28,6 @@ opaque «국세» : World → Entity → Prop
 opaque «기준» : World → Entity → Prop
 opaque «대책» : World → Entity → Prop
 opaque «마련» : World → Entity → Entity → Prop
-opaque «매년3월31일» : World → Entity → Prop
 opaque «명단공표/1» : World → Entity → Prop
 opaque «명령하다/1» : World → Entity → Prop
 opaque «명세합산» : World → Entity → Prop
@@ -124,6 +123,10 @@ opaque «협의/1» : World → Entity → Prop
 opaque «회계구분처리/1» : World → Entity → Prop
 opaque «회계처리/1» : World → Entity → Prop
 
+opaque «□보조사업» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Prop
+opaque «사용후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «보조금예산관리» : World → Entity → Prop
@@ -181,8 +184,6 @@ opaque «명세금액조정» : World → Entity → Entity → Prop
 opaque «신청접수» : World → Entity → Entity → Prop
 
 opaque «계상신청없음» : World → Entity → Prop
-
-opaque «제5조보조사업» : World → Entity → Prop
 
 opaque «지방자치단체관련총액» : World → Entity → Prop
 
@@ -708,8 +709,6 @@ opaque «간접부정교부받음» : World → Entity → Entity → Prop
 
 opaque «간접보조금관련» : World → Entity → Entity → Prop
 
-opaque «준용제19조» : World → Entity → Prop
-
 opaque «이자» : World → Entity → Entity → Prop
 
 opaque «명령» : World → Entity → Prop
@@ -781,8 +780,6 @@ opaque «법령위반» : World → Entity → Prop
 opaque «요건미비» : World → Entity → Prop
 
 opaque «사실확인» : World → Entity → Entity → Prop
-
-opaque «기간5년이내» : World → Entity → Entity → Prop
 
 opaque «통보» : World → Entity → Entity → Prop
 
@@ -1126,7 +1123,7 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙관서장 (x 는 국가재정법 제6조제2항에 따른 중앙관서의 장)
     subject := fun w (x, i, a) => («중앙관서장» w x)
     --| 조건: 제5조보조사업 (x 는 제5조에 따른 보조사업), 계상신청없음 (x 에 대해 보조금 예산 계상 신청이 없다)
-    cond := fun w (x, i, a) => ((«제5조보조사업» w i) ∧ («계상신청없음» w i))
+    cond := fun w (x, i, a) => ((«□보조사업» (.ref "L000729.A5") w i) ∧ («계상신청없음» w i))
     --| 행위: 예산요구 (사건 e 에서 행위자가 기획예산처장관에게 예산을 요구한다)
     act := fun w (x, i, a) => (∃ e : Entity, ((«예산요구» w e x) ∧ Sym.«대상» w e i)) }
 
@@ -2384,7 +2381,7 @@ def A31.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 초과액 (x 는 교부 보조금과 이자 합계가 확정액을 넘은 금액)
     cond := fun w (x, k, e0) => ((«사용» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 k ∧ («초과액» w k))
     --| 행위: 중앙관서의장 (x 는 중앙관서의 장), 사용명세서 (x 는 과목별 금액·이유를 담은 초과액 사용명세서), 사용후1개월이내 (초과액을 사용한 날부터 1개월 이내에)
-    act := fun w (x, k, e0) => (∃ e c : Entity, ((«사용명세서통보» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«중앙관서의장» w auto9) ∧ Sym.«상대방» w e auto9)) ∧ Sym.«내용» w e c ∧ («사용명세서» w c) ∧ (Sym.timely "초과액을 사용한 날부터 1개월 이내에" "L000729.A31.P4" w e0 e))) }
+    act := fun w (x, k, e0) => (∃ e c : Entity, ((«사용명세서통보» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«중앙관서의장» w auto9) ∧ Sym.«상대방» w e auto9)) ∧ Sym.«내용» w e c ∧ («사용명세서» w c) ∧ («사용후□» (.bound .le (.period { months := 1 })) w e0 e))) }
 
 --| 보조금 관리에 관한 법률 · L000729.A31.P5 · 규범 N7 (obligation)
 def A31.N7 : NormB (Entity × Entity × Entity) :=
@@ -2407,7 +2404,7 @@ def A31_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 보조사업자등 (x 는 보조사업자 또는 간접보조사업자 또는 보조금수령자 (약칭 정의)), 부정수급 (x 는 보조금의 부정 수급), 용도위반 (x 는 보조금을 다른 용도 또는 지급 목적과 다른 용도에 사용한 경우), 법령위반 (x 는 법령, 교부 결정 내용 또는 중앙관서의 장의 처분을 위반한 경우), 사실확인 (사건 a 로 사실 e 가 확인되었다 (확인된 날 기산점)), 교부취소 (x 에 대해 사유 y 로 교부 결정의 전부 또는 일부 취소를 받았다)
     cond := fun w (x, y, e, a) => ((«보조사업자등» w y) ∧ ((«부정수급» w y) ∨ («용도위반» w y) ∨ («법령위반» w y)) ∧ («사실확인» w a e) ∧ (∃ auto10 : Entity, ((«사유» w auto10) ∧ («교부취소» w y auto10))))
     --| 행위: 배제 (x 가 사업 y 의 수행 대상에서 배제된다 (사업 수행 자격 박탈)), 기간5년이내 (조치 e 의 기간은 사실 확인일부터 5년 이내이다)
-    act := fun w (x, y, e, a) => (∃ e2 : Entity, ((«배제/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ («기간5년이내» w e2 a)))
+    act := fun w (x, y, e, a) => (∃ e2 : Entity, ((«배제/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ (Quantity.span .le ({ years := 5 }) w e2 a)))
     --| 면제: -
     exempt := fun w (x, y, e, a) => False
     --| 대체 이행: 협의 (사건 e 로 x 가 기획예산처장관과 협의를 거친다), 대체곤란 (다른 보조사업자 또는 간접보조사업자로 대체하기 어려운 경우)
@@ -2423,7 +2420,7 @@ def A31_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 보조사업자등 (x 는 보조사업자 또는 간접보조사업자 또는 보조금수령자 (약칭 정의)), 부정수급 (x 는 보조금의 부정 수급), 용도위반 (x 는 보조금을 다른 용도 또는 지급 목적과 다른 용도에 사용한 경우), 요건미비 (x 는 보조금 지급 요건을 갖추지 못하고 지급받은 경우), 사실확인 (사건 a 로 사실 e 가 확인되었다 (확인된 날 기산점))
     cond := fun w (x, y, e, a) => ((«보조사업자등» w y) ∧ ((«부정수급» w y) ∨ («용도위반» w y) ∨ («요건미비» w y)) ∧ («사실확인» w a e))
     --| 행위: 제한 (x 가 y(보조금 교부·지급·수급)를 제한받는다), 기간5년이내 (조치 e 의 기간은 사실 확인일부터 5년 이내이다)
-    act := fun w (x, y, e, a) => (∃ e2 : Entity, ((«제한/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ («기간5년이내» w e2 a)))
+    act := fun w (x, y, e, a) => (∃ e2 : Entity, ((«제한/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ (Quantity.span .le ({ years := 5 }) w e2 a)))
     --| 면제: 지급제한예외 (x 는 제한 제외 급여(기초생활·장애수당·기초연금·한부모 복지급여) 또는 대통령령 정하는 경우에 해당한다)
     exempt := fun w (x, y, e, a) => («지급제한예외» w y) }
 
@@ -2437,7 +2434,7 @@ def A31_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 부정수급관여계약업체등 (x 는 보조사업 관련 계약 과정에서 부정한 방법으로 재산상 이익을 취득해 유죄판결이 확정된 자)
     cond := fun w (x, y, e, a) => ((«부정수급관여계약업체등» w y) ∧ («유죄판결확정» w y a))
     --| 행위: 배제 (x 가 사업 y 의 수행 대상에서 배제된다 (사업 수행 자격 박탈)), 기간5년이내 (조치 e 의 기간은 사실 확인일부터 5년 이내이다)
-    act := fun w (x, y, e, a) => (∃ e2 : Entity, ((«배제/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ («기간5년이내» w e2 a))) }
+    act := fun w (x, y, e, a) => (∃ e2 : Entity, ((«배제/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ (Quantity.span .le ({ years := 5 }) w e2 a))) }
 
 --| 보조금 관리에 관한 법률 · L000729.A31_2.P4 · 규범 N4 (obligation)
 def A31_2.N4 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2661,7 +2658,7 @@ def A36_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 부정수급제한대상 (x 는 제31조의2제1항 각 호에 해당하는 보조사업자 또는 간접보조사업자), 공시의무불이행 (x 는 제26조의10제1항 공시의무를 이행하지 아니하거나 거짓 공시하여 3회 이상 처분을 받은 자), 보조금수령제한대상 (x 는 제31조의2제2항 각 호에 해당하는 보조금수령자), 명단공표 (c 는 행위 e 로 공표되는 명단·위반행위·처분내용)
     cond := fun w (x, i, k) => (((«부정수급제한대상» w i) ∨ («공시의무불이행» w i) ∨ («보조금수령제한대상» w i)) ∧ («명단공표» w k i))
     --| 행위: 명단공표 (c 는 행위 e 로 공표되는 명단·위반행위·처분내용), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, k) => (∃ e c : Entity, ((«공표» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («명단공표» w c i) ∧ (∃ auto13 : Entity, ((«매년3월31일» w auto13) ∧ («기한» w e auto13))))) }
+    act := fun w (x, i, k) => (∃ e c : Entity, ((«공표» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («명단공표» w c i) ∧ (∃ auto13 : Entity, ((«매년□» (.dayOfYear 3 31) w auto13) ∧ («기한» w e auto13))))) }
 
 --| 보조금 관리에 관한 법률 · L000729.A36_2.P2 · 규범 N2 (constitutive)
 def A36_2.N2 : NormB (Entity × Entity) :=
@@ -2805,7 +2802,8 @@ def A40.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 보조금 관리에 관한 법률 · L000729.A42.P1 · 형벌 (필수, 법원)
 def A42.P1 : SanctionB :=
@@ -2815,7 +2813,8 @@ def A42.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a c e : Entity, (Sym.NormB.violatedBy A23.N1 w (x, c, e, a)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 보조금 관리에 관한 법률 · L000729.A42.P2.I1 · 형벌 (필수, 법원)
 def A42.P2.I1 : SanctionB :=
@@ -2825,7 +2824,8 @@ def A42.P2.I1 : SanctionB :=
     --| 부과 요건: 자료미보관 (x 가 관련 자료 c 를 보관기간 동안 보관하지 아니함)
     trigger := fun w x => (∃ c : Entity, («자료미보관» w x c))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 보조금 관리에 관한 법률 · L000729.A42.P2.I2 · 형벌 (필수, 법원)
 def A42.P2.I2 : SanctionB :=
@@ -2835,7 +2835,8 @@ def A42.P2.I2 : SanctionB :=
     --| 부과 요건: 정지명령위반 (x 가 제26조제1항 정지명령을 위반함)
     trigger := fun w x => («정지명령위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 보조금 관리에 관한 법률 · L000729.A42.P2.I3 · 형벌 (필수, 법원)
 def A42.P2.I3 : SanctionB :=
@@ -2845,7 +2846,8 @@ def A42.P2.I3 : SanctionB :=
     --| 부과 요건: 거짓보고 (x 가 제27조 또는 제36조제1항에 따른 보고를 거짓으로 함)
     trigger := fun w x => («거짓보고» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 보조금 관리에 관한 법률 · L000729.A39_4 · 간주 «공무원»
 def A39_4 : Deeming :=

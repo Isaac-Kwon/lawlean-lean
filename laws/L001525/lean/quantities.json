@@ -1,0 +1,131 @@
+{
+ "counts": {
+  "ref_unresolved": 2,
+  "typed": 5,
+  "typed_denotes": 3,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "timely",
+   "name": "기간6개월이내",
+   "owner": "A11_2.N3",
+   "src": "L001525.A11_2.P3",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일이상",
+   "owner": "A11_3.N2",
+   "src": "L001525.A11_3.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일이내",
+   "owner": "A11_3.N7",
+   "src": "L001525.A11_3.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "14일이내",
+   "owner": "A11_3.N8",
+   "src": "L001525.A11_3.P7",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "행정기본법36조적용",
+   "owner": "A11_3.N9",
+   "ref": {
+    "art": 36
+   },
+   "src": "L001525.A11_3.P8",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제18조신고",
+   "owner": "A16.N1",
+   "src": "L001525.A16",
+   "status": "typed",
+   "stem": "□신고",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001525.A18"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "금융실명법제4조",
+   "owner": "A26.N1",
+   "ref": {
+    "art": 4,
+    "law_unresolved": true
+   },
+   "src": "L001525.A26",
+   "status": "ref_unresolved"
+  }
+ ]
+}

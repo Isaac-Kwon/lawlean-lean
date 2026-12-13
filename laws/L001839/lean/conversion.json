@@ -1,24 +1,48 @@
 {
  "entries": [
   {
-   "ident": "T15il",
-   "term": "<<15일>>"
-  },
-  {
    "ident": "T2018nyeonijeongeonseol",
    "term": "<<2018년이전건설>>"
   },
   {
-   "ident": "T5nyeongyeonggwa",
-   "term": "<<5년경과>>"
+   "ident": "QGyeonggwa",
+   "term": "<<□경과>>"
   },
   {
-   "ident": "T60il",
-   "term": "<<60일>>"
+   "ident": "QGukgajijachetoji",
+   "term": "<<□국가지자체토지>>"
   },
   {
-   "ident": "T7iljeonkkaji",
-   "term": "<<7일전까지>>"
+   "ident": "QGigwan",
+   "term": "<<□기관>>"
+  },
+  {
+   "ident": "QButeoQKkajihaedang",
+   "term": "<<□부터□까지해당>>"
+  },
+  {
+   "ident": "QBiyongbudam",
+   "term": "<<□비용부담>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJeonkkaji",
+   "term": "<<□전까지>>"
+  },
+  {
+   "ident": "QPandan",
+   "term": "<<□판단>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHaedangja",
+   "term": "<<□해당자>>"
   },
   {
    "ident": "Gagyeokgijunnapbubangbeop",
@@ -673,12 +697,12 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan5nyeonisang",
-   "term": "<<기간5년이상>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
-   "ident": "Gigansanghan50nyeoninae",
-   "term": "<<기간상한50년이내>>"
+   "ident": "GigansanghanQ",
+   "term": "<<기간상한□>>"
   },
   {
    "ident": "Gigwan",
@@ -761,8 +785,8 @@
    "term": "<<기초조사결과고시/1>>"
   },
   {
-   "ident": "Gichojosagigan5nyeon",
-   "term": "<<기초조사기간5년>>"
+   "ident": "GichojosagiganQ",
+   "term": "<<기초조사기간□>>"
   },
   {
    "ident": "Gichojosadaesang",
@@ -1161,8 +1185,8 @@
    "term": "<<면적범위>>"
   },
   {
-   "ident": "Myeonjeokbiyul100bunui30",
-   "term": "<<면적비율100분의30>>"
+   "ident": "MyeonjeokbiyulQ",
+   "term": "<<면적비율□>>"
   },
   {
    "ident": "Myeonje",
@@ -2381,8 +2405,8 @@
    "term": "<<완료신고전>>"
   },
   {
-   "ident": "Wanryosingohu5nyeon1",
-   "term": "<<완료신고후5년/1>>"
+   "ident": "WanryosingohuQ",
+   "term": "<<완료신고후□>>"
   },
   {
    "ident": "Wanhwagyehoek",
@@ -2537,8 +2561,8 @@
    "term": "<<위반>>"
   },
   {
-   "ident": "Wiban38jo9hang",
-   "term": "<<위반38조9항>>"
+   "ident": "WibanQ",
+   "term": "<<위반□>>"
   },
   {
    "ident": "Wibanjogeon",
@@ -3213,46 +3237,6 @@
    "term": "<<정함/3>>"
   },
   {
-   "ident": "Je16josaeopsihaengja",
-   "term": "<<제16조사업시행자>>"
-  },
-  {
-   "ident": "Je16joje1hangje1hogigwan",
-   "term": "<<제16조제1항제1호기관>>"
-  },
-  {
-   "ident": "Je16joje1hanghaedangja",
-   "term": "<<제16조제1항해당자>>"
-  },
-  {
-   "ident": "Je1hangje2hobuteoje8hokkajihaedang",
-   "term": "<<제1항제2호부터제8호까지해당>>"
-  },
-  {
-   "ident": "Je1hangjunyongdaesang",
-   "term": "<<제1항준용대상>>"
-  },
-  {
-   "ident": "Je28jobiyongbudam",
-   "term": "<<제28조비용부담>>"
-  },
-  {
-   "ident": "Je39joui2haedang",
-   "term": "<<제39조의2해당>>"
-  },
-  {
-   "ident": "Je46joui6gukgajijachetoji",
-   "term": "<<제46조의6국가지자체토지>>"
-  },
-  {
-   "ident": "Je48jopandan",
-   "term": "<<제48조판단>>"
-  },
-  {
-   "ident": "Je5joje3hang",
-   "term": "<<제5조제3항>>"
-  },
-  {
    "ident": "Jeroeneojigeonchukmulinjeung",
    "term": "<<제로에너지건축물인증>>"
   },
@@ -3411,10 +3395,6 @@
   {
    "ident": "Jutaekbeopgyujeong",
    "term": "<<주택법규정>>"
-  },
-  {
-   "ident": "Jutaekbeopje54jojeokyong",
-   "term": "<<주택법제54조적용>>"
   },
   {
    "ident": "Jungong",
@@ -4113,8 +4093,8 @@
    "term": "<<필요함>>"
   },
   {
-   "ident": "Hahan1peosenteumaeipga",
-   "term": "<<하한1퍼센트매입가>>"
+   "ident": "HahanQMaeipga",
+   "term": "<<하한□매입가>>"
   },
   {
    "ident": "Hakgyobeopin",

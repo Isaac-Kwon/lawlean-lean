@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009642
 open Lawlean Lawlean.Sym
 
-opaque «10일» : World → Entity → Prop
-opaque «120일이전» : World → Entity → Prop
-opaque «60일» : World → Entity → Prop
-opaque «90일이상» : World → Entity → Prop
 opaque «검토» : World → Entity → Prop
 opaque «과태료» : World → Entity → Prop
 opaque «기본계획» : World → Entity → Prop
@@ -43,6 +39,11 @@ opaque «허가없이남극활동자» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 opaque «확인결과통보/1» : World → Entity → Prop
+
+opaque «□승인» : Quantity.Value → World → Entity → Prop
+opaque «□이전» : Quantity.Value → World → Entity → Prop
+
+opaque «제3호포괄제출» : World → Entity → Prop
 
 opaque «남극조약당사국» : World → Entity → Prop
 
@@ -175,8 +176,6 @@ opaque «반영» : World → Entity → Prop
 opaque «의견제시» : World → Entity → Prop
 
 opaque «작성» : World → Entity → Prop
-
-opaque «제3호포괄제출» : World → Entity → Prop
 
 opaque «허가대상남극활동» : World → Entity → Prop
 
@@ -320,8 +319,6 @@ opaque «승인대상행위» : World → Entity → Entity → Prop
 
 opaque «승인요청사건» : World → Entity → Entity → Prop
 
-opaque «제1항승인» : World → Entity → Prop
-
 opaque «고시» : World → Entity → Entity → Prop
 
 opaque «지정» : World → Entity → Entity → Prop
@@ -429,8 +426,6 @@ opaque «통보» : World → Entity → Entity → Prop
 opaque «남극활동결과» : World → Entity → Prop
 
 opaque «남극활동종료» : World → Entity → Entity → Prop
-
-opaque «남극활동기간1년이상» : World → Entity → Prop
 
 opaque «폐기물관리계획이행결과» : World → Entity → Prop
 
@@ -656,7 +651,7 @@ def A7.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 포괄적환경영향평가서 (x 는 사소하거나 일시적인 것을 넘는 심각한 영향이 예상되는 남극활동의 포괄적환경영향평가서), 제출 (사건 e 는 신청서를 외교부장관에게 제출하는 행위), 제3호포괄제출 (x 는 제1항제3호의 포괄적환경영향평가서가 제출된 때)
     cond := fun w (x, d, e) => ((«포괄적환경영향평가서» w d) ∧ («제출/1» w d) ∧ («제3호포괄제출» w d))
     --| 행위: 공개 (x 는 일반에 대한 공개 행위)
-    act := fun w (x, d, e) => (∃ e : Entity, ((«공개» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («90일이상» w e))) }
+    act := fun w (x, d, e) => (∃ e : Entity, ((«공개» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (Quantity.denotes w e (.bound .ge (.period { days := 90 }))))) }
 
 --| 남극활동 및 환경보호에 관한 법률 · L009642.A7.P3 · 규범 N4 (obligation)
 --| 남극조약협의당사국회의 개최 120일 이전 기한은 시간 관계로 표시; 각각 송부는 상대방 두 개로 분리
@@ -668,7 +663,7 @@ def A7.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 포괄적환경영향평가서 (x 는 사소하거나 일시적인 것을 넘는 심각한 영향이 예상되는 남극활동의 포괄적환경영향평가서), 제출 (사건 e 는 신청서를 외교부장관에게 제출하는 행위), 제3호포괄제출 (x 는 제1항제3호의 포괄적환경영향평가서가 제출된 때)
     cond := fun w (x, d, e) => ((«포괄적환경영향평가서» w d) ∧ («제출/1» w d) ∧ («제3호포괄제출» w d))
     --| 행위: 송부 (x 는 남극조약협의당사국 및 환경보호위원회에 대한 송부 행위), 남극조약협의당사국 (x 는 남극조약협의당사국), 환경보호위원회 (x 는 환경보호위원회)
-    act := fun w (x, d, e) => (∃ e : Entity, ((«송부» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ auto2 : Entity, ((«남극조약협의당사국» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ (∃ auto3 : Entity, ((«환경보호위원회» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ («120일이전» w e))) }
+    act := fun w (x, d, e) => (∃ e : Entity, ((«송부» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ auto2 : Entity, ((«남극조약협의당사국» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ (∃ auto3 : Entity, ((«환경보호위원회» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ («□이전» (.period { days := 120 }) w e))) }
 
 --| 남극활동 및 환경보호에 관한 법률 · L009642.A7.P4 · 규범 N5 (permission)
 --| 행위자 허가신청인은 외교부장관이 지시하는 수단 관계; 원문 '하도록'은 지시 권한
@@ -882,7 +877,7 @@ def A13.N2 : NormB (Entity × Entity) :=
     --| 주체: 외교부장관 (외교부장관)
     subject := fun w (x, e) => («외교부장관» w x)
     --| 조건: 제1항승인 (x 는 제1항에 따른 승인)
-    cond := fun w (x, e) => («제1항승인» w e)
+    cond := fun w (x, e) => («□승인» (.ref "L009642.A13.P1") w e)
     --| 행위: 협의 (e 는 외교부장관이 기후에너지환경부장관 및 해양수산부장관과 하는 협의 사건), 기후에너지환경부장관 (기후에너지환경부장관), 해양수산부장관 (해양수산부장관)
     act := fun w (x, e) => (∃ g : Entity, ((«협의» w g e) ∧ Sym.«행위자» w g x ∧ (∃ auto13 : Entity, ((«기후에너지환경부장관» w auto13) ∧ Sym.«상대방» w g auto13)) ∧ (∃ auto14 : Entity, ((«해양수산부장관» w auto14) ∧ Sym.«상대방» w g auto14)))) }
 
@@ -894,7 +889,7 @@ def A13.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 외교부장관 (외교부장관)
     subject := fun w (x, e, s) => («외교부장관» w x)
     --| 조건: 제1항승인 (x 는 제1항에 따른 승인)
-    cond := fun w (x, e, s) => («제1항승인» w e)
+    cond := fun w (x, e, s) => («□승인» (.ref "L009642.A13.P1") w e)
     --| 행위: 발급 (e 는 승인서 x 를 발급하는 사건), 승인서 (x 는 승인된 행위·기간·장소 등을 명시한 승인서)
     act := fun w (x, e, s) => (∃ d : Entity, ((«발급» w d s) ∧ Sym.«행위자» w d x ∧ («승인서» w s) ∧ Sym.«내용» w s e)) }
 
@@ -1230,7 +1225,7 @@ def A20.N3 : NormB (Entity × Entity) :=
     --| 조건: 시정명령 (x 는 외교부장관이 명한 시정명령)
     cond := fun w (x, i) => ((«시정명령» w i) ∧ Sym.«대상» w i x)
     --| 행위: 기한내 (사건 e 가 기준 시점으로부터 기간 c 이내에 이루어짐)
-    act := fun w (x, i) => (∃ e : Entity, ((«조치» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto24 : Entity, ((«60일» w auto24) ∧ (Sym.timely "이내에" "L009642.A20" w e auto24))))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«조치» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.period { days := 60 })) ∧ (Sym.timely "이내에" "L009642.A20" w e auto24))))) }
 
 --| 남극활동 및 환경보호에 관한 법률 · L009642.A20.P2 · 규범 N4 (obligation)
 --| 조치를 완료한 날부터 10일 이내 외교부장관에게 보고
@@ -1242,7 +1237,7 @@ def A20.N4 : NormB (Entity × Entity) :=
     --| 조건: 조치완료 (x 는 시정명령에 따른 조치를 완료한 상태)
     cond := fun w (x, e) => ((«조치완료» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 보고 (e 는 결과 c 를 보고하는 사건), 외교부장관 (외교부장관), 조치내용 (x 는 시정명령에 따른 조치의 내용), 기한내 (사건 e 가 기준 시점으로부터 기간 c 이내에 이루어짐)
-    act := fun w (x, e) => (∃ c : Entity, ((«보고/1» w c) ∧ Sym.«행위자» w c x ∧ (∃ auto25 : Entity, ((«외교부장관» w auto25) ∧ Sym.«상대방» w c auto25)) ∧ (∃ auto26 : Entity, ((«조치내용» w auto26) ∧ Sym.«내용» w c auto26)) ∧ (∃ auto27 : Entity, ((«10일» w auto27) ∧ (Sym.timely "이내에" "L009642.A20" w c auto27))))) }
+    act := fun w (x, e) => (∃ c : Entity, ((«보고/1» w c) ∧ Sym.«행위자» w c x ∧ (∃ auto25 : Entity, ((«외교부장관» w auto25) ∧ Sym.«상대방» w c auto25)) ∧ (∃ auto26 : Entity, ((«조치내용» w auto26) ∧ Sym.«내용» w c auto26)) ∧ (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.period { days := 10 })) ∧ (Sym.timely "이내에" "L009642.A20" w c auto27))))) }
 
 --| 남극활동 및 환경보호에 관한 법률 · L009642.A21.P1 · 규범 N1 (obligation)
 --| 5년마다 다음 각 호의 사항 포함
@@ -1396,7 +1391,8 @@ def A24.I1 : SanctionB :=
     --| 부과 요건: 남극활동 (x 가 행위 a 로서 남극활동을 한다), 활동함 (x 가 사건 e 에서 남극활동을 함), 허가받음 (x 가 제4조에 따라 활동 i 의 허가를 받음), 변경허가받음 (x 가 사건 e 에서 허가사항 변경허가를 받음)
     trigger := fun w x => (∃ e : Entity, ((«남극활동/1» w x) ∧ («활동함» w e x) ∧ ¬ (∃ e2 : Entity, («허가받음» w e2 x)) ∧ ¬ (∃ e3 : Entity, («변경허가받음» w e3 x))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 남극활동 및 환경보호에 관한 법률 · L009642.A24.I2 · 형벌 (필수, 법원)
 def A24.I2 : SanctionB :=
@@ -1406,7 +1402,8 @@ def A24.I2 : SanctionB :=
     --| 부과 요건: 부정수단 (x 가 사건 e 에서 거짓이나 부정한 방법을 씀), 허가받음 (x 가 제4조에 따라 활동 i 의 허가를 받음), 변경허가받음 (x 가 사건 e 에서 허가사항 변경허가를 받음)
     trigger := fun w x => (∃ e : Entity, ((«부정수단» w e x) ∧ ((«허가받음» w e x) ∨ («변경허가받음» w e x))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 남극활동 및 환경보호에 관한 법률 · L009642.A25 · 벌금 (필수, 법원)
 def A25.P1 : SanctionB :=

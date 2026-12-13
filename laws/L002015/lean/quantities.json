@@ -1,0 +1,297 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ordinal": 8,
+  "typed": 11,
+  "typed_denotes": 5,
+  "typed_generic": 6
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A37.P1",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L002015.A37.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "만5세미만어린이",
+   "owner": "def:안전용기포장",
+   "src": "L002015.A2.I4",
+   "status": "typed",
+   "stem": "□어린이",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "1차포장",
+   "owner": "def:2차포장",
+   "src": "L002015.A2.I7",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "만5세미만어린이",
+   "owner": "A2.N4",
+   "src": "L002015.A2.I4",
+   "status": "typed",
+   "stem": "□어린이",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "1차포장",
+   "owner": "A2.N6",
+   "src": "L002015.A2.I6",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "2차포장",
+   "owner": "A2.N7",
+   "src": "L002015.A2.I7",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "1차포장",
+   "owner": "A2.N7",
+   "src": "L002015.A2.I7",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1호",
+   "owner": "A3_3.N1",
+   "src": "L002015.A3_3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002015.A3_3.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제3호",
+   "owner": "A3_3.N1",
+   "src": "L002015.A3_3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002015.A3_3.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "자격취소후3년미경과",
+   "owner": "A3_5.N1",
+   "src": "L002015.A3_5",
+   "status": "typed",
+   "stem": "자격취소후□미경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제3조의5",
+   "owner": "A3_8.N1",
+   "src": "L002015.A3_8",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002015.A3_5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제3조의6",
+   "owner": "A3_8.N1",
+   "src": "L002015.A3_8",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002015.A3_6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "1차포장",
+   "owner": "A10.N11",
+   "src": "L002015.A10.P2.I1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "1차포장",
+   "owner": "A10.N12",
+   "src": "L002015.A10.P2.I2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "1차포장",
+   "owner": "A10.N13",
+   "src": "L002015.A10.P2.I3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "1차포장",
+   "owner": "A10.N14",
+   "src": "L002015.A10.P2.I4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제15조해당가능",
+   "owner": "A28_3.N1",
+   "src": "L002015.A28_3.P1",
+   "status": "typed",
+   "stem": "□해당가능",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002015.A15"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제15조해당확인",
+   "owner": "A28_3.N2",
+   "src": "L002015.A28_3.P2",
+   "status": "typed",
+   "stem": "□해당확인",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002015.A15"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제4조",
+   "owner": "A30.N1",
+   "src": "L002015.A30",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002015.A4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항단서수수료정하는경우",
+   "owner": "A32.N2",
+   "src": "L002015.A32.P2",
+   "status": "typed",
+   "stem": "□단서수수료정하는경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002015.A32.P1"
+    }
+   ]
+  }
+ ]
+}

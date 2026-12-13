@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010916
 open Lawlean Lawlean.Sym
 
-opaque T3iljeon : World → Entity → Prop
 opaque Ganggu1 : World → Entity → Prop
 opaque Geomto1 : World → Entity → Prop
 opaque Geomtogwanryeon : World → Entity → Prop
@@ -69,6 +68,9 @@ opaque Hyeopui1 : World → Entity → Prop
 opaque Hyeopuiyocheong : World → Entity → Prop
 opaque Hwalyong : World → Entity → Entity → Prop
 opaque Hwalyongganeungyeobu1 : World → Entity → Prop
+
+opaque QGisulgijunjejeong : Quantity.Value → World → Entity → Prop
+opaque QJeon : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Entity → Prop
 
@@ -295,8 +297,6 @@ opaque Gisulgijunjejeong : World → Entity → Entity → Prop
 opaque Daetongryeongryeongjeongham : World → Entity → Prop
 def Daetongryeongryeongjeongham.delegated : Delegated Unit :=
   { src := "L010916.A21.P3", instrument := "대통령령", what := "관리기관의 범위 및 기술기준 정함의 방법(바에 따라)" }
-
-opaque Je3hanggisulgijunjejeong : World → Entity → Prop
 
 opaque Sajeonhyeopui : World → Entity → Entity → Prop
 
@@ -921,7 +921,7 @@ def A8.N3 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y, e0) => ((Gwanrigigwan w x) ∧ (Hyeopuiyocheongbateum w x e0))
     cond := fun w (x, y, e0) => (OT.evaluative "특별한 사유가 없는 한" "L010916.A8.P2" w x)
-    act := fun w (x, y, e0) => (∃ e : Entity, ((Uigyeonjesi1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ (Sym.timely "30일 이내" "L010916.A8.P2" w e0 e))) }
+    act := fun w (x, y, e0) => (∃ e : Entity, ((Uigyeonjesi1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ (Quantity.span .le ({ days := 30 }) w e0 e))) }
 
 def A9.N1 : NormB (Entity × Entity) :=
   { src := "L010916.A9.P1.I1"
@@ -1091,7 +1091,7 @@ def A21.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L010916.A21.P4"
     kind := .obligation
     subject := fun w (x, t, y) => (Gwanrigigwanjang w x)
-    cond := fun w (x, t, y) => (Je3hanggisulgijunjejeong w x)
+    cond := fun w (x, t, y) => (QGisulgijunjejeong (.ref "L010916.A21.P3") w x)
     act := fun w (x, t, y) => (∃ e : Entity, ((Sajeonhyeopui1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Object w e y ∧ (Guktogyotongbujanggwan w y))) }
 
 def A22.N1 : NormB (Entity × Entity × Entity) :=
@@ -1434,7 +1434,7 @@ def A35_5.N2 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, i, k, a) => (Gwanrigigwanjang w x)
     cond := fun w (x, i, k, a) => (∃ e : Entity, ((Josahageham w e i) ∧ Sym.Actor w e x))
-    act := fun w (x, i, k, a) => (∃ y : Entity, (∃ e c : Entity, ((Gyehoekalrim2 w e c) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e c ∧ (∃ auto16 : Entity, ((T3iljeon w auto16) ∧ (Gihan w e auto16))))))
+    act := fun w (x, i, k, a) => (∃ y : Entity, (∃ e c : Entity, ((Gyehoekalrim2 w e c) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e c ∧ (∃ auto16 : Entity, ((QJeon (.period { days := 3 }) w auto16) ∧ (Gihan w e auto16))))))
     exempt := fun w (x, i, k, a) => (∃ e : Entity, (OT.evaluative "긴급한 경우나 사전에 조사 계획이 알려지면 조사 목적을 달성할 수 없다고 인정하는 경우" "L010916.A35_5.P2" w e)) }
 
 def A35_5.N3 : NormB (Entity × Entity × Entity) :=

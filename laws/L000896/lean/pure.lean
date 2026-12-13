@@ -24,12 +24,14 @@ opaque Isa1 : World → Entity → Prop
 opaque Isahoe1 : World → Entity → Prop
 opaque Jamun1 : World → Entity → Prop
 opaque Jaesangibu1 : World → Entity → Prop
-opaque Je1jomokjeok : World → Entity → Prop
 opaque Jegongyocheong1 : World → Entity → Prop
 opaque Junsu1 : World → Entity → Prop
 opaque Jikmu : World → Entity → Prop
 opaque Hoegye : World → Entity → Prop
 opaque Hoewon1 : World → Entity → Prop
+
+opaque QMokjeok : Quantity.Value → World → Entity → Prop
+opaque SijakjeonQ : Quantity.Value → World → Entity → Entity → Prop
 
 opaque Beopin : World → Entity → Prop
 
@@ -550,7 +552,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000896.A11"
     kind := .permission
     subject := fun w (x, e, y) => (Hyeopuihoe w x)
-    cond := fun w (x, e, y) => ((∃ auto6 : Entity, ((Je1jomokjeok w auto6) ∧ (Mokjeokdalseong w x auto6))) ∧ (OT.evaluative "특히 필요한 경우" "L000896.A11" w e))
+    cond := fun w (x, e, y) => ((∃ auto6 : Entity, ((QMokjeok (.ref "L000896.A1") w auto6) ∧ (Mokjeokdalseong w x auto6))) ∧ (OT.evaluative "특히 필요한 경우" "L000896.A11" w e))
     act := fun w (x, e, y) => (∃ e c : Entity, ((Yocheong w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e c ∧ (Gyojikwonpagyeon w c y))) }
 
 def A12.N1 : NormB (Entity × Entity × Entity) :=
@@ -586,7 +588,7 @@ def A14.N1 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, i, c, e) => (Hyeopuihoe w x)
     cond := fun w (x, i, c, e) => ((Hoegyeyeondo w i) ∧ (Saeopgyehoekseo w c) ∧ (Yesanseo w c))
-    act := fun w (x, i, c, e) => (∃ y : Entity, (∃ e : Entity, ((Jechul w e c) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e c ∧ (Gyoyukbujanggwan w y) ∧ (Sym.timely "시작되기 20일 전에" "L000896.A14" w e i)))) }
+    act := fun w (x, i, c, e) => (∃ y : Entity, (∃ e : Entity, ((Jechul w e c) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e c ∧ (Gyoyukbujanggwan w y) ∧ (SijakjeonQ (.period { days := 20 }) w e i)))) }
 
 def A15.N1 : NormB (Entity × Entity × Entity × Entity × Entity × Entity × Entity) :=
   { src := "L000896.A15"

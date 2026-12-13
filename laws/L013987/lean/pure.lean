@@ -8,8 +8,6 @@ namespace Lawlean.Sym.L013987
 open Lawlean Lawlean.Sym
 
 opaque T1cha : World → Entity → Prop
-opaque T2nyeon : World → Entity → Prop
-opaque T3nyeon : World → Entity → Prop
 opaque Gamsa1 : World → Entity → Prop
 opaque Gaeui : World → Entity → Entity → Prop
 opaque Gonggobangbeopsahang1 : World → Entity → Prop
@@ -567,7 +565,7 @@ def A6.N5 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w x => True
     cond := fun w x => ((Wonjang w x) ∨ ((Isa1 w x) ∧ ¬ (Dangyeonjikisa w x)))
-    act := fun w x => (∃ auto1 : Entity, ((T3nyeon w auto1) ∧ (Imgi w x auto1))) }
+    act := fun w x => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 3 })) ∧ (Imgi w x auto1))) }
 
 def A6.N6 : NormB (Entity) :=
   { src := "L013987.A6.P4"
@@ -581,7 +579,7 @@ def A6.N7 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w x => True
     cond := fun w x => (Gamsa1 w x)
-    act := fun w x => (∃ auto3 : Entity, ((T2nyeon w auto3) ∧ (Imgi w x auto3))) }
+    act := fun w x => (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 2 })) ∧ (Imgi w x auto3))) }
 
 def A6.N8 : NormB (Entity) :=
   { src := "L013987.A6.P5"
@@ -878,7 +876,8 @@ def A26.S1 : SanctionB :=
     subject := fun w x => (∃ b : Entity, ((Imjikwon w b) ∧ Sym.Object w b x))
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A23.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A25 : Deeming :=
   { src := "L013987.A25"

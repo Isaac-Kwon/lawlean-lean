@@ -638,8 +638,6 @@ opaque «거짓부정허가» : World → Entity → Entity → Prop
 
 opaque «요건미충족» : World → Entity → Entity → Prop
 
-opaque «시정명령2회위반» : World → Entity → Entity → Prop
-
 opaque «업무정지처분받음» : World → Entity → Entity → Prop
 
 opaque «정지기간영업» : World → Entity → Entity → Prop

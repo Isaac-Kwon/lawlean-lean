@@ -1,0 +1,104 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_denotes": 1,
+  "typed_generic": 2,
+  "unparsed": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "코로나19예방접종",
+   "owner": "def:예방접종이상반응",
+   "reason": "digits not understood: '19'",
+   "src": "L014872",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "코로나19예방접종",
+   "owner": "A2.N1",
+   "reason": "digits not understood: '19'",
+   "src": "L014872.A2.I1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "코로나19예방접종",
+   "owner": "A2.N2",
+   "reason": "digits not understood: '19'",
+   "src": "L014872.A2.I2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "코로나19예방접종후피해자",
+   "owner": "A3.N1",
+   "reason": "digits not understood: '19'",
+   "src": "L014872.A3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "90일",
+   "owner": "A14.N1",
+   "src": "L014872.A14.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 90,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역3년이하",
+   "owner": "A19.P1",
+   "src": "L014872",
+   "status": "typed",
+   "stem": "징역□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "벌금3천만원이하",
+   "owner": "A19.P1",
+   "src": "L014872",
+   "status": "typed",
+   "stem": "벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 30000000
+     }
+    }
+   ]
+  }
+ ]
+}

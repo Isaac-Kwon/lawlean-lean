@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000360
 open Lawlean Lawlean.Sym
 
-opaque T15myeongiha : World → Entity → Prop
 opaque Gaideurainmaryeon3 : World → Entity → Entity → Entity → Prop
 opaque Gyeolgwatongji1 : World → Entity → Prop
 opaque Goryeo2 : World → Entity → Entity → Prop
@@ -89,6 +88,8 @@ opaque Hongbojeonsigaechoe : World → Entity → Prop
 opaque Hwansu1 : World → Entity → Prop
 opaque Hwansu4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Hyoyulchujinpilyo : World → Entity → Prop
+
+opaque Je2hoje3hosaeopsilsi : World → Entity → Prop
 
 opaque Teukbyeolgyujeong : World → Entity → Prop
 
@@ -315,8 +316,6 @@ opaque Anjeonseolbiseolchijiwon : World → Entity → Prop
 opaque Jibangjachidanchejang : World → Entity → Prop
 
 opaque Jibangjachidanchejangisaeopsilsi : World → Entity → Prop
-
-opaque Je2hoje3hosaeopsilsi : World → Entity → Prop
 
 opaque Useonjiwon : World → Entity → Entity → Prop
 
@@ -1001,7 +1000,7 @@ def A12_4.N2 : NormB (Entity) :=
     kind := .declaration
     subject := fun w x => (Simuiwiwonhoe w x)
     cond := fun w x => True
-    act := fun w x => (∃ n : Entity, ((Wiwon w n x) ∧ (T15myeongiha w n))) }
+    act := fun w x => (∃ n : Entity, ((Wiwon w n x) ∧ (Quantity.denotes w n (.bound .le (.count 15 "명"))))) }
 
 def A12_4.N3 : NormB (Entity × Entity) :=
   { src := "L000360.A12_4.P2"

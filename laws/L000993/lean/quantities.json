@@ -1,0 +1,65 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "시속25이상전동기정지",
+   "owner": "def:전기자전거",
+   "reason": "digits not understood: '25'",
+   "src": "L000993.A2.I1_2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "전체중량30미만",
+   "owner": "def:전기자전거",
+   "reason": "digits not understood: '30'",
+   "src": "L000993.A2.I1_2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항사항",
+   "owner": "A14.N2",
+   "src": "L000993.A14.P2",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000993.A14.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "13세미만어린이",
+   "owner": "A22_2.N1",
+   "src": "L000993.A22_2",
+   "status": "typed",
+   "stem": "□어린이",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 13
+     }
+    }
+   ]
+  }
+ ]
+}

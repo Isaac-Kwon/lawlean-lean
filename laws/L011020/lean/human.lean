@@ -28,7 +28,6 @@ opaque «자료제출요구/1» : World → Entity → Prop
 opaque «재결신청/1» : World → Entity → Prop
 opaque «재산» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제27조해당/1» : World → Entity → Prop
 opaque «조성/1» : World → Entity → Prop
 opaque «조치» : World → Entity → Prop
 opaque «주민» : World → Entity → Entity → Prop
@@ -42,6 +41,9 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의불능/1» : World → Entity → Prop
 opaque «협의성립/1» : World → Entity → Prop
 opaque «협의요청/1» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «개발» : World → Entity → Entity → Prop
 
@@ -210,8 +212,6 @@ opaque «손실» : World → Entity → Prop
 opaque «손실보상» : World → Entity → Entity → Prop
 
 opaque «손실자» : World → Entity → Entity → Prop
-
-opaque «제13조행위» : World → Entity → Entity → Prop
 
 opaque «협의성립» : World → Entity → Entity → Prop
 
@@ -479,8 +479,6 @@ opaque «청문실시» : World → Entity → Entity → Prop
 opaque «취소처분» : World → Entity → Entity → Prop
 
 opaque «처분예정» : World → Entity → Entity → Prop
-
-opaque «제27조해당» : World → Entity → Entity → Prop
 
 opaque «청문» : World → Entity → Prop
 
@@ -881,7 +879,7 @@ def A14.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업시행자 (x 는 사업시행자)
     subject := fun w (x, i, y) => («사업시행자» w x)
     --| 조건: 손실 (x 는 제13조에 따른 행위로 인하여 입은 손실), 제13조행위 (y 가 제13조에 따른 행위를 하여 손실 i 를 발생시킴)
-    cond := fun w (x, i, y) => ((«손실» w i) ∧ («제13조행위» w y i))
+    cond := fun w (x, i, y) => ((«손실» w i) ∧ («□행위» (.ref "L011020.A13") w y i))
     --| 행위: 손실보상 (c 는 사업시행자 x 가 손실 l 을 보상하는 행위)
     act := fun w (x, i, y) => (∃ c : Entity, ((«손실보상/1» w c) ∧ Sym.«행위자» w c x ∧ Sym.«대상» w c i)) }
 
@@ -1268,7 +1266,7 @@ def A28.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, a, e) => («농림축산식품부장관» w x)
     --| 조건: 취소처분 (x 가 대상 허가 또는 승인을 취소하는 행정처분을 한다 (사건 a)), 제27조해당 (처분 a 의 사유가 제27조제1항 각 호 중 하나에 해당한다), 처분예정 (x 가 처분 a 를 하려는 상태 (의사))
-    cond := fun w (x, a, e) => (∃ a : Entity, ((«취소처분» w a x) ∧ («제27조해당/1» w a) ∧ («처분예정» w x a)))
+    cond := fun w (x, a, e) => (∃ a : Entity, ((«취소처분» w a x) ∧ («□해당» (.ref "L011020.A27") w a) ∧ («처분예정» w x a)))
     --| 행위: 청문 (c 는 행정절차법 제2조제5호의 청문 절차), 행정절차법적용 (절차 e 가 행정절차법에 따라 진행됨), 청문실시 (x 가 사건 e 로 청문을 실시한다)
     act := fun w (x, a, e) => (∃ c : Entity, ((«청문» w c) ∧ («행정절차법적용» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («청문실시» w e c))) }
 
@@ -1294,7 +1292,8 @@ def A30.I1 : SanctionB :=
     --| 부과 요건: 부정방법 (사건 e 는 x 가 거짓이나 그 밖의 부정한 방법으로 한 행위), 사업계획승인 (e 는 개체 y 의 사업계획을 승인 또는 변경승인하는 사건이다)
     trigger := fun w x => (∃ e : Entity, ((«부정방법» w e x) ∧ Sym.«행위자» w e x ∧ («사업계획승인/1» w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 농업생산기반시설 및 주변지역 활용에 관한 특별법 · L011020.A30.I3 · 형벌 (필수, 법원)
 def A30.I3 : SanctionB :=
@@ -1304,7 +1303,8 @@ def A30.I3 : SanctionB :=
     --| 부과 요건: 부정방법 (사건 e 는 x 가 거짓이나 그 밖의 부정한 방법으로 한 행위), 실시계획승인 (사건 e 로 승인된 실시계획 k)
     trigger := fun w x => (∃ e : Entity, ((«부정방법» w e x) ∧ Sym.«행위자» w e x ∧ («실시계획승인/1» w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 농업생산기반시설 및 주변지역 활용에 관한 특별법 · L011020.A30.I4 · 형벌 (필수, 법원)
 def A30.I4 : SanctionB :=
@@ -1314,7 +1314,8 @@ def A30.I4 : SanctionB :=
     --| 부과 요건: 사업시행 (x 가 사업 i 를 시행함), 실시계획승인 (사건 e 로 승인된 실시계획 k)
     trigger := fun w x => (∃ e : Entity, ((«사업시행» w e x) ∧ Sym.«행위자» w e x ∧ ¬ («실시계획승인/1» w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 농업생산기반시설 및 주변지역 활용에 관한 특별법 · L011020.A15.P1 · 간주 «인허가등 고시»
 def A15.P1.deem : Deeming :=

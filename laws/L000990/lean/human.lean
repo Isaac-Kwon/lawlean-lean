@@ -13,6 +13,8 @@ opaque «설치/3» : World → Entity → Entity → Entity → Prop
 opaque «학위» : World → Entity → Prop
 opaque «학위수여/1» : World → Entity → Prop
 
+opaque «복무기간□» : Quantity.Value → World → Entity → Prop
+
 opaque «장소» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
@@ -38,8 +40,6 @@ opaque «심신단련» : World → Entity → Entity → Prop
 opaque «연구발전교육» : World → Entity → Entity → Prop
 
 opaque «전문인력양성» : World → Entity → Entity → Prop
-
-opaque «고등교육법31조» : World → Entity → Prop
 
 opaque «입학가능» : World → Entity → Prop
 
@@ -125,8 +125,6 @@ opaque «경찰공무원임용» : World → Entity → Prop
 
 opaque «의무복무기간» : World → Entity → Entity → Prop
 
-opaque «복무기간6년» : World → Entity → Prop
-
 opaque «복무이행» : World → Entity → Entity → Prop
 
 opaque «파면해임» : World → Entity → Prop
@@ -164,8 +162,6 @@ def «고시방법위임».delegated : Delegated Unit :=
   { src := "L000990.A10.P5", instrument := "대통령령", what := "경비의 고시 방법" }
 
 opaque «군사교육» : World → Entity → Prop
-
-opaque «병역법57조» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
 
@@ -323,7 +319,7 @@ def A10.N1 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 경찰공무원임용 (x 는 제8조에 따라 경찰공무원으로 임용된 사람)
     subject := fun w (x, e) => ((«사람» w x) ∧ («경찰공무원임용» w x))
     --| 조건: 복무기간6년 (x 는 6년간의 기간이다), 의무복무기간 (x 의 의무복무기간은 기간 c 이다)
-    cond := fun w (x, e) => (∃ b : Entity, ((«복무기간6년» w b) ∧ («의무복무기간» w x b)))
+    cond := fun w (x, e) => (∃ b : Entity, ((«복무기간□» (.period { years := 6 }) w b) ∧ («의무복무기간» w x b)))
     --| 행위: 복무 (x 가 기간 y 동안 경찰에 복무함)
     act := fun w (x, e) => ((«복무» w e x) ∧ Sym.«행위자» w e x) }
 

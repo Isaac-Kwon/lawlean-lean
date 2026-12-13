@@ -1,16 +1,12 @@
 {
  "entries": [
   {
-   "ident": "T10nyeonisang",
-   "term": "<<10년이상>>"
+   "ident": "Q",
+   "term": "<<□>>"
   },
   {
-   "ident": "T1manwon",
-   "term": "<<1만원>>"
-  },
-  {
-   "ident": "T5nyeonisang",
-   "term": "<<5년이상>>"
+   "ident": "QGyeolgyeok",
+   "term": "<<□결격>>"
   },
   {
    "ident": "Gaip",
@@ -453,8 +449,8 @@
    "term": "<<벌금>>"
   },
   {
-   "ident": "Beolgeum5cheonmanwoniha",
-   "term": "<<벌금5천만원이하>>"
+   "ident": "BeolgeumQ",
+   "term": "<<벌금□>>"
   },
   {
    "ident": "Beolgeumhyeong",
@@ -1241,10 +1237,6 @@
    "term": "<<제2차시험>>"
   },
   {
-   "ident": "Je4jogyeolgyeok",
-   "term": "<<제4조결격>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -1377,6 +1369,10 @@
    "term": "<<집행>>"
   },
   {
+   "ident": "JiphaengmyeonjeilihuQGyeonggwa",
+   "term": "<<집행면제일이후□경과>>"
+  },
+  {
    "ident": "Jiphaengyuye",
    "term": "<<집행유예>>"
   },
@@ -1433,8 +1429,8 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok5nyeoniha",
-   "term": "<<징역5년이하>>"
+   "ident": "JingyeokQ",
+   "term": "<<징역□>>"
   },
   {
    "ident": "Chagam",
@@ -1455,6 +1451,10 @@
   {
    "ident": "Cheobun",
    "term": "<<처분>>"
+  },
+  {
+   "ident": "CheobunhuQGyeonggwa",
+   "term": "<<처분후□경과>>"
   },
   {
    "ident": "Cheombu",
@@ -1509,8 +1509,8 @@
    "term": "<<취소사유발생시이사>>"
   },
   {
-   "ident": "Chwisohu3nyeongyeonggwa",
-   "term": "<<취소후3년경과>>"
+   "ident": "ChwisohuQGyeonggwa",
+   "term": "<<취소후□경과>>"
   },
   {
    "ident": "Tadangseonggeomto",

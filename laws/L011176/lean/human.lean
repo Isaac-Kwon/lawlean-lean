@@ -10,7 +10,6 @@ open Lawlean Lawlean.Sym
 opaque «공표/1» : World → Entity → Prop
 opaque «기간종료» : World → Entity → Prop
 opaque «기기한내» : World → Entity → Entity → Prop
-opaque «매년6월28일» : World → Entity → Prop
 opaque «법» : World → Entity → Prop
 opaque «보고/1» : World → Entity → Prop
 opaque «보고서내용» : World → Entity → Prop
@@ -36,6 +35,8 @@ opaque «처리» : World → Entity → Entity → Prop
 opaque «추진/1» : World → Entity → Prop
 opaque «파견/1» : World → Entity → Prop
 opaque «포함» : World → Entity → Entity → Prop
+
+opaque «매년□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -580,7 +581,7 @@ def A11_2.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w d => True
     --| 행위: 지정 (사건 e 로 개체 x 를 개체 y 로 정한다), 기억의날 (x 는 6ㆍ25전쟁 납북자 기억의 날)
-    act := fun w d => (∃ y : Entity, ((«매년6월28일» w y) ∧ («지정» w d y) ∧ («기억의날» w d))) }
+    act := fun w d => (∃ y : Entity, ((«매년□» (.dayOfYear 6 28) w y) ∧ («지정» w d y) ∧ («기억의날» w d))) }
 
 --| 6ㆍ25전쟁 납북피해 진상규명 및 납북피해자 명예회복에 관한 법률 · L011176.A11_2.P2 · 규범 N2 (permission)
 --| 주체는 국가와 지방자치단체 둘 다; 교육·홍보는 '등'으로 열린 목록
@@ -689,7 +690,8 @@ def A18.N1 : SanctionB :=
     --| 부과 요건: 위반 (x 가 규범 i 를 위반함)
     trigger := fun w x => (∀ x i k : Entity, ((«위반» w x i) → True))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 6ㆍ25전쟁 납북피해 진상규명 및 납북피해자 명예회복에 관한 법률 · L011176 · 간주 «공무원»
 def A17 : Deeming :=

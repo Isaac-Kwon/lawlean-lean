@@ -22,6 +22,8 @@ opaque Jigeupsayusomyeol1 : World → Entity → Prop
 opaque Chenapcheobunjingsu1 : World → Entity → Prop
 opaque Hwansu1 : World → Entity → Prop
 
+opaque YeonriQIja : Quantity.Value → World → Entity → Entity → Entity → Prop
+
 opaque Beopryeong : World → Entity → Prop
 
 opaque Mokjeokgyujeong : World → Entity → Prop
@@ -47,8 +49,6 @@ opaque Geunmugigansijak : World → Entity → Entity → Prop
 opaque Gyeolgyeoksayuhaeso : World → Entity → Entity → Prop
 
 opaque Jeoesayuhaedang : World → Entity → Prop
-
-opaque T5nyeongyeonggwa : World → Entity → Entity → Prop
 
 opaque Hyeongjiphaengjongryo : World → Entity → Entity → Prop
 
@@ -85,8 +85,6 @@ def Sincheongjeolcha.delegated : Delegated Unit :=
 opaque Sangsokinsunwi : World → Entity → Entity → Prop
 
 opaque Imyonggwonjabyeoljigeup : World → Entity → Entity → Prop
-
-opaque Yeonri5peosenteuija : World → Entity → Entity → Entity → Prop
 
 opaque Gwonri : World → Entity → Prop
 
@@ -171,7 +169,7 @@ def A3.N2 : NormB (Entity × Entity) :=
   { src := "L001997.A3"
     kind := .declaration
     subject := fun w (x, s) => (Saram w x)
-    cond := fun w (x, s) => (∃ s : Entity, ((T5nyeongyeonggwa w s x) ∧ ((Hyeongjiphaengjongryo w x s) ∨ (Jinggyemyeonjik w x s))))
+    cond := fun w (x, s) => (∃ s : Entity, ((Quantity.span .ge ({ years := 5 }) w s x) ∧ ((Hyeongjiphaengjongryo w x s) ∨ (Jinggyemyeonjik w x s))))
     act := fun w (x, s) => (Jeokyongdaesang w x) }
 
 def A4.N1 : NormB (Entity × Entity × Entity) :=
@@ -200,7 +198,7 @@ def A4.N5 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, i, k, e) => (Gukgamitjibangjachidanche w x)
     cond := fun w (x, i, k, e) => ((Imyonggyeolgyeokgongmuwonttoneundangyeontoejikgongmuwon w i) ∧ (Sasilsanggeunmugigan w k i))
-    act := fun w (x, i, k, e) => (∃ c : Entity, ((Jigeup1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e i ∧ Sym.Content w e c ∧ (Yeonri5peosenteuija w c i k))) }
+    act := fun w (x, i, k, e) => (∃ c : Entity, ((Jigeup1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e i ∧ Sym.Content w e c ∧ (YeonriQIja (.ratio (mkRat 5 100)) w c i k))) }
 
 def A5.N1 : NormB (Entity × Entity) :=
   { src := "L001997.A5.P1"

@@ -7,12 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011330
 open Lawlean Lawlean.Sym
 
-opaque «1년이하» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
-opaque «30일범위연장» : World → Entity → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «3년마다» : World → Entity → Prop
-opaque «60일내» : World → Entity → Prop
 opaque «가감조정/1» : World → Entity → Prop
 opaque «가족동의» : World → Entity → Prop
 opaque «갖춤» : World → Entity → Entity → Prop
@@ -133,6 +127,15 @@ opaque «활동지원사업» : World → Entity → Prop
 opaque «활동지원사자격희망» : World → Entity → Prop
 opaque «휴업/1» : World → Entity → Prop
 
+opaque «□단서해당» : Quantity.Value → World → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□범위연장» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반정보» : Quantity.Value → World → Entity → Entity → Prop
+opaque «수량□» : Quantity.Value → World → Entity → Prop
+opaque «자격정지처분□» : Quantity.Value → World → Entity → Prop
+opaque «통지후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «폐업예정일전□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «신체장애» : World → Entity → Prop
 
 opaque «정신장애» : World → Entity → Prop
@@ -190,8 +193,6 @@ def «연령기준대통령령».delegated : Delegated Unit :=
 opaque «연령이상» : World → Entity → Entity → Prop
 
 opaque «수급자이력» : World → Entity → Prop
-
-opaque «65세이후사회생활곤란» : World → Entity → Prop
 
 opaque «노인성질병장기요양수급» : World → Entity → Prop
 
@@ -271,8 +272,6 @@ opaque «복수설치» : World → Entity → Prop
 
 opaque «단위» : World → Entity → Prop
 
-opaque «수량9명이내» : World → Entity → Prop
-
 opaque «자격요건충족» : World → Entity → Prop
 
 opaque «심의기준» : World → Entity → Prop
@@ -319,11 +318,7 @@ opaque «유효기간위임» : World → Entity → Prop
 def «유효기간위임».delegated : Delegated Unit :=
   { src := "L011330.A12.P1", instrument := "대통령령", what := "수급자격 결정 유효기간(최소 1년 이상)" }
 
-opaque «65세도달» : World → Entity → Prop
-
 opaque «수급자격인정기간» : World → Entity → Entity → Prop
-
-opaque «제5조제2호단서해당» : World → Entity → Prop
 
 opaque «산정방법위임» : World → Entity → Prop
 def «산정방법위임».delegated : Delegated Unit :=
@@ -833,8 +828,6 @@ opaque «부정취득» : World → Entity → Entity → Prop
 
 opaque «업무중형확정» : World → Entity → Entity → Prop
 
-opaque «자격정지처분3회이상» : World → Entity → Prop
-
 opaque «정지기간중급여» : World → Entity → Entity → Prop
 
 opaque «이용권목적외사용» : World → Entity → Entity → Prop
@@ -976,8 +969,6 @@ opaque «이의제기» : World → Entity → Entity → Prop
 opaque «처분» : World → Entity → Prop
 
 opaque «처분통지» : World → Entity → Entity → Prop
-
-opaque «통지후90일내» : World → Entity → Entity → Prop
 
 opaque «이의검토» : World → Entity → Entity → Prop
 
@@ -1141,8 +1132,6 @@ opaque «급여비용청구» : World → Entity → Entity → Prop
 
 opaque «정보자료사용제공누설» : World → Entity → Entity → Prop
 
-opaque «제44조위반정보» : World → Entity → Entity → Prop
-
 opaque «제공거부» : World → Entity → Entity → Prop
 
 opaque «수급자유인» : World → Entity → Entity → Prop
@@ -1269,7 +1258,7 @@ def A3_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 추진실태 (x 는 활동지원사업의 추진실태)
     cond := fun w (x, e) => («추진실태» w e)
     --| 행위: 실태조사 (x 는 활동지원사업 추진실태에 관한 조사), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e) => (∃ c : Entity, ((«실태조사» w c) ∧ Sym.«행위자» w c x ∧ Sym.«대상» w c e ∧ (∃ auto1 : Entity, ((«3년마다» w auto1) ∧ («기한» w c auto1))))) }
+    act := fun w (x, e) => (∃ c : Entity, ((«실태조사» w c) ∧ Sym.«행위자» w c x ∧ Sym.«대상» w c e ∧ (∃ auto1 : Entity, ((«□마다» (.period { years := 3 }) w auto1) ∧ («기한» w c auto1))))) }
 
 --| 장애인활동 지원에 관한 법률 · L011330.A3_2.P1 · 규범 N2 (obligation)
 --| 병렬 2/2
@@ -1426,7 +1415,7 @@ def A8.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 구성 (e 는 개체 y 로 위원회를 구성하는 사건), 수량9명이내 (x 는 위원 9명 이내 수량 제약)
-    act := fun w (x, e) => ((«구성» w e x) ∧ («수량9명이내» w e)) }
+    act := fun w (x, e) => ((«구성» w e x) ∧ («수량□» (.bound .le (.count 9 "명")) w e)) }
 
 --| 장애인활동 지원에 관한 법률 · L011330.A8.P3 · 규범 N4 (declaration)
 def A8.N4 : NormB (Entity × Entity) :=
@@ -1476,7 +1465,7 @@ def A8.N7 : NormB (Entity × Entity) :=
     --| 조건: 위원 (x 는 수급자격심의위원회의 위원)
     cond := fun w (x, e) => («위원» w x)
     --| 행위: 임기 (x 의 임기가 기간 y 로 정해짐)
-    act := fun w (x, e) => (∃ auto4 : Entity, ((«3년» w auto4) ∧ («임기» w x auto4))) }
+    act := fun w (x, e) => (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 3 })) ∧ («임기» w x auto4))) }
 
 --| 장애인활동 지원에 관한 법률 · L011330.A8.P6 · 규범 N8 (permission)
 --| 한 차례 한정
@@ -1486,7 +1475,7 @@ def A8.N8 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («위촉위원» w x)
     --| 조건: 임기 (x 의 임기가 기간 y 로 정해짐)
-    cond := fun w (x, e) => (∃ auto5 : Entity, ((«3년» w auto5) ∧ («임기» w x auto5)))
+    cond := fun w (x, e) => (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 3 })) ∧ («임기» w x auto5)))
     --| 행위: 연임 (e 는 x 를 연임하는 사건 (한 차례 한정))
     act := fun w (x, e) => («연임» w e x) }
 
@@ -1536,7 +1525,7 @@ def A10.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 신청인 (x 는 활동지원급여를 신청하는 사람), 신청서제출 (x 가 신청서 c 를 제출한 사건 a)
     cond := fun w (x, y, k, c, a) => ((«신청인/2» w y k) ∧ («신청서제출/3» w a y c))
     --| 행위: 심의완료 (사건 e 가 개체 k 에 대한 수급자격 심의를 마친 사건), 기한내 (사건 a 와 e 사이가 기간 d 이내이다)
-    act := fun w (x, y, k, c, a) => (∃ e : Entity, ((«심의완료» w e k) ∧ (∃ auto7 : Entity, ((«30일» w auto7) ∧ («기한내» w a e auto7)))))
+    act := fun w (x, y, k, c, a) => (∃ e : Entity, ((«심의완료» w e k) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { days := 30 })) ∧ («기한내» w a e auto7)))))
     --| 면제: 연장사유 (사건 r 에 대해 기간 내 심의를 마칠 수 없는 부득이한 사유(추가조사 필요 등)가 있음), 기간연장 (x 가 심의 기간을 30일의 범위에서 연장한 사건 e)
     exempt := fun w (x, y, k, c, a) => (∃ r : Entity, ((«연장사유» w r k) ∧ («기간연장» w r k))) }
 
@@ -1586,11 +1575,11 @@ def A12.N2 : NormB (Entity × Entity) :=
     --| 주체: 수급자 (x 는 수급자 (L011330.A2.I3))
     subject := fun w (x, e) => («수급자» w x)
     --| 조건: 65세도달 (x 가 65세가 된 경우)
-    cond := fun w (x, e) => («65세도달» w x)
+    cond := fun w (x, e) => (Quantity.ageIs .ge 65 w x)
     --| 행위: 수급자격인정기간 (사람 x 의 수급자격을 해당 월의 다음 월까지 인정하는 기간 e)
     act := fun w (x, e) => ((«수급자격인정기간» w e x) ∧ («해당월다음월까지» w e))
     --| 면제: 제5조제2호단서해당 (x 가 제5조제2호 단서(나목 수급자로서 65세 이후 가목 수급자에 해당하여 계속 신청자격을 갖는 경우)에 해당)
-    exempt := fun w (x, e) => («제5조제2호단서해당» w x) }
+    exempt := fun w (x, e) => («□단서해당» (.ref "L011330.A5.I2") w x) }
 
 --| 장애인활동 지원에 관한 법률 · L011330.A12_2 · 규범 N1 (declaration)
 --| 각 호 사유가 발생하면 자동 효과로 수급자격이 상실된다는 취지이므로 constitutive 에 가까우나, 원문은 선언적 서술이어서 declaration 으로 둔다
@@ -2010,7 +1999,7 @@ def A23.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 폐업또는휴업예정 (x 가 폐업 또는 휴업을 하려는 경우 (예정일 k))
     cond := fun w (x, k, a) => («폐업또는휴업예정» w x k)
     --| 행위: 폐업신고 (사건 e 로 활동지원기관 x 가 폐업 또는 휴업을 신고함), 폐업예정일전30일 (폐업 또는 휴업 예정일 전 30일까지)
-    act := fun w (x, k, a) => (∃ e : Entity, ((«폐업신고» w e x) ∧ Sym.«행위자» w e x ∧ (Sym.timely "폐업 또는 휴업 예정일 전 30일까지" "L011330.A23.P1" w a e))) }
+    act := fun w (x, k, a) => (∃ e : Entity, ((«폐업신고» w e x) ∧ Sym.«행위자» w e x ∧ («폐업예정일전□» (.period { days := 30 }) w a e))) }
 
 --| 장애인활동 지원에 관한 법률 · L011330.A23.P1 · 규범 N2 (obligation)
 --| 수탁기관 y 는 제31조제3항·제38조제2항·장애인복지법 제32조의5제1항 해당 기관
@@ -2297,7 +2286,7 @@ def A30.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => («특별자치시장ㆍ특별자치도지사ㆍ시장ㆍ군수ㆍ구청장» w x)
     --| 조건: 활동지원인력, 결격해당 (i 가 제29조 각 호의 결격 사유에 해당하게 되었다), 부정취득 (i 가 거짓이나 그 밖의 부정한 방법으로 활동지원인력이 되었다), 업무중형확정 (i 가 업무수행 중 고의 또는 중대한 과실로 손해를 입혀 금고 이상의 형 판결이 확정되었다), 자격정지처분3회이상 (i 가 제2항에 따른 자격정지 처분을 3회 이상 받았다), 정지기간중급여 (i 가 자격정지 기간 중 활동지원급여를 제공하였다)
-    cond := fun w (x, i) => ((«활동지원인력» w i) ∧ ((∃ e : Entity, («결격해당» w e i)) ∨ (∃ e : Entity, («부정취득» w e i)) ∨ (∃ e : Entity, («업무중형확정» w e i)) ∨ («자격정지처분3회이상» w i) ∨ (∃ e : Entity, («정지기간중급여» w e i))))
+    cond := fun w (x, i) => ((«활동지원인력» w i) ∧ ((∃ e : Entity, («결격해당» w e i)) ∨ (∃ e : Entity, («부정취득» w e i)) ∨ (∃ e : Entity, («업무중형확정» w e i)) ∨ («자격정지처분□» (.bound .ge (.count 3 "회")) w i) ∨ (∃ e : Entity, («정지기간중급여» w e i))))
     --| 행위: 자격취소 (사건 e 에서 x 가 i 의 활동지원인력 자격을 취소한다)
     act := fun w (x, i) => (∃ e : Entity, ((«자격취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -2311,7 +2300,7 @@ def A30.N2 : NormB (Entity × Entity) :=
     --| 조건: 활동지원인력, 이용권목적외사용 (i 가 활동지원급여이용권을 그 목적 외의 용도에 사용하게 하였다), 수급자소개알선유인 (i 가 제22조제5항을 위반하여 수급자를 소개·알선·유인하거나 이를 조장하였다), 수급자신체폭행등 (i 가 제24조제1항제6호 각 목의 행위를 하였다), 부정급여비용수령 (i 가 거짓이나 그 밖의 부정한 방법으로 활동지원급여 비용을 받았다)
     cond := fun w (x, i) => ((«활동지원인력» w i) ∧ ((∃ e : Entity, («이용권목적외사용» w e i)) ∨ (∃ e : Entity, («수급자소개알선유인» w e i)) ∨ (∃ e : Entity, («수급자신체폭행등» w e i)) ∨ (∃ e : Entity, («부정급여비용수령» w e i))))
     --| 행위: 자격정지 (x 는 자격정지), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i) => (∃ e : Entity, ((«자격정지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto9 : Entity, ((«1년이하» w auto9) ∧ («기간/2» w e auto9))))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«자격정지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.bound .le (.period { years := 1 }))) ∧ («기간/2» w e auto9))))) }
 
 --| 장애인활동 지원에 관한 법률 · L011330.A30.P3 · 규범 N3 (power)
 --| 제한 면제 단서는 exempt 로 처리
@@ -2526,7 +2515,7 @@ def A36.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 처분에이의 (x 는 제11조·제35조 등에 따른 특별자치시장·시장 등의 처분에 이의가 있는 자)
     subject := fun w (x, c, a) => («처분에이의» w x)
     --| 조건: 처분 (x 는 제11조·제35조 등에 따른 특별자치시장 등의 처분), 처분통지 (x 가 처분 y 의 결과 등을 통지받았다), 통지후90일내 (사건 a 가 사건 b 로부터 90일 이내이다)
-    cond := fun w (x, c, a) => ((«처분» w c) ∧ («처분통지» w x c) ∧ («통지후90일내» w a c))
+    cond := fun w (x, c, a) => ((«처분» w c) ∧ («처분통지» w x c) ∧ («통지후□» (.bound .le (.period { days := 90 })) w a c))
     --| 행위: 이의제기 (사건 e 에서 x 가 처분 c 에 이의를 제기한다)
     act := fun w (x, c, a) => (∃ e : Entity, («이의제기/3» w e x c))
     --| 면제: 타당사유기간내불능 (타당한 사유로 그 기간 내에 이의신청을 할 수 없었음)
@@ -2540,11 +2529,11 @@ def A36.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 특별자치시장등 (특별자치시장·특별자치도지사·시장·군수·구청장)
     subject := fun w (x, c, e) => («특별자치시장등» w x)
     --| 조건: -
-    cond := fun w (x, c, e) => ((«이의신청» w c) ∧ («이의신청받음» w x c) ∧ («60일내» w e))
+    cond := fun w (x, c, e) => ((«이의신청» w c) ∧ («이의신청받음» w x c) ∧ (Quantity.denotes w e (.bound .le (.period { days := 60 }))))
     --| 행위: 이의검토 (사건 e 에서 행정청 x 가 이의신청 c 를 검토한다), 위법부당인정 (처분이 위법·부당하다고 인정됨), 시정조치 (사건 e 에서 x 가 처분 c 에 대해 시정이나 필요한 조치를 한다)
     act := fun w (x, c, e) => ((«이의검토/3» w e x c) ∧ ((OT.evaluative "처분이 위법·부당하다고 인정됨" "L011330.A36.P2" w c) → («시정조치/3» w e x c)))
     --| 대체 이행: 기간연장가능 (기간 내에 조치를 할 수 없는 부득이한 사유가 있는 경우)
-    alt := fun w (x, c, e) => ((Sym.evaluative2 "기간 내에 조치를 할 수 없는 부득이한 사유가 있는 경우" "L011330.A36.P2" w x c) ∧ («30일범위연장» w x c)) }
+    alt := fun w (x, c, e) => ((Sym.evaluative2 "기간 내에 조치를 할 수 없는 부득이한 사유가 있는 경우" "L011330.A36.P2" w x c) ∧ («□범위연장» (.period { days := 30 }) w x c)) }
 
 --| 장애인활동 지원에 관한 법률 · L011330.A36.P4 · 규범 N4 (permission)
 --| 이의신청과 무관하게 행정심판 가능
@@ -2565,7 +2554,7 @@ def A36.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c, a) => («결과통보받은자» w x)
     --| 조건: 결과통보받음 (x 가 이의신청 결과를 통보받았다), 행정심판전청구 (x 가 결과 통보 전에 행정심판을 청구하였다), 통지후90일내 (사건 a 가 사건 b 로부터 90일 이내이다)
-    cond := fun w (x, c, a) => ((«결과통보받음» w x c) ∧ ¬ («행정심판전청구» w x) ∧ («통지후90일내» w a c))
+    cond := fun w (x, c, a) => ((«결과통보받음» w x c) ∧ ¬ («행정심판전청구» w x) ∧ («통지후□» (.bound .le (.period { days := 90 })) w a c))
     --| 행위: 행정심판청구 (사건 e 에서 x 가 행정심판을 청구한다 (행정심판법))
     act := fun w (x, c, a) => (∃ e : Entity, («행정심판청구/3» w e x c)) }
 
@@ -2830,9 +2819,9 @@ def A47.P1.I1 : SanctionB :=
 def A47.P1.I2 : SanctionB :=
   { src := "L011330", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 정보자료사용제공누설 (사건 e 로 x 가 정보자료 c 를 사용·제공·누설함), 제44조위반정보 (x 가 제44조를 위반하여 정보자료 c 를 업무 수행 중 알게 됨)
-    subject := fun w x => (∃ e c : Entity, ((«정보자료사용제공누설/3» w e x c) ∧ («제44조위반정보» w x c)))
+    subject := fun w x => (∃ e c : Entity, ((«정보자료사용제공누설/3» w e x c) ∧ («□위반정보» (.ref "L011330.A44") w x c)))
     --| 부과 요건: 정보자료사용제공누설 (사건 e 로 x 가 정보자료 c 를 사용·제공·누설함), 제44조위반정보 (x 가 제44조를 위반하여 정보자료 c 를 업무 수행 중 알게 됨)
-    trigger := fun w x => (∃ e c : Entity, ((«정보자료사용제공누설/3» w e x c) ∧ («제44조위반정보» w x c)))
+    trigger := fun w x => (∃ e c : Entity, ((«정보자료사용제공누설/3» w e x c) ∧ («□위반정보» (.ref "L011330.A44") w x c)))
     capOk := fun w x m => True
     violates := [] }
 

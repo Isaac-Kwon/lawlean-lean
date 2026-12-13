@@ -28,6 +28,8 @@ opaque Cheongmun1 : World → Entity → Prop
 opaque Tongji : World → Entity → Prop
 opaque Pilyoham : World → Entity → Prop
 
+opaque QMada : Quantity.Value → World → Entity → Prop
+
 opaque Bojang : World → Entity → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
@@ -101,8 +103,6 @@ opaque Gyoyukbujanggwan : World → Entity → Prop
 opaque Haedangjiyeokyeogeon : World → Entity → Entity → Prop
 
 opaque Maenyeon : World → Entity → Prop
-
-opaque T5nyeonmada : World → Entity → Prop
 
 opaque Jechul : World → Entity → Entity → Prop
 
@@ -340,7 +340,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e, c) => (Gyoyukbujanggwan w x)
     cond := fun w (x, e, c) => True
-    act := fun w (x, e, c) => (∃ e c : Entity, ((Surip w e c) ∧ Sym.Actor w e x ∧ (Jonghapgyehoek w c) ∧ (Hyeopui w e x) ∧ (Simui w e x) ∧ (T5nyeonmada w e))) }
+    act := fun w (x, e, c) => (∃ e c : Entity, ((Surip w e c) ∧ Sym.Actor w e x ∧ (Jonghapgyehoek w c) ∧ (Hyeopui w e x) ∧ (Simui w e x) ∧ (QMada (.period { years := 5 }) w e))) }
 
 def A5.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L014148.A5.P2"

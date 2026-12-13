@@ -1,0 +1,63 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "매년4월10일",
+   "owner": "def:편의증진일",
+   "src": "L000186",
+   "status": "typed",
+   "stem": "매년□",
+   "values": [
+    {
+     "day": 10,
+     "month": 4,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "5년마다1회전수조사",
+   "owner": "A11.N3",
+   "src": "L000186.A11.P2",
+   "status": "typed",
+   "stem": "□전수조사",
+   "values": [
+    {
+     "n": 1,
+     "per": {
+      "t": "period",
+      "years": 5
+     },
+     "t": "freq"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4항위반",
+   "owner": "A17.N7",
+   "src": "L000186.A17.P6",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000186.A17.P4"
+    }
+   ]
+  }
+ ]
+}

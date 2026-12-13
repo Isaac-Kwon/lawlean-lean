@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011140
 open Lawlean Lawlean.Sym
 
-opaque «6월30일» : World → Entity → Prop
 opaque «검토/1» : World → Entity → Prop
 opaque «공개대상/1» : World → Entity → Prop
 opaque «관리» : World → Entity → Entity → Prop
@@ -66,7 +65,6 @@ opaque «재정경제부장관» : World → Entity → Prop
 opaque «적용» : World → Entity → Prop
 opaque «전략회의/1» : World → Entity → Prop
 opaque «점검지원/1» : World → Entity → Prop
-opaque «제1항평가결과» : World → Entity → Prop
 opaque «제정또는개정» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조정/1» : World → Entity → Prop
@@ -93,6 +91,8 @@ opaque «환경분석» : World → Entity → Prop
 opaque «활동» : World → Entity → Prop
 opaque «활용» : World → Entity → Entity → Prop
 opaque «효과극대화/1» : World → Entity → Prop
+
+opaque «□평가결과» : Quantity.Value → World → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -1426,9 +1426,9 @@ def A16.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 국제개발협력위원회)
     subject := fun w (x, e, c) => («위원회» w x)
     --| 조건: -
-    cond := fun w (x, e, c) => («제1항평가결과» w c)
+    cond := fun w (x, e, c) => («□평가결과» (.ref "L011140.A16.P1") w c)
     --| 행위: 국회보고 (x 가 사건 e 로 평가 결과를 국회에 보고함), 국회 (x 는 국회), 보고기한 (사건 e 가 매년 6월 30일까지 이루어짐)
-    act := fun w (x, e, c) => (∃ e : Entity, ((«국회보고» w e x) ∧ (∃ auto33 : Entity, ((«국회» w auto33) ∧ Sym.«상대방» w e auto33)) ∧ Sym.«내용» w e c ∧ (∃ auto34 : Entity, ((«6월30일» w auto34) ∧ («보고기한» w e auto34))))) }
+    act := fun w (x, e, c) => (∃ e : Entity, ((«국회보고» w e x) ∧ (∃ auto33 : Entity, ((«국회» w auto33) ∧ Sym.«상대방» w e auto33)) ∧ Sym.«내용» w e c ∧ (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.dayOfYear 6 30)) ∧ («보고기한» w e auto34))))) }
 
 --| 국제개발협력기본법 · L011140.A16.P6 · 규범 N9 (power)
 def A16.N9 : NormB (Entity × Entity) :=

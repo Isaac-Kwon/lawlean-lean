@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001461
 open Lawlean Lawlean.Sym
 
-opaque «1개월» : World → Entity → Prop
 opaque «가치» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «검토» : World → Entity → Prop
@@ -116,6 +115,10 @@ opaque «환경예측/1» : World → Entity → Prop
 opaque «환수금납부» : World → Entity → Entity → Prop
 opaque «환수금징수업무» : World → Entity → Prop
 opaque «환수처분» : World → Entity → Prop
+
+opaque «□기관» : Quantity.Value → World → Entity → Prop
+opaque «□대상» : Quantity.Value → World → Entity → Prop
+opaque «□이하설립조문» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -880,8 +883,6 @@ opaque «국제개발협력산업사업» : World → Entity → Prop
 
 opaque «추진» : World → Entity → Entity → Prop
 
-opaque «제11조대상» : World → Entity → Prop
-
 opaque «산업기술개발사업» : World → Entity → Prop
 
 opaque «국제산업기술협력사업으로본다» : World → Entity → Prop
@@ -1258,8 +1259,6 @@ opaque «선의» : World → Entity → Entity → Prop
 
 opaque «설립근거» : World → Entity → Entity → Prop
 
-opaque «제38조이하설립조문» : World → Entity → Prop
-
 opaque «대통령령지정기관» : World → Entity → Prop
 def «대통령령지정기관».delegated : Delegated Unit :=
   { src := "L001461.A43.P1", instrument := "대통령령", what := "윤리경영기관으로 정하는 기관" }
@@ -1327,10 +1326,6 @@ def «위임대상법인».delegated : Delegated Unit :=
 opaque «비밀» : World → Entity → Prop
 
 opaque «업무수행중취득» : World → Entity → Entity → Prop
-
-opaque «제45조1호기관» : World → Entity → Prop
-
-opaque «제45조2호기관» : World → Entity → Prop
 
 opaque «소속» : World → Entity → Entity → Prop
 
@@ -1402,7 +1397,7 @@ def «기술혁신중간조직» : World → Entity → Prop :=
 
 --| 산업기술혁신 촉진법 · L001461.A43.P1 · 정의 «윤리경영기관»
 def «윤리경영기관» : World → Entity → Prop :=
-  fun w x => (((«기관» w x) ∧ (∃ y : Entity, ((«설립근거» w x y) ∧ («제38조이하설립조문» w y)))) ∨ («대통령령지정기관» w x))
+  fun w x => (((«기관» w x) ∧ (∃ y : Entity, ((«설립근거» w x y) ∧ («□이하설립조문» (.ref "L001461.A38") w y)))) ∨ («대통령령지정기관» w x))
 
 --| 산업기술혁신 촉진법 · L001461.A45 · 정의 «의제공무원»
 def «의제공무원» : World → Entity → Prop :=
@@ -2306,7 +2301,7 @@ def A17_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 권고 (x 가 y 기관에 대하여 c 를 권고), 산업통상부장관 (x 는 산업통상부장관)
     cond := fun w (x, k, r) => (∃ e : Entity, ((«권고/1» w e) ∧ Sym.«상대방» w e x ∧ (∃ auto18 : Entity, ((«산업통상부장관» w auto18) ∧ Sym.«행위자» w e auto18))))
     --| 행위: 통보 (x 가 권고 결과를 y 에게 통보), 산업통상부장관 (x 는 산업통상부장관)
-    act := fun w (x, k, r) => (∃ e r : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto19 : Entity, ((«산업통상부장관» w auto19) ∧ Sym.«상대방» w e auto19)) ∧ Sym.«내용» w e r ∧ (∃ auto20 : Entity, ((«1개월» w auto20) ∧ («시간내» w e auto20))))) }
+    act := fun w (x, k, r) => (∃ e r : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto19 : Entity, ((«산업통상부장관» w auto19) ∧ Sym.«상대방» w e auto19)) ∧ Sym.«내용» w e r ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.period { months := 1 })) ∧ («시간내» w e auto20))))) }
 
 --| 산업기술혁신 촉진법 · L001461.A17_2.P5 · 규범 N6 (obligation)
 def A17_2.N6 : NormB (Entity × Entity) :=
@@ -2705,7 +2700,7 @@ def A27.N2 : NormB (Entity) :=
     --| 조건: 국제산업기술협력사업 (x 는 산업통상부장관이 추진하는 국제산업기술협력사업)
     cond := fun w x => («국제산업기술협력사업» w x)
     --| 행위: 준용 (사건 e 는 규정 c 를 기획평가원에 준용하는 것), 제11조대상 (x 는 제11조(제1항 제외)·제11조의2·제11조의3이 준용되는 대상 사업)
-    act := fun w x => (∃ auto23 : Entity, ((«제11조대상» w auto23) ∧ («준용» w x auto23))) }
+    act := fun w x => (∃ auto23 : Entity, ((«□대상» (.ref "L001461.A11") w auto23) ∧ («준용» w x auto23))) }
 
 --| 산업기술혁신 촉진법 · L001461.A28 · 규범 N1 (power)
 --| 여기서 수립 대상은 시책이며 사업추진은 다음 슬롯에서 다룸
@@ -3338,7 +3333,7 @@ def A46.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001461.A46"
     kind := .prohibition
     --| 주체: 임직원 (x 는 제45조 각 호의 기관·법인·단체의 임직원), 제45조1호기관 (g 는 기술진흥원, 기획평가원, 세라믹기술원 및 전략기획단), 소속 (x 가 기관 g 의 임직원으로 소속됨), 제45조2호기관 (g 는 위탁업무를 수행하는 한국공학한림원·시험원, 그 밖에 대통령령으로 정하는 법인 또는 단체), 직위이전 (x 는 임직원이었던 사람)
-    subject := fun w (x, e, c) => (((«임직원» w x) ∧ (∃ g : Entity, ((«제45조1호기관» w g) ∧ («소속» w x g)))) ∨ ((«임직원» w x) ∧ (∃ g : Entity, ((«제45조2호기관» w g) ∧ («소속» w x g)))) ∨ ((«직위이전» w x) ∧ (∃ g : Entity, (((«제45조1호기관» w g) ∨ («제45조2호기관» w g)) ∧ («소속» w x g)))))
+    subject := fun w (x, e, c) => (((«임직원» w x) ∧ (∃ g : Entity, ((«□기관» (.ref "L001461.A45.I1") w g) ∧ («소속» w x g)))) ∨ ((«임직원» w x) ∧ (∃ g : Entity, ((«□기관» (.ref "L001461.A45.I2") w g) ∧ («소속» w x g)))) ∨ ((«직위이전» w x) ∧ (∃ g : Entity, (((«□기관» (.ref "L001461.A45.I1") w g) ∨ («□기관» (.ref "L001461.A45.I2") w g)) ∧ («소속» w x g)))))
     --| 조건: 비밀 (c 는 업무 수행과정에서 알게 된 비밀), 업무수행중취득 (x 가 업무 수행과정에서 c 를 알게 됨)
     cond := fun w (x, e, c) => ((«비밀» w c) ∧ («업무수행중취득» w x c))
     --| 행위: 비밀누설 (사건 e 는 업무 수행 중 알게 된 비밀을 누설한 것이다)
@@ -3368,7 +3363,8 @@ def A47.P1.I1 : SanctionB :=
     --| 부과 요건: 허위부정지정 (사건 e 는 거짓 또는 부정한 방법으로 신기술 지정·확인·신제품 지정을 받은 것이다)
     trigger := fun w x => (∃ e : Entity, ((«허위부정지정/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 산업기술혁신 촉진법 · L001461.A47.P1.I2 · 징역 (필수, 법원)
 def A47.P1.I2 : SanctionB :=
@@ -3378,7 +3374,8 @@ def A47.P1.I2 : SanctionB :=
     --| 부과 요건: 비밀누설 (사건 e 는 업무 수행 중 알게 된 비밀을 누설한 것이다)
     trigger := fun w x => (∃ e : Entity, ((«비밀누설/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 산업기술혁신 촉진법 · L001461.A47.P2 · 과태료 (필수, 법원)
 def A47.P2 : SanctionB :=
@@ -3388,7 +3385,8 @@ def A47.P2 : SanctionB :=
     --| 부과 요건: 표시홍보위반 (사건 e 는 지정신기술·지정신제품이 아닌데 표시 또는 홍보를 한 것이다)
     trigger := fun w x => (∃ e : Entity, ((«표시홍보위반/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 산업기술혁신 촉진법 · L001461.A48 · 벌금 (필수, 법원)
 def A48.P1 : SanctionB :=

@@ -64,7 +64,6 @@ opaque «재결신청/1» : World → Entity → Prop
 opaque «재선충병발생지역» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «전용» : World → Entity → Entity → Prop
-opaque «제13조제5항경우» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조사대상자» : World → Entity → Entity → Prop
 opaque «중앙방제대책본부» : World → Entity → Prop
@@ -86,6 +85,10 @@ opaque «협조» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «확산우려/1» : World → Entity → Prop
 opaque «회피/1» : World → Entity → Prop
+
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□처리» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «소나무재선충병피해» : World → Entity → Prop
 
@@ -333,8 +336,6 @@ opaque «국유림관리소장» : World → Entity → Prop
 
 opaque «처리» : World → Entity → Entity → Prop
 
-opaque «제11조처리» : World → Entity → Entity → Prop
-
 opaque «정당한확인» : World → Entity → Entity → Prop
 
 opaque «방제처리방식» : World → Entity → Entity → Prop
@@ -358,8 +359,6 @@ opaque «생산확인표발급» : World → Entity → Entity → Prop
 opaque «반출금지구역지역생산» : World → Entity → Entity → Prop
 
 opaque «소나무류이동» : World → Entity → Entity → Prop
-
-opaque «제1항위반» : World → Entity → Prop
 
 opaque «방제조치명령» : World → Entity → Entity → Entity → Prop
 
@@ -546,8 +545,6 @@ opaque «형» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «양벌대상행위» : World → Entity → Entity → Prop
-
-opaque «제17조위반» : World → Entity → Prop
 
 opaque «업무관련» : World → Entity → Entity → Prop
 
@@ -797,7 +794,7 @@ def A8_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 방제비용지원 (x 는 개체 y 에게 방제비용을 지원하는 행위 (예산 범위 안, 대통령령에 따름))
     act := fun w (x, y, i) => («방제비용지원» w x y)
     --| 면제: -
-    exempt := fun w (x, y, i) => (∃ c : Entity, ((«제13조제5항경우» w c) ∧ Sym.«대상» w c i)) }
+    exempt := fun w (x, y, i) => (∃ c : Entity, ((«□경우» (.ref "L009940.A13.P5") w c) ∧ Sym.«대상» w c i)) }
 
 --| 소나무재선충병 방제특별법 · L009940.A8_3.P1 · 규범 N1 (permission)
 --| 제8조제2항·제3항 참조 전제
@@ -976,7 +973,7 @@ def A10.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고 (사건 e 에서 x 가 상대방 y 에게 신고한다), 감염목등 (x 는 감염목등)
     cond := fun w (x, e, y) => ((«신고/1» w e) ∧ Sym.«상대방» w e x ∧ («감염목등» w y))
     --| 행위: 처리 (사건 e 에서 x 가 대상 y 를 처리한다), 제11조처리 (사건 e 가 제11조의 규정에 따른 처리이다)
-    act := fun w (x, e, y) => ((«처리» w e y) ∧ («제11조처리» w e y)) }
+    act := fun w (x, e, y) => ((«처리» w e y) ∧ («□처리» (.ref "L009940.A11") w e y)) }
 
 --| 소나무재선충병 방제특별법 · L009940.A10_2.P1 · 규범 N1 (obligation)
 --| 주체 x 는 이동하고자 하는 자로 넓게 읽음. 발급 기관(산림청장·시장ㆍ군수ㆍ구청장)은 선택적으로 어느 하나 또는 각자 여부가 원문에 명시되지 않음; 발급 절차는 부령에 위임됨
@@ -998,7 +995,7 @@ def A10_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 산림청장 (x 는 산림청장), 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, i) => ((«산림청장» w x) ∨ («시장군수구청장» w x))
     --| 조건: 제1항위반 (x 가 제10조의2 제1항을 위반하였다 (인자: 소나무류))
-    cond := fun w (x, i) => («제1항위반» w i)
+    cond := fun w (x, i) => («□위반» (.ref "L009940.A10_2.P1") w i)
     --| 행위: 방제조치명령 (사건 e 에서 행정청 x 가 소나무류 i 에 제8조제1항제2호 또는 제3호의 방제조치를 명한다)
     act := fun w (x, i) => (∃ e : Entity, («방제조치명령» w e x i)) }
 
@@ -1281,7 +1278,7 @@ def A18.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조)), 대리인 (x 는 y (본인) 의 대리인)
     subject := fun w (x, e, y) => ((«법인» w y) ∨ («대리인» w x y))
     --| 조건: 제17조위반 (e 는 제17조 각 호에 해당하는 위반행위), 업무관련 (사건 e 가 개체 y 의 업무에 관하여 이루어짐), 양벌대상행위 (x 가 사건 e 를 법인 또는 개인의 업무에 관하여 일으킨 제17조 위반행위 (대표자·대리인·사용인·종업원 중 하나로서))
-    cond := fun w (x, e, y) => (∃ e : Entity, ((«제17조위반» w e) ∧ Sym.«행위자» w e x ∧ («업무관련» w e y) ∧ («양벌대상행위» w x e)))
+    cond := fun w (x, e, y) => (∃ e : Entity, ((«□위반» (.ref "L009940.A17") w e) ∧ Sym.«행위자» w e x ∧ («업무관련» w e y) ∧ («양벌대상행위» w x e)))
     --| 행위: -
     act := fun w (x, e, y) => («벌금형과» w y e)
     --| 면제: 상당한주의감독 (법인 또는 개인이 위반행위 방지를 위해 해당 업무에 관하여 상당한 주의와 감독을 게을리하지 않음)

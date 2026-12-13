@@ -316,8 +316,6 @@ opaque Yongdowiban : World → Entity → Entity → Prop
 
 opaque Janggwan : World → Entity → Prop
 
-opaque Je1hohaedang : World → Entity → Prop
-
 opaque Banchulseungin : World → Entity → Entity → Prop
 
 opaque Gukoebanchulseungindaesangmokrok : World → Entity → Prop
@@ -501,8 +499,6 @@ opaque Banchulhaengwi : World → Entity → Entity → Prop
 opaque Nuseoldoyonghaengwi : World → Entity → Entity → Prop
 
 opaque Misu : World → Entity → Prop
-
-opaque Je3hangjoe : World → Entity → Prop
 
 opaque Haengwi : World → Entity → Prop
 
@@ -1040,7 +1036,8 @@ def A31.P3.Banchul : SanctionB :=
     subject := fun w x => True
     trigger := fun w x => (∃ e y : Entity, ((Banchulhaengwi3 w e x y) ∧ (Gukoebanchulseungindaesangmokrok w y) ∧ ¬ (∃ g : Entity, ((Gukoebanchulseungin w g) ∧ Sym.Actor w g x ∧ Sym.Object w g y))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 def A32.P1 : SanctionB :=
   { src := "L010499.A32", sort := "과태료", imposer := "법원", mandatory := true

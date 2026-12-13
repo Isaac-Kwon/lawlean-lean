@@ -1,0 +1,286 @@
+{
+ "counts": {
+  "ceilings_no_model_cap": 3,
+  "ordinal": 1,
+  "typed": 10,
+  "typed_denotes": 3,
+  "typed_generic": 6,
+  "typed_span": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A24.P1",
+   "model_won": [],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L015184.A24.P1",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A24.P2",
+   "model_won": [],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L015184.A24.P2",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A24.P3",
+   "model_won": [],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L015184.A24.P3",
+   "status": "no_model_cap"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2조사건관련",
+   "owner": "A7.N1",
+   "src": "L015184.A7.P2",
+   "status": "typed",
+   "stem": "□사건관련",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015184.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2조제1항사건",
+   "owner": "A11.N2",
+   "src": "L015184.A11.P2",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015184.A2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2조제1항사건",
+   "owner": "A11.N3",
+   "src": "L015184.A11.P2",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015184.A2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6개월",
+   "owner": "A12.N2",
+   "src": "L015184.A12.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제1심선고기한",
+   "owner": "A12.N2",
+   "src": "L015184.A12.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3개월",
+   "owner": "A12.N2",
+   "src": "L015184.A12.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항",
+   "owner": "A12.N3",
+   "src": "L015184.A12.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015184.A12.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간7일",
+   "owner": "A12.N3",
+   "src": "L015184.A12.P2",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간7일",
+   "owner": "A12.N3",
+   "src": "L015184.A12.P2",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "10일이내",
+   "owner": "A13.N1",
+   "src": "L015184.A13",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2조제1항사건",
+   "owner": "A14.N1",
+   "src": "L015184.A14",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015184.A2.P1"
+    }
+   ]
+  }
+ ]
+}

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009629
 open Lawlean Lawlean.Sym
 
-opaque «2명이상» : World → Entity → Prop
 opaque «개표» : World → Entity → Prop
 opaque «개표종료» : World → Entity → Prop
 opaque «결과통지/1» : World → Entity → Prop
@@ -42,7 +41,6 @@ opaque «전자서명인» : World → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
-opaque «제10조제2항교부전» : World → Entity → Prop
 opaque «조치/1» : World → Entity → Prop
 opaque «주민투표발의/1» : World → Entity → Prop
 opaque «주민투표실시구역신청» : World → Entity → Entity → Prop
@@ -66,6 +64,9 @@ opaque «투표절차재진행/1» : World → Entity → Prop
 opaque «판결특별명시» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 opaque «확정시점» : World → Entity → Prop
+
+opaque «□교부전» : Quantity.Value → World → Entity → Prop
+opaque «□규정적용배제» : Quantity.Value → World → Entity → Prop
 
 opaque «고용» : World → Entity → Prop
 
@@ -216,8 +217,6 @@ opaque «공표» : World → Entity → Entity → Prop
 opaque «의견청취» : World → Entity → Entity → Prop
 
 opaque «결과통지» : World → Entity → Entity → Prop
-
-opaque «제7조규정적용배제» : World → Entity → Prop
 
 opaque «중앙행정기관장» : World → Entity → Prop
 
@@ -470,8 +469,6 @@ opaque «보고» : World → Entity → Entity → Prop
 opaque «조치» : World → Entity → Entity → Prop
 
 opaque «변경결정» : World → Entity → Entity → Prop
-
-opaque «2년이내» : World → Entity → Entity → Prop
 
 opaque «통지받음» : World → Entity → Entity → Prop
 
@@ -838,7 +835,7 @@ def A8.N6 : NormB (Entity) :=
     --| 주체: -
     subject := fun w i => True
     --| 조건: 제7조규정적용배제 (x 는 제1항 주민투표에 관하여 제7조 등이 적용되지 않는 대상)
-    cond := fun w i => («제7조규정적용배제» w i)
+    cond := fun w i => («□규정적용배제» (.ref "L009629.A7") w i)
     --| 행위: -
     act := fun w i => False }
 
@@ -1050,7 +1047,7 @@ def A12_2.N6 : NormB (Entity × Entity) :=
     --| 주체: 부단체장 (x 는 부단체장 (시·도 부시장·부지사, 시·군·구 부시장·부군수·부구청장))
     subject := fun w (x, y) => («부단체장» w x)
     --| 조건: 부단체장 (x 는 부단체장 (시·도 부시장·부지사, 시·군·구 부시장·부군수·부구청장))
-    cond := fun w (x, y) => (∃ b : Entity, ((«부단체장» w b) ∧ («2명이상» w b)))
+    cond := fun w (x, y) => (∃ b : Entity, ((«부단체장» w b) ∧ (Quantity.denotes w b (.bound .ge (.count 2 "명")))))
     --| 행위: 의장 (x 는 심의회 y 의 의장 (시도 부시장·부지사, 시군구 부단체장))
     act := fun w (x, y) => (∃ e s : Entity, ((«의장» w e s) ∧ Sym.«상대방» w e y ∧ («지명» w e y))) }
 
@@ -1201,7 +1198,7 @@ def A16.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, s, k) => («지방자치단체의장» w x)
     --| 조건: 신청 (x 는 법원에 대한 신청), 청구인대표자 (x 는 청구인대표자)
-    cond := fun w (x, s, k) => (∃ s : Entity, ((«신청» w s) ∧ («청구인대표자» w s) ∧ Sym.«행위자» w s x ∧ («주민투표실시구역신청» w s k) ∧ («제10조제2항교부전» w s)))
+    cond := fun w (x, s, k) => (∃ s : Entity, ((«신청» w s) ∧ («청구인대표자» w s) ∧ Sym.«행위자» w s x ∧ («주민투표실시구역신청» w s k) ∧ («□교부전» (.ref "L009629.A10.P2") w s)))
     --| 행위: 주민투표실시구역 (x 는 주민투표실시구역으로 정해진 지역), 지방의회 (x 는 지방의회), 지방의회동의받음 (사건 e 에서 지방자치단체의 장이 지방의회의 동의를 받음)
     act := fun w (x, s, k) => (∃ e : Entity, ((«정함/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («주민투표실시구역» w k) ∧ (∃ d : Entity, ((«지방의회» w d) ∧ («지방의회동의받음» w e d))))) }
 
@@ -1344,7 +1341,7 @@ def A24.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 확정 (x 는 주민투표에 부쳐진 사항으로 확정된다)
     cond := fun w (x, k, a) => ((«확정» w k) ∧ («확정시점» w a))
     --| 행위: 변경결정 (사건 e 는 확정된 사항을 변경하거나 새로운 결정을 하는 것이다), 2년이내 (사건 e 는 확정 시점 a 로부터 2년 이내에 있다)
-    act := fun w (x, k, a) => ¬ (∃ e : Entity, ((«변경결정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («2년이내» w a e)))
+    act := fun w (x, k, a) => ¬ (∃ e : Entity, ((«변경결정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Quantity.span .le ({ years := 2 }) w a e)))
     --| 면제: 모두선택부정 (x 는 양자택일 대상 사항 모두를 선택하지 아니한다), 양자수용부정 (x 는 찬성과 반대 양자를 모두 수용하지 아니한다)
     exempt := fun w (x, k, a) => ((«모두선택부정» w k) ∨ («양자수용부정» w k)) }
 
@@ -1468,7 +1465,7 @@ def A27.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 주민투표경비 (x 는 주민투표사무에 필요한 경비 (제27조 제1항 각 호)), 발의 (x 가 주민투표 y 를 발의한다), 지방자치단체장 (x 는 관계 지방자치단체의 장)
     cond := fun w (x, k, z, a) => ((«주민투표경비» w k) ∧ («발의» w x a) ∧ («지방자치단체장/2» w x x))
     --| 행위: 납부 (x 가 y 경비를 z 에 납부한다), 관할선거관리위원회 (x 는 관할선거관리위원회), 3일이내 (사건 a 로부터 e 까지 3일 이내)
-    act := fun w (x, k, z, a) => (∃ e : Entity, ((«납부/4» w e x k z) ∧ («관할선거관리위원회» w z) ∧ (Sym.timely "3일 이내" "" w a e))) }
+    act := fun w (x, k, z, a) => (∃ e : Entity, ((«납부/4» w e x k z) ∧ («관할선거관리위원회» w z) ∧ (Quantity.span .le ({ days := 3 }) w a e))) }
 
 --| 주민투표법 · L009629.A30 · 형벌 (필수, 법원)
 def A30 : SanctionB :=

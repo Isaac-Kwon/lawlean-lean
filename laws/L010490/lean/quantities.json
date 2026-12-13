@@ -1,0 +1,199 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 8,
+  "typed_denotes": 3,
+  "typed_generic": 5,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "실무종사경력5년이상",
+   "owner": "def:실무경력교원",
+   "src": "L010490.A16.P4",
+   "status": "typed",
+   "stem": "실무종사경력□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제11조3항1호5호자격상실",
+   "owner": "A12.N2",
+   "reason": "digits not understood: '5'",
+   "src": "L010490.A12.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "교원수20인이상",
+   "owner": "A16.N3",
+   "src": "L010490.A16.P3",
+   "status": "typed",
+   "stem": "교원수□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 20,
+      "t": "count",
+      "unit": "인"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "교원수20인기준",
+   "owner": "A16.N3",
+   "reason": "digits not understood: '20'",
+   "src": "L010490.A16.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "수업연한3년이상",
+   "owner": "A18.N3",
+   "src": "L010490.A18.P2",
+   "status": "typed",
+   "stem": "수업연한□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "3분의1이상",
+   "owner": "A26.N2",
+   "src": "L010490.A26.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 3,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "3분의1이상",
+   "owner": "A26.N3",
+   "src": "L010490.A26.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 3,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수11",
+   "owner": "A29.N1",
+   "src": "L010490.A29.P1",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3항위원",
+   "owner": "A29.N2",
+   "src": "L010490.A29.P2",
+   "status": "typed",
+   "stem": "□위원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010490.A29.P3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "위반횟수3회이상",
+   "owner": "A40.N1",
+   "src": "L010490.A40",
+   "status": "typed",
+   "stem": "위반횟수□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 3,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "3개월이상",
+   "owner": "A40.N1",
+   "src": "L010490.A40",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

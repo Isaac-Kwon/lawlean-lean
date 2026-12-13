@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014062
 open Lawlean Lawlean.Sym
 
-opaque «1개월이내» : World → Entity → Entity → Prop
 opaque «결정서송달/2» : World → Entity → Entity → Prop
 opaque «공로금지급/1» : World → Entity → Prop
 opaque «기간내» : World → Entity → Entity → Prop
@@ -40,6 +39,9 @@ opaque «행사없음» : World → Entity → Entity → Prop
 opaque «행정주체» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «활동» : World → Entity → Prop
+
+opaque «□조직소속» : Quantity.Value → World → Entity → Prop
+opaque «접수후□경과» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -194,8 +196,6 @@ opaque «새주장증거» : World → Entity → Prop
 opaque «동일내용신청» : World → Entity → Entity → Prop
 
 opaque «공로자주장신청» : World → Entity → Entity → Prop
-
-opaque «제2조조직소속» : World → Entity → Prop
 
 opaque «신청인사망» : World → Entity → Prop
 
@@ -391,7 +391,7 @@ def A3.N1 : NormB (Entity × Entity) :=
     --| 행위: 적용대상제외 (x 는 이 법의 적용대상에서 제외된다)
     act := fun w (x, c) => («적용대상제외» w x)
     --| 면제: 3년경과 (집행이 종료되거나 집행을 받지 아니하기로 확정된 날부터 3년을 경과한 때), 뉘우침현저 (뉘우친 정도가 현저하다고 인정되는 경우), 적용대상자결정 (위원회 c 의 결정에 따라 x 가 이 법의 적용대상자로 결정된다)
-    exempt := fun w (x, c) => ((Sym.evaluative2 "집행이 종료되거나 집행을 받지 아니하기로 확정된 날부터 3년을 경과한 때" "L014062.A3" w x c) ∧ (OT.evaluative "뉘우친 정도가 현저하다고 인정되는 경우" "L014062.A3" w x) ∧ («적용대상자결정» w x c)) }
+    exempt := fun w (x, c) => ((Quantity.span .ge ({ years := 3 }) w x c) ∧ (OT.evaluative "뉘우친 정도가 현저하다고 인정되는 경우" "L014062.A3" w x) ∧ («적용대상자결정» w x c)) }
 
 --| 6ㆍ25전쟁 전후 적 지역에서 활동한 비정규군 공로자 보상에 관한 법률 · L014062.A4.P1.I1 · 규범 N1 (constitutive)
 def A4.N1 : NormB (Entity × Entity) :=
@@ -550,7 +550,7 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 주체: 위원회 (비정규군 공로자 보상심의위원회 (L014062.A4.P1))
     subject := fun w (x, i) => («위원회» w x)
     --| 조건: 지급신청 (x 가 사건 e 로 공로금 지급신청을 했다), 기존결정 (위원회가 지급신청 x 에 대해 이미 결정 y 를 한 상태), 새주장증거 (x 는 새로운 주장이나 증거), 동일내용신청 (지급신청 y 가 x 와 동일한 내용), 공로자주장신청 (신청 y 가 사람 x 를 공로자로 주장), 제2조조직소속 (x 는 제2조제1호 각 목의 조직이나 부대에 소속), 신청인사망 (x 는 신청인이 사망한 상태), 소재불명 (x 는 신청인의 소재를 파악할 수 없는 상태), 사실조사불가능 (x 는 사실조사가 불가능한 상태)
-    cond := fun w (x, i) => ((«지급신청/1» w i) ∧ ((∃ d : Entity, ((«기존결정» w x d) ∧ ¬ («새주장증거» w i) ∧ («동일내용신청» w i d))) ∨ (∃ y : Entity, ((«공로자주장신청» w i y) ∧ ¬ («제2조조직소속» w y))) ∨ («신청인사망» w i) ∨ ((«소재불명» w i) ∧ («사실조사불가능» w i))))
+    cond := fun w (x, i) => ((«지급신청/1» w i) ∧ ((∃ d : Entity, ((«기존결정» w x d) ∧ ¬ («새주장증거» w i) ∧ («동일내용신청» w i d))) ∨ (∃ y : Entity, ((«공로자주장신청» w i y) ∧ ¬ («□조직소속» (.ref "L014062.A2") w y))) ∨ («신청인사망» w i) ∨ ((«소재불명» w i) ∧ («사실조사불가능» w i))))
     --| 행위: 지급신청각하 (사건 e 로 위원회가 지급신청 x 를 각하)
     act := fun w (x, i) => (∃ e : Entity, ((«지급신청각하/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 심사의결 (x 는 위원회의 별도의 심사ㆍ의결)
@@ -566,7 +566,7 @@ def A9.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 공로금결정 (사건 k 에 관해 위원회가 공로금 지급 또는 불지급을 결정함), 결정서정본 (x 는 공로금 지급 또는 불지급 결정서 정본)
     cond := fun w (x, k, e, c, y) => ((«공로금결정» w k x) ∧ («결정서정본» w c) ∧ Sym.«대상» w k c)
     --| 행위: 송달 (x 는 송달), 신청인 (신청인: 공로금 지급을 결정받아 결정서 정본을 송달받은 자)
-    act := fun w (x, k, e, c, y) => (∃ e : Entity, ((«송달» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («신청인» w y) ∧ («1개월이내» w k e))) }
+    act := fun w (x, k, e, c, y) => (∃ e : Entity, ((«송달» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («신청인» w y) ∧ (Quantity.span .le ({ months := 1 }) w k e))) }
 
 --| 6ㆍ25전쟁 전후 적 지역에서 활동한 비정규군 공로자 보상에 관한 법률 · L014062.A10.P1 · 규범 N1 (permission)
 --| 증빙자료 첨부는 신청의 요건으로 읽음
@@ -628,7 +628,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 소제기 (x 가 소송 s 를 제기한다), 결정거침 (소송 s 가 결정 d 를 거쳤다)
     act := fun w (x, s, d) => ((«소제기» w x s) ∧ («결정거침» w s d))
     --| 면제: 지급신청접수 (신청 r 를 위원회 x 가 접수하였다), 접수후1년경과 (신청 r 접수 후 1년이 경과한 시점 a), 상당한이유 (상당한 이유)
-    exempt := fun w (x, s, d) => (∃ r a : Entity, ((«지급신청접수» w r x) ∧ (Sym.timely "1년이 경과한 때" "L014062.A13.P1" w r a) ∧ ¬ (OT.evaluative "상당한 이유" "L014062.A8.P1" w r))) }
+    exempt := fun w (x, s, d) => (∃ r a : Entity, ((«지급신청접수» w r x) ∧ («접수후□경과» (.period { years := 1 }) w r a) ∧ ¬ (OT.evaluative "상당한 이유" "L014062.A8.P1" w r))) }
 
 --| 6ㆍ25전쟁 전후 적 지역에서 활동한 비정규군 공로자 보상에 관한 법률 · L014062.A13.P2 · 규범 N2 (obligation)
 --| 제2항: 제1항 소송의 제기는 결정서 정본 송달일로부터 60일 이내; 재심의결정서 정본 포함
@@ -780,7 +780,8 @@ def A21.P1 : SanctionB :=
     --| 부과 요건: 부정지급 (공로금 c 가 사람 x 에게 거짓 그 밖의 부정한 방법으로 지급됨)
     trigger := fun w x => (∃ c : Entity, («부정지급» w x c))
     capOk := fun w x m => ((«징역기간» w x) → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 6ㆍ25전쟁 전후 적 지역에서 활동한 비정규군 공로자 보상에 관한 법률 · L014062.A10.P2 · 간주 «제8조제1항의 1년을 3개월로 봄»
 def A10.P2.deeming : Deeming :=

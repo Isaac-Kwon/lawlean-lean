@@ -827,7 +827,8 @@ def A29.I2 : SanctionB :=
     --| 부과 요건: 등록 (x 가 사업 i 에 관하여 해양경찰청장에게 등록한다), 수중레저사업 (i 는 수중레저사업이다)
     trigger := fun w x => (∃ e i : Entity, (¬ («등록» w x i) ∧ («수중레저사업» w i) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 수중레저활동의 안전 및 활성화 등에 관한 법률 · L012568.A29.I4 · 형벌 (필수, 법원)
 def A29.I4 : SanctionB :=
@@ -837,7 +838,8 @@ def A29.I4 : SanctionB :=
     --| 부과 요건: 영업정지기간영업 (x 가 제24조에 따른 영업정지 기간 중 영업 i 를 한다)
     trigger := fun w x => (∃ i : Entity, («영업정지기간영업» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 수중레저활동의 안전 및 활성화 등에 관한 법률 · L012568 · 과태료 (필수, 해양경찰청장 또는 시장·군수·구청장)
 def A32.P2 : SanctionB :=

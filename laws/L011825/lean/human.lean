@@ -72,6 +72,9 @@ opaque «하위» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□고시» : Quantity.Value → World → Entity → Prop
+opaque «□선정» : Quantity.Value → World → Entity → Prop
+
 opaque «군공항이전사업» : World → Entity → Prop
 
 opaque «지원체계마련» : World → Entity → Prop
@@ -114,8 +117,6 @@ opaque «지원위결정고시» : World → Entity → Prop
 def «지원위결정고시».delegated : Delegated Unit :=
   { src := "L011825.A2.I5", instrument := "대통령령", what := "군 공항 이전사업 지원위원회의 결정 및 국방부장관의 고시" }
 
-opaque «제5호고시» : World → Entity → Prop
-
 opaque «지원목적» : World → Entity → Entity → Prop
 
 opaque «사업» : World → Entity → Prop
@@ -149,8 +150,6 @@ opaque «관계지방자치단체장» : World → Entity → Prop
 opaque «선정결과통보» : World → Entity → Entity → Prop
 
 opaque «선정» : World → Entity → Entity → Prop
-
-opaque «제2항선정» : World → Entity → Prop
 
 opaque «이전후보지선정» : World → Entity → Entity → Prop
 
@@ -508,7 +507,7 @@ def «이전사업» : World → Entity → Prop :=
 
 --| 군 공항 이전 및 지원에 관한 특별법 · L011825.A2.I7 · 정의 «이전주변지역지방자치단체»
 def «이전주변지역지방자치단체» : World → Entity → Prop :=
-  fun w x => ((«시군구» w x) ∧ («제5호고시» w x))
+  fun w x => ((«시군구» w x) ∧ («□고시» (.ref "L011825.A2.I5") w x))
 
 --| 군 공항 이전 및 지원에 관한 특별법 · L011825.A2.I8 · 정의 «지원사업»
 def «지원사업» : World → Entity → Prop :=
@@ -602,7 +601,7 @@ def A2.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 이전주변지역지방자치단체 (x 는 제5호에 따라 고시된 시군구), 시군구 (x 는 시·군·구(자치구 포함)), 제5호고시 (x 는 제5호 고시 지역)
-    act := fun w x => (∀ x : Entity, ((«이전주변지역지방자치단체» w x) ↔ ((«시군구» w x) ∧ («제5호고시» w x)))) }
+    act := fun w x => (∀ x : Entity, ((«이전주변지역지방자치단체» w x) ↔ ((«시군구» w x) ∧ («□고시» (.ref "L011825.A2.I5") w x)))) }
 
 --| 군 공항 이전 및 지원에 관한 특별법 · L011825.A2.I8 · 규범 N8 (declaration)
 def A2.N8 : NormB (Entity) :=
@@ -659,7 +658,7 @@ def A4.N3 : NormB (Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관)
     subject := fun w (x, e) => («국방부장관» w x)
     --| 조건: 선정 (x 가 지역 y 를 예비이전후보지로 선정하는 사건 (사건 c 의 대상)), 제2항선정 (x 가 제2항에 따라 예비이전후보지를 선정하는 경우에 해당함)
-    cond := fun w (x, e) => (∃ c : Entity, ((«선정» w e c) ∧ («제2항선정» w x)))
+    cond := fun w (x, e) => (∃ c : Entity, ((«선정» w e c) ∧ («□선정» (.ref "L011825.A4.P2") w x)))
     --| 행위: 협의 (사건 e 에서 x 가 y 와 지원계획에 관해 미리 협의함), 관계지방자치단체장 (x 는 예비이전후보지 관계 지방자치단체의 장), 선정결과통보 (사건 e 에서 국방부장관이 예비이전후보지 선정 결과 c 를 통보)
     act := fun w (x, e) => (∃ c : Entity, (∃ e1 e2 y : Entity, ((«협의» w e1 y) ∧ Sym.«행위자» w e1 x ∧ Sym.«상대방» w e1 y ∧ («관계지방자치단체장» w y) ∧ Sym.«대상» w e1 c ∧ («선정결과통보» w e2 c) ∧ Sym.«행위자» w e2 x))) }
 

@@ -85,7 +85,6 @@ opaque «작성/1» : World → Entity → Prop
 opaque «장» : World → Entity → Prop
 opaque «전문위원회검토요청/1» : World → Entity → Prop
 opaque «절차간소화/1» : World → Entity → Prop
-opaque «제26조제2항적용» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출거절정당사유주장» : World → Entity → Entity → Prop
@@ -121,6 +120,12 @@ opaque «협조/1» : World → Entity → Prop
 opaque «협조따름» : World → Entity → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «협회» : World → Entity → Prop
+
+opaque «□금지» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «위원장포함□» : Quantity.Value → World → Entity → Prop
+
+opaque «제3호해당위원5인이상» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -257,10 +262,6 @@ opaque «위촉» : World → Entity → Entity → Prop
 opaque «지명» : World → Entity → Entity → Prop
 
 opaque «산업통상부공무원» : World → Entity → Prop
-
-opaque «위원장포함25인이내» : World → Entity → Prop
-
-opaque «제3호해당위원5인이상» : World → Entity → Prop
 
 opaque «사전검토» : World → Entity → Entity → Prop
 
@@ -582,8 +583,6 @@ opaque «개입인지» : World → Entity → Entity → Prop
 
 opaque «중대과실개입» : World → Entity → Entity → Prop
 
-opaque «제1호행위» : World → Entity → Prop
-
 opaque «소개알선유인» : World → Entity → Entity → Prop
 
 opaque «국가핵심기술수출승인위반» : World → Entity → Entity → Prop
@@ -603,8 +602,6 @@ def «대통령령경로».delegated : Delegated Unit :=
   { src := "L010306.A14.I12", instrument := "대통령령", what := "산업기술 관련 소송 등 적법한 경로의 범위" }
 
 opaque «사실» : World → Entity → Prop
-
-opaque «제14조금지» : World → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -1439,7 +1436,7 @@ def A7.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 위원장 (x 는 산업기술보호위원회의 위원장 (산업통상부장관)), 위원장포함25인이내 (위원회 구성원이 위원장 1인을 포함한 25인 이내임)
-    act := fun w x => (∃ y : Entity, ((«위원장» w y) ∧ («위원장포함25인이내» w x))) }
+    act := fun w x => (∃ y : Entity, ((«위원장» w y) ∧ («위원장포함□» (.bound .le (.count 25 "인")) w x))) }
 
 --| 산업기술의 유출방지 및 보호에 관한 법률 · L010306.A7.P2 · 규범 N7 (obligation)
 def A7.N7 : NormB (Entity) :=
@@ -2216,7 +2213,7 @@ def A14.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, k) => True
     --| 조건: 산업기술 (x 는 산업기술이다), 제14조금지 (행위 k 는 제14조 각 호의 금지 행위)
-    cond := fun w (x, i, k) => ((«산업기술» w i) ∧ («제14조금지» w k))
+    cond := fun w (x, i, k) => ((«산업기술» w i) ∧ («□금지» (.ref "L010306.A14") w k))
     --| 행위: 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐))
     act := fun w (x, i, k) => ¬ («행위» w k) }
 
@@ -2973,7 +2970,7 @@ def A28.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 조정위원회 (x 는 산업기술유출 분쟁을 조정하는 조정위원회)
     subject := fun w (x, y, c, a) => («조정위원회» w x)
     --| 조건: -
-    cond := fun w (x, y, c, a) => ((«조정안작성» w x c) ∧ («제26조제2항적용» w c))
+    cond := fun w (x, y, c, a) => ((«조정안작성» w x c) ∧ («□적용» (.ref "L010306.A26.P2") w c))
     --| 행위: 당사자 (x 는 계약·소송 등 y 의 당사자), 제시 (사건 e 로 조정안 c 를 당사자 y 에게 제시함), 지체없이 (사건 a 에서 e 까지 지체 없이 이루어짐)
     act := fun w (x, y, c, a) => (∀ z : Entity, ((«당사자» w z y) → (∃ e : Entity, ((«제시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«내용» w e c ∧ (Sym.timely "지체 없이" "L010306.A11_2.P2" w a e))))) }
 
@@ -3128,7 +3125,8 @@ def A37.P1 : SanctionB :=
     --| 부과 요건: 예비음모 (x 는 제36조 죄를 범할 목적으로 예비 또는 음모한 자)
     trigger := fun w x => («예비음모» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 산업기술의 유출방지 및 보호에 관한 법률 · L010306.A37.P2 · 형벌 (필수, 법원)
 def A37.P2 : SanctionB :=
@@ -3138,7 +3136,8 @@ def A37.P2 : SanctionB :=
     --| 부과 요건: 예비음모 (x 는 제36조 죄를 범할 목적으로 예비 또는 음모한 자)
     trigger := fun w x => («예비음모» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 산업기술의 유출방지 및 보호에 관한 법률 · L010306.A38 · 벌금 (필수, 법원)
 def A38.N1_2 : SanctionB :=
@@ -3158,7 +3157,8 @@ def A39.P1.I1 : SanctionB :=
     --| 부과 요건: 판정신청서류미제출 (x 는 제9조의2제3항에 따른 판정신청서류를 제출하지 아니하거나 허위로 제출한 자)
     trigger := fun w x => («판정신청서류미제출» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 산업기술의 유출방지 및 보호에 관한 법률 · L010306.A39.P1.I2 · 과태료 (필수, 산업통상부장관)
 def A39.P1.I2 : SanctionB :=
@@ -3168,7 +3168,8 @@ def A39.P1.I2 : SanctionB :=
     --| 부과 요건: 보유기관등록미신청 (x 는 제9조의3제1항에 따른 국가핵심기술 보유기관 등록을 신청하지 아니한 자)
     trigger := fun w x => («보유기관등록미신청» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 산업기술의 유출방지 및 보호에 관한 법률 · L010306.A39.P1.I3 · 과태료 (필수, 산업통상부장관)
 def A39.P1.I3 : SanctionB :=
@@ -3178,7 +3179,8 @@ def A39.P1.I3 : SanctionB :=
     --| 부과 요건: 보호조치거부방해기피 (x 는 제10조제3항을 위반하여 국가핵심기술의 보호조치를 거부·방해 또는 기피한 자)
     trigger := fun w x => («보호조치거부방해기피» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 산업기술의 유출방지 및 보호에 관한 법률 · L010306.A39.P1.I4 · 과태료 (필수, 산업통상부장관)
 def A39.P1.I4 : SanctionB :=
@@ -3188,7 +3190,8 @@ def A39.P1.I4 : SanctionB :=
     --| 부과 요건: 협조요청거부 (x 는 제11조제10항 및 제11조의2제12항에 따른 협조 요청을 정당한 사유 없이 거부한 자)
     trigger := fun w x => («협조요청거부» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 산업기술의 유출방지 및 보호에 관한 법률 · L010306.A39.P1.I5 · 과태료 (필수, 산업통상부장관)
 def A39.P1.I5 : SanctionB :=
@@ -3198,7 +3201,8 @@ def A39.P1.I5 : SanctionB :=
     --| 부과 요건: 조치명령불따름 (x 는 제13조제3항에 따른 조치명령에 따르지 아니한 자)
     trigger := fun w x => («조치명령불따름» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 산업기술의 유출방지 및 보호에 관한 법률 · L010306.A39.P1.I6 · 과태료 (필수, 산업통상부장관)
 def A39.P1.I6 : SanctionB :=
@@ -3208,7 +3212,8 @@ def A39.P1.I6 : SanctionB :=
     --| 부과 요건: 침해신고미이행 (x 는 제15조제1항에 따른 산업기술 침해신고를 하지 아니한 자)
     trigger := fun w x => («침해신고미이행» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 산업기술의 유출방지 및 보호에 관한 법률 · L010306.A39.P1.I7 · 과태료 (필수, 산업통상부장관)
 def A39.P1.I7 : SanctionB :=
@@ -3218,6 +3223,7 @@ def A39.P1.I7 : SanctionB :=
     --| 부과 요건: 자료제출위반 (x 는 제17조제2항을 위반하여 관련 자료를 제출하지 아니하거나 허위로 제출한 자)
     trigger := fun w x => («자료제출위반» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 end Lawlean.Sym.L010306

@@ -19,7 +19,6 @@ opaque «국가및지방자치단체» : World → Entity → Prop
 opaque «권고/1» : World → Entity → Prop
 opaque «기업집단지정/1» : World → Entity → Prop
 opaque «기준일설정/1» : World → Entity → Prop
-opaque «기한60일이내» : World → Entity → Entity → Prop
 opaque «노력» : World → Entity → Entity → Prop
 opaque «누설/1» : World → Entity → Prop
 opaque «대신요청/3» : World → Entity → Entity → Entity → Prop
@@ -72,7 +71,6 @@ opaque «일부사항제출/1» : World → Entity → Prop
 opaque «적용/1» : World → Entity → Prop
 opaque «적용배제/2» : World → Entity → Entity → Prop
 opaque «절차진행/1» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출당시» : World → Entity → Prop
 opaque «제출요구/1» : World → Entity → Prop
@@ -101,6 +99,25 @@ opaque «행정규제개선요청/1» : World → Entity → Prop
 opaque «행정규제개선필요사항» : World → Entity → Prop
 opaque «행정재정지원/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□규정적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당자» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «요청받은날부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «통보받은날부터□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «독점18조3항1호» : World → Entity → Prop
+
+opaque «독점18조3항2호» : World → Entity → Prop
+
+opaque «제18조4항적용제외» : World → Entity → Prop
+
+opaque «규정24조» : World → Entity → Prop
+
+opaque «규정31조3항2호» : World → Entity → Prop
+
+opaque «산업집적법제39조1항» : World → Entity → Prop
 
 opaque «활력제고» : World → Entity → Entity → Prop
 
@@ -341,8 +358,6 @@ opaque «지원신청» : World → Entity → Prop
 opaque «주무부처장승인» : World → Entity → Prop
 
 opaque «포함사항» : World → Entity → Entity → Prop
-
-opaque «기간5년이내» : World → Entity → Prop
 
 opaque «둘이상기업» : World → Entity → Prop
 
@@ -644,8 +659,6 @@ def «유예기준».delegated : Delegated Unit :=
 
 opaque «계획기간» : World → Entity → Entity → Prop
 
-opaque «제18조규정적용» : World → Entity → Entity → Prop
-
 opaque «자회사아닌계열주식소유» : World → Entity → Entity → Prop
 
 opaque «지주회사해당» : World → Entity → Entity → Prop
@@ -653,10 +666,6 @@ opaque «지주회사해당» : World → Entity → Entity → Prop
 opaque «계획제출» : World → Entity → Entity → Prop
 
 opaque «자회사» : World → Entity → Entity → Prop
-
-opaque «독점18조3항1호» : World → Entity → Prop
-
-opaque «독점18조3항2호» : World → Entity → Prop
 
 opaque «지주회사자회사» : World → Entity → Entity → Prop
 
@@ -682,8 +691,6 @@ opaque «주식소유비율50이상» : World → Entity → Entity → Prop
 
 opaque «소유승인기업2이하» : World → Entity → Prop
 
-opaque «제18조4항적용제외» : World → Entity → Prop
-
 opaque «사업재편계획제출당시손자회사» : World → Entity → Entity → Prop
 
 opaque «변제» : World → Entity → Entity → Prop
@@ -708,27 +715,11 @@ opaque «부채액초과» : World → Entity → Entity → Prop
 
 opaque «처분기간» : World → Entity → Entity → Prop
 
-opaque «규정21조2항» : World → Entity → Prop
-
-opaque «규정22조2항1호» : World → Entity → Prop
-
-opaque «규정24조» : World → Entity → Prop
-
-opaque «규정31조3항2호» : World → Entity → Prop
-
-opaque «6개월» : World → Entity → Prop
-
-opaque «1년» : World → Entity → Prop
-
-opaque «3년» : World → Entity → Prop
-
 opaque «요청기업» : World → Entity → Prop
 
 opaque «병행절차» : World → Entity → Entity → Prop
 
 opaque «인가소요기간» : World → Entity → Entity → Prop
-
-opaque «제10조기간» : World → Entity → Entity → Prop
 
 opaque «산입» : World → Entity → Entity → Prop
 
@@ -850,8 +841,6 @@ opaque «처분» : World → Entity → Entity → Prop
 
 opaque «사업재편계획실행» : World → Entity → Entity → Prop
 
-opaque «산업집적법제39조1항» : World → Entity → Prop
-
 opaque «양도차익일정금액» : World → Entity → Entity → Prop
 def «양도차익일정금액».delegated : Delegated Unit :=
   { src := "L012502.A31_2.P2", instrument := "대통령령", what := "매각대금 중 양도차익의 일정금액 이상" }
@@ -908,10 +897,6 @@ opaque «결과» : World → Entity → Prop
 
 opaque «절차진행» : World → Entity → Entity → Prop
 
-opaque «제1호절차» : World → Entity → Prop
-
-opaque «제2호절차» : World → Entity → Prop
-
 opaque «대통령령기간위임» : World → Entity → Prop
 def «대통령령기간위임».delegated : Delegated Unit :=
   { src := "L012502.A32.P2.I1", instrument := "대통령령", what := "판단 통보 기간" }
@@ -933,8 +918,6 @@ opaque «보완방안» : World → Entity → Prop
 opaque «요청처리» : World → Entity → Entity → Prop
 
 opaque «주무부처요청받음» : World → Entity → Entity → Prop
-
-opaque «제32조2항준용» : World → Entity → Entity → Prop
 
 opaque «이행저해행정규제» : World → Entity → Entity → Prop
 
@@ -1061,8 +1044,6 @@ opaque «자료제출불이행» : World → Entity → Prop
 opaque «시정요청불이행» : World → Entity → Prop
 
 opaque «비밀유지위반» : World → Entity → Prop
-
-opaque «제37조해당자» : World → Entity → Prop
 
 opaque «과태료부과방법절차» : World → Entity → Prop
 def «과태료부과방법절차».delegated : Delegated Unit :=
@@ -1429,7 +1410,7 @@ def A9.N3 : NormB (Entity) :=
     --| 조건: 사업재편계획 (기업이 사업재편을 추진하기 위해 제9조 승인을 받을 목적으로 작성한 계획)
     cond := fun w p => («사업재편계획» w p)
     --| 행위: 기간5년이내 (x 는 5년을 넘지 아니하는 사업재편계획기간)
-    act := fun w p => («기간5년이내» w p) }
+    act := fun w p => («기간□» (.bound .le (.period { years := 5 })) w p) }
 
 --| 기업 활력 제고를 위한 특별법 · L012502.A9.P4 · 규범 N4 (obligation)
 def A9.N4 : NormB (Entity × Entity) :=
@@ -1680,7 +1661,7 @@ def A15.N2 : NormB (Entity × Entity) :=
     --| 조건: 사업재편계획기간 (x 승인기업의 승인된 사업재편계획 기간 y)
     cond := fun w (x, t) => («사업재편계획기간» w t x)
     --| 행위: 적용횟수제한 (제1항 규정의 적용이 기간 t 중 한 차례로 제한됨)
-    act := fun w (x, t) => (∃ auto13 : Entity, ((«제1항» w auto13) ∧ («적용횟수제한» w auto13 t))) }
+    act := fun w (x, t) => (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.ref "L012502.A15.P1")) ∧ («적용횟수제한» w auto13 t))) }
 
 --| 기업 활력 제고를 위한 특별법 · L012502.A17 · 규범 N1 (constitutive)
 --| 100분의 90 이상을 3분의 2 이상으로 치환하는 효과 (조문이 기준 치환)
@@ -1794,7 +1775,7 @@ def A20.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 승인기업 (x 는 승인기업 (이 법에 따라 승인을 받은 기업))
     subject := fun w (x, y, s, e, k) => («승인기업» w x)
     --| 조건: 합병등 (사건 e 는 x 가 사업재편계획에 따라 하는 합병 등 행위다), 소유 (y 는 주식 s 를 소유하고 있다), 주주 (x 는 회사 y 의 주주), 반대의사통지 (사건 e 로 주주 y 가 결의 k 에 반대하는 의사를 주주총회 전에 회사 x 에게 서면 통지), 결의일 (사건 e 는 결의 k 의 날), 10일이내 (사건 a 가 사건 e 로부터 10일 이내)
-    cond := fun w (x, y, s, e, k) => (∃ k : Entity, ((«합병등/1» w k) ∧ («소유» w y s) ∧ («주주» w y x) ∧ («반대의사통지» w k x y) ∧ («결의일» w e k) ∧ (Sym.timely "10일 이내" "L012502.A20.P1" w e k)))
+    cond := fun w (x, y, s, e, k) => (∃ k : Entity, ((«합병등/1» w k) ∧ («소유» w y s) ∧ («주주» w y x) ∧ («반대의사통지» w k x y) ∧ («결의일» w e k) ∧ (Quantity.span .le ({ days := 10 }) w e k)))
     --| 행위: 매수청구 (사건 e 로 주주 y 가 회사 x 에게 주식 s 의 매수를 청구)
     act := fun w (x, y, s, e, k) => («매수청구» w e x y s) }
 
@@ -1808,11 +1789,11 @@ def A20.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 매수청구 (사건 e 로 주주 y 가 회사 x 에게 주식 s 의 매수를 청구)
     cond := fun w (x, y, s, e, a) => (∃ e0 : Entity, («매수청구» w e0 x y s))
     --| 행위: 매수 (사건 e 로 승인기업 x 가 청구 y 에 따라 주식 s 를 매수), 6개월이내 (사건 a 가 사건 e 로부터 6개월 이내)
-    act := fun w (x, y, s, e, a) => (∃ e0 : Entity, (∃ e : Entity, ((«매수» w e x y s) ∧ (Sym.timely "6개월 이내" "L012502.A20.P2" w e e0))))
+    act := fun w (x, y, s, e, a) => (∃ e0 : Entity, (∃ e : Entity, ((«매수» w e x y s) ∧ (Quantity.span .le ({ months := 6 }) w e e0))))
     --| 면제: 주권상장법인 (x 는 주권상장법인)
     exempt := fun w (x, y, s, e, a) => ((«주권상장법인» w x) ∧ False)
     --| 대체 이행: 매수 (사건 e 로 승인기업 x 가 청구 y 에 따라 주식 s 를 매수), 3개월이내 (사건 a 가 사건 e 로부터 3개월 이내), 주권상장법인 (x 는 주권상장법인)
-    alt := fun w (x, y, s, e, a) => (∃ e0 : Entity, (∃ e : Entity, ((«매수» w e x y s) ∧ (Sym.timely "3개월 이내" "L012502.A20.P2" w e e0) ∧ («주권상장법인» w x)))) }
+    alt := fun w (x, y, s, e, a) => (∃ e0 : Entity, (∃ e : Entity, ((«매수» w e x y s) ∧ (Quantity.span .le ({ months := 3 }) w e e0) ∧ («주권상장법인» w x)))) }
 
 --| 기업 활력 제고를 위한 특별법 · L012502.A20_2.P1 · 규범 N1 (permission)
 --| 「기업구조조정 촉진법」 제2조제5호 주채권은행 정의 인용
@@ -1834,7 +1815,7 @@ def A21.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 승인기업 (x 는 승인기업 (이 법에 따라 승인을 받은 기업))
     subject := fun w (x, g, u) => («승인기업» w x)
     --| 조건: 승인받음 (x 가 사업재편계획 y 의 승인을 받은 사건 e (제10조에 따른 승인)), 계획기간 (기간 g 는 기업 x 의 승인된 사업재편계획기간), 제18조규정적용 (u 는 독점규제법 제18조제2항 제1호 내지 제3호 규정 중 하나이고 x 에 대해 적용 대상임)
-    cond := fun w (x, g, u) => ((«승인받음/1» w x) ∧ («계획기간» w g x) ∧ («제18조규정적용» w u x))
+    cond := fun w (x, g, u) => ((«승인받음/1» w x) ∧ («계획기간» w g x) ∧ («□규정적용» (.ref "L012502.A18") w u x))
     --| 행위: 적용 (지원 x 가 기업 y 에 적용됨)
     act := fun w (x, g, u) => ¬ («적용» w u x)
     --| 면제: 자회사아닌계열주식소유 (x 가 자회사가 아닌 국내계열회사의 주식을 소유함 (사건 또는 상태 c))
@@ -1926,7 +1907,7 @@ def A24.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 승인사업재편계획 (사업재편계획 p 가 기업 x 에 대해 승인받은 것)
     cond := fun w (x, p, t) => («승인사업재편계획» w p x)
     --| 행위: 처분기간 (사건 e 에 적용되는 주식 처분 기간 t), 1년 (기간 t 가 1년)
-    act := fun w (x, p, t) => (∀ t : Entity, ((«처분기간» w p t) → («1년» w t)))
+    act := fun w (x, p, t) => (∀ t : Entity, ((«처분기간» w p t) → (Quantity.denotes w t (.period { years := 1 }))))
     --| 면제: 순환출자형성계열출자 (계열출자 c 가 담보권 실행 또는 대물변제 수령에 따라 순환출자를 형성하는 것)
     exempt := fun w (x, p, t) => (∃ c : Entity, («순환출자형성계열출자» w c p)) }
 
@@ -1940,7 +1921,7 @@ def A24.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 승인사업재편계획 (사업재편계획 p 가 기업 x 에 대해 승인받은 것), 채무보증제공 (기업 x 가 기업 y 에게 사업재편계획 p 에 따라 채무보증을 제공하는 것)
     cond := fun w (x, y, p) => ((«승인사업재편계획» w p x) ∧ («채무보증제공» w x y p))
     --| 행위: 적용 (지원 x 가 기업 y 에 적용됨), 규정24조 (독점규제법 제24조), 규정31조3항2호 (독점규제법 제31조제3항제2호), 3년 (기간 t 가 3년)
-    act := fun w (x, y, p) => (∃ e : Entity, (¬ (∃ auto16 : Entity, ((«규정24조» w auto16) ∧ («적용/1» w auto16))) ∧ ¬ (∃ auto17 : Entity, ((«규정31조3항2호» w auto17) ∧ («적용/1» w auto17))) ∧ («3년» w e))) }
+    act := fun w (x, y, p) => (∃ e : Entity, (¬ (∃ auto16 : Entity, ((«규정24조» w auto16) ∧ («적용/1» w auto16))) ∧ ¬ (∃ auto17 : Entity, ((«규정31조3항2호» w auto17) ∧ («적용/1» w auto17))) ∧ (Quantity.denotes w e (.period { years := 3 })))) }
 
 --| 기업 활력 제고를 위한 특별법 · L012502.A24.P3 · 규범 N3 (constitutive)
 --| N2 적용 배제 사유: 상호출자제한기업집단 새로 지정 또는 자본총액의 2배를 초과하는 부채액 보유 (N2 의 적용을 배제하는 조건 재서술)
@@ -2155,7 +2136,7 @@ def A31_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 산업용지등 (x 는 산업용지 또는 공장 및 건축물과 그 밖의 시설(산업용지등)), 처분 (사건 e 에서 행위자 x 가 산업용지등 i 를 처분), 소유권이전등기일 (사건 a 의 소유권이전등기일이 기준일)
     cond := fun w (x, i, a) => (∃ e0 : Entity, ((«산업용지등» w i) ∧ («처분/3» w e0 x i) ∧ («소유권이전등기일» w a e0)))
     --| 행위: 신고 (사건 e 에서 x 가 관리기관 등에 신고), 주무부처장 (x 는 사업재편계획 대상 사업 분야의 진흥업무를 수행하는 중앙행정기관의 장), 지체없이 (사건 a 와 e 사이 시간 간격이 지체 없음 (불확정))
-    act := fun w (x, i, a) => (∃ e : Entity, ((«신고» w e x) ∧ (∃ auto23 : Entity, ((«주무부처장» w auto23) ∧ Sym.«상대방» w e auto23)) ∧ (Sym.evaluative2 "지체 없이" "L012502.A32.P2.I2" w a e) ∧ («기한60일이내» w a e))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«신고» w e x) ∧ (∃ auto23 : Entity, ((«주무부처장» w auto23) ∧ Sym.«상대방» w e auto23)) ∧ (Sym.evaluative2 "지체 없이" "L012502.A32.P2.I2" w a e) ∧ (Quantity.span .le ({ days := 60 }) w a e))) }
 
 --| 기업 활력 제고를 위한 특별법 · L012502.A31_2.P5 · 규범 N6 (constitutive)
 def A31_2.N6 : NormB (Entity × Entity × Entity) :=
@@ -2214,7 +2195,7 @@ def A32.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 요청사항 (c 는 사건 k 에서 주무부처의 장이 받은 확인요청사항), 소관법령등 (c 는 주무부처 k 의 소관 법령등에 해당함), 요청 (e 는 사건 c 로 확인을 요청하는 행위)
     cond := fun w (x, c, a) => ((«요청사항» w c x) ∧ («소관법령등» w c x) ∧ (∃ e : Entity, ((«요청/1» w e) ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c ∧ («인지» w a) ∧ Sym.«행위자» w a x)))
     --| 행위: 통보 (e 는 사건 c 로 통보하는 행위), 여부 (c 는 법령등의 해석 및 적용 여부에 관한 판단 결과), 요청받은날부터60일이내 (기간 a 가 사건 e 로부터 60일 이내)
-    act := fun w (x, c, a) => (∃ y : Entity, (∃ e d : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e d ∧ («여부» w d c) ∧ (Sym.timely "요청받은 날부터 최대 60일 이내" "L012502.A32.P2.I1" w a e)))) }
+    act := fun w (x, c, a) => (∃ y : Entity, (∃ e d : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e d ∧ («여부» w d c) ∧ («요청받은날부터□» (.bound .le (.period { days := 60 })) w a e)))) }
 
 --| 기업 활력 제고를 위한 특별법 · L012502.A32.P2.I2 · 규범 N5 (obligation)
 --| 수신 상대는 해당 주무부처의 장
@@ -2226,7 +2207,7 @@ def A32.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 관계기관외소관 (c 는 주무부처 외 관계기관의 소관 법령등에 해당함), 통보 (e 는 사건 c 로 통보하는 행위)
     cond := fun w (x, c, a) => ((«관계기관외소관» w c x) ∧ (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«내용» w e c)))
     --| 행위: 통보 (e 는 사건 c 로 통보하는 행위), 여부 (c 는 법령등의 해석 및 적용 여부에 관한 판단 결과), 통보받은날부터60일이내 (기간 a 가 사건 e 로부터 60일 이내)
-    act := fun w (x, c, a) => (∃ e d : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e d ∧ («여부» w d c) ∧ (Sym.timely "통보받은 날부터 최대 60일 이내" "L012502.A32.P2.I2" w a e))) }
+    act := fun w (x, c, a) => (∃ e d : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e d ∧ («여부» w d c) ∧ («통보받은날부터□» (.bound .le (.period { days := 60 })) w a e))) }
 
 --| 기업 활력 제고를 위한 특별법 · L012502.A32.P2.I2 · 규범 N6 (obligation)
 --| 이 경우 = 관계기관 통보 절차에 따른 경우; 상대방 y = 해당 기업
@@ -2285,7 +2266,7 @@ def A33.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 주무부처요청받음 (x 가 행정규제 개선 요청을 받은 주무부처의 장), 행정규제개선요청 (사건 e 로 기업 x 가 행정규제 개선 c 를 주무부처 장에게 요청함)
     cond := fun w (x, c, e) => ((«주무부처요청받음/1» w x) ∧ («행정규제개선요청/1» w e) ∧ Sym.«내용» w e c)
     --| 행위: 요청처리 (사건 e 로 주무부처장 x 가 요청사항 c 를 처리함), 제32조2항준용 (사건 e 에 제32조제2항 각 호가 준용됨)
-    act := fun w (x, c, e) => (∃ e2 : Entity, ((«요청처리/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ («제32조2항준용» w e2 c))) }
+    act := fun w (x, c, e) => (∃ e2 : Entity, ((«요청처리/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ («□준용» (.ref "L012502.A32.P2") w e2 c))) }
 
 --| 기업 활력 제고를 위한 특별법 · L012502.A33.P3 · 규범 N5 (permission)
 --| 제11조제8항 조사과정에서 발견한 경우
@@ -2493,7 +2474,8 @@ def A38.P1 : SanctionB :=
     --| 부과 요건: 거짓부정수단 (x 가 거짓이나 부정한 방법으로 계획 y 를 승인받음)
     trigger := fun w x => (∃ x y : Entity, («거짓부정수단» w x y))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 30000000)))] }
 
 --| 기업 활력 제고를 위한 특별법 · L012502.A38.P2 · 과태료 (필수, 산업통상부장관)
 def A38.P2 : SanctionB :=
@@ -2503,7 +2485,8 @@ def A38.P2 : SanctionB :=
     --| 부과 요건: 계획기간내미실시 (x 가 계획 y 의 계획기간 내 사업재편을 정당한 사유 없이 실시하지 않음)
     trigger := fun w x => (∃ x y : Entity, («계획기간내미실시» w x y))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 20000000)))] }
 
 --| 기업 활력 제고를 위한 특별법 · L012502.A38.P3 · 과태료 (필수, 산업통상부장관)
 def A38.P3 : SanctionB :=
@@ -2513,17 +2496,19 @@ def A38.P3 : SanctionB :=
     --| 부과 요건: 승인기업 (x 는 승인기업 (이 법에 따라 승인을 받은 기업)), 보고의무불이행 (x 가 제11조제1항의 보고의무를 이행하지 않음), 자료제출불이행 (x 가 제11조제2항의 자료제출을 이행하지 않음), 시정요청불이행 (x 가 제11조제3항의 시정요청을 이행하지 않음)
     trigger := fun w x => (∃ x : Entity, ((«승인기업» w x) ∧ ((«보고의무불이행» w x) ∨ («자료제출불이행» w x) ∨ («시정요청불이행» w x))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 기업 활력 제고를 위한 특별법 · L012502.A38.P4 · 과태료 (필수, 산업통상부장관)
 def A38.P4 : SanctionB :=
   { src := "L012502.A38.P4", sort := "과태료", imposer := "산업통상부장관", mandatory := true
     --| 주체: 제37조해당자 (x 는 제37조 각 호의 자), 과태료 (x 는 과태료 처분의 대상이 되는 금전벌)
-    subject := fun w x => (∀ x : Entity, ((«제37조해당자» w x) → («과태료» w x)))
+    subject := fun w x => (∀ x : Entity, ((«□해당자» (.ref "L012502.A37") w x) → («과태료» w x)))
     --| 부과 요건: 제37조해당자 (x 는 제37조 각 호의 자), 비밀유지위반 (x 가 제37조의 비밀유지 의무를 위반함)
-    trigger := fun w x => (∃ x : Entity, ((«제37조해당자» w x) ∧ («비밀유지위반» w x)))
+    trigger := fun w x => (∃ x : Entity, ((«□해당자» (.ref "L012502.A37") w x) ∧ («비밀유지위반» w x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 기업 활력 제고를 위한 특별법 · L012502 · 간주 «불공정거래행위 해당하지 아니함»
 def A24_3.P4 : Deeming :=

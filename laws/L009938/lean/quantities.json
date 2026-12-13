@@ -1,0 +1,144 @@
+{
+ "counts": {
+  "typed": 8,
+  "typed_denotes": 1,
+  "typed_generic": 7
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "5년마다",
+   "owner": "A5_3.N1",
+   "src": "L009938.A5_3.P1",
+   "status": "typed",
+   "stem": "□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5항계약",
+   "owner": "A18_3.N5",
+   "src": "L009938.A18_3.P5",
+   "status": "typed",
+   "stem": "□계약",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009938.A18_3.P5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5항계약",
+   "owner": "A18_3.N6",
+   "src": "L009938.A18_3.P6",
+   "status": "typed",
+   "stem": "□계약",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009938.A18_3.P5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항각호행위",
+   "owner": "A19_2.N1",
+   "src": "L009938.A19_2.P1",
+   "status": "typed",
+   "stem": "□각호행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009938.A19_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항각호행위",
+   "owner": "A19_2.N2",
+   "src": "L009938.A19_2.P2",
+   "status": "typed",
+   "stem": "□각호행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009938.A19_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "연장1회한정",
+   "owner": "A19_2.N8",
+   "src": "L009938.A19_2.P6",
+   "status": "typed",
+   "stem": "연장□한정",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "180일이내",
+   "owner": "A19_2.N8",
+   "src": "L009938.A19_2.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 180,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항각호행위",
+   "owner": "A19_2.N14",
+   "src": "L009938.A19_2.P10",
+   "status": "typed",
+   "stem": "□각호행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009938.A19_2.P1"
+    }
+   ]
+  }
+ ]
+}

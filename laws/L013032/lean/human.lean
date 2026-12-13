@@ -49,6 +49,8 @@ opaque «해산사항» : World → Entity → Prop
 opaque «회계감사/1» : World → Entity → Prop
 opaque «회의» : World → Entity → Prop
 
+opaque «□과태료» : Quantity.Value → World → Entity → Prop
+
 opaque «국가» : World → Entity → Prop
 
 opaque «국회» : World → Entity → Prop
@@ -369,8 +371,6 @@ opaque «사무» : World → Entity → Prop
 
 opaque «국회사무총장» : World → Entity → Prop
 
-opaque «제26조위반» : World → Entity → Prop
-
 opaque «비밀다른용도사용» : World → Entity → Entity → Prop
 
 opaque «비밀» : World → Entity → Prop
@@ -407,17 +407,11 @@ opaque «비밀누설» : World → Entity → Prop
 
 opaque «비밀사용» : World → Entity → Prop
 
-opaque «징역2년이하» : World → Entity → Prop
-
-opaque «벌금2천만원이하» : World → Entity → Prop
-
 opaque «동일명칭사용» : World → Entity → Prop
 
 opaque «과태료» : World → Entity → Prop
 
 opaque «과태료부과징수» : World → Entity → Entity → Prop
-
-opaque «제1항과태료» : World → Entity → Prop
 
 --| 국회미래연구원법 · L013032.A1 · 규범 N1 (declaration)
 --| 설립은 법 자체가 선언하는 constitutive 효과이며 수범자 없음; 목적 선언 부분은 N1 의 목적 술어로 보완 가능
@@ -1270,7 +1264,7 @@ def A31.N2 : NormB (Entity × Entity) :=
     --| 주체: 국회사무총장 (x 는 국회사무총장)
     subject := fun w (x, c) => («국회사무총장» w x)
     --| 조건: 제1항과태료 (x 는 제31조 제1항에 따른 과태료)
-    cond := fun w (x, c) => («제1항과태료» w c)
+    cond := fun w (x, c) => («□과태료» (.ref "L013032.A31.P1") w c)
     --| 행위: 과태료부과징수 (x 가 과태료 c 를 부과ㆍ징수함 (국회사무총장))
     act := fun w (x, c) => (∃ e : Entity, ((«과태료부과징수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) }
 
@@ -1282,7 +1276,8 @@ def A31.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A27.N1 w (x, c)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 국회미래연구원법 · L013032 · 간주 «공무원»
 def A29 : Deeming :=

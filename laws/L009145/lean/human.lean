@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009145
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «감면» : World → Entity → Entity → Entity → Prop
 opaque «개선권고/1» : World → Entity → Prop
 opaque «결산주체» : World → Entity → Entity → Prop
@@ -89,6 +88,9 @@ opaque «합병절차영업양수간이합병» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «환수» : World → Entity → Entity → Prop
 
+opaque «□시책» : Quantity.Value → World → Entity → Prop
+opaque «연구개발예산□» : Quantity.Value → World → Entity → Prop
+
 opaque «기반확충» : World → Entity → Entity → Prop
 
 opaque «기술경쟁력강화» : World → Entity → Entity → Prop
@@ -104,8 +106,6 @@ opaque «시책수립» : World → Entity → Entity → Prop
 opaque «시책시행» : World → Entity → Entity → Prop
 
 opaque «공공연구기관» : World → Entity → Prop
-
-opaque «제1항시책» : World → Entity → Prop
 
 opaque «이법적용» : World → Entity → Prop
 
@@ -410,8 +410,6 @@ opaque «상인» : World → Entity → Prop
 opaque «공공기관» : World → Entity → Prop
 
 opaque «중앙행정기관» : World → Entity → Prop
-
-opaque «연구개발예산300억이상» : World → Entity → Prop
 
 opaque «기술혁신지원계획» : World → Entity → Prop
 
@@ -831,8 +829,6 @@ opaque «환수가능» : World → Entity → Entity → Prop
 
 opaque «출연사업참여자» : World → Entity → Prop
 
-opaque «제31조사유» : World → Entity → Entity → Prop
-
 opaque «성실수행인정» : World → Entity → Prop
 
 opaque «환수처분» : World → Entity → Entity → Prop
@@ -873,7 +869,7 @@ def «기술혁신촉진지원사업» : World → Entity → Prop :=
 
 --| 중소기업 기술혁신 촉진법 · L009145.A13.P1 · 정의 «시행기관»
 def «시행기관» : World → Entity → Prop :=
-  fun w x => ((«중앙행정기관» w x) ∨ ((«공공기관» w x) ∧ («연구개발예산300억이상» w x)))
+  fun w x => ((«중앙행정기관» w x) ∨ ((«공공기관» w x) ∧ («연구개발예산□» (.bound .ge (.money 30000000000)) w x)))
 
 --| 중소기업 기술혁신 촉진법 · L009145.A17.P1 · 정의 «해외규격획득지원사업»
 def «해외규격획득지원사업» : World → Entity → Prop :=
@@ -915,7 +911,7 @@ def A3.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, c, e, q) => («지방자치단체» w x)
     --| 조건: 제1항시책 (x 는 제1항에 따른 시책), 관할구역특성고려 (관할구역의 특성을 고려하여), 기술혁신촉진시책 (x 는 중소기업 기술혁신을 촉진하기 위한 시책)
-    cond := fun w (x, c, e, q) => (∃ p : Entity, ((«제1항시책» w p) ∧ (Sym.evaluative2 "관할구역의 특성을 고려하여" "L009145.A3" w x q) ∧ («기술혁신촉진시책» w c)))
+    cond := fun w (x, c, e, q) => (∃ p : Entity, ((«□시책» (.ref "L009145.A3.P1") w p) ∧ (Sym.evaluative2 "관할구역의 특성을 고려하여" "L009145.A3" w x q) ∧ («기술혁신촉진시책» w c)))
     --| 행위: 시책수립 (사건 e 로 x 가 시책 c 를 수립한다), 시책시행 (사건 e 로 x 가 시책 c 를 시행한다)
     act := fun w (x, c, e, q) => (∃ e : Entity, ((«시책수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («시책시행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -955,7 +951,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: 촉진계획 (c 는 중소기업 기술혁신 촉진계획)
     cond := fun w (x, c) => («촉진계획» w c)
     --| 행위: 수립 (e 는 c 의 수립 사건)
-    act := fun w (x, c) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto1 : Entity, ((«5년» w auto1) ∧ («주기» w e auto1))))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 5 })) ∧ («주기» w e auto1))))) }
 
 --| 중소기업 기술혁신 촉진법 · L009145.A5.P2.I1 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity) :=

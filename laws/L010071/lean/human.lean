@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010071
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «개의/1» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
 opaque «고시된내용변경» : World → Entity → Prop
@@ -48,7 +47,6 @@ opaque «입법예고전» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «작성예정» : World → Entity → Prop
 opaque «점검» : World → Entity → Prop
-opaque «제8조와다름» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제도개선요청/3» : World → Entity → Entity → Entity → Prop
 opaque «제출» : World → Entity → Entity → Prop
@@ -70,6 +68,10 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의요청» : World → Entity → Entity → Prop
 opaque «확보» : World → Entity → Prop
 opaque «회의/1» : World → Entity → Prop
+
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□와다름» : Quantity.Value → World → Entity → Prop
+opaque «요청일부터□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «토지이용규제투명성» : World → Entity → Prop
 
@@ -583,8 +585,6 @@ opaque «찬성» : World → Entity → Entity → Prop
 
 opaque «과반수» : World → Entity → Entity → Prop
 
-opaque «제15조제2항제2호사항» : World → Entity → Prop
-
 opaque «공무원» : World → Entity → Prop
 
 opaque «소» : World → Entity → Prop
@@ -689,7 +689,7 @@ def A3.N1 : NormB (Entity) :=
     --| 주체: 법률 (x 는 국회가 의결한 법률)
     subject := fun w x => («법률» w x)
     --| 조건: 다른법률규정 (x 는 다른 법률에 있는 규정이다)
-    cond := fun w x => (∃ r : Entity, ((«다른법률규정» w r) ∧ («제8조와다름» w r)))
+    cond := fun w x => (∃ r : Entity, ((«다른법률규정» w r) ∧ («□와다름» (.ref "L010071.A8") w r)))
     --| 행위: 이법적용 (x 는 이 법(토지이용규제 기본법)에 따라 처리되는 규정 관계이다)
     act := fun w x => («이법적용» w x) }
 
@@ -1133,7 +1133,7 @@ def A11.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 특별사유 (특별한 사유)
     cond := fun w (y, x, a, e) => ((«협의요청» w a y) ∧ ¬ (OT.evaluative "특별한 사유" "L010071.A14_2.P1" w y))
     --| 행위: 의견제시 (사건 e 에서 x 가 협의 요청에 대해 의견을 제시함), 요청일부터30일이내 (사건 a(요청) 로부터 사건 e 가 30일 이내)
-    act := fun w (y, x, a, e) => (∃ e : Entity, ((«의견제시» w e y) ∧ (Sym.timely "요청을 받은 날부터 30일 이내에" "L010071.A11.P2" w a e))) }
+    act := fun w (y, x, a, e) => (∃ e : Entity, ((«의견제시» w e y) ∧ («요청일부터□» (.bound .le (.period { days := 30 })) w a e))) }
 
 --| 토지이용규제 기본법 · L010071.A11.P3 · 규범 N4 (obligation)
 def A11.N4 : NormB (Entity) :=
@@ -1576,7 +1576,7 @@ def A16.N5 : NormB (Entity × Entity) :=
     --| 조건: 위촉위원 (c 는 위원회 x 의 위촉위원)
     cond := fun w (x, y) => («위촉위원» w x y)
     --| 행위: 위원임기 (e 는 위원 c 의 임기), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y) => (∃ e : Entity, ((«위원임기» w e y) ∧ (∃ auto23 : Entity, ((«2년» w auto23) ∧ («기간/2» w e auto23))))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«위원임기» w e y) ∧ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.period { years := 2 })) ∧ («기간/2» w e auto23))))) }
 
 --| 토지이용규제 기본법 · L010071.A17.P1 · 규범 N1 (declaration)
 --| 결격 사유 4개를 OR 로 묶고 위원 자격 불인정을 선언
@@ -1705,7 +1705,7 @@ def A19.N4 : NormB (Entity × Entity) :=
     --| 행위: 의결 (사건 e 는 회의 x 가 안건 y 를 의결하는 사건), 출석위원 (x 는 회의 y 에 사건 e 시점 출석한 위원), 과반수 (집합 y 중 x 의 수가 과반인 상태), 찬성 (위원 x 가 안건 y 에 찬성)
     act := fun w (m, a) => (∃ e : Entity, ((«의결/1» w e) ∧ Sym.«행위자» w e m ∧ Sym.«대상» w e a ∧ (∃ S : Entity, ((«출석위원» w S m e) ∧ (∃ auto37 : Entity, ((«찬성자» w auto37) ∧ («과반수» w auto37 S))) ∧ (∃ auto38 : Entity, ((«찬성자» w auto38) ∧ («찬성» w auto38 a)))))))
     --| 면제: 제15조제2항제2호사항 (x 는 지역ㆍ지구등의 지정과 운영 실적 등에 대한 평가 결과에 관한 사항)
-    exempt := fun w (m, a) => («제15조제2항제2호사항» w a)
+    exempt := fun w (m, a) => («□사항» (.ref "L010071.A15.P2.I2") w a)
     --| 대체 이행: -
     alt := fun w (m, a) => True }
 

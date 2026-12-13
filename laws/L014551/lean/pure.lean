@@ -1460,7 +1460,7 @@ def A18.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e, y, c, a) => (Sincheongbateungigwanjang w x)
     cond := fun w (x, e, y, c, a) => ((Sincheongbateum w a x) ∧ (Ihaegwangyein w y))
-    act := fun w (x, e, y, c, a) => (∃ e c : Entity, ((Uigyeoncheongchwi w e y c) ∧ Sym.Actor w e x ∧ (Sym.evaluative2 "신청을 받은 날로부터 20일 이내에" "L014551.A18.P2" w a e) ∧ (∃ auto18 : Entity, ((Jeonjamunseo w auto18) ∧ (Sudan w e auto18))))) }
+    act := fun w (x, e, y, c, a) => (∃ e c : Entity, ((Uigyeoncheongchwi w e y c) ∧ Sym.Actor w e x ∧ (Quantity.span .le ({ days := 20 }) w a e) ∧ (∃ auto18 : Entity, ((Jeonjamunseo w auto18) ∧ (Sudan w e auto18))))) }
 
 def A19.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L014551.A19.P1"
@@ -2152,14 +2152,16 @@ def A49.P1 : SanctionB :=
     subject := fun w x => (Gingeupsugeupjojeongwiban w x)
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A30.N1 w (x, i, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A50 : SanctionB :=
   { src := "L014551.A50", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∃ e : Entity, ((Maejeommaeseokhaengwi w e) ∧ Sym.Actor w e x))
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A33.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A39.P2.I2 : Deeming :=
   { src := "L014551.A39.P2.I2"

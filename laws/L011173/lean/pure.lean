@@ -36,6 +36,8 @@ opaque Jochi : World → Entity → Prop
 opaque Junyong : World → Entity → Entity → Prop
 opaque Tongji1 : World → Entity → Prop
 
+opaque QDanseogigan : Quantity.Value → World → Entity → Prop
+
 opaque Gwonri : World → Entity → Prop
 
 opaque Munseo : World → Entity → Prop
@@ -255,8 +257,6 @@ opaque Hwakin : World → Entity → Entity → Prop
 opaque Deungjaesasiltongjiil : World → Entity → Entity → Prop
 
 opaque Hwakinbulneunggigan : World → Entity → Entity → Prop
-
-opaque Je4hangdanseogigan : World → Entity → Prop
 
 opaque Sanip : World → Entity → Entity → Prop
 
@@ -492,7 +492,7 @@ def A11.N5 : NormB (Entity × Entity × Entity) :=
     kind := .constitutive
     subject := fun w (x, t, c) => (Jeonsanjeongbocheorisiseutem w x)
     cond := fun w (x, t, c) => ((Jangae w x) ∧ (Hwakinbulneunggigan w c t))
-    act := fun w (x, t, c) => ¬ (∃ auto7 : Entity, ((Je4hangdanseogigan w auto7) ∧ (Sanip w c auto7))) }
+    act := fun w (x, t, c) => ¬ (∃ auto7 : Entity, ((QDanseogigan (.ref "L011173.A11.P4") w auto7) ∧ (Sanip w c auto7))) }
 
 def A11.N6 : NormB (Entity) :=
   { src := "L011173.A11.P5"

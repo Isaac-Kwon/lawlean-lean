@@ -89,6 +89,8 @@ opaque Hyeopui : World → Entity → Entity → Prop
 opaque Hwakinganeung : World → Entity → Entity → Prop
 opaque Hwalyong1 : World → Entity → Prop
 
+opaque BojongiganQ : Quantity.Value → World → Entity → Prop
+
 opaque Boho : World → Entity → Entity → Prop
 
 opaque Jeungjin : World → Entity → Entity → Prop
@@ -286,8 +288,6 @@ def Pilyosahang.delegated : Delegated Unit :=
 opaque Gyeyakseo : World → Entity → Prop
 
 opaque Bojon : World → Entity → Entity → Prop
-
-opaque Bojongigan3nyeon : World → Entity → Prop
 
 opaque Gyeyakchegyeol : World → Entity → Entity → Prop
 
@@ -980,7 +980,7 @@ def A5_2.N1 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, d, e) => (Munhwayesulgihoekeopjadeung w x)
     cond := fun w (x, d, e) => ((Gyeyakseo w d) ∧ (Seomyeongdeung w d) ∧ (Gyeyakchegyeol w x d))
-    act := fun w (x, d, e) => (∃ c : Entity, ((Bojon w e d) ∧ (Bojongigan3nyeon w d) ∧ Sym.Actor w e x ∧ Sym.Object w e d)) }
+    act := fun w (x, d, e) => (∃ c : Entity, ((Bojon w e d) ∧ (BojongiganQ (.period { years := 3 }) w d) ∧ Sym.Actor w e x ∧ Sym.Object w e d)) }
 
 def A6.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011492.A6.P1"

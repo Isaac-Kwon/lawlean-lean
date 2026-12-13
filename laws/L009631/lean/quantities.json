@@ -1,0 +1,388 @@
+{
+ "counts": {
+  "index": 2,
+  "kept_kind": 1,
+  "ordinal": 1,
+  "typed": 19,
+  "typed_age": 1,
+  "typed_denotes": 5,
+  "typed_generic": 13
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "30세이전취학",
+   "owner": "A11.N1",
+   "src": "L009631.A11.P2",
+   "status": "typed",
+   "stem": "□이전취학",
+   "values": [
+    {
+     "t": "age",
+     "years": 30
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "30세이전취학",
+   "owner": "A11.N1",
+   "src": "L009631.A11.P2",
+   "status": "typed",
+   "stem": "□이전취학",
+   "values": [
+    {
+     "t": "age",
+     "years": 30
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제11조의2제1호해당",
+   "owner": "A13.N1",
+   "src": "L009631.A13.P1",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "정원5명이상",
+   "owner": "A21.N1",
+   "src": "L009631.A21.P1",
+   "status": "typed",
+   "stem": "정원□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 5,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항에따른",
+   "owner": "A21.N4",
+   "src": "L009631.A21.P3",
+   "status": "typed",
+   "stem": "□에따른",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009631.A21.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제20조2호기관",
+   "owner": "A21_3.N1",
+   "src": "L009631.A21_3.P1",
+   "status": "typed",
+   "stem": "□기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009631.A20.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제20조3호기관",
+   "owner": "A21_3.N3",
+   "src": "L009631.A21_3.P3",
+   "status": "typed",
+   "stem": "□기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009631.A20.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "정원5명이상",
+   "owner": "A21_3.N3",
+   "src": "L009631.A21_3.P3",
+   "status": "typed",
+   "stem": "정원□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 5,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "1명미만",
+   "owner": "A24_2.N1",
+   "src": "L009631.A24_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "최소1명",
+   "owner": "A24_2.N1",
+   "src": "L009631.A24_2.P1",
+   "status": "typed",
+   "stem": "최소□",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "명"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "1명미만",
+   "owner": "A24_2.N2",
+   "src": "L009631.A24_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제48조2항적용",
+   "owner": "A51.N2",
+   "src": "L009631.A51.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009631.A48.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ext",
+   "name": "민사집행법제113조",
+   "owner": "A52.N2",
+   "src": "L009631.A52.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009290.A113"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "A58_5.N7",
+   "src": "L009631.A58_5.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수10",
+   "owner": "A58_5.N7",
+   "src": "L009631.A58_5.P3",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "회계연도종료후3개월이내",
+   "owner": "A58_8.N1",
+   "src": "L009631.A58_8.P1",
+   "status": "typed",
+   "stem": "회계연도종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "회계감사종료후15일이내",
+   "owner": "A58_8.N3",
+   "src": "L009631.A58_8.P2",
+   "status": "typed",
+   "stem": "회계감사종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 15,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항경우",
+   "owner": "A67.N2",
+   "src": "L009631.A67.P2",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009631.A67.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "80세이상",
+   "owner": "A75_2.N1",
+   "src": "L009631.A75_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 80
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A75_5.N5",
+   "src": "L009631.A75_5.P5",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제77조해당",
+   "owner": "A78.N1",
+   "src": "L009631.A78.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009631.A77"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년이내",
+   "owner": "A79.N1",
+   "src": "L009631.A79.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제79조제2항",
+   "owner": "A80.N5",
+   "src": "L009631.A80.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009631.A79.P2"
+    }
+   ]
+  }
+ ]
+}

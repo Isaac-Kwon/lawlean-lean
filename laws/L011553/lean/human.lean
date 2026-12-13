@@ -7,9 +7,7 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011553
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «거짓보고» : World → Entity → Entity → Prop
-opaque «경과기간7일» : World → Entity → Entity → Prop
 opaque «계약체결/3» : World → Entity → Entity → Entity → Prop
 opaque «계열화사업등록/1» : World → Entity → Prop
 opaque «계열화사업영위/2» : World → Entity → Entity → Prop
@@ -92,6 +90,10 @@ opaque «평가결과» : World → Entity → Prop
 opaque «포함» : World → Entity → Prop
 opaque «표시/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «경과기간□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -285,8 +287,6 @@ opaque «등록요건불충족» : World → Entity → Entity → Prop
 
 opaque «변경신고불이행» : World → Entity → Entity → Prop
 
-opaque «제9조1항위반» : World → Entity → Entity → Prop
-
 opaque «영업미개시» : World → Entity → Entity → Prop
 
 opaque «과태료처분다수» : World → Entity → Entity → Prop
@@ -459,8 +459,6 @@ opaque «부정등록» : World → Entity → Entity → Prop
 
 opaque «중요사항누락» : World → Entity → Entity → Prop
 
-opaque «제9조의3제2호해당» : World → Entity → Entity → Prop
-
 opaque «폐업신고» : World → Entity → Entity → Prop
 
 opaque «명단공개» : World → Entity → Entity → Prop
@@ -478,8 +476,6 @@ opaque «제공» : World → Entity → Entity → Prop
 opaque «방법준수» : World → Entity → Prop
 
 opaque «제공일» : World → Entity → Entity → Prop
-
-opaque «경과기간14일» : World → Entity → Entity → Prop
 
 opaque «법률자문» : World → Entity → Entity → Prop
 
@@ -572,8 +568,6 @@ opaque «결격자» : World → Entity → Prop
 opaque «위원자격» : World → Entity → Prop
 
 opaque «피후견결격» : World → Entity → Prop
-
-opaque «실형종료후2년경과» : World → Entity → Entity → Prop
 
 opaque «집행유예중» : World → Entity → Prop
 
@@ -1197,7 +1191,7 @@ def A5_6.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, k, a) => («시ㆍ도지사» w x)
     --| 조건: 계열화사업등록자 (x 는 제5조의3에 따라 계열화사업을 등록한 자), 부정등록 (사유: 거짓이나 그 밖의 부정한 방법으로 정보공개서 i 가 등록됨), 등록요건불충족 (x 가 사업 i 에 대해 제5조의3제1항 등록요건에 맞지 아니하게 됨), 변경신고불이행 (x 가 제5조의4 신고를 하지 아니함 (사건 k)), 제9조1항위반 (x 가 제9조제1항을 위반함 (사건 k)), 영업미개시 (x 가 등록 후 정당한 사유 없이 6개월 내 영업을 시작하지 아니하거나 6개월 이상 영업을 하지 아니함), 과태료처분다수 (x 가 최근 5년간 이 법에 따른 과태료 처분(영업정지 포함)을 3회 이상 받음), 정지기간영업 (x 가 영업정지기간 중에 사건 k 로 영업을 함), 등록증대여 (x 가 등록증을 타인 y 에게 대여함)
-    cond := fun w (x, i, k, a) => ((«계열화사업등록자» w i) ∧ ((«부정등록» w i k) ∨ («등록요건불충족» w i k) ∨ («변경신고불이행» w i k) ∨ («제9조1항위반» w i k) ∨ («영업미개시» w i k) ∨ («과태료처분다수» w i k) ∨ («정지기간영업» w i k) ∨ («등록증대여» w i k)))
+    cond := fun w (x, i, k, a) => ((«계열화사업등록자» w i) ∧ ((«부정등록» w i k) ∨ («등록요건불충족» w i k) ∨ («변경신고불이행» w i k) ∨ («□위반» (.ref "L011553.A9.P1") w i k) ∨ («영업미개시» w i k) ∨ («과태료처분다수» w i k) ∨ («정지기간영업» w i k) ∨ («등록증대여» w i k)))
     --| 행위: 영업등록취소 (사건 e 로 사업 i 의 영업 등록이 취소됨), 영업정지명령 (x 에게 영업정지 명령이 있다)
     act := fun w (x, i, k, a) => (∃ e : Entity, ((«영업등록취소» w e i) ∨ (∃ e c : Entity, («영업정지명령/3» w e x c))))
     --| 면제: -
@@ -1542,7 +1536,7 @@ def A9_4.N1 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관), 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, i) => ((«농림축산식품부장관» w x) ∨ («시도지사» w x))
     --| 조건: 정보공개서 (x 는 계열화사업자의 계열화사업 현황 등을 수록한 문서(정보공개서)), 정보공개서등록 (정보공개서 i 가 등록된 상태), 부정등록 (사유: 거짓이나 그 밖의 부정한 방법으로 정보공개서 i 가 등록됨), 중요사항누락 (정보공개서 i 에 제9조의2제3항 본문의 중요한 사항이 누락됨), 제9조의3제2호해당 (정보공개서 i 가 제9조의3제2호에 해당함), 계열화사업자 (x 는 축산계열화사업자(계열화사업자)), 폐업신고 (계열화사업자 x 가 폐업 신고를 함)
-    cond := fun w (x, i) => ((«정보공개서» w i) ∧ («정보공개서등록» w i x) ∧ ((«부정등록» w i x) ∨ («중요사항누락» w i x) ∨ («제9조의3제2호해당» w i x) ∨ (∃ y : Entity, ((«계열화사업자» w y) ∧ («폐업신고» w y x)))))
+    cond := fun w (x, i) => ((«정보공개서» w i) ∧ («정보공개서등록» w i x) ∧ ((«부정등록» w i x) ∨ («중요사항누락» w i x) ∨ («□해당» (.ref "L011553.A9_3.I2") w i x) ∨ (∃ y : Entity, ((«계열화사업자» w y) ∧ («폐업신고» w y x)))))
     --| 행위: 등록취소 (x 가 e 에 의해 등록이 취소된 사건)
     act := fun w (x, i) => («등록취소» w i x)
     --| 면제: -
@@ -1586,11 +1580,11 @@ def A9_5.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 계열화사업자 (x 는 축산계열화사업자(계열화사업자))
     subject := fun w (x, y, d, a) => («계열화사업자» w x)
     --| 조건: 계약체결희망 (x 는 계열화사업 계약체결을 희망하는 농가), 정보공개서 (x 는 계열화사업자의 계열화사업 현황 등을 수록한 문서(정보공개서)), 등록정보공개서 (x 는 시·도지사에게 등록된 정보공개서), 제공일 (사건 e 가 정보공개서를 제공한 날이 a 이다), 제공 (사건 e 는 정보공개서를 농가에게 제공하는 행위), 방법준수 (사건 e 는 농림축산식품부령이 정한 제공시점 확인 방법에 따른다), 경과기간14일 (제공일부터 14일이 지났다), 법률자문 (농가 y 가 정보공개서에 대해 변호사로부터 법률 자문을 받았다)
-    cond := fun w (x, y, d, a) => ((«계약체결희망» w y) ∧ («정보공개서» w d) ∧ («등록정보공개서» w d) ∧ («제공일» w a d) ∧ ¬ (∃ e : Entity, (((«제공/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e d ∧ («방법준수» w e)) ∨ (¬ («경과기간14일» w a d) ∧ ¬ («법률자문» w y d)))))
+    cond := fun w (x, y, d, a) => ((«계약체결희망» w y) ∧ («정보공개서» w d) ∧ («등록정보공개서» w d) ∧ («제공일» w a d) ∧ ¬ (∃ e : Entity, (((«제공/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e d ∧ («방법준수» w e)) ∨ (¬ («경과기간□» (.period { days := 14 }) w a d) ∧ ¬ («법률자문» w y d)))))
     --| 행위: 체결 (사건 e 는 계열화사업 계약 체결)
     act := fun w (x, y, d, a) => (∃ e : Entity, ((«체결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))
     --| 면제: 법률자문 (농가 y 가 정보공개서에 대해 변호사로부터 법률 자문을 받았다)
-    exempt := fun w (x, y, d, a) => ((«법률자문» w y d) ∧ («경과기간7일» w a d)) }
+    exempt := fun w (x, y, d, a) => ((«법률자문» w y d) ∧ («경과기간□» (.period { days := 7 }) w a d)) }
 
 --| 축산계열화사업에 관한 법률 · L011553.A9_5.P3 · 규범 N3 (permission)
 --| 계열화사업자에게 사용하도록 할 수 있음(권한)
@@ -1792,7 +1786,7 @@ def A19.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 연임 (x 는 연임할 수 있다), 임기 (x 의 임기가 y 이다)
-    act := fun w x => ((«연임» w x) ∧ (∃ auto16 : Entity, ((«3년» w auto16) ∧ («임기» w x auto16)))) }
+    act := fun w x => ((«연임» w x) ∧ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.period { years := 3 })) ∧ («임기» w x auto16)))) }
 
 --| 축산계열화사업에 관한 법률 · L011553.A19.P4 · 규범 N6 (obligation)
 --| 제2항에 따라 위촉
@@ -2496,7 +2490,8 @@ def A37.P4 : SanctionB :=
     --| 부과 요건: 위반행위 (x 가 사건 e 로 제7조·제8조·제9조·제14조를 위반하는 행위를 했다)
     trigger := fun w x => (∃ y : Entity, (∃ i : Entity, («위반행위» w y i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 축산계열화사업에 관한 법률 · L011553.A33.P3 · 간주 «시정조치명령»
 def A33.P3 : Deeming :=

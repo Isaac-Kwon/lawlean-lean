@@ -37,6 +37,8 @@ opaque «특별사정» : World → Entity → Prop
 opaque «협의» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
 
+opaque «□단체» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «벼과밀속식물» : World → Entity → Prop
@@ -153,8 +155,6 @@ opaque «추진» : World → Entity → Entity → Prop
 opaque «의뢰» : World → Entity → Entity → Prop
 
 opaque «전문연구기관» : World → Entity → Prop
-
-opaque «제15조단체» : World → Entity → Prop
 
 opaque «보급산업화» : World → Entity → Prop
 
@@ -749,7 +749,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 연구기술개발 (c 는 밀 품종·재배·가공품·품질·식생활·기타 밀산업 관련 연구 또는 기술개발)
     cond := fun w (x, c, y) => («연구기술개발» w c)
     --| 행위: 의뢰 (사건 e 는 개체 c 를 전문연구기관 또는 단체 등에 의뢰하는 행위), 전문연구기관 (y 는 전문연구기관), 제15조단체 (y 는 제15조에 따라 설립된 단체)
-    act := fun w (x, c, y) => (∃ e : Entity, ((«의뢰» w e c) ∧ Sym.«행위자» w e x ∧ ((«전문연구기관» w y) ∨ («제15조단체» w y)) ∧ Sym.«상대방» w e y)) }
+    act := fun w (x, c, y) => (∃ e : Entity, ((«의뢰» w e c) ∧ Sym.«행위자» w e x ∧ ((«전문연구기관» w y) ∨ («□단체» (.ref "L013569.A15") w y)) ∧ Sym.«상대방» w e y)) }
 
 --| 밀산업 육성법 · L013569.A7.P3 · 규범 N3 (permission)
 --| 추진 또는 보급·산업화 목적의 지원, 필요 판단은 행위자 재량

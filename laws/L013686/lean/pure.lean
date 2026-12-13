@@ -55,6 +55,8 @@ opaque Haeyangsusanburyeongjunsu : World → Entity → Prop
 opaque Haeyangsusanbujanggwanseungin : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 
+opaque JijeongchwisohuQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Insikgaeseon : World → Entity → Prop
@@ -292,8 +294,6 @@ opaque Jijeonggijunbujeokhap : World → Entity → Prop
 opaque Daetongryeongryeongsahangwiban : World → Entity → Prop
 def Daetongryeongryeongsahangwiban.delegated : Delegated Unit :=
   { src := "L013686.A13.P4.I3", instrument := "대통령령", what := "지정 취소 사유가 되는 대통령령으로 정하는 사항" }
-
-opaque Jijeongchwisohu2nyeoninae : World → Entity → Entity → Prop
 
 opaque Jijeongchwisoja : World → Entity → Prop
 
@@ -787,7 +787,7 @@ def A13.N5 : NormB (Entity × Entity × Entity) :=
   { src := "L013686.A13.P5"
     kind := .prohibition
     subject := fun w (x, y, a) => (Haeyangsusanbujanggwan w x)
-    cond := fun w (x, y, a) => ((Jijeongchwisoja w y) ∧ (Jijeongchwisohu2nyeoninae w a y))
+    cond := fun w (x, y, a) => ((Jijeongchwisoja w y) ∧ (JijeongchwisohuQ (.bound .le (.period { years := 2 })) w a y))
     act := fun w (x, y, a) => (∃ e : Entity, ((Jaejijeong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y)) }
 
 def A15.N1 : NormB (Entity × Entity × Entity) :=
@@ -974,7 +974,8 @@ def A29.P1 : SanctionB :=
     subject := fun w x => (∃ i : Entity, (∃ y : Entity, ((Sijeongmyeongryeong1 w y) ∧ (Unyeong w x i) ∧ (Gyesokunyeong w x y))))
     trigger := fun w x => (∃ i y : Entity, (Sym.NormB.violatedBy A10.N1 w (x, i, y)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A26 : Deeming :=
   { src := "L013686.A26"

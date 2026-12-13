@@ -1,28 +1,32 @@
 {
  "entries": [
   {
-   "ident": "T16semiman",
-   "term": "<<16세미만>>"
-  },
-  {
    "ident": "T16semimancheongsonyeon",
    "term": "<<16세미만청소년>>"
   },
   {
-   "ident": "T16semimancheongsonyeonhoewongaipja",
-   "term": "<<16세미만청소년회원가입자>>"
+   "ident": "QBeolgeum",
+   "term": "<<□벌금>>"
   },
   {
-   "ident": "T19semiman",
-   "term": "<<19세미만>>"
+   "ident": "QBeomwiyeonjang",
+   "term": "<<□범위연장>>"
   },
   {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
+   "ident": "QJoebeomham",
+   "term": "<<□죄범함>>"
   },
   {
-   "ident": "T5cheonmanwonihabeolgeum",
-   "term": "<<5천만원이하벌금>>"
+   "ident": "QCheobun",
+   "term": "<<□처분>>"
+  },
+  {
+   "ident": "QCheongsonyeonhoewongaipja",
+   "term": "<<□청소년회원가입자>>"
+  },
+  {
+   "ident": "QHaengwi",
+   "term": "<<□행위>>"
   },
   {
    "ident": "Gajok",
@@ -87,6 +91,10 @@
   {
    "ident": "Geomsa",
    "term": "<<검사>>"
+  },
+  {
+   "ident": "GeomsagiganQ",
+   "term": "<<검사기간□>>"
   },
   {
    "ident": "Geomsajosageobu",
@@ -1505,8 +1513,8 @@
    "term": "<<재적위원>>"
   },
   {
-   "ident": "Jaejik5nyeonisang",
-   "term": "<<재직5년이상>>"
+   "ident": "JaejikQ",
+   "term": "<<재직□>>"
   },
   {
    "ident": "Jaehwaljiwon",
@@ -1563,22 +1571,6 @@
   {
    "ident": "Jeongbotongsinmangcheongsonyeonyuhaemaechemuljejakyutong",
    "term": "<<정보통신망청소년유해매체물제작유통>>"
-  },
-  {
-   "ident": "Je30johaengwi",
-   "term": "<<제30조행위>>"
-  },
-  {
-   "ident": "Je44jocheobun",
-   "term": "<<제44조처분>>"
-  },
-  {
-   "ident": "Je45jocheobun",
-   "term": "<<제45조처분>>"
-  },
-  {
-   "ident": "Je59jojoebeomham",
-   "term": "<<제59조죄범함>>"
   },
   {
    "ident": "Jegongja",
@@ -1773,14 +1765,6 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok10nyeoniha",
-   "term": "<<징역10년이하>>"
-  },
-  {
-   "ident": "Jingyeok5nyeoniha",
-   "term": "<<징역5년이하>>"
-  },
-  {
    "ident": "Chadanbulga",
    "term": "<<차단불가>>"
   },
@@ -1877,8 +1861,8 @@
    "term": "<<청소년소유>>"
   },
   {
-   "ident": "Cheongsonyeoneopmu10nyeonisang",
-   "term": "<<청소년업무10년이상>>"
+   "ident": "CheongsonyeoneopmuQ",
+   "term": "<<청소년업무□>>"
   },
   {
    "ident": "Cheongsonyeoneopmudamdang",
@@ -2051,6 +2035,10 @@
   {
    "ident": "Chiryojaehwal",
    "term": "<<치료재활>>"
+  },
+  {
+   "ident": "ChiryojaehwalgiganQ",
+   "term": "<<치료재활기간□>>"
   },
   {
    "ident": "Chiryojaehwaljiwon",

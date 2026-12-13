@@ -9,7 +9,6 @@ open Lawlean Lawlean.Sym
 
 opaque «각유조선의선박소유자» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
-opaque «검사7일전» : World → Entity → Prop
 opaque «검사확인자» : World → Entity → Prop
 opaque «고려» : World → Entity → Prop
 opaque «공탁금» : World → Entity → Prop
@@ -79,11 +78,7 @@ opaque «일반선박선박소유자» : World → Entity → Prop
 opaque «일반선박연료유배상책임» : World → Entity → Prop
 opaque «적용/2» : World → Entity → Entity → Prop
 opaque «적용/6» : World → Entity → Entity → Entity → Entity → Entity → Entity → Prop
-opaque «제10조» : World → Entity → Prop
-opaque «제13조» : World → Entity → Prop
-opaque «제16조부터제19조» : World → Entity → Prop
 opaque «제777조제1항제4호» : World → Entity → Prop
-opaque «제9조» : World → Entity → Prop
 opaque «제기/1» : World → Entity → Prop
 opaque «제한채권/1» : World → Entity → Prop
 opaque «종업원» : World → Entity → Entity → Prop
@@ -105,6 +100,13 @@ opaque «피해자/1» : World → Entity → Prop
 opaque «필요하다고인정» : World → Entity → Entity → Prop
 opaque «항변가능» : World → Entity → Entity → Prop
 opaque «활동지배자» : World → Entity → Prop
+
+opaque «□부터□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□청구» : Quantity.Value → World → Entity → Entity → Prop
+opaque «검사□전» : Quantity.Value → World → Entity → Prop
+opaque «유류저장부선□» : Quantity.Value → World → Entity → Prop
+opaque «중량□» : Quantity.Value → World → Entity → Prop
 
 opaque «피해자» : World → Entity → Entity → Prop
 
@@ -279,8 +281,6 @@ opaque «유조선소유자» : World → Entity → Entity → Prop
 
 opaque «유조선» : World → Entity → Prop
 
-opaque «중량200톤이상» : World → Entity → Prop
-
 opaque «산적유류운송» : World → Entity → Entity → Prop
 
 opaque «국내항입출항» : World → Entity → Prop
@@ -295,10 +295,6 @@ opaque «입출항거부» : World → Entity → Prop
 
 opaque «계류시설사용허가» : World → Entity → Prop
 
-opaque «제1항위반» : World → Entity → Prop
-
-opaque «제2항위반» : World → Entity → Prop
-
 opaque «보험자등청구대상» : World → Entity → Entity → Prop
 
 opaque «고의손해» : World → Entity → Entity → Prop
@@ -310,8 +306,6 @@ opaque «보험자등청구사건» : World → Entity → Entity → Prop
 opaque «관할법원» : World → Entity → Entity → Prop
 
 opaque «제기» : World → Entity → Entity → Prop
-
-opaque «제16조청구» : World → Entity → Entity → Prop
 
 opaque «법령» : World → Entity → Prop
 
@@ -505,12 +499,6 @@ opaque «방제조치비용» : World → Entity → Entity → Prop
 
 opaque «참가준용» : World → Entity → Entity → Prop
 
-opaque «제43조» : World → Entity → Prop
-
-opaque «제45조» : World → Entity → Prop
-
-opaque «제48조» : World → Entity → Prop
-
 opaque «취소» : World → Entity → Prop
 
 opaque «원고» : World → Entity → Entity → Prop
@@ -580,8 +568,6 @@ opaque «연료유미적재일반선박» : World → Entity → Prop
 opaque «일반선박해양수산부령» : World → Entity → Prop
 def «일반선박해양수산부령».delegated : Delegated Unit :=
   { src := "L000064.A47.P1.I1", instrument := "해양수산부령", what := "보장계약 체결 의무 제외 일반선박의 범위" }
-
-opaque «유류저장부선200톤이상» : World → Entity → Prop
 
 opaque «외국국적일반선박» : World → Entity → Prop
 
@@ -1053,7 +1039,7 @@ def A14.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000064.A14.P1"
     kind := .obligation
     --| 주체: 유조선소유자 (x 는 선박 y 의 선박소유자), 유조선 (x 는 산적 유류를 화물로 싣고 운송하기 위해 건조·개조된 항해선), 국적한국 (x 는 대한민국 국적을 가진 선박), 중량200톤이상 (x 는 200톤 이상의 선박), 산적유류운송 (선박 x 가 200톤 이상의 산적 유류를 화물로 싣고 운송함 (y 는 유류))
-    subject := fun w (x, s, y) => ((«유조선소유자» w x s) ∧ («유조선» w s) ∧ («국적한국» w s) ∧ («중량200톤이상» w s) ∧ («산적유류운송» w s y))
+    subject := fun w (x, s, y) => ((«유조선소유자» w x s) ∧ («유조선» w s) ∧ («국적한국» w s) ∧ («중량□» (.bound .ge (.amount (mkRat 200 1) "t")) w s) ∧ («산적유류운송» w s y))
     --| 조건: -
     cond := fun w (x, s, y) => True
     --| 행위: 보장계약체결 (x 가 보장계약 y 를 체결함)
@@ -1064,7 +1050,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L000064.A14.P2"
     kind := .obligation
     --| 주체: 유조선소유자 (x 는 선박 y 의 선박소유자), 유조선 (x 는 산적 유류를 화물로 싣고 운송하기 위해 건조·개조된 항해선), 국적한국 (x 는 대한민국 국적을 가진 선박), 중량200톤이상 (x 는 200톤 이상의 선박), 산적유류운송 (선박 x 가 200톤 이상의 산적 유류를 화물로 싣고 운송함 (y 는 유류)), 국내항입출항 (선박 x 가 국내항에 입항·출항함), 국내계류시설사용 (선박 x 가 국내의 계류시설을 사용하려 함)
-    subject := fun w (x, s, y) => ((«유조선소유자» w x s) ∧ («유조선» w s) ∧ ¬ («국적한국» w s) ∧ («중량200톤이상» w s) ∧ («산적유류운송» w s y) ∧ ((«국내항입출항» w s) ∨ («국내계류시설사용» w s)))
+    subject := fun w (x, s, y) => ((«유조선소유자» w x s) ∧ («유조선» w s) ∧ ¬ («국적한국» w s) ∧ («중량□» (.bound .ge (.amount (mkRat 200 1) "t")) w s) ∧ («산적유류운송» w s y) ∧ ((«국내항입출항» w s) ∨ («국내계류시설사용» w s)))
     --| 조건: -
     cond := fun w (x, s, y) => True
     --| 행위: 보장계약체결 (x 가 보장계약 y 를 체결함)
@@ -1077,7 +1063,7 @@ def A14.N3 : NormB (Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, s) => («해양수산부장관» w x)
     --| 조건: 제1항위반 (선박 x 가 제14조제1항을 위반함)
-    cond := fun w (x, s) => («제1항위반» w s)
+    cond := fun w (x, s) => («□위반» (.ref "L000064.A14.P1") w s)
     --| 행위: 항행정지 (선박 x 에 대한 항행정지 처분)
     act := fun w (x, s) => («항행정지» w s) }
 
@@ -1088,7 +1074,7 @@ def A14.N4 : NormB (Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, s) => («해양수산부장관» w x)
     --| 조건: 제2항위반 (선박 x 가 제14조제2항을 위반함)
-    cond := fun w (x, s) => («제2항위반» w s)
+    cond := fun w (x, s) => («□위반» (.ref "L000064.A14.P2") w s)
     --| 행위: 입출항거부 (선박 x 의 국내항 입출항 거부 처분), 계류시설사용허가 (선박 x 의 국내계류시설 사용 허가 처분)
     act := fun w (x, s) => ((«입출항거부» w s) ∨ («계류시설사용허가» w s)) }
 
@@ -1123,7 +1109,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000064.A17"
     kind := .permission
     --| 주체: 피해자 (x 는 범죄·불법행위 y 의 피해자), 제16조청구 (x 가 보험자등에게 제16조제1항 본문에 따라 직접 손해배상을 청구하는 상태 (y 는 청구 대상 보험자등))
-    subject := fun w (x, c, f) => ((«피해자/1» w x) ∧ («제16조청구» w x f))
+    subject := fun w (x, c, f) => ((«피해자/1» w x) ∧ («□청구» (.ref "L000064.A16") w x f))
     --| 조건: 보험자등청구사건 (c 는 보험자등에 대한 유조선 유류오염 손해배상청구사건)
     cond := fun w (x, c, f) => ((«보험자등청구사건/1» w c) ∧ Sym.«행위자» w f x)
     --| 행위: 제기 (e 는 사건 c 를 법원에 제기하는 사건(소송 제기)), 관할법원 (x 는 사건 y 에 대해 제12조에 따른 관할을 가지는 법원)
@@ -1568,7 +1554,7 @@ def A45.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, b) => ((«일반선박연료유배상책임» w x) ∧ («무한책임사원포함» w x))
     --| 행위: 준용 (x 규정을 준용함 (선박소유자 등 책임제한절차법 제8조))
-    act := fun w (x, b) => (∃ auto17 : Entity, ((«제9조» w auto17) ∧ (∃ auto18 : Entity, ((«제10조» w auto18) ∧ («준용/3» w auto17 auto18 x))))) }
+    act := fun w (x, b) => (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.ref "L000064.A9")) ∧ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.ref "L000064.A10")) ∧ («준용/3» w auto17 auto18 x))))) }
 
 --| 유류오염손해배상 보장법 · L000064.A45 · 규범 N2 (declaration)
 def A45.N2 : NormB (Entity) :=
@@ -1601,7 +1587,7 @@ def A47.N1 : NormB (Entity × Entity) :=
     --| 주체: 선박소유자 (x 는 선박 y 의 소유자)
     subject := fun w (x, i) => («선박소유자/1» w x)
     --| 조건: 유류저장부선200톤이상 (x 는 200톤 이상의 유류를 저장하는 유류저장부선), 대한민국국적일반선박 (x 는 대한민국 국적의 일반선박), 총톤수천톤초과 (x 의 총톤수가 1천톤을 초과한다), 연료유미적재일반선박 (x 는 연료유를 싣지 아니한 일반선박(해양수산부령 제외 대상))
-    cond := fun w (x, i) => (((«유류저장부선200톤이상» w i) ∧ Sym.«행위자» w i x) ∨ ((«대한민국국적일반선박» w i) ∧ («총톤수천톤초과» w i) ∧ Sym.«행위자» w i x ∧ ¬ («연료유미적재일반선박» w i)))
+    cond := fun w (x, i) => (((«유류저장부선□» (.bound .ge (.amount (mkRat 200 1) "t")) w i) ∧ Sym.«행위자» w i x) ∨ ((«대한민국국적일반선박» w i) ∧ («총톤수천톤초과» w i) ∧ Sym.«행위자» w i x ∧ ¬ («연료유미적재일반선박» w i)))
     --| 행위: 체결 (사건 e: 손해배상 보장계약 체결)
     act := fun w (x, i) => (∃ e c : Entity, ((«체결» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) }
 
@@ -1623,7 +1609,7 @@ def A47.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, i, a) => («해양수산부장관» w x)
     --| 조건: 제1항위반 (선박 x 가 제14조제1항을 위반함)
-    cond := fun w (x, i, a) => (∃ a : Entity, ((«제1항위반» w a) ∧ Sym.«행위자» w a i))
+    cond := fun w (x, i, a) => (∃ a : Entity, ((«□위반» (.ref "L000064.A47.P1") w a) ∧ Sym.«행위자» w a i))
     --| 행위: 항행정지 (선박 x 에 대한 항행정지 처분)
     act := fun w (x, i, a) => (∃ e : Entity, ((«항행정지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i)) }
 
@@ -1635,7 +1621,7 @@ def A47.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, i, a) => («해양수산부장관» w x)
     --| 조건: 제2항위반 (선박 x 가 제14조제2항을 위반함)
-    cond := fun w (x, i, a) => (∃ a : Entity, ((«제2항위반» w a) ∧ Sym.«행위자» w a i))
+    cond := fun w (x, i, a) => (∃ a : Entity, ((«□위반» (.ref "L000064.A47.P2") w a) ∧ Sym.«행위자» w a i))
     --| 행위: 입출항거부 (선박 x 의 국내항 입출항 거부 처분), 계류시설사용허가 (선박 x 의 국내계류시설 사용 허가 처분)
     act := fun w (x, i, a) => (∃ e : Entity, (((«입출항거부» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i) ∨ (∃ e : Entity, ((«계류시설사용허가» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i)))) }
 
@@ -1649,7 +1635,7 @@ def A49.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용대상 (c 규정을 x 사건에 준용 (필요한 읽기 변경 적용))
-    act := fun w x => (∃ auto25 : Entity, ((«제16조부터제19조» w auto25) ∧ («준용대상» w x auto25))) }
+    act := fun w x => (∃ auto25 : Entity, ((«□부터□» (.ref "L000064.A16") (.ref "L000064.A19") w auto25) ∧ («준용대상» w x auto25))) }
 
 --| 유류오염손해배상 보장법 · L000064.A49.P2 · 규범 N2 (declaration)
 --| 준용: 제13조. 외국법원 확정판결 소송에 한정
@@ -1661,7 +1647,7 @@ def A49.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용대상 (c 규정을 x 사건에 준용 (필요한 읽기 변경 적용))
-    act := fun w x => (∃ auto26 : Entity, ((«제13조» w auto26) ∧ («준용대상» w x auto26))) }
+    act := fun w x => (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.ref "L000064.A13")) ∧ («준용대상» w x auto26))) }
 
 --| 유류오염손해배상 보장법 · L000064.A50.P1 · 규범 N1 (obligation)
 --| 선박 안에 갖추어 둔다
@@ -1767,7 +1753,7 @@ def A55.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, a) => («출입검사시행» w x)
     --| 행위: -
-    act := fun w (x, y, a) => (∃ e : Entity, ((«알리다» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e a ∧ (∃ auto29 : Entity, ((«검사7일전» w auto29) ∧ («기한» w e auto29)))))
+    act := fun w (x, y, a) => (∃ e : Entity, ((«알리다» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e a ∧ (∃ auto29 : Entity, ((«검사□전» (.period { days := 7 }) w auto29) ∧ («기한» w e auto29)))))
     --| 면제: 긴급또는증거인멸우려 (사건 e 에서 사전 통지가 목적 달성을 해치는 경우)
     exempt := fun w (x, y, a) => (Sym.evaluative2 "긴급하거나 사전에 알릴 경우 증거인멸 등으로 검사 또는 확인의 목적을 달성할 수 없다고 인정되는 경우" "L000064.A55.P4" w x a) }
 
@@ -1852,7 +1838,8 @@ def A58.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A58.N1 w (x, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 유류오염손해배상 보장법 · L000064.A59 · 형벌 (필수, 법원)
 def A59.P1 : SanctionB :=
@@ -1862,7 +1849,8 @@ def A59.P1 : SanctionB :=
     --| 부과 요건: 뇌물약속 (x 는 제58조제1항에 따른 뇌물을 약속한 자), 뇌물공여 (x 는 제58조제1항에 따른 뇌물을 공여한 자), 뇌물공여의사표시 (x 는 제58조제1항에 따른 뇌물의 공여 의사를 표시한 자)
     trigger := fun w x => ((«뇌물약속» w x) ∨ («뇌물공여» w x) ∨ («뇌물공여의사표시» w x))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 유류오염손해배상 보장법 · L000064.A61 · 형벌 (필수, 법원)
 def A61 : SanctionB :=
@@ -1872,7 +1860,8 @@ def A61 : SanctionB :=
     --| 부과 요건: 보고 (사건 e 는 x 가 요구받은 보고 행위이다), 허위보고 (사건 e 는 거짓 보고 행위이다), 서류제출 (사건 e 는 요구받은 서류를 제출하는 행위이다), 허위서류제출 (사건 e 는 거짓 서류를 제출하는 행위이다)
     trigger := fun w x => (∃ e : Entity, (Sym.«행위자» w e x ∧ (((«보고» w e x) ∧ («허위보고» w e x)) ∨ ((«서류제출» w e x) ∧ («허위서류제출» w e x)))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 유류오염손해배상 보장법 · L000064.A62.I3 · 벌금 (필수, 법원)
 def A62.N3 : SanctionB :=
@@ -1882,7 +1871,8 @@ def A62.N3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A55.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 유류오염손해배상 보장법 · L000064.A65.P1 · 과태료 (필수, 해양수산부장관)
 def A65.P1 : SanctionB :=

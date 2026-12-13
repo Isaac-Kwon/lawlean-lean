@@ -45,7 +45,6 @@ opaque «작성/2» : World → Entity → Entity → Prop
 opaque «전문은행지정희망» : World → Entity → Prop
 opaque «전문인력» : World → Entity → Prop
 opaque «정보시스템연계» : World → Entity → Entity → Prop
-opaque «제2항에따라조사» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출명령/1» : World → Entity → Prop
 opaque «조사수행» : World → Entity → Entity → Prop
@@ -62,6 +61,8 @@ opaque «필요처분/1» : World → Entity → Prop
 opaque «행위자등» : World → Entity → Prop
 opaque «협력» : World → Entity → Prop
 opaque «협조요청» : World → Entity → Prop
+
+opaque «□에따라조사» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -415,8 +416,6 @@ opaque «반출승인취소» : World → Entity → Entity → Prop
 
 opaque «사유해당» : World → Entity → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «승인사항변경» : World → Entity → Prop
 
 opaque «병원체자원취급» : World → Entity → Prop
@@ -753,7 +752,7 @@ def A6.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 국내현황 (x 는 국내 병원체자원 현황), 종합계획수립 (e 는 주체 x 가 병원체자원관리종합계획을 수립·시행하는 사건)
     cond := fun w (x, i, k) => ((«국내현황» w i) ∧ («종합계획수립» w k i))
     --| 행위: 현황조사 (e 는 사건 k 로 병원체자원의 수집·관리·활용에 관한 현황 및 실태 등을 조사하는 행위), 5년주기 (사건 k 가 5년마다 이루어짐)
-    act := fun w (x, i, k) => (∃ e : Entity, ((«현황조사» w e k) ∧ Sym.«행위자» w e x ∧ (Sym.evaluative2 "5년마다" "L012499.A6.P1" w e k))) }
+    act := fun w (x, i, k) => (∃ e : Entity, ((«현황조사» w e k) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ years := 5 }) w e k))) }
 
 --| 병원체자원의 수집ㆍ관리 및 활용 촉진에 관한 법률 · L012499.A6.P1 · 규범 N2 (obligation)
 def A6.N2 : NormB (Entity × Entity) :=
@@ -1521,7 +1520,7 @@ def A26.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L012499.A26.P3"
     kind := .obligation
     --| 주체: 공무원 (x 는 공무원)
-    subject := fun w (z, w', y) => ((«공무원» w z) ∧ (∃ b : Entity, ((«제2항에따라조사» w b) ∧ («조사수행» w b z))))
+    subject := fun w (z, w', y) => ((«공무원» w z) ∧ (∃ b : Entity, ((«□에따라조사» (.ref "L012499.A26.P2") w b) ∧ («조사수행» w b z))))
     --| 조건: 증표 (x 가 공무원 y 의 권한을 표시하는 증표를 지니는 관계)
     cond := fun w (z, w', y) => ((«증표» w w' z) ∧ («관계인» w y))
     --| 행위: 내보임 (x 가 증표 z 를 관계인 y 에게 내보이는 행위 사건 e 로 쓴다)
@@ -1573,7 +1572,8 @@ def A30.P1.I2 : SanctionB :=
     --| 부과 요건: 부정국외반출승인 (x 는 거짓이나 그 밖의 부정한 방법으로 국외반출승인을 받은 자)
     trigger := fun w x => («부정국외반출승인» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 병원체자원의 수집ㆍ관리 및 활용 촉진에 관한 법률 · L012499.A30.P2 · 형벌 (필수, 법원)
 def A30.P2 : SanctionB :=

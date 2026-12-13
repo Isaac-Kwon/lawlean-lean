@@ -1,0 +1,94 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간3개월이내",
+   "owner": "A12.N3",
+   "src": "L000758.A12.P4",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "처분일부터1년이내",
+   "owner": "A25.N1",
+   "src": "L000758.A25.P1",
+   "status": "typed",
+   "stem": "처분일부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항사업",
+   "owner": "A34.N2",
+   "src": "L000758.A34.P2",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000758.A34.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항사업",
+   "owner": "A34.N3",
+   "src": "L000758.A34.P3",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000758.A34.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제9호사업",
+   "owner": "A34.N3",
+   "ref": {
+    "item": 9
+   },
+   "src": "L000758.A34.P3",
+   "status": "ref_unresolved"
+  }
+ ]
+}

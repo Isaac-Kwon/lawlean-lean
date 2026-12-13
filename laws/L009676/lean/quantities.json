@@ -1,0 +1,122 @@
+{
+ "counts": {
+  "kept_kind": 1,
+  "typed": 6,
+  "typed_denotes": 1,
+  "typed_generic": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "임기4년",
+   "owner": "A5.N6",
+   "src": "L009676.A5.P6",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 4
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "4년이내",
+   "owner": "A8.N1",
+   "src": "L009676.A8.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 4
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "제1항기간내완료곤란",
+   "owner": "A8.N2",
+   "src": "L009676.A8.P2",
+   "status": "typed",
+   "stem": "□기간내완료곤란",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009676.A8.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재적위원3분의2찬성",
+   "owner": "A8.N2",
+   "src": "L009676.A8.P2",
+   "status": "typed",
+   "stem": "재적위원□찬성",
+   "values": [
+    {
+     "den": 3,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연장1회한정",
+   "owner": "A8.N2",
+   "src": "L009676.A8.P2",
+   "status": "typed",
+   "stem": "연장□한정",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "연장기간6개월",
+   "owner": "A8.N2",
+   "src": "L009676.A8.P2",
+   "status": "typed",
+   "stem": "연장기간□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제16조대상자",
+   "owner": "A29.N1",
+   "src": "L009676.A29",
+   "status": "kept_kind"
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "counts": {
+  "index": 3,
+  "ref_unresolved": 1,
+  "typed": 5,
+  "typed_generic": 4,
+  "typed_span": 1,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A8.N4",
+   "src": "L000170.A8.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수량6이상",
+   "owner": "A9.N2",
+   "reason": "digits not understood: '6'",
+   "src": "L000170.A9.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수량3이상",
+   "owner": "A9.N5",
+   "reason": "digits not understood: '3'",
+   "src": "L000170.A9.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "준용대상소송촉진법제3조",
+   "owner": "A42.N1",
+   "ref": {
+    "art": 3,
+    "law_unresolved": true
+   },
+   "src": "L000170.A42",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A43.N1",
+   "src": "L000170.A43.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "판사검사변호사6년",
+   "owner": "A47.N2",
+   "src": "L000170.A47.P2",
+   "status": "typed",
+   "stem": "판사검사변호사□",
+   "values": [
+    {
+     "t": "period",
+     "years": 6
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수7",
+   "owner": "A49.N2",
+   "src": "L000170.A49.P2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "송달받음14일",
+   "owner": "A51.N10",
+   "src": "L000170.A51.P4",
+   "status": "typed",
+   "stem": "송달받음□",
+   "values": [
+    {
+     "days": 14,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조제1항제2호해당",
+   "owner": "A57.N2",
+   "src": "L000170.A57.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000170.A9.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "기일전7일",
+   "owner": "A58.N2",
+   "src": "L000170.A58.P2",
+   "status": "typed",
+   "stem": "기일전□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기한60일이내",
+   "owner": "A63.N1",
+   "src": "L000170.A63.P1",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

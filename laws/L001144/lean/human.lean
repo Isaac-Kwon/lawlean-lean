@@ -14,6 +14,9 @@ opaque «집행종료» : World → Entity → Entity → Prop
 opaque «처벌» : World → Entity → Prop
 opaque «형받다» : World → Entity → Entity → Prop
 
+opaque «징역□» : Quantity.Value → World → Entity → Prop
+opaque «취소일부터□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적조문» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
@@ -45,8 +48,6 @@ opaque «의료행위» : World → Entity → Prop
 opaque «치과의료행위» : World → Entity → Prop
 
 opaque «한방의료행위» : World → Entity → Prop
-
-opaque «징역2년이상» : World → Entity → Prop
 
 opaque «벌금병과» : World → Entity → Prop
 
@@ -97,8 +98,6 @@ opaque «형집행종료» : World → Entity → Prop
 opaque «종사» : World → Entity → Entity → Prop
 
 opaque «해당업무» : World → Entity → Entity → Prop
-
-opaque «취소일부터5년» : World → Entity → Entity → Prop
 
 opaque «대통령» : World → Entity → Prop
 
@@ -236,7 +235,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 영업취소 (x 영업이 이 법에 따라 취소되었다 (y 는 취소일 사건)), 형집행종료 (x 의 형 집행이 종료되었거나 집행하지 아니하기로 확정되었다), 처벌받음 (x 가 이 법에 따라 처벌을 받았다)
     cond := fun w (x, e, a) => ((«영업취소» w x e) ∧ ((«형집행종료» w x) ∨ ¬ («처벌받음» w x)))
     --| 행위: 종사 (x 가 업무 y 에 종사한다), 취소일부터5년 (사건 a 가 취소일 사건 e 로부터 5년 이내이다)
-    act := fun w (x, e, a) => ¬ (∃ a : Entity, ((«종사» w x a) ∧ («취소일부터5년» w a e))) }
+    act := fun w (x, e, a) => ¬ (∃ a : Entity, ((«종사» w x a) ∧ («취소일부터□» (.period { years := 5 }) w a e))) }
 
 --| 보건범죄 단속에 관한 특별조치법 · L001144.A9.P1 · 규범 N1 (obligation)
 --| 수령자를 x 로 쓴 것이 아니라 통보·검거한 자 전체에 대한 지급 의무로 보고 행위자 변수를 생략함. 주체 자리는 지급 의무자이므로 subject 를 지급기관으로 두어야 하나 원문에 지급 주체가 명시되지 않아 공백으로 남김
@@ -286,7 +285,8 @@ def A3_2 : SanctionB :=
     --| 부과 요건: 재범 (x 는 제2조 또는 제3조의 죄로 형을 받아 그 집행을 종료하거나 면제받은 뒤 3년 내에 다시 죄를 범한 사람)
     trigger := fun w x => («재범» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 보건범죄 단속에 관한 특별조치법 · L001144 · 형벌 (필수, 법원)
 def A5.N1_2 : SanctionB :=
@@ -295,7 +295,7 @@ def A5.N1_2 : SanctionB :=
     subject := fun w x => («사람» w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A5.N1 w (x, e)))
-    capOk := fun w x m => ((∃ b : Entity, ((«징역2년이상» w b) ∧ Sym.«대상» w b x)) → m ≤ 0)
+    capOk := fun w x m => ((∃ b : Entity, ((«징역□» (.bound .ge (.period { years := 2 })) w b) ∧ Sym.«대상» w b x)) → m ≤ 0)
     violates := [] }
 
 --| 보건범죄 단속에 관한 특별조치법 · L001144 · 형벌 (재량, 법원)

@@ -46,7 +46,6 @@ opaque «자금지원제시/1» : World → Entity → Prop
 opaque «자료제출» : World → Entity → Prop
 opaque «전제» : World → Entity → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제2항제3호사항» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조달/1» : World → Entity → Prop
 opaque «준용치환/2» : World → Entity → Entity → Prop
@@ -58,6 +57,11 @@ opaque «체결/1» : World → Entity → Prop
 opaque «파산관재인추천/1» : World → Entity → Prop
 opaque «파산신청/1» : World → Entity → Prop
 opaque «회계처리/1» : World → Entity → Prop
+
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+
+opaque «농협법제83조적용» : World → Entity → Prop
 
 opaque «조합원» : World → Entity → Entity → Prop
 
@@ -150,8 +154,6 @@ opaque «채무자» : World → Entity → Entity → Prop
 opaque «파산원인사실» : World → Entity → Entity → Prop
 
 opaque «파산신청» : World → Entity → Entity → Prop
-
-opaque «농협법제83조적용» : World → Entity → Prop
 
 opaque «알게됨» : World → Entity → Entity → Prop
 
@@ -286,8 +288,6 @@ opaque «농업단체추천위원» : World → Entity → Prop
 opaque «국회추천위원» : World → Entity → Prop
 
 opaque «장관위촉위원» : World → Entity → Prop
-
-opaque «임기3년» : World → Entity → Prop
 
 opaque «연임가능» : World → Entity → Prop
 
@@ -1036,7 +1036,7 @@ def A15.N10 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년 (x 는 제2항제1호 및 제6호부터 제8호까지의 위원으로서 임기 3년을 가지는 위원)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 농업협동조합의 구조개선에 관한 법률 · L009251.A15.P3 · 규범 N11 (permission)
 def A15.N11 : NormB (Entity) :=
@@ -1258,7 +1258,7 @@ def A28.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 체결 (사건 e 로 약정 y 를 체결함), 약정 (x 는 경영정상화 이행약정)
     act := fun w (x, y, p) => (∃ e : Entity, ((«체결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e p ∧ («약정» w p)))
     --| 면제: 대통령령조합
-    exempt := fun w (x, y, p) => ((«대통령령조합» w y) ∧ ¬ («제2항제3호사항» w p)) }
+    exempt := fun w (x, y, p) => ((«대통령령조합» w y) ∧ ¬ («□사항» (.ref "L009251.A28.P2.I3") w p)) }
 
 --| 농업협동조합의 구조개선에 관한 법률 · L009251.A28.P2.I1 · 규범 N2 (obligation)
 def A28.N2 : NormB (Entity × Entity) :=

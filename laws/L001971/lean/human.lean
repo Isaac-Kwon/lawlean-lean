@@ -7,12 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001971
 open Lawlean Lawlean.Sym
 
-opaque «100분의20이하» : World → Entity → Prop
-opaque «100분의40이하» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «30일지남» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «60명이내» : World → Entity → Prop
 opaque «가산/1» : World → Entity → Prop
 opaque «가산감액/1» : World → Entity → Prop
 opaque «가입자또는피부양자» : World → Entity → Prop
@@ -294,6 +288,19 @@ opaque «확인/1» : World → Entity → Prop
 opaque «확인요청/1» : World → Entity → Prop
 opaque «확인통보받음/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□범위» : Quantity.Value → World → Entity → Prop
+opaque «□사업장» : Quantity.Value → World → Entity → Prop
+opaque «□위반개설» : Quantity.Value → World → Entity → Prop
+opaque «□지남» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «거짓청구금액□» : Quantity.Value → World → Entity → Prop
+opaque «계약기간□» : Quantity.Value → World → Entity → Prop
+opaque «납부기한□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «시행후□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+
+opaque «제54호해당» : World → Entity → Entity → Prop
+
 opaque «보험급여실시» : World → Entity → Entity → Prop
 
 opaque «국민보건향상» : World → Entity → Prop
@@ -361,8 +368,6 @@ opaque «부위원장» : World → Entity → Prop
 opaque «보고» : World → Entity → Entity → Prop
 
 opaque «심의결과» : World → Entity → Prop
-
-opaque «임기3년» : World → Entity → Prop
 
 opaque «전임위원임기» : World → Entity → Entity → Prop
 
@@ -748,8 +753,6 @@ opaque «작성» : World → Entity → Entity → Prop
 
 opaque «공고» : World → Entity → Entity → Prop
 
-opaque «보고기한2월말» : World → Entity → Entity → Prop
-
 opaque «회계연도보고» : World → Entity → Entity → Prop
 
 opaque «재난적의료비지원사업» : World → Entity → Prop
@@ -936,8 +939,6 @@ opaque «계약» : World → Entity → Prop
 opaque «의약계대표» : World → Entity → Prop
 
 opaque «요양급여비용계약» : World → Entity → Entity → Prop
-
-opaque «계약기간1년» : World → Entity → Prop
 
 opaque «각요양기관계약» : World → Entity → Entity → Prop
 
@@ -1155,8 +1156,6 @@ opaque «체류» : World → Entity → Entity → Prop
 
 opaque «수용» : World → Entity → Entity → Prop
 
-opaque «제3호해당» : World → Entity → Entity → Prop
-
 opaque «급여정지기간» : World → Entity → Entity → Prop
 
 opaque «물건» : World → Entity → Prop
@@ -1194,8 +1193,6 @@ def «시행사항».delegated : Delegated Unit :=
 opaque «부당징수대상» : World → Entity → Prop
 
 opaque «개설자» : World → Entity → Entity → Prop
-
-opaque «제33조위반개설» : World → Entity → Prop
 
 opaque «면허대여개설» : World → Entity → Entity → Prop
 
@@ -1495,8 +1492,6 @@ opaque «지역보험료율결정위임» : World → Entity → Prop
 def «지역보험료율결정위임».delegated : Delegated Unit :=
   { src := "L001971.A73.P3", instrument := "대통령령", what := "지역가입자 보험료율과 재산보험료부과점수당 금액" }
 
-opaque «제54호해당» : World → Entity → Entity → Prop
-
 opaque «국외체류» : World → Entity → Entity → Prop
 
 opaque «국외체류기간충족» : World → Entity → Entity → Prop
@@ -1546,8 +1541,6 @@ def «보건복지부령정함».delegated : Delegated Unit :=
 opaque «대통령령지역거주» : World → Entity → Entity → Prop
 def «대통령령지역거주».delegated : Delegated Unit :=
   { src := "L001971.A75.P1.I1", instrument := "대통령령", what := "섬·벽지·농어촌 등 지역의 범위" }
-
-opaque «65세이상» : World → Entity → Prop
 
 opaque «장애인등록» : World → Entity → Prop
 
@@ -1651,15 +1644,11 @@ opaque «납부» : World → Entity → Entity → Prop
 
 opaque «납부기한» : World → Entity → Entity → Prop
 
-opaque «10일이내» : World → Entity → Entity → Prop
-
 opaque «분기별납부가능» : World → Entity → Prop
 
 opaque «연장» : World → Entity → Entity → Prop
 
 opaque «연장신청» : World → Entity → Entity → Prop
-
-opaque «1개월범위» : World → Entity → Prop
 
 opaque «보건복지부령정함사항» : World → Entity → Prop
 def «보건복지부령정함사항».delegated : Delegated Unit :=
@@ -1723,11 +1712,7 @@ opaque «연체금» : World → Entity → Prop
 
 opaque «체납금액» : World → Entity → Entity → Prop
 
-opaque «제69조보험료» : World → Entity → Prop
-
 opaque «징수금» : World → Entity → Prop
-
-opaque «제1호연체» : World → Entity → Entity → Prop
 
 opaque «연체금비율1500분의1» : World → Entity → Entity → Nat
 
@@ -1754,8 +1739,6 @@ opaque «보험료등납부의무자» : World → Entity → Entity → Prop
 opaque «독촉효력확장» : World → Entity → Prop
 
 opaque «독촉장» : World → Entity → Prop
-
-opaque «납부기한10일이상15일이내» : World → Entity → Prop
 
 opaque «보건복지부장관승인» : World → Entity → Prop
 
@@ -2053,8 +2036,6 @@ opaque «준용되는» : World → Entity → Entity → Prop
 
 opaque «고용사용자» : World → Entity → Entity → Prop
 
-opaque «제6조제2항사업장» : World → Entity → Prop
-
 opaque «직장가입자방해» : World → Entity → Entity → Prop
 
 opaque «부담금증가회피목적» : World → Entity → Entity → Prop
@@ -2186,8 +2167,6 @@ opaque «공표» : World → Entity → Entity → Prop
 opaque «위조변조거짓청구» : World → Entity → Entity → Prop
 
 opaque «처분받음» : World → Entity → Entity → Prop
-
-opaque «거짓청구금액1500만원이상» : World → Entity → Prop
 
 opaque «거짓청구비율20이상» : World → Entity → Prop
 
@@ -2888,7 +2867,7 @@ def A4.N13 : NormB (Entity) :=
     --| 조건: 중앙행정기관공무원
     cond := fun w x => ¬ («중앙행정기관공무원» w x)
     --| 행위: 임기3년 (x 의 임기가 3년이다)
-    act := fun w x => («임기3년» w x)
+    act := fun w x => («임기□» (.period { years := 3 }) w x)
     --| 면제: 중앙행정기관공무원
     exempt := fun w x => («중앙행정기관공무원» w x) }
 
@@ -3894,7 +3873,7 @@ def A34.N3 : NormB (Entity) :=
     --| 조건: 사임위촉위원 (x 는 사임 등으로 새로 위촉된 위원)
     cond := fun w m => ((«사임위촉위원» w m) ∨ True)
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 임기 (x 의 임기가 y 년이다)
-    act := fun w m => (∃ t : Entity, ((«기간» w t) ∧ («임기» w m t) ∧ (∃ auto16 : Entity, ((«2년» w auto16) ∧ («임기기간» w t auto16)))))
+    act := fun w m => (∃ t : Entity, ((«기간» w t) ∧ («임기» w m t) ∧ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.period { years := 2 })) ∧ («임기기간» w t auto16)))))
     --| 면제: 공무원위원 (x 는 공무원인 위원 (공무원 정의 차용))
     exempt := fun w m => («공무원위원» w m) }
 
@@ -4053,7 +4032,7 @@ def A41_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 약제 (x 는 약제(약제·치료재료의 지급 대상이 되는 의약품)), 약사법위반관련 (x 약제가 약사법 제47조제2항 위반과 관련됨), 상한금액 (x 는 요양급여비용 상한금액 (제41조제3항에 따라 약제별 상한으로 정한 금액))
     cond := fun w (x, y, p) => ((«약제» w y) ∧ («약사법위반관련» w y) ∧ («상한금액» w p) ∧ Sym.«대상» w p y)
     --| 행위: 감액 (약제 요양급여비용 상한금액 감액 조치)
-    act := fun w (x, y, p) => (∃ e : Entity, ((«감액» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ Sym.«내용» w e y ∧ (∃ auto19 : Entity, ((«100분의20이하» w auto19) ∧ («감액비율» w e auto19))))) }
+    act := fun w (x, y, p) => (∃ e : Entity, ((«감액» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ Sym.«내용» w e y ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.bound .le (.ratio (mkRat 20 100)))) ∧ («감액비율» w e auto19))))) }
 
 --| 국민건강보험법 · L001971.A41_2.P2 · 규범 N2 (permission)
 --| 재감액 시 상한금액의 100분의 40 이하
@@ -4063,9 +4042,9 @@ def A41_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, y, p) => («보건복지부장관» w x)
     --| 조건: 감액된상한 (x 는 제1항에 따라 상한금액이 감액된 약제), 재감액대상 (x 약제가 감액된 날부터 대통령령으로 정하는 기간 내에 다시 제1항에 따른 감액 대상이 됨 (y: 시점)), 정하는기간, 5년범위 (5년의 범위에서), 상한금액 (x 는 요양급여비용 상한금액 (제41조제3항에 따라 약제별 상한으로 정한 금액))
-    cond := fun w (x, y, p) => ((«감액된상한» w y) ∧ (∃ d : Entity, ((«재감액대상» w y d) ∧ («정하는기간» w d) ∧ (OT.evaluative "5년의 범위에서" "L001971.A41_2.P2" w d) ∧ («상한금액» w p) ∧ Sym.«대상» w p y)))
+    cond := fun w (x, y, p) => ((«감액된상한» w y) ∧ (∃ d : Entity, ((«재감액대상» w y d) ∧ («정하는기간» w d) ∧ («□범위» (.period { years := 5 }) w d) ∧ («상한금액» w p) ∧ Sym.«대상» w p y)))
     --| 행위: 감액 (약제 요양급여비용 상한금액 감액 조치)
-    act := fun w (x, y, p) => (∃ e : Entity, ((«감액» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ Sym.«내용» w e y ∧ (∃ auto20 : Entity, ((«100분의40이하» w auto20) ∧ («감액비율» w e auto20))))) }
+    act := fun w (x, y, p) => (∃ e : Entity, ((«감액» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ Sym.«내용» w e y ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.bound .le (.ratio (mkRat 40 100)))) ∧ («감액비율» w e auto20))))) }
 
 --| 국민건강보험법 · L001971.A41_2.P3 · 규범 N3 (permission)
 --| 정지 기간은 1년의 범위에서 정함
@@ -4075,9 +4054,9 @@ def A41_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, y, d) => («보건복지부장관» w x)
     --| 조건: 감액된상한 (x 는 제1항에 따라 상한금액이 감액된 약제), 재감액대상 (x 약제가 감액된 날부터 대통령령으로 정하는 기간 내에 다시 제1항에 따른 감액 대상이 됨 (y: 시점)), 정하는기간, 5년범위 (5년의 범위에서), 약사법위반관련 (x 약제가 약사법 제47조제2항 위반과 관련됨)
-    cond := fun w (x, y, d) => ((«감액된상한» w y) ∧ (∃ d : Entity, ((«재감액대상» w y d) ∧ («정하는기간» w d) ∧ (OT.evaluative "5년의 범위에서" "L001971.A41_2.P2" w d) ∧ («약사법위반관련» w y))))
+    cond := fun w (x, y, d) => ((«감액된상한» w y) ∧ (∃ d : Entity, ((«재감액대상» w y d) ∧ («정하는기간» w d) ∧ («□범위» (.period { years := 5 }) w d) ∧ («약사법위반관련» w y))))
     --| 행위: 적용정지 (요양급여 적용 정지 조치), 기간 (x 는 기간 (시점에서 시점까지)), 1년범위 (1년의 범위에서)
-    act := fun w (x, y, d) => (∃ e : Entity, ((«적용정지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간» w e) ∧ (OT.evaluative "1년의 범위에서" "L001971.A41_2.P3" w e))) }
+    act := fun w (x, y, d) => (∃ e : Entity, ((«적용정지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간» w e) ∧ («□범위» (.period { years := 1 }) w e))) }
 
 --| 국민건강보험법 · L001971.A41_3.P1 · 규범 N1 (obligation)
 --| 행위자 x 는 제42조 요양기관 또는 보건복지부령으로 정하는 자
@@ -4300,7 +4279,7 @@ def A43.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 변경신고내용 (c 는 제1항에 따라 신고한 내용 중 제45조에 따른 요양급여비용 증감 관련 사항), 변경된날 (사건 a 에서 변경이 발생한 날 b)
     cond := fun w (x, a, b, e) => (∃ c : Entity, ((«변경신고내용» w c x) ∧ («변경된날» w a b) ∧ Sym.«행위자» w a x))
     --| 행위: 신고 (e 는 심사평가원에 대한 신고 사건), 15일이내 (15일 이내)
-    act := fun w (x, a, b, e) => (∃ c : Entity, (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e c ∧ (Sym.evaluative2 "15일 이내" "L001971.A43.P2" w b e)))) }
+    act := fun w (x, a, b, e) => (∃ c : Entity, (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 15 }) w b e)))) }
 
 --| 국민건강보험법 · L001971.A44.P1 · 규범 N1 (constitutive)
 --| 요양급여를 받는 자가 본인일부부담금을 부담하는 효과
@@ -4398,7 +4377,7 @@ def A45.N2 : NormB (Entity × Entity) :=
     --| 조건: 요양급여비용계약 (c 는 공단 이사장과 의약계 대표 사이의 계약 k로 정해진 요양급여비용)
     cond := fun w (x, k) => (∃ c : Entity, («요양급여비용계약» w c k))
     --| 행위: 계약기간1년 (계약 k 의 계약기간은 1년이다)
-    act := fun w (x, k) => («계약기간1년» w k) }
+    act := fun w (x, k) => («계약기간□» (.period { years := 1 }) w k) }
 
 --| 국민건강보험법 · L001971.A45.P3 · 규범 N4 (obligation)
 def A45.N4 : NormB (Entity × Entity × Entity) :=
@@ -4904,11 +4883,11 @@ def A54.N1 : NormB (Entity × Entity) :=
     --| 주체: 보험급여대상 (x 는 보험급여를 받을 수 있는 사람)
     subject := fun w (x, i) => («보험급여대상» w x)
     --| 조건: 기간 (x 는 기간 (시점에서 시점까지)), 체류 (x 가 기간 i 에 국외에 체류한다), 제3호해당 (x 가 기간 i 에 제6조제2항제2호에 해당하게 된다), 수용 (x 가 기간 i 에 교도소 등 시설에 수용되어 있다)
-    cond := fun w (x, i) => ((«기간» w i) ∧ ((«체류» w x i) ∨ («제3호해당» w x i) ∨ («수용» w x i)))
+    cond := fun w (x, i) => ((«기간» w i) ∧ ((«체류» w x i) ∨ («□해당» (.ref "L001971.A54.I3") w x i) ∨ («수용» w x i)))
     --| 행위: 급여정지기간 (x 에게 기간 i 동안 보험급여를 하지 않는다)
     act := fun w (x, i) => («급여정지기간» w x i)
     --| 면제: 제3호해당 (x 가 기간 i 에 제6조제2항제2호에 해당하게 된다), 수용 (x 가 기간 i 에 교도소 등 시설에 수용되어 있다), 요양급여실시
-    exempt := fun w (x, i) => (((«제3호해당» w x i) ∨ («수용» w x i)) ∧ («요양급여실시» w x i)) }
+    exempt := fun w (x, i) => (((«□해당» (.ref "L001971.A54.I3") w x i) ∨ («수용» w x i)) ∧ («요양급여실시» w x i)) }
 
 --| 국민건강보험법 · L001971.A55 · 규범 N1 (power)
 --| 제출 요구 대상 물건의 정의는 민법 물건(L001706.A98)에 따른 borrowed 로 해석; 질문·진단은 관계인에 대한 power
@@ -4994,7 +4973,7 @@ def A57.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공단 (x 는 국민건강보험공단)
     subject := fun w (x, j, c) => («공단» w x)
     --| 조건: 요양기관 (x 는 요양기관 (요양급여를 실시하는 기관)), 제33조위반개설 (x 는 의료법 제33조제2항을 위반하여 의료기관을 개설한 자)
-    cond := fun w (x, j, c) => (∃ r : Entity, ((«요양기관» w j) ∧ («요양비용부당수령» w j) ∧ («제33조위반개설» w j)))
+    cond := fun w (x, j, c) => (∃ r : Entity, ((«요양기관» w j) ∧ («요양비용부당수령» w j) ∧ («□위반개설» (.ref "L001971.A33") w j)))
     --| 행위: 납부 (x 가 보험료 c 를 납부한다), 개설자 (x 는 요양기관 y 를 개설한 자)
     act := fun w (x, j, c) => (∃ e : Entity, ((«납부/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto33 : Entity, ((«개설자/1» w auto33) ∧ Sym.«상대방» w e auto33)) ∧ Sym.«내용» w e c)) }
 
@@ -5663,7 +5642,7 @@ def A72_3.N2 : NormB (Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, y) => («보건복지부장관» w x)
     --| 조건: 시행후4년경과 (이 법 시행일로부터 4년이 경과한 때)
-    cond := fun w (x, y) => (Sym.timely "이 법 시행일로부터 4년이 경과한 때" "L001971.A72_3.P1" w y x)
+    cond := fun w (x, y) => («시행후□경과» (.period { years := 4 }) w y x)
     --| 행위: 조정 (x 가 y 를 조정한다)
     act := fun w (x, y) => («조정» w x y) }
 
@@ -5739,7 +5718,7 @@ def A75.N1 : NormB (Entity × Entity) :=
     --| 주체: 보험자 (x 는 보험계약 y 의 보험자)
     subject := fun w (x, y) => («보험자/1» w x)
     --| 조건: 가입자 (x 는 건강보험 가입자), 65세이상 (x 는 65세 이상인 사람), 장애인등록, 국가유공자, 휴직자 (x 는 휴직 중인 사람), 생활곤궁 (생활이 어렵거나), 경감필요 (보험료를 경감할 필요가 있다고), 보건복지부령정함
-    cond := fun w (x, y) => ((«가입자» w y) ∧ ((«섬벽지농어촌거주» w y) ∨ («65세이상» w y) ∨ («장애인등록» w y) ∨ («국가유공자» w y) ∨ («휴직자» w y) ∨ ((OT.evaluative "생활이 어렵거나" "L001971.A75.P1.I6" w y) ∧ (OT.evaluative "보험료를 경감할 필요가 있다고" "L001971.A75.P1.I6" w y))) ∧ («보건복지부령정함» w y))
+    cond := fun w (x, y) => ((«가입자» w y) ∧ ((«섬벽지농어촌거주» w y) ∨ (Quantity.ageIs .ge 65 w y) ∨ («장애인등록» w y) ∨ («국가유공자» w y) ∨ («휴직자» w y) ∨ ((OT.evaluative "생활이 어렵거나" "L001971.A75.P1.I6" w y) ∧ (OT.evaluative "보험료를 경감할 필요가 있다고" "L001971.A75.P1.I6" w y))) ∧ («보건복지부령정함» w y))
     --| 행위: -
     act := fun w (x, y) => (∃ c : Entity, ((«경감» w c) ∧ Sym.«대상» w c y ∧ (∃ auto51 : Entity, ((«보험료일부» w auto51) ∧ Sym.«내용» w c auto51)))) }
 
@@ -5887,7 +5866,7 @@ def A78.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 그달보험료 (보험료 c 는 가입자 y 의 그 달의 보험료)
     cond := fun w (x, c, k, a) => ((«그달보험료» w c k) ∧ («납부의무» w x c))
     --| 행위: 납부 (x 가 보험료 c 를 납부한다), 10일이내 (사건 a 에서 e 까지 10일 이내 (그 다음 달 10일까지))
-    act := fun w (x, c, k, a) => (∃ e : Entity, ((«납부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («10일이내» w a e)))
+    act := fun w (x, c, k, a) => (∃ e : Entity, ((«납부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ days := 10 }) w a e)))
     --| 면제: 지역가입자보험료 (x 는 지역가입자의 보험료), 분기별납부가능 (x 는 보건복지부령에 따라 분기별로 납부할 수 있는 보험료)
     exempt := fun w (x, c, k, a) => ((«지역가입자보험료» w c) ∧ («분기별납부가능» w c)) }
 
@@ -5901,7 +5880,7 @@ def A78.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 납입고지송달지연 (납입 고지의 송달 지연 등 보건복지부령으로 정하는 사유), 신청있음 (수급자 k 가 요양비등 수령을 신청한 사건), 보험료납부의무자 (x 는 제77조에 따른 보험료 납부의무자)
     cond := fun w (x, t, m) => ((OT.evaluative "납입 고지의 송달 지연 등 보건복지부령으로 정하는 사유" "L001971.A78.P2" w t) ∧ («신청있음/1» w m) ∧ («보험료납부의무자» w m))
     --| 행위: 연장 (공단 x 가 납부기한 y 를 연장한다), 1개월범위 (연장 기간 c 는 1개월의 범위 안이다)
-    act := fun w (x, t, m) => (∃ e : Entity, ((«연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e t ∧ («1개월범위» w t))) }
+    act := fun w (x, t, m) => (∃ e : Entity, ((«연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e t ∧ («□범위» (.period { months := 1 }) w t))) }
 
 --| 국민건강보험법 · L001971.A78_2.P1 · 규범 N1 (obligation)
 --| 산식(제1호-제2호)×100분의 40 은 규칙판정 delegation 과 별도로 기술되지 않음
@@ -6035,7 +6014,7 @@ def A80.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공단 (x 는 국민건강보험공단)
     subject := fun w (x, i, c) => («공단» w x)
     --| 조건: 보험료등 (국민건강보험법상 보험료·연체금·가산금 등 징수대상 금액), 납부의무자 (x 는 제79조에 따른 납부의무자), 체납 (x 가 징수금 c 를 체납), 납부기한 (기한 c 가 x 의 납부기한이다)
-    cond := fun w (x, i, c) => (∃ y : Entity, ((«보험료등» w i) ∧ («납부의무자/2» w y i) ∧ («체납» w y i) ∧ («납부기한» w c i) ∧ («30일지남» w c)))
+    cond := fun w (x, i, c) => (∃ y : Entity, ((«보험료등» w i) ∧ («납부의무자/2» w y i) ∧ («체납» w y i) ∧ («납부기한» w c i) ∧ («□지남» (.period { days := 30 }) w c)))
     --| 행위: 더하여징수 (사건 e 로 제2항 연체금을 제1항 연체금에 더하여 징수한다), 연체금 (x 는 보험료등 체납에 따라 징수하는 연체금)
     act := fun w (x, i, c) => (∃ e : Entity, ((«더하여징수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto54 : Entity, ((«연체금» w auto54) ∧ Sym.«내용» w e auto54)))) }
 
@@ -6061,7 +6040,7 @@ def A81.N1 : NormB (Entity × Entity) :=
     --| 조건: 보험료등납부의무자 (x 는 제57조·제77조 등에 따라 보험료등을 내야 하는 자이다 (i 는 그 보험료등)), 보험료등미납 (x 는 보험료등을 내야 하는 자 i 로서 내지 않았다)
     cond := fun w (x, i) => ((«보험료등납부의무자» w x i) ∧ («보험료등미납» w x i))
     --| 행위: 독촉 (x 가 보험료등을 내지 않은 자에게 기한을 정하여 독촉한다), 공단 (x 는 국민건강보험공단), 납부기한10일이상15일이내 (기한 c 는 10일 이상 15일 이내의 납부기한이다)
-    act := fun w (x, i) => (∃ e c : Entity, ((«독촉» w e) ∧ (∃ auto56 : Entity, ((«공단» w auto56) ∧ Sym.«행위자» w e auto56)) ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («납부기한10일이상15일이내» w c))) }
+    act := fun w (x, i) => (∃ e c : Entity, ((«독촉» w e) ∧ (∃ auto56 : Entity, ((«공단» w auto56) ∧ Sym.«행위자» w e auto56)) ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («납부기한□□» (.bound .ge (.period { days := 10 })) (.bound .le (.period { days := 15 })) w c))) }
 
 --| 국민건강보험법 · L001971.A81.P2 · 규범 N3 (obligation)
 def A81.N3 : NormB (Entity × Entity) :=
@@ -6450,7 +6429,7 @@ def A89.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 위원장 (x 는 재정운영위원회의 위원장)
-    act := fun w x => (∃ auto63 : Entity, ((«위원장» w auto63) ∧ (∃ auto64 : Entity, ((«60명이내» w auto64) ∧ («구성/3» w x auto63 auto64))))) }
+    act := fun w x => (∃ auto63 : Entity, ((«위원장» w auto63) ∧ (∃ auto64 : Entity, ((Quantity.denotes w auto64 (.bound .le (.count 60 "명"))) ∧ («구성/3» w x auto63 auto64))))) }
 
 --| 국민건강보험법 · L001971.A89.P2 · 규범 N3 (constitutive)
 --| 위원장 제외 위원 중 1명
@@ -6530,7 +6509,7 @@ def A91.N1 : NormB (Entity × Entity) :=
     --| 주체: 권리 (x 는 권리 (법이 인정하는 이익을 누릴 힘))
     subject := fun w (x, i) => («권리» w i)
     --| 조건: 권리 (x 는 권리 (법이 인정하는 이익을 누릴 힘)), 권리행사 (x 가 권리 i 를 행사함)
-    cond := fun w (x, i) => ((«권리» w i) ∧ («보유» w x i) ∧ ¬ («권리행사» w x i) ∧ (∃ auto65 : Entity, ((«3년» w auto65) ∧ («경과» w i auto65))))
+    cond := fun w (x, i) => ((«권리» w i) ∧ («보유» w x i) ∧ ¬ («권리행사» w x i) ∧ (∃ auto65 : Entity, ((Quantity.denotes w auto65 (.period { years := 3 })) ∧ («경과» w i auto65))))
     --| 행위: 소멸시효완성 (x 는 소멸시효가 완성된 권리)
     act := fun w (x, i) => («소멸시효완성» w i) }
 
@@ -6616,7 +6595,7 @@ def A93.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001971.A93"
     kind := .prohibition
     --| 주체: 사용자 (x 는 고용 y 의 사용자), 고용사용자 (x 는 근로자 y 를 고용한 사용자), 제6조제2항사업장 (x 는 제6조제2항 각 호에 해당하지 않는 사업장)
-    subject := fun w (x, y, e) => ((«사용자/1» w x) ∧ («고용사용자» w x y) ∧ («제6조제2항사업장» w y))
+    subject := fun w (x, y, e) => ((«사용자/1» w x) ∧ («고용사용자» w x y) ∧ («□사업장» (.ref "L001971.A6.P2") w y))
     --| 조건: 직장가입자방해 (x 가 근로자 y 의 직장가입자 자격 취득을 방해하는 행위), 부담금증가회피목적 (행위 e 가 사용자 x 가 부담하는 부담금 증가를 피하려는 목적임), 정당한사유없음 (정당한 사유 없이)
     cond := fun w (x, y, e) => ((«직장가입자방해» w x y) ∧ («부담금증가회피목적» w e x) ∧ (OT.evaluative "정당한 사유 없이" "L001971.A93" w e))
     --| 행위: 승급임금인상제한 (x 가 근로자 y 의 승급 또는 임금 인상을 하지 아니하는 행위), 불리한조치 (x 가 근로자 y 에게 해고 그 밖의 불리한 조치를 하는 행위)
@@ -6963,7 +6942,7 @@ def A100.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, y, k) => («보건복지부장관» w x)
     --| 조건: 요양기관 (x 는 요양기관 (요양급여를 실시하는 기관)), 위조변조거짓청구 (요양기관 x 가 서류 위조ㆍ변조로 급여비용을 거짓 청구한 위반 k), 처분받음 (요양기관 x 가 제98조 또는 제99조에 따른 행정처분 k 를 받음), 거짓청구금액1500만원이상 (거짓으로 청구한 금액이 1천500만원 이상인 위반 k), 거짓청구비율20이상 (급여비용 총액 중 거짓청구 금액 비율이 100분의 20 이상인 위반 k)
-    cond := fun w (x, y, k) => (∃ j : Entity, ((«요양기관» w y) ∧ («위조변조거짓청구» w y k) ∧ («처분받음» w y j) ∧ ((«거짓청구금액1500만원이상» w k) ∨ («거짓청구비율20이상» w k))))
+    cond := fun w (x, y, k) => (∃ j : Entity, ((«요양기관» w y) ∧ («위조변조거짓청구» w y k) ∧ («처분받음» w y j) ∧ ((«거짓청구금액□» (.bound .ge (.money 15000000)) w k) ∨ («거짓청구비율20이상» w k))))
     --| 행위: 공표 (행위자 x 가 위반사실 y 를 공표하는 사건 e)
     act := fun w (x, y, k) => (∃ e : Entity, ((«공표/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«상대방» w e y)) }
 
@@ -7350,7 +7329,8 @@ def A117 : SanctionB :=
     --| 부과 요건: 위반 (x 가 규범 e 를 위반하였다), 명세영수증미교부 (x 가 개체 i 에 대해 요양비 명세서·영수증을 내주지 아니하였다)
     trigger := fun w x => (∃ i : Entity, (∃ e : Entity, ((«위반» w x e) ∨ («명세영수증미교부» w x i))))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 국민건강보험법 · L001971.A28 · 간주 «공무원»
 def A28 : Deeming :=

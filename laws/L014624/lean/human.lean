@@ -909,6 +909,7 @@ def A22.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a b i : Entity, (Sym.NormB.violatedBy A19.N1 w (b, i, a)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L014624

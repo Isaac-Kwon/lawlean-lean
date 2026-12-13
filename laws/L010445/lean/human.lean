@@ -181,8 +181,6 @@ opaque «사회적응시책연구추진» : World → Entity → Prop
 
 opaque «기타외국인정책연구추진» : World → Entity → Prop
 
-opaque «제1항업무» : World → Entity → Prop
-
 opaque «필요사항» : World → Entity → Prop
 def «필요사항».delegated : Delegated Unit :=
   { src := "L010445.A9.P2", instrument := "대통령령", what := "제1항 각 호의 업무를 효율적으로 수행하기 위하여 필요한 사항" }

@@ -1,0 +1,43 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A6.N6",
+   "src": "L000852.A6.P4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수3",
+   "owner": "A6.N7",
+   "src": "L000852.A6.P4",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항사료제공",
+   "owner": "A14.N2",
+   "src": "L000852.A14.P2",
+   "status": "typed",
+   "stem": "□사료제공",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000852.A14.P1"
+    }
+   ]
+  }
+ ]
+}

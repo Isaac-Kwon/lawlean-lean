@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000925
 open Lawlean Lawlean.Sym
 
-opaque «3000만원» : World → Entity → Prop
-opaque «300만원» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
 opaque «국무회의심의» : World → Entity → Prop
 opaque «국방부장관» : World → Entity → Prop
@@ -334,7 +331,7 @@ def A8.P1 : SanctionB :=
     subject := fun w x => (∃ i : Entity, («선장» w x i))
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A8.N1 w (x, i, k)))
-    capOk := fun w x m => (((«징역» w x) ∧ (∃ auto1 : Entity, ((«3년» w auto1) ∧ («기한» w x auto1)))) → m ≤ 0) ∧ (((«벌금» w x) ∧ (∃ auto2 : Entity, ((«3000만원» w auto2) ∧ («수량» w x auto2)))) → m ≤ 30000000)
+    capOk := fun w x m => (((«징역» w x) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 3 })) ∧ («기한» w x auto1)))) → m ≤ 0) ∧ (((«벌금» w x) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.money 30000000)) ∧ («수량» w x auto2)))) → m ≤ 30000000)
     violates := [] }
 
 --| 방어해면법 · L000925 · 형벌 (필수, 법원)
@@ -344,7 +341,7 @@ def A8.P2 : SanctionB :=
     subject := fun w x => («자» w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ k : Entity, (Sym.NormB.violatedBy A8.N2 w (x, k)))
-    capOk := fun w x m => (((«벌금» w x) ∧ (∃ auto3 : Entity, ((«300만원» w auto3) ∧ («수량» w x auto3)))) → m ≤ 3000000)
+    capOk := fun w x m => (((«벌금» w x) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.money 3000000)) ∧ («수량» w x auto3)))) → m ≤ 3000000)
     violates := [] }
 
 end Lawlean.Sym.L000925

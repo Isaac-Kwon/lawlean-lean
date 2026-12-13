@@ -1,0 +1,80 @@
+{
+ "counts": {
+  "index": 2,
+  "ref_other_law": 1,
+  "ref_unresolved": 2,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3조에따른국가유산",
+   "owner": "def:국가유산",
+   "ref": {
+    "art": 3
+   },
+   "src": "L011022.A2.I1",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제2조제3항에따른지정문화유산",
+   "owner": "def:지정문화유산",
+   "ref": {
+    "art": 2,
+    "para": 3
+   },
+   "src": "L011022.A2.I2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제2조제5호에따른천연기념물등",
+   "owner": "def:천연기념물등",
+   "ref": {
+    "art": 2,
+    "item": 5
+   },
+   "src": "L011022.A2.I3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수10",
+   "owner": "A4.N2",
+   "src": "L011022.A4.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수100",
+   "owner": "A4.N2",
+   "src": "L011022.A4.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항제2호해당",
+   "owner": "A4.N3",
+   "src": "L011022.A4.P3",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011022.A4.P1.I2"
+    }
+   ]
+  }
+ ]
+}

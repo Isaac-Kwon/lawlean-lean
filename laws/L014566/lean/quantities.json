@@ -1,0 +1,91 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "unparsed": 5
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A26",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L014566.A26",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "119신고",
+   "owner": "A4.N1",
+   "reason": "digits not understood: '119'",
+   "src": "L014566.A4.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "119접수센터",
+   "owner": "A10.N1",
+   "reason": "digits not understood: '119'",
+   "src": "L014566.A10.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "119정보통신시스템",
+   "owner": "A15.N1",
+   "reason": "digits not understood: '119'",
+   "src": "L014566.A15.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "119정보통신시스템",
+   "owner": "A15.N2",
+   "reason": "digits not understood: '119'",
+   "src": "L014566.A15.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "119긴급신고서비스",
+   "owner": "A25.N1",
+   "reason": "digits not understood: '119'",
+   "src": "L014566.A25",
+   "status": "unparsed"
+  }
+ ]
+}

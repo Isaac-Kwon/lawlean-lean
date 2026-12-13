@@ -1,0 +1,182 @@
+{
+ "counts": {
+  "ceilings_differ": 2,
+  "ref_unresolved": 1,
+  "typed": 5,
+  "typed_denotes": 1,
+  "typed_generic": 4
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A15.I1",
+   "model_won": [
+    150000000
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L013139.A15.I1",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A15.I2",
+   "model_won": [
+    150000000
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L013139.A15.I2",
+   "status": "differ"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제7조지정근거",
+   "owner": "def:생계형적합업종",
+   "src": "L013139.A2.I3",
+   "status": "typed",
+   "stem": "□지정근거",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013139.A7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "상생협력법제32조1항각호해당",
+   "owner": "def:대기업등",
+   "ref": {
+    "art": 32,
+    "law_unresolved": true,
+    "para": 1
+   },
+   "src": "L013139.A2.I5",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항제1호또는제2호해당",
+   "owner": "A7.N3",
+   "src": "L013139.A7.P2",
+   "status": "typed",
+   "stem": "□또는□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013139.A7.P1.I1"
+    },
+    {
+     "t": "ref",
+     "uid": "L013139.A7.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "1회한정",
+   "owner": "A7.N4",
+   "src": "L013139.A7.P3",
+   "status": "typed",
+   "stem": "□한정",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A7.N7",
+   "src": "L013139.A7.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조위반",
+   "owner": "A9.N1",
+   "src": "L013139.A9.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013139.A8"
+    }
+   ]
+  }
+ ]
+}

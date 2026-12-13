@@ -7,18 +7,16 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000593
 open Lawlean Lawlean.Sym
 
-opaque Gaebyeolsobisebeopje8jo : World → Entity → Prop
 opaque Gwanse : World → Entity → Prop
 opaque Gijae : World → Entity → Prop
 opaque Gihanjijeong : World → Entity → Prop
 opaque Banipmyeongryeong1 : World → Entity → Prop
-opaque Bugagachisebeopje13jo : World → Entity → Prop
 opaque Suipja1 : World → Entity → Prop
 opaque Alrim : World → Entity → Prop
-opaque Je9jodaesang : World → Entity → Prop
-opaque Jusebeopje21jo : World → Entity → Prop
 opaque Jeuksi : World → Entity → Prop
 opaque Jingsu1 : World → Entity → Prop
+
+opaque QDaesang : Quantity.Value → World → Entity → Prop
 
 opaque So : World → Entity → Prop
 
@@ -340,7 +338,7 @@ def A12.N1 : NormB (Entity × Entity) :=
   { src := "L000593.A12"
     kind := .declaration
     subject := fun w (x, k) => (Gwasepyojun w x)
-    cond := fun w (x, k) => ((Jingsu w k x) ∧ (Je9jodaesang w k))
-    act := fun w (x, k) => ((∃ auto1 : Entity, ((Bugagachisebeopje13jo w auto1) ∧ (Ttareuneunbeopgyu w x auto1))) ∧ (∃ auto2 : Entity, ((Gaebyeolsobisebeopje8jo w auto2) ∧ (Ttareuneunbeopgyu w x auto2))) ∧ (∃ auto3 : Entity, ((Jusebeopje21jo w auto3) ∧ (Ttareuneunbeopgyu w x auto3)))) }
+    cond := fun w (x, k) => ((Jingsu w k x) ∧ (QDaesang (.ref "L000593.A9") w k))
+    act := fun w (x, k) => ((∃ auto1 : Entity, ((Quantity.denotes w auto1 (.ref "L001571.A13")) ∧ (Ttareuneunbeopgyu w x auto1))) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ref "L001570.A8")) ∧ (Ttareuneunbeopgyu w x auto2))) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L001566.A21")) ∧ (Ttareuneunbeopgyu w x auto3)))) }
 
 end Lawlean.Sym.L000593

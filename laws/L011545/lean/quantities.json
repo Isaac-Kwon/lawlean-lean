@@ -1,0 +1,188 @@
+{
+ "counts": {
+  "ceilings_agree": 4,
+  "typed": 5,
+  "typed_generic": 5
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A23.P1.I1",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L011545.A23.P1.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A23.P1.I2",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L011545.A23.P1.I2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A23.P1.I3",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L011545.A23.P1.I3",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A23.P1.I4",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L011545.A23.P1.I4",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기본원칙제2조",
+   "owner": "A4.N3",
+   "src": "L011545.A4.P2",
+   "status": "typed",
+   "stem": "기본원칙□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011545.A2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제기기간2년",
+   "owner": "A8.N2",
+   "src": "L011545.A8.P2",
+   "status": "typed",
+   "stem": "제기기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제기기간2년",
+   "owner": "A8.N2",
+   "src": "L011545.A8.P2",
+   "status": "typed",
+   "stem": "제기기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제N1조대상",
+   "owner": "A9.N2",
+   "src": "L011545.A9.P2",
+   "status": "typed",
+   "stem": "제N□대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011545.A1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항사유취소",
+   "owner": "A10.N5",
+   "src": "L011545.A10.P3",
+   "status": "typed",
+   "stem": "□사유취소",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011545.A10.P1"
+    }
+   ]
+  }
+ ]
+}

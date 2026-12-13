@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013735
 open Lawlean Lawlean.Sym
 
-opaque «4년» : World → Entity → Prop
 opaque «검사계획통지/1» : World → Entity → Prop
 opaque «경영체제인증제도» : World → Entity → Prop
 opaque «계획수립/1» : World → Entity → Prop
@@ -46,13 +45,11 @@ opaque «인정기구의장» : World → Entity → Prop
 opaque «인정기준규정» : World → Entity → Prop
 opaque «인정취소/1» : World → Entity → Prop
 opaque «인정취소처분» : World → Entity → Prop
-opaque «인정후4년마다» : World → Entity → Entity → Prop
 opaque «자료요청/1» : World → Entity → Prop
 opaque «자료제출요구/1» : World → Entity → Prop
 opaque «적합성평가업무» : World → Entity → Prop
 opaque «정책수립시행/1» : World → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
-opaque «제7조제3항» : World → Entity → Prop
 opaque «제출의무이행/1» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
 opaque «증표제시/1» : World → Entity → Prop
@@ -69,6 +66,11 @@ opaque «통지» : World → Entity → Prop
 opaque «파악» : World → Entity → Prop
 opaque «평가/1» : World → Entity → Prop
 opaque «필요하다고인정» : World → Entity → Prop
+
+opaque «□위배» : Quantity.Value → World → Entity → Prop
+opaque «□조치수행» : Quantity.Value → World → Entity → Entity → Prop
+opaque «검사시한□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «인정후□마다» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «법률» : World → Entity → Prop
 
@@ -111,8 +113,6 @@ opaque «부정수단» : World → Entity → Entity → Prop
 opaque «중대오류» : World → Entity → Prop
 def «중대오류».delegated : Delegated Unit :=
   { src := "L013735.A5.P4", instrument := "대통령령", what := "시험 항목 누락, 측정 기준 오적용 등 성적서의 오류" }
-
-opaque «제3항위배» : World → Entity → Prop
 
 opaque «인지» : World → Entity → Entity → Prop
 
@@ -454,8 +454,6 @@ opaque «출입공무원» : World → Entity → Prop
 
 opaque «검사계획통지» : World → Entity → Entity → Prop
 
-opaque «검사시한7일전» : World → Entity → Entity → Prop
-
 opaque «증표제시» : World → Entity → Entity → Prop
 
 opaque «출입문서교부» : World → Entity → Entity → Prop
@@ -526,20 +524,6 @@ opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
   { src := "L013735.A25.P1", instrument := "대통령령", what := "위임 바 세부 방식 (L014053 에서 정함)" }
 
-opaque «제5조제3항제1호위반성적서발급» : World → Entity → Prop
-
-opaque «제5조제3항제1호위반성적서인지제공사용» : World → Entity → Prop
-
-opaque «제5조제3항제2호위반성적서발급» : World → Entity → Prop
-
-opaque «제5조제3항제2호위반성적서인지제공사용» : World → Entity → Prop
-
-opaque «제5조제3항제3호위반성적서발급» : World → Entity → Prop
-
-opaque «제5조제3항제3호위반성적서인지제공사용» : World → Entity → Prop
-
-opaque «제5조제5항위반» : World → Entity → Prop
-
 opaque «법인» : World → Entity → Prop
 
 opaque «대표자» : World → Entity → Prop
@@ -553,8 +537,6 @@ opaque «업무관련» : World → Entity → Entity → Prop
 opaque «위반행위» : World → Entity → Entity → Prop
 
 opaque «벌금형부과» : World → Entity → Entity → Prop
-
-opaque «제6조5항조치수행» : World → Entity → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
 
@@ -575,8 +557,6 @@ opaque «징역형선고» : World → Entity → Prop
 opaque «집행종료» : World → Entity → Prop
 
 opaque «집행면제» : World → Entity → Prop
-
-opaque «경과2년» : World → Entity → Entity → Prop
 
 opaque «취업» : World → Entity → Entity → Prop
 
@@ -684,7 +664,7 @@ def A5.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 의뢰자 (x 는 적합성평가를 의뢰한 자), 활용자 (x 는 적합성평가 결과를 업무에 활용하는 자)
     subject := fun w (x, i, e) => ((«의뢰자» w x) ∨ («활용자» w x))
     --| 조건: 성적서 (x 는 적합성평가기관이 발급하는 성적서), 인지 (x 가 사실 y 를 알고 있음), 성적서위조변조 (사건 e 는 x 가 성적서 y 를 위조·변조하는 행위), 제3항위배 (x 는 제3항 제1호~제3호 중 하나 이상을 위배하여 발급된 성적서)
-    cond := fun w (x, i, e) => ((«성적서» w i) ∧ ((∃ auto4 : Entity, ((«성적서위조변조/1» w auto4) ∧ («인지» w x auto4))) ∨ («제3항위배» w i)))
+    cond := fun w (x, i, e) => ((«성적서» w i) ∧ ((∃ auto4 : Entity, ((«성적서위조변조/1» w auto4) ∧ («인지» w x auto4))) ∨ («□위배» (.ref "L013735.A5.P3") w i)))
     --| 행위: 성적서위조변조 (사건 e 는 x 가 성적서 y 를 위조·변조하는 행위), 성적서사용 (사건 e 는 x 가 성적서 y 를 사용하는 행위)
     act := fun w (x, i, e) => ¬ (∃ e : Entity, (((«성적서위조변조» w e i) ∨ («성적서사용» w e i)) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -882,7 +862,7 @@ def A8.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 인정신청 (사건 e 는 인정을 신청하는 행위이고 x 는 신청인)
     cond := fun w (x, y, e) => (∃ e0 : Entity, ((«인정신청» w e0 y) ∧ Sym.«상대방» w e0 x))
     --| 행위: 인정여부결정 (사건 e 는 신청 y 에 대한 인정 여부 결정), 인정기준적합 (개체 y 가 제7조제3항 인정기준에 적합한지 여부)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«인정여부결정» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto5 : Entity, ((«제7조제3항» w auto5) ∧ («인정기준적합» w y auto5))))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«인정여부결정» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L013735.A7.P3")) ∧ («인정기준적합» w y auto5))))) }
 
 --| 적합성평가 관리 등에 관한 법률 · L013735.A8.P3 · 규범 N3 (obligation)
 def A8.N3 : NormB (Entity × Entity × Entity) :=
@@ -927,7 +907,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 인정기구장 (x 는 인정기구의 장)
     subject := fun w (x, i, e) => («인정기구장» w x)
     --| 조건: 공인기관인정 (x 는 공인기관으로 인정을 받고자 하는 자 (신청인 자격)), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, i, e) => ((«공인기관인정» w i) ∧ («기간» w e) ∧ («인정후4년마다» w e i))
+    cond := fun w (x, i, e) => ((«공인기관인정» w i) ∧ («기간» w e) ∧ («인정후□마다» (.period { years := 4 }) w e i))
     --| 행위: 재평가 (e 는 인정 i 에 대한 재평가 사건), 연장가능 (x 가 인정 i 의 연장을 할 수 있다 (재평가를 통하여))
     act := fun w (x, i, e) => ((«재평가» w e i) ∧ («연장가능» w x i)) }
 
@@ -1116,7 +1096,7 @@ def A15.N3 : NormB (Entity × Entity) :=
     --| 조건: 지정 (사건 e: 산업통상부장관이 개체 y 를 경영체제 인정기구로 지정)
     cond := fun w (x, e) => (∃ e0 : Entity, ((«지정/1» w e0) ∧ Sym.«대상» w e0 x))
     --| 행위: 지정유효 (사건 e: 지정의 유효기간이 지정일부터 4년으로 정해짐), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, e) => ((«지정유효» w e x) ∧ (∃ auto9 : Entity, ((«4년» w auto9) ∧ («기간/2» w e auto9)))) }
+    act := fun w (x, e) => ((«지정유효» w e x) ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 4 })) ∧ («기간/2» w e auto9)))) }
 
 --| 적합성평가 관리 등에 관한 법률 · L013735.A15.P2 · 규범 N4 (power)
 --| 4년마다 재평가 경유
@@ -1328,7 +1308,7 @@ def A21.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 출입검사 (e 는 공무원이 사업장에 출입하여 검사하는 사건)
     cond := fun w (x, k, a, y) => ((«출입검사/1» w k) ∧ Sym.«행위자» w k x)
     --| 행위: 검사계획통지 (e 는 검사계획을 관계인에게 알리는 사건), 검사계획 (x 는 검사 일시·이유·내용을 포함한 검사계획), 검사시한7일전 (a 가 조사 7일 전까지 이루어짐)
-    act := fun w (x, k, a, y) => (∃ e c : Entity, ((«검사계획통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («검사계획» w c) ∧ («검사시한7일전» w a e)))
+    act := fun w (x, k, a, y) => (∃ e c : Entity, ((«검사계획통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («검사계획» w c) ∧ («검사시한□전» (.period { days := 7 }) w a e)))
     --| 면제: 긴급또는증거인멸우려 (사전 통지시 증거인멸 등으로 검사 목적 달성 불가)
     exempt := fun w (x, k, a, y) => («긴급또는증거인멸우려» w k x) }
 
@@ -1446,7 +1426,7 @@ def A27.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 벌금형부과 (개인 또는 법인 y 에게 해당 조문의 벌금형을 과함)
     act := fun w (x, e, y) => («벌금형부과» w e y)
     --| 면제: 상당한주의감독 (상당한 주의와 감독을 게을리하지 아니하고), 제6조5항조치수행 (y 가 제6조제5항에 따른 조치를 수행함)
-    exempt := fun w (x, e, y) => ((Sym.evaluative2 "상당한 주의와 감독을 게을리하지 아니하고" "L013735.A27" w y e) ∧ («제6조5항조치수행» w y e)) }
+    exempt := fun w (x, e, y) => ((Sym.evaluative2 "상당한 주의와 감독을 게을리하지 아니하고" "L013735.A27" w y e) ∧ («□조치수행» (.ref "L013735.A6.P5") w y e)) }
 
 --| 적합성평가 관리 등에 관한 법률 · L013735.A29 · 규범 N1 (prohibition)
 --| 벌금형 경우 1년 경과 요건은 원문 '1년 경과' 조건으로 해석 필요; 위 식은 징역 경우 요건을 주로 표현. 제26조 참조는 규칙판정 sanction에 따라 조건 원자화
@@ -1456,7 +1436,7 @@ def A29.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, y, e) => («사람» w x)
     --| 조건: 벌금형선고 (x 가 제26조에 따라 벌금형의 선고를 받았다), 형확정 (x 에 대한 그 형이 확정되었다), 징역형선고 (x 가 징역형의 선고를 받았다), 집행종료 (x 의 징역 집행이 종료되었다(집행종료로 보는 경우 포함)), 집행면제 (x 의 징역 집행이 면제되었다), 경과2년 (사건 a 이후 2년이 경과하였다 (a 는 집행 종료·면제일))
-    cond := fun w (x, y, e) => ((«벌금형선고» w x) ∧ («형확정» w x) ∧ ((«징역형선고» w x) ∧ ((«집행종료» w x) ∨ («집행면제» w x)) ∧ («경과2년» w e x)))
+    cond := fun w (x, y, e) => ((«벌금형선고» w x) ∧ («형확정» w x) ∧ ((«징역형선고» w x) ∧ ((«집행종료» w x) ∨ («집행면제» w x)) ∧ (Quantity.span .ge ({ years := 2 }) w e x)))
     --| 행위: 취업 (x 가 기관 y 에 취업하였다)
     act := fun w (x, y, e) => («취업» w x y) }
 

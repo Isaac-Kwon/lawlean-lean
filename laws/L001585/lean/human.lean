@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001585
 open Lawlean Lawlean.Sym
 
-opaque «10일» : World → Entity → Prop
-opaque «14일경과» : World → Entity → Entity → Prop
-opaque «1년» : World → Entity → Prop
-opaque «7일» : World → Entity → Prop
 opaque «N1소멸담보물권» : World → Entity → Prop
 opaque «감정의뢰/1» : World → Entity → Prop
 opaque «감정인/1» : World → Entity → Prop
@@ -44,10 +40,7 @@ opaque «광업재단» : World → Entity → Prop
 opaque «구두질문/1» : World → Entity → Prop
 opaque «국세우선채권» : World → Entity → Prop
 opaque «권리이전절차/1» : World → Entity → Prop
-opaque «기간10일이내» : World → Entity → Entity → Prop
-opaque «기간20일이내» : World → Entity → Entity → Prop
 opaque «기재» : World → Entity → Entity → Prop
-opaque «기한3일이내» : World → Entity → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Entity → Prop
 opaque «기한이내/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «남은금액/1» : World → Entity → Prop
@@ -107,7 +100,6 @@ opaque «보관자반환/5» : World → Entity → Entity → Entity → Entity
 opaque «본문기재/1» : World → Entity → Prop
 opaque «분할/1» : World → Entity → Prop
 opaque «사실통지/1» : World → Entity → Prop
-opaque «사유84조1항» : World → Entity → Prop
 opaque «사유86조2호3호» : World → Entity → Prop
 opaque «서명날인» : World → Entity → Prop
 opaque «세무공무원이유가증권압류» : World → Entity → Prop
@@ -127,7 +119,6 @@ opaque «신청받음/4» : World → Entity → Entity → Entity → Entity �
 opaque «실태확인/1» : World → Entity → Prop
 opaque «실태확인원» : World → Entity → Prop
 opaque «압류/2» : World → Entity → Entity → Prop
-opaque «압류경과3개월국세미확정/1» : World → Entity → Prop
 opaque «압류말소촉탁/3» : World → Entity → Entity → Entity → Prop
 opaque «압류선택/3» : World → Entity → Entity → Entity → Prop
 opaque «압류시도/1» : World → Entity → Prop
@@ -173,10 +164,6 @@ opaque «전액압류» : World → Entity → Entity → Prop
 opaque «정당한» : World → Entity → Prop
 opaque «제3자보관» : World → Entity → Prop
 opaque «제3자소유권반환청구정당» : World → Entity → Entity → Prop
-opaque «제52조제3항·제4항» : World → Entity → Prop
-opaque «제56조의2제1항구분자» : World → Entity → Prop
-opaque «제56조의3제1항각호구분자» : World → Entity → Prop
-opaque «제56조의3제1항구분자» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «주장» : World → Entity → Entity → Prop
@@ -220,6 +207,20 @@ opaque «합병소멸» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «확정되지아니한부분» : World → Entity → Prop
 opaque «효율적수행필요» : World → Entity → Prop
+
+opaque «□·□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□각호구분자» : Quantity.Value → World → Entity → Prop
+opaque «□구분자» : Quantity.Value → World → Entity → Prop
+opaque «□압류» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□참가압류» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «공매□미매각» : Quantity.Value → World → Entity → Prop
+opaque «사실경과□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사유□» : Quantity.Value → World → Entity → Prop
+opaque «압류경과□국세미확정» : Quantity.Value → World → Entity → Prop
+opaque «추산가격□» : Quantity.Value → World → Entity → Prop
+opaque «통지일로부터□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -759,8 +760,6 @@ opaque «압류사실통지» : World → Entity → Entity → Prop
 
 opaque «압류해제요구» : World → Entity → Entity → Prop
 
-opaque «압류경과3개월국세미확정» : World → Entity → Entity → Prop
-
 opaque «확정징수» : World → Entity → Entity → Prop
 
 opaque «징수간주» : World → Entity → Entity → Prop
@@ -848,8 +847,6 @@ opaque «참여가능자없음» : World → Entity → Prop
 opaque «성인» : World → Entity → Prop
 
 opaque «증인자격자» : World → Entity → Prop
-
-opaque «제1항적용» : World → Entity → Prop
 
 opaque «검사» : World → Entity → Prop
 
@@ -1237,8 +1234,6 @@ opaque «참가압류통지서» : World → Entity → Prop
 
 opaque «교부청구갈음» : World → Entity → Entity → Prop
 
-opaque «제1항참가압류» : World → Entity → Entity → Prop
-
 opaque «참가압류통지» : World → Entity → Entity → Entity → Prop
 
 opaque «권리변동등기등록필요» : World → Entity → Prop
@@ -1339,10 +1334,6 @@ opaque «심판청구계속» : World → Entity → Prop
 
 opaque «결정확정» : World → Entity → Prop
 
-opaque «제67조제2호해당» : World → Entity → Prop
-
-opaque «제31조제2항압류» : World → Entity → Entity → Prop
-
 opaque «체납압류» : World → Entity → Entity → Prop
 
 opaque «대통령령정함» : World → Entity → Prop
@@ -1365,11 +1356,7 @@ opaque «강제징수비이하예상» : World → Entity → Prop
 
 opaque «속매각필요재산» : World → Entity → Prop
 
-opaque «추산가격1천만원미만» : World → Entity → Prop
-
 opaque «매매금지제한재산» : World → Entity → Prop
-
-opaque «공매1년5회미매각» : World → Entity → Prop
 
 opaque «공익부적절공매» : World → Entity → Prop
 
@@ -2271,7 +2258,7 @@ def A10.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관할세무서장 (x 는 관할 세무서장)
     subject := fun w (x, c, a) => («관할세무서장» w x)
     --| 조건: 납세자 (x 는 납세자 (국세기본법 제2조 정의 참조)), 체납된국세 (c 는 개체 x 가 지정납부기한까지 완납하지 아니한 체납 국세), 지정납부기한경과 (x 는 국세의 지정납부기한이 지난 상태)
-    cond := fun w (x, c, a) => (∃ n : Entity, ((«납세자» w n) ∧ («체납된국세» w c n) ∧ («지정납부기한경과» w c) ∧ («시점» w a) ∧ («기간10일이내» w a c)))
+    cond := fun w (x, c, a) => (∃ n : Entity, ((«납세자» w n) ∧ («체납된국세» w c n) ∧ («지정납부기한경과» w c) ∧ («시점» w a) ∧ (Quantity.span .le ({ days := 10 }) w a c)))
     --| 행위: 독촉장 (x 는 체납 국세에 대한 독촉장), 발급 (사건 e 로 x 가 납세증명서 c 를 발급함)
     act := fun w (x, c, a) => (∃ d : Entity, ((«독촉장» w d) ∧ («발급» w x d)))
     --| 면제: 대통령령독촉면제
@@ -2286,7 +2273,7 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 독촉장 (x 는 체납 국세에 대한 독촉장), 발급 (사건 e 로 x 가 납세증명서 c 를 발급함), 독촉일 (시점 a 는 독촉을 하는 날)
     cond := fun w (x, a, b) => (∃ d : Entity, ((«독촉장» w d) ∧ («발급» w x d) ∧ («독촉일» w a d)))
     --| 행위: 독촉기한 (시점 a 는 독촉장에 정한 기한)
-    act := fun w (x, a, b) => (∃ d : Entity, (∃ b : Entity, ((«독촉기한» w b d) ∧ («기간20일이내» w a b)))) }
+    act := fun w (x, a, b) => (∃ d : Entity, (∃ b : Entity, ((«독촉기한» w b d) ∧ (Quantity.span .le ({ days := 20 }) w a b)))) }
 
 --| 국세징수법 · L001585.A10_2.P1 · 규범 N1 (permission)
 --| L001585.A10_2.P1.I1–I4 의 실태확인 방법 4가지를 하나의 행위로 묶음
@@ -2468,7 +2455,7 @@ def A17.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 도달 (사건 e 로 납부고지서 또는 독촉장 c 가 도달한다), 도달일 (날 a 는 사건 e 의 도달한 날이다), 지정납부기한등지남 (날 a 가 기한 d 를 지났다), 지정납부기한등도래 (기한 d 가 날 a 부터 14일 이내에 도래한다)
     cond := fun w (x, e, c, a) => ((«도달» w e c) ∧ («도달일» w a e) ∧ («송달지연» w e) ∧ ((«지정납부기한등지남» w a x) ∨ (∃ d : Entity, («지정납부기한등도래» w d a))))
     --| 행위: 지정납부기한등지정 (날 d 를 개체 x 의 지정납부기한등으로 한다)
-    act := fun w (x, e, c, a) => (∃ d : Entity, ((«지정납부기한등지정» w d x) ∧ («14일경과» w d a))) }
+    act := fun w (x, e, c, a) => (∃ d : Entity, ((«지정납부기한등지정» w d x) ∧ (Quantity.span .ge ({ days := 14 }) w d a))) }
 
 --| 국세징수법 · L001585.A17.P2 · 규범 N2 (constitutive)
 --| 제1항에도 불구하고 — 제17조제1항 적용을 배제 (overrides L001585.A17.P1)
@@ -2783,7 +2770,7 @@ def A31.N5 : NormB (Entity × Entity) :=
     --| 주체: 관할세무서장 (x 는 관할 세무서장)
     subject := fun w (x, c) => («관할세무서장» w x)
     --| 조건: 압류한재산 (x 는 세무공무원이 압류한 재산), 납세담보제공 (x 가 y(국세 및 강제징수비)에 대해 납세담보를 제공받았다), 압류해제요구 (납세자 x 가 압류 해제를 요구함), 압류경과3개월국세미확정 (압류 후 3개월(세무조사 중지기간 제외)이 지나도록 국세 c 가 확정되지 아니함)
-    cond := fun w (x, c) => (∃ e1 e2 m y : Entity, ((«압류한재산» w c) ∧ ((«납세담보제공/3» w e1 y m) ∨ («압류해제요구» w e2 y) ∨ («압류경과3개월국세미확정/1» w c))))
+    cond := fun w (x, c) => (∃ e1 e2 m y : Entity, ((«압류한재산» w c) ∧ ((«납세담보제공/3» w e1 y m) ∨ («압류해제요구» w e2 y) ∨ («압류경과□국세미확정» (.period { months := 3 }) w c))))
     --| 행위: 해제 (x 는 계약의 해제), 즉시 (즉시)
     act := fun w (x, c) => (∃ e : Entity, ((«해제» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (OT.evaluative "즉시" "L001585.A14.P3" w e))) }
 
@@ -2967,7 +2954,7 @@ def A37.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 세무공무원 (x 는 세무공무원)
     subject := fun w (x, k, e, z) => («세무공무원» w x)
     --| 조건: 제1항적용 (제1항을 적용하는 상황인 사건 k), 참여가능자없음 (사건 k 에 참여시킬 자가 없는 경우), 참여요청불응 (사건 k 의 참여 요청에 따르지 아니한 경우)
-    cond := fun w (x, k, e, z) => ((«제1항적용» w k) ∧ ((«참여가능자없음» w k) ∨ («참여요청불응» w k)))
+    cond := fun w (x, k, e, z) => ((«□적용» (.ref "L001585.A37.P1") w k) ∧ ((«참여가능자없음» w k) ∨ («참여요청불응» w k)))
     --| 행위: 참여 (e 는 사건 k 에 x 를 참여시키는 행위), 성인 (x 는 성인), 증인자격자 (x 는 증인으로 참여할 수 있는 자 (성인 또는 지방자치단체·경찰 공무원))
     act := fun w (x, k, e, z) => (∃ e : Entity, (((«참여» w e x z) ∧ (∃ z : Entity, ((«성인» w z) ∧ («증인자격자» w z)))) ∨ (∃ z : Entity, («증인자격자» w z)))) }
 
@@ -3017,7 +3004,7 @@ def A40.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 우선권 (y 는 국세 c 에 대해 우선권을 가진다), 통지받음 (y 가 사건 e 의 통지를 받았다), 권리행사의사 (y 가 권리를 행사하려 한다)
     cond := fun w (y, e, k, x) => ((«우선권» w y k) ∧ («통지받음» w y e) ∧ («권리행사의사» w y e))
     --| 행위: 신고 (사건 e 는 사실 k 의 관할 세무서장에 대한 신고), 통지일로부터10일이내 (통지를 받은 날부터 10일 이내에), 세무서장 (x 는 관할 세무서장)
-    act := fun w (y, e, k, x) => (∃ s : Entity, ((«신고/1» w s) ∧ Sym.«행위자» w s y ∧ Sym.«상대방» w s x ∧ Sym.«내용» w s k ∧ (Sym.timely "통지를 받은 날부터 10일 이내에" "L001585.A40.P2" w s e) ∧ («세무서장» w x))) }
+    act := fun w (y, e, k, x) => (∃ s : Entity, ((«신고/1» w s) ∧ Sym.«행위자» w s y ∧ Sym.«상대방» w s x ∧ Sym.«내용» w s k ∧ («통지일로부터□» (.bound .le (.period { days := 10 })) w s e) ∧ («세무서장» w x))) }
 
 --| 국세징수법 · L001585.A41 · 규범 N1 (prohibition)
 --| 제41조 각 호 재산에 한해 압류 금지; 호별 세부 요건은 vocab 술어로 표현되지 않음 (ot 불확정 개념 생략)
@@ -3099,7 +3086,7 @@ def A43.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 계좌관리기관 (x 는 증권 계좌관리기관 (56조의2제1항 각 호 구분 자))
     subject := fun w (x, i, e) => («계좌관리기관» w x)
     --| 조건: 예탁유가증권지분 (x 는 예탁결제원에 예탁된 유가증권에 관한 공유지분)
-    cond := fun w (x, i, e) => ((«세무공무원이유가증권압류» w i) ∧ («예탁유가증권지분» w i) ∧ («제56조의2제1항구분자» w x))
+    cond := fun w (x, i, e) => ((«세무공무원이유가증권압류» w i) ∧ («예탁유가증권지분» w i) ∧ («□구분자» (.ref "L001585.A56_2.P1") w x))
     --| 행위: 증권반환 (e 는 체납자에 대한 증권반환 행위 (대상 c)), 체납자 (국세를 체납한 자)
     act := fun w (x, i, e) => (∃ e2 : Entity, ((«증권반환» w e2 i) ∧ Sym.«행위자» w e2 x ∧ (∃ auto6 : Entity, ((«체납자» w auto6) ∧ Sym.«상대방» w e2 auto6))))
     --| 면제: -
@@ -3113,9 +3100,9 @@ def A43.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L001585.A43.P3"
     kind := .prohibition
     --| 주체: -
-    subject := fun w (x, i, e) => («제56조의3제1항각호구분자» w x)
+    subject := fun w (x, i, e) => («□각호구분자» (.ref "L001585.A56_3.P1") w x)
     --| 조건: 전자등록주식등 (x 는 전자등록된 주식·사채 등)
-    cond := fun w (x, i, e) => ((«세무공무원이전자등록주식압류» w i) ∧ («전자등록주식등» w i) ∧ («제56조의3제1항구분자» w x))
+    cond := fun w (x, i, e) => ((«세무공무원이전자등록주식압류» w i) ∧ («전자등록주식등» w i) ∧ («□구분자» (.ref "L001585.A56_3.P1") w x))
     --| 행위: 전자등록말소 (e 는 체납자에 대한 전자등록말소 행위 (대상 c)), 체납자 (국세를 체납한 자)
     act := fun w (x, i, e) => (∃ e2 : Entity, ((«전자등록말소» w e2 i) ∧ Sym.«행위자» w e2 x ∧ (∃ auto7 : Entity, ((«체납자» w auto7) ∧ Sym.«상대방» w e2 auto7)))) }
 
@@ -3559,7 +3546,7 @@ def A55.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 압류사건 (e 는 재산 c 에 대한 압류 사건), 등기필요없는재산권 (x 는 권리의 변동에 등기 또는 등록이 필요하지 아니한 그 밖의 재산권)
     cond := fun w (x, c, e) => ((«압류사건» w e c) ∧ Sym.«행위자» w e x ∧ ¬ («등기필요없는재산권» w c))
     --| 행위: 준용적용 (규정 x 를 사건 e 에 준용), 압류추심매각착수 (e 는 재산 c 의 매각·추심에 착수하는 사건)
-    act := fun w (x, c, e) => ((∃ auto22 : Entity, ((«제52조제3항·제4항» w auto22) ∧ («준용적용» w auto22 e))) ∨ (∃ e2 : Entity, ((«압류추심매각착수» w e2 c) ∧ Sym.«행위자» w e2 x))) }
+    act := fun w (x, c, e) => ((∃ auto22 : Entity, ((«□·□» (.ref "L001585.A52.P3") (.ref "L001585.A52.P4") w auto22) ∧ («준용적용» w auto22 e))) ∨ (∃ e2 : Entity, ((«압류추심매각착수» w e2 c) ∧ Sym.«행위자» w e2 x))) }
 
 --| 국세징수법 · L001585.A56.P1 · 규범 N1 (declaration)
 --| '관할' 은 행정절차법 정의 후보 미확정
@@ -3758,7 +3745,7 @@ def A61.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 관할세무서장 (x 는 관할 세무서장)
     subject := fun w (x, i, e, c) => («관할세무서장» w x)
     --| 조건: 제1항참가압류 (x 가 제1항에 따라 재산 i 에 참가압류를 함)
-    cond := fun w (x, i, e, c) => («제1항참가압류» w x i)
+    cond := fun w (x, i, e, c) => («□참가압류» (.ref "L001585.A61.P1") w x i)
     --| 행위: 참가압류통지 (사건 e 로 x 가 사실 c 를 대상 y 에게 통지한다), 체납자 (국세를 체납한 자), 제3채무자 (y 는 압류된 채권의 제3채무자), 저당권자등 (압류재산 위의 등기·등록된 권리자 (전세권·질권·저당권 포함))
     act := fun w (x, i, e, c) => (∃ e c : Entity, ((«참가압류통지/2» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto24 : Entity, ((«체납자» w auto24) ∧ Sym.«상대방» w e auto24)) ∧ (∃ auto25 : Entity, ((«제3채무자» w auto25) ∧ Sym.«상대방» w e auto25)) ∧ (∃ auto26 : Entity, ((«저당권자등» w auto26) ∧ Sym.«상대방» w e auto26)) ∧ Sym.«내용» w e c)) }
 
@@ -3876,7 +3863,7 @@ def A64.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 압류후 (x 는 압류가 된 재산 또는 압류 사실), 재산 (x 는 국가 또는 지방자치단체의 재산), 심판계속 (x 는 체납된 국세와 관련하여 심판청구등이 계속 중인 사건), 매각유예 (x 는 이 법 또는 다른 세법에 따라 매각이 유예된 재산), 감정곤란 (재산 i 의 감정평가가 곤란하다), 매각불가 (재산 i 의 매각이 법률상 또는 사실상 불가능하다)
     cond := fun w (x, i, k, a) => ((«압류후» w i) ∧ («재산» w i) ∧ Sym.«행위자» w a x ∧ ¬ ((«심판계속» w k) ∨ («매각유예» w i) ∨ (OT.evaluative "감정평가가 곤란한 경우" "L001585.A64.P1" w i) ∨ (OT.evaluative "법률상ㆍ사실상 매각이 불가능한 경우" "L001585.A64.P1" w i)))
     --| 행위: 매각행위 (e 는 사건 k 의 매각을 위한 행위이다), 수의계약통지 (e 는 제67조에 따라 수의계약으로 매각하려는 사실의 체납자 등에 대한 통지이다), 공매공고 (e 는 제72조에 따른 공매공고이다), 공매대행의뢰 (e 는 제103조제1항에 따라 공매 또는 수의계약을 대행하게 하는 의뢰서의 송부이다)
-    act := fun w (x, i, k, a) => (∃ e : Entity, (((«매각행위» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto30 : Entity, ((«1년» w auto30) ∧ («기한내» w e i auto30))) ∧ (∃ f : Entity, ((«수의계약통지» w f i) ∧ Sym.«행위자» w f x))) ∨ (∃ g : Entity, ((«공매공고» w g i) ∧ Sym.«행위자» w g x)) ∨ (∃ h : Entity, ((«공매대행의뢰» w h i) ∧ Sym.«행위자» w h x))))
+    act := fun w (x, i, k, a) => (∃ e : Entity, (((«매각행위» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto30 : Entity, ((Quantity.denotes w auto30 (.period { years := 1 })) ∧ («기한내» w e i auto30))) ∧ (∃ f : Entity, ((«수의계약통지» w f i) ∧ Sym.«행위자» w f x))) ∨ (∃ g : Entity, ((«공매공고» w g i) ∧ Sym.«행위자» w g x)) ∨ (∃ h : Entity, ((«공매대행의뢰» w h i) ∧ Sym.«행위자» w h x))))
     --| 면제: 심판계속 (x 는 체납된 국세와 관련하여 심판청구등이 계속 중인 사건), 매각유예 (x 는 이 법 또는 다른 세법에 따라 매각이 유예된 재산), 감정곤란 (재산 i 의 감정평가가 곤란하다), 매각불가 (재산 i 의 매각이 법률상 또는 사실상 불가능하다)
     exempt := fun w (x, i, k, a) => ((«심판계속» w k) ∨ («매각유예» w i) ∨ (OT.evaluative "감정평가가 곤란한 경우" "L001585.A64.P1" w i) ∨ (OT.evaluative "법률상ㆍ사실상 매각이 불가능한 경우" "L001585.A64.P1" w i)) }
 
@@ -3961,7 +3948,7 @@ def A66.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관할세무서장 (x 는 관할 세무서장)
     subject := fun w (x, y, k) => («관할세무서장» w x)
     --| 조건: 압류재산 (x 는 관할 세무서장이 압류한 재산 (부동산등·동산·유가증권·그 밖의 재산권·체납자 대위 물건)), 제31조제2항압류 (x 재산을 y 국세에 대해 제31조제2항에 따라 압류하였다), 납세의무확정 (국세 i 에 대해 납세자 x 의 납세의무가 확정되었다)
-    cond := fun w (x, y, k) => ((«압류재산» w y) ∧ («제31조제2항압류» w y k) ∧ ¬ («납세의무확정/1» w k))
+    cond := fun w (x, y, k) => ((«압류재산» w y) ∧ («□압류» (.ref "L001585.A31.P2") w y k) ∧ ¬ («납세의무확정/1» w k))
     --| 행위: 공매 (e 는 사건 x 가 대상 y 를 공매하는 행위 (대통령령으로 정하는 바에 따라))
     act := fun w (x, y, k) => (∃ e : Entity, ((«공매» w e x) ∧ Sym.«대상» w e y)) }
 
@@ -3977,7 +3964,7 @@ def A66.N5 : NormB (Entity × Entity × Entity) :=
     --| 행위: 공매 (e 는 사건 x 가 대상 y 를 공매하는 행위 (대통령령으로 정하는 바에 따라))
     act := fun w (x, y, k) => (∃ e : Entity, ((«공매» w e x) ∧ Sym.«대상» w e y))
     --| 면제: 제67조제2호해당 (x 재산이 제67조제2호(부패·변질 등 속히 매각할 재산)에 해당한다)
-    exempt := fun w (x, y, k) => («제67조제2호해당» w y) }
+    exempt := fun w (x, y, k) => («□해당» (.ref "L001585.A67.I2") w y) }
 
 --| 국세징수법 · L001585.A66_2 · 규범 N1 (permission)
 --| 제103조제1항제1호에 따라 한국자산관리공사가 공매를 대행하는 경우 그 공사를 포함; 처리 포함은 개인정보 보호법 제2조제2호 참조. 전자정부법 제36조제1항 근거는 참조로만 기록
@@ -3999,7 +3986,7 @@ def A67.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관할세무서장 (x 는 관할 세무서장)
     subject := fun w (x, y, i) => («관할세무서장» w x)
     --| 조건: 압류재산 (x 는 관할 세무서장이 압류한 재산 (부동산등·동산·유가증권·그 밖의 재산권·체납자 대위 물건)), 강제징수비이하예상 (x 는 수의계약 외 매각 시 매각대금이 강제징수비 금액 이하가 될 것으로 예상되는 재산), 속매각필요재산 (x 는 부패ㆍ변질 또는 감량되기 쉬운 재산으로서 속히 매각하지 않으면 재산가액이 줄어들 재산), 추산가격1천만원미만 (x 는 추산가격이 1천만원 미만인 압류재산), 매매금지제한재산 (x 는 법령으로 소지 또는 매매가 금지ㆍ제한된 재산), 공매1년5회미매각 (x 는 제1회 공매 후 1년간 5회 이상 공매하여도 매각되지 아니한 재산), 공익부적절공매 (x 는 공매가 공익을 위하여 적절하지 아니한 재산)
-    cond := fun w (x, y, i) => ((«압류재산» w y) ∧ ((«강제징수비이하예상» w y) ∨ («속매각필요재산» w y) ∨ («추산가격1천만원미만» w y) ∨ («매매금지제한재산» w y) ∨ («공매1년5회미매각» w y) ∨ («공익부적절공매» w y)))
+    cond := fun w (x, y, i) => ((«압류재산» w y) ∧ ((«강제징수비이하예상» w y) ∨ («속매각필요재산» w y) ∨ («추산가격□» (.bound .lt (.money 10000000)) w y) ∨ («매매금지제한재산» w y) ∨ («공매□미매각» (.freq 5 { years := 1 }) w y) ∨ («공익부적절공매» w y)))
     --| 행위: 수의계약매각 (x 가 재산 y 를 수의계약으로 매각한다)
     act := fun w (x, y, i) => («수의계약매각» w x y) }
 
@@ -4261,7 +4248,7 @@ def A81.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관할세무서장 (x 는 관할 세무서장)
     subject := fun w (x, y, k) => («관할세무서장» w x)
     --| 조건: 제한사실 (x 가 y 에 해당하는 사실(방해·담합·거짓명의)이 있음), 사실경과2년 (사실 k 이후 2년 이내)
-    cond := fun w (x, y, k) => ((«제한사실» w y k) ∧ (Sym.evaluative2 "그 사실이 있은 후 2년이 지나지 아니한" "L001585.A81" w k y))
+    cond := fun w (x, y, k) => ((«제한사실» w y k) ∧ («사실경과□» (.period { years := 2 }) w k y))
     --| 행위: -
     act := fun w (x, y, k) => ((«공매장소출입제한» w x y) ∨ ¬ («참가허용» w x y)) }
 
@@ -4273,7 +4260,7 @@ def A81.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 관할세무서장 (x 는 관할 세무서장)
     subject := fun w (x, y, k, z) => («관할세무서장» w x)
     --| 조건: 제한사실 (x 가 y 에 해당하는 사실(방해·담합·거짓명의)이 있음), 사실경과2년 (사실 k 이후 2년 이내)
-    cond := fun w (x, y, k, z) => ((«제한사실» w y k) ∧ (Sym.evaluative2 "그 사실이 있은 후 2년이 지나지 아니한" "L001585.A81" w k y))
+    cond := fun w (x, y, k, z) => ((«제한사실» w y k) ∧ («사실경과□» (.period { years := 2 }) w k y))
     --| 행위: 사용인 (x 가 y 를 사용인 또는 종업원으로 사용함), 입찰대리인 (x 가 y 를 입찰 대리인으로 함), 제한사실 (x 가 y 에 해당하는 사실(방해·담합·거짓명의)이 있음)
     act := fun w (x, y, k, z) => (∀ z : Entity, (((«사용인» w y z) ∨ («입찰대리인» w y z)) → («제한사실» w z k))) }
 
@@ -4388,9 +4375,9 @@ def A83.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 차순위매수신청 (x 가 공매재산 y 에 대해 차순위 매수신청을 한다), 매각결정취소 (사건 k 에 의해 매각결정 a 가 취소된다)
     cond := fun w (x, k, y) => ((«차순위매수신청/1» w y) ∧ («매각결정취소» w k y) ∧ («사유86조2호3호» w k))
     --| 행위: 결정 (x 는 결정)
-    act := fun w (x, k, y) => (∃ e : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기한3일이내» w e k)))
+    act := fun w (x, k, y) => (∃ e : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Quantity.span .le ({ days := 3 }) w e k)))
     --| 면제: -
-    exempt := fun w (x, k, y) => («사유84조1항» w y) }
+    exempt := fun w (x, k, y) => («사유□» (.ref "L001585.A84.P1") w y) }
 
 --| 국세징수법 · L001585.A84.P1 · 규범 N1 (obligation)
 def A84.N1 : NormB (Entity × Entity × Entity) :=
@@ -4412,7 +4399,7 @@ def A84.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 최고가매수신청 (x 는 최고가 매수신청인으로 확정된 매수신청), 자격미비 (사람 x 가 재산 y 의 매수인이 되기 위한 다른 법령상 자격을 매각결정기일 전까지 갖추지 못함), 매각결정기일 (x 는 매각결정기일 (연기된 경우 연기된 기일 포함))
     cond := fun w (x, i, d) => ((«최고가매수신청» w i) ∧ (∃ auto33 : Entity, ((«매수인자격» w auto33) ∧ («자격미비» w i auto33))) ∧ («매각결정기일» w d))
     --| 행위: 연기 (x 가 배분기일 d 를 연기한다), 기한이내 (사건 e 의 기간 d 가 기준 a 부터 기간 c 이내임)
-    act := fun w (x, i, d) => (∃ e : Entity, ((«연기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ auto34 : Entity, ((«당초매각결정기일» w auto34) ∧ (∃ auto35 : Entity, ((«10일» w auto35) ∧ («기한이내/4» w e d auto34 auto35))))))) }
+    act := fun w (x, i, d) => (∃ e : Entity, ((«연기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ auto34 : Entity, ((«당초매각결정기일» w auto34) ∧ (∃ auto35 : Entity, ((Quantity.denotes w auto35 (.period { days := 10 })) ∧ («기한이내/4» w e d auto34 auto35))))))) }
 
 --| 국세징수법 · L001585.A84.P3 · 규범 N3 (declaration)
 def A84.N3 : NormB (Entity × Entity) :=
@@ -4448,7 +4435,7 @@ def A84.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 매각결정 (x 는 압류재산의 매각결정)
     cond := fun w (x, e, d) => ((«매각결정» w e) ∧ Sym.«대상» w d e)
     --| 행위: 기한이내 (사건 e 의 기간 d 가 기준 a 부터 기간 c 이내임)
-    act := fun w (x, e, d) => (∃ auto36 : Entity, ((«매각결정일» w auto36) ∧ (∃ auto37 : Entity, ((«7일» w auto37) ∧ («기한이내/4» w d e auto36 auto37)))))
+    act := fun w (x, e, d) => (∃ auto36 : Entity, ((«매각결정일» w auto36) ∧ (∃ auto37 : Entity, ((Quantity.denotes w auto37 (.period { days := 7 })) ∧ («기한이내/4» w d e auto36 auto37)))))
     --| 대체 이행: 연장사유 (x 에게 대금납부기한 연장이 필요하다고 인정될 사유 c), 연장 (x 가 대상 y 를 연장한다)
     alt := fun w (x, e, d) => ((Sym.evaluative2 "필요하다고 인정하는 경우" "L001585.A84.P5" w d x) ∧ («연장» w x d)) }
 

@@ -1,0 +1,58 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5호고시",
+   "owner": "def:이전주변지역지방자치단체",
+   "src": "L011825.A2.I7",
+   "status": "typed",
+   "stem": "□고시",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011825.A2.I5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5호고시",
+   "owner": "A2.N7",
+   "src": "L011825.A2.I7",
+   "status": "typed",
+   "stem": "□고시",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011825.A2.I5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항선정",
+   "owner": "A4.N3",
+   "src": "L011825.A4.P3",
+   "status": "typed",
+   "stem": "□선정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011825.A4.P2"
+    }
+   ]
+  }
+ ]
+}

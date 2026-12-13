@@ -625,8 +625,8 @@ def A9.N1 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, c, e, a) => (Bosangsimuiwiwonhoe w x)
     cond := fun w (x, c, e, a) => (∃ k : Entity, (((Bosanggeumjigeupsincheong w c k) ∧ (Sincheongjeopsuil w a c) ∧ (Haengbangbulmyeongja w k)) → False))
-    act := fun w (x, c, e, a) => ((Jigeupyeobugeumaekgyeoljeong w e c) ∧ Sym.Actor w e x ∧ (Sym.timely "90일 이내에" "L001234.A9" w a e))
-    exempt := fun w (x, c, e, a) => (∃ k : Entity, ((Haengbangbulmyeongja w k) ∧ (Bosanggeumjigeupsincheong w c k) ∧ (Sym.timely "120일 이내로" "L001234.A9" w a e))) }
+    act := fun w (x, c, e, a) => ((Jigeupyeobugeumaekgyeoljeong w e c) ∧ Sym.Actor w e x ∧ (Quantity.span .le ({ days := 90 }) w a e))
+    exempt := fun w (x, c, e, a) => (∃ k : Entity, ((Haengbangbulmyeongja w k) ∧ (Bosanggeumjigeupsincheong w c k) ∧ (Quantity.span .le ({ days := 120 }) w a e))) }
 
 def A10.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001234.A10.P1"

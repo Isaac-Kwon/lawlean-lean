@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001836
 open Lawlean Lawlean.Sym
 
-opaque «5년경과» : World → Entity → Prop
 opaque «가산» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «강구» : World → Entity → Prop
@@ -115,15 +114,7 @@ opaque «점용허가/3» : World → Entity → Entity → Entity → Prop
 opaque «점용허가받음/1» : World → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
 opaque «정함/3» : World → Entity → Entity → Entity → Prop
-opaque «제12조제1항제1호구역» : World → Entity → Prop
-opaque «제1항각호행위» : World → Entity → Prop
-opaque «제1항대행» : World → Entity → Prop
-opaque «제27조제6항» : World → Entity → Prop
-opaque «제28조해당» : World → Entity → Entity → Prop
-opaque «제50조제3항사유» : World → Entity → Prop
-opaque «제6조해당» : World → Entity → Entity → Prop
 opaque «제70조1항2호또는4호처분» : World → Entity → Prop
-opaque «제9조해당» : World → Entity → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제시받음» : World → Entity → Entity → Prop
 opaque «제시사건» : World → Entity → Prop
@@ -195,6 +186,16 @@ opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «협의가능» : World → Entity → Entity → Prop
 opaque «협의성립/1» : World → Entity → Prop
 opaque «확보노력/1» : World → Entity → Prop
+
+opaque «□각호행위» : Quantity.Value → World → Entity → Prop
+opaque «□경과» : Quantity.Value → World → Entity → Prop
+opaque «□구역» : Quantity.Value → World → Entity → Prop
+opaque «□대행» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□점용행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□조정» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «하천사용이익» : World → Entity → Prop
 
@@ -745,8 +746,6 @@ opaque «하천사용료» : World → Entity → Prop
 
 opaque «사유하천구역» : World → Entity → Prop
 
-opaque «제33조1항점용행위» : World → Entity → Entity → Prop
-
 opaque «하천점용허가» : World → Entity → Entity → Prop
 
 opaque «시도지사» : World → Entity → Prop
@@ -995,8 +994,6 @@ opaque «민원처리법령» : World → Entity → Prop
 
 opaque «연장통지» : World → Entity → Entity → Prop
 
-opaque «기간5일» : World → Entity → Prop
-
 opaque «경개» : World → Entity → Prop
 
 opaque «지점» : World → Entity → Entity → Prop
@@ -1079,8 +1076,6 @@ opaque «조정신청» : World → Entity → Entity → Prop
 
 opaque «국가수자원관리위원회조정» : World → Entity → Entity → Prop
 
-opaque «제53조조정» : World → Entity → Entity → Prop
-
 opaque «참석» : World → Entity → Entity → Prop
 
 opaque «서면의견제출» : World → Entity → Entity → Prop
@@ -1136,8 +1131,6 @@ opaque «기명날인» : World → Entity → Entity → Prop
 opaque «위원장» : World → Entity → Entity → Prop
 
 opaque «합의성립» : World → Entity → Entity → Prop
-
-opaque «15일이내» : World → Entity → Entity → Prop
 
 opaque «분쟁조정비용» : World → Entity → Prop
 
@@ -1424,8 +1417,6 @@ def «매수기간대통령령».delegated : Delegated Unit :=
 opaque «매수절차대통령령» : World → Entity → Prop
 def «매수절차대통령령».delegated : Delegated Unit :=
   { src := "L001836.A80.P5", instrument := "대통령령", what := "매수절차와 그 밖에 필요한 사항" }
-
-opaque «기한6개월» : World → Entity → Entity → Prop
 
 opaque «법령» : World → Entity → Prop
 
@@ -2293,7 +2284,7 @@ def A25.N5 : NormB (Entity × Entity) :=
     --| 주체: 하천관리청 (x 는 하천관리청)
     subject := fun w (x, c) => («하천관리청» w x)
     --| 조건: 하천기본계획 (하천의 치수·이수·수생태환경 등을 종합하여 10년 단위로 수립하는 기본계획 (x 는 하천기본계획)), 수립됨 (계획 p 가 하천 y 에 대해 수립되어 있다)
-    cond := fun w (x, c) => ((«하천기본계획» w c) ∧ («수립됨/1» w c) ∧ («5년경과» w c))
+    cond := fun w (x, c) => ((«하천기본계획» w c) ∧ («수립됨/1» w c) ∧ («□경과» (.period { years := 5 }) w c))
     --| 행위: 검토 (사건 e 에서 계획 c 의 타당성을 검토), 필요 (필요한 경우), 변경 (사건 e 가 수립된 비상대처계획을 변경하는 행위)
     act := fun w (x, c) => (∃ e : Entity, ((«검토» w e c) ∧ Sym.«행위자» w e x ∧ (OT.evaluative "필요한 경우" "L001836.A70.P1.I2" w c) ∧ (∃ f : Entity, ((«변경» w f c) ∧ Sym.«행위자» w f x)))) }
 
@@ -2467,7 +2458,7 @@ def A28.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관이다)
     subject := fun w (x, y, k, e0) => («기후에너지환경부장관» w x)
     --| 조건: 정부투자기관
-    cond := fun w (x, y, k, e0) => ((«정부투자기관» w y) ∧ («제1항대행» w k) ∧ («공사대행하게함» w e0 x y k))
+    cond := fun w (x, y, k, e0) => ((«정부투자기관» w y) ∧ («□대행» (.ref "L001836.A28.P1") w k) ∧ («공사대행하게함» w e0 x y k))
     --| 행위: 협의 (사건 e 는 하천관리청과의 협의), 시도지사 (x 는 시ㆍ도지사)
     act := fun w (x, y, k, e0) => (∃ e : Entity, ((«협의» w e) ∧ Sym.«행위자» w e x ∧ (Sym.«상대방» w e y ∧ («시도지사» w y)) ∧ Sym.«대상» w e k ∧ («사전» w e e0))) }
 
@@ -2493,7 +2484,7 @@ def A28.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 하천시설 (x 는 하천시설), 준공고시 (사건 e 에서 x 가 준공된 하천공사 내용 y 를 고시함)
     cond := fun w (x, s, d) => ((«하천시설» w s) ∧ («준공고시» w d s) ∧ («고시다음날이후» w d))
     --| 행위: 유지보수 (x 가 하천시설 y 를 유지·보수한다)
-    act := fun w (x, s, d) => (∃ e : Entity, ((«유지보수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (∃ auto12 : Entity, ((«제27조제6항» w auto12) ∧ («근거» w e auto12))))) }
+    act := fun w (x, s, d) => (∃ e : Entity, ((«유지보수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.ref "L001836.A27.P6")) ∧ («근거» w e auto12))))) }
 
 --| 하천법 · L001836.A29.P1 · 규범 N1 (permission)
 def A29.N1 : NormB (Entity × Entity × Entity) :=
@@ -2526,7 +2517,7 @@ def A30.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => («하천관리청이아닌자» w x)
     --| 조건: 경미사항
-    cond := fun w (x, i) => (¬ («제6조해당» w x i) ∧ ¬ («제9조해당» w x i) ∧ ¬ («제28조해당» w x i) ∧ ¬ («경미사항» w i))
+    cond := fun w (x, i) => (¬ («□해당» (.ref "L001836.A6") w x i) ∧ ¬ («□해당» (.ref "L001836.A9") w x i) ∧ ¬ («□해당» (.ref "L001836.A28") w x i) ∧ ¬ («경미사항» w i))
     --| 행위: 허가 (사건 e 로 x 가 개체 y 에 대해 허가를 받는다), 하천공사 (x 는 하천공사 또는 하천의 유지ㆍ보수 사건)
     act := fun w (x, i) => (∃ e : Entity, ((«허가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («하천공사» w i)))
     --| 면제: 경미사항
@@ -2936,11 +2927,11 @@ def A37.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 하천관리청 (x 는 하천관리청)
     subject := fun w (x, y, e) => («하천관리청» w x)
     --| 조건: 하천점용허가자 (x 는 하천점용허가를 받은 자), 하천점용허가 (하천점용허가 h 가 주체 x 에게 주어짐), 점용료등 (x 는 토지의 점용료, 그 밖의 하천사용료 (점용료등)), 사유하천구역 (x 는 사유로 되어 있는 하천구역), 제33조1항점용행위 (행위 a 는 주체 x 의 제33조제1항제1호·제3호부터 제6호까지의 하천점용행위)
-    cond := fun w (x, y, e) => (∃ a c h i : Entity, ((«하천점용허가자» w y) ∧ («하천점용허가» w h y) ∧ («점용료등» w c) ∧ ¬ ((«사유하천구역» w i) ∧ («제33조1항점용행위» w a y))))
+    cond := fun w (x, y, e) => (∃ a c h i : Entity, ((«하천점용허가자» w y) ∧ («하천점용허가» w h y) ∧ («점용료등» w c) ∧ ¬ ((«사유하천구역» w i) ∧ («□점용행위» (.ref "L001836.A33.P1") w a y))))
     --| 행위: 점용료등징수 (사건 e 로 점용료등을 징수 (행위자 x, 대상 y))
     act := fun w (x, y, e) => (∃ c : Entity, (∃ e : Entity, ((«점용료등징수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c)))
     --| 면제: 사유하천구역 (x 는 사유로 되어 있는 하천구역), 제33조1항점용행위 (행위 a 는 주체 x 의 제33조제1항제1호·제3호부터 제6호까지의 하천점용행위)
-    exempt := fun w (x, y, e) => (∃ i a : Entity, ((«사유하천구역» w i) ∧ («제33조1항점용행위» w a y))) }
+    exempt := fun w (x, y, e) => (∃ i a : Entity, ((«사유하천구역» w i) ∧ («□점용행위» (.ref "L001836.A33.P1") w a y))) }
 
 --| 하천법 · L001836.A37.P3 · 규범 N3 (permission)
 def A37.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2996,7 +2987,7 @@ def A38.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, k, a) => («자» w x)
     --| 조건: 홍수관리구역 (x 는 제12조제3항에 따라 고시된 홍수관리구역), 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐))
-    cond := fun w (x, i, k, a) => ((«홍수관리구역» w i) ∧ («행위» w k) ∧ («제1항각호행위» w k) ∧ («하려는» w x k i))
+    cond := fun w (x, i, k, a) => ((«홍수관리구역» w i) ∧ («행위» w k) ∧ («□각호행위» (.ref "L001836.A38.P1") w k) ∧ («하려는» w x k i))
     --| 행위: 허가 (사건 e 로 x 가 개체 y 에 대해 허가를 받는다)
     act := fun w (x, i, k, a) => (∃ h : Entity, ((«허가/1» w h) ∧ Sym.«행위자» w h x ∧ Sym.«대상» w h k ∧ Sym.«내용» w h k))
     --| 면제: 경미행위
@@ -3010,7 +3001,7 @@ def A38.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, k) => («자» w x)
     --| 조건: 홍수관리구역 (x 는 제12조제3항에 따라 고시된 홍수관리구역)
-    cond := fun w (x, i, k) => ((«홍수관리구역» w i) ∧ («제1항각호행위» w k) ∧ («제12조제1항제1호구역» w i))
+    cond := fun w (x, i, k) => ((«홍수관리구역» w i) ∧ («□각호행위» (.ref "L001836.A38.P1") w k) ∧ («□구역» (.ref "L001836.A12.P1.I1") w i))
     --| 행위: 계획홍수위보다높게 (행위 k 를 하천기본계획상 계획홍수위보다 높게 함)
     act := fun w (x, i, k) => («계획홍수위보다높게» w x k) }
 
@@ -3329,7 +3320,7 @@ def A50_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고 (x 가 사건 e 로 하천관리청에 신고한다)
     cond := fun w (x, e, y) => ((«신고/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x)
     --| 행위: 통지 (x 가 사건 e 로 통지한다), 기간5일 (x 는 5일 이내의 기간)
-    act := fun w (x, e, y) => (∃ f : Entity, ((«통지/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f e ∧ («기간5일» w f))) }
+    act := fun w (x, e, y) => (∃ f : Entity, ((«통지/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f e ∧ («기간□» (.period { days := 5 }) w f))) }
 
 --| 하천법 · L001836.A50_2.P4 · 규범 N5 (power)
 --| 제50조제3항 각 호 사유에 따른 필요 조치 권한
@@ -3339,7 +3330,7 @@ def A50_2.N5 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관이다)
     subject := fun w (x, i) => («기후에너지환경부장관» w x)
     --| 조건: 허가대상사용 (x 는 제50조의 하천수 사용허가 대상 사용)
-    cond := fun w (x, i) => ((«허가대상사용» w i) ∧ («제50조제3항사유» w i))
+    cond := fun w (x, i) => ((«허가대상사용» w i) ∧ («□사유» (.ref "L001836.A50.P3") w i))
     --| 행위: 사용중지조치 (x 는 취수량·기간 제한, 취수지점 조정, 사용중지 등 필요한 조치)
     act := fun w (x, i) => (∃ e : Entity, ((«사용중지조치» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -3492,7 +3483,7 @@ def A54.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 신청자자격 (x 는 제54조제1항 각 호의 조정신청 자격자이다)
     subject := fun w (x, d, e0) => («신청자자격» w x)
     --| 조건: 분쟁존재 (x 는 하천수 사용에 관한 분쟁이다), 제53조조정 (사건 e 로 장관이 하천수 사용을 제53조에 따라 조정함)
-    cond := fun w (x, d, e0) => ((«분쟁존재» w d) ∧ («제53조조정» w e0 d))
+    cond := fun w (x, d, e0) => ((«분쟁존재» w d) ∧ («□조정» (.ref "L001836.A53") w e0 d))
     --| 행위: 조정신청 (사건 e 에서 x 가 조정을 신청함)
     act := fun w (x, d, e0) => (∃ e : Entity, ((«조정신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d)) }
 
@@ -3666,7 +3657,7 @@ def A56.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (y, i, e0) => ((«제시받음» w y i) ∧ («제시사건» w e0) ∧ Sym.«상대방» w e0 y ∧ Sym.«내용» w e0 i)
     --| 행위: 통지 (x 가 사건 e 로 통지한다), 국가수자원관리위원회 (x 는 국가수자원관리위원회), 수락여부 (x 는 조정안에 대한 수락 여부), 15일이내 (사건 a 에서 사건 e 까지 제시받은 날부터 15일 이내)
-    act := fun w (y, i, e0) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto25 : Entity, ((«국가수자원관리위원회» w auto25) ∧ Sym.«상대방» w e auto25)) ∧ (∃ auto26 : Entity, ((«수락여부» w auto26) ∧ Sym.«내용» w e auto26)) ∧ («15일이내» w e0 e))) }
+    act := fun w (y, i, e0) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto25 : Entity, ((«국가수자원관리위원회» w auto25) ∧ Sym.«상대방» w e auto25)) ∧ (∃ auto26 : Entity, ((«수락여부» w auto26) ∧ Sym.«내용» w e auto26)) ∧ (Quantity.span .le ({ days := 15 }) w e0 e))) }
 
 --| 하천법 · L001836.A56.P3 · 규범 N3 (obligation)
 def A56.N3 : NormB (Entity × Entity × Entity) :=
@@ -4270,7 +4261,7 @@ def A84.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 폐천부지등 (x 는 폐천부지등 (하천 폐천 부지 등)), 하천유로변경 (사건 k 로 하천의 유로가 변경되어 토지 i 가 하천구역에서 제외됨), 발생 (사건 k 로 폐천부지등 i 가 발생함), 발생일 (사건 a 가 폐천부지등 i 의 발생일임)
     cond := fun w (x, i, k, a, e) => ((«폐천부지등» w i) ∧ («하천유로변경» w k i) ∧ («발생» w k i) ∧ («발생일» w a i))
     --| 행위: 고시 (e 는 사안 c 를 공고하는 사건), 3년이내 (사건 a 에서 사건 e 까지 3년 이내), 기후에너지환경부령정함
-    act := fun w (x, i, k, a, e) => (∃ e : Entity, ((«고시» w e i) ∧ Sym.«행위자» w e x ∧ (Sym.timely "발생일부터 3년 이내에" "L001836.A84.P1" w a e) ∧ («기후에너지환경부령정함» w e))) }
+    act := fun w (x, i, k, a, e) => (∃ e : Entity, ((«고시» w e i) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ years := 3 }) w a e) ∧ («기후에너지환경부령정함» w e))) }
 
 --| 하천법 · L001836.A84.P2 · 규범 N2 (obligation)
 --| 제1항 참조 결속: 발생한 폐천부지등
@@ -4476,7 +4467,8 @@ def A95.N1 : SanctionB :=
     --| 부과 요건: 하천공사유지보수 (x 가 행위 a(하천공사 또는 하천의 유지ㆍ보수)를 함), 허가받다 (x 가 허가 y 를 받았다)
     trigger := fun w x => (∃ a : Entity, ((«하천공사유지보수» w x a) ∧ ¬ (∃ h : Entity, («허가받다» w x h))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 하천법 · L001836.A95.I4 · 형벌 (필수, 법원)
 def A95.N2 : SanctionB :=
@@ -4486,7 +4478,8 @@ def A95.N2 : SanctionB :=
     --| 부과 요건: 거짓부정 (x 가 행위 a 를 거짓이나 그 밖의 부정한 방법으로 함)
     trigger := fun w x => (∃ a : Entity, («거짓부정» w x a))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 하천법 · L001836.A95.I5 · 형벌 (필수, 법원)
 def A95.N3 : SanctionB :=
@@ -4496,7 +4489,8 @@ def A95.N3 : SanctionB :=
     --| 부과 요건: 하천점용 (x 가 하천을 점용함 (행위 a)), 허가받다 (x 가 허가 y 를 받았다)
     trigger := fun w x => (∃ a : Entity, ((«하천점용» w x a) ∧ ¬ (∃ h : Entity, («허가받다» w x h))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 하천법 · L001836.A95.I8 · 형벌 (필수, 법원)
 def A95.N4 : SanctionB :=
@@ -4506,7 +4500,8 @@ def A95.N4 : SanctionB :=
     --| 부과 요건: 금지행위 (x 가 제46조 금지행위(제7호 제외)를 함 (행위 a)), 정당한사유 (정당한 사유)
     trigger := fun w x => (∃ a : Entity, ((«금지행위» w x a) ∧ ¬ (∃ r : Entity, (Sym.evaluative2 "정당한 사유" "L001836.A81.P2" w x a))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 하천법 · L001836.A95.I9 · 형벌 (필수, 법원)
 def A95.N5 : SanctionB :=
@@ -4516,7 +4511,8 @@ def A95.N5 : SanctionB :=
     --| 부과 요건: 하천수사용행위 (x 가 하천수를 사용하는 행위 a 를 함), 허가받다 (x 가 허가 y 를 받았다)
     trigger := fun w x => (∃ a : Entity, ((«하천수사용행위» w x a) ∧ ¬ (∃ h : Entity, («허가받다» w x h))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 하천법 · L001836.A95.I10 · 형벌 (필수, 법원)
 def A95.N6 : SanctionB :=
@@ -4526,7 +4522,8 @@ def A95.N6 : SanctionB :=
     --| 부과 요건: 명령위반 (x 가 제69조제1항 또는 제70조에 따른 하천관리청 명령 m 을 위반함)
     trigger := fun w x => (∃ m : Entity, («명령위반» w x m))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 하천법 · L001836 · 간주 «신고수리»
 def A5.P4 : Deeming :=

@@ -69,7 +69,6 @@ opaque «작성» : World → Entity → Entity → Prop
 opaque «저상버스표준모델개발» : World → Entity → Prop
 opaque «정비/1» : World → Entity → Prop
 opaque «정비/3» : World → Entity → Entity → Entity → Prop
-opaque «제6조제2항사항» : World → Entity → Prop
 opaque «제출/2» : World → Entity → Entity → Prop
 opaque «제출/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «제출하게하다» : World → Entity → Entity → Prop
@@ -85,6 +84,9 @@ opaque «협의» : World → Entity → Entity → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «확정/3» : World → Entity → Entity → Entity → Prop
 opaque «효과적수행필요» : World → Entity → Entity → Prop
+
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
 
@@ -810,8 +812,6 @@ opaque «최초시정명령일» : World → Entity → Entity → Prop
 
 opaque «반복부과» : World → Entity → Prop
 
-opaque «연1회» : World → Entity → Prop
-
 opaque «중지» : World → Entity → Prop
 
 opaque «시정명령이행» : World → Entity → Entity → Prop
@@ -855,8 +855,6 @@ opaque «명령» : World → Entity → Prop
 opaque «시정명령받음» : World → Entity → Prop
 
 opaque «시정기간이내이행» : World → Entity → Prop
-
-opaque «제11조위반» : World → Entity → Prop
 
 opaque «벌금처함» : World → Entity → Prop
 
@@ -1286,7 +1284,7 @@ def A7.N2 : NormB (Entity × Entity) :=
     --| 조건: 지방계획 (x 는 지방교통약자 이동편의 증진계획), 수립 (사건 e 에서 x 가 시행계획 s 를 수립한다)
     cond := fun w (x, z) => ((«지방계획» w z) ∧ («수립» w x z))
     --| 행위: -
-    act := fun w (x, z) => ((∃ auto1 : Entity, ((«특성고려사항» w auto1) ∧ («포함» w z auto1))) ∧ (∃ auto2 : Entity, ((«제6조제2항사항» w auto2) ∧ («포함» w z auto2)))) }
+    act := fun w (x, z) => ((∃ auto1 : Entity, ((«특성고려사항» w auto1) ∧ («포함» w z auto1))) ∧ (∃ auto2 : Entity, ((«□사항» (.ref "L009886.A6.P2") w auto2) ∧ («포함» w z auto2)))) }
 
 --| 교통약자의 이동편의 증진법 · L009886.A7.P3 · 규범 N3 (obligation)
 def A7.N3 : NormB (Entity × Entity × Entity) :=
@@ -2454,7 +2452,7 @@ def A29_2.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 교통행정기관 (x 는 교통행정기관)
     subject := fun w (x, y, m, g) => («교통행정기관» w x)
     --| 조건: 최초시정명령일 (기간 g 은 최초의 시정명령을 한 날을 기준으로 함), 연1회 (g 는 매년 1회 기간 단위)
-    cond := fun w (x, y, m, g) => ((«최초시정명령일» w g y) ∧ («연1회» w g))
+    cond := fun w (x, y, m, g) => ((«최초시정명령일» w g y) ∧ (Quantity.denotes w g (.freq 1 { years := 1 })))
     --| 행위: 반복부과 (e 는 매년 1회 시정명령 이행 때까지 이행강제금을 반복 부과·징수하는 사건), 이행강제금 (x 는 이행강제금 (시정명령 불이행에 대한 금전적 제재))
     act := fun w (x, y, m, g) => (∃ e : Entity, ((«반복부과» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e m ∧ («이행강제금» w m))) }
 
@@ -2515,7 +2513,7 @@ def A31.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 제11조위반 (x 가 제11조제1항(이동편의시설 설치ㆍ유지관리 의무)을 위반하였다), 시정명령받음 (x 가 제29조에 따른 시정명령을 받았다)
-    cond := fun w x => ((«제11조위반» w x) ∧ («시정명령받음» w x))
+    cond := fun w x => ((«□위반» (.ref "L009886.A11") w x) ∧ («시정명령받음» w x))
     --| 행위: 시정기간이내이행 (x 가 그 시정기간 이내에 시정명령에 따라 이행하였다)
     act := fun w x => ¬ («시정기간이내이행» w x) }
 
@@ -2551,9 +2549,10 @@ def A31 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 부과 요건: 제11조위반 (x 가 제11조제1항(이동편의시설 설치ㆍ유지관리 의무)을 위반하였다), 시정명령받음 (x 가 제29조에 따른 시정명령을 받았다), 시정기간이내이행 (x 가 그 시정기간 이내에 시정명령에 따라 이행하였다)
-    trigger := fun w x => ((«제11조위반» w x) ∧ («시정명령받음» w x) ∧ ¬ («시정기간이내이행» w x))
+    trigger := fun w x => ((«□위반» (.ref "L009886.A11") w x) ∧ («시정명령받음» w x) ∧ ¬ («시정기간이내이행» w x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 교통약자의 이동편의 증진법 · L009886.A33.P1.I1 · 과태료 (필수, 교통행정기관)
 def A33.P1.I1 : SanctionB :=
@@ -2563,7 +2562,8 @@ def A33.P1.I1 : SanctionB :=
     --| 부과 요건: 거짓인증 (x 는 거짓이나 부정한 방법으로 인증을 받은 자), 미인증 (x 는 제17조의2제4항을 위반하여 인증을 받지 아니한 자)
     trigger := fun w x => ((«거짓인증» w x) ∨ («미인증» w x))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 교통약자의 이동편의 증진법 · L009886.A33.P1.I2 · 과태료 (필수, 교통행정기관)
 def A33.P1.I2 : SanctionB :=
@@ -2573,7 +2573,8 @@ def A33.P1.I2 : SanctionB :=
     --| 부과 요건: 인증표시 (x 가 표시 y(인증 표시 또는 이와 유사한 표시)를 한다)
     trigger := fun w x => (∃ y : Entity, («인증표시» w x y))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 교통약자의 이동편의 증진법 · L009886.A33.P1.I3 · 과태료 (필수, 교통행정기관)
 def A33.P1.I3 : SanctionB :=
@@ -2583,7 +2584,8 @@ def A33.P1.I3 : SanctionB :=
     --| 부과 요건: 보고자료요구불응 (x 는 제28조제1항에 따른 보고 또는 자료 제출 요구에 따르지 아니하거나 거짓으로 보고·제출한 자)
     trigger := fun w x => («보고자료요구불응» w x)
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 교통약자의 이동편의 증진법 · L009886.A33.P1.I4 · 과태료 (필수, 교통행정기관)
 def A33.P1.I4 : SanctionB :=
@@ -2593,7 +2595,8 @@ def A33.P1.I4 : SanctionB :=
     --| 부과 요건: 검사거부 (x 는 제28조제3항에 따른 검사를 거부·방해 또는 기피한 자)
     trigger := fun w x => («검사거부» w x)
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 교통약자의 이동편의 증진법 · L009886.A33.P2.I1 · 과태료 (필수, 교통행정기관)
 def A33.P2.I1 : SanctionB :=
@@ -2603,7 +2606,8 @@ def A33.P2.I1 : SanctionB :=
     --| 부과 요건: 보도방해 (x 는 제11조제2항을 위반하여 장애인을 위한 보도의 이용을 방해하거나 훼손한 자)
     trigger := fun w x => («보도방해» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 교통약자의 이동편의 증진법 · L009886.A33.P2.I2 · 과태료 (필수, 교통행정기관)
 def A33.P2.I2 : SanctionB :=
@@ -2613,7 +2617,8 @@ def A33.P2.I2 : SanctionB :=
     --| 부과 요건: 주차방해 (x 는 제16조의3제3항을 위반하여 주차 방해 행위를 한 자)
     trigger := fun w x => («주차방해» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 교통약자의 이동편의 증진법 · L009886.A33.P3 · 과태료 (필수, 교통행정기관)
 def A33.P3 : SanctionB :=
@@ -2623,7 +2628,8 @@ def A33.P3 : SanctionB :=
     --| 부과 요건: 전용구역주차 (x 가 장애인전용주차구역 y 에 제16조의3제2항을 위반하여 주차한다)
     trigger := fun w x => (∃ y : Entity, («전용구역주차» w x y))
     capOk := fun w x m => (True → m ≤ 200000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 200000)))] }
 
 --| 교통약자의 이동편의 증진법 · L009886 · 간주 «교육을 받은 것»
 def A13.P3.«단서» : Deeming :=

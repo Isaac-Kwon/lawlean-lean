@@ -27,7 +27,6 @@ opaque «규칙등정위원» : World → Entity → Prop
 opaque «규칙제정/1» : World → Entity → Prop
 opaque «근거» : World → Entity → Entity → Prop
 opaque «기일전» : World → Entity → Entity → Entity → Prop
-opaque «기한60일이내» : World → Entity → Entity → Prop
 opaque «기후에너지환경부» : World → Entity → Prop
 opaque «기후에너지환경부장관» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
@@ -153,6 +152,13 @@ opaque «환경오염피해/1» : World → Entity → Prop
 opaque «환경피해제거예방» : World → Entity → Prop
 opaque «환경피해주장자/1» : World → Entity → Prop
 opaque «흠의» : World → Entity → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «기일전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «송달받음□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «판사검사변호사□» : Quantity.Value → World → Entity → Prop
+
+opaque «준용대상소송촉진법제3조» : World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -708,8 +714,6 @@ opaque «환경분쟁조정» : World → Entity → Prop
 
 opaque «관련» : World → Entity → Entity → Prop
 
-opaque «준용대상소송촉진법제3조» : World → Entity → Entity → Prop
-
 opaque «알선사건» : World → Entity → Prop
 
 opaque «요점확인» : World → Entity → Entity → Entity → Prop
@@ -747,8 +751,6 @@ def «직권조정대상절차수행자».delegated : Delegated Unit :=
   { src := "L000170.A46.P3", instrument := "대통령령", what := "직권조정의 대상, 조정절차 및 직권조정을 수행하는 사람" }
 
 opaque «조정위원» : World → Entity → Entity → Prop
-
-opaque «판사검사변호사6년» : World → Entity → Prop
 
 opaque «조정위원회구성» : World → Entity → Entity → Prop
 
@@ -810,8 +812,6 @@ opaque «이의신청서면» : World → Entity → Entity → Prop
 
 opaque «불복사유명시» : World → Entity → Entity → Prop
 
-opaque «송달받음14일» : World → Entity → Entity → Prop
-
 opaque «기명날인» : World → Entity → Entity → Prop
 
 opaque «조정결정사항기재» : World → Entity → Entity → Prop
@@ -849,8 +849,6 @@ opaque «사람» : World → Entity → Prop
 opaque «사건» : World → Entity → Prop
 
 opaque «재정위원» : World → Entity → Entity → Prop
-
-opaque «제9조제1항제2호해당» : World → Entity → Prop
 
 opaque «재정위원회구성원» : World → Entity → Entity → Prop
 
@@ -2347,7 +2345,7 @@ def A47.N2 : NormB (Entity × Entity) :=
     --| 조건: 조정 (c 는 환경분쟁 k 에 대한 알선·조정(調停)·재정 및 중재 중 하나)
     cond := fun w (x, k) => («조정/1» w k)
     --| 행위: 판사검사변호사6년 (x 는 판사·검사 또는 변호사로 6년 이상 재직한 사람 (제9조제1항제2호)), 조정위원 (y 는 사건 k 의 조정을 담당하도록 위원장이 지명한 위원회 위원)
-    act := fun w (x, k) => (∃ z : Entity, ((«판사검사변호사6년» w z) ∧ («조정위원» w z k))) }
+    act := fun w (x, k) => (∃ z : Entity, ((«판사검사변호사□» (.period { years := 6 }) w z) ∧ («조정위원» w z k))) }
 
 --| 환경분쟁 조정 및 환경피해 구제 등에 관한 법률 · L000170.A47.P3 · 규범 N3 (declaration)
 def A47.N3 : NormB (Entity × Entity) :=
@@ -2482,7 +2480,7 @@ def A51.N10 : NormB (Entity × Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, c, a) => («당사자/1» w x)
     --| 조건: 조정결정 (x 는 조정을 갈음하는 결정), 송달받음14일 (x 가 조정결정문서 정본을 송달받은 날부터 14일 이내 (사건 a 기준))
-    cond := fun w (x, c, a) => ((«조정결정» w c) ∧ («송달받음» w x c a) ∧ («송달받음14일» w x a))
+    cond := fun w (x, c, a) => ((«조정결정» w c) ∧ («송달받음» w x c a) ∧ («송달받음□» (.period { days := 14 }) w x a))
     --| 행위: 이의신청서면 (사건 e 로 당사자 x 가 조정결정에 대해 서면으로 이의신청한다 (y 는 결정)), 불복사유명시 (사건 e 에서 x 가 불복 사유 c 를 명시한다)
     act := fun w (x, c, a) => (∃ e i : Entity, ((«이의신청서면/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («불복사유명시» w e i))) }
 
@@ -2592,7 +2590,7 @@ def A57.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재정위원회 (x 는 재정위원회), 사건 (x 는 소송·수사 사건), 재정위원회구성원 (y 는 재정위원회 x 의 구성원)
     cond := fun w (x, k, y) => ((«재정위원회» w y) ∧ («사건» w k) ∧ («재정위원회구성원» w y x))
     --| 행위: 재정위원 (y 는 재정위원회 x 의 재정위원), 제9조제1항제2호해당 (y 는 판사·검사·변호사로 6년 이상 재직한 사람 (제9조제1항제2호)), 사건위원회지명 (위원장 y 가 사건 k 에 위원 z 를 지명함 (위원회 x 소속))
-    act := fun w (x, k, y) => (∃ z : Entity, ((«재정위원/1» w z) ∧ («제9조제1항제2호해당» w z) ∧ («사건위원회지명» w x z k))) }
+    act := fun w (x, k, y) => (∃ z : Entity, ((«재정위원/1» w z) ∧ («□해당» (.ref "L000170.A9.P1.I2") w z) ∧ («사건위원회지명» w x z k))) }
 
 --| 환경분쟁 조정 및 환경피해 구제 등에 관한 법률 · L000170.A57.P3 · 규범 N3 (declaration)
 def A57.N3 : NormB (Entity × Entity) :=
@@ -2651,7 +2649,7 @@ def A58.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 심문기일 (e 는 심문의 기일 x 를 정하는 사건), 당사자 (x 는 계약·소송 등 y 의 당사자)
     cond := fun w (x, d, y, e) => ((«심문기일/1» w d) ∧ («당사자» w y d))
     --| 행위: 통지 (사건 e 는 심문기일을 알리는 통지), 기일전7일 (심문기일 7일 전까지)
-    act := fun w (x, d, y, e) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e d ∧ (Sym.timely "심문기일 7일 전까지" "L000170.A58.P2" w e d))) }
+    act := fun w (x, d, y, e) => (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e d ∧ («기일전□» (.period { days := 7 }) w e d))) }
 
 --| 환경분쟁 조정 및 환경피해 구제 등에 관한 법률 · L000170.A58.P3 · 규범 N3 (obligation)
 --| 단서는 재정위원회가 인정하는 경우 면제; 인정 판단 주체는 재정위원회
@@ -2713,7 +2711,7 @@ def A63.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, i, e) => ((«당사자/1» w x) ∧ («책임재정불복» w x i))
     --| 조건: 책임재정 (재정위원회 x 가 사건 k 에 대해 책임재정을 함), 재정문서정본송달 (e 는 재정문서 x 의 정본을 당사자 y 에게 송달하는 사건)
-    cond := fun w (x, i, e) => (∃ d : Entity, ((«책임재정/1» w i) ∧ («재정문서정본송달» w d x) ∧ («기한60일이내» w d e)))
+    cond := fun w (x, i, e) => (∃ d : Entity, ((«책임재정/1» w i) ∧ («재정문서정본송달» w d x) ∧ (Quantity.span .le ({ days := 60 }) w d e)))
     --| 행위: 신청 (x 는 법원에 대한 신청), 중앙위원회
     act := fun w (x, i, e) => (∃ e c : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto16 : Entity, ((«중앙위원회» w auto16) ∧ Sym.«상대방» w e auto16)))) }
 

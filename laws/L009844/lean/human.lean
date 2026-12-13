@@ -54,7 +54,6 @@ opaque «이주대책으로설치» : World → Entity → Prop
 opaque «자료제출명령/1» : World → Entity → Prop
 opaque «재결신청» : World → Entity → Prop
 opaque «전매금지» : World → Entity → Prop
-opaque «제16조제4호해당» : World → Entity → Prop
 opaque «제한물권설정/1» : World → Entity → Prop
 opaque «중앙행정기관기관장» : World → Entity → Prop
 opaque «지방교부세/1» : World → Entity → Prop
@@ -72,6 +71,10 @@ opaque «항만» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «환매특약» : World → Entity → Prop
 opaque «회계의» : World → Entity → Entity → Prop
+
+opaque «□배제» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «시설사업» : World → Entity → Prop
 
@@ -457,10 +460,6 @@ opaque «이전» : World → Entity → Entity → Prop
 opaque «증설» : World → Entity → Entity → Prop
 
 opaque «허가인가승인협의» : World → Entity → Entity → Prop
-
-opaque «수도권정비계획법제8조배제» : World → Entity → Prop
-
-opaque «수도권정비계획법제18조적용» : World → Entity → Prop
 
 opaque «학교이전증설» : World → Entity → Prop
 
@@ -1405,7 +1404,7 @@ def A24_2.N1 : NormB (Entity × Entity) :=
     --| 행위: -
     act := fun w (x, t) => (∃ e : Entity, ((«수용» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e t))
     --| 면제: -
-    exempt := fun w (x, t) => (¬ («평택시개발사업시행자» w x) ∨ («제16조제4호해당» w x)) }
+    exempt := fun w (x, t) => (¬ («평택시개발사업시행자» w x) ∨ («□해당» (.ref "L009844.A16.I4") w x)) }
 
 --| 주한미군기지 이전에 따른 평택시 등의 지원 등에 관한 특별법 · L009844.A24_2.P2 · 규범 N2 (declaration)
 --| 병렬 1/2; 법률 제20조·제22조에 따른 사업인정 및 고시가 있는 것으로 보는 의제
@@ -1515,7 +1514,7 @@ def A26.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 경기도지사 (x 는 경기도지사), 평택시장 (x 는 평택시장)
     subject := fun w (x, e, y) => ((«중앙행정기관기관장» w x) ∨ («경기도지사» w x) ∨ («평택시장» w x))
     --| 조건: 인구집중유발시설학교 (x 는 수도권정비계획법 제2조제3호의 인구집중유발시설 중 학교이다), 이전 (사건 e 에서 개체 y 를 평택시로 옮긴다), 증설 (사건 e 에서 개체 y 를 늘린다), 수도권정비계획법제8조배제 (x 는 수도권정비계획법 제8조의 규정이 적용되지 않는 행위이다)
-    cond := fun w (x, e, y) => ((«인구집중유발시설학교» w y) ∧ ((«이전» w e y) ∨ («증설» w e y)) ∧ («수도권정비계획법제8조배제» w e))
+    cond := fun w (x, e, y) => ((«인구집중유발시설학교» w y) ∧ ((«이전» w e y) ∨ («증설» w e y)) ∧ («□배제» (.ref "L000266.A8") w e))
     --| 행위: 허가인가승인협의 (사건 e 는 행위 y 에 대한 허가·인가·승인·협의이다)
     act := fun w (x, e, y) => (∃ e2 : Entity, ((«허가인가승인협의» w e2 e) ∧ Sym.«행위자» w e2 x)) }
 
@@ -1528,7 +1527,7 @@ def A26.N2 : NormB (Entity × Entity) :=
     --| 조건: 학교이전증설 (x 는 제1항에 따른 학교의 이전 또는 증설이다)
     cond := fun w (x, e) => (∃ e1 : Entity, ((«학교이전증설» w e1) ∧ Sym.«대상» w e1 x))
     --| 행위: 수도권정비계획법제18조적용 (x 에 수도권정비계획법 제18조가 적용된다)
-    act := fun w (x, e) => ¬ («수도권정비계획법제18조적용» w x) }
+    act := fun w (x, e) => ¬ («□적용» (.ref "L000266.A18") w x) }
 
 --| 주한미군기지 이전에 따른 평택시 등의 지원 등에 관한 특별법 · L009844.A27.P1 · 규범 N1 (permission)
 --| 사립학교법 제3조 불구 및 승인권자의 구분(경기도교육감/교육부장관)은 호 단위 정의로 처리되었다
@@ -1864,7 +1863,8 @@ def A39.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A37.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 주한미군기지 이전에 따른 평택시 등의 지원 등에 관한 특별법 · L009844 · 간주 «허가ㆍ인가ㆍ승인ㆍ협의를 받은 것»
 def A18.P1 : Deeming :=

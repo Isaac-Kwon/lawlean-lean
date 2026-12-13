@@ -9,13 +9,10 @@ open Lawlean Lawlean.Sym
 
 opaque «개정/1» : World → Entity → Prop
 opaque «거부/1» : World → Entity → Prop
-opaque «경과10년» : World → Entity → Prop
-opaque «경과7년» : World → Entity → Prop
 opaque «고소취소» : World → Entity → Prop
 opaque «고지/1» : World → Entity → Prop
 opaque «구성» : World → Entity → Entity → Prop
 opaque «근로보상금지급/1» : World → Entity → Prop
-opaque «기간3년» : World → Entity → Prop
 opaque «기피신청/1» : World → Entity → Prop
 opaque «두다» : World → Entity → Prop
 opaque «법» : World → Entity → Prop
@@ -96,6 +93,13 @@ opaque «피의자/1» : World → Entity → Prop
 opaque «피치료감호청구인/2» : World → Entity → Entity → Prop
 opaque «필요사항/2» : World → Entity → Entity → Prop
 opaque «협조요청하다/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□자» : Quantity.Value → World → Entity → Prop
+opaque «□조사필요» : Quantity.Value → World → Entity → Entity → Prop
+opaque «경과□» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «신고기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «재범방지» : World → Entity → Prop
 
@@ -219,13 +223,9 @@ opaque «심리중» : World → Entity → Prop
 
 opaque «공소제기와동시» : World → Entity → Prop
 
-opaque «5일전» : World → Entity → Entity → Prop
-
 opaque «사법경찰관리» : World → Entity → Prop
 
 opaque «치료감호청구자료» : World → Entity → Entity → Prop
-
-opaque «제1항조사필요» : World → Entity → Entity → Prop
 
 opaque «영장» : World → Entity → Prop
 
@@ -323,10 +323,6 @@ opaque «비상상고» : World → Entity → Prop
 
 opaque «상소할수있다» : World → Entity → Prop
 
-opaque «형사소송법제339조자» : World → Entity → Prop
-
-opaque «형사소송법제341조자» : World → Entity → Prop
-
 opaque «피고사건판결상소» : World → Entity → Prop
 
 opaque «치료감호청구사건판결» : World → Entity → Prop
@@ -392,8 +388,6 @@ opaque «소환절차» : World → Entity → Entity → Prop
 opaque «효력동일» : World → Entity → Entity → Prop
 
 opaque «이송심사결정» : World → Entity → Entity → Prop
-
-opaque «6개월주기» : World → Entity → Entity → Prop
 
 opaque «재이송결정» : World → Entity → Entity → Prop
 
@@ -539,8 +533,6 @@ opaque «운영실태» : World → Entity → Prop
 
 opaque «처우상태» : World → Entity → Prop
 
-opaque «연2회이상» : World → Entity → Entity → Prop
-
 opaque «피감정유치자» : World → Entity → Prop
 
 opaque «준용규정» : World → Entity → Entity → Prop
@@ -585,11 +577,7 @@ opaque «유치허가청구» : World → Entity → Entity → Prop
 
 opaque «구인시점» : World → Entity → Entity → Prop
 
-opaque «48시간이내» : World → Entity → Entity → Prop
-
 opaque «유치허가시점» : World → Entity → Prop
-
-opaque «24시간이내» : World → Entity → Entity → Prop
 
 opaque «취소신청요청» : World → Entity → Entity → Prop
 
@@ -600,8 +588,6 @@ opaque «이유타당» : World → Entity → Prop
 opaque «유치기간» : World → Entity → Prop
 
 opaque «구인일» : World → Entity → Entity → Prop
-
-opaque «30일이내» : World → Entity → Entity → Prop
 
 opaque «심사필요» : World → Entity → Prop
 
@@ -628,8 +614,6 @@ def «신고위임사항».delegated : Delegated Unit :=
   { src := "L009998.A34.P1", instrument := "대통령령", what := "신고 방법·절차 및 신고 사항의 구체적 범위" }
 
 opaque «서면» : World → Entity → Prop
-
-opaque «신고기한10일» : World → Entity → Entity → Prop
 
 opaque «보호관찰관» : World → Entity → Prop
 
@@ -873,8 +857,6 @@ opaque «심사서류» : World → Entity → Prop
 opaque «심사결정통지» : World → Entity → Prop
 
 opaque «신청기산일» : World → Entity → Prop
-
-opaque «6개월경과» : World → Entity → Entity → Prop
 
 opaque «선고유예» : World → Entity → Prop
 
@@ -1314,7 +1296,7 @@ def A5.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 검사 (x 는 검사)
     subject := fun w (x, y, i, c) => («검사» w x)
     --| 조건: 제1항조사필요 (x 가 제1항의 조사를 위하여 필요한 경우 (검사 x 에게))
-    cond := fun w (x, y, i, c) => («제1항조사필요» w x i)
+    cond := fun w (x, y, i, c) => («□조사필요» (.ref "L009998.A5.P1") w x i)
     --| 행위: 사법경찰관리 (x 는 사법경찰관 또는 사법경찰리)
     act := fun w (x, y, i, c) => (∃ e : Entity, ((«요구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («사법경찰관리» w y) ∧ Sym.«대상» w e i)) }
 
@@ -1493,7 +1475,7 @@ def A14.N1 : NormB (Entity) :=
   { src := "L009998.A14.P1"
     kind := .permission
     --| 주체: 검사 (x 는 검사), 피치료감호청구인 (x 는 치료감호 청구의 상대가 되는 자), 형사소송법제339조자 (x 는 형사소송법 제339조에 규정된 자 (검사 또는 피고인 아닌 자의 항고권자)), 형사소송법제341조자 (x 는 형사소송법 제341조에 규정된 자 (피고인의 배우자, 직계친족, 형제자매, 원심 대리인·변호인))
-    subject := fun w x => ((«검사» w x) ∨ («피치료감호청구인» w x) ∨ («형사소송법제339조자» w x) ∨ («형사소송법제341조자» w x))
+    subject := fun w x => ((«검사» w x) ∨ («피치료감호청구인» w x) ∨ («□자» (.ref "L001671.A339") w x) ∨ («□자» (.ref "L001671.A341") w x))
     --| 조건: -
     cond := fun w x => True
     --| 행위: 상소할수있다 (x 는 「형사소송법」 절차에 따라 상소할 수 있는 자)
@@ -1920,7 +1902,7 @@ def A31.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, t) => True
     --| 행위: 점검 (사건 e 는 개체 c 에 대한 점검(조사·확인) 행위이다), 운영실태 (x 는 치료감호시설의 운영실태이다), 처우상태 (x 는 피치료감호자등에 대한 처우상태이다), 연2회이상 (사건 e 가 연간 2회 이상 반복되는 주기임을 나타낸다)
-    act := fun w (x, e, t) => (∃ e t : Entity, ((«점검/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e t ∧ ((«운영실태» w t) ∨ («처우상태» w t)) ∧ («연2회이상» w e t))) }
+    act := fun w (x, e, t) => (∃ e t : Entity, ((«점검/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e t ∧ ((«운영실태» w t) ∨ («처우상태» w t)) ∧ («□» (.bound .ge (.freq 2 { years := 1 })) w e t))) }
 
 --| 치료감호 등에 관한 법률 · L009998.A32.P1 · 규범 N1 (constitutive)
 --| 「보호관찰 등에 관한 법률」에 따른 보호관찰; 이하 보호관찰 정의어
@@ -1943,7 +1925,7 @@ def A32.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (i, g) => True
     --| 행위: 보호관찰기간 (기간 g 는 사건 e 에서 정해진 보호관찰기간)
-    act := fun w (i, g) => ((«보호관찰기간» w i g) ∧ («기간3년» w g)) }
+    act := fun w (i, g) => ((«보호관찰기간» w i g) ∧ («기간□» (.period { years := 3 }) w g)) }
 
 --| 치료감호 등에 관한 법률 · L009998.A32.P3 · 규범 N3 (constitutive)
 def A32.N3 : NormB (Entity × Entity) :=
@@ -2033,7 +2015,7 @@ def A33_2.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 구인시점 (시점 t 는 피보호관찰자 y 가 구인된 때)
     cond := fun w (x, y, t, e) => («구인시점» w t y)
     --| 행위: 유치허가청구 (검사 x 가 사건 e 로 유치허가를 청구한다), 48시간이내 (사건 e 가 시점 t 로부터 48시간 이내에 일어남)
-    act := fun w (x, y, t, e) => ((«유치허가청구» w e x) ∧ («48시간이내» w e t)) }
+    act := fun w (x, y, t, e) => ((«유치허가청구» w e x) ∧ (Quantity.span .le ({ hours := 48 }) w e t)) }
 
 --| 치료감호 등에 관한 법률 · L009998.A33_2.P4 · 규범 N6 (obligation)
 def A33_2.N6 : NormB (Entity × Entity × Entity) :=
@@ -2044,7 +2026,7 @@ def A33_2.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 유치허가시점 (시점 t 는 유치허가를 받은 때)
     cond := fun w (x, t, e) => («유치허가시점» w t)
     --| 행위: 검사 (x 는 검사), 취소신청요청 (사건 e 는 보호관찰소장이 검사에게 가종료등 취소 신청을 요청하는 것), 24시간이내 (사건 e 가 시점 t 로부터 24시간 이내에 일어남)
-    act := fun w (x, t, e) => (∃ c : Entity, ((«검사» w c) ∧ («취소신청요청» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c ∧ («24시간이내» w e t))) }
+    act := fun w (x, t, e) => (∃ c : Entity, ((«검사» w c) ∧ («취소신청요청» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c ∧ (Quantity.span .le ({ hours := 24 }) w e t))) }
 
 --| 치료감호 등에 관한 법률 · L009998.A33_2.P5 · 규범 N7 (obligation)
 def A33_2.N7 : NormB (Entity × Entity × Entity) :=
@@ -2055,7 +2037,7 @@ def A33_2.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 취소신청요청 (사건 e 는 보호관찰소장이 검사에게 가종료등 취소 신청을 요청하는 것), 이유타당 (신청 사유 x 가 타당하다고 인정됨)
     cond := fun w (x, r, e) => (∃ r0 : Entity, ((«취소신청요청» w r0 r) ∧ («이유타당» w r0)))
     --| 행위: 취소신청 (사건 e 는 검사가 위원회에 가종료등 취소를 신청하는 것), 위원회 (x 는 치료감호심의위원회(법무부 소속)), 48시간이내 (사건 e 가 시점 t 로부터 48시간 이내에 일어남)
-    act := fun w (x, r, e) => (∃ e2 c : Entity, ((«취소신청» w e2 x) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 c ∧ («위원회» w c) ∧ («48시간이내» w e2 e))) }
+    act := fun w (x, r, e) => (∃ e2 c : Entity, ((«취소신청» w e2 x) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 c ∧ («위원회» w c) ∧ (Quantity.span .le ({ hours := 48 }) w e2 e))) }
 
 --| 치료감호 등에 관한 법률 · L009998.A33_2.P6 · 규범 N8 (constitutive)
 --| 단서: 제5항 검사 신청 + 위원회 심사 필요 시 20일 범위 한 차례 연장 가능
@@ -2067,7 +2049,7 @@ def A33_2.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 유치 (x 가 y 를 교도소·구치소·치료감호시설에 유치한다), 구인일 (시점 t 는 피보호관찰자 y 를 구인한 날)
     cond := fun w (x, y, t) => ((«유치» w x y) ∧ («구인일» w t y))
     --| 행위: 30일이내 (기간 x 는 시점 t 부터 30일), 유치기간 (x 는 유치 가능 기간)
-    act := fun w (x, y, t) => (∃ auto11 : Entity, ((«유치기간» w auto11) ∧ («30일이내» w auto11 t)))
+    act := fun w (x, y, t) => (∃ auto11 : Entity, ((«유치기간» w auto11) ∧ (Quantity.span .le ({ days := 30 }) w auto11 t)))
     --| 면제: 검사 (x 는 검사), 연장 (x 가 유치기간을 20일 범위 내 한 차례 연장한다), 유치기간 (x 는 유치 가능 기간), 심사필요 (치료감호심의위원회의 심사에 유치 연장이 필요함)
     exempt := fun w (x, y, t) => (∃ c : Entity, ((«검사» w c) ∧ (∃ auto12 : Entity, ((«유치기간» w auto12) ∧ («연장» w x auto12))) ∧ («심사필요» w x))) }
 
@@ -2128,7 +2110,7 @@ def A34.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, i, a) => («출소» w a)
     --| 행위: 보호관찰관 (x 는 보호관찰관), 서면 (x 는 서면 형식으로 한 신고), 신고기한10일 (사건 a 가 출소 후 10일 이내에 행해짐), 주거 (x 는 주거), 직업 (x 는 직업), 치료병원 (x 는 치료를 받는 병원), 정신건강복지센터 (x 는 정신건강복지센터), 필요사항 (x 는 신고가 필요한 그 밖의 사항)
-    act := fun w (x, e, i, a) => (∃ y : Entity, (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («보호관찰관» w y) ∧ («서면» w e) ∧ («신고기한10일» w a e) ∧ Sym.«내용» w e i ∧ ((«주거» w i) ∨ («직업» w i) ∨ («치료병원» w i) ∨ («정신건강복지센터» w i) ∨ («필요사항» w i))))) }
+    act := fun w (x, e, i, a) => (∃ y : Entity, (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («보호관찰관» w y) ∧ («서면» w e) ∧ («신고기한□» (.period { days := 10 }) w a e) ∧ Sym.«내용» w e i ∧ ((«주거» w i) ∨ («직업» w i) ∨ («치료병원» w i) ∨ («정신건강복지센터» w i) ∨ («필요사항» w i))))) }
 
 --| 치료감호 등에 관한 법률 · L009998.A35.P1 · 규범 N1 (declaration)
 --| 이 슬롯은 규칙 기반이 아닌 자동 효과 선언으로 옮김
@@ -2529,7 +2511,7 @@ def A44.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 신청기산일 (i 에 대해 치료감호 집행이 시작된 날 (기산점)), 심사신청 (사건 e: 행위자 x 가 위원회에 제37조제3항 사항의 심사·결정을 신청)
     cond := fun w (x, i, e0, e) => ((«신청기산일» w i) ∧ (∃ e0 : Entity, ((«심사신청/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 i)))
     --| 행위: 심사신청 (사건 e: 행위자 x 가 위원회에 제37조제3항 사항의 심사·결정을 신청), 6개월경과 (시점 a 에서 시점 e 까지 6개월이 지났음), 신청기산일 (i 에 대해 치료감호 집행이 시작된 날 (기산점))
-    act := fun w (x, i, e0, e) => (∃ e : Entity, ((«심사신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ ((«6개월경과» w i e) ∧ («신청기산일» w i)))) }
+    act := fun w (x, i, e0, e) => (∃ e : Entity, ((«심사신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ ((Quantity.span .ge ({ months := 6 }) w i e) ∧ («신청기산일» w i)))) }
 
 --| 치료감호 등에 관한 법률 · L009998.A44.P3 · 규범 N4 (permission)
 def A44.N4 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2540,7 +2522,7 @@ def A44.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 기각 (c 는 신청이 기각된 상태), 심사신청 (사건 e: 행위자 x 가 위원회에 제37조제3항 사항의 심사·결정을 신청)
     cond := fun w (x, i, e0, e) => (∃ e0 : Entity, ((«기각» w e0) ∧ («심사신청/1» w e0) ∧ Sym.«대상» w e0 i ∧ Sym.«행위자» w e0 x))
     --| 행위: 심사신청 (사건 e: 행위자 x 가 위원회에 제37조제3항 사항의 심사·결정을 신청), 6개월경과 (시점 a 에서 시점 e 까지 6개월이 지났음)
-    act := fun w (x, i, e0, e) => (∃ e : Entity, ((«심사신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («6개월경과» w e0 e))) }
+    act := fun w (x, i, e0, e) => (∃ e : Entity, ((«심사신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.span .ge ({ months := 6 }) w e0 e))) }
 
 --| 치료감호 등에 관한 법률 · L009998.A44.P4 · 규범 N5 (obligation)
 def A44.N5 : NormB (Entity × Entity × Entity × Entity × Entity) :=
@@ -2836,7 +2818,7 @@ def A48.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 치료감호집행종료 (x 는 치료감호의 집행이 종료되었거나 집행이 면제된 자), 면제 (x 는 채무의 면제)
     subject := fun w (x, r, a) => ((«치료감호집행종료» w x) ∨ («면제» w x))
     --| 조건: 피해보상 (x 가 피해자 y 의 피해를 보상함), 자격정지이상형등선고 (x 는 자격정지 이상의 형이나 치료감호를 선고받은 자), 재판 (x 는 재판 (판결·결정·명령)), 신청 (x 는 법원에 대한 신청), 검사 (x 는 검사)
-    cond := fun w (x, r, a) => ((«피해보상» w x r) ∧ ¬ («자격정지이상형등선고» w x) ∧ («재판» w r) ∧ («경과7년» w x) ∧ (((«신청» w a) ∧ Sym.«행위자» w a x) ∨ ((«신청» w a) ∧ (∃ auto20 : Entity, ((«검사» w auto20) ∧ Sym.«행위자» w a auto20)))))
+    cond := fun w (x, r, a) => ((«피해보상» w x r) ∧ ¬ («자격정지이상형등선고» w x) ∧ («재판» w r) ∧ («경과□» (.period { years := 7 }) w x) ∧ (((«신청» w a) ∧ Sym.«행위자» w a x) ∨ ((«신청» w a) ∧ (∃ auto20 : Entity, ((«검사» w auto20) ∧ Sym.«행위자» w a auto20)))))
     --| 행위: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부)), 실효 (x 는 재판의 실효(失效) 효력)
     act := fun w (x, r, a) => (∃ e : Entity, ((«선고» w e) ∧ (∃ auto21 : Entity, ((«법원» w auto21) ∧ Sym.«행위자» w e auto21)) ∧ Sym.«대상» w e r ∧ (Sym.«내용» w e r ∧ («실효» w r)))) }
 
@@ -2848,7 +2830,7 @@ def A48.N3 : NormB (Entity × Entity) :=
     --| 주체: 치료감호집행종료 (x 는 치료감호의 집행이 종료되었거나 집행이 면제된 자), 면제 (x 는 채무의 면제)
     subject := fun w (x, r) => ((«치료감호집행종료» w x) ∨ («면제» w x))
     --| 조건: 재판 (x 는 재판 (판결·결정·명령)), 자격정지이상형등선고 (x 는 자격정지 이상의 형이나 치료감호를 선고받은 자)
-    cond := fun w (x, r) => ((«재판» w r) ∧ ¬ («자격정지이상형등선고» w x) ∧ («경과10년» w x))
+    cond := fun w (x, r) => ((«재판» w r) ∧ ¬ («자격정지이상형등선고» w x) ∧ («경과□» (.period { years := 10 }) w x))
     --| 행위: 재판실효 (x 는 그 재판이 실효된 것으로 간주되는 재판)
     act := fun w (x, r) => («재판실효» w r) }
 

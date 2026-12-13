@@ -19,5 +19,19 @@
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "금에관한임시조치법": {
+   "decl": "10 10",
+   "uses": [
+    "A0.N1 subject 17 20"
+   ]
+  },
+  "폐지": {
+   "decl": "12 12",
+   "uses": [
+    "A0.N1 act 19 24"
+   ]
+  }
+ }
 }

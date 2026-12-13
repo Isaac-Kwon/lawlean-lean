@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000864
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «고려» : World → Entity → Entity → Prop
 opaque «공개» : World → Entity → Prop
 opaque «공동활용/1» : World → Entity → Prop
@@ -208,8 +207,6 @@ opaque «직업교육훈련협의회» : World → Entity → Prop
 opaque «협조요청받음» : World → Entity → Prop
 
 opaque «지역산업체» : World → Entity → Prop
-
-opaque «제2항고려대상» : World → Entity → Entity → Prop
 
 opaque «우수현장실습산업체» : World → Entity → Prop
 
@@ -1414,7 +1411,7 @@ def A19.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 연임가능 (x 는 연임할 수 있다), 임기 (위원 x 의 임기가 기간 y 이다)
-    act := fun w x => ((«연임가능» w x) ∧ (∃ auto4 : Entity, ((«2년» w auto4) ∧ («임기» w x auto4))))
+    act := fun w x => ((«연임가능» w x) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 2 })) ∧ («임기» w x auto4))))
     --| 면제: 당연직위원 (x 는 직에 따라 당연히 위원이 되는 자)
     exempt := fun w x => («당연직위원» w x) }
 

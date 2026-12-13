@@ -108,8 +108,6 @@ opaque Bugwajingsupilyosahang : World → Entity → Prop
 def Bugwajingsupilyosahang.delegated : Delegated Unit :=
   { src := "L000171.A9.P9", instrument := "대통령령", what := "제1항부터 제8항 외 개선부담금의 부과·징수에 필요한 사항" }
 
-opaque Je2hangteukrye : World → Prop
-
 opaque Guksegibonbeop : World → Entity → Prop
 
 opaque Minbeop : World → Entity → Prop

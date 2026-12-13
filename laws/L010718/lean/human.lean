@@ -64,6 +64,8 @@ opaque «홍보영상배포/4» : World → Entity → Entity → Entity → Ent
 opaque «홍보영상송출/3» : World → Entity → Entity → Entity → Prop
 opaque «홍보영상제작/3» : World → Entity → Entity → Entity → Prop
 
+opaque «주기□» : Quantity.Value → World → Entity → Prop
+
 opaque «다문화가족구성원» : World → Entity → Prop
 
 opaque «안정적가족생활영위» : World → Entity → Prop
@@ -932,7 +934,7 @@ def A4.N2 : NormB (Entity × Entity) :=
     --| 주체: 성평등가족부장관 (x 는 성평등가족부장관)
     subject := fun w (x, e) => («성평등가족부장관» w x)
     --| 조건: 주기3년 (3년마다)
-    cond := fun w (x, e) => (OT.evaluative "3년마다" "L010718.A4.P1" w e)
+    cond := fun w (x, e) => («주기□» (.period { years := 3 }) w e)
     --| 행위: 실태조사결과공표 (사건 e 가 실태조사 결과를 공표하는 행위)
     act := fun w (x, e) => (∃ e2 c : Entity, ((«실태조사결과공표/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c)) }
 

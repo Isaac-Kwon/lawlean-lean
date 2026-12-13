@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항발행",
+   "owner": "A15.N2",
+   "src": "L015113.A15.P2",
+   "status": "typed",
+   "stem": "□발행",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015113.A15.P1"
+    }
+   ]
+  }
+ ]
+}

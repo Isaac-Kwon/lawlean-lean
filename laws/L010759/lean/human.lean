@@ -56,6 +56,9 @@ opaque «협의의견통보/4» : World → Entity → Entity → Entity → Ent
 opaque «환경영향조사/3» : World → Entity → Entity → Entity → Prop
 opaque «회의개최전/1» : World → Entity → Prop
 
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «통보기한□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «이법» : World → Entity → Prop
@@ -495,8 +498,6 @@ opaque «협의기관장» : World → Entity → Prop
 opaque «산업단지개발사업» : World → Entity → Prop
 
 opaque «연계교통체계구축대책» : World → Entity → Prop
-
-opaque «국가통합교통체계효율화법제38조제1항적용» : World → Entity → Prop
 
 opaque «해제» : World → Entity → Prop
 
@@ -1483,7 +1484,7 @@ def A23.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 전략환경영향평가협의요청 (사건 e 에서 행정기관장 x 가 개발사업 협의를 요청받음)
     cond := fun w (x, e, c) => ((«전략환경영향평가협의요청» w e x) ∧ Sym.«행위자» w e x)
     --| 행위: 협의의견통보 (사건 e 에서 x 가 지정권자 y 에게 협의 의견 c 를 통보함), 지정권자 (x 는 지정권자), 지체없이 (사건 a 가 사건 e 보다 지체 없이 뒤따른다), 통보기한30일 (그 협의요청을 받은 날부터 30일 이내)
-    act := fun w (x, e, c) => (∃ f c2 : Entity, ((∃ auto25 : Entity, ((«지정권자» w auto25) ∧ («협의의견통보/4» w f x auto25 c2))) ∧ (Sym.timely "지체 없이" "L010759.A10.P1" w e f) ∧ (Sym.timely "그 협의요청을 받은 날부터 30일 이내" "L010759.A23.P2" w e f))) }
+    act := fun w (x, e, c) => (∃ f c2 : Entity, ((∃ auto25 : Entity, ((«지정권자» w auto25) ∧ («협의의견통보/4» w f x auto25 c2))) ∧ (Sym.timely "지체 없이" "L010759.A10.P1" w e f) ∧ («통보기한□» (.period { days := 30 }) w e f))) }
 
 --| 산업단지 인ㆍ허가 절차 간소화를 위한 특례법 · L010759.A23.P2 · 규범 N3 (power)
 def A23.N3 : NormB (Entity × Entity × Entity) :=
@@ -1516,7 +1517,7 @@ def A23.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 평가서협의요청 (사건 e 에서 행정기관장 x 가 평가서 협의를 요청받음)
     cond := fun w (x, e, c) => ((«평가서협의요청» w e x) ∧ Sym.«행위자» w e x)
     --| 행위: 평가협의의견통보 (사건 e 에서 x 가 지정권자 y 에게 평가협의 의견 c 를 통보함), 지정권자 (x 는 지정권자), 통보기한45일 (평가서를 접수한 날부터 45일 이내)
-    act := fun w (x, e, c) => (∃ f c2 : Entity, ((∃ auto28 : Entity, ((«지정권자» w auto28) ∧ («평가협의의견통보/4» w f x auto28 c2))) ∧ (Sym.timely "평가서를 접수한 날부터 45일 이내" "L010759.A23.P3" w e f))) }
+    act := fun w (x, e, c) => (∃ f c2 : Entity, ((∃ auto28 : Entity, ((«지정권자» w auto28) ∧ («평가협의의견통보/4» w f x auto28 c2))) ∧ («통보기한□» (.period { days := 45 }) w e f))) }
 
 --| 산업단지 인ㆍ허가 절차 간소화를 위한 특례법 · L010759.A23.P3 · 규범 N6 (power)
 def A23.N6 : NormB (Entity × Entity × Entity) :=
@@ -1549,7 +1550,7 @@ def A23.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 전략환경영향평가, 환경영향평가, 지원센터검토 (x 는 제5조제6항제5호에 따른 지원센터의 검토내용)
     cond := fun w (x, e, c) => (∃ k : Entity, ((«전략환경영향평가» w k) ∧ («환경영향평가» w k) ∧ («실시» w x k) ∧ («지원센터검토» w c)))
     --| 행위: 환경영향조사 (사건 e 에서 x 가 개체 c 로 인한 환경영향을 조사함), 연2회이하 (연 2회 이하)
-    act := fun w (x, e, c) => (∃ e : Entity, ((«환경영향조사/3» w e x c) ∧ Sym.«행위자» w e x ∧ (OT.evaluative "연 2회 이하" "L010759.A23.P4" w e))) }
+    act := fun w (x, e, c) => (∃ e : Entity, ((«환경영향조사/3» w e x c) ∧ Sym.«행위자» w e x ∧ (Quantity.denotes w e (.bound .le (.freq 2 { years := 1 }))))) }
 
 --| 산업단지 인ㆍ허가 절차 간소화를 위한 특례법 · L010759.A24 · 규범 N1 (permission)
 --| 조건 중 수립(x,c) 은 같은 법 제38조제1항 적용 배제를 전제로 함; 사업시행자 x 는 개발사업 i 에 결속된 것으로 봄
@@ -1563,7 +1564,7 @@ def A24.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 행위: 제출 (사건 e 에서 x 가 y 를 제출함), 관계행정기관장 (x 는 관계 행정기관의 장)
     act := fun w (x, i, c, e, y) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («관계행정기관장» w y)))
     --| 면제: 국가통합교통체계효율화법제38조제1항적용 (사건 e 에 대해 국가통합교통체계효율화법 제38조제1항이 적용되는 상태)
-    exempt := fun w (x, i, c, e, y) => («국가통합교통체계효율화법제38조제1항적용» w e) }
+    exempt := fun w (x, i, c, e, y) => («□적용» (.ref "L001968.A38.P1") w e) }
 
 --| 산업단지 인ㆍ허가 절차 간소화를 위한 특례법 · L010759 · 간주 «공무원»
 def A6.P8 : Deeming :=

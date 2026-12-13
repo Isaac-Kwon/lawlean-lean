@@ -36,6 +36,8 @@ opaque Chulyeon1 : World → Entity → Prop
 opaque Hoegyeyeondogaesijeon1 : World → Entity → Prop
 opaque Hoejang : World → Entity → Prop
 
+opaque Q : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Myeongyeseonyang : World → Entity → Entity → Prop
 
 opaque Aegukjeongsinhamyang : World → Entity → Prop
@@ -45,8 +47,6 @@ opaque Mokjeok : World → Entity → Prop
 opaque Beopryul : World → Entity → Prop
 
 opaque Gajok : World → Entity → Entity → Prop
-
-opaque Gukgayugongjabeopje5jobeomwi : World → Entity → Prop
 
 opaque Jeonggwan : World → Entity → Entity → Prop
 
@@ -511,7 +511,7 @@ def A11.N4 : NormB (Entity × Entity × Entity × Entity × Entity) :=
   { src := "L010012.A11.P3"
     kind := .obligation
     subject := fun w (x, y, i, a, e) => (Isajang w x y)
-    cond := fun w (x, y, i, a, e) => ((Jaejeokisa w i y) ∧ (Sojipyogu w i y) ∧ (Sym.evaluative2 "재적이사 3분의 1 이상" "L010012.A11.P3" w i y))
+    cond := fun w (x, y, i, a, e) => ((Jaejeokisa w i y) ∧ (Sojipyogu w i y) ∧ (Q (.bound .ge (.ratio (mkRat 1 3))) w i y))
     act := fun w (x, y, i, a, e) => (∃ e : Entity, ((Sojip w x y) ∧ (Sym.timely "지체 없이" "L010012.A11.P3" w a e)))
     exempt := fun w (x, y, i, a, e) => False }
 

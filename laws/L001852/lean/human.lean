@@ -33,6 +33,11 @@ opaque «통지/1» : World → Entity → Prop
 opaque «통지서» : World → Entity → Prop
 opaque «협의/2» : World → Entity → Entity → Prop
 
+opaque «□각호행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□기간내» : Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□토지» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «전력수급안정» : World → Entity → Prop
@@ -143,8 +148,6 @@ opaque «위원회운영사항» : World → Entity → Prop
 def «위원회운영사항».delegated : Delegated Unit :=
   { src := "L001852.A5_3.P5", instrument := "대통령령", what := "입지선정위원회의 구성 및 운영 등에 필요한 사항" }
 
-opaque «제1항각호행위» : World → Entity → Entity → Prop
-
 opaque «신고» : World → Entity → Entity → Entity → Prop
 
 opaque «기한미리» : World → Entity → Entity → Prop
@@ -243,8 +246,6 @@ opaque «전원개발사업구역» : World → Entity → Entity → Prop
 
 opaque «허가처분» : World → Entity → Entity → Prop
 
-opaque «제7조사항» : World → Entity → Entity → Prop
-
 opaque «기후에너지환경부장관» : World → Entity → Prop
 
 opaque «협의» : World → Entity → Entity → Entity → Prop
@@ -262,8 +263,6 @@ opaque «국공유토지» : World → Entity → Prop
 opaque «처분» : World → Entity → Entity → Prop
 
 opaque «수의계약» : World → Entity → Entity → Prop
-
-opaque «제1항토지» : World → Entity → Prop
 
 opaque «국유재산법» : World → Entity → Prop
 
@@ -625,11 +624,11 @@ def A5_3.N10 : NormB (Entity × Entity) :=
     --| 주체: 전원개발사업자 (전원개발사업을 시행하는 자)
     subject := fun w (x, e) => («전원개발사업자» w x)
     --| 조건: 구성불능사유, 제2항기간내 (제2항에 따른 기간 내에)
-    cond := fun w (x, e) => ((«구성불능사유» w e) ∨ ¬ (OT.evaluative "제2항에 따른 기간 내에" "L001852.A5_3.P4" w e))
+    cond := fun w (x, e) => ((«구성불능사유» w e) ∨ ¬ («□기간내» (.ref "L001852.A5_3.P2") w e))
     --| 행위: 입지선정 (사건 e 로 x 가 입지를 선정한다)
     act := fun w (x, e) => («입지선정» w x e)
     --| 면제: 구성불능사유, 제2항기간내 (제2항에 따른 기간 내에)
-    exempt := fun w (x, e) => ((«구성불능사유» w e) ∨ ¬ (OT.evaluative "제2항에 따른 기간 내에" "L001852.A5_3.P4" w e)) }
+    exempt := fun w (x, e) => ((«구성불능사유» w e) ∨ ¬ («□기간내» (.ref "L001852.A5_3.P2") w e)) }
 
 --| 전원개발촉진법 · L001852.A6.P2 · 규범 N2 (obligation)
 def A6.N2 : NormB (Entity × Entity × Entity) :=
@@ -638,7 +637,7 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 전원개발사업자 (전원개발사업을 시행하는 자)
     subject := fun w (x, e, c) => («전원개발사업자» w x)
     --| 조건: 실시계획승인받음 (x 가 제5조에 따라 실시계획 c 의 승인 또는 변경승인을 받은 상태), 제1항각호행위 (사건 e 가 제1항 각 호에 따른 행위 c 이다)
-    cond := fun w (x, e, c) => ((«실시계획승인받음» w x c) ∧ («제1항각호행위» w e c))
+    cond := fun w (x, e, c) => ((«실시계획승인받음» w x c) ∧ («□각호행위» (.ref "L001852.A6.P1") w e c))
     --| 행위: 신고 (사건 e 로 x 가 사항 c 를 관계 행정기관의 장 y 에게 신고한다), 관계행정기관장 (x 는 관계 행정기관의 장), 기한미리 (신고 e2 가 행위 e 보다 앞선다(미리))
     act := fun w (x, e, c) => (∃ e2 y : Entity, ((«신고/4» w e2 x c y) ∧ («관계행정기관장» w y) ∧ («기한미리» w e2 e))) }
 
@@ -752,7 +751,7 @@ def A7.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 관계행정기관 (x 는 관계 행정기관의 장)
     subject := fun w (x, k, y, a) => («관계행정기관» w x)
     --| 조건: 실시계획승인 (사건 e 는 개체 c 에 대한 실시계획의 승인), 전원개발사업구역 (y 는 사업 k 의 전원개발사업구역), 제7조사항 (a 는 제7조 각 호 사항(도로·철도 등 설치, 하천 진로변경·매립, 건축물 신축, 토지 형질변경 등)에 해당하는 처분), 허가처분 (a 는 개체 y 에 대한 허가나 그 밖의 처분 사건)
-    cond := fun w (x, k, y, a) => (∃ e0 : Entity, ((«실시계획승인» w e0 k) ∧ («전원개발사업구역» w y k) ∧ («제7조사항» w a y) ∧ («허가처분» w a y) ∧ Sym.«행위자» w a x))
+    cond := fun w (x, k, y, a) => (∃ e0 : Entity, ((«실시계획승인» w e0 k) ∧ («전원개발사업구역» w y k) ∧ («□사항» (.ref "L001852.A7") w a y) ∧ («허가처분» w a y) ∧ Sym.«행위자» w a x))
     --| 행위: 협의 (e 는 x 와 y 가 사항 a 에 대해 협의하는 사건), 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     act := fun w (x, k, y, a) => (∃ e : Entity, ((«협의/2» w e x) ∧ (∃ auto4 : Entity, ((«기후에너지환경부장관» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ Sym.«대상» w e a ∧ Sym.«내용» w e a)) }
 
@@ -776,7 +775,7 @@ def A8.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 전원개발사업자 (전원개발사업을 시행하는 자)
     subject := fun w (x, i, e, b, c) => («전원개발사업자» w x)
     --| 조건: 제1항토지 (x 는 제1항에 따른 토지), 국유재산법 (x 는 국유재산법), 공유재산및물품관리법 (x 는 공유재산 및 물품 관리법), 적용배제 (사건 e 로 법령 y 의 적용이 개체 x 에 대해 배제된다)
-    cond := fun w (x, i, e, b, c) => ((«제1항토지» w i) ∧ (∃ b : Entity, ((«국유재산법» w b) ∧ (∃ c : Entity, ((«공유재산및물품관리법» w c) ∧ («적용배제» w e b) ∧ («적용배제» w e c))))))
+    cond := fun w (x, i, e, b, c) => ((«□토지» (.ref "L001852.A8.P1") w i) ∧ (∃ b : Entity, ((«국유재산법» w b) ∧ (∃ c : Entity, ((«공유재산및물품관리법» w c) ∧ («적용배제» w e b) ∧ («적용배제» w e c))))))
     --| 행위: 수의계약 (사건 e 는 토지 i 를 수의계약으로 매각하는 것이다)
     act := fun w (x, i, e, b, c) => (∃ e : Entity, ((«수의계약» w e i) ∧ Sym.«행위자» w e x))
     --| 면제: 국유재산법 (x 는 국유재산법), 적용배제 (사건 e 로 법령 y 의 적용이 개체 x 에 대해 배제된다)

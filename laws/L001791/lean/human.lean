@@ -29,7 +29,6 @@ opaque «요청받은자» : World → Entity → Prop
 opaque «의료수령자/1» : World → Entity → Prop
 opaque «자료제출요구/1» : World → Entity → Prop
 opaque «전담의료인/1» : World → Entity → Prop
-opaque «제11조제1항» : World → Entity → Prop
 opaque «준수» : World → Entity → Prop
 opaque «특별자치시장특별자치도지사도시장군수구청장» : World → Entity → Prop
 
@@ -766,9 +765,9 @@ def A11_2.N1 : NormB (Entity × Entity) :=
   { src := "L001791.A11_2"
     kind := .obligation
     --| 주체: 종사자 (x 는 기관·학교 등의 종사자 또는 교직원)
-    subject := fun w (x, e) => (∃ b : Entity, ((«제11조제1항» w b) ∧ («종사자» w x)))
+    subject := fun w (x, e) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L001791.A11.P1")) ∧ («종사자» w x)))
     --| 조건: 종사자 (x 는 기관·학교 등의 종사자 또는 교직원)
-    cond := fun w (x, e) => (∃ b : Entity, ((«제11조제1항» w b) ∧ («종사자» w x)))
+    cond := fun w (x, e) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L001791.A11.P1")) ∧ («종사자» w x)))
     --| 행위: 결핵감염관리기준
     act := fun w (x, e) => (∃ e : Entity, ((«준수» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«결핵감염관리기준» w auto3) ∧ Sym.«내용» w e auto3)))) }
 
@@ -1215,6 +1214,7 @@ def A33.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A15_2.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L001791

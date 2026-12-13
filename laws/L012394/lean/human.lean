@@ -31,6 +31,9 @@ opaque «출석» : World → Entity → Entity → Prop
 opaque «충당목적» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «설립됨» : World → Entity → Prop
 
 opaque «촉진됨» : World → Entity → Prop
@@ -174,8 +177,6 @@ opaque «공무원» : World → Entity → Prop
 opaque «법률» : World → Entity → Prop
 
 opaque «결격» : World → Entity → Prop
-
-opaque «국가공무원법33조사유» : World → Entity → Prop
 
 opaque «공공기관해임제한» : World → Entity → Prop
 
@@ -778,7 +779,7 @@ def A10.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 국가공무원법33조사유 (x 는 국가공무원법 제33조 각 호의 결격 사유에 해당하는 사람), 공공기관해임제한 (x 는 공공기관의 운영에 관한 법률 제34조제1항제2호에 해당하는 사람(해임 후 3년 미경과))
-    cond := fun w x => ((«국가공무원법33조사유» w x) ∨ («공공기관해임제한» w x))
+    cond := fun w x => ((«□사유» (.ref "L001719.A33") w x) ∨ («공공기관해임제한» w x))
     --| 행위: 임원 (x 는 임원이다)
     act := fun w x => ¬ («임원» w x) }
 
@@ -790,7 +791,7 @@ def A10.N2 : NormB (Entity × Entity) :=
     --| 주체: 임원 (x 는 임원이다)
     subject := fun w (x, e) => («임원» w x)
     --| 조건: 국가공무원법33조사유 (x 는 국가공무원법 제33조 각 호의 결격 사유에 해당하는 사람), 공공기관해임제한 (x 는 공공기관의 운영에 관한 법률 제34조제1항제2호에 해당하는 사람(해임 후 3년 미경과))
-    cond := fun w (x, e) => (((«국가공무원법33조사유» w x) ∨ («공공기관해임제한» w x)) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, e) => (((«□사유» (.ref "L001719.A33") w x) ∨ («공공기관해임제한» w x)) ∧ Sym.«행위자» w e x)
     --| 행위: 당연퇴직 (사건 e 에서 임원 x 가 결격 사유에 해당하게 되어 당연히 퇴직한다)
     act := fun w (x, e) => (∃ e : Entity, («당연퇴직» w e x)) }
 
@@ -1034,7 +1035,7 @@ def A23.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사업실적보고서 (x 는 매 회계연도의 사업실적을 적은 보고서), 회계감사 (e 는 공인회계사가 개체 y 에 대해 행한 회계감사), 의결 (e 는 이사회가 개체 y 에 대해 한 의결), 수입지출결산서 (x 는 매 회계연도의 수입ㆍ지출 결산서), 대통령령위임
     cond := fun w (x, i, k, a) => ((«사업실적보고서» w i) ∧ («회계감사» w k i) ∧ («의결» w a i) ∧ («수입지출결산서» w i) ∧ («대통령령위임» w x i))
     --| 행위: 제출 (e 는 x 가 개체 y 를 제출한 사건), 기후에너지환경부장관 (x 는 기후에너지환경부장관), 회계연도종료후2개월이내 (사건 a 로부터 e 까지 2개월 이내)
-    act := fun w (x, i, k, a) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«기후에너지환경부장관» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ Sym.«내용» w e i ∧ (Sym.timely "매 회계연도 종료 후 2개월 이내에" "L012394.A23" w a e))) }
+    act := fun w (x, i, k, a) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«기후에너지환경부장관» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ Sym.«내용» w e i ∧ («회계연도종료후□» (.bound .le (.period { months := 2 })) w a e))) }
 
 --| 한국환경산업기술원법 · L012394.A24 · 규범 N1 (declaration)
 --| 병렬 1/2 — 선언적 표현. 규칙 분해 힌트에 따라 충당 행위로 기술
@@ -1152,7 +1153,8 @@ def A34.N2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A30.N1 w (x, e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 한국환경산업기술원법 · L012394.A32 · 간주 «공무원»
 def A32 : Deeming :=

@@ -25,9 +25,11 @@ opaque Ibeop : World → Entity → Prop
 opaque Inji : World → Entity → Prop
 opaque Jeonguieotteut : World → Entity → Prop
 opaque Je3jagouijunggwasil : World → Entity → Entity → Prop
-opaque Je3joje1hangdanseo : World → Entity → Prop
 opaque Jochi1 : World → Entity → Prop
 opaque Pihaeja1 : World → Entity → Prop
+
+opaque QQChaekimja : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque QDanseo : Quantity.Value → World → Entity → Prop
 
 opaque Wonjaryeoksonhaebalsaeng : World → Entity → Entity → Prop
 
@@ -118,8 +120,6 @@ opaque Balsongin : World → Entity → Entity → Prop
 opaque Saeopjaganteukyak : World → Entity → Prop
 
 opaque Teukyakettareum : World → Entity → Entity → Prop
-
-opaque Je1hangje2hangchaekimja : World → Entity → Entity → Prop
 
 opaque Seonbakseolchiwonjaro : World → Entity → Prop
 
@@ -432,7 +432,7 @@ def A3.N3 : NormB (Entity × Entity) :=
   { src := "L000748.A3.P3"
     kind := .constitutive
     subject := fun w (y, d) => (Wonjaryeoksaeopja w y)
-    cond := fun w (y, d) => ((Wonjaryeoksonhae w d) ∧ ¬ (Je1hangje2hangchaekimja w y d))
+    cond := fun w (y, d) => ((Wonjaryeoksonhae w d) ∧ ¬ (QQChaekimja (.ref "L000748.A3.P1") (.ref "L000748.A3.P2") w y d))
     act := fun w (y, d) => ¬ (Baesangchaekim w y d) }
 
 def A3.N4 : NormB (Entity × Entity) :=
@@ -546,7 +546,7 @@ def A14.N2 : NormB (Entity × Entity) :=
   { src := "L000748.A14.P2"
     kind := .obligation
     subject := fun w (x, k) => (Jeongbu w x)
-    cond := fun w (x, k) => (∃ n : Entity, ((Je3joje1hangdanseo w n) ∧ (Wonjaryeoksonhaebalsaeng w k n)))
+    cond := fun w (x, k) => (∃ n : Entity, ((QDanseo (.ref "L000748.A3.P1") w n) ∧ (Wonjaryeoksonhaebalsaeng w k n)))
     act := fun w (x, k) => (∃ e : Entity, ((Jochi1 w e) ∧ Sym.Actor w e x ∧ (OT.evaluative "필요한 조치" "L000748.A14.P2" w e))) }
 
 def A14.N3 : NormB (Entity) :=
@@ -625,7 +625,8 @@ def A19 : SanctionB :=
     subject := fun w x => (Wonjaryeoksaeopja w x)
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A5.N1 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A20.P1.I1 : SanctionB :=
   { src := "L000748", sort := "과태료", imposer := "원자력안전위원회", mandatory := true

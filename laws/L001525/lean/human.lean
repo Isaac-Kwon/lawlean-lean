@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001525
 open Lawlean Lawlean.Sym
 
-opaque «10일이상» : World → Entity → Prop
-opaque «14일이내» : World → Entity → Prop
-opaque «30일이내» : World → Entity → Prop
 opaque «k의거래» : World → Entity → Prop
 opaque «가상자산이전업자» : World → Entity → Prop
 opaque «감독/1» : World → Entity → Prop
@@ -23,7 +20,6 @@ opaque «고려사항/1» : World → Entity → Prop
 opaque «과징금부과/1» : World → Entity → Prop
 opaque «권고수락/3» : World → Entity → Entity → Entity → Prop
 opaque «금융투자업자» : World → Entity → Prop
-opaque «기간6개월이내/1» : World → Entity → Prop
 opaque «기한/1» : World → Entity → Prop
 opaque «노력/1» : World → Entity → Prop
 opaque «대한민국법정통화원화» : World → Entity → Prop
@@ -75,6 +71,11 @@ opaque «해외금융계좌정보요청/1» : World → Entity → Prop
 opaque «행위자벌/1» : World → Entity → Prop
 opaque «행정기본법36조적용» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
+
+opaque «□신고» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+
+opaque «금융실명법제4조» : World → Entity → Prop
 
 opaque «외국환거래자유보장» : World → Entity → Prop
 
@@ -379,8 +380,6 @@ opaque «독촉발급» : World → Entity → Prop
 
 opaque «외환건전성부담금존속기한» : World → Entity → Prop
 
-opaque «존속기한10년초과불가» : World → Entity → Prop
-
 opaque «과징금부과» : World → Entity → Entity → Prop
 
 opaque «업무제한가능» : World → Entity → Entity → Prop
@@ -454,8 +453,6 @@ opaque «정한기간초과» : World → Entity → Entity → Prop
 opaque «당사자아닌자지급» : World → Entity → Entity → Prop
 
 opaque «외국환업무취급기관등경유» : World → Entity → Entity → Prop
-
-opaque «제18조신고» : World → Entity → Prop
 
 opaque «대통령령정거래» : World → Entity → Prop
 def «대통령령정거래».delegated : Delegated Unit :=
@@ -622,8 +619,6 @@ def «대통령령위임정함».delegated : Delegated Unit :=
   { src := "L001525.A25.P2", instrument := "대통령령", what := "대통령령으로 정하는 바에 따라 지정 기준·방법" }
 
 opaque «우선적용» : World → Entity → Entity → Prop
-
-opaque «금융실명법제4조» : World → Entity → Prop
 
 opaque «열거조항» : World → Entity → Prop
 
@@ -1059,7 +1054,7 @@ def A11_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 재정경제부장관 (x 는 재정경제부장관)
     subject := fun w (x, y, c) => («재정경제부장관» w x)
     --| 조건: 기간6개월이내 (t 는 6개월 이내의 기간), 금융시장국민경제불안우려 (e 는 금융시장과 국민경제의 안정을 현저히 해칠 우려), 외화자금재원 (e 는 국제금융시장의 불안정 또는 외화자금 급격한 유출ㆍ유입 사건), 금융회사등 (x 는 금융회사등)
-    cond := fun w (x, y, c) => (∃ e t : Entity, ((«기간6개월이내/1» w t) ∧ (OT.evaluative "금융시장과 국민경제의 안정을 현저히 해칠 우려" "L001525.A11_2.P3" w e) ∧ (OT.evaluative "국제금융시장의 불안정, 외화자금의 급격한 유출ㆍ유입 등" "L001525.A11_2.P3" w e) ∧ («금융회사등» w y)))
+    cond := fun w (x, y, c) => (∃ e t : Entity, ((«기간□» (.bound .le (.period { months := 6 })) w t) ∧ (OT.evaluative "금융시장과 국민경제의 안정을 현저히 해칠 우려" "L001525.A11_2.P3" w e) ∧ (OT.evaluative "국제금융시장의 불안정, 외화자금의 급격한 유출ㆍ유입 등" "L001525.A11_2.P3" w e) ∧ («금융회사등» w y)))
     --| 행위: 부과징수 (재정경제부장관 x 가 금융회사등 y 에 부담금을 부과ㆍ징수), 부담금 (x 는 제11조의2에 따라 부과ㆍ징수되는 외환건전성부담금)
     act := fun w (x, y, c) => ((«부과징수» w x y) ∧ («부담금» w c))
     --| 대체 이행: -
@@ -1098,7 +1093,7 @@ def A11_3.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 금융회사등 (x 는 금융회사등), 부담금 (x 는 제11조의2에 따라 부과ㆍ징수되는 외환건전성부담금), 납부 (사람 x 가 부담금 y 를 납부), 납부기한 (기한 y 는 부담금 x 의 납부기한), 미납 (x 가 과징금 y 를 납부기한까지 납부하지 아니함)
     cond := fun w (x, i, y, a) => ((«금융회사등» w i) ∧ («부담금» w i) ∧ («납부» w i y) ∧ («납부기한» w y i) ∧ («미납/1» w i))
     --| 행위: 독촉발급 (x 는 독촉장 발급 사건), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i, y, a) => (∃ e : Entity, ((«독촉발급» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«대상» w e i ∧ («기간» w a) ∧ («10일이상» w a))) }
+    act := fun w (x, i, y, a) => (∃ e : Entity, ((«독촉발급» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«대상» w e i ∧ («기간» w a) ∧ (Quantity.denotes w a (.bound .ge (.period { days := 10 }))))) }
 
 --| 외국환거래법 · L001525.A11_3.P3 · 규범 N3 (permission)
 --| 100분의 10 이내, 대통령령 위임
@@ -1155,7 +1150,7 @@ def A11_3.N7 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 금융회사등 (x 는 금융회사등)
     subject := fun w (x, i, y, a) => («금융회사등» w x)
     --| 조건: 이의 (사람 x 가 부담금 y 에 대하여 가지는 이의), 납부고지 (사건 e 는 부담금 x 에 대한 납부고지), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, i, y, a) => ((«부과받음» w x i) ∧ («이의» w x i) ∧ («납부고지» w y i) ∧ («기간» w a) ∧ («30일이내» w a))
+    cond := fun w (x, i, y, a) => ((«부과받음» w x i) ∧ («이의» w x i) ∧ («납부고지» w y i) ∧ («기간» w a) ∧ (Quantity.denotes w a (.bound .le (.period { days := 30 }))))
     --| 행위: 신청 (x 는 법원에 대한 신청), 재정경제부장관 (x 는 재정경제부장관), 이의 (사람 x 가 부담금 y 에 대하여 가지는 이의)
     act := fun w (x, i, y, a) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«재정경제부장관» w auto8) ∧ Sym.«상대방» w e auto8)) ∧ (∃ auto9 : Entity, ((«이의/1» w auto9) ∧ Sym.«내용» w e auto9)))) }
 
@@ -1166,7 +1161,7 @@ def A11_3.N8 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 재정경제부장관 (x 는 재정경제부장관)
     subject := fun w (x, i, k, a) => («재정경제부장관» w x)
     --| 조건: 이의신청 (이의신청 사건)
-    cond := fun w (x, i, k, a) => ((«이의신청» w k) ∧ («신청인» w k i) ∧ («접수» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k ∧ («14일이내» w a))
+    cond := fun w (x, i, k, a) => ((«이의신청» w k) ∧ («신청인» w k i) ∧ («접수» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k ∧ (Quantity.denotes w a (.bound .le (.period { days := 14 }))))
     --| 행위: 통지 (x 는 통지 사건)
     act := fun w (x, i, k, a) => (∃ e c : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«내용» w e c ∧ Sym.«대상» w e k)) }
 
@@ -1311,7 +1306,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 신고대상 (사건 a 는 지급·수령 방법을 재정경제부장관에게 신고하는 것), 미리 (미리)
     act := fun w (x, e, a) => (∃ a : Entity, ((«신고대상» w a x) ∧ (Sym.timely "미리" "L001525.A8_2.P1" w a e)))
     --| 면제: 제18조신고 (x 는 제18조에 따라 신고를 하고 신고된 방법으로 지급·수령하는 자)
-    exempt := fun w (x, e, a) => («제18조신고» w x) }
+    exempt := fun w (x, e, a) => («□신고» (.ref "L001525.A18") w x) }
 
 --| 외국환거래법 · L001525.A17 · 규범 N1 (permission)
 --| 원문 '하게 할 수 있다'는 재정경제부장관의 신고 요구 권한이며, 신고 의무 자체는 수출입예정자에게 귀속된다. 신고 요구의 구체적 방식은 대통령령 위임

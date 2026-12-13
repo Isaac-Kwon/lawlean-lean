@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001504
 open Lawlean Lawlean.Sym
 
-opaque «90일이내» : World → Entity → Entity → Prop
 opaque «가축방역교육/1» : World → Entity → Prop
 opaque «가축방역위생관리업신고» : World → Entity → Prop
 opaque «가축이동» : World → Entity → Prop
@@ -145,17 +144,7 @@ opaque «전담의료기관» : World → Entity → Prop
 opaque «전담의료기관지정/1» : World → Entity → Prop
 opaque «점검/1» : World → Entity → Prop
 opaque «점검/3» : World → Entity → Entity → Entity → Prop
-opaque «제17조제1항각호해당자» : World → Entity → Prop
-opaque «제19조제1항제1호» : World → Entity → Prop
-opaque «제19조제2항» : World → Entity → Prop
-opaque «제19조제3항» : World → Entity → Prop
-opaque «제19조제4항» : World → Entity → Prop
-opaque «제19조제8항» : World → Entity → Prop
 opaque «제1종가축전염병발생빈도높음» : World → Entity → Prop
-opaque «제1항신고» : World → Entity → Prop
-opaque «제2항신고» : World → Entity → Prop
-opaque «제31조제1호지정검역물업무» : World → Entity → Prop
-opaque «제7항해당신고» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제공기록/1» : World → Entity → Prop
 opaque «제시/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -209,6 +198,14 @@ opaque «혈청검사/1» : World → Entity → Prop
 opaque «화물목록제출/1» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
 opaque «환수금징수대상» : World → Entity → Prop
+
+opaque «□각호해당자» : Quantity.Value → World → Entity → Prop
+opaque «□검역완료» : Quantity.Value → World → Entity → Prop
+opaque «□신고» : Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□지정검역물업무» : Quantity.Value → World → Entity → Prop
+opaque «□해당신고» : Quantity.Value → World → Entity → Prop
+opaque «보존기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «전염성질병발생» : World → Entity → Prop
 
@@ -690,8 +687,6 @@ def «수행범위».delegated : Delegated Unit :=
 
 opaque «수행» : World → Entity → Entity → Prop
 
-opaque «제7조제3항업무» : World → Entity → Prop
-
 opaque «가축전염병기동방역기구» : World → Entity → Prop
 
 opaque «소속» : World → Entity → Entity → Prop
@@ -921,8 +916,6 @@ opaque «출입기록작성» : World → Entity → Entity → Prop
 opaque «출입기록보존» : World → Entity → Entity → Prop
 
 opaque «시설» : World → Entity → Prop
-
-opaque «보존기간1년» : World → Entity → Prop
 
 opaque «출입확인» : World → Entity → Entity → Prop
 
@@ -1386,8 +1379,6 @@ opaque «검역관» : World → Entity → Prop
 
 opaque «검역받음» : World → Entity → Entity → Prop
 
-opaque «제3항검역완료» : World → Entity → Prop
-
 opaque «탁송업자» : World → Entity → Prop
 
 opaque «통보받음» : World → Entity → Entity → Prop
@@ -1752,8 +1743,6 @@ opaque «지시이후보고» : World → Entity → Prop
 opaque «동물검역기관장» : World → Entity → Prop
 
 opaque «수입검역조치» : World → Entity → Entity → Prop
-
-opaque «제44조준용» : World → Entity → Entity → Prop
 
 opaque «지방자치단체장불이행» : World → Entity → Entity → Prop
 
@@ -2523,7 +2512,7 @@ def A5_4.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 방역위생관리업자 (x 는 방역위생관리업자 (법인이면 그 대표자 포함)), 소독방제종사자 (x 는 방역위생관리업자에게 고용된 소독 및 방제업무 종사자)
     subject := fun w (x, c, e) => ((«방역위생관리업자» w x) ∨ («소독방제종사자» w x))
     --| 조건: 교육 (x 가 교육 행위를 함), 연1회이상 (연 1회 이상 이수 기준)
-    cond := fun w (x, c, e) => ((«교육» w c) ∧ (OT.evaluative "연 1회 이상" "L001504.A5_4.P2" w c))
+    cond := fun w (x, c, e) => ((«교육» w c) ∧ (Quantity.denotes w c (.bound .ge (.freq 1 { years := 1 }))))
     --| 행위: 교육이수 (사건 e: 개체 x 가 교육 c 를 이수함)
     act := fun w (x, c, e) => (∃ e : Entity, ((«교육이수» w e x) ∧ Sym.«대상» w e c)) }
 
@@ -2889,7 +2878,7 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 주체: 가축방역사 (x 는 가축방역사)
     subject := fun w (x, y) => («가축방역사» w x)
     --| 조건: 지도감독 (y 가 x 를 지도ㆍ감독한다), 가축방역관 (x 는 가축방역관), 제7조제3항업무 (x 는 제7조제3항이 정하는 가축방역관의 검사ㆍ질문ㆍ시료채취 업무), 수행범위
-    cond := fun w (x, y) => (∃ z : Entity, ((«지도감독» w z x) ∧ («가축방역관» w z) ∧ («제7조제3항업무» w y) ∧ («수행범위» w y x)))
+    cond := fun w (x, y) => (∃ z : Entity, ((«지도감독» w z x) ∧ («가축방역관» w z) ∧ («□업무» (.ref "L001504.A7.P3") w y) ∧ («수행범위» w y x)))
     --| 행위: 수행 (x 가 업무 y 를 수행한다)
     act := fun w (x, y) => («수행» w x y) }
 
@@ -3150,7 +3139,7 @@ def A14.N3 : NormB (Entity × Entity) :=
     --| 주체: 국립가축방역기관장 (x 는 국립가축방역기관장)
     subject := fun w (k, c) => («국립가축방역기관장» w k)
     --| 조건: 신고받음 (행정기관장 x 가 사건 y 의 신고를 받음)
-    cond := fun w (k, c) => ((«신고수리대상» w c) ∧ («신고받음» w k c) ∧ ((«제1항신고» w c) ∨ («제2항신고» w c)))
+    cond := fun w (k, c) => ((«신고수리대상» w c) ∧ («신고받음» w k c) ∧ ((«□신고» (.ref "L001504.A14.P1") w c) ∨ («□신고» (.ref "L001504.A14.P2") w c)))
     --| 행위: 신고수리 (e 는 신고 k 를 수리하는 행위), 이법적합 (신고 내용 c 가 이 법에 적합함)
     act := fun w (k, c) => (∃ e : Entity, ((«검토» w e) ∧ Sym.«행위자» w e k ∧ Sym.«대상» w e c ∧ (∃ e2 : Entity, ((«신고수리/1» w e2) ∧ Sym.«행위자» w e2 k ∧ Sym.«대상» w e2 c ∧ («이법적합/1» w c))))) }
 
@@ -3183,7 +3172,7 @@ def A14.N8 : NormB (Entity × Entity) :=
     --| 주체: 질병관리청장 (x 는 질병관리청장)
     subject := fun w (c, k) => («질병관리청장» w k)
     --| 조건: -
-    cond := fun w (c, k) => ((«감염병신고수령» w k c) ∧ («제7항해당신고» w c))
+    cond := fun w (c, k) => ((«감염병신고수령» w k c) ∧ («□해당신고» (.ref "L001504.A14.P7") w c))
     --| 행위: 통보 (x 가 y 에게 사건 z 를 통보함), 국립가축방역기관장 (x 는 국립가축방역기관장), 지체없이 (사건 a 에서 사건 e 까지 지체 없이)
     act := fun w (c, k) => (∃ a : Entity, (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e k ∧ (∃ auto25 : Entity, ((«국립가축방역기관장» w auto25) ∧ Sym.«상대방» w e auto25)) ∧ Sym.«내용» w e c ∧ (Sym.timely "지체 없이" "L001504.A11.P1" w a e)))) }
 
@@ -3301,7 +3290,7 @@ def A17_2.N1 : NormB (Entity × Entity) :=
   { src := "L001504.A17_2.P1"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, i) => («제17조제1항각호해당자» w x)
+    subject := fun w (x, i) => («□각호해당자» (.ref "L001504.A17.P1") w x)
     --| 조건: 시설 (x 는 가축을 출입하는 해당 시설), 출입기록 (x 는 해당 시설 출입 및 차량에 대한 출입기록), 출입 (사건 e 는 공무원 y 가 대상 x 에 출입하는 행위)
     cond := fun w (x, i) => (∃ s : Entity, ((«시설» w s) ∧ («출입기록» w i) ∧ («출입» w x s)))
     --| 행위: 출입기록작성 (x 가 출입기록 i 를 작성하도록 함)
@@ -3313,11 +3302,11 @@ def A17_2.N2 : NormB (Entity × Entity) :=
   { src := "L001504.A17_2.P1"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, i) => («제17조제1항각호해당자» w x)
+    subject := fun w (x, i) => («□각호해당자» (.ref "L001504.A17.P1") w x)
     --| 조건: 출입기록 (x 는 해당 시설 출입 및 차량에 대한 출입기록), 출입기록작성 (x 가 출입기록 i 를 작성하도록 함)
     cond := fun w (x, i) => ((«출입기록» w i) ∧ («출입기록작성» w x i))
     --| 행위: 출입기록보존 (x 가 출입기록 i 를 보존함), 보존기간1년 (출입기록 i 의 보존기간은 기록한 날부터 1년)
-    act := fun w (x, i) => ((«출입기록보존» w x i) ∧ («보존기간1년» w i)) }
+    act := fun w (x, i) => ((«출입기록보존» w x i) ∧ («보존기간□» (.period { years := 1 }) w i)) }
 
 --| 가축전염병 예방법 · L001504.A17_2.P2 · 규범 N3 (power)
 --| 확인하게 할 수 있다는 권한
@@ -3792,7 +3781,7 @@ def A28_2.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용 (규범 r 을 대상 개체 c 에 대하여 필요한 읽기 변경을 두고 적용)
-    act := fun w x => (∃ r : Entity, ((∃ auto30 : Entity, ((«제19조제1항제1호» w auto30) ∧ («준용» w r x auto30))) ∧ (∃ r : Entity, ((∃ auto31 : Entity, ((«제19조제2항» w auto31) ∧ («준용» w r x auto31))) ∧ (∃ r : Entity, ((∃ auto32 : Entity, ((«제19조제3항» w auto32) ∧ («준용» w r x auto32))) ∧ (∃ r : Entity, ((∃ auto33 : Entity, ((«제19조제4항» w auto33) ∧ («준용» w r x auto33))) ∧ (∃ r : Entity, (∃ auto34 : Entity, ((«제19조제8항» w auto34) ∧ («준용» w r x auto34)))))))))))) }
+    act := fun w x => (∃ r : Entity, ((∃ auto30 : Entity, ((Quantity.denotes w auto30 (.ref "L001504.A19.P1.I1")) ∧ («준용» w r x auto30))) ∧ (∃ r : Entity, ((∃ auto31 : Entity, ((Quantity.denotes w auto31 (.ref "L001504.A19.P2")) ∧ («준용» w r x auto31))) ∧ (∃ r : Entity, ((∃ auto32 : Entity, ((Quantity.denotes w auto32 (.ref "L001504.A19.P3")) ∧ («준용» w r x auto32))) ∧ (∃ r : Entity, ((∃ auto33 : Entity, ((Quantity.denotes w auto33 (.ref "L001504.A19.P4")) ∧ («준용» w r x auto33))) ∧ (∃ r : Entity, (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.ref "L001504.A19.P8")) ∧ («준용» w r x auto34)))))))))))) }
 
 --| 가축전염병 예방법 · L001504.A29.P1 · 규범 N1 (obligation)
 --| 신고하게 하는 상대(가축의 소유자등 등)는 원문에 명시되지 않아 생략
@@ -3907,7 +3896,7 @@ def A30_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 동물검역사 (x 는 동물검역사(검역사))
     subject := fun w (x, y, c) => («동물검역사» w x)
     --| 조건: 검역관 (x 는 검역관), 지도감독 (y 가 x 를 지도ㆍ감독한다), 동물검역업무 (x 는 제5조·제30조·제33조·제36조·제38조~제41조·제44조·제45조·제52조의4제2항에 따른 동물검역 업무)
-    cond := fun w (x, y, c) => (∃ v : Entity, ((«검역관» w v) ∧ («지도감독» w v x) ∧ («동물검역업무» w c) ∧ ¬ («제31조제1호지정검역물업무» w c)))
+    cond := fun w (x, y, c) => (∃ v : Entity, ((«검역관» w v) ∧ («지도감독» w v x) ∧ («동물검역업무» w c) ∧ ¬ («□지정검역물업무» (.ref "L001504.A31.I1") w c)))
     --| 행위: 동물검역업무범위수행 (사건 e 는 검역사 x 가 검역관 y 의 지도·감독 아래 동물검역 업무 c 를 농림축산식품부령 범위에서 수행하는 행위)
     act := fun w (x, y, c) => (∃ e : Entity, («동물검역업무범위수행» w e x c)) }
 
@@ -4289,11 +4278,11 @@ def A39.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지정검역물 (x 는 지정검역물), 수입 (x 가 물건 i 를 수입하는 행위), 우편물또는탁송품 (x 는 우편물 또는 탁송품)
     subject := fun w (x, i, v) => ((«지정검역물» w i) ∧ («수입» w x i) ∧ («우편물또는탁송품» w i))
     --| 조건: 지정검역물 (x 는 지정검역물), 수령 (x 가 y 를 받음), 제3항검역완료 (y 가 제3항에 따라 검역을 받은 상태)
-    cond := fun w (x, i, v) => ((«지정검역물» w i) ∧ («수령» w x i) ∧ ¬ («제3항검역완료» w i))
+    cond := fun w (x, i, v) => ((«지정검역물» w i) ∧ («수령» w x i) ∧ ¬ («□검역완료» (.ref "L001504.A39.P3") w i))
     --| 행위: 검역받음 (x 가 y 에 대한 검역을 받음), 농림축산식품부령 (x 는 농림축산식품부령)
     act := fun w (x, i, v) => ((«검역받음» w x i) ∧ (∃ d : Entity, («농림축산식품부령» w d)))
     --| 면제: 제3항검역완료 (y 가 제3항에 따라 검역을 받은 상태)
-    exempt := fun w (x, i, v) => («제3항검역완료» w i) }
+    exempt := fun w (x, i, v) => («□검역완료» (.ref "L001504.A39.P3") w i) }
 
 --| 가축전염병 예방법 · L001504.A39.P2 · 규범 N3 (obligation)
 --| 우체국장 또는 탁송업자 주체; 동물검역기관의 장을 상대방 y 로 취급
@@ -4756,7 +4745,7 @@ def A49_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, p, k, a) => («국가또는지방자치단체» w x)
     --| 조건: 심리지원대상 (x 는 제1항 각 호의 사람(살처분 이행자 등)), 심리검사동의자 (x 는 심리검사에 동의한 자), 살처분등, 시행 (e 는 개발계획 x 를 시행하는 사건)
-    cond := fun w (x, p, k, a) => (∃ e : Entity, ((«심리지원대상» w p) ∧ («심리검사동의자» w p) ∧ («살처분등» w k) ∧ («시행» w a k) ∧ («90일이내» w a e)))
+    cond := fun w (x, p, k, a) => (∃ e : Entity, ((«심리지원대상» w p) ∧ («심리검사동의자» w p) ∧ («살처분등» w k) ∧ («시행» w a k) ∧ (Quantity.span .le ({ days := 90 }) w a e)))
     --| 행위: 심리검사실시 (사건 e 로 대상 y 에게 살처분등 후 심리검사를 실시)
     act := fun w (x, p, k, a) => (∃ e : Entity, ((«심리검사실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p)) }
 
@@ -5339,7 +5328,8 @@ def A56.I1 : SanctionB :=
     --| 부과 요건: 명령위반 (x 는 제20조제1항·제2항(제28조 준용 포함)에 따른 명령을 위반한 자)
     trigger := fun w x => («명령위반» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 가축전염병 예방법 · L001504.A56.I2 · 징역 (필수, 법원)
 def A56.I2 : SanctionB :=
@@ -5349,7 +5339,8 @@ def A56.I2 : SanctionB :=
     --| 부과 요건: 의무위반 (x 는 제32조제1항·제33조제1항·제5항·제34조제1항 본문·제37조 본문을 위반한 자)
     trigger := fun w x => («의무위반» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 가축전염병 예방법 · L001504.A56.I3 · 징역 (필수, 법원)
 def A56.I3 : SanctionB :=
@@ -5359,7 +5350,8 @@ def A56.I3 : SanctionB :=
     --| 부과 요건: 검역불이행 (x 는 제36조제1항 본문에 따른 검역을 받지 아니하였거나 검역과 관련하여 부정행위를 한 자)
     trigger := fun w x => («검역불이행» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 가축전염병 예방법 · L001504.A56.I4 · 징역 (필수, 법원)
 def A56.I4 : SanctionB :=
@@ -5369,7 +5361,8 @@ def A56.I4 : SanctionB :=
     --| 부과 요건: 불합격하역반송위반 (x 는 제38조제3항 위반으로 불합격한 지정검역물을 하역하거나 반송 등의 명령을 위반한 자)
     trigger := fun w x => («불합격하역반송위반» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 가축전염병 예방법 · L001504 · 간주 «취소된 신고»
 def A5_3.P3 : Deeming :=

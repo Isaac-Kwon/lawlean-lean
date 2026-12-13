@@ -1,0 +1,63 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제9조관련문화정책",
+   "owner": "A8.N7",
+   "src": "L011953.A8.P3.I5",
+   "status": "typed",
+   "stem": "□관련문화정책",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011953.A9"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "timely",
+   "name": "연도6월30일까지",
+   "owner": "A9_2.N6",
+   "src": "L011953.A9_2.P4",
+   "status": "typed",
+   "stem": "연도□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 30,
+      "month": 6,
+      "t": "day"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항행사외",
+   "owner": "A12.N3",
+   "src": "L011953.A12.P2",
+   "status": "typed",
+   "stem": "□행사외",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011953.A12.P1"
+    }
+   ]
+  }
+ ]
+}

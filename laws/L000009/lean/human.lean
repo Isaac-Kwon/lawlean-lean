@@ -182,8 +182,6 @@ opaque «구조조정시행» : World → Entity → Entity → Prop
 
 opaque «시행내용» : World → Entity → Entity → Prop
 
-opaque «연1회» : World → Entity → Prop
-
 opaque «정부보고» : World → Entity → Entity → Entity → Prop
 
 --| 세계무역기구협정의 이행에 관한 특별법 · L000009.A2 · 정의 «협정»
@@ -382,7 +380,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, k, e) => («정부» w x)
     --| 조건: 시행내용 (x 는 사업 시행 내용이다 (협정 발효 후 시행된 사업의 내용)), 연1회 (사건 e 가 연 1회 주기로 이루어진다)
-    cond := fun w (x, k, e) => ((«협정발효후» w k) ∧ («시행내용/1» w k) ∧ («연1회» w e))
+    cond := fun w (x, k, e) => ((«협정발효후» w k) ∧ («시행내용/1» w k) ∧ (Quantity.denotes w e (.freq 1 { years := 1 })))
     --| 행위: 정부보고 (사건 e 는 정부가 국회에 보고한 것이다 (x 정부 아닌 행위자의 주체는 행위자 역할로)), 국회 (x 는 국회)
     act := fun w (x, k, e) => (∃ e c : Entity, ((«정부보고» w e x c) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«국회» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ Sym.«내용» w e k)) }
 

@@ -15,7 +15,6 @@ opaque «고충제시/3» : World → Entity → Entity → Entity → Prop
 opaque «공무원행위» : World → Entity → Prop
 opaque «교체기간부여/3» : World → Entity → Entity → Entity → Prop
 opaque «근로계약» : World → Entity → Prop
-opaque «근로기준법제15조부터제36조까지등» : World → Entity → Prop
 opaque «근로자파견/1» : World → Entity → Prop
 opaque «근로자파견계약당사자» : World → Entity → Prop
 opaque «근로자파견계약체결/1» : World → Entity → Prop
@@ -65,11 +64,6 @@ opaque «적용» : World → Entity → Prop
 opaque «적용대상» : World → Entity → Entity → Prop
 opaque «정당한이유있음» : World → Entity → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
-opaque «제1항에따른계약체결» : World → Entity → Prop
-opaque «제26조제1항» : World → Entity → Prop
-opaque «제6조위반/2» : World → Entity → Entity → Prop
-opaque «제6조의2제1항» : World → Entity → Prop
-opaque «제7조허가신청» : World → Entity → Prop
 opaque «제거삭제» : World → Entity → Prop
 opaque «제공받음/3» : World → Entity → Entity → Entity → Prop
 opaque «제출» : World → Entity → Prop
@@ -96,6 +90,16 @@ opaque «허가/1» : World → Entity → Prop
 opaque «허가받은자» : World → Entity → Prop
 opaque «허가신청/1» : World → Entity → Prop
 opaque «허가취소/2» : World → Entity → Entity → Prop
+
+opaque «□계약» : Quantity.Value → World → Entity → Prop
+opaque «□부터□까지등» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□에따른계약체결» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□준수필요» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□허가신청» : Quantity.Value → World → Entity → Prop
+opaque «상시□사용» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
 
 opaque «조건» : World → Entity → Entity → Prop
 
@@ -167,13 +171,9 @@ opaque «근로자파견역무» : World → Entity → Prop
 
 opaque «제공받음» : World → Entity → Entity → Prop
 
-opaque «제1항위반» : World → Entity → Entity → Prop
-
 opaque «근로자파견대상업무» : World → Entity → Prop
 
 opaque «근로자파견사업허용» : World → Entity → Entity → Prop
-
-opaque «제5조제3항위반» : World → Entity → Entity → Prop
 
 opaque «계속적사용» : World → Entity → Entity → Prop
 
@@ -272,10 +272,6 @@ opaque «허가취소» : World → Entity → Prop
 opaque «영업정지» : World → Entity → Prop
 
 opaque «허가부정취득» : World → Entity → Entity → Prop
-
-opaque «제5조5항위반» : World → Entity → Prop
-
-opaque «제6조위반» : World → Entity → Prop
 
 opaque «허가없이중요사항변경» : World → Entity → Entity → Prop
 
@@ -417,8 +413,6 @@ opaque «정보제공» : World → Entity → Entity → Entity → Prop
 
 opaque «정보» : World → Entity → Prop
 
-opaque «제21조준수필요» : World → Entity → Entity → Prop
-
 opaque «정보범위방법정함» : World → Entity → Prop
 def «정보범위방법정함».delegated : Delegated Unit :=
   { src := "L000122.A20.P2", instrument := "대통령령", what := "제공하여야 하는 정보의 범위와 제공방법 등에 관한 사항" }
@@ -432,8 +426,6 @@ opaque «시정신청» : World → Entity → Entity → Prop
 opaque «노동위원회» : World → Entity → Prop
 
 opaque «준용절차» : World → Entity → Prop
-
-opaque «상시4명이하사용» : World → Entity → Prop
 
 opaque «당사자» : World → Entity → Entity → Prop
 
@@ -548,8 +540,6 @@ opaque «파견사업관리대장» : World → Entity → Prop
 opaque «보존» : World → Entity → Entity → Prop
 
 opaque «위반되지않음» : World → Entity → Entity → Prop
-
-opaque «제20조계약» : World → Entity → Prop
 
 opaque «고충제시» : World → Entity → Entity → Prop
 
@@ -703,15 +693,11 @@ opaque «연대책임위반» : World → Entity → Prop
 
 opaque «위반» : World → Entity → Entity → Prop
 
-opaque «징역2년이하» : World → Entity → Prop
-
 opaque «벌금천만원이하» : World → Entity → Prop
 
 opaque «영업정지명령위반» : World → Entity → Entity → Prop
 
 opaque «근로자파견사업계속» : World → Entity → Entity → Prop
-
-opaque «제16조위반자» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -917,7 +903,7 @@ def A5.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, y) => («누구든지» w x)
     --| 조건: 제1항위반 (x 가 사건 e 에서 제1항부터 제4항을 위반함)
-    cond := fun w (x, e, y) => (∃ e0 : Entity, («제1항위반» w e0 x))
+    cond := fun w (x, e, y) => (∃ e0 : Entity, («□위반» (.ref "L000122.A5.P1") w e0 x))
     --| 행위: 제공받음 (사건 e 에서 x 가 y 로부터 역무를 제공받음), 근로자파견역무 (x 는 근로자파견의 역무(役務)이다)
     act := fun w (x, e, y) => (¬ («제공받음/3» w e x y) ∧ («근로자파견역무» w y)) }
 
@@ -929,7 +915,7 @@ def A6_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 사용사업주 (x 는 근로자파견계약에 따라 파견근로자를 사용하는 자)
     subject := fun w (x, i) => («사용사업주» w x)
     --| 조건: 파견근로자 (x 는 파견사업주가 고용한 근로자로서 근로자파견의 대상이 되는 사람), 사용 (x 가 계약 c 에 따라 파견근로자를 사용함), 근로자파견대상업무 (x 는 제5조제1항의 근로자파견 대상 업무), 근로자파견사업허용 (x 가 업무 y 에 대해 제5조제2항에 따라 근로자파견사업을 한 경우), 제5조제3항위반 (x 가 제5조제3항의 금지 업무 y 에 파견근로자를 사용함), 계속적사용 (x 가 y 를 2년 초과하여 계속적으로 사용함), 제6조위반 (x 가 제6조제1항·제2항·제4항을 위반하여 근로자파견사업을 함), 역무제공받음 (x 가 제7조제3항을 위반하여 근로자파견 역무 y 를 제공받음)
-    cond := fun w (x, i) => ((«파견근로자» w i) ∧ («사용» w x i) ∧ ((¬ («근로자파견대상업무» w i) ∧ ¬ («근로자파견사업허용» w x i)) ∨ («제5조제3항위반» w x i) ∨ («계속적사용» w x i) ∨ («제6조위반/2» w x i) ∨ («역무제공받음» w x i)))
+    cond := fun w (x, i) => ((«파견근로자» w i) ∧ («사용» w x i) ∧ ((¬ («근로자파견대상업무» w i) ∧ ¬ («근로자파견사업허용» w x i)) ∨ («□위반» (.ref "L000122.A5.P3") w x i) ∨ («계속적사용» w x i) ∨ («□위반» (.ref "L000122.A6") w x i) ∨ («역무제공받음» w x i)))
     --| 행위: 직접고용 (x 가 파견근로자 y 를 직접 고용함)
     act := fun w (x, i) => («직접고용» w x i)
     --| 면제: 반대의사표시 (파견근로자 x 가 제1항 적용에 명시적으로 반대의사를 표시함 (y 는 사건)), 정당한이유
@@ -1027,7 +1013,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관)
     subject := fun w (x, s) => («고용노동부장관» w x)
     --| 조건: 허가신청 (c 는 개체 x 가 한 허가 신청(사건))
-    cond := fun w (x, s) => ((«허가신청» w s x) ∧ («제7조허가신청» w s))
+    cond := fun w (x, s) => ((«허가신청» w s x) ∧ («□허가신청» (.ref "L000122.A7") w s))
     --| 행위: 근로자파견허가 (x 는 근로자파견사업 허가 사건)
     act := fun w (x, s) => (∃ a : Entity, ((«근로자파견허가» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a s))
     --| 면제: 자산시설구비 (사업을 적정하게 수행할 수 있는 자산 및 시설 등), 소수사용사업주대상 (사업 x 가 특정한 소수의 사용사업주를 대상으로 근로자파견을 하는 것)
@@ -1100,7 +1086,7 @@ def A12.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관)
     subject := fun w (x, i, k) => («고용노동부장관» w x)
     --| 조건: 파견사업주 (x 는 파견사업주), 위반행위 (a 는 제42조·제43조·제43조의2·제44조의 위반행위 중 사건 k 에 해당하는 행위), 허가부정취득 (x 가 허가 i 를 거짓이나 부정한 방법으로 받음), 결격사유해당 (x 는 제8조제1호부터 제5호까지의 결격사유에 해당), 제5조5항위반 (x 가 제5조제5항을 위반하여 근로자파견사업을 함), 제6조위반 (x 가 제6조제1항·제2항·제4항을 위반하여 근로자파견사업을 함), 허가없이중요사항변경 (x 가 허가 i 의 중요사항을 허가 없이 변경함), 변경신고안함 (x 가 제7조제2항 변경신고 없이 신고사항을 변경함), 허가기준미달 (x 가 제9조 허가기준에 미달하게 됨), 폐지신고안함 (x 가 제11조제1항 폐지신고를 하지 않음), 처분통지안함 (x 가 영업정지 처분 내용을 사용사업주에게 통지하지 않음), 겸업 (x 가 제14조 겸업금지 사업을 함), 명의대여위반 (x 가 제15조를 위반하여 명의를 대여함), 파견위반 (x 가 제16조제1항을 위반하여 근로자를 파견함), 준수사항위반 (x 가 제17조 준수사항을 위반함), 보고위반 (x 가 제18조 보고를 하지 않거나 거짓으로 보고함), 계약서면미체결 (x 가 제20조제1항 근로자파견계약을 서면으로 체결하지 않음), 동의없이파견 (x 가 근로자 y 의 동의를 받지 않고 근로자파견을 함), 고용제한계약체결 (x 가 제25조 고용제한 계약을 체결함), 사항통지안함 (x 가 파견근로자에게 제26조제1항 사항을 알리지 않음), 관리책임자선임위반 (x 가 파견사업관리책임자를 선임하지 않거나 결격자를 선임함), 관리대장위반 (x 가 파견사업관리대장을 작성·보존하지 않음), 건강진단결과미송부 (x 가 건강진단 결과를 사용사업주에게 지체 없이 보내지 않음), 개선명령불이행 (x 가 제37조 개선명령을 이행하지 않음), 보고검사거부 (x 가 보고명령을 위반하거나 출입·검사·질문을 거부·방해·기피함)
-    cond := fun w (x, i, k) => (∃ b : Entity, ((«파견사업주» w b) ∧ («위반행위» w b k) ∧ Sym.«대상» w k i ∧ ((«허가부정취득» w b i) ∨ (OT.evaluative "제8조제1호부터 제5호까지에 따른 결격사유에 해당" "L000122.A8.I1" w b) ∨ («제5조5항위반» w b) ∨ («제6조위반» w b) ∨ («허가없이중요사항변경» w b i) ∨ («변경신고안함» w b) ∨ («허가기준미달» w b) ∨ («폐지신고안함» w b) ∨ («처분통지안함» w b) ∨ («겸업» w b) ∨ («명의대여위반» w b) ∨ («파견위반» w b) ∨ («준수사항위반» w b) ∨ («보고위반» w b) ∨ («계약서면미체결» w b) ∨ («동의없이파견» w b k) ∨ («고용제한계약체결» w b) ∨ («사항통지안함» w b) ∨ («관리책임자선임위반» w b) ∨ («관리대장위반» w b) ∨ («건강진단결과미송부» w b) ∨ («개선명령불이행» w b) ∨ («보고검사거부» w b))))
+    cond := fun w (x, i, k) => (∃ b : Entity, ((«파견사업주» w b) ∧ («위반행위» w b k) ∧ Sym.«대상» w k i ∧ ((«허가부정취득» w b i) ∨ (OT.evaluative "제8조제1호부터 제5호까지에 따른 결격사유에 해당" "L000122.A8.I1" w b) ∨ («□위반/1.1» (.ref "L000122.A5.P5") w b) ∨ («□위반/1.1» (.ref "L000122.A6") w b) ∨ («허가없이중요사항변경» w b i) ∨ («변경신고안함» w b) ∨ («허가기준미달» w b) ∨ («폐지신고안함» w b) ∨ («처분통지안함» w b) ∨ («겸업» w b) ∨ («명의대여위반» w b) ∨ («파견위반» w b) ∨ («준수사항위반» w b) ∨ («보고위반» w b) ∨ («계약서면미체결» w b) ∨ («동의없이파견» w b k) ∨ («고용제한계약체결» w b) ∨ («사항통지안함» w b) ∨ («관리책임자선임위반» w b) ∨ («관리대장위반» w b) ∨ («건강진단결과미송부» w b) ∨ («개선명령불이행» w b) ∨ («보고검사거부» w b))))
     --| 행위: 허가취소 (x 는 근로자파견사업 허가의 취소 처분), 영업정지 (x 는 6개월 이내 기간의 영업정지 처분)
     act := fun w (x, i, k) => (∃ e : Entity, ((«허가취소/2» w e i) ∨ («영업정지/2» w e i)))
     --| 면제: -
@@ -1319,7 +1305,7 @@ def A20.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 사용사업주 (x 는 근로자파견계약에 따라 파견근로자를 사용하는 자)
     subject := fun w (x, y, c, k) => («사용사업주» w x)
     --| 조건: 제21조준수필요 (정보 c 는 파견사업주가 제21조제1항을 준수하도록 하기 위해 필요함)
-    cond := fun w (x, y, c, k) => ((«근로자파견계약체결중» w x k) ∧ («제1항에따른계약체결» w k) ∧ («제21조준수필요» w c y))
+    cond := fun w (x, y, c, k) => ((«근로자파견계약체결중» w x k) ∧ («□에따른계약체결» (.ref "L000122.A20.P1") w k) ∧ («□준수필요» (.ref "L000122.A21") w c y))
     --| 행위: 정보제공 (e 는 x 가 y 에게 정보 c 를 제공하는 사건), 정보 (x 는 파견사업주의 제21조제1항 준수에 필요한 정보)
     act := fun w (x, y, c, k) => (∃ e : Entity, ((«정보제공/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («정보» w c))) }
 
@@ -1355,7 +1341,7 @@ def A21.N4 : NormB (Entity) :=
     --| 주체: 사용사업주 (x 는 근로자파견계약에 따라 파견근로자를 사용하는 자)
     subject := fun w x => («사용사업주» w x)
     --| 조건: 상시4명이하사용 (x 가 상시 4명 이하의 근로자를 사용하는 사용사업주)
-    cond := fun w x => («상시4명이하사용» w x)
+    cond := fun w x => («상시□사용» (.bound .le (.count 4 "명")) w x)
     --| 행위: -
     act := fun w x => ¬ («적용» w x) }
 
@@ -1594,7 +1580,7 @@ def A30.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사용사업주 (x 는 근로자파견계약에 따라 파견근로자를 사용하는 자)
     subject := fun w (x, c, m) => («사용사업주» w x)
     --| 조건: 제20조계약 (x 는 제20조가 정하는 근로자파견계약 (고용노동부령 요건을 갖춘 서면 계약)), 사용사업주 (x 는 근로자파견계약에 따라 파견근로자를 사용하는 자), 계약당사자 (x 는 계약 k 의 당사자)
-    cond := fun w (x, c, m) => ((«제20조계약» w c) ∧ («사용사업주» w x) ∧ («계약당사자» w x c))
+    cond := fun w (x, c, m) => ((«□계약» (.ref "L000122.A20") w c) ∧ («사용사업주» w x) ∧ («계약당사자» w x c))
     --| 행위: 필요한조치 (사용사업주 x 가 계약 위반을 막기 위해 마련한 조치 i), 위반되지않음 (행위 a 가 계약 c 에 위반되지 않는다는 상태 (c 는 근로자파견계약))
     act := fun w (x, c, m) => (∃ m : Entity, ((Sym.evaluative2 "필요한 조치" "L000122.A30" w x m) ∧ («위반되지않음» w m c))) }
 
@@ -1658,7 +1644,7 @@ def A34.N1 : NormB (Entity × Entity) :=
     --| 행위: 파견근로자 (x 는 파견사업주가 고용한 근로자로서 근로자파견의 대상이 되는 사람), 근로기준법적용 (x 에 대하여 근로기준법 해당 규정을 적용함 (y 는 적용 상의 자격: 사용자로 봄))
     act := fun w (x, y) => (∀ z : Entity, ((«파견근로자» w z) → ((«근로기준법적용» w z x) ∧ («근로기준법적용» w z y))))
     --| 면제: -
-    exempt := fun w (x, y) => (∃ w' : Entity, ((«근로기준법제15조부터제36조까지등» w w') ∧ («적용대상» w w' x))) }
+    exempt := fun w (x, y) => (∃ w' : Entity, ((«□부터□까지등» (.ref "L001872.A15") (.ref "L001872.A36") w w') ∧ («적용대상» w w' x))) }
 
 --| 파견근로자 보호 등에 관한 법률 · L000122.A34.P2 · 규범 N2 (declaration)
 def A34.N2 : NormB (Entity) :=
@@ -1854,8 +1840,9 @@ def A43_2 : SanctionB :=
     subject := fun w x => (∃ b : Entity, ((«사람» w b) ∧ Sym.«행위자» w b x))
     --| 부과 요건: 위반 (x 가 규범 m 을 위반함)
     trigger := fun w x => (∃ m : Entity, («위반» w x m))
-    capOk := fun w x m => ((«징역2년이하» w x) → m ≤ 0) ∧ ((«벌금천만원이하» w x) → m ≤ 10000000)
-    violates := [] }
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 2 })) w x) → m ≤ 0) ∧ ((«벌금천만원이하» w x) → m ≤ 10000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 파견근로자 보호 등에 관한 법률 · L000122.A44 · 형벌 (필수, 법원)
 def A44 : SanctionB :=
@@ -1883,7 +1870,7 @@ def A46.P2 : SanctionB :=
     --| 주체: -
     subject := fun w x => («자» w x)
     --| 부과 요건: 위반 (x 가 규범 m 을 위반함)
-    trigger := fun w x => (∃ auto20 : Entity, ((«제6조의2제1항» w auto20) ∧ («위반» w x auto20)))
+    trigger := fun w x => (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.ref "L000122.A6_2.P1")) ∧ («위반» w x auto20)))
     capOk := fun w x m => (True → m ≤ 30000000)
     violates := [] }
 
@@ -1893,7 +1880,7 @@ def A46.P3 : SanctionB :=
     --| 주체: 파견사업주 (x 는 파견사업주)
     subject := fun w x => («파견사업주» w x)
     --| 부과 요건: 위반 (x 가 규범 m 을 위반함)
-    trigger := fun w x => (∃ auto21 : Entity, ((«제26조제1항» w auto21) ∧ («위반» w x auto21)))
+    trigger := fun w x => (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.ref "L000122.A26.P1")) ∧ («위반» w x auto21)))
     capOk := fun w x m => (True → m ≤ 10000000)
     violates := [] }
 

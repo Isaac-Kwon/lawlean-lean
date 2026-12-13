@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001219
 open Lawlean Lawlean.Sym
 
-opaque «2주» : World → Entity → Prop
 opaque «각하/3» : World → Entity → Entity → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
 opaque «개정/1» : World → Entity → Prop
@@ -31,7 +30,6 @@ opaque «신문/1» : World → Entity → Prop
 opaque «이법» : World → Entity → Prop
 opaque «이행권고결정기재/3» : World → Entity → Entity → Entity → Prop
 opaque «임의출석/1» : World → Entity → Prop
-opaque «제3항결정» : World → Entity → Prop
 opaque «즉시항고가능/1» : World → Entity → Prop
 opaque «증거신청요구/1» : World → Entity → Prop
 opaque «청구취지대로이행» : World → Entity → Prop
@@ -42,6 +40,10 @@ opaque «피고/1» : World → Entity → Prop
 opaque «필요조치/1» : World → Entity → Prop
 opaque «한차례심리/1» : World → Entity → Prop
 opaque «형/2» : World → Entity → Entity → Prop
+
+opaque «□결정» : Quantity.Value → World → Entity → Prop
+opaque «□본문적용» : Quantity.Value → World → Entity → Prop
+opaque «□제한» : Quantity.Value → World → Entity → Prop
 
 opaque «사건» : World → Entity → Prop
 
@@ -262,8 +264,6 @@ opaque «사유기재» : World → Entity → Entity → Prop
 
 opaque «이의주장» : World → Entity → Entity → Prop
 
-opaque «민사집행법제44조제2항제한» : World → Entity → Prop
-
 opaque «당사자» : World → Entity → Entity → Prop
 
 opaque «소송» : World → Entity → Prop
@@ -369,8 +369,6 @@ opaque «변론방식규정» : World → Entity → Prop
 opaque «준수» : World → Entity → Entity → Prop
 
 opaque «화해인낙포기취하자백» : World → Entity → Prop
-
-opaque «제11조1항본문적용» : World → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
 
@@ -675,7 +673,7 @@ def A5_6.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이의신청 (x 는 이행권고결정에 대한 이의신청), 사유 (c 는 사건 k 에 관한 기간 도과의 부득이한 사유), 사유없어짐 (사건 a 시점에 사유 k 가 소멸함)
     cond := fun w (x, e, a) => (∃ c y : Entity, ((«이의신청» w y) ∧ («사유» w c y) ∧ («사유없어짐» w a c) ∧ («기간도과» w c)))
     --| 행위: 추후보완 (사건 e: 피고 x 가 이의신청 y 를 추후보완함)
-    act := fun w (x, e, a) => (∃ y : Entity, (∃ e : Entity, ((«추후보완/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto3 : Entity, ((«2주» w auto3) ∧ («기한내» w e a auto3))))))
+    act := fun w (x, e, a) => (∃ y : Entity, (∃ e : Entity, ((«추후보완/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { weeks := 2 })) ∧ («기한내» w e a auto3))))))
     --| 면제: 외국체류 (x 가 사건 a 시점에 외국에 있음)
     exempt := fun w (x, e, a) => ((«외국체류» w x a) ∧ True)
     --| 대체 이행: -
@@ -710,7 +708,7 @@ def A5_6.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, e, d) => («당사자/1» w x)
     --| 조건: 결정 (x 는 결정)
-    cond := fun w (x, e, d) => ((«결정» w d) ∧ («제3항결정» w d))
+    cond := fun w (x, e, d) => ((«결정» w d) ∧ («□결정» (.ref "L001219.A5_6.P3") w d))
     --| 행위: 즉시항고가능 (x 는 결정 k 에 대해 즉시항고를 할 수 있다)
     act := fun w (x, e, d) => (∃ e : Entity, ((«즉시항고가능/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d)) }
 
@@ -785,7 +783,7 @@ def A5_8.N3 : NormB (Entity × Entity) :=
     --| 조건: 이의주장 (x 가 청구에 관한 이의를 주장함 (사건 y 에서))
     cond := fun w (x, i) => («이의주장» w x i)
     --| 행위: 민사집행법제44조제2항제한 (x 는 민사집행법 제44조제2항에 따른 제한을 받는다)
-    act := fun w (x, i) => ¬ («민사집행법제44조제2항제한» w x) }
+    act := fun w (x, i) => ¬ («□제한» (.ref "L009290.A44.P2") w x) }
 
 --| 소액사건심판법 · L001219.A7.P1 · 규범 N1 (permission)
 --| 「민사소송법」 제256조부터 제258조까지의 규정 적용 배제(overrides) 포함
@@ -960,7 +958,7 @@ def A11.N2 : NormB (Entity) :=
     --| 조건: 변론방식규정 (r 는 변론의 방식에 관한 규정), 준수 (x 가 규정 r 을 준수함), 화해인낙포기취하자백 (e 는 화해·인낙·포기·취하 또는 자백 행위)
     cond := fun w e => (∃ r : Entity, (((«변론방식규정» w r) ∧ («준수» w e r)) ∨ («화해인낙포기취하자백» w e)))
     --| 행위: 제11조1항본문적용 (e 에 제1항 본문이 적용됨)
-    act := fun w e => ¬ («제11조1항본문적용» w e) }
+    act := fun w e => ¬ («□본문적용» (.ref "L001219.A11.P1") w e) }
 
 --| 소액사건심판법 · L001219.A11_2.P1 · 규범 N1 (permission)
 --| 주체 법원은 암묵적 결속

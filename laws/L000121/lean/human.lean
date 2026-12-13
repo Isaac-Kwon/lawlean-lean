@@ -51,6 +51,10 @@ opaque «특별배려/1» : World → Entity → Prop
 opaque «피해자/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Prop
 
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «정년□연장» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «사람» : World → Entity → Prop
 
 opaque «대통령» : World → Entity → Prop
@@ -301,16 +305,6 @@ opaque «직업능력훈련위탁가능기관» : World → Entity → Prop
 
 opaque «사업범위» : World → Entity → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
-opaque «제2호해당» : World → Entity → Prop
-
-opaque «제1호사업» : World → Entity → Prop
-
-opaque «제2호사업» : World → Entity → Prop
-
-opaque «제3호사업» : World → Entity → Prop
-
 opaque «제공» : World → Entity → Entity → Prop
 
 opaque «지정기준절차» : World → Entity → Prop
@@ -490,8 +484,6 @@ opaque «여건» : World → Entity → Entity → Prop
 opaque «고용지원금등지원» : World → Entity → Entity → Prop
 
 opaque «조치이행» : World → Entity → Entity → Prop
-
-opaque «정년60세이상연장» : World → Entity → Entity → Prop
 
 opaque «컨설팅등지원» : World → Entity → Entity → Prop
 
@@ -1173,9 +1165,9 @@ def A11.N2 : NormB (Entity) :=
     --| 주체: 고령자인재은행 (x 는 고령자인재은행)
     subject := fun w x => («고령자인재은행» w x)
     --| 조건: 제1호해당 (x 는 제1항제1호에 해당하는 고령자인재은행이다), 제2호해당 (x 는 제1항제2호에 해당하는 고령자인재은행이다)
-    cond := fun w x => ((«제1호해당» w x) ∧ («제2호해당» w x))
+    cond := fun w x => ((«□해당» (.ref "L000121.A11.P2.I1") w x) ∧ («□해당» (.ref "L000121.A11.P2.I2") w x))
     --| 행위: 제1호사업 (j 는 고령자에 대한 구인·구직 등록, 직업지도 및 취업알선 사업이다), 제2호사업 (j 는 직업상담 및 재취업 상담 사업이다), 제3호사업 (j 는 고령자의 직업능력개발훈련 사업이다), 제4호사업 (고령자 고용촉진을 위하여 필요하다고 인정하여 고용노동부장관이 정하는 사업), 사업범위 (사업 j 가 고령자인재은행 x 의 사업범위에 속한다)
-    act := fun w x => (∀ j : Entity, (((«제1호사업» w j) ∨ («제2호사업» w j) ∨ («제3호사업» w j) ∨ (OT.evaluative "고령자 고용촉진을 위하여 필요하다고 인정하여 고용노동부장관이 정하는 사업" "L000121.A11.P2.I4" w j)) → («사업범위» w j x))) }
+    act := fun w x => (∀ j : Entity, (((«□사업» (.ref "L000121.A11.P2.I1") w j) ∨ («□사업» (.ref "L000121.A11.P2.I2") w j) ∨ («□사업» (.ref "L000121.A11.P2.I3") w j) ∨ («□사업» (.ref "L000121.A11.P2.I4") w j)) → («사업범위» w j x))) }
 
 --| 고용상 연령차별금지 및 고령자고용촉진에 관한 법률 · L000121.A11.P2 · 규범 N3 (constitutive)
 def A11.N3 : NormB (Entity) :=
@@ -1184,9 +1176,9 @@ def A11.N3 : NormB (Entity) :=
     --| 주체: 고령자인재은행 (x 는 고령자인재은행)
     subject := fun w x => («고령자인재은행» w x)
     --| 조건: 제1호해당 (x 는 제1항제1호에 해당하는 고령자인재은행이다), 제2호해당 (x 는 제1항제2호에 해당하는 고령자인재은행이다)
-    cond := fun w x => ((«제1호해당» w x) ∧ ¬ («제2호해당» w x))
+    cond := fun w x => ((«□해당» (.ref "L000121.A11.P2.I1") w x) ∧ ¬ («□해당» (.ref "L000121.A11.P2.I2") w x))
     --| 행위: 사업범위 (사업 j 가 고령자인재은행 x 의 사업범위에 속한다), 제1호사업 (j 는 고령자에 대한 구인·구직 등록, 직업지도 및 취업알선 사업이다), 제2호사업 (j 는 직업상담 및 재취업 상담 사업이다), 제4호사업 (고령자 고용촉진을 위하여 필요하다고 인정하여 고용노동부장관이 정하는 사업)
-    act := fun w x => (∀ j : Entity, ((«사업범위» w j x) ↔ ((«제1호사업» w j) ∨ («제2호사업» w j) ∨ (OT.evaluative "고령자 고용촉진을 위하여 필요하다고 인정하여 고용노동부장관이 정하는 사업" "L000121.A11.P2.I4" w j)))) }
+    act := fun w x => (∀ j : Entity, ((«사업범위» w j x) ↔ ((«□사업» (.ref "L000121.A11.P2.I1") w j) ∨ («□사업» (.ref "L000121.A11.P2.I2") w j) ∨ («□사업» (.ref "L000121.A11.P2.I4") w j)))) }
 
 --| 고용상 연령차별금지 및 고령자고용촉진에 관한 법률 · L000121.A11.P2 · 규범 N4 (constitutive)
 def A11.N4 : NormB (Entity) :=
@@ -1195,9 +1187,9 @@ def A11.N4 : NormB (Entity) :=
     --| 주체: 고령자인재은행 (x 는 고령자인재은행)
     subject := fun w x => («고령자인재은행» w x)
     --| 조건: 제1호해당 (x 는 제1항제1호에 해당하는 고령자인재은행이다), 제2호해당 (x 는 제1항제2호에 해당하는 고령자인재은행이다)
-    cond := fun w x => (¬ («제1호해당» w x) ∧ («제2호해당» w x))
+    cond := fun w x => (¬ («□해당» (.ref "L000121.A11.P2.I1") w x) ∧ («□해당» (.ref "L000121.A11.P2.I2") w x))
     --| 행위: 사업범위 (사업 j 가 고령자인재은행 x 의 사업범위에 속한다), 제3호사업 (j 는 고령자의 직업능력개발훈련 사업이다), 제4호사업 (고령자 고용촉진을 위하여 필요하다고 인정하여 고용노동부장관이 정하는 사업)
-    act := fun w x => (∀ j : Entity, ((«사업범위» w j x) ↔ ((«제3호사업» w j) ∨ (OT.evaluative "고령자 고용촉진을 위하여 필요하다고 인정하여 고용노동부장관이 정하는 사업" "L000121.A11.P2.I4" w j)))) }
+    act := fun w x => (∀ j : Entity, ((«사업범위» w j x) ↔ ((«□사업» (.ref "L000121.A11.P2.I3") w j) ∨ («□사업» (.ref "L000121.A11.P2.I4") w j)))) }
 
 --| 고용상 연령차별금지 및 고령자고용촉진에 관한 법률 · L000121.A11.P3 · 규범 N5 (power)
 def A11.N5 : NormB (Entity × Entity) :=
@@ -1522,7 +1514,7 @@ def A19_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관)
     subject := fun w (m, x, s) => («고용노동부장관» w m)
     --| 조건: 정년60세이상연장 (e 사업장이 정년을 60세 이상으로 연장한 사실), 사업장 (x 는 사업 또는 사업장), 사업주 (x 는 사업주: 근로자를 사용하여 사업을 하는 자), 근로자 (x 는 근로기준법 제2조제1항제1호의 근로자)
-    cond := fun w (m, x, s) => (∃ e : Entity, ((«정년60세이상연장» w e e) ∧ («사업장» w e) ∧ ((«사업주» w x) ∨ («근로자» w x))))
+    cond := fun w (m, x, s) => (∃ e : Entity, ((«정년□연장» (.bound .ge (.age 60)) w e e) ∧ («사업장» w e) ∧ ((«사업주» w x) ∨ («근로자» w x))))
     --| 행위: 컨설팅등지원 (s 는 임금체계 개편 등을 위한 컨설팅 등 필요한 지원), 대통령령지정컨설팅
     act := fun w (m, x, s) => ((«컨설팅등지원» w s x) ∧ («대통령령지정컨설팅» w s)) }
 
@@ -1714,7 +1706,8 @@ def A24.P2.I1 : SanctionB :=
     --| 부과 요건: 이행상황제출요구 (고용노동부장관 x 가 사업주 y 에게 이행상황 제출을 요구함), 따름 (x 가 요구 c 를 따름), 정당한사유없음 (x 는 정당한 사유 없이 행위하였음)
     trigger := fun w x => (∃ c : Entity, ((«이행상황제출요구» w c x) ∧ ¬ («따름» w x c) ∧ (OT.evaluative "정당한 사유 없이" "L000121.A18" w c)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 고용상 연령차별금지 및 고령자고용촉진에 관한 법률 · L000121.A24.P2.I2 · 과태료 (필수, 고용노동부장관)
 def A24.P2.I2 : SanctionB :=
@@ -1724,7 +1717,8 @@ def A24.P2.I2 : SanctionB :=
     --| 부과 요건: 고령자고용현황 (x 는 고령자 고용현황 자료), 고령자고용현황제출 (x 가 고령자 고용현황 c 를 제출함)
     trigger := fun w x => (∃ c : Entity, ((«고령자고용현황» w c) ∧ ¬ («고령자고용현황제출» w x c)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 고용상 연령차별금지 및 고령자고용촉진에 관한 법률 · L000121.A24.P2.I3 · 과태료 (필수, 고용노동부장관)
 def A24.P2.I3 : SanctionB :=
@@ -1734,7 +1728,8 @@ def A24.P2.I3 : SanctionB :=
     --| 부과 요건: 정년제도운영현황 (x 는 정년제도 운영현황 자료), 정년제도운영현황제출 (x 가 정년제도 운영현황 c 를 제출함)
     trigger := fun w x => (∃ c : Entity, ((«정년제도운영현황» w c) ∧ ¬ («정년제도운영현황제출» w x c)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 고용상 연령차별금지 및 고령자고용촉진에 관한 법률 · L000121.A24.P2.I4 · 과태료 (필수, 고용노동부장관)
 def A24.P2.I4 : SanctionB :=
@@ -1744,7 +1739,8 @@ def A24.P2.I4 : SanctionB :=
     --| 부과 요건: 보고 (사건 e 에서 x 가 c 를 보고함), 거짓 (보고 내용이 사실과 다름)
     trigger := fun w x => (∃ e c : Entity, ((«보고» w e x c) ∧ («거짓» w c)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 고용상 연령차별금지 및 고령자고용촉진에 관한 법률 · L000121.A24.P2.I5 · 과태료 (필수, 고용노동부장관)
 def A24.P2.I5 : SanctionB :=
@@ -1754,7 +1750,8 @@ def A24.P2.I5 : SanctionB :=
     --| 부과 요건: 출입검사거부 (x 가 출입 또는 검사를 거부·방해하거나 기피함)
     trigger := fun w x => (∃ e : Entity, («출입검사거부» w e x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 고용상 연령차별금지 및 고령자고용촉진에 관한 법률 · L000121.A4_4.P2 · 간주 «연령차별»
 def A4_4.P2 : Deeming :=

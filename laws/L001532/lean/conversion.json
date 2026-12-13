@@ -1,16 +1,92 @@
 {
  "entries": [
   {
-   "ident": "T2ju",
-   "term": "<<2주>>"
+   "ident": "Q8",
+   "term": "<<□_8>>"
   },
   {
-   "ident": "T2juinaegonggo",
-   "term": "<<2주이내공고>>"
+   "ident": "QGakhosahang",
+   "term": "<<□각호사항>>"
   },
   {
-   "ident": "T6gaewolinae",
-   "term": "<<6개월이내>>"
+   "ident": "QGyeolgyeok",
+   "term": "<<□결격>>"
+  },
+  {
+   "ident": "QGyeolui",
+   "term": "<<□결의>>"
+  },
+  {
+   "ident": "QGyeoluidongui",
+   "term": "<<□결의동의>>"
+  },
+  {
+   "ident": "QGonggo",
+   "term": "<<□공고>>"
+  },
+  {
+   "ident": "QGigan",
+   "term": "<<□기간>>"
+  },
+  {
+   "ident": "QDaesang",
+   "term": "<<□대상>>"
+  },
+  {
+   "ident": "QMyeonje",
+   "term": "<<□면제>>"
+  },
+  {
+   "ident": "QMojipganeungja",
+   "term": "<<□모집가능자>>"
+  },
+  {
+   "ident": "QButeoQ",
+   "term": "<<□부터□>>"
+  },
+  {
+   "ident": "QSingottoneunQJunyong",
+   "term": "<<□신고또는□준용>>"
+  },
+  {
+   "ident": "QEopmu",
+   "term": "<<□업무>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QWiban11",
+   "term": "<<□위반/1.1>>"
+  },
+  {
+   "ident": "QWibanchwideuk",
+   "term": "<<□위반취득>>"
+  },
+  {
+   "ident": "QUigyeongu",
+   "term": "<<□의경우>>"
+  },
+  {
+   "ident": "QIui",
+   "term": "<<□이의>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJeokyongmyeonje",
+   "term": "<<□적용면제>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHaengwi",
+   "term": "<<□행위>>"
   },
   {
    "ident": "Gaaek",
@@ -741,16 +817,8 @@
    "term": "<<금액>>"
   },
   {
-   "ident": "Geumaek10eokisang",
-   "term": "<<금액10억이상>>"
-  },
-  {
-   "ident": "Geumaek300eokisang",
-   "term": "<<금액300억이상>>"
-  },
-  {
-   "ident": "Geumaek3bunui2isang",
-   "term": "<<금액3분의2이상>>"
+   "ident": "GeumaekQ",
+   "term": "<<금액□>>"
   },
   {
    "ident": "Geumyunggamdokwon",
@@ -1059,6 +1127,10 @@
   {
    "ident": "Gihan1",
    "term": "<<기한/1>>"
+  },
+  {
+   "ident": "GihanQJeon",
+   "term": "<<기한□전>>"
   },
   {
    "ident": "Content",
@@ -1485,8 +1557,12 @@
    "term": "<<등록취소>>"
   },
   {
-   "ident": "Deungrokchwiso2hoeisang",
-   "term": "<<등록취소2회이상>>"
+   "ident": "DeungrokchwisoQ",
+   "term": "<<등록취소□>>"
+  },
+  {
+   "ident": "DeungrokchwisohuQMigyeonggwa",
+   "term": "<<등록취소후□미경과>>"
   },
   {
    "ident": "Ttareum",
@@ -1793,10 +1869,6 @@
    "term": "<<벌금>>"
   },
   {
-   "ident": "Beolgeum3cheonmanwoniha",
-   "term": "<<벌금3천만원이하>>"
-  },
-  {
    "ident": "Beolgeumisang",
    "term": "<<벌금이상>>"
   },
@@ -1887,6 +1959,10 @@
   {
    "ident": "Byeongyeonghyoryeokjangraemichim",
    "term": "<<변경효력장래미침>>"
+  },
+  {
+   "ident": "ByeongyeonghuQ",
+   "term": "<<변경후□>>"
   },
   {
    "ident": "Byeonje",
@@ -2441,14 +2517,6 @@
    "term": "<<보험업법위반형>>"
   },
   {
-   "ident": "Boheomeopbeopje189jowiban",
-   "term": "<<보험업법제189조위반>>"
-  },
-  {
-   "ident": "Boheomeopbeopje40jo",
-   "term": "<<보험업법제40조>>"
-  },
-  {
    "ident": "Boheomeopsijak",
    "term": "<<보험업시작>>"
   },
@@ -2567,10 +2635,6 @@
   {
    "ident": "Boheomhoesajang",
    "term": "<<보험회사장>>"
-  },
-  {
-   "ident": "Boheomhoesaje9jo2hang2ho",
-   "term": "<<보험회사제9조2항2호>>"
   },
   {
    "ident": "Boheomhoesajusikjeonhwanhyeongjogeonbujabonjeunggwon",
@@ -2857,6 +2921,10 @@
    "term": "<<사업연도종료>>"
   },
   {
+   "ident": "SaeopyeondojongryohuQ",
+   "term": "<<사업연도종료후□>>"
+  },
+  {
    "ident": "Saoeisa",
    "term": "<<사외이사>>"
   },
@@ -2957,8 +3025,12 @@
    "term": "<<사유발생>>"
   },
   {
-   "ident": "Sayubalsaenghaesanhu3gaewolinae",
-   "term": "<<사유발생해산후3개월이내>>"
+   "ident": "SayubalsaengilrobuteoQ",
+   "term": "<<사유발생일로부터□>>"
+  },
+  {
+   "ident": "SayubalsaenghaesanhuQ",
+   "term": "<<사유발생해산후□>>"
   },
   {
    "ident": "Sayuwonin",
@@ -3047,10 +3119,6 @@
   {
    "ident": "Sangbeop232jojeolchajeungmyeong",
    "term": "<<상법232조절차증명>>"
-  },
-  {
-   "ident": "Sangbeop316jo2hang",
-   "term": "<<상법316조2항>>"
   },
   {
    "ident": "Sangbeop353junyong",
@@ -3327,6 +3395,10 @@
   {
    "ident": "Seolchimokjeokwibanhaengwi",
    "term": "<<설치목적위반행위>>"
+  },
+  {
+   "ident": "SeolchihuQ",
+   "term": "<<설치후□>>"
   },
   {
    "ident": "Seonggyeokipjeung",
@@ -4361,12 +4433,12 @@
    "term": "<<유용>>"
   },
   {
-   "ident": "Eunhaeng",
-   "term": "<<은행>>"
+   "ident": "YuyonghuQMigyeonggwa",
+   "term": "<<유용후□미경과>>"
   },
   {
-   "ident": "Eunhaengbeopje65joui48",
-   "term": "<<은행법제65조의4_8>>"
+   "ident": "Eunhaeng",
+   "term": "<<은행>>"
   },
   {
    "ident": "Uigyeon",
@@ -5249,184 +5321,8 @@
    "term": "<<정하다/2>>"
   },
   {
-   "ident": "Je100jo",
-   "term": "<<제100조>>"
-  },
-  {
-   "ident": "Je101jo",
-   "term": "<<제101조>>"
-  },
-  {
-   "ident": "Je101jowiban",
-   "term": "<<제101조위반>>"
-  },
-  {
-   "ident": "Je102joui2",
-   "term": "<<제102조의2>>"
-  },
-  {
-   "ident": "Je102joui3",
-   "term": "<<제102조의3>>"
-  },
-  {
-   "ident": "Je106jo",
-   "term": "<<제106조>>"
-  },
-  {
-   "ident": "Je106jojeokyong",
-   "term": "<<제106조적용>>"
-  },
-  {
-   "ident": "Je10jo",
-   "term": "<<제10조>>"
-  },
-  {
-   "ident": "Je110joui3je2hang",
-   "term": "<<제110조의3제2항>>"
-  },
-  {
-   "ident": "Je111joje2hang",
-   "term": "<<제111조제2항>>"
-  },
-  {
-   "ident": "Je11jo",
-   "term": "<<제11조>>"
-  },
-  {
-   "ident": "Je127johaedang",
-   "term": "<<제127조해당>>"
-  },
-  {
-   "ident": "Je133joje4hangjunyong",
-   "term": "<<제133조제4항준용>>"
-  },
-  {
-   "ident": "Je138jo",
-   "term": "<<제138조>>"
-  },
-  {
-   "ident": "Je139jo",
-   "term": "<<제139조>>"
-  },
-  {
-   "ident": "Je141jo4hang",
-   "term": "<<제141조4항>>"
-  },
-  {
-   "ident": "Je141joiui",
-   "term": "<<제141조이의>>"
-  },
-  {
-   "ident": "Je141jojeokyong",
-   "term": "<<제141조적용>>"
-  },
-  {
-   "ident": "Je148jo",
-   "term": "<<제148조>>"
-  },
-  {
-   "ident": "Je149jo",
-   "term": "<<제149조>>"
-  },
-  {
-   "ident": "Je151jobuteo154jo",
-   "term": "<<제151조부터154조>>"
-  },
-  {
-   "ident": "Je156jo",
-   "term": "<<제156조>>"
-  },
-  {
-   "ident": "Je157jo",
-   "term": "<<제157조>>"
-  },
-  {
-   "ident": "Je158jojeokyong",
-   "term": "<<제158조적용>>"
-  },
-  {
-   "ident": "Je159jobuteo161jo",
-   "term": "<<제159조부터161조>>"
-  },
-  {
-   "ident": "Je184joui3",
-   "term": "<<제184조의3>>"
-  },
-  {
-   "ident": "Je184joje7hang",
-   "term": "<<제184조제7항>>"
-  },
-  {
-   "ident": "Je187joui2",
-   "term": "<<제187조의2>>"
-  },
-  {
-   "ident": "Je196joje1hangdaesang",
-   "term": "<<제196조제1항대상>>"
-  },
-  {
-   "ident": "Je196joje3hangdaesang",
-   "term": "<<제196조제3항대상>>"
-  },
-  {
-   "ident": "Je197jowiban",
-   "term": "<<제197조위반>>"
-  },
-  {
-   "ident": "Je199jowiban",
-   "term": "<<제199조위반>>"
-  },
-  {
    "ident": "Je1hangsanghohoesa",
    "term": "<<제1항상호회사>>"
-  },
-  {
-   "ident": "Je1hangwibanchwideuk",
-   "term": "<<제1항위반취득>>"
-  },
-  {
-   "ident": "Je1hanguigyeongu",
-   "term": "<<제1항의경우>>"
-  },
-  {
-   "ident": "Je1homyeonje",
-   "term": "<<제1호면제>>"
-  },
-  {
-   "ident": "Je1hoeopmu",
-   "term": "<<제1호업무>>"
-  },
-  {
-   "ident": "Je203jo1hangwiban",
-   "term": "<<제203조1항위반>>"
-  },
-  {
-   "ident": "Je21jogyeolui",
-   "term": "<<제21조결의>>"
-  },
-  {
-   "ident": "Je21jogyeolui1",
-   "term": "<<제21조결의/1>>"
-  },
-  {
-   "ident": "Je22jogonggo",
-   "term": "<<제22조공고>>"
-  },
-  {
-   "ident": "Je28jogyeoluidongui",
-   "term": "<<제28조결의동의>>"
-  },
-  {
-   "ident": "Je2hang",
-   "term": "<<제2항>>"
-  },
-  {
-   "ident": "Je2hangsingottoneunje5hangjunyong",
-   "term": "<<제2항신고또는제5항준용>>"
-  },
-  {
-   "ident": "Je34jogakhosahang",
-   "term": "<<제34조각호사항>>"
   },
   {
    "ident": "Je3boheom",
@@ -5453,80 +5349,8 @@
    "term": "<<제3자취득>>"
   },
   {
-   "ident": "Je3jo",
-   "term": "<<제3조>>"
-  },
-  {
-   "ident": "Je3hang",
-   "term": "<<제3항>>"
-  },
-  {
-   "ident": "Je3hanghaengwi",
-   "term": "<<제3항행위>>"
-  },
-  {
-   "ident": "Je3hoeopmu",
-   "term": "<<제3호업무>>"
-  },
-  {
-   "ident": "Je75jowiban",
-   "term": "<<제75조위반>>"
-  },
-  {
-   "ident": "Je83jomojipganeungja",
-   "term": "<<제83조모집가능자>>"
-  },
-  {
-   "ident": "Je83joje2hang",
-   "term": "<<제83조제2항>>"
-  },
-  {
-   "ident": "Je84jo2hanggyeolgyeok",
-   "term": "<<제84조2항결격>>"
-  },
-  {
-   "ident": "Je85joui4",
-   "term": "<<제85조의4>>"
-  },
-  {
-   "ident": "Je85joje2hang",
-   "term": "<<제85조제2항>>"
-  },
-  {
-   "ident": "Je86jo",
-   "term": "<<제86조>>"
-  },
-  {
-   "ident": "Je86jojunyong",
-   "term": "<<제86조준용>>"
-  },
-  {
    "ident": "Je87jo3wiban",
    "term": "<<제87조3위반>>"
-  },
-  {
-   "ident": "Je87joje2hangje4hohaedang",
-   "term": "<<제87조제2항제4호해당>>"
-  },
-  {
-   "ident": "Je87joje2hangje5hohaedang",
-   "term": "<<제87조제2항제5호해당>>"
-  },
-  {
-   "ident": "Je89joui3je1hang",
-   "term": "<<제89조의3제1항>>"
-  },
-  {
-   "ident": "Je8jo",
-   "term": "<<제8조>>"
-  },
-  {
-   "ident": "Je95joui5",
-   "term": "<<제95조의5>>"
-  },
-  {
-   "ident": "Je9jojeokyongmyeonje",
-   "term": "<<제9조적용면제>>"
   },
   {
    "ident": "Jegongmokjeokiyong",
@@ -5869,10 +5693,6 @@
    "term": "<<준용/3>>"
   },
   {
-   "ident": "JunyongSangbeop255jo2hang",
-   "term": "<<준용_상법255조2항>>"
-  },
-  {
    "ident": "Junyonggyujeong",
    "term": "<<준용규정>>"
   },
@@ -6121,6 +5941,10 @@
    "term": "<<집행>>"
   },
   {
+   "ident": "JiphaengmyeonjehuQMigyeonggwa",
+   "term": "<<집행면제후□미경과>>"
+  },
+  {
    "ident": "Jiphaengyuye",
    "term": "<<집행유예>>"
   },
@@ -6139,10 +5963,6 @@
   {
    "ident": "Jingyeok",
    "term": "<<징역>>"
-  },
-  {
-   "ident": "Jingyeok3nyeoniha",
-   "term": "<<징역3년이하>>"
   },
   {
    "ident": "Chaip",
@@ -6415,6 +6235,10 @@
   {
    "ident": "Choedaejujubyeongyeong",
    "term": "<<최대주주변경>>"
+  },
+  {
+   "ident": "ChoejongdeungrokchwisohuQMigyeonggwa",
+   "term": "<<최종등록취소후□미경과>>"
   },
   {
    "ident": "Chugagyeomyeonggeumyungeopmu",

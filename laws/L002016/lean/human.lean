@@ -52,7 +52,6 @@ opaque «듣다» : World → Entity → Prop
 opaque «등록취소등처분» : World → Entity → Prop
 opaque «따르다/1» : World → Entity → Prop
 opaque «마련» : World → Entity → Prop
-opaque «매년1회이상/1» : World → Entity → Prop
 opaque «면제/2» : World → Entity → Entity → Prop
 opaque «명령요청/1» : World → Entity → Prop
 opaque «미침» : World → Entity → Entity → Prop
@@ -140,8 +139,6 @@ opaque «전문가의견청취/2» : World → Entity → Entity → Prop
 opaque «전자문서» : World → Entity → Prop
 opaque «절차종결/1» : World → Entity → Prop
 opaque «정보지원시스템입력» : World → Entity → Entity → Prop
-opaque «제1항출입조사» : World → Entity → Prop
-opaque «제62조의2제1항각호해당» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «제안요청/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -196,6 +193,15 @@ opaque «환경영향평가사되려함» : World → Entity → Prop
 opaque «환경영향평가실시/1» : World → Entity → Prop
 opaque «환경영향평가항목등결정/1» : World → Entity → Prop
 opaque «환경적위해» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□각호해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□각호해당/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□계획» : Quantity.Value → World → Entity → Prop
+opaque «□출입조사» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «보완횟수□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «준용□» : Quantity.Value → World → Entity → Prop
 
 opaque «환경» : World → Entity → Prop
 
@@ -270,8 +276,6 @@ opaque «건강영향평가대상» : World → Entity → Prop
 opaque «구성운영사항» : World → Entity → Prop
 def «구성운영사항».delegated : Delegated Unit :=
   { src := "L002016.A8.P3", instrument := "대통령령", what := "환경영향평가협의회의 구성·운영 등에 필요한 사항" }
-
-opaque «제1항계획» : World → Entity → Prop
 
 opaque «각호계획» : World → Entity → Entity → Prop
 
@@ -581,8 +585,6 @@ opaque «정책계획» : World → Entity → Prop
 
 opaque «변경하려는» : World → Entity → Entity → Prop
 
-opaque «제20조각호해당» : World → Entity → Entity → Prop
-
 opaque «협의대상변경사항» : World → Entity → Entity → Prop
 def «협의대상변경사항».delegated : Delegated Unit :=
   { src := "L002016.A21.P1", instrument := "대통령령", what := "변경협의 대상이 되는 사항 (A21.P1)" }
@@ -863,8 +865,6 @@ opaque «경미변경» : World → Entity → Prop
 
 opaque «재협의생략협의» : World → Entity → Entity → Prop
 
-opaque «제32조제1항해당» : World → Entity → Prop
-
 opaque «경미변경사항» : World → Entity → Prop
 def «경미변경사항».delegated : Delegated Unit :=
   { src := "L002016.A33.P2", instrument := "기후에너지환경부령", what := "경미한 변경사항 (검토 면제)" }
@@ -1033,8 +1033,6 @@ opaque «승인기관장등협의» : World → Entity → Entity → Prop
 
 opaque «재평가요청받음» : World → Entity → Entity → Prop
 
-opaque «제1항제2호해당» : World → Entity → Prop
-
 opaque «재평가결과통보받음» : World → Entity → Prop
 
 opaque «사업자조치요청» : World → Entity → Entity → Prop
@@ -1174,8 +1172,6 @@ opaque «사전승인» : World → Entity → Entity → Prop
 opaque «소규모사업» : World → Entity → Prop
 
 opaque «사업착공등통보» : World → Entity → Entity → Prop
-
-opaque «준용37조» : World → Entity → Prop
 
 opaque «개발사업시행» : World → Entity → Entity → Prop
 
@@ -1547,15 +1543,11 @@ opaque «실형확정기간경과» : World → Entity → Prop
 
 opaque «집행유예중» : World → Entity → Prop
 
-opaque «자격취소후3년내» : World → Entity → Prop
-
 opaque «비슷한명칭사용» : World → Entity → Entity → Prop
 
 opaque «무효» : World → Entity → Prop
 
 opaque «환경영향평가사자격시험» : World → Entity → Prop
-
-opaque «매년1회이상» : World → Entity → Entity → Prop
 
 opaque «연도» : World → Entity → Prop
 
@@ -2059,7 +2051,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 행정기관장 (x 는 행정기관의 장)
     subject := fun w (x, p, e) => («행정기관장» w x)
     --| 조건: 제1항계획 (제9조 제1항 각 호 중 하나에 해당하는 계획), 수립 (x 가 계획 p 를 수립함)
-    cond := fun w (x, p, e) => ((«제1항계획» w p) ∧ («수립» w x p))
+    cond := fun w (x, p, e) => ((«□계획» (.ref "L002016.A9.P1") w p) ∧ («수립» w x p))
     --| 행위: 실시 (주체 x 가 지역 c 에 대하여 환경영향평가등을 실시한다), 전략환경영향평가
     act := fun w (x, p, e) => (∃ e : Entity, (∃ auto3 : Entity, ((«전략환경영향평가» w auto3) ∧ («실시/3» w e x auto3)))) }
 
@@ -2643,7 +2635,7 @@ def A17.N5 : NormB (Entity × Entity) :=
     --| 조건: 보완요청 (사건 e 에서 x 가 주관 행정기관장 y 에게 전략환경영향평가서 보완을 요청함)
     cond := fun w (x, e) => («보완요청» w x e)
     --| 행위: 보완횟수2회이하 (보완 요청은 두 차례만 할 수 있다)
-    act := fun w (x, e) => (Sym.evaluative2 "보완 요청은 두 차례만 할 수 있다" "L002016.A17.P3" w x e) }
+    act := fun w (x, e) => («보완횟수□» (.bound .le (.count 2 "회")) w x e) }
 
 --| 환경영향평가법 · L002016.A17.P4 · 규범 N6 (permission)
 def A17.N6 : NormB (Entity × Entity) :=
@@ -2771,7 +2763,7 @@ def A21.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 주관행정기관장 (x 는 주관 행정기관의 장)
     subject := fun w (x, p, c, e) => («주관행정기관장» w x)
     --| 조건: 개발기본계획 (x 는 개발기본계획), 협의완료 (e 는 사건 x 가 기후에너지환경부장관과 협의함), 제20조각호해당 (변경 y 가 제20조 각 호에 해당함), 변경하려는 (x 가 계획 y 를 변경하려는 상태), 협의대상변경사항 (c 는 대통령령으로 정하는 변경협의 대상 사항)
-    cond := fun w (x, p, c, e) => ((«개발기본계획» w p) ∧ («협의완료» w p x) ∧ («제20조각호해당» w c p) ∧ («변경하려는» w x p) ∧ («협의대상변경사항» w c p))
+    cond := fun w (x, p, c, e) => ((«개발기본계획» w p) ∧ («협의완료» w p x) ∧ («□각호해당» (.ref "L002016.A20") w c p) ∧ («변경하려는» w x p) ∧ («협의대상변경사항» w c p))
     --| 행위: 협의 (x 가 y 와 개발사업 i 에 대해 협의한다), 기후에너지환경부장관 (기후에너지환경부장관)
     act := fun w (x, p, c, e) => (∃ e : Entity, ((«협의/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«기후에너지환경부장관» w auto9) ∧ Sym.«상대방» w e auto9)) ∧ Sym.«대상» w e p ∧ Sym.«내용» w e c)) }
 
@@ -3300,7 +3292,7 @@ def A33.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업자 (사업자)
     subject := fun w (x, p, m) => («사업자» w x)
     --| 조건: 사업계획변경 (x 가 제27조~제29조에 따라 협의한 사업계획 등을 변경함 (개체 i)), 제32조제1항해당 (사업계획 p 의 변경이 제32조제1항 각 호(재협의 사유)에 해당한다)
-    cond := fun w (x, p, m) => ((«사업계획변경» w x p) ∧ ¬ («제32조제1항해당» w p))
+    cond := fun w (x, p, m) => ((«사업계획변경» w x p) ∧ ¬ («□해당» (.ref "L002016.A32.P1") w p))
     --| 행위: 반영 (e 는 x 가 산정기준 c 를 계약에 반영하는 행위)
     act := fun w (x, p, m) => (∃ e : Entity, ((«마련» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ («환경보전방안» w m) ∧ («반영» w e m p))) }
 
@@ -3675,7 +3667,7 @@ def A41.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업자 (사업자)
     subject := fun w (x, y, e) => («사업자» w x)
     --| 조건: 제1항제2호해당 (x 는 제1항제2호(거짓 작성) 사유에 해당하는 사업자)
-    cond := fun w (x, y, e) => («제1항제2호해당» w x)
+    cond := fun w (x, y, e) => («□해당» (.ref "L002016.A41.P1.I2") w x)
     --| 행위: 위탁 (사업자 x 가 재평가기관 y 에게 대행계약 체결 업무를 위탁하는 사건 e), 대행계약위탁사항
     act := fun w (x, y, e) => (∃ e : Entity, ((«위탁» w e x) ∧ Sym.«상대방» w e y ∧ (∃ auto25 : Entity, ((«대행계약위탁사항» w auto25) ∧ Sym.«내용» w e auto25)))) }
 
@@ -3687,7 +3679,7 @@ def A41.N5 : NormB (Entity × Entity) :=
     --| 주체: 사업자 (사업자)
     subject := fun w (x, c) => («사업자» w x)
     --| 조건: 제1항제2호해당 (x 는 제1항제2호(거짓 작성) 사유에 해당하는 사업자), 대행계약체결 (e 는 발주청 x 가 업자 y 와 서면 등으로 대행계약을 체결하는 행위)
-    cond := fun w (x, c) => ((«제1항제2호해당» w x) ∧ («대행계약체결/1» w x))
+    cond := fun w (x, c) => ((«□해당» (.ref "L002016.A41.P1.I2") w x) ∧ («대행계약체결/1» w x))
     --| 행위: 비용부담 (사업자 x 가 환경영향평가서 작성 등에 필요한 비용 c 를 부담하는 사건 e)
     act := fun w (x, c) => (∃ e : Entity, ((«비용부담» w e x) ∧ Sym.«내용» w e c)) }
 
@@ -3910,7 +3902,7 @@ def A48.N1 : NormB (Entity) :=
     --| 조건: 소규모환경영향평가대상사업 (x 는 제43조에 따른 소규모 환경영향평가 대상사업)
     cond := fun w x => («소규모환경영향평가대상사업» w x)
     --| 행위: 준용37조 (제37조(사업착공등의 통보)의 규범을 소규모 대상사업에 맞게 적용)
-    act := fun w x => («준용37조» w x) }
+    act := fun w x => («준용□» (.ref "L002016.A37") w x) }
 
 --| 환경영향평가법 · L002016.A49.P1 · 규범 N1 (obligation)
 --| 개발사업 시행 시점의 의무; 시행 시점은 원문 '할 때에'
@@ -4456,7 +4448,7 @@ def A60.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 환경영향평가업자 (x 는 환경영향평가업자 (환경영향평가등을 대행하는 등록 업자))
     subject := fun w (x, a, e) => («환경영향평가업자» w x)
     --| 조건: 긴급처리필요 (긴급히 처리할 필요가 있거나), 목적달성불가 (조사의 목적을 달성할 수 없다고 판단되는 경우)
-    cond := fun w (x, a, e) => (∃ f : Entity, ((«제1항출입조사» w f) ∧ Sym.«행위자» w f a ∧ Sym.«상대방» w f x ∧ (OT.evaluative "긴급히 처리할 필요가 있거나" "L002016.A60.P2" w f) ∧ ¬ (OT.evaluative "조사의 목적을 달성할 수 없다고 판단되는 경우" "L002016.A60.P2" w f)))
+    cond := fun w (x, a, e) => (∃ f : Entity, ((«□출입조사» (.ref "L002016.A60.P1") w f) ∧ Sym.«행위자» w f a ∧ Sym.«상대방» w f x ∧ (OT.evaluative "긴급히 처리할 필요가 있거나" "L002016.A60.P2" w f) ∧ ¬ (OT.evaluative "조사의 목적을 달성할 수 없다고 판단되는 경우" "L002016.A60.P2" w f)))
     --| 행위: 조사계획 (x 는 조사 이유 및 내용 등에 관한 조사계획)
     act := fun w (x, a, e) => (∃ c : Entity, ((«조사계획» w c) ∧ («알림» w e) ∧ Sym.«행위자» w e a ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c))
     --| 면제: 긴급처리필요 (긴급히 처리할 필요가 있거나), 목적달성불가 (조사의 목적을 달성할 수 없다고 판단되는 경우)
@@ -4505,7 +4497,7 @@ def A61.N3 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (기후에너지환경부장관)
     subject := fun w (x, c) => («기후에너지환경부장관» w x)
     --| 조건: 매년1회이상 (사건 e 가 연도 y 에 1회 이상 발생), 환경영향평가대행실적 (x 는 기후에너지환경부령으로 정하는 환경영향평가 대행 실적), 행정처분내용 (x 는 환경영향평가 대행 실적과 함께 공고되는 행정처분 내용)
-    cond := fun w (x, c) => ((«매년1회이상/1» w x) ∧ («환경영향평가대행실적» w c) ∧ («행정처분내용» w c))
+    cond := fun w (x, c) => ((Quantity.denotes w x (.bound .ge (.freq 1 { years := 1 }))) ∧ («환경영향평가대행실적» w c) ∧ («행정처분내용» w c))
     --| 행위: 공고 (사건 e 에서 x 가 개체 c 를 공고함)
     act := fun w (x, c) => (∃ e : Entity, ((«공고» w e x c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) }
 
@@ -4565,7 +4557,7 @@ def A62_3.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (기후에너지환경부장관)
     subject := fun w (x, y, e) => («기후에너지환경부장관» w x)
     --| 조건: -
-    cond := fun w (x, y, e) => ((«신청인» w y) ∧ («제62조의2제1항각호해당» w y))
+    cond := fun w (x, y, e) => ((«신청인» w y) ∧ («□각호해당/1.1» (.ref "L002016.A62_2.P1") w y))
     --| 행위: 인정 (사건 e 는 환경영향평가기술자 인정 행위)
     act := fun w (x, y, e) => (∃ e2 : Entity, ((«인정/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y)) }
 
@@ -4671,7 +4663,7 @@ def A63_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 연도 (x 는 연도 단위 기간)
     cond := fun w (x, y) => («연도» w y)
     --| 행위: 실시 (주체 x 가 지역 c 에 대하여 환경영향평가등을 실시한다), 환경영향평가사자격시험 (x 는 환경영향평가사 자격시험), 매년1회이상 (사건 e 가 연도 y 에 1회 이상 발생)
-    act := fun w (x, y) => (∃ e : Entity, ((∃ auto28 : Entity, ((«환경영향평가사자격시험» w auto28) ∧ («실시» w e auto28))) ∧ Sym.«행위자» w e x ∧ («매년1회이상» w e y)))
+    act := fun w (x, y) => (∃ e : Entity, ((∃ auto28 : Entity, ((«환경영향평가사자격시험» w auto28) ∧ («실시» w e auto28))) ∧ Sym.«행위자» w e x ∧ («□» (.bound .ge (.freq 1 { years := 1 })) w e y)))
     --| 면제: 수급상황 (환경영향평가사 수급 상황 등)
     exempt := fun w (x, y) => (OT.evaluative "수급 상황 등" "L002016.A63_2.P1" w y) }
 

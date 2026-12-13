@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012438
 open Lawlean Lawlean.Sym
 
-opaque «3일이내» : World → Entity → Entity → Prop
 opaque «각군참모총장» : World → Entity → Prop
 opaque «강요/1» : World → Entity → Prop
 opaque «강제징수가능/3» : World → Entity → Entity → Entity → Prop
@@ -22,7 +21,6 @@ opaque «군검사_또는_군사법경찰관» : World → Entity → Prop
 opaque «군기훈련대상/1» : World → Entity → Prop
 opaque «군복무사망» : World → Entity → Prop
 opaque «군인사건» : World → Entity → Prop
-opaque «기간2년» : World → Entity → Prop
 opaque «기한내납부» : World → Entity → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «다음각호해당» : World → Entity → Entity → Prop
@@ -77,6 +75,8 @@ opaque «파악/1» : World → Entity → Prop
 opaque «합동참모의장» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «회피/1» : World → Entity → Prop
+
+opaque «기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -1359,7 +1359,7 @@ def A9.N4 : NormB (Entity) :=
     --| 조건: 위촉 (사건 e 에서 행위자가 개인 y 를 위원으로 위촉한다), 추천 (사건 e 에서 국회 소관 상임위원회가 개인 y 를 추천한다), 기본권전문가 (x 는 군인의 기본권 보장 등에 관해 전문적 학식과 경험이 풍부한 사람)
     cond := fun w m => (∃ e : Entity, ((«위촉» w e m) ∧ (∃ r : Entity, ((«추천» w r m) ∨ («기본권전문가» w m)))))
     --| 행위: 임기 (위원 x 의 임기는 기간 c 이다)
-    act := fun w m => (∃ c : Entity, ((«임기» w m c) ∧ («기간2년» w c))) }
+    act := fun w m => (∃ c : Entity, ((«임기» w m c) ∧ («기간□» (.period { years := 2 }) w c))) }
 
 --| 군인의 지위 및 복무에 관한 기본법 · L012438.A9.P3 · 규범 N5 (permission)
 --| 한 차례 제한은 연임 술어에 포함하여 해석
@@ -2244,7 +2244,7 @@ def A37.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, y) => True
     --| 행위: 군인 (x 는 현역에 복무하는 장교·준사관·부사관 또는 병), 다문화교육 (e 는 다문화적 가치의 존중과 이해를 위한 교육이다), 교육실시 (x 가 y 에게 z 에 대한 교육을 실시함), 매년1회이상 (사건 e 가 매년 1회 이상 이뤄진다는 기간 조건)
-    act := fun w (x, e, y) => (∀ y : Entity, ((«군인» w y) → (∃ e : Entity, ((«다문화교육» w e) ∧ («교육실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (OT.evaluative "매년 1회 이상" "L012438" w e))))) }
+    act := fun w (x, e, y) => (∀ y : Entity, ((«군인» w y) → (∃ e : Entity, ((«다문화교육» w e) ∧ («교육실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))))) }
 
 --| 군인의 지위 및 복무에 관한 기본법 · L012438.A38_2.P1 · 규범 N1 (permission)
 --| 대상 y 는 제1호~제3호 중 하나 (현역군인 ∨ 사관생도 ∨ 예비역보충역)
@@ -2361,7 +2361,7 @@ def A39.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 건의 (x 가 사건 e 로 상관에게 의견을 건의한다)
     cond := fun w (x, e, c, y) => ((«건의» w e y) ∧ («접수» w x e))
     --| 행위: 검토 (x 가 건의 e 의 내용을 검토한다), 검토결과 (c 는 건의 e 에 대한 검토 결과이다), 통보 (사건 e 로 x 가 y 에게 검토 결과를 통보한다), 14일이내 (14일 이내)
-    act := fun w (x, e, c, y) => (∃ c : Entity, ((«검토» w x e) ∧ («검토결과» w c e) ∧ (∃ f : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f c ∧ (Sym.timely "14일 이내" "L012438.A39.P3" w e f))))) }
+    act := fun w (x, e, c, y) => (∃ c : Entity, ((«검토» w x e) ∧ («검토결과» w c e) ∧ (∃ f : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f c ∧ (Quantity.span .le ({ days := 14 }) w e f))))) }
 
 --| 군인의 지위 및 복무에 관한 기본법 · L012438.A39.P4 · 규범 N4 (obligation)
 --| 제41조제1항·제2항 전문상담관 상담사항 판단, 참조 제41조 미정의
@@ -2433,7 +2433,7 @@ def A41.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 조치요청 (사건 e 는 피해자 보호 등 필요한 조치의 요청)
     cond := fun w (x, k, e0) => (∃ e0 : Entity, ((«조치요청» w e0) ∧ Sym.«상대방» w e0 x))
     --| 행위: 조치통보 (사건 e 는 조치 계획 또는 결과의 통보)
-    act := fun w (x, k, e0) => (∃ e c : Entity, ((«조치통보» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e k ∧ Sym.«내용» w e c ∧ («3일이내» w e0 e))) }
+    act := fun w (x, k, e0) => (∃ e c : Entity, ((«조치통보» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e k ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 3 }) w e0 e))) }
 
 --| 군인의 지위 및 복무에 관한 기본법 · L012438.A41.P5 · 규범 N6 (declaration)
 --| 열거된 사람 중에서 임명; 호 번호는 임명 대상 자격 조건

@@ -102,7 +102,13 @@ opaque «해임가능/1» : World → Entity → Prop
 opaque «해임요구/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «향상/1» : World → Entity → Prop
 opaque «확충/1» : World → Entity → Prop
-opaque «회계연도개시후6개월이내» : World → Entity → Prop
+
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «위원장포함□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임용후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «회계연도개시후□» : Quantity.Value → World → Entity → Prop
+
+opaque «형법제129조132조적용» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -157,8 +163,6 @@ opaque «권리» : World → Entity → Prop
 opaque «사회서비스기본계획» : World → Entity → Prop
 
 opaque «수립» : World → Entity → Entity → Prop
-
-opaque «5년주기» : World → Entity → Prop
 
 opaque «중앙행정기관장» : World → Entity → Prop
 
@@ -443,8 +447,6 @@ opaque «임원결격» : World → Entity → Prop
 
 opaque «사회복지사업법결격» : World → Entity → Prop
 
-opaque «해임된날부터3년미경과» : World → Entity → Prop
-
 opaque «결격해당» : World → Entity → Entity → Prop
 
 opaque «당연퇴직» : World → Entity → Entity → Prop
@@ -470,8 +472,6 @@ opaque «성과계약서수정» : World → Entity → Entity → Prop
 opaque «성과계약서반영» : World → Entity → Entity → Prop
 
 opaque «회계연도개시전» : World → Entity → Entity → Prop
-
-opaque «임용후1개월이내» : World → Entity → Entity → Prop
 
 opaque «보수책정» : World → Entity → Prop
 
@@ -600,8 +600,6 @@ opaque «시도정책위원회» : World → Entity → Prop
 opaque «사업범위적정» : World → Entity → Prop
 
 opaque «사업수탁적정» : World → Entity → Prop
-
-opaque «위원장포함15명이내» : World → Entity → Entity → Prop
 
 opaque «사회서비스학식경험» : World → Entity → Prop
 
@@ -795,8 +793,6 @@ opaque «사회서비스원임직원» : World → Entity → Prop
 
 opaque «사회서비스원공무원아님» : World → Entity → Prop
 
-opaque «형법제129조132조적용» : World → Entity → Prop
-
 --| 사회서비스 지원 및 사회서비스원 설립ㆍ운영에 관한 법률 · L014151.A35.P1 · 정의 «경영공시»
 def «경영공시» : World → Entity → Prop :=
   fun w x => («공시/1» w x)
@@ -948,7 +944,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: 사회서비스기본계획 (x 는 사회서비스 기본계획)
     cond := fun w (x, c) => («사회서비스기본계획» w c)
     --| 행위: 수립 (사건 e 에서 x 가 c 를 수립함), 5년주기 (e 가 5년마다 반복되는 정기 기한 안에 있음)
-    act := fun w (x, c) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («5년주기» w e))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («□주기» (.period { years := 5 }) w e))) }
 
 --| 사회서비스 지원 및 사회서비스원 설립ㆍ운영에 관한 법률 · L014151.A5.P1 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity × Entity) :=
@@ -1755,7 +1751,7 @@ def A21.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사), 시도서비스원원장 (x 는 시ㆍ도 서비스원의 원장)
     subject := fun w (x, e, f) => ((«시도지사» w x) ∨ («시도서비스원원장» w x))
     --| 조건: 경영실적평가 (x 는 시ㆍ도 서비스원의 경영실적 평가(경영평가등))
-    cond := fun w (x, e, f) => ((«회계연도개시후6개월이내» w f) ∧ («경영실적평가» w e))
+    cond := fun w (x, e, f) => ((«회계연도개시후□» (.bound .le (.period { months := 6 })) w f) ∧ («경영실적평가» w e))
     --| 행위: 성과계약서수정 (e 는 x 가 성과계약서 c 를 수정하는 사건)
     act := fun w (x, e, f) => (∃ c : Entity, ((«성과계약서수정» w f c) ∧ Sym.«행위자» w f x ∧ («성과계약서성과반영» w f e))) }
 
@@ -1767,7 +1763,7 @@ def A21.N4 : NormB (Entity × Entity) :=
     --| 주체: 신임원장 (x 는 신임 원장)
     subject := fun w (x, e) => («신임원장» w x)
     --| 조건: 임용후1개월이내 (사건 e 가 임용 후 1개월 이내에 일어남)
-    cond := fun w (x, e) => («임용후1개월이내» w e e)
+    cond := fun w (x, e) => («임용후□» (.bound .le (.period { months := 1 })) w e e)
     --| 행위: 성과계약서작성 (e 는 x 가 성과계약서 c 를 작성하는 사건)
     act := fun w (x, e) => (∃ c : Entity, ((«성과계약서작성» w e c) ∧ Sym.«행위자» w e x))
     --| 면제: -
@@ -2046,7 +2042,7 @@ def A28.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 위원장포함15명이내 (y 는 위원회 x 의 위원, 위원장 포함 15명 이내로 구성)
-    act := fun w (x, y) => («위원장포함15명이내» w y x) }
+    act := fun w (x, y) => («위원장포함□» (.bound .le (.count 15 "명")) w y x) }
 
 --| 사회서비스 지원 및 사회서비스원 설립ㆍ운영에 관한 법률 · L014151.A28.P3 · 규범 N4 (declaration)
 def A28.N4 : NormB (Entity × Entity) :=

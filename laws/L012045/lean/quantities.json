@@ -1,0 +1,193 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 8,
+  "typed_age": 2,
+  "typed_denotes": 4,
+  "typed_generic": 2,
+  "unparsed": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "undeclared",
+   "name": "해당조정연도1월부터12월까지",
+   "owner": "A5.N3",
+   "reason": "digits not understood: '1'",
+   "src": "L012045.A5.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "2021년",
+   "owner": "A5.N4",
+   "reason": "digits not understood: '2021'",
+   "src": "L012045.A5.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수300000",
+   "owner": "A5.N4",
+   "src": "L012045.A5.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "65세이상",
+   "owner": "A5_2.N1",
+   "src": "L012045.A5_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 65
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "기준연금액초과200이하",
+   "owner": "A6.N2",
+   "reason": "digits not understood: '200'",
+   "src": "L012045.A6.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년주기",
+   "owner": "A9.N1",
+   "src": "L012045.A9.P1",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "65세이상",
+   "owner": "A10_2.N1",
+   "src": "L012045.A10_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 65
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일이내",
+   "owner": "A18.N1",
+   "src": "L012045.A18.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제19조제1항환수",
+   "owner": "A20.N1",
+   "src": "L012045.A20.P1",
+   "status": "typed",
+   "stem": "□환수",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012045.A19.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "90일",
+   "owner": "A22.N2",
+   "src": "L012045.A22.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 90,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "60일",
+   "owner": "A22.N2",
+   "src": "L012045.A22.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 60,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "10원미만",
+   "owner": "A24.N1",
+   "src": "L012045.A24",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 10
+     }
+    }
+   ]
+  }
+ ]
+}

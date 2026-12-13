@@ -1,0 +1,476 @@
+{
+ "counts": {
+  "ceilings_differ": 1,
+  "ceilings_no_model_cap": 5,
+  "ceilings_no_rule_amount": 1,
+  "index": 7,
+  "ref_unresolved": 1,
+  "typed": 11,
+  "typed_denotes": 3,
+  "typed_generic": 8
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 100000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 10
+      }
+     }
+    ]
+   ],
+   "id": "A78.P2",
+   "model_won": [],
+   "rule_won": [
+    100000000
+   ],
+   "src": "L009766.A78.P2",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A78.P3",
+   "model_won": [],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L009766.A78.P3",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A78.P4",
+   "model_won": [],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L009766.A78.P4",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A78.P5",
+   "model_won": [],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L009766.A78.P5",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A78.P6",
+   "model_won": [],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L009766.A78.P6",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "ge",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 7
+      }
+     }
+    ]
+   ],
+   "id": "A80.P3",
+   "model_won": [
+    0
+   ],
+   "rule_won": [],
+   "src": "L009766.A80.P3",
+   "status": "no_rule_amount"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A80.P5",
+   "model_won": [
+    5000
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L009766.A80.P5",
+   "status": "differ"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10년",
+   "owner": "A19.N1",
+   "src": "L009766.A19.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "취소사유제1호",
+   "owner": "A26_2.N3",
+   "ref": {
+    "item": 1
+   },
+   "src": "L009766.A26_2.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1개월이내",
+   "owner": "A26_5.N2",
+   "src": "L009766.A26_5.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호해당",
+   "owner": "A26_7.N1",
+   "src": "L009766.A26_7.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009766.A26_7.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5호해당",
+   "owner": "A26_7.N1",
+   "src": "L009766.A26_7.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009766.A26_7.P1.I5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조의2적용",
+   "owner": "A38_11.N1",
+   "src": "L009766.A38_11",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009766.A9_2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항직무장비사용",
+   "owner": "A48_5.N3",
+   "src": "L009766.A48_5.P3",
+   "status": "typed",
+   "stem": "□직무장비사용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009766.A48_5.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항철도사고등",
+   "owner": "A61.N2",
+   "src": "L009766.A61.P2",
+   "status": "typed",
+   "stem": "□철도사고등",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009766.A61.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항각호해당",
+   "owner": "A73.N2",
+   "src": "L009766.A73.P2",
+   "status": "typed",
+   "stem": "□각호해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009766.A73.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2분의1",
+   "owner": "A80.N4",
+   "src": "L009766.A80.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "den": 2,
+     "num": 1,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "시정명령불이행2",
+   "owner": "A82.N3",
+   "src": "L009766.A82.P1.I2_2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "보고불이행2",
+   "owner": "A82.N20",
+   "src": "L009766.A82.P1.I16",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "변경신고미이행2",
+   "owner": "A82.N26",
+   "src": "L009766.A82.P2.I3",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "변경신고미이행2",
+   "owner": "A82.N29",
+   "src": "L009766.A82.P2.I6",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "준수사항위반2",
+   "owner": "A82.N30",
+   "src": "L009766.A82.P2.I7",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "보고불이행3",
+   "owner": "A82.N40",
+   "src": "L009766.A82.P2.I12",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "선로무단출입2",
+   "owner": "A82.N46",
+   "src": "L009766.A82.P4.I3",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항죄",
+   "owner": "A78.P1",
+   "src": "L009766.A78.P1",
+   "status": "typed",
+   "stem": "□죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009766.A78.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제48조1항1호위반파손",
+   "owner": "A78.P2",
+   "src": "L009766.A78.P2",
+   "status": "typed",
+   "stem": "□위반파손",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009766.A48.P1.I1"
+    }
+   ]
+  }
+ ]
+}

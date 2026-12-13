@@ -43,6 +43,8 @@ opaque «특구교육감/1» : World → Entity → Prop
 opaque «평가/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «초중등교육법제23조적용» : World → Entity → Prop
+
 opaque «형» : World → Entity → Prop
 
 opaque «전문인력» : World → Entity → Prop
@@ -268,8 +270,6 @@ opaque «정원» : World → Entity → Entity → Prop
 opaque «특구교육감» : World → Entity → Entity → Prop
 
 opaque «지정» : World → Entity → Entity → Prop
-
-opaque «초중등교육법제23조적용» : World → Entity → Prop
 
 opaque «운영» : World → Entity → Entity → Prop
 

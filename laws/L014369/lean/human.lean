@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014369
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
 opaque «N2에의해검사질문하는자» : World → Entity → Prop
 opaque «객관» : World → Entity → Prop
 opaque «건의수용/1» : World → Entity → Prop
@@ -33,13 +32,14 @@ opaque «재협약/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출됨» : World → Entity → Prop
 opaque «지방자치단체의장» : World → Entity → Prop
-opaque «지정받은날부터60일이내» : World → Entity → Prop
 opaque «청문/3» : World → Entity → Entity → Entity → Prop
 opaque «측정목적» : World → Entity → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «평가결과» : World → Entity → Prop
 opaque «필요한» : World → Entity → Prop
 opaque «해지/3» : World → Entity → Entity → Entity → Prop
+
+opaque «지정받은날부터□» : Quantity.Value → World → Entity → Prop
 
 opaque «지역농림어업발전사업» : World → Entity → Prop
 
@@ -579,7 +579,7 @@ def A8.N15 : NormB (Entity × Entity × Entity) :=
     --| 주체: 민간운영기관 (법 제8조에 따라 지정된 지역농림어업 발전사업 운영·수행자)
     subject := fun w (x, y, z) => («민간운영기관» w x)
     --| 조건: -
-    cond := fun w (x, y, z) => («지정받은날부터60일이내» w x)
+    cond := fun w (x, y, z) => («지정받은날부터□» (.bound .le (.period { days := 60 })) w x)
     --| 행위: 작성 (사건 e 로 개체 x 가 문서 y 를 작성), 세부실시계획서 (x 는 세부 실시계획서), 승인요청 (사건 e 로 x 가 y 에게 실시계획서 승인을 요청), 지방자치단체장 (x 는 지방자치단체의 장)
     act := fun w (x, y, z) => (∃ e z : Entity, ((«작성» w e x) ∧ Sym.«대상» w e z ∧ («세부실시계획서» w z) ∧ («승인요청» w e y) ∧ Sym.«상대방» w e y ∧ («지방자치단체장» w y))) }
 
@@ -605,7 +605,7 @@ def A8.N17 : NormB (Entity × Entity × Entity) :=
     --| 조건: 세부실시계획서 (x 는 세부 실시계획서), 실시계획이행가능 (실시계획서가 실시협약 내용을 충실히 이행할 수 있다고 판단됨)
     cond := fun w (x, y, z) => ((«세부실시계획서» w y) ∧ (OT.evaluative "실시협약의 내용을 충실히 이행할 수 있다고 판단되는 경우" "L014369.A8.P7" w y))
     --| 행위: 승인 (사건 e 로 지방자치단체의 장이 실시계획서를 승인)
-    act := fun w (x, y, z) => (∃ e : Entity, ((«승인» w e x) ∧ Sym.«대상» w e y ∧ (∃ auto2 : Entity, ((«30일» w auto2) ∧ («기한» w e auto2)))))
+    act := fun w (x, y, z) => (∃ e : Entity, ((«승인» w e x) ∧ Sym.«대상» w e y ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { days := 30 })) ∧ («기한» w e auto2)))))
     --| 면제: 이행어려움 (실시계획서가 실시협약 사항을 충실히 이행하기 어렵다고 판단됨), 보완요청 (사건 e 로 지방자치단체의 장이 민간 운영기관에 실시계획서 보완을 요청)
     exempt := fun w (x, y, z) => (∃ e : Entity, ((OT.evaluative "충실히 이행하기 어렵다고 판단될 경우" "L014369.A8.P7" w y) ∧ («보완요청» w e x) ∧ Sym.«대상» w e y)) }
 

@@ -72,8 +72,6 @@ opaque «자격증발급대상» : World → Entity → Prop
 opaque «자격취득» : World → Entity → Prop
 opaque «장애아동인식교육» : World → Entity → Prop
 opaque «재지정» : World → Entity → Prop
-opaque «제1항업무» : World → Entity → Prop
-opaque «제2항업무» : World → Entity → Prop
 opaque «제공» : World → Entity → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공가능/1» : World → Entity → Prop
@@ -94,6 +92,11 @@ opaque «평가/1» : World → Entity → Prop
 opaque «포함/1» : World → Entity → Prop
 opaque «필수취소사유» : World → Entity → Prop
 opaque «휴업후재개» : World → Entity → Prop
+
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «자격정지종료후□위반» : Quantity.Value → World → Entity → Prop
+opaque «자격정지처분횟수□» : Quantity.Value → World → Entity → Prop
 
 opaque «가정아이돌봄» : World → Entity → Prop
 
@@ -771,10 +774,6 @@ opaque «아동학대관련범죄처벌» : World → Entity → Prop
 
 opaque «아동학대보호처분확정» : World → Entity → Prop
 
-opaque «자격정지처분횟수3회이상» : World → Entity → Prop
-
-opaque «자격정지종료후3년내위반» : World → Entity → Prop
-
 opaque «자격정지기간중활동» : World → Entity → Prop
 
 opaque «결격사유해당» : World → Entity → Prop
@@ -828,8 +827,6 @@ opaque «업무비밀» : World → Entity → Entity → Prop
 opaque «비밀누설» : World → Entity → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
-
-opaque «제8조위반» : World → Entity → Prop
 
 opaque «보수교육불리처우» : World → Entity → Entity → Prop
 
@@ -1804,7 +1801,7 @@ def A19_2.N6 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (y, e) => True
     --| 행위: 공공기관, 위탁 (사건 e 에서 행위자가 상대방에게 대상을 위탁한다), 업무 (x 는 휴업 후 다시 시작되는 업무)
-    act := fun w (y, e) => (∃ b c : Entity, ((«공공기관» w b) ∧ («위탁/3» w e y b) ∧ Sym.«대상» w e c ∧ (((«업무» w c) ∧ («제1항업무» w c)) ∨ («제2항업무» w c))))
+    act := fun w (y, e) => (∃ b c : Entity, ((«공공기관» w b) ∧ («위탁/3» w e y b) ∧ Sym.«대상» w e c ∧ (((«업무» w c) ∧ («□업무» (.ref "L011537.A19_2.P1") w c)) ∨ («□업무» (.ref "L011537.A19_2.P2") w c))))
     --| 대체 이행: -
     alt := fun w (y, e) => False }
 
@@ -2159,7 +2156,7 @@ def A33.N1 : NormB (Entity × Entity) :=
     --| 주체: 성평등가족부장관 (x 는 성평등가족부장관)
     subject := fun w (x, e) => («성평등가족부장관» w x)
     --| 조건: 아이돌봄사 (x 는 제7조 자격을 취득한 아이돌봄서비스 제공자 아이돌봄사), 거짓부정취득 (x 가 거짓이나 그 밖의 부정한 방법으로 자격을 취득함), 업무중고의중과실손해 (x 가 사건 e 에서 업무 수행 중 고의나 중대한 과실로 아이 또는 보호자에게 손해를 입힘), 아동복지금지행위위반처벌 (x 가 아동복지법 제17조의 금지행위를 하여 같은 법 제71조제1항에 따른 처벌을 받음), 아동학대관련범죄처벌 (x 가 아동복지법 제3조제7호의2 아동학대관련범죄로 처벌을 받음), 아동학대보호처분확정 (x 가 아동학대관련범죄로 아동학대범죄의 처벌 등에 관한 특례법 제36조제1항 보호처분이 확정됨), 자격정지처분횟수3회이상 (x 가 제32조에 따른 자격정지처분을 3회 이상 받음), 자격정지종료후3년내위반 (x 가 제32조 자격정지처분기간 종료 후 3년 이내에 자격정지처분 해당 행위를 함), 자격정지기간중활동 (x 가 제32조 자격정지처분기간에 아이돌봄사로 활동하거나 자격증을 사용하여 자격 관련 업무를 수행함), 결격사유해당 (x 가 제6조제1호부터 제6호까지의 어느 하나에 해당하게 됨)
-    cond := fun w (x, e) => ((«아이돌봄사» w e) ∧ ((«거짓부정취득» w e) ∨ («업무중고의중과실손해/1» w e) ∨ («아동복지금지행위위반처벌» w e) ∨ («아동학대관련범죄처벌» w e) ∨ («아동학대보호처분확정» w e) ∨ («자격정지처분횟수3회이상» w e) ∨ («자격정지종료후3년내위반» w e) ∨ («자격정지기간중활동» w e) ∨ («결격사유해당» w e)))
+    cond := fun w (x, e) => ((«아이돌봄사» w e) ∧ ((«거짓부정취득» w e) ∨ («업무중고의중과실손해/1» w e) ∨ («아동복지금지행위위반처벌» w e) ∨ («아동학대관련범죄처벌» w e) ∨ («아동학대보호처분확정» w e) ∨ («자격정지처분횟수□» (.bound .ge (.count 3 "회")) w e) ∨ («자격정지종료후□위반» (.bound .le (.period { years := 3 })) w e) ∨ («자격정지기간중활동» w e) ∨ («결격사유해당» w e)))
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, e) => (∃ y : Entity, ((«자격» w y) ∧ Sym.«대상» w e y ∧ («취소» w y))) }
 
@@ -2233,7 +2230,8 @@ def A35.P2.I1 : SanctionB :=
     --| 부과 요건: 지정기준위반지정 (x 가 거짓 등 부정한 방법으로 기준을 위반하여 기관 k 의 지정을 받음)
     trigger := fun w x => (∃ k : Entity, («지정기준위반지정/2» w x k))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 아이돌봄 지원법 · L011537.A35.P2.I2 · 형벌 (필수, 법원)
 def A35.P2.I2 : SanctionB :=
@@ -2243,7 +2241,8 @@ def A35.P2.I2 : SanctionB :=
     --| 부과 요건: 지정기준위반지정 (x 가 거짓 등 부정한 방법으로 기준을 위반하여 기관 k 의 지정을 받음)
     trigger := fun w x => (∃ k : Entity, («지정기준위반지정/2» w x k))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 아이돌봄 지원법 · L011537.A35.P2.I3 · 형벌 (필수, 법원)
 def A35.P2.I3 : SanctionB :=
@@ -2253,7 +2252,8 @@ def A35.P2.I3 : SanctionB :=
     --| 부과 요건: 지정기준위반지정 (x 가 거짓 등 부정한 방법으로 기준을 위반하여 기관 k 의 지정을 받음)
     trigger := fun w x => (∃ k : Entity, («지정기준위반지정/2» w x k))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 아이돌봄 지원법 · L011537.A35.P2.I4 · 형벌 (필수, 법원)
 def A35.P2.I4 : SanctionB :=
@@ -2263,7 +2263,8 @@ def A35.P2.I4 : SanctionB :=
     --| 부과 요건: 지정기준위반지정 (x 가 거짓 등 부정한 방법으로 기준을 위반하여 기관 k 의 지정을 받음)
     trigger := fun w x => (∃ k : Entity, («지정기준위반지정/2» w x k))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 아이돌봄 지원법 · L011537.A35.P2.I4_2 · 형벌 (필수, 법원)
 def A35.P2.I4_2 : SanctionB :=
@@ -2273,7 +2274,8 @@ def A35.P2.I4_2 : SanctionB :=
     --| 부과 요건: 등록기준위반등록 (x 가 거짓 등 부정한 방법으로 등록기준을 위반하여 등록함)
     trigger := fun w x => (∃ k : Entity, («등록기준위반등록/2» w x k))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 아이돌봄 지원법 · L011537.A35.P2.I5 · 형벌 (필수, 법원)
 def A35.P2.I5 : SanctionB :=
@@ -2283,7 +2285,8 @@ def A35.P2.I5 : SanctionB :=
     --| 부과 요건: 지정취소후재지정 (x 가 제17조제3항 기간 내에 지정·등록을 다시 받음)
     trigger := fun w x => (∃ i : Entity, («지정취소후재지정» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 아이돌봄 지원법 · L011537.A35.P2.I6 · 형벌 (필수, 법원)
 def A35.P2.I6 : SanctionB :=
@@ -2293,7 +2296,8 @@ def A35.P2.I6 : SanctionB :=
     --| 부과 요건: 부정비용지원 (x 가 거짓 등 부정한 방법으로 제20조 비용을 지원받음 또는 타인으로 하여금 지원받게 함)
     trigger := fun w x => (∃ i : Entity, («부정비용지원» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 아이돌봄 지원법 · L011537.A35.P2.I7 · 형벌 (필수, 법원)
 def A35.P2.I7 : SanctionB :=
@@ -2303,7 +2307,8 @@ def A35.P2.I7 : SanctionB :=
     --| 부과 요건: 비밀누설 (e 는 비밀 i 를 누설한 사건), 업무비밀 (비밀 i 는 업무수행 중 x 가 알게 된 비밀)
     trigger := fun w x => (∃ i : Entity, (∃ e : Entity, ((«비밀누설» w e i) ∧ Sym.«행위자» w e x ∧ («업무비밀» w i x))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 아이돌봄 지원법 · L011537.A37.P1 · 과태료 (필수, 성평등가족부장관|시·도지사|시장·군수·구청장)
 def A37.P1 : SanctionB :=
@@ -2311,7 +2316,7 @@ def A37.P1 : SanctionB :=
     --| 주체: -
     subject := fun w x => (∃ b : Entity, ((«자» w b) ∧ Sym.«대상» w b x))
     --| 부과 요건: 제8조위반 (x 는 제8조(명의대여 등의 금지)를 위반한 사람), 보수교육불리처우 (x 는 y 인 아이돌봄사에게 보수교육을 이유로 불리한 처우를 한 자 (제10조제2항 위반)), 변경승인미이행 (x 는 제10조의4제4항 또는 제11조제4항에 따른 변경사항에 대해 승인을 받지 아니하거나 신고하지 아니한 자), 중요변경등록미이행 (x 는 제11조의2제1항 후단에 따른 중요 사항의 변경 등록을 하지 아니한 자), 휴폐업신고미이행 (x 는 제11조의3에 따른 휴업 또는 폐업 등의 신고를 하지 아니한 자), 유사명칭사용위반 (x 는 제11조의4에 따른 유사명칭 사용금지 의무를 위반한 자), 서비스제공거부 (x 는 제13조제2항을 위반하여 정당한 사유 없이 아이돌봄서비스의 제공을 거부한 자), 우선제공미이행 (x 는 제13조의2를 위반하여 정당한 사유 없이 아이돌봄서비스를 우선적으로 제공하지 아니한 자), 자료제출검사방해 (x 는 제29조제1항에 따라 자료를 제출하지 아니하거나 거짓자료를 제출하거나 질문·검사를 거부·방해·기피하거나 거짓으로 답변한 자)
-    trigger := fun w x => ((«제8조위반» w x) ∨ (∃ y : Entity, («보수교육불리처우» w x y)) ∨ («변경승인미이행» w x) ∨ («중요변경등록미이행» w x) ∨ («휴폐업신고미이행» w x) ∨ («유사명칭사용위반» w x) ∨ («서비스제공거부» w x) ∨ («우선제공미이행» w x) ∨ («자료제출검사방해» w x))
+    trigger := fun w x => ((«□위반» (.ref "L011537.A8") w x) ∨ (∃ y : Entity, («보수교육불리처우» w x y)) ∨ («변경승인미이행» w x) ∨ («중요변경등록미이행» w x) ∨ («휴폐업신고미이행» w x) ∨ («유사명칭사용위반» w x) ∨ («서비스제공거부» w x) ∨ («우선제공미이행» w x) ∨ («자료제출검사방해» w x))
     capOk := fun w x m => (True → m ≤ 3000000)
     violates := [] }
 

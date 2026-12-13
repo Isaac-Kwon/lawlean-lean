@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011558
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «따름» : World → Entity → Prop
 opaque «변경하고자할때» : World → Entity → Prop
 opaque «분과위원회/1» : World → Entity → Prop
@@ -21,6 +20,8 @@ opaque «정책심의위원회» : World → Entity → Prop
 opaque «조사결과/1» : World → Entity → Prop
 opaque «포함/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□교육» : Quantity.Value → World → Entity → Prop
 
 opaque «사기» : World → Entity → Entity → Prop
 
@@ -267,8 +268,6 @@ opaque «경찰청장» : World → Entity → Prop
 opaque «해양경찰청장» : World → Entity → Prop
 
 opaque «예산범위» : World → Entity → Prop
-
-opaque «제2항교육» : World → Entity → Prop
 
 opaque «취업지원방식» : World → Entity → Prop
 def «취업지원방식».delegated : Delegated Unit :=
@@ -531,7 +530,7 @@ def A6.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 현황조사실시 (사건 e 로 기관 x 가 기간 c 마다 경찰공무원 보건안전 및 복지 현황에 관한 조사를 실시하는 것)
-    act := fun w x => (∃ e : Entity, ((∃ auto1 : Entity, ((«5년» w auto1) ∧ («현황조사실시» w e x auto1))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x)) }
+    act := fun w x => (∃ e : Entity, ((∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 5 })) ∧ («현황조사실시» w e x auto1))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x)) }
 
 --| 경찰공무원 보건안전 및 복지 기본법 · L011558.A6.P1 · 규범 N2 (obligation)
 --| 병렬 2/2
@@ -843,7 +842,7 @@ def A11.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, e, c) => («국가» w x)
     --| 조건: 제2항교육 (c 는 제2항에 따른 사회적응교육 및 직업교육훈련)
-    cond := fun w (x, e, c) => («제2항교육» w c)
+    cond := fun w (x, e, c) => («□교육» (.ref "L011558.A11.P2") w c)
     --| 행위: 교육비지원 (사건 e 는 제2항 교육에 드는 비용의 일부 또는 전부를 지원하는 것), 예산범위 (예산의 범위에서 (지원 방식 한정))
     act := fun w (x, e, c) => ((«교육비지원» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («예산범위» w e)) }
 

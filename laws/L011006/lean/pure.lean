@@ -49,6 +49,9 @@ opaque Pilyoinjeong : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hwansu1 : World → Entity → Prop
 
+opaque QMitQEttareum : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque GihanQ : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Jinheung : World → Entity → Prop
@@ -144,8 +147,6 @@ opaque Jakseonggwanri : World → Entity → Entity → Prop
 opaque Gukgadeiteocheojang : World → Entity → Prop
 
 opaque Hyeopui : World → Entity → Entity → Prop
-
-opaque Je1hangtonggye : World → Entity → Prop
 
 opaque Tonggyebeopjunyongjakseong : World → Entity → Entity → Prop
 
@@ -571,12 +572,6 @@ opaque Gongmuwonuije : World → Entity → Prop
 
 opaque Hyoryeokjonsok : World → Entity → Entity → Prop
 
-opaque Je42joje2ho : World → Entity → Prop
-
-opaque Je43jo : World → Entity → Prop
-
-opaque Gihan2012nyeon12wol31il : World → Entity → Prop
-
 opaque Haengwi : World → Entity → Prop
 
 opaque Beolgeum : World → Entity → Prop
@@ -598,8 +593,6 @@ opaque Yusamyeongchingsayong : World → Entity → Prop
 opaque Gwataeryobugwajingsu : World → Entity → Entity → Prop
 
 opaque Gwataeryo : World → Entity → Prop
-
-opaque Je1hangmitje2hangettareum : World → Entity → Prop
 
 def Jeongbotongsin : World → Entity → Prop :=
   fun w x => ((Jeongbo w x) ∧ (Sujipgwanryeon w x))
@@ -1176,8 +1169,8 @@ def A49_2.N1 : NormB (Entity × Entity) :=
   { src := "L011006.A49_2"
     kind := .declaration
     subject := fun w (c, k) => True
-    cond := fun w (c, k) => ((Je42joje2ho w k) ∨ (Je43jo w k))
-    act := fun w (c, k) => ((Hyoryeokjonsok w c k) ∧ (Gihan2012nyeon12wol31il w c)) }
+    cond := fun w (c, k) => ((Quantity.denotes w k (.ref "L011006.A42.I2")) ∨ (Quantity.denotes w k (.ref "L011006.A43")))
+    act := fun w (c, k) => ((Hyoryeokjonsok w c k) ∧ (GihanQ (.date ⟨2012, 12, 31⟩) w c)) }
 
 def A51.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011006.A51"
@@ -1191,7 +1184,7 @@ def A52.N2 : NormB (Entity × Entity) :=
   { src := "L011006.A52.P3"
     kind := .obligation
     subject := fun w (x, y) => (Gwahakgisuljeongbotongsinbujanggwan w x)
-    cond := fun w (x, y) => ((Gwataeryo w y) ∧ (Je1hangmitje2hangettareum w y))
+    cond := fun w (x, y) => ((Gwataeryo w y) ∧ (QMitQEttareum (.ref "L011006.A52.P1") (.ref "L011006.A52.P2") w y))
     act := fun w (x, y) => (∃ e : Entity, ((Gwataeryobugwajingsu w e y) ∧ Sym.Actor w e x ∧ Sym.Content w e y)) }
 
 def A52.P2 : SanctionB :=

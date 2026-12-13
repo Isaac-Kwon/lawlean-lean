@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010107
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
-opaque «4년» : World → Entity → Prop
 opaque «결정/3» : World → Entity → Entity → Entity → Prop
 opaque «경쟁입찰» : World → Entity → Prop
 opaque «고용검토» : World → Entity → Entity → Prop
@@ -98,7 +96,6 @@ opaque «업체/2» : World → Entity → Entity → Prop
 opaque «연구개발/2» : World → Entity → Entity → Prop
 opaque «요소» : World → Entity → Prop
 opaque «요청받음» : World → Entity → Entity → Prop
-opaque «위원장1명» : World → Entity → Prop
 opaque «위촉» : World → Entity → Prop
 opaque «유예/1» : World → Entity → Prop
 opaque «의견청취/1» : World → Entity → Prop
@@ -141,13 +138,20 @@ opaque «품질경영인증/1» : World → Entity → Prop
 opaque «품질경영인증받으려» : World → Entity → Prop
 opaque «품질보증» : World → Entity → Prop
 opaque «필요한» : World → Entity → Prop
-opaque «해당3명» : World → Entity → Prop
-opaque «해당4명» : World → Entity → Prop
 opaque «해병대사령관» : World → Entity → Prop
 opaque «행위자벌» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «허가감독근거» : World → Entity → Prop
 opaque «후행» : World → Entity → Entity → Prop
+
+opaque «□자» : Quantity.Value → World → Entity → Prop
+opaque «사용대부기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «수출후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «위원장□» : Quantity.Value → World → Entity → Prop
+opaque «유효기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «제한기간□» : Quantity.Value → World → Entity → Prop
+opaque «해당□» : Quantity.Value → World → Entity → Prop
+opaque «행위종료후□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -902,8 +906,6 @@ opaque «사용허가» : World → Entity → Entity → Prop
 
 opaque «대부» : World → Entity → Entity → Prop
 
-opaque «사용대부기간20년이내» : World → Entity → Entity → Prop
-
 opaque «기간갱신» : World → Entity → Entity → Prop
 
 opaque «영구시설물축조» : World → Entity → Entity → Prop
@@ -1244,8 +1246,6 @@ opaque «도용» : World → Entity → Entity → Prop
 
 opaque «옴부즈만» : World → Entity → Prop
 
-opaque «제6조제1항제1호자» : World → Entity → Prop
-
 opaque «직에있었던» : World → Entity → Entity → Prop
 
 opaque «하도급자» : World → Entity → Prop
@@ -1450,11 +1450,7 @@ opaque «등록» : World → Entity → Entity → Prop
 
 opaque «등록불가자» : World → Entity → Prop
 
-opaque «실형집행면제후5년미경과» : World → Entity → Prop
-
 opaque «집행유예선고유예중» : World → Entity → Prop
-
-opaque «등록취소후2년미경과» : World → Entity → Prop
 
 opaque «중요사항» : World → Entity → Prop
 def «중요사항».delegated : Delegated Unit :=
@@ -1467,8 +1463,6 @@ opaque «교부» : World → Entity → Entity → Prop
 opaque «등록증» : World → Entity → Prop
 
 opaque «신청인» : World → Entity → Prop
-
-opaque «유효기간3년» : World → Entity → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -1531,12 +1525,6 @@ opaque «수의계약체결» : World → Entity → Entity → Prop
 opaque «입찰참가자격제한받은자» : World → Entity → Prop
 
 opaque «제한사실통보» : World → Entity → Entity → Entity → Prop
-
-opaque «제한기간2년초과» : World → Entity → Prop
-
-opaque «행위종료후5년경과» : World → Entity → Prop
-
-opaque «제한기간7년» : World → Entity → Prop
 
 opaque «제한내용공개» : World → Entity → Entity → Prop
 
@@ -1705,7 +1693,7 @@ def «방산관계자» : World → Entity → Prop :=
 
 --| 방위사업법 · L010107.A50 · 정의 «수범자50»
 def «수범자50» : World → Entity → Prop :=
-  fun w x => (((«옴부즈만» w x) ∧ («위촉» w x)) ∨ (∃ auto1 : Entity, ((«제6조제1항제1호자» w auto1) ∧ («직에있었던» w x auto1))) ∨ («방산관계자» w x))
+  fun w x => (((«옴부즈만» w x) ∧ («위촉» w x)) ∨ (∃ auto1 : Entity, ((«□자» (.ref "L010107.A6.P1.I1") w auto1) ∧ («직에있었던» w x auto1))) ∨ («방산관계자» w x))
 
 --| 방위사업법 · L010107.A50 · 정의 «방위사업계약관계자»
 def «방위사업계약관계자» : World → Entity → Prop :=
@@ -2053,7 +2041,7 @@ def A9.N17 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: -
-    act := fun w x => (∃ c : Entity, ((«구성» w x c) ∧ («위원장1명» w c) ∧ («인원상한25» w c))) }
+    act := fun w x => (∃ c : Entity, ((«구성» w x c) ∧ («위원장□» (.count 1 "명") w c) ∧ («인원상한25» w c))) }
 
 --| 방위사업법 · L010107.A9.P3 · 규범 N18 (obligation)
 --| 제4항제5호 4명 이내, 제6호 3명 각각 포함
@@ -2065,7 +2053,7 @@ def A9.N18 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: -
-    act := fun w x => (∃ p q : Entity, ((«포함» w x p) ∧ («해당4명» w p) ∧ («포함» w x q) ∧ («해당3명» w q))) }
+    act := fun w x => (∃ p q : Entity, ((«포함» w x p) ∧ («해당□» (.count 4 "명") w p) ∧ («포함» w x q) ∧ («해당□» (.count 3 "명") w q))) }
 
 --| 방위사업법 · L010107.A9.P4 · 규범 N19 (constitutive)
 def A9.N19 : NormB (Entity × Entity) :=
@@ -3093,7 +3081,7 @@ def A29_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 인증받음 (x 는 품질경영인증을 받은 방산업체등)
     cond := fun w (x, a) => («인증받음/2» w x a)
     --| 행위: 품질경영인증유효 (x 는 품질경영인증의 유효기간 안에 있음), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, a) => ((«품질경영인증유효» w x) ∧ (∃ auto15 : Entity, ((«4년» w auto15) ∧ («기간/2» w x auto15)))) }
+    act := fun w (x, a) => ((«품질경영인증유효» w x) ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { years := 4 })) ∧ («기간/2» w x auto15)))) }
 
 --| 방위사업법 · L010107.A29_2.P3 · 규범 N4 (obligation)
 --| 유효기간 만료 전 갱신
@@ -3178,7 +3166,7 @@ def A32_2.N2 : NormB (Entity × Entity) :=
     --| 조건: 국유재산, 공유재산
     cond := fun w (x, y) => (∃ z : Entity, ((«국유재산» w z) ∨ («공유재산» w z)))
     --| 행위: 사용대부기간20년이내 (사용 또는 대부의 기간이 20년 이내이다)
-    act := fun w (x, y) => («사용대부기간20년이내» w x y) }
+    act := fun w (x, y) => («사용대부기간□» (.bound .le (.period { years := 20 })) w x y) }
 
 --| 방위사업법 · L010107.A32_2.P2 · 규범 N3 (power)
 def A32_2.N3 : NormB (Entity × Entity) :=
@@ -3187,7 +3175,7 @@ def A32_2.N3 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, y) => (∃ b : Entity, ((«국가» w b) ∨ («지방자치단체» w b)))
     --| 조건: 사용대부기간20년이내 (사용 또는 대부의 기간이 20년 이내이다)
-    cond := fun w (x, y) => («사용대부기간20년이내» w x y)
+    cond := fun w (x, y) => («사용대부기간□» (.bound .le (.period { years := 20 })) w x y)
     --| 행위: 기간갱신 (사용 또는 대부 기간을 갱신한다)
     act := fun w (x, y) => («기간갱신» w x y) }
 
@@ -3628,7 +3616,7 @@ def A47.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 지정받다 (x 는 방산업체 지정을 받는 자)
     act := fun w (x, y, e) => («지정받다» w x)
     --| 면제: 취소일로부터경과 (사건 e 이후 기간 3년이 경과함)
-    exempt := fun w (x, y, e) => (∃ auto16 : Entity, ((«3년» w auto16) ∧ («취소일로부터경과/2» w e auto16))) }
+    exempt := fun w (x, y, e) => (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.period { years := 3 })) ∧ («취소일로부터경과/2» w e auto16))) }
 
 --| 방위사업법 · L010107.A49.P1 · 규범 N1 (permission)
 --| y 는 조건 안에서 도입되는 방산업체 경영자; 명령 내용은 개체·보완·확장·이전 조치
@@ -3714,7 +3702,7 @@ def A50_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 승인신청 (e 는 x 가 방위사업청장에게 한 승인신청)
     cond := fun w (x, a, v) => (∃ a : Entity, ((«승인신청/1» w a) ∧ Sym.«상대방» w a x))
     --| 행위: 영향검토 (e 는 방위산업기술 보호에 미치는 영향을 검토한 사건), 60일이내 (사건 a 로부터 60일 이내에 e 가 일어난다), 승인여부통보 (e 는 승인 여부를 방산업체에 통보한 사건)
-    act := fun w (x, a, v) => (∃ y : Entity, (∃ v : Entity, ((«영향검토» w v x) ∧ Sym.«행위자» w v x ∧ Sym.«대상» w v a ∧ (Sym.timely "신청일부터 60일 이내에" "L010107.A50_3.P2" w a v) ∧ (∃ e : Entity, ((«승인여부통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e a))))) }
+    act := fun w (x, a, v) => (∃ y : Entity, (∃ v : Entity, ((«영향검토» w v x) ∧ Sym.«행위자» w v x ∧ Sym.«대상» w v a ∧ (Quantity.span .le ({ days := 60 }) w a v) ∧ (∃ e : Entity, ((«승인여부통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e a))))) }
 
 --| 방위사업법 · L010107.A50_3.P2 · 규범 N3 (power)
 def A50_3.N3 : NormB (Entity × Entity × Entity) :=
@@ -3958,7 +3946,7 @@ def A57.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 허가받지않음 (사건 e 로 행위 i 에 대해 허가를 받지 않음), 수출 (사건 e 로 개체 i 를 국외로 수출)
     cond := fun w (x, i, a, e) => ((«허가받지않음» w a i) ∧ («수출» w x i))
     --| 행위: 수출거래현황제출 (사건 e 로 개체 i 의 수출거래 현황을 방위사업청장에게 제출), 방위사업청장 (x 는 방위사업청장), 수출후20일이내 (사건 a 로부터 사건 e 까지 20일 이내)
-    act := fun w (x, i, a, e) => (∃ e : Entity, ((«수출거래현황제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto26 : Entity, ((«방위사업청장» w auto26) ∧ Sym.«상대방» w e auto26)) ∧ Sym.«대상» w e i ∧ (Sym.timely "수출 후 20일 이내에" "L010107.A57.P5" w a e))) }
+    act := fun w (x, i, a, e) => (∃ e : Entity, ((«수출거래현황제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto26 : Entity, ((«방위사업청장» w auto26) ∧ Sym.«상대방» w e auto26)) ∧ Sym.«대상» w e i ∧ («수출후□» (.bound .le (.period { days := 20 })) w a e))) }
 
 --| 방위사업법 · L010107.A57_2.P1 · 규범 N1 (obligation)
 --| 단서 각 호의 등록불가자는 면제, 방위사업청장은 상대방
@@ -4008,7 +3996,7 @@ def A57_2.N4 : NormB (Entity × Entity) :=
     --| 조건: 등록 (e 는 x 가 방위사업청장에게 군수품무역대리업의 등록을 하는 행위)
     cond := fun w (r, c) => («등록/1» w r)
     --| 행위: 유효기간3년 (c 는 등록 r 의 유효기간으로 등록일부터 3년이다)
-    act := fun w (r, c) => («유효기간3년» w c r) }
+    act := fun w (r, c) => («유효기간□» (.period { years := 3 }) w c r) }
 
 --| 방위사업법 · L010107.A57_4.P1 · 규범 N1 (obligation)
 --| 대상 사업 y 의 결속과 e 의 대상 계약 결속은 원문에 명시되지 않음
@@ -4096,7 +4084,7 @@ def A59.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 제한사실통보 (사건 e 로 x 가 제한 사실 y 를 중앙관서 z 에 통보함)
     act := fun w (x, y, z, e) => (∃ e2 : Entity, («제한사실통보/4» w e2 x y z))
     --| 면제: 제한기간2년초과 (입찰참가자격 제한 기간이 2년을 초과함)
-    exempt := fun w (x, y, z, e) => («제한기간2년초과» w y)
+    exempt := fun w (x, y, z, e) => («제한기간□» (.bound .gt (.period { years := 2 })) w y)
     --| 대체 이행: -
     alt := fun w (x, y, z, e) => False }
 
@@ -4108,11 +4096,11 @@ def A59.N4 : NormB (Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관), 방위사업청장 (x 는 방위사업청장)
     subject := fun w (x, p) => ((«국방부장관» w x) ∨ («방위사업청장» w x))
     --| 조건: 행위종료후5년경과 (제1항 각 호 행위 종료 후 5년이 지남)
-    cond := fun w (x, p) => («행위종료후5년경과» w p)
+    cond := fun w (x, p) => («행위종료후□경과» (.period { years := 5 }) w p)
     --| 행위: 입찰참가자격제한 (자 x 가 기관 y 로부터 입찰참가자격 제한을 받는다)
     act := fun w (x, p) => («입찰참가자격제한» w x p)
     --| 면제: 제한기간7년 (제1항제1·2호 위반의 제한 기간은 위반 종료일부터 7년)
-    exempt := fun w (x, p) => («제한기간7년» w p) }
+    exempt := fun w (x, p) => («제한기간□» (.period { years := 7 }) w p) }
 
 --| 방위사업법 · L010107.A59.P5 · 규범 N5 (obligation)
 def A59.N5 : NormB (Entity × Entity) :=
@@ -4206,7 +4194,8 @@ def A64.P1.I1 : SanctionB :=
     --| 부과 요건: 휴업폐업신고없음 (사람 x 가 방산업체 업의 휴업 또는 폐업을 신고 없이 함 (사건 i))
     trigger := fun w x => (∃ i : Entity, («휴업폐업신고없음» w x i))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 방위사업법 · L010107.A64.P1.I2 · 과태료 (필수, 방위사업청장)
 def A64.P1.I2 : SanctionB :=
@@ -4216,7 +4205,8 @@ def A64.P1.I2 : SanctionB :=
     --| 부과 요건: 심사결과미확인 (x 가 취업심사대상자 y 의 심사 결과를 확인하지 아니함)
     trigger := fun w x => (∃ y : Entity, («심사결과미확인» w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 방위사업법 · L010107.A32_3 · 간주 «다른법률시행자»
 def A32_3.P2 : Deeming :=

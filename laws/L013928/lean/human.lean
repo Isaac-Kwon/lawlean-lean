@@ -22,12 +22,6 @@ opaque «상급지휘관» : World → Entity → Prop
 opaque «소속» : World → Entity → Entity → Prop
 opaque «인지/3» : World → Entity → Entity → Entity → Prop
 opaque «정보» : World → Entity → Prop
-opaque «제11조» : World → Entity → Prop
-opaque «제12조» : World → Entity → Prop
-opaque «제13조» : World → Entity → Prop
-opaque «제14조» : World → Entity → Prop
-opaque «제7조» : World → Entity → Prop
-opaque «제8조» : World → Entity → Prop
 opaque «제거/1» : World → Entity → Prop
 opaque «제시» : World → Entity → Entity → Entity → Prop
 opaque «조타기조작자» : World → Entity → Prop
@@ -41,6 +35,9 @@ opaque «행사» : World → Entity → Entity → Prop
 opaque «혈액채취재측정/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «호흡조사측정/1» : World → Entity → Prop
+
+opaque «□죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «동행□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «군사경찰목적» : World → Entity → Prop
 
@@ -133,8 +130,6 @@ opaque «군사지역거주» : World → Entity → Entity → Prop
 opaque «군사지역방문» : World → Entity → Entity → Prop
 
 opaque «내국인» : World → Entity → Prop
-
-opaque «군형법제1조4항죄» : World → Entity → Entity → Prop
 
 opaque «직무적용» : World → Entity → Entity → Prop
 
@@ -233,8 +228,6 @@ opaque «연고자연락기회» : World → Entity → Entity → Entity → Pr
 opaque «연고자» : World → Entity → Entity → Prop
 
 opaque «변호인도움권고지» : World → Entity → Entity → Entity → Prop
-
-opaque «동행6시간초과» : World → Entity → Entity → Prop
 
 opaque «동행해제» : World → Entity → Entity → Entity → Prop
 
@@ -496,6 +489,10 @@ opaque «도선» : World → Entity → Entity → Prop
 def «군사지역» : World → Entity → Prop :=
   fun w x => ((«군사기지» w x) ∨ («군사시설» w x))
 
+--| 군사경찰의 직무수행에 관한 법률 · L013928.A3.I6 · 정의 «분사기등»
+def «분사기등» : World → Entity → Prop :=
+  fun w x => ((«분사기» w x) ∨ («최루작용제» w x) ∨ («최루탄» w x))
+
 --| 군사경찰의 직무수행에 관한 법률 · L013928.A3.I5 · 정의 «군사경찰장구»
 def «군사경찰장구» : World → Entity → Prop :=
   fun w x => ((«수갑» w x) ∨ («포승» w x) ∨ («경찰봉» w x) ∨ («전자충격기» w x) ∨ («전자충격총» w x) ∨ («방패» w x) ∨ («대통령령장치» w x))
@@ -503,10 +500,6 @@ def «군사경찰장구» : World → Entity → Prop :=
 --| 군사경찰의 직무수행에 관한 법률 · L013928.A3.I7 · 정의 «무기»
 def «무기» : World → Entity → Prop :=
   fun w x => ((«권총» w x) ∨ («소총» w x) ∨ («도검» w x))
-
---| 군사경찰의 직무수행에 관한 법률 · L013928.A3.I6 · 정의 «분사기등»
-def «분사기등» : World → Entity → Prop :=
-  fun w x => ((«분사기» w x) ∨ («최루작용제» w x) ∨ («최루탄» w x))
 
 --| 군사경찰의 직무수행에 관한 법률 · L013928.A3.I3 · 정의 «군사경찰장비»
 def «군사경찰장비» : World → Entity → Prop :=
@@ -586,7 +579,7 @@ def A4.N2 : NormB (Entity × Entity) :=
     --| 조건: 민간인 (x 는 민간인), 군사지역거주 (x 는 군사지역에 거주한다), 군사지역방문 (x 는 군사지역을 일시적으로 방문한다)
     cond := fun w (x, a) => ((«민간인» w x) ∧ ((«군사지역거주» w x a) ∨ («군사지역방문» w x a)))
     --| 행위: -
-    act := fun w (x, a) => ((«제7조» w x) ∧ («제8조» w x))
+    act := fun w (x, a) => ((Quantity.denotes w x (.ref "L013928.A7")) ∧ (Quantity.denotes w x (.ref "L013928.A8")))
     --| 면제: 군인 (x 는 군인 (현역에 복무하는 장교·준사관·부사관·병)), 군무원 (x 는 군무원인사법에 따른 군무원)
     exempt := fun w (x, a) => ((«군인» w x) ∨ («군무원» w x)) }
 
@@ -598,9 +591,9 @@ def A4.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c) => True
     --| 조건: 내국인 (x 는 내국인), 외국인 (x 는 외국인), 군형법제1조4항죄 (c 는 군형법 제1조제4항 각 호의 죄, x 가 범함)
-    cond := fun w (x, c) => (((«내국인» w x) ∨ («외국인» w x)) ∧ («군형법제1조4항죄» w c x))
+    cond := fun w (x, c) => (((«내국인» w x) ∨ («외국인» w x)) ∧ («□죄» (.ref "L001624.A1.P4") w c x))
     --| 행위: -
-    act := fun w (x, c) => ((«제11조» w x) ∧ («제12조» w x) ∧ («제13조» w x) ∧ («제14조» w x))
+    act := fun w (x, c) => ((Quantity.denotes w x (.ref "L013928.A11")) ∧ (Quantity.denotes w x (.ref "L013928.A12")) ∧ (Quantity.denotes w x (.ref "L013928.A13")) ∧ (Quantity.denotes w x (.ref "L013928.A14")))
     --| 면제: 군인 (x 는 군인 (현역에 복무하는 장교·준사관·부사관·병)), 군무원 (x 는 군무원인사법에 따른 군무원)
     exempt := fun w (x, c) => ((«군인» w x) ∨ («군무원» w x)) }
 
@@ -873,7 +866,7 @@ def A7.N10 : NormB (Entity × Entity) :=
     --| 조건: 동행요구 (사건 e 에서 군사경찰 x 가 사람 y 에게 가까운 군사경찰부대등 z 로 동행할 것을 요구함)
     cond := fun w (x, i) => (∃ e z : Entity, («동행요구» w e x i z))
     --| 행위: 동행6시간초과 (군사경찰 x 가 동행자 i 를 6시간을 초과하여 군사경찰부대등 또는 경찰관서에 머물게 함)
-    act := fun w (x, i) => ¬ («동행6시간초과» w x i) }
+    act := fun w (x, i) => ¬ («동행□» (.bound .gt (.period { hours := 6 })) w x i) }
 
 --| 군사경찰의 직무수행에 관한 법률 · L013928.A7.P6 · 규범 N11 (obligation)
 def A7.N11 : NormB (Entity × Entity) :=
@@ -1245,7 +1238,8 @@ def A19.P1 : SanctionB :=
     --| 부과 요건: 남용행위 (사건 e 는 개체 x 가 직권을 남용한 행위), 피해끼침 (사건 e 로 개체 y 에게 피해가 발생함)
     trigger := fun w x => (∃ y : Entity, (∃ e : Entity, ((«남용행위» w e x) ∧ («피해끼침» w e y))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 군사경찰의 직무수행에 관한 법률 · L013928.A19.P2 · 형벌 (필수, 법원)
 def A19.P2 : SanctionB :=
@@ -1255,7 +1249,8 @@ def A19.P2 : SanctionB :=
     --| 부과 요건: 술취함상당이유 (술에 취한 상태에 있다고 인정할 만한 상당한 이유), 측정요구불응 (사건 e 에서 사람 x 가 군사경찰의 측정 요구에 따르지 아니함)
     trigger := fun w x => ((OT.evaluative "술에 취한 상태에 있다고 인정할 만한 상당한 이유" "L013928.A19.P2" w x) ∧ (∃ e : Entity, («측정요구불응» w e x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .ge (.money 5000000))), ("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 군사경찰의 직무수행에 관한 법률 · L013928.A19.P3 · 형벌 (필수, 법원)
 def A19.P3 : SanctionB :=
@@ -1265,6 +1260,7 @@ def A19.P3 : SanctionB :=
     --| 부과 요건: 외국선박조타 (사건 e 에서 x 가 외국선박 y 의 조타기를 조작하거나 조작을 지시함), 도선 (사건 e 에서 x 가 선박 y 의 도선을 함), 항공기조작 (사건 e 에서 항공종사자 x 가 항공기 y 를 조작함)
     trigger := fun w x => (∃ e : Entity, ((«외국선박조타» w e x) ∨ («도선» w e x) ∨ («항공기조작» w e x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 end Lawlean.Sym.L013928

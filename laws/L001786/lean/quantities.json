@@ -1,0 +1,82 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "통틀어이탈7일이내",
+   "owner": "A9.N3",
+   "src": "L001786.A9.P2",
+   "status": "typed",
+   "stem": "통틀어이탈□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 7,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제5조의2제1항제5호기관",
+   "owner": "A11.N1",
+   "src": "L001786.A11.P1",
+   "status": "typed",
+   "stem": "□기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001786.A5_2.P1.I5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연속7일이상",
+   "owner": "A17.N3",
+   "src": "L001786.A17.P2",
+   "status": "typed",
+   "stem": "연속□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 7,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "의료법제27조적용배제",
+   "owner": "A19.N1",
+   "src": "L001786.A19",
+   "status": "typed",
+   "stem": "□적용배제",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001788.A27"
+    }
+   ]
+  }
+ ]
+}

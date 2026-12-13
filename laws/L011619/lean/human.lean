@@ -16,7 +16,6 @@ opaque «교부» : World → Entity → Prop
 opaque «국제올림픽위원회» : World → Entity → Prop
 opaque «국제장애인올림픽위원회» : World → Entity → Prop
 opaque «국회소관상임위원회» : World → Entity → Prop
-opaque «기간14일이상» : World → Entity → Prop
 opaque «기간내» : World → Entity → Entity → Prop
 opaque «기념» : World → Entity → Entity → Prop
 opaque «대회종료» : World → Entity → Prop
@@ -57,7 +56,6 @@ opaque «이사장» : World → Entity → Prop
 opaque «자금차입승인/1» : World → Entity → Prop
 opaque «재결신청/1» : World → Entity → Prop
 opaque «접수/1» : World → Entity → Prop
-opaque «제1항에따른» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출전» : World → Entity → Entity → Prop
 opaque «준공확인신청/1» : World → Entity → Prop
@@ -78,6 +76,13 @@ opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «협의요청받음» : World → Entity → Entity → Prop
 opaque «협조/2» : World → Entity → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□에따른» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «대회종료후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -681,14 +686,6 @@ opaque «징역» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
 
-opaque «제30조위반» : World → Entity → Prop
-
-opaque «징역5년이하» : World → Entity → Prop
-
-opaque «벌금2천만원이하» : World → Entity → Prop
-
-opaque «과태료500만원이하» : World → Entity → Prop
-
 opaque «과태료부과징수» : World → Entity → Entity → Prop
 
 opaque «과태료» : World → Entity → Prop
@@ -1048,7 +1045,7 @@ def A7.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 대회 (x 는 국제경기대회 (정의어))
     cond := fun w (x, i, a, e) => ((«대회» w i) ∧ («대회종료» w a) ∧ Sym.«대상» w a i ∧ Sym.«행위자» w a x)
     --| 행위: 사후평가결과 (x 는 대회에 대한 사후평가 결과), 제출 (e 는 서류 c 의 제출 행위), 문화체육관광부장관 (x 는 문화체육관광부장관), 대회종료후6개월이내 (사건 a 로부터 사건 e 가 6개월 이내)
-    act := fun w (x, i, a, e) => (∃ r : Entity, ((«사후평가결과» w r) ∧ Sym.«대상» w e r ∧ («제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ y : Entity, (Sym.«상대방» w e y ∧ («문화체육관광부장관» w y) ∧ (Sym.timely "대회종료 후 6개월 이내" "L011619.A7.P3" w a e))))) }
+    act := fun w (x, i, a, e) => (∃ r : Entity, ((«사후평가결과» w r) ∧ Sym.«대상» w e r ∧ («제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ y : Entity, (Sym.«상대방» w e y ∧ («문화체육관광부장관» w y) ∧ («대회종료후□» (.bound .le (.period { months := 6 })) w a e))))) }
 
 --| 국제경기대회 지원법 · L011619.A7.P4 · 규범 N4 (obligation)
 --| 제3항에 따라 제출된 평가결과 포함
@@ -1060,7 +1057,7 @@ def A7.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 대회 (x 는 국제경기대회 (정의어)), 대회결과 (x 는 제3항에 따라 제출된 평가결과를 포함한 대회결과)
     cond := fun w (x, i, a, e) => (∃ r : Entity, ((«대회» w i) ∧ («대회종료» w a) ∧ Sym.«대상» w a i ∧ («대회결과» w r) ∧ Sym.«대상» w a r))
     --| 행위: 대회결과 (x 는 제3항에 따라 제출된 평가결과를 포함한 대회결과), 보고 (사건 e 는 대회결과를 국회 소관 상임위원회에 보고하는 행위), 대회종료후9개월이내 (사건 a 로부터 사건 e 가 9개월 이내)
-    act := fun w (x, i, a, e) => (∃ r y : Entity, ((«대회결과» w r) ∧ («보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ Sym.«상대방» w e y ∧ («국회소관상임위원회» w y) ∧ (Sym.timely "대회 종료 후 9개월 이내" "L011619.A7.P4" w a e))) }
+    act := fun w (x, i, a, e) => (∃ r y : Entity, ((«대회결과» w r) ∧ («보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ Sym.«상대방» w e y ∧ («국회소관상임위원회» w y) ∧ («대회종료후□» (.bound .le (.period { months := 9 })) w a e))) }
 
 --| 국제경기대회 지원법 · L011619.A7.P5 · 규범 N5 (obligation)
 def A7.N5 : NormB (Entity × Entity) :=
@@ -1371,7 +1368,7 @@ def A17.N4 : NormB (Entity) :=
   { src := "L011619.A17.P4"
     kind := .constitutive
     --| 주체: 증량발행 (x 는 체육진흥투표권의 증량발행)
-    subject := fun w x => (∃ b : Entity, ((«증량발행» w b) ∧ («제1항에따른» w x b)))
+    subject := fun w x => (∃ b : Entity, ((«증량발행» w b) ∧ («□에따른» (.ref "L011619.A17.P1") w x b)))
     --| 조건: -
     cond := fun w x => True
     --| 행위: 매출총량적용대상 (x 는 사행산업통합감독위원회가 조정 또는 권고하는 매출총량의 적용을 받는 대상)
@@ -1660,7 +1657,7 @@ def A25.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 송부받다 (사건 e 로 x 가 관계 서류 사본 c 를 송부받음)
     cond := fun w (x, e, c) => ((«송부받다» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)
     --| 행위: 일반인 (x 는 일반인), 열람 (사건 f 는 일반인 y 가 내용 c 를 열람하는 행위)
-    act := fun w (x, e, c) => (∀ y : Entity, ((«일반인» w y) → (∃ f : Entity, ((«열람/3» w f y c) ∧ («기간14일이상» w f))))) }
+    act := fun w (x, e, c) => (∀ y : Entity, ((«일반인» w y) → (∃ f : Entity, ((«열람/3» w f y c) ∧ («기간□» (.bound .ge (.period { days := 14 })) w f))))) }
 
 --| 국제경기대회 지원법 · L011619.A26 · 규범 N1 (prohibition)
 --| 단서: 시장·군수·구청장이 지장이 없다고 판단하여 허가·신고를 받는 경우는 금지 적용 제외
@@ -1828,10 +1825,10 @@ def A34.N2 : NormB (Entity × Entity) :=
 def A33 : SanctionB :=
   { src := "L011619", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 제30조위반 (x 는 제30조를 위반한 자)
-    subject := fun w x => («제30조위반» w x)
+    subject := fun w x => («□위반» (.ref "L011619.A30") w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A30.N1 w (x, i, k)))
-    capOk := fun w x m => ((«징역5년이하» w x) → m ≤ 0) ∧ ((«벌금2천만원이하» w x) → m ≤ 20000000)
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 5 })) w x) → m ≤ 0) ∧ ((«벌금□» (.bound .le (.money 20000000)) w x) → m ≤ 20000000)
     violates := [] }
 
 --| 국제경기대회 지원법 · L011619.A34.P1 · 과태료 (필수, 문화체육관광부장관)
@@ -1842,7 +1839,8 @@ def A34.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A31.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 국제경기대회 지원법 · L011619 · 간주 «용도폐지된 재산»
 def A22.P3 : Deeming :=

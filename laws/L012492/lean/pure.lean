@@ -88,6 +88,10 @@ opaque Hoseupiseusihaeng1 : World → Entity → Prop
 opaque Hwakingyeolgwagirok1 : World → Entity → Prop
 opaque Hwanjagajok1 : World → Entity → Prop
 
+opaque QGirok : Quantity.Value → World → Entity → Prop
+opaque QJeongbo : Quantity.Value → World → Entity → Prop
+opaque BojongiganQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Seonui : World → Entity → Entity → Prop
 
 opaque Hwanjachoeseoniikbojang : World → Entity → Prop
@@ -131,8 +135,6 @@ opaque Uisa : World → Entity → Prop
 opaque Jikjeopjinryo : World → Entity → Entity → Prop
 
 opaque Gyehoekjakseong : World → Entity → Entity → Entity → Prop
-
-opaque T19seisang : World → Entity → Prop
 
 opaque Jikjeopjakseong : World → Entity → Entity → Prop
 
@@ -466,8 +468,6 @@ opaque Baeuja : World → Entity → Entity → Prop
 
 opaque Jikgyejonsok : World → Entity → Entity → Prop
 
-opaque Je17johaedang : World → Entity → Prop
-
 opaque Jungdanbulwonsasilhwakin : World → Entity → Entity → Prop
 
 opaque Miseongnyeonhwanja : World → Entity → Prop
@@ -477,10 +477,6 @@ def Haengbangbulmyeongdeungdaetongryeongryeongsayu.delegated : Delegated Unit :=
   { src := "L012492.A18.P1.I2", instrument := "대통령령", what := "행방불명자 등 환자가족 제외 사유" }
 
 opaque Baeujagwangye : World → Entity → Entity → Prop
-
-opaque Jikgyejonbisok1chon : World → Entity → Entity → Prop
-
-opaque Jikgyejonbisok2chon : World → Entity → Entity → Prop
 
 opaque Hyeongjejamae : World → Entity → Entity → Prop
 
@@ -517,8 +513,6 @@ opaque Ihaenggyeolgwa : World → Entity → Prop
 opaque Jungyogirok : World → Entity → Prop
 def Jungyogirok.delegated : Delegated Unit :=
   { src := "L012492.A20.I7", instrument := "대통령령", what := "연명의료중단등결정 및 그 이행에 관한 중요한 기록으로서 정하는 사항" }
-
-opaque Bojongigan10nyeon : World → Entity → Entity → Prop
 
 opaque Daetongryeong : World → Entity → Prop
 
@@ -840,11 +834,7 @@ opaque Jingyeok : World → Entity → Prop
 
 opaque Heowigirok : World → Entity → Entity → Prop
 
-opaque Je20jogirok : World → Entity → Prop
-
 opaque Jeongboyuchul : World → Entity → Entity → Prop
-
-opaque Je32jojeongbo : World → Entity → Prop
 
 opaque Yugijingyeok : World → Entity → Prop
 
@@ -1462,7 +1452,7 @@ def A20.N1 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, i, k) => (Uiryogigwanjang2 w x i)
     cond := fun w (x, i, k) => ((Yeonmyeonguiryojungdandeunggyeoljeong1 w k) ∧ (Yeonmyeonguiryojungdandeunggyeoljeongihaeng w k i) ∧ ((Yeonmyeonguiryogyehoekseo w i) ∨ (Pandangyeolgwa w i k) ∨ (Hwakingyeolgwa w i k) ∨ (Hwanjagajokjinsuljaryo w i) ∨ (Uisapyosijaryo w i) ∨ (Ihaenggyeolgwa w i) ∨ (Jungyogirok w i)))
-    act := fun w (x, i, k) => (∃ e : Entity, ((Bojon w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ (Bojongigan10nyeon w i k))) }
+    act := fun w (x, i, k) => (∃ e : Entity, ((Bojon w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ (BojongiganQ (.period { years := 10 }) w i k))) }
 
 def A21.N1 : NormB (Entity × Entity) :=
   { src := "L012492.A21.P1"
@@ -1838,16 +1828,18 @@ def A42.N1 : NormB (Entity × Entity × Entity) :=
 def A39.I2 : SanctionB :=
   { src := "L012492.A39.I2", sort := "징역", imposer := "법원", mandatory := true
     subject := fun w x => True
-    trigger := fun w x => (∃ i : Entity, ((Je20jogirok w i) ∧ (Heowigirok w x i)))
+    trigger := fun w x => (∃ i : Entity, ((QGirok (.ref "L012492.A20") w i) ∧ (Heowigirok w x i)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A39.I3 : SanctionB :=
   { src := "L012492.A39.I3", sort := "징역", imposer := "법원", mandatory := true
     subject := fun w x => True
-    trigger := fun w x => (∃ i : Entity, ((Je32jojeongbo w i) ∧ (Jeongboyuchul w x i)))
+    trigger := fun w x => (∃ i : Entity, ((QJeongbo (.ref "L012492.A32") w i) ∧ (Jeongboyuchul w x i)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A14.P5 : Deeming :=
   { src := "L012492.A14.P5"

@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000419
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «갱신/1» : World → Entity → Prop
 opaque «갱신신청/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «갱신하지않음» : World → Entity → Entity → Prop
@@ -185,6 +182,8 @@ opaque «회수폐기명령/1» : World → Entity → Prop
 opaque «흙날사업실시노력/1» : World → Entity → Prop
 opaque «흙날적합사업/1» : World → Entity → Prop
 opaque «흙날지정» : World → Entity → Prop
+
+opaque «□실천계획수립» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -420,8 +419,6 @@ opaque «수렴» : World → Entity → Entity → Prop
 
 opaque «의견수렴» : World → Entity → Prop
 
-opaque «제1항실천계획수립» : World → Entity → Entity → Prop
-
 opaque «제출» : World → Entity → Entity → Prop
 
 opaque «알림» : World → Entity → Prop
@@ -513,8 +510,6 @@ opaque «지정취소» : World → Entity → Entity → Prop
 opaque «정지기간» : World → Entity → Entity → Prop
 
 opaque «거짓부정지정» : World → Entity → Prop
-
-opaque «1년이상불이행» : World → Entity → Prop
 
 opaque «용도외사용» : World → Entity → Prop
 
@@ -2216,7 +2211,7 @@ def A8.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사이다)
     subject := fun w (x, e, y) => («시도지사» w x)
     --| 조건: 제1항실천계획수립 (e 는 제1항에 따라 시ㆍ도 실천계획을 세운 사건이다)
-    cond := fun w (x, e, y) => («제1항실천계획수립» w e x)
+    cond := fun w (x, e, y) => («□실천계획수립» (.ref "L000419.A8.P1") w e x)
     --| 행위: 제출 (e 는 개체 y 를 제출하는 행위 사건이다), 해양수산부장관 (x 는 해양수산부장관)
     act := fun w (x, e, y) => (∃ e2 : Entity, ((«제출» w e2 y) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ («해양수산부장관» w y) ∧ Sym.«상대방» w e2 y)) }
 
@@ -2547,7 +2542,7 @@ def A21.N1 : NormB (Entity) :=
     --| 조건: 인증 (x 가 y 에 대하여 유기식품등 인증을 하다)
     cond := fun w x => («인증/1» w x)
     --| 행위: 유효기간종료 (공시 c 의 유효기간이 시점 t 에 끝났다), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w x => (∃ e : Entity, ((«유효기간종료» w x e) ∧ (∃ auto3 : Entity, ((«1년» w auto3) ∧ («기간/2» w x auto3))))) }
+    act := fun w x => (∃ e : Entity, ((«유효기간종료» w x e) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 1 })) ∧ («기간/2» w x auto3))))) }
 
 --| 친환경농어업 육성 및 유기식품 등의 관리ㆍ지원에 관한 법률 · L000419.A21.P2 · 규범 N2 (obligation)
 --| 단서는 신청 상대 변경(해양수산부장관 또는 다른 인증기관)의 허용으로 처리
@@ -2586,7 +2581,7 @@ def A21.N4 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («심사결과이의자» w x)
     --| 조건: 심사결과통지받음 (x 가 사건 e 에서 심사결과를 통지받았다), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, e) => ((«심사결과통지받음» w x e) ∧ (∃ d : Entity, ((«기간» w d) ∧ (∃ auto4 : Entity, ((«30일» w auto4) ∧ («이내» w d auto4))))))
+    cond := fun w (x, e) => ((«심사결과통지받음» w x e) ∧ (∃ d : Entity, ((«기간» w d) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { days := 30 })) ∧ («이내» w d auto4))))))
     --| 행위: 재심사신청 (사건 e 에서 y 가 공시기관 x 에 재심사를 신청한다)
     act := fun w (x, e) => (∃ c : Entity, («재심사신청» w c x e)) }
 
@@ -3770,7 +3765,7 @@ def A44.N3 : NormB (Entity) :=
     --| 조건: 지정 (x 가 y 를 인증기관으로 지정하다)
     cond := fun w x => («지정/1» w x)
     --| 행위: 지정유효 (x 지정의 유효기간이 y 이다)
-    act := fun w x => (∃ auto10 : Entity, ((«5년» w auto10) ∧ («지정유효» w x auto10))) }
+    act := fun w x => (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 5 })) ∧ («지정유효» w x auto10))) }
 
 --| 친환경농어업 육성 및 유기식품 등의 관리ㆍ지원에 관한 법률 · L000419.A44.P3 · 규범 N4 (obligation)
 def A44.N4 : NormB (Entity × Entity) :=

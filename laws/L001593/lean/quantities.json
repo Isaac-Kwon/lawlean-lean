@@ -1,0 +1,213 @@
+{
+ "counts": {
+  "kept_kind": 1,
+  "ordinal": 2,
+  "typed": 11,
+  "typed_generic": 11
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "제3호외대통령령채권",
+   "owner": "A3.N2",
+   "src": "L001593.A3.P2",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제15조예외",
+   "owner": "A15.N1",
+   "src": "L001593.A15.I1",
+   "status": "typed",
+   "stem": "□예외",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001593.A15"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제15조예외",
+   "owner": "A15.N1",
+   "src": "L001593.A15.I1",
+   "status": "typed",
+   "stem": "□예외",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001593.A15"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제15조예외",
+   "owner": "A15.N2",
+   "src": "L001593.A15.I2",
+   "status": "typed",
+   "stem": "□예외",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001593.A15"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제15조예외",
+   "owner": "A15.N2",
+   "src": "L001593.A15.I2",
+   "status": "typed",
+   "stem": "□예외",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001593.A15"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제15조예외",
+   "owner": "A15.N3",
+   "src": "L001593.A15.I3",
+   "status": "typed",
+   "stem": "□예외",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001593.A15"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제15조예외",
+   "owner": "A15.N3",
+   "src": "L001593.A15.I3",
+   "status": "typed",
+   "stem": "□예외",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001593.A15"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자대항요건",
+   "owner": "A18.N3",
+   "src": "L001593.A18.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항의경우",
+   "owner": "A19.N2",
+   "src": "L001593.A19.P2",
+   "status": "typed",
+   "stem": "□의경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001593.A19.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항의경우",
+   "owner": "A19.N3",
+   "src": "L001593.A19.P3",
+   "status": "typed",
+   "stem": "□의경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001593.A19.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항의경우",
+   "owner": "A19.N4",
+   "src": "L001593.A19.P3",
+   "status": "typed",
+   "stem": "□의경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001593.A19.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항조치",
+   "owner": "A24.N2",
+   "src": "L001593.A24.P2",
+   "status": "typed",
+   "stem": "□조치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001593.A24.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자대부",
+   "owner": "A27.N1",
+   "src": "L001593.A27.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "다음연도2월말",
+   "owner": "A36.N1",
+   "src": "L001593.A36",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  }
+ ]
+}

@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001537
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개산지급금지급» : World → Entity → Entity → Prop
 opaque «개산지급승인/1» : World → Entity → Prop
@@ -107,15 +105,12 @@ opaque «자금지원/2» : World → Entity → Entity → Prop
 opaque «자료제공요청/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «자산부채이전/1» : World → Entity → Prop
 opaque «작성/3» : World → Entity → Entity → Entity → Prop
-opaque «재적위원3분의2찬성» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «전기통신사업자» : World → Entity → Prop
 opaque «전문가» : World → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정당경비/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제21조의3적용» : World → Entity → Prop
 opaque «제2종보험사고» : World → Entity → Prop
 opaque «조사/2» : World → Entity → Entity → Prop
 opaque «조사결과» : World → Entity → Entity → Prop
@@ -128,7 +123,6 @@ opaque «지원자금회수필요» : World → Entity → Prop
 opaque «징계요구/1» : World → Entity → Prop
 opaque «차감» : World → Entity → Entity → Prop
 opaque «차입/1» : World → Entity → Prop
-opaque «차입기간1년이내» : World → Entity → Prop
 opaque «차입이자감면유예/1» : World → Entity → Prop
 opaque «체결» : World → Entity → Entity → Prop
 opaque «체결됨» : World → Entity → Entity → Entity → Prop
@@ -147,6 +141,15 @@ opaque «해산/2» : World → Entity → Entity → Prop
 opaque «해임/1» : World → Entity → Prop
 opaque «회수/1» : World → Entity → Prop
 opaque «후행» : World → Entity → Entity → Prop
+
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□차입금» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «재적위원□찬성» : Quantity.Value → World → Entity → Prop
+opaque «차입기간□» : Quantity.Value → World → Entity → Prop
+
+opaque «제5호위원» : World → Entity → Prop
 
 opaque «금융회사» : World → Entity → Prop
 
@@ -220,11 +223,7 @@ opaque «위원자격» : World → Entity → Prop
 def «위원자격».delegated : Delegated Unit :=
   { src := "L001537.A9.P2", instrument := "대통령령", what := "제1항제5호 위원의 자격" }
 
-opaque «임기3년» : World → Entity → Entity → Prop
-
 opaque «연임가능» : World → Entity → Prop
-
-opaque «제5호위원» : World → Entity → Prop
 
 opaque «위원» : World → Entity → Prop
 
@@ -241,8 +240,6 @@ opaque «해제» : World → Entity → Prop
 opaque «위촉해제» : World → Entity → Entity → Prop
 
 opaque «임기내» : World → Entity → Entity → Prop
-
-opaque «제16조해당» : World → Entity → Prop
 
 opaque «직무상의무위반» : World → Entity → Prop
 
@@ -507,8 +504,6 @@ opaque «운영사항» : World → Entity → Prop
 def «운영사항».delegated : Delegated Unit :=
   { src := "L001537.A21_5.P5", instrument := "위원회 정함", what := "심의위원회 운영에 필요한 사항" }
 
-opaque «임기2년» : World → Entity → Entity → Prop
-
 opaque «회계연도» : World → Entity → Prop
 
 opaque «회계연도준거» : World → Entity → Entity → Prop
@@ -592,8 +587,6 @@ opaque «특별계정수입재원» : World → Entity → Entity → Prop
 opaque «채권발행조성자금» : World → Entity → Prop
 
 opaque «계정차입금» : World → Entity → Prop
-
-opaque «제26조차입금» : World → Entity → Prop
 
 opaque «연간보험료분» : World → Entity → Entity → Prop
 
@@ -765,8 +758,6 @@ opaque «송금인» : World → Entity → Prop
 
 opaque «매입금액» : World → Entity → Prop
 
-opaque «제25조준용대상» : World → Entity → Prop
-
 opaque «취소» : World → Entity → Prop
 
 opaque «집행» : World → Entity → Prop
@@ -836,8 +827,6 @@ def «대통령령비율».delegated : Delegated Unit :=
 opaque «최저특별기여금» : World → Entity → Nat
 
 opaque «준용규정» : World → Entity → Entity → Prop
-
-opaque «제30조규정» : World → Entity → Prop
 
 opaque «적립액» : World → Entity → Prop
 
@@ -985,8 +974,6 @@ opaque «담보목적채권» : World → Entity → Prop
 
 opaque «보험금지급공고일기준» : World → Entity → Entity → Prop
 
-opaque «제35조의2매입대상» : World → Entity → Prop
-
 opaque «소요비용뺀금액» : World → Entity → Entity → Prop
 
 opaque «개산지급금» : World → Entity → Prop
@@ -1041,8 +1028,6 @@ opaque «파산관재인» : World → Entity → Prop
 
 opaque «청산인자격» : World → Entity → Prop
 
-opaque «제21조의3준용» : World → Entity → Entity → Prop
-
 opaque «보수청구» : World → Entity → Entity → Prop
 
 opaque «정당경비» : World → Entity → Entity → Prop
@@ -1072,8 +1057,6 @@ opaque «보험가입요구불이행» : World → Entity → Prop
 opaque «보험료부담불이행» : World → Entity → Prop
 
 opaque «공제» : World → Entity → Entity → Entity → Prop
-
-opaque «제30조보험료» : World → Entity → Entity → Prop
 
 opaque «보험료미납간주» : World → Entity → Prop
 
@@ -1759,7 +1742,7 @@ def A9.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w m => True
     --| 행위: 임기3년 (x 의 임기는 3년이다)
-    act := fun w m => (∃ auto1 : Entity, ((«수3» w auto1) ∧ («임기3년» w m auto1))) }
+    act := fun w m => (∃ auto1 : Entity, ((«수3» w auto1) ∧ («임기□» (.period { years := 3 }) w m auto1))) }
 
 --| 예금자보호법 · L001537.A9.P3 · 규범 N4 (permission)
 def A9.N4 : NormB (Entity) :=
@@ -1807,7 +1790,7 @@ def A9_3.N1 : NormB (Entity × Entity) :=
     --| 조건: 임기내 (사건 e 가 위원 x 의 임기 중에 일어난다)
     cond := fun w (x, e) => («임기내» w x e)
     --| 행위: 위촉해제 (사건 e 로 위원 x 의 위촉이 해제된다 (의사에 반하여)), 직무수행곤란 (심신의 장애로 직무 수행이 매우 곤란하게 된 경우), 직무상의무위반 (x 는 이 법에 따른 직무상 의무를 위반한 상태이다), 직무계속부적당 (위원으로서 직무를 계속 수행하는 것이 부적당하게 된 경우), 제16조해당 (x 는 제16조 각 호의 어느 하나에 해당한다 (결격사유))
-    act := fun w (x, e) => ¬ (∃ e : Entity, ((«위촉해제» w e x) ∧ ¬ ((OT.evaluative "심신의 장애로 직무 수행이 매우 곤란하게 된 경우" "L001537.A9_3.P1.I2" w x) ∨ («직무상의무위반» w x) ∨ (OT.evaluative "위원으로서 직무를 계속 수행하는 것이 부적당하게 된 경우" "L001537.A9_3.P1.I3" w x) ∨ («제16조해당» w x)))) }
+    act := fun w (x, e) => ¬ (∃ e : Entity, ((«위촉해제» w e x) ∧ ¬ ((OT.evaluative "심신의 장애로 직무 수행이 매우 곤란하게 된 경우" "L001537.A9_3.P1.I2" w x) ∨ («직무상의무위반» w x) ∨ (OT.evaluative "위원으로서 직무를 계속 수행하는 것이 부적당하게 된 경우" "L001537.A9_3.P1.I3" w x) ∨ («□해당» (.ref "L001537.A16") w x)))) }
 
 --| 예금자보호법 · L001537.A9_3.P2 · 규범 N2 (constitutive)
 --| 위촉 해제 후에도 해제 전 행위의 효력은 유지됨
@@ -1879,7 +1862,7 @@ def A10.N5 : NormB (Entity) :=
     --| 면제: 예외자금지원의결 (안건 x 는 재적위원 3분의 2 이상 찬성을 요하는 자금지원 의결)
     exempt := fun w c => («예외자금지원의결» w c)
     --| 대체 이행: 의결 (e 는 위원회가 사건 k 에 대해 내리는 의결)
-    alt := fun w c => (∃ e : Entity, ((«의결» w e c) ∧ («재적위원3분의2찬성» w e))) }
+    alt := fun w c => (∃ e : Entity, ((«의결» w e c) ∧ («재적위원□찬성» (.ratio (mkRat 2 3)) w e))) }
 
 --| 예금자보호법 · L001537.A10.P5 · 규범 N6 (declaration)
 def A10.N6 : NormB (Entity × Entity) :=
@@ -2503,7 +2486,7 @@ def A21_5.N4 : NormB (Entity × Entity) :=
     --| 조건: 위원 (x 는 제9조제1항제5호에 따른 위원), 외부위촉위원 (x 는 금융·회계·법률·개인정보보호 학식과 경험이 풍부하여 사장이 위촉한 사람)
     cond := fun w (x, c) => ((«위원/2» w x c) ∧ («외부위촉위원» w x))
     --| 행위: 임기2년 (x 위원의 임기는 2년이며 연임할 수 있음)
-    act := fun w (x, c) => ((«임기2년» w x c) ∧ True) }
+    act := fun w (x, c) => ((«임기□» (.period { years := 2 }) w x c) ∧ True) }
 
 --| 예금자보호법 · L001537.A21_5.P4 · 규범 N5 (power)
 --| 위원 과반수 출석, 출석위원 과반수 찬성
@@ -2675,7 +2658,7 @@ def A24_3.N6 : NormB (Entity × Entity) :=
     --| 주체: 공사 (x 는 예금보험공사)
     subject := fun w (x, k) => («공사» w x)
     --| 조건: 계정간대출 (x 는 계정 상호간 대출이다), 누적손실과대 (누적손실 규모가 커서), 독자적건전화곤란 (독자적으로 신속한 건전화가 어려운 경우), 10년이내 (10년의 범위)
-    cond := fun w (x, k) => ((«계정간대출» w k) ∧ (OT.evaluative "누적손실 규모가 커서" "L001537.A24_3.P5" w k) ∧ (OT.evaluative "독자적으로 신속한 건전화가 어려운 경우" "L001537.A24_3.P5" w k) ∧ (OT.evaluative "10년의 범위" "L001537.A24_3.P5" w k))
+    cond := fun w (x, k) => ((«계정간대출» w k) ∧ (OT.evaluative "누적손실 규모가 커서" "L001537.A24_3.P5" w k) ∧ (OT.evaluative "독자적으로 신속한 건전화가 어려운 경우" "L001537.A24_3.P5" w k) ∧ (Quantity.denotes w k (.bound .le (.period { years := 10 }))))
     --| 행위: 이자감면 (사건 e 에서 대출 k 의 이자를 감면한다)
     act := fun w (x, k) => (∃ e : Entity, ((«이자감면» w e k) ∧ Sym.«행위자» w e x)) }
 
@@ -2723,7 +2706,7 @@ def A24_4.N3 : NormB (Entity × Entity) :=
     --| 조건: 상호저축은행구조조정특별계정 (x 는 상호저축은행 구조조정 특별계정)
     cond := fun w (k, c) => («상호저축은행구조조정특별계정» w k)
     --| 행위: 특별계정수입재원 (c 는 특별계정의 수입이 되는 재원 항목), 출연금 (x 는 공적자금상환기금으로부터의 출연금), 채권발행조성자금 (c 는 예금보험기금채권의 발행으로 조성한 자금), 계정차입금 (c 는 예금보험기금 각 계정으로부터의 차입금), 제26조차입금 (c 는 제26조에 따른 차입금), 연간보험료분 (c 는 부보금융회사가 납부하는 연간 보험료 중 특별계정 수입이 되는 보험료분), 연체료분 (c 는 제5호 보험료분에 해당하는 연체료), 채권회수자금 (x 는 취득 채권을 회수한 자금), 예금등채권회수자금 (x 는 매입한 예금등 채권을 회수한 자금), 정리지원회수자금 (x 는 부실금융회사 정리 지원자금을 회수한 자금), 운용수익수입 (c 는 예금보험기금의 운용수익과 그 밖의 수입금)
-    act := fun w (k, c) => (∀ c : Entity, ((«특별계정수입재원» w c k) ↔ ((«출연금» w c) ∨ («채권발행조성자금» w c) ∨ («계정차입금» w c) ∨ («제26조차입금» w c) ∨ («연간보험료분» w c k) ∨ («연체료분» w c k) ∨ («채권회수자금» w c) ∨ («예금등채권회수자금» w c) ∨ («정리지원회수자금» w c) ∨ («운용수익수입» w c)))) }
+    act := fun w (k, c) => (∀ c : Entity, ((«특별계정수입재원» w c k) ↔ ((«출연금» w c) ∨ («채권발행조성자금» w c) ∨ («계정차입금» w c) ∨ («□차입금» (.ref "L001537.A26") w c) ∨ («연간보험료분» w c k) ∨ («연체료분» w c k) ∨ («채권회수자금» w c) ∨ («예금등채권회수자금» w c) ∨ («정리지원회수자금» w c) ∨ («운용수익수입» w c)))) }
 
 --| 예금자보호법 · L001537.A24_4.P3 · 규범 N4 (permission)
 def A24_4.N4 : NormB (Entity × Entity) :=
@@ -2808,7 +2791,7 @@ def A26.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 필요 (대행을 필요로 하는 사정이 있는 상태 (x, i)), 차입사유 (사유 s 가 공사 x 의 차입 목적이 되는 사항 (제18조제1항제5·6·6의2호 업무, 예금보험기금채권 원리금 상환, 제26조의3제3항제1~3호 지출))
     cond := fun w (x, s, e) => ((Sym.evaluative2 "필요하면" "L001537.A20.P1" w x s) ∧ («차입사유» w x s))
     --| 행위: 차입 (사건 e 에서 개체 x 가 자금을 차입함 (x 가 행위자, 자금 항목 대상)), 자금 (x 는 공사가 차입하는 자금 (예금보험기금·상환기금·지원계정 부담)), 사전승인 (사건 a 에서 금융위원회가 공사 x 의 차입을 미리 승인함), 차입기관 (x 는 정부, 한국은행, 부보금융회사, 또는 대통령령으로 정한 기관), 일시차입 (사건 e 의 차입이 차입기간 1년 이내의 일시차입임), 한국은행 (한국은행)
-    act := fun w (x, s, e) => (∃ e : Entity, ((«차입/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto11 : Entity, ((«자금» w auto11) ∧ Sym.«대상» w e auto11)) ∧ («사전승인» w e x) ∧ (∃ b : Entity, ((«차입기관» w b) ∧ Sym.«상대방» w e b)) ∧ (∀ e2 : Entity, ((«일시차입» w e2) → ((∃ b : Entity, ((«한국은행» w b) ∧ Sym.«상대방» w e2 b)) → («차입기간1년이내» w e2))))))
+    act := fun w (x, s, e) => (∃ e : Entity, ((«차입/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto11 : Entity, ((«자금» w auto11) ∧ Sym.«대상» w e auto11)) ∧ («사전승인» w e x) ∧ (∃ b : Entity, ((«차입기관» w b) ∧ Sym.«상대방» w e b)) ∧ (∀ e2 : Entity, ((«일시차입» w e2) → ((∃ b : Entity, ((«한국은행» w b) ∧ Sym.«상대방» w e2 b)) → («차입기간□» (.bound .le (.period { years := 1 })) w e2))))))
     --| 면제: -
     exempt := fun w (x, s, e) => False }
 
@@ -2869,7 +2852,7 @@ def A26_2.N4 : NormB (Entity) :=
     --| 조건: 예금보험기금채권 (x 는 예금보험기금의 부담으로 발행되는 예금보험기금채권)
     cond := fun w y => («예금보험기금채권» w y)
     --| 행위: 소멸시효완성 (채권 y 의 소멸시효가 기간 k 로 완성됨)
-    act := fun w y => ((∃ auto14 : Entity, ((«5년» w auto14) ∧ («소멸시효완성» w y auto14))) ∧ (∃ auto15 : Entity, ((«2년» w auto15) ∧ («소멸시효완성» w y auto15)))) }
+    act := fun w y => ((∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { years := 5 })) ∧ («소멸시효완성» w y auto14))) ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { years := 2 })) ∧ («소멸시효완성» w y auto15)))) }
 
 --| 예금자보호법 · L001537.A26_2.P5 · 규범 N5 (permission)
 def A26_2.N5 : NormB (Entity × Entity) :=
@@ -3247,7 +3230,7 @@ def A31.N7 : NormB (Entity) :=
     --| 주체: 예금자등 (x 는 예금자등)
     subject := fun w r => (∃ c : Entity, («예금자등» w c))
     --| 조건: 보험금청구권 (x 는 예금자등 y 의 보험금청구권), 지급개시일 (x 는 지급의 개시일)
-    cond := fun w r => (∃ c d : Entity, ((«보험금청구권» w r c) ∧ («지급개시일» w d) ∧ (∃ auto25 : Entity, ((«5년» w auto25) ∧ («경과» w d auto25)))))
+    cond := fun w r => (∃ c d : Entity, ((«보험금청구권» w r c) ∧ («지급개시일» w d) ∧ (∃ auto25 : Entity, ((Quantity.denotes w auto25 (.period { years := 5 })) ∧ («경과» w d auto25)))))
     --| 행위: 시효소멸 (x 는 시효 완성으로 소멸한 보험금청구권)
     act := fun w r => («시효소멸» w r) }
 
@@ -3484,7 +3467,7 @@ def A35_7.N1 : NormB (Entity) :=
     --| 조건: 관리인선임 (e 는 x 를 관리인으로 선임하는 행위 (제14조의6제1항 근거))
     cond := fun w x => (∃ e : Entity, («관리인선임» w e x))
     --| 행위: 준용대상업무 (c 는 관리인으로서 수행하는 업무 중 x 에 관한 것)
-    act := fun w x => (∀ r : Entity, ((«준용대상업무» w r x) → («제21조의3적용» w r))) }
+    act := fun w x => (∀ r : Entity, ((«준용대상업무» w r x) → («□적용» (.ref "L001537.A21_3") w r))) }
 
 --| 예금자보호법 · L001537.A35_8.P1 · 규범 N1 (declaration)
 --| 상법 및 채무자회생법의 선임규정에 불구함
@@ -3910,7 +3893,7 @@ def A38_4.N2 : NormB (Entity × Entity) :=
     --| 주체: 공사 (x 는 예금보험공사)
     subject := fun w (x, d) => («공사» w x)
     --| 조건: 입증자료 (d 는 보험금 지급 또는 자금지원이 제1항에 따라 이루어졌음을 입증하는 자료)
-    cond := fun w (x, d) => ((«입증자료/1» w d) ∧ (∃ auto44 : Entity, ((«제1항» w auto44) ∧ («이루어짐» w d auto44))))
+    cond := fun w (x, d) => ((«입증자료/1» w d) ∧ (∃ auto44 : Entity, ((Quantity.denotes w auto44 (.ref "L001537.A38_4.P1")) ∧ («이루어짐» w d auto44))))
     --| 행위: 작성 (사건 e 로 x 가 의사록 y 를 작성한다)
     act := fun w (x, d) => ((«작성» w x d) ∧ («보관» w x d)) }
 
@@ -4132,7 +4115,8 @@ def A39_4 : SanctionB :=
     --| 부과 요건: 금융거래정보등 (x 는 금융거래의 내용에 대한 정보 또는 자료(금융거래정보등)), 금융거래정보등알게됨 (x 가 제21조의4에 따라 개체 i 를 알게 되었다), 목적외이용 (x 가 개체 i 를 그 목적 외의 용도로 이용한 행위)
     trigger := fun w x => (∃ i : Entity, ((«금융거래정보등» w i) ∧ («금융거래정보등알게됨» w x i) ∧ («목적외이용» w x i)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 예금자보호법 · L001537.A40.I1 · 형벌 (필수, 법원)
 def A40.N1 : SanctionB :=
@@ -4142,7 +4126,8 @@ def A40.N1 : SanctionB :=
     --| 부과 요건: 비밀누설 (x 가 비밀 c 를 누설한다)
     trigger := fun w x => (∃ c : Entity, («비밀누설» w x c))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 예금자보호법 · L001537.A40.I2 · 형벌 (필수, 법원)
 def A40.N2 : SanctionB :=
@@ -4152,7 +4137,8 @@ def A40.N2 : SanctionB :=
     --| 부과 요건: 차등보험료내용 (c 는 차등보험료율에 관한 내용), 광고활용 (x 가 내용 c 를 광고에 활용한다), 공개누설 (x 가 내용 c 를 공개 또는 누설한다)
     trigger := fun w x => (∃ c : Entity, ((«차등보험료내용» w c) ∧ ((«광고활용» w x c) ∨ («공개누설» w x c))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 예금자보호법 · L001537.A41.I1 · 형벌 (필수, 법원)
 def A41.I1 : SanctionB :=
@@ -4162,7 +4148,8 @@ def A41.I1 : SanctionB :=
     --| 부과 요건: 자료제출위반 (x 는 제21조제1항, 제21조의2제8항 후단, 제21조의4에 따른 자료를 제출하지 아니하거나 거짓 자료를 제출한 상태)
     trigger := fun w x => («자료제출위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 예금자보호법 · L001537.A41.I2 · 형벌 (필수, 법원)
 def A41.I2 : SanctionB :=
@@ -4172,7 +4159,8 @@ def A41.I2 : SanctionB :=
     --| 부과 요건: 조사거부 (x 는 제21조제2항 또는 제21조의2제7항(이해관계인 부분 제외)에 따른 조사를 거부·방해 또는 기피한 상태)
     trigger := fun w x => («조사거부» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 예금자보호법 · L001537.A43 · 벌금 (필수, 법원)
 def A43.P1 : SanctionB :=

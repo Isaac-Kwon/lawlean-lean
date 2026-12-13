@@ -82,8 +82,6 @@ opaque «추천» : World → Entity → Entity → Entity → Prop
 
 opaque «전환복무대상자» : World → Entity → Prop
 
-opaque «만18세이상» : World → Entity → Prop
-
 opaque «현역병징집결정» : World → Entity → Prop
 
 opaque «경찰대졸업예정자» : World → Entity → Prop
@@ -427,7 +425,7 @@ def A3.N1 : NormB (Entity × Entity) :=
     --| 주체: 경찰청장 (x 는 경찰청장), 해양경찰청장 (x 는 해양경찰청장)
     subject := fun w (x, y) => ((«경찰청장» w x) ∨ («해양경찰청장» w x))
     --| 조건: 전환복무대상자 (x 는 병역법 제25조제1항에 따른 전환복무 대상자가 될 의무경찰 임용예정자), 만18세이상 (x 는 18세 이상인 사람), 현역병징집결정 (x 는 현역병으로 징집이 결정된 사람 (추천 대상에서 제외))
-    cond := fun w (x, y) => ((«전환복무대상자» w y) ∧ («만18세이상» w y) ∧ ¬ («현역병징집결정» w y))
+    cond := fun w (x, y) => ((«전환복무대상자» w y) ∧ (Quantity.ageIs .ge 18 w y) ∧ ¬ («현역병징집결정» w y))
     --| 행위: 추천 (사건 e 로 x 가 y 를 추천한다)
     act := fun w (x, y) => (∃ e : Entity, ((«추천/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e y)) }
 
@@ -599,7 +597,8 @@ def A9.P2 : SanctionB :=
     --| 부과 요건: 공격 (x 가 y 를 공격했다), 직무상적 (y 는 x 가 직무상 공격해야 할 적)
     trigger := fun w x => (∃ y : Entity, ((«공격» w x y) ∧ («직무상적» w x y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 })))] }
 
 --| 의무경찰대 설치 및 운영에 관한 법률 · L001644.A9.P3 · 형벌 (필수, 법원)
 def A9.P3 : SanctionB :=
@@ -609,7 +608,8 @@ def A9.P3 : SanctionB :=
     --| 부과 요건: 초소이탈 (x 가 초소 i 를 이탈했다), 정당한사유없음 (정당한 사유 없이)
     trigger := fun w x => (∃ i : Entity, ((«초소이탈» w x i) ∧ (OT.evaluative "정당한 사유 없이" "L001644.A9.P1.I2" w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 2 }))), ("징역", (.bound .ge (.period { years := 1 })))] }
 
 --| 의무경찰대 설치 및 운영에 관한 법률 · L001644.A9.P4 · 형벌 (필수, 법원)
 def A9.P4 : SanctionB :=
@@ -619,7 +619,8 @@ def A9.P4 : SanctionB :=
     --| 부과 요건: 근무수칙위반 (x 가 근무수칙 r 을 위반했다), 직무게을리 (x 가 직무 j 를 게을리했다), 정당한사유없음 (정당한 사유 없이)
     trigger := fun w x => (∃ j r : Entity, ((«근무수칙위반» w x r) ∧ («직무게을리» w x j) ∧ (OT.evaluative "정당한 사유 없이" "L001644.A9.P1.I2" w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 1 }))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 의무경찰대 설치 및 운영에 관한 법률 · L001644.A9.P5 · 형벌 (필수, 법원)
 def A9.P5 : SanctionB :=
@@ -629,7 +630,8 @@ def A9.P5 : SanctionB :=
     --| 부과 요건: 신체상해 (x 가 y 의 신체를 상해했다), 근무기피목적 (x 가 근무를 기피할 목적을 가졌다)
     trigger := fun w x => (∃ y : Entity, ((«신체상해» w x y) ∧ («근무기피목적» w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 의무경찰대 설치 및 운영에 관한 법률 · L001644.A9.P6 · 형벌 (필수, 법원)
 def A9.P6 : SanctionB :=
@@ -639,7 +641,8 @@ def A9.P6 : SanctionB :=
     --| 부과 요건: 꾀병속임수 (x 가 꾀병이나 그 밖의 속임수를 썼다), 근무기피목적 (x 가 근무를 기피할 목적을 가졌다)
     trigger := fun w x => ((«꾀병속임수» w x) ∧ («근무기피목적» w x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 1 }))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 의무경찰대 설치 및 운영에 관한 법률 · L001644.A9.P7 · 형벌 (필수, 법원)
 def A9.P7 : SanctionB :=
@@ -649,6 +652,7 @@ def A9.P7 : SanctionB :=
     --| 부과 요건: 거짓통보보고 (x 가 직무에 관하여 거짓으로 통보 또는 보고 b 를 했다)
     trigger := fun w x => (∃ b : Entity, («거짓통보보고» w x b))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 1 }))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 end Lawlean.Sym.L001644

@@ -1,0 +1,238 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "ceilings_differ": 3,
+  "ordinal": 5,
+  "ref_unresolved": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A29.I1",
+   "model_won": [
+    2,
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L000324.A29.I1",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A29.I2",
+   "model_won": [
+    2,
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L000324.A29.I2",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A29.I3",
+   "model_won": [
+    2,
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L000324.A29.I3",
+   "status": "differ"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A30.I1",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L000324.A30.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A30.I2",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L000324.A30.I2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1종물질",
+   "owner": "def:특정물질",
+   "src": "L000324.A2.I1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제2종물질",
+   "owner": "def:특정물질",
+   "src": "L000324.A2.I1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1종물질",
+   "owner": "A2.N1",
+   "src": "L000324.A2.I1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제2종물질",
+   "owner": "A2.N1",
+   "src": "L000324.A2.I1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "제2종특정물질",
+   "owner": "A12.N2",
+   "src": "L000324.A12.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "행정기본법36조적용",
+   "owner": "A24_6.N1",
+   "ref": {
+    "art": 36
+   },
+   "src": "L000324.A24_6",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "허가취소제15조",
+   "owner": "A26.N1",
+   "src": "L000324.A26",
+   "status": "typed",
+   "stem": "허가취소□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000324.A15"
+    }
+   ]
+  }
+ ]
+}

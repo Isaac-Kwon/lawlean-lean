@@ -1,0 +1,69 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_denotes": 2,
+  "typed_generic": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "계약서2부작성",
+   "owner": "A10.N3",
+   "reason": "digits not understood: '2'",
+   "src": "L012413.A10.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "취소일로부터3년경과",
+   "owner": "A12.N3",
+   "src": "L012413.A12.P3",
+   "status": "typed",
+   "stem": "취소일로부터□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제2호",
+   "owner": "A12_2.N1",
+   "src": "L012413.A12_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012413.A12_2.P1.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제2호",
+   "owner": "A12_2.N1",
+   "src": "L012413.A12_2.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012413.A12_2.P1.I2"
+    }
+   ]
+  }
+ ]
+}

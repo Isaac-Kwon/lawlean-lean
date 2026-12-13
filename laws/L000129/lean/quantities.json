@@ -1,0 +1,224 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 11,
+  "typed_denotes": 1,
+  "typed_generic": 7,
+  "typed_span": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "매월1회이상",
+   "owner": "A6.N5",
+   "src": "L000129.A6.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "months": 1,
+       "t": "period"
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조적용제외",
+   "owner": "A7.N1",
+   "src": "L000129.A7",
+   "status": "typed",
+   "stem": "□적용제외",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000129.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "timely",
+   "name": "매년8월5일까지",
+   "owner": "A8.N1",
+   "src": "L000129.A8.P1",
+   "status": "typed",
+   "stem": "매년□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 5,
+      "month": 8,
+      "t": "day"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "90일이내",
+   "owner": "A8.N5",
+   "src": "L000129.A8.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "20일이내",
+   "owner": "A8.N6",
+   "src": "L000129.A8.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 20,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "출석3분의2찬성",
+   "owner": "A8.N8",
+   "src": "L000129.A8.P5",
+   "status": "typed",
+   "stem": "출석□찬성",
+   "values": [
+    {
+     "den": 3,
+     "num": 2,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "10일이내",
+   "owner": "A9.N2",
+   "src": "L000129.A9.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "다음연도1월1일",
+   "owner": "A10.N2",
+   "src": "L000129.A10.P2",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "day": 1,
+     "month": 1,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제13조기능",
+   "owner": "A19.N2",
+   "src": "L000129.A19.P2",
+   "status": "typed",
+   "stem": "□기능",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000129.A13"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "A19.N3",
+   "src": "L000129.A19.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항권한",
+   "owner": "A26.N2",
+   "src": "L000129.A26.P2",
+   "status": "typed",
+   "stem": "□권한",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000129.A26.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항권한",
+   "owner": "A26.N3",
+   "src": "L000129.A26.P2",
+   "status": "typed",
+   "stem": "□권한",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000129.A26.P1"
+    }
+   ]
+  }
+ ]
+}

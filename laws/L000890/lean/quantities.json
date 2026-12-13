@@ -1,0 +1,151 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ordinal": 1,
+  "typed": 5,
+  "typed_denotes": 2,
+  "typed_generic": 3,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A19.P1",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L000890.A19.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2조제3호가목학교",
+   "owner": "A14.N2",
+   "src": "L000890.A14.P2",
+   "status": "typed",
+   "stem": "□학교",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000890.A2.I3.S1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2조제3호가목학교",
+   "owner": "A14.N2",
+   "src": "L000890.A14.P2",
+   "status": "typed",
+   "stem": "□학교",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000890.A2.I3.S1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "의료법27조1항",
+   "owner": "A14_2.N2",
+   "src": "L000890.A14_2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001788.A27.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수량2이상",
+   "owner": "A15.N3",
+   "reason": "digits not understood: '2'",
+   "src": "L000890.A15.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1형당뇨저혈당아나필락시스",
+   "owner": "A15_2.N1",
+   "src": "L000890.A15_2.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "의료법27조1항적용제외",
+   "owner": "A15_2.N2",
+   "src": "L000890.A15_2.P1",
+   "status": "typed",
+   "stem": "□적용제외",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001788.A27.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년이하",
+   "owner": "A19.P1",
+   "src": "L000890.A19.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  }
+ ]
+}

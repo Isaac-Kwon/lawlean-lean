@@ -1,0 +1,42 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제5조과세자료",
+   "owner": "A8.N1",
+   "src": "L001966.A8",
+   "status": "typed",
+   "stem": "□과세자료",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001966.A5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항위반",
+   "owner": "A11.N2",
+   "src": "L001966.A11.P2",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001966.A11.P1"
+    }
+   ]
+  }
+ ]
+}

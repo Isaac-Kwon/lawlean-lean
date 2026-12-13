@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항용도외목적",
+   "owner": "A6.N3",
+   "src": "L001129.A6.P3",
+   "status": "typed",
+   "stem": "□용도외목적",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001129.A6.P1"
+    }
+   ]
+  }
+ ]
+}

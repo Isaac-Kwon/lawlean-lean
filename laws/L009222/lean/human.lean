@@ -30,6 +30,8 @@ opaque «출연/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «회부» : World → Entity → Entity → Prop
 
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «설립» : World → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
@@ -867,7 +869,7 @@ def A19.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 세입세출결산서 (i 는 매 회계연도의 세입ㆍ세출결산서), 결산서작성 (e 는 개체 x 가 결산서 i 를 작성하는 사건), 공인회계사검사 (k 는 공인회계사의 검사), 결산서검사 (e 는 결산서 i 에 대해 공인회계사의 검사를 받는 사건)
     cond := fun w (x, i, k, a) => ((«세입세출결산서» w i) ∧ («결산서작성» w x i) ∧ («공인회계사검사» w k) ∧ («결산서검사» w a i) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k)
     --| 행위: 결산서제출 (e 는 결산서 i 를 제출하는 사건), 행정안전부장관 (x 는 행정안전부장관), 회계연도종료후60일이내 (사건 a 로부터 e 가 60일 이내에 일어남)
-    act := fun w (x, i, k, a) => (∃ e : Entity, ((«결산서제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«행정안전부장관» w auto8) ∧ Sym.«상대방» w e auto8)) ∧ Sym.«내용» w e i ∧ (Sym.timely "해당 회계연도가 끝난 후 60일 이내에" "L009222.A19" w a e))) }
+    act := fun w (x, i, k, a) => (∃ e : Entity, ((«결산서제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«행정안전부장관» w auto8) ∧ Sym.«상대방» w e auto8)) ∧ Sym.«내용» w e i ∧ («회계연도종료후□» (.bound .le (.period { days := 60 })) w a e))) }
 
 --| 민주화운동기념사업회법 · L009222.A20.P1 · 규범 N1 (permission)
 --| 대상 y 는 국가기관·지방자치단체·교육기관·연구단체 등 관계인; 'their' 연결은 원문 나열

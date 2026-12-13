@@ -28,13 +28,14 @@ opaque Jeomjagyoyukwonjijeong1 : World → Entity → Prop
 opaque Jeomjajeongbosaengsan1 : World → Entity → Prop
 opaque Jeongbo : World → Entity → Prop
 opaque Jeonghada1 : World → Entity → Prop
-opaque Je1hangyogu : World → Entity → Prop
 opaque Jegong : World → Entity → Prop
 opaque Jejeong1 : World → Entity → Prop
 opaque Jiwon1 : World → Entity → Prop
 opaque Haksaeng : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
+
+opaque QYogu : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
 
@@ -635,7 +636,7 @@ def A12_2.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L012561.A12_2.P2"
     kind := .obligation
     subject := fun w (x, r, a) => (Gonggonggigwandeung w x)
-    cond := fun w (x, r, a) => ((Yeonganyoguhyeonhwang w r x) ∧ (Je1hangyogu w r))
+    cond := fun w (x, r, a) => ((Yeonganyoguhyeonhwang w r x) ∧ (QYogu (.ref "L012561.A12_2.P1") w r))
     act := fun w (x, r, a) => (∃ e : Entity, ((Jeongbotongsinmanggonggae w e r) ∧ Sym.Actor w e x ∧ (Gihan w e a) ∧ (Gonggaegihan w e a))) }
 
 def A14.N1 : NormB (Entity × Entity) :=

@@ -1,0 +1,221 @@
+{
+ "counts": {
+  "ceilings_differ": 1,
+  "typed": 9,
+  "typed_generic": 7,
+  "typed_span": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A41",
+   "model_won": [
+    0,
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L013774.A41",
+   "status": "differ"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3호부터제5호사항",
+   "owner": "A10.N2",
+   "src": "L013774.A10.P2",
+   "status": "typed",
+   "stem": "□부터□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013774.A10.P2.I3"
+    },
+    {
+     "t": "ref",
+     "uid": "L013774.A10.P2.I5"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "통보받은날부터10일이내",
+   "owner": "A14.N7",
+   "src": "L013774.A14.P6",
+   "status": "typed",
+   "stem": "통보받은날부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "이의신청수리후30일이내",
+   "owner": "A14.N8",
+   "src": "L013774.A14.P7",
+   "status": "typed",
+   "stem": "이의신청수리후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항제1호전문기관",
+   "owner": "A22.N6",
+   "src": "L013774.A22.P5",
+   "status": "typed",
+   "stem": "□전문기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013774.A22.P2.I1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기간20일이내",
+   "owner": "A33.N3",
+   "src": "L013774.A33.P3",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 20,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "기간30일이내",
+   "owner": "A33.N5",
+   "src": "L013774.A33.P5",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제39조해당",
+   "owner": "A40.N1",
+   "src": "L013774.A40",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013774.A39"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역2년이하",
+   "owner": "A41",
+   "src": "L013774.A41",
+   "status": "typed",
+   "stem": "징역□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "벌금2천만원이하",
+   "owner": "A41",
+   "src": "L013774.A41",
+   "status": "typed",
+   "stem": "벌금□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 20000000
+     }
+    }
+   ]
+  }
+ ]
+}

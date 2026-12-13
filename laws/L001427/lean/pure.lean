@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001427
 open Lawlean Lawlean.Sym
 
-opaque T60ilinae : World → Entity → Entity → Prop
 opaque Gongjeokgirok1 : World → Entity → Prop
 opaque Gwanbogejae1 : World → Entity → Prop
 opaque Gukbangbujanggwan : World → Entity → Prop
@@ -542,7 +541,7 @@ def A8_2.N1 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, i, a) => (Haengjeonganjeonbujanggwan w x)
     cond := fun w (x, i, a) => (∃ y : Entity, ((Seohunhwakjeong w i) ∨ ((Seohunchwiso w i) ∧ (Seohundaesangja2 w y i))))
-    act := fun w (x, i, a) => (∃ y : Entity, (∃ e c : Entity, ((Gwanbogejae1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (Seohundaesangja2 w y i) ∧ (Seohunsayu w c i) ∧ (T60ilinae w a e)))) }
+    act := fun w (x, i, a) => (∃ y : Entity, (∃ e c : Entity, ((Gwanbogejae1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (Seohundaesangja2 w y i) ∧ (Seohunsayu w c i) ∧ (Quantity.span .le ({ days := 60 }) w a e)))) }
 
 def A8_2.N2 : NormB (Entity × Entity) :=
   { src := "L001427.A8_2.P2"
@@ -944,13 +943,15 @@ def A38.P2 : SanctionB :=
     subject := fun w x => (∃ e c : Entity, ((Geojitjakseongjechulmokjeok w e x c) ∨ (Gongjeoksimsajaryogeojitgijae w e c)))
     trigger := fun w x => (∃ e c : Entity, ((Geojitjakseongjechulmokjeok w e x c) ∨ (Gongjeoksimsajaryogeojitgijae w e c)))
     capOk := fun w x m => ((Jingyeok w x) → m ≤ 5) ∧ ((Beolgeumaek w x) → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 def A39 : SanctionB :=
   { src := "L001427.A39", sort := "징역", imposer := "법원", mandatory := true
     subject := fun w x => (∃ z : Entity, (∃ y : Entity, ((Saram w y) ∧ (Paeyong w y z))))
     trigger := fun w x => (∃ z : Entity, ((Hunjangpojang w z) ∧ (Paeyong w x z) ∧ ¬ (Suyeobateum w x z)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 end Lawlean.Sym.L001427

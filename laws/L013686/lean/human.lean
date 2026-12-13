@@ -55,6 +55,8 @@ opaque «해양수산부령준수» : World → Entity → Prop
 opaque «해양수산부장관승인» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «지정취소후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «인식개선» : World → Entity → Prop
@@ -293,8 +295,6 @@ opaque «지정기준부적합» : World → Entity → Prop
 opaque «대통령령사항위반» : World → Entity → Prop
 def «대통령령사항위반».delegated : Delegated Unit :=
   { src := "L013686.A13.P4.I3", instrument := "대통령령", what := "지정 취소 사유가 되는 대통령령으로 정하는 사항" }
-
-opaque «지정취소후2년이내» : World → Entity → Entity → Prop
 
 opaque «지정취소자» : World → Entity → Prop
 
@@ -984,7 +984,7 @@ def A13.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, y, a) => («해양수산부장관» w x)
     --| 조건: 지정취소자 (x 는 제4항에 따라 지정이 취소된 자(법인이면 대표자 포함)), 지정취소후2년이내 (사건 a 가 지정 취소된 날부터 2년 이내에 일어남 (y 는 지정취소자))
-    cond := fun w (x, y, a) => ((«지정취소자» w y) ∧ («지정취소후2년이내» w a y))
+    cond := fun w (x, y, a) => ((«지정취소자» w y) ∧ («지정취소후□» (.bound .le (.period { years := 2 })) w a y))
     --| 행위: 재지정 (x 가 사건 e 로 y 를 해양교육전문기관으로 지정함)
     act := fun w (x, y, a) => (∃ e : Entity, ((«재지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -1296,7 +1296,8 @@ def A29.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i y : Entity, (Sym.NormB.violatedBy A10.N1 w (x, i, y)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 해양교육 및 해양문화의 활성화에 관한 법률 · L013686.A26 · 간주 «공무원»
 def A26 : Deeming :=

@@ -1,0 +1,39 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "농어업재해대책법제4조적용",
+   "owner": "A17.N4",
+   "src": "L014952.A17.P4",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000446.A4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "형법제129조등적용",
+   "owner": "A67",
+   "ref": {
+    "art": 129,
+    "law_unresolved": true
+   },
+   "src": "L014952",
+   "status": "ref_unresolved"
+  }
+ ]
+}

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000948
 open Lawlean Lawlean.Sym
 
-opaque «고등교육법33조2항학력» : World → Entity → Prop
 opaque «두다/1» : World → Entity → Prop
 opaque «부설/1» : World → Entity → Prop
 opaque «사관학교교과» : World → Entity → Prop
@@ -16,6 +15,9 @@ opaque «설치/1» : World → Entity → Prop
 opaque «임명/1» : World → Entity → Prop
 opaque «입학자격요건/1» : World → Entity → Prop
 opaque «충족» : World → Entity → Entity → Prop
+
+opaque «□학력» : Quantity.Value → World → Entity → Prop
+opaque «수업연한□» : Quantity.Value → World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
 
@@ -30,10 +32,6 @@ opaque «교육» : World → Entity → Entity → Prop
 opaque «대학원» : World → Entity → Prop
 
 opaque «부설» : World → Entity → Entity → Prop
-
-opaque «수업연한4년» : World → Entity → Prop
-
-opaque «수업연한2년» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
 
@@ -198,7 +196,7 @@ def A2.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 수업연한4년 (x 의 수업연한은 4년이다)
-    act := fun w x => («수업연한4년» w x) }
+    act := fun w x => («수업연한□» (.period { years := 4 }) w x) }
 
 --| 사관학교 설치법 · L000948.A2.P2 · 규범 N2 (constitutive)
 --| 제2항: 대학원의 수업연한은 2년으로 한다
@@ -210,7 +208,7 @@ def A2.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 수업연한2년 (x 의 수업연한은 2년이다)
-    act := fun w x => («수업연한2년» w x) }
+    act := fun w x => («수업연한□» (.period { years := 2 }) w x) }
 
 --| 사관학교 설치법 · L000948.A3.P1 · 규범 N1 (obligation)
 --| 각 호 요건 모두 충족(AND). 1호 연령상한 연장은 대통령령 위임 조건부 예외로 보며 별도 정의 필요
@@ -232,7 +230,7 @@ def A3.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 학력 (고등교육법 제33조제1항에 따른 학력 (x 가 학력 c 를 가짐)), 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
-    cond := fun w x => ((∃ auto1 : Entity, ((«고등교육법33조2항학력» w auto1) ∧ («학력» w x auto1))) ∧ («사람» w x))
+    cond := fun w x => ((∃ auto1 : Entity, ((«□학력» (.ref "L000899.A33.P2") w auto1) ∧ («학력» w x auto1))) ∧ («사람» w x))
     --| 행위: 대학원입학자격 (x 는 대학원 입학 가능한 사람), 현역장교 (x 는 소령 이하의 현역 장교), 지정기관직원
     act := fun w x => ((«대학원입학자격» w x) ↔ ((«현역장교» w x) ∨ («지정기관직원» w x))) }
 

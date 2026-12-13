@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014613
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «개선명령/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «계약체결/1» : World → Entity → Prop
@@ -54,9 +53,6 @@ opaque «자원안보위기대응활동» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «점검분석/1» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제2항» : World → Entity → Prop
-opaque «제3항» : World → Entity → Prop
 opaque «조치/1» : World → Entity → Prop
 opaque «조치비용지원/1» : World → Entity → Prop
 opaque «주기» : World → Entity → Entity → Prop
@@ -972,7 +968,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, y) => True
     --| 행위: 수립 (사건 e 가 개체 y 를 수립하는 행위), 자원안보기본계획 (x 는 산업통상부장관이 수립·시행하는 자원안보기본계획), 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장), 협의 (사건 e 에서 행위자가 상대방과 사항 y 를 협의함)
-    act := fun w (x, e, y) => (∃ z : Entity, (∃ e y : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («자원안보기본계획» w y) ∧ («관계중앙행정기관장» w z) ∧ («협의» w e z) ∧ (∃ auto4 : Entity, ((«5년» w auto4) ∧ («주기» w e auto4)))))) }
+    act := fun w (x, e, y) => (∃ z : Entity, (∃ e y : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («자원안보기본계획» w y) ∧ («관계중앙행정기관장» w z) ∧ («협의» w e z) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 5 })) ∧ («주기» w e auto4)))))) }
 
 --| 국가자원안보 특별법 · L014613.A5.P1 · 규범 N2 (permission)
 def A5.N2 : NormB (Entity × Entity × Entity) :=
@@ -1691,7 +1687,7 @@ def A16.N7 : NormB (Entity × Entity) :=
     --| 조건: 다른법률규정 (x 는 다른 법률이 비축계획에 관한 사항을 규정하고 있는 핵심자원), 비축계획 (x 는 핵심자원에 관한 비축계획)
     cond := fun w (p, r) => ((«다른법률규정» w r) ∧ («비축계획» w p))
     --| 행위: -
-    act := fun w (p, r) => ¬ ((«제1항» w p) ∨ («제2항» w p) ∨ («제3항» w p)) }
+    act := fun w (p, r) => ¬ ((Quantity.denotes w p (.ref "L014613.A16.P1")) ∨ (Quantity.denotes w p (.ref "L014613.A16.P2")) ∨ (Quantity.denotes w p (.ref "L014613.A16.P3"))) }
 
 --| 국가자원안보 특별법 · L014613.A17.P1 · 규범 N1 (permission)
 def A17.N1 : NormB (Entity × Entity) :=

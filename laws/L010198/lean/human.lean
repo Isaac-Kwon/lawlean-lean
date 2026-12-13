@@ -50,6 +50,8 @@ opaque «행정청» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «확인필요» : World → Entity → Prop
 
+opaque «□지원» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
@@ -232,8 +234,6 @@ opaque «납품기업» : World → Entity → Prop
 
 opaque «미지정기업» : World → Entity → Prop
 
-opaque «신청일이전2년실직» : World → Entity → Prop
-
 opaque «대통령령위임사항» : World → Entity → Prop
 def «대통령령위임사항».delegated : Delegated Unit :=
   { src := "L010198.A11.P4", instrument := "대통령령", what := "신청권자, 신청·지정의 방법·절차, 납품기업의 범위 등 필요한 사항" }
@@ -269,10 +269,6 @@ opaque «사업자» : World → Entity → Prop
 opaque «통상대응지원업종영위» : World → Entity → Prop
 
 opaque «상시근로자» : World → Entity → Prop
-
-opaque «제12조지원» : World → Entity → Entity → Prop
-
-opaque «제13조지원» : World → Entity → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
 
@@ -870,7 +866,7 @@ def A13_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 통상영향폐업 (y 가 통상영향으로 인하여 폐업한 상태), 1인사업주 (부가가치세법 제3조제1항제1호에 따른 사업자로서 상시근로자 없이 통상대응지원업종을 영위하는 자)
     cond := fun w (x, y) => ((«통상영향폐업» w y) ∧ («1인사업주» w y))
     --| 행위: 지원 (e 는 개체 y 에게 x 를 지원하는 행위), 제12조지원 (제12조 정보제공·상담 지원), 제13조지원 (제13조 전직 지원시책 및 비용 지원)
-    act := fun w (x, y) => ((«지원» w x y) ∧ ((«제12조지원» w x y) ∨ («제13조지원» w x y))) }
+    act := fun w (x, y) => ((«지원» w x y) ∧ ((«□지원» (.ref "L010198.A12") w x y) ∨ («□지원» (.ref "L010198.A13") w x y))) }
 
 --| 통상환경변화 대응 및 지원 등에 관한 법률 · L010198.A14.P1 · 규범 N1 (permission)
 def A14.N1 : NormB (Entity × Entity) :=

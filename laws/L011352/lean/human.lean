@@ -33,7 +33,6 @@ opaque «인가/1» : World → Entity → Prop
 opaque «인가받다» : World → Entity → Prop
 opaque «자료협조요청/1» : World → Entity → Prop
 opaque «전문기관지정/1» : World → Entity → Prop
-opaque «제1호해당» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «지원내용» : World → Entity → Entity → Prop
 opaque «지정/1» : World → Entity → Prop
@@ -45,6 +44,8 @@ opaque «표준화대상» : World → Entity → Prop
 opaque «표준화촉진목적» : World → Entity → Prop
 opaque «해외시장진출활성화» : World → Entity → Prop
 opaque «협조를» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «사형» : World → Entity → Prop
 
@@ -944,7 +945,7 @@ def A17.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, y, i, e) => (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 면제: 취소의무 (x 는 지정을 취소하여야 하는 사유에 해당하는 사건 (제1호 부정지정)), 부정지정 (기관 y 가 거짓이나 부정한 방법으로 지정을 받은 사실)
-    exempt := fun w (x, y, i, e) => (∃ b : Entity, ((«취소의무» w b) ∧ («부정지정» w i y) ∧ («제1호해당» w b))) }
+    exempt := fun w (x, y, i, e) => (∃ b : Entity, ((«취소의무» w b) ∧ («부정지정» w i y) ∧ («□해당» (.ref "L011352.A17.P3.I1") w b))) }
 
 --| 외식산업 진흥법 · L011352.A17_2 · 규범 N1 (obligation)
 --| 처분을 하려면 청문을 하여야 한다는 선행 요건형 의무. 처분 시점에 청문 실시가 선행되어야 함
@@ -1002,7 +1003,8 @@ def A20.P1 : SanctionB :=
     --| 부과 요건: 외식사업자 (x 는 외식사업을 영위하는 자), 우수표시 (x 가 개체 i 에 우수 외식사업자 표시를 하였다), 지정받다 (x 가 사건 e 에서 제17조에 따른 지정을 받았다)
     trigger := fun w x => (∀ x i : Entity, (((«외식사업자» w x) ∧ («우수표시» w x i) ∧ ¬ («지정받다» w x i)) → True))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 외식산업 진흥법 · L011352.A19 · 간주 «공무원»
 def A19 : Deeming :=

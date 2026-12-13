@@ -7,11 +7,13 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001135
 open Lawlean Lawlean.Sym
 
-opaque «2주» : World → Entity → Prop
 opaque «구성원» : World → Entity → Entity → Prop
 opaque «기한» : World → Entity → Entity → Prop
 opaque «적용» : World → Entity → Prop
 opaque «형감경» : World → Entity → Prop
+
+opaque «□단체» : Quantity.Value → World → Entity → Prop
+opaque «유기징역□» : Quantity.Value → World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -65,10 +67,6 @@ opaque «형장단기가중» : World → Entity → Entity → Prop
 
 opaque «자금제공» : World → Entity → Entity → Entity → Prop
 
-opaque «제4조단체» : World → Entity → Prop
-
-opaque «유기징역3년이상» : World → Entity → Prop
-
 opaque «미수범처벌» : World → Entity → Prop
 
 opaque «제외범죄» : World → Entity → Prop
@@ -112,8 +110,6 @@ opaque «정보누설» : World → Entity → Entity → Prop
 opaque «도주용이» : World → Entity → Entity → Entity → Prop
 
 opaque «수수요구약속» : World → Entity → Entity → Prop
-
-opaque «제1항죄» : World → Entity → Entity → Prop
 
 opaque «관할» : World → Entity → Entity → Prop
 
@@ -205,7 +201,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, c, k) => («사람» w x)
     --| 조건: 제4조단체 (x 는 제4조제1항의 단체 또는 집단 (범죄를 목적으로 하는 단체)), 단체이용범죄 (y 는 x 가 제4조제1항 단체 또는 집단을 이용하여 범하게 한 죄 c), 범죄 (x 는 범죄 (구성요건에 해당하고 위법·유책한 행위))
-    cond := fun w (x, c, k) => ((«제4조단체» w k) ∧ («단체이용범죄» w x c) ∧ («범죄» w c))
+    cond := fun w (x, c, k) => ((«□단체» (.ref "L001135.A4") w k) ∧ («단체이용범죄» w x c) ∧ («범죄» w c))
     --| 행위: 형장단기가중 (사건 e 는 죄 c 에 대한 형의 장기 및 단기를 2분의 1까지 가중하는 것)
     act := fun w (x, c, k) => (∃ e : Entity, ((«형장단기가중» w e c) ∧ Sym.«행위자» w e x)) }
 
@@ -217,9 +213,9 @@ def A5.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, g, m, e) => («사람» w x)
     --| 조건: 제4조단체 (x 는 제4조제1항의 단체 또는 집단 (범죄를 목적으로 하는 단체)), 자금제공 (사건 e 는 x 가 단체 또는 집단 g 의 구성ㆍ유지를 위하여 자금 m 을 제공한 것)
-    cond := fun w (x, g, m, e) => ((«제4조단체» w g) ∧ ¬ («구성원» w x g) ∧ («자금제공» w e x g) ∧ Sym.«대상» w e m)
+    cond := fun w (x, g, m, e) => ((«□단체» (.ref "L001135.A4") w g) ∧ ¬ («구성원» w x g) ∧ («자금제공» w e x g) ∧ Sym.«대상» w e m)
     --| 행위: 유기징역3년이상 (형 h 는 3년 이상의 유기징역)
-    act := fun w (x, g, m, e) => (∃ h : Entity, ((«유기징역3년이상» w h) ∧ Sym.«행위자» w e x)) }
+    act := fun w (x, g, m, e) => (∃ h : Entity, ((«유기징역□» (.bound .ge (.period { years := 3 })) w h) ∧ Sym.«행위자» w e x)) }
 
 --| 폭력행위 등 처벌에 관한 법률 · L001135.A6 · 규범 N1 (declaration)
 --| 선언적 규정: 제2조·제3조·제4조제2항·제5조의 미수범은 처벌한다는 취지; 제외범죄 목록은 형법 열거 죄명
@@ -293,7 +289,7 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 요구접수 (x 가 제1항 요구를 받음)
     cond := fun w (y, z, e) => (∃ w' : Entity, («요구접수» w y w'))
     --| 행위: 행정처분 (x 가 사법경찰관리 y 에 대해 행정처분을 함), 통보 (x 가 사건 e 를 관할 지방공소청장에게 통보함)
-    act := fun w (y, z, e) => (∃ c f : Entity, ((«행정처분» w y z) ∧ («통보» w f y c) ∧ (∃ auto1 : Entity, ((«2주» w auto1) ∧ («기한» w f auto1))))) }
+    act := fun w (y, z, e) => (∃ c f : Entity, ((«행정처분» w y z) ∧ («통보» w f y c) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { weeks := 2 })) ∧ («기한» w f auto1))))) }
 
 --| 폭력행위 등 처벌에 관한 법률 · L001135 · 형벌 (필수, 법원)
 def A5.P2 : SanctionB :=

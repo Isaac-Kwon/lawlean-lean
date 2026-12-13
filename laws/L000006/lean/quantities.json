@@ -1,0 +1,96 @@
+{
+ "counts": {
+  "typed": 5,
+  "typed_denotes": 2,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1회",
+   "owner": "def:단수여권",
+   "src": "L000006.A4.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "여권발급근거_제12조의3",
+   "owner": "A6.N1",
+   "src": "L000006.A6.P1",
+   "status": "typed",
+   "stem": "여권발급근거_□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000006.A12_3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "여권발급근거_제9조제4항단서",
+   "owner": "A6.N1",
+   "src": "L000006.A6.P1",
+   "status": "typed",
+   "stem": "여권발급근거_□단서",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000006.A9.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "유효기간1년이내",
+   "owner": "A6.N1",
+   "src": "L000006.A6.P1",
+   "status": "typed",
+   "stem": "유효기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A11.N3",
+   "src": "L000006.A11.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

@@ -16,9 +16,11 @@ opaque Maryeon : World → Entity → Prop
 opaque Yogu1 : World → Entity → Prop
 opaque Jaryosujiphyeopjoyocheong1 : World → Entity → Prop
 opaque Jeomgeom1 : World → Entity → Prop
-opaque Je1hangwiban : World → Entity → Prop
 opaque Jechul : World → Entity → Prop
 opaque Tongbo1 : World → Entity → Prop
+
+opaque QGwasejaryo : Quantity.Value → World → Entity → Prop
+opaque QWiban : Quantity.Value → World → Entity → Prop
 
 opaque Dareunbeopryulteukbyeolgyujeong : World → Entity → Prop
 
@@ -125,8 +127,6 @@ opaque Boyu : World → Entity → Entity → Prop
 opaque Semugwanseouijang : World → Entity → Prop
 
 opaque Gwasejaryojechulgigwanuijang : World → Entity → Prop
-
-opaque Je5jogwasejaryo : World → Entity → Prop
 
 opaque Guksecheongjang : World → Entity → Prop
 
@@ -287,7 +287,7 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001966.A8"
     kind := .permission
     subject := fun w (x, i, y, e) => (Semugwanseouijang w x)
-    cond := fun w (x, i, y, e) => ((Jaryo w i) ∧ ¬ (Je5jogwasejaryo w i) ∧ (OT.evaluative "과세자료로 활용할 가치가 있다고 인정되는" "L001966.A8" w i) ∧ (Boyu w y i) ∧ (Gwasejaryojechulgigwanuijang w y))
+    cond := fun w (x, i, y, e) => ((Jaryo w i) ∧ ¬ (QGwasejaryo (.ref "L001966.A5") w i) ∧ (OT.evaluative "과세자료로 활용할 가치가 있다고 인정되는" "L001966.A8" w i) ∧ (Boyu w y i) ∧ (Gwasejaryojechulgigwanuijang w y))
     act := fun w (x, i, y, e) => (∃ e : Entity, ((Jaryosujiphyeopjoyocheong1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Object w e i)) }
 
 def A9.N1 : NormB (Entity × Entity) :=
@@ -330,7 +330,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L001966.A11.P2"
     kind := .obligation
     subject := fun w (x, i, e) => (Semugongmuwon w x)
-    cond := fun w (x, i, e) => ((Jegongyogu w e i) ∧ (Je1hangwiban w i))
+    cond := fun w (x, i, e) => ((Jegongyogu w e i) ∧ (QWiban (.ref "L001966.A11.P1") w i))
     act := fun w (x, i, e) => (Geobu w e i) }
 
 def A11.N3 : NormB (Entity × Entity × Entity) :=

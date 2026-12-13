@@ -1,0 +1,74 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ordinal": 1,
+  "ref_unresolved": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 1000000
+      }
+     }
+    ]
+   ],
+   "id": "A41.P1",
+   "model_won": [
+    1000000
+   ],
+   "rule_won": [
+    1000000
+   ],
+   "src": "L001846.A41.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "undeclared",
+   "name": "제3조제28호권리",
+   "owner": "def:수도시설관리권",
+   "ref": {
+    "art": 3,
+    "item": 28
+   },
+   "src": "L001846.A4.P4",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "자기또는제3자",
+   "owner": "A17_3.N1",
+   "src": "L001846.A17_3.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항하천관리",
+   "owner": "A26.N2",
+   "src": "L001846.A26.P2",
+   "status": "typed",
+   "stem": "□하천관리",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001846.A26.P1"
+    }
+   ]
+  }
+ ]
+}

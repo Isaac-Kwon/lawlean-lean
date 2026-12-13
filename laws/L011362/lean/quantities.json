@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제N1조적용",
+   "owner": "A8.N2",
+   "src": "L011362.A8.P2",
+   "status": "typed",
+   "stem": "제N□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011362.A1"
+    }
+   ]
+  }
+ ]
+}

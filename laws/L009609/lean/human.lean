@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009609
 open Lawlean Lawlean.Sym
 
-opaque «1개월이내/1» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
 opaque «가족유족» : World → Entity → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «갱신허가신청/3» : World → Entity → Entity → Entity → Prop
@@ -76,7 +74,6 @@ opaque «이식/1» : World → Entity → Prop
 opaque «인체조직이식필요» : World → Entity → Prop
 opaque «절차속행/1» : World → Entity → Prop
 opaque «정지명령위반» : World → Entity → Entity → Prop
-opaque «제15조의2및제15조의3사항» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «조직/2» : World → Entity → Entity → Prop
 opaque «조직관리/2» : World → Entity → Entity → Prop
@@ -85,7 +82,6 @@ opaque «조직수입/1» : World → Entity → Prop
 opaque «조직은행외의자» : World → Entity → Prop
 opaque «조직은행의장» : World → Entity → Prop
 opaque «조직은행종사» : World → Entity → Prop
-opaque «조직제9조해당» : World → Entity → Prop
 opaque «조치필요» : World → Entity → Prop
 opaque «존중» : World → Entity → Prop
 opaque «주고받기약속/1» : World → Entity → Prop
@@ -109,6 +105,14 @@ opaque «허가오인표시/1» : World → Entity → Prop
 opaque «허가지정가능» : World → Entity → Prop
 opaque «허가지정취소» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
+
+opaque «□□□위반» : Quantity.Value → Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□및□사항» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «승계기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «조직□해당» : Quantity.Value → World → Entity → Prop
+
+opaque «제6호제외조직» : World → Entity → Prop
 
 opaque «완전성» : World → Entity → Prop
 
@@ -378,8 +382,6 @@ opaque «유해물질노출기증» : World → Entity → Prop
 
 opaque «암전이우려» : World → Entity → Prop
 
-opaque «제8조13조17조위반» : World → Entity → Prop
-
 opaque «준하는위해조직» : World → Entity → Prop
 def «준하는위해조직».delegated : Delegated Unit :=
   { src := "L009609.A9.I7", instrument := "총리령", what := "제1호부터 제6호까지에 준하여 이식대상자의 생명·신체에 위해를 가할 우려가 있어 이식에 적합하지 아니하다고 정하는 조직" }
@@ -397,8 +399,6 @@ opaque «유가족» : World → Entity → Prop
 opaque «심사평가원» : World → Entity → Prop
 
 opaque «확인결과통보» : World → Entity → Entity → Prop
-
-opaque «제9조해당» : World → Entity → Entity → Prop
 
 opaque «이식불가사유» : World → Entity → Prop
 
@@ -515,8 +515,6 @@ def «총리령정함».delegated : Delegated Unit :=
 opaque «지위승계» : World → Entity → Entity → Prop
 
 opaque «제재처분효과» : World → Entity → Entity → Prop
-
-opaque «승계기간1년» : World → Entity → Entity → Prop
 
 opaque «절차진행중» : World → Entity → Prop
 
@@ -994,8 +992,6 @@ opaque «무기징역» : World → Entity → Prop
 
 opaque «이식목적분배이식» : World → Entity → Entity → Prop
 
-opaque «제6호제외조직» : World → Entity → Prop
-
 opaque «무기징역처분» : World → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
@@ -1288,7 +1284,7 @@ def A6.N5 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 임기 (y 의 임기 (제2항제2호 위원, 2년))
-    act := fun w (x, y) => (∃ auto2 : Entity, ((«2년» w auto2) ∧ («임기» w y auto2))) }
+    act := fun w (x, y) => (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 2 })) ∧ («임기» w y auto2))) }
 
 --| 인체조직안전 및 관리 등에 관한 법률 · L009609.A6_2.P1 · 규범 N1 (declaration)
 --| 국립장기이식관리기관이 그 역할을 수행하도록 함. 선언적 구조 규정
@@ -1439,7 +1435,7 @@ def A9.N1 : NormB (Entity × Entity) :=
   { src := "L009609.A9"
     kind := .prohibition
     --| 주체: 조직 (x 는 이 법의 조직), 전염성질환감염 (x 는 이식에 적합하지 않은 B형·C형 간염, 매독, 후천성면역결핍증후군 등 전염성질환에 감염되거나 감염이 의심되는 조직), 퇴행성신경질환기증 (x 는 치매 등 퇴행성 신경질환을 가진 기증자의 조직), 사망원인불명기증 (x 는 사망원인이 분명하지 아니한 기증자의 조직), 유해물질노출기증 (x 는 유해성물질에 노출된 기증자의 조직), 암전이우려 (x 는 암세포의 전이 우려가 있는 조직), 제8조13조17조위반 (x 는 제8조제1항·제2항, 제13조제1항 또는 제17조제1항을 위반한 조직), 준하는위해조직
-    subject := fun w (x, o) => ((«조직» w o) ∧ ((«전염성질환감염» w o) ∨ («퇴행성신경질환기증» w o) ∨ («사망원인불명기증» w o) ∨ («유해물질노출기증» w o) ∨ («암전이우려» w o) ∨ («제8조13조17조위반» w o) ∨ («준하는위해조직» w o)))
+    subject := fun w (x, o) => ((«조직» w o) ∧ ((«전염성질환감염» w o) ∨ («퇴행성신경질환기증» w o) ∨ («사망원인불명기증» w o) ∨ («유해물질노출기증» w o) ∨ («암전이우려» w o) ∨ («□□□위반» (.ref "L009609.A8") (.ref "L009609.A13") (.ref "L009609.A17") w o) ∨ («준하는위해조직» w o)))
     --| 조건: -
     cond := fun w (x, o) => True
     --| 행위: 분배 (e 는 조직을 분배하는 행위), 이식 (사건 e 에서 조직 y 를 이식한다)
@@ -1546,7 +1542,7 @@ def A10.N9 : NormB (Entity × Entity) :=
     --| 조건: 조직 (x 는 이 법의 조직), 문진 (사건 e 에서 x 가 기증자 g 의 병력·투약이력을 문진함 (대상 i 는 채취 조직)), 확인결과통보 (x 가 조직기증지원기관으로부터 확인결과 c 를 통보받음)
     cond := fun w (x, i) => (((«조직» w i) ∧ (∃ e0 : Entity, ((«문진/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 i))) ∨ («확인결과통보» w x i))
     --| 행위: 제9조해당 (조직 i 가 제9조 각 호의 어느 하나에 해당함)
-    act := fun w (x, i) => (∃ b : Entity, (∃ e : Entity, ((«확인» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («제9조해당» w i b)))) }
+    act := fun w (x, i) => (∃ b : Entity, (∃ e : Entity, ((«확인» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («□해당» (.ref "L009609.A9") w i b)))) }
 
 --| 인체조직안전 및 관리 등에 관한 법률 · L009609.A10.P5 · 규범 N10 (obligation)
 --| 폐기 방법은 총리령(위임)
@@ -1556,7 +1552,7 @@ def A10.N10 : NormB (Entity × Entity × Entity) :=
     --| 주체: 조직은행 (x 는 이식을 목적으로 조직을 관리하기 위해 제13조제1항에 따라 허가받은 기관)
     subject := fun w (x, i, k) => («조직은행» w x)
     --| 조건: 조직 (x 는 이 법의 조직), 제9조해당 (조직 i 가 제9조 각 호의 어느 하나에 해당함), 분배부적합 (x 는 분배·이식에 부적합한 조직)
-    cond := fun w (x, i, k) => ((«조직» w i) ∧ («제9조해당» w i k) ∧ («분배부적합» w i))
+    cond := fun w (x, i, k) => ((«조직» w i) ∧ («□해당» (.ref "L009609.A9") w i k) ∧ («분배부적합» w i))
     --| 행위: 폐기처분 (사건 e 에서 x 가 조직 i 를 폐기처분함)
     act := fun w (x, i, k) => (∃ e : Entity, ((«폐기처분/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1567,7 +1563,7 @@ def A10.N11 : NormB (Entity × Entity × Entity) :=
     --| 주체: 조직은행 (x 는 이식을 목적으로 조직을 관리하기 위해 제13조제1항에 따라 허가받은 기관)
     subject := fun w (x, i, k) => («조직은행» w x)
     --| 조건: 조직 (x 는 이 법의 조직), 제9조해당 (조직 i 가 제9조 각 호의 어느 하나에 해당함), 분배부적합 (x 는 분배·이식에 부적합한 조직)
-    cond := fun w (x, i, k) => ((«조직» w i) ∧ («제9조해당» w i k) ∧ («분배부적합» w i))
+    cond := fun w (x, i, k) => ((«조직» w i) ∧ («□해당» (.ref "L009609.A9") w i k) ∧ («분배부적합» w i))
     --| 행위: 보고 (사건 e 로 x 가 내용 c 를 상대 y 에게 보고한다), 식품의약품안전처장 (x 는 식품의약품안전처장)
     act := fun w (x, i, k) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«식품의약품안전처장» w auto7) ∧ Sym.«상대방» w e auto7)) ∧ Sym.«대상» w e i)) }
 
@@ -1788,7 +1784,7 @@ def A13_3.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 지위승계신고 (사건 e 에서 x 가 지위승계 사실을 신고한다), 총리령정함, 1개월이내 (1개월 이내에)
-    act := fun w (x, e) => (∃ e : Entity, ((«지위승계신고» w e x) ∧ («총리령정함» w e x) ∧ («1개월이내/1» w e))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«지위승계신고» w e x) ∧ («총리령정함» w e x) ∧ (Quantity.denotes w e (.bound .le (.period { months := 1 }))))) }
 
 --| 인체조직안전 및 관리 등에 관한 법률 · L009609.A13_3.P2 · 규범 N4 (obligation)
 --| 검토 후 적합하면 수리
@@ -1812,7 +1808,7 @@ def A13_4.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 지위승계 (사건 e 로 개체 x 가 개체 y 에게 허가받은 자의 지위를 승계함)
     cond := fun w (x, y, p, e) => ((«지위승계/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ («처분» w p x))
     --| 행위: 제재처분효과 (처분 p 의 행정제재처분 효과 f 가 개체 y 에게 귀속됨), 승계기간1년 (처분 p 가 있었던 날 d 로부터 1년간 승계됨)
-    act := fun w (x, y, p, e) => (∃ d : Entity, ((«처분일» w p d) ∧ («제재처분효과» w p y) ∧ («승계기간1년» w p d))) }
+    act := fun w (x, y, p, e) => (∃ d : Entity, ((«처분일» w p d) ∧ («제재처분효과» w p y) ∧ («승계기간□» (.period { years := 1 }) w p d))) }
 
 --| 인체조직안전 및 관리 등에 관한 법률 · L009609.A13_4 · 규범 N2 (permission)
 --| 단서: 양수인등이 지위 승계 시 처분 또는 위반 사실을 알지 못한 경우에는 속행 불가
@@ -2123,7 +2119,7 @@ def A15_4.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => («조직은행의장» w x)
     --| 조건: 사항 (x 는 조직의 기증·관리·이식에 관한 사항)
-    cond := fun w (x, i) => ((«사항» w i) ∧ («제15조의2및제15조의3사항» w i))
+    cond := fun w (x, i) => ((«사항» w i) ∧ («□및□사항» (.ref "L009609.A15_2") (.ref "L009609.A15_3") w i))
     --| 행위: 한글표기 (x 가 사항 y 를 한글로 표기하는 것), 조직용기표시 (x 가 사항 y 를 용기·포장 중 눈에 잘 띄는 부분에 표시하는 것), 표기규정
     act := fun w (x, i) => (∃ e : Entity, ((«한글표기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («조직용기표시» w e i) ∧ («표기규정» w i))) }
 
@@ -2135,7 +2131,7 @@ def A15_4.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => («조직은행의장» w x)
     --| 조건: 사항 (x 는 조직의 기증·관리·이식에 관한 사항)
-    cond := fun w (x, i) => ((«사항» w i) ∧ («제15조의2및제15조의3사항» w i))
+    cond := fun w (x, i) => ((«사항» w i) ∧ («□및□사항» (.ref "L009609.A15_2") (.ref "L009609.A15_3") w i))
     --| 행위: 한자병기 (한자 등을 병기하는 것 (사항 x))
     act := fun w (x, i) => (∃ e : Entity, ((«한자병기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -2267,7 +2263,7 @@ def A16_2.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통보받음 (x 가 사건 e 로 통보를 받는다)
     cond := fun w (x, j, a) => ((«통보받음» w x a) ∧ Sym.«대상» w a j)
     --| 행위: -
-    act := fun w (x, j, a) => (∃ c : Entity, ((«확인» w c) ∧ Sym.«행위자» w c x ∧ Sym.«대상» w c j ∧ («조직제9조해당» w j))) }
+    act := fun w (x, j, a) => (∃ c : Entity, ((«확인» w c) ∧ Sym.«행위자» w c x ∧ Sym.«대상» w c j ∧ («조직□해당» (.ref "L009609.A9") w j))) }
 
 --| 인체조직안전 및 관리 등에 관한 법률 · L009609.A16_2.P6 · 규범 N9 (obligation)
 def A16_2.N9 : NormB (Entity × Entity × Entity) :=
@@ -2990,7 +2986,8 @@ def A32 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A32.N1 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 2 })))] }
 
 --| 인체조직안전 및 관리 등에 관한 법률 · L009609 · 징역 (필수, 법원)
 def A34.I1 : SanctionB :=

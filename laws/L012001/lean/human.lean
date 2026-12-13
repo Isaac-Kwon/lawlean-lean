@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012001
 open Lawlean Lawlean.Sym
 
-opaque «14일» : World → Entity → Prop
 opaque «기관단체» : World → Entity → Prop
 opaque «기한» : World → Entity → Entity → Entity → Prop
 opaque «문화예술진흥목적» : World → Entity → Prop
@@ -217,8 +216,6 @@ opaque «호해당» : World → Entity → Entity → Prop
 opaque «인증기준부적합» : World → Entity → Prop
 
 opaque «취소사건» : World → Entity → Entity → Prop
-
-opaque «제1호사유» : World → Entity → Prop
 
 opaque «구체적기준절차» : World → Entity → Prop
 def «구체적기준절차».delegated : Delegated Unit :=
@@ -443,7 +440,7 @@ def A6.N11 : NormB (Entity × Entity × Entity) :=
     --| 조건: 변경 (정관등 y 가 변경됨), 정관등 (x 는 정관이나 규약 등(정관등)), 변경일 (사건 a 의 날짜)
     cond := fun w (x, y, a) => ((«변경/1» w y) ∧ («정관등» w y) ∧ («변경일» w a y))
     --| 행위: 문화체육관광부장관 (x 는 문화체육관광부장관)
-    act := fun w (x, y, a) => (∃ e : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto1 : Entity, ((«문화체육관광부장관» w auto1) ∧ Sym.«상대방» w e auto1)) ∧ Sym.«대상» w e y ∧ (∃ auto2 : Entity, ((«14일» w auto2) ∧ («기한» w e a auto2))))) }
+    act := fun w (x, y, a) => (∃ e : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto1 : Entity, ((«문화체육관광부장관» w auto1) ∧ Sym.«상대방» w e auto1)) ∧ Sym.«대상» w e y ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { days := 14 })) ∧ («기한» w e a auto2))))) }
 
 --| 문화예술후원 활성화에 관한 법률 · L012001.A7.P1 · 규범 N1 (permission)
 --| 단서(제1호 해당 시 취소하여야 함)는 별도 의무 규범으로 표현하지 않고 note 로 남김; 제1호 취소 의무는 alt 로 대체 불가
@@ -663,7 +660,8 @@ def A15.P1.I1 : SanctionB :=
     --| 부과 요건: 인증표시 (e 는 개체 y 가 인증의 표시를 하는 행위), 인증받음 (x 는 제5조제1항에 따라 문화체육관광부장관의 인증을 받았다)
     trigger := fun w x => (∃ i : Entity, (∃ e : Entity, ((«인증표시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ ¬ («인증받음» w x))))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 문화예술후원 활성화에 관한 법률 · L012001.A15.P1.I2 · 과태료 (필수, 문화체육관광부장관)
 def A15.P1.I2 : SanctionB :=
@@ -673,6 +671,7 @@ def A15.P1.I2 : SanctionB :=
     --| 부과 요건: 인증표시유사 (e 는 인증표시 또는 이와 유사한 표시를 하는 행위), 문화예술후원우수기관 (x 는 문화예술후원우수기관 인증을 받는 기관)
     trigger := fun w x => (∃ i : Entity, (∃ e : Entity, ((«인증표시유사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («문화예술후원우수기관» w i))))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L012001

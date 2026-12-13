@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001859
 open Lawlean Lawlean.Sym
 
-opaque «1회이상» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
 opaque «개조» : World → Entity → Entity → Prop
 opaque «검토» : World → Entity → Prop
 opaque «공사완료/1» : World → Entity → Prop
@@ -138,8 +136,6 @@ opaque «채굴권소멸로인한조광권소멸» : World → Entity → Prop
 opaque «범위» : World → Entity → Entity → Prop
 
 opaque «조치» : World → Entity → Entity → Prop
-
-opaque «제1항조치» : World → Entity → Prop
 
 opaque «세부내용» : World → Entity → Entity → Prop
 def «세부내용».delegated : Delegated Unit :=
@@ -1041,7 +1037,7 @@ def A11.N5 : NormB (Entity × Entity) :=
     --| 조건: 안전규정 (x 는 안전규정)
     cond := fun w (y, k) => («안전규정» w k)
     --| 행위: 점검 (사건 e 로 y 를 점검함)
-    act := fun w (y, k) => (∃ e : Entity, ((«점검/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e k ∧ (∃ auto5 : Entity, ((«2년» w auto5) ∧ («주기» w e auto5))) ∧ (∃ auto6 : Entity, ((«1회이상» w auto6) ∧ («횟수» w e auto6))))) }
+    act := fun w (y, k) => (∃ e : Entity, ((«점검/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e k ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 2 })) ∧ («주기» w e auto5))) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.bound .ge (.count 1 "회"))) ∧ («횟수» w e auto6))))) }
 
 --| 광산안전법 · L001859.A11.P5 · 규범 N6 (obligation)
 --| 제1항에 따라 안전규정 제정 시 합의
@@ -1642,7 +1638,8 @@ def A24.N1 : SanctionB :=
     --| 부과 요건: 명령위반 (x 가 제15조·제15조의2·제18조제1항에 따른 명령을 위반함)
     trigger := fun w x => («명령위반» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 광산안전법 · L001859.A13.P6 · 간주 «접수된 신고»
 def A13.P6 : Deeming :=

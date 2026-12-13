@@ -76,8 +76,6 @@ opaque «자격증교부받은자» : World → Entity → Prop
 opaque «자료요청/1» : World → Entity → Prop
 opaque «장소/2» : World → Entity → Entity → Prop
 opaque «재원확보필요» : World → Entity → Prop
-opaque «제1항요구수령» : World → Entity → Entity → Prop
-opaque «제1항자료요청» : World → Entity → Entity → Prop
 opaque «제공받음» : World → Entity → Entity → Prop
 opaque «제품포장광고/1» : World → Entity → Prop
 opaque «주류용기하단» : World → Entity → Prop
@@ -109,6 +107,13 @@ opaque «행하다» : World → Entity → Prop
 opaque «회계처리/1» : World → Entity → Prop
 opaque «훈련/1» : World → Entity → Prop
 opaque «흡연/1» : World → Entity → Prop
+
+opaque «□업무수행» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□요구수령» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□자료요청» : Quantity.Value → World → Entity → Entity → Prop
+opaque «어린이집경계□구역» : Quantity.Value → World → Entity → Prop
+opaque «유치원경계□구역» : Quantity.Value → World → Entity → Prop
+opaque «학교경계□구역» : Quantity.Value → World → Entity → Prop
 
 opaque «건강가치책임의식» : World → Entity → Prop
 
@@ -453,12 +458,6 @@ opaque «공동주택금연구역신청» : World → Entity → Entity → Prop
 opaque «공동주택금연구역안내표지설치방법» : World → Entity → Prop
 def «공동주택금연구역안내표지설치방법».delegated : Delegated Unit :=
   { src := "L000223.A9.P5", instrument := "보건복지부령", what := "금연구역 지정 절차 및 안내표지 설치 방법" }
-
-opaque «유치원경계30m구역» : World → Entity → Prop
-
-opaque «어린이집경계30m구역» : World → Entity → Prop
-
-opaque «학교경계30m구역» : World → Entity → Prop
 
 opaque «다수인집합장소» : World → Entity → Prop
 
@@ -829,8 +828,6 @@ opaque «사업실시» : World → Entity → Entity → Prop
 opaque «사업목록» : World → Entity → Entity → Prop
 
 opaque «개인별건강상태» : World → Entity → Entity → Prop
-
-opaque «제2항업무수행» : World → Entity → Entity → Prop
 
 opaque «기록유지관리의무» : World → Entity → Entity → Prop
 
@@ -1891,7 +1888,7 @@ def A9.N11 : NormB (Entity × Entity) :=
     --| 주체: 특별자치시장등 (x 는 특별자치시장·특별자치도지사·시장·군수·구청장)
     subject := fun w (x, i) => («특별자치시장등» w x)
     --| 조건: 유치원경계30m구역 (x 는 유치원 경계선으로부터 30미터 이내의 일반 공중 이용 구역), 어린이집경계30m구역 (x 는 어린이집 경계선으로부터 30미터 이내의 일반 공중 이용 구역), 학교경계30m구역 (x 는 학교 경계선으로부터 30미터 이내의 일반 공중 이용 구역)
-    cond := fun w (x, i) => ((«유치원경계30m구역» w i) ∨ («어린이집경계30m구역» w i) ∨ («학교경계30m구역» w i))
+    cond := fun w (x, i) => ((«유치원경계□구역» (.amount (mkRat 30 1) "m") w i) ∨ («어린이집경계□구역» (.amount (mkRat 30 1) "m") w i) ∨ («학교경계□구역» (.amount (mkRat 30 1) "m") w i))
     --| 행위: 지정 (사건 e 에서 행위자가 장소 y 를 금주구역으로 지정한다), 금연구역 (x 는 금연구역 (흡연이 금지되는 구역)), 표지 (x 는 금연구역을 알리는 표지), 설치 (사건 e 로 기금 x 를 설치한다)
     act := fun w (x, i) => (∃ e s : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («금연구역» w i) ∧ («표지» w s) ∧ («설치» w e s))) }
 
@@ -2591,7 +2588,7 @@ def A19.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, c) => («보건소장» w x)
     --| 조건: 제2항업무수행 (보건소장 x 가 제2항 제1호~제5호 업무를 행함), 개인별건강상태 (c 는 이용자 y 의 개인별 건강상태 기록)
-    cond := fun w (x, y, c) => ((«제2항업무수행» w x y) ∧ («개인별건강상태» w c y))
+    cond := fun w (x, y, c) => ((«□업무수행» (.ref "L000223.A19.P2") w x y) ∧ («개인별건강상태» w c y))
     --| 행위: 기록유지관리의무 (x 는 이용자의 개인별 건강상태를 기록하여 유지·관리하여야 할 보건소장)
     act := fun w (x, y, c) => («기록유지관리의무» w x y) }
 
@@ -2769,7 +2766,7 @@ def A23_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, y, e, c) => («보건복지부장관» w x)
     --| 조건: 담보제공 (e 는 사건, c 는 담보의 제공)
-    cond := fun w (x, y, e, c) => (∃ z : Entity, ((«제1항요구수령» w z y) ∧ (¬ («담보제공/1» w z) ∨ («일부만제공» w z))))
+    cond := fun w (x, y, e, c) => (∃ z : Entity, ((«□요구수령» (.ref "L000223.A23_2.P1") w z y) ∧ (¬ («담보제공/1» w z) ∨ («일부만제공» w z))))
     --| 행위: 반출금지요구 (e 는 사건, c 는 담배의 반출금지)
     act := fun w (x, y, e, c) => (∃ e c : Entity, ((«반출금지요구» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c)) }
 
@@ -2974,7 +2971,7 @@ def A30_2.N3 : NormB (Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관), 질병관리청장 (x 는 질병관리청장)
     subject := fun w (x, i) => ((«보건복지부장관» w x) ∨ («질병관리청장» w x))
     --| 조건: 자료 (x 는 보건복지부장관에게 제출되는 자료)
-    cond := fun w (x, i) => ((«자료» w i) ∧ («제1항자료요청» w x i))
+    cond := fun w (x, i) => ((«자료» w i) ∧ («□자료요청» (.ref "L000223.A30_2.P1") w x i))
     --| 행위: 목적최소범위 (목적에 필요한 최소한의 범위)
     act := fun w (x, i) => (Sym.evaluative2 "목적에 필요한 최소한의 범위" "L000223.A30_2.P3" w x i) }
 

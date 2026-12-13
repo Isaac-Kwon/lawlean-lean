@@ -439,8 +439,6 @@ opaque Mingantujachokjinjedogaeseon : World → Entity → Prop
 
 opaque Gitapilyosahang : World → Entity → Prop
 
-opaque Je1hangsichaek : World → Entity → Entity → Prop
-
 opaque Gieop : World → Entity → Prop
 
 opaque Sahoemunjehaegyeol : World → Entity → Entity → Prop

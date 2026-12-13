@@ -20,11 +20,12 @@ opaque «시장» : World → Entity → Prop
 opaque «양» : World → Entity → Prop
 opaque «응급종사요청/1» : World → Entity → Prop
 opaque «일시사용/1» : World → Entity → Prop
-opaque «제2항의경우» : World → Entity → Prop
 opaque «제거변경/1» : World → Entity → Prop
 opaque «지방자치단체장» : World → Entity → Prop
 opaque «필요» : World → Entity → Entity → Prop
 opaque «해안» : World → Entity → Prop
+
+opaque «□의경우» : Quantity.Value → World → Entity → Prop
 
 opaque «간척지보존» : World → Entity → Prop
 
@@ -328,7 +329,7 @@ def A6.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리비용 (c 는 방조제 공사 또는 그 밖의 관리에 필요한 비용)
     subject := fun w (x, y, z) => («관리비용/1» w x)
     --| 조건: 대행업무 (방조제의 관리에 관한 업무), 대행단체
-    cond := fun w (x, y, z) => (∃ e : Entity, ((«대행업무» w y) ∧ («대행단체» w z) ∧ («제2항의경우» w e)))
+    cond := fun w (x, y, z) => (∃ e : Entity, ((«대행업무» w y) ∧ («대행단체» w z) ∧ («□의경우» (.ref "L000445.A6.P2") w e)))
     --| 행위: 관리 (y 가 x 를 관리한다)
     act := fun w (x, y, z) => (∃ e : Entity, ((«관리/1» w e) ∧ Sym.«행위자» w e z ∧ Sym.«대상» w e y)) }
 

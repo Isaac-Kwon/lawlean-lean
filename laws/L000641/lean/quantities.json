@@ -1,0 +1,29 @@
+{
+ "counts": {
+  "index": 1,
+  "ref_other_law": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A5.N7",
+   "src": "L000641.A5.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3조사건",
+   "owner": "A7.N2",
+   "ref": {
+    "art": 3
+   },
+   "src": "L000641.A7.P2",
+   "status": "ref_other_law"
+  }
+ ]
+}

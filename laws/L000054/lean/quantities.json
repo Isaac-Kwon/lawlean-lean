@@ -1,0 +1,67 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 1,
+  "typed_generic": 1,
+  "unparsed": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A8.N2",
+   "src": "L000054.A8.P2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "잔여기간3년미만",
+   "owner": "A17.N4",
+   "src": "L000054.A17.P3",
+   "status": "typed",
+   "stem": "잔여기간□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "총톤수500이상",
+   "owner": "A20.N1",
+   "reason": "digits not understood: '500'",
+   "src": "L000054.A20.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "총톤수500이상",
+   "owner": "A20.N1",
+   "reason": "digits not understood: '500'",
+   "src": "L000054.A20.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "총톤수2000이상",
+   "owner": "A20.N1",
+   "reason": "digits not understood: '2000'",
+   "src": "L000054.A20.P1",
+   "status": "unparsed"
+  }
+ ]
+}

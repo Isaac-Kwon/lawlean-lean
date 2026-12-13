@@ -12,9 +12,6 @@ opaque «개발시행필요» : World → Entity → Prop
 opaque «개진/1» : World → Entity → Prop
 opaque «과정» : World → Entity → Entity → Prop
 opaque «국토교통부» : World → Entity → Prop
-opaque «기간1년이내» : World → Entity → Prop
-opaque «기간3년이내» : World → Entity → Prop
-opaque «기간6개월이내» : World → Entity → Prop
 opaque «누설/1» : World → Entity → Prop
 opaque «담보제공/3» : World → Entity → Entity → Entity → Prop
 opaque «따름/1» : World → Entity → Prop
@@ -70,6 +67,13 @@ opaque «협조요청/1» : World → Entity → Prop
 opaque «휴직기간» : World → Entity → Prop
 opaque «휴직이유처우/1» : World → Entity → Prop
 opaque «희생자추모및예방교육목적» : World → Entity → Prop
+
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□프로그램» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «미□» : Quantity.Value → World → Entity → Prop
+opaque «설립후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «추모» : World → Entity → Entity → Prop
 
@@ -176,8 +180,6 @@ opaque «피보험자» : World → Entity → Entity → Prop
 opaque «보험금» : World → Entity → Entity → Prop
 
 opaque «특별지원금» : World → Entity → Prop
-
-opaque «미만15세» : World → Entity → Prop
 
 opaque «지급» : World → Entity → Entity → Entity → Prop
 
@@ -363,10 +365,6 @@ opaque «대통령령정함» : World → Entity → Prop
 def «대통령령정함».delegated : Delegated Unit :=
   { src := "L014877.A21.P2", instrument := "대통령령", what := "지원의 내용·방법·기간 등 필요한 사항" }
 
-opaque «제1항사항» : World → Entity → Prop
-
-opaque «제1항프로그램» : World → Entity → Prop
-
 opaque «관계지자체» : World → Entity → Prop
 
 opaque «복합시설» : World → Entity → Prop
@@ -520,8 +518,6 @@ opaque «위탁» : World → Entity → Entity → Prop
 
 opaque «재단설립이전» : World → Entity → Entity → Prop
 
-opaque «설립후10년이내» : World → Entity → Entity → Prop
-
 opaque «운영필요경비» : World → Entity → Prop
 
 opaque «재단위탁대상» : World → Entity → Prop
@@ -644,8 +640,6 @@ opaque «미수범» : World → Entity → Prop
 
 opaque «처벌» : World → Entity → Prop
 
-opaque «제38조1항위반» : World → Entity → Prop
-
 --| 12ㆍ29여객기참사 피해구제 및 지원 등을 위한 특별법 · L014877.A2.I2 · 정의 «희생자»
 def «희생자» : World → Entity → Prop :=
   fun w x => ((«사망자» w x) ∧ («탑승자» w x))
@@ -684,7 +678,7 @@ def «지원추모위원» : World → Entity → Prop :=
 
 --| 12ㆍ29여객기참사 피해구제 및 지원 등을 위한 특별법 · L014877.A39 · 정의 «미수범_제38조1항»
 def «미수범_제38조1항» : World → Entity → Prop :=
-  fun w x => ((«미수범» w x) ∧ («제38조1항위반» w x))
+  fun w x => ((«미수범» w x) ∧ («□위반» (.ref "L014877.A38.P1") w x))
 
 --| 12ㆍ29여객기참사 피해구제 및 지원 등을 위한 특별법 · L014877.A1 · 규범 N1 (constitutive)
 --| 목적 조항으로 규범적 의무 없음; 선언적 성격
@@ -874,7 +868,7 @@ def A11.N1 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, y) => («국가» w x)
     --| 조건: 미만15세 (x 는 15세 미만), 희생자 (12ㆍ29여객기참사 당시 탑승하여 사망한 사람)
-    cond := fun w (x, y) => ((«미만15세» w y) ∧ («희생자» w y))
+    cond := fun w (x, y) => ((«미□» (.age 15) w y) ∧ («희생자» w y))
     --| 행위: 지급 (e 는 x 가 y 에게 돈을 지급하는 사건)
     act := fun w (x, y) => (∃ e : Entity, («지급» w e x y)) }
 
@@ -922,13 +916,13 @@ def A14.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업주 (x 는 사업주)
     subject := fun w (x, i, e) => («사업주» w x)
     --| 조건: 근로자 (x 는 근로자), 피해자 (x 는 범죄·불법행위 y 의 피해자), 신체정신피해 (x 가 참사로 인한 신체적·정신적 피해를 입음), 신청 (x 는 법원에 대한 신청), 치유휴직 (x 는 치유휴직)
-    cond := fun w (x, i, e) => ((«근로자» w i) ∧ («피해자/1» w i) ∧ («신체정신피해/1» w i) ∧ (∃ auto4 : Entity, ((«치유휴직» w auto4) ∧ («신청/2» w i auto4))) ∧ («기간1년이내» w i))
+    cond := fun w (x, i, e) => ((«근로자» w i) ∧ («피해자/1» w i) ∧ («신체정신피해/1» w i) ∧ (∃ auto4 : Entity, ((«치유휴직» w auto4) ∧ («신청/2» w i auto4))) ∧ («기간□» (.bound .le (.period { years := 1 })) w i))
     --| 행위: 허용 (사건 e 에서 행위자가 상대방 근로자의 치유휴직을 허용한다), 치유휴직 (x 는 치유휴직)
     act := fun w (x, i, e) => (∃ e : Entity, ((«허용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ (∃ auto5 : Entity, ((«치유휴직» w auto5) ∧ Sym.«대상» w e auto5))))
     --| 면제: -
     exempt := fun w (x, i, e) => False
     --| 대체 이행: 허용 (사건 e 에서 행위자가 상대방 근로자의 치유휴직을 허용한다), 치유휴직 (x 는 치유휴직), 대통령령사유
-    alt := fun w (x, i, e) => (∃ e : Entity, ((«허용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ (∃ auto6 : Entity, ((«치유휴직» w auto6) ∧ Sym.«대상» w e auto6)) ∧ («기간3년이내» w i) ∧ («대통령령사유» w i))) }
+    alt := fun w (x, i, e) => (∃ e : Entity, ((«허용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ (∃ auto6 : Entity, ((«치유휴직» w auto6) ∧ Sym.«대상» w e auto6)) ∧ («기간□» (.bound .le (.period { years := 3 })) w i) ∧ («대통령령사유» w i))) }
 
 --| 12ㆍ29여객기참사 피해구제 및 지원 등을 위한 특별법 · L014877.A14.P2 · 규범 N2 (constitutive)
 --| 단서(연장 가능)는 exempt 가 아니라 별도 norm 으로 보아야 하나 여기서는 생략
@@ -940,7 +934,7 @@ def A14.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: -
-    act := fun w (x, e) => («기간6개월이내» w x) }
+    act := fun w (x, e) => («기간□» (.bound .le (.period { months := 6 })) w x) }
 
 --| 12ㆍ29여객기참사 피해구제 및 지원 등을 위한 특별법 · L014877.A14.P3 · 규범 N3 (prohibition)
 def A14.N3 : NormB (Entity × Entity × Entity) :=
@@ -1058,7 +1052,7 @@ def A21.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가등 (국가등 (정의어))
     subject := fun w (x, p, e) => («국가등» w x)
     --| 조건: 프로그램 (x 는 공동체 회복 프로그램), 제1항사항 (x 는 제1항 각 호에서 고려할 사항), 회복목적 (프로그램 y 가 공동체 회복을 목적으로 함)
-    cond := fun w (x, p, e) => ((«프로그램» w p) ∧ («제1항사항» w p) ∧ («회복목적» w p p))
+    cond := fun w (x, p, e) => ((«프로그램» w p) ∧ («□사항» (.ref "L014877.A21.P1") w p) ∧ («회복목적» w p p))
     --| 행위: 개발 (사건 e 에서 행위자가 대상 프로그램을 개발함), 시행 (사건 e 에서 행위자가 대상 프로그램을 시행함)
     act := fun w (x, p, e) => (∃ e : Entity, ((«개발/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (∃ e2 : Entity, ((«시행/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 p)))) }
 
@@ -1070,7 +1064,7 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가등 (국가등 (정의어))
     subject := fun w (x, y, p) => («국가등» w x)
     --| 조건: 피해자 (x 는 범죄·불법행위 y 의 피해자), 참여 (x 가 y 프로그램에 참여함), 제1항프로그램 (x 는 제1항의 프로그램)
-    cond := fun w (x, y, p) => ((«피해자/1» w y) ∧ («참여» w y p) ∧ («제1항프로그램» w p))
+    cond := fun w (x, y, p) => ((«피해자/1» w y) ∧ («참여» w y p) ∧ («□프로그램» (.ref "L014877.A21.P1") w p))
     --| 행위: 지원 (사건 e 에서 행위자가 상대방 피해자에게 비용을 지원함), 비용 (x 는 프로그램 참여에 필요한 비용)
     act := fun w (x, y, p) => (∃ e : Entity, ((«지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto7 : Entity, ((«비용» w auto7) ∧ Sym.«내용» w e auto7)))) }
 
@@ -1082,7 +1076,7 @@ def A21.N4 : NormB (Entity × Entity) :=
     --| 주체: 국가등 (국가등 (정의어))
     subject := fun w (x, o) => («국가등» w x)
     --| 조건: 제1항프로그램 (x 는 제1항의 프로그램), 개발 (사건 e 에서 행위자가 대상 프로그램을 개발함)
-    cond := fun w (x, o) => (∃ e p : Entity, ((«제1항프로그램» w p) ∧ («개발/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p))
+    cond := fun w (x, o) => (∃ e p : Entity, ((«□프로그램» (.ref "L014877.A21.P1") w p) ∧ («개발/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p))
     --| 행위: 수렴 (사건 e 에서 행위자가 의견을 수렴함), 의견 (x 는 피해자 및 피해지역 주민의 의견)
     act := fun w (x, o) => (∃ e : Entity, ((«수렴/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e o ∧ («의견» w o))) }
 
@@ -1094,7 +1088,7 @@ def A21.N5 : NormB (Entity × Entity) :=
     --| 주체: 국가등 (국가등 (정의어))
     subject := fun w (x, e) => («국가등» w x)
     --| 조건: 제1항프로그램 (x 는 제1항의 프로그램)
-    cond := fun w (x, e) => (∃ p : Entity, ((«제1항프로그램» w p) ∧ («개발시행필요» w x)))
+    cond := fun w (x, e) => (∃ p : Entity, ((«□프로그램» (.ref "L014877.A21.P1") w p) ∧ («개발시행필요» w x)))
     --| 행위: 조사연구 (사건 e 에서 행위자가 조사·연구를 수행함)
     act := fun w (x, e) => (∃ p : Entity, (∃ e : Entity, ((«조사연구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p))) }
 
@@ -1377,7 +1371,7 @@ def A30.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, e, y) => («국가» w x)
     --| 조건: 재단설립 (x 는 민법 제32조에 따라 설립된 비영리 재단으로 지원추모위원회가 선정한 재단), 설립후10년이내 (사건 e 는 재단 설립 후 10년 동안 이루어진 것)
-    cond := fun w (x, e, y) => ((«재단설립» w y) ∧ («설립후10년이내» w e y))
+    cond := fun w (x, e, y) => ((«재단설립» w y) ∧ («설립후□» (.bound .le (.period { years := 10 })) w e y))
     --| 행위: 출연 (사건 e 는 주체 행위자 e 가 대상에게 출연하는 행위), 보조 (사건 e 는 주체 행위자 e 가 대상에게 보조하는 행위)
     act := fun w (x, e, y) => (∃ e : Entity, (((«출연/1» w e) ∨ («보조/1» w e)) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 
@@ -1389,7 +1383,7 @@ def A30.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공공기관 (공공기관운영법 제4조에 따른 공공기관)
     subject := fun w (x, e, y, a) => («공공기관» w x)
     --| 조건: 사단설립 (x 는 유가족으로 구성된 민법 제32조 사단으로 지원추모위원회가 선정한 사단), 설립후10년이내 (사건 e 는 재단 설립 후 10년 동안 이루어진 것), 재단설립이전 (시점 a 는 재단 설립 이전 시점 (제1항 재단 설립 이전까지)), 운영필요경비 (x 는 사단의 운영에 필요한 경비)
-    cond := fun w (x, e, y, a) => ((«사단설립» w y) ∧ («설립후10년이내» w e y) ∧ («재단설립이전» w a e) ∧ («운영필요경비» w y))
+    cond := fun w (x, e, y, a) => ((«사단설립» w y) ∧ («설립후□» (.bound .le (.period { years := 10 })) w e y) ∧ («재단설립이전» w a e) ∧ («운영필요경비» w y))
     --| 행위: 지원 (사건 e 에서 행위자가 상대방 피해자에게 비용을 지원함)
     act := fun w (x, e, y, a) => (∃ e : Entity, ((«지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 
@@ -1542,7 +1536,8 @@ def A38.P1 : SanctionB :=
     --| 부과 요건: 부정수령자 (x 는 거짓이나 그 밖의 부정한 방법으로 생활지원금등 또는 특별지원금을 받거나 받게 한 자), 특별지원금받다 (x 가 y(특별지원금 등 금전 지원) 를 거짓이나 부정한 방법으로 받거나 받게 함)
     trigger := fun w x => (∀ x i : Entity, (((«부정수령자» w x) ∧ («특별지원금받다» w x i)) → False))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 12ㆍ29여객기참사 피해구제 및 지원 등을 위한 특별법 · L014877.A38.P2.I1 · 형벌 (필수, 법원)
 def A38.P2.I1 : SanctionB :=
@@ -1552,7 +1547,8 @@ def A38.P2.I1 : SanctionB :=
     --| 부과 요건: 비밀정보 (x 는 비밀에 해당하는 정보·문서·자료 또는 물건), 정보업무외이용 (사건 e 에서 행위자가 비밀 정보를 업무수행 외의 목적으로 이용함)
     trigger := fun w x => (∀ x i : Entity, (((«비밀정보» w i) ∧ («정보업무외이용» w x i)) → False))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 12ㆍ29여객기참사 피해구제 및 지원 등을 위한 특별법 · L014877.A38.P2.I2 · 형벌 (필수, 법원)
 def A38.P2.I2 : SanctionB :=
@@ -1562,7 +1558,8 @@ def A38.P2.I2 : SanctionB :=
     --| 부과 요건: 사칭권한행사 (x 가 지원·추모위원회등 또는 자문단 위원 자격을 사칭하여 그 권한을 행사함)
     trigger := fun w x => (∀ x a : Entity, ((«사칭권한행사» w x a) → False))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 12ㆍ29여객기참사 피해구제 및 지원 등을 위한 특별법 · L014877.A38.P2.I3 · 형벌 (필수, 법원)
 def A38.P2.I3 : SanctionB :=
@@ -1572,7 +1569,8 @@ def A38.P2.I3 : SanctionB :=
     --| 부과 요건: 단체조직활동 (x 가 영리 목적 단체를 조직하거나 단체적·개인적 활동을 함)
     trigger := fun w x => (∀ x a : Entity, ((«단체조직활동» w x a) → False))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 12ㆍ29여객기참사 피해구제 및 지원 등을 위한 특별법 · L014877.A15_2.P2 · 간주 «직무종사기간»
 def A15_2.P2 : Deeming :=

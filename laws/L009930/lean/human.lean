@@ -7,19 +7,8 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009930
 open Lawlean Lawlean.Sym
 
-opaque «10년» : World → Entity → Prop
-opaque «14일» : World → Entity → Prop
-opaque «1년» : World → Entity → Prop
 opaque «1월» : World → Entity → Prop
-opaque «1월경과» : World → Entity → Entity → Prop
-opaque «1인» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «3년이하» : World → Entity → Prop
-opaque «3인이상» : World → Entity → Prop
-opaque «3일» : World → Entity → Prop
 opaque «p의작성자» : World → Entity → Prop
-opaque «가결기한1년» : World → Entity → Entity → Prop
 opaque «각하기각결정» : World → Entity → Prop
 opaque «간이파산결정/2» : World → Entity → Entity → Prop
 opaque «간이회생절차개시신청/1» : World → Entity → Prop
@@ -184,7 +173,6 @@ opaque «발견/1» : World → Entity → Prop
 opaque «발기인/1» : World → Entity → Prop
 opaque «발송/1» : World → Entity → Prop
 opaque «방해» : World → Entity → Entity → Prop
-opaque «배당1회/1» : World → Entity → Prop
 opaque «배당률통지전불복계속» : World → Entity → Prop
 opaque «배당받다/2» : World → Entity → Entity → Prop
 opaque «배당액/1» : World → Entity → Prop
@@ -201,7 +189,6 @@ opaque «배상책임/3» : World → Entity → Entity → Entity → Prop
 opaque «배제» : World → Entity → Entity → Prop
 opaque «법률정한원인/3» : World → Entity → Entity → Entity → Prop
 opaque «법원명령/1» : World → Entity → Prop
-opaque «법원연장6월이내» : World → Entity → Prop
 opaque «법원정기간/1» : World → Entity → Prop
 opaque «법원허가/1» : World → Entity → Prop
 opaque «법인채권자» : World → Entity → Prop
@@ -358,12 +345,10 @@ opaque «신청에의함» : World → Entity → Entity → Prop
 opaque «신청요건구비/1» : World → Entity → Prop
 opaque «신청인/1» : World → Entity → Prop
 opaque «신청일/1» : World → Entity → Prop
-opaque «신청일부터1월이내» : World → Entity → Entity → Prop
 opaque «신청자/1» : World → Entity → Prop
 opaque «신청하다/1» : World → Entity → Prop
 opaque «신청행위» : World → Entity → Prop
 opaque «신탁» : World → Entity → Prop
-opaque «신탁법118조채권자» : World → Entity → Entity → Prop
 opaque «신탁재산/1» : World → Entity → Prop
 opaque «신탁재산관리인/1» : World → Entity → Prop
 opaque «신탁채권/1» : World → Entity → Prop
@@ -383,7 +368,6 @@ opaque «여러소계속/1» : World → Entity → Prop
 opaque «연대배상책임/3» : World → Entity → Entity → Entity → Prop
 opaque «연월일시» : World → Entity → Prop
 opaque «연장» : World → Entity → Entity → Prop
-opaque «연장1월초과» : World → Entity → Prop
 opaque «열거재단채권» : World → Entity → Prop
 opaque «열람/1» : World → Entity → Prop
 opaque «열람가능/1» : World → Entity → Prop
@@ -482,7 +466,6 @@ opaque «장부폐쇄/1» : World → Entity → Prop
 opaque «재산/1» : World → Entity → Prop
 opaque «재산목록작성/1» : World → Entity → Prop
 opaque «재산상황조사/1» : World → Entity → Prop
-opaque «재산액5억이상발견/1» : World → Entity → Prop
 opaque «재산제시요구/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «재판결정/1» : World → Entity → Prop
 opaque «적용/1» : World → Entity → Prop
@@ -497,45 +480,10 @@ opaque «정보교환/1» : World → Entity → Prop
 opaque «정보제공요청자/1» : World → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
 opaque «정함/2» : World → Entity → Entity → Prop
-opaque «제100조해당신탁행위/1» : World → Entity → Prop
-opaque «제113조의2적용» : World → Entity → Entity → Prop
-opaque «제119조적용» : World → Entity → Prop
-opaque «제140조제1항» : World → Entity → Prop
 opaque «제1기일이내가결» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제1항경우아님» : World → Entity → Prop
-opaque «제1항규정소» : World → Entity → Prop
-opaque «제1항기간» : World → Entity → Prop
-opaque «제1항단서» : World → Entity → Prop
-opaque «제1항소송» : World → Entity → Prop
-opaque «제1항의» : World → Entity → Prop
-opaque «제1항적용/2» : World → Entity → Entity → Prop
-opaque «제1항청구권» : World → Entity → Prop
 opaque «제1회» : World → Entity → Prop
 opaque «제1회채권자집회기일/1» : World → Entity → Prop
-opaque «제212조» : World → Entity → Prop
-opaque «제213조» : World → Entity → Prop
-opaque «제217조제1항» : World → Entity → Prop
-opaque «제232조제1항기일» : World → Entity → Prop
-opaque «제2항내지제4항결정» : World → Entity → Prop
-opaque «제313조제1항사항외» : World → Entity → Prop
-opaque «제352조제2항부터제9항까지» : World → Entity → Prop
-opaque «제353조» : World → Entity → Prop
-opaque «제354조» : World → Entity → Prop
 opaque «제3자대항행위/2» : World → Entity → Entity → Prop
-opaque «제408조제1항» : World → Entity → Entity → Entity → Prop
-opaque «제418조적용» : World → Entity → Prop
-opaque «제446조청구권/2» : World → Entity → Entity → Prop
-opaque «제464조경우» : World → Entity → Prop
-opaque «제466조경우» : World → Entity → Prop
-opaque «제523조적용» : World → Entity → Prop
-opaque «제525조적용» : World → Entity → Prop
-opaque «제57조행위/1» : World → Entity → Prop
-opaque «제59조규정» : World → Entity → Prop
-opaque «제614조제1항제4호요건충족» : World → Entity → Prop
-opaque «제6항결정» : World → Entity → Prop
-opaque «제74조제3항본문처분» : World → Entity → Prop
-opaque «제74조제3항본문처분등기» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공요구» : World → Entity → Prop
 opaque «제기/1» : World → Entity → Prop
@@ -771,6 +719,76 @@ opaque «효력상실/1» : World → Entity → Prop
 opaque «효력주장/3» : World → Entity → Entity → Entity → Prop
 opaque «후순위» : World → Entity → Prop
 
+opaque «□» : Quantity.Value → World → Entity → Entity → Entity → Prop
+opaque «□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□□미적용» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□같음» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□결정» : Quantity.Value → World → Entity → Prop
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□경우아님» : Quantity.Value → World → Entity → Prop
+opaque «□규정» : Quantity.Value → World → Entity → Prop
+opaque «□규정소» : Quantity.Value → World → Entity → Prop
+opaque «□기간» : Quantity.Value → World → Entity → Prop
+opaque «□기간경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□기간내가결» : Quantity.Value → World → Entity → Prop
+opaque «□기일» : Quantity.Value → World → Entity → Prop
+opaque «□기한» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□내지□결정» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□뇌물» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□단서» : Quantity.Value → World → Entity → Prop
+opaque «□단서변제» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□대리인» : Quantity.Value → World → Entity → Prop
+opaque «□대상자» : Quantity.Value → World → Entity → Prop
+opaque «□본문처분» : Quantity.Value → World → Entity → Prop
+opaque «□본문처분등기» : Quantity.Value → World → Entity → Prop
+opaque «□부터□까지» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□사건» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□사항외» : Quantity.Value → World → Entity → Prop
+opaque «□소송» : Quantity.Value → World → Entity → Prop
+opaque «□요건» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□요건충족» : Quantity.Value → World → Entity → Prop
+opaque «□의» : Quantity.Value → World → Entity → Prop
+opaque «□의경우» : Quantity.Value → World → Entity → Prop
+opaque «□이행청구권소송» : Quantity.Value → World → Entity → Prop
+opaque «□자» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□적용/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Entity → Entity → Prop
+opaque «□준용재단면제» : Quantity.Value → World → Entity → Prop
+opaque «□채권» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□채권자» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□처분» : Quantity.Value → World → Entity → Prop
+opaque «□청구권» : Quantity.Value → World → Entity → Prop
+opaque «□청구권/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□표결» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□해당신탁행위» : Quantity.Value → World → Entity → Prop
+opaque «□해당자» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□행위/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□회생법원» : Quantity.Value → World → Entity → Prop
+opaque «가결기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «결정송달후□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «공고일로부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «면책후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «배당□» : Quantity.Value → World → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «법원연장□» : Quantity.Value → World → Entity → Prop
+opaque «신청일부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «신청전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «연장□» : Quantity.Value → World → Entity → Prop
+opaque «자본□지분» : Quantity.Value → World → Entity → Entity → Prop
+opaque «자본□채권» : Quantity.Value → World → Entity → Entity → Prop
+opaque «재산액□발견» : Quantity.Value → World → Entity → Prop
+opaque «제434□경우» : Quantity.Value → World → Entity → Prop
+opaque «집행면제경과□» : Quantity.Value → World → Entity → Prop
+opaque «집회□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
+opaque «출자총액□지분» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제343조준용배제» : World → Entity → Prop
+
 opaque «법률관계조정» : World → Entity → Entity → Prop
 
 opaque «이해관계인» : World → Entity → Entity → Prop
@@ -843,8 +861,6 @@ opaque «서울회생법원» : World → Entity → Prop
 
 opaque «신청가능서울» : World → Entity → Prop
 
-opaque «제1항사건» : World → Entity → Prop
-
 opaque «거소» : World → Entity → Entity → Prop
 
 opaque «회생법원» : World → Entity → Prop
@@ -854,8 +870,6 @@ opaque «소재지관할» : World → Entity → Entity → Prop
 opaque «주소거소관할» : World → Entity → Entity → Prop
 
 opaque «제3조2_3항회생법원» : World → Entity → Prop
-
-opaque «제3조1항회생법원» : World → Entity → Prop
 
 opaque «재단채권» : World → Entity → Prop
 
@@ -876,8 +890,6 @@ opaque «파산절차속행» : World → Entity → Entity → Prop
 opaque «회생절차개시결정예외» : World → Entity → Prop
 
 opaque «간이회생속행» : World → Entity → Prop
-
-opaque «제6조준용» : World → Entity → Entity → Prop
 
 opaque «관보게재» : World → Entity → Entity → Prop
 
@@ -980,8 +992,6 @@ opaque «구성원» : World → Entity → Entity → Prop
 opaque «이내» : World → Entity → Prop
 
 opaque «개인또는중소기업자» : World → Entity → Prop
-
-opaque «제1항의경우» : World → Entity → Prop
 
 opaque «조정» : World → Entity → Entity → Prop
 
@@ -1157,14 +1167,6 @@ opaque «파산원인염려» : World → Entity → Prop
 
 opaque «주식또는유한회사» : World → Entity → Prop
 
-opaque «자본10분의1채권» : World → Entity → Entity → Prop
-
-opaque «자본10분의1지분» : World → Entity → Entity → Prop
-
-opaque «5천만원이상채권» : World → Entity → Entity → Prop
-
-opaque «출자총액10분의1지분» : World → Entity → Entity → Prop
-
 opaque «자료제출명령» : World → Entity → Entity → Entity → Prop
 
 opaque «신청한때» : World → Entity → Entity → Prop
@@ -1287,8 +1289,6 @@ opaque «회생채권강제집행등» : World → Entity → Entity → Prop
 
 opaque «중지기간» : World → Entity → Prop
 
-opaque «제1항제5호처분» : World → Entity → Prop
-
 opaque «중지명령변경취소» : World → Entity → Entity → Prop
 
 opaque «담보제공명» : World → Entity → Entity → Prop
@@ -1310,8 +1310,6 @@ opaque «주문서면» : World → Entity → Prop
 opaque «알고있는회생채권자» : World → Entity → Prop
 
 opaque «취소명령» : World → Entity → Prop
-
-opaque «제10조11조미적용» : World → Entity → Prop
 
 opaque «손해» : World → Entity → Prop
 
@@ -1336,8 +1334,6 @@ opaque «집행정지효력없음» : World → Entity → Prop
 opaque «신청재판» : World → Entity → Entity → Prop
 
 opaque «즉시항고재판» : World → Entity → Entity → Prop
-
-opaque «제10조적용» : World → Entity → Prop
 
 opaque «취하» : World → Entity → Entity → Prop
 
@@ -1450,8 +1446,6 @@ opaque «정당» : World → Entity → Prop
 opaque «채무자영업정보» : World → Entity → Entity → Prop
 
 opaque «정보제공요청자» : World → Entity → Entity → Prop
-
-opaque «제57조행위» : World → Entity → Entity → Prop
 
 opaque «대법원규칙절차» : World → Entity → Entity → Prop
 def «대법원규칙절차».delegated : Delegated Unit :=
@@ -1681,8 +1675,6 @@ opaque «사유발생» : World → Entity → Entity → Prop
 
 opaque «의무위반» : World → Entity → Entity → Prop
 
-opaque «제74조2항적용» : World → Entity → Entity → Prop
-
 opaque «임무종료» : World → Entity → Prop
 
 opaque «승계인» : World → Entity → Prop
@@ -1741,8 +1733,6 @@ opaque «개시결정일» : World → Entity → Entity → Prop
 
 opaque «기한연장» : World → Entity → Entity → Prop
 
-opaque «4개월기한» : World → Entity → Entity → Prop
-
 opaque «보고사항» : World → Entity → Entity → Prop
 
 opaque «등본제출» : World → Entity → Entity → Prop
@@ -1785,8 +1775,6 @@ opaque «사항통지» : World → Entity → Entity → Entity → Prop
 
 opaque «의견서면제출가능통지» : World → Entity → Entity → Entity → Prop
 
-opaque «제92조사항» : World → Entity → Prop
-
 opaque «관계인설명회개최» : World → Entity → Entity → Prop
 
 opaque «설명사항» : World → Entity → Entity → Prop
@@ -1825,23 +1813,13 @@ opaque «무상유상동일행위» : World → Entity → Prop
 
 opaque «징수권한자담보소멸» : World → Entity → Entity → Prop
 
-opaque «제100조1항2호단서적용» : World → Entity → Prop
-
 opaque «지급정지인식» : World → Entity → Entity → Prop
 
 opaque «해함사실인식» : World → Entity → Entity → Prop
 
-opaque «제100조1항3호적용» : World → Entity → Prop
-
 opaque «상대방특수관계인» : World → Entity → Entity → Prop
 
-opaque «기간1년» : World → Entity → Prop
-
-opaque «제100조1항3호단서적용» : World → Entity → Prop
-
 opaque «평등해함인식» : World → Entity → Entity → Prop
-
-opaque «제100조1항4호적용» : World → Entity → Prop
 
 opaque «기간1년6월» : World → Entity → Prop
 
@@ -1978,8 +1956,6 @@ opaque «신탁수탁자» : World → Entity → Prop
 opaque «신탁수익자» : World → Entity → Prop
 
 opaque «부인상대방» : World → Entity → Prop
-
-opaque «제100조해당신탁행위» : World → Entity → Entity → Prop
 
 opaque «수탁자상대부인» : World → Entity → Entity → Prop
 
@@ -2123,8 +2099,6 @@ opaque «신청후» : World → Entity → Entity → Prop
 
 opaque «단체협약» : World → Entity → Prop
 
-opaque «제1항적용» : World → Entity → Prop
-
 opaque «예비» : World → Entity → Prop
 
 opaque «환어음발행인배서인» : World → Entity → Prop
@@ -2212,8 +2186,6 @@ opaque «채권액» : World → Entity → Entity → Prop
 opaque «공제후금액» : World → Entity → Entity → Entity → Prop
 
 opaque «정기금채권» : World → Entity → Prop
-
-opaque «제134조준용» : World → Entity → Prop
 
 opaque «불확정기한» : World → Entity → Prop
 
@@ -2383,8 +2355,6 @@ opaque «소송계속» : World → Entity → Entity → Prop
 
 opaque «회생담보권자참가» : World → Entity → Prop
 
-opaque «제148조제3항규정» : World → Entity → Prop
-
 opaque «주주명부» : World → Entity → Entity → Prop
 
 opaque «주주명부폐쇄기간» : World → Entity → Entity → Prop
@@ -2551,10 +2521,6 @@ opaque «조사기간말일» : World → Entity → Entity → Prop
 
 opaque «존부내용확정» : World → Entity → Entity → Prop
 
-opaque «제172조사유» : World → Entity → Prop
-
-opaque «제174조사유» : World → Entity → Prop
-
 opaque «피고» : World → Entity → Entity → Prop
 
 opaque «변론» : World → Entity → Prop
@@ -2700,8 +2666,6 @@ opaque «회생지장» : World → Entity → Prop
 opaque «중지취소명령» : World → Entity → Prop
 
 opaque «허가차입채권» : World → Entity → Prop
-
-opaque «제179조청구권» : World → Entity → Prop
 
 opaque «면제» : World → Entity → Prop
 
@@ -2864,8 +2828,6 @@ opaque «권리확정가능성» : World → Entity → Prop
 opaque «신고가능채권» : World → Entity → Prop
 
 opaque «정함» : World → Entity → Entity → Entity → Prop
-
-opaque «제131조단서변제» : World → Entity → Entity → Prop
 
 opaque «회생계획명시» : World → Entity → Entity → Prop
 
@@ -3073,8 +3035,6 @@ opaque «기타주주권» : World → Entity → Prop
 
 opaque «차등순위고려» : World → Entity → Entity → Prop
 
-opaque «제217조1항적용» : World → Entity → Entity → Prop
-
 opaque «금전» : World → Entity → Prop
 
 opaque «조건» : World → Entity → Entity → Prop
@@ -3146,8 +3106,6 @@ opaque «청산계획» : World → Entity → Prop
 opaque «신고채권자주주» : World → Entity → Prop
 
 opaque «작성허가» : World → Entity → Entity → Prop
-
-opaque «준용제236조4항» : World → Entity → Prop
 
 opaque «사전계획안» : World → Entity → Prop
 
@@ -3229,8 +3187,6 @@ opaque «사기죄범» : World → Entity → Prop
 
 opaque «금고이상실형확정» : World → Entity → Entity → Prop
 
-opaque «집행면제경과10년» : World → Entity → Prop
-
 opaque «집행유예유예기간» : World → Entity → Prop
 
 opaque «법위반실형» : World → Entity → Prop
@@ -3250,8 +3206,6 @@ opaque «심리거친계획안» : World → Entity → Prop
 opaque «계획안송달» : World → Entity → Entity → Entity → Prop
 
 opaque «회생계획안요지» : World → Entity → Prop
-
-opaque «제232조2항대상자» : World → Entity → Prop
 
 opaque «송달준용» : World → Prop
 
@@ -3355,13 +3309,9 @@ opaque «회생계획인가여부결정» : World → Entity → Entity → Prop
 
 opaque «이해관계인의견청취기일» : World → Entity → Entity → Prop
 
-opaque «제242조제2항해당자» : World → Entity → Prop
-
 opaque «회신자» : World → Entity → Prop
 
 opaque «주문이유요지서면» : World → Entity → Prop
-
-opaque «제182조제1항자» : World → Entity → Prop
 
 opaque «인가불인가결정» : World → Entity → Entity → Prop
 
@@ -3426,8 +3376,6 @@ opaque «부당인정» : World → Entity → Prop
 opaque «내용행위» : World → Entity → Prop
 
 opaque «특수관계» : World → Entity → Entity → Prop
-
-opaque «제231조의2제2항요건» : World → Entity → Entity → Prop
 
 opaque «정보제공명령» : World → Entity → Entity → Prop
 
@@ -3535,8 +3483,6 @@ opaque «재산상담보권» : World → Entity → Entity → Prop
 
 opaque «소멸» : World → Entity → Prop
 
-opaque «제140조청구권» : World → Entity → Prop
-
 opaque «주권» : World → Entity → Prop
 
 opaque «권리변경수령물» : World → Entity → Entity → Prop
@@ -3574,8 +3520,6 @@ opaque «효력소멸» : World → Entity → Prop
 opaque «속행절차» : World → Entity → Prop
 
 opaque «공익채권화» : World → Entity → Prop
-
-opaque «제473조제2호제9호» : World → Entity → Prop
 
 opaque «회생계획수행» : World → Entity → Entity → Prop
 
@@ -3642,8 +3586,6 @@ opaque «대표방법» : World → Entity → Entity → Prop
 opaque «회생계획의정함» : World → Entity → Entity → Prop
 
 opaque «회생계획자본감소정함» : World → Entity → Entity → Prop
-
-opaque «제343조준용배제» : World → Entity → Prop
 
 opaque «관할법원회생계속» : World → Entity → Entity → Prop
 
@@ -3718,8 +3660,6 @@ opaque «포괄교환계약서» : World → Entity → Prop
 opaque «주주총회의사록» : World → Entity → Prop
 
 opaque «이사회의사록» : World → Entity → Prop
-
-opaque «제1항경우» : World → Entity → Prop
 
 opaque «주식이전» : World → Entity → Prop
 
@@ -3871,8 +3811,6 @@ opaque «회생계획안가결» : World → Entity → Prop
 
 opaque «제1기일» : World → Entity → Prop
 
-opaque «제239조기간내가결» : World → Entity → Prop
-
 opaque «서면결의가결» : World → Entity → Prop
 
 opaque «청산가치우위» : World → Entity → Prop
@@ -3918,8 +3856,6 @@ opaque «이의있음» : World → Entity → Entity → Prop
 opaque «강제집행» : World → Entity → Entity → Prop
 
 opaque «파산선고경우» : World → Entity → Prop
-
-opaque «제255조3항» : World → Entity → Prop
 
 opaque «간이회생절차적용» : World → Entity → Prop
 
@@ -4339,8 +4275,6 @@ opaque «목적미달» : World → Entity → Prop
 
 opaque «이행기도래후» : World → Entity → Entity → Prop
 
-opaque «제337조제1항준용» : World → Entity → Entity → Prop
-
 opaque «거래소별도규정» : World → Entity → Prop
 
 opaque «임차인» : World → Entity → Entity → Prop
@@ -4417,12 +4351,6 @@ opaque «관리자» : World → Entity → Entity → Prop
 
 opaque «친권행사자» : World → Entity → Entity → Prop
 
-opaque «민법829조3항» : World → Prop
-
-opaque «민법829조5항» : World → Prop
-
-opaque «민법924조» : World → Prop
-
 opaque «한정승인영향» : World → Entity → Entity → Prop
 
 opaque «파산취소폐지결정» : World → Entity → Prop
@@ -4432,8 +4360,6 @@ opaque «파산종결결정» : World → Entity → Prop
 opaque «파산절차중지» : World → Entity → Entity → Prop
 
 opaque «상대방소송주체» : World → Entity → Prop
-
-opaque «제335조이행청구권소송» : World → Entity → Prop
 
 opaque «소송비용귀속» : World → Entity → Entity → Prop
 
@@ -4480,8 +4406,6 @@ opaque «조사확정절차종료» : World → Entity → Entity → Prop
 opaque «파산관재인소명» : World → Entity → Entity → Entity → Prop
 
 opaque «소제기자» : World → Entity → Entity → Prop
-
-opaque «결정송달후1월경과» : World → Entity → Entity → Prop
 
 opaque «강제집행효력» : World → Entity → Entity → Prop
 
@@ -4583,8 +4507,6 @@ opaque «감사위원의견서» : World → Entity → Prop
 
 opaque «열람목적» : World → Entity → Entity → Prop
 
-opaque «집회3일전» : World → Entity → Entity → Prop
-
 opaque «상속인파산» : World → Entity → Entity → Prop
 
 opaque «후임파산관재인» : World → Entity → Prop
@@ -4635,8 +4557,6 @@ opaque «결정변경» : World → Entity → Entity → Prop
 
 opaque «결정선고» : World → Entity → Entity → Prop
 
-opaque «제446조청구권» : World → Entity → Prop
-
 opaque «갈음» : World → Entity → Entity → Prop
 
 opaque «결의의견상이» : World → Entity → Entity → Prop
@@ -4665,8 +4585,6 @@ opaque «선임결의» : World → Entity → Prop
 
 opaque «인가» : World → Entity → Prop
 
-opaque «감사위원수(3인이상)» : World → Entity → Prop
-
 opaque «직무집행» : World → Entity → Entity → Prop
 
 opaque «과반수찬성» : World → Entity → Entity → Prop
@@ -4674,8 +4592,6 @@ opaque «과반수찬성» : World → Entity → Entity → Prop
 opaque «특별이해관계» : World → Entity → Entity → Prop
 
 opaque «표결참가» : World → Entity → Entity → Prop
-
-opaque «제1항표결» : World → Entity → Prop
 
 opaque «현저손해사실» : World → Entity → Entity → Prop
 
@@ -4801,8 +4717,6 @@ opaque «어음지급수령» : World → Entity → Entity → Prop
 
 opaque «어음상권리상실» : World → Entity → Entity → Prop
 
-opaque «제391조적용» : World → Entity → Prop
-
 opaque «지급정지인지» : World → Entity → Entity → Prop
 
 opaque «금액» : World → Entity → Nat
@@ -4814,8 +4728,6 @@ opaque «채무부담행위» : World → Entity → Entity → Prop
 opaque «등기알고행함» : World → Entity → Entity → Prop
 
 opaque «가등기본등기» : World → Entity → Entity → Prop
-
-opaque «제1항같음» : World → Entity → Entity → Prop
 
 opaque «집행행위» : World → Entity → Prop
 
@@ -5165,8 +5077,6 @@ opaque «채권조사» : World → Entity → Entity → Entity → Prop
 
 opaque «채무자회생파산채권자» : World → Entity → Prop
 
-opaque «제1항대리인» : World → Entity → Prop
-
 opaque «신고기간후신고» : World → Entity → Prop
 
 opaque «채권조사일반기일조사» : World → Entity → Entity → Prop
@@ -5176,8 +5086,6 @@ opaque «파산채권자신고사항» : World → Entity → Entity → Prop
 opaque «신고기간후변경» : World → Entity → Entity → Prop
 
 opaque «다른파산채권자이익해함» : World → Entity → Entity → Prop
-
-opaque «제453조준용» : World → Entity → Entity → Entity → Prop
 
 opaque «일반기일» : World → Entity → Prop
 
@@ -5457,17 +5365,11 @@ opaque «파산재단부담계약» : World → Entity → Entity → Prop
 
 opaque «결의안건» : World → Entity → Entity → Prop
 
-opaque «제492조행위» : World → Entity → Entity → Prop
-
 opaque «선의» : World → Entity → Entity → Prop
 
 opaque «위반» : World → Entity → Entity → Prop
 
 opaque «선의의제3자» : World → Entity → Prop
-
-opaque «제491조규정» : World → Entity → Prop
-
-opaque «제492조규정» : World → Entity → Prop
 
 opaque «별제권자» : World → Entity → Prop
 
@@ -5503,8 +5405,6 @@ opaque «수치인» : World → Entity → Prop
 
 opaque «변제효력» : World → Entity → Entity → Prop
 
-opaque «제1항규정» : World → Entity → Prop
-
 opaque «급부증권발행» : World → Entity → Entity → Prop
 
 opaque «법인파산» : World → Entity → Prop
@@ -5532,8 +5432,6 @@ opaque «처분종료» : World → Entity → Entity → Prop
 opaque «잔여재산보충» : World → Entity → Entity → Prop
 
 opaque «포괄적유증수령자파산선고» : World → Entity → Prop
-
-opaque «제1항제2항준용» : World → Prop
 
 opaque «파산관재인배당» : World → Entity → Prop
 
@@ -5594,8 +5492,6 @@ opaque «처분착수» : World → Entity → Entity → Entity → Prop
 opaque «처분착수증명» : World → Entity → Entity → Prop
 
 opaque «채권액소명» : World → Entity → Entity → Prop
-
-opaque «제463조제1항소송» : World → Entity → Prop
 
 opaque «배당제외기간내사유발생» : World → Entity → Entity → Prop
 
@@ -5803,11 +5699,7 @@ opaque «알고있는채무자» : World → Entity → Entity → Prop
 
 opaque «주문기재서면» : World → Entity → Entity → Prop
 
-opaque «제1항결정» : World → Entity → Prop
-
 opaque «간이파산중» : World → Entity → Prop
-
-opaque «재산액5억이상발견» : World → Entity → Entity → Prop
 
 opaque «간이파산취소결정» : World → Entity → Entity → Prop
 
@@ -5824,8 +5716,6 @@ opaque «제1회채권자집회결의» : World → Entity → Prop
 opaque «채권조사계산보고결의» : World → Entity → Prop
 
 opaque «결정으로갈음» : World → Entity → Entity → Prop
-
-opaque «배당1회» : World → Entity → Entity → Prop
 
 opaque «최후배당규정적용» : World → Entity → Entity → Prop
 
@@ -5943,8 +5833,6 @@ opaque «파산채권자신청» : World → Entity → Entity → Prop
 
 opaque «부정방법면책» : World → Entity → Prop
 
-opaque «면책후1년이내» : World → Entity → Entity → Prop
-
 opaque «면책취소신청» : World → Entity → Entity → Prop
 
 opaque «면책취소재판» : World → Entity → Prop
@@ -5978,8 +5866,6 @@ opaque «면책결정확정» : World → Entity → Prop
 opaque «파산폐지결정확정» : World → Entity → Prop
 
 opaque «사기파산유죄확정» : World → Entity → Entity → Prop
-
-opaque «경과10년» : World → Entity → Entity → Prop
 
 opaque «면책취소결정확정» : World → Entity → Prop
 
@@ -6091,8 +5977,6 @@ opaque «수익채권» : World → Entity → Entity → Prop
 
 opaque «신탁재산채권» : World → Entity → Entity → Prop
 
-opaque «신탁법118조채권» : World → Entity → Entity → Prop
-
 opaque «후순위약정» : World → Entity → Entity → Prop
 
 opaque «파산폐지신청권자» : World → Entity → Prop
@@ -6136,8 +6020,6 @@ opaque «진행중취득재산» : World → Entity → Entity → Prop
 opaque «인가계획다른정함» : World → Entity → Prop
 
 opaque «재단관리처분권» : World → Entity → Entity → Prop
-
-opaque «제383조준용재단면제» : World → Entity → Prop
 
 opaque «강제집행가압류가처분금지» : World → Entity → Entity → Prop
 
@@ -6391,8 +6273,6 @@ opaque «수정명령있음» : World → Entity → Prop
 
 opaque «정한기한» : World → Entity → Entity → Prop
 
-opaque «제597조제2항» : World → Entity → Prop
-
 opaque «변제계획정함» : World → Entity → Entity → Prop
 
 opaque «채무변제재산» : World → Entity → Prop
@@ -6514,8 +6394,6 @@ opaque «제595조1_5호해당» : World → Entity → Prop
 opaque «명백히밝혀짐» : World → Entity → Prop
 
 opaque «인가가능» : World → Entity → Prop
-
-opaque «제595조2호해당» : World → Entity → Prop
 
 opaque «정당한설명불이행» : World → Entity → Prop
 
@@ -6745,16 +6623,6 @@ opaque «재산은닉손괴처분» : World → Entity → Entity → Prop
 
 opaque «허위부담증가개인» : World → Entity → Entity → Prop
 
-opaque «제1항행위» : World → Entity → Entity → Prop
-
-opaque «징역10년이하» : World → Entity → Prop
-
-opaque «벌금1억이하» : World → Entity → Prop
-
-opaque «징역5년이하» : World → Entity → Prop
-
-opaque «벌금5천만이하» : World → Entity → Prop
-
 opaque «사기회생행위» : World → Entity → Prop
 
 opaque «회생절차개시확정» : World → Entity → Prop
@@ -6794,8 +6662,6 @@ opaque «증뢰죄» : World → Entity → Prop
 opaque «뇌물» : World → Entity → Prop
 
 opaque «회생증뢰죄» : World → Entity → Prop
-
-opaque «제645조뇌물» : World → Entity → Entity → Prop
 
 opaque «경영참여위반» : World → Entity → Prop
 
@@ -6875,8 +6741,6 @@ opaque «장부변경» : World → Entity → Entity → Prop
 
 opaque «유한책임신탁재산파산선고확정» : World → Entity → Prop
 
-opaque «벌금5천만원이하» : World → Entity → Prop
-
 opaque «행위자격» : World → Entity → Entity → Prop
 
 opaque «사기과태행위» : World → Entity → Entity → Prop
@@ -6929,7 +6793,7 @@ def «비금전채권» : World → Entity → Prop :=
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A152.P1 · 정의 «보완기간»
 def «보완기간» : World → Entity → Entity → Prop :=
-  fun w e x => ((«사유종료» w e x) ∧ (Sym.evaluative2 "1월 이내" "L009930.A49.P1" w e x))
+  fun w e x => ((«사유종료» w e x) ∧ (Quantity.span .le ({ months := 1 }) w e x))
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A162 · 정의 «특별조사기일»
 def «특별조사기일» : World → Entity → Prop :=
@@ -7038,7 +6902,7 @@ def A3.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (k, x, l, b) => True
     --| 조건: 제1항사건 (x 는 회생사건·간이회생사건·파산사건·개인회생사건 중 하나), 채무자 (x 는 채무 y 의 채무자), 보통재판적소재 (채무자 x 의 보통재판적이 지역 l 에 있다), 주된사무소영업소소재 (채무자 x 의 주된 사무소 또는 영업소가 지역 l 에 있다), 재산소재 (채무자 x 의 재산이 지역 l 에 있다)
-    cond := fun w (k, x, l, b) => ((«제1항사건» w k) ∧ («채무자/1» w x) ∧ ((«보통재판적소재» w x l) ∨ («주된사무소영업소소재» w x l) ∨ («재산소재» w x l)))
+    cond := fun w (k, x, l, b) => ((«□사건» (.ref "L009930.A3.P1") w k) ∧ («채무자/1» w x) ∧ ((«보통재판적소재» w x l) ∨ («주된사무소영업소소재» w x l) ∨ («재산소재» w x l)))
     --| 행위: 회생법원 (x 는 회생법원), 관할회생법원 (사건 k 는 회생법원 b 의 관할에 속한다), 관할전속 (사건 k 의 관할은 회생법원 b 에 전속한다)
     act := fun w (k, x, l, b) => ((«회생법원» w b) ∧ («관할회생법원» w k b) ∧ («관할전속» w k b)) }
 
@@ -7049,7 +6913,7 @@ def A3.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (k, x, b, l) => True
     --| 조건: 제1항사건 (x 는 회생사건·간이회생사건·파산사건·개인회생사건 중 하나), 채무자 (x 는 채무 y 의 채무자), 고등법원소재회생법원 (회생법원 b 는 지역 l 을 관할하는 고등법원 소재지의 회생법원이다), 주된사무소영업소소재 (채무자 x 의 주된 사무소 또는 영업소가 지역 l 에 있다)
-    cond := fun w (k, x, b, l) => ((«제1항사건» w k) ∧ («채무자/1» w x) ∧ («고등법원소재회생법원» w b l) ∧ («주된사무소영업소소재» w x l))
+    cond := fun w (k, x, b, l) => ((«□사건» (.ref "L009930.A3.P1") w k) ∧ («채무자/1» w x) ∧ («고등법원소재회생법원» w b l) ∧ («주된사무소영업소소재» w x l))
     --| 행위: 신청가능 (사건 k 는 회생법원 b 에 신청할 수 있다)
     act := fun w (k, x, b, l) => («신청가능» w k b) }
 
@@ -7060,7 +6924,7 @@ def A3.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k, b) => True
     --| 조건: 제1항사건 (x 는 회생사건·간이회생사건·파산사건·개인회생사건 중 하나), 계열회사사건계속 (계열회사에 대한 회생사건 또는 파산사건 k 가 계속되어 있다), 법인사건계속 (법인 y 에 대한 회생사건 또는 파산사건 k 가 계속되어 있다), 주채무자보증인 (x 는 주채무자 또는 보증인이다), 동일채무부담자 (x 는 채무자와 함께 동일한 채무를 부담하는 자이다), 부부 (x 는 부부이다)
-    cond := fun w (x, k, b) => ((«제1항사건» w k) ∧ ((«계열회사사건계속» w k x) ∨ («법인사건계속» w k x) ∨ («주채무자보증인» w x) ∨ («동일채무부담자» w x) ∨ («부부» w x)))
+    cond := fun w (x, k, b) => ((«□사건» (.ref "L009930.A3.P1") w k) ∧ ((«계열회사사건계속» w k x) ∨ («법인사건계속» w k x) ∨ («주채무자보증인» w x) ∨ («동일채무부담자» w x) ∨ («부부» w x)))
     --| 행위: 회생법원 (x 는 회생법원), 신청가능 (사건 k 는 회생법원 b 에 신청할 수 있다)
     act := fun w (x, k, b) => ((«회생법원» w b) ∧ («신청가능» w k b)) }
 
@@ -7071,7 +6935,7 @@ def A3.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (k, x, b) => True
     --| 조건: 제1항사건 (x 는 회생사건·간이회생사건·파산사건·개인회생사건 중 하나), 다수채권자채무법인 (x 는 채권자 300인 이상·대통령령 금액 이상 채무를 부담하는 법인), 채무자 (x 는 채무 y 의 채무자)
-    cond := fun w (k, x, b) => ((«제1항사건» w k) ∧ (OT.evaluative "채권자의 수가 300인 이상으로서 대통령령으로 정하는 금액 이상의 채무를 부담하는 법인" "L009930.A3.P4" w x) ∧ («채무자/1» w x))
+    cond := fun w (k, x, b) => ((«□사건» (.ref "L009930.A3.P1") w k) ∧ (OT.evaluative "채권자의 수가 300인 이상으로서 대통령령으로 정하는 금액 이상의 채무를 부담하는 법인" "L009930.A3.P4" w x) ∧ («채무자/1» w x))
     --| 행위: 서울회생법원 (x 는 서울회생법원이다), 신청가능서울 (사건 k 는 서울회생법원에 신청할 수 있다)
     act := fun w (k, x, b) => (∃ b : Entity, ((«서울회생법원» w b) ∧ («신청가능서울» w k))) }
 
@@ -7082,7 +6946,7 @@ def A3.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (k, x, b) => True
     --| 조건: 제1항사건 (x 는 회생사건·간이회생사건·파산사건·개인회생사건 중 하나), 개인아닌채무자 (x 는 개인이 아닌 채무자이다)
-    cond := fun w (k, x, b) => ((«제1항사건» w k) ∧ («개인아닌채무자» w x))
+    cond := fun w (k, x, b) => ((«□사건» (.ref "L009930.A3.P1") w k) ∧ («개인아닌채무자» w x))
     --| 행위: 회생법원 (x 는 회생법원), 관할전속 (사건 k 의 관할은 회생법원 b 에 전속한다)
     act := fun w (k, x, b) => ((«회생법원» w b) ∧ («관할전속» w k b)) }
 
@@ -7129,7 +6993,7 @@ def A3.N9 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (k, x, b) => True
     --| 조건: 개인채무자강릉권역 (개인채무자 x 의 보통재판적 소재지가 강릉시·동해시·삼척시·속초시·양양군·고성군이다), 제1항사건 (x 는 회생사건·간이회생사건·파산사건·개인회생사건 중 하나)
-    cond := fun w (k, x, b) => ((«개인채무자강릉권역» w x) ∧ («제1항사건» w k))
+    cond := fun w (k, x, b) => ((«개인채무자강릉권역» w x) ∧ («□사건» (.ref "L009930.A3.P1") w k))
     --| 행위: 회생법원 (x 는 회생법원), 신청가능 (사건 k 는 회생법원 b 에 신청할 수 있다)
     act := fun w (k, x, b) => ((«회생법원» w b) ∧ («신청가능» w k b)) }
 
@@ -7141,7 +7005,7 @@ def A3.N10 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (k, x, b) => True
     --| 조건: 울산경남소재 (채무자 x 의 소재지가 울산광역시 또는 경상남도이다), 제1항사건 (x 는 회생사건·간이회생사건·파산사건·개인회생사건 중 하나)
-    cond := fun w (k, x, b) => ((«울산경남소재» w x) ∧ («제1항사건» w k))
+    cond := fun w (k, x, b) => ((«울산경남소재» w x) ∧ («□사건» (.ref "L009930.A3.P1") w k))
     --| 행위: 회생법원 (x 는 회생법원), 신청가능 (사건 k 는 회생법원 b 에 신청할 수 있다)
     act := fun w (k, x, b) => ((«회생법원» w b) ∧ («신청가능» w k b)) }
 
@@ -7153,7 +7017,7 @@ def A3.N11 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (k, x, b) => True
     --| 조건: 충북소재 (채무자 x 의 소재지가 충청북도이다), 제1항사건 (x 는 회생사건·간이회생사건·파산사건·개인회생사건 중 하나)
-    cond := fun w (k, x, b) => ((«충북소재» w x) ∧ («제1항사건» w k))
+    cond := fun w (k, x, b) => ((«충북소재» w x) ∧ («□사건» (.ref "L009930.A3.P1") w k))
     --| 행위: 회생법원 (x 는 회생법원), 신청가능 (사건 k 는 회생법원 b 에 신청할 수 있다)
     act := fun w (k, x, b) => ((«회생법원» w b) ∧ («신청가능» w k b)) }
 
@@ -7165,7 +7029,7 @@ def A3.N12 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (k, x, b) => True
     --| 조건: 전북제주소재 (채무자 x 의 소재지가 전북특별자치도 또는 제주특별자치도이다), 제1항사건 (x 는 회생사건·간이회생사건·파산사건·개인회생사건 중 하나)
-    cond := fun w (k, x, b) => ((«전북제주소재» w x) ∧ («제1항사건» w k))
+    cond := fun w (k, x, b) => ((«전북제주소재» w x) ∧ («□사건» (.ref "L009930.A3.P1") w k))
     --| 행위: 회생법원 (x 는 회생법원), 신청가능 (사건 k 는 회생법원 b 에 신청할 수 있다)
     act := fun w (k, x, b) => ((«회생법원» w b) ∧ («신청가능» w k b)) }
 
@@ -7179,7 +7043,7 @@ def A4.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 현저손해지연 (현저한 손해 또는 지연)
     cond := fun w (x, k, e, r) => ((OT.evaluative "현저한 손해 또는 지연" "L009930.A4" w k) ∧ («회생사건» w k))
     --| 행위: 이송 (x 는 소송의 이송), 회생법원 (x 는 회생법원), 소재지관할 (r 은 채무자의 다른 영업소·사무소 또는 재산 소재지를 관할하는 회생법원), 주소거소관할 (r 은 채무자의 주소 또는 거소를 관할하는 회생법원), 제3조2_3항회생법원 (r 은 제3조제2항 또는 제3항에 따른 회생법원), 제3조1항회생법원 (r 은 제3조제1항에 따른 회생법원)
-    act := fun w (x, k, e, r) => (∃ e r : Entity, ((«이송» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e r ∧ («회생법원» w r) ∧ ((«소재지관할» w r k) ∨ («주소거소관할» w r k) ∨ («제3조2_3항회생법원» w r) ∨ («제3조1항회생법원» w r)))) }
+    act := fun w (x, k, e, r) => (∃ e r : Entity, ((«이송» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e r ∧ («회생법원» w r) ∧ ((«소재지관할» w r k) ∨ («주소거소관할» w r k) ∨ («제3조2_3항회생법원» w r) ∨ («□회생법원» (.ref "L009930.A3.P1") w r)))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A7.P1 · 규범 N1 (constitutive)
 --| 주체 x 는 채무자 y 에 딸린 공익채권; 조건 중 제외 예외 괄호는 I1·I2 단서를 옮긴 것
@@ -7383,7 +7247,7 @@ def A19.N3 : NormB (Entity × Entity) :=
     --| 조건: 이의신청이유없음 (이유없다고 인정하는 때)
     cond := fun w (x, i) => (OT.evaluative "이유없다고 인정하는 때" "L009930.A19.P3" w i)
     --| 행위: 송부 (x 가 y 를 법원에 송부한다), 기한내 (행위 a 가 법원이 정한 기한(제92조제1항) 내에 있음)
-    act := fun w (x, i) => (∃ e : Entity, ((«송부» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto1 : Entity, ((«3일» w auto1) ∧ («기한내» w e auto1))))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«송부» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { days := 3 })) ∧ («기한내» w e auto1))))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A19.P4 · 규범 N4 (declaration)
 def A19.N4 : NormB (Entity) :=
@@ -7497,7 +7361,7 @@ def A20.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 주요채권자 (x 는 채무 또는 채무자 i 의 주요채권자)
     subject := fun w (z, x, y) => («주요채권자/1» w z)
     --| 조건: 제1항의경우 (사건 e 가 제1항 구성 절차에 해당), 채권자협의회 (x 는 채권자협의회)
-    cond := fun w (z, x, y) => (∃ a : Entity, ((«제1항의경우» w a) ∧ («채권자협의회» w y)))
+    cond := fun w (z, x, y) => (∃ a : Entity, ((«□의경우» (.ref "L009930.A20.P1") w a) ∧ («채권자협의회» w y)))
     --| 행위: 제시 (사건 e 로 x 가 y 를 제시함), 의견 (x 는 채권자협의회 구성에 관한 의견)
     act := fun w (z, x, y) => (∃ e c : Entity, ((«제시» w e c) ∧ Sym.«행위자» w e z ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c ∧ («의견» w c))) }
 
@@ -7703,7 +7567,7 @@ def A23.N4 : NormB (Entity × Entity) :=
     --| 주체: 법원사무관등 (x 는 법원사무관·법원주사·법원주사보·법원서기)
     subject := fun w (x, g) => («법원사무관등» w x)
     --| 조건: -
-    cond := fun w (x, g) => ((«처분등기» w g) ∧ ¬ («제74조제3항본문처분» w g))
+    cond := fun w (x, g) => ((«처분등기» w g) ∧ ¬ («□본문처분» (.ref "L009930.A74.P3") w g))
     --| 행위: 기재 (e 는 권리 y 를 표 z 에 기재하는 사건), 관리인 (x 는 관리인ㆍ관리인대리ㆍ보전관리인ㆍ파산관재인ㆍ파산관재인대리 중 하나), 주소 (x 는 사람 y 의 주소 (생활의 근거되는 곳))
     act := fun w (x, g) => ((∃ auto2 : Entity, ((«관리인» w auto2) ∧ («기재/2» w g auto2))) ∧ (∃ auto3 : Entity, ((«주소/1» w auto3) ∧ («기재/2» w g auto3)))) }
 
@@ -7726,7 +7590,7 @@ def A23.N6 : NormB (Entity × Entity) :=
     --| 주체: 법원사무관등 (x 는 법원사무관·법원주사·법원주사보·법원서기)
     subject := fun w (x, g) => («법원사무관등» w x)
     --| 조건: -
-    cond := fun w (x, g) => («제74조제3항본문처분등기» w g)
+    cond := fun w (x, g) => («□본문처분등기» (.ref "L009930.A74.P3") w g)
     --| 행위: 촉탁 (법원사무관등이 등기를 촉탁하는 사건)
     act := fun w (x, g) => ((«촉탁» w x g) ∧ (∃ auto4 : Entity, ((«대표자관리인간주» w auto4) ∧ Sym.«내용» w g auto4))) }
 
@@ -8075,7 +7939,7 @@ def A31.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, d) => True
     --| 조건: 결정 (x 는 결정), 제1항결정 (사건 k 에 대해 제1항에 따른 간이파산 결정이 이루어짐)
-    cond := fun w (x, d) => (∃ c : Entity, ((«결정» w d) ∧ Sym.«대상» w c d ∧ («제1항결정» w d)))
+    cond := fun w (x, d) => (∃ c : Entity, ((«결정» w d) ∧ Sym.«대상» w c d ∧ («□결정» (.ref "L009930.A31.P1") w d)))
     --| 행위: 즉시항고가능 (x 결정에 대하여 즉시항고를 할 수 있는 것)
     act := fun w (x, d) => (∃ e : Entity, («즉시항고가능» w d)) }
 
@@ -8121,7 +7985,7 @@ def A34.N2 : NormB (Entity × Entity) :=
     --| 주체: 채권자 (x 는 채권 y 의 채권자)
     subject := fun w (x, e) => (∃ b : Entity, ((«채권자/1» w x) ∨ («주주·지분권자» w x)))
     --| 조건: 파산원인염려 (채무자 x 에게 파산의 원인인 사실이 생길 염려가 있음), 주식또는유한회사 (채무자 x 가 주식회사 또는 유한회사임), 자본10분의1채권 (x 가 자본의 10분의 1 이상에 해당하는 채권 c 를 가진 채권자), 자본10분의1지분 (x 가 자본의 10분의 1 이상에 해당하는 주식 또는 출자지분 c 를 가진 주주·지분권자), 5천만원이상채권 (x 가 5천만원 이상의 금액에 해당하는 채권 c 를 가진 채권자), 출자총액10분의1지분 (x 가 출자총액의 10분의 1 이상의 출자지분 c 를 가진 지분권자)
-    cond := fun w (x, e) => (∃ d : Entity, ((«파산원인염려» w d) ∧ ((∃ c : Entity, ((«주식또는유한회사» w d) ∧ ((«자본10분의1채권» w x c) ∨ («자본10분의1지분» w x c)))) ∨ (¬ («주식또는유한회사» w d) ∧ (∃ c : Entity, ((«5천만원이상채권» w x c) ∨ («출자총액10분의1지분» w x c)))))))
+    cond := fun w (x, e) => (∃ d : Entity, ((«파산원인염려» w d) ∧ ((∃ c : Entity, ((«주식또는유한회사» w d) ∧ ((«자본□채권» (.ratio (mkRat 1 10)) w x c) ∨ («자본□지분» (.ratio (mkRat 1 10)) w x c)))) ∨ (¬ («주식또는유한회사» w d) ∧ (∃ c : Entity, ((«□채권» (.bound .ge (.money 50000000)) w x c) ∨ («출자총액□지분» (.ratio (mkRat 1 10)) w x c)))))))
     --| 행위: 신청하다 (x 가 사건 e 에서 신청을 함), 회생절차개시 (x 에 대하여 회생절차가 개시되었다)
     act := fun w (x, e) => (∃ e : Entity, ((«신청하다/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«회생절차개시» w auto6) ∧ Sym.«대상» w e auto6)))) }
 
@@ -8453,7 +8317,7 @@ def A43.N3 : NormB (Entity × Entity) :=
     --| 조건: 이해관계인신청 (이해관계인 y 가 사건 e 를 신청한다), 보전처분신청 (x 는 보전처분신청)
     cond := fun w (x, k) => ((«이해관계인신청/1» w k) ∧ (∃ p : Entity, («보전처분신청» w p)))
     --| 행위: 보전처분결정 (법원 x 가 신청 y 에 대해 보전처분 여부를 결정함), 7일이내 (사건 a 로부터 사건 e 까지 7일 이내)
-    act := fun w (x, k) => (∃ e : Entity, ((«보전처분결정» w e k) ∧ Sym.«행위자» w e x ∧ (Sym.timely "그 사유가 없어진 날부터 7일 이내" "L009930.A536.P1" w k e))) }
+    act := fun w (x, k) => (∃ e : Entity, ((«보전처분결정» w e k) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 7 }) w k e))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A43.P3 · 규범 N4 (permission)
 def A43.N4 : NormB (Entity) :=
@@ -8555,7 +8419,7 @@ def A44.N2 : NormB (Entity) :=
     --| 주체: 중지기간 (x 는 제1항제5호 처분의 중지기간)
     subject := fun w x => («중지기간» w x)
     --| 조건: 제1항제5호처분 (x 는 제1항제5호에 따른 체납처분 등 처분)
-    cond := fun w x => («제1항제5호처분» w x)
+    cond := fun w x => («□처분» (.ref "L009930.A44.P1.I5") w x)
     --| 행위: 시효진행 (기간 t 동안 시효가 진행함)
     act := fun w x => ¬ («시효진행/1» w x) }
 
@@ -8738,7 +8602,7 @@ def A46.N5 : NormB (Entity × Entity) :=
   { src := "L009930.A46.P3"
     kind := .constitutive
     --| 주체: 제10조11조미적용 (x 에 제10조 및 제11조가 적용되지 않음)
-    subject := fun w (x, i) => («제10조11조미적용» w x)
+    subject := fun w (x, i) => («□□미적용» (.ref "L009930.A10") (.ref "L009930.A11") w x)
     --| 조건: 즉시항고재판 (재판 r 은 즉시항고 h 에 대한 재판)
     cond := fun w (x, i) => («즉시항고재판/1» w i)
     --| 행위: -
@@ -8832,7 +8696,7 @@ def A47.N8 : NormB (Entity × Entity) :=
     --| 조건: 신청재판 (재판 r 은 신청 n 에 대한 재판), 즉시항고재판 (재판 r 은 즉시항고 h 에 대한 재판)
     cond := fun w (x, r) => (∃ h n : Entity, ((«신청재판» w r n) ∨ («즉시항고재판» w r h)))
     --| 행위: 제10조적용 (제10조 공고송달 규정 적용)
-    act := fun w (x, r) => ¬ («제10조적용» w x) }
+    act := fun w (x, r) => ¬ («□적용» (.ref "L009930.A10") w x) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A48.P1 · 규범 N1 (permission)
 --| 회생절차개시결정 전에 한정 — 결정 전 조건을 cond 에 둠
@@ -8868,7 +8732,7 @@ def A49.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 채무자 (x 는 채무 y 의 채무자), 회생절차개시신청 (사건 e 는 채무자 x 가 회생절차개시를 신청한 것)
     cond := fun w (x, i, a) => ((«채무자/1» w x) ∧ («회생절차개시신청» w a x))
     --| 행위: 회생절차개시여부결정 (사건 e 는 법원 x 가 신청일 a 로부터 1월 이내에 개시 여부를 결정한 것), 1월이내 (사건 e 가 기간 a 로부터 1월 이내에 일어났다)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«회생절차개시여부결정» w e x i) ∧ (Sym.evaluative2 "1월 이내" "L009930.A49.P1" w e a))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«회생절차개시여부결정» w e x i) ∧ (Quantity.span .le ({ months := 1 }) w e a))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A49.P2 · 규범 N2 (obligation)
 def A49.N2 : NormB (Entity × Entity) :=
@@ -9123,7 +8987,7 @@ def A57.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 관리인 (x 는 관리인ㆍ관리인대리ㆍ보전관리인ㆍ파산관재인ㆍ파산관재인대리 중 하나)
     subject := fun w (x, i, y, a) => («관리인» w x)
     --| 조건: 채무자 (x 는 채무 y 의 채무자), 정보제공요청자 (y 는 제57조 각호 행위를 하고자 하는 자), 제57조행위 (a 는 y 가 하고자 하는 제57조 각호 행위 (1호 양수, 2호 경영권 인수 목적 주식·출자지분 양수, 3호 포괄적 교환·이전·합병·분할합병))
-    cond := fun w (x, i, y, a) => ((«채무자/1» w i) ∧ («정보제공요청자/1» w y) ∧ («제57조행위» w a y) ∧ Sym.«행위자» w a y ∧ Sym.«상대방» w a i)
+    cond := fun w (x, i, y, a) => ((«채무자/1» w i) ∧ («정보제공요청자/1» w y) ∧ («□행위» (.ref "L009930.A57") w a y) ∧ Sym.«행위자» w a y ∧ Sym.«상대방» w a i)
     --| 행위: 채무자영업정보 (c 는 채무자 x 의 영업·사업에 관한 정보 및 자료), 대법원규칙절차
     act := fun w (x, i, y, a) => (∃ e : Entity, (∃ c : Entity, ((«채무자영업정보» w c i) ∧ Sym.«대상» w e c ∧ Sym.«상대방» w e y ∧ Sym.«행위자» w e x ∧ («대법원규칙절차» w e y))))
     --| 면제: 정당한사유 (정당한 사유가 있다는 불확정 개념)
@@ -9389,7 +9253,7 @@ def A64.N2 : NormB (Entity × Entity) :=
     --| 주체: 채무자 (x 는 채무 y 의 채무자)
     subject := fun w (x, e) => («채무자/1» w x)
     --| 조건: 회생절차개시일법률행위 (e 는 회생절차개시가 있은 날에 채무자 x 가 한 법률행위), 제1항적용 (규정 r 이 대상 x 에 적용된다)
-    cond := fun w (x, e) => ((«회생절차개시일법률행위» w e x) ∧ («제1항적용» w e))
+    cond := fun w (x, e) => ((«회생절차개시일법률행위» w e x) ∧ («□적용» (.ref "L009930.A64.P1") w e))
     --| 행위: 회생절차개시이후추정 (법률행위 e 를 회생절차개시 이후에 한 것으로 추정)
     act := fun w (x, e) => («회생절차개시이후추정» w e) }
 
@@ -9487,7 +9351,7 @@ def A69.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공유자 (x 는 물건 y 의 공유자)
     subject := fun w (y, e, c, z) => («공유자/1» w y)
     --| 조건: 제1항경우 (사건 e 는 제269조 제1항의 경우(회생계획에 의한 포괄교환)), 공유자 (x 는 물건 y 의 공유자)
-    cond := fun w (y, e, c, z) => ((«제1항경우» w e) ∧ («공유자/1» w y))
+    cond := fun w (y, e, c, z) => ((«□경우» (.ref "L009930.A69.P1") w e) ∧ («공유자/1» w y))
     --| 행위: 공유자지분취득 (사건 e 에서 x 가 채무자 y 의 지분 c 를 취득), 상당대가지급 (사건 e 에서 x 가 대가 c 를 y 에게 지급)
     act := fun w (y, e, c, z) => (∃ e c : Entity, ((«공유자지분취득» w e y c) ∧ («상당대가지급» w e y c))) }
 
@@ -9551,7 +9415,7 @@ def A71.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w p => True
     --| 행위: -
-    act := fun w p => ¬ (∃ auto16 : Entity, ((«제119조적용» w auto16) ∧ («배제» w auto16 p))) }
+    act := fun w p => ¬ (∃ auto16 : Entity, ((«□적용» (.ref "L009930.A119") w auto16) ∧ («배제» w auto16 p))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A73.P1 · 규범 N1 (permission)
 --| 채무자 양도 경우; 관리인 양도도 N2 로 준용
@@ -9924,7 +9788,7 @@ def A83.N6 : NormB (Entity) :=
     --| 조건: 해임 (사건 e 로 법원 x 가 파산관재인 y 를 해임), 관리인 (x 는 관리인ㆍ관리인대리ㆍ보전관리인ㆍ파산관재인ㆍ파산관재인대리 중 하나), 선임 (사건 e 는 y 를 고문으로 선임하는 행위)
     cond := fun w r => (∃ m : Entity, ((«해임» w r m) ∧ (∃ n : Entity, ((«관리인» w n) ∧ («선임» w r n)))))
     --| 행위: 제74조2항적용 (법원 r 이 새 관리인 선임 시 제74조제2항을 적용함)
-    act := fun w r => (∃ n : Entity, ¬ («제74조2항적용» w r n)) }
+    act := fun w r => (∃ n : Entity, ¬ («□적용/1.2» (.ref "L009930.A74.P2") w r n)) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A84.P1 · 규범 N1 (obligation)
 def A84.N1 : NormB (Entity × Entity × Entity × Entity) :=
@@ -9982,7 +9846,7 @@ def A86.N2 : NormB (Entity) :=
     --| 조건: 보전관리명령 (x 는 제43조제3항의 보전관리명령), 보전관리명령효력상실 (x 에 대한 보전관리명령이 효력을 상실했다)
     cond := fun w x => ((«보전관리명령» w x) ∨ («보전관리명령효력상실» w x))
     --| 행위: 적용 (규정 x 를 적용함 (사건 e))
-    act := fun w x => (∀ r : Entity, ((«제59조규정» w r) → («적용» w r x))) }
+    act := fun w x => (∀ r : Entity, ((«□규정» (.ref "L009930.A59") w r) → («적용» w r x))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A86.P3 · 규범 N3 (constitutive)
 --| 제59조제1~5항 준용
@@ -9994,7 +9858,7 @@ def A86.N3 : NormB (Entity × Entity) :=
     --| 조건: 행정청계속사건 (c 는 보전관리명령 당시 행정청에 계속되어 있는 채무자 재산 사건이다)
     cond := fun w (c, x) => («행정청계속사건» w c x)
     --| 행위: 적용 (규정 x 를 적용함 (사건 e))
-    act := fun w (c, x) => (∀ r : Entity, ((«제59조규정» w r) → («적용» w r c))) }
+    act := fun w (c, x) => (∀ r : Entity, ((«□규정» (.ref "L009930.A59") w r) → («적용» w r c))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A89 · 규범 N1 (obligation)
 --| 취임 사건 a 가 직전에 있음을 가정; 조건의 취임 사건을 x 로 결속
@@ -10070,7 +9934,7 @@ def A92.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 개시결정 (x 는 개인회생절차개시결정), 개시결정일 (날짜 d 는 개시결정 x 의 결정일), 기한정함 (기한 y 를 법원 x 가 정함 (제92조제1항 기한))
     cond := fun w (x, d, y) => (∃ k : Entity, ((«개시결정» w k) ∧ («개시결정일» w d k) ∧ («기한정함» w x y)))
     --| 행위: 4개월기한 (기한 y 는 개시결정일 x 부터 4개월을 넘지 아니함), 기한연장 (법원 x 가 기한 y 를 늦춤 (연장))
-    act := fun w (x, d, y) => (¬ («4개월기한» w d y) ∧ ¬ («기한연장» w x y))
+    act := fun w (x, d, y) => (¬ («□기한» (.period { months := 4 }) w d y) ∧ ¬ («기한연장» w x y))
     --| 면제: 특별사정 (x 는 특별한 사정), 기한연장 (법원 x 가 기한 y 를 늦춤 (연장))
     exempt := fun w (x, d, y) => (∃ p : Entity, ((OT.evaluative "특별한 사정이 있는 경우" "L009930.A92.P2" w p) ∧ («기한연장» w x y))) }
 
@@ -10333,7 +10197,7 @@ def A103.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 채권자 (x 는 채권 y 의 채권자)
     subject := fun w (x, e, r, d, a) => («채권자/1» w x)
     --| 조건: 지급정지등 (x 에 대해 지급의 정지등이 있음), 권리설정이전변경 (행위 e 가 권리 r 의 설정·이전·변경임), 제3자대항행위 (e 가 권리변동을 제3자에게 대항하기 위하여 필요한 행위), 권리변동일 (사건 a 의 권리변동이 있은 날 d), 15일경과 (15일을 경과한 후), 가등기등 (x 는 가등기 또는 가등록), 본등기등 (e 가 가등기등에 의하여 한 본등기 또는 본등록)
-    cond := fun w (x, e, r, d, a) => ((«지급정지등» w x) ∧ («권리설정이전변경» w e r) ∧ («제3자대항행위» w e) ∧ Sym.«행위자» w e x ∧ («권리변동일» w a d) ∧ (Sym.evaluative2 "15일을 경과한 후" "L009930.A103.P1" w d e) ∧ («인지» w a) ∧ ¬ ((«가등기등» w e) ∧ (∃ f : Entity, («본등기등» w f e))))
+    cond := fun w (x, e, r, d, a) => ((«지급정지등» w x) ∧ («권리설정이전변경» w e r) ∧ («제3자대항행위» w e) ∧ Sym.«행위자» w e x ∧ («권리변동일» w a d) ∧ (Quantity.span .ge ({ days := 15 }) w d e) ∧ («인지» w a) ∧ ¬ ((«가등기등» w e) ∧ (∃ f : Entity, («본등기등» w f e))))
     --| 행위: 부인 (x 는 채무자의 행위가 부인된 상태)
     act := fun w (x, e, r, d, a) => («부인/2» w x e) }
 
@@ -10381,7 +10245,7 @@ def A105.N3 : NormB (Entity × Entity) :=
     --| 주체: 부인청구사건 (x 는 부인의 청구 사건)
     subject := fun w (x, a) => («부인청구사건» w a)
     --| 조건: 부인청구사건 (x 는 부인의 청구 사건)
-    cond := fun w (x, a) => ((«제1항규정소» w a) ∨ («부인청구사건» w a))
+    cond := fun w (x, a) => ((«□규정소» (.ref "L009930.A105.P1") w a) ∨ («부인청구사건» w a))
     --| 행위: 전속관할 (x 는 사건 y 의 전속 관할 법원), 회생계속법원 (x 는 회생사건이 계속되어 있는 회생법원)
     act := fun w (x, a) => (∃ c : Entity, ((«전속관할» w c a) ∧ («회생계속법원» w c))) }
 
@@ -10560,7 +10424,7 @@ def A111.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 회생절차개시신청인 (x 는 회생절차개시 또는 간이회생절차개시의 신청인)
     subject := fun w (x, e, s, a) => («회생절차개시신청인/1» w x)
     --| 조건: 회생절차개시신청 (사건 e 는 채무자 x 가 회생절차개시를 신청한 것), 신청전1년이내 (회생절차개시의 신청이 있은 날부터 1년 전), 지급정지인식을이유로부인 (e 를 지급정지 사실을 안 것을 이유로 부인하는 사건)
-    cond := fun w (x, e, s, a) => ((«회생절차개시신청/1» w s) ∧ Sym.«행위자» w e x ∧ (Sym.evaluative2 "회생절차개시의 신청이 있은 날부터 1년 전" "L009930.A111" w e s) ∧ («지급정지인식을이유로부인» w e a))
+    cond := fun w (x, e, s, a) => ((«회생절차개시신청/1» w s) ∧ Sym.«행위자» w e x ∧ («신청전□» (.bound .le (.period { years := 1 })) w e s) ∧ («지급정지인식을이유로부인» w e a))
     --| 행위: -
     act := fun w (x, e, s, a) => False }
 
@@ -10572,7 +10436,7 @@ def A112.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리인 (x 는 관리인ㆍ관리인대리ㆍ보전관리인ㆍ파산관재인ㆍ파산관재인대리 중 하나)
     subject := fun w (x, a, k) => («관리인» w x)
     --| 조건: 부인권 (x 는 부인권 (파산재단 회복을 위한 행위 취소권)), 회생절차개시일 (시점 a 는 사건 k 의 회생절차개시일이다), 경과 (사건 e 로부터 기간이 경과했다는 사실 (사건 e 가 기준 시점))
-    cond := fun w (x, a, k) => ((«부인권» w x) ∧ («회생절차개시일» w a k) ∧ (∃ auto24 : Entity, ((«2년» w auto24) ∧ («경과» w a auto24))))
+    cond := fun w (x, a, k) => ((«부인권» w x) ∧ («회생절차개시일» w a k) ∧ (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.period { years := 2 })) ∧ («경과» w a auto24))))
     --| 행위: 행사가능 (x 의 부인권을 시점 a 에 행사할 수 있다)
     act := fun w (x, a, k) => ¬ («행사가능» w x a) }
 
@@ -10584,7 +10448,7 @@ def A112.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리인 (x 는 관리인ㆍ관리인대리ㆍ보전관리인ㆍ파산관재인ㆍ파산관재인대리 중 하나)
     subject := fun w (x, k, t) => («관리인» w x)
     --| 조건: 부인가능행위 (제100조제1항의 적용 대상 행위), 경과 (사건 e 로부터 기간이 경과했다는 사실 (사건 e 가 기준 시점))
-    cond := fun w (x, k, t) => ((«부인가능행위» w k) ∧ («행위일» w k t) ∧ (∃ auto25 : Entity, ((«10년» w auto25) ∧ («경과» w t auto25))))
+    cond := fun w (x, k, t) => ((«부인가능행위» w k) ∧ («행위일» w k t) ∧ (∃ auto25 : Entity, ((Quantity.denotes w auto25 (.period { years := 10 })) ∧ («경과» w t auto25))))
     --| 행위: 행사가능 (x 의 부인권을 시점 a 에 행사할 수 있다)
     act := fun w (x, k, t) => ¬ («행사가능» w x t) }
 
@@ -10619,7 +10483,7 @@ def A113_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리인 (x 는 관리인ㆍ관리인대리ㆍ보전관리인ㆍ파산관재인ㆍ파산관재인대리 중 하나)
     subject := fun w (x, a, e) => («관리인» w x)
     --| 조건: 제100조해당신탁행위 (행위 a 는 신탁행위이며 제100조제1항 제1호·제2호·제3호 중 하나에 해당한다)
-    cond := fun w (x, a, e) => («제100조해당신탁행위/1» w a)
+    cond := fun w (x, a, e) => («□해당신탁행위» (.ref "L009930.A100") w a)
     --| 행위: 수탁자상대부인 (사건 e 에서 수탁자 x 를 상대방으로 신탁행위 a 를 부인함)
     act := fun w (x, a, e) => ((«수탁자상대부인» w e a) ∧ ¬ (∃ auto26 : Entity, ((«수1» w auto26) ∧ («단서적용» w a auto26))) ∧ ¬ (∃ auto27 : Entity, ((«수2» w auto27) ∧ («단서적용» w a auto27))) ∧ ¬ (∃ auto28 : Entity, ((«수3» w auto28) ∧ («단서적용» w a auto28)))) }
 
@@ -10770,7 +10634,7 @@ def A116.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w t => True
     --| 조건: 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w t => ((«기간» w t) ∧ («제1항기간» w t))
+    cond := fun w t => ((«기간» w t) ∧ («□기간» (.ref "L009930.A116.P1") w t))
     --| 행위: 불변기간 (x 는 불변기간이다)
     act := fun w t => («불변기간» w t) }
 
@@ -10807,7 +10671,7 @@ def A116.N5 : NormB (Entity × Entity) :=
     --| 조건: 이의소 (x 는 이의의 소), 결정송달일 (사건 e 는 결정 y 를 송달받은 날 시점)
     cond := fun w (s, e) => (∃ d : Entity, ((«이의소» w s) ∧ («결정송달일» w e d)))
     --| 행위: 변론개시 (소송 y 의 변론을 개시한다)
-    act := fun w (s, e) => (∃ f : Entity, ((«변론개시» w f s) → («1월경과» w f e))) }
+    act := fun w (s, e) => (∃ f : Entity, ((«변론개시» w f s) → (Quantity.span .ge ({ months := 1 }) w f e))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A116.P5 · 규범 N6 (obligation)
 def A116.N6 : NormB (Entity × Entity × Entity) :=
@@ -10942,7 +10806,7 @@ def A122.N2 : NormB (Entity × Entity) :=
     --| 조건: 단체협약 (x 는 단체협약)
     cond := fun w (r, x) => («단체협약» w x)
     --| 행위: 제1항적용 (규정 r 이 대상 x 에 적용된다)
-    act := fun w (r, x) => ¬ («제1항적용/2» w r x) }
+    act := fun w (r, x) => ¬ («□적용/1.2» (.ref "L009930.A122.P1") w r x) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A123.P1 · 규범 N1 (permission)
 --| 주체 지급인 또는 예비지급인 선택적; 원문 '이로 인하여 생긴 채권' 관계 암묵적
@@ -10985,7 +10849,7 @@ def A125.N3 : NormB (Entity) :=
     --| 주체: -
     subject := fun w c => True
     --| 조건: 상대방채권 (c 는 채무자의 상대방이 갖게 된 제1항의 청구권)
-    cond := fun w c => (∃ x : Entity, ((«상대방채권» w c) ∧ («제1항청구권» w c)))
+    cond := fun w c => (∃ x : Entity, ((«상대방채권» w c) ∧ («□청구권» (.ref "L009930.A125.P1") w c)))
     --| 행위: 회생채권 (c 는 회생채권)
     act := fun w c => («회생채권» w c) }
 
@@ -11249,7 +11113,7 @@ def A140.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 회생계획 (x 는 회생계획)
     subject := fun w (x, e, c, i, y) => («회생계획» w x)
     --| 조건: 징수가능청구권 (x 는 국세·지방세징수법 또는 국세징수 예에 의해 징수할 수 있고 징수우선순위가 일반 회생채권보다 우선하는 청구권), 징수유예기간 (사건 e 에서 청구권 c 의 징수 또는 체납처분 환가를 유예하는 내용을 정함 (3년 이하)), 징수권한자 (x 는 해당 청구권의 징수 권한을 가진 자)
-    cond := fun w (x, e, c, i, y) => ((«징수가능청구권» w c) ∧ («징수유예기간» w e c) ∧ («3년이하» w e) ∧ («징수권한자» w y) ∧ Sym.«대상» w c y)
+    cond := fun w (x, e, c, i, y) => ((«징수가능청구권» w c) ∧ («징수유예기간» w e c) ∧ (Quantity.denotes w e (.bound .le (.period { years := 3 }))) ∧ («징수권한자» w y) ∧ Sym.«대상» w c y)
     --| 행위: 의견청취 (사건 e 에서 징수권한자의 의견을 들음)
     act := fun w (x, e, c, i, y) => (∃ f : Entity, ((«의견청취» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y)) }
 
@@ -11676,7 +11540,7 @@ def A152.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: -
-    cond := fun w x => (∃ p : Entity, ((«제1항기간» w p) ∧ Sym.«대상» w p x))
+    cond := fun w x => (∃ p : Entity, ((«□기간» (.ref "L009930.A152.P1") w p) ∧ Sym.«대상» w p x))
     --| 행위: 불변기간 (x 는 불변기간이다)
     act := fun w x => («불변기간» w x) }
 
@@ -12083,7 +11947,7 @@ def A170.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 채권조사확정재판신청 (사건 e 에서 권리자 x 가 이의채권 c 의 확정을 위해 법원에 채권조사확정재판을 신청함)
     act := fun w (x, c, i) => (∃ e : Entity, ((«채권조사확정재판신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«대상» w e c))
     --| 면제: 제172조사유 (x 는 제172조(이의채권에 관한 소송의 수계)가 적용되는 경우), 제174조사유 (x 는 제174조(집행력 있는 집행권원 등에 대한 이의)가 적용되는 경우)
-    exempt := fun w (x, c, i) => ((«제172조사유» w c) ∨ («제174조사유» w c)) }
+    exempt := fun w (x, c, i) => ((«□사유» (.ref "L009930.A172") w c) ∨ («□사유» (.ref "L009930.A174") w c)) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A170.P2 · 규범 N2 (obligation)
 --| 기간 1월; 기간 시작 사건은 조사기간 말일 또는 특별조사기일
@@ -12614,7 +12478,7 @@ def A189.N2 : NormB (Entity × Entity) :=
     --| 주체: 의결권자 (x 는 의결권을 가진 회생채권자·회생담보권자·주주·지분권자)
     subject := fun w (x, e) => («의결권자» w x)
     --| 조건: 제1항의경우 (사건 e 가 제1항 구성 절차에 해당)
-    cond := fun w (x, e) => («제1항의경우» w e)
+    cond := fun w (x, e) => («□의경우» (.ref "L009930.A189.P1") w e)
     --| 행위: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부)), 신고취지서면 (사건 e 로 x 가 취지를 서면으로 법원에 신고함), 관계인집회전 (사건 e 는 관계인집회 7일 전까지 이루어짐 (x 는 관계인집회 기일))
     act := fun w (x, e) => (∃ f : Entity, ((«법원» w f) ∧ Sym.«상대방» w e f ∧ («신고취지서면» w e x) ∧ («관계인집회전» w e x))) }
 
@@ -12782,7 +12646,7 @@ def A195.N2 : NormB (Entity × Entity) :=
     --| 조건: 회생계획채무부담 (회생계획 p 에 의하여 x 가 채무 c 를 부담하거나 기한을 유예함), 담보있음 (x 는 채무 또는 기한에 담보가 있는 상태), 존속기간판정가능 (x 의 담보물 존속기간을 판정할 수 있음)
     cond := fun w (x, c) => (∃ p : Entity, (((«회생계획채무부담/3» w p x c) ∧ ¬ («담보있음» w c)) ∨ ¬ («존속기간판정가능» w c)))
     --| 행위: 기한초과 (채무 c 의 기한이 기준 g 를 넘음)
-    act := fun w (x, c) => ¬ (∃ auto51 : Entity, ((«10년» w auto51) ∧ («기한초과» w c auto51)))
+    act := fun w (x, c) => ¬ (∃ auto51 : Entity, ((Quantity.denotes w auto51 (.period { years := 10 })) ∧ («기한초과» w c auto51)))
     --| 면제: 사채발행 (회생계획 p 의 정함에 의하여 회사 x 가 사채를 발행함), 회생계획정함 (x 가 회생계획에 사항 y 를 정함)
     exempt := fun w (x, c) => (∃ p : Entity, (∃ s : Entity, ((«사채발행» w p s) ∧ («회생계획정함/1» w p)))) }
 
@@ -12863,7 +12727,7 @@ def A198.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c, e) => («회생계획작성자» w x)
     --| 조건: 회생채권 (c 는 회생채권), 회생담보권 (c 는 회생담보권), 제131조단서변제 (사건 e 의 변제가 제131조 단서 요건에 해당함), 변제허가 (법원 x 가 사건 e 에서 대상 c 의 전부 또는 일부 변제를 허가함)
-    cond := fun w (x, c, e) => (((«회생채권» w c) ∨ («회생담보권» w c)) ∧ ((«제131조단서변제» w e c) ∨ («변제허가/2» w e c)))
+    cond := fun w (x, c, e) => (((«회생채권» w c) ∨ («회생담보권» w c)) ∧ ((«□단서변제» (.ref "L009930.A131") w e c) ∨ («변제허가/2» w e c)))
     --| 행위: 회생계획명시 (사건 e 로 회생계획에 변제 사실이 명시됨)
     act := fun w (x, c, e) => (∃ f : Entity, ((«회생계획명시» w f c) ∧ Sym.«행위자» w f x)) }
 
@@ -12993,7 +12857,7 @@ def A203.N6 : NormB (Entity × Entity) :=
     --| 조건: 임기상한충족 (x 인 이사 임기가 1년 이하이다)
     cond := fun w (x, t) => ((«이사임기» w x t) ∧ («임기상한충족» w x))
     --| 행위: -
-    act := fun w (x, t) => (∃ e : Entity, (Sym.«행위자» w e x ∧ Sym.«내용» w e t ∧ (∃ auto52 : Entity, ((«1년» w auto52) ∧ («초과» w t auto52))))) }
+    act := fun w (x, t) => (∃ e : Entity, (Sym.«행위자» w e x ∧ Sym.«내용» w e t ∧ (∃ auto52 : Entity, ((Quantity.denotes w auto52 (.period { years := 1 })) ∧ («초과» w t auto52))))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A204 · 규범 N1 (obligation)
 --| 계획의 수단 조건(합병·분할합병 신회사 제외) 포함
@@ -13236,7 +13100,7 @@ def A214.N1 : NormB (Entity × Entity) :=
     --| 조건: 분할설립회사 (y 는 채무자 x 의 분할 또는 분할합병으로 설립되는 회사), 주식총수취득 (x 가 회사 y 의 주식의 총수를 취득함)
     cond := fun w (x, y) => ((«분할설립회사» w y x) ∧ («주식총수취득» w x y))
     --| 행위: -
-    act := fun w (x, y) => ((«제212조» w x) ∧ («제213조» w x)) }
+    act := fun w (x, y) => ((Quantity.denotes w x (.ref "L009930.A212")) ∧ (Quantity.denotes w x (.ref "L009930.A213"))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A215.P1 · 규범 N1 (obligation)
 --| 제1항 각호 사항 (상호·목적·본점·지점, 주식 종류와 수, 1주 금액, 신주인수권 제한, 배정, 정관 기재사항, 준비금, 이전 재산, 임원 및 임기 1년 이하, 사채 발행 시 제209조 사항)을 정하여야 한다. 원문 열거를 술어 '신회사설립사항'으로 압축함
@@ -13258,7 +13122,7 @@ def A215.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c) => («회생계획작성자» w x)
     --| 조건: 신회사 (c 는 신회사 (주식회사 또는 유한회사))
-    cond := fun w (x, c) => ((«신회사» w c) ∧ («설립» w x c) ∧ ¬ (∃ y : Entity, («주식의포괄적이전_합병_분할등_의한설립» w y c)) ∧ («제1항경우아님» w c))
+    cond := fun w (x, c) => ((«신회사» w c) ∧ («설립» w x c) ∧ ¬ (∃ y : Entity, («주식의포괄적이전_합병_분할등_의한설립» w y c)) ∧ («□경우아님» (.ref "L009930.A215.P1") w c))
     --| 행위: 회생계획정함 (x 가 회생계획에 사항 y 를 정함)
     act := fun w (x, c) => (∀ p : Entity, ((«신회사설립사항2» w p) → («회생계획정함» w x p))) }
 
@@ -13292,11 +13156,11 @@ def A217.N3 : NormB (Entity) :=
   { src := "L009930.A217.P2"
     kind := .constitutive
     --| 주체: 제140조청구권 (회생절차개시 전 벌금·과료·형사소송비용·추징금·과태료의 청구권)
-    subject := fun w x => («제140조청구권» w x)
+    subject := fun w x => («□청구권» (.ref "L009930.A140") w x)
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제217조1항적용 (x 에 제217조제1항을 적용함)
-    act := fun w x => ¬ (∃ auto56 : Entity, ((«제217조제1항» w auto56) ∧ («제217조1항적용» w x auto56))) }
+    act := fun w x => ¬ (∃ auto56 : Entity, ((Quantity.denotes w auto56 (.ref "L009930.A217.P1")) ∧ («□적용/1.2» (.ref "L009930.A217.P1") w x auto56))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A218.P1 · 규범 N1 (obligation)
 --| 단서 1~4호를 exempt 에 통합, 4호는 형평해하지않음으로 근사
@@ -13583,7 +13447,7 @@ def A231_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, m, a, z) => («법원» w x)
     --| 조건: 회생계획안 (x 는 회생계획안), 내용포함 (회생계획안 m 이 행위 a 를 내용으로 한다), 제57조행위 (a 는 y 가 하고자 하는 제57조 각호 행위 (1호 양수, 2호 경영권 인수 목적 주식·출자지분 양수, 3호 포괄적 교환·이전·합병·분할합병)), 중대책임자 (z 는 채무자 y 의 이사·감사·지배인 등 중대한 책임 주체 (가·나·다목)), 채무자 (x 는 채무 y 의 채무자), 개시원인발생 (z 의 중대한 책임 있는 행위로 회생절차개시의 원인이 발생하였다고 인정됨), 행위하려는자 (x 는 행위 a 를 하려는 자), 자금마련 (z 의 자금제공·담보제공·채무보증 등으로 행위 a 의 자금이 마련됨), 경제적이해관계공유 (x 와 z 가 채무자 경영권 인수 등 사업운영에 관하여 경제적 이해관계를 같이함), 특수관계 (x 는 y 와 대통령령으로 정하는 특수관계에 있다)
-    cond := fun w (x, m, a, z) => ((«회생계획안» w m) ∧ («내용포함» w m a) ∧ («제57조행위/1» w a) ∧ (∃ z : Entity, (((∃ auto62 : Entity, ((«채무자/1» w auto62) ∧ («중대책임자» w z auto62))) ∧ («개시원인발생» w z)) ∧ («행위하려는자» w z a) ∧ ((«자금마련» w z a) ∨ (∃ auto63 : Entity, ((«채무자/1» w auto63) ∧ («경제적이해관계공유» w z auto63))) ∨ (∃ auto64 : Entity, ((«채무자/1» w auto64) ∧ («특수관계» w z auto64)))))))
+    cond := fun w (x, m, a, z) => ((«회생계획안» w m) ∧ («내용포함» w m a) ∧ («□행위/1.1» (.ref "L009930.A57") w a) ∧ (∃ z : Entity, (((∃ auto62 : Entity, ((«채무자/1» w auto62) ∧ («중대책임자» w z auto62))) ∧ («개시원인발생» w z)) ∧ («행위하려는자» w z a) ∧ ((«자금마련» w z a) ∨ (∃ auto63 : Entity, ((«채무자/1» w auto63) ∧ («경제적이해관계공유» w z auto63))) ∨ (∃ auto64 : Entity, ((«채무자/1» w auto64) ∧ («특수관계» w z auto64)))))))
     --| 행위: 심리결의부치기 (법원 x 가 회생계획안 m 을 관계인집회의 심리 또는 결의에 부침)
     act := fun w (x, m, a, z) => ¬ («심리결의부치기» w x m) }
 
@@ -13595,7 +13459,7 @@ def A231_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, m, a, z) => («법원» w x)
     --| 조건: 회생계획안 (x 는 회생계획안), 내용포함 (회생계획안 m 이 행위 a 를 내용으로 한다), 제57조행위 (a 는 y 가 하고자 하는 제57조 각호 행위 (1호 양수, 2호 경영권 인수 목적 주식·출자지분 양수, 3호 포괄적 교환·이전·합병·분할합병)), 행위하려는자 (x 는 행위 a 를 하려는 자), 사기죄범 (x 가 형법 제347조·제347조의2·제349조·제355조·제356조·제357조의 죄를 범함(미수 포함)), 금고이상실형확정 (x 가 죄에 대해 금고 이상의 실형을 선고받고 집행이 끝나거나 면제됨), 채무자 (x 는 채무 y 의 채무자), 집행면제경과10년 (집행 종료 또는 면제된 날부터 10년이 지나지 아니함), 집행유예유예기간 (x 가 금고 이상의 형의 집행유예 또는 선고유예를 받고 그 유예기간 중에 있음), 법위반실형 (x 가 이 법을 위반하여 금고 이상의 실형을 선고받고 집행 종료·면제 후 5년 미경과), 법위반유예기간 (x 가 이 법 위반으로 집행유예 또는 선고유예를 받고 유예기간 중에 있음)
-    cond := fun w (x, m, a, z) => ((«회생계획안» w m) ∧ («내용포함» w m a) ∧ («제57조행위/1» w a) ∧ («행위하려는자» w z a) ∧ (((«사기죄범» w z) ∧ (∃ auto65 : Entity, ((«채무자/1» w auto65) ∧ («금고이상실형확정» w z auto65))) ∧ («집행면제경과10년» w z)) ∨ («집행유예유예기간» w z) ∨ («법위반실형» w z) ∨ («법위반유예기간» w z)))
+    cond := fun w (x, m, a, z) => ((«회생계획안» w m) ∧ («내용포함» w m a) ∧ («□행위/1.1» (.ref "L009930.A57") w a) ∧ («행위하려는자» w z a) ∧ (((«사기죄범» w z) ∧ (∃ auto65 : Entity, ((«채무자/1» w auto65) ∧ («금고이상실형확정» w z auto65))) ∧ («집행면제경과□» (.period { years := 10 }) w z)) ∨ («집행유예유예기간» w z) ∨ («법위반실형» w z) ∨ («법위반유예기간» w z)))
     --| 행위: 심리결의부치기 (법원 x 가 회생계획안 m 을 관계인집회의 심리 또는 결의에 부침)
     act := fun w (x, m, a, z) => ¬ («심리결의부치기» w x m) }
 
@@ -13633,7 +13497,7 @@ def A232.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 회생계획안요지 (x 는 회생계획안의 사본 또는 그 요지)
     cond := fun w (x, c, y, e) => («회생계획안요지» w c)
     --| 행위: 제232조2항대상자 (x 는 제232조제2항 각 호의 자(관리인·채무자·회생채권자 등·채무부담자)), 계획안송달 (사건 e 에서 법원 x 가 계획안 또는 그 요지 c 를 자 y 에게 송달한다)
-    act := fun w (x, c, y, e) => (∀ y : Entity, ((«제232조2항대상자» w y) → (∃ e : Entity, ((«계획안송달/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c)))) }
+    act := fun w (x, c, y, e) => (∀ y : Entity, ((«□대상자» (.ref "L009930.A232.P2") w y) → (∃ e : Entity, ((«계획안송달/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c)))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A232.P3 · 규범 N3 (permission)
 --| 제2항 송달을 우편으로 할 수 있음
@@ -13655,7 +13519,7 @@ def A233.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 회생채무담보자 (x 는 회생을 위하여 채무를 부담하거나 담보를 제공하는 자)
     subject := fun w (x, f, e) => («회생채무담보자» w x)
     --| 조건: 기일 (x 는 기일)
-    cond := fun w (x, f, e) => (∃ g : Entity, ((«기일» w g) ∧ («제232조제1항기일» w g) ∧ («소환기일» w g x)))
+    cond := fun w (x, f, e) => (∃ g : Entity, ((«기일» w g) ∧ («□기일» (.ref "L009930.A232.P1") w g) ∧ («소환기일» w g x)))
     --| 행위: 진술 (사건 e 로 x 가 집회에서 이의를 진술한다), 출석의무 (x 가 기일 f 에 출석하여 회생 채무 부담 의사를 진술하는 것), 뜻 (x 는 회생절차개시 신청이 있었다는 뜻)
     act := fun w (x, f, e) => (∃ e : Entity, ((«진술/1» w e) ∧ Sym.«행위자» w e x ∧ («출석의무» w e f) ∧ (∃ auto66 : Entity, ((«뜻» w auto66) ∧ Sym.«내용» w e auto66))))
     --| 면제: 정당사유 (정당한 사유), 대리출석허용 (x 가 대리인 y 를 출석하게 할 수 있음)
@@ -13730,7 +13594,7 @@ def A236.N2 : NormB (Entity) :=
     --| 행위: 분류 (x 는 회생채권자·회생담보권자·주주·지분권자 등 집단을 조 c 로 분류한다)
     act := fun w x => («분류» w x x)
     --| 면제: 청구권자 (x 는 제446조제1항제4호의 청구권을 가진 자)
-    exempt := fun w x => (∃ b : Entity, ((«제140조제1항» w b) ∧ («청구권자/2» w x b))) }
+    exempt := fun w x => (∃ b : Entity, ((Quantity.denotes w b (.ref "L009930.A140.P1")) ∧ («청구권자/2» w x b))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A236.P3 · 규범 N3 (power)
 def A236.N3 : NormB (Entity × Entity) :=
@@ -13825,7 +13689,7 @@ def A239.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, g) => («연장» w x g)
     --| 행위: -
-    act := fun w (x, g) => ¬ («연장1월초과» w g) }
+    act := fun w (x, g) => ¬ («연장□» (.bound .gt (.period { months := 1 })) w g) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A239.P3 · 규범 N4 (obligation)
 --| 단서: 불가피한 사유 시 법원이 6월 범위에서 연장 가능
@@ -13837,11 +13701,11 @@ def A239.N4 : NormB (Entity × Entity) :=
     --| 조건: 회생절차개시 (x 에 대하여 회생절차가 개시되었다)
     cond := fun w (x, e) => («회생절차개시» w e)
     --| 행위: -
-    act := fun w (x, e) => («가결기한1년» w x e)
+    act := fun w (x, e) => («가결기한□» (.period { years := 1 }) w x e)
     --| 면제: -
     exempt := fun w (x, e) => («불가피사유» w x)
     --| 대체 이행: -
-    alt := fun w (x, e) => («법원연장6월이내» w x) }
+    alt := fun w (x, e) => («법원연장□» (.bound .le (.period { months := 6 })) w x) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A240.P1 · 규범 N1 (permission)
 --| 서면결의 결정 취지
@@ -13973,7 +13837,7 @@ def A242_2.N3 : NormB (Entity × Entity) :=
   { src := "L009930.A242_2.P3"
     kind := .permission
     --| 주체: 제242조제2항해당자 (x 는 제242조제2항 각 호의 어느 하나에 해당하는 자)
-    subject := fun w (x, c) => («제242조제2항해당자» w x)
+    subject := fun w (x, c) => («□해당자» (.ref "L009930.A242.P2") w x)
     --| 조건: 이해관계인의견청취기일 (사건 e 로 기일 f 를 정함 (제240조제2항 회신기간 이후))
     cond := fun w (x, c) => (∃ e : Entity, («이해관계인의견청취기일» w e c))
     --| 행위: 진술 (사건 e 로 x 가 집회에서 이의를 진술한다)
@@ -14010,7 +13874,7 @@ def A242_2.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 인가불인가결정 (법원 x 가 회생계획의 인가 또는 불인가 결정을 함)
     cond := fun w (x, y, c) => (∃ e : Entity, ((«인가불인가결정» w e x) ∧ Sym.«행위자» w e x))
     --| 행위: 제182조제1항자 (x 는 제182조제1항 각 호의 자), 송달 (x 는 송달), 주문이유요지서면 (c 는 주문 및 이유의 요지를 기재한 서면)
-    act := fun w (x, y, c) => (∀ y : Entity, ((«제182조제1항자» w y) → (∃ f : Entity, ((«송달/4» w f x y c) ∧ («주문이유요지서면» w c))))) }
+    act := fun w (x, y, c) => (∀ y : Entity, ((«□자» (.ref "L009930.A182.P1") w y) → (∃ f : Entity, ((«송달/4» w f x y c) ∧ («주문이유요지서면» w c))))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A243.P1 · 규범 N1 (power)
 --| 제243조제1항 본문 '있는 경우에 한하여' — 요건 열거 I1~I7 전체가 구비된 경우에만 허용; 요건 세부는 I1~I7 별도 슬롯으로 처리하지 않음
@@ -14056,7 +13920,7 @@ def A243_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, p, c, y) => («법원» w x)
     --| 조건: 회생계획안 (x 는 회생계획안), 내용행위 (x 는 제57조 각 호의 어느 하나에 해당하는 행위), 특수관계 (x 는 y 와 대통령령으로 정하는 특수관계에 있다), 제231조의2제2항요건 (x 가 사건 k 에서 제231조의2제2항 각 호의 어느 하나에 해당한다)
-    cond := fun w (x, p, c, y) => ((«회생계획안» w p) ∧ («내용행위» w c) ∧ Sym.«내용» w p c ∧ (∃ y : Entity, ((«특수관계» w y x) ∧ («제231조의2제2항요건» w y p))))
+    cond := fun w (x, p, c, y) => ((«회생계획안» w p) ∧ («내용행위» w c) ∧ Sym.«내용» w p c ∧ (∃ y : Entity, ((«특수관계» w y x) ∧ («□요건» (.ref "L009930.A231_2.P2") w y p))))
     --| 행위: 결정 (x 는 결정), 회생계획불인가결정 (d 는 회생계획불인가결정)
     act := fun w (x, p, c, y) => (∃ e : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («회생계획불인가결정» w e))) }
 
@@ -14230,7 +14094,7 @@ def A251.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 소멸 (c 가 소멸함)
     act := fun w (x, i, c) => («소멸» w c)
     --| 면제: 제140조청구권 (회생절차개시 전 벌금·과료·형사소송비용·추징금·과태료의 청구권)
-    exempt := fun w (x, i, c) => («제140조청구권» w c) }
+    exempt := fun w (x, i, c) => («□청구권» (.ref "L009930.A140") w c) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A252.P1 · 규범 N1 (constitutive)
 --| 권리 변경은 회생계획에 따라 자동으로 발생(효과 규정)
@@ -14324,7 +14188,7 @@ def A256.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c) => True
     --| 조건: 효력소멸 (x 는 효력을 잃는 절차 또는 처분이다), 재단채권 (x 는 재단채권), 제473조제2호제9호 (x 는 제473조제2호 또는 제9호에 해당하는 채권이다)
-    cond := fun w (x, c) => ((«효력소멸» w x) ∧ («재단채권» w c) ∧ ¬ («제473조제2호제9호» w c))
+    cond := fun w (x, c) => ((«효력소멸» w x) ∧ («재단채권» w c) ∧ ¬ («□□» (.ref "L009930.A473.I2") (.ref "L009930.A473.I9") w c))
     --| 행위: 공익채권화 (x 는 공익채권으로 한다)
     act := fun w (x, c) => («공익채권화» w c) }
 
@@ -14580,7 +14444,7 @@ def A265.N2 : NormB (Entity × Entity) :=
     --| 주체: 채무자 (x 는 채무 y 의 채무자)
     subject := fun w (e, c) => (∃ x : Entity, («채무자/1» w x))
     --| 조건: 제1항경우 (사건 e 는 제269조 제1항의 경우(회생계획에 의한 포괄교환)), 신주인수권정관규정 (c 는 신주인수권에 관한 정관의 규정)
-    cond := fun w (e, c) => ((«제1항경우» w e) ∧ («신주인수권정관규정» w c))
+    cond := fun w (e, c) => ((«□경우» (.ref "L009930.A265.P1") w e) ∧ («신주인수권정관규정» w c))
     --| 행위: 정관규정적용 (사건 e 에서 규정 c 가 적용된다)
     act := fun w (e, c) => ¬ («정관규정적용» w e c) }
 
@@ -14738,7 +14602,7 @@ def A269.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (y, p, a) => True
     --| 조건: 완전모회사 (x 는 완전모회사), 배정받음 (x 가 회사 y 의 주식 배정을 받음), 회생채권자 (x 는 회생채권자), 회생담보권자 (x 는 회생담보권자), 인가시 (사건 a 는 회생계획 인가 시점), 제1항경우 (사건 e 는 제269조 제1항의 경우(회생계획에 의한 포괄교환))
-    cond := fun w (y, p, a) => ((«완전모회사» w y) ∧ («배정받음» w y p) ∧ ((«회생채권자» w y) ∨ («회생담보권자» w y)) ∧ («인가시» w a p) ∧ («제1항경우» w p))
+    cond := fun w (y, p, a) => ((«완전모회사» w y) ∧ («배정받음» w y p) ∧ ((«회생채권자» w y) ∨ («회생담보권자» w y)) ∧ («인가시» w a p) ∧ («□경우» (.ref "L009930.A269.P1") w p))
     --| 행위: 주식인수인 (x 는 회사 y 의 주식인수인)
     act := fun w (y, p, a) => («주식인수인» w y p) }
 
@@ -14749,7 +14613,7 @@ def A269.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (y, p, e) => True
     --| 조건: 완전모회사 (x 는 완전모회사), 배정받음 (x 가 회사 y 의 주식 배정을 받음), 효력발생 (x 는 결정시 t 부터 효력이 생긴 회생절차개시결정), 제1항경우 (사건 e 는 제269조 제1항의 경우(회생계획에 의한 포괄교환))
-    cond := fun w (y, p, e) => ((«완전모회사» w y) ∧ («배정받음» w y p) ∧ («효력발생» w e p) ∧ («제1항경우» w p))
+    cond := fun w (y, p, e) => ((«완전모회사» w y) ∧ («배정받음» w y p) ∧ («효력발생» w e p) ∧ («□경우» (.ref "L009930.A269.P1") w p))
     --| 행위: 주주 (x 는 회사 y 의 주주)
     act := fun w (y, p, e) => («주주» w y p) }
 
@@ -14760,7 +14624,7 @@ def A269.N4 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, p) => True
     --| 조건: 제1항경우 (사건 e 는 제269조 제1항의 경우(회생계획에 의한 포괄교환))
-    cond := fun w (x, p) => («제1항경우» w p)
+    cond := fun w (x, p) => («□경우» (.ref "L009930.A269.P1") w p)
     --| 행위: 상법규정 (x 는 상법의 해당 조문), 적용배제 (결정 d 로 금지명령 c 의 적용을 배제함)
     act := fun w (x, p) => (∀ w' : Entity, ((«상법규정» w w') → («적용배제» w p w'))) }
 
@@ -14771,7 +14635,7 @@ def A269.N6 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, p) => True
     --| 조건: 제1항경우 (사건 e 는 제269조 제1항의 경우(회생계획에 의한 포괄교환))
-    cond := fun w (x, p) => («제1항경우» w p)
+    cond := fun w (x, p) => («□경우» (.ref "L009930.A269.P1") w p)
     --| 행위: 상법적용영향 (x 는 상대방 회사에 대한 상법 적용)
     act := fun w (x, p) => ¬ («상법적용영향» w x) }
 
@@ -14782,7 +14646,7 @@ def A269.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 채무자회사 (x 는 회생절차 중 회사인 채무자)
     subject := fun w (x, p, f) => («채무자회사» w x)
     --| 조건: 제1항경우 (사건 e 는 제269조 제1항의 경우(회생계획에 의한 포괄교환)), 완전모회사 (x 는 완전모회사), 촉탁서 (x 는 등기 촉탁서), 신청서 (x 는 회생절차개시 신청서 (서면)), 변경등기 (x 는 주식의 포괄적 교환에 의한 회사 변경등기)
-    cond := fun w (x, p, f) => ((«제1항경우» w p) ∧ («완전모회사» w x) ∧ ((«촉탁서» w f) ∨ («신청서» w f)) ∧ («변경등기» w f))
+    cond := fun w (x, p, f) => ((«□경우» (.ref "L009930.A269.P1") w p) ∧ («완전모회사» w x) ∧ ((«촉탁서» w f) ∨ («신청서» w f)) ∧ («변경등기» w f))
     --| 행위: 인가결정서 (x 는 회생계획인가결정서의 등본 또는 초본), 포괄교환계약서 (x 는 주식의 포괄적 교환계약서), 첨부서류 (서류 d 가 서면 e 에 첨부되어야 할 서류)
     act := fun w (x, p, f) => (∀ d : Entity, (((«인가결정서» w d) ∨ («포괄교환계약서» w d)) → («첨부서류» w d f))) }
 
@@ -14793,7 +14657,7 @@ def A269.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: 완전모회사 (x 는 완전모회사)
     subject := fun w (x, p, f) => («완전모회사» w x)
     --| 조건: 제1항경우 (사건 e 는 제269조 제1항의 경우(회생계획에 의한 포괄교환)), 완전모회사 (x 는 완전모회사), 신청서 (x 는 회생절차개시 신청서 (서면)), 변경등기 (x 는 주식의 포괄적 교환에 의한 회사 변경등기)
-    cond := fun w (x, p, f) => ((«제1항경우» w p) ∧ («완전모회사» w x) ∧ («신청서» w f) ∧ («변경등기» w f))
+    cond := fun w (x, p, f) => ((«□경우» (.ref "L009930.A269.P1") w p) ∧ («완전모회사» w x) ∧ («신청서» w f) ∧ («변경등기» w f))
     --| 행위: 인가결정서 (x 는 회생계획인가결정서의 등본 또는 초본), 포괄교환계약서 (x 는 주식의 포괄적 교환계약서), 주주총회의사록 (x 는 주주총회 의사록), 이사회의사록 (x 는 이사회 의사록), 첨부서류 (서류 d 가 서면 e 에 첨부되어야 할 서류)
     act := fun w (x, p, f) => (∀ d : Entity, (((«인가결정서» w d) ∨ («포괄교환계약서» w d) ∨ ((«주주총회의사록» w d) ∨ («이사회의사록» w d))) → («첨부서류» w d f))) }
 
@@ -15289,7 +15153,7 @@ def A286.N1 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, d) => («법원» w x)
     --| 조건: 제239조기간내가결 (x 는 제239조제3항 기간 안에 가결된 회생계획안), 서면결의가결 (x 는 서면결의에서 가결된 회생계획안), 직권 (x 는 법원의 직권 (당사자의 신청 없이)), 회생절차폐지결정 (d 는 회생계획인가 전 회생절차폐지결정 또는 간이회생절차폐지결정)
-    cond := fun w (x, d) => (((«회생계획안제출없음» w x) ∨ («관계인집회심리대상없음» w x) ∨ («회생계획안부결» w x) ∨ ¬ («제1기일이내가결» w x) ∨ ¬ («제239조기간내가결» w x) ∨ ¬ («서면결의가결» w x)) ∧ («직권» w d) ∧ («회생절차폐지결정» w d))
+    cond := fun w (x, d) => (((«회생계획안제출없음» w x) ∨ («관계인집회심리대상없음» w x) ∨ («회생계획안부결» w x) ∨ ¬ («제1기일이내가결» w x) ∨ ¬ («□기간내가결» (.ref "L009930.A239") w x) ∨ ¬ («서면결의가결» w x)) ∧ («직권» w d) ∧ («회생절차폐지결정» w d))
     --| 행위: 결정 (x 는 결정)
     act := fun w (x, d) => (∃ e : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ Sym.«내용» w e d)) }
 
@@ -15572,7 +15436,7 @@ def A293_4.N2 : NormB (Entity × Entity) :=
     --| 주체: 간이회생절차개시신청 (사건 e 는 주체 x 가 법원에 낸 간이회생절차개시의 신청)
     subject := fun w (x, e) => (∃ e : Entity, («간이회생절차개시신청» w e x))
     --| 조건: 요건해당 (신청 e 가 제1항의 요건에 해당함)
-    cond := fun w (x, e) => ¬ (∃ auto90 : Entity, ((«제1항» w auto90) ∧ («요건해당» w e auto90)))
+    cond := fun w (x, e) => ¬ (∃ auto90 : Entity, ((Quantity.denotes w auto90 (.ref "L009930.A293_4.P1")) ∧ («요건해당» w e auto90)))
     --| 행위: 회생절차개시신청의사 (x 가 신청 e 에 대해 회생절차개시 신청의 의사를 밝힘)
     act := fun w (x, e) => ((«회생절차개시신청의사» w x e) ∧ («명확히» w x e)) }
 
@@ -16602,7 +16466,7 @@ def A341.N3 : NormB (Entity) :=
     --| 주체: 채무자 (x 는 채무 y 의 채무자), 상대방보수 (채무자 x 가 상대방 y 로부터 받을 보수)
     subject := fun w c => (∃ y : Entity, ((«채무자/1» w y) ∧ («상대방보수» w y c)))
     --| 조건: -
-    cond := fun w c => (∃ b : Entity, («제1항의» w b))
+    cond := fun w c => (∃ b : Entity, («□의» (.ref "L009930.A341.P1") w b))
     --| 행위: 파산재단속함 (x 는 파산재단에 속하는 재산·권리)
     act := fun w c => («파산재단속함» w c) }
 
@@ -16736,7 +16600,7 @@ def A347.N2 : NormB (Entity × Entity) :=
     --| 주체: 파산관재인 (x 는 파산관재인), 상대방소송주체 (x 는 소송의 상대방)
     subject := fun w (x, e) => ((«파산관재인» w x) ∨ («상대방소송주체» w x))
     --| 조건: 제335조이행청구권소송 (e 는 제335조제1항에 따라 파산관재인이 채무를 이행하는 경우 상대방이 가지는 청구권에 관한 소송)
-    cond := fun w (x, e) => («제335조이행청구권소송» w e)
+    cond := fun w (x, e) => («□이행청구권소송» (.ref "L009930.A335") w e)
     --| 행위: -
     act := fun w (x, e) => True }
 
@@ -16748,7 +16612,7 @@ def A347.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (c, e) => True
     --| 조건: 소송비용귀속 (c 는 소송 e 의 소송비용이다)
-    cond := fun w (c, e) => ((«소송비용귀속» w c e) ∧ («제1항소송» w e))
+    cond := fun w (c, e) => ((«소송비용귀속» w c e) ∧ («□소송» (.ref "L009930.A347.P1") w e))
     --| 행위: 재단채권 (x 는 재단채권)
     act := fun w (c, e) => («재단채권» w c) }
 
@@ -16968,7 +16832,7 @@ def A352.N7 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, y) => («법원» w x)
     --| 조건: -
-    cond := fun w (x, y) => (∃ c : Entity, («제6항결정» w c))
+    cond := fun w (x, y) => (∃ c : Entity, («□결정» (.ref "L009930.A352.P6") w c))
     --| 행위: 이해관계인 (x 는 채무자 y 의 채권자·주주·지분권자 등 이해관계인), 이해관계인심문 (사건 e 에서 법원이 이해관계인 y 를 심문함)
     act := fun w (x, y) => (∃ c : Entity, (∀ y : Entity, ((«이해관계인/1» w y) → («이해관계인심문» w c y)))) }
 
@@ -17013,7 +16877,7 @@ def A353.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w t => True
     --| 조건: 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w t => ((«기간» w t) ∧ («제1항기간» w t))
+    cond := fun w t => ((«기간» w t) ∧ («□기간» (.ref "L009930.A353.P1") w t))
     --| 행위: 불변기간 (x 는 불변기간이다)
     act := fun w t => («불변기간» w t) }
 
@@ -17041,7 +16905,7 @@ def A353.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이의소 (x 는 이의의 소), 파산계속법원 (x 는 파산사건이 계속 중인 법원)
     cond := fun w (k, b, a) => ((«이의소» w k) ∧ («파산계속법원» w b))
     --| 행위: 변론개시 (소송 y 의 변론을 개시한다), 결정송달후1월경과 (시점 a 는 결정 c 를 송달받은 날부터 1월의 기간이 경과한 후이다)
-    act := fun w (k, b, a) => (¬ («변론개시» w k b) ∧ ¬ («결정송달후1월경과» w a k)) }
+    act := fun w (k, b, a) => (¬ («변론개시» w k b) ∧ ¬ («결정송달후□경과» (.period { months := 1 }) w a k)) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A353.P5 · 규범 N6 (obligation)
 def A353.N6 : NormB (Entity × Entity) :=
@@ -17062,7 +16926,7 @@ def A353.N7 : NormB (Entity × Entity) :=
     --| 주체: 판결 (x 는 판결)
     subject := fun w (e, c) => («판결» w e)
     --| 조건: 제1항규정 (c 는 제500조제1항의 규정), 조사확정재판 (x 는 조사확정의 재판 (L009930.A116 의 조사확정 재판))
-    cond := fun w (e, c) => ((«제1항규정» w e) ∧ («조사확정재판» w c))
+    cond := fun w (e, c) => ((«□규정» (.ref "L009930.A353.P1") w e) ∧ («조사확정재판» w c))
     --| 행위: 인가변경취소 (판결이 결정 x 를 인가·변경·취소함)
     act := fun w (e, c) => («인가변경취소» w e c)
     --| 면제: 부적법각하 (x 소는 부적법하여 각하된다)
@@ -17101,7 +16965,7 @@ def A356.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: -
-    act := fun w x => (∃ e : Entity, ((«1인» w e) ∧ Sym.«대상» w e x))
+    act := fun w x => (∃ e : Entity, ((Quantity.denotes w e (.count 1 "인")) ∧ Sym.«대상» w e x))
     --| 면제: 필요인정 (필요하다고 인정하는 경우)
     exempt := fun w x => (OT.evaluative "필요하다고 인정하는 경우" "L009930.A39_2.P2" w x) }
 
@@ -17353,7 +17217,7 @@ def A365.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, c, d) => True
     --| 행위: 제출 (사건 e 는 제출), 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부)), 계산보고서 (c 는 계산보고서), 열람목적 (문서 c 가 이해관계인의 열람을 위한 것), 이해관계인 (x 는 채무자 y 의 채권자·주주·지분권자 등 이해관계인), 집회3일전 (사건 a 가 채권자집회일 3일 전까지 이루어짐), 채권자집회 (x 는 채권자집회)
-    act := fun w (x, e, c, d) => (∃ e c d : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto105 : Entity, ((«법원» w auto105) ∧ Sym.«상대방» w e auto105)) ∧ Sym.«내용» w e c ∧ («계산보고서» w c) ∧ (∃ auto106 : Entity, ((«이해관계인/1» w auto106) ∧ («열람목적» w c auto106))) ∧ (∃ auto107 : Entity, ((«채권자집회» w auto107) ∧ («집회3일전» w e auto107))))) }
+    act := fun w (x, e, c, d) => (∃ e c d : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto105 : Entity, ((«법원» w auto105) ∧ Sym.«상대방» w e auto105)) ∧ Sym.«내용» w e c ∧ («계산보고서» w c) ∧ (∃ auto106 : Entity, ((«이해관계인/1» w auto106) ∧ («열람목적» w c auto106))) ∧ (∃ auto107 : Entity, ((«채권자집회» w auto107) ∧ («집회□전» (.period { days := 3 }) w e auto107))))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A366 · 규범 N1 (obligation)
 --| 후임 파산관재인 또는 채무자가 재산을 관리할 수 있게 될 때까지 의무 지속
@@ -17551,7 +17415,7 @@ def A373.N5 : NormB (Entity × Entity) :=
     --| 주체: 파산채권자 (x 는 파산채권자)
     subject := fun w (x, c) => («파산채권자» w x)
     --| 조건: 제446조청구권 (c 는 제446조에 규정한 청구권)
-    cond := fun w (x, c) => («제446조청구권» w c)
+    cond := fun w (x, c) => («□청구권» (.ref "L009930.A446") w c)
     --| 행위: 의결권행사 (c 는 주체 x 가 행사하는 의결권 행사 사건)
     act := fun w (x, c) => ¬ («의결권행사» w x c) }
 
@@ -17682,7 +17546,7 @@ def A378.N1 : NormB (Entity × Entity) :=
     --| 주체: 감사위원 (x 는 감사위원)
     subject := fun w (x, e) => («감사위원» w x)
     --| 조건: 직무집행 (e 는 감사위원 x 의 직무집행 사건)
-    cond := fun w (x, e) => ((∃ auto114 : Entity, ((«3인이상» w auto114) ∧ («감사위원수» w auto114))) ∧ («직무집행» w e x))
+    cond := fun w (x, e) => ((∃ auto114 : Entity, ((Quantity.denotes w auto114 (.bound .ge (.count 3 "인"))) ∧ («감사위원수» w auto114))) ∧ («직무집행» w e x))
     --| 행위: 과반수찬성 (사건 e 가 그 과반수의 찬성으로 결정된 것)
     act := fun w (x, e) => («과반수찬성/1» w e) }
 
@@ -17693,7 +17557,7 @@ def A378.N2 : NormB (Entity × Entity) :=
     --| 주체: 감사위원 (x 는 감사위원)
     subject := fun w (x, e) => («감사위원» w x)
     --| 조건: 특별이해관계 (x 가 사건 e 에 특별한 이해관계가 있는 감사위원), 제1항표결 (제1항의 규정에 의한 표결)
-    cond := fun w (x, e) => ((«특별이해관계» w x e) ∧ («제1항표결» w e))
+    cond := fun w (x, e) => ((«특별이해관계» w x e) ∧ («□표결» (.ref "L009930.A378.P1") w e))
     --| 행위: 표결참가 (x 가 사건 e 의 표결에 참가함)
     act := fun w (x, e) => ¬ («표결참가» w x e) }
 
@@ -18066,7 +17930,7 @@ def A393.N1 : NormB (Entity × Entity) :=
     --| 조건: 어음상권리상실 (y 가 지급을 받지 아니하면 x 에 대한 어음상 권리를 상실하게 되는 관계이다)
     cond := fun w (x, y) => («어음상권리상실» w y x)
     --| 행위: 제391조적용 (x 에 대해 제391조가 적용된다)
-    act := fun w (x, y) => ¬ («제391조적용» w y) }
+    act := fun w (x, y) => ¬ («□적용» (.ref "L009930.A391") w y) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A393.P2 · 규범 N2 (power)
 --| 제1항 경우 조건 및 과실은 형법 L001692.A14 및 민법 L001706.A750 의 과실 기호 참조
@@ -18088,7 +17952,7 @@ def A394.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 파산재단 (x 는 파산재단)
     subject := fun w (x, e, a) => («파산재단» w x)
     --| 조건: 등기등록행위 (사건 e 는 권리 r 의 설정·이전·변경의 효력을 생기게 하는 등기 또는 등록 행위), 지급정지 (x 는 지급정지 사실을 안 것의 대상이 되는 지급정지 상태 사실), 채무부담행위 (사건 a 는 그 등기 원인이 되는 채무부담행위), 15일경과 (15일을 경과한 후), 등기알고행함 (행위자 x 가 지급정지 또는 파산신청이 있음을 알고 사건 e 를 행함), 가등기본등기 (사건 e 는 가등기 또는 가등록에 의하여 본등기 또는 본등록을 한 것)
-    cond := fun w (x, e, a) => (∃ r : Entity, (∃ e : Entity, ((«등기등록행위» w e r) ∧ («지급정지» w x) ∧ («채무부담행위» w a r) ∧ (Sym.evaluative2 "15일을 경과한 후" "L009930.A103.P1" w a e) ∧ («등기알고행함» w e x) ∧ ¬ («가등기본등기» w e r))))
+    cond := fun w (x, e, a) => (∃ r : Entity, (∃ e : Entity, ((«등기등록행위» w e r) ∧ («지급정지» w x) ∧ («채무부담행위» w a r) ∧ (Quantity.span .ge ({ days := 15 }) w a e) ∧ («등기알고행함» w e x) ∧ ¬ («가등기본등기» w e r))))
     --| 행위: 부인가능 (x 는 개체 i(행위)를 파산재단을 위해 부인할 수 있다 (파산관재인이 행사))
     act := fun w (x, e, a) => («부인가능» w e x)
     --| 면제: 가등기본등기 (사건 e 는 가등기 또는 가등록에 의하여 본등기 또는 본등록을 한 것)
@@ -18102,9 +17966,9 @@ def A394.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 파산재단 (x 는 파산재단)
     subject := fun w (x, e, a) => («파산재단» w x)
     --| 조건: 제3자대항행위 (e 가 권리변동을 제3자에게 대항하기 위하여 필요한 행위), 지급정지 (x 는 지급정지 사실을 안 것의 대상이 되는 지급정지 상태 사실), 15일경과 (15일을 경과한 후), 등기알고행함 (행위자 x 가 지급정지 또는 파산신청이 있음을 알고 사건 e 를 행함)
-    cond := fun w (x, e, a) => (∃ r : Entity, (∃ e : Entity, ((«제3자대항행위/2» w e r) ∧ («지급정지» w x) ∧ (Sym.evaluative2 "15일을 경과한 후" "L009930.A103.P1" w a e) ∧ («등기알고행함» w e x))))
+    cond := fun w (x, e, a) => (∃ r : Entity, (∃ e : Entity, ((«제3자대항행위/2» w e r) ∧ («지급정지» w x) ∧ (Quantity.span .ge ({ days := 15 }) w a e) ∧ («등기알고행함» w e x))))
     --| 행위: 제1항같음 (사건 e 에 제394조제1항이 같이 적용된다)
-    act := fun w (x, e, a) => («제1항같음» w e x) }
+    act := fun w (x, e, a) => («□같음» (.ref "L009930.A394.P1") w e x) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A395 · 규범 N1 (permission)
 --| 부인권자 는 원문에 명시되지 않은 주체를 가리키는 암묵적 결속이며, 집행권원 조건은 원문에 따라 선택적 조건으로 표현함
@@ -18272,7 +18136,7 @@ def A406_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 위탁자인채무자 (x 는 위탁자인 채무자), 파산선고 (x 에 대해 파산선고가 있음), 신탁행위 (x 는 「신탁법」에 따른 신탁행위)
     cond := fun w (x, c) => ((«위탁자인채무자» w x) ∧ («파산선고» w x) ∧ («신탁행위» w c) ∧ Sym.«행위자» w c x)
     --| 행위: 신탁행위부인 (사건 e 는 신탁행위 c 에 대한 부인)
-    act := fun w (x, c) => (∀ e : Entity, ((«신탁행위부인» w e c) → («제113조의2적용» w e c))) }
+    act := fun w (x, c) => (∀ e : Entity, ((«신탁행위부인» w e c) → («□적용/1.2» (.ref "L009930.A113_2") w e c))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A407 · 규범 N1 (constitutive)
 --| 파산선고가 환취권에 영향을 미치지 않는다는 효과 규정
@@ -18320,7 +18184,7 @@ def A409.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 물품매수위탁 (x 가 물품 i 의 매수 위탁을 받았다), 위탁자 (y 는 위탁자 (물품 i 에 대해)), 발송 (x 가 물품 i 를 위탁자 y 에게 발송했다)
     cond := fun w (x, i, y) => ((«물품매수위탁» w x i) ∧ («위탁자» w y i) ∧ (∃ e : Entity, ((«발송/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«상대방» w e y)))
     --| 행위: -
-    act := fun w (x, i, y) => («제408조제1항» w x i y) }
+    act := fun w (x, i, y) => («□» (.ref "L009930.A408.P1") w x i y) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A410.P1 · 규범 N1 (permission)
 --| 채무자 양도(선고 전) 경우; 파산관재인 양도 경우는 N2 가 같다고 선언
@@ -18341,7 +18205,7 @@ def A410.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (y, e, x, z, w') => («환취권자» w y)
     --| 조건: 제1항경우 (사건 e 는 제269조 제1항의 경우(회생계획에 의한 포괄교환)), 파산관재인 (x 는 파산관재인), 반대급부수령 (x 가 반대급부 y 를 이미 받음), 반대급부재산 (재산 y 가 반대급부로 받은 재산임), 환취권 (x 가 재산 y 를 채무자로부터 환취할 권리)
-    cond := fun w (y, e, x, z, w') => ((«제1항경우» w e) ∧ («파산관재인» w x) ∧ («반대급부수령/3» w e x w') ∧ («반대급부재산» w w' z) ∧ (Sym.evaluative2 "환취하는 권리" "L009930.A70" w y z))
+    cond := fun w (y, e, x, z, w') => ((«□경우» (.ref "L009930.A410.P1") w e) ∧ («파산관재인» w x) ∧ («반대급부수령/3» w e x w') ∧ («반대급부재산» w w' z) ∧ (Sym.evaluative2 "환취하는 권리" "L009930.A70" w y z))
     --| 행위: 청구 (x 는 청구 (청구취지·청구원인으로 특정))
     act := fun w (y, e, x, z, w') => (∃ c : Entity, ((«청구» w c) ∧ Sym.«행위자» w c y ∧ Sym.«대상» w c w')) }
 
@@ -18623,7 +18487,7 @@ def A430.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, e) => («구상권자» w x)
     --| 조건: -
-    cond := fun w (x, y, e) => ((«구상권자변제» w x y e) ∧ («제1항단서» w x))
+    cond := fun w (x, y, e) => ((«구상권자변제» w x y e) ∧ («□단서» (.ref "L009930.A430.P1") w x))
     --| 행위: 채권 (x 는 채권 (특정인에게 급부를 청구할 권리)), 채권자 (x 는 채권 y 의 채권자), 변제비율 (사건 e 의 변제가 그 비율로 이루어짐), 권리취득 (x 가 채권자 y 의 권리를 취득함 (권리 z))
     act := fun w (x, y, e) => (∀ z : Entity, (((«채권» w z) ∧ («채권자» w z y)) → ((«변제비율» w e z) ∧ («권리취득» w x y z)))) }
 
@@ -18683,7 +18547,7 @@ def A436.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 상속채권자 (x 는 상속 k 의 상속채권자 (또는 유증을 받은 자)), 유증수령자 (x 는 상속재산 y 에 관한 유증을 받은 자)
     subject := fun w (x, y, c) => ((«상속채권자/1» w x) ∨ («유증수령자/1» w x))
     --| 조건: 파산선고받은상속인 (x 는 파산선고를 받은 상속인), 한정승인 (x 는 상속의 한정승인), 제434제435조경우 (제434조 및 제435조의 경우), 고유재산 (재산 c 는 상속인 x 의 고유재산)
-    cond := fun w (x, y, c) => ((«파산선고받은상속인» w y) ∧ («한정승인» w y) ∧ (OT.evaluative "제434조 및 제435조의 경우" "L009930.A436" w y) ∧ («고유재산» w c y))
+    cond := fun w (x, y, c) => ((«파산선고받은상속인» w y) ∧ («한정승인» w y) ∧ («제434□경우» (.ref "L009930.A435") w y) ∧ («고유재산» w c y))
     --| 행위: 파산채권자권리행사 (x 가 재산 c 에 대하여 파산채권자로서 권리를 행사하는 것)
     act := fun w (x, y, c) => ¬ («파산채권자권리행사» w x c) }
 
@@ -18900,7 +18764,7 @@ def A448.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, t) => True
     --| 행위: 작성 (사건 e 에서 x 가 y 를 작성한다 (y 는 기재된 문서)), 파산채권자표 (x 는 파산채권자표 (파산채권자에 관한 사항을 기재한 문서)), 기재사항 (c 는 문서 y 에 기재되어야 할 사항), 성명및주소 (c 는 채권자의 성명 및 주소), 채권액및원인 (c 는 채권액 및 원인), 우선권권리 (c 는 일반의 우선권이 있는 때의 그 권리), 일반우선권 (x 는 재산 y 에 대하여 일반의 우선권이 있는 채권), 청구권구분 (c 는 제446조제1항 각호 청구권을 포함하는 때의 그 구분), 제446조청구권 (c 는 제446조에 규정한 청구권), 별제권신고채권액 (c 는 제447조제2항에 따라 별제권자가 신고한 채권액)
-    act := fun w (x, t) => (∃ e c : Entity, ((«작성» w e x t) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e t ∧ («파산채권자표» w t) ∧ («기재사항» w c t) ∧ (∀ c : Entity, ((«기재사항» w c t) → ((«성명및주소» w c) ∨ («채권액및원인» w c) ∨ ((«우선권권리» w c) ∧ (∃ p : Entity, («일반우선권» w p t))) ∨ ((«청구권구분» w c) ∧ (∃ q : Entity, («제446조청구권/2» w q t))) ∨ («별제권신고채권액» w c)))))) }
+    act := fun w (x, t) => (∃ e c : Entity, ((«작성» w e x t) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e t ∧ («파산채권자표» w t) ∧ («기재사항» w c t) ∧ (∀ c : Entity, ((«기재사항» w c t) → ((«성명및주소» w c) ∨ («채권액및원인» w c) ∨ ((«우선권권리» w c) ∧ (∃ p : Entity, («일반우선권» w p t))) ∨ ((«청구권구분» w c) ∧ (∃ q : Entity, («□청구권/1.2» (.ref "L009930.A446") w q t))) ∨ («별제권신고채권액» w c)))))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A448.P2 · 규범 N2 (obligation)
 def A448.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -18955,7 +18819,7 @@ def A451.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L009930.A451.P1"
     kind := .permission
     --| 주체: 채무자 (x 는 채무 y 의 채무자), 채무자회생파산채권자 (x 는 신고한 파산채권자), 제1항대리인 (x 는 제1항의 규정에 의한 대리인 (행정절차법 L001362.A12 의 대리인 개념과 대응할 수 있으나 본 조문은 제1항 참조로 한정)), 대리 (x 는 대리인이 본인을 위하여 한 행위)
-    subject := fun w (x, i, e) => ((«채무자/1» w x) ∨ («채무자회생파산채권자» w x) ∨ (∃ p : Entity, ((«제1항대리인» w p) ∧ («대리/2» w x p))))
+    subject := fun w (x, i, e) => ((«채무자/1» w x) ∨ («채무자회생파산채권자» w x) ∨ (∃ p : Entity, ((«□대리인» (.ref "L009930.A451.P1") w p) ∧ («대리/2» w x p))))
     --| 조건: 채권조사기일 (기일 g 은 채권조사의 기일이다)
     cond := fun w (x, i, e) => («채권조사기일/1» w i)
     --| 행위: 출석 (x 가 사건 e 의 기일에 출석함)
@@ -18966,7 +18830,7 @@ def A451.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L009930.A451.P2"
     kind := .obligation
     --| 주체: 제1항대리인 (x 는 제1항의 규정에 의한 대리인 (행정절차법 L001362.A12 의 대리인 개념과 대응할 수 있으나 본 조문은 제1항 참조로 한정))
-    subject := fun w (x, d, e) => («제1항대리인» w x)
+    subject := fun w (x, d, e) => («□대리인» (.ref "L009930.A451.P1") w x)
     --| 조건: 대리권 (x 는 대리권), 대리권증명서면 (x 는 대리권을 증명하는 서면)
     cond := fun w (x, d, e) => (∃ y : Entity, ((«대리권» w d) ∧ («대리권증명서면/2» w d y)))
     --| 행위: 제출 (사건 e 는 제출), 대리권증명서면 (x 는 대리권을 증명하는 서면)
@@ -19030,7 +18894,7 @@ def A454.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 파산채권자신고사항 (c 는 파산채권자 x 가 신고한 사항), 신고기간후변경 (사건 e 에서 x 가 신고기간 후에 c 를 변경함), 파산채권자 (x 는 파산채권자), 다른파산채권자이익해함 (사건 e 가 다른 파산채권자 y 의 이익을 해함)
     cond := fun w (x, c, e) => ((«파산채권자신고사항» w x c) ∧ («신고기간후변경/3» w e x c) ∧ (∃ y : Entity, ((«파산채권자» w y) ∧ («다른파산채권자이익해함» w e y))))
     --| 행위: 제453조준용 (사건 e 에 제453조 규정이 준용됨 (대상 x, 사항 c))
-    act := fun w (x, c, e) => (∃ z : Entity, («제453조준용» w z x c)) }
+    act := fun w (x, c, e) => (∃ z : Entity, («□준용» (.ref "L009930.A453") w z x c)) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A456 · 규범 N1 (obligation)
 --| 공고와 송달 모두 결정 d 를 대상으로 하는 의무로 해석; 공고 주체 x 는 결정을 내린 법원으로 암묵 결속
@@ -19150,11 +19014,11 @@ def A462.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 파산채권자 (x 는 파산채권자)
     subject := fun w (x, c, y) => («파산채권자» w x)
     --| 조건: 이의제기 (x 가 의결권에 대해 이의를 제기할 수 있는 행위 (사건 e 의 행위자)), 이의채권 (x 는 목록에 기재·신고되고 이의가 제기된 회생채권 또는 회생담보권), 신고채권내용 (채권 c 의 내용은 파산채권 신고에서 신고된 것)
-    cond := fun w (x, c, y) => ((«이의제기» w y c) ∧ («이의채권/2» w c y) ∧ («신고채권내용» w c c) ∧ ¬ ((«제464조경우» w c) ∨ («제466조경우» w c)))
+    cond := fun w (x, c, y) => ((«이의제기» w y c) ∧ («이의채권/2» w c y) ∧ («신고채권내용» w c c) ∧ ¬ ((«□경우» (.ref "L009930.A464") w c) ∨ («□경우» (.ref "L009930.A466") w c)))
     --| 행위: 채권조사확정재판신청 (사건 e 에서 권리자 x 가 이의채권 c 의 확정을 위해 법원에 채권조사확정재판을 신청함)
     act := fun w (x, c, y) => (∃ e : Entity, ((«채권조사확정재판신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c))
     --| 면제: -
-    exempt := fun w (x, c, y) => ((«제464조경우» w c) ∨ («제466조경우» w c)) }
+    exempt := fun w (x, c, y) => ((«□경우» (.ref "L009930.A464") w c) ∨ («□경우» (.ref "L009930.A466") w c)) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A462.P2 · 규범 N2 (declaration)
 def A462.N2 : NormB (Entity) :=
@@ -19210,7 +19074,7 @@ def A463.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 송달받음 (x 가 결정 y 의 송달을 받음), 결정서 (x 는 결정서)
     cond := fun w (x, d, a) => ((«송달받음» w x d) ∧ («결정서» w d))
     --| 행위: 이의의소 (x 는 채권조사확정재판에 대한 이의의 소), 제1항기간경과 (사건 a 가 송달일로부터 1월 이내에 있다)
-    act := fun w (x, d, a) => (∃ e : Entity, ((«이의의소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (Sym.evaluative2 "1월 이내" "L009930.A463.P1" w a e))) }
+    act := fun w (x, d, a) => (∃ e : Entity, ((«이의의소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («□기간경과» (.ref "L009930.A463.P1") w a e))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A463.P2 · 규범 N2 (declaration)
 def A463.N2 : NormB (Entity) :=
@@ -19767,7 +19631,7 @@ def A494.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, e, c) => («법원» w x)
     --| 조건: 파산관재인 (x 는 파산관재인), 감사위원 (x 는 감사위원), 동의 (x 는 y 의 동의를 한 자(의결권을 가진 자)), 제492조행위 (c 는 제492조 각 호에 해당하는 행위), 신청 (x 는 법원에 대한 신청), 채무자 (x 는 채무 y 의 채무자)
-    cond := fun w (x, e, c) => (∃ g p : Entity, ((«파산관재인» w p) ∧ («감사위원» w g) ∧ («동의» w g p) ∧ («제492조행위» w c p) ∧ (∃ e0 : Entity, ((«신청» w e0) ∧ (∃ auto132 : Entity, ((«채무자/1» w auto132) ∧ Sym.«행위자» w e0 auto132)) ∧ Sym.«대상» w e0 c))))
+    cond := fun w (x, e, c) => (∃ g p : Entity, ((«파산관재인» w p) ∧ («감사위원» w g) ∧ («동의» w g p) ∧ («□행위» (.ref "L009930.A492") w c p) ∧ (∃ e0 : Entity, ((«신청» w e0) ∧ (∃ auto132 : Entity, ((«채무자/1» w auto132) ∧ Sym.«행위자» w e0 auto132)) ∧ Sym.«대상» w e0 c))))
     --| 행위: 중지명령 (x 는 제44조제1항의 중지명령)
     act := fun w (x, e, c) => (∃ e : Entity, ((«중지명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 대체 이행: -
@@ -19781,7 +19645,7 @@ def A495.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 파산관재인 (x 는 파산관재인)
     subject := fun w (x, y, c) => («파산관재인» w x)
     --| 조건: 제491조규정 (c 는 제491조의 규정), 위반 (x 가 규정 c 를 위반한다), 제492조규정 (c 는 제492조의 규정), 중지명령 (x 는 제44조제1항의 중지명령)
-    cond := fun w (x, y, c) => ((∃ d : Entity, ((«제491조규정» w d) ∧ («위반» w x d))) ∨ (∃ d : Entity, ((«제492조규정» w d) ∧ («위반» w x d))) ∨ (∃ d : Entity, ((«중지명령» w d) ∧ («위반» w x d))))
+    cond := fun w (x, y, c) => ((∃ d : Entity, ((«□규정» (.ref "L009930.A491") w d) ∧ («위반» w x d))) ∨ (∃ d : Entity, ((«□규정» (.ref "L009930.A492") w d) ∧ («위반» w x d))) ∨ (∃ d : Entity, ((«중지명령» w d) ∧ («위반» w x d))))
     --| 행위: 대항 (사건 e 는 파산채권자 y 에게 대항할 수 있는 것), 선의의제3자 (y 는 선의의 제3자)
     act := fun w (x, y, c) => (¬ («대항/3» w x y c) ∧ («선의의제3자» w y)) }
 
@@ -19857,7 +19721,7 @@ def A500.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 수치인 (x 는 임치품을 보관하는 수치인)
     subject := fun w (x, e, a) => («수치인» w x)
     --| 조건: 수치인선의무과실 (수치인 x 가 선의이고 과실이 없음), 파산관재인 (x 는 파산관재인), 위반 (x 가 규정 c 를 위반한다), 제1항규정 (c 는 제500조제1항의 규정)
-    cond := fun w (x, e, a) => ((OT.evaluative "선의이고 과실이 없다" "L009930.A500.P2" w x) ∧ (∃ a : Entity, ((∃ auto133 : Entity, ((«파산관재인» w auto133) ∧ Sym.«행위자» w a auto133)) ∧ (∃ auto134 : Entity, ((«제1항규정» w auto134) ∧ («위반» w a auto134))))))
+    cond := fun w (x, e, a) => ((OT.evaluative "선의이고 과실이 없다" "L009930.A500.P2" w x) ∧ (∃ a : Entity, ((∃ auto133 : Entity, ((«파산관재인» w auto133) ∧ Sym.«행위자» w a auto133)) ∧ (∃ auto134 : Entity, ((«□규정» (.ref "L009930.A500.P1") w auto134) ∧ («위반» w a auto134))))))
     --| 행위: 변제효력 (사건 e 의 변제가 효력이 있다 (수치인 x))
     act := fun w (x, e, a) => («변제효력» w e x) }
 
@@ -20066,7 +19930,7 @@ def A512.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 이의있는채권 (x 는 이의가 제기된 채권), 배당공고 (x 는 배당공고 (배당 절차의 공고)), 배당공고일 (사건 e 는 배당공고 k 가 있은 날의 시점 a)
     cond := fun w (x, i, k, a) => ((«이의있는채권» w i) ∧ («배당공고» w k) ∧ («배당공고일» w a k))
     --| 행위: 채권조사확정재판신청 (사건 e 에서 권리자 x 가 이의채권 c 의 확정을 위해 법원에 채권조사확정재판을 신청함), 파산관재인 (x 는 파산관재인)
-    act := fun w (x, i, k, a) => (∃ e : Entity, ((«채권조사확정재판신청» w e x) ∧ Sym.«대상» w e i ∧ (∃ auto138 : Entity, ((«파산관재인» w auto138) ∧ Sym.«상대방» w e auto138)) ∧ (∃ auto139 : Entity, ((«14일» w auto139) ∧ («기간내/3» w e a auto139)))))
+    act := fun w (x, i, k, a) => (∃ e : Entity, ((«채권조사확정재판신청» w e x) ∧ Sym.«대상» w e i ∧ (∃ auto138 : Entity, ((«파산관재인» w auto138) ∧ Sym.«상대방» w e auto138)) ∧ (∃ auto139 : Entity, ((Quantity.denotes w auto139 (.period { days := 14 })) ∧ («기간내/3» w e a auto139)))))
     --| 면제: 채권조사확정재판신청 (사건 e 에서 권리자 x 가 이의채권 c 의 확정을 위해 법원에 채권조사확정재판을 신청함)
     exempt := fun w (x, i, k, a) => (∃ e : Entity, ((«채권조사확정재판신청» w e x) ∧ Sym.«대상» w e i)) }
 
@@ -20360,7 +20224,7 @@ def A526.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 파산관재인 (x 는 파산관재인)
     subject := fun w (x, c, y) => («파산관재인» w x)
     --| 조건: 배당제외 (x 가 채권 i 의 배당에서 제외됨 (배당 대상에서 빠짐)), 임치 (x 는 임치계약)
-    cond := fun w (x, c, y) => ((«배당제외/1» w y) ∧ (∃ e : Entity, ((«임치» w e) ∧ Sym.«행위자» w e y ∧ Sym.«내용» w e c ∧ ((«제523조적용» w y) ∨ («제525조적용» w y)))))
+    cond := fun w (x, c, y) => ((«배당제외/1» w y) ∧ (∃ e : Entity, ((«임치» w e) ∧ Sym.«행위자» w e y ∧ Sym.«내용» w e c ∧ ((«□적용» (.ref "L009930.A523") w y) ∨ («□적용» (.ref "L009930.A525") w y)))))
     --| 행위: 배당 (x 는 이익 또는 이자의 배당), 채권자 (x 는 채권 y 의 채권자)
     act := fun w (x, c, y) => (∃ e z : Entity, ((«배당» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«내용» w e c ∧ («채권자/1» w z))) }
 
@@ -20372,7 +20236,7 @@ def A526.N2 : NormB (Entity × Entity) :=
     --| 주체: 파산관재인 (x 는 파산관재인)
     subject := fun w (x, c) => («파산관재인» w x)
     --| 조건: 임치 (x 는 임치계약)
-    cond := fun w (x, c) => (∃ e : Entity, ((«임치» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («제418조적용» w e)))
+    cond := fun w (x, c) => (∃ e : Entity, ((«임치» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («□적용» (.ref "L009930.A418") w e)))
     --| 행위: -
     act := fun w (x, c) => True }
 
@@ -20539,7 +20403,7 @@ def A536.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 채무자 (x 는 채무 y 의 채무자), 책임없는사유 (채무자 x 가 채권조사기일에 출석하지 못한 사유 e 는 그 책임 없는 사유이다)
     cond := fun w (x, e, i) => ((«채무자/1» w x) ∧ (Sym.evaluative2 "그 책임 없는 사유" "L009930.A536.P1" w e x) ∧ («출석불능» w e x i))
     --| 행위: 원상회복신청 (x 가 사건 e 에서 원상회복을 신청한다 (인자: 사건, 신청인)), 7일이내 (사건 a 로부터 사건 e 까지 7일 이내)
-    act := fun w (x, e, i) => (∃ e2 : Entity, ((«원상회복신청» w e2 x) ∧ Sym.«대상» w e2 i ∧ (Sym.timely "그 사유가 없어진 날부터 7일 이내" "L009930.A536.P1" w e e2))) }
+    act := fun w (x, e, i) => (∃ e2 : Entity, ((«원상회복신청» w e2 x) ∧ Sym.«대상» w e2 i ∧ (Quantity.span .le ({ days := 7 }) w e e2))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A536.P2 · 규범 N2 (obligation)
 --| 채무자 이의 있는 채권의 채권자 y
@@ -20739,7 +20603,7 @@ def A543.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 파산채권자 (x 는 파산채권자)
     subject := fun w (x, e, c, a) => («파산채권자» w x)
     --| 조건: 파산폐지신청공고 (사건 e 로 법원이 파산폐지신청을 공고한 것, 공고 대상 신청 c), 공고일로부터14일이내 (시점 a 는 공고 사건 e 일로부터 14일 이내)
-    cond := fun w (x, e, c, a) => (∃ f : Entity, ((«파산폐지신청공고» w f c) ∧ (Sym.evaluative2 "공고가 있은 날부터 14일 이내에" "L009930.A543.P1" w a f)))
+    cond := fun w (x, e, c, a) => (∃ f : Entity, ((«파산폐지신청공고» w f c) ∧ («공고일로부터□» (.bound .le (.period { days := 14 })) w a f)))
     --| 행위: 이의신청 (c 는 사건 k 에 대한 배당표 이의 신청)
     act := fun w (x, e, c, a) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e c)) }
 
@@ -20861,7 +20725,7 @@ def A549.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 간이파산결정 (x 는 간이파산의 결정)
     cond := fun w (x, c, e) => ((«간이파산결정» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)
     --| 행위: 간이파산주문 (x 는 간이파산결정의 주문), 공고 (사건 e 는 내용 c 를 공고하는 행위)
-    act := fun w (x, c, e) => (∃ d : Entity, ((«간이파산주문» w d) ∧ («공고» w e d) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e d ∧ («제313조제1항사항외» w d))) }
+    act := fun w (x, c, e) => (∃ d : Entity, ((«간이파산주문» w d) ∧ («공고» w e d) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e d ∧ («□사항외» (.ref "L009930.A313.P1") w d))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A549.P2 · 규범 N3 (obligation)
 --| 병렬 2/2; 같은 조제2항의 서면 = 제313조제2항 서면(송달 대상 서면)
@@ -20907,7 +20771,7 @@ def A551.N1 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, k) => («법원» w x)
     --| 조건: 간이파산중 (x 는 간이파산절차가 진행 중인 파산), 재산액5억이상발견 (사건 k 에서 파산재단 재산액이 5억원 이상임이 발견됨)
-    cond := fun w (x, k) => ((«간이파산중» w k) ∧ («재산액5억이상발견/1» w k))
+    cond := fun w (x, k) => ((«간이파산중» w k) ∧ («재산액□발견» (.bound .ge (.money 500000000)) w k))
     --| 행위: 간이파산취소결정 (사건 k 에 대해 간이파산취소의 결정 e 가 내려짐), 이해관계인신청 (이해관계인 y 가 사건 e 를 신청한다), 직권 (x 는 법원의 직권 (당사자의 신청 없이))
     act := fun w (x, k) => (∃ e : Entity, ((«간이파산취소결정» w e k) ∧ Sym.«행위자» w e x ∧ (∃ y : Entity, ((«이해관계인신청» w y k) ∨ («직권» w e))))) }
 
@@ -20957,7 +20821,7 @@ def A555.N1 : NormB (Entity) :=
     --| 조건: 배당 (x 는 이익 또는 이자의 배당), 간이파산절차 (x 는 간이파산절차)
     cond := fun w x => ((«배당» w x) ∧ («간이파산절차» w x))
     --| 행위: 배당1회 (배당 x 가 1회로 이루어짐 (간이파산절차 조건 하))
-    act := fun w x => («배당1회/1» w x) }
+    act := fun w x => («배당□» (.count 1 "회") w x) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A555 · 규범 N2 (declaration)
 --| 단서(추가배당 가능) 가 성립하면 최후배당 규정 적용 면제로 읽음
@@ -21384,7 +21248,7 @@ def A569.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 파산채권자 (x 는 파산채권자)
     subject := fun w (x, i, a) => (∃ p : Entity, («파산채권자» w p))
     --| 조건: 부정방법면책 (x 가 부정한 방법으로 면책을 받음), 면책후1년이내 (사건 a 가 면책 후 1년 이내에 있음 (면책 i 기준))
-    cond := fun w (x, i, a) => ((«부정방법면책» w i) ∧ («면책후1년이내» w a i))
+    cond := fun w (x, i, a) => ((«부정방법면책» w i) ∧ («면책후□» (.bound .le (.period { years := 1 })) w a i))
     --| 행위: 면책취소신청 (사건 e 로 면책의 취소를 신청함 (대상 i))
     act := fun w (x, i, a) => (∃ e : Entity, ((«면책취소신청» w e i) ∧ Sym.«행위자» w e x)) }
 
@@ -21454,7 +21318,7 @@ def A574.N1 : NormB (Entity) :=
     --| 주체: 파산선고받은채무자 (x 는 파산선고를 받은 채무자)
     subject := fun w x => («파산선고받은채무자» w x)
     --| 조건: 면책결정확정 (x 의 면책 결정이 확정되었다), 파산폐지결정확정 (x 에 대한 제538조 신청에 기한 파산폐지 결정이 확정되었다), 사기파산유죄확정 (x 가 파산선고 후 제650조 사기파산으로 유죄 확정판결을 받았다), 경과10년 (파산선고 후 사기파산 유죄 확정판결 없이 10년이 경과했다)
-    cond := fun w x => ((«면책결정확정» w x) ∨ («파산폐지결정확정» w x) ∨ (∃ s : Entity, ((«사기파산유죄확정» w x s) ∧ («경과10년» w x s))))
+    cond := fun w x => ((«면책결정확정» w x) ∨ («파산폐지결정확정» w x) ∨ (∃ s : Entity, ((«사기파산유죄확정» w x s) ∧ (Quantity.span .ge ({ years := 10 }) w x s))))
     --| 행위: 복권 (x 가 복권된다 (효력 회복))
     act := fun w x => («복권» w x) }
 
@@ -21728,7 +21592,7 @@ def A578_10.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용대상재판절차 (x 는 제352조제2항부터 제9항, 제353조, 제354조가 준용되는 조사확정재판), 준용 (조문 u 의 규정이 유한회사에 준용됨)
-    act := fun w x => (∀ r : Entity, ((«준용대상재판절차» w r) → ((∃ auto143 : Entity, ((«제352조제2항부터제9항까지» w auto143) ∧ («준용» w r auto143))) ∧ (∃ auto144 : Entity, ((«제353조» w auto144) ∧ («준용» w r auto144))) ∧ (∃ auto145 : Entity, ((«제354조» w auto145) ∧ («준용» w r auto145)))))) }
+    act := fun w x => (∀ r : Entity, ((«준용대상재판절차» w r) → ((∃ auto143 : Entity, ((«□부터□까지» (.ref "L009930.A352.P2") (.ref "L009930.A352.P9") w auto143) ∧ («준용» w r auto143))) ∧ (∃ auto144 : Entity, ((Quantity.denotes w auto144 (.ref "L009930.A353")) ∧ («준용» w r auto144))) ∧ (∃ auto145 : Entity, ((Quantity.denotes w auto145 (.ref "L009930.A354")) ∧ («준용» w r auto145)))))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A578_11.I1 · 규범 N1 (power)
 --| 권한 전속: 파산관재인만 행사 가능
@@ -21808,9 +21672,9 @@ def A578_15.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L009930.A578_15.P2"
     kind := .permission
     --| 주체: -
-    subject := fun w (x, y, c) => («신탁법118조채권자» w x y)
+    subject := fun w (x, y, c) => («□채권자» (.ref "L001246.A118") w x y)
     --| 조건: 유한책임신탁재산 (x 는 유한책임신탁재산이다), 파산선고 (x 에 대해 파산선고가 있음), 신탁법118조채권 (c 는 신탁법 제118조제1항에 따른 채권 (수탁자 손해배상 채권)), 전액 (x 는 채권 y 의 전액), 수탁자 (x 는 신탁 y 의 수탁자)
-    cond := fun w (x, y, c) => ((«유한책임신탁재산» w y) ∧ («파산선고» w y) ∧ («신탁법118조채권» w c y) ∧ («전액» w c c) ∧ («수탁자» w y y))
+    cond := fun w (x, y, c) => ((«유한책임신탁재산» w y) ∧ («파산선고» w y) ∧ («□채권» (.ref "L001246.A118") w c y) ∧ («전액» w c c) ∧ («수탁자» w y y))
     --| 행위: 파산채권자행사 (채권자 x 가 채권 c 에 관하여 재단 f 에 대해 파산채권자로서 권리를 행사함)
     act := fun w (x, y, c) => («파산채권자행사» w x y c) }
 
@@ -21894,7 +21758,7 @@ def A580.N4 : NormB (Entity × Entity) :=
     --| 주체: 개인회생채권자 (x 는 개인회생채권자)
     subject := fun w (x, d) => («개인회생채권자» w x)
     --| 조건: 제383조준용재단면제 (제383조의 파산재단 면제 규정이 개인회생재단에 준용되어 면제되는 재산), 개인회생절차폐지결정확정 (x 에 대한 개인회생절차폐지결정이 확정됨), 면책결정확정 (x 의 면책 결정이 확정되었다)
-    cond := fun w (x, d) => ((«제383조준용재단면제» w d) ∧ ¬ («개인회생절차폐지결정확정» w d) ∧ ¬ («면책결정확정» w d))
+    cond := fun w (x, d) => ((«□준용재단면제» (.ref "L009930.A383") w d) ∧ ¬ («개인회생절차폐지결정확정» w d) ∧ ¬ («면책결정확정» w d))
     --| 행위: 강제집행가압류가처분금지 (개인회생채권자 x 는 재산 y 에 대해 강제집행·가압류·가처분을 할 수 없다)
     act := fun w (x, d) => ¬ («강제집행가압류가처분금지» w x d) }
 
@@ -22358,7 +22222,7 @@ def A596.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, e, d) => («법원» w x)
     --| 조건: 결정 (x 는 결정), 제1항결정 (사건 k 에 대해 제1항에 따른 간이파산 결정이 이루어짐)
-    cond := fun w (x, e, d) => ((«결정» w e) ∧ Sym.«행위자» w e x ∧ («제1항결정» w e))
+    cond := fun w (x, e, d) => ((«결정» w e) ∧ Sym.«행위자» w e x ∧ («□결정» (.ref "L009930.A596.P1") w e))
     --| 행위: 결정서 (x 는 결정서), 기재 (e 는 권리 y 를 표 z 에 기재하는 사건)
     act := fun w (x, e, d) => (∃ s : Entity, ((«결정서» w s) ∧ («기재/2» w s d) ∧ Sym.«대상» w s e ∧ Sym.«행위자» w e x ∧ («연월일시» w d))) }
 
@@ -22369,7 +22233,7 @@ def A596.N5 : NormB (Entity × Entity) :=
     --| 주체: 결정 (x 는 결정)
     subject := fun w (e, k) => («결정» w e)
     --| 조건: 제1항결정 (사건 k 에 대해 제1항에 따른 간이파산 결정이 이루어짐)
-    cond := fun w (e, k) => («제1항결정» w e)
+    cond := fun w (e, k) => («□결정» (.ref "L009930.A596.P1") w e)
     --| 행위: 결정시 (x 는 결정 y 가 이루어진 시점), 효력발생 (x 는 결정시 t 부터 효력이 생긴 회생절차개시결정)
     act := fun w (e, k) => (∀ t : Entity, ((«결정시» w t e) → («효력발생» w e t))) }
 
@@ -22587,7 +22451,7 @@ def A605.N5 : NormB (Entity × Entity) :=
   { src := "L009930.A605.P3"
     kind := .declaration
     --| 주체: 판결 (x 는 판결)
-    subject := fun w (e, c) => (∃ b : Entity, ((«제1항의» w b) ∧ («판결» w e) ∧ Sym.«대상» w e b))
+    subject := fun w (e, c) => (∃ b : Entity, ((«□의» (.ref "L009930.A605.P1") w b) ∧ («판결» w e) ∧ Sym.«대상» w e b))
     --| 조건: 각하 (x 는 부적법하여 각하됨)
     cond := fun w (e, c) => ¬ («각하» w e)
     --| 행위: 인가 (x 는 법원의 인가), 변경 (사건 e 는 회생계획안 y 를 변경하는 사건)
@@ -22691,7 +22555,7 @@ def A610.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 개인회생절차개시신청 (개인회생절차개시신청), 신청일 (a 는 개시 신청일이고, 신청 사건 e 의 시점이다)
     cond := fun w (x, i, e) => ((«개인회생절차개시신청» w i) ∧ («신청일» w i i))
     --| 행위: 제출 (사건 e 는 제출), 기한내 (행위 a 가 법원이 정한 기한(제92조제1항) 내에 있음)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto155 : Entity, ((«14일» w auto155) ∧ («기한내» w e auto155)))))
+    act := fun w (x, i, e) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto155 : Entity, ((Quantity.denotes w auto155 (.period { days := 14 })) ∧ («기한내» w e auto155)))))
     --| 면제: -
     exempt := fun w (x, i, e) => False
     --| 대체 이행: 상당한이유 (상당한 이유가 있는 때), 기간연장 (법원이 사건 e 로 이의기한을 늘임)
@@ -22791,9 +22655,9 @@ def A611.N5 : NormB (Entity × Entity) :=
     --| 조건: 변제기간 (기간 t 는 변제계획에서 정하는 변제기간 (변제개시일부터))
     cond := fun w (x, t) => («변제기간» w x t)
     --| 행위: 정함 (사건 e 에서 x 가 회생계획 y 에 조치 z 를 정한다)
-    act := fun w (x, t) => (∃ e : Entity, ((«정함/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e t ∧ (∃ auto156 : Entity, ((«3년» w auto156) ∧ («초과» w t auto156)))))
+    act := fun w (x, t) => (∃ e : Entity, ((«정함/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e t ∧ (∃ auto156 : Entity, ((Quantity.denotes w auto156 (.period { years := 3 })) ∧ («초과» w t auto156)))))
     --| 면제: 특별사정 (x 는 특별한 사정)
-    exempt := fun w (x, t) => (∃ b : Entity, ((OT.evaluative "특별한 사정이 있는 경우" "L009930.A92.P2" w b) ∧ («제614조제1항제4호요건충족» w b))) }
+    exempt := fun w (x, t) => (∃ b : Entity, ((OT.evaluative "특별한 사정이 있는 경우" "L009930.A92.P2" w b) ∧ («□요건충족» (.ref "L009930.A614.P1.I4") w b))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A611.P6 · 규범 N6 (permission)
 def A611.N6 : NormB (Entity × Entity) :=
@@ -23101,7 +22965,7 @@ def A620.N2 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, k) => («법원» w x)
     --| 조건: 제595조2호해당 (c 는 제595조제2호에 해당하는 사실), 정당한설명불이행 (채무자가 정당한 사유 없이 제613조제2항의 출석·설명을 하지 아니하거나 허위의 설명을 함), 개인회생절차 (k 는 개인회생절차 사건)
-    cond := fun w (x, k) => (∃ c : Entity, ((«제595조2호해당» w c) ∨ (∃ s : Entity, ((«정당한설명불이행» w s) ∧ («개인회생절차» w k)))))
+    cond := fun w (x, k) => (∃ c : Entity, ((«□해당» (.ref "L009930.A595.I2") w c) ∨ (∃ s : Entity, ((«정당한설명불이행» w s) ∧ («개인회생절차» w k)))))
     --| 행위: 개인회생절차폐지결정 (x 는 개인회생절차폐지의 결정)
     act := fun w (x, k) => (∃ e : Entity, ((«개인회생절차폐지결정» w e) ∧ Sym.«대상» w e k)) }
 
@@ -23374,7 +23238,7 @@ def A632.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 승인신청 (x 는 외국도산절차의 승인신청)
     cond := fun w (x, i, a) => ((«승인신청» w i) ∧ Sym.«행위자» w a i)
     --| 행위: 승인여부결정 (사건 e 에서 법원이 외국도산절차 승인 여부를 결정)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«승인여부결정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («신청일부터1월이내» w a e))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«승인여부결정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («신청일부터□» (.bound .le (.period { months := 1 })) w a e))) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A632.P2 · 규범 N2 (obligation)
 def A632.N2 : NormB (Entity × Entity) :=
@@ -23718,7 +23582,7 @@ def A639.N5 : NormB (Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, d) => («당사자/1» w x)
     --| 조건: 결정 (x 는 결정)
-    cond := fun w (x, d) => (∃ c : Entity, ((«결정» w d) ∧ Sym.«대상» w c d ∧ («제2항내지제4항결정» w d)))
+    cond := fun w (x, d) => (∃ c : Entity, ((«결정» w d) ∧ Sym.«대상» w c d ∧ («□내지□결정» (.ref "L009930.A639.P2") (.ref "L009930.A639.P4") w d)))
     --| 행위: 즉시항고 (x 는 즉시항고)
     act := fun w (x, d) => («즉시항고» w x) }
 
@@ -23829,7 +23693,7 @@ def A643.N2 : NormB (Entity) :=
     --| 조건: 회생절차확정 (x 에 대하여 회생절차개시 또는 간이회생절차개시의 결정이 확정됨)
     cond := fun w x => («회생절차확정» w x)
     --| 행위: 징역10년이하 (x 에 대한 처벌: 10년 이하의 징역), 벌금1억이하 (x 에 대한 처벌: 1억원 이하의 벌금)
-    act := fun w x => ((«징역10년이하» w x) ∧ («벌금1억이하» w x)) }
+    act := fun w x => ((«징역□» (.bound .le (.period { years := 10 })) w x) ∧ («벌금□» (.bound .le (.money 100000000)) w x)) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A643.P2 · 규범 N3 (declaration)
 --| 제1항 행위를 제2항 주체가 한 경우
@@ -23853,7 +23717,7 @@ def A643.N4 : NormB (Entity) :=
     --| 조건: 회생절차확정 (x 에 대하여 회생절차개시 또는 간이회생절차개시의 결정이 확정됨)
     cond := fun w x => («회생절차확정» w x)
     --| 행위: 징역5년이하 (x 에 대한 처벌: 5년 이하의 징역), 벌금5천만이하 (x 에 대한 처벌: 5천만원 이하의 벌금)
-    act := fun w x => ((«징역5년이하» w x) ∧ («벌금5천만이하» w x)) }
+    act := fun w x => ((«징역□» (.bound .le (.period { years := 5 })) w x) ∧ («벌금□» (.bound .le (.money 50000000)) w x)) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A643.P3 · 규범 N5 (declaration)
 --| 개인회생 절차에 관한 행위
@@ -23877,7 +23741,7 @@ def A643.N6 : NormB (Entity) :=
     --| 조건: 개인회생확정 (x 에 대하여 개인회생절차개시의 결정이 확정됨)
     cond := fun w x => («개인회생확정» w x)
     --| 행위: 징역5년이하 (x 에 대한 처벌: 5년 이하의 징역), 벌금5천만이하 (x 에 대한 처벌: 5천만원 이하의 벌금)
-    act := fun w x => ((«징역5년이하» w x) ∧ («벌금5천만이하» w x)) }
+    act := fun w x => ((«징역□» (.bound .le (.period { years := 5 })) w x) ∧ («벌금□» (.bound .le (.money 50000000)) w x)) }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A644 · 규범 N1 (declaration)
 --| 일부 병렬 조건. 제643조 제1항 각호 행위 또는 허위권리행사 행위
@@ -24101,7 +23965,8 @@ def A644_2 : SanctionB :=
     --| 부과 요건: 거짓정보제공 (사건 e 로 x 가 정보 i 를 거짓으로 제공함), 거짓자료제출 (사건 e 로 x 가 자료 i 를 거짓으로 제출함), 면탈목적 (사건 e 가 제231조의2 또는 제243조의2 의 적용을 면탈할 목적으로 행해짐), 회생계획인가확정 (회생계획인가의 결정이 확정됨)
     trigger := fun w x => (∃ i e : Entity, (((«거짓정보제공» w e i) ∨ («거짓자료제출» w e i)) ∧ Sym.«행위자» w e x ∧ («면탈목적» w e) ∧ («회생계획인가확정» w i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930 · 징역 (필수, 법원)
 def A645.P1 : SanctionB :=
@@ -24129,9 +23994,10 @@ def A646.N1 : SanctionB :=
     --| 주체: 회생증뢰죄 (x 는 제645조 뇌물을 약속·공여하거나 공여의 의사표시를 한 자)
     subject := fun w x => («회생증뢰죄» w x)
     --| 부과 요건: 제645조뇌물 (c 는 제645조제1항·제2항에 규정한 뇌물), 의사표시 (x 는 의사표시)
-    trigger := fun w x => (∃ c : Entity, ((«제645조뇌물» w c x) ∧ ((«약속» w x c) ∨ («공여» w x c) ∨ («의사표시/2» w x c))))
+    trigger := fun w x => (∃ c : Entity, ((«□뇌물» (.ref "L009930.A645") w c x) ∧ ((«약속» w x c) ∨ («공여» w x c) ∨ («의사표시/2» w x c))))
     capOk := fun w x m => ((«징역» w x) → m ≤ 5) ∧ ((«벌금'» w x) → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A647 · 형벌 (필수, 법원)
 def A647.N1 : SanctionB :=
@@ -24141,7 +24007,8 @@ def A647.N1 : SanctionB :=
     --| 부과 요건: 경영참여위반 (x 가 제284조의 경영참여금지 규정을 위반함)
     trigger := fun w x => («경영참여위반» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930 · 형벌 (필수, 법원)
 def A648.P1 : SanctionB :=
@@ -24181,7 +24048,8 @@ def A650.P2 : SanctionB :=
     --| 부과 요건: 사기파산행위 (사건 e 가 제1항 각 호의 행위 중 하나임), 유한책임신탁파산확정 (유한책임신탁재산에 대한 파산선고 e 가 확정됨)
     trigger := fun w x => (∃ e : Entity, ((«사기파산행위» w x e) ∧ («유한책임신탁파산확정» w e)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A651.P1 · 형벌 (필수, 법원)
 def A651.P1 : SanctionB :=
@@ -24190,7 +24058,7 @@ def A651.P1 : SanctionB :=
     subject := fun w x => («채무자/1» w x)
     --| 부과 요건: 파산선고확정 (x 에 대한 파산선고가 확정됨)
     trigger := fun w x => («파산선고확정» w x)
-    capOk := fun w x m => ((«징역5년이하» w x) → m ≤ 0) ∧ ((«벌금5천만원이하» w x) → m ≤ 50000000)
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 5 })) w x) → m ≤ 0) ∧ ((«벌금□» (.bound .le (.money 50000000)) w x) → m ≤ 50000000)
     violates := [] }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A651.P2 · 형벌 (필수, 법원)
@@ -24200,8 +24068,9 @@ def A651.P2 : SanctionB :=
     subject := fun w x => ((«수탁자/1» w x) ∨ («신탁재산관리인/1» w x))
     --| 부과 요건: 유한책임신탁재산파산선고확정 (x 인 유한책임신탁재산에 대한 파산선고가 확정됨)
     trigger := fun w x => («유한책임신탁재산파산선고확정» w x)
-    capOk := fun w x m => ((«징역5년이하» w x) → m ≤ 0) ∧ ((«벌금5천만원이하» w x) → m ≤ 50000000)
-    violates := [] }
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 5 })) w x) → m ≤ 0) ∧ ((«벌금□» (.bound .le (.money 50000000)) w x) → m ≤ 50000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A654 · 형벌 (필수, 법원)
 def A654.N2 : SanctionB :=
@@ -24211,7 +24080,8 @@ def A654.N2 : SanctionB :=
     --| 부과 요건: 제650행위 (행위 e 는 제650조 각호의 행위 (파산재단 은닉·허위 부담 증가 등)), 파산선고확정 (x 에 대한 파산선고가 확정됨), 도모목적 (행위 e 는 자 x 가 자기 또는 타인의 이익을 도모하거나 채권자를 해할 목적으로 행한 것)
     trigger := fun w x => (∃ e x : Entity, ((«제650행위» w e x) ∧ Sym.«행위자» w e x ∧ («파산선고확정» w x) ∧ («도모목적» w e x)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A657 · 형벌 (필수, 법원)
 def A657 : SanctionB :=
@@ -24221,7 +24091,8 @@ def A657 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A657.N1 w (x, e, c)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A658 · 징역 (재량, 법원)
 def A658.P1 : SanctionB :=
@@ -24231,7 +24102,8 @@ def A658.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A658.N1 w (x, e)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930.A658 · 벌금 (재량, 법원)
 def A658.P1.«벌금» : SanctionB :=
@@ -24241,7 +24113,8 @@ def A658.P1.«벌금» : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A658.N1 w (x, e)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 채무자 회생 및 파산에 관한 법률 · L009930 · 간주 «재판고지»
 def A9.P3 : Deeming :=

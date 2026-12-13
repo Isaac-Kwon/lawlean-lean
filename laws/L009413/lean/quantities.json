@@ -1,0 +1,58 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "7일전",
+   "owner": "A16.N3",
+   "src": "L009413.A16.P2",
+   "status": "typed",
+   "stem": "□전",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항출입검사",
+   "owner": "A16.N4",
+   "src": "L009413.A16.P3",
+   "status": "typed",
+   "stem": "□출입검사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009413.A16.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항출입검사",
+   "owner": "A16.N5",
+   "src": "L009413.A16.P3",
+   "status": "typed",
+   "stem": "□출입검사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009413.A16.P1"
+    }
+   ]
+  }
+ ]
+}

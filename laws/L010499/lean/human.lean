@@ -316,8 +316,6 @@ opaque «용도위반» : World → Entity → Entity → Prop
 
 opaque «장관» : World → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «반출승인» : World → Entity → Entity → Prop
 
 opaque «국외반출승인대상목록» : World → Entity → Prop
@@ -501,8 +499,6 @@ opaque «반출행위» : World → Entity → Entity → Prop
 opaque «누설도용행위» : World → Entity → Entity → Prop
 
 opaque «미수» : World → Entity → Prop
-
-opaque «제3항죄» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -1397,7 +1393,8 @@ def A31.P3.«반출» : SanctionB :=
     --| 부과 요건: 반출행위 (사건 e 에서 행위자 x 가 자원 y 를 국외로 반출한다), 국외반출승인대상목록 (x 는 농림축산식품부장관이 작성한 국외반출승인대상목록), 국외반출승인 (x 는 농업생명자원의 국외반출승인 (농림축산식품부장관의 승인))
     trigger := fun w x => (∃ e y : Entity, ((«반출행위/3» w e x y) ∧ («국외반출승인대상목록» w y) ∧ ¬ (∃ g : Entity, ((«국외반출승인» w g) ∧ Sym.«행위자» w g x ∧ Sym.«대상» w g y))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 농업생명자원의 보존ㆍ관리 및 이용에 관한 법률 · L010499.A32 · 과태료 (필수, 법원)
 def A32.P1 : SanctionB :=

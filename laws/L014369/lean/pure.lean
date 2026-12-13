@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014369
 open Lawlean Lawlean.Sym
 
-opaque T30il : World → Entity → Prop
 opaque N2euihaegeomsajilmunhaneunja : World → Entity → Prop
 opaque Gaekgwan : World → Entity → Prop
 opaque Geonuisuyong1 : World → Entity → Prop
@@ -33,13 +32,14 @@ opaque Jaehyeopyak1 : World → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Jechuldoem : World → Entity → Prop
 opaque Jibangjachidancheuijang : World → Entity → Prop
-opaque Jijeongbateunnalbuteo60ilinae : World → Entity → Prop
 opaque Cheongmun3 : World → Entity → Entity → Entity → Prop
 opaque Cheukjeongmokjeok : World → Entity → Entity → Prop
 opaque Tongbo1 : World → Entity → Prop
 opaque Pyeonggagyeolgwa : World → Entity → Prop
 opaque Pilyohan : World → Entity → Prop
 opaque Haeji3 : World → Entity → Entity → Entity → Prop
+
+opaque JijeongbateunnalbuteoQ : Quantity.Value → World → Entity → Prop
 
 opaque Jiyeoknongrimeoeopbaljeonsaeop : World → Entity → Prop
 
@@ -475,7 +475,7 @@ def A8.N15 : NormB (Entity × Entity × Entity) :=
   { src := "L014369.A8.P6"
     kind := .obligation
     subject := fun w (x, y, z) => (Minganunyeonggigwan w x)
-    cond := fun w (x, y, z) => (Jijeongbateunnalbuteo60ilinae w x)
+    cond := fun w (x, y, z) => (JijeongbateunnalbuteoQ (.bound .le (.period { days := 60 })) w x)
     act := fun w (x, y, z) => (∃ e z : Entity, ((Jakseong w e x) ∧ Sym.Object w e z ∧ (Sebusilsigyehoekseo w z) ∧ (Seunginyocheong w e y) ∧ Sym.Recipient w e y ∧ (Jibangjachidanchejang w y))) }
 
 def A8.N16 : NormB (Entity) :=
@@ -491,7 +491,7 @@ def A8.N17 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y, z) => (Jibangjachidanchejang w x)
     cond := fun w (x, y, z) => ((Sebusilsigyehoekseo w y) ∧ (OT.evaluative "실시협약의 내용을 충실히 이행할 수 있다고 판단되는 경우" "L014369.A8.P7" w y))
-    act := fun w (x, y, z) => (∃ e : Entity, ((Seungin w e x) ∧ Sym.Object w e y ∧ (∃ auto2 : Entity, ((T30il w auto2) ∧ (Gihan w e auto2)))))
+    act := fun w (x, y, z) => (∃ e : Entity, ((Seungin w e x) ∧ Sym.Object w e y ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { days := 30 })) ∧ (Gihan w e auto2)))))
     exempt := fun w (x, y, z) => (∃ e : Entity, ((OT.evaluative "충실히 이행하기 어렵다고 판단될 경우" "L014369.A8.P7" w y) ∧ (Bowanyocheong w e x) ∧ Sym.Object w e y)) }
 
 def A9.N1 : NormB (Entity × Entity × Entity × Entity) :=

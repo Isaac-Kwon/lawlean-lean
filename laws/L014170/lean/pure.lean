@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014170
 open Lawlean Lawlean.Sym
 
-opaque T2000manwon : World → Entity → Prop
 opaque Gohyangsaranggigeumgwanri : World → Entity → Prop
 opaque Gohyangsaranggibugeummogeum1 : World → Entity → Prop
 opaque Gohyangsarangmogeum1 : World → Entity → Prop
@@ -138,8 +137,6 @@ def Jeopsubangbeopjeolcha.delegated : Delegated Unit :=
 opaque Gohyangsarangmogeum : World → Entity → Entity → Prop
 
 opaque Saeopgyeongbi : World → Entity → Entity → Prop
-
-opaque Je11jomokjeok : World → Entity → Entity → Prop
 
 opaque Saeopmokjeokdalseong : World → Entity → Entity → Prop
 
@@ -390,7 +387,7 @@ def A8.N3 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w y => (Saram w y)
     cond := fun w y => True
-    act := fun w y => (∃ auto1 : Entity, ((T2000manwon w auto1) ∧ (Yeongansanghanaek w y auto1))) }
+    act := fun w y => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.money 20000000)) ∧ (Yeongansanghanaek w y auto1))) }
 
 def A8_2.N1 : NormB (Entity × Entity) :=
   { src := "L014170.A8_2.P1"

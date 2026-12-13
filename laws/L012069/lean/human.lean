@@ -101,6 +101,9 @@ opaque «협의요청받은관계행정기관장» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «확정» : World → Entity → Prop
 
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «승인후□미시작» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «기반마련» : World → Entity → Prop
@@ -275,8 +278,6 @@ opaque «집행» : World → Entity → Prop
 opaque «원상회복명령» : World → Entity → Entity → Entity → Prop
 
 opaque «사업계획승인자» : World → Entity → Prop
-
-opaque «승인후1년미시작» : World → Entity → Prop
 
 opaque «사업중지» : World → Entity → Prop
 
@@ -737,8 +738,6 @@ opaque «지정해제» : World → Entity → Entity → Prop
 
 opaque «지구지정» : World → Entity → Prop
 
-opaque «제1항사유» : World → Entity → Entity → Prop
-
 opaque «조성시작» : World → Entity → Entity → Prop
 
 opaque «개발제한» : World → Entity → Entity → Prop
@@ -816,8 +815,6 @@ opaque «농촌융복합산업관련지원» : World → Entity → Entity → P
 opaque «참여촉진» : World → Entity → Entity → Prop
 
 opaque «우선지원» : World → Entity → Entity → Entity → Prop
-
-opaque «제38조의2위반행정제재» : World → Entity → Prop
 
 opaque «사업자지위승계» : World → Entity → Entity → Prop
 
@@ -1385,7 +1382,7 @@ def A8_4.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, c) => («시장ㆍ군수» w x)
     --| 조건: 사업계획승인자 (x 는 제8조의2제2항에 따른 사업계획 승인을 받은 자), 승인후1년미시작 (x 가 사업계획 승인 후 1년이 지나도 사업을 시작하지 아니함), 사업중지 (x 가 시작 후 1년 이상 사업을 중지함), 부정승인 (x 가 거짓이나 그 밖의 부정한 방법으로 승인을 받음), 사업계획상이시설 (x 가 사업계획과 다른 시설을 설치함), 원상회복사유
-    cond := fun w (x, y, c) => ((«사업계획승인자» w y) ∧ ((«승인후1년미시작» w y) ∨ («사업중지» w y) ∨ («부정승인» w y) ∨ («사업계획상이시설» w y) ∨ («원상회복사유» w y)))
+    cond := fun w (x, y, c) => ((«사업계획승인자» w y) ∧ ((«승인후□미시작» (.period { years := 1 }) w y) ∨ («사업중지» w y) ∨ («부정승인» w y) ∨ («사업계획상이시설» w y) ∨ («원상회복사유» w y)))
     --| 행위: 원상회복명령 (x 가 사건 e 로 y 에게 원상회복을 명함), 명령기간 (일정한 기간)
     act := fun w (x, y, c) => (∃ e : Entity, ((«원상회복명령» w e x y) ∧ (Sym.evaluative2 "일정한 기간" "L012069.A8_4.P1" w e y))) }
 
@@ -2164,7 +2161,7 @@ def A33.N1 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, y) => («농림축산식품부장관» w x)
     --| 조건: 지구 (지구 정의), 지구지정 (x 는 제31조에 따라 지정된 지구), 제1항사유 (사유 c 는 지구 y 에 대해 제1항 각 호 중 하나에 해당하는 사유)
-    cond := fun w (x, y) => (∃ c : Entity, ((«지구» w y) ∧ («지구지정» w y) ∧ («제1항사유» w c y)))
+    cond := fun w (x, y) => (∃ c : Entity, ((«지구» w y) ∧ («지구지정» w y) ∧ («□사유» (.ref "L012069.A33.P1") w c y)))
     --| 행위: 지정해제 (e 는 주체 x 가 지구 y 의 지정을 해제하는 행위)
     act := fun w (x, y) => (∃ e : Entity, ((«지정해제/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 

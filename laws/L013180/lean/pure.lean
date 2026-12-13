@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013180
 open Lawlean Lawlean.Sym
 
-opaque T1nyeon : World → Entity → Prop
-opaque T250eokwon : World → Entity → Prop
 opaque Gongsi1 : World → Entity → Prop
 opaque Gwanryeonbeopryeongjapildaesang : World → Entity → Prop
 opaque Gwanryeonbeopryeongjechuldaesang : World → Entity → Prop
@@ -112,14 +110,6 @@ opaque Sinyonggongyeo : World → Entity → Prop
 opaque Gyeongjaengsaeopjasaeophwaldong : World → Entity → Prop
 
 opaque Jogihoesuyogu : World → Entity → Entity → Prop
-
-opaque Je8jo1hangwibanhageham : World → Entity → Entity → Prop
-
-opaque Je8jo2hangwibanhageham : World → Entity → Entity → Prop
-
-opaque Je8jo3hangwibanhageham : World → Entity → Entity → Prop
-
-opaque Je9jo1hangwibanhageham : World → Entity → Entity → Prop
 
 opaque Jibunjeunggwonchwideuk : World → Entity → Entity → Prop
 
@@ -306,7 +296,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     kind := .permission
     subject := fun w (x, c) => (Inteonetjeonmuneunhaeng w x)
     cond := fun w (x, c) => (Jabongeum w c x)
-    act := fun w (x, c) => ((Choejeojabongeumteukrye w c) ∧ (∃ auto4 : Entity, ((T250eokwon w auto4) ∧ (Isang w c auto4)))) }
+    act := fun w (x, c) => ((Choejeojabongeumteukrye w c) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.money 25000000000)) ∧ (Isang w c auto4)))) }
 
 def A4.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L013180.A4.P2"
@@ -328,7 +318,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y, a) => (Inteonetjeonmuneunhaeng w x)
     cond := fun w (x, y, a) => (∃ e : Entity, ((Chwideuk w e y) ∧ Sym.Actor w e x ∧ (Jibunjeunggwon w y) ∧ (Daetongryeongryeongwiimsayu w y) ∧ (Chwideukil w a e)))
-    act := fun w (x, y, a) => (∃ e2 : Entity, ((Cheobun w e2 y) ∧ Sym.Actor w e2 x ∧ (Cheobungihan w a e2) ∧ (∃ auto5 : Entity, ((T1nyeon w auto5) ∧ (Gigan w auto5)))))
+    act := fun w (x, y, a) => (∃ e2 : Entity, ((Cheobun w e2 y) ∧ Sym.Actor w e2 x ∧ (Cheobungihan w a e2) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 1 })) ∧ (Gigan w auto5)))))
     alt := fun w (x, y, a) => ((Budeukisayu w y) ∧ (∃ z : Entity, ((Geumyungwiwonhoe w z) ∧ (Giganyeonjang w z y)))) }
 
 def A10.N1 : NormB (Entity × Entity × Entity) :=
@@ -451,14 +441,16 @@ def A23.P1.I1 : SanctionB :=
     subject := fun w x => (∀ x : Entity, ((Jaryojechulyogu w x) → True))
     trigger := fun w x => (∃ e : Entity, (∃ x : Entity, ((Jaryojechulyogu w x) ∧ ¬ (Jaryojechul w e x))))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 100000000)))] }
 
 def A23.P1.I2 : SanctionB :=
   { src := "L013180.A23.P1.I2", sort := "과태료", imposer := "금융위원회", mandatory := true
     subject := fun w x => (∃ e : Entity, (∀ x : Entity, ((Geomsageobubanghaegipi w e x) → True)))
     trigger := fun w x => (∃ e : Entity, (∃ x : Entity, (Geomsageobubanghaegipi w e x)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 100000000)))] }
 
 def A3.P2 : Deeming :=
   { src := "L013180"

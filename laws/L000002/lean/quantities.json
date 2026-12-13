@@ -1,0 +1,36 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "ot",
+   "name": "5년분상한",
+   "owner": "A4.N1",
+   "reason": "digits not understood: '5'",
+   "src": "L000002.A4",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "국유재산법제8조제1항적용배제",
+   "owner": "A5_2.N1",
+   "src": "L000002.A5_2.P1",
+   "status": "typed",
+   "stem": "□적용배제",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001598.A8.P1"
+    }
+   ]
+  }
+ ]
+}

@@ -37,6 +37,8 @@ opaque «추진/1» : World → Entity → Prop
 opaque «추진대상» : World → Entity → Entity → Prop
 opaque «협의» : World → Entity → Prop
 
+opaque «□기술사용료» : Quantity.Value → World → Entity → Prop
+
 opaque «수산과학기술진흥목적» : World → Entity → Prop
 
 opaque «수산업발전목적» : World → Entity → Prop
@@ -277,8 +279,6 @@ opaque «공동연구개발성과» : World → Entity → Prop
 opaque «공동연구참여기업» : World → Entity → Entity → Prop
 
 opaque «사용» : World → Entity → Entity → Prop
-
-opaque «제1항기술사용료» : World → Entity → Prop
 
 opaque «연구공무원보상» : World → Entity → Entity → Entity → Prop
 
@@ -714,7 +714,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, c, y) => («해양수산부장관» w x)
     --| 조건: 제1항기술사용료 (c 는 제1항에 따라 징수된 기술사용료), 연구개발참여 (y 가 연구개발 d 에 참여했다), 연구공무원 (x 는 연구공무원)
-    cond := fun w (x, c, y) => ((«제1항기술사용료» w c) ∧ (∃ d : Entity, ((«연구개발참여» w y d) ∧ («연구공무원» w y))))
+    cond := fun w (x, c, y) => ((«□기술사용료» (.ref "L011360.A16.P1") w c) ∧ (∃ d : Entity, ((«연구개발참여» w y d) ∧ («연구공무원» w y))))
     --| 행위: 연구공무원보상 (x 가 연구공무원 y 에게 보상금 c 를 지급할 수 있다)
     act := fun w (x, c, y) => («연구공무원보상» w x c y) }
 

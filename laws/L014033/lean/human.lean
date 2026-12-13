@@ -26,7 +26,6 @@ opaque «생화학무기질병» : World → Entity → Prop
 opaque «수수료납부대상사건» : World → Entity → Prop
 opaque «수입업자» : World → Entity → Prop
 opaque «신청/2» : World → Entity → Entity → Prop
-opaque «신청일로부터30일이내» : World → Entity → Prop
 opaque «심의/1» : World → Entity → Prop
 opaque «심한불편우려/1» : World → Entity → Prop
 opaque «안전사용조치/1» : World → Entity → Prop
@@ -65,6 +64,9 @@ opaque «필요함» : World → Entity → Prop
 opaque «한국의약품안전관리원» : World → Entity → Prop
 opaque «핵방사능위협» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□지원필요» : Quantity.Value → World → Entity → Prop
+opaque «신청일로부터□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -475,8 +477,6 @@ opaque «국내외관련정보» : World → Entity → Entity → Prop
 opaque «국제공동연구개발» : World → Entity → Prop
 
 opaque «국제기구등협력» : World → Entity → Entity → Prop
-
-opaque «제1항지원필요» : World → Entity → Prop
 
 opaque «관계기관장» : World → Entity → Prop
 
@@ -1023,7 +1023,7 @@ def A6.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지정신청 (사건 e 는 의료제품 i 의 예비 위기대응 의료제품 지정 신청)
     cond := fun w (x, k, e) => (∃ i : Entity, («지정신청» w k i))
     --| 행위: 지정결정 (사건 e 는 신청 k 에 대한 지정 여부 결정), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, k, e) => (∃ e : Entity, ((«지정결정» w e k) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«신청일로부터30일이내» w auto3) ∧ («기한» w e auto3))))) }
+    act := fun w (x, k, e) => (∃ e : Entity, ((«지정결정» w e k) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«신청일로부터□» (.bound .le (.period { days := 30 })) w auto3) ∧ («기한» w e auto3))))) }
 
 --| 공중보건 위기대응 의료제품의 개발 촉진 및 긴급 공급을 위한 특별법 · L014033.A6.P4 · 규범 N5 (power)
 --| 제1호 경우는 취소 의무(obligation)로 별도 적용
@@ -1607,7 +1607,7 @@ def A25.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 식품의약품안전처장 (x 는 식품의약품안전처장)
     subject := fun w (x, y, e) => («식품의약품안전처장» w x)
     --| 조건: 제1항지원필요 (제1항의 지원을 위하여 필요한 경우이다)
-    cond := fun w (x, y, e) => («제1항지원필요» w e)
+    cond := fun w (x, y, e) => («□지원필요» (.ref "L014033.A25.P1") w e)
     --| 행위: 협조요청 (사건 e 는 식품의약품안전처장이 기관 y 에 한 협조 요청), 관계기관장 (x 는 관계 중앙행정기관의 장 또는 공공기관의 장이다)
     act := fun w (x, y, e) => (∃ e2 : Entity, ((«협조요청/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ («관계기관장» w y))) }
 
@@ -1769,7 +1769,8 @@ def A32.P1 : SanctionB :=
     --| 부과 요건: 허위부정허가 (x 가 거짓·부정한 방법으로 y 의 품목허가를 받음)
     trigger := fun w x => (∃ y : Entity, («허위부정허가» w x y))
     capOk := fun w x m => (True → m ≤ 70000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 공중보건 위기대응 의료제품의 개발 촉진 및 긴급 공급을 위한 특별법 · L014033.A34 · 벌금 (필수, 법원)
 def A34.I1 : SanctionB :=

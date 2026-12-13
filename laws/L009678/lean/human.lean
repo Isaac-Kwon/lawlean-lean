@@ -21,6 +21,9 @@ opaque «퇴직급여금지급/1» : World → Entity → Prop
 opaque «퇴직급여금지급신청/1» : World → Entity → Prop
 opaque «퇴직급여금지급청구/1» : World → Entity → Prop
 
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «노후생활안정» : World → Entity → Prop
@@ -139,8 +142,6 @@ opaque «신청가능» : World → Entity → Entity → Prop
 
 opaque «준용대상» : World → Entity → Prop
 
-opaque «기한30일» : World → Entity → Entity → Prop
-
 opaque «청구» : World → Entity → Prop
 
 opaque «퇴직급여금지급결정서송달» : World → Entity → Prop
@@ -257,10 +258,6 @@ opaque «미수범» : World → Entity → Prop
 
 opaque «부정지급» : World → Entity → Entity → Prop
 
-opaque «징역3년이하» : World → Entity → Prop
-
-opaque «벌금1천만원이하» : World → Entity → Prop
-
 opaque «미수범처벌» : World → Entity → Prop
 
 --| 1959년 12월 31일 이전에 퇴직한 군인의 퇴직급여금지급에 관한 특별법 · L009678.A6.P1 · 정의 «신청인»
@@ -351,7 +348,7 @@ def A7.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 퇴직급여금지급신청 (x 가 사건 e 로 퇴직급여금 지급을 신청함), 신청접수 (사건 e 로 신청 x 를 위원회가 받음)
     cond := fun w (x, i, e, a) => ((«퇴직급여금지급신청/1» w i) ∧ («신청접수» w a i) ∧ Sym.«행위자» w a x)
     --| 행위: 지급결정 (사건 e 로 신청 x 의 지급여부와 지급금액을 결정), 90일이내 (사건 a 로부터 사건 e 까지 90일 이내)
-    act := fun w (x, i, e, a) => (∃ e : Entity, ((«지급결정» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "90일 이내" "L009678.A7" w a e))) }
+    act := fun w (x, i, e, a) => (∃ e : Entity, ((«지급결정» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ days := 90 }) w a e))) }
 
 --| 1959년 12월 31일 이전에 퇴직한 군인의 퇴직급여금지급에 관한 특별법 · L009678.A8.P1 · 규범 N1 (obligation)
 --| 위원회가 결정한 때의 위원회 주체 표기는 법령 정의어 위원회 기준
@@ -373,7 +370,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 신청인 (퇴직급여금을 지급받고자 하는 자)
     subject := fun w (x, k, d) => («신청인» w x)
     --| 조건: 위원회결정 (k 는 제7조의 위원회 결정), 이의있음 (x 가 결정 k 에 대하여 이의가 있음), 결정서송달 (x 가 결정 k 의 결정서를 송달받음), 기한30일 (사건 e 로부터 30일 이내)
-    cond := fun w (x, k, d) => ((«위원회결정» w k) ∧ («이의있음» w x k) ∧ («결정서송달» w x k) ∧ («기한30일» w d k))
+    cond := fun w (x, k, d) => ((«위원회결정» w k) ∧ («이의있음» w x k) ∧ («결정서송달» w x k) ∧ (Quantity.span .le ({ days := 30 }) w d k))
     --| 행위: 재심의신청 (x 가 사건 e 로 대상 k(위원회 결정)에 대해 위원회에 재심의를 신청함), 위원회 (x 는 퇴직급여금지급심의위원회), 재심의 (재심의 절차), 신청가능 (x 가 사건 k 에 대해 재심의를 신청할 수 있음)
     act := fun w (x, k, d) => (∃ e : Entity, ((«재심의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ auto1 : Entity, ((«위원회» w auto1) ∧ Sym.«상대방» w e auto1)) ∧ (∃ auto2 : Entity, ((«재심의» w auto2) ∧ Sym.«내용» w e auto2)) ∧ («신청가능» w x k))) }
 
@@ -525,7 +522,7 @@ def A17.N1 : NormB (Entity × Entity) :=
     --| 조건: 부정지급 (사건 e 로 거짓 그 밖의 부정한 방법으로 개체 c 에 대한 퇴직급여금을 지급받거나 지급받게 함)
     cond := fun w (x, e) => («부정지급» w e x)
     --| 행위: 징역3년이하 (x 에게 3년 이하의 징역을 과함), 벌금1천만원이하 (x 에게 1천만원 이하의 벌금을 과함)
-    act := fun w (x, e) => ((«징역3년이하» w x) ∨ («벌금1천만원이하» w x)) }
+    act := fun w (x, e) => ((«징역□» (.bound .le (.period { years := 3 })) w x) ∨ («벌금□» (.bound .le (.money 10000000)) w x)) }
 
 --| 1959년 12월 31일 이전에 퇴직한 군인의 퇴직급여금지급에 관한 특별법 · L009678 · 형벌 (필수, 법원)
 def A17.P1 : SanctionB :=
@@ -534,7 +531,7 @@ def A17.P1 : SanctionB :=
     subject := fun w x => («사람» w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A17.N1 w (x, e)))
-    capOk := fun w x m => ((«징역3년이하» w x) → m ≤ 0) ∧ ((«벌금1천만원이하» w x) → m ≤ 10000000)
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 3 })) w x) → m ≤ 0) ∧ ((«벌금□» (.bound .le (.money 10000000)) w x) → m ≤ 10000000)
     violates := [] }
 
 --| 1959년 12월 31일 이전에 퇴직한 군인의 퇴직급여금지급에 관한 특별법 · L009678 · 형벌 (필수, 법원)

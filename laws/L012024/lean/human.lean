@@ -18,7 +18,6 @@ opaque «기간미달» : World → Entity → Prop
 opaque «기재/3» : World → Entity → Entity → Entity → Prop
 opaque «다음연도보수책정/1» : World → Entity → Prop
 opaque «대행/1» : World → Entity → Prop
-opaque «매회계연도개시후1개월이내» : World → Entity → Prop
 opaque «반영» : World → Entity → Prop
 opaque «발생» : World → Entity → Entity → Entity → Prop
 opaque «보고/1» : World → Entity → Prop
@@ -27,7 +26,6 @@ opaque «비용부담/1» : World → Entity → Prop
 opaque «사유» : World → Entity → Prop
 opaque «사채/1» : World → Entity → Prop
 opaque «선고» : World → Entity → Prop
-opaque «설립3년미경과» : World → Entity → Prop
 opaque «성실이행하지않음» : World → Entity → Entity → Prop
 opaque «심의의결/1» : World → Entity → Prop
 opaque «완료/1» : World → Entity → Prop
@@ -74,6 +72,13 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «협의대상» : World → Entity → Prop
 opaque «회계연도개시» : World → Entity → Prop
+
+opaque «□주기검사» : Quantity.Value → World → Entity → Prop
+opaque «매회계연도개시후□» : Quantity.Value → World → Entity → Prop
+opaque «설립□미경과» : Quantity.Value → World → Entity → Prop
+opaque «회계연도개시후□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제1호해당» : World → Entity → Prop
 
 opaque «설립기관» : World → Entity → Prop
 
@@ -225,17 +230,9 @@ opaque «결격사유해당» : World → Entity → Entity → Prop
 
 opaque «피성년후견인» : World → Entity → Prop
 
-opaque «징계파면후5년미경과» : World → Entity → Entity → Prop
-
-opaque «징계해임후3년미경과» : World → Entity → Entity → Prop
-
 opaque «횡령배임죄벌금형확정» : World → Entity → Entity → Prop
 
-opaque «확정후2년미경과» : World → Entity → Entity → Prop
-
 opaque «해임됨» : World → Entity → Entity → Prop
-
-opaque «해임후3년미경과» : World → Entity → Entity → Prop
 
 opaque «결격사유임» : World → Entity → Entity → Prop
 
@@ -589,8 +586,6 @@ opaque «지분50이상» : World → Entity → Entity → Prop
 
 opaque «지분50미만요건» : World → Entity → Prop
 
-opaque «3년이내주기검사» : World → Entity → Prop
-
 opaque «운영지침» : World → Entity → Prop
 
 opaque «통보사항» : World → Entity → Entity → Prop
@@ -636,8 +631,6 @@ opaque «심의의결» : World → Entity → Entity → Prop
 opaque «다른법률결과활용» : World → Entity → Entity → Prop
 
 opaque «평가결과제출» : World → Entity → Entity → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Prop
 
 opaque «경영진단실시» : World → Entity → Entity → Prop
 
@@ -857,7 +850,7 @@ def A5.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 행정안전부장관 (x 는 행정안전부장관)
     subject := fun w (x, y, a) => («행정안전부장관» w x)
     --| 조건: -
-    cond := fun w (x, y, a) => ((«매회계연도개시후1개월이내» w a) ∧ («협의대상» w y))
+    cond := fun w (x, y, a) => ((«매회계연도개시후□» (.bound .le (.period { months := 1 })) w a) ∧ («협의대상» w y))
     --| 행위: 협의 (사건 e 는 주무기관장 또는 지방자치단체장과 협의하는 행위), 지정고시됨 (x 는 행정안전부장관이 제5조에 따라 지정·고시한 기관), 지정 (사건 e 는 개체 y 를 출자·출연 기관으로 새로 지정하는 행위)
     act := fun w (x, y, a) => (∃ e : Entity, (((«협의/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e y ∧ («지정고시됨» w y)) ∨ ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)))
     --| 면제: -
@@ -1154,7 +1147,7 @@ def A8.N14 : NormB (Entity × Entity × Entity) :=
     --| 주체: 출자출연기관 (지방자치단체가 설립하고 제5조에 따라 지정·고시된 출자기관 또는 출연기관)
     subject := fun w (x, y, i) => («출자출연기관» w x)
     --| 조건: 지정 (사건 e 는 개체 y 를 출자·출연 기관으로 새로 지정하는 행위), 정관 (x 는 법인 y 의 정관), 3개월이내 (3개월 이내에)
-    cond := fun w (x, y, i) => ((«지정» w i x) ∧ («정관/1» w y) ∧ (Sym.timely "3개월 이내에" "L012024.A8.P2" w i y))
+    cond := fun w (x, y, i) => ((«지정» w i x) ∧ («정관/1» w y) ∧ (Quantity.span .le ({ months := 3 }) w i y))
     --| 행위: 작성 (사건 e 는 결산서를 작성하는 행위), 미리 (미리)
     act := fun w (x, y, i) => (∃ e : Entity, ((«작성/3» w e x y) ∧ (Sym.timely "미리" "L012024.A8.P2" w e i))) }
 
@@ -1338,7 +1331,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, d, a) => («회계연도개시» w a)
     --| 행위: 작성 (사건 e 는 결산서를 작성하는 행위), 성과계약서 (d 는 해당 연도 경영 목표를 담은 성과계약서), 회계연도개시후1개월이내 (사건 a 에서 e 까지 1개월 이내)
-    act := fun w (x, d, a) => (∃ e d2 : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e d2 ∧ («성과계약서» w d2) ∧ (Sym.timely "매 회계연도 개시 후 1개월 이내" "L012024.A11.P1" w a e))) }
+    act := fun w (x, d, a) => (∃ e d2 : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e d2 ∧ («성과계약서» w d2) ∧ («회계연도개시후□» (.bound .le (.period { months := 1 })) w a e))) }
 
 --| 지방자치단체 출자ㆍ출연 기관의 운영에 관한 법률 · L012024.A11.P2 · 규범 N3 (obligation)
 --| 제1항 성과계약서상 계약 내용의 달성 정도를 다음 연도 보수 책정에 반영
@@ -1925,7 +1918,7 @@ def A26.N3 : NormB (Entity × Entity) :=
     --| 조건: 출자출연기관 (지방자치단체가 설립하고 제5조에 따라 지정·고시된 출자기관 또는 출연기관), 지분50이상 (x 기관에 대한 지방자치단체 지분이 100분의 50 이상이다), 지분50미만요건 (x 는 지분 100분의 50 미만이고 제2조제3항 각 호의 요건에 해당하는 기관이다)
     cond := fun w (x, y) => ((«출자출연기관» w y) ∧ ((«지분50이상/1» w y) ∨ («지분50미만요건» w y)))
     --| 행위: 3년이내주기검사 (적어도 3년마다 검사하는 주기 (시간 불확정 대신 기간 술어)), 검사하다 (x 가 사항 y 를 검사한다)
-    act := fun w (x, y) => ((«3년이내주기검사» w x) ∧ («검사하다» w x y)) }
+    act := fun w (x, y) => ((«□주기검사» (.bound .le (.period { years := 3 })) w x) ∧ («검사하다» w x y)) }
 
 --| 지방자치단체 출자ㆍ출연 기관의 운영에 관한 법률 · L012024.A27 · 규범 N1 (declaration)
 --| 병렬 1/2: 정하는 행위는 declaration 으로 옮김
@@ -2122,7 +2115,7 @@ def A30.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: 심의위원회 (x 는 출자ㆍ출연 기관 운영심의위원회)
     subject := fun w (x, y, c) => («심의위원회» w x)
     --| 조건: 출자출연기관 (지방자치단체가 설립하고 제5조에 따라 지정·고시된 출자기관 또는 출연기관), 독립성중립성필요 (x 기관은 독립성과 중립성 보장이 필요하다고 관계 법령에 규정됨)
-    cond := fun w (x, y, c) => (((«출자출연기관» w y) ∧ («독립성중립성필요» w y)) ∨ («설립3년미경과» w y))
+    cond := fun w (x, y, c) => (((«출자출연기관» w y) ∧ («독립성중립성필요» w y)) ∨ («설립□미경과» (.period { years := 3 }) w y))
     --| 행위: 조치하지않음 (사건 e 로 기관 y 에 대해 제3항 조치를 하지 아니함)
     act := fun w (x, y, c) => (∃ e : Entity, ((«조치하지않음/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 

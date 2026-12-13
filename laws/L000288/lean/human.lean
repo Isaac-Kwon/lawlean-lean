@@ -31,7 +31,6 @@ opaque «인허가등포함» : World → Entity → Prop
 opaque «입주기업우대지원/1» : World → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «자금지원/1» : World → Entity → Prop
-opaque «제1항기간» : World → Entity → Prop
 opaque «지방자치단체장» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «지정/1» : World → Entity → Prop
@@ -42,6 +41,8 @@ opaque «통보» : World → Entity → Prop
 opaque «포함» : World → Entity → Entity → Prop
 opaque «행정기관» : World → Entity → Prop
 opaque «행정안전부장관» : World → Entity → Prop
+
+opaque «□기간» : Quantity.Value → World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
 
@@ -811,7 +812,7 @@ def A11_2.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (a, b) => («갱신기간» w b)
     --| 조건: -
-    cond := fun w (a, b) => («제1항기간» w a)
+    cond := fun w (a, b) => («□기간» (.ref "L000288.A11_2.P1") w a)
     --| 행위: -
     act := fun w (a, b) => False }
 

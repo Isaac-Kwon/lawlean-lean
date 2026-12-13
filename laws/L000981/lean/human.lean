@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000981
 open Lawlean Lawlean.Sym
 
-opaque «10일» : World → Entity → Prop
-opaque «24시간» : World → Entity → Prop
-opaque «24시간내» : World → Entity → Prop
-opaque «24시간전» : World → Entity → Prop
 opaque «개최신고/1» : World → Entity → Prop
 opaque «경찰관서장» : World → Entity → Prop
 opaque «권유/1» : World → Entity → Prop
@@ -49,6 +45,13 @@ opaque «처음신고대로» : World → Entity → Prop
 opaque «철회신고서접수» : World → Entity → Prop
 opaque «통지/1» : World → Entity → Prop
 opaque «협의» : World → Entity → Entity → Prop
+
+opaque «□규정» : Quantity.Value → World → Entity → Prop
+opaque «□금지위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+opaque «시작전□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -318,15 +321,9 @@ opaque «일시보관조치» : World → Entity → Entity → Prop
 
 opaque «적용배제집회» : World → Entity → Prop
 
-opaque «제6조규정» : World → Entity → Prop
-
-opaque «제12조규정» : World → Entity → Prop
-
 opaque «적용» : World → Entity → Entity → Prop
 
 opaque «질서유지인임명» : World → Entity → Entity → Prop
-
-opaque «18세이상» : World → Entity → Prop
 
 opaque «질서유지불능» : World → Entity → Entity → Prop
 
@@ -345,8 +342,6 @@ opaque «옥내집회주최자» : World → Entity → Prop
 opaque «옥외참가유발» : World → Entity → Entity → Prop
 
 opaque «지시» : World → Entity → Entity → Prop
-
-opaque «제16조4항행위» : World → Entity → Prop
 
 opaque «식별표지착용» : World → Entity → Entity → Prop
 
@@ -418,12 +413,6 @@ opaque «과료» : World → Entity → Prop
 
 opaque «사실인지» : World → Entity → Entity → Prop
 
-opaque «제10조위반» : World → Entity → Entity → Prop
-
-opaque «제11조위반» : World → Entity → Entity → Prop
-
-opaque «제12조금지위반» : World → Entity → Entity → Prop
-
 opaque «단체» : World → Entity → Prop
 
 opaque «대표자» : World → Entity → Entity → Prop
@@ -433,8 +422,6 @@ opaque «벌칙적용» : World → Entity → Entity → Prop
 opaque «정당» : World → Entity → Prop
 
 opaque «먼저신고된옥외집회» : World → Entity → Prop
-
-opaque «제6조제3항위반» : World → Entity → Entity → Prop
 
 opaque «과태료» : World → Entity → Prop
 
@@ -452,7 +439,7 @@ def «관할경찰관서장» : World → Entity → Prop :=
 
 --| 집회 및 시위에 관한 법률 · L000981.A15 · 정의 «제6조부터제12조까지규정»
 def «제6조부터제12조까지규정» : World → Entity → Prop :=
-  fun w r => ((«제6조규정» w r) ∨ («제12조규정» w r))
+  fun w r => ((«□규정» (.ref "L000981.A6") w r) ∨ («□규정» (.ref "L000981.A12") w r))
 
 --| 집회 및 시위에 관한 법률 · L000981.A1 · 규범 N1 (constitutive)
 --| 목적 조항이므로 의무가 아닌 목적 선언; 시위·집회는 정의어 시위 참조
@@ -622,7 +609,7 @@ def A6.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 옥외집회 (천장이 없거나 사방이 폐쇄되지 아니한 장소에서 여는 집회), 시위 (여러 사람이 공동의 목적으로 행진하거나 위력·기세를 보여 의견에 영향을 주거나 제압을 가하는 행위)
     cond := fun w (x, k, e) => (((«옥외집회» w k) ∨ («시위» w k)) ∧ («신고됨» w x k) ∧ ¬ («실시예정» w x k))
     --| 행위: 제출 (e 는 신고서 등을 제출하는 행위 사건), 관할경찰관서장 (제6조제2항의 관할경찰관서장), 철회신고서 (x 는 철회사유를 적은 철회신고서), 시작전24시간 (시작하기 24시간 전)
-    act := fun w (x, k, e) => (∃ e c : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«관할경찰관서장» w auto9) ∧ Sym.«상대방» w e auto9)) ∧ Sym.«내용» w e c ∧ («철회신고서» w c) ∧ (Sym.timely "시작하기 24시간 전" "L000981.A6.P3" w e k))) }
+    act := fun w (x, k, e) => (∃ e c : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«관할경찰관서장» w auto9) ∧ Sym.«상대방» w e auto9)) ∧ Sym.«내용» w e c ∧ («철회신고서» w c) ∧ («시작전□» (.period { hours := 24 }) w e k))) }
 
 --| 집회 및 시위에 관한 법률 · L000981.A6.P4 · 규범 N9 (obligation)
 --| 즉시 알림; 제8조제3항 금지 통고 대상에 한정
@@ -650,7 +637,7 @@ def A6.N10 : NormB (Entity × Entity × Entity) :=
     --| 면제: 시기놓침 (금지 통고 등으로 집회 또는 시위 i 의 시기를 놓침)
     exempt := fun w (x, k, e) => ¬ («시기놓침» w k)
     --| 대체 이행: 제출 (e 는 신고서 등을 제출하는 행위 사건), 관할경찰관서장 (제6조제2항의 관할경찰관서장), 시작전24시간 (시작하기 24시간 전)
-    alt := fun w (x, k, e) => (∃ e0 : Entity, ((«제출» w e0) ∧ Sym.«행위자» w e0 x ∧ (∃ auto11 : Entity, ((«관할경찰관서장» w auto11) ∧ Sym.«상대방» w e0 auto11)) ∧ (Sym.timely "시작하기 24시간 전" "L000981.A6.P3" w e0 k))) }
+    alt := fun w (x, k, e) => (∃ e0 : Entity, ((«제출» w e0) ∧ Sym.«행위자» w e0 x ∧ (∃ auto11 : Entity, ((«관할경찰관서장» w auto11) ∧ Sym.«상대방» w e0 auto11)) ∧ («시작전□» (.period { hours := 24 }) w e0 k))) }
 
 --| 집회 및 시위에 관한 법률 · L000981.A7.P1 · 규범 N1 (permission)
 --| ‘미비한 점’은 기재사항 누락·부실을 가리키는 불확정 개념으로 보아 술어 미비로 처리; 대상 i 는 주최자 또는 그 신고서
@@ -686,7 +673,7 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 옥외집회시위신고 (x 는 신고된 옥외집회 또는 시위), 신고접수시점 (사건 a 는 신고서가 접수된 시점), 위반인정 (x 는 제5조제1항·제10조 본문·제11조에 위반된다고 인정된 집회·시위), 신고기재미비 (x 는 제7조제1항에 따른 신고서 기재 사항을 보완하지 아니한 집회·시위), 금지인정 (x 는 제12조에 따라 금지할 집회·시위라고 인정된 것)
     cond := fun w (x, y, a, e) => ((«옥외집회시위신고» w y) ∧ («신고접수시점» w a x) ∧ ((«위반인정» w y) ∨ («신고기재미비» w y) ∨ («금지인정» w y)))
     --| 행위: 통고 (사건 e 는 금지 또는 제한을 주최자에게 통고하는 행위), 주최자 (x 는 옥외집회 또는 시위를 주최하는 자), 금지통고대상 (x 는 y 에 대하여 금지통고를 할 수 있는 집회·시위 사건), 기한48시간이내 (사건 a 에서 사건 e 까지 48시간 이내)
-    act := fun w (x, y, a, e) => (∃ e : Entity, ((«통고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto13 : Entity, ((«주최자» w auto13) ∧ Sym.«상대방» w e auto13)) ∧ (Sym.«내용» w e a ∧ («금지통고대상» w y a)) ∧ (Sym.evaluative2 "48시간 이내" "L000981.A8.P1" w a e)))
+    act := fun w (x, y, a, e) => (∃ e : Entity, ((«통고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto13 : Entity, ((«주최자» w auto13) ∧ Sym.«상대방» w e auto13)) ∧ (Sym.«내용» w e a ∧ («금지통고대상» w y a)) ∧ (Quantity.span .le ({ hours := 48 }) w a e)))
     --| 면제: -
     exempt := fun w (x, y, a, e) => False }
 
@@ -756,7 +743,7 @@ def A9.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, c, k) => («집회또는시위주최자» w x)
     --| 조건: 집회또는시위 (x 는 집회 또는 시위), 금지통고 (c 는 관할경찰관서장이 집회 또는 시위 i 에 대해 발한 금지 통고), 금지통고수령일 (사건 a 가 금지 통고 c 를 받은 날)
-    cond := fun w (x, i, c, k) => ((«집회또는시위» w i) ∧ («금지통고» w k i) ∧ («금지통고받음» w x k) ∧ («금지통고수령일» w k i) ∧ (∃ auto17 : Entity, ((«10일» w auto17) ∧ («기한내» w k i auto17))))
+    cond := fun w (x, i, c, k) => ((«집회또는시위» w i) ∧ («금지통고» w k i) ∧ («금지통고받음» w x k) ∧ («금지통고수령일» w k i) ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.period { days := 10 })) ∧ («기한내» w k i auto17))))
     --| 행위: 이의신청 (c 는 집회 또는 시위의 금지 통고 k 에 대한 이의 신청 (주최자 x 가 신청))
     act := fun w (x, i, c, k) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto18 : Entity, ((«상급경찰관서장» w auto18) ∧ Sym.«상대방» w e auto18)) ∧ Sym.«대상» w e k)) }
 
@@ -770,7 +757,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 접수증교부 (e 는 사건 a 에 따라 접수증을 교부한 사건)
     cond := fun w (x, c, a) => ((«이의신청접수» w a c) ∧ («접수자» w x a) ∧ («접수증교부/1» w a))
     --| 행위: 재결 (장 x 가 이의 신청 c 에 대해 재결 (裁決)을 함)
-    act := fun w (x, c, a) => (∃ e : Entity, ((«재결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto19 : Entity, ((«24시간» w auto19) ∧ («기한내» w a e auto19))))) }
+    act := fun w (x, c, a) => (∃ e : Entity, ((«재결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.period { hours := 24 })) ∧ («기한내» w a e auto19))))) }
 
 --| 집회 및 시위에 관한 법률 · L000981.A9.P2 · 규범 N3 (constitutive)
 --| 관할경찰관서장의 금지 통고는 소급하여 효력 상실 (자동 효과)
@@ -780,7 +767,7 @@ def A9.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (k, a, c) => True
     --| 조건: 금지통고 (c 는 관할경찰관서장이 집회 또는 시위 i 에 대해 발한 금지 통고), 재결서발송 (재결서 c 가 기한 내에 발송됨)
-    cond := fun w (k, a, c) => ((«금지통고» w k c) ∧ («이의신청접수» w a c) ∧ ¬ (∃ auto20 : Entity, ((«24시간내» w auto20) ∧ («재결서발송» w a auto20))))
+    cond := fun w (k, a, c) => ((«금지통고» w k c) ∧ («이의신청접수» w a c) ∧ ¬ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.bound .le (.period { hours := 24 }))) ∧ («재결서발송» w a auto20))))
     --| 행위: 소급무효 (금지 통고 c 의 효력이 소급하여 상실됨)
     act := fun w (k, a, c) => («소급무효» w k) }
 
@@ -796,7 +783,7 @@ def A9.N4 : NormB (Entity × Entity × Entity) :=
     --| 행위: 개최신고 (주최자 x 가 집회 또는 시위 i 를 관할경찰관서장에게 신고함)
     act := fun w (x, i, k) => (∃ e : Entity, ((«개최신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («처음신고대로» w e)))
     --| 대체 이행: 시기놓침 (금지 통고 등으로 집회 또는 시위 i 의 시기를 놓침), 개최신고 (주최자 x 가 집회 또는 시위 i 를 관할경찰관서장에게 신고함), 개최 (e 는 집회 또는 시위를 여는 행위 사건)
-    alt := fun w (x, i, k) => ((«시기놓침» w i) ∧ (∃ e : Entity, ((«개최신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto21 : Entity, ((«24시간전» w auto21) ∧ (∃ auto22 : Entity, ((«개최» w auto22) ∧ («기한내» w e auto21 auto22)))))))) }
+    alt := fun w (x, i, k) => ((«시기놓침» w i) ∧ (∃ e : Entity, ((«개최신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto21 : Entity, ((«□전» (.period { hours := 24 }) w auto21) ∧ (∃ auto22 : Entity, ((«개최» w auto22) ∧ («기한내» w e auto21 auto22)))))))) }
 
 --| 집회 및 시위에 관한 법률 · L000981.A10 · 규범 N1 (prohibition)
 --| 단서: 주최자가 질서유지인을 두고 미리 신고하며 집회 성격상 부득이한 경우에는 관할경찰관서장이 조건을 붙여 허용할 수 있음; 허용은 별도 사건으로 표현되지 않아 exempt 로 처리
@@ -931,7 +918,7 @@ def A16.N2 : NormB (Entity × Entity) :=
     --| 주체: 집회주최자 (x 는 집회 또는 시위의 주최자)
     subject := fun w (x, y) => («집회주최자» w x)
     --| 조건: 18세이상 (x 는 18세 이상의 사람)
-    cond := fun w (x, y) => («18세이상» w y)
+    cond := fun w (x, y) => (Quantity.ageIs .ge 18 w y)
     --| 행위: 질서유지인임명 (x 가 y 를 질서유지인으로 임명함)
     act := fun w (x, y) => (∃ e : Entity, ((«질서유지인임명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -988,7 +975,7 @@ def A17.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 제16조4항행위 (x 는 제16조제4항 각 호의 어느 하나에 해당하는 행위이다)
-    act := fun w (x, e) => (∃ e : Entity, ((«제16조4항행위» w e) ∧ Sym.«행위자» w e x)) }
+    act := fun w (x, e) => (∃ e : Entity, ((«□행위» (.ref "L000981.A16.P4") w e) ∧ Sym.«행위자» w e x)) }
 
 --| 집회 및 시위에 관한 법률 · L000981.A17.P3 · 규범 N3 (obligation)
 def A17.N3 : NormB (Entity × Entity × Entity) :=
@@ -1115,7 +1102,7 @@ def A26.N1 : NormB (Entity × Entity) :=
     --| 주체: 주최자 (x 는 옥외집회 또는 시위를 주최하는 자)
     subject := fun w (x, k) => («주최자» w x)
     --| 조건: 먼저신고된옥외집회 (x 는 제8조제4항에 해당하는 먼저 신고된 옥외집회 또는 시위), 정당한사유없음 (정당한 사유 없이), 제6조제3항위반 (x 가 사건 k 에서 제6조제3항을 위반함)
-    cond := fun w (x, k) => ((«먼저신고된옥외집회» w x) ∧ (OT.evaluative "정당한 사유 없이" "L000981" w k) ∧ («제6조제3항위반» w x k))
+    cond := fun w (x, k) => ((«먼저신고된옥외집회» w x) ∧ (OT.evaluative "정당한 사유 없이" "L000981" w k) ∧ («□위반» (.ref "L000981.A6.P3") w x k))
     --| 행위: 과태료부과징수 (사건 e 에서 x 가 y 를 부과ㆍ징수함)
     act := fun w (x, k) => (∃ e y : Entity, ((«과태료부과징수» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -1137,7 +1124,7 @@ def A23.I1 : SanctionB :=
     --| 주체: 주최자 (x 는 옥외집회 또는 시위를 주최하는 자)
     subject := fun w x => («주최자» w x)
     --| 부과 요건: 제10조위반 (x 가 사건 k 에서 제10조 본문을 위반함), 제11조위반 (x 가 사건 k 에서 제11조를 위반함), 제12조금지위반 (x 가 사건 k 에서 제12조에 따른 금지를 위반함)
-    trigger := fun w x => (∃ k : Entity, ((«제10조위반» w x k) ∨ («제11조위반» w x k) ∨ («제12조금지위반» w x k)))
+    trigger := fun w x => (∃ k : Entity, ((«□위반» (.ref "L000981.A10") w x k) ∨ («□위반» (.ref "L000981.A11") w x k) ∨ («□금지위반» (.ref "L000981.A12") w x k)))
     capOk := fun w x m => (True → m ≤ 1000000)
     violates := [] }
 
@@ -1147,7 +1134,7 @@ def A23.I2 : SanctionB :=
     --| 주체: 질서유지인 (주최자가 임명하여 집회 또는 시위의 질서를 유지하게 하는 자)
     subject := fun w x => («질서유지인» w x)
     --| 부과 요건: 제10조위반 (x 가 사건 k 에서 제10조 본문을 위반함), 제11조위반 (x 가 사건 k 에서 제11조를 위반함), 제12조금지위반 (x 가 사건 k 에서 제12조에 따른 금지를 위반함)
-    trigger := fun w x => (∃ k : Entity, ((«제10조위반» w x k) ∨ («제11조위반» w x k) ∨ («제12조금지위반» w x k)))
+    trigger := fun w x => (∃ k : Entity, ((«□위반» (.ref "L000981.A10") w x k) ∨ («□위반» (.ref "L000981.A11") w x k) ∨ («□금지위반» (.ref "L000981.A12") w x k)))
     capOk := fun w x m => (True → m ≤ 500000)
     violates := [] }
 
@@ -1157,7 +1144,7 @@ def A23.I3 : SanctionB :=
     --| 주체: 참가자 (집회나 시위에 참가하는 자), 사실인지 (x 는 사건 k 의 사실을 알고 있음)
     subject := fun w x => (∃ k : Entity, ((«참가자/2» w x k) ∧ («사실인지» w x k)))
     --| 부과 요건: 제10조위반 (x 가 사건 k 에서 제10조 본문을 위반함), 제11조위반 (x 가 사건 k 에서 제11조를 위반함), 제12조금지위반 (x 가 사건 k 에서 제12조에 따른 금지를 위반함)
-    trigger := fun w x => (∃ k : Entity, ((«제10조위반» w x k) ∨ («제11조위반» w x k) ∨ («제12조금지위반» w x k)))
+    trigger := fun w x => (∃ k : Entity, ((«□위반» (.ref "L000981.A10") w x k) ∨ («□위반» (.ref "L000981.A11") w x k) ∨ («□금지위반» (.ref "L000981.A12") w x k)))
     capOk := fun w x m => (True → m ≤ 500000)
     violates := [] }
 

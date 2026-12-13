@@ -1,0 +1,99 @@
+{
+ "counts": {
+  "typed": 5,
+  "typed_generic": 4,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제17조제3항제4항적용",
+   "owner": "A4.N1",
+   "src": "L000767.A4",
+   "status": "typed",
+   "stem": "□□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000767.A17.P3"
+    },
+    {
+     "t": "ref",
+     "uid": "L000767.A17.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제20조적용",
+   "owner": "A4.N1",
+   "src": "L000767.A4",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000767.A20"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제21조적용",
+   "owner": "A4.N1",
+   "src": "L000767.A4",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000767.A21"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제작형성후50년",
+   "owner": "A5_3.N2",
+   "src": "L000767.A5_3.P1",
+   "status": "typed",
+   "stem": "제작형성후□",
+   "values": [
+    {
+     "t": "period",
+     "years": 50
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "30일이내",
+   "owner": "A24.N1",
+   "src": "L000767.A24",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

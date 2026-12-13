@@ -1,0 +1,106 @@
+{
+ "counts": {
+  "typed": 6,
+  "typed_generic": 6
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제12조허가",
+   "owner": "def:사업시행자",
+   "src": "L012334.A2.I6",
+   "status": "typed",
+   "stem": "□허가",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012334.A12"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항규정공사",
+   "owner": "A13.N3",
+   "src": "L012334.A13.P2",
+   "status": "typed",
+   "stem": "□규정공사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012334.A13.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항규정공사",
+   "owner": "A13.N4",
+   "src": "L012334.A13.P3",
+   "status": "typed",
+   "stem": "□규정공사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012334.A13.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항규정공사",
+   "owner": "A13.N6",
+   "src": "L012334.A13.P5",
+   "status": "typed",
+   "stem": "□규정공사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012334.A13.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항규정공사",
+   "owner": "A13.N7",
+   "src": "L012334.A13.P6",
+   "status": "typed",
+   "stem": "□규정공사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012334.A13.P1"
+    }
+   ]
+  },
+  {
+   "arity": 3,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제15조행위",
+   "owner": "A16.N1",
+   "src": "L012334.A16.P1",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012334.A15"
+    }
+   ]
+  }
+ ]
+}

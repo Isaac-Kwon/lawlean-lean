@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L002031
 open Lawlean Lawlean.Sym
 
-opaque «1월31일» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «강제징수/1» : World → Entity → Prop
 opaque «게재/1» : World → Entity → Prop
@@ -41,6 +40,10 @@ opaque «특례시장» : World → Entity → Prop
 opaque «행정안전부장관» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
 
+opaque «공익활동실적□» : Quantity.Value → World → Entity → Prop
+opaque «구성원□» : Quantity.Value → World → Entity → Prop
+opaque «회계연도□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
@@ -60,10 +63,6 @@ opaque «비이익분배» : World → Entity → Prop
 opaque «정당지지주목적» : World → Entity → Prop
 
 opaque «교리전파주목적» : World → Entity → Prop
-
-opaque «구성원100인이상» : World → Entity → Prop
-
-opaque «공익활동실적1년이상» : World → Entity → Prop
 
 opaque «대표자관리인있음» : World → Entity → Prop
 
@@ -167,8 +166,6 @@ opaque «공익사업추진» : World → Entity → Entity → Prop
 
 opaque «보조금교부신청» : World → Entity → Entity → Prop
 
-opaque «회계연도2월말» : World → Entity → Prop
-
 opaque «제출기관» : World → Entity → Prop
 
 opaque «제출» : World → Entity → Entity → Entity → Prop
@@ -229,7 +226,7 @@ opaque «벌칙적용» : World → Entity → Prop
 
 --| 비영리민간단체 지원법 · L002031.A2 · 정의 «비영리민간단체»
 def «비영리민간단체» : World → Entity → Prop :=
-  fun w x => ((«민간단체» w x) ∧ («공익활동주목적» w x) ∧ («불특정수혜» w x) ∧ («비이익분배» w x) ∧ ¬ («정당지지주목적» w x) ∧ ¬ («교리전파주목적» w x) ∧ («구성원100인이상» w x) ∧ («공익활동실적1년이상» w x) ∧ ((«법인» w x) ∨ («대표자관리인있음» w x)))
+  fun w x => ((«민간단체» w x) ∧ («공익활동주목적» w x) ∧ («불특정수혜» w x) ∧ («비이익분배» w x) ∧ ¬ («정당지지주목적» w x) ∧ ¬ («교리전파주목적» w x) ∧ («구성원□» (.bound .ge (.count 100 "인")) w x) ∧ («공익활동실적□» (.bound .ge (.period { years := 1 })) w x) ∧ ((«법인» w x) ∨ («대표자관리인있음» w x)))
 
 --| 비영리민간단체 지원법 · L002031.A6.P1 · 정의 «공익사업»
 def «공익사업» : World → Entity → Prop :=
@@ -401,7 +398,7 @@ def A7.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 선정기준 (x 는 구체적 선정기준)
     cond := fun w (x, c, e) => ((«선정기준» w c) ∧ («매년» w c))
     --| 행위: 공고 (e 는 선정기준 c 의 공고 사건), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, c, e) => (∃ e : Entity, ((«공고» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto4 : Entity, ((«1월31일» w auto4) ∧ («기한» w e auto4)))))
+    act := fun w (x, c, e) => (∃ e : Entity, ((«공고» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.dayOfYear 1 31)) ∧ («기한» w e auto4)))))
     --| 대체 이행: 통지 (e 는 선정기준 c 의 통지 사건), 등록비영리민간단체 (x 는 이 법에 따라 등록한 비영리민간단체)
     alt := fun w (x, c, e) => (∃ y : Entity, (∃ e : Entity, ((«통지» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («등록비영리민간단체» w y)))) }
 
@@ -415,7 +412,7 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 공익사업추진 (x 가 사건 e 로 공익사업을 추진함), 보조금교부신청 (x 가 보조금을 교부받고자 함 (i 는 보조금 교부의 대상이 되는 사업))
     cond := fun w (x, i, c, e, y) => ((«공익사업추진» w x i) ∧ («보조금교부신청» w x i))
     --| 행위: 제출 (사건 e 에서 x 가 y 에게 사업계획서 c 를 제출함), 사업계획서 (x 는 사업계획서), 제출기관 (x 는 행정안전부장관, 시ㆍ도지사 또는 특례시의 장), 회계연도2월말 (x 는 해당 회계연도의 2월 말일 (제출기한))
-    act := fun w (x, i, c, e, y) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («사업계획서» w c) ∧ («제출기관» w y) ∧ («회계연도2월말» w e))) }
+    act := fun w (x, i, c, e, y) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («사업계획서» w c) ∧ («제출기관» w y) ∧ («회계연도□» (.dayOfYear 2 0) w e))) }
 
 --| 비영리민간단체 지원법 · L002031.A9.P1 · 규범 N1 (obligation)
 --| 기한: 다음 회계연도 1월 31일까지, 기한내 는 시간 불확정이 아닌 확정 기한
@@ -519,7 +516,8 @@ def A13.P1 : SanctionB :=
     --| 부과 요건: 허위기재부정교부 (단체 x 가 사업계획서에 허위 사실을 기재하거나 부정한 방법으로 보조금 i 를 교부받았다)
     trigger := fun w x => (∃ i : Entity, («허위기재부정교부» w x i))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 비영리민간단체 지원법 · L002031.A13.P2 · 형벌 (필수, 법원)
 def A13.P2 : SanctionB :=
@@ -529,7 +527,8 @@ def A13.P2 : SanctionB :=
     --| 부과 요건: 용도외사용 (단체 x 가 교부받은 보조금 i 를 사업계획서 기재 용도 외 다른 용도에 사용했다)
     trigger := fun w x => (∃ i : Entity, («용도외사용» w x i))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 비영리민간단체 지원법 · L002031 · 간주 «공무원»
 def A12_2 : Deeming :=

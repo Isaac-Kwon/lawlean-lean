@@ -434,8 +434,6 @@ opaque «이사회의결필요» : World → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Prop
 
-opaque «고등교육법19조의2» : World → Entity → Prop
-
 opaque «중장기발전계획» : World → Entity → Prop
 
 opaque «정부» : World → Entity → Prop

@@ -86,6 +86,10 @@ opaque «허가받다» : World → Entity → Prop
 opaque «허가유예신청/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «□단위» : Quantity.Value → World → Entity → Prop
+opaque «□범죄» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+
 opaque «도모» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -191,8 +195,6 @@ opaque «협의» : World → Entity → Entity → Prop
 opaque «포함사항» : World → Entity → Entity → Prop
 
 opaque «공고» : World → Entity → Entity → Prop
-
-opaque «5년단위» : World → Entity → Prop
 
 opaque «종합계획수립등사항» : World → Entity → Prop
 def «종합계획수립등사항».delegated : Delegated Unit :=
@@ -332,8 +334,6 @@ opaque «법인임원» : World → Entity → Entity → Prop
 
 opaque «유효기간» : World → Entity → Entity → Prop
 
-opaque «5년» : World → Entity → Prop
-
 opaque «기한» : World → Entity → Entity → Prop
 
 opaque «폐업» : World → Entity → Entity → Prop
@@ -365,8 +365,6 @@ opaque «휴업신고» : World → Entity → Entity → Prop
 opaque «신고휴업기간만료전» : World → Entity → Entity → Prop
 
 opaque «원양어업재개» : World → Entity → Entity → Prop
-
-opaque «2년초과» : World → Entity → Prop
 
 opaque «해외수역어업» : World → Entity → Entity → Prop
 
@@ -471,8 +469,6 @@ opaque «원양어업허가취소» : World → Entity → Prop
 opaque «반복정지처분» : World → Entity → Entity → Prop
 
 opaque «매각국적전환» : World → Entity → Prop
-
-opaque «제12조의2위반» : World → Entity → Prop
 
 opaque «어획할당량» : World → Entity → Prop
 
@@ -894,8 +890,6 @@ opaque «몰수» : World → Entity → Prop
 
 opaque «추징» : World → Entity → Prop
 
-opaque «제33조범죄» : World → Entity → Prop
-
 opaque «소유» : World → Entity → Entity → Prop
 
 opaque «소지» : World → Entity → Entity → Prop
@@ -988,7 +982,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 조건: 원양산업발전종합계획 (x 는 원양산업발전에 관한 종합계획)
     cond := fun w (x, p) => («원양산업발전종합계획» w p)
     --| 행위: 수립 (사건 e 에서 x 가 계획 y 를 수립함), 5년단위 (x 는 5년 단위 주기), 종합계획수립방식
-    act := fun w (x, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («5년단위» w p) ∧ («종합계획수립방식» w p))) }
+    act := fun w (x, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («□단위» (.period { years := 5 }) w p) ∧ («종합계획수립방식» w p))) }
 
 --| 원양산업발전법 · L010511.A4.P1 · 규범 N2 (obligation)
 def A4.N2 : NormB (Entity × Entity × Entity) :=
@@ -1253,7 +1247,7 @@ def A9.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w a => True
     --| 행위: 5년 (x 는 5년이라는 기간), 유효기간 (c 는 허가 a 의 유효기간)
-    act := fun w a => (∃ c : Entity, ((«5년» w c) ∧ («유효기간» w a c))) }
+    act := fun w a => (∃ c : Entity, ((Quantity.denotes w c (.period { years := 5 })) ∧ («유효기간» w a c))) }
 
 --| 원양산업발전법 · L010511.A10.P1 · 규범 N1 (obligation)
 --| 단서: 정지기간 중이거나 조사 중인 자는 기간 만료·조사완료 시까지 폐업신고 불가; 단서 조건은 exempt 로 처리하고 기간만료·조사완료는 별도 시점 조건으로 남김
@@ -1289,7 +1283,7 @@ def A12.N2 : NormB (Entity × Entity) :=
     --| 주체: 원양어업허가자 (x 는 제6조에 따른 원양어업허가를 받은 자)
     subject := fun w (x, i) => («원양어업허가자» w x)
     --| 조건: 휴업기간 (기간 i 는 사건 e 에서 정해진 휴업기간이다), 2년초과 (기간 i 가 2년을 초과한다)
-    cond := fun w (x, i) => ((«휴업기간» w i x) ∧ («2년초과» w i))
+    cond := fun w (x, i) => ((«휴업기간» w i x) ∧ (Quantity.denotes w i (.bound .gt (.period { years := 2 }))))
     --| 행위: 계속휴업 (사건 e 는 x 의 1년 이상 계속된 휴업이다)
     act := fun w (x, i) => (∃ e : Entity, ((«계속휴업» w e x) ∧ Sym.«행위자» w e x)) }
 
@@ -1599,7 +1593,7 @@ def A15_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관 (행정기관))
     subject := fun w (x, s) => («해양수산부장관» w x)
     --| 조건: 선박 (x 는 선박 (상법상: 상행위나 그 밖의 영리를 목적으로 항해에 사용하는 선박)), 원양어업허가취소 (선박 x 는 제11조에 따라 원양어업허가가 취소된 선박이다), 반복정지처분 (선박 x 는 기간 i 동안 불법ㆍ비보고ㆍ비규제 어업 행위로 2회 이상 정지처분을 받은 선박이다), 매각국적전환 (선박 x 는 행정처분 기간 중이거나 조사 진행 중인 선박을 제3자에게 매각하거나 제3국으로 국적을 전환한 선박이다), 제12조의2위반 (선박 x 는 대한민국 국민이 제12조의2제1항을 위반한 선박이다)
-    cond := fun w (x, s) => (∃ i : Entity, ((«선박» w s) ∧ ((«원양어업허가취소» w s) ∨ («반복정지처분» w s i) ∨ («매각국적전환» w s) ∨ («제12조의2위반» w s))))
+    cond := fun w (x, s) => (∃ i : Entity, ((«선박» w s) ∧ ((«원양어업허가취소» w s) ∨ («반복정지처분» w s i) ∨ («매각국적전환» w s) ∨ («□위반» (.ref "L010511.A12_2") w s))))
     --| 행위: 고위험군선박 (x 는 불법ㆍ비보고ㆍ비규제 어업을 근절하기 위해 고위험군 선박으로 분류된 선박이다), 특별관리 (사건 e 는 선박 y 에 대한 특별관리이다)
     act := fun w (x, s) => (∃ e : Entity, ((«고위험군선박» w s) ∧ («특별관리» w e s) ∧ Sym.«행위자» w e x)) }
 
@@ -2269,7 +2263,7 @@ def A35.N1 : NormB (Entity × Entity) :=
     --| 주체: 범인 (x 는 범죄 y 의 범인)
     subject := fun w (x, i) => (∃ b : Entity, ((«범인/1» w b) ∧ («범인행위자» w b x)))
     --| 조건: 제33조범죄 (x 는 제33조 각 호에 해당하는 범죄의 행위), 소유 (x 가 i 를 소유한다), 소지 (x 가 i 를 소지한다), 몰수대상 (x 는 어획물·제품·어구·폭발물·인체급성·만성유해성물질·생태유해성물질 중 하나)
-    cond := fun w (x, i) => ((«제33조범죄» w x) ∧ ((«소유» w x i) ∨ («소지» w x i)) ∧ («몰수대상» w i))
+    cond := fun w (x, i) => ((«□범죄» (.ref "L010511.A33") w x) ∧ ((«소유» w x i) ∨ («소지» w x i)) ∧ («몰수대상» w i))
     --| 행위: 몰수 (x 는 몰수 (부가형))
     act := fun w (x, i) => («몰수» w i) }
 
@@ -2281,7 +2275,7 @@ def A35.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => (∃ b : Entity, ((«행정청» w b) ∧ Sym.«행위자» w b x))
     --| 조건: 범인 (x 는 범죄 y 의 범인), 제33조범죄 (x 는 제33조 각 호에 해당하는 범죄의 행위), 소유 (x 가 i 를 소유한다), 소지 (x 가 i 를 소지한다), 몰수가능 (x 를 몰수할 수 있다)
-    cond := fun w (x, i) => (∃ b : Entity, ((«범인/1» w b) ∧ («범인행위자» w b x) ∧ («제33조범죄» w x) ∧ ((«소유» w x i) ∨ («소지» w x i)) ∧ ¬ («몰수가능» w i)))
+    cond := fun w (x, i) => (∃ b : Entity, ((«범인/1» w b) ∧ («범인행위자» w b x) ∧ («□범죄» (.ref "L010511.A33") w x) ∧ ((«소유» w x i) ∨ («소지» w x i)) ∧ ¬ («몰수가능» w i)))
     --| 행위: 가액 (c 는 물건 i 의 가액), 추징 (x 는 몰수할 수 없을 때의 추징)
     act := fun w (x, i) => (∃ c : Entity, ((«가액» w c i) ∧ («추징» w c))) }
 

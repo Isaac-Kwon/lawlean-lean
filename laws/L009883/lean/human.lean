@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009883
 open Lawlean Lawlean.Sym
 
-opaque «14일이내» : World → Entity → Prop
 opaque «가입자가받음» : World → Entity → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
 opaque «거부/1» : World → Entity → Prop
@@ -88,10 +87,6 @@ opaque «적립금운용위원회구성/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Prop
 opaque «전달/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제1항요건» : World → Entity → Prop
-opaque «제23조의5제1항제3호부터제5호까지및제23조의15제1항» : World → Entity → Prop
-opaque «제23조의5제1항제3호부터제6호까지» : World → Entity → Prop
-opaque «제24조제2항제2호» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공가능/3» : World → Entity → Entity → Entity → Prop
 opaque «제도변경/1» : World → Entity → Prop
@@ -122,6 +117,24 @@ opaque «행사/1» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 opaque «환수/3» : World → Entity → Entity → Entity → Prop
 opaque «환수금» : World → Entity → Prop
+
+opaque «□기간» : Quantity.Value → World → Entity → Prop
+opaque «□부터□까지» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□부터□까지및□» : Quantity.Value → Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□설정자» : Quantity.Value → World → Entity → Prop
+opaque «□요건» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□이후퇴직» : Quantity.Value → World → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Entity → Entity → Prop
+opaque «계속근로□» : Quantity.Value → World → Entity → Prop
+opaque «계속근로□당□분» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «부담금수준□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사업연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «상시□근로자사용» : Quantity.Value → World → Entity → Prop
+opaque «성립후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «연간임금□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «준용대상□» : Quantity.Value → World → Entity → Prop
+opaque «최종□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -176,8 +189,6 @@ opaque «퇴직하는» : World → Entity → Entity → Prop
 opaque «제도설정» : World → Entity → Entity → Prop
 
 opaque «소정근로시간미만» : World → Entity → Prop
-
-opaque «계속근로1년미만» : World → Entity → Prop
 
 opaque «제도차등» : World → Entity → Entity → Prop
 
@@ -307,12 +318,6 @@ opaque «우선변제» : World → Entity → Entity → Prop
 
 opaque «담보우선조세» : World → Entity → Prop
 
-opaque «최종3년» : World → Entity → Prop
-
-opaque «계속근로1년당30일분» : World → Entity → Entity → Prop
-
-opaque «연간임금12분의1» : World → Entity → Entity → Prop
-
 opaque «미납부담금» : World → Entity → Prop
 
 opaque «지급의무» : World → Entity → Entity → Prop
@@ -365,8 +370,6 @@ opaque «퇴직연금운용관리» : World → Entity → Prop
 
 opaque «확인» : World → Entity → Entity → Entity → Prop
 
-opaque «사업연도종료후6개월이내» : World → Entity → Entity → Prop
-
 opaque «적립금부족» : World → Entity → Prop
 
 opaque «해소» : World → Entity → Entity → Prop
@@ -374,8 +377,6 @@ opaque «해소» : World → Entity → Entity → Prop
 opaque «상계가능초과» : World → Entity → Entity → Prop
 
 opaque «향후납입부담금» : World → Entity → Entity → Prop
-
-opaque «100분의150초과» : World → Entity → Prop
 
 opaque «반환가능» : World → Entity → Entity → Prop
 
@@ -386,8 +387,6 @@ opaque «연금수급요건» : World → Entity → Prop
 opaque «일시금수급요건» : World → Entity → Prop
 
 opaque «개인형계정이전» : World → Entity → Entity → Prop
-
-opaque «55세이후퇴직» : World → Entity → Prop
 
 opaque «가입자명의계정이전» : World → Entity → Entity → Prop
 
@@ -401,13 +400,9 @@ opaque «부족금액» : World → Entity → Entity → Prop
 
 opaque «적립금운용수익률알림» : World → Entity → Entity → Entity → Prop
 
-opaque «연1회이상» : World → Entity → Prop
-
 opaque «고용노동부령통지방식» : World → Entity → Prop
 def «고용노동부령통지방식».delegated : Delegated Unit :=
   { src := "L009883.A18", instrument := "고용노동부령", what := "통지 방식 및 절차" }
-
-opaque «상시300명이상근로자사용» : World → Entity → Prop
 
 opaque «적립금운용위원회» : World → Entity → Prop
 
@@ -442,10 +437,6 @@ opaque «고용노동부장관» : World → Entity → Prop
 opaque «규약기재사항» : World → Entity → Entity → Prop
 
 opaque «준용규정» : World → Entity → Entity → Prop
-
-opaque «제19조1항설정» : World → Entity → Prop
-
-opaque «부담금수준12분의1이상» : World → Entity → Entity → Prop
 
 opaque «현금납입» : World → Entity → Prop
 
@@ -524,8 +515,6 @@ opaque «표준규약» : World → Entity → Prop
 opaque «표준계약서» : World → Entity → Prop
 
 opaque «사항» : World → Entity → Prop
-
-opaque «제19조제1항사항» : World → Entity → Prop
 
 opaque «대통령령사항» : World → Entity → Prop
 def «대통령령사항».delegated : Delegated Unit :=
@@ -665,8 +654,6 @@ opaque «설정가능» : World → Entity → Prop
 
 opaque «계정구분관리» : World → Entity → Entity → Prop
 
-opaque «제24조제3항준용» : World → Entity → Entity → Entity → Prop
-
 opaque «기금제도가입자부담금계정설정» : World → Entity → Entity → Prop
 
 opaque «급여전액지급» : World → Entity → Entity → Prop
@@ -696,10 +683,6 @@ def «지급필요사항».delegated : Delegated Unit :=
   { src := "L009883.A23_12.P3", instrument := "대통령령", what := "급여의 지급 등에 필요한 사항" }
 
 opaque «중소기업퇴직연금기금제도적립금중도인출» : World → Entity → Prop
-
-opaque «준용대상제22조» : World → Entity → Prop
-
-opaque «준용대상제24조제5항» : World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -751,8 +734,6 @@ opaque «관계기관장» : World → Entity → Prop
 
 opaque «교육실시» : World → Entity → Entity → Prop
 
-opaque «매년1회이상» : World → Entity → Prop
-
 opaque «운영상황» : World → Entity → Entity → Prop
 def «운영상황».delegated : Delegated Unit :=
   { src := "L009883.A23_15.P1", instrument := "대통령령", what := "중소기업퇴직연금기금제도 운영 상황 등 교육 대상 사항" }
@@ -778,8 +759,6 @@ opaque «퇴직급여일시금수령» : World → Entity → Prop
 opaque «추가설정자» : World → Entity → Prop
 
 opaque «노후소득확보필요자» : World → Entity → Prop
-
-opaque «제2항설정자» : World → Entity → Prop
 
 opaque «부담금» : World → Entity → Entity → Prop
 
@@ -1139,13 +1118,9 @@ opaque «책무» : World → Entity → Entity → Prop
 
 opaque «위반» : World → Entity → Entity → Prop
 
-opaque «처벌벌금500만원» : World → Entity → Prop
-
 opaque «동의위반» : World → Entity → Entity → Prop
 
 opaque «지원금부정수령» : World → Entity → Prop
-
-opaque «제31조7항위반» : World → Entity → Prop
 
 opaque «퇴직급여감소고지위반» : World → Entity → Entity → Prop
 
@@ -1210,11 +1185,11 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 주체: 사용자 (x 는 고용 y 의 사용자)
     subject := fun w (x, c) => («사용자/1» w x)
     --| 조건: 퇴직하는 (근로자 y 가 퇴직하는 상태), 근로자 (x 는 근로기준법상 근로자 (직업의 종류와 관계없이 임금을 목적으로 사업이나 사업장에 근로를 제공하는 사람)), 계속근로1년미만 (x 는 계속근로기간이 1년 미만인 근로자), 소정근로시간미만 (x 는 4주간 평균 1주 소정근로시간이 15시간 미만인 근로자)
-    cond := fun w (x, c) => (∃ y : Entity, ((«퇴직하는» w y y) ∧ («근로자» w y) ∧ ¬ («계속근로1년미만» w y) ∧ ¬ («소정근로시간미만» w y)))
+    cond := fun w (x, c) => (∃ y : Entity, ((«퇴직하는» w y y) ∧ («근로자» w y) ∧ ¬ («계속근로□» (.bound .lt (.period { years := 1 })) w y) ∧ ¬ («소정근로시간미만» w y)))
     --| 행위: 제도설정 (사용자 x 가 퇴직급여제도 c 를 설정하는 행위의 사건 e), 퇴직급여제도 (x 는 퇴직급여제도)
     act := fun w (x, c) => (∃ e : Entity, ((«제도설정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («퇴직급여제도» w c)))
     --| 면제: 계속근로1년미만 (x 는 계속근로기간이 1년 미만인 근로자), 소정근로시간미만 (x 는 4주간 평균 1주 소정근로시간이 15시간 미만인 근로자)
-    exempt := fun w (x, c) => (∃ y : Entity, ((«계속근로1년미만» w y) ∨ («소정근로시간미만» w y))) }
+    exempt := fun w (x, c) => (∃ y : Entity, ((«계속근로□» (.bound .lt (.period { years := 1 })) w y) ∨ («소정근로시간미만» w y))) }
 
 --| 근로자퇴직급여 보장법 · L009883.A4.P2 · 규범 N2 (prohibition)
 --| 급여·부담금 산정방법 적용 차등
@@ -1266,7 +1241,7 @@ def A5.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사업 (근로자를 사용하는 사업 또는 사업장 x), 새로성립 (c 는 사업 a 가 새로 성립된 사건 (합병·분할 제외, 개정법 시행일 이후))
     cond := fun w (x, a, c, e) => ((«사업» w a) ∧ («새로성립» w c a) ∧ Sym.«행위자» w c x)
     --| 행위: 근로자대표의견 (e 는 근로자대표의 의견을 듣는 사건, c 는 그 대상 사업), 성립후1년이내 (사건 a 로부터 e 까지 1년 이내), 설정 (x 가 퇴직금제도를 설정하는 행위), 확정급여형퇴직연금제도 (x 는 근로자가 받을 급여의 수준이 사전에 결정되어 있는 퇴직연금제도), 확정기여형퇴직연금제도 (x 는 급여의 지급을 위하여 사용자가 부담하여야 할 부담금의 수준이 사전에 결정되어 있는 퇴직연금제도)
-    act := fun w (x, a, c, e) => (∃ e d : Entity, ((«근로자대표의견» w e a) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (Sym.timely "사업의 성립 후 1년 이내에" "L009883.A5" w c d) ∧ («설정» w d x) ∧ ((«확정급여형퇴직연금제도» w d) ∨ («확정기여형퇴직연금제도» w d)))) }
+    act := fun w (x, a, c, e) => (∃ e d : Entity, ((«근로자대표의견» w e a) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ («성립후□» (.bound .le (.period { years := 1 })) w c d) ∧ («설정» w d x) ∧ ((«확정급여형퇴직연금제도» w d) ∨ («확정기여형퇴직연금제도» w d)))) }
 
 --| 근로자퇴직급여 보장법 · L009883.A6.P2 · 규범 N2 (obligation)
 --| 설정 대상은 퇴직연금제도로 보나 규약 정하기가 선행
@@ -1356,7 +1331,7 @@ def A10.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w r => True
     --| 행위: 시효소멸 (x 가 시효로 인하여 소멸한다), 행사 (x 가 권리 y 를 행사한다 (청구·주장 등)), 3년기간 (사건 e 가 발생한 때로부터 3년이 경과하였다 (기한))
-    act := fun w r => ((«시효소멸» w r) ↔ (¬ («행사/1» w r) ∧ (OT.evaluative "3년간" "L009883.A10" w r))) }
+    act := fun w r => ((«시효소멸» w r) ↔ (¬ («행사/1» w r) ∧ («□기간» (.period { years := 3 }) w r))) }
 
 --| 근로자퇴직급여 보장법 · L009883.A12.P1 · 규범 N1 (obligation)
 --| 담보채권을 제외하고 조세·공과금·다른 채권에 우선 변제; 단서는 질권·저당권에 우선하는 조세에 대한 예외
@@ -1380,7 +1355,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사용자 (x 는 고용 y 의 사용자)
     subject := fun w (x, i, k) => («사용자/1» w x)
     --| 조건: 퇴직급여등 (x 는 제12조제1항의 퇴직급여등 (퇴직금·확정급여형 급여·미납 부담금 및 지연이자)), 최종3년 (x 는 최종 3년간의 퇴직급여등), 지급의무 (사용자 x 는 y 를 지급할 의무가 있음)
-    cond := fun w (x, i, k) => ((«퇴직급여등» w i) ∧ («최종3년» w i) ∧ («지급의무» w x i) ∧ («퇴직급여등» w k) ∧ Sym.«대상» w k x)
+    cond := fun w (x, i, k) => ((«퇴직급여등» w i) ∧ («최종□» (.period { years := 3 }) w i) ∧ («지급의무» w x i) ∧ («퇴직급여등» w k) ∧ Sym.«대상» w k x)
     --| 행위: 사용자총재산 (x 는 사용자의 총재산), 우선변제 (x 가 y 에 우선하여 변제됨)
     act := fun w (x, i, k) => (∀ y : Entity, ((«사용자총재산» w y) → (∃ e : Entity, ((«우선변제/1» w e) ∧ Sym.«대상» w e i ∧ Sym.«상대방» w e y)))) }
 
@@ -1394,7 +1369,7 @@ def A12.N3 : NormB (Entity × Entity) :=
     --| 조건: 퇴직금 (x 는 퇴직금), 계속근로기간 (x 는 근로자의 계속근로기간)
     cond := fun w (x, i) => ((«퇴직금» w i) ∧ («계속근로기간» w i))
     --| 행위: 계속근로1년당30일분 (금액 y 는 계속근로기간 1년에 대하여 30일분의 평균임금으로 계산한 금액)
-    act := fun w (x, i) => (∃ y : Entity, («계속근로1년당30일분» w y i)) }
+    act := fun w (x, i) => (∃ y : Entity, («계속근로□당□분» (.period { years := 1 }) (.period { days := 30 }) w y i)) }
 
 --| 근로자퇴직급여 보장법 · L009883.A12.P4 · 규범 N4 (constitutive)
 --| 계산 방식 규정 (선언적)
@@ -1406,7 +1381,7 @@ def A12.N4 : NormB (Entity × Entity) :=
     --| 조건: 미납부담금 (x 는 미납입 부담금 (제20조제3항·제23조의7제1항·제25조제2항제4호 해당))
     cond := fun w (x, i) => («미납부담금» w i)
     --| 행위: 연간임금12분의1 (금액 y 는 가입자의 연간 임금총액의 12분의 1에 해당하는 금액)
-    act := fun w (x, i) => (∃ y : Entity, («연간임금12분의1» w y i)) }
+    act := fun w (x, i) => (∃ y : Entity, («연간임금□» (.ratio (mkRat 1 12)) w y i)) }
 
 --| 근로자퇴직급여 보장법 · L009883.A13 · 규범 N1 (obligation)
 --| 제4조제3항·제5조 참조 및 근로자대표 동의 의무는 규칙 분해에 따라 조건으로 축약, 각 호 사항 열거는 규약기재사항 술어로 묶음
@@ -1489,7 +1464,7 @@ def A16.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 퇴직연금운용관리 (x 는 퇴직연금사업자로서 운용관리업무를 수행하는 자)
     subject := fun w (x, i, k, a) => («퇴직연금운용관리» w x)
     --| 조건: 사업연도종료후6개월이내 (사건 a 가 사업연도 k 종료 후 6개월 이내에 있음)
-    cond := fun w (x, i, k, a) => ((«사업연도종료후6개월이내» w a k) ∧ Sym.«행위자» w a x)
+    cond := fun w (x, i, k, a) => ((«사업연도종료후□» (.bound .le (.period { months := 6 })) w a k) ∧ Sym.«행위자» w a x)
     --| 행위: 확인 (사업연도 k 종료 후 적립금이 최소적립금을 넘는지 확인)
     act := fun w (x, i, k, a) => (∃ e c : Entity, ((«확인/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c)) }
 
@@ -1522,7 +1497,7 @@ def A16.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 퇴직연금운용관리 (x 는 퇴직연금사업자로서 운용관리업무를 수행하는 자)
     subject := fun w (x, k, y) => («퇴직연금운용관리» w x)
     --| 조건: 100분의150초과 (적립금이 기준책임준비금의 100분의 150을 초과), 사용자 (x 는 고용 y 의 사용자)
-    cond := fun w (x, k, y) => ((«100분의150초과» w k) ∧ Sym.«상대방» w k y ∧ («사용자/1» w y))
+    cond := fun w (x, k, y) => ((Quantity.denotes w k (.bound .gt (.ratio (mkRat 150 100)))) ∧ Sym.«상대방» w k y ∧ («사용자/1» w y))
     --| 행위: 반환가능 (퇴직연금사업자가 초과분을 반환할 수 있음)
     act := fun w (x, k, y) => (∃ e c : Entity, ((«반환가능» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c)) }
 
@@ -1580,7 +1555,7 @@ def A17.N4 : NormB (Entity × Entity) :=
     --| 행위: 개인형계정이전 (사건 e 로 급여 c 를 가입자가 지정한 개인형퇴직연금제도 계정등으로 이전함)
     act := fun w (x, c) => (∃ f : Entity, ((«개인형계정이전» w f c) ∧ Sym.«행위자» w f x))
     --| 면제: 55세이후퇴직 (x 는 가입자가 55세 이후에 퇴직하여 급여를 받는 경우)
-    exempt := fun w (x, c) => («55세이후퇴직» w c) }
+    exempt := fun w (x, c) => («□이후퇴직» (.age 55) w c) }
 
 --| 근로자퇴직급여 보장법 · L009883.A17.P5 · 규범 N5 (declaration)
 def A17.N5 : NormB (Entity × Entity) :=
@@ -1601,7 +1576,7 @@ def A18.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 퇴직연금사업자 (x 는 퇴직연금제도의 운용관리업무 및 자산관리업무를 수행하기 위하여 제26조에 따라 등록한 자)
     subject := fun w (x, y, e) => («퇴직연금사업자» w x)
     --| 조건: 연1회이상 (사건 e 가 매년 1회 이상 이루어진다)
-    cond := fun w (x, y, e) => («연1회이상» w e)
+    cond := fun w (x, y, e) => (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 })))
     --| 행위: 적립금운용수익률알림 (사건 e 에서 행위자 x 가 상대방 y 에게 적립금액 및 운용수익률 등을 알린다), 고용노동부령통지방식
     act := fun w (x, y, e) => (∃ e c : Entity, ((«적립금운용수익률알림/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («고용노동부령통지방식» w e))) }
 
@@ -1611,7 +1586,7 @@ def A18_2.N1 : NormB (Entity) :=
   { src := "L009883.A18_2.P1"
     kind := .obligation
     --| 주체: 사용자 (x 는 고용 y 의 사용자), 상시300명이상근로자사용 (x 는 상시 300명 이상의 근로자를 사용하는 사업의 사용자이다)
-    subject := fun w x => ((«사용자/1» w x) ∧ («상시300명이상근로자사용» w x))
+    subject := fun w x => ((«사용자/1» w x) ∧ («상시□근로자사용» (.bound .ge (.count 300 "명")) w x))
     --| 조건: -
     cond := fun w x => True
     --| 행위: 적립금운용위원회구성 (사건 e 는 사용자 x 가 적립금운용위원회를 구성하는 행위이다), 적립금운용위원회 (x 는 적립금운용위원회이다)
@@ -1661,7 +1636,7 @@ def A20.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 확정기여형퇴직연금제도설정 (x 는 확정기여형퇴직연금제도를 설정하려는 자)
     subject := fun w (x, i, y, c, k) => («확정기여형퇴직연금제도설정» w x)
     --| 조건: 가입자 (x 는 퇴직연금제도 또는 중소기업퇴직연금기금제도에 가입한 사람), 부담금수준12분의1이상 (금액 c 는 가입자 y 의 연간 임금총액의 12분의 1 이상인 부담금)
-    cond := fun w (x, i, y, c, k) => ((«가입자» w y) ∧ («부담금수준12분의1이상» w c y))
+    cond := fun w (x, i, y, c, k) => ((«가입자» w y) ∧ («부담금수준□» (.bound .ge (.ratio (mkRat 1 12))) w c y))
     --| 행위: 부담금납입 (x 가 사건 e 로 부담금 c 를 계정에 납입한다), 현금납입 (e 는 현금으로 한 납입), 계정 (x 는 가입자 y 의 기금제도사용자부담금계정)
     act := fun w (x, i, y, c, k) => (∃ e : Entity, ((«부담금납입/4» w e x c k) ∧ («현금납입» w e) ∧ («계정» w k y))) }
 
@@ -2078,7 +2053,7 @@ def A23_6.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공단 (x 는 공단 (L009883.A7.P2))
     subject := fun w (x, i, e) => («공단» w x)
     --| 조건: -
-    cond := fun w (x, i, e) => ((«업무» w i) ∧ («수행» w i) ∧ (∃ auto10 : Entity, ((«제23조의5제1항제3호부터제5호까지및제23조의15제1항» w auto10) ∧ («해당» w i auto10))))
+    cond := fun w (x, i, e) => ((«업무» w i) ∧ («수행» w i) ∧ (∃ auto10 : Entity, ((«□부터□까지및□» (.ref "L009883.A23_5.P1.I3") (.ref "L009883.A23_5.P1.I5") (.ref "L009883.A23_15.P1") w auto10) ∧ («해당» w i auto10))))
     --| 행위: 수수료 (x 는 업무수행에 따른 수수료), 사용자 (x 는 고용 y 의 사용자), 가입자 (x 는 퇴직연금제도 또는 중소기업퇴직연금기금제도에 가입한 사람)
     act := fun w (x, i, e) => (∃ e : Entity, ((«부과» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto11 : Entity, ((«수수료» w auto11) ∧ Sym.«대상» w e auto11)) ∧ (∃ auto12 : Entity, ((«사용자/1» w auto12) ∧ Sym.«상대방» w e auto12)) ∧ (∃ auto13 : Entity, ((«가입자» w auto13) ∧ Sym.«상대방» w e auto13)))) }
 
@@ -2090,7 +2065,7 @@ def A23_6.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공단 (x 는 공단 (L009883.A7.P2))
     subject := fun w (x, i, y, e) => («공단» w x)
     --| 조건: 대통령령위임업무, 대통령령위임요건
-    cond := fun w (x, i, y, e) => ((«업무» w i) ∧ (∃ auto14 : Entity, ((«제23조의5제1항제3호부터제6호까지» w auto14) ∧ («해당» w i auto14))) ∧ («대통령령위임업무» w x i) ∧ («자» w y) ∧ («대통령령위임요건» w y))
+    cond := fun w (x, i, y, e) => ((«업무» w i) ∧ (∃ auto14 : Entity, ((«□부터□까지» (.ref "L009883.A23_5.P1.I3") (.ref "L009883.A23_5.P1.I6") w auto14) ∧ («해당» w i auto14))) ∧ («대통령령위임업무» w x i) ∧ («자» w y) ∧ («대통령령위임요건» w y))
     --| 행위: 처리위임 (e 는 공단 x 가 자 y 에게 업무를 처리하게 하는 행위)
     act := fun w (x, i, y, e) => (∃ e : Entity, ((«처리위임» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i)) }
 
@@ -2128,7 +2103,7 @@ def A23_7.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사유발생 (주택구입 등 대통령령으로 정하는 사유가 발생한 상태), 퇴직등사유, 미납 (기일 c 까지 부담금 b 를 납입하지 아니함)
     cond := fun w (x, y, b, c) => (∃ e : Entity, ((Sym.evaluative2 "대통령령으로 정하는 사유" "L009883.A22" w e y) ∧ («퇴직등사유» w e) ∧ («미납» w x b)))
     --| 행위: 부담금납입 (x 가 사건 e 로 부담금 c 를 계정에 납입한다), 지연이자 (부담금 b 의 지연 일수에 대하여 발생하는 이자 c)
-    act := fun w (x, y, b, c) => (∃ e : Entity, ((«부담금납입» w e b) ∧ («지연이자» w c b) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («14일이내» w e)))
+    act := fun w (x, y, b, c) => (∃ e : Entity, ((«부담금납입» w e b) ∧ («지연이자» w c b) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Quantity.denotes w e (.bound .le (.period { days := 14 })))))
     --| 대체 이행: 합의 (사건 e 가 당사자 간 합의), 특별한사정 (불확정 개념), 납입기일 (기일 c 는 부담금 b 의 정하여진 납입 기일)
     alt := fun w (x, y, b, c) => (∃ d : Entity, ((«합의» w d x) ∧ (OT.evaluative "특별한 사정" "L009883.A9.P1" w d) ∧ («납입기일» w d b))) }
 
@@ -2166,7 +2141,7 @@ def A23_8.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기금제도가입자부담금계정 (x 는 기금제도가입자부담금계정), 부담금납입 (x 가 사건 e 로 부담금 c 를 계정에 납입한다)
     cond := fun w (x, c, p) => ((«기금제도가입자부담금계정» w c) ∧ Sym.«대상» w c x ∧ («부담금납입/3» w x c p))
     --| 행위: 제24조제3항준용 (x 의 계정 c 에 대한 부담금 p 납입에 제24조제3항이 준용됨 (개인형퇴직연금제도→기금제도가입자부담금계정 치환))
-    act := fun w (x, c, p) => («제24조제3항준용» w x c p) }
+    act := fun w (x, c, p) => («□준용» (.ref "L009883.A24.P3") w x c p) }
 
 --| 근로자퇴직급여 보장법 · L009883.A23_9 · 규범 N1 (declaration)
 --| 제14조 준용은 mutatis 규칙 판정 대상; 단서 기간 규정은 계정 설정일부터 급여 전액 지급일까지로 가입기간을 정하는 것으로 exempt 에 기간 한정을 둠
@@ -2241,7 +2216,7 @@ def A23_13.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용대상제22조 (x 는 제22조 (적립금의 중도인출, 확정기여형) 가 준용되는 대상)
-    act := fun w x => («준용대상제22조» w x) }
+    act := fun w x => («준용대상□» (.ref "L009883.A22") w x) }
 
 --| 근로자퇴직급여 보장법 · L009883.A23_13.I2 · 규범 N3 (permission)
 --| 준용: 개인형퇴직연금제도 → 중소기업퇴직연금기금제도로 읽음 (치환)
@@ -2253,7 +2228,7 @@ def A23_13.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용대상제24조제5항 (x 는 제24조제5항 (개인형 급여 수급요건 및 중도인출) 이 준용되는 대상)
-    act := fun w x => («준용대상제24조제5항» w x) }
+    act := fun w x => («준용대상□» (.ref "L009883.A24.P5") w x) }
 
 --| 근로자퇴직급여 보장법 · L009883.A23_14.P1 · 규범 N1 (declaration)
 --| 목적 선언
@@ -2345,7 +2320,7 @@ def A23_15.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 가입자 (x 는 퇴직연금제도 또는 중소기업퇴직연금기금제도에 가입한 사람), 운영상황
     cond := fun w (x, j, i) => ((«가입자» w j) ∧ («운영상황» w i j))
     --| 행위: 교육실시 (사건 e 로 가입자 y 에게 사항 i 에 대한 교육을 실시함), 매년1회이상 (사건 e 가 매년 1회 이상 이루어짐)
-    act := fun w (x, j, i) => (∃ e : Entity, ((«교육실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e j ∧ Sym.«내용» w e i ∧ («매년1회이상» w e))) }
+    act := fun w (x, j, i) => (∃ e : Entity, ((«교육실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e j ∧ Sym.«내용» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 근로자퇴직급여 보장법 · L009883.A23_15.P2 · 규범 N2 (obligation)
 def A23_15.N2 : NormB (Entity × Entity) :=
@@ -2398,7 +2373,7 @@ def A24.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L009883.A24.P3"
     kind := .declaration
     --| 주체: 제2항설정자 (x 는 제2항에 따라 개인형퇴직연금제도를 설정한 사람)
-    subject := fun w (x, i, c) => («제2항설정자» w x)
+    subject := fun w (x, i, c) => («□설정자» (.ref "L009883.A24.P2") w x)
     --| 조건: 개인형퇴직연금제도 (x 는 가입자의 선택에 따라 가입자가 납입한 일시금이나 사용자 또는 가입자가 납입한 부담금을 적립ㆍ운용하기 위하여 설정한 퇴직연금제도로서 급여나 부담금의 수준이 확정되지 아니한 퇴직연금제도), 설정 (x 가 퇴직금제도를 설정하는 행위)
     cond := fun w (x, i, c) => ((«개인형퇴직연금제도» w i) ∧ («설정» w x i))
     --| 행위: 부담금 (c 는 개인형퇴직연금제도의 부담금 (x 가 자기 부담으로 납입))
@@ -2571,7 +2546,7 @@ def A31.N1 : NormB (Entity × Entity) :=
     --| 주체: 퇴직연금사업자 (x 는 퇴직연금제도의 운용관리업무 및 자산관리업무를 수행하기 위하여 제26조에 따라 등록한 자)
     subject := fun w (x, y) => («퇴직연금사업자» w x)
     --| 조건: 모집인 (y 는 퇴직연금제도 모집인으로 등록된 자), 모집요건 (자 x 가 요건 k 를 갖춘 상태 (제1항 각 호)), 모집업무 (c 는 퇴직연금제도 모집업무)
-    cond := fun w (x, y) => (∃ z : Entity, ((«모집인» w y) ∧ (∃ auto15 : Entity, ((«제1항요건» w auto15) ∧ («모집요건» w y auto15))) ∧ («모집업무» w z)))
+    cond := fun w (x, y) => (∃ z : Entity, ((«모집인» w y) ∧ (∃ auto15 : Entity, ((«□요건» (.ref "L009883.A31.P1") w auto15) ∧ («모집요건» w y auto15))) ∧ («모집업무» w z)))
     --| 행위: 모집업무위탁가능 (x 가 사업 y 의 모집업무를 위탁할 수 있다), 대통령령업무
     act := fun w (x, y) => (∃ z : Entity, ((«모집업무위탁가능» w x y) ∧ («대통령령업무» w z))) }
 
@@ -3073,17 +3048,19 @@ def A46.I1_2 : SanctionB :=
     --| 부과 요건: 지원금부정수령 (x 가 거짓이나 부정한 방법으로 지원금을 받음)
     trigger := fun w x => («지원금부정수령» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 근로자퇴직급여 보장법 · L009883.A46.I2 · 벌금 (필수, 법원)
 def A46.I2 : SanctionB :=
   { src := "L009883.A46.I2", sort := "벌금", imposer := "법원", mandatory := true
     --| 주체: 제31조7항위반 (x 가 제31조제7항을 위반함)
-    subject := fun w x => («제31조7항위반» w x)
+    subject := fun w x => («□위반» (.ref "L009883.A31.P7") w x)
     --| 부과 요건: 제31조7항위반 (x 가 제31조제7항을 위반함)
-    trigger := fun w x => («제31조7항위반» w x)
+    trigger := fun w x => («□위반» (.ref "L009883.A31.P7") w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 근로자퇴직급여 보장법 · L009883.A46.I3 · 벌금 (필수, 법원)
 def A46.I3 : SanctionB :=
@@ -3093,7 +3070,8 @@ def A46.I3 : SanctionB :=
     --| 부과 요건: 퇴직급여감소고지위반 (사용자 x 가 근로자 y 에게 퇴직급여 감소 가능성을 알리지 아니하거나 예방 조치를 하지 아니함)
     trigger := fun w x => (∃ y : Entity, («퇴직급여감소고지위반» w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 근로자퇴직급여 보장법 · L009883 · 간주 «퇴직금제도를 설정한 것»
 def A11 : Deeming :=
@@ -3127,7 +3105,7 @@ def A20.P7 : Deeming :=
 def A23_8.P1 : Deeming :=
   { src := "L009883"
     --| 간주 대상: 추가설정자 (x 는 확정급여형·확정기여형·중소기업퇴직연금기금제도의 가입자로서 자기 부담으로 개인형퇴직연금제도를 추가로 설정하려는 사람)
-    who := fun w x => (∃ z : Entity, ((«추가설정자» w z) ∧ («제24조제2항제2호» w z)))
+    who := fun w x => (∃ z : Entity, ((«추가설정자» w z) ∧ (Quantity.denotes w z (.ref "L009883.A24.P2.I2"))))
     scopeUids := ["L009883.A24.P2.I2"] }
 
 --| 근로자퇴직급여 보장법 · L009883.A24.P4 · 간주 «개인형퇴직연금제도»

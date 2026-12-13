@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011155
 open Lawlean Lawlean.Sym
 
-opaque «5년마다» : World → Entity → Prop
 opaque «곤충산업육성지원» : World → Entity → Prop
 opaque «관련보관배송포장» : World → Entity → Entity → Prop
 opaque «도매소매» : World → Entity → Entity → Prop
@@ -35,6 +34,8 @@ opaque «판매목적사육» : World → Entity → Entity → Prop
 opaque «평가/1» : World → Entity → Prop
 opaque «평가결과» : World → Entity → Prop
 opaque «하는» : World → Entity → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -436,7 +437,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, k) => («농림축산식품부장관» w x)
     --| 조건: -
-    cond := fun w (x, k) => ((«5년마다» w x) ∧ («곤충산업육성지원» w k))
+    cond := fun w (x, k) => ((«□마다» (.period { years := 5 }) w x) ∧ («곤충산업육성지원» w k))
     --| 행위: 수립 (e 는 개체 y 의 수립 행위), 종합계획 (x 는 곤충산업의 육성 및 지원에 관한 종합계획)
     act := fun w (x, k) => (∃ e p : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («종합계획» w p))) }
 

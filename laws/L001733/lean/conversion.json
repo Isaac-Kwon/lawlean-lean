@@ -1,36 +1,68 @@
 {
  "entries": [
   {
-   "ident": "T1gaewolinae",
-   "term": "<<1개월이내>>"
-  },
-  {
-   "ident": "T1nyeoninae",
-   "term": "<<1년이내>>"
-  },
-  {
-   "ident": "T1peosenteumimansoyu",
-   "term": "<<1퍼센트미만소유>>"
-  },
-  {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
-  },
-  {
-   "ident": "T60ilinae",
-   "term": "<<60일이내>>"
-  },
-  {
    "ident": "T6gaewol",
    "term": "<<6개월>>"
   },
   {
-   "ident": "T6jo1hangdanseo",
-   "term": "<<6조1항단서>>"
+   "ident": "QGakhodaesang",
+   "term": "<<□각호대상>>"
   },
   {
-   "ident": "T90il",
-   "term": "<<90일>>"
+   "ident": "QGwajinggeum",
+   "term": "<<□과징금>>"
+  },
+  {
+   "ident": "QGigantongsinsaeopja",
+   "term": "<<□기간통신사업자>>"
+  },
+  {
+   "ident": "QTtoneunQHaedangja",
+   "term": "<<□또는□해당자>>"
+  },
+  {
+   "ident": "QBeomjoe",
+   "term": "<<□범죄>>"
+  },
+  {
+   "ident": "QSasilhwakinjaryo",
+   "term": "<<□사실확인자료>>"
+  },
+  {
+   "ident": "QSoyu",
+   "term": "<<□소유>>"
+  },
+  {
+   "ident": "QEttaraingabateuryeoneunja",
+   "term": "<<□에따라인가받으려는자>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QWibanhaengwi",
+   "term": "<<□위반행위>>"
+  },
+  {
+   "ident": "QJochi",
+   "term": "<<□조치>>"
+  },
+  {
+   "ident": "QJochi12",
+   "term": "<<□조치/1.2>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHyeopjeong",
+   "term": "<<□협정>>"
+  },
+  {
+   "ident": "QHudanhaedangja",
+   "term": "<<□후단해당자>>"
   },
   {
    "ident": "Gasangeum",
@@ -589,8 +621,8 @@
    "term": "<<과태료부과대상>>"
   },
   {
-   "ident": "Gwataeryocheobunhoetsu3hoeisang",
-   "term": "<<과태료처분횟수3회이상>>"
+   "ident": "GwataeryocheobunhoetsuQ",
+   "term": "<<과태료처분횟수□>>"
   },
   {
    "ident": "Gwahakgisuljeongbotongsinbujanggwan",
@@ -845,16 +877,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan1nyeoninae",
-   "term": "<<기간1년이내>>"
-  },
-  {
-   "ident": "Gigan1nyeonisang",
-   "term": "<<기간1년이상>>"
-  },
-  {
-   "ident": "Gigan6gaewolinae",
-   "term": "<<기간6개월이내>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigannae",
@@ -1329,8 +1353,8 @@
    "term": "<<매개>>"
   },
   {
-   "ident": "Maenyeon1wolmalkkaji",
-   "term": "<<매년1월말까지>>"
+   "ident": "MaenyeonQ",
+   "term": "<<매년□>>"
   },
   {
    "ident": "Maenyueoljakseong",
@@ -4681,8 +4705,8 @@
    "term": "<<정지기간>>"
   },
   {
-   "ident": "Jeongjigigan1nyeoninae",
-   "term": "<<정지기간1년이내>>"
+   "ident": "JeongjigiganQ",
+   "term": "<<정지기간□>>"
   },
   {
    "ident": "Jeongjimyeongryeong",
@@ -4697,52 +4721,12 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je1hangdanseo",
-   "term": "<<제1항단서>>"
-  },
-  {
-   "ident": "Je1hangettaraingabateuryeoneunja",
-   "term": "<<제1항에따라인가받으려는자>>"
-  },
-  {
-   "ident": "Je1hangje4hottoneunje5hohaedangja",
-   "term": "<<제1항제4호또는제5호해당자>>"
-  },
-  {
-   "ident": "Je1hangje4hohudanhaedangja",
-   "term": "<<제1항제4호후단해당자>>"
-  },
-  {
-   "ident": "Je22joui5wibanhaengwi",
-   "term": "<<제22조의5위반행위>>"
-  },
-  {
-   "ident": "Je22joje5hanghaedang",
-   "term": "<<제22조제5항해당>>"
-  },
-  {
-   "ident": "Je2hangjochi",
-   "term": "<<제2항조치>>"
-  },
-  {
-   "ident": "Je39jo3hang1ho",
-   "term": "<<제39조3항1호>>"
-  },
-  {
-   "ident": "Je39jo3hang2ho",
-   "term": "<<제39조3항2호>>"
-  },
-  {
    "ident": "Je39jo3hanghaedang",
    "term": "<<제39조3항해당>>"
   },
   {
    "ident": "Je39jogijun",
    "term": "<<제39조기준>>"
-  },
-  {
-   "ident": "Je39joje1hanghyeopjeong",
-   "term": "<<제39조제1항협정>>"
   },
   {
    "ident": "Je3ja",
@@ -4755,42 +4739,6 @@
   {
    "ident": "Je3jajegong3",
    "term": "<<제3자제공/3>>"
-  },
-  {
-   "ident": "Je3hanggigantongsinsaeopja",
-   "term": "<<제3항기간통신사업자>>"
-  },
-  {
-   "ident": "Je4joui2je4hanggakhodaesang",
-   "term": "<<제4조의2제4항각호대상>>"
-  },
-  {
-   "ident": "Je51joui3jochi",
-   "term": "<<제51조의3조치>>"
-  },
-  {
-   "ident": "Je52joui3gwajinggeum",
-   "term": "<<제52조의3과징금>>"
-  },
-  {
-   "ident": "Je83joui3je4hang",
-   "term": "<<제83조의3제4항>>"
-  },
-  {
-   "ident": "Je8josasilhwakinjaryo",
-   "term": "<<제8조사실확인자료>>"
-  },
-  {
-   "ident": "Je8jowiban",
-   "term": "<<제8조위반>>"
-  },
-  {
-   "ident": "Je94jobeomjoe",
-   "term": "<<제94조범죄>>"
-  },
-  {
-   "ident": "Je95joje7hobeomjoe",
-   "term": "<<제95조제7호범죄>>"
   },
   {
    "ident": "Jegong",

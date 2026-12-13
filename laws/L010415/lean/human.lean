@@ -26,13 +26,15 @@ opaque «의견청취/1» : World → Entity → Prop
 opaque «자금지원/1» : World → Entity → Prop
 opaque «전문인력양성/3» : World → Entity → Entity → Entity → Prop
 opaque «정기국회전» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «지정된» : World → Entity → Prop
 opaque «진흥» : World → Entity → Prop
 opaque «출자가능/1» : World → Entity → Prop
 opaque «편의제공/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□지원» : Quantity.Value → World → Entity → Prop
+opaque «□지정» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -45,8 +47,6 @@ opaque «산업» : World → Entity → Prop
 opaque «시설물» : World → Entity → Prop
 
 opaque «지정» : World → Entity → Entity → Prop
-
-opaque «제11조제1항지정» : World → Entity → Prop
 
 opaque «관련재화서비스» : World → Entity → Entity → Prop
 
@@ -268,8 +268,6 @@ opaque «장비인력비용» : World → Entity → Prop
 
 opaque «운용예산» : World → Entity → Entity → Prop
 
-opaque «제1항지원» : World → Entity → Prop
-
 opaque «법률» : World → Entity → Prop
 
 opaque «정부» : World → Entity → Prop
@@ -422,7 +420,7 @@ def «스포츠산업» : World → Entity → Prop :=
 
 --| 스포츠산업 진흥법 · L010415.A2.I3 · 정의 «스포츠산업진흥시설»
 def «스포츠산업진흥시설» : World → Entity → Prop :=
-  fun w x => ((«시설물» w x) ∧ (∃ d : Entity, ((«지정» w d x) ∧ («제11조제1항지정» w d))))
+  fun w x => ((«시설물» w x) ∧ (∃ d : Entity, ((«지정» w d x) ∧ («□지정» (.ref "L010415.A11.P1") w d))))
 
 --| 스포츠산업 진흥법 · L010415.A1 · 규범 N1 (declaration)
 --| 목적 선언 조항으로 수범자·행위 없음
@@ -893,7 +891,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, e, c) => («문화체육관광부장관» w x)
     --| 조건: 제1항지원 (x 는 제1항에 따른 품질 향상 지원), 장비인력비용 (x 는 장비, 인력, 비용 등 운용 비용 항목), 필요 (x 는 진흥을 위하여 필요한 것으로 인정되는 정도)
-    cond := fun w (x, e, c) => ((«제1항지원» w c) ∧ («장비인력비용» w c) ∧ (OT.evaluative "필요한" "L010415.A4.P1" w c))
+    cond := fun w (x, e, c) => ((«□지원» (.ref "L010415.A15.P1") w c) ∧ («장비인력비용» w c) ∧ (OT.evaluative "필요한" "L010415.A4.P1" w c))
     --| 행위: 운용예산 (사건 e 는 개체 c 의 운용에 필요한 예산 지원)
     act := fun w (x, e, c) => (∃ e : Entity, ((«운용예산» w e c) ∧ Sym.«행위자» w e x)) }
 
@@ -956,7 +954,7 @@ def A18_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, c, y, e) => («문화체육관광부장관» w x)
     --| 조건: 제정또는개정 (e 는 x 가 표준계약서 c 를 제정 또는 개정하는 행위), 표준계약서 (x 는 프로스포츠 관련 표준계약서)
-    cond := fun w (x, c, y, e) => ((«제정또는개정» w x c) ∧ («표준계약서» w c) ∧ («제1항» w c))
+    cond := fun w (x, c, y, e) => ((«제정또는개정» w x c) ∧ («표준계약서» w c) ∧ (Quantity.denotes w c (.ref "L010415.A18_2.P1")))
     --| 행위: 협의 (x 가 관계 행정기관의 장 y 와 협의한다), 공정거래위원회 (x 는 공정거래위원회)
     act := fun w (x, c, y, e) => (∃ e : Entity, ((«협의/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ z : Entity, ((«공정거래위원회» w z) ∧ Sym.«상대방» w e z)))) }
 
@@ -967,7 +965,7 @@ def A18_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, c, y, e) => («문화체육관광부장관» w x)
     --| 조건: 제정또는개정 (e 는 x 가 표준계약서 c 를 제정 또는 개정하는 행위), 표준계약서 (x 는 프로스포츠 관련 표준계약서)
-    cond := fun w (x, c, y, e) => ((«제정또는개정» w x c) ∧ («표준계약서» w c) ∧ («제1항» w c))
+    cond := fun w (x, c, y, e) => ((«제정또는개정» w x c) ∧ («표준계약서» w c) ∧ (Quantity.denotes w c (.ref "L010415.A18_2.P1")))
     --| 행위: 이해관계자 (x 는 이해관계자), 전문가 (x 는 전문가), 의견청취 (e 는 x 가 y 의 의견을 듣는 행위)
     act := fun w (x, c, y, e) => (∀ y : Entity, (((«이해관계자» w y) ∨ («전문가» w y)) → (∃ e : Entity, ((«의견청취/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)))) }
 
@@ -978,7 +976,7 @@ def A18_2.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, c, y, e) => («문화체육관광부장관» w x)
     --| 조건: 표준계약서 (x 는 프로스포츠 관련 표준계약서), 프로스포츠단 (x 는 프로스포츠단)
-    cond := fun w (x, c, y, e) => ((«표준계약서» w c) ∧ («제1항» w c) ∧ («프로스포츠단» w y))
+    cond := fun w (x, c, y, e) => ((«표준계약서» w c) ∧ (Quantity.denotes w c (.ref "L010415.A18_2.P1")) ∧ («프로스포츠단» w y))
     --| 행위: 권장 (e 는 x 가 y 에게 c 의 사용을 권장하는 행위)
     act := fun w (x, c, y, e) => (∃ e : Entity, ((«권장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c)) }
 

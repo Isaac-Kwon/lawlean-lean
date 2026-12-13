@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011443
 open Lawlean Lawlean.Sym
 
-opaque «18세미만» : World → Entity → Prop
-opaque «60일» : World → Entity → Prop
-opaque «90일» : World → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
 opaque «거부/1» : World → Entity → Prop
 opaque «거짓부정지정» : World → Entity → Prop
@@ -25,8 +22,6 @@ opaque «기능향상» : World → Entity → Prop
 opaque «노력/1» : World → Entity → Prop
 opaque «다음달» : World → Entity → Prop
 opaque «대상자선정신청» : World → Entity → Prop
-opaque «만18세도달» : World → Entity → Prop
-opaque «만20세도달» : World → Entity → Prop
 opaque «명칭사용/1» : World → Entity → Prop
 opaque «무면허의료행위처벌» : World → Entity → Prop
 opaque «법» : World → Entity → Prop
@@ -109,6 +104,9 @@ opaque «행동발달» : World → Entity → Prop
 opaque «행정처분/1» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «환수» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -235,8 +233,6 @@ opaque «실태조사» : World → Entity → Prop
 opaque «장애인권리보장실태조사» : World → Entity → Prop
 
 opaque «포함» : World → Entity → Entity → Prop
-
-opaque «장애인권리보장법제34조» : World → Entity → Prop
 
 opaque «선별검사실시» : World → Entity → Entity → Prop
 
@@ -557,8 +553,6 @@ opaque «명칭사용» : World → Entity → Entity → Prop
 
 opaque «명칭» : World → Entity → Prop
 
-opaque «18세» : World → Entity → Prop
-
 opaque «졸업» : World → Entity → Entity → Prop
 
 opaque «고등학교이준각종학교» : World → Entity → Prop
@@ -819,8 +813,6 @@ opaque «기피» : World → Entity → Entity → Prop
 
 opaque «검사» : World → Entity → Prop
 
-opaque «제24조의5위반» : World → Entity → Prop
-
 opaque «자료제출보고거부» : World → Entity → Entity → Prop
 
 opaque «조사검사방해기피» : World → Entity → Entity → Prop
@@ -853,7 +845,7 @@ def «보험정보» : World → Entity → Prop :=
 
 --| 장애아동 복지지원법 · L011443.A2.I1 · 정의 «장애아동»
 def «장애아동» : World → Entity → Prop :=
-  fun w x => ((«18세미만» w x) ∧ («장애인등록» w x))
+  fun w x => ((Quantity.ageIs .lt 18 w x) ∧ («장애인등록» w x))
 
 --| 장애아동 복지지원법 · L011443.A22.P1 · 정의 «장애영유아»
 def «장애영유아» : World → Entity → Prop :=
@@ -1222,7 +1214,7 @@ def A11.N1 : NormB (Entity × Entity) :=
     --| 조건: 실태조사 (x 는 장애아동 및 그 가족의 복지지원과 관련한 실태조사)
     cond := fun w (x, s) => («실태조사» w s)
     --| 행위: 실시 (e 는 개체 x 를 실시하는 사건), 3년마다 (사건 a 와 e 사이 간격이 3년 주기 (기한 원문))
-    act := fun w (x, s) => (∃ e : Entity, ((«실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (Sym.timely "3년마다" "L011443.A11.P1" w e e))) }
+    act := fun w (x, s) => (∃ e : Entity, ((«실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (Quantity.span .le ({ years := 3 }) w e e))) }
 
 --| 장애아동 복지지원법 · L011443.A11.P2 · 규범 N2 (permission)
 --| '제1항에 따른 실태조사' 를 s 로 결속; 외부 법령 정의는 미해소
@@ -1368,7 +1360,7 @@ def A14.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 특별자치시장도지사시장군수구청장 (x 는 특별자치시장ㆍ특별자치도지사ㆍ시장ㆍ군수ㆍ구청장)
     subject := fun w (x, i, e, a) => («특별자치시장도지사시장군수구청장» w x)
     --| 조건: 신청접수 (x 가 e 의 복지지원 신청을 받는다), 기간30일 (30일 이내에)
-    cond := fun w (x, i, e, a) => ((«신청접수» w x i) ∧ (OT.evaluative "30일 이내에" "L011443.A14.P3" w a))
+    cond := fun w (x, i, e, a) => ((«신청접수» w x i) ∧ («기간□» (.period { days := 30 }) w a))
     --| 행위: 선정여부결정 (x 가 y 의 선정 여부·복지지원 내용·이용권 금액을 결정한다), 즉시 (즉시)
     act := fun w (x, i, e, a) => (∃ c : Entity, ((«선정여부결정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («즉시/1» w a))) }
 
@@ -1629,9 +1621,9 @@ def A21.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, a, e) => (∃ a : Entity, («지원대상자선정» w a i))
     --| 행위: 지원기간 (c 는 장애아동 x 에 대한 발달재활서비스 지원기간 (선정된 달 다음 달부터 만 18세 되는 달까지, 학생이면 만 20세))
-    act := fun w (x, i, a, e) => (∃ c : Entity, (((«지원기간» w c i) ∧ ((«시작» w c a) ∧ («다음달» w a)) ∧ ((«종료» w c i) ∧ («만18세도달» w i))) ∨ ((«재학» w i) ∧ ((«종료» w c i) ∧ («만20세도달» w i)))))
+    act := fun w (x, i, a, e) => (∃ c : Entity, (((«지원기간» w c i) ∧ ((«시작» w c a) ∧ («다음달» w a)) ∧ ((«종료» w c i) ∧ (Quantity.ageIs .ge 18 w i))) ∨ ((«재학» w i) ∧ ((«종료» w c i) ∧ (Quantity.ageIs .ge 20 w i)))))
     --| 면제: -
-    exempt := fun w (x, i, a, e) => (∃ c : Entity, ((«재학» w i) ∧ ((«종료» w c i) ∧ («만20세도달» w i)))) }
+    exempt := fun w (x, i, a, e) => (∃ c : Entity, ((«재학» w i) ∧ ((«종료» w c i) ∧ (Quantity.ageIs .ge 20 w i)))) }
 
 --| 장애아동 복지지원법 · L011443.A21.P4 · 규범 N4 (permission)
 --| '이하 발달재활서비스 제공기관이라 한다' 정의; 지정 및 운영 가능
@@ -1844,7 +1836,7 @@ def A25.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, i, y) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 장애아동 (x 는 장애아동 (정의어)), 18세 (x 는 18세가 된 장애아동), 졸업 (x 가 학교·과정 y 를 졸업함), 고등학교이준각종학교 (「초ㆍ중등교육법」 제2조의 고등학교와 이에 준하는 각종 학교), 전공과 (「장애인 등에 대한 특수교육법」 제24조의 전공과)
-    cond := fun w (x, i, y) => ((«장애아동» w i) ∧ («18세» w i) ∧ («졸업» w i y) ∧ ((«고등학교이준각종학교» w y) ∨ («전공과» w y)))
+    cond := fun w (x, i, y) => ((«장애아동» w i) ∧ (Quantity.ageIs .eq 18 w i) ∧ («졸업» w i y) ∧ ((«고등학교이준각종학교» w y) ∨ («전공과» w y)))
     --| 행위: 지역사회전환서비스 (주거·직업체험 등 지역사회 전환 서비스), 제공 (e 는 x 가 y 에게 복지지원을 제공하는 행위의 사건)
     act := fun w (x, i, y) => (∃ e s : Entity, ((«지역사회전환서비스» w s) ∧ («제공/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«대상» w e s)) }
 
@@ -2172,11 +2164,11 @@ def A38.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 처분 (x 는 이 법에 따른 처분 (복지지원 대상자 선정·내용 결정 포함)), 안날 (사람 x 가 시점 a 에 처분 y 가 있음을 알게 된 시점)
     cond := fun w (x, y, a) => ((«처분» w y) ∧ («안날/3» w x a y))
     --| 행위: 이의신청 (x 가 사건 e 에서 처분 y 에 대해 이의신청을 한다), 서면 (e 가 서면으로 이루어진 사건), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, a) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («서면» w e) ∧ («기간» w a) ∧ (∃ auto19 : Entity, ((«90일» w auto19) ∧ («이내» w e a auto19)))))
+    act := fun w (x, y, a) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («서면» w e) ∧ («기간» w a) ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.period { days := 90 })) ∧ («이내» w e a auto19)))))
     --| 면제: 증명 (x 가 사유 y 를 증명한다), 정당한사유 (정당한 사유)
     exempt := fun w (x, y, a) => (∃ d : Entity, ((«증명» w x d) ∧ (OT.evaluative "정당한 사유" "L011443.A31.P2" w d)))
     --| 대체 이행: 이의신청 (x 가 사건 e 에서 처분 y 에 대해 이의신청을 한다), 서면 (e 가 서면으로 이루어진 사건), 기간 (x 는 기간 (시점에서 시점까지))
-    alt := fun w (x, y, a) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («서면» w e) ∧ («기간» w a) ∧ (∃ auto20 : Entity, ((«60일» w auto20) ∧ («이내» w e a auto20))) ∧ («사유소멸후» w e))) }
+    alt := fun w (x, y, a) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («서면» w e) ∧ («기간» w a) ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.period { days := 60 })) ∧ («이내» w e a auto20))) ∧ («사유소멸후» w e))) }
 
 --| 장애아동 복지지원법 · L011443.A38.P3 · 규범 N3 (obligation)
 --| 청구인이나 그 대리인 — 대리인 관계(대리인(z,y))는 암묵 결속으로 note 에 기록
@@ -2224,9 +2216,10 @@ def A41.P1.I1 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제24조의5위반 (x 는 제24조의5(명의대여 등의 금지)를 위반한 사람)
-    trigger := fun w x => («제24조의5위반» w x)
+    trigger := fun w x => («□위반» (.ref "L011443.A24_5") w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 장애아동 복지지원법 · L011443.A41.P1.I2 · 과태료 (필수, 보건복지부장관 또는 시·도지사 또는 시장·군수·구청장)
 def A41.P1.I2 : SanctionB :=
@@ -2236,6 +2229,7 @@ def A41.P1.I2 : SanctionB :=
     --| 부과 요건: 자료제출보고거부 (x 는 사건 e... 제35조제1항에 따른 자료제출·보고를 거부하거나 거짓으로 한 사람), 조사검사방해기피 (x 는 조사·검사를 거부·방해하거나 기피한 사람), 정당한사유없음 (정당한 사유 없이)
     trigger := fun w x => (∃ y : Entity, (((«자료제출보고거부» w x y) ∨ («조사검사방해기피» w x y)) ∧ ¬ (OT.evaluative "정당한 사유 없이" "L011443.A41.P1.I2" w x)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 end Lawlean.Sym.L011443

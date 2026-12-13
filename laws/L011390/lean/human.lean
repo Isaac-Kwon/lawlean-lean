@@ -87,6 +87,8 @@ opaque «협의/1» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 opaque «활용촉진/1» : World → Entity → Prop
 
+opaque «회계연도경과후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «창출발견무형재산» : World → Entity → Prop
 
 opaque «정책» : World → Entity → Prop
@@ -660,8 +662,6 @@ opaque «비밀» : World → Entity → Prop
 opaque «누설» : World → Entity → Entity → Entity → Prop
 
 opaque «사무기구직원» : World → Entity → Prop
-
-opaque «형법129조적용» : World → Entity → Prop
 
 --| 지식재산 기본법 · L011390.A3.I1 · 정의 «지식재산»
 def «지식재산» : World → Entity → Prop :=
@@ -1434,7 +1434,7 @@ def A15.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 연차보고서 (x 는 시행계획 추진실적에 대한 연차보고서)
     cond := fun w (x, y, e) => ((«연차보고서» w y) ∧ («시행계획추진실적» w y))
     --| 행위: 작성 (사건 e 에서 x 가 y 를 작성함), 회계연도경과후3개월이내 (매 회계연도 경과 후 3개월 이내)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Sym.evaluative2 "매 회계연도 경과 후 3개월 이내" "L011390.A15.P1" w e y))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («회계연도경과후□» (.bound .le (.period { months := 3 })) w e y))) }
 
 --| 지식재산 기본법 · L011390.A15.P2 · 규범 N2 (obligation)
 def A15.N2 : NormB (Entity × Entity × Entity) :=

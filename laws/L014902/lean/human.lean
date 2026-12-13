@@ -29,8 +29,6 @@ opaque «열람하다/1» : World → Entity → Prop
 opaque «영양관리기준설정/1» : World → Entity → Prop
 opaque «요청하다/1» : World → Entity → Prop
 opaque «위탁/3» : World → Entity → Entity → Entity → Prop
-opaque «제11조제2항» : World → Entity → Prop
-opaque «제11조제3항» : World → Entity → Prop
 opaque «존재» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «출입/1» : World → Entity → Prop
@@ -292,8 +290,6 @@ opaque «따르다» : World → Entity → Entity → Prop
 opaque «알리다» : World → Entity → Entity → Prop
 
 opaque «위반하다» : World → Entity → Entity → Prop
-
-opaque «검사결과(제13조)» : World → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
 
@@ -659,7 +655,7 @@ def A13.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관)
     subject := fun w (x, y, e) => («국방부장관» w x)
     --| 조건: 검사결과 (x 는 제1항에 따른 검사 등의 결과), 위반 (x 가 제11조 위반 행위 y 를 한다)
-    cond := fun w (x, y, e) => (((«검사결과» w y) ∧ (∃ auto11 : Entity, ((«제11조제2항» w auto11) ∧ («위반» w y auto11)))) ∨ (∃ auto12 : Entity, ((«제11조제3항» w auto12) ∧ («위반» w y auto12))))
+    cond := fun w (x, y, e) => (((«검사결과» w y) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.ref "L014902.A11.P2")) ∧ («위반» w y auto11)))) ∨ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.ref "L014902.A11.P3")) ∧ («위반» w y auto12))))
     --| 행위: 시정명령 (사건 e 로 x 가 y 에게 시정을 명한다), 군급식위탁공급업자 (x 는 군급식위탁공급업자)
     act := fun w (x, y, e) => (∃ e : Entity, ((«시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto13 : Entity, ((«군급식위탁공급업자» w auto13) ∧ Sym.«상대방» w e auto13)) ∧ (∃ auto14 : Entity, ((«시정» w auto14) ∧ Sym.«대상» w e auto14)))) }
 
@@ -744,7 +740,8 @@ def A16.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A11.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 군급식기본법 · L014902.A16.P3.I1 · 형벌 (필수, 법원)
 def A16.P3.I1 : SanctionB :=
@@ -754,7 +751,8 @@ def A16.P3.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A11.N2 w (x, i)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 군급식기본법 · L014902.A16.P3.I2 · 형벌 (필수, 법원)
 def A16.P3.I2 : SanctionB :=
@@ -764,7 +762,8 @@ def A16.P3.I2 : SanctionB :=
     --| 부과 요건: 출입검사열람수거요구 (x 가 군급식 관련 시설의 출입·검사·열람·수거에 응하도록 요구받은 사건), 거부방해기피 (x 가 사건 k 의 출입·검사·열람·수거를 거부·방해·기피함), 정당한사유 (거부·방해·기피를 정당화하는 사유)
     trigger := fun w x => (∃ k : Entity, ((«출입검사열람수거요구» w k x) ∧ («거부방해기피» w x k) ∧ ¬ (OT.evaluative "정당한 사유" "L014902.A16" w x)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 군급식기본법 · L014902 · 과태료 (필수, 국방부장관)
 def A18.P1 : SanctionB :=

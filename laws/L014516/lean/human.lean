@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014516
 open Lawlean Lawlean.Sym
 
-opaque «경과5년» : World → Entity → Prop
 opaque «계획수립/1» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
 opaque «고시관계없음» : World → Entity → Entity → Prop
@@ -68,7 +67,6 @@ opaque «자료제공요청/1» : World → Entity → Prop
 opaque «재결신청가능» : World → Entity → Entity → Prop
 opaque «재위임» : World → Entity → Prop
 opaque «정립» : World → Entity → Prop
-opaque «제13조평가» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제출/3» : World → Entity → Entity → Entity → Prop
 opaque «제품설비» : World → Entity → Prop
@@ -87,6 +85,10 @@ opaque «허가받은자» : World → Entity → Prop
 opaque «허가변경/1» : World → Entity → Prop
 opaque «협력» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□경과» : Quantity.Value → World → Entity → Prop
+opaque «□평가» : Quantity.Value → World → Entity → Prop
+opaque «경과□» : Quantity.Value → World → Entity → Prop
 
 opaque «물순환시설» : World → Entity → Prop
 
@@ -259,8 +261,6 @@ opaque «행위제한지역» : World → Entity → Prop
 opaque «수립변경» : World → Entity → Entity → Prop
 
 opaque «수립됨» : World → Entity → Entity → Prop
-
-opaque «5년경과» : World → Entity → Prop
 
 opaque «변경» : World → Entity → Prop
 
@@ -829,7 +829,7 @@ def A4.N7 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, c) => («기후에너지환경부장관» w x)
     --| 조건: 수립 (사건 e 로 개체 c 를 수립), 변경필요인정 (변경이 필요하다고 인정하는 경우)
-    cond := fun w (x, c) => (∃ e : Entity, (((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («경과5년» w c)) ∨ (OT.evaluative "변경이 필요하다고 인정하는 경우" "L014516.A4.P4" w c)))
+    cond := fun w (x, c) => (∃ e : Entity, (((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («경과□» (.period { years := 5 }) w c)) ∨ (OT.evaluative "변경이 필요하다고 인정하는 경우" "L014516.A4.P4" w c)))
     --| 행위: 타당성검토 (사건 e 로 방침 c 의 타당성을 검토), 변경가능 (x 를 변경할 수 있음(재량))
     act := fun w (x, c) => (∃ e : Entity, ((«타당성검토/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («변경가능» w c))) }
 
@@ -1155,7 +1155,7 @@ def A8.N9 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, g, a) => (∃ b : Entity, ((«기후에너지환경부장관» w b) ∧ Sym.«행위자» w x b))
     --| 조건: 수립됨 (계획 g 가 시점 a 에 수립됨), 5년경과 (시점 a 로부터 5년이 지남), 변경필요인정 (변경이 필요하다고 인정하는 경우)
-    cond := fun w (x, g, a) => (((«수립됨» w g a) ∧ («5년경과» w a)) ∨ (∃ n : Entity, ((OT.evaluative "변경이 필요하다고 인정하는 경우" "L014516.A4.P4" w n) ∧ Sym.«대상» w n g)))
+    cond := fun w (x, g, a) => (((«수립됨» w g a) ∧ («□경과» (.period { years := 5 }) w a)) ∨ (∃ n : Entity, ((OT.evaluative "변경이 필요하다고 인정하는 경우" "L014516.A4.P4" w n) ∧ Sym.«대상» w n g)))
     --| 행위: 타당성검토 (사건 e 로 방침 c 의 타당성을 검토), 변경 (계획 h 를 변경함)
     act := fun w (x, g, a) => (∃ e : Entity, ((«타당성검토» w e g) ∧ Sym.«행위자» w e x ∧ (∃ h : Entity, ((«변경» w h) ∧ Sym.«대상» w h g)))) }
 
@@ -1791,7 +1791,7 @@ def A26.N3 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, r) => («국가» w x)
     --| 조건: 평가결과 (x 는 물순환촉진 종합계획의 평가 결과)
-    cond := fun w (x, r) => ((«평가결과» w r) ∧ («제13조평가» w r))
+    cond := fun w (x, r) => ((«평가결과» w r) ∧ («□평가» (.ref "L014516.A13") w r))
     --| 행위: 중단삭감 (사건 e 로 대상 보조 c 가 중단 또는 삭감됨), 필요조치
     act := fun w (x, r) => (∃ e : Entity, (((«중단삭감» w e r) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r) ∨ (∃ e2 : Entity, ((«필요조치» w e2) ∧ Sym.«행위자» w e2 x))))
     --| 대체 이행: 필요조치
@@ -1841,7 +1841,7 @@ def A28.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 협의받음 (x 가 사건 k 에서 협의를 받았다)
     cond := fun w (x, k, a) => («협의받음» w x k)
     --| 행위: 의견제시 (사건 e 에서 행위자 x 가 협의 k 에 대해 의견을 제시한다), 20일이내 (사건 a 가 기준 시점으로부터 20일 이내에 일어남)
-    act := fun w (x, k, a) => (∃ e c : Entity, ((«의견제시» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Sym.evaluative2 "20일 이내" "L014516.A28.P2" w a e))) }
+    act := fun w (x, k, a) => (∃ e c : Entity, ((«의견제시» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 20 }) w a e))) }
 
 --| 물순환 촉진 및 지원에 관한 법률 · L014516.A28.P3 · 규범 N5 (prohibition)
 --| obj_class 는 재산 특성상 부적합, 대상은 재산 처분 행위

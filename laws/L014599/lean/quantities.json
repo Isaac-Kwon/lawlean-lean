@@ -1,0 +1,79 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_denotes": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "timely",
+   "name": "승인일부터2년이내",
+   "owner": "A11.N14",
+   "src": "L014599.A11.P6",
+   "status": "typed",
+   "stem": "승인일부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제20조제1항",
+   "owner": "A19.N5",
+   "src": "L014599.A19.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014599.A20.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제21조를위반한자",
+   "owner": "A22.P1",
+   "src": "L014599",
+   "status": "typed",
+   "stem": "□를위반한자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014599.A21"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제21조",
+   "owner": "A22.P1",
+   "src": "L014599",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014599.A21"
+    }
+   ]
+  }
+ ]
+}

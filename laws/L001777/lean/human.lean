@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001777
 open Lawlean Lawlean.Sym
 
-opaque «2분의1» : World → Entity → Prop
 opaque «가정에서생활» : World → Entity → Prop
 opaque «결과» : World → Entity → Entity → Prop
 opaque «경찰청장» : World → Entity → Prop
@@ -102,7 +101,6 @@ opaque «자료요구/1» : World → Entity → Prop
 opaque «적절지원/1» : World → Entity → Prop
 opaque «전용쉼터» : World → Entity → Prop
 opaque «접수» : World → Entity → Entity → Prop
-opaque «제1항사업» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
@@ -140,6 +138,9 @@ opaque «현장출동자» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «형가중» : World → Entity → Entity → Prop
 opaque «후손양육» : World → Entity → Prop
+
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -1297,8 +1298,6 @@ opaque «폭행협박위계위력» : World → Entity → Entity → Prop
 
 opaque «노인보호직원» : World → Entity → Prop
 
-opaque «제39조의9행위» : World → Entity → Entity → Prop
-
 opaque «상해에이름» : World → Entity → Entity → Prop
 
 opaque «사망에이름» : World → Entity → Entity → Prop
@@ -1306,8 +1305,6 @@ opaque «사망에이름» : World → Entity → Entity → Prop
 opaque «단체다중위력» : World → Entity → Prop
 
 opaque «위험물건휴대» : World → Entity → Prop
-
-opaque «제1항1호죄» : World → Entity → Entity → Prop
 
 opaque «입소자격자아님임대» : World → Entity → Prop
 
@@ -1893,7 +1890,7 @@ def A26.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가지자체 (x 는 국가 또는 지방자치단체)
     subject := fun w (x, e, y) => («국가지자체» w x)
     --| 조건: 65세이상 (x 는 65세 이상의 자 (연령 기준 자체는 원문 수치로 명시)), 대통령령정함
-    cond := fun w (x, e, y) => ((OT.evaluative "65세이상" "L001777.A26" w y) ∧ («대통령령정함» w x))
+    cond := fun w (x, e, y) => ((Quantity.ageIs .ge 65 w y) ∧ («대통령령정함» w x))
     --| 행위: 할인이용허용 (사건 e: 국가·지방자치단체가 65세 이상의 자에게 공공시설을 무료 또는 할인하여 이용하게 한다)
     act := fun w (x, e, y) => (∃ e : Entity, ((«할인이용허용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e y)) }
 
@@ -1905,7 +1902,7 @@ def A26.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가지자체 (x 는 국가 또는 지방자치단체)
     subject := fun w (x, e, y) => («국가지자체» w x)
     --| 조건: 노인생활사업 (x 는 노인의 일상생활에 관련된 사업), 사업경영 (사람 x 가 사업 y 를 경영한다), 65세이상 (x 는 65세 이상의 자 (연령 기준 자체는 원문 수치로 명시))
-    cond := fun w (x, e, y) => (∃ z : Entity, ((«노인생활사업» w z) ∧ («사업경영» w y z) ∧ (OT.evaluative "65세이상" "L001777.A26" w z)))
+    cond := fun w (x, e, y) => (∃ z : Entity, ((«노인생활사업» w z) ∧ («사업경영» w y z) ∧ (Quantity.ageIs .ge 65 w z)))
     --| 행위: 할인권유 (사건 e: 국가·지방자치단체가 사업자에게 할인하여 주도록 권유한다)
     act := fun w (x, e, y) => (∃ e : Entity, ((«할인권유/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e y)) }
 
@@ -1953,7 +1950,7 @@ def A27.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, e) => («국가또는지방자치단체» w x)
     --| 조건: 65세이상 (x 는 65세 이상의 자 (연령 기준 자체는 원문 수치로 명시))
-    cond := fun w (x, y, e) => (OT.evaluative "65세이상" "L001777.A26" w y)
+    cond := fun w (x, y, e) => (Quantity.ageIs .ge 65 w y)
     --| 행위: 건강진단실시 (사건 e 가 개체 x(65세 이상 자)에게 건강진단을 실시하는 행위)
     act := fun w (x, y, e) => (∃ e : Entity, ((«건강진단실시» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 대체 이행: 보건교육실시 (사건 e 가 개체 x(65세 이상 자)에게 보건교육을 실시하는 행위)
@@ -2002,7 +1999,7 @@ def A27_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, k, e0) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 사업 (k 는 제27조의2제1항에 따른 사업)
-    cond := fun w (x, k, e0) => ((«사업» w k) ∧ («제1항사업» w k))
+    cond := fun w (x, k, e0) => ((«사업» w k) ∧ («□사업» (.ref "L001777.A27_2.P1") w k))
     --| 행위: 위탁사업 (e 는 사업 k 를 기관·단체에 위탁하는 사건), 노인관련기관단체 (x 는 노인 관련 기관·단체)
     act := fun w (x, k, e0) => (∃ e y : Entity, ((«위탁사업» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («노인관련기관단체» w y) ∧ Sym.«내용» w e k)) }
 
@@ -2014,7 +2011,7 @@ def A27_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, k, e0) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 사업 (k 는 제27조의2제1항에 따른 사업), 예산범위 (e 는 예산의 범위 안에서 행하는 것)
-    cond := fun w (x, k, e0) => ((«사업» w k) ∧ («제1항사업» w k) ∧ («예산범위» w e0))
+    cond := fun w (x, k, e0) => ((«사업» w k) ∧ («□사업» (.ref "L001777.A27_2.P1") w k) ∧ («예산범위» w e0))
     --| 행위: 지원 (사건 e 로 고령친화도시 y 를 지원), 사업운영비용 (c 는 사업 k 및 그 운영에 필요한 비용)
     act := fun w (x, k, e0) => (∃ e c : Entity, ((«지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («사업운영비용» w c k))) }
 
@@ -2597,7 +2594,7 @@ def A39_6.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 신고의무자 (x 는 제2항 각 호에 해당하여 노인학대 신고의무를 지는 자), 직무상노인학대인지 (사람 x 가 직무상 노인학대를 알게 됨 (직무 관련 인지))
     subject := fun w (x, i, e) => ((«신고의무자» w x) ∧ («직무상노인학대인지» w x i))
     --| 조건: 65세이상 (x 는 65세 이상의 자 (연령 기준 자체는 원문 수치로 명시))
-    cond := fun w (x, i, e) => (OT.evaluative "65세이상" "L001777.A26" w i)
+    cond := fun w (x, i, e) => (Quantity.ageIs .ge 65 w i)
     --| 행위: 신고 (사건 e 로 x 가 y 에게 설치 신고), 노인보호전문기관 (x 는 노인보호전문기관의 종류에 해당하는 기관), 수사기관 (x 는 수사기관 (검사·사법경찰관리))
     act := fun w (x, i, e) => (∃ e2 : Entity, (((«신고/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto11 : Entity, ((«노인보호전문기관» w auto11) ∧ Sym.«상대방» w e2 auto11))) ∨ ((∃ auto12 : Entity, ((«수사기관» w auto12) ∧ Sym.«상대방» w e2 auto12)) ∧ Sym.«대상» w e2 i ∧ («즉시» w e2)))) }
 
@@ -3523,7 +3520,7 @@ def A59_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 상습범 (x 는 상습적으로 죄를 범한 자), 종사자 (x 는 제31조에 따른 노인복지시설 종사자), 범죄행위 (사람 x 가 죄 k 를 범함), 가중대상죄 (k 는 제55조의2, 제55조의3제1항제2호, 제55조의4제1호의 죄 중 하나), 정한형 (형 h 는 죄 k 에서 정한 형)
     cond := fun w (x, k, h) => (((«상습범» w x) ∨ («종사자» w x)) ∧ («범죄행위» w x k) ∧ («가중대상죄» w k) ∧ («정한형» w h k))
     --| 행위: -
-    act := fun w (x, k, h) => (∃ auto27 : Entity, ((«2분의1» w auto27) ∧ («형가중» w h auto27))) }
+    act := fun w (x, k, h) => (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.ratio (mkRat 1 2))) ∧ («형가중» w h auto27))) }
 
 --| 노인복지법 · L001777.A60 · 규범 N1 (declaration)
 --| 이 조문은 법인·개인에 대한 벌금형 부과 규정; 대표자·대리인·사용인·종업원은 행위자 a 로 별도 처벌
@@ -3557,7 +3554,8 @@ def A55_3.P1.I1 : SanctionB :=
     --| 부과 요건: 방해 (행위 e 가 대상 업무 k 를 방해하는 행위), 폭행협박위계위력 (사건 e 가 폭행·협박 또는 위계·위력으로 이루어짐)
     trigger := fun w x => (∃ e k : Entity, ((«방해» w e k) ∧ («폭행협박위계위력» w e k) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 노인복지법 · L001777.A55_3.P1.I2 · 형벌 (필수, 법원)
 def A55_3.P1.I2 : SanctionB :=
@@ -3565,9 +3563,10 @@ def A55_3.P1.I2 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제39조의9행위 (행위 e 가 제39조의9제1호(폭행에 한정)~제4호 또는 제6호에 해당하는 행위)
-    trigger := fun w x => (∃ e : Entity, ((«제39조의9행위» w e x) ∧ Sym.«행위자» w e x))
+    trigger := fun w x => (∃ e : Entity, ((«□행위» (.ref "L001777.A39_9") w e x) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 노인복지법 · L001777.A55_3.P3 · 형벌 (필수, 법원)
 def A55_3.P3.I1 : SanctionB :=
@@ -3577,7 +3576,8 @@ def A55_3.P3.I1 : SanctionB :=
     --| 부과 요건: 상해에이름 (행위 e 로 직원 y 가 상해에 이름), 단체다중위력 (단체 또는 다중의 위력을 보인 행위), 위험물건휴대 (위험한 물건을 휴대한 행위)
     trigger := fun w x => (∃ e y : Entity, ((«상해에이름» w e y) ∧ Sym.«행위자» w e x ∧ («단체다중위력» w e) ∧ («위험물건휴대» w e)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 노인복지법 · L001777.A55_3.P3 · 형벌 (필수, 법원)
 def A55_3.P3.I2 : SanctionB :=
@@ -3587,7 +3587,8 @@ def A55_3.P3.I2 : SanctionB :=
     --| 부과 요건: 사망에이름 (행위 e 로 직원 y 가 사망에 이름), 단체다중위력 (단체 또는 다중의 위력을 보인 행위), 위험물건휴대 (위험한 물건을 휴대한 행위)
     trigger := fun w x => (∃ e y : Entity, ((«사망에이름» w e y) ∧ Sym.«행위자» w e x ∧ («단체다중위력» w e) ∧ («위험물건휴대» w e)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 노인복지법 · L001777.A59 · 벌금 (필수, 법원)
 def A59 : SanctionB :=
@@ -3597,7 +3598,8 @@ def A59 : SanctionB :=
     --| 부과 요건: 수탁거부 (x 가 제41조에 따른 수탁을 정당한 이유 없이 거부했다), 위반 (x 가 의무 조문 i 를 위반했다)
     trigger := fun w x => (∃ i : Entity, ((«수탁거부» w x) ∧ («위반» w x i)))
     capOk := fun w x m => (True → m ≤ 500000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 500000)))] }
 
 --| 노인복지법 · L001777 · 간주 «사회복지시설 설치신고»
 def A31_2 : Deeming :=

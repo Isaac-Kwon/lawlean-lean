@@ -1,0 +1,76 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "총톤수20톤이상",
+   "owner": "A2.N1",
+   "src": "L001180.A2",
+   "status": "typed",
+   "stem": "총톤수□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 20,
+      "t": "amount",
+      "unit": "t"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "총톤수20톤이상",
+   "owner": "A2.N1",
+   "src": "L001180.A2",
+   "status": "typed",
+   "stem": "총톤수□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 20,
+      "t": "amount",
+      "unit": "t"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "총톤수100톤이상",
+   "owner": "A2.N1",
+   "src": "L001180.A2",
+   "status": "typed",
+   "stem": "총톤수□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 100,
+      "t": "amount",
+      "unit": "t"
+     }
+    }
+   ]
+  }
+ ]
+}

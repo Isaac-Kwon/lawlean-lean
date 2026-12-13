@@ -1,16 +1,52 @@
 {
  "entries": [
   {
-   "ident": "T100bunui30isangsoyuju",
-   "term": "<<100분의30이상소유주>>"
-  },
-  {
-   "ident": "T10iljeon",
-   "term": "<<10일전>>"
-  },
-  {
    "ident": "T2nyeon",
    "term": "<<2년>>"
+  },
+  {
+   "ident": "Q",
+   "term": "<<□>>"
+  },
+  {
+   "ident": "QGeomsa",
+   "term": "<<□검사>>"
+  },
+  {
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
+  },
+  {
+   "ident": "QDanseosayu",
+   "term": "<<□단서사유>>"
+  },
+  {
+   "ident": "QBaeje",
+   "term": "<<□배제>>"
+  },
+  {
+   "ident": "QSoyuju",
+   "term": "<<□소유주>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJeokyong11",
+   "term": "<<□적용/1.1>>"
+  },
+  {
+   "ident": "QJeon",
+   "term": "<<□전>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHoesa",
+   "term": "<<□회사>>"
   },
   {
    "ident": "Gasangeum",
@@ -145,8 +181,8 @@
    "term": "<<결정>>"
   },
   {
-   "ident": "Gyeonggwa2nyeon",
-   "term": "<<경과2년>>"
+   "ident": "GyeonggwaQ",
+   "term": "<<경과□>>"
   },
   {
    "ident": "Gyeongmihanjeonggwanbyeongyeong",
@@ -175,6 +211,10 @@
   {
    "ident": "Gyeyeolhoesa",
    "term": "<<계열회사>>"
+  },
+  {
+   "ident": "GyeyeolhoesapyeoniphuQ",
+   "term": "<<계열회사편입후□>>"
   },
   {
    "ident": "Gogaek",
@@ -493,10 +533,6 @@
    "term": "<<금융회사>>"
   },
   {
-   "ident": "GeumyunghoesaJe25jo2hang",
-   "term": "<<금융회사_제25조2항>>"
-  },
-  {
    "ident": "Geumyunghoesawiheomjeonibangji",
    "term": "<<금융회사위험전이방지>>"
   },
@@ -509,16 +545,8 @@
    "term": "<<기간/2>>"
   },
   {
-   "ident": "Gigan14ilinae",
-   "term": "<<기간14일이내>>"
-  },
-  {
-   "ident": "Gigan2nyeon",
-   "term": "<<기간2년>>"
-  },
-  {
-   "ident": "Gigan60gaewoliha",
-   "term": "<<기간60개월이하>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigannae",
@@ -537,8 +565,8 @@
    "term": "<<기간연장>>"
   },
   {
-   "ident": "Giganhu1wolinae",
-   "term": "<<기간후1월이내>>"
+   "ident": "GiganhuQ",
+   "term": "<<기간후□>>"
   },
   {
    "ident": "Gigwan",
@@ -1067,6 +1095,10 @@
   {
    "ident": "Sonjahoesapyeonipdangsijibae",
    "term": "<<손자회사편입당시지배>>"
+  },
+  {
+   "ident": "SonjahoesahaedanghuQ",
+   "term": "<<손자회사해당후□>>"
   },
   {
    "ident": "Sonhae",
@@ -1985,70 +2017,6 @@
    "term": "<<정하여고시>>"
   },
   {
-   "ident": "Je10joje3hangjeokyong",
-   "term": "<<제10조제3항적용>>"
-  },
-  {
-   "ident": "Je19joje1hangbaeje",
-   "term": "<<제19조제1항배제>>"
-  },
-  {
-   "ident": "Je1hang",
-   "term": "<<제1항>>"
-  },
-  {
-   "ident": "Je1hanggeomsa",
-   "term": "<<제1항검사>>"
-  },
-  {
-   "ident": "Je1hangje1hogyeongu",
-   "term": "<<제1항제1호경우>>"
-  },
-  {
-   "ident": "Je25jo2hanghoesa",
-   "term": "<<제25조2항회사>>"
-  },
-  {
-   "ident": "Je25joje2hanghoesa",
-   "term": "<<제25조제2항회사>>"
-  },
-  {
-   "ident": "Je3joje1hang",
-   "term": "<<제3조제1항>>"
-  },
-  {
-   "ident": "Je3hangjunyong",
-   "term": "<<제3항준용>>"
-  },
-  {
-   "ident": "Je45jodanseosayu",
-   "term": "<<제45조단서사유>>"
-  },
-  {
-   "ident": "Je48jojeokyong",
-   "term": "<<제48조적용>>"
-  },
-  {
-   "ident": "Je57joje2hang",
-   "term": "<<제57조제2항>>"
-  },
-  {
-   "ident": "Je57joje3hang",
-   "term": "<<제57조제3항>>"
-  },
-  {
-   "ident": "Je5joui2je2hang",
-   "term": "<<제5조의2제2항>>"
-  },
-  {
-   "ident": "Je5hangje1hohaedang",
-   "term": "<<제5항제1호해당>>"
-  },
-  {
-   "ident": "Je7jo",
-   "term": "<<제7조>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -2221,8 +2189,8 @@
    "term": "<<주식처분명령주체>>"
   },
   {
-   "ident": "Jusikcheobunmiihaeng90ilgyeonggwa",
-   "term": "<<주식처분미이행90일경과>>"
+   "ident": "JusikcheobunmiihaengQGyeonggwa",
+   "term": "<<주식처분미이행□경과>>"
   },
   {
    "ident": "Jusikchuljaboyu",
@@ -2311,6 +2279,10 @@
   {
    "ident": "Jeungsonhoesapyeonipdangsijibae",
    "term": "<<증손회사편입당시지배>>"
+  },
+  {
+   "ident": "JeungsonhoesahaedanghuQ",
+   "term": "<<증손회사해당후□>>"
   },
   {
    "ident": "Jeungpyohyudae",
@@ -2583,6 +2555,10 @@
   {
    "ident": "Pyeonipseungin",
    "term": "<<편입승인>>"
+  },
+  {
+   "ident": "PyeoniphuQ",
+   "term": "<<편입후□>>"
   },
   {
    "ident": "Pyeonggasilsi",

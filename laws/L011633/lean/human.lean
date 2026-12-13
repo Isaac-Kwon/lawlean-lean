@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011633
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
-opaque «30일이내» : World → Entity → Entity → Prop
 opaque «감경» : World → Entity → Prop
 opaque «같은이유» : World → Entity → Entity → Prop
 opaque «개인» : World → Entity → Prop
@@ -28,7 +26,6 @@ opaque «공탁하다/1» : World → Entity → Prop
 opaque «관여» : World → Entity → Entity → Prop
 opaque «관장/1» : World → Entity → Prop
 opaque «구성» : World → Entity → Prop
-opaque «구성3인/1» : World → Entity → Prop
 opaque «국내» : World → Entity → Prop
 opaque «권리자» : World → Entity → Entity → Prop
 opaque «권리침해소제기등» : World → Entity → Prop
@@ -131,11 +128,6 @@ opaque «전자서명/1» : World → Entity → Prop
 opaque «접수/2» : World → Entity → Entity → Prop
 opaque «정보통신망제출/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제131조제1항» : World → Entity → Prop
-opaque «제133조» : World → Entity → Prop
-opaque «제1항적용» : World → Entity → Prop
-opaque «제1항제4호청구» : World → Entity → Prop
-opaque «제2항결정» : World → Entity → Prop
 opaque «제거청구» : World → Entity → Entity → Prop
 opaque «제기» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -207,9 +199,22 @@ opaque «협의결정/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «확정/2» : World → Entity → Entity → Prop
-opaque «회의개최일7일전서면/1» : World → Entity → Prop
 opaque «효력미침» : World → Entity → Entity → Prop
 opaque «효력회복/1» : World → Entity → Prop
+
+opaque «□결정» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□청구» : Quantity.Value → World → Entity → Prop
+opaque «□통상실시권» : Quantity.Value → World → Entity → Prop
+opaque «□통상실시권자» : Quantity.Value → World → Entity → Prop
+opaque «□품종» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+opaque «구성□» : Quantity.Value → World → Entity → Prop
+opaque «기한□□» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «준용특허□위반» : Quantity.Value → World → Entity → Prop
+opaque «품종보호설정후□» : Quantity.Value → World → Entity → Prop
+opaque «회의개최일□전서면» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -253,8 +258,6 @@ opaque «대표권» : World → Entity → Entity → Prop
 
 opaque «서면증명» : World → Entity → Entity → Prop
 
-opaque «제5조행위» : World → Entity → Prop
-
 opaque «신고» : World → Entity → Prop
 
 opaque «장관» : World → Entity → Prop
@@ -266,10 +269,6 @@ opaque «보정명령» : World → Entity → Entity → Prop
 opaque «방식위반» : World → Entity → Prop
 
 opaque «수수료미납» : World → Entity → Prop
-
-opaque «제5조위반» : World → Entity → Prop
-
-opaque «준용특허3조위반» : World → Entity → Prop
 
 opaque «무효처분» : World → Entity → Prop
 
@@ -284,8 +283,6 @@ opaque «사유소멸» : World → Entity → Entity → Prop
 opaque «처분통지서» : World → Entity → Prop
 
 opaque «통지처분» : World → Entity → Entity → Prop
-
-opaque «기한14일1년» : World → Entity → Entity → Prop
 
 opaque «농림해양장관심판위원장» : World → Entity → Prop
 
@@ -467,10 +464,6 @@ opaque «무효심결확정» : World → Entity → Entity → Prop
 
 opaque «무효출원시점» : World → Entity → Entity → Prop
 
-opaque «공보게재후2년경과» : World → Entity → Entity → Prop
-
-opaque «심결확정후30일경과» : World → Entity → Entity → Prop
-
 opaque «공유자» : World → Entity → Entity → Prop
 
 opaque «지분» : World → Entity → Entity → Prop
@@ -611,8 +604,6 @@ opaque «의견서제출기간» : World → Entity → Entity → Prop
 
 opaque «등본송달전» : World → Entity → Entity → Prop
 
-opaque «청구일후30일이내» : World → Entity → Entity → Prop
-
 opaque «방법정함» : World → Entity → Prop
 def «방법정함».delegated : Delegated Unit :=
   { src := "", instrument := "공동부령", what := "제1항에 따른 품종보호 출원서 보정의 방법 등" }
@@ -705,8 +696,6 @@ opaque «신고취지» : World → Entity → Prop
 
 opaque «사유발생» : World → Entity → Entity → Prop
 
-opaque «기한30일» : World → Entity → Entity → Prop
-
 opaque «심사절차» : World → Entity → Prop
 
 opaque «심결확정» : World → Entity → Prop
@@ -716,8 +705,6 @@ opaque «소송절차완결» : World → Entity → Prop
 opaque «소송절차중지가능» : World → Entity → Prop
 
 opaque «품종보호출원심사» : World → Entity → Prop
-
-opaque «특허법148조1호준용» : World → Entity → Entity → Prop
 
 opaque «설정등록신청» : World → Entity → Prop
 
@@ -937,8 +924,6 @@ opaque «실시사업이전» : World → Entity → Prop
 
 opaque «일반승계이전» : World → Entity → Prop
 
-opaque «제67조통상실시권» : World → Entity → Prop
-
 opaque «품종보호출원시» : World → Entity → Prop
 
 opaque «내용부지» : World → Entity → Entity → Prop
@@ -1002,8 +987,6 @@ opaque «영업적실시부족» : World → Entity → Entity → Prop
 opaque «비상업실시필요» : World → Entity → Entity → Prop
 
 opaque «불공정거래시정» : World → Entity → Entity → Prop
-
-opaque «품종보호설정후3년» : World → Entity → Prop
 
 opaque «통상실시권» : World → Entity → Prop
 
@@ -1101,10 +1084,6 @@ opaque «포기» : World → Entity → Entity → Prop
 
 opaque «질권자» : World → Entity → Prop
 
-opaque «제61조제4항통상실시권자» : World → Entity → Prop
-
-opaque «제63조제1항통상실시권자» : World → Entity → Prop
-
 opaque «소멸» : World → Entity → Entity → Prop
 
 opaque «계약특약» : World → Entity → Entity → Prop
@@ -1170,8 +1149,6 @@ opaque «침해조성물건» : World → Entity → Entity → Prop
 opaque «침해제공설비» : World → Entity → Entity → Prop
 
 opaque «침해예방행위» : World → Entity → Entity → Prop
-
-opaque «제1항청구» : World → Entity → Prop
 
 opaque «업으로실시» : World → Entity → Prop
 
@@ -1473,8 +1450,6 @@ opaque «분쟁상대방» : World → Entity → Prop
 
 opaque «조정» : World → Entity → Entity → Prop
 
-opaque «구성3인» : World → Entity → Entity → Prop
-
 opaque «조정기간연장» : World → Entity → Entity → Prop
 
 opaque «조정부구성운영사항» : World → Entity → Prop
@@ -1605,8 +1580,6 @@ opaque «시험서류» : World → Entity → Prop
 
 opaque «신청접수» : World → Entity → Entity → Prop
 
-opaque «제56조3항2호품종» : World → Entity → Prop
-
 opaque «비공개요청» : World → Entity → Entity → Prop
 
 opaque «출원공개» : World → Entity → Prop
@@ -1648,8 +1621,6 @@ opaque «자수사건» : World → Entity → Entity → Prop
 opaque «죄» : World → Entity → Entity → Prop
 
 opaque «거짓표시위반» : World → Entity → Prop
-
-opaque «제89조위반» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
 
@@ -1829,7 +1800,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 당사자 (x 는 사건 k 의 당사자), 대표권 (x 가 y 를 대표함)
     act := fun w (x, k, y) => (∀ z : Entity, ((«당사자» w z k) → («대표권» w x z)))
     --| 면제: 제5조행위 (e 는 제5조제1호부터 제4호까지의 행위 중 하나)
-    exempt := fun w (x, k, y) => (∃ e : Entity, ((«제5조행위» w e) ∧ Sym.«행위자» w e x))
+    exempt := fun w (x, k, y) => (∃ e : Entity, ((«□행위» (.ref "L011633.A5") w e) ∧ Sym.«행위자» w e x))
     --| 대체 이행: 신고 (e 는 농림축산식품부장관 또는 해양수산부장관에게 하는 신고 사건), 대표자선정 (x 가 대표자 y 를 선정하여 신고함)
     alt := fun w (x, k, y) => (∃ e y : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («대표자선정» w x y))) }
 
@@ -1853,7 +1824,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관), 해양수산부장관 (x 는 해양수산부장관), 심판위원회위원장 (심판위원회 위원장 (정의어))
     subject := fun w (x, a, e) => ((«농림축산식품부장관» w x) ∨ («해양수산부장관» w x) ∨ («심판위원회위원장» w x))
     --| 조건: 품종보호절차 (x 는 품종보호에 관한 절차를 밟는 당사자 (복수당사자 조건)), 제5조위반 (x 는 제5조를 위반한 절차), 준용특허3조위반 (x 는 제15조에 따라 준용되는 특허법 제3조제1항을 위반한 절차), 방식위반 (x 는 이 법 또는 명령에서 정한 방식을 위반한 절차), 수수료미납 (x 는 제125조에 따라 납부할 수수료를 납부하지 아니한 절차)
-    cond := fun w (x, a, e) => ((«품종보호절차» w a) ∧ ((«제5조위반» w a) ∨ («준용특허3조위반» w a) ∨ («방식위반» w a) ∨ («수수료미납» w a)))
+    cond := fun w (x, a, e) => ((«품종보호절차» w a) ∧ ((«□위반» (.ref "L011633.A5") w a) ∨ («준용특허□위반» (.ref "L011633.A3") w a) ∨ («방식위반» w a) ∨ («수수료미납» w a)))
     --| 행위: 보정명령 (사건 e 에서 절차 x 에 대해 보정을 명함)
     act := fun w (x, a, e) => (∃ e : Entity, ((«보정명령» w e a) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a)) }
 
@@ -1875,7 +1846,7 @@ def A10.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 농림해양장관심판위원장 (x 는 농림축산식품부장관, 해양수산부장관 또는 심판위원회 위원장)
     subject := fun w (x, k, a, e) => («농림해양장관심판위원장» w x)
     --| 조건: 무효처분 (x 는 제9조에 따른 보정명령 불이행에 대해 한 품종보호 절차의 무효 처분), 천재지변불가항력 (x 가 지정기간을 지키지 못한 사유가 천재지변 또는 그 밖의 불가피한 사유에 의한 것으로 인정됨), 기한14일1년 (사건 a 로부터 사건 e 까지 14일 이내 또는 1년 이내), 청구 (x 는 청구 (청구취지·청구원인으로 특정))
-    cond := fun w (x, k, a, e) => ((«무효처분» w k) ∧ (Sym.evaluative2 "천재지변이나 그 밖의 불가피한 사유" "L011633.A10.P2" w k a) ∧ («기한14일1년» w a e) ∧ («청구/2» w e x))
+    cond := fun w (x, k, a, e) => ((«무효처분» w k) ∧ (Sym.evaluative2 "천재지변이나 그 밖의 불가피한 사유" "L011633.A10.P2" w k a) ∧ («기한□□» (.period { days := 14 }) (.period { years := 1 }) w a e) ∧ («청구/2» w e x))
     --| 행위: 무효처분취소 (x 는 제10조제1항에 따른 무효처분을 취소하는 처분)
     act := fun w (x, k, a, e) => (∃ e2 : Entity, ((«무효처분취소» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 k)) }
 
@@ -2583,7 +2554,7 @@ def A43.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 신고취지 (x 는 신고 취지), 사유발생 (사건 e 로 사유 c 가 발생함)
     cond := fun w (x, e, c, a) => (∃ b : Entity, ((«신고취지» w b) ∧ («사유발생» w a b)))
     --| 행위: 농림해양장관 (x 는 농림축산식품부장관 또는 해양수산부장관), 신고 (e 는 농림축산식품부장관 또는 해양수산부장관에게 하는 신고 사건), 기한30일 (사건 a 로부터 사건 e 까지 30일 이내)
-    act := fun w (x, e, c, a) => (∃ y : Entity, ((«농림해양장관» w y) ∧ (∃ e2 c2 : Entity, ((«신고/3» w e2 x y) ∧ («기한30일» w a e2))))) }
+    act := fun w (x, e, c, a) => (∃ y : Entity, ((«농림해양장관» w y) ∧ (∃ e2 c2 : Entity, ((«신고/3» w e2 x y) ∧ (Quantity.span .le ({ days := 30 }) w a e2))))) }
 
 --| 식물신품종 보호법 · L011633.A44.P1 · 규범 N1 (permission)
 --| 심결 확정 또는 소송절차 완결까지 중지 가능 (기간 조건 cond 에 포함)
@@ -3141,7 +3112,7 @@ def A63.N3 : NormB (Entity × Entity) :=
     --| 주체: 통상실시권자 (통상실시권자 개체)
     subject := fun w (y, k) => («통상실시권자» w y)
     --| 조건: 제67조통상실시권 (x 는 제67조에 따른 재정 통상실시권)
-    cond := fun w (y, k) => ((«제67조통상실시권» w k) ∧ («소유» w y k))
+    cond := fun w (y, k) => ((«□통상실시권» (.ref "L011633.A67") w k) ∧ («소유» w y k))
     --| 행위: 이전 (e 는 전용실시권 k 의 이전 행위), 실시사업이전 (이전 e 가 실시사업과 같이 이루어짐)
     act := fun w (y, k) => (∃ e : Entity, ((«이전/1» w e) ∧ («실시사업이전» w e))) }
 
@@ -3153,7 +3124,7 @@ def A63.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 통상실시권자 (통상실시권자 개체)
     subject := fun w (y, k, z) => («통상실시권자» w y)
     --| 조건: 제67조통상실시권 (x 는 제67조에 따른 재정 통상실시권)
-    cond := fun w (y, k, z) => ((«소유» w y k) ∧ ¬ («제67조통상실시권» w k))
+    cond := fun w (y, k, z) => ((«소유» w y k) ∧ ¬ («□통상실시권» (.ref "L011633.A67") w k))
     --| 행위: 이전 (e 는 전용실시권 k 의 이전 행위)
     act := fun w (y, k, z) => (∃ e : Entity, ((«이전/1» w e) ∧ Sym.«행위자» w e y))
     --| 면제: 이전 (e 는 전용실시권 k 의 이전 행위), 실시사업이전 (이전 e 가 실시사업과 같이 이루어짐), 일반승계이전 (이전 e 가 상속 또는 그 밖의 일반승계임)
@@ -3169,7 +3140,7 @@ def A63.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 통상실시권자 (통상실시권자 개체)
     subject := fun w (y, k, z, a) => («통상실시권자» w y)
     --| 조건: 제67조통상실시권 (x 는 제67조에 따른 재정 통상실시권)
-    cond := fun w (y, k, z, a) => ((«소유» w y k) ∧ ¬ («제67조통상실시권» w k))
+    cond := fun w (y, k, z, a) => ((«소유» w y k) ∧ ¬ («□통상실시권» (.ref "L011633.A67") w k))
     --| 행위: 질권설정 (e 는 전용실시권 k 를 목적으로 하는 질권 설정 행위)
     act := fun w (y, k, z, a) => (∃ e : Entity, ((«질권설정/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e k))
     --| 면제: 동의 (사건 e 는 다른 공유자의 동의 (대상 행위 y))
@@ -3256,9 +3227,9 @@ def A67.N2 : NormB (Entity) :=
     --| 주체: 보호품종
     subject := fun w y => («보호품종» w y)
     --| 조건: 품종보호설정후3년 (x 는 품종보호권 설정등록일부터 3년이 지나지 아니한 보호품종)
-    cond := fun w y => («품종보호설정후3년» w y)
+    cond := fun w y => («품종보호설정후□» (.period { years := 3 }) w y)
     --| 행위: -
-    act := fun w y => (∀ r : Entity, ((«제1항적용» w r) → ¬ («적용» w r y))) }
+    act := fun w y => (∀ r : Entity, ((«□적용» (.ref "L011633.A67.P1") w r) → ¬ («적용» w r y))) }
 
 --| 식물신품종 보호법 · L011633.A67.P3 · 규범 N3 (obligation)
 --| 검토 대상 필요성은 통상실시권 설정 필요성
@@ -3280,11 +3251,11 @@ def A67.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관청 (x 는 농림축산식품부장관 또는 해양수산부장관)
     subject := fun w (x, e, r) => («관청» w x)
     --| 조건: 재정행위 (사건 e 는 농림축산식품부장관 또는 해양수산부장관의 재정 행위), 통상실시권 (x 는 통상실시권)
-    cond := fun w (x, e, r) => ((«재정행위» w e x) ∧ («통상실시권» w r) ∧ ¬ («제1항제4호청구» w e))
+    cond := fun w (x, e, r) => ((«재정행위» w e x) ∧ («통상실시권» w r) ∧ ¬ («□청구» (.ref "L011633.A67.P1.I4") w e))
     --| 행위: 주목적공급조건 (통상실시권 x 가 국내 수요를 위한 공급을 주목적으로 실시되어야 한다는 조건)
     act := fun w (x, e, r) => (∃ c : Entity, ((«주목적공급조건» w r c) ∧ («조건부과» w e r c)))
     --| 면제: -
-    exempt := fun w (x, e, r) => («제1항제4호청구» w e) }
+    exempt := fun w (x, e, r) => («□청구» (.ref "L011633.A67.P1.I4") w e) }
 
 --| 식물신품종 보호법 · L011633.A67.P5 · 규범 N5 (power)
 --| 취지: 불공정 거래행위 시정 목적의 재정
@@ -3294,7 +3265,7 @@ def A67.N5 : NormB (Entity × Entity) :=
     --| 주체: 관청 (x 는 농림축산식품부장관 또는 해양수산부장관)
     subject := fun w (x, e) => («관청» w x)
     --| 조건: 재정행위 (사건 e 는 농림축산식품부장관 또는 해양수산부장관의 재정 행위), 불공정거래시정 (사건 a 에서 불공정 거래행위 사항을 시정하기 위해 품종 x 를 실시할 필요가 있음)
-    cond := fun w (x, e) => (∃ a y : Entity, ((«재정행위» w e x) ∧ («불공정거래시정» w a y) ∧ («제1항제4호청구» w e)))
+    cond := fun w (x, e) => (∃ a y : Entity, ((«재정행위» w e x) ∧ («불공정거래시정» w a y) ∧ («□청구» (.ref "L011633.A67.P1.I4") w e)))
     --| 행위: 대가고려 (사건 e 에서 재정 취지를 대가 결정 시 고려함)
     act := fun w (x, e) => (∃ g : Entity, ((∃ auto10 : Entity, ((«취지» w auto10) ∧ («대가고려» w g auto10))) ∧ Sym.«행위자» w g x)) }
 
@@ -3456,7 +3427,7 @@ def A75.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 품종보호권 (x 는 품종보호권), 품종보호권자
     cond := fun w (x, e, y, z) => ((«품종보호권» w y) ∧ («품종보호권자» w x))
     --| 행위: 포기 (x 가 대상 y 를 포기하는 행위), 질권자 (x 는 질권자 (질권 L001706.A329 의 주체)), 전용실시권자 (전용실시권자 개체), 제61조제4항통상실시권자 (x 는 제61조제4항에 따른 통상실시권자), 제63조제1항통상실시권자 (x 는 제63조제1항에 따른 통상실시권자), 동의 (사건 e 는 다른 공유자의 동의 (대상 행위 y))
-    act := fun w (x, e, y, z) => (∃ e : Entity, ((«포기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ ¬ (∃ z : Entity, (((«질권자» w z) ∨ («전용실시권자» w z) ∨ («제61조제4항통상실시권자» w z) ∨ («제63조제1항통상실시권자» w z)) ∧ («동의» w z e))))) }
+    act := fun w (x, e, y, z) => (∃ e : Entity, ((«포기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ ¬ (∃ z : Entity, (((«질권자» w z) ∨ («전용실시권자» w z) ∨ («□통상실시권자» (.ref "L011633.A61.P4") w z) ∨ («□통상실시권자» (.ref "L011633.A63.P1") w z)) ∧ («동의» w z e))))) }
 
 --| 식물신품종 보호법 · L011633.A75.P2 · 규범 N2 (prohibition)
 --| 동의자 z 는 질권자 또는 제61조제4항 통상실시권자
@@ -3468,7 +3439,7 @@ def A75.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 전용실시권 (x 는 전용실시권), 전용실시권자 (전용실시권자 개체)
     cond := fun w (x, e, y, z) => ((«전용실시권» w y) ∧ («전용실시권자» w x))
     --| 행위: 포기 (x 가 대상 y 를 포기하는 행위), 질권자 (x 는 질권자 (질권 L001706.A329 의 주체)), 제61조제4항통상실시권자 (x 는 제61조제4항에 따른 통상실시권자), 동의 (사건 e 는 다른 공유자의 동의 (대상 행위 y))
-    act := fun w (x, e, y, z) => (∃ e : Entity, ((«포기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ ¬ (∃ z : Entity, (((«질권자» w z) ∨ («제61조제4항통상실시권자» w z)) ∧ («동의» w z e))))) }
+    act := fun w (x, e, y, z) => (∃ e : Entity, ((«포기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ ¬ (∃ z : Entity, (((«질권자» w z) ∨ («□통상실시권자» (.ref "L011633.A61.P4") w z)) ∧ («동의» w z e))))) }
 
 --| 식물신품종 보호법 · L011633.A75.P3 · 규범 N3 (prohibition)
 def A75.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -3637,7 +3608,7 @@ def A83.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 품종보호권 (x 는 품종보호권), 전용실시권 (x 는 전용실시권)
     subject := fun w (x, e, m, s, b) => ((«품종보호권» w x) ∨ («전용실시권» w x))
     --| 조건: 제1항청구 (사건 e 는 제1항에 따른 청구)
-    cond := fun w (x, e, m, s, b) => ((«제1항청구» w e) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, e, m, s, b) => ((«□청구» (.ref "L011633.A83.P1") w e) ∧ Sym.«행위자» w e x)
     --| 행위: 침해조성물건 (물건 m 은 침해행위를 조성한 물건), 침해제공설비 (설비 s 는 침해행위에 제공된 설비), 침해예방행위 (행위 b 는 침해 예방에 필요한 행위)
     act := fun w (x, e, m, s, b) => ((∃ m : Entity, ((«침해조성물건» w m e) ∧ («폐기청구» w e m))) ∨ (∃ s : Entity, ((«침해제공설비» w s e) ∧ («제거청구» w e s))) ∨ (∃ b : Entity, ((«침해예방행위» w b e) ∧ («필요청구» w e b)))) }
 
@@ -3956,7 +3927,7 @@ def A104.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 재정서등본송달 (사건 e 에서 재정서 등본 c 가 당사자 y 에게 송달됨)
     cond := fun w (x, i, a, e) => («재정서등본송달/2» w a x)
     --| 행위: 소제기 (사건 e 로 x 가 소를 제기함), 대가소송 (사건 k 는 대가 i 에 대하여 제104조제1항에 따라 제기된 소송이다), 기간내 (사건 e 가 기준 사건 a 로부터 기간 d 이내에 있음)
-    act := fun w (x, i, a, e) => (∃ b : Entity, (∃ e : Entity, ((«소제기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («대가소송/1» w b) ∧ (∃ auto13 : Entity, ((«30일» w auto13) ∧ («기간내» w e a auto13)))))) }
+    act := fun w (x, i, a, e) => (∃ b : Entity, (∃ e : Entity, ((«소제기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («대가소송/1» w b) ∧ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { days := 30 })) ∧ («기간내» w e a auto13)))))) }
 
 --| 식물신품종 보호법 · L011633.A104.P3 · 규범 N3 (obligation)
 --| 피고는 품종보호권자·전용실시권자·통상실시권자 중 하나
@@ -4076,7 +4047,7 @@ def A109.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 등록출원 (사건 e 는 품종명칭 등록출원 (c 는 출원된 품종명칭))
     cond := fun w (x, y, i, a) => ((«등록출원» w a i) ∧ («거절이유2to4» w i) ∧ Sym.«행위자» w a x)
     --| 행위: 거절이유통보 (사건 e 에서 심사관이 등록출원인 y 에게 이유 c 를 통보)
-    act := fun w (x, y, i, a) => (∃ e c : Entity, ((«거절이유통보» w e x y) ∧ Sym.«내용» w e c ∧ (∃ auto14 : Entity, ((«30일» w auto14) ∧ («새품종명칭제출기간» w e auto14))))) }
+    act := fun w (x, y, i, a) => (∃ e c : Entity, ((«거절이유통보» w e x y) ∧ Sym.«내용» w e c ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { days := 30 })) ∧ («새품종명칭제출기간» w e auto14))))) }
 
 --| 식물신품종 보호법 · L011633.A109.P6 · 규범 N6 (obligation)
 def A109.N6 : NormB (Entity × Entity × Entity) :=
@@ -4177,7 +4148,7 @@ def A112.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, e, y) => («농림축산식품부장관» w x)
     --| 조건: 결정 (x 는 결정)
-    cond := fun w (x, e, y) => ((«결정» w e) ∧ («제2항결정» w e))
+    cond := fun w (x, e, y) => ((«결정» w e) ∧ («□결정» (.ref "L011633.A112.P2") w e))
     --| 행위: 송달 (x 는 송달), 품종명칭등록출원인 (x 는 품종명칭 등록을 받으려는 자)
     act := fun w (x, e, y) => (∃ e2 : Entity, (∃ d : Entity, ((«등본» w d) ∧ («송달» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 d ∧ (∀ y : Entity, (((«품종명칭등록출원인» w y) ∨ («품종명칭등록이의신청인» w y)) → Sym.«상대방» w e2 y))))) }
 
@@ -4263,7 +4234,7 @@ def A117.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 품종명칭취소 (x 는 품종명칭 취소 처분 또는 그 대상), 등록품종명칭 (x 는 품종명칭 등록원부에 등록된 품종명칭), 출원인 (x 는 품종보호 출원인이다)
     cond := fun w (x, i, e, y) => ((«품종명칭취소» w i) ∧ («등록품종명칭» w i) ∧ («출원인/2» w y i))
     --| 행위: 취소사유통보 (e 는 출원인에게 취소사유를 통보하는 사건), 새품종명칭제출 (e 는 출원인이 새로운 품종명칭을 제출하는 사건)
-    act := fun w (x, i, e, y) => (∃ e : Entity, ((«취소사유통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e i ∧ (∃ e2 : Entity, ((«새품종명칭제출/1» w e2) ∧ Sym.«행위자» w e2 y ∧ Sym.«대상» w e2 i ∧ («30일이내» w e e2))))) }
+    act := fun w (x, i, e, y) => (∃ e : Entity, ((«취소사유통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e i ∧ (∃ e2 : Entity, ((«새품종명칭제출/1» w e2) ∧ Sym.«행위자» w e2 y ∧ Sym.«대상» w e2 i ∧ (Quantity.span .le ({ days := 30 }) w e e2))))) }
 
 --| 식물신품종 보호법 · L011633.A118.P1.I1 · 규범 N1 (constitutive)
 --| 원문은 두는 행위의 목록 항목; 수행 사항 자체를 규율
@@ -4402,7 +4373,7 @@ def A119.N5 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k) => («조정신청받음» w x k)
     --| 행위: 구성3인 (사건 e 에서 조정부 k 를 3명의 위원으로 구성), 조정부 (x 는 종자위원회의 조정부)
-    act := fun w (x, k) => (∃ e b : Entity, ((«구성3인/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («조정부» w b))) }
+    act := fun w (x, k) => (∃ e b : Entity, ((«구성□» (.count 3 "인") w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («조정부» w b))) }
 
 --| 식물신품종 보호법 · L011633.A119.P4 · 규범 N6 (obligation)
 --| 단서는 exempt. 기한 조정기한내 는 불확정 시간 술어
@@ -4475,7 +4446,7 @@ def A122.N2 : NormB (Entity × Entity) :=
     --| 조건: 출석요구 (사건 e: 종자위원회 x 가 당사자 y 에게 출석을 요구함), 서류제출요구 (사건 e: 종자위원회 x 가 y 에게 관계 서류 c 의 제출을 요구함)
     cond := fun w (x, e) => (∃ y : Entity, ((«출석요구» w e x y) ∨ («서류제출요구» w e x y)))
     --| 행위: 회의개최일7일전서면 (회의 개최일 7일 전까지 서면으로)
-    act := fun w (x, e) => («회의개최일7일전서면/1» w e) }
+    act := fun w (x, e) => («회의개최일□전서면» (.period { days := 7 }) w e) }
 
 --| 식물신품종 보호법 · L011633.A122.P3 · 규범 N3 (obligation)
 --| 서면 기재 사항
@@ -4654,7 +4625,7 @@ def A126.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 반환청구 (e 는 납부자 x 가 수수료 반환을 청구하는 사건), 잘못납부 (x 는 잘못 납부된 경우이다)
     cond := fun w (x, i, a, e) => ((«반환청구» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («잘못납부/2» w x i))
     --| 행위: 3년이내 (수수료를 납부한 날부터 3년 이내)
-    act := fun w (x, i, a, e) => (∃ auto19 : Entity, ((«납부일» w auto19) ∧ (Sym.timely "수수료를 납부한 날부터 3년 이내" "L011633.A126.P5" w auto19 e))) }
+    act := fun w (x, i, a, e) => (∃ auto19 : Entity, ((«납부일» w auto19) ∧ (Quantity.span .le ({ years := 3 }) w auto19 e))) }
 
 --| 식물신품종 보호법 · L011633.A127 · 규범 N1 (obligation)
 --| 주체 '이 법에 따른 모든 서류'의 작성자를 개인서류작성자로 두었으나 원문에 작성자 명시는 없음
@@ -4716,7 +4687,7 @@ def A128.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관), 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (z, i, x) => (∃ w' : Entity, (((«농림축산식품부장관» w w') ∨ («해양수산부장관» w w')) ∧ Sym.«행위자» w z w'))
     --| 조건: 신청접수 (장관이 x 로부터 y 신청을 받은 것), 제56조3항2호품종 (x 는 제56조제3항제2호에 해당하는 품종), 품종보호출원인 (x 는 제30조제1항에 따라 품종보호를 출원하는 출원인), 비공개요청 (출원인 x 가 y 의 비공개를 요청), 출원공개 (x 는 출원공개된 품종보호 출원)
-    cond := fun w (z, i, x) => (∃ e : Entity, (((«신청접수/1» w e) ∧ Sym.«행위자» w e z ∧ Sym.«대상» w e i ∧ ((«제56조3항2호품종» w i) ∧ (∃ p : Entity, ((«품종보호출원인» w p) ∧ («비공개요청» w p i))))) ∨ ((«출원공개» w i) ∧ ¬ («출원공개» w i))))
+    cond := fun w (z, i, x) => (∃ e : Entity, (((«신청접수/1» w e) ∧ Sym.«행위자» w e z ∧ Sym.«대상» w e i ∧ ((«□품종» (.ref "L011633.A56.P3.I2") w i) ∧ (∃ p : Entity, ((«품종보호출원인» w p) ∧ («비공개요청» w p i))))) ∨ ((«출원공개» w i) ∧ ¬ («출원공개» w i))))
     --| 행위: -
     act := fun w (z, i, x) => ¬ («허가» w z i) }
 
@@ -4802,7 +4773,7 @@ def A135.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조))
     subject := fun w (x, k, y) => ((«법인» w x) ∨ («개인» w x))
     --| 조건: 법인대표자 (x 는 법인의 대표자), 대리인 (x 는 y (본인) 의 대리인), 사용인 (x 는 법인 또는 개인의 사용인이나 그 밖의 종업원), 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐)), 업무관련 (사건 k 가 법인 또는 개인 x 의 업무에 관하여 이루어짐), 위반행위 (c 는 사건 k 의 위반행위(제131조제1항 또는 제133조 위반))
-    cond := fun w (x, k, y) => (∃ y : Entity, (((«법인대표자» w y) ∨ («대리인» w y x) ∨ («사용인» w y)) ∧ («행위» w k) ∧ Sym.«행위자» w k y ∧ («업무관련» w k x) ∧ ((∃ auto20 : Entity, ((«제131조제1항» w auto20) ∧ («위반행위» w k auto20))) ∨ (∃ auto21 : Entity, ((«제133조» w auto21) ∧ («위반행위» w k auto21))))))
+    cond := fun w (x, k, y) => (∃ y : Entity, (((«법인대표자» w y) ∨ («대리인» w y x) ∨ («사용인» w y)) ∧ («행위» w k) ∧ Sym.«행위자» w k y ∧ («업무관련» w k x) ∧ ((∃ auto20 : Entity, ((Quantity.denotes w auto20 (.ref "L011633.A131.P1")) ∧ («위반행위» w k auto20))) ∨ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.ref "L011633.A133")) ∧ («위반행위» w k auto21))))))
     --| 행위: 벌금형부과 (x 에게 해당 조문의 벌금형을 과함)
     act := fun w (x, k, y) => («벌금형부과» w x k)
     --| 면제: 상당주의감독 (상당한 주의와 감독을 게을리하지 아니한)
@@ -4850,7 +4821,8 @@ def A134.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e k : Entity, (Sym.NormB.violatedBy A134.N1 w (x, e, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 식물신품종 보호법 · L011633.A12.P3 · 간주 «접수된 것»
 def A12.P3 : Deeming :=

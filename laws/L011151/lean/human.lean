@@ -130,7 +130,6 @@ opaque «참여/1» : World → Entity → Prop
 opaque «청문실시/1» : World → Entity → Prop
 opaque «체결» : World → Entity → Entity → Prop
 opaque «체계적수급관리» : World → Entity → Prop
-opaque «최소1회» : World → Entity → Prop
 opaque «출연보조/3» : World → Entity → Entity → Entity → Prop
 opaque «취업/1» : World → Entity → Prop
 opaque «포함» : World → Entity → Entity → Prop
@@ -145,6 +144,10 @@ opaque «합격/1» : World → Entity → Prop
 opaque «합격간주» : World → Entity → Entity → Prop
 opaque «합리적수립» : World → Entity → Prop
 opaque «현장이탈» : World → Entity → Entity → Prop
+
+opaque «□기간» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «최소□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -177,8 +180,6 @@ opaque «시행계획» : World → Entity → Entity → Prop
 opaque «시행계획수립» : World → Entity → Entity → Prop
 
 opaque «시행계획시행» : World → Entity → Entity → Prop
-
-opaque «5년주기» : World → Entity → Entity → Prop
 
 opaque «문화유산기본계획» : World → Entity → Prop
 
@@ -458,8 +459,6 @@ opaque «금고» : World → Entity → Prop
 
 opaque «집행유예» : World → Entity → Prop
 
-opaque «18세미만» : World → Entity → Prop
-
 opaque «건축사법위반실형결격» : World → Entity → Prop
 
 opaque «이법위반실형결격» : World → Entity → Prop
@@ -537,8 +536,6 @@ opaque «무효로하다» : World → Entity → Entity → Prop
 opaque «응시자격정지» : World → Entity → Entity → Prop
 
 opaque «시험시행일» : World → Entity → Entity → Prop
-
-opaque «3년기간» : World → Entity → Entity → Prop
 
 opaque «국가유산수리기술자등» : World → Entity → Prop
 
@@ -1222,8 +1219,6 @@ opaque «국가유산수리위탁» : World → Entity → Entity → Prop
 
 opaque «국가지원시행» : World → Entity → Entity → Prop
 
-opaque «제1항제4호해당» : World → Entity → Prop
-
 opaque «발주자» : World → Entity → Prop
 
 opaque «국가유산청» : World → Entity → Prop
@@ -1552,7 +1547,7 @@ def «국가유산소유자» : World → Entity → Entity → Prop :=
 
 --| 국가유산수리 등에 관한 법률 · L011151.A9 · 정의 «결격자»
 def «결격자» : World → Entity → Prop :=
-  fun w x => ((«18세미만» w x) ∨ («피성년후견인» w x) ∨ («피한정후견인» w x) ∨ («건축사법위반실형결격» w x) ∨ («이법위반실형결격» w x) ∨ («집행유예결격» w x) ∨ («자격취소결격» w x))
+  fun w x => ((Quantity.ageIs .lt 18 w x) ∨ («피성년후견인» w x) ∨ («피한정후견인» w x) ∨ («건축사법위반실형결격» w x) ∨ («이법위반실형결격» w x) ∨ («집행유예결격» w x) ∨ («자격취소결격» w x))
 
 --| 국가유산수리 등에 관한 법률 · L011151.A41 · 정의 «감리업자겸수리업자»
 def «감리업자겸수리업자» : World → Entity → Prop :=
@@ -1560,11 +1555,11 @@ def «감리업자겸수리업자» : World → Entity → Prop :=
 
 --| 국가유산수리 등에 관한 법률 · L011151.A41_2.P1.I4 · 정의 «제1항제4호사업»
 def «제1항제4호사업» : World → Entity → Prop :=
-  fun w k => ((«재단사업/1» w k) ∧ («국가유산수리» w k) ∧ («제1항제4호해당» w k))
+  fun w k => ((«재단사업/1» w k) ∧ («국가유산수리» w k) ∧ («□해당» (.ref "L011151.A41_2.P1.I4") w k))
 
 --| 국가유산수리 등에 관한 법률 · L011151.A41_2.P5 · 정의 «제1항제4호해당국가유산수리»
 def «제1항제4호해당국가유산수리» : World → Entity → Prop :=
-  fun w k => ((«국가유산수리» w k) ∧ («제1항제4호해당» w k))
+  fun w k => ((«국가유산수리» w k) ∧ («□해당» (.ref "L011151.A41_2.P1.I4") w k))
 
 --| 국가유산수리 등에 관한 법률 · L011151.A51.P1 · 정의 «수수료납부자»
 def «수수료납부자» : World → Entity → Prop :=
@@ -1620,7 +1615,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기본계획 (c 는 국가유산수리등에 관한 기본계획이다 (a 는 수립 사건)), 시도지사 (x 는 시ㆍ도지사)
     cond := fun w (x, c, a) => (∃ y : Entity, ((«기본계획/1» w c) ∧ («시도지사» w y) ∧ («의견청취» w a y)))
     --| 행위: 기본계획수립 (사건 e 는 개체 c 인 기본계획을 수립하는 사건), 5년주기 (사건 e 가 5년마다 반복되는 주기임을 나타냄 (인자: 사건, 기본계획))
-    act := fun w (x, c, a) => (∃ e : Entity, ((«기본계획수립» w e c) ∧ Sym.«행위자» w e x ∧ («5년주기» w e c))) }
+    act := fun w (x, c, a) => (∃ e : Entity, ((«기본계획수립» w e c) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ years := 5 }) w e c))) }
 
 --| 국가유산수리 등에 관한 법률 · L011151.A4.P2 · 규범 N2 (obligation)
 def A4.N2 : NormB (Entity × Entity × Entity) :=
@@ -2221,7 +2216,7 @@ def A8.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (s, y) => True
     --| 행위: 연간시행 (연도 y 에 시험 s 가 시행됨)
-    act := fun w (s, y) => (∀ y : Entity, ((«연간시행» w y s) → («최소1회» w y)))
+    act := fun w (s, y) => (∀ y : Entity, ((«연간시행» w y s) → («최소□» (.count 1 "회") w y)))
     --| 면제: 수급적절성 (수급 인원 등을 고려하여 시험을 실시하기가 적절하지 아니한 경우)
     exempt := fun w (s, y) => (OT.evaluative "수급 인원 등을 고려하여 시험을 실시하기가 적절하지 아니한 경우" "L011151.A8.P3" w y) }
 
@@ -2399,7 +2394,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 부정행위 (x 는 국가유산수리기술자 자격시험 또는 국가유산수리기능자 자격시험에서 부정행위를 한 응시자), 시험시행일 (시험 k 의 시행일 a)
     cond := fun w (x, y, a) => (∃ k : Entity, ((«부정행위» w y) ∧ («시험시행일» w k a)))
     --| 행위: 응시자격정지 (사건 e 로 x 의 응시자격을 정지함 (기간 3년)), 3년기간 (사건 a 로부터 3년간 지속되는 기간)
-    act := fun w (x, y, a) => (∃ e : Entity, ((«응시자격정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («3년기간» w e a))) }
+    act := fun w (x, y, a) => (∃ e : Entity, ((«응시자격정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («□기간» (.period { years := 3 }) w e a))) }
 
 --| 국가유산수리 등에 관한 법률 · L011151.A13_2.P1 · 규범 N1 (obligation)
 def A13_2.N1 : NormB (Entity × Entity) :=
@@ -4162,7 +4157,8 @@ def A58.I1 : SanctionB :=
     --| 부과 요건: 등록유효 (x 가 등록 요건을 갖추어 등록을 한 상태), 국가유산수리업등 (x 는 국가유산수리업, 국가유산실측설계업 또는 국가유산감리업), 영위 (x 가 국가유산수리업등을 영위함 (y 는 그 업)), 등록 (x 가 국가유산수리업등의 등록을 함 (제14조제1항에 따른 등록))
     trigger := fun w x => (∃ y : Entity, ((¬ («등록유효» w x) ∧ («국가유산수리업등» w y) ∧ («영위» w x y)) ∨ ((«등록» w x) ∧ («영위» w x y) ∧ («부정한방법» w x))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국가유산수리 등에 관한 법률 · L011151.A58.I2 · 징역 (필수, 법원)
 def A58.I2 : SanctionB :=
@@ -4172,7 +4168,8 @@ def A58.I2 : SanctionB :=
     --| 부과 요건: 정지처분 (x 에 대해 자격정지 또는 영업정지 처분이 있음 (제47조·제48조·제49조)), 정지기간중 (사건 a 가 x 에 대한 정지처분의 정지기간 중에 일어남), 업무수행 (x 가 업무 y 를 수행한다)
     trigger := fun w x => (∃ y : Entity, ((«정지처분» w x) ∧ (∃ a : Entity, ((«정지기간중» w a x) ∧ («업무수행» w x y)))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국가유산수리 등에 관한 법률 · L011151.A58.I3 · 징역 (필수, 법원)
 def A58.I3 : SanctionB :=
@@ -4182,7 +4179,8 @@ def A58.I3 : SanctionB :=
     --| 부과 요건: 성명대여 (x 가 y 에게 자기의 성명을 사용하여 국가유산수리등의 업무를 하게 함 (제10조제3항 위반)), 타인성명사용 (x 가 다른 국가유산수리기술자·기능자의 성명을 사용하여 업무를 함)
     trigger := fun w x => (∃ y : Entity, ((«성명대여» w x y) ∨ («타인성명사용» w x y)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국가유산수리 등에 관한 법률 · L011151.A58.I3_2 · 징역 (필수, 법원)
 def A58.I3_2 : SanctionB :=
@@ -4192,7 +4190,8 @@ def A58.I3_2 : SanctionB :=
     --| 부과 요건: 자격증대여 (x 가 y 자격증을 대여하거나 대여받음 (제10조제4항 위반)), 자격증알선 (x 가 자격증 대여·대여받기를 알선함)
     trigger := fun w x => (∃ y : Entity, ((«자격증대여» w x y) ∨ («자격증알선» w x)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국가유산수리 등에 관한 법률 · L011151.A58.I4 · 징역 (필수, 법원)
 def A58.I4 : SanctionB :=
@@ -4202,7 +4201,8 @@ def A58.I4 : SanctionB :=
     --| 부과 요건: 설계승인 (사건 a 에 대해 설계승인이 받아짐 (제33조의2제1항)), 발주 (x 가 y 국가유산 등의 수리를 발주함), 수리대상 (x 는 국가유산 등의 수리 대상)
     trigger := fun w x => (∃ a y : Entity, (¬ («설계승인» w a y) ∧ («발주» w x y) ∧ («수리대상» w y)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국가유산수리 등에 관한 법률 · L011151.A59 · 징역 (필수, 법원)
 def A59.N1_2 : SanctionB :=
@@ -4222,7 +4222,8 @@ def A60.I1 : SanctionB :=
     --| 부과 요건: 부정방법인증 (x 가 거짓이나 그 밖의 부정한 방법으로 인증 c 를 받음)
     trigger := fun w x => (∃ c : Entity, («부정방법인증» w x c))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 국가유산수리 등에 관한 법률 · L011151.A60.I2 · 벌금 (필수, 법원)
 def A60.I2 : SanctionB :=
@@ -4232,7 +4233,8 @@ def A60.I2 : SanctionB :=
     --| 부과 요건: 인증표시위반 (x 가 제7조의4제4항을 위반하여 인증표시 c 를 함)
     trigger := fun w x => (∃ c : Entity, («인증표시위반» w x c))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 국가유산수리 등에 관한 법률 · L011151.A60.I3 · 벌금 (필수, 법원)
 def A60.I3 : SanctionB :=
@@ -4242,7 +4244,8 @@ def A60.I3 : SanctionB :=
     --| 부과 요건: 기술자미배치 (x 가 국가유산수리기술자 y 를 현장에 배치하지 아니함)
     trigger := fun w x => (∃ y : Entity, («기술자미배치» w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 국가유산수리 등에 관한 법률 · L011151.A60.I4 · 벌금 (필수, 법원)
 def A60.I4 : SanctionB :=
@@ -4252,7 +4255,8 @@ def A60.I4 : SanctionB :=
     --| 부과 요건: 점검거부방해기피 (x 가 제37조제1항에 따른 점검을 거부·방해 또는 기피함)
     trigger := fun w x => (∃ y : Entity, («점검거부방해기피» w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 국가유산수리 등에 관한 법률 · L011151.A60.I5 · 벌금 (필수, 법원)
 def A60.I5 : SanctionB :=
@@ -4262,7 +4266,8 @@ def A60.I5 : SanctionB :=
     --| 부과 요건: 직무사실누설 (x 가 직무상 알게 된 사실 c 를 누설함)
     trigger := fun w x => (∃ c : Entity, («직무사실누설» w x c))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 국가유산수리 등에 관한 법률 · L011151 · 간주 «위원회 심의»
 def A4_2.P6 : Deeming :=

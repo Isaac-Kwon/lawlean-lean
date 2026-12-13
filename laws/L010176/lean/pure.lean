@@ -257,8 +257,6 @@ opaque Bosu : World → Entity → Entity → Prop
 
 opaque Eokryujongryoil : World → Entity → Entity → Prop
 
-opaque T60sechogwa : World → Entity → Prop
-
 opaque Bosujigeuppilyosahang : World → Entity → Prop
 def Bosujigeuppilyosahang.delegated : Delegated Unit :=
   { src := "L010176.A9.P2", instrument := "대통령령", what := "제1항에 따른 보수 지급에 필요한 사항" }
@@ -661,7 +659,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     subject := fun w (x, y, e) => (Gukbangbujanggwan w x)
     cond := fun w (x, y, e) => (Deungrokporo w y)
     act := fun w (x, y, e) => (∃ e c : Entity, ((Jigeup1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e c ∧ (Bosu w c y) ∧ (Eokryugigan w c)))
-    exempt := fun w (x, y, e) => (∃ c d : Entity, ((Eokryujongryoil w y d) ∧ (T60sechogwa w y) ∧ (Jigeupgigan w c d))) }
+    exempt := fun w (x, y, e) => (∃ c d : Entity, ((Eokryujongryoil w y d) ∧ (Quantity.ageIs .gt 60 w y) ∧ (Jigeupgigan w c d))) }
 
 def A12.N1 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :=
   { src := "L010176.A12.P1"

@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013763
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
-opaque «90일» : World → Entity → Prop
 opaque «결정서정본/2» : World → Entity → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
 opaque «관계기관장» : World → Entity → Prop
@@ -36,6 +34,8 @@ opaque «통지» : World → Entity → Prop
 opaque «통지받음/3» : World → Entity → Entity → Entity → Prop
 opaque «해당여부» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
+
+opaque «행정기본법36조적용» : World → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
 
@@ -192,8 +192,6 @@ opaque «변경된결정» : World → Entity → Prop
 
 opaque «결정서정본» : World → Entity → Prop
 
-opaque «행정기본법36조적용» : World → Entity → Prop
-
 opaque «대통령령위임» : World → Prop
 def «대통령령위임».delegated : Delegated Unit :=
   { src := "L013763.A10.P1", instrument := "대통령령", what := "이의신청의 방법" }
@@ -253,8 +251,6 @@ opaque «송달받음» : World → Entity → Entity → Prop
 opaque «시효소멸» : World → Entity → Prop
 
 opaque «행사» : World → Entity → Entity → Prop
-
-opaque «3년이내행사» : World → Entity → Entity → Prop
 
 opaque «송달일» : World → Entity → Entity → Prop
 
@@ -534,7 +530,7 @@ def A9.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 신청 (x 는 법원에 대한 신청)
     cond := fun w (x, e, c, a) => ((«신청» w a) ∧ Sym.«상대방» w a x)
     --| 행위: 결정 (x 는 결정), 심의 (e 는 대책위원회가 사건 k 를 심의한 행위), 대책위원회 (x 는 손실보상대책위원회)
-    act := fun w (x, e, c, a) => (∃ c3 : Entity, (∃ e c2 : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c2 ∧ («심의/1» w c3) ∧ («대책위원회» w c3) ∧ (∃ auto5 : Entity, ((«90일» w auto5) ∧ («기간내» w e a auto5))))))
+    act := fun w (x, e, c, a) => (∃ c3 : Entity, (∃ e c2 : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c2 ∧ («심의/1» w c3) ∧ («대책위원회» w c3) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { days := 90 })) ∧ («기간내» w e a auto5))))))
     --| 면제: 대책위원회 (x 는 손실보상대책위원회), 인정 (사건 e 는 주체 x 가 사실 c 를 인정함), 특별사유 (x 는 기간 내 결정 불능의 특별한 사유)
     exempt := fun w (x, e, c, a) => (∃ y : Entity, ((«대책위원회» w y) ∧ (∃ auto6 : Entity, ((OT.evaluative "이 기간 이내에 결정할 수 없는 특별한 사유" "L013763.A9.P3" w auto6) ∧ («인정» w y auto6))))) }
 
@@ -548,7 +544,7 @@ def A9.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 결정 (x 는 결정)
     cond := fun w (x, e, c, y) => ((«결정» w c) ∧ Sym.«행위자» w c x)
     --| 행위: 정본송달 (사건 e 는 결정서 정본 c 를 신청인 y 에게 송달함), 신청인 (x 는 신청 y 의 신청인)
-    act := fun w (x, e, c, y) => (∃ a : Entity, (∃ e : Entity, ((«정본송달/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («신청인» w y a) ∧ Sym.«내용» w e c ∧ (∃ auto7 : Entity, ((«30일» w auto7) ∧ («기간내» w e c auto7)))))) }
+    act := fun w (x, e, c, y) => (∃ a : Entity, (∃ e : Entity, ((«정본송달/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («신청인» w y a) ∧ Sym.«내용» w e c ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { days := 30 })) ∧ («기간내» w e c auto7)))))) }
 
 --| 내수면 가두리양식어업 면허기간 연장불허에 따른 손실보상에 관한 특별법 · L013763.A10.P1 · 규범 N1 (permission)
 --| 기한 30일; 방법은 대통령령

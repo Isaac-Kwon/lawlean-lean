@@ -1,20 +1,36 @@
 {
  "entries": [
   {
-   "ident": "T30il",
-   "term": "<<30일>>"
+   "ident": "QGwataeryo",
+   "term": "<<□과태료>>"
   },
   {
-   "ident": "T500manwon",
-   "term": "<<500만원>>"
+   "ident": "QBonmunhaedang",
+   "term": "<<□본문해당>>"
   },
   {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
+   "ident": "QSayu",
+   "term": "<<□사유>>"
   },
   {
-   "ident": "T5cheonmanwonihagwataeryo",
-   "term": "<<5천만원이하과태료>>"
+   "ident": "QSayu11",
+   "term": "<<□사유/1.1>>"
+  },
+  {
+   "ident": "QSayuhaedang",
+   "term": "<<□사유해당>>"
+  },
+  {
+   "ident": "QSongdalseoryu",
+   "term": "<<□송달서류>>"
+  },
+  {
+   "ident": "QCheobun",
+   "term": "<<□처분>>"
+  },
+  {
+   "ident": "QHwangeupandoem",
+   "term": "<<□환급안됨>>"
   },
   {
    "ident": "Gadeunggigwonrijatongji",
@@ -133,8 +149,8 @@
    "term": "<<개시>>"
   },
   {
-   "ident": "Gaesi5iljeon",
-   "term": "<<개시5일전>>"
+   "ident": "GaesiQJeon",
+   "term": "<<개시□전>>"
   },
   {
    "ident": "Gaesijeon",
@@ -873,8 +889,8 @@
    "term": "<<귀속자>>"
   },
   {
-   "ident": "Geugigangyeonggwahu3nyeongwasegigan",
-   "term": "<<그기간경과후3년과세기간>>"
+   "ident": "GeugigangyeonggwahuQGwasegigan",
+   "term": "<<그기간경과후□과세기간>>"
   },
   {
    "ident": "Geubakuiseoryu",
@@ -933,16 +949,12 @@
    "term": "<<기간/2>>"
   },
   {
-   "ident": "Gigan14il",
-   "term": "<<기간14일>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
-   "ident": "Gigan5nyeonchogwa",
-   "term": "<<기간5년초과>>"
-  },
-  {
-   "ident": "Gigan90il",
-   "term": "<<기간90일>>"
+   "ident": "GiganQ12",
+   "term": "<<기간□/1.2>>"
   },
   {
    "ident": "Gigangyesan",
@@ -1085,8 +1097,8 @@
    "term": "<<납부고지>>"
   },
   {
-   "ident": "Napbugojiseoseaekmiman150manwon",
-   "term": "<<납부고지서세액미만150만원>>"
+   "ident": "NapbugojiseoseaekmimanQ",
+   "term": "<<납부고지서세액미만□>>"
   },
   {
    "ident": "Napbugiganmanryoilhyeonjae",
@@ -1681,8 +1693,8 @@
    "term": "<<법정기일>>"
   },
   {
-   "ident": "Beopjeonggiiljeon1nyeonnae",
-   "term": "<<법정기일전1년내>>"
+   "ident": "BeopjeonggiiljeonQ",
+   "term": "<<법정기일전□>>"
   },
   {
    "ident": "Beopjeonggiiljeondambo",
@@ -1785,12 +1797,8 @@
    "term": "<<보존>>"
   },
   {
-   "ident": "Bojongigan5nyeon",
-   "term": "<<보존기간5년>>"
-  },
-  {
-   "ident": "Bojongigan7nyeon",
-   "term": "<<보존기간7년>>"
+   "ident": "BojongiganQ",
+   "term": "<<보존기간□>>"
   },
   {
    "ident": "Bonin",
@@ -2169,10 +2177,6 @@
    "term": "<<세무공무원>>"
   },
   {
-   "ident": "Semugongmuwontoejikhu3nyeongyeonggwa",
-   "term": "<<세무공무원퇴직후3년경과>>"
-  },
-  {
    "ident": "Semugwanseo",
    "term": "<<세무관서>>"
   },
@@ -2213,12 +2217,8 @@
    "term": "<<세무조사기간/2>>"
   },
   {
-   "ident": "Semujosagigan20ilinae",
-   "term": "<<세무조사기간20일이내>>"
-  },
-  {
-   "ident": "Semujosagigan20ilinae1",
-   "term": "<<세무조사기간20일이내/1>>"
+   "ident": "SemujosagiganQ",
+   "term": "<<세무조사기간□>>"
   },
   {
    "ident": "Semujosareulmachim",
@@ -2377,8 +2377,8 @@
    "term": "<<소송>>"
   },
   {
-   "ident": "Soaek20manwoniha",
-   "term": "<<소액20만원이하>>"
+   "ident": "SoaekQ",
+   "term": "<<소액□>>"
   },
   {
    "ident": "Soaeksincheong",
@@ -2557,8 +2557,8 @@
    "term": "<<신고서등>>"
   },
   {
-   "ident": "Singowibangeumaek50eokchogwa",
-   "term": "<<신고위반금액50억초과>>"
+   "ident": "SingowibangeumaekQ",
+   "term": "<<신고위반금액□>>"
   },
   {
    "ident": "Singoin",
@@ -2969,16 +2969,8 @@
    "term": "<<연속거래>>"
   },
   {
-   "ident": "Yeonjanggigan10ilinae",
-   "term": "<<연장기간10일이내>>"
-  },
-  {
-   "ident": "Yeonjanggigan20ilinae",
-   "term": "<<연장기간20일이내>>"
-  },
-  {
-   "ident": "Yeonjanggigan20ilinae1",
-   "term": "<<연장기간20일이내/1>>"
+   "ident": "YeonjanggiganQ",
+   "term": "<<연장기간□>>"
   },
   {
    "ident": "Yeonjangsayu",
@@ -3767,34 +3759,6 @@
   {
    "ident": "Je2chachaekimhando2",
    "term": "<<제2차책임한도/2>>"
-  },
-  {
-   "ident": "Je47joui4je6hangbonmunhaedang",
-   "term": "<<제47조의4제6항본문해당>>"
-  },
-  {
-   "ident": "Je51joje8hang",
-   "term": "<<제51조제8항>>"
-  },
-  {
-   "ident": "Je55jocheobun",
-   "term": "<<제55조처분>>"
-  },
-  {
-   "ident": "Je6josayu",
-   "term": "<<제6조사유>>"
-  },
-  {
-   "ident": "Je81joui6je3hangsayu",
-   "term": "<<제81조의6제3항사유>>"
-  },
-  {
-   "ident": "Je81joui6je3hangsayuhaedang",
-   "term": "<<제81조의6제3항사유해당>>"
-  },
-  {
-   "ident": "Je8josongdalseoryu",
-   "term": "<<제8조송달서류>>"
   },
   {
    "ident": "Jegi",
@@ -4781,8 +4745,8 @@
    "term": "<<통지사항>>"
   },
   {
-   "ident": "Tongjiil30ilisang",
-   "term": "<<통지일30일이상>>"
+   "ident": "TongjiilQ",
+   "term": "<<통지일□>>"
   },
   {
    "ident": "Tonghapjosa",

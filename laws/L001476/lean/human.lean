@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001476
 open Lawlean Lawlean.Sym
 
-opaque «45년이상» : World → Entity → Prop
 opaque «감독» : World → Entity → Prop
 opaque «개선조치/1» : World → Entity → Prop
 opaque «개시전까지» : World → Entity → Entity → Prop
@@ -111,8 +110,6 @@ opaque «적립/1» : World → Entity → Prop
 opaque «적립금/1» : World → Entity → Prop
 opaque «정관변경/1» : World → Entity → Prop
 opaque «정함/2» : World → Entity → Entity → Prop
-opaque «제29조» : World → Entity → Prop
-opaque «제43조_지도» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출/3» : World → Entity → Entity → Entity → Prop
@@ -158,6 +155,10 @@ opaque «확인표시또는유사표시» : World → Entity → Prop
 opaque «환경» : World → Entity → Prop
 opaque «회사설립/1» : World → Entity → Prop
 opaque «휴업/1» : World → Entity → Prop
+
+opaque «□_지도» : Quantity.Value → World → Entity → Prop
+opaque «개시□전까지» : Quantity.Value → World → Entity → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «구조고도화» : World → Entity → Prop
 
@@ -909,8 +910,6 @@ opaque «포함» : World → Entity → Entity → Prop
 
 opaque «수립시행» : World → Entity → Entity → Prop
 
-opaque «기한5년» : World → Entity → Entity → Prop
-
 opaque «정당» : World → Entity → Prop
 
 opaque «센터지정» : World → Entity → Prop
@@ -1235,8 +1234,6 @@ opaque «협력» : World → Entity → Entity → Prop
 opaque «중소기업벤처기업» : World → Entity → Prop
 
 opaque «지원업무» : World → Entity → Prop
-
-opaque «제2항협력사항» : World → Entity → Prop
 
 opaque «대통령령으로정한사항» : World → Entity → Prop
 def «대통령령으로정한사항».delegated : Delegated Unit :=
@@ -1933,7 +1930,7 @@ def A44.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, i, y, a) => («중소벤처기업부장관» w x)
     --| 조건: 중소기업 (x 는 중소기업), 지도계획 (중소기업의 경영 및 기술지도에 관한 계획)
-    cond := fun w (x, i, y, a) => ((«중소기업» w y) ∧ («지도계획» w i) ∧ («제43조_지도» w i))
+    cond := fun w (x, i, y, a) => ((«중소기업» w y) ∧ («지도계획» w i) ∧ («□_지도» (.ref "L001476.A43") w i))
     --| 행위: 지정 (x 가 y 를 연수실시기관으로 지정한다), 지도실시기관 (x 는 경영 및 기술지도를 실시하는 기관), 기술지도 (사건 e 에서 x 가 y 에게 경영 및 기술지도를 행함)
     act := fun w (x, i, y, a) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e a ∧ («지도실시기관» w a) ∧ («기술지도» w e a))) }
 
@@ -2291,7 +2288,7 @@ def A61_4.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 계정 (x 는 계정 (중소기업진흥기금 안의 계정)), 운용계획서 (x 는 계정의 총수입·총지출 운용계획서이다), 연도운용계획작성 (x 가 회계연도 e 마다 운용계획서를 작성한다)
     cond := fun w (x, i, e, a) => ((«계정» w i) ∧ («운용계획서» w i) ∧ («연도운용계획작성» w x i))
     --| 행위: 운용계획서제출 (사건 e 로 운용계획서 i 를 회계연도 개시 1개월 전까지 제출한다), 개시1개월전까지 (사건 a 가 회계연도 개시 1개월 전까지 이루어짐)
-    act := fun w (x, i, e, a) => (∃ e : Entity, ((«운용계획서제출» w e i) ∧ Sym.«행위자» w e x ∧ (Sym.timely "회계연도 개시 1개월 전까지" "L001476.A61_4.P3" w a e))) }
+    act := fun w (x, i, e, a) => (∃ e : Entity, ((«운용계획서제출» w e i) ∧ Sym.«행위자» w e x ∧ («개시□전까지» (.period { months := 1 }) w a e))) }
 
 --| 중소기업진흥에 관한 법률 · L001476.A61_4.P3 · 규범 N4 (obligation)
 --| [병렬 2/2] 승인 의무; 주체는 원문상 중소벤처기업부장관
@@ -2326,7 +2323,7 @@ def A61_4.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 결산서 (x 는 결산보고서·재무상태표·손익계산서 중 하나이다), 결산서작성 (x 가 회계연도 e 마다 결산보고서·재무상태표·손익계산서를 작성한다)
     cond := fun w (x, i, e, a) => ((«결산서» w i) ∧ («결산서작성» w x i))
     --| 행위: 결산서제출 (사건 e 로 결산서 i 를 다음 연도 2월 말일까지 제출한다), 다음연도2월말일까지 (사건 a 가 다음 연도 2월 말일까지 이루어짐)
-    act := fun w (x, i, e, a) => (∃ e : Entity, ((«결산서제출» w e i) ∧ Sym.«행위자» w e x ∧ (Sym.timely "다음 연도 2월 말일까지" "L001476.A61_4.P4" w a e))) }
+    act := fun w (x, i, e, a) => (∃ e : Entity, ((«결산서제출» w e i) ∧ Sym.«행위자» w e x ∧ («다음연도□» (.bound .le (.dayOfYear 2 0)) w a e))) }
 
 --| 중소기업진흥에 관한 법률 · L001476.A61_5.P1 · 규범 N1 (obligation)
 def A61_5.N1 : NormB (Entity × Entity) :=
@@ -2491,7 +2488,7 @@ def A62_4.N1 : NormB (Entity) :=
     --| 조건: 업종제외 (x 는 부동산업, 일반 유흥 주점업, 무도 유흥 주점업, 사행시설 관리 및 운영업, 소비자 대상 단기 대부 기타 여신 금융업 등 대통령령으로 정하는 제외 업종에 해당하는 기업)
     cond := fun w x => ¬ («업종제외» w x)
     --| 행위: 사업계속 (x 는 사업을 개시한 날부터 주된 업종의 변동 없이 y 기간 계속 사업을 유지하여 온 기업), 경제사회기여도기준충족, 브랜드특허품질기준충족, 연구개발비비중기준충족
-    act := fun w x => ((∃ auto6 : Entity, ((«45년이상» w auto6) ∧ («사업계속» w x auto6))) ∧ («경제사회기여도기준충족» w x) ∧ («브랜드특허품질기준충족» w x) ∧ («연구개발비비중기준충족» w x))
+    act := fun w x => ((∃ auto6 : Entity, ((Quantity.denotes w auto6 (.bound .ge (.period { years := 45 }))) ∧ («사업계속» w x auto6))) ∧ («경제사회기여도기준충족» w x) ∧ («브랜드특허품질기준충족» w x) ∧ («연구개발비비중기준충족» w x))
     --| 면제: 업종제외 (x 는 부동산업, 일반 유흥 주점업, 무도 유흥 주점업, 사행시설 관리 및 운영업, 소비자 대상 단기 대부 기타 여신 금융업 등 대통령령으로 정하는 제외 업종에 해당하는 기업)
     exempt := fun w x => («업종제외» w x) }
 
@@ -2622,7 +2619,7 @@ def A62_8.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사회적책임경영중소기업 (x 는 사회적책임경영 중소기업)
     cond := fun w (x, a, e) => («사회적책임경영중소기업» w a)
     --| 행위: 기본계획 (x 는 사회적책임경영 중소기업육성 기본계획), 수립시행 (사건 e 로 개체 y 를 수립ㆍ시행한다), 기한5년 (사건 e 는 5년마다 이루어진다)
-    act := fun w (x, a, e) => (∃ c : Entity, ((«기본계획» w c) ∧ («수립시행» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기한5년» w e e)))
+    act := fun w (x, a, e) => (∃ c : Entity, ((«기본계획» w c) ∧ («수립시행» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ years := 5 }) w e e)))
     --| 면제: 수립시행 (사건 e 로 개체 y 를 수립ㆍ시행한다), 포함 (사건 e 로 기본계획 c 에 목록 사항 y 가 포함된다)
     exempt := fun w (x, a, e) => (∃ c : Entity, (∃ e2 c2 : Entity, ((«지속가능경영종합시책» w c2) ∧ («수립시행» w e2 c2) ∧ («포함» w e2 c) ∧ Sym.«대상» w e2 c))) }
 
@@ -3686,7 +3683,7 @@ def A83.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, y, z) => («중소벤처기업부장관» w x)
     --| 조건: -
-    cond := fun w (x, y, z) => (∃ b : Entity, ((«제29조» w b) ∧ («업무» w y) ∧ («중소벤처기업부장관업무» w y)))
+    cond := fun w (x, y, z) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L001476.A29")) ∧ («업무» w y) ∧ («중소벤처기업부장관업무» w y)))
     --| 행위: 업무위탁가능 (x 가 y 업무를 중소기업중앙회 또는 중소벤처기업진흥공단에 위탁할 수 있다), 기관 (x 는 국가·지방자치단체 등의 기관), 대통령령 (x 는 대통령령)
     act := fun w (x, y, z) => (∃ z : Entity, ((«업무위탁가능» w x y) ∧ («기관» w z) ∧ («대통령령» w z))) }
 
@@ -3724,7 +3721,8 @@ def A84.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A73_4.N1 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 중소기업진흥에 관한 법률 · L001476 · 간주 «사업인정»
 def A33.P2 : Deeming :=
@@ -3737,7 +3735,7 @@ def A33.P2 : Deeming :=
 def A62_4.P1.I1 : Deeming :=
   { src := "L001476.A62_4.P1.I1"
     --| 간주 대상: 사업계속 (x 는 사업을 개시한 날부터 주된 업종의 변동 없이 y 기간 계속 사업을 유지하여 온 기업)
-    who := fun w x => (∃ b : Entity, ((«해당기업» w b) ∧ (∃ auto24 : Entity, ((«45년이상» w auto24) ∧ («사업계속» w b auto24)))))
+    who := fun w x => (∃ b : Entity, ((«해당기업» w b) ∧ (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.bound .ge (.period { years := 45 }))) ∧ («사업계속» w b auto24)))))
     scopeUids := ["L001476.A62_4.P1.I1.S1", "L001476.A62_4.P1.I1.S2"] }
 
 --| 중소기업진흥에 관한 법률 · L001476 · 간주 «공장등록증명»

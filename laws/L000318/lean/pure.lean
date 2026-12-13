@@ -30,7 +30,6 @@ opaque Seunginchwisoyocheong1 : World → Entity → Prop
 opaque Yocheong : World → Entity → Prop
 opaque Wonsanghoebokbanhwan1 : World → Entity → Prop
 opaque Wonjang : World → Entity → Prop
-opaque Inae20nyeon : World → Entity → Prop
 opaque Isahoe1 : World → Entity → Prop
 opaque Imdae : World → Entity → Prop
 opaque Imdaegyeyak : World → Entity → Prop
@@ -51,6 +50,9 @@ opaque TeukbyeoljachidojisaSijangGunsuGucheongjang : World → Entity → Prop
 opaque Pagyeon1 : World → Entity → Prop
 opaque Hoegyegijungosi1 : World → Entity → Prop
 opaque Hoegyecheorigijun : World → Entity → Prop
+
+opaque QGosigijun : Quantity.Value → World → Entity → Prop
+opaque InaeQ : Quantity.Value → World → Entity → Prop
 
 opaque Jiyeokhyeoksin : World → Entity → Prop
 
@@ -572,8 +574,6 @@ opaque Junsu : World → Entity → Entity → Prop
 
 opaque Teukbyeolsayu : World → Entity → Prop
 
-opaque Je1hanggosigijun : World → Entity → Prop
-
 opaque Wiim : World → Entity → Prop
 
 opaque Jungsobencheogieopbujanggwangwonhan : World → Entity → Prop
@@ -913,7 +913,7 @@ def A10.N11 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w p => True
     cond := fun w p => (Jaesan w p)
-    act := fun w p => ((Imdaegigan w p) ∧ (Inae20nyeon w p)) }
+    act := fun w p => ((Imdaegigan w p) ∧ (InaeQ (.period { years := 20 }) w p)) }
 
 def A10.N12 : NormB (Entity × Entity × Entity) :=
   { src := "L000318.A10.P9"
@@ -1147,7 +1147,7 @@ def A22_6.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L000318.A22_6.P2"
     kind := .obligation
     subject := fun w (x, c, s) => (Saeopsihaengja w x)
-    cond := fun w (x, c, s) => (∃ c : Entity, ((Je1hanggosigijun w c) ∧ ¬ (∃ s : Entity, (Teukbyeolsayu w s))))
+    cond := fun w (x, c, s) => (∃ c : Entity, ((QGosigijun (.ref "L000318.A22_6.P1") w c) ∧ ¬ (∃ s : Entity, (Teukbyeolsayu w s))))
     act := fun w (x, c, s) => (∃ e : Entity, ((Junsu1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c))
     exempt := fun w (x, c, s) => (∃ s : Entity, (Teukbyeolsayu w s)) }
 

@@ -7,11 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001766
 open Lawlean Lawlean.Sym
 
-opaque «2년이내» : World → Entity → Prop
-opaque «30일이내» : World → Entity → Prop
-opaque «3년이내» : World → Entity → Prop
-opaque «60개월» : World → Entity → Prop
-opaque «6개월이내» : World → Entity → Prop
 opaque «갈음» : World → Entity → Entity → Prop
 opaque «감독실시/1» : World → Entity → Prop
 opaque «감소방안» : World → Entity → Prop
@@ -26,7 +21,6 @@ opaque «건강관리대상» : World → Entity → Entity → Prop
 opaque «건강관리카드발급받음» : World → Entity → Entity → Prop
 opaque «건강관리카드발급업무» : World → Entity → Prop
 opaque «건강진단_대상» : World → Entity → Prop
-opaque «건강진단_제1항_제3항_해당» : World → Entity → Entity → Prop
 opaque «건강진단결과설명/1» : World → Entity → Prop
 opaque «건강진단결과요청» : World → Entity → Entity → Prop
 opaque «건설공사도급» : World → Entity → Prop
@@ -315,8 +309,6 @@ opaque «정보제공요구/1» : World → Entity → Prop
 opaque «정보제공요구받은자» : World → Entity → Prop
 opaque «정보제공의무/1» : World → Entity → Prop
 opaque «정상기능발휘/1» : World → Entity → Prop
-opaque «제24조제2항사항» : World → Entity → Prop
-opaque «제4항위반» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공/3» : World → Entity → Entity → Entity → Prop
 opaque «제외» : World → Entity → Prop
@@ -403,6 +395,20 @@ opaque «회의개최/1» : World → Entity → Prop
 opaque «회의록작성보존/1» : World → Entity → Prop
 opaque «휴게시설갖춤/1» : World → Entity → Prop
 
+opaque «□각호사항» : Quantity.Value → World → Entity → Prop
+opaque «□명령위반» : Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□위반표시» : Quantity.Value → World → Entity → Prop
+opaque «□자료» : Quantity.Value → World → Entity → Prop
+opaque «□작업» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «건강진단_□_□_해당» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «정지기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «취소날부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «통지기간□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «산업안전보건기준확립» : World → Entity → Entity → Prop
 
 opaque «책임소재명확화» : World → Entity → Entity → Prop
@@ -454,8 +460,6 @@ opaque «단체지원감독» : World → Entity → Prop
 opaque «노무보호증진» : World → Entity → Prop
 
 opaque «행정재정지원» : World → Entity → Entity → Prop
-
-opaque «제1항각호사항» : World → Entity → Prop
 
 opaque «공단» : World → Entity → Prop
 
@@ -1253,8 +1257,6 @@ opaque «직업성질병다수» : World → Entity → Prop
 def «직업성질병다수».delegated : Delegated Unit :=
   { src := "L001766.A49.P1.I3", instrument := "대통령령", what := "직업성 질병자 수 기준" }
 
-opaque «제56조산업재해» : World → Entity → Prop
-
 opaque «재해발생대상사업장» : World → Entity → Prop
 def «재해발생대상사업장».delegated : Delegated Unit :=
   { src := "L001766.A49.P1.I3_2", instrument := "대통령령", what := "산업재해 발생 사업장 기준" }
@@ -1568,8 +1570,6 @@ opaque «위반행위자» : World → Entity → Entity → Prop
 opaque «시정조치» : World → Entity → Prop
 
 opaque «시정조치대상» : World → Entity → Entity → Prop
-
-opaque «제65조1항작업» : World → Entity → Prop
 
 opaque «기본안전보건대장» : World → Entity → Prop
 
@@ -1905,8 +1905,6 @@ opaque «표시제거명령» : World → Entity → Entity → Prop
 
 opaque «안전인증취소또는사용금지명령» : World → Entity → Prop
 
-opaque «제2항위반표시» : World → Entity → Prop
-
 opaque «안전인증취소» : World → Entity → Entity → Prop
 
 opaque «안전인증받은자» : World → Entity → Prop
@@ -1920,8 +1918,6 @@ opaque «확인거부방해기피» : World → Entity → Entity → Prop
 opaque «취소사실공고» : World → Entity → Entity → Prop
 
 opaque «재신청» : World → Entity → Entity → Prop
-
-opaque «취소날부터1년이내» : World → Entity → Entity → Prop
 
 opaque «안전인증대상기계» : World → Entity → Prop
 
@@ -2093,8 +2089,6 @@ opaque «검사미이행» : World → Entity → Entity → Prop
 
 opaque «기준위반검사미이행» : World → Entity → Entity → Prop
 
-opaque «제98조1항해당» : World → Entity → Prop
-
 opaque «검사미실시» : World → Entity → Prop
 
 opaque «안전검사대상기계등사용» : World → Entity → Entity → Prop
@@ -2265,8 +2259,6 @@ opaque «제공받음» : World → Entity → Entity → Prop
 
 opaque «변경자료» : World → Entity → Prop
 
-opaque «제3항자료» : World → Entity → Prop
-
 opaque «영업비밀관련기재면제» : World → Entity → Prop
 
 opaque «대체자료» : World → Entity → Prop
@@ -2280,8 +2272,6 @@ opaque «승인결정» : World → Entity → Entity → Prop
 opaque «승인기준» : World → Entity → Prop
 
 opaque «승인유효기간» : World → Entity → Entity → Prop
-
-opaque «5년» : World → Entity → Prop
 
 opaque «부정승인» : World → Entity → Prop
 
@@ -2310,8 +2300,6 @@ opaque «물질안전보건자료대상물질정보» : World → Entity → Pro
 opaque «이의신청» : World → Entity → Entity → Prop
 
 opaque «승인결과통보» : World → Entity → Entity → Prop
-
-opaque «통지기간14일» : World → Entity → Entity → Prop
 
 opaque «외부전문가의견청취» : World → Entity → Entity → Prop
 
@@ -2803,8 +2791,6 @@ opaque «지정신청절차업무사항» : World → Entity → Prop
 def «지정신청절차업무사항».delegated : Delegated Unit :=
   { src := "L001766.A135.P5", instrument := "고용노동부령", what := "특수건강진단기관의 지정 신청 절차, 업무 수행, 업무 수행 가능 지역 등" }
 
-opaque «제21조준용» : World → Entity → Prop
-
 opaque «지원» : World → Entity → Entity → Prop
 
 opaque «전문연구기관» : World → Entity → Prop
@@ -2951,8 +2937,6 @@ opaque «처분일» : World → Entity → Entity → Prop
 
 opaque «응시자격정지» : World → Entity → Entity → Prop
 
-opaque «정지기간5년» : World → Entity → Entity → Prop
-
 opaque «연수교육받다» : World → Entity → Prop
 
 opaque «지도사자격보유자» : World → Entity → Prop
@@ -3068,8 +3052,6 @@ opaque «검사지도결과» : World → Entity → Entity → Prop
 opaque «역학조사» : World → Entity → Prop
 
 opaque «관계자» : World → Entity → Prop
-
-opaque «제155조준용» : World → Entity → Entity → Prop
 
 opaque «인적출입» : World → Entity → Entity → Prop
 
@@ -3315,8 +3297,6 @@ opaque «선고확정형» : World → Entity → Entity → Prop
 
 opaque «재범» : World → Entity → Entity → Prop
 
-opaque «제167조1항죄» : World → Entity → Entity → Prop
-
 opaque «위반자벌» : World → Entity → Prop
 
 opaque «위반사건» : World → Entity → Entity → Prop
@@ -3358,36 +3338,6 @@ opaque «이수명령부과» : World → Entity → Prop
 opaque «지시불이행경고후» : World → Entity → Prop
 
 opaque «위반자» : World → Entity → Prop
-
-opaque «제69조1항위반» : World → Entity → Prop
-
-opaque «제69조2항위반» : World → Entity → Prop
-
-opaque «제89조1항위반» : World → Entity → Prop
-
-opaque «제90조2항위반» : World → Entity → Prop
-
-opaque «제90조3항위반» : World → Entity → Prop
-
-opaque «제108조2항위반» : World → Entity → Prop
-
-opaque «제109조2항위반» : World → Entity → Prop
-
-opaque «제138조1항위반» : World → Entity → Prop
-
-opaque «제138조2항위반» : World → Entity → Prop
-
-opaque «제90조4항명령위반» : World → Entity → Prop
-
-opaque «제108조4항명령위반» : World → Entity → Prop
-
-opaque «제109조3항명령위반» : World → Entity → Prop
-
-opaque «제125조6항위반» : World → Entity → Prop
-
-opaque «제132조4항위반» : World → Entity → Prop
-
-opaque «벌금1천만원이하» : World → Entity → Prop
 
 opaque «준수대상» : World → Entity → Entity → Prop
 
@@ -3460,8 +3410,6 @@ opaque «유죄판결» : World → Entity → Prop
 opaque «약식명령고지» : World → Entity → Prop
 
 opaque «기관석면조사미실시» : World → Entity → Prop
-
-opaque «제124조3항위반» : World → Entity → Prop
 
 --| 산업안전보건법 · L001766.A2.I4 · 정의 «사업주정의»
 def «사업주정의» : World → Entity → Prop :=
@@ -3853,7 +3801,7 @@ def A4.N10 : NormB (Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, e) => («정부» w x)
     --| 조건: 제1항각호사항 (x 는 제1항 각 호의 사항 중 하나이다), 효율적수행 (e 는 제1항 각 호의 사항을 효율적으로 수행하기 위한 지원 행위이다)
-    cond := fun w (x, e) => ((«제1항각호사항» w e) ∧ («효율적수행» w e x))
+    cond := fun w (x, e) => ((«□각호사항» (.ref "L001766.A4.P1") w e) ∧ («효율적수행» w e x))
     --| 행위: 공단 (x 는 한국산업안전보건공단(공단)), 관련단체연구기관 (x 는 공단 외의 관련 단체 또는 연구기관), 행정재정지원 (e 는 행정적·재정적 지원 행위로 개체 y 에 대한 지원이다)
     act := fun w (x, e) => (∃ y : Entity, (((«공단» w y) ∨ («관련단체연구기관» w y)) ∧ («행정재정지원» w e y))) }
 
@@ -4565,7 +4513,7 @@ def A21.N5 : NormB (Entity × Entity) :=
     --| 조건: 안전관리전문기관 (x 는 제21조에 따라 지정받은 안전관리전문기관), 보건관리전문기관 (x 는 보건관리전문기관), 부정지정 (x 가 거짓이나 부정한 방법으로 지정을 받음), 정지중업무 (x 가 업무정지 기간 중에 업무를 수행함), 요건미충족 (x 가 제1항 지정 요건을 충족하지 못함), 지정사항위반 (x 가 지정받은 사항을 위반하여 업무를 수행함), 제외사유
     cond := fun w (x, i) => (((«안전관리전문기관» w i) ∨ («보건관리전문기관» w i)) ∧ ((«부정지정» w i x) ∨ («정지중업무» w i x) ∨ («요건미충족» w i) ∨ («지정사항위반» w i x) ∨ («제외사유» w i)))
     --| 행위: 지정취소 (e 는 고용노동부장관이 전문기관 x 의 지정을 취소하는 행위), 업무정지 (e 는 고용노동부장관이 전문기관 x 에게 기간 k 동안 업무정지를 명하는 행위), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i) => (∃ e : Entity, (((«지정취소/1» w e) ∧ Sym.«대상» w e i) ∨ (∃ e k : Entity, ((«업무정지/1» w e) ∧ Sym.«대상» w e i ∧ («기간» w k) ∧ («6개월이내» w k)))))
+    act := fun w (x, i) => (∃ e : Entity, (((«지정취소/1» w e) ∧ Sym.«대상» w e i) ∨ (∃ e k : Entity, ((«업무정지/1» w e) ∧ Sym.«대상» w e i ∧ («기간» w k) ∧ (Quantity.denotes w k (.bound .le (.period { months := 6 })))))))
     --| 면제: -
     exempt := fun w (x, i) => False
     --| 대체 이행: -
@@ -4578,7 +4526,7 @@ def A21.N6 : NormB (Entity × Entity) :=
     --| 주체: 안전관리전문기관 (x 는 제21조에 따라 지정받은 안전관리전문기관), 보건관리전문기관 (x 는 보건관리전문기관)
     subject := fun w (x, i) => ((«안전관리전문기관» w x) ∨ («보건관리전문기관» w x))
     --| 조건: 지정취소 (e 는 고용노동부장관이 전문기관 x 의 지정을 취소하는 행위)
-    cond := fun w (x, i) => (∃ t : Entity, (∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«대상» w e x ∧ («시점» w e t) ∧ («2년이내» w t))))
+    cond := fun w (x, i) => (∃ t : Entity, (∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«대상» w e x ∧ («시점» w e t) ∧ (Quantity.denotes w t (.bound .le (.period { years := 2 }))))))
     --| 행위: 지정 (사건 e 에서 행위자가 상대방을 안전보건총괄책임자로 지정함)
     act := fun w (x, i) => ¬ (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«대상» w e x)) }
 
@@ -5833,7 +5781,7 @@ def A52.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 근로자 (x 는 근로자이다)
     subject := fun w (x, y, e) => («근로자» w y)
     --| 조건: 사업주 (x 는 사업주이다), 처우 (사업주 x 가 근로자등 y 에 대해 해고나 그 밖의 불리한 처우를 함)
-    cond := fun w (x, y, e) => ((«사업주» w x) ∧ (∃ e0 : Entity, ((«처우/3» w e0 x y) ∧ («제4항위반» w x))))
+    cond := fun w (x, y, e) => ((«사업주» w x) ∧ (∃ e0 : Entity, ((«처우/3» w e0 x y) ∧ («□위반» (.ref "L001766.A52.P4") w x))))
     --| 행위: 구제신청 (근로자 x 가 노동위원회에 구제를 신청함 (사건 e))
     act := fun w (x, y, e) => (∃ e : Entity, ((«구제신청/1» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto16 : Entity, ((«노동위원회» w auto16) ∧ Sym.«상대방» w e auto16)))) }
 
@@ -6146,7 +6094,7 @@ def A58.N4 : NormB (Entity) :=
     --| 조건: 승인 (x 가 사항 y 에 대해 고용노동부장관의 승인을 받음)
     cond := fun w i => («승인/1» w i)
     --| 행위: 유효기간 (y 는 승인 x 의 유효기간 (3년 범위))
-    act := fun w i => (∃ auto21 : Entity, ((«3년이내» w auto21) ∧ («유효기간» w i auto21))) }
+    act := fun w i => (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.bound .le (.period { years := 3 }))) ∧ («유효기간» w i auto21))) }
 
 --| 산업안전보건법 · L001766.A58.P5 · 규범 N5 (power)
 def A58.N5 : NormB (Entity × Entity) :=
@@ -6471,7 +6419,7 @@ def A66.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 도급인 (x 는 도급 y 의 도급인)
     subject := fun w (x, y, w', v, z) => («도급인/1» w x)
     --| 조건: 제65조1항작업 (x 는 제65조제1항 각 호의 작업), 도급받은작업 (작업 y 가 자 x 에게 도급된 작업), 위반행위자 (사람 x 가 위반행위 y 를 함), 위반행위 (x 는 법 또는 명령을 위반하는 행위)
-    cond := fun w (x, y, w', v, z) => (∃ f : Entity, ((«제65조1항작업» w y) ∧ («도급받은작업» w y f) ∧ («위반행위자» w v f) ∧ («위반행위» w v)))
+    cond := fun w (x, y, w', v, z) => (∃ f : Entity, ((«□작업» (.ref "L001766.A65.P1") w y) ∧ («도급받은작업» w y f) ∧ («위반행위자» w v f) ∧ («위반행위» w v)))
     --| 행위: 시정조치 (x 는 위반행위를 시정하도록 하는 조치), 시정조치대상 (조치 x 가 위반행위 y 를 대상으로 함)
     act := fun w (x, y, w', v, z) => (∃ f : Entity, (∃ e : Entity, ((«시정조치» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e f ∧ («시정조치대상» w e v)))) }
 
@@ -6802,7 +6750,7 @@ def A75.N3 : NormB (Entity × Entity) :=
     --| 조건: 노사협의체구성운영 (사건 e 에서 건설공사도급인 x 가 협의체 y 를 구성·운영한다)
     cond := fun w (x, c) => («노사협의체구성운영/1» w x)
     --| 행위: 심의의결사항 (사항 j 는 제2항 각 호에 해당하는 심의ㆍ의결 대상 사항)
-    act := fun w (x, c) => (∀ c : Entity, ((«제24조제2항사항» w c) → (∃ e : Entity, («심의의결사항» w e c))))
+    act := fun w (x, c) => (∀ c : Entity, ((«□사항» (.ref "L001766.A24.P2") w c) → (∃ e : Entity, («심의의결사항» w e c))))
     --| 면제: -
     exempt := fun w (x, c) => False }
 
@@ -7183,7 +7131,7 @@ def A85.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관이다)
     subject := fun w (x, i, e) => («고용노동부장관» w x)
     --| 조건: 제2항위반표시 (x 는 제2항을 위반하여 표시한 경우), 안전인증취소또는사용금지명령 (x 는 제86조제1항에 따라 안전인증이 취소되거나 사용금지명령을 받은 경우)
-    cond := fun w (x, i, e) => ((∃ j : Entity, ((«제2항위반표시» w j) ∧ Sym.«대상» w j i)) ∨ («안전인증취소또는사용금지명령» w i))
+    cond := fun w (x, i, e) => ((∃ j : Entity, ((«□위반표시» (.ref "L001766.A85.P2") w j) ∧ Sym.«대상» w j i)) ∨ («안전인증취소또는사용금지명령» w i))
     --| 행위: 표시제거명령 (x 가 y 의 제거를 명함)
     act := fun w (x, i, e) => (∃ e : Entity, ((«표시제거명령» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -7221,7 +7169,7 @@ def A86.N3 : NormB (Entity × Entity) :=
     --| 주체: 안전인증받은자 (x 는 안전인증을 받은 자)
     subject := fun w (x, i) => («안전인증받은자» w x)
     --| 조건: 취소 (x 는 취소의 의사표시), 취소날부터1년이내 (시점 a 가 취소된 날부터 1년 이내)
-    cond := fun w (x, i) => (∃ a e : Entity, ((«취소» w x) ∧ («취소날부터1년이내» w a e)))
+    cond := fun w (x, i) => (∃ a e : Entity, ((«취소» w x) ∧ («취소날부터□» (.bound .le (.period { years := 1 })) w a e)))
     --| 행위: 재신청 (x 가 취소된 기계 i 에 대해 안전인증을 신청하는 사건)
     act := fun w (x, i) => (∃ e : Entity, («재신청/3» w e x i)) }
 
@@ -7534,7 +7482,7 @@ def A99.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관이다)
     subject := fun w (x, p, e) => («고용노동부장관» w x)
     --| 조건: 자율검사프로그램인정 (사람 y 가 자율검사프로그램 x 의 인정을 받음), 부정인정 (사람 x 가 거짓이나 부정한 방법으로 자율검사프로그램 y 를 인정받음), 검사미이행 (사람 x 가 인정받은 프로그램 y 에 따라 검사를 하지 아니함), 기준위반검사미이행 (사람 x 가 인정받은 프로그램 y 의 내용에 따른 검사를 하지 아니함), 제98조1항해당 (x 는 제98조제1항 각 호 중 하나에 해당하는 사람 또는 자율안전검사기관), 검사미실시 (x 가 검사를 하지 아니함)
-    cond := fun w (x, p, e) => ((«자율검사프로그램인정» w e p) ∧ ((«부정인정» w e p) ∨ («검사미이행» w e p) ∨ («기준위반검사미이행» w e p) ∨ (∃ y : Entity, ((«제98조1항해당» w y) ∧ («검사미실시» w y)))))
+    cond := fun w (x, p, e) => ((«자율검사프로그램인정» w e p) ∧ ((«부정인정» w e p) ∨ («검사미이행» w e p) ∨ («기준위반검사미이행» w e p) ∨ (∃ y : Entity, ((«□해당» (.ref "L001766.A98.P1") w y) ∧ («검사미실시» w y)))))
     --| 행위: 시정명령 (x 가 y 를 자율안전기준에 맞게 시정하도록 명함), 자율검사프로그램인정취소 (x 는 자율검사프로그램의 인정이 취소된 상태)
     act := fun w (x, p, e) => ((«시정명령» w x p) ∨ («자율검사프로그램인정취소» w p))
     --| 면제: -
@@ -7944,9 +7892,9 @@ def A111.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 물질안전보건자료대상물질 (x 는 물질안전보건자료대상물질), 수입자 (x 는 물질안전보건자료대상물질을 수입하는 자)
     subject := fun w (x, i, e) => ((«물질안전보건자료대상물질» w i) ∧ («양도또는제공자» w x i) ∧ ¬ ((«제조자» w x i) ∨ («수입자/2» w x i)))
     --| 조건: 제3항자료 (x 는 제110조제3항에 따라 제공받은 물질안전보건자료), 제공받음 (e 는 개체 y 를 제공받는 사건)
-    cond := fun w (x, i, e) => (∃ c e0 : Entity, ((«제3항자료» w c) ∧ («제공받음» w e0 c) ∧ Sym.«행위자» w e0 x))
+    cond := fun w (x, i, e) => (∃ c e0 : Entity, ((«□자료» (.ref "L001766.A111.P3") w c) ∧ («제공받음» w e0 c) ∧ Sym.«행위자» w e0 x))
     --| 행위: 제공 (e 는 개체 y 를 제공하는 사건), 제3항자료 (x 는 제110조제3항에 따라 제공받은 물질안전보건자료)
-    act := fun w (x, i, e) => (∀ y : Entity, ((«양도받음제공받음자» w y i) → (∃ e c : Entity, ((«제공/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («제3항자료» w c))))) }
+    act := fun w (x, i, e) => (∀ y : Entity, ((«양도받음제공받음자» w y i) → (∃ e c : Entity, ((«제공/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («□자료» (.ref "L001766.A111.P3") w c))))) }
 
 --| 산업안전보건법 · L001766.A112.P1 · 규범 N1 (permission)
 --| 승인 신청 후 대체자료로 적을 수 있음 (수권형 허용)
@@ -8004,7 +7952,7 @@ def A112.N5 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 승인유효기간 (기간 c 는 승인 x 의 유효기간), 5년 (x 는 5년 기간), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, c) => ((«승인유효기간» w c x) ∧ (∃ d : Entity, ((«5년» w d) ∧ («기간» w c)))) }
+    act := fun w (x, c) => ((«승인유효기간» w c x) ∧ (∃ d : Entity, ((Quantity.denotes w d (.period { years := 5 })) ∧ («기간» w c)))) }
 
 --| 산업안전보건법 · L001766.A112.P5 · 규범 N6 (permission)
 def A112.N6 : NormB (Entity × Entity) :=
@@ -8064,7 +8012,7 @@ def A112_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 승인결과통보 (x 가 y 에 대한 승인 또는 연장승인 결과를 통보받음)
     cond := fun w (x, e, y) => ((«승인결과통보» w x y) ∧ («이의있음» w x))
     --| 행위: 이의신청 (사건 e 에서 x 가 사항 y 에 대해 이의신청을 함), 고용노동부장관 (x 는 고용노동부장관이다), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, e, y) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto37 : Entity, ((«고용노동부장관» w auto37) ∧ Sym.«상대방» w e auto37)) ∧ Sym.«대상» w e y ∧ (∃ auto38 : Entity, ((«30일이내» w auto38) ∧ («기간/2» w e auto38))))) }
+    act := fun w (x, e, y) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto37 : Entity, ((«고용노동부장관» w auto37) ∧ Sym.«상대방» w e auto37)) ∧ Sym.«대상» w e y ∧ (∃ auto38 : Entity, ((Quantity.denotes w auto38 (.bound .le (.period { days := 30 }))) ∧ («기간/2» w e auto38))))) }
 
 --| 산업안전보건법 · L001766.A112_2.P2 · 규범 N3 (obligation)
 def A112_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -8075,7 +8023,7 @@ def A112_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 이의신청 (사건 e 에서 x 가 사항 y 에 대해 이의신청을 함)
     cond := fun w (x, a, y, e) => ((«이의신청/1» w a) ∧ Sym.«상대방» w a y)
     --| 행위: 통지 (placeholder), 여부결정 (사건 e 는 승인 또는 연장승인 여부를 결정하는 행위), 통지기간14일 (사건 a 의 결과 통지 기간이 신청을 받은 날부터 14일 이내임)
-    act := fun w (x, a, y, e) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («여부결정/1» w c) ∧ («통지기간14일» w a e))) }
+    act := fun w (x, a, y, e) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («여부결정/1» w c) ∧ («통지기간□» (.period { days := 14 }) w a e))) }
 
 --| 산업안전보건법 · L001766.A112_2.P3 · 규범 N4 (permission)
 def A112_2.N4 : NormB (Entity × Entity × Entity) :=
@@ -8343,7 +8291,7 @@ def A118.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 허가대상물질제조사용자 (x 는 허가를 받은 허가대상물질제조·사용자)
     cond := fun w (y, x, i) => ((«허가대상물질제조사용자» w x) ∧ («허가받은» w i x) ∧ («허가취소사유» w i) ∧ ¬ («허가취소사유_1호» w i))
     --| 행위: 영업정지 (사건 e 로 영업 c 를 정지함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (y, x, i) => (∃ e : Entity, ((«영업정지» w e x) ∧ (∃ auto44 : Entity, ((«6개월이내» w auto44) ∧ («기간/2» w e auto44)))))
+    act := fun w (y, x, i) => (∃ e : Entity, ((«영업정지» w e x) ∧ (∃ auto44 : Entity, ((Quantity.denotes w auto44 (.bound .le (.period { months := 6 }))) ∧ («기간/2» w e auto44)))))
     --| 면제: 허가취소 (사건 e 로 허가 c 를 취소함)
     exempt := fun w (y, x, i) => (∃ e : Entity, ((«허가취소사유_1호» w i) ∧ («허가취소» w e i))) }
 
@@ -8911,7 +8859,7 @@ def A130.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업주 (x 는 사업주이다)
     subject := fun w (x, e, y) => («사업주» w x)
     --| 조건: -
-    cond := fun w (x, e, y) => ((«건강진단_대상» w y) ∧ («건강진단_제1항_제3항_해당» w e y))
+    cond := fun w (x, e, y) => ((«건강진단_대상» w y) ∧ («건강진단_□_□_해당» (.ref "L001766.A130.P1") (.ref "L001766.A130.P3") w e y))
     --| 행위: 특수건강진단기관 (x 는 특수건강진단기관으로 지정받은 기관), 지정받음 (의료기관 x 가 고용노동부장관으로부터 특수건강진단기관 지정을 받음), 고용노동부장관 (x 는 고용노동부장관이다), 실시 (행위자 x 가 건강진단 e 를 실시함)
     act := fun w (x, e, y) => (∃ g : Entity, ((«특수건강진단기관» w g) ∧ (∃ auto50 : Entity, ((«고용노동부장관» w auto50) ∧ («지정받음» w g auto50))) ∧ («실시장소» w e g) ∧ («실시» w x e))) }
 
@@ -9395,7 +9343,7 @@ def A144.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 시험 (x 는 지도사 자격시험이다), 응시자 (y 는 지도사 자격시험 x 의 응시자다), 부정행위 (x 는 응시자 y 의 지도사 자격시험에서의 부정한 행위다), 처분 (e 는 시험 x 에 대한 부정행위 처분 사건이다), 처분일 (d 는 처분 e 가 행해진 날이다)
     cond := fun w (x, y, s, e) => (∃ d : Entity, ((«시험» w s) ∧ («응시자» w y s) ∧ («부정행위» w y s) ∧ («처분» w e s) ∧ («처분일» w d e)))
     --| 행위: 응시자격정지 (x 의 시험응시자격 정지 상태를 나타내는 사건 e 가 응시자 y 에 대해 성립한다), 정지기간5년 (사건 e 의 정지 기간이 처분일로부터 5년이다)
-    act := fun w (x, y, s, e) => (∃ d : Entity, (∃ f : Entity, ((«응시자격정지» w f y) ∧ («정지기간5년» w f d) ∧ Sym.«행위자» w f x))) }
+    act := fun w (x, y, s, e) => (∃ d : Entity, (∃ f : Entity, ((«응시자격정지» w f y) ∧ («정지기간□» (.period { years := 5 }) w f d) ∧ Sym.«행위자» w f x))) }
 
 --| 산업안전보건법 · L001766.A146 · 규범 N1 (obligation)
 --| 등록 전 1년 범위; 기간·실무경력 판단 세부는 대통령령·고용노동부령 위임
@@ -9810,7 +9758,7 @@ def A161.N6 : NormB (Entity × Entity) :=
     --| 조건: 가산금 (x 는 가산금), 징수기간 (x 는 가산금을 징수하는 기간)
     cond := fun w (x, g) => (∃ b : Entity, ((«가산금» w b) ∧ («징수기간» w g) ∧ Sym.«대상» w g b))
     --| 행위: -
-    act := fun w (x, g) => ¬ (∃ auto57 : Entity, ((«60개월» w auto57) ∧ («초과» w g auto57))) }
+    act := fun w (x, g) => ¬ (∃ auto57 : Entity, ((Quantity.denotes w auto57 (.period { months := 60 })) ∧ («초과» w g auto57))) }
 
 --| 산업안전보건법 · L001766.A161.P4 · 규범 N7 (declaration)
 --| 제4항 1문 (독촉 및 기간 지정)
@@ -10096,7 +10044,7 @@ def A167.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 개인수범자 (x 는 자연인 행위자(사업주 등))
     subject := fun w (x, c, a) => («개인수범자» w x)
     --| 조건: 선고확정형 (사람 x 가 사건 c 의 죄로 형을 선고받고 그 형이 확정되었다), 재범 (x 가 확정 후 5년 이내에 다시 제1항 죄를 저지른 사건 a), 제167조1항죄 (x 가 사건 k 로 제1항의 죄를 저지른 것)
-    cond := fun w (x, c, a) => ((«선고확정형» w x c) ∧ («재범» w a x) ∧ («제167조1항죄» w a x))
+    cond := fun w (x, c, a) => ((«선고확정형» w x c) ∧ («재범» w a x) ∧ («□죄» (.ref "L001766.A167.P1") w a x))
     --| 행위: -
     act := fun w (x, c, a) => True }
 
@@ -10326,7 +10274,8 @@ def A167.P1 : SanctionB :=
     --| 부과 요건: 사망초래 (사건 k 로 근로자 y 가 사망에 이른다), 사업주위반사건 (k 는 제38조제1항부터 제3항, 제39조제1항, 제63조 위반 사건), 위반 (x 가 제92조제1항을 위반하여 개체 i 를 제조·수입·양도·대여한 사실)
     trigger := fun w x => (∃ y : Entity, (∃ k : Entity, ((«사망초래» w k y) ∧ («사업주위반사건» w k) ∧ («위반» w x k))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 산업안전보건법 · L001766.A168.I1 · 형벌 (필수, 법원)
 def A168.N1 : SanctionB :=
@@ -10336,7 +10285,8 @@ def A168.N1 : SanctionB :=
     --| 부과 요건: 위반사건 (사건 k 는 제38조제1항부터 제3항 등 열거 의무 위반 사건)
     trigger := fun w x => (∃ k : Entity, ((«위반사건/1» w k) ∧ Sym.«행위자» w k x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 산업안전보건법 · L001766.A168.I2 · 형벌 (필수, 법원)
 def A168.N2 : SanctionB :=
@@ -10346,7 +10296,8 @@ def A168.N2 : SanctionB :=
     --| 부과 요건: 명령위반 (x 가 명령 y 를 위반함)
     trigger := fun w x => (∃ k : Entity, ((«명령위반/1» w k) ∧ Sym.«행위자» w k x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 산업안전보건법 · L001766.A169 · 형벌 (필수, 법원)
 def A169 : SanctionB :=
@@ -10394,7 +10345,7 @@ def A171 : SanctionB :=
     --| 주체: 위반자 (x 는 제171조 각 호에 열거된 위반행위를 한 자)
     subject := fun w x => («위반자» w x)
     --| 부과 요건: 제69조1항위반 (x 가 제69조제1항을 위반함 (건설공사 기간 단축)), 제69조2항위반 (x 가 제69조제2항을 위반함 (위험 공법 사용 등)), 제89조1항위반 (x 가 제89조제1항을 위반함 (자율안전확인 신고 의무)), 제90조2항위반 (x 가 제90조제2항을 위반함 (자율안전확인표시 부정 사용)), 제90조3항위반 (x 가 제90조제3항을 위반함 (표시 임의 변경·제거)), 제108조2항위반 (x 가 제108조제2항을 위반함 (신규화학물질 즉시 조치)), 제109조2항위반 (x 가 제109조제2항을 위반함 (화학물질 건강장해 예방조치)), 제138조1항위반 (x 가 제138조제1항을 위반함 (질병 근로 금지·제한)), 제138조2항위반 (x 가 제138조제2항을 위반함 (건강회복 근로자 근로허용)), 제90조4항명령위반 (x 가 제90조제4항에 따른 제거명령을 위반함), 제108조4항명령위반 (x 가 제108조제4항에 따른 조치명령을 위반함), 제109조3항명령위반 (x 가 제109조제3항에 따른 조치명령을 위반함), 제125조6항위반 (x 가 제125조제6항을 위반하여 시설설비 설치 등 조치를 하지 아니함), 제132조4항위반 (x 가 제132조제4항을 위반하여 작업장소 변경 등 적절한 조치를 하지 아니함)
-    trigger := fun w x => ((«제69조1항위반» w x) ∨ («제69조2항위반» w x) ∨ («제89조1항위반» w x) ∨ («제90조2항위반» w x) ∨ («제90조3항위반» w x) ∨ («제108조2항위반» w x) ∨ («제109조2항위반» w x) ∨ («제138조1항위반» w x) ∨ («제138조2항위반» w x) ∨ («제90조4항명령위반» w x) ∨ («제108조4항명령위반» w x) ∨ («제109조3항명령위반» w x) ∨ («제125조6항위반» w x) ∨ («제132조4항위반» w x))
+    trigger := fun w x => ((«□위반» (.ref "L001766.A69.P1") w x) ∨ («□위반» (.ref "L001766.A69.P2") w x) ∨ («□위반» (.ref "L001766.A89.P1") w x) ∨ («□위반» (.ref "L001766.A90.P2") w x) ∨ («□위반» (.ref "L001766.A90.P3") w x) ∨ («□위반» (.ref "L001766.A108.P2") w x) ∨ («□위반» (.ref "L001766.A109.P2") w x) ∨ («□위반» (.ref "L001766.A138.P1") w x) ∨ («□위반» (.ref "L001766.A138.P2") w x) ∨ («□명령위반» (.ref "L001766.A90.P4") w x) ∨ («□명령위반» (.ref "L001766.A108.P4") w x) ∨ («□명령위반» (.ref "L001766.A109.P3") w x) ∨ («□위반» (.ref "L001766.A125.P6") w x) ∨ («□위반» (.ref "L001766.A132.P4") w x))
     capOk := fun w x m => (True → m ≤ 10000000)
     violates := [] }
 

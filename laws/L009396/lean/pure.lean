@@ -27,6 +27,8 @@ opaque Chaemubyeongyeongjochi1 : World → Entity → Prop
 opaque Chulyeon2 : World → Entity → Entity → Prop
 opaque Hangukeunhaeng : World → Entity → Prop
 
+opaque ChaipgiganQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Mokjeokgyujeong : World → Entity → Prop
 
 opaque Daetongryeong : World → Entity → Prop
@@ -204,8 +206,6 @@ opaque Gigwan : World → Entity → Prop
 opaque Gigan : World → Entity → Prop
 
 opaque Ilsichaip : World → Entity → Entity → Prop
-
-opaque Chaipgigan1nyeoninae : World → Entity → Entity → Prop
 
 opaque Chaipjageum : World → Entity → Entity → Prop
 
@@ -494,7 +494,7 @@ def A9.N1 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .power
     subject := fun w (x, k, c, y) => (Geumyungwiwonhoe w x)
     cond := fun w (x, k, c, y) => (∃ f : Entity, ((Gigeum w f) ∧ (OT.evaluative "기금 운용상 일시적으로 자금이 부족할 때" "L009396.A9" w x)))
-    act := fun w (x, k, c, y) => (∃ f : Entity, (∃ e : Entity, ((Ilsichaip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e f ∧ Sym.Content w e c ∧ Sym.Recipient w e y ∧ (Chaipgigan1nyeoninae w e e) ∧ ((Jeongbu w y) ∨ (Hangukeunhaeng w y) ∨ (Daetongryeongryeongchaipgigwan w y))))) }
+    act := fun w (x, k, c, y) => (∃ f : Entity, (∃ e : Entity, ((Ilsichaip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e f ∧ Sym.Content w e c ∧ Sym.Recipient w e y ∧ (ChaipgiganQ (.bound .le (.period { years := 1 })) w e e) ∧ ((Jeongbu w y) ∨ (Hangukeunhaeng w y) ∨ (Daetongryeongryeongchaipgigwan w y))))) }
 
 def A10.N1 : NormB (Entity) :=
   { src := "L009396.A10.P1"

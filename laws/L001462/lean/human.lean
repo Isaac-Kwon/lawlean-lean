@@ -33,7 +33,6 @@ opaque «손해배상/1» : World → Entity → Prop
 opaque «손해액» : World → Entity → Entity → Prop
 opaque «수수료감면/1» : World → Entity → Prop
 opaque «신청서등제출/1» : World → Entity → Prop
-opaque «영리목적최초이용10년또는창작15년» : World → Entity → Prop
 opaque «예방조치청구/1» : World → Entity → Prop
 opaque «예방청구/1» : World → Entity → Prop
 opaque «이용/2» : World → Entity → Entity → Prop
@@ -61,6 +60,11 @@ opaque «합의불성립» : World → Entity → Prop
 opaque «협의결정/3» : World → Entity → Entity → Entity → Prop
 opaque «협의청구/1» : World → Entity → Prop
 opaque «협의청구/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□부터□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «영리목적최초이용□또는창작□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «존속□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -124,8 +128,6 @@ opaque «배치설계권의설정등록신청» : World → Entity → Prop
 
 opaque «특허법준용» : World → Entity → Entity → Prop
 
-opaque «특허법28조의2부터28조의5» : World → Entity → Prop
-
 opaque «발생» : World → Entity → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
@@ -133,8 +135,6 @@ opaque «기간» : World → Entity → Prop
 opaque «배치설계권존속기간» : World → Entity → Prop
 
 opaque «설정등록일» : World → Entity → Prop
-
-opaque «존속10년» : World → Entity → Entity → Prop
 
 opaque «배치설계권종료기한» : World → Entity → Entity → Prop
 
@@ -229,10 +229,6 @@ opaque «동의받음» : World → Entity → Entity → Prop
 opaque «설정행위범위» : World → Entity → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Prop
-
-opaque «준용규정제10조제3항» : World → Prop
-
-opaque «준용규정제10조제4항» : World → Prop
 
 opaque «동의없음» : World → Entity → Prop
 
@@ -452,8 +448,6 @@ opaque «제조물» : World → Entity → Prop
 
 opaque «사실인지» : World → Entity → Entity → Prop
 
-opaque «제2조제4호다목행위» : World → Entity → Entity → Prop
-
 opaque «운송» : World → Entity → Entity → Prop
 
 opaque «통상이용료» : World → Entity → Entity → Prop
@@ -517,8 +511,6 @@ opaque «납부» : World → Entity → Entity → Prop
 opaque «통지받음» : World → Entity → Entity → Prop
 
 opaque «통지받은날» : World → Entity → Entity → Prop
-
-opaque «경과3년» : World → Entity → Entity → Prop
 
 opaque «반환청구가능» : World → Entity → Entity → Prop
 
@@ -602,8 +594,6 @@ opaque «벌금» : World → Entity → Prop
 opaque «비밀» : World → Entity → Prop
 
 opaque «비밀누설» : World → Entity → Entity → Prop
-
-opaque «제44조위반» : World → Entity → Entity → Prop
 
 opaque «위반행위» : World → Entity → Prop
 
@@ -758,7 +748,7 @@ def A5_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 배치설계권의설정등록신청 (x 는 제21조제1항에 따른 배치설계권의 설정등록 신청 또는 그 밖의 절차)
     cond := fun w (x, c) => («배치설계권의설정등록신청» w x)
     --| 행위: 특허법28조의2부터28조의5 (x 는 특허법 제28조의2부터 제28조의5까지의 규정), 준용 (조문 u 를 대상 규정으로 치환하여 준용한다)
-    act := fun w (x, c) => (∃ b : Entity, ((«특허법28조의2부터28조의5» w b) ∧ («준용» w c b))) }
+    act := fun w (x, c) => (∃ b : Entity, ((«□부터□» (.ref "L001455.A28_2") (.ref "L001455.A28_5") w b) ∧ («준용» w c b))) }
 
 --| 반도체집적회로의 배치설계에 관한 법률 · L001462.A6 · 규범 N1 (declaration)
 --| '발생한다'는 설정등록이라는 사건으로 권리가 생기는 구성적 효과; 주체는 배치설계권 자체
@@ -782,7 +772,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 설정등록일 (x 는 설정등록일), 설정등록 (x 는 배치설계권의 설정등록 (제19조제1항에 따른 신청에 의한 등록))
     cond := fun w (x, r, e) => ((«설정등록일» w r) ∧ («설정등록/2» w e x))
     --| 행위: 존속10년 (기간 x 가 설정등록일 y 부터 10년이다)
-    act := fun w (x, r, e) => («존속10년» w x r) }
+    act := fun w (x, r, e) => («존속□» (.period { years := 10 }) w x r) }
 
 --| 반도체집적회로의 배치설계에 관한 법률 · L001462.A7.P2 · 규범 N2 (prohibition)
 --| 영리 목적 최초 이용일부터 10년 또는 창작일부터 15년을 초과할 수 없음. 제1항의 존속기간 참조(N1 대상)
@@ -794,7 +784,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 배치설계 (x 는 배치설계 (반도체집적회로 제조를 위해 회로소자와 도선을 평면적 또는 입체적으로 배치한 설계)), 최초이용일 (d 는 배치설계 x 를 영리 목적으로 최초 이용한 날), 창작일 (d 는 배치설계 x 의 창작일)
     cond := fun w (x, d, c) => (∃ p : Entity, ((«배치설계» w p) ∧ («최초이용일» w p d) ∧ («창작일» w p c)))
     --| 행위: 초과불가 (기간 x 는 기간 y 를 초과할 수 없다)
-    act := fun w (x, d, c) => ¬ (∃ auto1 : Entity, ((«영리목적최초이용10년또는창작15년» w auto1) ∧ («초과불가» w x auto1))) }
+    act := fun w (x, d, c) => ¬ (∃ auto1 : Entity, ((«영리목적최초이용□또는창작□» (.period { years := 10 }) (.period { years := 15 }) w auto1) ∧ («초과불가» w x auto1))) }
 
 --| 반도체집적회로의 배치설계에 관한 법률 · L001462.A8 · 규범 N1 (declaration)
 --| 단서 '그 배치설계권에 관하여 제11조제1항에 따른 전용이용권을 설정한 경우'가 exempt 의 전용이용권(x,y) 조건과 대응. 독점 술어는 권리 독점(행위자가 이용권을 배타적으로 가짐)을 뜻함
@@ -1392,7 +1382,7 @@ def A38.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 배치설계권자 (x 는 배치설계권자), 전용이용권자 (x 는 전용이용권자)
     subject := fun w (x, y, i, k, e) => ((«배치설계권자» w x) ∨ («전용이용권자» w x))
     --| 조건: 반도체집적회로등 (x 는 반도체집적회로등 (배치설계·반도체집적회로 또는 이를 사용해 제조된 물품)), 불법복제 (c 는 배치설계 k 를 불법으로 복제한 것이다), 사실인지 (a 는 사실 i 를 안 것이다 (인지)), 영리목적 (e 가 영리를 목적으로 한 이용인지 여부), 제2조제4호다목행위 (e 는 반도체집적회로등 i 에 대해 양도·대여·전시·수입 행위이다), 보유 (x 가 권리 i 를 보유), 운송 (x 가 반도체집적회로등 i 를 운송하고 있다)
-    cond := fun w (x, y, i, k, e) => ((«선의자» w y) ∧ («반도체집적회로등» w i) ∧ («불법복제» w k i) ∧ («사실인지» w y i) ∧ (((OT.evaluative "영리를 목적으로" "L001462.A8" w e) ∧ («제2조제4호다목행위» w e i)) ∨ («보유» w x i) ∨ («운송» w x i)))
+    cond := fun w (x, y, i, k, e) => ((«선의자» w y) ∧ («반도체집적회로등» w i) ∧ («불법복제» w k i) ∧ («사실인지» w y i) ∧ (((OT.evaluative "영리를 목적으로" "L001462.A8" w e) ∧ («□행위» (.ref "L001462.A2.I4.S3") w e i)) ∨ («보유» w x i) ∨ («운송» w x i)))
     --| 행위: 이용료청구권 (x 가 선의자 y 에게 이용료 지급을 청구할 수 있다)
     act := fun w (x, y, i, k, e) => («이용료청구권» w x y) }
 
@@ -1490,7 +1480,7 @@ def A40_3.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, t) => («납부한자» w x)
     --| 조건: 잘못납부 (x 는 잘못 납부된 수수료), 납부 (x 가 수수료 i 를 납부했다), 통지받은날 (시점 t 는 x 가 통지를 받은 날), 경과3년 (시점 t 부터 3년이 지났다 (t, u))
-    cond := fun w (x, i, t) => (∃ u : Entity, ((«잘못납부» w i) ∧ («납부» w x i) ∧ («통지받은날» w t x) ∧ («경과3년» w t u)))
+    cond := fun w (x, i, t) => (∃ u : Entity, ((«잘못납부» w i) ∧ («납부» w x i) ∧ («통지받은날» w t x) ∧ (Quantity.span .ge ({ years := 3 }) w t u)))
     --| 행위: 반환청구가능 (x 가 i 의 반환을 청구할 수 있다)
     act := fun w (x, i, t) => ¬ («반환청구가능» w x i) }
 
@@ -1588,7 +1578,8 @@ def A46.P1 : SanctionB :=
     --| 부과 요건: 거짓표시 (사건 e 에서 행위자 x 가 반도체집적회로 c 에 거짓으로 등록표시를 함), 제조이용 (반도체집적회로 c 가 배치설계 b 를 이용하여 제조됨), 설정등록없음 (배치설계 b 가 제21조제1항에 따른 설정등록을 받지 아니함), 양도대여행위 (사건 e 에서 행위자 x 가 반도체집적회로 c 를 양도 또는 대여함), 등록표시반도체 (c 는 거짓으로 등록표시가 된 반도체집적회로이다)
     trigger := fun w x => (∃ c b : Entity, (((«거짓표시» w x c) ∧ («제조이용» w c b) ∧ («설정등록없음» w b)) ∨ (∃ c : Entity, ((«양도대여행위» w x c) ∧ («등록표시반도체» w c)))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 반도체집적회로의 배치설계에 관한 법률 · L001462.A47 · 형벌 (필수, 법원)
 def A47.P1 : SanctionB :=
@@ -1598,7 +1589,8 @@ def A47.P1 : SanctionB :=
     --| 부과 요건: 설정등록부정 (속임수나 그 밖의 부정한 방법으로 한 설정등록 사건)
     trigger := fun w x => (∃ e : Entity, ((«설정등록부정» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 반도체집적회로의 배치설계에 관한 법률 · L001462.A48 · 형벌 (필수, 법원)
 def A48.N1 : SanctionB :=
@@ -1608,7 +1600,8 @@ def A48.N1 : SanctionB :=
     --| 부과 요건: 비밀 (x 는 배치설계 등록 사무에서 알게 된 비밀), 비밀누설 (사건 e 에서 행위자 x 가 비밀 i 를 다른 사람에게 누설한다)
     trigger := fun w x => (∃ i : Entity, ((«비밀» w i) ∧ («비밀누설» w x i)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 반도체집적회로의 배치설계에 관한 법률 · L001462.A2.I3 · 간주 «창작»
 def A2.I3.deem : Deeming :=

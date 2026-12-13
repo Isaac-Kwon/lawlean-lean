@@ -43,10 +43,8 @@ opaque Jaryojechul : World → Entity → Prop
 opaque Jaryojechulyocheong1 : World → Entity → Prop
 opaque Jeonggwan1 : World → Entity → Prop
 opaque Jeongwon : World → Entity → Prop
-opaque Je1hangdaeuiwon : World → Entity → Prop
 opaque Josa1 : World → Entity → Prop
 opaque Jeuksi : World → Entity → Prop
-opaque Jicheeopigihan60il : World → Entity → Entity → Prop
 opaque Jikmujeongjihaeje : World → Entity → Entity → Prop
 opaque Cheongmun1 : World → Entity → Prop
 opaque Chonghoesojip1 : World → Entity → Prop
@@ -54,6 +52,11 @@ opaque Pilyo : World → Entity → Prop
 opaque Haedangsuiksaeop : World → Entity → Entity → Prop
 opaque Haeimyogu1 : World → Entity → Prop
 opaque Hoegyeyeondojongryo : World → Entity → Prop
+
+opaque QDaeuiwon : Quantity.Value → World → Entity → Prop
+opaque QWiban : Quantity.Value → World → Entity → Prop
+opaque GonggaegihanQ : Quantity.Value → World → Entity → Entity → Prop
+opaque JicheeopigihanQ : Quantity.Value → World → Entity → Entity → Prop
 
 opaque Gukga : World → Entity → Prop
 
@@ -102,8 +105,6 @@ opaque Jeongchihwaldong : World → Entity → Prop
 opaque Jaehyangguninhoeimwon : World → Entity → Prop
 
 opaque Jeongdangdaepyojaganbuhoegyechaekimja : World → Entity → Entity → Prop
-
-opaque Je2hangwiban : World → Entity → Prop
 
 opaque Haeim : World → Entity → Prop
 
@@ -638,7 +639,7 @@ def A3.N3 : NormB (Entity) :=
   { src := "L000906.A3.P3"
     kind := .constitutive
     subject := fun w x => (Jaehyangguninhoeimwon w x)
-    cond := fun w x => (Je2hangwiban w x)
+    cond := fun w x => (QWiban (.ref "L000906.A3.P2") w x)
     act := fun w x => (Haeim w x) }
 
 def A4.N1 : NormB (Entity × Entity) :=
@@ -771,7 +772,7 @@ def A7.N2 : NormB (Entity × Entity) :=
   { src := "L000906.A7.P2"
     kind := .declaration
     subject := fun w (x, y) => (Hoewon w x)
-    cond := fun w (x, y) => ((Daeuiwon w y) ∧ (Je1hangdaeuiwon w y))
+    cond := fun w (x, y) => ((Daeuiwon w y) ∧ (QDaeuiwon (.ref "L000906.A7.P1") w y))
     act := fun w (x, y) => (∃ e : Entity, ((Seonim1 w e) ∧ Sym.Actor w e y ∧ Sym.Object w e x)) }
 
 def A7.N4 : NormB (Entity × Entity) :=
@@ -800,7 +801,7 @@ def A8.N3 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, d, a, e) => (Hoejang w x)
     cond := fun w (x, d, a, e) => ((Daeuiwon w d) ∧ (Hoeuisojipyocheong w d a) ∧ (Yocheongbateum w x a))
-    act := fun w (x, d, a, e) => (∃ e : Entity, ((Hoeui w e) ∧ (Sojip1 w e) ∧ Sym.Actor w e x ∧ (Sym.timely "15일 내에" "L000906.A8.P3" w a e))) }
+    act := fun w (x, d, a, e) => (∃ e : Entity, ((Hoeui w e) ∧ (Sojip1 w e) ∧ Sym.Actor w e x ∧ (Quantity.span .le ({ days := 15 }) w a e))) }
 
 def A9.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000906.A9"
@@ -1182,7 +1183,7 @@ def A16_11.N1 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, i, k) => (Gukgabohunbujanggwan w x)
     cond := fun w (x, i, k) => ((Suiksaeopseunginjaehyangguninhoe w i) ∧ (Hoegyeyeondojongryo w k))
-    act := fun w (x, i, k) => (∃ e c : Entity, ((Gonggae1 w e) ∧ Sym.Actor w e x ∧ Sym.Content w e c ∧ (Gonggaedaesangjeongbo w c) ∧ (Sym.timely "매 회계연도 종료일 이후 180일 이내" "L000906.A16_11.P1" w k e))) }
+    act := fun w (x, i, k) => (∃ e c : Entity, ((Gonggae1 w e) ∧ Sym.Actor w e x ∧ Sym.Content w e c ∧ (Gonggaedaesangjeongbo w c) ∧ (GonggaegihanQ (.period { days := 180 }) w k e))) }
 
 def A16_11.N2 : NormB (Entity × Entity) :=
   { src := "L000906.A16_11.P2"
@@ -1269,7 +1270,7 @@ def A19.N2 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (r, e0) => (Jaehyangguninhoe w r)
     cond := fun w (r, e0) => ((Jaehyangguninhoe w r) ∧ (∃ x y : Entity, ((Haeimyogu1 w e0) ∧ Sym.Object w e0 y ∧ Sym.Actor w e0 x)))
-    act := fun w (r, e0) => (∃ e : Entity, ((Chonghoesojip1 w e) ∧ Sym.Actor w e r ∧ (Jicheeopigihan60il w e0 e))) }
+    act := fun w (r, e0) => (∃ e : Entity, ((Chonghoesojip1 w e) ∧ Sym.Actor w e r ∧ (JicheeopigihanQ (.period { days := 60 }) w e0 e))) }
 
 def A19.N3 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L000906.A19.P2"

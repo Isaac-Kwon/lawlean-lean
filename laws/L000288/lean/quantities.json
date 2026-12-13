@@ -1,0 +1,35 @@
+{
+ "counts": {
+  "ordinal": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "생태자연도1등급",
+   "owner": "A8.N1",
+   "src": "L000288.A8",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항기간",
+   "owner": "A11_2.N3",
+   "src": "L000288.A11_2.P2",
+   "status": "typed",
+   "stem": "□기간",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000288.A11_2.P1"
+    }
+   ]
+  }
+ ]
+}

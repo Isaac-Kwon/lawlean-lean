@@ -1,0 +1,51 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "요청받은날부터30일이내",
+   "owner": "A10.N6",
+   "src": "L013669.A10.P5",
+   "status": "typed",
+   "stem": "요청받은날부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "위원장포함10명이내",
+   "owner": "A18.N5",
+   "src": "L013669.A18.P2",
+   "status": "typed",
+   "stem": "위원장포함□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 10,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  }
+ ]
+}

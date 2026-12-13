@@ -1,0 +1,113 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "index": 1,
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A27.P1",
+   "model_won": [
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L002046.A27",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A28.P1",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L002046.A28.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "천억원1",
+   "owner": "A4.N1",
+   "src": "L002046.A4.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재적5분의3찬성",
+   "owner": "A13.N13",
+   "src": "L002046.A13.P7",
+   "status": "typed",
+   "stem": "재적□찬성",
+   "values": [
+    {
+     "den": 5,
+     "num": 3,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "임기만료전90일",
+   "owner": "A14_2.N9",
+   "src": "L002046.A14_2.P7",
+   "status": "typed",
+   "stem": "임기만료전□",
+   "values": [
+    {
+     "days": 90,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

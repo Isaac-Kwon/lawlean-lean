@@ -50,6 +50,10 @@ opaque «행정청» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «허가결정/1» : World → Entity → Prop
 
+opaque «□의무» : Quantity.Value → World → Entity → Prop
+opaque «예정일□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «예정일전□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적선언» : World → Entity → Prop
 
 opaque «평화적목적» : World → Entity → Prop
@@ -306,8 +310,6 @@ opaque «기항계획서사항» : World → Entity → Entity → Prop
 def «기항계획서사항».delegated : Delegated Unit :=
   { src := "L000749.A15_2.P2", instrument := "대통령령", what := "기항계획서에 포함할 사항" }
 
-opaque «예정일2개월전» : World → Entity → Entity → Prop
-
 opaque «허가신청접수» : World → Entity → Entity → Prop
 
 opaque «결정사항통지» : World → Entity → Entity → Prop
@@ -438,10 +440,6 @@ def «위임».delegated : Delegated Unit :=
 
 opaque «의무이행안함» : World → Entity → Entity → Prop
 
-opaque «제20조의2의무» : World → Entity → Prop
-
-opaque «제21조의무» : World → Entity → Prop
-
 opaque «권고» : World → Entity → Entity → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
@@ -570,7 +568,7 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 허가신청 (e 는 x 가 해양과학조사에 대해 허가를 신청하는 사건)
     cond := fun w (x, e, b) => ((«허가신청» w e x) ∧ Sym.«행위자» w e x)
     --| 행위: 조사계획서 (c 는 조사계획서), 제출 (e 는 조사계획서를 외교부장관을 거쳐 해양수산부장관에게 제출하는 사건), 해양수산부장관 (x 는 해양수산부장관), 예정일전6개월 (사건 e 가 조사 실시 예정일 6개월 전에 이루어짐)
-    act := fun w (x, e, b) => (∃ c : Entity, ((«조사계획서» w c) ∧ Sym.«내용» w e c ∧ (∃ f : Entity, ((«제출/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f c ∧ (∃ auto2 : Entity, ((«해양수산부장관» w auto2) ∧ Sym.«상대방» w f auto2)) ∧ (Sym.evaluative2 "해양과학조사 실시 예정일 6개월 전까지" "" w f e))))) }
+    act := fun w (x, e, b) => (∃ c : Entity, ((«조사계획서» w c) ∧ Sym.«내용» w e c ∧ (∃ f : Entity, ((«제출/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f c ∧ (∃ auto2 : Entity, ((«해양수산부장관» w auto2) ∧ Sym.«상대방» w f auto2)) ∧ («예정일전□» (.period { months := 6 }) w f e))))) }
 
 --| 해양과학조사법 · L000749.A6.P3 · 규범 N3 (declaration)
 --| 병렬 1/2: 협의 및 4개월 이내 결정은 결정 사건으로 표현 가능하나 선언적 분류 유지
@@ -913,7 +911,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 조약협정실시 (사건 e 는 대한민국과 체결한 조약 또는 협정에 따라 외국정부·국제기구가 실시하는 해양과학조사), 해양과학조사 (x 는 해양과학조사 행위)
     cond := fun w (x, i, e) => ((«조약협정실시» w x i) ∧ («해양과학조사» w i))
     --| 행위: 제출 (e 는 조사계획서를 외교부장관을 거쳐 해양수산부장관에게 제출하는 사건), 조사계획서 (c 는 조사계획서), 외교부장관경유 (x 는 외교부장관을 거치는 제출 절차), 예정일1개월전 (사건 e 가 조사 실시 예정일 1개월 전까지 이루어짐), 해양수산부장관 (x 는 해양수산부장관)
-    act := fun w (x, i, e) => (∃ e c y : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («조사계획서» w c) ∧ («외교부장관경유» w e) ∧ (Sym.evaluative2 "해양과학조사 실시 예정일 1개월 전까지" "L000749.A14.P2" w e i) ∧ («해양수산부장관» w y))) }
+    act := fun w (x, i, e) => (∃ e c y : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («조사계획서» w c) ∧ («외교부장관경유» w e) ∧ («예정일□전» (.period { months := 1 }) w e i) ∧ («해양수산부장관» w y))) }
 
 --| 해양과학조사법 · L000749.A15_2.P1 · 규범 N1 (obligation)
 --| 제6조부터 제8조까지의 허가·동의를 받지 아니한 경우; 단서는 조약·협정 별도 합의 시 면제
@@ -939,7 +937,7 @@ def A15_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 외국인등 (x 는 외국인 또는 국제기구)
     subject := fun w (x, e, g) => ((«외국인등» w x) ∧ («기항허가신청» w x))
     --| 조건: 예정일2개월전 (사건 e 가 기항 예정일 2개월 전까지 이루어짐)
-    cond := fun w (x, e, g) => ((«기항허가신청» w x) ∧ («예정일2개월전» w e x))
+    cond := fun w (x, e, g) => ((«기항허가신청» w x) ∧ («예정일□전» (.period { months := 2 }) w e x))
     --| 행위: 기항계획서제출 (사건 e 는 x 가 기항계획서를 외교부장관을 거쳐 해양수산부장관에게 제출함), 기항계획서사항
     act := fun w (x, e, g) => (∃ e : Entity, ((«기항계획서제출» w e x) ∧ («기항계획서사항» w g e) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«장관» w auto5) ∧ Sym.«상대방» w e auto5)) ∧ Sym.«대상» w e g)) }
 
@@ -953,7 +951,7 @@ def A15_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 허가신청접수 (장관 x 가 기항 허가 신청 i 를 받음)
     cond := fun w (x, i) => («허가신청접수» w x i)
     --| 행위: 중앙행정기관협의 (관계 중앙행정기관의 장과 협의), 1개월이내 (신청일부터 1개월 이내에)
-    act := fun w (x, i) => (∃ e : Entity, ((Sym.evaluative2 "관계 중앙행정기관의 장과 협의" "L000749.A15_2.P3" w x i) ∧ (Sym.timely "신청일부터 1개월 이내에" "L000749.A15_2.P3" w e i))) }
+    act := fun w (x, i) => (∃ e : Entity, ((Sym.evaluative2 "관계 중앙행정기관의 장과 협의" "L000749.A15_2.P3" w x i) ∧ (Quantity.span .le ({ months := 1 }) w e i))) }
 
 --| 해양과학조사법 · L000749.A15_2.P3 · 규범 N4 (obligation)
 --| 병렬 2/2
@@ -1240,7 +1238,7 @@ def A23.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, y, e) => («해양수산부장관» w x)
     --| 조건: 제20조의2의무 (y 는 제20조의2에 따른 의무), 제21조의무 (y 는 제21조에 따른 의무), 의무이행안함 (x 가 의무 y 를 이행하지 아니하였다), 정당한사유없음 (x 에게 정당한 사유가 없다)
-    cond := fun w (x, y, e) => (∃ y0 : Entity, (((«제20조의2의무» w y0) ∨ («제21조의무» w y0)) ∧ («의무이행안함» w y y0) ∧ (OT.evaluative "정당한 사유 없이" "L000749.A23" w y)))
+    cond := fun w (x, y, e) => (∃ y0 : Entity, (((«□의무» (.ref "L000749.A20_2") w y0) ∨ («□의무» (.ref "L000749.A21") w y0)) ∧ («의무이행안함» w y y0) ∧ (OT.evaluative "정당한 사유 없이" "L000749.A23" w y)))
     --| 행위: 권고 (주체 e 가 상대 y 에게 이행을 권고하는 사건)
     act := fun w (x, y, e) => (∃ e : Entity, ((«권고» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 

@@ -76,7 +76,6 @@ opaque «이의신청자» : World → Entity → Prop
 opaque «이의에대한결정» : World → Entity → Entity → Prop
 opaque «이전» : World → Entity → Prop
 opaque «점유자/1» : World → Entity → Prop
-opaque «제1항결정» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «존재» : World → Entity → Entity → Prop
@@ -99,6 +98,11 @@ opaque «포함» : World → Entity → Prop
 opaque «표지부착/1» : World → Entity → Prop
 opaque «피담보채권/2» : World → Entity → Entity → Prop
 opaque «현황조사요구거부/1» : World → Entity → Prop
+
+opaque «□결정» : Quantity.Value → World → Entity → Prop
+opaque «□기재사항» : Quantity.Value → World → Entity → Prop
+opaque «□이의신청» : Quantity.Value → World → Entity → Prop
+opaque «경과기간□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -324,8 +328,6 @@ opaque «실행취득» : World → Entity → Entity → Entity → Prop
 
 opaque «상환청구» : World → Entity → Entity → Entity → Prop
 
-opaque «민법203조» : World → Entity → Entity → Prop
-
 opaque «점유» : World → Entity → Entity → Prop
 
 opaque «점유자» : World → Entity → Entity → Prop
@@ -399,8 +401,6 @@ opaque «변제기» : World → Entity → Entity → Prop
 opaque «멸실훼손염려» : World → Entity → Prop
 
 opaque «가치급감우려» : World → Entity → Prop
-
-opaque «경과기간1개월» : World → Entity → Entity → Prop
 
 opaque «통지내용» : World → Entity → Entity → Prop
 
@@ -709,8 +709,6 @@ opaque «신청서기재» : World → Entity → Entity → Prop
 
 opaque «기명날인또는서명» : World → Entity → Entity → Prop
 
-opaque «제47조기재사항» : World → Entity → Prop
-
 opaque «대리인기재» : World → Entity → Entity → Prop
 
 opaque «등기필정보기록» : World → Entity → Prop
@@ -920,8 +918,6 @@ opaque «새증거방법» : World → Entity → Prop
 opaque «근거로» : World → Entity → Entity → Prop
 
 opaque «이의신청» : World → Entity → Prop
-
-opaque «제53조이의신청» : World → Entity → Prop
 
 opaque «이의» : World → Entity → Prop
 
@@ -1483,7 +1479,7 @@ def A23.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통지 (e 는 동산담보권 실행 방법의 통지 사건)
     cond := fun w (x, e, y) => ((«통지» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 경과기간1개월 (사건 e 의 도달 후 1개월이 지남)
-    act := fun w (x, e, y) => («경과기간1개월» w e y)
+    act := fun w (x, e, y) => («경과기간□» (.period { months := 1 }) w e y)
     --| 면제: 멸실훼손염려 (담보목적물 i 가 멸실 또는 훼손될 염려가 있음), 가치급감우려 (담보목적물 i 의 가치가 급속하게 감소될 우려가 있음)
     exempt := fun w (x, e, y) => (∃ i : Entity, ((«멸실훼손염려» w i) ∨ («가치급감우려» w i))) }
 
@@ -2082,7 +2078,7 @@ def A43.N2 : NormB (Entity × Entity) :=
     --| 조건: 신청서 (x 는 대법원규칙으로 정한 방식의 신청서)
     cond := fun w (x, s) => («신청서» w s)
     --| 행위: 제47조기재사항 (x 는 제47조 제2항 제1호부터 제9호까지의 사항)
-    act := fun w (x, s) => («제47조기재사항» w s) }
+    act := fun w (x, s) => («□기재사항» (.ref "L011215.A47") w s) }
 
 --| 동산ㆍ채권 등의 담보에 관한 법률 · L011215.A43.P2.I2 · 규범 N3 (obligation)
 --| 대리인이 법무법인 등인 경우 명칭, 법인·조합은 본점 또는 주된 사무소
@@ -2369,7 +2365,7 @@ def A54.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, a, c) => («이의신청자» w x)
     --| 조건: 제53조이의신청 (x 는 관할 지방법원에 대한 등기관 결정·처분 이의신청(제53조)), 새사실 (x 는 이의신청 시점에 새로이 제기된 사실), 새증거방법 (x 는 이의신청 시점에 새로이 제출된 증거방법), 근거로 (c 는 이의신청 a 의 근거로 사용된 것)
-    cond := fun w (x, a, c) => ((«제53조이의신청» w a) ∧ Sym.«행위자» w a x ∧ ((«새사실» w c) ∨ («새증거방법» w c)) ∧ («근거로» w c a))
+    cond := fun w (x, a, c) => ((«□이의신청» (.ref "L011215.A53") w a) ∧ Sym.«행위자» w a x ∧ ((«새사실» w c) ∨ («새증거방법» w c)) ∧ («근거로» w c a))
     --| 행위: -
     act := fun w (x, a, c) => False }
 
@@ -2451,7 +2447,7 @@ def A56.N3 : NormB (Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, d) => («당사자/1» w x)
     --| 조건: 결정 (x 는 결정)
-    cond := fun w (x, d) => ((«결정» w d) ∧ («제1항결정» w d))
+    cond := fun w (x, d) => ((«결정» w d) ∧ («□결정» (.ref "L011215.A56.P1") w d))
     --| 행위: 항고 (x 는 항고)
     act := fun w (x, d) => (∃ e : Entity, ((«항고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ auto1 : Entity, ((«비송사건절차법» w auto1) ∧ («방식» w e auto1))))) }
 

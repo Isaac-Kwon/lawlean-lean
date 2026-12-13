@@ -1,0 +1,204 @@
+{
+ "counts": {
+  "kept_kind": 1,
+  "ordinal": 1,
+  "ref_other_law": 1,
+  "ref_unresolved": 3,
+  "typed": 7,
+  "typed_generic": 6,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제24조2항사유",
+   "owner": "def:영업인가취소대상",
+   "src": "L001539.A24",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001539.A24.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항제4호해당",
+   "owner": "A10_2.N4",
+   "src": "L001539.A10_2.P4",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001539.A10_2.P1.I4"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항업무수행",
+   "owner": "A11.N18",
+   "src": "L001539.A11.P3",
+   "status": "typed",
+   "stem": "□업무수행",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001539.A11.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "10일이내",
+   "owner": "A18_3.N2",
+   "src": "L001539.A18_3.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "근로자참여법26조고충위원",
+   "owner": "A18_7.N3",
+   "ref": {
+    "art": 26,
+    "law_unresolved": true
+   },
+   "src": "L001539.A18_7.P1.I3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "근로자참여법26조고충위원",
+   "owner": "A18_7.N3",
+   "ref": {
+    "art": 26,
+    "law_unresolved": true
+   },
+   "src": "L001539.A18_7.P1.I3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제1항조치",
+   "owner": "A18_7.N5",
+   "src": "L001539.A18_7.P2",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "별표1해당",
+   "owner": "A24.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L001539.A24.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제18조의2위반",
+   "owner": "A24.N2",
+   "src": "L001539.A24.P2",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001539.A18_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A24_5.N3",
+   "src": "L001539.A24_5.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "상법제434조결의",
+   "owner": "A24_9.N2",
+   "ref": {
+    "art": 434,
+    "law_unresolved": true
+   },
+   "src": "L001539.A24_9.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "행정기본법36조",
+   "owner": "A38_5.N2",
+   "ref": {
+    "art": 36
+   },
+   "src": "L001539.A38_5.P2",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "10일전",
+   "owner": "A38_6.N3",
+   "src": "L001539.A38_6.P2",
+   "status": "typed",
+   "stem": "□전",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "이행기간종료후90일경과",
+   "owner": "A38_8.N3",
+   "src": "L001539.A38_8.P3",
+   "status": "typed",
+   "stem": "이행기간종료후□경과",
+   "values": [
+    {
+     "days": 90,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

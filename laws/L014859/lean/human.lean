@@ -8,8 +8,6 @@ namespace Lawlean.Sym.L014859
 open Lawlean Lawlean.Sym
 
 opaque «15» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «가능한기관» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
 opaque «거치다» : World → Entity → Prop
@@ -76,7 +74,6 @@ opaque «의결/1» : World → Entity → Prop
 opaque «이» : World → Entity → Prop
 opaque «자문필요» : World → Entity → Prop
 opaque «정보공개사항포함» : World → Entity → Prop
-opaque «제19조제2항본문위반» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조개요사항» : World → Entity → Prop
 opaque «조개요포함» : World → Entity → Prop
@@ -109,6 +106,8 @@ opaque «행정구역» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «회의/1» : World → Entity → Prop
 opaque «효율적» : World → Entity → Prop
+
+opaque «□본문위반» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «방사성폐기물관리목적» : World → Entity → Prop
 
@@ -970,15 +969,11 @@ opaque «기능장애발생» : World → Entity → Entity → Prop
 
 opaque «관리방해» : World → Entity → Entity → Prop
 
-opaque «징역10년이하벌금1억이하» : World → Entity → Prop
-
 opaque «관리시설종사자» : World → Entity → Prop
 
 opaque «유지운영불이행» : World → Entity → Entity → Prop
 
 opaque «장애유발» : World → Entity → Entity → Prop
-
-opaque «징역5년이하벌금5천만이하» : World → Entity → Prop
 
 opaque «미수범처벌» : World → Entity → Prop
 
@@ -1402,7 +1397,7 @@ def A6.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w z => True
     --| 행위: 존속기간 (x 가 y 기간 동안 존속함 (시행일부터 5년))
-    act := fun w z => (∃ auto5 : Entity, ((«5년» w auto5) ∧ («존속기간» w z auto5)))
+    act := fun w z => (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 5 })) ∧ («존속기간» w z auto5)))
     --| 면제: 검토 (e 는 개체 x 의 중앙행정기관 변경 여부를 검토하는 사건 (x=정부)), 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     exempt := fun w z => (∃ e : Entity, ((«검토/1» w e) ∧ (∃ auto6 : Entity, ((«정부» w auto6) ∧ Sym.«행위자» w e auto6)) ∧ Sym.«대상» w e z)) }
 
@@ -2426,7 +2421,7 @@ def A24.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 가 기간 y 의 임기를 가짐), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w x => (∃ t : Entity, ((«임기» w x t) ∧ («기간» w t) ∧ («2년» w t))) }
+    act := fun w x => (∃ t : Entity, ((«임기» w x t) ∧ («기간» w t) ∧ (Quantity.denotes w t (.period { years := 2 })))) }
 
 --| 고준위 방사성폐기물 관리에 관한 특별법 · L014859.A24.P4 · 규범 N8 (permission)
 --| 단서: 사임 등으로 새로 위촉된 위원의 임기는 전임위원의 남은 임기 (N8 예외 처리)
@@ -3348,7 +3343,7 @@ def A48.N2 : NormB (Entity × Entity) :=
     --| 주체: 승인 (사건 e 에서 위원회가 계획 또는 사항을 승인)
     subject := fun w (x, i) => ((«시행계획시행자» w x i) ∧ ¬ («승인» w x i))
     --| 조건: -
-    cond := fun w (x, i) => («제19조제2항본문위반» w x i)
+    cond := fun w (x, i) => («□본문위반» (.ref "L014859.A19.P2") w x i)
     --| 행위: -
     act := fun w (x, i) => ((«징역처분» w x) ∨ («벌금처분» w x) ∨ («병과처분» w x)) }
 
@@ -3359,7 +3354,7 @@ def A48.N3 : NormB (Entity × Entity) :=
     --| 주체: 변경승인 (x 가 i 에 관한 시행계획의 변경승인을 받았다)
     subject := fun w (x, i) => ((«시행계획시행자» w x i) ∧ ¬ («변경승인» w x i))
     --| 조건: -
-    cond := fun w (x, i) => («제19조제2항본문위반» w x i)
+    cond := fun w (x, i) => («□본문위반» (.ref "L014859.A19.P2") w x i)
     --| 행위: -
     act := fun w (x, i) => («벌금처분» w x) }
 
@@ -3397,7 +3392,8 @@ def A46.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A46.N1 w (x, i, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 고준위 방사성폐기물 관리에 관한 특별법 · L014859.A46.P2 · 형벌 (필수, 법원)
 def A46.P2 : SanctionB :=
@@ -3407,7 +3403,8 @@ def A46.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ k p : Entity, (Sym.NormB.violatedBy A46.N2 w (x, k, p)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 7 })))] }
 
 --| 고준위 방사성폐기물 관리에 관한 특별법 · L014859.A46.P4 · 형벌 (필수, 법원)
 def A46.P4 : SanctionB :=
@@ -3417,7 +3414,8 @@ def A46.P4 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ k : Entity, (Sym.NormB.violatedBy A46.N4 w (x, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 })))] }
 
 --| 고준위 방사성폐기물 관리에 관한 특별법 · L014859.A47.P1 · 형벌 (필수, 법원)
 def A47.P1 : SanctionB :=
@@ -3427,7 +3425,8 @@ def A47.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A47.N1 w (x, e)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 고준위 방사성폐기물 관리에 관한 특별법 · L014859.A47.P2 · 형벌 (필수, 법원)
 def A47.P2 : SanctionB :=

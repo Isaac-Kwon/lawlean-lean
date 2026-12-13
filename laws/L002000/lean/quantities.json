@@ -1,0 +1,172 @@
+{
+ "counts": {
+  "typed": 9,
+  "typed_denotes": 2,
+  "typed_generic": 7
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "권고받은날부터15일이내동의여부의사표시없음",
+   "owner": "def:수락간주",
+   "src": "L002000",
+   "status": "typed",
+   "stem": "권고받은날부터□동의여부의사표시없음",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 15,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제6조규정",
+   "owner": "A10.N1",
+   "src": "L002000.A10",
+   "status": "typed",
+   "stem": "□규정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002000.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제9조규정",
+   "owner": "A10.N1",
+   "src": "L002000.A10",
+   "status": "typed",
+   "stem": "□규정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002000.A9"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6개월이내",
+   "owner": "A31_4.N1",
+   "src": "L002000.A31_4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제5조제2항단서",
+   "owner": "A31_6.N2",
+   "src": "L002000.A31_6.P2",
+   "status": "typed",
+   "stem": "□단서",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002000.A5.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기3년",
+   "owner": "A32.N6",
+   "src": "L002000.A32.P4",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연임1회",
+   "owner": "A32.N7",
+   "src": "L002000.A32.P4",
+   "status": "typed",
+   "stem": "연임□",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항제2항사유",
+   "owner": "A32_2.N5",
+   "src": "L002000.A32_2.P3",
+   "status": "typed",
+   "stem": "□□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002000.A32_2.P1"
+    },
+    {
+     "t": "ref",
+     "uid": "L002000.A32_2.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "45일이내",
+   "owner": "A33.N4",
+   "src": "L002000.A33.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 45,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

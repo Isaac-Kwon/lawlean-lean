@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011357
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
-opaque «3년이상» : World → Entity → Prop
 opaque «가명정보» : World → Entity → Prop
 opaque «개발처리시작/1» : World → Entity → Prop
 opaque «개선권고/1» : World → Entity → Prop
@@ -178,7 +176,6 @@ opaque «아동보호시책/1» : World → Entity → Prop
 opaque «안전조치다함» : World → Entity → Entity → Prop
 opaque «알림» : World → Entity → Prop
 opaque «업무지원/1» : World → Entity → Prop
-opaque «연1회이상» : World → Entity → Prop
 opaque «연락처» : World → Entity → Prop
 opaque «열람/1» : World → Entity → Prop
 opaque «열람공개/1» : World → Entity → Prop
@@ -195,7 +192,6 @@ opaque «원칙적용/1» : World → Entity → Prop
 opaque «위반행위» : World → Entity → Prop
 opaque «위법국외계약/1» : World → Entity → Prop
 opaque «위원/1» : World → Entity → Prop
-opaque «위원2명이상부의» : World → Entity → Prop
 opaque «위원또는공무원» : World → Entity → Prop
 opaque «위원장/1» : World → Entity → Prop
 opaque «위임위탁/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -266,13 +262,9 @@ opaque «정보주체요구» : World → Entity → Prop
 opaque «정보주체요구/2» : World → Entity → Entity → Prop
 opaque «정보주체유리» : World → Entity → Prop
 opaque «정치활동/1» : World → Entity → Prop
-opaque «제1항각호외단서» : World → Entity → Prop
-opaque «제1항사항/1» : World → Entity → Prop
-opaque «제1항의처리» : World → Entity → Entity → Prop
 opaque «제33조제2호해당» : World → Entity → Prop
 opaque «제33조제5호해당» : World → Entity → Prop
 opaque «제3자제공/1» : World → Entity → Prop
-opaque «제3항에의한수락» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제공목적사항» : World → Entity → Prop
 opaque «제공받는자사항» : World → Entity → Prop
@@ -365,6 +357,19 @@ opaque «효력발생» : World → Entity → Prop
 opaque «효율적수행필요» : World → Entity → Entity → Prop
 opaque «효율적업무» : World → Entity → Prop
 
+opaque «□□죄» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□각호외단서» : Quantity.Value → World → Entity → Prop
+opaque «□각호해당» : Quantity.Value → World → Entity → Prop
+opaque «□단서해당» : Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사항/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□에의한수락» : Quantity.Value → World → Entity → Prop
+opaque «□예외사유» : Quantity.Value → World → Entity → Prop
+opaque «□의처리» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□이용가능» : Quantity.Value → World → Entity → Entity → Prop
+opaque «명령받은날부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «위원□부의» : Quantity.Value → World → Entity → Prop
+
 opaque «보호» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
@@ -444,12 +449,6 @@ opaque «소» : World → Entity → Prop
 opaque «보호위원회» : World → Entity → Prop
 
 opaque «중앙행정기관» : World → Entity → Prop
-
-opaque «정부조직법18조미적용» : World → Entity → Entity → Prop
-
-opaque «제7조의8사무» : World → Entity → Prop
-
-opaque «제7조의9심의의결제1호» : World → Entity → Prop
 
 opaque «정부위원» : World → Entity → Prop
 
@@ -592,8 +591,6 @@ opaque «자료요구» : World → Entity → Prop
 opaque «요구받은관계기관» : World → Entity → Prop
 
 opaque «이행점검» : World → Entity → Prop
-
-opaque «제1항사항» : World → Entity → Entity → Prop
 
 opaque «심의의결주체» : World → Entity → Entity → Prop
 
@@ -782,8 +779,6 @@ opaque «알림의무» : World → Entity → Entity → Entity → Prop
 opaque «동의받음» : World → Entity → Entity → Prop
 
 opaque «변경» : World → Entity → Entity → Prop
-
-opaque «제3항이용가능» : World → Entity → Entity → Prop
 
 opaque «대통령령제3항요건» : World → Entity → Prop
 def «대통령령제3항요건».delegated : Delegated Unit :=
@@ -1009,8 +1004,6 @@ opaque «업무목적운영자» : World → Entity → Prop
 
 opaque «사람영상» : World → Entity → Prop
 
-opaque «제1항각호해당» : World → Entity → Prop
-
 opaque «손해» : World → Entity → Prop
 
 opaque «손해배상» : World → Entity → Entity → Prop
@@ -1142,8 +1135,6 @@ opaque «개인알아볼정보생성» : World → Entity → Entity → Prop
 opaque «가명처리자» : World → Entity → Prop
 
 opaque «가명처리정보» : World → Entity → Prop
-
-opaque «제28조적용제외» : World → Entity → Entity → Prop
 
 opaque «국외이전» : World → Entity → Entity → Prop
 
@@ -1735,8 +1726,6 @@ opaque «복구재생불가조치» : World → Entity → Entity → Prop
 
 opaque «삭제사건» : World → Entity → Entity → Prop
 
-opaque «제1항단서해당» : World → Entity → Prop
-
 opaque «증거자료제출요구» : World → Entity → Entity → Prop
 
 opaque «정정삭제절차사항» : World → Entity → Prop
@@ -1764,8 +1753,6 @@ def «처리정지절차».delegated : Delegated Unit :=
 opaque «정보주체자동결정거부권» : World → Entity → Prop
 
 opaque «자동화된결정» : World → Entity → Entity → Prop
-
-opaque «제15조예외사유» : World → Entity → Prop
 
 opaque «결정설명요구권» : World → Entity → Entity → Prop
 
@@ -1860,8 +1847,6 @@ opaque «열람등청구» : World → Entity → Entity → Prop
 opaque «열람등신청인제한» : World → Entity → Prop
 
 opaque «청구직후통지가능» : World → Entity → Prop
-
-opaque «2주경과» : World → Entity → Entity → Prop
 
 opaque «비밀유지명령신청» : World → Entity → Entity → Prop
 
@@ -2396,8 +2381,6 @@ opaque «위반행위관련» : World → Entity → Entity → Prop
 opaque «몰수가능» : World → Entity → Prop
 
 opaque «가액» : World → Entity → Prop
-
-opaque «제70조73조죄» : World → Entity → Prop
 
 opaque «벌칙부가» : World → Entity → Prop
 
@@ -3111,7 +3094,7 @@ def A7_9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («침해요인평가» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («침해요인평가» w c))
     --| 행위: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함)
     act := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3122,7 +3105,7 @@ def A7_9.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («기본계획시행계획» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («기본계획시행계획» w c))
     --| 행위: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함)
     act := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3133,7 +3116,7 @@ def A7_9.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («법제도개선» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («법제도개선» w c))
     --| 행위: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함)
     act := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3144,7 +3127,7 @@ def A7_9.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («공공기관의견조정» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («공공기관의견조정» w c))
     --| 행위: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함)
     act := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3155,7 +3138,7 @@ def A7_9.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («법령해석운용» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («법령해석운용» w c))
     --| 행위: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함)
     act := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3166,7 +3149,7 @@ def A7_9.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («목적외이용제공심의» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («목적외이용제공심의» w c))
     --| 행위: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함)
     act := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3177,7 +3160,7 @@ def A7_9.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («국외이전중지» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («국외이전중지» w c))
     --| 행위: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함)
     act := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3188,7 +3171,7 @@ def A7_9.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («인공지능개발이용» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («인공지능개발이용» w c))
     --| 행위: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함)
     act := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3199,7 +3182,7 @@ def A7_9.N9 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («인공지능개발처리제한» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («인공지능개발처리제한» w c))
     --| 행위: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함)
     act := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3210,7 +3193,7 @@ def A7_9.N10 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나), 영향평가결과 (c 는 영향평가 결과 (위험요인 분석과 개선 사항 도출 결과))
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («영향평가결과» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («영향평가결과» w c))
     --| 행위: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함)
     act := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3221,7 +3204,7 @@ def A7_9.N12 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («의견제시개선권고심의» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («의견제시개선권고심의» w c))
     --| 행위: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함)
     act := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3232,7 +3215,7 @@ def A7_9.N13 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («시정권고심의» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («시정권고심의» w c))
     --| 행위: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함)
     act := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3243,7 +3226,7 @@ def A7_9.N14 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («시정조치심의» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («시정조치심의» w c))
     --| 행위: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함)
     act := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3254,7 +3237,7 @@ def A7_9.N15 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («고발징계심의» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («고발징계심의» w c))
     --| 행위: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함)
     act := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3265,7 +3248,7 @@ def A7_9.N16 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («처리결과공표심의» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («처리결과공표심의» w c))
     --| 행위: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함)
     act := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3276,7 +3259,7 @@ def A7_9.N18 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («법규칙제정개폐심의» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («법규칙제정개폐심의» w c))
     --| 행위: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함)
     act := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3287,7 +3270,7 @@ def A7_9.N19 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («위원2명이상부의» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («위원□부의» (.bound .ge (.count 2 "명")) w c))
     --| 행위: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함)
     act := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3298,7 +3281,7 @@ def A7_9.N20 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («법령에따른심의의결» w c))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («법령에따른심의의결» w c))
     --| 행위: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함)
     act := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3309,7 +3292,7 @@ def A7_9.N21 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («심의의결필요» w e x))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («심의의결필요» w e x))
     --| 행위: 의견청취 (사건 e 로 y 의 의견을 들음)
     act := fun w (x, e, c) => ((«의견청취/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3320,7 +3303,7 @@ def A7_9.N22 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«제1항사항» w c x) ∧ («심의의결필요» w e x))
+    cond := fun w (x, e, c) => ((«□사항» (.ref "L011357.A7_9.P1") w c x) ∧ («심의의결필요» w e x))
     --| 행위: 자료요구 (e 는 자료제출 또는 사실조회 요구)
     act := fun w (x, e, c) => ((«자료요구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) }
 
@@ -3342,7 +3325,7 @@ def A7_9.N24 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행))
     subject := fun w (x, e, c) => («보호위원회» w x)
     --| 조건: 심의의결 (보호위원회가 사건 e 로 요건 충족 여부를 심의·의결함), 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    cond := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («제1항사항» w c x))
+    cond := fun w (x, e, c) => ((«심의의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («□사항» (.ref "L011357.A7_9.P1") w c x))
     --| 행위: 개선권고 (e 는 보호위원회 x 가 소관기관의 장에게 개선을 위해 필요한 사항을 권고하는 행위)
     act := fun w (x, e, c) => (∃ e2 : Entity, ((«개선권고/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c)) }
 
@@ -3913,7 +3896,7 @@ def A15.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 당초목적관련 (이용 e 가 당초 수집 목적과 합리적으로 관련됨), 대통령령제3항요건
     cond := fun w (x, i, e) => ((Sym.evaluative2 "당초 수집 목적과 합리적으로 관련된 범위" "L011357.A15.P3" w e i) ∧ («대통령령제3항요건» w x))
     --| 행위: 제3항이용가능 (x 가 정보 i 를 동의 없이 이용할 수 있음 (제3항 요건 충족 시))
-    act := fun w (x, i, e) => («제3항이용가능» w x i) }
+    act := fun w (x, i, e) => («□이용가능» (.ref "L011357.A15.P3") w x i) }
 
 --| 개인정보 보호법 · L011357.A16.P1 · 규범 N1 (obligation)
 --| 조건은 제15조제1항 각 호 중 하나에 해당하는 경우
@@ -4483,7 +4466,7 @@ def A25_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, b) => («촬영자» w x)
     --| 조건: 촬영 (x 가 대상 y 의 영상을 장치 i 로 촬영함), 제1항각호해당 (촬영 b 가 제1항 각 호 중 하나에 해당함)
-    cond := fun w (x, y, b) => ((«촬영/2» w x y) ∧ («제1항각호해당» w b))
+    cond := fun w (x, y, b) => ((«촬영/2» w x y) ∧ («□각호해당» (.ref "L011357.A25_2.P1") w b))
     --| 행위: 촬영사실알림 (촬영 사실을 정보주체에게 알림)
     act := fun w (x, y, b) => («촬영사실알림» w x y) }
 
@@ -4669,7 +4652,7 @@ def A28_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, c, i) => («개인정보처리자» w x)
     --| 조건: 제3자제공 (사건 e 가 정보 i 를 제3자에게 제공함)
-    cond := fun w (x, e, c, i) => (∃ i : Entity, ((«가명정보» w i) ∧ (∃ e : Entity, ((«제3자제공/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («제1항의처리» w x i)))))
+    cond := fun w (x, e, c, i) => (∃ i : Entity, ((«가명정보» w i) ∧ (∃ e : Entity, ((«제3자제공/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («□의처리» (.ref "L011357.A28_2.P1") w x i)))))
     --| 행위: 재식별가능정보 (정보 c 는 특정 개인을 알아보기 위하여 사용될 수 있는 정보)
     act := fun w (x, e, c, i) => (∃ c : Entity, ((«재식별가능정보/1» w c) ∧ Sym.«내용» w e c)) }
 
@@ -4743,7 +4726,7 @@ def A28_4.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 가명처리하다 (x 는 가명정보를 처리하는 개인정보처리자이다 (제28조의2·제28조의3 에 따른 처리 상황)), 파기한날 (가명정보 i 를 파기한 날 d)
     cond := fun w (x, i, r, d) => ((«가명처리하다» w x) ∧ («가명정보» w i) ∧ («처리» w x i) ∧ («파기한날» w d i))
     --| 행위: 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i, r, d) => ((∃ auto15 : Entity, ((«기간» w auto15) ∧ («기한» w d auto15))) ∧ («보관» w r d) ∧ Sym.«행위자» w r x ∧ (∃ auto16 : Entity, ((«기간» w auto16) ∧ («기간» w auto16))) ∧ (∃ auto17 : Entity, ((«기간» w auto17) ∧ («3년이상» w auto17)))) }
+    act := fun w (x, i, r, d) => ((∃ auto15 : Entity, ((«기간» w auto15) ∧ («기한» w d auto15))) ∧ («보관» w r d) ∧ Sym.«행위자» w r x ∧ (∃ auto16 : Entity, ((«기간» w auto16) ∧ («기간» w auto16))) ∧ (∃ auto17 : Entity, ((«기간» w auto17) ∧ (Quantity.denotes w auto17 (.bound .ge (.period { years := 3 })))))) }
 
 --| 개인정보 보호법 · L011357.A28_5.P1 · 규범 N1 (prohibition)
 --| 처리 행위 자체의 금지로 표현
@@ -4886,7 +4869,7 @@ def A28_8.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, e) => («개인정보처리자» w x)
     --| 조건: 국외이전 (사건 e 는 개인정보 i 의 국외 제공·처리위탁·보관(이전))
-    cond := fun w (x, i, e) => (∃ e0 : Entity, ((«국외이전» w e0 i) ∧ Sym.«행위자» w e0 x ∧ («제1항각호외단서» w e0)))
+    cond := fun w (x, i, e) => (∃ e0 : Entity, ((«국외이전» w e0 i) ∧ Sym.«행위자» w e0 x ∧ («□각호외단서» (.ref "L011357.A28_8.P1") w e0)))
     --| 행위: 국외이전준수 (x 가 국외이전 관련 규정을 준수함)
     act := fun w (x, i, e) => (∃ e0 : Entity, («국외이전준수» w x e0)) }
 
@@ -4925,7 +4908,7 @@ def A28_9.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 국외이전중지명령 (e 는 보호위원회가 상대방 y 에게 국외 이전 중지를 명하는 행위)
     cond := fun w (y, c, a, e) => (∃ m : Entity, ((«국외이전중지명령/1» w m) ∧ Sym.«상대방» w m y ∧ Sym.«대상» w m c ∧ («명령받음» w a y m)))
     --| 행위: 이의제기 (e 는 명령 c 에 대해 보호위원회에 이의를 제기하는 행위), 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행)), 명령받은날부터7일이내 (사건 a(명령 수령)부터 e(이의제기)까지 7일 이내)
-    act := fun w (y, c, a, e) => (∃ e : Entity, ((«이의제기/1» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto23 : Entity, ((«보호위원회» w auto23) ∧ Sym.«상대방» w e auto23)) ∧ Sym.«대상» w e c ∧ (Sym.timely "명령을 받은 날부터 7일 이내에" "L011357.A28_9.P2" w a e))) }
+    act := fun w (y, c, a, e) => (∃ e : Entity, ((«이의제기/1» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto23 : Entity, ((«보호위원회» w auto23) ∧ Sym.«상대방» w e auto23)) ∧ Sym.«대상» w e c ∧ («명령받은날부터□» (.bound .le (.period { days := 7 })) w a e))) }
 
 --| 개인정보 보호법 · L011357.A28_10 · 규범 N1 (permission)
 --| 제28조의8 에도 불구하고 적용되는 특칙; 단서는 국제협정 이행 필요 시 상응 제한 면제
@@ -5657,7 +5640,7 @@ def A32_2.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w e => («인증» w e)
     --| 행위: 인증유효 (사건 e 로 부여된 인증이 시점 a 에 아직 유효 (기간 3년))
-    act := fun w e => (∃ auto27 : Entity, ((«3년» w auto27) ∧ («인증유효» w e auto27))) }
+    act := fun w e => (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.period { years := 3 })) ∧ («인증유효» w e auto27))) }
 
 --| 개인정보 보호법 · L011357.A32_2.P3 · 규범 N3 (permission)
 def A32_2.N3 : NormB (Entity × Entity × Entity) :=
@@ -5681,7 +5664,7 @@ def A32_2.N4 : NormB (Entity × Entity) :=
     --| 조건: 인증유효 (사건 e 로 부여된 인증이 시점 a 에 아직 유효 (기간 3년))
     cond := fun w (x, e) => (∃ a : Entity, («인증유효» w e a))
     --| 행위: 사후관리 (e 는 인증 실효성 유지를 위한 사후관리 행위), 사후관리실시 (보호위원회 x 가 연 1회 이상 사후관리 e 를 실시)
-    act := fun w (x, e) => (∃ f : Entity, ((«사후관리» w f) ∧ («사후관리실시» w x f) ∧ (∃ auto28 : Entity, ((«연1회이상» w auto28) ∧ («주기» w f auto28))))) }
+    act := fun w (x, e) => (∃ f : Entity, ((«사후관리» w f) ∧ («사후관리실시» w x f) ∧ (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.bound .ge (.freq 1 { years := 1 }))) ∧ («주기» w f auto28))))) }
 
 --| 개인정보 보호법 · L011357.A32_2.P5 · 규범 N5 (power)
 def A32_2.N5 : NormB (Entity × Entity) :=
@@ -5982,7 +5965,7 @@ def A34.N10 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, k, a) => ((«개인정보» w i) ∧ («유출등/1» w i) ∧ («인지/1» w a) ∧ Sym.«행위자» w a x)
     --| 행위: 신고 (x 가 사항 y 를 보호위원회에 신고함), 보호위원회 (x 는 개인정보 보호위원회 (국무총리 소속, 독립 수행)), 제1항사항 (c 는 제1항 각 호의 사항 중 하나)
-    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto32 : Entity, ((«보호위원회» w auto32) ∧ Sym.«상대방» w e auto32)) ∧ Sym.«내용» w e c ∧ («제1항사항/1» w c) ∧ («지체없이» w a e))) }
+    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto32 : Entity, ((«보호위원회» w auto32) ∧ Sym.«상대방» w e auto32)) ∧ Sym.«내용» w e c ∧ («□사항/1.1» (.ref "L011357.A34.P1") w c) ∧ («지체없이» w a e))) }
 
 --| 개인정보 보호법 · L011357.A34.P4 · 규범 N11 (permission)
 --| 보호위원회 또는 대통령령 전문기관이 주체; 간략화
@@ -6370,7 +6353,7 @@ def A36.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (y, x, i) => («개인정보처리자» w y)
     --| 조건: 제1항단서해당 (정보주체의 요구가 제36조 제1항 단서에 해당함)
-    cond := fun w (y, x, i) => ((«정보주체/2» w x i) ∧ («정보주체요구/2» w x i) ∧ («제1항단서해당» w x))
+    cond := fun w (y, x, i) => ((«정보주체/2» w x i) ∧ («정보주체요구/2» w x i) ∧ («□단서해당» (.ref "L011357.A36.P1") w x))
     --| 행위: -
     act := fun w (y, x, i) => (∃ e0 : Entity, (∃ e c : Entity, ((«알림» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c ∧ Sym.«대상» w e i ∧ («지체없이» w e0 e)))) }
 
@@ -6467,11 +6450,11 @@ def A37_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, d, i) => («정보주체» w x)
     --| 조건: 자동화된결정 (결정 d 는 정보 i 를 완전 자동화된 시스템으로 처리하여 이루어진 결정 (행정기본법 자동적 처분 제외)), 중대한영향 (결정 d 가 정보주체 x 의 권리 또는 의무에 중대한 영향을 미침), 제15조예외사유 (결정 d 가 제15조제1항제1호·제2호·제4호(동의, 법령상 의무, 계약 이행)에 따라 이루어짐)
-    cond := fun w (x, d, i) => ((«자동화된결정» w d i) ∧ (Sym.evaluative2 "중대한 영향" "L011357.A37_2.P1" w x d) ∧ ¬ («제15조예외사유» w d))
+    cond := fun w (x, d, i) => ((«자동화된결정» w d i) ∧ (Sym.evaluative2 "중대한 영향" "L011357.A37_2.P1" w x d) ∧ ¬ («□예외사유» (.ref "L011357.A15") w d))
     --| 행위: 정보주체자동결정거부권 (x 는 완전 자동화된 처리로 이루어진 결정이 자신의 권리·의무에 중대한 영향을 미칠 때 그 결정을 거부할 수 있는 권리를 가짐)
     act := fun w (x, d, i) => («정보주체자동결정거부권» w x)
     --| 면제: 제15조예외사유 (결정 d 가 제15조제1항제1호·제2호·제4호(동의, 법령상 의무, 계약 이행)에 따라 이루어짐)
-    exempt := fun w (x, d, i) => («제15조예외사유» w d) }
+    exempt := fun w (x, d, i) => («□예외사유» (.ref "L011357.A15") w d) }
 
 --| 개인정보 보호법 · L011357.A37_2.P2 · 규범 N2 (permission)
 --| 설명 등을 요구할 수 있음 (허용)
@@ -6793,7 +6776,7 @@ def A39_6.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법원사무관등 (x 는 법원사무관·법원주사·법원주사보·법원서기)
     subject := fun w (x, y, a, e) => («법원사무관등» w x)
     --| 조건: 열람등청구 (e 는 사건 y 의 소송기록에 대해 비밀 기재부분의 열람 등을 청구하는 행위), 2주경과 (사건 a 의 청구일로부터 2주일이 지남 (시점 e)), 비밀유지명령신청 (사건 a 에 대하여 기간 내에 비밀유지명령 신청이 이루어짐), 신청재판확정 (신청에 대한 재판이 확정됨)
-    cond := fun w (x, y, a, e) => (∃ k : Entity, ((«열람등청구» w a k) ∧ («2주경과» w e a) ∧ ¬ (∃ b : Entity, ((«비밀유지명령신청» w b a) ∧ ¬ («신청재판확정/1» w b)))))
+    cond := fun w (x, y, a, e) => (∃ k : Entity, ((«열람등청구» w a k) ∧ (Quantity.span .ge ({ weeks := 2 }) w e a) ∧ ¬ (∃ b : Entity, ((«비밀유지명령신청» w b a) ∧ ¬ («신청재판확정/1» w b)))))
     --| 행위: 열람등청구 (e 는 사건 y 의 소송기록에 대해 비밀 기재부분의 열람 등을 청구하는 행위)
     act := fun w (x, y, a, e) => (∃ k : Entity, (∃ e : Entity, ((«열람등청구» w e k) ∧ Sym.«행위자» w e y))) }
 
@@ -7215,7 +7198,7 @@ def A47.N5 : NormB (Entity × Entity × Entity) :=
     --| 행위: 조정서정본송달 (사건 e 로 x 가 조정서 정본을 y 에게 송달함)
     act := fun w (x, y, d) => (∃ e0 : Entity, (∃ e : Entity, ((«조정서정본송달» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e d ∧ («지체없이» w e0 e))))
     --| 면제: -
-    exempt := fun w (x, y, d) => (∃ b : Entity, ((«제3항에의한수락» w b) ∧ («수락간주대상» w b x))) }
+    exempt := fun w (x, y, d) => (∃ b : Entity, ((«□에의한수락» (.ref "L011357.A47.P3") w b) ∧ («수락간주대상» w b x))) }
 
 --| 개인정보 보호법 · L011357.A47.P5 · 규범 N6 (declaration)
 --| 재판상 화해와 동일한 효력 — declaration
@@ -7994,7 +7977,7 @@ def A74_2.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011357.A74_2"
     kind := .permission
     --| 주체: 제70조73조죄 (x 가 제70조부터 제73조까지의 어느 하나에 해당하는 죄를 지음)
-    subject := fun w (x, c, k) => («제70조73조죄» w x)
+    subject := fun w (x, c, k) => («□□죄» (.ref "L011357.A70") (.ref "L011357.A73") w x)
     --| 조건: 위반행위관련 (c 가 위반행위 k 와 관련됨), 취득금품 (x 가 위반행위 k 와 관련하여 취득한 금품·이익 c)
     cond := fun w (x, c, k) => ((«위반행위관련» w c k) ∧ («취득금품» w x c))
     --| 행위: 몰수 (x 는 몰수 (부가형))
@@ -8006,7 +7989,7 @@ def A74_2.N2 : NormB (Entity × Entity) :=
   { src := "L011357.A74_2"
     kind := .permission
     --| 주체: 제70조73조죄 (x 가 제70조부터 제73조까지의 어느 하나에 해당하는 죄를 지음)
-    subject := fun w (x, c) => («제70조73조죄» w x)
+    subject := fun w (x, c) => («□□죄» (.ref "L011357.A70") (.ref "L011357.A73") w x)
     --| 조건: 취득금품 (x 가 위반행위 k 와 관련하여 취득한 금품·이익 c), 몰수가능 (c 를 몰수할 수 있을 때)
     cond := fun w (x, c) => ((«취득금품» w x c) ∧ ¬ («몰수가능» w c))
     --| 행위: 추징 (x 는 몰수할 수 없을 때의 추징), 가액 (c 의 가액 (원))
@@ -8064,7 +8047,8 @@ def A70.I1 : SanctionB :=
     --| 부과 요건: 처리업무방해목적 (x 가 공공기관 개인정보 처리업무를 방해할 목적을 가짐), 개인정보변경말소 (행위 e 가 정보 i 를 변경하거나 말소함), 업무중단마비 (사건 k 가 공공기관 업무 수행의 중단·마비 등 심각한 지장을 초래함)
     trigger := fun w x => (∃ e i k : Entity, ((«처리업무방해목적» w x) ∧ («개인정보변경말소» w e i) ∧ («업무중단마비» w k i)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 개인정보 보호법 · L011357.A70.I2 · 형벌 (필수, 법원)
 def A70.I2 : SanctionB :=
@@ -8074,7 +8058,8 @@ def A70.I2 : SanctionB :=
     --| 부과 요건: 부정취득 (x 가 거짓이나 부정한 수단·방법으로 정보 i 를 취득함), 영리부정목적 (x 가 영리 또는 부정한 목적을 가짐), 제3자제공 (사건 e 가 정보 i 를 제3자에게 제공함)
     trigger := fun w x => (∃ e i : Entity, ((«부정취득» w x i) ∧ («영리부정목적» w x) ∧ («제3자제공» w e i)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 개인정보 보호법 · L011357.A72 · 형벌 (필수, 법원)
 def A72 : SanctionB :=

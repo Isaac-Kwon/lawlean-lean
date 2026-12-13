@@ -51,6 +51,10 @@ opaque Teukbyeolbaeryeo1 : World → Entity → Prop
 opaque Pihaeja1 : World → Entity → Prop
 opaque Pilyo : World → Entity → Prop
 
+opaque QSaeop : Quantity.Value → World → Entity → Prop
+opaque QHaedang : Quantity.Value → World → Entity → Prop
+opaque JeongnyeonQYeonjang : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Saram : World → Entity → Prop
 
 opaque Daetongryeong : World → Entity → Prop
@@ -301,16 +305,6 @@ opaque Jikeopneungryeokhunryeonwitakganeunggigwan : World → Entity → Prop
 
 opaque Saeopbeomwi : World → Entity → Entity → Prop
 
-opaque Je1hohaedang : World → Entity → Prop
-
-opaque Je2hohaedang : World → Entity → Prop
-
-opaque Je1hosaeop : World → Entity → Prop
-
-opaque Je2hosaeop : World → Entity → Prop
-
-opaque Je3hosaeop : World → Entity → Prop
-
 opaque Jegong : World → Entity → Entity → Prop
 
 opaque Jijeonggijunjeolcha : World → Entity → Prop
@@ -490,8 +484,6 @@ opaque Yeogeon : World → Entity → Entity → Prop
 opaque Goyongjiwongeumdeungjiwon : World → Entity → Entity → Prop
 
 opaque Jochiihaeng : World → Entity → Entity → Prop
-
-opaque Jeongnyeon60seisangyeonjang : World → Entity → Entity → Prop
 
 opaque Keonseoltingdeungjiwon : World → Entity → Entity → Prop
 
@@ -970,22 +962,22 @@ def A11.N2 : NormB (Entity) :=
   { src := "L000121.A11.P2"
     kind := .constitutive
     subject := fun w x => (Goryeongjainjaeeunhaeng w x)
-    cond := fun w x => ((Je1hohaedang w x) ∧ (Je2hohaedang w x))
-    act := fun w x => (∀ j : Entity, (((Je1hosaeop w j) ∨ (Je2hosaeop w j) ∨ (Je3hosaeop w j) ∨ (OT.evaluative "고령자 고용촉진을 위하여 필요하다고 인정하여 고용노동부장관이 정하는 사업" "L000121.A11.P2.I4" w j)) → (Saeopbeomwi w j x))) }
+    cond := fun w x => ((QHaedang (.ref "L000121.A11.P2.I1") w x) ∧ (QHaedang (.ref "L000121.A11.P2.I2") w x))
+    act := fun w x => (∀ j : Entity, (((QSaeop (.ref "L000121.A11.P2.I1") w j) ∨ (QSaeop (.ref "L000121.A11.P2.I2") w j) ∨ (QSaeop (.ref "L000121.A11.P2.I3") w j) ∨ (QSaeop (.ref "L000121.A11.P2.I4") w j)) → (Saeopbeomwi w j x))) }
 
 def A11.N3 : NormB (Entity) :=
   { src := "L000121.A11.P2"
     kind := .constitutive
     subject := fun w x => (Goryeongjainjaeeunhaeng w x)
-    cond := fun w x => ((Je1hohaedang w x) ∧ ¬ (Je2hohaedang w x))
-    act := fun w x => (∀ j : Entity, ((Saeopbeomwi w j x) ↔ ((Je1hosaeop w j) ∨ (Je2hosaeop w j) ∨ (OT.evaluative "고령자 고용촉진을 위하여 필요하다고 인정하여 고용노동부장관이 정하는 사업" "L000121.A11.P2.I4" w j)))) }
+    cond := fun w x => ((QHaedang (.ref "L000121.A11.P2.I1") w x) ∧ ¬ (QHaedang (.ref "L000121.A11.P2.I2") w x))
+    act := fun w x => (∀ j : Entity, ((Saeopbeomwi w j x) ↔ ((QSaeop (.ref "L000121.A11.P2.I1") w j) ∨ (QSaeop (.ref "L000121.A11.P2.I2") w j) ∨ (QSaeop (.ref "L000121.A11.P2.I4") w j)))) }
 
 def A11.N4 : NormB (Entity) :=
   { src := "L000121.A11.P2"
     kind := .constitutive
     subject := fun w x => (Goryeongjainjaeeunhaeng w x)
-    cond := fun w x => (¬ (Je1hohaedang w x) ∧ (Je2hohaedang w x))
-    act := fun w x => (∀ j : Entity, ((Saeopbeomwi w j x) ↔ ((Je3hosaeop w j) ∨ (OT.evaluative "고령자 고용촉진을 위하여 필요하다고 인정하여 고용노동부장관이 정하는 사업" "L000121.A11.P2.I4" w j)))) }
+    cond := fun w x => (¬ (QHaedang (.ref "L000121.A11.P2.I1") w x) ∧ (QHaedang (.ref "L000121.A11.P2.I2") w x))
+    act := fun w x => (∀ j : Entity, ((Saeopbeomwi w j x) ↔ ((QSaeop (.ref "L000121.A11.P2.I3") w j) ∨ (QSaeop (.ref "L000121.A11.P2.I4") w j)))) }
 
 def A11.N5 : NormB (Entity × Entity) :=
   { src := "L000121.A11.P3"
@@ -1180,7 +1172,7 @@ def A19_2.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L000121.A19_2.P3"
     kind := .power
     subject := fun w (m, x, s) => (Goyongnodongbujanggwan w m)
-    cond := fun w (m, x, s) => (∃ e : Entity, ((Jeongnyeon60seisangyeonjang w e e) ∧ (Saeopjang w e) ∧ ((Saeopju w x) ∨ (Geunroja w x))))
+    cond := fun w (m, x, s) => (∃ e : Entity, ((JeongnyeonQYeonjang (.bound .ge (.age 60)) w e e) ∧ (Saeopjang w e) ∧ ((Saeopju w x) ∨ (Geunroja w x))))
     act := fun w (m, x, s) => ((Keonseoltingdeungjiwon w s x) ∧ (Daetongryeongryeongjijeongkeonseolting w s)) }
 
 def A20.N1 : NormB (Entity × Entity × Entity) :=
@@ -1295,35 +1287,40 @@ def A24.P2.I1 : SanctionB :=
     subject := fun w x => (Ja w x)
     trigger := fun w x => (∃ c : Entity, ((Ihaengsanghwangjechulyogu w c x) ∧ ¬ (Ttareum w x c) ∧ (OT.evaluative "정당한 사유 없이" "L000121.A18" w c)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A24.P2.I2 : SanctionB :=
   { src := "L000121.A24.P2.I2", sort := "과태료", imposer := "고용노동부장관", mandatory := true
     subject := fun w x => (Ja w x)
     trigger := fun w x => (∃ c : Entity, ((Goryeongjagoyonghyeonhwang w c) ∧ ¬ (Goryeongjagoyonghyeonhwangjechul w x c)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A24.P2.I3 : SanctionB :=
   { src := "L000121.A24.P2.I3", sort := "과태료", imposer := "고용노동부장관", mandatory := true
     subject := fun w x => (Ja w x)
     trigger := fun w x => (∃ c : Entity, ((Jeongnyeonjedounyeonghyeonhwang w c) ∧ ¬ (Jeongnyeonjedounyeonghyeonhwangjechul w x c)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A24.P2.I4 : SanctionB :=
   { src := "L000121.A24.P2.I4", sort := "과태료", imposer := "고용노동부장관", mandatory := true
     subject := fun w x => (Ja w x)
     trigger := fun w x => (∃ e c : Entity, ((Bogo w e x c) ∧ (Geojit w c)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A24.P2.I5 : SanctionB :=
   { src := "L000121.A24.P2.I5", sort := "과태료", imposer := "고용노동부장관", mandatory := true
     subject := fun w x => (Ja w x)
     trigger := fun w x => (∃ e : Entity, (Chulipgeomsageobu w e x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A4_4.P2 : Deeming :=
   { src := "L000121.A4_4.P2"

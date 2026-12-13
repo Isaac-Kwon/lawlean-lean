@@ -28,7 +28,6 @@ opaque «국고융자/1» : World → Entity → Prop
 opaque «권한위임/1» : World → Entity → Prop
 opaque «기관장» : World → Entity → Prop
 opaque «기반시설지원/1» : World → Entity → Prop
-opaque «기한3개월내/1» : World → Entity → Prop
 opaque «기한내/1» : World → Entity → Prop
 opaque «납부» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
@@ -127,7 +126,6 @@ opaque «정화예정» : World → Entity → Prop
 opaque «정화완료토양» : World → Entity → Prop
 opaque «정화요청지방자치단체» : World → Entity → Prop
 opaque «정화하는자» : World → Entity → Prop
-opaque «제8조행위자» : World → Entity → Prop
 opaque «제출/3» : World → Entity → Entity → Entity → Prop
 opaque «제한/1» : World → Entity → Prop
 opaque «조치명령또는중지명령을받은자» : World → Entity → Prop
@@ -171,6 +169,12 @@ opaque «행정청» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□행위자» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임원교체□» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «국민건강위해» : World → Entity → Prop
@@ -208,10 +212,6 @@ opaque «방사성물질토양오염» : World → Entity → Prop
 opaque «농지» : World → Entity → Prop
 
 opaque «농지개량정화» : World → Entity → Entity → Prop
-
-opaque «제15조의3적용» : World → Entity → Prop
-
-opaque «제15조의6적용» : World → Entity → Prop
 
 opaque «기본계획수립» : World → Entity → Entity → Prop
 
@@ -376,8 +376,6 @@ opaque «신청» : World → Entity → Prop
 opaque «송달» : World → Entity → Prop
 
 opaque «손실입힘» : World → Entity → Entity → Prop
-
-opaque «제8조행위» : World → Entity → Entity → Prop
 
 opaque «보상청구» : World → Entity → Entity → Prop
 
@@ -990,8 +988,6 @@ opaque «피성년후견인또는피한정후견인» : World → Entity → Pro
 
 opaque «파산선고복권미필» : World → Entity → Prop
 
-opaque «지정취소후2년미경과» : World → Entity → Entity → Prop
-
 opaque «법위반실형집행면제2년미경과» : World → Entity → Prop
 
 opaque «임원결격» : World → Entity → Entity → Prop
@@ -1141,8 +1137,6 @@ opaque «등록취소» : World → Entity → Prop
 opaque «속임수등록» : World → Entity → Prop
 
 opaque «결격사유해당토양정화업» : World → Entity → Prop
-
-opaque «임원교체3개월내» : World → Entity → Prop
 
 opaque «영업정지중영업» : World → Entity → Prop
 
@@ -1504,7 +1498,7 @@ def A3.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 농지 (x 는 농지법상 농지다), 농지개량정화 (사건 e 가 농지 i 를 농지법 제21조에 따른 토양개량사업으로 정화하는 것이다)
     cond := fun w (x, i, e) => ((«농지» w i) ∧ («농지개량정화» w e i))
     --| 행위: 제15조의3적용 (제15조의3 규정이 사안 a 에 적용되는 상태다), 제15조의6적용 (제15조의6 규정이 사안 a 에 적용되는 상태다)
-    act := fun w (x, i, e) => (¬ («제15조의3적용» w e) ∧ ¬ («제15조의6적용» w e)) }
+    act := fun w (x, i, e) => (¬ («□적용» (.ref "L000160.A15_3") w e) ∧ ¬ («□적용» (.ref "L000160.A15_6") w e)) }
 
 --| 토양환경보전법 · L000160.A4.P1 · 규범 N1 (obligation)
 def A4.N1 : NormB (Entity × Entity × Entity) :=
@@ -1884,7 +1878,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000160.A9.P1"
     kind := .obligation
     --| 주체: 기관 (x 는 국가·지방자치단체 등의 기관)
-    subject := fun w (x, a, y) => ((«기관» w x) ∧ («제8조행위자» w x))
+    subject := fun w (x, a, y) => ((«기관» w x) ∧ («□행위자» (.ref "L000160.A8") w x))
     --| 조건: 손실입힘 (사건 a 로 개체 x 가 타인 y 에게 손실을 입혔다 (제8조 행위로 인함)), 보상대상손실 (x 와 관련하여 y 라는 손실이 있다)
     cond := fun w (x, a, y) => ((«손실입힘» w a x) ∧ («보상대상손실» w x y))
     --| 행위: 보상절차
@@ -1946,7 +1940,7 @@ def A9.N6 : NormB (Entity × Entity) :=
     --| 조건: 재결수령 (x 가 재결서 정본을 송달받았다 (사건 e))
     cond := fun w (x, e) => («재결수령» w e x)
     --| 행위: 이의신청 (사건 e 에서 x 가 중앙토지수용위원회에 이의를 신청한다), 1개월이내 (송달받은 날부터 1개월 이내)
-    act := fun w (x, e) => (∃ f : Entity, ((«이의신청/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto3 : Entity, ((«중앙토지수용위원회» w auto3) ∧ Sym.«상대방» w f auto3)) ∧ (Sym.timely "송달받은 날부터 1개월 이내" "L000160.A9.P5" w e f))) }
+    act := fun w (x, e) => (∃ f : Entity, ((«이의신청/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto3 : Entity, ((«중앙토지수용위원회» w auto3) ∧ Sym.«상대방» w f auto3)) ∧ (Quantity.span .le ({ months := 1 }) w e f))) }
 
 --| 토양환경보전법 · L000160.A10_2.P1 · 규범 N1 (permission)
 --| 행위 주체는 양도인·양수인·임대인·임차인 중 하나; 조문은 may 로 읽음
@@ -3202,7 +3196,7 @@ def A23_10.N1 : NormB (Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, i) => («시도지사» w x)
     --| 조건: 토양정화업자 (x 는 토양정화업자), 속임수등록 (x 가 속임수나 부정한 방법으로 등록을 함), 결격사유해당토양정화업 (x 가 제23조의8에 따라 준용되는 제23조의3 각 호 결격사유에 해당하게 됨), 영업정지중영업 (x 가 영업정지처분 기간 중 영업행위를 함), 임원교체3개월내 (법인 x 가 결격 임원을 3개월 이내에 바꾼 경우)
-    cond := fun w (x, i) => ((«토양정화업자» w i) ∧ ((«속임수등록» w i) ∨ («결격사유해당토양정화업» w i) ∨ («영업정지중영업» w i)) ∧ ¬ ((«결격사유해당토양정화업» w i) ∧ («임원교체3개월내» w i)))
+    cond := fun w (x, i) => ((«토양정화업자» w i) ∧ ((«속임수등록» w i) ∨ («결격사유해당토양정화업» w i) ∨ («영업정지중영업» w i)) ∧ ¬ ((«결격사유해당토양정화업» w i) ∧ («임원교체□» (.bound .le (.period { months := 3 })) w i)))
     --| 행위: 등록취소 (x 는 토양정화업 등록의 취소 처분)
     act := fun w (x, i) => (∃ e : Entity, ((«등록취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -3252,7 +3246,7 @@ def A23_12.N2 : NormB (Entity × Entity) :=
     --| 조건: 사망 (x 는 사망 (사건)), 결격사유해당 (x 가 제23조의3 결격사유에 해당하게 됨 (법인 임원 3개월 내 교체 예외))
     cond := fun w (x, i) => ((«사망» w i) ∧ («결격사유해당/1» w x))
     --| 행위: 기한3개월내 (3개월 이내)
-    act := fun w (x, i) => (∃ e c : Entity, ((«양도» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기한3개월내/1» w e))) }
+    act := fun w (x, i) => (∃ e c : Entity, ((«양도» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기한□» (.bound .le (.period { months := 3 })) w e))) }
 
 --| 토양환경보전법 · L000160.A23_12.P2 · 규범 N3 (declaration)
 --| 절차 p 는 민사집행법 경매 등 제1호~제4호 중 하나
@@ -3456,7 +3450,7 @@ def A26_3.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 자료 (x 는 토양오염관리대상시설 등 조사에 필요한 자료), 특정토양오염관리대상시설, 설치현황 (c 는 개체 i 의 특정토양오염관리대상시설 설치 현황 자료)
     cond := fun w (x, y, e, c, a) => ((«자료» w c) ∧ («특정토양오염관리대상시설» w y) ∧ («설치현황» w c y))
     --| 행위: 제출 (e 는 자료를 상대에게 제출하는 행위), 시도지사 (x 는 시ㆍ도지사), 매년1월말까지 (매년 1월 말까지)
-    act := fun w (x, y, e, c, a) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto25 : Entity, ((«시도지사» w auto25) ∧ Sym.«상대방» w e auto25)) ∧ Sym.«대상» w e c ∧ (Sym.timely "매년 1월 말까지" "L000160.A26_3.P1" w a e))) }
+    act := fun w (x, y, e, c, a) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto25 : Entity, ((«시도지사» w auto25) ∧ Sym.«상대방» w e auto25)) ∧ Sym.«대상» w e c ∧ («매년□» (.bound .le (.dayOfYear 1 0)) w a e))) }
 
 --| 토양환경보전법 · L000160.A26_3.P2 · 규범 N2 (obligation)
 --| 종합 행위는 보고의 전제로 같이 기술; 받음(x,c) 은 제1항에 따른 제출 결과
@@ -3468,7 +3462,7 @@ def A26_3.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 자료 (x 는 토양오염관리대상시설 등 조사에 필요한 자료)
     cond := fun w (x, e, c, a) => ((«자료» w c) ∧ («받음» w x c))
     --| 행위: 보고 (e 는 종합한 자료를 상대에게 보고하는 행위), 기후에너지환경부장관 (x 는 기후에너지환경부장관), 종합 (e 는 받은 자료를 종합하는 행위), 매년2월말까지 (매년 2월 말까지)
-    act := fun w (x, e, c, a) => (∃ e : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto26 : Entity, ((«기후에너지환경부장관» w auto26) ∧ Sym.«상대방» w e auto26)) ∧ Sym.«대상» w e c ∧ («종합» w c) ∧ (Sym.timely "매년 2월 말까지" "L000160.A26_3.P2" w a e))) }
+    act := fun w (x, e, c, a) => (∃ e : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto26 : Entity, ((«기후에너지환경부장관» w auto26) ∧ Sym.«상대방» w e auto26)) ∧ Sym.«대상» w e c ∧ («종합» w c) ∧ («매년□» (.bound .le (.dayOfYear 2 0)) w a e))) }
 
 --| 토양환경보전법 · L000160.A26_5 · 규범 N1 (obligation)
 --| 주체 세 기관을 선언적 disjunction 으로 표현; 행정청 술어는 vocab 에 없으면 추가 필요 가능

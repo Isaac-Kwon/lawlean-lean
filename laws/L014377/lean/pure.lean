@@ -50,6 +50,8 @@ opaque Pyeonggagyeolgwagonggae1 : World → Entity → Prop
 opaque Pyeonggasilsi1 : World → Entity → Prop
 opaque Hyeopryeok1 : World → Entity → Prop
 
+opaque GeomsaQJeon : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Hwangyeong : World → Entity → Prop
@@ -702,7 +704,7 @@ def A18.N4 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, k, a, e) => (Gihueneojihwangyeongbujanggwan w x)
     cond := fun w (x, k, a, e) => (∃ c : Entity, ((Geomsayejeong w a k) ∧ Sym.Actor w a x ∧ (Geomsagyehoek w c) ∧ Sym.Object w a k))
-    act := fun w (x, k, a, e) => (∃ e c : Entity, ((Alrim w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e k ∧ Sym.Content w e c ∧ (Geomsagyehoek w c) ∧ (Sym.timely "검사 7일 전까지" "L014377.A18.P3" w a e)))
+    act := fun w (x, k, a, e) => (∃ e c : Entity, ((Alrim w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e k ∧ Sym.Content w e c ∧ (Geomsagyehoek w c) ∧ (GeomsaQJeon (.period { days := 7 }) w a e)))
     exempt := fun w (x, k, a, e) => ((OT.evaluative "긴급히 검사할 필요가 있거나" "L014377.A18.P3" w a) ∨ (OT.evaluative "미리 알리면 검사의 목적을 달성할 수 없다고 인정되는 경우" "L014377.A18.P3" w a)) }
 
 def A19.N1 : NormB (Entity × Entity × Entity) :=

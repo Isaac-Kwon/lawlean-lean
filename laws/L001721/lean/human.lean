@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001721
 open Lawlean Lawlean.Sym
 
-opaque «2일이내» : World → Entity → Entity → Prop
 opaque «감사의견서및심사의결서사본» : World → Entity → Prop
 opaque «감액대상» : World → Entity → Prop
 opaque «강제징수/1» : World → Entity → Prop
@@ -28,8 +27,6 @@ opaque «기부/1» : World → Entity → Prop
 opaque «기부받음» : World → Entity → Entity → Prop
 opaque «기재/1» : World → Entity → Prop
 opaque «기탁금을기탁하고자하는» : World → Entity → Prop
-opaque «기한30일» : World → Entity → Entity → Prop
-opaque «기한31일» : World → Entity → Prop
 opaque «기한이내» : World → Entity → Entity → Prop
 opaque «기한지체없이» : World → Entity → Entity → Prop
 opaque «납부» : World → Entity → Prop
@@ -156,6 +153,11 @@ opaque «홍보/1» : World → Entity → Prop
 opaque «회계절차» : World → Entity → Prop
 opaque «회계책임자/2» : World → Entity → Entity → Prop
 opaque «후원인/2» : World → Entity → Entity → Prop
+
+opaque «□당비» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «보존기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «후보자등록마감일후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -306,8 +308,6 @@ opaque «교부» : World → Entity → Prop
 opaque «발행» : World → Entity → Prop
 
 opaque «보관» : World → Entity → Prop
-
-opaque «1만원이하당비» : World → Entity → Prop
 
 opaque «등록취소또는해산» : World → Entity → Prop
 
@@ -470,8 +470,6 @@ opaque «광고규격» : World → Entity → Entity → Prop
 opaque «고지방법» : World → Entity → Entity → Prop
 def «고지방법».delegated : Delegated Unit :=
   { src := "", instrument := "중앙선거관리위원회규칙", what := "인쇄물·시설물 등에 의한 고지방법 및 그 밖의 필요한 사항" }
-
-opaque «3월초과» : World → Entity → Prop
 
 opaque «같은날발행» : World → Entity → Entity → Prop
 
@@ -644,8 +642,6 @@ opaque «정관해산사유» : World → Entity → Entity → Prop
 opaque «등록말소가능» : World → Entity → Entity → Prop
 
 opaque «등록후보자변경» : World → Entity → Entity → Prop
-
-opaque «제7조제4항변경등록의무» : World → Entity → Prop
 
 opaque «합병» : World → Entity → Prop
 
@@ -1044,8 +1040,6 @@ opaque «회계보고완료» : World → Entity → Entity → Prop
 
 opaque «보존» : World → Entity → Entity → Prop
 
-opaque «보존기간3년» : World → Entity → Entity → Prop
-
 opaque «위탁» : World → Entity → Entity → Prop
 
 opaque «동의획득» : World → Entity → Entity → Prop
@@ -1285,8 +1279,6 @@ opaque «제작» : World → Entity → Entity → Prop
 opaque «협의» : World → Entity → Entity → Prop
 
 opaque «부담» : World → Entity → Entity → Prop
-
-opaque «연1회이상» : World → Entity → Prop
 
 opaque «제작하고자하는때» : World → Entity → Entity → Prop
 
@@ -1532,7 +1524,7 @@ def A5.N3 : NormB (Entity × Entity) :=
     --| 주체: 회계책임자 (x 는 정당의 회계책임자)
     subject := fun w (x, d) => («회계책임자» w x)
     --| 조건: 1만원이하당비 (x 는 1회 1만원 이하의 당비납부), 등록취소또는해산 (x 는 정당의 등록취소 또는 해산)
-    cond := fun w (x, d) => ((«1만원이하당비» w d) ∧ («등록취소또는해산» w x))
+    cond := fun w (x, d) => ((«□당비» (.bound .le (.money 10000)) w d) ∧ («등록취소또는해산» w x))
     --| 행위: 발행 (사건 e 는 당비영수증을 발행하는 사건), 당비영수증 (x 는 당비영수증 (당비 납부 사실을 증명하는 문서))
     act := fun w (x, d) => (∃ e : Entity, ((«발행» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«당비영수증» w auto3) ∧ Sym.«대상» w e auto3)))) }
 
@@ -1836,7 +1828,7 @@ def A15.N3 : NormB (Entity) :=
     --| 주체: 후원회 (x 는 후원회)
     subject := fun w x => («후원회» w x)
     --| 조건: 기간 (x 는 기간 (시점에서 시점까지)), 3월초과 (x 기간이 3월을 초과하다)
-    cond := fun w x => ((«기간» w x) ∧ ¬ («3월초과» w x))
+    cond := fun w x => ((«기간» w x) ∧ ¬ (Quantity.denotes w x (.bound .gt (.period { months := 3 }))))
     --| 행위: -
     act := fun w x => (∃ auto6 : Entity, ((«수4» w auto6) ∧ («광고횟수상한» w x auto6))) }
 
@@ -1862,7 +1854,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 모금완료 (e 는 후원회위임자가 후원금을 모금한 사건)
     cond := fun w (x, e, y) => ((«모금완료» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 인계 (e 는 원부와 후원인 정보·후원금을 넘겨주는 행위), 회계책임자 (x 는 정당의 회계책임자), 후원금, 정치자금영수증원부 (x 는 정치자금영수증 원부), 30일이내 (사건 a 로부터 사건 e 까지 30일 이내)
-    act := fun w (x, e, y) => (∃ e2 c : Entity, ((«인계» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto7 : Entity, ((«회계책임자» w auto7) ∧ Sym.«상대방» w e2 auto7)) ∧ (∃ auto8 : Entity, ((«후원금» w auto8) ∧ Sym.«대상» w e2 auto8)) ∧ Sym.«내용» w e2 c ∧ («정치자금영수증원부» w c) ∧ (Sym.timely "30일 이내에" "" w e e2))) }
+    act := fun w (x, e, y) => (∃ e2 c : Entity, ((«인계» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto7 : Entity, ((«회계책임자» w auto7) ∧ Sym.«상대방» w e2 auto7)) ∧ (∃ auto8 : Entity, ((«후원금» w auto8) ∧ Sym.«대상» w e2 auto8)) ∧ Sym.«내용» w e2 c ∧ («정치자금영수증원부» w c) ∧ (Quantity.span .le ({ days := 30 }) w e e2))) }
 
 --| 정치자금법 · L001721.A17.P1 · 규범 N1 (obligation)
 def A17.N1 : NormB (Entity × Entity × Entity) :=
@@ -1873,7 +1865,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 후원금기부 (x 가 후원금 i 를 기부받았다)
     cond := fun w (x, i, e) => («후원금기부» w x i)
     --| 행위: 교부 (사건 e 는 당비영수증을 당원에게 교부하는 사건), 정치자금영수증 (x 는 정치자금영수증)
-    act := fun w (x, i, e) => (∃ e c : Entity, ((«교부» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («정치자금영수증» w c) ∧ («기한30일» w e i))) }
+    act := fun w (x, i, e) => (∃ e c : Entity, ((«교부» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («정치자금영수증» w c) ∧ (Quantity.span .le ({ days := 30 }) w e i))) }
 
 --| 정치자금법 · L001721.A17.P2 · 규범 N2 (obligation)
 def A17.N2 : NormB (Entity × Entity × Entity) :=
@@ -1978,7 +1970,7 @@ def A17.N11 : NormB (Entity × Entity) :=
     --| 조건: 미사용영수증 (x 는 사용하지 아니한 정치자금영수증)
     cond := fun w (x, e) => (∃ c : Entity, ((«미사용영수증» w c) ∧ («발급받음» w x c)))
     --| 행위: 사용실태보고 (후원회 x 가 보고 e 로 사용실태를 관할 선관위에 보고), 관할선관위 (x 는 사건 관할 선거관리위원회 (y 관련))
-    act := fun w (x, e) => (∃ y : Entity, (∃ e : Entity, ((«사용실태보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («관할선관위» w y x) ∧ («기한31일» w e)))) }
+    act := fun w (x, e) => (∃ y : Entity, (∃ e : Entity, ((«사용실태보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («관할선관위» w y x) ∧ («기한□» (.period { days := 31 }) w e)))) }
 
 --| 정치자금법 · L001721.A17.P10 · 규범 N12 (obligation)
 def A17.N12 : NormB (Entity × Entity) :=
@@ -2568,7 +2560,7 @@ def A26_2.N9 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 선거 (x 는 선거), 후보자등록마감 (k 의 후보자등록마감일)
     cond := fun w (x, p, e, a, c) => (∃ s : Entity, ((«선거» w s) ∧ («임기만료선거» w s) ∧ («후보자등록마감» w a) ∧ Sym.«대상» w a s))
     --| 행위: 후보자등록마감일후2일이내 (사건 a 로부터 사건 e 까지 2일 이내), 장애인추천보조금 (x 는 장애인추천보조금)
-    act := fun w (x, p, e, a, c) => ((Sym.timely "후보자등록마감일 후 2일 이내" "L001721.A26_2.P3" w a e) ∧ («지급» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e p ∧ Sym.«내용» w e c ∧ («장애인추천보조금» w c)) }
+    act := fun w (x, p, e, a, c) => ((«후보자등록마감일후□» (.bound .le (.period { days := 2 })) w a e) ∧ («지급» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e p ∧ Sym.«내용» w e c ∧ («장애인추천보조금» w c)) }
 
 --| 정치자금법 · L001721.A26_3.P1 · 규범 N1 (obligation)
 --| 계상 금액은 최근 국회의원선거 선거권자 총수×100원 (수량 조건은 주석)
@@ -2669,7 +2661,7 @@ def A26_3.N9 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, p, e) => («국가» w x)
     --| 조건: 후보자등록마감 (k 의 후보자등록마감일)
-    cond := fun w (x, p, e) => (∃ a : Entity, ((«후보자등록마감» w a) ∧ («2일이내» w a e)))
+    cond := fun w (x, p, e) => (∃ a : Entity, ((«후보자등록마감» w a) ∧ (Quantity.span .le ({ days := 2 }) w a e)))
     --| 행위: 청년추천보조금 (x 는 청년추천보조금), 배분지급 (사건 e 에서 기탁금 c 를 배분·지급함 (경비 공제 후))
     act := fun w (x, p, e) => (∃ c : Entity, ((«청년추천보조금» w c) ∧ («배분지급/3» w e c p))) }
 
@@ -2863,7 +2855,7 @@ def A35.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 회계책임자변경 (x 는 회계책임자의 변경이 있는 상태)
     cond := fun w (x, a, e) => ((«회계책임자변경» w a) ∧ Sym.«행위자» w a x)
     --| 행위: 관할선거관리위원회 (x 는 관할 선거관리위원회), 변경신고 (사건 e 는 회계책임자 변경에 관한 서면 변경신고), 기한14일이내 (사건 a 로부터 사건 e 까지 14일 이내)
-    act := fun w (x, a, e) => (∃ b : Entity, ((«관할선거관리위원회» w b) ∧ Sym.«상대방» w e b ∧ Sym.«행위자» w e x ∧ («변경신고/1» w e) ∧ (Sym.timely "14일 이내에" "L001721.A35.P1" w a e))) }
+    act := fun w (x, a, e) => (∃ b : Entity, ((«관할선거관리위원회» w b) ∧ Sym.«상대방» w e b ∧ Sym.«행위자» w e x ∧ («변경신고/1» w e) ∧ (Quantity.span .le ({ days := 14 }) w a e))) }
 
 --| 정치자금법 · L001721.A35.P2 · 규범 N2 (obligation)
 --| 인계자·인수자 쌍방 의무를 한 슬롯으로 묶음 (인수자 측 의무는 아래 N2 공통 규범으로 표현)
@@ -3107,7 +3099,7 @@ def A40.N4 : NormB (Entity × Entity) :=
     --| 주체: 회계책임자 (x 는 정당의 회계책임자)
     subject := fun w (x, e) => («회계책임자» w x)
     --| 조건: 기한14일이내 (사건 a 로부터 사건 e 까지 14일 이내)
-    cond := fun w (x, e) => (∃ d : Entity, ((«해당사유발생» w d) ∧ Sym.«행위자» w d x ∧ (Sym.timely "14일 이내에" "L001721.A35.P1" w d e)))
+    cond := fun w (x, e) => (∃ d : Entity, ((«해당사유발생» w d) ∧ Sym.«행위자» w d x ∧ (Quantity.span .le ({ days := 14 }) w d e)))
     --| 행위: 회계보고 (x 는 회계보고 행위), 관할선거관리위원회 (x 는 관할 선거관리위원회)
     act := fun w (x, e) => (∃ e : Entity, ((«회계보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto19 : Entity, ((«관할선거관리위원회» w auto19) ∧ Sym.«대상» w e auto19)))) }
 
@@ -3324,7 +3316,7 @@ def A44.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 회계책임자 (x 는 정당의 회계책임자), 회계보고완료 (사건 e 는 개체 x 의 회계보고 완료), 회계장부등 (x 는 회계장부등 (당비영수증원부·정치자금영수증원부·회계장부·명세서·증빙서류·예금통장·지출결의서·구입지급품의서))
     cond := fun w (z, x, y, a) => ((«회계책임자» w x) ∧ («회계보고완료» w a x) ∧ («회계장부등» w y))
     --| 행위: 보존 (사건 e 는 대상 y 를 보존하는 사건), 보존기간3년 (사건 e 는 회계보고 완료일부터 3년간 보존하는 사건)
-    act := fun w (z, x, y, a) => (∃ e : Entity, ((«보존/1» w e) ∧ Sym.«행위자» w e z ∧ Sym.«대상» w e y ∧ («보존기간3년» w e a))) }
+    act := fun w (z, x, y, a) => (∃ e : Entity, ((«보존/1» w e) ∧ Sym.«행위자» w e z ∧ Sym.«대상» w e y ∧ («보존기간□» (.period { years := 3 }) w e a))) }
 
 --| 정치자금법 · L001721.A44.P2 · 규범 N3 (permission)
 --| 제1항 규정에 불구하고 적용; 동의획득 사건을 ∃로 묶어 자유변수 제거
@@ -3579,7 +3571,7 @@ def A61.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 방송광고물 (x 는 공익광고를 위하여 제작되는 방송광고물), 공익광고 (x 는 깨끗한 정치자금의 기부문화 조성을 위한 공익광고)
     cond := fun w (x, e, m) => ((«방송광고물» w m) ∧ («공익광고» w m))
     --| 행위: 제공 (행위자 a 가 상대 b 에게 물건 x 를 정치활동 목적으로 제공함), 연1회이상 (사건 e 가 연 1회 이상의 빈도로 행하여진다), 지상파방송사 (x 는 「방송법」에 의한 지상파방송사)
-    act := fun w (x, e, m) => (∃ e2 : Entity, ((«제공/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 m ∧ («연1회이상» w e2) ∧ (∃ b : Entity, ((«지상파방송사» w b) ∧ Sym.«상대방» w e2 b))))
+    act := fun w (x, e, m) => (∃ e2 : Entity, ((«제공/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 m ∧ (Quantity.denotes w e2 (.bound .ge (.freq 1 { years := 1 }))) ∧ (∃ b : Entity, ((«지상파방송사» w b) ∧ Sym.«상대방» w e2 b))))
     --| 대체 이행: -
     alt := fun w (x, e, m) => False }
 
@@ -3708,7 +3700,8 @@ def A47.P2 : SanctionB :=
     --| 부과 요건: 조사자료거부 (x 는 선거관리위원회의 조사·자료제출 요구에 정당한 사유 없이 응하지 아니하거나 허위자료 제출·출입 방해한 자)
     trigger := fun w x => («조사자료거부» w x)
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 정치자금법 · L001721.A51.P1 · 과태료 (필수, 관할 선거관리위원회)
 def A51.P1 : SanctionB :=

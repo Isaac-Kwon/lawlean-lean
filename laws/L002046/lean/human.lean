@@ -37,7 +37,6 @@ opaque «이사/1» : World → Entity → Prop
 opaque «이사회/1» : World → Entity → Prop
 opaque «이사회구성» : World → Entity → Prop
 opaque «인수/1» : World → Entity → Prop
-opaque «임기만료전90일» : World → Entity → Prop
 opaque «임명/1» : World → Entity → Prop
 opaque «임원/2» : World → Entity → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
@@ -49,6 +48,9 @@ opaque «진행» : World → Entity → Prop
 opaque «천억원1» : World → Entity → Prop
 opaque «총괄/3» : World → Entity → Entity → Entity → Prop
 opaque «회의» : World → Entity → Prop
+
+opaque «임기만료전□» : Quantity.Value → World → Entity → Prop
+opaque «재적□찬성» : Quantity.Value → World → Entity → Prop
 
 opaque «설립» : World → Entity → Prop
 
@@ -281,8 +283,6 @@ def «직무대행정함».delegated : Delegated Unit :=
   { src := "L002046.A13.P6", instrument := "정관", what := "이사장 직무 대행자" }
 
 opaque «재적과반찬성» : World → Entity → Prop
-
-opaque «재적5분의3찬성» : World → Entity → Prop
 
 opaque «사장임명제청» : World → Entity → Entity → Prop
 
@@ -1121,7 +1121,7 @@ def A13.N13 : NormB (Entity) :=
     --| 행위: 재적과반찬성 (의결 e 가 재적 구성원 과반수 찬성)
     act := fun w x => (∃ e : Entity, ((«재적과반찬성» w e) ∧ («의결» w e x)))
     --| 면제: 사장임명제청 (사건 e 는 이사회가 사장 x 의 임명을 제청하는 행위), 재적5분의3찬성 (의결 e 가 재적 구성원 5분의 3 이상 찬성)
-    exempt := fun w x => (∃ y : Entity, (∃ e : Entity, ((«사장임명제청» w e y) ∧ («재적5분의3찬성» w e)))) }
+    exempt := fun w x => (∃ y : Entity, (∃ e : Entity, ((«사장임명제청» w e y) ∧ («재적□찬성» (.ratio (mkRat 3 5)) w e)))) }
 
 --| 한국교육방송공사법 · L002046.A13.P8 · 규범 N14 (declaration)
 def A13.N14 : NormB (Entity × Entity) :=
@@ -1271,7 +1271,7 @@ def A14_2.N9 : NormB (Entity × Entity) :=
     --| 조건: 특별사유 (x 에 특별한 사유가 있는 상태), 임기만료 (x 는 사장의 임기 만료)
     cond := fun w (x, a) => (¬ (∃ b : Entity, («특별사유» w b)) ∧ («임기만료» w a))
     --| 행위: 사장후보국민추천위원회 (x 는 이사회에 설치되어 공사 사장후보자를 추천하는 사장후보국민추천위원회)
-    act := fun w (x, a) => (∃ e : Entity, ((«구성» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«사장후보국민추천위원회» w auto8) ∧ Sym.«대상» w e auto8)) ∧ (∃ auto9 : Entity, ((«임기만료전90일» w auto9) ∧ («시점» w e auto9)))))
+    act := fun w (x, a) => (∃ e : Entity, ((«구성» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«사장후보국민추천위원회» w auto8) ∧ Sym.«대상» w e auto8)) ∧ (∃ auto9 : Entity, ((«임기만료전□» (.period { days := 90 }) w auto9) ∧ («시점» w e auto9)))))
     --| 대체 이행: 특별사유 (x 에 특별한 사유가 있는 상태)
     alt := fun w (x, a) => (∃ b : Entity, («특별사유» w b)) }
 
@@ -1520,7 +1520,8 @@ def A27.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A15.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한국교육방송공사법 · L002046.A28.P1 · 과태료 (필수, 방송미디어통신위원회)
 def A28.P1 : SanctionB :=
@@ -1530,7 +1531,8 @@ def A28.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A6_2.N1 w (x, c, e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 한국교육방송공사법 · L002046 · 간주 «인가한 것»
 def A5.P4 : Deeming :=

@@ -20,6 +20,11 @@ opaque Jijeongchwiso1 : World → Entity → Prop
 opaque Jijeongpyosi1 : World → Entity → Prop
 opaque Cheongmunsilsi1 : World → Entity → Prop
 
+opaque QSayu : Quantity.Value → World → Entity → Prop
+opaque QJijeongchwisosayu : Quantity.Value → World → Entity → Prop
+opaque GigangiliQ : Quantity.Value → World → Entity → Prop
+opaque MaenyeonQ : Quantity.Value → World → Entity → Prop
+
 opaque Hansiksaneop : World → Entity → Prop
 
 opaque Yeongwi : World → Entity → Entity → Prop
@@ -38,13 +43,9 @@ opaque Hansikjinheung : World → Entity → Entity → Prop
 
 opaque Nal : World → Entity → Prop
 
-opaque Maenyeon10wol24il : World → Entity → Prop
-
 opaque Gigan : World → Entity → Prop
 
 opaque Sijak : World → Entity → Entity → Prop
-
-opaque Gigangili1ju : World → Entity → Prop
 
 opaque Hansikhaengsa : World → Entity → Entity → Prop
 
@@ -146,8 +147,6 @@ opaque Yangseonggigwanjijeong : World → Entity → Entity → Prop
 
 opaque Gyeongbijiwon : World → Entity → Entity → Prop
 
-opaque Je1hosayu : World → Entity → Prop
-
 opaque Jeonmuninryeok : World → Entity → Prop
 
 opaque Yangseonggigwan : World → Entity → Prop
@@ -234,8 +233,6 @@ opaque Jeonmuninryeokyangseonggigwanjijeongchwiso : World → Entity → Prop
 
 opaque Cheongmunsilsi : World → Entity → Entity → Prop
 
-opaque Je11joje4hangjijeongchwisosayu : World → Entity → Prop
-
 opaque Cheongmun : World → Entity → Prop
 
 opaque Wiim : World → Entity → Prop
@@ -280,10 +277,10 @@ def Hansik : World → Entity → Prop :=
   fun w x => (Hansiksaneop w x)
 
 def Hansikuinal : World → Entity → Prop :=
-  fun w d => ((Nal w d) ∧ (Maenyeon10wol24il w d))
+  fun w d => ((Nal w d) ∧ (MaenyeonQ (.dayOfYear 10 24) w d))
 
 def Hansikjugan : World → Entity → Prop :=
-  fun w w' => (∃ d : Entity, ((Gigan w w') ∧ (Sijak w w' d) ∧ (Gigangili1ju w w') ∧ (Hansikuinal w d)))
+  fun w w' => (∃ d : Entity, ((Gigan w w') ∧ (Sijak w w' d) ∧ (GigangiliQ (.period { weeks := 1 }) w w') ∧ (Hansikuinal w d)))
 
 def A3.N1 : NormB (Entity × Entity) :=
   { src := "L013571.A3.P1"
@@ -431,9 +428,9 @@ def A11.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L013571.A11.P4"
     kind := .permission
     subject := fun w (x, y, i) => (Nongrimjanggwan w x)
-    cond := fun w (x, y, i) => ((Yangseonggigwan w y) ∧ ((Je1hosayu w i) ∨ (Jijeonggijunbujeokhap w i)) ∧ Sym.Object w i y)
+    cond := fun w (x, y, i) => ((Yangseonggigwan w y) ∧ ((QSayu (.ref "L013571.A11.P4.I1") w i) ∨ (Jijeonggijunbujeokhap w i)) ∧ Sym.Object w i y)
     act := fun w (x, y, i) => (∃ e : Entity, ((Jijeongchwiso1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y))
-    exempt := fun w (x, y, i) => ((Je1hosayu w i) ∧ ¬ True)
+    exempt := fun w (x, y, i) => ((QSayu (.ref "L013571.A11.P4.I1") w i) ∧ ¬ True)
     alt := fun w (x, y, i) => False }
 
 def A12.N1 : NormB (Entity × Entity) :=
@@ -498,7 +495,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L013571.A17"
     kind := .obligation
     subject := fun w (x, i, e) => (Nongrimchuksansikpumbujanggwan w x)
-    cond := fun w (x, i, e) => ((Je11joje4hangjijeongchwisosayu w i) ∧ (Jeonmuninryeokyangseonggigwanjijeongchwiso w i))
+    cond := fun w (x, i, e) => ((QJijeongchwisosayu (.ref "L013571.A11.P4") w i) ∧ (Jeonmuninryeokyangseonggigwanjijeongchwiso w i))
     act := fun w (x, i, e) => (∃ e : Entity, ((Cheongmunsilsi1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i)) }
 
 def A18.N1 : NormB (Entity × Entity × Entity) :=

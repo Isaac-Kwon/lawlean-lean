@@ -62,7 +62,6 @@ opaque «비용징수/1» : World → Entity → Prop
 opaque «사방사업» : World → Entity → Prop
 opaque «사실증명조사공무원» : World → Entity → Prop
 opaque «사업» : World → Entity → Prop
-opaque «사업시작전14일» : World → Entity → Entity → Prop
 opaque «산림병해충신고/1» : World → Entity → Prop
 opaque «산림병해충확산방지필요» : World → Entity → Prop
 opaque «산림소유자/1» : World → Entity → Prop
@@ -92,7 +91,6 @@ opaque «실태조사/1» : World → Entity → Prop
 opaque «안전조치명령/1» : World → Entity → Prop
 opaque «업무» : World → Entity → Prop
 opaque «업무수행/2» : World → Entity → Entity → Prop
-opaque «연2회이상» : World → Entity → Prop
 opaque «요청/1» : World → Entity → Prop
 opaque «요청/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «요청받음/2» : World → Entity → Entity → Prop
@@ -137,6 +135,13 @@ opaque «허가받음/2» : World → Entity → Entity → Prop
 opaque «현장파악/1» : World → Entity → Prop
 opaque «현지점검실시/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Entity → Entity → Prop
+opaque «□위반/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «사업시작전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -464,8 +469,6 @@ opaque «시설설치» : World → Entity → Prop
 
 opaque «임도설치» : World → Entity → Prop
 
-opaque «제1호조치한정» : World → Entity → Prop
-
 opaque «농림축산식품부령으로정한산불예방조치» : World → Entity → Prop
 def «농림축산식품부령으로정한산불예방조치».delegated : Delegated Unit :=
   { src := "L014829.A17.P2.I4", instrument := "농림축산식품부령", what := "그 밖의 산불 예방에 필요한 조치" }
@@ -779,8 +782,6 @@ opaque «산불보고사항» : World → Entity → Entity → Prop
 opaque «구성임무보고사항» : World → Entity → Prop
 def «구성임무보고사항».delegated : Delegated Unit :=
   { src := "L014829.A35.P5", instrument := "농림축산식품부령", what := "산불현장 통합지휘본부의 구성, 임무, 보고, 그 밖에 필요한 사항" }
-
-opaque «제34조통합지휘» : World → Entity → Prop
 
 opaque «명령내용» : World → Entity → Entity → Prop
 
@@ -1440,15 +1441,7 @@ opaque «사방시설훼손» : World → Entity → Entity → Prop
 
 opaque «사방시설설치관리거부방해» : World → Entity → Entity → Prop
 
-opaque «제24조위반» : World → Entity → Entity → Entity → Entity → Prop
-
 opaque «안전조치명령위반» : World → Entity → Entity → Prop
-
-opaque «징역5년이하» : World → Entity → Prop
-
-opaque «벌금5천만원이하» : World → Entity → Prop
-
-opaque «벌금1천만원이하» : World → Entity → Prop
 
 opaque «산림병해충명령» : World → Entity → Prop
 
@@ -1457,8 +1450,6 @@ opaque «이동사용명령» : World → Entity → Prop
 opaque «명령위반» : World → Entity → Entity → Prop
 
 opaque «방제설계감리» : World → Entity → Entity → Prop
-
-opaque «제45조위반» : World → Entity → Entity → Prop
 
 opaque «형» : World → Entity → Prop
 
@@ -1487,8 +1478,6 @@ opaque «과태료부과징수권한» : World → Entity → Entity → Prop
 opaque «허가받음» : World → Entity → Prop
 
 opaque «사망» : World → Entity → Prop
-
-opaque «제76조죄» : World → Entity → Prop
 
 opaque «사망초래» : World → Entity → Entity → Prop
 
@@ -2514,7 +2503,7 @@ def A25.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 산사태취약지역 (x 는 산사태등으로 인명·재산 피해가 우려되는 지역으로 제22조에 따라 지정 또는 변경하여 고시한 지역(급경사지·붕괴위험지역·도로·접도구역·시설물 제외))
     cond := fun w (x, i, e) => ((«산사태취약지역» w i) ∨ («대피소» w i))
     --| 행위: 현지점검실시 (사건 e 에서 x 가 대상 y 에 대해 현지점검을 실시함)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«현지점검실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («연2회이상» w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«현지점검실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 2 { years := 1 }))))) }
 
 --| 산림재난방지법 · L014829.A25.P3 · 규범 N3 (power)
 --| 소유자·점유자·관리인 명령대상 및 대통령령 위임 포함
@@ -3253,7 +3242,7 @@ def A44.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 방제 (x 는 산림병해충 방제 (방제 행위 자체))
     cond := fun w (x, e, c, a) => ((«방제» w a) ∧ Sym.«행위자» w a x)
     --| 행위: 공고 (사건 e 에서 주체가 내용 c 를 공고함), 방제사항 (c 는 방제 일시·대상 지역·병해충 종류·방법·내용 등 공고 사항)
-    act := fun w (x, e, c, a) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («방제사항» w c) ∧ Sym.«대상» w e a ∧ («사업시작전14일» w e a))) }
+    act := fun w (x, e, c, a) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («방제사항» w c) ∧ Sym.«대상» w e a ∧ («사업시작전□» (.period { days := 14 }) w e a))) }
 
 --| 산림재난방지법 · L014829.A44.P1.I2 · 규범 N2 (obligation)
 --| N1 과 같은 공고 의무의 한 호
@@ -3265,7 +3254,7 @@ def A44.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 방제 (x 는 산림병해충 방제 (방제 행위 자체))
     cond := fun w (x, e, c, a) => ((«방제» w a) ∧ Sym.«행위자» w a x)
     --| 행위: 공고 (사건 e 에서 주체가 내용 c 를 공고함), 방제사항 (c 는 방제 일시·대상 지역·병해충 종류·방법·내용 등 공고 사항)
-    act := fun w (x, e, c, a) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («방제사항» w c) ∧ Sym.«대상» w e a ∧ («사업시작전14일» w e a))) }
+    act := fun w (x, e, c, a) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («방제사항» w c) ∧ Sym.«대상» w e a ∧ («사업시작전□» (.period { days := 14 }) w e a))) }
 
 --| 산림재난방지법 · L014829.A44.P1.I3 · 규범 N3 (obligation)
 --| N1 과 같은 공고 의무의 한 호
@@ -3277,7 +3266,7 @@ def A44.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 방제 (x 는 산림병해충 방제 (방제 행위 자체))
     cond := fun w (x, e, c, a) => ((«방제» w a) ∧ Sym.«행위자» w a x)
     --| 행위: 공고 (사건 e 에서 주체가 내용 c 를 공고함), 방제사항 (c 는 방제 일시·대상 지역·병해충 종류·방법·내용 등 공고 사항)
-    act := fun w (x, e, c, a) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («방제사항» w c) ∧ Sym.«대상» w e a ∧ («사업시작전14일» w e a))) }
+    act := fun w (x, e, c, a) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («방제사항» w c) ∧ Sym.«대상» w e a ∧ («사업시작전□» (.period { days := 14 }) w e a))) }
 
 --| 산림재난방지법 · L014829.A44.P1.I4 · 규범 N4 (obligation)
 --| N1 과 같은 공고 의무의 한 호
@@ -3289,7 +3278,7 @@ def A44.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 방제 (x 는 산림병해충 방제 (방제 행위 자체))
     cond := fun w (x, e, c, a) => ((«방제» w a) ∧ Sym.«행위자» w a x)
     --| 행위: 공고 (사건 e 에서 주체가 내용 c 를 공고함), 방제사항 (c 는 방제 일시·대상 지역·병해충 종류·방법·내용 등 공고 사항)
-    act := fun w (x, e, c, a) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («방제사항» w c) ∧ Sym.«대상» w e a ∧ («사업시작전14일» w e a))) }
+    act := fun w (x, e, c, a) => (∃ e c : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («방제사항» w c) ∧ Sym.«대상» w e a ∧ («사업시작전□» (.period { days := 14 }) w e a))) }
 
 --| 산림재난방지법 · L014829.A45.P1 · 규범 N1 (obligation)
 --| 시행예정 은 시행하려는 경우의 암묵 결속
@@ -3680,7 +3669,7 @@ def A54.N3 : NormB (Entity × Entity) :=
     --| 조건: 체계효율대응 (사건 e 가 산림재난에 체계적·효율적으로 대응하기 위한 것)
     cond := fun w (x, e) => (OT.evaluative "체계적ㆍ효율적" "L014829.A54.P2" w e)
     --| 행위: 기본계획수립 (x 가 사건 e 로 기본계획을 수립하는 행위), 기본계획내용 (x 는 산악기상관측망 구축·운영 등에 관한 기본계획), 5년주기 (사건 a 가 e 를 5년마다 행하는 주기)
-    act := fun w (x, e) => (∃ e2 p : Entity, ((«기본계획수립» w e2 p) ∧ Sym.«행위자» w e2 x ∧ («기본계획내용» w p) ∧ (Sym.timely "5년마다" "L014829.A54.P2" w e2 e))) }
+    act := fun w (x, e) => (∃ e2 p : Entity, ((«기본계획수립» w e2 p) ∧ Sym.«행위자» w e2 x ∧ («기본계획내용» w p) ∧ (Quantity.span .le ({ years := 5 }) w e2 e))) }
 
 --| 산림재난방지법 · L014829.A55.P1 · 규범 N1 (obligation)
 --| 목적 열거 1-4호 중 4호는 위임 사항 포함. 운영 주체가 산림청장인지 여부는 원문상 '산림청장은 운영하여야 한다'로 명시
@@ -4253,7 +4242,7 @@ def A77.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 산사태취약지역 (x 는 산사태등으로 인명·재산 피해가 우려되는 지역으로 제22조에 따라 지정 또는 변경하여 고시한 지역(급경사지·붕괴위험지역·도로·접도구역·시설물 제외)), 사방시설 (x 는 사방사업에 따라 설치된 인공구조물 또는 파종·식재된 식물), 사방시설훼손 (사건 e 로 사람 x 가 사방시설 c 를 훼손함), 사방시설설치관리거부방해 (사건 e 로 사람 x 가 사방시설 c 의 설치·관리를 거부 또는 방해함)
     cond := fun w (x, i, c, e) => ((«산사태취약지역» w i) ∧ («사방시설» w c) ∧ ((«사방시설훼손» w e c) ∨ («사방시설설치관리거부방해» w e c)) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)
     --| 행위: 제24조위반 (사건 e 가 개체 x 가 지역 i 에서 제24조의 금지 행위를 한 것)
-    act := fun w (x, i, c, e) => ¬ («제24조위반» w e x i c) }
+    act := fun w (x, i, c, e) => ¬ («□위반» (.ref "L014829.A24") w e x i c) }
 
 --| 산림재난방지법 · L014829.A79.P1 · 규범 N1 (prohibition)
 --| 제58조제3항 위반이 제재 대상이며 500만원 이하 과태료
@@ -4323,7 +4312,7 @@ def A80.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L014829.A80"
     kind := .power
     --| 주체: 제76조죄 (x 는 제76조제1항부터 제4항까지의 죄를 저지른 자이다 (타인 소유 산림 방화, 과실 방화 등)), 사망초래 (사건 e 로 사람 y 가 사망에 이르게 되었다)
-    subject := fun w (x, y, c) => ((«제76조죄» w x) ∧ («사망초래» w x y))
+    subject := fun w (x, y, c) => ((«□죄» (.ref "L014829.A76") w x) ∧ («사망초래» w x y))
     --| 조건: 각해당항형 (x 에 대해 가중 기준이 되는 각 해당 항에서 정한 형 e)
     cond := fun w (x, y, c) => («각해당항형» w x c)
     --| 행위: 가중가능 (사건 e 에서 형 c 를 2분의 1까지 가중할 수 있다)
@@ -4336,8 +4325,9 @@ def A77.P1 : SanctionB :=
     subject := fun w x => («사람» w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ c e i : Entity, (Sym.NormB.violatedBy A24.N1 w (x, i, c, e)))
-    capOk := fun w x m => ((«징역5년이하» w x) → m ≤ 0) ∧ ((«벌금5천만원이하» w x) → m ≤ 50000000)
-    violates := [] }
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 5 })) w x) → m ≤ 0) ∧ ((«벌금□» (.bound .le (.money 50000000)) w x) → m ≤ 50000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 산림재난방지법 · L014829.A77.P2.I1 · 형벌 (필수, 법원)
 def A77.P2.I1 : SanctionB :=
@@ -4346,8 +4336,9 @@ def A77.P2.I1 : SanctionB :=
     subject := fun w x => («사람» w x)
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A25.N1 w (x, y, e)))
-    capOk := fun w x m => ((«벌금1천만원이하» w x) → m ≤ 10000000)
-    violates := [] }
+    capOk := fun w x m => ((«벌금□» (.bound .le (.money 10000000)) w x) → m ≤ 10000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 산림재난방지법 · L014829.A77.P2.I2 · 형벌 (필수, 법원)
 def A77.P2.I2 : SanctionB :=
@@ -4356,8 +4347,9 @@ def A77.P2.I2 : SanctionB :=
     subject := fun w x => («사람» w x)
     --| 부과 요건: 안전조치방해 (사건 e 는 관할 기관의 안전조치를 방해한 행위), 정당한사유없음 (x 에게 정당한 사유가 없음 (불확정 개념))
     trigger := fun w x => (∃ e : Entity, ((«안전조치방해» w e x) ∧ ¬ (OT.evaluative "정당한 사유" "" w x)))
-    capOk := fun w x m => ((«벌금1천만원이하» w x) → m ≤ 10000000)
-    violates := [] }
+    capOk := fun w x m => ((«벌금□» (.bound .le (.money 10000000)) w x) → m ≤ 10000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 산림재난방지법 · L014829.A78.P1 · 벌금 (필수, 법원)
 def A78.P1 : SanctionB :=
@@ -4367,7 +4359,8 @@ def A78.P1 : SanctionB :=
     --| 부과 요건: 이동사용명령 (x 는 제43조제1항제2호의 이동 제한 또는 사용 금지 명령), 명령위반 (x 가 명령 m 을 위반함)
     trigger := fun w x => (∃ m : Entity, ((«이동사용명령» w m) ∧ («명령위반» w x m)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 산림재난방지법 · L014829.A78.P2.I1 · 벌금 (필수, 법원)
 def A78.P2.I1 : SanctionB :=
@@ -4377,17 +4370,19 @@ def A78.P2.I1 : SanctionB :=
     --| 부과 요건: 산림병해충명령 (x 는 산림병해충 방제·이동제한 등 제43조제1항의 명령), 명령위반 (x 가 명령 m 을 위반함)
     trigger := fun w x => (∃ m : Entity, ((«산림병해충명령» w m) ∧ («명령위반» w x m)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 산림재난방지법 · L014829.A78.P2.I2 · 벌금 (필수, 법원)
 def A78.P2.I2 : SanctionB :=
   { src := "L014829.A78.P2.I2", sort := "벌금", imposer := "법원", mandatory := true
     --| 주체: 방제설계감리 (x 가 방제사업 계획 i 를 설계 또는 감리함), 제45조위반 (x 가 제45조제3항에 맞지 않게 설계·감리함)
-    subject := fun w x => (∃ i : Entity, ((«방제설계감리» w x i) ∧ («제45조위반» w x i)))
+    subject := fun w x => (∃ i : Entity, ((«방제설계감리» w x i) ∧ («□위반/1.2» (.ref "L014829.A45") w x i)))
     --| 부과 요건: 방제설계감리 (x 가 방제사업 계획 i 를 설계 또는 감리함), 제45조위반 (x 가 제45조제3항에 맞지 않게 설계·감리함)
-    trigger := fun w x => (∃ i : Entity, ((«방제설계감리» w x i) ∧ («제45조위반» w x i)))
+    trigger := fun w x => (∃ i : Entity, ((«방제설계감리» w x i) ∧ («□위반/1.2» (.ref "L014829.A45") w x i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 산림재난방지법 · L014829 · 간주 «공무원»
 def A75 : Deeming :=

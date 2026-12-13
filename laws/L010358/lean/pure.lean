@@ -552,13 +552,15 @@ def A16.P1.I1 : SanctionB :=
     subject := fun w x => (∃ e : Entity, (∃ b : Entity, ((Saeopja w b) ∧ Sym.Actor w e b)))
     trigger := fun w x => (∃ e : Entity, (Geojitbujeongjijeong w e x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A16.P1.I2 : SanctionB :=
   { src := "L010358.A16.P1.I2", sort := "과태료", imposer := "관계중앙행정기관의 장", mandatory := true
     subject := fun w x => (∃ e : Entity, (∃ b : Entity, ((Saeopja w b) ∧ Sym.Actor w e b)))
     trigger := fun w x => (∃ e : Entity, (Usujepumpyosiwiban w e x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L010358

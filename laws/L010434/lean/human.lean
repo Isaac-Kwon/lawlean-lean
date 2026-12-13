@@ -83,7 +83,6 @@ opaque «출연/1» : World → Entity → Prop
 opaque «치료상담조치/3» : World → Entity → Entity → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «판결확정/1» : World → Entity → Prop
-opaque «판결확정없이15년경과/1» : World → Entity → Prop
 opaque «폐기/1» : World → Entity → Prop
 opaque «피고인/1» : World → Entity → Prop
 opaque «피해자보호» : World → Entity → Prop
@@ -92,6 +91,19 @@ opaque «허위사실신고/4» : World → Entity → Entity → Entity → Ent
 opaque «확인» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 opaque «활용/4» : World → Entity → Entity → Entity → Entity → Prop
+
+opaque «□대상» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□범죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «석방□전까지» : Quantity.Value → World → Entity → Entity → Prop
+opaque «집행종료후□경과» : Quantity.Value → World → Entity → Prop
+opaque «통보기한□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «판결확정없이□경과» : Quantity.Value → World → Entity → Prop
+
+opaque «제3호준수사항» : World → Entity → Prop
+
+opaque «형법152조1항죄» : World → Entity → Prop
+
+opaque «형법154조233조234조죄» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -196,11 +208,7 @@ def «출연금보조금관리사항».delegated : Delegated Unit :=
 
 opaque «법무부장관» : World → Entity → Prop
 
-opaque «만19세미만» : World → Entity → Prop
-
 opaque «부착» : World → Entity → Entity → Prop
-
-opaque «19세도달» : World → Entity → Prop
 
 opaque «변론» : World → Entity → Prop
 
@@ -218,12 +226,6 @@ opaque «부착전력» : World → Entity → Entity → Prop
 
 opaque «재범» : World → Entity → Entity → Prop
 
-opaque «2회이상범죄» : World → Entity → Entity → Prop
-
-opaque «10년이내» : World → Entity → Entity → Prop
-
-opaque «19세미만» : World → Entity → Prop
-
 opaque «장애인» : World → Entity → Prop
 
 opaque «유죄확정판결» : World → Entity → Prop
@@ -233,8 +235,6 @@ opaque «유괴실형이상» : World → Entity → Entity → Prop
 opaque «살인실형이상» : World → Entity → Entity → Prop
 
 opaque «항소심변론종결» : World → Entity → Entity → Prop
-
-opaque «판결확정없이15년경과» : World → Entity → Entity → Prop
 
 opaque «청구요구» : World → Entity → Entity → Prop
 
@@ -600,13 +600,7 @@ opaque «보호관찰등에관한법률» : World → Prop
 
 opaque «준수사항부과가능» : World → Entity → Entity → Prop
 
-opaque «제4호준수사항» : World → Entity → Prop
-
-opaque «제3호준수사항» : World → Entity → Prop
-
 opaque «준수기간정함» : World → Entity → Entity → Prop
-
-opaque «19세미만대상» : World → Entity → Entity → Prop
 
 opaque «보호관찰명령» : World → Entity → Prop
 
@@ -675,8 +669,6 @@ opaque «전자장치부착결정» : World → Entity → Entity → Prop
 opaque «주거지관할보호관찰소장» : World → Entity → Entity → Prop
 
 opaque «가종료치료위탁가출소예정» : World → Entity → Entity → Prop
-
-opaque «통보기한5일전» : World → Entity → Entity → Prop
 
 opaque «치료감호시설장» : World → Entity → Prop
 
@@ -866,8 +858,6 @@ opaque «피해자등통지» : World → Entity → Prop
 
 opaque «폐기» : World → Entity → Entity → Prop
 
-opaque «집행종료후5년경과» : World → Entity → Prop
-
 opaque «피해자등» : World → Entity → Prop
 
 opaque «집행일» : World → Entity → Entity → Prop
@@ -916,13 +906,9 @@ opaque «허위사실신고» : World → Entity → Entity → Entity → Prop
 
 opaque «부착명령보호관찰명령받게함» : World → Entity → Entity → Entity → Prop
 
-opaque «형법152조1항죄» : World → Entity → Prop
-
 opaque «모해목적» : World → Entity → Entity → Prop
 
 opaque «부착청구사건» : World → Entity → Prop
-
-opaque «형법154조233조234조죄» : World → Entity → Prop
 
 opaque «자격정지병과» : World → Entity → Entity → Prop
 
@@ -950,17 +936,13 @@ opaque «준수사항» : World → Entity → Entity → Prop
 
 opaque «경고받음» : World → Entity → Entity → Prop
 
---| 전자장치 부착 등에 관한 법률 · L010434.A2.I2 · 정의 «성폭력범죄»
-def «성폭력범죄» : World → Entity → Prop :=
-  fun w x => ((«강간류범죄» w x) ∨ («성폭력특례범죄» w x) ∨ («아동청소년성보호범죄» w x) ∨ («가중성폭력범죄» w x))
+--| 전자장치 부착 등에 관한 법률 · L010434.A2.I3_4 · 정의 «스토킹범죄»
+def «스토킹범죄» : World → Entity → Prop :=
+  fun w x => («스토킹범죄의처벌» w x)
 
 --| 전자장치 부착 등에 관한 법률 · L010434.A2.I3_2 · 정의 «살인범죄»
 def «살인범죄» : World → Entity → Prop :=
   fun w x => ((«살인류범죄» w x) ∨ («성폭력살인범죄» w x) ∨ («아동청소년살인범죄» w x) ∨ («약취유인살인범죄» w x) ∨ («가중살인범죄» w x))
-
---| 전자장치 부착 등에 관한 법률 · L010434.A2.I3_4 · 정의 «스토킹범죄»
-def «스토킹범죄» : World → Entity → Prop :=
-  fun w x => («스토킹범죄의처벌» w x)
 
 --| 전자장치 부착 등에 관한 법률 · L010434.A2.I3 · 정의 «미성년자유괴범죄»
 def «미성년자유괴범죄» : World → Entity → Prop :=
@@ -969,6 +951,10 @@ def «미성년자유괴범죄» : World → Entity → Prop :=
 --| 전자장치 부착 등에 관한 법률 · L010434.A2.I3_3 · 정의 «강도범죄»
 def «강도범죄» : World → Entity → Prop :=
   fun w x => ((«강도류범죄» w x) ∨ («성폭력강도범죄» w x) ∨ («가중강도범죄» w x))
+
+--| 전자장치 부착 등에 관한 법률 · L010434.A2.I2 · 정의 «성폭력범죄»
+def «성폭력범죄» : World → Entity → Prop :=
+  fun w x => ((«강간류범죄» w x) ∨ («성폭력특례범죄» w x) ∨ («아동청소년성보호범죄» w x) ∨ («가중성폭력범죄» w x))
 
 --| 전자장치 부착 등에 관한 법률 · L010434.A2.I1 · 정의 «특정범죄»
 def «특정범죄» : World → Entity → Prop :=
@@ -1052,9 +1038,9 @@ def A4.N1 : NormB (Entity × Entity) :=
   { src := "L010434.A4"
     kind := .prohibition
     --| 주체: 부착명령선고 (x 가 부착명령을 판결로 선고했다), 만19세미만 (x 는 만 19세 미만인 자)
-    subject := fun w (x, i) => ((«부착명령선고» w x) ∧ («만19세미만» w x))
+    subject := fun w (x, i) => ((«부착명령선고» w x) ∧ (Quantity.ageIs .lt 19 w x))
     --| 조건: 부착명령선고 (x 가 부착명령을 판결로 선고했다), 만19세미만 (x 는 만 19세 미만인 자)
-    cond := fun w (x, i) => ((«부착명령선고» w x) ∧ («만19세미만» w x))
+    cond := fun w (x, i) => ((«부착명령선고» w x) ∧ (Quantity.ageIs .lt 19 w x))
     --| 행위: 부착 (x 가 대상 i(전자장치)를 부착함), 전자장치 (x 는 위치추적 전자장치 (대통령령으로 정하는 것))
     act := fun w (x, i) => (¬ («부착» w x i) ∧ («전자장치» w i)) }
 
@@ -1104,7 +1090,7 @@ def A5.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 검사 (x 는 검사)
     subject := fun w (x, y, i, c) => («검사» w x)
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 2회이상범죄 (사람 x 가 범죄 c 를 2회 이상 범함 (유죄확정판결 포함)), 성폭력범죄 (x 는 성폭력범죄), 습벽인정 (사람 x 에게 범죄 c 의 습벽이 인정됨)
-    cond := fun w (x, y, i, c) => ((«사람» w y) ∧ («2회이상범죄» w y c) ∧ («성폭력범죄» w c) ∧ (Sym.evaluative2 "그 습벽이 인정된 때" "L010434.A5.P1" w y c))
+    cond := fun w (x, y, i, c) => ((«사람» w y) ∧ («□범죄» (.bound .ge (.count 2 "회")) w y c) ∧ («성폭력범죄» w c) ∧ (Sym.evaluative2 "그 습벽이 인정된 때" "L010434.A5.P1" w y c))
     --| 행위: 부착명령청구 (x 는 부착명령 청구(부착명령을 구하는 청구))
     act := fun w (x, y, i, c) => (∃ e : Entity, ((«부착명령청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i)) }
 
@@ -1116,7 +1102,7 @@ def A5.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 검사 (x 는 검사)
     subject := fun w (x, y, i, c) => («검사» w x)
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 19세미만 (x 는 19세 미만의 사람), 성폭력범죄 (x 는 성폭력범죄), 재범 (사람 x 가 범죄 c 를 다시 저지름), 재범위험성 (사람 x 가 범죄 c 를 다시 범할 위험성이 있다고 인정됨)
-    cond := fun w (x, y, i, c) => (∃ a : Entity, ((«사람» w y) ∧ («19세미만» w y) ∧ («성폭력범죄» w c) ∧ («재범» w a y) ∧ (Sym.evaluative2 "다시 범할 위험성이 있다고 인정되는" "L010434.A5.P1" w y c)))
+    cond := fun w (x, y, i, c) => (∃ a : Entity, ((«사람» w y) ∧ (Quantity.ageIs .lt 19 w y) ∧ («성폭력범죄» w c) ∧ («재범» w a y) ∧ (Sym.evaluative2 "다시 범할 위험성이 있다고 인정되는" "L010434.A5.P1" w y c)))
     --| 행위: 부착명령청구 (x 는 부착명령 청구(부착명령을 구하는 청구))
     act := fun w (x, y, i, c) => (∃ e : Entity, ((«부착명령청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i)) }
 
@@ -1166,7 +1152,7 @@ def A5.N9 : NormB (Entity × Entity) :=
     --| 주체: 검사 (x 는 검사)
     subject := fun w (x, k) => («검사» w x)
     --| 조건: 판결확정없이15년경과 (사건 k 에 판결 확정 없이 공소 제기 후 15년이 경과함), 특정범죄 (x 는 특정범죄)
-    cond := fun w (x, k) => ((«판결확정없이15년경과/1» w k) ∧ («특정범죄» w k))
+    cond := fun w (x, k) => ((«판결확정없이□경과» (.period { years := 15 }) w k) ∧ («특정범죄» w k))
     --| 행위: 부착명령청구 (x 는 부착명령 청구(부착명령을 구하는 청구))
     act := fun w (x, k) => ¬ (∃ e : Entity, ((«부착명령청구» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -1836,7 +1822,7 @@ def A21_4.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, y, e, c) => («법원» w x)
     --| 조건: 성폭력범죄저지름 (x 가 성폭력범죄 i 를 저지른 사람), 19세미만대상 (범죄 c 의 대상이 19세 미만의 사람임), 스토킹범죄저지름 (x 가 스토킹범죄 i 를 저지른 사람)
-    cond := fun w (x, y, e, c) => ((∃ c : Entity, ((«성폭력범죄저지름» w y c) ∧ («19세미만대상» w c y))) ∨ («스토킹범죄저지름» w y c))
+    cond := fun w (x, y, e, c) => ((∃ c : Entity, ((«성폭력범죄저지름» w y c) ∧ («□대상» (.bound .lt (.age 19)) w c y))) ∨ («스토킹범죄저지름» w y c))
     --| 행위: 제3호준수사항 (x 는 피해자 등 특정인 접근금지 준수사항)
     act := fun w (x, y, e, c) => (∃ e j : Entity, ((«준수사항부과» w e x y j) ∧ («제3호준수사항» w j))) }
 
@@ -1971,7 +1957,7 @@ def A22.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 가석방예정 (x 는 형의 집행 중 가석방되어 보호관찰을 받게 될 특정 범죄자), 주거지관할 (장 y 가 피부착자 x 의 주거지를 관할한다)
     cond := fun w (x, i, e, b) => ((«가석방예정» w i) ∧ («주거지관할» w b i))
     --| 행위: 석방예정통보 (사건 e 는 가석방 예정자가 석방되는 사실을 통보하는 행위), 석방5일전까지 (사건 e 가 석방 5일 전까지 이루어진다)
-    act := fun w (x, i, e, b) => (∃ e2 : Entity, ((«석방예정통보» w e2 i) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 b ∧ (Sym.timely "석방되기 5일 전까지" "L010434.A22.P5" w e2 e))) }
+    act := fun w (x, i, e, b) => (∃ e2 : Entity, ((«석방예정통보» w e2 i) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 b ∧ («석방□전까지» (.period { days := 5 }) w e2 e))) }
 
 --| 전자장치 부착 등에 관한 법률 · L010434.A23.P1 · 규범 N1 (permission)
 --| 제9조 부착명령 판결 미선고 특정 범죄자 조건과 준수사항 이행 확인 목적(기간 범위)은 cond 에 충분히 표현되지 않음
@@ -2007,7 +1993,7 @@ def A23.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 가종료치료위탁피치료감호자 (x 는 치료감호 집행 중 가종료 또는 치료위탁된 피치료감호자), 가출소피보호감호자 (x 는 보호감호 집행 중 가출소된 피보호감호자)
     cond := fun w (x, y, i, a) => ((«가종료치료위탁피치료감호자» w y) ∨ («가출소피보호감호자» w y))
     --| 행위: 통보 (사건 e 로 사실·의심 내용이 통보된다), 주거지관할보호관찰소장 (장 y 는 x 의 주거지를 관할하는 보호관찰소의 장), 통보기한5일전 (사건 e 가 가종료자등 가종료·가출소 5일 전까지 이루어짐)
-    act := fun w (x, y, i, a) => (∃ e z : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ («주거지관할보호관찰소장» w z y) ∧ («통보기한5일전» w e a))) }
+    act := fun w (x, y, i, a) => (∃ e z : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ («주거지관할보호관찰소장» w z y) ∧ («통보기한□전» (.period { days := 5 }) w e a))) }
 
 --| 전자장치 부착 등에 관한 법률 · L010434.A24.P1 · 규범 N1 (obligation)
 def A24.N1 : NormB (Entity × Entity) :=
@@ -2451,7 +2437,7 @@ def A31_8.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보호관찰소장 (x 는 보호관찰소의 장)
     subject := fun w (x, d, c) => («보호관찰소장» w x)
     --| 조건: 스토킹수신자료 (x 는 스토킹행위자 수신자료), 잠정조치효력상실 (잠정조치 i 가 효력을 상실한 사건 e), 무죄면소공소기각확정 (x 는 무죄·면소·공소기각 판결 또는 결정의 확정), 집행종료후5년경과 (x 는 잠정조치 집행 종료 후 5년이 경과한 상태)
-    cond := fun w (x, d, c) => ((«스토킹수신자료» w d) ∧ ((«잠정조치효력상실/1» w c) ∨ («무죄면소공소기각확정» w c) ∨ («집행종료후5년경과» w c)))
+    cond := fun w (x, d, c) => ((«스토킹수신자료» w d) ∧ ((«잠정조치효력상실/1» w c) ∨ («무죄면소공소기각확정» w c) ∨ («집행종료후□경과» (.period { years := 5 }) w c)))
     --| 행위: 폐기 (사건 e 로 x 가 자료 y 를 폐기함)
     act := fun w (x, d, c) => (∃ e : Entity, ((«폐기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d)) }
 
@@ -2551,7 +2537,8 @@ def A37.P1 : SanctionB :=
     --| 부과 요건: 허위사실신고 (사건 e 로 x 가 y 에게 허위의 사실을 신고함 (z 는 그 사실)), 부착명령보호관찰명령받게함 (x 가 y 로 하여금 z(부착명령 또는 보호관찰명령)를 받게 함), 형법152조1항죄 (x 는 형법 제152조제1항의 죄 (허위 진술))
     trigger := fun w x => (∃ e y z : Entity, ((«허위사실신고/4» w e x y z) ∧ («부착명령보호관찰명령받게함» w x z z) ∧ («형법152조1항죄» w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 전자장치 부착 등에 관한 법률 · L010434.A37.P2 · 형벌 (필수, 법원)
 def A37.P2 : SanctionB :=
@@ -2561,7 +2548,8 @@ def A37.P2 : SanctionB :=
     --| 부과 요건: 부착청구사건 (x 는 제2장의 부착명령 또는 보호관찰명령 청구사건), 모해목적 (x 가 y 를 모해할 목적을 가짐), 형법154조233조234조죄 (x 는 형법 제154조·제233조·제234조(허위작성진단서 행사에 한함) 죄)
     trigger := fun w x => (∃ y : Entity, ((«부착청구사건» w y) ∧ («모해목적» w x y) ∧ («형법154조233조234조죄» w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 전자장치 부착 등에 관한 법률 · L010434 · 형벌 (필수, 법원)
 def A39.P1 : SanctionB :=

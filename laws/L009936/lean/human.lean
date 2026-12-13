@@ -27,6 +27,8 @@ opaque «청문실시/1» : World → Entity → Prop
 opaque «체납처분징수/1» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적달성» : World → Entity → Prop
 
 opaque «법령» : World → Entity → Prop
@@ -72,12 +74,6 @@ opaque «대표» : World → Entity → Entity → Prop
 opaque «공무원» : World → Entity → Prop
 
 opaque «외국교육기관교직원임용» : World → Entity → Prop
-
-opaque «교육공무원법제10조의4» : World → Entity → Entity → Prop
-
-opaque «사립학교법제57조» : World → Entity → Entity → Prop
-
-opaque «사립학교법제70조의3» : World → Entity → Entity → Prop
 
 opaque «지도감독» : World → Entity → Entity → Prop
 
@@ -371,7 +367,7 @@ def A8_2.N1 : NormB (Entity) :=
     --| 조건: 외국교육기관교직원임용 (x 는 외국교육기관의 교직원 임용에 관한 사항의 대상이 되는 사람 또는 사무)
     cond := fun w x => («외국교육기관교직원임용» w x)
     --| 행위: 교육공무원법제10조의4 (x 에 대해 y 로서 교육공무원법 제10조의4(결격사유)를 준용 적용한다), 사립학교법제57조 (x 에 대해 사립학교법 제57조(당연퇴직)를 준용 적용한다), 사립학교법제70조의3 (x 에 대해 사립학교법 제70조의3(사무직원의 임용)을 준용 적용한다)
-    act := fun w x => ((«교육공무원법제10조의4» w x x) ∧ («사립학교법제57조» w x x) ∧ («사립학교법제70조의3» w x x)) }
+    act := fun w x => ((«□» (.ref "L001616.A10_4") w x x) ∧ («□» (.ref "L000888.A57") w x x) ∧ («□» (.ref "L000888.A70_3") w x x)) }
 
 --| 경제자유구역 및 제주국제자유도시의 외국교육기관 설립ㆍ운영에 관한 특별법 · L009936.A9.P1 · 규범 N1 (declaration)
 --| 지도·감독 주체 선언
@@ -643,7 +639,8 @@ def A22.I1 : SanctionB :=
     --| 부과 요건: 설립승인없이명칭사용운영 (x 가 설립승인 없이 외국교육기관 명칭을 사용하거나 학생을 모집해 시설을 사실상 외국교육기관으로 운영함 (c 는 그 시설))
     trigger := fun w x => (∃ c : Entity, («설립승인없이명칭사용운영» w x c))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 경제자유구역 및 제주국제자유도시의 외국교육기관 설립ㆍ운영에 관한 특별법 · L009936.A22.I2 · 형벌 (필수, 법원)
 def A22.I2 : SanctionB :=
@@ -653,7 +650,8 @@ def A22.I2 : SanctionB :=
     --| 부과 요건: 변경승인미취득 (x 가 제5조제4항 변경승인을 받지 아니함 (c 는 그 변경 사항))
     trigger := fun w x => (∃ c : Entity, («변경승인미취득» w x c))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 경제자유구역 및 제주국제자유도시의 외국교육기관 설립ㆍ운영에 관한 특별법 · L009936.A22.I3 · 형벌 (필수, 법원)
 def A22.I3 : SanctionB :=
@@ -663,7 +661,8 @@ def A22.I3 : SanctionB :=
     --| 부과 요건: 부정한방법승인취득 (x 가 거짓 또는 부정한 방법으로 설립승인 또는 변경승인을 받음 (c 는 그 승인))
     trigger := fun w x => (∃ c : Entity, («부정한방법승인취득» w x c))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 경제자유구역 및 제주국제자유도시의 외국교육기관 설립ㆍ운영에 관한 특별법 · L009936.A22.I4 · 형벌 (필수, 법원)
 def A22.I4 : SanctionB :=
@@ -673,7 +672,8 @@ def A22.I4 : SanctionB :=
     --| 부과 요건: 폐쇄승인미취득 (x 가 제16조 폐쇄승인을 받지 아니하고 외국교육기관 i 를 폐쇄함)
     trigger := fun w x => (∃ i : Entity, («폐쇄승인미취득» w x i))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 경제자유구역 및 제주국제자유도시의 외국교육기관 설립ㆍ운영에 관한 특별법 · L009936.A22.I5 · 형벌 (필수, 법원)
 def A22.I5 : SanctionB :=
@@ -683,7 +683,8 @@ def A22.I5 : SanctionB :=
     --| 부과 요건: 청산미경유전출 (x 가 제20조제4항 청산절차를 거치지 아니하고 재산 c 를 다른 회계로 전출함)
     trigger := fun w x => (∃ c : Entity, («청산미경유전출» w x c))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 경제자유구역 및 제주국제자유도시의 외국교육기관 설립ㆍ운영에 관한 특별법 · L009936.A23 · 형벌 (필수, 법원)
 def A23 : SanctionB :=
@@ -693,6 +694,7 @@ def A23 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A17.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L009936

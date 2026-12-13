@@ -36,6 +36,8 @@ opaque «출연/1» : World → Entity → Prop
 opaque «회계연도개시전/1» : World → Entity → Prop
 opaque «회장» : World → Entity → Prop
 
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «명예선양» : World → Entity → Entity → Prop
 
 opaque «애국정신함양» : World → Entity → Prop
@@ -45,8 +47,6 @@ opaque «목적» : World → Entity → Prop
 opaque «법률» : World → Entity → Prop
 
 opaque «가족» : World → Entity → Entity → Prop
-
-opaque «국가유공자법제5조범위» : World → Entity → Prop
 
 opaque «정관» : World → Entity → Entity → Prop
 
@@ -637,7 +637,7 @@ def A11.N4 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 이사장 (x 는 이사 중에서 호선된 이사장 (y 는 이사회))
     subject := fun w (x, y, i, a, e) => («이사장» w x y)
     --| 조건: 재적이사 (x 는 이사회 y 의 재적이사), 소집요구 (이사 x 가 이사회 y 의 소집을 요구함), 3분의1이상 (이사 i 가 이사회 y 의 재적이사 중 3분의 1 이상인 집합 조건)
-    cond := fun w (x, y, i, a, e) => ((«재적이사» w i y) ∧ («소집요구» w i y) ∧ (Sym.evaluative2 "재적이사 3분의 1 이상" "L010012.A11.P3" w i y))
+    cond := fun w (x, y, i, a, e) => ((«재적이사» w i y) ∧ («소집요구» w i y) ∧ («□» (.bound .ge (.ratio (mkRat 1 3))) w i y))
     --| 행위: 소집 (x 가 이사회 y 를 소집함), 지체없이 (사건 a 로부터 사건 e 까지 지체 없이 이루어짐)
     act := fun w (x, y, i, a, e) => (∃ e : Entity, ((«소집» w x y) ∧ (Sym.timely "지체 없이" "L010012.A11.P3" w a e)))
     --| 면제: -

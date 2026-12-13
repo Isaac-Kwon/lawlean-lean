@@ -24,6 +24,8 @@ opaque «지명위원/1» : World → Entity → Prop
 opaque «직무대행» : World → Entity → Entity → Prop
 opaque «출석» : World → Entity → Prop
 
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -94,8 +96,6 @@ def «사람대통령령지명».delegated : Delegated Unit :=
 
 opaque «위촉위원임기» : World → Entity → Entity → Prop
 
-opaque «기간1년» : World → Entity → Prop
-
 opaque «위촉위원자격요건» : World → Entity → Prop
 def «위촉위원자격요건».delegated : Delegated Unit :=
   { src := "L001972.A4", instrument := "대통령령", what := "위촉위원 선정 방법과 절차" }
@@ -154,7 +154,7 @@ opaque «경비지급» : World → Entity → Entity → Prop
 
 --| 국민경제자문회의법 · L001972.A4 · 정의 «위촉위원임기1년»
 def «위촉위원임기1년» : World → Entity → Prop :=
-  fun w x => (∃ y : Entity, ((«위촉위원임기» w x y) ∧ («기간1년» w y)))
+  fun w x => (∃ y : Entity, ((«위촉위원임기» w x y) ∧ («기간□» (.period { years := 1 }) w y)))
 
 --| 국민경제자문회의법 · L001972.A6.P1 · 정의 «분야별회의»
 def «분야별회의» : World → Entity → Prop :=

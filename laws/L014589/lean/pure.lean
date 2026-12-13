@@ -24,6 +24,8 @@ opaque Jiwon : World → Entity → Prop
 opaque Jiwon2 : World → Entity → Entity → Prop
 opaque Hwakbo : World → Entity → Prop
 
+opaque GihanQ : Quantity.Value → World → Entity → Prop
+
 opaque Jeongjuseom : World → Entity → Prop
 
 opaque Jejubondo : World → Entity → Prop
@@ -103,8 +105,6 @@ opaque Suripsihaeng : World → Entity → Prop
 opaque Surip : World → Entity → Prop
 
 opaque Sihaeng : World → Entity → Prop
-
-opaque Gihan5nyeon : World → Entity → Prop
 
 opaque Haengjeonganjeonbujanggwan : World → Entity → Prop
 
@@ -295,7 +295,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e) => (Haengjeonganjeonbujanggwan w x)
     cond := fun w (x, e) => (∃ z : Entity, (Guktooegwakmeonseom w z))
-    act := fun w (x, e) => (∃ p : Entity, ((Jonghapbaljeongyehoek w p) ∧ (Suripsihaeng w e) ∧ Sym.Actor w e x ∧ Sym.Object w e p ∧ (Gihan5nyeon w e))) }
+    act := fun w (x, e) => (∃ p : Entity, ((Jonghapbaljeongyehoek w p) ∧ (Suripsihaeng w e) ∧ Sym.Actor w e x ∧ Sym.Object w e p ∧ (GihanQ (.period { years := 5 }) w e))) }
 
 def A5.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L014589.A5.P2.I1"

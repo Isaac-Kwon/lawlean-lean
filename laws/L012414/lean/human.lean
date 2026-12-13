@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012414
 open Lawlean Lawlean.Sym
 
-opaque «3년이내» : World → Entity → Prop
 opaque «가동하려는의사» : World → Entity → Entity → Entity → Prop
 opaque «개발» : World → Entity → Entity → Prop
 opaque «검토수정보완/1» : World → Entity → Prop
@@ -30,7 +29,6 @@ opaque «대행업무» : World → Entity → Prop
 opaque «듣다» : World → Entity → Prop
 opaque «등록한사항» : World → Entity → Prop
 opaque «마련/1» : World → Entity → Prop
-opaque «매년1회이상» : World → Entity → Prop
 opaque «목적» : World → Entity → Entity → Prop
 opaque «발급» : World → Entity → Prop
 opaque «방해/1» : World → Entity → Prop
@@ -79,10 +77,6 @@ opaque «장관» : World → Entity → Prop
 opaque «적용» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제14조적용» : World → Entity → Prop
-opaque «제15조적용» : World → Entity → Prop
-opaque «제41조제1호적용» : World → Entity → Prop
-opaque «제47조제6항제1호적용» : World → Entity → Prop
 opaque «제외» : World → Entity → Entity → Prop
 opaque «조업정지/1» : World → Entity → Prop
 opaque «준수사항/1» : World → Entity → Prop
@@ -112,6 +106,12 @@ opaque «허가조건/2» : World → Entity → Entity → Prop
 opaque «현장조사협조/1» : World → Entity → Prop
 opaque «확인목적» : World → Entity → Prop
 opaque «환경보호» : World → Entity → Prop
+
+opaque «□보고실적» : Quantity.Value → World → Entity → Prop
+opaque «□선임» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «허가후□경과» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -305,8 +305,6 @@ opaque «허가» : World → Entity → Entity → Prop
 
 opaque «변경허가» : World → Entity → Entity → Prop
 
-opaque «허가후5년경과» : World → Entity → Entity → Prop
-
 opaque «변경필요사유» : World → Entity → Entity → Prop
 def «변경필요사유».delegated : Delegated Unit :=
   { src := "L012414.A9.P1", instrument := "대통령령", what := "허가조건·허가배출기준 변경의 필요 인정 경우 (제9조제1항)" }
@@ -425,8 +423,6 @@ opaque «휴업기간» : World → Entity → Entity → Prop
 
 opaque «신고» : World → Entity → Entity → Prop
 
-opaque «기간2년이하» : World → Entity → Prop
-
 opaque «신고방법» : World → Entity → Prop
 def «신고방법».delegated : Delegated Unit :=
   { src := "L012414.A11_6", instrument := "기후에너지환경부령", what := "폐업·휴업 신고의 방법" }
@@ -479,8 +475,6 @@ opaque «현황» : World → Entity → Entity → Prop
 opaque «관리» : World → Entity → Prop
 
 opaque «통합허가대행업육성» : World → Entity → Prop
-
-opaque «제1항보고실적» : World → Entity → Prop
 
 opaque «통합허가기술자» : World → Entity → Prop
 
@@ -778,8 +772,6 @@ opaque «해임» : World → Entity → Entity → Prop
 opaque «퇴직» : World → Entity → Prop
 
 opaque «지체없이신고» : World → Entity → Entity → Entity → Prop
-
-opaque «30일이내선임» : World → Entity → Entity → Prop
 
 opaque «기간연장승인» : World → Entity → Entity → Entity → Prop
 
@@ -1439,7 +1431,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, i, e) => («기후에너지환경부장관» w x)
     --| 조건: 허가후5년경과 (x 의 허가 후 5년이 지났다 (5년마다 검토 주기)), 변경필요사유, 사업자 (x 는 사업자)
-    cond := fun w (x, i, e) => ((«허가후5년경과» w i x) ∧ («변경필요사유» w x i) ∧ («사업자» w i))
+    cond := fun w (x, i, e) => ((«허가후□경과» (.period { years := 5 }) w i x) ∧ («변경필요사유» w x i) ∧ («사업자» w i))
     --| 행위: 의견청취 (사건 e 에서 x 가 사업자의 의견을 들었다)
     act := fun w (x, i, e) => (∃ c : Entity, ((«변경» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («의견청취» w e i))) }
 
@@ -1477,7 +1469,7 @@ def A9.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, i, e) => («기후에너지환경부장관» w x)
     --| 조건: 허가후5년경과 (x 의 허가 후 5년이 지났다 (5년마다 검토 주기)), 변경허가 (사건 e 는 x 가 신청한 변경허가이다 (오염물질 증가 등 대통령령 사항으로 한정))
-    cond := fun w (x, i, e) => ((«허가후5년경과» w i x) ∧ («변경허가» w e i))
+    cond := fun w (x, i, e) => ((«허가후□경과» (.period { years := 5 }) w i x) ∧ («변경허가» w e i))
     --| 행위: 검토 (x 가 사건 e 에서 허가조건·허가배출기준을 검토한다)
     act := fun w (x, i, e) => (∃ c : Entity, ((«검토» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -1491,7 +1483,7 @@ def A9.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 배출수준유지, 검토주기 (x 는 허가조건·허가배출기준 검토 주기)
     cond := fun w (x, i, e) => ((«배출수준유지» w i x) ∧ («검토주기» w i))
     --| 행위: 연장 (사건 e 에서 x 가 검토 주기를 연장한다), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, e) => (∃ d : Entity, ((«연장» w e d) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ auto6 : Entity, ((«3년이내» w auto6) ∧ («기한» w d auto6))))) }
+    act := fun w (x, i, e) => (∃ d : Entity, ((«연장» w e d) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.bound .le (.period { years := 3 }))) ∧ («기한» w d auto6))))) }
 
 --| 환경오염시설의 통합관리에 관한 법률 · L012414.A10.P1 · 규범 N1 (declaration)
 --| 법률 적용상 특례의 선언이며 사건 e 를 다른 법률상 허가·승인으로 간주
@@ -1690,7 +1682,7 @@ def A11_6.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 휴업 (x 가 통합허가대행업 y 를 30일 이상 휴업한다), 휴업기간 (c 는 휴업 y 의 기간)
     cond := fun w (x, y, c) => ((«휴업» w x y) ∧ («휴업기간» w c y))
     --| 행위: 기간2년이하 (c 는 2년 이하의 기간이다)
-    act := fun w (x, y, c) => ¬ («기간2년이하» w c) }
+    act := fun w (x, y, c) => ¬ («기간□» (.bound .le (.period { years := 2 })) w c) }
 
 --| 환경오염시설의 통합관리에 관한 법률 · L012414.A11_7.P1 · 규범 N1 (power)
 --| 제1호·제2호·제3호·제7호 해당 시 등록취소 의무(단서). 6개월 이내 정지기간 명시 생략
@@ -1773,7 +1765,7 @@ def A11_9.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (y, r, u) => («기후에너지환경부장관» w y)
     --| 조건: 통합허가대행업 (x 는 통합허가서류등의 작성을 대행하는 영업을 하는 자로서 등록한 자), 현황 (c 는 개체 x 의 현황 정보), 제1항보고실적 (x 는 제11조의9제1항에 따라 보고된 대행 실적)
-    cond := fun w (y, r, u) => ((«통합허가대행업» w u) ∧ («현황» w u y) ∧ («제1항보고실적» w r))
+    cond := fun w (y, r, u) => ((«통합허가대행업» w u) ∧ («현황» w u y) ∧ («□보고실적» (.ref "L012414.A11_9.P1") w r))
     --| 행위: 관리 (e 는 관리 행위), 통합허가대행업육성 (목적 (체계적 육성) 을 나타내는 조건 술어)
     act := fun w (y, r, u) => ((«관리/2» w y u) ∧ («관리/2» w y r) ∧ («통합허가대행업육성» w y)) }
 
@@ -1885,7 +1877,7 @@ def A12.N4 : NormB (Entity × Entity) :=
     --| 조건: 시운전대상시설, 관계시설 (x 는 배출시설등 및 방지시설 중 가동 대상 시설)
     cond := fun w (z, y) => ((«시운전대상시설» w y) ∧ («관계시설» w y))
     --| 행위: -
-    act := fun w (z, y) => (∃ e : Entity, ((«적용» w e) ∧ Sym.«대상» w e y ∧ ¬ ((«제14조적용» w e) ∧ («제15조적용» w e) ∧ («제41조제1호적용» w e) ∧ («제47조제6항제1호적용» w e)))) }
+    act := fun w (z, y) => (∃ e : Entity, ((«적용» w e) ∧ Sym.«대상» w e y ∧ ¬ ((«□적용» (.ref "L012414.A14") w e) ∧ («□적용» (.ref "L012414.A15") w e) ∧ («□적용» (.ref "L012414.A41.I1") w e) ∧ («□적용» (.ref "L012414.A47.P6.I1") w e)))) }
 
 --| 환경오염시설의 통합관리에 관한 법률 · L012414.A12.P4 · 규범 N5 (permission)
 def A12.N5 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2214,7 +2206,7 @@ def A21_2.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통합환경관리인 (x 는 통합환경관리인), 해임 (사건 e 에서 사업자 x 가 통합환경관리인 y 를 해임한다), 퇴직 (x 는 통합환경관리인으로서 퇴직하였다)
     cond := fun w (x, y, a) => ((«통합환경관리인» w y) ∧ ((«해임/3» w a x y) ∨ («퇴직» w y)))
     --| 행위: 지체없이신고 (사건 e 로 사업자 x 가 장관 y 에게 신고한다 (지체 없이)), 30일이내선임 (사건 a 로부터 30일 이내에 선임 e 가 이루어진다), 선임 (사건 e 에서 사업자 x 가 자 y 를 통합환경관리인으로 선임한다), 통합환경관리인 (x 는 통합환경관리인)
-    act := fun w (x, y, a) => (∃ e z : Entity, ((∃ auto19 : Entity, ((«장관» w auto19) ∧ («지체없이신고» w e x auto19))) ∧ («30일이내선임» w a e) ∧ («선임» w e x z) ∧ («통합환경관리인» w z)))
+    act := fun w (x, y, a) => (∃ e z : Entity, ((∃ auto19 : Entity, ((«장관» w auto19) ∧ («지체없이신고» w e x auto19))) ∧ («□선임» (.bound .le (.period { days := 30 })) w a e) ∧ («선임» w e x z) ∧ («통합환경관리인» w z)))
     --| 면제: 기간연장승인 (장관 x 가 기간 y 의 연장을 승인한다 (사건 e)), 기간 (x 는 기간 (시점에서 시점까지))
     exempt := fun w (x, y, a) => (∃ e : Entity, (∃ auto20 : Entity, ((«장관» w auto20) ∧ (∃ auto21 : Entity, ((«기간» w auto21) ∧ («기간연장승인» w e auto20 auto21)))))) }
 
@@ -2358,7 +2350,7 @@ def A21_5.N4 : NormB (Entity) :=
     --| 조건: 교육업무위탁 (x 는 제1항에 따른 통합환경관리인 교육에 관한 업무 위탁)
     cond := fun w x => («교육업무위탁» w x)
     --| 행위: 실효성점검 (x 는 통합환경관리인 교육의 실효성을 확보하기 위한 평가 및 점검), 정기적 (매년 1회 이상 정기적으로)
-    act := fun w x => (∃ e : Entity, ((«실시» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto25 : Entity, ((«실효성점검» w auto25) ∧ Sym.«대상» w e auto25)) ∧ (∃ auto26 : Entity, ((«매년1회이상» w auto26) ∧ (Sym.evaluative2 "매년 1회 이상 정기적으로" "L012414.A21_5" w e auto26))))) }
+    act := fun w x => (∃ e : Entity, ((«실시» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto25 : Entity, ((«실효성점검» w auto25) ∧ Sym.«대상» w e auto25)) ∧ (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.bound .ge (.freq 1 { years := 1 }))) ∧ (Sym.evaluative2 "매년 1회 이상 정기적으로" "L012414.A21_5" w e auto26))))) }
 
 --| 환경오염시설의 통합관리에 관한 법률 · L012414.A21_5.P5 · 규범 N5 (declaration)
 --| 규칙판정 delegation: 기후에너지환경부령 위임으로 처리해야 할 수 있음
@@ -2871,7 +2863,8 @@ def A39.I1 : SanctionB :=
     --| 부과 요건: 배출시설등 (x 는 오염물질등을 배출하는 시설물·기계·기구 등 (가~카목)), 가동 (x 가 개체 i 를 가동함), 가동개시신고 (e 는 배출시설등·방지시설 가동개시 신고 사건)
     trigger := fun w x => (∃ i : Entity, ((«배출시설등» w i) ∧ («가동» w x i) ∧ ¬ (∃ e : Entity, ((«가동개시신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 환경오염시설의 통합관리에 관한 법률 · L012414.A39.I2 · 징역 (필수, 법원)
 def A39.I2 : SanctionB :=
@@ -2881,7 +2874,8 @@ def A39.I2 : SanctionB :=
     --| 부과 요건: 배출시설등 (x 는 오염물질등을 배출하는 시설물·기계·기구 등 (가~카목)), 부착 (x 가 개체 i(측정기기)를 부착함), 측정기기
     trigger := fun w x => (∃ i : Entity, ((«배출시설등» w i) ∧ ¬ («부착» w x i) ∧ («측정기기» w i)))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 환경오염시설의 통합관리에 관한 법률 · L012414.A39.I3 · 징역 (필수, 법원)
 def A39.I3 : SanctionB :=
@@ -2891,7 +2885,8 @@ def A39.I3 : SanctionB :=
     --| 부과 요건: 측정기기, 고의측정방해 (x 가 측정기기 i 를 고의로 작동하지 않게 하거나 정상 측정을 방해함), 고의훼손 (x 가 측정기기 i 를 고의로 훼손함), 측정결과조작 (x 가 측정기기 i 를 조작하여 측정 결과를 빠뜨리거나 거짓으로 작성함)
     trigger := fun w x => (∃ i : Entity, ((«측정기기» w i) ∧ ((«고의측정방해» w x i) ∨ («고의훼손» w x i) ∨ («측정결과조작» w x i))))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 환경오염시설의 통합관리에 관한 법률 · L012414.A39.I4 · 징역 (필수, 법원)
 def A39.I4 : SanctionB :=
@@ -2901,7 +2896,8 @@ def A39.I4 : SanctionB :=
     --| 부과 요건: 무단배출경로설치 (x 가 방지시설을 거치지 않고 대기오염물질을 배출할 수 있는 설비를 설치함), 폐수무단배출 (x 가 폐수배출시설 관련 수질오염물질을 방지시설 우회하여 배출하거나 우회 시설을 설치함)
     trigger := fun w x => (∃ i : Entity, ((«무단배출경로설치» w x i) ∨ («폐수무단배출» w x i)))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 환경오염시설의 통합관리에 관한 법률 · L012414.A40 · 형벌 (필수, 법원)
 def A40 : SanctionB :=
@@ -2921,7 +2917,8 @@ def A43.I1 : SanctionB :=
     --| 부과 요건: 조치명령이행불이행 (x 는 제20조제3항에 따른 조치명령을 이행하지 아니한 자)
     trigger := fun w x => («조치명령이행불이행» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 환경오염시설의 통합관리에 관한 법률 · L012414.A43.I2 · 벌금 (필수, 법원)
 def A43.I2 : SanctionB :=
@@ -2931,7 +2928,8 @@ def A43.I2 : SanctionB :=
     --| 부과 요건: 출입검사방해 (x 는 제30조제1항에 따른 관계 공무원의 출입ㆍ검사를 거부ㆍ방해 또는 기피한 자)
     trigger := fun w x => («출입검사방해» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 환경오염시설의 통합관리에 관한 법률 · L012414 · 간주 «공무원»
 def A36 : Deeming :=

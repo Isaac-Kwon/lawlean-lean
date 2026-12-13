@@ -35,6 +35,8 @@ opaque «처분» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협정» : World → Entity → Prop
 
+opaque «회계연도종료□전» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -746,7 +748,7 @@ def A14.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 도입계획의결 (x 는 공공차관 도입 계획에 대해 국회의 의결을 받은 것), 집행실적 (x 는 공공차관 도입 계획의 집행실적에 관한 사항)
     cond := fun w (x, c, a, e) => ((«도입계획의결» w c) ∧ («집행실적» w c))
     --| 행위: 국회 (x 는 국회), 보고 (행위 e 로 개체 c 를 국회에 보고한다), 회계연도종료90일전 (회계연도 종료 90일 전까지)
-    act := fun w (x, c, a, e) => (∃ b : Entity, ((«국회» w b) ∧ («보고» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«내용» w e c ∧ (Sym.timely "회계연도 종료 90일 전까지" "L000665.A14" w a e))) }
+    act := fun w (x, c, a, e) => (∃ b : Entity, ((«국회» w b) ∧ («보고» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«내용» w e c ∧ («회계연도종료□전» (.period { days := 90 }) w a e))) }
 
 --| 공공차관의 도입 및 관리에 관한 법률 · L000665.A15 · 규범 N1 (obligation)
 --| 제7조제2항의 승인 행위 e 를 가리키며, 협의 행위 v 는 승인보다 앞서야 함
@@ -962,7 +964,8 @@ def A23.I1 : SanctionB :=
     --| 부과 요건: 서류제출 (사건 e 로 x 가 서류를 제출함), 거짓서류제출 (x 가 신청·승인과 관련하여 거짓 서류를 제출함), 신청관련 (사건 e 가 제6조제1항 신청 또는 제7조제2항 승인과 관련됨)
     trigger := fun w x => (∃ e : Entity, ((«서류제출/1» w e) ∧ Sym.«행위자» w e x ∧ («거짓서류제출» w x) ∧ («신청관련» w e x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공공차관의 도입 및 관리에 관한 법률 · L000665.A23.I2 · 형벌 (필수, 법원)
 def A23.I2 : SanctionB :=
@@ -972,7 +975,8 @@ def A23.I2 : SanctionB :=
     --| 부과 요건: 보고제출 (사건 e 로 x 가 보고를 함), 거짓보고 (x 가 도입 보고를 거짓으로 함), 보고관련 (사건 e 가 제16조제1항 보고와 관련됨)
     trigger := fun w x => (∃ e : Entity, ((«보고제출/1» w e) ∧ Sym.«행위자» w e x ∧ («거짓보고» w x) ∧ («보고관련» w e x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공공차관의 도입 및 관리에 관한 법률 · L000665.A24.I1 · 형벌 (필수, 법원)
 def A24.I1 : SanctionB :=
@@ -982,7 +986,8 @@ def A24.I1 : SanctionB :=
     --| 부과 요건: 감사거부 (사건 e 에서 x 가 감사 또는 조사를 받지 아니하거나 이를 거부·방해·기피함)
     trigger := fun w x => (∃ e : Entity, («감사거부» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공공차관의 도입 및 관리에 관한 법률 · L000665.A24.I2 · 형벌 (필수, 법원)
 def A24.I2 : SanctionB :=
@@ -992,7 +997,8 @@ def A24.I2 : SanctionB :=
     --| 부과 요건: 조치명령 (사건 e 로 x 에게 제17조제3항에 따른 시정명령 또는 그 밖의 조치가 내려짐), 따르지않음 (사건 e 의 조치 또는 명령에 x 가 따르지 아니함)
     trigger := fun w x => (∃ e : Entity, ((«조치명령» w e x) ∧ («따르지않음» w e x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공공차관의 도입 및 관리에 관한 법률 · L000665.A25 · 벌금 (필수, 법원)
 def A25.P1 : SanctionB :=

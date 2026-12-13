@@ -189,8 +189,6 @@ opaque Gamsabogoseo : World → Entity → Prop
 
 opaque Jijeong : World → Entity → Entity → Prop
 
-opaque Je6jowiban : World → Entity → Prop
-
 opaque Beopryul : World → Entity → Prop
 
 opaque Haesan : World → Entity → Prop

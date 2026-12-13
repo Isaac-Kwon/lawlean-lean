@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009624
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «가공» : World → Entity → Entity → Prop
 opaque «국민건강보험공단» : World → Entity → Prop
 opaque «납부기한경과» : World → Entity → Prop
@@ -46,6 +45,8 @@ opaque «차등지원/1» : World → Entity → Prop
 opaque «통지/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «협조요청/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□육성» : Quantity.Value → World → Entity → Prop
 
 opaque «농어촌주민보건복지증진시책강화» : World → Entity → Prop
 
@@ -221,8 +222,6 @@ opaque «융자금리기간» : World → Entity → Entity → Prop
 opaque «차관» : World → Entity → Entity → Prop
 
 opaque «상환조건조정» : World → Entity → Entity → Prop
-
-opaque «제1항육성» : World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -529,7 +528,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => True
     --| 행위: 실시 (사건 e 는 개체 y 에 대한 실시), 실태조사 (x 는 농어촌의 보건복지 수준에 관한 실태조사)
-    act := fun w (x, i) => (∃ e : Entity, ((«실시» w e i) ∧ Sym.«행위자» w e x ∧ («실태조사» w i) ∧ (∃ auto1 : Entity, ((«5년» w auto1) ∧ («실시주기» w e auto1))))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«실시» w e i) ∧ Sym.«행위자» w e x ∧ («실태조사» w i) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 5 })) ∧ («실시주기» w e auto1))))) }
 
 --| 농어촌주민의 보건복지 증진을 위한 특별법 · L009624.A6.P2 · 규범 N2 (permission)
 def A6.N2 : NormB (Entity × Entity × Entity) :=
@@ -805,7 +804,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기관 (x 는 국가·지방자치단체 등의 기관)
     subject := fun w (x, y, c) => («기관» w x)
     --| 조건: 융자 (행위 e 가 개체 y 에게 융자함), 민간의료기관 (x 는 민간의료기관), 제1항육성 (x 가 제14조제1항에 따른 농어촌 민간의료기관 육성 행위를 함)
-    cond := fun w (x, y, c) => (∃ e : Entity, ((«융자/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («민간의료기관» w y) ∧ («제1항육성» w x)))
+    cond := fun w (x, y, c) => (∃ e : Entity, ((«융자/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («민간의료기관» w y) ∧ («□육성» (.ref "L009624.A14.P1") w x)))
     --| 행위: 융자조건적용 (행위 e 가 조건 c 를 적용함), 융자금리기간 (c 는 보건복지부장관이 정한 융자금리와 융자기간)
     act := fun w (x, y, c) => (∃ e : Entity, ((«융자조건적용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («융자금리기간/1» w c))) }
 

@@ -46,8 +46,6 @@ opaque «요구받음» : World → Entity → Entity → Prop
 opaque «용기대금포장비용/1» : World → Entity → Prop
 opaque «운반정지/1» : World → Entity → Prop
 opaque «장소/2» : World → Entity → Entity → Prop
-opaque «제24조제1항» : World → Entity → Prop
-opaque «제9조적용배제» : World → Entity → Prop
 opaque «제시» : World → Entity → Entity → Prop
 opaque «주둔하는지역경영자지정자» : World → Entity → Prop
 opaque «즉시징수» : World → Entity → Prop
@@ -61,6 +59,13 @@ opaque «필요인정» : World → Entity → Prop
 opaque «필요조치/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «환급» : World → Entity → Prop
+
+opaque «□경영자» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□적용배제» : Quantity.Value → World → Entity → Prop
+opaque «과세기간시작□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «승인□소지» : Quantity.Value → World → Entity → Entity → Prop
+opaque «승인□양도» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «기술개발선도물품» : World → Entity → Prop
 
@@ -323,10 +328,6 @@ opaque «용도변경» : World → Entity → Prop
 opaque «면세반입사유» : World → Entity → Prop
 def «면세반입사유».delegated : Delegated Unit :=
   { src := "L001570.A15.P3", instrument := "대통령령", what := "면세 물품 반입 후 징수 사유" }
-
-opaque «승인5년내양도» : World → Entity → Entity → Prop
-
-opaque «승인5년내소지» : World → Entity → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
 
@@ -644,8 +645,6 @@ opaque «사업장둘이상» : World → Entity → Prop
 
 opaque «사업자단위과세신청» : World → Entity → Entity → Prop
 
-opaque «과세기간시작20일전» : World → Entity → Entity → Prop
-
 opaque «양수» : World → Entity → Entity → Prop
 
 opaque «상속승계» : World → Entity → Entity → Prop
@@ -694,8 +693,6 @@ opaque «감사테이프» : World → Entity → Prop
 
 opaque «보관» : World → Entity → Entity → Prop
 
-opaque «제23조의3제1항경영자» : World → Entity → Prop
-
 opaque «이경우» : World → Entity → Prop
 
 opaque «과세물품판매자또는제조자» : World → Entity → Prop
@@ -735,10 +732,6 @@ opaque «사후관리면세물품» : World → Entity → Prop
 opaque «미납세반입» : World → Entity → Prop
 
 opaque «면세반입» : World → Entity → Prop
-
-opaque «제14조제1항사유» : World → Entity → Prop
-
-opaque «제18조제1항사유» : World → Entity → Prop
 
 opaque «적용» : World → Entity → Entity → Prop
 
@@ -824,12 +817,12 @@ opaque «개별소비세물품» : World → Entity → Prop
 
 opaque «부과징수사무» : World → Entity → Entity → Prop
 
---| 개별소비세법 · L001570.A1.P3 · 정의 «과세장소»
-def «과세장소» : World → Entity → Prop :=
-  fun w x => («장소» w x)
-
 --| 개별소비세법 · L001570.A1.P5 · 정의 «과세영업장소»
 def «과세영업장소» : World → Entity → Prop :=
+  fun w x => («장소» w x)
+
+--| 개별소비세법 · L001570.A1.P3 · 정의 «과세장소»
+def «과세장소» : World → Entity → Prop :=
   fun w x => («장소» w x)
 
 --| 개별소비세법 · L001570.A10_3 · 정의 «제조장등취급»
@@ -1154,7 +1147,7 @@ def A12.N1 : NormB (Entity × Entity) :=
     --| 조건: 포탈우려 (x 는 개별소비세를 포탈할 우려가 있다고 인정되는 납세의무자 상태), 휴업폐업 (x 는 사업 부진이나 그 밖의 사유로 휴업 또는 폐업 상태인 납세의무자), 과세표준세액 (x 는 과세표준과 세액)
     cond := fun w (x, i) => (((OT.evaluative "포탈할 우려가 있다고 인정되거나" "L001570.A12" w x) ∨ (OT.evaluative "사업 부진이나 그 밖의 사유로 휴업 또는 폐업 상태인 경우" "L001570.A12" w x)) ∧ («과세표준세액» w i))
     --| 행위: 결정 (x 는 결정), 수시결정 (c 는 사건 e 로 과세표준과 세액을 수시로 결정한 것)
-    act := fun w (x, i) => (∃ e c : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («수시결정» w c e) ∧ («제9조적용배제» w e))) }
+    act := fun w (x, i) => (∃ e c : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («수시결정» w c e) ∧ («□적용배제» (.ref "L001570.A9") w e))) }
 
 --| 개별소비세법 · L001570.A14.P1 · 규범 N1 (constitutive)
 --| 제1항 각 호 중 하나에 해당하는 물품에 대해 대통령령 정하는 바에 따라 징수하지 않는다는 규정. 제1호~제5호 및 제6호 연결
@@ -1250,11 +1243,11 @@ def A15.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, a) => True
     --| 조건: 면세 (사건 e 로 개별소비세 c 를 면제), 승인5년내양도 (x 가 면제 승인 후 5년 내 y 를 타인에게 양도했다)
-    cond := fun w (x, y, a) => ((«면세/1» w y) ∧ («승인5년내양도» w a y))
+    cond := fun w (x, y, a) => ((«면세/1» w y) ∧ («승인□양도» (.bound .le (.period { years := 5 })) w a y))
     --| 행위: 징수 (사건 e 로 개별소비세를 징수)
     act := fun w (x, y, a) => (∃ e : Entity, ((«징수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 대체 이행: 승인5년내소지 (x 가 면제 승인 후 5년 내 y 를 소지하고 있다)
-    alt := fun w (x, y, a) => («승인5년내소지» w a y) }
+    alt := fun w (x, y, a) => («승인□소지» (.bound .le (.period { years := 5 })) w a y) }
 
 --| 개별소비세법 · L001570.A16.P1 · 규범 N1 (declaration)
 --| 면제 대상 물품 중 공용품·자가용품·석유류의 세부 요건은 P1.I1-I3 에 따름
@@ -1673,7 +1666,7 @@ def A21.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업자단위과세신청 (x 가 사업자단위과세사업자로 적용받으려고 기간 f 이전에 신고함)
     cond := fun w (x, f, a) => («사업자단위과세신청/3» w a x f)
     --| 행위: 신고의무 (x 가 사건 e 를 관할 세무서장에게 신고하는 행위), 과세기간시작20일전 (신고 a 가 과세기간 f 시작 20일 전까지 이루어짐)
-    act := fun w (x, f, a) => (∃ e : Entity, ((«신고의무» w e x) ∧ («과세기간시작20일전» w e f))) }
+    act := fun w (x, f, a) => (∃ e : Entity, ((«신고의무» w e x) ∧ («과세기간시작□전» (.period { days := 20 }) w e f))) }
 
 --| 개별소비세법 · L001570.A21.P4 · 규범 N5 (obligation)
 def A21.N5 : NormB (Entity × Entity × Entity) :=
@@ -1760,7 +1753,7 @@ def A23.N3 : NormB (Entity × Entity) :=
   { src := "L001570.A23.P3"
     kind := .obligation
     --| 주체: 제23조의3제1항경영자 (x 는 제23조의3제1항에 따른 경영자)
-    subject := fun w (x, t) => («제23조의3제1항경영자» w x)
+    subject := fun w (x, t) => («□경영자» (.ref "L001570.A23_3.P1") w x)
     --| 조건: 감사테이프 (x 는 감사(監査) 테이프)
     cond := fun w (x, t) => («감사테이프» w t)
     --| 행위: 보관 (x 가 감사테이프 t 를 보관하다)
@@ -1797,9 +1790,9 @@ def A24.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => (∃ b : Entity, («승계인» w b))
     --| 조건: 반입 (사건 e 로 물품 i 를 판매장에 반입), 미납세반입 (사건 e 는 미납세로 물품을 반입한 것이다), 면세반입 (사건 e 는 면세로 물품을 반입한 것이다), 제14조제1항사유 (사건 e 가 제14조제1항에 따른 경우이다), 제18조제1항사유 (사건 e 가 제18조제1항에 따른 경우이다)
-    cond := fun w (x, e) => ((«반입» w e x) ∧ ((«미납세반입» w e) ∨ («면세반입» w e)) ∧ ((«제14조제1항사유» w e) ∨ («제18조제1항사유» w e)))
+    cond := fun w (x, e) => ((«반입» w e x) ∧ ((«미납세반입» w e) ∨ («면세반입» w e)) ∧ ((«□사유» (.ref "L001570.A14.P1") w e) ∨ («□사유» (.ref "L001570.A18.P1") w e)))
     --| 행위: 적용 (규정 r 을 사건 e 의 상황에 적용한다)
-    act := fun w (x, e) => (∃ auto17 : Entity, ((«제24조제1항» w auto17) ∧ («적용» w auto17 e))) }
+    act := fun w (x, e) => (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.ref "L001570.A24.P1")) ∧ («적용» w auto17 e))) }
 
 --| 개별소비세법 · L001570.A25.P1 · 규범 N1 (power)
 --| 명령의 구체적 내용은 대통령령 위임

@@ -1,0 +1,69 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 2,
+  "typed_generic": 2,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "체육시설법5to7시설",
+   "owner": "def:공공체육시설",
+   "reason": "digits not understood: '5to7'",
+   "src": "L002010.A2.I6",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "대통령령정함2",
+   "owner": "def:통합지원시설",
+   "src": "L002010.A2.I9",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "대통령령정함3",
+   "owner": "def:주민공동이용시설",
+   "src": "L002010.A2.I10",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항대부기간",
+   "owner": "A9.N3",
+   "src": "L002010.A9.P2",
+   "status": "typed",
+   "stem": "□대부기간",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002010.A9.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항기간",
+   "owner": "A9.N4",
+   "src": "L002010.A9.P2",
+   "status": "typed",
+   "stem": "□기간",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002010.A9.P1"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "counts": {
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "지정제8조",
+   "owner": "A18_2.N1",
+   "src": "L001989.A18_2.P1",
+   "status": "typed",
+   "stem": "지정□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001989.A8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항조사",
+   "owner": "A22.N3",
+   "src": "L001989.A22.P2",
+   "status": "typed",
+   "stem": "□조사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001989.A22.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제23조해당",
+   "owner": "A24.P1",
+   "src": "L001989.A24",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001989.A23"
+    }
+   ]
+  }
+ ]
+}

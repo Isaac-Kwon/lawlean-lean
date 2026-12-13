@@ -30,6 +30,8 @@ opaque «조회/1» : World → Entity → Prop
 opaque «종사» : World → Entity → Entity → Prop
 opaque «흠보정명령/1» : World → Entity → Prop
 
+opaque «□결정» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «제한당함» : World → Entity → Entity → Prop
@@ -294,8 +296,6 @@ opaque «집행» : World → Entity → Prop
 
 opaque «운영자» : World → Entity → Prop
 
-opaque «제13조결정» : World → Entity → Prop
-
 opaque «불복» : World → Entity → Entity → Prop
 
 opaque «즉시항고제기» : World → Entity → Entity → Prop
@@ -327,8 +327,6 @@ opaque «답변서작성거짓» : World → Entity → Prop
 opaque «답변서제출거부» : World → Entity → Prop
 
 opaque «구제청구방해» : World → Entity → Entity → Prop
-
-opaque «제3조의2제2항위반» : World → Entity → Prop
 
 --| 인신보호법 · L010591.A2.P1 · 정의 «피수용자»
 def «피수용자» : World → Entity → Prop :=
@@ -701,7 +699,7 @@ def A15.N1 : NormB (Entity × Entity) :=
   { src := "L010591.A15"
     kind := .permission
     --| 주체: 구제청구자 (x 는 피수용자 y 에 대한 구제청구자 (피수용자, 법정대리인, 후견인, 배우자, 직계혈족, 형제자매, 동거인, 고용주, 수용시설 종사자)), 수용자 (x 는 수용시설의 장 또는 운영자), 제13조결정 (x 는 제13조의 결정)
-    subject := fun w (x, d) => (((«구제청구자/1» w x) ∨ («수용자» w x)) ∧ («제13조결정» w d))
+    subject := fun w (x, d) => (((«구제청구자/1» w x) ∨ («수용자» w x)) ∧ («□결정» (.ref "L010591.A13") w d))
     --| 조건: 불복 (x 가 결정 e 에 대하여 불복함 (인자: 주체, 결정)), 기한내 (불복이 결정 d 의 고지 후 7일 이내에 이루어짐)
     cond := fun w (x, d) => ((«불복» w x d) ∧ (Sym.evaluative2 "7일 이내" "L010591.A15" w x d))
     --| 행위: 즉시항고제기 (x 가 결정 d 에 대하여 즉시항고를 제기함)

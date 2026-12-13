@@ -22,6 +22,8 @@ opaque «우대/1» : World → Entity → Prop
 opaque «이법» : World → Entity → Prop
 opaque «적용/1» : World → Entity → Prop
 
+opaque «□시행자» : Quantity.Value → World → Entity → Prop
+
 opaque «목적선언» : World → Entity → Prop
 
 opaque «이바지» : World → Entity → Entity → Prop
@@ -131,8 +133,6 @@ opaque «국가철도공단» : World → Entity → Prop
 opaque «민간투자철도건설» : World → Entity → Entity → Prop
 
 opaque «공공기관» : World → Entity → Prop
-
-opaque «제1항시행자» : World → Entity → Prop
 
 opaque «사업위임» : World → Entity → Entity → Entity → Prop
 
@@ -639,7 +639,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 달빛철도건설사업 (x 는 달빛철도 건설사업), 효율적시행필요인정 (효율적으로 시행하기 위하여 필요하다고 인정하면), 대통령령위임사항
     cond := fun w (x, i, y) => ((«달빛철도건설사업» w i) ∧ (Sym.evaluative2 "효율적으로 시행하기 위하여 필요하다고 인정하면" "L014621.A9.P2" w x i) ∧ («대통령령위임사항» w x i))
     --| 행위: 사업위임 (사건 e 에서 장관 x 가 사업 i 의 전부 또는 일부를 기관 y 에게 시행하게 함), 공공기관 (x 는 공공기관의 운영에 관한 법률 제4조의 공공기관), 제1항시행자 (x 는 제9조제1항에 규정된 시행자)
-    act := fun w (x, i, y) => (∃ e : Entity, ((«사업위임/4» w e x i y) ∧ («공공기관» w y) ∧ ¬ («제1항시행자» w y))) }
+    act := fun w (x, i, y) => (∃ e : Entity, ((«사업위임/4» w e x i y) ∧ («공공기관» w y) ∧ ¬ («□시행자» (.ref "L014621.A9.P1") w y))) }
 
 --| 달빛철도 건설을 위한 특별법 · L014621.A10.P1 · 규범 N1 (obligation)
 --| 작성 후 국토교통부장관 승인을 받아야 함: 승인 의무는 N1 에 결합된 별도 의무로 아래 note 참조. 승인 자체는 act 에서 분리하지 않음
@@ -831,7 +831,8 @@ def A19 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A16.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 달빛철도 건설을 위한 특별법 · L014621 · 간주 «철도건설계획»
 def A8.P4 : Deeming :=

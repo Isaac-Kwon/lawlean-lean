@@ -8,9 +8,6 @@ namespace Lawlean.Sym.L009276
 open Lawlean Lawlean.Sym
 
 opaque «10이상15이하» : World → Entity → Prop
-opaque «3개월» : World → Entity → Prop
-opaque «6개월이내» : World → Entity → Prop
-opaque «7일내소제기» : World → Entity → Prop
 opaque «가압류» : World → Entity → Prop
 opaque «감액전금액도달/1» : World → Entity → Prop
 opaque «거부» : World → Entity → Prop
@@ -20,7 +17,6 @@ opaque «관리비내역제공/1» : World → Entity → Prop
 opaque «관리비제공요청/1» : World → Entity → Prop
 opaque «권리금분쟁» : World → Entity → Prop
 opaque «그이후임차» : World → Entity → Entity → Prop
-opaque «기간1년/1» : World → Entity → Prop
 opaque «기간경과» : World → Entity → Entity → Prop
 opaque «기간분쟁» : World → Entity → Prop
 opaque «기재항목/1» : World → Entity → Prop
@@ -103,6 +99,12 @@ opaque «협의/1» : World → Entity → Prop
 opaque «확정일자부여/1» : World → Entity → Prop
 opaque «확정일자일/1» : World → Entity → Prop
 opaque «후임차인» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□소제기» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «전체임대차기간□» : Quantity.Value → World → Entity → Prop
+opaque «총□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -366,8 +368,6 @@ opaque «존속» : World → Entity → Entity → Prop
 
 opaque «유효주장가능» : World → Entity → Entity → Prop
 
-opaque «기간1년» : World → Entity → Entity → Prop
-
 opaque «조건» : World → Entity → Entity → Prop
 
 opaque «과실» : World → Entity → Entity → Prop
@@ -395,8 +395,6 @@ opaque «철거재건축점유회복» : World → Entity → Entity → Prop
 opaque «의무현저위반» : World → Entity → Entity → Prop
 
 opaque «갱신요구권행사» : World → Entity → Entity → Prop
-
-opaque «전체임대차기간10년이내» : World → Entity → Prop
 
 opaque «동일조건재계약» : World → Entity → Entity → Prop
 
@@ -466,8 +464,6 @@ opaque «정보제공» : World → Entity → Entity → Entity → Prop
 
 opaque «임대차목적물» : World → Entity → Prop
 
-opaque «제10조제1항사유» : World → Entity → Prop
-
 opaque «공유» : World → Entity → Prop
 
 opaque «적용제외» : World → Entity → Entity → Prop
@@ -508,11 +504,7 @@ opaque «차임연체액» : World → Entity → Prop
 
 opaque «차임연체액으로보다» : World → Entity → Entity → Prop
 
-opaque «제10조1항1호적용» : World → Entity → Prop
-
 opaque «제10조의4_1항적용» : World → Entity → Prop
-
-opaque «제10조의8적용» : World → Entity → Prop
 
 opaque «영향받다» : World → Entity → Entity → Prop
 
@@ -718,7 +710,7 @@ def «대항요건구비» : World → Entity → Entity → Prop :=
 
 --| 상가건물 임대차보호법 · L009276.A10.P4 · 정의 «임대차존속1년»
 def «임대차존속1년» : World → Entity → Prop :=
-  fun w x => (∃ b : Entity, ((«임대차» w b) ∧ («기간1년/1» w b)))
+  fun w x => (∃ b : Entity, ((«임대차» w b) ∧ («기간□» (.period { years := 1 }) w b)))
 
 --| 상가건물 임대차보호법 · L009276.A10_3.P1 · 정의 «권리금»
 def «권리금» : World → Entity → Prop :=
@@ -930,7 +922,7 @@ def A5.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, k, s) => («체납처분청» w x)
     --| 조건: 이의신청 (x 가 기관 y 에 이의를 신청한다)
-    cond := fun w (x, i, k, s) => ((«이의신청» w s k) ∧ («이의신청받음» w x s) ∧ («7일내소제기» w s))
+    cond := fun w (x, i, k, s) => ((«이의신청» w s k) ∧ («이의신청받음» w x s) ∧ («□소제기» (.bound .le (.period { days := 7 })) w s))
     --| 행위: 변제유보 (x 가 y 에 대한 보증금 변제를 유보함), 배분 (x 가 금액 y 를 배분한다)
     act := fun w (x, i, k, s) => ((«변제유보» w x i) ∧ («배분» w x i)) }
 
@@ -1185,7 +1177,7 @@ def A10.N2 : NormB (Entity × Entity) :=
     --| 주체: 임차인 (x 는 임대차 y 의 임차인)
     subject := fun w (x, y) => («임차인/1» w x)
     --| 조건: 갱신요구권행사 (임차인 x 의 계약갱신요구권을 임대차 기간 y 범위에서 행사함), 전체임대차기간10년이내 (최초 임대차기간 포함 전체 임대차기간이 10년을 초과하지 않음 (임대차 x))
-    cond := fun w (x, y) => ((«갱신요구권행사» w x y) ∧ («전체임대차기간10년이내» w y))
+    cond := fun w (x, y) => ((«갱신요구권행사» w x y) ∧ («전체임대차기간□» (.bound .le (.period { years := 10 })) w y))
     --| 행위: -
     act := fun w (x, y) => («행사» w x y) }
 
@@ -1260,7 +1252,7 @@ def A10_4.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 방해 (x 가 사건 e 로 임차인의 권리금 회수를 방해함)
     act := fun w (x, y, e) => (∀ e : Entity, (((«방해/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) → ¬ True))
     --| 면제: 제10조제1항사유 (x 는 제10조제1항 각 호의 사유 중 하나에 해당하는 사유)
-    exempt := fun w (x, y, e) => (∃ u : Entity, («제10조제1항사유» w u)) }
+    exempt := fun w (x, y, e) => (∃ u : Entity, («□사유» (.ref "L009276.A10.P1") w u)) }
 
 --| 상가건물 임대차보호법 · L009276.A10_4.P3 · 규범 N3 (declaration)
 def A10_4.N3 : NormB (Entity × Entity) :=
@@ -1364,7 +1356,7 @@ def A10_9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 임차인 (x 는 임대차 y 의 임차인)
     subject := fun w (x, c, t) => («임차인/1» w x)
     --| 조건: 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, c, t) => ((«임차» w x) ∧ («연체차임» w c x) ∧ («기간» w t) ∧ (∃ auto12 : Entity, ((«일부개정법률시행» w auto12) ∧ («시점/2» w t auto12))) ∧ («6개월이내» w t))
+    cond := fun w (x, c, t) => ((«임차» w x) ∧ («연체차임» w c x) ∧ («기간» w t) ∧ (∃ auto12 : Entity, ((«일부개정법률시행» w auto12) ∧ («시점/2» w t auto12))) ∧ (Quantity.denotes w t (.bound .le (.period { months := 6 }))))
     --| 행위: 차임연체액으로보다 (x 가 차임액 c 를 차임연체액으로 보는 것 (간주 대상))
     act := fun w (x, c, t) => ((«차임연체액으로보다» w x c) → False) }
 
@@ -1432,7 +1424,7 @@ def A11_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 임차인 (x 는 임대차 y 의 임차인)
     subject := fun w (x, a, e) => (∃ y : Entity, («임차인» w x y))
     --| 조건: 집합제한조치 (x 는 감염병 예방법 제49조제1항제2호에 따른 집합 제한 또는 금지 조치(제2호의2 운영시간 제한 포함)), 총3개월이상 (사건 a 의 조치 기간이 누적 3개월 이상임), 중대한경제사정변동 (조치 a 로 인해 임차인 x 에게 생긴 경제사정의 중대한 변동), 폐업 (x 가 폐업함)
-    cond := fun w (x, a, e) => ((«집합제한조치» w a) ∧ Sym.«행위자» w a x ∧ (Sym.evaluative2 "총 3개월 이상" "L009276.A11_2.P1" w a x) ∧ (Sym.evaluative2 "경제사정의 중대한 변동" "L009276.A11_2.P1" w a x) ∧ («폐업» w x))
+    cond := fun w (x, a, e) => ((«집합제한조치» w a) ∧ Sym.«행위자» w a x ∧ («총□» (.bound .ge (.period { months := 3 })) w a x) ∧ (Sym.evaluative2 "경제사정의 중대한 변동" "L009276.A11_2.P1" w a x) ∧ («폐업» w x))
     --| 행위: 해지 (x 는 계속적 계약의 해지)
     act := fun w (x, a, e) => (∃ e : Entity, ((«해지» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto13 : Entity, ((«임대차계약» w auto13) ∧ Sym.«대상» w e auto13)))) }
 
@@ -1446,7 +1438,7 @@ def A11_2.N2 : NormB (Entity × Entity) :=
     --| 조건: 통고 (사건 e 로 임대인 y 가 해지의 통고를 받음), 통고일 (통고 e 가 이루어진 날 d)
     cond := fun w (e, d) => (∃ y : Entity, ((«통고» w e y) ∧ («통고일» w e d)))
     --| 행위: 효력발생 (사건 e 가 효력을 발생함 (통고일로부터 3개월 경과 후))
-    act := fun w (e, d) => (∀ e2 : Entity, (((«효력발생» w e2) ∧ Sym.«대상» w e2 e) → (∃ auto14 : Entity, ((«3개월» w auto14) ∧ («기간경과» w d auto14))))) }
+    act := fun w (e, d) => (∀ e2 : Entity, (((«효력발생» w e2) ∧ Sym.«대상» w e2 e) → (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { months := 3 })) ∧ («기간경과» w d auto14))))) }
 
 --| 상가건물 임대차보호법 · L009276.A12 · 규범 N1 (prohibition)
 --| 수범자 임대인은 원문에 없음; 전환 주체를 x 로 둔 결속. 낮은 산정률 r 은 각 호 비율 중 min 으로 처리

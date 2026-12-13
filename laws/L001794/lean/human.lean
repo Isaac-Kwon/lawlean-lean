@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001794
 open Lawlean Lawlean.Sym
 
-opaque «3개월이상» : World → Entity → Prop
 opaque «가족묘지» : World → Entity → Prop
 opaque «개장예고/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «개장예정» : World → Entity → Entity → Prop
@@ -27,7 +26,6 @@ opaque «교육과정마침/1» : World → Entity → Prop
 opaque «국가설치운영» : World → Entity → Prop
 opaque «금지행위» : World → Entity → Prop
 opaque «금품강요위반/1» : World → Entity → Prop
-opaque «기간최소3개월» : World → Entity → Prop
 opaque «기능» : World → Entity → Prop
 opaque «기술» : World → Entity → Prop
 opaque «기한내납부» : World → Entity → Prop
@@ -97,11 +95,8 @@ opaque «전문지식» : World → Entity → Prop
 opaque «전자처리» : World → Entity → Prop
 opaque «정보시스템» : World → Entity → Prop
 opaque «정산/1» : World → Entity → Prop
-opaque «제1항분묘» : World → Entity → Prop
-opaque «제2항» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «종중묘지» : World → Entity → Prop
-opaque «주기5년» : World → Entity → Prop
 opaque «주장» : World → Entity → Entity → Prop
 opaque «차용/1» : World → Entity → Prop
 opaque «처리» : World → Entity → Entity → Prop
@@ -118,6 +113,14 @@ opaque «협의» : World → Entity → Entity → Prop
 opaque «화장/1» : World → Entity → Prop
 opaque «화장봉안상황» : World → Entity → Prop
 opaque «확정» : World → Entity → Prop
+
+opaque «□분묘» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간최소□» : Quantity.Value → World → Entity → Prop
+opaque «사망후□매장화장» : Quantity.Value → World → Entity → Prop
+opaque «연장□» : Quantity.Value → World → Entity → Prop
+opaque «임신□전사망태아» : Quantity.Value → World → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
 
 opaque «장사방법정함» : World → Entity → Prop
 
@@ -264,8 +267,6 @@ opaque «법률» : World → Entity → Prop
 opaque «사망또는사산» : World → Entity → Entity → Prop
 
 opaque «다른법률특칙» : World → Entity → Prop
-
-opaque «임신7개월전사망태아» : World → Entity → Prop
 
 opaque «대통령령시신» : World → Entity → Prop
 def «대통령령시신».delegated : Delegated Unit :=
@@ -535,10 +536,6 @@ opaque «조례정함» : World → Entity → Prop
 def «조례정함».delegated : Delegated Unit :=
   { src := "L001794.A19.P4", instrument := "조례", what := "연장 기간 단축의 방법 및 기간" }
 
-opaque «연장1회» : World → Entity → Prop
-
-opaque «기간30년» : World → Entity → Prop
-
 opaque «합장된날» : World → Entity → Prop
 
 opaque «고의» : World → Entity → Entity → Prop
@@ -729,15 +726,11 @@ opaque «보건복지부령방식» : World → Entity → Prop
 def «보건복지부령방식».delegated : Delegated Unit :=
   { src := "L001794.A28.P2", instrument := "보건복지부령", what := "공고의 방법" }
 
-opaque «준용_제12조5항» : World → Prop
-
 opaque «장례식장설치운영가능» : World → Entity → Prop
 
 opaque «이용대상시설안전기준위임» : World → Prop
 def «이용대상시설안전기준위임».delegated : Delegated Unit :=
   { src := "L001794.A28_2.P1", instrument := "대통령령", what := "장례식장의 이용 대상과 시설·설비 및 안전기준" }
-
-opaque «제29조준용» : World → Prop
 
 opaque «무시험검정» : World → Entity → Entity → Prop
 
@@ -941,10 +934,6 @@ opaque «과세정보제공요청» : World → Entity → Entity → Entity →
 
 opaque «과세정보요청사항» : World → Entity → Entity → Prop
 
-opaque «제31조처분» : World → Entity → Prop
-
-opaque «제32조처분» : World → Entity → Prop
-
 opaque «공설묘지» : World → Entity → Prop
 
 opaque «공설화장시설» : World → Entity → Prop
@@ -994,8 +983,6 @@ opaque «금지구역설치» : World → Entity → Entity → Prop
 opaque «장례식장신고위반» : World → Entity → Prop
 
 opaque «명령불이행» : World → Entity → Entity → Prop
-
-opaque «사망후24시간내매장화장» : World → Entity → Prop
 
 opaque «묘지외매장화장» : World → Entity → Prop
 
@@ -1188,7 +1175,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 묘지수급계획 (x 는 묘지·화장시설·봉안시설·자연장지의 수급에 관한 종합계획)
-    act := fun w (x, c) => (∃ e : Entity, ((«수립» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («묘지수급계획» w c) ∧ («주기5년» w e))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«수립» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («묘지수급계획» w c) ∧ («주기□» (.period { years := 5 }) w e))) }
 
 --| 장사 등에 관한 법률 · L001794.A5.P2 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity) :=
@@ -1244,9 +1231,9 @@ def A6.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 시신 (x 는 시신 (임신 4개월 이후 사망한 태아 포함)), 사망또는사산 (사건 a 로 개체 i 가 사망 또는 사산함)
     cond := fun w (x, i, a, e) => ((«시신» w i) ∧ («사망또는사산» w a i) ∧ Sym.«행위자» w a x)
     --| 행위: 매장, 화장, 경과24시간 (사건 a 로부터 사건 e 까지 24시간이 지남)
-    act := fun w (x, i, a, e) => ¬ (∃ e : Entity, (((«매장/1» w e) ∨ («화장/1» w e)) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ ¬ (Sym.timely "사망 또는 사산한 때부터 24시간이 지난 후" "L001794.A6" w a e)))
+    act := fun w (x, i, a, e) => ¬ (∃ e : Entity, (((«매장/1» w e) ∨ («화장/1» w e)) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ ¬ (Quantity.span .ge ({ hours := 24 }) w a e)))
     --| 면제: 다른법률특칙 (개체 i 에 대해 다른 법률의 특별한 규정이 있음), 임신7개월전사망태아 (개체 i 는 임신 7개월이 되기 전에 죽은 태아), 대통령령시신
-    exempt := fun w (x, i, a, e) => ((«다른법률특칙» w i) ∨ («임신7개월전사망태아» w i) ∨ («대통령령시신» w i)) }
+    exempt := fun w (x, i, a, e) => ((«다른법률특칙» w i) ∨ («임신□전사망태아» (.period { months := 7 }) w i) ∨ («대통령령시신» w i)) }
 
 --| 장사 등에 관한 법률 · L001794.A7.P1 · 규범 N1 (prohibition)
 --| 제13조·제14조 묘지 참조는 묘지외구역 술어에 흡수
@@ -1661,7 +1648,7 @@ def A19.N1 : NormB (Entity) :=
     --| 조건: 분묘, 공설묘지 (x 는 공설묘지), 설치 (x 를 y 로 설치함), 사설묘지 (x 는 사설묘지)
     cond := fun w i => (((«분묘» w i) ∧ (∃ g : Entity, ((«공설묘지» w g) ∧ («설치» w g i)))) ∨ (∃ h : Entity, ((«사설묘지» w h) ∧ («설치» w h i))))
     --| 행위: 설치기간 (x 는 분묘의 설치기간), 기간30년 (x 기간은 30년이다)
-    act := fun w i => (∃ p : Entity, ((«설치기간» w p) ∧ («기간30년» w p) ∧ Sym.«대상» w p i)) }
+    act := fun w i => (∃ p : Entity, ((«설치기간» w p) ∧ («기간□» (.period { years := 30 }) w p) ∧ Sym.«대상» w p i)) }
 
 --| 장사 등에 관한 법률 · L001794.A19.P2 · 규범 N2 (obligation)
 --| 1회에 한하여 30년으로 연장하여야 한다
@@ -1673,7 +1660,7 @@ def A19.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 분묘, 설치기간경과 (x 분묘의 설치기간이 지났다), 연고자, 연장신청 (사건 e 로 y 가 분묘 x 의 설치기간 연장을 신청함)
     cond := fun w (x, i, y, e) => ((«분묘» w i) ∧ («설치기간경과» w i) ∧ («연고자/2» w y i) ∧ («연장신청/3» w e y i) ∧ Sym.«행위자» w e y)
     --| 행위: 연장 (사건 e 로 분묘 y 의 설치기간을 연장한다), 기간30년 (x 기간은 30년이다), 연장1회 (x 분묘의 설치기간 연장은 1회에 한한다)
-    act := fun w (x, i, y, e) => ((«연장» w e i) ∧ («기간30년» w e) ∧ («연장1회» w e)) }
+    act := fun w (x, i, y, e) => ((«연장» w e i) ∧ («기간□» (.period { years := 30 }) w e) ∧ («연장□» (.count 1 "회") w e)) }
 
 --| 장사 등에 관한 법률 · L001794.A19.P3 · 규범 N3 (declaration)
 --| 합장된 날을 기준으로 기간 계산
@@ -1893,7 +1880,7 @@ def A26.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 장사시설
     cond := fun w (x, i, y, e) => ((«장사시설» w i) ∧ («폐지대상» w x i) ∧ («폐지예정» w x i))
     --| 행위: 해당사람 (y 는 장사시설 i 에 대한 3호 각 목 해당자), 통지 (사건 e 에서 x 가 y(사람)에게 폐지 사실을 알림), 사실 (x 는 장사시설 폐지 사실), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i, y, e) => (∀ y : Entity, ((«해당사람» w y i) → (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («사실» w c) ∧ (∃ auto11 : Entity, ((«3개월이상» w auto11) ∧ («기간» w auto11)))))))
+    act := fun w (x, i, y, e) => (∀ y : Entity, ((«해당사람» w y i) → (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («사실» w c) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.bound .ge (.period { months := 3 }))) ∧ («기간» w auto11)))))))
     --| 면제: 알수없음 (그 해당하는 사람을 알 수 없는 경우), 공고 (x 가 조치 c 의 뜻을 미리 공고함 (보건복지부령 방식)), 사실 (x 는 장사시설 폐지 사실)
     exempt := fun w (x, i, y, e) => ((OT.evaluative "그 해당하는 사람을 알 수 없는 경우" "L001794.A26.P3" w i) ∧ (∃ e : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto12 : Entity, ((«사실» w auto12) ∧ Sym.«대상» w e auto12))))) }
 
@@ -1931,7 +1918,7 @@ def A27.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, z) => («개장예정» w x i)
     --| 행위: 개장예고 (x 가 y 의 개장을 위해 기간 z 를 정해 뜻을 알림), 미리 (미리)
-    act := fun w (x, i, z) => (∃ e : Entity, ((«개장예고/4» w e x i z) ∧ («기간최소3개월» w z) ∧ (Sym.timely "미리" "" w z e)))
+    act := fun w (x, i, z) => (∃ e : Entity, ((«개장예고/4» w e x i z) ∧ («기간최소□» (.period { months := 3 }) w z) ∧ (Sym.timely "미리" "" w z e)))
     --| 면제: 연고자불명 (x 의 연고자를 알 수 없음)
     exempt := fun w (x, i, z) => («연고자불명/1» w i)
     --| 대체 이행: 공고 (x 가 조치 c 의 뜻을 미리 공고함 (보건복지부령 방식)), 연고자불명 (x 의 연고자를 알 수 없음)
@@ -1944,7 +1931,7 @@ def A27.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 연고자
     subject := fun w (x, i, r) => («연고자/2» w x i)
     --| 조건: 분묘
-    cond := fun w (x, i, r) => ((«분묘» w i) ∧ («제1항분묘» w i))
+    cond := fun w (x, i, r) => ((«분묘» w i) ∧ («□분묘» (.ref "L001794.A27.P1") w i))
     --| 행위: 분묘보존권리 (x 가 분묘 y 의 보존을 위한 권리(토지사용권 등))
     act := fun w (x, i, r) => ((«주장» w x i) ∧ («분묘보존권리» w x i)) }
 
@@ -2039,7 +2026,7 @@ def A29_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, c) => («시ㆍ도지사» w x)
     --| 조건: 교육과정마침 (x 가 장례지도사 교육기관 y 에서 교육과정을 마친 상태)
-    cond := fun w (x, y, c) => (∃ z : Entity, ((«교육과정마침» w y z) ∧ («제2항» w y)))
+    cond := fun w (x, y, c) => (∃ z : Entity, ((«교육과정마침» w y z) ∧ (Quantity.denotes w y (.ref "L001794.A29_2.P2"))))
     --| 행위: 교부 (사건 e 에서 자격증 c 를 교부함)
     act := fun w (x, y, c) => (∃ e : Entity, ((«교부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«상대방» w e y)) }
 
@@ -2523,7 +2510,8 @@ def A39.I1 : SanctionB :=
     --| 부과 요건: 가족묘지허가위반 (x 는 제14조제4항의 허가 또는 변경허가 없이 가족묘지·종중문중묘지·법인묘지를 설치한 자)
     trigger := fun w x => («가족묘지허가위반» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 장사 등에 관한 법률 · L001794.A39.I2 · 징역 (필수, 법원)
 def A39.I2 : SanctionB :=
@@ -2533,7 +2521,8 @@ def A39.I2 : SanctionB :=
     --| 부과 요건: 금지구역설치 (x 는 제17조의 금지구역 안에 시설 i(묘지·화장시설·봉안시설·자연장지)를 설치·조성한 자)
     trigger := fun w x => (∃ i : Entity, («금지구역설치» w x i))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 장사 등에 관한 법률 · L001794.A39.I2_2 · 징역 (필수, 법원)
 def A39.I2_2 : SanctionB :=
@@ -2543,7 +2532,8 @@ def A39.I2_2 : SanctionB :=
     --| 부과 요건: 장례식장신고위반 (x 는 제29조제1항의 신고 없이 장례식장을 운영한 자)
     trigger := fun w x => («장례식장신고위반» w x)
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 장사 등에 관한 법률 · L001794.A39.I3 · 징역 (필수, 법원)
 def A39.I3 : SanctionB :=
@@ -2553,7 +2543,8 @@ def A39.I3 : SanctionB :=
     --| 부과 요건: 명령불이행 (x 는 제30조의 정비·개선명령 또는 사용제한명령 c 를 이행하지 아니한 자)
     trigger := fun w x => (∃ c : Entity, («명령불이행» w x c))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 장사 등에 관한 법률 · L001794.A40 · 형벌 (필수, 법원)
 def A40.N1 : SanctionB :=
@@ -2561,7 +2552,7 @@ def A40.N1 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => (∃ b : Entity, ((«사람» w b) ∧ Sym.«행위자» w b b))
     --| 부과 요건: 사망후24시간내매장화장 (x 는 사망 또는 사산 후 24시간 이내에 매장 또는 화장을 한 자)
-    trigger := fun w x => (∀ x : Entity, ((«사망후24시간내매장화장» w x) → True))
+    trigger := fun w x => (∀ x : Entity, ((«사망후□매장화장» (.bound .le (.period { hours := 24 })) w x) → True))
     capOk := fun w x m => True
     violates := [] }
 

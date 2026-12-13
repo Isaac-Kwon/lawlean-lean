@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014528
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «검사결과서발급/2» : World → Entity → Entity → Prop
 opaque «검사결과서발급받음» : World → Entity → Entity → Prop
@@ -35,6 +34,8 @@ opaque «종류와함유량» : World → Entity → Prop
 opaque «지정/2» : World → Entity → Entity → Prop
 opaque «지정취소처분받은기관» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «연도개시후□» : Quantity.Value → World → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -783,7 +784,7 @@ def A11.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 제조자등 (x 는 「담배사업법」에 따른 담배의 제조업자 또는 수입판매업자)
     subject := fun w (x, i, k, e) => («제조자등» w x)
     --| 조건: 담배 (x 는 담배사업법 제2조에 따른 담배), 판매중 (담배 x 가 판매 중인 상태), 연도개시후6개월이내 (2년마다 연도 개시 후 6개월 이내)
-    cond := fun w (x, i, k, e) => ((«담배» w i) ∧ («판매중» w i) ∧ (OT.evaluative "2년마다 연도 개시 후 6개월 이내" "" w e))
+    cond := fun w (x, i, k, e) => ((«담배» w i) ∧ («판매중» w i) ∧ («연도개시후□» (.bound .le (.period { months := 6 })) w e))
     --| 행위: 검사기관 (x 는 제16조에 따라 지정받은 검사기관), 검사의뢰 (사건 e: 제조자등 x 가 검사 k 를 검사기관에 의뢰함), 검사 (x 는 검사)
     act := fun w (x, i, k, e) => (∃ y : Entity, ((«검사기관» w y) ∧ («검사의뢰» w e x) ∧ («검사» w k) ∧ Sym.«대상» w e k ∧ Sym.«내용» w e i ∧ Sym.«상대방» w e y)) }
 
@@ -818,7 +819,7 @@ def A11.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 검사결과서 (c 는 검사결과서)
     cond := fun w (x, r, e) => («검사결과서» w r)
     --| 행위: 검사결과서보관 (사건 e: 검사기관 x 가 검사결과서 r 를 보관), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, r, e) => ((«검사결과서보관» w e x) ∧ Sym.«대상» w e r ∧ (∃ auto7 : Entity, ((«3년» w auto7) ∧ («기간/2» w e auto7)))) }
+    act := fun w (x, r, e) => ((«검사결과서보관» w e x) ∧ Sym.«대상» w e r ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 3 })) ∧ («기간/2» w e auto7)))) }
 
 --| 담배의 유해성 관리에 관한 법률 · L014528.A11.P4 · 규범 N5 (obligation)
 --| '제1항' 참조는 검사 의뢰 규범 N1 을 가리킴
@@ -1034,7 +1035,8 @@ def A24.N1 : SanctionB :=
     --| 부과 요건: 유해성분검사의뢰 (x 가 사건 k 로 유해성분 검사를 의뢰한다), 거짓의뢰 (x 가 사건 k 의 의뢰를 거짓으로 한다)
     trigger := fun w x => (∃ k : Entity, ((«유해성분검사의뢰» w x k) ∧ («거짓의뢰» w x k)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 담배의 유해성 관리에 관한 법률 · L014528.A24.I2 · 징역 (필수, 법원)
 def A24.N2 : SanctionB :=
@@ -1044,7 +1046,8 @@ def A24.N2 : SanctionB :=
     --| 부과 요건: 검사결과서등 (x 는 검사결과서등), 거짓제출 (x 가 사건 k 로 검사결과서등을 거짓으로 제출한다)
     trigger := fun w x => (∃ k c : Entity, ((«검사결과서등» w c) ∧ («거짓제출» w x k)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 담배의 유해성 관리에 관한 법률 · L014528.A24.I3 · 징역 (필수, 법원)
 def A24.N3 : SanctionB :=
@@ -1054,7 +1057,8 @@ def A24.N3 : SanctionB :=
     --| 부과 요건: 시정명령 (c 는 식품의약품안전처장의 시정명령이다), 시정명령이행 (x 가 시정명령 c 를 이행한다)
     trigger := fun w x => (∃ c : Entity, ((«시정명령» w c) ∧ ¬ («시정명령이행» w x c)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 담배의 유해성 관리에 관한 법률 · L014528.A24.I4 · 징역 (필수, 법원)
 def A24.N4 : SanctionB :=
@@ -1064,7 +1068,8 @@ def A24.N4 : SanctionB :=
     --| 부과 요건: 회수폐기명령 (c 는 회수·폐기 등의 명령이다), 회수폐기명령이행 (x 가 명령 c 를 이행한다)
     trigger := fun w x => (∃ c : Entity, ((«회수폐기명령» w c) ∧ ¬ («회수폐기명령이행» w x c)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 담배의 유해성 관리에 관한 법률 · L014528 · 간주 «공무원»
 def A23 : Deeming :=

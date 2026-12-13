@@ -76,6 +76,8 @@ opaque «홈페이지게재/1» : World → Entity → Prop
 opaque «회수조치/1» : World → Entity → Prop
 opaque «회의록작성보존/1» : World → Entity → Prop
 
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+
 opaque «소» : World → Entity → Prop
 
 opaque «구조개선관리» : World → Entity → Prop
@@ -397,8 +399,6 @@ opaque «교육사업일부양도» : World → Entity → Entity → Prop
 opaque «임시이사선임직전이사» : World → Entity → Entity → Prop
 
 opaque «재산처분결정» : World → Entity → Entity → Prop
-
-opaque «제2항적용» : World → Entity → Prop
 
 opaque «구조기준» : World → Entity → Prop
 def «구조기준».delegated : Delegated Unit :=
@@ -1370,7 +1370,7 @@ def A16.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, z) => («임시이사» w x)
     --| 조건: 재산처분결정 (c 는 이사회 x 의 재산 처분 결정), 제2항적용 (y 에 제16조제2항이 적용됨)
-    cond := fun w (x, y, z) => (∃ c : Entity, ((«재산처분결정» w c y) ∧ («제2항적용» w y)))
+    cond := fun w (x, y, z) => (∃ c : Entity, ((«재산처분결정» w c y) ∧ («□적용» (.ref "L014908.A16.P2") w y)))
     --| 행위: 임시이사선임직전이사 (x 는 학교법인 y 에 임시이사가 선임되기 직전 이사회를 구성한 이사)
     act := fun w (x, y, z) => (∀ z : Entity, ((«임시이사선임직전이사» w z y) → (∃ e : Entity, ((«청취» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z)))) }
 
@@ -1637,7 +1637,8 @@ def A25.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 사립대학의 구조개선 지원에 관한 법률 · L014908.A25.P2 · 형벌 (필수, 법원)
 def A25.P2 : SanctionB :=
@@ -1647,6 +1648,7 @@ def A25.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, ((Sym.NormB.violatedBy A6.N5 w (x, i)) ∨ (Sym.NormB.violatedBy A7.N3 w (x, i))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L014908

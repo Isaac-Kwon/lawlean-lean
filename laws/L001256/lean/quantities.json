@@ -1,0 +1,367 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "kept_kind": 1,
+  "ordinal": 2,
+  "typed": 16,
+  "typed_denotes": 3,
+  "typed_generic": 11,
+  "typed_span": 2,
+  "unparsed": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A60.P1",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L001256.A60.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3취득자",
+   "owner": "A7.N1",
+   "src": "L001256.A7",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3조_제4조_요건",
+   "owner": "A7.N1",
+   "src": "L001256.A7",
+   "status": "typed",
+   "stem": "□_□_요건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001256.A3"
+    },
+    {
+     "t": "ref",
+     "uid": "L001256.A4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "민법249_251적용",
+   "owner": "A7.N1",
+   "reason": "digits not understood: '249_251'",
+   "src": "L001256.A7",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "민법249_251적용",
+   "owner": "A7.N1",
+   "reason": "digits not understood: '249_251'",
+   "src": "L001256.A7",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "10개월내",
+   "owner": "A11.N2",
+   "src": "L001256.A11.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "10개월내",
+   "owner": "A11.N2",
+   "src": "L001256.A11.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제3항해당",
+   "owner": "A13.N3",
+   "src": "L001256.A13.P3",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재단구성2개이상",
+   "owner": "A30.N7",
+   "src": "L001256.A30.I7",
+   "status": "typed",
+   "stem": "재단구성□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "개"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "부동산등기법29조사유",
+   "owner": "A34.N1",
+   "src": "L001256.A34.P1",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001697.A29"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제32조제1항",
+   "owner": "A34.N2",
+   "src": "L001256.A34.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001256.A32.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제32조제3항통지",
+   "owner": "A34.N4",
+   "src": "L001256.A34.P4",
+   "status": "typed",
+   "stem": "□통지",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001256.A32.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제32조제3항",
+   "owner": "A34.N4",
+   "src": "L001256.A34.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001256.A32.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제32조제4항",
+   "owner": "A34.N4",
+   "src": "L001256.A34.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001256.A32.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "부동산등기법제29조사유",
+   "owner": "A40.N1",
+   "src": "L001256.A40",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001697.A29"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "제11조2항기간경과",
+   "owner": "A40.N1",
+   "src": "L001256.A40",
+   "status": "typed",
+   "stem": "□기간경과",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001256.A11.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제26조준용",
+   "owner": "A43.N1",
+   "src": "L001256.A43",
+   "status": "typed",
+   "stem": "□준용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001256.A26"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항에",
+   "owner": "A47.N6",
+   "src": "L001256.A47.P4",
+   "status": "typed",
+   "stem": "□에",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001256.A47.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "delegated",
+   "name": "제2장공장재단규정",
+   "owner": "A54.N1",
+   "src": "L001256.A54",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항부터",
+   "owner": "A55.N6",
+   "src": "L001256.A55.P5",
+   "status": "typed",
+   "stem": "□부터",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001256.A55.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제4항까지의",
+   "owner": "A55.N6",
+   "src": "L001256.A55.P5",
+   "status": "typed",
+   "stem": "□까지의",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001256.A55.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제60조의죄",
+   "owner": "A61.N1",
+   "src": "L001256.A61",
+   "status": "typed",
+   "stem": "□의죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001256.A60"
+    }
+   ]
+  }
+ ]
+}

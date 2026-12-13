@@ -1,16 +1,36 @@
 {
  "entries": [
   {
-   "ident": "T20il",
-   "term": "<<20일>>"
+   "ident": "QQGyeoljeong",
+   "term": "<<□□결정>>"
   },
   {
-   "ident": "T30il",
-   "term": "<<30일>>"
+   "ident": "QGyeoljeong",
+   "term": "<<□결정>>"
   },
   {
-   "ident": "T70il",
-   "term": "<<70일>>"
+   "ident": "QGwanryeon",
+   "term": "<<□관련>>"
+  },
+  {
+   "ident": "QSageon",
+   "term": "<<□사건>>"
+  },
+  {
+   "ident": "QSongbu",
+   "term": "<<□송부>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QInyong",
+   "term": "<<□인용>>"
+  },
+  {
+   "ident": "QJeopsu",
+   "term": "<<□접수>>"
   },
   {
    "ident": "Geomsa",
@@ -193,8 +213,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan10il",
-   "term": "<<기한10일>>"
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
   },
   {
    "ident": "Content",
@@ -233,12 +253,12 @@
    "term": "<<따름>>"
   },
   {
-   "ident": "Manryo3iljeon",
-   "term": "<<만료3일전>>"
+   "ident": "ManryoQJeon",
+   "term": "<<만료□전>>"
   },
   {
-   "ident": "Manryoilbuteo3ilinae",
-   "term": "<<만료일부터3일이내>>"
+   "ident": "ManryoilbuteoQ",
+   "term": "<<만료일부터□>>"
   },
   {
    "ident": "Manryojeon",
@@ -263,10 +283,6 @@
   {
    "ident": "Beolgeum",
    "term": "<<벌금>>"
-  },
-  {
-   "ident": "Beolgeum3cheonmanwoniha",
-   "term": "<<벌금3천만원이하>>"
   },
   {
    "ident": "Beolchikjeokyong",
@@ -685,10 +701,6 @@
    "term": "<<자격정지>>"
   },
   {
-   "ident": "Jagyeokjeongji5nyeoniha",
-   "term": "<<자격정지5년이하>>"
-  },
-  {
    "ident": "Jangbijegongyocheong",
    "term": "<<장비제공요청>>"
   },
@@ -733,108 +745,12 @@
    "term": "<<정치적중립>>"
   },
   {
-   "ident": "Je10hosageon",
-   "term": "<<제10호사건>>"
-  },
-  {
-   "ident": "Je11jogwanryeon",
-   "term": "<<제11조관련>>"
-  },
-  {
-   "ident": "Je11hosageon",
-   "term": "<<제11호사건>>"
-  },
-  {
-   "ident": "Je12hosageon",
-   "term": "<<제12호사건>>"
-  },
-  {
-   "ident": "Je13hosageon",
-   "term": "<<제13호사건>>"
-  },
-  {
-   "ident": "Je14hosageon",
-   "term": "<<제14호사건>>"
-  },
-  {
-   "ident": "Je15hosageon",
-   "term": "<<제15호사건>>"
-  },
-  {
    "ident": "Je1simseongogihan",
    "term": "<<제1심선고기한>>"
   },
   {
    "ident": "Je1simjaepan",
    "term": "<<제1심재판>>"
-  },
-  {
-   "ident": "Je1hosageon",
-   "term": "<<제1호사건>>"
-  },
-  {
-   "ident": "Je2hangjeopsu",
-   "term": "<<제2항접수>>"
-  },
-  {
-   "ident": "Je2hosageon",
-   "term": "<<제2호사건>>"
-  },
-  {
-   "ident": "Je3hangje2hosongbu",
-   "term": "<<제3항제2호송부>>"
-  },
-  {
-   "ident": "Je3hosageon",
-   "term": "<<제3호사건>>"
-  },
-  {
-   "ident": "Je4hanggyeoljeong",
-   "term": "<<제4항결정>>"
-  },
-  {
-   "ident": "Je4hangje2hoinyong",
-   "term": "<<제4항제2호인용>>"
-  },
-  {
-   "ident": "Je4hangje8hanggyeoljeong",
-   "term": "<<제4항제8항결정>>"
-  },
-  {
-   "ident": "Je4hosageon",
-   "term": "<<제4호사건>>"
-  },
-  {
-   "ident": "Je5hosageon",
-   "term": "<<제5호사건>>"
-  },
-  {
-   "ident": "Je6joje2hangwiban",
-   "term": "<<제6조제2항위반>>"
-  },
-  {
-   "ident": "Je6hosageon",
-   "term": "<<제6호사건>>"
-  },
-  {
-   "ident": "Je7hosageon",
-   "term": "<<제7호사건>>"
-  },
-  {
-   "ident": "Je8hosageon",
-   "term": "<<제8호사건>>"
-  },
-  {
-   "ident": "Je9jo",
-   "term": "<<제9조>>"
-  },
-  {
-   "ident": "Je9joje3hanggwanryeon",
-   "term": "<<제9조제3항관련>>"
-  },
-  {
-   "ident": "Je9hosageon",
-   "term": "<<제9호사건>>"
   },
   {
    "ident": "Jongsa",
@@ -949,10 +865,6 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok3nyeoniha",
-   "term": "<<징역3년이하>>"
-  },
-  {
    "ident": "Cheorigyeolgwa",
    "term": "<<처리결과>>"
   },
@@ -1037,10 +949,6 @@
    "term": "<<특별검사임명>>"
   },
   {
-   "ident": "Teukbyeolgeomsaimmyeongilijeon1nyeoninaegongmuwonjik",
-   "term": "<<특별검사임명일이전1년이내공무원직>>"
-  },
-  {
    "ident": "Teukbyeolgeomsahuboja",
    "term": "<<특별검사후보자>>"
   },
@@ -1121,8 +1029,8 @@
    "term": "<<형>>"
   },
   {
-   "ident": "Hyeongsasosonggigan7il",
-   "term": "<<형사소송기간7일>>"
+   "ident": "HyeongsasosonggiganQ",
+   "term": "<<형사소송기간□>>"
   },
   {
    "ident": "Hwaldongnaeyeok",

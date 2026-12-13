@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010109
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «고려» : World → Entity → Prop
 opaque «고의사망» : World → Entity → Prop
 opaque «관계중앙행정기관장» : World → Entity → Prop
@@ -69,6 +68,10 @@ opaque «협력/1» : World → Entity → Prop
 opaque «형사조정절차종료» : World → Entity → Prop
 opaque «화해노력/1» : World → Entity → Prop
 opaque «회송» : World → Entity → Prop
+
+opaque «□각호해당» : Quantity.Value → World → Entity → Prop
+opaque «□사유발견» : Quantity.Value → World → Entity → Prop
+opaque «□행사없음» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -584,8 +587,6 @@ opaque «환수가능» : World → Entity → Entity → Entity → Prop
 
 opaque «부정수령» : World → Entity → Entity → Prop
 
-opaque «제19조사유발견» : World → Entity → Prop
-
 opaque «잘못지급» : World → Entity → Prop
 
 opaque «환수» : World → Entity → Prop
@@ -806,8 +807,6 @@ opaque «수당» : World → Entity → Prop
 
 opaque «여비일당숙박료» : World → Entity → Prop
 
-opaque «국가공무원법제33조각호해당» : World → Entity → Prop
-
 opaque «지급» : World → Entity → Entity → Entity → Prop
 
 opaque «수당지급기준» : World → Entity → Prop
@@ -982,7 +981,7 @@ def «보호지원용도» : World → Entity → Prop :=
 
 --| 범죄피해자 보호법 · L010109.A42.P4 · 정의 «결격자»
 def «결격자» : World → Entity → Prop :=
-  fun w x => («국가공무원법제33조각호해당» w x)
+  fun w x => («□각호해당» (.ref "L001719.A33") w x)
 
 --| 범죄피해자 보호법 · L010109.A1 · 규범 N1 (declaration)
 --| 목적 선언이며 의무를 부과하지 않는다
@@ -1293,7 +1292,7 @@ def A12.N1 : NormB (Entity × Entity) :=
     --| 조건: 기본계획 (x 는 범죄피해자 보호·지원에 관한 기본계획), 심의 (e 는 개체 y 에 대한 심의 행위(보호위원회))
     cond := fun w (x, g) => (∃ e : Entity, ((«기본계획» w g) ∧ («심의» w e g) ∧ (∃ auto1 : Entity, ((«보호위원회» w auto1) ∧ Sym.«행위자» w e auto1))))
     --| 행위: 수립 (e 는 개체 y 를 수립하는 행위), 5년주기 (사건 a 에서 e 까지 5년 주기 기한)
-    act := fun w (x, g) => (∃ a : Entity, (∃ e : Entity, ((«수립» w e g) ∧ Sym.«행위자» w e x ∧ (Sym.timely "5년마다" "L010109.A12.P1" w a e)))) }
+    act := fun w (x, g) => (∃ a : Entity, (∃ e : Entity, ((«수립» w e g) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ years := 5 }) w a e)))) }
 
 --| 범죄피해자 보호법 · L010109.A12.P2.I1 · 규범 N2 (obligation)
 def A12.N2 : NormB (Entity × Entity) :=
@@ -1931,7 +1930,7 @@ def A30.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, y, i) => («국가» w x)
     --| 조건: 구조금받음 (사람 y 가 구조금 i 를 받았다), 부정수령 (사람 y 가 거짓이나 부정한 방법으로 구조금 i 를 받았다), 제19조사유발견 (구조금 i 에 대해 제19조 사유가 발견되었다), 잘못지급 (구조금 i 가 잘못 지급되었다)
-    cond := fun w (x, y, i) => ((«구조금받음» w y i) ∧ ((«부정수령» w y i) ∨ («제19조사유발견» w i) ∨ («잘못지급» w i)))
+    cond := fun w (x, y, i) => ((«구조금받음» w y i) ∧ ((«부정수령» w y i) ∨ («□사유발견» (.ref "L010109.A19") w i) ∨ («잘못지급» w i)))
     --| 행위: 환수가능 (국가 x 가 사람 y 에게 지급된 구조금 i 를 환수할 수 있다 (심의회 결정 거침))
     act := fun w (x, y, i) => (∃ e : Entity, ((«환수가능» w x y i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1955,7 +1954,7 @@ def A31.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 구조금권리 (x 는 구조금을 받을 권리)
     subject := fun w (x, d, y, a) => («구조금권리» w x)
     --| 조건: 구조결정 (x 는 구조결정), 구조결정송달 (구조결정 e 가 신청인 y 에게 송달됨), 신청인 (y 는 신청인 (구조결정의 상대방)), 2년간행사없음 (권리 x 가 시점 a 부터 2년간 행사되지 않음)
-    cond := fun w (x, d, y, a) => ((«구조결정» w d) ∧ («구조결정송달» w d y) ∧ («신청인/1» w y) ∧ («시점» w a) ∧ (Sym.evaluative2 "2년간 행사하지 아니하면" "L010109.A31" w x a))
+    cond := fun w (x, d, y, a) => ((«구조결정» w d) ∧ («구조결정송달» w d y) ∧ («신청인/1» w y) ∧ («시점» w a) ∧ («□행사없음» (.period { years := 2 }) w x a))
     --| 행위: 시효소멸 (x 는 시효로 인하여 소멸된 권리)
     act := fun w (x, d, y, a) => («시효소멸» w x) }
 
@@ -2250,7 +2249,7 @@ def A42.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 임기 (x 의 임기가 기간 y 이다)
-    act := fun w y => (∃ auto10 : Entity, ((«2년» w auto10) ∧ («임기» w y auto10))) }
+    act := fun w y => (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 2 })) ∧ («임기» w y auto10))) }
 
 --| 범죄피해자 보호법 · L010109.A42.P5 · 규범 N6 (permission)
 def A42.N6 : NormB (Entity) :=
@@ -2492,7 +2491,8 @@ def A47.P2 : SanctionB :=
     --| 부과 요건: 보조금 (국가 외의 자가 수행하는 사무 또는 사업에 지급되는 금전), 부정수령 (사람 y 가 거짓이나 부정한 방법으로 구조금 i 를 받았다)
     trigger := fun w x => (∃ c : Entity, ((«보조금» w c) ∧ («부정수령» w x c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 범죄피해자 보호법 · L010109.A48.I1 · 형벌 (필수, 법원)
 def A48.I1 : SanctionB :=
@@ -2502,7 +2502,8 @@ def A48.I1 : SanctionB :=
     --| 부과 요건: 비밀 (x 는 타인의 사생활에 관한 비밀), 비밀누설 (x 가 개체 i 에 관한 비밀을 누설하는 행위), 사용목적외 (x 가 개체 i 를 범죄피해자 보호ㆍ지원 또는 형사조정 업무 외의 목적에 사용함)
     trigger := fun w x => (∃ i : Entity, ((«비밀» w i) ∧ ((«비밀누설» w x i) ∨ («사용목적외» w x i))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 범죄피해자 보호법 · L010109.A48.I2 · 형벌 (필수, 법원)
 def A48.I2 : SanctionB :=
@@ -2512,7 +2513,8 @@ def A48.I2 : SanctionB :=
     --| 부과 요건: 금품요구수수 (x 가 사건 e 에서 금품을 요구하거나 받음), 금품 (x 는 수수료 등 명목의 금품)
     trigger := fun w x => (∃ e c : Entity, ((«금품요구수수» w x e) ∧ («금품» w c) ∧ Sym.«대상» w e c))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 범죄피해자 보호법 · L010109.A24.P5 · 간주 «공무원»
 def A24.P5 : Deeming :=

@@ -1,0 +1,124 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "typed": 2,
+  "typed_denotes": 1,
+  "typed_generic": 1,
+  "unparsed": 6
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 2000000
+      }
+     }
+    ]
+   ],
+   "id": "A29_2.P1",
+   "model_won": [
+    2000000
+   ],
+   "rule_won": [
+    2000000
+   ],
+   "src": "L011349.A29_2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "119구조견",
+   "owner": "def:구조견",
+   "reason": "digits not understood: '119'",
+   "src": "L011349.A12_4.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "119구조견대편성",
+   "owner": "A12_4.N1",
+   "reason": "digits not understood: '119'",
+   "src": "L011349.A12_4.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "119구조견대",
+   "owner": "A12_4.N4",
+   "reason": "digits not understood: '119'",
+   "src": "L011349.A12_4.P4",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "119구조견대편성",
+   "owner": "A12_4.N4",
+   "reason": "digits not understood: '119'",
+   "src": "L011349.A12_4.P4",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제10조의2제2항",
+   "owner": "A22_2.N3",
+   "src": "L011349.A22_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011349.A10_2.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "형법제266_268형",
+   "owner": "A24.N1",
+   "reason": "digits not understood: '266_268'",
+   "src": "L011349.A24",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제13조2항죄범",
+   "owner": "A29_3.N1",
+   "src": "L011349.A29_3",
+   "status": "typed",
+   "stem": "□죄범",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011349.A13.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "형법10조1항2항적용",
+   "owner": "A29_3.N1",
+   "reason": "digits not understood: '2'",
+   "src": "L011349.A29_3",
+   "status": "unparsed"
+  }
+ ]
+}

@@ -73,6 +73,10 @@ opaque «합동사무소개설» : World → Entity → Prop
 opaque «확인요청/1» : World → Entity → Prop
 opaque «확인요청을받은자» : World → Entity → Prop
 
+opaque «□3·4호해당» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «산업기술활용장려» : World → Entity → Prop
@@ -162,8 +166,6 @@ opaque «수립» : World → Entity → Entity → Prop
 opaque «시행» : World → Entity → Entity → Prop
 
 opaque «기본계획포함사항» : World → Entity → Entity → Prop
-
-opaque «3년주기» : World → Entity → Prop
 
 opaque «수립시행사항» : World → Entity → Entity → Prop
 def «수립시행사항».delegated : Delegated Unit :=
@@ -257,17 +259,11 @@ opaque «구체적사유» : World → Entity → Prop
 
 opaque «등록취소» : World → Entity → Entity → Prop
 
-opaque «제7조2호해당» : World → Entity → Prop
-
-opaque «제7조3·4호해당» : World → Entity → Prop
-
 opaque «취소신청» : World → Entity → Prop
 
 opaque «등록증반납» : World → Entity → Entity → Prop
 
 opaque «취소일» : World → Entity → Entity → Prop
-
-opaque «취소후2년경과» : World → Entity → Entity → Prop
 
 opaque «복권» : World → Entity → Prop
 
@@ -672,7 +668,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, b) => («정부» w x)
     --| 조건: 기본계획 (x 는 기술사제도발전 기본계획), 3년주기 (기본계획 수립 주기가 3년 단위임)
-    cond := fun w (x, b) => ((«기본계획» w b) ∧ («3년주기» w b))
+    cond := fun w (x, b) => ((«기본계획» w b) ∧ («□주기» (.period { years := 3 }) w b))
     --| 행위: 수립 (사건 e 에서 행위자가 대상 기본계획을 수립함), 기본계획포함사항 (c 는 기본계획 b 에 포함되는 사항 (I1–I6 중 하나))
     act := fun w (x, b) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ (∀ c : Entity, ((«기본계획포함사항» w c b) → Sym.«내용» w e c)))) }
 
@@ -837,7 +833,7 @@ def A5_9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
     subject := fun w (x, e, i) => («과학기술정보통신부장관» w x)
     --| 조건: 등록 (기술사사무소의 등록), 제7조2호해당 (x 는 파산선고를 받고 복권되지 아니한 사람 (제7조 제2호)), 제7조3·4호해당 (x 는 제7조 제3호 또는 제4호에 해당하는 사람), 취소신청 (x 가 등록 및 갱신된 등록의 취소를 신청함), 직무수행불능 (x 가 정신적 제약으로 직무를 수행할 수 없다고 인정되는 사실)
-    cond := fun w (x, e, i) => ((«등록» w i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ ((«제7조2호해당» w i) ∨ («제7조3·4호해당» w i) ∨ («취소신청» w i) ∨ (OT.evaluative "정신적 제약으로 직무를 수행할 수 없다고 인정되는 경우" "L000755.A12.I4" w i)))
+    cond := fun w (x, e, i) => ((«등록» w i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ ((«□해당» (.ref "L000755.A7.I2") w i) ∨ («□3·4호해당» (.ref "L000755.A7") w i) ∨ («취소신청» w i) ∨ (OT.evaluative "정신적 제약으로 직무를 수행할 수 없다고 인정되는 경우" "L000755.A12.I4" w i)))
     --| 행위: 등록취소 (사건 e 로 개체 i 의 등록(갱신된 등록 포함)이 취소됨)
     act := fun w (x, e, i) => (∃ c : Entity, («등록취소» w e i)) }
 

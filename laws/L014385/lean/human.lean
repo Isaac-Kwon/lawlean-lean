@@ -12,6 +12,9 @@ opaque «이법» : World → Entity → Prop
 opaque «전입/5» : World → Entity → Entity → Entity → Entity → Entity → Prop
 opaque «제출» : World → Entity → Prop
 
+opaque «□배제» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «미래인재양성역량강화» : World → Entity → Prop
 
 opaque «특별회계설치» : World → Entity → Prop
@@ -99,8 +102,6 @@ opaque «세출예산» : World → Entity → Prop
 opaque «지출하지아니함» : World → Entity → Entity → Prop
 
 opaque «이월사용» : World → Entity → Entity → Prop
-
-opaque «국가재정법48조배제» : World → Entity → Prop
 
 opaque «결산상잉여금» : World → Entity → Prop
 
@@ -263,7 +264,7 @@ def A8.N1 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, e) => («국가» w x)
     --| 조건: 세출예산 (x 는 특별회계의 세출예산), 지출하지아니함 (사건 e 에서 세출예산 x 가 해당 회계연도 내에 지출되지 않음), 국가재정법48조배제 (x 에 대해 국가재정법 제48조가 배제되어 적용되지 않음)
-    cond := fun w (x, e) => ((«세출예산» w x) ∧ («지출하지아니함» w x e) ∧ («국가재정법48조배제» w x))
+    cond := fun w (x, e) => ((«세출예산» w x) ∧ («지출하지아니함» w x e) ∧ («□배제» (.ref "L010301.A48") w x))
     --| 행위: 이월사용 (사건 e 에서 세출예산 x 를 다음 회계연도로 이월하여 사용함)
     act := fun w (x, e) => (∃ e2 : Entity, («이월사용» w e2 x)) }
 
@@ -300,7 +301,7 @@ def A11.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 특별회계운영성과 (x 는 전년도 특별회계의 운영 성과), 점검평가 (사건 e 에서 대상 c 를 점검 및 평가함)
     cond := fun w (x, b, e, a) => (∃ c : Entity, ((«특별회계운영성과» w c) ∧ («점검평가» w e c) ∧ Sym.«행위자» w e x))
     --| 행위: 보고서 (x 는 운영 성과 평가 결과에 관한 보고서), 국회상임위원회 (x 는 국회 소관 상임위원회), 매년5월31일까지 (사건 a 가 그 해 5월 31일까지 이루어짐)
-    act := fun w (x, b, e, a) => (∃ r : Entity, ((«보고서» w r) ∧ (∃ p : Entity, ((«국회상임위원회» w p) ∧ («제출» w a) ∧ Sym.«행위자» w a x ∧ Sym.«상대방» w a p ∧ Sym.«내용» w a r ∧ (Sym.evaluative2 "매년 5월 31일까지" "" w a e))))) }
+    act := fun w (x, b, e, a) => (∃ r : Entity, ((«보고서» w r) ∧ (∃ p : Entity, ((«국회상임위원회» w p) ∧ («제출» w a) ∧ Sym.«행위자» w a x ∧ Sym.«상대방» w a p ∧ Sym.«내용» w a r ∧ («매년□» (.bound .le (.dayOfYear 5 31)) w a e))))) }
 
 --| 고등ㆍ평생교육지원특별회계법 · L014385.A11.P2.I1 · 규범 N3 (obligation)
 def A11.N3 : NormB (Entity × Entity) :=

@@ -611,13 +611,9 @@ opaque Yeonguwon : World → Entity → Prop
 
 opaque Hyujikgigan : World → Entity → Entity → Prop
 
-opaque T3nyeoninae : World → Entity → Prop
-
 opaque Janyeogiganchogwaganeung : World → Entity → Entity → Prop
 
 opaque Jeongwon : World → Entity → Entity → Prop
-
-opaque T6gaewolisanghyujik : World → Entity → Prop
 
 opaque Gyeomjik : World → Entity → Entity → Prop
 
@@ -1400,7 +1396,7 @@ def A31.N2 : NormB (Entity × Entity) :=
     kind := .constitutive
     subject := fun w (x, y) => (Gyoyukgongmuwondeung w x)
     cond := fun w (x, y) => (∃ e : Entity, (Hyujik w e x))
-    act := fun w (x, y) => (∃ y : Entity, ((Hyujikgigan w y x) ∧ (T3nyeoninae w y))) }
+    act := fun w (x, y) => (∃ y : Entity, ((Hyujikgigan w y x) ∧ (Quantity.denotes w y (.bound .le (.period { years := 3 }))))) }
 
 def A31.N3 : NormB (Entity × Entity) :=
   { src := "L014577.A31.P2"

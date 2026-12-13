@@ -3,16 +3,16 @@
   {
    "article": "L000319.A1",
    "human": {
-    "end": 1412,
+    "end": 1404,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1402
+    "start": 1394
    },
    "name": "Lawlean.Sym.L000319.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 1393,
+    "end": 1385,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1388
+    "start": 1380
    }
   },
   {
@@ -21,16 +21,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 2094,
+    "end": 2086,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2085
+    "start": 2077
    },
    "name": "Lawlean.Sym.L000319.A10.N1",
    "norm_id": "A10.N1",
    "pure": {
-    "end": 1803,
+    "end": 1795,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1798
+    "start": 1790
    }
   },
   {
@@ -39,16 +39,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 2105,
+    "end": 2097,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2096
+    "start": 2088
    },
    "name": "Lawlean.Sym.L000319.A10.N2",
    "norm_id": "A10.N2",
    "pure": {
-    "end": 1810,
+    "end": 1802,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1805
+    "start": 1797
    }
   },
   {
@@ -57,16 +57,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 2116,
+    "end": 2108,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2107
+    "start": 2099
    },
    "name": "Lawlean.Sym.L000319.A10.N3",
    "norm_id": "A10.N3",
    "pure": {
-    "end": 1817,
+    "end": 1809,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1812
+    "start": 1804
    }
   },
   {
@@ -75,16 +75,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 2127,
+    "end": 2119,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2118
+    "start": 2110
    },
    "name": "Lawlean.Sym.L000319.A10.N4",
    "norm_id": "A10.N4",
    "pure": {
-    "end": 1824,
+    "end": 1816,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1819
+    "start": 1811
    }
   },
   {
@@ -94,16 +94,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 2138,
+    "end": 2130,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2129
+    "start": 2121
    },
    "name": "Lawlean.Sym.L000319.A10.N5",
    "norm_id": "A10.N5",
    "pure": {
-    "end": 1831,
+    "end": 1823,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1826
+    "start": 1818
    }
   },
   {
@@ -112,16 +112,16 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 2150,
+    "end": 2142,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2140
+    "start": 2132
    },
    "name": "Lawlean.Sym.L000319.A12.N1",
    "norm_id": "A12.N1",
    "pure": {
-    "end": 1838,
+    "end": 1830,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1833
+    "start": 1825
    }
   },
   {
@@ -131,16 +131,16 @@
     "constant_arg": 2
    },
    "human": {
-    "end": 2161,
+    "end": 2153,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2152
+    "start": 2144
    },
    "name": "Lawlean.Sym.L000319.A12.N2",
    "norm_id": "A12.N2",
    "pure": {
-    "end": 1845,
+    "end": 1837,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1840
+    "start": 1832
    }
   },
   {
@@ -149,16 +149,16 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 2173,
+    "end": 2165,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2163
+    "start": 2155
    },
    "name": "Lawlean.Sym.L000319.A12.N3",
    "norm_id": "A12.N3",
    "pure": {
-    "end": 1852,
+    "end": 1844,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1847
+    "start": 1839
    }
   },
   {
@@ -167,49 +167,49 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 2187,
+    "end": 2179,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2175
+    "start": 2167
    },
    "name": "Lawlean.Sym.L000319.A12.N4",
    "norm_id": "A12.N4",
    "pure": {
-    "end": 1860,
+    "end": 1852,
+    "file": "laws/L000319/lean/pure.lean",
+    "start": 1846
+   }
+  },
+  {
+   "article": "L000319.A13",
+   "fixes": {
+    "arity_variant": 1
+   },
+   "human": {
+    "end": 2191,
+    "file": "laws/L000319/lean/human.lean",
+    "start": 2181
+   },
+   "name": "Lawlean.Sym.L000319.A13.N1",
+   "norm_id": "A13.N1",
+   "pure": {
+    "end": 1859,
     "file": "laws/L000319/lean/pure.lean",
     "start": 1854
    }
   },
   {
    "article": "L000319.A13",
-   "fixes": {
-    "arity_variant": 1
-   },
    "human": {
-    "end": 2199,
+    "end": 2203,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2189
-   },
-   "name": "Lawlean.Sym.L000319.A13.N1",
-   "norm_id": "A13.N1",
-   "pure": {
-    "end": 1867,
-    "file": "laws/L000319/lean/pure.lean",
-    "start": 1862
-   }
-  },
-  {
-   "article": "L000319.A13",
-   "human": {
-    "end": 2211,
-    "file": "laws/L000319/lean/human.lean",
-    "start": 2201
+    "start": 2193
    },
    "name": "Lawlean.Sym.L000319.A13.N2",
    "norm_id": "A13.N2",
    "pure": {
-    "end": 1874,
+    "end": 1866,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1869
+    "start": 1861
    }
   },
   {
@@ -218,76 +218,76 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 2223,
+    "end": 2215,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2213
+    "start": 2205
    },
    "name": "Lawlean.Sym.L000319.A13.N4",
    "norm_id": "A13.N4",
    "pure": {
-    "end": 1881,
+    "end": 1873,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1876
+    "start": 1868
    }
   },
   {
    "article": "L000319.A14",
    "human": {
-    "end": 2235,
+    "end": 2227,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2225
+    "start": 2217
    },
    "name": "Lawlean.Sym.L000319.A14.N1",
    "norm_id": "A14.N1",
    "pure": {
-    "end": 1888,
+    "end": 1880,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1883
+    "start": 1875
    }
   },
   {
    "article": "L000319.A14",
    "human": {
-    "end": 2247,
+    "end": 2239,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2237
+    "start": 2229
    },
    "name": "Lawlean.Sym.L000319.A14.N2",
    "norm_id": "A14.N2",
    "pure": {
-    "end": 1895,
+    "end": 1887,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1890
+    "start": 1882
    }
   },
   {
    "article": "L000319.A14",
    "human": {
-    "end": 2259,
+    "end": 2251,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2249
+    "start": 2241
    },
    "name": "Lawlean.Sym.L000319.A14.N3",
    "norm_id": "A14.N3",
    "pure": {
-    "end": 1902,
+    "end": 1894,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1897
+    "start": 1889
    }
   },
   {
    "article": "L000319.A14",
    "human": {
-    "end": 2271,
+    "end": 2263,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2261
+    "start": 2253
    },
    "name": "Lawlean.Sym.L000319.A14.N4",
    "norm_id": "A14.N4",
    "pure": {
-    "end": 1909,
+    "end": 1901,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1904
+    "start": 1896
    }
   },
   {
@@ -296,16 +296,16 @@
     "shadow": 2
    },
    "human": {
-    "end": 2283,
+    "end": 2275,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2273
+    "start": 2265
    },
    "name": "Lawlean.Sym.L000319.A15.N1",
    "norm_id": "A15.N1",
    "pure": {
-    "end": 1916,
+    "end": 1908,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1911
+    "start": 1903
    }
   },
   {
@@ -315,16 +315,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 2295,
+    "end": 2287,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2285
+    "start": 2277
    },
    "name": "Lawlean.Sym.L000319.A15.N2",
    "norm_id": "A15.N2",
    "pure": {
-    "end": 1923,
+    "end": 1915,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1918
+    "start": 1910
    }
   },
   {
@@ -334,16 +334,16 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 2307,
+    "end": 2299,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2297
+    "start": 2289
    },
    "name": "Lawlean.Sym.L000319.A15_2.N1",
    "norm_id": "A15_2.N1",
    "pure": {
-    "end": 1930,
+    "end": 1922,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1925
+    "start": 1917
    }
   },
   {
@@ -352,16 +352,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 2319,
+    "end": 2311,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2309
+    "start": 2301
    },
    "name": "Lawlean.Sym.L000319.A15_2.N2",
    "norm_id": "A15_2.N2",
    "pure": {
-    "end": 1937,
+    "end": 1929,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1932
+    "start": 1924
    }
   },
   {
@@ -370,16 +370,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 2331,
+    "end": 2323,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2321
+    "start": 2313
    },
    "name": "Lawlean.Sym.L000319.A16.N1",
    "norm_id": "A16.N1",
    "pure": {
-    "end": 1944,
+    "end": 1936,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1939
+    "start": 1931
    }
   },
   {
@@ -389,16 +389,16 @@
     "shadow": 3
    },
    "human": {
-    "end": 2343,
+    "end": 2335,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2333
+    "start": 2325
    },
    "name": "Lawlean.Sym.L000319.A16.N2",
    "norm_id": "A16.N2",
    "pure": {
-    "end": 1951,
+    "end": 1943,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1946
+    "start": 1938
    }
   },
   {
@@ -407,12 +407,30 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 2357,
+    "end": 2349,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2345
+    "start": 2337
    },
    "name": "Lawlean.Sym.L000319.A17.N1",
    "norm_id": "A17.N1",
+   "pure": {
+    "end": 1951,
+    "file": "laws/L000319/lean/pure.lean",
+    "start": 1945
+   }
+  },
+  {
+   "article": "L000319.A17",
+   "fixes": {
+    "arity_variant": 2
+   },
+   "human": {
+    "end": 2363,
+    "file": "laws/L000319/lean/human.lean",
+    "start": 2351
+   },
+   "name": "Lawlean.Sym.L000319.A17.N2",
+   "norm_id": "A17.N2",
    "pure": {
     "end": 1959,
     "file": "laws/L000319/lean/pure.lean",
@@ -422,67 +440,49 @@
   {
    "article": "L000319.A17",
    "fixes": {
-    "arity_variant": 2
+    "arity_variant": 1
    },
    "human": {
-    "end": 2371,
+    "end": 2375,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2359
+    "start": 2365
    },
-   "name": "Lawlean.Sym.L000319.A17.N2",
-   "norm_id": "A17.N2",
+   "name": "Lawlean.Sym.L000319.A17.N3",
+   "norm_id": "A17.N3",
    "pure": {
-    "end": 1967,
+    "end": 1966,
     "file": "laws/L000319/lean/pure.lean",
     "start": 1961
    }
   },
   {
-   "article": "L000319.A17",
-   "fixes": {
-    "arity_variant": 1
-   },
-   "human": {
-    "end": 2383,
-    "file": "laws/L000319/lean/human.lean",
-    "start": 2373
-   },
-   "name": "Lawlean.Sym.L000319.A17.N3",
-   "norm_id": "A17.N3",
-   "pure": {
-    "end": 1974,
-    "file": "laws/L000319/lean/pure.lean",
-    "start": 1969
-   }
-  },
-  {
    "article": "L000319.A18",
    "human": {
-    "end": 2395,
+    "end": 2387,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2385
+    "start": 2377
    },
    "name": "Lawlean.Sym.L000319.A18.N1",
    "norm_id": "A18.N1",
    "pure": {
-    "end": 1981,
+    "end": 1973,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1976
+    "start": 1968
    }
   },
   {
    "article": "L000319.A18",
    "human": {
-    "end": 2407,
+    "end": 2399,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2397
+    "start": 2389
    },
    "name": "Lawlean.Sym.L000319.A18.N2",
    "norm_id": "A18.N2",
    "pure": {
-    "end": 1988,
+    "end": 1980,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1983
+    "start": 1975
    }
   },
   {
@@ -491,16 +491,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 2419,
+    "end": 2411,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2409
+    "start": 2401
    },
    "name": "Lawlean.Sym.L000319.A18.N3",
    "norm_id": "A18.N3",
    "pure": {
-    "end": 1995,
+    "end": 1987,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1990
+    "start": 1982
    }
   },
   {
@@ -509,16 +509,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 2431,
+    "end": 2423,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2421
+    "start": 2413
    },
    "name": "Lawlean.Sym.L000319.A19.N1",
    "norm_id": "A19.N1",
    "pure": {
-    "end": 2002,
+    "end": 1994,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1997
+    "start": 1989
    }
   },
   {
@@ -527,241 +527,241 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 2443,
+    "end": 2435,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2433
+    "start": 2425
    },
    "name": "Lawlean.Sym.L000319.A19.N2",
    "norm_id": "A19.N2",
    "pure": {
-    "end": 2009,
+    "end": 2001,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2004
+    "start": 1996
    }
   },
   {
    "article": "L000319.A2",
    "human": {
-    "end": 1424,
+    "end": 1416,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1414
+    "start": 1406
    },
    "name": "Lawlean.Sym.L000319.A2.N1",
    "norm_id": "A2.N1",
    "pure": {
-    "end": 1400,
+    "end": 1392,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1395
+    "start": 1387
    }
   },
   {
    "article": "L000319.A2",
    "human": {
-    "end": 1520,
+    "end": 1512,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1510
+    "start": 1502
    },
    "name": "Lawlean.Sym.L000319.A2.N10",
    "norm_id": "A2.N10",
    "pure": {
-    "end": 1456,
+    "end": 1448,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1451
+    "start": 1443
    }
   },
   {
    "article": "L000319.A2",
    "human": {
-    "end": 1532,
+    "end": 1524,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1522
+    "start": 1514
    },
    "name": "Lawlean.Sym.L000319.A2.N11",
    "norm_id": "A2.N11",
    "pure": {
-    "end": 1463,
+    "end": 1455,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1458
+    "start": 1450
    }
   },
   {
    "article": "L000319.A2",
    "human": {
-    "end": 1544,
+    "end": 1536,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1534
+    "start": 1526
    },
    "name": "Lawlean.Sym.L000319.A2.N12",
    "norm_id": "A2.N12",
    "pure": {
-    "end": 1470,
+    "end": 1462,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1465
+    "start": 1457
    }
   },
   {
    "article": "L000319.A2",
    "human": {
-    "end": 1556,
+    "end": 1548,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1546
+    "start": 1538
    },
    "name": "Lawlean.Sym.L000319.A2.N13",
    "norm_id": "A2.N13",
    "pure": {
-    "end": 1477,
+    "end": 1469,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1472
+    "start": 1464
    }
   },
   {
    "article": "L000319.A2",
    "human": {
-    "end": 1568,
+    "end": 1560,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1558
+    "start": 1550
    },
    "name": "Lawlean.Sym.L000319.A2.N14",
    "norm_id": "A2.N14",
    "pure": {
-    "end": 1484,
+    "end": 1476,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1479
+    "start": 1471
    }
   },
   {
    "article": "L000319.A2",
    "human": {
-    "end": 1580,
+    "end": 1572,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1570
+    "start": 1562
    },
    "name": "Lawlean.Sym.L000319.A2.N15",
    "norm_id": "A2.N15",
    "pure": {
-    "end": 1491,
+    "end": 1483,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1486
+    "start": 1478
    }
   },
   {
    "article": "L000319.A2",
    "human": {
-    "end": 1592,
+    "end": 1584,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1582
+    "start": 1574
    },
    "name": "Lawlean.Sym.L000319.A2.N16",
    "norm_id": "A2.N16",
    "pure": {
-    "end": 1498,
+    "end": 1490,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1493
+    "start": 1485
    }
   },
   {
    "article": "L000319.A2",
    "human": {
-    "end": 1436,
+    "end": 1428,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1426
+    "start": 1418
    },
    "name": "Lawlean.Sym.L000319.A2.N2",
    "norm_id": "A2.N2",
    "pure": {
-    "end": 1407,
+    "end": 1399,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1402
+    "start": 1394
    }
   },
   {
    "article": "L000319.A2",
    "human": {
-    "end": 1448,
+    "end": 1440,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1438
+    "start": 1430
    },
    "name": "Lawlean.Sym.L000319.A2.N3",
    "norm_id": "A2.N3",
    "pure": {
-    "end": 1414,
+    "end": 1406,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1409
+    "start": 1401
    }
   },
   {
    "article": "L000319.A2",
    "human": {
-    "end": 1460,
+    "end": 1452,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1450
+    "start": 1442
    },
    "name": "Lawlean.Sym.L000319.A2.N5",
    "norm_id": "A2.N5",
    "pure": {
-    "end": 1421,
+    "end": 1413,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1416
+    "start": 1408
    }
   },
   {
    "article": "L000319.A2",
    "human": {
-    "end": 1472,
+    "end": 1464,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1462
+    "start": 1454
    },
    "name": "Lawlean.Sym.L000319.A2.N6",
    "norm_id": "A2.N6",
    "pure": {
-    "end": 1428,
+    "end": 1420,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1423
+    "start": 1415
    }
   },
   {
    "article": "L000319.A2",
    "human": {
-    "end": 1484,
+    "end": 1476,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1474
+    "start": 1466
    },
    "name": "Lawlean.Sym.L000319.A2.N7",
    "norm_id": "A2.N7",
    "pure": {
-    "end": 1435,
+    "end": 1427,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1430
+    "start": 1422
    }
   },
   {
    "article": "L000319.A2",
    "human": {
-    "end": 1496,
+    "end": 1488,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1486
+    "start": 1478
    },
    "name": "Lawlean.Sym.L000319.A2.N8",
    "norm_id": "A2.N8",
    "pure": {
-    "end": 1442,
+    "end": 1434,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1437
+    "start": 1429
    }
   },
   {
    "article": "L000319.A2",
    "human": {
-    "end": 1508,
+    "end": 1500,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1498
+    "start": 1490
    },
    "name": "Lawlean.Sym.L000319.A2.N9",
    "norm_id": "A2.N9",
    "pure": {
-    "end": 1449,
+    "end": 1441,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1444
+    "start": 1436
    }
   },
   {
@@ -770,16 +770,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 2455,
+    "end": 2447,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2445
+    "start": 2437
    },
    "name": "Lawlean.Sym.L000319.A20.N1",
    "norm_id": "A20.N1",
    "pure": {
-    "end": 2016,
+    "end": 2008,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2011
+    "start": 2003
    }
   },
   {
@@ -788,16 +788,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 2467,
+    "end": 2459,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2457
+    "start": 2449
    },
    "name": "Lawlean.Sym.L000319.A20.N2",
    "norm_id": "A20.N2",
    "pure": {
-    "end": 2023,
+    "end": 2015,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2018
+    "start": 2010
    }
   },
   {
@@ -806,16 +806,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 2479,
+    "end": 2471,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2469
+    "start": 2461
    },
    "name": "Lawlean.Sym.L000319.A20.N3",
    "norm_id": "A20.N3",
    "pure": {
-    "end": 2030,
+    "end": 2022,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2025
+    "start": 2017
    }
   },
   {
@@ -824,16 +824,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 2491,
+    "end": 2483,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2481
+    "start": 2473
    },
    "name": "Lawlean.Sym.L000319.A20.N4",
    "norm_id": "A20.N4",
    "pure": {
-    "end": 2037,
+    "end": 2029,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2032
+    "start": 2024
    }
   },
   {
@@ -842,16 +842,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 2503,
+    "end": 2495,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2493
+    "start": 2485
    },
    "name": "Lawlean.Sym.L000319.A20.N5",
    "norm_id": "A20.N5",
    "pure": {
-    "end": 2044,
+    "end": 2036,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2039
+    "start": 2031
    }
   },
   {
@@ -860,46 +860,46 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 2514,
+    "end": 2506,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2505
+    "start": 2497
    },
    "name": "Lawlean.Sym.L000319.A22.N1",
    "norm_id": "A22.N1",
    "pure": {
-    "end": 2051,
+    "end": 2043,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2046
+    "start": 2038
    }
   },
   {
    "article": "L000319.A23",
    "human": {
-    "end": 2526,
+    "end": 2518,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2516
+    "start": 2508
    },
    "name": "Lawlean.Sym.L000319.A23.N1",
    "norm_id": "A23.N1",
    "pure": {
-    "end": 2058,
+    "end": 2050,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2053
+    "start": 2045
    }
   },
   {
    "article": "L000319.A23",
    "human": {
-    "end": 2538,
+    "end": 2530,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2528
+    "start": 2520
    },
    "name": "Lawlean.Sym.L000319.A23.N2",
    "norm_id": "A23.N2",
    "pure": {
-    "end": 2065,
+    "end": 2057,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2060
+    "start": 2052
    }
   },
   {
@@ -908,16 +908,16 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 2549,
+    "end": 2541,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2540
+    "start": 2532
    },
    "name": "Lawlean.Sym.L000319.A23.N3",
    "norm_id": "A23.N3",
    "pure": {
-    "end": 2072,
+    "end": 2064,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2067
+    "start": 2059
    }
   },
   {
@@ -926,16 +926,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 2561,
+    "end": 2553,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2551
+    "start": 2543
    },
    "name": "Lawlean.Sym.L000319.A24.N1",
    "norm_id": "A24.N1",
    "pure": {
-    "end": 2079,
+    "end": 2071,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2074
+    "start": 2066
    }
   },
   {
@@ -944,31 +944,31 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 2577,
+    "end": 2569,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2563
+    "start": 2555
    },
    "name": "Lawlean.Sym.L000319.A26.N1",
    "norm_id": "A26.N1",
    "pure": {
-    "end": 2088,
+    "end": 2080,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2081
+    "start": 2073
    }
   },
   {
    "article": "L000319.A27",
    "human": {
-    "end": 2588,
+    "end": 2580,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2579
+    "start": 2571
    },
    "name": "Lawlean.Sym.L000319.A27.N1",
    "norm_id": "A27.N1",
    "pure": {
-    "end": 2095,
+    "end": 2087,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2090
+    "start": 2082
    }
   },
   {
@@ -977,16 +977,16 @@
     "auto_declared": 2
    },
    "human": {
-    "end": 2599,
+    "end": 2591,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2590
+    "start": 2582
    },
    "name": "Lawlean.Sym.L000319.A27.N2",
    "norm_id": "A27.N2",
    "pure": {
-    "end": 2102,
+    "end": 2094,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2097
+    "start": 2089
    }
   },
   {
@@ -997,46 +997,46 @@
     "shadow": 1
    },
    "human": {
-    "end": 2610,
+    "end": 2602,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2601
+    "start": 2593
    },
    "name": "Lawlean.Sym.L000319.A27.N3",
    "norm_id": "A27.N3",
    "pure": {
-    "end": 2109,
+    "end": 2101,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2104
+    "start": 2096
    }
   },
   {
    "article": "L000319.A27",
    "human": {
-    "end": 2622,
+    "end": 2614,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2612
+    "start": 2604
    },
    "name": "Lawlean.Sym.L000319.A27.N5",
    "norm_id": "A27.N5",
    "pure": {
-    "end": 2116,
+    "end": 2108,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2111
+    "start": 2103
    }
   },
   {
    "article": "L000319",
    "human": {
-    "end": 3779,
+    "end": 3772,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3774
+    "start": 3767
    },
    "name": "Lawlean.Sym.L000319.A27.P3",
    "norm_id": "A27.P3",
    "pure": {
-    "end": 2815,
+    "end": 2808,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2812
+    "start": 2805
    }
   },
   {
@@ -1045,16 +1045,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 2634,
+    "end": 2626,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2624
+    "start": 2616
    },
    "name": "Lawlean.Sym.L000319.A27_2.N1",
    "norm_id": "A27_2.N1",
    "pure": {
-    "end": 2123,
+    "end": 2115,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2118
+    "start": 2110
    }
   },
   {
@@ -1063,31 +1063,31 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 2646,
+    "end": 2638,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2636
+    "start": 2628
    },
    "name": "Lawlean.Sym.L000319.A28.N1",
    "norm_id": "A28.N1",
    "pure": {
-    "end": 2130,
+    "end": 2122,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2125
+    "start": 2117
    }
   },
   {
    "article": "L000319.A28",
    "human": {
-    "end": 2658,
+    "end": 2650,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2648
+    "start": 2640
    },
    "name": "Lawlean.Sym.L000319.A28.N2",
    "norm_id": "A28.N2",
    "pure": {
-    "end": 2137,
+    "end": 2129,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2132
+    "start": 2124
    }
   },
   {
@@ -1096,31 +1096,31 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 2670,
+    "end": 2662,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2660
+    "start": 2652
    },
    "name": "Lawlean.Sym.L000319.A28.N3",
    "norm_id": "A28.N3",
    "pure": {
-    "end": 2144,
+    "end": 2136,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2139
+    "start": 2131
    }
   },
   {
    "article": "L000319.A28",
    "human": {
-    "end": 2683,
+    "end": 2675,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2672
+    "start": 2664
    },
    "name": "Lawlean.Sym.L000319.A28.N4",
    "norm_id": "A28.N4",
    "pure": {
-    "end": 2152,
+    "end": 2144,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2146
+    "start": 2138
    }
   },
   {
@@ -1129,31 +1129,31 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 2694,
+    "end": 2686,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2685
+    "start": 2677
    },
    "name": "Lawlean.Sym.L000319.A28.N5",
    "norm_id": "A28.N5",
    "pure": {
-    "end": 2159,
+    "end": 2151,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2154
+    "start": 2146
    }
   },
   {
    "article": "L000319.A28",
    "human": {
-    "end": 2705,
+    "end": 2697,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2696
+    "start": 2688
    },
    "name": "Lawlean.Sym.L000319.A28.N6",
    "norm_id": "A28.N6",
    "pure": {
-    "end": 2166,
+    "end": 2158,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2161
+    "start": 2153
    }
   },
   {
@@ -1163,16 +1163,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 2717,
+    "end": 2709,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2707
+    "start": 2699
    },
    "name": "Lawlean.Sym.L000319.A29.N1",
    "norm_id": "A29.N1",
    "pure": {
-    "end": 2173,
+    "end": 2165,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2168
+    "start": 2160
    }
   },
   {
@@ -1182,31 +1182,31 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 2728,
+    "end": 2720,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2719
+    "start": 2711
    },
    "name": "Lawlean.Sym.L000319.A29.N2",
    "norm_id": "A29.N2",
    "pure": {
-    "end": 2180,
+    "end": 2172,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2175
+    "start": 2167
    }
   },
   {
    "article": "L000319.A29",
    "human": {
-    "end": 2739,
+    "end": 2731,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2730
+    "start": 2722
    },
    "name": "Lawlean.Sym.L000319.A29.N3",
    "norm_id": "A29.N3",
    "pure": {
-    "end": 2187,
+    "end": 2179,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2182
+    "start": 2174
    }
   },
   {
@@ -1215,31 +1215,31 @@
     "shadow": 1
    },
    "human": {
-    "end": 1604,
+    "end": 1596,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1594
+    "start": 1586
    },
    "name": "Lawlean.Sym.L000319.A3.N1",
    "norm_id": "A3.N1",
    "pure": {
-    "end": 1505,
+    "end": 1497,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1500
+    "start": 1492
    }
   },
   {
    "article": "L000319.A3",
    "human": {
-    "end": 1616,
+    "end": 1608,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1606
+    "start": 1598
    },
    "name": "Lawlean.Sym.L000319.A3.N2",
    "norm_id": "A3.N2",
    "pure": {
-    "end": 1512,
+    "end": 1504,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1507
+    "start": 1499
    }
   },
   {
@@ -1249,61 +1249,61 @@
     "shadow": 1
    },
    "human": {
-    "end": 1628,
+    "end": 1620,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1618
+    "start": 1610
    },
    "name": "Lawlean.Sym.L000319.A3.N3",
    "norm_id": "A3.N3",
    "pure": {
-    "end": 1519,
+    "end": 1511,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1514
+    "start": 1506
    }
   },
   {
    "article": "L000319.A30",
    "human": {
-    "end": 2751,
+    "end": 2743,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2741
+    "start": 2733
    },
    "name": "Lawlean.Sym.L000319.A30.N1",
    "norm_id": "A30.N1",
    "pure": {
-    "end": 2194,
+    "end": 2186,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2189
+    "start": 2181
    }
   },
   {
    "article": "L000319.A30",
    "human": {
-    "end": 2762,
+    "end": 2754,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2753
+    "start": 2745
    },
    "name": "Lawlean.Sym.L000319.A30.N2",
    "norm_id": "A30.N2",
    "pure": {
-    "end": 2201,
+    "end": 2193,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2196
+    "start": 2188
    }
   },
   {
    "article": "L000319.A30",
    "human": {
-    "end": 2773,
+    "end": 2765,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2764
+    "start": 2756
    },
    "name": "Lawlean.Sym.L000319.A30.N3",
    "norm_id": "A30.N3",
    "pure": {
-    "end": 2208,
+    "end": 2200,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2203
+    "start": 2195
    }
   },
   {
@@ -1312,16 +1312,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 2784,
+    "end": 2776,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2775
+    "start": 2767
    },
    "name": "Lawlean.Sym.L000319.A30.N4",
    "norm_id": "A30.N4",
    "pure": {
-    "end": 2215,
+    "end": 2207,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2210
+    "start": 2202
    }
   },
   {
@@ -1330,16 +1330,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 2800,
+    "end": 2792,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2786
+    "start": 2778
    },
    "name": "Lawlean.Sym.L000319.A31.N1",
    "norm_id": "A31.N1",
    "pure": {
-    "end": 2224,
+    "end": 2216,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2217
+    "start": 2209
    }
   },
   {
@@ -1349,16 +1349,16 @@
     "implicit_exists": 2
    },
    "human": {
-    "end": 2816,
+    "end": 2808,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2802
+    "start": 2794
    },
    "name": "Lawlean.Sym.L000319.A31.N2",
    "norm_id": "A31.N2",
    "pure": {
-    "end": 2233,
+    "end": 2225,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2226
+    "start": 2218
    }
   },
   {
@@ -1367,16 +1367,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 2830,
+    "end": 2822,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2818
+    "start": 2810
    },
    "name": "Lawlean.Sym.L000319.A31.N3",
    "norm_id": "A31.N3",
    "pure": {
-    "end": 2241,
+    "end": 2233,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2235
+    "start": 2227
    }
   },
   {
@@ -1385,31 +1385,31 @@
     "shadow": 1
    },
    "human": {
-    "end": 2842,
+    "end": 2834,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2832
+    "start": 2824
    },
    "name": "Lawlean.Sym.L000319.A32.N1",
    "norm_id": "A32.N1",
    "pure": {
-    "end": 2248,
+    "end": 2240,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2243
+    "start": 2235
    }
   },
   {
    "article": "L000319.A33",
    "human": {
-    "end": 2854,
+    "end": 2846,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2844
+    "start": 2836
    },
    "name": "Lawlean.Sym.L000319.A33.N1",
    "norm_id": "A33.N1",
    "pure": {
-    "end": 2255,
+    "end": 2247,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2250
+    "start": 2242
    }
   },
   {
@@ -1418,16 +1418,16 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 2866,
+    "end": 2858,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2856
+    "start": 2848
    },
    "name": "Lawlean.Sym.L000319.A33.N2",
    "norm_id": "A33.N2",
    "pure": {
-    "end": 2262,
+    "end": 2254,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2257
+    "start": 2249
    }
   },
   {
@@ -1437,16 +1437,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 2878,
+    "end": 2870,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2868
+    "start": 2860
    },
    "name": "Lawlean.Sym.L000319.A34.N1",
    "norm_id": "A34.N1",
    "pure": {
-    "end": 2269,
+    "end": 2261,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2264
+    "start": 2256
    }
   },
   {
@@ -1455,16 +1455,16 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 2892,
+    "end": 2884,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2880
+    "start": 2872
    },
    "name": "Lawlean.Sym.L000319.A35.N1",
    "norm_id": "A35.N1",
    "pure": {
-    "end": 2277,
+    "end": 2269,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2271
+    "start": 2263
    }
   },
   {
@@ -1473,16 +1473,16 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 2904,
+    "end": 2896,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2894
+    "start": 2886
    },
    "name": "Lawlean.Sym.L000319.A35.N2",
    "norm_id": "A35.N2",
    "pure": {
-    "end": 2284,
+    "end": 2276,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2279
+    "start": 2271
    }
   },
   {
@@ -1492,16 +1492,16 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 2916,
+    "end": 2908,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2906
+    "start": 2898
    },
    "name": "Lawlean.Sym.L000319.A35.N3",
    "norm_id": "A35.N3",
    "pure": {
-    "end": 2291,
+    "end": 2283,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2286
+    "start": 2278
    }
   },
   {
@@ -1510,31 +1510,31 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 2928,
+    "end": 2920,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2918
+    "start": 2910
    },
    "name": "Lawlean.Sym.L000319.A35.N4",
    "norm_id": "A35.N4",
    "pure": {
-    "end": 2298,
+    "end": 2290,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2293
+    "start": 2285
    }
   },
   {
    "article": "L000319.A35",
    "human": {
-    "end": 2940,
+    "end": 2932,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2930
+    "start": 2922
    },
    "name": "Lawlean.Sym.L000319.A35.N5",
    "norm_id": "A35.N5",
    "pure": {
-    "end": 2305,
+    "end": 2297,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2300
+    "start": 2292
    }
   },
   {
@@ -1544,61 +1544,61 @@
     "shadow": 2
    },
    "human": {
-    "end": 2952,
+    "end": 2944,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2942
+    "start": 2934
    },
    "name": "Lawlean.Sym.L000319.A36.N1",
    "norm_id": "A36.N1",
    "pure": {
-    "end": 2312,
+    "end": 2304,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2307
+    "start": 2299
    }
   },
   {
    "article": "L000319.A37",
    "human": {
-    "end": 2966,
+    "end": 2958,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2954
+    "start": 2946
    },
    "name": "Lawlean.Sym.L000319.A37.N1",
    "norm_id": "A37.N1",
    "pure": {
-    "end": 2320,
+    "end": 2312,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2314
+    "start": 2306
    }
   },
   {
    "article": "L000319",
    "human": {
-    "end": 3786,
+    "end": 3779,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3781
+    "start": 3774
    },
    "name": "Lawlean.Sym.L000319.A37.P2",
    "norm_id": "A37.P2",
    "pure": {
-    "end": 2820,
+    "end": 2813,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2817
+    "start": 2810
    }
   },
   {
    "article": "L000319.A38",
    "human": {
-    "end": 2978,
+    "end": 2970,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2968
+    "start": 2960
    },
    "name": "Lawlean.Sym.L000319.A38.N1",
    "norm_id": "A38.N1",
    "pure": {
-    "end": 2327,
+    "end": 2319,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2322
+    "start": 2314
    }
   },
   {
@@ -1607,16 +1607,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 1640,
+    "end": 1632,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1630
+    "start": 1622
    },
    "name": "Lawlean.Sym.L000319.A4.N1",
    "norm_id": "A4.N1",
    "pure": {
-    "end": 1526,
+    "end": 1518,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1521
+    "start": 1513
    }
   },
   {
@@ -1625,16 +1625,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 1654,
+    "end": 1646,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1642
+    "start": 1634
    },
    "name": "Lawlean.Sym.L000319.A4.N2",
    "norm_id": "A4.N2",
    "pure": {
-    "end": 1534,
+    "end": 1526,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1528
+    "start": 1520
    }
   },
   {
@@ -1645,16 +1645,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 2990,
+    "end": 2982,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2980
+    "start": 2972
    },
    "name": "Lawlean.Sym.L000319.A42.N1",
    "norm_id": "A42.N1",
    "pure": {
-    "end": 2334,
+    "end": 2326,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2329
+    "start": 2321
    }
   },
   {
@@ -1665,16 +1665,16 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 3002,
+    "end": 2994,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2992
+    "start": 2984
    },
    "name": "Lawlean.Sym.L000319.A42.N2",
    "norm_id": "A42.N2",
    "pure": {
-    "end": 2341,
+    "end": 2333,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2336
+    "start": 2328
    }
   },
   {
@@ -1684,16 +1684,16 @@
     "nested_arg": 1
    },
    "human": {
-    "end": 3013,
+    "end": 3005,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3004
+    "start": 2996
    },
    "name": "Lawlean.Sym.L000319.A42.N3",
    "norm_id": "A42.N3",
    "pure": {
-    "end": 2348,
+    "end": 2340,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2343
+    "start": 2335
    }
   },
   {
@@ -1706,31 +1706,31 @@
     "shadow": 1
    },
    "human": {
-    "end": 3025,
+    "end": 3017,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3015
+    "start": 3007
    },
    "name": "Lawlean.Sym.L000319.A42.N4",
    "norm_id": "A42.N4",
    "pure": {
-    "end": 2355,
+    "end": 2347,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2350
+    "start": 2342
    }
   },
   {
    "article": "L000319.A42",
    "human": {
-    "end": 3037,
+    "end": 3029,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3027
+    "start": 3019
    },
    "name": "Lawlean.Sym.L000319.A42.N5",
    "norm_id": "A42.N5",
    "pure": {
-    "end": 2362,
+    "end": 2354,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2357
+    "start": 2349
    }
   },
   {
@@ -1741,16 +1741,16 @@
     "shadow": 2
    },
    "human": {
-    "end": 3051,
+    "end": 3043,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3039
+    "start": 3031
    },
    "name": "Lawlean.Sym.L000319.A43.N1",
    "norm_id": "A43.N1",
    "pure": {
-    "end": 2370,
+    "end": 2362,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2364
+    "start": 2356
    }
   },
   {
@@ -1761,16 +1761,16 @@
     "constant_arg": 2
    },
    "human": {
-    "end": 3065,
+    "end": 3057,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3053
+    "start": 3045
    },
    "name": "Lawlean.Sym.L000319.A43.N2",
    "norm_id": "A43.N2",
    "pure": {
-    "end": 2378,
+    "end": 2370,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2372
+    "start": 2364
    }
   },
   {
@@ -1782,16 +1782,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 3077,
+    "end": 3069,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3067
+    "start": 3059
    },
    "name": "Lawlean.Sym.L000319.A43.N3",
    "norm_id": "A43.N3",
    "pure": {
-    "end": 2385,
+    "end": 2377,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2380
+    "start": 2372
    }
   },
   {
@@ -1801,16 +1801,16 @@
     "shadow": 2
    },
    "human": {
-    "end": 3091,
+    "end": 3083,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3079
+    "start": 3071
    },
    "name": "Lawlean.Sym.L000319.A44.N1",
    "norm_id": "A44.N1",
    "pure": {
-    "end": 2393,
+    "end": 2385,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2387
+    "start": 2379
    }
   },
   {
@@ -1820,16 +1820,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 3102,
+    "end": 3094,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3093
+    "start": 3085
    },
    "name": "Lawlean.Sym.L000319.A44.N2",
    "norm_id": "A44.N2",
    "pure": {
-    "end": 2400,
+    "end": 2392,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2395
+    "start": 2387
    }
   },
   {
@@ -1838,46 +1838,46 @@
     "auto_declared": 2
    },
    "human": {
-    "end": 3114,
+    "end": 3106,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3104
+    "start": 3096
    },
    "name": "Lawlean.Sym.L000319.A45.N1",
    "norm_id": "A45.N1",
    "pure": {
-    "end": 2407,
+    "end": 2399,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2402
+    "start": 2394
    }
   },
   {
    "article": "L000319.A45",
    "human": {
-    "end": 3125,
+    "end": 3117,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3116
+    "start": 3108
    },
    "name": "Lawlean.Sym.L000319.A45.N2",
    "norm_id": "A45.N2",
    "pure": {
-    "end": 2414,
+    "end": 2406,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2409
+    "start": 2401
    }
   },
   {
    "article": "L000319.A45",
    "human": {
-    "end": 3136,
+    "end": 3128,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3127
+    "start": 3119
    },
    "name": "Lawlean.Sym.L000319.A45.N3",
    "norm_id": "A45.N3",
    "pure": {
-    "end": 2421,
+    "end": 2413,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2416
+    "start": 2408
    }
   },
   {
@@ -1886,31 +1886,31 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 3147,
+    "end": 3139,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3138
+    "start": 3130
    },
    "name": "Lawlean.Sym.L000319.A45.N4",
    "norm_id": "A45.N4",
    "pure": {
-    "end": 2428,
+    "end": 2420,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2423
+    "start": 2415
    }
   },
   {
    "article": "L000319.A46",
    "human": {
-    "end": 3159,
+    "end": 3151,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3149
+    "start": 3141
    },
    "name": "Lawlean.Sym.L000319.A46.N1",
    "norm_id": "A46.N1",
    "pure": {
-    "end": 2435,
+    "end": 2427,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2430
+    "start": 2422
    }
   },
   {
@@ -1919,12 +1919,30 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 3173,
+    "end": 3165,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3161
+    "start": 3153
    },
    "name": "Lawlean.Sym.L000319.A47.N1",
    "norm_id": "A47.N1",
+   "pure": {
+    "end": 2435,
+    "file": "laws/L000319/lean/pure.lean",
+    "start": 2429
+   }
+  },
+  {
+   "article": "L000319.A48",
+   "fixes": {
+    "arity_variant": 2
+   },
+   "human": {
+    "end": 3179,
+    "file": "laws/L000319/lean/human.lean",
+    "start": 3167
+   },
+   "name": "Lawlean.Sym.L000319.A48.N1",
+   "norm_id": "A48.N1",
    "pure": {
     "end": 2443,
     "file": "laws/L000319/lean/pure.lean",
@@ -1934,17 +1952,21 @@
   {
    "article": "L000319.A48",
    "fixes": {
-    "arity_variant": 2
+    "arity_variant": 1,
+    "auto_declared": 1,
+    "constant_arg": 2,
+    "implicit_exists": 1,
+    "shadow": 1
    },
    "human": {
-    "end": 3187,
+    "end": 3190,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3175
+    "start": 3181
    },
-   "name": "Lawlean.Sym.L000319.A48.N1",
-   "norm_id": "A48.N1",
+   "name": "Lawlean.Sym.L000319.A48.N2",
+   "norm_id": "A48.N2",
    "pure": {
-    "end": 2451,
+    "end": 2450,
     "file": "laws/L000319/lean/pure.lean",
     "start": 2445
    }
@@ -1952,45 +1974,22 @@
   {
    "article": "L000319.A48",
    "fixes": {
-    "arity_variant": 1,
-    "auto_declared": 2,
-    "constant_arg": 2,
-    "implicit_exists": 1,
-    "shadow": 1
-   },
-   "human": {
-    "end": 3198,
-    "file": "laws/L000319/lean/human.lean",
-    "start": 3189
-   },
-   "name": "Lawlean.Sym.L000319.A48.N2",
-   "norm_id": "A48.N2",
-   "pure": {
-    "end": 2458,
-    "file": "laws/L000319/lean/pure.lean",
-    "start": 2453
-   }
-  },
-  {
-   "article": "L000319.A48",
-   "fixes": {
     "arity_variant": 2,
-    "auto_declared": 1,
     "constant_arg": 1,
     "implicit_exists": 2,
     "shadow": 1
    },
    "human": {
-    "end": 3209,
+    "end": 3201,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3200
+    "start": 3192
    },
    "name": "Lawlean.Sym.L000319.A48.N3",
    "norm_id": "A48.N3",
    "pure": {
-    "end": 2465,
+    "end": 2457,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2460
+    "start": 2452
    }
   },
   {
@@ -2000,16 +1999,16 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 3793,
+    "end": 3786,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3788
+    "start": 3781
    },
    "name": "Lawlean.Sym.L000319.A48.P4",
    "norm_id": "L000319.A48.P4",
    "pure": {
-    "end": 2825,
+    "end": 2818,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2822
+    "start": 2815
    }
   },
   {
@@ -2019,16 +2018,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 3220,
+    "end": 3212,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3211
+    "start": 3203
    },
    "name": "Lawlean.Sym.L000319.A49.N1",
    "norm_id": "A49.N1",
    "pure": {
-    "end": 2472,
+    "end": 2464,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2467
+    "start": 2459
    }
   },
   {
@@ -2037,16 +2036,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 3231,
+    "end": 3223,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3222
+    "start": 3214
    },
    "name": "Lawlean.Sym.L000319.A49.N2",
    "norm_id": "A49.N2",
    "pure": {
-    "end": 2479,
+    "end": 2471,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2474
+    "start": 2466
    }
   },
   {
@@ -2055,16 +2054,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 3244,
+    "end": 3236,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3233
+    "start": 3225
    },
    "name": "Lawlean.Sym.L000319.A49.N3",
    "norm_id": "A49.N3",
    "pure": {
-    "end": 2487,
+    "end": 2479,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2481
+    "start": 2473
    }
   },
   {
@@ -2073,16 +2072,16 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 3256,
+    "end": 3248,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3246
+    "start": 3238
    },
    "name": "Lawlean.Sym.L000319.A49_2.N1",
    "norm_id": "A49_2.N1",
    "pure": {
-    "end": 2494,
+    "end": 2486,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2489
+    "start": 2481
    }
   },
   {
@@ -2091,136 +2090,136 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 1665,
+    "end": 1657,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1656
+    "start": 1648
    },
    "name": "Lawlean.Sym.L000319.A5.N1",
    "norm_id": "A5.N1",
    "pure": {
-    "end": 1541,
+    "end": 1533,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1536
+    "start": 1528
    }
   },
   {
    "article": "L000319.A5",
    "human": {
-    "end": 1765,
+    "end": 1757,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1756
+    "start": 1748
    },
    "name": "Lawlean.Sym.L000319.A5.N10",
    "norm_id": "A5.N10",
    "pure": {
-    "end": 1604,
+    "end": 1596,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1599
+    "start": 1591
    }
   },
   {
    "article": "L000319.A5",
    "human": {
-    "end": 1776,
+    "end": 1768,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1767
+    "start": 1759
    },
    "name": "Lawlean.Sym.L000319.A5.N11",
    "norm_id": "A5.N11",
    "pure": {
-    "end": 1611,
+    "end": 1603,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1606
+    "start": 1598
    }
   },
   {
    "article": "L000319.A5",
    "human": {
-    "end": 1787,
+    "end": 1779,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1778
+    "start": 1770
    },
    "name": "Lawlean.Sym.L000319.A5.N12",
    "norm_id": "A5.N12",
    "pure": {
-    "end": 1618,
+    "end": 1610,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1613
+    "start": 1605
    }
   },
   {
    "article": "L000319.A5",
    "human": {
-    "end": 1798,
+    "end": 1790,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1789
+    "start": 1781
    },
    "name": "Lawlean.Sym.L000319.A5.N13",
    "norm_id": "A5.N13",
    "pure": {
-    "end": 1625,
+    "end": 1617,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1620
+    "start": 1612
    }
   },
   {
    "article": "L000319.A5",
    "human": {
-    "end": 1809,
+    "end": 1801,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1800
+    "start": 1792
    },
    "name": "Lawlean.Sym.L000319.A5.N14",
    "norm_id": "A5.N14",
    "pure": {
-    "end": 1632,
+    "end": 1624,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1627
+    "start": 1619
    }
   },
   {
    "article": "L000319.A5",
    "human": {
-    "end": 1820,
+    "end": 1812,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1811
+    "start": 1803
    },
    "name": "Lawlean.Sym.L000319.A5.N15",
    "norm_id": "A5.N15",
    "pure": {
-    "end": 1639,
+    "end": 1631,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1634
+    "start": 1626
    }
   },
   {
    "article": "L000319.A5",
    "human": {
-    "end": 1831,
+    "end": 1823,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1822
+    "start": 1814
    },
    "name": "Lawlean.Sym.L000319.A5.N16",
    "norm_id": "A5.N16",
    "pure": {
-    "end": 1646,
+    "end": 1638,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1641
+    "start": 1633
    }
   },
   {
    "article": "L000319.A5",
    "human": {
-    "end": 1842,
+    "end": 1834,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1833
+    "start": 1825
    },
    "name": "Lawlean.Sym.L000319.A5.N17",
    "norm_id": "A5.N17",
    "pure": {
-    "end": 1653,
+    "end": 1645,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1648
+    "start": 1640
    }
   },
   {
@@ -2229,16 +2228,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 1856,
+    "end": 1848,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1844
+    "start": 1836
    },
    "name": "Lawlean.Sym.L000319.A5.N18",
    "norm_id": "A5.N18",
    "pure": {
-    "end": 1661,
+    "end": 1653,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1655
+    "start": 1647
    }
   },
   {
@@ -2247,31 +2246,31 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 1867,
+    "end": 1859,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1858
+    "start": 1850
    },
    "name": "Lawlean.Sym.L000319.A5.N19",
    "norm_id": "A5.N19",
    "pure": {
-    "end": 1668,
+    "end": 1660,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1663
+    "start": 1655
    }
   },
   {
    "article": "L000319.A5",
    "human": {
-    "end": 1677,
+    "end": 1669,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1667
+    "start": 1659
    },
    "name": "Lawlean.Sym.L000319.A5.N2",
    "norm_id": "A5.N2",
    "pure": {
-    "end": 1548,
+    "end": 1540,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1543
+    "start": 1535
    }
   },
   {
@@ -2281,121 +2280,121 @@
     "shadow": 1
    },
    "human": {
-    "end": 1878,
+    "end": 1870,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1869
+    "start": 1861
    },
    "name": "Lawlean.Sym.L000319.A5.N20",
    "norm_id": "A5.N20",
    "pure": {
-    "end": 1675,
+    "end": 1667,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1670
+    "start": 1662
    }
   },
   {
    "article": "L000319.A5",
    "human": {
-    "end": 1688,
+    "end": 1680,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1679
+    "start": 1671
    },
    "name": "Lawlean.Sym.L000319.A5.N3",
    "norm_id": "A5.N3",
    "pure": {
-    "end": 1555,
+    "end": 1547,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1550
+    "start": 1542
    }
   },
   {
    "article": "L000319.A5",
    "human": {
-    "end": 1699,
+    "end": 1691,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1690
+    "start": 1682
    },
    "name": "Lawlean.Sym.L000319.A5.N4",
    "norm_id": "A5.N4",
    "pure": {
-    "end": 1562,
+    "end": 1554,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1557
+    "start": 1549
    }
   },
   {
    "article": "L000319.A5",
    "human": {
-    "end": 1710,
+    "end": 1702,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1701
+    "start": 1693
    },
    "name": "Lawlean.Sym.L000319.A5.N5",
    "norm_id": "A5.N5",
    "pure": {
-    "end": 1569,
+    "end": 1561,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1564
+    "start": 1556
    }
   },
   {
    "article": "L000319.A5",
    "human": {
-    "end": 1721,
+    "end": 1713,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1712
+    "start": 1704
    },
    "name": "Lawlean.Sym.L000319.A5.N6",
    "norm_id": "A5.N6",
    "pure": {
-    "end": 1576,
+    "end": 1568,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1571
+    "start": 1563
    }
   },
   {
    "article": "L000319.A5",
    "human": {
-    "end": 1732,
+    "end": 1724,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1723
+    "start": 1715
    },
    "name": "Lawlean.Sym.L000319.A5.N7",
    "norm_id": "A5.N7",
    "pure": {
-    "end": 1583,
+    "end": 1575,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1578
+    "start": 1570
    }
   },
   {
    "article": "L000319.A5",
    "human": {
-    "end": 1743,
+    "end": 1735,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1734
+    "start": 1726
    },
    "name": "Lawlean.Sym.L000319.A5.N8",
    "norm_id": "A5.N8",
    "pure": {
-    "end": 1590,
+    "end": 1582,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1585
+    "start": 1577
    }
   },
   {
    "article": "L000319.A5",
    "human": {
-    "end": 1754,
+    "end": 1746,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1745
+    "start": 1737
    },
    "name": "Lawlean.Sym.L000319.A5.N9",
    "norm_id": "A5.N9",
    "pure": {
-    "end": 1597,
+    "end": 1589,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1592
+    "start": 1584
    }
   },
   {
@@ -2404,91 +2403,91 @@
     "auto_declared": 2
    },
    "human": {
-    "end": 3268,
+    "end": 3260,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3258
+    "start": 3250
    },
    "name": "Lawlean.Sym.L000319.A50.N1",
    "norm_id": "A50.N1",
    "pure": {
-    "end": 2501,
+    "end": 2493,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2496
+    "start": 2488
    }
   },
   {
    "article": "L000319.A50",
    "human": {
-    "end": 3373,
+    "end": 3365,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3364
+    "start": 3356
    },
    "name": "Lawlean.Sym.L000319.A50.N10",
    "norm_id": "A50.N10",
    "pure": {
-    "end": 2564,
+    "end": 2556,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2559
+    "start": 2551
    }
   },
   {
    "article": "L000319.A50",
    "human": {
-    "end": 3280,
+    "end": 3272,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3270
+    "start": 3262
    },
    "name": "Lawlean.Sym.L000319.A50.N2",
    "norm_id": "A50.N2",
    "pure": {
-    "end": 2508,
+    "end": 2500,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2503
+    "start": 2495
    }
   },
   {
    "article": "L000319.A50",
    "human": {
-    "end": 3292,
+    "end": 3284,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3282
+    "start": 3274
    },
    "name": "Lawlean.Sym.L000319.A50.N3",
    "norm_id": "A50.N3",
    "pure": {
-    "end": 2515,
+    "end": 2507,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2510
+    "start": 2502
    }
   },
   {
    "article": "L000319.A50",
    "human": {
-    "end": 3304,
+    "end": 3296,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3294
+    "start": 3286
    },
    "name": "Lawlean.Sym.L000319.A50.N4",
    "norm_id": "A50.N4",
    "pure": {
-    "end": 2522,
+    "end": 2514,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2517
+    "start": 2509
    }
   },
   {
    "article": "L000319.A50",
    "human": {
-    "end": 3316,
+    "end": 3308,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3306
+    "start": 3298
    },
    "name": "Lawlean.Sym.L000319.A50.N5",
    "norm_id": "A50.N5",
    "pure": {
-    "end": 2529,
+    "end": 2521,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2524
+    "start": 2516
    }
   },
   {
@@ -2497,61 +2496,61 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 3328,
+    "end": 3320,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3318
+    "start": 3310
    },
    "name": "Lawlean.Sym.L000319.A50.N6",
    "norm_id": "A50.N6",
    "pure": {
-    "end": 2536,
+    "end": 2528,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2531
+    "start": 2523
    }
   },
   {
    "article": "L000319.A50",
    "human": {
-    "end": 3340,
+    "end": 3332,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3330
+    "start": 3322
    },
    "name": "Lawlean.Sym.L000319.A50.N7",
    "norm_id": "A50.N7",
    "pure": {
-    "end": 2543,
+    "end": 2535,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2538
+    "start": 2530
    }
   },
   {
    "article": "L000319.A50",
    "human": {
-    "end": 3351,
+    "end": 3343,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3342
+    "start": 3334
    },
    "name": "Lawlean.Sym.L000319.A50.N8",
    "norm_id": "A50.N8",
    "pure": {
-    "end": 2550,
+    "end": 2542,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2545
+    "start": 2537
    }
   },
   {
    "article": "L000319.A50",
    "human": {
-    "end": 3362,
+    "end": 3354,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3353
+    "start": 3345
    },
    "name": "Lawlean.Sym.L000319.A50.N9",
    "norm_id": "A50.N9",
    "pure": {
-    "end": 2557,
+    "end": 2549,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2552
+    "start": 2544
    }
   },
   {
@@ -2560,16 +2559,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 3385,
+    "end": 3377,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3375
+    "start": 3367
    },
    "name": "Lawlean.Sym.L000319.A51.N1",
    "norm_id": "A51.N1",
    "pure": {
-    "end": 2571,
+    "end": 2563,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2566
+    "start": 2558
    }
   },
   {
@@ -2578,16 +2577,16 @@
     "arity_variant": 3
    },
    "human": {
-    "end": 3396,
+    "end": 3388,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3387
+    "start": 3379
    },
    "name": "Lawlean.Sym.L000319.A51.N2",
    "norm_id": "A51.N2",
    "pure": {
-    "end": 2578,
+    "end": 2570,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2573
+    "start": 2565
    }
   },
   {
@@ -2596,16 +2595,16 @@
     "arity_variant": 3
    },
    "human": {
-    "end": 3407,
+    "end": 3399,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3398
+    "start": 3390
    },
    "name": "Lawlean.Sym.L000319.A51.N3",
    "norm_id": "A51.N3",
    "pure": {
-    "end": 2585,
+    "end": 2577,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2580
+    "start": 2572
    }
   },
   {
@@ -2614,16 +2613,16 @@
     "arity_variant": 3
    },
    "human": {
-    "end": 3418,
+    "end": 3410,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3409
+    "start": 3401
    },
    "name": "Lawlean.Sym.L000319.A51.N4",
    "norm_id": "A51.N4",
    "pure": {
-    "end": 2592,
+    "end": 2584,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2587
+    "start": 2579
    }
   },
   {
@@ -2632,16 +2631,16 @@
     "arity_variant": 3
    },
    "human": {
-    "end": 3429,
+    "end": 3421,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3420
+    "start": 3412
    },
    "name": "Lawlean.Sym.L000319.A51.N5",
    "norm_id": "A51.N5",
    "pure": {
-    "end": 2599,
+    "end": 2591,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2594
+    "start": 2586
    }
   },
   {
@@ -2650,16 +2649,16 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 3440,
+    "end": 3432,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3431
+    "start": 3423
    },
    "name": "Lawlean.Sym.L000319.A51.N6",
    "norm_id": "A51.N6",
    "pure": {
-    "end": 2606,
+    "end": 2598,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2601
+    "start": 2593
    }
   },
   {
@@ -2668,16 +2667,16 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 3451,
+    "end": 3443,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3442
+    "start": 3434
    },
    "name": "Lawlean.Sym.L000319.A51.N7",
    "norm_id": "A51.N7",
    "pure": {
-    "end": 2613,
+    "end": 2605,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2608
+    "start": 2600
    }
   },
   {
@@ -2686,16 +2685,16 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 3462,
+    "end": 3454,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3453
+    "start": 3445
    },
    "name": "Lawlean.Sym.L000319.A51.N8",
    "norm_id": "A51.N8",
    "pure": {
-    "end": 2620,
+    "end": 2612,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2615
+    "start": 2607
    }
   },
   {
@@ -2704,16 +2703,16 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 3473,
+    "end": 3465,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3464
+    "start": 3456
    },
    "name": "Lawlean.Sym.L000319.A51.N9",
    "norm_id": "A51.N9",
    "pure": {
-    "end": 2627,
+    "end": 2619,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2622
+    "start": 2614
    }
   },
   {
@@ -2723,16 +2722,16 @@
     "shadow": 2
    },
    "human": {
-    "end": 3485,
+    "end": 3477,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3475
+    "start": 3467
    },
    "name": "Lawlean.Sym.L000319.A52.N1",
    "norm_id": "A52.N1",
    "pure": {
-    "end": 2634,
+    "end": 2626,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2629
+    "start": 2621
    }
   },
   {
@@ -2741,16 +2740,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 3497,
+    "end": 3489,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3487
+    "start": 3479
    },
    "name": "Lawlean.Sym.L000319.A52.N2",
    "norm_id": "A52.N2",
    "pure": {
-    "end": 2641,
+    "end": 2633,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2636
+    "start": 2628
    }
   },
   {
@@ -2760,16 +2759,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 3511,
+    "end": 3503,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3499
+    "start": 3491
    },
    "name": "Lawlean.Sym.L000319.A52.N3",
    "norm_id": "A52.N3",
    "pure": {
-    "end": 2649,
+    "end": 2641,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2643
+    "start": 2635
    }
   },
   {
@@ -2778,16 +2777,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 3523,
+    "end": 3515,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3513
+    "start": 3505
    },
    "name": "Lawlean.Sym.L000319.A52.N4",
    "norm_id": "A52.N4",
    "pure": {
-    "end": 2656,
+    "end": 2648,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2651
+    "start": 2643
    }
   },
   {
@@ -2797,14 +2796,29 @@
     "shadow": 1
    },
    "human": {
-    "end": 3536,
+    "end": 3528,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3525
+    "start": 3517
    },
    "name": "Lawlean.Sym.L000319.A52.N5",
    "norm_id": "A52.N5",
    "pure": {
-    "end": 2664,
+    "end": 2656,
+    "file": "laws/L000319/lean/pure.lean",
+    "start": 2650
+   }
+  },
+  {
+   "article": "L000319.A53",
+   "human": {
+    "end": 3540,
+    "file": "laws/L000319/lean/human.lean",
+    "start": 3530
+   },
+   "name": "Lawlean.Sym.L000319.A53.N1",
+   "norm_id": "A53.N1",
+   "pure": {
+    "end": 2663,
     "file": "laws/L000319/lean/pure.lean",
     "start": 2658
    }
@@ -2812,46 +2826,31 @@
   {
    "article": "L000319.A53",
    "human": {
-    "end": 3548,
+    "end": 3551,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3538
-   },
-   "name": "Lawlean.Sym.L000319.A53.N1",
-   "norm_id": "A53.N1",
-   "pure": {
-    "end": 2671,
-    "file": "laws/L000319/lean/pure.lean",
-    "start": 2666
-   }
-  },
-  {
-   "article": "L000319.A53",
-   "human": {
-    "end": 3559,
-    "file": "laws/L000319/lean/human.lean",
-    "start": 3550
+    "start": 3542
    },
    "name": "Lawlean.Sym.L000319.A53.N2",
    "norm_id": "A53.N2",
    "pure": {
-    "end": 2678,
+    "end": 2670,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2673
+    "start": 2665
    }
   },
   {
    "article": "L000319.A53",
    "human": {
-    "end": 3570,
+    "end": 3562,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3561
+    "start": 3553
    },
    "name": "Lawlean.Sym.L000319.A53.N3",
    "norm_id": "A53.N3",
    "pure": {
-    "end": 2685,
+    "end": 2677,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2680
+    "start": 2672
    }
   },
   {
@@ -2860,12 +2859,27 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 3584,
+    "end": 3576,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3572
+    "start": 3564
    },
    "name": "Lawlean.Sym.L000319.A53.N4",
    "norm_id": "A53.N4",
+   "pure": {
+    "end": 2685,
+    "file": "laws/L000319/lean/pure.lean",
+    "start": 2679
+   }
+  },
+  {
+   "article": "L000319.A53",
+   "human": {
+    "end": 3589,
+    "file": "laws/L000319/lean/human.lean",
+    "start": 3578
+   },
+   "name": "Lawlean.Sym.L000319.A53.N5",
+   "norm_id": "A53.N5",
    "pure": {
     "end": 2693,
     "file": "laws/L000319/lean/pure.lean",
@@ -2875,14 +2889,14 @@
   {
    "article": "L000319.A53",
    "human": {
-    "end": 3597,
+    "end": 3600,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3586
+    "start": 3591
    },
-   "name": "Lawlean.Sym.L000319.A53.N5",
-   "norm_id": "A53.N5",
+   "name": "Lawlean.Sym.L000319.A53.N6",
+   "norm_id": "A53.N6",
    "pure": {
-    "end": 2701,
+    "end": 2700,
     "file": "laws/L000319/lean/pure.lean",
     "start": 2695
    }
@@ -2890,31 +2904,16 @@
   {
    "article": "L000319.A53",
    "human": {
-    "end": 3608,
+    "end": 3611,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3599
-   },
-   "name": "Lawlean.Sym.L000319.A53.N6",
-   "norm_id": "A53.N6",
-   "pure": {
-    "end": 2708,
-    "file": "laws/L000319/lean/pure.lean",
-    "start": 2703
-   }
-  },
-  {
-   "article": "L000319.A53",
-   "human": {
-    "end": 3619,
-    "file": "laws/L000319/lean/human.lean",
-    "start": 3610
+    "start": 3602
    },
    "name": "Lawlean.Sym.L000319.A53.N7",
    "norm_id": "A53.N7",
    "pure": {
-    "end": 2715,
+    "end": 2707,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2710
+    "start": 2702
    }
   },
   {
@@ -2926,16 +2925,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 3631,
+    "end": 3623,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3621
+    "start": 3613
    },
    "name": "Lawlean.Sym.L000319.A54.N1",
    "norm_id": "A54.N1",
    "pure": {
-    "end": 2722,
+    "end": 2714,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2717
+    "start": 2709
    }
   },
   {
@@ -2946,46 +2945,46 @@
     "shadow": 1
    },
    "human": {
-    "end": 3643,
+    "end": 3635,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3633
+    "start": 3625
    },
    "name": "Lawlean.Sym.L000319.A54.N2",
    "norm_id": "A54.N2",
    "pure": {
-    "end": 2729,
+    "end": 2721,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2724
+    "start": 2716
    }
   },
   {
    "article": "L000319.A55",
    "human": {
-    "end": 3657,
+    "end": 3649,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3645
+    "start": 3637
    },
    "name": "Lawlean.Sym.L000319.A55.N1",
    "norm_id": "A55.N1",
    "pure": {
-    "end": 2737,
+    "end": 2729,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2731
+    "start": 2723
    }
   },
   {
    "article": "L000319.A56",
    "human": {
-    "end": 3669,
+    "end": 3661,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3659
+    "start": 3651
    },
    "name": "Lawlean.Sym.L000319.A56.N1",
    "norm_id": "A56.N1",
    "pure": {
-    "end": 2744,
+    "end": 2736,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2739
+    "start": 2731
    }
   },
   {
@@ -2996,16 +2995,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 3681,
+    "end": 3673,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3671
+    "start": 3663
    },
    "name": "Lawlean.Sym.L000319.A57.N1",
    "norm_id": "A57.N1",
    "pure": {
-    "end": 2751,
+    "end": 2743,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2746
+    "start": 2738
    }
   },
   {
@@ -3014,31 +3013,31 @@
     "auto_declared": 2
    },
    "human": {
-    "end": 3695,
+    "end": 3687,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3683
+    "start": 3675
    },
    "name": "Lawlean.Sym.L000319.A58.N1",
    "norm_id": "A58.N1",
    "pure": {
-    "end": 2759,
+    "end": 2751,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2753
+    "start": 2745
    }
   },
   {
    "article": "L000319.A58",
    "human": {
-    "end": 3708,
+    "end": 3700,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3697
+    "start": 3689
    },
    "name": "Lawlean.Sym.L000319.A58.N2",
    "norm_id": "A58.N2",
    "pure": {
-    "end": 2767,
+    "end": 2759,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2761
+    "start": 2753
    }
   },
   {
@@ -3047,16 +3046,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 3800,
+    "end": 3793,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3795
+    "start": 3788
    },
    "name": "Lawlean.Sym.L000319.A59",
    "norm_id": "A59",
    "pure": {
-    "end": 2830,
+    "end": 2823,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2827
+    "start": 2820
    }
   },
   {
@@ -3065,16 +3064,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 1890,
+    "end": 1882,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1880
+    "start": 1872
    },
    "name": "Lawlean.Sym.L000319.A6.N1",
    "norm_id": "A6.N1",
    "pure": {
-    "end": 1682,
+    "end": 1674,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1677
+    "start": 1669
    }
   },
   {
@@ -3083,16 +3082,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 1902,
+    "end": 1894,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1892
+    "start": 1884
    },
    "name": "Lawlean.Sym.L000319.A6.N2",
    "norm_id": "A6.N2",
    "pure": {
-    "end": 1689,
+    "end": 1681,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1684
+    "start": 1676
    }
   },
   {
@@ -3101,16 +3100,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 1914,
+    "end": 1906,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1904
+    "start": 1896
    },
    "name": "Lawlean.Sym.L000319.A6.N3",
    "norm_id": "A6.N3",
    "pure": {
-    "end": 1696,
+    "end": 1688,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1691
+    "start": 1683
    }
   },
   {
@@ -3119,16 +3118,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 1926,
+    "end": 1918,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1916
+    "start": 1908
    },
    "name": "Lawlean.Sym.L000319.A6.N4",
    "norm_id": "A6.N4",
    "pure": {
-    "end": 1703,
+    "end": 1695,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1698
+    "start": 1690
    }
   },
   {
@@ -3137,16 +3136,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 1938,
+    "end": 1930,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1928
+    "start": 1920
    },
    "name": "Lawlean.Sym.L000319.A6.N5",
    "norm_id": "A6.N5",
    "pure": {
-    "end": 1710,
+    "end": 1702,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1705
+    "start": 1697
    }
   },
   {
@@ -3155,16 +3154,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 1950,
+    "end": 1942,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1940
+    "start": 1932
    },
    "name": "Lawlean.Sym.L000319.A6.N6",
    "norm_id": "A6.N6",
    "pure": {
-    "end": 1717,
+    "end": 1709,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1712
+    "start": 1704
    }
   },
   {
@@ -3173,16 +3172,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 1962,
+    "end": 1954,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1952
+    "start": 1944
    },
    "name": "Lawlean.Sym.L000319.A6.N7",
    "norm_id": "A6.N7",
    "pure": {
-    "end": 1724,
+    "end": 1716,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1719
+    "start": 1711
    }
   },
   {
@@ -3191,16 +3190,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 1974,
+    "end": 1966,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1964
+    "start": 1956
    },
    "name": "Lawlean.Sym.L000319.A6.N8",
    "norm_id": "A6.N8",
    "pure": {
-    "end": 1731,
+    "end": 1723,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1726
+    "start": 1718
    }
   },
   {
@@ -3209,16 +3208,16 @@
     "implicit_exists": 1
    },
    "human": {
-    "end": 3732,
+    "end": 3724,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3724
+    "start": 3716
    },
    "name": "Lawlean.Sym.L000319.A60",
    "norm_id": "A60",
    "pure": {
-    "end": 2782,
+    "end": 2774,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2777
+    "start": 2769
    }
   },
   {
@@ -3227,16 +3226,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 3742,
+    "end": 3735,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3734
+    "start": 3726
    },
    "name": "Lawlean.Sym.L000319.A61",
    "norm_id": "A61",
    "pure": {
-    "end": 2789,
+    "end": 2782,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2784
+    "start": 2776
    }
   },
   {
@@ -3245,16 +3244,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 3722,
+    "end": 3714,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3710
+    "start": 3702
    },
    "name": "Lawlean.Sym.L000319.A65.N1",
    "norm_id": "A65.N1",
    "pure": {
-    "end": 2775,
+    "end": 2767,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2769
+    "start": 2761
    }
   },
   {
@@ -3264,12 +3263,31 @@
     "shadow": 1
    },
    "human": {
-    "end": 3752,
+    "end": 3745,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3744
+    "start": 3737
    },
    "name": "Lawlean.Sym.L000319.A66.P1",
    "norm_id": "A66.P1",
+   "pure": {
+    "end": 2789,
+    "file": "laws/L000319/lean/pure.lean",
+    "start": 2784
+   }
+  },
+  {
+   "article": "L000319",
+   "fixes": {
+    "implicit_exists": 1,
+    "shadow": 1
+   },
+   "human": {
+    "end": 3755,
+    "file": "laws/L000319/lean/human.lean",
+    "start": 3747
+   },
+   "name": "Lawlean.Sym.L000319.A66.P2",
+   "norm_id": "A66.P2",
    "pure": {
     "end": 2796,
     "file": "laws/L000319/lean/pure.lean",
@@ -3279,38 +3297,19 @@
   {
    "article": "L000319",
    "fixes": {
-    "implicit_exists": 1,
     "shadow": 1
    },
    "human": {
-    "end": 3762,
+    "end": 3765,
     "file": "laws/L000319/lean/human.lean",
-    "start": 3754
-   },
-   "name": "Lawlean.Sym.L000319.A66.P2",
-   "norm_id": "A66.P2",
-   "pure": {
-    "end": 2803,
-    "file": "laws/L000319/lean/pure.lean",
-    "start": 2798
-   }
-  },
-  {
-   "article": "L000319",
-   "fixes": {
-    "shadow": 1
-   },
-   "human": {
-    "end": 3772,
-    "file": "laws/L000319/lean/human.lean",
-    "start": 3764
+    "start": 3757
    },
    "name": "Lawlean.Sym.L000319.A66.P3",
    "norm_id": "A66.P3",
    "pure": {
-    "end": 2810,
+    "end": 2803,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 2805
+    "start": 2798
    }
   },
   {
@@ -3319,76 +3318,76 @@
     "shadow": 2
    },
    "human": {
-    "end": 1986,
+    "end": 1978,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1976
+    "start": 1968
    },
    "name": "Lawlean.Sym.L000319.A7.N1",
    "norm_id": "A7.N1",
    "pure": {
-    "end": 1738,
+    "end": 1730,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1733
+    "start": 1725
    }
   },
   {
    "article": "L000319.A8",
    "human": {
-    "end": 1997,
+    "end": 1989,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1988
+    "start": 1980
    },
    "name": "Lawlean.Sym.L000319.A8.N1",
    "norm_id": "A8.N1",
    "pure": {
-    "end": 1745,
+    "end": 1737,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1740
+    "start": 1732
    }
   },
   {
    "article": "L000319.A8",
    "human": {
-    "end": 2009,
+    "end": 2001,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1999
+    "start": 1991
    },
    "name": "Lawlean.Sym.L000319.A8.N2",
    "norm_id": "A8.N2",
    "pure": {
-    "end": 1752,
+    "end": 1744,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1747
+    "start": 1739
    }
   },
   {
    "article": "L000319.A8",
    "human": {
-    "end": 2021,
+    "end": 2013,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2011
+    "start": 2003
    },
    "name": "Lawlean.Sym.L000319.A8.N3",
    "norm_id": "A8.N3",
    "pure": {
-    "end": 1759,
+    "end": 1751,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1754
+    "start": 1746
    }
   },
   {
    "article": "L000319.A8",
    "human": {
-    "end": 2032,
+    "end": 2024,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2023
+    "start": 2015
    },
    "name": "Lawlean.Sym.L000319.A8.N4",
    "norm_id": "A8.N4",
    "pure": {
-    "end": 1766,
+    "end": 1758,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1761
+    "start": 1753
    }
   },
   {
@@ -3397,16 +3396,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 2044,
+    "end": 2036,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2034
+    "start": 2026
    },
    "name": "Lawlean.Sym.L000319.A9.N1",
    "norm_id": "A9.N1",
    "pure": {
-    "end": 1773,
+    "end": 1765,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1768
+    "start": 1760
    }
   },
   {
@@ -3415,16 +3414,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 2055,
+    "end": 2047,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2046
+    "start": 2038
    },
    "name": "Lawlean.Sym.L000319.A9.N2",
    "norm_id": "A9.N2",
    "pure": {
-    "end": 1780,
+    "end": 1772,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1775
+    "start": 1767
    }
   },
   {
@@ -3433,16 +3432,16 @@
     "arity_variant": 2
    },
    "human": {
-    "end": 2071,
+    "end": 2063,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2057
+    "start": 2049
    },
    "name": "Lawlean.Sym.L000319.A9.N3",
    "norm_id": "A9.N3",
    "pure": {
-    "end": 1789,
+    "end": 1781,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1782
+    "start": 1774
    }
   },
   {
@@ -3451,142 +3450,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 2083,
+    "end": 2075,
     "file": "laws/L000319/lean/human.lean",
-    "start": 2073
+    "start": 2065
    },
    "name": "Lawlean.Sym.L000319.A9.N4",
    "norm_id": "A9.N4",
    "pure": {
-    "end": 1796,
+    "end": 1788,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1791
-   }
-  },
-  {
-   "article": "L000319.A2",
-   "human": {
-    "end": 1376,
-    "file": "laws/L000319/lean/human.lean",
-    "start": 1374
-   },
-   "name": "Lawlean.Sym.L000319.가공소금",
-   "pure": {
-    "end": 1368,
-    "file": "laws/L000319/lean/pure.lean",
-    "start": 1367
-   }
-  },
-  {
-   "article": "L000319.A2",
-   "human": {
-    "end": 1352,
-    "file": "laws/L000319/lean/human.lean",
-    "start": 1350
-   },
-   "name": "Lawlean.Sym.L000319.결정체소금",
-   "pure": {
-    "end": 1350,
-    "file": "laws/L000319/lean/pure.lean",
-    "start": 1349
-   }
-  },
-  {
-   "article": "L000319.A2",
-   "human": {
-    "end": 1372,
-    "file": "laws/L000319/lean/human.lean",
-    "start": 1370
-   },
-   "name": "Lawlean.Sym.L000319.기타소금",
-   "pure": {
-    "end": 1365,
-    "file": "laws/L000319/lean/pure.lean",
-    "start": 1364
-   }
-  },
-  {
-   "article": "L000319.A2",
-   "human": {
-    "end": 1290,
-    "file": "laws/L000319/lean/human.lean",
-    "start": 1289
-   },
-   "name": "Lawlean.Sym.L000319.비식용소금",
-   "pure": {
-    "end": 1289,
-    "file": "laws/L000319/lean/pure.lean",
-    "start": 1289
-   }
-  },
-  {
-   "article": "L000319.A2",
-   "human": {
-    "end": 1384,
-    "file": "laws/L000319/lean/human.lean",
-    "start": 1382
-   },
-   "name": "Lawlean.Sym.L000319.소금사업자",
-   "pure": {
-    "end": 1374,
-    "file": "laws/L000319/lean/pure.lean",
-    "start": 1373
-   }
-  },
-  {
-   "article": "L000319.A2",
-   "human": {
-    "end": 1380,
-    "file": "laws/L000319/lean/human.lean",
-    "start": 1378
-   },
-   "name": "Lawlean.Sym.L000319.식용소금",
-   "pure": {
-    "end": 1371,
-    "file": "laws/L000319/lean/pure.lean",
-    "start": 1370
-   }
-  },
-  {
-   "article": "L000319.A28",
-   "human": {
-    "end": 1388,
-    "file": "laws/L000319/lean/human.lean",
-    "start": 1386
-   },
-   "name": "Lawlean.Sym.L000319.안전관리기준",
-   "pure": {
-    "end": 1377,
-    "file": "laws/L000319/lean/pure.lean",
-    "start": 1376
-   }
-  },
-  {
-   "article": "L000319.A2",
-   "human": {
-    "end": 1364,
-    "file": "laws/L000319/lean/human.lean",
-    "start": 1362
-   },
-   "name": "Lawlean.Sym.L000319.재제조소금",
-   "pure": {
-    "end": 1359,
-    "file": "laws/L000319/lean/pure.lean",
-    "start": 1358
-   }
-  },
-  {
-   "article": "L000319.A2",
-   "human": {
-    "end": 1360,
-    "file": "laws/L000319/lean/human.lean",
-    "start": 1358
-   },
-   "name": "Lawlean.Sym.L000319.정제소금",
-   "pure": {
-    "end": 1356,
-    "file": "laws/L000319/lean/pure.lean",
-    "start": 1355
+    "start": 1783
    }
   },
   {
@@ -3596,53 +3469,95 @@
     "file": "laws/L000319/lean/human.lean",
     "start": 1366
    },
-   "name": "Lawlean.Sym.L000319.천일식제조소금",
+   "name": "Lawlean.Sym.L000319.가공소금",
    "pure": {
-    "end": 1362,
+    "end": 1360,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1361
+    "start": 1359
    }
   },
   {
-   "article": "L000319.A46",
+   "article": "L000319.A2",
    "human": {
-    "end": 1396,
+    "end": 1344,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1394
+    "start": 1342
    },
-   "name": "Lawlean.Sym.L000319.천일염인증품",
+   "name": "Lawlean.Sym.L000319.결정체소금",
    "pure": {
-    "end": 1383,
+    "end": 1342,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1382
+    "start": 1341
    }
   },
   {
-   "article": "L000319.A57",
+   "article": "L000319.A2",
    "human": {
-    "end": 1400,
+    "end": 1364,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1398
+    "start": 1362
    },
-   "name": "Lawlean.Sym.L000319.청문대상처분",
+   "name": "Lawlean.Sym.L000319.기타소금",
    "pure": {
-    "end": 1386,
+    "end": 1357,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1385
+    "start": 1356
    }
   },
   {
-   "article": "L000319.A35",
+   "article": "L000319.A2",
    "human": {
-    "end": 1392,
+    "end": 1282,
     "file": "laws/L000319/lean/human.lean",
-    "start": 1390
+    "start": 1281
    },
-   "name": "Lawlean.Sym.L000319.품질검사기관",
+   "name": "Lawlean.Sym.L000319.비식용소금",
    "pure": {
+    "end": 1281,
+    "file": "laws/L000319/lean/pure.lean",
+    "start": 1281
+   }
+  },
+  {
+   "article": "L000319.A2",
+   "human": {
+    "end": 1376,
+    "file": "laws/L000319/lean/human.lean",
+    "start": 1374
+   },
+   "name": "Lawlean.Sym.L000319.소금사업자",
+   "pure": {
+    "end": 1366,
+    "file": "laws/L000319/lean/pure.lean",
+    "start": 1365
+   }
+  },
+  {
+   "article": "L000319.A2",
+   "human": {
+    "end": 1372,
+    "file": "laws/L000319/lean/human.lean",
+    "start": 1370
+   },
+   "name": "Lawlean.Sym.L000319.식용소금",
+   "pure": {
+    "end": 1363,
+    "file": "laws/L000319/lean/pure.lean",
+    "start": 1362
+   }
+  },
+  {
+   "article": "L000319.A28",
+   "human": {
     "end": 1380,
+    "file": "laws/L000319/lean/human.lean",
+    "start": 1378
+   },
+   "name": "Lawlean.Sym.L000319.안전관리기준",
+   "pure": {
+    "end": 1369,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1379
+    "start": 1368
    }
   },
   {
@@ -3652,13 +3567,4529 @@
     "file": "laws/L000319/lean/human.lean",
     "start": 1354
    },
+   "name": "Lawlean.Sym.L000319.재제조소금",
+   "pure": {
+    "end": 1351,
+    "file": "laws/L000319/lean/pure.lean",
+    "start": 1350
+   }
+  },
+  {
+   "article": "L000319.A2",
+   "human": {
+    "end": 1352,
+    "file": "laws/L000319/lean/human.lean",
+    "start": 1350
+   },
+   "name": "Lawlean.Sym.L000319.정제소금",
+   "pure": {
+    "end": 1348,
+    "file": "laws/L000319/lean/pure.lean",
+    "start": 1347
+   }
+  },
+  {
+   "article": "L000319.A2",
+   "human": {
+    "end": 1360,
+    "file": "laws/L000319/lean/human.lean",
+    "start": 1358
+   },
+   "name": "Lawlean.Sym.L000319.천일식제조소금",
+   "pure": {
+    "end": 1354,
+    "file": "laws/L000319/lean/pure.lean",
+    "start": 1353
+   }
+  },
+  {
+   "article": "L000319.A46",
+   "human": {
+    "end": 1388,
+    "file": "laws/L000319/lean/human.lean",
+    "start": 1386
+   },
+   "name": "Lawlean.Sym.L000319.천일염인증품",
+   "pure": {
+    "end": 1375,
+    "file": "laws/L000319/lean/pure.lean",
+    "start": 1374
+   }
+  },
+  {
+   "article": "L000319.A57",
+   "human": {
+    "end": 1392,
+    "file": "laws/L000319/lean/human.lean",
+    "start": 1390
+   },
+   "name": "Lawlean.Sym.L000319.청문대상처분",
+   "pure": {
+    "end": 1378,
+    "file": "laws/L000319/lean/pure.lean",
+    "start": 1377
+   }
+  },
+  {
+   "article": "L000319.A35",
+   "human": {
+    "end": 1384,
+    "file": "laws/L000319/lean/human.lean",
+    "start": 1382
+   },
+   "name": "Lawlean.Sym.L000319.품질검사기관",
+   "pure": {
+    "end": 1372,
+    "file": "laws/L000319/lean/pure.lean",
+    "start": 1371
+   }
+  },
+  {
+   "article": "L000319.A2",
+   "human": {
+    "end": 1348,
+    "file": "laws/L000319/lean/human.lean",
+    "start": 1346
+   },
    "name": "Lawlean.Sym.L000319.함수",
    "pure": {
-    "end": 1353,
+    "end": 1345,
     "file": "laws/L000319/lean/pure.lean",
-    "start": 1352
+    "start": 1344
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "10일": {
+   "uses": [
+    "A48.N3 act 2457 3201"
+   ]
+  },
+  "30일": {
+   "uses": [
+    "A48.N2 act 2450 3190"
+   ]
+  },
+  "가공": {
+   "decl": "997 997",
+   "uses": []
+  },
+  "가공소금": {
+   "decl": "1359 1367",
+   "uses": []
+  },
+  "가공업체": {
+   "decl": "459 459",
+   "uses": [
+    "A19.N1 cond 1993 2421"
+   ]
+  },
+  "가축사육": {
+   "decl": "1339 1340",
+   "uses": [
+    "A66.P3 subject 2800 3761"
+   ]
+  },
+  "감시명예원위촉방법": {
+   "decl": "1175 1175",
+   "uses": []
+  },
+  "감시명예원임무": {
+   "decl": "1179 1179",
+   "uses": []
+  },
+  "감시명예원자격": {
+   "decl": "1171 1171",
+   "uses": []
+  },
+  "감시지도계몽": {
+   "decl": "1157 1157",
+   "uses": [
+    "A54.N1 act 2714 3623"
+   ]
+  },
+  "감시활동경비": {
+   "decl": "1163 1163",
+   "uses": [
+    "A54.N2 cond 2720 3633"
+   ]
+  },
+  "개발": {
+   "decl": "695 695",
+   "uses": [
+    "A32.N1 act 2240 2834"
+   ]
+  },
+  "개발자": {
+   "decl": "515 515",
+   "uses": [
+    "A23.N1 subject 2048 2514"
+   ]
+  },
+  "개인정보처리자": {
+   "decl": "10 10",
+   "uses": [
+    "A49.N1 subject 2462 3208",
+    "A49.N2 subject 2469 3219",
+    "A49.N3 subject 2476 3230"
+   ]
+  },
+  "개최운영": {
+   "decl": "385 385",
+   "uses": [
+    "A15.N1 act 1908 2275"
+   ]
+  },
+  "갱신신청": {
+   "decl": "819 819",
+   "uses": [
+    "A42.N2 act 2333 2994"
+   ]
+  },
+  "거래자료": {
+   "decl": "887 887",
+   "uses": []
+  },
+  "거부방해기피": {
+   "decl": "11 11",
+   "uses": [
+    "A53.N4 act 2684 3574"
+   ]
+  },
+  "거부횟수": {
+   "decl": "935 935",
+   "uses": [
+    "A47.N1 cond 2433 3161"
+   ]
+  },
+  "거짓부정인증": {
+   "decl": "929 929",
+   "uses": [
+    "A47.N1 cond 2433 3161"
+   ]
+  },
+  "검사": {
+   "decl": "909 909",
+   "uses": []
+  },
+  "검사거부": {
+   "uses": [
+    "A34.N1 cond 2260 2868"
+   ]
+  },
+  "검사거부지연": {
+   "uses": [
+    "A36.N1 cond 2303 2942"
+   ]
+  },
+  "검사기록보관": {
+   "decl": "733 733",
+   "uses": [
+    "A35.N3 act 2283 2908"
+   ]
+  },
+  "검사기록실적필요사항": {
+   "decl": "759 759",
+   "uses": []
+  },
+  "검사기록작성": {
+   "decl": "731 731",
+   "uses": [
+    "A35.N3 act 2283 2908"
+   ]
+  },
+  "검사기준방법절차": {
+   "decl": "743 743",
+   "uses": []
+  },
+  "검사실적보고": {
+   "decl": "735 735",
+   "uses": [
+    "A35.N3 act 2283 2908"
+   ]
+  },
+  "검사업무미수행": {
+   "decl": "773 773",
+   "uses": [
+    "A36.N1 cond 2303 2942"
+   ]
+  },
+  "검사요건충족": {
+   "decl": "725 725",
+   "uses": [
+    "A35.N2 cond 2275 2894"
+   ]
+  },
+  "검사인력시설": {
+   "decl": "755 755",
+   "uses": []
+  },
+  "검사증명발급방법": {
+   "decl": "751 751",
+   "uses": []
+  },
+  "검사증명서발급": {
+   "decl": "739 739",
+   "uses": [
+    "A35.N5 act 2297 2932"
+   ]
+  },
+  "검사하게함": {
+   "decl": "1127 1127",
+   "uses": [
+    "A53.N2 act 2670 3551"
+   ]
+  },
+  "결정": {
+   "decl": "113 113",
+   "uses": []
+  },
+  "결정체소금": {
+   "decl": "1341 1343",
+   "uses": []
+  },
+  "경미변경": {
+   "decl": "199 199",
+   "uses": [
+    "A5.N18 exempt 1653 1848"
+   ]
+  },
+  "경비": {
+   "decl": "12 12",
+   "uses": [
+    "A43.N3 act 2377 3069"
+   ]
+  },
+  "경비지급": {
+   "decl": "1161 1161",
+   "uses": []
+  },
+  "경비지급/1": {
+   "decl": "13 13",
+   "uses": [
+    "A54.N2 act 2721 3635"
+   ]
+  },
+  "경비지원": {
+   "decl": "445 445",
+   "uses": []
+  },
+  "경비지원/1": {
+   "decl": "14 14",
+   "uses": [
+    "A18.N3 act 1987 2411",
+    "A43.N3 act 2377 3069"
+   ]
+  },
+  "계속생산자상속인": {
+   "decl": "965 965",
+   "uses": []
+  },
+  "계속유지의사": {
+   "decl": "817 817",
+   "uses": [
+    "A42.N2 cond 2332 2992",
+    "A42.N3 cond 2339 3003"
+   ]
+  },
+  "고등교육기관": {
+   "decl": "297 297",
+   "uses": []
+  },
+  "고발": {
+   "decl": "1189 1189",
+   "uses": []
+  },
+  "고시": {
+   "decl": "691 691",
+   "uses": []
+  },
+  "고시/1": {
+   "decl": "15 15",
+   "uses": [
+    "A28.N1 act 2122 2638",
+    "A29.N1 act 2165 2709",
+    "A31.N3 act 2232 2820"
+   ]
+  },
+  "고의": {
+   "decl": "591 591",
+   "uses": [
+    "A61 trigger 2779 3732"
+   ]
+  },
+  "공무원": {
+   "decl": "1251 1251",
+   "uses": [
+    "A59 who 2822 3792"
+   ]
+  },
+  "공무원의제": {
+   "decl": "1253 1253",
+   "uses": [
+    "A59 who 2822 3792"
+   ]
+  },
+  "공소": {
+   "decl": "115 115",
+   "uses": []
+  },
+  "공정거래촉진": {
+   "uses": [
+    "A17.N1 cond 1949 2345"
+   ]
+  },
+  "공정거래활성화": {
+   "decl": "363 363",
+   "uses": []
+  },
+  "과벌": {
+   "decl": "16 16",
+   "uses": [
+    "A65.N1 act 2766 3712"
+   ]
+  },
+  "과실": {
+   "decl": "843 843",
+   "uses": []
+  },
+  "과태료": {
+   "decl": "1329 1330",
+   "uses": [
+    "A66.P1 subject 2786 3741",
+    "A66.P2 subject 2793 3751",
+    "A66.P3 subject 2800 3761"
+   ]
+  },
+  "관계공무원": {
+   "decl": "1149 1149",
+   "uses": [
+    "A53.N2 cond 2669 3549",
+    "A53.N3 cond 2676 3560",
+    "A53.N5 subject 2690 3583",
+    "A53.N6 subject 2698 3596",
+    "A53.N7 subject 2705 3607"
+   ]
+  },
+  "관계인": {
+   "decl": "1141 1141",
+   "uses": [
+    "A53.N5 act 2692 3587",
+    "A53.N6 act 2700 3600",
+    "A53.N7 act 2707 3611"
+   ]
+  },
+  "관계중앙행정기관장": {
+   "decl": "611 611",
+   "uses": [
+    "A28.N1 cond 2121 2636"
+   ]
+  },
+  "관계행정기관장": {
+   "decl": "17 17",
+   "uses": [
+    "A28.N3 cond 2135 2660",
+    "A28.N4 subject 2141 2669"
+   ]
+  },
+  "관련경제활동": {
+   "decl": "177 177",
+   "uses": [
+    "소금사업자 - 1366 1376"
+   ]
+  },
+  "관련문서": {
+   "decl": "889 889",
+   "uses": [
+    "A45.N4 cond 2419 3137"
+   ]
+  },
+  "교육훈련거부지연": {
+   "uses": [
+    "A8.N3 cond 1750 2011"
+   ]
+  },
+  "교육훈련기관": {
+   "decl": "1145 1145",
+   "uses": [
+    "A53.N1 cond 2662 3538",
+    "A53.N4 subject 2682 3570"
+   ]
+  },
+  "교육훈련기관지원": {
+   "decl": "247 247",
+   "uses": [
+    "A8.N4 act 1758 2024"
+   ]
+  },
+  "교육훈련기관지정": {
+   "decl": "255 255",
+   "uses": [
+    "A8.N3 cond 1750 2011",
+    "A8.N4 cond 1757 2022"
+   ]
+  },
+  "교육훈련기관지정기준절차": {
+   "decl": "249 249",
+   "uses": []
+  },
+  "교육훈련기관지정취소": {
+   "decl": "245 245",
+   "uses": [
+    "A8.N3 act 1751 2013"
+   ]
+  },
+  "교육훈련실시": {
+   "decl": "241 241",
+   "uses": [
+    "A8.N1 act 1737 1989"
+   ]
+  },
+  "교육훈련업무중단": {
+   "uses": [
+    "A8.N3 cond 1750 2011"
+   ]
+  },
+  "교육훈련지정": {
+   "decl": "243 243",
+   "uses": [
+    "A8.N2 act 1744 2001"
+   ]
+  },
+  "구축": {
+   "decl": "18 18",
+   "uses": [
+    "A20.N2 act 2015 2459"
+   ]
+  },
+  "국가": {
+   "decl": "263 263",
+   "uses": [
+    "A12.N1 subject 1828 2138",
+    "A12.N3 subject 1842 2161",
+    "A12.N4 subject 1849 2173",
+    "A14.N3 subject 1892 2247",
+    "A15.N1 subject 1906 2271",
+    "A15.N2 subject 1913 2283",
+    "A15_2.N1 subject 1920 2295",
+    "A15_2.N2 subject 1927 2307",
+    "A16.N1 subject 1934 2319",
+    "A16.N2 subject 1941 2331",
+    "A3.N1 subject 1495 1592"
+   ]
+  },
+  "국가지방자치단체": {
+   "decl": "257 257",
+   "uses": [
+    "A8.N1 subject 1735 1985",
+    "A8.N2 subject 1742 1997",
+    "A8.N3 subject 1749 2009",
+    "A8.N4 subject 1756 2020"
+   ]
+  },
+  "국제규격화": {
+   "decl": "317 317",
+   "uses": [
+    "A12.N3 act 1844 2165"
+   ]
+  },
+  "권한": {
+   "decl": "1231 1231",
+   "uses": [
+    "A58.N1 subject 2748 3681"
+   ]
+  },
+  "규정사항": {
+   "decl": "19 19",
+   "uses": [
+    "A4.N2 exempt 1526 1646"
+   ]
+  },
+  "근로강요": {
+   "decl": "569 569",
+   "uses": []
+  },
+  "근로강요행위": {
+   "decl": "1027 1027",
+   "uses": [
+    "A49_2.N1 cond 2485 3246"
+   ]
+  },
+  "금지": {
+   "decl": "683 683",
+   "uses": []
+  },
+  "금지/1": {
+   "decl": "20 20",
+   "uses": [
+    "A31.N2 act 2223 2804"
+   ]
+  },
+  "금지해역지정사항": {
+   "decl": "217 217",
+   "uses": [
+    "A6.N3 cond 1687 1904"
+   ]
+  },
+  "기간": {
+   "decl": "939 939",
+   "uses": []
+  },
+  "기간2년": {
+   "decl": "107 107",
+   "uses": [
+    "A42.N1 act 2326 2982"
+   ]
+  },
+  "기간3개월이내": {
+   "decl": "107 107",
+   "uses": [
+    "A31.N3 cond 2231 2818"
+   ]
+  },
+  "기간□": {
+   "decl": "107 107",
+   "uses": [
+    "A31.N3 cond 2231 2818",
+    "A42.N1 act 2326 2982"
+   ]
+  },
+  "기간내": {
+   "decl": "21 21",
+   "uses": [
+    "A48.N2 act 2450 3190",
+    "A48.N3 act 2457 3201"
+   ]
+  },
+  "기간시작": {
+   "decl": "22 22",
+   "uses": [
+    "A42.N1 act 2326 2982"
+   ]
+  },
+  "기관": {
+   "decl": "605 605",
+   "uses": [
+    "A8.N2 cond 1743 1999",
+    "A9.N1 subject 1763 2032",
+    "A9.N2 subject 1770 2043",
+    "A9.N3 subject 1777 2055",
+    "A9.N4 subject 1786 2071"
+   ]
+  },
+  "기관귀책": {
+   "decl": "857 857",
+   "uses": [
+    "A44.N1 cond 2383 3079"
+   ]
+  },
+  "기름": {
+   "decl": "1267 1267",
+   "uses": [
+    "A61 trigger 2779 3732"
+   ]
+  },
+  "기본계획": {
+   "decl": "191 191",
+   "uses": [
+    "A5.N1 cond 1532 1655",
+    "A5.N10 subject 1594 1753",
+    "A5.N11 subject 1601 1764",
+    "A5.N12 subject 1608 1775",
+    "A5.N13 subject 1615 1786",
+    "A5.N14 subject 1622 1797",
+    "A5.N15 subject 1629 1808",
+    "A5.N16 subject 1636 1819",
+    "A5.N17 subject 1643 1830",
+    "A5.N18 cond 1651 1844",
+    "A5.N19 cond 1659 1857",
+    "A5.N2 subject 1538 1665",
+    "A5.N20 cond 1666 1868",
+    "A5.N3 subject 1545 1676",
+    "A5.N4 subject 1552 1687",
+    "A5.N5 subject 1559 1698",
+    "A5.N6 subject 1566 1709",
+    "A5.N7 subject 1573 1720",
+    "A5.N8 subject 1580 1731",
+    "A5.N9 subject 1587 1742",
+    "A7.N1 cond 1729 1976"
+   ]
+  },
+  "기술협력": {
+   "decl": "307 307",
+   "uses": [
+    "A10.N3 cond 1808 2106"
+   ]
+  },
+  "기준": {
+   "uses": [
+    "안전관리기준 - 1369 1380"
+   ]
+  },
+  "기준부적합": {
+   "decl": "931 931",
+   "uses": [
+    "A44.N1 cond 2383 3079",
+    "A47.N1 cond 2433 3161"
+   ]
+  },
+  "기타방법소금": {
+   "decl": "143 143",
+   "uses": [
+    "기타소금 - 1357 1364"
+   ]
+  },
+  "기타소금": {
+   "decl": "1356 1363",
+   "uses": []
+  },
+  "기피": {
+   "decl": "1115 1115",
+   "uses": []
+  },
+  "긴급또는목적달성불가": {
+   "uses": [
+    "A53.N5 exempt 2693 3589"
+   ]
+  },
+  "내용": {
+   "uses": [
+    "A10.N1 act 1795 2086",
+    "A10.N2 act 1802 2097",
+    "A10.N3 act 1809 2108",
+    "A10.N4 act 1816 2119",
+    "A12.N1 act 1830 2142",
+    "A12.N2 cond 1836 2151",
+    "A15_2.N1 act 1922 2299",
+    "A18.N1 act 1973 2387",
+    "A18.N3 act 1987 2411",
+    "A20.N1 act 2008 2447",
+    "A20.N3 act 2022 2471",
+    "A22.N1 act 2043 2506",
+    "A23.N3 act 2064 2541",
+    "A28.N1 act 2122 2638",
+    "A28.N3 act 2136 2662",
+    "A28.N6 act 2158 2697",
+    "A30.N1 act 2186 2743",
+    "A31.N3 act 2232 2820",
+    "A35.N5 act 2297 2932",
+    "A42.N3 act 2340 3005",
+    "A42.N4 act 2347 3017",
+    "A43.N1 act 2361 3041",
+    "A45.N4 act 2420 3139",
+    "A54.N1 act 2714 3623",
+    "A54.N2 act 2721 3635",
+    "A56.N1 act 2736 3661",
+    "A9.N1 act 1765 2036"
+   ]
+  },
+  "노력": {
+   "decl": "273 273",
+   "uses": [
+    "A17.N3 act 1966 2375"
+   ]
+  },
+  "노력/1": {
+   "decl": "23 23",
+   "uses": [
+    "A12.N2 act 1837 2153",
+    "A15_2.N1 act 1922 2299",
+    "A9.N1 act 1765 2036"
+   ]
+  },
+  "농수산물": {
+   "decl": "805 805",
+   "uses": []
+  },
+  "농촌진흥청장": {
+   "decl": "1241 1241",
+   "uses": [
+    "A58.N1 cond 2749 3683"
+   ]
+  },
+  "누구든지": {
+   "decl": "24 24",
+   "uses": [
+    "A50.N1 subject 2491 3256",
+    "A50.N10 subject 2554 3361",
+    "A50.N2 subject 2498 3268",
+    "A50.N3 subject 2505 3280",
+    "A50.N4 subject 2512 3292",
+    "A50.N5 subject 2519 3304",
+    "A50.N6 subject 2526 3316",
+    "A50.N7 subject 2533 3328",
+    "A50.N8 subject 2540 3339",
+    "A50.N9 subject 2547 3350",
+    "A51.N1 subject 2561 3373",
+    "A51.N2 subject 2568 3384",
+    "A51.N3 subject 2575 3395",
+    "A51.N4 subject 2582 3406",
+    "A51.N5 subject 2589 3417",
+    "A51.N6 subject 2596 3428",
+    "A51.N7 subject 2603 3439",
+    "A51.N8 subject 2610 3450",
+    "A51.N9 subject 2617 3461"
+   ]
+  },
+  "단체": {
+   "decl": "337 337",
+   "uses": [
+    "A13.N1 cond 1858 2189",
+    "A13.N2 subject 1864 2199",
+    "A13.N2 cond 1865 2201",
+    "A13.N4 cond 1872 2213"
+   ]
+  },
+  "단체구성원": {
+   "decl": "1169 1169",
+   "uses": [
+    "A54.N1 cond 2713 3621"
+   ]
+  },
+  "담당자": {
+   "decl": "881 881",
+   "uses": []
+  },
+  "대리": {
+   "decl": "1313 1314",
+   "uses": []
+  },
+  "대리인": {
+   "decl": "1311 1312",
+   "uses": []
+  },
+  "대상": {
+   "uses": [
+    "A12.N2 act 1837 2153",
+    "A12.N3 act 1844 2165",
+    "A13.N1 act 1859 2191",
+    "A15.N1 act 1908 2275",
+    "A15_2.N1 act 1922 2299",
+    "A16.N2 act 1943 2335",
+    "A17.N2 act 1958 2361",
+    "A17.N2 alt 1959 2363",
+    "A19.N1 act 1994 2423",
+    "A20.N1 act 2008 2447",
+    "A20.N2 act 2015 2459",
+    "A20.N4 act 2029 2483",
+    "A20.N5 act 2036 2495",
+    "A22.N1 cond 2042 2504",
+    "A23.N1 act 2050 2518",
+    "A27.N1 act 2087 2580",
+    "A27.N3 cond 2100 2600",
+    "A28.N2 act 2129 2650",
+    "A28.N3 act 2136 2662",
+    "A28.N4 cond 2142 2671",
+    "A28.N4 act 2143 2673",
+    "A28.N5 act 2151 2686",
+    "A29.N1 act 2165 2709",
+    "A29.N2 act 2172 2720",
+    "A29.N3 act 2179 2731",
+    "A3.N1 act 1497 1596",
+    "A3.N3 act 1511 1620",
+    "A30.N1 act 2186 2743",
+    "A30.N2 act 2193 2754",
+    "A30.N3 act 2200 2765",
+    "A31.N1 act 2214 2788",
+    "A31.N2 act 2223 2804",
+    "A32.N1 act 2240 2834",
+    "A34.N1 act 2261 2870",
+    "A35.N1 act 2268 2882",
+    "A35.N2 act 2276 2896",
+    "A35.N3 cond 2282 2906",
+    "A36.N1 act 2304 2944",
+    "A37.N1 act 2311 2956",
+    "A4.N1 act 1518 1632",
+    "A4.N2 act 1525 1644",
+    "A4.N2 exempt 1526 1646",
+    "A42.N2 act 2333 2994",
+    "A42.N3 act 2340 3005",
+    "A42.N4 cond 2346 3015",
+    "A42.N4 act 2347 3017",
+    "A43.N1 act 2361 3041",
+    "A43.N2 act 2369 3055",
+    "A43.N3 cond 2376 3067",
+    "A43.N3 act 2377 3069",
+    "A44.N1 act 2384 3081",
+    "A44.N2 act 2392 3094",
+    "A45.N1 act 2399 3106",
+    "A45.N2 act 2406 3117",
+    "A45.N3 act 2413 3128",
+    "A45.N4 act 2420 3139",
+    "A48.N2 act 2450 3190",
+    "A48.N3 act 2457 3201",
+    "A49.N1 cond 2463 3210",
+    "A49.N2 cond 2470 3221",
+    "A49.N3 cond 2477 3232",
+    "A49_2.N1 cond 2485 3246",
+    "A49_2.N1 act 2486 3248",
+    "A52.N2 act 2633 3489",
+    "A52.N4 act 2648 3515",
+    "A53.N5 act 2692 3587",
+    "A53.N6 act 2700 3600",
+    "A53.N7 act 2707 3611",
+    "A57.N1 act 2743 3673",
+    "A6.N1 act 1674 1882",
+    "A6.N2 act 1681 1894",
+    "A6.N3 act 1688 1906",
+    "A6.N4 act 1695 1918",
+    "A6.N5 act 1702 1930",
+    "A6.N6 act 1709 1942",
+    "A6.N7 act 1716 1954",
+    "A6.N8 act 1723 1966",
+    "A65.N1 act 2766 3712",
+    "A7.N1 act 1730 1978",
+    "A9.N2 act 1772 2047",
+    "A9.N3 act 1779 2059",
+    "A9.N3 alt 1781 2063"
+   ]
+  },
+  "대통령": {
+   "decl": "507 507",
+   "uses": []
+  },
+  "대통령령": {
+   "decl": "509 509",
+   "uses": []
+  },
+  "대통령령그밖사업": {
+   "decl": "171 171",
+   "uses": []
+  },
+  "대통령령그밖소금": {
+   "decl": "167 167",
+   "uses": []
+  },
+  "대통령령비율": {
+   "decl": "163 163",
+   "uses": []
+  },
+  "대통령령비율이상사용형상질변경소금": {
+   "decl": "149 149",
+   "uses": [
+    "가공소금 - 1360 1368"
+   ]
+  },
+  "대통령령위임": {
+   "decl": "1247 1247",
+   "uses": []
+  },
+  "대통령령위임포상": {
+   "decl": "1201 1201",
+   "uses": []
+  },
+  "대한민국수산식품명인": {
+   "decl": "295 295",
+   "uses": []
+  },
+  "동물용의약품사용": {
+   "decl": "677 677",
+   "uses": [
+    "A31.N2 cond 2222 2802",
+    "A31.N2 exempt 2224 2806"
+   ]
+  },
+  "동향조사": {
+   "decl": "299 299",
+   "uses": [
+    "A10.N1 cond 1794 2084"
+   ]
+  },
+  "등본": {
+   "decl": "495 495",
+   "uses": [
+    "A22.N1 act 2043 2506"
+   ]
+  },
+  "등본발급신청": {
+   "decl": "491 491",
+   "uses": [
+    "A22.N1 cond 2042 2504"
+   ]
+  },
+  "따른다": {
+   "decl": "25 25",
+   "uses": [
+    "A30.N4 act 2207 2776"
+   ]
+  },
+  "면제": {
+   "decl": "535 535",
+   "uses": []
+  },
+  "명령": {
+   "decl": "907 907",
+   "uses": []
+  },
+  "명예감시원": {
+   "decl": "1153 1153",
+   "uses": [
+    "A54.N1 act 2714 3623",
+    "A54.N2 cond 2720 3633"
+   ]
+  },
+  "목적": {
+   "decl": "1017 1017",
+   "uses": [
+    "A29.N2 act 2172 2720",
+    "A49.N2 cond 2470 3221"
+   ]
+  },
+  "문서": {
+   "decl": "869 869",
+   "uses": []
+  },
+  "물건": {
+   "decl": "1107 1107",
+   "uses": []
+  },
+  "미수행기간": {
+   "decl": "853 853",
+   "uses": [
+    "A44.N1 cond 2383 3079"
+   ]
+  },
+  "발급": {
+   "decl": "497 497",
+   "uses": [
+    "A22.N1 act 2043 2506"
+   ]
+  },
+  "발급/1": {
+   "decl": "26 26",
+   "uses": [
+    "A23.N3 act 2064 2541"
+   ]
+  },
+  "발전도모": {
+   "decl": "111 111",
+   "uses": []
+  },
+  "배출": {
+   "decl": "1265 1265",
+   "uses": [
+    "A61 trigger 2779 3732"
+   ]
+  },
+  "벌금": {
+   "decl": "539 539",
+   "uses": []
+  },
+  "벌금이상형선고": {
+   "decl": "547 547",
+   "uses": []
+  },
+  "법": {
+   "decl": "27 27",
+   "uses": [
+    "A4.N1 subject 1516 1628",
+    "A4.N2 subject 1523 1640"
+   ]
+  },
+  "법령": {
+   "decl": "937 937",
+   "uses": []
+  },
+  "법률": {
+   "decl": "265 265",
+   "uses": [
+    "A4.N1 cond 1517 1630"
+   ]
+  },
+  "법률참조": {
+   "decl": "189 189",
+   "uses": [
+    "A4.N2 cond 1524 1642"
+   ]
+  },
+  "법인": {
+   "decl": "261 261",
+   "uses": [
+    "A24.N1 subject 2069 2549"
+   ]
+  },
+  "법인성": {
+   "decl": "339 339",
+   "uses": [
+    "A13.N2 act 1866 2203"
+   ]
+  },
+  "변경": {
+   "decl": "583 583",
+   "uses": [
+    "A27.N2 act 2094 2591"
+   ]
+  },
+  "보고불이행": {
+   "decl": "1337 1338",
+   "uses": [
+    "A66.P2 subject 2793 3751"
+   ]
+  },
+  "보고하게함": {
+   "decl": "1117 1117",
+   "uses": [
+    "A53.N1 act 2663 3540"
+   ]
+  },
+  "보관": {
+   "decl": "1001 1001",
+   "uses": []
+  },
+  "보급": {
+   "decl": "701 701",
+   "uses": []
+  },
+  "보전계승": {
+   "decl": "395 395",
+   "uses": []
+  },
+  "보전계승/1": {
+   "decl": "28 28",
+   "uses": [
+    "A15_2.N1 act 1922 2299"
+   ]
+  },
+  "보전계승활동": {
+   "decl": "397 397",
+   "uses": [
+    "A15_2.N2 cond 1928 2309"
+   ]
+  },
+  "보존": {
+   "decl": "901 901",
+   "uses": []
+  },
+  "보존/1": {
+   "decl": "29 29",
+   "uses": [
+    "A45.N4 act 2420 3139"
+   ]
+  },
+  "부과징수": {
+   "decl": "1327 1328",
+   "uses": []
+  },
+  "부령": {
+   "decl": "511 511",
+   "uses": []
+  },
+  "부정수단행위": {
+   "decl": "1043 1043",
+   "uses": [
+    "A50.N2 act 2500 3272",
+    "A50.N3 act 2507 3284",
+    "A50.N4 act 2514 3296",
+    "A50.N5 act 2521 3308",
+    "A50.N6 act 2528 3320",
+    "A50.N7 act 2535 3332"
+   ]
+  },
+  "부정지정": {
+   "decl": "281 281",
+   "uses": [
+    "A8.N3 cond 1750 2011",
+    "A9.N3 cond 1778 2057",
+    "A9.N3 alt 1781 2063"
+   ]
+  },
+  "부정지정/1": {
+   "decl": "30 30",
+   "uses": [
+    "A36.N1 cond 2303 2942"
+   ]
+  },
+  "부정한방법지정": {
+   "decl": "1299 1300",
+   "uses": []
+  },
+  "부정허가": {
+   "decl": "557 557",
+   "uses": []
+  },
+  "부지확보지원": {
+   "decl": "409 409",
+   "uses": [
+    "A16.N1 act 1936 2323"
+   ]
+  },
+  "부치는사항": {
+   "decl": "227 227",
+   "uses": [
+    "A6.N8 cond 1722 1964"
+   ]
+  },
+  "불합격사실": {
+   "decl": "1307 1308",
+   "uses": []
+  },
+  "비식용생산": {
+   "decl": "1015 1015",
+   "uses": [
+    "A49.N2 cond 2470 3221"
+   ]
+  },
+  "비식용소금": {
+   "decl": "1281 1282",
+   "uses": [
+    "A27.N1 subject 2085 2576",
+    "A27.N1 cond 2086 2578"
+   ]
+  },
+  "비식용소금식용위반": {
+   "decl": "1259 1259",
+   "uses": []
+  },
+  "비식용판매이후": {
+   "decl": "1021 1021",
+   "uses": [
+    "A49.N3 cond 2477 3232"
+   ]
+  },
+  "비치": {
+   "decl": "899 899",
+   "uses": []
+  },
+  "비치/1": {
+   "decl": "31 31",
+   "uses": [
+    "A45.N4 act 2420 3139"
+   ]
+  },
+  "사기": {
+   "decl": "1183 1183",
+   "uses": []
+  },
+  "사단법인": {
+   "decl": "325 325",
+   "uses": []
+  },
+  "사단법인규정": {
+   "decl": "349 349",
+   "uses": []
+  },
+  "사람": {
+   "decl": "533 533",
+   "uses": [
+    "A24.N1 subject 2069 2549"
+   ]
+  },
+  "사람직접섭취가능소금": {
+   "decl": "151 151",
+   "uses": [
+    "식용소금 - 1363 1372"
+   ]
+  },
+  "사망": {
+   "decl": "941 941",
+   "uses": []
+  },
+  "사망사건": {
+   "decl": "961 961",
+   "uses": [
+    "A48.N1 cond 2441 3175"
+   ]
+  },
+  "사실인지": {
+   "decl": "1071 1071",
+   "uses": [
+    "A51.N1 cond 2562 3375",
+    "A51.N6 cond 2597 3430",
+    "A51.N7 cond 2604 3441",
+    "A51.N8 cond 2611 3452",
+    "A51.N9 cond 2618 3463"
+   ]
+  },
+  "사업": {
+   "decl": "953 953",
+   "uses": [
+    "A12.N1 act 1830 2142"
+   ]
+  },
+  "사업추진": {
+   "decl": "345 345",
+   "uses": [
+    "A13.N4 cond 1872 2213"
+   ]
+  },
+  "사용": {
+   "decl": "1011 1011",
+   "uses": [
+    "A28.N2 cond 2128 2648"
+   ]
+  },
+  "사용목적품질표시불요": {
+   "decl": "783 783",
+   "uses": [
+    "A37.N1 exempt 2312 2958"
+   ]
+  },
+  "사용자": {
+   "decl": "447 447",
+   "uses": [
+    "A18.N3 cond 1986 2409"
+   ]
+  },
+  "사용촉진": {
+   "decl": "437 437",
+   "uses": []
+  },
+  "사육": {
+   "decl": "675 675",
+   "uses": []
+  },
+  "사전고지": {
+   "decl": "1135 1135",
+   "uses": [
+    "A53.N5 act 2692 3587"
+   ]
+  },
+  "사항정함": {
+   "decl": "205 205",
+   "uses": []
+  },
+  "상대방": {
+   "uses": [
+    "A10.N5 act 1823 2130",
+    "A12.N4 act 1851 2177",
+    "A13.N4 act 1873 2215",
+    "A15.N2 act 1915 2287",
+    "A15_2.N2 act 1929 2311",
+    "A16.N2 act 1943 2335",
+    "A17.N1 alt 1951 2349",
+    "A17.N2 act 1958 2361",
+    "A18.N1 act 1973 2387",
+    "A18.N3 act 1987 2411",
+    "A19.N2 act 2001 2435",
+    "A20.N5 act 2036 2495",
+    "A22.N1 act 2043 2506",
+    "A23.N1 act 2050 2518",
+    "A23.N3 act 2064 2541",
+    "A27.N1 act 2087 2580",
+    "A27_2.N1 act 2115 2626",
+    "A28.N3 act 2136 2662",
+    "A28.N4 cond 2142 2671",
+    "A28.N5 act 2151 2686",
+    "A28.N6 cond 2157 2695",
+    "A28.N6 act 2158 2697",
+    "A30.N2 act 2193 2754",
+    "A30.N3 act 2200 2765",
+    "A35.N2 act 2276 2896",
+    "A35.N3 act 2283 2908",
+    "A35.N4 act 2290 2920",
+    "A35.N5 act 2297 2932",
+    "A42.N2 act 2333 2994",
+    "A42.N4 act 2347 3017",
+    "A43.N2 act 2369 3055",
+    "A43.N3 act 2377 3069",
+    "A48.N2 act 2450 3190",
+    "A48.N3 act 2457 3201",
+    "A52.N2 act 2633 3489",
+    "A52.N3 cond 2639 3499",
+    "A52.N4 act 2648 3515",
+    "A52.N5 cond 2654 3524",
+    "A53.N5 act 2692 3587",
+    "A53.N6 act 2700 3600",
+    "A53.N7 act 2707 3611",
+    "A54.N1 act 2714 3623",
+    "A54.N2 act 2721 3635",
+    "A9.N4 act 1788 2075"
+   ]
+  },
+  "상생협력사업": {
+   "decl": "463 463",
+   "uses": [
+    "A19.N1 cond 1993 2421"
+   ]
+  },
+  "상생협력사업실시자": {
+   "decl": "465 465",
+   "uses": [
+    "A19.N2 cond 2000 2433"
+   ]
+  },
+  "상속": {
+   "decl": "943 943",
+   "uses": []
+  },
+  "상속인": {
+   "decl": "945 945",
+   "uses": [
+    "A48.N1 cond 2441 3175"
+   ]
+  },
+  "생략가능": {
+   "decl": "721 721",
+   "uses": []
+  },
+  "생략가능/1": {
+   "decl": "32 32",
+   "uses": [
+    "A35.N1 exempt 2269 2884"
+   ]
+  },
+  "생산": {
+   "decl": "1275 1275",
+   "uses": []
+  },
+  "생산곤란": {
+   "uses": [
+    "A46.N1 cond 2426 3149",
+    "A47.N1 cond 2433 3161"
+   ]
+  },
+  "생산공정": {
+   "decl": "697 697",
+   "uses": []
+  },
+  "생산자": {
+   "decl": "457 457",
+   "uses": [
+    "A19.N1 cond 1993 2421"
+   ]
+  },
+  "생산자단체": {
+   "decl": "1167 1167",
+   "uses": [
+    "A16.N2 act 1943 2335",
+    "A54.N1 cond 2713 3621"
+   ]
+  },
+  "생산제조수입": {
+   "decl": "577 577",
+   "uses": [
+    "A27.N1 subject 2085 2576",
+    "A27.N1 cond 2086 2578"
+   ]
+  },
+  "생산지소금유통센터": {
+   "decl": "421 421",
+   "uses": [
+    "A17.N1 act 1950 2347",
+    "A17.N2 cond 1957 2359"
+   ]
+  },
+  "설립": {
+   "decl": "333 333",
+   "uses": [
+    "A13.N1 cond 1858 2189"
+   ]
+  },
+  "설치운영": {
+   "decl": "405 405",
+   "uses": [
+    "A16.N1 act 1936 2323"
+   ]
+  },
+  "설치운영/3": {
+   "decl": "33 33",
+   "uses": [
+    "A17.N1 act 1950 2347"
+   ]
+  },
+  "세부기준": {
+   "decl": "863 863",
+   "uses": []
+  },
+  "소": {
+   "decl": "513 513",
+   "uses": []
+  },
+  "소금": {
+   "decl": "375 375",
+   "uses": [
+    "A17.N3 cond 1965 2373",
+    "A3.N3 cond 1510 1618",
+    "A35.N1 cond 2267 2880"
+   ]
+  },
+  "소금가공품": {
+   "decl": "181 181",
+   "uses": [
+    "A3.N3 cond 1510 1618"
+   ]
+  },
+  "소금사업자": {
+   "decl": "1365 1375",
+   "uses": [
+    "A13.N1 subject 1857 2187",
+    "A15_2.N2 cond 1928 2309",
+    "A20.N1 cond 2007 2445",
+    "A3.N2 subject 1502 1604",
+    "A3.N3 subject 1509 1616",
+    "A53.N1 cond 2662 3538",
+    "A53.N4 subject 2682 3570"
+   ]
+  },
+  "소금산업": {
+   "decl": "377 377",
+   "uses": [
+    "소금사업자 - 1366 1376"
+   ]
+  },
+  "소금산업관련경제활동영위자": {
+   "decl": "157 157",
+   "uses": []
+  },
+  "소금산업관련산업": {
+   "decl": "155 155",
+   "uses": []
+  },
+  "소금산업관련자": {
+   "decl": "329 329",
+   "uses": [
+    "A13.N1 subject 1857 2187"
+   ]
+  },
+  "소금산업진흥": {
+   "decl": "185 185",
+   "uses": [
+    "A4.N1 cond 1517 1630",
+    "A4.N2 cond 1524 1642"
+   ]
+  },
+  "소금산업진흥법시행필요인정": {
+   "uses": [
+    "A53.N1 cond 2662 3538",
+    "A53.N2 cond 2669 3549",
+    "A53.N3 cond 2676 3560"
+   ]
+  },
+  "소금산업진흥시책": {
+   "decl": "175 175",
+   "uses": [
+    "A3.N1 cond 1496 1594"
+   ]
+  },
+  "소금산지종합처리장": {
+   "decl": "403 403",
+   "uses": [
+    "A16.N1 cond 1935 2321",
+    "A16.N2 cond 1942 2333"
+   ]
+  },
+  "소금생산제조": {
+   "decl": "717 717",
+   "uses": [
+    "A35.N1 cond 2267 2880"
+   ]
+  },
+  "소금생산제조업": {
+   "decl": "519 519",
+   "uses": [
+    "A23.N1 subject 2048 2514"
+   ]
+  },
+  "소금생산지면": {
+   "decl": "121 121",
+   "uses": []
+  },
+  "소금수입": {
+   "decl": "719 719",
+   "uses": []
+  },
+  "소금유통업자": {
+   "decl": "369 369",
+   "uses": []
+  },
+  "소금제조업": {
+   "decl": "161 161",
+   "uses": []
+  },
+  "소금제조업자": {
+   "decl": "775 775",
+   "uses": [
+    "A14.N3 cond 1893 2249",
+    "A15_2.N2 cond 1928 2309",
+    "A35.N1 subject 2266 2878",
+    "A37.N1 subject 2309 2952"
+   ]
+  },
+  "소금제조업자아님": {
+   "decl": "765 765",
+   "uses": []
+  },
+  "소비자": {
+   "decl": "801 801",
+   "uses": []
+  },
+  "소비자단체": {
+   "decl": "1165 1165",
+   "uses": [
+    "A54.N1 cond 2713 3621"
+   ]
+  },
+  "소비자보호": {
+   "decl": "875 875",
+   "uses": []
+  },
+  "소속기관장": {
+   "decl": "1239 1239",
+   "uses": [
+    "A58.N1 cond 2749 3683"
+   ]
+  },
+  "소유자": {
+   "decl": "449 449",
+   "uses": []
+  },
+  "수거": {
+   "decl": "895 895",
+   "uses": [
+    "A45.N3 act 2413 3128"
+   ]
+  },
+  "수거하게함": {
+   "decl": "1129 1129",
+   "uses": [
+    "A53.N3 act 2677 3562"
+   ]
+  },
+  "수립": {
+   "decl": "661 661",
+   "uses": [
+    "A3.N1 act 1497 1596",
+    "A30.N1 act 2186 2743"
+   ]
+  },
+  "수립/2": {
+   "decl": "34 34",
+   "uses": [
+    "A5.N1 act 1533 1657",
+    "A5.N19 act 1660 1859"
+   ]
+  },
+  "수립시행": {
+   "decl": "235 235",
+   "uses": [
+    "A18.N2 act 1980 2399",
+    "A18.N3 cond 1986 2409"
+   ]
+  },
+  "수사": {
+   "decl": "1187 1187",
+   "uses": []
+  },
+  "수사기관": {
+   "decl": "1185 1185",
+   "uses": []
+  },
+  "수산식품사업자": {
+   "decl": "441 441",
+   "uses": [
+    "A18.N3 cond 1986 2409"
+   ]
+  },
+  "수수료": {
+   "decl": "1213 1213",
+   "uses": [
+    "A56.N1 act 2736 3661"
+   ]
+  },
+  "수수료납부": {
+   "decl": "1205 1205",
+   "uses": [
+    "A56.N1 act 2736 3661"
+   ]
+  },
+  "수요조사": {
+   "decl": "301 301",
+   "uses": [
+    "A10.N1 cond 1794 2084"
+   ]
+  },
+  "수의적진료": {
+   "decl": "687 687",
+   "uses": [
+    "A31.N2 exempt 2224 2806"
+   ]
+  },
+  "수입": {
+   "decl": "1007 1007",
+   "uses": []
+  },
+  "수입소금": {
+   "decl": "779 779",
+   "uses": [
+    "A37.N1 subject 2309 2952",
+    "A37.N1 cond 2310 2954"
+   ]
+  },
+  "수출": {
+   "decl": "1009 1009",
+   "uses": []
+  },
+  "수행": {
+   "decl": "35 35",
+   "uses": [
+    "A45.N1 act 2399 3106",
+    "A45.N2 act 2406 3117",
+    "A45.N3 act 2413 3128"
+   ]
+  },
+  "승계가능자": {
+   "decl": "957 957",
+   "uses": [
+    "A48.N1 act 2442 3177",
+    "A48.N2 subject 2448 3186"
+   ]
+  },
+  "승계신고": {
+   "decl": "969 969",
+   "uses": []
+  },
+  "승계신고/1": {
+   "decl": "36 36",
+   "uses": [
+    "A48.N2 act 2450 3190"
+   ]
+  },
+  "승계신고사항": {
+   "decl": "981 981",
+   "uses": []
+  },
+  "승계일": {
+   "decl": "971 971",
+   "uses": [
+    "A48.N2 cond 2449 3188"
+   ]
+  },
+  "시·도지사": {
+   "decl": "37 37",
+   "uses": [
+    "A54.N1 subject 2712 3619",
+    "A54.N2 subject 2719 3631"
+   ]
+  },
+  "시군구청장": {
+   "decl": "1243 1243",
+   "uses": []
+  },
+  "시도지사": {
+   "decl": "599 599",
+   "uses": [
+    "A17.N1 subject 1948 2343",
+    "A23.N1 act 2050 2518",
+    "A23.N3 subject 2062 2537",
+    "A26.N1 subject 2076 2561",
+    "A27_2.N1 act 2115 2626",
+    "A57.N1 subject 2741 3669",
+    "A58.N1 cond 2749 3683"
+   ]
+  },
+  "시설설치개선": {
+   "decl": "365 365",
+   "uses": [
+    "A14.N3 cond 1893 2249"
+   ]
+  },
+  "시장군수구청장": {
+   "decl": "499 499",
+   "uses": [
+    "A22.N1 subject 2041 2502"
+   ]
+  },
+  "시점": {
+   "decl": "38 38",
+   "uses": [
+    "A42.N2 act 2333 2994"
+   ]
+  },
+  "시정명령": {
+   "decl": "911 911",
+   "uses": [
+    "A34.N1 act 2261 2870",
+    "A46.N1 act 2427 3151"
+   ]
+  },
+  "시정명령불이행": {
+   "decl": "1333 1334",
+   "uses": [
+    "A66.P1 subject 2786 3741"
+   ]
+  },
+  "시책": {
+   "decl": "353 353",
+   "uses": [
+    "A14.N1 act 1880 2227",
+    "A14.N2 act 1887 2239",
+    "A18.N2 act 1980 2399",
+    "A18.N3 cond 1986 2409"
+   ]
+  },
+  "시책수립시행": {
+   "decl": "355 355",
+   "uses": [
+    "A14.N1 act 1880 2227",
+    "A14.N2 act 1887 2239"
+   ]
+  },
+  "시행": {
+   "decl": "659 659",
+   "uses": []
+  },
+  "시행/2": {
+   "decl": "39 39",
+   "uses": [
+    "A5.N1 act 1533 1657",
+    "A5.N19 act 1660 1859"
+   ]
+  },
+  "시행계획": {
+   "decl": "193 193",
+   "uses": [
+    "A5.N20 cond 1666 1868",
+    "A7.N1 cond 1729 1976"
+   ]
+  },
+  "시행계획수립사항": {
+   "decl": "213 213",
+   "uses": []
+  },
+  "시행세칙": {
+   "decl": "389 389",
+   "uses": []
+  },
+  "시험의뢰": {
+   "decl": "897 897",
+   "uses": [
+    "A45.N3 act 2413 3128"
+   ]
+  },
+  "식용": {
+   "decl": "1073 1073",
+   "uses": [
+    "A51.N1 act 2563 3377",
+    "A51.N9 act 2619 3465"
+   ]
+  },
+  "식용/2": {
+   "decl": "40 40",
+   "uses": [
+    "A49.N1 cond 2463 3210",
+    "A49.N2 cond 2470 3221",
+    "A49.N3 cond 2477 3232"
+   ]
+  },
+  "식용생산": {
+   "decl": "1019 1019",
+   "uses": [
+    "A49.N3 cond 2477 3232"
+   ]
+  },
+  "식용소금": {
+   "decl": "1362 1371",
+   "uses": []
+  },
+  "식용천일염": {
+   "decl": "609 609",
+   "uses": [
+    "A28.N2 cond 2128 2648"
+   ]
+  },
+  "식용천일염생산": {
+   "decl": "635 635",
+   "uses": []
+  },
+  "식용천일염생산/1": {
+   "decl": "41 41",
+   "uses": [
+    "A29.N2 act 2172 2720"
+   ]
+  },
+  "식용천일염생산가능해역": {
+   "decl": "649 649",
+   "uses": [
+    "A30.N1 cond 2185 2741"
+   ]
+  },
+  "식용천일염생산금지해역": {
+   "decl": "645 645",
+   "uses": [
+    "A29.N1 act 2165 2709",
+    "A29.N2 cond 2171 2718",
+    "A29.N3 cond 2178 2729",
+    "A30.N1 cond 2185 2741"
+   ]
+  },
+  "식용천일염생산금지해역에서생산": {
+   "decl": "1069 1069",
+   "uses": [
+    "A51.N1 cond 2562 3375"
+   ]
+  },
+  "식용천일염생산금지해역위반": {
+   "decl": "1255 1255",
+   "uses": [
+    "A60 subject 2771 3720"
+   ]
+  },
+  "식용천일염생산해역": {
+   "decl": "665 665",
+   "uses": [
+    "A31.N1 cond 2213 2786",
+    "A31.N2 cond 2222 2802"
+   ]
+  },
+  "식용판매목적": {
+   "decl": "1305 1306",
+   "uses": []
+  },
+  "식품사업자": {
+   "decl": "439 439",
+   "uses": [
+    "A18.N3 cond 1986 2409"
+   ]
+  },
+  "식품업체": {
+   "decl": "461 461",
+   "uses": [
+    "A19.N1 cond 1993 2421"
+   ]
+  },
+  "식품표시광고법적표시": {
+   "decl": "789 789",
+   "uses": [
+    "A37.P2 who 2812 3778"
+   ]
+  },
+  "신고": {
+   "decl": "1047 1047",
+   "uses": [
+    "A27.N1 act 2087 2580",
+    "A50.N3 cond 2506 3282"
+   ]
+  },
+  "신고/1": {
+   "decl": "42 42",
+   "uses": [
+    "A48.N3 cond 2456 3199",
+    "L000319.A48.P4 who 2817 3785"
+   ]
+  },
+  "신고고발": {
+   "decl": "1193 1193",
+   "uses": [
+    "A55.N1 cond 2727 3645"
+   ]
+  },
+  "신고기한경과": {
+   "decl": "975 975",
+   "uses": []
+  },
+  "신고미이행": {
+   "decl": "1093 1093",
+   "uses": [
+    "A51.N8 cond 2611 3452"
+   ]
+  },
+  "신고불이행": {
+   "decl": "1331 1332",
+   "uses": [
+    "A66.P1 subject 2786 3741"
+   ]
+  },
+  "신고사항": {
+   "decl": "43 43",
+   "uses": [
+    "A27.N2 cond 2093 2589"
+   ]
+  },
+  "신고수리": {
+   "decl": "973 973",
+   "uses": []
+  },
+  "신고수리/1": {
+   "decl": "44 44",
+   "uses": [
+    "A48.N3 act 2457 3201"
+   ]
+  },
+  "신고수리간주": {
+   "decl": "977 977",
+   "uses": []
+  },
+  "신고수리여부신청": {
+   "decl": "45 45",
+   "uses": [
+    "A27.N3 cond 2100 2600"
+   ]
+  },
+  "신고수리통지": {
+   "decl": "587 587",
+   "uses": [
+    "A27.N3 act 2101 2602"
+   ]
+  },
+  "신고인": {
+   "decl": "989 989",
+   "uses": [
+    "A48.N3 cond 2456 3199"
+   ]
+  },
+  "신고인/1": {
+   "decl": "46 46",
+   "uses": [
+    "A27.N3 cond 2100 2600"
+   ]
+  },
+  "신고자": {
+   "decl": "47 47",
+   "uses": [
+    "A27.N2 subject 2092 2587"
+   ]
+  },
+  "신고하지아니하다": {
+   "decl": "1279 1279",
+   "uses": []
+  },
+  "신청": {
+   "decl": "487 487",
+   "uses": [
+    "A42.N4 cond 2346 3015"
+   ]
+  },
+  "신청받음": {
+   "decl": "505 505",
+   "uses": [
+    "A22.N1 cond 2042 2504"
+   ]
+  },
+  "실시": {
+   "decl": "237 237",
+   "uses": [
+    "A20.N5 cond 2035 2493",
+    "A7.N1 act 1730 1978"
+   ]
+  },
+  "실시/1": {
+   "decl": "48 48",
+   "uses": [
+    "A20.N1 act 2008 2447",
+    "A20.N4 act 2029 2483"
+   ]
+  },
+  "실태조사": {
+   "decl": "233 233",
+   "uses": [
+    "A7.N1 act 1730 1978"
+   ]
+  },
+  "심사": {
+   "decl": "821 821",
+   "uses": []
+  },
+  "심사/1": {
+   "decl": "49 49",
+   "uses": [
+    "A42.N3 act 2340 3005"
+   ]
+  },
+  "심의": {
+   "decl": "229 229",
+   "uses": []
+  },
+  "심의/1": {
+   "decl": "50 50",
+   "uses": [
+    "A6.N1 act 1674 1882",
+    "A6.N2 act 1681 1894",
+    "A6.N3 act 1688 1906",
+    "A6.N4 act 1695 1918",
+    "A6.N5 act 1702 1930",
+    "A6.N6 act 1709 1942",
+    "A6.N7 act 1716 1954",
+    "A6.N8 act 1723 1966"
+   ]
+  },
+  "심의사항": {
+   "decl": "211 211",
+   "uses": [
+    "A6.N1 cond 1673 1880"
+   ]
+  },
+  "심의회": {
+   "decl": "231 231",
+   "uses": [
+    "A6.N1 subject 1672 1878",
+    "A6.N2 subject 1679 1890",
+    "A6.N3 subject 1686 1902",
+    "A6.N4 subject 1693 1914",
+    "A6.N5 subject 1700 1926",
+    "A6.N6 subject 1707 1938",
+    "A6.N7 subject 1714 1950",
+    "A6.N8 subject 1721 1962"
+   ]
+  },
+  "안전관리": {
+   "decl": "51 51",
+   "uses": [
+    "안전관리기준 - 1369 1380"
+   ]
+  },
+  "안전관리기준": {
+   "decl": "1368 1379",
+   "uses": [
+    "A28.N1 act 2122 2638"
+   ]
+  },
+  "안전관리기준에맞음": {
+   "decl": "52 52",
+   "uses": [
+    "A29.N1 cond 2164 2707",
+    "A29.N3 cond 2178 2729"
+   ]
+  },
+  "안전관리대책": {
+   "decl": "647 647",
+   "uses": [
+    "A30.N2 cond 2192 2752",
+    "A30.N3 cond 2199 2763"
+   ]
+  },
+  "안전관리사항": {
+   "decl": "215 215",
+   "uses": [
+    "A6.N2 cond 1680 1892"
+   ]
+  },
+  "안전관리위반": {
+   "decl": "567 567",
+   "uses": []
+  },
+  "안전성조사": {
+   "decl": "613 613",
+   "uses": [
+    "A28.N2 act 2129 2650",
+    "A28.N5 cond 2150 2684"
+   ]
+  },
+  "안전한소금공급": {
+   "decl": "179 179",
+   "uses": []
+  },
+  "안전한소금공급/1": {
+   "decl": "53 53",
+   "uses": [
+    "A3.N3 act 1511 1620"
+   ]
+  },
+  "안전한천일염생산공급": {
+   "uses": [
+    "A28.N1 cond 2121 2636"
+   ]
+  },
+  "알면서판매목적": {
+   "decl": "1301 1302",
+   "uses": []
+  },
+  "암염": {
+   "decl": "137 137",
+   "uses": [
+    "기타소금 - 1357 1364"
+   ]
+  },
+  "양도": {
+   "decl": "951 951",
+   "uses": []
+  },
+  "양도/1": {
+   "decl": "54 54",
+   "uses": [
+    "A48.N1 cond 2441 3175"
+   ]
+  },
+  "양벌대상행위자": {
+   "decl": "1315 1316",
+   "uses": [
+    "A65.N1 subject 2764 3708"
+   ]
+  },
+  "양벌사유": {
+   "decl": "1325 1326",
+   "uses": []
+  },
+  "양성거부": {
+   "decl": "285 285",
+   "uses": [
+    "A9.N3 cond 1778 2057"
+   ]
+  },
+  "양성기관": {
+   "decl": "275 275",
+   "uses": [
+    "A9.N2 cond 1771 2045",
+    "A9.N3 cond 1778 2057",
+    "A9.N4 cond 1787 2073"
+   ]
+  },
+  "양성기관지정": {
+   "decl": "277 277",
+   "uses": []
+  },
+  "양성기관지정/1": {
+   "decl": "55 55",
+   "uses": [
+    "A9.N2 act 1772 2047"
+   ]
+  },
+  "양성업무중단": {
+   "decl": "287 287",
+   "uses": [
+    "A9.N3 cond 1778 2057"
+   ]
+  },
+  "양수인": {
+   "decl": "959 959",
+   "uses": []
+  },
+  "양식시설": {
+   "decl": "671 671",
+   "uses": []
+  },
+  "양식업": {
+   "decl": "673 673",
+   "uses": []
+  },
+  "양식업권자": {
+   "decl": "679 679",
+   "uses": [
+    "A31.N2 cond 2222 2802"
+   ]
+  },
+  "업무": {
+   "decl": "1237 1237",
+   "uses": [
+    "A58.N2 subject 2756 3694"
+   ]
+  },
+  "업무관련": {
+   "decl": "1317 1318",
+   "uses": [
+    "A65.N1 cond 2765 3710"
+   ]
+  },
+  "업무수행비용": {
+   "decl": "627 627",
+   "uses": [
+    "A28.N6 act 2158 2697"
+   ]
+  },
+  "업무정지": {
+   "decl": "847 847",
+   "uses": []
+  },
+  "업무정지/1": {
+   "decl": "56 56",
+   "uses": [
+    "A44.N1 act 2384 3081"
+   ]
+  },
+  "업무정지기간": {
+   "decl": "849 849",
+   "uses": [
+    "A44.N1 act 2384 3081"
+   ]
+  },
+  "업무정지명령": {
+   "decl": "767 767",
+   "uses": [
+    "A36.N1 act 2304 2944"
+   ]
+  },
+  "업무정지중업무": {
+   "decl": "769 769",
+   "uses": [
+    "A36.N1 cond 2303 2942"
+   ]
+  },
+  "연계": {
+   "decl": "57 57",
+   "uses": [
+    "A20.N3 act 2022 2471"
+   ]
+  },
+  "연계강화": {
+   "decl": "313 313",
+   "uses": [
+    "A12.N2 act 1837 2153",
+    "A18.N2 act 1980 2399"
+   ]
+  },
+  "연구개발": {
+   "decl": "303 303",
+   "uses": [
+    "A10.N2 cond 1801 2095"
+   ]
+  },
+  "연구기술개발자": {
+   "decl": "309 309",
+   "uses": [
+    "A10.N5 cond 1822 2128"
+   ]
+  },
+  "연장기준신청심사": {
+   "decl": "831 831",
+   "uses": [
+    "A42.N5 act 2354 3029"
+   ]
+  },
+  "열람": {
+   "decl": "893 893",
+   "uses": [
+    "A45.N2 act 2406 3117"
+   ]
+  },
+  "열람/2": {
+   "decl": "58 58",
+   "uses": [
+    "A22.N1 act 2043 2506"
+   ]
+  },
+  "열람신청": {
+   "decl": "489 489",
+   "uses": [
+    "A22.N1 cond 2042 2504"
+   ]
+  },
+  "염업조합": {
+   "decl": "1143 1143",
+   "uses": [
+    "A53.N1 cond 2662 3538",
+    "A53.N4 subject 2682 3570"
+   ]
+  },
+  "염전": {
+   "decl": "1273 1273",
+   "uses": []
+  },
+  "염전개발": {
+   "decl": "517 517",
+   "uses": []
+  },
+  "염전개발/1": {
+   "decl": "59 59",
+   "uses": [
+    "A29.N2 act 2172 2720"
+   ]
+  },
+  "염전개발자": {
+   "decl": "159 159",
+   "uses": []
+  },
+  "염전근로자": {
+   "decl": "1031 1031",
+   "uses": [
+    "A49_2.N1 cond 2485 3246"
+   ]
+  },
+  "염전소유자": {
+   "decl": "451 451",
+   "uses": [
+    "A19.N1 cond 1993 2421"
+   ]
+  },
+  "염전시설": {
+   "decl": "885 885",
+   "uses": [
+    "A14.N3 cond 1893 2249"
+   ]
+  },
+  "염전시설포함": {
+   "decl": "123 123",
+   "uses": []
+  },
+  "염전원부": {
+   "decl": "493 493",
+   "uses": [
+    "A22.N1 act 2043 2506"
+   ]
+  },
+  "염전원부등본발급신청": {
+   "decl": "1207 1207",
+   "uses": [
+    "A56.N1 subject 2734 3657"
+   ]
+  },
+  "염전표준사항": {
+   "decl": "219 219",
+   "uses": [
+    "A6.N4 cond 1694 1916"
+   ]
+  },
+  "염화나트륨함유결정체": {
+   "decl": "117 117",
+   "uses": [
+    "결정체소금 - 1342 1344"
+   ]
+  },
+  "영리목적아님": {
+   "decl": "763 763",
+   "uses": []
+  },
+  "영업": {
+   "decl": "1067 1067",
+   "uses": []
+  },
+  "영업정지기간": {
+   "decl": "575 575",
+   "uses": [
+    "A26.N1 act 2078 2565"
+   ]
+  },
+  "영업정지명령": {
+   "decl": "1277 1277",
+   "uses": [
+    "A26.N1 act 2078 2565"
+   ]
+  },
+  "예산범위": {
+   "uses": [
+    "A13.N4 cond 1872 2213",
+    "A15_2.N2 act 1929 2311",
+    "A54.N2 cond 2720 3633"
+   ]
+  },
+  "오염물질": {
+   "decl": "1269 1269",
+   "uses": [
+    "A61 trigger 2779 3732"
+   ]
+  },
+  "오염물질배출": {
+   "decl": "669 669",
+   "uses": []
+  },
+  "오염물질배출/1": {
+   "decl": "60 60",
+   "uses": [
+    "A31.N1 act 2214 2788"
+   ]
+  },
+  "외식사업자": {
+   "decl": "443 443",
+   "uses": [
+    "A18.N3 cond 1986 2409"
+   ]
+  },
+  "요건미달": {
+   "decl": "561 561",
+   "uses": []
+  },
+  "요건부적합": {
+   "decl": "771 771",
+   "uses": [
+    "A36.N1 cond 2303 2942"
+   ]
+  },
+  "요청": {
+   "decl": "655 655",
+   "uses": [
+    "A18.N1 act 1973 2387",
+    "A30.N3 act 2200 2765",
+    "A30.N4 cond 2206 2774",
+    "A52.N2 act 2633 3489",
+    "A52.N3 cond 2639 3499",
+    "A52.N4 act 2648 3515",
+    "A52.N5 cond 2654 3524"
+   ]
+  },
+  "요청따름": {
+   "decl": "621 621",
+   "uses": [
+    "A28.N4 act 2143 2673"
+   ]
+  },
+  "요청받은관계기관장": {
+   "decl": "653 653",
+   "uses": [
+    "A30.N4 subject 2205 2772"
+   ]
+  },
+  "요청받은관계기관장/1": {
+   "decl": "61 61",
+   "uses": [
+    "A52.N3 subject 2638 3497"
+   ]
+  },
+  "요청사건": {
+   "decl": "619 619",
+   "uses": [
+    "A28.N3 act 2136 2662",
+    "A28.N4 cond 2142 2671"
+   ]
+  },
+  "우선구매": {
+   "decl": "435 435",
+   "uses": [
+    "A18.N1 act 1973 2387"
+   ]
+  },
+  "우선구매대상": {
+   "decl": "433 433",
+   "uses": [
+    "A18.N1 cond 1972 2385"
+   ]
+  },
+  "우선적용": {
+   "decl": "183 183",
+   "uses": [
+    "A4.N1 act 1518 1632"
+   ]
+  },
+  "우수성": {
+   "decl": "383 383",
+   "uses": [
+    "A15.N1 cond 1907 2273"
+   ]
+  },
+  "우수천일염인증": {
+   "decl": "1053 1053",
+   "uses": [
+    "A50.N7 cond 2534 3330"
+   ]
+  },
+  "우수천일염인증사항": {
+   "decl": "223 223",
+   "uses": [
+    "A6.N6 cond 1708 1940"
+   ]
+  },
+  "우수천일염인증신청": {
+   "decl": "1211 1211",
+   "uses": [
+    "A56.N1 subject 2734 3657"
+   ]
+  },
+  "우수천일염인증품": {
+   "decl": "1087 1087",
+   "uses": [
+    "A50.N10 cond 2555 3363",
+    "A51.N5 cond 2590 3419",
+    "천일염인증품 - 1375 1388"
+   ]
+  },
+  "우수천일염인증품표시": {
+   "decl": "1059 1059",
+   "uses": [
+    "A50.N10 act 2556 3365"
+   ]
+  },
+  "운영": {
+   "decl": "425 425",
+   "uses": []
+  },
+  "운영위탁": {
+   "decl": "415 415",
+   "uses": []
+  },
+  "운영위탁/3": {
+   "decl": "62 62",
+   "uses": [
+    "A16.N2 act 1943 2335"
+   ]
+  },
+  "운영지원": {
+   "decl": "417 417",
+   "uses": [
+    "A16.N2 act 1943 2335"
+   ]
+  },
+  "위반": {
+   "decl": "1263 1263",
+   "uses": []
+  },
+  "위반사유": {
+   "decl": "555 555",
+   "uses": [
+    "A26.N1 cond 2077 2563"
+   ]
+  },
+  "위반사항": {
+   "decl": "617 617",
+   "uses": [
+    "A28.N3 cond 2135 2660"
+   ]
+  },
+  "위반자": {
+   "decl": "1191 1191",
+   "uses": [
+    "A55.N1 cond 2727 3645"
+   ]
+  },
+  "위반행위": {
+   "decl": "1319 1320",
+   "uses": [
+    "A65.N1 cond 2765 3710"
+   ]
+  },
+  "위임": {
+   "decl": "1229 1229",
+   "uses": []
+  },
+  "위임가능": {
+   "decl": "1233 1233",
+   "uses": [
+    "A58.N1 cond 2749 3683",
+    "A58.N1 act 2750 3685"
+   ]
+  },
+  "위임사항": {
+   "decl": "631 631",
+   "uses": []
+  },
+  "위촉": {
+   "decl": "1159 1159",
+   "uses": []
+  },
+  "위촉/1": {
+   "decl": "63 63",
+   "uses": [
+    "A54.N1 act 2714 3623"
+   ]
+  },
+  "위탁": {
+   "decl": "423 423",
+   "uses": []
+  },
+  "위탁/1": {
+   "decl": "64 64",
+   "uses": [
+    "A17.N2 act 1958 2361"
+   ]
+  },
+  "위탁가능": {
+   "decl": "1235 1235",
+   "uses": [
+    "A58.N2 act 2758 3698"
+   ]
+  },
+  "위탁대상법인단체": {
+   "decl": "411 411",
+   "uses": [
+    "A16.N2 act 1943 2335"
+   ]
+  },
+  "위탁사건": {
+   "decl": "623 623",
+   "uses": [
+    "A28.N5 act 2151 2686",
+    "A28.N6 cond 2157 2695"
+   ]
+  },
+  "위탁생산자": {
+   "decl": "455 455",
+   "uses": [
+    "A19.N1 cond 1993 2421"
+   ]
+  },
+  "위탁수령자": {
+   "decl": "1245 1245",
+   "uses": [
+    "A58.N2 cond 2757 3696"
+   ]
+  },
+  "위해요소섭취불가소금": {
+   "decl": "153 153",
+   "uses": []
+  },
+  "유통": {
+   "decl": "999 999",
+   "uses": []
+  },
+  "유통질서": {
+   "decl": "1155 1155",
+   "uses": [
+    "A54.N1 cond 2713 3621"
+   ]
+  },
+  "유통활성화": {
+   "uses": [
+    "A17.N1 cond 1949 2345"
+   ]
+  },
+  "유효기간": {
+   "decl": "811 811",
+   "uses": [
+    "A42.N1 act 2326 2982",
+    "A42.N2 cond 2332 2992",
+    "A42.N3 cond 2339 3003",
+    "A42.N4 cond 2346 3015"
+   ]
+  },
+  "유효기간연장": {
+   "decl": "825 825",
+   "uses": [
+    "A42.N4 act 2347 3017"
+   ]
+  },
+  "유효기간종료": {
+   "decl": "815 815",
+   "uses": [
+    "A42.N2 cond 2332 2992",
+    "A42.N3 cond 2339 3003"
+   ]
+  },
+  "인가": {
+   "decl": "335 335",
+   "uses": []
+  },
+  "인가/1": {
+   "decl": "65 65",
+   "uses": [
+    "A13.N1 act 1859 2191"
+   ]
+  },
+  "인력시설구비": {
+   "decl": "839 839",
+   "uses": [
+    "A43.N1 cond 2360 3039"
+   ]
+  },
+  "인증": {
+   "decl": "66 66",
+   "uses": [
+    "A47.N1 cond 2433 3161"
+   ]
+  },
+  "인증갱신기준신청심사": {
+   "decl": "827 827",
+   "uses": [
+    "A42.N3 act 2340 3005",
+    "A42.N5 act 2354 3029"
+   ]
+  },
+  "인증기준미달": {
+   "decl": "855 855",
+   "uses": [
+    "A44.N1 cond 2383 3079"
+   ]
+  },
+  "인증기준불충족": {
+   "decl": "917 917",
+   "uses": [
+    "A46.N1 cond 2426 3149"
+   ]
+  },
+  "인증받음": {
+   "decl": "809 809",
+   "uses": [
+    "A42.N1 cond 2325 2980"
+   ]
+  },
+  "인증심사자료": {
+   "decl": "883 883",
+   "uses": []
+  },
+  "인증일": {
+   "decl": "813 813",
+   "uses": [
+    "A42.N1 cond 2325 2980"
+   ]
+  },
+  "인증취소": {
+   "decl": "927 927",
+   "uses": [
+    "A47.N1 act 2434 3163"
+   ]
+  },
+  "임원": {
+   "decl": "553 553",
+   "uses": []
+  },
+  "임원교체": {
+   "decl": "565 565",
+   "uses": []
+  },
+  "임차생산자": {
+   "decl": "453 453",
+   "uses": [
+    "A19.N1 cond 1993 2421"
+   ]
+  },
+  "자또는단체": {
+   "decl": "323 323",
+   "uses": [
+    "A12.N4 cond 1850 2175"
+   ]
+  },
+  "자료거부": {
+   "decl": "859 859",
+   "uses": [
+    "A44.N1 cond 2383 3079"
+   ]
+  },
+  "자료거부방해": {
+   "decl": "1335 1336",
+   "uses": [
+    "A66.P1 subject 2786 3741"
+   ]
+  },
+  "자료정보제공": {
+   "decl": "1099 1099",
+   "uses": []
+  },
+  "자료정보제공요청받은자": {
+   "decl": "67 67",
+   "uses": [
+    "A52.N5 subject 2653 3522"
+   ]
+  },
+  "자료제출거부": {
+   "decl": "921 921",
+   "uses": [
+    "A46.N1 cond 2426 3149"
+   ]
+  },
+  "자료제출하게함": {
+   "decl": "1119 1119",
+   "uses": [
+    "A53.N1 act 2663 3540"
+   ]
+  },
+  "자연증발소금": {
+   "decl": "129 129",
+   "uses": []
+  },
+  "자체규정사항": {
+   "decl": "747 747",
+   "uses": []
+  },
+  "자체규정승인받기": {
+   "decl": "737 737",
+   "uses": [
+    "A35.N4 act 2290 2920"
+   ]
+  },
+  "장관": {
+   "decl": "987 987",
+   "uses": [
+    "A35.N2 act 2276 2896",
+    "A35.N3 act 2283 2908",
+    "A35.N4 act 2290 2920",
+    "A44.N1 subject 2382 3077",
+    "A44.N2 subject 2390 3090",
+    "A48.N2 act 2450 3190",
+    "A48.N3 subject 2455 3197"
+   ]
+  },
+  "장려": {
+   "decl": "467 467",
+   "uses": []
+  },
+  "장려/1": {
+   "decl": "68 68",
+   "uses": [
+    "A19.N1 act 1994 2423"
+   ]
+  },
+  "장소": {
+   "decl": "1105 1105",
+   "uses": []
+  },
+  "재식용위반": {
+   "decl": "1261 1261",
+   "uses": []
+  },
+  "재제조소금": {
+   "decl": "1350 1355",
+   "uses": []
+  },
+  "저장": {
+   "decl": "995 995",
+   "uses": []
+  },
+  "저장보관진열": {
+   "decl": "1077 1077",
+   "uses": []
+  },
+  "저장보관진열/3": {
+   "decl": "69 69",
+   "uses": [
+    "A51.N2 act 2570 3388",
+    "A51.N3 act 2577 3399",
+    "A51.N4 act 2584 3410",
+    "A51.N5 act 2591 3421",
+    "A51.N6 act 2598 3432",
+    "A51.N7 act 2605 3443",
+    "A51.N8 act 2612 3454",
+    "A51.N9 act 2619 3465"
+   ]
+  },
+  "적발": {
+   "decl": "1029 1029",
+   "uses": []
+  },
+  "적발/1": {
+   "decl": "70 70",
+   "uses": [
+    "A49_2.N1 cond 2485 3246"
+   ]
+  },
+  "적절한시설인력": {
+   "decl": "259 259",
+   "uses": [
+    "A8.N2 cond 1743 1999"
+   ]
+  },
+  "적합성조사": {
+   "decl": "891 891",
+   "uses": [
+    "A45.N1 act 2399 3106"
+   ]
+  },
+  "전기투석함수증발소금": {
+   "decl": "131 131",
+   "uses": [
+    "정제소금 - 1348 1352"
+   ]
+  },
+  "전문기관단체": {
+   "decl": "625 625",
+   "uses": [
+    "A28.N5 act 2151 2686",
+    "A28.N6 cond 2157 2695"
+   ]
+  },
+  "전문인력양성": {
+   "decl": "271 271",
+   "uses": [
+    "A9.N1 act 1765 2036"
+   ]
+  },
+  "전문인력양성기관": {
+   "decl": "1147 1147",
+   "uses": [
+    "A53.N1 cond 2662 3538",
+    "A53.N4 subject 2682 3570"
+   ]
+  },
+  "전시회": {
+   "decl": "379 379",
+   "uses": [
+    "A15.N1 act 1908 2275"
+   ]
+  },
+  "전자거래": {
+   "decl": "429 429",
+   "uses": [
+    "A17.N3 act 1966 2375"
+   ]
+  },
+  "전통생산방식": {
+   "decl": "393 393",
+   "uses": [
+    "A15_2.N1 cond 1921 2297"
+   ]
+  },
+  "전통생산방식사항": {
+   "decl": "225 225",
+   "uses": [
+    "A6.N7 cond 1715 1952"
+   ]
+  },
+  "점검검사수거등": {
+   "decl": "1131 1131",
+   "uses": [
+    "A53.N4 cond 2683 3572"
+   ]
+  },
+  "점검하게함": {
+   "decl": "1125 1125",
+   "uses": [
+    "A53.N2 act 2670 3551"
+   ]
+  },
+  "점유": {
+   "decl": "1109 1109",
+   "uses": []
+  },
+  "점유관리인": {
+   "decl": "1151 1151",
+   "uses": [
+    "A53.N4 subject 2682 3570"
+   ]
+  },
+  "점유자": {
+   "decl": "1111 1111",
+   "uses": []
+  },
+  "정관": {
+   "decl": "327 327",
+   "uses": []
+  },
+  "정관운영감독사항": {
+   "decl": "341 341",
+   "uses": []
+  },
+  "정당": {
+   "decl": "607 607",
+   "uses": []
+  },
+  "정당사유미수행": {
+   "uses": [
+    "A36.N1 cond 2303 2942"
+   ]
+  },
+  "정당한사유": {
+   "uses": [
+    "A28.N4 cond 2142 2671",
+    "A28.N4 exempt 2144 2675",
+    "A46.N1 cond 2426 3149",
+    "A53.N4 exempt 2685 3576",
+    "A9.N3 cond 1778 2057"
+   ]
+  },
+  "정당한사유없음": {
+   "uses": [
+    "A52.N5 exempt 2656 3528"
+   ]
+  },
+  "정보교류": {
+   "decl": "305 305",
+   "uses": [
+    "A10.N3 cond 1808 2106"
+   ]
+  },
+  "정제소금": {
+   "decl": "1347 1351",
+   "uses": []
+  },
+  "정제조작소금": {
+   "decl": "133 133",
+   "uses": [
+    "재제조소금 - 1351 1356"
+   ]
+  },
+  "정지기간중영업": {
+   "decl": "559 559",
+   "uses": []
+  },
+  "정지명령위반인증": {
+   "decl": "861 861",
+   "uses": [
+    "A44.N2 cond 2391 3092"
+   ]
+  },
+  "정책": {
+   "decl": "239 239",
+   "uses": []
+  },
+  "정함": {
+   "decl": "419 419",
+   "uses": []
+  },
+  "정함/1": {
+   "decl": "71 71",
+   "uses": [
+    "A28.N1 act 2122 2638"
+   ]
+  },
+  "제2항신고필요사항위임": {
+   "decl": "983 983",
+   "uses": []
+  },
+  "제외": {
+   "decl": "72 72",
+   "uses": [
+    "A58.N1 exempt 2751 3687",
+    "A58.N2 exempt 2759 3700"
+   ]
+  },
+  "제조": {
+   "decl": "993 993",
+   "uses": []
+  },
+  "제조소금": {
+   "decl": "781 781",
+   "uses": [
+    "A37.N1 cond 2310 2954"
+   ]
+  },
+  "제한": {
+   "decl": "681 681",
+   "uses": []
+  },
+  "제한/1": {
+   "decl": "73 73",
+   "uses": [
+    "A31.N2 act 2223 2804"
+   ]
+  },
+  "조리": {
+   "decl": "1013 1013",
+   "uses": []
+  },
+  "조사하게함": {
+   "decl": "1123 1123",
+   "uses": [
+    "A53.N2 act 2670 3551"
+   ]
+  },
+  "조제": {
+   "decl": "1063 1063",
+   "uses": []
+  },
+  "조치": {
+   "decl": "663 663",
+   "uses": []
+  },
+  "조치불이행": {
+   "decl": "933 933",
+   "uses": [
+    "A47.N1 cond 2433 3161"
+   ]
+  },
+  "조합": {
+   "decl": "1113 1113",
+   "uses": []
+  },
+  "주무관청": {
+   "decl": "1199 1199",
+   "uses": []
+  },
+  "주변해역": {
+   "decl": "667 667",
+   "uses": [
+    "A31.N1 cond 2213 2786"
+   ]
+  },
+  "주의감독해태": {
+   "decl": "1323 1324",
+   "uses": [
+    "A65.N1 exempt 2767 3714"
+   ]
+  },
+  "준용": {
+   "decl": "351 351",
+   "uses": []
+  },
+  "준용사항": {
+   "decl": "187 187",
+   "uses": [
+    "A4.N2 act 1525 1644"
+   ]
+  },
+  "중대사유": {
+   "decl": "851 851",
+   "uses": [
+    "A44.N1 cond 2383 3079"
+   ]
+  },
+  "중앙심의회심의": {
+   "decl": "197 197",
+   "uses": []
+  },
+  "중앙심의회심의/1": {
+   "decl": "74 74",
+   "uses": [
+    "A5.N18 act 1652 1846"
+   ]
+  },
+  "중앙행정기관의장": {
+   "decl": "651 651",
+   "uses": [
+    "A30.N2 act 2193 2754"
+   ]
+  },
+  "중앙행정기관장": {
+   "decl": "203 203",
+   "uses": [
+    "A5.N20 act 1667 1870"
+   ]
+  },
+  "중요사항": {
+   "decl": "579 579",
+   "uses": [
+    "A27.N2 cond 2093 2589"
+   ]
+  },
+  "중요사항변경": {
+   "decl": "525 525",
+   "uses": []
+  },
+  "증표제시": {
+   "decl": "1137 1137",
+   "uses": [
+    "A53.N6 act 2700 3600"
+   ]
+  },
+  "지리적특성우수소금": {
+   "decl": "795 795",
+   "uses": []
+  },
+  "지리적표시": {
+   "decl": "803 803",
+   "uses": []
+  },
+  "지리적표시등록": {
+   "decl": "797 797",
+   "uses": [
+    "A38.N1 act 2319 2970"
+   ]
+  },
+  "지방자치단체": {
+   "decl": "267 267",
+   "uses": [
+    "A12.N1 subject 1828 2138",
+    "A12.N4 subject 1849 2173",
+    "A14.N3 subject 1892 2247",
+    "A15.N1 subject 1906 2271",
+    "A15.N2 subject 1913 2283",
+    "A15_2.N1 subject 1920 2295",
+    "A15_2.N2 subject 1927 2307",
+    "A16.N1 subject 1934 2319",
+    "A16.N2 subject 1941 2331",
+    "A3.N1 subject 1495 1592"
+   ]
+  },
+  "지역특화산업": {
+   "decl": "799 799",
+   "uses": [
+    "A38.N1 act 2319 2970"
+   ]
+  },
+  "지원": {
+   "decl": "289 289",
+   "uses": []
+  },
+  "지원/1": {
+   "decl": "75 75",
+   "uses": [
+    "A10.N5 act 1823 2130",
+    "A12.N4 act 1851 2177",
+    "A15.N2 act 1915 2287",
+    "A15_2.N2 act 1929 2311",
+    "A19.N2 act 2001 2435",
+    "A20.N5 act 2036 2495",
+    "A9.N4 act 1788 2075"
+   ]
+  },
+  "지원/3": {
+   "decl": "76 76",
+   "uses": [
+    "A13.N4 act 1873 2215",
+    "A17.N1 alt 1951 2349",
+    "A17.N2 alt 1959 2363"
+   ]
+  },
+  "지원기준절차": {
+   "decl": "399 399",
+   "uses": []
+  },
+  "지원대상자": {
+   "decl": "407 407",
+   "uses": [
+    "A16.N1 act 1936 2323"
+   ]
+  },
+  "지원비용": {
+   "decl": "367 367",
+   "uses": [
+    "A14.N3 act 1894 2251"
+   ]
+  },
+  "지원사건": {
+   "decl": "629 629",
+   "uses": [
+    "A28.N6 act 2158 2697"
+   ]
+  },
+  "지원수단연계": {
+   "decl": "479 479",
+   "uses": []
+  },
+  "지원자금": {
+   "decl": "1033 1033",
+   "uses": [
+    "A49_2.N1 cond 2485 3246"
+   ]
+  },
+  "지정": {
+   "decl": "845 845",
+   "uses": [
+    "A44.N1 cond 2383 3079"
+   ]
+  },
+  "지정/1": {
+   "decl": "77 77",
+   "uses": [
+    "A29.N1 act 2165 2709",
+    "A43.N1 act 2361 3041",
+    "품질검사기관 - 1372 1384"
+   ]
+  },
+  "지정기준절차": {
+   "decl": "291 291",
+   "uses": []
+  },
+  "지정기준절차관리": {
+   "decl": "483 483",
+   "uses": []
+  },
+  "지정신청": {
+   "decl": "835 835",
+   "uses": []
+  },
+  "지정신청/1": {
+   "decl": "78 78",
+   "uses": [
+    "A43.N2 act 2369 3055"
+   ]
+  },
+  "지정요건부적합": {
+   "decl": "253 253",
+   "uses": [
+    "A8.N3 cond 1750 2011"
+   ]
+  },
+  "지정요건불충족": {
+   "decl": "283 283",
+   "uses": [
+    "A9.N3 cond 1778 2057"
+   ]
+  },
+  "지정취소": {
+   "decl": "279 279",
+   "uses": []
+  },
+  "지정취소/1": {
+   "decl": "79 79",
+   "uses": [
+    "A36.N1 act 2304 2944",
+    "A44.N1 act 2384 3081",
+    "A44.N2 act 2392 3094",
+    "A9.N3 act 1779 2059",
+    "A9.N3 alt 1781 2063"
+   ]
+  },
+  "지정취소후경과": {
+   "decl": "837 837",
+   "uses": [
+    "A43.N2 cond 2368 3053",
+    "A43.N2 exempt 2370 3057"
+   ]
+  },
+  "지정해제": {
+   "decl": "639 639",
+   "uses": []
+  },
+  "진열": {
+   "decl": "1003 1003",
+   "uses": []
+  },
+  "진흥필요사항": {
+   "decl": "109 109",
+   "uses": [
+    "A1.N1 act 1385 1404"
+   ]
+  },
+  "질병전염병발생": {
+   "decl": "685 685",
+   "uses": [
+    "A31.N2 exempt 2224 2806"
+   ]
+  },
+  "집단급식시설": {
+   "decl": "431 431",
+   "uses": [
+    "A18.N1 cond 1972 2385"
+   ]
+  },
+  "집행": {
+   "decl": "541 541",
+   "uses": []
+  },
+  "처리기간연장": {
+   "decl": "979 979",
+   "uses": []
+  },
+  "처벌판단유예": {
+   "decl": "1309 1310",
+   "uses": []
+  },
+  "처분": {
+   "decl": "1217 1217",
+   "uses": [
+    "청문대상처분 - 1378 1392"
+   ]
+  },
+  "처분따르다": {
+   "decl": "1287 1288",
+   "uses": []
+  },
+  "처분하려함": {
+   "decl": "80 80",
+   "uses": [
+    "A57.N1 cond 2742 3671"
+   ]
+  },
+  "천일식제조소금": {
+   "decl": "1353 1359",
+   "uses": [
+    "기타소금 - 1357 1364"
+   ]
+  },
+  "천일식제조소금제조업": {
+   "decl": "521 521",
+   "uses": [
+    "A23.N1 subject 2048 2514"
+   ]
+  },
+  "천일염": {
+   "decl": "707 707",
+   "uses": [
+    "A33.N2 subject 2252 2854",
+    "A51.N1 cond 2562 3375"
+   ]
+  },
+  "천일염규격사항": {
+   "decl": "221 221",
+   "uses": [
+    "A6.N5 cond 1701 1928"
+   ]
+  },
+  "천일염생산": {
+   "decl": "1055 1055",
+   "uses": [
+    "A50.N1 cond 2492 3258"
+   ]
+  },
+  "천일염인증": {
+   "decl": "871 871",
+   "uses": [
+    "A45.N1 cond 2398 3104",
+    "A45.N2 cond 2405 3115",
+    "A45.N3 cond 2412 3126",
+    "A45.N4 subject 2418 3135",
+    "A47.N1 cond 2433 3161"
+   ]
+  },
+  "천일염인증/2": {
+   "decl": "81 81",
+   "uses": [
+    "A42.N1 subject 2324 2978",
+    "A42.N2 subject 2331 2990",
+    "A42.N3 subject 2338 3001",
+    "A42.N4 cond 2346 3015"
+   ]
+  },
+  "천일염인증기관": {
+   "decl": "879 879",
+   "uses": [
+    "A43.N1 act 2361 3041",
+    "A43.N3 cond 2376 3067",
+    "A44.N1 cond 2383 3079",
+    "A44.N2 cond 2391 3092",
+    "A53.N1 cond 2662 3538",
+    "A53.N4 subject 2682 3570"
+   ]
+  },
+  "천일염인증기관지정": {
+   "decl": "1293 1294",
+   "uses": []
+  },
+  "천일염인증기관지정/1": {
+   "decl": "82 82",
+   "uses": [
+    "A43.N2 act 2369 3055"
+   ]
+  },
+  "천일염인증기관지정취소": {
+   "decl": "1295 1296",
+   "uses": []
+  },
+  "천일염인증기관지정희망자": {
+   "decl": "83 83",
+   "uses": [
+    "A43.N2 subject 2367 3051"
+   ]
+  },
+  "천일염인증기관처분": {
+   "decl": "1223 1223",
+   "uses": [
+    "청문대상처분 - 1378 1392"
+   ]
+  },
+  "천일염인증수령": {
+   "decl": "955 955",
+   "uses": []
+  },
+  "천일염인증수령/1": {
+   "decl": "84 84",
+   "uses": [
+    "A48.N1 subject 2440 3173"
+   ]
+  },
+  "천일염인증수행": {
+   "decl": "841 841",
+   "uses": []
+  },
+  "천일염인증수행/1": {
+   "decl": "85 85",
+   "uses": [
+    "A43.N1 alt 2362 3043"
+   ]
+  },
+  "천일염인증지위": {
+   "decl": "949 949",
+   "uses": []
+  },
+  "천일염인증취소": {
+   "decl": "1227 1227",
+   "uses": [
+    "청문대상처분 - 1378 1392"
+   ]
+  },
+  "천일염인증품": {
+   "decl": "1374 1387",
+   "uses": [
+    "A46.N1 cond 2426 3149"
+   ]
+  },
+  "천일염인증품시정명령": {
+   "decl": "1297 1298",
+   "uses": []
+  },
+  "천일염인증품처분": {
+   "decl": "1225 1225",
+   "uses": [
+    "청문대상처분 - 1378 1392"
+   ]
+  },
+  "청문대상처분": {
+   "decl": "1377 1391",
+   "uses": [
+    "A57.N1 cond 2742 3671"
+   ]
+  },
+  "청문실시": {
+   "decl": "1215 1215",
+   "uses": []
+  },
+  "청문실시/1": {
+   "decl": "86 86",
+   "uses": [
+    "A57.N1 act 2743 3673"
+   ]
+  },
+  "추진": {
+   "decl": "311 311",
+   "uses": [
+    "A10.N1 act 1795 2086",
+    "A10.N2 act 1802 2097",
+    "A10.N3 act 1809 2108",
+    "A10.N4 act 1816 2119",
+    "A12.N1 act 1830 2142",
+    "A12.N2 cond 1836 2151",
+    "A12.N3 act 1844 2165"
+   ]
+  },
+  "출입서류교부": {
+   "decl": "1139 1139",
+   "uses": [
+    "A53.N7 act 2707 3611"
+   ]
+  },
+  "출입점검등실시": {
+   "decl": "1133 1133",
+   "uses": [
+    "A53.N5 cond 2691 3585",
+    "A53.N6 cond 2699 3598",
+    "A53.N7 cond 2706 3609"
+   ]
+  },
+  "출입하게함": {
+   "decl": "1121 1121",
+   "uses": [
+    "A53.N2 act 2670 3551"
+   ]
+  },
+  "출하": {
+   "decl": "711 711",
+   "uses": []
+  },
+  "출하/3": {
+   "decl": "87 87",
+   "uses": [
+    "A33.N2 subject 2252 2854",
+    "A33.N2 cond 2253 2856"
+   ]
+  },
+  "출하종료": {
+   "decl": "823 823",
+   "uses": [
+    "A42.N4 cond 2346 3015"
+   ]
+  },
+  "출하종료까지": {
+   "decl": "88 88",
+   "uses": [
+    "A42.N4 act 2347 3017"
+   ]
+  },
+  "출하집중시기": {
+   "decl": "689 689",
+   "uses": [
+    "A31.N3 cond 2231 2818"
+   ]
+  },
+  "취소": {
+   "decl": "269 269",
+   "uses": []
+  },
+  "컨설팅": {
+   "decl": "469 469",
+   "uses": []
+  },
+  "컨설팅기반강화사업": {
+   "decl": "481 481",
+   "uses": [
+    "A20.N4 cond 2028 2481"
+   ]
+  },
+  "컨설팅서비스": {
+   "decl": "475 475",
+   "uses": [
+    "A20.N1 cond 2007 2445"
+   ]
+  },
+  "컨설팅실시기관": {
+   "decl": "471 471",
+   "uses": [
+    "A20.N5 cond 2035 2493"
+   ]
+  },
+  "컨설팅지원": {
+   "decl": "473 473",
+   "uses": [
+    "A20.N5 cond 2035 2493"
+   ]
+  },
+  "타당성공익성검토": {
+   "decl": "347 347",
+   "uses": [
+    "A13.N4 cond 1872 2213"
+   ]
+  },
+  "태양열농축함수증발소금": {
+   "decl": "141 141",
+   "uses": [
+    "천일식제조소금 - 1354 1360"
+   ]
+  },
+  "통보": {
+   "decl": "657 657",
+   "uses": [
+    "A30.N2 act 2193 2754"
+   ]
+  },
+  "통보/2": {
+   "decl": "89 89",
+   "uses": [
+    "A5.N20 act 1667 1870"
+   ]
+  },
+  "통보사건": {
+   "decl": "615 615",
+   "uses": [
+    "A28.N3 act 2136 2662"
+   ]
+  },
+  "통지갈음조치": {
+   "decl": "867 867",
+   "uses": []
+  },
+  "통지기간": {
+   "decl": "90 90",
+   "uses": [
+    "A27.N3 act 2101 2602"
+   ]
+  },
+  "통지불이행": {
+   "decl": "589 589",
+   "uses": []
+  },
+  "특별규정": {
+   "decl": "91 91",
+   "uses": [
+    "A58.N1 exempt 2751 3687",
+    "A58.N2 exempt 2759 3700"
+   ]
+  },
+  "특별한사유없음": {
+   "uses": [
+    "A30.N4 cond 2206 2774",
+    "A52.N3 exempt 2641 3503"
+   ]
+  },
+  "판매": {
+   "decl": "1005 1005",
+   "uses": []
+  },
+  "판매금지": {
+   "decl": "913 913",
+   "uses": [
+    "A34.N1 act 2261 2870",
+    "A46.N1 act 2427 3151"
+   ]
+  },
+  "판매금지처분": {
+   "decl": "1283 1284",
+   "uses": []
+  },
+  "판매수출": {
+   "decl": "1075 1075",
+   "uses": []
+  },
+  "판매수출/3": {
+   "decl": "92 92",
+   "uses": [
+    "A51.N1 act 2563 3377",
+    "A51.N2 act 2570 3388",
+    "A51.N3 act 2577 3399",
+    "A51.N4 act 2584 3410",
+    "A51.N5 act 2591 3421",
+    "A51.N6 act 2598 3432",
+    "A51.N7 act 2605 3443",
+    "A51.N8 act 2612 3454",
+    "A51.N9 act 2619 3465"
+   ]
+  },
+  "판매수출목적": {
+   "decl": "1303 1304",
+   "uses": []
+  },
+  "평가체계": {
+   "decl": "477 477",
+   "uses": [
+    "A20.N2 cond 2014 2457"
+   ]
+  },
+  "폐업": {
+   "decl": "585 585",
+   "uses": [
+    "A27.N2 act 2094 2591"
+   ]
+  },
+  "폐전폐업": {
+   "decl": "595 595",
+   "uses": [
+    "A27_2.N1 cond 2114 2624"
+   ]
+  },
+  "폐전폐업신고": {
+   "decl": "597 597",
+   "uses": [
+    "A27_2.N1 act 2115 2626"
+   ]
+  },
+  "폐전폐업신고내용절차": {
+   "decl": "601 601",
+   "uses": []
+  },
+  "포상금": {
+   "decl": "1197 1197",
+   "uses": []
+  },
+  "포상금지급": {
+   "decl": "1195 1195",
+   "uses": [
+    "A55.N1 act 2728 3647"
+   ]
+  },
+  "포장규격화": {
+   "decl": "359 359",
+   "uses": [
+    "A14.N2 act 1887 2239"
+   ]
+  },
+  "포장설비": {
+   "decl": "361 361",
+   "uses": []
+  },
+  "포함": {
+   "decl": "195 195",
+   "uses": [
+    "A5.N10 act 1596 1757",
+    "A5.N11 act 1603 1768",
+    "A5.N12 act 1610 1779",
+    "A5.N13 act 1617 1790",
+    "A5.N14 act 1624 1801",
+    "A5.N15 act 1631 1812",
+    "A5.N16 act 1638 1823",
+    "A5.N17 act 1645 1834",
+    "A5.N2 act 1540 1669",
+    "A5.N3 act 1547 1680",
+    "A5.N4 act 1554 1691",
+    "A5.N5 act 1561 1702",
+    "A5.N6 act 1568 1713",
+    "A5.N7 act 1575 1724",
+    "A5.N8 act 1582 1735",
+    "A5.N9 act 1589 1746"
+   ]
+  },
+  "표시": {
+   "decl": "1061 1061",
+   "uses": []
+  },
+  "표시방법위반": {
+   "decl": "919 919",
+   "uses": [
+    "A46.N1 cond 2426 3149"
+   ]
+  },
+  "표시방법위반/1": {
+   "decl": "93 93",
+   "uses": [
+    "A34.N1 cond 2260 2868"
+   ]
+  },
+  "표시정지": {
+   "decl": "915 915",
+   "uses": [
+    "A34.N1 act 2261 2870",
+    "A46.N1 act 2427 3151"
+   ]
+  },
+  "표시정지처분": {
+   "decl": "1285 1286",
+   "uses": []
+  },
+  "표준규격기준부적합": {
+   "decl": "713 713",
+   "uses": [
+    "A34.N1 cond 2260 2868"
+   ]
+  },
+  "표준규격정함": {
+   "decl": "703 703",
+   "uses": [
+    "A33.N1 act 2247 2846"
+   ]
+  },
+  "표준규격판매표시정지": {
+   "decl": "1219 1219",
+   "uses": [
+    "청문대상처분 - 1378 1392"
+   ]
+  },
+  "표준규격품": {
+   "decl": "709 709",
+   "uses": [
+    "A33.N2 subject 2252 2854",
+    "A33.N2 cond 2253 2856",
+    "A34.N1 cond 2260 2868",
+    "A50.N8 cond 2541 3341",
+    "A51.N2 cond 2569 3386"
+   ]
+  },
+  "표준규격품생산곤란": {
+   "uses": [
+    "A34.N1 cond 2260 2868"
+   ]
+  },
+  "표준규격품표시": {
+   "decl": "705 705",
+   "uses": [
+    "A33.N2 act 2254 2858",
+    "A50.N8 act 2542 3343"
+   ]
+  },
+  "표준모델": {
+   "decl": "693 693",
+   "uses": [
+    "A32.N1 act 2240 2834"
+   ]
+  },
+  "표준화": {
+   "decl": "699 699",
+   "uses": []
+  },
+  "품질검사": {
+   "decl": "1049 1049",
+   "uses": [
+    "A50.N4 cond 2513 3294",
+    "A50.N9 cond 2548 3352"
+   ]
+  },
+  "품질검사/1": {
+   "decl": "94 94",
+   "uses": [
+    "A35.N3 cond 2282 2906",
+    "품질검사기관 - 1372 1384"
+   ]
+  },
+  "품질검사기관": {
+   "decl": "1371 1383",
+   "uses": [
+    "A36.N1 cond 2303 2942",
+    "A53.N1 cond 2662 3538",
+    "A53.N4 subject 2682 3570"
+   ]
+  },
+  "품질검사기관지정": {
+   "decl": "1051 1051",
+   "uses": [
+    "A50.N5 cond 2520 3306"
+   ]
+  },
+  "품질검사기관지정됨": {
+   "decl": "729 729",
+   "uses": [
+    "A35.N3 subject 2281 2904",
+    "A35.N4 subject 2288 2916",
+    "A35.N5 subject 2295 2928"
+   ]
+  },
+  "품질검사기관지정신청": {
+   "decl": "727 727",
+   "uses": [
+    "A35.N2 act 2276 2896"
+   ]
+  },
+  "품질검사기관지정취소": {
+   "decl": "1289 1290",
+   "uses": []
+  },
+  "품질검사기관지정희망": {
+   "decl": "723 723",
+   "uses": [
+    "A35.N2 subject 2274 2892"
+   ]
+  },
+  "품질검사기관처분": {
+   "decl": "1221 1221",
+   "uses": [
+    "청문대상처분 - 1378 1392"
+   ]
+  },
+  "품질검사미이행": {
+   "decl": "1095 1095",
+   "uses": [
+    "A51.N9 cond 2618 3463"
+   ]
+  },
+  "품질검사받다": {
+   "decl": "715 715",
+   "uses": []
+  },
+  "품질검사받다/1": {
+   "decl": "95 95",
+   "uses": [
+    "A35.N1 act 2268 2882"
+   ]
+  },
+  "품질검사불합격": {
+   "decl": "1083 1083",
+   "uses": [
+    "A50.N9 cond 2548 3352"
+   ]
+  },
+  "품질검사수검": {
+   "decl": "1209 1209",
+   "uses": [
+    "A56.N1 subject 2734 3657"
+   ]
+  },
+  "품질검사신청": {
+   "decl": "741 741",
+   "uses": [
+    "A35.N5 cond 2296 2930"
+   ]
+  },
+  "품질검사업무정지": {
+   "decl": "1291 1292",
+   "uses": []
+  },
+  "품질검사합격": {
+   "decl": "1081 1081",
+   "uses": [
+    "A51.N3 cond 2576 3397"
+   ]
+  },
+  "품질검사합격표시": {
+   "decl": "1057 1057",
+   "uses": [
+    "A50.N9 act 2549 3354"
+   ]
+  },
+  "품질관리법준용": {
+   "decl": "807 807",
+   "uses": []
+  },
+  "품질수준": {
+   "decl": "873 873",
+   "uses": [
+    "A45.N1 cond 2398 3104",
+    "A45.N2 cond 2405 3115",
+    "A45.N3 cond 2412 3126"
+   ]
+  },
+  "품질표시": {
+   "decl": "1085 1085",
+   "uses": [
+    "A37.N1 act 2311 2956",
+    "A37.P2 who 2812 3778",
+    "A51.N4 cond 2583 3408"
+   ]
+  },
+  "품질표시/2": {
+   "decl": "96 96",
+   "uses": [
+    "A50.N6 cond 2527 3318"
+   ]
+  },
+  "품질표시기준방법": {
+   "decl": "791 791",
+   "uses": []
+  },
+  "필요": {
+   "decl": "97 97",
+   "uses": [
+    "A45.N1 cond 2398 3104",
+    "A45.N2 cond 2405 3115",
+    "A45.N3 cond 2412 3126"
+   ]
+  },
+  "필요사항": {
+   "uses": [
+    "A10.N4 cond 1815 2117",
+    "A27.N5 act 2108 2614"
+   ]
+  },
+  "필요사항정함": {
+   "decl": "641 641",
+   "uses": []
+  },
+  "필요한경비": {
+   "uses": [
+    "A18.N3 act 1987 2411"
+   ]
+  },
+  "필요한경우": {
+   "uses": [
+    "A30.N3 cond 2199 2763",
+    "A52.N2 cond 2632 3487",
+    "A52.N4 cond 2647 3513"
+   ]
+  },
+  "한국농수산식품유통공사": {
+   "decl": "427 427",
+   "uses": [
+    "A17.N2 act 1958 2361"
+   ]
+  },
+  "함수": {
+   "decl": "1344 1347",
+   "uses": []
+  },
+  "함유고형분염화나트륨": {
+   "decl": "119 119",
+   "uses": [
+    "함수 - 1345 1348"
+   ]
+  },
+  "합병": {
+   "decl": "947 947",
+   "uses": []
+  },
+  "합병사건": {
+   "decl": "963 963",
+   "uses": [
+    "A48.N1 cond 2441 3175"
+   ]
+  },
+  "합병후존속법인": {
+   "decl": "967 967",
+   "uses": []
+  },
+  "해양수산부령": {
+   "decl": "923 923",
+   "uses": []
+  },
+  "해양수산부령경우": {
+   "decl": "1023 1023",
+   "uses": [
+    "A49.N3 cond 2477 3232",
+    "A49.N3 exempt 2479 3236"
+   ]
+  },
+  "해양수산부령사항": {
+   "decl": "371 371",
+   "uses": [
+    "A14.N4 act 1901 2263"
+   ]
+  },
+  "해양수산부령소금종류": {
+   "decl": "145 145",
+   "uses": []
+  },
+  "해양수산부령시설": {
+   "decl": "125 125",
+   "uses": []
+  },
+  "해양수산부령위임": {
+   "decl": "903 903",
+   "uses": [
+    "A33.N1 act 2247 2846",
+    "A33.N2 act 2254 2858",
+    "A45.N4 act 2420 3139"
+   ]
+  },
+  "해양수산부령절차": {
+   "decl": "501 501",
+   "uses": [
+    "A22.N1 act 2043 2506"
+   ]
+  },
+  "해양수산부령정함": {
+   "decl": "785 785",
+   "uses": [
+    "A37.N1 exempt 2312 2958"
+   ]
+  },
+  "해양수산부장관": {
+   "decl": "877 877",
+   "uses": [
+    "A10.N1 subject 1793 2082",
+    "A10.N2 subject 1800 2093",
+    "A10.N3 subject 1807 2104",
+    "A10.N4 subject 1814 2115",
+    "A10.N5 subject 1821 2126",
+    "A12.N2 subject 1835 2149",
+    "A13.N4 subject 1871 2211",
+    "A14.N1 subject 1878 2223",
+    "A14.N2 subject 1885 2235",
+    "A14.N4 subject 1899 2259",
+    "A17.N1 subject 1948 2343",
+    "A17.N2 subject 1956 2357",
+    "A17.N3 subject 1964 2371",
+    "A18.N1 subject 1971 2383",
+    "A18.N2 subject 1978 2395",
+    "A18.N3 subject 1985 2407",
+    "A19.N1 subject 1992 2419",
+    "A19.N2 subject 1999 2431",
+    "A20.N1 subject 2006 2443",
+    "A20.N2 subject 2013 2455",
+    "A20.N3 subject 2020 2467",
+    "A20.N4 subject 2027 2479",
+    "A20.N5 subject 2034 2491",
+    "A27.N1 act 2087 2580",
+    "A27.N3 subject 2099 2598",
+    "A27.N5 subject 2106 2610",
+    "A27.P3 who 2807 3771",
+    "A28.N1 subject 2120 2634",
+    "A28.N2 subject 2127 2646",
+    "A28.N3 subject 2134 2658",
+    "A28.N5 subject 2149 2682",
+    "A28.N6 subject 2156 2693",
+    "A29.N1 subject 2163 2705",
+    "A29.N3 subject 2177 2727",
+    "A30.N1 subject 2184 2739",
+    "A30.N2 subject 2191 2750",
+    "A30.N3 subject 2198 2761",
+    "A31.N2 subject 2221 2800",
+    "A31.N3 subject 2230 2816",
+    "A32.N1 subject 2238 2830",
+    "A33.N1 subject 2245 2842",
+    "A34.N1 subject 2259 2866",
+    "A36.N1 subject 2302 2940",
+    "A38.N1 subject 2317 2966",
+    "A42.N2 act 2333 2994",
+    "A42.N4 subject 2345 3013",
+    "A42.N5 subject 2352 3025",
+    "A43.N1 subject 2359 3037",
+    "A43.N2 act 2369 3055",
+    "A43.N3 subject 2375 3065",
+    "A45.N1 subject 2397 3102",
+    "A45.N2 subject 2404 3113",
+    "A45.N3 subject 2411 3124",
+    "A46.N1 subject 2425 3147",
+    "A47.N1 subject 2432 3159",
+    "A49_2.N1 subject 2484 3244",
+    "A5.N1 subject 1531 1653",
+    "A5.N18 subject 1650 1842",
+    "A5.N19 subject 1658 1855",
+    "A5.N20 subject 1665 1866",
+    "A52.N2 subject 2631 3485",
+    "A52.N4 subject 2646 3511",
+    "A53.N1 subject 2661 3536",
+    "A53.N2 subject 2668 3547",
+    "A53.N3 subject 2675 3558",
+    "A53.N5 subject 2690 3583",
+    "A54.N1 subject 2712 3619",
+    "A54.N2 subject 2719 3631",
+    "A55.N1 subject 2726 3643",
+    "A57.N1 subject 2741 3669",
+    "A7.N1 subject 1728 1974"
+   ]
+  },
+  "해역": {
+   "decl": "637 637",
+   "uses": [
+    "A29.N1 cond 2164 2707"
+   ]
+  },
+  "해외시장개척": {
+   "decl": "321 321",
+   "uses": []
+  },
+  "해외진출촉진": {
+   "decl": "315 315",
+   "uses": [
+    "A12.N2 cond 1836 2151"
+   ]
+  },
+  "해제": {
+   "decl": "209 209",
+   "uses": [
+    "A29.N3 act 2179 2731"
+   ]
+  },
+  "행위": {
+   "decl": "1065 1065",
+   "uses": []
+  },
+  "행위자": {
+   "uses": [
+    "A10.N1 act 1795 2086",
+    "A10.N2 act 1802 2097",
+    "A10.N3 act 1809 2108",
+    "A10.N4 act 1816 2119",
+    "A10.N5 act 1823 2130",
+    "A12.N1 act 1830 2142",
+    "A12.N2 cond 1836 2151",
+    "A12.N2 act 1837 2153",
+    "A12.N3 act 1844 2165",
+    "A12.N4 act 1851 2177",
+    "A13.N1 cond 1858 2189",
+    "A13.N1 act 1859 2191",
+    "A13.N4 act 1873 2215",
+    "A15.N1 act 1908 2275",
+    "A15.N2 cond 1914 2285",
+    "A15.N2 act 1915 2287",
+    "A15_2.N1 act 1922 2299",
+    "A15_2.N2 act 1929 2311",
+    "A16.N2 act 1943 2335",
+    "A17.N1 alt 1951 2349",
+    "A17.N2 act 1958 2361",
+    "A17.N2 alt 1959 2363",
+    "A18.N1 act 1973 2387",
+    "A18.N3 act 1987 2411",
+    "A19.N1 act 1994 2423",
+    "A19.N2 act 2001 2435",
+    "A20.N1 act 2008 2447",
+    "A20.N2 act 2015 2459",
+    "A20.N3 act 2022 2471",
+    "A20.N4 act 2029 2483",
+    "A20.N5 act 2036 2495",
+    "A22.N1 act 2043 2506",
+    "A23.N1 act 2050 2518",
+    "A23.N3 act 2064 2541",
+    "A27.N1 act 2087 2580",
+    "A27.N2 cond 2093 2589",
+    "A27_2.N1 cond 2114 2624",
+    "A28.N1 act 2122 2638",
+    "A28.N2 act 2129 2650",
+    "A28.N3 act 2136 2662",
+    "A28.N4 act 2143 2673",
+    "A28.N5 act 2151 2686",
+    "A28.N6 cond 2157 2695",
+    "A28.N6 act 2158 2697",
+    "A29.N1 act 2165 2709",
+    "A29.N2 act 2172 2720",
+    "A29.N3 act 2179 2731",
+    "A3.N1 act 1497 1596",
+    "A3.N3 act 1511 1620",
+    "A30.N1 act 2186 2743",
+    "A30.N2 act 2193 2754",
+    "A30.N3 act 2200 2765",
+    "A31.N1 act 2214 2788",
+    "A31.N2 act 2223 2804",
+    "A31.N3 act 2232 2820",
+    "A32.N1 act 2240 2834",
+    "A33.N1 act 2247 2846",
+    "A33.N2 act 2254 2858",
+    "A34.N1 act 2261 2870",
+    "A35.N1 act 2268 2882",
+    "A35.N2 act 2276 2896",
+    "A35.N3 act 2283 2908",
+    "A35.N4 act 2290 2920",
+    "A35.N5 act 2297 2932",
+    "A36.N1 act 2304 2944",
+    "A37.N1 act 2311 2956",
+    "A42.N2 act 2333 2994",
+    "A42.N3 act 2340 3005",
+    "A42.N4 cond 2346 3015",
+    "A42.N4 act 2347 3017",
+    "A43.N1 act 2361 3041",
+    "A43.N1 alt 2362 3043",
+    "A43.N2 act 2369 3055",
+    "A43.N3 act 2377 3069",
+    "A44.N1 act 2384 3081",
+    "A44.N2 act 2392 3094",
+    "A45.N1 act 2399 3106",
+    "A45.N2 act 2406 3117",
+    "A45.N3 act 2413 3128",
+    "A45.N4 act 2420 3139",
+    "A48.N1 cond 2441 3175",
+    "A48.N2 act 2450 3190",
+    "A48.N3 act 2457 3201",
+    "A49.N1 cond 2463 3210",
+    "A49.N2 cond 2470 3221",
+    "A49.N3 cond 2477 3232",
+    "A49_2.N1 act 2486 3248",
+    "A52.N1 act 2626 3477",
+    "A52.N2 act 2633 3489",
+    "A52.N4 act 2648 3515",
+    "A54.N1 act 2714 3623",
+    "A54.N2 act 2721 3635",
+    "A55.N1 cond 2727 3645",
+    "A56.N1 act 2736 3661",
+    "A57.N1 act 2743 3673",
+    "A6.N1 act 1674 1882",
+    "A6.N2 act 1681 1894",
+    "A6.N3 act 1688 1906",
+    "A6.N4 act 1695 1918",
+    "A6.N5 act 1702 1930",
+    "A6.N6 act 1709 1942",
+    "A6.N7 act 1716 1954",
+    "A6.N8 act 1723 1966",
+    "A61 trigger 2779 3732",
+    "A7.N1 act 1730 1978",
+    "A8.N1 act 1737 1989",
+    "A8.N2 act 1744 2001",
+    "A8.N3 act 1751 2013",
+    "A8.N4 act 1758 2024",
+    "A9.N1 act 1765 2036",
+    "A9.N2 act 1772 2047",
+    "A9.N3 act 1779 2059",
+    "A9.N3 alt 1781 2063",
+    "A9.N4 act 1788 2075",
+    "품질검사기관 - 1372 1384"
+   ]
+  },
+  "행위자벌": {
+   "decl": "1321 1322",
+   "uses": [
+    "A65.N1 act 2766 3712"
+   ]
+  },
+  "행정권한자": {
+   "decl": "98 98",
+   "uses": [
+    "A52.N1 subject 2624 3473"
+   ]
+  },
+  "행정처분기준": {
+   "decl": "571 571",
+   "uses": []
+  },
+  "허가": {
+   "decl": "1045 1045",
+   "uses": [
+    "A50.N2 cond 2499 3270"
+   ]
+  },
+  "허가/1": {
+   "decl": "99 99",
+   "uses": [
+    "A23.N3 cond 2063 2539"
+   ]
+  },
+  "허가금지": {
+   "decl": "545 545",
+   "uses": [
+    "A24.N1 cond 2070 2551"
+   ]
+  },
+  "허가대상": {
+   "decl": "100 100",
+   "uses": [
+    "A27_2.N1 cond 2114 2624"
+   ]
+  },
+  "허가받다": {
+   "decl": "543 543",
+   "uses": []
+  },
+  "허가받다/1": {
+   "decl": "101 101",
+   "uses": [
+    "A24.N1 act 2071 2553"
+   ]
+  },
+  "허가받은사항": {
+   "decl": "523 523",
+   "uses": []
+  },
+  "허가받은자": {
+   "decl": "593 593",
+   "uses": [
+    "A23.N3 cond 2063 2539",
+    "A26.N1 cond 2077 2563",
+    "A27_2.N1 subject 2113 2622"
+   ]
+  },
+  "허가받지아니하다": {
+   "decl": "1271 1271",
+   "uses": []
+  },
+  "허가받지않음": {
+   "decl": "1089 1089",
+   "uses": [
+    "A51.N6 cond 2597 3430"
+   ]
+  },
+  "허가사실증명서": {
+   "decl": "527 527",
+   "uses": [
+    "A23.N3 act 2064 2541"
+   ]
+  },
+  "허가요건시설기준절차": {
+   "decl": "529 529",
+   "uses": []
+  },
+  "허가제한해당": {
+   "decl": "563 563",
+   "uses": []
+  },
+  "허가취소": {
+   "decl": "551 551",
+   "uses": [
+    "A26.N1 act 2078 2565"
+   ]
+  },
+  "허가취소영업정지": {
+   "decl": "1091 1091",
+   "uses": [
+    "A51.N7 cond 2604 3441"
+   ]
+  },
+  "허가취소영업정지/1": {
+   "decl": "102 102",
+   "uses": [
+    "청문대상처분 - 1378 1392"
+   ]
+  },
+  "현대화규모화자동화": {
+   "decl": "357 357",
+   "uses": [
+    "A14.N1 act 1880 2227"
+   ]
+  },
+  "협조": {
+   "decl": "1097 1097",
+   "uses": [
+    "A52.N1 act 2626 3477",
+    "A52.N3 act 2640 3501",
+    "A52.N5 act 2655 3526"
+   ]
+  },
+  "협조절차사항": {
+   "decl": "1101 1101",
+   "uses": []
+  },
+  "형": {
+   "decl": "537 537",
+   "uses": []
+  },
+  "형집행종료또는면제": {
+   "decl": "549 549",
+   "uses": []
+  },
+  "호수염": {
+   "decl": "139 139",
+   "uses": [
+    "기타소금 - 1357 1364"
+   ]
+  },
+  "혼동": {
+   "decl": "1041 1041",
+   "uses": []
+  },
+  "혼합": {
+   "decl": "1079 1079",
+   "uses": []
+  },
+  "혼합/3": {
+   "decl": "103 103",
+   "uses": [
+    "A51.N2 cond 2569 3386",
+    "A51.N3 cond 2576 3397",
+    "A51.N4 cond 2583 3408",
+    "A51.N5 cond 2590 3419"
+   ]
+  },
+  "혼합또는혼동우려": {
+   "decl": "104 104",
+   "uses": [
+    "A50.N1 cond 2492 3258"
+   ]
+  },
+  "홍보": {
+   "decl": "387 387",
+   "uses": []
+  },
+  "홍보관교육관": {
+   "decl": "381 381",
+   "uses": [
+    "A15.N2 cond 1914 2285"
+   ]
+  },
+  "홍보수출": {
+   "decl": "319 319",
+   "uses": []
+  },
+  "화학부산물소금": {
+   "decl": "991 991",
+   "uses": [
+    "A49.N1 cond 2463 3210"
+   ]
+  },
+  "화학부산물소금식용위반": {
+   "decl": "1257 1257",
+   "uses": []
+  },
+  "화학부산물소금제조업자": {
+   "decl": "777 777",
+   "uses": [
+    "A37.N1 exempt 2312 2958"
+   ]
+  },
+  "화학부산물제조소금": {
+   "decl": "135 135",
+   "uses": []
+  },
+  "환수": {
+   "decl": "1035 1035",
+   "uses": []
+  },
+  "환수/1": {
+   "decl": "105 105",
+   "uses": [
+    "A49_2.N1 act 2486 3248"
+   ]
+  },
+  "환수대상기준절차": {
+   "decl": "1037 1037",
+   "uses": []
+  },
+  "활성화": {
+   "uses": [
+    "A15.N1 cond 1907 2273",
+    "A17.N3 act 1966 2375"
+   ]
+  },
+  "효율적진흥품질관리": {
+   "uses": [
+    "A52.N1 cond 2625 3475",
+    "A52.N2 cond 2632 3487",
+    "A52.N4 cond 2647 3513"
+   ]
+  }
+ }
 }

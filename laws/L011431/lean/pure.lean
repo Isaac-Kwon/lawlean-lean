@@ -88,8 +88,6 @@ opaque Wonjaryeokanjeoneopmu : World → Entity → Prop
 
 opaque Junganghaengjeonggigwan : World → Entity → Prop
 
-opaque Jeongbujojikbeopje18jojeokyong : World → Entity → Entity → Prop
-
 opaque Wonjaryeokiyongjaheogadeungsahang : World → Entity → Prop
 
 opaque Wonjaryeokanjeongisulwonimwonsahang : World → Entity → Prop
@@ -175,8 +173,6 @@ opaque Heogagigwan : World → Entity → Prop
 opaque Imjikwon : World → Entity → Entity → Prop
 
 opaque Geunmu : World → Entity → Entity → Prop
-
-opaque Toejikhu3nyeonnae : World → Entity → Entity → Prop
 
 opaque Yongyeoksutak : World → Entity → Entity → Prop
 
@@ -748,7 +744,8 @@ def A19.P1 : SanctionB :=
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ a : Entity, (Wiban w a x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 def A3.P2 : Deeming :=
   { src := "L011431.A3.P2"

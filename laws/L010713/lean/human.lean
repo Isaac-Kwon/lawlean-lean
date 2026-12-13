@@ -46,6 +46,8 @@ opaque «허가등및검사등관계행정기관장» : World → Entity → Pro
 opaque «협의/1» : World → Entity → Prop
 opaque «협의절차거침/1» : World → Entity → Prop
 
+opaque «□임대» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «경쟁력» : World → Entity → Prop
@@ -366,8 +368,6 @@ opaque «국유공유재산» : World → Entity → Prop
 
 opaque «임대기간연장허용» : World → Entity → Entity → Prop
 
-opaque «20년이내임대» : World → Entity → Entity → Prop
-
 opaque «영구시설축조허용» : World → Entity → Entity → Entity → Prop
 
 opaque «토지임대조건부» : World → Entity → Entity → Entity → Prop
@@ -402,21 +402,21 @@ opaque «필요경비보조가능» : World → Entity → Entity → Prop
 def «전시산업» : World → Entity → Prop :=
   fun w x => (∃ e : Entity, ((«전시시설건립운영» w e) ∧ Sym.«행위자» w e x))
 
---| 전시산업발전법 · L010713 · 정의 «전시주최사업자»
-def «전시주최사업자» : World → Entity → Prop :=
-  fun w x => (∃ e : Entity, ((«전시회기획개최운영» w e) ∧ Sym.«행위자» w e x))
-
---| 전시산업발전법 · L010713 · 정의 «전시시설사업자»
-def «전시시설사업자» : World → Entity → Prop :=
-  fun w x => (∃ e : Entity, ((«전시시설건립운영» w e) ∧ Sym.«행위자» w e x))
+--| 전시산업발전법 · L010713 · 정의 «전시서비스사업자»
+def «전시서비스사업자» : World → Entity → Prop :=
+  fun w x => (∃ e : Entity, ((«전시회관련용역제공» w e) ∧ Sym.«행위자» w e x))
 
 --| 전시산업발전법 · L010713 · 정의 «전시디자인설치사업자»
 def «전시디자인설치사업자» : World → Entity → Prop :=
   fun w x => (∃ e : Entity, (((«전시회관련물품제작설치» w e) ∨ («전시공간설계디자인» w e)) ∧ Sym.«행위자» w e x))
 
---| 전시산업발전법 · L010713 · 정의 «전시서비스사업자»
-def «전시서비스사업자» : World → Entity → Prop :=
-  fun w x => (∃ e : Entity, ((«전시회관련용역제공» w e) ∧ Sym.«행위자» w e x))
+--| 전시산업발전법 · L010713 · 정의 «전시시설사업자»
+def «전시시설사업자» : World → Entity → Prop :=
+  fun w x => (∃ e : Entity, ((«전시시설건립운영» w e) ∧ Sym.«행위자» w e x))
+
+--| 전시산업발전법 · L010713 · 정의 «전시주최사업자»
+def «전시주최사업자» : World → Entity → Prop :=
+  fun w x => (∃ e : Entity, ((«전시회기획개최운영» w e) ∧ Sym.«행위자» w e x))
 
 --| 전시산업발전법 · L010713 · 정의 «전시사업자»
 def «전시사업자» : World → Entity → Prop :=
@@ -1020,7 +1020,7 @@ def A26.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => («국유공유토지또는건물임대» w x c)
     --| 행위: 20년이내임대 (임대기간 e 을 20년의 범위 이내로 할 수 있음 (건물 c))
-    act := fun w (x, c) => (∃ e : Entity, («20년이내임대» w c e)) }
+    act := fun w (x, c) => (∃ e : Entity, («□임대» (.bound .le (.period { years := 20 })) w c e)) }
 
 --| 전시산업발전법 · L010713.A26.P2 · 규범 N3 (permission)
 --| N2 의 병렬

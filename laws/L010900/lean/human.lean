@@ -13,6 +13,11 @@ opaque «보험료등징수자» : World → Entity → Prop
 opaque «징수면제기간/1» : World → Entity → Prop
 opaque «특별신고기간시작일전/1» : World → Entity → Prop
 
+opaque «□이전» : Quantity.Value → World → Entity → Prop
+opaque «상시근로자수□» : Quantity.Value → World → Entity → Prop
+
+opaque «보험료징수법22조의3적용» : World → Entity → Prop
+
 opaque «목적선언» : World → Entity → Prop
 
 opaque «채권» : World → Entity → Prop
@@ -20,8 +25,6 @@ opaque «채권» : World → Entity → Prop
 opaque «고용» : World → Entity → Prop
 
 opaque «적용대상사업» : World → Entity → Prop
-
-opaque «상시근로자수9명이하» : World → Entity → Prop
 
 opaque «본법적용» : World → Entity → Prop
 
@@ -71,8 +74,6 @@ opaque «신고기간» : World → Entity → Entity → Prop
 opaque «고시» : World → Entity → Entity → Prop
 
 opaque «신고의무이행가능» : World → Entity → Entity → Prop
-
-opaque «2009년7월31일이전» : World → Entity → Prop
 
 opaque «정부» : World → Entity → Prop
 
@@ -128,8 +129,6 @@ opaque «징수면제대상» : World → Entity → Prop
 
 opaque «일부면제대상» : World → Entity → Prop
 
-opaque «보험료징수법22조의3적용» : World → Entity → Prop
-
 opaque «이법적용» : World → Entity → Prop
 
 opaque «거짓신고» : World → Entity → Entity → Prop
@@ -160,7 +159,7 @@ def A2.N1 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 적용대상사업 (x 는 2008년 12월 31일 이전에 고용보험법 제8조, 산업재해보상보험법 제6조, 임금채권보장법 제3조에 따라 해당 법의 적용 대상이던 사업 또는 사업장), 상시근로자수9명이하 (x 는 상시 9명 이하의 근로자를 사용하는 사업)
-    cond := fun w x => ((«적용대상사업» w x) ∧ («상시근로자수9명이하» w x))
+    cond := fun w x => ((«적용대상사업» w x) ∧ («상시근로자수□» (.bound .le (.count 9 "명")) w x))
     --| 행위: 본법적용 (이 법이 x 에 적용됨)
     act := fun w x => («본법적용» w x) }
 
@@ -186,7 +185,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 적용대상자 (x 는 이 법의 적용 대상자), 보험관계성립신고미이행자 (x 는 보험료징수법 제11조에 따른 보험관계 성립신고를 하지 아니한 자), 피보험자격취득신고미이행자 (x 는 고용보험법 제15조에 따른 피보험자격 취득신고를 하지 아니한 자)
     cond := fun w (x, e, c) => (∃ y : Entity, ((«적용대상자» w y) ∧ ((«보험관계성립신고미이행자» w y) ∨ («피보험자격취득신고미이행자» w y))))
     --| 행위: 신고기간 (기간 y 는 대상자 x 가 신고 의무를 이행할 수 있도록 정한 특별신고기간), 신고의무이행가능 (대상자 x 가 기간 y 안에 신고 의무를 이행할 수 있는 상태), 2009년7월31일이전 (기간 y 의 기한이 2009년 7월 31일 이내), 고시 (사건 e 는 특별신고기간 c 를 정하여 고시하는 행위)
-    act := fun w (x, e, c) => (∃ y : Entity, (∃ c : Entity, ((«신고기간» w c y) ∧ («신고의무이행가능» w c y) ∧ («2009년7월31일이전» w c) ∧ («고시» w e c) ∧ Sym.«행위자» w e x))) }
+    act := fun w (x, e, c) => (∃ y : Entity, (∃ c : Entity, ((«신고기간» w c y) ∧ («신고의무이행가능» w c y) ∧ («□이전» (.date ⟨2009, 7, 31⟩) w c) ∧ («고시» w e c) ∧ Sym.«행위자» w e x))) }
 
 --| 고용보험ㆍ산업재해보상보험의 보험관계 성립신고 등의 촉진을 위한 특별조치법 · L010900.A5.P1 · 규범 N1 (declaration)
 --| 병렬 1/2; 정의 부분

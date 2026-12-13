@@ -1,0 +1,110 @@
+{
+ "counts": {
+  "typed": 6,
+  "typed_generic": 6
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조1항죄",
+   "owner": "A3.N2",
+   "src": "L010588.A3.P2",
+   "status": "typed",
+   "stem": "□죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010588.A6.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "행위2조1호",
+   "owner": "A5_2.N1",
+   "src": "L010588.A5_2.P1",
+   "status": "typed",
+   "stem": "행위□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010588.A2.I1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "행위2조1호와",
+   "owner": "A5_2.N1",
+   "src": "L010588.A5_2.P1",
+   "status": "typed",
+   "stem": "행위□와",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010588.A2.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "행위2조1호",
+   "owner": "A5_2.N2",
+   "src": "L010588.A5_2.P2",
+   "status": "typed",
+   "stem": "행위□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010588.A2.I1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "행위2조1호와",
+   "owner": "A5_2.N2",
+   "src": "L010588.A5_2.P2",
+   "status": "typed",
+   "stem": "행위□와",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010588.A2.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항제2항행위",
+   "owner": "A5_2.N3",
+   "src": "L010588.A5_2.P3",
+   "status": "typed",
+   "stem": "□□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010588.A5_2.P1"
+    },
+    {
+     "t": "ref",
+     "uid": "L010588.A5_2.P2"
+    }
+   ]
+  }
+ ]
+}

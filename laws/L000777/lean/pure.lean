@@ -16,6 +16,8 @@ opaque Jechul1 : World → Entity → Prop
 opaque Josegammyeon1 : World → Entity → Prop
 opaque Jiwonyukseong : World → Entity → Entity → Prop
 
+opaque HoegyeyeondojongryohuQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Beopin : World → Entity → Prop
 
 opaque Sadanbeopin : World → Entity → Prop
@@ -155,7 +157,7 @@ def A5.N3 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L000777.A5.P2"
     kind := .obligation
     subject := fun w (x, d, a, e) => (Chongyeonmaeng w x)
-    cond := fun w (x, d, a, e) => ((Saeopsiljeokseo w d) ∧ (Sym.timely "회계연도 종료 후 2개월 이내에" "L000777.A5.P2" w a e))
+    cond := fun w (x, d, a, e) => ((Saeopsiljeokseo w d) ∧ (HoegyeyeondojongryohuQ (.bound .le (.period { months := 2 })) w a e))
     act := fun w (x, d, a, e) => (∃ e2 e3 : Entity, ((Jakseong1 w e2) ∧ Sym.Actor w e2 x ∧ Sym.Content w e2 d ∧ (Jechul1 w e3) ∧ Sym.Actor w e3 x ∧ (∃ auto4 : Entity, ((Haengjeonganjeonbujanggwan w auto4) ∧ Sym.Recipient w e3 auto4)) ∧ Sym.Content w e3 d)) }
 
 def A6.N1 : NormB (Entity × Entity × Entity) :=

@@ -17,6 +17,8 @@ opaque «재심청구» : World → Entity → Prop
 opaque «청구인» : World → Entity → Prop
 opaque «추진/1» : World → Entity → Prop
 
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+
 opaque «인도» : World → Entity → Prop
 
 opaque «범죄» : World → Entity → Prop
@@ -101,8 +103,6 @@ opaque «군법회의» : World → Entity → Prop
 
 opaque «특례적용대상» : World → Entity → Prop
 
-opaque «제2조죄» : World → Entity → Prop
-
 opaque «직권조사» : World → Entity → Entity → Prop
 
 opaque «형확정» : World → Entity → Entity → Prop
@@ -159,7 +159,7 @@ def A3.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 재정신청가능 (x 는 공소불제기 통지를 받아 재정신청할 수 있는 고소·고발인)
     subject := fun w (x, c, e, f, y) => («재정신청가능» w x)
     --| 조건: 제2조죄 (x 는 이 법 제2조의 죄), 공소불제기통지 (사건 e 에서 검사가 죄 c 에 대해 공소를 제기하지 아니한다는 통지)
-    cond := fun w (x, c, e, f, y) => ((«제2조죄» w c) ∧ (∃ e : Entity, ((«공소불제기통지» w e c) ∧ Sym.«상대방» w e x)))
+    cond := fun w (x, c, e, f, y) => ((«□죄» (.ref "L001159.A2") w c) ∧ (∃ e : Entity, ((«공소불제기통지» w e c) ∧ Sym.«상대방» w e x)))
     --| 행위: 신청 (x 는 법원에 대한 신청), 재정 (x 는 재정신청에 대한 당부 재정(裁定)), 재정관할법원 (x 는 검사 소속 광역공소청 또는 군검사 소속 고등검찰부 소재지를 관할하는 지방법원 본원 합의부)
     act := fun w (x, c, e, f, y) => (∃ f : Entity, ((«신청» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto1 : Entity, ((«재정» w auto1) ∧ Sym.«대상» w f auto1)) ∧ (∃ y : Entity, ((«재정관할법원» w y) ∧ Sym.«상대방» w f y)))) }
 
@@ -171,7 +171,7 @@ def A3.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (c, k) => True
     --| 조건: 제2조죄 (x 는 이 법 제2조의 죄), 공소불제기결정 (사건 k 에 대해 공소를 제기하지 아니하기로 결정된 상태)
-    cond := fun w (c, k) => ((«제2조죄» w c) ∧ («공소불제기결정» w k c))
+    cond := fun w (c, k) => ((«□죄» (.ref "L001159.A2") w c) ∧ («공소불제기결정» w k c))
     --| 행위: 재정신청가능 (x 는 공소불제기 통지를 받아 재정신청할 수 있는 고소·고발인)
     act := fun w (c, k) => («재정신청가능» w c) }
 
@@ -222,7 +222,7 @@ def A4.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, k, a) => («재심관할법원» w x)
     --| 조건: 제2조죄 (x 는 이 법 제2조의 죄), 형확정 (x 죄로 유죄가 선고되어 형 y 가 확정되었다)
-    cond := fun w (x, i, k, a) => ((«제2조죄» w k) ∧ («형확정» w i k))
+    cond := fun w (x, i, k, a) => ((«□죄» (.ref "L001159.A2") w k) ∧ («형확정» w i k))
     --| 행위: 직권조사 (법원 x 가 사실 y 를 직권으로 조사한다)
     act := fun w (x, i, k, a) => («직권조사» w x i) }
 

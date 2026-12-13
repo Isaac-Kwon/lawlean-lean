@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014781
 open Lawlean Lawlean.Sym
 
-opaque «5퍼센트만점» : World → Entity → Prop
 opaque «가점/1» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «감면대상/1» : World → Entity → Prop
@@ -18,6 +17,8 @@ opaque «위탁» : World → Entity → Prop
 opaque «정보제공상담/1» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «진료/1» : World → Entity → Prop
+
+opaque «□만점» : Quantity.Value → World → Entity → Prop
 
 opaque «사망» : World → Entity → Prop
 
@@ -284,7 +285,7 @@ def A8.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 채용시험 (x 는 취업지원 실시기관이 직원 채용을 위해 실시하는 채용시험), 응시 (x 가 채용시험 y 에 응시함), 생존장병 (x 는 천안함 피격사건으로 사망하거나 피해를 입은 장병 중 생존한 장병(국가유공자 제외))
     cond := fun w (x, y, e, c) => (∃ e0 : Entity, ((«채용시험» w y) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 y ∧ (∃ z : Entity, ((«응시» w z y) ∧ («생존장병» w z)))))
     --| 행위: 가점 (사건 e 가 개체 y 의 점수에 만점의 일정 비율을 가산하는 것)
-    act := fun w (x, y, e, c) => (∃ z : Entity, (∃ e c : Entity, ((«가점/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z ∧ Sym.«내용» w e c ∧ (∃ auto5 : Entity, ((«5퍼센트만점» w auto5) ∧ («수량» w c auto5)))))) }
+    act := fun w (x, y, e, c) => (∃ z : Entity, (∃ e c : Entity, ((«가점/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z ∧ Sym.«내용» w e c ∧ (∃ auto5 : Entity, ((«□만점» (.ratio (mkRat 5 100)) w auto5) ∧ («수량» w c auto5)))))) }
 
 --| 천안함 피격사건 피해구제 및 지원 등을 위한 특별법 · L014781.A8.P4 · 규범 N4 (obligation)
 --| 효과적제공은 불확정 개념으로 open_texture 처리

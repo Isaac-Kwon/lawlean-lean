@@ -1,12 +1,24 @@
 {
  "entries": [
   {
-   "ident": "T1nyeoninae",
-   "term": "<<1년이내>>"
-  },
-  {
    "ident": "T1chahanjeong",
    "term": "<<1차한정>>"
+  },
+  {
+   "ident": "QHeoyong",
+   "term": "<<□_허용>>"
+  },
+  {
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
+  },
+  {
+   "ident": "QCheobundaesang",
+   "term": "<<□처분대상>>"
+  },
+  {
+   "ident": "QChwisodaesang",
+   "term": "<<□취소대상>>"
   },
   {
    "ident": "Gasangeum",
@@ -693,16 +705,12 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan3gaewolisang",
-   "term": "<<기간3개월이상>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigangyeonggwa",
    "term": "<<기간경과>>"
-  },
-  {
-   "ident": "Gigangyeonggwa2nyeon",
-   "term": "<<기간경과2년>>"
   },
   {
    "ident": "Giganjijeong",
@@ -1083,14 +1091,6 @@
   {
    "ident": "Beolgeum",
    "term": "<<벌금>>"
-  },
-  {
-   "ident": "Beolgeum1cheonmanwoniha",
-   "term": "<<벌금1천만원이하>>"
-  },
-  {
-   "ident": "Beolgeum3cheonmanwoniha",
-   "term": "<<벌금3천만원이하>>"
   },
   {
    "ident": "Beomjoe",
@@ -1529,8 +1529,8 @@
    "term": "<<소멸신청/1>>"
   },
   {
-   "ident": "Somyeolhu1nyeoninae",
-   "term": "<<소멸후1년이내>>"
+   "ident": "SomyeolhuQ",
+   "term": "<<소멸후□>>"
   },
   {
    "ident": "Sosong",
@@ -1809,8 +1809,8 @@
    "term": "<<연장기간>>"
   },
   {
-   "ident": "Yeonjanggigan20nyeonchogwa",
-   "term": "<<연장기간20년초과>>"
+   "ident": "YeonjanggiganQ",
+   "term": "<<연장기간□>>"
   },
   {
    "ident": "Yeonjanggiganinga",
@@ -2185,34 +2185,6 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je17jo",
-   "term": "<<제17조>>"
-  },
-  {
-   "ident": "Je31jogyeongu",
-   "term": "<<제31조경우>>"
-  },
-  {
-   "ident": "Je34jocheobundaesang",
-   "term": "<<제34조처분대상>>"
-  },
-  {
-   "ident": "Je35jochwisodaesang",
-   "term": "<<제35조취소대상>>"
-  },
-  {
-   "ident": "Je57jochwisodaesang",
-   "term": "<<제57조취소대상>>"
-  },
-  {
-   "ident": "Je67joHeoyong",
-   "term": "<<제67조_허용>>"
-  },
-  {
-   "ident": "Je68joHeoyong",
-   "term": "<<제68조_허용>>"
-  },
-  {
    "ident": "Jegeo",
    "term": "<<제거>>"
   },
@@ -2541,10 +2513,6 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok3nyeoniha",
-   "term": "<<징역3년이하>>"
-  },
-  {
    "ident": "Chaegul",
    "term": "<<채굴>>"
   },
@@ -2637,8 +2605,8 @@
    "term": "<<채굴권존속기간>>"
   },
   {
-   "ident": "Chaegulgwonjonsokgigan20nyeonchogwa",
-   "term": "<<채굴권존속기간20년초과>>"
+   "ident": "ChaegulgwonjonsokgiganQ",
+   "term": "<<채굴권존속기간□>>"
   },
   {
    "ident": "Chaegulgwonjonsokgiganjongryo",
@@ -2745,12 +2713,8 @@
    "term": "<<최고기간>>"
   },
   {
-   "ident": "Choegogigan1gaewol",
-   "term": "<<최고기간1개월>>"
-  },
-  {
-   "ident": "Choegogigan1gaewol1",
-   "term": "<<최고기간1개월/1>>"
+   "ident": "ChoegogiganQ",
+   "term": "<<최고기간□>>"
   },
   {
    "ident": "Chujeong",
@@ -2925,8 +2889,8 @@
    "term": "<<탐사권존속기간>>"
   },
   {
-   "ident": "Tamsagwonjonsokgigan7nyeonchogwa",
-   "term": "<<탐사권존속기간7년초과>>"
+   "ident": "TamsagwonjonsokgiganQ",
+   "term": "<<탐사권존속기간□>>"
   },
   {
    "ident": "Tamsagwonchwiso",
@@ -3099,10 +3063,6 @@
   {
    "ident": "Actor",
    "term": "<<행위자>>"
-  },
-  {
-   "ident": "Haengjeongsosongbeop23jo2hang",
-   "term": "<<행정소송법23조2항>>"
   },
   {
    "ident": "Haengjeongsimpanbeop",

@@ -1,0 +1,264 @@
+{
+ "counts": {
+  "typed": 15,
+  "typed_denotes": 2,
+  "typed_generic": 11,
+  "typed_span": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "5년경과",
+   "owner": "A4.N16",
+   "src": "L001815.A4.P5",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년",
+   "owner": "A4_2.N13",
+   "src": "L001815.A4_2.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "경과5년",
+   "owner": "A6.N4",
+   "src": "L001815.A6.P3",
+   "status": "typed",
+   "stem": "경과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기록보존5년",
+   "owner": "A19.N4",
+   "src": "L001815.A19.P4",
+   "status": "typed",
+   "stem": "기록보존□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ot",
+   "name": "6개월이내",
+   "owner": "A19_5.N2",
+   "src": "L001815.A19_5.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "6개월전까지",
+   "owner": "A19_5.N4",
+   "src": "L001815.A19_5.P3",
+   "status": "typed",
+   "stem": "□전까지",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제19조의3결격",
+   "owner": "A19_6.N1",
+   "src": "L001815.A19_6.P1",
+   "status": "typed",
+   "stem": "□결격",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001815.A19_3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제19조의3결격",
+   "owner": "A19_6.N2",
+   "src": "L001815.A19_6.P2",
+   "status": "typed",
+   "stem": "□결격",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001815.A19_3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제19조의3제5호해당",
+   "owner": "A19_6.N2",
+   "src": "L001815.A19_6.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001815.A19_3.I5"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "6개월이내",
+   "owner": "A19_6.N2",
+   "src": "L001815.A19_6.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "2년미경과",
+   "owner": "A20_3.N1",
+   "src": "L001815.A20_3",
+   "status": "typed",
+   "stem": "□미경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록취소후2년경과",
+   "owner": "A20_3.N1",
+   "src": "L001815.A20_3",
+   "status": "typed",
+   "stem": "등록취소후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제27조배수설비의무",
+   "owner": "A29.N1",
+   "src": "L001815.A29.P1",
+   "status": "typed",
+   "stem": "□배수설비의무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001815.A27"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항예외자",
+   "owner": "A38.N2",
+   "src": "L001815.A38.P2",
+   "status": "typed",
+   "stem": "□예외자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001815.A38.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "1개월이내",
+   "owner": "A65.N5",
+   "src": "L001815.A65.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

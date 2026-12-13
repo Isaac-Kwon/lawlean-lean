@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009580
 open Lawlean Lawlean.Sym
 
-opaque «15일이내» : World → Entity → Prop
-opaque «2개월전» : World → Entity → Prop
-opaque «30일이내» : World → Entity → Prop
-opaque «6개월전» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «겸직발령/1» : World → Entity → Prop
 opaque «공개/1» : World → Entity → Prop
@@ -52,7 +48,6 @@ opaque «적용» : World → Entity → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정관변경/1» : World → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출받다/1» : World → Entity → Prop
 opaque «조치/1» : World → Entity → Prop
@@ -63,6 +58,8 @@ opaque «학사관련» : World → Entity → Prop
 opaque «학위수여/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «회의» : World → Entity → Prop
+
+opaque «□전» : Quantity.Value → World → Entity → Prop
 
 opaque «고급과학기술인재» : World → Entity → Prop
 
@@ -1525,7 +1522,7 @@ def A12_6.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 임용기간만료 (x 는 임용기간이 만료되는 교원의 임용기간), 교원 (x 는 대경과기원의 교원(교수·부교수·조교수·전임강사)), 임용 (사건 e 는 개체 y 를 교원으로 임용하는 행위)
     cond := fun w (x, y, i) => ((«임용기간만료» w i) ∧ («교원» w y) ∧ («임용» w i y))
     --| 행위: 통지 (사건 e 에서 x 가 y 에게 문서로 c 를 통지함)
-    act := fun w (x, y, i) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («재임용심의신청가능사실» w c) ∧ (∃ auto16 : Entity, ((«6개월전» w auto16) ∧ («기한» w e auto16))))) }
+    act := fun w (x, y, i) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («재임용심의신청가능사실» w c) ∧ (∃ auto16 : Entity, ((«□전» (.period { months := 6 }) w auto16) ∧ («기한» w e auto16))))) }
 
 --| 대구경북과학기술원법 · L009580.A12_6.P4 · 규범 N4 (obligation)
 def A12_6.N4 : NormB (Entity × Entity) :=
@@ -1536,7 +1533,7 @@ def A12_6.N4 : NormB (Entity × Entity) :=
     --| 조건: 통지받음 (사건 e0 에서 교원 x 가 통지를 받음)
     cond := fun w (x, e0) => («통지받음» w x e0)
     --| 행위: 재임용심의신청 (c 는 교원 x 가 총장에게 재임용 심의를 신청하는 사건 e 의 내용), 총장 (x 는 대경과기원 총장)
-    act := fun w (x, e0) => (∃ e : Entity, ((«재임용심의신청» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto17 : Entity, ((«총장» w auto17) ∧ Sym.«상대방» w e auto17)) ∧ (∃ auto18 : Entity, ((«15일이내» w auto18) ∧ («기한» w e auto18))))) }
+    act := fun w (x, e0) => (∃ e : Entity, ((«재임용심의신청» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto17 : Entity, ((«총장» w auto17) ∧ Sym.«상대방» w e auto17)) ∧ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.bound .le (.period { days := 15 }))) ∧ («기한» w e auto18))))) }
 
 --| 대구경북과학기술원법 · L009580.A12_6.P5 · 규범 N5 (declaration)
 def A12_6.N5 : NormB (Entity × Entity) :=
@@ -1558,7 +1555,7 @@ def A12_6.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 교원 (x 는 대경과기원의 교원(교수·부교수·조교수·전임강사)), 재임용여부결정 (사건 e 에서 총장이 교원 y 의 재임용 여부를 결정함)
     cond := fun w (x, y, i) => ((«교원» w y) ∧ («재임용여부결정» w i y))
     --| 행위: 통지 (사건 e 에서 x 가 y 에게 문서로 c 를 통지함)
-    act := fun w (x, y, i) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (∃ auto19 : Entity, ((«2개월전» w auto19) ∧ («기한» w e auto19))))) }
+    act := fun w (x, y, i) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (∃ auto19 : Entity, ((«□전» (.period { months := 2 }) w auto19) ∧ («기한» w e auto19))))) }
 
 --| 대구경북과학기술원법 · L009580.A12_6.P5 · 규범 N7 (obligation)
 def A12_6.N7 : NormB (Entity × Entity × Entity) :=
@@ -1603,7 +1600,7 @@ def A12_6.N10 : NormB (Entity × Entity) :=
     --| 조건: 재임용거부처분 (x 는 재임용 거부처분), 불복 (교원 x 가 처분 i 에 대해 불복하고자 함), 처분사실인지 (교원 x 가 처분 i 가 있음을 안 사실)
     cond := fun w (x, i) => ((«재임용거부처분» w i) ∧ («불복» w x i) ∧ («처분사실인지» w x i))
     --| 행위: 교원소청심사청구 (사건 e 에서 교원 x 가 교원소청심사위원회에 심사를 청구함), 교원소청심사위원회 (교원소청심사위원회)
-    act := fun w (x, i) => (∃ e : Entity, ((«교원소청심사청구/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto21 : Entity, ((«교원소청심사위원회» w auto21) ∧ Sym.«상대방» w e auto21)) ∧ (∃ auto22 : Entity, ((«30일이내» w auto22) ∧ («기한» w e auto22))))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«교원소청심사청구/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto21 : Entity, ((«교원소청심사위원회» w auto21) ∧ Sym.«상대방» w e auto21)) ∧ (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.bound .le (.period { days := 30 }))) ∧ («기한» w e auto22))))) }
 
 --| 대구경북과학기술원법 · L009580.A12_7.P1 · 규범 N1 (constitutive)
 --| 교원 임용 등 인사 중요사항 심의 기구 설치
@@ -1800,7 +1797,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 이사회 (x 는 회사 y 의 이사회)
     subject := fun w (x, e, c) => («이사회/1» w x)
     --| 조건: 국제교류추진 (x 가 제1항의 국제교류를 추진한다)
-    cond := fun w (x, e, c) => (∃ auto25 : Entity, ((«제1항» w auto25) ∧ («국제교류추진» w x auto25)))
+    cond := fun w (x, e, c) => (∃ auto25 : Entity, ((Quantity.denotes w auto25 (.ref "L009580.A13.P1")) ∧ («국제교류추진» w x auto25)))
     --| 행위: 예산계상 (사건 e 에서 x 가 y 를 예산 c 에 계상한다), 예산비율 (c 는 매년 일정 비율의 예산), 국제교류사업 (x 는 국제교류를 추진하는 사업)
     act := fun w (x, e, c) => (∃ e c : Entity, ((«예산계상» w e x c) ∧ Sym.«행위자» w e x ∧ («예산비율/1» w c) ∧ Sym.«대상» w e c ∧ («국제교류사업» w c))) }
 

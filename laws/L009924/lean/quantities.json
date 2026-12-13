@@ -1,0 +1,30 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "공사금액50억미만",
+   "owner": "A13.N1",
+   "src": "L009924.A13",
+   "status": "typed",
+   "stem": "공사금액□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 5000000000
+     }
+    }
+   ]
+  }
+ ]
+}

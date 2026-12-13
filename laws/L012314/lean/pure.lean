@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012314
 open Lawlean Lawlean.Sym
 
-opaque T2wolmal : World → Entity → Prop
 opaque Gaeryangjageumjiwon1 : World → Entity → Prop
 opaque Gaeui1 : World → Entity → Prop
 opaque Gaejeong1 : World → Entity → Prop
@@ -640,7 +639,7 @@ def A5.N3 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, k, b, a) => (Jugeojonghapgyehoek w x)
     cond := fun w (x, k, b, a) => ((Sipnyeondanwigyehoek w b) ∧ (Yeondobyeolgyehoek w a) ∧ (Todae w a b))
-    act := fun w (x, k, b, a) => (∃ e : Entity, ((Surip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e a ∧ (∃ auto2 : Entity, ((T2wolmal w auto2) ∧ (Gihan w e auto2))))) }
+    act := fun w (x, k, b, a) => (∃ e : Entity, ((Surip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e a ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.dayOfYear 2 0)) ∧ (Gihan w e auto2))))) }
 
 def A5.N4 : NormB (Entity × Entity) :=
   { src := "L012314.A5.P3"

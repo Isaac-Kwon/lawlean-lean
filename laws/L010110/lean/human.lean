@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010110
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «건의/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «공고» : World → Entity → Prop
@@ -49,6 +48,8 @@ opaque «출연/1» : World → Entity → Prop
 opaque «파견/1» : World → Entity → Prop
 opaque «파견요청/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «연도말후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «인도» : World → Entity → Prop
 
@@ -341,8 +342,6 @@ opaque «재단임원직원» : World → Entity → Prop
 opaque «형법적용대상공무원의제» : World → Entity → Prop
 
 opaque «위반자» : World → Entity → Prop
-
-opaque «제26조위반» : World → Entity → Entity → Prop
 
 opaque «과태료» : World → Entity → Prop
 
@@ -661,7 +660,7 @@ def A8.N7 : NormB (Entity) :=
     --| 조건: 이사장 (x 는 재단의 이사장)
     cond := fun w x => ((«이사장» w x) ∨ («재단이사» w x))
     --| 행위: -
-    act := fun w x => (∃ auto7 : Entity, ((«3년» w auto7) ∧ («기간» w x auto7))) }
+    act := fun w x => (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 3 })) ∧ («기간» w x auto7))) }
 
 --| 한국국제보건의료재단법 · L010110.A8.P7 · 규범 N8 (permission)
 --| 병렬 2/2: 이사장 및 이사는 연임할 수 있다
@@ -683,7 +682,7 @@ def A8.N9 : NormB (Entity) :=
     --| 주체: 감사 (x 는 법인·회사 y 의 감사)
     subject := fun w x => («감사/1» w x)
     --| 조건: 1차 (x 는 1차 임기(연임 전 첫 임기)이다)
-    cond := fun w x => (∃ b : Entity, ((«1차» w b) ∧ (∃ auto8 : Entity, ((«3년» w auto8) ∧ («기간» w x auto8)))))
+    cond := fun w x => (∃ b : Entity, ((«1차» w b) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 3 })) ∧ («기간» w x auto8)))))
     --| 행위: -
     act := fun w x => (∃ e : Entity, ((«연임» w e) ∧ Sym.«행위자» w e x)) }
 
@@ -904,7 +903,7 @@ def A23.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업연도 (s 는 재단의 사업연도 k), 결산서 (d 는 세입세출결산서), 사업성과보고서 (d 는 사업성과보고서)
     cond := fun w (x, d, k) => (∃ s : Entity, (((«사업연도» w k s) ∧ («결산서» w d)) ∨ («사업성과보고서» w d)))
     --| 행위: 보건복지부장관 (x 는 보건복지부장관), 연도말후2월말일 (사건 e 가 사업연도 k 의 다음 사업연도 2월 말일 이전에 있음)
-    act := fun w (x, d, k) => (∃ y : Entity, (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e d ∧ («보건복지부장관» w y) ∧ (Sym.timely "다음 사업연도 2월 말일까지" "L010110.A23" w e k)))) }
+    act := fun w (x, d, k) => (∃ y : Entity, (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e d ∧ («보건복지부장관» w y) ∧ («연도말후□» (.dayOfYear 2 0) w e k)))) }
 
 --| 한국국제보건의료재단법 · L010110.A24.P1 · 규범 N1 (declaration)
 def A24.N1 : NormB (Entity × Entity) :=
@@ -1052,7 +1051,8 @@ def A30.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A26.N1 w (x, i, k, a)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한국국제보건의료재단법 · L010110.A31.P1 · 과태료 (필수, 보건복지부장관)
 def A31.P1 : SanctionB :=
@@ -1062,7 +1062,8 @@ def A31.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A27.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 한국국제보건의료재단법 · L010110.A29 · 간주 «공무원»
 def A29 : Deeming :=

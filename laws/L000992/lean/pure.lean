@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000992
 open Lawlean Lawlean.Sym
 
-opaque T2nyeon : World → Entity → Prop
-opaque T3nyeon : World → Entity → Prop
 opaque Geonui : World → Entity → Prop
 opaque Gyeongyu : World → Entity → Entity → Prop
 opaque Gyeongchal : World → Entity → Prop
@@ -383,10 +381,6 @@ opaque Samubunjang : World → Entity → Entity → Prop
 
 opaque Pilyosahang : World → Entity → Entity → Prop
 
-opaque T2gaewiwonhoeseolchi : World → Entity → Prop
-
-opaque Sidogyeongchalcheong2gae : World → Entity → Prop
-
 opaque Daetongryeongryeongjeongham : World → Entity → Entity → Prop
 def Daetongryeongryeongjeongham.delegated : Delegated Unit :=
   { src := "L000992.A18.P3", instrument := "대통령령", what := "시ㆍ도자치경찰위원회의 명칭, 관할구역, 사무분장, 그 밖에 필요한 사항" }
@@ -754,7 +748,7 @@ def A9.N1 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w x => (Gukgagyeongchalwiwonhoewiwon w x)
     cond := fun w x => True
-    act := fun w x => (∃ t : Entity, ((Imgi2 w x t) ∧ (∃ auto2 : Entity, ((T3nyeon w auto2) ∧ (Gigan2 w t auto2))))) }
+    act := fun w x => (∃ t : Entity, ((Imgi2 w x t) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 3 })) ∧ (Gigan2 w t auto2))))) }
 
 def A9.N2 : NormB (Entity × Entity) :=
   { src := "L000992.A9.P1"
@@ -930,7 +924,7 @@ def A14.N7 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w x => (Gyeongchalcheongjang w x)
     cond := fun w x => True
-    act := fun w x => (∃ t : Entity, ((Imgi2 w t x) ∧ (∃ auto5 : Entity, ((T2nyeon w auto5) ∧ (Gigan2 w t auto5))))) }
+    act := fun w x => (∃ t : Entity, ((Imgi2 w t x) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 2 })) ∧ (Gigan2 w t auto5))))) }
 
 def A14.N8 : NormB (Entity) :=
   { src := "L000992.A14.P4"

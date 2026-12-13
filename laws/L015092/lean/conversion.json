@@ -1,16 +1,28 @@
 {
  "entries": [
   {
-   "ident": "T10nyeon",
-   "term": "<<10년>>"
-  },
-  {
    "ident": "T3geup4geupilbanjikgongmuwon",
    "term": "<<3급4급일반직공무원>>"
   },
   {
    "ident": "T4geupttoneun5geup",
    "term": "<<4급또는5급>>"
+  },
+  {
+   "ident": "QButeoQKkajiuiwiwon",
+   "term": "<<□부터□까지의위원>>"
+  },
+  {
+   "ident": "QEttarageomsajikmudaeri",
+   "term": "<<□에따라검사직무대리>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJiksamu",
+   "term": "<<□직사무>>"
   },
   {
    "ident": "Gakgeup",
@@ -345,10 +357,6 @@
    "term": "<<국가>>"
   },
   {
-   "ident": "Gukgagongmuwonbeop33johaedang",
-   "term": "<<국가공무원법33조해당>>"
-  },
-  {
    "ident": "Gukgasosongsuhaengjihwi",
    "term": "<<국가소송수행지휘>>"
   },
@@ -405,12 +413,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan2nyeon",
-   "term": "<<기간2년>>"
-  },
-  {
-   "ident": "Gigan6gaewolisang",
-   "term": "<<기간6개월이상>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigangap",
@@ -1109,12 +1113,12 @@
    "term": "<<임기>>"
   },
   {
-   "ident": "Imgi2nyeon",
-   "term": "<<임기2년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
-   "ident": "Imgi2nyeon1",
-   "term": "<<임기2년/1>>"
+   "ident": "ImgiQ12",
+   "term": "<<임기□/1.2>>"
   },
   {
    "ident": "Imgijongryo",
@@ -1193,8 +1197,8 @@
    "term": "<<재직종사>>"
   },
   {
-   "ident": "Jaejikjongsa10nyeon",
-   "term": "<<재직종사10년>>"
+   "ident": "JaejikjongsaQ",
+   "term": "<<재직종사□>>"
   },
   {
    "ident": "Jaejikjongsagigan",
@@ -1265,12 +1269,8 @@
    "term": "<<정년>>"
   },
   {
-   "ident": "Jeongnyeon63se",
-   "term": "<<정년63세>>"
-  },
-  {
-   "ident": "Jeongnyeon65se",
-   "term": "<<정년65세>>"
+   "ident": "JeongnyeonQ",
+   "term": "<<정년□>>"
   },
   {
    "ident": "Jeongdang",
@@ -1309,30 +1309,6 @@
    "term": "<<정치활동관여>>"
   },
   {
-   "ident": "Je1hangettarageomsajikmudaeri",
-   "term": "<<제1항에따라검사직무대리>>"
-  },
-  {
-   "ident": "Je28jojeokyong",
-   "term": "<<제28조적용>>"
-  },
-  {
-   "ident": "Je28jojiksamu",
-   "term": "<<제28조직사무>>"
-  },
-  {
-   "ident": "Je29jojeokyong",
-   "term": "<<제29조적용>>"
-  },
-  {
-   "ident": "Je2hangje1hobuteoje3hokkajiuiwiwon",
-   "term": "<<제2항제1호부터제3호까지의위원>>"
-  },
-  {
-   "ident": "Je34jojeokyong",
-   "term": "<<제34조적용>>"
-  },
-  {
    "ident": "Jebansahang",
    "term": "<<제반사항>>"
   },
@@ -1361,8 +1337,8 @@
    "term": "<<종사/1>>"
   },
   {
-   "ident": "Jugi7nyeon",
-   "term": "<<주기7년>>"
+   "ident": "JugiQ",
+   "term": "<<주기□>>"
   },
   {
    "ident": "Jungdaebeomjoesusacheong",
@@ -1625,8 +1601,8 @@
    "term": "<<퇴직명령제청/4>>"
   },
   {
-   "ident": "Toejikhu1nyeongyeonggwa",
-   "term": "<<퇴직후1년경과>>"
+   "ident": "ToejikhuQGyeonggwa",
+   "term": "<<퇴직후□경과>>"
   },
   {
    "ident": "Teukbyeolgyujeong",

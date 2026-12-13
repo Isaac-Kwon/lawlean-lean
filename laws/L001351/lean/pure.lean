@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001351
 open Lawlean Lawlean.Sym
 
-opaque T10nyeon : World → Entity → Prop
-opaque T3nyeon : World → Entity → Prop
-opaque T5nyeon : World → Entity → Prop
 opaque Gyeoljeonghwakjeong : World → Entity → Entity → Prop
 opaque Gusokdaesang : World → Entity → Entity → Prop
 opaque Gukgajeongbowonjikwon : World → Entity → Prop
@@ -21,7 +18,6 @@ opaque Imyong1 : World → Entity → Prop
 opaque Imyongdaesangja : World → Entity → Prop
 opaque Jaejinggyeuigyeolyogu3 : World → Entity → Entity → Entity → Prop
 opaque Jeokyongbaeje : World → Entity → Entity → Prop
-opaque Je1hangje2ho : World → Entity → Prop
 opaque Jecheong1 : World → Entity → Prop
 opaque Jinggyeuigyeol1 : World → Entity → Prop
 opaque Jinggyejeolchajinhaeng1 : World → Entity → Prop
@@ -513,7 +509,7 @@ def Bokjik : World → Entity → Prop :=
   fun w x => (Jikwibokgwi w x)
 
 def Gubunsihyo : World → Entity → Prop :=
-  fun w x => ((∃ auto1 : Entity, ((T10nyeon w auto1) ∧ (Sihyogigan w x auto1))) ∨ (∃ auto2 : Entity, ((T5nyeon w auto2) ∧ (Sihyogigan w x auto2))) ∨ (∃ auto3 : Entity, ((T3nyeon w auto3) ∧ (Sihyogigan w x auto3))))
+  fun w x => ((∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 10 })) ∧ (Sihyogigan w x auto1))) ∨ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 5 })) ∧ (Sihyogigan w x auto2))) ∨ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 3 })) ∧ (Sihyogigan w x auto3))))
 
 def A1.N1 : NormB (Entity) :=
   { src := "L001351.A1"
@@ -762,7 +758,7 @@ def A22.N1 : NormB (Entity) :=
     subject := fun w x => (Jikwon w x)
     cond := fun w x => (Gangdeungjikwon w x)
     act := fun w x => (∃ y : Entity, ((Gangdeungjeonchoegogyegeup w x y) ∧ (Gyegeupjeongnyeon w x y)))
-    exempt := fun w x => (∃ b : Entity, ((Je1hangje2ho w b) ∧ (Jeokyongbaeje w x b))) }
+    exempt := fun w x => (∃ b : Entity, ((Quantity.denotes w b (.ref "L001351.A22.P1.I2")) ∧ (Jeokyongbaeje w x b))) }
 
 def A22.N2 : NormB (Entity × Entity) :=
   { src := "L001351.A22.P2.I1"

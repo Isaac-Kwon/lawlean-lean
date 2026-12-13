@@ -603,12 +603,6 @@ opaque Joe : World → Entity → Prop
 
 opaque Misubeomcheobeol : World → Entity → Prop
 
-opaque Jingyeok1nyeonisang10nyeoniha : World → Entity → Prop
-
-opaque Sahyeongmugi7nyeonisangjingyeok : World → Entity → Prop
-
-opaque Yugijingyeok1nyeonisang : World → Entity → Prop
-
 opaque Beolgeum : World → Entity → Prop
 
 opaque Byeongyeongseunginwiban : World → Entity → Prop
@@ -1210,28 +1204,32 @@ def A39.P1 : SanctionB :=
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ i : Entity, ((Bangsaseongpyegimulgwanrisiseol w i) ∧ (Pagoe w x i) ∧ (Saengmyeongsinchehaeham w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 def A39.P2 : SanctionB :=
   { src := "L010722.A39.P2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ i : Entity, ((Bangsaseongpyegimulgwanrisiseol w i) ∧ (Pagoe w x i) ∧ (Samangyagi w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 7 })))] }
 
 def A39.P4 : SanctionB :=
   { src := "L010722.A39.P4", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ k : Entity, (Yebieummoseondong w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 })))] }
 
 def A43 : SanctionB :=
   { src := "L010722.A43", sort := "벌금", imposer := "법원", mandatory := true
     subject := fun w x => (∀ x : Entity, (Byeongyeongseunginwiban w x))
     trigger := fun w x => (∃ i : Entity, ((Sihaenggyehoek w i) ∧ (Sihaenggyehoeksihaeng w x i)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 def A44.P1 : SanctionB :=
   { src := "L010722.A44.P1", sort := "벌금", imposer := "법원", mandatory := true

@@ -136,8 +136,6 @@ opaque «지원사업계획» : World → Entity → Prop
 
 opaque «지원» : World → Entity → Prop
 
-opaque «제6조사항» : World → Entity → Prop
-
 opaque «심의대상위임» : World → Entity → Prop
 def «심의대상위임».delegated : Delegated Unit :=
   { src := "L011994.A6.I5", instrument := "대통령령", what := "지원을 위하여 필요한 사항 중 심의 대상으로 정하는 사항" }
@@ -217,8 +215,6 @@ opaque «시행자» : World → Entity → Entity → Prop
 opaque «작성» : World → Entity → Entity → Prop
 
 opaque «제출» : World → Entity → Entity → Prop
-
-opaque «다음해2월10일까지» : World → Entity → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
 

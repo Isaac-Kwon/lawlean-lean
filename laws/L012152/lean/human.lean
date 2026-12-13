@@ -38,9 +38,13 @@ opaque «이사회사항» : World → Entity → Prop
 opaque «인계» : World → Entity → Prop
 opaque «임면/1» : World → Entity → Prop
 opaque «재산회계» : World → Entity → Prop
-opaque «제26조제1항대상» : World → Entity → Prop
 opaque «조직부설» : World → Entity → Prop
 opaque «지도감독/1» : World → Entity → Prop
+
+opaque «□대상» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «재적□찬성» : Quantity.Value → World → Entity → Entity → Prop
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «발굴보존연구» : World → Entity → Entity → Prop
 
@@ -57,8 +61,6 @@ opaque «고의» : World → Entity → Entity → Prop
 opaque «정관포함사항» : World → Entity → Entity → Prop
 
 opaque «정관변경» : World → Entity → Entity → Prop
-
-opaque «재적3분의2찬성» : World → Entity → Entity → Prop
 
 opaque «변경의결» : World → Entity → Entity → Prop
 
@@ -110,11 +112,7 @@ opaque «이사» : World → Entity → Entity → Prop
 
 opaque «감사» : World → Entity → Entity → Prop
 
-opaque «임기3년» : World → Entity → Prop
-
 opaque «연임가능» : World → Entity → Prop
-
-opaque «임기2년» : World → Entity → Prop
 
 opaque «임원교체선임» : World → Entity → Entity → Prop
 
@@ -167,8 +165,6 @@ opaque «결격사유» : World → Entity → Prop
 opaque «임명» : World → Entity → Entity → Prop
 
 opaque «해임» : World → Entity → Entity → Prop
-
-opaque «해임후3년경과» : World → Entity → Prop
 
 opaque «퇴직» : World → Entity → Entity → Prop
 
@@ -497,7 +493,7 @@ def A4.N11 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정관변경 (사건 e 는 박물관 x 가 정관을 변경하는 사건), 박물관이사회 (x 는 박물관 y 의 이사회)
     cond := fun w (x, e, y) => ((«정관변경» w e x) ∧ («박물관이사회» w y x))
     --| 행위: 재적3분의2찬성 (사건 e 는 이사회 y 가 재적이사 3분의 2 이상의 찬성으로 의결하는 것), 변경의결 (사건 e 는 이사회 y 가 정관 변경을 의결하는 사건)
-    act := fun w (x, e, y) => ((«재적3분의2찬성» w e y) ∧ («변경의결» w e y)) }
+    act := fun w (x, e, y) => ((«재적□찬성» (.ratio (mkRat 2 3)) w e y) ∧ («변경의결» w e y)) }
 
 --| 국립해양박물관 등의 설립 및 운영에 관한 법률 · L012152.A4.P2 · 규범 N12 (obligation)
 --| 병렬 2/2: 장관 인가 필요; 해양수산부장관(g) 은 어휘에 선언된 직위 기호를 쓰면 보완 가능
@@ -614,7 +610,7 @@ def A8.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년 (x 의 임기가 3년으로 정해져 있다)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 국립해양박물관 등의 설립 및 운영에 관한 법률 · L012152.A8.P1 · 규범 N2 (permission)
 --| 1년 단위 연임은 연임 수단·기간 규정으로 act 에 포함
@@ -624,7 +620,7 @@ def A8.N2 : NormB (Entity) :=
     --| 주체: 관장 (x 는 박물관의 관장)
     subject := fun w x => («관장» w x)
     --| 조건: 임기3년 (x 의 임기가 3년으로 정해져 있다)
-    cond := fun w x => («임기3년» w x)
+    cond := fun w x => («임기□» (.period { years := 3 }) w x)
     --| 행위: 연임가능 (x 는 1년 단위로 연임할 수 있다)
     act := fun w x => («연임가능» w x) }
 
@@ -637,7 +633,7 @@ def A8.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기2년 (x 의 임기가 2년으로 정해져 있다)
-    act := fun w x => («임기2년» w x) }
+    act := fun w x => («임기□» (.period { years := 2 }) w x) }
 
 --| 국립해양박물관 등의 설립 및 운영에 관한 법률 · L012152.A8.P2 · 규범 N4 (permission)
 --| 1년 단위 연임은 연임 수단·기간 규정으로 act 에 포함
@@ -647,7 +643,7 @@ def A8.N4 : NormB (Entity) :=
     --| 주체: 이사 (x 는 법인 y 의 이사), 감사 (x 는 법인·회사 y 의 감사)
     subject := fun w x => ((«이사/1» w x) ∨ («감사/1» w x))
     --| 조건: 임기2년 (x 의 임기가 2년으로 정해져 있다)
-    cond := fun w x => («임기2년» w x)
+    cond := fun w x => («임기□» (.period { years := 2 }) w x)
     --| 행위: 연임가능 (x 는 1년 단위로 연임할 수 있다)
     act := fun w x => («연임가능» w x) }
 
@@ -949,7 +945,7 @@ def A13.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관장 (x 는 박물관의 관장)
     subject := fun w (x, e, a) => («관장» w x)
     --| 조건: 사업실적보고서 (x 는 매 회계연도 사업 실적을 적은 보고서), 회계감사 (e 는 공인회계사의 회계감사를 받는 사건), 결산서 (x 는 수입·지출의 결산서), 의결 (e 는 이사회가 결산서에 의결을 하는 사건), 회계연도종료후2개월이내 (사건 a 로부터 e 까지 2개월 이내)
-    cond := fun w (x, e, a) => ((«사업실적보고서» w e) ∧ («회계감사» w e) ∧ («결산서» w e) ∧ («의결» w e) ∧ (Sym.timely "회계연도 종료 후 2개월 이내" "L012152.A13.P3" w a e))
+    cond := fun w (x, e, a) => ((«사업실적보고서» w e) ∧ («회계감사» w e) ∧ («결산서» w e) ∧ («의결» w e) ∧ («회계연도종료후□» (.bound .le (.period { months := 2 })) w a e))
     --| 행위: 보고 (e 는 해양수산부장관에게 보고하는 사건), 해양수산부장관 (해양수산부장관 직위)
     act := fun w (x, e, a) => (∃ f : Entity, ((«보고» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto3 : Entity, ((«해양수산부장관» w auto3) ∧ Sym.«상대방» w f auto3)) ∧ Sym.«대상» w f e)) }
 
@@ -1152,7 +1148,7 @@ def A26.N2 : NormB (Entity × Entity) :=
     --| 주체: 해양수산부장관 (해양수산부장관 직위)
     subject := fun w (x, f) => («해양수산부장관» w x)
     --| 조건: 과태료 (사건 e 는 x 에게 과태료를 부과하는 것)
-    cond := fun w (x, f) => (∃ f0 : Entity, ((«과태료» w f0 x) ∧ («제26조제1항대상» w f0)))
+    cond := fun w (x, f) => (∃ f0 : Entity, ((«과태료» w f0 x) ∧ («□대상» (.ref "L012152.A26.P1") w f0)))
     --| 행위: 부과징수 (x 는 과태료를 부과ㆍ징수하는 해양수산부장관)
     act := fun w (x, f) => (∃ e : Entity, ((«부과징수» w e x) ∧ Sym.«대상» w e f)) }
 

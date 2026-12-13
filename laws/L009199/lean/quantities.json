@@ -1,0 +1,154 @@
+{
+ "counts": {
+  "typed": 9,
+  "typed_generic": 9
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "권고기한30일",
+   "owner": "A23.N2",
+   "src": "L009199.A23.P2",
+   "status": "typed",
+   "stem": "권고기한□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "권고기한30일",
+   "owner": "A23.N2",
+   "src": "L009199.A23.P2",
+   "status": "typed",
+   "stem": "권고기한□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항보안대책",
+   "owner": "A24.N2",
+   "src": "L009199.A24.P2",
+   "status": "typed",
+   "stem": "□보안대책",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009199.A24.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "통보기한10일",
+   "owner": "A43.N2",
+   "src": "L009199.A43.P2",
+   "status": "typed",
+   "stem": "통보기한□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "통보기한30일",
+   "owner": "A43.N4",
+   "src": "L009199.A43.P3",
+   "status": "typed",
+   "stem": "통보기한□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항보안대책",
+   "owner": "A56.N2",
+   "src": "L009199.A56.P2",
+   "status": "typed",
+   "stem": "□보안대책",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009199.A56.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3항적용",
+   "owner": "A56.N5",
+   "src": "L009199.A56.P4",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009199.A56.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록취소후2년경과",
+   "owner": "A61.N1",
+   "src": "L009199.A61.P1",
+   "status": "typed",
+   "stem": "등록취소후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제78조제1항해당",
+   "owner": "A78.N3",
+   "src": "L009199.A78.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009199.A78.P1"
+    }
+   ]
+  }
+ ]
+}

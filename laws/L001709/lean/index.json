@@ -6,16 +6,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 96,
+    "end": 92,
     "file": "laws/L001709/lean/human.lean",
-    "start": 86
+    "start": 82
    },
    "name": "Lawlean.Sym.L001709.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 91,
+    "end": 87,
     "file": "laws/L001709/lean/pure.lean",
-    "start": 86
+    "start": 82
    }
   },
   {
@@ -24,16 +24,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 108,
+    "end": 104,
     "file": "laws/L001709/lean/human.lean",
-    "start": 98
+    "start": 94
    },
    "name": "Lawlean.Sym.L001709.A2.N1",
    "norm_id": "A2.N1",
    "pure": {
-    "end": 98,
+    "end": 94,
     "file": "laws/L001709/lean/pure.lean",
-    "start": 93
+    "start": 89
    }
   },
   {
@@ -42,31 +42,31 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 120,
+    "end": 116,
     "file": "laws/L001709/lean/human.lean",
-    "start": 110
+    "start": 106
    },
    "name": "Lawlean.Sym.L001709.A2.N2",
    "norm_id": "A2.N2",
    "pure": {
-    "end": 105,
+    "end": 101,
     "file": "laws/L001709/lean/pure.lean",
-    "start": 100
+    "start": 96
    }
   },
   {
    "article": "L001709.A3",
    "human": {
-    "end": 134,
+    "end": 130,
     "file": "laws/L001709/lean/human.lean",
-    "start": 122
+    "start": 118
    },
    "name": "Lawlean.Sym.L001709.A3.N1",
    "norm_id": "A3.N1",
    "pure": {
-    "end": 113,
+    "end": 109,
     "file": "laws/L001709/lean/pure.lean",
-    "start": 107
+    "start": 103
    }
   },
   {
@@ -75,16 +75,16 @@
     "arity_variant": 1
    },
    "human": {
-    "end": 148,
+    "end": 144,
     "file": "laws/L001709/lean/human.lean",
-    "start": 136
+    "start": 132
    },
    "name": "Lawlean.Sym.L001709.A4.N1",
    "norm_id": "A4.N1",
    "pure": {
-    "end": 121,
+    "end": 117,
     "file": "laws/L001709/lean/pure.lean",
-    "start": 115
+    "start": 111
    }
   },
   {
@@ -93,16 +93,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 160,
+    "end": 156,
     "file": "laws/L001709/lean/human.lean",
-    "start": 150
+    "start": 146
    },
    "name": "Lawlean.Sym.L001709.A5.N1",
    "norm_id": "A5.N1",
    "pure": {
-    "end": 128,
+    "end": 124,
     "file": "laws/L001709/lean/pure.lean",
-    "start": 123
+    "start": 119
    }
   },
   {
@@ -111,18 +111,242 @@
     "shadow": 1
    },
    "human": {
-    "end": 171,
+    "end": 167,
     "file": "laws/L001709/lean/human.lean",
-    "start": 162
+    "start": 158
    },
    "name": "Lawlean.Sym.L001709.A5.N2",
    "norm_id": "A5.N2",
    "pure": {
-    "end": 135,
+    "end": 131,
     "file": "laws/L001709/lean/pure.lean",
-    "start": 130
+    "start": 126
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "가정법원": {
+   "decl": "28 28",
+   "uses": [
+    "A2.N1 act 94 104"
+   ]
+  },
+  "각급법원": {
+   "decl": "50 50",
+   "uses": [
+    "A4.N1 subject 114 138"
+   ]
+  },
+  "각급법원설치관할정함": {
+   "decl": "16 16",
+   "uses": [
+    "A1.N1 act 87 92"
+   ]
+  },
+  "고등법원": {
+   "decl": "22 22",
+   "uses": [
+    "A2.N1 act 94 104"
+   ]
+  },
+  "관할": {
+   "decl": "66 66",
+   "uses": []
+  },
+  "관할구역": {
+   "decl": "46 46",
+   "uses": [
+    "A4.N1 subject 114 138"
+   ]
+  },
+  "관할구역변경": {
+   "decl": "72 72",
+   "uses": [
+    "A5.N1 act 124 156",
+    "A5.N2 act 131 167"
+   ]
+  },
+  "관할구역조정필요": {
+   "uses": [
+    "A5.N2 cond 130 165"
+   ]
+  },
+  "내용": {
+   "uses": [
+    "A4.N1 act 116 142",
+    "A5.N1 act 124 156",
+    "A5.N2 act 131 167"
+   ]
+  },
+  "대법원": {
+   "decl": "62 62",
+   "uses": [
+    "A5.N1 subject 122 152",
+    "A5.N2 subject 129 163"
+   ]
+  },
+  "대법원규칙": {
+   "decl": "64 64",
+   "uses": []
+  },
+  "대법원규칙정함": {
+   "decl": "78 78",
+   "uses": [
+    "A3.N1 exempt 109 130"
+   ]
+  },
+  "대상": {
+   "uses": [
+    "A2.N1 act 94 104",
+    "A2.N2 act 101 116"
+   ]
+  },
+  "법관할정하여짐": {
+   "decl": "74 74",
+   "uses": [
+    "A5.N1 cond 123 154",
+    "A5.N2 cond 130 165"
+   ]
+  },
+  "법원": {
+   "decl": "18 18",
+   "uses": [
+    "A1.N1 act 87 92",
+    "A3.N1 subject 106 124",
+    "A4.N1 subject 114 138"
+   ]
+  },
+  "법조직법제3조3항": {
+   "decl": "14 14",
+   "uses": [
+    "A1.N1 cond 86 90"
+   ]
+  },
+  "별표관할구역": {
+   "decl": "56 56",
+   "uses": []
+  },
+  "사건": {
+   "decl": "68 68",
+   "uses": []
+  },
+  "설치": {
+   "decl": "20 20",
+   "uses": []
+  },
+  "설치/1": {
+   "decl": "10 10",
+   "uses": [
+    "A2.N1 act 94 104",
+    "A2.N2 act 101 116"
+   ]
+  },
+  "시군법원": {
+   "decl": "38 38",
+   "uses": [
+    "A2.N2 act 101 116"
+   ]
+  },
+  "시군법원설치": {
+   "decl": "54 54",
+   "uses": [
+    "A4.N1 exempt 117 144"
+   ]
+  },
+  "이": {
+   "decl": "11 11",
+   "uses": [
+    "A1.N1 subject 85 88"
+   ]
+  },
+  "인구사건변동": {
+   "decl": "76 76",
+   "uses": []
+  },
+  "정부": {
+   "decl": "60 60",
+   "uses": []
+  },
+  "정함": {
+   "decl": "48 48",
+   "uses": []
+  },
+  "정함/1": {
+   "decl": "12 12",
+   "uses": [
+    "A4.N1 act 116 142"
+   ]
+  },
+  "지방법원": {
+   "decl": "26 26",
+   "uses": [
+    "A2.N1 act 94 104"
+   ]
+  },
+  "지방법원또는지원": {
+   "decl": "52 52",
+   "uses": [
+    "A4.N1 exempt 117 144"
+   ]
+  },
+  "지원": {
+   "decl": "36 36",
+   "uses": [
+    "A2.N1 act 94 104",
+    "A3.N1 cond 107 126"
+   ]
+  },
+  "지원합의부설치대상": {
+   "decl": "44 44",
+   "uses": []
+  },
+  "특허법원": {
+   "decl": "24 24",
+   "uses": [
+    "A2.N1 act 94 104"
+   ]
+  },
+  "합의부": {
+   "decl": "40 40",
+   "uses": []
+  },
+  "합의부설치": {
+   "decl": "42 42",
+   "uses": [
+    "A3.N1 act 108 128"
+   ]
+  },
+  "해사국제상사법원": {
+   "decl": "34 34",
+   "uses": [
+    "A2.N1 act 94 104"
+   ]
+  },
+  "행위자": {
+   "uses": [
+    "A4.N1 act 116 142",
+    "A5.N1 act 124 156",
+    "A5.N2 act 131 167"
+   ]
+  },
+  "행정구역변경": {
+   "decl": "70 70",
+   "uses": [
+    "A5.N1 cond 123 154"
+   ]
+  },
+  "행정법원": {
+   "decl": "30 30",
+   "uses": [
+    "A2.N1 act 94 104"
+   ]
+  },
+  "회생법원": {
+   "decl": "32 32",
+   "uses": [
+    "A2.N1 act 94 104"
+   ]
+  }
+ }
 }

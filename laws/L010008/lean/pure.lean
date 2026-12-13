@@ -15,7 +15,6 @@ opaque Gyeongyeongbimilgwanryeon : World → Entity → Prop
 opaque Gongdongsuhaeng1 : World → Entity → Prop
 opaque Gongsi1 : World → Entity → Prop
 opaque Gwanyeo : World → Entity → Entity → Prop
-opaque Gihan7ilinae : World → Entity → Entity → Prop
 opaque Daeumgakhogyeolgyeok : World → Entity → Prop
 opaque Ttareum1 : World → Entity → Prop
 opaque Maeche : World → Entity → Prop
@@ -1134,7 +1133,7 @@ def A16.N3 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e, c, a) => (Jibangjachidanchejang w x)
     cond := fun w (x, e, c, a) => ((Seunginnal w a e) ∧ (∃ d : Entity, ((Seungindoensaeopgyehoek w a d) ∧ (Yesanseo w d) ∧ (Saeopgyehoekseo w d))))
-    act := fun w (x, e, c, a) => (∃ d : Entity, (∃ e2 : Entity, ((Jechul1 w e2) ∧ Sym.Actor w e2 x ∧ (∃ auto10 : Entity, ((Bogeonbokjibujanggwan w auto10) ∧ Sym.Recipient w e2 auto10)) ∧ Sym.Object w e2 d ∧ (Gihan7ilinae w a e2)))) }
+    act := fun w (x, e, c, a) => (∃ d : Entity, (∃ e2 : Entity, ((Jechul1 w e2) ∧ Sym.Actor w e2 x ∧ (∃ auto10 : Entity, ((Bogeonbokjibujanggwan w auto10) ∧ Sym.Recipient w e2 auto10)) ∧ Sym.Object w e2 d ∧ (Quantity.span .le ({ days := 7 }) w a e2)))) }
 
 def A17.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L010008.A17.P1"
@@ -1564,14 +1563,16 @@ def A29.P1.I1 : SanctionB :=
     subject := fun w x => (Yusamyeongchingsayong w x)
     trigger := fun w x => (Sym.NormB.violatedBy A5.N1 w (x))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 def A29.P1.I2 : SanctionB :=
   { src := "L010008.A29.P1.I2", sort := "과태료", imposer := "지방자치단체의 장", mandatory := true
     subject := fun w x => (∃ k : Entity, (Geomsageobubanghaegipi w x k))
     trigger := fun w x => (∃ k : Entity, (Sym.NormB.violatedBy A23.N2 w (x, k)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 def A28 : Deeming :=
   { src := "L010008.A28"

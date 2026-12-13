@@ -102,6 +102,9 @@ opaque «확인점검/1» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
 opaque «훼손/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□해제» : Quantity.Value → World → Entity → Prop
+opaque «징역실형면제후□미경과» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «구역» : World → Entity → Prop
@@ -502,10 +505,6 @@ opaque «고시» : World → Entity → Entity → Prop
 
 opaque «지정사실» : World → Entity → Prop
 
-opaque «제1항지정» : World → Entity → Prop
-
-opaque «제3항해제» : World → Entity → Prop
-
 opaque «산림정화구역지정절차» : World → Entity → Prop
 def «산림정화구역지정절차».delegated : Delegated Unit :=
   { src := "L011019", instrument := "농림축산식품부령", what := "산림정화구역의 지정 절차 및 관리, 그 밖에 필요한 사항" }
@@ -705,8 +704,6 @@ opaque «면제» : World → Entity → Prop
 opaque «징역» : World → Entity → Prop
 
 opaque «집행» : World → Entity → Prop
-
-opaque «징역실형면제후2년미경과» : World → Entity → Prop
 
 opaque «위반판결» : World → Entity → Entity → Prop
 
@@ -1236,7 +1233,7 @@ def «산림건강활력도» : World → Entity → Prop :=
 
 --| 산림보호법 · L011019.A21_5 · 정의 «결격자»
 def «결격자» : World → Entity → Prop :=
-  fun w x => ((«미성년자» w x) ∨ («피성년후견인» w x) ∨ («피한정후견인» w x) ∨ («징역실형면제후2년미경과» w x))
+  fun w x => ((«미성년자» w x) ∨ («피성년후견인» w x) ∨ («피한정후견인» w x) ∨ («징역실형면제후□미경과» (.period { years := 2 }) w x))
 
 --| 산림보호법 · L011019.A48 · 정의 «포상대상»
 def «포상대상» : World → Entity → Prop :=
@@ -1876,7 +1873,7 @@ def A14.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산림청장 (x 는 산림청장), 특별시장등 (x 는 특별자치시장ㆍ특별자치도지사ㆍ시장ㆍ군수ㆍ구청장 중 하나), 지방산림청장 (x 는 지방산림청장)
     subject := fun w (x, k, e0) => ((«산림청장» w x) ∨ («특별시장등» w x) ∨ («지방산림청장» w x))
     --| 조건: 지정 (사건 e 로 개체 y 를 산림보호구역으로 지정함), 산림정화구역 (x 는 산림정화구역), 제3항해제 (x 는 제14조제3항에 따라 지정이 해제된 사건)
-    cond := fun w (x, k, e0) => (((«지정/1» w e0) ∧ Sym.«행위자» w e0 x ∧ («산림정화구역» w k) ∧ Sym.«대상» w e0 k) ∨ («제3항해제» w e0))
+    cond := fun w (x, k, e0) => (((«지정/1» w e0) ∧ Sym.«행위자» w e0 x ∧ («산림정화구역» w k) ∧ Sym.«대상» w e0 k) ∨ («□해제» (.ref "L011019.A14.P3") w e0))
     --| 행위: 고시 (사건 e 에서 x 가 y 의 사실을 고시한다), 지정사실 (x 는 산림정화구역 지정 또는 지정 해제의 사실)
     act := fun w (x, k, e0) => (∃ e c : Entity, ((«고시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («지정사실» w c))) }
 

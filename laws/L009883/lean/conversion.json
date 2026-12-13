@@ -1,16 +1,36 @@
 {
  "entries": [
   {
-   "ident": "T100bunui150chogwa",
-   "term": "<<100분의150초과>>"
+   "ident": "QGigan",
+   "term": "<<□기간>>"
   },
   {
-   "ident": "T14ilinae",
-   "term": "<<14일이내>>"
+   "ident": "QButeoQKkaji",
+   "term": "<<□부터□까지>>"
   },
   {
-   "ident": "T55seihutoejik",
-   "term": "<<55세이후퇴직>>"
+   "ident": "QButeoQKkajimitQ",
+   "term": "<<□부터□까지및□>>"
+  },
+  {
+   "ident": "QSeoljeongja",
+   "term": "<<□설정자>>"
+  },
+  {
+   "ident": "QYogeon",
+   "term": "<<□요건>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QIhutoejik",
+   "term": "<<□이후퇴직>>"
+  },
+  {
+   "ident": "QJunyong",
+   "term": "<<□준용>>"
   },
   {
    "ident": "Gagunaegoyonghwaldong",
@@ -109,12 +129,12 @@
    "term": "<<결정>>"
   },
   {
-   "ident": "Gyesokgeunro1nyeondang30ilbun",
-   "term": "<<계속근로1년당30일분>>"
+   "ident": "GyesokgeunroQ",
+   "term": "<<계속근로□>>"
   },
   {
-   "ident": "Gyesokgeunro1nyeonmiman",
-   "term": "<<계속근로1년미만>>"
+   "ident": "GyesokgeunroQDangQBun",
+   "term": "<<계속근로□당□분>>"
   },
   {
    "ident": "Gyesokgeunrogigan",
@@ -641,10 +661,6 @@
    "term": "<<마련/1>>"
   },
   {
-   "ident": "Maenyeon1hoeisang",
-   "term": "<<매년1회이상>>"
-  },
-  {
    "ident": "Maemae",
    "term": "<<매매>>"
   },
@@ -833,8 +849,8 @@
    "term": "<<부담금납입/4>>"
   },
   {
-   "ident": "Budamgeumsujun12bunui1isang",
-   "term": "<<부담금수준12분의1이상>>"
+   "ident": "BudamgeumsujunQ",
+   "term": "<<부담금수준□>>"
   },
   {
    "ident": "Buryeong",
@@ -869,8 +885,8 @@
    "term": "<<사업연도말>>"
   },
   {
-   "ident": "Saeopyeondojongryohu6gaewolinae",
-   "term": "<<사업연도종료후6개월이내>>"
+   "ident": "SaeopyeondojongryohuQ",
+   "term": "<<사업연도종료후□>>"
   },
   {
    "ident": "Saeopjadeungrok",
@@ -981,8 +997,8 @@
    "term": "<<상대방>>"
   },
   {
-   "ident": "Sangsi300myeongisanggeunrojasayong",
-   "term": "<<상시300명이상근로자사용>>"
+   "ident": "SangsiQGeunrojasayong",
+   "term": "<<상시□근로자사용>>"
   },
   {
    "ident": "Sangin",
@@ -1031,6 +1047,10 @@
   {
    "ident": "Seoljeongihu",
    "term": "<<설정이후>>"
+  },
+  {
+   "ident": "SeongriphuQ",
+   "term": "<<성립후□>>"
   },
   {
    "ident": "Seongsilgwanri",
@@ -1169,12 +1189,8 @@
    "term": "<<업무수행요청>>"
   },
   {
-   "ident": "Yeon1hoeisang",
-   "term": "<<연1회이상>>"
-  },
-  {
-   "ident": "Yeonganimgeum12bunui1",
-   "term": "<<연간임금12분의1>>"
+   "ident": "YeonganimgeumQ",
+   "term": "<<연간임금□>>"
   },
   {
    "ident": "Yeonganimgeumchongaek",
@@ -1689,42 +1705,6 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je19jo1hangseoljeong",
-   "term": "<<제19조1항설정>>"
-  },
-  {
-   "ident": "Je19joje1hangsahang",
-   "term": "<<제19조제1항사항>>"
-  },
-  {
-   "ident": "Je1hangyogeon",
-   "term": "<<제1항요건>>"
-  },
-  {
-   "ident": "Je23joui5je1hangje3hobuteoje5hokkajimitje23joui15je1hang",
-   "term": "<<제23조의5제1항제3호부터제5호까지및제23조의15제1항>>"
-  },
-  {
-   "ident": "Je23joui5je1hangje3hobuteoje6hokkaji",
-   "term": "<<제23조의5제1항제3호부터제6호까지>>"
-  },
-  {
-   "ident": "Je24joje2hangje2ho",
-   "term": "<<제24조제2항제2호>>"
-  },
-  {
-   "ident": "Je24joje3hangjunyong",
-   "term": "<<제24조제3항준용>>"
-  },
-  {
-   "ident": "Je2hangseoljeongja",
-   "term": "<<제2항설정자>>"
-  },
-  {
-   "ident": "Je31jo7hangwiban",
-   "term": "<<제31조7항위반>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -1825,12 +1805,8 @@
    "term": "<<준용규정>>"
   },
   {
-   "ident": "Junyongdaesangje22jo",
-   "term": "<<준용대상제22조>>"
-  },
-  {
-   "ident": "Junyongdaesangje24joje5hang",
-   "term": "<<준용대상제24조제5항>>"
+   "ident": "JunyongdaesangQ",
+   "term": "<<준용대상□>>"
   },
   {
    "ident": "Jungganjeongsan",
@@ -2009,10 +1985,6 @@
    "term": "<<처리하게함>>"
   },
   {
-   "ident": "Cheobeolbeolgeum500manwon",
-   "term": "<<처벌벌금500만원>>"
-  },
-  {
    "ident": "Cheobunharyeoham",
    "term": "<<처분하려함>>"
   },
@@ -2029,8 +2001,8 @@
    "term": "<<최소적립금>>"
   },
   {
-   "ident": "Choejong3nyeon",
-   "term": "<<최종3년>>"
+   "ident": "ChoejongQ",
+   "term": "<<최종□>>"
   },
   {
    "ident": "Chugabudamgeumnapip",

@@ -1,0 +1,87 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_denotes": 1,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "규모300세대이상",
+   "owner": "A2.N2",
+   "src": "L000894.A2.I2",
+   "status": "typed",
+   "stem": "규모□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 300,
+      "t": "count",
+      "unit": "세대"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "300세대이상",
+   "owner": "A3.N1",
+   "src": "L000894.A3.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 300,
+      "t": "count",
+      "unit": "세대"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "개발사업면적의100분의1을뺀면적",
+   "owner": "A4_2.N3",
+   "src": "L000894.A4_2.P3",
+   "status": "typed",
+   "stem": "개발사업면적의□을뺀면적",
+   "values": [
+    {
+     "den": 100,
+     "num": 1,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "가산금비율1천분의1",
+   "owner": "A5_3.N3",
+   "src": "L000894.A5_3.P2",
+   "status": "typed",
+   "stem": "가산금비율□",
+   "values": [
+    {
+     "den": 1000,
+     "num": 1,
+     "t": "ratio"
+    }
+   ]
+  }
+ ]
+}

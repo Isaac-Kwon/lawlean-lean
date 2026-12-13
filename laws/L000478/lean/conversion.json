@@ -1,28 +1,32 @@
 {
  "entries": [
   {
-   "ident": "T10ilinae",
-   "term": "<<10일이내>>"
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
   },
   {
-   "ident": "T1nyeonisanghwaldonganham",
-   "term": "<<1년이상활동안함>>"
+   "ident": "QSichaeksihaeng",
+   "term": "<<□시책시행>>"
   },
   {
-   "ident": "T2gaewolinae",
-   "term": "<<2개월이내>>"
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
   },
   {
-   "ident": "T2myeongisang",
-   "term": "<<2명이상>>"
+   "ident": "QJeolcha",
+   "term": "<<□절차>>"
   },
   {
-   "ident": "T30il",
-   "term": "<<30일>>"
+   "ident": "QJunyong",
+   "term": "<<□준용>>"
   },
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
+   "ident": "QHwanjijijeong",
+   "term": "<<□환지지정>>"
+  },
+  {
+   "ident": "QHwaldonganham",
+   "term": "<<□활동안함>>"
   },
   {
    "ident": "Gamumuryeo",
@@ -1097,10 +1101,6 @@
    "term": "<<농지매입>>"
   },
   {
-   "ident": "Nongjibeopje8jojeokyong",
-   "term": "<<농지법제8조적용>>"
-  },
-  {
    "ident": "Nongjisoyuja",
    "term": "<<농지소유자>>"
   },
@@ -1289,8 +1289,8 @@
    "term": "<<동의>>"
   },
   {
-   "ident": "Dongui3bunui2",
-   "term": "<<동의3분의2>>"
+   "ident": "DonguiQ",
+   "term": "<<동의□>>"
   },
   {
    "ident": "Donguibateum",
@@ -1317,12 +1317,8 @@
    "term": "<<동의자>>"
   },
   {
-   "ident": "Donguichongsu3bunui2",
-   "term": "<<동의총수3분의2>>"
-  },
-  {
-   "ident": "Donguichongsu3bunui21",
-   "term": "<<동의총수3분의2/1>>"
+   "ident": "DonguichongsuQ",
+   "term": "<<동의총수□>>"
   },
   {
    "ident": "Donguihada",
@@ -1707,10 +1703,6 @@
   {
    "ident": "Budongsan",
    "term": "<<부동산>>"
-  },
-  {
-   "ident": "Budongsandeunggibeop99jojunyong",
-   "term": "<<부동산등기법99조준용>>"
   },
   {
    "ident": "Buryeong",
@@ -2585,12 +2577,8 @@
    "term": "<<신고간주>>"
   },
   {
-   "ident": "Singogihan1gaewol",
-   "term": "<<신고기한1개월>>"
-  },
-  {
-   "ident": "Singogihan1gaewol1",
-   "term": "<<신고기한1개월/1>>"
+   "ident": "SingogihanQ",
+   "term": "<<신고기한□>>"
   },
   {
    "ident": "Singosurittoneungyehoekseungin",
@@ -3529,36 +3517,8 @@
    "term": "<<제101절차준수>>"
   },
   {
-   "ident": "Je101jojeolcha",
-   "term": "<<제101조절차>>"
-  },
-  {
-   "ident": "Je101jojeolcha1",
-   "term": "<<제101조절차/1>>"
-  },
-  {
-   "ident": "Je25johwanjibeomwichogwa",
-   "term": "<<제25조환지범위초과>>"
-  },
-  {
-   "ident": "Je34johwanjijijeong",
-   "term": "<<제34조환지지정>>"
-  },
-  {
    "ident": "Je3jangje3jeoljunyong",
    "term": "<<제3장제3절준용>>"
-  },
-  {
-   "ident": "Je50joje2hanggyeongu",
-   "term": "<<제50조제2항경우>>"
-  },
-  {
-   "ident": "Je72josichaeksihaeng",
-   "term": "<<제72조시책시행>>"
-  },
-  {
-   "ident": "Je9jojunyong",
-   "term": "<<제9조준용>>"
   },
   {
    "ident": "Jegeobyeongyeonggeobu",
@@ -4835,10 +4795,6 @@
   {
    "ident": "Hwanjisa",
    "term": "<<환지사>>"
-  },
-  {
-   "ident": "Hwanjisa3myeongisang",
-   "term": "<<환지사3명이상>>"
   },
   {
    "ident": "Hwanjisamidalmibochung",

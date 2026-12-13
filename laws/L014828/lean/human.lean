@@ -8,7 +8,6 @@ namespace Lawlean.Sym.L014828
 open Lawlean Lawlean.Sym
 
 opaque «개시동시» : World → Entity → Entity → Prop
-opaque «개시전7일» : World → Entity → Entity → Prop
 opaque «구두통지» : World → Entity → Prop
 opaque «기술개발인의날지정/1» : World → Entity → Prop
 opaque «기업부설연구소등운영» : World → Entity → Entity → Prop
@@ -19,7 +18,6 @@ opaque «누구든지» : World → Entity → Prop
 opaque «따름/1» : World → Entity → Prop
 opaque «발급» : World → Entity → Prop
 opaque «변경» : World → Entity → Entity → Entity → Prop
-opaque «보완기간1개월이상» : World → Entity → Prop
 opaque «보증제도수립/1» : World → Entity → Prop
 opaque «사업/1» : World → Entity → Prop
 opaque «사유발생» : World → Entity → Prop
@@ -48,6 +46,10 @@ opaque «통계작성관리/1» : World → Entity → Prop
 opaque «통지» : World → Entity → Prop
 opaque «포상실시/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «개시전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «보완기간□» : Quantity.Value → World → Entity → Prop
+opaque «창업후□소기업» : Quantity.Value → World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -591,7 +593,7 @@ def A7.N5 : NormB (Entity × Entity) :=
     --| 조건: 미충족 (x 기관이 개체 i 에 대해 인정기준을 충족하지 못하게 된 상태)
     cond := fun w (x, i) => («미충족» w x i)
     --| 행위: 보완명령 (e 는 1개월 이상의 기간을 정하여 보완하도록 명하는 처분), 기업 (x 는 가목부터 바목까지의 기업 (약칭 기업))
-    act := fun w (x, i) => (∃ e : Entity, ((«보완명령» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«기업» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ Sym.«대상» w e i ∧ (∃ auto5 : Entity, ((«보완기간1개월이상» w auto5) ∧ Sym.«내용» w e auto5)))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«보완명령» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«기업» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ Sym.«대상» w e i ∧ (∃ auto5 : Entity, ((«보완기간□» (.bound .ge (.period { months := 1 })) w auto5) ∧ Sym.«내용» w e auto5)))) }
 
 --| 기업부설연구소등의 연구개발 지원에 관한 법률 · L014828.A7.P6 · 규범 N6 (prohibition)
 def A7.N6 : NormB (Entity × Entity × Entity) :=
@@ -612,11 +614,11 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기업부설연구소등 (x 는 기업부설연구소 또는 연구개발전담부서)
     subject := fun w (x, y, c) => («기업부설연구소등» w x)
     --| 조건: 근무연구자 (y 는 기업부설연구소등 x 에 근무하며 연구를 전담하는 자), 기업활동업무 (x 는 생산·판매·영업 등 기업활동과 관련된 업무), 창업후3년이내소기업 (창업일부터 3년이 경과하지 아니한 「중소기업기본법」 제2조제2항에 따른 소기업), 소기업대표자 (y 는 소기업 x 의 대표자)
-    cond := fun w (x, y, c) => ((«근무연구자» w y x) ∧ («기업활동업무» w c) ∧ ¬ (∃ z : Entity, ((OT.evaluative "창업일부터 3년이 경과하지 아니한 「중소기업기본법」 제2조제2항에 따른 소기업" "L014828.A9.I1" w z) ∧ («소기업대표자» w y z))))
+    cond := fun w (x, y, c) => ((«근무연구자» w y x) ∧ («기업활동업무» w c) ∧ ¬ (∃ z : Entity, ((«창업후□소기업» (.bound .le (.period { years := 3 })) w z) ∧ («소기업대표자» w y z))))
     --| 행위: 겸직 (y 가 업무 c 를 겸함)
     act := fun w (x, y, c) => ¬ («겸직» w y c)
     --| 면제: 창업후3년이내소기업 (창업일부터 3년이 경과하지 아니한 「중소기업기본법」 제2조제2항에 따른 소기업), 소기업대표자 (y 는 소기업 x 의 대표자)
-    exempt := fun w (x, y, c) => (∃ z : Entity, ((OT.evaluative "창업일부터 3년이 경과하지 아니한 「중소기업기본법」 제2조제2항에 따른 소기업" "L014828.A9.I1" w z) ∧ («소기업대표자» w y z))) }
+    exempt := fun w (x, y, c) => (∃ z : Entity, ((«창업후□소기업» (.bound .le (.period { years := 3 })) w z) ∧ («소기업대표자» w y z))) }
 
 --| 기업부설연구소등의 연구개발 지원에 관한 법률 · L014828.A9.I2 · 규범 N2 (obligation)
 --| 설치 금지 대상 건물 b 는 단독주택·공동주택·허가미필건물 중 하나
@@ -882,7 +884,7 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 조사개시 (e 는 현장조사를 개시하는 사건)
     cond := fun w (x, y, e0) => ((«조사개시/1» w e0) ∧ Sym.«행위자» w e0 x ∧ Sym.«상대방» w e0 y)
     --| 행위: 현장출입조사서 (x 는 현장출입조사서)
-    act := fun w (x, y, e0) => (∃ e c : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («현장출입조사서» w c) ∧ («개시전7일» w e e0))) }
+    act := fun w (x, y, e0) => (∃ e c : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («현장출입조사서» w c) ∧ («개시전□» (.period { days := 7 }) w e e0))) }
 
 --| 기업부설연구소등의 연구개발 지원에 관한 법률 · L014828.A21.P3 · 규범 N3 (permission)
 --| 제2항 예외: 제시 또는 구두통지 선택

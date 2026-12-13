@@ -21,7 +21,6 @@ opaque «관할법원/2» : World → Entity → Entity → Prop
 opaque «교육실시/1» : World → Entity → Prop
 opaque «기간종료» : World → Entity → Prop
 opaque «기간종료통지/1» : World → Entity → Prop
-opaque «기한15일이내» : World → Entity → Entity → Prop
 opaque «면담» : World → Entity → Prop
 opaque «명령취소변경/1» : World → Entity → Prop
 opaque «범한죄» : World → Entity → Entity → Prop
@@ -87,7 +86,6 @@ opaque «집행조사/1» : World → Entity → Prop
 opaque «집행지시/1» : World → Entity → Prop
 opaque «처분결정/3» : World → Entity → Entity → Entity → Prop
 opaque «청구가능/1» : World → Entity → Prop
-opaque «초과1년» : World → Entity → Prop
 opaque «출석/1» : World → Entity → Prop
 opaque «취지» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
@@ -101,7 +99,22 @@ opaque «필요한경우» : World → Entity → Prop
 opaque «항고가능자/1» : World → Entity → Prop
 opaque «항고자» : World → Entity → Prop
 opaque «행위/2» : World → Entity → Entity → Prop
-opaque «형사소송법33조1항사유/1» : World → Entity → Prop
+
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□기관» : Quantity.Value → World → Entity → Prop
+opaque «□범위» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□센터» : Quantity.Value → World → Entity → Prop
+opaque «□송치» : Quantity.Value → World → Entity → Prop
+opaque «□시설» : Quantity.Value → World → Entity → Prop
+opaque «□임시조치대상» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□항고가능자» : Quantity.Value → World → Entity → Prop
+opaque «아동□» : Quantity.Value → World → Entity → Prop
+opaque «요청받은날부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «초과□» : Quantity.Value → World → Entity → Prop
+opaque «통보받은날부터□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제4호부터제8호처분» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -122,12 +135,6 @@ opaque «진술증언자료제출» : World → Entity → Prop
 opaque «검거제보활동» : World → Entity → Prop
 
 opaque «아동학대범죄범» : World → Entity → Prop
-
-opaque «아동복지법제45조기관» : World → Entity → Prop
-
-opaque «아동복지법제48조센터» : World → Entity → Prop
-
-opaque «아동복지법제50조시설» : World → Entity → Prop
 
 opaque «근무» : World → Entity → Entity → Prop
 
@@ -187,8 +194,6 @@ opaque «고지» : World → Entity → Entity → Prop
 
 opaque «집행유예기간내» : World → Entity → Entity → Prop
 
-opaque «형확정후6개월이내» : World → Entity → Entity → Prop
-
 opaque «형기내» : World → Entity → Entity → Prop
 
 opaque «교정시설장» : World → Entity → Prop
@@ -198,8 +203,6 @@ opaque «석방가석방» : World → Entity → Prop
 opaque «미결구금산입» : World → Entity → Prop
 
 opaque «준용» : World → Entity → Entity → Prop
-
-opaque «200시간범위» : World → Entity → Prop
 
 opaque «형집행유예» : World → Entity → Prop
 
@@ -300,8 +303,6 @@ opaque «긴급임시조치사유» : World → Entity → Prop
 opaque «긴급임시조치내용» : World → Entity → Prop
 
 opaque «통지갈음조치» : World → Entity → Prop
-
-opaque «제19조임시조치대상» : World → Entity → Entity → Prop
 
 opaque «응급조치» : World → Entity → Entity → Prop
 
@@ -429,8 +430,6 @@ opaque «준용규정» : World → Entity → Prop
 
 opaque «장애의사소통어려움» : World → Entity → Prop
 
-opaque «아동13세미만» : World → Entity → Prop
-
 opaque «수사» : World → Entity → Prop
 
 opaque «교육활동» : World → Entity → Prop
@@ -446,8 +445,6 @@ opaque «교육감의견» : World → Entity → Entity → Prop
 opaque «사건기록편철» : World → Entity → Entity → Prop
 
 opaque «관할교육감» : World → Entity → Entity → Prop
-
-opaque «제24조후단의견» : World → Entity → Entity → Prop
 
 opaque «사건처리» : World → Entity → Entity → Prop
 
@@ -509,13 +506,9 @@ opaque «재산보존범위» : World → Entity → Entity → Prop
 
 opaque «임시후견수행자» : World → Entity → Prop
 
-opaque «민법949조준용» : World → Prop
-
 opaque «대법원규칙위임» : World → Prop
 def «대법원규칙위임».delegated : Delegated Unit :=
   { src := "", instrument := "대법원규칙", what := "임시 후견인의 선임·사임·변경 절차 등 필요 사항" }
-
-opaque «제1항경우» : World → Entity → Prop
 
 opaque «사법경찰관수사» : World → Entity → Entity → Prop
 
@@ -637,8 +630,6 @@ opaque «보호처분확정» : World → Entity → Prop
 
 opaque «같은범죄사실» : World → Entity → Entity → Prop
 
-opaque «제41조1호송치» : World → Entity → Prop
-
 opaque «주소» : World → Entity → Entity → Prop
 
 opaque «친권» : World → Entity → Prop
@@ -685,8 +676,6 @@ opaque «참고자료송부» : World → Entity → Entity → Prop
 
 opaque «교정교육» : World → Entity → Entity → Prop
 
-opaque «제4호부터제8호처분» : World → Entity → Prop
-
 opaque «성행교정교육주체» : World → Entity → Prop
 
 opaque «교정참고자료» : World → Entity → Prop
@@ -694,10 +683,6 @@ opaque «교정참고자료» : World → Entity → Prop
 opaque «보호처분기간» : World → Entity → Prop
 
 opaque «보호처분유형» : World → Entity → Entity → Prop
-
-opaque «1년이하» : World → Entity → Prop
-
-opaque «200시간이하» : World → Entity → Prop
 
 opaque «사회봉사수강시간» : World → Entity → Prop
 
@@ -744,8 +729,6 @@ opaque «집행조사명령» : World → Entity → Entity → Prop
 opaque «가정보호사건조사관» : World → Entity → Prop
 
 opaque «종전처분기간합산» : World → Entity → Entity → Prop
-
-opaque «제36조기간한도» : World → Entity → Prop
 
 opaque «사회봉사한도» : World → Entity → Prop
 
@@ -836,8 +819,6 @@ opaque «신청권자» : World → Entity → Entity → Prop
 opaque «피해아동보조인» : World → Entity → Entity → Prop
 
 opaque «아동학대행위자보조인» : World → Entity → Entity → Prop
-
-opaque «형사소송법33조1항사유» : World → Entity → Entity → Prop
 
 opaque «비용지급» : World → Entity → Entity → Prop
 
@@ -963,8 +944,6 @@ opaque «현저부당결정» : World → Entity → Prop
 
 opaque «청구기각» : World → Entity → Prop
 
-opaque «제2항항고가능자» : World → Entity → Prop
-
 opaque «아동보호전문기관장» : World → Entity → Prop
 
 opaque «시장군수구청장» : World → Entity → Prop
@@ -972,8 +951,6 @@ opaque «시장군수구청장» : World → Entity → Prop
 opaque «조사심리필요사항» : World → Entity → Prop
 def «조사심리필요사항».delegated : Delegated Unit :=
   { src := "L011997.A58", instrument := "대법원규칙", what := "피해아동보호명령사건의 조사ㆍ심리에 필요한 사항" }
-
-opaque «제59조아동학대행위자» : World → Entity → Prop
 
 opaque «임시조치이행불이행» : World → Entity → Entity → Prop
 
@@ -1006,16 +983,6 @@ opaque «상담원» : World → Entity → Prop
 opaque «보도금지위반» : World → Entity → Prop
 
 opaque «출판물보도» : World → Entity → Entity → Prop
-
-opaque «징역3년이하» : World → Entity → Prop
-
-opaque «자격정지5년이하» : World → Entity → Prop
-
-opaque «벌금3천만원이하» : World → Entity → Prop
-
-opaque «벌금500만원이하» : World → Entity → Prop
-
-opaque «형법317조적용» : World → Entity → Prop
 
 opaque «불이익조치» : World → Entity → Entity → Prop
 
@@ -1071,15 +1038,15 @@ def «아동학대범죄신고자등» : World → Entity → Prop :=
 
 --| 아동학대범죄의 처벌 등에 관한 특례법 · L011997.A2.I9 · 정의 «아동보호전문기관»
 def «아동보호전문기관» : World → Entity → Prop :=
-  fun w x => («아동복지법제45조기관» w x)
+  fun w x => («□기관» (.ref "L000190.A45") w x)
 
 --| 아동학대범죄의 처벌 등에 관한 특례법 · L011997.A2.I9_2 · 정의 «가정위탁지원센터»
 def «가정위탁지원센터» : World → Entity → Prop :=
-  fun w x => («아동복지법제48조센터» w x)
+  fun w x => («□센터» (.ref "L000190.A48") w x)
 
 --| 아동학대범죄의 처벌 등에 관한 특례법 · L011997.A2.I10 · 정의 «아동복지시설»
 def «아동복지시설» : World → Entity → Prop :=
-  fun w x => («아동복지법제50조시설» w x)
+  fun w x => («□시설» (.ref "L000190.A50") w x)
 
 --| 아동학대범죄의 처벌 등에 관한 특례법 · L011997.A2.I11 · 정의 «아동복지시설종사자»
 def «아동복지시설종사자» : World → Entity → Prop :=
@@ -1167,7 +1134,7 @@ def A8.N1 : NormB (Entity × Entity) :=
     --| 조건: 아동학대행위자 (아동학대범죄를 범한 사람 및 그 공범), 유죄판결 (x 는 유죄판결 (선고유예 제외))
     cond := fun w (x, y) => ((«아동학대행위자» w y) ∧ («유죄판결» w y))
     --| 행위: 선고 (법원 x 가 개체 y 를 선고함), 수강명령 (x 는 재범예방을 위한 수강명령), 병과 (사건 e 로 형 또는 처분 y 가 다른 처분 x 와 함께 부과됨), 200시간범위 (x 는 200시간의 범위 안의 기간), 재범예방필요 (재범예방에 필요한)
-    act := fun w (x, y) => (∃ e : Entity, ((«선고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ z : Entity, ((«수강명령» w z) ∧ («병과» w z y) ∧ («200시간범위» w z) ∧ (OT.evaluative "재범예방에 필요한" "L011997.A8.P1" w z))))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«선고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ z : Entity, ((«수강명령» w z) ∧ («병과» w z y) ∧ («□범위» (.period { hours := 200 }) w z) ∧ (OT.evaluative "재범예방에 필요한" "L011997.A8.P1" w z))))) }
 
 --| 아동학대범죄의 처벌 등에 관한 특례법 · L011997.A8.P2 · 규범 N2 (obligation)
 def A8.N2 : NormB (Entity × Entity) :=
@@ -1258,7 +1225,7 @@ def A9.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 검사 (x 는 검사)
     subject := fun w (x, y, c) => («검사» w x)
     --| 조건: 요청받은날부터30일 (요청받은 날부터 30일 내)
-    cond := fun w (x, y, c) => (Sym.timely "요청받은 날부터 30일 내" "L011997.A9.P2" w x c)
+    cond := fun w (x, y, c) => («요청받은날부터□» (.period { days := 30 }) w x c)
     --| 행위: 통보 (x 가 y 에게 서면으로 조사 결과를 통보한다), 처리결과 (x 는 제1항 청구에 대한 처리 결과), 시도지사 (x 는 시ㆍ도지사), 시군구청장 (x 는 시장ㆍ군수ㆍ구청장)
     act := fun w (x, y, c) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto5 : Entity, ((«처리결과» w auto5) ∧ Sym.«내용» w e auto5)) ∧ ((«시도지사» w y) ∨ («시군구청장» w y)))) }
 
@@ -1269,7 +1236,7 @@ def A9.N4 : NormB (Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사), 시군구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, c) => ((«시도지사» w x) ∨ («시군구청장» w x))
     --| 조건: 통보 (x 가 y 에게 서면으로 조사 결과를 통보한다), 이의 (x 는 처리 결과 c 에 대한 이의), 통보받은날부터30일 (통보받은 날부터 30일 내)
-    cond := fun w (x, c) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«상대방» w e x ∧ («이의» w c x) ∧ (Sym.timely "통보받은 날부터 30일 내" "L011997.A9.P3" w x c)))
+    cond := fun w (x, c) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«상대방» w e x ∧ («이의» w c x) ∧ («통보받은날부터□» (.period { days := 30 }) w x c)))
     --| 행위: 검사청구 (사건 e 는 검사 x 가 법원에 대상 y 를 청구하는 행위), 친권상실선고 (x 는 친권상실의 선고), 후견인변경심판 (x 는 후견인 변경 심판)
     act := fun w (x, c) => (∃ e : Entity, ((«검사청구/1» w e) ∧ Sym.«행위자» w e x ∧ ((∃ auto6 : Entity, ((«친권상실선고» w auto6) ∧ Sym.«대상» w e auto6)) ∨ (∃ auto7 : Entity, ((«후견인변경심판» w auto7) ∧ Sym.«대상» w e auto7))))) }
 
@@ -1374,7 +1341,7 @@ def A10_4.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 이해관계인 (x 는 신청을 할 이해관계가 있는 사람), 신청 (x 는 법원에 대한 신청), 고소가능자없음 (피해아동에게 고소할 법정대리인이나 친족이 없음)
     cond := fun w (x, y, i, a) => ((«이해관계인» w i) ∧ («신청» w a) ∧ («고소가능자없음» w y) ∧ Sym.«행위자» w a i)
     --| 행위: 고소자지정 (검사 x 가 사람 y 를 고소할 수 있는 자로 지정함), 10일이내 (사건 a 로부터 사건 e 까지 10일 이내)
-    act := fun w (x, y, i, a) => (∃ e : Entity, ((«고소자지정» w e y) ∧ Sym.«행위자» w e x ∧ (Sym.timely "10일 이내" "L011997.A10_4.P3" w a e))) }
+    act := fun w (x, y, i, a) => (∃ e : Entity, ((«고소자지정» w e y) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 10 }) w a e))) }
 
 --| 아동학대범죄의 처벌 등에 관한 특례법 · L011997.A13.P1 · 규범 N2 (power)
 --| 신청 주체(직권·피해아동등·법정대리인·변호사·시도지사·시장군수구청장·아동보호전문기관장)는 신청사유로 조건에 포함하는 것이 원문에 가깝다
@@ -1386,7 +1353,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 아동학대범죄 (보호자에 의한 아동학대로서 법 각 목의 죄), 재발우려 (x 는 아동학대범죄가 재발될 우려가 있다고 인정되는 상황), 긴급요함 (x 의 사안이 긴급을 요한다), 임시조치결정가능 (사건 i 에 대해 법원의 임시조치 결정을 받을 수 없다), 응급조치 (x 에 대해 사건 i 의 응급조치가 이루어졌다)
     cond := fun w (x, i, c) => ((«아동학대범죄» w i) ∧ (OT.evaluative "재발될 우려가 있다고 인정하는 경우" "L011997.A14.P1" w i) ∧ (OT.evaluative "긴급을 요하여" "L011997.A13.P1" w i) ∧ ¬ (Sym.evaluative2 "법원의 임시조치 결정을 받을 수 없을 때" "L011997.A13.P1" w x i) ∧ («응급조치» w x i))
     --| 행위: 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐)), 제19조임시조치대상 (조치 c 는 제19조제1항제1호부터 제3호까지의 어느 하나)
-    act := fun w (x, i, c) => (∃ e : Entity, ((«행위» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («제19조임시조치대상» w c i)))
+    act := fun w (x, i, c) => (∃ e : Entity, ((«행위» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («□임시조치대상» (.ref "L011997.A19") w c i)))
     --| 면제: 법정대리인 (x 는 y 의 법정대리인 (친권자·후견인 등 법률이 정한 대리인)), 아동학대행위자 (아동학대범죄를 범한 사람 및 그 공범)
     exempt := fun w (x, i, c) => (∃ y : Entity, ((«법정대리인» w y i) ∧ («아동학대행위자» w y)))
     --| 대체 이행: -
@@ -1558,7 +1525,7 @@ def A17.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k) => («법» w x)
     --| 조건: 아동학대범죄사건 (x 는 아동학대범죄사건), 참고인증인 (x 는 참고인이나 증인), 아동13세미만 (x 는 13세 미만의 아동), 장애의사소통어려움 (x 는 신체적 또는 정신적 장애로 의사소통이나 의사표현에 어려움이 있는 자)
-    cond := fun w (x, k) => ((«아동학대범죄사건» w k) ∧ ((«참고인증인» w x) ∧ ((«아동13세미만» w x) ∨ («장애의사소통어려움» w x))))
+    cond := fun w (x, k) => ((«아동학대범죄사건» w k) ∧ ((«참고인증인» w x) ∧ ((«아동□» (.bound .lt (.age 13)) w x) ∨ («장애의사소통어려움» w x))))
     --| 행위: 준용규정 (x 는 준용되는 성폭력범죄 특례법 및 아동ㆍ청소년 성보호법 조문)
     act := fun w (x, k) => («준용규정» w k) }
 
@@ -1757,7 +1724,7 @@ def A23.N2 : NormB (Entity × Entity) :=
     --| 주체: 판사 (x 는 판사이다)
     subject := fun w (x, i) => («판사» w x)
     --| 조건: 제1항경우 (x 는 제1항의 경우에 해당하는 상황(임시조치로 인해 후견 수행자가 없어 선임이 필요한 상황))
-    cond := fun w (x, i) => (∃ j : Entity, ((«제1항경우» w j) ∧ («상황» w j x)))
+    cond := fun w (x, i) => (∃ j : Entity, ((«□경우» (.ref "L011997.A23.P1") w j) ∧ («상황» w j x)))
     --| 행위: 최우선고려 (판사 x 가 피해아동등 i 의 이익을 최우선으로 고려함), 의견존중 (판사 x 가 피해아동등 i 의 의견을 존중함)
     act := fun w (x, i) => ((Sym.evaluative2 "피해아동등의 이익을 최우선으로 고려" "" w x i) ∧ (Sym.evaluative2 "그 의견을 존중" "" w x i)) }
 
@@ -1769,7 +1736,7 @@ def A23.N3 : NormB (Entity × Entity) :=
     --| 주체: 피해아동등보호자 (y 는 피해아동등 i 를 보호하고 있는 사람)
     subject := fun w (y, k) => (∃ i : Entity, («피해아동등보호자» w y i))
     --| 조건: 제1항경우 (x 는 제1항의 경우에 해당하는 상황(임시조치로 인해 후견 수행자가 없어 선임이 필요한 상황)), 임시조치사건 (k 는 제19조제1항제4호 임시조치가 있는 사건)
-    cond := fun w (y, k) => ((«제1항경우» w k) ∧ («임시조치사건» w k))
+    cond := fun w (y, k) => ((«□경우» (.ref "L011997.A23.P1") w k) ∧ («임시조치사건» w k))
     --| 행위: 의견제시 (y 가 사건 k 의 선임에 관하여 의견을 제시하는 행위)
     act := fun w (y, k) => («의견제시» w y k) }
 
@@ -2038,7 +2005,7 @@ def A33.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: -
     act := fun w (x, k, c) => ¬ (∃ e : Entity, ((«제기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c))
     --| 면제: 제41조1호송치 (사건 k 가 제41조제1호에 따라 송치됨)
-    exempt := fun w (x, k, c) => («제41조1호송치» w k) }
+    exempt := fun w (x, k, c) => («□송치» (.ref "L011997.A41.I1") w k) }
 
 --| 아동학대범죄의 처벌 등에 관한 특례법 · L011997.A35.P1 · 규범 N1 (prohibition)
 --| 직무 수행 관련 조건 및 '알게 된' 결속은 암묵적
@@ -2150,7 +2117,7 @@ def A37.N1 : NormB (Entity × Entity) :=
     --| 조건: 보호처분 (x 는 보호처분), 보호처분유형 (c 는 제36조제1항 각 호의 보호처분 유형 중 하나 (x=처분 기간 대상))
     cond := fun w (x, b) => ((«보호처분» w b) ∧ («보호처분유형» w b x))
     --| 행위: 1년이하 (x 는 1년 이하의 기간)
-    act := fun w (x, b) => («1년이하» w x) }
+    act := fun w (x, b) => (Quantity.denotes w x (.bound .le (.period { years := 1 }))) }
 
 --| 아동학대범죄의 처벌 등에 관한 특례법 · L011997.A37 · 규범 N2 (prohibition)
 --| 제36조제1항제4호 사회봉사ㆍ수강명령에 한정, 각각 200시간 초과 금지
@@ -2162,7 +2129,7 @@ def A37.N2 : NormB (Entity × Entity) :=
     --| 조건: 보호처분 (x 는 보호처분), 보호처분유형 (c 는 제36조제1항 각 호의 보호처분 유형 중 하나 (x=처분 기간 대상)), 사회봉사수강시간 (x 는 사회봉사ㆍ수강명령의 시간)
     cond := fun w (x, b) => ((«보호처분» w b) ∧ («보호처분유형» w b x) ∧ («사회봉사수강시간» w x))
     --| 행위: 200시간이하 (x 는 200시간 이하의 시간)
-    act := fun w (x, b) => ¬ («200시간이하» w x) }
+    act := fun w (x, b) => ¬ (Quantity.denotes w x (.bound .le (.period { hours := 200 }))) }
 
 --| 아동학대범죄의 처벌 등에 관한 특례법 · L011997.A38.P1 · 규범 N1 (power)
 --| 집행담당자는 가정보호사건조사관·법원공무원·사법경찰관리·보호관찰관·수탁기관 소속 직원 중에서 법원이 지정; 허용(may)이며 지정 여부는 재량
@@ -2445,7 +2412,7 @@ def A49.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, y, e) => («법원» w x)
     --| 조건: 아동학대행위자 (아동학대범죄를 범한 사람 및 그 공범), 형사소송법33조1항사유 (x 가 형사소송법 제33조제1항 각 호 중 하나에 해당하는 아동학대행위자 (참조 L001671.A33.P1))
-    cond := fun w (x, y, e) => ((«아동학대행위자» w y) ∧ («형사소송법33조1항사유/1» w y))
+    cond := fun w (x, y, e) => ((«아동학대행위자» w y) ∧ («□사유» (.ref "L001671.A33.P1") w y))
     --| 행위: 보조인선정 (법원 x 가 개체 y 를 보조인으로 선정한 사건), 직권 (x 는 법원의 직권 (당사자의 신청 없이))
     act := fun w (x, y, e) => (∃ e : Entity, ((«보조인선정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e y ∧ («직권» w e))) }
 
@@ -2547,7 +2514,7 @@ def A51.N1 : NormB (Entity × Entity) :=
     --| 조건: 피해아동보호명령 (x 는 제47조에 따른 피해아동보호명령), 명령기간 (y 는 명령 x 의 기간)
     cond := fun w (m, d) => ((«피해아동보호명령» w m) ∧ («명령기간» w d m))
     --| 행위: 명령기간 (y 는 명령 x 의 기간)
-    act := fun w (m, d) => ¬ ((«명령기간» w d m) ∧ («초과1년» w d))
+    act := fun w (m, d) => ¬ ((«명령기간» w d m) ∧ («초과□» (.period { years := 1 }) w d))
     --| 면제: 연장결정 (e 는 명령 x 의 기간을 연장하는 결정 사건), 보호필요 (x 가 기간 y 의 연장을 필요하다고 인정하는 상태)
     exempt := fun w (m, d) => (∃ e c : Entity, ((«연장결정» w e m) ∧ (Sym.evaluative2 "피해아동의 보호를 위하여 그 기간의 연장이 필요하다고 인정하는" "L011997.A51.P1" w c d))) }
 
@@ -2571,7 +2538,7 @@ def A51.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 연장요청 (e 는 연장 청구를 요청하는 사건)
     cond := fun w (x, e, m, r) => (∃ e0 : Entity, ((«연장요청» w e0 m) ∧ («요청받음» w e0 x)))
     --| 행위: 처리결과통보 (e 는 요청받은 연장 청구의 처리 결과를 통보하는 사건)
-    act := fun w (x, e, m, r) => (∃ e0 : Entity, (∃ e c : Entity, ((«처리결과통보» w e m) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e r ∧ Sym.«내용» w e c ∧ («기한15일이내» w e0 e)))) }
+    act := fun w (x, e, m, r) => (∃ e0 : Entity, (∃ e c : Entity, ((«처리결과통보» w e m) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e r ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 15 }) w e0 e)))) }
 
 --| 아동학대범죄의 처벌 등에 관한 특례법 · L011997.A51.P3 · 규범 N4 (prohibition)
 def A51.N4 : NormB (Entity × Entity) :=
@@ -2720,7 +2687,7 @@ def A57.N2 : NormB (Entity × Entity) :=
   { src := "L011997.A57.P2"
     kind := .permission
     --| 주체: 제2항항고가능자 (x 는 피해아동, 그 법정대리인, 검사, 변호사, 시ㆍ도지사 또는 시장ㆍ군수ㆍ구청장)
-    subject := fun w (x, k) => («제2항항고가능자» w x)
+    subject := fun w (x, k) => («□항고가능자» (.ref "L011997.A57.P2") w x)
     --| 조건: 청구기각 (x 는 판사가 피해아동보호명령의 청구를 기각한 결정)
     cond := fun w (x, k) => («청구기각» w k)
     --| 행위: 항고 (x 는 항고)
@@ -2795,7 +2762,8 @@ def A5 : SanctionB :=
     --| 부과 요건: 아동학대범죄 (보호자에 의한 아동학대로서 법 각 목의 죄), 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐)), 아동 (x 는 아동이다), 생명위험발생 (c 는 아동 i 의 생명에 대한 위험을 발생하게 함), 불구난치 (c 는 아동 i 를 불구 또는 난치의 질병에 이르게 함)
     trigger := fun w x => (∃ c i : Entity, ((«아동학대범죄» w c) ∧ («행위/2» w x c) ∧ («아동» w i) ∧ ((«생명위험발생» w c i) ∨ («불구난치» w c i))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 아동학대범죄의 처벌 등에 관한 특례법 · L011997 · 징역 (재량, 법원)
 def A59.P1 : SanctionB :=
@@ -2845,7 +2813,8 @@ def A60.N1 : SanctionB :=
     --| 부과 요건: 폭행이나협박 (사건 e 로 행위자 x 가 상대 y 에게 폭행 또는 협박을 함), 합의강요 (사건 e 로 x 가 y 에게 합의를 강요함), 피해자보호자 (x 는 피해아동 또는 보호자)
     trigger := fun w x => (∃ e y : Entity, ((«폭행이나협박/3» w e x y) ∧ («합의강요» w e x) ∧ («피해자보호자» w y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 아동학대범죄의 처벌 등에 관한 특례법 · L011997 · 형벌 (필수, 법원)
 def A62.P1 : SanctionB :=

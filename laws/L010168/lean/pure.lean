@@ -40,7 +40,6 @@ opaque Jakseong1 : World → Entity → Prop
 opaque Jeokrip1 : World → Entity → Prop
 opaque Jeokyong : World → Entity → Entity → Prop
 opaque Jeongham : World → Entity → Prop
-opaque Je1hang : World → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Joseong1 : World → Entity → Prop
 opaque Jonghappanmae1 : World → Entity → Prop
@@ -58,6 +57,8 @@ opaque Haengjeongcheong : World → Entity → Prop
 opaque Hyeopjo : World → Entity → Prop
 opaque Hoegyegubun1 : World → Entity → Prop
 opaque Hoegyemigubun1 : World → Entity → Prop
+
+opaque GibondanwiQ : Quantity.Value → World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -200,8 +201,6 @@ def Wiwonsusanghan.delegated : Delegated Unit :=
   { src := "L010168.A8.P2", instrument := "대통령령", what := "위원장과 부위원장을 포함한 위원 수 (15명 이내)" }
 
 opaque Boheomgigan : World → Entity → Entity → Prop
-
-opaque Gibondanwi1nyeon : World → Entity → Prop
 
 opaque Gaebyeolseoljeong : World → Entity → Entity → Prop
 def Gaebyeolseoljeong.delegated : Delegated Unit :=
@@ -747,7 +746,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     kind := .constitutive
     subject := fun w (x, c) => (Pungsuhaejijinjaehaeboheomsaeop w x)
     cond := fun w (x, c) => True
-    act := fun w (x, c) => ((Boheomgigan w x c) ∧ (Gibondanwi1nyeon w c))
+    act := fun w (x, c) => ((Boheomgigan w x c) ∧ (GibondanwiQ (.period { years := 1 }) w c))
     exempt := fun w (x, c) => (Gaebyeolseoljeong w x c) }
 
 def A10.N1 : NormB (Entity × Entity) :=
@@ -1049,7 +1048,7 @@ def A30.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L010168.A30.P2"
     kind := .obligation
     subject := fun w (x, i, e, a) => ((Yangdoin w x e) ∨ (Yangsuin w x e))
-    cond := fun w (x, i, e, a) => (∃ e : Entity, ((Yangdo1 w e) ∧ Sym.Object w e i ∧ (Boheomgaipmokjeokmul w i) ∧ (∃ b : Entity, ((Je1hang w b) ∧ (Jeokyong w b e)))))
+    cond := fun w (x, i, e, a) => (∃ e : Entity, ((Yangdo1 w e) ∧ Sym.Object w e i ∧ (Boheomgaipmokjeokmul w i) ∧ (∃ b : Entity, ((Quantity.denotes w b (.ref "L010168.A30.P1")) ∧ (Jeokyong w b e)))))
     act := fun w (x, i, e, a) => (∃ e2 c b : Entity, ((Alrim w e2) ∧ Sym.Actor w e2 x ∧ Sym.Recipient w e2 b ∧ (Boheomsaeopja w b) ∧ Sym.Content w e2 c ∧ (Sasil w c e) ∧ (Sym.timely "지체 없이" "L010168.A30.P2" w a e2))) }
 
 def A31.N1 : NormB (Entity × Entity) :=

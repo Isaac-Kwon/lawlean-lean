@@ -45,8 +45,6 @@ opaque «자료제출요청/1» : World → Entity → Prop
 opaque «작성방법» : World → Entity → Entity → Prop
 opaque «작업» : World → Entity → Prop
 opaque «접근차단시설/1» : World → Entity → Prop
-opaque «제26조제1항위반행위» : World → Entity → Entity → Prop
-opaque «제26조제2항위반행위» : World → Entity → Entity → Prop
 opaque «제거/1» : World → Entity → Prop
 opaque «제거대상지역주민» : World → Entity → Entity → Prop
 opaque «제거방법가목» : World → Entity → Prop
@@ -67,6 +65,10 @@ opaque «현장조사/1» : World → Entity → Prop
 opaque «홍보/1» : World → Entity → Prop
 opaque «확정» : World → Entity → Prop
 opaque «훼손/1» : World → Entity → Prop
+
+opaque «□위반행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -478,8 +480,6 @@ opaque «법률» : World → Entity → Prop
 
 opaque «손실입음» : World → Entity → Entity → Prop
 
-opaque «제22조행위» : World → Entity → Prop
-
 opaque «손실보상» : World → Entity → Entity → Prop
 
 opaque «손실보상기준» : World → Entity → Prop
@@ -527,8 +527,6 @@ opaque «벌금» : World → Entity → Prop
 opaque «대행자» : World → Entity → Prop
 
 opaque «대행자종업원» : World → Entity → Entity → Prop
-
-opaque «제26조위반행위» : World → Entity → Entity → Prop
 
 opaque «업무관련» : World → Entity → Entity → Prop
 
@@ -664,7 +662,7 @@ def A7.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, g) => True
     --| 행위: 수립 (e 는 사건 c 의 표준 수립), 기본계획 (x 는 지뢰대응활동에 관한 기본계획), 5년주기 (5년마다)
-    act := fun w (x, g) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e g ∧ («기본계획» w g) ∧ (OT.evaluative "5년마다" "L014622.A7.P1" w e))) }
+    act := fun w (x, g) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e g ∧ («기본계획» w g) ∧ («□주기» (.period { years := 5 }) w e))) }
 
 --| 지뢰의 제거 등 지뢰대응활동에 관한 법률 · L014622.A7.P2.I1 · 규범 N2 (obligation)
 def A7.N2 : NormB (Entity × Entity × Entity) :=
@@ -1394,7 +1392,7 @@ def A20.N1 : NormB (Entity × Entity) :=
     --| 조건: 지뢰등 (x 는 지뢰등)
     cond := fun w (x, i) => («지뢰등» w i)
     --| 행위: 실태조사실시 (사건 e 에서 x 가 실태조사를 실시한다), 5년주기 (5년마다)
-    act := fun w (x, i) => (∃ e : Entity, ((«실태조사실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "5년마다" "L014622.A7.P1" w e))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«실태조사실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («□주기» (.period { years := 5 }) w e))) }
 
 --| 지뢰의 제거 등 지뢰대응활동에 관한 법률 · L014622.A20.P1 · 규범 N2 (obligation)
 --| exempt 는 군사기밀 사항 공표 제외 단서
@@ -1516,7 +1514,7 @@ def A23.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관)
     subject := fun w (x, e, y) => («국방부장관» w x)
     --| 조건: 제22조행위 (e 는 제22조제1항 각 호의 행위 (타인 토지 출입, 재료적치 등)), 손실입음 (x 는 사건 e 로 인하여 손실을 입은 자이다 (행위 e 는 제22조제1항 각 호의 행위))
-    cond := fun w (x, e, y) => ((«제22조행위» w e) ∧ («손실입음» w y e))
+    cond := fun w (x, e, y) => ((«□행위» (.ref "L014622.A22") w e) ∧ («손실입음» w y e))
     --| 행위: 손실보상 (사건 e 로 생긴 손실 y 를 국가가 보상하는 행위)
     act := fun w (x, e, y) => (∃ s : Entity, ((«손실보상» w s y) ∧ Sym.«행위자» w s x)) }
 
@@ -1552,7 +1550,7 @@ def A27.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 대행자 (x 는 제10조제2항에 따라 국방부장관의 지뢰등 제거 업무를 대행하는 법인 또는 단체), 대행자종업원 (x 는 대행자 y 의 대표자·대리인·사용인 또는 그 밖의 종업원), 대리인 (x 는 y (본인) 의 대리인)
     subject := fun w (x, y, e) => ((«대행자» w y) ∧ ((«대행자종업원» w x y) ∨ («대리인» w x y)))
     --| 조건: 업무관련 (행위 e 가 법인·단체 y 의 업무에 관한 것), 제26조위반행위 (사건 e 는 행위자 x 가 한 제26조 위반행위 (제26조제1항 또는 제2항))
-    cond := fun w (x, y, e) => ((«업무관련» w e y) ∧ («제26조위반행위» w e x))
+    cond := fun w (x, y, e) => ((«업무관련» w e y) ∧ («□위반행위» (.ref "L014622.A26") w e x))
     --| 행위: 양벌벌금 (사건 e 로 법인·단체 y 에 벌금형이 과해짐)
     act := fun w (x, y, e) => («양벌벌금» w e y)
     --| 면제: 상당주의감독 (상당한 주의와 감독을 게을리하지 아니한 경우)
@@ -1566,7 +1564,8 @@ def A26.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A13.N1 w (x, i, k, a)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 지뢰의 제거 등 지뢰대응활동에 관한 법률 · L014622.A26.P2.I1 · 과태료|형벌 (필수, 법원)
 def A26.P2.I1 : SanctionB :=
@@ -1576,7 +1575,8 @@ def A26.P2.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A16.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 지뢰의 제거 등 지뢰대응활동에 관한 법률 · L014622.A27.I1 · 과태료|벌금 (필수, 법원)
 def A27.P1.I1 : SanctionB :=
@@ -1584,7 +1584,7 @@ def A27.P1.I1 : SanctionB :=
     --| 주체: 대행자 (x 는 제10조제2항에 따라 국방부장관의 지뢰등 제거 업무를 대행하는 법인 또는 단체)
     subject := fun w x => (∃ y : Entity, («대행자» w y))
     --| 부과 요건: -
-    trigger := fun w x => (∃ e : Entity, («제26조제1항위반행위» w e x))
+    trigger := fun w x => (∃ e : Entity, («□위반행위» (.ref "L014622.A26.P1") w e x))
     capOk := fun w x m => (True → m ≤ 50000000)
     violates := [] }
 
@@ -1594,7 +1594,7 @@ def A27.P1.I2 : SanctionB :=
     --| 주체: 대행자 (x 는 제10조제2항에 따라 국방부장관의 지뢰등 제거 업무를 대행하는 법인 또는 단체)
     subject := fun w x => (∃ y : Entity, («대행자» w y))
     --| 부과 요건: -
-    trigger := fun w x => (∃ e : Entity, («제26조제2항위반행위» w e x))
+    trigger := fun w x => (∃ e : Entity, («□위반행위» (.ref "L014622.A26.P2") w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
     violates := [] }
 

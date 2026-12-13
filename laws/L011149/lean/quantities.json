@@ -1,0 +1,42 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "전자정부법제46조도입",
+   "owner": "A8.N1",
+   "src": "L011149.A8.P1",
+   "status": "typed",
+   "stem": "□도입",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009199.A46"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항지정",
+   "owner": "A24.N2",
+   "src": "L011149.A24.P2",
+   "status": "typed",
+   "stem": "□지정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011149.A24.P1"
+    }
+   ]
+  }
+ ]
+}

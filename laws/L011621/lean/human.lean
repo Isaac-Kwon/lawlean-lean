@@ -71,6 +71,8 @@ opaque «특화어촌위원회와공동» : World → Entity → Prop
 opaque «프로그램운영/1» : World → Entity → Prop
 opaque «허가사항변경» : World → Entity → Entity → Prop
 
+opaque «□자» : Quantity.Value → World → Entity → Prop
+
 opaque «어촌발전기본_어촌» : World → Entity → Prop
 
 opaque «사업» : World → Entity → Prop
@@ -674,8 +676,6 @@ opaque «직접수행» : World → Entity → Entity → Prop
 
 opaque «위탁» : World → Entity → Entity → Entity → Prop
 
-opaque «제12조제1항자» : World → Entity → Prop
-
 opaque «소관사업활동» : World → Entity → Entity → Prop
 
 opaque «위탁요건절차» : World → Entity → Prop
@@ -751,8 +751,6 @@ opaque «점용사용자» : World → Entity → Entity → Prop
 opaque «이행강제금부과징수» : World → Entity → Entity → Prop
 
 opaque «이행강제금액» : World → Entity → Entity → Nat
-
-opaque «제38조준용» : World → Entity → Prop
 
 --| 어촌특화발전 지원 특별법 · L011621.A2.I1 · 정의 «어촌»
 def «어촌» : World → Entity → Prop :=
@@ -1792,7 +1790,7 @@ def A34.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 어촌특화사업 (x 는 어촌특화사업 또는 활동), 직접수행 (x 가 사업 k 를 직접 수행한다)
     cond := fun w (x, k, y) => ((«어촌특화사업» w k) ∧ («직접수행» w x k))
     --| 행위: 제12조제1항자 (y 는 제12조제1항 각 호의 자 (지방자치단체, 한국농어촌공사 등)), 위탁 (x 가 사업·활동 k 의 전부 또는 일부를 자 y 에게 위탁한다)
-    act := fun w (x, k, y) => (∃ y : Entity, ((«제12조제1항자» w y) ∧ («위탁» w x k y))) }
+    act := fun w (x, k, y) => (∃ y : Entity, ((«□자» (.ref "L011621.A12.P1") w y) ∧ («위탁» w x k y))) }
 
 --| 어촌특화발전 지원 특별법 · L011621.A34.P2 · 규범 N2 (permission)
 def A34.N2 : NormB (Entity × Entity × Entity) :=
@@ -1803,7 +1801,7 @@ def A34.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 소관사업활동 (k 는 특화어촌위원회 x 의 소관 사업이나 활동)
     cond := fun w (x, k, y) => («소관사업활동» w x k)
     --| 행위: 제12조제1항자 (y 는 제12조제1항 각 호의 자 (지방자치단체, 한국농어촌공사 등)), 위탁 (x 가 사업·활동 k 의 전부 또는 일부를 자 y 에게 위탁한다)
-    act := fun w (x, k, y) => (∃ y : Entity, ((«제12조제1항자» w y) ∧ («위탁» w x k y))) }
+    act := fun w (x, k, y) => (∃ y : Entity, ((«□자» (.ref "L011621.A12.P1") w y) ∧ («위탁» w x k y))) }
 
 --| 어촌특화발전 지원 특별법 · L011621.A35 · 규범 N1 (permission)
 --| 주체 선택: 지방자치단체 또는 어촌특화사업 시행자 각자(any_of). 법령에서 정하는 범위 조건은 자금운용허용 술어로 묶음. 승인 주체 해양수산부장관은 a 의 대상으로 암묵 처리.

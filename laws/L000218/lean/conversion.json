@@ -9,10 +9,6 @@
    "term": "<<1급응급구조사>>"
   },
   {
-   "ident": "T24siganchogwacheryu",
-   "term": "<<24시간초과체류>>"
-  },
-  {
    "ident": "T2geupeunggeupgujosa",
    "term": "<<2급응급구조사>>"
   },
@@ -25,16 +21,48 @@
    "term": "<<300병상초과종합병원>>"
   },
   {
-   "ident": "T5nyeonjugi",
-   "term": "<<5년주기>>"
-  },
-  {
    "ident": "DelegatedJijeonggijun",
    "term": "<<delegated_지정기준>>"
   },
   {
    "ident": "DelegatedJijeongjeolcha",
    "term": "<<delegated_지정절차>>"
+  },
+  {
+   "ident": "QButeoQKkaji",
+   "term": "<<□부터□까지>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QWibanjoe",
+   "term": "<<□위반죄>>"
+  },
+  {
+   "ident": "QEunggeupcheochijegonguimuja",
+   "term": "<<□응급처치제공의무자>>"
+  },
+  {
+   "ident": "QIsong",
+   "term": "<<□이송>>"
+  },
+  {
+   "ident": "QJa",
+   "term": "<<□자>>"
+  },
+  {
+   "ident": "QJugi",
+   "term": "<<□주기>>"
+  },
+  {
+   "ident": "QCheryu",
+   "term": "<<□체류>>"
+  },
+  {
+   "ident": "QChulipja",
+   "term": "<<□출입자>>"
   },
   {
    "ident": "Gamyeongcheori",
@@ -787,10 +815,6 @@
   {
    "ident": "Malsotongbobulihaeng",
    "term": "<<말소통보불이행>>"
-  },
-  {
-   "ident": "Maenyeon2hoeisang",
-   "term": "<<매년2회이상>>"
   },
   {
    "ident": "Myeonje",
@@ -1665,8 +1689,8 @@
    "term": "<<신고의료기관>>"
   },
   {
-   "ident": "Singojugi3nyeon",
-   "term": "<<신고주기3년>>"
+   "ident": "SingojugiQ",
+   "term": "<<신고주기□>>"
   },
   {
    "ident": "Sinsokisong",
@@ -3093,62 +3117,6 @@
    "term": "<<정하다>>"
   },
   {
-   "ident": "Je12jowibanjoe",
-   "term": "<<제12조위반죄>>"
-  },
-  {
-   "ident": "Je18joje2hangwiban",
-   "term": "<<제18조제2항위반>>"
-  },
-  {
-   "ident": "Je1hangisong",
-   "term": "<<제1항이송>>"
-  },
-  {
-   "ident": "Je36joui2wiban",
-   "term": "<<제36조의2위반>>"
-  },
-  {
-   "ident": "Je39jowiban",
-   "term": "<<제39조위반>>"
-  },
-  {
-   "ident": "Je40jowiban",
-   "term": "<<제40조위반>>"
-  },
-  {
-   "ident": "Je42jowiban",
-   "term": "<<제42조위반>>"
-  },
-  {
-   "ident": "Je44jo2hangja",
-   "term": "<<제44조2항자>>"
-  },
-  {
-   "ident": "Je44joje1hangje2hobuteoje5hokkaji",
-   "term": "<<제44조제1항제2호부터제5호까지>>"
-  },
-  {
-   "ident": "Je49joje1hangwiban",
-   "term": "<<제49조제1항위반>>"
-  },
-  {
-   "ident": "Je4hangchulipja",
-   "term": "<<제4항출입자>>"
-  },
-  {
-   "ident": "Je5joui2eunggeupcheochijegonguimuja",
-   "term": "<<제5조의2응급처치제공의무자>>"
-  },
-  {
-   "ident": "Je6joje3hangwiban",
-   "term": "<<제6조제3항위반>>"
-  },
-  {
-   "ident": "Je8jowiban",
-   "term": "<<제8조위반>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -3577,8 +3545,8 @@
    "term": "<<처분권자>>"
   },
   {
-   "ident": "Cheobunbateunnalbuteo1nyeoninae",
-   "term": "<<처분받은날부터1년이내>>"
+   "ident": "CheobunbateunnalbuteoQ",
+   "term": "<<처분받은날부터□>>"
   },
   {
    "ident": "Cheobunsebusahang",
@@ -3617,8 +3585,8 @@
    "term": "<<체류시간>>"
   },
   {
-   "ident": "Chongtonsu20tonisangseonbak",
-   "term": "<<총톤수20톤이상선박>>"
+   "ident": "ChongtonsuQSeonbak",
+   "term": "<<총톤수□선박>>"
   },
   {
    "ident": "Choesohwa",

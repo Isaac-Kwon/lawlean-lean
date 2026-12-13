@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013663
 open Lawlean Lawlean.Sym
 
-opaque «20년이하» : World → Entity → Prop
 opaque «갈음» : World → Entity → Prop
 opaque «개최/1» : World → Entity → Prop
 opaque «갱신» : World → Entity → Prop
@@ -19,7 +18,6 @@ opaque «공정관리조정/1» : World → Entity → Prop
 opaque «관련서류» : World → Entity → Prop
 opaque «관할시도지사» : World → Entity → Prop
 opaque «국가또는지방자치단체» : World → Entity → Prop
-opaque «기한20일이내» : World → Entity → Entity → Prop
 opaque «기한선행» : World → Entity → Entity → Prop
 opaque «다른법률규정» : World → Entity → Prop
 opaque «대집행/3» : World → Entity → Entity → Entity → Prop
@@ -98,6 +96,9 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의미완료» : World → Entity → Prop
 opaque «협의요청접수» : World → Entity → Entity → Prop
 opaque «환지/1» : World → Entity → Prop
+
+opaque «□경과» : Quantity.Value → World → Entity → Prop
+opaque «열람기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «노후상태» : World → Entity → Prop
 
@@ -200,8 +201,6 @@ opaque «관할구역» : World → Entity → Entity → Prop
 opaque «상임위원회» : World → Entity → Prop
 
 opaque «통보받음» : World → Entity → Entity → Prop
-
-opaque «열람기간14일이상» : World → Entity → Prop
 
 opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
@@ -622,8 +621,6 @@ opaque «수의계약처분가능» : World → Entity → Entity → Prop
 
 opaque «준용규정» : World → Entity → Entity → Prop
 
-opaque «국유재산법제45조» : World → Entity → Prop
-
 opaque «사용허가» : World → Entity → Prop
 
 opaque «사업구역재산» : World → Entity → Prop
@@ -880,8 +877,6 @@ opaque «처분위반» : World → Entity → Entity → Prop
 
 opaque «사용허가없이사용» : World → Entity → Entity → Prop
 
-opaque «제35조제7항단서사용» : World → Entity → Entity → Prop
-
 opaque «대리인» : World → Entity → Entity → Prop
 
 opaque «대리» : World → Entity → Prop
@@ -1135,7 +1130,7 @@ def A6.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통보받음 (e 는 제1항에 따른 통보 수령 사건), 기본계획
     cond := fun w (x, z, p) => ((«통보받음» w z p) ∧ («기본계획» w p))
     --| 행위: 열람 (e 는 열람 허용 사건, c 는 열람 대상), 열람기간14일이상 (열람 기간이 14일 이상임)
-    act := fun w (x, z, p) => (∃ e : Entity, ((«열람/1» w e) ∧ Sym.«행위자» w e z ∧ Sym.«대상» w e p ∧ («열람기간14일이상» w e) ∧ (∃ auto1 : Entity, ((«일반인» w auto1) ∧ Sym.«상대방» w e auto1))))
+    act := fun w (x, z, p) => (∃ e : Entity, ((«열람/1» w e) ∧ Sym.«행위자» w e z ∧ Sym.«대상» w e p ∧ («열람기간□» (.bound .ge (.period { days := 14 })) w e) ∧ (∃ auto1 : Entity, ((«일반인» w auto1) ∧ Sym.«상대방» w e auto1))))
     --| 면제: 특별자치도지사 (x 는 특별자치도지사), 관할구역 (y 는 x 가 관할하는 구역)
     exempt := fun w (x, z, p) => ((«특별자치도지사» w x) ∧ («관할구역» w x p)) }
 
@@ -1147,7 +1142,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, c, e) => («해양수산부장관» w x)
     --| 조건: 기본계획, 수립됨 (기본계획 c 가 개체 x 에 의해 수립된 상태), 5년경과 (5년마다)
-    cond := fun w (x, c, e) => ((«기본계획» w c) ∧ («수립됨» w c x) ∧ (OT.evaluative "5년마다" "L013663.A7.P1" w c))
+    cond := fun w (x, c, e) => ((«기본계획» w c) ∧ («수립됨» w c x) ∧ («□경과» (.period { years := 5 }) w c))
     --| 행위: 타당성검토 (사건 e 에서 기본계획 c 의 타당성을 검토한다)
     act := fun w (x, c, e) => (∃ e : Entity, ((«타당성검토» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -1657,7 +1652,7 @@ def A19.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (y, e0) => («협의요청접수» w e0 y)
     --| 행위: 제출 (e 는 제출 사건, c 는 제출 대상)
-    act := fun w (y, e0) => (∃ e c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«내용» w e c ∧ («의견» w c) ∧ («기한20일이내» w e0 e))) }
+    act := fun w (y, e0) => (∃ e c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«내용» w e c ∧ («의견» w c) ∧ (Quantity.span .le ({ days := 20 }) w e0 e))) }
 
 --| 항만 재개발 및 주변지역 발전에 관한 법률 · L013663.A19.P3 · 규범 N6 (permission)
 --| 협의를 마치기 전에도 승인 가능
@@ -1929,7 +1924,7 @@ def A30.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재산 (i 는 국유재산 또는 공유재산이다), 매각예약 (행위자 x 가 재산 i 의 매각을 예약하는 사건 c)
     cond := fun w (x, i, k) => (∃ c : Entity, ((«재산» w i) ∧ («매각예약» w c i) ∧ Sym.«행위자» w c x))
     --| 행위: 국유재산법제45조 (국유재산법 제45조 제2항부터 제5항의 규정 묶음), 준용규정 (규정 r 을 이 조문의 사안에 맞게 준용함 (사건 k 에 대해))
-    act := fun w (x, i, k) => (∃ r : Entity, ((«국유재산법제45조» w r) ∧ («준용규정» w r k))) }
+    act := fun w (x, i, k) => (∃ r : Entity, ((Quantity.denotes w r (.ref "L001598.A45")) ∧ («준용규정» w r k))) }
 
 --| 항만 재개발 및 주변지역 발전에 관한 법률 · L013663.A31.P1 · 규범 N1 (permission)
 --| 주체 국가/지방자치단체는 선택적(any_of) 주체로 해석; 「국유재산법」 제35조·제46조·「공유재산 및 물품 관리법」 제21조·제31조 불구 특례는 cond/exempt 로 처리하지 않고 특례 관계로 기록
@@ -1941,7 +1936,7 @@ def A31.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업시행자 (x 는 사업시행자), 원활시행필요 (항만재개발사업의 원활한 시행을 위하여), 특별필요 (특히 필요하다고 인정하는 경우), 사업구역재산 (x 는 사업구역에 있는 국유ㆍ공유재산)
     cond := fun w (x, y, p) => ((«사업시행자» w y) ∧ (OT.evaluative "항만재개발사업의 원활한 시행을 위하여" "L013663.A31.P1" w p) ∧ (OT.evaluative "특히 필요하다고 인정하는 경우" "L013663.A31.P1" w p) ∧ («사업구역재산» w p))
     --| 행위: 사용허가 (x 는 국유ㆍ공유재산에 대한 사용허가 또는 대부 행위), 허가기간 (사건 e 의 사용허가 또는 대부 기간이 기간 p 이다)
-    act := fun w (x, y, p) => (∃ e : Entity, ((«사용허가» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e p ∧ (∃ auto9 : Entity, ((«20년이하» w auto9) ∧ («허가기간» w e auto9))))) }
+    act := fun w (x, y, p) => (∃ e : Entity, ((«사용허가» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e p ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.bound .le (.period { years := 20 }))) ∧ («허가기간» w e auto9))))) }
 
 --| 항만 재개발 및 주변지역 발전에 관한 법률 · L013663.A31.P2 · 규범 N2 (permission)
 --| 원문 주체 '종전의 사용허가'는 행위 주체가 아니므로 갱신 행위자는 명시되지 않음; 사업시행자 또는 관리청으로 해석 여부 확인 필요
@@ -2381,7 +2376,8 @@ def A45.I1 : SanctionB :=
     --| 부과 요건: 사업시행자지정 (사건 a 가 제15조에 따른 사업시행자의 지정), 부정지정받음 (x 가 거짓이나 그 밖의 부정한 방법으로 사건 e 에서 사업시행자 지정을 받음)
     trigger := fun w x => (∃ e a : Entity, ((«사업시행자지정» w a) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ («부정지정받음» w x e)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 항만 재개발 및 주변지역 발전에 관한 법률 · L013663.A45.I2 · 형벌 (필수, 법원)
 def A45.I2 : SanctionB :=
@@ -2391,7 +2387,8 @@ def A45.I2 : SanctionB :=
     --| 부과 요건: 실시계획승인 (사건 a 가 제17조에 따른 실시계획의 승인), 부정실시계획승인받음 (x 가 거짓이나 그 밖의 부정한 방법으로 사건 e 에서 실시계획 승인을 받음)
     trigger := fun w x => (∃ e a : Entity, ((«실시계획승인» w a) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ («부정실시계획승인받음» w x e)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 항만 재개발 및 주변지역 발전에 관한 법률 · L013663.A46.I1 · 형벌 (필수, 법원)
 def A46.I1 : SanctionB :=
@@ -2401,7 +2398,8 @@ def A46.I1 : SanctionB :=
     --| 부과 요건: 부정허가받음 (x 가 거짓이나 부정한 방법으로 허가 i 를 받음)
     trigger := fun w x => (∃ i : Entity, («부정허가받음» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 항만 재개발 및 주변지역 발전에 관한 법률 · L013663.A46.I2 · 형벌 (필수, 법원)
 def A46.I2 : SanctionB :=
@@ -2411,7 +2409,8 @@ def A46.I2 : SanctionB :=
     --| 부과 요건: 무승인사업시행 (x 가 실시계획 승인 없이 사업 k 를 시행함)
     trigger := fun w x => (∃ k : Entity, («무승인사업시행» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 항만 재개발 및 주변지역 발전에 관한 법률 · L013663 · 간주 «국토계획법 제56조 허가»
 def A14.P6 : Deeming :=

@@ -35,7 +35,6 @@ opaque Jaryojegonghyeopjo1 : World → Entity → Prop
 opaque Jang : World → Entity → Entity → Prop
 opaque Jeomgeom1 : World → Entity → Prop
 opaque Jeomgeomdaehaeng1 : World → Entity → Prop
-opaque Je12jojiwon : World → Entity → Prop
 opaque Jejeong1 : World → Entity → Prop
 opaque Junyongjiwon1 : World → Entity → Prop
 opaque Jidogamdok1 : World → Entity → Prop
@@ -45,6 +44,8 @@ opaque Jijeongchwiso1 : World → Entity → Prop
 opaque Cheongmunsilsi1 : World → Entity → Prop
 opaque Hapjaksujugwongo1 : World → Entity → Prop
 opaque Hapjaksujuharyeoham : World → Entity → Prop
+
+opaque QJiwon : Quantity.Value → World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -520,7 +521,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     kind := .permission
     subject := fun w (x, e, y) => (Haeyangsusanbujanggwan w x)
     cond := fun w (x, e, y) => (∃ e1 : Entity, ((Hapjaksujugwongo1 w e1) ∧ Sym.Actor w e1 x ∧ Sym.Object w e1 y ∧ (Hapjaksujuharyeoham w y)))
-    act := fun w (x, e, y) => (∃ e3 : Entity, ((Junyongjiwon1 w e3) ∧ Sym.Actor w e3 x ∧ Sym.Recipient w e3 y ∧ (∃ auto5 : Entity, ((Je12jojiwon w auto5) ∧ Sym.Content w e3 auto5)))) }
+    act := fun w (x, e, y) => (∃ e3 : Entity, ((Junyongjiwon1 w e3) ∧ Sym.Actor w e3 x ∧ Sym.Recipient w e3 y ∧ (∃ auto5 : Entity, ((QJiwon (.ref "L011552.A12") w auto5) ∧ Sym.Content w e3 auto5)))) }
 
 def A8.N1 : NormB (Entity × Entity) :=
   { src := "L011552.A8.P1"

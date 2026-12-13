@@ -41,15 +41,6 @@ opaque «임원직원/2» : World → Entity → Entity → Prop
 opaque «임원직원업무» : World → Entity → Prop
 opaque «작성» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
-opaque «제10조제1항» : World → Entity → Prop
-opaque «제13조» : World → Entity → Prop
-opaque «제1항위반약정/1» : World → Entity → Prop
-opaque «제31조» : World → Entity → Prop
-opaque «제40조» : World → Entity → Prop
-opaque «제6조» : World → Entity → Prop
-opaque «제6조제5항» : World → Entity → Prop
-opaque «제7조» : World → Entity → Prop
-opaque «제9조» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «조직인력/1» : World → Entity → Prop
 opaque «채권공정추심법» : World → Entity → Prop
@@ -72,6 +63,14 @@ opaque «폐업신고/1» : World → Entity → Prop
 opaque «현물추심예외/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Entity → Prop
 opaque «확인일» : World → Entity → Entity → Prop
+
+opaque «□경력요건» : Quantity.Value → World → Entity → Prop
+opaque «□위반약정» : Quantity.Value → World → Entity → Prop
+opaque «□채권» : Quantity.Value → World → Entity → Prop
+opaque «경우□» : Quantity.Value → World → Entity → Prop
+opaque «연체□» : Quantity.Value → World → Entity → Prop
+opaque «채무조정요청횟수□» : Quantity.Value → World → Entity → Prop
+opaque «최근□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «보호» : World → Entity → Prop
 
@@ -231,8 +230,6 @@ opaque «변제기도래» : World → Entity → Entity → Prop
 
 opaque «연체이자» : World → Entity → Entity → Prop
 
-opaque «제1항위반약정» : World → Entity → Entity → Prop
-
 opaque «약정부분» : World → Entity → Entity → Prop
 
 opaque «미도래부분» : World → Entity → Entity → Prop
@@ -292,8 +289,6 @@ def «양도필요사항».delegated : Delegated Unit :=
 opaque «통지도달» : World → Entity → Entity → Prop
 
 opaque «게재» : World → Entity → Entity → Prop
-
-opaque «연체1개월이상» : World → Entity → Prop
 
 opaque «평가면제사유» : World → Entity → Entity → Prop
 
@@ -360,10 +355,6 @@ def «대통령령추가사항».delegated : Delegated Unit :=
 opaque «추심» : World → Entity → Entity → Prop
 
 opaque «추심허용» : World → Entity → Entity → Prop
-
-opaque «제10조채권» : World → Entity → Prop
-
-opaque «채무조정요청횟수2회이상» : World → Entity → Prop
 
 opaque «채무확인서미교부» : World → Entity → Prop
 
@@ -544,8 +535,6 @@ opaque «직상실» : World → Entity → Prop
 opaque «보호감시인업무임면대통령령» : World → Entity → Prop
 def «보호감시인업무임면대통령령».delegated : Delegated Unit :=
   { src := "L014591.A21.P6", instrument := "대통령령", what := "보호감시인의 업무·임면 등에 필요한 사항" }
-
-opaque «제3항경력요건» : World → Entity → Prop
 
 opaque «신용정보결격» : World → Entity → Prop
 
@@ -760,8 +749,6 @@ opaque «수정보완요청» : World → Entity → Entity → Prop
 opaque «처리» : World → Entity → Entity → Prop
 
 opaque «요청» : World → Entity → Prop
-
-opaque «경우제1호» : World → Entity → Prop
 
 opaque «수정보완불응» : World → Entity → Entity → Prop
 
@@ -1021,7 +1008,7 @@ def A3.N1 : NormB (Entity × Entity) :=
     --| 조건: 담보된개인금융채권 (x 는 유치권·질권·저당권 등 대통령령으로 정하는 권리로 담보된 개인금융채권)
     cond := fun w (x, c) => («담보된개인금융채권» w c)
     --| 행위: -
-    act := fun w (x, c) => (¬ (∃ auto2 : Entity, ((«제6조제5항» w auto2) ∧ («적용» w auto2 c))) ∧ ¬ (∃ auto3 : Entity, ((«제9조» w auto3) ∧ («적용» w auto3 c))) ∧ ¬ (∃ auto4 : Entity, ((«제10조제1항» w auto4) ∧ («적용» w auto4 c)))) }
+    act := fun w (x, c) => (¬ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ref "L014591.A6.P5")) ∧ («적용» w auto2 c))) ∧ ¬ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L014591.A9")) ∧ («적용» w auto3 c))) ∧ ¬ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.ref "L014591.A10.P1")) ∧ («적용» w auto4 c)))) }
 
 --| 개인금융채권의 관리 및 개인금융채무자의 보호에 관한 법률 · L014591.A3.P2 · 규범 N2 (constitutive)
 --| 원금 기준 금액은 대통령령 위임
@@ -1033,7 +1020,7 @@ def A3.N2 : NormB (Entity × Entity) :=
     --| 조건: 개인금융채권 (채권금융회사등이 보유하게 된 개인금융채무자에 대한 금전채권), 원금 (c 의 원금이 금액 m 이다), 5천만원이상원금
     cond := fun w (x, c) => (∃ m : Entity, ((«개인금융채권» w c) ∧ («원금» w c m) ∧ («5천만원이상원금» w m)))
     --| 행위: -
-    act := fun w (x, c) => ¬ (∃ auto5 : Entity, ((«제7조» w auto5) ∧ («적용» w auto5 c))) }
+    act := fun w (x, c) => ¬ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L014591.A7")) ∧ («적용» w auto5 c))) }
 
 --| 개인금융채권의 관리 및 개인금융채무자의 보호에 관한 법률 · L014591.A3.P3 · 규범 N3 (constitutive)
 --| 제9조부터 제13조까지, 제31조부터 제40조까지 범위를 개별 조로 전개; 원금 기준 금액은 대통령령 위임
@@ -1045,7 +1032,7 @@ def A3.N3 : NormB (Entity × Entity) :=
     --| 조건: 개인금융채권 (채권금융회사등이 보유하게 된 개인금융채무자에 대한 금전채권), 원금 (c 의 원금이 금액 m 이다), 3천만원이상원금
     cond := fun w (x, c) => (∃ m : Entity, ((«개인금융채권» w c) ∧ («원금» w c m) ∧ («3천만원이상원금» w m)))
     --| 행위: -
-    act := fun w (x, c) => (¬ (∃ auto6 : Entity, ((«제6조» w auto6) ∧ («적용» w auto6 c))) ∧ ¬ (∃ auto7 : Entity, ((«제9조» w auto7) ∧ («적용» w auto7 c))) ∧ ¬ (∃ auto8 : Entity, ((«제13조» w auto8) ∧ («적용» w auto8 c))) ∧ ¬ (∃ auto9 : Entity, ((«제31조» w auto9) ∧ («적용» w auto9 c))) ∧ ¬ (∃ auto10 : Entity, ((«제40조» w auto10) ∧ («적용» w auto10 c)))) }
+    act := fun w (x, c) => (¬ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.ref "L014591.A6")) ∧ («적용» w auto6 c))) ∧ ¬ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ref "L014591.A9")) ∧ («적용» w auto7 c))) ∧ ¬ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.ref "L014591.A13")) ∧ («적용» w auto8 c))) ∧ ¬ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.ref "L014591.A31")) ∧ («적용» w auto9 c))) ∧ ¬ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.ref "L014591.A40")) ∧ («적용» w auto10 c)))) }
 
 --| 개인금융채권의 관리 및 개인금융채무자의 보호에 관한 법률 · L014591.A4.P1 · 규범 N1 (obligation)
 --| 노력의무; 목적은 권리·의무 균형
@@ -1206,7 +1193,7 @@ def A7.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (k, p) => True
     --| 조건: 제1항위반약정 (사건 k 의 약정이 제1항을 위반하는 내용이다), 약정부분 (약정 k 중 부분 p 이다), 미도래부분 (채무 y 의 이행기한이 도래하지 아니한 부분 p 이다)
-    cond := fun w (k, p) => ((«제1항위반약정/1» w k) ∧ («약정부분» w k p) ∧ («미도래부분/1» w p))
+    cond := fun w (k, p) => ((«□위반약정» (.ref "L014591.A7.P1") w k) ∧ («약정부분» w k p) ∧ («미도래부분/1» w p))
     --| 행위: 무효 (x (법률행위) 는 무효)
     act := fun w (k, p) => («무효» w p) }
 
@@ -1341,7 +1328,7 @@ def A12.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 채권금융회사등 (x 는 채권금융회사등)
     subject := fun w (x, c, y, s) => («채권금융회사등» w x)
     --| 조건: 연체1개월이상 (x 는 1개월 이상 연체된 개인금융채권), 보유 (b 가 개인금융채권 x 를 보유함), 양도 (행위자 x 가 개인금융채권 c 를 양도하는 행위), 평가사항 (사항 s 는 채권추심회사 y 에 대해 평가되어야 하는 사항)
-    cond := fun w (x, c, y, s) => ((«연체1개월이상» w c) ∧ («보유» w x c) ∧ (∃ e : Entity, ((«양도/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«상대방» w e y ∧ («양수인» w y c) ∧ («평가사항» w s y))))
+    cond := fun w (x, c, y, s) => ((«연체□» (.bound .ge (.period { months := 1 })) w c) ∧ («보유» w x c) ∧ (∃ e : Entity, ((«양도/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«상대방» w e y ∧ («양수인» w y c) ∧ («평가사항» w s y))))
     --| 행위: -
     act := fun w (x, c, y, s) => (∃ e : Entity, ((«평가» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e s)) }
 
@@ -1455,11 +1442,11 @@ def A14.N1 : NormB (Entity × Entity) :=
     --| 주체: 채권추심자 (x 는 개인금융채권을 추심하는 자)
     subject := fun w (x, c) => («채권추심자» w x)
     --| 조건: 개인금융채권 (채권금융회사등이 보유하게 된 개인금융채무자에 대한 금전채권), 제10조채권 (제10조제1항제1호~제5호에 따른 개인금융채권), 채무확인서미교부 (채무확인서 교부를 요청받았으나 교부되지 아니한 개인금융채권), 채권자변동정보미제공 (신용정보법 제39조의2제1항 위반으로 채권자변동정보가 제공되지 아니한 개인금융채권), 추심허용위험 (추심을 허용할 경우 개인금융채무자 보호 및 신용질서를 해칠 우려가 인정되는 채권), 대통령령채권
-    cond := fun w (x, c) => ((«개인금융채권» w c) ∧ ((«제10조채권» w c) ∨ («채무확인서미교부» w c) ∨ («채권자변동정보미제공» w c) ∨ ((«추심허용위험» w c) ∧ («대통령령채권» w c))))
+    cond := fun w (x, c) => ((«개인금융채권» w c) ∧ ((«□채권» (.ref "L014591.A10") w c) ∨ («채무확인서미교부» w c) ∨ («채권자변동정보미제공» w c) ∨ ((«추심허용위험» w c) ∧ («대통령령채권» w c))))
     --| 행위: 추심 (x 가 채권 c 에 대해 채권의 만족을 얻기 위한 추심 행위를 함)
     act := fun w (x, c) => («추심» w x c)
     --| 면제: 제10조채권 (제10조제1항제1호~제5호에 따른 개인금융채권), 채무조정요청횟수2회이상 (같은 채무에 대해 채무조정을 2회 이상 요청한 경우)
-    exempt := fun w (x, c) => ((«제10조채권» w c) ∧ («채무조정요청횟수2회이상» w c)) }
+    exempt := fun w (x, c) => ((«□채권» (.ref "L014591.A10") w c) ∧ («채무조정요청횟수□» (.bound .ge (.count 2 "회")) w c)) }
 
 --| 개인금융채권의 관리 및 개인금융채무자의 보호에 관한 법률 · L014591.A15.I1 · 규범 N1 (obligation)
 --| 추심 착수 예정일 3영업일 전까지 통지 (N2 와 결합). 대상 개인금융채무자 y 는 채무자로 결속(대상(e2,i) 로 개인금융채권 i 와 연결)
@@ -1742,7 +1729,7 @@ def A21.N4 : NormB (Entity × Entity) :=
     --| 조건: 보호감시인 (x 는 이용자보호기준 준수 여부를 감사하는 보호감시인), 임면 (c 는 채권추심회사 x 가 보호감시인을 임명 또는 면직하는 행위)
     cond := fun w (x, k) => (∃ e : Entity, ((«보호감시인» w k) ∧ («임면» w e x) ∧ Sym.«대상» w e k))
     --| 행위: 제3항경력요건 (x 는 제3항제1호의 경력 요건을 갖춘 사람), 신용정보결격 (x 는 신용정보법 제27조제1항 각 호에 해당하는 사람), 최근법위반제재 (최근 5년간 법 또는 금융관계법령 위반 주의 이상 조치), 보호감시인자격 (x 는 제3항 각 호의 요건을 모두 갖춘 보호감시인)
-    act := fun w (x, k) => (∀ q : Entity, (((«제3항경력요건» w q) ∧ («신용정보결격» w q) ∧ (OT.evaluative "최근 5년간 법 또는 금융관계법령 위반 주의 이상 조치" "L014591.A21.P3.I3" w q)) → ¬ («보호감시인자격» w q))) }
+    act := fun w (x, k) => (∀ q : Entity, (((«□경력요건» (.ref "L014591.A21.P3") w q) ∧ («신용정보결격» w q) ∧ (OT.evaluative "최근 5년간 법 또는 금융관계법령 위반 주의 이상 조치" "L014591.A21.P3.I3" w q)) → ¬ («보호감시인자격» w q))) }
 
 --| 개인금융채권의 관리 및 개인금융채무자의 보호에 관한 법률 · L014591.A21.P4 · 규범 N5 (obligation)
 def A21.N5 : NormB (Entity × Entity × Entity) :=
@@ -2304,7 +2291,7 @@ def A36.N1 : NormB (Entity × Entity) :=
     --| 주체: 채권금융회사등 (x 는 채권금융회사등)
     subject := fun w (x, k) => («채권금융회사등» w x)
     --| 조건: 요청 (채무조정의 요청), 경우제1호 (제35조제1항 각 호의 경우에 해당함), 수정보완불응 (개인금융채무자 x 가 수정ㆍ보완 요청 k 에 3회 이상 따르지 아니함), 재요청사건 (x 가 절차 종료된 채권 k 에 대해 채무조정을 다시 요청함), 거절필요사유
-    cond := fun w (x, k) => (∃ j : Entity, (((«요청» w j) ∧ Sym.«행위자» w j k ∧ ((«경우제1호» w k) ∨ (∃ i : Entity, ((«수정보완불응» w x i) ∨ (∃ c : Entity, («재요청사건» w x c)))))) ∨ («거절필요사유» w x k)))
+    cond := fun w (x, k) => (∃ j : Entity, (((«요청» w j) ∧ Sym.«행위자» w j k ∧ ((«경우□» (.ref "L014591.A36.P1.I1") w k) ∨ (∃ i : Entity, ((«수정보완불응» w x i) ∨ (∃ c : Entity, («재요청사건» w x c)))))) ∨ («거절필요사유» w x k)))
     --| 행위: 처리 (x 가 요청 y 를 제37조에 따라 처리한다), 거절 (사건 e 는 요청 c 에 대한 거절)
     act := fun w (x, k) => ((«처리» w x k) ∧ («거절» w x k)) }
 
@@ -2522,7 +2509,7 @@ def A46.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융위원회 (x 는 금융위원회)
     subject := fun w (x, k, e) => («금융위원회» w x)
     --| 조건: 채권추심회사 (x 는 채권추심회사), 대부채권매입추심업자 (x 는 대부채권매입추심업자이다), 행정처분받음 (c 는 사건 k 에서 행정처분 또는 시정명령을 받은 사건 e 의 대상 사람 x 를 가리키는 사건 a 로, 원문 '최근 5년 이내에 … 받은 경우' 의 사실을 나타냄), 최근5년이내 (사건 a 가 처분 e 로부터 5년 이내에 있었음을 나타내는 시간 불확정 조건)
-    cond := fun w (x, k, e) => (∃ y : Entity, (((«채권추심회사» w y) ∨ («대부채권매입추심업자» w y)) ∧ («행정처분받음» w e y) ∧ (Sym.evaluative2 "최근 5년 이내에" "L014591.A46" w e k)))
+    cond := fun w (x, k, e) => (∃ y : Entity, (((«채권추심회사» w y) ∨ («대부채권매입추심업자» w y)) ∧ («행정처분받음» w e y) ∧ («최근□» (.bound .le (.period { years := 5 })) w e k)))
     --| 행위: 공표사실 (사건 e 가 사건 k 의 사실을 공표한 사실)
     act := fun w (x, k, e) => (∃ y : Entity, (∃ p : Entity, ((«공표사실» w p k) ∧ Sym.«행위자» w p x ∧ Sym.«대상» w p y))) }
 
@@ -2599,7 +2586,8 @@ def A48.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A26.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 개인금융채권의 관리 및 개인금융채무자의 보호에 관한 법률 · L014591.A49.I1 · 형벌 (필수, 법원)
 def A49.N1 : SanctionB :=
@@ -2609,7 +2597,8 @@ def A49.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c y : Entity, (Sym.NormB.violatedBy A10.N2 w (x, y, c)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 개인금융채권의 관리 및 개인금융채무자의 보호에 관한 법률 · L014591.A49.I2 · 형벌 (필수, 법원)
 def A49.N2 : SanctionB :=
@@ -2619,7 +2608,8 @@ def A49.N2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A19.N2 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 개인금융채권의 관리 및 개인금융채무자의 보호에 관한 법률 · L014591 · 과태료 (필수, 금융위원회)
 def A52.P1.I1 : SanctionB :=

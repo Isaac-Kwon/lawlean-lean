@@ -8,9 +8,6 @@ namespace Lawlean.Sym.L012045
 open Lawlean Lawlean.Sym
 
 opaque «2021년» : World → Entity → Prop
-opaque «30일이내» : World → Entity → Prop
-opaque «60일» : World → Entity → Prop
-opaque «90일» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
 opaque «고시/3» : World → Entity → Entity → Entity → Prop
 opaque «구청장» : World → Entity → Prop
@@ -53,7 +50,6 @@ opaque «이의신청/1» : World → Entity → Prop
 opaque «자료제공동의/2» : World → Entity → Entity → Prop
 opaque «저소득기초연금수급권자» : World → Entity → Prop
 opaque «적용기간» : World → Entity → Prop
-opaque «제19조제1항환수» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제공됨» : World → Entity → Prop
 opaque «제공요청/1» : World → Entity → Prop
@@ -70,6 +66,9 @@ opaque «해당조정연도1월부터12월까지» : World → Entity → Entity
 opaque «환수금고지/1» : World → Entity → Prop
 opaque «환수금독촉/1» : World → Entity → Prop
 opaque «환수금징수» : World → Entity → Prop
+
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «□환수» : Quantity.Value → World → Entity → Prop
 
 opaque «노인» : World → Entity → Prop
 
@@ -191,8 +190,6 @@ opaque «저소득자선정기준액» : World → Entity → Prop
 
 opaque «소득인정액기준이하» : World → Entity → Entity → Prop
 
-opaque «65세이상» : World → Entity → Prop
-
 opaque «선정» : World → Entity → Entity → Prop
 
 opaque «기준연금액적용» : World → Entity → Entity → Prop
@@ -239,8 +236,6 @@ opaque «실시» : World → Entity → Entity → Prop
 
 opaque «적정성평가» : World → Entity → Entity → Prop
 
-opaque «5년주기» : World → Entity → Prop
-
 opaque «종합고려» : World → Entity → Entity → Prop
 
 opaque «실태조사» : World → Entity → Prop
@@ -272,8 +267,6 @@ opaque «국외소득재산신고» : World → Entity → Entity → Prop
 opaque «국외소득재산기준이상» : World → Entity → Prop
 def «국외소득재산기준이상».delegated : Delegated Unit :=
   { src := "L012045.A10.P3", instrument := "대통령령", what := "국외 소득·재산 신고 기준 금액" }
-
-opaque «65세도달» : World → Entity → Entity → Prop
 
 opaque «지정기관» : World → Entity → Prop
 
@@ -454,8 +447,6 @@ opaque «소멸» : World → Entity → Prop
 opaque «오년경과» : World → Entity → Prop
 
 opaque «환수금» : World → Entity → Prop
-
-opaque «10원미만» : World → Entity → Prop
 
 opaque «끝수절사» : World → Entity → Entity → Prop
 
@@ -765,7 +756,7 @@ def A5_2.N1 : NormB (Entity × Entity) :=
   { src := "L012045.A5_2.P1"
     kind := .constitutive
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 65세이상 (x 는 65세 이상인 사람)
-    subject := fun w (x, y) => ((«사람» w y) ∧ («65세이상» w y))
+    subject := fun w (x, y) => ((«사람» w y) ∧ (Quantity.ageIs .ge 65 w y))
     --| 조건: 소득인정액기준이하 (사람 x 의 소득인정액이 기준 y 의 100분의 40 이하 (원문 수량 기준))
     cond := fun w (x, y) => («소득인정액기준이하» w y x)
     --| 행위: 기준연금액적용 (사람 y 에게 기준연금액 c 를 적용함), 기준연금액 (c 는 해당 연도에 적용되는 기준연금액)
@@ -855,7 +846,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기초연금수급권자 (x 는 기초연금 수급권을 가진 사람), 종합고려 (e 는 고려 사건, 대상 c (생활수준·변동률·물가변동률 등))
     cond := fun w (x, e, c) => (∃ y : Entity, ((«기초연금수급권자» w y) ∧ («종합고려» w e c)))
     --| 행위: 평가 (e 는 사건 평가, 대상 c (기초연금액의 적정성)), 5년주기 (e 가 5년마다 한 번 있는 사건)
-    act := fun w (x, e, c) => (∃ e c : Entity, ((«평가» w e c) ∧ Sym.«행위자» w e x ∧ («5년주기» w e))) }
+    act := fun w (x, e, c) => (∃ e c : Entity, ((«평가» w e c) ∧ Sym.«행위자» w e x ∧ («□주기» (.period { years := 5 }) w e))) }
 
 --| 기초연금법 · L012045.A9.P1 · 규범 N2 (obligation)
 --| 병렬 2/2: 평가 결과를 반영하여 기준연금액을 조정
@@ -946,7 +937,7 @@ def A10_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, y, i) => ((«보건복지부장관» w x) ∨ («특별자치시장» w x) ∨ («특별자치도지사» w x) ∨ («시장» w x) ∨ («군수» w x) ∨ («구청장» w x))
     --| 조건: 65세이상 (x 는 65세 이상인 사람), 기초연금정보 (x 는 기초연금의 지급대상·금액·신청방법 등 기초연금 관련 정보)
-    cond := fun w (x, y, i) => ((«65세이상» w y) ∧ («기초연금정보» w i))
+    cond := fun w (x, y, i) => ((Quantity.ageIs .ge 65 w y) ∧ («기초연금정보» w i))
     --| 행위: 정보제공 (사건 e 에서 행위자가 상대방에게 정보 i 를 제공함)
     act := fun w (x, y, i) => (∃ e : Entity, ((«정보제공» w e x y) ∧ Sym.«대상» w e i)) }
 
@@ -1059,7 +1050,7 @@ def A18.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지급정지사유소멸 (x 에 대해 제16조제1항 지급정지 사유가 소멸함), 수급권상실사유 (x 에 대해 제17조 수급권 상실 사유가 있음), 소득재산변동 (x 또는 배우자의 소득·재산 변동이 발생함), 결혼이혼 (x 가 결혼 또는 이혼함), 배우자사망 (x 의 배우자가 사망함)
     cond := fun w (x, i, y) => ((«지급정지사유소멸» w x i) ∨ («수급권상실사유» w x i) ∨ («소득재산변동» w x i) ∨ («결혼이혼» w x i) ∨ («배우자사망» w x i))
     --| 행위: 신고 (사건 e 로 x 가 y 에게 신고함), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, y) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ (∃ auto3 : Entity, ((«30일이내» w auto3) ∧ («기한» w e auto3)))))
+    act := fun w (x, i, y) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.bound .le (.period { days := 30 }))) ∧ («기한» w e auto3)))))
     --| 면제: -
     exempt := fun w (x, i, y) => ¬ («기초연금수급자» w x) }
 
@@ -1070,7 +1061,7 @@ def A20.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, e) => («특별자치시장» w x)
     --| 조건: -
-    cond := fun w (x, i, e) => ((«환수금징수» w i) ∧ («제19조제1항환수» w i))
+    cond := fun w (x, i, e) => ((«환수금징수» w i) ∧ («□환수» (.ref "L012045.A19.P1") w i))
     --| 행위: 환수금고지 (c 는 사건 e 로 고지된 환수금의 금액 및 납부기한 등을 적은 문서)
     act := fun w (x, i, e) => (∃ c : Entity, ((«환수금고지/1» w c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) }
 
@@ -1153,9 +1144,9 @@ def A22.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 처분인지 (사건 a 로 사람 x 가 처분 y 가 있음을 안 날)
     cond := fun w (x, i, a) => («처분인지» w a x i)
     --| 행위: 이의신청 (사건 e 로 x 가 y 처분에 대해 이의신청을 함), 서면 (x 는 서면), 기한내 (사건 e 는 기준 사건 a 로부터 기간 이내에 이루어짐)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («서면» w e) ∧ (∃ auto4 : Entity, ((«90일» w auto4) ∧ («기한내» w e a auto4)))))
+    act := fun w (x, i, a) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («서면» w e) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { days := 90 })) ∧ («기한내» w e a auto4)))))
     --| 면제: 정당한사유 (x 는 정당한 사유로 기간 이내 이의신청을 할 수 없었음을 증명함), 사유소멸 (사건 a 로 사유 x 가 소멸함), 기한내 (사건 e 는 기준 사건 a 로부터 기간 이내에 이루어짐)
-    exempt := fun w (x, i, a) => (∃ e : Entity, ((OT.evaluative "정당한 사유" "L012045.A22" w x) ∧ (∃ f : Entity, ((«사유소멸» w f x) ∧ (∃ auto5 : Entity, ((«60일» w auto5) ∧ («기한내» w e f auto5))))))) }
+    exempt := fun w (x, i, a) => (∃ e : Entity, ((OT.evaluative "정당한 사유" "L012045.A22" w x) ∧ (∃ f : Entity, ((«사유소멸» w f x) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { days := 60 })) ∧ («기한내» w e f auto5))))))) }
 
 --| 기초연금법 · L012045.A23 · 규범 N1 (declaration)
 --| 5년 미행사 시 시효 소멸이라는 자동 효과로 보아 constitutive 해석이 적절하나, 선언 슬롯 종류를 따름. 대상 x 는 권리 보유자로 암묵 결속
@@ -1177,7 +1168,7 @@ def A24.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, y) => True
     --| 조건: 산정 (x 가 사건 e 로 c 를 산정한다), 10원미만 (금액 y 가 10원 미만임)
-    cond := fun w (x, e, y) => ((«산정/2» w e y) ∧ («10원미만» w y))
+    cond := fun w (x, e, y) => ((«산정/2» w e y) ∧ (Quantity.denotes w y (.bound .lt (.money 10))))
     --| 행위: 끝수절사 (e 는 금액 y 의 10원 미만 부분을 계산에서 제외하는 행위)
     act := fun w (x, e, y) => («끝수절사» w e y) }
 

@@ -42,7 +42,9 @@ opaque «통지/1» : World → Entity → Prop
 opaque «특별자치시장·특별자치도지사·시장·군수·구청장» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «확인조사/2» : World → Entity → Entity → Prop
-opaque «횟수2회이상» : World → Entity → Entity → Prop
+
+opaque «□□정함» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «횟수□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «금전» : World → Entity → Prop
 
@@ -157,8 +159,6 @@ opaque «필요사항정함» : World → Entity → Entity → Prop
 opaque «지급수단» : World → Entity → Entity → Prop
 
 opaque «주거급여실시사항» : World → Entity → Prop
-
-opaque «제10조14조정함» : World → Entity → Prop
 
 opaque «보장법준용» : World → Entity → Prop
 
@@ -448,10 +448,6 @@ opaque «정보검색복제» : World → Entity → Entity → Prop
 
 opaque «정보시스템정보» : World → Entity → Prop
 
-opaque «징역3년이하처함» : World → Entity → Prop
-
-opaque «벌금3천만원이하처함» : World → Entity → Prop
-
 opaque «정보자료» : World → Entity → Prop
 
 opaque «주거급여받게하다» : World → Entity → Entity → Prop
@@ -641,7 +637,7 @@ def A9.N1 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 주거급여실시사항 (x 는 주거급여의 신청·결정·변경 등 실시에 관한 사항), 제10조14조정함 (x 는 제10조부터 제14조까지에서 정한 사항)
-    cond := fun w x => ((«주거급여실시사항» w x) ∧ ¬ («제10조14조정함» w x))
+    cond := fun w x => ((«주거급여실시사항» w x) ∧ ¬ («□□정함» (.ref "L011995.A10") (.ref "L011995.A14") w x))
     --| 행위: 보장법준용 (x 는 국민기초생활 보장법을 준용하여 적용되는 사항)
     act := fun w x => («보장법준용» w x) }
 
@@ -893,7 +889,7 @@ def A14.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 보장기관 (x 는 주거급여를 실시하는 국가 또는 지방자치단체)
     subject := fun w (x, y, k, c) => («보장기관» w x)
     --| 조건: 수급권자 (x 는 주거급여를 받을 수 있는 자격을 가진 사람), 자료제출요구 (사건 e 는 c 에 대한 자료제출 요구 또는 조사를 거부·방해·기피하는 행위), 거부방해기피 (x 가 사건 e 에서 자료제출 요구 또는 조사를 거부·방해·기피함), 주거급여신청 (x 는 주거급여신청)
-    cond := fun w (x, y, k, c) => ((«수급권자» w y) ∧ («자료제출요구» w k c) ∧ («거부방해기피» w y k) ∧ («주거급여신청» w c) ∧ («횟수2회이상» w y k))
+    cond := fun w (x, y, k, c) => ((«수급권자» w y) ∧ («자료제출요구» w k c) ∧ («거부방해기피» w y k) ∧ («주거급여신청» w c) ∧ («횟수□» (.bound .ge (.count 2 "회")) w y k))
     --| 행위: 각하 (사건 e 는 주거급여신청 c 를 각하하는 행위)
     act := fun w (x, y, k, c) => (∃ e : Entity, ((«각하/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -1113,7 +1109,8 @@ def A22.N1 : SanctionB :=
     --| 부과 요건: 정보훼손 (x 가 사건 e 에서 정보시스템의 정보를 훼손함), 접근권한초과 (x 가 사건 k 에서 허용된 접근권한을 넘어 행위함)
     trigger := fun w x => (∃ e : Entity, ((«정보훼손» w e x) ∧ («접근권한초과» w e x)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 주거급여법 · L011995.A24 · 형벌 (필수, 법원)
 def A24.P1 : SanctionB :=
@@ -1123,7 +1120,8 @@ def A24.P1 : SanctionB :=
     --| 부과 요건: 주거급여 (x 는 주거급여), 속임수부정방법 (x 는 속임수나 그 밖의 부정한 방법 (불확정 수단)), 주거급여받다 (x 가 사람 i 로 하여금 (또는 스스로) 주거급여를 받게 하는 행위의 주체 관계, 속임수·부정한 방법을 수단으로 함)
     trigger := fun w x => (∃ i : Entity, ((«주거급여» w i) ∧ (OT.evaluative "속임수나 그 밖의 부정한 방법" "L011995.A24" w x) ∧ («주거급여받다» w x i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 주거급여법 · L011995 · 간주 «주거급여를 실시한 것»
 def A16.P1 : Deeming :=

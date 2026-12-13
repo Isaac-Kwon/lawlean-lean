@@ -1,0 +1,42 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조5호법률",
+   "owner": "A11.N1",
+   "src": "L014609.A11",
+   "status": "typed",
+   "stem": "□법률",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014609.A2.I5"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항위임",
+   "owner": "A20.N2",
+   "src": "L014609.A20.P2",
+   "status": "typed",
+   "stem": "□위임",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014609.A20.P1"
+    }
+   ]
+  }
+ ]
+}

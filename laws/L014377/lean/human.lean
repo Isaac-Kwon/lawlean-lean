@@ -50,6 +50,8 @@ opaque «평가결과공개/1» : World → Entity → Prop
 opaque «평가실시/1» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 
+opaque «검사□전» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «환경» : World → Entity → Prop
@@ -892,7 +894,7 @@ def A18.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 검사예정 (a 는 검사를 하려는 사건), 검사계획 (c 는 검사의 일시·목적·내용을 포함한 계획)
     cond := fun w (x, k, a, e) => (∃ c : Entity, ((«검사예정» w a k) ∧ Sym.«행위자» w a x ∧ («검사계획» w c) ∧ Sym.«대상» w a k))
     --| 행위: 검사계획 (c 는 검사의 일시·목적·내용을 포함한 계획), 검사7일전 (사건 a 로부터 검사 e 는 7일 전이어야 함)
-    act := fun w (x, k, a, e) => (∃ e c : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e k ∧ Sym.«내용» w e c ∧ («검사계획» w c) ∧ (Sym.timely "검사 7일 전까지" "L014377.A18.P3" w a e)))
+    act := fun w (x, k, a, e) => (∃ e c : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e k ∧ Sym.«내용» w e c ∧ («검사계획» w c) ∧ («검사□전» (.period { days := 7 }) w a e)))
     --| 면제: 긴급검사필요 (검사를 긴급히 할 필요가 있음), 사전통지무효 (사전 알림이 검사 목적을 달성할 수 없게 함)
     exempt := fun w (x, k, a, e) => ((OT.evaluative "긴급히 검사할 필요가 있거나" "L014377.A18.P3" w a) ∨ (OT.evaluative "미리 알리면 검사의 목적을 달성할 수 없다고 인정되는 경우" "L014377.A18.P3" w a)) }
 

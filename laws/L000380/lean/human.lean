@@ -27,7 +27,6 @@ opaque «외국인어업상황» : World → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «정선명령/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제1항제2호에따른한도설정시점» : World → Entity → Prop
 opaque «주변외국수역어업상황» : World → Entity → Prop
 opaque «특정금지구역아님» : World → Entity → Prop
 opaque «포획채취/2» : World → Entity → Entity → Prop
@@ -36,6 +35,8 @@ opaque «허가사항표지/1» : World → Entity → Prop
 opaque «허가증» : World → Entity → Prop
 opaque «허가증발급/1» : World → Entity → Prop
 opaque «허가하다» : World → Entity → Entity → Entity → Prop
+
+opaque «□에따른한도설정시점» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -98,8 +99,6 @@ opaque «양식산업발전법» : World → Entity → Prop
 opaque «수산자원관리법» : World → Entity → Prop
 
 opaque «협정규정사항» : World → Entity → Entity → Prop
-
-opaque «배타적경제수역법_제5조1항» : World → Entity → Prop
 
 opaque «대통령령법령» : World → Entity → Prop
 def «대통령령법령».delegated : Delegated Unit :=
@@ -538,7 +537,7 @@ def A6.N2 : NormB (Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, y) => («해양수산부장관» w x)
     --| 조건: 어획량한도정함 (제1항제2호 어획량 한도 c 를 정하는 행위)
-    cond := fun w (x, y) => ((«어획량한도정함» w y) ∧ Sym.«행위자» w y x ∧ (∃ b : Entity, ((«제1항제2호에따른한도설정시점» w b) ∧ Sym.«대상» w y b)))
+    cond := fun w (x, y) => ((«어획량한도정함» w y) ∧ Sym.«행위자» w y x ∧ (∃ b : Entity, ((«□에따른한도설정시점» (.ref "L000380.A6.P1.I2") w b) ∧ Sym.«대상» w y b)))
     --| 행위: 고려 (x 가 사항 y 를 종합적으로 고려함)
     act := fun w (x, y) => (∃ e : Entity, ((«고려/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«수산자원동향» w auto4) ∧ Sym.«대상» w e auto4)) ∧ (∃ auto5 : Entity, ((«대한민국어업자어획실태» w auto5) ∧ Sym.«대상» w e auto5)) ∧ (∃ auto6 : Entity, ((«외국인어업상황» w auto6) ∧ Sym.«대상» w e auto6)) ∧ (∃ auto7 : Entity, ((«주변외국수역어업상황» w auto7) ∧ Sym.«대상» w e auto7)))) }
 
@@ -810,7 +809,8 @@ def A16_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, ((Sym.NormB.violatedBy A4.N1 w (x, i, k)) ∨ (Sym.NormB.violatedBy A5.N1 w (x, i, k))))
     capOk := fun w x m => (True → m ≤ 1500000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 1500000000)))] }
 
 --| 배타적 경제수역에서의 외국인어업 등에 대한 주권적 권리의 행사에 관한 법률 · L000380.A17.I2 · 형벌 (필수, 법원)
 def A17.I2 : SanctionB :=
@@ -820,7 +820,8 @@ def A17.I2 : SanctionB :=
     --| 부과 요건: 허가조건위반 (x 가 제10조의 제한 또는 조건(변경된 것 포함)을 위반함 (i: 제한·조건))
     trigger := fun w x => (∃ i : Entity, («허가조건위반» w x i))
     capOk := fun w x m => (True → m ≤ 600000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 600000000)))] }
 
 --| 배타적 경제수역에서의 외국인어업 등에 대한 주권적 권리의 행사에 관한 법률 · L000380.A17.I3 · 형벌 (필수, 법원)
 def A17.I3 : SanctionB :=
@@ -830,7 +831,8 @@ def A17.I3 : SanctionB :=
     --| 부과 요건: 옮겨싣기 (x 가 어획물·제품을 다른 선박에 옮겨 싣거나 받아 싣는 행위 (제11조 위반))
     trigger := fun w x => (∃ i : Entity, («옮겨싣기» w x i))
     capOk := fun w x m => (True → m ≤ 600000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 600000000)))] }
 
 --| 배타적 경제수역에서의 외국인어업 등에 대한 주권적 권리의 행사에 관한 법률 · L000380.A17.I4 · 형벌 (필수, 법원)
 def A17.I4 : SanctionB :=
@@ -840,7 +842,8 @@ def A17.I4 : SanctionB :=
     --| 부과 요건: 정지명령위반 (x 가 제13조에 따른 어업활동 정지명령을 위반함 (i: 정지명령))
     trigger := fun w x => (∃ i : Entity, («정지명령위반» w x i))
     capOk := fun w x m => (True → m ≤ 600000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 600000000)))] }
 
 --| 배타적 경제수역에서의 외국인어업 등에 대한 주권적 권리의 행사에 관한 법률 · L000380.A17.I5 · 형벌 (필수, 법원)
 def A17.I5 : SanctionB :=
@@ -850,7 +853,8 @@ def A17.I5 : SanctionB :=
     --| 부과 요건: 준용규정위반어업 (x 가 제14조제1항에 따라 준용되는 규정을 위반하여 어업활동을 함 (i: 어업활동))
     trigger := fun w x => (∃ i : Entity, («준용규정위반어업» w x i))
     capOk := fun w x m => (True → m ≤ 600000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 600000000)))] }
 
 --| 배타적 경제수역에서의 외국인어업 등에 대한 주권적 권리의 행사에 관한 법률 · L000380.A17_2 · 벌금 (재량, 법원)
 def A17_2 : SanctionB :=
@@ -860,7 +864,8 @@ def A17_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A6_2.N1 w (x, y, e)))
     capOk := fun w x m => (True → m ≤ 300000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 300000000)))] }
 
 --| 배타적 경제수역에서의 외국인어업 등에 대한 주권적 권리의 행사에 관한 법률 · L000380 · 벌금 (필수, 법원)
 def A20.P1 : SanctionB :=

@@ -14,7 +14,6 @@ opaque «결의/1» : World → Entity → Prop
 opaque «공시/1» : World → Entity → Prop
 opaque «관계인» : World → Entity → Prop
 opaque «권한증표» : World → Entity → Prop
-opaque «기한내20일» : World → Entity → Entity → Prop
 opaque «법» : World → Entity → Entity → Prop
 opaque «사무재산검사/1» : World → Entity → Prop
 opaque «수익사업/1» : World → Entity → Prop
@@ -31,6 +30,8 @@ opaque «정관/1» : World → Entity → Prop
 opaque «제출요구/1» : World → Entity → Prop
 opaque «증표제시/1» : World → Entity → Prop
 opaque «필요인정» : World → Entity → Prop
+
+opaque «기한내□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «설립지원육성» : World → Entity → Prop
 
@@ -719,7 +720,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 소집요구 (사건 e 에서 x 가 이사회 소집을 요구한다), 재적이사과반수 (x 는 재적이사 과반수다), 감사 (x 는 법인·회사 y 의 감사)
     cond := fun w (x, i, r) => (∃ r : Entity, ((«소집요구» w r x) ∧ ((«재적이사과반수» w r) ∨ («감사/1» w r))))
     --| 행위: 이사회소집 (x 가 사건 e 로 이사회를 소집한다)
-    act := fun w (x, i, r) => (∃ e : Entity, ((«이사회소집/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기한내20일» w e r))) }
+    act := fun w (x, i, r) => (∃ e : Entity, ((«이사회소집/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기한내□» (.period { days := 20 }) w e r))) }
 
 --| 지방자치단체출연 연구원의 설립 및 운영에 관한 법률 · L002041.A11.P2 · 규범 N3 (permission)
 def A11.N3 : NormB (Entity × Entity × Entity) :=

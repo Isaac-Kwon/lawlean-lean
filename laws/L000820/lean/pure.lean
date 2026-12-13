@@ -76,6 +76,8 @@ opaque Teukbyeoljachisijang : World → Entity → Prop
 opaque Haengjeongcheongcheobun : World → Entity → Entity → Prop
 opaque Hoegyeyeondo : World → Entity → Prop
 
+opaque QCheyuksiseoleop : Quantity.Value → World → Entity → Prop
+
 opaque Jangryeo : World → Entity → Entity → Prop
 
 opaque Mokjeok : World → Entity → Entity → Prop
@@ -379,8 +381,6 @@ opaque Myeonjeokjehan : World → Entity → Entity → Prop
 opaque Siseolmul : World → Entity → Prop
 
 opaque Bujimyeonjeok : World → Entity → Prop
-
-opaque Je10jocheyuksiseoleop : World → Entity → Prop
 
 opaque Munhwacheyukgwangwangburyeong : World → Entity → Prop
 def Munhwacheyukgwangwangburyeong.delegated : Delegated Unit :=
@@ -1237,7 +1237,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L000820.A11.P2"
     kind := .permission
     subject := fun w (x, s, c) => (Munhwacheyukgwangwangbujanggwan w x)
-    cond := fun w (x, s, c) => ((Je10jocheyuksiseoleop w c) ∧ (Sym.evaluative2 "건전한 육성을 위하여 필요하다고 인정하면" "L000820" w c x) ∧ (Sym.evaluative2 "체육시설의 이용 및 운영에 지장이 없는 범위에서" "L000820" w c s))
+    cond := fun w (x, s, c) => ((QCheyuksiseoleop (.ref "L000820.A10") w c) ∧ (Sym.evaluative2 "건전한 육성을 위하여 필요하다고 인정하면" "L000820" w c x) ∧ (Sym.evaluative2 "체육시설의 이용 및 운영에 지장이 없는 범위에서" "L000820" w c s))
     act := fun w (x, s, c) => (∃ e : Entity, ((Myeonjeokjehan1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e s)) }
 
 def A12.N1 : NormB (Entity × Entity × Entity × Entity) :=

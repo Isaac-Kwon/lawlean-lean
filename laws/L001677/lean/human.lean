@@ -28,13 +28,18 @@ opaque «연락/1» : World → Entity → Prop
 opaque «요구» : World → Entity → Prop
 opaque «임시유치/1» : World → Entity → Prop
 opaque «자» : World → Entity → Prop
-opaque «제1항죄» : World → Entity → Prop
-opaque «제3조내지제10조죄» : World → Entity → Prop
 opaque «조회» : World → Entity → Prop
 opaque «지방법원판사» : World → Entity → Prop
 opaque «체포/2» : World → Entity → Entity → Prop
 opaque «출석요구/1» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
+
+opaque «□□죄» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□내지□죄» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «최저법정형□» : Quantity.Value → World → Entity → Prop
+
+opaque «노조법제39조적용» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -82,8 +87,6 @@ opaque «군사상기밀» : World → Entity → Prop
 
 opaque «탐지수집누설전달중개» : World → Entity → Entity → Entity → Prop
 
-opaque «제1항제1호내지제4호해당» : World → Entity → Entity → Prop
-
 opaque «제1항제5호6호해당» : World → Entity → Entity → Prop
 
 opaque «미수» : World → Entity → Entity → Prop
@@ -130,8 +133,6 @@ opaque «무기제공» : World → Entity → Entity → Prop
 
 opaque «범의인식» : World → Entity → Entity → Prop
 
-opaque «제3조8조죄» : World → Entity → Prop
-
 opaque «재산이익제공» : World → Entity → Entity → Prop
 
 opaque «장소제공» : World → Entity → Entity → Prop
@@ -151,8 +152,6 @@ opaque «본범» : World → Entity → Prop
 opaque «죄인지» : World → Entity → Entity → Prop
 
 opaque «직무유기» : World → Entity → Entity → Prop
-
-opaque «징역10년이하» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -174,8 +173,6 @@ opaque «범죄수사정보공무원» : World → Entity → Prop
 
 opaque «직권남용» : World → Entity → Entity → Prop
 
-opaque «최저법정형2년미만» : World → Entity → Prop
-
 opaque «사형» : World → Entity → Prop
 
 opaque «금고» : World → Entity → Prop
@@ -193,8 +190,6 @@ opaque «집행종료» : World → Entity → Entity → Prop
 opaque «집행확정» : World → Entity → Entity → Prop
 
 opaque «확정후경과» : World → Entity → Entity → Prop
-
-opaque «5년경과» : World → Entity → Entity → Prop
 
 opaque «법정형최고사형» : World → Entity → Entity → Prop
 
@@ -223,8 +218,6 @@ opaque «조합» : World → Entity → Prop
 opaque «범행» : World → Entity → Entity → Prop
 
 opaque «이법죄» : World → Entity → Prop
-
-opaque «노조법제39조적용» : World → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
 
@@ -591,7 +584,7 @@ def A9.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, e, c) => («개인» w x)
     --| 조건: 제3조8조죄 (x 는 이 법 제3조 내지 제8조의 죄 (범죄 행위의 유형)), 범의인식 (x 가 사건 k 의 죄(제3조 내지 제8조)를 범하거나 범하려는 정을 알고 있음), 무기제공 (c 는 사건 e 로 제공된 총포·탄약·화약 등 무기)
-    cond := fun w (x, i, e, c) => ((«제3조8조죄» w i) ∧ («범의인식» w x i) ∧ («무기제공» w e c) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, i, e, c) => ((«□□죄» (.ref "L001677.A3") (.ref "L001677.A8") w i) ∧ («범의인식» w x i) ∧ («무기제공» w e c) ∧ Sym.«행위자» w e x)
     --| 행위: -
     act := fun w (x, i, e, c) => False }
 
@@ -603,7 +596,7 @@ def A9.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, e, c) => («개인» w x)
     --| 조건: 제3조8조죄 (x 는 이 법 제3조 내지 제8조의 죄 (범죄 행위의 유형)), 범의인식 (x 가 사건 k 의 죄(제3조 내지 제8조)를 범하거나 범하려는 정을 알고 있음), 재산이익제공 (c 는 사건 e 로 제공된 금품 기타 재산상의 이익), 장소제공 (c 는 사건 e 로 제공된 잠복·회합·통신·연락을 위한 장소), 편의제공 (c 는 사건 e 로 제공된 기타 방법의 편의)
-    cond := fun w (x, i, e, c) => ((«제3조8조죄» w i) ∧ («범의인식» w x i) ∧ ((«재산이익제공» w e c) ∨ («장소제공» w e c) ∨ («편의제공» w e c)) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, i, e, c) => ((«□□죄» (.ref "L001677.A3") (.ref "L001677.A8") w i) ∧ («범의인식» w x i) ∧ ((«재산이익제공» w e c) ∨ («장소제공» w e c) ∨ («편의제공» w e c)) ∧ Sym.«행위자» w e x)
     --| 행위: -
     act := fun w (x, i, e, c) => False
     --| 면제: 본범친족 (x 와 본범 사이에 친족관계가 있음 (형법 제767조 친족))
@@ -617,7 +610,7 @@ def A9.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, k, a) => («개인» w x)
     --| 조건: 제3조8조죄 (x 는 이 법 제3조 내지 제8조의 죄 (범죄 행위의 유형)), 목적예비음모 (x 가 사건 k 의 죄(제1항)를 범할 목적으로 예비 또는 음모함)
-    cond := fun w (x, i, k, a) => ((«제3조8조죄» w i) ∧ («목적예비음모» w x i))
+    cond := fun w (x, i, k, a) => ((«□□죄» (.ref "L001677.A3") (.ref "L001677.A8") w i) ∧ («목적예비음모» w x i))
     --| 행위: -
     act := fun w (x, i, k, a) => False }
 
@@ -659,7 +652,7 @@ def A12.N2 : NormB (Entity × Entity) :=
     --| 행위: -
     act := fun w (x, e) => True
     --| 면제: 최저법정형2년미만 (그 행위에 대한 법정형의 최저가 2년 미만)
-    exempt := fun w (x, e) => ¬ («최저법정형2년미만» w e) }
+    exempt := fun w (x, e) => ¬ («최저법정형□» (.bound .lt (.period { years := 2 })) w e) }
 
 --| 국가보안법 · L001677.A13 · 규범 N1 (constitutive)
 --| 원문 '이 법, 군형법 제13조·제15조 또는 형법 제2편 제1장·제2장의 죄를 범하여 금고 이상의 형의 선고를 받고 …' 에서 전제 범죄(h)와 범행(k)을 구분. 집행종료·확정 후 5년 경과의 시점 결속은 원문 'a' 등으로 명시되지 않아 암묵적 결속. 가중 사유 중 일부 조항 번호는 원문 그대로 특수가중대상에 흡수.
@@ -669,7 +662,7 @@ def A13.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k) => («사람» w x)
     --| 조건: 특수가중대상 (x 는 제13조가 가중 대상으로 든 국가보안법 제3·4·5·6·7·8·9조 등의 죄), 범행 (x 가 죄 c 를 범함), 금고이상선고 (사람 x 가 행위 k 에 대해 금고 이상의 형의 선고를 받음), 집행종료 (사람 x 가 선고된 형의 집행을 종료함), 집행확정 (사람 x 에 대해 형의 집행이 받지 않기로 확정됨), 5년경과 (시점 a 로부터 5년이 경과함), 반국가단체범죄 (국가보안법 제13조 특수가중의 전제가 되는 죄의 범위)
-    cond := fun w (x, k) => (∃ h : Entity, (((«특수가중대상» w k) ∧ («범행» w x k) ∧ (∃ h : Entity, ((«금고이상선고» w x h) ∧ ¬ («집행종료» w x h)))) ∨ ((∃ h : Entity, ((«금고이상선고» w x h) ∧ («집행확정» w x h) ∧ («5년경과» w x h))) ∧ («반국가단체범죄» w h))))
+    cond := fun w (x, k) => (∃ h : Entity, (((«특수가중대상» w k) ∧ («범행» w x k) ∧ (∃ h : Entity, ((«금고이상선고» w x h) ∧ ¬ («집행종료» w x h)))) ∨ ((∃ h : Entity, ((«금고이상선고» w x h) ∧ («집행확정» w x h) ∧ (Quantity.span .ge ({ years := 5 }) w x h))) ∧ («반국가단체범죄» w h))))
     --| 행위: 법정형최고사형 (죄 k 에 대한 법정형의 최고를 사형으로 함)
     act := fun w (x, k) => («법정형최고사형/1» w k) }
 
@@ -741,7 +734,7 @@ def A19.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, e) => («지방법원판사» w x)
     --| 조건: 사법경찰관신청 (i 에 대해 사법경찰관이 검사에게 신청하였다), 검사청구 (i 에 대해 검사의 청구가 있었다), 수사계속상당 (x 의 수사 계속에 상당한 이유가 있다)
-    cond := fun w (x, i, e) => ((«제3조내지제10조죄» w i) ∧ («사법경찰관신청» w i) ∧ («검사청구» w i) ∧ (OT.evaluative "수사를 계속함에 상당한 이유" "L001677.A19.P1" w i))
+    cond := fun w (x, i, e) => ((«□내지□죄» (.ref "L001677.A3") (.ref "L001677.A10") w i) ∧ («사법경찰관신청» w i) ∧ («검사청구» w i) ∧ (OT.evaluative "수사를 계속함에 상당한 이유" "L001677.A19.P1" w i))
     --| 행위: 구속기간연장허가 (판사 x 가 사건 i 에 대해 구속기간 연장 e 를 허가함), 연장차수 (연장 e 는 차수 n 에 해당 (1차 또는 2차))
     act := fun w (x, i, e) => (∃ e : Entity, ((«구속기간연장허가» w x i e) ∧ (∃ auto3 : Entity, ((«수1» w auto3) ∧ («연장차수» w e auto3))))) }
 
@@ -753,7 +746,7 @@ def A19.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, e) => («지방법원판사» w x)
     --| 조건: 검사청구 (i 에 대해 검사의 청구가 있었다), 수사계속상당 (x 의 수사 계속에 상당한 이유가 있다)
-    cond := fun w (x, i, e) => ((«제1항죄» w i) ∧ («검사청구» w i) ∧ (OT.evaluative "수사를 계속함에 상당한 이유" "L001677.A19.P1" w i))
+    cond := fun w (x, i, e) => ((«□죄» (.ref "L001677.A19.P1") w i) ∧ («검사청구» w i) ∧ (OT.evaluative "수사를 계속함에 상당한 이유" "L001677.A19.P1" w i))
     --| 행위: 구속기간연장허가 (판사 x 가 사건 i 에 대해 구속기간 연장 e 를 허가함), 연장차수 (연장 e 는 차수 n 에 해당 (1차 또는 2차))
     act := fun w (x, i, e) => (∃ e : Entity, ((«구속기간연장허가» w x i e) ∧ (∃ auto4 : Entity, ((«수2» w auto4) ∧ («연장차수» w e auto4))))) }
 
@@ -904,7 +897,8 @@ def A3.P1.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A3.N3 w (x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 국가보안법 · L001677.A3.P1.I3 · 형벌 (필수, 법원)
 def A3.P1.I3 : SanctionB :=
@@ -914,7 +908,8 @@ def A3.P1.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A3.N4 w (x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 2 })))] }
 
 --| 국가보안법 · L001677.A3.P2 · 형벌 (필수, 법원)
 def A3.P2 : SanctionB :=
@@ -924,7 +919,8 @@ def A3.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A3.N5 w (x, y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 2 })))] }
 
 --| 국가보안법 · L001677.A3.P4 · 형벌 (필수, 법원)
 def A3.P4 : SanctionB :=
@@ -934,7 +930,8 @@ def A3.P4 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ k : Entity, (Sym.NormB.violatedBy A3.N7 w (x, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 2 })))] }
 
 --| 국가보안법 · L001677.A3.P5 · 형벌 (필수, 법원)
 def A3.P5 : SanctionB :=
@@ -944,7 +941,8 @@ def A3.P5 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ k : Entity, (Sym.NormB.violatedBy A3.N8 w (x, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 국가보안법 · L001677.A6.P1 · 형벌 (필수, 법원)
 def A6.P1 : SanctionB :=
@@ -954,7 +952,8 @@ def A6.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A6.N1 w (x, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 국가보안법 · L001677.A6.P2 · 형벌 (필수, 법원)
 def A6.P2 : SanctionB :=
@@ -964,7 +963,8 @@ def A6.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A6.N2 w (x, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 국가보안법 · L001677.A6.P4 · 형벌 (필수, 법원)
 def A6.P4 : SanctionB :=
@@ -984,7 +984,8 @@ def A6.P5 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a : Entity, (Sym.NormB.violatedBy A6.N4 w (x, a)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 국가보안법 · L001677.A6.P6 · 형벌 (필수, 법원)
 def A6.P6 : SanctionB :=
@@ -994,7 +995,8 @@ def A6.P6 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a : Entity, (Sym.NormB.violatedBy A6.N5 w (x, a)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 2 })))] }
 
 --| 국가보안법 · L001677.A8.P1 · 형벌 (필수, 법원)
 def A8.P1 : SanctionB :=
@@ -1004,7 +1006,8 @@ def A8.P1 : SanctionB :=
     --| 부과 요건: 위태인식 (a 는 국가의 존립·안전이나 자유민주적 기본질서를 위태롭게 한다는 정을 알고 있음), 반국가단체구성원 (x 는 반국가단체의 구성원 또는 그 지령을 받은 자), 연락 (사건 e 는 회합·통신 기타의 방법으로 한 연락)
     trigger := fun w x => (∃ y : Entity, (∃ e a : Entity, ((«위태인식» w a) ∧ («반국가단체구성원» w y) ∧ («연락/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 국가보안법 · L001677.A9.P1 · 형벌 (필수, 법원)
 def A9.P1 : SanctionB :=
@@ -1014,7 +1017,8 @@ def A9.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e i : Entity, (Sym.NormB.violatedBy A9.N1 w (x, i, e, c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 국가보안법 · L001677.A9.P2 · 형벌 (필수, 법원)
 def A9.P2 : SanctionB :=
@@ -1024,7 +1028,8 @@ def A9.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e i : Entity, (Sym.NormB.violatedBy A9.N2 w (x, i, e, c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 국가보안법 · L001677.A9.P4 · 형벌 (필수, 법원)
 def A9.P4 : SanctionB :=
@@ -1034,7 +1039,8 @@ def A9.P4 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A9.N4 w (x, i, k, a)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 })))] }
 
 --| 국가보안법 · L001677.A11 · 형벌 (필수, 법원)
 def A11 : SanctionB :=
@@ -1044,6 +1050,7 @@ def A11 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A11.N1 w (x, i, k, a)))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 end Lawlean.Sym.L001677

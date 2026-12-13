@@ -1,0 +1,379 @@
+{
+ "counts": {
+  "ceilings_no_model_cap": 1,
+  "index": 2,
+  "typed": 18,
+  "typed_denotes": 4,
+  "typed_generic": 13,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A101.P2",
+   "model_won": [],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L001865.A101.P2",
+   "status": "no_model_cap"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수12",
+   "owner": "def:광업인날",
+   "src": "L001865.A86_3.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수23",
+   "owner": "def:광업인날",
+   "src": "L001865.A86_3.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "탐사권존속기간7년초과",
+   "owner": "A12.N1",
+   "src": "L001865.A12.P1",
+   "status": "typed",
+   "stem": "탐사권존속기간□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 7
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "채굴권존속기간20년초과",
+   "owner": "A12.N2",
+   "src": "L001865.A12.P2",
+   "status": "typed",
+   "stem": "채굴권존속기간□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 20
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연장기간20년초과",
+   "owner": "A12.N4",
+   "src": "L001865.A12.P3",
+   "status": "typed",
+   "stem": "연장기간□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 20
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "소멸후1년이내",
+   "owner": "A16.N1",
+   "src": "L001865.A16",
+   "status": "typed",
+   "stem": "소멸후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제31조경우",
+   "owner": "A20.N1",
+   "src": "L001865.A20",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001865.A31"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제31조경우",
+   "owner": "A20.N1",
+   "src": "L001865.A20",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001865.A31"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제17조",
+   "owner": "A30.N1",
+   "src": "L001865.A30.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001865.A17"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "행정소송법23조2항",
+   "owner": "A34.N9",
+   "src": "L001865.A34.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001218.A23.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "행정소송법23조2항",
+   "owner": "A34.N9",
+   "src": "L001865.A34.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001218.A23.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "1년이내",
+   "owner": "A40.N1",
+   "src": "L001865.A40.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ot",
+   "name": "1년이상",
+   "owner": "A42_2.N2",
+   "src": "L001865.A42_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간3개월이상",
+   "owner": "A56.N1",
+   "src": "L001865.A56.P1",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "최고기간1개월",
+   "owner": "A56.N3",
+   "src": "L001865.A56.P1",
+   "status": "typed",
+   "stem": "최고기간□",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제67조_허용",
+   "owner": "A69.N1",
+   "src": "L001865.A69",
+   "status": "typed",
+   "stem": "□_허용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001865.A67"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제68조_허용",
+   "owner": "A69.N1",
+   "src": "L001865.A69",
+   "status": "typed",
+   "stem": "□_허용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001865.A68"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1차한정",
+   "owner": "A94.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L001865.A94",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제34조처분대상",
+   "owner": "A99.N1",
+   "src": "L001865.A99",
+   "status": "typed",
+   "stem": "□처분대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001865.A34"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제35조취소대상",
+   "owner": "A99.N1",
+   "src": "L001865.A99",
+   "status": "typed",
+   "stem": "□취소대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001865.A35"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제57조취소대상",
+   "owner": "A99.N1",
+   "src": "L001865.A99",
+   "status": "typed",
+   "stem": "□취소대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001865.A57"
+    }
+   ]
+  }
+ ]
+}

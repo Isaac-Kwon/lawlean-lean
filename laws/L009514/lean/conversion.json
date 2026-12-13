@@ -1,24 +1,28 @@
 {
  "entries": [
   {
-   "ident": "T1gaewolmiman",
-   "term": "<<1개월미만>>"
+   "ident": "QNaejiQHaedang",
+   "term": "<<□내지□해당>>"
   },
   {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
+   "ident": "QSimui",
+   "term": "<<□심의>>"
   },
   {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
+   "ident": "QWiban",
+   "term": "<<□위반>>"
   },
   {
-   "ident": "T3il",
-   "term": "<<3일>>"
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
   },
   {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
+   "ident": "QPyeeophyueopsingo",
+   "term": "<<□폐업휴업신고>>"
+  },
+  {
+   "ident": "QHaedanguisim",
+   "term": "<<□해당의심>>"
   },
   {
    "ident": "Gasangeumbugwa",
@@ -1449,8 +1453,8 @@
    "term": "<<수2>>"
   },
   {
-   "ident": "Suryeonghu6gaewolinae",
-   "term": "<<수령후6개월이내>>"
+   "ident": "SuryeonghuQ",
+   "term": "<<수령후□>>"
   },
   {
    "ident": "Suryojeungbalgeup",
@@ -1737,8 +1741,8 @@
    "term": "<<실시>>"
   },
   {
-   "ident": "Silsijugi3nyeon",
-   "term": "<<실시주기3년>>"
+   "ident": "SilsijugiQ",
+   "term": "<<실시주기□>>"
   },
   {
    "ident": "Siltaejosa",
@@ -2337,14 +2341,6 @@
    "term": "<<의료기사>>"
   },
   {
-   "ident": "Uiryobeop37jojeokyong",
-   "term": "<<의료법37조적용>>"
-  },
-  {
-   "ident": "Uiryobeop38jojeokyong",
-   "term": "<<의료법38조적용>>"
-  },
-  {
    "ident": "Uiryoin",
    "term": "<<의료인>>"
   },
@@ -2437,8 +2433,8 @@
    "term": "<<인체삽입>>"
   },
   {
-   "ident": "Inchesapip1nyeonisang",
-   "term": "<<인체삽입1년이상>>"
+   "ident": "InchesapipQ",
+   "term": "<<인체삽입□>>"
   },
   {
    "ident": "Inchejikganjeopjeopchok",
@@ -2793,30 +2789,6 @@
    "term": "<<제18호사유>>"
   },
   {
-   "ident": "Je1hangje1hopyeeophyueopsingo",
-   "term": "<<제1항제1호폐업휴업신고>>"
-  },
-  {
-   "ident": "Je20josahang",
-   "term": "<<제20조사항>>"
-  },
-  {
-   "ident": "Je25joje1hangsimui",
-   "term": "<<제25조제1항심의>>"
-  },
-  {
-   "ident": "Je26jowiban",
-   "term": "<<제26조위반>>"
-  },
-  {
-   "ident": "Je2honaejije6hohaedang",
-   "term": "<<제2호내지제6호해당>>"
-  },
-  {
-   "ident": "Je34joje1hanghaedanguisim",
-   "term": "<<제34조제1항해당의심>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -2937,6 +2909,10 @@
    "term": "<<제출요구불응>>"
   },
   {
+   "ident": "JechulilbuteoQ",
+   "term": "<<제출일부터□>>"
+  },
+  {
    "ident": "Jechuljaryo",
    "term": "<<제출자료>>"
   },
@@ -3041,8 +3017,8 @@
    "term": "<<준용규정>>"
   },
   {
-   "ident": "Junyongdaesang13joui2",
-   "term": "<<준용대상13조의2>>"
+   "ident": "JunyongdaesangQ",
+   "term": "<<준용대상□>>"
   },
   {
    "ident": "Junhaneunmyeongchingbujeokhap",
@@ -4025,8 +4001,8 @@
    "term": "<<휴업기간>>"
   },
   {
-   "ident": "Hyueopgigan1gaewolmiman",
-   "term": "<<휴업기간1개월미만>>"
+   "ident": "HyueopgiganQ",
+   "term": "<<휴업기간□>>"
   },
   {
    "ident": "Huigwinanchijilhwanja",

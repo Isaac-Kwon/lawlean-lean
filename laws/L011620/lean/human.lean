@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011620
 open Lawlean Lawlean.Sym
 
-opaque «1년이내» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
-opaque «7일전» : World → Entity → Prop
 opaque «가점부여/1» : World → Entity → Prop
 opaque «갖춤/1» : World → Entity → Prop
 opaque «개발/1» : World → Entity → Prop
@@ -111,7 +107,6 @@ opaque «자료제출요구/1» : World → Entity → Prop
 opaque «재검사/3» : World → Entity → Entity → Entity → Prop
 opaque «재평가/1» : World → Entity → Prop
 opaque «접수/1» : World → Entity → Prop
-opaque «제1항적용» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제재유통사업» : World → Entity → Prop
@@ -149,6 +144,12 @@ opaque «해당시도» : World → Entity → Prop
 opaque «행정기관» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «회수명령/1» : World → Entity → Prop
+
+opaque «□사유취소» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «사유경과□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «증진» : World → Entity → Entity → Prop
 
@@ -888,8 +889,6 @@ opaque «복권됨» : World → Entity → Prop
 
 opaque «등록취소» : World → Entity → Entity → Prop
 
-opaque «제1호사유취소» : World → Entity → Prop
-
 opaque «징역실형선고» : World → Entity → Entity → Prop
 
 opaque «집행종료또는면제» : World → Entity → Entity → Prop
@@ -897,8 +896,6 @@ opaque «집행종료또는면제» : World → Entity → Entity → Prop
 opaque «유예기간중» : World → Entity → Prop
 
 opaque «임원» : World → Entity → Entity → Prop
-
-opaque «사유경과2년» : World → Entity → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -1235,8 +1232,6 @@ opaque «보고자료요구» : World → Entity → Entity → Prop
 opaque «지정취소기준» : World → Entity → Prop
 def «지정취소기준».delegated : Delegated Unit :=
   { src := "L011620.A36_6.P2", instrument := "농림축산식품부령", what := "센터의 지정취소 기준 및 절차 등에 필요한 사항" }
-
-opaque «제1호해당» : World → Entity → Prop
 
 opaque «목재산업경영» : World → Entity → Prop
 
@@ -1927,7 +1922,7 @@ def A10_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 지정 (e 는 개체 y 를 목재교육전문가양성기관으로 지정하는 행위)
     act := fun w (x, g, t) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e g ∧ Sym.«내용» w e g))
     --| 면제: 중대사유 (제2항제1호에 따른 사유로 지정이 취소된 경우)
-    exempt := fun w (x, g, t) => ((«중대사유» w g) ∧ («1년이내» w t)) }
+    exempt := fun w (x, g, t) => ((«중대사유» w g) ∧ (Quantity.denotes w t (.bound .le (.period { years := 1 })))) }
 
 --| 목재의 지속가능한 이용에 관한 법률 · L011620.A10_3.P1 · 규범 N1 (permission)
 --| 목적어 목재교육은 정의어 L011620.A2.I7; 효과적 실시 목적 조건은 cond 에 두지 않음
@@ -1999,7 +1994,7 @@ def A10_3.N6 : NormB (Entity) :=
     --| 조건: 인증 (c 는 인증기관이 x 를 인증한 (인증 대상 x))
     cond := fun w c => («인증/1» w c)
     --| 행위: 인증유효기간 (인증 c 의 유효기간이 인증일부터 3년)
-    act := fun w c => (∃ auto8 : Entity, ((«3년» w auto8) ∧ («인증유효기간» w c auto8))) }
+    act := fun w c => (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 3 })) ∧ («인증유효기간» w c auto8))) }
 
 --| 목재의 지속가능한 이용에 관한 법률 · L011620.A10_4.P1 · 규범 N1 (obligation)
 def A10_4.N1 : NormB (Entity × Entity × Entity) :=
@@ -2501,7 +2496,7 @@ def A19_4.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산림청장 (x 는 산림청장)
     subject := fun w (x, y, s) => («산림청장» w x)
     --| 조건: 자격취득 (x 가 자격을 취득)
-    cond := fun w (x, y, s) => (∃ j : Entity, ((«자격취득/2» w y j) ∧ («제1항적용» w y)))
+    cond := fun w (x, y, s) => (∃ j : Entity, ((«자격취득/2» w y j) ∧ («□적용» (.ref "L011620.A19_4.P1") w y)))
     --| 행위: 부정취득 (x 가 거짓이나 그 밖의 부정한 방법으로 자격 y 를 취득함), 정지기간업무수행 (x 가 자격정지 기간 중 업무 y 를 수행함), 검사결과거짓발급 (x 가 제20조에 따른 검사결과통지서 y 를 거짓으로 발급함), 대통령령위반, 자격취소 (x 의 자격을 취소하는 처분), 자격정지 (x 는 자격정지)
     act := fun w (x, y, s) => (((«부정취득» w y s) ∨ («정지기간업무수행» w y s) ∨ («검사결과거짓발급» w y s) ∨ («대통령령위반» w y s)) → (∃ e : Entity, ((«자격취소/3» w e x y) ∨ (¬ ((«부정취득» w y s) ∨ («검사결과거짓발급» w y s) ∨ («정지기간업무수행» w y s)) ∧ (∃ e : Entity, («자격정지/3» w e x y))))))
     --| 면제: -
@@ -2856,7 +2851,7 @@ def A25.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조))
     subject := fun w x => ((«사람» w x) ∨ («법인» w x))
     --| 조건: 파산선고받음 (x 가 사건 k 로 파산선고를 받은 상태), 복권됨 (x 가 복권(형법 제82조)된 상태), 등록취소 (x 의 목재생산업 등록이 사건 e 로 취소된 것), 제1호사유취소 (등록취소가 제1호(파산 미복권) 사유로 된 것), 사유경과2년 (기산점 a 부터 2년이 지나지 아니함 (기간 판정)), 징역실형선고 (x 가 위반 k 로 징역형 실형을 선고받음), 집행종료또는면제 (x 에 대한 형의 집행이 끝나거나(간주 포함) 면제됨, 시점 a), 유예기간중 (x 가 집행유예 기간 중에 있음)
-    cond := fun w x => (∃ k : Entity, (((«파산선고받음» w x k) ∧ ¬ («복권됨» w x)) ∨ (∃ e : Entity, ((«등록취소» w e x) ∧ ¬ («제1호사유취소» w e) ∧ («사유경과2년» w e x))) ∨ (∃ k : Entity, ((«위반» w x k) ∧ (∃ a : Entity, ((«징역실형선고» w a x) ∧ («집행종료또는면제» w a x) ∧ («사유경과2년» w a x))))) ∨ (∃ k : Entity, ((«위반» w x k) ∧ (∃ a : Entity, ((«집행유예선고» w a x) ∧ («유예기간중» w x)))))))
+    cond := fun w x => (∃ k : Entity, (((«파산선고받음» w x k) ∧ ¬ («복권됨» w x)) ∨ (∃ e : Entity, ((«등록취소» w e x) ∧ ¬ («□사유취소» (.ref "L011620.A25.I1") w e) ∧ («사유경과□» (.period { years := 2 }) w e x))) ∨ (∃ k : Entity, ((«위반» w x k) ∧ (∃ a : Entity, ((«징역실형선고» w a x) ∧ («집행종료또는면제» w a x) ∧ («사유경과□» (.period { years := 2 }) w a x))))) ∨ (∃ k : Entity, ((«위반» w x k) ∧ (∃ a : Entity, ((«집행유예선고» w a x) ∧ («유예기간중» w x)))))))
     --| 행위: -
     act := fun w x => False }
 
@@ -2868,7 +2863,7 @@ def A25.N2 : NormB (Entity) :=
     --| 주체: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조)), 임원 (y 가 법인 x 의 임원)
     subject := fun w y => (∃ x : Entity, ((«법인» w x) ∧ («임원» w y x)))
     --| 조건: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조)), 임원 (y 가 법인 x 의 임원), 파산선고받음 (x 가 사건 k 로 파산선고를 받은 상태), 복권됨 (x 가 복권(형법 제82조)된 상태), 등록취소 (x 의 목재생산업 등록이 사건 e 로 취소된 것), 제1호사유취소 (등록취소가 제1호(파산 미복권) 사유로 된 것), 사유경과2년 (기산점 a 부터 2년이 지나지 아니함 (기간 판정)), 징역실형선고 (x 가 위반 k 로 징역형 실형을 선고받음), 집행종료또는면제 (x 에 대한 형의 집행이 끝나거나(간주 포함) 면제됨, 시점 a), 유예기간중 (x 가 집행유예 기간 중에 있음)
-    cond := fun w y => (∃ k x : Entity, ((«법인» w x) ∧ («임원» w y x) ∧ (((«파산선고받음» w y k) ∧ ¬ («복권됨» w y)) ∨ (∃ e : Entity, ((«등록취소» w e y) ∧ ¬ («제1호사유취소» w e) ∧ («사유경과2년» w e y))) ∨ (∃ k : Entity, ((«위반» w y k) ∧ (∃ a : Entity, ((«징역실형선고» w a y) ∧ («집행종료또는면제» w a y) ∧ («사유경과2년» w a y))))) ∨ (∃ k : Entity, ((«위반» w y k) ∧ (∃ a : Entity, ((«집행유예선고» w a y) ∧ («유예기간중» w y))))))))
+    cond := fun w y => (∃ k x : Entity, ((«법인» w x) ∧ («임원» w y x) ∧ (((«파산선고받음» w y k) ∧ ¬ («복권됨» w y)) ∨ (∃ e : Entity, ((«등록취소» w e y) ∧ ¬ («□사유취소» (.ref "L011620.A25.I1") w e) ∧ («사유경과□» (.period { years := 2 }) w e y))) ∨ (∃ k : Entity, ((«위반» w y k) ∧ (∃ a : Entity, ((«징역실형선고» w a y) ∧ («집행종료또는면제» w a y) ∧ («사유경과□» (.period { years := 2 }) w a y))))) ∨ (∃ k : Entity, ((«위반» w y k) ∧ (∃ a : Entity, ((«집행유예선고» w a y) ∧ («유예기간중» w y))))))))
     --| 행위: 등록 (x 가 y 에 대해 등록을 한다)
     act := fun w y => (∃ x : Entity, (∀ e : Entity, ((«등록» w e x) → False))) }
 
@@ -2916,7 +2911,7 @@ def A27.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 합법벌채증명서류 (x 는 합법벌채된 목재·목재제품임을 증명하는 서류)
     cond := fun w (x, d, a) => (∃ e : Entity, (∃ c : Entity, ((«합법벌채증명서류» w c) ∧ Sym.«대상» w e c)))
     --| 행위: 보관 (사건 e: 행위자가 개체를 보관함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, d, a) => (∃ c : Entity, (∃ e : Entity, ((«보관/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto14 : Entity, ((«5년» w auto14) ∧ («기간/2» w e auto14)))))) }
+    act := fun w (x, d, a) => (∃ c : Entity, (∃ e : Entity, ((«보관/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { years := 5 })) ∧ («기간/2» w e auto14)))))) }
 
 --| 목재의 지속가능한 이용에 관한 법률 · L011620.A27.P2 · 규범 N3 (permission)
 def A27.N3 : NormB (Entity × Entity × Entity) :=
@@ -2940,7 +2935,7 @@ def A27.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 검사실시 (사건 e: 공무원이 시설·장비·서류 등을 검사함)
     cond := fun w (x, y, k) => (∃ e : Entity, ((«검사실시/1» w e) ∧ Sym.«행위자» w e x))
     --| 행위: 사전통지 (사건 e: 검사 일시·이유·내용을 7일 전까지 알림), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, y, k) => (∃ e c : Entity, ((«사전통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (∃ auto15 : Entity, ((«7일전» w auto15) ∧ («기한» w e auto15)))))
+    act := fun w (x, y, k) => (∃ e c : Entity, ((«사전통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (∃ auto15 : Entity, ((«□전» (.period { days := 7 }) w auto15) ∧ («기한» w e auto15)))))
     --| 면제: 검사목적달성불가 (증거인멸 등으로 검사 목적을 달성할 수 없다고 인정됨)
     exempt := fun w (x, y, k) => (∃ e : Entity, («검사목적달성불가» w k e)) }
 
@@ -3634,13 +3629,13 @@ def A36_6.N1 : NormB (Entity × Entity) :=
     --| 주체: 산림청장 (x 는 산림청장)
     subject := fun w (x, c) => («산림청장» w x)
     --| 조건: 센터 (x 는 산림바이오매스에너지센터), 제1호해당 (거짓이나 그 밖의 부정한 방법으로 지정을 받은 경우), 정당한사유 (정당한 사유), 업무수행 (센터 x 가 제36조의5제2항 각 호의 업무 i 를 수행함), 보고자료요구 (제36조의5제4항에 따른 보고 또는 자료 제출 요구 e 에 대해 센터 x 가 거부하거나 거짓으로 응함)
-    cond := fun w (x, c) => ((«센터» w c) ∧ ((«제1호해당» w c) ∨ («지정기준미적합» w c) ∨ (¬ (OT.evaluative "정당한 사유" "L011620.A22.P3" w c) ∧ («업무수행» w c c)) ∨ («보고자료요구» w c c)))
+    cond := fun w (x, c) => ((«센터» w c) ∧ ((«□해당» (.ref "L011620.A36_6.P1.I1") w c) ∨ («지정기준미적합» w c) ∨ (¬ (OT.evaluative "정당한 사유" "L011620.A22.P3" w c) ∧ («업무수행» w c c)) ∨ («보고자료요구» w c c)))
     --| 행위: 취소 (x 는 취소의 의사표시), 시정명령 (e 는 개체 y 에 대한 시정명령)
     act := fun w (x, c) => (∃ e : Entity, (((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c) ∨ (∃ e : Entity, ((«시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c))))
     --| 면제: -
     exempt := fun w (x, c) => False
     --| 대체 이행: 제1호해당 (거짓이나 그 밖의 부정한 방법으로 지정을 받은 경우), 취소 (x 는 취소의 의사표시)
-    alt := fun w (x, c) => ((«제1호해당» w c) → (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))) }
+    alt := fun w (x, c) => ((«□해당» (.ref "L011620.A36_6.P1.I1") w c) → (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))) }
 
 --| 목재의 지속가능한 이용에 관한 법률 · L011620.A37.P1 · 규범 N1 (obligation)
 --| 농림축산식품부령으로 정하는 바에 따름: 방식은 위임, 규범 자체는 의무

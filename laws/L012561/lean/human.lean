@@ -28,13 +28,14 @@ opaque «점자교육원지정/1» : World → Entity → Prop
 opaque «점자정보생산/1» : World → Entity → Prop
 opaque «정보» : World → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
-opaque «제1항요구» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제정/1» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 opaque «학생» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□요구» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -841,7 +842,7 @@ def A12_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공공기관등 (x 는 국가·지방자치단체·공공기관 운영법상 공공기관)
     subject := fun w (x, r, a) => («공공기관등» w x)
     --| 조건: 연간요구현황 (x 는 y 기간의 점자 문서 요구 현황과 제공 실적 자료)
-    cond := fun w (x, r, a) => ((«연간요구현황» w r x) ∧ («제1항요구» w r))
+    cond := fun w (x, r, a) => ((«연간요구현황» w r x) ∧ («□요구» (.ref "L012561.A12_2.P1") w r))
     --| 행위: 정보통신망공개 (e 는 정보통신망을 이용한 공개 사건, 대상 x), 공개기한 (e 는 사건 a 의 정보 x 를 다음해 1월 31일까지 공개한 사건)
     act := fun w (x, r, a) => (∃ e : Entity, ((«정보통신망공개» w e r) ∧ Sym.«행위자» w e x ∧ («기한» w e a) ∧ («공개기한» w e a))) }
 

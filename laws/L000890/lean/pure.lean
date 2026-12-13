@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000890
 open Lawlean Lawlean.Sym
 
-opaque T3nyeoniha : World → Entity → Prop
 opaque Gaeseonpilyo : World → Entity → Prop
 opaque Geobu1 : World → Entity → Prop
 opaque Geonganggeomsa2 : World → Entity → Entity → Prop
@@ -54,7 +53,6 @@ opaque Jakseong1 : World → Entity → Prop
 opaque Jangbi : World → Entity → Prop
 opaque Jeongsingeongangsangtae : World → Entity → Prop
 opaque Jeongham : World → Entity → Prop
-opaque Je2joje3hogamokhakgyo : World → Entity → Prop
 opaque Chamgwanyocheong : World → Entity → Prop
 opaque Chegyejeok : World → Entity → Prop
 opaque Peurogeuraem : World → Entity → Prop
@@ -68,6 +66,9 @@ opaque Haengwigeungeo : World → Entity → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hyeopui3 : World → Entity → Entity → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
+
+opaque QJeokyongjeoe : Quantity.Value → World → Entity → Entity → Prop
+opaque QHakgyo : Quantity.Value → World → Entity → Prop
 
 opaque Bogeongwanrisahang : World → Entity → Prop
 
@@ -236,8 +237,6 @@ opaque Hakgyouisayaksa : World → Entity → Prop
 opaque Geonganggeomsagyeolgwa : World → Entity → Prop
 
 opaque Jiwonbangan : World → Entity → Prop
-
-opaque Je11jojochi : World → Entity → Prop
 
 opaque Gibongyehoek : World → Entity → Prop
 
@@ -459,8 +458,6 @@ opaque Sijanggunsugucheongjang : World → Entity → Prop
 
 opaque Yebangjeopjonggwanribeopjeokyong : World → Entity → Entity → Prop
 
-opaque Uiryobeop27jo1hang : World → Entity → Prop
-
 opaque Uiryobeopjeokyongbaeje : World → Entity → Prop
 
 opaque Hyeong : World → Entity → Prop
@@ -528,8 +525,6 @@ opaque Jamunbatda : World → Entity → Entity → Prop
 opaque Eunggeupcheochi : World → Entity → Prop
 
 opaque Je1hyeongdangnyojeohyeoldanganapilraksiseu : World → Entity → Prop
-
-opaque Uiryobeop27jo1hangjeokyongjeoe : World → Entity → Entity → Prop
 
 opaque Hyeongsachaekim : World → Entity → Entity → Prop
 
@@ -1127,9 +1122,9 @@ def A14.N2 : NormB (Entity × Entity) :=
   { src := "L000890.A14.P2"
     kind := .permission
     subject := fun w (x, y) => (Gwanhalcheong1 w x)
-    cond := fun w (x, y) => ((OT.evaluative "필요하면" "L000890.A14.P1" w y) ∧ ¬ (∃ z : Entity, ((Gyoyukbujanggwan w x) ∧ (Je2joje3hogamokhakgyo w y))) ∧ True)
+    cond := fun w (x, y) => ((OT.evaluative "필요하면" "L000890.A14.P1" w y) ∧ ¬ (∃ z : Entity, ((Gyoyukbujanggwan w x) ∧ (QHakgyo (.ref "L000890.A2.I3.S1") w y))) ∧ True)
     act := fun w (x, y) => (Myeongryeongganeung w x y)
-    exempt := fun w (x, y) => ((Gyoyukbujanggwan w x) ∧ (Je2joje3hogamokhakgyo w y) ∧ (Wiimganeung w x y)) }
+    exempt := fun w (x, y) => ((Gyoyukbujanggwan w x) ∧ (QHakgyo (.ref "L000890.A2.I3.S1") w y) ∧ (Wiimganeung w x y)) }
 
 def A14.N3 : NormB (Entity × Entity) :=
   { src := "L000890.A14.P3"
@@ -1150,7 +1145,7 @@ def A14_2.N2 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w x => True
     cond := fun w x => (∃ e : Entity, ((Wichok1 w e) ∧ Sym.Recipient w e x ∧ (Bogeongyosa w x)))
-    act := fun w x => ¬ (Uiryobeop27jo1hang w x) }
+    act := fun w x => ¬ (Quantity.denotes w x (.ref "L001788.A27.P1")) }
 
 def A14_4.N1 : NormB (Entity × Entity) :=
   { src := "L000890.A14_4.P1"
@@ -1193,7 +1188,7 @@ def A15_2.N2 : NormB (Entity × Entity) :=
   { src := "L000890.A15_2.P1"
     kind := .constitutive
     subject := fun w (x, y) => (Bogeongyosadeung w x)
-    cond := fun w (x, y) => (∃ r : Entity, (Uiryobeop27jo1hangjeokyongjeoe w x r))
+    cond := fun w (x, y) => (∃ r : Entity, (QJeokyongjeoe (.ref "L001788.A27.P1") w x r))
     act := fun w (x, y) => True }
 
 def A15_2.N3 : NormB (Entity × Entity × Entity) :=
@@ -1291,7 +1286,8 @@ def A19.P1 : SanctionB :=
   { src := "L000890.A19.P1", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ e : Entity, (Bimilnuseolwiban w e x))
-    capOk := fun w x m => ((∃ auto11 : Entity, ((T3nyeoniha w auto11) ∧ (Gigan w x auto11))) → m ≤ 30000000)
-    violates := [] }
+    capOk := fun w x m => ((∃ auto11 : Entity, ((Quantity.denotes w auto11 (.bound .le (.period { years := 3 }))) ∧ (Gigan w x auto11))) → m ≤ 30000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 end Lawlean.Sym.L000890

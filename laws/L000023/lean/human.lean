@@ -19,7 +19,6 @@ opaque «수령권자/2» : World → Entity → Entity → Prop
 opaque «우편대체/1» : World → Entity → Prop
 opaque «유효기간끝» : World → Entity → Prop
 opaque «재발행/1» : World → Entity → Prop
-opaque «제24조사유/1» : World → Entity → Prop
 opaque «지급청구/2» : World → Entity → Entity → Prop
 opaque «체신관서취급/1» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
@@ -29,6 +28,10 @@ opaque «폐쇄/1» : World → Entity → Prop
 opaque «포함» : World → Entity → Entity → Prop
 opaque «협의» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «유효기간경과후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -142,8 +145,6 @@ opaque «재발행가능» : World → Entity → Prop
 
 opaque «지급지연일수» : World → Entity → Entity → Prop
 
-opaque «제24조사유» : World → Entity → Entity → Prop
-
 opaque «기간계산» : World → Entity → Entity → Prop
 
 opaque «재발행» : World → Entity → Entity → Prop
@@ -228,8 +229,6 @@ opaque «폐쇄가능» : World → Entity → Prop
 
 opaque «수수료미납» : World → Entity → Entity → Prop
 
-opaque «제20조위반» : World → Entity → Entity → Prop
-
 opaque «이용실적없음» : World → Entity → Entity → Prop
 
 opaque «탈퇴신청» : World → Entity → Entity → Prop
@@ -249,8 +248,6 @@ opaque «소» : World → Entity → Prop
 opaque «청구» : World → Entity → Prop
 
 opaque «지급청구» : World → Entity → Prop
-
-opaque «유효기간경과후3년» : World → Entity → Entity → Prop
 
 opaque «권리소멸» : World → Entity → Entity → Prop
 
@@ -538,7 +535,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기간계산 (e 는 유효기간 산정 계산 사건 (제1항 기간을 계산)), 지급증서 (x 는 지급금을 받을 권리를 증명하기 위해 체신관서가 발행한 증서)
     cond := fun w (e, y, d) => ((«기간계산/1» w e) ∧ Sym.«대상» w e y ∧ («지급증서» w y))
     --| 행위: 지급지연일수 (d 는 제24조 각 호 사유로 지급이 늦어진 일수 (유효기간 계산에서 제외)), 제24조사유 (s 는 제24조 각 호 중 하나에 해당하는 사유 (지급 지연 원인))
-    act := fun w (e, y, d) => (∀ d : Entity, (((«지급지연일수» w d y) ∧ («제24조사유/1» w d)) → ¬ («포함» w d e))) }
+    act := fun w (e, y, d) => (∀ d : Entity, (((«지급지연일수» w d y) ∧ («□사유» (.ref "L000023.A24") w d)) → ¬ («포함» w d e))) }
 
 --| 우편대체법 · L000023.A17 · 규범 N1 (declaration)
 --| 수령권자의 신청을 받아 재발행한다는 절차 조건을 act 에 포함; 신청 존재 여부는 y 로 결속
@@ -633,7 +630,7 @@ def A26.N1 : NormB (Entity × Entity) :=
     --| 주체: 체신관서 (x 는 체신관서)
     subject := fun w (x, i) => («체신관서» w x)
     --| 조건: 계좌 (x 는 우편대체를 위하여 체신관서에 개설된 계좌), 수수료미납 (x 가 계좌 i 에 대해 수수료를 납입하지 아니하거나 납입을 면탈함), 제20조위반 (x 가 제20조를 위반함), 이용실적없음 (계좌 i 에 3년간 이용 실적이 없음), 탈퇴신청 (x 가 탈퇴 신청을 함)
-    cond := fun w (x, i) => (((«계좌» w i) ∧ (∃ j : Entity, ((«수수료미납» w x j) ∧ Sym.«대상» w j i))) ∨ (∃ j : Entity, («제20조위반» w x j)) ∨ (∃ j : Entity, («이용실적없음» w j i)) ∨ (∃ j : Entity, («탈퇴신청» w j x)))
+    cond := fun w (x, i) => (((«계좌» w i) ∧ (∃ j : Entity, ((«수수료미납» w x j) ∧ Sym.«대상» w j i))) ∨ (∃ j : Entity, («□위반» (.ref "L000023.A20") w x j)) ∨ (∃ j : Entity, («이용실적없음» w j i)) ∨ (∃ j : Entity, («탈퇴신청» w j x)))
     --| 행위: 폐쇄 (x 가 계좌 i 를 폐쇄함)
     act := fun w (x, i) => (∃ e : Entity, ((«폐쇄/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -668,7 +665,7 @@ def A27.N1 : NormB (Entity × Entity) :=
     --| 주체: 지급증서 (x 는 지급금을 받을 권리를 증명하기 위해 체신관서가 발행한 증서), 수령권자 (x 는 지급금을 받을 권리가 있는 사람)
     subject := fun w (i, x) => ((«지급증서» w i) ∧ («수령권자/2» w x i))
     --| 조건: 유효기간경과후3년 (x 는 지급증서 i 의 유효기간이 지난 뒤 3년 이내의 시점에 있다), 지급청구 (x 는 지급금의 지급을 청구하는 행위)
-    cond := fun w (i, x) => ((«유효기간경과후3년» w x i) ∧ ¬ («지급청구» w x))
+    cond := fun w (i, x) => ((«유효기간경과후□» (.period { years := 3 }) w x i) ∧ ¬ («지급청구» w x))
     --| 행위: 권리소멸 (x 의 지급금 청구권 i 가 소멸했다)
     act := fun w (i, x) => («권리소멸» w x i) }
 

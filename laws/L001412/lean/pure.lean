@@ -44,6 +44,8 @@ opaque Hoseon1 : World → Entity → Prop
 opaque Hwaldong : World → Entity → Prop
 opaque Hoepiheoga1 : World → Entity → Prop
 
+opaque QJeon : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Mokjeokgyujeong : World → Entity → Entity → Prop
 
 opaque Beopryeong : World → Entity → Prop
@@ -449,7 +451,7 @@ def A2.N7 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001412.A2.P5"
     kind := .obligation
     subject := fun w (e, g, d, a) => (∃ x : Entity, (Gukhoe w x))
-    cond := fun w (e, g, d, a) => ((Byeongyeong w e g) ∧ (Gamsasilsiil1 w d) ∧ (Sym.evaluative2 "감사실시일 7일 전까지" "L001412.A2.P5" w a d))
+    cond := fun w (e, g, d, a) => ((Byeongyeong w e g) ∧ (Gamsasilsiil1 w d) ∧ (QJeon (.period { days := 7 }) w a d))
     act := fun w (e, g, d, a) => (∃ x : Entity, (∃ f : Entity, ((Gamsatongji w f g) ∧ Sym.Actor w f x ∧ Sym.Recipient w f g ∧ Sym.Content w f e))) }
 
 def A3.N1 : NormB (Entity × Entity × Entity) :=

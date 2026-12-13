@@ -26,6 +26,8 @@ opaque «통지대상» : World → Entity → Prop
 opaque «현금신용직불가능» : World → Entity → Prop
 opaque «확보» : World → Entity → Prop
 
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «투명성» : World → Entity → Prop
@@ -108,8 +110,6 @@ opaque «부과대상확대» : World → Entity → Prop
 
 opaque «존속기한» : World → Entity → Entity → Prop
 
-opaque «10년초과» : World → Entity → Prop
-
 opaque «부담금납부의무» : World → Entity → Prop
 
 opaque «납부기한경과» : World → Entity → Entity → Prop
@@ -123,8 +123,6 @@ opaque «가산금등부과» : World → Entity → Entity → Entity → Prop
 opaque «체납» : World → Entity → Entity → Prop
 
 opaque «완납» : World → Entity → Entity → Prop
-
-opaque «제1호가산금» : World → Entity → Prop
 
 opaque «체납기간일수» : World → Entity → Entity → Nat
 
@@ -509,7 +507,7 @@ def A5_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 존속기한 (기한 e 는 부담금 x 의 존속기한 (법령에 명시되는 기한)), 부담금 (x 는 부담금 (법률에 따라 금전적 부담의 부과권한을 부여받은 자가 재화·용역 제공과 관계없이 특정 공익사업과 관련해 부과하는 조세 외 금전지급의무))
     cond := fun w (x, e) => (∃ i : Entity, ((«존속기한» w e i) ∧ («부담금» w i)))
     --| 행위: 10년초과 (기간 e 가 10년을 초과함)
-    act := fun w (x, e) => ¬ («10년초과» w e) }
+    act := fun w (x, e) => ¬ (Quantity.denotes w e (.bound .gt (.period { years := 10 }))) }
 
 --| 부담금관리 기본법 · L009271.A5_3.P1 · 규범 N1 (permission)
 --| 부과권자 x 는 부담금 납부의무자 x 와 같은 주체가 아니라, 납부의무자의 납부기한 경과를 조건으로 하는 권한 규정임. 수범자는 부과권자로 봄
@@ -683,7 +681,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 부담금운용보고서 (x 는 부담금운용보고서)
     cond := fun w (x, d, e) => ((«부담금운용보고서» w d) ∧ («받음» w e x d))
     --| 행위: 부담금운용종합보고서 (x 는 부담금운용종합보고서), 기초 (사건 a 가 보고서 b 를 기초로 함), 국회 (x 는 국회), 5월31일까지 (사건 e 가 기한 안에 일어남)
-    act := fun w (x, d, e) => (∃ g : Entity, ((«부담금운용종합보고서» w g) ∧ («기초» w g d) ∧ («작성» w g) ∧ Sym.«행위자» w g x ∧ (∃ f : Entity, ((«국회» w f) ∧ («제출/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f f ∧ Sym.«대상» w f g ∧ (Sym.evaluative2 "매년 5월 31일까지" "L009271.A7.P2" w f e))))) }
+    act := fun w (x, d, e) => (∃ g : Entity, ((«부담금운용종합보고서» w g) ∧ («기초» w g d) ∧ («작성» w g) ∧ Sym.«행위자» w g x ∧ (∃ f : Entity, ((«국회» w f) ∧ («제출/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f f ∧ Sym.«대상» w f g ∧ («□» (.bound .le (.dayOfYear 5 31)) w f e))))) }
 
 --| 부담금관리 기본법 · L009271.A9.P1 · 규범 N1 (constitutive)
 def A9.N1 : NormB (Entity) :=

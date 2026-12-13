@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001638
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «70세이상» : World → Entity → Prop
 opaque «강사or기능검정원» : World → Entity → Prop
 opaque «개발조사작성/1» : World → Entity → Prop
 opaque «개인형이동장치운전/1» : World → Entity → Prop
@@ -298,10 +296,6 @@ opaque «정차또는주차» : World → Entity → Entity → Prop
 opaque «정차행위/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Entity → Prop
 opaque «정확» : World → Entity → Prop
-opaque «제1항단서» : World → Entity → Prop
-opaque «제2항» : World → Entity → Prop
-opaque «제2항지정» : World → Entity → Prop
-opaque «제2호의경우» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제공하다/1» : World → Entity → Prop
 opaque «제시» : World → Entity → Entity → Prop
@@ -395,6 +389,24 @@ opaque «효력상실/2» : World → Entity → Entity → Prop
 opaque «효력없음» : World → Entity → Prop
 opaque «후진/3» : World → Entity → Entity → Entity → Prop
 opaque «휴대용전화사용/1» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□금지» : Quantity.Value → World → Entity → Prop
+opaque «□단서» : Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□의경우» : Quantity.Value → World → Entity → Prop
+opaque «□제한대상» : Quantity.Value → World → Entity → Prop
+opaque «□지정» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «등록취소후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사유발생후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «우측부분폭□» : Quantity.Value → World → Entity → Prop
+opaque «유효기간□» : Quantity.Value → World → Entity → Prop
+opaque «지정취소후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «처분후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «통보후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «도로위교통장해방지» : World → Entity → Entity → Prop
 
@@ -692,8 +704,6 @@ opaque «중앙좌측통행허용» : World → Entity → Entity → Prop
 opaque «일방통행» : World → Entity → Prop
 
 opaque «우측부분통행불가» : World → Entity → Entity → Prop
-
-opaque «우측부분폭6미터미만» : World → Entity → Prop
 
 opaque «앞지르기» : World → Entity → Entity → Prop
 
@@ -1094,8 +1104,6 @@ opaque «적용제외» : World → Entity → Entity → Prop
 
 opaque «속도제한적용» : World → Entity → Entity → Prop
 
-opaque «제17조제한대상» : World → Entity → Prop
-
 opaque «앞지르기금지» : World → Entity → Prop
 
 opaque «끼어들기금지» : World → Entity → Prop
@@ -1115,8 +1123,6 @@ opaque «정차주차금지» : World → Entity → Prop
 opaque «주차금지» : World → Entity → Prop
 
 opaque «고장조치» : World → Entity → Prop
-
-opaque «제2조제22호가목자동차» : World → Entity → Prop
 
 opaque «적용제외대상범위» : World → Entity → Prop
 def «적용제외대상범위».delegated : Delegated Unit :=
@@ -1159,8 +1165,6 @@ opaque «영업» : World → Entity → Entity → Prop
 opaque «주차» : World → Entity → Entity → Prop
 
 opaque «터널안» : World → Entity → Prop
-
-opaque «5미터이내» : World → Entity → Entity → Prop
 
 opaque «도로공사구역가장자리» : World → Entity → Prop
 
@@ -1578,8 +1582,6 @@ opaque «반대방향진행» : World → Entity → Entity → Prop
 
 opaque «표시상태통행» : World → Entity → Entity → Prop
 
-opaque «제1항의경우» : World → Entity → Prop
-
 opaque «신고대상자» : World → Entity → Prop
 
 opaque «신고증명서» : World → Entity → Prop
@@ -1683,10 +1685,6 @@ opaque «어린이통학버스운전» : World → Entity → Entity → Prop
 opaque «위반정보» : World → Entity → Entity → Prop
 
 opaque «사상사고유발» : World → Entity → Entity → Prop
-
-opaque «제53조위반» : World → Entity → Entity → Prop
-
-opaque «제53조의5위반» : World → Entity → Entity → Prop
 
 opaque «어린이교육시설감독기관» : World → Entity → Prop
 
@@ -1902,8 +1900,6 @@ opaque «긴급자동차운전업무종사» : World → Entity → Prop
 
 opaque «정기교육받음» : World → Entity → Prop
 
-opaque «75세이상» : World → Entity → Prop
-
 opaque «갱신기간내» : World → Entity → Prop
 
 opaque «조건부면허신청» : World → Entity → Prop
@@ -2012,8 +2008,6 @@ opaque «신고방법» : World → Entity → Entity → Prop
 def «신고방법».delegated : Delegated Unit :=
   { src := "L001638.A78", instrument := "행정안전부령", what := "신고의 방법 및 절차 (정하는 바에 따라)" }
 
-opaque «1개월이상» : World → Entity → Prop
-
 opaque «기피» : World → Entity → Entity → Prop
 
 opaque «시정명령» : World → Entity → Prop
@@ -2039,8 +2033,6 @@ opaque «보고위반» : World → Entity → Entity → Prop
 opaque «출입검사방해» : World → Entity → Entity → Prop
 
 opaque «시·도경찰청장» : World → Entity → Prop
-
-opaque «기간1년이내» : World → Entity → Prop
 
 opaque «중대위반» : World → Entity → Prop
 
@@ -2532,15 +2524,11 @@ opaque «심의» : World → Entity → Entity → Prop
 
 opaque «행정심판청구» : World → Entity → Entity → Prop
 
-opaque «통보후90일이내» : World → Entity → Entity → Prop
-
 opaque «공무원의제» : World → Entity → Prop
 
 opaque «공무원아님» : World → Entity → Prop
 
 opaque «위원» : World → Entity → Prop
-
-opaque «처분후60일이내» : World → Entity → Entity → Prop
 
 opaque «확정판결» : World → Entity → Prop
 
@@ -2632,8 +2620,6 @@ opaque «금지사유» : World → Entity → Prop
 
 opaque «금지기간종료» : World → Entity → Prop
 
-opaque «제1항금지» : World → Entity → Prop
-
 opaque «국제면허» : World → Entity → Prop
 
 opaque «국외운전목적» : World → Entity → Prop
@@ -2649,8 +2635,6 @@ opaque «효력정지» : World → Entity → Entity → Prop
 opaque «발급필요사항» : World → Entity → Prop
 def «발급필요사항».delegated : Delegated Unit :=
   { src := "L001638.A98.P5", instrument := "행정안전부령", what := "국제운전면허증의 발급에 필요한 사항" }
-
-opaque «유효기간1년» : World → Entity → Prop
 
 opaque «국제운전면허증발급신청» : World → Entity → Prop
 
@@ -2729,8 +2713,6 @@ opaque «중요사항변경» : World → Entity → Entity → Prop
 opaque «승인받음» : World → Entity → Entity → Prop
 
 opaque «소재지관할» : World → Entity → Entity → Prop
-
-opaque «등록취소후3년이내» : World → Entity → Entity → Prop
 
 opaque «같은장소설립운영» : World → Entity → Entity → Prop
 
@@ -2822,11 +2804,7 @@ opaque «업무부정행위» : World → Entity → Prop
 
 opaque «결격» : World → Entity → Prop
 
-opaque «제76조결격» : World → Entity → Prop
-
 opaque «운전면허미취득» : World → Entity → Prop
-
-opaque «자격취소후3년» : World → Entity → Prop
 
 opaque «자동차» : World → Entity → Prop
 
@@ -2995,8 +2973,6 @@ opaque «학원밖운전교육» : World → Entity → Entity → Prop
 opaque «운전연습시설이용» : World → Entity → Entity → Prop
 
 opaque «광고» : World → Entity → Entity → Prop
-
-opaque «제1항사항» : World → Entity → Prop
 
 opaque «학원등록» : World → Entity → Prop
 
@@ -3302,8 +3278,6 @@ opaque «국제업무» : World → Entity → Prop
 
 opaque «전담기관» : World → Entity → Prop
 
-opaque «6개월이내» : World → Entity → Prop
-
 opaque «지정기준» : World → Entity → Prop
 def «지정기준».delegated : Delegated Unit :=
   { src := "L001638.A147_3.P3", instrument := "대통령령", what := "전담기관 지정·운영·지정취소·업무정지 등에 필요한 사항" }
@@ -3321,8 +3295,6 @@ opaque «방지장치설치자동차» : World → Entity → Entity → Prop
 opaque «효용저하인지» : World → Entity → Entity → Prop
 
 opaque «조건부면허위반대행» : World → Entity → Entity → Entity → Prop
-
-opaque «제68조위반» : World → Entity → Prop
 
 opaque «신호기조작» : World → Entity → Entity → Prop
 
@@ -3581,8 +3553,6 @@ opaque «범칙금납부방법준용» : World → Entity → Prop
 opaque «즉결심판» : World → Entity → Prop
 
 opaque «즉결심판청구» : World → Entity → Entity → Prop
-
-opaque «제163조해당» : World → Entity → Prop
 
 opaque «범칙금납부기간불이행» : World → Entity → Prop
 
@@ -4298,11 +4268,11 @@ def A13.N4 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c) => («차마의운전자» w x)
     --| 조건: 일방통행 (x 는 일방통행 도로), 우측부분통행불가 (도로 x 의 우측 부분으로 통행할 수 없는 사유 y (파손·공사·장애 등)), 우측부분폭6미터미만 (x 는 도로 우측 부분의 폭이 6미터가 되지 아니하는 도로), 앞지르기 (사건 e 에서 차 x 가 차 y 를 앞지른다), 우측부분폭충분하지않음 (x 도로의 우측 부분 폭이 차마 통행에 충분하지 아니함), 가파른비탈길구부러진곳 (x 는 가파른 비탈길의 구부러진 곳)
-    cond := fun w (x, c) => (∃ e : Entity, ((«일방통행» w c) ∨ (∃ k : Entity, («우측부분통행불가» w k c)) ∨ ((«우측부분폭6미터미만» w c) ∧ (∃ y : Entity, («앞지르기/3» w e x y))) ∨ («우측부분폭충분하지않음» w c) ∨ ((«가파른비탈길구부러진곳» w c) ∧ («구간통행방법지정» w c))))
+    cond := fun w (x, c) => (∃ e : Entity, ((«일방통행» w c) ∨ (∃ k : Entity, («우측부분통행불가» w k c)) ∨ ((«우측부분폭□» (.bound .lt (.amount (mkRat 6 1) "m")) w c) ∧ (∃ y : Entity, («앞지르기/3» w e x y))) ∨ («우측부분폭충분하지않음» w c) ∨ ((«가파른비탈길구부러진곳» w c) ∧ («구간통행방법지정» w c))))
     --| 행위: 중앙좌측통행허용 (c 는 차마 x 가 도로의 중앙이나 좌측 부분을 통행하는 사건)
     act := fun w (x, c) => (∃ e : Entity, ((«중앙좌측통행허용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 면제: 우측부분폭6미터미만 (x 는 도로 우측 부분의 폭이 6미터가 되지 아니하는 도로), 앞지르기 (사건 e 에서 차 x 가 차 y 를 앞지른다), 좌측부분확인불가 (x 는 도로의 좌측 부분을 확인할 수 없는 상태), 반대방향교통방해우려 (x 의 행위가 반대 방향의 교통을 방해할 우려가 있음), 앞지르기금지제한 (x 구간에서 안전표지 등으로 앞지르기가 금지되거나 제한됨)
-    exempt := fun w (x, c) => (∃ e : Entity, (((«우측부분폭6미터미만» w c) ∧ (∃ y : Entity, («앞지르기/3» w e x y))) ∧ ((«좌측부분확인불가» w c) ∨ («반대방향교통방해우려» w c) ∨ («앞지르기금지제한» w c)))) }
+    exempt := fun w (x, c) => (∃ e : Entity, (((«우측부분폭□» (.bound .lt (.amount (mkRat 6 1) "m")) w c) ∧ (∃ y : Entity, («앞지르기/3» w e x y))) ∧ ((«좌측부분확인불가» w c) ∨ («반대방향교통방해우려» w c) ∨ («앞지르기금지제한» w c)))) }
 
 --| 도로교통법 · L001638.A13.P5 · 규범 N5 (prohibition)
 def A13.N5 : NormB (Entity × Entity) :=
@@ -5192,7 +5162,7 @@ def A30.N2 : NormB (Entity × Entity) :=
     --| 주체: 긴급자동차 (긴급자동차 정의어)
     subject := fun w (x, i) => («긴급자동차» w x)
     --| 조건: 긴급자동차 (긴급자동차 정의어), 제17조제한대상 (x 는 제17조에 따라 속도를 제한받은 긴급자동차)
-    cond := fun w (x, i) => ((«긴급자동차» w x) ∧ («제17조제한대상» w x))
+    cond := fun w (x, i) => ((«긴급자동차» w x) ∧ («□제한대상» (.ref "L001638.A17") w x))
     --| 행위: 속도제한적용 (x 에 대해 제17조의 속도 제한 규정이 적용됨)
     act := fun w (x, i) => («속도제한적용» w x i)
     --| 면제: -
@@ -5354,7 +5324,7 @@ def A33.N1 : NormB (Entity × Entity) :=
     --| 주체: 운전자 (x 는 차 i 의 운전자)
     subject := fun w (x, y) => («운전자» w x y)
     --| 조건: 차 (x 는 차 (도로에서 운전 대상이 되는 차마)), 터널안 (x 는 터널 안 또는 다리 위 (제1호)), 5미터이내 (x 는 y 로부터 5미터 이내인 곳), 도로공사구역가장자리 (x 는 도로공사 구역의 양쪽 가장자리 (제2호 가목)), 다중이용업소영업장건축물 (x 는 다중이용업소 영업장이 속한 건축물 y), 지정 (x 가 y 를 장소 z 로 지정한다 (시ㆍ도경찰청장 지정)), 시도경찰청장 (x 는 시ㆍ도경찰청장), 위험방지필요 (x 가 y 를 필요하다고 인정 (불확정))
-    cond := fun w (x, y) => (∃ s : Entity, (((«차» w y) ∧ ((«터널안» w y) ∨ (∃ z : Entity, ((«5미터이내» w y z) ∧ ((«도로공사구역가장자리» w z) ∨ («다중이용업소영업장건축물» w z z) ∨ (∃ s : Entity, ((«지정» w s z y) ∧ («시도경찰청장» w s)))))))) ∨ (Sym.evaluative2 "필요하다고 인정하여" "L001638.A33.I3" w s y)))
+    cond := fun w (x, y) => (∃ s : Entity, (((«차» w y) ∧ ((«터널안» w y) ∨ (∃ z : Entity, ((«□» (.bound .le (.amount (mkRat 5 1) "m")) w y z) ∧ ((«도로공사구역가장자리» w z) ∨ («다중이용업소영업장건축물» w z z) ∨ (∃ s : Entity, ((«지정» w s z y) ∧ («시도경찰청장» w s)))))))) ∨ (Sym.evaluative2 "필요하다고 인정하여" "L001638.A33.I3" w s y)))
     --| 행위: 주차 (x 는 차 y 를 정지 상태에 둔다 (주차 정의))
     act := fun w (x, y) => ¬ («주차» w x y) }
 
@@ -6249,7 +6219,7 @@ def A51.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 반대방향진행 (차 x 가 어린이통학버스 y 와 반대방향에서 진행하고 있다), 중앙선없는편도1차로도로 (x 는 중앙선이 설치되지 아니한 도로이거나 편도 1차로인 도로)
     subject := fun w (x, b, e) => (∃ c : Entity, ((«반대방향진행» w x b) ∧ («중앙선없는편도1차로도로» w c)))
     --| 조건: 어린이통학버스 (x 는 어린이통학버스), 정차 (사건 e 는 개체 x 의 정차(5분 이내 주차 외 정지)이다), 어린이통학버스점멸중 (x 가 승하차 표시 장치를 작동 중이다), 제1항의경우 (사건 e 가 제1항의 경우에 해당한다)
-    cond := fun w (x, b, e) => ((«어린이통학버스» w b) ∧ («정차» w e b) ∧ (OT.evaluative "어린이나 영유아가 타고 내리는 중임을 표시하는 점멸등 등의 장치를 작동 중일 때" "L001638.A51.P1" w b) ∧ («제1항의경우» w e))
+    cond := fun w (x, b, e) => ((«어린이통학버스» w b) ∧ («정차» w e b) ∧ (OT.evaluative "어린이나 영유아가 타고 내리는 중임을 표시하는 점멸등 등의 장치를 작동 중일 때" "L001638.A51.P1" w b) ∧ («□의경우» (.ref "L001638.A51.P1") w e))
     --| 행위: 일시정지 (사건 e 에서 차의 바퀴를 일시적으로 완전히 정지시킨다), 확인 (사건 e 에서 x 가 안전을 확인한다), 서행 (사건 e 로 차 c 가 서행을 하는 행위)
     act := fun w (x, b, e) => (∃ e1 e2 : Entity, ((«일시정지/2» w e1 x) ∧ («확인» w e2 x) ∧ («서행» w e x))) }
 
@@ -6512,7 +6482,7 @@ def A53_4.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 경찰서장 (x 는 경찰서장)
     subject := fun w (x, i, k, c, y) => («경찰서장» w x)
     --| 조건: 어린이통학버스운영 (x 가 어린이통학버스 i 를 운영한다), 제53조위반 (x 가 제53조 의무를 위반하였다(행위 i)), 어린이통학버스운전 (x 가 어린이통학버스 i 를 운전한다), 제53조의5위반 (x 가 제53조의5 의무를 위반하였다(행위 i)), 사상사고유발 (사건 k 는 어린이를 사상하는 사고이다), 위반정보 (c 는 사건 k 에 관한 위반 정보(위반 주체·내용)이다)
-    cond := fun w (x, i, k, c, y) => (∃ j : Entity, (((«어린이통학버스운영» w j i) ∧ («제53조위반» w j i)) ∨ ((«어린이통학버스운전» w j i) ∧ («제53조위반» w j i)) ∨ ((«제53조의5위반» w j i) ∧ («어린이통학버스운영» w j i)) ∨ ((«제53조의5위반» w j i) ∧ («어린이통학버스운전» w j i)) ∨ ((«사상사고유발» w k i) ∧ («위반정보» w c k))))
+    cond := fun w (x, i, k, c, y) => (∃ j : Entity, (((«어린이통학버스운영» w j i) ∧ («□위반» (.ref "L001638.A53") w j i)) ∨ ((«어린이통학버스운전» w j i) ∧ («□위반» (.ref "L001638.A53") w j i)) ∨ ((«□위반» (.ref "L001638.A53_5") w j i) ∧ («어린이통학버스운영» w j i)) ∨ ((«□위반» (.ref "L001638.A53_5") w j i) ∧ («어린이통학버스운전» w j i)) ∨ ((«사상사고유발» w k i) ∧ («위반정보» w c k))))
     --| 행위: 어린이교육시설감독기관 (x 는 어린이 교육시설을 감독하는 주무기관의 장이다)
     act := fun w (x, i, k, c, y) => (∃ e : Entity, ((«제공» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («어린이교육시설감독기관» w y))) }
 
@@ -6986,9 +6956,9 @@ def A73.N7 : NormB (Entity × Entity) :=
   { src := "L001638.A73.P5"
     kind := .obligation
     --| 주체: 75세이상 (x 는 75세 이상인 사람), 운전면허받으려함 (x 가 운전면허를 받으려 함)
-    subject := fun w (x, k) => (∃ b : Entity, ((«75세이상» w x) ∧ («운전면허받으려함» w x)))
+    subject := fun w (x, k) => (∃ b : Entity, ((Quantity.ageIs .ge 75 w x) ∧ («운전면허받으려함» w x)))
     --| 조건: 75세이상 (x 는 75세 이상인 사람), 운전면허받으려함 (x 가 운전면허를 받으려 함)
-    cond := fun w (x, k) => ((«75세이상» w x) ∧ («운전면허받으려함» w x))
+    cond := fun w (x, k) => ((Quantity.ageIs .ge 75 w x) ∧ («운전면허받으려함» w x))
     --| 행위: 교통안전교육받음 (x 가 교통안전교육을 받는다)
     act := fun w (x, k) => (∃ e : Entity, ((«교통안전교육받음» w x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -7034,7 +7004,7 @@ def A74.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 시도경찰청장 (x 는 시ㆍ도경찰청장)
     subject := fun w (x, y, z, e0) => («시도경찰청장» w x)
     --| 조건: 지정취소 (x 가 교통안전교육기관 y 의 지정을 제79조에 따라 취소한 사실), 교통안전교육기관 (x 는 시ㆍ도경찰청장이 교통안전교육을 하는 기관으로 지정한 기관이나 시설), 설립운영 (x 가 기관 또는 시설 y 를 설립ㆍ운영한다), 지정취소후3년이내 (지정이 취소된 날부터 3년 이내), 동일장소설립운영 (기관 또는 시설 y 가 지정이 취소된 기관과 같은 장소에서 설립ㆍ운영된다)
-    cond := fun w (x, y, z, e0) => (((«기관이나시설» w y) ∧ (∃ e0 z : Entity, ((«지정취소/1» w e0) ∧ Sym.«대상» w e0 z ∧ («교통안전교육기관» w z) ∧ Sym.«행위자» w e0 z ∧ («설립운영» w z y) ∧ (Sym.evaluative2 "지정이 취소된 날부터 3년 이내" "L001638.A74.P4.I1" w e0 y)))) ∨ (∃ e0 z : Entity, ((«지정취소/1» w e0) ∧ Sym.«대상» w e0 z ∧ («교통안전교육기관» w z) ∧ («동일장소설립운영» w y z) ∧ (Sym.evaluative2 "지정이 취소된 날부터 3년 이내" "L001638.A74.P4.I1" w e0 y))))
+    cond := fun w (x, y, z, e0) => (((«기관이나시설» w y) ∧ (∃ e0 z : Entity, ((«지정취소/1» w e0) ∧ Sym.«대상» w e0 z ∧ («교통안전교육기관» w z) ∧ Sym.«행위자» w e0 z ∧ («설립운영» w z y) ∧ («지정취소후□» (.bound .le (.period { years := 3 })) w e0 y)))) ∨ (∃ e0 z : Entity, ((«지정취소/1» w e0) ∧ Sym.«대상» w e0 z ∧ («교통안전교육기관» w z) ∧ («동일장소설립운영» w y z) ∧ («지정취소후□» (.bound .le (.period { years := 3 })) w e0 y))))
     --| 행위: 지정 (x 가 y 를 장소 z 로 지정한다 (시ㆍ도경찰청장 지정)), 교통안전교육기관 (x 는 시ㆍ도경찰청장이 교통안전교육을 하는 기관으로 지정한 기관이나 시설)
     act := fun w (x, y, z, e0) => ¬ (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto17 : Entity, ((«교통안전교육기관» w auto17) ∧ Sym.«내용» w e auto17)))) }
 
@@ -7222,7 +7192,7 @@ def A81.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w m => True
     --| 행위: 연습운전면허효력 (면허 m 이 효력을 가진다 (효력 기간 1년))
-    act := fun w m => (∃ auto22 : Entity, ((«1년» w auto22) ∧ («연습운전면허효력» w m auto22)))
+    act := fun w m => (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.period { years := 1 })) ∧ («연습운전면허효력» w m auto22)))
     --| 면제: 면허취득 (사람 x 가 면허 m 을 받음), 보통면허 (x 는 제1종 보통면허 또는 제2종 보통면허), 효력상실 (면허 m 의 효력이 잃어짐)
     exempt := fun w m => (∃ x : Entity, ((«면허취득» w x m) ∧ (∃ n : Entity, ((«보통면허» w n) ∧ («면허취득» w x n) ∧ («효력상실» w m))))) }
 
@@ -7554,7 +7524,7 @@ def A87.N2 : NormB (Entity × Entity) :=
   { src := "L001638.A87.P2"
     kind := .obligation
     --| 주체: 운전면허 (c 는 사람 x 에게 부여된 운전면허), 제1종면허 (x 는 제1종 운전면허), 제2종면허 (x 는 제2종 운전면허)
-    subject := fun w (x, e) => ((«운전면허/1» w x) ∧ ((«제1종면허» w x) ∨ ((«제2종면허» w x) ∧ («70세이상» w x))))
+    subject := fun w (x, e) => ((«운전면허/1» w x) ∧ ((«제1종면허» w x) ∨ ((«제2종면허» w x) ∧ (Quantity.ageIs .ge 70 w x))))
     --| 조건: 갱신기간 (시점 t 가 사람 x 의 운전면허증 갱신기간 안에 든다)
     cond := fun w (x, e) => (∃ t : Entity, (Sym.evaluative2 "운전면허증 갱신기간 이내" "L001638.A87.P1" w t x))
     --| 행위: 정기적성검사 (사건 e 에서 x 가 정기 적성검사를 받는다), 한국도로교통공단실시 (정기 적성검사 c 를 한국도로교통공단이 실시한다)
@@ -7716,7 +7686,7 @@ def A91.N1 : NormB (Entity × Entity) :=
     --| 면제: -
     exempt := fun w (x, d) => False
     --| 대체 이행: 기재 (x 가 면허증 y 에 행정안전부령 사항을 기재한다), 갈음 (사건 e 가 발급 d 를 갈음한다)
-    alt := fun w (x, d) => (∃ b : Entity, ((«제2호의경우» w b) ∧ («기재» w x b) ∧ («갈음» w x d))) }
+    alt := fun w (x, d) => (∃ b : Entity, ((«□의경우» (.ref "L001638.A91.P1.I2") w b) ∧ («기재» w x b) ∧ («갈음» w x d))) }
 
 --| 도로교통법 · L001638.A91.P2 · 규범 N2 (declaration)
 def A91.N2 : NormB (Entity) :=
@@ -7854,7 +7824,7 @@ def A94.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 처분이의대상 (x 는 제93조에 따른 운전면허 취소·정지 또는 연습운전면허 취소처분)
     cond := fun w (x, i, a) => ((«처분이의대상» w i) ∧ («이의» w i) ∧ («처분받음» w x i a))
     --| 행위: 이의신청 (x 가 처분 i 에 대해 이의를 신청하는 사건), 시도경찰청장 (x 는 시ㆍ도경찰청장), 처분후60일이내 (사건 e 가 처분 사건 a 로부터 60일 이내), 행정안전부령방식
-    act := fun w (x, i, a) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto31 : Entity, ((«시도경찰청장» w auto31) ∧ Sym.«상대방» w e auto31)) ∧ («처분후60일이내» w e a) ∧ («행정안전부령방식» w e))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto31 : Entity, ((«시도경찰청장» w auto31) ∧ Sym.«상대방» w e auto31)) ∧ («처분후□» (.bound .le (.period { days := 60 })) w e a) ∧ («행정안전부령방식» w e))) }
 
 --| 도로교통법 · L001638.A94.P2 · 규범 N2 (obligation)
 --| 행정안전부령 위임 포함
@@ -7889,7 +7859,7 @@ def A94.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통보받음 (경찰서장 x 가 사건 e 의 통보를 받음)
     cond := fun w (x, a, e) => ((«통보받음» w x a) ∧ ¬ («행정심판청구선행» w x))
     --| 행위: 행정심판청구 (사건 e 에서 x 가 행정심판을 청구함 (y 는 처분)), 통보후90일이내 (사건 e 가 통보 사건 a 로부터 90일 이내)
-    act := fun w (x, a, e) => (∃ c : Entity, ((«행정심판청구/1» w c) ∧ Sym.«행위자» w c x ∧ («통보후90일이내» w c a))) }
+    act := fun w (x, a, e) => (∃ c : Entity, ((«행정심판청구/1» w c) ∧ Sym.«행위자» w c x ∧ («통보후□» (.bound .le (.period { days := 90 })) w c a))) }
 
 --| 도로교통법 · L001638.A94_2 · 규범 N1 (permission)
 --| 여부 확인 목적의 조회 허용; 주체 x 는 시도경찰청장
@@ -7913,7 +7883,7 @@ def A95.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사유발생 (사건 a 에서 사유 발생), 취소처분 (x 가 사람 y 의 운전면허를 취소한다), 정지처분 (x 가 사람 y 의 운전면허 효력을 정지시킨다), 재발급후찾음 (x 가 잃어버린 운전면허증을 다시 발급받은 후 찾음), 보통면허취득 (x 가 연습운전면허증 소지자로서 제1종 또는 제2종 보통면허증을 받음), 갱신 (사건 e 에서 행위자 x 가 운전면허증 y 를 갱신한다)
     cond := fun w (x, a, e) => ((«사유발생» w a x) ∧ ((«취소처분» w a x) ∨ («정지처분» w a x) ∨ («재발급후찾음» w a x) ∨ ((«보통면허취득» w a x) ∨ («갱신» w a x))))
     --| 행위: 시도경찰청장 (x 는 시ㆍ도경찰청장), 주소지 (x 의 주소지 (사람 y 의 주소)), 반납 (x 가 사건 e 로 운전면허증을 반납함(모바일 전자적 반납 포함)), 운전면허증 (x 는 운전면허증), 7일이내 (7일 이내)
-    act := fun w (x, a, e) => (∃ b : Entity, ((«시도경찰청장» w b) ∧ («주소지» w b x) ∧ (∃ e2 : Entity, ((«반납/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 b ∧ (∃ auto32 : Entity, ((«운전면허증» w auto32) ∧ Sym.«대상» w e2 auto32)) ∧ (Sym.evaluative2 "7일 이내" "L001638.A95.P1" w a e2))))) }
+    act := fun w (x, a, e) => (∃ b : Entity, ((«시도경찰청장» w b) ∧ («주소지» w b x) ∧ (∃ e2 : Entity, ((«반납/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 b ∧ (∃ auto32 : Entity, ((«운전면허증» w auto32) ∧ Sym.«대상» w e2 auto32)) ∧ (Quantity.span .le ({ days := 7 }) w a e2))))) }
 
 --| 도로교통법 · L001638.A95.P2 · 규범 N2 (permission)
 def A95.N2 : NormB (Entity × Entity × Entity) :=
@@ -7994,7 +7964,7 @@ def A97.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L001638.A97.P2"
     kind := .obligation
     --| 주체: 제1항금지 (x 는 제1항에 따라 자동차등 운전이 금지된 사람)
-    subject := fun w (x, z, e) => («제1항금지» w x)
+    subject := fun w (x, z, e) => («□금지» (.ref "L001638.A97.P1") w x)
     --| 조건: 금지처분 (시도경찰청장 x 가 사람 y 의 국제면허 운전을 금지하는 처분)
     cond := fun w (x, z, e) => («금지처분» w z x)
     --| 행위: 제출 (사건 e 로 x 가 면허증 y 를 기관 z 에 제출함), 국제면허 (x 는 국제운전면허증 또는 상호인정외국면허증), 지체없이 (사건 a 에서 사건 e 까지 지체 없이 이루어짐)
@@ -8032,7 +8002,7 @@ def A98.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w f => True
     --| 행위: 유효기간1년 (x 의 유효기간은 발급받은 날부터 1년)
-    act := fun w f => («유효기간1년» w f) }
+    act := fun w f => («유효기간□» (.period { years := 1 }) w f) }
 
 --| 도로교통법 · L001638.A98.P3 · 규범 N3 (constitutive)
 def A98.N3 : NormB (Entity × Entity) :=
@@ -8154,7 +8124,7 @@ def A102.N2 : NormB (Entity × Entity) :=
     --| 행위: 효력상실 (면허 m 의 효력이 잃어짐)
     act := fun w (x, c) => («효력상실/2» w c x)
     --| 면제: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조)), 임원 (x 는 법인 y 의 임원), 임원결격사유발생 (법인 y 의 임원 x 에게 제1항제6호 사유가 생긴 날 a), 해임또는교체 (사건 e 로 임원 x 를 해임하거나 다른 사람으로 바꾸어 임명함), 사유발생후3개월이내 (사건 e 가 사유 발생 a 로부터 3개월 이내)
-    exempt := fun w (x, c) => (∃ a e : Entity, (∃ y : Entity, ((«법인» w y) ∧ («임원» w x y) ∧ («임원결격사유발생» w x y a) ∧ («해임또는교체» w e x) ∧ (Sym.timely "그 사유가 발생한 날부터 3개월 이내" "L001638.A102" w a e)))) }
+    exempt := fun w (x, c) => (∃ a e : Entity, (∃ y : Entity, ((«법인» w y) ∧ («임원» w x y) ∧ («임원결격사유발생» w x y a) ∧ («해임또는교체» w e x) ∧ («사유발생후□» (.bound .le (.period { months := 3 })) w a e)))) }
 
 --| 도로교통법 · L001638.A104.P1 · 규범 N1 (permission)
 --| 대통령령 위임에 따라 기준 결정
@@ -8176,7 +8146,7 @@ def A104.N4 : NormB (Entity × Entity) :=
     --| 주체: 시도경찰청장 (x 는 시ㆍ도경찰청장)
     subject := fun w (x, y) => («시도경찰청장» w x)
     --| 조건: 등록취소학원등 (x 는 제113조에 따라 등록 취소된 학원등), 설립운영자 (x 는 학원 y 를 설립·운영하는 자), 등록취소후3년이내 (x 는 y 의 등록 취소일부터 3년 이내)
-    cond := fun w (x, y) => (∃ z : Entity, ((«등록취소학원등» w y) ∨ ((«설립운영자» w z y) ∧ («학감또는부학감» w z) ∧ («등록취소후3년이내» w z y))))
+    cond := fun w (x, y) => (∃ z : Entity, ((«등록취소학원등» w y) ∨ ((«설립운영자» w z y) ∧ («학감또는부학감» w z) ∧ («등록취소후□» (.bound .le (.period { years := 3 })) w z y))))
     --| 행위: 전문학원지정 (사건 e 에서 x 가 학원 y 를 전문학원으로 지정함)
     act := fun w (x, y) => («전문학원지정» w x y) }
 
@@ -8541,7 +8511,7 @@ def A116.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c, e) => True
     --| 조건: 제1항사항 (c 는 제116조제1항 각 호의 어느 하나에 해당하는 사항이다)
-    cond := fun w (x, c, e) => («제1항사항» w c)
+    cond := fun w (x, c, e) => («□사항» (.ref "L001638.A116.P1") w c)
     --| 행위: 광고 (사건 e 가 사항 c 를 광고하는 행위이다(표시ㆍ광고의 공정화에 관한 법률 제2조제2호))
     act := fun w (x, c, e) => (∃ e2 : Entity, ((«광고» w e2 x) ∧ Sym.«내용» w e2 c)) }
 
@@ -8971,9 +8941,9 @@ def A145.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 경찰청장 (x 는 경찰청장)
     subject := fun w (x, y, c, k) => («경찰청장» w x)
     --| 조건: 지정받음 (y 가 x 로부터 전담기관 지정을 받은 상태), 부정지정 (x 가 거짓이나 그 밖의 부정한 방법으로 지정을 받음), 지정기준부적합 (x 가 제4항 지정기준에 적합하지 아니하게 됨)
-    cond := fun w (x, y, c, k) => (∃ e0 : Entity, ((«지정받음» w y x) ∧ («제2항지정» w e0) ∧ ((«부정지정» w y) ∨ («지정기준부적합» w y))))
+    cond := fun w (x, y, c, k) => (∃ e0 : Entity, ((«지정받음» w y x) ∧ («□지정» (.ref "L001638.A145.P2") w e0) ∧ ((«부정지정» w y) ∨ («지정기준부적합» w y))))
     --| 행위: 지정취소 (x 가 교통안전교육기관 y 의 지정을 제79조에 따라 취소한 사실), 업무정지 (e 는 x 가 y 의 업무 c 를 기간 동안 정지하는 사건), 기간6개월이내 (정지 기간의 상한 6개월)
-    act := fun w (x, y, c, k) => (∃ e : Entity, (((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ (OT.evaluative "6개월의 범위에서 기간" "L001638.A145.P3" w c)))))
+    act := fun w (x, y, c, k) => (∃ e : Entity, (((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ (∃ e : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ («기간□» (.bound .le (.period { months := 6 })) w c)))))
     --| 면제: 부정지정 (x 가 거짓이나 그 밖의 부정한 방법으로 지정을 받음)
     exempt := fun w (x, y, c, k) => ¬ («부정지정» w y) }
 
@@ -9146,7 +9116,7 @@ def A147_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 면제: 부정지정 (x 가 거짓이나 그 밖의 부정한 방법으로 지정을 받음)
     exempt := fun w (x, y, e) => («부정지정» w y)
     --| 대체 이행: 업무정지 (e 는 x 가 y 의 업무 c 를 기간 동안 정지하는 사건), 6개월이내 (기간 d 가 6개월의 범위 안이다)
-    alt := fun w (x, y, e) => (∃ e z : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («6개월이내» w z))) }
+    alt := fun w (x, y, e) => (∃ e z : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Quantity.denotes w z (.bound .le (.period { months := 6 }))))) }
 
 --| 도로교통법 · L001638.A151_2 · 규범 N1 (constitutive)
 --| 벌칙 조문 본문: 1호 또는 2호에 해당하는 사람은 징역 또는 벌금에 처한다
@@ -9425,7 +9395,7 @@ def A165.N1 : NormB (Entity × Entity) :=
     --| 주체: 경찰서장 (x 는 경찰서장), 제주특별자치도지사 (x 는 제주특별자치도지사)
     subject := fun w (x, y) => ((«경찰서장» w x) ∨ («제주특별자치도지사» w x))
     --| 조건: 제163조해당 (x 는 제163조제1항 각 호의 어느 하나에 해당하는 사람), 범칙금납부기간불이행 (x 는 제164조제2항 납부기간에 범칙금을 내지 아니한 사람), 범칙금백분의50추가납부 (사건 e 로 사람 x 가 통고받은 범칙금액에 100분의 50을 더한 금액을 청구되기 전까지 냄)
-    cond := fun w (x, y) => (((«제163조해당» w y) ∨ («범칙금납부기간불이행» w y)) ∧ ¬ (∃ e : Entity, ((«범칙금백분의50추가납부/1» w e) ∧ Sym.«행위자» w e y)))
+    cond := fun w (x, y) => (((«□해당» (.ref "L001638.A163") w y) ∨ («범칙금납부기간불이행» w y)) ∧ ¬ (∃ e : Entity, ((«범칙금백분의50추가납부/1» w e) ∧ Sym.«행위자» w e y)))
     --| 행위: 즉결심판청구 (사건 e 로 주체 x 가 사람 y 에 대해 즉결심판을 청구함)
     act := fun w (x, y) => (∃ e : Entity, ((«즉결심판청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 면제: 범칙금백분의50추가납부 (사건 e 로 사람 x 가 통고받은 범칙금액에 100분의 50을 더한 금액을 청구되기 전까지 냄)
@@ -9449,7 +9419,7 @@ def A165.N3 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, e) => («사람» w x)
     --| 조건: 범칙금납부 (x 가 범칙금 c 를 낸 사건)
-    cond := fun w (x, e) => (∃ c : Entity, ((«범칙금납부» w e x) ∧ Sym.«내용» w e c ∧ ((«제1항단서» w e) ∨ («제2항» w e))))
+    cond := fun w (x, e) => (∃ c : Entity, ((«범칙금납부» w e x) ∧ Sym.«내용» w e c ∧ ((«□단서» (.ref "L001638.A165.P1") w e) ∨ (Quantity.denotes w e (.ref "L001638.A165.P2")))))
     --| 행위: 범칙행위재벌금지 (사람 x 가 범칙행위 y 에 대하여 다시 벌 받지 아니함)
     act := fun w (x, e) => ¬ (∃ e2 : Entity, («범칙행위재벌금지» w e2 x)) }
 
@@ -9473,7 +9443,8 @@ def A148_3.P1 : SanctionB :=
     --| 부과 요건: 방지장치해체 (x 가 음주운전 방지장치 i 를 해체·조작하거나 효용을 해침)
     trigger := fun w x => (∃ i : Entity, («방지장치해체» w x i))
     capOk := fun w x m => (True → m ≤ 36)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 도로교통법 · L001638.A148_3.P1 · 벌금 (필수, 법원)
 def A148_3.P1.fine : SanctionB :=
@@ -9483,7 +9454,8 @@ def A148_3.P1.fine : SanctionB :=
     --| 부과 요건: 방지장치해체 (x 가 음주운전 방지장치 i 를 해체·조작하거나 효용을 해침)
     trigger := fun w x => (∃ i : Entity, («방지장치해체» w x i))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 도로교통법 · L001638.A148_3.P2 · 징역 (필수, 법원)
 def A148_3.P2 : SanctionB :=
@@ -9493,7 +9465,8 @@ def A148_3.P2 : SanctionB :=
     --| 부과 요건: 효용저하인지 (x 가 장치 i 가 해체·조작되었거나 효용이 떨어졌음을 알고 있음)
     trigger := fun w x => (∃ i : Entity, («효용저하인지» w x i))
     capOk := fun w x m => (True → m ≤ 12)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 도로교통법 · L001638.A148_3.P2 · 벌금 (필수, 법원)
 def A148_3.P2.fine : SanctionB :=
@@ -9503,7 +9476,8 @@ def A148_3.P2.fine : SanctionB :=
     --| 부과 요건: 효용저하인지 (x 가 장치 i 가 해체·조작되었거나 효용이 떨어졌음을 알고 있음)
     trigger := fun w x => (∃ i : Entity, («효용저하인지» w x i))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 도로교통법 · L001638.A148_3.P3 · 징역 (필수, 법원)
 def A148_3.P3 : SanctionB :=
@@ -9513,7 +9487,8 @@ def A148_3.P3 : SanctionB :=
     --| 부과 요건: 조건부면허위반대행 (x 가 조건부 운전면허 보유자 y 를 대신해 장치 i 로 운전 가능하게 함)
     trigger := fun w x => (∃ i y : Entity, («조건부면허위반대행» w x y i))
     capOk := fun w x m => (True → m ≤ 12)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 도로교통법 · L001638.A148_3.P3 · 벌금 (필수, 법원)
 def A148_3.P3.fine : SanctionB :=
@@ -9523,7 +9498,8 @@ def A148_3.P3.fine : SanctionB :=
     --| 부과 요건: 조건부면허위반대행 (x 가 조건부 운전면허 보유자 y 를 대신해 장치 i 로 운전 가능하게 함)
     trigger := fun w x => (∃ i y : Entity, («조건부면허위반대행» w x y i))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 도로교통법 · L001638 · 형벌 (필수, 법원)
 def A151_2 : SanctionB :=
@@ -9543,7 +9519,8 @@ def A152.I1 : SanctionB :=
     --| 부과 요건: 무면허운전 (x 가 운전면허 없이 또는 효력정지 중에 자동차를 운전함)
     trigger := fun w x => («무면허운전» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 도로교통법 · L001638.A152.I1_2 · 형벌 (필수, 법원)
 def A152.I1_2 : SanctionB :=
@@ -9553,7 +9530,8 @@ def A152.I1_2 : SanctionB :=
     --| 부과 요건: 조건부면허위반운전 (x 가 음주운전 방지장치 설치 기준에 맞지 않는 장치가 달린 자동차등을 운전함)
     trigger := fun w x => («조건부면허위반운전» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 도로교통법 · L001638.A152.I2 · 형벌 (필수, 법원)
 def A152.I2 : SanctionB :=
@@ -9563,7 +9541,8 @@ def A152.I2 : SanctionB :=
     --| 부과 요건: 무면허운전시킴 (사건 e 로 고용주등 x 가 면허 없는 운전자 y 에게 운전을 시킴)
     trigger := fun w x => (∃ y : Entity, («무면허운전시킴» w x y))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 도로교통법 · L001638.A152.I3 · 형벌 (필수, 법원)
 def A152.I3 : SanctionB :=
@@ -9573,7 +9552,8 @@ def A152.I3 : SanctionB :=
     --| 부과 요건: 부정취득 (x 가 거짓이나 부정한 수단으로 운전면허 또는 증명서를 발급받음)
     trigger := fun w x => («부정취득» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 도로교통법 · L001638.A152.I4 · 형벌 (필수, 법원)
 def A152.I4 : SanctionB :=
@@ -9583,7 +9563,8 @@ def A152.I4 : SanctionB :=
     --| 부과 요건: 물건방치 (사건 e 로 x 가 교통 방해 물건 y 를 도로에 함부로 내버려 둠)
     trigger := fun w x => (∃ y : Entity, («물건방치» w x y))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 도로교통법 · L001638.A152.I5 · 형벌 (필수, 법원)
 def A152.I5 : SanctionB :=
@@ -9593,7 +9574,8 @@ def A152.I5 : SanctionB :=
     --| 부과 요건: 비강사교육 (사건 e 로 기관장 x 가 교통안전교육강사가 아닌 y 로 하여금 교육하게 함)
     trigger := fun w x => (∃ y : Entity, («비강사교육» w x y))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 도로교통법 · L001638.A152.I6 · 형벌 (필수, 법원)
 def A152.I6 : SanctionB :=
@@ -9603,7 +9585,8 @@ def A152.I6 : SanctionB :=
     --| 부과 요건: 무등록유상교육알선광고 (x 가 무등록 유상 운전교육을 알선하거나 광고함)
     trigger := fun w x => («무등록유상교육알선광고» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 도로교통법 · L001638.A152.I7 · 형벌 (필수, 법원)
 def A152.I7 : SanctionB :=
@@ -9613,7 +9596,8 @@ def A152.I7 : SanctionB :=
     --| 부과 요건: 유사명칭사용 (x 가 학원등과 유사한 명칭을 사용함)
     trigger := fun w x => («유사명칭사용» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 도로교통법 · L001638.A153.P1 · 형벌 (필수, 법원)
 def A153.P1 : SanctionB :=
@@ -9653,7 +9637,8 @@ def A155 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A92.N2 w (x, i, k, a)))
     capOk := fun w x m => (True → m ≤ 200000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 200000)))] }
 
 --| 도로교통법 · L001638.A155 · 구류 (재량, 법원)
 def A155.«구류» : SanctionB :=
@@ -9663,7 +9648,8 @@ def A155.«구류» : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A92.N2 w (x, i, k, a)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 200000)))] }
 
 --| 도로교통법 · L001638 · 간주 «공무원»
 def A36.P4 : Deeming :=

@@ -1290,7 +1290,8 @@ def A26 : SanctionB :=
     --| 부과 요건: 민군기술협력사업참여자 (x 는 민ㆍ군기술협력사업에 참여한 자), 위반 (사건 e 로 행위자 x 가 조문 k 를 위반함)
     trigger := fun w x => (∃ x e : Entity, ((«민군기술협력사업참여자» w x) ∧ («위반» w e x)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 민ㆍ군기술협력사업 촉진법 · L000759.A25_2 · 간주 «공무원»
 def A25_2.P1 : Deeming :=

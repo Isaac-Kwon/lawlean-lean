@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000319
 open Lawlean Lawlean.Sym
 
-opaque «10일» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
 opaque «거부방해기피» : World → Entity → Entity → Prop
 opaque «경비» : World → Entity → Prop
@@ -105,6 +103,8 @@ opaque «허가취소영업정지/1» : World → Entity → Prop
 opaque «혼합/3» : World → Entity → Entity → Entity → Prop
 opaque «혼합또는혼동우려» : World → Entity → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
+
+opaque «기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «진흥필요사항» : World → Entity → Prop
 
@@ -544,8 +544,6 @@ opaque «허가받다» : World → Entity → Entity → Prop
 
 opaque «허가금지» : World → Entity → Prop
 
-opaque «제23조위반» : World → Entity → Entity → Prop
-
 opaque «벌금이상형선고» : World → Entity → Entity → Prop
 
 opaque «형집행종료또는면제» : World → Entity → Entity → Prop
@@ -553,8 +551,6 @@ opaque «형집행종료또는면제» : World → Entity → Entity → Prop
 opaque «허가취소» : World → Entity → Entity → Prop
 
 opaque «임원» : World → Entity → Entity → Prop
-
-opaque «제1호또는제2호해당» : World → Entity → Prop
 
 opaque «위반사유» : World → Entity → Entity → Prop
 
@@ -694,8 +690,6 @@ opaque «출하집중시기» : World → Entity → Prop
 
 opaque «고시» : World → Entity → Entity → Prop
 
-opaque «기간3개월이내» : World → Entity → Prop
-
 opaque «표준모델» : World → Entity → Prop
 
 opaque «개발» : World → Entity → Entity → Prop
@@ -817,8 +811,6 @@ opaque «인증받음» : World → Entity → Entity → Prop
 opaque «유효기간» : World → Entity → Entity → Prop
 
 opaque «인증일» : World → Entity → Entity → Prop
-
-opaque «기간2년» : World → Entity → Prop
 
 opaque «유효기간종료» : World → Entity → Prop
 
@@ -2823,7 +2815,7 @@ def A31.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, e, c) => («해양수산부장관» w x)
     --| 조건: 출하집중시기 (x 는 식용천일염생산해역 수산물 출하가 집중적으로 이루어지는 시기), 기간3개월이내 (x 는 3개월을 넘지 아니하는 기간)
-    cond := fun w (x, e, c) => ((«출하집중시기» w c) ∧ («기간3개월이내» w c))
+    cond := fun w (x, e, c) => ((«출하집중시기» w c) ∧ («기간□» (.bound .le (.period { months := 3 })) w c))
     --| 행위: 고시 (행위 e 는 기간 c 를 해역별로 정하여 고시하는 행위)
     act := fun w (x, e, c) => (∃ e4 : Entity, ((«고시/1» w e4) ∧ Sym.«행위자» w e4 x ∧ Sym.«내용» w e4 c))
     --| 대체 이행: -
@@ -2987,7 +2979,7 @@ def A42.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 인증받음 (x 가 인증 i 를 받음), 인증일 (날짜 d 는 인증 i 를 받은 날)
     cond := fun w (x, i, p, d) => ((«인증받음» w x i) ∧ («인증일» w d i))
     --| 행위: 유효기간 (기간 p 는 인증 i 의 유효기간), 기간2년 (기간 p 의 길이는 2년)
-    act := fun w (x, i, p, d) => (∃ p : Entity, ((«유효기간» w p i) ∧ («기간2년» w p) ∧ («기간시작» w p d))) }
+    act := fun w (x, i, p, d) => (∃ p : Entity, ((«유효기간» w p i) ∧ («기간□» (.period { years := 2 }) w p) ∧ («기간시작» w p d))) }
 
 --| 소금산업 진흥법 · L000319.A42.P2 · 규범 N2 (obligation)
 --| 시점 p 는 유효기간 종료 전
@@ -3195,7 +3187,7 @@ def A48.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 승계일 (개체 x 의 승계 발생일 a)
     cond := fun w (x, a, e) => («승계일» w x a)
     --| 행위: 승계신고 (사건 e 는 x 가 승계 사실을 해양수산부장관에게 신고함), 장관 (x 는 해양수산부장관)
-    act := fun w (x, a, e) => (∃ e : Entity, ((«승계신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«장관» w auto16) ∧ Sym.«상대방» w e auto16)) ∧ Sym.«대상» w e a ∧ (∃ auto17 : Entity, ((«30일» w auto17) ∧ («기간내» w a e auto17))))) }
+    act := fun w (x, a, e) => (∃ e : Entity, ((«승계신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«장관» w auto16) ∧ Sym.«상대방» w e auto16)) ∧ Sym.«대상» w e a ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.period { days := 30 })) ∧ («기간내» w a e auto17))))) }
 
 --| 소금산업 진흥법 · L000319.A48.P3 · 규범 N3 (obligation)
 def A48.N3 : NormB (Entity × Entity × Entity) :=
@@ -3206,7 +3198,7 @@ def A48.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고 (x 가 i 에 관하여 해양수산부장관에게 한 신고), 신고인 (y 는 신고 b 의 신고인)
     cond := fun w (x, b, e) => (∃ y : Entity, ((«신고/1» w b) ∧ («신고인» w b y)))
     --| 행위: 신고수리 (사건 e 는 장관이 신고 b 의 수리 여부를 통지함)
-    act := fun w (x, b, e) => (∃ y : Entity, (∃ e : Entity, ((«신고수리/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e b ∧ (∃ auto18 : Entity, ((«10일» w auto18) ∧ («기간내» w b e auto18)))))) }
+    act := fun w (x, b, e) => (∃ y : Entity, (∃ e : Entity, ((«신고수리/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e b ∧ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.period { days := 10 })) ∧ («기간내» w b e auto18)))))) }
 
 --| 소금산업 진흥법 · L000319.A49.P1 · 규범 N1 (prohibition)
 def A49.N1 : NormB (Entity × Entity × Entity) :=
@@ -3739,7 +3731,8 @@ def A61 : SanctionB :=
     --| 부과 요건: 배출 (사건 e 에서 x 가 오염물질 c 를 배출하였다), 기름 (해양환경관리법 제2조제5호에 따른 기름), 오염물질 (c 는 오염물질이다), 고의 (x 는 행위 y 의 결과를 인식·의욕하였다 (고의). 형법 제13조와 같은 기호)
     trigger := fun w x => (∃ e c : Entity, ((«배출» w e c) ∧ («기름» w c) ∧ («오염물질» w c) ∧ Sym.«행위자» w e x ∧ («고의» w x e) ∧ (Sym.NormB.violatedBy A31.N1 w (x, e))))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 소금산업 진흥법 · L000319 · 과태료 (필수, 해양수산부장관 또는 지방자치단체의 장)
 def A66.P1 : SanctionB :=

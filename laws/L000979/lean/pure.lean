@@ -25,6 +25,10 @@ opaque Jikmusuhaengbusangjilbyeongsamang1 : World → Entity → Prop
 opaque Toejikhusamang1 : World → Entity → Prop
 opaque Haedang : World → Entity → Entity → Prop
 
+opaque NaiQ : Quantity.Value → World → Entity → Prop
+opaque BeolgeumQ : Quantity.Value → World → Entity → Prop
+opaque JingyeokQ : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeokdalseong : World → Entity → Entity → Prop
 
 opaque Gigwan : World → Entity → Prop
@@ -311,8 +315,6 @@ opaque Imyonggyeolgyeok : World → Entity → Prop
 
 opaque Baechipyeji : World → Entity → Prop
 
-opaque Nai60se : World → Entity → Prop
-
 opaque Pasanmyeonchaekbulheo : World → Entity → Prop
 
 opaque Geumgoisangseongoyuye : World → Entity → Prop
@@ -328,10 +330,6 @@ opaque Beolgeum : World → Entity → Prop
 opaque Jaenguihaengwiwiban : World → Entity → Entity → Prop
 
 opaque Paeoptaeeop : World → Entity → Prop
-
-opaque Jingyeok1nyeoniha : World → Entity → Prop
-
-opaque Beolgeum1cheonmanwoniha : World → Entity → Prop
 
 def Cheongwongyeongchal : World → Entity → Prop :=
   fun w x => ((Gyeongchal w x) ∧ (∃ e : Entity, ((Baechi w e) ∧ Sym.Object w e x ∧ (∃ g : Entity, ((Gigwangyeongyeong w g) ∧ (Sincheong w g) ∧ (Gyeongbidamdang w g x))))))
@@ -533,14 +531,15 @@ def A10_6.N1 : NormB (Entity) :=
   { src := "L000979.A10_6"
     kind := .constitutive
     subject := fun w x => (Cheongwongyeongchal w x)
-    cond := fun w x => ((Imyonggyeolgyeok w x) ∨ (Baechipyeji w x) ∨ (Nai60se w x))
+    cond := fun w x => ((Imyonggyeolgyeok w x) ∨ (Baechipyeji w x) ∨ (NaiQ (.age 60) w x))
     act := fun w x => (Dangyeontoejik w x) }
 
 def A11 : SanctionB :=
   { src := "L000979.A11", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∀ x : Entity, ((Saram w x) → True))
     trigger := fun w x => (∃ k : Entity, ((Sym.NormB.violatedBy A9_4.N1 w (x, k)) ∧ (Jaenguihaengwiwiban w x k) ∧ (Paeoptaeeop w k)))
-    capOk := fun w x m => (((Jingyeok1nyeoniha w x) ∧ (Beolgeum1cheonmanwoniha w x)) → m ≤ 10000000)
-    violates := [] }
+    capOk := fun w x m => (((JingyeokQ (.bound .le (.period { years := 1 })) w x) ∧ (BeolgeumQ (.bound .le (.money 10000000)) w x)) → m ≤ 10000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L000979

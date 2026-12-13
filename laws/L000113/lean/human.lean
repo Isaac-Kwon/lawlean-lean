@@ -240,8 +240,6 @@ opaque «지정승인사업» : World → Entity → Prop
 
 opaque «명칭사용» : World → Entity → Entity → Prop
 
-opaque «제30조위반» : World → Entity → Prop
-
 opaque «유사명칭사용» : World → Entity → Entity → Prop
 
 opaque «과태료부과» : World → Entity → Entity → Prop

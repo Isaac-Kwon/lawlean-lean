@@ -11,6 +11,8 @@ opaque «공고/1» : World → Entity → Prop
 opaque «법원장» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 
+opaque «공고횟수□» : Quantity.Value → World → Entity → Prop
+
 opaque «절차밟기» : World → Entity → Entity → Prop
 
 opaque «원고신청인상소인» : World → Entity → Prop
@@ -61,8 +63,6 @@ opaque «관할지방법원» : World → Entity → Entity → Prop
 
 opaque «일간신문» : World → Entity → Prop
 
-opaque «공고횟수2회이상» : World → Entity → Prop
-
 --| 법원재난에 기인한 민형사사건 임시조치법 · L001220.A3 · 정의 «취하간주»
 def «취하간주» : World → Entity → Prop :=
   fun w i => ((«소» w i) ∨ («신청» w i) ∨ («상소» w i))
@@ -89,7 +89,7 @@ def A4.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 재난발생 (x 에 대해 재난이 발생함 (제1조)), 관할 (x (법원) 는 사건 y 를 관할한다), 관할지방법원 (y 는 법원 x 관할의 지방법원), 소명자료 (y 는 제2조의 소송관계인이 제출할 구체적인 소명 자료 (x 는 그 소송관계인 쪽 개체)), 제출날짜 (y 는 소명자료의 제출 날짜)
     cond := fun w (x, i, y, e) => ((«재난발생» w i) ∧ («관할» w x y) ∧ («관할지방법원» w y x) ∧ («소명자료» w i y) ∧ («제출날짜» w i y))
     --| 행위: 공고 (사건 e 는 x 가 y(소명자료·제출날짜)를 관할 지방법원 소재지 일간신문에 공고하는 행위), 공고횟수2회이상 (사건 e 는 2회 이상 반복된 공고 중 하나)
-    act := fun w (x, i, y, e) => (∃ e : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e y ∧ («공고횟수2회이상» w e))) }
+    act := fun w (x, i, y, e) => (∃ e : Entity, ((«공고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«내용» w e y ∧ («공고횟수□» (.bound .ge (.count 2 "회")) w e))) }
 
 --| 법원재난에 기인한 민형사사건 임시조치법 · L001220.A3 · 간주 «취하된 것»
 def A3.P1 : Deeming :=

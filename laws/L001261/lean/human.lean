@@ -28,13 +28,15 @@ opaque «자기관리장소» : World → Entity → Prop
 opaque «자치경찰단설치지사» : World → Entity → Prop
 opaque «장소에서» : World → Entity → Entity → Prop
 opaque «점유자/1» : World → Entity → Prop
-opaque «제1항경우» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «충당» : World → Entity → Entity → Prop
 opaque «취득» : World → Entity → Prop
 opaque «타인물건» : World → Entity → Prop
 opaque «허가처분/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «반환후□경과» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «법률» : World → Entity → Prop
 
@@ -393,7 +395,7 @@ def A6.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 비용 (x 는 제3조의 습득물 보관비·공고비 등 비용), 보상금 (c 는 보상금)
     subject := fun w (x, i, e, a) => ((«비용» w x) ∨ («보상금» w x))
     --| 조건: 물건 (x 는 물건 (유체물 및 전기 기타 관리할 수 있는 자연력)), 반환 (c 는 사건 e 에서 물건 i 를 반환하는 행위), 반환후1개월경과 (사건 a 가 반환 사건 e 이후 1개월 경과 시점에 있음)
-    cond := fun w (x, i, e, a) => ((«물건» w i) ∧ (∃ e : Entity, ((«반환» w e i) ∧ Sym.«행위자» w e x ∧ (Sym.timely "물건을 반환한 후 1개월이 지나면" "L001261.A6" w a e))))
+    cond := fun w (x, i, e, a) => ((«물건» w i) ∧ (∃ e : Entity, ((«반환» w e i) ∧ Sym.«행위자» w e x ∧ («반환후□경과» (.period { months := 1 }) w a e))))
     --| 행위: 청구 (x 는 청구 (청구취지·청구원인으로 특정))
     act := fun w (x, i, e, a) => ¬ («청구» w a) }
 
@@ -481,7 +483,7 @@ def A10.N2 : NormB (Entity × Entity) :=
     --| 주체: 점유자 (x 는 물건 y 의 점유자)
     subject := fun w (y, p) => («점유자/1» w y)
     --| 조건: 장소 (x 는 장소), 점유자 (x 는 물건 y 의 점유자)
-    cond := fun w (y, p) => ((«장소» w p) ∧ («점유자» w y p) ∧ («제1항경우» w p))
+    cond := fun w (y, p) => ((«장소» w p) ∧ («점유자» w y p) ∧ («□경우» (.ref "L001261.A10.P1") w p))
     --| 행위: 습득자위치 (x 는 개체 y 의 습득자로 본다 (점유자 지위에 따른 습득자 지정))
     act := fun w (y, p) => («습득자위치» w y p) }
 

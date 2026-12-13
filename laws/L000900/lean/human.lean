@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000900
 open Lawlean Lawlean.Sym
 
-opaque «1년이상» : World → Entity → Prop
-opaque «1년이상3년이하» : World → Entity → Prop
-opaque «3년이하» : World → Entity → Prop
 opaque «검정응시/1» : World → Entity → Prop
 opaque «검정인정» : World → Entity → Entity → Prop
 opaque «결격사유확인대상» : World → Entity → Entity → Prop
@@ -85,7 +82,6 @@ opaque «수립시행/1» : World → Entity → Prop
 opaque «수업» : World → Entity → Prop
 opaque «수업연한/2» : World → Entity → Entity → Prop
 opaque «수업연한부여/2» : World → Entity → Entity → Prop
-opaque «수업연한이1년이상» : World → Entity → Prop
 opaque «시설이용/1» : World → Entity → Prop
 opaque «시작» : World → Entity → Prop
 opaque «시정변경명령위반/3» : World → Entity → Entity → Entity → Prop
@@ -131,20 +127,6 @@ opaque «점검/1» : World → Entity → Prop
 opaque «점검결과» : World → Entity → Entity → Prop
 opaque «정보시스템운영» : World → Entity → Prop
 opaque «정신건강» : World → Entity → Prop
-opaque «제11조» : World → Entity → Prop
-opaque «제21조제1항» : World → Entity → Prop
-opaque «제23조제2항» : World → Entity → Prop
-opaque «제23조제3항» : World → Entity → Prop
-opaque «제24조» : World → Entity → Prop
-opaque «제25조» : World → Entity → Prop
-opaque «제26조» : World → Entity → Prop
-opaque «제29조» : World → Entity → Prop
-opaque «제30조의4» : World → Entity → Prop
-opaque «제30조의5» : World → Entity → Prop
-opaque «제30조의7» : World → Entity → Prop
-opaque «제34조의2» : World → Entity → Prop
-opaque «제7조» : World → Entity → Prop
-opaque «제9조» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조회요청/1» : World → Entity → Prop
 opaque «졸업/1» : World → Entity → Prop
@@ -205,6 +187,16 @@ opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «확보» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 opaque «휴업명령불이행» : World → Entity → Prop
+
+opaque «□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□계획» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «□해다음해□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «교육경력□» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «수업연한이□» : Quantity.Value → World → Entity → Prop
+opaque «재심기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «행정심판기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «초중등교육» : World → Entity → Prop
 
@@ -373,8 +365,6 @@ opaque «아동» : World → Entity → Prop
 opaque «입학» : World → Entity → Entity → Prop
 
 opaque «졸업» : World → Entity → Entity → Prop
-
-opaque «만6세해다음해3월1일» : World → Entity → Prop
 
 opaque «취학의무이행» : World → Entity → Prop
 def «취학의무이행».delegated : Delegated Unit :=
@@ -676,8 +666,6 @@ opaque «별표2자격충족» : World → Entity → Entity → Prop
 
 opaque «수석교사» : World → Entity → Prop
 
-opaque «교육경력15년이상» : World → Entity → Prop
-
 opaque «교수연구자질» : World → Entity → Prop
 
 opaque «연수이수결과» : World → Entity → Entity → Prop
@@ -719,8 +707,6 @@ opaque «성범죄유죄확정» : World → Entity → Entity → Prop
 opaque «벌금유죄확정» : World → Entity → Entity → Prop
 
 opaque «경합범» : World → Entity → Prop
-
-opaque «제21조의2제3호죄» : World → Entity → Prop
 
 opaque «분리선고» : World → Entity → Entity → Prop
 
@@ -1314,8 +1300,6 @@ opaque «수립시행» : World → Entity → Entity → Prop
 
 opaque «안내» : World → Entity → Entity → Prop
 
-opaque «제1항계획» : World → Entity → Prop
-
 opaque «민원대응팀두기» : World → Entity → Prop
 
 opaque «민원대응기구두기» : World → Entity → Prop
@@ -1330,11 +1314,7 @@ opaque «기초초등교육» : World → Entity → Prop
 
 opaque «초등학교수업연한» : World → Entity → Prop
 
-opaque «수업연한6년» : World → Entity → Prop
-
 opaque «초등교육기초» : World → Entity → Prop
-
-opaque «3년» : World → Entity → Prop
 
 opaque «중학교입학가능» : World → Entity → Prop
 
@@ -1375,10 +1355,6 @@ opaque «기초전문교육» : World → Entity → Prop
 opaque «수업연한» : World → Entity → Prop
 
 opaque «시간제통신제과정» : World → Entity → Prop
-
-opaque «기간3년» : World → Entity → Prop
-
-opaque «기간4년» : World → Entity → Prop
 
 opaque «수업연한부여» : World → Entity → Entity → Entity → Prop
 
@@ -2223,7 +2199,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 취학의무 (x 는 취학 의무를 지는 보호자(모든 국민)), 보호자 (x 는 개체 i(자녀 또는 아동)를 보호하는 자), 아동 (x 는 18세 미만인 사람 (아동복지법))
     subject := fun w (x, i, t) => ((«취학의무» w x) ∧ («보호자» w x i) ∧ («아동» w i))
     --| 조건: 만6세해다음해3월1일 (x 가 6세가 된 날이 속하는 해의 다음 해 3월 1일 (취학 시점))
-    cond := fun w (x, i, t) => («만6세해다음해3월1일» w i)
+    cond := fun w (x, i, t) => («□해다음해□» (.age 6) (.dayOfYear 3 1) w i)
     --| 행위: 입학 (x 는 초등학교 또는 중학교 입학 대상 개체 i), 초등학교 (x 는 초등학교)
     act := fun w (x, i, t) => (∃ e : Entity, ((«입학/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto3 : Entity, ((«초등학교» w auto3) ∧ Sym.«내용» w e auto3)))) }
 
@@ -2394,7 +2370,7 @@ def A18_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재심청구 (x 는 재심청구 (퇴학 징계에 대한 재심 청구))
     cond := fun w (x, k, e) => (∃ e0 : Entity, ((«재심청구» w e0) ∧ Sym.«대상» w e0 k))
     --| 행위: 심사결정 (사건 e 는 재심청구 k 에 대한 심사ㆍ결정), 재심기한30일 (사건 a 에서 사건 e 까지 30일 이내), 통보 (사건 e 는 심사결정의 청구인 통보)
-    act := fun w (x, k, e) => (∃ e0 : Entity, (∃ e1 : Entity, ((«심사결정/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 k ∧ (Sym.timely "30일 이내" "L000900.A18_2.P2" w e0 e1) ∧ (∃ e2 : Entity, ((«통보/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto12 : Entity, ((«청구인» w auto12) ∧ Sym.«상대방» w e2 auto12)) ∧ Sym.«대상» w e2 k))))) }
+    act := fun w (x, k, e) => (∃ e0 : Entity, (∃ e1 : Entity, ((«심사결정/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 k ∧ («재심기한□» (.period { days := 30 }) w e0 e1) ∧ (∃ e2 : Entity, ((«통보/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto12 : Entity, ((«청구인» w auto12) ∧ Sym.«상대방» w e2 auto12)) ∧ Sym.«대상» w e2 k))))) }
 
 --| 초ㆍ중등교육법 · L000900.A18_2.P3 · 규범 N3 (permission)
 --| '제2항의 심사결정에 이의가 있는 청구인'을 청구인으로 축약
@@ -2406,7 +2382,7 @@ def A18_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 통보 (사건 e 는 심사결정의 청구인 통보)
     cond := fun w (x, k) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«상대방» w e x ∧ Sym.«대상» w e k))
     --| 행위: 행정심판제기 (사건 e 는 심사결정에 대한 행정심판 제기), 행정심판기한60일 (사건 a 에서 사건 e 까지 60일 이내)
-    act := fun w (x, k) => (∃ a : Entity, (∃ e : Entity, ((«행정심판제기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Sym.timely "60일 이내" "L000900.A18_2.P3" w a e)))) }
+    act := fun w (x, k) => (∃ a : Entity, (∃ e : Entity, ((«행정심판제기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («행정심판기한□» (.period { days := 60 }) w a e)))) }
 
 --| 초ㆍ중등교육법 · L000900.A18_3.P1 · 규범 N1 (constitutive)
 --| 징계조정위원회 설치를 constitutive 로 표현; 재심청구 심사·결정 목적은 note 로만 남김
@@ -3077,7 +3053,7 @@ def A21.N3 : NormB (Entity × Entity) :=
     --| 주체: 수석교사 (x 는 수석교사)
     subject := fun w (x, e) => («수석교사» w x)
     --| 조건: 수석교사 (x 는 수석교사), 자격증소지 (x 는 제2항의 자격증을 소지한다), 교육경력15년이상 (x 는 15년 이상의 교육경력(교육공무원법 제2조제1항제2호 및 제3호에 따른 교육전문직원 근무 경력 포함)을 가진다), 교수연구자질 (x 는 교수ㆍ연구에 우수한 자질과 능력을 가진다), 연수이수결과 (사건 e 의 결과로 x 가 연수를 이수했다), 대통령령에따름
-    cond := fun w (x, e) => ((«수석교사» w x) ∧ («자격증소지» w x e) ∧ («교육경력15년이상» w x) ∧ («교수연구자질» w x) ∧ («연수이수결과» w e x) ∧ («대통령령에따름» w e))
+    cond := fun w (x, e) => ((«수석교사» w x) ∧ («자격증소지» w x e) ∧ («교육경력□» (.bound .ge (.period { years := 15 })) w x) ∧ («교수연구자질» w x) ∧ («연수이수결과» w e x) ∧ («대통령령에따름» w e))
     --| 행위: -
     act := fun w (x, e) => (∃ c : Entity, ((«자격증수여» w c) ∧ Sym.«대상» w e c ∧ Sym.«행위자» w e x)) }
 
@@ -3101,7 +3077,7 @@ def A21_3.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, e, i, j) => («법원» w x)
     --| 조건: 제21조의2제3호죄 (x 는 제21조의2제3호에 해당하는 죄(성폭력범죄 벌금 이상 확정 사유)), 경합범관계, 벌금형선고 (e 는 죄 i 에 대한 벌금형을 법원이 선고하는 사건)
-    cond := fun w (x, e, i, j) => ((«제21조의2제3호죄» w i) ∧ («죄» w j) ∧ (i ≠ j) ∧ («경합범관계» w i j) ∧ («벌금형선고» w e i) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, e, i, j) => ((«□죄» (.ref "L000900.A21_2.I3") w i) ∧ («죄» w j) ∧ (i ≠ j) ∧ («경합범관계» w i j) ∧ («벌금형선고» w e i) ∧ Sym.«행위자» w e x)
     --| 행위: 분리선고 (c 는 사건 e 에서 행위자 x 가 벌금형을 분리하여 선고하는 행위의 내용)
     act := fun w (x, e, i, j) => (∃ e2 c : Entity, ((«분리선고/1» w c) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 i ∧ Sym.«내용» w e2 c))
     --| 면제: -
@@ -3598,7 +3574,7 @@ def A29.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 요청 (사건 e: 행위자가 상대방에게 디지털 파일 제출을 요청함 (내용=디지털파일)), 교과용도서 (x 는 교과용 도서), 정당한사유 (x 에 대해 대통령령으로 정하는 정당한 사유가 있음)
     cond := fun w (y, i, a, e) => ((«요청/1» w a) ∧ Sym.«상대방» w a y ∧ («교과용도서» w i) ∧ ¬ (OT.evaluative "정당한 사유" "L000900.A29.P5" w y))
     --| 행위: 제출 (사건 e: 행위자가 상대방에게 디지털 파일을 제출함), 30일이내 (사건 a 로부터 사건 e 까지 30일 이내)
-    act := fun w (y, i, a, e) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«내용» w e i ∧ (Sym.timely "요청받은 날부터 30일 이내" "L000900.A29.P5" w a e))) }
+    act := fun w (y, i, a, e) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«내용» w e i ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 초ㆍ중등교육법 · L000900.A29_2.P2 · 규범 N2 (obligation)
 def A29_2.N2 : NormB (Entity × Entity × Entity) :=
@@ -4310,7 +4286,7 @@ def A36.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 교육감 (x 는 교육감 (정의어))
     subject := fun w (x, c, p) => («교육감» w x)
     --| 조건: 학교민원처리지원계획 (c 는 학교민원 처리 지원계획), 제1항계획 (c 는 제1항의 학교민원 처리 계획), 지역실정고려 (지원계획 c 가 지역 실정과 제1항 계획을 고려함)
-    cond := fun w (x, c, p) => ((«학교민원처리지원계획» w c) ∧ («제1항계획» w p) ∧ (Sym.evaluative2 "지역의 실정을 고려하여" "L000900.A36.P2" w c p))
+    cond := fun w (x, c, p) => ((«학교민원처리지원계획» w c) ∧ («□계획» (.ref "L000900.A36.P1") w p) ∧ (Sym.evaluative2 "지역의 실정을 고려하여" "L000900.A36.P2" w c p))
     --| 행위: 수립시행 (사건 e 에서 계획 c 를 수립ㆍ시행한다)
     act := fun w (x, c, p) => (∃ e : Entity, ((«수립시행» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -4432,7 +4408,7 @@ def A42.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 수업연한 (x 는 수업연한이다), 3년 (c 는 3년이다)
-    act := fun w (x, c) => ((«수업연한/2» w x c) ∧ («3년» w c)) }
+    act := fun w (x, c) => ((«수업연한/2» w x c) ∧ (Quantity.denotes w c (.period { years := 3 }))) }
 
 --| 초ㆍ중등교육법 · L000900.A43.P1 · 규범 N1 (constitutive)
 --| 입학자격의 충족 요건을 나열한 구성적 규정
@@ -4467,7 +4443,7 @@ def A44.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (o, s) => True
     --| 행위: 수업연한 (x 는 수업연한이다)
-    act := fun w (o, s) => ((«수업연한/2» w s o) ∧ («1년이상» w s) ∧ («3년이하» w s)) }
+    act := fun w (o, s) => ((«수업연한/2» w s o) ∧ (Quantity.denotes w s (.bound .ge (.period { years := 1 }))) ∧ (Quantity.denotes w s (.bound .le (.period { years := 3 })))) }
 
 --| 초ㆍ중등교육법 · L000900.A44.P3 · 규범 N3 (constitutive)
 def A44.N3 : NormB (Entity) :=
@@ -4502,7 +4478,7 @@ def A46.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, f, d) => True
     --| 행위: 수업연한 (x 는 수업연한이다), 고등학교 (x 는 고등학교ㆍ고등기술학교), 시간제통신제과정 (x 는 제49조에 따른 시간제 또는 통신제 과정이다), 수업연한부여 (사건 e 에서 과정 x 의 수업연한이 기간 y 로 정해진다), 기간3년 (x 는 3년이라는 기간이다)
-    act := fun w (x, f, d) => (∀ f : Entity, (((«수업연한» w f) ∧ («고등학교» w x) ∧ Sym.«대상» w f x ∧ ¬ («시간제통신제과정» w f)) → (∃ e : Entity, ((«수업연한부여» w e f d) ∧ Sym.«행위자» w e x ∧ («기간3년» w d)))))
+    act := fun w (x, f, d) => (∀ f : Entity, (((«수업연한» w f) ∧ («고등학교» w x) ∧ Sym.«대상» w f x ∧ ¬ («시간제통신제과정» w f)) → (∃ e : Entity, ((«수업연한부여» w e f d) ∧ Sym.«행위자» w e x ∧ («기간□» (.period { years := 3 }) w d)))))
     --| 면제: 시간제통신제과정 (x 는 제49조에 따른 시간제 또는 통신제 과정이다), 수업연한 (x 는 수업연한이다)
     exempt := fun w (x, f, d) => (∃ g : Entity, ((«시간제통신제과정» w g) ∧ («수업연한» w g) ∧ Sym.«대상» w g x)) }
 
@@ -4739,7 +4715,7 @@ def A54.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 수업연한 (x 는 수업연한이다)
-    act := fun w x => (∃ e : Entity, ((«수업연한/2» w e x) ∧ (∃ auto22 : Entity, ((«1년이상3년이하» w auto22) ∧ («기한» w e auto22))))) }
+    act := fun w x => (∃ e : Entity, ((«수업연한/2» w e x) ∧ (∃ auto22 : Entity, ((«□□» (.bound .ge (.period { years := 1 })) (.bound .le (.period { years := 3 })) w auto22) ∧ («기한» w e auto22))))) }
 
 --| 초ㆍ중등교육법 · L000900.A54.P3 · 규범 N3 (constitutive)
 def A54.N3 : NormB (Entity × Entity) :=
@@ -4762,7 +4738,7 @@ def A54.N4 : NormB (Entity × Entity) :=
     --| 조건: 고등학교졸업자 (x 는 고등학교를 졸업한 사람), 학력인정자 (x 는 법령에 따라 고등학교 졸업 이상의 학력이 있다고 인정된 사람)
     cond := fun w (x, k) => (∃ y : Entity, ((«고등학교졸업자» w y) ∨ («학력인정자» w y)))
     --| 행위: 전공과 (x 학교에 둔 전공과 y)
-    act := fun w (x, k) => ((«전공과» w x k) ∧ («수업연한이1년이상» w k)) }
+    act := fun w (x, k) => ((«전공과» w x k) ∧ («수업연한이□» (.bound .ge (.period { years := 1 })) w k)) }
 
 --| 초ㆍ중등교육법 · L000900.A54.P5 · 규범 N5 (power)
 def A54.N5 : NormB (Entity × Entity) :=
@@ -4847,7 +4823,7 @@ def A60_2.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 적용제외 (x 는 y 조항의 적용을 받지 않는다)
-    act := fun w x => ((∃ auto23 : Entity, ((«제7조» w auto23) ∧ («적용제외» w x auto23))) ∧ (∃ auto24 : Entity, ((«제9조» w auto24) ∧ («적용제외» w x auto24))) ∧ (∃ auto25 : Entity, ((«제11조» w auto25) ∧ («적용제외» w x auto25))) ∧ (∃ auto26 : Entity, ((«제34조의2» w auto26) ∧ («적용제외» w x auto26)))) }
+    act := fun w x => ((∃ auto23 : Entity, ((Quantity.denotes w auto23 (.ref "L000900.A7")) ∧ («적용제외» w x auto23))) ∧ (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.ref "L000900.A9")) ∧ («적용제외» w x auto24))) ∧ (∃ auto25 : Entity, ((Quantity.denotes w auto25 (.ref "L000900.A11")) ∧ («적용제외» w x auto25))) ∧ (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.ref "L000900.A34_2")) ∧ («적용제외» w x auto26)))) }
 
 --| 초ㆍ중등교육법 · L000900.A60_2.P2 · 규범 N2 (permission)
 --| 유치원·초·중·고 과정을 통합 운영할 수 있음
@@ -4871,7 +4847,7 @@ def A60_3.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: -
-    act := fun w x => (¬ (∃ auto27 : Entity, ((«제21조제1항» w auto27) ∧ («적용» w x auto27))) ∧ ¬ (∃ auto28 : Entity, ((«제23조제2항» w auto28) ∧ («적용» w x auto28))) ∧ ¬ (∃ auto29 : Entity, ((«제23조제3항» w auto29) ∧ («적용» w x auto29))) ∧ ¬ (∃ auto30 : Entity, ((«제24조» w auto30) ∧ («적용» w x auto30))) ∧ ¬ (∃ auto31 : Entity, ((«제25조» w auto31) ∧ («적용» w x auto31))) ∧ ¬ (∃ auto32 : Entity, ((«제26조» w auto32) ∧ («적용» w x auto32))) ∧ ¬ (∃ auto33 : Entity, ((«제29조» w auto33) ∧ («적용» w x auto33))) ∧ ¬ (∃ auto34 : Entity, ((«제30조의4» w auto34) ∧ («적용» w x auto34))) ∧ ¬ (∃ auto35 : Entity, ((«제30조의5» w auto35) ∧ («적용» w x auto35))) ∧ ¬ (∃ auto36 : Entity, ((«제30조의7» w auto36) ∧ («적용» w x auto36)))) }
+    act := fun w x => (¬ (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.ref "L000900.A21.P1")) ∧ («적용» w x auto27))) ∧ ¬ (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.ref "L000900.A23.P2")) ∧ («적용» w x auto28))) ∧ ¬ (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.ref "L000900.A23.P3")) ∧ («적용» w x auto29))) ∧ ¬ (∃ auto30 : Entity, ((Quantity.denotes w auto30 (.ref "L000900.A24")) ∧ («적용» w x auto30))) ∧ ¬ (∃ auto31 : Entity, ((Quantity.denotes w auto31 (.ref "L000900.A25")) ∧ («적용» w x auto31))) ∧ ¬ (∃ auto32 : Entity, ((Quantity.denotes w auto32 (.ref "L000900.A26")) ∧ («적용» w x auto32))) ∧ ¬ (∃ auto33 : Entity, ((Quantity.denotes w auto33 (.ref "L000900.A29")) ∧ («적용» w x auto33))) ∧ ¬ (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.ref "L000900.A30_4")) ∧ («적용» w x auto34))) ∧ ¬ (∃ auto35 : Entity, ((Quantity.denotes w auto35 (.ref "L000900.A30_5")) ∧ («적용» w x auto35))) ∧ ¬ (∃ auto36 : Entity, ((Quantity.denotes w auto36 (.ref "L000900.A30_7")) ∧ («적용» w x auto36)))) }
 
 --| 초ㆍ중등교육법 · L000900.A60_3.P2 · 규범 N2 (permission)
 --| 단서(다만): 인건비·학교운영비 지원 대안학교가 교비회계 업무를 처리하는 경우 정보시스템 이용의무 — 별도 슬롯으로 취급 필요
@@ -5379,7 +5355,8 @@ def A67.P1.I1 : SanctionB :=
     --| 부과 요건: 영업거래이용 (사건 e 에서 행위자 x 가 자료 c 를 영업 목적으로 거래하거나 이용함)
     trigger := fun w x => (∃ c e : Entity, («영업거래이용/3» w e x c))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 초ㆍ중등교육법 · L000900.A67.P1.I2 · 징역|벌금 (필수, 법원)
 def A67.P1.I2 : SanctionB :=
@@ -5389,7 +5366,8 @@ def A67.P1.I2 : SanctionB :=
     --| 부과 요건: 목적외사용제공누설 (x 가 금융정보등 c 를 목적 외 용도로 사용하거나 제공·누설함)
     trigger := fun w x => (∃ c e : Entity, («목적외사용제공누설/3» w e x c))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 초ㆍ중등교육법 · L000900.A67.P2.I1 · 징역|벌금 (필수, 법원)
 def A67.P2.I1 : SanctionB :=
@@ -5399,7 +5377,8 @@ def A67.P2.I1 : SanctionB :=
     --| 부과 요건: 설립인가없이학교운영 (x 가 인가 없이 학교 명칭을 쓰거나 학생을 모집하여 시설을 사실상 학교로 운영함)
     trigger := fun w x => (∃ c e : Entity, («설립인가없이학교운영/3» w e x c))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 초ㆍ중등교육법 · L000900.A67.P2.I2 · 징역|벌금 (필수, 법원)
 def A67.P2.I2 : SanctionB :=
@@ -5409,7 +5388,8 @@ def A67.P2.I2 : SanctionB :=
     --| 부과 요건: 폐교변경인가불이행 (x 가 학교 c 의 폐교 또는 변경 인가를 받지 아니함)
     trigger := fun w x => (∃ c e : Entity, («폐교변경인가불이행/3» w e x c))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 초ㆍ중등교육법 · L000900.A67.P2.I3 · 징역|벌금 (필수, 법원)
 def A67.P2.I3 : SanctionB :=
@@ -5419,7 +5399,8 @@ def A67.P2.I3 : SanctionB :=
     --| 부과 요건: 부정인가취득 (x 가 거짓이나 부정한 방법으로 학교 설립·폐교·변경 또는 분교설치 인가를 받음)
     trigger := fun w x => (∃ c e : Entity, («부정인가취득/3» w e x c))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 초ㆍ중등교육법 · L000900.A67.P2.I4 · 징역|벌금 (필수, 법원)
 def A67.P2.I4 : SanctionB :=
@@ -5429,7 +5410,8 @@ def A67.P2.I4 : SanctionB :=
     --| 부과 요건: 동의없는자료제공이용 (x 가 동의 없이 학생 자료를 제3자에게 제공하거나 목적 외로 이용함)
     trigger := fun w x => (∃ c e : Entity, («동의없는자료제공이용/3» w e x c))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 초ㆍ중등교육법 · L000900.A67.P3.I1 · 징역|벌금 (필수, 법원)
 def A67.P3.I1 : SanctionB :=
@@ -5439,7 +5421,8 @@ def A67.P3.I1 : SanctionB :=
     --| 부과 요건: 자격증대여알선 (x 가 자격증 c 를 빌려주거나 빌리거나 알선함)
     trigger := fun w x => (∃ c e : Entity, («자격증대여알선/3» w e x c))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 초ㆍ중등교육법 · L000900.A67.P3.I2 · 징역|벌금 (필수, 법원)
 def A67.P3.I2 : SanctionB :=
@@ -5449,7 +5432,8 @@ def A67.P3.I2 : SanctionB :=
     --| 부과 요건: 시정변경명령위반 (x 가 관할청의 시정 또는 변경 명령 c 를 위반함)
     trigger := fun w x => (∃ c e : Entity, («시정변경명령위반/3» w e x c))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 초ㆍ중등교육법 · L000900.A67.P3.I3 · 징역|벌금 (필수, 법원)
 def A67.P3.I3 : SanctionB :=
@@ -5459,7 +5443,8 @@ def A67.P3.I3 : SanctionB :=
     --| 부과 요건: 폐쇄명령위반 (x 가 관할청의 폐쇄명령 c 를 위반함)
     trigger := fun w x => (∃ c e : Entity, («폐쇄명령위반/3» w e x c))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 초ㆍ중등교육법 · L000900.A67.P4 · 징역|벌금|구류|과료 (필수, 법원)
 def A67.P4 : SanctionB :=
@@ -5469,7 +5454,8 @@ def A67.P4 : SanctionB :=
     --| 부과 요건: 부정교육비지원 (x 가 부정한 방법으로 교육비 c 를 지원받거나 지원받게 함)
     trigger := fun w x => (∃ c e : Entity, («부정교육비지원/3» w e x c))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 초ㆍ중등교육법 · L000900.A30_3.P4 · 간주 «집행된 것»
 def A30_3.P4 : Deeming :=

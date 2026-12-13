@@ -1,0 +1,107 @@
+{
+ "counts": {
+  "typed": 6,
+  "typed_denotes": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A6.N4",
+   "src": "L012863.A6.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "식품위생법31조의3",
+   "owner": "A13_2.N2",
+   "src": "L012863.A13_2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001805.A31_3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제12호사유",
+   "owner": "A17.N1",
+   "src": "L012863.A17.P1",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012863.A17.P1.I12"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년",
+   "owner": "A20.N1",
+   "src": "L012863.A20",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조신고",
+   "owner": "A30.N1",
+   "src": "L012863.A30",
+   "status": "typed",
+   "stem": "□신고",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012863.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제8조검사수검",
+   "owner": "A30.N1",
+   "src": "L012863.A30",
+   "status": "typed",
+   "stem": "□검사수검",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012863.A8"
+    }
+   ]
+  }
+ ]
+}

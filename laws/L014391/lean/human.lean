@@ -7,14 +7,9 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014391
 open Lawlean Lawlean.Sym
 
-opaque «14일이상» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «3년후일» : World → Entity → Prop
-opaque «5년마다/1» : World → Entity → Prop
 opaque «각급학교» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «감사수행» : World → Entity → Prop
-opaque «감사예정일이전30일/1» : World → Entity → Prop
 opaque «감사위원회/1» : World → Entity → Prop
 opaque «개발이익환원» : World → Entity → Prop
 opaque «검토/1» : World → Entity → Prop
@@ -188,7 +183,6 @@ opaque «전북전략연구사업참여» : World → Entity → Prop
 opaque «전북특별자치도교육감» : World → Entity → Prop
 opaque «전북특별자치도지사» : World → Entity → Prop
 opaque «절차따름» : World → Entity → Entity → Prop
-opaque «제1항시책» : World → Entity → Prop
 opaque «제공» : World → Entity → Entity → Prop
 opaque «제작사» : World → Entity → Prop
 opaque «조례» : World → Entity → Prop
@@ -280,6 +274,20 @@ opaque «협의회개최/3» : World → Entity → Entity → Entity → Prop
 opaque «환경교육도시지정/1» : World → Entity → Prop
 opaque «활동» : World → Entity → Prop
 opaque «활성화» : World → Entity → Prop
+
+opaque «□각호범위» : Quantity.Value → World → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□시책» : Quantity.Value → World → Entity → Prop
+opaque «□위임» : Quantity.Value → World → Entity → Prop
+opaque «□후일» : Quantity.Value → World → Entity → Prop
+opaque «감사예정일이전□» : Quantity.Value → World → Entity → Prop
+opaque «검토기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «검토기간경과후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «계획수립후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «도의회재적□동의» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «재적□의결» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «전북특별자치도» : World → Entity → Prop
 
@@ -439,8 +447,6 @@ opaque «동의받음» : World → Entity → Entity → Prop
 
 opaque «도지사도교육감» : World → Entity → Prop
 
-opaque «도의회재적3분의2동의» : World → Entity → Prop
-
 opaque «교육학예사항» : World → Entity → Prop
 
 opaque «법률반영필요의견» : World → Entity → Prop
@@ -455,13 +461,9 @@ opaque «통보된내용» : World → Entity → Prop
 
 opaque «검토기간» : World → Entity → Prop
 
-opaque «검토기간2개월초과» : World → Entity → Entity → Prop
-
 opaque «검토결과통보» : World → Entity → Entity → Prop
 
 opaque «검토결과» : World → Entity → Prop
-
-opaque «검토기간경과후7일이내» : World → Entity → Entity → Prop
 
 opaque «타당성없음인정» : World → Entity → Prop
 
@@ -626,10 +628,6 @@ opaque «도조례로달리정함» : World → Entity → Entity → Prop
 opaque «농지법37조1항사항» : World → Entity → Prop
 def «농지법37조1항사항».delegated : Delegated Unit :=
   { src := "L014391.A20.P3", instrument := "대통령령", what := "「농지법」 제37조제1항 각 호에서 대통령령으로 정하도록 한 사항" }
-
-opaque «농지법31조2항절차» : World → Entity → Prop
-
-opaque «농지법51조위임» : World → Entity → Prop
 
 opaque «농생명지구내농지» : World → Entity → Prop
 
@@ -996,8 +994,6 @@ opaque «양성기관지정해제사항» : World → Entity → Prop
 def «양성기관지정해제사항».delegated : Delegated Unit :=
   { src := "L014391.A44.P3", instrument := "도조례", what := "전문인력 양성기관 지정ㆍ해제 등에 필요한 사항" }
 
-opaque «콘텐츠산업진흥법제14조» : World → Entity → Prop
-
 opaque «추천» : World → Entity → Entity → Prop
 
 opaque «문화체육관광부장관» : World → Entity → Prop
@@ -1135,8 +1131,6 @@ def «도조례취소사유».delegated : Delegated Unit :=
 opaque «대체지정» : World → Entity → Entity → Prop
 
 opaque «지위승계» : World → Entity → Entity → Prop
-
-opaque «제53조준용» : World → Entity → Prop
 
 opaque «실시계획» : World → Entity → Prop
 
@@ -1662,8 +1656,6 @@ opaque «소속» : World → Entity → Entity → Prop
 
 opaque «외국면허소지자» : World → Entity → Prop
 
-opaque «허용근거_의료법33조1항» : World → Entity → Prop
-
 opaque «범위등» : World → Entity → Entity → Prop
 def «범위등».delegated : Delegated Unit :=
   { src := "L014391.A83_2.P2", instrument := "도조례", what := "제1항에 따른 의료행위의 범위 등을 보건복지부장관과 협의하여 정함" }
@@ -1685,8 +1677,6 @@ opaque «농지» : World → Entity → Prop
 opaque «농지이용증진사업» : World → Entity → Entity → Prop
 
 opaque «사업범위» : World → Entity → Entity → Prop
-
-opaque «농지법제15조각호범위» : World → Entity → Prop
 
 opaque «농지이용을증진함» : World → Entity → Entity → Prop
 
@@ -1801,8 +1791,6 @@ opaque «장관» : World → Entity → Prop
 opaque «협의대상계획» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
-
-opaque «제93조사업» : World → Entity → Prop
 
 opaque «환경보건협의대상» : World → Entity → Prop
 
@@ -2138,8 +2126,6 @@ opaque «대표» : World → Entity → Entity → Prop
 
 opaque «총괄» : World → Entity → Entity → Prop
 
-opaque «임기3년» : World → Entity → Prop
-
 opaque «직무대행» : World → Entity → Entity → Prop
 
 opaque «대행위원선임» : World → Entity → Entity → Prop
@@ -2171,8 +2157,6 @@ opaque «자치감사계획수립» : World → Entity → Entity → Prop
 opaque «자치감사계획변경» : World → Entity → Entity → Prop
 
 opaque «자치감사계획» : World → Entity → Prop
-
-opaque «감사예정일이전30일» : World → Entity → Entity → Prop
 
 opaque «주요내용» : World → Entity → Entity → Prop
 
@@ -2251,8 +2235,6 @@ opaque «해촉» : World → Entity → Entity → Prop
 opaque «사유해당» : World → Entity → Entity → Prop
 
 opaque «감사위원» : World → Entity → Prop
-
-opaque «재적3분의2의결» : World → Entity → Entity → Prop
 
 opaque «도의회동의» : World → Entity → Entity → Prop
 
@@ -2740,7 +2722,7 @@ def A12_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 도지사도교육감 (x 는 도지사 또는 도교육감)
     subject := fun w (x, c) => («도지사도교육감» w x)
     --| 조건: 교육학예사항 (c 는 지방교육자치법 제2조의 교육ㆍ학예에 관한 사항), 도의회재적3분의2동의 (x 에 대해 도의회 재적의원 3분의 2 이상의 동의가 있음), 법률반영필요의견 (c 는 전북자치도와 관련하여 법률에 반영할 필요가 있는 사항에 대한 의견)
-    cond := fun w (x, c) => ((«교육학예사항» w c) ∧ («도의회재적3분의2동의» w x) ∧ («법률반영필요의견» w c))
+    cond := fun w (x, c) => ((«교육학예사항» w c) ∧ («도의회재적□동의» (.ratio (mkRat 2 3)) w x) ∧ («법률반영필요의견» w c))
     --| 행위: 의견제출 (사건 e 로 개체 x(도지사/도교육감)가 의견 c 를 지원위원회에 제출), 지원위원회 (x 는 지원위원회)
     act := fun w (x, c) => (∃ e : Entity, ((«의견제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«지원위원회» w auto9) ∧ Sym.«상대방» w e auto9)) ∧ Sym.«내용» w e c)) }
 
@@ -2775,7 +2757,7 @@ def A12_2.N4 : NormB (Entity × Entity) :=
     --| 조건: 검토기간 (x 는 검토 기간)
     cond := fun w (y, a) => («검토기간» w a)
     --| 행위: 검토 (사건 e 로 개체 x 가 통보된 내용 c 의 타당성을 검토), 검토기간2개월초과 (검토 기간 a 가 통보일로부터 2개월을 지남)
-    act := fun w (y, a) => (∃ e : Entity, ((«검토/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e a ∧ («검토기간2개월초과» w a e))) }
+    act := fun w (y, a) => (∃ e : Entity, ((«검토/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e a ∧ («검토기간□» (.bound .gt (.period { months := 2 })) w a e))) }
 
 --| 전북특별자치도 설치 및 글로벌생명경제도시 조성을 위한 특별법 · L014391.A12_2.P4 · 규범 N5 (obligation)
 def A12_2.N5 : NormB (Entity × Entity) :=
@@ -2786,7 +2768,7 @@ def A12_2.N5 : NormB (Entity × Entity) :=
     --| 조건: 검토결과 (c 는 제3항에 따른 검토 결과)
     cond := fun w (y, c) => («검토결과» w c)
     --| 행위: 검토결과통보 (사건 e 로 검토 결과 c 를 지원위원회에 통보), 지원위원회 (x 는 지원위원회), 검토기간경과후7일이내 (사건 e 가 검토 기간 경과 후 7일 이내)
-    act := fun w (y, c) => (∃ e : Entity, ((«검토결과통보/1» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto10 : Entity, ((«지원위원회» w auto10) ∧ Sym.«상대방» w e auto10)) ∧ Sym.«내용» w e c ∧ («검토기간경과후7일이내» w e c))) }
+    act := fun w (y, c) => (∃ e : Entity, ((«검토결과통보/1» w e) ∧ Sym.«행위자» w e y ∧ (∃ auto10 : Entity, ((«지원위원회» w auto10) ∧ Sym.«상대방» w e auto10)) ∧ Sym.«내용» w e c ∧ («검토기간경과후□» (.bound .le (.period { days := 7 })) w e c))) }
 
 --| 전북특별자치도 설치 및 글로벌생명경제도시 조성을 위한 특별법 · L014391.A12_2.P4 · 규범 N6 (obligation)
 --| 병렬 1/2; 조건 이 경우 = 타당성 없다고 인정할 때
@@ -3221,7 +3203,7 @@ def A18.N2 : NormB (Entity × Entity) :=
     --| 조건: 농생명산업 (x 는 농생명산업)
     cond := fun w (x, e) => («농생명산업» w e)
     --| 행위: 기본계획 (x 는 농생명산업 기본계획), 수립 (사건 e 는 종합계획 y 의 수립), 5년마다 (e 는 5년 주기로 되풀이되는 사건)
-    act := fun w (x, e) => (∃ b : Entity, ((«기본계획» w b) ∧ («수립» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («5년마다/1» w e))) }
+    act := fun w (x, e) => (∃ b : Entity, ((«기본계획» w b) ∧ («수립» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («□마다» (.period { years := 5 }) w e))) }
 
 --| 전북특별자치도 설치 및 글로벌생명경제도시 조성을 위한 특별법 · L014391.A18.P1 · 규범 N3 (obligation)
 def A18.N3 : NormB (Entity × Entity) :=
@@ -3395,7 +3377,7 @@ def A20.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 농생명지구내농지 (x 는 농생명지구 내 농지), 농지전용허가협의권한 (x 는 농생명지구 내 농지의 전용허가ㆍ협의 권한)
     cond := fun w (x, g, y) => ((«농생명지구내농지» w g) ∧ («농지전용허가협의권한» w g))
     --| 행위: 위임 (x 는 위임계약), 도지사 (x 는 전북특별자치도지사), 시장군수 (x 는 전북자치도의 시장 또는 군수), 농지법51조위임 (「농지법」 제51조 (참조))
-    act := fun w (x, g, y) => (∃ e : Entity, ((«위임/3» w e x g) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e g ∧ ((«도지사» w y) ∨ («시장군수» w y)) ∧ («농지법51조위임» w e))) }
+    act := fun w (x, g, y) => (∃ e : Entity, ((«위임/3» w e x g) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e g ∧ ((«도지사» w y) ∨ («시장군수» w y)) ∧ («□위임» (.ref "L000479.A51") w e))) }
 
 --| 전북특별자치도 설치 및 글로벌생명경제도시 조성을 위한 특별법 · L014391.A21.P1 · 규범 N1 (permission)
 --| 농어촌정비법 제101조제4항 단서의 협의 요건 적용을 배제함
@@ -4074,7 +4056,7 @@ def A38.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, e, c) => («국가» w x)
     --| 조건: 시책 (c 는 산업 활성화를 위한 시책)
-    cond := fun w (x, e, c) => ((«시책» w c) ∧ («제1항시책» w c))
+    cond := fun w (x, e, c) => ((«시책» w c) ∧ («□시책» (.ref "L014391.A38.P1") w c))
     --| 행위: 시책검토 (e 는 주체 x 가 제1항 시책 c 를 검토하는 사건), 지원 (사건 e 에서 행위자가 대상 x 를 지원한다 (설치 또는 설치비용)), 필요 (시책이 필요하다고 인정되는 상태 (불확정 개념))
     act := fun w (x, e, c) => (∃ e : Entity, ((«시책검토» w e x c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ f g : Entity, ((«지원/3» w f x g) ∧ Sym.«행위자» w f x ∧ (OT.evaluative "필요한" "L014391.A29" w g))))) }
 
@@ -4954,7 +4936,7 @@ def A55.N13 : NormB (Entity × Entity × Entity) :=
     --| 조건: 실시계획 (x 는 산악관광사업 실시계획)
     cond := fun w (x, p, k) => ((«실시계획» w p) ∧ («사본받음» w x p))
     --| 행위: 열람가능 (사건 e 에서 x 가 내용 c 를 14일 이상 일반인이 열람하도록 한다)
-    act := fun w (x, p, k) => (∃ e : Entity, (∃ auto31 : Entity, ((«14일이상» w auto31) ∧ («열람가능/3» w e p auto31)))) }
+    act := fun w (x, p, k) => (∃ e : Entity, (∃ auto31 : Entity, ((Quantity.denotes w auto31 (.bound .ge (.period { days := 14 }))) ∧ («열람가능/3» w e p auto31)))) }
 
 --| 전북특별자치도 설치 및 글로벌생명경제도시 조성을 위한 특별법 · L014391.A55.P5 · 규범 N14 (obligation)
 --| 2년 이내 기한
@@ -4966,7 +4948,7 @@ def A55.N14 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신청 (x 는 법원에 대한 신청), 지정일 (x 가 사업시행자로 지정된 날 y)
     cond := fun w (x, e, b) => ((«신청/2» w e x) ∧ («지정일» w b x))
     --| 행위: -
-    act := fun w (x, e, b) => (∃ auto32 : Entity, ((«2년» w auto32) ∧ («신청기한» w e b auto32))) }
+    act := fun w (x, e, b) => (∃ auto32 : Entity, ((Quantity.denotes w auto32 (.period { years := 2 })) ∧ («신청기한» w e b auto32))) }
 
 --| 전북특별자치도 설치 및 글로벌생명경제도시 조성을 위한 특별법 · L014391.A56.P1 · 규범 N1 (declaration)
 --| 관계 행정기관과 협의한 사항에 한정; 관계협의완료는 미선언이므로 vocab 보충 필요
@@ -5248,7 +5230,7 @@ def A63.N2 : NormB (Entity × Entity) :=
     --| 조건: 지정일 (x 가 사업시행자로 지정된 날 y)
     cond := fun w (p, g) => (∃ d : Entity, («지정일» w g d))
     --| 행위: 특례효력존속 (특례 x 는 기간 y 동안 효력을 가진다)
-    act := fun w (p, g) => (∃ d : Entity, ((«특례효력존속» w p d) ∧ («3년후일» w d))) }
+    act := fun w (p, g) => (∃ d : Entity, ((«특례효력존속» w p d) ∧ («□후일» (.period { years := 3 }) w d))) }
 
 --| 전북특별자치도 설치 및 글로벌생명경제도시 조성을 위한 특별법 · L014391.A64.P1 · 규범 N1 (permission)
 --| 도조례 정하는 바에 따라 지정; 협의는 관계 중앙행정기관의 장(새만금청장 포함)과 거침
@@ -6115,7 +6097,7 @@ def A84_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업 (x 는 사업이다 (집단에너지사업법 정의 후보)), 사업범위 (범위 r 는 사업 k 의 사업 범위이다)
     cond := fun w (x, k, r) => ((«사업» w k) ∧ («사업범위» w r k))
     --| 행위: 도조례로정함 (x 는 도조례로 달리 정할 수 있는 기간), 농지법제15조각호범위 (r 는 농지법 제15조 각 호의 범위이다)
-    act := fun w (x, k, r) => ((«도조례로정함/2» w x r) ∧ («농지법제15조각호범위» w r)) }
+    act := fun w (x, k, r) => ((«도조례로정함/2» w x r) ∧ («□각호범위» (.ref "L000479.A15") w r)) }
 
 --| 전북특별자치도 설치 및 글로벌생명경제도시 조성을 위한 특별법 · L014391.A85.P1 · 규범 N1 (permission)
 --| 우선구매는 허용(may) 이므로 act 는 허용된 행위 자체
@@ -6501,11 +6483,11 @@ def A96.N1 : NormB (Entity × Entity) :=
     --| 주체: 사업자 (x 는 이 법에 따른 사업자 (집단에너지사업법 정의 차용 후보))
     subject := fun w (x, i) => («사업자» w x)
     --| 조건: 제93조사업 (x 는 제93조제1항에 따라 도지사에게 협의를 요청하여야 하는 사업이다), 사업 (x 는 사업이다 (집단에너지사업법 정의 후보))
-    cond := fun w (x, i) => ((«제93조사업» w i) ∧ («사업» w i))
+    cond := fun w (x, i) => ((«□사업» (.ref "L014391.A93") w i) ∧ («사업» w i))
     --| 행위: 협의요청 (사업 x 에 대해 도지사 y 에게 협의를 요청하는 사건 e 의 주체 x), 도지사 (x 는 전북특별자치도지사), 협의 (환경영향 협의 절차 c)
     act := fun w (x, i) => (∃ e : Entity, ((«협의요청/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto40 : Entity, ((«도지사» w auto40) ∧ Sym.«상대방» w e auto40)) ∧ (∃ auto41 : Entity, ((«협의» w auto41) ∧ Sym.«대상» w e auto41))))
     --| 면제: 환경보건협의대상 (x 는 「환경보건법」 제13조제1항에 따라 환경유해인자 국민건강 영향 검토ㆍ평가 대상이다), 제93조사업 (x 는 제93조제1항에 따라 도지사에게 협의를 요청하여야 하는 사업이다)
-    exempt := fun w (x, i) => ((«환경보건협의대상» w i) ∧ ¬ («제93조사업» w i)) }
+    exempt := fun w (x, i) => ((«환경보건협의대상» w i) ∧ ¬ («□사업» (.ref "L014391.A93") w i)) }
 
 --| 전북특별자치도 설치 및 글로벌생명경제도시 조성을 위한 특별법 · L014391.A96.P2 · 규범 N2 (obligation)
 def A96.N2 : NormB (Entity × Entity × Entity) :=
@@ -7109,7 +7091,7 @@ def A118.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년 (x 의 임기는 3년이다)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 전북특별자치도 설치 및 글로벌생명경제도시 조성을 위한 특별법 · L014391.A118.P4 · 규범 N5 (constitutive)
 --| y 는 감사위원회 위원 중 대행우선순위 조례 선임자; 대행위원선임 위임 참조
@@ -7171,7 +7153,7 @@ def A120.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 자치감사계획 (x 는 자치감사의 목적·대상·기관·범위를 포함한 자치감사계획), 수립 (사건 e 는 종합계획 y 의 수립)
     cond := fun w (x, g, y, e) => ((«자치감사계획» w g) ∧ («수립» w g x))
     --| 행위: 통보 (사건 e 에서 x 가 종합계획 c 를 통보한다), 주요내용 (c 는 자치감사계획 g 의 주요내용), 감사예정일이전30일 (사건 e 가 감사예정일 30일 이전에 이루어짐)
-    act := fun w (x, g, y, e) => (∃ e c : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («주요내용» w c g) ∧ («감사예정일이전30일/1» w e)))
+    act := fun w (x, g, y, e) => (∃ e c : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («주요내용» w c g) ∧ («감사예정일이전□» (.period { days := 30 }) w e)))
     --| 면제: 긴급실시사정 (신속히 자치감사를 실시하여야 할 급박한 사정), 실효성부득이 (자치감사의 실효성을 거두기 위하여 부득이한 때)
     exempt := fun w (x, g, y, e) => ((OT.evaluative "신속히 자치감사를 실시하여야 할 급박한 사정" "L014391.A120.P2" w x) ∨ (OT.evaluative "자치감사의 실효성을 거두기 위하여 부득이한 때" "L014391.A120.P2" w x)) }
 
@@ -7195,7 +7177,7 @@ def A120.N4 : NormB (Entity × Entity) :=
     --| 조건: 자치감사계획 (x 는 자치감사의 목적·대상·기관·범위를 포함한 자치감사계획), 수립 (사건 e 는 종합계획 y 의 수립)
     cond := fun w (x, g) => ((«자치감사계획» w g) ∧ («수립» w g x))
     --| 행위: 감사원장 (x 는 감사원장), 교육부장관 (x 는 교육부장관), 행정안전부장관 (x 는 행정안전부장관), 통보 (사건 e 에서 x 가 종합계획 c 를 통보한다), 계획수립후2주이내 (계획을 수립한 날부터 2주일 이내)
-    act := fun w (x, g) => (∀ y : Entity, (((«감사원장» w y) ∨ («교육부장관» w y) ∨ («행정안전부장관» w y)) → (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e g ∧ (Sym.timely "계획을 수립한 날부터 2주일 이내" "L014391.A120.P4" w e g))))) }
+    act := fun w (x, g) => (∀ y : Entity, (((«감사원장» w y) ∨ («교육부장관» w y) ∨ («행정안전부장관» w y)) → (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e g ∧ («계획수립후□» (.bound .le (.period { weeks := 2 })) w e g))))) }
 
 --| 전북특별자치도 설치 및 글로벌생명경제도시 조성을 위한 특별법 · L014391.A120.P5 · 규범 N5 (power)
 def A120.N5 : NormB (Entity × Entity × Entity) :=
@@ -7339,7 +7321,7 @@ def A123.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사유해당 (x 가 예외 사유 i 에 해당함), 신체정신장애 (x 가 장애 i 로 직무를 수행할 수 없음), 공무원결격 (x 는 지방공무원법 제31조 각 호에 해당함)
     cond := fun w (x, e, s) => ((∃ auto55 : Entity, ((«신체정신장애/1» w auto55) ∧ («사유해당» w x auto55))) ∨ (∃ auto56 : Entity, ((«공무원결격» w auto56) ∧ («사유해당» w x auto56))))
     --| 행위: 재적3분의2의결 (감사위원회 x 의 재적위원 3분의 2 이상 의결 y), 면직 (사건 e 로 x 가 y 로부터 면직됨), 해촉 (사건 e 로 x 가 y 로부터 해촉됨)
-    act := fun w (x, e, s) => (∃ g : Entity, ((«재적3분의2의결» w g s) ∧ ((«면직» w e x) ∨ («해촉» w e x))))
+    act := fun w (x, e, s) => (∃ g : Entity, ((«재적□의결» (.ratio (mkRat 2 3)) w g s) ∧ ((«면직» w e x) ∨ («해촉» w e x))))
     --| 면제: 감사위원장 (x 는 감사위원회의 위원장), 도의회동의 (사건 e 에서 도의회가 x 에 대해 동의함)
     exempt := fun w (x, e, s) => ((«감사위원장» w x) ∧ ¬ («도의회동의» w e x)) }
 
@@ -7436,7 +7418,8 @@ def A130.I1 : SanctionB :=
     --| 부과 요건: 감사거부 (x 가 감사위원회의 감사를 거부하거나 자료 제출요구에 불응함)
     trigger := fun w x => (∀ x : Entity, ((«감사거부» w x) → True))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 전북특별자치도 설치 및 글로벌생명경제도시 조성을 위한 특별법 · L014391.A130.I2 · 형벌 (필수, 법원)
 def A130.I2 : SanctionB :=
@@ -7446,7 +7429,8 @@ def A130.I2 : SanctionB :=
     --| 부과 요건: 감사방해 (x 가 감사기구의 감사활동을 방해함)
     trigger := fun w x => (∀ x : Entity, ((«감사방해» w x) → True))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 전북특별자치도 설치 및 글로벌생명경제도시 조성을 위한 특별법 · L014391.A130.I3 · 형벌 (필수, 법원)
 def A130.I3 : SanctionB :=
@@ -7456,7 +7440,8 @@ def A130.I3 : SanctionB :=
     --| 부과 요건: 비밀유지위반 (x 가 제123조제1항 비밀유지의무를 위반함)
     trigger := fun w x => (∀ x : Entity, ((«비밀유지위반» w x) → True))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 전북특별자치도 설치 및 글로벌생명경제도시 조성을 위한 특별법 · L014391 · 간주 «지정ㆍ수립ㆍ변경 및 결정 등이 있는 것»
 def A52.P1 : Deeming :=

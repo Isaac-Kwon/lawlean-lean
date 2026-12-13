@@ -42,7 +42,6 @@ opaque «재적과반수출석» : World → Entity → Prop
 opaque «전국대의원총회승인/1» : World → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정관변경사항/1» : World → Entity → Prop
-opaque «제1항에도불구하고» : World → Entity → Prop
 opaque «주무장관승인/1» : World → Entity → Prop
 opaque «중앙위원회위임사항» : World → Entity → Prop
 opaque «중앙위원회의결/1» : World → Entity → Prop
@@ -51,6 +50,10 @@ opaque «집행종료면제/1» : World → Entity → Prop
 opaque «출석과반수찬성» : World → Entity → Prop
 opaque «회원회비사항/1» : World → Entity → Prop
 opaque «회의» : World → Entity → Prop
+
+opaque «□에도불구하고» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «회계연도경과후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «인도» : World → Entity → Prop
 
@@ -231,8 +234,6 @@ opaque «위원» : World → Entity → Entity → Prop
 opaque «전국대의원총회선출위원» : World → Entity → Prop
 
 opaque «당연위원» : World → Entity → Entity → Prop
-
-opaque «임기3년» : World → Entity → Prop
 
 opaque «정기소집» : World → Entity → Entity → Prop
 
@@ -438,8 +439,6 @@ opaque «결산서첨부» : World → Entity → Entity → Prop
 
 opaque «회계감사보고서» : World → Entity → Prop
 
-opaque «회계연도경과후3개월이내» : World → Entity → Entity → Prop
-
 opaque «국회제출» : World → Entity → Entity → Prop
 
 opaque «보건복지부장관제출» : World → Entity → Entity → Prop
@@ -487,8 +486,6 @@ opaque «적십자병원운영사업» : World → Entity → Prop
 opaque «교육홍보출판사업» : World → Entity → Prop
 
 opaque «자산임대사업» : World → Entity → Prop
-
-opaque «제7조사업» : World → Entity → Prop
 
 opaque «군의료기관» : World → Entity → Prop
 
@@ -1026,7 +1023,7 @@ def A11.N12 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년 (x 의 임기는 3년이다)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 대한적십자사 조직법 · L000207.A11.P4 · 규범 N13 (declaration)
 def A11.N13 : NormB (Entity × Entity) :=
@@ -1411,7 +1408,7 @@ def A21.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 적십자사 (x 는 대한적십자사 (이하 적십자사, 법인으로 한다))
     subject := fun w (x, y, e) => («적십자사» w x)
     --| 조건: 보조융자사업 (사업 y 는 국가·지방자치단체 자금 등의 보조·융자로 시행되는 사업)
-    cond := fun w (x, y, e) => ((«보조융자사업/1» w y) ∧ («제1항에도불구하고» w x))
+    cond := fun w (x, y, e) => ((«보조융자사업/1» w y) ∧ («□에도불구하고» (.ref "L000207.A21.P1") w x))
     --| 행위: 주무장관승인 (e 는 주무부장관 또는 지방자치단체장의 승인)
     act := fun w (x, y, e) => (∃ e : Entity, ((«주무장관승인/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -1437,7 +1434,7 @@ def A21.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 회계감사보고서 (x 는 공인회계사 또는 회계법인의 회계감사 보고서), 결산서첨부 (보고서 y 가 세입·세출결산서에 첨부됨)
     cond := fun w (x, y, a) => ((«회계감사보고서» w y) ∧ («결산서첨부» w a y))
     --| 행위: 운영위원회심의 (e 는 운영위원회의 심의), 중앙위원회의결 (e 는 중앙위원회의 의결), 회계연도경과후3개월이내 (사건 e 가 회계연도 경과 후 3개월 이내), 국회제출 (e 는 국회에 제출), 보건복지부장관제출 (e 는 보건복지부장관에게 제출)
-    act := fun w (x, y, a) => (∃ e1 e2 e3 : Entity, ((«운영위원회심의/1» w e1) ∧ Sym.«행위자» w e1 x ∧ («중앙위원회의결/1» w e2) ∧ Sym.«행위자» w e2 x ∧ («회계연도경과후3개월이내» w a e3) ∧ («국회제출» w a x) ∧ Sym.«행위자» w a x ∧ Sym.«상대방» w a x ∧ Sym.«대상» w a y ∧ («보건복지부장관제출/3» w a x y))) }
+    act := fun w (x, y, a) => (∃ e1 e2 e3 : Entity, ((«운영위원회심의/1» w e1) ∧ Sym.«행위자» w e1 x ∧ («중앙위원회의결/1» w e2) ∧ Sym.«행위자» w e2 x ∧ («회계연도경과후□» (.bound .le (.period { months := 3 })) w a e3) ∧ («국회제출» w a x) ∧ Sym.«행위자» w a x ∧ Sym.«상대방» w a x ∧ Sym.«대상» w a y ∧ («보건복지부장관제출/3» w a x y))) }
 
 --| 대한적십자사 조직법 · L000207.A22.P1 · 규범 N1 (declaration)
 --| 선언적 충당 규정
@@ -1554,6 +1551,7 @@ def A28 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (∃ e : Entity, (True ∧ (Sym.NormB.violatedBy A25.N1 w (x, i, k)))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 end Lawlean.Sym.L000207

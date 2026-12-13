@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010593
 open Lawlean Lawlean.Sym
 
-opaque T5nyeonmada : World → Entity → Prop
 opaque Gamaenggyeyak : World → Entity → Prop
 opaque Gamaengsaeopjisikjaesangwon : World → Entity → Prop
 opaque Gamaengsaeophaeoejinchuljiwon : World → Entity → Prop
@@ -44,6 +43,8 @@ opaque Keonseoltingjiwon1 : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
 opaque Hwalyong1 : World → Entity → Prop
+
+opaque QMada : Quantity.Value → World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -295,7 +296,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L010593.A4.P1"
     kind := .obligation
     subject := fun w (x, e, p) => (Saneoptongsangbujanggwan w x)
-    cond := fun w (x, e, p) => ((Gamaengsaeop w p) ∧ (Hyeopui1 w x) ∧ (∃ auto6 : Entity, ((T5nyeonmada w auto6) ∧ (Gigan w x auto6))))
+    cond := fun w (x, e, p) => ((Gamaengsaeop w p) ∧ (Hyeopui1 w x) ∧ (∃ auto6 : Entity, ((QMada (.period { years := 5 }) w auto6) ∧ (Gigan w x auto6))))
     act := fun w (x, e, p) => (∃ e b : Entity, ((Gibongyehoek w b) ∧ (Seum w e b) ∧ Sym.Actor w e x ∧ Sym.Content w e b)) }
 
 def A4.N2 : NormB (Entity × Entity × Entity) :=

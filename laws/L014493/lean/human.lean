@@ -13,7 +13,6 @@ opaque «관련서비스제공» : World → Entity → Prop
 opaque «교육자문지원/1» : World → Entity → Prop
 opaque «교육홍보조사연구» : World → Entity → Prop
 opaque «구축» : World → Entity → Entity → Prop
-opaque «기간6개월이내» : World → Entity → Prop
 opaque «기부금품접수모집/1» : World → Entity → Prop
 opaque «기초지방자치단체» : World → Entity → Prop
 opaque «기탁» : World → Entity → Prop
@@ -64,6 +63,10 @@ opaque «충족» : World → Entity → Entity → Prop
 opaque «취소/2» : World → Entity → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «정지기간□» : Quantity.Value → World → Entity → Prop
+opaque «취소후경과□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -230,8 +233,6 @@ opaque «활동불이행» : World → Entity → Prop
 opaque «개선명령불이행» : World → Entity → Prop
 
 opaque «재지정» : World → Entity → Entity → Prop
-
-opaque «취소후경과3년미만» : World → Entity → Entity → Prop
 
 opaque «명령» : World → Entity → Prop
 
@@ -963,7 +964,7 @@ def A11.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장·군수·구청장)
     subject := fun w (x, k, e, d) => («시장군수구청장» w x)
     --| 조건: 농촌서비스지역공동체 (x 는 제9조에 따라 농촌 서비스 지역 공동체로 지정된 법인 또는 단체), 지정취소 (사건 e 로 개체 y 의 지정을 취소), 취소후경과3년미만 (사건 d 의 지정취소일부터 사건 e 까지 3년이 지나지 아니함)
-    cond := fun w (x, k, e, d) => ((«농촌서비스지역공동체» w k) ∧ (∃ d : Entity, ((«지정취소» w d k) ∧ («취소후경과3년미만» w d e))))
+    cond := fun w (x, k, e, d) => ((«농촌서비스지역공동체» w k) ∧ (∃ d : Entity, ((«지정취소» w d k) ∧ («취소후경과□» (.bound .lt (.period { years := 3 })) w d e))))
     --| 행위: 재지정 (사건 e 로 개체 y 를 다시 지정함 (대표자 포함))
     act := fun w (x, k, e, d) => (∃ e2 : Entity, ((«재지정» w e2 k) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 k)) }
 
@@ -1291,7 +1292,7 @@ def A16.N11 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지정 (사건 e 로 개체 y 를 교육훈련기관으로 지정), 전국지원기관 (x 는 농촌 경제ㆍ사회 서비스 활성화 전국지원기관)
     cond := fun w (x, y, z) => (∃ y : Entity, ((«지정» w x y) ∧ («전국지원기관» w y) ∧ («위반사유» w y)))
     --| 행위: 취소 (x 는 취소의 의사표시), 업무정지 (사건 e 로 개체 y 의 업무 전부 또는 일부를 정지)
-    act := fun w (x, y, z) => ((«취소/2» w x y) ∨ (∃ z : Entity, ((«업무정지/3» w x y z) ∧ («기간6개월이내» w z))))
+    act := fun w (x, y, z) => ((«취소/2» w x y) ∨ (∃ z : Entity, ((«업무정지/3» w x y z) ∧ («기간□» (.bound .le (.period { months := 6 })) w z))))
     --| 면제: 부정지정 (y 가 거짓이나 부정한 방법으로 지정을 받음), 취소 (x 는 취소의 의사표시)
     exempt := fun w (x, y, z) => ((«부정지정/1» w y) ∧ ¬ («취소/2» w x y)) }
 
@@ -1523,7 +1524,7 @@ def A18.N11 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 지역지원기관 (x 는 제18조에 따라 지정된 농촌 경제·사회 서비스 활성화 지역지원기관), 지정취소사유 (c 는 지역지원기관 y 의 지정 취소·정지 사유(호 단위))
     cond := fun w (x, y, c, a) => ((«지역지원기관» w y) ∧ («지정취소사유» w c y))
     --| 행위: 지정취소 (사건 e 로 개체 y 의 지정을 취소), 업무정지 (사건 e 로 개체 y 의 업무 전부 또는 일부를 정지), 정지기간6개월이내 (6개월 이내의 범위에서 기간을 정하여)
-    act := fun w (x, y, c, a) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e a2 : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (OT.evaluative "6개월 이내의 범위에서 기간을 정하여" "L014493.A18.P6" w a2)))) }
+    act := fun w (x, y, c, a) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e a2 : Entity, ((«업무정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («정지기간□» (.bound .le (.period { months := 6 })) w a2)))) }
 
 --| 농촌 지역 공동체 기반 경제ㆍ사회 서비스 활성화에 관한 법률 · L014493.A19.P1 · 규범 N1 (permission)
 --| 자발적 기탁 요건은 cond 의 기탁(i)으로 표시
@@ -1616,6 +1617,7 @@ def A23.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A13.N3 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L014493

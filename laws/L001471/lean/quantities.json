@@ -1,0 +1,196 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ref_unresolved": 2,
+  "typed": 7,
+  "typed_denotes": 4,
+  "typed_generic": 3,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 10
+      }
+     }
+    ]
+   ],
+   "id": "A32",
+   "model_won": [
+    50000000
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L001471.A32",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간3년",
+   "owner": "A3_2.N1",
+   "src": "L001471.A3_2.P1",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "자본시장법168조적용",
+   "owner": "A9.N1",
+   "ref": {
+    "art": 168,
+    "law_unresolved": true
+   },
+   "src": "L001471.A9.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11조의6행위",
+   "owner": "A11_7.N1",
+   "src": "L001471.A11_7",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001471.A11_6"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11조의6행위",
+   "owner": "A11_7.N1",
+   "src": "L001471.A11_7",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001471.A11_6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "상법360조의14",
+   "owner": "A15_7.N1",
+   "ref": {
+    "art": 360,
+    "branch": 14,
+    "law_unresolved": true
+   },
+   "src": "L001471.A15_7",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제15조",
+   "owner": "A15_12.N1",
+   "src": "L001471.A15_12",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001471.A15"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제15조의2",
+   "owner": "A15_12.N1",
+   "src": "L001471.A15_12",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001471.A15_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제15조의11",
+   "owner": "A15_12.N1",
+   "src": "L001471.A15_12",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001471.A15_11"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제24조제1항제4호",
+   "owner": "A15_12.N1",
+   "src": "L001471.A15_12",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001471.A24.P1.I4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "상법580특례",
+   "owner": "A16_8.N1",
+   "reason": "digits not understood: '580'",
+   "src": "L001471.A16_8.P3",
+   "status": "unparsed"
+  }
+ ]
+}

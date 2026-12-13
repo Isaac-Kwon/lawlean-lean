@@ -15,7 +15,6 @@ opaque «교육훈련기간중» : World → Entity → Prop
 opaque «교육훈련기준» : World → Entity → Prop
 opaque «교육훈련내용» : World → Entity → Prop
 opaque «근로시킴/3» : World → Entity → Entity → Entity → Prop
-opaque «기간2년이내» : World → Entity → Prop
 opaque «기여/1» : World → Entity → Prop
 opaque «노동위원회» : World → Entity → Prop
 opaque «노력/1» : World → Entity → Prop
@@ -50,7 +49,6 @@ opaque «일학습병행» : World → Entity → Prop
 opaque «일학습병행정지됨» : World → Entity → Prop
 opaque «자격취득자» : World → Entity → Entity → Prop
 opaque «정지명령/1» : World → Entity → Prop
-opaque «제17조에따른» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «조사연구/1» : World → Entity → Prop
@@ -78,6 +76,12 @@ opaque «학습기업사업주등» : World → Entity → Prop
 opaque «학위취득과정» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
+
+opaque «□에따른» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «연장기간합계□» : Quantity.Value → World → Entity → Prop
+opaque «연장횟수□» : Quantity.Value → World → Entity → Prop
 
 opaque «사항정함» : World → Entity → Prop
 
@@ -176,8 +180,6 @@ opaque «실태조사» : World → Entity → Entity → Prop
 opaque «실태조사결과» : World → Entity → Prop
 
 opaque «추진계획반영» : World → Entity → Entity → Prop
-
-opaque «3년주기» : World → Entity → Prop
 
 opaque «심의대상» : World → Entity → Entity → Prop
 
@@ -458,10 +460,6 @@ opaque «학습근로계약기간만료» : World → Entity → Prop
 opaque «외부평가합격» : World → Entity → Entity → Prop
 
 opaque «연장요청» : World → Entity → Entity → Prop
-
-opaque «연장횟수2회이내» : World → Entity → Prop
-
-opaque «연장기간합계1년이내» : World → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
 
@@ -915,7 +913,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관이다)
     subject := fun w (x, p) => («고용노동부장관» w x)
     --| 조건: 추진계획 (x 는 일학습병행에 관한 추진계획), 3년주기 (e 가 3년마다 반복되는 주기 (기한))
-    cond := fun w (x, p) => ((«추진계획» w p) ∧ («3년주기» w p))
+    cond := fun w (x, p) => ((«추진계획» w p) ∧ («□주기» (.period { years := 3 }) w p))
     --| 행위: 추진계획수립 (e 는 사건 c 로서 추진계획을 수립하는 행위)
     act := fun w (x, p) => (∃ e c : Entity, ((«추진계획수립» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p)) }
 
@@ -983,7 +981,7 @@ def A6.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 실태조사 (e 는 사건 c 로서 일학습병행에 관한 실태를 조사하는 행위), 효율적수립추진 (a 가 추진계획의 효율적 수립·추진을 목적으로 함 (불확정 목적)), 3년주기 (e 가 3년마다 반복되는 주기 (기한))
-    act := fun w x => (∃ e c : Entity, ((«실태조사» w e c) ∧ Sym.«행위자» w e x ∧ (Sym.evaluative2 "효율적으로 수립ㆍ추진하기 위하여" "L013573.A6.P3" w e c) ∧ («3년주기» w e))) }
+    act := fun w x => (∃ e c : Entity, ((«실태조사» w e c) ∧ Sym.«행위자» w e x ∧ (Sym.evaluative2 "효율적으로 수립ㆍ추진하기 위하여" "L013573.A6.P3" w e c) ∧ («□주기» (.period { years := 3 }) w e))) }
 
 --| 산업현장 일학습병행 지원에 관한 법률 · L013573.A6.P3 · 규범 N8 (obligation)
 def A6.N8 : NormB (Entity × Entity × Entity) :=
@@ -1306,7 +1304,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관이다)
     subject := fun w (x, i, k) => («고용노동부장관» w x)
     --| 조건: -
-    cond := fun w (x, i, k) => ((«학습기업들» w i) ∧ («시설또는기관» w k) ∧ («제17조에따른» w k))
+    cond := fun w (x, i, k) => ((«학습기업들» w i) ∧ («시설또는기관» w k) ∧ («□에따른» (.ref "L013573.A17") w k))
     --| 행위: 지정 (e 는 사건 k 를 일학습병행 공동훈련센터로 지정하는 행위)
     act := fun w (x, i, k) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k))
     --| 면제: -
@@ -1409,7 +1407,7 @@ def A21.N1 : NormB (Entity × Entity) :=
     --| 조건: 학습근로자 (x 는 학습근로자)
     cond := fun w (x, c) => (∃ y : Entity, ((«학습근로자» w y) ∧ ¬ («학위취득과정» w x)))
     --| 행위: 체결 (사건 e 로 개체 c 를 체결함), 학습근로계약 (x 는 학습근로계약)
-    act := fun w (x, c) => (∃ y : Entity, (∃ e : Entity, ((«체결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («학습근로계약» w c) ∧ («기간2년이내» w c))))
+    act := fun w (x, c) => (∃ y : Entity, (∃ e : Entity, ((«체결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («학습근로계약» w c) ∧ («기간□» (.bound .le (.period { years := 2 })) w c))))
     --| 면제: -
     exempt := fun w (x, c) => («학위취득과정» w x) }
 
@@ -1530,7 +1528,7 @@ def A22.N3 : NormB (Entity × Entity) :=
     --| 조건: 외부평가합격 (학습근로자 x 가 학습근로계약기간 만료 전에 외부평가에 합격한 상태 (제30조제2항)), 연장요청 (학습근로자 x 가 학습근로계약기간 연장을 희망함)
     cond := fun w (x, c) => (∃ e : Entity, ((«외부평가합격» w x c) ∧ ¬ («외부평가합격» w x c) ∧ («연장요청» w x c)))
     --| 행위: 연장횟수2회이내 (x 는 연장 횟수가 2회를 넘지 않음)
-    act := fun w (x, c) => (∃ e : Entity, ((«연장» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («연장횟수2회이내» w e))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«연장» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («연장횟수□» (.bound .le (.count 2 "회")) w e))) }
 
 --| 산업현장 일학습병행 지원에 관한 법률 · L013573.A22.P3 · 규범 N4 (prohibition)
 --| 연장기간 합계는 1년을 넘지 못함 (금지 형식으로 옮김)
@@ -1542,7 +1540,7 @@ def A22.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w c => (∃ e : Entity, ((«연장» w e) ∧ Sym.«대상» w e c))
     --| 행위: 연장기간합계1년이내 (x 는 연장기간을 합한 기간이 1년을 넘지 않음)
-    act := fun w c => ¬ («연장기간합계1년이내» w c) }
+    act := fun w c => ¬ («연장기간합계□» (.bound .le (.period { years := 1 })) w c) }
 
 --| 산업현장 일학습병행 지원에 관한 법률 · L013573.A23.P1 · 규범 N1 (prohibition)
 --| 정당한 이유 판단은 위임 규정(대통령령)에 의존; 규칙판정=delegation 이므로 위임 슬롯으로 취급
@@ -2081,7 +2079,8 @@ def A40.P1.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (∃ e : Entity, ((«야간휴일도제교육» w e x y) ∧ Sym.«행위자» w e x)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 산업현장 일학습병행 지원에 관한 법률 · L013573.A40.P1.I2 · 형벌 (필수, 법원)
 def A40.P1.I2 : SanctionB :=
@@ -2091,7 +2090,8 @@ def A40.P1.I2 : SanctionB :=
     --| 부과 요건: 근로시킴 (사건 e 에서 x 가 y 를 근로시킨다)
     trigger := fun w x => (∃ y : Entity, (∃ e : Entity, ((«근로시킴/3» w e x y) ∧ Sym.«행위자» w e x ∧ («미성년학습근로자» w y))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 산업현장 일학습병행 지원에 관한 법률 · L013573.A40.P2 · 형벌 (필수, 법원)
 def A40.P2 : SanctionB :=
@@ -2101,6 +2101,7 @@ def A40.P2 : SanctionB :=
     --| 부과 요건: 빌려주기 (사건 e 에서 행위자가 상대방에게 자격증을 대여하는 행위), 대여알선 (사건 e 에서 x 가 대여를 알선한다)
     trigger := fun w x => (∃ e : Entity, ((«빌려주기» w e x) ∨ («대여알선» w e x)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L013573

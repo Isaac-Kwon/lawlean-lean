@@ -20,6 +20,8 @@ opaque «지급/1» : World → Entity → Prop
 opaque «지급/3» : World → Entity → Entity → Entity → Prop
 opaque «출석/1» : World → Entity → Prop
 
+opaque «□소송비용» : Quantity.Value → World → Entity → Prop
+
 opaque «형» : World → Entity → Prop
 
 opaque «소송» : World → Entity → Prop
@@ -155,8 +157,6 @@ opaque «비재판종료» : World → Entity → Entity → Prop
 opaque «재판확정» : World → Entity → Entity → Prop
 
 opaque «소송비용부담재판» : World → Entity → Entity → Prop
-
-opaque «제2조소송비용» : World → Entity → Prop
 
 opaque «소송비용지급» : World → Entity → Entity → Prop
 
@@ -354,7 +354,7 @@ def A11.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001114.A11"
     kind := .constitutive
     --| 주체: 제2조소송비용 (x 는 제2조에 따른 소송비용)
-    subject := fun w (x, k, r, c) => («제2조소송비용» w x)
+    subject := fun w (x, k, r, c) => («□소송비용» (.ref "L001114.A2") w x)
     --| 조건: 소송 (x 는 소송 (소송절차)), 소송절차종료 (k 는 사건 k 의 소송절차가 종료된 상태로 종료 원인 r 에 의해 발생), 재판종료 (r 은 재판 r 에 의해 소송절차가 종료됨 (I1 구분)), 비재판종료 (r 은 재판에 의하지 아니하고 소송절차가 종료된 원인 (I2 구분))
     cond := fun w (x, k, r, c) => ((«소송» w k) ∧ («소송절차종료» w k r) ∧ ((«재판종료» w r k) ∨ («비재판종료» w r k)))
     --| 행위: 소송비용지급 (x 가 소송비용을 지급받음), 청구기한 (c 는 사건 k 의 소송비용 청구기한이 도래하였음을 나타내는 시점 e 에 관한 기한), 기한까지 (a 는 기한 b 까지의 시점으로 청구 행위 e 가 이루어짐)

@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014216
 open Lawlean Lawlean.Sym
 
-opaque «15일» : World → Entity → Prop
-opaque «3년마다» : World → Entity → Prop
-opaque «45일» : World → Entity → Prop
 opaque «검토/1» : World → Entity → Prop
 opaque «계약체결노력» : World → Entity → Prop
 opaque «고려» : World → Entity → Entity → Entity → Prop
@@ -58,7 +55,6 @@ opaque «자료제출요청받은자» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «전담기관지정/1» : World → Entity → Prop
 opaque «전문회사» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
 opaque «제정» : World → Entity → Entity → Prop
 opaque «조사결과» : World → Entity → Prop
 opaque «존중/1» : World → Entity → Prop
@@ -72,6 +68,9 @@ opaque «표준안» : World → Entity → Prop
 opaque «표준준수조사/1» : World → Entity → Prop
 opaque «표준화추진과정» : World → Entity → Prop
 opaque «회신기한산입» : World → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -317,8 +316,6 @@ opaque «반영요청» : World → Entity → Entity → Prop
 
 opaque «표준» : World → Entity → Prop
 
-opaque «제1항사항» : World → Entity → Prop
-
 opaque «공동활용기반» : World → Entity → Prop
 
 opaque «다른법률표준존재» : World → Entity → Prop
@@ -550,8 +547,6 @@ opaque «부정한방법지정» : World → Entity → Entity → Prop
 opaque «요건부적합» : World → Entity → Prop
 
 opaque «교육실적없음» : World → Entity → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Prop
 
 opaque «시책실시» : World → Entity → Entity → Prop
 
@@ -793,7 +788,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, c) => («산업통상부장관» w x)
     --| 조건: -
-    cond := fun w (x, c) => ((«3년마다» w x) ∧ True)
+    cond := fun w (x, c) => ((«□마다» (.period { years := 3 }) w x) ∧ True)
     --| 행위: 수립 (사건 e 로 개체 c(종합계획)를 수립함), 종합계획 (x 는 산업 디지털 전환 및 인공지능 활용 종합계획)
     act := fun w (x, c) => (∃ e : Entity, ((«수립» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («종합계획» w c))) }
 
@@ -1033,7 +1028,7 @@ def A8.N11 : NormB (Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, y) => («산업통상부장관» w x)
     --| 조건: 제1항사항 (x 는 제12조제1항 각 호의 사항)
-    cond := fun w (x, y) => (∃ c : Entity, ((«심의결과» w c) ∧ («제1항사항» w c)))
+    cond := fun w (x, y) => (∃ c : Entity, ((«심의결과» w c) ∧ («□사항» (.ref "L014216.A8.P1") w c)))
     --| 행위: 권고 (x 가 기업등 협력을 권고한다)
     act := fun w (x, y) => (∃ e : Entity, ((«권고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e y)) }
 
@@ -1236,7 +1231,7 @@ def A12.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 제1항사항 (x 는 제12조제1항 각 호의 사항), 표준화 (행위 e 가 사항 c 에 관한 표준화를 추진하는 사건)
-    act := fun w (x, e) => (∃ c : Entity, ((«제1항사항» w c) ∧ («표준화» w e c) ∧ Sym.«행위자» w e x))
+    act := fun w (x, e) => (∃ c : Entity, ((«□사항» (.ref "L014216.A12.P1") w c) ∧ («표준화» w e c) ∧ Sym.«행위자» w e x))
     --| 면제: 다른법률표준존재 (다른 법률에 관련 표준이 있는 경우)
     exempt := fun w (x, e) => (∃ s : Entity, («다른법률표준존재» w s)) }
 
@@ -1258,7 +1253,7 @@ def A12.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가기관등 (x 는 중앙행정기관·그 소속기관·지방자치단체 또는 공공기관·지방공기업·특수법인 등 국가기관등)
     subject := fun w (x, y, s) => («국가기관등» w x)
     --| 조건: 표준 (x 는 산업데이터 및 산업인공지능의 표준)
-    cond := fun w (x, y, s) => ((«표준» w s) ∧ (∃ auto2 : Entity, ((«제1항» w auto2) ∧ («제정» w s auto2))))
+    cond := fun w (x, y, s) => ((«표준» w s) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ref "L014216.A12.P1")) ∧ («제정» w s auto2))))
     --| 행위: 준수 (사건 e 는 원칙 y 의 준수 조치)
     act := fun w (x, y, s) => («준수» w x s) }
 
@@ -1401,7 +1396,7 @@ def A17.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 검토 (e 는 관계 행정기관의 장이 신청 내용을 검토하는 사건)
     cond := fun w (y, c, x) => (∃ e0 : Entity, ((«검토/1» w e0) ∧ Sym.«행위자» w e0 y ∧ Sym.«대상» w e0 c))
     --| 행위: 문서회신 (e 는 결과를 문서로 회신하는 사건)
-    act := fun w (y, c, x) => (∃ e : Entity, ((«문서회신» w e c x) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ (∃ auto3 : Entity, ((«15일» w auto3) ∧ («기한» w e auto3))))) }
+    act := fun w (y, c, x) => (∃ e : Entity, ((«문서회신» w e c x) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { days := 15 })) ∧ («기한» w e auto3))))) }
 
 --| 산업 디지털 전환 및 인공지능 활용 촉진법 · L014216.A17.P2 · 규범 N4 (obligation)
 --| 단일 조건부 규범
@@ -1437,7 +1432,7 @@ def A17.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보완요구 (e 는 기관장 y 가 기업등 x 에게 자료 보완을 요구한 사건)
     cond := fun w (y, c, x) => (∃ e0 : Entity, («보완요구» w e0 y x))
     --| 행위: 문서회신 (e 는 결과를 문서로 회신하는 사건)
-    act := fun w (y, c, x) => (∃ e : Entity, ((«문서회신» w e c x) ∧ Sym.«행위자» w e y ∧ (∃ auto4 : Entity, ((«45일» w auto4) ∧ («기한» w e auto4))))) }
+    act := fun w (y, c, x) => (∃ e : Entity, ((«문서회신» w e c x) ∧ Sym.«행위자» w e y ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { days := 45 })) ∧ («기한» w e auto4))))) }
 
 --| 산업 디지털 전환 및 인공지능 활용 촉진법 · L014216.A17.P4 · 규범 N7 (obligation)
 def A17.N7 : NormB (Entity × Entity) :=

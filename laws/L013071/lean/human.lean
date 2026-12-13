@@ -242,8 +242,6 @@ opaque «사채발행필요사항» : World → Entity → Prop
 def «사채발행필요사항».delegated : Delegated Unit :=
   { src := "L013071.A14.P4", instrument := "대통령령", what := "제1항부터 제3항까지 외에 사채 발행에 필요한 사항" }
 
-opaque «제1항제3항외» : World → Entity → Prop
-
 opaque «국가» : World → Entity → Prop
 
 opaque «보증가능» : World → Entity → Entity → Prop

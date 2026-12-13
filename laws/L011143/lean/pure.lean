@@ -28,6 +28,8 @@ opaque Pyegi1 : World → Entity → Prop
 opaque Poham : World → Entity → Prop
 opaque Pilyo : World → Entity → Entity → Prop
 
+opaque QJoe : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Susa : World → Entity → Prop
@@ -107,8 +109,6 @@ opaque Dieneigamsiksiryochaechwi : World → Entity → Entity → Prop
 opaque Gamsiksiryo : World → Entity → Prop
 
 opaque Sinwonhwakinjeongbosurok : World → Entity → Prop
-
-opaque Je5jojoe : World → Entity → Prop
 
 opaque Gyeonghapbeomjoe : World → Entity → Entity → Prop
 
@@ -306,7 +306,7 @@ def A6.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L011143.A6"
     kind := .permission
     subject := fun w (x, y, j, i) => ((Geomsa w x) ∨ (Sabeopgyeongchalgwan w x))
-    cond := fun w (x, y, j, i) => ((Gusokpiuijadeung w y) ∧ (Je5jojoe w j) ∧ ((Beomjoe w j) ∧ (Beomhayeo w y j)) ∧ ¬ (Sinwonhwakinjeongbosurok w y))
+    cond := fun w (x, y, j, i) => ((Gusokpiuijadeung w y) ∧ (QJoe (.ref "L011143.A5") w j) ∧ ((Beomjoe w j) ∧ (Beomhayeo w y j)) ∧ ¬ (Sinwonhwakinjeongbosurok w y))
     act := fun w (x, y, j, i) => (Dieneigamsiksiryochaechwi w x y)
     exempt := fun w (x, y, j, i) => (Sinwonhwakinjeongbosurok w y) }
 

@@ -1,0 +1,206 @@
+{
+ "counts": {
+  "typed": 6,
+  "typed_denotes": 2,
+  "typed_generic": 3,
+  "typed_span": 1,
+  "unparsed": 9
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "공동1주택소유",
+   "owner": "def:공동명의1주택자",
+   "reason": "digits not understood: '1'",
+   "src": "L009873.A10_2.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1세대1주택자간주",
+   "owner": "A8.N5",
+   "reason": "digits not understood: '1'",
+   "src": "L009873.A8.P5",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "공동명의1주택자",
+   "owner": "A10_2.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L009873.A10_2.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "1주택납세의무자지정",
+   "owner": "A10_2.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L009873.A10_2.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "공동1주택소유",
+   "owner": "A10_2.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L009873.A10_2.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "공동명의1주택자",
+   "owner": "A10_2.N2",
+   "reason": "digits not understood: '1'",
+   "src": "L009873.A10_2.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "공동명의1주택자",
+   "owner": "A10_2.N3",
+   "reason": "digits not understood: '1'",
+   "src": "L009873.A10_2.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "1세대1주택자간주",
+   "owner": "A10_2.N3",
+   "reason": "digits not understood: '1'",
+   "src": "L009873.A10_2.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "공시가격5억초과",
+   "owner": "A12.N1",
+   "src": "L009873.A12.P1",
+   "status": "typed",
+   "stem": "공시가격□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 500000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "공시가격80억초과",
+   "owner": "A12.N1",
+   "src": "L009873.A12.P1",
+   "status": "typed",
+   "stem": "공시가격□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 8000000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5억원",
+   "owner": "A13.N1",
+   "src": "L009873.A13.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 500000000
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "80억원",
+   "owner": "A13.N2",
+   "src": "L009873.A13.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "money",
+     "won": 8000000000
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "반기종료후10일이내",
+   "owner": "A21.N5",
+   "src": "L009873.A21.P5",
+   "status": "typed",
+   "stem": "반기종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "20일이내",
+   "owner": "A22.N2",
+   "src": "L009873.A22.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 20,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "공동명의1주택자",
+   "owner": "L009873.A10_2.P3",
+   "reason": "digits not understood: '1'",
+   "src": "L009873",
+   "status": "unparsed"
+  }
+ ]
+}

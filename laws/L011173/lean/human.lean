@@ -36,6 +36,8 @@ opaque «조치» : World → Entity → Prop
 opaque «준용» : World → Entity → Entity → Prop
 opaque «통지/1» : World → Entity → Prop
 
+opaque «□단서기간» : Quantity.Value → World → Entity → Prop
+
 opaque «권리» : World → Entity → Prop
 
 opaque «문서» : World → Entity → Prop
@@ -255,8 +257,6 @@ opaque «확인» : World → Entity → Entity → Prop
 opaque «등재사실통지일» : World → Entity → Entity → Prop
 
 opaque «확인불능기간» : World → Entity → Entity → Prop
-
-opaque «제4항단서기간» : World → Entity → Prop
 
 opaque «산입» : World → Entity → Entity → Prop
 
@@ -603,7 +603,7 @@ def A11.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 장애 (x 는 전산정보처리시스템에 장애가 있는 상태), 확인불능기간 (x 가 y 를 확인할 수 없는 기간)
     cond := fun w (x, t, c) => ((«장애» w x) ∧ («확인불능기간» w c t))
     --| 행위: 산입 (x 를 y 에 산입함), 제4항단서기간 (x 는 제4항 단서의 기간 (1주))
-    act := fun w (x, t, c) => ¬ (∃ auto7 : Entity, ((«제4항단서기간» w auto7) ∧ («산입» w c auto7))) }
+    act := fun w (x, t, c) => ¬ (∃ auto7 : Entity, ((«□단서기간» (.ref "L011173.A11.P4") w auto7) ∧ («산입» w c auto7))) }
 
 --| 민사소송 등에서의 전자문서 이용 등에 관한 법률 · L011173.A11.P5 · 규범 N6 (declaration)
 def A11.N6 : NormB (Entity) :=

@@ -8,7 +8,6 @@ namespace Lawlean.Sym.L011359
 open Lawlean Lawlean.Sym
 
 opaque «가상자산매도/1» : World → Entity → Prop
-opaque «경과2개월» : World → Entity → Entity → Prop
 opaque «경찰청» : World → Entity → Prop
 opaque «공고사항/1» : World → Entity → Prop
 opaque «공고요청/1» : World → Entity → Prop
@@ -70,6 +69,8 @@ opaque «포상금지급/1» : World → Entity → Prop
 opaque «피해구제신청/1» : World → Entity → Prop
 opaque «피해자/1» : World → Entity → Prop
 opaque «피해자특정/1» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Prop
 
 opaque «전기통신금융사기» : World → Entity → Prop
 
@@ -309,8 +310,6 @@ opaque «종료사유» : World → Entity → Entity → Prop
 
 opaque «전자금융거래제한» : World → Entity → Entity → Prop
 
-opaque «제13조의2제1항제1호사유» : World → Entity → Prop
-
 opaque «법원계속중» : World → Entity → Prop
 
 opaque «지급정지해제» : World → Entity → Entity → Prop
@@ -466,10 +465,6 @@ opaque «처리거래» : World → Entity → Entity → Prop
 opaque «제한해제사유» : World → Entity → Prop
 
 opaque «제한해제명의인» : World → Entity → Prop
-
-opaque «5년» : World → Prop
-
-opaque «3년» : World → Prop
 
 opaque «공고통지» : World → Entity → Entity → Prop
 
@@ -1182,7 +1177,7 @@ def A7.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 종료 (사건 e 에서 대상 y 에 대한 지급정지·채권소멸절차·전자금융거래제한이 종료됨)
     act := fun w (x, i, e, k) => (∃ e0 : Entity, ((«종료» w e0 i) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 k))
     --| 면제: 전자금융거래제한 (전자금융거래등의 제한 j 가 계좌 i 에 걸려 있음), 제13조의2제1항제1호사유 (x 는 제13조의2제1항제1호 등에 해당하는 것으로 확인된 자)
-    exempt := fun w (x, i, e, k) => (∃ j : Entity, ((«전자금융거래제한» w j i) ∧ («제13조의2제1항제1호사유» w i))) }
+    exempt := fun w (x, i, e, k) => (∃ j : Entity, ((«전자금융거래제한» w j i) ∧ («□사유» (.ref "L011359.A13_2.P1.I1") w i))) }
 
 --| 전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법 · L011359.A7.P2 · 규범 N2 (prohibition)
 --| 제1항 각 호 해당 시 해제 금지 (제1항 불구)
@@ -1219,7 +1214,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 명의인 (x 는 명의인 (사기이용계좌등의 명의자)), 채권 (x 는 채권 (특정인에게 급부를 청구할 권리)), 소멸절차개시공고 (사건 e 가 채권소멸절차 개시의 공고임(금액등 c)), 금융감독원 (x 는 금융감독원)
     cond := fun w (i, k, a) => (∃ x : Entity, ((«명의인» w x) ∧ («채권» w i) ∧ («소멸절차개시공고» w k i) ∧ (∃ auto6 : Entity, ((«금융감독원» w auto6) ∧ Sym.«행위자» w k auto6))))
     --| 행위: 채권소멸 (사건 e 로 명의인 x 의 채권 c 가 소멸함)
-    act := fun w (i, k, a) => ((«채권소멸» w a i) ↔ («경과2개월» w a k)) }
+    act := fun w (i, k, a) => ((«채권소멸» w a i) ↔ (Quantity.span .ge ({ months := 2 }) w a k)) }
 
 --| 전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법 · L011359.A9.P2 · 규범 N2 (obligation)
 --| 단서 공시는 alt 로 표시; 피해구제신청인·금융회사등 결속은 암묵적
@@ -1247,7 +1242,7 @@ def A10.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 채권소멸 (사건 e 로 명의인 x 의 채권 c 가 소멸함), 소멸날 (c 는 채권이 소멸된 날 (a 기준)), 피해환급자산 (x 는 피해환급자산 (금융회사등이 피해자에게 지급하는 금전 또는 가상자산)), 피해구제신청 (c 는 피해자 x 가 금융회사등 y 에 제기하는 피해구제 신청)
     cond := fun w (x, i, k, a) => (∃ y : Entity, ((«채권소멸/1» w i) ∧ («소멸날» w a i) ∧ («피해환급자산» w k) ∧ («피해구제신청» w y i)))
     --| 행위: 통지내역 (c 는 피해환급자산 지급받을 자 및 금액등 결정 내역), 14일이내 (14일 이내)
-    act := fun w (x, i, k, a) => (∃ y : Entity, (∃ e c : Entity, ((«통지내역» w c k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Sym.timely "14일 이내" "L011359.A10.P1" w a e)))) }
+    act := fun w (x, i, k, a) => (∃ y : Entity, (∃ e c : Entity, ((«통지내역» w c k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 14 }) w a e)))) }
 
 --| 전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법 · L011359.A10.P1 · 규범 N2 (obligation)
 --| 피해자 y 는 피해자(y) 로 결속
@@ -1665,7 +1660,8 @@ def A16.I1 : SanctionB :=
     --| 부과 요건: 거짓신청 (x 는 거짓으로 피해구제를 신청한 자)
     trigger := fun w x => («거짓신청» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법 · L011359.A16.I2 · 형벌 (필수, 법원)
 def A16.I2 : SanctionB :=
@@ -1675,7 +1671,8 @@ def A16.I2 : SanctionB :=
     --| 부과 요건: 거짓지급정지요청 (x 는 거짓으로 지급정지를 요청한 자)
     trigger := fun w x => («거짓지급정지요청» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법 · L011359.A16.I3 · 형벌 (필수, 법원)
 def A16.I3 : SanctionB :=
@@ -1685,7 +1682,8 @@ def A16.I3 : SanctionB :=
     --| 부과 요건: 거짓신청 (x 는 거짓으로 피해구제를 신청한 자)
     trigger := fun w x => («거짓신청» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법 · L011359.A16.I4 · 형벌 (필수, 법원)
 def A16.I4 : SanctionB :=
@@ -1695,7 +1693,8 @@ def A16.I4 : SanctionB :=
     --| 부과 요건: 거짓이의제기 (x 는 거짓으로 이의제기를 한 자)
     trigger := fun w x => («거짓이의제기» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법 · L011359.A13_2.P2 · 간주 «통지이루어짐»
 def A13_2.P2 : Deeming :=

@@ -1,6 +1,14 @@
 {
  "entries": [
   {
+   "ident": "QSaeopja",
+   "term": "<<□사업자>>"
+  },
+  {
+   "ident": "QEttareunchulipgeomsa",
+   "term": "<<□에따른출입검사>>"
+  },
+  {
    "ident": "Geomsa",
    "term": "<<검사>>"
   },
@@ -533,6 +541,10 @@
    "term": "<<요청조치>>"
   },
   {
+   "ident": "YocheonghuQ",
+   "term": "<<요청후□>>"
+  },
+  {
    "ident": "Useongumaeihaengmokjeok",
    "term": "<<우선구매이행목적>>"
   },
@@ -631,18 +643,6 @@
   {
    "ident": "Jeongbu",
    "term": "<<정부>>"
-  },
-  {
-   "ident": "Je18jo1hangsaeopja",
-   "term": "<<제18조1항사업자>>"
-  },
-  {
-   "ident": "Je18joje1hangsaeopja",
-   "term": "<<제18조제1항사업자>>"
-  },
-  {
-   "ident": "Je1hangettareunchulipgeomsa",
-   "term": "<<제1항에따른출입검사>>"
   },
   {
    "ident": "Jejeong",
@@ -969,8 +969,12 @@
    "term": "<<환경친화소비/1>>"
   },
   {
-   "ident": "Hoegyeyeondosijakhu2gaewolnae",
-   "term": "<<회계연도시작후2개월내>>"
+   "ident": "HoegyeyeondosijakhuQ",
+   "term": "<<회계연도시작후□>>"
+  },
+  {
+   "ident": "HoegyeyeondojongryohuQ",
+   "term": "<<회계연도종료후□>>"
   }
  ],
  "schema": "lawlean.conversion/v1"

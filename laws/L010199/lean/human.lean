@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010199
 open Lawlean Lawlean.Sym
 
-opaque «20억원» : World → Entity → Prop
-opaque «3억원» : World → Entity → Prop
-opaque «50억원» : World → Entity → Prop
 opaque «감독/3» : World → Entity → Entity → Entity → Prop
 opaque «거래지시/2» : World → Entity → Entity → Prop
 opaque «거래지시철회» : World → Entity → Entity → Prop
@@ -100,8 +97,6 @@ opaque «정보기술부문보안» : World → Entity → Prop
 opaque «정보기술부문업무» : World → Entity → Prop
 opaque «정보제공/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «정산대상금액보호조치/1» : World → Entity → Prop
-opaque «제28조제2항및제29조등록» : World → Entity → Entity → Prop
-opaque «제4항업무» : World → Entity → Prop
 opaque «제5장규정» : World → Entity → Prop
 opaque «제공누설» : World → Entity → Prop
 opaque «제정» : World → Entity → Entity → Prop
@@ -140,6 +135,12 @@ opaque «허가인가받으려는자» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 opaque «환급받을자» : World → Entity → Prop
 opaque «환급청구/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□규정» : Quantity.Value → World → Entity → Prop
+opaque «□단서전자화폐» : Quantity.Value → World → Entity → Prop
+opaque «□및□등록» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -331,10 +332,6 @@ def «대통령령정경우».delegated : Delegated Unit :=
 
 opaque «우선적용법령» : World → Entity → Entity → Prop
 
-opaque «제1항규정» : World → Entity → Prop
-
-opaque «제9조규정» : World → Entity → Prop
-
 opaque «고의과실» : World → Entity → Entity → Prop
 
 opaque «구상권» : World → Entity → Entity → Prop
@@ -452,8 +449,6 @@ opaque «담보제공» : World → Entity → Entity → Entity → Prop
 opaque «중앙전산경유» : World → Entity → Entity → Prop
 
 opaque «실지명의확인» : World → Entity → Prop
-
-opaque «제16조단서전자화폐» : World → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
 
@@ -710,10 +705,6 @@ def «금융위정함».delegated : Delegated Unit :=
 opaque «권고사건» : World → Entity → Entity → Prop
 
 opaque «보고절차정함» : World → Entity → Entity → Prop
-
-opaque «제1항적용» : World → Entity → Prop
-
-opaque «제2조제3호다목라목금융회사» : World → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -1005,8 +996,6 @@ opaque «변경허가등록신청일» : World → Entity → Entity → Prop
 
 opaque «회생절차대상회사» : World → Entity → Prop
 
-opaque «제1호내지제5호해당자» : World → Entity → Prop
-
 opaque «허가인가받음» : World → Entity → Entity → Prop
 
 opaque «신청서» : World → Entity → Prop
@@ -1091,8 +1080,6 @@ opaque «겸영» : World → Entity → Entity → Prop
 
 opaque «허가받은전자금융업자» : World → Entity → Prop
 
-opaque «제2항업무» : World → Entity → Prop
-
 opaque «허가업무부수» : World → Entity → Prop
 def «허가업무부수».delegated : Delegated Unit :=
   { src := "L010199.A35.P1.I2", instrument := "대통령령", what := "제1호의 업무 및 허가 업무를 행하기 위하여 필요한 업무" }
@@ -1168,8 +1155,6 @@ opaque «정산기한» : World → Entity → Entity → Prop
 opaque «정당한사유있음» : World → Entity → Prop
 def «정당한사유있음».delegated : Delegated Unit :=
   { src := "L010199.A36_3.P1", instrument := "대통령령", what := "정산 지급 기한 미준수의 정당한 사유" }
-
-opaque «제1항위반» : World → Entity → Entity → Prop
 
 opaque «지시받다» : World → Entity → Entity → Prop
 
@@ -1372,8 +1357,6 @@ opaque «조건이행» : World → Entity → Entity → Prop
 opaque «본인가요건충족» : World → Entity → Entity → Prop
 
 opaque «본인가여부» : World → Entity → Entity → Prop
-
-opaque «제33조준용» : World → Entity → Prop
 
 opaque «판결» : World → Entity → Prop
 
@@ -1732,7 +1715,7 @@ def A8.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 정정요구접수 (a 는 x 가 정정요구를 받은 사건)
     cond := fun w (x, a, e, y) => («정정요구접수» w a x)
     --| 행위: 즉시조사처리 (a 는 x 가 오류를 즉시 조사하여 처리한 사건), 2주이내 (사건 a 로부터 2주 이내 사건 e), 오류결과통지 (e 는 x 가 오류의 원인과 처리 결과를 y 에게 알린 사건), 통지방법
-    act := fun w (x, a, e, y) => (∃ e : Entity, ((«즉시조사처리» w e x) ∧ (Sym.evaluative2 "정정요구를 받은 날부터 2주 이내" "L010199.A8" w a e) ∧ (∃ c : Entity, ((«오류결과통지» w c x y) ∧ (Sym.evaluative2 "정정요구를 받은 날부터 2주 이내" "L010199.A8" w a c) ∧ («통지방법» w c))))) }
+    act := fun w (x, a, e, y) => (∃ e : Entity, ((«즉시조사처리» w e x) ∧ (Quantity.span .le ({ weeks := 2 }) w a e) ∧ (∃ c : Entity, ((«오류결과통지» w c x y) ∧ (Quantity.span .le ({ weeks := 2 }) w a c) ∧ («통지방법» w c))))) }
 
 --| 전자금융거래법 · L010199.A8.P3 · 규범 N3 (obligation)
 --| 스스로 오류를 안 경우; 통지 상대 y 는 이용자
@@ -1744,7 +1727,7 @@ def A8.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 오류인지 (a 는 x 가 전자금융거래의 오류가 있음을 안 사건)
     cond := fun w (x, a, e, y) => («오류인지» w a x)
     --| 행위: 즉시조사처리 (a 는 x 가 오류를 즉시 조사하여 처리한 사건), 2주이내 (사건 a 로부터 2주 이내 사건 e), 오류결과통지 (e 는 x 가 오류의 원인과 처리 결과를 y 에게 알린 사건), 통지방법
-    act := fun w (x, a, e, y) => (∃ e : Entity, ((«즉시조사처리» w e x) ∧ (Sym.evaluative2 "정정요구를 받은 날부터 2주 이내" "L010199.A8" w a e) ∧ (∃ c : Entity, ((«오류결과통지» w c x y) ∧ (Sym.evaluative2 "정정요구를 받은 날부터 2주 이내" "L010199.A8" w a c) ∧ («통지방법» w c))))) }
+    act := fun w (x, a, e, y) => (∃ e : Entity, ((«즉시조사처리» w e x) ∧ (Quantity.span .le ({ weeks := 2 }) w a e) ∧ (∃ c : Entity, ((«오류결과통지» w c x y) ∧ (Quantity.span .le ({ weeks := 2 }) w a c) ∧ («통지방법» w c))))) }
 
 --| 전자금융거래법 · L010199.A10.P1 · 규범 N1 (declaration)
 --| 책임 진다 = 배상책임 성립. 이용자는 정의 차용 후보 '이용자' 로 취급; 금융회사 정의어 L010199.A2.I3 적용 가정
@@ -1768,7 +1751,7 @@ def A10.N2 : NormB (Entity × Entity) :=
     --| 주체: 금융회사 (x 는 금융회사 (정의어)), 전자금융업자 (x 는 전자금융업자)
     subject := fun w (x, l) => ((«금융회사» w x) ∨ («전자금융업자» w x))
     --| 조건: 제1항규정 (x 는 제10조 제1항 규정), 제9조규정 (x 는 제9조 규정), 우선적용법령 (법령 l 이 이용자 x 에게 유리하게 적용될 수 있는 규정을 가짐)
-    cond := fun w (x, l) => ((«제1항규정» w x) ∧ («제9조규정» w x) ∧ («우선적용법령» w l x))
+    cond := fun w (x, l) => ((«□규정» (.ref "L010199.A10.P1") w x) ∧ («□규정» (.ref "L010199.A9") w x) ∧ («우선적용법령» w l x))
     --| 행위: -
     act := fun w (x, l) => («우선적용» w l) }
 
@@ -1818,7 +1801,7 @@ def A12.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: -
     act := fun w (x, y, i, c) => (∃ e : Entity, (Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c))
     --| 면제: 제1항규정 (x 는 제10조 제1항 규정)
-    exempt := fun w (x, y, i, c) => (∃ n : Entity, ((«거래지시철회» w n i) ∧ («제1항규정» w n))) }
+    exempt := fun w (x, y, i, c) => (∃ n : Entity, ((«거래지시철회» w n i) ∧ («□규정» (.ref "L010199.A12.P1") w n))) }
 
 --| 전자금융거래법 · L010199.A12.P2 · 규범 N3 (obligation)
 --| 주체는 원문상 금융회사 또는 전자금융업자 중 각자인지 한 명인지 불명확; 원문 연결이 '제1항 및 제2항 약정' 을 포함하므로 철회시기약정도 내용에 포함 가능
@@ -1974,7 +1957,7 @@ def A18.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 중앙전산경유 (사건 e 의 양도 또는 담보제공이 발행자 중앙전산시스템을 경유한다)
     act := fun w (x, i, e) => («중앙전산경유» w e x)
     --| 면제: 실지명의확인 (수단 i 의 보유자 실지명의가 확인되어 있다), 제16조단서전자화폐 (수단 i 가 제16조제1항 단서의 전자화폐이다)
-    exempt := fun w (x, i, e) => (¬ («실지명의확인» w i) ∨ («제16조단서전자화폐» w i)) }
+    exempt := fun w (x, i, e) => (¬ («실지명의확인» w i) ∨ («□단서전자화폐» (.ref "L010199.A16") w i)) }
 
 --| 전자금융거래법 · L010199.A19.P1 · 규범 N1 (obligation)
 --| 미리 약정한 바에 따라 환급; 구제 조건 없음
@@ -2113,7 +2096,7 @@ def A21_2.N4 : NormB (Entity × Entity) :=
     --| 조건: 정보보호최고책임자 (x 는 정보보호최고책임자)
     cond := fun w (x, i) => («정보보호최고책임자» w i)
     --| 행위: 겸직 (x 가 y 외 다른 정보기술부문 업무를 겸직한다)
-    act := fun w (x, i) => ¬ (∃ d : Entity, ((«겸직» w i d) ∧ («정보기술부문업무» w d) ∧ ¬ («제4항업무» w d))) }
+    act := fun w (x, i) => ¬ (∃ d : Entity, ((«겸직» w i d) ∧ («정보기술부문업무» w d) ∧ ¬ («□업무» (.ref "L010199.A21_2.P4") w d))) }
 
 --| 전자금융거래법 · L010199.A21_2.P4.I2 · 규범 N5 (power)
 def A21_2.N5 : NormB (Entity × Entity) :=
@@ -2783,7 +2766,7 @@ def A30.N1 : NormB (Entity × Entity) :=
     --| 조건: 주식회사 (x 는 주식회사), 자본금 (x 는 회사 y 의 자본금)
     cond := fun w (x, c) => ((«주식회사» w x) ∧ («자본금» w c x))
     --| 행위: 금액이상 (c 의 금액이 기준 금액 이상)
-    act := fun w (x, c) => (∃ auto10 : Entity, ((«50억원» w auto10) ∧ («금액이상» w c auto10))) }
+    act := fun w (x, c) => (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.money 5000000000)) ∧ («금액이상» w c auto10))) }
 
 --| 전자금융거래법 · L010199.A30.P2 · 규범 N2 (obligation)
 --| 업무 종류별 20억원 이상이고 대통령령 금액 이상
@@ -2793,7 +2776,7 @@ def A30.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 등록가능자 (x 는 제28조제2항 해당 업무 y 를 등록할 수 있는 자)
     subject := fun w (x, y, c) => («등록가능자» w x y)
     --| 조건: 최소자본금 (업무 y 에 대해 대통령령으로 정하는 최저 금액 c), 금액이상 (c 의 금액이 기준 금액 이상), 자본금 (x 는 회사 y 의 자본금)
-    cond := fun w (x, y, c) => (∃ d : Entity, ((«최소자본금» w d y) ∧ (∃ auto11 : Entity, ((«20억원» w auto11) ∧ («금액이상» w c auto11))) ∧ («자본금» w c x)))
+    cond := fun w (x, y, c) => (∃ d : Entity, ((«최소자본금» w d y) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.money 2000000000)) ∧ («금액이상» w c auto11))) ∧ («자본금» w c x)))
     --| 행위: 금액이상 (c 의 금액이 기준 금액 이상)
     act := fun w (x, y, c) => (∃ d : Entity, («금액이상» w c d)) }
 
@@ -2807,7 +2790,7 @@ def A30.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 상법회사 (x 는 「상법」 제170조에서 정한 회사), 민법법인 (x 는 「민법」 제32조에서 정한 법인), 분기전자금융거래총액 (y 는 x 의 분기별 전자금융거래 총액)
     cond := fun w (x, y, c) => (((«상법회사» w x) ∨ («민법법인» w x)) ∧ («분기전자금융거래총액» w c x))
     --| 행위: 금액이상 (c 의 금액이 기준 금액 이상)
-    act := fun w (x, y, c) => (∃ auto12 : Entity, ((«3억원» w auto12) ∧ («금액이상» w c auto12))) }
+    act := fun w (x, y, c) => (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.money 300000000)) ∧ («금액이상» w c auto12))) }
 
 --| 전자금융거래법 · L010199.A30.P4 · 규범 N4 (obligation)
 --| 제3항제1호 또는 제2호 해당 자가 2분기 이상 기준 초과 시 금융위원회 신고 후 기한 내 요건 충족
@@ -2973,7 +2956,7 @@ def A34.N1 : NormB (Entity × Entity) :=
     --| 주체: 등록자 (x 는 금융위원회에 등록하고 업무를 행하려는 자)
     subject := fun w (x, i) => («등록자/2» w x i)
     --| 조건: 등록 (x 가 기관 b 에 등록함), 등록자 (x 는 금융위원회에 등록하고 업무를 행하려는 자)
-    cond := fun w (x, i) => ((«등록/1» w i) ∧ («등록자/2» w x i) ∧ («제28조제2항및제29조등록» w x i))
+    cond := fun w (x, i) => ((«등록/1» w i) ∧ («등록자/2» w x i) ∧ («□및□등록» (.ref "L010199.A28.P2") (.ref "L010199.A29") w x i))
     --| 행위: 신청의말소 (사건 e 는 등록 i 의 말소를 신청하는 행위다)
     act := fun w (x, i) => (∃ e : Entity, ((«신청의말소» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: -
@@ -3020,7 +3003,7 @@ def A35.N1 : NormB (Entity × Entity) :=
     --| 주체: 허가받은전자금융업자 (x 는 제28조제1항에 따라 허가를 받은 전자금융업자)
     subject := fun w (x, y) => («허가받은전자금융업자» w x)
     --| 조건: 제2항업무 (x 는 제28조제2항 각 호의 업무 (등록한 경우)), 허가업무부수 (x 는 허가업무 및 제1호 업무를 행하기 위해 필요한 업무로서 대통령령이 정하는 업무)
-    cond := fun w (x, y) => ((«업무» w y) ∧ ¬ («제2항업무» w y) ∧ ¬ («허가업무부수» w y))
+    cond := fun w (x, y) => ((«업무» w y) ∧ ¬ («□업무» (.ref "L010199.A35.P2") w y) ∧ ¬ («허가업무부수» w y))
     --| 행위: 겸영 (사건 e 로서 x 가 업무 y 를 겸하여 영위함)
     act := fun w (x, y) => (∃ e : Entity, («겸영/3» w e x y)) }
 
@@ -3032,7 +3015,7 @@ def A35.N2 : NormB (Entity × Entity) :=
     --| 주체: 허가받은전자금융업자 (x 는 제28조제1항에 따라 허가를 받은 전자금융업자)
     subject := fun w (x, y) => («허가받은전자금융업자» w x)
     --| 조건: 제2항업무 (x 는 제28조제2항 각 호의 업무 (등록한 경우)), 허가업무부수 (x 는 허가업무 및 제1호 업무를 행하기 위해 필요한 업무로서 대통령령이 정하는 업무)
-    cond := fun w (x, y) => ((«업무» w y) ∧ ((«제2항업무» w y) ∨ («허가업무부수» w y)))
+    cond := fun w (x, y) => ((«업무» w y) ∧ ((«□업무» (.ref "L010199.A35.P2") w y) ∨ («허가업무부수» w y)))
     --| 행위: 겸영 (사건 e 로서 x 가 업무 y 를 겸하여 영위함)
     act := fun w (x, y) => (∃ e : Entity, («겸영/3» w e x y)) }
 
@@ -3048,7 +3031,7 @@ def A35.N3 : NormB (Entity × Entity) :=
     --| 행위: 겸영 (사건 e 로서 x 가 업무 y 를 겸하여 영위함)
     act := fun w (x, y) => (∃ e : Entity, («겸영/3» w e x y))
     --| 면제: 제2항업무 (x 는 제28조제2항 각 호의 업무 (등록한 경우)), 허가업무부수 (x 는 허가업무 및 제1호 업무를 행하기 위해 필요한 업무로서 대통령령이 정하는 업무)
-    exempt := fun w (x, y) => ((«제2항업무» w y) ∨ («허가업무부수» w y))
+    exempt := fun w (x, y) => ((«□업무» (.ref "L010199.A35.P2") w y) ∨ («허가업무부수» w y))
     --| 대체 이행: -
     alt := fun w (x, y) => False }
 
@@ -3157,7 +3140,7 @@ def A36_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융위원회 (x 는 금융위원회), 전자지급결제대행업자 (제28조제2항제4호 업무를 행하기 위해 금융위원회에 등록한 전자금융업자)
     subject := fun w (x, y, c) => ((«금융위원회» w x) ∧ («전자지급결제대행업자» w y))
     --| 조건: 제1항위반 (x 가 제36조의3 제1항을 위반함)
-    cond := fun w (x, y, c) => («제1항위반» w y c)
+    cond := fun w (x, y, c) => («□위반» (.ref "L010199.A36_3.P1") w y c)
     --| 행위: 시정명령 (c 는 사건 e 로 명해지는 시정 사항), 기간 (x 는 기간 (시점에서 시점까지))
     act := fun w (x, y, c) => (∃ e g : Entity, ((«시정명령/3» w e x y) ∧ («기간» w g) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e g)) }
 

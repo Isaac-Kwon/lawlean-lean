@@ -1,40 +1,76 @@
 {
  "entries": [
   {
-   "ident": "T1hoeyeonjang",
-   "term": "<<1회연장>>"
-  },
-  {
    "ident": "T200manwonihabeolgeum",
    "term": "<<200만원이하벌금>>"
   },
   {
-   "ident": "T2nyeoninae",
-   "term": "<<2년이내>>"
+   "ident": "QQWiban",
+   "term": "<<□□위반>>"
   },
   {
-   "ident": "T30ilinae",
-   "term": "<<30일이내>>"
+   "ident": "QGijunbujeokhap",
+   "term": "<<□기준부적합>>"
   },
   {
-   "ident": "T30iljeon",
-   "term": "<<30일전>>"
+   "ident": "QDanche",
+   "term": "<<□단체>>"
   },
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
+   "ident": "QMada",
+   "term": "<<□마다>>"
   },
   {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
+   "ident": "QSaeop",
+   "term": "<<□사업>>"
   },
   {
-   "ident": "T5nyeonmada",
-   "term": "<<5년마다>>"
+   "ident": "QSayu",
+   "term": "<<□사유>>"
   },
   {
-   "ident": "T9gaewol",
-   "term": "<<9개월>>"
+   "ident": "QSahang",
+   "term": "<<□사항>>"
+  },
+  {
+   "ident": "QSojegi",
+   "term": "<<□소제기>>"
+  },
+  {
+   "ident": "QYeonjang",
+   "term": "<<□연장>>"
+  },
+  {
+   "ident": "QYogeon",
+   "term": "<<□요건>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QJeokyongbaeje",
+   "term": "<<□적용배제>>"
+  },
+  {
+   "ident": "QJeon",
+   "term": "<<□전>>"
+  },
+  {
+   "ident": "QJogeon",
+   "term": "<<□조건>>"
+  },
+  {
+   "ident": "QJijeong",
+   "term": "<<□지정>>"
+  },
+  {
+   "ident": "QJijeongchwisoja",
+   "term": "<<□지정취소자>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gagyeok",
@@ -1049,12 +1085,8 @@
    "term": "<<기간/2>>"
   },
   {
-   "ident": "Gigan45ilinae",
-   "term": "<<기간45일이내>>"
-  },
-  {
-   "ident": "Gigan9gaewol",
-   "term": "<<기간9개월>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigannaejeokhappanjeongeopijejo",
@@ -2297,8 +2329,8 @@
    "term": "<<보관공급조치>>"
   },
   {
-   "ident": "Bogwangigan5nyeon",
-   "term": "<<보관기간5년>>"
+   "ident": "BogwangiganQ",
+   "term": "<<보관기간□>>"
   },
   {
    "ident": "Bojo",
@@ -3449,8 +3481,8 @@
    "term": "<<신고기한>>"
   },
   {
-   "ident": "Singogihan1gaewol1",
-   "term": "<<신고기한1개월/1>>"
+   "ident": "SingogihanQ",
+   "term": "<<신고기한□>>"
   },
   {
    "ident": "Singonaeyonggeojit",
@@ -3529,6 +3561,10 @@
    "term": "<<신청>>"
   },
   {
+   "ident": "SincheongQ",
+   "term": "<<신청□>>"
+  },
+  {
    "ident": "Sincheonggeomtojijeong",
    "term": "<<신청검토지정>>"
   },
@@ -3575,6 +3611,10 @@
   {
    "ident": "Sincheongjeolchawiim",
    "term": "<<신청절차위임>>"
+  },
+  {
+   "ident": "SincheongjeopsuhuQ",
+   "term": "<<신청접수후□>>"
   },
   {
    "ident": "Silsi",
@@ -3961,8 +4001,8 @@
    "term": "<<양도>>"
   },
   {
-   "ident": "Yangdogihan6gaewol1",
-   "term": "<<양도기한6개월/1>>"
+   "ident": "YangdogihanQ",
+   "term": "<<양도기한□>>"
   },
   {
    "ident": "Yangdoil",
@@ -5549,6 +5589,10 @@
    "term": "<<재결정요청/2>>"
   },
   {
+   "ident": "JaegyeoljeonghuQJigeup",
+   "term": "<<재결정후□지급>>"
+  },
+  {
    "ident": "Jaedanbeopin",
    "term": "<<재단법인>>"
   },
@@ -5997,104 +6041,20 @@
    "term": "<<제1부수록>>"
   },
   {
-   "ident": "Je1hangsaeop",
-   "term": "<<제1항사업>>"
-  },
-  {
-   "ident": "Je1hangjijeong",
-   "term": "<<제1항지정>>"
-  },
-  {
-   "ident": "Je24joje3hangwiban",
-   "term": "<<제24조제3항위반>>"
-  },
-  {
-   "ident": "Je26jo2hangwiban",
-   "term": "<<제26조2항위반>>"
-  },
-  {
-   "ident": "Je28jo29jo30jowiban",
-   "term": "<<제28조29조30조위반>>"
-  },
-  {
    "ident": "Je2busurok",
    "term": "<<제2부수록>>"
-  },
-  {
-   "ident": "Je2hangsojegi",
-   "term": "<<제2항소제기>>"
-  },
-  {
-   "ident": "Je2hangsojegi3",
-   "term": "<<제2항소제기/3>>"
-  },
-  {
-   "ident": "Je35joje2hangjogeon",
-   "term": "<<제35조제2항조건>>"
-  },
-  {
-   "ident": "Je37joui3ttoneunje47jowiban",
-   "term": "<<제37조의3또는제47조위반>>"
   },
   {
    "ident": "Je3jaanim",
    "term": "<<제3자아님>>"
   },
   {
-   "ident": "Je44jojeokyongbaeje",
-   "term": "<<제44조적용배제>>"
-  },
-  {
    "ident": "Je47jo9hang11hangwiban",
    "term": "<<제47조9항11항위반>>"
   },
   {
-   "ident": "Je4hosayu",
-   "term": "<<제4호사유>>"
-  },
-  {
-   "ident": "Je4hohaedang",
-   "term": "<<제4호해당>>"
-  },
-  {
-   "ident": "Je52jogijunbujeokhap",
-   "term": "<<제52조기준부적합>>"
-  },
-  {
-   "ident": "Je56jo60jowiban",
-   "term": "<<제56조60조위반>>"
-  },
-  {
-   "ident": "Je58josahang",
-   "term": "<<제58조사항>>"
-  },
-  {
-   "ident": "Je5joyogeon",
-   "term": "<<제5조요건>>"
-  },
-  {
-   "ident": "Je5hangjijeongchwisoja",
-   "term": "<<제5항지정취소자>>"
-  },
-  {
    "ident": "Je5hohaedang",
    "term": "<<제5호해당>>"
-  },
-  {
-   "ident": "Je67jodanche",
-   "term": "<<제67조단체>>"
-  },
-  {
-   "ident": "Je69jo2hangjunyong",
-   "term": "<<제69조2항준용>>"
-  },
-  {
-   "ident": "Je76joje1hangje4hohaedang",
-   "term": "<<제76조제1항제4호해당>>"
-  },
-  {
-   "ident": "Je87jowiban",
-   "term": "<<제87조위반>>"
   },
   {
    "ident": "Jegong",
@@ -8497,8 +8457,8 @@
    "term": "<<형>>"
   },
   {
-   "ident": "Hyeong2bunui1gajung",
-   "term": "<<형2분의1가중>>"
+   "ident": "HyeongQGajung",
+   "term": "<<형□가중>>"
   },
   {
    "ident": "Hyeonggamgyeong",
@@ -8649,12 +8609,8 @@
    "term": "<<휴업>>"
   },
   {
-   "ident": "Hyueopgigan1gaewolmiman",
-   "term": "<<휴업기간1개월미만>>"
-  },
-  {
-   "ident": "Hyueopgigan1nyeonmiman",
-   "term": "<<휴업기간1년미만>>"
+   "ident": "HyueopgiganQ",
+   "term": "<<휴업기간□>>"
   },
   {
    "ident": "Hyueopgiganmiman",

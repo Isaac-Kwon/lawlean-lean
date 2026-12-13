@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011370
 open Lawlean Lawlean.Sym
 
-opaque T6gaewolinae : World → Entity → Prop
 opaque Gyeolgwagongpyo1 : World → Entity → Prop
 opaque Gyeongbijiwon1 : World → Entity → Prop
 opaque Gwonhansoyu : World → Entity → Entity → Prop
@@ -46,6 +45,8 @@ opaque Chujin : World → Entity → Prop
 opaque Hyeonjangchulipseoryugeomsa1 : World → Entity → Prop
 opaque Hyeopryeokgiban1 : World → Entity → Prop
 
+opaque QQSahang : Quantity.Value → Quantity.Value → World → Entity → Prop
+
 opaque Changuiseongjeonmunseong : World → Entity → Prop
 
 opaque Changjogieopseolrip : World → Entity → Entity → Prop
@@ -73,8 +74,6 @@ opaque Yeongeopso : World → Entity → Entity → Prop
 opaque So : World → Entity → Prop
 
 opaque Changuiseonggwajeonmunseongiteum : World → Entity → Prop
-
-opaque T1in : World → Entity → Prop
 
 opaque Gongdongsaeopja : World → Entity → Prop
 
@@ -105,8 +104,6 @@ opaque Gyumohwakdaesayu : World → Entity → Prop
 opaque Daetongryeongryeongsayu : World → Entity → Prop
 def Daetongryeongryeongsayu.delegated : Delegated Unit :=
   { src := "L011370.A3", instrument := "대통령령", what := "1인 창조기업 인정 특례에서 제외되는 사유" }
-
-opaque T3nyeonganteukrye : World → Entity → Entity → Prop
 
 opaque Yukseonggyehoek : World → Entity → Prop
 
@@ -296,8 +293,6 @@ opaque Sinyongbojeungjaedan : World → Entity → Prop
 
 opaque Udae : World → Entity → Entity → Prop
 
-opaque Je9jo15josahang : World → Entity → Prop
-
 opaque Jibangjachidanche : World → Entity → Prop
 
 opaque Jose : World → Entity → Prop
@@ -379,7 +374,7 @@ opaque Gwataeryo : World → Entity → Entity → Prop
 opaque Bugwajingsu : World → Entity → Prop
 
 def T1inchangjogieop : World → Entity → Prop :=
-  fun w x => ((Changuiseonggwajeonmunseongiteum w x) ∧ ((T1in w x) ∨ (Gongdongsaeopja w x)) ∧ ¬ (Sangsigeunrojaiteum w x) ∧ (Saeopyeongwi w x) ∧ ¬ (Daetongryeongryeongeopjong w x))
+  fun w x => ((Changuiseonggwajeonmunseongiteum w x) ∧ ((Quantity.denotes w x (.count 1 "인")) ∨ (Gongdongsaeopja w x)) ∧ ¬ (Sangsigeunrojaiteum w x) ∧ (Saeopyeongwi w x) ∧ ¬ (Daetongryeongryeongeopjong w x))
 
 def Cheongnyeon1inchangjogieop : World → Entity → Prop :=
   fun w x => ((T1inchangjogieop w x) ∧ (∃ y : Entity, ((Cheongnyeon w y) ∧ (Soyugyeongyeong w y x) ∧ (Daetongryeongryeonggijunchungjok w x))))
@@ -576,7 +571,7 @@ def A10.N4 : NormB (Entity × Entity × Entity) :=
     kind := .power
     subject := fun w (x, y, a) => (Jeongbu w x)
     cond := fun w (x, y, a) => ((Gyoyukgigwan w y) ∧ ((OT.evaluative "충실히 수행하지 못하거나" "L011370.A10.P4" w y) ∨ (Jijeonggijunmidal w y)))
-    act := fun w (x, y, a) => ((∃ e : Entity, ((Jijeongchwiso1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y)) ∨ (∃ e g : Entity, ((Eopmujeongji3 w e y g) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ (Gigan w g) ∧ (T6gaewolinae w g)))) }
+    act := fun w (x, y, a) => ((∃ e : Entity, ((Jijeongchwiso1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y)) ∨ (∃ e g : Entity, ((Eopmujeongji3 w e y g) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ (Gigan w g) ∧ (Quantity.denotes w g (.bound .le (.period { months := 6 })))))) }
 
 def A11.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011370.A11.P1"
@@ -632,7 +627,7 @@ def A15_2.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011370.A15_2"
     kind := .permission
     subject := fun w (x, y, c) => (Jeongbu w x)
-    cond := fun w (x, y, c) => (Je9jo15josahang w c)
+    cond := fun w (x, y, c) => (QQSahang (.ref "L011370.A9") (.ref "L011370.A15") w c)
     act := fun w (x, y, c) => (∃ y : Entity, (((Cheongnyeon1inchangjogieop w y) ∨ (Ingugamsojiyeok1inchangjogieop w y)) ∧ (Udae w x y))) }
 
 def A17.N1 : NormB (Entity × Entity × Entity × Entity) :=

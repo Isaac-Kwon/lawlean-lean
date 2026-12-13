@@ -1,48 +1,48 @@
 {
  "entries": [
   {
-   "ident": "T1gaewolisang",
-   "term": "<<1개월이상>>"
+   "ident": "QGichojosasilsi",
+   "term": "<<□기초조사실시>>"
   },
   {
-   "ident": "T200peosenteuihagijun",
-   "term": "<<200퍼센트이하기준>>"
+   "ident": "QNapbubiyong",
+   "term": "<<□납부비용>>"
   },
   {
-   "ident": "T2nyeoninae",
-   "term": "<<2년이내>>"
+   "ident": "QNaeyong",
+   "term": "<<□내용>>"
   },
   {
-   "ident": "T30il",
-   "term": "<<30일>>"
+   "ident": "QMada",
+   "term": "<<□마다>>"
   },
   {
-   "ident": "T3gaewolinae",
-   "term": "<<3개월이내>>"
+   "ident": "QSahang",
+   "term": "<<□사항>>"
   },
   {
-   "ident": "T3nyeoninae",
-   "term": "<<3년이내>>"
+   "ident": "QSimuisahang",
+   "term": "<<□심의사항>>"
   },
   {
-   "ident": "T3nyeonhu",
-   "term": "<<3년후>>"
+   "ident": "QEttareum",
+   "term": "<<□에따름>>"
   },
   {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
+   "ident": "QWiban",
+   "term": "<<□위반>>"
   },
   {
-   "ident": "T5nyeonmada",
-   "term": "<<5년마다>>"
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
   },
   {
-   "ident": "T5nyeoninaegichojosasilsi",
-   "term": "<<5년이내기초조사실시>>"
+   "ident": "QJugi",
+   "term": "<<□주기>>"
   },
   {
-   "ident": "T5nyeonjugi",
-   "term": "<<5년주기>>"
+   "ident": "QHu",
+   "term": "<<□후>>"
   },
   {
    "ident": "Gaseolgeonchukmul",
@@ -533,12 +533,16 @@
    "term": "<<고시사실>>"
   },
   {
-   "ident": "Gosiilbuteo10nyeonmisihaeng",
-   "term": "<<고시일부터10년미시행>>"
+   "ident": "GosiilbuteoQMisihaeng",
+   "term": "<<고시일부터□미시행>>"
   },
   {
-   "ident": "Gosihu10nyeonihujakseonginga",
-   "term": "<<고시후10년이후작성인가>>"
+   "ident": "GosihuQMisihaeng",
+   "term": "<<고시후□미시행>>"
+  },
+  {
+   "ident": "GosihuQIhujakseonginga",
+   "term": "<<고시후□이후작성인가>>"
   },
   {
    "ident": "Gonggangujoingubaebun",
@@ -691,10 +695,6 @@
   {
    "ident": "Gongyusumyeon",
    "term": "<<공유수면>>"
-  },
-  {
-   "ident": "Gongyusumyeonmyeonjeok1jegopkilromiteoisang",
-   "term": "<<공유수면면적_1제곱킬로미터이상>>"
   },
   {
    "ident": "Gongyusumyeonsusanjawonbohoguyeok",
@@ -1237,6 +1237,10 @@
    "term": "<<규정>>"
   },
   {
+   "ident": "GeunmuilQ",
+   "term": "<<근무일□>>"
+  },
+  {
    "ident": "Gigan",
    "term": "<<기간>>"
   },
@@ -1395,6 +1399,10 @@
   {
    "ident": "Gihan",
    "term": "<<기한>>"
+  },
+  {
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
   },
   {
    "ident": "Gihannae",
@@ -1809,8 +1817,8 @@
    "term": "<<도시군계획시설결정/1>>"
   },
   {
-   "ident": "Dosigungyehoeksiseolgyeoljeonggosi10nyeonmisihaeng",
-   "term": "<<도시군계획시설결정고시10년미시행>>"
+   "ident": "DosigungyehoeksiseolgyeoljeonggosiQMisihaeng",
+   "term": "<<도시군계획시설결정고시□미시행>>"
   },
   {
    "ident": "Dosigungyehoeksiseolgijunbuhap",
@@ -2563,10 +2571,6 @@
   {
    "ident": "Saeopinjeonggosihyoryeok",
    "term": "<<사업인정고시효력>>"
-  },
-  {
-   "ident": "Saeopjongryohu10nyeongyeonggwa",
-   "term": "<<사업종료후10년경과>>"
   },
   {
    "ident": "Saeopjiwon",
@@ -3429,8 +3433,8 @@
    "term": "<<연장>>"
   },
   {
-   "ident": "Yeonjang2nyeoninae",
-   "term": "<<연장2년이내>>"
+   "ident": "YeonjangQ",
+   "term": "<<연장□>>"
   },
   {
    "ident": "Yeolramganeung",
@@ -3445,8 +3449,8 @@
    "term": "<<열람가능/3>>"
   },
   {
-   "ident": "Yeolramgigan14ilisang",
-   "term": "<<열람기간14일이상>>"
+   "ident": "YeolramgiganQ",
+   "term": "<<열람기간□>>"
   },
   {
    "ident": "Yeolramgigannae",
@@ -3497,12 +3501,16 @@
    "term": "<<요청/1>>"
   },
   {
-   "ident": "Yocheongbateunnalbuteo20ilinae",
-   "term": "<<요청받은날부터20일이내>>"
+   "ident": "YocheongbateunnalbuteoQ",
+   "term": "<<요청받은날부터□>>"
   },
   {
    "ident": "Yocheongil",
    "term": "<<요청일>>"
+  },
+  {
+   "ident": "YocheongilQ",
+   "term": "<<요청일□>>"
   },
   {
    "ident": "Yongdoguyeok",
@@ -3741,8 +3749,8 @@
    "term": "<<응급조치/1>>"
   },
   {
-   "ident": "Eunggeupjochihu1gaewolinae",
-   "term": "<<응급조치후1개월이내>>"
+   "ident": "EunggeupjochihuQ",
+   "term": "<<응급조치후□>>"
   },
   {
    "ident": "Uigyeon",
@@ -3979,6 +3987,10 @@
   {
    "ident": "Ipanjasincheonggyeoljeong3",
    "term": "<<입안자신청결정/3>>"
+  },
+  {
+   "ident": "IpanhuQ",
+   "term": "<<입안후□>>"
   },
   {
    "ident": "Ipchebokhapguyeok",
@@ -4253,14 +4265,6 @@
    "term": "<<제1단계집행계획>>"
   },
   {
-   "ident": "Je1hangwiban",
-   "term": "<<제1항위반>>"
-  },
-  {
-   "ident": "Je1houi2naeyong",
-   "term": "<<제1호의2내용>>"
-  },
-  {
    "ident": "Je22hocheobun",
    "term": "<<제22호처분>>"
   },
@@ -4269,48 +4273,8 @@
    "term": "<<제2단계집행계획>>"
   },
   {
-   "ident": "Je2hosahang",
-   "term": "<<제2호사항>>"
-  },
-  {
    "ident": "Je3ho5hojiyeok",
    "term": "<<제3호5호지역>>"
-  },
-  {
-   "ident": "Je43joettareum",
-   "term": "<<제43조에따름>>"
-  },
-  {
-   "ident": "Je4hosahang",
-   "term": "<<제4호사항>>"
-  },
-  {
-   "ident": "Je56joje1hang",
-   "term": "<<제56조제1항>>"
-  },
-  {
-   "ident": "Je59josimuisahang",
-   "term": "<<제59조심의사항>>"
-  },
-  {
-   "ident": "Je69jonapbubiyong",
-   "term": "<<제69조납부비용>>"
-  },
-  {
-   "ident": "Je76jo78jogyujeong",
-   "term": "<<제76조78조규정>>"
-  },
-  {
-   "ident": "Je83joui3je2hangjeokyong",
-   "term": "<<제83조의3제2항적용>>"
-  },
-  {
-   "ident": "Je83joui3je3hangjeokyong",
-   "term": "<<제83조의3제3항적용>>"
-  },
-  {
-   "ident": "Je83joui4teukbyeolgeonchukguyeokgyehoek",
-   "term": "<<제83조의4특별건축구역계획>>"
   },
   {
    "ident": "Jegonguimu",
@@ -4373,8 +4337,8 @@
    "term": "<<제출받음>>"
   },
   {
-   "ident": "Jehangigan3nyeoninae",
-   "term": "<<제한기간3년이내>>"
+   "ident": "JehangiganQ",
+   "term": "<<제한기간□>>"
   },
   {
    "ident": "Jehangiganmijongryo",

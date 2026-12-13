@@ -28,7 +28,6 @@ opaque «국가인권위원회위원» : World → Entity → Prop
 opaque «군부대장» : World → Entity → Prop
 opaque «권고/1» : World → Entity → Prop
 opaque «권리구제절차진행중» : World → Entity → Prop
-opaque «기간이내90일» : World → Entity → Entity → Prop
 opaque «내보임» : World → Entity → Prop
 opaque «누설/1» : World → Entity → Prop
 opaque «단체» : World → Entity → Prop
@@ -114,7 +113,6 @@ opaque «진술/1» : World → Entity → Prop
 opaque «진술청취/1» : World → Entity → Prop
 opaque «진정/1» : World → Entity → Prop
 opaque «진정관련» : World → Entity → Entity → Prop
-opaque «진정제기곤란사정없어진후1년이상경과» : World → Entity → Prop
 opaque «징계권고/1» : World → Entity → Prop
 opaque «징계위원회설치/1» : World → Entity → Prop
 opaque «참석/1» : World → Entity → Prop
@@ -131,6 +129,10 @@ opaque «편의제공/1» : World → Entity → Prop
 opaque «피진정인» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «효율적» : World → Entity → Prop
+
+opaque «기간이내□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «전체위원□찬성의결» : Quantity.Value → World → Entity → Entity → Prop
+opaque «진정제기곤란사정없어진후□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «국가인권위원회설립» : World → Entity → Prop
 
@@ -241,8 +243,6 @@ opaque «신분보장대상» : World → Entity → Prop
 opaque «금고이상선고» : World → Entity → Entity → Prop
 
 opaque «본인의사반대면직» : World → Entity → Entity → Prop
-
-opaque «전체위원3분의2찬성의결» : World → Entity → Entity → Prop
 
 opaque «과실» : World → Entity → Entity → Prop
 
@@ -1006,8 +1006,6 @@ opaque «위원회조치» : World → Entity → Prop
 
 opaque «비밀침해» : World → Entity → Prop
 
-opaque «제31조위반» : World → Entity → Entity → Prop
-
 opaque «벌칙적용» : World → Entity → Entity → Prop
 
 opaque «벌칙법령» : World → Entity → Prop
@@ -1313,7 +1311,7 @@ def A8.N1 : NormB (Entity × Entity) :=
     --| 행위: 본인의사반대면직 (사건 e 가 x 를 본인 의사에 반하여 면직시키는 행위)
     act := fun w (x, k) => ¬ (∃ e : Entity, («본인의사반대면직» w e x))
     --| 면제: 장기심신쇠약 (x 가 장기간 심신쇠약 상태임), 직무수행곤란 (x 가 직무 수행이 극히 곤란하거나 불가능함), 전체위원3분의2찬성의결 (사건 e 가 전체 위원 3분의 2 이상 찬성으로 한 의결임)
-    exempt := fun w (x, k) => ((OT.evaluative "장기간의 심신쇠약" "L009146.A8" w x) ∧ (OT.evaluative "직무를 수행하기가 극히 곤란하게 되거나 불가능하게 된" "L009146.A8" w x) ∧ (∃ e : Entity, («전체위원3분의2찬성의결» w e x))) }
+    exempt := fun w (x, k) => ((OT.evaluative "장기간의 심신쇠약" "L009146.A8" w x) ∧ (OT.evaluative "직무를 수행하기가 극히 곤란하게 되거나 불가능하게 된" "L009146.A8" w x) ∧ (∃ e : Entity, («전체위원□찬성의결» (.ratio (mkRat 2 3)) w e x))) }
 
 --| 국가인권위원회법 · L009146.A8_2 · 규범 N1 (constitutive)
 --| '고의 또는 과실이 없으면' 조건을 cond 에 반영; 위원회·상임위원회·소위원회 발언 범위는 직무상발언의결로 표현
@@ -1909,7 +1907,7 @@ def A25.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 권고받음 (y 가 x 로부터 제1항의 권고를 받은 관계기관등의 장이다)
     cond := fun w (x, d, g) => («권고받음» w x d)
     --| 행위: 이행계획통지 (x 가 권고사항의 이행계획 y 를 위원회 z 에 통지한다), 위원회 (국가인권위원회)
-    act := fun w (x, d, g) => (∃ e : Entity, ((∃ auto18 : Entity, ((«위원회» w auto18) ∧ («이행계획통지» w e g auto18))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e g ∧ («기간이내90일» w x d))) }
+    act := fun w (x, d, g) => (∃ e : Entity, ((∃ auto18 : Entity, ((«위원회» w auto18) ∧ («이행계획통지» w e g auto18))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e g ∧ («기간이내□» (.period { days := 90 }) w x d))) }
 
 --| 국가인권위원회법 · L009146.A25.P4 · 규범 N4 (obligation)
 --| 조건 이행하지 아니할 경우는 원문 그대로 ¬이행 으로 표기
@@ -2823,7 +2821,7 @@ def A50_7.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 조사 (e 는 위원회 x 가 개체 i 에 대해 하는 조사)
     act := fun w (x, p, d) => («조사» w x p)
     --| 면제: 각하 (위원회등 x 가 진정 y 를 각하함), 진정원인사실발생일 (사건 x 의 원인이 된 사실이 발생한 날 y)
-    exempt := fun w (x, p, d) => (∃ e : Entity, ((«각하/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («진정원인사실발생일» w p d) ∧ («진정제기곤란사정없어진후1년이상경과» w p))) }
+    exempt := fun w (x, p, d) => (∃ e : Entity, ((«각하/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («진정원인사실발생일» w p d) ∧ («진정제기곤란사정없어진후□경과» (.bound .ge (.period { years := 1 })) w p))) }
 
 --| 국가인권위원회법 · L009146.A50_7.P2 · 규범 N2 (permission)
 --| 본문은 제32조제1항제5호에도 불구하고 각하하지 않고 조사할 수 있는 권한; 단서 조건을 cond 에 반영
@@ -2885,7 +2883,7 @@ def A50_9.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 요구받음 (기관 x 가 제1항에 따른 요구를 받았다), 위원회등 (x 는 위원회 또는 군인권보호위원회), 보호조치요구 (e 는 x 가 사건 y 의 피해자 보호조치를 요구하는 행위), 이행불능 (이행할 수 없는 경우)
     cond := fun w (x, e0, y) => (∃ e0 : Entity, ((«요구받음» w e0 x) ∧ (∃ auto38 : Entity, ((«위원회등» w auto38) ∧ Sym.«행위자» w e0 auto38)) ∧ («보호조치요구» w e0 y) ∧ (OT.evaluative "이행할 수 없는 경우" "L009146.A50_9.P3" w x)))
     --| 행위: 3일이내 (그 요구를 받은 날부터 3일 이내), 문서사유통보 (e 는 사유를 문서로 통보하는 행위), 위원회등 (x 는 위원회 또는 군인권보호위원회), 사유 (부득이한 사유)
-    act := fun w (x, e0, y) => (∃ e2 : Entity, ((Sym.timely "그 요구를 받은 날부터 3일 이내" "L009146.A50_9.P3" w e0 e2) ∧ («문서사유통보» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto39 : Entity, ((«위원회등» w auto39) ∧ Sym.«상대방» w e2 auto39)) ∧ (∃ auto40 : Entity, ((OT.evaluative "부득이한 사유" "L009146.A6.P2" w auto40) ∧ Sym.«내용» w e2 auto40)))) }
+    act := fun w (x, e0, y) => (∃ e2 : Entity, ((Quantity.span .le ({ days := 3 }) w e0 e2) ∧ («문서사유통보» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto39 : Entity, ((«위원회등» w auto39) ∧ Sym.«상대방» w e2 auto39)) ∧ (∃ auto40 : Entity, ((OT.evaluative "부득이한 사유" "L009146.A6.P2" w auto40) ∧ Sym.«내용» w e2 auto40)))) }
 
 --| 국가인권위원회법 · L009146.A51 · 규범 N1 (prohibition)
 --| 사칭 대상 자격과 행사 대상 권한의 결속이 원문에서 암묵적이며, 금지 행위를 권한행사로 정규화함
@@ -3024,7 +3022,8 @@ def A59.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A52.N1 w (x, e, c)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 국가인권위원회법 · L009146.A60 · 형벌 (필수, 법원)
 def A60 : SanctionB :=
@@ -3034,7 +3033,8 @@ def A60 : SanctionB :=
     --| 부과 요건: 위원회조치 (c 는 제48조제1항 또는 제2항에 따라 위원회가 하는 조치이다), 조치방해 (x 는 조치 c 를 방해한 사람이다)
     trigger := fun w x => (∃ c : Entity, ((«위원회조치» w c) ∧ («조치방해» w x c)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국가인권위원회법 · L009146.A61 · 형벌 (필수, 법원)
 def A61 : SanctionB :=
@@ -3044,7 +3044,8 @@ def A61 : SanctionB :=
     --| 부과 요건: 비밀침해 (x 는 제31조제6항 또는 제7항을 위반하여 비밀을 침해한 사람)
     trigger := fun w x => («비밀침해» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국가인권위원회법 · L009146 · 간주 «중앙관서의 장»
 def A6.P5 : Deeming :=

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009506
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «관리/1» : World → Entity → Prop
 opaque «대표» : World → Entity → Entity → Prop
@@ -24,6 +23,10 @@ opaque «정관/1» : World → Entity → Prop
 opaque «총괄» : World → Entity → Entity → Prop
 opaque «퇴직/3» : World → Entity → Entity → Entity → Prop
 opaque «해임/3» : World → Entity → Entity → Entity → Prop
+
+opaque «다음연도□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사업연도시작전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «이사정수□찬성» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «대통령» : World → Entity → Prop
 
@@ -179,8 +182,6 @@ opaque «본인의사» : World → Entity → Entity → Prop
 
 opaque «해임사유» : World → Entity → Entity → Prop
 
-opaque «이사정수3분의2찬성» : World → Entity → Entity → Prop
-
 opaque «해임건의» : World → Entity → Entity → Prop
 
 opaque «회계부정» : World → Entity → Prop
@@ -280,8 +281,6 @@ def «정관으로정함».delegated : Delegated Unit :=
 opaque «사업계획서» : World → Entity → Prop
 
 opaque «예산서» : World → Entity → Prop
-
-opaque «사업연도시작전20일» : World → Entity → Entity → Prop
 
 opaque «변경하려는» : World → Entity → Prop
 
@@ -798,7 +797,7 @@ def A10.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 연임가능 (x 는 임기 만료 후 한 번 더 연임할 수 있는 원장 임기)
-    act := fun w x => ((«연임가능» w x) ∧ (∃ auto17 : Entity, ((«3년» w auto17) ∧ («임기» w x auto17)))) }
+    act := fun w x => ((«연임가능» w x) ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.period { years := 3 })) ∧ («임기» w x auto17)))) }
 
 --| 서울대학교치과병원 설치법 · L009506.A10.P5 · 규범 N6 (constitutive)
 --| 순서는 대통령령 위임
@@ -836,7 +835,7 @@ def A10.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 해임사유 (c 는 원장 해임이 허용되는 사유 (제6항 각 호 중 하나)), 원장 (x 는 서울대학교치과병원의 원장)
     cond := fun w (x, y, e) => (∃ c : Entity, ((«해임사유» w c y) ∧ («원장» w y)))
     --| 행위: 이사정수3분의2찬성 (사건 e 에서 이사회가 이사 정수 3분의 2 이상 찬성으로 의결함), 해임건의 (사건 e 에서 x 가 y 의 해임을 건의함)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«이사정수3분의2찬성» w e x) ∧ («해임건의» w e y))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«이사정수□찬성» (.ratio (mkRat 2 3)) w e x) ∧ («해임건의» w e y))) }
 
 --| 서울대학교치과병원 설치법 · L009506.A11.P1 · 규범 N1 (constitutive)
 --| 정의어 치과병원의 약칭 연결 필요
@@ -983,7 +982,7 @@ def A18.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사업연도 (x 는 사업연도 단위 기간), 사업계획서 (x 는 치과병원의 사업계획서), 예산서 (x 는 치과병원의 예산서)
     cond := fun w (x, d, e, y) => ((«사업연도» w y) ∧ ((«사업계획서» w d) ∨ («예산서» w d)))
     --| 행위: 교육부장관 (x 는 교육부장관), 사업연도시작전20일 (사건 e 가 사업연도 y 시작 20일 전까지 이루어짐)
-    act := fun w (x, d, e, y) => (∃ e : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto20 : Entity, ((«교육부장관» w auto20) ∧ Sym.«상대방» w e auto20)) ∧ Sym.«대상» w e d ∧ («사업연도시작전20일» w e y))) }
+    act := fun w (x, d, e, y) => (∃ e : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto20 : Entity, ((«교육부장관» w auto20) ∧ Sym.«상대방» w e auto20)) ∧ Sym.«대상» w e d ∧ («사업연도시작전□» (.period { days := 20 }) w e y))) }
 
 --| 서울대학교치과병원 설치법 · L009506.A18 · 규범 N2 (declaration)
 def A18.N2 : NormB (Entity × Entity) :=
@@ -1006,7 +1005,7 @@ def A19.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 사업연도 (x 는 사업연도 단위 기간), 결산서 (x 는 세입ㆍ세출결산서), 작성 (사건 e 에서 행위자가 대상 문서를 작성함)
     cond := fun w (x, i, e, a, k) => ((«사업연도» w a) ∧ («결산서» w i) ∧ («작성» w e x) ∧ Sym.«대상» w e i ∧ Sym.«행위자» w e x)
     --| 행위: 제출 (사건 e 에서 행위자가 대상 문서를 상대방에게 제출함), 교육부장관 (x 는 교육부장관), 다음연도2월말일까지 (사건 a 에서 기한 내에 사건 e 가 이루어짐)
-    act := fun w (x, i, e, a, k) => (∃ f : Entity, ((«제출» w f x) ∧ Sym.«대상» w f i ∧ (∃ m : Entity, ((«교육부장관» w m) ∧ Sym.«상대방» w f m ∧ (Sym.timely "다음 연도 2월 말일까지" "L009506.A19" w a f))))) }
+    act := fun w (x, i, e, a, k) => (∃ f : Entity, ((«제출» w f x) ∧ Sym.«대상» w f i ∧ (∃ m : Entity, ((«교육부장관» w m) ∧ Sym.«상대방» w f m ∧ («다음연도□» (.bound .le (.dayOfYear 2 0)) w a f))))) }
 
 --| 서울대학교치과병원 설치법 · L009506.A20 · 규범 N1 (declaration)
 def A20.N1 : NormB (Entity × Entity) :=

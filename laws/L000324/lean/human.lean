@@ -52,6 +52,10 @@ opaque «허가/1» : World → Entity → Prop
 opaque «허가제조수량/1» : World → Entity → Prop
 opaque «홍보/1» : World → Entity → Prop
 
+opaque «허가취소□» : Quantity.Value → World → Entity → Prop
+
+opaque «행정기본법36조적용» : World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «규제» : World → Entity → Entity → Prop
@@ -169,8 +173,6 @@ opaque «지위양도» : World → Entity → Entity → Entity → Prop
 opaque «승계신고» : World → Entity → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
-
-opaque «취소사유(제5조)» : World → Entity → Prop
 
 opaque «사유발생일» : World → Entity → Entity → Prop
 
@@ -434,8 +436,6 @@ opaque «신청» : World → Entity → Prop
 
 opaque «이의신청사항» : World → Entity → Prop
 
-opaque «행정기본법36조적용» : World → Entity → Entity → Prop
-
 opaque «취소» : World → Entity → Prop
 
 opaque «청문실시» : World → Entity → Entity → Prop
@@ -443,8 +443,6 @@ opaque «청문실시» : World → Entity → Entity → Prop
 opaque «처분대상» : World → Entity → Entity → Prop
 
 opaque «제조업허가취소» : World → Entity → Prop
-
-opaque «허가취소제15조» : World → Entity → Prop
 
 opaque «징역» : World → Entity → Prop
 
@@ -1260,7 +1258,7 @@ def A26.N1 : NormB (Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, c) => («산업통상부장관» w x)
     --| 조건: 처분대상 (c 는 청문을 거쳐야 하는 처분 (허가취소 등)), 제조업허가취소 (x 는 제7조에 따른 제조업 허가의 취소 처분), 허가취소제15조 (x 는 제15조제1항에 따른 허가취소 처분)
-    cond := fun w (x, c) => ((«처분대상/1» w c) ∧ ((«제조업허가취소» w c) ∨ («허가취소제15조» w c)))
+    cond := fun w (x, c) => ((«처분대상/1» w c) ∧ ((«제조업허가취소» w c) ∨ («허가취소□» (.ref "L000324.A15") w c)))
     --| 행위: 청문실시 (e 는 사건 c 에 대한 청문 실시 (x 가 행함))
     act := fun w (x, c) => (∃ e : Entity, ((«청문실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -1310,7 +1308,8 @@ def A29.I1 : SanctionB :=
     --| 부과 요건: 특정물질 (x 는 오존층 파괴물질 등 대통령령이 정하는 특정물질), 수출승인위반수출 (x 가 제11조의2 수출승인을 받지 아니하거나 승인받은 사항과 다르게 특정물질 i 를 수출함)
     trigger := fun w x => (∃ i : Entity, ((«특정물질» w i) ∧ («수출승인위반수출» w x i)))
     capOk := fun w x m => ((«징역» w x) → m ≤ 2) ∧ ((«벌금» w x) → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 오존층 보호 등을 위한 특정물질의 관리에 관한 법률 · L000324.A29.I2 · 형벌 (필수, 법원)
 def A29.I2 : SanctionB :=
@@ -1320,7 +1319,8 @@ def A29.I2 : SanctionB :=
     --| 부과 요건: 특정물질 (x 는 오존층 파괴물질 등 대통령령이 정하는 특정물질), 판매계획위반판매 (x 가 제13조 판매계획 승인을 받지 아니하거나 승인받은 판매계획과 다르게 특정물질 i 를 판매함)
     trigger := fun w x => (∃ i : Entity, ((«특정물질» w i) ∧ («판매계획위반판매» w x i)))
     capOk := fun w x m => ((«징역» w x) → m ≤ 2) ∧ ((«벌금» w x) → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 오존층 보호 등을 위한 특정물질의 관리에 관한 법률 · L000324.A29.I3 · 형벌 (필수, 법원)
 def A29.I3 : SanctionB :=
@@ -1330,7 +1330,8 @@ def A29.I3 : SanctionB :=
     --| 부과 요건: 조정명령위반 (x 가 제14조 조정명령 k 를 위반함)
     trigger := fun w x => (∃ k : Entity, ((«조정명령» w k) ∧ («조정명령위반» w x k)))
     capOk := fun w x m => ((«징역» w x) → m ≤ 2) ∧ ((«벌금» w x) → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 오존층 보호 등을 위한 특정물질의 관리에 관한 법률 · L000324.A30.I1 · 벌금 (필수, 법원)
 def A30.I1 : SanctionB :=
@@ -1340,7 +1341,8 @@ def A30.I1 : SanctionB :=
     --| 부과 요건: 파괴확인받음 (x 가 사건 e 로 제12조제1항 파괴확인을 받음), 부정방법사용 (x 가 사건 e 에서 거짓이나 그 밖의 부정한 방법을 씀)
     trigger := fun w x => (∃ e : Entity, ((«파괴확인받음» w x e) ∧ («부정방법사용» w x e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 오존층 보호 등을 위한 특정물질의 관리에 관한 법률 · L000324.A30.I2 · 벌금 (필수, 법원)
 def A30.I2 : SanctionB :=
@@ -1350,7 +1352,8 @@ def A30.I2 : SanctionB :=
     --| 부과 요건: 보고의무 (x 가 제25조제1항에 따른 보고 의무를 짐 (i 는 보고 대상 사건)), 보고안함 (x 가 사건 e 에서 보고를 하지 아니함), 거짓보고 (x 가 사건 e 에서 거짓으로 보고함)
     trigger := fun w x => (∃ i : Entity, ((«보고의무» w x i) ∧ (∃ e : Entity, ((«보고안함» w x e) ∨ («거짓보고» w x e)))))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 오존층 보호 등을 위한 특정물질의 관리에 관한 법률 · L000324 · 벌금 (필수, 법원)
 def A31.P1 : SanctionB :=

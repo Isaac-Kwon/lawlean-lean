@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010085
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «갖춤/1» : World → Entity → Prop
 opaque «거짓부정지정/1» : World → Entity → Prop
 opaque «경비징수/1» : World → Entity → Prop
@@ -661,7 +659,7 @@ def A6.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, e, c) => («문화체육관광부장관» w x)
     --| 조건: -
-    cond := fun w (x, e, c) => ((«위원회심의» w c) ∧ (∃ auto1 : Entity, ((«5년» w auto1) ∧ («주기» w c auto1))))
+    cond := fun w (x, e, c) => ((«위원회심의» w c) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 5 })) ∧ («주기» w c auto1))))
     --| 행위: 종합계획수립 (x 가 사건 e 로 종합계획을 수립함)
     act := fun w (x, e, c) => (∃ e : Entity, («종합계획수립» w e x)) }
 
@@ -1343,7 +1341,7 @@ def A27_3.N2 : NormB (Entity) :=
     --| 조건: 자격취소 (장관 x 가 사람 y 의 자격을 취소하는 처분), 부정취득 (사람 x 가 거짓·부정한 방법으로 자격을 취득함), 자격증대여 (사람 x 가 발급받은 자격증을 다른 사람에게 대여함)
     cond := fun w y => (∃ e : Entity, ((«자격취소» w e y) ∧ ((«부정취득/1» w y) ∨ («자격증대여/1» w y))))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w y => ¬ (∃ e : Entity, ((«자격받음» w e y) ∧ (∃ auto4 : Entity, ((«3년» w auto4) ∧ («기간/2» w e auto4))))) }
+    act := fun w y => ¬ (∃ e : Entity, ((«자격받음» w e y) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 3 })) ∧ («기간/2» w e auto4))))) }
 
 --| 문화예술교육 지원법 · L010085.A28.P1 · 규범 N1 (power)
 --| 역량강화 목적 및 대통령령 정하는 바에 따름

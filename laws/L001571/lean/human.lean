@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001571
 open Lawlean Lawlean.Sym
 
-opaque «110분의100» : World → Entity → Prop
-opaque «2천만원이하» : World → Entity → Prop
-opaque «30일까지» : World → Entity → Entity → Prop
 opaque «간이과세자기간» : World → Entity → Prop
 opaque «간편사업자등록자» : World → Entity → Prop
 opaque «개시일» : World → Entity → Prop
@@ -115,13 +112,7 @@ opaque «적용» : World → Entity → Entity → Entity → Prop
 opaque «적용/1» : World → Entity → Prop
 opaque «적용기간/2» : World → Entity → Entity → Prop
 opaque «정산/1» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제24조제1항제2호공급» : World → Entity → Prop
-opaque «제37조준용계산» : World → Entity → Entity → Prop
-opaque «제38조또는제39조공제» : World → Entity → Entity → Prop
 opaque «제3자» : World → Entity → Prop
-opaque «제49조2항» : World → Entity → Prop
-opaque «제60조제1항» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출명령/1» : World → Entity → Prop
 opaque «조기» : World → Entity → Prop
@@ -150,6 +141,17 @@ opaque «확정신고서/1» : World → Entity → Prop
 opaque «확정신고와함께» : World → Entity → Entity → Prop
 opaque «환급/1» : World → Entity → Prop
 opaque «환급신고/1» : World → Entity → Prop
+
+opaque «□각목사실인지» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□공급» : Quantity.Value → World → Entity → Prop
+opaque «□금액» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□또는□공제» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «□로본다» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□준용계산» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «요구수령후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «준용□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -902,8 +904,6 @@ opaque «사전인지수정신고» : World → Entity → Entity → Prop
 
 opaque «수정전복원» : World → Entity → Entity → Prop
 
-opaque «제2항2호각목사실인지» : World → Entity → Entity → Prop
-
 opaque «무죄확정» : World → Entity → Entity → Prop
 
 opaque «당초내용발급» : World → Entity → Entity → Prop
@@ -919,8 +919,6 @@ opaque «수정합계표» : World → Entity → Prop
 opaque «합계표제출» : World → Entity → Entity → Prop
 
 opaque «관할세무서장» : World → Entity → Entity → Prop
-
-opaque «준용54조» : World → Entity → Prop
 
 opaque «위임사항» : World → Entity → Prop
 def «위임사항».delegated : Delegated Unit :=
@@ -1035,8 +1033,6 @@ opaque «수입에대한부가가치세액» : World → Entity → Entity → P
 opaque «수입시기» : World → Entity → Entity → Prop
 
 opaque «속함» : World → Entity → Entity → Prop
-
-opaque «제52조제4항납부» : World → Entity → Entity → Prop
 
 opaque «토지» : World → Entity → Prop
 
@@ -1205,8 +1201,6 @@ opaque «결제받음» : World → Entity → Entity → Prop
 
 opaque «납부세액공제» : World → Entity → Entity → Entity → Prop
 
-opaque «제3호금액» : World → Entity → Entity → Prop
-
 opaque «공제한도» : World → Entity → Entity → Prop
 
 opaque «초과공제» : World → Entity → Entity → Prop
@@ -1352,8 +1346,6 @@ def «대리납부신고서양식».delegated : Delegated Unit :=
 opaque «사업장관할세무서장» : World → Entity → Prop
 
 opaque «납부» : World → Entity → Entity → Prop
-
-opaque «제49조2항기한» : World → Entity → Prop
 
 opaque «사업장관할방법» : World → Prop
 def «사업장관할방법».delegated : Delegated Unit :=
@@ -1543,8 +1535,6 @@ opaque «과세기간중» : World → Entity → Entity → Prop
 
 opaque «수시부과사유» : World → Entity → Entity → Prop
 
-opaque «제60조3항해당» : World → Entity → Entity → Prop
-
 opaque «포탈우려사유» : World → Entity → Entity → Prop
 def «포탈우려사유».delegated : Delegated Unit :=
   { src := "L001571.A57_2.P1.I2", instrument := "대통령령", what := "부가가치세를 포탈할 우려가 있는 사유" }
@@ -1644,10 +1634,6 @@ opaque «공제배제매입세액» : World → Entity → Prop
 opaque «공제액» : World → Entity → Entity → Prop
 
 opaque «전자세금계산서발급세액공제» : World → Entity → Entity → Prop
-
-opaque «제47조제1항준용» : World → Entity → Entity → Prop
-
-opaque «제29조준용» : World → Entity → Prop
 
 opaque «공제합계초과» : World → Entity → Entity → Prop
 
@@ -1765,13 +1751,7 @@ def «고정사업장없음».delegated : Delegated Unit :=
 
 opaque «사업자등록기한내미신청» : World → Entity → Entity → Prop
 
-opaque «제60조적용배제» : World → Entity → Entity → Prop
-
-opaque «제60조제1항제1호적용» : World → Entity → Entity → Prop
-
 opaque «개월끝수» : World → Entity → Prop
-
-opaque «1개월로본다» : World → Entity → Prop
 
 opaque «감면세액» : World → Entity → Prop
 
@@ -1939,7 +1919,7 @@ def «거래증빙서류» : World → Entity → Prop :=
 
 --| 부가가치세법 · L001571.A46.P1.I3 · 정의 «공제금액»
 def «공제금액» : World → Entity → Entity → Prop :=
-  fun w e m => («제3호금액» w e m)
+  fun w e m => («□금액» (.ref "L001571.A46.P1.I3") w e m)
 
 --| 부가가치세법 · L001571.A46.P2 · 정의 «제외한납부세액»
 def «제외한납부세액» : World → Entity → Entity → Prop :=
@@ -2476,7 +2456,7 @@ def A25.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업자 (x 는 사업상 독립적으로 재화 또는 용역을 공급하는 자 (정의어))
     subject := fun w (x, e, c) => («사업자» w x)
     --| 조건: 사업자 (x 는 사업상 독립적으로 재화 또는 용역을 공급하는 자 (정의어))
-    cond := fun w (x, e, c) => ((«사업자» w x) ∧ («제24조제1항제2호공급» w x))
+    cond := fun w (x, e, c) => ((«사업자» w x) ∧ («□공급» (.ref "L001571.A24.P1.I2") w x))
     --| 행위: 동일면세 (국가 c 가 대한민국 거주자·내국법인 또는 외교공관 직원 등에게 동일하게 면세한다)
     act := fun w (x, e, c) => («동일면세/1» w c)
     --| 면제: 동일면세 (국가 c 가 대한민국 거주자·내국법인 또는 외교공관 직원 등에게 동일하게 면세한다)
@@ -2571,7 +2551,7 @@ def A29.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공급대가불분명 (대가에 부가가치세가 포함되었는지 분명하지 않음), 금전대가 (대가 c 가 금전으로 받은 것)
     cond := fun w (x, k, c) => ((«재화또는용역공급» w x k) ∧ («공급대가불분명» w k) ∧ («금전대가» w k c))
     --| 행위: 공급가액
-    act := fun w (x, k, c) => ((«공급가액/2» w x k) ∧ (∃ auto7 : Entity, ((«110분의100» w auto7) ∧ («금액곱» w c auto7)))) }
+    act := fun w (x, k, c) => ((«공급가액/2» w x k) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ratio (mkRat 100 110))) ∧ («금액곱» w c auto7)))) }
 
 --| 부가가치세법 · L001571.A29.P8 · 규범 N9 (constitutive)
 def A29.N9 : NormB (Entity × Entity) :=
@@ -2813,7 +2793,7 @@ def A35.N3 : NormB (Entity × Entity) :=
     --| 주체: 세관장 (x 는 세관장)
     subject := fun w (x, y) => («세관장» w x)
     --| 조건: 수정수입세금계산서 (x 는 수정수입세금계산서), 제2항2호각목사실인지 (수입하는 자 x 가 제2항제2호 각 목 중 어느 하나에 해당하는 사실을 알게 됨(시점 y))
-    cond := fun w (x, y) => ((«수정수입세금계산서» w y) ∧ («제2항2호각목사실인지» w y y))
+    cond := fun w (x, y) => ((«수정수입세금계산서» w y) ∧ («□각목사실인지» (.ref "L001571.A35.P2.I2") w y y))
     --| 행위: 세관장발급 (x 가 y 에 대한 수입세금계산서를 발급하는 행위), 수정전복원 (x 가 발급한 수정수입세금계산서를 수정 전으로 되돌리는 수정수입세금계산서 y 를 발급함)
     act := fun w (x, y) => (∃ e : Entity, ((«세관장발급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («수정전복원» w e y))) }
 
@@ -2846,7 +2826,7 @@ def A35.N6 : NormB (Entity × Entity) :=
     --| 주체: 세관장 (x 는 세관장)
     subject := fun w (x, y) => («세관장» w x)
     --| 조건: 수정수입세금계산서 (x 는 수정수입세금계산서), 준용54조 (제54조를 준용하여 작성함(x 는 해당 합계표))
-    cond := fun w (x, y) => ((«수정수입세금계산서» w y) ∧ («준용54조» w y))
+    cond := fun w (x, y) => ((«수정수입세금계산서» w y) ∧ («준용□» (.ref "L001571.A54") w y))
     --| 행위: 합계표제출 (세관장 x 가 수정 합계표 y 를 세무서장에게 제출함), 관할세무서장 (x 는 세관 소재지 y 를 관할하는 세무서장)
     act := fun w (x, y) => (∃ e z : Entity, ((«합계표제출» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ («관할세무서장» w z y))) }
 
@@ -3181,7 +3161,7 @@ def A46.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공급 (x 가 y 를 공급한다 (재화 또는 용역)), 부가세과세 (y 는 부가가치세가 과세되는 재화 또는 용역이다), 세금계산서발급시기 (사건 a 가 제34조제1항에 따른 세금계산서 발급시기에 해당한다), 거래증빙서류 (제2호 거래증빙서류)
     cond := fun w (x, e, y) => ((«공급» w x y) ∧ («부가세과세» w y) ∧ («세금계산서발급시기» w e x) ∧ («거래증빙서류» w y))
     --| 행위: 납부세액공제 (사건 e 에서 x 의 납부세액에서 금액 y 가 공제된다), 제3호금액 (사건 e 에 대해 m 은 제3호 공제금액)
-    act := fun w (x, e, y) => (∃ m : Entity, ((«납부세액공제» w e x m) ∧ («제3호금액» w e m)))
+    act := fun w (x, e, y) => (∃ m : Entity, ((«납부세액공제» w e x m) ∧ («□금액» (.ref "L001571.A46.P1.I3") w e m)))
     --| 대체 이행: 전자결제수단, 결제받음 (x 가 사건 e 에서 대금을 결제받는다)
     alt := fun w (x, e, y) => (∃ d : Entity, ((«전자결제수단» w d) ∧ («결제받음» w x d))) }
 
@@ -3355,7 +3335,7 @@ def A52.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, z) => True
     --| 행위: 납부 (x 가 사건 e 로 y 를 납부한다), 준용 (사건 e 에서 규정 c 를 준용한다)
-    act := fun w (x, e, z) => (∃ e2 : Entity, ((«납부/3» w x e2 z) ∧ (∃ auto19 : Entity, ((«제49조2항» w auto19) ∧ («준용» w e2 auto19))))) }
+    act := fun w (x, e, z) => (∃ e2 : Entity, ((«납부/3» w x e2 z) ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.ref "L001571.A49.P2")) ∧ («준용» w e2 auto19))))) }
 
 --| 부가가치세법 · L001571.A52.P4 · 규범 N5 (permission)
 --| 제52조4항 양수자 납부 허용, 대가지급일 다음달 25일 기한은 제49조2항 준용
@@ -3575,7 +3555,7 @@ def A53_2.N5 : NormB (Entity × Entity) :=
     --| 행위: 매출납부세액공제제외 (x 가 y 를 매출세액 또는 납부세액에서 공제하는 것이 금지됨(제38·39조 외))
     act := fun w (x, i) => («매출납부세액공제제외» w x i)
     --| 면제: -
-    exempt := fun w (x, i) => (∃ c : Entity, («제38조또는제39조공제» w c x)) }
+    exempt := fun w (x, i) => (∃ c : Entity, («□또는□공제» (.ref "L001571.A38") (.ref "L001571.A39") w c x)) }
 
 --| 부가가치세법 · L001571.A53_2.P6 · 규범 N6 (obligation)
 --| 보관기간 확정신고기한 경과 후 5년
@@ -3609,7 +3589,7 @@ def A53_2.N9 : NormB (Entity) :=
     --| 조건: 전자적용역거래명세서요구 (국세청장 x 가 y 에게 전자적 용역 거래명세서 제출을 요구함)
     cond := fun w x => (∃ c : Entity, («전자적용역거래명세서요구» w c x))
     --| 행위: 거래명세서제출 (x 가 y 를 국세청장 z 에게 제출함), 요구수령후60일 (요구를 받은 날부터 60일 이내)
-    act := fun w x => (∃ c : Entity, (∃ e : Entity, ((«거래명세서제출» w e x c) ∧ (Sym.evaluative2 "요구를 받은 날부터 60일 이내" "L001571.A53_2.P8" w e x)))) }
+    act := fun w x => (∃ c : Entity, (∃ e : Entity, ((«거래명세서제출» w e x c) ∧ («요구수령후□» (.period { days := 60 }) w e x)))) }
 
 --| 부가가치세법 · L001571.A53_2.P9 · 규범 N10 (power)
 def A53_2.N10 : NormB (Entity × Entity) :=
@@ -3713,7 +3693,7 @@ def A57_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 납세지관할세무서장등 (x 는 납세지 관할 세무서장, 지방국세청장 또는 국세청장 (이하 납세지 관할 세무서장등))
     subject := fun w (x, i, k) => («납세지관할세무서장등» w x)
     --| 조건: 사업자 (x 는 사업상 독립적으로 재화 또는 용역을 공급하는 자 (정의어)), 과세기간중 (사업자 i 가 과세기간 k 중에 있다), 제60조3항해당 (x 가 사업자 i 에 대해 제60조제3항 각 호 중 하나에 해당한다), 포탈우려사유
-    cond := fun w (x, i, k) => ((«사업자» w i) ∧ («과세기간중» w i k) ∧ ((«제60조3항해당» w x i) ∨ («포탈우려사유» w x i)))
+    cond := fun w (x, i, k) => ((«사업자» w i) ∧ («과세기간중» w i k) ∧ ((«□해당» (.ref "L001571.A60.P3") w x i) ∨ («포탈우려사유» w x i)))
     --| 행위: 부과 (e 는 개체 i 에 대한 부가가치세 부과 행위)
     act := fun w (x, i, k) => (∃ e : Entity, ((«부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -3825,7 +3805,7 @@ def A62.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신규사업개시 (x 가 사업 a 를 신규로 개시함), 최초사업개시 (x 가 사업 a 를 최초로 개시함)
     cond := fun w (x, a, p) => ((«신규사업개시» w x a) ∨ («최초사업개시» w x a))
     --| 행위: 적용기간 (x 에 대해 시점 s 부터 e 까지 영수증 발급 적용기간임)
-    act := fun w (x, a, p) => ((«적용기간/2» w p x) ↔ («30일까지» w p x)) }
+    act := fun w (x, a, p) => ((«적용기간/2» w p x) ↔ (Quantity.span .le ({ days := 30 }) w p x)) }
 
 --| 부가가치세법 · L001571.A63.P1 · 규범 N1 (declaration)
 --| 과세표준을 공급대가 합계액으로 정의
@@ -3887,7 +3867,7 @@ def A63.N8 : NormB (Entity × Entity) :=
     --| 조건: 경정또는결정 (a 는 제68조제1항에 따른 결정·경정 또는 국세기본법 제45조 수정신고 사건), 해당연도공급대가 (c 는 간이과세자 x 의 해당 연도 공급대가 합계액), 대통령령정기간 (k 는 제7항 적용 과세기간)
     cond := fun w (x, k) => (∃ a c : Entity, ((«경정또는결정» w a x) ∧ («해당연도공급대가» w c x) ∧ («대통령령정기간» w k)))
     --| 행위: -
-    act := fun w (x, k) => («제37조준용계산» w x k) }
+    act := fun w (x, k) => («□준용계산» (.ref "L001571.A37") w x k) }
 
 --| 부가가치세법 · L001571.A63.P7 · 규범 N9 (constitutive)
 --| 병렬 1/2: 공급가액 환산 (공급대가 × 110분의 100)
@@ -4033,11 +4013,11 @@ def A69.N2 : NormB (Entity × Entity) :=
     --| 조건: 납부의무면제 (x 의 과세기간 k 납부의무를 면제한다)
     cond := fun w (x, k) => («납부의무면제» w x k)
     --| 행위: -
-    act := fun w (x, k) => ¬ (∃ auto22 : Entity, ((«제60조제1항» w auto22) ∧ («적용» w auto22 x k)))
+    act := fun w (x, k) => ¬ (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.ref "L001571.A60.P1")) ∧ («적용» w auto22 x k)))
     --| 면제: 사업자등록기한내미신청 (x 가 제8조제1항 기한까지 사업자등록을 신청하지 않았다), 고정사업장없음 (x 에게 대통령령으로 정하는 고정 사업장이 없다)
     exempt := fun w (x, k) => ((«사업자등록기한내미신청» w x k) ∧ ¬ («고정사업장없음» w x))
     --| 대체 이행: 제60조제1항제1호적용 (제60조제1항제1호를 1퍼센트 대신 0.5퍼센트와 5만원 중 큰 금액으로 적용)
-    alt := fun w (x, k) => («제60조제1항제1호적용» w x k) }
+    alt := fun w (x, k) => («□적용» (.ref "L001571.A60.P1.I1") w x k) }
 
 --| 부가가치세법 · L001571.A69.P3 · 규범 N3 (constitutive)
 --| 제1항 적용 시 각 호 해당 시 12개월 환산 금액을 기준
@@ -4061,7 +4041,7 @@ def A69.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 과세기간환산 (c 는 과세기간 k 의 공급대가 합계액을 12개월로 환산한 금액), 개월끝수 (m 은 1개월 미만의 끝수이다)
     cond := fun w (x, k, m) => (∃ c : Entity, ((«과세기간환산» w c k) ∧ («개월끝수» w m)))
     --| 행위: 1개월로본다 (m 을 1개월로 본다)
-    act := fun w (x, k, m) => («1개월로본다» w m) }
+    act := fun w (x, k, m) => («□로본다» (.period { months := 1 }) w m) }
 
 --| 부가가치세법 · L001571.A69.P4 · 규범 N5 (obligation)
 def A69.N5 : NormB (Entity × Entity × Entity × Entity) :=
@@ -4187,7 +4167,7 @@ def A74.N4 : NormB (Entity × Entity) :=
     --| 주체: 사무종사공무원 (x 는 부가가치세에 관한 사무에 종사하는 공무원)
     subject := fun w (x, y) => («사무종사공무원» w x)
     --| 조건: 사무종사공무원 (x 는 부가가치세에 관한 사무에 종사하는 공무원)
-    cond := fun w (x, y) => (∃ b : Entity, ((«제1항» w b) ∧ («적용/1» w b) ∧ («사무종사공무원» w x)))
+    cond := fun w (x, y) => (∃ b : Entity, ((Quantity.denotes w b (.ref "L001571.A74.P1")) ∧ («적용/1» w b) ∧ («사무종사공무원» w x)))
     --| 행위: 권한남용 (x 가 직무상 필요한 범위 외 목적으로 권한 y 를 행사함)
     act := fun w (x, y) => ¬ («권한남용» w x y) }
 
@@ -4226,7 +4206,7 @@ def A76.N1 : NormB (Entity × Entity) :=
     --| 조건: 명세제출명령위반 (x 가 제74조제2항 납세보전·조사 명령을 위반함), 시정명령위반 (x 가 제75조제2항 시정 명령을 위반함)
     cond := fun w (x, y) => ((«자» w y) ∧ ((«명세제출명령위반» w y) ∨ («시정명령위반» w y)))
     --| 행위: 과태료부과 (행위자 x 가 자 y 에게 과태료를 부과하는 행위 사건)
-    act := fun w (x, y) => (∃ e : Entity, ((«과태료부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto25 : Entity, ((«2천만원이하» w auto25) ∧ Sym.«내용» w e auto25)))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«과태료부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto25 : Entity, ((Quantity.denotes w auto25 (.bound .le (.money 20000000))) ∧ Sym.«내용» w e auto25)))) }
 
 --| 부가가치세법 · L001571 · 간주 «재화의 공급»
 def A10.P1 : Deeming :=

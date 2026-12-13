@@ -111,10 +111,6 @@ opaque «대통령령비과세주권등» : World → Entity → Prop
 def «대통령령비과세주권등».delegated : Delegated Unit :=
   { src := "L000621.A6.I3", instrument := "대통령령", what := "제1호·제2호 외에 비과세로 정하는 주권등 양도" }
 
-opaque «제1호비과세» : World → Entity → Prop
-
-opaque «제2호비과세» : World → Entity → Prop
-
 opaque «주권양도» : World → Entity → Prop
 
 opaque «양도가액» : World → Entity → Prop

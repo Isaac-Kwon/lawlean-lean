@@ -20,7 +20,6 @@ opaque Giboninyeom : World → Entity → Prop
 opaque Gitak1 : World → Entity → Prop
 opaque Gitakdeungrok1 : World → Entity → Prop
 opaque Gitakdeungrokbojongigwanui : World → Entity → Prop
-opaque Gihan15ilinae : World → Entity → Prop
 opaque Deunggeup1 : World → Entity → Prop
 opaque Deungrok1 : World → Entity → Prop
 opaque Deungjae1 : World → Entity → Prop
@@ -71,6 +70,8 @@ opaque Heogabateum1 : World → Entity → Prop
 opaque Heogachwiso1 : World → Entity → Prop
 opaque Hyeopryeok1 : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
+
+opaque GihanQ : Quantity.Value → World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -310,8 +311,6 @@ opaque Hoekdeukjungjicheobun : World → Entity → Entity → Prop
 
 opaque Jungjicheobunbateum : World → Entity → Entity → Prop
 
-opaque Je2hangjungjigigan : World → Entity → Entity → Prop
-
 opaque Hoekdeuk : World → Entity → Entity → Prop
 
 opaque Gunjakjeondeungjungjiyocheong : World → Entity → Entity → Prop
@@ -323,8 +322,6 @@ opaque Uimumiihaeng : World → Entity → Entity → Prop
 opaque Myeongryeongjehanjogeonwiban : World → Entity → Entity → Prop
 
 opaque Cheobunsayuhaedang : World → Entity → Entity → Prop
-
-opaque Wibanhaengwije13joje3hang : World → Entity → Prop
 
 opaque Ireumim : World → Entity → Prop
 
@@ -1307,7 +1304,7 @@ def A19.N2 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y, z) => (∃ b : Entity, ((Gitakdeungrokbojongigwan w b) ∧ (Unyeongja w x b)))
     cond := fun w (x, y, z) => ((Chwisodoenjijeong w y) ∧ (Unyeongja w x y))
-    act := fun w (x, y, z) => (∃ e : Entity, ((Bannap w e z) ∧ Sym.Actor w e x ∧ (∃ auto4 : Entity, ((Haeyangsusanbujanggwan w auto4) ∧ Sym.Recipient w e auto4)) ∧ Sym.Object w e z ∧ (Gihan15ilinae w e))) }
+    act := fun w (x, y, z) => (∃ e : Entity, ((Bannap w e z) ∧ Sym.Actor w e x ∧ (∃ auto4 : Entity, ((Haeyangsusanbujanggwan w auto4) ∧ Sym.Recipient w e auto4)) ∧ Sym.Object w e z ∧ (GihanQ (.bound .le (.period { days := 15 })) w e))) }
 
 def A19.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L011632.A19.P2"
@@ -1555,7 +1552,8 @@ def A42.P1 : SanctionB :=
     subject := fun w x => (Chaekimgigwanjongsaja w x)
     trigger := fun w x => (∃ e : Entity, (∃ c : Entity, ((Jikmubimil w c x) ∧ (Bimilnuseol w e c) ∧ Sym.Actor w e x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A43 : SanctionB :=
   { src := "L011632.A43", sort := "벌금", imposer := "법원", mandatory := true

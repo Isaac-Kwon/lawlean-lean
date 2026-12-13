@@ -1,0 +1,21 @@
+{
+ "counts": {
+  "ref_unresolved": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "공공기관운영법제4조해당",
+   "owner": "def:공공기관",
+   "ref": {
+    "art": 4,
+    "law_unresolved": true
+   },
+   "src": "L011021.A15.P1",
+   "status": "ref_unresolved"
+  }
+ ]
+}

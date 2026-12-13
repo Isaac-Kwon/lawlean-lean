@@ -28,13 +28,15 @@ opaque Jagigwanrijangso : World → Entity → Prop
 opaque Jachigyeongchaldanseolchijisa : World → Entity → Prop
 opaque Jangsoeseo : World → Entity → Entity → Prop
 opaque Jeomyuja1 : World → Entity → Prop
-opaque Je1hanggyeongu : World → Entity → Prop
 opaque Jegong : World → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Chungdang : World → Entity → Entity → Prop
 opaque Chwideuk : World → Entity → Prop
 opaque Tainmulgeon : World → Entity → Prop
 opaque Heogacheobun3 : World → Entity → Entity → Entity → Prop
+
+opaque QGyeongu : Quantity.Value → World → Entity → Prop
+opaque BanhwanhuQGyeonggwa : Quantity.Value → World → Entity → Entity → Prop
 
 opaque Beopryul : World → Entity → Prop
 
@@ -340,7 +342,7 @@ def A6.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001261.A6"
     kind := .prohibition
     subject := fun w (x, i, e, a) => ((Biyong w x) ∨ (Bosanggeum w x))
-    cond := fun w (x, i, e, a) => ((Mulgeon w i) ∧ (∃ e : Entity, ((Banhwan w e i) ∧ Sym.Actor w e x ∧ (Sym.timely "물건을 반환한 후 1개월이 지나면" "L001261.A6" w a e))))
+    cond := fun w (x, i, e, a) => ((Mulgeon w i) ∧ (∃ e : Entity, ((Banhwan w e i) ∧ Sym.Actor w e x ∧ (BanhwanhuQGyeonggwa (.period { months := 1 }) w a e))))
     act := fun w (x, i, e, a) => ¬ (Cheonggu w a) }
 
 def A7.N1 : NormB (Entity × Entity × Entity × Entity) :=
@@ -391,7 +393,7 @@ def A10.N2 : NormB (Entity × Entity) :=
   { src := "L001261.A10.P2"
     kind := .constitutive
     subject := fun w (y, p) => (Jeomyuja1 w y)
-    cond := fun w (y, p) => ((Jangso w p) ∧ (Jeomyuja w y p) ∧ (Je1hanggyeongu w p))
+    cond := fun w (y, p) => ((Jangso w p) ∧ (Jeomyuja w y p) ∧ (QGyeongu (.ref "L001261.A10.P1") w p))
     act := fun w (y, p) => (Seupdeukjawichi w y p) }
 
 def A10.N3 : NormB (Entity × Entity × Entity) :=

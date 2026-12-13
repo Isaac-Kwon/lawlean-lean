@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000854
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
 opaque «교류행사/1» : World → Entity → Prop
 opaque «구성/1» : World → Entity → Prop
 opaque «둠/3» : World → Entity → Entity → Entity → Prop
@@ -24,6 +23,9 @@ opaque «진흥사항/1» : World → Entity → Prop
 opaque «창작지원/1» : World → Entity → Prop
 opaque «창작활동» : World → Entity → Prop
 opaque «회원» : World → Entity → Prop
+
+opaque «예술경력□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «설치» : World → Entity → Prop
 
@@ -60,8 +62,6 @@ opaque «사람» : World → Entity → Prop
 opaque «국민» : World → Entity → Prop
 
 opaque «예술경력» : World → Entity → Prop
-
-opaque «예술경력30년이상» : World → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
 
@@ -130,8 +130,6 @@ opaque «분과» : World → Entity → Prop
 opaque «분과소속» : World → Entity → Entity → Prop
 
 opaque «호선» : World → Entity → Entity → Entity → Prop
-
-opaque «임기1년» : World → Entity → Entity → Prop
 
 opaque «사무처리» : World → Entity → Entity → Entity → Prop
 
@@ -205,7 +203,7 @@ opaque «정하다» : World → Entity → Entity → Prop
 
 --| 대한민국예술원법 · L000854 · 정의 «회원자격»
 def «회원자격» : World → Entity → Prop :=
-  fun w x => ((«국민» w x) ∧ («예술경력30년이상» w x) ∧ (OT.evaluative "예술 발전에 공적이 현저한" "L000854" w x) ∧ («사람» w x))
+  fun w x => ((«국민» w x) ∧ («예술경력□» (.bound .ge (.period { years := 30 })) w x) ∧ (OT.evaluative "예술 발전에 공적이 현저한" "L000854" w x) ∧ («사람» w x))
 
 --| 대한민국예술원법 · L000854.A1 · 규범 N1 (constitutive)
 --| 목적 조항의 선언적 내용으로, 설치 사실 자체를 규정함
@@ -315,7 +313,7 @@ def A4.N1 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 국민 (x 는 대한민국 국민), 예술경력30년이상 (x 의 예술 경력이 30년 이상이다), 예술발전공적 (x 가 예술 발전에 공적이 현저하다 (불확정))
-    cond := fun w x => ((«국민» w x) ∧ («예술경력30년이상» w x) ∧ (OT.evaluative "예술 발전에 공적이 현저한" "L000854" w x))
+    cond := fun w x => ((«국민» w x) ∧ («예술경력□» (.bound .ge (.period { years := 30 })) w x) ∧ (OT.evaluative "예술 발전에 공적이 현저한" "L000854" w x))
     --| 행위: 회원자격 (x 는 회원이 될 자격이 있다)
     act := fun w x => («회원자격» w x) }
 
@@ -529,7 +527,7 @@ def A10.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기1년 (분과회장 x 의 임기는 1년), 연임 (사건 e 로 개체 x 가 임기를 연장하여 다시 맡음)
-    act := fun w x => ((∃ auto4 : Entity, ((«1년» w auto4) ∧ («임기1년» w x auto4))) ∧ («연임» w x x)) }
+    act := fun w x => ((∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 1 })) ∧ («임기□» (.period { years := 1 }) w x auto4))) ∧ («연임» w x x)) }
 
 --| 대한민국예술원법 · L000854.A10.P3 · 규범 N3 (power)
 --| 소속 분과의 사무를 처리 — 권한

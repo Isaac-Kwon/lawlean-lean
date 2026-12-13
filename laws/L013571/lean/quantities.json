@@ -1,0 +1,91 @@
+{
+ "counts": {
+  "typed": 5,
+  "typed_generic": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "매년10월24일",
+   "owner": "def:한식의날",
+   "src": "L013571.A3_2.P1",
+   "status": "typed",
+   "stem": "매년□",
+   "values": [
+    {
+     "day": 24,
+     "month": 10,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간길이1주",
+   "owner": "def:한식주간",
+   "src": "L013571.A3_2.P1",
+   "status": "typed",
+   "stem": "기간길이□",
+   "values": [
+    {
+     "t": "period",
+     "weeks": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호사유",
+   "owner": "A11.N4",
+   "src": "L013571.A11.P4",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013571.A11.P4.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호사유",
+   "owner": "A11.N4",
+   "src": "L013571.A11.P4",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013571.A11.P4.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11조제4항지정취소사유",
+   "owner": "A17.N1",
+   "src": "L013571.A17",
+   "status": "typed",
+   "stem": "□지정취소사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013571.A11.P4"
+    }
+   ]
+  }
+ ]
+}

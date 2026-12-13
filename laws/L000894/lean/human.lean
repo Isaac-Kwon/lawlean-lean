@@ -7,9 +7,7 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000894
 open Lawlean Lawlean.Sym
 
-opaque «300세대이상» : World → Entity → Prop
 opaque «개발사업계획/2» : World → Entity → Entity → Prop
-opaque «개발사업면적의100분의1을뺀면적» : World → Entity → Prop
 opaque «개발사업시행지역/2» : World → Entity → Entity → Prop
 opaque «개발사업허가조건/1» : World → Entity → Prop
 opaque «고지/1» : World → Entity → Prop
@@ -42,6 +40,10 @@ opaque «확보» : World → Entity → Prop
 opaque «확보/3» : World → Entity → Entity → Entity → Prop
 opaque «확보가능» : World → Entity → Prop
 
+opaque «가산금비율□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «개발사업면적의□을뺀면적» : Quantity.Value → World → Entity → Prop
+opaque «규모□» : Quantity.Value → World → Entity → Prop
+
 opaque «학교용지확보» : World → Entity → Prop
 
 opaque «증축쉬움» : World → Entity → Prop
@@ -57,8 +59,6 @@ opaque «사업» : World → Entity → Prop
 opaque «개발근거법률» : World → Entity → Prop
 
 opaque «근거» : World → Entity → Entity → Prop
-
-opaque «규모300세대이상» : World → Entity → Prop
 
 opaque «경비» : World → Entity → Prop
 
@@ -252,8 +252,6 @@ opaque «가산금» : World → Entity → Prop
 
 opaque «매일경과» : World → Entity → Entity → Prop
 
-opaque «가산금비율1천분의1» : World → Entity → Entity → Prop
-
 opaque «가산금상한» : World → Entity → Entity → Prop
 
 opaque «독촉장기한내미납» : World → Entity → Entity → Prop
@@ -446,7 +444,7 @@ def A2.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 개발사업 (x 는 300세대 규모 이상 주택건설용 토지 조성ㆍ개발 또는 공동주택 건설 사업), 사업 (x 는 사업), 규모300세대이상 (사업 x 가 300세대 규모 이상의 주택건설용 토지 조성·개발 또는 공동주택 건설에 해당함)
-    act := fun w x => ((«개발사업» w x) ↔ ((«사업» w x) ∧ («규모300세대이상» w x))) }
+    act := fun w x => ((«개발사업» w x) ↔ ((«사업» w x) ∧ («규모□» (.bound .ge (.count 300 "세대")) w x))) }
 
 --| 학교용지 확보 등에 관한 특례법 · L000894.A2.I3 · 규범 N3 (declaration)
 --| 정의 규범
@@ -468,7 +466,7 @@ def A3.N1 : NormB (Entity × Entity) :=
     --| 주체: 개발사업시행자 (x 는 개발사업을 시행하는 자)
     subject := fun w (x, c) => («개발사업시행자» w x)
     --| 조건: 개발사업 (x 는 300세대 규모 이상 주택건설용 토지 조성ㆍ개발 또는 공동주택 건설 사업), 개발사업계획 (x 는 개발사업을 시행하기 위하여 수립하는 계획)
-    cond := fun w (x, c) => ((«개발사업» w c) ∧ («300세대이상» w c) ∧ («개발사업계획» w c) ∧ Sym.«행위자» w c x)
+    cond := fun w (x, c) => ((«개발사업» w c) ∧ (Quantity.denotes w c (.bound .ge (.count 300 "세대"))) ∧ («개발사업계획» w c) ∧ Sym.«행위자» w c x)
     --| 행위: 조성개발계획 (x 는 학교용지의 조성ㆍ개발에 관한 사항을 포함한 계획)
     act := fun w (x, c) => (∃ p : Entity, ((«조성개발계획» w p) ∧ («포함» w p c))) }
 
@@ -563,7 +561,7 @@ def A4_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 개발지역 (x 는 개발사업의 대상이 되는 지역), 설치 (사건 e 에서 x 가 특별회계 c 를 설치한다)
     cond := fun w (x, k, e) => ((«개발지역» w k) ∧ («설치» w x k))
     --| 행위: 도시공원녹지 (x 는 도시공원 또는 녹지 (도시공원 및 녹지 등에 관한 법률 정의 차용))
-    act := fun w (x, k, e) => (∃ e : Entity, ((∃ auto6 : Entity, ((«도시공원녹지» w auto6) ∧ («확보/3» w e x auto6))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ auto7 : Entity, ((«개발사업면적의100분의1을뺀면적» w auto7) ∧ Sym.«내용» w e auto7)))) }
+    act := fun w (x, k, e) => (∃ e : Entity, ((∃ auto6 : Entity, ((«도시공원녹지» w auto6) ∧ («확보/3» w e x auto6))) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (∃ auto7 : Entity, ((«개발사업면적의□을뺀면적» (.ratio (mkRat 1 100)) w auto7) ∧ Sym.«내용» w e auto7)))) }
 
 --| 학교용지 확보 등에 관한 특례법 · L000894.A4_2.P4 · 규범 N4 (obligation)
 def A4_2.N4 : NormB (Entity × Entity × Entity) :=
@@ -703,7 +701,7 @@ def A5_3.N3 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :
     --| 조건: 부담금 (c 는 개체 i 에 대해 부과되는 부담금 금액), 납부의무자 (x 는 부담금을 납부할 의무가 있는 자), 체납 (납부의무자 y 가 부담금 i 를 납부기한까지 내지 아니함), 매일경과 (사건 a 가 납부기한 경과 후 매 1일이 경과한 시점임)
     cond := fun w (x, i, y, a, e, g) => ((«부담금/1» w i) ∧ («납부의무자» w y) ∧ («체납» w y i) ∧ («매일경과/1» w a))
     --| 행위: 가산금부과 (사건 e 에서 체납 부담금 i 에 대해 가산금 g 를 가산함), 가산금비율1천분의1 (가산금 g 가 체납 부담금 i 의 1천분의 1에 해당함)
-    act := fun w (x, i, y, a, e, g) => (∃ e g : Entity, ((«가산금부과» w e i g) ∧ Sym.«행위자» w e x ∧ («가산금비율1천분의1» w g i))) }
+    act := fun w (x, i, y, a, e, g) => (∃ e g : Entity, ((«가산금부과» w e i g) ∧ Sym.«행위자» w e x ∧ («가산금비율□» (.ratio (mkRat 1 1000)) w g i))) }
 
 --| 학교용지 확보 등에 관한 특례법 · L000894.A5_3.P2 · 규범 N4 (prohibition)
 --| 가산금은 체납 부담금의 1천분의 30을 초과하지 못함

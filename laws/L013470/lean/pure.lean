@@ -36,6 +36,9 @@ opaque Haengwi : World → Entity → Entity → Prop
 opaque Hwakjeong1 : World → Entity → Prop
 opaque Hwaldong : World → Entity → Prop
 
+opaque QJugi : Quantity.Value → World → Entity → Prop
+opaque QHaedang : Quantity.Value → World → Entity → Prop
+
 opaque Jego : World → Entity → Entity → Prop
 
 opaque Mokjeok : World → Entity → Entity → Prop
@@ -205,8 +208,6 @@ opaque Bunyabyeolsimcheungjosa : World → Entity → Prop
 opaque Siltaejosabangbeopdeung : World → Entity → Prop
 def Siltaejosabangbeopdeung.delegated : Delegated Unit :=
   { src := "L013470.A7.P3", instrument := "보건복지부령", what := "실태조사의 내용과 방법 등에 필요한 사항" }
-
-opaque T3nyeonjugi : World → Entity → Prop
 
 opaque Saram : World → Entity → Prop
 
@@ -417,8 +418,6 @@ opaque Bogojaryojechul : World → Entity → Entity → Prop
 opaque Chulipgeomsa : World → Entity → Entity → Entity → Prop
 
 opaque Gwangyegongmuwon : World → Entity → Prop
-
-opaque Je1hanghaedang : World → Entity → Prop
 
 opaque Jeungpyo : World → Entity → Prop
 
@@ -631,7 +630,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L013470.A7.P1"
     kind := .obligation
     subject := fun w (x, i, k) => (Bogeonbokjibujanggwan w x)
-    cond := fun w (x, i, k) => ((Bogeonuiryoinryeokdeung w i) ∧ (T3nyeonjugi w k))
+    cond := fun w (x, i, k) => ((Bogeonuiryoinryeokdeung w i) ∧ (QJugi (.period { years := 3 }) w k))
     act := fun w (x, i, k) => (∃ c : Entity, (∃ e : Entity, ((Siltaejosa1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ (Josahangmok w c i)))) }
 
 def A7.N2 : NormB (Entity × Entity) :=
@@ -941,7 +940,7 @@ def A19.N2 : NormB (Entity × Entity × Entity × Entity) :=
 def A19.N3 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L013470.A19.P2"
     kind := .obligation
-    subject := fun w (x, c, e, y) => ((Gwangyegongmuwon w x) ∧ (Je1hanghaedang w x))
+    subject := fun w (x, c, e, y) => ((Gwangyegongmuwon w x) ∧ (QHaedang (.ref "L013470.A19.P1") w x))
     cond := fun w (x, c, e, y) => ((Jeungpyo w c) ∧ (Gwonhanpyosi w c x))
     act := fun w (x, c, e, y) => (∃ e : Entity, ((Jesi1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e c ∧ (Gwangyein w y))) }
 

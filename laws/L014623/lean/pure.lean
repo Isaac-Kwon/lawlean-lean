@@ -113,8 +113,6 @@ opaque Sihaenggyehoek : World → Entity → Prop
 
 opaque Guktogyotongbujanggwan : World → Entity → Prop
 
-opaque T5nyeonjugi : World → Entity → Entity → Prop
-
 opaque Donghyang : World → Entity → Prop
 
 opaque Jeongchaekmokpyojeonryak : World → Entity → Prop
@@ -280,7 +278,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, c, a) => (Guktogyotongbujanggwan w x)
     cond := fun w (x, c, a) => ((Gukjehanggongtansobaechulryang w c) ∧ (∃ auto3 : Entity, ((Gwanri1 w auto3) ∧ (Mokjeok w a auto3))) ∧ Sym.Actor w a x)
-    act := fun w (x, c, a) => (∃ e p : Entity, ((Surip w e) ∧ Sym.Actor w e x ∧ Sym.Content w e p ∧ (Gibongyehoek w p) ∧ (T5nyeonjugi w e p))) }
+    act := fun w (x, c, a) => (∃ e p : Entity, ((Surip w e) ∧ Sym.Actor w e x ∧ Sym.Content w e p ∧ (Gibongyehoek w p) ∧ (Quantity.span .le ({ years := 5 }) w e p))) }
 
 def A5.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L014623.A5.P2.I1"

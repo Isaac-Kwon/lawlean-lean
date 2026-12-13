@@ -42,6 +42,8 @@ opaque Tongbo1 : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hoeuisojip1 : World → Entity → Prop
 
+opaque Q : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Hyeong : World → Entity → Prop
@@ -161,10 +163,6 @@ opaque Gaeui : World → Entity → Entity → Prop
 opaque Uigyeol : World → Entity → Entity → Prop
 
 opaque Chulseok : World → Entity → Entity → Prop
-
-opaque T3bunui2isang : World → Entity → Entity → Prop
-
-opaque T2bunui1isang : World → Entity → Entity → Prop
 
 opaque Wiim : World → Entity → Prop
 
@@ -450,21 +448,21 @@ def A7.N4 : NormB (Entity × Entity) :=
     kind := .declaration
     subject := fun w (x, e) => (Wiwonhoe w x)
     cond := fun w (x, e) => (∃ y : Entity, (Jaejeokwiwon w y x))
-    act := fun w (x, e) => (∃ z : Entity, ((Gaeui w e z) ∧ Sym.Actor w e x ∧ (T3bunui2isang w e z))) }
+    act := fun w (x, e) => (∃ z : Entity, ((Gaeui w e z) ∧ Sym.Actor w e x ∧ (Q (.bound .ge (.ratio (mkRat 2 3))) w e z))) }
 
 def A7.N5 : NormB (Entity × Entity) :=
   { src := "L001977.A7.P3"
     kind := .power
     subject := fun w (x, e) => (Wiwonhoe w x)
     cond := fun w (x, e) => True
-    act := fun w (x, e) => ((Uigyeol w e x) ∧ Sym.Actor w e x ∧ (T3bunui2isang w e x)) }
+    act := fun w (x, e) => ((Uigyeol w e x) ∧ Sym.Actor w e x ∧ (Q (.bound .ge (.ratio (mkRat 2 3))) w e x)) }
 
 def A7.N6 : NormB (Entity × Entity) :=
   { src := "L001977.A7.P4"
     kind := .obligation
     subject := fun w (x, e) => (Wiwonhoe w x)
     cond := fun w (x, e) => (Uigyeol w e x)
-    act := fun w (x, e) => (∀ y : Entity, (((Geunrojadaepyowiwon2 w y x) ∨ (Sayongjadaepyowiwon2 w y x) ∨ (Jeongbudaepyowiwon2 w y x)) → (∃ e2 : Entity, ((Chulseok w e2 y) ∧ (T2bunui1isang w e2 y))))) }
+    act := fun w (x, e) => (∀ y : Entity, (((Geunrojadaepyowiwon2 w y x) ∨ (Sayongjadaepyowiwon2 w y x) ∨ (Jeongbudaepyowiwon2 w y x)) → (∃ e2 : Entity, ((Chulseok w e2 y) ∧ (Q (.bound .ge (.ratio (mkRat 1 2))) w e2 y))))) }
 
 def A8.N1 : NormB (Entity) :=
   { src := "L001977.A8.P1.I1"

@@ -30,6 +30,8 @@ opaque «협조/1» : World → Entity → Prop
 opaque «회계감사인선정» : World → Entity → Entity → Prop
 opaque «회계연도» : World → Entity → Prop
 
+opaque «□직위» : Quantity.Value → World → Entity → Prop
+
 opaque «설립» : World → Entity → Prop
 
 opaque «민족문화정체성» : World → Entity → Prop
@@ -131,14 +133,6 @@ opaque «연임가능» : World → Entity → Entity → Prop
 opaque «이사임기» : World → Entity → Entity → Prop
 
 opaque «재임기간» : World → Entity → Entity → Prop
-
-opaque «제7조직위» : World → Entity → Prop
-
-opaque «3년» : World → Entity → Prop
-
-opaque «2년» : World → Entity → Prop
-
-opaque «1년» : World → Entity → Prop
 
 opaque «대표» : World → Entity → Entity → Prop
 
@@ -604,7 +598,7 @@ def A8.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 y 기간이다), 3년 (기간 x 는 3년)
-    act := fun w x => (∃ auto1 : Entity, ((«3년» w auto1) ∧ («임기» w x auto1))) }
+    act := fun w x => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 3 })) ∧ («임기» w x auto1))) }
 
 --| 독립기념관법 · L000822.A8 · 규범 N2 (permission)
 --| 단서: 제7조제3항제1호·제2호 해당 이사는 재임기간을 임기로 함
@@ -616,9 +610,9 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 임기 (x 의 임기가 y 기간이다), 2년 (기간 x 는 2년), 연임가능 (x 는 y 기간 단위로 연임할 수 있다), 1년 (기간 x 는 1년 단위)
-    act := fun w (x, y) => ((∃ auto2 : Entity, ((«2년» w auto2) ∧ («임기» w x auto2))) ∧ (∃ auto3 : Entity, ((«1년» w auto3) ∧ («연임가능» w x auto3))))
+    act := fun w (x, y) => ((∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 2 })) ∧ («임기» w x auto2))) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 1 })) ∧ («연임가능» w x auto3))))
     --| 면제: 제7조직위 (x 는 제7조제3항제1호 또는 제2호에 해당하는 직위의 사람), 이사 (x 는 법인 y 의 이사)
-    exempt := fun w (x, y) => ((«제7조직위» w x) ∧ («이사/1» w x)) }
+    exempt := fun w (x, y) => ((«□직위» (.ref "L000822.A7") w x) ∧ («이사/1» w x)) }
 
 --| 독립기념관법 · L000822.A9.P1 · 규범 N1 (power)
 def A9.N1 : NormB (Entity) :=

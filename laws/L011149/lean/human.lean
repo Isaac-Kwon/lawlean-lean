@@ -48,6 +48,9 @@ opaque «평가/1» : World → Entity → Prop
 opaque «협조지원요청/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 
+opaque «□도입» : Quantity.Value → World → Entity → Prop
+opaque «□지정» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «국방정보화사항» : World → Entity → Prop
@@ -175,8 +178,6 @@ opaque «구성운영» : World → Entity → Entity → Prop
 opaque «지능정보화책임관조항» : World → Entity → Prop
 
 opaque «국방정보기술아키텍처» : World → Entity → Prop
-
-opaque «전자정부법제46조도입» : World → Entity → Prop
 
 opaque «작전환경» : World → Entity → Prop
 
@@ -457,8 +458,6 @@ def «대통령령위임».delegated : Delegated Unit :=
   { src := "L011149.A24.P1", instrument := "대통령령", what := "지정의 바에 따른 절차와 방법" }
 
 opaque «지정취소» : World → Entity → Entity → Prop
-
-opaque «제1항지정» : World → Entity → Prop
 
 opaque «취소사유» : World → Entity → Entity → Prop
 
@@ -917,7 +916,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관)
     subject := fun w (x, a, i) => («국방부장관» w x)
     --| 조건: 전자정부법제46조도입 (x 는 「전자정부법」 제46조에 따른 도입ㆍ운영 대상), 국방정보기술아키텍처 (x 는 국방정보기술아키텍처)
-    cond := fun w (x, a, i) => ((«전자정부법제46조도입» w i) ∧ («국방정보기술아키텍처» w i))
+    cond := fun w (x, a, i) => ((«□도입» (.ref "L009199.A46") w i) ∧ («국방정보기술아키텍처» w i))
     --| 행위: 도입운영 (a 는 개체 x 를 도입ㆍ운영하는 사건), 기준 (x 는 국방정보기술아키텍처 활용의 기준), 작전환경 (x 는 효율적인 네트워크 중심의 작전 환경)
     act := fun w (x, a, i) => (∃ a : Entity, ((«도입운영» w a i) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i ∧ («기준» w a) ∧ («작전환경» w a))) }
 
@@ -1506,7 +1505,7 @@ def A24.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관)
     subject := fun w (x, z, i) => («국방부장관» w x)
     --| 조건: 분야별전문기술지원기관 (x 는 분야별 전문기술지원기관), 제1항지정 (x 는 제1항에 따라 지정된 전문기술지원기관), 취소사유 (x 에 대해 호 가운데 하나 c 가 성립함), 거짓부정지정 (x 는 거짓 또는 부정한 방법으로 지정을 받음), 지정요건불충족 (x 는 지정요건을 충족할 수 없게 됨), 업무수행부당 (x 가 전문기술지원기관으로서 업무를 수행하는 것이 현저히 부당함)
-    cond := fun w (x, z, i) => ((«분야별전문기술지원기관» w z) ∧ («제1항지정» w z) ∧ («취소사유» w z i) ∧ ((«거짓부정지정» w z) ∨ («지정요건불충족» w z) ∨ (OT.evaluative "현저히 부당하게 된 경우" "L011149.A24.P2.I3" w z)))
+    cond := fun w (x, z, i) => ((«분야별전문기술지원기관» w z) ∧ («□지정» (.ref "L011149.A24.P1") w z) ∧ («취소사유» w z i) ∧ ((«거짓부정지정» w z) ∨ («지정요건불충족» w z) ∨ (OT.evaluative "현저히 부당하게 된 경우" "L011149.A24.P2.I3" w z)))
     --| 행위: 지정취소 (사건 e 는 지정을 취소하는 처분)
     act := fun w (x, z, i) => (∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z)) }
 

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009934
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «개발» : World → Entity → Prop
 opaque «결성» : World → Entity → Entity → Prop
 opaque «규정» : World → Entity → Entity → Prop
@@ -24,7 +23,6 @@ opaque «반영/1» : World → Entity → Prop
 opaque «변경/1» : World → Entity → Prop
 opaque «복원» : World → Entity → Prop
 opaque «소속» : World → Entity → Entity → Prop
-opaque «수비대원33명» : World → Entity → Prop
 opaque «시행» : World → Entity → Prop
 opaque «애국정신기림/1» : World → Entity → Prop
 opaque «연임» : World → Entity → Prop
@@ -40,7 +38,6 @@ opaque «이전» : World → Entity → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «제출요청/1» : World → Entity → Prop
-opaque «주기5년» : World → Entity → Prop
 opaque «지속적» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «포함» : World → Entity → Entity → Prop
@@ -52,6 +49,9 @@ opaque «협의요청/1» : World → Entity → Prop
 opaque «협의요청받은자» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «확정된기본계획» : World → Entity → Prop
+
+opaque «수비대원□» : Quantity.Value → World → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -311,7 +311,7 @@ def «해양수산자원» : World → Entity → Prop :=
 
 --| 독도의 지속가능한 이용에 관한 법률 · L009934.A3.I4 · 정의 «독도의용수비대»
 def «독도의용수비대» : World → Entity → Prop :=
-  fun w x => ((«단체» w x) ∧ (∃ auto1 : Entity, ((«수비대원33명» w auto1) ∧ («결성» w x auto1))))
+  fun w x => ((«단체» w x) ∧ (∃ auto1 : Entity, ((«수비대원□» (.count 33 "명") w auto1) ∧ («결성» w x auto1))))
 
 --| 독도의 지속가능한 이용에 관한 법률 · L009934.A1 · 규범 N1 (declaration)
 --| 목적 선언으로 규범적 효과 없음
@@ -371,7 +371,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => True
     --| 행위: 수립 (x 가 사건 e 에서 기본계획 c 를 수립한다), 기본계획 (c 는 독도의 지속가능한 이용을 위한 기본계획)
-    act := fun w (x, i) => (∃ e c : Entity, ((«수립» w e x) ∧ Sym.«행위자» w e x ∧ («기본계획» w c) ∧ Sym.«내용» w e c ∧ («주기5년» w e))) }
+    act := fun w (x, i) => (∃ e c : Entity, ((«수립» w e x) ∧ Sym.«행위자» w e x ∧ («기본계획» w c) ∧ Sym.«내용» w e c ∧ («주기□» (.period { years := 5 }) w e))) }
 
 --| 독도의 지속가능한 이용에 관한 법률 · L009934.A4.P2 · 규범 N2 (obligation)
 def A4.N2 : NormB (Entity × Entity) :=
@@ -703,7 +703,7 @@ def A7.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 위원 (x 는 위원회 y 의 위원), 전문가 (x 는 독도에 대한 전문지식과 경험이 풍부한 사람), 임기 (x 위원의 임기가 기간 y 이다)
-    act := fun w x => (∀ y : Entity, (((«위원» w y x) ∧ («전문가» w y)) → (∃ auto2 : Entity, ((«2년» w auto2) ∧ («임기» w y auto2))))) }
+    act := fun w x => (∀ y : Entity, (((«위원» w y x) ∧ («전문가» w y)) → (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 2 })) ∧ («임기» w y auto2))))) }
 
 --| 독도의 지속가능한 이용에 관한 법률 · L009934.A7.P4 · 규범 N6 (permission)
 def A7.N6 : NormB (Entity) :=

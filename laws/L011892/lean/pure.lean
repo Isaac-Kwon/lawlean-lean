@@ -44,7 +44,6 @@ opaque Ja : World → Entity → Prop
 opaque Jakseong1 : World → Entity → Prop
 opaque Jeongbuchulyeongigwan : World → Entity → Prop
 opaque Jongryu1 : World → Entity → Prop
-opaque Jugi5nyeon : World → Entity → Prop
 opaque Junsu1 : World → Entity → Prop
 opaque Jiwon1 : World → Entity → Prop
 opaque Jiwi : World → Entity → Prop
@@ -58,6 +57,8 @@ opaque Jijeongsincheong1 : World → Entity → Prop
 opaque Cheongmun : World → Entity → Prop
 opaque Cheukjeong : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
+
+opaque JugiQ : Quantity.Value → World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -204,8 +205,6 @@ opaque Jijeongyogeongatchum : World → Entity → Prop
 opaque Jaejijeongjeoesayu : World → Entity → Entity → Prop
 
 opaque Siljeokeopeum : World → Entity → Entity → Prop
-
-opaque Haengjeongcheobunhoetsu3hoeisang : World → Entity → Entity → Prop
 
 opaque Neungryeokpyeonggayeonsokmidal : World → Entity → Entity → Prop
 
@@ -690,7 +689,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, p) => (Sikpumuiyakpumanjeoncheojang w x)
     cond := fun w (x, p) => (∃ e0 : Entity, ((∃ auto5 : Entity, ((Wi w auto5) ∧ (Siheomgeomsabaljeonsimuiwiwonhoe w auto5))) ∧ (∃ auto6 : Entity, ((Wi w auto6) ∧ (Simui w e0 auto6)))))
-    act := fun w (x, p) => (∃ e : Entity, ((Surip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e p ∧ (Siheomgeomsabaljeongibongyehoek w p) ∧ (Jugi5nyeon w e))) }
+    act := fun w (x, p) => (∃ e : Entity, ((Surip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e p ∧ (Siheomgeomsabaljeongibongyehoek w p) ∧ (JugiQ (.period { years := 5 }) w e))) }
 
 def A4.N2 : NormB (Entity × Entity) :=
   { src := "L011892.A4.P2.I1"

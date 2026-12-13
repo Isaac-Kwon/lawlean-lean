@@ -40,6 +40,13 @@ opaque «통지/1» : World → Entity → Prop
 opaque «필요함» : World → Entity → Prop
 opaque «한도» : World → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□채권» : Quantity.Value → World → Entity → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
+
+opaque «폭처법4조준용» : World → Entity → Prop
+
 opaque «근절» : World → Entity → Entity → Prop
 
 opaque «보호» : World → Entity → Entity → Prop
@@ -276,8 +283,6 @@ opaque «재산상이익수단이용» : World → Entity → Entity → Prop
 
 opaque «고지받을자» : World → Entity → Entity → Prop
 
-opaque «제1항채권» : World → Entity → Entity → Prop
-
 opaque «지원시설이용가능» : World → Entity → Prop
 
 opaque «사실관계확인» : World → Entity → Prop
@@ -422,23 +427,13 @@ opaque «과료» : World → Entity → Prop
 
 opaque «성매매수행» : World → Entity → Prop
 
-opaque «제7조3항위반» : World → Entity → Prop
-
-opaque «징역1년이하» : World → Entity → Prop
-
-opaque «벌금300만이하» : World → Entity → Prop
-
 opaque «구류또는과료» : World → Entity → Prop
-
-opaque «벌금500만이하» : World → Entity → Prop
 
 opaque «범죄단체구성» : World → Entity → Entity → Prop
 
 opaque «목적범죄» : World → Entity → Entity → Prop
 
 opaque «범죄단체» : World → Entity → Prop
-
-opaque «폭처법4조준용» : World → Entity → Prop
 
 opaque «미수범» : World → Entity → Prop
 
@@ -764,7 +759,7 @@ def A10.N1 : NormB (Entity × Entity) :=
     --| 주체: 성매매알선등행위자 (x 는 성매매알선 등 행위를 한 사람), 고용모집소개알선자 (x 는 성을 파는 행위를 할 사람을 고용·모집하거나 그 직업을 소개·알선한 사람), 성매매목적인신매매자 (x 는 성매매 목적의 인신매매를 한 사람)
     subject := fun w (x, c) => ((«성매매알선등행위자» w x) ∨ («고용모집소개알선자» w x) ∨ («성매매목적인신매매자» w x))
     --| 조건: 제1항채권 (c 는 x 가 가지는 제1항의 채권)
-    cond := fun w (x, c) => («제1항채권» w c x)
+    cond := fun w (x, c) => («□채권» (.ref "L009643.A10.P1") w c x)
     --| 행위: 무효 (x (법률행위) 는 무효)
     act := fun w (x, c) => («무효» w c) }
 
@@ -776,7 +771,7 @@ def A10.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c) => True
     --| 조건: 제1항채권 (c 는 x 가 가지는 제1항의 채권)
-    cond := fun w (x, c) => («제1항채권» w c x)
+    cond := fun w (x, c) => («□채권» (.ref "L009643.A10.P1") w c x)
     --| 행위: -
     act := fun w (x, c) => ((«양도» w c) ∨ («인수» w c)) }
 
@@ -1144,21 +1139,23 @@ def A20.P3 : SanctionB :=
 def A21.P1 : SanctionB :=
   { src := "L009643.A21.P1", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 성매매수행 (x 가 성매매를 한 사실), 징역1년이하 (x 에게 1년 이하의 징역을 과하는 것), 벌금300만이하 (x 에게 300만원 이하의 벌금을 과하는 것), 구류또는과료 (x 에게 구류 또는 과료를 과하는 것)
-    subject := fun w x => (∀ x : Entity, ((«성매매수행» w x) → ((«징역1년이하» w x) ∨ («벌금300만이하» w x) ∨ («구류또는과료» w x))))
+    subject := fun w x => (∀ x : Entity, ((«성매매수행» w x) → ((«징역□» (.bound .le (.period { years := 1 })) w x) ∨ («벌금□» (.bound .le (.money 3000000)) w x) ∨ («구류또는과료» w x))))
     --| 부과 요건: 성매매수행 (x 가 성매매를 한 사실)
     trigger := fun w x => (∀ x : Entity, («성매매수행» w x))
-    capOk := fun w x m => ((«징역1년이하» w x) → m ≤ 0) ∧ ((«벌금300만이하» w x) → m ≤ 3000000)
-    violates := [] }
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 1 })) w x) → m ≤ 0) ∧ ((«벌금□» (.bound .le (.money 3000000)) w x) → m ≤ 3000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 성매매알선 등 행위의 처벌에 관한 법률 · L009643.A21.P2 · 형벌 (필수, 법원)
 def A21.P2 : SanctionB :=
   { src := "L009643.A21.P2", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 제7조3항위반 (x 가 제7조제3항을 위반한 사실), 벌금500만이하 (x 에게 500만원 이하의 벌금을 과하는 것)
-    subject := fun w x => (∀ x : Entity, ((«제7조3항위반» w x) → («벌금500만이하» w x)))
+    subject := fun w x => (∀ x : Entity, ((«□위반» (.ref "L009643.A7.P3") w x) → («벌금□» (.bound .le (.money 5000000)) w x)))
     --| 부과 요건: 제7조3항위반 (x 가 제7조제3항을 위반한 사실)
-    trigger := fun w x => (∀ x : Entity, («제7조3항위반» w x))
-    capOk := fun w x m => ((«벌금500만이하» w x) → m ≤ 5000000)
-    violates := [] }
+    trigger := fun w x => (∀ x : Entity, («□위반» (.ref "L009643.A7.P3") w x))
+    capOk := fun w x m => ((«벌금□» (.bound .le (.money 5000000)) w x) → m ≤ 5000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 성매매알선 등 행위의 처벌에 관한 법률 · L009643.A2.P2 · 간주 «지배관리하에 둔 것»
 def A2.P2 : Deeming :=

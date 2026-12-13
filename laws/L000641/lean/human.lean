@@ -37,6 +37,8 @@ opaque «지방국세청장또는세무서장» : World → Entity → Prop
 opaque «지방국세청장또는세무서장/2» : World → Entity → Entity → Prop
 opaque «판사» : World → Entity → Prop
 
+opaque «제3조사건» : World → Entity → Prop
+
 opaque «공정처리» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
@@ -158,8 +160,6 @@ opaque «증거수집필요» : World → Entity → Entity → Prop
 opaque «연간포탈금액이상» : World → Entity → Prop
 def «연간포탈금액이상».delegated : Delegated Unit :=
   { src := "L000641.A7.P1.I2", instrument := "대통령령", what := "연간 조세포탈 혐의금액 등의 기준금액" }
-
-opaque «제3조사건» : World → Entity → Prop
 
 opaque «위원회심의대상승인» : World → Entity → Entity → Prop
 

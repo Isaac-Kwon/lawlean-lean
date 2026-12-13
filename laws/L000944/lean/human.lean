@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000944
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «감사선임/3» : World → Entity → Entity → Entity → Prop
 opaque «과태료» : World → Entity → Prop
@@ -577,7 +575,7 @@ def A8.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기는 기간 y 이다), 감사 (x 는 법인·회사 y 의 감사)
-    act := fun w x => ((∃ auto5 : Entity, ((«3년» w auto5) ∧ («임기» w x auto5))) ∧ (∃ auto6 : Entity, ((«감사/1» w auto6) ∧ (∃ auto7 : Entity, ((«3년» w auto7) ∧ («임기» w auto6 auto7)))))) }
+    act := fun w x => ((∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 3 })) ∧ («임기» w x auto5))) ∧ (∃ auto6 : Entity, ((«감사/1» w auto6) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 3 })) ∧ («임기» w auto6 auto7)))))) }
 
 --| 한국국방연구원법 · L000944.A8.P4 · 규범 N5 (constitutive)
 --| 궐위·전임자 개념은 법령 내 정의 없음, 암묵 결속
@@ -600,7 +598,7 @@ def A8.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기는 기간 y 이다)
-    act := fun w x => (∃ auto8 : Entity, ((«2년» w auto8) ∧ («임기» w x auto8))) }
+    act := fun w x => (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 2 })) ∧ («임기» w x auto8))) }
 
 --| 한국국방연구원법 · L000944.A9.P1 · 규범 N1 (constitutive)
 --| 연구원의 중요 사항 심의·의결 기능을 위한 이사회 설치
@@ -924,7 +922,8 @@ def A19 : SanctionB :=
     --| 부과 요건: 직무비밀 (i 는 직무상 알게 된 비밀), 비밀누설 (사건 e 는 x 가 비밀 i 를 누설한 것), 비밀도용 (사건 e 는 x 가 비밀 i 를 도용(盜用)한 것)
     trigger := fun w x => (∃ e : Entity, (∃ i : Entity, ((«직무비밀» w i) ∧ ((«비밀누설/3» w e x i) ∨ («비밀도용/3» w e x i)) ∧ (Sym.NormB.violatedBy A12.N1 w (x, i, e)))))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 한국국방연구원법 · L000944 · 과태료 (재량, 국방부장관)
 def A20.P1 : SanctionB :=

@@ -1,0 +1,188 @@
+{
+ "counts": {
+  "index": 3,
+  "typed": 9,
+  "typed_denotes": 2,
+  "typed_generic": 7
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제1항",
+   "owner": "A2.N7",
+   "src": "L010097.A2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010097.A2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항적용",
+   "owner": "A7.N3",
+   "src": "L010097.A7.P3",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010097.A7.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "인증취소사유1",
+   "owner": "A12.N4",
+   "src": "L010097.A12.P3",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "인증취소사유1",
+   "owner": "A12.N4",
+   "src": "L010097.A12.P3",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "인증취소사유1",
+   "owner": "A12.N5",
+   "src": "L010097.A12.P4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제15조서류",
+   "owner": "A16.N2",
+   "src": "L010097.A16.P2",
+   "status": "typed",
+   "stem": "□서류",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010097.A15"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제16조제1항제3호자",
+   "owner": "A18.N1",
+   "src": "L010097.A18.P1",
+   "status": "typed",
+   "stem": "□자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010097.A16.P1.I3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ext",
+   "name": "준용_제17조제6항부터제9항",
+   "owner": "A18.N2",
+   "src": "L010097.A18.P2",
+   "status": "typed",
+   "stem": "준용_□부터□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010097.A17.P6"
+    },
+    {
+     "t": "ref",
+     "uid": "L010097.A17.P9"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년초과",
+   "owner": "A22.N4",
+   "src": "L010097.A22.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "합의불성립30일",
+   "owner": "A26.N2",
+   "src": "L010097.A26.P2",
+   "status": "typed",
+   "stem": "합의불성립□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "3년경과신청",
+   "owner": "A34.N2",
+   "src": "L010097.A34.P2",
+   "status": "typed",
+   "stem": "□경과신청",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제33조협의기구",
+   "owner": "A34.N4",
+   "src": "L010097.A34.P3",
+   "status": "typed",
+   "stem": "□협의기구",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010097.A33"
+    }
+   ]
+  }
+ ]
+}

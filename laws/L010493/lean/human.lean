@@ -25,6 +25,9 @@ opaque «증명취소/3» : World → Entity → Entity → Entity → Prop
 opaque «충돌» : World → Entity → Prop
 opaque «효력정지/4» : World → Entity → Entity → Entity → Entity → Prop
 
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «취소일부터□경과» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «기간» : World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
@@ -121,11 +124,7 @@ opaque «빌려줌» : World → Entity → Entity → Entity → Prop
 
 opaque «알선» : World → Entity → Entity → Entity → Prop
 
-opaque «18세미만» : World → Entity → Prop
-
 opaque «자격증명취소처분» : World → Entity → Entity → Prop
-
-opaque «취소일부터1년경과» : World → Entity → Entity → Prop
 
 opaque «외국정부자격증명» : World → Entity → Entity → Prop
 
@@ -156,8 +155,6 @@ opaque «효력정지» : World → Entity → Entity → Entity → Prop
 opaque «처분기준» : World → Entity → Entity → Prop
 def «처분기준».delegated : Delegated Unit :=
   { src := "L010493.A7.P2", instrument := "국방부령", what := "제1항 처분기준(사유와 위반정도 고려)" }
-
-opaque «기간1년이내» : World → Entity → Prop
 
 opaque «항공안전법국토교통부장관증명» : World → Entity → Entity → Prop
 
@@ -441,7 +438,7 @@ def A6.N3 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 18세미만 (x 는 18세 미만인 자), 자격증명취소처분 (사람 x 가 제7조제1항에 따라 자격증명 c 의 취소처분을 받은 상태), 취소일부터1년경과 (사람 x 에 대한 취소처분 이후 1년이 지났다는 상태 (정확한 날짜 산정은 원문 밖)), 외국정부자격증명 (사람 x 가 외국정부로부터 자격증명 c 를 받은 상태), 항공안전법자격증명 (사람 x 가 항공안전법에 따른 항공종사자 자격증명 c 를 받은 상태)
-    cond := fun w x => (∃ c : Entity, ((«18세미만» w x) ∨ (∃ c : Entity, ((«자격증명취소처분» w x c) ∧ ¬ («취소일부터1년경과» w x c))) ∨ («외국정부자격증명» w x c) ∨ («항공안전법자격증명» w x c)))
+    cond := fun w x => (∃ c : Entity, ((Quantity.ageIs .lt 18 w x) ∨ (∃ c : Entity, ((«자격증명취소처분» w x c) ∧ ¬ («취소일부터□경과» (.period { years := 1 }) w x c))) ∨ («외국정부자격증명» w x c) ∨ («항공안전법자격증명» w x c)))
     --| 행위: -
     act := fun w x => False }
 
@@ -492,7 +489,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, y, i) => (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 대체 이행: 기간1년이내 (z 는 1년 이내의 기간), 효력정지 (행위자 x 가 자격증명 y 의 효력을 기간 z 동안 정지한다)
-    alt := fun w (x, y, i) => (∃ e : Entity, (∃ z : Entity, ((«기간1년이내» w z) ∧ («효력정지/4» w e x y z)))) }
+    alt := fun w (x, y, i) => (∃ e : Entity, (∃ z : Entity, ((«기간□» (.bound .le (.period { years := 1 })) w z) ∧ («효력정지/4» w e x y z)))) }
 
 --| 군용항공기 운용 등에 관한 법률 · L010493.A8.P1 · 규범 N1 (obligation)
 --| 단서는 본문 의무를 면제(exempt)하고 항공영어구술능력증명을 받은 것으로 본다

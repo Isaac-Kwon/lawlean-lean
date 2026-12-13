@@ -1,0 +1,373 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "index": 4,
+  "ref_unresolved": 3,
+  "typed": 13,
+  "typed_denotes": 4,
+  "typed_generic": 8,
+  "typed_span": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A71.P1",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L010380.A71.P1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A71.P2",
+   "model_won": [
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L010380.A71.P2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "ext",
+   "name": "국가공무원법33조1항사유",
+   "owner": "def:공제회임원자격",
+   "ref": {
+    "art": 33,
+    "law": "L001719",
+    "para": 1
+   },
+   "src": "L010380.A21.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제15조에따라설립",
+   "owner": "A11.N3",
+   "src": "L010380.A11.P3",
+   "status": "typed",
+   "stem": "□에따라설립",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010380.A15"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A20.N5",
+   "src": "L010380.A20.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "ext",
+   "name": "국가공무원법33조1항사유",
+   "owner": "A21.N1",
+   "ref": {
+    "art": 33,
+    "law": "L001719",
+    "para": 1
+   },
+   "src": "L010380.A21.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "kind": "ext",
+   "name": "국가공무원법33조1항사유",
+   "owner": "A21.N2",
+   "ref": {
+    "art": 33,
+    "law": "L001719",
+    "para": 1
+   },
+   "src": "L010380.A21.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "7일이내",
+   "owner": "A22.N7",
+   "src": "L010380.A22.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 7,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사업연도개시전1개월",
+   "owner": "A25.N1",
+   "src": "L010380.A25.P1",
+   "status": "typed",
+   "stem": "사업연도개시전□",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "종료후3개월이내",
+   "owner": "A25.N2",
+   "src": "L010380.A25.P2",
+   "status": "typed",
+   "stem": "종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수16",
+   "owner": "A31.N2",
+   "src": "L010380.A31.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A31.N4",
+   "src": "L010380.A31.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제57조심사청구",
+   "owner": "A58.N1",
+   "src": "L010380.A58.P1",
+   "status": "typed",
+   "stem": "□심사청구",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010380.A57"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A58.N3",
+   "src": "L010380.A58.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A58.N5",
+   "src": "L010380.A58.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "90일",
+   "owner": "A61.N2",
+   "src": "L010380.A61.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 90,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수9",
+   "owner": "A62.N2",
+   "src": "L010380.A62.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수15",
+   "owner": "A62.N2",
+   "src": "L010380.A62.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기2년",
+   "owner": "A62.N5",
+   "src": "L010380.A62.P4",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "시효기간3년",
+   "owner": "A65.N1",
+   "src": "L010380.A65.P1",
+   "status": "typed",
+   "stem": "시효기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제69조위반",
+   "owner": "A71.P1",
+   "src": "L010380.A71.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010380.A69"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제69조위반",
+   "owner": "A71.P1",
+   "src": "L010380.A71.P1",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010380.A69"
+    }
+   ]
+  }
+ ]
+}

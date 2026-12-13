@@ -7,13 +7,10 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012493
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «검사/2» : World → Entity → Entity → Prop
 opaque «기간» : World → Entity → Entity → Prop
 opaque «누설/1» : World → Entity → Prop
-opaque «단위1년» : World → Entity → Prop
 opaque «명령/2» : World → Entity → Entity → Prop
 opaque «명칭사용/1» : World → Entity → Prop
 opaque «보고받음» : World → Entity → Entity → Prop
@@ -28,12 +25,14 @@ opaque «이사회/1» : World → Entity → Prop
 opaque «인증원직원» : World → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
-opaque «제1항에따라» : World → Entity → Prop
 opaque «직무대행» : World → Entity → Entity → Prop
 opaque «직무수행가능» : World → Entity → Prop
 opaque «출석» : World → Entity → Prop
 opaque «출입검사» : World → Entity → Entity → Prop
 opaque «출입검사중» : World → Entity → Prop
+
+opaque «□에따라» : Quantity.Value → World → Entity → Prop
+opaque «단위□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -534,7 +533,7 @@ def A7.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, p) => True
     --| 행위: 임기 (기간 c 는 x 의 임기)
-    act := fun w (x, p) => ((«임기» w p x) ∧ (∃ auto1 : Entity, ((«3년» w auto1) ∧ («기간» w p auto1)))) }
+    act := fun w (x, p) => ((«임기» w p x) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 3 })) ∧ («기간» w p auto1)))) }
 
 --| 한국식품안전관리인증원의 설립 및 운영에 관한 법률 · L012493.A7.P2 · 규범 N3 (permission)
 def A7.N3 : NormB (Entity × Entity) :=
@@ -545,7 +544,7 @@ def A7.N3 : NormB (Entity × Entity) :=
     --| 조건: 임기 (기간 c 는 x 의 임기)
     cond := fun w (x, p) => («임기» w p x)
     --| 행위: 연임 (x 를 기간 단위로 다시 임명하는 것)
-    act := fun w (x, p) => (∃ auto2 : Entity, ((«단위1년» w auto2) ∧ («연임» w x auto2))) }
+    act := fun w (x, p) => (∃ auto2 : Entity, ((«단위□» (.period { years := 1 }) w auto2) ∧ («연임» w x auto2))) }
 
 --| 한국식품안전관리인증원의 설립 및 운영에 관한 법률 · L012493.A7.P3 · 규범 N4 (constitutive)
 def A7.N4 : NormB (Entity × Entity) :=
@@ -556,7 +555,7 @@ def A7.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, p) => True
     --| 행위: 임기 (기간 c 는 x 의 임기)
-    act := fun w (x, p) => ((«임기» w p x) ∧ (∃ auto3 : Entity, ((«2년» w auto3) ∧ («기간» w p auto3)))) }
+    act := fun w (x, p) => ((«임기» w p x) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 2 })) ∧ («기간» w p auto3)))) }
 
 --| 한국식품안전관리인증원의 설립 및 운영에 관한 법률 · L012493.A7.P3 · 규범 N5 (permission)
 def A7.N5 : NormB (Entity × Entity) :=
@@ -567,7 +566,7 @@ def A7.N5 : NormB (Entity × Entity) :=
     --| 조건: 임기 (기간 c 는 x 의 임기)
     cond := fun w (x, p) => («임기» w p x)
     --| 행위: 연임 (x 를 기간 단위로 다시 임명하는 것)
-    act := fun w (x, p) => (∃ auto4 : Entity, ((«단위1년» w auto4) ∧ («연임» w x auto4))) }
+    act := fun w (x, p) => (∃ auto4 : Entity, ((«단위□» (.period { years := 1 }) w auto4) ∧ («연임» w x auto4))) }
 
 --| 한국식품안전관리인증원의 설립 및 운영에 관한 법률 · L012493.A7.P4 · 규범 N6 (constitutive)
 --| 제1항의 임원 중 상임임원은 4명 이내
@@ -853,7 +852,7 @@ def A14.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L012493.A14.P3"
     kind := .obligation
     --| 주체: 공무원 (x 는 공무원)
-    subject := fun w (z, x, y) => ((«공무원» w z) ∧ (∃ b : Entity, ((«제1항에따라» w b) ∧ («출입검사» w z b))))
+    subject := fun w (z, x, y) => ((«공무원» w z) ∧ (∃ b : Entity, ((«□에따라» (.ref "L012493.A14.P1") w b) ∧ («출입검사» w z b))))
     --| 조건: -
     cond := fun w (z, x, y) => («출입검사중» w z)
     --| 행위: 증표 (x 는 권한을 표시하는 증표)
@@ -915,7 +914,8 @@ def A19.N1 : SanctionB :=
     --| 부과 요건: 비밀누설 (사건 e 에서 행위자 x 가 내용 c 를 누설하거나 도용한 행위. c 는 직무상 알게 된 비밀), 인증원임직원 (x 는 한국식품안전관리인증원의 임직원)
     trigger := fun w x => (∃ e c : Entity, ((«비밀누설» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («인증원임직원» w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한국식품안전관리인증원의 설립 및 운영에 관한 법률 · L012493.A18 · 간주 «공무원»
 def A18 : Deeming :=

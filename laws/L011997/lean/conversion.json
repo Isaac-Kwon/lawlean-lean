@@ -1,16 +1,40 @@
 {
  "entries": [
   {
-   "ident": "T1nyeoniha",
-   "term": "<<1년이하>>"
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
   },
   {
-   "ident": "T200siganbeomwi",
-   "term": "<<200시간범위>>"
+   "ident": "QGigwan",
+   "term": "<<□기관>>"
   },
   {
-   "ident": "T200siganiha",
-   "term": "<<200시간이하>>"
+   "ident": "QBeomwi",
+   "term": "<<□범위>>"
+  },
+  {
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QSenteo",
+   "term": "<<□센터>>"
+  },
+  {
+   "ident": "QSongchi",
+   "term": "<<□송치>>"
+  },
+  {
+   "ident": "QSiseol",
+   "term": "<<□시설>>"
+  },
+  {
+   "ident": "QImsijochidaesang",
+   "term": "<<□임시조치대상>>"
+  },
+  {
+   "ident": "QHanggoganeungja",
+   "term": "<<□항고가능자>>"
   },
   {
    "ident": "Gaseokbang",
@@ -401,10 +425,6 @@
    "term": "<<기재>>"
   },
   {
-   "ident": "Gihan15ilinae",
-   "term": "<<기한15일이내>>"
-  },
-  {
    "ident": "Gingeupimsijochi",
    "term": "<<긴급임시조치>>"
   },
@@ -517,10 +537,6 @@
    "term": "<<미결구금산입>>"
   },
   {
-   "ident": "Minbeop949jojunyong",
-   "term": "<<민법949조준용>>"
-  },
-  {
    "ident": "Banuisabulbeolsageon",
    "term": "<<반의사불벌사건>>"
   },
@@ -535,14 +551,6 @@
   {
    "ident": "Beolgeum",
    "term": "<<벌금>>"
-  },
-  {
-   "ident": "Beolgeum3cheonmanwoniha",
-   "term": "<<벌금3천만원이하>>"
-  },
-  {
-   "ident": "Beolgeum500manwoniha",
-   "term": "<<벌금500만원이하>>"
   },
   {
    "ident": "Beolgeumbyeonggwa",
@@ -1189,8 +1197,8 @@
    "term": "<<아동>>"
   },
   {
-   "ident": "Adong13semiman",
-   "term": "<<아동13세미만>>"
+   "ident": "AdongQ",
+   "term": "<<아동□>>"
   },
   {
    "ident": "Adongbohosageon",
@@ -1219,18 +1227,6 @@
   {
    "ident": "Adongbohocheori",
    "term": "<<아동보호처리>>"
-  },
-  {
-   "ident": "Adongbokjibeopje45jogigwan",
-   "term": "<<아동복지법제45조기관>>"
-  },
-  {
-   "ident": "Adongbokjibeopje48josenteo",
-   "term": "<<아동복지법제48조센터>>"
-  },
-  {
-   "ident": "Adongbokjibeopje50josiseol",
-   "term": "<<아동복지법제50조시설>>"
   },
   {
    "ident": "Adongbokjisiseol",
@@ -1363,6 +1359,10 @@
   {
    "ident": "Yocheongdaesangja",
    "term": "<<요청대상자>>"
+  },
+  {
+   "ident": "YocheongbateunnalbuteoQ",
+   "term": "<<요청받은날부터□>>"
   },
   {
    "ident": "Yocheongbateum",
@@ -1593,10 +1593,6 @@
    "term": "<<자격정지>>"
   },
   {
-   "ident": "Jagyeokjeongji5nyeoniha",
-   "term": "<<자격정지5년이하>>"
-  },
-  {
    "ident": "Jaryo",
    "term": "<<자료>>"
   },
@@ -1637,36 +1633,8 @@
    "term": "<<정한형(2)>>"
   },
   {
-   "ident": "Je19joimsijochidaesang",
-   "term": "<<제19조임시조치대상>>"
-  },
-  {
-   "ident": "Je1hanggyeongu",
-   "term": "<<제1항경우>>"
-  },
-  {
-   "ident": "Je24johudanuigyeon",
-   "term": "<<제24조후단의견>>"
-  },
-  {
-   "ident": "Je2hanghanggoganeungja",
-   "term": "<<제2항항고가능자>>"
-  },
-  {
-   "ident": "Je36jogiganhando",
-   "term": "<<제36조기간한도>>"
-  },
-  {
-   "ident": "Je41jo1hosongchi",
-   "term": "<<제41조1호송치>>"
-  },
-  {
    "ident": "Je4hobuteoje8hocheobun",
    "term": "<<제4호부터제8호처분>>"
-  },
-  {
-   "ident": "Je59joadonghakdaehaengwija",
-   "term": "<<제59조아동학대행위자>>"
   },
   {
    "ident": "Jegi",
@@ -1901,10 +1869,6 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok3nyeoniha",
-   "term": "<<징역3년이하>>"
-  },
-  {
    "ident": "Jingyeoksilhyeong",
    "term": "<<징역실형>>"
   },
@@ -2001,8 +1965,8 @@
    "term": "<<청구자>>"
   },
   {
-   "ident": "Chogwa1nyeon",
-   "term": "<<초과1년>>"
+   "ident": "ChogwaQ",
+   "term": "<<초과□>>"
   },
   {
    "ident": "Chulseok",
@@ -2083,6 +2047,10 @@
   {
    "ident": "Tongbo1",
    "term": "<<통보/1>>"
+  },
+  {
+   "ident": "TongbobateunnalbuteoQ",
+   "term": "<<통보받은날부터□>>"
   },
   {
    "ident": "Tongji",
@@ -2277,20 +2245,8 @@
    "term": "<<형기내>>"
   },
   {
-   "ident": "Hyeongbeop317jojeokyong",
-   "term": "<<형법317조적용>>"
-  },
-  {
    "ident": "Hyeongbeopbeolchikjeokyongdaesang",
    "term": "<<형법벌칙적용대상>>"
-  },
-  {
-   "ident": "Hyeongsasosongbeop33jo1hangsayu",
-   "term": "<<형사소송법33조1항사유>>"
-  },
-  {
-   "ident": "Hyeongsasosongbeop33jo1hangsayu1",
-   "term": "<<형사소송법33조1항사유/1>>"
   },
   {
    "ident": "Hyeongsasosongbiyongdeungjunyong",
@@ -2299,10 +2255,6 @@
   {
    "ident": "Hyeongjiphaengyuye",
    "term": "<<형집행유예>>"
-  },
-  {
-   "ident": "Hyeonghwakjeonghu6gaewolinae",
-   "term": "<<형확정후6개월이내>>"
   },
   {
    "ident": "Hugyeonsuhaengjaeopeum",

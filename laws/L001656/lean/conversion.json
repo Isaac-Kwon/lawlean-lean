@@ -1,24 +1,8 @@
 {
  "entries": [
   {
-   "ident": "T15il",
-   "term": "<<15일>>"
-  },
-  {
-   "ident": "T20ilisang",
-   "term": "<<20일이상>>"
-  },
-  {
    "ident": "T2man",
    "term": "<<2만>>"
-  },
-  {
-   "ident": "T2myeongisang",
-   "term": "<<2명이상>>"
-  },
-  {
-   "ident": "T3myeongisang",
-   "term": "<<3명이상>>"
   },
   {
    "ident": "T5geupisangttoneungowigongmuwondan",
@@ -31,6 +15,46 @@
   {
    "ident": "T6geupiha",
    "term": "<<6급이하>>"
+  },
+  {
+   "ident": "Q",
+   "term": "<<□>>"
+  },
+  {
+   "ident": "QGyeomimgeumji",
+   "term": "<<□겸임금지>>"
+  },
+  {
+   "ident": "QGyeomimjehan",
+   "term": "<<□겸임제한>>"
+  },
+  {
+   "ident": "QGyeomjikgeumji",
+   "term": "<<□겸직금지>>"
+  },
+  {
+   "ident": "QGigwan",
+   "term": "<<□기관>>"
+  },
+  {
+   "ident": "QMyeongbulbok",
+   "term": "<<□명불복>>"
+  },
+  {
+   "ident": "QSeolchisi",
+   "term": "<<□설치시>>"
+  },
+  {
+   "ident": "QSusuryo",
+   "term": "<<□수수료>>"
+  },
+  {
+   "ident": "QJeon",
+   "term": "<<□전>>"
+  },
+  {
+   "ident": "QJik",
+   "term": "<<□직>>"
   },
   {
    "ident": "Gabugyeoljeong",
@@ -1341,16 +1365,8 @@
    "term": "<<마감>>"
   },
   {
-   "ident": "Maenyeon12wol31il",
-   "term": "<<매년12월31일>>"
-  },
-  {
-   "ident": "Maenyeon1wol1il",
-   "term": "<<매년1월1일>>"
-  },
-  {
-   "ident": "Maenyeon2hoe",
-   "term": "<<매년2회>>"
+   "ident": "MaenyeonQ",
+   "term": "<<매년□>>"
   },
   {
    "ident": "Myeon",
@@ -3677,8 +3693,8 @@
    "term": "<<이송받음>>"
   },
   {
-   "ident": "Isongil20ilinae",
-   "term": "<<이송일20일이내>>"
+   "ident": "IsongilQ",
+   "term": "<<이송일□>>"
   },
   {
    "ident": "Iyubugi",
@@ -3861,12 +3877,12 @@
    "term": "<<임기>>"
   },
   {
-   "ident": "Imgi2nyeon",
-   "term": "<<임기2년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
-   "ident": "Imgi4nyeon",
-   "term": "<<임기4년>>"
+   "ident": "ImgiQ12",
+   "term": "<<임기□/1.2>>"
   },
   {
    "ident": "Imgigaesi",
@@ -4217,8 +4233,8 @@
    "term": "<<재의요구/3>>"
   },
   {
-   "ident": "Jaeuiyogugihan20il",
-   "term": "<<재의요구기한20일>>"
+   "ident": "JaeuiyogugihanQ",
+   "term": "<<재의요구기한□>>"
   },
   {
    "ident": "Jaeuiyogubulihaeng",
@@ -4241,8 +4257,8 @@
    "term": "<<재임중>>"
   },
   {
-   "ident": "Jaejeokgwabanchulseok3bunui2chanseong",
-   "term": "<<재적과반출석3분의2찬성>>"
+   "ident": "JaejeokgwabanchulseokQChanseong",
+   "term": "<<재적과반출석□찬성>>"
   },
   {
    "ident": "Jaejeokwiwonyogu",
@@ -4461,8 +4477,8 @@
    "term": "<<정원>>"
   },
   {
-   "ident": "Jeongwon2bunui1",
-   "term": "<<정원2분의1>>"
+   "ident": "JeongwonQ",
+   "term": "<<정원□>>"
   },
   {
    "ident": "Jeongjoksumidal",
@@ -4497,52 +4513,12 @@
    "term": "<<정함/1>>"
   },
   {
-   "ident": "Je109jogyeomimjehan",
-   "term": "<<제109조겸임제한>>"
-  },
-  {
-   "ident": "Je109joje1hanggyeomimgeumji",
-   "term": "<<제109조제1항겸임금지>>"
-  },
-  {
-   "ident": "Je10jo2hangseolchisi",
-   "term": "<<제10조2항설치시>>"
-  },
-  {
-   "ident": "Je120joje2hangjunyong",
-   "term": "<<제120조제2항준용>>"
-  },
-  {
    "ident": "Je169jo1hang2hangjunyong",
    "term": "<<제169조1항2항준용>>"
   },
   {
    "ident": "Je192joje4hangjunyong",
    "term": "<<제192조제4항준용>>"
-  },
-  {
-   "ident": "Je1hangmyeongbulbok",
-   "term": "<<제1항명불복>>"
-  },
-  {
-   "ident": "Je2hangsusuryo",
-   "term": "<<제2항수수료>>"
-  },
-  {
-   "ident": "Je3hanggigwan",
-   "term": "<<제3항기관>>"
-  },
-  {
-   "ident": "Je43jo5hanggigwan",
-   "term": "<<제43조5항기관>>"
-  },
-  {
-   "ident": "Je43joje1hanggyeomjikgeumji",
-   "term": "<<제43조제1항겸직금지>>"
-  },
-  {
-   "ident": "Je43jojik",
-   "term": "<<제43조직>>"
   },
   {
    "ident": "Jegong",
@@ -4561,12 +4537,16 @@
    "term": "<<제명>>"
   },
   {
-   "ident": "Jesogihan7il",
-   "term": "<<제소기한7일>>"
+   "ident": "JesogihanQ",
+   "term": "<<제소기한□>>"
   },
   {
    "ident": "Jesojisi",
    "term": "<<제소지시>>"
+  },
+  {
+   "ident": "JeoegiganQ",
+   "term": "<<제외기간□>>"
   },
   {
    "ident": "Jeoesayu",
@@ -5565,8 +5545,8 @@
    "term": "<<집행정지신청/1>>"
   },
   {
-   "ident": "Jiphoeil3iljeon",
-   "term": "<<집회일3일전>>"
+   "ident": "JiphoeilQJeon",
+   "term": "<<집회일□전>>"
   },
   {
    "ident": "Jinggyedaesanguiwon",
@@ -5857,12 +5837,8 @@
    "term": "<<추가경정예산안편성/1>>"
   },
   {
-   "ident": "Chulnappyeswaehu80ilinae",
-   "term": "<<출납폐쇄후80일이내>>"
-  },
-  {
-   "ident": "Chulnappyeswaehu80ilinae1",
-   "term": "<<출납폐쇄후80일이내/1>>"
+   "ident": "ChulnappyeswaehuQ",
+   "term": "<<출납폐쇄후□>>"
   },
   {
    "ident": "Chulseok",

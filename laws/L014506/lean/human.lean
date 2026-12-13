@@ -9,7 +9,6 @@ open Lawlean Lawlean.Sym
 
 opaque «가치훼손우려» : World → Entity → Prop
 opaque «개발계획부지내» : World → Entity → Prop
-opaque «건설후50년미경과» : World → Entity → Prop
 opaque «결정» : World → Entity → Prop
 opaque «계획확정전» : World → Entity → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
@@ -24,7 +23,6 @@ opaque «국가시책» : World → Entity → Prop
 opaque «군수» : World → Entity → Prop
 opaque «권고/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «근현대문화유산보존활용협력» : World → Entity → Prop
-opaque «기간50년이상» : World → Entity → Prop
 opaque «기록/1» : World → Entity → Prop
 opaque «기본계획부합/1» : World → Entity → Prop
 opaque «긴급예방필요» : World → Entity → Entity → Prop
@@ -93,6 +91,12 @@ opaque «현상변경/2» : World → Entity → Entity → Prop
 opaque «현상변경하려는자» : World → Entity → Prop
 opaque «홍보/1» : World → Entity → Prop
 opaque «활용계획수립방향» : World → Entity → Prop
+
+opaque «□전까지» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□지정» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «건설후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «체계적보존활용» : World → Entity → Prop
 
@@ -564,8 +568,6 @@ opaque «활용계획의내용» : World → Entity → Entity → Prop
 
 opaque «지역주민의견청취» : World → Entity → Entity → Prop
 
-opaque «제33조지정» : World → Entity → Prop
-
 opaque «사행행위영업» : World → Entity → Prop
 
 opaque «식품접객업중대통령령» : World → Entity → Prop
@@ -713,8 +715,6 @@ opaque «등록말소사유» : World → Entity → Entity → Prop
 opaque «소재보관변경» : World → Entity → Entity → Prop
 
 opaque «멸실유실도난훼손» : World → Entity → Entity → Prop
-
-opaque «제1항행위» : World → Entity → Entity → Prop
 
 opaque «시정조치명령» : World → Entity → Entity → Prop
 
@@ -980,13 +980,13 @@ def «근현대부동산유산» : World → Entity → Prop :=
 def «근현대동산유산» : World → Entity → Prop :=
   fun w x => ((«근현대문화유산» w x) ∧ («동산» w x))
 
---| 근현대문화유산의 보존 및 활용에 관한 법률 · L014506.A2.I2.S2 · 정의 «시도등록문화유산»
-def «시도등록문화유산» : World → Entity → Prop :=
-  fun w x => ((«근현대문화유산» w x) ∧ (∃ auto1 : Entity, ((«시도지사» w auto1) ∧ («등록됨» w x auto1))))
-
 --| 근현대문화유산의 보존 및 활용에 관한 법률 · L014506.A2.I2.S1 · 정의 «국가등록문화유산»
 def «국가등록문화유산» : World → Entity → Prop :=
-  fun w x => ((«근현대문화유산» w x) ∧ (∃ auto2 : Entity, ((«국가유산청장» w auto2) ∧ («등록됨» w x auto2))))
+  fun w x => ((«근현대문화유산» w x) ∧ (∃ auto1 : Entity, ((«국가유산청장» w auto1) ∧ («등록됨» w x auto1))))
+
+--| 근현대문화유산의 보존 및 활용에 관한 법률 · L014506.A2.I2.S2 · 정의 «시도등록문화유산»
+def «시도등록문화유산» : World → Entity → Prop :=
+  fun w x => ((«근현대문화유산» w x) ∧ (∃ auto2 : Entity, ((«시도지사» w auto2) ∧ («등록됨» w x auto2))))
 
 --| 근현대문화유산의 보존 및 활용에 관한 법률 · L014506.A2.I2 · 정의 «등록문화유산»
 def «등록문화유산» : World → Entity → Prop :=
@@ -1100,7 +1100,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 행위: 등록 (x 는 국가등록문화유산 등록), 국가등록문화유산 (x 는 국가유산청장이 제6조제1항에 따라 등록한 근현대문화유산)
     act := fun w (x, i) => (∃ e : Entity, ((«등록» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto5 : Entity, ((«국가등록문화유산» w auto5) ∧ Sym.«내용» w e auto5))))
     --| 면제: 건설제작형성 (x 는 건설·제작·형성된 근현대문화유산), 긴급보존조치필요 (x 는 긴급한 보존조치가 필요함)
-    exempt := fun w (x, i) => (¬ ((«건설제작형성» w i) ∧ («기간50년이상» w i)) ∧ ¬ (OT.evaluative "긴급한 보존조치가 필요한 것" "L014506.A6.P1" w i)) }
+    exempt := fun w (x, i) => (¬ ((«건설제작형성» w i) ∧ («기간□» (.bound .ge (.period { years := 50 })) w i)) ∧ ¬ (OT.evaluative "긴급한 보존조치가 필요한 것" "L014506.A6.P1" w i)) }
 
 --| 근현대문화유산의 보존 및 활용에 관한 법률 · L014506.A7.P1 · 규범 N1 (declaration)
 --| 병렬 1/2; 고시 대상은 등록의 취지와 내용
@@ -1335,7 +1335,7 @@ def A17.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 국가등록문화유산 (x 는 국가유산청장이 제6조제1항에 따라 등록한 근현대문화유산), 현상변경행위 (c 는 사건 a 의 대상이 되는 현상변경 행위), 관할특별자치시장 (x 는 관할 특별자치시장 등 관할 행정청), 구청장 (x 는 자치구의 구청장)
     cond := fun w (x, i, a, e) => (∃ y z : Entity, ((«국가등록문화유산» w i) ∧ («현상변경행위» w a i) ∧ («관할특별자치시장» w y) ∧ («구청장» w z)))
     --| 행위: 신고 (사건 e 는 신고 행위), 30일전까지 (사건 a 가 사건 e 보다 30일 이상 앞섬)
-    act := fun w (x, i, a, e) => (∃ y : Entity, (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ (Sym.timely "30일 전까지" "L014506.A17.P1" w e a)))) }
+    act := fun w (x, i, a, e) => (∃ y : Entity, (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ («□전까지» (.period { days := 30 }) w e a)))) }
 
 --| 근현대문화유산의 보존 및 활용에 관한 법률 · L014506.A17.P2 · 규범 N2 (obligation)
 --| 시ㆍ도지사를 거쳐 보고; 특별자치시장·특별자치도지사는 시ㆍ도지사 경유 제외
@@ -1946,7 +1946,7 @@ def A35.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, z, p, e) => («특별자치시장·특별자치도지사·시장·군수·구청장» w x)
     --| 조건: 제33조지정 (x 는 제33조에 따라 지정된 근현대문화유산지구), 관할 (x (법원) 는 사건 y 를 관할한다), 지역주민의견청취 (e 는 지구 z 에 관하여 지역 주민의 의견을 듣는 사건)
-    cond := fun w (x, z, p, e) => ((«제33조지정» w z) ∧ («관할» w x z) ∧ («지역주민의견청취» w e z))
+    cond := fun w (x, z, p, e) => ((«□지정» (.ref "L014506.A33") w z) ∧ («관할» w x z) ∧ («지역주민의견청취» w e z))
     --| 행위: 활용계획 (근현대문화유산지구의 활용계획)
     act := fun w (x, z, p, e) => (∃ p : Entity, ((«활용계획» w p) ∧ Sym.«내용» w e p)) }
 
@@ -2227,7 +2227,7 @@ def A42.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가유산청장 (x 는 국가유산청장)
     subject := fun w (x, c, k) => («국가유산청장» w x)
     --| 조건: 제1항행위 (x 의 행위 c 가 제1항 제1호 또는 제2호에 해당하는 행위임), 부적합인정 (적합하지 아니하다고 인정되면)
-    cond := fun w (x, c, k) => ((«제1항행위» w k c) ∧ (Sym.evaluative2 "적합하지 아니하다고 인정되면" "L014506.A42.P2" w x c))
+    cond := fun w (x, c, k) => ((«□행위» (.ref "L014506.A42.P1") w k c) ∧ (Sym.evaluative2 "적합하지 아니하다고 인정되면" "L014506.A42.P2" w x c))
     --| 행위: 명령 (x 는 명령 (재판장·수명법관 등의 재판)), 시정조치명령 (c 에 대한 시정이나 필요한 조치)
     act := fun w (x, c, k) => (∃ e c2 : Entity, ((«명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c2 ∧ («시정조치명령» w c2 c))) }
 
@@ -2263,7 +2263,7 @@ def A44.N1 : NormB (Entity × Entity) :=
     --| 주체: 국가유산청장 (x 는 국가유산청장)
     subject := fun w (x, y) => («국가유산청장» w x)
     --| 조건: 근현대문화유산 (x 는 개항기 전후부터 현재까지 형성된 문화유산 중 가치가 인정되어 특별히 보존할 필요가 있는 것 (문화유산보존법 지정 문화유산 제외)), 등록문화유산 (x 는 근현대문화유산 중 국가등록 또는 시·도등록의 구분에 따라 등록된 것), 시도등록문화유산 (x 는 시·도지사가 제39조제1항에 따라 등록한 근현대문화유산), 등록문화유산가능성 (x 가 장래 등록문화유산이 될 가능성이 높다고 판단되는 경우)
-    cond := fun w (x, y) => ((«근현대문화유산» w y) ∧ ¬ («등록문화유산» w y) ∧ ¬ («시도등록문화유산» w y) ∧ («건설후50년미경과» w y) ∧ (OT.evaluative "장래 등록문화유산이 될 가능성이 높다고 판단되는" "L014506.A44.P1" w y))
+    cond := fun w (x, y) => ((«근현대문화유산» w y) ∧ ¬ («등록문화유산» w y) ∧ ¬ («시도등록문화유산» w y) ∧ («건설후□미경과» (.period { years := 50 }) w y) ∧ (OT.evaluative "장래 등록문화유산이 될 가능성이 높다고 판단되는" "L014506.A44.P1" w y))
     --| 행위: 선정 (e 는 개체 y 를 예비문화유산으로 선정하는 행위)
     act := fun w (x, y) => (∃ e : Entity, ((«선정» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -2684,7 +2684,8 @@ def A61.I1 : SanctionB :=
     --| 부과 요건: 방해 (사건 e 로 행위자 x 가 관리행위 a 를 방해함), 관리행위 (x 는 국가등록문화유산·시도등록문화유산 관리단체의 관리행위), 정당사유 (정당한 사유)
     trigger := fun w x => (∃ a : Entity, (∃ e : Entity, ((«방해/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ («관리행위» w a) ∧ ¬ (OT.evaluative "정당한 사유" "L014506.A61.I1" w x))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 근현대문화유산의 보존 및 활용에 관한 법률 · L014506.A61.I2 · 징역 (필수, 법원)
 def A61.I2 : SanctionB :=
@@ -2694,7 +2695,8 @@ def A61.I2 : SanctionB :=
     --| 부과 요건: 지시사항 (x 는 제20조제1항제4호에 따라 관리권자가 지시한 사항 y), 이행 (x 는 채무 y 의 이행 행위), 정당사유 (정당한 사유)
     trigger := fun w x => (∃ j : Entity, ((«지시사항» w j x) ∧ ¬ («이행» w x j) ∧ ¬ (OT.evaluative "정당한 사유" "L014506.A61.I1" w x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 근현대문화유산의 보존 및 활용에 관한 법률 · L014506.A61.I3 · 징역 (필수, 법원)
 def A61.I3 : SanctionB :=
@@ -2704,7 +2706,8 @@ def A61.I3 : SanctionB :=
     --| 부과 요건: 중대과실 (x 가 행위 y 에서 중대한 과실을 범함), 멸실훼손 (행위 e 로 문화유산 y 가 멸실 또는 훼손됨)
     trigger := fun w x => (∃ y e a : Entity, ((«중대과실» w x a) ∧ («멸실훼손» w e y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 근현대문화유산의 보존 및 활용에 관한 법률 · L014506.A61.I4 · 징역 (필수, 법원)
 def A61.I4 : SanctionB :=
@@ -2714,7 +2717,8 @@ def A61.I4 : SanctionB :=
     --| 부과 요건: 거짓보고 (x 가 거짓의 신고 또는 보고를 한 행위)
     trigger := fun w x => («거짓보고» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 근현대문화유산의 보존 및 활용에 관한 법률 · L014506.A61.I5 · 징역 (필수, 법원)
 def A61.I5 : SanctionB :=
@@ -2724,7 +2728,8 @@ def A61.I5 : SanctionB :=
     --| 부과 요건: 공개제한위반 (x 가 제29조제2항에 따른 공개 제한을 위반하여 문화유산 y 를 공개함)
     trigger := fun w x => (∃ y : Entity, («공개제한위반» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 근현대문화유산의 보존 및 활용에 관한 법률 · L014506.A10.P3 · 간주 «말소된 것»
 def A10.P3 : Deeming :=

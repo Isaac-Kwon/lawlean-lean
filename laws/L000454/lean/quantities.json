@@ -1,0 +1,120 @@
+{
+ "counts": {
+  "typed": 6,
+  "typed_denotes": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "15명이내",
+   "owner": "A6_3.N6",
+   "src": "L000454.A6_3.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 15,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4항업무수행",
+   "owner": "A9_4.N6",
+   "src": "L000454.A9_4.P5",
+   "status": "typed",
+   "stem": "□업무수행",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000454.A9_4.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "6개월이내",
+   "owner": "A9_6.N1",
+   "src": "L000454.A9_6.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "인도후2년이내",
+   "owner": "A11_2.N1",
+   "src": "L000454.A11_2.P1",
+   "status": "typed",
+   "stem": "인도후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A12_3.N3",
+   "src": "L000454.A12_3.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제10조제2항처분사유",
+   "owner": "A15.N1",
+   "src": "L000454.A15",
+   "status": "typed",
+   "stem": "□처분사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000454.A10.P2"
+    }
+   ]
+  }
+ ]
+}

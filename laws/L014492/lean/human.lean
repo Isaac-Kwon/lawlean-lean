@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014492
 open Lawlean Lawlean.Sym
 
-opaque «6월30일» : World → Entity → Prop
 opaque «검사권한행사» : World → Entity → Prop
 opaque «국외산림탄소축적증진사업사항» : World → Entity → Prop
 opaque «국제협력촉진» : World → Entity → Prop
@@ -116,8 +115,6 @@ def «절차및내용».delegated : Delegated Unit :=
 opaque «협의» : World → Entity → Entity → Prop
 
 opaque «확정» : World → Entity → Entity → Prop
-
-opaque «주기5년» : World → Entity → Entity → Prop
 
 opaque «요청» : World → Entity → Entity → Prop
 
@@ -497,7 +494,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 종합계획 (x 는 종합계획)
     cond := fun w (x, e, c) => («종합계획» w c)
     --| 행위: 수립 (사건 e 로 계획 c 를 수립한다), 주기5년 (e 와 e2 사이 간격이 5년 주기)
-    act := fun w (x, e, c) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («주기5년» w e e))) }
+    act := fun w (x, e, c) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ years := 5 }) w e e))) }
 
 --| 개발도상국 산림을 통한 온실가스 배출 감축 및 탄소 축적 증진 지원에 관한 법률 · L014492.A5.P2.I1 · 규범 N2 (obligation)
 --| 5년마다 수립·시행 (수립과 같은 규범의 시행 부분)
@@ -509,7 +506,7 @@ def A5.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 종합계획 (x 는 종합계획)
     cond := fun w (x, e, c) => («종합계획» w c)
     --| 행위: 시행 (사건 e 로 계획 c 를 시행한다), 주기5년 (e 와 e2 사이 간격이 5년 주기)
-    act := fun w (x, e, c) => (∃ e : Entity, ((«시행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («주기5년» w e e))) }
+    act := fun w (x, e, c) => (∃ e : Entity, ((«시행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Quantity.span .le ({ years := 5 }) w e e))) }
 
 --| 개발도상국 산림을 통한 온실가스 배출 감축 및 탄소 축적 증진 지원에 관한 법률 · L014492.A5.P2.I2 · 규범 N3 (obligation)
 --| 목록 1~7호 각각을 포함해야 하는 사항 k 로 옮김
@@ -647,7 +644,7 @@ def A7.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 상임위원회 (x 는 국회 소관 상임위원회이다)
     cond := fun w (x, y, e, c) => (∃ y : Entity, ((«상임위원회» w y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))
     --| 행위: 추진실적평가 (c 는 전년도 실행계획의 추진실적 점검ㆍ평가 결과이다), 실행계획수립 (사건 a 로 x 가 실행계획을 수립하였다)
-    act := fun w (x, y, e, c) => (∃ e c : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («추진실적평가» w c x) ∧ («실행계획수립» w c x) ∧ (∃ auto2 : Entity, ((«6월30일» w auto2) ∧ («기한내» w e auto2))))) }
+    act := fun w (x, y, e, c) => (∃ e c : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («추진실적평가» w c x) ∧ («실행계획수립» w c x) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.dayOfYear 6 30)) ∧ («기한내» w e auto2))))) }
 
 --| 개발도상국 산림을 통한 온실가스 배출 감축 및 탄소 축적 증진 지원에 관한 법률 · L014492.A7.P3 · 규범 N3 (obligation)
 --| 최대한 존중은 존중 술어의 정도 표현

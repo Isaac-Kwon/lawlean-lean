@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "통보이전3개월",
+   "owner": "A16.N3",
+   "src": "L011540.A16.P3",
+   "status": "typed",
+   "stem": "통보이전□",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

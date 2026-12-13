@@ -1,32 +1,24 @@
 {
  "entries": [
   {
-   "ident": "T10ilinae",
-   "term": "<<10일이내>>"
+   "ident": "QGakhosahangpoham",
+   "term": "<<□각호사항포함>>"
   },
   {
-   "ident": "T15il",
-   "term": "<<15일>>"
+   "ident": "QDanseojeokyong",
+   "term": "<<□단서적용>>"
   },
   {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
+   "ident": "QWiban",
+   "term": "<<□위반>>"
   },
   {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
+   "ident": "QJeon",
+   "term": "<<□전>>"
   },
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T7iljeon",
-   "term": "<<7일전>>"
-  },
-  {
-   "ident": "T9wol14il",
-   "term": "<<9월14일>>"
+   "ident": "QJunyong",
+   "term": "<<□준용>>"
   },
   {
    "ident": "Gamsa",
@@ -805,10 +797,6 @@
    "term": "<<국가>>"
   },
   {
-   "ident": "Gukgasaneopdanji30nyeonisang",
-   "term": "<<국가산업단지30년이상>>"
-  },
-  {
    "ident": "Gukgasaneopdanjigwanrigigwan",
    "term": "<<국가산업단지관리기관>>"
   },
@@ -933,12 +921,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan1nyeonisang",
-   "term": "<<기간1년이상>>"
-  },
-  {
-   "ident": "Gigan5nyeonisang",
-   "term": "<<기간5년이상>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigangyeonggwahucheobun",
@@ -2605,8 +2589,8 @@
    "term": "<<신청접수일>>"
   },
   {
-   "ident": "Sincheongjeopsuhu30ilinae",
-   "term": "<<신청접수후30일이내>>"
+   "ident": "SincheongjeopsuhuQ",
+   "term": "<<신청접수후□>>"
   },
   {
    "ident": "Silsi",
@@ -3557,36 +3541,12 @@
    "term": "<<정함/1>>"
   },
   {
-   "ident": "Je1hanggakhosahangpoham",
-   "term": "<<제1항각호사항포함>>"
-  },
-  {
-   "ident": "Je1hangdanseojeokyong",
-   "term": "<<제1항단서적용>>"
-  },
-  {
-   "ident": "Je39joje2hangjunyong",
-   "term": "<<제39조제2항준용>>"
-  },
-  {
    "ident": "Je3jayangdo",
    "term": "<<제3자양도>>"
   },
   {
    "ident": "Je3jajegong",
    "term": "<<제3자제공>>"
-  },
-  {
-   "ident": "Je40jowiban",
-   "term": "<<제40조위반>>"
-  },
-  {
-   "ident": "Je45joui14saeopsihaengja",
-   "term": "<<제45조의14사업시행자>>"
-  },
-  {
-   "ident": "Je8joje2hojunyong",
-   "term": "<<제8조제2호준용>>"
   },
   {
    "ident": "Jegongyocheongttareum",
@@ -4157,8 +4117,8 @@
    "term": "<<착공>>"
   },
   {
-   "ident": "Chakgonghu20nyeongyeonggwa",
-   "term": "<<착공후20년경과>>"
+   "ident": "ChakgonghuQGyeonggwa",
+   "term": "<<착공후□경과>>"
   },
   {
    "ident": "Chamseokyocheong",
@@ -4189,12 +4149,8 @@
    "term": "<<처리기준고시/1>>"
   },
   {
-   "ident": "Cheorigihan10il",
-   "term": "<<처리기한10일>>"
-  },
-  {
-   "ident": "Cheorigihan10il1",
-   "term": "<<처리기한10일/1>>"
+   "ident": "CheorigihanQ",
+   "term": "<<처리기한□>>"
   },
   {
    "ident": "Cheobun",
@@ -4291,10 +4247,6 @@
   {
    "ident": "Chokjinsaeopsuhaengganeungja",
    "term": "<<촉진사업수행가능자>>"
-  },
-  {
-   "ident": "Choegobiyul2baeinae",
-   "term": "<<최고비율2배이내>>"
   },
   {
    "ident": "Chulyeon",
@@ -4399,6 +4351,10 @@
   {
    "ident": "Tongji3",
    "term": "<<통지/3>>"
+  },
+  {
+   "ident": "TongjigiganQ",
+   "term": "<<통지기간□>>"
   },
   {
    "ident": "Tongjibulneungsayu",
@@ -4553,6 +4509,10 @@
    "term": "<<협의/3>>"
   },
   {
+   "ident": "HyeopuiQDeungsahang",
+   "term": "<<협의□등사항>>"
+  },
+  {
    "ident": "Hyeopuigyeolgwa",
    "term": "<<협의결과>>"
   },
@@ -4607,10 +4567,6 @@
   {
    "ident": "Hyeopuiyocheongjeopsu",
    "term": "<<협의요청접수>>"
-  },
-  {
-   "ident": "Hyeopuije13joui2deungsahang",
-   "term": "<<협의제13조의2등사항>>"
   },
   {
    "ident": "Hyeopuihoeseolripinga",
@@ -4687,6 +4643,10 @@
   {
    "ident": "Hoesingiganchogwa",
    "term": "<<회신기간초과>>"
+  },
+  {
+   "ident": "HoesingihanQ",
+   "term": "<<회신기한□>>"
   },
   {
    "ident": "Hyoryeokiteum",

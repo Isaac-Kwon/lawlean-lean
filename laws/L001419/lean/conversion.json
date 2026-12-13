@@ -1,18 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T14il",
-   "term": "<<14일>>"
-  },
-  {
-   "ident": "T15nyeonisang",
-   "term": "<<15년이상>>"
-  },
-  {
-   "ident": "T30ilinae",
-   "term": "<<30일이내>>"
-  },
-  {
    "ident": "T3geupisang",
    "term": "<<3급이상>>"
   },
@@ -21,12 +9,24 @@
    "term": "<<3급이상공무원임면>>"
   },
   {
-   "ident": "T40seisang",
-   "term": "<<40세이상>>"
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
   },
   {
-   "ident": "T6inisangchanseong",
-   "term": "<<6인이상찬성>>"
+   "ident": "QGigan",
+   "term": "<<□기간>>"
+  },
+  {
+   "ident": "QUigyeongu",
+   "term": "<<□의경우>>"
+  },
+  {
+   "ident": "QJaepangwanQ",
+   "term": "<<□재판관□>>"
+  },
+  {
+   "ident": "QHoebu",
+   "term": "<<□회부>>"
   },
   {
    "ident": "Gacheobungyeoljeong",
@@ -441,8 +441,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan6nyeon",
-   "term": "<<기간6년>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigansanipjeoe",
@@ -529,8 +529,8 @@
    "term": "<<기피>>"
   },
   {
-   "ident": "Nai65se",
-   "term": "<<나이65세>>"
+   "ident": "NaiQ",
+   "term": "<<나이□>>"
   },
   {
    "ident": "Napbu",
@@ -1517,8 +1517,8 @@
    "term": "<<재판관>>"
   },
   {
-   "ident": "Jaepangwan7inisang",
-   "term": "<<재판관7인이상>>"
+   "ident": "JaepangwanQ",
+   "term": "<<재판관□>>"
   },
   {
    "ident": "Jaepangwangwolwi7inbulga",
@@ -1687,50 +1687,6 @@
   {
    "ident": "Jeonghada",
    "term": "<<정하다>>"
-  },
-  {
-   "ident": "Je1hanggigan",
-   "term": "<<제1항기간>>"
-  },
-  {
-   "ident": "Je1hanguigyeongu",
-   "term": "<<제1항의경우>>"
-  },
-  {
-   "ident": "Je1hangjaepangwan3in",
-   "term": "<<제1항재판관3인>>"
-  },
-  {
-   "ident": "Je27joje1hangjunyong",
-   "term": "<<제27조제1항준용>>"
-  },
-  {
-   "ident": "Je2hanggyeongu",
-   "term": "<<제2항경우>>"
-  },
-  {
-   "ident": "Je3hanggyeongu",
-   "term": "<<제3항경우>>"
-  },
-  {
-   "ident": "Je45jogyujeong",
-   "term": "<<제45조규정>>"
-  },
-  {
-   "ident": "Je47jogyujeong",
-   "term": "<<제47조규정>>"
-  },
-  {
-   "ident": "Je5hanggyeongu",
-   "term": "<<제5항경우>>"
-  },
-  {
-   "ident": "Je68joje2hangsimpan",
-   "term": "<<제68조제2항심판>>"
-  },
-  {
-   "ident": "Je72joje4hanghoebu",
-   "term": "<<제72조제4항회부>>"
   },
   {
    "ident": "Jecheong",
@@ -1969,10 +1925,6 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok1nyeon",
-   "term": "<<징역1년>>"
-  },
-  {
    "ident": "Chagwanbosu",
    "term": "<<차관보수>>"
   },
@@ -2075,10 +2027,6 @@
   {
    "ident": "Cheongguinpyosi",
    "term": "<<청구인표시>>"
-  },
-  {
-   "ident": "Cheongguhu30ilgakhaeopeum",
-   "term": "<<청구후30일각하없음>>"
   },
   {
    "ident": "Choejonggyeoljeongtongji",

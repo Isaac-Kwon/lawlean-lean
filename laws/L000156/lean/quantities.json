@@ -1,0 +1,84 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 3000000
+      }
+     }
+    ]
+   ],
+   "id": "A31",
+   "model_won": [
+    3000000
+   ],
+   "rule_won": [
+    3000000
+   ],
+   "src": "L000156.A31",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제5조대상설치",
+   "owner": "A9.N1",
+   "src": "L000156.A9.P1",
+   "status": "typed",
+   "stem": "□대상설치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000156.A5"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제6조1항설치",
+   "owner": "A9.N1",
+   "src": "L000156.A9.P1",
+   "status": "typed",
+   "stem": "□설치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000156.A6.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항각호사항",
+   "owner": "A12.N2",
+   "src": "L000156.A12.P2",
+   "status": "typed",
+   "stem": "□각호사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000156.A12.P1"
+    }
+   ]
+  }
+ ]
+}

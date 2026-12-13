@@ -51,6 +51,8 @@ opaque «협력요청/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요청» : World → Entity → Prop
 
+opaque «□단위» : Quantity.Value → World → Entity → Prop
+
 opaque «연구개발촉진» : World → Entity → Entity → Prop
 
 opaque «진흥사업지원» : World → Entity → Entity → Prop
@@ -78,8 +80,6 @@ opaque «공고» : World → Entity → Entity → Prop
 opaque «변경» : World → Entity → Entity → Prop
 
 opaque «계획포함사항» : World → Entity → Entity → Prop
-
-opaque «5년단위» : World → Entity → Prop
 
 opaque «진흥사업» : World → Entity → Prop
 
@@ -359,8 +359,6 @@ opaque «위반» : World → Entity → Prop
 
 opaque «명칭사용» : World → Entity → Entity → Prop
 
-opaque «제11조제7항규정» : World → Entity → Prop
-
 opaque «과태료부과» : World → Entity → Entity → Prop
 
 opaque «과태료액» : World → Entity → Entity → Nat
@@ -402,7 +400,7 @@ def A3.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, p, e, y) => («산업통상부장관» w x)
     --| 조건: 종합계획 (x 는 산업디자인진흥종합계획이다), 5년단위 (계획 기간이 5년 단위이다)
-    cond := fun w (x, p, e, y) => ((«종합계획» w p) ∧ («5년단위» w p))
+    cond := fun w (x, p, e, y) => ((«종합계획» w p) ∧ («□단위» (.period { years := 5 }) w p))
     --| 행위: 수립 (사건 e 에서 행위자 x 가 개체 y 를 세운다), 공고 (사건 e 에서 행위자 x 가 개체 y 를 공개한다)
     act := fun w (x, p, e, y) => (∃ y e2 : Entity, ((«수립» w e x) ∧ Sym.«대상» w e p ∧ («공고» w e2 x) ∧ Sym.«대상» w e2 p)) }
 

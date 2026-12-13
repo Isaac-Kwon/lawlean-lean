@@ -28,6 +28,9 @@ opaque Haengjeonganjeonbujanggwan : World → Entity → Prop
 opaque Haengjeongcheong : World → Entity → Prop
 opaque Hwansu1 : World → Entity → Prop
 
+opaque SincheonggyeonggwaQ : Quantity.Value → World → Entity → Entity → Prop
+opaque JegigihanQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Mokjeok : World → Entity → Prop
 
 opaque Samang : World → Entity → Prop
@@ -345,7 +348,7 @@ def A7.N1 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, s, e, a) => (Wiwonhoe w x)
     cond := fun w (x, s, e, a) => ((Jigeupsincheong1 w s) ∧ (Bosanggeumdeung w s) ∧ (Sincheongjeopsu w a s) ∧ Sym.Actor w a x)
-    act := fun w (x, s, e, a) => (∃ e : Entity, ((Jigeupgyeoljeong w e s) ∧ Sym.Actor w e x ∧ Sym.Object w e s ∧ (Sym.timely "5개월 이내에" "L011406.A7" w a e)))
+    act := fun w (x, s, e, a) => (∃ e : Entity, ((Jigeupgyeoljeong w e s) ∧ Sym.Actor w e x ∧ Sym.Object w e s ∧ (Quantity.span .le ({ months := 5 }) w a e)))
     exempt := fun w (x, s, e, a) => (∃ r : Entity, ((OT.evaluative "상당한 이유" "L011406.A7" w r) ∧ (OT.evaluative "이 기간 이내에 결정할 수 없는" "L011406.A7" w r) ∧ Sym.Actor w r x)) }
 
 def A8.N1 : NormB (Entity × Entity × Entity × Entity) :=
@@ -404,14 +407,14 @@ def A13.N1 : NormB (Entity × Entity) :=
     subject := fun w (x, s) => (Bosanggeumdeungjigeupsosong w x)
     cond := fun w (x, s) => ¬ (∃ r : Entity, ((Wiwonhoegyeoljeong w r) ∧ (Wiwonhoegyeoljeonggeochim w x r)))
     act := fun w (x, s) => (Jegi w x)
-    exempt := fun w (x, s) => (∃ g : Entity, ((Jigeupsincheong w s g) ∧ (Sym.evaluative2 "지급신청이 있는 날부터 5개월이 경과된 때" "L011406.A13.P1" w s g))) }
+    exempt := fun w (x, s) => (∃ g : Entity, ((Jigeupsincheong w s g) ∧ (SincheonggyeonggwaQ (.period { months := 5 }) w s g))) }
 
 def A13.N2 : NormB (Entity × Entity) :=
   { src := "L011406.A13.P2"
     kind := .obligation
     subject := fun w (x, d) => (∃ s : Entity, ((Sojegi w s) ∧ (Jegijuche w s x)))
     cond := fun w (x, d) => (∃ d : Entity, ((Gyeoljeongseojeongbon w d) ∧ (Songdalbateum w x d)))
-    act := fun w (x, d) => (Sym.timely "송달받은 날부터 60일 이내에" "L011406.A13.P2" w x d) }
+    act := fun w (x, d) => (JegigihanQ (.period { days := 60 }) w x d) }
 
 def A14.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011406.A14.P1"

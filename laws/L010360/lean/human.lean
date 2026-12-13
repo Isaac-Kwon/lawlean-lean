@@ -404,7 +404,7 @@ def A9.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, y) => True
     --| 행위: 독서행사개최 (x 가 사건 e 에서 독서 관련 행사를 개최함), 독서행사 (x 는 독서 관련 행사), 매년1회이상 (행사 개최 빈도의 하한), 독서관련기관단체 (x 는 독서 관련 기관 또는 단체), 독서행사지원 (x 가 사건 e 에서 독서 관련 기관 또는 단체 y 가 독서 관련 행사를 개최하도록 지원함)
-    act := fun w (x, e, y) => ((∃ e : Entity, ((«독서행사개최» w e x) ∧ («독서행사» w e) ∧ (OT.evaluative "매년 1회 이상" "L010360.A9.P2" w e))) ∨ (∃ y : Entity, ((«독서관련기관단체» w y) ∧ («독서행사지원» w e x y)))) }
+    act := fun w (x, e, y) => ((∃ e : Entity, ((«독서행사개최» w e x) ∧ («독서행사» w e) ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) ∨ (∃ y : Entity, ((«독서관련기관단체» w y) ∧ («독서행사지원» w e x y)))) }
 
 --| 독서문화진흥법 · L010360.A10.P1 · 규범 N1 (obligation)
 --| 노력의무: 향상을 목적으로 하는 노력

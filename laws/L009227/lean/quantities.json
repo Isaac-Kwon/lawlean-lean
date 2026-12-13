@@ -1,0 +1,142 @@
+{
+ "counts": {
+  "ordinal": 3,
+  "ref_unresolved": 1,
+  "typed": 5,
+  "typed_generic": 5,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제3자",
+   "owner": "A12.N5",
+   "src": "L009227.A12.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A12.N6",
+   "src": "L009227.A12.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제12조제1항요건",
+   "owner": "A14.N1",
+   "src": "L009227.A14.P1",
+   "status": "typed",
+   "stem": "□요건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009227.A12.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1차협의회",
+   "owner": "A14.N3",
+   "src": "L009227.A14.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "매2년1회",
+   "owner": "A16.N4",
+   "src": "L009227.A16.P3",
+   "status": "typed",
+   "stem": "매□",
+   "values": [
+    {
+     "n": 1,
+     "per": {
+      "t": "period",
+      "years": 2
+     },
+     "t": "freq"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제12조제1항제3호요건",
+   "owner": "A23.N1",
+   "src": "L009227.A23.P1",
+   "status": "typed",
+   "stem": "□요건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009227.A12.P1.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제27조의사항",
+   "owner": "A29.N1",
+   "src": "L009227.A29.P1",
+   "status": "typed",
+   "stem": "□의사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009227.A27"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "상법제417조적용",
+   "owner": "A34.N2",
+   "ref": {
+    "art": 417,
+    "law_unresolved": true
+   },
+   "src": "L009227.A34.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "은행법제38조제1호적용",
+   "owner": "A35.N2",
+   "src": "L009227.A35.P2",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001549.A38.I1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제16_21조위반",
+   "owner": "A36.N1",
+   "reason": "digits not understood: '16_21'",
+   "src": "L009227.A36.P1",
+   "status": "unparsed"
+  }
+ ]
+}

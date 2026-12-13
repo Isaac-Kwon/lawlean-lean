@@ -48,8 +48,6 @@ opaque «갱신» : World → Entity → Entity → Prop
 
 opaque «갱신일» : World → Entity → Entity → Prop
 
-opaque «2년» : World → Entity → Prop
-
 opaque «의무» : World → Entity → Prop
 
 opaque «장소» : World → Entity → Prop
@@ -168,7 +166,7 @@ def A3.N2 : NormB (Entity) :=
     --| 조건: 계약 (x 는 계약)
     cond := fun w c => («계약» w c)
     --| 행위: 존속 (계약 c 의 존속기간이 기간 p 이다), 초과 (기간 p 가 기준 기간 q 를 초과한다), 2년 (x 는 2년이라는 기간)
-    act := fun w c => ¬ (∃ p : Entity, ((«존속» w c p) ∧ (∃ auto2 : Entity, ((«2년» w auto2) ∧ («초과» w p auto2))))) }
+    act := fun w c => ¬ (∃ p : Entity, ((«존속» w c p) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 2 })) ∧ («초과» w p auto2))))) }
 
 --| 신원보증법 · L001247.A3.P2 · 규범 N3 (declaration)
 --| 장기간 정한 경우 2년으로 단축
@@ -180,7 +178,7 @@ def A3.N3 : NormB (Entity) :=
     --| 조건: 장기간정함 (계약 c 가 2년보다 장기간으로 정해졌다)
     cond := fun w c => («장기간정함» w c)
     --| 행위: 단축 (사건 e 로 계약 c 의 기간을 2년으로 줄임), 존속 (계약 c 의 존속기간이 기간 p 이다), 2년 (x 는 2년이라는 기간)
-    act := fun w c => (∃ e : Entity, ((«단축» w e c) ∧ (∃ auto3 : Entity, ((«2년» w auto3) ∧ («존속» w c auto3))))) }
+    act := fun w c => (∃ e : Entity, ((«단축» w e c) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 2 })) ∧ («존속» w c auto3))))) }
 
 --| 신원보증법 · L001247.A3.P3 · 규범 N4 (permission)
 --| 단서: 갱신 기간은 갱신일부터 2년 초과 불가 — exempt 로 표현
@@ -194,7 +192,7 @@ def A3.N4 : NormB (Entity) :=
     --| 행위: 갱신 (사건 e 로 계약 c 를 갱신함)
     act := fun w c => (∃ e : Entity, («갱신» w e c))
     --| 면제: 갱신일 (날짜 d 는 계약 c 를 갱신한 날이다), 존속 (계약 c 의 존속기간이 기간 p 이다), 초과 (기간 p 가 기준 기간 q 를 초과한다), 2년 (x 는 2년이라는 기간)
-    exempt := fun w c => (∃ d : Entity, ((«갱신일» w d c) ∧ (∃ p : Entity, ((«존속» w c p) ∧ (∃ auto4 : Entity, ((«2년» w auto4) ∧ («초과» w p auto4))))))) }
+    exempt := fun w c => (∃ d : Entity, ((«갱신일» w d c) ∧ (∃ p : Entity, ((«존속» w c p) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 2 })) ∧ («초과» w p auto4))))))) }
 
 --| 신원보증법 · L001247.A4.P1 · 규범 N1 (obligation)
 --| 통지 대상 사건 k 는 우려·책임가중 사실

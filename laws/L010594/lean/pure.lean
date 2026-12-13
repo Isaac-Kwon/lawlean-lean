@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010594
 open Lawlean Lawlean.Sym
 
-opaque T2nyeon : World → Entity → Prop
 opaque Gaeseonpilyo : World → Entity → Prop
 opaque Geonchukgonggongseongsilhyeon1 : World → Entity → Prop
 opaque GeonchukmulGongganhwangyeong : World → Entity → Prop
@@ -1144,7 +1143,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, r, c) => (Guktogyotongbujanggwan w x)
     cond := fun w (x, r, c) => (Geonchukjeongchaekbogo w r)
-    act := fun w (x, r, c) => (∃ e : Entity, ((Jechul1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e r ∧ Sym.Recipient w e c ∧ (Gukhoesogwansangimwiwonhoe w c) ∧ (∃ auto19 : Entity, ((T2nyeon w auto19) ∧ (Jechulgihan w e auto19))))) }
+    act := fun w (x, r, c) => (∃ e : Entity, ((Jechul1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e r ∧ Sym.Recipient w e c ∧ (Gukhoesogwansangimwiwonhoe w c) ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.period { years := 2 })) ∧ (Jechulgihan w e auto19))))) }
 
 def A15.N3 : NormB (Entity × Entity) :=
   { src := "L010594.A15.P2.I2"

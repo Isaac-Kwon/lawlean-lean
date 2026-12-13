@@ -108,10 +108,6 @@ opaque «전문회사» : World → Entity → Prop
 opaque «전문회사등록» : World → Entity → Prop
 opaque «전용실시권부여/1» : World → Entity → Prop
 opaque «정보» : World → Entity → Prop
-opaque «제15조» : World → Entity → Prop
-opaque «제15조의11» : World → Entity → Prop
-opaque «제15조의2» : World → Entity → Prop
-opaque «제24조제1항제4호» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
 opaque «주식/1» : World → Entity → Prop
@@ -151,6 +147,11 @@ opaque «확인업무» : World → Entity → Prop
 opaque «확인요청/1» : World → Entity → Prop
 opaque «확인취소/1» : World → Entity → Prop
 opaque «확인취소대상» : World → Entity → Prop
+
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+
+opaque «자본시장법168조적용» : World → Entity → Prop
 
 opaque «촉진» : World → Entity → Entity → Prop
 
@@ -200,8 +201,6 @@ opaque «기업부설연구소» : World → Entity → Prop
 
 opaque «기업부설창작연구소» : World → Entity → Prop
 
-opaque «창업후3년경과» : World → Entity → Prop
-
 opaque «기술혁신성사업성장성우수평가» : World → Entity → Entity → Prop
 
 opaque «창업중» : World → Entity → Prop
@@ -235,8 +234,6 @@ opaque «시행» : World → Entity → Entity → Prop
 opaque «포함» : World → Entity → Entity → Prop
 
 opaque «벤처기업육성목적» : World → Entity → Prop
-
-opaque «기간3년» : World → Entity → Prop
 
 opaque «벤처기업육성» : World → Entity → Prop
 
@@ -360,11 +357,7 @@ opaque «개인» : World → Entity → Prop
 
 opaque «주소거소» : World → Entity → Entity → Prop
 
-opaque «기간6개월이상» : World → Entity → Entity → Prop
-
 opaque «제한가능» : World → Entity → Entity → Prop
-
-opaque «자본시장법168조적용» : World → Entity → Prop
 
 opaque «정관정함» : World → Entity → Entity → Prop
 def «정관정함».delegated : Delegated Unit :=
@@ -397,8 +390,6 @@ opaque «주무관청승인» : World → Entity → Prop
 opaque «전용실시권부여» : World → Entity → Entity → Entity → Prop
 
 opaque «거짓부정등록» : World → Entity → Entity → Prop
-
-opaque «제11조의6행위» : World → Entity → Entity → Prop
 
 opaque «등록요건결격» : World → Entity → Entity → Prop
 
@@ -627,8 +618,6 @@ opaque «창업발굴육성» : World → Entity → Prop
 opaque «실태조사» : World → Entity → Prop
 
 opaque «실태조사실시» : World → Entity → Entity → Prop
-
-opaque «제3조의3제2항준용» : World → Entity → Prop
 
 opaque «이사» : World → Entity → Entity → Prop
 
@@ -1356,7 +1345,7 @@ def A3_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, c, a) => («중소벤처기업부장관» w x)
     --| 조건: 벤처기업육성목적 (a 는 벤처기업 육성을 위한 목적 행위), 기간3년 (a 는 3년마다 돌아오는 기간), 육성계획 (x 는 벤처기업 육성계획)
-    cond := fun w (x, c, a) => ((«벤처기업육성목적» w a) ∧ («기간3년» w a) ∧ («육성계획» w c) ∧ Sym.«행위자» w a x)
+    cond := fun w (x, c, a) => ((«벤처기업육성목적» w a) ∧ («기간□» (.period { years := 3 }) w a) ∧ («육성계획» w c) ∧ Sym.«행위자» w a x)
     --| 행위: 수립 (사건 e 로 육성계획 c 를 수립한다), 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장), 협의 (사건 e 에서 행위자가 r 과 협의한다)
     act := fun w (x, c, a) => (∃ e r : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e c ∧ («관계중앙행정기관장» w r) ∧ («협의» w e r))) }
 
@@ -1716,11 +1705,11 @@ def A11_7.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, c, y) => («중소벤처기업부장관» w x)
     --| 조건: 거짓부정등록 (c 가 거짓이나 그 밖의 부정한 방법으로 이루어진 등록이다 (y 는 전문회사)), 제11조의6행위 (x 가 전문회사 y 의 행위로 제11조의6제1항 각 호의 어느 하나에 해당하는 행위를 한다), 등록요건결격 (x 가 y 에 대해 제11조의2제3항 각 호 중 하나에 해당하게 됨)
-    cond := fun w (x, c, y) => ((«전문회사» w y) ∧ («등록» w c y) ∧ ((«거짓부정등록» w c y) ∨ (∃ a : Entity, («제11조의6행위» w a y)) ∨ («등록요건결격» w x y)))
+    cond := fun w (x, c, y) => ((«전문회사» w y) ∧ («등록» w c y) ∧ ((«거짓부정등록» w c y) ∨ (∃ a : Entity, («□행위» (.ref "L001471.A11_6") w a y)) ∨ («등록요건결격» w x y)))
     --| 행위: 등록취소 (x 는 제11조의7 에 따른 전문회사의 등록취소 처분)
     act := fun w (x, c, y) => (∃ e : Entity, ((«등록취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 면제: 거짓부정등록 (c 가 거짓이나 그 밖의 부정한 방법으로 이루어진 등록이다 (y 는 전문회사)), 제11조의6행위 (x 가 전문회사 y 의 행위로 제11조의6제1항 각 호의 어느 하나에 해당하는 행위를 한다), 등록요건결격 (x 가 y 에 대해 제11조의2제3항 각 호 중 하나에 해당하게 됨), 사유해소 (x 의 결격사유 e 가 발생한 날부터 3개월 이내에 해소됨)
-    exempt := fun w (x, c, y) => (¬ («거짓부정등록» w c y) ∧ ¬ (∃ a : Entity, («제11조의6행위» w a y)) ∧ («등록요건결격» w x y) ∧ («사유해소» w x y)) }
+    exempt := fun w (x, c, y) => (¬ («거짓부정등록» w c y) ∧ ¬ (∃ a : Entity, («□행위» (.ref "L001471.A11_6") w a y)) ∧ («등록요건결격» w x y) ∧ («사유해소» w x y)) }
 
 --| 벤처기업육성에 관한 특별법 · L001471.A15_4.P1 · 규범 N1 (permission)
 --| 정관으로 정하는 바에 따라; 교환 대상은 주요주주주식 또는 벤처기업주식
@@ -1948,7 +1937,7 @@ def A15_12.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용 (규정 r 을 사안 e 에 준용함)
-    act := fun w x => ((∃ auto6 : Entity, ((«제15조» w auto6) ∧ («준용» w x auto6))) ∧ (∃ auto7 : Entity, ((«제15조의2» w auto7) ∧ («준용» w x auto7))) ∧ (∃ auto8 : Entity, ((«제15조의11» w auto8) ∧ («준용» w x auto8))) ∧ (∃ auto9 : Entity, ((«제24조제1항제4호» w auto9) ∧ («준용» w x auto9)))) }
+    act := fun w x => ((∃ auto6 : Entity, ((Quantity.denotes w auto6 (.ref "L001471.A15")) ∧ («준용» w x auto6))) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ref "L001471.A15_2")) ∧ («준용» w x auto7))) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.ref "L001471.A15_11")) ∧ («준용» w x auto8))) ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.ref "L001471.A24.P1.I4")) ∧ («준용» w x auto9)))) }
 
 --| 벤처기업육성에 관한 특별법 · L001471.A15_13.P1 · 규범 N1 (permission)
 --| 지정 조건의 '효율적으로 지원하기 위하여'는 불확정 개념으로 vocab 에 넣지 않고 cond 에 암묵 술어로 둠
@@ -3384,7 +3373,8 @@ def A32 : SanctionB :=
     --| 부과 요건: 허위발행 (x 는 허위 또는 부정한 방법으로 복수의결권주식을 발행한 자), 복수의결권주식 (x 는 복수의결권주식)
     trigger := fun w x => (∃ y : Entity, ((«허위발행» w x) ∧ («발행» w x y) ∧ («복수의결권주식» w y)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 벤처기업육성에 관한 특별법 · L001471 · 간주 «공인된 감정인이 감정한 것»
 def A6.P2 : Deeming :=

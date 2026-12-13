@@ -1,32 +1,28 @@
 {
  "entries": [
   {
-   "ident": "T14ilinae",
-   "term": "<<14일이내>>"
-  },
-  {
-   "ident": "T1gaewol",
-   "term": "<<1개월>>"
-  },
-  {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
-  },
-  {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T3nyeongigan",
-   "term": "<<3년기간>>"
-  },
-  {
-   "ident": "T3il",
-   "term": "<<3일>>"
-  },
-  {
    "ident": "Bhyeongganyeomhwanja",
    "term": "<<B형간염환자>>"
+  },
+  {
+   "ident": "QGeomsareuljikjeophaenghaneunyeongeopja",
+   "term": "<<□검사를직접행하는영업자>>"
+  },
+  {
+   "ident": "QGigan",
+   "term": "<<□기간>>"
+  },
+  {
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QJeondanwiban",
+   "term": "<<□전단위반>>"
   },
   {
    "ident": "Gaip",
@@ -1099,10 +1095,6 @@
   {
    "ident": "Beolgeum",
    "term": "<<벌금>>"
-  },
-  {
-   "ident": "Beolgeum3cheonmanwoniha",
-   "term": "<<벌금3천만원이하>>"
   },
   {
    "ident": "Beolgeumbyeonggwa",
@@ -2341,8 +2333,8 @@
    "term": "<<연장/1>>"
   },
   {
-   "ident": "Yeonjangbeomwi3nyeon",
-   "term": "<<연장범위3년>>"
+   "ident": "YeonjangbeomwiQ",
+   "term": "<<연장범위□>>"
   },
   {
    "ident": "Yeonjangsincheong",
@@ -2457,8 +2449,8 @@
    "term": "<<영업정지>>"
   },
   {
-   "ident": "Yeongeopjeongji2gaewolisang",
-   "term": "<<영업정지2개월이상>>"
+   "ident": "YeongeopjeongjiQ",
+   "term": "<<영업정지□>>"
   },
   {
    "ident": "Yeongeopjeongjigyesok",
@@ -3129,8 +3121,8 @@
    "term": "<<인지>>"
   },
   {
-   "ident": "Il1gaewolinae",
-   "term": "<<일1개월이내>>"
+   "ident": "IlQ",
+   "term": "<<일□>>"
   },
   {
    "ident": "Ilsijeokgeumji",
@@ -3497,42 +3489,6 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je1hanggeomsareuljikjeophaenghaneunyeongeopja",
-   "term": "<<제1항검사를직접행하는영업자>>"
-  },
-  {
-   "ident": "Je1hottoneunje5ho",
-   "term": "<<제1호또는제5호>>"
-  },
-  {
-   "ident": "Je37joje5hangwiban",
-   "term": "<<제37조제5항위반>>"
-  },
-  {
-   "ident": "Je45jobogowiban",
-   "term": "<<제45조보고위반>>"
-  },
-  {
-   "ident": "Je45joje1hangjeondanwiban",
-   "term": "<<제45조제1항전단위반>>"
-  },
-  {
-   "ident": "Je54josayu",
-   "term": "<<제54조사유>>"
-  },
-  {
-   "ident": "Je7joje4hangwiban",
-   "term": "<<제7조제4항위반>>"
-  },
-  {
-   "ident": "Je9joui3wiban",
-   "term": "<<제9조의3위반>>"
-  },
-  {
-   "ident": "Je9joje4hangwiban",
-   "term": "<<제9조제4항위반>>"
-  },
-  {
    "ident": "Jegongnoryeok",
    "term": "<<제공노력>>"
   },
@@ -3593,8 +3549,8 @@
    "term": "<<제조운반판매>>"
   },
   {
-   "ident": "Jejojeongjigigansanghan6gaewol",
-   "term": "<<제조정지기간상한6개월>>"
+   "ident": "JejojeongjigigansanghanQ",
+   "term": "<<제조정지기간상한□>>"
   },
   {
    "ident": "Jechul",
@@ -4005,12 +3961,8 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok3nyeoniha",
-   "term": "<<징역3년이하>>"
-  },
-  {
-   "ident": "Jingyeok5nyeonihabeolgeum5cheonmanwoniha",
-   "term": "<<징역5년이하벌금5천만원이하>>"
+   "ident": "JingyeokQBeolgeumQ",
+   "term": "<<징역□벌금□>>"
   },
   {
    "ident": "Jingyeokhyeong",
@@ -4247,10 +4199,6 @@
   {
    "ident": "Chwisouimusayu",
    "term": "<<취소의무사유>>"
-  },
-  {
-   "ident": "Chwisoilrobuteo1nyeongyeonggwa",
-   "term": "<<취소일로부터1년경과>>"
   },
   {
    "ident": "Tainwihaejilbyeong",

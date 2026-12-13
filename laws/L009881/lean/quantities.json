@@ -1,0 +1,136 @@
+{
+ "counts": {
+  "typed": 7,
+  "typed_generic": 6,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사망후30년",
+   "owner": "A5_2.N6",
+   "src": "L009881.A5_2.P5",
+   "status": "typed",
+   "stem": "사망후□",
+   "values": [
+    {
+     "t": "period",
+     "years": 30
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "보관기간6개월",
+   "owner": "A15.N10",
+   "src": "L009881.A15.P7",
+   "status": "typed",
+   "stem": "보관기간□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "보관기간6개월",
+   "owner": "A15.N11",
+   "src": "L009881.A15.P8",
+   "status": "typed",
+   "stem": "보관기간□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "3개월이내",
+   "owner": "A17.N1",
+   "src": "L009881.A17.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "접수일부터14일이내",
+   "owner": "A19.N3",
+   "src": "L009881.A19.P2",
+   "status": "typed",
+   "stem": "접수일부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "2회불출석",
+   "owner": "A19.N5",
+   "src": "L009881.A19.P3",
+   "status": "typed",
+   "stem": "□불출석",
+   "values": [
+    {
+     "n": 2,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사유소멸3일이내소명",
+   "owner": "A19.N7",
+   "src": "L009881.A19.P4",
+   "status": "typed",
+   "stem": "사유소멸□소명",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 3,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

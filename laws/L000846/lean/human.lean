@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000846
 open Lawlean Lawlean.Sym
 
-opaque «4년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «감사선임해임/2» : World → Entity → Entity → Prop
 opaque «건의자문/1» : World → Entity → Prop
@@ -40,6 +39,9 @@ opaque «총회의결» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «협력조정/1» : World → Entity → Prop
 opaque «활동» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «위원□» : Quantity.Value → World → Entity → Prop
 
 opaque «구현대상» : World → Entity → Prop
 
@@ -195,8 +197,6 @@ opaque «전문가» : World → Entity → Prop
 
 opaque «공무원추천» : World → Entity → Prop
 
-opaque «제3호해당» : World → Entity → Prop
-
 opaque «사무총괄» : World → Entity → Entity → Prop
 
 opaque «위원회대표» : World → Entity → Entity → Prop
@@ -246,8 +246,6 @@ opaque «임시총회» : World → Entity → Prop
 opaque «소집» : World → Entity → Entity → Prop
 
 opaque «요구» : World → Entity → Entity → Prop
-
-opaque «위원10인이상» : World → Entity → Prop
 
 opaque «운영규칙» : World → Entity → Prop
 def «운영규칙».delegated : Delegated Unit :=
@@ -704,7 +702,7 @@ def A10.N4 : NormB (Entity × Entity) :=
     --| 행위: 위촉 (사건 e 에서 교육부장관이 위원 y 를 다시 위촉함)
     act := fun w (x, w') => («위촉» w x x)
     --| 면제: 제3호해당 (x 는 제3항 제3호에 해당하는 사람(국회의장 지명 국회의원)), 심의추천절차 (위촉 대상에 대해 집행위원회 심의 및 위원회 추천이 거쳐졌음)
-    exempt := fun w (x, w') => ((«제3호해당» w x) ∧ ¬ («심의추천절차» w x)) }
+    exempt := fun w (x, w') => ((«□해당» (.ref "L000846.A10.P3.I3") w x) ∧ ¬ («심의추천절차» w x)) }
 
 --| 유네스코 활동에 관한 법률 · L000846.A10.P4 · 규범 N5 (declaration)
 --| 제3항 위원 위촉 관련 필요 사항을 정함
@@ -874,7 +872,7 @@ def A15.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 총회 (x 는 위원회에 두는 총회)
     subject := fun w (g, e, y) => («총회» w g)
     --| 조건: 임시총회 (x 는 임시총회), 필요인정 (필요하다고 인정되는 경우), 위원10인이상 (x 는 위원 10인 이상의 집단), 요구 (위원 집단이 임시총회 소집을 요구함)
-    cond := fun w (g, e, y) => ((«임시총회» w g) ∧ ((Sym.evaluative2 "필요하다고 인정되는 경우" "L000846.A6.P2" w y g) ∨ (∃ z : Entity, ((«위원10인이상» w z) ∧ («요구» w z g)))))
+    cond := fun w (g, e, y) => ((«임시총회» w g) ∧ ((Sym.evaluative2 "필요하다고 인정되는 경우" "L000846.A6.P2" w y g) ∨ (∃ z : Entity, ((«위원□» (.bound .ge (.count 10 "인")) w z) ∧ («요구» w z g)))))
     --| 행위: 소집 (사건 e 로 위원장이 총회를 소집함), 위원장 (x 는 위원장이다)
     act := fun w (g, e, y) => (∃ e : Entity, ((«소집/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e g ∧ («위원장» w y))) }
 
@@ -1191,7 +1189,7 @@ def A22.N5 : NormB (Entity) :=
     --| 주체: 사무총장 (x 는 사무총장)
     subject := fun w x => («사무총장» w x)
     --| 조건: 임기 (x 의 임기는 사건 e 가 정한 4년이다), 중임가능 (x 는 1차에 한하여 중임할 수 있는 위원 임기)
-    cond := fun w x => ((∃ auto7 : Entity, ((«4년» w auto7) ∧ («임기» w x auto7))) ∧ («중임가능» w x))
+    cond := fun w x => ((∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 4 })) ∧ («임기» w x auto7))) ∧ («중임가능» w x))
     --| 행위: 중임 (사건 e 는 사무총장 x 가 1차에 한하여 중임하는 행위)
     act := fun w x => (∃ e : Entity, ((«중임» w e x) ∧ Sym.«행위자» w e x))
     --| 면제: 중임가능 (x 는 1차에 한하여 중임할 수 있는 위원 임기)

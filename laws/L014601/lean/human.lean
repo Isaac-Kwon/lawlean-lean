@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014601
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «갖춤» : World → Entity → Entity → Prop
 opaque «개인정보» : World → Entity → Prop
 opaque «검체제공자정보» : World → Entity → Prop
@@ -66,9 +65,6 @@ opaque «심사위원회승인» : World → Entity → Prop
 opaque «안전관리종합계획에따름» : World → Entity → Entity → Prop
 opaque «안전성및유효성» : World → Entity → Prop
 opaque «알림» : World → Entity → Prop
-opaque «약사법제34조» : World → Entity → Prop
-opaque «약사법제34조등» : World → Entity → Prop
-opaque «약사법제34조의2부터제34조의5» : World → Entity → Prop
 opaque «업무» : World → Entity → Prop
 opaque «열람요청/1» : World → Entity → Prop
 opaque «영향평가/1» : World → Entity → Prop
@@ -103,8 +99,6 @@ opaque «정기조사/1» : World → Entity → Prop
 opaque «정책반영/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
 opaque «정한수수료납부» : World → Entity → Entity → Prop
-opaque «제10조» : World → Entity → Prop
-opaque «제9조» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제조또는수입판매예정» : World → Entity → Entity → Prop
 opaque «제조수입주체» : World → Entity → Entity → Prop
@@ -136,6 +130,10 @@ opaque «허가받음/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «확인조사결과해당/1» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
+
+opaque «□등» : Quantity.Value → World → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□부터□» : Quantity.Value → Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -281,8 +279,6 @@ opaque «수립» : World → Entity → Entity → Prop
 
 opaque «시행» : World → Entity → Entity → Prop
 
-opaque «3년마다» : World → Entity → Prop
-
 opaque «자문요청» : World → Entity → Entity → Prop
 
 opaque «자문위원회» : World → Entity → Prop
@@ -410,14 +406,6 @@ opaque «수입허가» : World → Entity → Prop
 opaque «수입인증» : World → Entity → Prop
 
 opaque «수입신고» : World → Entity → Prop
-
-opaque «의료기기법제15조수입업허가» : World → Entity → Prop
-
-opaque «의료기기법제15조수입허가인증신고» : World → Entity → Prop
-
-opaque «제8조제2항제5항부터제11항준용» : World → Entity → Prop
-
-opaque «제11조준용» : World → Entity → Prop
 
 opaque «디지털의료기기수입업자» : World → Entity → Prop
 
@@ -1103,6 +1091,10 @@ opaque «업무관련» : World → Entity → Entity → Prop
 
 opaque «벌금형과» : World → Entity → Entity → Prop
 
+--| 디지털의료제품법 · L014601.A2.I3 · 정의 «디지털융합의약품»
+def «디지털융합의약품» : World → Entity → Prop :=
+  fun w x => ((«의약품» w x) ∧ (∃ d : Entity, ((«디지털의료제품조합» w x d) ∧ ¬ («주기능디지털의료기기» w x))))
+
 --| 디지털의료제품법 · L014601.A2.I2 · 정의 «디지털의료기기»
 def «디지털의료기기» : World → Entity → Prop :=
   fun w x => (((«디지털기술적용의료기기» w x) ∧ («질병진단치료예후관찰목적» w x)) ∨ ((«디지털기술적용의료기기» w x) ∧ («치료반응결과예측목적» w x)) ∨ ((«디지털기술적용의료기기» w x) ∧ («치료효과부작용모니터링목적» w x)) ∨ («재활보조지정제품» w x))
@@ -1110,10 +1102,6 @@ def «디지털의료기기» : World → Entity → Prop :=
 --| 디지털의료제품법 · L014601.A2.I4 · 정의 «디지털의료건강지원기기»
 def «디지털의료건강지원기기» : World → Entity → Prop :=
   fun w x => (¬ («디지털의료기기» w x) ∧ («건강지원목적디지털기구» w x) ∧ («식품의약품안전처장지정» w x))
-
---| 디지털의료제품법 · L014601.A2.I3 · 정의 «디지털융합의약품»
-def «디지털융합의약품» : World → Entity → Prop :=
-  fun w x => ((«의약품» w x) ∧ (∃ d : Entity, ((«디지털의료제품조합» w x d) ∧ ¬ («주기능디지털의료기기» w x))))
 
 --| 디지털의료제품법 · L014601.A2.I1 · 정의 «디지털의료제품»
 def «디지털의료제품» : World → Entity → Prop :=
@@ -1359,7 +1347,7 @@ def A6.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k, e) => True
     --| 행위: 안전관리종합계획 (x 는 디지털의료제품 안전관리에 관한 종합계획), 수립 (사건 e 로 개체 k 를 수립), 3년마다 (주기: 3년마다)
-    act := fun w (x, k, e) => (∃ k : Entity, ((«안전관리종합계획» w k) ∧ (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («3년마다» w k))))) }
+    act := fun w (x, k, e) => (∃ k : Entity, ((«안전관리종합계획» w k) ∧ (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («□마다» (.period { years := 3 }) w k))))) }
 
 --| 디지털의료제품법 · L014601.A6.P2.I1 · 규범 N2 (obligation)
 def A6.N2 : NormB (Entity × Entity × Entity) :=
@@ -2017,7 +2005,7 @@ def A24.N5 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (i, e) => («적합판정받은날» w e i)
     --| 행위: 유효기간 (개체 y 적합판정의 유효기간 (3년))
-    act := fun w (i, e) => (∃ auto9 : Entity, ((«3년» w auto9) ∧ («유효기간» w i auto9))) }
+    act := fun w (i, e) => (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 3 })) ∧ («유효기간» w i auto9))) }
 
 --| 디지털의료제품법 · L014601.A25.P1 · 규범 N1 (obligation)
 --| 단서는 확인ㆍ조사 시기에 관한 예외로 의무를 면제하는 구조로 옮김
@@ -2335,7 +2323,7 @@ def A31.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 약사법임상규정적용 (규정 r 이 임상시험 x 에 「약사법」 제34조 등으로 적용됨)
-    act := fun w x => ((∃ auto19 : Entity, ((«약사법제34조» w auto19) ∧ («약사법임상규정적용» w x auto19))) ∧ (∃ auto20 : Entity, ((«약사법제34조의2부터제34조의5» w auto20) ∧ («약사법임상규정적용» w x auto20)))) }
+    act := fun w x => ((∃ auto19 : Entity, ((Quantity.denotes w auto19 (.ref "L001783.A34")) ∧ («약사법임상규정적용» w x auto19))) ∧ (∃ auto20 : Entity, ((«□부터□» (.ref "L001783.A34_2") (.ref "L001783.A34_5") w auto20) ∧ («약사법임상규정적용» w x auto20)))) }
 
 --| 디지털의료제품법 · L014601.A31.P2 · 규범 N2 (permission)
 --| 제1항 적용 배제 취지(다른 규정 재배치) 주의
@@ -2358,7 +2346,7 @@ def A31.N3 : NormB (Entity × Entity) :=
     --| 조건: 분리실시 (임상시험 x 를 의약품 부분과 디지털의료기기·성능시험 부분으로 구분하여 별도 실시), 의약품부분시험 (x 는 디지털융합의약품 구성 의약품에 대한 임상시험)
     cond := fun w (x, y) => ((«분리실시» w x y) ∧ («의약품부분시험» w y))
     --| 행위: 약사법임상규정적용 (규정 r 이 임상시험 x 에 「약사법」 제34조 등으로 적용됨)
-    act := fun w (x, y) => (∃ auto21 : Entity, ((«약사법제34조등» w auto21) ∧ («약사법임상규정적용» w y auto21))) }
+    act := fun w (x, y) => (∃ auto21 : Entity, ((«□등» (.ref "L001783.A34") w auto21) ∧ («약사법임상규정적용» w y auto21))) }
 
 --| 디지털의료제품법 · L014601.A31.P2 · 규범 N4 (declaration)
 def A31.N4 : NormB (Entity × Entity) :=
@@ -2369,7 +2357,7 @@ def A31.N4 : NormB (Entity × Entity) :=
     --| 조건: 분리실시 (임상시험 x 를 의약품 부분과 디지털의료기기·성능시험 부분으로 구분하여 별도 실시), 기기성능시험 (x 는 디지털의료기기 임상시험 또는 임상적 성능시험)
     cond := fun w (x, y) => ((«분리실시» w x y) ∧ («기기성능시험» w y))
     --| 행위: -
-    act := fun w (x, y) => ((∃ auto22 : Entity, ((«제9조» w auto22) ∧ («적용» w y auto22))) ∧ (∃ auto23 : Entity, ((«제10조» w auto23) ∧ («적용» w y auto23)))) }
+    act := fun w (x, y) => ((∃ auto22 : Entity, ((Quantity.denotes w auto22 (.ref "L014601.A9")) ∧ («적용» w y auto22))) ∧ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.ref "L014601.A10")) ∧ («적용» w y auto23)))) }
 
 --| 디지털의료제품법 · L014601.A32 · 규범 N1 (declaration)
 --| 제14조·제15조·제24조·제25조 규정의 준용적 적용 선언
@@ -3271,7 +3259,8 @@ def A56.P1.I2 : SanctionB :=
     --| 부과 요건: 부정수단허가 (x 가 거짓이나 그 밖의 부정한 방법으로 i 에 대한 허가 또는 인증을 받거나 신고를 함)
     trigger := fun w x => (∃ i : Entity, («부정수단허가» w x i))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 디지털의료제품법 · L014601.A56.P1.I4 · 형벌 (필수, 법원)
 def A56.P1.I4 : SanctionB :=
@@ -3281,7 +3270,8 @@ def A56.P1.I4 : SanctionB :=
     --| 부과 요건: 부정수단변경허가 (x 가 거짓이나 그 밖의 부정한 방법으로 i 에 대해 허가·변경허가를 받거나 신고·변경신고를 함)
     trigger := fun w x => (∃ i : Entity, («부정수단변경허가» w x i))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 디지털의료제품법 · L014601.A56.P1.I6 · 형벌 (필수, 법원)
 def A56.P1.I6 : SanctionB :=
@@ -3291,7 +3281,8 @@ def A56.P1.I6 : SanctionB :=
     --| 부과 요건: 부정수단변경허가 (x 가 거짓이나 그 밖의 부정한 방법으로 i 에 대해 허가·변경허가를 받거나 신고·변경신고를 함)
     trigger := fun w x => (∃ i : Entity, («부정수단변경허가» w x i))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 디지털의료제품법 · L014601.A12.P1 · 간주 «의료기기법 제15조제1항 수입업허가»
 def A12.P1 : Deeming :=

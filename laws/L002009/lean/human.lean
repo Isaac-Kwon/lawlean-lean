@@ -350,10 +350,6 @@ opaque «공판기일지정» : World → Entity → Entity → Prop
 
 opaque «소송진행사항» : World → Entity → Entity → Prop
 
-opaque «제10조준용» : World → Prop
-
-opaque «제13조준용» : World → Prop
-
 opaque «판결영향» : World → Entity → Entity → Prop
 
 opaque «대통령» : World → Entity → Prop

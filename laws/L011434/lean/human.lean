@@ -21,6 +21,8 @@ opaque «총장» : World → Entity → Prop
 opaque «하부조직설치/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 
+opaque «정년□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적규정» : World → Entity → Prop
 
 opaque «국립외교원» : World → Entity → Prop
@@ -66,8 +68,6 @@ opaque «외무공무원» : World → Entity → Prop
 opaque «임명» : World → Entity → Entity → Prop
 
 opaque «특정직공무원» : World → Entity → Prop
-
-opaque «정년65세» : World → Entity → Prop
 
 opaque «당연퇴직» : World → Entity → Entity → Prop
 
@@ -342,7 +342,7 @@ def A5.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 정년65세 (x 의 정년은 65세)
-    act := fun w x => («정년65세» w x) }
+    act := fun w x => («정년□» (.age 65) w x) }
 
 --| 국립외교원법 · L011434.A5.P5 · 규범 N6 (declaration)
 --| 1~6월 도달→6월 30일, 7~12월 도달→12월 31일

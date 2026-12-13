@@ -257,8 +257,6 @@ opaque «보수» : World → Entity → Entity → Prop
 
 opaque «억류종료일» : World → Entity → Entity → Prop
 
-opaque «60세초과» : World → Entity → Prop
-
 opaque «보수지급필요사항» : World → Entity → Prop
 def «보수지급필요사항».delegated : Delegated Unit :=
   { src := "L010176.A9.P2", instrument := "대통령령", what := "제1항에 따른 보수 지급에 필요한 사항" }
@@ -794,7 +792,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 지급 (사건 e 에서 금액 m 을 상대방에게 지급), 보수 (c 는 개체 x 에게 지급되는 보수(수당을 포함)), 억류기간 (x 는 등록포로가 억류된 기간)
     act := fun w (x, y, e) => (∃ e c : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («보수» w c y) ∧ («억류기간» w c)))
     --| 면제: 억류종료일 (d 는 사람 x 의 억류기간 종료일), 60세초과 (x 는 억류기간 종료일에 60세를 초과한 자)
-    exempt := fun w (x, y, e) => (∃ c d : Entity, ((«억류종료일» w y d) ∧ («60세초과» w y) ∧ («지급기간» w c d))) }
+    exempt := fun w (x, y, e) => (∃ c d : Entity, ((«억류종료일» w y d) ∧ (Quantity.ageIs .gt 60 w y) ∧ («지급기간» w c d))) }
 
 --| 국군포로의 송환 및 대우 등에 관한 법률 · L010176.A12.P1 · 규범 N1 (power)
 --| 등급을 정하여 지급할 수 있다 — 허용(may). 등급 산정과 지급 모두 가능 행위로 봄

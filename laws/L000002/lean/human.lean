@@ -17,6 +17,8 @@ opaque «이» : World → Entity → Prop
 opaque «취득/1» : World → Entity → Prop
 opaque «한꺼번에» : World → Entity → Prop
 
+opaque «□적용배제» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «특례규정» : World → Entity → Entity → Prop
@@ -77,8 +79,6 @@ opaque «유지보존» : World → Entity → Entity → Prop
 opaque «수선계획» : World → Entity → Prop
 
 opaque «수립» : World → Entity → Entity → Prop
-
-opaque «국유재산법제8조제1항적용배제» : World → Entity → Prop
 
 opaque «국외일반재산» : World → Entity → Prop
 
@@ -176,7 +176,7 @@ def A5_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 운용 (e 는 개체 x(재외공관용 부동산)를 운용하는 사건), 유지보존 (e 는 개체 x(재외공관용 부동산)를 유지ㆍ보존하는 사건)
     act := fun w (x, e, b) => (∃ e : Entity, (((«운용» w e b) ∨ («유지보존» w e b)) ∧ Sym.«행위자» w e x))
     --| 면제: 국유재산법제8조제1항적용배제 (x 는 「국유재산법」 제8조제1항(L001598.A8.P1)의 적용이 배제되는 특례 대상 행위)
-    exempt := fun w (x, e, b) => (∃ y : Entity, («국유재산법제8조제1항적용배제» w y)) }
+    exempt := fun w (x, e, b) => (∃ y : Entity, («□적용배제» (.ref "L001598.A8.P1") w y)) }
 
 --| 재외공관용 재산의 취득ㆍ관리 등에 관한 특례법 · L000002.A5_2.P2 · 규범 N2 (permission)
 --| 고려 요소는 판단 재량의 불확정 개념(open texture)으로 둠

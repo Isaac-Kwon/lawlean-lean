@@ -1,0 +1,47 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 1,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "90일내",
+   "owner": "A33.N4",
+   "src": "L012567.A33.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "만료2개월전",
+   "owner": "A33.N16",
+   "src": "L012567.A33.P10",
+   "status": "typed",
+   "stem": "만료□전",
+   "values": [
+    {
+     "months": 2,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

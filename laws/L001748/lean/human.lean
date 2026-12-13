@@ -154,10 +154,6 @@ opaque «전부» : World → Entity → Prop
 opaque «전자연계/1» : World → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제11조제15항단서» : World → Entity → Prop
-opaque «제19조제1항» : World → Entity → Prop
-opaque «제1항제1호부터제4호까지» : World → Entity → Prop
-opaque «제28조준용신고» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공/2» : World → Entity → Entity → Prop
 opaque «제공또는누설/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -219,6 +215,14 @@ opaque «화물차주» : World → Entity → Prop
 opaque «화물터미널건설확충용» : World → Entity → Prop
 opaque «화주» : World → Entity → Prop
 opaque «화주와운송계약체결» : World → Entity → Entity → Prop
+
+opaque «□단서» : Quantity.Value → World → Entity → Prop
+opaque «□범위기간» : Quantity.Value → World → Entity → Prop
+opaque «□부터□까지» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□사항포함» : Quantity.Value → World → Entity → Prop
+opaque «□준용신고» : Quantity.Value → World → Entity → Prop
+opaque «교육□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «신고_□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -864,8 +868,6 @@ opaque «등록기준충족» : World → Entity → Entity → Prop
 
 opaque «등록기준사항» : World → Entity → Prop
 
-opaque «5년범위기간» : World → Entity → Prop
-
 opaque «등록사항변경예정» : World → Entity → Entity → Prop
 
 opaque «등록받음» : World → Entity → Entity → Prop
@@ -1181,8 +1183,6 @@ opaque «인허가간주» : World → Entity → Entity → Prop
 opaque «고시간주» : World → Entity → Entity → Prop
 
 opaque «건설계획협의» : World → Entity → Entity → Prop
-
-opaque «제1항사항포함» : World → Entity → Prop
 
 opaque «행정기본법준용» : World → Entity → Prop
 
@@ -1618,8 +1618,6 @@ opaque «허가없이유상제공» : World → Entity → Entity → Prop
 
 opaque «사용금지» : World → Entity → Entity → Prop
 
-opaque «제20조준용» : World → Entity → Prop
-
 opaque «차량충당대상» : World → Entity → Prop
 
 opaque «차령연한이내» : World → Entity → Prop
@@ -1647,8 +1645,6 @@ opaque «지급금품» : World → Entity → Prop
 opaque «압류» : World → Entity → Entity → Prop
 
 opaque «교육받음» : World → Entity → Entity → Prop
-
-opaque «교육매년1회이상» : World → Entity → Entity → Prop
 
 opaque «운전업무종사» : World → Entity → Prop
 
@@ -2812,7 +2808,7 @@ def A21.N1 : NormB (Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y) => («국토교통부장관» w x)
     --| 조건: 운송사업자 (x 는 허가받은 화물자동차 운송사업자), 해당 (x 가 호 i 에 해당한다), 심한불편우려 (심한 불편을 주거나 그 밖에 공익을 해칠 우려가 있으면)
-    cond := fun w (x, y) => ((«운송사업자» w y) ∧ (∃ auto16 : Entity, ((«제19조제1항» w auto16) ∧ («해당» w y auto16))) ∧ («사업정지처분필요» w y) ∧ (OT.evaluative "심한 불편을 주거나 그 밖에 공익을 해칠 우려가 있으면" "L001748.A21" w y))
+    cond := fun w (x, y) => ((«운송사업자» w y) ∧ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.ref "L001748.A19.P1")) ∧ («해당» w y auto16))) ∧ («사업정지처분필요» w y) ∧ (OT.evaluative "심한 불편을 주거나 그 밖에 공익을 해칠 우려가 있으면" "L001748.A21" w y))
     --| 행위: 과징금부과 (x 가 사건 e 로 사업정지처분을 갈음하여 과징금을 부과한다), 사업정지처분갈음 (x 는 사업정지처분을 갈음하는 조치)
     act := fun w (x, y) => (∃ e : Entity, ((«과징금부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («사업정지처분갈음» w e))) }
 
@@ -2983,7 +2979,7 @@ def A26.N3 : NormB (Entity) :=
     --| 주체: 운송주선사업자 (x 는 화물자동차 운송주선사업 허가를 받은 자)
     subject := fun w x => («운송주선사업자» w x)
     --| 조건: 운송주선약관 (제28조에 따라 준용 신고하는 약관 c)
-    cond := fun w x => (∃ c : Entity, ((«운송주선약관» w c x) ∧ («제28조준용신고» w c)))
+    cond := fun w x => (∃ c : Entity, ((«운송주선약관» w c x) ∧ («□준용신고» (.ref "L001748.A28") w c)))
     --| 행위: 운송주선약관 (제28조에 따라 준용 신고하는 약관 c), 수수료부과기준 (x 가 준용 신고하는 운송주선약관에 포함된 중개ㆍ대리서비스 수수료 부과 기준 등 사항), 수수료부과사항
     act := fun w x => (∃ c : Entity, ((«운송주선약관» w c x) ∧ («수수료부과기준» w c) ∧ («수수료부과사항» w c))) }
 
@@ -3241,7 +3237,7 @@ def A34_5.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 운송플랫폼사업자 (x 는 운송플랫폼사업자다)
     subject := fun w (x, y, e) => («운송플랫폼사업자» w x)
     --| 조건: 등록받음 (x 가 y 에 관하여 등록을 받음), 5년범위기간 (x 는 등록한 날부터 5년의 범위에서 대통령령으로 정하는 기간)
-    cond := fun w (x, y, e) => ((«등록받음» w x y) ∧ («5년범위기간» w e))
+    cond := fun w (x, y, e) => ((«등록받음» w x y) ∧ («□범위기간» (.period { years := 5 }) w e))
     --| 행위: 신고 (사건 e: 행위자 x 가 신고사항 c 를 시ㆍ도지사에게 신고), 등록기준사항 (x 는 제3항 등록기준에 관한 사항)
     act := fun w (x, y, e) => (∃ e : Entity, ((«신고» w e x y) ∧ («등록기준사항» w y))) }
 
@@ -3882,7 +3878,7 @@ def A46_4.N3 : NormB (Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관), 시도지사 (x 는 시·도지사)
     subject := fun w (x, d) => ((«국토교통부장관» w x) ∨ («시도지사» w x))
     --| 조건: 건설계획승인 (승인권자 x 가 건설계획 y 를 승인하거나 변경승인함), 제1항사항포함 (건설계획 x 에 제1항 각 호 사항이 포함됨)
-    cond := fun w (x, d) => ((«건설계획승인» w x d) ∧ («제1항사항포함» w d))
+    cond := fun w (x, d) => ((«건설계획승인» w x d) ∧ («□사항포함» (.ref "L001748.A46_4.P1") w d))
     --| 행위: 건설계획협의 (x 가 건설계획 y 에 관하여 관계 행정기관 장과 미리 협의함)
     act := fun w (x, d) => (∃ e : Entity, ((«건설계획협의» w e d) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d)) }
 
@@ -4443,7 +4439,7 @@ def A51_6.N7 : NormB (Entity × Entity) :=
     --| 주체: 공제사업 (공제조합의 공제사업)
     subject := fun w (x, c) => («공제사업» w c)
     --| 조건: 공제사업 (공제조합의 공제사업)
-    cond := fun w (x, c) => ((«공제사업» w c) ∧ («제1항제1호부터제4호까지» w c))
+    cond := fun w (x, c) => ((«공제사업» w c) ∧ («□부터□까지» (.ref "L001748.A51_6.P1.I1") (.ref "L001748.A51_6.P1.I4") w c))
     --| 행위: 보험업법적용 (x 는 보험업법 적용 대상 (제193조 제외))
     act := fun w (x, c) => ¬ («보험업법적용» w c)
     --| 면제: -
@@ -4643,7 +4639,7 @@ def A55.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시·도지사)
     subject := fun w (x, e1, a) => («시도지사» w x)
     --| 조건: 신고 (사건 e: 행위자 x 가 신고사항 c 를 시ㆍ도지사에게 신고), 신고_10일이내 (신고 사건 a 로부터 통지 사건 e 까지 10일 이내)
-    cond := fun w (x, e1, a) => ((«신고/1» w e1) ∧ (Sym.timely "10일 이내" "L001748.A55.P2" w e1 a))
+    cond := fun w (x, e1, a) => ((«신고/1» w e1) ∧ («신고_□» (.bound .le (.period { days := 10 })) w e1 a))
     --| 행위: 통지 (사건 e: 신고수리 여부를 신고인에게 알림), 신고인 (x 는 신고인)
     act := fun w (x, e1, a) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto43 : Entity, ((«신고인» w auto43) ∧ Sym.«상대방» w e auto43)) ∧ Sym.«내용» w e c ∧ («신고수리여부» w c))) }
 
@@ -4699,7 +4695,7 @@ def A58.N1 : NormB (Entity × Entity) :=
     --| 행위: 압류 (x 가 대상 i 를 압류함)
     act := fun w (x, i) => («압류» w x i)
     --| 면제: 저당권 (x 는 저당권), 운송사업자 (x 는 허가받은 화물자동차 운송사업자)
-    exempt := fun w (x, i) => (∃ c : Entity, ((«저당권» w c) ∧ («설정» w c i) ∧ (∃ auto44 : Entity, ((«운송사업자» w auto44) ∧ («설정자» w c auto44))) ∧ («제11조제15항단서» w c))) }
+    exempt := fun w (x, i) => (∃ c : Entity, ((«저당권» w c) ∧ («설정» w c i) ∧ (∃ auto44 : Entity, ((«운송사업자» w auto44) ∧ («설정자» w c auto44))) ∧ («□단서» (.ref "L001748.A11.P15") w c))) }
 
 --| 화물자동차 운수사업법 · L001748.A59.P1 · 규범 N1 (obligation)
 --| 교육 실시 주체 시·도지사, 세부 방법 국토교통부령 위임
@@ -4711,7 +4707,7 @@ def A59.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k, e) => True
     --| 행위: 교육받음 (x 가 교육 y 를 받는 사건), 교육매년1회이상 (교육 y 를 x 가 매년 1회 이상 받음), 교육사항관련 (교육 c 가 각 호의 사항에 관한 것임)
-    act := fun w (x, k, e) => (∃ e : Entity, ((«교육받음» w x k) ∧ («교육매년1회이상» w x k) ∧ («교육사항관련» w k k))) }
+    act := fun w (x, k, e) => (∃ e : Entity, ((«교육받음» w x k) ∧ («교육□» (.bound .ge (.freq 1 { years := 1 })) w x k) ∧ («교육사항관련» w k k))) }
 
 --| 화물자동차 운수사업법 · L001748.A59.P2 · 규범 N2 (permission)
 --| 조례로 정하는 바에 따름

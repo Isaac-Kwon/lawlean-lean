@@ -16,6 +16,8 @@ opaque «제출/1» : World → Entity → Prop
 opaque «조세감면/1» : World → Entity → Prop
 opaque «지원육성» : World → Entity → Entity → Prop
 
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «법인» : World → Entity → Prop
 
 opaque «사단법인» : World → Entity → Prop
@@ -200,7 +202,7 @@ def A5.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 총연맹 (x 는 한국자유총연맹(총연맹))
     subject := fun w (x, d, a, e) => («총연맹» w x)
     --| 조건: 사업실적서 (x 는 세입ㆍ세출결산서 및 사업실적서), 회계연도종료후2개월이내 (사건 a 에서 e 까지 회계연도 종료 후 2개월 이내)
-    cond := fun w (x, d, a, e) => ((«사업실적서» w d) ∧ (Sym.timely "회계연도 종료 후 2개월 이내에" "L000777.A5.P2" w a e))
+    cond := fun w (x, d, a, e) => ((«사업실적서» w d) ∧ («회계연도종료후□» (.bound .le (.period { months := 2 })) w a e))
     --| 행위: 작성 (사건 e 에서 행위자가 문서 d 를 작성함), 제출 (사건 e 에서 행위자가 문서 d 를 상대방에게 제출함), 행정안전부장관 (x 는 행정안전부장관)
     act := fun w (x, d, a, e) => (∃ e2 e3 : Entity, ((«작성/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 d ∧ («제출/1» w e3) ∧ Sym.«행위자» w e3 x ∧ (∃ auto4 : Entity, ((«행정안전부장관» w auto4) ∧ Sym.«상대방» w e3 auto4)) ∧ Sym.«내용» w e3 d)) }
 

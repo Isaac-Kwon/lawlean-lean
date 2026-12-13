@@ -1,8 +1,12 @@
 {
  "entries": [
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
+   "ident": "QDanseoyogu",
+   "term": "<<□단서요구>>"
+  },
+  {
+   "ident": "QUseon",
+   "term": "<<□우선>>"
   },
   {
    "ident": "Gakha",
@@ -393,16 +397,12 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan15ilinae",
-   "term": "<<기한15일이내>>"
-  },
-  {
-   "ident": "Gihan60ilinae",
-   "term": "<<기한60일이내>>"
-  },
-  {
    "ident": "Gihangyeonggwajigeup",
    "term": "<<기한경과지급>>"
+  },
+  {
+   "ident": "KkeutnannalbuteoQ",
+   "term": "<<끝난날부터□>>"
   },
   {
    "ident": "Nakchalgeumaek",
@@ -545,8 +545,8 @@
    "term": "<<목적물등>>"
   },
   {
-   "ident": "Mokjeokmuldeungsuryeongilhu60ilchogwajigeup",
-   "term": "<<목적물등수령일후60일초과지급>>"
+   "ident": "MokjeokmuldeungsuryeongilhuQJigeup",
+   "term": "<<목적물등수령일후□지급>>"
   },
   {
    "ident": "Muhyo",
@@ -1549,14 +1549,6 @@
    "term": "<<정함/1>>"
   },
   {
-   "ident": "Je1hangdanseoyogu",
-   "term": "<<제1항단서요구>>"
-  },
-  {
-   "ident": "Je3jo5hanguseon",
-   "term": "<<제3조5항우선>>"
-  },
-  {
    "ident": "Je90jomitje91jo",
    "term": "<<제90조및제91조>>"
   },
@@ -1879,6 +1871,10 @@
   {
    "ident": "Tongji1",
    "term": "<<통지/1>>"
+  },
+  {
+   "ident": "TongjihuQ",
+   "term": "<<통지후□>>"
   },
   {
    "ident": "Panmaejegong",

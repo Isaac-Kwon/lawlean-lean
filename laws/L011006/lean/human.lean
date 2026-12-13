@@ -49,6 +49,9 @@ opaque «필요인정» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
 
+opaque «□및□에따름» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «진흥» : World → Entity → Prop
@@ -144,8 +147,6 @@ opaque «작성관리» : World → Entity → Entity → Prop
 opaque «국가데이터처장» : World → Entity → Prop
 
 opaque «협의» : World → Entity → Entity → Prop
-
-opaque «제1항통계» : World → Entity → Prop
 
 opaque «통계법준용작성» : World → Entity → Entity → Prop
 
@@ -572,12 +573,6 @@ opaque «공무원의제» : World → Entity → Prop
 
 opaque «효력존속» : World → Entity → Entity → Prop
 
-opaque «제42조제2호» : World → Entity → Prop
-
-opaque «제43조» : World → Entity → Prop
-
-opaque «기한2012년12월31일» : World → Entity → Prop
-
 opaque «행위» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
@@ -599,8 +594,6 @@ opaque «유사명칭사용» : World → Entity → Prop
 opaque «과태료부과징수» : World → Entity → Entity → Prop
 
 opaque «과태료» : World → Entity → Prop
-
-opaque «제1항및제2항에따름» : World → Entity → Prop
 
 --| 정보통신산업 진흥법 · L011006.A2.I1 · 정의 «정보통신»
 def «정보통신» : World → Entity → Prop :=
@@ -1558,9 +1551,9 @@ def A49_2.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (c, k) => True
     --| 조건: 제42조제2호 (제42조 제2호 규정), 제43조 (제43조 규정)
-    cond := fun w (c, k) => ((«제42조제2호» w k) ∨ («제43조» w k))
+    cond := fun w (c, k) => ((Quantity.denotes w k (.ref "L011006.A42.I2")) ∨ (Quantity.denotes w k (.ref "L011006.A43")))
     --| 행위: 효력존속 (c 는 조문 k 의 효력이 존속하는 기한 a(2012년 12월 31일)까지 그 효력을 가짐), 기한2012년12월31일 (x 는 2012년 12월 31일이라는 기한)
-    act := fun w (c, k) => ((«효력존속» w c k) ∧ («기한2012년12월31일» w c)) }
+    act := fun w (c, k) => ((«효력존속» w c k) ∧ («기한□» (.date ⟨2012, 12, 31⟩) w c)) }
 
 --| 정보통신산업 진흥법 · L011006.A51 · 규범 N1 (declaration)
 --| 양벌규정: 행위자 벌은 별도, 법인·개인에게 벌금형 과(科) 선언
@@ -1584,7 +1577,7 @@ def A52.N2 : NormB (Entity × Entity) :=
     --| 주체: 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
     subject := fun w (x, y) => («과학기술정보통신부장관» w x)
     --| 조건: 과태료 (x 는 과태료), 제1항및제2항에따름 (x 는 제52조 제1항 및 제2항에 따른 과태료)
-    cond := fun w (x, y) => ((«과태료» w y) ∧ («제1항및제2항에따름» w y))
+    cond := fun w (x, y) => ((«과태료» w y) ∧ («□및□에따름» (.ref "L011006.A52.P1") (.ref "L011006.A52.P2") w y))
     --| 행위: 과태료부과징수 (기관 x 가 과태료 y 를 부과·징수함)
     act := fun w (x, y) => (∃ e : Entity, ((«과태료부과징수» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e y)) }
 

@@ -6,18 +6,77 @@
     "shadow": 1
    },
    "human": {
-    "end": 44,
+    "end": 42,
     "file": "laws/L001284/lean/human.lean",
-    "start": 34
+    "start": 32
    },
    "name": "Lawlean.Sym.L001284.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 39,
+    "end": 37,
     "file": "laws/L001284/lean/pure.lean",
-    "start": 34
+    "start": 32
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "검사": {
+   "decl": "20 20",
+   "uses": []
+  },
+  "검사정원": {
+   "decl": "30 30",
+   "uses": []
+  },
+  "검사정원수": {
+   "decl": "10 10",
+   "uses": []
+  },
+  "공소": {
+   "decl": "24 24",
+   "uses": []
+  },
+  "공소청": {
+   "decl": "22 22",
+   "uses": []
+  },
+  "공소청법제44조1항": {
+   "uses": [
+    "A1.N1 cond 36 40"
+   ]
+  },
+  "내용": {
+   "uses": [
+    "A1.N1 act 37 42"
+   ]
+  },
+  "대상": {
+   "uses": [
+    "A1.N1 act 37 42"
+   ]
+  },
+  "대통령": {
+   "decl": "14 14",
+   "uses": []
+  },
+  "대통령령": {
+   "decl": "16 16",
+   "uses": []
+  },
+  "소": {
+   "decl": "18 18",
+   "uses": []
+  },
+  "정원배정": {
+   "decl": "26 26",
+   "uses": []
+  },
+  "정원확정": {
+   "decl": "12 12",
+   "uses": [
+    "A1.N1 act 37 42"
+   ]
+  }
+ }
 }

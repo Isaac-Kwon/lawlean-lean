@@ -39,6 +39,8 @@ opaque «청문/1» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 
+opaque «□해당자녀» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «군인복지목적» : World → Entity → Prop
 
 opaque «본인» : World → Entity → Entity → Prop
@@ -321,8 +323,6 @@ opaque «숙식시설» : World → Entity → Prop
 
 opaque «숙식시설제공» : World → Entity → Entity → Entity → Entity → Prop
 
-opaque «제3항해당자녀» : World → Entity → Entity → Prop
-
 opaque «고졸이하학력» : World → Entity → Prop
 
 opaque «학력취득학습» : World → Entity → Entity → Prop
@@ -409,13 +409,13 @@ opaque «군인가족사업» : World → Entity → Entity → Prop
 def «군인» : World → Entity → Prop :=
   fun w x => ((«현역» w x) ∧ ((«장교» w x) ∨ («준사관» w x) ∨ («부사관» w x) ∨ («병» w x)))
 
---| 군인복지기본법 · L010595.A2.I2.S2 · 정의 «본인직계존속»
-def «본인직계존속» : World → Entity → Entity → Prop :=
-  fun w x y => ((«직계존속» w x y) ∧ («본인» w y y))
-
 --| 군인복지기본법 · L010595.A2.I2.S3 · 정의 «본인직계비속»
 def «본인직계비속» : World → Entity → Entity → Prop :=
   fun w x y => ((«직계비속» w x y) ∧ («본인» w y y))
+
+--| 군인복지기본법 · L010595.A2.I2.S2 · 정의 «본인직계존속»
+def «본인직계존속» : World → Entity → Entity → Prop :=
+  fun w x y => ((«직계존속» w x y) ∧ («본인» w y y))
 
 --| 군인복지기본법 · L010595.A2.I2 · 정의 «군인가족»
 def «군인가족» : World → Entity → Prop :=
@@ -915,7 +915,7 @@ def A11.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국방부장관 (x 는 국방부장관)
     subject := fun w (x, y, s) => («국방부장관» w x)
     --| 조건: 군인자녀 (x 는 군인 자녀), 제3항해당자녀 (제3항 각 호 중 하나에 해당하는 자녀 y), 국내학습자 (국내에서 학습을 하고 있는 사람), 숙식시설 (숙식시설 s)
-    cond := fun w (x, y, s) => ((«군인자녀/2» w y x) ∧ («제3항해당자녀» w y x) ∧ («국내학습자» w y) ∧ («숙식시설» w s))
+    cond := fun w (x, y, s) => ((«군인자녀/2» w y x) ∧ («□해당자녀» (.ref "L010595.A11.P3") w y x) ∧ («국내학습자» w y) ∧ («숙식시설» w s))
     --| 행위: 숙식시설제공 (사건 e 에서 행위자 x 가 자녀 y 에게 숙식시설 s 를 제공함)
     act := fun w (x, y, s) => (∃ e : Entity, («숙식시설제공» w e x y s)) }
 

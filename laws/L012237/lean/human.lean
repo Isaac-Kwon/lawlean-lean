@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012237
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «강구» : World → Entity → Prop
 opaque «개발/1» : World → Entity → Prop
 opaque «건의/3» : World → Entity → Entity → Entity → Prop
@@ -947,7 +945,7 @@ def A13.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w a => («인증» w a)
     --| 행위: 인증받은날 (시점 t 는 인증 a 를 받은 날), 유효기간 (c 는 인증 a 의 유효기간), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w a => (∃ t c : Entity, ((«인증받은날» w t a) ∧ («유효기간» w c a) ∧ («기간» w c) ∧ (∃ auto10 : Entity, ((«3년» w auto10) ∧ («기한» w c auto10))))) }
+    act := fun w a => (∃ t c : Entity, ((«인증받은날» w t a) ∧ («유효기간» w c a) ∧ («기간» w c) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 3 })) ∧ («기한» w c auto10))))) }
 
 --| 인성교육진흥법 · L012237.A13.P2 · 규범 N2 (permission)
 def A13.N2 : NormB (Entity × Entity × Entity) :=
@@ -958,7 +956,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 유효기간 (c 는 인증 a 의 유효기간), 연장횟수제한 (연장은 1회에 한함)
     cond := fun w (x, a, c) => ((«인증» w a) ∧ («유효기간» w c a) ∧ («연장횟수제한» w c))
     --| 행위: 연장가능 (유효기간 c 를 연장할 수 있음), 연장한도 (연장 기간 c 는 2년 이내)
-    act := fun w (x, a, c) => ((«연장가능» w c a) ∧ (∃ auto11 : Entity, ((«2년» w auto11) ∧ («연장한도» w c auto11)))) }
+    act := fun w (x, a, c) => ((«연장가능» w c a) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { years := 2 })) ∧ («연장한도» w c auto11)))) }
 
 --| 인성교육진흥법 · L012237.A14 · 규범 N1 (permission)
 --| 단서 '제1호에 해당하는 경우 취소하여야 한다'는 별도 obligation 으로 기록해야 하나 슬롯이 하나뿐이므로 이 슬롯에 반영하지 않음

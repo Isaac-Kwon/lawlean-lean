@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009848
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
 opaque «감면/1» : World → Entity → Prop
 opaque «개발구역내/1» : World → Entity → Prop
 opaque «개발구역지정» : World → Entity → Prop
@@ -97,7 +96,6 @@ opaque «지정하려는» : World → Entity → Entity → Prop
 opaque «지정해제사유» : World → Entity → Prop
 opaque «첨부/1» : World → Entity → Prop
 opaque «초과» : World → Entity → Entity → Prop
-opaque «최소면적2분의1» : World → Entity → Prop
 opaque «충족» : World → Entity → Entity → Prop
 opaque «타인토지» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
@@ -111,6 +109,11 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
+
+opaque «□각호자» : Quantity.Value → World → Entity → Prop
+opaque «□배제» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□자격» : Quantity.Value → World → Entity → Prop
+opaque «최소면적□» : Quantity.Value → World → Entity → Prop
 
 opaque «규정» : World → Entity → Entity → Prop
 
@@ -303,8 +306,6 @@ opaque «공동시행자지정» : World → Entity → Entity → Prop
 opaque «개발구역지정제안자» : World → Entity → Prop
 
 opaque «민간기업등» : World → Entity → Prop
-
-opaque «제4조제1항각호자» : World → Entity → Prop
 
 opaque «공동시행신청» : World → Entity → Entity → Prop
 
@@ -652,8 +653,6 @@ opaque «재료적치장일시사용» : World → Entity → Entity → Prop
 
 opaque «장애물제거변경» : World → Entity → Entity → Prop
 
-opaque «준용_제130조제131조» : World → Entity → Prop
-
 opaque «등기» : World → Entity → Prop
 
 opaque «공공시설» : World → Entity → Prop
@@ -846,15 +845,11 @@ opaque «인가허가» : World → Entity → Entity → Prop
 
 opaque «의료개설허가신청» : World → Entity → Entity → Prop
 
-opaque «의료법제33조제2항자격» : World → Entity → Prop
-
 opaque «자격구비» : World → Entity → Entity → Prop
 
 opaque «개발구역내의료법인» : World → Entity → Prop
 
 opaque «부대사업» : World → Entity → Prop
-
-opaque «의료법제49조배제» : World → Entity → Entity → Prop
 
 opaque «대통령령부대사업» : World → Entity → Prop
 def «대통령령부대사업».delegated : Delegated Unit :=
@@ -867,8 +862,6 @@ opaque «개발구역내» : World → Entity → Entity → Prop
 opaque «외국교육기관설립운영» : World → Entity → Entity → Prop
 
 opaque «외국교육기관» : World → Entity → Prop
-
-opaque «준용_제22조» : World → Entity → Prop
 
 opaque «사람» : World → Entity → Prop
 
@@ -1305,7 +1298,7 @@ def A6.N2 : NormB (Entity × Entity) :=
     --| 행위: 개발구역면적충족 (x 개발구역 면적이 최소면적 이상임)
     act := fun w (x, d) => («개발구역면적충족» w d)
     --| 대체 이행: 개발구역 (x 는 개발구역), 개발구역면적충족 (x 개발구역 면적이 최소면적 이상임)
-    alt := fun w (x, d) => (∃ d2 : Entity, ((«개발구역» w d2) ∧ («최소면적2분의1» w d2) ∧ («개발구역면적충족» w d2))) }
+    alt := fun w (x, d) => (∃ d2 : Entity, ((«개발구역» w d2) ∧ («최소면적□» (.ratio (mkRat 1 2)) w d2) ∧ («개발구역면적충족» w d2))) }
 
 --| 기업도시개발 특별법 · L009848.A6.P3 · 규범 N3 (power)
 --| 제1항 및 제2항 요건 검토 목적 재량적 의뢰
@@ -1456,7 +1449,7 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y, e) => («국토교통부장관» w x)
     --| 조건: 민간기업등 (x 는 민간기업 또는 그 밖의 제안자), 제4조제1항각호자 (x 는 제4조제1항 각 호에 해당하는 자), 공동시행신청 (사건 e 로 개발사업 공동시행 신청)
-    cond := fun w (x, y, e) => (∃ z : Entity, (((«민간기업등» w z) ∨ («제4조제1항각호자» w z)) ∧ («공동시행신청» w e y) ∧ Sym.«행위자» w e z ∧ Sym.«대상» w e y))
+    cond := fun w (x, y, e) => (∃ z : Entity, (((«민간기업등» w z) ∨ («□각호자» (.ref "L009848.A4.P1") w z)) ∧ («공동시행신청» w e y) ∧ Sym.«행위자» w e z ∧ Sym.«대상» w e y))
     --| 행위: 공동시행자지정 (사건 e 로 개체 y 를 공동시행자로 지정)
     act := fun w (x, y, e) => (∃ e2 : Entity, ((«공동시행자지정» w e2 y) ∧ Sym.«행위자» w e2 x)) }
 
@@ -1489,7 +1482,7 @@ def A10.N6 : NormB (Entity × Entity) :=
   { src := "L009848.A10.P5"
     kind := .prohibition
     --| 주체: 제4조제1항각호자 (x 는 제4조제1항 각 호에 해당하는 자)
-    subject := fun w (x, y) => («제4조제1항각호자» w x)
+    subject := fun w (x, y) => («□각호자» (.ref "L009848.A4.P1") w x)
     --| 조건: 개발사업자본지분 (x 는 개발사업 자본 중 y 의 지분)
     cond := fun w (x, y) => («개발사업자본지분» w x y)
     --| 행위: 지분비율합 (x 는 제4조제1항 각 호에 해당하는 자의 개발사업 자본 지분비율의 합), 민간기업지분비율합 (x 는 민간기업의 개발사업 자본 지분비율의 합)
@@ -2189,7 +2182,7 @@ def A28.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 의견요청 (사건 e 는 개체 x 에게 의견 제출을 요청하는 사건)
     cond := fun w (x, e, k) => (∃ e0 : Entity, («의견요청» w e0 x))
     --| 행위: 의견제출 (사건 e 는 개체 x 가 의견을 제출하는 사건), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e, k) => (∃ e c : Entity, ((«의견제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («의견» w c) ∧ (∃ auto28 : Entity, ((«30일» w auto28) ∧ («기한» w e auto28))))) }
+    act := fun w (x, e, k) => (∃ e c : Entity, ((«의견제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («의견» w c) ∧ (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.period { days := 30 })) ∧ («기한» w e auto28))))) }
 
 --| 기업도시개발 특별법 · L009848.A30.P1 · 규범 N1 (obligation)
 --| 요건 각 호는 조건 원자로 분해; 「관광진흥법」 제21조 특칙 적용
@@ -2386,7 +2379,7 @@ def A37.N4 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, n) => («신청자» w x)
     --| 조건: 의료법제33조제2항자격 (x 는 「의료법」 제33조제2항에 적합한 자격을 갖춘 자)
-    cond := fun w (x, n) => («의료법제33조제2항자격» w x)
+    cond := fun w (x, n) => («□자격» (.ref "L001788.A33.P2") w x)
     --| 행위: 자격구비 (x 가 자격 y 를 갖춤), 의료개설허가신청 (x 가 「의료법」 제33조 의료기관 개설허가 신청 y 를 함)
     act := fun w (x, n) => ((«자격구비» w x n) ∧ («의료개설허가신청» w x n)) }
 
@@ -2399,7 +2392,7 @@ def A37.N5 : NormB (Entity) :=
     --| 조건: 개발구역내의료법인 (x 는 개발구역 내의 의료법인)
     cond := fun w x => («개발구역내의료법인» w x)
     --| 행위: 대통령령부대사업 (대통령령으로 정하는 부대사업), 부대사업 (x 는 부대사업), 의료법제49조배제 (사건 e 에 대해 의료법 제49조가 적용되지 않음 (x 에 대해))
-    act := fun w x => (∃ e : Entity, (∃ b : Entity, ((«대통령령부대사업» w b) ∧ («부대사업» w b) ∧ («의료법제49조배제» w e x)))) }
+    act := fun w x => (∃ e : Entity, (∃ b : Entity, ((«대통령령부대사업» w b) ∧ («부대사업» w b) ∧ («□배제» (.ref "L001788.A49") w e x)))) }
 
 --| 기업도시개발 특별법 · L009848.A39_2.P1 · 규범 N1 (permission)
 --| 위원회가 실무위원회를 둘 수 있음
@@ -2779,7 +2772,8 @@ def A53.I1 : SanctionB :=
     --| 부과 요건: 처분명령이행위반 (x 는 제8조제2항에 따른 국토교통부장관의 처분이나 명령을 이행하지 아니한 자)
     trigger := fun w x => («처분명령이행위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 기업도시개발 특별법 · L009848.A53.I1_2 · 징역 (필수, 법원)
 def A53.I1_2 : SanctionB :=
@@ -2789,7 +2783,8 @@ def A53.I1_2 : SanctionB :=
     --| 부과 요건: 개발사업 (x 는 개발사업), 승인없이시행 (x 는 실시계획 승인을 받지 아니하고 개발사업 i 를 시행한 자)
     trigger := fun w x => (∃ i : Entity, ((«개발사업» w i) ∧ («승인없이시행» w x i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 기업도시개발 특별법 · L009848.A53.I2 · 징역 (필수, 법원)
 def A53.I2 : SanctionB :=
@@ -2799,7 +2794,8 @@ def A53.I2 : SanctionB :=
     --| 부과 요건: 명령위반 (x 는 제16조제3항에 따른 명령 m 을 위반한 자)
     trigger := fun w x => (∃ m : Entity, («명령위반» w x m))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 기업도시개발 특별법 · L009848.A53.I3 · 징역 (필수, 법원)
 def A53.I3 : SanctionB :=
@@ -2809,7 +2805,8 @@ def A53.I3 : SanctionB :=
     --| 부과 요건: 선수금수령 (x 는 제21조를 위반하여 선수금 p 를 받은 자)
     trigger := fun w x => (∃ p : Entity, («선수금수령» w x p))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 기업도시개발 특별법 · L009848.A53.I4 · 징역 (필수, 법원)
 def A53.I4 : SanctionB :=
@@ -2819,7 +2816,8 @@ def A53.I4 : SanctionB :=
     --| 부과 요건: 처분위반 (x 는 제22조를 위반하여 조성토지등 또는 원형지 t 를 처분한 자)
     trigger := fun w x => (∃ t : Entity, («처분위반» w x t))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 기업도시개발 특별법 · L009848.A53.I5 · 징역 (필수, 법원)
 def A53.I5 : SanctionB :=
@@ -2829,7 +2827,8 @@ def A53.I5 : SanctionB :=
     --| 부과 요건: 토지매도명령이행위반 (x 는 제48조제4항에 따른 토지 매도 명령 m 을 이행하지 아니한 자)
     trigger := fun w x => (∃ m : Entity, («토지매도명령이행위반» w x m))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 기업도시개발 특별법 · L009848.A56.P2.I1 · 과태료 (필수, 국토교통부장관 또는 시장·군수)
 def A56.P2.I1 : SanctionB :=
@@ -2839,7 +2838,8 @@ def A56.P2.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A23.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 기업도시개발 특별법 · L009848.A56.P2.I2 · 과태료 (필수, 국토교통부장관 또는 시장·군수)
 def A56.P2.I2 : SanctionB :=
@@ -2849,7 +2849,8 @@ def A56.P2.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A23.N2 w (x, i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 기업도시개발 특별법 · L009848.A12_2.P2 · 간주 «지정 또는 승인»
 def A12_2.P2 : Deeming :=

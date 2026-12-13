@@ -83,7 +83,6 @@ opaque «비용지원/1» : World → Entity → Prop
 opaque «사실통지/1» : World → Entity → Prop
 opaque «사업/1» : World → Entity → Prop
 opaque «사용/1» : World → Entity → Prop
-opaque «설립일부터2년/1» : World → Entity → Prop
 opaque «설명/1» : World → Entity → Prop
 opaque «설명/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «설치운영예정» : World → Entity → Entity → Prop
@@ -170,8 +169,6 @@ opaque «정기적» : World → Entity → Prop
 opaque «정당한응답불가» : World → Entity → Prop
 opaque «정보» : World → Entity → Prop
 opaque «정보누설/1» : World → Entity → Prop
-opaque «제1항단체» : World → Entity → Prop
-opaque «제66조제1항제2호적용» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공/2» : World → Entity → Entity → Prop
 opaque «제공운영» : World → Entity → Entity → Prop
@@ -254,6 +251,18 @@ opaque «효율적운영» : World → Entity → Prop
 opaque «훼손» : World → Entity → Entity → Prop
 opaque «휴업신고접수» : World → Entity → Prop
 opaque «휴업재개업폐업/1» : World → Entity → Prop
+
+opaque «□개설대상외» : Quantity.Value → World → Entity → Prop
+opaque «□단체» : Quantity.Value → World → Entity → Prop
+opaque «□안마사» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□위반죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «보관기간□» : Quantity.Value → World → Entity → Prop
+opaque «설립일부터□» : Quantity.Value → World → Entity → Prop
+
+opaque «형법제10조제1항적용» : World → Entity → Entity → Prop
 
 opaque «의료혜택수령가능» : World → Entity → Prop
 
@@ -373,8 +382,6 @@ opaque «지정재지정기준절차» : World → Entity → Prop
 def «지정재지정기준절차».delegated : Delegated Unit :=
   { src := "L001788.A3_4.P5", instrument := "보건복지부령", what := "상급종합병원 지정ㆍ재지정의 기준ㆍ절차 및 평가업무의 위탁 절차 등" }
 
-opaque «3년주기» : World → Entity → Prop
-
 opaque «명령» : World → Entity → Prop
 
 opaque «전문병원지정» : World → Entity → Prop
@@ -394,8 +401,6 @@ def «진료과목수기준».delegated : Delegated Unit :=
 opaque «전속전문의» : World → Entity → Entity → Prop
 
 opaque «의료업정지이상» : World → Entity → Entity → Prop
-
-opaque «최근3년» : World → Entity → Entity → Prop
 
 opaque «부정한지정» : World → Entity → Entity → Prop
 
@@ -1263,8 +1268,6 @@ opaque «구성원» : World → Entity → Prop
 
 opaque «개설허가» : World → Entity → Entity → Prop
 
-opaque «제33조개설대상외» : World → Entity → Prop
-
 opaque «시설기준준수» : World → Entity → Prop
 
 opaque «안전관리시설기준준수» : World → Entity → Prop
@@ -1388,8 +1391,6 @@ opaque «목적외용도» : World → Entity → Entity → Prop
 opaque «열람비용» : World → Entity → Entity → Prop
 
 opaque «보관» : World → Entity → Entity → Entity → Prop
-
-opaque «보관기간30일이상» : World → Entity → Prop
 
 opaque «열람등» : World → Entity → Prop
 
@@ -1653,8 +1654,6 @@ opaque «개설허가취소당함» : World → Entity → Entity → Prop
 opaque «감독명령» : World → Entity → Entity → Prop
 
 opaque «부대사업외사업» : World → Entity → Entity → Prop
-
-opaque «설립일부터2년» : World → Entity → Entity → Prop
 
 opaque «임원선임» : World → Entity → Entity → Prop
 
@@ -2286,8 +2285,6 @@ def «안마업무한계».delegated : Delegated Unit :=
 
 opaque «장애인일자리사업수행자» : World → Entity → Prop
 
-opaque «제1항안마사» : World → Entity → Prop
-
 opaque «보조» : World → Entity → Entity → Entity → Prop
 
 opaque «시설운영조사비용» : World → Entity → Prop
@@ -2362,10 +2359,6 @@ opaque «운영» : World → Entity → Entity → Prop
 
 opaque «처하다» : World → Entity → Entity → Prop
 
-opaque «징역10년이하» : World → Entity → Prop
-
-opaque «벌금1억원이하» : World → Entity → Prop
-
 opaque «몰수» : World → Entity → Prop
 
 opaque «고소» : World → Entity → Prop
@@ -2392,8 +2385,6 @@ opaque «기피» : World → Entity → Entity → Prop
 
 opaque «처벌» : World → Entity → Prop
 
-opaque «제15조위반» : World → Entity → Prop
-
 opaque «권익보호위반» : World → Entity → Prop
 
 opaque «임원선임금품» : World → Entity → Prop
@@ -2401,10 +2392,6 @@ opaque «임원선임금품» : World → Entity → Prop
 opaque «검사기피» : World → Entity → Prop
 
 opaque «심신장애상태음주» : World → Entity → Prop
-
-opaque «제12조제3항위반죄» : World → Entity → Entity → Prop
-
-opaque «형법제10조제1항적용» : World → Entity → Entity → Prop
 
 opaque «법인대표자» : World → Entity → Prop
 
@@ -2684,7 +2671,7 @@ def A3_4.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, y, e) => («보건복지부장관» w x)
     --| 조건: 상급종합병원 (x 는 상급종합병원), 3년주기 (사건 e 가 3년마다 주기적으로 이루어진다)
-    cond := fun w (x, y, e) => ((«상급종합병원» w y) ∧ («3년주기» w e) ∧ Sym.«대상» w e y)
+    cond := fun w (x, y, e) => ((«상급종합병원» w y) ∧ («□주기» (.period { years := 3 }) w e) ∧ Sym.«대상» w e y)
     --| 행위: 재지정 (x 를 상급종합병원으로 재지정한다), 지정취소 (x 의 상급종합병원 지정을 취소한다)
     act := fun w (x, y, e) => (∃ f : Entity, (((«재지정» w y) ∨ («지정취소» w y)) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y)) }
 
@@ -4680,7 +4667,7 @@ def A35.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001788.A35.P1"
     kind := .obligation
     --| 주체: 제33조개설대상외 (x 는 제33조제1항·제2항·제8항에 따른 자가 아닌 자), 구성원 (x 는 소속 직원·종업원·그 밖의 구성원(수용자 포함) 또는 그 가족), 부속의료기관 (x 는 소속 직원·종업원·구성원이나 그 가족의 건강관리를 위한 부속 의료기관)
-    subject := fun w (x, i, e, y) => ((«제33조개설대상외» w x) ∧ («구성원» w i) ∧ («부속의료기관» w y))
+    subject := fun w (x, i, e, y) => ((«□개설대상외» (.ref "L001788.A33") w x) ∧ («구성원» w i) ∧ («부속의료기관» w y))
     --| 조건: -
     cond := fun w (x, i, e, y) => True
     --| 행위: 개설신고 (e 는 x 가 의료기관을 개설하기 위해 신고하는 사건, y 는 그 의료기관)
@@ -5053,7 +5040,7 @@ def A38_2.N11 : NormB (Entity × Entity × Entity) :=
     --| 주체: 의료기관장 (x 는 의료기관의 장)
     subject := fun w (x, i, d) => («의료기관장» w x)
     --| 조건: 영상정보 (x 는 촬영한 영상정보), 보관기간30일이상 (x 는 30일 이상의 기간)
-    cond := fun w (x, i, d) => ((«영상정보» w i) ∧ («보관기간30일이상» w d))
+    cond := fun w (x, i, d) => ((«영상정보» w i) ∧ («보관기간□» (.bound .ge (.period { days := 30 })) w d))
     --| 행위: 보관 (x 가 영상정보 i 를 기간 d 동안 보관함)
     act := fun w (x, i, d) => («보관» w x i d) }
 
@@ -5628,7 +5615,7 @@ def A51.N1 : NormB (Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관), 시도지사 (시·도지사)
     subject := fun w (x, i) => ((«보건복지부장관» w x) ∨ («시도지사» w x))
     --| 조건: 의료법인 (x 는 의료법인), 사업 (행위 e 가 전자의무기록시스템 기술 개발·활용 촉진 사업을 하는 사건), 정관내사업 (사업 x 가 법인 y 의 정관에 정해진 것), 설립일부터2년 (법인 x 의 설립된 날부터 2년 이내 시점 a 에 있음), 개설 (x 가 의료기관 y 를 개설한다), 개설허가취소당함 (의료기관 x 가 제64조에 따라 개설허가를 취소당함), 감독명령 (명령 x 가 감독을 위하여 내린 명령, 발령자 y), 위반 (x 가 제27조제1항 또는 제5항을 위반함), 부대사업외사업 (사업 x 가 제49조제1항의 부대사업이 아님)
-    cond := fun w (x, i) => (((«의료법인» w i) ∧ (∃ e : Entity, ((«사업» w e i) ∧ ¬ («정관내사업» w e i)))) ∨ ((«설립일부터2년/1» w i) ∧ ¬ (∃ e : Entity, («개설» w e i))) ∨ (∃ d : Entity, («개설허가취소당함» w d i)) ∨ (∃ c : Entity, ((«감독명령» w c x) ∧ («위반» w i c))) ∨ (∃ e : Entity, ((«사업» w e i) ∧ («부대사업외사업» w e i))))
+    cond := fun w (x, i) => (((«의료법인» w i) ∧ (∃ e : Entity, ((«사업» w e i) ∧ ¬ («정관내사업» w e i)))) ∨ ((«설립일부터□» (.period { years := 2 }) w i) ∧ ¬ (∃ e : Entity, («개설» w e i))) ∨ (∃ d : Entity, («개설허가취소당함» w d i)) ∨ (∃ c : Entity, ((«감독명령» w c x) ∧ («위반» w i c))) ∨ (∃ e : Entity, ((«사업» w e i) ∧ («부대사업외사업» w e i))))
     --| 행위: 설립허가취소 (x 는 의료법인의 설립 허가를 취소하는 처분)
     act := fun w (x, i) => (∃ e : Entity, ((«설립허가취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -5664,7 +5651,7 @@ def A52.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w y => True
     --| 조건: -
-    cond := fun w y => (∃ z : Entity, ((«단체» w y) ∧ («제1항단체» w y)))
+    cond := fun w y => (∃ z : Entity, ((«단체» w y) ∧ («□단체» (.ref "L001788.A52.P1") w y)))
     --| 행위: 법인성 (x 는 법인으로 성립한다)
     act := fun w y => («법인성» w y) }
 
@@ -6767,7 +6754,7 @@ def A82.N2 : NormB (Entity) :=
   { src := "L001788.A82.P2"
     kind := .permission
     --| 주체: 제1항안마사 (x 는 제1항의 안마사)
-    subject := fun w x => («제1항안마사» w x)
+    subject := fun w x => («□안마사» (.ref "L001788.A82.P1") w x)
     --| 조건: -
     cond := fun w x => True
     --| 행위: 안마업무 (x 는 안마업무)
@@ -6785,7 +6772,7 @@ def A82.N5 : NormB (Entity × Entity) :=
     --| 조건: 고용 (x 는 고용계약)
     cond := fun w (x, e) => (∃ e : Entity, («고용/2» w e x))
     --| 행위: -
-    act := fun w (x, e) => ¬ («제66조제1항제2호적용» w x) }
+    act := fun w (x, e) => ¬ («□적용» (.ref "L001788.A66.P1.I2") w x) }
 
 --| 의료법 · L001788.A83.P1 · 규범 N1 (permission)
 --| 주체가 보건복지부장관 또는 시·도지사 중 누구인지는 원문상 선택적으로 읽힘
@@ -6891,7 +6878,7 @@ def A90_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 범죄 (x 는 범죄 (구성요건에 해당하고 위법·유책한 행위))
     subject := fun w (x, k) => ((«범죄» w k) ∧ Sym.«행위자» w k x)
     --| 조건: 심신장애상태음주 (x 는 음주로 인한 심신장애 상태에 있다), 제12조제3항위반죄 (사건 k 는 x 가 범한 제12조제3항 위반 죄이다)
-    cond := fun w (x, k) => ((«심신장애상태음주» w x) ∧ («제12조제3항위반죄» w k x))
+    cond := fun w (x, k) => ((«심신장애상태음주» w x) ∧ («□위반죄» (.ref "L001788.A12.P3") w k x))
     --| 행위: 형법제10조제1항적용 (x 에 대해 형법 제10조제1항 심신장애 규정을 적용하는 것(법관의 판단·처분))
     act := fun w (x, k) => ¬ («형법제10조제1항적용» w x k) }
 
@@ -6928,7 +6915,8 @@ def A88.I1 : SanctionB :=
     --| 부과 요건: 위반행위 (x 가 법 제56조제2항·제3항을 위반한 행위 i)
     trigger := fun w x => (∃ i : Entity, («위반행위» w x i))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 의료법 · L001788.A88.I2 · 형벌 (필수, 법원)
 def A88.I2 : SanctionB :=
@@ -6938,7 +6926,8 @@ def A88.I2 : SanctionB :=
     --| 부과 요건: 몰수대상 (i 는 x 가 취득한 경제적 이익등)
     trigger := fun w x => (∃ k : Entity, («몰수대상» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 의료법 · L001788.A88.I3 · 형벌 (필수, 법원)
 def A88.I3 : SanctionB :=
@@ -6948,7 +6937,8 @@ def A88.I3 : SanctionB :=
     --| 부과 요건: 촬영행위 (x 가 의료행위 장면을 i 로 촬영함), 절차위반 (제38조의2제2항 절차를 따르지 않음)
     trigger := fun w x => (∃ i : Entity, ((«촬영행위» w x i) ∧ («절차위반» w i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 의료법 · L001788.A88.I4 · 형벌 (필수, 법원)
 def A88.I4 : SanctionB :=
@@ -6958,7 +6948,8 @@ def A88.I4 : SanctionB :=
     --| 부과 요건: 무자격안마 (x 가 자격인정 없이 영리 목적으로 안마 i 를 함)
     trigger := fun w x => (∃ i : Entity, («무자격안마» w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 의료법 · L001788.A89.I1 · 형벌 (필수, 법원)
 def A89.I1 : SanctionB :=
@@ -6966,9 +6957,10 @@ def A89.I1 : SanctionB :=
     --| 주체: 처벌 (x 는 1년 이하의 징역 또는 1천만원 이하의 벌금에 처해지는 자)
     subject := fun w x => («처벌» w x)
     --| 부과 요건: 제15조위반 (x 는 제15조제1항 등 I1 에 열거된 조항을 위반한 자)
-    trigger := fun w x => («제15조위반» w x)
+    trigger := fun w x => («□위반» (.ref "L001788.A15") w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 의료법 · L001788.A89.I2 · 형벌 (필수, 법원)
 def A89.I2 : SanctionB :=
@@ -6978,7 +6970,8 @@ def A89.I2 : SanctionB :=
     --| 부과 요건: 권익보호위반 (x 는 정당한 사유 없이 제40조제4항의 권익보호조치를 하지 아니한 자)
     trigger := fun w x => («권익보호위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 의료법 · L001788.A89.I3 · 형벌 (필수, 법원)
 def A89.I3 : SanctionB :=
@@ -6988,7 +6981,8 @@ def A89.I3 : SanctionB :=
     --| 부과 요건: 임원선임금품 (x 는 제51조의2를 위반하여 의료법인 임원 선임과 관련해 금품 등을 주고받거나 약속한 자)
     trigger := fun w x => («임원선임금품» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 의료법 · L001788.A89.I4 · 형벌 (필수, 법원)
 def A89.I4 : SanctionB :=
@@ -6998,7 +6992,8 @@ def A89.I4 : SanctionB :=
     --| 부과 요건: 검사기피 (x 는 제61조제1항 검사를 거부·방해·기피한 자(제33조제2항·제10항 위반 조사임을 명시한 경우에 한정))
     trigger := fun w x => («검사기피» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 의료법 · L001788.A91 · 과태료 (필수, 법원)
 def A91.N1_2 : SanctionB :=

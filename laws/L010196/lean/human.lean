@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010196
 open Lawlean Lawlean.Sym
 
-opaque «20시간» : World → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
 opaque «건전유지노력/3» : World → Entity → Entity → Entity → Prop
 opaque «게임과몰입예방대상» : World → Entity → Prop
@@ -161,6 +160,11 @@ opaque «활성화/1» : World → Entity → Prop
 opaque «회의» : World → Entity → Prop
 opaque «회피/1» : World → Entity → Prop
 opaque «효력유지» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «수정사후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «시정명령기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «통보기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «게임산업기반» : World → Entity → Prop
 
@@ -717,8 +721,6 @@ opaque «등급분류결과인지» : World → Entity → Entity → Prop
 
 opaque «통보» : World → Entity → Entity → Prop
 
-opaque «제21조2항4호해당» : World → Entity → Prop
-
 opaque «청소년게임제공일반제공» : World → Entity → Prop
 
 opaque «해외게임물등급분류» : World → Entity → Entity → Prop
@@ -1225,8 +1227,6 @@ opaque «몰수» : World → Entity → Prop
 
 opaque «추징» : World → Entity → Prop
 
-opaque «제28조위반» : World → Entity → Entity → Prop
-
 opaque «사행성게임물행위» : World → Entity → Entity → Prop
 
 opaque «영업폐쇄조치» : World → Entity → Entity → Prop
@@ -1341,10 +1341,6 @@ opaque «과태료부과권자» : World → Entity → Entity → Prop
 
 opaque «과태료액» : World → Entity → Nat
 
-opaque «과태료2천만원» : World → Entity → Prop
-
-opaque «과태료1천만원» : World → Entity → Prop
-
 opaque «대통령령위임부과» : World → Prop
 def «대통령령위임부과».delegated : Delegated Unit :=
   { src := "L010196.A48.P3", instrument := "대통령령", what := "과태료 부과·징수 절차" }
@@ -1359,7 +1355,7 @@ def «해외게임물» : World → Entity → Prop :=
 
 --| 게임산업진흥에 관한 법률 · L010196.A21_5.P1 · 정의 «제외게임물»
 def «제외게임물» : World → Entity → Prop :=
-  fun w x => ((«제21조2항4호해당» w x) ∨ («청소년게임제공일반제공» w x))
+  fun w x => ((«□해당» (.ref "L010196.A21.P2.I4") w x) ∨ («청소년게임제공일반제공» w x))
 
 --| 게임산업진흥에 관한 법률 · L010196.A40 · 정의 «청문대상처분»
 def «청문대상처분» : World → Entity → Prop :=
@@ -1759,7 +1755,7 @@ def A12_3.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 시정명령받음 (사건 a 로 x 가 시정명령을 받음)
     cond := fun w (x, e, a) => («시정명령받음» w x a)
     --| 행위: 조치결과보고 (e 는 x 가 y 에게 조치결과 z 를 보고하는 사건), 문화체육관광부장관 (x 는 문화체육관광부장관), 시정명령기한10일 (사건 a 로부터 사건 e 까지 10일 이내)
-    act := fun w (x, e, a) => (∃ e : Entity, ((∃ auto2 : Entity, ((«문화체육관광부장관» w auto2) ∧ (∃ auto3 : Entity, ((«조치결과» w auto3) ∧ («조치결과보고/4» w e x auto2 auto3))))) ∧ (Sym.timely "10일 이내에" "L010196.A12_3.P6" w a e))) }
+    act := fun w (x, e, a) => (∃ e : Entity, ((∃ auto2 : Entity, ((«문화체육관광부장관» w auto2) ∧ (∃ auto3 : Entity, ((«조치결과» w auto3) ∧ («조치결과보고/4» w e x auto2 auto3))))) ∧ («시정명령기한□» (.period { days := 10 }) w a e))) }
 
 --| 게임산업진흥에 관한 법률 · L010196.A12_3.P7 · 규범 N8 (permission)
 --| 관계 중앙행정기관·전문가·청소년·학부모 단체 (상대방 목록 암묵)
@@ -2309,7 +2305,7 @@ def A21.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 내용수정 (게임물 i 에 내용수정이 이루어졌다), 경미사항 (문화체육관광부령으로 정하는 경미한 사항)
     cond := fun w (x, i, a) => ((«내용수정/2» w a i) ∧ Sym.«행위자» w a x ∧ ¬ («경미사항» w a))
     --| 행위: 수정신고 (사업자 x 가 게임물 c 의 내용을 수정하고 사전 또는 24시간 이내 신고함), 수정사후24시간 (수정 사건 a 로부터 신고 e 까지 24시간 이내)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«수정신고» w e i) ∧ Sym.«행위자» w e x ∧ (Sym.timely "수정 후 24시간 이내" "L010196.A21.P5" w a e)))
+    act := fun w (x, i, a) => (∃ e : Entity, ((«수정신고» w e i) ∧ Sym.«행위자» w e x ∧ («수정사후□» (.period { hours := 24 }) w a e)))
     --| 면제: 경미사항 (문화체육관광부령으로 정하는 경미한 사항)
     exempt := fun w (x, i, a) => («경미사항» w a) }
 
@@ -2322,7 +2318,7 @@ def A21.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 내용수정 (게임물 i 에 내용수정이 이루어졌다), 외관변경제외수정 (x 는 게임기기 외관 변경을 제외한 수정 사항), 재산상이익손실게임물외관 (x 는 재산상 이익·손실을 주지 않으나 제2조제1호의2 각 목 게임물에 해당)
     cond := fun w (x, i, a) => ((«내용수정/2» w a i) ∧ Sym.«행위자» w a x ∧ ((«외관변경제외수정» w i) ∨ («재산상이익손실게임물외관» w i)))
     --| 행위: 수정신고 (사업자 x 가 게임물 c 의 내용을 수정하고 사전 또는 24시간 이내 신고함), 수정사후24시간 (수정 사건 a 로부터 신고 e 까지 24시간 이내)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«수정신고» w e i) ∧ Sym.«행위자» w e x ∧ (Sym.timely "수정 후 24시간 이내" "L010196.A21.P5" w a e))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«수정신고» w e i) ∧ Sym.«행위자» w e x ∧ («수정사후□» (.period { hours := 24 }) w a e))) }
 
 --| 게임산업진흥에 관한 법률 · L010196.A21.P7 · 규범 N6 (obligation)
 def A21.N6 : NormB (Entity × Entity × Entity) :=
@@ -2333,7 +2329,7 @@ def A21.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 수정신고 (사업자 x 가 게임물 c 의 내용을 수정하고 사전 또는 24시간 이내 신고함), 등급변경필요수정 (x 는 등급의 변경이 필요할 정도의 수정)
     cond := fun w (w', i, a) => ((«수정신고» w a i) ∧ («등급변경필요수정» w i))
     --| 행위: 재분류대상통보 (위원회 e 가 게임물 i 를 등급 재분류 대상으로 통보함), 통보기한7일 (신고 사건 a 로부터 통보 e 까지 7일 이내)
-    act := fun w (w', i, a) => (∃ e : Entity, ((«재분류대상통보» w e i) ∧ Sym.«행위자» w e w' ∧ (Sym.timely "신고를 받은 날부터 7일 이내" "L010196.A21.P7" w a e))) }
+    act := fun w (w', i, a) => (∃ e : Entity, ((«재분류대상통보» w e i) ∧ Sym.«행위자» w e w' ∧ («통보기한□» (.period { days := 7 }) w a e))) }
 
 --| 게임산업진흥에 관한 법률 · L010196.A21.P7 · 규범 N7 (obligation)
 def A21.N7 : NormB (Entity × Entity) :=
@@ -2929,7 +2925,7 @@ def A24_3.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 임직원 (y 는 기관 x 의 임직원)
     cond := fun w (x, y, i) => («임직원» w x y)
     --| 행위: 교육 (x 는 위원회가 실시하는 등급분류 업무 교육), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, y, i) => (∃ e : Entity, ((«교육» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e i ∧ (∃ auto20 : Entity, ((«20시간» w auto20) ∧ («기한» w e auto20))))) }
+    act := fun w (x, y, i) => (∃ e : Entity, ((«교육» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e i ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.period { hours := 20 })) ∧ («기한» w e auto20))))) }
 
 --| 게임산업진흥에 관한 법률 · L010196.A24_3.I4 · 규범 N5 (obligation)
 def A24_3.N5 : NormB (Entity × Entity × Entity) :=
@@ -3464,7 +3460,8 @@ def A46.I1 : SanctionB :=
     --| 부과 요건: 신고하지않은영업 (x 는 제26조제3항 단서에 따른 신고를 하지 아니하고 행한 영업)
     trigger := fun w x => («신고하지않은영업» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 게임산업진흥에 관한 법률 · L010196.A47 · 벌금 (필수, 법원)
 def A47.P1 : SanctionB :=

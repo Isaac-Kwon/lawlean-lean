@@ -8,8 +8,6 @@ namespace Lawlean.Sym.L013987
 open Lawlean Lawlean.Sym
 
 opaque «1차» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개의» : World → Entity → Entity → Prop
 opaque «공고방법사항/1» : World → Entity → Prop
@@ -652,7 +650,7 @@ def A6.N5 : NormB (Entity) :=
     --| 조건: 원장 (x 는 소방병원의 원장), 이사 (x 는 법인 y 의 이사), 당연직이사
     cond := fun w x => ((«원장» w x) ∨ ((«이사/1» w x) ∧ ¬ («당연직이사» w x)))
     --| 행위: 임기 (x 의 임기가 y 이다)
-    act := fun w x => (∃ auto1 : Entity, ((«3년» w auto1) ∧ («임기» w x auto1))) }
+    act := fun w x => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 3 })) ∧ («임기» w x auto1))) }
 
 --| 국립소방병원의 설립 및 운영에 관한 법률 · L013987.A6.P4 · 규범 N6 (permission)
 --| 한 차례만
@@ -675,7 +673,7 @@ def A6.N7 : NormB (Entity) :=
     --| 조건: 감사 (x 는 법인·회사 y 의 감사)
     cond := fun w x => («감사/1» w x)
     --| 행위: 임기 (x 의 임기가 y 이다)
-    act := fun w x => (∃ auto3 : Entity, ((«2년» w auto3) ∧ («임기» w x auto3))) }
+    act := fun w x => (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 2 })) ∧ («임기» w x auto3))) }
 
 --| 국립소방병원의 설립 및 운영에 관한 법률 · L013987.A6.P5 · 규범 N8 (permission)
 --| 한 차례만
@@ -1166,7 +1164,8 @@ def A26.S1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A23.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 국립소방병원의 설립 및 운영에 관한 법률 · L013987.A25 · 간주 «공무원»
 def A25 : Deeming :=

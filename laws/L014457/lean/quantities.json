@@ -1,0 +1,227 @@
+{
+ "counts": {
+  "ref_other_law": 1,
+  "typed": 12,
+  "typed_denotes": 4,
+  "typed_generic": 8
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A14.N1",
+   "src": "L014457.A14.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A14.N2",
+   "src": "L014457.A14.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "지체없이_3개월이내",
+   "owner": "A24.N7",
+   "src": "L014457.A24.P6",
+   "status": "typed",
+   "stem": "지체없이_□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기한7일전",
+   "owner": "A29.N4",
+   "src": "L014457.A29.P3",
+   "status": "typed",
+   "stem": "기한□전",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제35조제1항사항",
+   "owner": "A34.N2",
+   "src": "L014457.A34.P2",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014457.A35.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "공고기간30일이상",
+   "owner": "A35.N7",
+   "src": "L014457.A35.P2",
+   "status": "typed",
+   "stem": "공고기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ot",
+   "name": "30일이내",
+   "owner": "A36.N2",
+   "src": "L014457.A36.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "토지이용규제기본법8조",
+   "owner": "A36.N8",
+   "ref": {
+    "art": 8
+   },
+   "src": "L014457.A36.P4",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항각호사업",
+   "owner": "A49.N2",
+   "src": "L014457.A49.P2",
+   "status": "typed",
+   "stem": "□각호사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014457.A49.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항사업",
+   "owner": "A51.N3",
+   "src": "L014457.A51.P2",
+   "status": "typed",
+   "stem": "□사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014457.A51.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A56.N3",
+   "src": "L014457.A56.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항과태료",
+   "owner": "A66.N7",
+   "src": "L014457.A66.P3",
+   "status": "typed",
+   "stem": "□과태료",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014457.A66.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항과태료",
+   "owner": "A66.N7",
+   "src": "L014457.A66.P3",
+   "status": "typed",
+   "stem": "□과태료",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014457.A66.P2"
+    }
+   ]
+  }
+ ]
+}

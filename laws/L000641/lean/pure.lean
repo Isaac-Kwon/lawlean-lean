@@ -37,6 +37,8 @@ opaque Jibangguksecheongjangttoneunsemuseojang : World → Entity → Prop
 opaque Jibangguksecheongjangttoneunsemuseojang2 : World → Entity → Entity → Prop
 opaque Pansa : World → Entity → Prop
 
+opaque Je3josageon : World → Entity → Prop
+
 opaque Gongjeongcheori : World → Entity → Prop
 
 opaque Haengwi : World → Entity → Prop
@@ -158,8 +160,6 @@ opaque Jeunggeosujippilyo : World → Entity → Entity → Prop
 opaque Yeonganpotalgeumaekisang : World → Entity → Prop
 def Yeonganpotalgeumaekisang.delegated : Delegated Unit :=
   { src := "L000641.A7.P1.I2", instrument := "대통령령", what := "연간 조세포탈 혐의금액 등의 기준금액" }
-
-opaque Je3josageon : World → Entity → Prop
 
 opaque Wiwonhoesimuidaesangseungin : World → Entity → Entity → Prop
 

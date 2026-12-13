@@ -14,8 +14,11 @@ opaque Jageumjaesanmojip1 : World → Entity → Prop
 opaque Jageumjaesanunbanbogwan1 : World → Entity → Prop
 opaque Jageumjaesanjegong1 : World → Entity → Prop
 opaque Jaesan : World → Entity → Prop
-opaque Je1hangje2hanghaengwi : World → Entity → Prop
-opaque Haengwi2jo1howa : World → Entity → Entity → Prop
+
+opaque QQHaengwi : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque QJoe : Quantity.Value → World → Entity → Entity → Prop
+opaque HaengwiQ : Quantity.Value → World → Entity → Prop
+opaque HaengwiQWa : Quantity.Value → World → Entity → Entity → Prop
 
 opaque Isa : World → Entity → Entity → Prop
 
@@ -53,8 +56,6 @@ opaque Jeokyong : World → Entity → Prop
 
 opaque Oegukhwangeoraehaedang : World → Entity → Prop
 
-opaque Je6jo1hangjoe : World → Entity → Entity → Prop
-
 opaque Yeongyeokbak : World → Entity → Entity → Prop
 
 opaque Yeongyeokansojae : World → Entity → Prop
@@ -62,8 +63,6 @@ opaque Yeongyeokansojae : World → Entity → Prop
 opaque Jaeoegonggwandeung : World → Entity → Prop
 
 opaque Beopin : World → Entity → Prop
-
-opaque Haengwi2jo1ho : World → Entity → Prop
 
 opaque Gaeinbeopindanche : World → Entity → Prop
 
@@ -130,7 +129,7 @@ def A3.N2 : NormB (Entity) :=
   { src := "L010588.A3.P2"
     kind := .declaration
     subject := fun w x => (Ibeop w x)
-    cond := fun w x => (∃ y : Entity, (∃ e : Entity, ((Oegukin w x) ∧ Sym.Actor w e x ∧ (Je6jo1hangjoe w x y))))
+    cond := fun w x => (∃ y : Entity, (∃ e : Entity, ((Oegukin w x) ∧ Sym.Actor w e x ∧ (QJoe (.ref "L010588.A6.P1") w x y))))
     act := fun w x => (Jeokyong w x)
     alt := fun w x => (∃ y : Entity, (∃ t : Entity, ((Yeongyeokbak w x t) ∧ (Jaeoegonggwandeung w y) ∧ (Gukmin w y) ∧ (Yeongyeokansojae w x)))) }
 
@@ -138,21 +137,21 @@ def A5_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L010588.A5_2.P1"
     kind := .prohibition
     subject := fun w (x, y, c, e) => (Gaein w x)
-    cond := fun w (x, y, c, e) => ((Gaeinbeopindanche w y) ∧ (∃ b : Entity, ((Haengwi2jo1ho w b) ∧ (Haengwi2jo1howa w b y) ∧ (Jeongalmyeonseomokjeok w x y) ∧ (Jaesan w c))))
+    cond := fun w (x, y, c, e) => ((Gaeinbeopindanche w y) ∧ (∃ b : Entity, ((HaengwiQ (.ref "L010588.A2.I1") w b) ∧ (HaengwiQWa (.ref "L010588.A2.I1") w b y) ∧ (Jeongalmyeonseomokjeok w x y) ∧ (Jaesan w c))))
     act := fun w (x, y, c, e) => (∃ e : Entity, ((Jageumjaesanjegong1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e c)) }
 
 def A5_2.N2 : NormB (Entity × Entity) :=
   { src := "L010588.A5_2.P2"
     kind := .prohibition
     subject := fun w (x, c) => (Gaein w x)
-    cond := fun w (x, c) => ((Jaesan w c) ∧ (∃ y : Entity, ((Gaeinbeopindanche w y) ∧ (∃ b : Entity, ((Haengwi2jo1ho w b) ∧ (Haengwi2jo1howa w b y) ∧ (Jeongalmyeonseomokjeok w x y))))))
+    cond := fun w (x, c) => ((Jaesan w c) ∧ (∃ y : Entity, ((Gaeinbeopindanche w y) ∧ (∃ b : Entity, ((HaengwiQ (.ref "L010588.A2.I1") w b) ∧ (HaengwiQWa (.ref "L010588.A2.I1") w b y) ∧ (Jeongalmyeonseomokjeok w x y))))))
     act := fun w (x, c) => (∃ e : Entity, (((Jageumjaesanmojip1 w e) ∨ (Jageumjaesanunbanbogwan1 w e)) ∧ Sym.Actor w e x ∧ Sym.Content w e c)) }
 
 def A5_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L010588.A5_2.P3"
     kind := .prohibition
     subject := fun w (x, y, a, e) => (Gaein w x)
-    cond := fun w (x, y, a, e) => ((Gaeinbeopindanche w y) ∧ (Jeongalmyeonseomokjeok w x y) ∧ (Haengwi w a) ∧ (Je1hangje2hanghaengwi w a))
+    cond := fun w (x, y, a, e) => ((Gaeinbeopindanche w y) ∧ (Jeongalmyeonseomokjeok w x y) ∧ (Haengwi w a) ∧ (QQHaengwi (.ref "L010588.A5_2.P1") (.ref "L010588.A5_2.P2") w a))
     act := fun w (x, y, a, e) => (∃ e : Entity, ((Gangyottoneungwonyu1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e a)) }
 
 end Lawlean.Sym.L010588

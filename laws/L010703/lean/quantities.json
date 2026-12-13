@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "index": 1,
+  "ordinal": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수15",
+   "owner": "A5.N2",
+   "src": "L010703.A5.P2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제1심선고기한",
+   "owner": "A9_2.N2",
+   "src": "L010703.A9_2.P1",
+   "status": "ordinal"
+  }
+ ]
+}

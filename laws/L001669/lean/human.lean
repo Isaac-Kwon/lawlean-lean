@@ -35,9 +35,6 @@ opaque «절차고지/1» : World → Entity → Prop
 opaque «정식재판» : World → Entity → Prop
 opaque «정식재판청구가능/1» : World → Entity → Prop
 opaque «정식재판청구의사» : World → Entity → Prop
-opaque «제7조제3항적용» : World → Entity → Entity → Prop
-opaque «제8조의2적용» : World → Entity → Prop
-opaque «제8조의2제2항적용» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출받음» : World → Entity → Entity → Prop
 opaque «준용/2» : World → Entity → Entity → Prop
@@ -52,10 +49,14 @@ opaque «표시» : World → Entity → Prop
 opaque «피고인/1» : World → Entity → Prop
 opaque «피고인등/1» : World → Entity → Prop
 opaque «필요하다고인정» : World → Entity → Prop
-opaque «형사소송법477조집행/1» : World → Entity → Prop
 opaque «형의집행» : World → Entity → Entity → Prop
 opaque «형의집행정지» : World → Entity → Prop
 opaque «형집행» : World → Entity → Prop
+
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□적용/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□집행» : Quantity.Value → World → Entity → Prop
 
 opaque «심판목적» : World → Entity → Entity → Prop
 
@@ -205,12 +206,6 @@ opaque «증거조사참여» : World → Entity → Entity → Prop
 
 opaque «의견진술» : World → Entity → Entity → Prop
 
-opaque «형사소송법310조적용» : World → Entity → Prop
-
-opaque «형사소송법312조3항적용» : World → Entity → Prop
-
-opaque «형사소송법313조적용» : World → Entity → Prop
-
 opaque «범죄» : World → Entity → Prop
 
 opaque «송달» : World → Entity → Prop
@@ -297,8 +292,6 @@ opaque «관할법원» : World → Entity → Prop
 
 opaque «기한내» : World → Entity → Entity → Prop
 
-opaque «제11조5항경우» : World → Entity → Prop
-
 opaque «효력상실» : World → Entity → Prop
 
 opaque «정식재판청구판결» : World → Entity → Entity → Prop
@@ -336,8 +329,6 @@ opaque «집행종료» : World → Entity → Prop
 opaque «집행정지허가» : World → Entity → Entity → Prop
 
 opaque «통지» : World → Entity → Entity → Prop
-
-opaque «형사소송법477조집행» : World → Entity → Entity → Prop
 
 opaque «특별규정» : World → Entity → Prop
 
@@ -630,7 +621,7 @@ def A10.N1 : NormB (Entity) :=
     --| 조건: 즉결심판절차 (사건 e 는 즉결심판절차에 의한 처리 (x 는 판사))
     cond := fun w x => («즉결심판절차/1» w x)
     --| 행위: 형사소송법310조적용 (x 는 형사소송법 제310조의 규정이 적용되는 절차 (외부 조문 적용 대상)), 형사소송법312조3항적용 (x 는 형사소송법 제312조제3항의 규정이 적용되는 절차), 형사소송법313조적용 (x 는 형사소송법 제313조의 규정이 적용되는 절차)
-    act := fun w x => ¬ ((«형사소송법310조적용» w x) ∨ («형사소송법312조3항적용» w x) ∨ («형사소송법313조적용» w x)) }
+    act := fun w x => ¬ ((«□적용» (.ref "L001671.A310") w x) ∨ («□적용» (.ref "L001671.A312.P3") w x) ∨ («□적용» (.ref "L001671.A313") w x)) }
 
 --| 즉결심판에 관한 절차법 · L001669.A11.P1 · 규범 N1 (obligation)
 --| 원문 주체가 생략되어 있어 '고지'의 행위자를 법원사무관등으로 둠. 원문상 선고 주체는 법원(판사)임
@@ -676,11 +667,11 @@ def A11.N4 : NormB (Entity × Entity) :=
     --| 주체: 법원사무관등 (x 는 법원사무관·법원주사·법원주사보·법원서기)
     subject := fun w (x, i) => («법원사무관등» w x)
     --| 조건: -
-    cond := fun w (x, i) => ((∃ j : Entity, («제7조제3항적용» w j i)) ∨ («제8조의2적용» w i))
+    cond := fun w (x, i) => ((∃ j : Entity, («□적용/1.2» (.ref "L001669.A7.P3") w j i)) ∨ («□적용» (.ref "L001669.A8_2") w i))
     --| 행위: 송달 (x 는 송달), 피고인 (x 는 사건 y 의 피고인), 즉결심판서 (x 는 즉결심판서 (선고 내용을 적은 문서)), 부기 (x 는 y 에 덧붙여 적은 사항), 정식재판청구가능 (x 는 사건 y 에 대해 7일 이내 정식재판을 청구할 수 있음)
     act := fun w (x, i) => (∃ e2 c : Entity, ((«송달» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto8 : Entity, ((«피고인/1» w auto8) ∧ Sym.«상대방» w e2 auto8)) ∧ Sym.«대상» w e2 c ∧ («즉결심판서» w c) ∧ (∃ auto9 : Entity, ((«정식재판청구가능/1» w auto9) ∧ («부기» w c auto9))) ∧ («고지» w e2)))
     --| 면제: 즉결심판서등본송달요구없음 (피고인등 x 가 사건 y 에 대해 등본 송달을 요하지 않는다는 뜻을 미리 표시함), 피고인등 (피고인 또는 즉결심판출석통지서를 받은 자 (이하 피고인등))
-    exempt := fun w (x, i) => (∃ e0 : Entity, ((∃ auto10 : Entity, ((«피고인등/1» w auto10) ∧ («즉결심판서등본송달요구없음» w auto10 i))) ∧ («제8조의2제2항적용» w i))) }
+    exempt := fun w (x, i) => (∃ e0 : Entity, ((∃ auto10 : Entity, ((«피고인등/1» w auto10) ∧ («즉결심판서등본송달요구없음» w auto10 i))) ∧ («□적용» (.ref "L001669.A8_2.P2") w i))) }
 
 --| 즉결심판에 관한 절차법 · L001669.A11.P5 · 규범 N5 (permission)
 def A11.N5 : NormB (Entity × Entity × Entity) :=
@@ -735,7 +726,7 @@ def A14.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 경찰서장 (x 는 경찰서장)
     subject := fun w (x, k, a, e) => («경찰서장» w x)
     --| 조건: 제11조5항경우 (x 는 제11조제5항의 경우 (무죄·면소·공소기각이 명백하여 선고·고지한 경우)), 선고고지 (사건 k 에 대한 즉결심판의 선고·고지 (k 는 사건, a 는 그 날짜))
-    cond := fun w (x, k, a, e) => ((«제11조5항경우» w k) ∧ («선고고지» w k a))
+    cond := fun w (x, k, a, e) => ((«□경우» (.ref "L001669.A11.P5") w k) ∧ («선고고지» w k a))
     --| 행위: 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 기한내 (사건 e 는 사건 a 로부터 7일 이내에 있음)
     act := fun w (x, k, a, e) => (∃ e : Entity, ((«청구» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«정식재판» w auto14) ∧ Sym.«대상» w e auto14)) ∧ («기한내» w e a))) }
 
@@ -746,7 +737,7 @@ def A14.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 경찰서장 (x 는 경찰서장)
     subject := fun w (x, e, d, a) => («경찰서장» w x)
     --| 조건: 제11조5항경우 (x 는 제11조제5항의 경우 (무죄·면소·공소기각이 명백하여 선고·고지한 경우)), 승인 (사건 e 는 검사의 승인을 얻는 행위), 검사 (x 는 검사)
-    cond := fun w (x, e, d, a) => (∃ k : Entity, ((«제11조5항경우» w k) ∧ («승인/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto15 : Entity, ((«검사» w auto15) ∧ Sym.«상대방» w e auto15))))
+    cond := fun w (x, e, d, a) => (∃ k : Entity, ((«□경우» (.ref "L001669.A11.P5") w k) ∧ («승인/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto15 : Entity, ((«검사» w auto15) ∧ Sym.«상대방» w e auto15))))
     --| 행위: 제출 (사건 e 는 서면 d 를 상대에게 제출하는 행위), 판사 (x 는 판사), 정식재판청구서 (x 는 정식재판청구서 (정식재판을 청구하는 서면))
     act := fun w (x, e, d, a) => (∃ e2 : Entity, ((«제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto16 : Entity, ((«판사» w auto16) ∧ Sym.«상대방» w e2 auto16)) ∧ (∃ auto17 : Entity, ((«정식재판청구서» w auto17) ∧ Sym.«대상» w e2 auto17)))) }
 
@@ -866,7 +857,7 @@ def A18.N4 : NormB (Entity × Entity) :=
     --| 조건: 통지 (사건 e 로 검사에게 집행 불가 사실을 알림)
     cond := fun w (x, e) => (∃ e0 : Entity, ((«통지/1» w e0) ∧ Sym.«상대방» w e0 x))
     --| 행위: 형사소송법477조집행 (검사가 형사소송법 제477조에 의해 집행함)
-    act := fun w (x, e) => (∃ e : Entity, ((«형사소송법477조집행/1» w e) ∧ Sym.«행위자» w e x)) }
+    act := fun w (x, e) => (∃ e : Entity, ((«□집행» (.ref "L001671.A477") w e) ∧ Sym.«행위자» w e x)) }
 
 --| 즉결심판에 관한 절차법 · L001669.A18.P4 · 규범 N5 (obligation)
 def A18.N5 : NormB (Entity × Entity) :=

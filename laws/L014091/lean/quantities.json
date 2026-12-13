@@ -1,0 +1,86 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "index": 3,
+  "ordinal": 1,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ]
+   ],
+   "id": "A29.P1",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L014091.A29.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항외용어",
+   "owner": "A2.N5",
+   "src": "L014091.A2.P2",
+   "status": "typed",
+   "stem": "□외용어",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014091.A2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자제공",
+   "owner": "A12.N3",
+   "src": "L014091.A12.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "사유1",
+   "owner": "A26.N3",
+   "src": "L014091.A26.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "사유2",
+   "owner": "A26.N3",
+   "src": "L014091.A26.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "사유3",
+   "owner": "A26.N3",
+   "src": "L014091.A26.P2",
+   "status": "index"
+  }
+ ]
+}

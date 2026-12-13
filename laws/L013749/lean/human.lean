@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013749
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «관할행정구역» : World → Entity → Prop
 opaque «기관법인단체장» : World → Entity → Prop
 opaque «기본방향및정책» : World → Entity → Prop
@@ -35,6 +34,9 @@ opaque «필요사항» : World → Entity → Prop
 opaque «환전/1» : World → Entity → Prop
 opaque «환전/3» : World → Entity → Entity → Entity → Prop
 opaque «환전대행/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «반기종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «형» : World → Entity → Prop
 
@@ -171,8 +173,6 @@ opaque «취소» : World → Entity → Prop
 opaque «등록취소» : World → Entity → Entity → Prop
 
 opaque «거짓부정등록» : World → Entity → Entity → Prop
-
-opaque «제10조위반» : World → Entity → Entity → Prop
 
 opaque «재등록금지» : World → Entity → Entity → Entity → Prop
 
@@ -538,7 +538,7 @@ def A4.N2 : NormB (Entity) :=
     --| 조건: 지역사랑상품권 (x 는 지역사랑상품권)
     cond := fun w i => («지역사랑상품권» w i)
     --| 행위: 유효기간 (x 상품권의 유효기간이 기한 y)
-    act := fun w i => (∃ auto1 : Entity, ((«5년» w auto1) ∧ («유효기간» w i auto1)))
+    act := fun w i => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 5 })) ∧ («유효기간» w i auto1)))
     --| 면제: 지방자치단체장 (x 는 지방자치단체의 장), 발행 (e 는 개체 x 를 발행하는 사건), 권리침해아님 (소지자 등의 권리를 침해하지 아니하는 범위), 조례
     exempt := fun w i => (∃ x : Entity, ((«지방자치단체장» w x) ∧ (∃ e : Entity, ((«발행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "소지자 등의 권리를 침해하지 아니하는 범위" "L013749.A4.P2" w i) ∧ («조례» w i))))) }
 
@@ -624,7 +624,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지방자치단체장 (x 는 지방자치단체의 장)
     subject := fun w (x, y, e) => (∃ b : Entity, ((«지방자치단체장» w b) ∧ Sym.«행위자» w x b))
     --| 조건: 가맹점 (x 는 제7조제1항에 따라 등록한 가맹점이다), 거짓부정등록 (x 가 거짓이나 그 밖의 부정한 방법으로 가맹점 y 의 등록을 한 상태), 등록제한해당 (x 가 제7조제2항제3호의 등록 제한업종 또는 등록 제한사업체를 영위하는 상태), 제10조위반 (x 가 제10조를 위반하는 행위를 한 상태 (행위 y))
-    cond := fun w (x, y, e) => (∃ g : Entity, ((«가맹점» w g) ∧ Sym.«대상» w y g ∧ ((«거짓부정등록» w x g) ∨ (OT.evaluative "등록 제한업종이나 등록 제한사업체를 영위하는 경우" "L013749.A8.P1.I2" w g) ∨ (∃ z : Entity, («제10조위반» w g z)))))
+    cond := fun w (x, y, e) => (∃ g : Entity, ((«가맹점» w g) ∧ Sym.«대상» w y g ∧ ((«거짓부정등록» w x g) ∨ (OT.evaluative "등록 제한업종이나 등록 제한사업체를 영위하는 경우" "L013749.A8.P1.I2" w g) ∨ (∃ z : Entity, («□위반» (.ref "L013749.A10") w g z)))))
     --| 행위: 등록취소 (e 는 사건, c 는 가맹점 등록을 취소하는 행위)
     act := fun w (x, y, e) => (∃ e : Entity, ((«등록취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 면제: -
@@ -783,7 +783,7 @@ def A14.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 발행실적보고서 (d 는 반기별 발행실적 보고서이다), 행정안전부장관 (y 는 행정안전부장관이다)
     cond := fun w (x, d, y, a) => ((«발행실적보고서» w d) ∧ («행정안전부장관» w y))
     --| 행위: 보고서작성 (사건 e 로 x 가 d 를 작성한다), 발행실적산정방법, 반기종료후1개월이내 (사건 a 가 사건 e 보다 반기 종료 후 1개월 이내에 일어난다)
-    act := fun w (x, d, y, a) => (∃ e : Entity, ((«보고서작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («발행실적산정방법» w d) ∧ (∃ f : Entity, ((«제출» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«대상» w f d ∧ (Sym.timely "매 반기 종료 후 1개월 이내에" "L013749.A14" w a f))))) }
+    act := fun w (x, d, y, a) => (∃ e : Entity, ((«보고서작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («발행실적산정방법» w d) ∧ (∃ f : Entity, ((«제출» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«대상» w f d ∧ («반기종료후□» (.bound .le (.period { months := 1 })) w a f))))) }
 
 --| 지역사랑상품권 이용 활성화에 관한 법률 · L013749.A15_2.P1 · 규범 N1 (declaration)
 --| 병렬 1/2; 기간은 대통령령 위임

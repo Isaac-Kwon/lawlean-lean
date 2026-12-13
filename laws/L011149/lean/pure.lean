@@ -48,6 +48,9 @@ opaque Pyeongga1 : World → Entity → Prop
 opaque Hyeopjojiwonyocheong4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Hwakin1 : World → Entity → Prop
 
+opaque QDoip : Quantity.Value → World → Entity → Prop
+opaque QJijeong : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeok : World → Entity → Entity → Prop
 
 opaque Gukbangjeongbohwasahang : World → Entity → Prop
@@ -175,8 +178,6 @@ opaque Guseongunyeong : World → Entity → Entity → Prop
 opaque Jineungjeongbohwachaekimgwanjohang : World → Entity → Prop
 
 opaque Gukbangjeongbogisulakitekcheo : World → Entity → Prop
-
-opaque Jeonjajeongbubeopje46jodoip : World → Entity → Prop
 
 opaque Jakjeonhwangyeong : World → Entity → Prop
 
@@ -455,8 +456,6 @@ def Daetongryeongryeongwiim.delegated : Delegated Unit :=
   { src := "L011149.A24.P1", instrument := "대통령령", what := "지정의 바에 따른 절차와 방법" }
 
 opaque Jijeongchwiso : World → Entity → Entity → Prop
-
-opaque Je1hangjijeong : World → Entity → Prop
 
 opaque Chwisosayu : World → Entity → Entity → Prop
 
@@ -746,7 +745,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011149.A8.P1"
     kind := .obligation
     subject := fun w (x, a, i) => (Gukbangbujanggwan w x)
-    cond := fun w (x, a, i) => ((Jeonjajeongbubeopje46jodoip w i) ∧ (Gukbangjeongbogisulakitekcheo w i))
+    cond := fun w (x, a, i) => ((QDoip (.ref "L009199.A46") w i) ∧ (Gukbangjeongbogisulakitekcheo w i))
     act := fun w (x, a, i) => (∃ a : Entity, ((Doipunyeong w a i) ∧ Sym.Actor w a x ∧ Sym.Object w a i ∧ (Gijun w a) ∧ (Jakjeonhwangyeong w a))) }
 
 def A8.N2 : NormB (Entity × Entity × Entity) :=
@@ -1105,7 +1104,7 @@ def A24.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L011149.A24.P2"
     kind := .power
     subject := fun w (x, z, i) => (Gukbangbujanggwan w x)
-    cond := fun w (x, z, i) => ((Bunyabyeoljeonmungisuljiwongigwan w z) ∧ (Je1hangjijeong w z) ∧ (Chwisosayu w z i) ∧ ((Geojitbujeongjijeong w z) ∨ (Jijeongyogeonbulchungjok w z) ∨ (OT.evaluative "현저히 부당하게 된 경우" "L011149.A24.P2.I3" w z)))
+    cond := fun w (x, z, i) => ((Bunyabyeoljeonmungisuljiwongigwan w z) ∧ (QJijeong (.ref "L011149.A24.P1") w z) ∧ (Chwisosayu w z i) ∧ ((Geojitbujeongjijeong w z) ∨ (Jijeongyogeonbulchungjok w z) ∨ (OT.evaluative "현저히 부당하게 된 경우" "L011149.A24.P2.I3" w z)))
     act := fun w (x, z, i) => (∃ e : Entity, ((Jijeongchwiso1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e z)) }
 
 def A25.N1 : NormB (Entity × Entity) :=

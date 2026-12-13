@@ -25,7 +25,6 @@ opaque «시행/1» : World → Entity → Prop
 opaque «식품의약품안전처장» : World → Entity → Prop
 opaque «실시» : World → Entity → Prop
 opaque «심의» : World → Entity → Entity → Prop
-opaque «약사법제82조수수료» : World → Entity → Entity → Prop
 opaque «연계활용/1» : World → Entity → Prop
 opaque «예방/1» : World → Entity → Prop
 opaque «예산» : World → Entity → Prop
@@ -51,6 +50,9 @@ opaque «품목허가» : World → Entity → Prop
 opaque «희귀질환관리교육홍보사업/1» : World → Entity → Prop
 opaque «희귀질환자식품» : World → Entity → Prop
 opaque «희귀질환특성별» : World → Entity → Prop
+
+opaque «□수수료» : Quantity.Value → World → Entity → Entity → Prop
+opaque «유효기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «소» : World → Entity → Prop
 
@@ -415,8 +417,6 @@ opaque «품목허가신청» : World → Entity → Entity → Prop
 opaque «우선허가» : World → Entity → Entity → Prop
 
 opaque «허가제출자료기준» : World → Entity → Entity → Prop
-
-opaque «유효기간10년» : World → Entity → Prop
 
 opaque «임상시험지원» : World → Entity → Entity → Prop
 
@@ -1211,7 +1211,7 @@ def A19.N4 : NormB (Entity × Entity) :=
     --| 조건: 희귀의약품 (제19조 괄호 정의: 희귀질환을 진단·치료하기 위한 목적으로 사용되는 의약품으로 식품의약품안전처장이 정하는 것)
     cond := fun w (x, i) => ((«희귀의약품» w i) ∧ («품목허가» w i))
     --| 행위: 유효기간10년 (x 는 희귀의약품 품목허가의 유효기간이 10년인 것)
-    act := fun w (x, i) => («유효기간10년» w i) }
+    act := fun w (x, i) => («유효기간□» (.period { years := 10 }) w i) }
 
 --| 희귀질환관리법 · L012443.A19.I5 · 규범 N5 (permission)
 --| 약사법 제34조 임상시험 실시 시 지원 가능
@@ -1233,7 +1233,7 @@ def A19.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, c) => («식품의약품안전처장» w x)
     --| 조건: 희귀의약품 (제19조 괄호 정의: 희귀질환을 진단·치료하기 위한 목적으로 사용되는 의약품으로 식품의약품안전처장이 정하는 것)
-    cond := fun w (x, i, c) => ((«희귀의약품» w i) ∧ («약사법제82조수수료» w c i))
+    cond := fun w (x, i, c) => ((«희귀의약품» w i) ∧ («□수수료» (.ref "L001783.A82") w c i))
     --| 행위: 수수료감면 (c 는 약사법 제82조에 따른 승인·사전검토·허가 신청 등 수수료 감면 내용)
     act := fun w (x, i, c) => (∃ e : Entity, ((«수수료감면» w c i) ∧ Sym.«행위자» w e x)) }
 

@@ -1,14 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T10ilinae",
-   "term": "<<10일이내>>"
-  },
-  {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
-  },
-  {
    "ident": "T3geupisang5geupihajikwibojik",
    "term": "<<3급이상5급이하직위보직>>"
   },
@@ -21,16 +13,68 @@
    "term": "<<5급이하지방공무원>>"
   },
   {
-   "ident": "T5nyeonisang",
-   "term": "<<5년이상>>"
-  },
-  {
    "ident": "T7geupihagongmuwon",
    "term": "<<7급이하공무원>>"
   },
   {
-   "ident": "T7myeonginae",
-   "term": "<<7명이내>>"
+   "ident": "QQGwonhan",
+   "term": "<<□□권한>>"
+  },
+  {
+   "ident": "QQJeokyong",
+   "term": "<<□□적용>>"
+  },
+  {
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
+  },
+  {
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QEttareum",
+   "term": "<<□에따름>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QWiban12",
+   "term": "<<□위반/1.2>>"
+  },
+  {
+   "ident": "QJa",
+   "term": "<<□자>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJeokyongbaeje",
+   "term": "<<□적용배제>>"
+  },
+  {
+   "ident": "QJehanwiban",
+   "term": "<<□제한위반>>"
+  },
+  {
+   "ident": "QJochipilyo",
+   "term": "<<□조치필요>>"
+  },
+  {
+   "ident": "QCheorijeolchajeokyong",
+   "term": "<<□처리절차적용>>"
+  },
+  {
+   "ident": "QCheonggu",
+   "term": "<<□청구>>"
+  },
+  {
+   "ident": "QTongbo",
+   "term": "<<□통보>>"
   },
   {
    "ident": "Gagongsaneopyukseong",
@@ -1061,10 +1105,6 @@
    "term": "<<공익법인규정적용>>"
   },
   {
-   "ident": "Gongiksaeopbeop78jojunyong",
-   "term": "<<공익사업법78조준용>>"
-  },
-  {
    "ident": "Gongikwiwonjagyeok",
    "term": "<<공익위원자격>>"
   },
@@ -1107,6 +1147,10 @@
   {
    "ident": "Gongpoyejeong",
    "term": "<<공포예정>>"
+  },
+  {
+   "ident": "GongpojeonQ",
+   "term": "<<공포전□>>"
   },
   {
    "ident": "Gongpyo",
@@ -2157,12 +2201,12 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan10nyeondanwi",
-   "term": "<<기간10년단위>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
-   "ident": "Gigan10nyeoninae",
-   "term": "<<기간10년이내>>"
+   "ident": "GiganQDanwi",
+   "term": "<<기간□단위>>"
   },
   {
    "ident": "Gigandaeche",
@@ -2313,8 +2357,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan7ilinae",
-   "term": "<<기한7일이내>>"
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
   },
   {
    "ident": "Gihannae",
@@ -2601,12 +2645,8 @@
    "term": "<<다수>>"
   },
   {
-   "ident": "Daeumhoegyeyeondosijak1gaewoljeon",
-   "term": "<<다음회계연도시작1개월전>>"
-  },
-  {
-   "ident": "Daeumhoegyeyeondosijak1gaewoljeon1",
-   "term": "<<다음회계연도시작1개월전/1>>"
+   "ident": "DaeumhoegyeyeondosijakQJeon",
+   "term": "<<다음회계연도시작□전>>"
   },
   {
    "ident": "Dangyejeokjochi",
@@ -3733,10 +3773,6 @@
    "term": "<<문화예술의섬>>"
   },
   {
-   "ident": "Munhwayesuljinheungbeopje9joje1hang",
-   "term": "<<문화예술진흥법제9조제1항>>"
-  },
-  {
    "ident": "Munhwacheyukgwangwangburyeongsahang",
    "term": "<<문화체육관광부령사항>>"
   },
@@ -4001,8 +4037,8 @@
    "term": "<<변경내용>>"
   },
   {
-   "ident": "Byeongyeongilhu1nyeon",
-   "term": "<<변경일후1년>>"
+   "ident": "ByeongyeongilhuQ",
+   "term": "<<변경일후□>>"
   },
   {
    "ident": "Byeongyeongjeokyong",
@@ -4393,8 +4429,8 @@
    "term": "<<부지사>>"
   },
   {
-   "ident": "Bujisa1myeonggukgagongmuwonimmyeong",
-   "term": "<<부지사1명국가공무원임명>>"
+   "ident": "BujisaQGukgagongmuwonimmyeong",
+   "term": "<<부지사□국가공무원임명>>"
   },
   {
    "ident": "Bujisasusamubunjang",
@@ -4547,10 +4583,6 @@
   {
    "ident": "Sariphakgyobeopjeokyong",
    "term": "<<사립학교법적용>>"
-  },
-  {
-   "ident": "Sariphakgyobeopje40jojeokyong",
-   "term": "<<사립학교법제40조적용>>"
   },
   {
    "ident": "Sariphakgyoseolchigyeongyeong",
@@ -4937,10 +4969,6 @@
    "term": "<<산업단지관리절차>>"
   },
   {
-   "ident": "Saneopipjibeop26jojunyong",
-   "term": "<<산업입지법26조준용>>"
-  },
-  {
    "ident": "Saneopipjibeopgwonhan",
    "term": "<<산업입지법권한>>"
   },
@@ -5133,8 +5161,8 @@
    "term": "<<선거구선거사무>>"
   },
   {
-   "ident": "Seongeogueupmyeondong3gaeisang",
-   "term": "<<선거구읍면동3개이상>>"
+   "ident": "SeongeogueupmyeondongQ",
+   "term": "<<선거구읍면동□>>"
   },
   {
    "ident": "Seongeoguhoekjeongwiwonhoejeongham",
@@ -7797,8 +7825,8 @@
    "term": "<<임기>>"
   },
   {
-   "ident": "Imgi3nyeon",
-   "term": "<<임기3년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
    "ident": "Imginae",
@@ -7983,10 +8011,6 @@
   {
    "ident": "Jageumchaip",
    "term": "<<자금차입>>"
-  },
-  {
-   "ident": "Jadongchagwanribeopje47joje1hangje2hanggwonhan",
-   "term": "<<자동차관리법제47조제1항제2항권한>>"
   },
   {
    "ident": "Jadongchadeungrokja",
@@ -8421,8 +8445,8 @@
    "term": "<<재의요구>>"
   },
   {
-   "ident": "Jaejeok3bunui2uigyeol",
-   "term": "<<재적3분의2의결>>"
+   "ident": "JaejeokQUigyeol",
+   "term": "<<재적□의결>>"
   },
   {
    "ident": "Jaejeokgwabanchulseok",
@@ -8661,8 +8685,8 @@
    "term": "<<정년>>"
   },
   {
-   "ident": "Jeongnyeon60se",
-   "term": "<<정년60세>>"
+   "ident": "JeongnyeonQ",
+   "term": "<<정년□>>"
   },
   {
    "ident": "Jeongdang",
@@ -8793,10 +8817,6 @@
    "term": "<<정함/1>>"
   },
   {
-   "ident": "Je198jowiban",
-   "term": "<<제198조위반>>"
-  },
-  {
    "ident": "Je1deunggeupjihasujawonbojeonjigu",
    "term": "<<제1등급지하수자원보전지구>>"
   },
@@ -8805,52 +8825,12 @@
    "term": "<<제1항2항수립변경폐지>>"
   },
   {
-   "ident": "Je1hanggyeongu",
-   "term": "<<제1항경우>>"
-  },
-  {
-   "ident": "Je1hangettareum",
-   "term": "<<제1항에따름>>"
-  },
-  {
-   "ident": "Je1hangjochipilyo",
-   "term": "<<제1항조치필요>>"
-  },
-  {
-   "ident": "Je1hangcheonggu",
-   "term": "<<제1항청구>>"
-  },
-  {
    "ident": "Je1hanghaedangja",
    "term": "<<제1항해당자>>"
   },
   {
-   "ident": "Je225joje1hoja",
-   "term": "<<제225조제1호자>>"
-  },
-  {
    "ident": "Je2hangje3hangsahang",
    "term": "<<제2항제3항사항>>"
-  },
-  {
-   "ident": "Je2hangtongbo",
-   "term": "<<제2항통보>>"
-  },
-  {
-   "ident": "Je355jo3hangwiban",
-   "term": "<<제355조3항위반>>"
-  },
-  {
-   "ident": "Je355joje3hangwiban",
-   "term": "<<제355조제3항위반>>"
-  },
-  {
-   "ident": "Je356jo2hangwiban",
-   "term": "<<제356조2항위반>>"
-  },
-  {
-   "ident": "Je358jo1hangjehanwiban",
-   "term": "<<제358조1항제한위반>>"
   },
   {
    "ident": "Je4joje1hangje1hohakgyo",
@@ -9757,10 +9737,6 @@
    "term": "<<지방공기업법적용배제>>"
   },
   {
-   "ident": "Jibanggonggieopbeopje49joje3hang",
-   "term": "<<지방공기업법제49조제3항>>"
-  },
-  {
    "ident": "Jibanggonggieophaengwi",
    "term": "<<지방공기업행위>>"
   },
@@ -9807,10 +9783,6 @@
   {
    "ident": "Jibanggyoyukjaejeonggyobugeum",
    "term": "<<지방교육재정교부금>>"
-  },
-  {
-   "ident": "Jibanggyoyukjaejeonggyobugeumbeopje11jo",
-   "term": "<<지방교육재정교부금법제11조>>"
   },
   {
    "ident": "Jibanggyotongwiwonhoe",
@@ -9909,10 +9881,6 @@
    "term": "<<지방자치법읍면동규정>>"
   },
   {
-   "ident": "Jibangjachibeopje139jo1hangjeokyong",
-   "term": "<<지방자치법제139조1항적용>>"
-  },
-  {
    "ident": "Jibangjachibeopjunyong",
    "term": "<<지방자치법준용>>"
   },
@@ -9927,10 +9895,6 @@
   {
    "ident": "Jibangjachibungwonteukbyeolbeop",
    "term": "<<지방자치분권특별법>>"
-  },
-  {
-   "ident": "Jibangjaejeongbeopje11jojeokyong",
-   "term": "<<지방재정법제11조적용>>"
   },
   {
    "ident": "Jibangchae",
@@ -10225,6 +10189,10 @@
    "term": "<<지정후십년경과>>"
   },
   {
+   "ident": "JicheeopiQ",
+   "term": "<<지체없이□>>"
+  },
+  {
    "ident": "Jihabaesu",
    "term": "<<지하배수>>"
   },
@@ -10297,14 +10265,6 @@
    "term": "<<지하수법>>"
   },
   {
-   "ident": "Jihasubeop10jo1hangsayu",
-   "term": "<<지하수법10조1항사유>>"
-  },
-  {
-   "ident": "Jihasubeop30joui3jeokyongbaeje",
-   "term": "<<지하수법30조의3적용배제>>"
-  },
-  {
    "ident": "Jihasubeopgyujeong",
    "term": "<<지하수법규정>>"
   },
@@ -10315,18 +10275,6 @@
   {
    "ident": "Jihasubeopjeokyongbaeje",
    "term": "<<지하수법적용배제>>"
-  },
-  {
-   "ident": "Jihasubeopje12jo13jojeokyong",
-   "term": "<<지하수법제12조13조적용>>"
-  },
-  {
-   "ident": "Jihasubeopje30joui2",
-   "term": "<<지하수법제30조의2>>"
-  },
-  {
-   "ident": "Jihasubeopje6joui2",
-   "term": "<<지하수법제6조의2>>"
   },
   {
    "ident": "Jihasubeoppilsuchwisosayu",
@@ -10665,8 +10613,8 @@
    "term": "<<차입승인요청>>"
   },
   {
-   "ident": "Chanseong3bunui2",
-   "term": "<<찬성3분의2>>"
+   "ident": "ChanseongQ",
+   "term": "<<찬성□>>"
   },
   {
    "ident": "Chamyeo",
@@ -10967,14 +10915,6 @@
   {
    "ident": "Chulipgukgwanrigongmuwon",
    "term": "<<출입국관리공무원>>"
-  },
-  {
-   "ident": "Chulipgukgwanribeop46jo1hang1hocheorijeolchajeokyong",
-   "term": "<<출입국관리법46조1항1호처리절차적용>>"
-  },
-  {
-   "ident": "Chulipgukgwanribeop81jojeokyong",
-   "term": "<<출입국관리법81조적용>>"
   },
   {
    "ident": "Chulipgukgwanribeopgwataeryo",
@@ -12069,8 +12009,8 @@
    "term": "<<행정시>>"
   },
   {
-   "ident": "Haengjeongsi2gae",
-   "term": "<<행정시2개>>"
+   "ident": "HaengjeongsiQ",
+   "term": "<<행정시□>>"
   },
   {
    "ident": "Haengjeongsigwanhalgyoyukjiwoncheong",
@@ -12557,8 +12497,8 @@
    "term": "<<효력정지>>"
   },
   {
-   "ident": "Hubojadeungroksincheonggaesiilgwageo1nyeon",
-   "term": "<<후보자등록신청개시일과거1년>>"
+   "ident": "HubojadeungroksincheonggaesiilgwageoQ",
+   "term": "<<후보자등록신청개시일과거□>>"
   },
   {
    "ident": "Hyudaesayong",

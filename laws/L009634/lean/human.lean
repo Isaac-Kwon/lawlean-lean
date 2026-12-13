@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009634
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «결정내용» : World → Entity → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
 opaque «관계기관등» : World → Entity → Prop
@@ -621,7 +620,7 @@ def A6.N8 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, a) => True
     --| 행위: 위원임기 (위원 x 의 임기 기간 e), 연임 (사건 e 에서 위원 y 가 임기를 한 차례 연임한다)
-    act := fun w (x, a) => ((∃ auto4 : Entity, ((«3년» w auto4) ∧ («위원임기» w x auto4))) ∧ (∃ e : Entity, ((«연임/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«수1» w auto5) ∧ («횟수» w e auto5)))))) }
+    act := fun w (x, a) => ((∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 3 })) ∧ («위원임기» w x auto4))) ∧ (∃ e : Entity, ((«연임/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«수1» w auto5) ∧ («횟수» w e auto5)))))) }
 
 --| 노근리사건 희생자심사 및 명예회복에 관한 특별법 · L009634.A7.P1 · 규범 N1 (obligation)
 def A7.N1 : NormB (Entity × Entity) :=

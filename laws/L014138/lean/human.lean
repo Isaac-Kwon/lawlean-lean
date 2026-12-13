@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014138
 open Lawlean Lawlean.Sym
 
-opaque «20일이상» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
 opaque «경비지원/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «관리권자» : World → Entity → Prop
 opaque «권고/1» : World → Entity → Prop
@@ -525,8 +523,6 @@ opaque «제3자제공누설» : World → Entity → Entity → Prop
 
 opaque «수집업무수행자» : World → Entity → Prop
 
-opaque «제6조제4항위반» : World → Entity → Entity → Prop
-
 opaque «부정지원수령» : World → Entity → Prop
 
 opaque «부정방법» : World → Entity → Prop
@@ -870,7 +866,7 @@ def A9.N6 : NormB (Entity × Entity) :=
     --| 조건: 특별지역계획수립 (사건 e 는 특별지역계획을 수립하는 행위)
     cond := fun w (x, p) => ((«신청전» w x) ∧ («특별지역계획수립» w x p))
     --| 행위: 특별지역계획공고 (시ㆍ도지사가 특별지역계획을 20일 이상 공고함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, p) => (∃ e : Entity, ((«특별지역계획공고» w e p) ∧ Sym.«행위자» w e x ∧ (∃ auto12 : Entity, ((«20일이상» w auto12) ∧ («기간/2» w e auto12))))) }
+    act := fun w (x, p) => (∃ e : Entity, ((«특별지역계획공고» w e p) ∧ Sym.«행위자» w e x ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.bound .ge (.period { days := 20 }))) ∧ («기간/2» w e auto12))))) }
 
 --| 지역 산업위기 대응 및 지역경제 회복을 위한 특별법 · L014138.A9.P4 · 규범 N7 (obligation)
 --| 병렬 2/2; N6 과 동시 이행
@@ -981,7 +977,7 @@ def A10.N8 : NormB (Entity) :=
     --| 조건: 지정됨 (x 는 제10조에 따라 산업위기대응특별지역으로 지정되어 있음)
     cond := fun w y => («지정됨» w y)
     --| 행위: 지정기간 (지역 x 의 지정기간 y)
-    act := fun w y => (∃ auto15 : Entity, ((«2년» w auto15) ∧ («지정기간» w y auto15))) }
+    act := fun w y => (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { years := 2 })) ∧ («지정기간» w y auto15))) }
 
 --| 지역 산업위기 대응 및 지역경제 회복을 위한 특별법 · L014138.A10.P6 · 규범 N9 (power)
 def A10.N9 : NormB (Entity × Entity × Entity) :=
@@ -1416,7 +1412,8 @@ def A28 : SanctionB :=
     --| 부과 요건: 수집자료 (x 는 제6조제4항에 따라 수집된 자료ㆍ정보), 제3자제공누설 (사건 e 는 개체 i 를 제3자에게 제공ㆍ누설하는 행위), 목적외사용 (사건 e 에서 행위자가 개체 c 를 목적 외의 용도로 사용함)
     trigger := fun w x => (∃ e i : Entity, ((«수집자료» w i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ ((«제3자제공누설» w e i) ∨ («목적외사용» w e i))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 지역 산업위기 대응 및 지역경제 회복을 위한 특별법 · L014138 · 과태료 (필수, 산업통상부장관)
 def A29.P1 : SanctionB :=

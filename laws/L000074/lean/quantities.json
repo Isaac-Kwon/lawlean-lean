@@ -1,0 +1,172 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "index": 1,
+  "typed": 6,
+  "typed_denotes": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 100000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 10
+      }
+     }
+    ]
+   ],
+   "id": "A47",
+   "model_won": [
+    100000000
+   ],
+   "rule_won": [
+    100000000
+   ],
+   "src": "L000074.A47",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "3분의2이상",
+   "owner": "A9.N1",
+   "src": "L000074.A9.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 3,
+      "num": 2,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "3분의2이상",
+   "owner": "A9.N2",
+   "src": "L000074.A9.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 3,
+      "num": 2,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항제1호또는제5호사유",
+   "owner": "A13.N4",
+   "src": "L000074.A13.P3",
+   "status": "typed",
+   "stem": "□또는□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000074.A13.P2.I1"
+    },
+    {
+     "t": "ref",
+     "uid": "L000074.A13.P2.I5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A16.N6",
+   "src": "L000074.A16.P6",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "2명이상",
+   "owner": "A20.N2",
+   "src": "L000074.A20",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제22조제1항제5호의이사",
+   "owner": "A26.N2",
+   "src": "L000074.A26.P2",
+   "status": "typed",
+   "stem": "□의이사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000074.A22.P1.I5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "소집통지기간3일",
+   "owner": "A18.P1",
+   "src": "L000074.A18",
+   "status": "typed",
+   "stem": "소집통지기간□",
+   "values": [
+    {
+     "days": 3,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

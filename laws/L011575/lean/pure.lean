@@ -16,6 +16,8 @@ opaque Jakseong1 : World → Entity → Prop
 opaque Jigeup : World → Entity → Entity → Entity → Prop
 opaque Hoeuisojip1 : World → Entity → Prop
 
+opaque ChulseokQChanseong : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Gongyu : World → Entity → Prop
 
 opaque Sangho : World → Entity → Entity → Prop
@@ -96,8 +98,6 @@ opaque Hoeuisojip : World → Entity → Entity → Prop
 
 opaque Pilyoinjeong : World → Entity → Entity → Prop
 
-opaque T3bunui1isang : World → Entity → Prop
-
 opaque Yocheongbateum : World → Entity → Entity → Prop
 
 opaque Jeonggwan : World → Entity → Entity → Prop
@@ -109,8 +109,6 @@ opaque Jaejeokgwabansuchulseok : World → Entity → Entity → Prop
 opaque Chulseokgwabansuchanseong : World → Entity → Entity → Prop
 
 opaque Jeonggwanbyeongyeong : World → Entity → Prop
-
-opaque Chulseok3bunui2chanseong : World → Entity → Entity → Prop
 
 opaque Uigyeol : World → Entity → Entity → Prop
 
@@ -272,14 +270,14 @@ def A8.N2 : NormB (Entity × Entity) :=
   { src := "L011575.A8.P2"
     kind := .declaration
     subject := fun w (x, e) => (Imsichonghoe w x)
-    cond := fun w (x, e) => ((Pilyoinjeong w e x) ∨ (∃ g : Entity, ((T3bunui1isang w g) ∧ (Hoeuisojipyocheong w e x))))
+    cond := fun w (x, e) => ((Pilyoinjeong w e x) ∨ (∃ g : Entity, ((Quantity.denotes w g (.bound .ge (.ratio (mkRat 1 3)))) ∧ (Hoeuisojipyocheong w e x))))
     act := fun w (x, e) => (∃ e2 : Entity, ((Hoeuisojip1 w e2) ∧ Sym.Actor w e2 x)) }
 
 def A8.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L011575.A8.P3"
     kind := .obligation
     subject := fun w (x, a, e) => (Hoejang w x)
-    cond := fun w (x, a, e) => (∃ g : Entity, ((Daeuiwon w g) ∧ (Yocheongbateum w a x) ∧ Sym.Actor w a g ∧ (Hoeuisojipyocheong w a x) ∧ (Sym.evaluative2 "15일 이내" "L011575.A8.P3" w a e)))
+    cond := fun w (x, a, e) => (∃ g : Entity, ((Daeuiwon w g) ∧ (Yocheongbateum w a x) ∧ Sym.Actor w a g ∧ (Hoeuisojipyocheong w a x) ∧ (Quantity.span .le ({ days := 15 }) w a e)))
     act := fun w (x, a, e) => (∃ e2 : Entity, ((Hoeuisojip1 w e2) ∧ Sym.Actor w e2 x)) }
 
 def A9.N1 : NormB (Entity × Entity) :=
@@ -288,7 +286,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     subject := fun w (e, c) => (∃ x : Entity, (Chonghoe w x))
     cond := fun w (e, c) => (∃ y : Entity, ((Daeuiwon w y) ∧ (Jaejeokgwabansuchulseok w e c) ∧ (Chulseokgwabansuchanseong w e c)))
     act := fun w (e, c) => (Uigyeol w e c)
-    exempt := fun w (e, c) => ((Jeonggwanbyeongyeong w c) ∧ ¬ (Chulseok3bunui2chanseong w e c)) }
+    exempt := fun w (e, c) => ((Jeonggwanbyeongyeong w c) ∧ ¬ (ChulseokQChanseong (.ratio (mkRat 2 3)) w e c)) }
 
 def A10.N1 : NormB (Entity × Entity) :=
   { src := "L011575.A10.P1"

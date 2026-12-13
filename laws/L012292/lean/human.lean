@@ -41,7 +41,6 @@ opaque «위탁업무종사자» : World → Entity → Entity → Prop
 opaque «장관» : World → Entity → Prop
 opaque «전문성풍부» : World → Entity → Prop
 opaque «정책수립/1» : World → Entity → Prop
-opaque «제17조제3항» : World → Entity → Prop
 opaque «준용/1» : World → Entity → Prop
 opaque «지명» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
@@ -876,7 +875,7 @@ def A10.N5 : NormB (Entity) :=
     --| 조건: 지정 (사건 e 에서 행위자가 대상 기관을 양성기관으로 지정하는 행위), 위탁전담기관 (x 는 제1항 사업 업무를 위탁받아 전담할 수 있는 기관)
     cond := fun w y => (∃ x : Entity, ((«지정» w x y) ∧ («위탁전담기관» w y)))
     --| 행위: 준용 (조항 p 를 준용)
-    act := fun w y => (∃ e : Entity, ((«준용/1» w e) ∧ Sym.«대상» w e y ∧ (∃ auto8 : Entity, ((«제17조제3항» w auto8) ∧ Sym.«내용» w e auto8)))) }
+    act := fun w y => (∃ e : Entity, ((«준용/1» w e) ∧ Sym.«대상» w e y ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.ref "L012292.A17.P3")) ∧ Sym.«내용» w e auto8)))) }
 
 --| 공예문화산업 진흥법 · L012292.A11 · 규범 N1 (obligation)
 --| 노력의무(결과 달성 의무 아님); 주체는 국가와 지방자치단체 둘 다

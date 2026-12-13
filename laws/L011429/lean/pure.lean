@@ -50,6 +50,9 @@ opaque Pa : World → Entity → Prop
 opaque Pumjilinjeung1 : World → Entity → Prop
 opaque Haengsagyoyukhongbo1 : World → Entity → Prop
 
+opaque QSaeopjadanchejang : Quantity.Value → World → Entity → Prop
+opaque QYogeon : Quantity.Value → World → Entity → Prop
+
 opaque Jeonghada : World → Entity → Entity → Prop
 
 opaque Ganghwa : World → Entity → Entity → Prop
@@ -156,8 +159,6 @@ opaque Gimchisaneopgwanryeon : World → Entity → Prop
 
 opaque Gimchisaneopjinheungpilyo : World → Entity → Prop
 
-opaque Je18josaeopjadanchejang : World → Entity → Prop
-
 opaque Gigwan : World → Entity → Prop
 
 opaque Jibangjachidanche : World → Entity → Prop
@@ -256,8 +257,6 @@ def Daetongryeongryeongwiimsahang.delegated : Delegated Unit :=
 
 opaque Junyong : World → Entity → Entity → Prop
 
-opaque Sikpumsaneopjinheungbeop20jo : World → Entity → Prop
-
 opaque Gyugyeokhwagijunpyosibangbeop : World → Entity → Prop
 
 opaque Haeoegaecheok : World → Entity → Entity → Prop
@@ -303,8 +302,6 @@ opaque Gimchiuinalchwiji : World → Entity → Prop
 opaque Haengsagyoyukhongbo : World → Entity → Entity → Prop
 
 opaque Pumjilinjeung : World → Entity → Entity → Prop
-
-opaque Sikpumsaneopjinheungbeopje22joyogeon : World → Entity → Prop
 
 opaque Gimchi : World → Entity → Prop
 
@@ -492,7 +489,7 @@ def A9.N3 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .permission
     subject := fun w (x, y, i, k) => (Nongrimchuksansikpumbujanggwan w x)
     cond := fun w (x, y, i, k) => (Tonggyejosapilyoinjeong w x k)
-    act := fun w (x, y, i, k) => (∃ e : Entity, ((Jaryojeongbojegongyocheong w e x y) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Object w e i ∧ ((Gwangyegigwan w y) ∨ (Je18josaeopjadanchejang w y)))) }
+    act := fun w (x, y, i, k) => (∃ e : Entity, ((Jaryojeongbojegongyocheong w e x y) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Object w e i ∧ ((Gwangyegigwan w y) ∨ (QSaeopjadanchejang (.ref "L011429.A18") w y)))) }
 
 def A9.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L011429.A9.P3"
@@ -670,7 +667,7 @@ def A21.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011429.A21"
     kind := .permission
     subject := fun w (x, e, y) => (Nongrimchuksansikpumbujanggwan w x)
-    cond := fun w (x, e, y) => ((Gimchi w y) ∧ (OT.evaluative "김치의 품질향상, 생산장려 및 소비자 보호를 위하여" "L011429.A21" w e) ∧ (Sikpumsaneopjinheungbeopje22joyogeon w e))
+    cond := fun w (x, e, y) => ((Gimchi w y) ∧ (OT.evaluative "김치의 품질향상, 생산장려 및 소비자 보호를 위하여" "L011429.A21" w e) ∧ (QYogeon (.ref "L010607.A22") w e))
     act := fun w (x, e, y) => (∃ e : Entity, ((Pumjilinjeung1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y)) }
 
 def A22.N1 : NormB (Entity × Entity) :=

@@ -1,0 +1,74 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3조3호요건미비",
+   "owner": "A7.N2",
+   "src": "L009475.A7.P2",
+   "status": "typed",
+   "stem": "□요건미비",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009475.A3.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4제5조위반",
+   "owner": "A10.N2",
+   "src": "L009475.A10.P1.I1",
+   "status": "typed",
+   "stem": "제4□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009475.A5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4제5조위반",
+   "owner": "A10.N3",
+   "src": "L009475.A10.P1.I2",
+   "status": "typed",
+   "stem": "제4□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009475.A5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4제5조위반",
+   "owner": "A10.N4",
+   "src": "L009475.A10.P1.I3",
+   "status": "typed",
+   "stem": "제4□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009475.A5"
+    }
+   ]
+  }
+ ]
+}

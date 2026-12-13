@@ -14,6 +14,9 @@ opaque Jiphaengjongryo : World → Entity → Entity → Prop
 opaque Cheobeol : World → Entity → Prop
 opaque Hyeongbatda : World → Entity → Entity → Prop
 
+opaque JingyeokQ : Quantity.Value → World → Entity → Prop
+opaque ChwisoilbuteoQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Mokjeokjomun : World → Entity → Prop
 
 opaque Saram : World → Entity → Prop
@@ -45,8 +48,6 @@ opaque Uiryohaengwi : World → Entity → Prop
 opaque Chigwauiryohaengwi : World → Entity → Prop
 
 opaque Hanbanguiryohaengwi : World → Entity → Prop
-
-opaque Jingyeok2nyeonisang : World → Entity → Prop
 
 opaque Beolgeumbyeonggwa : World → Entity → Prop
 
@@ -97,8 +98,6 @@ opaque Hyeongjiphaengjongryo : World → Entity → Prop
 opaque Jongsa : World → Entity → Entity → Prop
 
 opaque Haedangeopmu : World → Entity → Entity → Prop
-
-opaque Chwisoilbuteo5nyeon : World → Entity → Entity → Prop
 
 opaque Daetongryeong : World → Entity → Prop
 
@@ -204,7 +203,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     kind := .prohibition
     subject := fun w (x, e, a) => (∃ e : Entity, (Yeongeopchwiso w x e))
     cond := fun w (x, e, a) => ((Yeongeopchwiso w x e) ∧ ((Hyeongjiphaengjongryo w x) ∨ ¬ (Cheobeolbateum w x)))
-    act := fun w (x, e, a) => ¬ (∃ a : Entity, ((Jongsa w x a) ∧ (Chwisoilbuteo5nyeon w a e))) }
+    act := fun w (x, e, a) => ¬ (∃ a : Entity, ((Jongsa w x a) ∧ (ChwisoilbuteoQ (.period { years := 5 }) w a e))) }
 
 def A9.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001144.A9.P1"
@@ -234,13 +233,14 @@ def A3_2 : SanctionB :=
     subject := fun w x => (Saram w x)
     trigger := fun w x => (Jaebeom w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 5 })))] }
 
 def A5.N1_2 : SanctionB :=
   { src := "L001144", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (Saram w x)
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A5.N1 w (x, e)))
-    capOk := fun w x m => ((∃ b : Entity, ((Jingyeok2nyeonisang w b) ∧ Sym.Object w b x)) → m ≤ 0)
+    capOk := fun w x m => ((∃ b : Entity, ((JingyeokQ (.bound .ge (.period { years := 2 })) w b) ∧ Sym.Object w b x)) → m ≤ 0)
     violates := [] }
 
 def A5.N2_2 : SanctionB :=

@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001733
 open Lawlean Lawlean.Sym
 
-opaque «1년이내» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
-opaque «60일이내» : World → Entity → Prop
-opaque «90일» : World → Entity → Prop
 opaque «감면» : World → Entity → Entity → Prop
 opaque «갖추다/1» : World → Entity → Prop
 opaque «갖춤» : World → Entity → Entity → Prop
@@ -44,8 +40,6 @@ opaque «관리상태점검/3» : World → Entity → Entity → Entity → Pro
 opaque «국경간공급자» : World → Entity → Prop
 opaque «국내대리인» : World → Entity → Prop
 opaque «국외에서국내발신» : World → Entity → Prop
-opaque «기간1년이상» : World → Entity → Prop
-opaque «기간6개월이내» : World → Entity → Prop
 opaque «기간내/1» : World → Entity → Prop
 opaque «기간내/3» : World → Entity → Entity → Entity → Prop
 opaque «기간내미이행» : World → Entity → Prop
@@ -79,7 +73,6 @@ opaque «등록/2» : World → Entity → Entity → Prop
 opaque «등록취소/1» : World → Entity → Prop
 opaque «등록취소사유» : World → Entity → Entity → Prop
 opaque «따름/1» : World → Entity → Prop
-opaque «매년1월말까지» : World → Entity → Prop
 opaque «매뉴얼작성/1» : World → Entity → Prop
 opaque «매매내용정보/1» : World → Entity → Prop
 opaque «명령기간» : World → Entity → Prop
@@ -250,16 +243,7 @@ opaque «정보누설/1» : World → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
 opaque «정비/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제1항에따라인가받으려는자» : World → Entity → Prop
-opaque «제1항제4호또는제5호해당자» : World → Entity → Prop
-opaque «제1항제4호후단해당자» : World → Entity → Prop
-opaque «제22조의5위반행위» : World → Entity → Prop
-opaque «제22조제5항해당» : World → Entity → Entity → Prop
-opaque «제2항조치» : World → Entity → Prop
-opaque «제39조제1항협정» : World → Entity → Prop
 opaque «제3자제공/3» : World → Entity → Entity → Entity → Prop
-opaque «제4조의2제4항각호대상» : World → Entity → Prop
-opaque «제83조의3제4항» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공/3» : World → Entity → Entity → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
@@ -353,6 +337,26 @@ opaque «휴업» : World → Entity → Prop
 opaque «휴업/2» : World → Entity → Entity → Prop
 opaque «휴업또는폐업» : World → Entity → Entity → Prop
 
+opaque «□각호대상» : Quantity.Value → World → Entity → Prop
+opaque «□과징금» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□기간통신사업자» : Quantity.Value → World → Entity → Prop
+opaque «□또는□해당자» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□범죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사실확인자료» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□소유» : Quantity.Value → World → Entity → Prop
+opaque «□에따라인가받으려는자» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반행위» : Quantity.Value → World → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Prop
+opaque «□조치/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□협정» : Quantity.Value → World → Entity → Prop
+opaque «□후단해당자» : Quantity.Value → World → Entity → Prop
+opaque «과태료처분횟수□» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Prop
+opaque «정지기간□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «공공복리증진» : World → Entity → Prop
@@ -436,8 +440,6 @@ opaque «정보화» : World → Entity → Prop
 opaque «제공계획» : World → Entity → Prop
 
 opaque «회계연도단위» : World → Entity → Prop
-
-opaque «1개월이내» : World → Entity → Prop
 
 opaque «비밀» : World → Entity → Prop
 
@@ -529,8 +531,6 @@ opaque «외국정부외국인최대주주» : World → Entity → Prop
 
 opaque «발행주식15이상» : World → Entity → Prop
 
-opaque «1퍼센트미만소유» : World → Entity → Prop
-
 opaque «공익위험없음판단» : World → Entity → Prop
 
 opaque «외국인간주제외» : World → Entity → Prop
@@ -596,8 +596,6 @@ opaque «초과소유» : World → Entity → Prop
 opaque «의결권행사» : World → Entity → Entity → Prop
 
 opaque «주식취득» : World → Entity → Entity → Prop
-
-opaque «제8조위반» : World → Entity → Entity → Prop
 
 opaque «시정기간» : World → Entity → Entity → Prop
 
@@ -996,8 +994,6 @@ opaque «시정명령이행» : World → Entity → Entity → Prop
 opaque «시정조치명령» : World → Entity → Entity → Prop
 
 opaque «시정조치불이행» : World → Entity → Entity → Prop
-
-opaque «과태료처분횟수3회이상» : World → Entity → Prop
 
 opaque «심의요청» : World → Entity → Prop
 
@@ -1677,8 +1673,6 @@ opaque «서비스규격정보» : World → Entity → Prop
 
 opaque «요청있음» : World → Entity → Entity → Prop
 
-opaque «제3항기간통신사업자» : World → Entity → Prop
-
 opaque «기술정보» : World → Entity → Prop
 
 opaque «제공받음» : World → Entity → Entity → Prop
@@ -2039,10 +2033,6 @@ opaque «과징금부과» : World → Entity → Entity → Prop
 
 opaque «사실조사» : World → Entity → Entity → Prop
 
-opaque «제51조의3조치» : World → Entity → Entity → Prop
-
-opaque «제52조의3과징금» : World → Entity → Entity → Prop
-
 opaque «과실» : World → Entity → Entity → Prop
 
 opaque «청구» : World → Entity → Prop
@@ -2131,10 +2121,6 @@ opaque «필요사항» : World → Entity → Prop
 opaque «특수관계인» : World → Entity → Entity → Prop
 
 opaque «의결권행사가능» : World → Entity → Prop
-
-opaque «제39조3항1호» : World → Entity → Prop
-
-opaque «제39조3항2호» : World → Entity → Prop
 
 opaque «주식상호소유한도초과» : World → Entity → Entity → Prop
 
@@ -2270,8 +2256,6 @@ opaque «점검방법» : World → Entity → Prop
 def «점검방법».delegated : Delegated Unit :=
   { src := "L001733.A65.P5", instrument := "대통령령", what := "자가전기통신설비 점검 방법" }
 
-opaque «정지기간1년이내» : World → Entity → Prop
-
 opaque «업무취급명령» : World → Entity → Entity → Entity → Prop
 
 opaque «접속명령» : World → Entity → Entity → Entity → Prop
@@ -2297,8 +2281,6 @@ opaque «확인미수» : World → Entity → Entity → Prop
 opaque «사용정지» : World → Entity → Prop
 
 opaque «개조수리조치» : World → Entity → Prop
-
-opaque «기간1년이내» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
 
@@ -2696,8 +2678,6 @@ opaque «공익목적특수번호경우» : World → Entity → Prop
 def «공익목적특수번호경우».delegated : Delegated Unit :=
   { src := "L001733.A84.P2.I2", instrument := "대통령령", what := "국가안보·범죄방지·재난구조 등을 위한 경우" }
 
-opaque «제1항단서» : World → Entity → Prop
-
 opaque «거짓표시» : World → Entity → Entity → Prop
 
 opaque «재산이익취득» : World → Entity → Entity → Prop
@@ -2768,8 +2748,6 @@ opaque «위성기간통신» : World → Entity → Entity → Prop
 
 opaque «국내방송기간통신» : World → Entity → Entity → Prop
 
-opaque «6조1항단서» : World → Entity → Prop
-
 opaque «요금정산협정» : World → Entity → Entity → Prop
 
 opaque «신고대상제외기준» : World → Entity → Prop
@@ -2817,8 +2795,6 @@ opaque «통계» : World → Entity → Prop
 opaque «통계보고» : World → Entity → Entity → Prop
 
 opaque «자료비치» : World → Entity → Entity → Prop
-
-opaque «제8조사실확인자료» : World → Entity → Entity → Prop
 
 opaque «사실진위확인» : World → Entity → Entity → Prop
 
@@ -3004,10 +2980,6 @@ opaque «실행착수» : World → Entity → Entity → Prop
 
 opaque «결과미발생» : World → Entity → Prop
 
-opaque «제94조범죄» : World → Entity → Entity → Prop
-
-opaque «제95조제7호범죄» : World → Entity → Entity → Prop
-
 opaque «법인대표자» : World → Entity → Prop
 
 opaque «사용인» : World → Entity → Prop
@@ -3118,7 +3090,7 @@ def «번호이동성관리기관» : World → Entity → Prop :=
 
 --| 전기통신사업법 · L001733.A59.P1 · 정의 «제39조3항해당»
 def «제39조3항해당» : World → Entity → Prop :=
-  fun w x => ((«기간통신사업자» w x) ∧ (∃ y : Entity, ((«제39조3항1호» w x) ∨ («제39조3항2호» w x))))
+  fun w x => ((«기간통신사업자» w x) ∧ (∃ y : Entity, ((Quantity.denotes w x (.ref "L001733.A39.P3.I1")) ∨ (Quantity.denotes w x (.ref "L001733.A39.P3.I2")))))
 
 --| 전기통신사업법 · L001733.A72.P1 · 정의 «토지등»
 def «토지등» : World → Entity → Prop :=
@@ -3282,7 +3254,7 @@ def A4_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제공계획 (x 는 통신중계서비스 제공계획), 회계연도단위 (x 는 회계연도마다 반복되는 기간 단위)
     cond := fun w (x, p, e) => ((«제공계획» w p) ∧ («회계연도단위» w e))
     --| 행위: 제출 (e 는 x 가 y 를 제출하는 행위), 과학기술정보통신부장관 (x 는 과학기술정보통신부장관), 1개월이내 (e 는 회계연도 개시 후 1개월 이내에 있음)
-    act := fun w (x, p, e) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«과학기술정보통신부장관» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ Sym.«내용» w e p ∧ («1개월이내» w e))) }
+    act := fun w (x, p, e) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«과학기술정보통신부장관» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ Sym.«내용» w e p ∧ (Quantity.denotes w e (.bound .le (.period { months := 1 }))))) }
 
 --| 전기통신사업법 · L001733.A4_2.P3 · 규범 N3 (prohibition)
 def A4_2.N3 : NormB (Entity × Entity) :=
@@ -3306,7 +3278,7 @@ def A4_2.N4 : NormB (Entity × Entity) :=
     --| 행위: 재정기술지원 (c 는 재정 및 기술 등 필요한 지원, 대상 y 에게 제공됨)
     act := fun w (x, y) => (∃ e c : Entity, ((«재정기술지원» w c y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c))
     --| 면제: -
-    exempt := fun w (x, y) => ¬ (∃ z : Entity, ((«제4조의2제4항각호대상» w z) ∧ («해당» w y z))) }
+    exempt := fun w (x, y) => ¬ (∃ z : Entity, ((«□각호대상» (.ref "L001733.A4_2.P4") w z) ∧ («해당» w y z))) }
 
 --| 전기통신사업법 · L001733.A5.P1 · 규범 N1 (declaration)
 def A5.N1 : NormB (Entity) :=
@@ -3435,7 +3407,7 @@ def A8.N4 : NormB (Entity) :=
     --| 주체: 외국인의제법인 (x 는 외국인의제법인)
     subject := fun w g => («외국인의제법인» w g)
     --| 조건: 1퍼센트미만소유 (법인 g 가 기간통신사업자 발행주식 총수의 100분의 1 미만을 소유한다), 공익위험없음판단 (법인 g 에 대한 공익성심사 결과 공공의 이익을 해칠 위험이 없다고 판단됨)
-    cond := fun w g => ¬ ((«1퍼센트미만소유» w g) ∨ («공익위험없음판단» w g))
+    cond := fun w g => ¬ ((«□소유» (.bound .lt (.ratio (mkRat 1 100))) w g) ∨ («공익위험없음판단» w g))
     --| 행위: 외국인 (x 는 외국인)
     act := fun w g => («외국인» w g)
     --| 면제: 외국인간주제외 (법인 g 는 제3항 요건을 갖추어도 외국인으로 보지 아니함)
@@ -3485,7 +3457,7 @@ def A12.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 외국정부 (x 는 외국정부), 외국인 (x 는 외국인)
     subject := fun w (x, i, s) => ((«외국정부» w x) ∨ («외국인» w x))
     --| 조건: 주식 (x 는 회사 y 의 주식), 주식취득 (x 가 주식 y 를 취득함), 제8조위반 (x 가 주식 y 의 취득에 관하여 제8조제1항을 위반함), 초과소유 (x 는 외국정부 또는 외국인이 제8조제1항을 위반하여 초과 소유한 주식)
-    cond := fun w (x, i, s) => ((«주식/1» w i) ∧ («주식취득» w x i) ∧ («제8조위반» w x i) ∧ («초과소유» w i))
+    cond := fun w (x, i, s) => ((«주식/1» w i) ∧ («주식취득» w x i) ∧ («□위반» (.ref "L001733.A8") w x i) ∧ («초과소유» w i))
     --| 행위: 의결권행사 (x 가 주식 y 에 대하여 의결권을 행사함)
     act := fun w (x, i, s) => ¬ («의결권행사» w x i) }
 
@@ -3497,9 +3469,9 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
     subject := fun w (x, y, e) => («과학기술정보통신부장관» w x)
     --| 조건: 주식취득 (x 가 주식 y 를 취득함), 제8조위반 (x 가 주식 y 의 취득에 관하여 제8조제1항을 위반함)
-    cond := fun w (x, y, e) => (∃ i : Entity, ((«주식취득» w y i) ∧ («제8조위반» w y i)))
+    cond := fun w (x, y, e) => (∃ i : Entity, ((«주식취득» w y i) ∧ («□위반» (.ref "L001733.A8") w y i)))
     --| 행위: 시정명령 (사건 e 는 x 에 대한 시정명령), 시정기간 (기간 e 는 시정명령에서 정한 6개월 이내의 기간이며 대상 y 에 대한 것)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («시정기간» w e y) ∧ («기간6개월이내» w e))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («시정기간» w e y) ∧ («기간□» (.bound .le (.period { months := 6 })) w e))) }
 
 --| 전기통신사업법 · L001733.A12.P3 · 규범 N3 (obligation)
 def A12.N3 : NormB (Entity × Entity × Entity) :=
@@ -3520,7 +3492,7 @@ def A12.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기간통신사업자
     subject := fun w (x, y, i) => («기간통신사업자» w x)
     --| 조건: 주주 (x 는 회사 y 의 주주), 제8조위반 (x 가 주식 y 의 취득에 관하여 제8조제1항을 위반함)
-    cond := fun w (x, y, i) => (∃ j : Entity, ((«주주» w y j) ∧ («제8조위반» w y i) ∧ («초과분» w i y)))
+    cond := fun w (x, y, i) => (∃ j : Entity, ((«주주» w y j) ∧ («□위반» (.ref "L001733.A8") w y i) ∧ («초과분» w i y)))
     --| 행위: 개서거부 (x 가 주주 y 의 초과분에 대한 주주명부 또는 사원명부 개서를 거부함)
     act := fun w (x, y, i) => («개서거부» w x y) }
 
@@ -3723,7 +3695,7 @@ def A18.N12 : NormB (Entity × Entity × Entity) :=
     --| 주체: 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
     subject := fun w (x, y, z) => («과학기술정보통신부장관» w x)
     --| 조건: -
-    cond := fun w (x, y, z) => (∃ j : Entity, ((«제1항제4호또는제5호해당자» w y) ∧ («인가받지않음» w y)))
+    cond := fun w (x, y, z) => (∃ j : Entity, ((«□또는□해당자» (.ref "L001733.A18.P1.I4") (.ref "L001733.A18.P1.I5") w y) ∧ («인가받지않음» w y)))
     --| 행위: 의결권정지명령 (장관 x 가 주주 y 에 의결권 행사 정지를 명함)
     act := fun w (x, y, z) => (∃ e : Entity, ((«의결권정지명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e z))
     --| 대체 이행: 주식매각명령 (장관 x 가 주주 y 에 해당 주식 매각을 명함)
@@ -3745,7 +3717,7 @@ def A18.N14 : NormB (Entity) :=
   { src := "L001733.A18.P9.I1"
     kind := .prohibition
     --| 주체: -
-    subject := fun w x => («제1항에따라인가받으려는자» w x)
+    subject := fun w x => («□에따라인가받으려는자» (.ref "L001733.A18.P1") w x)
     --| 조건: -
     cond := fun w x => True
     --| 행위: 통신망통합 (x 가 통신망 통합 행위를 함)
@@ -3756,7 +3728,7 @@ def A18.N15 : NormB (Entity × Entity) :=
   { src := "L001733.A18.P9.I2"
     kind := .prohibition
     --| 주체: -
-    subject := fun w (x, y) => («제1항에따라인가받으려는자» w x)
+    subject := fun w (x, y) => («□에따라인가받으려는자» (.ref "L001733.A18.P1") w x)
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 임원임명 (x 가 임원 y 를 임명함)
@@ -3767,7 +3739,7 @@ def A18.N16 : NormB (Entity × Entity) :=
   { src := "L001733.A18.P9.I3"
     kind := .prohibition
     --| 주체: -
-    subject := fun w (x, y) => («제1항에따라인가받으려는자» w x)
+    subject := fun w (x, y) => («□에따라인가받으려는자» (.ref "L001733.A18.P1") w x)
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 협정이행 (x 가 설비 매각 협정 y 를 이행함)
@@ -3778,7 +3750,7 @@ def A18.N17 : NormB (Entity) :=
   { src := "L001733.A18.P9.I4"
     kind := .prohibition
     --| 주체: -
-    subject := fun w x => («제1항에따라인가받으려는자» w x)
+    subject := fun w x => («□에따라인가받으려는자» (.ref "L001733.A18.P1") w x)
     --| 조건: -
     cond := fun w x => True
     --| 행위: 회사설립후속 (x 가 회사 설립 후속조치를 함)
@@ -3801,7 +3773,7 @@ def A18.N19 : NormB (Entity × Entity × Entity) :=
   { src := "L001733.A18.P11"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, d, e) => («제1항제4호후단해당자» w x)
+    subject := fun w (x, d, e) => («□후단해당자» (.ref "L001733.A18.P1.I4") w x)
     --| 조건: 최대주주사실인지 (자 x 가 최대주주가 된 사실을 날 y 에 알게 됨)
     cond := fun w (x, d, e) => («최대주주사실인지» w x d)
     --| 행위: 인가받다 (c 는 자 x 가 행정청 y 로부터 인가를 받는 행위)
@@ -4047,7 +4019,7 @@ def A22_7.N3 : NormB (Entity × Entity) :=
     --| 조건: 이행자료 (c 는 조치 이행 현황 및 계획에 관한 자료)
     cond := fun w (x, c) => («이행자료» w c x)
     --| 행위: 제출 (e 는 x 가 y 를 제출하는 행위), 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
-    act := fun w (x, c) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto15 : Entity, ((«과학기술정보통신부장관» w auto15) ∧ Sym.«상대방» w e auto15)) ∧ Sym.«내용» w e c ∧ («매년1월말까지» w e))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto15 : Entity, ((«과학기술정보통신부장관» w auto15) ∧ Sym.«상대방» w e auto15)) ∧ Sym.«내용» w e c ∧ («매년□» (.bound .le (.dayOfYear 1 0)) w e))) }
 
 --| 전기통신사업법 · L001733.A22_7.P4 · 규범 N4 (permission)
 def A22_7.N4 : NormB (Entity × Entity × Entity × Entity) :=
@@ -4248,7 +4220,7 @@ def A24.N1 : NormB (Entity × Entity) :=
     --| 행위: 신고하다 (x 가 행정청 y 에게 신고함), 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
     act := fun w (x, e) => (∃ auto18 : Entity, ((«과학기술정보통신부장관» w auto18) ∧ («신고하다» w x auto18)))
     --| 면제: -
-    exempt := fun w (x, e) => (∃ n : Entity, («제22조제5항해당» w e n)) }
+    exempt := fun w (x, e) => (∃ n : Entity, («□해당» (.ref "L001733.A22.P5") w e n)) }
 
 --| 전기통신사업법 · L001733.A25 · 규범 N1 (declaration)
 --| 각 호의 자는 합병 등 사건을 계기로 종전 사업자의 지위를 승계한다. 승계 자체는 자동 효과(constitutive)로 읽힐 수 있으나 선언 슬롯으로 기록.
@@ -4282,7 +4254,7 @@ def A26.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 부가통신사업자 (x 는 부가통신사업자)
     subject := fun w (x, i, t) => («부가통신사업자» w x)
     --| 조건: 사업 (x 는 사업(통신기기제조업, 정보통신공사업, 용역업 중 하나)), 부가통신사업자 (x 는 부가통신사업자), 휴업기간 (사건 e 의 휴업이 계속된 기간 c)
-    cond := fun w (x, i, t) => ((«사업» w i) ∧ («부가통신사업자» w x) ∧ («휴업기간» w t i) ∧ («기간1년이상» w t))
+    cond := fun w (x, i, t) => ((«사업» w i) ∧ («부가통신사업자» w x) ∧ («휴업기간» w t i) ∧ («기간□» (.bound .ge (.period { years := 1 })) w t))
     --| 행위: -
     act := fun w (x, i, t) => («휴업/2» w x i) }
 
@@ -4306,7 +4278,7 @@ def A27.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 처분권한자 (x 는 과학기술정보통신부장관)
     subject := fun w (x, y, e) => («처분권한자» w x)
     --| 조건: 부가통신사업자 (x 는 부가통신사업자), 부정등록 (x 가 속임수나 그 밖의 부정한 방법으로 등록한 사건 k), 조건위반 (x 가 제22조제3항에 따른 조건 y 를 이행하지 아니함), 미개시 (x 가 제15조제1항 기간(연장 포함) 내 사업을 시작하지 아니한 사건 k), 장기휴업 (x 가 1년 이상 계속하여 사업을 휴업함), 기술조치 (x 가 y 에 대한 제22조의3제1항 기술적 조치를 함), 주식지분소유 (x 가 y 의 주식 또는 지분을 소유함), 불법촬영물조치 (x 가 불법촬영물등 y 에 대한 삭제·접속차단 등 유통방지 조치를 함), 기관조치 (x 가 불법촬영물등 유통방지를 위한 기술적·관리적 조치를 함), 전송자격취소 (x 의 전송자격인증이 취소됨), 시정명령이행 (x 가 시정명령 y 를 이행함), 시정조치불이행 (x 가 시정조치 명령 y 를 이행하지 아니함), 과태료처분횟수3회이상 (x 가 저작권법 제142조에 따라 3회 이상 과태료 처분을 받음), 심의요청 (한국저작권위원회 심의를 거쳐 문화체육관광부장관이 요청함)
-    cond := fun w (x, y, e) => ((«부가통신사업자» w y) ∧ (∃ c : Entity, ((«부정등록» w c y) ∨ («조건위반» w c y) ∨ («미개시» w c y) ∨ («장기휴업» w y) ∨ («기술조치» w c y) ∨ («주식지분소유» w c y) ∨ («불법촬영물조치» w c y) ∨ («기관조치» w c y) ∨ («전송자격취소» w y) ∨ («시정명령이행» w c y) ∨ («시정조치불이행» w c y) ∨ ((«과태료처분횟수3회이상» w y) ∧ («심의요청» w y)))))
+    cond := fun w (x, y, e) => ((«부가통신사업자» w y) ∧ (∃ c : Entity, ((«부정등록» w c y) ∨ («조건위반» w c y) ∨ («미개시» w c y) ∨ («장기휴업» w y) ∨ («기술조치» w c y) ∨ («주식지분소유» w c y) ∨ («불법촬영물조치» w c y) ∨ («기관조치» w c y) ∨ («전송자격취소» w y) ∨ («시정명령이행» w c y) ∨ («시정조치불이행» w c y) ∨ ((«과태료처분횟수□» (.bound .ge (.count 3 "회")) w y) ∧ («심의요청» w y)))))
     --| 행위: 폐업명령 (사건 e 는 x 의 사업 전부 또는 일부의 폐업을 명하는 처분), 정지명령 (사건 e 는 x 의 사업 전부 또는 일부의 정지를 명하는 처분(1년 이내))
     act := fun w (x, y, e) => ((«폐업명령» w e y) ∨ («정지명령» w e y))
     --| 면제: 장기휴업 (x 가 1년 이상 계속하여 사업을 휴업함), 정지명령 (사건 e 는 x 의 사업 전부 또는 일부의 정지를 명하는 처분(1년 이내))
@@ -5107,7 +5079,7 @@ def A32_20.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 전기통신사업자 (x 는 전기통신사업자이다)
     subject := fun w (x, y, e0) => («전기통신사업자» w x)
     --| 조건: -
-    cond := fun w (x, y, e0) => ((«제2항조치» w e0) ∧ Sym.«행위자» w e0 x)
+    cond := fun w (x, y, e0) => ((«□조치» (.ref "L001733.A32_20.P2") w e0) ∧ Sym.«행위자» w e0 x)
     --| 행위: 이용자 (x 는 전기통신역무 이용자 (이 법 제2조 정의어)), 통지 (e 는 중지 전 이용자에게 행정기관·사유·이의신청 절차를 알리는 사건)
     act := fun w (x, y, e0) => (∀ y : Entity, ((«이용자» w y) → (∃ e : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)))) }
 
@@ -5119,7 +5091,7 @@ def A32_20.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 전기통신사업자 (x 는 전기통신사업자이다)
     subject := fun w (x, y, e0) => («전기통신사업자» w x)
     --| 조건: -
-    cond := fun w (x, y, e0) => ((«제2항조치» w e0) ∧ Sym.«행위자» w e0 x)
+    cond := fun w (x, y, e0) => ((«□조치» (.ref "L001733.A32_20.P2") w e0) ∧ Sym.«행위자» w e0 x)
     --| 행위: 이용자 (x 는 전기통신역무 이용자 (이 법 제2조 정의어)), 해지방법제공 (사건 e 로 이용자 y 에게 쉽게 이해할 수 있는 부가서비스 해지 방법을 제공한다)
     act := fun w (x, y, e0) => (∀ y : Entity, ((«이용자» w y) → (∃ e : Entity, ((«해지방법제공/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)))) }
 
@@ -5652,7 +5624,7 @@ def A42.N4 : NormB (Entity × Entity) :=
   { src := "L001733.A42.P4"
     kind := .obligation
     --| 주체: 제3항기간통신사업자 (x 는 제42조제3항에 따른 기간통신사업자)
-    subject := fun w (x, s) => («제3항기간통신사업자» w x)
+    subject := fun w (x, s) => («□기간통신사업자» (.ref "L001733.A42.P3") w x)
     --| 조건: 기술기준
     cond := fun w (x, s) => («기술기준» w s)
     --| 행위: 승인받다 (x 가 y 에 대해 과학기술정보통신부장관의 승인을 받는다), 공시하다 (x 가 y 를 공시한다)
@@ -5850,7 +5822,7 @@ def A44.N13 : NormB (Entity × Entity) :=
     --| 조건: 협정 (x 는 도매제공에 관한 협정)
     cond := fun w (x, k) => («협정» w k)
     --| 행위: 포함체결가능 (협정 x 를 협정 y 에 포함하여 체결할 수 있음)
-    act := fun w (x, k) => (∃ auto42 : Entity, ((«제39조제1항협정» w auto42) ∧ («포함체결가능» w k auto42))) }
+    act := fun w (x, k) => (∃ auto42 : Entity, ((«□협정» (.ref "L001733.A39.P1") w auto42) ∧ («포함체결가능» w k auto42))) }
 
 --| 전기통신사업법 · L001733.A44.P7 · 규범 N14 (declaration)
 def A44.N14 : NormB (Entity) :=
@@ -5909,7 +5881,7 @@ def A45.N3 : NormB (Entity × Entity) :=
     --| 조건: 재정신청 (x 는 재정신청)
     cond := fun w (x, c) => («재정신청» w c)
     --| 행위: 재정 (x 가 사건 c 에 대해 재정을 함), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, c) => ((«재정» w x c) ∧ (∃ auto43 : Entity, ((«90일» w auto43) ∧ («기한» w c auto43)))) }
+    act := fun w (x, c) => ((«재정» w x c) ∧ (∃ auto43 : Entity, ((Quantity.denotes w auto43 (.period { days := 90 })) ∧ («기한» w c auto43)))) }
 
 --| 전기통신사업법 · L001733.A45.P4 · 규범 N4 (obligation)
 def A45.N4 : NormB (Entity × Entity × Entity) :=
@@ -6042,7 +6014,7 @@ def A45_5.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 분쟁조정신청접수 (사건 e 는 분쟁조정위원회가 신청을 접수함)
     cond := fun w (x, a, e) => ((«분쟁조정신청접수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a)
     --| 행위: 조정안작성 (사건 e 는 주체 x 가 조정안 c 를 작성하는 행위), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, a, e) => (∃ f : Entity, ((«조정안작성/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f a ∧ (∃ auto45 : Entity, ((«60일이내» w auto45) ∧ («기한» w f auto45)))))
+    act := fun w (x, a, e) => (∃ f : Entity, ((«조정안작성/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f a ∧ (∃ auto45 : Entity, ((Quantity.denotes w auto45 (.bound .le (.period { days := 60 }))) ∧ («기한» w f auto45)))))
     --| 면제: 처리기간연장 (사건 e 는 처리기간을 연장하는 행위)
     exempt := fun w (x, a, e) => (∃ g : Entity, ((«부득이사정» w e) ∧ («처리기간연장/1» w g) ∧ Sym.«행위자» w g x)) }
 
@@ -6652,7 +6624,7 @@ def A52.N19 : NormB (Entity × Entity × Entity) :=
     --| 주체: 방송미디어통신위원회 (x 는 방송미디어통신위원회)
     subject := fun w (x, i, k) => («방송미디어통신위원회» w x)
     --| 조건: 위반행위 (x 는 제32조의12제1항 또는 제32조의13제2항ㆍ제3항ㆍ제5항을 위반한 행위), 금지행위 (제50조제1항제5호 금지행위)
-    cond := fun w (x, i, k) => ((«위반행위» w i) ∧ («금지행위» w i) ∧ («종료» w i) ∧ (∃ auto50 : Entity, ((«5년» w auto50) ∧ («경과» w k auto50))))
+    cond := fun w (x, i, k) => ((«위반행위» w i) ∧ («금지행위» w i) ∧ («종료» w i) ∧ (∃ auto50 : Entity, ((Quantity.denotes w auto50 (.period { years := 5 })) ∧ («경과» w k auto50))))
     --| 행위: 과징금부과 (방송미디어통신위원회가 사업자에게 제53조 과징금을 부과함)
     act := fun w (x, i, k) => ¬ (∃ e : Entity, (((«조치» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i) ∨ ¬ (∃ e : Entity, ((«과징금부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))))
     --| 면제: 취소 (x 는 취소의 의사표시), 판결 (x 는 판결)
@@ -6823,7 +6795,7 @@ def A54.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 전기통신사업자 (x 는 전기통신사업자이다)
     subject := fun w (x, e, i, k) => («전기통신사업자» w x)
     --| 조건: 위반행위 (x 는 제32조의12제1항 또는 제32조의13제2항ㆍ제3항ㆍ제5항을 위반한 행위), 제51조의3조치 (시정명령 등 제51조의3 조치를 명함), 제52조의3과징금 (이동통신사업자 등에 대한 제52조의3 과징금 부과)
-    cond := fun w (x, e, i, k) => ((«위반행위/2» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ ((«조사» w k x) ∨ («제51조의3조치» w k x) ∨ («제52조의3과징금» w k x)) ∧ Sym.«행위자» w k x)
+    cond := fun w (x, e, i, k) => ((«위반행위/2» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ ((«조사» w k x) ∨ («□조치/1.2» (.ref "L001733.A51_3") w k x) ∨ («□과징금» (.ref "L001733.A52_3") w k x)) ∧ Sym.«행위자» w k x)
     --| 행위: 시정조치 (독점규제 및 공정거래에 관한 법률에 따른 시정조치 처분), 공정거래과징금 (독점규제 및 공정거래에 관한 법률에 따른 과징금 처분), 동일행위 (사건 e 와 e' 가 같은 사업자의 동일한 행위에 해당함), 동일사유 (두 처분이 동일한 사유에 근거함)
     act := fun w (x, e, i, k) => ¬ (∃ f : Entity, (((«시정조치» w f) ∨ («공정거래과징금» w f)) ∧ Sym.«행위자» w f x ∧ («동일행위» w f e) ∧ («동일사유» w f k))) }
 
@@ -7295,7 +7267,7 @@ def A65.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 자가설비 (x 는 자가전기통신설비 (사업용 외 특정인이 자신의 전기통신에 이용하기 위해 설치한 설비)), 설치 (x 가 y 를 설치함), 위반 (사람 x 가 법령 y 를 위반함)
     cond := fun w (x, i, s) => (∃ z : Entity, ((«자가설비» w i) ∧ («설치» w z i) ∧ («위반» w z i)))
     --| 행위: 자가설비사용정지 (e 는 사건 s 로서 자가전기통신설비 i 의 사용정지), 정지기간1년이내 (정지 기간이 1년 이내)
-    act := fun w (x, i, s) => (∃ s : Entity, ((«자가설비사용정지» w s i) ∧ Sym.«행위자» w s x ∧ («정지기간1년이내» w s))) }
+    act := fun w (x, i, s) => (∃ s : Entity, ((«자가설비사용정지» w s i) ∧ Sym.«행위자» w s x ∧ («정지기간□» (.bound .le (.period { years := 1 })) w s))) }
 
 --| 전기통신사업법 · L001733.A65.P4 · 규범 N5 (obligation)
 def A65.N5 : NormB (Entity × Entity × Entity × Entity) :=
@@ -7382,7 +7354,7 @@ def A67.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 자가설비 (x 는 자가전기통신설비 (사업용 외 특정인이 자신의 전기통신에 이용하기 위해 설치한 설비)), 설치운용 (x 가 설비 y 를 설치·변경·운용하는 행위), 이행안함 (x 가 시정명령 y 를 이행하지 아니한 상태), 확인미수 (x 가 설비 y 를 제64조제3항의 확인을 받지 아니하고 사용한 상태)
     cond := fun w (x, y, i) => ((«자가설비» w y) ∧ («설치운용» w x y) ∧ (¬ («이행안함» w x i) ∨ («확인미수» w x y)))
     --| 행위: 사용정지 (x 는 사용정지 처분 (1년 이내 기간)), 기간1년이내 (x 는 1년 이내의 기간)
-    act := fun w (x, y, i) => ((«사용정지» w y) ∧ («기간1년이내» w y)) }
+    act := fun w (x, y, i) => ((«사용정지» w y) ∧ («기간□» (.bound .le (.period { years := 1 })) w y)) }
 
 --| 전기통신사업법 · L001733.A67.P3 · 규범 N3 (power)
 --| 상대방 '그 설비를 설치한 자' 를 z 로 둔 것은 원문 결속의 근사; 주체 선택적(any_of)
@@ -7430,7 +7402,7 @@ def A68.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 의견 (c 는 기간통신사업자 x 가 제시한 공동구·관로 설치에 관한 의견), 반영불능 (x 가 제1항 의견을 반영할 수 없는 상태)
     cond := fun w (x, y, i, a) => (∃ c : Entity, ((«의견/1» w c) ∧ («반영불능» w x i)))
     --| 행위: 사유통보 (시설설치자 x 가 반영 불능 사유를 기간통신사업자에게 통보함), 30일이내 (사건 a 에서 e 까지 30일 이내)
-    act := fun w (x, y, i, a) => (∃ e : Entity, ((«사유통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ (Sym.timely "30일 이내에" "L001733.A68.P4" w a e))) }
+    act := fun w (x, y, i, a) => (∃ e : Entity, ((«사유통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 전기통신사업법 · L001733.A68.P5 · 규범 N5 (permission)
 def A68.N5 : NormB (Entity × Entity) :=
@@ -8172,7 +8144,7 @@ def A83_4.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => («수사기관등» w x)
     --| 조건: 대통령령정함, 위반 (사람 x 가 법령 y 를 위반함), 보안조치미이행 (x 는 대행기관으로서 통신이용자정보 y 의 유출 방지 보안조치를 하지 아니함), 통신이용자정보 (x 는 통신이용자정보)
-    cond := fun w (x, i) => (∃ b : Entity, (((«대행기관» w b) ∧ («대통령령정함» w b) ∧ (∃ auto73 : Entity, ((«제83조의3제4항» w auto73) ∧ («위반» w b auto73)))) ∨ (∃ auto74 : Entity, ((«통신이용자정보» w auto74) ∧ («보안조치미이행» w b auto74)))))
+    cond := fun w (x, i) => (∃ b : Entity, (((«대행기관» w b) ∧ («대통령령정함» w b) ∧ (∃ auto73 : Entity, ((Quantity.denotes w auto73 (.ref "L001733.A83_3.P4")) ∧ («위반» w b auto73)))) ∨ (∃ auto74 : Entity, ((«통신이용자정보» w auto74) ∧ («보안조치미이행» w b auto74)))))
     --| 행위: 시정요구 (e 는 수사기관등 x 가 대행기관 y 에 시정을 요구하는 사건)
     act := fun w (x, i) => (∃ e : Entity, ((«시정요구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -8375,7 +8347,7 @@ def A87.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 준용위반 (x 가 준용 규정 r 을 위반함), 국경간공급 (국외에서 국내로 기간통신역무를 제공하는 것), 협정체결 (사건 e 로 x 가 y 와 협정을 체결한다)
     cond := fun w (x, e, b, a, c) => (∃ r y z : Entity, ((«준용위반» w z r) ∧ ((«국경간공급» w z e) ∨ («협정체결/3» w y z c))))
     --| 행위: 승인취소 (사건 e 에서 장관이 승인 b 를 취소함), 공급정지명령 (사건 e 에서 장관이 기간 a 동안 국경간 공급 c 의 전부 또는 일부 정지를 명함), 정지기간 (정지기간 a 는 1년 이내)
-    act := fun w (x, e, b, a, c) => ((«승인취소» w e b) ∨ (∃ a : Entity, ((«공급정지명령» w e a c) ∧ (∃ auto76 : Entity, ((«1년이내» w auto76) ∧ («정지기간» w a auto76)))))) }
+    act := fun w (x, e, b, a, c) => ((«승인취소» w e b) ∨ (∃ a : Entity, ((«공급정지명령» w e a c) ∧ (∃ auto76 : Entity, ((Quantity.denotes w auto76 (.bound .le (.period { years := 1 }))) ∧ («정지기간» w a auto76)))))) }
 
 --| 전기통신사업법 · L001733.A87_2.P1 · 규범 N1 (permission)
 --| 허용 규범: 표기할 수 있다
@@ -8420,7 +8392,7 @@ def A88.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기간통신사업자
     subject := fun w (x, c, e) => («기간통신사업자» w x)
     --| 조건: 제8조사실확인자료 (c 는 제8조 사실을 확인하는 데 필요한 관계 자료)
-    cond := fun w (x, c, e) => («제8조사실확인자료» w c x)
+    cond := fun w (x, c, e) => («□사실확인자료» (.ref "L001733.A8") w c x)
     --| 행위: 자료제출 (e 는 사건 k 로서 자료 제출 행위)
     act := fun w (x, c, e) => (∃ e : Entity, ((«자료제출» w e c) ∧ Sym.«행위자» w e x)) }
 
@@ -8551,7 +8523,7 @@ def A92.N2 : NormB (Entity × Entity) :=
     --| 주체: 방송미디어통신위원회 (x 는 방송미디어통신위원회)
     subject := fun w (x, e) => («방송미디어통신위원회» w x)
     --| 조건: 시정명령 (사건 e 는 x 에 대한 시정명령)
-    cond := fun w (x, e) => ((«시정명령» w x e) ∧ («제22조의5위반행위» w e))
+    cond := fun w (x, e) => ((«시정명령» w x e) ∧ («□위반행위» (.ref "L001733.A22_5") w e))
     --| 행위: 시정명령통보 (사건 e 로 시정 사실을 방송미디어통신심의위원회에 통보함)
     act := fun w (x, e) => («시정명령통보» w x e) }
 
@@ -8711,7 +8683,7 @@ def A102.N1 : NormB (Entity × Entity) :=
     --| 주체: 미수범 (x 는 실행에 착수하여 결과가 발생하지 아니한 범죄)
     subject := fun w (x, j) => («미수범» w x)
     --| 조건: 실행착수 (x 가 범죄 j 의 실행에 착수하였다), 결과미발생 (x 의 범죄 실행에 결과가 발생하지 아니하였다), 제94조범죄 (x 가 범죄 j 를 저질렀다 (제94조 제1호 또는 제2호에 해당하는 범죄)), 제95조제7호범죄 (x 가 범죄 j 를 저질렀다 (제95조 제7호에 해당하는 범죄))
-    cond := fun w (x, j) => (∃ j : Entity, ((«실행착수» w x j) ∧ («결과미발생» w x) ∧ ((«제94조범죄» w x j) ∨ («제95조제7호범죄» w x j))))
+    cond := fun w (x, j) => (∃ j : Entity, ((«실행착수» w x j) ∧ («결과미발생» w x) ∧ ((«□범죄» (.ref "L001733.A94") w x j) ∨ («□범죄» (.ref "L001733.A95.I7") w x j))))
     --| 행위: 미수범처벌 (x 는 처벌되는 미수범이다 (범죄 실행에 착수했으나 결과가 발생하지 아니한 자에 대한 처벌 대상))
     act := fun w (x, j) => («미수범처벌» w x) }
 
@@ -8736,7 +8708,8 @@ def A96.I3 : SanctionB :=
     --| 부과 요건: 허가절차위반 (x 가 인가 없이 이 법 제18조제9항의 행위를 한다)
     trigger := fun w x => («허가절차위반» w x)
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 전기통신사업법 · L001733.A96.I4 · 형벌 (필수, 법원)
 def A96.I4 : SanctionB :=
@@ -8746,7 +8719,8 @@ def A96.I4 : SanctionB :=
     --| 부과 요건: 이용자보호조치명령위반 (x 가 이용자 보호조치명령을 위반한다)
     trigger := fun w x => («이용자보호조치명령위반» w x)
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 전기통신사업법 · L001733.A96.I5 · 형벌 (필수, 법원)
 def A96.I5 : SanctionB :=
@@ -8756,7 +8730,8 @@ def A96.I5 : SanctionB :=
     --| 부과 요건: 부가통신사업경영 (x 가 부가통신사업 y 를 경영한다), 신고함 (x 가 부가통신사업 y 에 대해 신고하였다)
     trigger := fun w x => (∃ y : Entity, ((«부가통신사업경영» w x y) ∧ ¬ (∃ z : Entity, («신고함» w x z))))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 전기통신사업법 · L001733.A96.I6 · 형벌 (필수, 법원)
 def A96.I6 : SanctionB :=
@@ -8766,7 +8741,8 @@ def A96.I6 : SanctionB :=
     --| 부과 요건: 무력화 (x 가 기술적 조치 y 를 정당한 권한 없이 제거·변경·우회하여 무력화한다), 정당권한없음 (x 에게 정당한 권한이 없다)
     trigger := fun w x => (∃ y : Entity, ((«무력화» w x y) ∧ («정당권한없음» w x)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 전기통신사업법 · L001733.A96.I6_2 · 형벌 (필수, 법원)
 def A96.I6_2 : SanctionB :=
@@ -8776,7 +8752,8 @@ def A96.I6_2 : SanctionB :=
     --| 부과 요건: 무력화 (x 가 기술적 조치 y 를 정당한 권한 없이 제거·변경·우회하여 무력화한다), 정당권한없음 (x 에게 정당한 권한이 없다)
     trigger := fun w x => (∃ y : Entity, ((«무력화» w x y) ∧ («정당권한없음» w x)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 전기통신사업법 · L001733.A96.I7 · 형벌 (필수, 법원)
 def A96.I7 : SanctionB :=
@@ -8786,7 +8763,8 @@ def A96.I7 : SanctionB :=
     --| 부과 요건: 사업정지처분위반 (x 가 사업정지처분을 위반한다)
     trigger := fun w x => («사업정지처분위반» w x)
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 전기통신사업법 · L001733.A96.I8 · 형벌 (필수, 법원)
 def A96.I8 : SanctionB :=
@@ -8796,7 +8774,8 @@ def A96.I8 : SanctionB :=
     --| 부과 요건: 사업폐업명령위반 (x 가 사업폐업명령을 위반한다)
     trigger := fun w x => («사업폐업명령위반» w x)
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 전기통신사업법 · L001733.A96.I9 · 형벌 (필수, 법원)
 def A96.I9 : SanctionB :=
@@ -8806,7 +8785,8 @@ def A96.I9 : SanctionB :=
     --| 부과 요건: 보증보험가입 (x 가 선불통화 관련 보증보험에 가입한다)
     trigger := fun w x => ¬ («보증보험가입» w x)
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 전기통신사업법 · L001733.A96.I9_2 · 형벌 (필수, 법원)
 def A96.I9_2 : SanctionB :=
@@ -8816,7 +8796,8 @@ def A96.I9_2 : SanctionB :=
     --| 부과 요건: 선불이용권초과발행 (x 가 보증보험 보장액을 넘어 선불통화서비스 이용권을 발행한다)
     trigger := fun w x => («선불이용권초과발행» w x)
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 전기통신사업법 · L001733.A96.I9_3 · 형벌 (필수, 법원)
 def A96.I9_3 : SanctionB :=
@@ -8826,7 +8807,8 @@ def A96.I9_3 : SanctionB :=
     --| 부과 요건: 보험기간초과제공 (x 가 보증보험 보험기간을 넘어 선불통화서비스를 제공한다)
     trigger := fun w x => («보험기간초과제공» w x)
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 전기통신사업법 · L001733.A96.I10 · 형벌 (필수, 법원)
 def A96.I10 : SanctionB :=
@@ -8836,7 +8818,8 @@ def A96.I10 : SanctionB :=
     --| 부과 요건: 정보사용제공 (x 가 기술적 정보 y 를 목적 외로 사용하거나 제3자에게 제공한다)
     trigger := fun w x => (∃ y : Entity, («정보사용제공» w x y))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 전기통신사업법 · L001733.A96.I10_2 · 형벌 (필수, 법원)
 def A96.I10_2 : SanctionB :=
@@ -8846,7 +8829,8 @@ def A96.I10_2 : SanctionB :=
     --| 부과 요건: 사용차단방해목적 (x 가 사건 e 를 할 때 이동통신단말장치 i 의 사용 차단을 방해할 목적을 가진다), 고유식별번호변조 (x 가 단말장치 y 의 고유식별번호를 훼손·위조·변조한다)
     trigger := fun w x => (∃ y : Entity, ((«사용차단방해목적» w x y) ∧ («고유식별번호변조» w x y)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 전기통신사업법 · L001733.A96.I11 · 형벌 (필수, 법원)
 def A96.I11 : SanctionB :=
@@ -8856,7 +8840,8 @@ def A96.I11 : SanctionB :=
     --| 부과 요건: 업무정지명령 (과학기술정보통신부장관이 x 에게 업무 y 의 제한 또는 정지를 명한 명령), 이행 (x 는 채무 y 의 이행 행위)
     trigger := fun w x => (∃ y : Entity, ((«업무정지명령» w y x) ∧ ¬ («이행» w x y)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 전기통신사업법 · L001733.A97 · 형벌 (필수, 법원)
 def A97 : SanctionB :=
@@ -8886,7 +8871,8 @@ def A99.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ k w' y z : Entity, (Sym.NormB.violatedBy A32_12.N1 w (x, y, k, z, w')))
     capOk := fun w x m => (True → m ≤ 300000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 300000000)))] }
 
 --| 전기통신사업법 · L001733.A8.P3 · 간주 «외국인»
 def A8.P3 : Deeming :=

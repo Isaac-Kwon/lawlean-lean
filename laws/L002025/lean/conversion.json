@@ -1,10 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T14ilisang1",
-   "term": "<<14일이상/1>>"
-  },
-  {
    "ident": "T1gunimsimayakryu",
    "term": "<<1군임시마약류>>"
   },
@@ -15,6 +11,50 @@
   {
    "ident": "T2gunimsimayakryugeumjiwiban",
    "term": "<<2군임시마약류금지위반>>"
+  },
+  {
+   "ident": "QDanseosayu",
+   "term": "<<□단서사유>>"
+  },
+  {
+   "ident": "QBogogeojit",
+   "term": "<<□보고거짓>>"
+  },
+  {
+   "ident": "QBogobulihaeng",
+   "term": "<<□보고불이행>>"
+  },
+  {
+   "ident": "QBogosahang",
+   "term": "<<□보고사항>>"
+  },
+  {
+   "ident": "QSahangoe",
+   "term": "<<□사항외>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QWiban11",
+   "term": "<<□위반/1.1>>"
+  },
+  {
+   "ident": "QWibanjeongbo",
+   "term": "<<□위반정보>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJoe",
+   "term": "<<□죄>>"
+  },
+  {
+   "ident": "QHaengwi",
+   "term": "<<□행위>>"
   },
   {
    "ident": "Gagong",
@@ -1317,8 +1357,8 @@
    "term": "<<보존>>"
   },
   {
-   "ident": "Bojongigan2nyeon",
-   "term": "<<보존기간2년>>"
+   "ident": "BojongiganQ",
+   "term": "<<보존기간□>>"
   },
   {
    "ident": "Bojonuimubulihaeng",
@@ -2349,32 +2389,24 @@
    "term": "<<위반>>"
   },
   {
+   "ident": "WibanQ",
+   "term": "<<위반□>>"
+  },
+  {
+   "ident": "WibanQQQ",
+   "term": "<<위반□□□>>"
+  },
+  {
+   "ident": "WibanQButeoQKkaji",
+   "term": "<<위반□부터□까지>>"
+  },
+  {
    "ident": "Wibansangdaebangchwigeup",
    "term": "<<위반상대방취급>>"
   },
   {
    "ident": "Wibanjeongdo",
    "term": "<<위반정도>>"
-  },
-  {
-   "ident": "Wibanje3joje1ho",
-   "term": "<<위반제3조제1호>>"
-  },
-  {
-   "ident": "Wibanje3joje4joje5jo",
-   "term": "<<위반제3조제4조제5조>>"
-  },
-  {
-   "ident": "Wibanje51joje1hangbuteoje4hang",
-   "term": "<<위반제51조제1항부터제4항>>"
-  },
-  {
-   "ident": "Wibanje51joje1hangbuteoje4hangkkaji",
-   "term": "<<위반제51조제1항부터제4항까지>>"
-  },
-  {
-   "ident": "Wibanje8joje1hang",
-   "term": "<<위반제8조제1항>>"
   },
   {
    "ident": "Wibanjejopanmae",
@@ -2805,88 +2837,12 @@
    "term": "<<정하다>>"
   },
   {
-   "ident": "Je11jo",
-   "term": "<<제11조>>"
-  },
-  {
-   "ident": "Je11jojeokyong",
-   "term": "<<제11조적용>>"
-  },
-  {
-   "ident": "Je13jobogobulihaeng",
-   "term": "<<제13조보고불이행>>"
-  },
-  {
-   "ident": "Je13jobogosahang",
-   "term": "<<제13조보고사항>>"
-  },
-  {
-   "ident": "Je13jojeokyong",
-   "term": "<<제13조적용>>"
-  },
-  {
-   "ident": "Je14jowiban",
-   "term": "<<제14조위반>>"
-  },
-  {
-   "ident": "Je15jo",
-   "term": "<<제15조>>"
-  },
-  {
-   "ident": "Je15jojeokyong",
-   "term": "<<제15조적용>>"
-  },
-  {
-   "ident": "Je1hangsahangoe",
-   "term": "<<제1항사항외>>"
-  },
-  {
    "ident": "Je1hangjoe",
    "term": "<<제1항죄>>"
   },
   {
-   "ident": "Je2hangdanseosayu",
-   "term": "<<제2항단서사유>>"
-  },
-  {
-   "ident": "Je2hangjoe",
-   "term": "<<제2항죄>>"
-  },
-  {
    "ident": "Je3ja",
    "term": "<<제3자>>"
-  },
-  {
-   "ident": "Je3joje11howiban",
-   "term": "<<제3조제11호위반>>"
-  },
-  {
-   "ident": "Je44jo",
-   "term": "<<제44조>>"
-  },
-  {
-   "ident": "Je44jojeokyong",
-   "term": "<<제44조적용>>"
-  },
-  {
-   "ident": "Je4johaengwi",
-   "term": "<<제4조행위>>"
-  },
-  {
-   "ident": "Je4johaengwi1",
-   "term": "<<제4조행위/1>>"
-  },
-  {
-   "ident": "Je51jobogogeojit",
-   "term": "<<제51조보고거짓>>"
-  },
-  {
-   "ident": "Je51joui2wibanjeongbo",
-   "term": "<<제51조의2위반정보>>"
-  },
-  {
-   "ident": "Je5jowibanchwigeup",
-   "term": "<<제5조위반취급>>"
   },
   {
    "ident": "Jegong",
@@ -3185,8 +3141,8 @@
    "term": "<<차장>>"
   },
   {
-   "ident": "ChamjoJe1hangje3ho",
-   "term": "<<참조_제1항제3호>>"
+   "ident": "ChamjoQ",
+   "term": "<<참조_□>>"
   },
   {
    "ident": "Chaejip",
@@ -3781,10 +3737,6 @@
    "term": "<<허가>>"
   },
   {
-   "ident": "HeogaJe6jo1hang5ho",
-   "term": "<<허가(제6조1항5호)>>"
-  },
-  {
    "ident": "Heoga1",
    "term": "<<허가/1>>"
   },
@@ -3821,8 +3773,8 @@
    "term": "<<허가대상>>"
   },
   {
-   "ident": "Heogamichwideuk48sigan",
-   "term": "<<허가미취득48시간>>"
+   "ident": "HeogamichwideukQ",
+   "term": "<<허가미취득□>>"
   },
   {
    "ident": "Heogabateunsahangbyeongyeong",

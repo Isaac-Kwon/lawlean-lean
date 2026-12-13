@@ -11,8 +11,6 @@ opaque Geomsajeongwonsu : World → Entity → Nat
 
 opaque Jeongwonhwakjeong : World → Entity → Entity → Prop
 
-opaque Gongsocheongbeopje44jo1hang : World → Entity → Prop
-
 opaque Daetongryeong : World → Entity → Prop
 
 opaque Daetongryeongryeong : World → Entity → Prop
@@ -35,7 +33,7 @@ def A1.N1 : NormB (Entity × Entity) :=
   { src := "L001284.A1"
     kind := .constitutive
     subject := fun w (e, c) => True
-    cond := fun w (e, c) => (Gongsocheongbeopje44jo1hang w c)
+    cond := fun w (e, c) => (Quantity.denotes w c (.ref "L015092.A44.P1"))
     act := fun w (e, c) => (∃ e : Entity, ((Jeongwonhwakjeong w e c) ∧ Sym.Content w e c ∧ Sym.Object w e c)) }
 
 end Lawlean.Sym.L001284

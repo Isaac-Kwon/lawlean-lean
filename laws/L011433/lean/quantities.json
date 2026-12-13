@@ -1,0 +1,132 @@
+{
+ "counts": {
+  "index": 2,
+  "kept_kind": 1,
+  "typed": 6,
+  "typed_generic": 6
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년주기",
+   "owner": "A5.N1",
+   "src": "L011433.A5.P1",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항신고",
+   "owner": "A11.N2",
+   "src": "L011433.A11.P2",
+   "status": "typed",
+   "stem": "□신고",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011433.A11.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "def",
+   "name": "제15조제2항사유",
+   "owner": "A17.N1",
+   "src": "L011433.A17.P1",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제22조조치사항",
+   "owner": "A21.N9",
+   "src": "L011433.A21.P2.I3",
+   "status": "typed",
+   "stem": "□조치사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011433.A22"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기한7일전",
+   "owner": "A23.N2",
+   "src": "L011433.A23.P2",
+   "status": "typed",
+   "stem": "기한□전",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "7일전",
+   "owner": "A24.N6",
+   "src": "L011433.A24.P4",
+   "status": "typed",
+   "stem": "□전",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제15조위반",
+   "owner": "A29.N1",
+   "src": "L011433.A29",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011433.A15"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "위반행위29",
+   "owner": "A30.N1",
+   "src": "L011433.A30",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "시정보완명령불이행2",
+   "owner": "A31.P1",
+   "src": "L011433.A31.P1",
+   "status": "index"
+  }
+ ]
+}

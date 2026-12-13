@@ -1,0 +1,75 @@
+{
+ "counts": {
+  "index": 2,
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "지정제8조",
+   "owner": "def:에너지산업융복합단지",
+   "src": "L013030.A2.I1",
+   "status": "typed",
+   "stem": "지정□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013030.A8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "지정제13조",
+   "owner": "def:에너지중점산업",
+   "src": "L013030.A2.I4",
+   "status": "typed",
+   "stem": "지정□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013030.A13"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "지정제14조",
+   "owner": "def:에너지특화기업",
+   "src": "L013030.A2.I5",
+   "status": "typed",
+   "stem": "지정□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013030.A14"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수15",
+   "owner": "A10_2.N7",
+   "src": "L013030.A10_2.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수20",
+   "owner": "A10_2.N7",
+   "src": "L013030.A10_2.P3",
+   "status": "index"
+  }
+ ]
+}

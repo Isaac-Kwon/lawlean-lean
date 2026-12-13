@@ -7,9 +7,7 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001700
 open Lawlean Lawlean.Sym
 
-opaque «14일이내» : World → Entity → Prop
 opaque «2월» : World → Entity → Prop
-opaque «2주» : World → Entity → Prop
 opaque «N1'» : World → Entity → Prop
 opaque «가짐» : World → Entity → Entity → Prop
 opaque «각하/1» : World → Entity → Prop
@@ -39,7 +37,6 @@ opaque «계속/2» : World → Entity → Entity → Prop
 opaque «계속되어있음» : World → Entity → Entity → Prop
 opaque «고려» : World → Entity → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
-opaque «공고가끝난날부터3월뒤» : World → Entity → Entity → Prop
 opaque «공고가끝남» : World → Entity → Prop
 opaque «공동소송인/1» : World → Entity → Prop
 opaque «공시송달/2» : World → Entity → Entity → Prop
@@ -63,14 +60,12 @@ opaque «기간길이» : World → Entity → Entity → Prop
 opaque «기간단축가능» : World → Entity → Prop
 opaque «기간을정하는» : World → Entity → Entity → Prop
 opaque «기간이내» : World → Entity → Entity → Entity → Prop
-opaque «기록받은날부터5월이내선고/1» : World → Entity → Prop
 opaque «기일지정/1» : World → Entity → Prop
 opaque «기재» : World → Entity → Entity → Entity → Prop
 opaque «기재/1» : World → Entity → Prop
 opaque «기재/2» : World → Entity → Entity → Prop
 opaque «기재대상» : World → Entity → Entity → Prop
 opaque «기재사항/1» : World → Entity → Prop
-opaque «기한30일» : World → Entity → Entity → Prop
 opaque «기한내/1» : World → Entity → Prop
 opaque «긴급처분/1» : World → Entity → Prop
 opaque «날짜» : World → Entity → Prop
@@ -310,30 +305,15 @@ opaque «정본송달/4» : World → Entity → Entity → Entity → Entity �
 opaque «정본작성/1» : World → Entity → Prop
 opaque «정지/1» : World → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
-opaque «제155조제1항본문» : World → Entity → Prop
 opaque «제1심변론진행중» : World → Entity → Prop
 opaque «제1심선고/1» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
 opaque «제1항2항정기간/1» : World → Entity → Prop
-opaque «제1항결정/1» : World → Entity → Prop
-opaque «제1항경우» : World → Entity → Prop
-opaque «제1항요건충족여부» : World → Entity → Prop
-opaque «제1항재판» : World → Entity → Prop
-opaque «제1항제2호해당» : World → Entity → Prop
-opaque «제1항취지» : World → Entity → Prop
-opaque «제2항결정» : World → Entity → Prop
-opaque «제490조사유» : World → Entity → Prop
-opaque «제493조» : World → Entity → Prop
-opaque «제497조» : World → Entity → Prop
 opaque «제4제7호사유» : World → Entity → Prop
-opaque «제56조제1항» : World → Entity → Prop
-opaque «제62조준용» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제기» : World → Entity → Prop
 opaque «제기/2» : World → Entity → Entity → Prop
 opaque «제기/3» : World → Entity → Entity → Entity → Prop
 opaque «제기가능/1» : World → Entity → Prop
-opaque «제기된날부터5월이내선고/1» : World → Entity → Prop
 opaque «제기시점/1» : World → Entity → Prop
 opaque «제기하려함» : World → Entity → Entity → Prop
 opaque «제시» : World → Entity → Prop
@@ -355,7 +335,6 @@ opaque «주장/1» : World → Entity → Prop
 opaque «주장사실/2» : World → Entity → Entity → Prop
 opaque «준비서면기재/1» : World → Entity → Prop
 opaque «준용/1» : World → Entity → Prop
-opaque «준용_제138조/1» : World → Entity → Prop
 opaque «중간판결취지/1» : World → Entity → Prop
 opaque «중간확인청구» : World → Entity → Prop
 opaque «중계기일열림/1» : World → Entity → Prop
@@ -475,6 +454,49 @@ opaque «효력상실/1» : World → Entity → Prop
 opaque «효력소멸/2» : World → Entity → Entity → Prop
 opaque «효력있음/1» : World → Entity → Prop
 
+opaque «□□관할» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «□각호인» : Quantity.Value → World → Entity → Prop
+opaque «□결정» : Quantity.Value → World → Entity → Prop
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□기간» : Quantity.Value → World → Entity → Prop
+opaque «□단서경우» : Quantity.Value → World → Entity → Prop
+opaque «□당사자» : Quantity.Value → World → Entity → Prop
+opaque «□대상» : Quantity.Value → World → Entity → Prop
+opaque «□명령» : Quantity.Value → World → Entity → Prop
+opaque «□법원» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□본문» : Quantity.Value → World → Entity → Prop
+opaque «□본문적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□상고» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□송달» : Quantity.Value → World → Entity → Prop
+opaque «□신청» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□요건충족여부» : Quantity.Value → World → Entity → Prop
+opaque «□이의재판» : Quantity.Value → World → Entity → Prop
+opaque «□재판» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□적용배제» : Quantity.Value → World → Entity → Prop
+opaque «□적용영향없음» : Quantity.Value → World → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Prop
+opaque «□준용/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□추인» : Quantity.Value → World → Entity → Prop
+opaque «□취지» : Quantity.Value → World → Entity → Prop
+opaque «□한정» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□해당판단필요» : Quantity.Value → World → Entity → Prop
+opaque «공고가끝난날부터□뒤» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기록받은날부터□선고» : Quantity.Value → World → Entity → Prop
+opaque «소송행위□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «송달후□» : Quantity.Value → World → Entity → Entity → Entity → Prop
+opaque «재판전□경과» : Quantity.Value → World → Entity → Prop
+opaque «제기된날부터□선고» : Quantity.Value → World → Entity → Prop
+opaque «준용_□» : Quantity.Value → World → Entity → Prop
+opaque «통지후□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제4호규정적용» : World → Entity → Prop
+
+opaque «제10호사항이유재심» : World → Entity → Prop
+
 opaque «공정» : World → Entity → Prop
 
 opaque «신속» : World → Entity → Prop
@@ -589,8 +611,6 @@ opaque «사단채권자» : World → Entity → Entity → Prop
 
 opaque «사원자격소» : World → Entity → Entity → Prop
 
-opaque «제15조법원» : World → Entity → Entity → Prop
-
 opaque «사원특별재판» : World → Entity → Prop
 
 opaque «불법행위» : World → Entity → Prop
@@ -639,8 +659,6 @@ opaque «상속개시» : World → Entity → Prop
 
 opaque «상속채권부담소» : World → Entity → Prop
 
-opaque «제22조해당» : World → Entity → Prop
-
 opaque «재산소재법원구역» : World → Entity → Entity → Prop
 
 opaque «지식재산권» : World → Entity → Prop
@@ -652,8 +670,6 @@ opaque «고등법원소재지지방법원» : World → Entity → Entity → P
 opaque «서울중앙지방법원» : World → Entity → Prop
 
 opaque «서울고등법원지방법원» : World → Entity → Prop
-
-opaque «제2조내지제23조관할» : World → Entity → Entity → Prop
 
 opaque «해사국제상사법원관할» : World → Entity → Entity → Prop
 
@@ -729,11 +745,7 @@ opaque «전속관할소» : World → Entity → Prop
 
 opaque «적용» : World → Entity → Entity → Prop
 
-opaque «제2조규정» : World → Entity → Prop
-
 opaque «제7조_24조규정» : World → Entity → Prop
-
-opaque «제25조규정» : World → Entity → Prop
 
 opaque «제29조_30조규정» : World → Entity → Prop
 
@@ -752,10 +764,6 @@ opaque «직권또는신청» : World → Entity → Entity → Prop
 opaque «합의부이송» : World → Entity → Entity → Prop
 
 opaque «자판» : World → Entity → Entity → Prop
-
-opaque «제2항적용» : World → Entity → Prop
-
-opaque «제3항적용» : World → Entity → Prop
 
 opaque «수단결정» : World → Entity → Prop
 
@@ -909,8 +917,6 @@ opaque «대표자관리인있음» : World → Entity → Prop
 
 opaque «사단이름» : World → Entity → Entity → Prop
 
-opaque «제52조해당» : World → Entity → Prop
-
 opaque «선정당사자선정» : World → Entity → Entity → Entity → Prop
 
 opaque «소송계속» : World → Entity → Prop
@@ -1001,12 +1007,6 @@ opaque «추인함» : World → Entity → Entity → Prop
 
 opaque «소급효력» : World → Entity → Entity → Prop
 
-opaque «제53조당사자» : World → Entity → Prop
-
-opaque «제59조준용» : World → Entity → Prop
-
-opaque «제60조준용» : World → Entity → Prop
-
 opaque «지방자치단체» : World → Entity → Prop
 
 opaque «지연손해» : World → Entity → Prop
@@ -1075,8 +1075,6 @@ opaque «소멸효력주장» : World → Entity → Prop
 
 opaque «소멸사실알림» : World → Entity → Prop
 
-opaque «소송행위제56조2항» : World → Entity → Entity → Prop
-
 opaque «당사자교체» : World → Entity → Prop
 
 opaque «법인대표자» : World → Entity → Prop
@@ -1120,8 +1118,6 @@ opaque «기각결정» : World → Entity → Entity → Prop
 opaque «공동소송인관계» : World → Entity → Entity → Prop
 
 opaque «상소심소송행위» : World → Entity → Entity → Entity → Prop
-
-opaque «제56조준용» : World → Prop
 
 opaque «양립불가» : World → Entity → Entity → Prop
 
@@ -1255,8 +1251,6 @@ opaque «참가» : World → Entity → Entity → Prop
 
 opaque «제3자» : World → Entity → Prop
 
-opaque «제72조준용» : World → Entity → Prop
-
 opaque «소송고지» : World → Entity → Prop
 
 opaque «참가가능» : World → Entity → Prop
@@ -1270,8 +1264,6 @@ opaque «소송고지서면» : World → Entity → Prop
 opaque «이유기재» : World → Entity → Entity → Prop
 
 opaque «소송고지받음» : World → Entity → Prop
-
-opaque «제77조적용» : World → Entity → Entity → Prop
 
 opaque «상행위» : World → Entity → Prop
 
@@ -1326,10 +1318,6 @@ opaque «변호사아님» : World → Entity → Prop
 opaque «법률에의한대리인» : World → Entity → Prop
 
 opaque «재판상행위» : World → Entity → Entity → Prop
-
-opaque «제90조적용» : World → Entity → Prop
-
-opaque «제91조적용» : World → Entity → Prop
 
 opaque «여러소송대리인있음» : World → Entity → Prop
 
@@ -1819,15 +1807,11 @@ opaque «소제기» : World → Entity → Entity → Prop
 
 opaque «각하» : World → Entity → Entity → Prop
 
-opaque «제4항결정» : World → Entity → Prop
-
 opaque «즉시항고가능» : World → Entity → Prop
 
 opaque «통지취지» : World → Entity → Entity → Prop
 
 opaque «본인통지» : World → Entity → Entity → Prop
-
-opaque «제144조명령» : World → Entity → Prop
 
 opaque «화해권고» : World → Entity → Entity → Prop
 
@@ -1936,8 +1920,6 @@ opaque «변론요지기재» : World → Entity → Entity → Prop
 opaque «생략가능» : World → Entity → Entity → Prop
 
 opaque «당사자이의» : World → Entity → Entity → Prop
-
-opaque «제1항본문적용» : World → Entity → Entity → Prop
 
 opaque «변론방식규정준수» : World → Entity → Prop
 
@@ -2153,10 +2135,6 @@ opaque «기한내» : World → Entity → Entity → Prop
 
 opaque «외국거주당사자» : World → Entity → Entity → Prop
 
-opaque «30일기간» : World → Entity → Entity → Prop
-
-opaque «제172조적용배제» : World → Entity → Prop
-
 opaque «특별규정» : World → Entity → Prop
 
 opaque «직권송달» : World → Entity → Entity → Prop
@@ -2332,8 +2310,6 @@ opaque «송달가능» : World → Entity → Entity → Prop
 opaque «사유기재» : World → Entity → Entity → Prop
 
 opaque «사유» : World → Entity → Prop
-
-opaque «제1항송달» : World → Entity → Prop
 
 opaque «위반송달» : World → Entity → Prop
 
@@ -2619,8 +2595,6 @@ opaque «결정내용조서정본» : World → Entity → Entity → Prop
 
 opaque «송달방법불가» : World → Entity → Entity → Prop
 
-opaque «송달후2주이내» : World → Entity → Entity → Entity → Prop
-
 opaque «정본송달전» : World → Entity → Entity → Prop
 
 opaque «이의신청서» : World → Entity → Prop
@@ -2632,8 +2606,6 @@ opaque «부본» : World → Entity → Prop
 opaque «기재사항» : World → Entity → Entity → Prop
 
 opaque «이의신청상대방» : World → Entity → Entity → Prop
-
-opaque «제226조신청» : World → Entity → Entity → Prop
 
 opaque «이의신청인» : World → Entity → Prop
 
@@ -2798,8 +2770,6 @@ opaque «중지결정» : World → Entity → Entity → Prop
 opaque «소송절차중지» : World → Entity → Entity → Prop
 
 opaque «취소결정» : World → Entity → Entity → Prop
-
-opaque «제1항결정» : World → Entity → Entity → Prop
 
 opaque «기간진행» : World → Entity → Entity → Prop
 
@@ -3071,8 +3041,6 @@ opaque «변론준비목적증거» : World → Entity → Entity → Prop
 
 opaque «증거결정이의» : World → Entity → Entity → Prop
 
-opaque «준용_제138조» : World → Entity → Entity → Prop
-
 opaque «제279목적증거조사» : World → Entity → Entity → Prop
 
 opaque «증인신문요건» : World → Entity → Prop
@@ -3109,8 +3077,6 @@ opaque «증거신청미이행» : World → Entity → Entity → Prop
 
 opaque «변론준비기일불출석» : World → Entity → Entity → Prop
 
-opaque «재판전6월경과» : World → Entity → Prop
-
 opaque «변론기일미리지정» : World → Entity → Entity → Prop
 
 opaque «소장» : World → Entity → Entity → Prop
@@ -3122,8 +3088,6 @@ opaque «변준기일제출» : World → Entity → Entity → Prop
 opaque «소명» : World → Entity → Entity → Prop
 
 opaque «직권조사사항» : World → Entity → Prop
-
-opaque «제1항적용영향없음» : World → Entity → Prop
 
 opaque «주장가능» : World → Entity → Entity → Prop
 
@@ -3281,10 +3245,6 @@ opaque «직무비밀사항» : World → Entity → Prop
 
 opaque «소속관청» : World → Entity → Entity → Prop
 
-opaque «제304조대상» : World → Entity → Prop
-
-opaque «제305조대상» : World → Entity → Prop
-
 opaque «동의거부» : World → Entity → Entity → Prop
 
 opaque «중대이익해침» : World → Entity → Entity → Prop
@@ -3387,8 +3347,6 @@ opaque «선서시킴» : World → Entity → Entity → Prop
 
 opaque «신문사항» : World → Entity → Entity → Prop
 
-opaque «제314조각호인» : World → Entity → Prop
-
 opaque «선서하지않음» : World → Entity → Entity → Prop
 
 opaque «선서거부» : World → Entity → Prop
@@ -3453,8 +3411,6 @@ opaque «학식경험있음» : World → Entity → Prop
 
 opaque «증언선서거부가능» : World → Entity → Prop
 
-opaque «제322조해당» : World → Entity → Prop
-
 opaque «감정인자격없음» : World → Entity → Prop
 
 opaque «감정인지정» : World → Entity → Entity → Prop
@@ -3508,8 +3464,6 @@ opaque «당사자의견청취» : World → Entity → Entity → Prop
 opaque «중계신문가능» : World → Entity → Entity → Prop
 
 opaque «화상신문가능» : World → Entity → Entity → Prop
-
-opaque «준용_제327조의2» : World → Entity → Entity → Prop
 
 opaque «특별학식신문» : World → Entity → Prop
 
@@ -3594,8 +3548,6 @@ opaque «사용불능» : World → Entity → Entity → Prop
 opaque «주장진실인정» : World → Entity → Entity → Prop
 
 opaque «문서제출명령불이행» : World → Entity → Entity → Prop
-
-opaque «제318조준용» : World → Entity → Entity → Prop
 
 opaque «서증신청» : World → Entity → Prop
 
@@ -3709,8 +3661,6 @@ opaque «경찰공무원» : World → Entity → Prop
 
 opaque «과태료» : World → Entity → Entity → Prop
 
-opaque «제342조처분» : World → Entity → Prop
-
 opaque «직권신문» : World → Entity → Entity → Prop
 
 opaque «당사자본인» : World → Entity → Prop
@@ -3746,8 +3696,6 @@ def «조사사항».delegated : Delegated Unit :=
   { src := "L001700.A374", instrument := "대법원규칙", what := "그 밖의 증거의 조사에 관한 사항(제3절 내지 제5절의 규정에 준함)" }
 
 opaque «사전증거조사» : World → Entity → Entity → Prop
-
-opaque «제24조의2제3항적용» : World → Entity → Prop
 
 opaque «증거보전» : World → Entity → Prop
 
@@ -3867,8 +3815,6 @@ opaque «항소제기» : World → Entity → Entity → Prop
 
 opaque «송달전항소» : World → Entity → Entity → Prop
 
-opaque «제1항기간» : World → Entity → Prop
-
 opaque «부적법각하제1심판결» : World → Entity → Prop
 
 opaque «제1심본안판결가능» : World → Entity → Prop
@@ -3904,10 +3850,6 @@ opaque «항소장첨부» : World → Entity → Entity → Prop
 opaque «보정완료일» : World → Entity → Entity → Prop
 
 opaque «송부받음» : World → Entity → Entity → Prop
-
-opaque «기간2주» : World → Entity → Entity → Prop
-
-opaque «기간1주» : World → Entity → Entity → Prop
 
 opaque «재판장등» : World → Entity → Prop
 
@@ -4045,12 +3987,6 @@ opaque «변론공개위반» : World → Entity → Prop
 
 opaque «이유모순결함» : World → Entity → Prop
 
-opaque «제60조추인» : World → Entity → Prop
-
-opaque «제97조추인» : World → Entity → Prop
-
-opaque «제4호규정적용» : World → Entity → Prop
-
 opaque «소송기록접수» : World → Entity → Entity → Prop
 
 opaque «접수통지사유» : World → Entity → Entity → Prop
@@ -4093,17 +4029,11 @@ opaque «원심판결확정사실» : World → Entity → Prop
 
 opaque «기속» : World → Entity → Entity → Prop
 
-opaque «제422조2항상고» : World → Entity → Entity → Prop
-
 opaque «파기» : World → Entity → Entity → Prop
 
 opaque «원심판결» : World → Entity → Prop
 
 opaque «적용배제» : World → Entity → Entity → Prop
-
-opaque «제431조» : World → Entity → Prop
-
-opaque «제433조» : World → Entity → Prop
 
 opaque «원심판결불복부분» : World → Entity → Prop
 
@@ -4118,8 +4048,6 @@ opaque «환송받음» : World → Entity → Entity → Prop
 opaque «판단» : World → Entity → Entity → Prop
 
 opaque «원심판결관여판사» : World → Entity → Entity → Prop
-
-opaque «제2항재판» : World → Entity → Prop
 
 opaque «사실확정» : World → Entity → Entity → Prop
 
@@ -4144,8 +4072,6 @@ opaque «기각명령» : World → Entity → Prop
 opaque «수명법관재판» : World → Entity → Entity → Prop
 
 opaque «항고가능» : World → Entity → Prop
-
-opaque «제1항이의재판» : World → Entity → Prop
 
 opaque «상고심계속사건» : World → Entity → Prop
 
@@ -4257,19 +4183,13 @@ opaque «사유인지» : World → Entity → Entity → Prop
 
 opaque «제기기간» : World → Entity → Entity → Prop
 
-opaque «기간30일» : World → Entity → Prop
-
 opaque «제기불가» : World → Entity → Entity → Prop
-
-opaque «경과5년» : World → Entity → Entity → Prop
 
 opaque «사유발생» : World → Entity → Entity → Prop
 
 opaque «기산일» : World → Entity → Entity → Prop
 
 opaque «대리권흠이유재심» : World → Entity → Prop
-
-opaque «제10호사항이유재심» : World → Entity → Prop
 
 opaque «재심기간적용» : World → Entity → Prop
 
@@ -4385,8 +4305,6 @@ opaque «합의부관할» : World → Entity → Prop
 
 opaque «독촉절차비용» : World → Entity → Prop
 
-opaque «제472조경우» : World → Entity → Prop
-
 opaque «이의신청없음» : World → Entity → Prop
 
 opaque «이의신청취하» : World → Entity → Prop
@@ -4405,8 +4323,6 @@ opaque «등기등록말소공시최고» : World → Entity → Prop
 
 opaque «등기등록기관소재법원» : World → Entity → Entity → Prop
 
-opaque «제492조경우» : World → Entity → Prop
-
 opaque «이행지법원» : World → Entity → Entity → Prop
 
 opaque «이행지표시없음» : World → Entity → Prop
@@ -4416,8 +4332,6 @@ opaque «발행인보통재판적법원» : World → Entity → Entity → Prop
 opaque «발행당시발행인재판적법원» : World → Entity → Entity → Prop
 
 opaque «그법원없음» : World → Entity → Prop
-
-opaque «제1항제2항관할» : World → Entity → Entity → Prop
 
 opaque «제권판결» : World → Entity → Prop
 
@@ -4466,8 +4380,6 @@ opaque «정함» : World → Entity → Entity → Prop
 opaque «공시최고종료» : World → Entity → Prop
 
 opaque «기일변경신청» : World → Entity → Prop
-
-opaque «1회한정» : World → Entity → Prop
 
 opaque «기일간격» : World → Entity → Entity → Prop
 
@@ -4703,7 +4615,7 @@ def «자백된사실» : World → Entity → Prop :=
 
 --| 민사소송법 · L001700.A306 · 정의 «증인대상외공무원»
 def «증인대상외공무원» : World → Entity → Prop :=
-  fun w y => ((«공무원» w y) ∧ ¬ («제304조대상» w y) ∧ ¬ («제305조대상» w y))
+  fun w y => ((«공무원» w y) ∧ ¬ («□대상» (.ref "L001700.A304") w y) ∧ ¬ («□대상» (.ref "L001700.A305") w y))
 
 --| 민사소송법 · L001700.A312 · 정의 «구인대상증인»
 def «구인대상증인» : World → Entity → Prop :=
@@ -4719,7 +4631,7 @@ def «법정대리인신문» : World → Entity → Prop :=
 
 --| 민사소송법 · L001700.A433 · 정의 «비약상고»
 def «비약상고» : World → Entity → Prop :=
-  fun w c => ((«상고» w c) ∧ (∃ j : Entity, («제422조2항상고» w c j)))
+  fun w c => ((«상고» w c) ∧ (∃ j : Entity, («□상고» (.ref "L001700.A422.P2") w c j)))
 
 --| 민사소송법 · L001700.A440 · 정의 «형식위반재판»
 def «형식위반재판» : World → Entity → Prop :=
@@ -4885,7 +4797,7 @@ def A16.«N1'» : NormB (Entity × Entity × Entity × Entity) :=
     kind := .permission
     subject := fun w (x, y, k, b) => («사단채권자» w x y)
     cond := fun w (x, y, k, b) => ((«사원자격소/1» w k) ∧ («사원특별재판적» w k y))
-    act := fun w (x, y, k, b) => (∃ b : Entity, ((«제15조법원» w b k) ∧ Sym.«행위자» w k x)) }
+    act := fun w (x, y, k, b) => (∃ b : Entity, ((«□법원» (.ref "L001700.A15") w b k) ∧ Sym.«행위자» w k x)) }
 
 def A18.«N1'» : NormB (Entity × Entity × Entity) :=
   { src := "L001700.A18.P1"
@@ -4937,7 +4849,7 @@ def A22.«N1'» : NormB (Entity × Entity × Entity × Entity × Entity) :=
 def A23.«N1'» : NormB (Entity × Entity × Entity) :=
   { src := "L001700.A23"
     kind := .permission
-    subject := fun w (x, y, z) => ((«소» w y) ∧ («상속채권부담소» w y) ∧ ¬ («제22조해당» w y))
+    subject := fun w (x, y, z) => ((«소» w y) ∧ («상속채권부담소» w y) ∧ ¬ («□해당» (.ref "L001700.A22") w y))
     cond := fun w (x, y, z) => ((«상속재산» w z y) ∧ («재산소재법원구역» w x z))
     act := fun w (x, y, z) => («제기가능» w x y) }
 
@@ -5169,7 +5081,7 @@ def A34.N4 : NormB (Entity) :=
     --| 조건: 전속관할사건 (x 는 전속관할에 속하는 사건이다)
     cond := fun w s => («전속관할사건» w s)
     --| 행위: 제2항적용 (소 x 에 제2항 규정이 적용됨), 제3항적용 (소 x 에 제3항 규정이 적용됨)
-    act := fun w s => ¬ ((«제2항적용» w s) ∧ («제3항적용» w s)) }
+    act := fun w s => ¬ ((«□적용» (.ref "L001700.A34.P2") w s) ∧ («□적용» (.ref "L001700.A34.P3") w s)) }
 
 def A35_2.«N1'» : NormB (Entity × Entity × Entity) :=
   { src := "L001700.A35_2.P1"
@@ -5446,7 +5358,7 @@ def A53.«N1'» : NormB (Entity × Entity × Entity) :=
   { src := "L001700.A53.P1"
     kind := .permission
     subject := fun w (x, y, e) => (OT.evaluative "공동의 이해관계를 가진" "L001700.A53.P1" w x)
-    cond := fun w (x, y, e) => ((OT.evaluative "공동의 이해관계를 가진" "L001700.A53.P1" w x) ∧ ¬ («제52조해당» w x))
+    cond := fun w (x, y, e) => ((OT.evaluative "공동의 이해관계를 가진" "L001700.A53.P1" w x) ∧ ¬ («□해당» (.ref "L001700.A52") w x))
     act := fun w (x, y, e) => (∃ e : Entity, («선정당사자선정» w e x y)) }
 
 def A54.«N1'» : NormB (Entity × Entity) :=
@@ -5559,9 +5471,9 @@ def A60.«N1'» : NormB (Entity × Entity) :=
 def A61.«N1'» : NormB (Entity × Entity) :=
   { src := "L001700.A61"
     kind := .constitutive
-    subject := fun w (x, a) => («제53조당사자» w x)
-    cond := fun w (x, a) => ((«제53조당사자» w x) ∧ («소송행위함» w x a))
-    act := fun w (x, a) => ((«제59조준용» w x) ∧ («제60조준용» w x)) }
+    subject := fun w (x, a) => («□당사자» (.ref "L001700.A53") w x)
+    cond := fun w (x, a) => ((«□당사자» (.ref "L001700.A53") w x) ∧ («소송행위함» w x a))
+    act := fun w (x, a) => ((«□준용» (.ref "L001700.A59") w x) ∧ («□준용» (.ref "L001700.A60") w x)) }
 
 def A62.«N1'» : NormB (Entity × Entity × Entity) :=
   { src := "L001700.A62.P1"
@@ -5641,7 +5553,7 @@ def A62_2.«N1'» : NormB (Entity × Entity) :=
     kind := .permission
     subject := fun w (x, y) => («사람» w x)
     cond := fun w (x, y) => ((«의사능력없음» w x) ∨ («소송행위필요» w x))
-    act := fun w (x, y) => (∀ z : Entity, ((«제62조준용» w z) → («특별대리인선임» w z x))) }
+    act := fun w (x, y) => (∀ z : Entity, ((«□준용» (.ref "L001700.A62") w z) → («특별대리인선임» w z x))) }
 
 --| 민사소송법 · L001700.A62_2.P2 · 규범 N2 (power)
 --| 14일 기한은 timely 로 처리하지 않고 기간 숫자 그대로 조건에 둠
@@ -5651,7 +5563,7 @@ def A62_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, e, c) => («법원» w x)
     --| 조건: 특별대리인행위 (사건 e 는 특별대리인 x 가 한 소의취하·화해·청구포기인낙·탈퇴 행위), 본인이익명백침해 (행위 e 가 본인 이익을 명백히 침해함)
-    cond := fun w (x, e, c) => ((«특별대리인행위» w e c) ∧ (Sym.evaluative2 "본인의 이익을 명백히 침해한다고 인정" "L001700.A62_2.P2" w e x) ∧ (∃ auto9 : Entity, ((«14일이내» w auto9) ∧ («행위시기» w e auto9))))
+    cond := fun w (x, e, c) => ((«특별대리인행위» w e c) ∧ (Sym.evaluative2 "본인의 이익을 명백히 침해한다고 인정" "L001700.A62_2.P2" w e x) ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.bound .le (.period { days := 14 }))) ∧ («행위시기» w e auto9))))
     --| 행위: 허가거부 (법원 x 가 사건 e 를 결정으로 허가하지 않음)
     act := fun w (x, e, c) => («허가거부» w x e) }
 
@@ -5673,7 +5585,7 @@ def A63.«N1'» : NormB (Entity × Entity × Entity) :=
     subject := fun w (x, e, y) => («대리인» w x y)
     cond := fun w (x, e, y) => ((«소송절차진행/1» w y) ∧ («법정대리권소멸» w y))
     act := fun w (x, e, y) => (∃ e : Entity, ((«소멸사실통지» w e x) ∧ («소멸효력주장» w x)))
-    exempt := fun w (x, e, y) => ((«소멸사실알림» w y) ∧ («소송행위제56조2항» w x y)) }
+    exempt := fun w (x, e, y) => ((«소멸사실알림» w y) ∧ («소송행위□» (.ref "L001700.A56.P2") w x y)) }
 
 --| 민사소송법 · L001700.A63.P2 · 규범 N2 (prohibition)
 def A63.N2 : NormB (Entity) :=
@@ -5684,7 +5596,7 @@ def A63.N2 : NormB (Entity) :=
     --| 조건: 소멸사실알림 (법원에 법정대리권 소멸사실이 알려진 상태 (x 는 그 법정대리인))
     cond := fun w x => (∃ y : Entity, («소멸사실알림» w y))
     --| 행위: 소송행위제56조2항 (x 가 제56조제2항의 소송행위 y 를 함)
-    act := fun w x => (∃ y : Entity, («소송행위제56조2항» w x y)) }
+    act := fun w x => (∃ y : Entity, («소송행위□» (.ref "L001700.A56.P2") w x y)) }
 
 def A64.«N1'» : NormB (Entity × Entity) :=
   { src := "L001700.A64"
@@ -5798,7 +5710,7 @@ def A69.«N1'» : NormB (Entity × Entity × Entity × Entity) :=
     kind := .permission
     subject := fun w (x, y, k, e) => («공동소송인/1» w x)
     cond := fun w (x, y, k, e) => ((«공동소송인관계» w x y) ∧ (∃ e0 c : Entity, («상소제기/3» w e0 x k)))
-    act := fun w (x, y, k, e) => (∃ e1 : Entity, ((«상소심소송행위» w e1 y k) ∧ Sym.«행위자» w e1 y ∧ (∃ auto13 : Entity, ((«제56조제1항» w auto13) ∧ («준용/1» w auto13))))) }
+    act := fun w (x, y, k, e) => (∃ e1 : Entity, ((«상소심소송행위» w e1 y k) ∧ Sym.«행위자» w e1 y ∧ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.ref "L001700.A56.P1")) ∧ («준용/1» w auto13))))) }
 
 --| 민사소송법 · L001700.A70.P2 · 규범 N2 (obligation)
 def A70.N2 : NormB (Entity × Entity) :=
@@ -6153,7 +6065,7 @@ def A92.«N1'» : NormB (Entity) :=
     kind := .constitutive
     subject := fun w x => («법률에의한대리인» w x)
     cond := fun w x => True
-    act := fun w x => (¬ («제90조적용» w x) ∧ ¬ («제91조적용» w x)) }
+    act := fun w x => (¬ («□적용» (.ref "L001700.A90") w x) ∧ ¬ («□적용» (.ref "L001700.A91") w x)) }
 
 def A93.«N1'» : NormB (Entity × Entity) :=
   { src := "L001700.A93.P1"
@@ -6281,7 +6193,7 @@ def A107.N3 : NormB (Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, r) => («당사자/1» w x)
     --| 조건: 결정 (x 는 결정), 제1항결정 (d 는 제246조제1항에 따라 법원이 내린 중지 결정)
-    cond := fun w (x, r) => (((«결정» w r) ∧ («제1항결정/1» w r)) ∨ («제2항결정» w r))
+    cond := fun w (x, r) => (((«결정» w r) ∧ («□결정» (.ref "L001700.A107.P1") w r)) ∨ («□결정» (.ref "L001700.A107.P2") w r))
     --| 행위: 즉시항고가능 (x 에 대하여 즉시항고를 할 수 있는 결정)
     act := fun w (x, r) => («즉시항고가능» w r) }
 
@@ -6632,7 +6544,7 @@ def A129.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 변호사 (x 는 변호사), 집행관 (x 는 집행관)
     subject := fun w (x, i, c) => ((«변호사» w x) ∨ («집행관» w x))
     --| 조건: 보수미수령 (x(변호사 또는 집행관)가 제1항제2호에 따른 보수를 받지 못함)
-    cond := fun w (x, i, c) => ((«보수미수령» w x) ∧ («제1항제2호해당» w i))
+    cond := fun w (x, i, c) => ((«보수미수령» w x) ∧ («□해당» (.ref "L001700.A129.P1.I2") w i))
     --| 행위: 국가 (x 는 국가 (대한민국)), 국고상당금액 (c 는 국고에서 x 에게 지급되는 상당한 금액)
     act := fun w (x, i, c) => (∃ e : Entity, ((«지급» w e) ∧ (∃ auto20 : Entity, ((«국가» w auto20) ∧ Sym.«행위자» w e auto20)) ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c ∧ («국고상당금액» w c x))) }
 
@@ -6951,7 +6863,7 @@ def A144.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, y, k) => («법원» w x)
     --| 조건: 대리인 (x 는 y (본인) 의 대리인), 진술금지 (법원 x 가 사람 y 의 진술을 금지한 상태), 제144조명령 (x 는 제144조제2항에 따른 변호사 선임명령)
-    cond := fun w (x, y, k) => (∃ z : Entity, ((«대리인» w z y) ∧ ((«진술금지» w x z) ∨ («제144조명령» w k))))
+    cond := fun w (x, y, k) => (∃ z : Entity, ((«대리인» w z y) ∧ ((«진술금지» w x z) ∨ («□명령» (.ref "L001700.A144") w k))))
     --| 행위: 본인 (x 는 대리 관계 y 의 본인 (대리의 효과가 귀속하는 자)), 본인통지 (사건 e 는 사람 y 에게 취지를 통지하는 행위), 통지취지 (c 는 명령 k 의 취지 (본인에게 통지할 내용))
     act := fun w (x, y, k) => (∀ w' : Entity, ((«본인» w w' y) → (∃ e : Entity, ((«본인통지» w e w') ∧ Sym.«행위자» w e x ∧ («통지취지» w e k))))) }
 
@@ -6963,7 +6875,7 @@ def A144.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, y, k) => («법원» w x)
     --| 조건: 소제기 (사람 y 가 소 또는 상소 k 를 제기함), 명령받음 (사람 y 가 법원 x 의 변호사 선임명령을 받음), 변호사선임 (사람 y 가 변호사 c 를 선임함), 제4항결정 (x 는 제144조제4항의 결정)
-    cond := fun w (x, y, k) => (∃ s : Entity, ((«소제기» w y k) ∧ («명령받음» w x y) ∧ ¬ («변호사선임» w y k) ∧ («제4항결정» w s)))
+    cond := fun w (x, y, k) => (∃ s : Entity, ((«소제기» w y k) ∧ («명령받음» w x y) ∧ ¬ («변호사선임» w y k) ∧ («□결정» (.ref "L001700.A144.P4") w s)))
     --| 행위: 각하 (법원 x 가 결정으로 소 또는 상소 k 를 각하함)
     act := fun w (x, y, k) => («각하» w x k) }
 
@@ -6975,7 +6887,7 @@ def A144.N6 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, k) => («사람» w x)
     --| 조건: 제4항결정 (x 는 제144조제4항의 결정)
-    cond := fun w (x, k) => («제4항결정» w k)
+    cond := fun w (x, k) => («□결정» (.ref "L001700.A144.P4") w k)
     --| 행위: 즉시항고가능 (x 에 대하여 즉시항고를 할 수 있는 결정)
     act := fun w (x, k) => («즉시항고가능» w k) }
 
@@ -7116,7 +7028,7 @@ def A155.N2 : NormB (Entity) :=
     --| 조건: 변론방식규정준수 (c 는 변론방식에 관한 규정의 준수), 화해제외 (c 는 화해), 청구포기인낙제외 (c 는 청구의 포기 또는 인낙), 소취하제외 (c 는 소의 취하), 자백제외 (c 는 자백)
     cond := fun w c => ((«변론방식규정준수» w c) ∨ («화해제외» w c) ∨ («청구포기인낙제외» w c) ∨ («소취하제외» w c) ∨ («자백제외» w c))
     --| 행위: 제1항본문적용 (사건 c 에 제155조 제1항 본문을 적용함)
-    act := fun w c => ¬ (∃ auto26 : Entity, ((«제155조제1항본문» w auto26) ∧ («제1항본문적용» w c auto26))) }
+    act := fun w c => ¬ (∃ auto26 : Entity, ((«□본문» (.ref "L001700.A155.P1") w auto26) ∧ («□본문적용» (.ref "L001700.A155.P1") w c auto26))) }
 
 def A156.«N1'» : NormB (Entity × Entity × Entity) :=
   { src := "L001700.A156"
@@ -7520,7 +7432,7 @@ def A173.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w g => True
     --| 행위: 제172조적용배제 (기간 g 에 대하여 제172조는 적용되지 않는다)
-    act := fun w g => («제172조적용배제» w g) }
+    act := fun w g => («□적용배제» (.ref "L001700.A172") w g) }
 
 def A174.«N1'» : NormB (Entity × Entity × Entity) :=
   { src := "L001700.A174"
@@ -7736,7 +7648,7 @@ def A190.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법원사무관등 (x 는 법원사무관·법원주사·법원주사보·법원서기)
     subject := fun w (x, e, d, u) => («법원사무관등» w x)
     --| 조건: 제1항송달 (송달 e 는 제1항의 규정에 따른 송달), 서류 (x 는 송달 대상 서류), 사유 (x 는 제190조 제1항 송달의 사유)
-    cond := fun w (x, e, d, u) => ((«제1항송달» w e) ∧ («서류» w d) ∧ («사유» w u))
+    cond := fun w (x, e, d, u) => ((«□송달» (.ref "L001700.A190.P1") w e) ∧ («서류» w d) ∧ («사유» w u))
     --| 행위: 사유기재 (서류 d 에 사유 u 를 덧붙여 적는다)
     act := fun w (x, e, d, u) => («사유기재» w d u) }
 
@@ -7787,7 +7699,7 @@ def A194.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, k, e) => («당사자/1» w x)
     --| 조건: 신청 (x 는 법원에 대한 신청)
-    cond := fun w (x, k, e) => ((«신청» w k) ∧ («제1항» w k))
+    cond := fun w (x, k, e) => ((«신청» w k) ∧ (Quantity.denotes w k (.ref "L001700.A194.P1")))
     --| 행위: 신청사유소명 (사건 e 로 신청 k 의 사유를 소명함)
     act := fun w (x, k, e) => (∃ e : Entity, («신청사유소명» w e k)) }
 
@@ -7798,7 +7710,7 @@ def A194.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 재판장 (x 는 재판부 y 의 재판장)
     subject := fun w (x, i, e) => («재판장/1» w x)
     --| 조건: 소송지연방지필요 (소송 지연을 피하기 위해 필요하다고 인정됨)
-    cond := fun w (x, i, e) => ((«제1항경우» w i) ∧ (OT.evaluative "소송의 지연을 피하기 위하여 필요하다고 인정하는" "L001700.A194.P3" w i))
+    cond := fun w (x, i, e) => ((«□경우» (.ref "L001700.A194.P1") w i) ∧ (OT.evaluative "소송의 지연을 피하기 위하여 필요하다고 인정하는" "L001700.A194.P3" w i))
     --| 행위: -
     act := fun w (x, i, e) => («공시송달명령» w e i) }
 
@@ -7884,7 +7796,7 @@ def A199.«N1'» : NormB (Entity) :=
     kind := .declaration
     subject := fun w x => («법원» w x)
     cond := fun w x => (∃ y : Entity, («판결» w y))
-    act := fun w x => (∃ y : Entity, (∃ e : Entity, ((«선고/1» w e) ∧ Sym.«대상» w e y ∧ Sym.«행위자» w e x ∧ (¬ ((«항소심» w y) ∨ («상고심» w y)) → («제기된날부터5월이내선고/1» w y)) ∧ (((«항소심» w y) ∨ («상고심» w y)) → («기록받은날부터5월이내선고/1» w y)))))
+    act := fun w x => (∃ y : Entity, (∃ e : Entity, ((«선고/1» w e) ∧ Sym.«대상» w e y ∧ Sym.«행위자» w e x ∧ (¬ ((«항소심» w y) ∨ («상고심» w y)) → («제기된날부터□선고» (.bound .le (.period { months := 5 })) w y)) ∧ (((«항소심» w y) ∨ («상고심» w y)) → («기록받은날부터□선고» (.bound .le (.period { months := 5 })) w y)))))
     exempt := fun w x => False }
 
 def A200.«N1'» : NormB (Entity × Entity × Entity) :=
@@ -8086,7 +7998,7 @@ def A210.«N1'» : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, d, p, a) => («법원사무관등» w x)
     cond := fun w (x, d, p, a) => ((«판결서/1» w d) ∧ («수령» w a x d) ∧ («날짜» w a))
-    act := fun w (x, d, p, a) => (∃ e : Entity, ((«송달» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e p ∧ Sym.«대상» w e d ∧ («당사자/1» w p) ∧ (∃ auto34 : Entity, ((«2주» w auto34) ∧ («기간이내» w a e auto34))))) }
+    act := fun w (x, d, p, a) => (∃ e : Entity, ((«송달» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e p ∧ Sym.«대상» w e d ∧ («당사자/1» w p) ∧ (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.period { weeks := 2 })) ∧ («기간이내» w a e auto34))))) }
 
 --| 민사소송법 · L001700.A210.P2 · 규범 N2 (declaration)
 --| 정본 송달의 형식 규정
@@ -8207,7 +8119,7 @@ def A217.N2 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, i) => («법원» w x)
     --| 조건: -
-    cond := fun w (x, i) => (∃ y : Entity, ((«외국재판승인요건» w y) ∧ («제1항요건충족여부» w y)))
+    cond := fun w (x, i) => (∃ y : Entity, ((«외국재판승인요건» w y) ∧ («□요건충족여부» (.ref "L001700.A217.P1") w y)))
     --| 행위: 직권조사 (법원 x 가 사건 y 의 요건 충족 여부를 직권으로 조사함)
     act := fun w (x, i) => («직권조사» w x i) }
 
@@ -8358,7 +8270,7 @@ def A226.«N1'» : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001700.A226.P1"
     kind := .permission
     subject := fun w (x, y, e, a) => («당사자» w x y)
-    cond := fun w (x, y, e, a) => ((«결정» w y) ∧ («정본송달» w x y) ∧ («송달후2주이내» w a e a))
+    cond := fun w (x, y, e, a) => ((«결정» w y) ∧ («정본송달» w x y) ∧ («송달후□» (.bound .le (.period { weeks := 2 })) w a e a))
     act := fun w (x, y, e, a) => (∃ e : Entity, ((«이의신청/2» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     exempt := fun w (x, y, e, a) => («정본송달전» w a e) }
 
@@ -8400,7 +8312,7 @@ def A227.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, y, c) => («당사자» w x c)
     --| 조건: 제226조신청 (x 가 제226조제1항에 따라 이의를 신청함), 이의신청서 (x 는 이의신청서), 이의신청상대방 (y 는 이의신청의 상대방)
-    cond := fun w (x, y, c) => (∃ k : Entity, ((«제226조신청» w x k) ∧ («이의신청서» w c) ∧ («이의신청상대방» w y k)))
+    cond := fun w (x, y, c) => (∃ k : Entity, ((«□신청» (.ref "L001700.A226") w x k) ∧ («이의신청서» w c) ∧ («이의신청상대방» w y k)))
     --| 행위: 송달 (x 는 송달)
     act := fun w (x, y, c) => (∃ e : Entity, ((«송달» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c)) }
 
@@ -8743,7 +8655,7 @@ def A246.N2 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, d) => («법원» w x)
     --| 조건: 제1항결정 (d 는 제246조제1항에 따라 법원이 내린 중지 결정), 결정 (x 는 결정)
-    cond := fun w (x, d) => ((«제1항결정/1» w d) ∧ («결정» w d))
+    cond := fun w (x, d) => ((«□결정» (.ref "L001700.A246.P1") w d) ∧ («결정» w d))
     --| 행위: 취소결정 (e 는 법원 x 가 제1항의 결정 d 를 취소하는 행위)
     act := fun w (x, d) => (∃ e : Entity, ((«취소결정» w e d) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d)) }
 
@@ -8934,7 +8846,7 @@ def A256.«N1'» : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, i, a) => («피고» w x i)
     cond := fun w (x, i, a) => ((OT.evaluative "원고의 청구를 다투는 경우" "L001700.A256.P1" w i) ∧ («송달» w a) ∧ Sym.«대상» w a i ∧ Sym.«행위자» w a x ∧ ¬ («공시송달부본» w x i))
-    act := fun w (x, i, a) => (∃ e : Entity, ((«답변서제출» w e i) ∧ Sym.«행위자» w e x ∧ (Sym.timely "변론이 종결된 날부터 2주 이내 / 4주" "L001700.A207.P1" w a e) ∧ («기한30일» w a e)))
+    act := fun w (x, i, a) => (∃ e : Entity, ((«답변서제출» w e i) ∧ Sym.«행위자» w e x ∧ (Sym.timely "변론이 종결된 날부터 2주 이내 / 4주" "L001700.A207.P1" w a e) ∧ (Quantity.span .le ({ days := 30 }) w a e)))
     exempt := fun w (x, i, a) => («공시송달부본» w x i) }
 
 --| 민사소송법 · L001700.A256.P2 · 규범 N2 (obligation)
@@ -8946,7 +8858,7 @@ def A256.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 소 (x 는 소 (원고가 법원에 심판을 구하는 신청)), 송달 (x 는 송달)
     cond := fun w (x, i, a) => ((«소» w i) ∧ («송달» w a) ∧ Sym.«대상» w a i)
     --| 행위: 취지알림 (사건 e 에서 법원이 제1항의 취지를 피고에게 알림), 피고 (x 는 소송 y 의 피고)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«취지알림» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto42 : Entity, ((«피고/1» w auto42) ∧ Sym.«상대방» w e auto42)) ∧ (∃ auto43 : Entity, ((«제1항취지» w auto43) ∧ Sym.«내용» w e auto43)) ∧ («송달시» w a e))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«취지알림» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto42 : Entity, ((«피고/1» w auto42) ∧ Sym.«상대방» w e auto42)) ∧ (∃ auto43 : Entity, ((«□취지» (.ref "L001700.A256.P1") w auto43) ∧ Sym.«내용» w e auto43)) ∧ («송달시» w a e))) }
 
 --| 민사소송법 · L001700.A256.P3 · 규범 N3 (obligation)
 def A256.N3 : NormB (Entity × Entity × Entity) :=
@@ -9481,7 +9393,7 @@ def A281.N2 : NormB (Entity × Entity) :=
     --| 조건: 합의사건, 증거결정이의 (당사자 x 가 증거결정 y 에 대해 이의신청함)
     cond := fun w (y, d) => ((«합의사건» w d) ∧ («증거결정이의» w y d))
     --| 행위: 준용_제138조 (제138조 규정을 사건 e 의 이의신청절차에 준용)
-    act := fun w (y, d) => («준용_제138조/1» w d) }
+    act := fun w (y, d) => («준용_□» (.ref "L001700.A138") w d) }
 
 --| 민사소송법 · L001700.A281.P3 · 규범 N3 (permission)
 --| 증인신문·당사자신문은 제313조 해당 경우에만 (단서)
@@ -9586,7 +9498,7 @@ def A284.«N1'» : NormB (Entity × Entity × Entity) :=
   { src := "L001700.A284.P1"
     kind := .obligation
     subject := fun w (x, i, k) => («재판장등» w x)
-    cond := fun w (x, i, k) => ((«사건» w i) ∧ («변론준비절차» w k) ∧ Sym.«대상» w k i ∧ ((«재판전6월경과» w i) ∨ (∃ p : Entity, ((«당사자» w p i) ∧ ((«기간내미제출» w p i) ∨ («증거신청미이행» w p i) ∨ («변론준비기일불출석» w p i))))))
+    cond := fun w (x, i, k) => ((«사건» w i) ∧ («변론준비절차» w k) ∧ Sym.«대상» w k i ∧ ((«재판전□경과» (.period { months := 6 }) w i) ∨ (∃ p : Entity, ((«당사자» w p i) ∧ ((«기간내미제출» w p i) ∨ («증거신청미이행» w p i) ∨ («변론준비기일불출석» w p i))))))
     act := fun w (x, i, k) => (∃ e : Entity, ((«변론준비절차종결» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k))
     exempt := fun w (x, i, k) => (OT.evaluative "변론의 준비를 계속하여야 할 상당한 이유가 있는 때" "L001700.A284.P1" w i) }
 
@@ -9614,7 +9526,7 @@ def A285.N2 : NormB (Entity) :=
   { src := "L001700.A285.P2"
     kind := .constitutive
     --| 주체: 제1항적용영향없음 (x 는 제1항의 규정이 변론 규정(제276조) 적용에 영향을 미치지 않는 사항이다)
-    subject := fun w x => («제1항적용영향없음» w x)
+    subject := fun w x => («□적용영향없음» (.ref "L001700.A285.P1") w x)
     --| 조건: -
     cond := fun w x => True
     --| 행위: -
@@ -10142,7 +10054,7 @@ def A324.«N1'» : NormB (Entity × Entity × Entity) :=
   { src := "L001700.A324"
     kind := .permission
     subject := fun w (x, k, c) => («증인» w x k)
-    cond := fun w (x, k, c) => ((«증인신문/1» w x) ∧ («신문사항» w c k) ∧ (∃ y : Entity, ((«제314조각호인» w y) ∧ (Sym.evaluative2 "현저한 이해관계" "L001700.A324" w x c))))
+    cond := fun w (x, k, c) => ((«증인신문/1» w x) ∧ («신문사항» w c k) ∧ (∃ y : Entity, ((«□각호인» (.ref "L001700.A314") w y) ∧ (Sym.evaluative2 "현저한 이해관계" "L001700.A324" w x c))))
     act := fun w (x, k, c) => (∃ e : Entity, ((«거부» w e) ∧ Sym.«행위자» w e x)) }
 
 def A325.«N1'» : NormB (Entity × Entity × Entity) :=
@@ -10303,7 +10215,7 @@ def A334.N2 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 증언선서거부가능 (x 는 제314조 또는 제324조에 따라 증언 또는 선서를 거부할 수 있다), 제322조해당 (x 는 제322조에 규정된 사람이다)
-    cond := fun w x => ((«증언선서거부가능» w x) ∨ («제322조해당» w x))
+    cond := fun w x => ((«증언선서거부가능» w x) ∨ («□해당» (.ref "L001700.A322") w x))
     --| 행위: -
     act := fun w x => ¬ («감정인자격있음» w x) }
 
@@ -10610,7 +10522,7 @@ def A347.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, d, c) => («법원» w x)
     --| 조건: 제344조해당판단필요 (법원이 문서 d 가 제344조 해당 여부 판단에 필요하다고 인정함)
-    cond := fun w (x, d, c) => (OT.evaluative "문서가 제344조에 해당하는지를 판단하기 위하여 필요하다고 인정하는 때" "L001700.A347.P4" w d)
+    cond := fun w (x, d, c) => («□해당판단필요» (.ref "L001700.A344") w d)
     --| 행위: 제시명령 (e 는 법원이 문서 소지자에게 문서 d 를 제시하도록 명하는 사건)
     act := fun w (x, d, c) => (∃ e : Entity, ((«제시명령» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ Sym.«상대방» w e c)) }
 
@@ -10652,7 +10564,7 @@ def A351.«N1'» : NormB (Entity × Entity) :=
     kind := .constitutive
     subject := fun w (x, i) => («제3자» w x)
     cond := fun w (x, i) => ((«명령» w i) ∧ («문서제출명령불이행» w x i))
-    act := fun w (x, i) => («제318조준용» w x i) }
+    act := fun w (x, i) => («□준용/1.2» (.ref "L001700.A318") w x i) }
 
 def A352.«N1'» : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001700.A352"
@@ -10994,7 +10906,7 @@ def A376.N4 : NormB (Entity × Entity × Entity) :=
     --| 행위: 증거보전신청 (사건 e 로 x 가 증거보전을 신청한다), 해사국제상사법원 (x 는 해사국제상사법원이다)
     act := fun w (x, e, a) => (∃ b : Entity, (∃ e : Entity, ((«증거보전신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ («해사국제상사법원» w b))))
     --| 면제: 제24조의2제3항적용 (x 가 제24조의2제3항에 따라 지방법원에서 해사민사사건 또는 국제상사사건을 심판하는 경우)
-    exempt := fun w (x, e, a) => («제24조의2제3항적용» w a) }
+    exempt := fun w (x, e, a) => («□적용» (.ref "L001700.A24_2.P3") w a) }
 
 def A377.«N1'» : NormB (Entity × Entity) :=
   { src := "L001700.A377.P1"
@@ -11291,7 +11203,7 @@ def A396.N2 : NormB (Entity) :=
     --| 주체: 기간 (x 는 기간 (시점에서 시점까지))
     subject := fun w x => («기간» w x)
     --| 조건: 제1항기간 (x 는 제396조 제1항의 항소기간)
-    cond := fun w x => («제1항기간» w x)
+    cond := fun w x => («□기간» (.ref "L001700.A396.P1") w x)
     --| 행위: 불변기간 (x 는 법률이 정한 불변기간이다)
     act := fun w x => («불변기간» w x) }
 
@@ -11360,7 +11272,7 @@ def A400.«N1'» : NormB (Entity × Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y, z, a, e) => ((«법원사무관등» w x) ∧ («원심법원» w z))
     cond := fun w (x, y, z, a, e) => ((«항소장제출» w a y) ∧ ¬ («항소장각하/1» w y))
-    act := fun w (x, y, z, a, e) => (∃ e : Entity, ((«항소기록송부/4» w e x y z) ∧ («항소장첨부» w y a) ∧ («기간2주» w a e))) }
+    act := fun w (x, y, z, a, e) => (∃ e : Entity, ((«항소기록송부/4» w e x y z) ∧ («항소장첨부» w y a) ∧ («기간□» (.period { weeks := 2 }) w a e))) }
 
 --| 민사소송법 · L001700.A400.P2 · 규범 N2 (obligation)
 def A400.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
@@ -11371,7 +11283,7 @@ def A400.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 보정명령 (e 는 법원 x 가 기간 c 를 정하여 보정하도록 명하는 행위), 흠보정 (사건 e 에서 원고가 흠 x 를 기간 안에 고침), 보정완료일 (사건 a 가 흠 y 보정이 완료된 날)
     cond := fun w (x, y, z, a, e) => ((«보정명령» w x z) ∧ («흠보정» w z y) ∧ («보정완료일» w a z))
     --| 행위: 항소기록송부 (사건 e 에서 x 가 항소기록 y 를 항소법원 z 로 보냄), 기간1주 (a 로부터 e 까지 1주 이내)
-    act := fun w (x, y, z, a, e) => (∃ e : Entity, ((«항소기록송부/4» w e x y z) ∧ («기간1주» w a e))) }
+    act := fun w (x, y, z, a, e) => (∃ e : Entity, ((«항소기록송부/4» w e x y z) ∧ («기간□» (.period { weeks := 1 }) w a e))) }
 
 --| 민사소송법 · L001700.A400.P3 · 규범 N3 (obligation)
 def A400.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
@@ -11644,7 +11556,7 @@ def A422.N2 : NormB (Entity × Entity) :=
     --| 주체: 상고 (x 는 상고)
     subject := fun w (x, y) => («상고» w x)
     --| 조건: 제390조단서경우 (제390조제1항 단서의 경우에는), 제1심종국판결 (x 는 제1심의 종국판결)
-    cond := fun w (x, y) => ((OT.evaluative "제390조제1항 단서의 경우에는" "L001700.A422.P2" w x) ∧ («제1심종국판결» w y))
+    cond := fun w (x, y) => ((«□단서경우» (.ref "L001700.A390") w x) ∧ («제1심종국판결» w y))
     --| 행위: 상고가능 (x 가 판결 y 에 대하여 상고할 수 있다는 허용 근거)
     act := fun w (x, y) => («상고가능» w x y) }
 
@@ -11670,7 +11582,7 @@ def A424.N2 : NormB (Entity × Entity) :=
     --| 주체: 추인 (x 는 추인)
     subject := fun w (x, i) => («추인» w x)
     --| 조건: 제60조추인 (x 는 제60조에 따라 소송행위를 추인한 것), 제97조추인 (x 는 제97조(준용)에 따라 소송행위를 추인한 것)
-    cond := fun w (x, i) => ((«제60조추인» w x) ∨ («제97조추인» w x))
+    cond := fun w (x, i) => ((«□추인» (.ref "L001700.A60") w x) ∨ («□추인» (.ref "L001700.A97") w x))
     --| 행위: 제4호규정적용 (x 는 제424조제1항제4호 규정이 적용되는 사유)
     act := fun w (x, i) => ¬ («제4호규정적용» w i) }
 
@@ -11686,7 +11598,7 @@ def A427.«N1'» : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, a, e) => («상고인» w x)
     cond := fun w (x, a, e) => ((«상고장미기재» w x) ∧ («통지받음» w x a))
-    act := fun w (x, a, e) => (∃ e c : Entity, ((«상고이유서제출» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («상고이유서» w c) ∧ (Sym.timely "통지를 받은 날부터 20일 이내" "L001700.A427" w a e))) }
+    act := fun w (x, a, e) => (∃ e c : Entity, ((«상고이유서제출» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («상고이유서» w c) ∧ («통지후□» (.bound .le (.period { days := 20 })) w a e))) }
 
 def A429.«N1'» : NormB (Entity × Entity × Entity) :=
   { src := "L001700.A429"
@@ -11741,7 +11653,7 @@ def A434.«N1'» : NormB (Entity × Entity) :=
     kind := .constitutive
     subject := fun w (x, r) => («법원» w x)
     cond := fun w (x, r) => («직권조사사항» w r)
-    act := fun w (x, r) => ((∃ auto71 : Entity, ((«제431조» w auto71) ∧ («적용배제» w r auto71))) ∧ (∃ auto72 : Entity, ((«제433조» w auto72) ∧ («적용배제» w r auto72)))) }
+    act := fun w (x, r) => ((∃ auto71 : Entity, ((Quantity.denotes w auto71 (.ref "L001700.A431")) ∧ («적용배제» w r auto71))) ∧ (∃ auto72 : Entity, ((Quantity.denotes w auto72 (.ref "L001700.A433")) ∧ («적용배제» w r auto72)))) }
 
 def A435.«N1'» : NormB (Entity × Entity × Entity) :=
   { src := "L001700.A435"
@@ -11791,7 +11703,7 @@ def A436.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 원심판결관여판사 (판사 x 가 원심판결 c 에 관여함)
     cond := fun w (x, c, e) => («원심판결관여판사» w x c)
     --| 행위: 관여 (x 는 재판 y 에 관여), 제2항재판 (제2항의 재판 c)
-    act := fun w (x, c, e) => (∃ e2 : Entity, ¬ (∃ e : Entity, ((«관여/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e e2 ∧ («제2항재판» w e2)))) }
+    act := fun w (x, c, e) => (∃ e2 : Entity, ¬ (∃ e : Entity, ((«관여/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e e2 ∧ («□재판» (.ref "L001700.A436.P2") w e2)))) }
 
 def A437.«N1'» : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001700.A437"
@@ -11837,7 +11749,7 @@ def A441.N2 : NormB (Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, y) => («당사자/1» w x)
     --| 조건: 제1항이의재판 (재판 x 는 제1항의 이의신청에 대한 재판)
-    cond := fun w (x, y) => («제1항이의재판» w y)
+    cond := fun w (x, y) => («□이의재판» (.ref "L001700.A441.P1") w y)
     --| 행위: 항고 (x 는 항고)
     act := fun w (x, y) => (∃ e : Entity, ((«항고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -12030,7 +11942,7 @@ def A456.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, j, k) => («당사자» w x j)
     --| 조건: 재심 (x 는 재심), 확정 (x 재판이 확정됨), 경과5년 (판결 x 가 확정된 뒤 5년이 지났다 (시점 y))
-    cond := fun w (x, j, k) => (∃ t : Entity, ((«재심» w j) ∧ («확정» w k) ∧ («경과5년» w k t)))
+    cond := fun w (x, j, k) => (∃ t : Entity, ((«재심» w j) ∧ («확정» w k) ∧ (Quantity.span .ge ({ years := 5 }) w k t)))
     --| 행위: 재심제기 (x 가 재심의 소 y 를 제기한다)
     act := fun w (x, j, k) => ¬ (∃ e : Entity, ((«재심제기» w x e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e j)) }
 
@@ -12165,7 +12077,7 @@ def A466.N3 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 결정 (x 는 결정)
-    cond := fun w x => (∃ e : Entity, ((«결정» w e) ∧ («제2항결정» w e)))
+    cond := fun w x => (∃ e : Entity, ((«결정» w e) ∧ («□결정» (.ref "L001700.A466.P2") w e)))
     --| 행위: 불복가능 (x 는 제2항 결정에 대해 불복을 신청할 수 있다)
     act := fun w x => ¬ («불복가능» w x) }
 
@@ -12235,7 +12147,7 @@ def A471.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, k, a) => («당사자/1» w x)
     --| 조건: 제1항결정 (d 는 제246조제1항에 따라 법원이 내린 중지 결정)
-    cond := fun w (x, k, a) => ((«제1항결정/1» w k) ∧ Sym.«대상» w a k)
+    cond := fun w (x, k, a) => ((«□결정» (.ref "L001700.A471.P1") w k) ∧ Sym.«대상» w a k)
     --| 행위: 즉시항고 (x 는 즉시항고)
     act := fun w (x, k, a) => ((«즉시항고» w a) ∧ Sym.«행위자» w a x) }
 
@@ -12300,7 +12212,7 @@ def A473.N6 : NormB (Entity) :=
     --| 주체: -
     subject := fun w c => True
     --| 조건: 제472조경우 (c 는 제472조가 적용되는 경우)
-    cond := fun w c => («제472조경우» w c)
+    cond := fun w c => («□경우» (.ref "L001700.A472") w c)
     --| 행위: 독촉절차비용 (x 는 독촉절차의 비용), 소송비용일부 (x 는 소송 y 의 소송비용의 일부이다)
     act := fun w c => ((«독촉절차비용» w c) ∧ («소송비용일부/1» w c)) }
 
@@ -12335,7 +12247,7 @@ def A476.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공시최고 (x 는 공시최고)
     subject := fun w (k, c, y) => («공시최고» w k)
     --| 조건: 제492조경우 (x 는 제492조가 적용되는 경우)
-    cond := fun w (k, c, y) => («제492조경우» w k)
+    cond := fun w (k, c, y) => («□경우» (.ref "L001700.A492") w k)
     --| 행위: 이행지법원 (법원 y 는 증권 또는 증서 x 에 표시된 이행지의 지방법원이다), 관할 (x (법원) 는 사건 y 를 관할한다)
     act := fun w (k, c, y) => ((«이행지법원» w c y) ∧ («관할» w y k))
     --| 면제: 이행지표시없음 (증권 또는 증서 x 에 이행지 표시가 없다), 발행인보통재판적법원 (법원 y 는 발행인의 보통재판적이 있는 곳의 지방법원이다), 관할 (x (법원) 는 사건 y 를 관할한다)
@@ -12351,7 +12263,7 @@ def A476.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w k => True
     --| 행위: 제1항제2항관할 (사건 x 의 관할은 제1항 및 제2항에 따른 관할이다), 전속관할 (x 는 사건 y 의 전속관할)
-    act := fun w k => (∀ f : Entity, ((«제1항제2항관할» w k f) → («전속관할» w f k))) }
+    act := fun w k => (∀ f : Entity, ((«□□관할» (.ref "L001700.A476.P1") (.ref "L001700.A476.P2") w k f) → («전속관할» w f k))) }
 
 def A477.«N1'» : NormB (Entity × Entity) :=
   { src := "L001700.A477.P1"
@@ -12442,7 +12354,7 @@ def A481.«N1'» : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y) => (∃ z : Entity, ((«공시최고» w z) ∧ («기간» w y) ∧ («공시최고기간» w y)))
     cond := fun w (x, y) => (∃ z : Entity, («공고가끝남» w z))
-    act := fun w (x, y) => (∃ z : Entity, ((«정함» w x y) ∧ («공고가끝난날부터3월뒤» w y z))) }
+    act := fun w (x, y) => (∃ z : Entity, ((«정함» w x y) ∧ («공고가끝난날부터□뒤» (.period { months := 3 }) w y z))) }
 
 def A482.«N1'» : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001700.A482"
@@ -12456,7 +12368,7 @@ def A483.«N1'» : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, i, a) => («법원» w x)
     cond := fun w (x, i, a) => ((«공시최고기일» w i) ∧ («신청인/1» w a) ∧ ((«출석하지아니함/2» w a i) ∨ (∃ e : Entity, ((«기일변경신청» w e) ∧ Sym.«행위자» w e a))))
-    act := fun w (x, i, a) => (∃ j : Entity, ((«새기일» w j i) ∧ («1회한정» w j))) }
+    act := fun w (x, i, a) => (∃ j : Entity, ((«새기일» w j i) ∧ («□한정» (.count 1 "회") w j))) }
 
 --| 민사소송법 · L001700.A483.P2 · 규범 N2 (obligation)
 --| 2월 이내 제약; 넘기지 아니하여야 함 = 의무 형식
@@ -12536,7 +12448,7 @@ def A487.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, f, e) => («법원» w x)
     --| 조건: 재판 (x 는 재판 (판결·결정·명령))
-    cond := fun w (x, f, e) => (∃ r : Entity, ((«재판» w r) ∧ («제1항재판» w r) ∧ («앞서» w e r)))
+    cond := fun w (x, f, e) => (∃ r : Entity, ((«재판» w r) ∧ («□재판» (.ref "L001700.A487.P1") w r) ∧ («앞서» w e r)))
     --| 행위: 탐지 (사건 e 로 법원이 사실을 직권으로 탐지함), 사실 (x 는 사실)
     act := fun w (x, f, e) => (∃ e : Entity, ((«탐지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f ∧ («사실» w f))) }
 
@@ -12604,9 +12516,9 @@ def A491.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 기간시작 (기간 t 가 원고 x 가 사건 k 를 안 날부터 시작됨)
     act := fun w (t, x, k, a) => («기간시작» w t x k)
     --| 면제: 사유인지 (x 가 재심의 사유 y 를 안다)
-    exempt := fun w (t, x, k, a) => (∃ s : Entity, ((«사유인지» w a s) ∧ («제490조사유» w s)))
+    exempt := fun w (t, x, k, a) => (∃ s : Entity, ((«사유인지» w a s) ∧ («□사유» (.ref "L001700.A490") w s)))
     --| 대체 이행: 사유인지 (x 가 재심의 사유 y 를 안다), 기간시작 (기간 t 가 원고 x 가 사건 k 를 안 날부터 시작됨)
-    alt := fun w (t, x, k, a) => (∃ s : Entity, ((«사유인지» w a s) ∧ («제490조사유» w s) ∧ («기간시작» w t x s))) }
+    alt := fun w (t, x, k, a) => (∃ s : Entity, ((«사유인지» w a s) ∧ («□사유» (.ref "L001700.A490") w s) ∧ («기간시작» w t x s))) }
 
 --| 민사소송법 · L001700.A491.P4 · 규범 N4 (prohibition)
 --| 제권판결 선고일부터 3년 경과 후 소 제기 금지 (제491조제4항)
@@ -12625,7 +12537,7 @@ def A492.«N1'» : NormB (Entity) :=
     kind := .declaration
     subject := fun w e => True
     cond := fun w e => (∃ x : Entity, (((«도난분실» w x) ∨ («상법무효증서» w x)) ∧ («무효선고청구» w e x)))
-    act := fun w e => ((∃ auto75 : Entity, ((«제493조» w auto75) ∧ («공시최고절차적용» w e auto75))) ∧ (∃ auto76 : Entity, ((«제497조» w auto76) ∧ («공시최고절차적용» w e auto76)))) }
+    act := fun w e => ((∃ auto75 : Entity, ((Quantity.denotes w auto75 (.ref "L001700.A493")) ∧ («공시최고절차적용» w e auto75))) ∧ (∃ auto76 : Entity, ((Quantity.denotes w auto76 (.ref "L001700.A497")) ∧ («공시최고절차적용» w e auto76)))) }
 
 --| 민사소송법 · L001700.A492.P2 · 규범 N2 (declaration)
 --| 제1항 준용을 통해 제493조~제497조 적용
@@ -12637,7 +12549,7 @@ def A492.N2 : NormB (Entity × Entity) :=
     --| 조건: 법률공시최고가능증서 (x 는 법률상 공시최고를 할 수 있는 그 밖의 증서), 특별규정없음 (x 에 관하여 그 법률에 특별한 규정이 없음)
     cond := fun w (e, x) => ((«법률공시최고가능증서» w x) ∧ («특별규정없음» w x))
     --| 행위: 공시최고절차적용 (제493조 내지 제497조의 규정을 절차 e 에 적용)
-    act := fun w (e, x) => ((∃ auto77 : Entity, ((«제493조» w auto77) ∧ («공시최고절차적용» w e auto77))) ∧ (∃ auto78 : Entity, ((«제497조» w auto78) ∧ («공시최고절차적용» w e auto78)))) }
+    act := fun w (e, x) => ((∃ auto77 : Entity, ((Quantity.denotes w auto77 (.ref "L001700.A493")) ∧ («공시최고절차적용» w e auto77))) ∧ (∃ auto78 : Entity, ((Quantity.denotes w auto78 (.ref "L001700.A497")) ∧ («공시최고절차적용» w e auto78)))) }
 
 def A493.«N1'» : NormB (Entity × Entity × Entity) :=
   { src := "L001700.A493"
@@ -12814,7 +12726,8 @@ def A219_2.N1_2 : SanctionB :=
     --| 부과 요건: 소제기 (사람 y 가 소 또는 상소 k 를 제기함), 이유없음명백 (c 는 소 k 의 청구가 이유 없음이 명백한 것), 반복적 (반복적으로)
     trigger := fun w x => (∃ k : Entity, ((«소제기» w x k) ∧ («이유없음명백» w k k) ∧ (OT.evaluative "반복적으로" "L001700.A219_2" w x)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 민사소송법 · L001700.A301 · 과태료 (필수, 법원)
 def A301 : SanctionB :=
@@ -12824,7 +12737,8 @@ def A301 : SanctionB :=
     --| 부과 요건: 거짓진술 (a 는 당사자 x 가 선서하고 한 거짓 진술 사건)
     trigger := fun w x => (∃ y : Entity, (∃ e : Entity, («거짓진술» w y e)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 민사소송법 · L001700 · 간주 «계속된것으로 봄»
 def A40.P1 : Deeming :=

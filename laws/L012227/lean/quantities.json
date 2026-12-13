@@ -1,0 +1,46 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "착공후20년이상",
+   "owner": "def:노후거점산업단지",
+   "src": "L012227.A2.I1",
+   "status": "typed",
+   "stem": "착공후□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 20
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년마다수립",
+   "owner": "A9.N1",
+   "src": "L012227.A9.P1",
+   "status": "typed",
+   "stem": "□마다수립",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  }
+ ]
+}

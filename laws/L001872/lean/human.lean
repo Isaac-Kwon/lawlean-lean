@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001872
 open Lawlean Lawlean.Sym
 
-opaque «14일이내» : World → Entity → Entity → Prop
-opaque «1개월» : World → Entity → Prop
-opaque «30일» : World → Entity → Prop
-opaque «30일분» : World → Entity → Prop
 opaque «가사사용인» : World → Entity → Prop
 opaque «가산/1» : World → Entity → Prop
 opaque «가산율50/1» : World → Entity → Prop
@@ -31,12 +27,10 @@ opaque «근로기준미달/1» : World → Entity → Prop
 opaque «근로복지공단» : World → Entity → Prop
 opaque «근로시간/2» : World → Entity → Entity → Prop
 opaque «근로시킴/3» : World → Entity → Entity → Entity → Prop
-opaque «근로일개시2주전» : World → Entity → Prop
 opaque «근로일종료/1» : World → Entity → Prop
 opaque «근로자대표협의» : World → Entity → Entity → Prop
 opaque «근로자사용/3» : World → Entity → Entity → Entity → Prop
 opaque «금품청산지급/4» : World → Entity → Entity → Entity → Entity → Prop
-opaque «기간30일이내» : World → Entity → Prop
 opaque «기숙사규칙/2» : World → Entity → Entity → Prop
 opaque «기숙사근로자/1» : World → Entity → Prop
 opaque «기일연장/1» : World → Entity → Prop
@@ -78,7 +72,6 @@ opaque «사용자/1» : World → Entity → Prop
 opaque «사용자보고» : World → Entity → Entity → Prop
 opaque «산정기준합의/1» : World → Entity → Prop
 opaque «상계행위/4» : World → Entity → Entity → Entity → Entity → Prop
-opaque «상시4명이하» : World → Entity → Prop
 opaque «상위수급인/1» : World → Entity → Prop
 opaque «서면합의/1» : World → Entity → Prop
 opaque «선행» : World → Entity → Entity → Prop
@@ -136,14 +129,6 @@ opaque «정정/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
-opaque «제111조위반/1» : World → Entity → Prop
-opaque «제1항적용» : World → Entity → Prop
-opaque «제1항제3호에따른주» : World → Entity → Prop
-opaque «제1항통지» : World → Entity → Prop
-opaque «제3항합의» : World → Entity → Prop
-opaque «제55조» : World → Entity → Prop
-opaque «제60조» : World → Entity → Prop
-opaque «제78조요양» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제기» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
@@ -178,7 +163,6 @@ opaque «출국금지결과» : World → Entity → Prop
 opaque «출국금지사유소멸/1» : World → Entity → Prop
 opaque «출국금지요청수리» : World → Entity → Prop
 opaque «취업규칙작성» : World → Entity → Prop
-opaque «취업후3개월미만» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «통상임금지급/1» : World → Entity → Prop
 opaque «통상임금초과/1» : World → Entity → Prop
@@ -207,6 +191,47 @@ opaque «휴가부여/1» : World → Entity → Prop
 opaque «휴게부여/1» : World → Entity → Prop
 opaque «휴게휴일근로시간규정» : World → Entity → Prop
 opaque «휴무시킴/4» : World → Entity → Entity → Entity → Entity → Prop
+
+opaque «□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□□연장» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□□인사람근로시간» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□감액한도» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□미행사» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□보상대상» : Quantity.Value → World → Entity → Prop
+opaque «□부터□적용» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□분» : Quantity.Value → World → Entity → Prop
+opaque «□분임금이상체불» : Quantity.Value → World → Entity → Prop
+opaque «□에따른주» : Quantity.Value → World → Entity → Prop
+opaque «□연장» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□요양» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□자» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□통지» : Quantity.Value → World → Entity → Prop
+opaque «□합의» : Quantity.Value → World → Entity → Prop
+opaque «계속근로□» : Quantity.Value → World → Entity → Prop
+opaque «근로시간□» : Quantity.Value → World → Entity → Prop
+opaque «근로일개시□전» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «년□» : Quantity.Value → World → Entity → Prop
+opaque «미성년자□» : Quantity.Value → World → Entity → Prop
+opaque «보존기간□» : Quantity.Value → World → Entity → Prop
+opaque «분할기간□» : Quantity.Value → World → Entity → Prop
+opaque «산후□경과» : Quantity.Value → World → Entity → Prop
+opaque «산후□미경과여성» : Quantity.Value → World → Entity → Prop
+opaque «상시□» : Quantity.Value → World → Entity → Prop
+opaque «상시□근로자사용» : Quantity.Value → World → Entity → Prop
+opaque «여성□» : Quantity.Value → World → Entity → Prop
+opaque «연속휴식□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «요양시작후□경과» : Quantity.Value → World → Entity → Prop
+opaque «일일□» : Quantity.Value → World → Entity → Prop
+opaque «주□» : Quantity.Value → World → Entity → Prop
+opaque «체불총액□» : Quantity.Value → World → Entity → Prop
+opaque «최종□임금» : Quantity.Value → World → Entity → Prop
+opaque «취업후□» : Quantity.Value → World → Entity → Prop
+opaque «특정일□한도» : Quantity.Value → World → Entity → Prop
+opaque «특정주□한도» : Quantity.Value → World → Entity → Prop
+opaque «평균임금□분» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -490,8 +515,6 @@ opaque «해고된근로자» : World → Entity → Prop
 
 opaque «재채용» : World → Entity → Entity → Prop
 
-opaque «3년이내» : World → Entity → Prop
-
 opaque «원하는근로자» : World → Entity → Prop
 
 opaque «부령» : World → Entity → Prop
@@ -501,8 +524,6 @@ opaque «예고» : World → Entity → Entity → Prop
 opaque «해고예고기간» : World → Entity → Entity → Prop
 
 opaque «해고예고불이행» : World → Entity → Entity → Prop
-
-opaque «계속근로3개월미만» : World → Entity → Prop
 
 opaque «고용노동부령사유» : World → Entity → Prop
 def «고용노동부령사유».delegated : Delegated Unit :=
@@ -658,8 +679,6 @@ opaque «조세공과금» : World → Entity → Prop
 
 opaque «담보권우선조세» : World → Entity → Prop
 
-opaque «최종3개월임금» : World → Entity → Prop
-
 opaque «재해보상금» : World → Entity → Prop
 
 opaque «총재산우선변제» : World → Entity → Entity → Entity → Prop
@@ -708,8 +727,6 @@ def «중요서류».delegated : Delegated Unit :=
 
 opaque «보존» : World → Entity → Entity → Entity → Prop
 
-opaque «보존기간3년» : World → Entity → Prop
-
 opaque «법령» : World → Entity → Prop
 
 opaque «임금» : World → Entity → Prop
@@ -753,10 +770,6 @@ def «체불자료제공절차».delegated : Delegated Unit :=
   { src := "L001872.A43_3.P3", instrument := "대통령령", what := "임금등 체불자료의 제공 절차 및 방법 등 필요 사항" }
 
 opaque «체불횟수5이상» : World → Entity → Prop
-
-opaque «체불총액3천만이상» : World → Entity → Prop
-
-opaque «3개월분임금이상체불» : World → Entity → Prop
 
 opaque «위원회심의» : World → Entity → Prop
 
@@ -1070,12 +1083,6 @@ def «대통령령사항».delegated : Delegated Unit :=
 
 opaque «특정주근로허용» : World → Entity → Entity → Prop
 
-opaque «특정주52시간한도» : World → Entity → Prop
-
-opaque «특정일12시간한도» : World → Entity → Prop
-
-opaque «연속휴식11시간» : World → Entity → Entity → Prop
-
 opaque «근로일별통보» : World → Entity → Entity → Entity → Prop
 
 opaque «근로일별시간변경» : World → Entity → Entity → Prop
@@ -1083,8 +1090,6 @@ opaque «근로일별시간변경» : World → Entity → Entity → Prop
 opaque «변경근로일별통보» : World → Entity → Entity → Entity → Prop
 
 opaque «임금보전방안마련신고» : World → Entity → Entity → Prop
-
-opaque «제1항부터제5항적용» : World → Entity → Prop
 
 opaque «미성년근로자또는임신근로자» : World → Entity → Prop
 
@@ -1124,8 +1129,6 @@ opaque «가산율50» : World → Prop
 
 opaque «통상임금가산» : World → Entity → Entity → Prop
 
-opaque «제56조제1항적용» : World → Entity → Prop
-
 opaque «불가피경우대통령령» : World → Entity → Prop
 def «불가피경우대통령령».delegated : Delegated Unit :=
   { src := "L001872.A52.P2.I1", instrument := "대통령령", what := "천재지변 등 불가피한 경우의 범위" }
@@ -1142,19 +1145,7 @@ opaque «대체휴게휴일명령» : World → Entity → Entity → Prop
 
 opaque «연장근로자» : World → Entity → Prop
 
-opaque «15세미만18세미만» : World → Entity → Prop
-
 opaque «근로시간연장» : World → Entity → Entity → Prop
-
-opaque «상시30명미만» : World → Entity → Prop
-
-opaque «제4항연장» : World → Entity → Entity → Prop
-
-opaque «제3항적용» : World → Entity → Prop
-
-opaque «근로시간4시간» : World → Entity → Prop
-
-opaque «근로시간8시간» : World → Entity → Prop
 
 opaque «휴게부여» : World → Entity → Entity → Prop
 
@@ -1183,8 +1174,6 @@ opaque «가산» : World → Entity → Entity → Entity → Prop
 opaque «지급» : World → Entity → Entity → Entity → Prop
 
 opaque «가산율» : World → Entity → Entity → Prop
-
-opaque «제1항규정» : World → Entity → Prop
 
 opaque «근로시간초과» : World → Entity → Entity → Prop
 
@@ -1287,15 +1276,9 @@ opaque «인허취소» : World → Entity → Entity → Prop
 
 opaque «임신중» : World → Entity → Prop
 
-opaque «산후1년경과» : World → Entity → Prop
-
-opaque «미성년자18세미만» : World → Entity → Prop
-
 opaque «도덕보건유해위험사업» : World → Entity → Prop
 
 opaque «사업사용» : World → Entity → Entity → Prop
-
-opaque «여성18세이상» : World → Entity → Prop
 
 opaque «임신출산기능유해사업» : World → Entity → Prop
 
@@ -1323,45 +1306,27 @@ opaque «미성년자» : World → Entity → Prop
 
 opaque «독자청구가능» : World → Entity → Prop
 
-opaque «15세이상18세미만인사람근로시간» : World → Entity → Prop
-
-opaque «1일7시간» : World → Entity → Prop
-
 opaque «1주35시간» : World → Entity → Prop
 
 opaque «당사자합의» : World → Entity → Entity → Prop
-
-opaque «1일1시간연장» : World → Entity → Prop
 
 opaque «1주5시간연장» : World → Entity → Prop
 
 opaque «야간휴일근로» : World → Entity → Entity → Prop
 
-opaque «18세미만자» : World → Entity → Prop
-
 opaque «인가» : World → Entity → Entity → Prop
 
 opaque «협의» : World → Entity → Entity → Prop
 
-opaque «산후1년미경과여성» : World → Entity → Prop
-
 opaque «시간외근로시킴» : World → Entity → Entity → Entity → Prop
 
 opaque «단체협약있음» : World → Entity → Prop
-
-opaque «일일2시간초과» : World → Entity → Prop
-
-opaque «주6시간초과» : World → Entity → Prop
-
-opaque «년150시간초과» : World → Entity → Prop
 
 opaque «갱내근로» : World → Entity → Entity → Prop
 
 opaque «갱내» : World → Entity → Prop
 
 opaque «여성» : World → Entity → Prop
-
-opaque «18세미만» : World → Entity → Prop
 
 opaque «대통령령업무» : World → Entity → Prop
 def «대통령령업무».delegated : Delegated Unit :=
@@ -1479,13 +1444,7 @@ opaque «업무상사망» : World → Entity → Prop
 
 opaque «장례비» : World → Entity → Prop
 
-opaque «평균임금90일분» : World → Entity → Prop
-
-opaque «요양시작후2년경과» : World → Entity → Prop
-
 opaque «완치안됨» : World → Entity → Prop
-
-opaque «제78조보상대상» : World → Entity → Prop
 
 opaque «일시보상» : World → Entity → Entity → Prop
 
@@ -1496,8 +1455,6 @@ opaque «동의받음» : World → Entity → Entity → Prop
 opaque «보상금» : World → Entity → Entity → Prop
 
 opaque «분할보상» : World → Entity → Entity → Prop
-
-opaque «분할기간1년» : World → Entity → Prop
 
 opaque «보상권» : World → Entity → Prop
 
@@ -1549,8 +1506,6 @@ opaque «행사» : World → Entity → Entity → Prop
 
 opaque «시효소멸» : World → Entity → Prop
 
-opaque «상시10명이상근로자사용» : World → Entity → Prop
-
 opaque «취업규칙» : World → Entity → Prop
 
 opaque «사항포함» : World → Entity → Entity → Prop
@@ -1572,8 +1527,6 @@ opaque «서면첨부» : World → Entity → Entity → Prop
 opaque «감급제재» : World → Entity → Entity → Prop
 
 opaque «감액금액» : World → Entity → Entity → Prop
-
-opaque «1회감액한도» : World → Entity → Entity → Prop
 
 opaque «총액감액한도» : World → Entity → Entity → Prop
 
@@ -1681,8 +1634,6 @@ opaque «공소» : World → Entity → Prop
 
 opaque «노동위원회고발» : World → Entity → Entity → Prop
 
-opaque «제111조위반» : World → Entity → Entity → Prop
-
 opaque «위반행위» : World → Entity → Entity → Prop
 
 opaque «위반통보» : World → Entity → Entity → Prop
@@ -1715,7 +1666,7 @@ def «부당해고등» : World → Entity → Prop :=
 
 --| 근로기준법 · L001872.A43_4.P1 · 정의 «상습체불사업주»
 def «상습체불사업주» : World → Entity → Prop :=
-  fun w x => ((«체불사업주» w x) ∧ ((«3개월분임금이상체불» w x) ∨ ((«체불횟수5이상» w x) ∧ («체불총액3천만이상» w x))))
+  fun w x => ((«체불사업주» w x) ∧ ((«□분임금이상체불» (.period { months := 3 }) w x) ∨ ((«체불횟수5이상» w x) ∧ («체불총액□» (.bound .ge (.money 30000000)) w x))))
 
 --| 근로기준법 · L001872.A56.P1 · 정의 «연장근로»
 def «연장근로» : World → Entity → Prop :=
@@ -1727,7 +1678,7 @@ def «야간근로» : World → Entity → Prop :=
 
 --| 근로기준법 · L001872.A65.P1 · 정의 «임산부»
 def «임산부» : World → Entity → Prop :=
-  fun w x => ((«임신중» w x) ∨ («산후1년경과» w x))
+  fun w x => ((«임신중» w x) ∨ («산후□경과» (.period { years := 1 }) w x))
 
 --| 근로기준법 · L001872.A76_2 · 정의 «직장내괴롭힘»
 def «직장내괴롭힘» : World → Entity → Prop :=
@@ -1752,7 +1703,7 @@ def A2.N7 : NormB (Entity) :=
     --| 주체: 근로자 (임금을 목적으로 근로를 제공하는 사람)
     subject := fun w x => («근로자» w x)
     --| 조건: -
-    cond := fun w x => («취업후3개월미만» w x)
+    cond := fun w x => («취업후□» (.bound .lt (.period { months := 3 })) w x)
     --| 행위: -
     act := fun w x => («평균임금준용» w x) }
 
@@ -1901,7 +1852,7 @@ def A11.N2 : NormB (Entity × Entity) :=
     --| 주체: 대통령령 (x 는 대통령령)
     subject := fun w (x, b) => («대통령령» w x)
     --| 조건: -
-    cond := fun w (x, b) => (∃ b : Entity, ((«사업또는사업장» w b) ∧ («상시4명이하» w b)))
+    cond := fun w (x, b) => (∃ b : Entity, ((«사업또는사업장» w b) ∧ («상시□» (.bound .le (.count 4 "명")) w b)))
     --| 행위: 근로자보호규정 (x 는 이 법의 일부 규정 (상시 4명 이하 사업장에 적용될 수 있는 규정)), 적용 (법령 r 이 개체 x 에 적용된다)
     act := fun w (x, b) => (∃ r : Entity, ((«근로자보호규정» w r) ∧ («적용» w r b))) }
 
@@ -2082,7 +2033,7 @@ def A18.N3 : NormB (Entity) :=
     --| 조건: 4주평균소정근로15미만 (x 는 4주 동안(미만이면 그 기간) 평균하여 1주 소정근로시간이 15시간 미만인 근로자)
     cond := fun w x => («4주평균소정근로15미만» w x)
     --| 행위: 적용 (법령 r 이 개체 x 에 적용된다)
-    act := fun w x => (¬ (∃ auto7 : Entity, ((«제55조» w auto7) ∧ («적용» w auto7 x))) ∧ ¬ (∃ auto8 : Entity, ((«제60조» w auto8) ∧ («적용» w auto8 x)))) }
+    act := fun w x => (¬ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ref "L001872.A55")) ∧ («적용» w auto7 x))) ∧ ¬ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.ref "L001872.A60")) ∧ («적용» w auto8 x)))) }
 
 --| 근로기준법 · L001872.A19.P1 · 규범 N1 (permission)
 --| 제17조 명시사항 위반을 이유로 손해배상 청구 가능
@@ -2209,7 +2160,7 @@ def A23.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사용자 (x 는 고용 y 의 사용자)
     subject := fun w (x, i, k) => («사용자/1» w x)
     --| 조건: 요양휴업 (근로자 i 가 업무상 부상 또는 질병의 요양을 위하여 기간 k 동안 휴업한다), 산전후휴업 (여성 i 가 이 법에 따라 산전·산후 기간 k 동안 휴업한다)
-    cond := fun w (x, i, k) => (((«요양휴업» w i k) ∨ («산전후휴업» w i k)) ∧ («기간30일이내» w k))
+    cond := fun w (x, i, k) => (((«요양휴업» w i k) ∨ («산전후휴업» w i k)) ∧ («기간□» (.bound .le (.period { days := 30 })) w k))
     --| 행위: 해고 (x 가 근로자 i 를 해고한다)
     act := fun w (x, i, k) => («해고» w x i)
     --| 면제: 일시보상 (사건 e 는 근로자 y 에게 평균임금 1,340일분의 일시보상을 하는 행위), 사업계속불능 (x 사업을 계속할 수 없게 된 상태이다)
@@ -2295,7 +2246,7 @@ def A25.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업주 (x 는 근로자를 사용하여 사업을 하는 자 (정의는 다른 법령 후보 L000128.A2.I2 등))
     subject := fun w (x, y, e) => («사업주» w x)
     --| 조건: 해고된근로자 (x 는 제24조에 따라 해고된 근로자), 3년이내 (해고 날부터 3년 이내 기간), 재채용 (사용자 x 가 해고 당시 업무와 같은 업무를 할 근로자 y 를 채용함), 원하는근로자 (x 가 우선 고용을 원함)
-    cond := fun w (x, y, e) => (∃ h : Entity, ((«해고된근로자» w y) ∧ Sym.«행위자» w h x ∧ Sym.«대상» w h y ∧ («3년이내» w h) ∧ («재채용» w e y) ∧ («원하는근로자» w y)))
+    cond := fun w (x, y, e) => (∃ h : Entity, ((«해고된근로자» w y) ∧ Sym.«행위자» w h x ∧ Sym.«대상» w h y ∧ (Quantity.denotes w h (.bound .le (.period { years := 3 }))) ∧ («재채용» w e y) ∧ («원하는근로자» w y)))
     --| 행위: 우선고용 (사용자 x 가 해고된 근로자 y 를 우선적으로 고용함)
     act := fun w (x, y, e) => («우선고용» w x y) }
 
@@ -2321,9 +2272,9 @@ def A26.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 근로자 (임금을 목적으로 근로를 제공하는 사람), 해고 (x 가 근로자 i 를 해고한다)
     cond := fun w (x, y, i) => ((«근로자» w y) ∧ («해고/3» w x y i))
     --| 행위: 예고 (사건 e 는 해고 i 에 대한 예고이다), 해고예고기간 (기간 d 는 해고 e 에 대해 요구되는 예고 기간(30일 이상)이다)
-    act := fun w (x, y, i) => (∃ e : Entity, ((«예고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e i ∧ (∃ auto9 : Entity, ((«30일» w auto9) ∧ («해고예고기간» w e auto9)))))
+    act := fun w (x, y, i) => (∃ e : Entity, ((«예고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e i ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { days := 30 })) ∧ («해고예고기간» w e auto9)))))
     --| 면제: 계속근로3개월미만 (근로자 x 의 계속 근로 기간이 3개월 미만이다), 부득이사유사업불능 (사유 i 로 사업 x 를 계속하는 것이 불가능하다), 고의막대한지장재산손해 (근로자 x 가 고의로 사업에 막대한 지장 또는 재산상 손해 i 를 초래함)
-    exempt := fun w (x, y, i) => ((«계속근로3개월미만» w y) ∨ (Sym.evaluative2 "천재ㆍ사변, 그 밖의 부득이한 사유로 사업을 계속하는 것이 불가능한 경우" "L001872.A26.I2" w x i) ∨ (Sym.evaluative2 "고의로 사업에 막대한 지장을 초래하거나 재산상 손해를 끼친 경우" "L001872.A26.I3" w y i)) }
+    exempt := fun w (x, y, i) => ((«계속근로□» (.bound .lt (.period { months := 3 })) w y) ∨ (Sym.evaluative2 "천재ㆍ사변, 그 밖의 부득이한 사유로 사업을 계속하는 것이 불가능한 경우" "L001872.A26.I2" w x i) ∨ (Sym.evaluative2 "고의로 사업에 막대한 지장을 초래하거나 재산상 손해를 끼친 경우" "L001872.A26.I3" w y i)) }
 
 --| 근로기준법 · L001872.A26 · 규범 N2 (obligation)
 --| N1 의 단서가 N2 의 예외에도 걸림
@@ -2335,9 +2286,9 @@ def A26.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 근로자 (임금을 목적으로 근로를 제공하는 사람), 해고 (x 가 근로자 i 를 해고한다), 예고 (사건 e 는 해고 i 에 대한 예고이다)
     cond := fun w (x, y, i) => ((«근로자» w y) ∧ («해고/3» w x y i) ∧ ¬ (∃ e : Entity, ((«예고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e i)))
     --| 행위: 통상임금지급 (e 는 사업주 x 가 근로자 i 에게 통상임금을 휴업수당으로 지급하는 사건)
-    act := fun w (x, y, i) => (∃ e : Entity, ((«통상임금지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto10 : Entity, ((«30일분» w auto10) ∧ Sym.«내용» w e auto10))))
+    act := fun w (x, y, i) => (∃ e : Entity, ((«통상임금지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto10 : Entity, ((«□분» (.period { days := 30 }) w auto10) ∧ Sym.«내용» w e auto10))))
     --| 면제: 계속근로3개월미만 (근로자 x 의 계속 근로 기간이 3개월 미만이다), 부득이사유사업불능 (사유 i 로 사업 x 를 계속하는 것이 불가능하다), 고의막대한지장재산손해 (근로자 x 가 고의로 사업에 막대한 지장 또는 재산상 손해 i 를 초래함)
-    exempt := fun w (x, y, i) => ((«계속근로3개월미만» w y) ∨ (Sym.evaluative2 "천재ㆍ사변, 그 밖의 부득이한 사유로 사업을 계속하는 것이 불가능한 경우" "L001872.A26.I2" w x i) ∨ (Sym.evaluative2 "고의로 사업에 막대한 지장을 초래하거나 재산상 손해를 끼친 경우" "L001872.A26.I3" w y i)) }
+    exempt := fun w (x, y, i) => ((«계속근로□» (.bound .lt (.period { months := 3 })) w y) ∨ (Sym.evaluative2 "천재ㆍ사변, 그 밖의 부득이한 사유로 사업을 계속하는 것이 불가능한 경우" "L001872.A26.I2" w x i) ∨ (Sym.evaluative2 "고의로 사업에 막대한 지장을 초래하거나 재산상 손해를 끼친 경우" "L001872.A26.I3" w y i)) }
 
 --| 근로기준법 · L001872.A27.P1 · 규범 N1 (obligation)
 --| 제26조 예고와 별개로 해고 자체에 대한 통지 의무
@@ -2361,7 +2312,7 @@ def A27.N2 : NormB (Entity) :=
     --| 조건: 해고 (x 가 근로자 i 를 해고한다)
     cond := fun w h => (∃ x y : Entity, ((«해고» w x y) ∧ Sym.«대상» w h y))
     --| 행위: 해고효력 (해고 사건 h 가 효력을 가짐), 서면 (e 가 서면으로 이루어진 통지 사건)
-    act := fun w h => ((«해고효력» w h) ↔ (∃ e : Entity, ((«서면» w e) ∧ («통지대상» w e h) ∧ («제1항통지» w e)))) }
+    act := fun w h => ((«해고효력» w h) ↔ (∃ e : Entity, ((«서면» w e) ∧ («통지대상» w e h) ∧ («□통지» (.ref "L001872.A27.P1") w e)))) }
 
 --| 근로기준법 · L001872.A28.P1 · 규범 N1 (permission)
 --| 노동위원회 는 정의어 L001872.A13 의 기관
@@ -2604,7 +2555,7 @@ def A36.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 사망또는퇴직 (x 는 사망 또는 퇴직한 근로자), 지급사유발생 (사건 a 에서 근로자 x 의 금품 지급 사유 발생)
     cond := fun w (x, y, a, e, c) => ((«사망또는퇴직» w y) ∧ («지급사유발생» w y a))
     --| 행위: 금품청산지급 (사건 e 에서 사용자 x 가 근로자 y 에게 금품 c 를 지급함), 임금 (x 는 임금 (L001872.A2.P1.I5))
-    act := fun w (x, y, a, e, c) => (∃ e c : Entity, ((«금품청산지급/4» w e x y c) ∧ («임금» w c) ∧ («14일이내» w a e)))
+    act := fun w (x, y, a, e, c) => (∃ e c : Entity, ((«금품청산지급/4» w e x y c) ∧ («임금» w c) ∧ (Quantity.span .le ({ days := 14 }) w a e)))
     --| 면제: 특별한사정 (특별한 사정이 있을 경우), 기일연장 (당사자 합의로 기한 기일 c 를 연장함)
     exempt := fun w (x, y, a, e, c) => ((OT.evaluative "특별한 사정이 있을 경우" "L001872.A36" w a) ∧ (∃ d : Entity, («기일연장/1» w d))) }
 
@@ -2668,7 +2619,7 @@ def A38.N2 : NormB (Entity × Entity) :=
     --| 주체: 사용자 (x 는 고용 y 의 사용자)
     subject := fun w (x, c) => («사용자/1» w x)
     --| 조건: 최종3개월임금 (x 는 최종 3개월분의 임금), 재해보상금 (x 는 재해보상금)
-    cond := fun w (x, c) => ((«최종3개월임금» w c) ∨ («재해보상금» w c))
+    cond := fun w (x, c) => ((«최종□임금» (.period { months := 3 }) w c) ∨ («재해보상금» w c))
     --| 행위: 총재산우선변제 (채권 c 는 사용자 x 의 총재산에 대하여 채권 d 및 조세·공과금보다 우선하여 변제됨)
     act := fun w (x, c) => (∀ d : Entity, («총재산우선변제» w c x d)) }
 
@@ -2746,7 +2697,7 @@ def A42.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 근로자명부 (x 는 근로자 명부), 중요서류, 계약 (x 는 계약)
     cond := fun w (x, c, e) => ((«근로자명부» w c) ∨ ((«중요서류» w c) ∧ («계약» w c)))
     --| 행위: 보존 (사건 e 에서 행위자 x 가 대상 c 를 기간 기준 3년간 보존한다), 보존기간3년 (e 의 보존 기간이 3년 이상이다)
-    act := fun w (x, c, e) => (∃ e : Entity, ((«보존» w e x c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («보존기간3년» w e))) }
+    act := fun w (x, c, e) => (∃ e : Entity, ((«보존» w e x c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («보존기간□» (.period { years := 3 }) w e))) }
 
 --| 근로기준법 · L001872.A43.P1 · 규범 N1 (obligation)
 --| 단서: 법령·단체협약 특별규정 시 일부 공제 또는 통화 외 지급 가능 (별도 허용 규범으로 처리 가능)
@@ -2809,7 +2760,7 @@ def A43_4.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («고용노동부장관» w x)
     --| 조건: 위원회심의 (사건 x 가 위원회의 심의를 거침), 체불사업주 (x 는 임금등을 체불한 사업주), 3개월분임금이상체불 (x 는 직전 1년간 근로자에게 3개월분 임금 이상을 체불함), 체불횟수5이상 (x 는 직전 1년간 임금등을 5회 이상 체불함), 체불총액3천만이상 (x 의 직전 1년간 체불총액이 3천만원 이상임)
-    cond := fun w (x, y) => ((«위원회심의» w x) ∧ («체불사업주» w y) ∧ ((«3개월분임금이상체불» w y) ∨ ((«체불횟수5이상» w y) ∧ («체불총액3천만이상» w y))))
+    cond := fun w (x, y) => ((«위원회심의» w x) ∧ («체불사업주» w y) ∧ ((«□분임금이상체불» (.period { months := 3 }) w y) ∨ ((«체불횟수5이상» w y) ∧ («체불총액□» (.bound .ge (.money 30000000)) w y))))
     --| 행위: -
     act := fun w (x, y) => («정하다» w x y) }
 
@@ -3274,7 +3225,7 @@ def A51.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사용자 (x 는 고용 y 의 사용자)
     subject := fun w (x, e, y) => («사용자/1» w x)
     --| 조건: 근로자 (임금을 목적으로 근로를 제공하는 사람), 근로시킴 (사건 e 로 사용자 x 가 근로자 y 를 근로시킴)
-    cond := fun w (x, e, y) => (∃ y : Entity, ((«근로자» w y) ∧ («근로시킴» w x y) ∧ («제1항적용» w y)))
+    cond := fun w (x, e, y) => (∃ y : Entity, ((«근로자» w y) ∧ («근로시킴» w x y) ∧ («□적용» (.ref "L001872.A51.P1") w y)))
     --| 행위: 임금보전방안 (사건 e 로 기존 임금 수준이 낮아지지 않도록 하는 보전방안 c 를 강구함), 기존임금수준저하 (근로자 y 에게 기존 임금 수준이 낮아지는 사태가 생김)
     act := fun w (x, e, y) => (∃ e c : Entity, ((«임금보전방안» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ ¬ («기존임금수준저하» w c y))) }
 
@@ -3288,7 +3239,7 @@ def A51_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 근로자대표서면합의 (사건 e 는 사용자 x 가 근로자대표와 서면으로 합의한 것), 탄력단위기간초과 (3개월을 초과하고 6개월 이내인 단위기간), 근로자 (임금을 목적으로 근로를 제공하는 사람)
     cond := fun w (x, i, y, e) => ((«근로자대표서면합의» w e x) ∧ (OT.evaluative "3개월을 초과하고 6개월 이내인 단위기간" "L001872.A51_2.P1" w i) ∧ («근로자» w y))
     --| 행위: 특정주근로허용 (사건 e 로 근로자 y 를 특정한 주에 제50조제1항 근로시간을 넘어 근로시킬 수 있음), 특정주52시간한도 (x 는 특정한 주의 근로시간 한도(52시간)를 충족함), 특정일12시간한도 (x 는 특정한 날의 근로시간 한도(12시간)를 충족함)
-    act := fun w (x, i, y, e) => ((«특정주근로허용» w e y) ∧ ¬ ((«특정주52시간한도» w i) ∧ («특정일12시간한도» w i)))
+    act := fun w (x, i, y, e) => ((«특정주근로허용» w e y) ∧ ¬ ((«특정주□한도» (.period { hours := 52 }) w i) ∧ («특정일□한도» (.period { hours := 12 }) w i)))
     --| 면제: -
     exempt := fun w (x, i, y, e) => False }
 
@@ -3302,7 +3253,7 @@ def A51_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 근로자 (임금을 목적으로 근로를 제공하는 사람), 근로시킴 (사건 e 로 사용자 x 가 근로자 y 를 근로시킴)
     cond := fun w (x, y, i) => ((«근로자» w y) ∧ («근로시킴/3» w x y i))
     --| 행위: 근로일종료 (근로일 d 가 종료한 시점과 다음 근로일 개시 사이의 기간 e), 연속휴식11시간 (사건 e 로 근로자 y 에게 근로일 종료 후 다음 근로일 개시 전까지 연속 11시간 이상 휴식을 줌)
-    act := fun w (x, y, i) => (∀ d : Entity, ((«근로일종료» w d y) → (∃ e : Entity, ((«연속휴식11시간» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))))
+    act := fun w (x, y, i) => (∀ d : Entity, ((«근로일종료» w d y) → (∃ e : Entity, ((«연속휴식□» (.period { hours := 11 }) w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))))
     --| 면제: 불가피경우 (천재지변 등 대통령령으로 정하는 불가피한 경우), 근로자대표서면합의 (사건 e 는 사용자 x 가 근로자대표와 서면으로 합의한 것)
     exempt := fun w (x, y, i) => (∃ e : Entity, ((OT.evaluative "천재지변 등 대통령령으로 정하는 불가피한 경우" "L001872.A51_2.P2" w i) ∧ («근로자대표서면합의» w e x))) }
 
@@ -3313,7 +3264,7 @@ def A51_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사용자 (x 는 고용 y 의 사용자)
     subject := fun w (x, y, w') => («사용자/1» w x)
     --| 조건: 근로자 (임금을 목적으로 근로를 제공하는 사람)
-    cond := fun w (x, y, w') => (∃ b : Entity, ((«제1항제3호에따른주» w b) ∧ («근로자» w y) ∧ («근로일개시2주전» w w')))
+    cond := fun w (x, y, w') => (∃ b : Entity, ((«□에따른주» (.ref "L001872.A51_2.P1.I3") w b) ∧ («근로자» w y) ∧ («근로일개시□전» (.period { weeks := 2 }) w w')))
     --| 행위: 근로일별통보 (사건 e 로 사용자 x 가 근로자 y 에게 주 w 의 근로일별 근로시간을 통보함)
     act := fun w (x, y, w') => (∃ e : Entity, ((«근로일별통보» w e x y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e w')) }
 
@@ -3363,7 +3314,7 @@ def A51_2.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제1항부터제5항적용 (x 는 제1항부터 제5항까지의 규정)
-    act := fun w x => ¬ («제1항부터제5항적용» w x) }
+    act := fun w x => ¬ («□부터□적용» (.ref "L001872.A51_2.P1") (.ref "L001872.A51_2.P5") w x) }
 
 --| 근로기준법 · L001872.A51_3 · 규범 N1 (obligation)
 --| 평균 산정(그 단위기간 중 근로한 기간의 평균)은 조건 짧은기간근로·근로기간의 해석에 포함; 원문상 평균은 독립 의무가 아니므로 별도 규범으로 분리하지 않음
@@ -3413,7 +3364,7 @@ def A52.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 정산기간 (x 는 1개월 이내(신상품·신기술 연구개발은 3개월)의 정산기간), 정산총근로시간 (시간 t 는 정산기간 x 의 총 근로시간)
     cond := fun w (x, t, e) => (∃ i : Entity, ((«정산기간» w i) ∧ («정산총근로시간» w t i)))
     --| 행위: 가산지급 (사건 e 로 사용자 x 가 근로자 y 에게 가산 임금을 지급함), 통상임금가산 (시간 t 에 대해 통상임금의 100분의 50 이상을 가산함), 가산율50 (통상임금의 100분의 50 이상), 제56조제1항적용 (x 에 제56조제1항이 적용됨 (부정 가능))
-    act := fun w (x, t, e) => (∃ y : Entity, ((«가산지급» w e x y) ∧ (∃ auto29 : Entity, ((«가산율50/1» w auto29) ∧ («통상임금가산» w t auto29))) ∧ ¬ («제56조제1항적용» w t))) }
+    act := fun w (x, t, e) => (∃ y : Entity, ((«가산지급» w e x y) ∧ (∃ auto29 : Entity, ((«가산율50/1» w auto29) ∧ («통상임금가산» w t auto29))) ∧ ¬ («□적용» (.ref "L001872.A56.P1") w t))) }
 
 --| 근로기준법 · L001872.A53.P1 · 규범 N1 (permission)
 --| 1주 12시간 한도 (제50조 근로시간 연장)
@@ -3459,7 +3410,7 @@ def A53.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사용자 (x 는 고용 y 의 사용자)
     subject := fun w (x, y, i) => («사용자/1» w x)
     --| 조건: 상시30명미만 (x 는 상시 30명 미만의 근로자를 사용하는 사용자), 근로자 (임금을 목적으로 근로를 제공하는 사람)
-    cond := fun w (x, y, i) => ((«상시30명미만» w x) ∧ («근로자» w y) ∧ («제3항합의» w x))
+    cond := fun w (x, y, i) => ((«상시□» (.bound .lt (.count 30 "명")) w x) ∧ («근로자» w y) ∧ («□합의» (.ref "L001872.A53.P3") w x))
     --| 행위: 서면합의연장 (사건 e 는 근로자대표와 사용자 x 가 서면으로 연장 근로에 합의함), 근로시간연장 (사건 e 로 근로자 y 의 근로시간이 연장됨), 대상근로자범위 (사건 e 의 합의로 정해진 대상 근로자 범위 y)
     act := fun w (x, y, i) => (∃ e : Entity, ((«서면합의연장» w e x) ∧ («근로시간연장» w e y) ∧ («대상근로자범위» w e i))) }
 
@@ -3497,9 +3448,9 @@ def A53.N7 : NormB (Entity) :=
     --| 주체: 근로자 (임금을 목적으로 근로를 제공하는 사람)
     subject := fun w x => («근로자» w x)
     --| 조건: 15세미만18세미만 (x 는 15세 이상 18세 미만의 근로자)
-    cond := fun w x => («15세미만18세미만» w x)
+    cond := fun w x => («□□» (.bound .lt (.age 15)) (.bound .lt (.age 18)) w x)
     --| 행위: 제3항적용 (x 에 제3항이 적용됨)
-    act := fun w x => ¬ («제3항적용» w x) }
+    act := fun w x => ¬ («□적용» (.ref "L001872.A53.P3") w x) }
 
 --| 근로기준법 · L001872.A53.P7 · 규범 N8 (obligation)
 --| 고용노동부장관이 정하는 바에 따라 조치 의무
@@ -3509,7 +3460,7 @@ def A53.N8 : NormB (Entity × Entity) :=
     --| 주체: 사용자 (x 는 고용 y 의 사용자)
     subject := fun w (x, y) => («사용자/1» w x)
     --| 조건: 연장근로자 (x 는 제4항에 따라 연장 근로를 하는 근로자), 제4항연장 (사용자 x 가 근로자 y 에게 제4항에 따라 근로시간을 연장함)
-    cond := fun w (x, y) => ((«연장근로자» w y) ∧ («제4항연장» w x y))
+    cond := fun w (x, y) => ((«연장근로자» w y) ∧ («□연장» (.ref "L001872.A53.P4") w x y))
     --| 행위: 건강보호조치 (사건 e 는 연장 근로자 건강 보호를 위한 적절한 조치 c 를 취함 (불확정))
     act := fun w (x, y) => (∃ e c : Entity, ((Sym.evaluative2 "건강 보호를 위하여 적절한 조치" "L001872.A53" w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -3521,11 +3472,11 @@ def A54.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사용자 (x 는 고용 y 의 사용자)
     subject := fun w (x, i, y) => («사용자/1» w x)
     --| 조건: 근로자 (임금을 목적으로 근로를 제공하는 사람), 근로제공 (x 가 사업 또는 사업장 y 에 근로를 제공), 근로시간4시간 (x 의 근로시간이 4시간이다), 근로시간8시간 (x 의 근로시간이 8시간이다)
-    cond := fun w (x, i, y) => ((«근로자» w y) ∧ («근로제공» w y x) ∧ ((«근로시간4시간» w i) ∨ («근로시간8시간» w i)))
+    cond := fun w (x, i, y) => ((«근로자» w y) ∧ («근로제공» w y x) ∧ ((«근로시간□» (.period { hours := 4 }) w i) ∨ («근로시간□» (.period { hours := 8 }) w i)))
     --| 행위: 휴게부여 (사건 e 는 사용자 x 가 근로자 y 에게 휴게시간을 주는 행위)
     act := fun w (x, i, y) => (∃ e : Entity, ((«휴게부여/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i))
     --| 면제: 근로시간4시간 (x 의 근로시간이 4시간이다), 명시적휴게불요청 (근로자 y 가 휴게시간 이용을 명시적으로 요청하지 않음)
-    exempt := fun w (x, i, y) => ((«근로시간4시간» w i) ∧ («명시적휴게불요청» w x y)) }
+    exempt := fun w (x, i, y) => ((«근로시간□» (.period { hours := 4 }) w i) ∧ («명시적휴게불요청» w x y)) }
 
 --| 근로기준법 · L001872.A54.P2 · 규범 N2 (permission)
 def A54.N2 : NormB (Entity × Entity) :=
@@ -3757,7 +3708,7 @@ def A65.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사용자 (x 는 고용 y 의 사용자)
     subject := fun w (x, y, i) => («사용자/1» w x)
     --| 조건: 임산부 (임산부 정의), 미성년자18세미만 (x 는 18세 미만자), 도덕보건유해위험사업 (x 는 도덕상 또는 보건상 유해·위험한 사업)
-    cond := fun w (x, y, i) => (((«임산부» w y) ∨ («미성년자18세미만» w y)) ∧ («도덕보건유해위험사업» w i))
+    cond := fun w (x, y, i) => (((«임산부» w y) ∨ («미성년자□» (.bound .lt (.age 18)) w y)) ∧ («도덕보건유해위험사업» w i))
     --| 행위: 사업사용 (사건 e 에서 사용자 x 가 개체 y 를 사업에 사용함)
     act := fun w (x, y, i) => (∃ e : Entity, ¬ («사업사용/4» w e x y i)) }
 
@@ -3769,7 +3720,7 @@ def A65.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사용자 (x 는 고용 y 의 사용자)
     subject := fun w (x, y, i) => («사용자/1» w x)
     --| 조건: 여성18세이상 (x 는 임산부가 아닌 18세 이상의 여성), 임산부 (임산부 정의), 임신출산기능유해사업 (x 는 임신 또는 출산에 관한 기능에 유해·위험한 사업)
-    cond := fun w (x, y, i) => ((«여성18세이상» w y) ∧ ¬ («임산부» w y) ∧ («임신출산기능유해사업» w i))
+    cond := fun w (x, y, i) => ((«여성□» (.bound .ge (.age 18)) w y) ∧ ¬ («임산부» w y) ∧ («임신출산기능유해사업» w i))
     --| 행위: 사업사용 (사건 e 에서 사용자 x 가 개체 y 를 사업에 사용함)
     act := fun w (x, y, i) => (∃ e : Entity, ¬ («사업사용/4» w e x y i)) }
 
@@ -3803,13 +3754,13 @@ def A69.N1 : NormB (Entity × Entity) :=
   { src := "L001872.A69"
     kind := .prohibition
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 15세이상18세미만인사람근로시간 (x 는 15세 이상 18세 미만인 사람의 근로시간이다)
-    subject := fun w (x, t) => ((«사람» w x) ∧ («15세이상18세미만인사람근로시간» w x))
+    subject := fun w (x, t) => ((«사람» w x) ∧ («□□인사람근로시간» (.bound .ge (.age 15)) (.bound .lt (.age 18)) w x))
     --| 조건: -
     cond := fun w (x, t) => True
     --| 행위: 1일7시간 (x 의 1일 근로시간 한도 7시간), 1주35시간 (x 의 1주 근로시간 한도 35시간)
-    act := fun w (x, t) => ¬ ((«1일7시간» w x) ∨ («1주35시간» w x))
+    act := fun w (x, t) => ¬ ((«□□» (.period { days := 1 }) (.period { hours := 7 }) w x) ∨ («1주35시간» w x))
     --| 면제: 당사자합의 (사건 e 는 당사자 사이의 합의이다 (x 와 y 사이)), 1일1시간연장 (x 를 1일 1시간 한도로 연장할 수 있다), 1주5시간연장 (x 를 1주 5시간 한도로 연장할 수 있다)
-    exempt := fun w (x, t) => (∃ e y : Entity, ((«당사자합의/3» w e x y) ∧ ((«1일1시간연장» w x) ∨ («1주5시간연장» w x)))) }
+    exempt := fun w (x, t) => (∃ e y : Entity, ((«당사자합의/3» w e x y) ∧ ((«□□연장» (.period { days := 1 }) (.period { hours := 1 }) w x) ∨ («1주5시간연장» w x)))) }
 
 --| 근로기준법 · L001872.A70.P1 · 규범 N1 (obligation)
 --| 동의받아야 근로시킬 수 있음
@@ -3831,7 +3782,7 @@ def A70.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사용자 (x 는 고용 y 의 사용자)
     subject := fun w (x, y, e) => («사용자/1» w x)
     --| 조건: 임산부 (임산부 정의), 18세미만자 (x 는 18세 미만자), 야간휴일근로 (사건 e 가 여성 x 를 오후 10시부터 오전 6시까지 또는 휴일에 근로시키는 행위)
-    cond := fun w (x, y, e) => (((«임산부» w y) ∨ («18세미만자» w y)) ∧ («야간휴일근로/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)
+    cond := fun w (x, y, e) => (((«임산부» w y) ∨ («□자» (.bound .lt (.age 18)) w y)) ∧ («야간휴일근로/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)
     --| 행위: -
     act := fun w (x, y, e) => False
     --| 면제: 인가 (사건 e 는 고용노동부장관이 인가하는 행위)
@@ -3855,9 +3806,9 @@ def A71.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001872.A71"
     kind := .prohibition
     --| 주체: 사용자 (x 는 고용 y 의 사용자), 산후1년미경과여성 (x 는 산후 1년이 지나지 아니한 여성이다), 근로자이다 (근로자 정의 (임금 목적 근로 제공))
-    subject := fun w (x, y, i) => ((«사용자/1» w x) ∧ («산후1년미경과여성» w y) ∧ («근로자이다» w y))
+    subject := fun w (x, y, i) => ((«사용자/1» w x) ∧ («산후□미경과여성» (.period { years := 1 }) w y) ∧ («근로자이다» w y))
     --| 조건: 일일2시간초과 (근로 i 가 1일 2시간을 초과한다), 주6시간초과 (근로 i 가 1주 6시간을 초과한다), 년150시간초과 (근로 i 가 1년 150시간을 초과한다)
-    cond := fun w (x, y, i) => ((«일일2시간초과» w i) ∨ («주6시간초과» w i) ∨ («년150시간초과» w i))
+    cond := fun w (x, y, i) => ((«일일□» (.bound .gt (.period { hours := 2 })) w i) ∨ («주□» (.bound .gt (.period { hours := 6 })) w i) ∨ («년□» (.bound .gt (.period { hours := 150 })) w i))
     --| 행위: 시간외근로시킴 (사건 e 에서 사용자 x 가 근로자 y 에게 근로 i 의 시간외근로를 시킨다)
     act := fun w (x, y, i) => (∃ e : Entity, («시간외근로시킴/4» w e x y i))
     --| 면제: -
@@ -3870,7 +3821,7 @@ def A72.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사용자 (x 는 고용 y 의 사용자)
     subject := fun w (x, i, e) => («사용자» w x i)
     --| 조건: 여성 (x 는 여성), 18세미만 (x 는 18세 미만인 사람), 갱내 (x 는 갱내(坑內) 장소)
-    cond := fun w (x, i, e) => (((«여성» w i) ∨ («18세미만» w i)) ∧ («갱내» w e))
+    cond := fun w (x, i, e) => (((«여성» w i) ∨ (Quantity.ageIs .lt 18 w i)) ∧ («갱내» w e))
     --| 행위: 갱내근로 (x 가 개체 i 를 갱내(坑內)에서 근로시키는 행위)
     act := fun w (x, i, e) => ¬ («갱내근로» w e i)
     --| 면제: 일시필요업무 (사건 e 가 대통령령 업무 수행을 위한 일시적 필요에 해당)
@@ -4083,7 +4034,7 @@ def A79.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사용자 (x 는 고용 y 의 사용자)
     subject := fun w (x, y, e) => («사용자/1» w x)
     --| 조건: 요양중근로자 (x 는 업무상 부상 또는 질병으로 요양 중인 근로자 (제78조))
-    cond := fun w (x, y, e) => ((«요양중근로자» w y) ∧ («제78조요양» w y))
+    cond := fun w (x, y, e) => ((«요양중근로자» w y) ∧ («□요양» (.ref "L001872.A78") w y))
     --| 행위: 휴업보상 (사건 e 는 근로자 y 에게 휴업보상을 지급하는 행위)
     act := fun w (x, y, e) => (∃ e : Entity, ((«휴업보상» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e y)) }
 
@@ -4158,7 +4109,7 @@ def A83.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 근로자 (임금을 목적으로 근로를 제공하는 사람), 업무상사망 (x 는 업무상 사망한 근로자)
     cond := fun w (x, y, i, e) => ((«근로자» w y) ∧ («업무상사망» w y))
     --| 행위: 지급 (사건 e: 사용자 x 가 근로자 y 에게 금품을 지급함), 장례비 (x 는 장례비), 평균임금90일분 (x 는 평균임금 90일분의 금액), 지체없이 (지체 없이)
-    act := fun w (x, y, i, e) => (∃ a : Entity, (∃ e z : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e z ∧ («장례비» w z) ∧ («평균임금90일분» w z) ∧ (Sym.timely "지체 없이" "L001872.A33" w a e)))) }
+    act := fun w (x, y, i, e) => (∃ a : Entity, (∃ e z : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e z ∧ («장례비» w z) ∧ («평균임금□분» (.period { days := 90 }) w z) ∧ (Sym.timely "지체 없이" "L001872.A33" w a e)))) }
 
 --| 근로기준법 · L001872.A84 · 규범 N1 (permission)
 --| 「일시보상 1,340일분」은 평균임금 산정 기간을 수치로 명시한 것이므로 vocab 의 measure 대신 act 에 직접 기술. 조건 중 완치안됨·요양시작후2년경과 는 원문 그대로 쓴 사실 술어.
@@ -4168,7 +4119,7 @@ def A84.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사용자 (x 는 고용 y 의 사용자)
     subject := fun w (x, y, e) => («사용자/1» w x)
     --| 조건: 제78조보상대상 (x 근로자가 제78조에 따라 보상을 받는 자임), 요양시작후2년경과 (x 근로자가 요양을 시작한 지 2년이 지났음), 완치안됨 (x 근로자의 부상 또는 질병이 완치되지 아니함)
-    cond := fun w (x, y, e) => ((«제78조보상대상» w y) ∧ («요양시작후2년경과» w y) ∧ («완치안됨» w y))
+    cond := fun w (x, y, e) => ((«□보상대상» (.ref "L001872.A78") w y) ∧ («요양시작후□경과» (.period { years := 2 }) w y) ∧ («완치안됨» w y))
     --| 행위: 일시보상 (사건 e 는 근로자 y 에게 평균임금 1,340일분의 일시보상을 하는 행위), 보상책임면제 (사건 e 로 사용자 x 가 이 법에 따른 그 후의 모든 보상책임을 면함)
     act := fun w (x, y, e) => (∃ e : Entity, ((«일시보상» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e y ∧ Sym.«내용» w e y ∧ («보상책임면제» w e x))) }
 
@@ -4182,7 +4133,7 @@ def A85.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 지급능력 (x 는 보상금을 지급할 능력이 있음), 동의받음 (사건 e 에서 x 가 보상을 받는 사람 y 의 동의를 받음), 보상금 (c 는 제80조·제82조·제84조에 따른 보상금)
     cond := fun w (x, y, c, e) => ((OT.evaluative "지급 능력이 있는 것" "L001872.A85" w x) ∧ («보상받는사람» w y) ∧ («동의받음» w x y) ∧ («보상금» w c y))
     --| 행위: 분할보상 (사건 e 에서 x 가 보상금 c 를 1년에 걸쳐 나누어 지급함), 분할기간1년 (e 의 분할 기간이 1년 이내)
-    act := fun w (x, y, c, e) => (∃ e : Entity, ((«분할보상/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«상대방» w e y ∧ («분할기간1년» w e))) }
+    act := fun w (x, y, c, e) => (∃ e : Entity, ((«분할보상/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«상대방» w e y ∧ («분할기간□» (.period { years := 1 }) w e))) }
 
 --| 근로기준법 · L001872.A86 · 규범 N1 (constitutive)
 --| 퇴직으로 인하여 변경되지 아니한다는 자동 효과
@@ -4241,7 +4192,7 @@ def A89.N2 : NormB (Entity × Entity) :=
     --| 조건: 노동위원회심사중재청구 (x 가 노동위원회에 심사나 중재를 청구함)
     cond := fun w (x, i) => (∃ e : Entity, ((«노동위원회심사중재청구» w e) ∧ Sym.«대상» w e i))
     --| 행위: -
-    act := fun w (x, i) => (∃ e : Entity, ((«심사» w e) ∨ ((«중재» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto39 : Entity, ((«1개월» w auto39) ∧ («기한내» w e auto39)))))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«심사» w e) ∨ ((«중재» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto39 : Entity, ((Quantity.denotes w auto39 (.period { months := 1 })) ∧ («기한내» w e auto39)))))) }
 
 --| 근로기준법 · L001872.A90.P3 · 규범 N3 (power)
 --| 단서: 하수급인이 파산선고를 받거나 행방이 알려지지 않으면 우선 최고 불요
@@ -4277,7 +4228,7 @@ def A92.N1 : NormB (Entity) :=
     --| 주체: 재해보상청구권 (x 는 이 법에 따른 재해보상 청구권)
     subject := fun w c => («재해보상청구권» w c)
     --| 조건: 3년미행사 (3년간 행사하지 아니하면)
-    cond := fun w c => (∃ a : Entity, (Sym.evaluative2 "3년간 행사하지 아니하면" "L001872.A92" w c a))
+    cond := fun w c => (∃ a : Entity, («□미행사» (.period { years := 3 }) w c a))
     --| 행위: 시효소멸 (x 는 시효로 소멸한 청구권)
     act := fun w c => («시효소멸» w c) }
 
@@ -4287,7 +4238,7 @@ def A93.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001872.A93"
     kind := .obligation
     --| 주체: 상시10명이상근로자사용 (x 는 상시 10명 이상의 근로자를 사용하는 사용자이다)
-    subject := fun w (x, c, e) => («상시10명이상근로자사용» w x)
+    subject := fun w (x, c, e) => («상시□근로자사용» (.bound .ge (.count 10 "명")) w x)
     --| 조건: 취업규칙 (x 는 취업규칙이다), 사항포함 (취업규칙 c 는 각 호의 사항을 포함한다)
     cond := fun w (x, c, e) => ((«취업규칙» w c) ∧ («사항포함» w c c))
     --| 행위: -
@@ -4299,7 +4250,7 @@ def A93.N2 : NormB (Entity × Entity) :=
   { src := "L001872.A93"
     kind := .declaration
     --| 주체: 상시10명이상근로자사용 (x 는 상시 10명 이상의 근로자를 사용하는 사용자이다)
-    subject := fun w (x, c) => («상시10명이상근로자사용» w x)
+    subject := fun w (x, c) => («상시□근로자사용» (.bound .ge (.count 10 "명")) w x)
     --| 조건: 변경 (x 는 취업규칙의 변경이다)
     cond := fun w (x, c) => («변경» w c)
     --| 행위: -
@@ -4340,7 +4291,7 @@ def A95.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 감급제재 (x 가 근로자 y 에 대해 감급의 제재를 정함), 감액금액 (c 는 감급 제재로 감액되는 금액)
     cond := fun w (x, y, c) => ((«취업규칙작성» w x) ∧ («감급제재» w x y) ∧ («감액금액» w c y))
     --| 행위: 1회감액한도 (c 의 1회 감액이 평균임금 1일분의 2분의 1을 초과하지 않음), 총액감액한도 (c 의 총 감액이 1임금지급기 임금 총액의 10분의 1을 초과하지 않음)
-    act := fun w (x, y, c) => ((«1회감액한도» w c y) ∧ («총액감액한도» w c y)) }
+    act := fun w (x, y, c) => ((«□감액한도» (.count 1 "회") w c y) ∧ («총액감액한도» w c y)) }
 
 --| 근로기준법 · L001872.A96.P1 · 규범 N1 (prohibition)
 def A96.N1 : NormB (Entity) :=
@@ -4590,7 +4541,7 @@ def A112.N1 : NormB (Entity × Entity) :=
     --| 주체: 검사 (x 는 검사)
     subject := fun w (x, k) => («검사» w x)
     --| 조건: 제111조위반 (k 는 제111조의 죄에 해당하는 행위), 노동위원회고발 (c 는 노동위원회가 사건 k 의 죄에 대해 한 고발)
-    cond := fun w (x, k) => ((«제111조위반/1» w k) ∧ («노동위원회고발/1» w k))
+    cond := fun w (x, k) => ((«□위반» (.ref "L001872.A111") w k) ∧ («노동위원회고발/1» w k))
     --| 행위: -
     act := fun w (x, k) => (∃ e c : Entity, ((«제기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w c k)) }
 
@@ -4648,7 +4599,8 @@ def A107.P1 : SanctionB :=
     --| 부과 요건: 제재사유 (x 는 제7조·제8조·제9조·제23조제2항·제36조·제40조·제43조·제44조·제44조의2·제46조·제51조의3·제52조제2항제2호·제56조를 위반한 행위 (위반))
     trigger := fun w x => («제재사유» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 근로기준법 · L001872.A108 · 형벌 (필수, 법원)
 def A108.N1 : SanctionB :=
@@ -4658,7 +4610,8 @@ def A108.N1 : SanctionB :=
     --| 부과 요건: 노동감독관 (x 는 노동감독관이다), 위반사실 (c 는 이 법을 위반한 사실이며 x 가 알고 있다), 묵과 (x 가 사건 e 에서 위반사실 c 를 묵과했다), 고의 (x 는 행위 y 의 결과를 인식·의욕하였다 (고의). 형법 제13조와 같은 기호)
     trigger := fun w x => (∀ x i c : Entity, ((«노동감독관» w x) ∧ («위반사실» w c x) ∧ (∃ e : Entity, (((«묵과» w e x) ∧ («고의» w e x) ∧ Sym.«대상» w e c) → True))))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 근로기준법 · L001872.A110.I1 · 형벌 (필수, 법원)
 def A110.I1 : SanctionB :=
@@ -4668,7 +4621,8 @@ def A110.I1 : SanctionB :=
     --| 부과 요건: 위반행위 (k 는 제1항 죄에 해당하는 위반행위, x 는 그 행위자)
     trigger := fun w x => (∃ e : Entity, («위반행위» w e x))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 근로기준법 · L001872.A110.I2 · 형벌 (필수, 법원)
 def A110.I2 : SanctionB :=
@@ -4678,7 +4632,8 @@ def A110.I2 : SanctionB :=
     --| 부과 요건: 명령위반 (행위 e 가 명령 c 를 위반하는 행위 (제53조제5항))
     trigger := fun w x => (∃ e : Entity, («명령위반» w e x))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 근로기준법 · L001872.A111 · 형벌 (필수, 법원)
 def A111 : SanctionB :=
@@ -4688,7 +4643,8 @@ def A111 : SanctionB :=
     --| 부과 요건: 확정된구제명령이행 (x 는 확정된 구제명령 또는 재심판정을 이행하지 아니한 자)
     trigger := fun w x => (∃ b : Entity, («확정된구제명령이행» w x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 근로기준법 · L001872.A113 · 벌금 (필수, 법원)
 def A113 : SanctionB :=
@@ -4698,7 +4654,8 @@ def A113 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a b i k : Entity, (Sym.NormB.violatedBy A45.N1 w (x, i, k, a, b)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 근로기준법 · L001872 · 형벌 (필수, 법원)
 def A114.I1 : SanctionB :=

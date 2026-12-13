@@ -51,6 +51,8 @@ opaque Haengjeonganjeonbu : World → Entity → Prop
 opaque Haengjeonganjeonbujanggwangwonhan : World → Entity → Prop
 opaque Haengjeongjeokjiwon : World → Entity → Prop
 
+opaque GiganQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Yukseongjiwon : World → Entity → Entity → Prop
 
 opaque Changchulmokpyo : World → Entity → Entity → Prop
@@ -287,8 +289,6 @@ opaque Maeulgieopuinal : World → Entity → Prop
 def Maeulgieopuinal.delegated : Delegated Unit :=
   { src := "L014910.A14.P1", instrument := "대통령령", what := "마을기업의 날로 정할 날" }
 
-opaque Gigan1ju : World → Entity → Entity → Prop
-
 opaque Maeulgieopihaejeungjin : World → Entity → Prop
 
 opaque Maeulgieophwaldongjangryeo : World → Entity → Prop
@@ -397,7 +397,7 @@ def Jijeongchwisosayu : World → Entity → Entity → Prop :=
   fun w x y => ((Bujeongjijeong w x y) ∨ (Yogeonmichungjok w y) ∨ (Bujeongjaejeongjiwon w x y) ∨ (Sijeongmyeongryeongbulihaeng w y))
 
 def Maeulgieopjugan : World → Entity → Entity → Prop :=
-  fun w d e => ((Maeulgieopuinal w d) ∧ (Gigan1ju w e d))
+  fun w d e => ((Maeulgieopuinal w d) ∧ (GiganQ (.period { weeks := 1 }) w e d))
 
 def A1.N1 : NormB (Entity) :=
   { src := "L014910.A1"
@@ -894,20 +894,23 @@ def A22.P1.I1 : SanctionB :=
     subject := fun w x => (Geojitbujeongjijeong w x)
     trigger := fun w x => (Geojitbujeongjijeong w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 def A22.P1.I2 : SanctionB :=
   { src := "L014910.A22.P1.I2", sort := "과태료", imposer := "행정안전부장관", mandatory := true
     subject := fun w x => (Sijeongmyeongryeongihaenganim w x)
     trigger := fun w x => (Sijeongmyeongryeongihaenganim w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 def A22.P2 : SanctionB :=
   { src := "L014910.A22.P2", sort := "과태료", imposer := "행정안전부장관", mandatory := true
     subject := fun w x => (Maeulgieopmyeongchingsayong w x)
     trigger := fun w x => (Maeulgieopmyeongchingsayong w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 end Lawlean.Sym.L014910

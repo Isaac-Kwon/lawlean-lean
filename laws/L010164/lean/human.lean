@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010164
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «결과공표/1» : World → Entity → Prop
 opaque «공급거부/1» : World → Entity → Prop
 opaque «공급받음/1» : World → Entity → Prop
@@ -61,7 +60,6 @@ opaque «저장» : World → Entity → Prop
 opaque «전기» : World → Entity → Prop
 opaque «전환» : World → Entity → Prop
 opaque «정보시스템연계/3» : World → Entity → Entity → Entity → Prop
-opaque «제1항기술개발» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제시받음» : World → Entity → Entity → Prop
@@ -80,6 +78,9 @@ opaque «확정/1» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
 opaque «회수/1» : World → Entity → Prop
 opaque «효율추진» : World → Entity → Prop
+
+opaque «□기술개발» : Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -536,8 +537,6 @@ opaque «지원» : World → Entity → Entity → Prop
 opaque «세부사항» : World → Entity → Prop
 def «세부사항».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "전담기관의 지정 기준 및 절차 등에 관한 세부사항" }
-
-opaque «제1항사업» : World → Entity → Prop
 
 opaque «취소» : World → Entity → Prop
 
@@ -1162,7 +1161,7 @@ def A9.N8 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 위촉임기 (x 는 위촉위원 y 의 임기), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y) => ((«위촉임기» w x y) ∧ (∃ auto8 : Entity, ((«2년» w auto8) ∧ («기간/2» w y auto8)))) }
+    act := fun w (x, y) => ((«위촉임기» w x y) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 2 })) ∧ («기간/2» w y auto8)))) }
 
 --| 에너지법 · L010164.A9.P6 · 규범 N9 (permission)
 def A9.N9 : NormB (Entity × Entity) :=
@@ -1441,7 +1440,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙행정기관장 (x 는 관계 중앙행정기관의 장)
     subject := fun w (x, i, c) => («중앙행정기관장» w x)
     --| 조건: 기술개발비용 (x 는 제1항 기술개발에 필요한 비용)
-    cond := fun w (x, i, c) => ((«기술개발비용» w c) ∧ («제1항기술개발» w c))
+    cond := fun w (x, i, c) => ((«기술개발비용» w c) ∧ («□기술개발» (.ref "L010164.A12.P1") w c))
     --| 행위: 비용출연 (x 가 기술개발 비용 c 를 출연함)
     act := fun w (x, i, c) => (∃ e : Entity, ((«비용출연» w e x c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -1726,7 +1725,7 @@ def A16_5.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, y, k, e) => («기후에너지환경부장관» w x)
     --| 조건: 예산범위 (지원이 예산 범위 안에서 이루어짐), 전담기관 (x 는 에너지복지 사업 전담기관으로 지정된 기관 또는 단체), 제1항사업 (x 는 제1항의 에너지복지 사업 (전담기관이 수행하는 사업)), 경비 (x 는 사업 수행에 필요한 경비)
-    cond := fun w (x, y, k, e) => ((OT.evaluative "예산의 범위에서" "" w k) ∧ («전담기관» w y) ∧ («제1항사업» w k) ∧ («경비» w k))
+    cond := fun w (x, y, k, e) => ((OT.evaluative "예산의 범위에서" "" w k) ∧ («전담기관» w y) ∧ («□사업» (.ref "L010164.A16_5.P1") w k) ∧ («경비» w k))
     --| 행위: 지원 (사건 e 에서 x 가 y 에게 경비를 지원함)
     act := fun w (x, y, k, e) => (∃ e : Entity, ((«지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k)) }
 
@@ -1928,7 +1927,8 @@ def A25.I1 : SanctionB :=
     --| 부과 요건: 부정방법 (사건 e 가 거짓 또는 부정한 방법으로 이루어짐 (행위자 x)), 에너지이용권 (x 는 저소득층 등이 에너지공급자에게 제시하여 에너지를 공급받는 금액 기재 증표), 발급받다 (사건 e 에서 사람 x 가 에너지이용권 y 를 발급받음)
     trigger := fun w x => (∃ e : Entity, ((«부정방법» w e x) ∧ (∃ y : Entity, ((«에너지이용권» w y) ∧ («발급받다/3» w e x y)))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 에너지법 · L010164 · 간주 «위원회 심의를 거친 것»
 def A11.P2.deeming : Deeming :=

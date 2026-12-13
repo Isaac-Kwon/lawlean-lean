@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014128
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «5년주기/1» : World → Entity → Prop
 opaque «고려» : World → Entity → Entity → Prop
 opaque «공개/1» : World → Entity → Prop
 opaque «공익반대» : World → Entity → Prop
@@ -69,6 +67,8 @@ opaque «특별위원회/1» : World → Entity → Prop
 opaque «필요» : World → Entity → Prop
 opaque «합의» : World → Entity → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
+
+opaque «□주기» : Quantity.Value → World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -667,7 +667,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 조건: 위해성평가기본계획 (x 는 위해성평가에 관한 기본계획)
     cond := fun w (x, k) => («위해성평가기본계획» w k)
     --| 행위: 5년주기 (x 는 5년마다 수립되는 주기), 심의 (사건 e 는 개체 y 에 대해 위원회가 행하는 심의), 위해성평가정책위원회 (x 는 제7조의 위해성평가정책위원회)
-    act := fun w (x, k) => (∃ y : Entity, (∃ e : Entity, ((«수립» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («5년주기/1» w k) ∧ («심의/1» w e) ∧ Sym.«상대방» w e y ∧ («위해성평가정책위원회» w y)))) }
+    act := fun w (x, k) => (∃ y : Entity, (∃ e : Entity, ((«수립» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («□주기» (.period { years := 5 }) w k) ∧ («심의/1» w e) ∧ Sym.«상대방» w e y ∧ («위해성평가정책위원회» w y)))) }
 
 --| 인체적용제품의 위해성평가에 관한 법률 · L014128.A6.P1 · 규범 N2 (declaration)
 def A6.N2 : NormB (Entity × Entity) :=
@@ -1225,7 +1225,7 @@ def A16.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => ((«선정됨» w x i) ∧ («통지함» w x i))
     --| 행위: -
-    act := fun w (x, i) => (∃ a : Entity, ((«완료» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i ∧ (∃ auto5 : Entity, ((«1년» w auto5) ∧ («기간내» w a auto5))))) }
+    act := fun w (x, i) => (∃ a : Entity, ((«완료» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 1 })) ∧ («기간내» w a auto5))))) }
 
 --| 인체적용제품의 위해성평가에 관한 법률 · L014128.A16.P4 · 규범 N5 (obligation)
 --| 병렬 2/2; 방법은 대통령령 위임; 단서는 기간 연장으로 처리

@@ -37,7 +37,6 @@ opaque «연도별» : World → Entity → Prop
 opaque «위탁/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «재정지원/1» : World → Entity → Prop
 opaque «정책마련/1» : World → Entity → Prop
-opaque «조사개시일7일전/1» : World → Entity → Prop
 opaque «조사질문권한/1» : World → Entity → Prop
 opaque «종합계획» : World → Entity → Prop
 opaque «지급/1» : World → Entity → Prop
@@ -54,6 +53,9 @@ opaque «허가취소/1» : World → Entity → Prop
 opaque «협약연구하게함/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «협약체결/1» : World → Entity → Prop
 opaque «효율적추진위함» : World → Entity → Entity → Prop
+
+opaque «□기관» : Quantity.Value → World → Entity → Prop
+opaque «조사개시일□전» : Quantity.Value → World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -225,8 +227,6 @@ opaque «연구인력시설기준» : World → Entity → Prop
 def «연구인력시설기준».delegated : Delegated Unit :=
   { src := "L000762.A14.P1.I5", instrument := "대통령령", what := "연구 인력·시설 등 기준" }
 
-opaque «제6조기관» : World → Entity → Prop
-
 opaque «기업부설연구소» : World → Entity → Prop
 
 opaque «연구개발전담부서» : World → Entity → Prop
@@ -292,8 +292,6 @@ opaque «관계법률용도허가» : World → Entity → Prop
 opaque «대통령령정함» : World → Entity → Prop
 def «대통령령정함».delegated : Delegated Unit :=
   { src := "L000762.A16", instrument := "대통령령", what := "사업 실시의 방식, 위임위탁 대상 기관, 연구용 물품 사용신청·허가요청 절차, 사업 추진에 필요한 사항" }
-
-opaque «제14조제1항기관» : World → Entity → Prop
 
 opaque «징수가능» : World → Entity → Entity → Prop
 
@@ -723,7 +721,7 @@ def A16.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L000762.A16.P3"
     kind := .power
     --| 주체: 제14조제1항기관
-    subject := fun w (x, y, c) => (∃ b : Entity, («제14조제1항기관» w x))
+    subject := fun w (x, y, c) => (∃ b : Entity, («□기관» (.ref "L000762.A14.P1") w x))
     --| 조건: 연구용물품장비 (c 는 다른 법률에 따라 사용 제작 판매 수입이 금지되거나 제한된 물품 및 장비), 사용신청 (e 는 제14조제1항 각 호 기관 또는 단체 x 가 연구용 물품 및 장비 c 의 사용을 과학기술정보통신부장관에게 신청하는 사건)
     cond := fun w (x, y, c) => ((«연구용물품장비» w c) ∧ (∃ e : Entity, ((«사용신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)))
     --| 행위: 허가요청 (e 는 과학기술정보통신부장관 x 가 관계 중앙행정기관의 장 y 에게 물품 및 장비 c 의 사용 허가를 요청하는 사건), 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
@@ -831,7 +829,7 @@ def A19.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, i, y) => («공무원» w x)
     --| 조건: 방문조사실시 (사건 e 는 관계 업무에 대해 방문조사를 실시하는 것), 조사개시일7일전 (사건 e 가 조사개시일 7일 전까지 이루어짐 (인자 1: 사건))
-    cond := fun w (x, i, y) => ((«방문조사실시» w x i) ∧ («조사개시일7일전/1» w x))
+    cond := fun w (x, i, y) => ((«방문조사실시» w x i) ∧ («조사개시일□전» (.period { days := 7 }) w x))
     --| 행위: 통지 (사건 e 로 개체 c 를 상대방에게 알림), 조사계획 (c 는 조사의 일시·이유·내용 등을 포함한 조사계획), 조사대상자 (y 는 조사대상자)
     act := fun w (x, i, y) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («조사계획» w c) ∧ («조사대상자» w y)))
     --| 면제: 증거인멸등목적달성불가 (증거 인멸 등으로 조사의 목적을 달성할 수 없다고 인정하는 경우)

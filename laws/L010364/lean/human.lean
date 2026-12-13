@@ -11,7 +11,6 @@ opaque «감사/1» : World → Entity → Prop
 opaque «규정» : World → Entity → Prop
 opaque «규정제정개폐» : World → Entity → Prop
 opaque «누설/1» : World → Entity → Prop
-opaque «다음연도2월말까지» : World → Entity → Prop
 opaque «명칭/1» : World → Entity → Prop
 opaque «무상지정가능» : World → Entity → Prop
 opaque «사업계획예산결산» : World → Entity → Prop
@@ -32,6 +31,9 @@ opaque «주요재산취득처분» : World → Entity → Prop
 opaque «준용» : World → Entity → Entity → Prop
 opaque «출석/1» : World → Entity → Prop
 opaque «출연/1» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -295,8 +297,6 @@ opaque «징역» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «비밀누설» : World → Entity → Entity → Prop
-
-opaque «제18조위반» : World → Entity → Entity → Prop
 
 --| 한국보건복지인재원법 · L010364.A1 · 규범 N1 (declaration)
 --| 목적 선언 조문으로 규범력 없음
@@ -746,7 +746,7 @@ def A15.N3 : NormB (Entity × Entity) :=
     --| 조건: 사업연도 (x 는 인재원의 사업연도), 대통령령위임2
     cond := fun w (x, d) => ((«사업연도» w d) ∧ («대통령령위임2» w x d))
     --| 행위: 회계감사받음 (x 가 감사인 y 의 회계감사를 받는다), 제출 (사건 e 에서 x 가 대상 c 를 상대 y 에게 제출함)
-    act := fun w (x, d) => (∃ e : Entity, ((«회계감사받음» w x e) ∧ («제출/2» w e x) ∧ («다음연도2월말까지» w e))) }
+    act := fun w (x, d) => (∃ e : Entity, ((«회계감사받음» w x e) ∧ («제출/2» w e x) ∧ («다음연도□» (.bound .le (.dayOfYear 2 0)) w e))) }
 
 --| 한국보건복지인재원법 · L010364.A17.P1 · 규범 N1 (permission)
 --| 보건복지부장관 경유 및 요청 상대(국가기관·지방자치단체·연구기관·공공단체)는 원문 나열을 축약
@@ -816,9 +816,10 @@ def A22.N1 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => (∀ x : Entity, («사람» w x))
     --| 부과 요건: 비밀 (c 는 비밀에 해당하는 정보), 직무상알게됨 (x 가 직무상 정보 i 를 알게 됨), 비밀누설 (x 가 사건 k 에서 비밀을 누설했다), 제18조위반 (x 가 제18조 의무를 위반했다)
-    trigger := fun w x => (∃ i k : Entity, ((«비밀» w i) ∧ («직무상알게됨» w x i) ∧ («비밀누설» w x k) ∧ («제18조위반» w x k)))
+    trigger := fun w x => (∃ i k : Entity, ((«비밀» w i) ∧ («직무상알게됨» w x i) ∧ («비밀누설» w x k) ∧ («□위반» (.ref "L010364.A18") w x k)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한국보건복지인재원법 · L010364.A21 · 간주 «공무원»
 def A21 : Deeming :=

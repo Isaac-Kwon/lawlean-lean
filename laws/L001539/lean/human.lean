@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001539
 open Lawlean Lawlean.Sym
 
-opaque «10일전» : World → Entity → Prop
 opaque «가입/1» : World → Entity → Prop
 opaque «가지급금받음/3» : World → Entity → Entity → Entity → Prop
 opaque «가지급금지급/3» : World → Entity → Entity → Entity → Prop
@@ -94,7 +93,6 @@ opaque «이경우» : World → Entity → Entity → Prop
 opaque «이사회/1» : World → Entity → Prop
 opaque «이유» : World → Entity → Entity → Prop
 opaque «이행강제금» : World → Entity → Prop
-opaque «이행기간종료후90일경과» : World → Entity → Prop
 opaque «이행하지않음» : World → Entity → Prop
 opaque «인가/2» : World → Entity → Entity → Prop
 opaque «인가또는결정/1» : World → Entity → Prop
@@ -117,7 +115,6 @@ opaque «전부정지/1» : World → Entity → Prop
 opaque «정치관여행위/1» : World → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
 opaque «정해진바에따름» : World → Entity → Prop
-opaque «제1항제4호해당» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조건부인가/1» : World → Entity → Prop
 opaque «조치내용» : World → Entity → Entity → Prop
@@ -148,6 +145,15 @@ opaque «해임/3» : World → Entity → Entity → Entity → Prop
 opaque «행정조치건의/1» : World → Entity → Prop
 opaque «협의성립/2» : World → Entity → Entity → Prop
 opaque «회의출석/1» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□업무수행» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «이행기간종료후□경과» : Quantity.Value → World → Entity → Prop
+
+opaque «행정기본법36조» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -438,8 +444,6 @@ def «신용공여비율기준».delegated : Delegated Unit :=
 opaque «영리조직계속업무» : World → Entity → Entity → Prop
 
 opaque «금융위원회승인» : World → Entity → Entity → Prop
-
-opaque «제1항업무수행» : World → Entity → Entity → Prop
 
 opaque «채권» : World → Entity → Prop
 
@@ -939,8 +943,6 @@ opaque «시정명령불이행» : World → Entity → Entity → Prop
 
 opaque «정지중영업» : World → Entity → Entity → Prop
 
-opaque «제18조의2위반» : World → Entity → Entity → Prop
-
 opaque «법령정관위반» : World → Entity → Prop
 
 opaque «재산경영불건전» : World → Entity → Prop
@@ -1439,8 +1441,6 @@ opaque «취소» : World → Entity → Prop
 
 opaque «청문실시» : World → Entity → Entity → Prop
 
-opaque «제24조2항사유» : World → Entity → Entity → Prop
-
 opaque «취소의사» : World → Entity → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
@@ -1478,8 +1478,6 @@ opaque «통지기한» : World → Entity → Prop
 opaque «연장통지기간» : World → Entity → Entity → Prop
 
 opaque «이의신청사항» : World → Entity → Prop
-
-opaque «행정기본법36조» : World → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
 
@@ -1613,8 +1611,6 @@ opaque «공고불이행» : World → Entity → Prop
 
 opaque «정관인가위반» : World → Entity → Prop
 
-opaque «제29조요구불이행» : World → Entity → Prop
-
 opaque «권한대행보고불이행» : World → Entity → Prop
 
 opaque «과태료부과징수» : World → Entity → Prop
@@ -1657,7 +1653,7 @@ def «중앙회» : World → Entity → Prop :=
 
 --| 상호저축은행법 · L001539.A24 · 정의 «영업인가취소대상»
 def «영업인가취소대상» : World → Entity → Entity → Prop :=
-  fun w x y => ((«영업» w x y) ∧ («제24조2항사유» w x y))
+  fun w x y => ((«영업» w x y) ∧ («□사유» (.ref "L001539.A24.P2") w x y))
 
 --| 상호저축은행법 · L001539.A38_6.P1 · 정의 «과징금납부의무자»
 def «과징금납부의무자» : World → Entity → Prop :=
@@ -1928,7 +1924,7 @@ def A10_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 행위: 보고 (c 는 행위 e 로 금융위원회에 정해진 바에 따라 보고하는 사항), 금융위원회 (x 는 금융위원회)
     act := fun w (x, e, c) => (∃ e2 : Entity, ((«보고/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto5 : Entity, ((«금융위원회» w auto5) ∧ Sym.«상대방» w e2 auto5)) ∧ Sym.«내용» w e2 c ∧ («정해진바에따름» w e2)))
     --| 면제: 신고 (c 는 행위 e 로 금융위원회에 미리 신고하는 사항)
-    exempt := fun w (x, e, c) => (∃ c1 : Entity, ((«신고/1» w c1) ∧ («제1항제4호해당» w c1))) }
+    exempt := fun w (x, e, c) => (∃ c1 : Entity, ((«신고/1» w c1) ∧ («□해당» (.ref "L001539.A10_2.P1.I4") w c1))) }
 
 --| 상호저축은행법 · L001539.A10_6.P1 · 규범 N1 (obligation)
 --| 취득 주체는 대주주가 되려는 자; 요건 충족 조건 생략 가능
@@ -2218,7 +2214,7 @@ def A11.N18 : NormB (Entity × Entity) :=
     --| 주체: 상호저축은행 (x 는 상호저축은행)
     subject := fun w (x, e) => («상호저축은행» w x)
     --| 조건: 제1항업무수행 (x 가 제1항의 업무를 수행함 (조건 기술용))
-    cond := fun w (x, e) => («제1항업무수행» w x e)
+    cond := fun w (x, e) => («□업무수행» (.ref "L001539.A11.P1") w x e)
     --| 행위: 금융편의도모 (x 는 서민과 중소기업의 금융편의를 도모하는 것이다)
     act := fun w (x, e) => (∃ e2 : Entity, («금융편의도모/2» w e2 x)) }
 
@@ -2691,7 +2687,7 @@ def A18_3.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 금융거래관련약관 (x 는 금융거래와 관련된 약관), 제정 (행위자 x 가 개체 y 를 제정한다), 개정 (행위자 x 가 개체 y 를 개정한다), 중대한영향 (x 는 중대한 영향을 미칠 우려가 있는 약관), 대통령령정함
     cond := fun w (x, i, a, e) => ((«금융거래관련약관» w i) ∧ ((«제정» w a i) ∨ («개정» w a i)) ∧ ¬ ((OT.evaluative "금융이용자의 권리나 의무에 중대한 영향을 미칠 우려가 있는 경우" "L001539.A18_3.P1" w i) ∧ («대통령령정함» w i)))
     --| 행위: 보고 (c 는 행위 e 로 금융위원회에 정해진 바에 따라 보고하는 사항), 10일이내 (사건 a 에서 e 까지 10일 이내), 금융위원회 (x 는 금융위원회)
-    act := fun w (x, i, a, e) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "제정 또는 개정 후 10일 이내" "L001539.A18_3.P1" w a e) ∧ (∃ auto26 : Entity, ((«금융위원회» w auto26) ∧ Sym.«상대방» w e auto26))))
+    act := fun w (x, i, a, e) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ days := 10 }) w a e) ∧ (∃ auto26 : Entity, ((«금융위원회» w auto26) ∧ Sym.«상대방» w e auto26))))
     --| 면제: 중대한영향 (x 는 중대한 영향을 미칠 우려가 있는 약관), 대통령령정함
     exempt := fun w (x, i, a, e) => ((OT.evaluative "금융이용자의 권리나 의무에 중대한 영향을 미칠 우려가 있는 경우" "L001539.A18_3.P1" w i) ∧ («대통령령정함» w i)) }
 
@@ -3260,7 +3256,7 @@ def A24.N2 : NormB (Entity × Entity) :=
     --| 주체: 금융위원회 (x 는 금융위원회)
     subject := fun w (x, i) => («금융위원회» w x)
     --| 조건: 상호저축은행 (x 는 상호저축은행), 부정인가 (상호저축은행 y 가 거짓·부정한 방법으로 인가를 받음 (c 는 그 인가)), 자기자본잠식 (x 는 결손으로 자기자본 전액이 잠식된 상호저축은행), 무인가행위 (상호저축은행 y 가 인가 없이 제10조제1항 각 호의 행위 c 를 함), 시정명령불이행 (상호저축은행 y 가 시정명령 c 를 이행하지 아니함), 정지중영업 (상호저축은행 y 가 영업정지 기간 중 영업 c 를 함), 지배구조별표해당 (x 는 금융회사의 지배구조에 관한 법률 별표 각 호의 어느 하나에 해당), 제18조의2위반 (상호저축은행 y 가 제18조의2제1항제11호 행위 c 를 함), 금융소비자법위반 (x 는 금융소비자 보호에 관한 법률 제51조제1항제4호·제5호에 해당), 금융소비자법대통령령, 법령정관위반 (x 가 법령 또는 정관을 위반), 공익위해우려 (공익을 크게 해칠 우려), 재산경영불건전 (x 의 재산상태 또는 경영이 건전하지 못함)
-    cond := fun w (x, i) => ((«상호저축은행» w i) ∧ ((∃ j c : Entity, («부정인가» w i c)) ∨ («자기자본잠식» w i) ∨ (∃ c : Entity, («무인가행위» w i c)) ∨ (∃ c : Entity, («시정명령불이행» w i c)) ∨ (∃ c : Entity, («정지중영업» w i c)) ∨ («지배구조별표해당» w i) ∨ (∃ c : Entity, («제18조의2위반» w i c)) ∨ («금융소비자법위반» w i) ∨ («금융소비자법대통령령» w i) ∨ ((∃ c : Entity, ((«법령정관위반» w i) ∧ (OT.evaluative "공익을 크게 해칠 우려" "L001539.A24.P2.I10" w i))) ∨ ((«재산경영불건전» w i) ∧ (OT.evaluative "공익을 크게 해칠 우려" "L001539.A24.P2.I10" w i)))))
+    cond := fun w (x, i) => ((«상호저축은행» w i) ∧ ((∃ j c : Entity, («부정인가» w i c)) ∨ («자기자본잠식» w i) ∨ (∃ c : Entity, («무인가행위» w i c)) ∨ (∃ c : Entity, («시정명령불이행» w i c)) ∨ (∃ c : Entity, («정지중영업» w i c)) ∨ («지배구조별표해당» w i) ∨ (∃ c : Entity, («□위반» (.ref "L001539.A18_2") w i c)) ∨ («금융소비자법위반» w i) ∨ («금융소비자법대통령령» w i) ∨ ((∃ c : Entity, ((«법령정관위반» w i) ∧ (OT.evaluative "공익을 크게 해칠 우려" "L001539.A24.P2.I10" w i))) ∨ ((«재산경영불건전» w i) ∧ (OT.evaluative "공익을 크게 해칠 우려" "L001539.A24.P2.I10" w i)))))
     --| 행위: 전부정지 (사건 e 는 상호저축은행 y 의 6개월 이내 영업 전부정지 명령), 인가취소 (x 는 제24조제2항에 따른 인가의 취소 처분)
     act := fun w (x, i) => (∃ e : Entity, (((«전부정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i) ∨ (∃ f : Entity, ((«인가취소» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f i)))) }
 
@@ -4286,7 +4282,7 @@ def A38_6.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 연기받음 (x 가 과징금 y 의 납부기한 연기를 받음), 분할납부하기 (x 가 과징금 y 를 분할하여 납부하려 함)
     cond := fun w (x, a, d) => ((«연기받음» w x a) ∨ («분할납부하기» w x a))
     --| 행위: 신청 (x 는 법원에 대한 신청), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, a, d) => (∃ e c : Entity, ((«신청/3» w e x c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (∃ auto57 : Entity, ((«10일전» w auto57) ∧ («기한» w e auto57))))) }
+    act := fun w (x, a, d) => (∃ e c : Entity, ((«신청/3» w e x c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (∃ auto57 : Entity, ((«□전» (.period { days := 10 }) w auto57) ∧ («기한» w e auto57))))) }
 
 --| 상호저축은행법 · L001539.A38_6.P3 · 규범 N4 (permission)
 --| 각 호 사유 중 하나에 해당하면 취소하고 일시징수할 수 있음
@@ -4369,7 +4365,7 @@ def A38_8.N3 : NormB (Entity × Entity) :=
     --| 주체: 금융위원회 (x 는 금융위원회)
     subject := fun w (x, k) => («금융위원회» w x)
     --| 조건: 주식처분명령 (x 가 y 를 처분하도록 금융위원회가 내린 명령(제10조의6제4항·제8항)), 미이행 (명령 k 가 이행기간 종료 후 90일 이상 이행되지 않음)
-    cond := fun w (x, k) => ((«주식처분명령» w x k) ∧ («이행기간종료후90일경과» w k) ∧ («미이행/1» w k))
+    cond := fun w (x, k) => ((«주식처분명령» w x k) ∧ («이행기간종료후□경과» (.period { days := 90 }) w k) ∧ («미이행/1» w k))
     --| 행위: 징수 (사건 e 에서 중앙회 x 가 회원으로부터 회비를 징수한다)
     act := fun w (x, k) => (∃ f : Entity, ((«이행강제금» w f) ∧ («징수» w x f))) }
 

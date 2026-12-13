@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010179
 open Lawlean Lawlean.Sym
 
-opaque «1개월» : World → Entity → Prop
 opaque «가축방역기관장» : World → Entity → Prop
 opaque «공표/1» : World → Entity → Prop
 opaque «근무지역이탈금지/1» : World → Entity → Prop
@@ -33,6 +32,8 @@ opaque «청문/1» : World → Entity → Prop
 opaque «파견/1» : World → Entity → Prop
 opaque «편입» : World → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
+
+opaque «합산□» : Quantity.Value → World → Entity → Prop
 
 opaque «지방자치단체» : World → Entity → Prop
 
@@ -159,8 +160,6 @@ opaque «의무복무기간중» : World → Entity → Entity → Prop
 opaque «이탈» : World → Entity → Entity → Prop
 
 opaque «명령위반» : World → Entity → Entity → Prop
-
-opaque «합산7일이내» : World → Entity → Prop
 
 opaque «연장근무명령» : World → Entity → Entity → Entity → Prop
 
@@ -559,7 +558,7 @@ def A11.N3 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관이다)
     subject := fun w (x, e) => («농림축산식품부장관» w x)
     --| 조건: 명령위반 (x 가 제10조 명령을 위반함), 합산7일이내 (x 기간이 의무복무기간 중 합산 7일 이내임)
-    cond := fun w (x, e) => ((«명령위반» w e x) ∧ («합산7일이내» w e))
+    cond := fun w (x, e) => ((«명령위반» w e x) ∧ («합산□» (.bound .le (.period { days := 7 })) w e))
     --| 행위: 연장근무명령 (사건 e 에서 x 가 y 에게 기간 c 만큼 연장하여 근무할 것을 명함)
     act := fun w (x, e) => («연장근무명령» w e x e) }
 
@@ -570,7 +569,7 @@ def A11.N4 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관이다)
     subject := fun w (x, e) => («농림축산식품부장관» w x)
     --| 조건: 가축방역외종사 (x 가 가축방역업무 외의 업무에 y 일 종사함), 합산7일이내 (x 기간이 의무복무기간 중 합산 7일 이내임)
-    cond := fun w (x, e) => ((«가축방역외종사» w e x) ∧ («합산7일이내» w e))
+    cond := fun w (x, e) => ((«가축방역외종사» w e x) ∧ («합산□» (.bound .le (.period { days := 7 })) w e))
     --| 행위: 연장근무명령 (사건 e 에서 x 가 y 에게 기간 c 만큼 연장하여 근무할 것을 명함)
     act := fun w (x, e) => («연장근무명령» w e x e) }
 
@@ -657,7 +656,7 @@ def A15.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 공중방역수의사 (x 는 공중방역수의사이다), 근무상황평가 (사건 e 에서 x 가 공중방역수의사 y 의 근무상황과 직무수행실적을 평가함), 매반기종료 (t 는 매반기 종료 시점)
     cond := fun w (x, e, p, t) => ((«공중방역수의사» w p) ∧ («근무상황평가» w x p) ∧ («매반기종료» w t))
     --| 행위: 보고 (사건 e 에서 x 가 y 에게 내용을 보고함), 농림축산식품부장관 (x 는 농림축산식품부장관이다), 기한내 (사건 e 가 시점 t 이후 기간 d(1개월) 이내에 이루어짐)
-    act := fun w (x, e, p, t) => (∃ e b : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e p ∧ («농림축산식품부장관» w b) ∧ (∃ auto8 : Entity, ((«1개월» w auto8) ∧ («기한내» w e t auto8))))) }
+    act := fun w (x, e, p, t) => (∃ e b : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e p ∧ («농림축산식품부장관» w b) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { months := 1 })) ∧ («기한내» w e t auto8))))) }
 
 --| 공중방역수의사에 관한 법률 · L010179.A17 · 규범 N1 (declaration)
 --| 지휘ㆍ감독 권한은 기관장 등에게 부여된 권한 서술이며, 규율 대상은 공중방역수의사 복무임

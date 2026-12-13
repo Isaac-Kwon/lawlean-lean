@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014170
 open Lawlean Lawlean.Sym
 
-opaque «2000만원» : World → Entity → Prop
 opaque «고향사랑기금관리» : World → Entity → Prop
 opaque «고향사랑기부금모금/1» : World → Entity → Prop
 opaque «고향사랑모금/1» : World → Entity → Prop
@@ -138,8 +137,6 @@ def «접수방법절차».delegated : Delegated Unit :=
 opaque «고향사랑모금» : World → Entity → Entity → Prop
 
 opaque «사업경비» : World → Entity → Entity → Prop
-
-opaque «제11조목적» : World → Entity → Entity → Prop
 
 opaque «사업목적달성» : World → Entity → Entity → Prop
 
@@ -452,7 +449,7 @@ def A8.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 연간상한액 (사람 y 의 고향사랑 기부금 연간 상한액은 금액 m)
-    act := fun w y => (∃ auto1 : Entity, ((«2000만원» w auto1) ∧ («연간상한액» w y auto1))) }
+    act := fun w y => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.money 20000000)) ∧ («연간상한액» w y auto1))) }
 
 --| 고향사랑 기부금에 관한 법률 · L014170.A8_2.P1 · 규범 N1 (permission)
 --| 사업경비 충당 목적 및 제11조제2항 목적 달성 사업 요건은 act 의 조건으로 기술해야 하나 기호화 생략 가능

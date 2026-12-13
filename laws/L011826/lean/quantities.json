@@ -1,0 +1,96 @@
+{
+ "counts": {
+  "typed": 5,
+  "typed_denotes": 1,
+  "typed_generic": 3,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "3개월이내",
+   "owner": "A28.N1",
+   "src": "L011826.A28.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제28조제1항",
+   "owner": "A31.N1",
+   "src": "L011826.A31.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011826.A28.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제28조1항본문상대",
+   "owner": "A35.N3",
+   "src": "L011826.A35.P3",
+   "status": "typed",
+   "stem": "□본문상대",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011826.A28.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제28조1항본문자",
+   "owner": "A37.N3",
+   "src": "L011826.A37.P1",
+   "status": "typed",
+   "stem": "□본문자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011826.A28.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제42조벌금형",
+   "owner": "A43.N1",
+   "src": "L011826.A43",
+   "status": "typed",
+   "stem": "□벌금형",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011826.A42"
+    }
+   ]
+  }
+ ]
+}

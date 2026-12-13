@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014610
 open Lawlean Lawlean.Sym
 
-opaque T30ilinae : World → Entity → Prop
 opaque Gongpyo1 : World → Entity → Prop
 opaque Gwangyegigwan : World → Entity → Prop
 opaque Gwangyeoksijang : World → Entity → Prop
@@ -372,7 +371,7 @@ def A4.N11 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (y, e, c) => ((Gwangyejunganghaengjeonggigwanjang w y) ∨ (Sidojisa w y))
     cond := fun w (y, e, c) => (∃ e0 : Entity, ((Hyeopui1 w e0) ∧ Sym.Recipient w e0 y ∧ Sym.Object w e0 c ∧ ¬ (OT.evaluative "특별한 사유" "L014610.A4.P5" w e0)))
-    act := fun w (y, e, c) => (∃ e : Entity, ((Jesi1 w e) ∧ Sym.Actor w e y ∧ Sym.Object w e c ∧ (∃ auto9 : Entity, ((T30ilinae w auto9) ∧ (Gihan w e auto9))))) }
+    act := fun w (y, e, c) => (∃ e : Entity, ((Jesi1 w e) ∧ Sym.Actor w e y ∧ Sym.Object w e c ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.bound .le (.period { days := 30 }))) ∧ (Gihan w e auto9))))) }
 
 def A4.N12 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L014610.A4.P6"

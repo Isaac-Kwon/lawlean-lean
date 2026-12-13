@@ -1,0 +1,165 @@
+{
+ "counts": {
+  "kept_kind": 1,
+  "ref_unresolved": 2,
+  "typed": 7,
+  "typed_denotes": 3,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "신용정보법제4조",
+   "owner": "A3.N2",
+   "ref": {
+    "art": 4,
+    "law_unresolved": true
+   },
+   "src": "L013612.A3.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "대부업법제3조",
+   "owner": "A3.N3",
+   "ref": {
+    "art": 3,
+    "law_unresolved": true
+   },
+   "src": "L013612.A3.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "제1항공시정보",
+   "owner": "A10.N13",
+   "src": "L013612.A10.P2",
+   "status": "kept_kind"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제22조제1항",
+   "owner": "A23.N1",
+   "src": "L013612.A23.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013612.A22.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "연1회점검",
+   "owner": "A30.N2",
+   "src": "L013612.A30.P2",
+   "status": "typed",
+   "stem": "□점검",
+   "values": [
+    {
+     "n": 1,
+     "per": {
+      "t": "period",
+      "years": 1
+     },
+     "t": "freq"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제32조제3항조치",
+   "owner": "A33.N2",
+   "src": "L013612.A33.P2",
+   "status": "typed",
+   "stem": "□조치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013612.A32.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항외권한",
+   "owner": "A48.N2",
+   "src": "L013612.A48.P2",
+   "status": "typed",
+   "stem": "□외권한",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013612.A48.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A51.N1",
+   "src": "L013612.A51.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일이내",
+   "owner": "A51.N2",
+   "src": "L013612.A51.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "30일범위",
+   "owner": "A51.N2",
+   "src": "L013612.A51.P2",
+   "status": "typed",
+   "stem": "□범위",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

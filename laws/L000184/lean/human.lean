@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000184
 open Lawlean Lawlean.Sym
 
-opaque «5년마다» : World → Entity → Prop
 opaque «가정방문» : World → Entity → Prop
 opaque «가족/1» : World → Entity → Prop
 opaque «가족기능유지» : World → Entity → Prop
@@ -117,6 +116,11 @@ opaque «한부모가족복지상담소» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□부모» : Quantity.Value → World → Entity → Prop
+opaque «□아동» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -332,11 +336,7 @@ opaque «다른법령지원» : World → Entity → Entity → Prop
 
 opaque «미혼모부» : World → Entity → Prop
 
-opaque «34세이하부모» : World → Entity → Prop
-
 opaque «직계존속양육» : World → Entity → Entity → Prop
-
-opaque «5세이하아동» : World → Entity → Prop
 
 opaque «직업훈련비» : World → Entity → Prop
 
@@ -778,8 +778,6 @@ opaque «사업폐지» : World → Entity → Prop
 
 opaque «시설기준미달» : World → Entity → Prop
 
-opaque «제22조위반» : World → Entity → Prop
-
 opaque «보고불이행» : World → Entity → Prop
 
 opaque «사업폐지명령» : World → Entity → Entity → Prop
@@ -1145,7 +1143,7 @@ def A5_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 관할구역 (y 는 x 의 관할구역), 지원대상자 (x 는 지원대상자)
     cond := fun w (x, i, e) => ((«관할구역» w i x) ∧ («지원대상자» w i))
     --| 행위: 조사 (사건 e 가 개체 y(지원대상자 가족상황·생활실태)를 조사하는 것), 매년1회이상 (사건 e 가 매년 1회 이상 이루어짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«조사» w e i) ∧ Sym.«행위자» w e x ∧ (OT.evaluative "매년 1회 이상" "L000184.A10.P1" w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«조사» w e i) ∧ Sym.«행위자» w e x ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 한부모가족지원법 · L000184.A5_2.P2 · 규범 N2 (obligation)
 --| 단서는 정보시스템 활용 시 전자적 작성·관리 허용으로 해석
@@ -1217,7 +1215,7 @@ def A5_5.N1 : NormB (Entity × Entity) :=
     --| 주체: 성평등가족부장관 (x 는 성평등가족부장관이다)
     subject := fun w (x, g) => («성평등가족부장관» w x)
     --| 조건: 한부모가족정책 (x 는 한부모가족 정책)
-    cond := fun w (x, g) => ((«한부모가족정책» w g) ∧ (∃ auto2 : Entity, ((«5년마다» w auto2) ∧ («기한» w g auto2))))
+    cond := fun w (x, g) => ((«한부모가족정책» w g) ∧ (∃ auto2 : Entity, ((«□마다» (.period { years := 5 }) w auto2) ∧ («기한» w g auto2))))
     --| 행위: 기본계획수립 (x 가 기본계획 y 를 수립한다)
     act := fun w (x, g) => (∃ e : Entity, ((«기본계획수립» w e g) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e g)) }
 
@@ -1459,7 +1457,7 @@ def A10.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 관할구역 (y 는 x 의 관할구역), 지원대상자 (x 는 지원대상자)
     cond := fun w (x, i, e) => ((«관할구역» w i x) ∧ («지원대상자» w i))
     --| 행위: 조사 (사건 e 가 개체 y(지원대상자 가족상황·생활실태)를 조사하는 것), 매년1회이상 (사건 e 가 매년 1회 이상 이루어짐)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«조사» w e i) ∧ Sym.«행위자» w e x ∧ (OT.evaluative "매년 1회 이상" "L000184.A10.P1" w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«조사» w e i) ∧ Sym.«행위자» w e x ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 한부모가족지원법 · L000184.A10.P2 · 규범 N2 (obligation)
 --| 단서는 정보시스템 활용 시 전자적 작성·관리 허용으로 해석
@@ -1509,7 +1507,7 @@ def A12.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가지자체 (국가 또는 지방자치단체)
     subject := fun w (x, y, c) => («국가지자체» w x)
     --| 조건: 아동양육비 (x 는 아동양육비 급여), 미혼모부 (x 는 미혼모 또는 미혼부), 34세이하부모 (x 는 34세 이하의 모 또는 부), 직계존속양육 (x 는 y 의 직계존속으로서 아동 y 를 양육함)
-    cond := fun w (x, y, c) => ((«아동양육비» w c) ∧ ((«미혼모부» w y) ∨ («34세이하부모» w y)) ∧ («직계존속양육» w y c))
+    cond := fun w (x, y, c) => ((«아동양육비» w c) ∧ ((«미혼모부» w y) ∨ («□부모» (.bound .le (.age 34)) w y)) ∧ («직계존속양육» w y c))
     --| 행위: 실시 (사건 e 는 복지 급여를 실시하는 행위)
     act := fun w (x, y, c) => (∃ e : Entity, ((«실시» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -1521,7 +1519,7 @@ def A12.N4 : NormB (Entity × Entity) :=
     --| 주체: 직계존속 (x 는 y 의 직계존속)
     subject := fun w (x, y) => («직계존속/1» w x)
     --| 조건: 5세이하아동 (x 는 5세 이하의 아동), 직계존속양육 (x 는 y 의 직계존속으로서 아동 y 를 양육함)
-    cond := fun w (x, y) => ((«5세이하아동» w y) ∧ («직계존속양육» w x y))
+    cond := fun w (x, y) => ((«□아동» (.bound .le (.age 5)) w y) ∧ («직계존속양육» w x y))
     --| 행위: -
     act := fun w (x, y) => True }
 
@@ -2231,7 +2229,7 @@ def A24.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c) => («특별자치시장» w x)
     --| 조건: 한부모가족복지시설 (x 는 한부모가족복지시설), 시설기준미달 (x 는 제20조제6항의 시설 기준에 미달하게 된 시설), 제22조위반 (x 는 제22조를 위반한 시설), 보고불이행 (x 는 정당한 이유 없이 제23조제1항의 보고를 하지 않거나 거짓으로 한 시설), 조사검사거부 (사건 e 에서 x 가 조사ㆍ검사를 거부하거나 기피함)
-    cond := fun w (x, c) => ((«한부모가족복지시설» w c) ∧ ((«시설기준미달» w c) ∨ («제22조위반» w c) ∨ («보고불이행» w c) ∨ («조사검사거부/1» w c)))
+    cond := fun w (x, c) => ((«한부모가족복지시설» w c) ∧ ((«시설기준미달» w c) ∨ («□위반» (.ref "L000184.A22") w c) ∨ («보고불이행» w c) ∨ («조사검사거부/1» w c)))
     --| 행위: 사업정지 (x 는 한부모가족복지시설 사업의 정지 처분), 사업폐지 (x 는 한부모가족복지시설 사업의 폐지 처분), 시설폐쇄 (x 는 한부모가족복지시설의 폐쇄 처분)
     act := fun w (x, c) => (∃ e : Entity, ((«사업정지» w e) ∨ («사업폐지» w e) ∨ («시설폐쇄» w e))) }
 
@@ -2380,7 +2378,7 @@ def A28.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 복지급여결정 (x 는 이 법에 따른 복지 급여 등에 대한 결정), 이의 (x 가 결정 y 에 대하여 이의가 있다), 통지받음 (x 가 결정 y 를 통지받았다)
     cond := fun w (x, y, c, e) => ((«복지급여결정» w c) ∧ («이의» w x c) ∧ («통지받음» w x c))
     --| 행위: 심사청구 (x 가 사건 e 로 심사를 청구한다 (arity 2 의 인자는 사건 e 와 청구 대상 결정)), 서면 (e 가 서면으로 이루어진 사건), 90일이내 (사건 e 가 통지받은 날부터 90일 이내)
-    act := fun w (x, y, c, e) => (∃ e : Entity, ((«심사청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («서면» w e) ∧ (Sym.evaluative2 "그 결정을 통지받은 날부터 90일 이내에" "L000184.A28.P1" w c e))) }
+    act := fun w (x, y, c, e) => (∃ e : Entity, ((«심사청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («서면» w e) ∧ (Quantity.span .le ({ days := 90 }) w c e))) }
 
 --| 한부모가족지원법 · L000184.A28.P2 · 규범 N2 (obligation)
 --| 제1항 참조는 N1 의 심사청구 사건 a
@@ -2392,7 +2390,7 @@ def A28.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 심사청구 (x 가 사건 e 로 심사를 청구한다 (arity 2 의 인자는 사건 e 와 청구 대상 결정))
     cond := fun w (x, a, e, y) => ((«심사청구/1» w a) ∧ Sym.«상대방» w a x ∧ Sym.«행위자» w a y)
     --| 행위: 심사결정 (x 가 사건 e 로 청구를 심사·결정한다), 30일이내 (청구 a 를 받은 날부터 사건 e 가 30일 이내), 통보 (x 가 사건 e 로 결과를 청구인 y 에게 통보한다)
-    act := fun w (x, a, e, y) => (∃ e : Entity, ((«심사결정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (Sym.timely "30일 이내에" "L000184.A28.P2" w a e) ∧ (∃ f : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«대상» w f a)))) }
+    act := fun w (x, a, e, y) => (∃ e : Entity, ((«심사결정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (Quantity.span .le ({ days := 30 }) w a e) ∧ (∃ f : Entity, ((«통보/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«대상» w f a)))) }
 
 --| 한부모가족지원법 · L000184.A29.P1 · 규범 N1 (prohibition)
 --| 형 부과 대상 행위 자체; 의무 위반의 형사 처벌
@@ -2487,7 +2485,8 @@ def A29.P3.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 한부모가족지원법 · L000184.A29.P3.I2 · 형벌 (필수, 법원)
 def A29.P3.I2 : SanctionB :=
@@ -2497,7 +2496,8 @@ def A29.P3.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 한부모가족지원법 · L000184.A29.P4 · 형벌 (재량, 법원)
 def A29.P4 : SanctionB :=
@@ -2507,6 +2507,7 @@ def A29.P4 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L000184

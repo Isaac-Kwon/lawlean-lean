@@ -35,6 +35,8 @@ opaque Pyeonggagyeolgwajechul1 : World → Entity → Prop
 opaque Hyeopjo : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
 
+opaque ImgiQ : Quantity.Value → World → Entity → Prop
+
 opaque Jaeoedongpojeongchaekgibonsahang : World → Entity → Prop
 
 opaque Jaeoedongposahoebaljeonhwangyeong : World → Entity → Prop
@@ -145,8 +147,6 @@ opaque Simui : World → Entity → Entity → Prop
 
 opaque Jaeoedongpojeongchaekwiwonhoe : World → Entity → Prop
 
-opaque Jugi5nyeon : World → Entity → Entity → Prop
-
 opaque Gibongyehoeksahang : World → Entity → Entity → Prop
 
 opaque PilyohanSahang : World → Entity → Entity → Prop
@@ -218,8 +218,6 @@ def Gwangyejunganghaengjeonggigwanchagwan.delegated : Delegated Unit :=
 opaque Jaeoedongpojeongchaekhaksikja : World → Entity → Prop
 
 opaque Wichok : World → Entity → Entity → Prop
-
-opaque Imgi2nyeon : World → Entity → Prop
 
 opaque Silmuwiwonhoe : World → Entity → Entity → Prop
 
@@ -407,7 +405,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L014437.A7.P1"
     kind := .obligation
     subject := fun w (x, k, e) => (Jaeoedongpocheongjang w x)
-    cond := fun w (x, k, e) => (∃ b : Entity, ((Junganghaengjeonggigwanjang w b) ∧ (Hyeopui w e b) ∧ (Jugi5nyeon w e k)))
+    cond := fun w (x, k, e) => (∃ b : Entity, ((Junganghaengjeonggigwanjang w b) ∧ (Hyeopui w e b) ∧ (Quantity.span .le ({ years := 5 }) w e k)))
     act := fun w (x, k, e) => (∃ c : Entity, ((Gibongyehoek w c k) ∧ (Surip w k c) ∧ Sym.Actor w k x)) }
 
 def A7.N2 : NormB (Entity × Entity) :=
@@ -563,7 +561,7 @@ def A10.N10 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w y => (Wiwon1 w y)
     cond := fun w y => (∃ auto1 : Entity, ((Wiwonhoe w auto1) ∧ (Wiwon w y auto1)))
-    act := fun w y => (Imgi2nyeon w y) }
+    act := fun w y => (ImgiQ (.period { years := 2 }) w y) }
 
 def A10.N11 : NormB (Entity × Entity) :=
   { src := "L014437.A10.P5"

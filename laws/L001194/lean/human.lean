@@ -165,8 +165,6 @@ opaque «공시사유» : World → Entity → Entity → Prop
 
 opaque «공시게시» : World → Entity → Prop
 
-opaque «준용제6조» : World → Prop
-
 opaque «장소» : World → Entity → Prop
 
 opaque «주소» : World → Entity → Entity → Prop

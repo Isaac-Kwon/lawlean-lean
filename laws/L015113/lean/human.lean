@@ -25,6 +25,8 @@ opaque «총괄조정/1» : World → Entity → Prop
 opaque «협조따름/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 
+opaque «□발행» : Quantity.Value → World → Entity → Prop
+
 opaque «국가» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
@@ -202,8 +204,6 @@ opaque «독점적» : World → Entity → Prop
 opaque «한국은행» : World → Entity → Prop
 
 opaque «비용충당목적» : World → Entity → Entity → Prop
-
-opaque «제1항발행» : World → Entity → Prop
 
 opaque «지원단구성가능» : World → Entity → Entity → Prop
 
@@ -481,7 +481,7 @@ def A15.N2 : NormB (Entity × Entity) :=
     --| 주체: 조직위원회 (국제문화행사별로 인가를 받아 설립된 조직위원회)
     subject := fun w (x, m) => («조직위원회» w x)
     --| 조건: 기념주화 (x 는 기념주화이다), 제1항발행 (x 는 제15조 제1항에 따라 발행된 기념주화이다)
-    cond := fun w (x, m) => ((«기념주화» w m) ∧ («제1항발행» w m))
+    cond := fun w (x, m) => ((«기념주화» w m) ∧ («□발행» (.ref "L015113.A15.P1") w m))
     --| 행위: 인수 (e 는 기념주화를 인수하는 사건이다), 독점적 (e 는 독점적으로 이루어진 사건이다)
     act := fun w (x, m) => (∃ e : Entity, ((«인수» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ («독점적» w e))) }
 

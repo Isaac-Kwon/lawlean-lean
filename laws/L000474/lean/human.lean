@@ -67,7 +67,6 @@ opaque «재고량보고/1» : World → Entity → Prop
 opaque «재배면적조정지원/3» : World → Entity → Entity → Entity → Prop
 opaque «재배면적조정하게함/3» : World → Entity → Entity → Entity → Prop
 opaque «재정지원/1» : World → Entity → Prop
-opaque «제7조제1항에따른매입» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출요구/1» : World → Entity → Prop
 opaque «제한/1» : World → Entity → Prop
@@ -99,6 +98,8 @@ opaque «형식상요건» : World → Entity → Prop
 opaque «혼합/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
+
+opaque «□에따른매입» : Quantity.Value → World → Entity → Prop
 
 opaque «식량확보» : World → Entity → Prop
 
@@ -644,8 +645,6 @@ opaque «명령위반» : World → Entity → Entity → Prop
 opaque «부정신고» : World → Entity → Entity → Prop
 
 opaque «부정변경신고» : World → Entity → Entity → Prop
-
-opaque «제20조명령위반» : World → Entity → Entity → Prop
 
 opaque «생산연도미표시» : World → Entity → Entity → Prop
 
@@ -1619,7 +1618,7 @@ def A8.N1 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, k) => («농림축산식품부장관» w x)
     --| 조건: 매입 (x 가 y 를 매입하는 사건 e 의 주체와 대상)
-    cond := fun w (x, k) => (∃ e : Entity, ((«매입/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («제7조제1항에따른매입» w e)))
+    cond := fun w (x, k) => (∃ e : Entity, ((«매입/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («□에따른매입» (.ref "L000474.A7.P1") w e)))
     --| 행위: 매입가격결정 (c 는 사건 k 로 정해진 매입가격과 매입량 내용), 양곡위원회심의 (x 는 양곡위원회의 심의를 거친 사건), 국무회의심의 (x 는 국무회의의 심의를 거친 사건), 대통령승인 (x 는 대통령의 승인을 받은 사건)
     act := fun w (x, k) => (∃ c : Entity, ((«매입가격결정» w k c) ∧ («양곡위원회심의» w k) ∧ («국무회의심의» w k) ∧ («대통령승인» w k))) }
 
@@ -1631,7 +1630,7 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, i) => («농림축산식품부장관» w x)
     --| 조건: 매입 (x 가 y 를 매입하는 사건 e 의 주체와 대상)
-    cond := fun w (x, i) => (∃ e : Entity, ((«매입/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («제7조제1항에따른매입» w e) ∧ («소유자로부터» w e)))
+    cond := fun w (x, i) => (∃ e : Entity, ((«매입/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («□에따른매입» (.ref "L000474.A7.P1") w e) ∧ («소유자로부터» w e)))
     --| 행위: -
     act := fun w (x, i) => (∃ c : Entity, ((«금액» w i c) ∧ («매입가격산정» w i))) }
 
@@ -2596,7 +2595,8 @@ def A36.P1.I1 : SanctionB :=
     --| 부과 요건: 자료제출요청불응 (x 가 특별한 사유 없이 자료 i 의 제출 요청에 따르지 아니하거나 거짓으로 제출함)
     trigger := fun w x => (∃ i : Entity, («자료제출요청불응» w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 양곡관리법 · L000474.A36.P1.I2 · 과태료 (필수, 농림축산식품부장관 또는 특별자치시장·특별자치도지사·시장·군수·구청장)
 def A36.P1.I2 : SanctionB :=
@@ -2606,7 +2606,8 @@ def A36.P1.I2 : SanctionB :=
     --| 부과 요건: 자료제출요청불응 (x 가 특별한 사유 없이 자료 i 의 제출 요청에 따르지 아니하거나 거짓으로 제출함)
     trigger := fun w x => (∃ i : Entity, («자료제출요청불응» w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 양곡관리법 · L000474.A36.P1.I3 · 과태료 (필수, 농림축산식품부장관 또는 특별자치시장·특별자치도지사·시장·군수·구청장)
 def A36.P1.I3 : SanctionB :=
@@ -2616,7 +2617,8 @@ def A36.P1.I3 : SanctionB :=
     --| 부과 요건: 자료제출요청불응 (x 가 특별한 사유 없이 자료 i 의 제출 요청에 따르지 아니하거나 거짓으로 제출함)
     trigger := fun w x => (∃ i : Entity, («자료제출요청불응» w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 양곡관리법 · L000474.A36.P1.I4 · 과태료 (필수, 농림축산식품부장관 또는 특별자치시장·특별자치도지사·시장·군수·구청장)
 def A36.P1.I4 : SanctionB :=
@@ -2626,7 +2628,8 @@ def A36.P1.I4 : SanctionB :=
     --| 부과 요건: 변경신고미이행영업 (x 가 변경신고 i 를 하지 아니하고 양곡가공업을 함)
     trigger := fun w x => (∃ i : Entity, («변경신고미이행영업» w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 양곡관리법 · L000474.A36.P1.I5 · 과태료 (필수, 농림축산식품부장관 또는 특별자치시장·특별자치도지사·시장·군수·구청장)
 def A36.P1.I5 : SanctionB :=
@@ -2636,7 +2639,8 @@ def A36.P1.I5 : SanctionB :=
     --| 부과 요건: 부정변경신고영업 (x 가 거짓·부정한 방법으로 변경신고 i 를 하고 양곡가공업을 함)
     trigger := fun w x => (∃ i : Entity, («부정변경신고영업» w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 양곡관리법 · L000474.A36.P1.I6 · 과태료 (필수, 농림축산식품부장관 또는 특별자치시장·특별자치도지사·시장·군수·구청장)
 def A36.P1.I6 : SanctionB :=
@@ -2646,7 +2650,8 @@ def A36.P1.I6 : SanctionB :=
     --| 부과 요건: 무신고휴폐업 (x 가 휴업·폐업 신고 i 를 하지 아니하고 휴업 또는 폐업을 함)
     trigger := fun w x => (∃ i : Entity, («무신고휴폐업» w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 양곡관리법 · L000474.A36.P1.I7 · 과태료 (필수, 농림축산식품부장관 또는 특별자치시장·특별자치도지사·시장·군수·구청장)
 def A36.P1.I7 : SanctionB :=
@@ -2656,7 +2661,8 @@ def A36.P1.I7 : SanctionB :=
     --| 부과 요건: 승계신고미이행영업 (x 가 승계 신고 i 를 하지 아니하고 양곡가공업을 함)
     trigger := fun w x => (∃ i : Entity, («승계신고미이행영업» w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 양곡관리법 · L000474.A36.P1.I8 · 과태료 (필수, 농림축산식품부장관 또는 특별자치시장·특별자치도지사·시장·군수·구청장)
 def A36.P1.I8 : SanctionB :=
@@ -2666,7 +2672,8 @@ def A36.P1.I8 : SanctionB :=
     --| 부과 요건: 명령불이행 (x 가 제20조에 따른 명령 i 를 위반함)
     trigger := fun w x => (∃ i : Entity, («명령불이행» w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 양곡관리법 · L000474.A36.P1.I9 · 과태료 (필수, 농림축산식품부장관 또는 특별자치시장·특별자치도지사·시장·군수·구청장)
 def A36.P1.I9 : SanctionB :=
@@ -2676,6 +2683,7 @@ def A36.P1.I9 : SanctionB :=
     --| 부과 요건: 표시방법위반 (x 가 양곡 i 의 표시를 하지 아니하거나 표시방법을 위반함)
     trigger := fun w x => (∃ i : Entity, («표시방법위반» w x i))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 end Lawlean.Sym.L000474

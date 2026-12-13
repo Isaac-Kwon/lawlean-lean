@@ -1,0 +1,157 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "typed": 7,
+  "typed_denotes": 2,
+  "typed_generic": 5
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 1000000
+      }
+     }
+    ]
+   ],
+   "id": "A35.P1",
+   "model_won": [
+    1000000
+   ],
+   "rule_won": [
+    1000000
+   ],
+   "src": "L010383.A35",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년주기",
+   "owner": "A5.N1",
+   "src": "L010383.A5.P1",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년이내",
+   "owner": "A17.N1",
+   "src": "L010383.A17.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년이내",
+   "owner": "A19_2.N4",
+   "src": "L010383.A19_2.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제11조측정망업무",
+   "owner": "A31.N2",
+   "src": "L010383.A31.P2",
+   "status": "typed",
+   "stem": "□측정망업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010383.A11"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제18조배출원조사업무",
+   "owner": "A31.N2",
+   "src": "L010383.A31.P2",
+   "status": "typed",
+   "stem": "□배출원조사업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010383.A18"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제27조시설업무",
+   "owner": "A31.N2",
+   "src": "L010383.A31.P2",
+   "status": "typed",
+   "stem": "□시설업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010383.A27"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제29조출입검사업무",
+   "owner": "A31.N2",
+   "src": "L010383.A31.P2",
+   "status": "typed",
+   "stem": "□출입검사업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010383.A29"
+    }
+   ]
+  }
+ ]
+}

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013219
 open Lawlean Lawlean.Sym
 
-opaque «3년마다/1» : World → Entity → Prop
 opaque «공익광고편성» : World → Entity → Entity → Prop
 opaque «공표/1» : World → Entity → Prop
 opaque «관계법률» : World → Entity → Prop
@@ -44,6 +43,8 @@ opaque «피해자/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «홍보영상» : World → Entity → Prop
 opaque «확정» : World → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -849,7 +850,7 @@ def A12.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 성평등가족부장관 (x 는 성평등가족부장관)
     subject := fun w (x, i, e) => («성평등가족부장관» w x)
     --| 조건: 여성폭력실태조사 (x 는 여성폭력에 관한 실태조사), 3년마다 (3년마다)
-    cond := fun w (x, i, e) => ((«여성폭력실태조사» w i) ∧ («3년마다/1» w e))
+    cond := fun w (x, i, e) => ((«여성폭력실태조사» w i) ∧ («□마다» (.period { years := 3 }) w e))
     --| 행위: 실시 (사건 e 에서 행위자가 대상 y 를 실시함)
     act := fun w (x, i, e) => (∃ e : Entity, ((«실시» w e i) ∧ Sym.«행위자» w e x)) }
 

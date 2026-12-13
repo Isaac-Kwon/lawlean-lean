@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013113
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «경비보조/1» : World → Entity → Prop
 opaque «관련시책반영/1» : World → Entity → Prop
 opaque «노력» : World → Entity → Prop
@@ -292,7 +291,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, i) => True
     --| 행위: 수립 (사건 e 에서 행위자가 대상을 세움), 기본계획 (x 는 바둑진흥기본계획), 주기 (사건 e 가 5년마다 반복됨)
-    act := fun w (x, e, i) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기본계획» w i) ∧ (∃ auto6 : Entity, ((«5년» w auto6) ∧ («주기» w e auto6))))) }
+    act := fun w (x, e, i) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기본계획» w i) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 5 })) ∧ («주기» w e auto6))))) }
 
 --| 바둑 진흥법 · L013113.A5.P2.I1 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity × Entity) :=
@@ -303,7 +302,7 @@ def A5.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기본계획 (x 는 바둑진흥기본계획)
     cond := fun w (x, e, i) => («기본계획» w i)
     --| 행위: 시행 (사건 e 에서 행위자가 대상을 실행), 주기 (사건 e 가 5년마다 반복됨)
-    act := fun w (x, e, i) => (∃ e : Entity, ((«시행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto7 : Entity, ((«5년» w auto7) ∧ («주기» w e auto7))))) }
+    act := fun w (x, e, i) => (∃ e : Entity, ((«시행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 5 })) ∧ («주기» w e auto7))))) }
 
 --| 바둑 진흥법 · L013113.A5.P2.I2 · 규범 N3 (obligation)
 --| N3~N13 은 각 호 항목 사항; 개별 호의 내용은 포함사항 술어로 구분

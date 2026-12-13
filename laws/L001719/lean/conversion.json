@@ -1,30 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T1gaewolisang3gaewoliha",
-   "term": "<<1개월이상3개월이하>>"
-  },
-  {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
-  },
-  {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
-  },
-  {
-   "ident": "T3gaewol",
-   "term": "<<3개월>>"
-  },
-  {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T3bunui1",
-   "term": "<<3분의1>>"
-  },
-  {
    "ident": "T5geupgongmuwonseungjinhanjeong",
    "term": "<<5급공무원승진한정>>"
   },
@@ -33,20 +9,20 @@
    "term": "<<5급이상공무원>>"
   },
   {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
-  },
-  {
-   "ident": "T6gaewolisang",
-   "term": "<<6개월이상>>"
-  },
-  {
    "ident": "T6geupihagochung",
    "term": "<<6급이하고충>>"
   },
   {
-   "ident": "T6wol30il",
-   "term": "<<6월30일>>"
+   "ident": "QQ",
+   "term": "<<□□>>"
+  },
+  {
+   "ident": "QDeungbulgu",
+   "term": "<<□등불구>>"
+  },
+  {
+   "ident": "QHaengjeongsosongjegi",
+   "term": "<<□행정소송제기>>"
   },
   {
    "ident": "Gasangeumaek",
@@ -405,8 +381,8 @@
    "term": "<<공소시효>>"
   },
   {
-   "ident": "Gongsosihyo10nyeon",
-   "term": "<<공소시효10년>>"
+   "ident": "GongsosihyoQ",
+   "term": "<<공소시효□>>"
   },
   {
    "ident": "Gongsojegi",
@@ -753,12 +729,8 @@
    "term": "<<근무우수임용가능>>"
   },
   {
-   "ident": "Geunsok20nyeonmiman",
-   "term": "<<근속20년미만>>"
-  },
-  {
-   "ident": "Geunsok20nyeonisang",
-   "term": "<<근속20년이상>>"
+   "ident": "GeunsokQ",
+   "term": "<<근속□>>"
   },
   {
    "ident": "Geumgo",
@@ -2917,10 +2889,6 @@
    "term": "<<자격정지>>"
   },
   {
-   "ident": "Jagyeokjeongji3nyeoniha",
-   "term": "<<자격정지3년이하>>"
-  },
-  {
    "ident": "Jagyeokchwideuk",
    "term": "<<자격취득>>"
   },
@@ -3305,28 +3273,8 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je13joje2hangjunyong",
-   "term": "<<제13조제2항준용>>"
-  },
-  {
-   "ident": "Je1hanghaengjeongsosongjegi",
-   "term": "<<제1항행정소송제기>>"
-  },
-  {
    "ident": "Je2hangje6ho8ho12hochaeyong",
    "term": "<<제2항제6호8호12호채용>>"
-  },
-  {
-   "ident": "Je2hanghaedang",
-   "term": "<<제2항해당>>"
-  },
-  {
-   "ident": "Je40jodeungbulgu",
-   "term": "<<제40조등불구>>"
-  },
-  {
-   "ident": "Je76joui2junyong",
-   "term": "<<제76조의2준용>>"
   },
   {
    "ident": "Jegong",
@@ -3849,8 +3797,8 @@
    "term": "<<직위해제기간>>"
   },
   {
-   "ident": "Jikwihaejegigan6gaewolgyeonggwa",
-   "term": "<<직위해제기간6개월경과>>"
+   "ident": "JikwihaejegiganQGyeonggwa",
+   "term": "<<직위해제기간□경과>>"
   },
   {
    "ident": "Jikjang",
@@ -4035,10 +3983,6 @@
   {
    "ident": "Jingyeok",
    "term": "<<징역>>"
-  },
-  {
-   "ident": "Jingyeok3nyeoniha",
-   "term": "<<징역3년이하>>"
   },
   {
    "ident": "Chabyeol",
@@ -4417,8 +4361,8 @@
    "term": "<<파견임직원보수지급대상>>"
   },
   {
-   "ident": "Pagyeonjanyeogigan2gaewoliha",
-   "term": "<<파견잔여기간2개월이하>>"
+   "ident": "PagyeonjanyeogiganQ",
+   "term": "<<파견잔여기간□>>"
   },
   {
    "ident": "Pagyeonhangigwan",
@@ -4761,8 +4705,8 @@
    "term": "<<휴직기간/2>>"
   },
   {
-   "ident": "Hyujikgigan6gaewolisang",
-   "term": "<<휴직기간6개월이상>>"
+   "ident": "HyujikgiganQ",
+   "term": "<<휴직기간□>>"
   },
   {
    "ident": "Hyujikgiganyeonjangmyeongryeong",

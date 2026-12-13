@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001604
 open Lawlean Lawlean.Sym
 
-opaque «1개월» : World → Entity → Prop
 opaque «간별» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «결격발생» : World → Entity → Prop
@@ -67,8 +66,6 @@ opaque «입증서류제출/4» : World → Entity → Entity → Entity → Ent
 opaque «자료제출/1» : World → Entity → Prop
 opaque «자료제출요청/1» : World → Entity → Prop
 opaque «재단설치/1» : World → Entity → Prop
-opaque «제1항등록려함» : World → Entity → Prop
-opaque «제9조등록» : World → Entity → Prop
 opaque «제정/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «주사무소관할» : World → Entity → Entity → Prop
@@ -90,6 +87,12 @@ opaque «폐업신고사항/1» : World → Entity → Prop
 opaque «해당사업자» : World → Entity → Prop
 opaque «협의» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
+
+opaque «□등록» : Quantity.Value → World → Entity → Prop
+opaque «□등록려함» : Quantity.Value → World → Entity → Prop
+opaque «□재판» : Quantity.Value → World → Entity → Entity → Prop
+opaque «말소후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «시정기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «발행자유보장» : World → Entity → Prop
 
@@ -376,8 +379,6 @@ opaque «초과분» : World → Entity → Prop
 opaque «초과분의결권» : World → Entity → Entity → Prop
 
 opaque «시정명령» : World → Entity → Entity → Prop
-
-opaque «시정기간6개월이내» : World → Entity → Prop
 
 opaque «소유제한사실확인» : World → Entity → Entity → Prop
 
@@ -934,7 +935,7 @@ def A9.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L001604.A9.P3"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, e, c) => ((«제1항등록려함» w x) ∧ («신문등록» w x))
+    subject := fun w (x, e, c) => ((«□등록려함» (.ref "L001604.A9.P1") w x) ∧ («신문등록» w x))
     --| 조건: 등록사항 (x 는 등록사항)
     cond := fun w (x, e, c) => ((«등록사항» w c) ∧ («간별» w c))
     --| 행위: 등록사항명시 (e 는 신문 등록자 x 가 등록사항 중 간별을 명시하는 사건)
@@ -1112,9 +1113,9 @@ def A13.N2 : NormB (Entity × Entity) :=
     --| 주체: 결격 (사람 x 가 사유 c 로 신문 발행인·편집인·기사배열책임자가 될 수 없는 결격 상태이다), 발행인 (x 는 신문 또는 인터넷신문을 발행하는 대표자), 편집인 (x 는 신문의 편집 또는 인터넷신문의 공표에 관하여 책임을 지는 사람), 기사배열책임자 (x 는 인터넷뉴스서비스의 기사배열책임자)
     subject := fun w (x, c) => (((«결격» w x c) ∧ («발행인» w x)) ∨ («편집인» w x) ∨ («기사배열책임자» w x))
     --| 조건: -
-    cond := fun w (x, c) => ((«제9조등록» w x) ∧ («결격발생» w x))
+    cond := fun w (x, c) => ((«□등록» (.ref "L001604.A9") w x) ∧ («결격발생» w x))
     --| 행위: 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, c) => (∃ e : Entity, ((«변경등록» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x ∧ (∃ auto3 : Entity, ((«1개월» w auto3) ∧ («기한» w e auto3))))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«변경등록» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { months := 1 })) ∧ («기한» w e auto3))))) }
 
 --| 신문 등의 진흥에 관한 법률 · L001604.A13.P3 · 규범 N3 (prohibition)
 def A13.N3 : NormB (Entity × Entity) :=
@@ -1272,7 +1273,7 @@ def A19.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 위반 (x 가 제18조를 위반하여 주식 또는 지분을 취득·소유함 (i 는 위반 사실)), 주식지분취득소유 (x 가 주식 또는 지분 i 를 취득 또는 소유함)
     cond := fun w (x, y, i, e, c) => ((«위반» w y i) ∧ («주식지분취득소유» w y i))
     --| 행위: 시정명령 (e 는 시·도지사 x 가 y 에게 기간 내 시정을 명하는 사건), 시정기간6개월이내 (c 는 6개월 이내의 시정 기간)
-    act := fun w (x, y, i, e, c) => ((«시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e i ∧ («시정기간6개월이내» w c)) }
+    act := fun w (x, y, i, e, c) => ((«시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e i ∧ («시정기간□» (.bound .le (.period { months := 6 })) w c)) }
 
 --| 신문 등의 진흥에 관한 법률 · L001604.A19.P3 · 규범 N4 (obligation)
 def A19.N4 : NormB (Entity × Entity) :=
@@ -1331,7 +1332,7 @@ def A22.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 등록자 (x 는 제9조제1항에 따라 신문등을 등록한 자 y 의 관계), 신문등, 위반사유 (사건 k 가 신문등 y 에 대한 각 호의 어느 하나에 해당하는 사유), 변경등록누락 (x 가 등록된 사항을 변경등록하지 않고 임의로 변경한 상태), 결격사유해당 (x 가 제13조 결격사유에 해당한다)
     cond := fun w (x, i, k, y) => ((«등록자» w x y) ∧ («신문등» w i) ∧ («위반사유» w k i) ∧ ((«변경등록누락» w k i) ∨ («결격사유해당» w k i)))
     --| 행위: 발행정지 (e 는 사건 행위자 x 가 신문등 y 의 발행을 정지하는 처분), 3개월이내 (3개월 이내)
-    act := fun w (x, i, k, y) => (∃ e : Entity, ((«발행정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "3개월 이내" "L001604.A22.P1" w e k))) }
+    act := fun w (x, i, k, y) => (∃ e : Entity, ((«발행정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ months := 3 }) w e k))) }
 
 --| 신문 등의 진흥에 관한 법률 · L001604.A22.P2 · 규범 N2 (permission)
 def A22.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1342,7 +1343,7 @@ def A22.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 등록자 (x 는 제9조제1항에 따라 신문등을 등록한 자 y 의 관계), 신문등, 거짓등록 (x 가 거짓이나 부정한 방법으로 등록한 사실이 있다), 내용반복위반 (신문등 y 의 내용이 등록된 발행목적·내용을 현저하게 반복 위반한다), 음란공중도덕침해 (x 가 음란한 신문등 y 를 발행해 공중도덕·사회윤리를 현저하게 침해한다)
     cond := fun w (x, i, k, y) => ((«등록자» w x y) ∧ («신문등» w i) ∧ ((«거짓등록» w y i) ∨ («내용반복위반» w i k) ∨ («음란공중도덕침해» w i k)))
     --| 행위: 발행정지 (e 는 사건 행위자 x 가 신문등 y 의 발행을 정지하는 처분), 6개월이내 (6개월 이내), 심판청구 (e 는 행위자 x 가 법원에 등록취소 심판을 청구하는 사건)
-    act := fun w (x, i, k, y) => ((∃ e : Entity, ((«발행정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "6개월 이내" "L001604.A22.P2" w e k))) ∨ (∃ e : Entity, ((«심판청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))) }
+    act := fun w (x, i, k, y) => ((∃ e : Entity, ((«발행정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ months := 6 }) w e k))) ∨ (∃ e : Entity, ((«심판청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))) }
 
 --| 신문 등의 진흥에 관한 법률 · L001604.A22.P3 · 규범 N3 (constitutive)
 def A22.N3 : NormB (Entity × Entity × Entity) :=
@@ -1364,7 +1365,7 @@ def A22.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 심판사건 (x 는 등록취소심판사건), 심판접수 (법원 x 가 심판청구 y 를 접수한다)
     cond := fun w (x, c, k) => ((«심판사건» w c) ∧ («심판접수» w x c))
     --| 행위: 재판 (x 는 재판 (판결·결정·명령)), 3개월이내재판 (청구를 접수한 날부터 3개월 이내)
-    act := fun w (x, c, k) => (∃ a : Entity, ((«재판» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a c ∧ (Sym.timely "청구를 접수한 날부터 3개월 이내" "L001604.A22.P3" w a c))) }
+    act := fun w (x, c, k) => (∃ a : Entity, ((«재판» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a c ∧ («□재판» (.bound .le (.period { months := 3 })) w a c))) }
 
 --| 신문 등의 진흥에 관한 법률 · L001604.A22.P4 · 규범 N6 (declaration)
 --| 준용 대상 법령 L001699
@@ -1422,7 +1423,7 @@ def A26.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 발행인 (x 는 신문 또는 인터넷신문을 발행하는 대표자), 특수관계자신문등 (x 는 신문등 y 의 발행인과 대통령령으로 정하는 특수한 관계에 있는 자)
     subject := fun w (x, n, a) => ((«발행인/2» w x n) ∨ («특수관계자신문등» w x n))
     --| 조건: 신문등, 말소 (x 는 등록이 직권말소되거나 등록취소된 신문등), 말소후2년 (사건 a 로부터 2년 이내의 시점 e)
-    cond := fun w (x, n, a) => (∃ e : Entity, ((«신문등» w n) ∧ («말소» w n) ∧ (Sym.evaluative2 "말소 또는 취소된 날부터 2년 이내" "L001604.A26" w a e)))
+    cond := fun w (x, n, a) => (∃ e : Entity, ((«신문등» w n) ∧ («말소» w n) ∧ («말소후□» (.period { years := 2 }) w a e)))
     --| 행위: 발행 (x 가 주식 y 를 발행한다), 등록 (x 가 y 의 등록을 한 상태(제9조에 따른 등록)), 명칭 (x 는 신문등 y 의 명칭)
     act := fun w (x, n, a) => ¬ (∃ e : Entity, (((«발행/1» w e) ∨ («등록/1» w e)) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e n ∧ («명칭» w n n))) }
 

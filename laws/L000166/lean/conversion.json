@@ -5,12 +5,20 @@
    "term": "<<4대강수계법적용>>"
   },
   {
-   "ident": "T5il",
-   "term": "<<5일>>"
-  },
-  {
    "ident": "DelegatedJeolchabangbeop",
    "term": "<<delegated_절차방법>>"
+  },
+  {
+   "ident": "QButeoQHaedang",
+   "term": "<<□부터□해당>>"
+  },
+  {
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QJunyong",
+   "term": "<<□준용>>"
   },
   {
    "ident": "Gadongsangtaejeomgeom",
@@ -561,8 +569,8 @@
    "term": "<<과징금처분>>"
   },
   {
-   "ident": "Gwajinggeumcheobunhu2nyeonnaejaewiban",
-   "term": "<<과징금처분후2년내재위반>>"
+   "ident": "GwajinggeumcheobunhuQJaewiban",
+   "term": "<<과징금처분후□재위반>>"
   },
   {
    "ident": "Gwajinggeumcheobunhujaewiban",
@@ -1045,8 +1053,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan6gaewolinae",
-   "term": "<<기간6개월이내>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigangyeonggwa",
@@ -3605,6 +3613,10 @@
    "term": "<<신고인>>"
   },
   {
+   "ident": "SingoilQ",
+   "term": "<<신고일□>>"
+  },
+  {
    "ident": "Singoja",
    "term": "<<신고자>>"
   },
@@ -4125,10 +4137,6 @@
    "term": "<<유역환경청장>>"
   },
   {
-   "ident": "Yuye2gaewol",
-   "term": "<<유예2개월>>"
-  },
-  {
    "ident": "Yuip",
    "term": "<<유입>>"
   },
@@ -4573,28 +4581,8 @@
    "term": "<<정하다>>"
   },
   {
-   "ident": "Je1hangjogeon",
-   "term": "<<제1항조건>>"
-  },
-  {
-   "ident": "Je1hobuteoje3hohaedang",
-   "term": "<<제1호부터제3호해당>>"
-  },
-  {
-   "ident": "Je2hosayu",
-   "term": "<<제2호사유>>"
-  },
-  {
-   "ident": "Je36jojunyong",
-   "term": "<<제36조준용>>"
-  },
-  {
-   "ident": "Je44jojunyong",
-   "term": "<<제44조준용>>"
-  },
-  {
-   "ident": "JeN1jogeon",
-   "term": "<<제N1조건>>"
+   "ident": "JeNQGeon",
+   "term": "<<제N□건>>"
   },
   {
    "ident": "Jegong",

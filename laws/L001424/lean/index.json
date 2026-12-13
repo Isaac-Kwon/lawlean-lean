@@ -16,5 +16,29 @@
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "경사로운날": {
+   "decl": "14 14",
+   "uses": [
+    "A1.N1 cond 22 26"
+   ]
+  },
+  "국가": {
+   "decl": "10 10",
+   "uses": [
+    "A1.N1 cond 22 26"
+   ]
+  },
+  "국경일": {
+   "decl": "12 12",
+   "uses": [
+    "A1.N1 act 23 28"
+   ]
+  },
+  "기념": {
+   "decl": "16 16",
+   "uses": []
+  }
+ }
 }

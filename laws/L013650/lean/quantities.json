@@ -1,0 +1,384 @@
+{
+ "counts": {
+  "index": 7,
+  "ordinal": 2,
+  "typed": 18,
+  "typed_age": 2,
+  "typed_denotes": 6,
+  "typed_generic": 9,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A5.N4",
+   "src": "L013650.A5.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "undeclared",
+   "name": "65세",
+   "owner": "A5.N5",
+   "src": "L013650.A5.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "age",
+     "years": 65
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "60일",
+   "owner": "A5.N6",
+   "src": "L013650.A5.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 60,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수10",
+   "owner": "A7.N1",
+   "src": "L013650.A7.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A7.N3",
+   "src": "L013650.A7.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수63",
+   "owner": "A7.N4",
+   "src": "L013650.A7.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "경력5년이상",
+   "owner": "A8.N1",
+   "src": "L013650.A8.P1",
+   "status": "typed",
+   "stem": "경력□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수25",
+   "owner": "A8.N4",
+   "src": "L013650.A8.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A8.N5",
+   "src": "L013650.A8.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "undeclared",
+   "name": "63세",
+   "owner": "A8.N7",
+   "src": "L013650.A8.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "age",
+     "years": 63
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "7명",
+   "owner": "A9.N2",
+   "src": "L013650.A9.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "n": 7,
+     "t": "count",
+     "unit": "명"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A9.N4",
+   "src": "L013650.A9.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수40",
+   "owner": "A10.N3",
+   "src": "L013650.A10.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기6년",
+   "owner": "A10.N4",
+   "src": "L013650.A10.P3",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 6
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "정년60세",
+   "owner": "A10.N6",
+   "src": "L013650.A10.P3",
+   "status": "typed",
+   "stem": "정년□",
+   "values": [
+    {
+     "t": "age",
+     "years": 60
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "국가공무원법33조결격",
+   "owner": "A13.N1",
+   "src": "L013650.A13.P1",
+   "status": "typed",
+   "stem": "□결격",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001719.A33"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "파면후5년경과",
+   "owner": "A13.N1",
+   "src": "L013650.A13.P1",
+   "status": "typed",
+   "stem": "파면후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "퇴직후2년경과",
+   "owner": "A13.N1",
+   "src": "L013650.A13.P1",
+   "status": "typed",
+   "stem": "퇴직후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "퇴직후3년경과",
+   "owner": "A13.N2",
+   "src": "L013650.A13.P2",
+   "status": "typed",
+   "stem": "퇴직후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "퇴직후1년경과",
+   "owner": "A13.N3",
+   "src": "L013650.A13.P2",
+   "status": "typed",
+   "stem": "퇴직후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제1심관할법원",
+   "owner": "A28.N2",
+   "src": "L013650.A28.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1심재판",
+   "owner": "A31.N1",
+   "src": "L013650.A31",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수7",
+   "owner": "A33.N2",
+   "src": "L013650.A33.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수3",
+   "owner": "A33.N3",
+   "src": "L013650.A33.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A34.N4",
+   "src": "L013650.A34.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제32조행위",
+   "owner": "A36.N2",
+   "src": "L013650.A36.P2",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013650.A32"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3개월이내",
+   "owner": "A38.N2",
+   "src": "L013650.A38.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

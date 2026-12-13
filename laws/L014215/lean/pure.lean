@@ -32,6 +32,8 @@ opaque Pyochang1 : World → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
 opaque Hyeophoeseolripmokjeok : World → Entity → Prop
 
+opaque QHaedang : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Jaenananjeonsaneopjinheungmokjeok : World → Entity → Prop
@@ -275,8 +277,6 @@ opaque Gijunbulilchi : World → Entity → Prop
 opaque Saengsangonran : World → Entity → Prop
 
 opaque Gwonrichimhae : World → Entity → Entity → Prop
-
-opaque Je1hohaedang : World → Entity → Prop
 
 opaque Chwisojeolcha : World → Entity → Prop
 def Chwisojeolcha.delegated : Delegated Unit :=
@@ -681,7 +681,7 @@ def A18.N1 : NormB (Entity × Entity × Entity) :=
     subject := fun w (x, k, c) => (Haengjeonganjeonbujanggwan w x)
     cond := fun w (x, k, c) => ((Injeung w k) ∧ (Injeungeulbateunja w k) ∧ (Injeungchwisosayu w c k))
     act := fun w (x, k, c) => (∃ e : Entity, ((Chwiso w e) ∧ Sym.Actor w e x ∧ Sym.Object w e k))
-    exempt := fun w (x, k, c) => ¬ ((Je1hohaedang w k) ∨ (Bangbeopbujeong w k c)) }
+    exempt := fun w (x, k, c) => ¬ ((QHaedang (.ref "L014215.A18.P1.I1") w k) ∨ (Bangbeopbujeong w k c)) }
 
 def A20.N1 : NormB (Entity × Entity) :=
   { src := "L014215.A20.P1"

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000074
 open Lawlean Lawlean.Sym
 
-opaque «3분의2이상/1» : World → Entity → Prop
 opaque «가입거부/1» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개의/1» : World → Entity → Prop
@@ -46,7 +45,6 @@ opaque «자격» : World → Entity → Prop
 opaque «적립/1» : World → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정관작성» : World → Entity → Prop
-opaque «제22조제1항제5호의이사» : World → Entity → Entity → Prop
 opaque «제한» : World → Entity → Prop
 opaque «조합원/1» : World → Entity → Prop
 opaque «주된사무소소재지» : World → Entity → Entity → Prop
@@ -65,6 +63,10 @@ opaque «편성/1» : World → Entity → Prop
 opaque «편중업무/1» : World → Entity → Prop
 opaque «호선/1» : World → Entity → Prop
 opaque «확인/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□또는□사유» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□의이사» : Quantity.Value → World → Entity → Entity → Prop
+opaque «소집통지기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -194,8 +196,6 @@ opaque «필요사항결정» : World → Entity → Prop
 
 opaque «조합원자격» : World → Entity → Prop
 
-opaque «3분의2이상» : World → Entity → Entity → Prop
-
 opaque «권리» : World → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
@@ -286,8 +286,6 @@ opaque «통보» : World → Entity → Entity → Entity → Prop
 
 opaque «당연탈퇴사건» : World → Entity → Entity → Prop
 
-opaque «제2항제1호또는제5호사유» : World → Entity → Prop
-
 opaque «법률» : World → Entity → Prop
 
 opaque «선박» : World → Entity → Prop
@@ -338,13 +336,9 @@ opaque «준용» : World → Entity → Prop
 
 opaque «이법규정사항» : World → Entity → Prop
 
-opaque «소집통지기간3일» : World → Entity → Prop
-
 opaque «대의원과반출석» : World → Entity → Entity → Prop
 
 opaque «출석대의원과반찬성» : World → Entity → Entity → Prop
-
-opaque «출석대의원3분의2찬성» : World → Entity → Entity → Prop
 
 opaque «특별의결사항» : World → Entity → Prop
 
@@ -353,8 +347,6 @@ opaque «조합원인대리인» : World → Entity → Prop
 opaque «의결권행사허용» : World → Entity → Entity → Prop
 
 opaque «대리대의원수» : World → Entity → Entity → Prop
-
-opaque «2명이상» : World → Entity → Prop
 
 opaque «정부» : World → Entity → Prop
 
@@ -600,8 +592,6 @@ opaque «갖춤» : World → Entity → Prop
 
 opaque «적립상황» : World → Entity → Prop
 
-opaque «제6조의2제2항의책임준비금» : World → Entity → Prop
-
 opaque «다른사업» : World → Entity → Prop
 
 opaque «구분회계» : World → Entity → Entity → Prop
@@ -755,10 +745,6 @@ opaque «벌금» : World → Entity → Prop
 opaque «사업목적외사용» : World → Entity → Entity → Prop
 
 opaque «조합손해» : World → Entity → Entity → Prop
-
-opaque «징역10년이하» : World → Entity → Prop
-
-opaque «벌금1억이하» : World → Entity → Prop
 
 opaque «고의» : World → Entity → Entity → Prop
 
@@ -995,7 +981,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 조합설립 (사건 e 는 조합 x 의 설립)
     cond := fun w (x, i, e) => ((«조합설립» w e i) ∧ Sym.«행위자» w e x)
     --| 행위: 동의 (x 가 사건(조합 설립)에 동의한 자 y), 3분의2이상 (사건 x 에 대해 수량 기준 3분의 2 이상)
-    act := fun w (x, i, e) => (∃ c : Entity, ((«동의» w c i) ∧ («3분의2이상/1» w c))) }
+    act := fun w (x, i, e) => (∃ c : Entity, ((«동의» w c i) ∧ (Quantity.denotes w c (.bound .ge (.ratio (mkRat 2 3)))))) }
 
 --| 한국해운조합법 · L000074.A9.P2 · 규범 N2 (power)
 --| 단서는 정관 작성·임원 선임 사항에 대한 의결 요건 강화
@@ -1009,7 +995,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 개의 (사건 e 는 창립총회 x 의 개의), 의결 (사건 e 는 창립총회 x 의 의결), 찬성 (x 가 사건 y 에 찬성)
     act := fun w (x, i, e) => (∃ c e2 : Entity, ((«개의» w e x) ∧ («의결» w e2 x) ∧ («찬성» w c e2)))
     --| 면제: 정관작성임원선임사항 (x 는 정관 작성과 임원 선임에 관한 사항), 찬성 (x 가 사건 y 에 찬성), 3분의2이상 (사건 x 에 대해 수량 기준 3분의 2 이상)
-    exempt := fun w (x, i, e) => (∃ c : Entity, (∃ e3 : Entity, ((«정관작성임원선임사항» w e3) ∧ («찬성» w c e3) ∧ («3분의2이상/1» w c)))) }
+    exempt := fun w (x, i, e) => (∃ c : Entity, (∃ e3 : Entity, ((«정관작성임원선임사항» w e3) ∧ («찬성» w c e3) ∧ (Quantity.denotes w c (.bound .ge (.ratio (mkRat 2 3))))))) }
 
 --| 한국해운조합법 · L000074.A9.P3 · 규범 N3 (permission)
 def A9.N3 : NormB (Entity × Entity × Entity) :=
@@ -1294,7 +1280,7 @@ def A13.N4 : NormB (Entity × Entity) :=
     --| 주체: 조합 (x 는 조합 (조합계약 및 그 조합체))
     subject := fun w (x, i) => («조합» w x)
     --| 조건: 제2항제1호또는제5호사유 (x 는 제2항제1호 또는 제5호에 따른 사유이다)
-    cond := fun w (x, i) => («제2항제1호또는제5호사유» w i)
+    cond := fun w (x, i) => («□또는□사유» (.ref "L000074.A13.P2.I1") (.ref "L000074.A13.P2.I5") w i)
     --| 행위: 이사회의결결정 (사건 e 로 대상 c 의 해당 여부가 이사회 의결로 결정된다)
     act := fun w (x, i) => (∃ e : Entity, («이사회의결결정» w e i)) }
 
@@ -1528,7 +1514,7 @@ def A20.N2 : NormB (Entity × Entity) :=
     --| 주체: 조합원인대리인 (x 는 조합원인 대리인이다)
     subject := fun w (x, k) => («조합원인대리인» w x)
     --| 조건: 대리대의원수 (x 대리인이 k 명의 대의원을 대리하고 있다), 2명이상 (k 는 2명 이상이다)
-    cond := fun w (x, k) => ((«대리대의원수» w x k) ∧ («2명이상» w k))
+    cond := fun w (x, k) => ((«대리대의원수» w x k) ∧ (Quantity.denotes w k (.bound .ge (.count 2 "명"))))
     --| 행위: -
     act := fun w (x, k) => False }
 
@@ -2009,7 +1995,7 @@ def A26.N2 : NormB (Entity × Entity) :=
   { src := "L000074.A26.P2"
     kind := .prohibition
     --| 주체: 임원 (x 는 조합의 임원), 회장 (x 는 조합의 회장), 부회장 (x 는 조합의 부회장)
-    subject := fun w (x, y) => ((«임원» w x) ∧ ¬ ((«회장» w x) ∨ («부회장» w x)) ∧ ¬ (∃ z : Entity, («제22조제1항제5호의이사» w x z)))
+    subject := fun w (x, y) => ((«임원» w x) ∧ ¬ ((«회장» w x) ∨ («부회장» w x)) ∧ ¬ (∃ z : Entity, («□의이사» (.ref "L000074.A22.P1.I5") w x z)))
     --| 조건: 대의원 (x 는 대의원)
     cond := fun w (x, y) => («대의원» w y)
     --| 행위: 겸임 (x 가 y 를 겸임한다)
@@ -2534,7 +2520,8 @@ def A47 : SanctionB :=
     --| 부과 요건: 사업목적외사용 (c 는 사건 k 로 조합 자산을 사업 목적 외로 사용·이용·대출한 행위), 조합손해 (k 로 조합에 손해가 생김)
     trigger := fun w x => (∃ k : Entity, ((«사업목적외사용» w k x) ∧ («조합손해» w k x)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 한국해운조합법 · L000074 · 과태료 (필수, 행정청)
 def A48.P1 : SanctionB :=
@@ -2560,7 +2547,7 @@ def A48.P2 : SanctionB :=
 def A18.P1 : Deeming :=
   { src := "L000074.A18"
     --| 간주 대상: 소집통지기간3일 (x 는 제17조제3항에 따라 총회를 소집하는 경우의 통지기간이 3일 전으로 보아지는 대상)
-    who := fun w x => («소집통지기간3일» w x)
+    who := fun w x => («소집통지기간□» (.period { days := 3 }) w x)
     scopeUids := ["L001706.A71"] }
 
 end Lawlean.Sym.L000074

@@ -1,0 +1,83 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 70000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 7
+      }
+     }
+    ]
+   ],
+   "id": "A32.P1",
+   "model_won": [
+    70000000
+   ],
+   "rule_won": [
+    70000000
+   ],
+   "src": "L014033.A32.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "신청일로부터30일이내",
+   "owner": "A6.N4",
+   "src": "L014033.A6.P3",
+   "status": "typed",
+   "stem": "신청일로부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항지원필요",
+   "owner": "A25.N2",
+   "src": "L014033.A25.P2",
+   "status": "typed",
+   "stem": "□지원필요",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014033.A25.P1"
+    }
+   ]
+  }
+ ]
+}

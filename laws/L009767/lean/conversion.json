@@ -5,6 +5,26 @@
    "term": "<<1세대1주택>>"
   },
   {
+   "ident": "QGakhoyongdo",
+   "term": "<<□각호용도>>"
+  },
+  {
+   "ident": "QGogaek",
+   "term": "<<□고객>>"
+  },
+  {
+   "ident": "QGwonhan",
+   "term": "<<□권한>>"
+  },
+  {
+   "ident": "QPyeonggaja",
+   "term": "<<□평가자>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
    "ident": "Gamaengjeom",
    "term": "<<가맹점>>"
   },
@@ -253,8 +273,8 @@
    "term": "<<고시통보>>"
   },
   {
-   "ident": "Gosihu3nyeonmisihaeng",
-   "term": "<<고시후3년미시행>>"
+   "ident": "GosihuQMisihaeng",
+   "term": "<<고시후□미시행>>"
   },
   {
    "ident": "Goui",
@@ -769,10 +789,6 @@
    "term": "<<동의자>>"
   },
   {
-   "ident": "Donguija5bunui3isang",
-   "term": "<<동의자5분의3이상>>"
-  },
-  {
    "ident": "Donguijasusanjeongbangbeop",
    "term": "<<동의자수산정방법>>"
   },
@@ -887,18 +903,6 @@
   {
    "ident": "Beolgeum",
    "term": "<<벌금>>"
-  },
-  {
-   "ident": "Beolgeum1cheonmanwoniha",
-   "term": "<<벌금1천만원이하>>"
-  },
-  {
-   "ident": "Beolgeum2cheonmanwoniha",
-   "term": "<<벌금2천만원이하>>"
-  },
-  {
-   "ident": "Beolgeum3cheonmanwoniha",
-   "term": "<<벌금3천만원이하>>"
   },
   {
    "ident": "Beop",
@@ -1549,6 +1553,10 @@
    "term": "<<수취대가지급>>"
   },
   {
+   "ident": "SupyeonggeoriQ",
+   "term": "<<수평거리□>>"
+  },
+  {
    "ident": "Suhaeng",
    "term": "<<수행>>"
   },
@@ -2087,10 +2095,6 @@
   {
    "ident": "Eopmueopeum",
    "term": "<<업무없음>>"
-  },
-  {
-   "ident": "Yeon1hoeisang",
-   "term": "<<연1회이상>>"
   },
   {
    "ident": "Yeonim",
@@ -2737,48 +2741,8 @@
    "term": "<<정한기간이내>>"
   },
   {
-   "ident": "Je16jo1hanggwonhan",
-   "term": "<<제16조1항권한>>"
-  },
-  {
-   "ident": "Je1hang2houi3gogaek",
-   "term": "<<제1항2호의3고객>>"
-  },
-  {
-   "ident": "Je1hanggakhoyongdo",
-   "term": "<<제1항각호용도>>"
-  },
-  {
-   "ident": "Je1hangpyeonggaja",
-   "term": "<<제1항평가자>>"
-  },
-  {
-   "ident": "Je1hohaedang",
-   "term": "<<제1호해당>>"
-  },
-  {
    "ident": "Je20josiseol",
    "term": "<<제20조시설>>"
-  },
-  {
-   "ident": "Je26joui4",
-   "term": "<<제26조의4>>"
-  },
-  {
-   "ident": "Je2hohaedang",
-   "term": "<<제2호해당>>"
-  },
-  {
-   "ident": "Je3hohaedang",
-   "term": "<<제3호해당>>"
-  },
-  {
-   "ident": "Je41joje3hanghaedang",
-   "term": "<<제41조제3항해당>>"
-  },
-  {
-   "ident": "Je66jomyeongryeongwiban",
-   "term": "<<제66조명령위반>>"
   },
   {
    "ident": "Jegong",
@@ -2885,12 +2849,8 @@
    "term": "<<조사실시>>"
   },
   {
-   "ident": "Josajugi3nyeon",
-   "term": "<<조사주기3년>>"
-  },
-  {
-   "ident": "Josajugi3nyeon1",
-   "term": "<<조사주기3년/1>>"
+   "ident": "JosajugiQ",
+   "term": "<<조사주기□>>"
   },
   {
    "ident": "Jojeonggakha",
@@ -3031,10 +2991,6 @@
   {
    "ident": "Jutaekgonggeup",
    "term": "<<주택공급>>"
-  },
-  {
-   "ident": "Jutaekbeop54joyogeon",
-   "term": "<<주택법54조요건>>"
   },
   {
    "ident": "Junbieopmu",
@@ -3377,10 +3333,6 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok1nyeoniha",
-   "term": "<<징역1년이하>>"
-  },
-  {
    "ident": "Chamgoin",
    "term": "<<참고인>>"
   },
@@ -3551,10 +3503,6 @@
   {
    "ident": "Tojideungsoyuja",
    "term": "<<토지등소유자>>"
-  },
-  {
-   "ident": "Tojimyeonjeok5bunui3isangsoyudongui",
-   "term": "<<토지면적5분의3이상소유동의>>"
   },
   {
    "ident": "Tongbo",

@@ -1108,7 +1108,8 @@ def A20.N1 : SanctionB :=
     --| 부과 요건: 직무상알게된비밀 (i 는 x 가 직무상 알게 된 비밀), 위반 (x 가 규범 조문을 위반하였다), 비밀누설 (x 가 비밀 i 를 다른 사람에게 누설한다), 비밀목적외이용 (x 가 비밀 i 를 직무상 목적 외의 용도로 이용한다)
     trigger := fun w x => (∃ i : Entity, ((«직무상알게된비밀» w i x) ∧ (∃ j : Entity, (((«위반» w j) ∧ («비밀누설» w x i)) ∨ («비밀목적외이용» w x i)))))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 학교 밖 청소년 지원에 관한 법률 · L012054 · 과태료 (필수, 성평등가족부장관 또는 지방자치단체의 장)
 def A21.P1 : SanctionB :=

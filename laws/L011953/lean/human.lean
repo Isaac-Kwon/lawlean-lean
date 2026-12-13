@@ -29,7 +29,6 @@ opaque «수행/1» : World → Entity → Prop
 opaque «시설감염병방역관리» : World → Entity → Prop
 opaque «실시/1» : World → Entity → Prop
 opaque «업무정지/1» : World → Entity → Prop
-opaque «연도6월30일까지/1» : World → Entity → Prop
 opaque «요청받은자» : World → Entity → Prop
 opaque «운영필요» : World → Entity → Entity → Prop
 opaque «의견청취/1» : World → Entity → Prop
@@ -39,8 +38,6 @@ opaque «자» : World → Entity → Prop
 opaque «자료제출» : World → Entity → Prop
 opaque «장애인문화접근권신장» : World → Entity → Prop
 opaque «재원조달운용» : World → Entity → Prop
-opaque «제1항행사외» : World → Entity → Prop
-opaque «제9조관련문화정책» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출받은사항» : World → Entity → Prop
 opaque «조성/1» : World → Entity → Prop
@@ -54,6 +51,10 @@ opaque «추진/1» : World → Entity → Prop
 opaque «추진실적/2» : World → Entity → Entity → Prop
 opaque «필요» : World → Entity → Prop
 opaque «확산/1» : World → Entity → Prop
+
+opaque «□관련문화정책» : Quantity.Value → World → Entity → Prop
+opaque «□행사외» : Quantity.Value → World → Entity → Prop
+opaque «연도□» : Quantity.Value → World → Entity → Prop
 
 opaque «문화가치확산» : World → Entity → Prop
 
@@ -715,7 +716,7 @@ def A8.N7 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => True
     --| 행위: 포함 (기본계획 x 에 사항 y 가 포함됨)
-    act := fun w (x, i) => (∃ auto4 : Entity, ((«제9조관련문화정책» w auto4) ∧ («포함» w x auto4))) }
+    act := fun w (x, i) => (∃ auto4 : Entity, ((«□관련문화정책» (.ref "L011953.A9") w auto4) ∧ («포함» w x auto4))) }
 
 --| 문화기본법 · L011953.A8.P3.I6 · 규범 N8 (obligation)
 def A8.N8 : NormB (Entity × Entity) :=
@@ -917,7 +918,7 @@ def A9_2.N6 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (b, e) => True
     --| 행위: 보고 (사건 e 로 국회에 보고함), 연도6월30일까지 (다음 연도 6월 30일까지), 국회 (x 는 국회)
-    act := fun w (b, e) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e b ∧ («연도6월30일까지/1» w e) ∧ (∃ g : Entity, ((«국회» w g) ∧ Sym.«상대방» w e g)))) }
+    act := fun w (b, e) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e b ∧ («연도□» (.bound .le (.dayOfYear 6 30)) w e) ∧ (∃ g : Entity, ((«국회» w g) ∧ Sym.«상대방» w e g)))) }
 
 --| 문화기본법 · L011953.A9_3.P1 · 규범 N1 (permission)
 --| 원문은 '지정할 수 있다' 이므로 실제 내용은 지정 행위; act 식은 자리표시로 부적합하니 아래 sanctions 참조. 주체 '국가/지방자치단체'의 선택성은 note 에 적음
@@ -1261,7 +1262,7 @@ def A12.N3 : NormB (Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, i) => («문화체육관광부장관» w x)
     --| 조건: -
-    cond := fun w (x, i) => («제1항행사외» w i)
+    cond := fun w (x, i) => («□행사외» (.ref "L011953.A12.P1") w i)
     --| 행위: 지정운영 (사건 e 는 개체 x 에 대한 지정ㆍ운영 행위), 문화가있는날 (x 는 문화가 있는 날)
     act := fun w (x, i) => (∃ e : Entity, ((«지정운영» w e x) ∧ Sym.«대상» w e i ∧ («문화가있는날» w i))) }
 

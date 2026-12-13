@@ -45,7 +45,6 @@ opaque «응함/1» : World → Entity → Prop
 opaque «이법» : World → Entity → Prop
 opaque «재난안전통신망구축/1» : World → Entity → Prop
 opaque «접속/1» : World → Entity → Prop
-opaque «제1항외용어» : World → Entity → Prop
 opaque «제공종료» : World → Entity → Prop
 opaque «증표제시/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «처벌» : World → Entity → Prop
@@ -55,6 +54,8 @@ opaque «출입/1» : World → Entity → Prop
 opaque «침해/1» : World → Entity → Prop
 opaque «표준화등» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□외용어» : Quantity.Value → World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -455,12 +456,6 @@ opaque «손실있음을안날» : World → Entity → Entity → Prop
 
 opaque «손실발생일» : World → Entity → Entity → Prop
 
-opaque «제13조사용» : World → Entity → Entity → Prop
-
-opaque «제14조사용» : World → Entity → Entity → Prop
-
-opaque «제15조제거» : World → Entity → Entity → Prop
-
 opaque «통지» : World → Entity → Entity → Prop
 
 opaque «대통령령위임» : World → Entity → Prop
@@ -549,7 +544,7 @@ def A2.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: -
-    act := fun w x => (∀ x : Entity, ((«제1항외용어» w x) → («기본법용어따름» w x))) }
+    act := fun w x => (∀ x : Entity, ((«□외용어» (.ref "L014091.A2.P1") w x) → («기본법용어따름» w x))) }
 
 --| 재난안전통신망법 · L014091.A3.P1 · 규범 N1 (declaration)
 --| 우선 적용 선언
@@ -1472,6 +1467,7 @@ def A29.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A13.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 30000000)))] }
 
 end Lawlean.Sym.L014091

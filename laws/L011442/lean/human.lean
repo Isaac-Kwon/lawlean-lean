@@ -37,6 +37,8 @@ opaque «치매현황파악» : World → Entity → Prop
 opaque «필요인정» : World → Entity → Entity → Prop
 opaque «확충/1» : World → Entity → Prop
 
+opaque «주기□» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «치매예방» : World → Entity → Prop
@@ -258,8 +260,6 @@ opaque «정당» : World → Entity → Prop
 opaque «실태조사» : World → Entity → Prop
 
 opaque «실태조사실시» : World → Entity → Entity → Prop
-
-opaque «주기5년» : World → Entity → Prop
 
 opaque «결과공표» : World → Entity → Entity → Prop
 
@@ -853,7 +853,7 @@ def A14_2.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => («치매현황파악» w i)
     --| 행위: 주기5년 (사건 e 가 5년마다 반복되는 주기로 이루어짐), 실태조사실시 (사건 e 는 개체 i 에 대한 실태조사 실시)
-    act := fun w (x, i) => (∃ e : Entity, ((«주기5년» w e) ∧ («실태조사실시» w e i) ∧ Sym.«행위자» w e x)) }
+    act := fun w (x, i) => (∃ e : Entity, ((«주기□» (.period { years := 5 }) w e) ∧ («실태조사실시» w e i) ∧ Sym.«행위자» w e x)) }
 
 --| 치매관리법 · L011442.A14_2.P1 · 규범 N2 (obligation)
 def A14_2.N2 : NormB (Entity × Entity × Entity) :=

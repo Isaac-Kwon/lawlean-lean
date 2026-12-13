@@ -1,0 +1,381 @@
+{
+ "counts": {
+  "ordinal": 5,
+  "typed": 17,
+  "typed_age": 1,
+  "typed_denotes": 1,
+  "typed_generic": 14,
+  "typed_span": 1,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "19세이상국민",
+   "owner": "def:피지정인요건충족",
+   "src": "L001736.A3_2",
+   "status": "typed",
+   "stem": "□국민",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 19
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "19세이상국민",
+   "owner": "A3_2.N1",
+   "src": "L001736.A3_2",
+   "status": "typed",
+   "stem": "□국민",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "age",
+      "years": 19
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ot",
+   "name": "근속년수20이상",
+   "owner": "A10_3.N1",
+   "reason": "digits not understood: '20'",
+   "src": "L001736.A10_3.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "근속20년미만",
+   "owner": "A10_3.N2",
+   "src": "L001736.A10_3.P2",
+   "status": "typed",
+   "stem": "근속□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 20
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "N1적용",
+   "owner": "A11.N2",
+   "reason": "digits not understood: '1'",
+   "src": "L001736.A11.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "지정취소후3개월경과",
+   "owner": "A15.N2",
+   "src": "L001736.A15.P2",
+   "status": "typed",
+   "stem": "지정취소후□경과",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "3개월전",
+   "owner": "A15.N4",
+   "src": "L001736.A15.P4",
+   "status": "typed",
+   "stem": "□전",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "전년도종료후3개월이내",
+   "owner": "A21_2.N2",
+   "src": "L001736.A21_2.P2",
+   "status": "typed",
+   "stem": "전년도종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제25조의14사유",
+   "owner": "A24.N1",
+   "src": "L001736.A24.P1",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001736.A25_14"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연금기간경과3년",
+   "owner": "A24_5.N3",
+   "src": "L001736.A24_5.P2",
+   "status": "typed",
+   "stem": "연금기간경과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재직10년이상",
+   "owner": "A25_2.N1",
+   "src": "L001736.A25_2.P1",
+   "status": "typed",
+   "stem": "재직□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재직10년이상",
+   "owner": "A25_2.N2",
+   "src": "L001736.A25_2.P2",
+   "status": "typed",
+   "stem": "재직□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재직기간상한36년",
+   "owner": "A25_2.N5",
+   "src": "L001736.A25_2.P4",
+   "status": "typed",
+   "stem": "재직기간상한□",
+   "values": [
+    {
+     "t": "period",
+     "years": 36
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재직기간상한36년",
+   "owner": "A25_2.N7",
+   "src": "L001736.A25_2.P5",
+   "status": "typed",
+   "stem": "재직기간상한□",
+   "values": [
+    {
+     "t": "period",
+     "years": 36
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "10년미만재직퇴직",
+   "owner": "A25_2.N9",
+   "src": "L001736.A25_2.P7",
+   "status": "typed",
+   "stem": "□재직퇴직",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제25조의2퇴직연금",
+   "owner": "A25_8.N7",
+   "src": "L001736.A25_8.P4",
+   "status": "typed",
+   "stem": "□퇴직연금",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001736.A25_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5년이상",
+   "owner": "A25_10.N1",
+   "src": "L001736.A25_10.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3년이내",
+   "owner": "A25_10.N3",
+   "src": "L001736.A25_10.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "장해등급8급이하",
+   "owner": "A25_15.N1",
+   "src": "L001736.A25_15.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "prim",
+   "name": "19세도달",
+   "owner": "A27_4.N1",
+   "src": "L001736.A27_4.P1",
+   "status": "typed",
+   "stem": "□도달",
+   "values": [
+    {
+     "t": "age",
+     "years": 19
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자행위",
+   "owner": "A31_2.N2",
+   "src": "L001736.A31_2.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A31_2.N2",
+   "src": "L001736.A31_2.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A31_2.N2",
+   "src": "L001736.A31_2.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A31_2.N2",
+   "src": "L001736.A31_2.P2",
+   "status": "ordinal"
+  }
+ ]
+}

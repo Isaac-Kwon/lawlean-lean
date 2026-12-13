@@ -15,13 +15,20 @@ opaque Sosokgongmuwon : World → Entity → Prop
 opaque Su10 : World → Entity → Prop
 opaque Su100 : World → Entity → Prop
 opaque Immyeong4 : World → Entity → Entity → Entity → Entity → Prop
-opaque Je1hangje2hohaedang : World → Entity → Prop
 opaque Jijeong : World → Entity → Prop
 opaque Jingsudoengeumaek : World → Entity → Entity → Prop
 opaque Chulyeonttoneungibu : World → Entity → Entity → Prop
 opaque Chulyeonja : World → Entity → Prop
 opaque Teukjeonggukgayusan : World → Entity → Prop
 opaque Hwansu : World → Entity → Prop
+
+opaque QHaedang : Quantity.Value → World → Entity → Prop
+
+opaque Je3joettareungukgayusan : World → Entity → Entity → Prop
+
+opaque Je2joje3hangettareunjijeongmunhwayusan : World → Entity → Entity → Prop
+
+opaque Je2joje5hoettareuncheonyeonginyeommuldeung : World → Entity → Entity → Prop
 
 opaque Gukgayusanbojongwanri : World → Entity → Prop
 
@@ -38,12 +45,6 @@ opaque Gukgayusangibonbeop : World → Entity → Prop
 opaque Munhwayusanbojonhwalyongbeop : World → Entity → Prop
 
 opaque Jayeonyusanbojonhwalyongbeop : World → Entity → Prop
-
-opaque Je3joettareungukgayusan : World → Entity → Entity → Prop
-
-opaque Je2joje3hangettareunjijeongmunhwayusan : World → Entity → Entity → Prop
-
-opaque Je2joje5hoettareuncheonyeonginyeommuldeung : World → Entity → Entity → Prop
 
 opaque Gukga : World → Entity → Prop
 
@@ -258,7 +259,7 @@ def A4.N2 : NormB (Entity × Entity × Entity) :=
 def A4.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L011022.A4.P3"
     kind := .permission
-    subject := fun w (x, y, c) => ((Chulyeonja w x) ∧ (Je1hangje2hohaedang w x))
+    subject := fun w (x, y, c) => ((Chulyeonja w x) ∧ (QHaedang (.ref "L011022.A4.P1.I2") w x))
     cond := fun w (x, y, c) => ((Gibujaesan w c) ∧ (Chulyeonttoneungibu w x c) ∧ (Teukjeonggukgayusan w y))
     act := fun w (x, y, c) => (∃ e : Entity, ((Jijeong w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ Sym.Content w e y)) }
 

@@ -24,6 +24,8 @@ opaque Jijeong1 : World → Entity → Prop
 opaque Chulyeon1 : World → Entity → Prop
 opaque Poham : World → Entity → Entity → Prop
 
+opaque GaengsingiganQ : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeok : World → Entity → Prop
 
 opaque Gigwan : World → Entity → Prop
@@ -206,11 +208,7 @@ opaque Suuigyeyak : World → Entity → Prop
 
 opaque Gukyujaesangongyujaesan : World → Entity → Prop
 
-opaque Gigan50nyeoninae : World → Entity → Entity → Prop
-
 opaque Gaengsin : World → Entity → Entity → Prop
-
-opaque Gaengsingigan50nyeonchogwa : World → Entity → Prop
 
 opaque Yeonggusiseolmulchukjo : World → Entity → Entity → Prop
 
@@ -442,21 +440,21 @@ def A11.N4 : NormB (Entity × Entity × Entity) :=
     kind := .permission
     subject := fun w (x, i, c) => ((Gukga w x) ∨ (Jibangjachidanche w x))
     cond := fun w (x, i, c) => ((Gukyujaesangongyujaesan w i) ∧ Sym.Object w c i)
-    act := fun w (x, i, c) => (Gigan50nyeoninae w c i) }
+    act := fun w (x, i, c) => (Quantity.span .le ({ years := 50 }) w c i) }
 
 def A11.N5 : NormB (Entity × Entity × Entity) :=
   { src := "L014855.A11.P3"
     kind := .permission
     subject := fun w (x, i, c) => ((Gukga w x) ∨ (Jibangjachidanche w x))
-    cond := fun w (x, i, c) => ((Gigan50nyeoninae w c i) ∧ (Gaengsin w c i))
-    act := fun w (x, i, c) => ((Gaengsin w c i) ∧ ¬ (Gaengsingigan50nyeonchogwa w c)) }
+    cond := fun w (x, i, c) => ((Quantity.span .le ({ years := 50 }) w c i) ∧ (Gaengsin w c i))
+    act := fun w (x, i, c) => ((Gaengsin w c i) ∧ ¬ (GaengsingiganQ (.bound .gt (.period { years := 50 })) w c)) }
 
 def A11.N6 : NormB (Entity × Entity × Entity) :=
   { src := "L014855.A11.P3"
     kind := .prohibition
     subject := fun w (x, i, c) => ((Gukga w x) ∨ (Jibangjachidanche w x))
     cond := fun w (x, i, c) => (Gaengsin w c i)
-    act := fun w (x, i, c) => ¬ (Gaengsingigan50nyeonchogwa w c) }
+    act := fun w (x, i, c) => ¬ (GaengsingiganQ (.bound .gt (.period { years := 50 })) w c) }
 
 def A11.N7 : NormB (Entity × Entity × Entity) :=
   { src := "L014855.A11.P4"

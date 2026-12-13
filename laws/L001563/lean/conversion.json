@@ -1,38 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T1000manwon",
-   "term": "<<1000만원>>"
-  },
-  {
-   "ident": "T1000bunui5",
-   "term": "<<1000분의5>>"
-  },
-  {
-   "ident": "T100bunui1",
-   "term": "<<100분의1>>"
-  },
-  {
-   "ident": "T100bunui80",
-   "term": "<<100분의80>>"
-  },
-  {
-   "ident": "T10nyeon",
-   "term": "<<10년>>"
-  },
-  {
-   "ident": "T1gaewolmiman",
-   "term": "<<1개월미만>>"
-  },
-  {
-   "ident": "T1nyeonmimansaeopyeondo",
-   "term": "<<1년미만사업연도>>"
-  },
-  {
-   "ident": "T1nyeonchogwa",
-   "term": "<<1년초과>>"
-  },
-  {
    "ident": "T1saeopyeondo",
    "term": "<<1사업연도>>"
   },
@@ -41,20 +9,100 @@
    "term": "<<1회계기간>>"
   },
   {
-   "ident": "T2000manwon",
-   "term": "<<2000만원>>"
-  },
-  {
-   "ident": "T3nyeoninaegigan",
-   "term": "<<3년이내기간>>"
-  },
-  {
-   "ident": "T5nyeoninaeyeongyeolsaeopyeondo",
-   "term": "<<5년이내연결사업연도>>"
-  },
-  {
    "ident": "C",
    "term": "<<c'>>"
+  },
+  {
+   "ident": "QGwa",
+   "term": "<<□과>>"
+  },
+  {
+   "ident": "QGwaQJeokyong",
+   "term": "<<□과□적용>>"
+  },
+  {
+   "ident": "QGuknaewoncheonsodeuk",
+   "term": "<<□국내원천소득>>"
+  },
+  {
+   "ident": "QGyujeong",
+   "term": "<<□규정>>"
+  },
+  {
+   "ident": "QGigan",
+   "term": "<<□기간>>"
+  },
+  {
+   "ident": "QDanseo",
+   "term": "<<□단서>>"
+  },
+  {
+   "ident": "QTtoneunQ",
+   "term": "<<□또는□>>"
+  },
+  {
+   "ident": "QMijeokyong",
+   "term": "<<□미적용>>"
+  },
+  {
+   "ident": "QBangbeop",
+   "term": "<<□방법>>"
+  },
+  {
+   "ident": "QSaeopyeondo",
+   "term": "<<□사업연도>>"
+  },
+  {
+   "ident": "QSeoryu",
+   "term": "<<□서류>>"
+  },
+  {
+   "ident": "QSingo",
+   "term": "<<□신고>>"
+  },
+  {
+   "ident": "QYeongyeolsaeopyeondo",
+   "term": "<<□연결사업연도>>"
+  },
+  {
+   "ident": "QEuljeokyongbatneunbunhalsinseolbeopindeung",
+   "term": "<<□을적용받는분할신설법인등>>"
+  },
+  {
+   "ident": "QEuljeokyongharyeoneunnaegukbeopin",
+   "term": "<<□을적용하려는내국법인>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJeokyongbateuryeoham",
+   "term": "<<□적용받으려함>>"
+  },
+  {
+   "ident": "QJeokyongbaeje",
+   "term": "<<□적용배제>>"
+  },
+  {
+   "ident": "QJeokyongsincheong",
+   "term": "<<□적용신청>>"
+  },
+  {
+   "ident": "QJunyongbunnap",
+   "term": "<<□준용분납>>"
+  },
+  {
+   "ident": "QPyeongga",
+   "term": "<<□평가>>"
+  },
+  {
+   "ident": "QPyeonggarobalsaeng",
+   "term": "<<□평가로발생>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gagyeok",
@@ -253,8 +301,8 @@
    "term": "<<개시일>>"
   },
   {
-   "ident": "Gaesihu2gaewolinae",
-   "term": "<<개시후2개월이내>>"
+   "ident": "GaesihuQ",
+   "term": "<<개시후□>>"
   },
   {
    "ident": "Georaegeobu",
@@ -2305,16 +2353,20 @@
    "term": "<<분할등기일>>"
   },
   {
+   "ident": "BunhaldeunggiilQ",
+   "term": "<<분할등기일□>>"
+  },
+  {
    "ident": "Bunhaldeunggiilsunjasansiga",
    "term": "<<분할등기일순자산시가>>"
   },
   {
-   "ident": "Bunhaldeunggiilhu5nyeongyundeungsongeumsanip",
-   "term": "<<분할등기일후5년균등손금산입>>"
+   "ident": "BunhaldeunggiilhuQGyundeungsongeumsanip",
+   "term": "<<분할등기일후□균등손금산입>>"
   },
   {
-   "ident": "Bunhaldeunggiilhu5nyeongyundeungikgeumsanip",
-   "term": "<<분할등기일후5년균등익금산입>>"
+   "ident": "BunhaldeunggiilhuQGyundeungikgeumsanip",
+   "term": "<<분할등기일후□균등익금산입>>"
   },
   {
    "ident": "Bunhalbeopin",
@@ -2525,8 +2577,8 @@
    "term": "<<사업연도>>"
   },
   {
-   "ident": "Saeopyeondo1nyeoniha",
-   "term": "<<사업연도1년이하>>"
+   "ident": "SaeopyeondoQ",
+   "term": "<<사업연도□>>"
   },
   {
    "ident": "Saeopyeondoganju",
@@ -2541,8 +2593,8 @@
    "term": "<<사업연도기간1>>"
   },
   {
-   "ident": "Saeopyeondogigan6gaewolchogwa",
-   "term": "<<사업연도기간6개월초과>>"
+   "ident": "SaeopyeondogiganQ",
+   "term": "<<사업연도기간□>>"
   },
   {
    "ident": "Saeopyeondonaesangsil",
@@ -3305,8 +3357,8 @@
    "term": "<<신고기한>>"
   },
   {
-   "ident": "Singogihan1gaewol",
-   "term": "<<신고기한1개월>>"
+   "ident": "SingogihanQ",
+   "term": "<<신고기한□>>"
   },
   {
    "ident": "Singogihannae",
@@ -3813,12 +3865,12 @@
    "term": "<<연결사업연도/1>>"
   },
   {
-   "ident": "Yeongyeolsaeopyeondo6gaewolchogwa",
-   "term": "<<연결사업연도6개월초과>>"
+   "ident": "YeongyeolsaeopyeondoQ",
+   "term": "<<연결사업연도□>>"
   },
   {
-   "ident": "Yeongyeolsaeopyeondogigan1nyeoniha",
-   "term": "<<연결사업연도기간1년이하>>"
+   "ident": "YeongyeolsaeopyeondogiganQ",
+   "term": "<<연결사업연도기간□>>"
   },
   {
    "ident": "Yeongyeolsaeopyeondobulilchi",
@@ -3837,8 +3889,8 @@
    "term": "<<연결사업연도소득법인세처리>>"
   },
   {
-   "ident": "Yeongyeolsaeopyeondojongryohu4gaewolinae",
-   "term": "<<연결사업연도종료후4개월이내>>"
+   "ident": "YeongyeolsaeopyeondojongryohuQ",
+   "term": "<<연결사업연도종료후□>>"
   },
   {
    "ident": "Yeongyeolsanchulseaek",
@@ -4901,78 +4953,6 @@
    "term": "<<정상가격판매불능>>"
   },
   {
-   "ident": "Je116jodanseo",
-   "term": "<<제116조단서>>"
-  },
-  {
-   "ident": "Je13jo1hang1ho",
-   "term": "<<제13조1항1호>>"
-  },
-  {
-   "ident": "Je18joui4",
-   "term": "<<제18조의4>>"
-  },
-  {
-   "ident": "Je18joje6homijeokyong",
-   "term": "<<제18조제6호미적용>>"
-  },
-  {
-   "ident": "Je1hang",
-   "term": "<<제1항>>"
-  },
-  {
-   "ident": "Je1hanggwa",
-   "term": "<<제1항과>>"
-  },
-  {
-   "ident": "Je1hanggwaje2hangjeokyong",
-   "term": "<<제1항과제2항적용>>"
-  },
-  {
-   "ident": "Je1hangsingo",
-   "term": "<<제1항신고>>"
-  },
-  {
-   "ident": "Je1hangeuljeokyongbatneunbunhalsinseolbeopindeung",
-   "term": "<<제1항을적용받는분할신설법인등>>"
-  },
-  {
-   "ident": "Je1hangeuljeokyongharyeoneunnaegukbeopin",
-   "term": "<<제1항을적용하려는내국법인>>"
-  },
-  {
-   "ident": "Je1hangjeokyong",
-   "term": "<<제1항적용>>"
-  },
-  {
-   "ident": "Je1hangjeokyongbateuryeoham",
-   "term": "<<제1항적용받으려함>>"
-  },
-  {
-   "ident": "Je1hangjeokyongsincheong",
-   "term": "<<제1항적용신청>>"
-  },
-  {
-   "ident": "Je1hangje2hojeokyong",
-   "term": "<<제1항제2호적용>>"
-  },
-  {
-   "ident": "Je1hottoneunje3ho",
-   "term": "<<제1호또는제3호>>"
-  },
-  {
-   "ident": "Je1hobangbeop",
-   "term": "<<제1호방법>>"
-  },
-  {
-   "ident": "Je1houigeumaek",
-   "term": "<<제1호의금액>>"
-  },
-  {
-   "ident": "Je1hohaedang",
-   "term": "<<제1호해당>>"
-  },
-  {
    "ident": "Je2bangbeopjeokyong",
    "term": "<<제2방법적용>>"
   },
@@ -4985,72 +4965,12 @@
    "term": "<<제2호방법>>"
   },
   {
-   "ident": "Je32jo",
-   "term": "<<제32조>>"
-  },
-  {
-   "ident": "Je36jo2hangjunyong",
-   "term": "<<제36조2항준용>>"
-  },
-  {
    "ident": "Je3hangsayugigan",
    "term": "<<제3항사유기간>>"
   },
   {
-   "ident": "Je3hangjeokyong",
-   "term": "<<제3항적용>>"
-  },
-  {
    "ident": "Je3hobangbeop",
    "term": "<<제3호방법>>"
-  },
-  {
-   "ident": "Je42jopyeongga",
-   "term": "<<제42조평가>>"
-  },
-  {
-   "ident": "Je42jopyeonggarobalsaeng",
-   "term": "<<제42조평가로발생>>"
-  },
-  {
-   "ident": "Je55joui2jeokyong",
-   "term": "<<제55조의2적용>>"
-  },
-  {
-   "ident": "Je57jogyujeong",
-   "term": "<<제57조규정>>"
-  },
-  {
-   "ident": "Je60joje2hangje1hoseoryu",
-   "term": "<<제60조제2항제1호서류>>"
-  },
-  {
-   "ident": "Je63joui2je2hangje2hohaedang",
-   "term": "<<제63조의2제2항제2호해당>>"
-  },
-  {
-   "ident": "Je64jo2hangjunyongbunnap",
-   "term": "<<제64조2항준용분납>>"
-  },
-  {
-   "ident": "Je64jo2hangjunyongbunnap1",
-   "term": "<<제64조2항준용분납/1>>"
-  },
-  {
-   "ident": "Je66jojunyongjingsu",
-   "term": "<<제66조준용징수>>"
-  },
-  {
-   "ident": "Je73jojeokyongbaeje",
-   "term": "<<제73조적용배제>>"
-  },
-  {
-   "ident": "Je93joguknaewoncheonsodeuk",
-   "term": "<<제93조국내원천소득>>"
-  },
-  {
-   "ident": "Je98joui5haedang",
-   "term": "<<제98조의5해당>>"
   },
   {
    "ident": "Jeoesayu",
@@ -5079,6 +4999,10 @@
   {
    "ident": "Jechulgihan",
    "term": "<<제출기한>>"
+  },
+  {
+   "ident": "JechulgihangyeonggwahuQ",
+   "term": "<<제출기한경과후□>>"
   },
   {
    "ident": "Jechulgihangwanryeonsahang",
@@ -5333,8 +5257,8 @@
    "term": "<<중간예납기간경과/1>>"
   },
   {
-   "ident": "Jungganyenapgigangyeonggwahu2gaewolinae",
-   "term": "<<중간예납기간경과후2개월이내>>"
+   "ident": "JungganyenapgigangyeonggwahuQ",
+   "term": "<<중간예납기간경과후□>>"
   },
   {
    "ident": "Jungganyenapgigangijun",

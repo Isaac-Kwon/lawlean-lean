@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009761
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «감독관청/2» : World → Entity → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «결과공표/1» : World → Entity → Prop
@@ -18,7 +17,6 @@ opaque «과기부인가/1» : World → Entity → Prop
 opaque «교류지원시책/1» : World → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
 opaque «기간내» : World → Entity → Entity → Entity → Prop
-opaque «기한5년마다» : World → Entity → Prop
 opaque «노력/1» : World → Entity → Prop
 opaque «대표/1» : World → Entity → Prop
 opaque «대행/1» : World → Entity → Prop
@@ -82,6 +80,8 @@ opaque «해산사유발생/1» : World → Entity → Prop
 opaque «해산사항» : World → Entity → Prop
 opaque «협동·융합연구» : World → Entity → Prop
 opaque «회계감사받다» : World → Entity → Prop
+
+opaque «기한□마다» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -1262,7 +1262,7 @@ def A12.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 임기 (x 의 임기가 y 년이다), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w y => (∃ t : Entity, ((«임기» w y t) ∧ (∃ auto2 : Entity, ((«3년» w auto2) ∧ («기간/2» w t auto2))))) }
+    act := fun w y => (∃ t : Entity, ((«임기» w y t) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 3 })) ∧ («기간/2» w t auto2))))) }
 
 --| 과학기술분야 정부출연연구기관 등의 설립ㆍ운영 및 육성에 관한 법률 · L009761.A12.P5 · 규범 N5 (obligation)
 --| 임기만료일 3개월 이전에 제2항 절차에 착수; 기한 3개월은 임기만료 전
@@ -1890,7 +1890,7 @@ def A21_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 체계적지원 (지원이 체계적으로 이루어짐 (불확정 개념)), 지원대상 (x 는 연구기관 및 연구회의 운영 및 연구에 관한 것), 연구회 (x 는 연구회), 의견청취 (사건 e 로 x 가 기관 y 의 의견을 듣는다)
     cond := fun w (x, b, e) => ((OT.evaluative "체계적으로" "L009761.A21_3.P1" w e) ∧ («지원대상» w e b) ∧ (∃ y : Entity, ((«연구회» w y) ∧ («의견청취» w e y))))
     --| 행위: 기본계획 (x 는 제21조의3 제1항에 따라 수립되는 기본계획), 수립 (사건 e 로 개체 x 를 수립하거나 확정함), 기본계획포함내용 (c 는 기본계획 x 에 포함되어야 할 내용 항목)
-    act := fun w (x, b, e) => (∃ p : Entity, ((«기본계획» w p) ∧ («수립» w e p) ∧ («기본계획포함내용» w p b) ∧ («기한5년마다» w e))) }
+    act := fun w (x, b, e) => (∃ p : Entity, ((«기본계획» w p) ∧ («수립» w e p) ∧ («기본계획포함내용» w p b) ∧ («기한□마다» (.period { years := 5 }) w e))) }
 
 --| 과학기술분야 정부출연연구기관 등의 설립ㆍ운영 및 육성에 관한 법률 · L009761.A21_3.P2 · 규범 N2 (declaration)
 def A21_3.N2 : NormB (Entity × Entity) :=
@@ -2620,7 +2620,8 @@ def A36.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A31.N1 w (x, i, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 과학기술분야 정부출연연구기관 등의 설립ㆍ운영 및 육성에 관한 법률 · L009761 · 간주 «총장»
 def A33_2.P3 : Deeming :=

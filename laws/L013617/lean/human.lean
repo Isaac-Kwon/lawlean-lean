@@ -37,7 +37,6 @@ opaque «인지/1» : World → Entity → Prop
 opaque «자격» : World → Entity → Prop
 opaque «재정지원/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Prop
-opaque «제18조의2» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «지시따르지아니함/1» : World → Entity → Prop
 opaque «지정/1» : World → Entity → Prop
@@ -50,6 +49,10 @@ opaque «행위» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «협력요청/1» : World → Entity → Prop
 opaque «협의실시/1» : World → Entity → Prop
+
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -72,8 +75,6 @@ opaque «영해사이» : World → Entity → Prop
 opaque «적용대상구역관제선박» : World → Entity → Prop
 
 opaque «영해밖관제선박» : World → Entity → Prop
-
-opaque «제18조의2적용» : World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -447,10 +448,6 @@ opaque «벌금» : World → Entity → Prop
 
 opaque «지시따르지아니함» : World → Entity → Entity → Prop
 
-opaque «징역1년이하» : World → Entity → Prop
-
-opaque «벌금1천만원이하» : World → Entity → Prop
-
 opaque «사람» : World → Entity → Prop
 
 opaque «신고대상» : World → Entity → Prop
@@ -529,11 +526,11 @@ def A3.N2 : NormB (Entity) :=
   { src := "L013617.A3.P2"
     kind := .declaration
     --| 주체: -
-    subject := fun w x => («제18조의2» w x)
+    subject := fun w x => (Quantity.denotes w x (.ref "L013617.A18_2"))
     --| 조건: 영해밖관제선박 (x 는 영해 밖 관제수역에 있는 관제대상선박)
     cond := fun w x => («영해밖관제선박» w x)
     --| 행위: 제18조의2적용 (x 에 대해 제18조의2가 적용됨)
-    act := fun w x => («제18조의2적용» w x) }
+    act := fun w x => («□적용» (.ref "L013617.A18_2") w x) }
 
 --| 선박교통관제에 관한 법률 · L013617.A4 · 규범 N1 (obligation)
 --| 목적 조항(위하여)은 조건으로 두고, 마련 의무의 대상을 시책으로 본다
@@ -1170,8 +1167,9 @@ def A26 : SanctionB :=
     subject := fun w x => (∀ x : Entity, («사람» w x))
     --| 부과 요건: 지시따르지아니함 (사건 e 는 x 가 선박교통관제사의 지시(제14조제1항 본문)에 따르지 아니한 행위), 정당한사유부재 (x 에게 지시에 따르지 아니할 정당한 사유가 없음)
     trigger := fun w x => (∃ e : Entity, ((«지시따르지아니함/1» w e) ∧ Sym.«행위자» w e x ∧ (OT.evaluative "정당한 사유" "L013617.A26" w x)))
-    capOk := fun w x m => ((∃ b : Entity, («징역1년이하» w b)) → m ≤ 0) ∧ ((∃ c : Entity, («벌금1천만원이하» w c)) → m ≤ 10000000)
-    violates := [] }
+    capOk := fun w x m => ((∃ b : Entity, («징역□» (.bound .le (.period { years := 1 })) w b)) → m ≤ 0) ∧ ((∃ c : Entity, («벌금□» (.bound .le (.money 10000000)) w c)) → m ≤ 10000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 선박교통관제에 관한 법률 · L013617 · 과태료 (필수, 해양경찰청장·지방해양경찰청장·해양경찰서장)
 def A27.P1 : SanctionB :=

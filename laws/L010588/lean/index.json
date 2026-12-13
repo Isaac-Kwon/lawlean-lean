@@ -7,31 +7,31 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 128,
+    "end": 127,
     "file": "laws/L010588/lean/human.lean",
-    "start": 118
+    "start": 117
    },
    "name": "Lawlean.Sym.L010588.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 120,
+    "end": 119,
     "file": "laws/L010588/lean/pure.lean",
-    "start": 115
+    "start": 114
    }
   },
   {
    "article": "L010588.A3",
    "human": {
-    "end": 140,
+    "end": 139,
     "file": "laws/L010588/lean/human.lean",
-    "start": 130
+    "start": 129
    },
    "name": "Lawlean.Sym.L010588.A3.N1",
    "norm_id": "A3.N1",
    "pure": {
-    "end": 127,
+    "end": 126,
     "file": "laws/L010588/lean/pure.lean",
-    "start": 122
+    "start": 121
    }
   },
   {
@@ -40,54 +40,16 @@
     "implicit_exists": 2
    },
    "human": {
-    "end": 154,
+    "end": 153,
     "file": "laws/L010588/lean/human.lean",
-    "start": 142
+    "start": 141
    },
    "name": "Lawlean.Sym.L010588.A3.N2",
    "norm_id": "A3.N2",
    "pure": {
-    "end": 135,
+    "end": 134,
     "file": "laws/L010588/lean/pure.lean",
-    "start": 129
-   }
-  },
-  {
-   "article": "L010588.A5_2",
-   "fixes": {
-    "arity_variant": 1,
-    "auto_declared": 2,
-    "shadow": 1
-   },
-   "human": {
-    "end": 166,
-    "file": "laws/L010588/lean/human.lean",
-    "start": 156
-   },
-   "name": "Lawlean.Sym.L010588.A5_2.N1",
-   "norm_id": "A5_2.N1",
-   "pure": {
-    "end": 142,
-    "file": "laws/L010588/lean/pure.lean",
-    "start": 137
-   }
-  },
-  {
-   "article": "L010588.A5_2",
-   "fixes": {
-    "arity_variant": 2
-   },
-   "human": {
-    "end": 177,
-    "file": "laws/L010588/lean/human.lean",
-    "start": 168
-   },
-   "name": "Lawlean.Sym.L010588.A5_2.N2",
-   "norm_id": "A5_2.N2",
-   "pure": {
-    "end": 149,
-    "file": "laws/L010588/lean/pure.lean",
-    "start": 144
+    "start": 128
    }
   },
   {
@@ -98,60 +60,425 @@
     "shadow": 1
    },
    "human": {
-    "end": 189,
+    "end": 165,
     "file": "laws/L010588/lean/human.lean",
-    "start": 179
+    "start": 155
+   },
+   "name": "Lawlean.Sym.L010588.A5_2.N1",
+   "norm_id": "A5_2.N1",
+   "pure": {
+    "end": 141,
+    "file": "laws/L010588/lean/pure.lean",
+    "start": 136
+   }
+  },
+  {
+   "article": "L010588.A5_2",
+   "fixes": {
+    "arity_variant": 2
+   },
+   "human": {
+    "end": 176,
+    "file": "laws/L010588/lean/human.lean",
+    "start": 167
+   },
+   "name": "Lawlean.Sym.L010588.A5_2.N2",
+   "norm_id": "A5_2.N2",
+   "pure": {
+    "end": 148,
+    "file": "laws/L010588/lean/pure.lean",
+    "start": 143
+   }
+  },
+  {
+   "article": "L010588.A5_2",
+   "fixes": {
+    "arity_variant": 1,
+    "shadow": 1
+   },
+   "human": {
+    "end": 188,
+    "file": "laws/L010588/lean/human.lean",
+    "start": 178
    },
    "name": "Lawlean.Sym.L010588.A5_2.N3",
    "norm_id": "A5_2.N3",
    "pure": {
-    "end": 156,
+    "end": 155,
     "file": "laws/L010588/lean/pure.lean",
-    "start": 151
+    "start": 150
    }
   },
   {
    "article": "L010588.A2",
    "human": {
-    "end": 108,
+    "end": 107,
     "file": "laws/L010588/lean/human.lean",
-    "start": 106
+    "start": 105
    },
    "name": "Lawlean.Sym.L010588.공중협박자금",
    "pure": {
-    "end": 107,
+    "end": 106,
     "file": "laws/L010588/lean/pure.lean",
-    "start": 106
+    "start": 105
    }
   },
   {
    "article": "L010588.A2",
    "human": {
-    "end": 112,
+    "end": 111,
     "file": "laws/L010588/lean/human.lean",
-    "start": 110
+    "start": 109
    },
    "name": "Lawlean.Sym.L010588.대량살상무기확산",
    "pure": {
-    "end": 110,
+    "end": 109,
     "file": "laws/L010588/lean/pure.lean",
-    "start": 109
+    "start": 108
    }
   },
   {
    "article": "L010588.A2",
    "human": {
-    "end": 116,
+    "end": 115,
     "file": "laws/L010588/lean/human.lean",
-    "start": 114
+    "start": 113
    },
    "name": "Lawlean.Sym.L010588.대량살상무기확산자금",
    "pure": {
-    "end": 113,
+    "end": 112,
     "file": "laws/L010588/lean/pure.lean",
-    "start": 112
+    "start": 111
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "□□행위": {
+   "decl": "18 18",
+   "uses": [
+    "A5_2.N3 cond 154 186"
+   ]
+  },
+  "□죄": {
+   "decl": "19 19",
+   "uses": [
+    "A3.N2 cond 132 149"
+   ]
+  },
+  "강요또는권유": {
+   "decl": "77 77",
+   "uses": []
+  },
+  "강요또는권유/1": {
+   "decl": "10 10",
+   "uses": [
+    "A5_2.N3 act 155 188"
+   ]
+  },
+  "개인": {
+   "decl": "11 11",
+   "uses": [
+    "A5_2.N1 subject 139 161",
+    "A5_2.N2 subject 146 172",
+    "A5_2.N3 subject 153 184"
+   ]
+  },
+  "개인법인단체": {
+   "decl": "67 67",
+   "uses": [
+    "A5_2.N1 cond 140 163",
+    "A5_2.N2 cond 147 174",
+    "A5_2.N3 cond 154 186"
+   ]
+  },
+  "결의": {
+   "decl": "27 27",
+   "uses": []
+  },
+  "공중협박목적자금조달금지": {
+   "decl": "33 33",
+   "uses": [
+    "A1.N1 act 119 127"
+   ]
+  },
+  "공중협박자금": {
+   "decl": "105 106",
+   "uses": []
+  },
+  "과실": {
+   "decl": "83 83",
+   "uses": []
+  },
+  "과태료부과": {
+   "decl": "97 97",
+   "uses": []
+  },
+  "국민": {
+   "decl": "51 51",
+   "uses": [
+    "A3.N2 alt 134 153"
+   ]
+  },
+  "금융거래등": {
+   "decl": "47 47",
+   "uses": []
+  },
+  "금융거래제한대상자": {
+   "decl": "87 87",
+   "uses": []
+  },
+  "금융회사등": {
+   "decl": "89 89",
+   "uses": []
+  },
+  "기관": {
+   "decl": "49 49",
+   "uses": []
+  },
+  "내용": {
+   "uses": [
+    "A5_2.N1 act 141 165",
+    "A5_2.N2 act 148 176",
+    "A5_2.N3 act 155 188"
+   ]
+  },
+  "대량살상무기확산": {
+   "decl": "108 110",
+   "uses": []
+  },
+  "대량살상무기확산자금": {
+   "decl": "111 114",
+   "uses": []
+  },
+  "대량살상무기확산자금조달금지": {
+   "decl": "35 35",
+   "uses": [
+    "A1.N1 act 119 127"
+   ]
+  },
+  "대통령": {
+   "decl": "79 79",
+   "uses": []
+  },
+  "대통령령": {
+   "decl": "81 81",
+   "uses": []
+  },
+  "목적": {
+   "decl": "31 31",
+   "uses": [
+    "A1.N1 act 119 127"
+   ]
+  },
+  "법률": {
+   "decl": "45 45",
+   "uses": []
+  },
+  "법인": {
+   "decl": "65 65",
+   "uses": []
+  },
+  "부과징수": {
+   "decl": "99 99",
+   "uses": []
+  },
+  "상대방": {
+   "uses": [
+    "A5_2.N1 act 141 165",
+    "A5_2.N3 act 155 188"
+   ]
+  },
+  "안보리결의": {
+   "decl": "39 39",
+   "uses": []
+  },
+  "업무취급": {
+   "decl": "91 91",
+   "uses": []
+  },
+  "영역밖": {
+   "decl": "59 59",
+   "uses": [
+    "A3.N2 alt 134 153"
+   ]
+  },
+  "영역안소재": {
+   "decl": "61 61",
+   "uses": [
+    "A3.N2 alt 134 153"
+   ]
+  },
+  "외국인": {
+   "decl": "53 53",
+   "uses": [
+    "A3.N2 cond 132 149"
+   ]
+  },
+  "외국환거래해당": {
+   "decl": "57 57",
+   "uses": [
+    "A3.N1 cond 125 137"
+   ]
+  },
+  "위임된방법": {
+   "decl": "101 101",
+   "uses": []
+  },
+  "이법": {
+   "decl": "12 12",
+   "uses": [
+    "A1.N1 act 119 127",
+    "A3.N1 subject 124 135",
+    "A3.N2 subject 131 147"
+   ]
+  },
+  "이사": {
+   "decl": "23 23",
+   "uses": []
+  },
+  "이사회": {
+   "decl": "29 29",
+   "uses": []
+  },
+  "이행": {
+   "decl": "25 25",
+   "uses": []
+  },
+  "이행의무": {
+   "decl": "41 41",
+   "uses": []
+  },
+  "자금재산모집": {
+   "decl": "73 73",
+   "uses": []
+  },
+  "자금재산모집/1": {
+   "decl": "13 13",
+   "uses": [
+    "A5_2.N2 act 148 176"
+   ]
+  },
+  "자금재산운반보관": {
+   "decl": "75 75",
+   "uses": []
+  },
+  "자금재산운반보관/1": {
+   "decl": "14 14",
+   "uses": [
+    "A5_2.N2 act 148 176"
+   ]
+  },
+  "자금재산제공": {
+   "decl": "71 71",
+   "uses": []
+  },
+  "자금재산제공/1": {
+   "decl": "15 15",
+   "uses": [
+    "A5_2.N1 act 141 165"
+   ]
+  },
+  "재산": {
+   "decl": "16 16",
+   "uses": [
+    "A5_2.N1 cond 140 163",
+    "A5_2.N2 cond 147 174",
+    "공중협박자금 - 106 107",
+    "대량살상무기확산자금 - 112 115"
+   ]
+  },
+  "재외공관등": {
+   "decl": "63 63",
+   "uses": [
+    "A3.N2 alt 134 153"
+   ]
+  },
+  "적용": {
+   "decl": "55 55",
+   "uses": [
+    "A3.N1 act 126 139",
+    "A3.N2 act 133 151"
+   ]
+  },
+  "정알면서목적": {
+   "decl": "69 69",
+   "uses": [
+    "A5_2.N1 cond 140 163",
+    "A5_2.N2 cond 147 174",
+    "A5_2.N3 cond 154 186"
+   ]
+  },
+  "제1항제2항행위": {
+   "decl": "18 18",
+   "uses": [
+    "A5_2.N3 cond 154 186"
+   ]
+  },
+  "제6조1항죄": {
+   "decl": "19 19",
+   "uses": [
+    "A3.N2 cond 132 149"
+   ]
+  },
+  "종사자": {
+   "decl": "95 95",
+   "uses": []
+  },
+  "테러자금국제협약": {
+   "decl": "37 37",
+   "uses": []
+  },
+  "행위": {
+   "decl": "43 43",
+   "uses": [
+    "A5_2.N3 cond 154 186",
+    "대량살상무기확산 - 109 111"
+   ]
+  },
+  "행위2조1호": {
+   "decl": "20 20",
+   "uses": [
+    "A5_2.N1 cond 140 163",
+    "A5_2.N2 cond 147 174"
+   ]
+  },
+  "행위2조1호와": {
+   "decl": "21 21",
+   "uses": [
+    "A5_2.N1 cond 140 163",
+    "A5_2.N2 cond 147 174"
+   ]
+  },
+  "행위□": {
+   "decl": "20 20",
+   "uses": [
+    "A5_2.N1 cond 140 163",
+    "A5_2.N2 cond 147 174"
+   ]
+  },
+  "행위□와": {
+   "decl": "21 21",
+   "uses": [
+    "A5_2.N1 cond 140 163",
+    "A5_2.N2 cond 147 174"
+   ]
+  },
+  "행위자": {
+   "uses": [
+    "A3.N2 cond 132 149",
+    "A5_2.N1 act 141 165",
+    "A5_2.N2 act 148 176",
+    "A5_2.N3 act 155 188"
+   ]
+  },
+  "허가": {
+   "decl": "93 93",
+   "uses": []
+  },
+  "회사": {
+   "decl": "85 85",
+   "uses": []
+  }
+ }
 }

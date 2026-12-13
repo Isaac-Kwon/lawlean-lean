@@ -5,28 +5,44 @@
    "term": "<<100인또는100분의3>>"
   },
   {
-   "ident": "T2ju",
-   "term": "<<2주>>"
-  },
-  {
-   "ident": "T2juilinae",
-   "term": "<<2주일이내>>"
-  },
-  {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T5il",
-   "term": "<<5일>>"
-  },
-  {
-   "ident": "T6gaewol",
-   "term": "<<6개월>>"
-  },
-  {
    "ident": "DelegatedJohapseongeogwanriwiwonhoeguseong",
    "term": "<<delegated_조합선거관리위원회구성>>"
+  },
+  {
+   "ident": "QQJunyong",
+   "term": "<<□□준용>>"
+  },
+  {
+   "ident": "QBoho",
+   "term": "<<□보호>>"
+  },
+  {
+   "ident": "QBulgu",
+   "term": "<<□불구>>"
+  },
+  {
+   "ident": "QSaeop",
+   "term": "<<□사업>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QJoe",
+   "term": "<<□죄>>"
+  },
+  {
+   "ident": "QChulja",
+   "term": "<<□출자>>"
+  },
+  {
+   "ident": "QHaengwi",
+   "term": "<<□행위>>"
+  },
+  {
+   "ident": "QHaengwi11",
+   "term": "<<□행위/1.1>>"
   },
   {
    "ident": "Gaip",
@@ -193,12 +209,8 @@
    "term": "<<개인정보처리자>>"
   },
   {
-   "ident": "Gaechoe30iljeon",
-   "term": "<<개최30일전>>"
-  },
-  {
-   "ident": "Gaehoe7iljeon",
-   "term": "<<개회7일전>>"
+   "ident": "GaehoeQJeon",
+   "term": "<<개회□전>>"
   },
   {
    "ident": "Gaehoejeonnalkkaji",
@@ -551,10 +563,6 @@
   {
    "ident": "Gongjikseongeogwanyeo",
    "term": "<<공직선거관여>>"
-  },
-  {
-   "ident": "Gongjikseongeobeop262joui2boho",
-   "term": "<<공직선거법262조의2보호>>"
   },
   {
    "ident": "Gongtak",
@@ -1337,8 +1345,8 @@
    "term": "<<변경등기신청서>>"
   },
   {
-   "ident": "Byeongyeongdeunggijanyeoimgi2nyeonmiman",
-   "term": "<<변경등기잔여임기2년미만>>"
+   "ident": "ByeongyeongdeunggijanyeoimgiQ",
+   "term": "<<변경등기잔여임기□>>"
   },
   {
    "ident": "Byeongyeongjeungmyeongseoryu",
@@ -2357,6 +2365,10 @@
    "term": "<<신청일/1>>"
   },
   {
+   "ident": "SincheongilQ",
+   "term": "<<신청일□>>"
+  },
+  {
    "ident": "Sincheongjeopsu",
    "term": "<<신청접수>>"
   },
@@ -2613,16 +2625,16 @@
    "term": "<<운용사업>>"
   },
   {
+   "ident": "WibanQ",
+   "term": "<<위반□>>"
+  },
+  {
    "ident": "Wibansayu",
    "term": "<<위반사유>>"
   },
   {
    "ident": "Wibanseongo",
    "term": "<<위반선고>>"
-  },
-  {
-   "ident": "Wibanje3jo2hang",
-   "term": "<<위반제3조2항>>"
   },
   {
    "ident": "Wibanjomun",
@@ -2809,8 +2821,8 @@
    "term": "<<의결일>>"
   },
   {
-   "ident": "Uigyeolilttoneunseongeoilbuteo1gaewolinae",
-   "term": "<<의결일또는선거일부터1개월이내>>"
+   "ident": "UigyeolilttoneunseongeoilbuteoQ",
+   "term": "<<의결일또는선거일부터□>>"
   },
   {
    "ident": "Uigyeoljeongjoksujunyong",
@@ -3069,8 +3081,8 @@
    "term": "<<임기>>"
   },
   {
-   "ident": "Imgi2nyeon",
-   "term": "<<임기2년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
    "ident": "Imgigigan",
@@ -3081,8 +3093,8 @@
    "term": "<<임기만료일>>"
   },
   {
-   "ident": "Imgijaeseoljeong2nyeon",
-   "term": "<<임기재설정2년>>"
+   "ident": "ImgijaeseoljeongQ",
+   "term": "<<임기재설정□>>"
   },
   {
    "ident": "Imgijungsajik",
@@ -3217,12 +3229,8 @@
    "term": "<<잉여금배당>>"
   },
   {
-   "ident": "Ingyeogeumui10bunui1isang",
-   "term": "<<잉여금의10분의1이상>>"
-  },
-  {
-   "ident": "Ingyeogeumui5bunui1isang",
-   "term": "<<잉여금의5분의1이상>>"
+   "ident": "IngyeogeumuiQ",
+   "term": "<<잉여금의□>>"
   },
   {
    "ident": "Jagyeokjeungmyeongseoryu",
@@ -3277,8 +3285,8 @@
    "term": "<<자기자본/1>>"
   },
   {
-   "ident": "Jagijabon3bae",
-   "term": "<<자기자본3배>>"
+   "ident": "JagijabonQ",
+   "term": "<<자기자본□>>"
   },
   {
    "ident": "Jagijabonguseong",
@@ -3669,64 +3677,8 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je108josaeop",
-   "term": "<<제108조사업>>"
-  },
-  {
-   "ident": "Je132jojoe",
-   "term": "<<제132조죄>>"
-  },
-  {
-   "ident": "Je1hangchulja",
-   "term": "<<제1항출자>>"
-  },
-  {
-   "ident": "Je1hanghaengwi",
-   "term": "<<제1항행위>>"
-  },
-  {
-   "ident": "Je1hanghaengwi1",
-   "term": "<<제1항행위/1>>"
-  },
-  {
-   "ident": "Je20joje5hang",
-   "term": "<<제20조제5항>>"
-  },
-  {
-   "ident": "Je25jobulgu",
-   "term": "<<제25조불구>>"
-  },
-  {
-   "ident": "Je2hangje3hangjunyong",
-   "term": "<<제2항제3항준용>>"
-  },
-  {
    "ident": "Je40jo2hang4hang8hangwiban",
    "term": "<<제40조2항4항8항위반>>"
-  },
-  {
-   "ident": "Je40jo3hangwiban",
-   "term": "<<제40조3항위반>>"
-  },
-  {
-   "ident": "Je40jo9hangwiban",
-   "term": "<<제40조9항위반>>"
-  },
-  {
-   "ident": "Je40jowiban",
-   "term": "<<제40조위반>>"
-  },
-  {
-   "ident": "Je40joui2wiban",
-   "term": "<<제40조의2위반>>"
-  },
-  {
-   "ident": "Je46josaeop",
-   "term": "<<제46조사업>>"
-  },
-  {
-   "ident": "Je7jowiban",
-   "term": "<<제7조위반>>"
   },
   {
    "ident": "Jegong",
@@ -3757,8 +3709,8 @@
    "term": "<<제명사유통지>>"
   },
   {
-   "ident": "Jemyeonghu2nyeonmigyeonggwa",
-   "term": "<<제명후2년미경과>>"
+   "ident": "JemyeonghuQMigyeonggwa",
+   "term": "<<제명후□미경과>>"
   },
   {
    "ident": "Jecheong",
@@ -3993,8 +3945,8 @@
    "term": "<<종사>>"
   },
   {
-   "ident": "Jongjeonnameunimgi2nyeonchogwa",
-   "term": "<<종전남은임기2년초과>>"
+   "ident": "JongjeonnameunimgiQ",
+   "term": "<<종전남은임기□>>"
   },
   {
    "ident": "Joeseongo",
@@ -4545,8 +4497,8 @@
    "term": "<<청구서수령/1>>"
   },
   {
-   "ident": "Cheongguseosuryeongilbuteo3gaewolinae",
-   "term": "<<청구서수령일부터3개월이내>>"
+   "ident": "CheongguseosuryeongilbuteoQ",
+   "term": "<<청구서수령일부터□>>"
   },
   {
    "ident": "Cheongguiteum",
@@ -4613,8 +4565,8 @@
    "term": "<<총회>>"
   },
   {
-   "ident": "Chonghoegaechoe10iljeon",
-   "term": "<<총회개최10일전>>"
+   "ident": "ChonghoegaechoeQJeon",
+   "term": "<<총회개최□전>>"
   },
   {
    "ident": "Chonghoegaechoebulneung",

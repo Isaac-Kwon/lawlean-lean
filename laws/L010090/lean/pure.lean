@@ -43,7 +43,6 @@ opaque Jachepyeonggasilsi1 : World → Entity → Prop
 opaque Jachepyeonggasilsigyehoeksurip1 : World → Entity → Prop
 opaque Jang : World → Entity → Entity → Prop
 opaque Jeomgeom1 : World → Entity → Prop
-opaque Je1hangettareum : World → Entity → Prop
 opaque Jegong1 : World → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Jechul4 : World → Entity → Entity → Entity → Entity → Prop
@@ -67,6 +66,9 @@ opaque Hwaksan1 : World → Entity → Prop
 opaque Hwaldong : World → Entity → Prop
 opaque Hwalyongganeung : World → Entity → Prop
 opaque Hyoyulchujinpilyo : World → Entity → Entity → Prop
+
+opaque QEttareum : Quantity.Value → World → Entity → Prop
+opaque JongryohuQ : Quantity.Value → World → Entity → Entity → Prop
 
 opaque Sangho : World → Entity → Entity → Prop
 
@@ -333,8 +335,6 @@ opaque Jeonghada : World → Entity → Entity → Prop
 opaque Saeophwa : World → Entity → Prop
 
 opaque Gisulijeon : World → Entity → Prop
-
-opaque Gwangyeje1hangdaesang : World → Entity → Prop
 
 opaque Jibangjachidanche : World → Entity → Prop
 
@@ -718,7 +718,7 @@ def A5.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L010090.A5.P2"
     kind := .obligation
     subject := fun w (x, a, p) => ((Junganghaengjeonggigwanjang w x) ∨ (Yeonguhoe w x))
-    cond := fun w (x, a, p) => (∃ p : Entity, (((Gigwanunyeonggyehoek w p) ∨ (Yeongusaeopgyehoek w p)) ∧ (Surip w a p) ∧ Sym.Actor w a x ∧ (Je1hangettareum w p)))
+    cond := fun w (x, a, p) => (∃ p : Entity, (((Gigwanunyeonggyehoek w p) ∨ (Yeongusaeopgyehoek w p)) ∧ (Surip w a p) ∧ Sym.Actor w a x ∧ (QEttareum (.ref "L010090.A5.P1") w p)))
     act := fun w (x, a, p) => (∃ e : Entity, ((Uigyeoncheongchwi1 w e) ∧ Sym.Actor w e x ∧ (∃ auto17 : Entity, ((Gwahakgisuljeongbotongsinbujanggwan w auto17) ∧ Sym.Recipient w e auto17)))) }
 
 def A5.N3 : NormB (Entity × Entity × Entity) :=
@@ -1073,7 +1073,7 @@ def A19.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L010090.A19.P2"
     kind := .obligation
     subject := fun w (x, k, c, a) => (Junganghaengjeonggigwanjang w x)
-    cond := fun w (x, k, c, a) => ((Yeongugaebalsaeop w k) ∧ (Jongryo w k) ∧ (Sym.evaluative2 "종료된 이후 5년 이내에" "L010090.A19.P2" w a k))
+    cond := fun w (x, k, c, a) => ((Yeongugaebalsaeop w k) ∧ (Jongryo w k) ∧ (JongryohuQ (.bound .le (.period { years := 5 })) w a k))
     act := fun w (x, k, c, a) => (∃ e : Entity, ((Silsi1 w e) ∧ Sym.Actor w e x ∧ Sym.Content w e c ∧ (Hyogwaseongbunseok w c k))) }
 
 def A19.N3 : NormB (Entity × Entity) :=

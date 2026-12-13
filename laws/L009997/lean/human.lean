@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009997
 open Lawlean Lawlean.Sym
 
-opaque «7일» : World → Entity → Prop
 opaque «고위공직자범죄수사처소속» : World → Entity → Prop
 opaque «고지/3» : World → Entity → Entity → Entity → Prop
 opaque «고지하다/1» : World → Entity → Prop
@@ -49,9 +48,6 @@ opaque «적용대상» : World → Entity → Entity → Prop
 opaque «정당후원회법인단체» : World → Entity → Prop
 opaque «정지» : World → Entity → Prop
 opaque «정지결정취소/1» : World → Entity → Prop
-opaque «제12조1항재산» : World → Entity → Prop
-opaque «제1항청구» : World → Entity → Prop
-opaque «제1항청구를받은» : World → Entity → Prop
 opaque «제3자참가» : World → Entity → Entity → Prop
 opaque «제출하다/1» : World → Entity → Prop
 opaque «존속대상» : World → Entity → Entity → Prop
@@ -79,6 +75,15 @@ opaque «피고인/1» : World → Entity → Prop
 opaque «피고인사건/1» : World → Entity → Prop
 opaque «형사소송법적용» : World → Entity → Prop
 opaque «효력발생/1» : World → Entity → Prop
+
+opaque «□대상» : Quantity.Value → World → Entity → Prop
+opaque «□명령» : Quantity.Value → World → Entity → Prop
+opaque «□몰수면제» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□예외» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□재산» : Quantity.Value → World → Entity → Prop
+opaque «□처분» : Quantity.Value → World → Entity → Prop
+opaque «□청구» : Quantity.Value → World → Entity → Prop
+opaque «□청구를받은» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -139,8 +144,6 @@ opaque «추징» : World → Entity → Prop
 opaque «몰수가능» : World → Entity → Prop
 
 opaque «가액» : World → Entity → Entity → Prop
-
-opaque «제3조2항몰수면제» : World → Entity → Entity → Prop
 
 opaque «인정» : World → Entity → Entity → Prop
 
@@ -390,8 +393,6 @@ opaque «신청하다» : World → Entity → Entity → Prop
 
 opaque «송부하다» : World → Entity → Entity → Entity → Prop
 
-opaque «제1항처분» : World → Entity → Prop
-
 opaque «관할법원판사» : World → Entity → Entity → Prop
 
 opaque «대응법원판사» : World → Entity → Entity → Prop
@@ -421,8 +422,6 @@ opaque «몰수보전재산» : World → Entity → Prop
 opaque «보전이후» : World → Entity → Entity → Prop
 
 opaque «몰수효력발생» : World → Entity → Entity → Prop
-
-opaque «제36조예외» : World → Entity → Entity → Prop
 
 opaque «담보권실행처분» : World → Entity → Entity → Prop
 
@@ -546,8 +545,6 @@ opaque «몰수보전대상» : World → Entity → Prop
 
 opaque «유체동산» : World → Entity → Prop
 
-opaque «제27조대상» : World → Entity → Prop
-
 opaque «압류명령» : World → Entity → Prop
 
 opaque «영수» : World → Entity → Entity → Prop
@@ -624,8 +621,6 @@ opaque «특정재산» : World → Entity → Prop
 
 opaque «추징보전명령서기재» : World → Entity → Entity → Prop
 
-opaque «제22조제4항준용» : World → Entity → Prop
-
 opaque «기소전추징보전청구» : World → Entity → Entity → Prop
 
 opaque «추징보전» : World → Entity → Prop
@@ -701,8 +696,6 @@ opaque «추징보전효력규정» : World → Entity → Prop
 opaque «추징보전해방금공탁» : World → Entity → Entity → Prop
 
 opaque «정지취소조치» : World → Entity → Entity → Prop
-
-opaque «제43조명령» : World → Entity → Prop
 
 opaque «소송기록» : World → Entity → Entity → Prop
 
@@ -836,7 +829,7 @@ def A6.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, i, c) => («법원» w x)
     --| 조건: 불법재산 (x 는 불법재산 (불법정치자금등 및 그에서 유래한 재산)), 몰수가능 (x 는 몰수할 수 있는 재산 (불법재산 여부 포함)), 제3조2항몰수면제 (제3조제2항에 따라 재산 x 를 몰수하지 아니하는 사정이 성립함 (범인 외 자의 권리 등 사정 포함)), 범인 (x 는 범죄 y 의 범인), 가액 (c 는 재산 x 의 가액)
-    cond := fun w (x, i, c) => (∃ y : Entity, ((«불법재산» w i) ∧ (¬ («몰수가능» w i) ∨ («제3조2항몰수면제» w x i)) ∧ («범인» w y i) ∧ («가액» w c i)))
+    cond := fun w (x, i, c) => (∃ y : Entity, ((«불법재산» w i) ∧ (¬ («몰수가능» w i) ∨ («□몰수면제» (.ref "L009997.A3.P2") w x i)) ∧ («범인» w y i) ∧ («가액» w c i)))
     --| 행위: 추징 (x 는 몰수할 수 없을 때의 추징)
     act := fun w (x, i, c) => (∃ y : Entity, (∃ e : Entity, ((«추징» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c))) }
 
@@ -935,7 +928,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 참가신청 (x 는 제3자의 형사사건절차 참가신청), 서면 (x 는 서면)
     act := fun w (x, i, e) => (∃ e c : Entity, ((«참가신청» w c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e e ∧ Sym.«내용» w e c ∧ («서면» w c)))
     --| 면제: 제1심재판전 (사건 e 이 제1심 재판 이전 시점), 고지공고있음 (제12조제1항·제2항의 고지 또는 공고가 사건 e 로 있었음), 기간14일이내 (고지·공고일로부터 14일 이내)
-    exempt := fun w (x, i, e) => (¬ («제1심재판전» w e) ∧ ¬ («고지공고있음» w e i) ∧ ¬ (Sym.evaluative2 "14일 이내" "L009997.A13.P1" w e i)) }
+    exempt := fun w (x, i, e) => (¬ («제1심재판전» w e) ∧ ¬ («고지공고있음» w e i) ∧ ¬ (Quantity.span .le ({ days := 14 }) w e i)) }
 
 --| 불법정치자금 등의 몰수에 관한 특례법 · L009997.A13.P2 · 규범 N2 (obligation)
 --| 송부 주체는 신청을 받은 법원, 수신 법원은 이송받은 법원
@@ -1160,7 +1153,7 @@ def A20.N2 : NormB (Entity × Entity) :=
     --| 주체: 제3자 (피고인 외의 자로서 재산 또는 그 위 권리를 가진 자)
     subject := fun w (x, i) => («제3자» w x)
     --| 조건: -
-    cond := fun w (x, i) => ((«재산몰수절차» w i) ∧ («제12조1항재산» w i))
+    cond := fun w (x, i) => ((«재산몰수절차» w i) ∧ («□재산» (.ref "L009997.A12.P1") w i))
     --| 행위: -
     act := fun w (x, i) => («형사소송법적용» w i)
     --| 면제: 특별규정 (x 는 이 법의 특별한 규정)
@@ -1259,7 +1252,7 @@ def A23.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 검사 (x 는 검사)
     subject := fun w (x, e, k) => («검사» w x)
     --| 조건: 제1항처분 (x 는 제22조 제1항 또는 제2항의 몰수보전 처분)
-    cond := fun w (x, e, k) => ((«제1항처분» w e) ∧ («사유» w e))
+    cond := fun w (x, e, k) => ((«□처분» (.ref "L009997.A23.P1") w e) ∧ («사유» w e))
     --| 행위: 청구하다 (x 가 y 를 청구한다), 처분받다 (x 가 y 처분을 받는다)
     act := fun w (x, e, k) => (∃ c : Entity, ((«청구하다» w x c) ∧ («처분받다» w x e))) }
 
@@ -1271,7 +1264,7 @@ def A23.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사법경찰관 (x 는 사법경찰관)
     subject := fun w (x, e, k) => («사법경찰관» w x)
     --| 조건: 제1항처분 (x 는 제22조 제1항 또는 제2항의 몰수보전 처분)
-    cond := fun w (x, e, k) => («제1항처분» w e)
+    cond := fun w (x, e, k) => («□처분» (.ref "L009997.A23.P1") w e)
     --| 행위: 신청하다 (x 가 y 에게 신청한다), 처분받다 (x 가 y 처분을 받는다)
     act := fun w (x, e, k) => (∃ c : Entity, ((«신청하다» w x c) ∧ («처분받다» w x e))) }
 
@@ -1295,7 +1288,7 @@ def A23.N4 : NormB (Entity × Entity) :=
     --| 주체: 검사 (x 는 검사)
     subject := fun w (x, e) => («검사» w x)
     --| 조건: -
-    cond := fun w (x, e) => («제1항청구» w e)
+    cond := fun w (x, e) => («□청구» (.ref "L009997.A23.P1") w e)
     --| 행위: 관할법원판사 (x 판사는 사건 e 를 관할하는 지방법원 또는 지원 소속 판사), 청구하다 (x 가 y 를 청구한다)
     act := fun w (x, e) => (∃ p : Entity, ((«관할법원판사» w p e) ∧ («청구하다» w e p))) }
 
@@ -1306,7 +1299,7 @@ def A23.N5 : NormB (Entity × Entity) :=
     --| 주체: 검사 (x 는 검사)
     subject := fun w (x, e) => («검사» w x)
     --| 조건: -
-    cond := fun w (x, e) => ((«제1항청구» w e) ∧ («고위공직자범죄수사처소속» w x))
+    cond := fun w (x, e) => ((«□청구» (.ref "L009997.A23.P1") w e) ∧ («고위공직자범죄수사처소속» w x))
     --| 행위: 대응법원판사 (x 판사는 고위공직자범죄수사처 검사에 대응하는 법원의 판사), 청구하다 (x 가 y 를 청구한다)
     act := fun w (x, e) => (∃ p : Entity, ((«대응법원판사» w p x) ∧ («청구하다» w e p))) }
 
@@ -1317,7 +1310,7 @@ def A23.N6 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («판사» w x)
     --| 조건: -
-    cond := fun w (x, e) => («제1항청구를받은» w e)
+    cond := fun w (x, e) => («□청구를받은» (.ref "L009997.A23.P1") w e)
     --| 행위: 몰수보전권한 (x 판사가 y 몰수보전에 관하여 법원 또는 재판장과 동일한 권한을 가진다), 몰수보전 (x 는 몰수보전의 대상이 되는 재산), 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부)), 재판장 (x 는 재판부 y 의 재판장)
     act := fun w (x, e) => ((∃ auto7 : Entity, ((«몰수보전» w auto7) ∧ («몰수보전권한» w x auto7))) ∧ (∃ auto8 : Entity, ((«법원» w auto8) ∧ («동일권한» w x auto8))) ∧ (∃ auto9 : Entity, ((«재판장/1» w auto9) ∧ («동일권한» w x auto9)))) }
 
@@ -1335,7 +1328,7 @@ def A23.N7 : NormB (Entity × Entity × Entity) :=
     --| 면제: 소재불명 (참가인의 소재를 알 수 없는 때)
     exempt := fun w (x, e, y) => ((OT.evaluative "참가인의 소재를 알 수 없는 때" "L009997.A15.P2" w y) ∨ («통지불능사유» w y))
     --| 대체 이행: 게시하다 (x 가 y 를 z 기간 게시장에 게시한다), 공고하다 (사건 e 에서 행위자 x 가 제1항 각 호 사항을 관보·일간신문에 게재하고 게시장에 14일간 게시한다)
-    alt := fun w (x, e, y) => (∃ g : Entity, ((∃ auto10 : Entity, ((«7일» w auto10) ∧ («게시하다» w x g auto10))) ∧ («공고하다» w x g))) }
+    alt := fun w (x, e, y) => (∃ g : Entity, ((∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { days := 7 })) ∧ («게시하다» w x g auto10))) ∧ («공고하다» w x g))) }
 
 --| 불법정치자금 등의 몰수에 관한 특례법 · L009997.A24.P1 · 규범 N1 (declaration)
 --| 집행 주체가 검사의 지휘라는 선언
@@ -1373,7 +1366,7 @@ def A25.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 몰수효력발생 (처분 e 가 재산 i 의 몰수에 대해 효력을 발생함)
     act := fun w (i, e, b) => ¬ («몰수효력발생» w e i)
     --| 면제: 제36조예외 (처분 e 가 제36조제1항 본문 또는 준용 경우에 해당함), 담보권실행처분 (처분 e 가 몰수보전명령에 대항할 수 있는 담보권 실행으로서의 처분임)
-    exempt := fun w (i, e, b) => ((«제36조예외» w e i) ∨ («담보권실행처분» w e i)) }
+    exempt := fun w (i, e, b) => ((«□예외» (.ref "L009997.A36") w e i) ∨ («담보권실행처분» w e i)) }
 
 --| 불법정치자금 등의 몰수에 관한 특례법 · L009997.A26.P1 · 규범 N1 (declaration)
 --| 부동산의 몰수보전은 처분을 금지하는 취지의 몰수보전명령에 의한다
@@ -1569,7 +1562,7 @@ def A32.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 몰수보전명령 (x 는 몰수보전명령 (처분을 금지하는 취지의 명령))
     subject := fun w (o, k, r, d) => («몰수보전명령» w o)
     --| 조건: 공소기각재판 (재판 r 은 형사소송법 제327조제8호에 의한 공소기각의 재판), 재판확정 (재판 r 이 확정된 사건 k), 확정일 (재판 r 이 확정된 날 d), 공소제기 (사건 k 에 대하여 공소가 제기된 사건), 30일이내 (30일 이내)
-    cond := fun w (o, k, r, d) => (Sym.«대상» w o k ∧ («공소기각재판» w r k) ∧ («재판확정» w r k) ∧ («확정일» w r d) ∧ ¬ (∃ s : Entity, ((«공소제기» w s k) ∧ (Sym.evaluative2 "30일 이내" "L009997.A32.P2" w d s))))
+    cond := fun w (o, k, r, d) => (Sym.«대상» w o k ∧ («공소기각재판» w r k) ∧ («재판확정» w r k) ∧ («확정일» w r d) ∧ ¬ (∃ s : Entity, ((«공소제기» w s k) ∧ (Quantity.span .le ({ days := 30 }) w d s))))
     --| 행위: 효력상실 (e 는 명령 o 의 효력을 잃는 사건)
     act := fun w (o, k, r, d) => (∃ e : Entity, («효력상실» w e o)) }
 
@@ -1593,7 +1586,7 @@ def A34.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, k, a) => True
     --| 조건: 몰수보전대상 (x 는 몰수보전의 대상이 된 재산), 부동산 (x 는 토지 및 그 정착물), 제27조대상 (x 는 제27조에 규정된 선박·항공기·자동차·건설기계), 강제경매개시 (x 에 대해 강제경매개시결정이 됨), 유체동산 (x 는 유체동산), 압류 (x 에 대해 강제집행에 의한 압류가 됨)
-    cond := fun w (x, i, k, a) => ((«몰수보전대상» w i) ∧ ((«부동산» w i) ∨ («제27조대상» w i)) ∧ ((«강제경매개시» w i) ∨ ((«유체동산» w i) ∧ («압류» w i))))
+    cond := fun w (x, i, k, a) => ((«몰수보전대상» w i) ∧ ((«부동산» w i) ∨ («□대상» (.ref "L009997.A27") w i)) ∧ ((«강제경매개시» w i) ∨ ((«유체동산» w i) ∧ («압류» w i))))
     --| 행위: 환가절차진행 (x 에 대한 강제집행 환가절차를 진행함)
     act := fun w (x, i, k, a) => ¬ («환가절차진행» w i)
     --| 면제: 몰수보전실효 (x 에 대한 몰수보전이 실효됨)
@@ -1893,7 +1886,7 @@ def A48.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 추징보전명령 (x 는 추징보전명령), 실효 (x 는 실효된 몰수보전), 추징보전해방금공탁 (사건 k 에서 추징보전해방금이 공탁됨 (c 는 금액 또는 대상))
     cond := fun w (x, k, e) => (∃ c : Entity, ((«추징보전명령» w k) ∧ ((«실효» w k) ∨ («추징보전해방금공탁» w k c))))
     --| 행위: 제43조명령 (x 는 제43조제1항의 명령 (검사의 추징보전명령)), 취소 (x 는 취소의 의사표시), 신속 (신속하게), 정지취소조치 (사건 e 는 추징보전집행의 정지 또는 취소를 위한 조치)
-    act := fun w (x, k, e) => (∃ m : Entity, ((«제43조명령» w m) ∧ (∃ f : Entity, ((«취소» w f) ∧ Sym.«대상» w f m ∧ Sym.«행위자» w f x ∧ (Sym.evaluative2 "신속하게" "L009997.A48" w e f) ∧ («정지취소조치» w e k) ∧ Sym.«행위자» w e x)))) }
+    act := fun w (x, k, e) => (∃ m : Entity, ((«□명령» (.ref "L009997.A43") w m) ∧ (∃ f : Entity, ((«취소» w f) ∧ Sym.«대상» w f m ∧ Sym.«행위자» w f x ∧ (Sym.evaluative2 "신속하게" "L009997.A48" w e f) ∧ («정지취소조치» w e k) ∧ Sym.«행위자» w e x)))) }
 
 --| 불법정치자금 등의 몰수에 관한 특례법 · L009997.A50 · 규범 N1 (obligation)
 --| 조건의 세 부류를 선언적 등위로 묶음; 상소제기기간 내 사건과 상소미제기 사건은 중첩 가능

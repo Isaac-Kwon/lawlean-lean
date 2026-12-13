@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012153
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «검사/2» : World → Entity → Entity → Prop
@@ -40,6 +37,9 @@ opaque «출연기부/1» : World → Entity → Prop
 opaque «파견승인/1» : World → Entity → Prop
 opaque «파견요청/1» : World → Entity → Prop
 opaque «효력유지/1» : World → Entity → Prop
+
+opaque «공공기관해임후□» : Quantity.Value → World → Entity → Prop
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «보전» : World → Entity → Entity → Prop
 
@@ -132,8 +132,6 @@ opaque «사람» : World → Entity → Prop
 opaque «공무원» : World → Entity → Prop
 
 opaque «결격사유» : World → Entity → Prop
-
-opaque «공공기관해임후3년내» : World → Entity → Prop
 
 opaque «당연퇴직» : World → Entity → Entity → Prop
 
@@ -325,7 +323,7 @@ def «정관임원» : World → Entity → Prop :=
 
 --| 국립해양생물자원관의 설립 및 운영에 관한 법률 · L012153.A9.P1 · 정의 «임원결격»
 def «임원결격» : World → Entity → Prop :=
-  fun w x => ((«결격사유» w x) ∨ («공공기관해임후3년내» w x))
+  fun w x => ((«결격사유» w x) ∨ («공공기관해임후□» (.bound .le (.period { years := 3 })) w x))
 
 --| 국립해양생물자원관의 설립 및 운영에 관한 법률 · L012153.A1 · 규범 N1 (constitutive)
 --| 설립 자동 효과, 원문상 주체는 이 법
@@ -431,7 +429,7 @@ def A7.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기기간 (c 는 관장 x 의 임기로 기간 y 가 정해져 있다)
-    act := fun w x => (∃ auto7 : Entity, ((«3년» w auto7) ∧ («임기기간» w x auto7))) }
+    act := fun w x => (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 3 })) ∧ («임기기간» w x auto7))) }
 
 --| 국립해양생물자원관의 설립 및 운영에 관한 법률 · L012153.A7.P1 · 규범 N2 (permission)
 --| 1년 단위 연임 가능
@@ -443,7 +441,7 @@ def A7.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 연임가능 (x 의 임기는 단위 기간마다 연임될 수 있다)
-    act := fun w x => (∃ auto8 : Entity, ((«1년» w auto8) ∧ («연임가능» w x auto8))) }
+    act := fun w x => (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 1 })) ∧ («연임가능» w x auto8))) }
 
 --| 국립해양생물자원관의 설립 및 운영에 관한 법률 · L012153.A7.P2 · 규범 N3 (constitutive)
 --| 이사와 감사의 임기를 2년으로 정함; 민법 이사·감사 정의 차용
@@ -455,7 +453,7 @@ def A7.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기기간 (c 는 관장 x 의 임기로 기간 y 가 정해져 있다)
-    act := fun w x => (∃ auto9 : Entity, ((«2년» w auto9) ∧ («임기기간» w x auto9))) }
+    act := fun w x => (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 2 })) ∧ («임기기간» w x auto9))) }
 
 --| 국립해양생물자원관의 설립 및 운영에 관한 법률 · L012153.A7.P2 · 규범 N4 (permission)
 --| 이사·감사 1년 단위 연임 가능
@@ -467,7 +465,7 @@ def A7.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 연임가능 (x 의 임기는 단위 기간마다 연임될 수 있다)
-    act := fun w x => (∃ auto10 : Entity, ((«1년» w auto10) ∧ («연임가능» w x auto10))) }
+    act := fun w x => (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 1 })) ∧ («연임가능» w x auto10))) }
 
 --| 국립해양생물자원관의 설립 및 운영에 관한 법률 · L012153.A7.P3 · 규범 N5 (constitutive)
 --| 사임 등으로 선임된 임원의 임기는 새로 시작됨
@@ -769,7 +767,7 @@ def A12.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 자원관관장 (x 는 자원관의 관장)
     subject := fun w (x, e, a) => («자원관관장» w x)
     --| 조건: 대통령령위임, 회계연도종료후2월이내 (사건 e 가 회계연도 a 종료 후 2개월 이내에 있음)
-    cond := fun w (x, e, a) => ((«대통령령위임» w x) ∧ (Sym.timely "매 회계연도 종료 후 2개월 이내" "L012153.A12" w e a))
+    cond := fun w (x, e, a) => ((«대통령령위임» w x) ∧ («회계연도종료후□» (.bound .le (.period { months := 2 })) w e a))
     --| 행위: 작성제출 (사건 e 에서 관장이 작성ㆍ제출하는 행위), 해양수산부장관 (x 는 해양수산부장관), 사업실적보고서 (x 는 매 회계연도의 사업 실적을 적은 보고서), 결산서 (x 는 수입ㆍ지출의 결산서)
     act := fun w (x, e, a) => (∃ y : Entity, (∃ e c : Entity, ((«작성제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ y : Entity, ((«해양수산부장관» w y) ∧ Sym.«내용» w e c ∧ («사업실적보고서» w c) ∧ («결산서» w c)))))) }
 
@@ -938,7 +936,8 @@ def A22 : SanctionB :=
     --| 부과 요건: 직무상알게된비밀 (i 는 직무상 알게 된 비밀), 비밀누설도용 (x 가 직무상 알게 된 비밀 i 를 누설하거나 도용한다), 위반 (x 가 규범 i 를 위반한다)
     trigger := fun w x => (∃ i : Entity, ((«직무상알게된비밀» w i) ∧ («비밀누설도용» w x i) ∧ («위반» w x i)))
     capOk := fun w x m => (True → m ≤ 2)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 국립해양생물자원관의 설립 및 운영에 관한 법률 · L012153 · 과태료 (필수, 해양수산부장관)
 def A23.P1 : SanctionB :=

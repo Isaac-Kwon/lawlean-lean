@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009189
 open Lawlean Lawlean.Sym
 
-opaque «1개월» : World → Entity → Prop
-opaque «4년» : World → Entity → Prop
 opaque «개시여부결정/3» : World → Entity → Entity → Entity → Prop
 opaque «건의/1» : World → Entity → Prop
 opaque «건의/3» : World → Entity → Entity → Entity → Prop
@@ -75,7 +73,6 @@ opaque «잠정조치신청/1» : World → Entity → Prop
 opaque «잠정조치신청자» : World → Entity → Prop
 opaque «장» : World → Entity → Prop
 opaque «적용배제/1» : World → Entity → Prop
-opaque «제3항근거» : World → Entity → Entity → Prop
 opaque «제시» : World → Entity → Entity → Prop
 opaque «제출요청/1» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
@@ -116,6 +113,16 @@ opaque «협조요청/1» : World → Entity → Prop
 opaque «협조요청/2» : World → Entity → Entity → Prop
 opaque «협조의무/1» : World → Entity → Prop
 opaque «환급사유» : World → Entity → Prop
+
+opaque «□근거» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Prop
+opaque «□해당자» : Quantity.Value → World → Entity → Prop
+opaque «소급□조치□» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «시행후□경과» : Quantity.Value → World → Entity → Prop
+opaque «신청접수□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «연장□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «조치기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «공정무역질서» : World → Entity → Prop
 
@@ -180,8 +187,6 @@ opaque «지장초래» : World → Entity → Entity → Prop
 opaque «위반행위유형기준» : World → Entity → Prop
 
 opaque «서면신청» : World → Entity → Prop
-
-opaque «신청접수20일내» : World → Entity → Entity → Prop
 
 opaque «혐의» : World → Entity → Entity → Prop
 
@@ -429,17 +434,9 @@ opaque «통지받음» : World → Entity → Entity → Entity → Prop
 
 opaque «기간내» : World → Entity → Entity → Entity → Prop
 
-opaque «제7조처분» : World → Entity → Prop
-
-opaque «제10·11·13조의2처분» : World → Entity → Prop
-
 opaque «사정연장» : World → Entity → Entity → Prop
 
-opaque «연장30일이내» : World → Entity → Entity → Prop
-
 opaque «이의신청규정외사항» : World → Entity → Prop
-
-opaque «행정기본법36조적용» : World → Entity → Prop
 
 opaque «지식재산권침해물품등» : World → Entity → Prop
 
@@ -539,8 +536,6 @@ opaque «잠정세이프가드건의» : World → Entity → Entity → Prop
 
 opaque «잠정세이프가드기간» : World → Entity → Entity → Prop
 
-opaque «200일» : World → Entity → Prop
-
 opaque «법령» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
@@ -563,8 +558,6 @@ opaque «영향평가대상» : World → Entity → Entity → Prop
 
 opaque «소관조치» : World → Entity → Entity → Prop
 
-opaque «조치기간1년이상» : World → Entity → Prop
-
 opaque «점차완화» : World → Entity → Entity → Entity → Prop
 
 opaque «원인소멸» : World → Entity → Prop
@@ -576,12 +569,6 @@ opaque «재시행제한기간» : World → Entity → Entity → Entity → Pr
 opaque «재시행» : World → Entity → Entity → Entity → Prop
 
 opaque «예외요건충족» : World → Entity → Prop
-
-opaque «시행후1년경과» : World → Entity → Prop
-
-opaque «소급5년내조치2회이내» : World → Entity → Entity → Prop
-
-opaque «재시행기간180일이내» : World → Entity → Entity → Prop
 
 opaque «세이프가드조치기간초과» : World → Entity → Prop
 
@@ -598,8 +585,6 @@ opaque «구조조정필요판정» : World → Entity → Entity → Prop
 opaque «건의» : World → Entity → Entity → Prop
 
 opaque «중앙행정기관장» : World → Entity → Prop
-
-opaque «제19조준용» : World → Entity → Entity → Prop
 
 opaque «검토» : World → Entity → Entity → Prop
 
@@ -624,8 +609,6 @@ opaque «최초조치» : World → Entity → Entity → Prop
 opaque «적용기간» : World → Entity → Prop
 
 opaque «연장기간합산» : World → Entity → Entity → Prop
-
-opaque «8년초과» : World → Entity → Prop
 
 opaque «외국인» : World → Entity → Prop
 
@@ -666,8 +649,6 @@ opaque «건의대상조치» : World → Entity → Prop
 opaque «대통령령위임사항» : World → Entity → Prop
 def «대통령령위임사항».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "특별세이프가드조치 대상 국가, 조사신청 절차, 국내산업의 범위, 이해관계자 범위, 조사 시작 여부 결정기간" }
-
-opaque «제17조조치» : World → Entity → Prop
 
 opaque «신청가능» : World → Entity → Entity → Prop
 
@@ -719,11 +700,7 @@ opaque «무역피해판정» : World → Entity → Entity → Prop
 
 opaque «시행건의» : World → Entity → Entity → Prop
 
-opaque «준용_제16조» : World → Entity → Entity → Prop
-
 opaque «지원조치범위제한» : World → Entity → Entity → Prop
-
-opaque «준용_제19조» : World → Entity → Entity → Prop
 
 opaque «대통령령위임_무역피해절차» : World → Prop
 def «대통령령위임_무역피해절차».delegated : Delegated Unit :=
@@ -833,8 +810,6 @@ opaque «연임» : World → Entity → Entity → Prop
 
 opaque «고위공무원단공무원직경력» : World → Entity → Prop
 
-opaque «임기3년» : World → Entity → Prop
-
 opaque «대표» : World → Entity → Entity → Prop
 
 opaque «위원장» : World → Entity → Prop
@@ -914,8 +889,6 @@ opaque «비밀이용» : World → Entity → Entity → Prop
 opaque «법목적» : World → Entity → Entity → Prop
 
 opaque «비공무원위원» : World → Entity → Prop
-
-opaque «제37조해당자» : World → Entity → Prop
 
 opaque «벌칙적용» : World → Entity → Entity → Prop
 
@@ -1137,7 +1110,7 @@ def A5.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 조사신청 (x 가 사건 e 로 무역위원회에 조사를 신청한 상태 (y 는 불공정무역행위))
     cond := fun w (x, k, a) => (∃ y : Entity, (∃ e : Entity, ((«조사신청/3» w e y x) ∧ Sym.«대상» w e k)))
     --| 행위: 개시여부결정 (사건 e 로 무역위원회가 조사 개시 여부를 결정함), 신청접수20일내 (결정 e 가 신청 k 접수 후 20일 이내에 있다)
-    act := fun w (x, k, a) => (∃ d : Entity, ((«개시여부결정/3» w d x k) ∧ («신청접수20일내» w d k))) }
+    act := fun w (x, k, a) => (∃ d : Entity, ((«개시여부결정/3» w d x k) ∧ («신청접수□» (.bound .le (.period { days := 20 })) w d k))) }
 
 --| 불공정무역행위 조사 및 산업피해구제에 관한 법률 · L009189.A6 · 규범 N1 (permission)
 --| 직권(a) 은 행위 e 가 당사자 신청 없이 이루어짐을 뜻하는 원문 '직권(職權)' 표지
@@ -1570,7 +1543,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
     --| 면제: -
     exempt := fun w (y, a, e) => False
     --| 대체 이행: 사정연장 (이의신청 a 에 대해 새 자료 등 부득이한 사정이 있어 기간 연장 사유가 됨), 연장30일이내 (기간을 30일의 범위에서 연장함), 결정 (x 는 결정)
-    alt := fun w (y, a, e) => (∃ g : Entity, ((«사정연장/1» w a) ∧ («연장30일이내» w a g) ∧ (∃ e : Entity, ((«결정» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e a)))) }
+    alt := fun w (y, a, e) => (∃ g : Entity, ((«사정연장/1» w a) ∧ («연장□» (.bound .le (.period { days := 30 })) w a g) ∧ (∃ e : Entity, ((«결정» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e a)))) }
 
 --| 불공정무역행위 조사 및 산업피해구제에 관한 법률 · L009189.A14_2.P1 · 규범 N1 (permission)
 --| '행위를 하려는 경우나 인정하는 경우'는 혐의로 근사, 대통령령 절차는 위임으로 처리
@@ -1677,7 +1650,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신청접수 (x 가 사건 k 의 신청을 받은 사실 (신청 접수 시점 기준)), 신청일 (시각 a 가 신청 k 의 신청일)
     cond := fun w (x, k, a) => ((«신청접수» w x k) ∧ («신청일» w a k))
     --| 행위: 개시결정 (사건 k 에 대해 조사 개시를 결정함), 30일이내 (신청일부터 30일 이내)
-    act := fun w (x, k, a) => (∃ e : Entity, ((«개시결정» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Sym.timely "신청일부터 30일 이내" "L009189.A16.P1" w a e))) }
+    act := fun w (x, k, a) => (∃ e : Entity, ((«개시결정» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 불공정무역행위 조사 및 산업피해구제에 관한 법률 · L009189.A16.P1 · 규범 N2 (obligation)
 --| 병렬 2/2; 신청인·관계 중앙행정기관의 장에게 통지
@@ -1701,7 +1674,7 @@ def A16.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 개시결정 (사건 k 에 대해 조사 개시를 결정함)
     cond := fun w (x, k, d) => (∃ d : Entity, ((«개시결정» w d k) ∧ Sym.«행위자» w d x))
     --| 행위: 판정 (사건 e 는 무역위원회 x 의 불공정무역행위 판정), 4개월이내 (결정일부터 4개월 이내)
-    act := fun w (x, k, d) => (∃ e : Entity, ((«판정» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Sym.timely "결정일부터 4개월 이내" "L009189.A16.P2" w d e)))
+    act := fun w (x, k, d) => (∃ e : Entity, ((«판정» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ (Quantity.span .le ({ months := 4 }) w d e)))
     --| 면제: 정당한사유 (정당한 사유)
     exempt := fun w (x, k, d) => (∃ m : Entity, ((«복잡» w m k) ∨ (∃ e : Entity, ((OT.evaluative "정당한 사유" "L009189.A16.P2" w e) ∧ («제시» w e k)))))
     --| 대체 이행: 조사기간연장 (사건 k 의 조사기간을 2개월 범위에서 연장함)
@@ -1751,7 +1724,7 @@ def A17.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 조치기간 (c 는 조치 i 의 기간)
     cond := fun w (x, i, c) => («조치기간» w c i)
     --| 행위: 초과 (조치 i 의 기간 c 가 4년을 초과)
-    act := fun w (x, i, c) => (∃ auto6 : Entity, ((«4년» w auto6) ∧ («초과» w c auto6))) }
+    act := fun w (x, i, c) => (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 4 })) ∧ («초과» w c auto6))) }
 
 --| 불공정무역행위 조사 및 산업피해구제에 관한 법률 · L009189.A17.P4 · 규범 N4 (obligation)
 --| 제1항에 따른 결정 시
@@ -1799,7 +1772,7 @@ def A18.N2 : NormB (Entity × Entity) :=
     --| 조건: 잠정세이프가드조치 (제17조제1항제1호에 따른 세이프가드조치의 잠정 시행), 잠정세이프가드기간 (d 는 잠정세이프가드조치 c 의 시행 기간)
     cond := fun w (c, d) => ((«잠정세이프가드조치» w c) ∧ («잠정세이프가드기간» w d c))
     --| 행위: 200일 (d 는 200일 기간), 초과 (조치 i 의 기간 c 가 4년을 초과)
-    act := fun w (c, d) => ¬ ((«200일» w d) ∧ («초과/1» w d)) }
+    act := fun w (c, d) => ¬ ((Quantity.denotes w d (.period { days := 200 })) ∧ («초과/1» w d)) }
 
 --| 불공정무역행위 조사 및 산업피해구제에 관한 법률 · L009189.A19.P1 · 규범 N1 (obligation)
 --| 1개월 기한은 기간 불확정으로 처리하지 않고 별도 timely 개념으로 둠
@@ -1843,7 +1816,7 @@ def A19.N4 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c) => («중앙행정기관의장» w x)
     --| 조건: 조치기간1년이상 (조치 c 의 기간이 1년 이상)
-    cond := fun w (x, c) => («조치기간1년이상» w c)
+    cond := fun w (x, c) => («조치기간□» (.bound .ge (.period { years := 1 })) w c)
     --| 행위: 점차완화 (사건 e 에서 조치 c 를 일정 주기로 점차 완화)
     act := fun w (x, c) => (∃ e : Entity, («점차완화» w e x c)) }
 
@@ -1882,7 +1855,7 @@ def A19.N7 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 재시행 (사건 e 에서 물품 c 에 세이프가드조치를 다시 시행)
     act := fun w (x, c, k, e) => ¬ («재시행» w e x c)
     --| 면제: 예외요건충족 (다음 각 호의 요건을 모두 갖춘 상태), 시행후1년경과 (물품 c 에 대한 세이프가드조치가 시행된 후 1년 지남), 소급5년내조치2회이내 (재시행일부터 소급 5년 이내 물품 c 의 세이프가드조치가 2회 이내)
-    exempt := fun w (x, c, k, e) => ((«예외요건충족» w c) ∧ («시행후1년경과» w c) ∧ («소급5년내조치2회이내» w c k)) }
+    exempt := fun w (x, c, k, e) => ((«예외요건충족» w c) ∧ («시행후□경과» (.period { years := 1 }) w c) ∧ («소급□조치□» (.bound .le (.period { years := 5 })) (.bound .le (.count 2 "회")) w c k)) }
 
 --| 불공정무역행위 조사 및 산업피해구제에 관한 법률 · L009189.A20.P1 · 규범 N1 (obligation)
 --| 중간재검토 시점 조건은 기간 k 로 표현, 2분의 1 경과 전은 원문 기한을 그대로 둠
@@ -1999,7 +1972,7 @@ def A20_2.N7 : NormB (Entity × Entity) :=
     --| 조건: 변경 (사건 e 는 세이프가드조치 s 의 내용을 변경하는 것), 연장 (사건 e 는 세이프가드조치 s 의 적용기간을 연장하는 것), 세이프가드조치 (x 는 세이프가드조치(관세율 조정 또는 수입물품 수량 제한))
     cond := fun w (s, t) => (∃ e : Entity, (((«변경» w e s) ∨ («연장» w e s)) ∧ («세이프가드조치» w s)))
     --| 행위: 연장기간합산 (기간 t 는 최초 세이프가드조치 기간과 연장기간을 더한 기간), 8년초과 (기간 t 가 8년을 초과함)
-    act := fun w (s, t) => ¬ ((«연장기간합산» w t s) ∧ («8년초과» w t)) }
+    act := fun w (s, t) => ¬ ((«연장기간합산» w t s) ∧ (Quantity.denotes w t (.bound .gt (.period { years := 8 })))) }
 
 --| 불공정무역행위 조사 및 산업피해구제에 관한 법률 · L009189.A22.P1 · 규범 N1 (permission)
 def A22.N1 : NormB (Entity × Entity) :=
@@ -2054,7 +2027,7 @@ def A22_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 무역위원회 (x 는 무역위원회)
     subject := fun w (x, e, i, c) => («무역위원회» w x)
     --| 조건: 신청접수 (x 가 사건 k 의 신청을 받은 사실 (신청 접수 시점 기준)), 조사신청 (x 가 사건 e 로 무역위원회에 조사를 신청한 상태 (y 는 불공정무역행위)), 판정 (사건 e 는 무역위원회 x 의 불공정무역행위 판정), 제17조조치 (x 는 제17조에 따른 세이프가드조치)
-    cond := fun w (x, e, i, c) => (∃ k : Entity, ((«신청접수» w k x) ∧ («조사신청» w k i) ∧ (∃ d : Entity, ((«판정» w d c) ∧ («제17조조치» w c) ∧ («해당» w d i)))))
+    cond := fun w (x, e, i, c) => (∃ k : Entity, ((«신청접수» w k x) ∧ («조사신청» w k i) ∧ (∃ d : Entity, ((«판정» w d c) ∧ («□조치» (.ref "L009189.A17") w c) ∧ («해당» w d i)))))
     --| 행위: 건의 (사건 e 는 장이 개체를 건의받는 행위)
     act := fun w (x, e, i, c) => (∃ e : Entity, (∃ auto10 : Entity, ((«장» w auto10) ∧ («건의/4» w e x auto10 c)))) }
 
@@ -2066,7 +2039,7 @@ def A22_2.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 무역위원회 (x 는 무역위원회)
     subject := fun w (x, i, k, c) => («무역위원회» w x)
     --| 조건: 조사신청 (x 가 사건 e 로 무역위원회에 조사를 신청한 상태 (y 는 불공정무역행위)), 잠정조치신청 (x 가 사건 e 로 무역위원회에 잠정조치를 신청), 피해방지불능 (방지하지 아니하면 회복하기 어려울 정도로 국내시장이 교란되거나 교란될 우려), 잠정특별세이프가드조치, 조치기간상한 (c 의 기간이 200일 이내), 200일 (d 는 200일 기간)
-    cond := fun w (x, i, k, c) => ((«조사신청» w k i) ∧ («잠정조치신청» w k i) ∧ (Sym.evaluative2 "방지하지 아니하면 회복하기 어려울 정도로 국내시장이 교란되거나 교란될 우려" "L009189.A22_2.P3" w k i) ∧ («잠정특별세이프가드조치» w c i) ∧ (∃ auto11 : Entity, ((«200일» w auto11) ∧ («조치기간상한» w c auto11))))
+    cond := fun w (x, i, k, c) => ((«조사신청» w k i) ∧ («잠정조치신청» w k i) ∧ (Sym.evaluative2 "방지하지 아니하면 회복하기 어려울 정도로 국내시장이 교란되거나 교란될 우려" "L009189.A22_2.P3" w k i) ∧ («잠정특별세이프가드조치» w c i) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { days := 200 })) ∧ («조치기간상한» w c auto11))))
     --| 행위: 건의 (사건 e 는 장이 개체를 건의받는 행위)
     act := fun w (x, i, k, c) => (∃ e : Entity, (∃ auto12 : Entity, ((«장» w auto12) ∧ («건의/4» w e x auto12 c)))) }
 
@@ -2193,7 +2166,7 @@ def A22_5.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 무역피해판정 (a 는 조사 k 의 결과 무역피해가 있다는 판정), 판정일 (a 는 조사 결과 판정이 있은 날), 조사결과 (조사 k 의 결과 r)
     cond := fun w (x, k, a) => (∃ d e1 : Entity, ((«무역피해판정» w a k) ∧ («판정일» w d a) ∧ («조사결과» w a k) ∧ («판정직후» w e1 d)))
     --| 행위: 무역피해지원조치 (x 는 무역피해지원조치), 결정 (x 는 결정), 시행건의 (e 는 무역피해지원조치 c 의 시행을 관계 중앙행정기관의 장에게 건의하는 사건)
-    act := fun w (x, k, a) => (∃ e1 : Entity, (∃ c : Entity, ((«무역피해지원조치» w c) ∧ («결정/2» w x c) ∧ (∃ auto20 : Entity, ((«1개월» w auto20) ∧ («기한내» w e1 c auto20))) ∧ (∃ e : Entity, ((«시행건의» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto21 : Entity, ((«관계중앙행정기관장» w auto21) ∧ Sym.«상대방» w e auto21))))))) }
+    act := fun w (x, k, a) => (∃ e1 : Entity, (∃ c : Entity, ((«무역피해지원조치» w c) ∧ («결정/2» w x c) ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.period { months := 1 })) ∧ («기한내» w e1 c auto20))) ∧ (∃ e : Entity, ((«시행건의» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto21 : Entity, ((«관계중앙행정기관장» w auto21) ∧ Sym.«상대방» w e auto21))))))) }
 
 --| 불공정무역행위 조사 및 산업피해구제에 관한 법률 · L009189.A22_5.P4 · 규범 N4 (obligation)
 def A22_5.N4 : NormB (Entity × Entity × Entity) :=
@@ -2202,7 +2175,7 @@ def A22_5.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 무역위원회 (x 는 무역위원회)
     subject := fun w (x, c, k) => («무역위원회» w x)
     --| 조건: 무역피해지원조치 (x 는 무역피해지원조치), 결정 (x 는 결정)
-    cond := fun w (x, c, k) => ((«무역피해지원조치» w c) ∧ («결정/2» w x c) ∧ («제3항근거» w c k))
+    cond := fun w (x, c, k) => ((«무역피해지원조치» w c) ∧ («결정/2» w x c) ∧ («□근거» (.ref "L009189.A22_5.P3") w c k))
     --| 행위: 무역피해 (x 는 수입 증가로 국내산업에 심각한 피해가 있거나 입을 우려가 있는 상태), 필요범위 (x 는 목적 y 를 위해 필요한 범위 안에 있다)
     act := fun w (x, c, k) => (((«방지» w c k) ∧ («무역피해» w k)) ∧ ((«구제» w c k) ∧ («무역피해» w k)) ∧ (∃ auto22 : Entity, ((«경쟁력강화» w auto22) ∧ (Sym.evaluative2 "필요한 범위에서만" "L009189.A22_5.P4" w c auto22))) ∧ (∃ auto23 : Entity, ((«구조조정촉진» w auto23) ∧ (Sym.evaluative2 "필요한 범위에서만" "L009189.A22_5.P4" w c auto23)))) }
 
@@ -2360,7 +2333,7 @@ def A29.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년 (x 의 임기는 3년), 위원장 (x 는 무역위원회의 위원장이다), 위원 (x 는 무역위원회의 위원)
-    act := fun w x => ((«임기3년» w x) ∧ (∀ y : Entity, (((«위원장» w y) ∨ («위원» w y)) → («임기3년» w y)))) }
+    act := fun w x => ((«임기□» (.period { years := 3 }) w x) ∧ (∀ y : Entity, (((«위원장» w y) ∨ («위원» w y)) → («임기□» (.period { years := 3 }) w y)))) }
 
 --| 불공정무역행위 조사 및 산업피해구제에 관한 법률 · L009189.A29.P4 · 규범 N5 (permission)
 --| 병렬 2/2: 연임 허용; 주체 확장 위원은 note
@@ -2588,7 +2561,7 @@ def A14_2.P5 : Deeming :=
 def A39 : Deeming :=
   { src := "L009189.A39"
     --| 간주 대상: 비공무원위원 (x 는 무역위원회의 위원으로서 공무원이 아닌 자), 제37조해당자 (x 는 제37조제1항제3호 또는 제4호에 해당하는 자), 벌칙적용 (사건 a 는 개체 x 에 대한 벌칙 적용 사안)
-    who := fun w x => (∀ x : Entity, (((«비공무원위원» w x) ∨ («제37조해당자» w x)) → (∃ a : Entity, («벌칙적용» w a x))))
+    who := fun w x => (∀ x : Entity, (((«비공무원위원» w x) ∨ («□해당자» (.ref "L009189.A37") w x)) → (∃ a : Entity, («벌칙적용» w a x))))
     scopeUids := ["L001692.A41", "L001444.A7", "L001444.A52"] }
 
 end Lawlean.Sym.L009189

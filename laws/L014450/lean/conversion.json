@@ -1,16 +1,32 @@
 {
  "entries": [
   {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
+   "ident": "QQQ",
+   "term": "<<□·□·□>>"
   },
   {
-   "ident": "T30il",
-   "term": "<<30일>>"
+   "ident": "QGeonchukmul",
+   "term": "<<□건축물>>"
   },
   {
-   "ident": "T90il",
-   "term": "<<90일>>"
+   "ident": "QGeungeo",
+   "term": "<<□근거>>"
+  },
+  {
+   "ident": "QDanseojeokyong",
+   "term": "<<□단서적용>>"
+  },
+  {
+   "ident": "QBaeje",
+   "term": "<<□배제>>"
+  },
+  {
+   "ident": "QSingoiteum",
+   "term": "<<□신고있음>>"
+  },
+  {
+   "ident": "QEttareum",
+   "term": "<<□에따름>>"
   },
   {
    "ident": "Gammyeon",
@@ -557,10 +573,6 @@
    "term": "<<민간관계자>>"
   },
   {
-   "ident": "Minsajiphaengbeop104jobaeje",
-   "term": "<<민사집행법104조배제>>"
-  },
-  {
    "ident": "Bannapgigannaemibannap",
    "term": "<<반납기간내미반납>>"
   },
@@ -875,6 +887,10 @@
   {
    "ident": "Songdal",
    "term": "<<송달>>"
+  },
+  {
+   "ident": "SongdalhuQ",
+   "term": "<<송달후□>>"
   },
   {
    "ident": "Su1",
@@ -1309,8 +1325,8 @@
    "term": "<<위탁처리비용/1>>"
   },
   {
-   "ident": "Yuyegigan1nyeoninae",
-   "term": "<<유예기간1년이내>>"
+   "ident": "YuyegiganQ",
+   "term": "<<유예기간□>>"
   },
   {
    "ident": "Uigyeon",
@@ -1339,6 +1355,10 @@
   {
    "ident": "Iuisincheong1",
    "term": "<<이의신청/1>>"
+  },
+  {
+   "ident": "IuisincheonghuQ",
+   "term": "<<이의신청후□>>"
   },
   {
    "ident": "Iuiiteum",
@@ -1681,30 +1701,6 @@
    "term": "<<정산완료>>"
   },
   {
-   "ident": "Je1hangsingoiteum",
-   "term": "<<제1항신고있음>>"
-  },
-  {
-   "ident": "Je25joJe25joui2Je25joui3",
-   "term": "<<제25조·제25조의2·제25조의3>>"
-  },
-  {
-   "ident": "Je25jogeungeo",
-   "term": "<<제25조근거>>"
-  },
-  {
-   "ident": "Je25joettareum",
-   "term": "<<제25조에따름>>"
-  },
-  {
-   "ident": "Je25joui3geungeo",
-   "term": "<<제25조의3근거>>"
-  },
-  {
-   "ident": "Je2joje6hodamokgeonchukmul",
-   "term": "<<제2조제6호다목건축물>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -1801,10 +1797,6 @@
    "term": "<<주택도시보증공사>>"
   },
   {
-   "ident": "Jutaekimdaechabohobeopje3joui5danseojeokyong",
-   "term": "<<주택임대차보호법제3조의5단서적용>>"
-  },
-  {
    "ident": "Jutaekjeodangchaegwondaesang",
    "term": "<<주택저당채권대상>>"
   },
@@ -1843,14 +1835,6 @@
   {
    "ident": "Jibanggongsa",
    "term": "<<지방공사>>"
-  },
-  {
-   "ident": "Jibangsejingsubeopje105jo",
-   "term": "<<지방세징수법제105조>>"
-  },
-  {
-   "ident": "Jibangsejingsubeopje83jo",
-   "term": "<<지방세징수법제83조>>"
   },
   {
    "ident": "Jibangjachidanche",
@@ -2049,8 +2033,8 @@
    "term": "<<최우선변제가능>>"
   },
   {
-   "ident": "Choejang10nyeon",
-   "term": "<<최장10년>>"
+   "ident": "ChoejangQ",
+   "term": "<<최장□>>"
   },
   {
    "ident": "Choejeomaegakgagyeok",
@@ -2143,10 +2127,6 @@
   {
    "ident": "Actor",
    "term": "<<행위자>>"
-  },
-  {
-   "ident": "Haengjeonggibonbeopje36jojeokyong",
-   "term": "<<행정기본법제36조적용>>"
   },
   {
    "ident": "Hyeopjoyocheong",

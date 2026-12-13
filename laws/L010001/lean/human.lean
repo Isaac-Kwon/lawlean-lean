@@ -7,14 +7,12 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010001
 open Lawlean Lawlean.Sym
 
-opaque «1주» : World → Entity → Prop
 opaque «기간» : World → Entity → Prop
 opaque «길이» : World → Entity → Entity → Prop
 opaque «날짜» : World → Entity → Prop
 opaque «단체» : World → Entity → Prop
 opaque «대표» : World → Entity → Prop
 opaque «두다» : World → Entity → Prop
-opaque «매년12월5일» : World → Entity → Prop
 opaque «시작» : World → Entity → Entity → Prop
 opaque «심의» : World → Entity → Prop
 opaque «자원봉사활동의» : World → Entity → Prop
@@ -24,6 +22,8 @@ opaque «체계적관리노력/1» : World → Entity → Prop
 opaque «포상/1» : World → Entity → Prop
 opaque «행정적지원/1» : World → Entity → Prop
 opaque «현저한공로» : World → Entity → Prop
+
+opaque «매년□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -272,11 +272,11 @@ def «기본계획» : World → Entity → Prop :=
 
 --| 자원봉사활동 기본법 · L010001.A13.P1 · 정의 «자원봉사자날»
 def «자원봉사자날» : World → Entity → Prop :=
-  fun w x => ((«날짜» w x) ∧ («매년12월5일» w x))
+  fun w x => ((«날짜» w x) ∧ («매년□» (.dayOfYear 12 5) w x))
 
 --| 자원봉사활동 기본법 · L010001.A13.P1 · 정의 «자원봉사주간»
 def «자원봉사주간» : World → Entity → Prop :=
-  fun w x => ((«기간» w x) ∧ (∃ auto1 : Entity, ((«자원봉사자날» w auto1) ∧ («시작» w x auto1))) ∧ (∃ auto2 : Entity, ((«1주» w auto2) ∧ («길이» w x auto2))))
+  fun w x => ((«기간» w x) ∧ (∃ auto1 : Entity, ((«자원봉사자날» w auto1) ∧ («시작» w x auto1))) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { weeks := 1 })) ∧ («길이» w x auto2))))
 
 --| 자원봉사활동 기본법 · L010001.A2.I1 · 규범 N1 (obligation)
 --| 원문 '방향으로 추진'을 협동참여능력 향상 방향 추진으로 옮김

@@ -189,8 +189,6 @@ opaque «감사보고서» : World → Entity → Prop
 
 opaque «지정» : World → Entity → Entity → Prop
 
-opaque «제6조위반» : World → Entity → Prop
-
 opaque «법률» : World → Entity → Prop
 
 opaque «해산» : World → Entity → Prop

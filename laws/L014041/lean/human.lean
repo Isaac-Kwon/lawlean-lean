@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014041
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
 opaque «갈음/1» : World → Entity → Prop
 opaque «개선» : World → Entity → Prop
 opaque «개선조치» : World → Entity → Prop
@@ -359,8 +358,6 @@ opaque «위반행위종료» : World → Entity → Entity → Prop
 opaque «제재처분» : World → Entity → Entity → Prop
 
 opaque «제척기간경과» : World → Entity → Entity → Prop
-
-opaque «5년경과» : World → Entity → Entity → Prop
 
 opaque «부정한방법» : World → Entity → Entity → Prop
 
@@ -1416,7 +1413,7 @@ def A23.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 행정청 (x 는 행정청)
     subject := fun w (x, i, a, e) => («행정청» w x)
     --| 조건: 위반행위 (x 는 법령등을 위반한 행위), 위반행위종료 (사건 e 는 위반행위 x 가 종료된 사건), 5년경과 (시점 a 부터 e 까지 5년이 지났다)
-    cond := fun w (x, i, a, e) => ((«위반행위» w i) ∧ («위반행위종료» w e i) ∧ («5년경과» w e a))
+    cond := fun w (x, i, a, e) => ((«위반행위» w i) ∧ («위반행위종료» w e i) ∧ (Quantity.span .ge ({ years := 5 }) w e a))
     --| 행위: 제재처분 (사건 e 는 행정청 x 가 위반행위 y 에 대하여 하는 제재처분)
     act := fun w (x, i, a, e) => (∀ y : Entity, ((«제재처분/3» w a x i) → False)) }
 
@@ -1927,7 +1924,7 @@ def A36.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 처분 (x 는 행정청이 구체적 사실에 관하여 행하는 법 집행(공권력 행사 또는 그 거부와 이에 준하는 행정작용))
     cond := fun w (x, y, i) => ((«처분» w y) ∧ Sym.«대상» w i y ∧ («처분받은날» w x y) ∧ («이의있음» w x y))
     --| 행위: 이의신청 (사건 e 는 당사자 x 가 처분 y 에 대하여 행정청에 하는 이의신청), 기간내 (요청을 받은 날부터 20일 이내)
-    act := fun w (x, y, i) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e y ∧ (∃ auto8 : Entity, ((«30일» w auto8) ∧ (Sym.timely "요청을 받은 날부터 20일 이내" "L014041.A24.P4" w e auto8))))) }
+    act := fun w (x, y, i) => (∃ e : Entity, ((«이의신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e y ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { days := 30 })) ∧ (Sym.timely "요청을 받은 날부터 20일 이내" "L014041.A24.P4" w e auto8))))) }
 
 --| 행정기본법 · L014041.A36.P2 · 규범 N2 (obligation)
 --| 14일 이내 통지. 단서는 기간 연장 및 사유 통지로 구성되므로 exempt 가 아닌 대체 이행(연장 후 10일 이내 통지)으로 보아야 하나 원문상 연장 조건을 exempt 로 근사함

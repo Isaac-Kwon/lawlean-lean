@@ -504,7 +504,7 @@ def A12.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, a, e) => («폐업» w x i)
     --| 행위: 폐업신고 (사건 e 는 x 가 영업을 폐업하고 그 사실을 관할 시장등에게 신고하는 행위이다), 기한30일 (사건 a 로부터 e 까지 30일 이내)
-    act := fun w (x, i, a, e) => (∃ e : Entity, ((«폐업신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto1 : Entity, ((«시장등» w auto1) ∧ Sym.«상대방» w e auto1)) ∧ Sym.«대상» w e i ∧ (Sym.timely "폐업한 날부터 30일 이내에" "L010486.A13.P1" w a e))) }
+    act := fun w (x, i, a, e) => (∃ e : Entity, ((«폐업신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto1 : Entity, ((«시장등» w auto1) ∧ Sym.«상대방» w e auto1)) ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 인쇄문화산업 진흥법 · L010486.A12.P1.I1 · 규범 N2 (obligation)
 --| 시·도지사 경유는 특별자치시·특별자치도 예외

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000134
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «가입» : World → Entity → Prop
 opaque «검사장부서류/1» : World → Entity → Prop
 opaque «검토조치/1» : World → Entity → Prop
@@ -74,6 +73,13 @@ opaque «타인» : World → Entity → Prop
 opaque «폐업/1» : World → Entity → Prop
 opaque «폐업신고/1» : World → Entity → Prop
 opaque «합격결정취소시점» : World → Entity → Entity → Prop
+
+opaque «□직무» : Quantity.Value → World → Entity → Prop
+opaque «□직무열람목적» : Quantity.Value → World → Entity → Prop
+opaque «등록취소후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «등록취소후□미경과2» : Quantity.Value → World → Entity → Prop
+opaque «보존기간□» : Quantity.Value → World → Entity → Prop
+opaque «정지기간□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -222,8 +228,6 @@ opaque «합격결정취소» : World → Entity → Entity → Prop
 
 opaque «응시자격정지» : World → Entity → Entity → Entity → Prop
 
-opaque «정지기간5년» : World → Entity → Entity → Prop
-
 opaque «성년» : World → Entity → Prop
 
 opaque «미성년자» : World → Entity → Prop
@@ -300,13 +304,7 @@ opaque «소명» : World → Entity → Entity → Prop
 
 opaque «연수미이수» : World → Entity → Prop
 
-opaque «등록취소후3년미경과» : World → Entity → Prop
-
-opaque «등록취소후3년미경과2» : World → Entity → Prop
-
 opaque «등록된것으로봄» : World → Entity → Prop
-
-opaque «경과3개월» : World → Entity → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
 
@@ -498,8 +496,6 @@ opaque «관계장부서류» : World → Entity → Prop
 
 opaque «열람신청» : World → Entity → Entity → Prop
 
-opaque «제2조직무열람목적» : World → Entity → Prop
-
 opaque «열람거부» : World → Entity → Entity → Prop
 
 opaque «과실» : World → Entity → Entity → Prop
@@ -563,8 +559,6 @@ opaque «작성» : World → Entity → Entity → Prop
 opaque «비치» : World → Entity → Entity → Prop
 
 opaque «보존» : World → Entity → Entity → Prop
-
-opaque «보존기간3년» : World → Entity → Prop
 
 opaque «전자형식» : World → Entity → Entity → Prop
 
@@ -725,8 +719,6 @@ def «고용노동부령위임».delegated : Delegated Unit :=
 opaque «무자격자» : World → Entity → Prop
 
 opaque «직무업행» : World → Entity → Entity → Prop
-
-opaque «제2조직무» : World → Entity → Prop
 
 opaque «다른법률정함» : World → Entity → Prop
 
@@ -1103,7 +1095,7 @@ def A3_5.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 시험부정행위 (사건 e 에서 응시자 x 가 시험 c 에 관하여 부정한 행위를 함)
     cond := fun w (x, a, d) => (∃ c : Entity, ((«시험부정행위/3» w d a c) ∧ («응시자» w a)))
     --| 행위: 응시자격정지 (사건 e 로 응시자 c 의 시험응시자격을 기간 i 동안 정지한다), 정지기간5년 (시점 c 부터 기간 i 가 5년이다)
-    act := fun w (x, a, d) => (∃ t i : Entity, ((«응시자격정지» w d a i) ∧ («정지기간5년» w t i) ∧ («시점» w t) ∧ ((«시험무효시점» w t d) ∨ («합격결정취소시점» w t a)))) }
+    act := fun w (x, a, d) => (∃ t i : Entity, ((«응시자격정지» w d a i) ∧ («정지기간□» (.period { years := 5 }) w t i) ∧ («시점» w t) ∧ ((«시험무효시점» w t d) ∨ («합격결정취소시점» w t a)))) }
 
 --| 공인노무사법 · L000134.A4 · 규범 N1 (declaration)
 --| 결격 사유 열거는 sanctions/deemings 가 아닌 조건 정의로 보며, 아래 vocab 의 결격 정의식으로 연결
@@ -1140,7 +1132,7 @@ def A5.N2 : NormB (Entity × Entity) :=
     --| 행위: 등록거부 (x 가 신청 s 에 대해 등록을 거부하는 사건)
     act := fun w (x, s) => («등록거부» w x s)
     --| 면제: 결격사유해당 (사람 x 가 사유 i(결격사유)에 해당하게 된 상태), 연수미이수 (x 는 제5조의2제1항 연수교육을 받지 아니함), 등록취소후3년미경과 (x 는 등록 취소된 날부터 3년이 지나지 아니함), 등록취소후3년미경과2 (x 는 제20조에 따라 등록 취소된 날부터 3년이 지나지 아니함)
-    exempt := fun w (x, s) => ¬ ((«결격사유해당/1» w s) ∨ («연수미이수» w s) ∨ («등록취소후3년미경과» w s) ∨ («등록취소후3년미경과2» w s)) }
+    exempt := fun w (x, s) => ¬ ((«결격사유해당/1» w s) ∨ («연수미이수» w s) ∨ («등록취소후□미경과» (.period { years := 3 }) w s) ∨ («등록취소후□미경과2» (.period { years := 3 }) w s)) }
 
 --| 공인노무사법 · L000134.A5.P3 · 규범 N3 (obligation)
 def A5.N3 : NormB (Entity × Entity × Entity) :=
@@ -1617,7 +1609,7 @@ def A12_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관계기관 (x 는 관계 기관)
     subject := fun w (y, e, x) => («관계기관» w y)
     --| 조건: 열람신청 (사건 e 는 개업노무사 x 가 관계 장부·서류의 열람을 신청하는 행위), 제2조직무열람목적 (신청 e 가 제2조제1항제1호 또는 제2호 직무 수행을 위한 것)
-    cond := fun w (y, e, x) => ((«열람신청» w e x) ∧ («제2조직무열람목적» w e) ∧ Sym.«상대방» w e y)
+    cond := fun w (y, e, x) => ((«열람신청» w e x) ∧ («□직무열람목적» (.ref "L000134.A2") w e) ∧ Sym.«상대방» w e y)
     --| 행위: 열람거부 (사건 e 는 관계기관 y 가 열람 신청을 거부하는 행위), 정당한사유 (휴업 등으로 보수교육을 받을 수 없는 정당한 사유)
     act := fun w (y, e, x) => ¬ (∃ d : Entity, ((«열람거부» w d y) ∧ Sym.«대상» w d e ∧ ¬ (Sym.evaluative2 "정당한 사유" "L000134.A5_2.P2.I2" w d e))) }
 
@@ -1713,7 +1705,7 @@ def A17.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 장부 (x 는 개업노무사가 직무에 관하여 작성·비치하는 장부)
     cond := fun w (x, d, e) => ((«장부» w d) ∧ («직무관련» w d x))
     --| 행위: 보존 (사건 e 에서 행위자가 대상을 보존한다), 보존기간3년 (사건 e 의 보존 기간이 3년 이상이다)
-    act := fun w (x, d, e) => (∃ e : Entity, ((«보존/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («보존기간3년» w e))) }
+    act := fun w (x, d, e) => (∃ e : Entity, ((«보존/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ («보존기간□» (.period { years := 3 }) w e))) }
 
 --| 공인노무사법 · L000134.A17.P1 · 규범 N3 (permission)
 --| 작성·관리·보존 방식으로 전자문서를 쓸 수 있음; 작성·관리 동사는 보존에 포함하여 근사
@@ -1793,7 +1785,7 @@ def A20.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관)
     subject := fun w (x, i, a) => («고용노동부장관» w x)
     --| 조건: 징계사유i (사유 i 는 제20조제1항 각 호의 어느 하나에 해당한다), 사유발생일 (시점 a 는 사유 i 가 발생한 날)
-    cond := fun w (x, i, a) => ((«징계사유i/1» w i) ∧ («사유발생일» w a i) ∧ (∃ auto6 : Entity, ((«3년» w auto6) ∧ («기간경과» w a auto6))))
+    cond := fun w (x, i, a) => ((«징계사유i/1» w i) ∧ («사유발생일» w a i) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 3 })) ∧ («기간경과» w a auto6))))
     --| 행위: 징계의결요구 (사건 e 는 징계의결을 요구하는 행위 (장관의 요구))
     act := fun w (x, i, a) => ¬ (∃ e : Entity, ((«징계의결요구/1» w e) ∧ Sym.«행위자» w e x)) }
 
@@ -2084,7 +2076,7 @@ def A27.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 무자격자 (x 는 공인노무사가 아닌 자)
     subject := fun w (x, i, d) => («무자격자» w x)
     --| 조건: 제2조직무 (i 는 제2조제1항제1호·제2호·제4호의 직무), 다른법률정함 (x 는 다른 법률로 정하여진 경우에 해당하는 사건)
-    cond := fun w (x, i, d) => ((«제2조직무» w i) ∧ («다른법률정함» w d))
+    cond := fun w (x, i, d) => ((«□직무» (.ref "L000134.A2") w i) ∧ («다른법률정함» w d))
     --| 행위: 직무업행 (x 가 직무 i 를 업으로서 행함)
     act := fun w (x, i, d) => («직무업행» w x i)
     --| 면제: 다른법률정함 (x 는 다른 법률로 정하여진 경우에 해당하는 사건)
@@ -2098,7 +2090,7 @@ def A27.N2 : NormB (Entity × Entity) :=
     --| 주체: 직무불가자 (x 는 제1항의 직무를 업으로서 행할 수 없는 자)
     subject := fun w (x, i) => («직무불가자» w x)
     --| 조건: 제2조직무 (i 는 제2조제1항제1호·제2호·제4호의 직무)
-    cond := fun w (x, i) => («제2조직무» w i)
+    cond := fun w (x, i) => («□직무» (.ref "L000134.A2") w i)
     --| 행위: 직무표시광고 (x 가 직무 i 를 수행한다는 표시·광고를 함), 오인표시광고 (x 가 직무 i 를 수행하는 것으로 오인될 우려가 있는 표시·광고를 함)
     act := fun w (x, i) => ((«직무표시광고» w x i) ∨ («오인표시광고» w x i)) }
 

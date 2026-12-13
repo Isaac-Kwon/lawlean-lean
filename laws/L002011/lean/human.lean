@@ -38,7 +38,6 @@ opaque «일시중지명령/1» : World → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «자료요청/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «자율규약위반» : World → Entity → Prop
-opaque «제4항통보수령» : World → Entity → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «제출요청/1» : World → Entity → Prop
 opaque «제한사유» : World → Entity → Entity → Prop
@@ -50,6 +49,11 @@ opaque «필요» : World → Entity → Prop
 opaque «필요하다고인정» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□통보수령» : Quantity.Value → World → Entity → Entity → Prop
+opaque «통지기한□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «비송15조적용» : World → Entity → Prop
 
 opaque «표시광고목적» : World → Entity → Prop
 
@@ -237,8 +241,6 @@ opaque «이의제기» : World → Entity → Entity → Entity → Prop
 
 opaque «명령수령» : World → Entity → Entity → Prop
 
-opaque «7일이내» : World → Entity → Entity → Prop
-
 opaque «이의제기받음» : World → Entity → Prop
 
 opaque «서울고등법원» : World → Entity → Prop
@@ -248,8 +250,6 @@ opaque «사실통보» : World → Entity → Entity → Entity → Prop
 opaque «비송재판» : World → Entity → Entity → Prop
 
 opaque «비송사건절차법» : World → Entity → Prop
-
-opaque «비송15조적용» : World → Entity → Prop
 
 opaque «손해» : World → Entity → Prop
 
@@ -753,7 +753,7 @@ def A8.N3 : NormB (Entity × Entity) :=
     --| 주체: 사업자등 (x 는 사업자등 (사업자 또는 사업자단체))
     subject := fun w (x, e0) => («사업자등» w x)
     --| 조건: 명령 (x 는 명령 (재판장·수명법관 등의 재판)), 명령수령 (x 가 명령을 받은 사건 a 의 날), 7일이내 (사건 e 가 사건 a 로부터 7일 이내에 있다)
-    cond := fun w (x, e0) => (∃ a0 e : Entity, ((«명령» w e0) ∧ Sym.«대상» w e0 x ∧ («명령수령» w e0 a0) ∧ («7일이내» w e a0)))
+    cond := fun w (x, e0) => (∃ a0 e : Entity, ((«명령» w e0) ∧ Sym.«대상» w e0 x ∧ («명령수령» w e0 a0) ∧ (Quantity.span .le ({ days := 7 }) w e a0)))
     --| 행위: 이의제기 (e 는 자 x 가 명령에 불복하여 공정거래위원회 y 에 이의를 제기하는 사건), 공정거래위원회 (x 는 공정거래위원회)
     act := fun w (x, e0) => (∃ e1 y : Entity, ((«이의제기» w e1 x y) ∧ Sym.«행위자» w e1 x ∧ Sym.«상대방» w e1 y ∧ Sym.«대상» w e1 e0 ∧ (∃ b : Entity, ((«공정거래위원회» w b) ∧ (y = b))))) }
 
@@ -906,7 +906,7 @@ def A14.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, c, a) => ((«심사요청받음» w a x) ∧ Sym.«대상» w a c)
     --| 행위: 심사결과통보 (공정위 x 가 사건 e 에서 심사 결과를 신청인에게 통보함), 통지기한60일 (60일 이내)
-    act := fun w (x, e, c, a) => (∃ e : Entity, ((«심사결과통보» w e x) ∧ Sym.«행위자» w e x ∧ (Sym.timely "60일 이내" "L002011.A14.P4" w a e))) }
+    act := fun w (x, e, c, a) => (∃ e : Entity, ((«심사결과통보» w e x) ∧ Sym.«행위자» w e x ∧ («통지기한□» (.period { days := 60 }) w a e))) }
 
 --| 표시ㆍ광고의 공정화에 관한 법률 · L002011.A14.P5 · 규범 N6 (permission)
 def A14.N6 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1082,7 +1082,7 @@ def A15.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (z, x, c) => («금융위원회» w z)
     --| 조건: -
-    cond := fun w (z, x, c) => («제4항통보수령» w z c)
+    cond := fun w (z, x, c) => («□통보수령» (.ref "L002011.A15.P4") w z c)
     --| 행위: 관계법령처리 (a 가 금융·보험 관계 법령에서 정하는 바에 따라 사건 c 를 처리함), 처리결과 (c 는 행위 e 로 공정거래위원회에 통보된 처리 결과)
     act := fun w (z, x, c) => (∃ e c2 : Entity, ((Sym.evaluative2 "금융·보험 관계 법령에서 정하는 바에 따라 성실히 처리" "L002011.A15.P5" w e c) ∧ Sym.«행위자» w e z ∧ (∃ e2 : Entity, ((«처리결과» w e2 c2) ∧ Sym.«행위자» w e2 z ∧ Sym.«상대방» w e2 x ∧ Sym.«내용» w e2 c2)))) }
 
@@ -1131,7 +1131,8 @@ def A17.I1 : SanctionB :=
     --| 부과 요건: 위반부당표시광고 (x 가 제3조제1항을 위반하여 부당한 표시ㆍ광고 행위를 한 사실), 하게함위반 (행위자 x 가 다른 사업자등 y 로 하여금 제3조제1항 위반 행위를 하게 한 사실)
     trigger := fun w x => ((«위반부당표시광고» w x) ∨ (∃ y : Entity, («하게함위반» w x y)))
     capOk := fun w x m => (True → m ≤ 150000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 표시ㆍ광고의 공정화에 관한 법률 · L002011.A17.I2 · 형벌 (필수, 법원)
 def A17.I2 : SanctionB :=
@@ -1141,7 +1142,8 @@ def A17.I2 : SanctionB :=
     --| 부과 요건: 명령불이행 (x 가 제6조제3항 또는 제7조제1항에 따른 명령 c 에 따르지 아니함)
     trigger := fun w x => (∃ c : Entity, («명령불이행» w x c))
     capOk := fun w x m => (True → m ≤ 150000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 표시ㆍ광고의 공정화에 관한 법률 · L002011.A18 · 형벌 (필수, 법원)
 def A18 : SanctionB :=
@@ -1151,7 +1153,8 @@ def A18 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A12.N1 w (x, c, e)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 표시ㆍ광고의 공정화에 관한 법률 · L002011.A19 · 과태료 (필수, 법원)
 def A19.P1 : SanctionB :=

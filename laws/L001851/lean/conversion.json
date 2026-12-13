@@ -1,12 +1,16 @@
 {
  "entries": [
   {
-   "ident": "T3nyeoninae",
-   "term": "<<3년이내>>"
+   "ident": "QButeoQHeoga",
+   "term": "<<□부터□허가>>"
   },
   {
-   "ident": "T7il",
-   "term": "<<7일>>"
+   "ident": "QJeokyonggyeongu",
+   "term": "<<□적용경우>>"
+  },
+  {
+   "ident": "QHeoga",
+   "term": "<<□허가>>"
   },
   {
    "ident": "Gaseugaseubaegwansiseolboyugaseudomaesaeopja",
@@ -73,8 +77,8 @@
    "term": "<<가스기술기준위원회>>"
   },
   {
-   "ident": "Gaseugieop15nyeon",
-   "term": "<<가스기업15년>>"
+   "ident": "GaseugieopQ",
+   "term": "<<가스기업□>>"
   },
   {
    "ident": "Gaseunuchulpokbalhwajaesago",
@@ -137,8 +141,8 @@
    "term": "<<가스설비인수자>>"
   },
   {
-   "ident": "Gaseusobijadanche10nyeon",
-   "term": "<<가스소비자단체10년>>"
+   "ident": "GaseusobijadancheQ",
+   "term": "<<가스소비자단체□>>"
   },
   {
    "ident": "Gaseusugeupgyehoek",
@@ -301,8 +305,8 @@
    "term": "<<결격자>>"
   },
   {
-   "ident": "Gyeongryeokhapsan15nyeon",
-   "term": "<<경력합산15년>>"
+   "ident": "GyeongryeokhapsanQ",
+   "term": "<<경력합산□>>"
   },
   {
    "ident": "Gyedo",
@@ -541,6 +545,10 @@
    "term": "<<공사무승인>>"
   },
   {
+   "ident": "GongsasijakQJeon",
+   "term": "<<공사시작□전>>"
+  },
+  {
    "ident": "Gongsasihaengja",
    "term": "<<공사시행자>>"
   },
@@ -773,12 +781,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihanmaenyeon11wolmalil",
-   "term": "<<기한매년11월말일>>"
-  },
-  {
-   "ident": "Gihanmaenyeon12wolmalil",
-   "term": "<<기한매년12월말일>>"
+   "ident": "GihanmaenyeonQ",
+   "term": "<<기한매년□>>"
   },
   {
    "ident": "Gihanmiri",
@@ -849,12 +853,8 @@
    "term": "<<노력>>"
   },
   {
-   "ident": "Daeumyeondoihu5nyeon",
-   "term": "<<다음연도이후5년>>"
-  },
-  {
-   "ident": "Daeumyeondoihu5nyeon1",
-   "term": "<<다음연도이후5년/1>>"
+   "ident": "DaeumyeondoihuQ",
+   "term": "<<다음연도이후□>>"
   },
   {
    "ident": "Daeryangsuyoja",
@@ -1117,12 +1117,12 @@
    "term": "<<따르다>>"
   },
   {
-   "ident": "Maenyeon12wolmal",
-   "term": "<<매년12월말>>"
+   "ident": "MaenyeonQ",
+   "term": "<<매년□>>"
   },
   {
-   "ident": "Maenyeon3wolmalil",
-   "term": "<<매년3월말일>>"
+   "ident": "MaenyeonQ12",
+   "term": "<<매년□/1.2>>"
   },
   {
    "ident": "Maeseolhwakineopigulchak",
@@ -1255,10 +1255,6 @@
   {
    "ident": "Beolgeum",
    "term": "<<벌금>>"
-  },
-  {
-   "ident": "Beolgeum2cheonmanwoniha",
-   "term": "<<벌금2천만원이하>>"
   },
   {
    "ident": "Beolgeumbugwa",
@@ -1417,12 +1413,12 @@
    "term": "<<보존/1>>"
   },
   {
-   "ident": "Bojon10nyeon",
-   "term": "<<보존10년>>"
+   "ident": "BojonQ",
+   "term": "<<보존□>>"
   },
   {
-   "ident": "Bojongigan2nyeon",
-   "term": "<<보존기간2년>>"
+   "ident": "BojongiganQ",
+   "term": "<<보존기간□>>"
   },
   {
    "ident": "Boheomgaip",
@@ -2045,6 +2041,10 @@
    "term": "<<승계자>>"
   },
   {
+   "ident": "SeunggyehuQ",
+   "term": "<<승계후□>>"
+  },
+  {
    "ident": "Seungin",
    "term": "<<승인>>"
   },
@@ -2469,8 +2469,8 @@
    "term": "<<에너지특별회계>>"
   },
   {
-   "ident": "Eneojihakgwagyosu10nyeon",
-   "term": "<<에너지학과교수10년>>"
+   "ident": "EneojihakgwagyosuQ",
+   "term": "<<에너지학과교수□>>"
   },
   {
    "ident": "Yeongyeolgaseubaegwanboyujauigyeoncheongchwi",
@@ -2757,8 +2757,8 @@
    "term": "<<일부대행>>"
   },
   {
-   "ident": "Imgi3nyeon",
-   "term": "<<임기3년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
    "ident": "Imgimanryowiwon",
@@ -2959,38 +2959,6 @@
   {
    "ident": "Jeonghaejinsayongbangbeop",
    "term": "<<정해진사용방법>>"
-  },
-  {
-   "ident": "Je10joui11je3hangwiban",
-   "term": "<<제10조의11제3항위반>>"
-  },
-  {
-   "ident": "Je10joui9",
-   "term": "<<제10조의9>>"
-  },
-  {
-   "ident": "Je19josayu",
-   "term": "<<제19조사유>>"
-  },
-  {
-   "ident": "Je1hangbuteoje6hangheoga",
-   "term": "<<제1항부터제6항허가>>"
-  },
-  {
-   "ident": "Je2hangjeokyonggyeongu",
-   "term": "<<제2항적용경우>>"
-  },
-  {
-   "ident": "Je4jogyeolgyeok",
-   "term": "<<제4조결격>>"
-  },
-  {
-   "ident": "Je4hangheoga",
-   "term": "<<제4항허가>>"
-  },
-  {
-   "ident": "Je9jo",
-   "term": "<<제9조>>"
   },
   {
    "ident": "Jegonggeobu",
@@ -3225,10 +3193,6 @@
    "term": "<<집행>>"
   },
   {
-   "ident": "Jiphaengmyeonjehu2nyeongyeonggwa",
-   "term": "<<집행면제후2년경과>>"
-  },
-  {
    "ident": "Jiphaengyuye",
    "term": "<<집행유예>>"
   },
@@ -3239,10 +3203,6 @@
   {
    "ident": "Jingyeok",
    "term": "<<징역>>"
-  },
-  {
-   "ident": "Jingyeok2nyeoniha",
-   "term": "<<징역2년이하>>"
   },
   {
    "ident": "Jingyeokhyeong",
@@ -3263,14 +3223,6 @@
   {
    "ident": "Cheobeoljoe",
    "term": "<<처벌죄>>"
-  },
-  {
-   "ident": "Cheobeolhyeongbeolgeum300manwon",
-   "term": "<<처벌형벌금300만원>>"
-  },
-  {
-   "ident": "Cheobeolhyeongjingyeok1nyeonihabeolgeum1cheonmanwon",
-   "term": "<<처벌형징역1년이하벌금1천만원>>"
   },
   {
    "ident": "Cheobun",
@@ -3509,8 +3461,8 @@
    "term": "<<파산선고받음>>"
   },
   {
-   "ident": "Pangeombyeon10nyeonisang",
-   "term": "<<판검변10년이상>>"
+   "ident": "PangeombyeonQ",
+   "term": "<<판검변□>>"
   },
   {
    "ident": "Pyeonggagijunbangbeop",
@@ -3807,10 +3759,6 @@
   {
    "ident": "Heogachwisomyeongryeong",
    "term": "<<허가취소명령>>"
-  },
-  {
-   "ident": "Heogachwisohu2nyeongyeonggwa",
-   "term": "<<허가취소후2년경과>>"
   },
   {
    "ident": "Heogatongbogihan",

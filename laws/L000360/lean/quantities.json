@@ -1,0 +1,53 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 1,
+  "typed_denotes": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "15명이하",
+   "owner": "A12_4.N2",
+   "src": "L000360.A12_4.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 15,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "def",
+   "name": "1인소상공인",
+   "owner": "A12_9.N1",
+   "reason": "digits not understood: '1'",
+   "src": "L000360.A12_9.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제2호제3호사업실시",
+   "owner": "A12_9.N3",
+   "ref": {
+    "item": 2
+   },
+   "src": "L000360.A12_9.P3",
+   "status": "ref_unresolved"
+  }
+ ]
+}

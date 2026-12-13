@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001133
 open Lawlean Lawlean.Sym
 
-opaque «15년» : World → Entity → Prop
-opaque «20년» : World → Entity → Prop
-opaque «7년» : World → Entity → Prop
 opaque «개정/1» : World → Entity → Prop
 opaque «기한» : World → Entity → Entity → Prop
 opaque «소송관계인» : World → Entity → Prop
@@ -23,6 +20,12 @@ opaque «청구인» : World → Entity → Prop
 opaque «청구하다/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «통보하다/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «협의» : World → Entity → Prop
+
+opaque «□단서적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□심리» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+
+opaque «형법337조죄» : World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -44,8 +47,6 @@ opaque «형면제» : World → Entity → Prop
 
 opaque «재범» : World → Entity → Entity → Entity → Prop
 
-opaque «형법337조죄» : World → Entity → Prop
-
 opaque «가중처벌죄» : World → Entity → Prop
 
 opaque «누범가중» : World → Entity → Entity → Prop
@@ -64,11 +65,7 @@ opaque «소년» : World → Entity → Prop
 
 opaque «사형선고가능» : World → Entity → Prop
 
-opaque «소년법59조적용» : World → Entity → Prop
-
 opaque «부정기형선고» : World → Entity → Entity → Prop
-
-opaque «소년법60조1항단서적용» : World → Entity → Entity → Prop
 
 opaque «장기상한» : World → Entity → Entity → Prop
 
@@ -228,8 +225,6 @@ opaque «조치» : World → Entity → Entity → Prop
 
 opaque «직전공판기일» : World → Entity → Entity → Prop
 
-opaque «2일이상심리» : World → Entity → Prop
-
 opaque «피고» : World → Entity → Entity → Prop
 
 opaque «소» : World → Entity → Prop
@@ -276,8 +271,6 @@ opaque «변론종결일» : World → Entity → Entity → Prop
 
 opaque «선고일» : World → Entity → Entity → Prop
 
-opaque «14일초과» : World → Entity → Entity → Prop
-
 --| 특정강력범죄의 처벌에 관한 특례법 · L001133.A2.P1 · 정의 «특정강력범죄»
 def «특정강력범죄» : World → Entity → Prop :=
   fun w x => ((«범죄» w x) ∧ True)
@@ -302,7 +295,7 @@ def A3.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, k, e, a) => True
     --| 조건: 특정강력범죄 (x 는 이 법에서 정한 특정강력범죄), 선고받다 (x 가 형 y 를 선고받다), 집행종료 (형 x 의 집행이 끝나다), 형면제 (형 x 가 면제되다), 재범 (x 가 기한 내(e 이후 3년) 죄 y 를 다시 범하다 (행위 a)), 3년이내 (사건 a 가 기준 시점 e 로부터 3년 이내에 일어남), 형법337조죄 (「형법」 제337조의 죄(강도상해·치상)), 가중처벌죄 (「특정범죄 가중처벌 등에 관한 법률」 제5조의5 에 따라 가중처벌되는 죄)
-    cond := fun w (x, i, k, e, a) => ((«특정강력범죄» w i) ∧ («선고받다» w x i) ∧ («집행종료» w i) ∧ («형면제» w i) ∧ («재범» w a k e) ∧ (Sym.evaluative2 "3년 이내에" "L001133.A3" w a e) ∧ («특정강력범죄» w k) ∧ ¬ ((«형법337조죄» w k) ∧ («가중처벌죄» w k)))
+    cond := fun w (x, i, k, e, a) => ((«특정강력범죄» w i) ∧ («선고받다» w x i) ∧ («집행종료» w i) ∧ («형면제» w i) ∧ («재범» w a k e) ∧ (Quantity.span .le ({ years := 3 }) w a e) ∧ («특정강력범죄» w k) ∧ ¬ ((«형법337조죄» w k) ∧ («가중처벌죄» w k)))
     --| 행위: 누범가중 (죄 y 에 대하여 형 x 의 장기·단기를 2배까지 가중)
     act := fun w (x, i, k, e, a) => («누범가중» w i k) }
 
@@ -314,9 +307,9 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, i) => («법원» w x)
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 소년 (x 는 19세 미만인 자로서 소년법상 소년), 사형선고가능 (x 를 사형 또는 무기형에 처하여야 할 상황), 소년법59조적용 (소년법 제59조가 적용되는 경우)
-    cond := fun w (x, i) => ((«사람» w i) ∧ («소년» w i) ∧ («사형선고가능» w i) ∧ («소년법59조적용» w i))
+    cond := fun w (x, i) => ((«사람» w i) ∧ («소년» w i) ∧ («사형선고가능» w i) ∧ («□적용» (.ref "L001662.A59") w i))
     --| 행위: 유기징역 (x 는 유기징역)
-    act := fun w (x, i) => (∃ f : Entity, ((«유기징역» w f) ∧ Sym.«대상» w f i ∧ (∃ auto1 : Entity, ((«20년» w auto1) ∧ («기한» w f auto1))))) }
+    act := fun w (x, i) => (∃ f : Entity, ((«유기징역» w f) ∧ Sym.«대상» w f i ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 20 })) ∧ («기한» w f auto1))))) }
 
 --| 특정강력범죄의 처벌에 관한 특례법 · L001133.A4.P2 · 규범 N2 (prohibition)
 --| 장기 15년·단기 7년 상한; 「소년법」 제60조제1항 단서 상한을 배제
@@ -326,9 +319,9 @@ def A4.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, i, k) => («법원» w x)
     --| 조건: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 소년 (x 는 19세 미만인 자로서 소년법상 소년), 부정기형선고 (법원 x 가 소년 y 에게 부정기형을 선고함), 소년법60조1항단서적용 (소년법 제60조제1항 단서가 적용됨)
-    cond := fun w (x, i, k) => ((«사람» w i) ∧ («소년» w i) ∧ («부정기형선고» w x i) ∧ («소년법60조1항단서적용» w x i))
+    cond := fun w (x, i, k) => ((«사람» w i) ∧ («소년» w i) ∧ («부정기형선고» w x i) ∧ («□단서적용» (.ref "L001662.A60.P1") w x i))
     --| 행위: 장기상한 (형 k 의 장기가 15년을 초과하지 않음), 단기상한 (형 k 의 단기가 7년을 초과하지 않음)
-    act := fun w (x, i, k) => ¬ ((∃ auto2 : Entity, ((«15년» w auto2) ∧ («장기상한» w k auto2))) ∧ (∃ auto3 : Entity, ((«7년» w auto3) ∧ («단기상한» w k auto3)))) }
+    act := fun w (x, i, k) => ¬ ((∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 15 })) ∧ («장기상한» w k auto2))) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 7 })) ∧ («단기상한» w k auto3)))) }
 
 --| 특정강력범죄의 처벌에 관한 특례법 · L001133.A5 · 규범 N1 (prohibition)
 --| 주체 x 는 법원으로 암묵; 면제된 경우도 cond 에 포함하려면 집행끝남 대신 (집행끝남(f) ∨ 집행면제(f)) 로 쓸 수 있음
@@ -514,7 +507,7 @@ def A10.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, i, e) => («법원» w x)
     --| 조건: 특정강력범죄사건 (x 는 특정강력범죄에 해당하는 사건), 2일이상심리 (x 는 심리를 하는 데 2일 이상이 걸리는 사건)
-    cond := fun w (x, i, e) => ((«특정강력범죄사건» w i) ∧ («2일이상심리» w i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)
+    cond := fun w (x, i, e) => ((«특정강력범죄사건» w i) ∧ («□심리» (.bound .ge (.period { days := 2 })) w i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)
     --| 행위: 개정 (e 는 법원 x 의 개정(開廷) 행위), 집중심리 (e 는 법원 x 가 사건 k 에 대해 하는 집중심리 행위)
     act := fun w (x, i, e) => (∃ e : Entity, ((«개정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («집중심리/3» w e x i)))
     --| 면제: -
@@ -530,7 +523,7 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공판기일 (x 는 공판기일), 직전공판기일 (y 는 공판기일 x 의 직전 공판기일)
     cond := fun w (x, y, z) => ((«공판기일» w y) ∧ («직전공판기일» w y z))
     --| 행위: 지정 (e 는 재판장 x 가 공판기일 y 의 직전 기일을 기준으로 다음 공판기일 z 를 지정하는 행위), 7일이내 (기일 y 가 기준 기일 x 로부터 7일 이내임)
-    act := fun w (x, y, z) => (∃ e : Entity, ((«지정» w e x y z) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z ∧ (Sym.evaluative2 "7일 이내로" "L001133.A10.P2" w z y)))
+    act := fun w (x, y, z) => (∃ e : Entity, ((«지정» w e x y z) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z ∧ (Quantity.span .le ({ days := 7 }) w z y)))
     --| 면제: 특별한사정 (x 가 특별한 사정이 있는 경우에 해당함)
     exempt := fun w (x, y, z) => (OT.evaluative "특별한 사정이 있는 경우" "L001133.A13" w y) }
 
@@ -603,7 +596,7 @@ def A13.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 특정강력범죄사건 (x 는 특정강력범죄에 해당하는 사건), 변론종결일 (사건 k 의 변론 종결일이 일 d 임)
     cond := fun w (x, k, d1, d2) => ((«특정강력범죄사건» w k) ∧ («변론종결일» w k d1))
     --| 행위: 판결선고 (법원 x 가 사건 k 의 판결을 사건 a 로 선고함), 선고일 (선고 e 가 이루어진 날이 일 d 임), 14일초과 (변론종결일 d1 부터 선고일 d2 까지 14일을 초과함)
-    act := fun w (x, k, d1, d2) => (∃ e : Entity, ((«판결선고» w x k e) ∧ («선고일» w e d2) ∧ ¬ («14일초과» w d1 d2)))
+    act := fun w (x, k, d1, d2) => (∃ e : Entity, ((«판결선고» w x k e) ∧ («선고일» w e d2) ∧ ¬ (Quantity.span .gt ({ days := 14 }) w d1 d2)))
     --| 면제: -
     exempt := fun w (x, k, d1, d2) => False
     --| 대체 이행: -

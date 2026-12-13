@@ -1,0 +1,25 @@
+{
+ "counts": {
+  "ordinal": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5급이상지방공무원",
+   "owner": "A8.N3",
+   "src": "L001014.A8.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "6급이하지방공무원",
+   "owner": "A19.N2",
+   "src": "L001014.A19.P2",
+   "status": "ordinal"
+  }
+ ]
+}

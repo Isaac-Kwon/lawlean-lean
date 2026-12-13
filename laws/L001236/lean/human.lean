@@ -61,22 +61,6 @@ opaque «일상거소/2» : World → Entity → Entity → Prop
 opaque «적용/1» : World → Entity → Prop
 opaque «적용/2» : World → Entity → Entity → Prop
 opaque «적용배제되지아니함» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제1항관할있음» : World → Entity → Prop
-opaque «제24조» : World → Entity → Prop
-opaque «제2조» : World → Entity → Prop
-opaque «제2조부터제14조» : World → Entity → Prop
-opaque «제35조적용» : World → Entity → Prop
-opaque «제3조» : World → Entity → Prop
-opaque «제44조» : World → Entity → Prop
-opaque «제56조부터제61조» : World → Entity → Prop
-opaque «제64조» : World → Entity → Prop
-opaque «제6조제1항» : World → Entity → Prop
-opaque «제76조» : World → Entity → Prop
-opaque «제7조» : World → Entity → Prop
-opaque «제89조» : World → Entity → Prop
-opaque «제8조합의» : World → Entity → Prop
-opaque «제9조» : World → Entity → Prop
 opaque «제기/1» : World → Entity → Prop
 opaque «제기가능/3» : World → Entity → Entity → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
@@ -107,6 +91,17 @@ opaque «환어음방식» : World → Entity → Prop
 opaque «효력» : World → Entity → Entity → Prop
 opaque «후견» : World → Entity → Prop
 opaque «후행» : World → Entity → Entity → Prop
+
+opaque «□_일반관할» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□관할있음» : Quantity.Value → World → Entity → Prop
+opaque «□규정자» : Quantity.Value → World → Entity → Prop
+opaque «□능력없음» : Quantity.Value → World → Entity → Prop
+opaque «□미적용사유» : Quantity.Value → World → Entity → Prop
+opaque «□법률관계존재» : Quantity.Value → World → Entity → Prop
+opaque «□부터□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□요건» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□합의» : Quantity.Value → World → Entity → Prop
 
 opaque «법률» : World → Entity → Prop
 
@@ -213,8 +208,6 @@ opaque «국제재판관할» : World → Entity → Entity → Prop
 opaque «하나의소» : World → Entity → Entity → Prop
 
 opaque «공동피고_밀접관련» : World → Entity → Entity → Prop
-
-opaque «제3조_일반관할» : World → Entity → Entity → Prop
 
 opaque «주된청구» : World → Entity → Prop
 
@@ -338,10 +331,6 @@ opaque «중지각하전» : World → Entity → Entity → Prop
 
 opaque «즉시항고가능» : World → Entity → Entity → Prop
 
-opaque «제8조적용» : World → Entity → Prop
-
-opaque «제9조적용» : World → Entity → Prop
-
 opaque «특별관할사건» : World → Entity → Prop
 
 opaque «보전처분» : World → Entity → Prop
@@ -415,8 +404,6 @@ opaque «부양준거법지정» : World → Entity → Prop
 opaque «유언방식준거법지정» : World → Entity → Prop
 
 opaque «선적국법지정» : World → Entity → Prop
-
-opaque «제1항적용» : World → Entity → Prop
 
 opaque «외국법적용» : World → Entity → Prop
 
@@ -604,8 +591,6 @@ opaque «대한민국» : World → Entity → Prop
 
 opaque «국제재판관할적용» : World → Entity → Entity → Prop
 
-opaque «제41조적용» : World → Entity → Prop
-
 opaque «지식재산권침해소» : World → Entity → Prop
 
 opaque «침해행위» : World → Entity → Prop
@@ -656,8 +641,6 @@ opaque «사업자» : World → Entity → Prop
 
 opaque «일상거소있음» : World → Entity → Entity → Prop
 
-opaque «제42조1항요건» : World → Entity → Entity → Prop
-
 opaque «광고거래권유» : World → Entity → Entity → Prop
 
 opaque «향함» : World → Entity → Entity → Prop
@@ -697,8 +680,6 @@ opaque «방식유효영향없음» : World → Entity → Entity → Prop
 opaque «제3자권리영향없음» : World → Entity → Entity → Prop
 
 opaque «관련국강행규정» : World → Entity → Entity → Prop
-
-opaque «제49조준용» : World → Entity → Prop
 
 opaque «주된사무소» : World → Entity → Entity → Prop
 
@@ -816,8 +797,6 @@ opaque «이전채권준거법» : World → Entity → Entity → Prop
 
 opaque «채무자보호규정» : World → Entity → Entity → Prop
 
-opaque «제1항법률관계존재» : World → Entity → Prop
-
 opaque «성년» : World → Entity → Prop
 
 opaque «미성년자» : World → Entity → Prop
@@ -934,8 +913,6 @@ opaque «외국법적용불능» : World → Entity → Prop
 
 opaque «부부재산계약» : World → Entity → Prop
 
-opaque «제64조준용» : World → Entity → Entity → Prop
-
 opaque «이혼» : World → Entity → Prop
 
 opaque «준용대상» : World → Entity → Prop
@@ -1034,13 +1011,9 @@ opaque «합의효력없음» : World → Entity → Entity → Prop
 
 opaque «합의지정국무관련» : World → Entity → Prop
 
-opaque «제9조배제사안» : World → Entity → Prop
-
 opaque «유언일상거소대한민국» : World → Entity → Prop
 
 opaque «유언대상재산대한민국» : World → Entity → Prop
-
-opaque «제9조미적용사유» : World → Entity → Prop
 
 opaque «사망당시» : World → Entity → Entity → Prop
 
@@ -1065,8 +1038,6 @@ opaque «본국법지정» : World → Entity → Entity → Prop
 opaque «서명» : World → Entity → Entity → Prop
 
 opaque «서명국능력» : World → Entity → Entity → Prop
-
-opaque «제1항능력없음» : World → Entity → Prop
 
 opaque «수표지급인자격» : World → Entity → Entity → Prop
 
@@ -1109,8 +1080,6 @@ opaque «환어음인수인» : World → Entity → Prop
 opaque «약속어음발행인» : World → Entity → Prop
 
 opaque «수표유래채무» : World → Entity → Prop
-
-opaque «제1항규정자» : World → Entity → Prop
 
 opaque «어음채무» : World → Entity → Prop
 
@@ -1278,7 +1247,7 @@ opaque «구조선박» : World → Entity → Prop
 
 --| 국제사법 · L001236.A42.P2 · 정의 «소비자계약»
 def «소비자계약» : World → Entity → Entity → Prop :=
-  fun w e x => ((«계약» w e) ∧ («제42조1항요건» w e x))
+  fun w e x => ((«계약» w e) ∧ («□요건» (.ref "L001236.A42.P1") w e x))
 
 --| 국제사법 · L001236.A62 · 정의 «제56조_72요건»
 def «제56조_72요건» : World → Entity → Prop :=
@@ -1451,7 +1420,7 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, k) => («공동피고» w x)
     --| 조건: 제3조_일반관할 (법원 x 가 피고 y 에 대해 제3조에 따른 일반관할을 가진다), 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부)), 피고 (x 는 소송 y 의 피고), 공동피고_밀접관련 (피고 x 에 대한 청구와 다른 공동피고 y 에 대한 청구 사이에 밀접한 관련이 있고 모순된 재판의 위험을 피할 필요가 있다)
-    cond := fun w (x, y, k) => ((∃ auto4 : Entity, ((«법원» w auto4) ∧ (∃ auto5 : Entity, ((«피고/1» w auto5) ∧ («제3조_일반관할» w auto4 auto5))))) ∧ (∃ auto6 : Entity, ((«피고/1» w auto6) ∧ («공동피고_밀접관련» w auto6 x))))
+    cond := fun w (x, y, k) => ((∃ auto4 : Entity, ((«법원» w auto4) ∧ (∃ auto5 : Entity, ((«피고/1» w auto5) ∧ («□_일반관할» (.ref "L001236.A3") w auto4 auto5))))) ∧ (∃ auto6 : Entity, ((«피고/1» w auto6) ∧ («공동피고_밀접관련» w auto6 x))))
     --| 행위: 하나의소 (여러 청구 y 를 하나의 소 x 로 묶음), 제기 (x 가 법원 y 에 소를 제기한다)
     act := fun w (x, y, k) => (∃ s : Entity, ((«하나의소» w s k) ∧ («제기/1» w s))) }
 
@@ -1581,7 +1550,7 @@ def A10.N2 : NormB (Entity) :=
     --| 조건: 외국전속국제관할원칙 (x 는 대한민국 법령 또는 조약상 외국법원의 국제재판관할에 전속하는 소)
     cond := fun w x => («외국전속국제관할원칙» w x)
     --| 행위: 적용배제 (c 는 사건 e 에서 적용이 배제된다)
-    act := fun w x => (¬ (∃ auto7 : Entity, ((«제3조» w auto7) ∧ («적용배제» w auto7 x))) ∧ ¬ (∃ auto8 : Entity, ((«제7조» w auto8) ∧ («적용배제» w auto8 x))) ∧ ¬ (∃ auto9 : Entity, ((«제9조» w auto9) ∧ («적용배제» w auto9 x)))) }
+    act := fun w x => (¬ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ref "L001236.A3")) ∧ («적용배제» w auto7 x))) ∧ ¬ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.ref "L001236.A7")) ∧ («적용배제» w auto8 x))) ∧ ¬ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.ref "L001236.A9")) ∧ («적용배제» w auto9 x)))) }
 
 --| 국제사법 · L001236.A10.P3 · 규범 N3 (constitutive)
 def A10.N3 : NormB (Entity) :=
@@ -1592,7 +1561,7 @@ def A10.N3 : NormB (Entity) :=
     --| 조건: 선결문제 (x 는 제1항 전속관할 사항이 다른 소의 선결문제가 되는 경우)
     cond := fun w x => («선결문제» w x)
     --| 행위: 적용배제 (c 는 사건 e 에서 적용이 배제된다)
-    act := fun w x => ¬ (∃ auto10 : Entity, ((«제1항» w auto10) ∧ («적용배제» w auto10 x))) }
+    act := fun w x => ¬ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.ref "L001236.A10.P1")) ∧ («적용배제» w auto10 x))) }
 
 --| 국제사법 · L001236.A11.P1 · 규범 N1 (permission)
 --| 직권 또는 당사자 신청은 결정 주체의 구분으로 처리, 신청 여부는 조건에 두지 않음
@@ -1704,7 +1673,7 @@ def A13.N1 : NormB (Entity) :=
     --| 조건: 특별관할사건 (x 는 제24조·제56조부터 제59조까지·제61조·제62조·제76조제4항·제89조에 따라 국제재판관할이 정해지는 사건이다)
     cond := fun w x => («특별관할사건» w x)
     --| 행위: 제8조적용 (x 사건에 합의관할 규정(제8조)이 적용된다), 제9조적용 (x 사건에 변론관할 규정(제9조)이 적용된다)
-    act := fun w x => (¬ («제8조적용» w x) ∧ ¬ («제9조적용» w x)) }
+    act := fun w x => (¬ («□적용» (.ref "L001236.A8") w x) ∧ ¬ («□적용» (.ref "L001236.A9") w x)) }
 
 --| 국제사법 · L001236.A14.P1 · 규범 N1 (declaration)
 def A14.N1 : NormB (Entity × Entity) :=
@@ -1740,7 +1709,7 @@ def A15.N1 : NormB (Entity) :=
     --| 조건: 비송사건국제관할 (x 는 비송사건(성질상 비송절차에 따르는 사건)의 국제재판관할 대상)
     cond := fun w x => («비송사건국제관할» w x)
     --| 행위: 준용규정 (규정 y 가 사건 x 에 성질에 반하지 아니하는 범위에서 준용된다), 성질반함 (성질에 반하지 아니하는)
-    act := fun w x => ((∃ auto12 : Entity, ((«제2조부터제14조» w auto12) ∧ («준용규정» w x auto12))) ∧ ¬ (OT.evaluative "성질에 반하지 아니하는" "L001236.A15" w x))
+    act := fun w x => ((∃ auto12 : Entity, ((«□부터□» (.ref "L001236.A2") (.ref "L001236.A14") w auto12) ∧ («준용규정» w x auto12))) ∧ ¬ (OT.evaluative "성질에 반하지 아니하는" "L001236.A15" w x))
     --| 면제: 성질반함 (성질에 반하지 아니하는)
     exempt := fun w x => (OT.evaluative "성질에 반하지 아니하는" "L001236.A15" w x) }
 
@@ -1753,7 +1722,7 @@ def A15.N2 : NormB (Entity × Entity) :=
     --| 조건: 비송사건국제관할 (x 는 비송사건(성질상 비송절차에 따르는 사건)의 국제재판관할 대상)
     cond := fun w (x, k) => («비송사건국제관할» w x)
     --| 행위: 따르다 (x 의 방식·준거법은 법 y 에 따른다)
-    act := fun w (x, k) => (∀ k : Entity, ((«실종선고등사건» w k) → (((∃ auto13 : Entity, ((«제24조» w auto13) ∧ («따르다» w x auto13))) ∧ («친족관계사건» w k)) → (((∃ auto14 : Entity, ((«제56조부터제61조» w auto14) ∧ («따르다» w x auto14))) ∧ («상속유언사건» w k)) → (((∃ auto15 : Entity, ((«제76조» w auto15) ∧ («따르다» w x auto15))) ∧ («선박책임제한사건» w k)) → (∃ auto16 : Entity, ((«제89조» w auto16) ∧ («따르다» w x auto16)))))))) }
+    act := fun w (x, k) => (∀ k : Entity, ((«실종선고등사건» w k) → (((∃ auto13 : Entity, ((Quantity.denotes w auto13 (.ref "L001236.A24")) ∧ («따르다» w x auto13))) ∧ («친족관계사건» w k)) → (((∃ auto14 : Entity, ((«□부터□» (.ref "L001236.A56") (.ref "L001236.A61") w auto14) ∧ («따르다» w x auto14))) ∧ («상속유언사건» w k)) → (((∃ auto15 : Entity, ((Quantity.denotes w auto15 (.ref "L001236.A76")) ∧ («따르다» w x auto15))) ∧ («선박책임제한사건» w k)) → (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.ref "L001236.A89")) ∧ («따르다» w x auto16)))))))) }
 
 --| 국제사법 · L001236.A15.P3 · 규범 N3 (declaration)
 def A15.N3 : NormB (Entity) :=
@@ -1764,7 +1733,7 @@ def A15.N3 : NormB (Entity) :=
     --| 조건: 비송사건국제관할 (x 는 비송사건(성질상 비송절차에 따르는 사건)의 국제재판관할 대상), 개별관할규정 (x 는 개별 비송사건의 관할에 관한 이 법의 다른 규정)
     cond := fun w x => ((«비송사건국제관할» w x) ∧ ¬ (∃ z : Entity, («개별관할규정» w z)))
     --| 행위: 따르다 (x 의 방식·준거법은 법 y 에 따른다)
-    act := fun w x => (∃ auto17 : Entity, ((«제2조» w auto17) ∧ («따르다» w x auto17))) }
+    act := fun w x => (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.ref "L001236.A2")) ∧ («따르다» w x auto17))) }
 
 --| 국제사법 · L001236.A16.P1 · 규범 N1 (declaration)
 --| 둘 이상 국적 중 대한민국이 있으면 대한민국 법이 본국법
@@ -1914,7 +1883,7 @@ def A22.N2 : NormB (Entity) :=
     --| 조건: 합의준거법선택 (x 는 당사자가 합의로 준거법을 선택한 경우), 계약준거법지정 (x 는 이 법에 따라 계약의 준거법이 지정되는 경우), 부양준거법지정 (x 는 제73조에 따라 부양의 준거법이 지정되는 경우), 유언방식준거법지정 (x 는 제78조제3항에 따라 유언의 방식의 준거법이 지정되는 경우), 선적국법지정 (x 는 제94조에 따라 선적국법이 지정되는 경우), 준거법지정취지위반 (x 는 제1항을 적용하는 것이 이 법의 준거법 지정 취지에 반하는 경우)
     cond := fun w x => ((«합의준거법선택» w x) ∨ («계약준거법지정» w x) ∨ («부양준거법지정» w x) ∨ («유언방식준거법지정» w x) ∨ («선적국법지정» w x) ∨ (OT.evaluative "이 법의 준거법 지정 취지에 반하는 경우" "L001236.A22.P2.I6" w x))
     --| 행위: 제1항적용 (x 는 제22조제1항의 적용 대상 상태)
-    act := fun w x => ¬ («제1항적용» w x) }
+    act := fun w x => ¬ («□적용» (.ref "L001236.A22.P1") w x) }
 
 --| 국제사법 · L001236.A23 · 규범 N1 (prohibition)
 --| '명백히'는 불확정 개념으로 사회질서위반 술어에 흡수됨; 원문은 적용하지 아니한다(constitutive 형태이나 금지로 옮김)
@@ -2226,7 +2195,7 @@ def A37.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 준거법 (y 는 법률행위 x 의 준거법)
     act := fun w (x, c, l) => («준거법» w l c)
     --| 면제: 무기명증권 (x 는 무기명증권)
-    exempt := fun w (x, c, l) => ((«무기명증권» w c) ∧ («제35조적용» w x)) }
+    exempt := fun w (x, c, l) => ((«무기명증권» w c) ∧ («□적용» (.ref "L001236.A35") w x)) }
 
 --| 국제사법 · L001236.A38.P1 · 규범 N1 (permission)
 --| 제기 행위의 행위자 x 는 법원, 원문 '법원에 제기할 수 있다'에 따름. 등록 조건의 권리 r 은 '지식재산권에 관한 권리'와 결속 가정
@@ -2250,7 +2219,7 @@ def A38.N2 : NormB (Entity × Entity) :=
     --| 조건: 국제재판관할적용 (사건 y 에 제1항의 국제재판관할이 적용됨), 소 (x 는 소 (원고가 법원에 심판을 구하는 신청))
     cond := fun w (s, y) => (∃ c : Entity, ((«국제재판관할적용» w y c) ∧ («소» w s)))
     --| 행위: 제41조적용 (소 x 에 제41조가 적용됨)
-    act := fun w (s, y) => ¬ («제41조적용» w s) }
+    act := fun w (s, y) => ¬ («□적용» (.ref "L001236.A41") w s) }
 
 --| 국제사법 · L001236.A39.P1 · 규범 N1 (permission)
 --| 다만 단서: 대한민국에서 발생한 결과에 한정
@@ -2275,7 +2244,7 @@ def A39.N2 : NormB (Entity × Entity) :=
     --| 조건: 지식재산권침해소 (x 는 지식재산권 침해에 관한 소), 제기가능 (소 x 를 법원 y 에 제기할 수 있음)
     cond := fun w (x, e) => ((«지식재산권침해소» w e) ∧ («제기가능» w e x))
     --| 행위: 적용 (사건 e 에서 주체 x 가 대상 c 의 내용을 직권으로 적용함)
-    act := fun w (x, e) => ¬ (∃ auto27 : Entity, ((«제6조제1항» w auto27) ∧ («적용/2» w auto27 e))) }
+    act := fun w (x, e) => ¬ (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.ref "L001236.A6.P1")) ∧ («적용/2» w auto27 e))) }
 
 --| 국제사법 · L001236.A39.P3 · 규범 N3 (permission)
 --| 외국에서 발생하는 결과 포함
@@ -2298,7 +2267,7 @@ def A39.N4 : NormB (Entity × Entity) :=
     --| 조건: 지식재산권침해소 (x 는 지식재산권 침해에 관한 소), 제기가능 (소 x 를 법원 y 에 제기할 수 있음)
     cond := fun w (x, e) => ((«지식재산권침해소» w e) ∧ («제기가능» w e x))
     --| 행위: 적용 (사건 e 에서 주체 x 가 대상 c 의 내용을 직권으로 적용함)
-    act := fun w (x, e) => ¬ (∃ auto29 : Entity, ((«제44조» w auto29) ∧ («적용/2» w auto29 e))) }
+    act := fun w (x, e) => ¬ (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.ref "L001236.A44")) ∧ («적용/2» w auto29 e))) }
 
 --| 국제사법 · L001236.A40 · 규범 N1 (declaration)
 --| 원문은 선언적 준거 규정으로, 보호의 준거법을 침해지법으로 정한다
@@ -2690,7 +2659,7 @@ def A55.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w e => True
     --| 조건: 법률에따른채권이전 (x 는 법률에 따른 채권의 이전 사건), 제1항법률관계존재 (채권 이전 사건 e 에 대해 제1항과 같은 법률관계가 존재한다)
-    cond := fun w e => ((«법률에따른채권이전» w e) ∧ ¬ («제1항법률관계존재» w e))
+    cond := fun w e => ((«법률에따른채권이전» w e) ∧ ¬ («□법률관계존재» (.ref "L001236.A55.P1") w e))
     --| 행위: 이전채권준거법 (법 b 는 이전되는 채권 c 의 준거법이다), 준거법지정 (c 는 이 법에 따라 준거법으로 지정된 외국법 규정이다)
     act := fun w e => (∀ c b : Entity, ((«이전채권준거법» w b c) → («준거법지정» w c b))) }
 
@@ -2876,7 +2845,7 @@ def A65.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준거법지정 (c 는 이 법에 따라 준거법으로 지정된 외국법 규정이다)
-    act := fun w x => (∃ auto40 : Entity, ((«제64조» w auto40) ∧ («준거법지정» w x auto40))) }
+    act := fun w x => (∃ auto40 : Entity, ((Quantity.denotes w auto40 (.ref "L001236.A64")) ∧ («준거법지정» w x auto40))) }
 
 --| 국제사법 · L001236.A65.P2 · 규범 N2 (declaration)
 --| 제1항에도 불구하고 그 법에 따른다; 단서(날짜·기명날인 서면 요건)는 exempt
@@ -3082,7 +3051,7 @@ def A76.N2 : NormB (Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, c) => («당사자/1» w x)
     --| 조건: 상속 (x 는 상속 (사망으로 개시)), 합의 (x 인 당사자가 y 인 소에 관한 국제재판관할의 합의를 함)
-    cond := fun w (x, c) => (∃ e : Entity, ((«상속» w e) ∧ («합의/1» w c) ∧ («제8조합의» w c)))
+    cond := fun w (x, c) => (∃ e : Entity, ((«상속» w e) ∧ («합의/1» w c) ∧ («□합의» (.ref "L001236.A8") w c)))
     --| 행위: 합의효력 (국제재판관할 합의 e 가 효력이 있다)
     act := fun w (x, c) => ¬ («합의효력/1» w c)
     --| 면제: 미성년자 (x 는 미성년자), 합의지정국무관련 (x 는 합의로 지정된 국가가 사안과 아무런 관련이 없거나 근소한 관련만 있는 합의)
@@ -3095,9 +3064,9 @@ def A76.N3 : NormB (Entity) :=
     --| 주체: 사건 (x 는 소송·수사 사건)
     subject := fun w x => («사건» w x)
     --| 조건: 제9조미적용사유 (x 는 제9조를 적용하지 아니하는 상속 사건 (미성년자·피후견인 당사자 또는 대한민국 무관련))
-    cond := fun w x => («제9조미적용사유» w x)
+    cond := fun w x => («□미적용사유» (.ref "L001236.A9") w x)
     --| 행위: 적용 (사건 e 에서 주체 x 가 대상 c 의 내용을 직권으로 적용함)
-    act := fun w x => ¬ (∃ auto43 : Entity, ((«제9조» w auto43) ∧ («적용/2» w auto43 x))) }
+    act := fun w x => ¬ (∃ auto43 : Entity, ((Quantity.denotes w auto43 (.ref "L001236.A9")) ∧ («적용/2» w auto43 x))) }
 
 --| 국제사법 · L001236.A76.P4 · 규범 N4 (declaration)
 def A76.N4 : NormB (Entity × Entity) :=
@@ -3117,7 +3086,7 @@ def A76.N5 : NormB (Entity) :=
     --| 주체: 조정사건 (x 는 가사조정사건)
     subject := fun w x => («조정사건» w x)
     --| 조건: -
-    cond := fun w x => (∃ y : Entity, ((«제1항관할있음» w y) ∧ («조정관계» w x y)))
+    cond := fun w x => (∃ y : Entity, ((«□관할있음» (.ref "L001236.A76.P1") w y) ∧ («조정관계» w x y)))
     --| 행위: 국제재판관할있음 (법원 x 가 소 y 에 대해 국제재판관할을 가진다)
     act := fun w x => («국제재판관할있음/1» w x) }
 
@@ -3289,7 +3258,7 @@ def A83.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w c => True
     --| 조건: 제1항규정자 (x 는 제83조 제1항에 규정된 자), 어음채무 (x 는 환어음ㆍ약속어음에 의한 채무)
-    cond := fun w c => (¬ («제1항규정자» w c) ∧ («어음채무» w c))
+    cond := fun w c => (¬ («□규정자» (.ref "L001236.A83.P1") w c) ∧ («어음채무» w c))
     --| 행위: 채무 (x 는 채무), 서명지법 (x 는 서명지법)
     act := fun w c => (∀ d : Entity, (((«채무» w d) ∧ («귀속» w d c)) → («서명지법» w d))) }
 
@@ -3627,7 +3596,7 @@ def A69.P2 : Deeming :=
 def A80.P2 : Deeming :=
   { src := "L001236.A80"
     --| 간주 대상: 제1항능력없음 (x 는 제1항에 따르면 능력이 없는 자이다), 서명 (x 가 국가 y 에서 서명을 한다), 서명국능력 (x 는 서명국 y 의 법에 따라 능력이 있다)
-    who := fun w x => (∃ y : Entity, ((«제1항능력없음» w x) ∧ («서명» w x y) ∧ («서명국능력» w x y)))
+    who := fun w x => (∃ y : Entity, ((«□능력없음» (.ref "L001236.A80.P1") w x) ∧ («서명» w x y) ∧ («서명국능력» w x y)))
     scopeUids := ["L001236.A80"] }
 
 end Lawlean.Sym.L001236

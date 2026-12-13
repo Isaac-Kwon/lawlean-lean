@@ -27,6 +27,11 @@ opaque Jeokyong : World → Entity → Entity → Prop
 opaque Piboheomja1 : World → Entity → Prop
 opaque Pilyojaryo : World → Entity → Prop
 
+opaque QWiban : Quantity.Value → World → Entity → Entity → Prop
+opaque QWibancheobeol : Quantity.Value → World → Entity → Prop
+
+opaque Teukgyeongbeop14jojunyong : World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Entity → Prop
@@ -189,8 +194,6 @@ opaque Hyeong : World → Entity → Prop
 
 opaque Sangseup : World → Entity → Prop
 
-opaque Je8jowiban : World → Entity → Entity → Prop
-
 opaque Gajunghyeong : World → Entity → Entity → Prop
 
 opaque Misubeom : World → Entity → Prop
@@ -249,15 +252,11 @@ opaque Saram : World → Entity → Prop
 
 opaque Beomjoe : World → Entity → Prop
 
-opaque Je11jowibancheobeol : World → Entity → Prop
-
-opaque Teukgyeongbeop14jojunyong : World → Entity → Prop
-
 def Boheomgyeyakjadeung : World → Entity → Entity → Prop :=
   fun w y p => ((Boheomgyeyakja w y p) ∨ (Piboheomja w y p) ∨ (Boheomgeumchwideukja w y p) ∨ (Ihaegwangyeja w y p))
 
 def Boheomsagijoe : World → Entity → Prop :=
-  fun w c => (∃ x : Entity, (Je8jowiban w c x))
+  fun w c => (∃ x : Entity, (QWiban (.ref "L012521.A8") w c x))
 
 def Misubeom8 : World → Entity → Prop :=
   fun w x => (∃ i : Entity, ((Misubeom w x) ∧ (Boheomsagijoe w i)))
@@ -387,7 +386,7 @@ def A7_2.N1 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :
 def A9.N1 : NormB (Entity × Entity) :=
   { src := "L012521.A9"
     kind := .declaration
-    subject := fun w (x, c) => ((Sangseup w x) ∧ (Je8jowiban w c x))
+    subject := fun w (x, c) => ((Sangseup w x) ∧ (QWiban (.ref "L012521.A8") w c x))
     cond := fun w (x, c) => True
     act := fun w (x, c) => (Gajunghyeong w c x) }
 
@@ -422,8 +421,8 @@ def A15.N3 : NormB (Entity × Entity) :=
 def A16.N1 : NormB (Entity) :=
   { src := "L012521.A16"
     kind := .declaration
-    subject := fun w x => (Je11jowibancheobeol w x)
-    cond := fun w x => (Je11jowibancheobeol w x)
+    subject := fun w x => (QWibancheobeol (.ref "L012521.A11") w x)
+    cond := fun w x => (QWibancheobeol (.ref "L012521.A11") w x)
     act := fun w x => (Teukgyeongbeop14jojunyong w x) }
 
 def A14.N1 : SanctionB :=
@@ -431,6 +430,7 @@ def A14.N1 : SanctionB :=
     subject := fun w x => (∃ x : Entity, (Saram w x))
     trigger := fun w x => (∃ e i y : Entity, (Sym.NormB.violatedBy A12.N1 w (x, i, y, e)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 end Lawlean.Sym.L012521

@@ -762,13 +762,15 @@ def A23.P1 : SanctionB :=
     subject := fun w x => (Gwataeryo w x)
     trigger := fun w x => (∃ y : Entity, (Cheobunbulihaeng w x y))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 def A23.P2 : SanctionB :=
   { src := "L012236.A23.P2", sort := "과태료", imposer := "농림축산식품부장관", mandatory := true
     subject := fun w x => (Gwataeryo w x)
     trigger := fun w x => (∃ e : Entity, ((Josageobu w e x) ∧ ¬ (OT.evaluative "정당한 사유" "L012236.A8.P4.I4" w e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L012236

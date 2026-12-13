@@ -1,24 +1,12 @@
 {
  "entries": [
   {
-   "ident": "T100manwon",
-   "term": "<<100만원>>"
-  },
-  {
    "ident": "T10nyeon",
    "term": "<<10년>>"
   },
   {
-   "ident": "T10nyeongyeonggwaanim",
-   "term": "<<10년경과아님>>"
-  },
-  {
    "ident": "T10wolcheotjjaesuyoilesilsi",
    "term": "<<10월첫째수요일에실시>>"
-  },
-  {
-   "ident": "T1in",
-   "term": "<<1인>>"
   },
   {
    "ident": "T1jongganju",
@@ -33,36 +21,12 @@
    "term": "<<200분의1이상>>"
   },
   {
-   "ident": "T24sigan",
-   "term": "<<24시간>>"
-  },
-  {
-   "ident": "T2gaeisangdangjeok",
-   "term": "<<2개이상당적>>"
-  },
-  {
-   "ident": "T2baesu",
-   "term": "<<2배수>>"
-  },
-  {
    "ident": "T300manwonisang",
    "term": "<<300만원이상>>"
   },
   {
-   "ident": "T30ilinae",
-   "term": "<<30일이내>>"
-  },
-  {
    "ident": "T3nyeon",
    "term": "<<3년>>"
-  },
-  {
-   "ident": "T3wol1ilbuteo8wol31ilkkajisilsisayuhwakjeong",
-   "term": "<<3월1일부터8월31일까지실시사유확정>>"
-  },
-  {
-   "ident": "T3wol1ilihusilsisayuhwakjeong",
-   "term": "<<3월1일이후실시사유확정>>"
   },
   {
    "ident": "T4wolcheotjjaesuyoil",
@@ -73,40 +37,80 @@
    "term": "<<4월첫째수요일에실시>>"
   },
   {
-   "ident": "T50iljeonijeon",
-   "term": "<<50일전이전>>"
-  },
-  {
-   "ident": "T5inisangsosokuiwonjeongdang",
-   "term": "<<5인이상소속의원정당>>"
-  },
-  {
    "ident": "T6gaewol",
    "term": "<<6개월>>"
-  },
-  {
-   "ident": "T6siganisangchulseok",
-   "term": "<<6시간이상출석>>"
   },
   {
    "ident": "T8myeong",
    "term": "<<8명>>"
   },
   {
-   "ident": "T8myeonginae",
-   "term": "<<8명이내>>"
-  },
-  {
-   "ident": "T8myeongchogwa",
-   "term": "<<8명초과>>"
-  },
-  {
-   "ident": "T8in",
-   "term": "<<8인>>"
-  },
-  {
    "ident": "P1B",
    "term": "<<P1-B>>"
+  },
+  {
+   "ident": "QJingyeokhyeongseongodaesangbeomjoe",
+   "term": "<<□_징역형선고대상범죄>>"
+  },
+  {
+   "ident": "QQIik",
+   "term": "<<□□이익>>"
+  },
+  {
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
+  },
+  {
+   "ident": "QDanche",
+   "term": "<<□단체>>"
+  },
+  {
+   "ident": "QDangjeok",
+   "term": "<<□당적>>"
+  },
+  {
+   "ident": "QButeoQSilsisayuhwakjeong",
+   "term": "<<□부터□실시사유확정>>"
+  },
+  {
+   "ident": "QSilsi",
+   "term": "<<□실시>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QWibanhaengwi",
+   "term": "<<□위반행위>>"
+  },
+  {
+   "ident": "QIhusilsisayuhwakjeong",
+   "term": "<<□이후실시사유확정>>"
+  },
+  {
+   "ident": "QJeonijeon",
+   "term": "<<□전이전>>"
+  },
+  {
+   "ident": "QJeolchajinhaeng",
+   "term": "<<□절차진행>>"
+  },
+  {
+   "ident": "QChulseok",
+   "term": "<<□출석>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
+  },
+  {
+   "ident": "QHaengwi",
+   "term": "<<□행위>>"
+  },
+  {
+   "ident": "QHudangyeongu",
+   "term": "<<□후단경우>>"
   },
   {
    "ident": "Gasan",
@@ -115,10 +119,6 @@
   {
    "ident": "Gasangeumjingsu",
    "term": "<<가산금징수>>"
-  },
-  {
-   "ident": "Gasangbeonhochongsu30baeiha",
-   "term": "<<가상번호총수30배이하>>"
   },
   {
    "ident": "Gasangjeongbopyosi",
@@ -249,8 +249,8 @@
    "term": "<<같은정당추천>>"
   },
   {
-   "ident": "Gateunjeongdangchucheon2inisang",
-   "term": "<<같은정당추천2인이상>>"
+   "ident": "GateunjeongdangchucheonQ",
+   "term": "<<같은정당추천□>>"
   },
   {
    "ident": "Gateunjongryu",
@@ -263,6 +263,10 @@
   {
    "ident": "Gaesiiljeon",
    "term": "<<개시일전>>"
+  },
+  {
+   "ident": "GaesiiljeonQ",
+   "term": "<<개시일전□>>"
   },
   {
    "ident": "Gaein",
@@ -283,6 +287,10 @@
   {
    "ident": "Gaechoe3",
    "term": "<<개최/3>>"
+  },
+  {
+   "ident": "GaechoeiljeonQ",
+   "term": "<<개최일전□>>"
   },
   {
    "ident": "Gaechoejiyeok",
@@ -369,8 +377,8 @@
    "term": "<<개표소>>"
   },
   {
-   "ident": "Gaepyoso2gaeisangseolchi",
-   "term": "<<개표소2개이상설치>>"
+   "ident": "GaepyosoQSeolchi",
+   "term": "<<개표소□설치>>"
   },
   {
    "ident": "Gaepyosonaewonjogyeongu",
@@ -745,8 +753,8 @@
    "term": "<<경고중지시정명령>>"
   },
   {
-   "ident": "Gyeonggwa30il",
-   "term": "<<경과30일>>"
+   "ident": "GyeonggwaQ",
+   "term": "<<경과□>>"
   },
   {
    "ident": "Gyeonggwagigan",
@@ -937,8 +945,8 @@
    "term": "<<고지>>"
   },
   {
-   "ident": "Gojibateunnalhu10ilinae1",
-   "term": "<<고지받은날후10일이내/1>>"
+   "ident": "GojibateunnalhuQ",
+   "term": "<<고지받은날후□>>"
   },
   {
    "ident": "Gojibangbeopgyuchik",
@@ -2353,32 +2361,16 @@
    "term": "<<기간/2>>"
   },
   {
-   "ident": "Gigan10il",
-   "term": "<<기간10일>>"
-  },
-  {
-   "ident": "Gigan13gaewol",
-   "term": "<<기간13개월>>"
-  },
-  {
-   "ident": "Gigan18gaewol",
-   "term": "<<기간18개월>>"
-  },
-  {
-   "ident": "Gigan1nyeon",
-   "term": "<<기간1년>>"
-  },
-  {
-   "ident": "Gigan30il",
-   "term": "<<기간30일>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigannae",
    "term": "<<기간내>>"
   },
   {
-   "ident": "Giganmanryojeon30il",
-   "term": "<<기간만료전30일>>"
+   "ident": "GiganmanryojeonQ",
+   "term": "<<기간만료전□>>"
   },
   {
    "ident": "Giganyeonjangyocheong",
@@ -2617,12 +2609,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan12siganinae",
-   "term": "<<기한12시간이내>>"
-  },
-  {
-   "ident": "Gihan14il",
-   "term": "<<기한14일>>"
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
   },
   {
    "ident": "Gihangyeonggwa",
@@ -2993,6 +2981,10 @@
    "term": "<<당선인결정완료>>"
   },
   {
+   "ident": "DangseoningyeoljeongilbuteoQ",
+   "term": "<<당선인결정일부터□>>"
+  },
+  {
    "ident": "Dangseoninsatoesamang",
    "term": "<<당선인사퇴사망>>"
   },
@@ -3353,8 +3345,8 @@
    "term": "<<동시선거>>"
   },
   {
-   "ident": "Dongsiseongeo4gaeisang",
-   "term": "<<동시선거4개이상>>"
+   "ident": "DongsiseongeoQ",
+   "term": "<<동시선거□>>"
   },
   {
    "ident": "Dongsiseongeohuboja",
@@ -3389,8 +3381,8 @@
    "term": "<<동일선거2이상>>"
   },
   {
-   "ident": "Dongiljeongdangchucheon2inisang",
-   "term": "<<동일정당추천2인이상>>"
+   "ident": "DongiljeongdangchucheonQ",
+   "term": "<<동일정당추천□>>"
   },
   {
    "ident": "Dongilhubojungbokpyosi",
@@ -3629,14 +3621,6 @@
    "term": "<<말소>>"
   },
   {
-   "ident": "Maenyeon1hoesilsi",
-   "term": "<<매년1회실시>>"
-  },
-  {
-   "ident": "Maenyeon2hoesilsi",
-   "term": "<<매년2회실시>>"
-  },
-  {
    "ident": "Maesujoe",
    "term": "<<매수죄>>"
   },
@@ -3645,8 +3629,8 @@
    "term": "<<매수죄범>>"
   },
   {
-   "ident": "Maehoe2buninae",
-   "term": "<<매회2분이내>>"
+   "ident": "MaehoeQ",
+   "term": "<<매회□>>"
   },
   {
    "ident": "Myeonsuinae",
@@ -4201,10 +4185,6 @@
    "term": "<<방송망동시이용>>"
   },
   {
-   "ident": "Bangsongbeop73jo2hang",
-   "term": "<<방송법73조2항>>"
-  },
-  {
    "ident": "Bangsongbodo",
    "term": "<<방송보도>>"
   },
@@ -4409,20 +4389,8 @@
    "term": "<<벌금>>"
   },
   {
-   "ident": "Beolgeum100manwonisang",
-   "term": "<<벌금100만원이상>>"
-  },
-  {
-   "ident": "Beolgeum3cheonmanwon",
-   "term": "<<벌금3천만원>>"
-  },
-  {
    "ident": "Beolgeumhyeong",
    "term": "<<벌금형>>"
-  },
-  {
-   "ident": "Beolgeumhyeong600manwoniha",
-   "term": "<<벌금형600만원이하>>"
   },
   {
    "ident": "Beolgeumhyeongseongohwakjeong",
@@ -4621,16 +4589,16 @@
    "term": "<<보도>>"
   },
   {
-   "ident": "Bodogongpyoiteumeulannalhu10ilinae",
-   "term": "<<보도공표있음을안날후10일이내>>"
+   "ident": "BodogongpyoiteumeulannalhuQ",
+   "term": "<<보도공표있음을안날후□>>"
   },
   {
    "ident": "Bodononpyeongdaedamgwanryeon",
    "term": "<<보도논평대담관련>>"
   },
   {
-   "ident": "Bodoiteumeulannalhu10ilinae",
-   "term": "<<보도있음을안날후10일이내>>"
+   "ident": "BodoiteumeulannalhuQ",
+   "term": "<<보도있음을안날후□>>"
   },
   {
    "ident": "Bosang",
@@ -5849,8 +5817,8 @@
    "term": "<<선거권자>>"
   },
   {
-   "ident": "Seongeogwonjachongsu3bunui1isangdeukpyo",
-   "term": "<<선거권자총수3분의1이상득표>>"
+   "ident": "SeongeogwonjachongsuQDeukpyo",
+   "term": "<<선거권자총수□득표>>"
   },
   {
    "ident": "Seongeogwonjeongbi",
@@ -5885,16 +5853,16 @@
    "term": "<<선거기간>>"
   },
   {
-   "ident": "Seongeogigangaesiihuseongeoiljeon2ilkkaji",
-   "term": "<<선거기간개시이후선거일전2일까지>>"
+   "ident": "SeongeogigangaesiihuseongeoiljeonQ",
+   "term": "<<선거기간개시이후선거일전□>>"
   },
   {
    "ident": "Seongeogigangaesiil",
    "term": "<<선거기간개시일>>"
   },
   {
-   "ident": "Seongeogigangaesiiljeon150il",
-   "term": "<<선거기간개시일전150일>>"
+   "ident": "SeongeogigangaesiiljeonQ",
+   "term": "<<선거기간개시일전□>>"
   },
   {
    "ident": "Seongeogigangaesiiljeonilkkaji",
@@ -6565,8 +6533,8 @@
    "term": "<<선거인명부작성기준일이후선거일까지>>"
   },
   {
-   "ident": "Seongeoinmyeongbujakseonggijuniljeon10il",
-   "term": "<<선거인명부작성기준일전10일>>"
+   "ident": "SeongeoinmyeongbujakseonggijuniljeonQ",
+   "term": "<<선거인명부작성기준일전□>>"
   },
   {
    "ident": "Seongeoinmyeongbujakseonggijunilhyeonjae",
@@ -6661,36 +6629,36 @@
    "term": "<<선거일전/1>>"
   },
   {
-   "ident": "Seongeoiljeon10ilihu",
-   "term": "<<선거일전10일이후>>"
+   "ident": "SeongeoiljeonQ",
+   "term": "<<선거일전□>>"
   },
   {
-   "ident": "Seongeoiljeon120ilnae",
-   "term": "<<선거일전120일내>>"
+   "ident": "SeongeoiljeonQ12",
+   "term": "<<선거일전□/1.2>>"
   },
   {
-   "ident": "Seongeoiljeon180ilihu",
-   "term": "<<선거일전180일이후>>"
+   "ident": "SeongeoiljeonQButeo",
+   "term": "<<선거일전□부터>>"
   },
   {
-   "ident": "Seongeoiljeon30ilbuteoseongeoilkkaji",
-   "term": "<<선거일전30일부터선거일까지>>"
+   "ident": "SeongeoiljeonQButeoseongeoilkkaji",
+   "term": "<<선거일전□부터선거일까지>>"
   },
   {
-   "ident": "Seongeoiljeon60ilihu",
-   "term": "<<선거일전60일이후>>"
+   "ident": "SeongeoiljeonQButeohubojadeungroksincheonggaesiiljeonilkkaji",
+   "term": "<<선거일전□부터후보자등록신청개시일전일까지>>"
   },
   {
-   "ident": "Seongeoiljeon90ilbuteo",
-   "term": "<<선거일전90일부터>>"
+   "ident": "SeongeoiljeonQIhu",
+   "term": "<<선거일전□이후>>"
   },
   {
-   "ident": "Seongeoiljeon90ilihu",
-   "term": "<<선거일전90일이후>>"
+   "ident": "SeongeoiljeonQIhu12",
+   "term": "<<선거일전□이후/1.2>>"
   },
   {
-   "ident": "Seongeoiljeon90ilihu1",
-   "term": "<<선거일전90일이후/1>>"
+   "ident": "SeongeoiljeonQHyeonjaechoejongjusojideungrokgijunji",
+   "term": "<<선거일전□현재최종주소지등록기준지>>"
   },
   {
    "ident": "Seongeoiljeonilkkaji",
@@ -6721,16 +6689,16 @@
    "term": "<<선거일후/1>>"
   },
   {
-   "ident": "Seongeoilhu30iligyeonggwa",
-   "term": "<<선거일후30일이경과>>"
-  },
-  {
-   "ident": "Seongeoilhu30ilinae1",
-   "term": "<<선거일후30일이내/1>>"
-  },
-  {
    "ident": "Seongeoilhu6si",
    "term": "<<선거일후6시>>"
+  },
+  {
+   "ident": "SeongeoilhuQ",
+   "term": "<<선거일후□>>"
+  },
+  {
+   "ident": "SeongeoilhuQIgyeonggwa",
+   "term": "<<선거일후□이경과>>"
   },
   {
    "ident": "Seongeoilhugigan",
@@ -7121,8 +7089,8 @@
    "term": "<<소속당원대상>>"
   },
   {
-   "ident": "Sosokjiyeokguuiwon5myeongisang",
-   "term": "<<소속지역구의원5명이상>>"
+   "ident": "SosokjiyeokguuiwonQ",
+   "term": "<<소속지역구의원□>>"
   },
   {
    "ident": "Sosokjikwondaesang",
@@ -7171,6 +7139,10 @@
   {
    "ident": "Sojegi",
    "term": "<<소제기>>"
+  },
+  {
+   "ident": "SojegigihanQ",
+   "term": "<<소제기기한□>>"
   },
   {
    "ident": "Soji",
@@ -7291,6 +7263,10 @@
   {
    "ident": "Songbu1",
    "term": "<<송부/1>>"
+  },
+  {
+   "ident": "SongbugihanQ",
+   "term": "<<송부기한□>>"
   },
   {
    "ident": "Songbubateum",
@@ -7617,8 +7593,8 @@
    "term": "<<신고·신청·제출·보고·추천>>"
   },
   {
-   "ident": "Singoganeungseongeoiljeon17il",
-   "term": "<<신고가능선거일전17일>>"
+   "ident": "SingoganeungseongeoiljeonQ",
+   "term": "<<신고가능선거일전□>>"
   },
   {
    "ident": "Singoganju",
@@ -8125,10 +8101,6 @@
    "term": "<<여성추천비율위반>>"
   },
   {
-   "ident": "Yeon1hoe",
-   "term": "<<연1회>>"
-  },
-  {
    "ident": "Yeongi",
    "term": "<<연기>>"
   },
@@ -8285,10 +8257,6 @@
    "term": "<<영업소>>"
   },
   {
-   "ident": "Yeongjucheryujagyeokchwideukhu3nyeongyeonggwa",
-   "term": "<<영주체류자격취득후3년경과>>"
-  },
-  {
    "ident": "Yeonghyangmichigeham",
    "term": "<<영향미치게함>>"
   },
@@ -8307,10 +8275,6 @@
   {
    "ident": "Yebi",
    "term": "<<예비>>"
-  },
-  {
-   "ident": "Yebihubodeungrokgaesiihuseongeoilkkaji4hoechogwayeoronjosa",
-   "term": "<<예비후보등록개시이후선거일까지4회초과여론조사>>"
   },
   {
    "ident": "Yebihubodeungrokmachim",
@@ -8661,8 +8625,8 @@
    "term": "<<위원임기>>"
   },
   {
-   "ident": "Wiwonimgi3nyeon",
-   "term": "<<위원임기3년>>"
+   "ident": "WiwonimgiQ",
+   "term": "<<위원임기□>>"
   },
   {
    "ident": "Wiwonjagyeokeopeum",
@@ -9209,12 +9173,12 @@
    "term": "<<인용결정/1>>"
   },
   {
-   "ident": "Inwon10myeonginae",
-   "term": "<<인원10명이내>>"
+   "ident": "InwonQ",
+   "term": "<<인원□>>"
   },
   {
-   "ident": "Inwon5inisang10iniha",
-   "term": "<<인원5인이상10인이하>>"
+   "ident": "InwonQQ",
+   "term": "<<인원□□>>"
   },
   {
    "ident": "Injeop",
@@ -9333,8 +9297,8 @@
    "term": "<<읽기변경>>"
   },
   {
-   "ident": "Imgi3nyeon",
-   "term": "<<임기3년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
    "ident": "Imgigaesijeonsatoe",
@@ -9345,8 +9309,8 @@
    "term": "<<임기개시전사퇴사망>>"
   },
   {
-   "ident": "Imgimanryo120ilinae",
-   "term": "<<임기만료120일이내>>"
+   "ident": "ImgimanryoQ",
+   "term": "<<임기만료□>>"
   },
   {
    "ident": "Imgimanryoseongeo",
@@ -9809,8 +9773,8 @@
    "term": "<<재외투표기간/1>>"
   },
   {
-   "ident": "Jaeoetupyogigangaesijeon2ilkkaji",
-   "term": "<<재외투표기간개시전2일까지>>"
+   "ident": "JaeoetupyogigangaesijeonQ",
+   "term": "<<재외투표기간개시전□>>"
   },
   {
    "ident": "Jaeoetupyogigangyeonggwa",
@@ -9961,8 +9925,8 @@
    "term": "<<재적과반출석과의결/1>>"
   },
   {
-   "ident": "Jaejeokwiwon3bunui2chanseong",
-   "term": "<<재적위원3분의2찬성>>"
+   "ident": "JaejeokwiwonQChanseong",
+   "term": "<<재적위원□찬성>>"
   },
   {
    "ident": "Jaejeokwiwongwabansuchamseok",
@@ -10157,8 +10121,8 @@
    "term": "<<전기통신장애>>"
   },
   {
-   "ident": "Jeonnyeondo9wol1ilbuteo2wolmalilkkajisilsisayuhwakjeong",
-   "term": "<<전년도9월1일부터2월말일까지실시사유확정>>"
+   "ident": "JeonnyeondoQButeoQSilsisayuhwakjeong",
+   "term": "<<전년도□부터□실시사유확정>>"
   },
   {
    "ident": "Jeonbumuhyopangyeol",
@@ -10645,10 +10609,6 @@
    "term": "<<정치자금기부불가자>>"
   },
   {
-   "ident": "Jeongchijageumbeop49jowiban",
-   "term": "<<정치자금법49조위반>>"
-  },
-  {
    "ident": "Jeongchijeokjungripuimuja",
    "term": "<<정치적중립의무자>>"
   },
@@ -10665,24 +10625,8 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je112joje2hanggibuanim",
-   "term": "<<제112조제2항기부아님>>"
-  },
-  {
    "ident": "Je147jo9hang1ho4hogigwanjang",
    "term": "<<제147조9항1호4호기관장>>"
-  },
-  {
-   "ident": "Je150joje3hangbuteoje5hang",
-   "term": "<<제150조제3항부터제5항>>"
-  },
-  {
-   "ident": "Je161joje4hang",
-   "term": "<<제161조제4항>>"
-  },
-  {
-   "ident": "Je170josongbujunyong",
-   "term": "<<제170조송부준용>>"
   },
   {
    "ident": "Je1sim",
@@ -10697,56 +10641,12 @@
    "term": "<<제1심재판>>"
   },
   {
-   "ident": "Je1hanggyeongu",
-   "term": "<<제1항경우>>"
-  },
-  {
-   "ident": "Je1hangdanseojunyong",
-   "term": "<<제1항단서준용>>"
-  },
-  {
-   "ident": "Je1hangje2hangiik",
-   "term": "<<제1항제2항이익>>"
-  },
-  {
-   "ident": "Je1hanghaengwi",
-   "term": "<<제1항행위>>"
-  },
-  {
-   "ident": "Je230jo6hangjoe",
-   "term": "<<제230조6항죄>>"
-  },
-  {
    "ident": "Je244joje1hanghaengwi",
    "term": "<<제244조제1항행위>>"
   },
   {
-   "ident": "Je266joJingyeokhyeongseongodaesangbeomjoe",
-   "term": "<<제266조_징역형선고대상범죄>>"
-  },
-  {
-   "ident": "Je26joje2hang",
-   "term": "<<제26조제2항>>"
-  },
-  {
-   "ident": "Je28joguyeokbyeongyeong",
-   "term": "<<제28조구역변경>>"
-  },
-  {
    "ident": "Je2simisang",
    "term": "<<제2심이상>>"
-  },
-  {
-   "ident": "Je2hangjeolchajinhaeng",
-   "term": "<<제2항절차진행>>"
-  },
-  {
-   "ident": "Je2hohudangyeongu",
-   "term": "<<제2호후단경우>>"
-  },
-  {
-   "ident": "Je34joje2hangjunyong",
-   "term": "<<제34조제2항준용>>"
   },
   {
    "ident": "Je3jagongmuwon",
@@ -10757,28 +10657,8 @@
    "term": "<<제3자행위사유>>"
   },
   {
-   "ident": "Je4hanghaedang",
-   "term": "<<제4항해당>>"
-  },
-  {
-   "ident": "Je6hanggyeongu",
-   "term": "<<제6항경우>>"
-  },
-  {
-   "ident": "Je86jowibanhaengwi",
-   "term": "<<제86조위반행위>>"
-  },
-  {
-   "ident": "Je87joje1hangdanche",
-   "term": "<<제87조제1항단체>>"
-  },
-  {
    "ident": "Je87joje1hanghaedang",
    "term": "<<제87조제1항해당>>"
-  },
-  {
-   "ident": "Je8joui2je2hang",
-   "term": "<<제8조의2제2항>>"
   },
   {
    "ident": "Je9hang1ho4hogigwanjang",
@@ -10847,6 +10727,10 @@
   {
    "ident": "Jesamjatongmoeopneunjichul",
    "term": "<<제삼자통모없는지출>>"
+  },
+  {
+   "ident": "JesogiganQ",
+   "term": "<<제소기간□>>"
   },
   {
    "ident": "Jesi",
@@ -11509,10 +11393,6 @@
    "term": "<<지방자치단체장선거예비후보자>>"
   },
   {
-   "ident": "Jibangjachibeop10jo2hangtonghap",
-   "term": "<<지방자치법10조2항통합>>"
-  },
-  {
    "ident": "Jibangjangbogwoljaeseongeo",
    "term": "<<지방장보궐재선거>>"
   },
@@ -11569,10 +11449,6 @@
    "term": "<<지역구변경>>"
   },
   {
-   "ident": "Jiyeokgubiryedaepyoseongeobyeol1pyo",
-   "term": "<<지역구비례대표선거별1표>>"
-  },
-  {
    "ident": "Jiyeokguseongeohubochucheon",
    "term": "<<지역구선거후보추천>>"
   },
@@ -11585,8 +11461,8 @@
    "term": "<<지역구시군구후보자>>"
   },
   {
-   "ident": "Jiyeokgusidouiwonjeongsu1myeong",
-   "term": "<<지역구시도의원정수1명>>"
+   "ident": "JiyeokgusidouiwonjeongsuQ",
+   "term": "<<지역구시도의원정수□>>"
   },
   {
    "ident": "Jiyeokguuimyeongchingguyeokuiwonjeongsujorye",
@@ -11777,12 +11653,8 @@
    "term": "<<직위이익제공>>"
   },
   {
-   "ident": "Jikjeonseongeodeukpyo3peosenteuisang",
-   "term": "<<직전선거득표3퍼센트이상>>"
-  },
-  {
-   "ident": "Jikjeonseongeodeukpyo3peosenteuisangjeongdang",
-   "term": "<<직전선거득표3퍼센트이상정당>>"
+   "ident": "JikjeonseongeodeukpyoQ",
+   "term": "<<직전선거득표□>>"
   },
   {
    "ident": "Jikjeopsayongbeopjunyong",
@@ -11921,24 +11793,20 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok1nyeonisang",
-   "term": "<<징역1년이상>>"
+   "ident": "JingyeokQ",
+   "term": "<<징역□>>"
   },
   {
-   "ident": "Jingyeok300manwonisangbeolgeum",
-   "term": "<<징역300만원이상벌금>>"
+   "ident": "JingyeokQBeolgeum",
+   "term": "<<징역□벌금>>"
   },
   {
    "ident": "Jingyeokhyeong",
    "term": "<<징역형>>"
   },
   {
-   "ident": "Jingyeokhyeong3nyeoniha",
-   "term": "<<징역형3년이하>>"
-  },
-  {
-   "ident": "Jingyeokhyeongttoneunbeolgeumhyeong300manwonisangseongo",
-   "term": "<<징역형또는벌금형300만원이상선고>>"
+   "ident": "JingyeokhyeongttoneunbeolgeumhyeongQSeongo",
+   "term": "<<징역형또는벌금형□선고>>"
   },
   {
    "ident": "Jingyeokhyeongbeol",
@@ -11961,8 +11829,8 @@
    "term": "<<참가인>>"
   },
   {
-   "ident": "Chamgainwon25myeongchogwa",
-   "term": "<<참가인원25명초과>>"
+   "ident": "ChamgainwonQ",
+   "term": "<<참가인원□>>"
   },
   {
    "ident": "Chamgwan",
@@ -11989,8 +11857,8 @@
    "term": "<<참관인수당>>"
   },
   {
-   "ident": "Chamgwaninsudang10manwon",
-   "term": "<<참관인수당10만원>>"
+   "ident": "ChamgwaninsudangQ",
+   "term": "<<참관인수당□>>"
   },
   {
    "ident": "Chamgwaninsudangsikbi",
@@ -12055,18 +11923,6 @@
   {
    "ident": "Cheorigihangyeonggwa",
    "term": "<<처리기한경과>>"
-  },
-  {
-   "ident": "Cheobeoljingyeok1nyeonisang10nyeoniha",
-   "term": "<<처벌징역1년이상10년이하>>"
-  },
-  {
-   "ident": "Cheobeoljingyeok3nyeoniha",
-   "term": "<<처벌징역3년이하>>"
-  },
-  {
-   "ident": "Cheobeoljingyeok5nyeoniha",
-   "term": "<<처벌징역5년이하>>"
   },
   {
    "ident": "Cheobunhyoryeoksangsil",
@@ -12209,8 +12065,8 @@
    "term": "<<촬영물>>"
   },
   {
-   "ident": "Choegodeukpyo2inisang",
-   "term": "<<최고득표2인이상>>"
+   "ident": "ChoegodeukpyoQ",
+   "term": "<<최고득표□>>"
   },
   {
    "ident": "Choegodeukpyodongryul",
@@ -12945,8 +12801,8 @@
    "term": "<<투표종료>>"
   },
   {
-   "ident": "Tupyojungsatoe1in",
-   "term": "<<투표중사퇴1인>>"
+   "ident": "TupyojungsatoeQ",
+   "term": "<<투표중사퇴□>>"
   },
   {
    "ident": "Tupyojeunggam",
@@ -13505,8 +13361,8 @@
    "term": "<<해산명령>>"
   },
   {
-   "ident": "Haesanmyeongryeonghoetsu3hoeisang",
-   "term": "<<해산명령횟수3회이상>>"
+   "ident": "HaesanmyeongryeonghoetsuQ",
+   "term": "<<해산명령횟수□>>"
   },
   {
    "ident": "Haesanhajianiham",
@@ -13929,8 +13785,8 @@
    "term": "<<후보자>>"
   },
   {
-   "ident": "Huboja1in",
-   "term": "<<후보자1인>>"
+   "ident": "HubojaQ",
+   "term": "<<후보자□>>"
   },
   {
    "ident": "Hubojagadoegojahaneunjattoneunjeongdang",
@@ -13989,8 +13845,8 @@
    "term": "<<후보자등록기간>>"
   },
   {
-   "ident": "Hubojadeungrokgigangaesiiljeon5il",
-   "term": "<<후보자등록기간개시일전5일>>"
+   "ident": "HubojadeungrokgigangaesiiljeonQ",
+   "term": "<<후보자등록기간개시일전□>>"
   },
   {
    "ident": "Hubojadeungrokgiganjung",
@@ -14005,8 +13861,8 @@
    "term": "<<후보자등록마감>>"
   },
   {
-   "ident": "Hubojadeungrokmagamsigakhuboja1in",
-   "term": "<<후보자등록마감시각후보자1인>>"
+   "ident": "HubojadeungrokmagamsigakhubojaQ",
+   "term": "<<후보자등록마감시각후보자□>>"
   },
   {
    "ident": "Hubojadeungrokmagamilihu",
@@ -14091,10 +13947,6 @@
   {
    "ident": "Hubojasajinseongmyeonggejae",
    "term": "<<후보자사진성명게재>>"
-  },
-  {
-   "ident": "Hubojasatoesamangmuhyo1in",
-   "term": "<<후보자사퇴사망무효1인>>"
   },
   {
    "ident": "Hubojasangjingmul",

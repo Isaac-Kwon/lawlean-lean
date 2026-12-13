@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010163
 open Lawlean Lawlean.Sym
 
-opaque «20년이하» : World → Entity → Prop
-opaque «5년이상» : World → Entity → Prop
 opaque «건축물대장기재/1» : World → Entity → Prop
 opaque «검토/1» : World → Entity → Prop
 opaque «계획» : World → Entity → Prop
@@ -24,7 +22,6 @@ opaque «관할구역주둔» : World → Entity → Prop
 opaque «관할지방자치단체» : World → Entity → Prop
 opaque «교육실시/1» : World → Entity → Prop
 opaque «구역» : World → Entity → Prop
-opaque «기한30일이내» : World → Entity → Entity → Prop
 opaque «기후에너지환경부장관» : World → Entity → Prop
 opaque «대금지급/1» : World → Entity → Prop
 opaque «대한민국» : World → Entity → Prop
@@ -92,6 +89,10 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의요청» : World → Entity → Entity → Prop
 opaque «협의요청수령기관장» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
+
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□적용배제» : Quantity.Value → World → Entity → Prop
+opaque «반환일□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «방위» : World → Entity → Prop
 
@@ -231,8 +232,6 @@ opaque «공공용계속활용» : World → Entity → Prop
 
 opaque «건축물대장기재» : World → Entity → Entity → Prop
 
-opaque «건축법제38조1항적용배제» : World → Entity → Prop
-
 opaque «제거대상» : World → Entity → Entity → Prop
 
 opaque «처분예정» : World → Entity → Entity → Prop
@@ -345,8 +344,6 @@ opaque «반환공여구역이나주변지역» : World → Entity → Prop
 
 opaque «적용배제» : World → Entity → Entity → Prop
 
-opaque «수도권정비계획법제18조» : World → Entity → Prop
-
 opaque «대상지역지정» : World → Entity → Prop
 def «대상지역지정».delegated : Delegated Unit :=
   { src := "L010163.A17.P3", instrument := "대통령령", what := "반환공여구역주변지역의 대상지역" }
@@ -368,8 +365,6 @@ opaque «교육부장관» : World → Entity → Prop
 opaque «준용» : World → Entity → Entity → Prop
 
 opaque «설립운영지원임용사항» : World → Entity → Prop
-
-opaque «사립학교법제3조» : World → Entity → Prop
 
 opaque «개발» : World → Entity → Entity → Prop
 
@@ -544,8 +539,6 @@ opaque «지방자치단체추진» : World → Entity → Entity → Prop
 opaque «건설비용» : World → Entity → Entity → Prop
 
 opaque «비용일부» : World → Entity → Entity → Prop
-
-opaque «도로법제85조1항적용» : World → Entity → Prop
 
 opaque «사건» : World → Entity → Prop
 
@@ -984,7 +977,7 @@ def A8.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 특별한사유 (요청 받은 기관장이 30일 기한을 넘기는 것이 정당화되는 사유)
     cond := fun w (y, i, e, a) => ((«협의요청» w e i) ∧ («수령» w a y e) ∧ ¬ (Sym.evaluative2 "특별한 사유" "L010163.A8.P3" w y e))
     --| 행위: 의견제시 (e 는 협의 요청에 대해 의견을 내는 사건)
-    act := fun w (y, i, e, a) => (∃ e2 : Entity, ((«의견제시» w e2) ∧ Sym.«행위자» w e2 y ∧ Sym.«대상» w e2 e ∧ («기한30일이내» w a e2))) }
+    act := fun w (y, i, e, a) => (∃ e2 : Entity, ((«의견제시» w e2) ∧ Sym.«행위자» w e2 y ∧ Sym.«대상» w e2 e ∧ (Quantity.span .le ({ days := 30 }) w a e2))) }
 
 --| 주한미군 공여구역주변지역 등 지원 특별법 · L010163.A9.P1 · 규범 N1 (obligation)
 --| 사업계획 수립 및 제출 두 행위를 한 규범에 묶음
@@ -1080,7 +1073,7 @@ def A12.N3 : NormB (Entity × Entity) :=
     --| 조건: 반환공여구역 (x 는 반환공여구역)
     cond := fun w (x, c) => ((«반환공여구역» w c) ∧ («반환일» w c))
     --| 행위: 관리계획수립 (e 는 관리계획 c 를 수립하는 사건), 관리계획 (x 는 반환공여구역 관리 계획), 반환일1년이내 (관리계획 수립이 반환일로부터 1년 이내에 이루어짐), 관리계획보고 (e 는 관리계획 c 를 국회에 보고하는 사건), 국회 (x 는 국회)
-    act := fun w (x, c) => (∃ e a : Entity, ((«관리계획수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ («관리계획» w a) ∧ (Sym.evaluative2 "반환일로부터 1년 이내에" "L010163.A12.P3" w e c) ∧ (∃ e2 : Entity, ((«관리계획보고/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto5 : Entity, ((«국회» w auto5) ∧ Sym.«상대방» w e2 auto5)) ∧ Sym.«내용» w e2 a)))) }
+    act := fun w (x, c) => (∃ e a : Entity, ((«관리계획수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ («관리계획» w a) ∧ («반환일□» (.bound .le (.period { years := 1 })) w e c) ∧ (∃ e2 : Entity, ((«관리계획보고/1» w e2) ∧ Sym.«행위자» w e2 x ∧ (∃ auto5 : Entity, ((«국회» w auto5) ∧ Sym.«상대방» w e2 auto5)) ∧ Sym.«내용» w e2 a)))) }
 
 --| 주한미군 공여구역주변지역 등 지원 특별법 · L010163.A12.P4 · 규범 N4 (obligation)
 def A12.N4 : NormB (Entity × Entity) :=
@@ -1127,7 +1120,7 @@ def A12.N8 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => ((«주한미군기지이전에반환된공여구역건축물» w c) ∧ («필요하다고인정» w x c))
     --| 행위: 건축물대장기재 (e 는 공여구역 안 건축물을 건축물대장에 기재하는 사건), 건축법제38조1항적용배제 (건축법 제38조제1항의 규정에 불구함)
-    act := fun w (x, c) => (∃ e : Entity, ((«건축물대장기재/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («건축법제38조1항적용배제» w e))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«건축물대장기재/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («□적용배제» (.ref "L001823.A38.P1") w e))) }
 
 --| 주한미군 공여구역주변지역 등 지원 특별법 · L010163.A13.P1 · 규범 N1 (obligation)
 --| '우선적'은 불확정 개념. 세 가지 해제·이전 유형은 tgt 로만 기록
@@ -1162,7 +1155,7 @@ def A14.N2 : NormB (Entity × Entity) :=
     --| 조건: 반환공여구역 (x 는 반환공여구역), 공공사업시행 (지방자치단체 또는 지방공사가 사업을 직접 시행한다), 피징발피수용조합 (피징발자·피수용자가 조합을 구성하여 사업을 시행한다), 생계이주대책대상 (주한미군 이전으로 인한 생계·이주대책 대상자를 위하여 사업을 시행한다), 도시군계획사업시행 (제10조제1항제5호 사업시행자가 도시·군계획시설사업을 시행하고 특별회계 종료 전까지 분할상환한다)
     cond := fun w (x, i) => (∃ e : Entity, ((«반환공여구역» w i) ∧ ((«공공사업시행» w e i) ∨ («피징발피수용조합» w e i) ∨ («생계이주대책대상» w e i) ∨ («도시군계획사업시행» w e i))))
     --| 행위: 장기분할상환 (대금 c 를 기간 f 동안 분할상환하게 한다)
-    act := fun w (x, i) => (∃ f : Entity, ((«장기분할상환» w f i) ∧ («5년이상» w f) ∧ («20년이하» w f))) }
+    act := fun w (x, i) => (∃ f : Entity, ((«장기분할상환» w f i) ∧ (Quantity.denotes w f (.bound .ge (.period { years := 5 }))) ∧ (Quantity.denotes w f (.bound .le (.period { years := 20 }))))) }
 
 --| 주한미군 공여구역주변지역 등 지원 특별법 · L010163.A14.P3 · 규범 N3 (permission)
 --| 단서: 체납 시 국유재산법 제52조에 따라 매각계약 해제 가능(N3 단서는 별도 권한으로 취급하며 exempt 가 아니라 해제 권한)
@@ -1237,7 +1230,7 @@ def A17.N2 : NormB (Entity × Entity) :=
     --| 조건: 학교 (x 는 인구집중유발시설 중 학교)
     cond := fun w (x, i) => («학교» w i)
     --| 행위: 적용배제 (x 에 대해 규정 y 를 적용하지 아니한다), 수도권정비계획법제18조 (수도권정비계획법 제18조 총량규제)
-    act := fun w (x, i) => (∃ auto8 : Entity, ((«수도권정비계획법제18조» w auto8) ∧ («적용배제» w x auto8))) }
+    act := fun w (x, i) => (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.ref "L000266.A18")) ∧ («적용배제» w x auto8))) }
 
 --| 주한미군 공여구역주변지역 등 지원 특별법 · L010163.A18.P1 · 규범 N1 (permission)
 --| 사립학교법 제3조 불구; 설립 장소는 대통령령 위임
@@ -1251,7 +1244,7 @@ def A18.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 설립 (사건 e 에서 x 가 외국교육기관 y 를 설립한다)
     act := fun w (x, y, z) => (∃ e : Entity, («설립/3» w e x y))
     --| 면제: 사립학교법제3조 (학교법인이 아니면 사립학교를 설치ㆍ경영할 수 없다는 규정)
-    exempt := fun w (x, y, z) => (∃ l : Entity, ((«사립학교법제3조» w l) ∧ («적용» w l x))) }
+    exempt := fun w (x, y, z) => (∃ l : Entity, ((Quantity.denotes w l (.ref "L000888.A3")) ∧ («적용» w l x))) }
 
 --| 주한미군 공여구역주변지역 등 지원 특별법 · L010163.A18.P2 · 규범 N2 (obligation)
 --| mutatis: 법령 간 준용
@@ -1508,7 +1501,7 @@ def A24.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장)
     subject := fun w (x, k, r, m) => («관계중앙행정기관장» w x)
     --| 조건: 도로건설 (도로 r 의 건설 사업 k), 지방자치단체추진 (도로 r 의 건설을 지방자치단체가 추진함), 건설비용 (사업 k 의 건설에 소요되는 비용), 도로법제85조1항적용 (도로에 관한 비용 부담 규정 (도로법 제85조제1항)이 적용되는 사안 k)
-    cond := fun w (x, k, r, m) => ((«도로건설» w k r) ∧ («지방자치단체추진» w k r) ∧ («건설비용» w m k) ∧ («도로법제85조1항적용» w k))
+    cond := fun w (x, k, r, m) => ((«도로건설» w k r) ∧ («지방자치단체추진» w k r) ∧ («건설비용» w m k) ∧ («□적용» (.ref "L001821.A85.P1") w k))
     --| 행위: 지원 (x 가 개체 i 에 대해 지원을 한다), 비용일부 (비용 m 의 일부)
     act := fun w (x, k, r, m) => (∃ e c : Entity, ((«지원» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («비용일부» w c m))) }
 

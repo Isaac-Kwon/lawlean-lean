@@ -45,7 +45,6 @@ opaque I : World → Entity → Prop
 opaque Ibeop : World → Entity → Prop
 opaque Jaryojechulmyeongryeong1 : World → Entity → Prop
 opaque Jayeonhwangyeonggyehoek : World → Entity → Prop
-opaque Je3hohaedang : World → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Jechuldoem : World → Entity → Entity → Prop
 opaque Jungongingauijedaesang : World → Entity → Prop
@@ -60,6 +59,9 @@ opaque Cheukryang : World → Entity → Prop
 opaque Tongbo : World → Entity → Prop
 opaque Pilyobiyonguiilbu : World → Entity → Prop
 opaque Hyeopui2 : World → Entity → Entity → Prop
+
+opaque QWiban : Quantity.Value → World → Entity → Prop
+opaque QHaedang : Quantity.Value → World → Entity → Prop
 
 opaque Haprijeokgyuje : World → Entity → Prop
 
@@ -500,8 +502,6 @@ opaque Beopindaepyoja : World → Entity → Prop
 opaque Sayongin : World → Entity → Prop
 
 opaque Eopmugwanryeon : World → Entity → Entity → Prop
-
-opaque Je25jowiban : World → Entity → Prop
 
 def Jungbunaeryukyeongyebaljeonjiyeok : World → Entity → Prop :=
   fun w x => ((Jiyeok w x) ∧ (OT.evaluative "충청북도와 경계를 이루는 주변지역" "L014553.A2.I1" w x))
@@ -960,7 +960,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L014553.A14.P1"
     kind := .obligation
     subject := fun w (x, i, e) => (∃ z : Entity, ((Saeopseungingwonja w x) ∧ (Gwanhalsido w x z)))
-    cond := fun w (x, i, e) => ((Saeop w i) ∧ (Sihaengseungin w e i) ∧ (Je3hohaedang w i))
+    cond := fun w (x, i, e) => ((Saeop w i) ∧ (Sihaengseungin w e i) ∧ (QHaedang (.ref "L014553.A14.P1.I3") w i))
     act := fun w (x, i, e) => (∃ y : Entity, ((Sidojisa w y) ∧ (Dareunsidojisa w y) ∧ (Hyeopui2 w e y))) }
 
 def A14.N3 : NormB (Entity × Entity × Entity) :=
@@ -1201,7 +1201,7 @@ def A26.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L014553.A26"
     kind := .declaration
     subject := fun w (e, x, y) => (Sym.Actor w e x ∧ (Daeriin w x y))
-    cond := fun w (e, x, y) => ((Haengwi w e) ∧ (Je25jowiban w e) ∧ (Eopmugwanryeon w e y))
+    cond := fun w (e, x, y) => ((Haengwi w e) ∧ (QWiban (.ref "L014553.A25") w e) ∧ (Eopmugwanryeon w e y))
     act := fun w (e, x, y) => (Beolgeumhyeong w y)
     exempt := fun w (e, x, y) => (Sym.evaluative2 "상당한 주의와 감독을 게을리하지 아니한" "L014553.A26" w y e) }
 

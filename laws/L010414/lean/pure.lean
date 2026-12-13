@@ -434,8 +434,6 @@ opaque Isahoeuigyeolpilyo : World → Entity → Prop
 
 opaque Junyong : World → Entity → Entity → Prop
 
-opaque Godeunggyoyukbeop19joui2 : World → Entity → Prop
-
 opaque Jungjanggibaljeongyehoek : World → Entity → Prop
 
 opaque Jeongbu : World → Entity → Prop

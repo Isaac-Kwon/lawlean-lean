@@ -43,6 +43,8 @@ opaque «학습/1» : World → Entity → Prop
 opaque «협동/1» : World → Entity → Prop
 opaque «협조/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□에따름» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «의무» : World → Entity → Prop
 
 opaque «교육권리» : World → Entity → Prop
@@ -110,8 +112,6 @@ opaque «의무교육» : World → Entity → Prop
 opaque «초등교육» : World → Entity → Prop
 
 opaque «중등교육» : World → Entity → Prop
-
-opaque «제1항에따름» : World → Entity → Entity → Prop
 
 opaque «의무교육받을권리» : World → Entity → Entity → Prop
 
@@ -685,7 +685,7 @@ def A8.N2 : NormB (Entity × Entity) :=
     --| 주체: 국민 (x 는 대한민국 국민)
     subject := fun w (x, i) => («국민» w x)
     --| 조건: 의무교육 (x 는 의무교육), 제1항에따름 (교육 i 가 제1항에 따른 교육이다)
-    cond := fun w (x, i) => ((«의무교육» w i) ∧ («제1항에따름» w i i))
+    cond := fun w (x, i) => ((«의무교육» w i) ∧ («□에따름» (.ref "L000901.A8.P1") w i i))
     --| 행위: 의무교육받을권리 (사람 x 가 의무교육 i 를 받을 권리를 가진다)
     act := fun w (x, i) => («의무교육받을권리» w x i) }
 

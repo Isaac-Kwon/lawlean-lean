@@ -656,14 +656,16 @@ def A29.I2 : SanctionB :=
     subject := fun w x => True
     trigger := fun w x => (∃ e i : Entity, (¬ (Deungrok w x i) ∧ (Sujungrejeosaeop w i) ∧ Sym.Actor w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 def A29.I4 : SanctionB :=
   { src := "L012568.A29.I4", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (Sujungrejeosaeopja w x)
     trigger := fun w x => (∃ i : Entity, (Yeongeopjeongjigiganyeongeop w x i))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 def A32.P2 : SanctionB :=
   { src := "L012568", sort := "과태료", imposer := "해양경찰청장 또는 시장·군수·구청장", mandatory := true

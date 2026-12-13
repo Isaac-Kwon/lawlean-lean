@@ -7,11 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000130
 open Lawlean Lawlean.Sym
 
-opaque «10일» : World → Entity → Prop
-opaque «15일» : World → Entity → Prop
-opaque «1개월이상» : World → Entity → Prop
-opaque «1년» : World → Entity → Prop
-opaque «2주» : World → Entity → Prop
 opaque «개시/1» : World → Entity → Prop
 opaque «경비보조/1» : World → Entity → Prop
 opaque «고용/2» : World → Entity → Entity → Prop
@@ -92,7 +87,6 @@ opaque «임신출산» : World → Entity → Prop
 opaque «임신출산육아» : World → Entity → Prop
 opaque «자녀양육/1» : World → Entity → Prop
 opaque «자료요청/1» : World → Entity → Prop
-opaque «제29조의5제2항부터제5항» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출됨» : World → Entity → Prop
@@ -140,6 +134,16 @@ opaque «현황제출/1» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «협의/2» : World → Entity → Entity → Prop
 opaque «휴가» : World → Entity → Prop
+
+opaque «□부터□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «보존기간□» : Quantity.Value → World → Entity → Prop
+opaque «분할사용□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «신청기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «연간□» : Quantity.Value → World → Entity → Prop
+opaque «주□연장» : Quantity.Value → World → Entity → Entity → Prop
+opaque «주□연장근로» : Quantity.Value → World → Entity → Entity → Prop
+opaque «최초□유급» : Quantity.Value → World → Entity → Prop
+opaque «휴가일수□» : Quantity.Value → World → Entity → Prop
 
 opaque «남녀평등기회보장» : World → Entity → Prop
 
@@ -611,8 +615,6 @@ opaque «휴가고지» : World → Entity → Prop
 
 opaque «배우자출산전후휴가» : World → Entity → Entity → Prop
 
-opaque «휴가일수20일» : World → Entity → Prop
-
 opaque «유급처리» : World → Entity → Entity → Prop
 
 opaque «출산전후휴가급여지급» : World → Entity → Entity → Prop
@@ -622,8 +624,6 @@ opaque «지급책임면제» : World → Entity → Entity → Prop
 opaque «사용가능기간» : World → Entity → Entity → Prop
 
 opaque «사용불가기간» : World → Entity → Entity → Prop
-
-opaque «분할사용3회» : World → Entity → Entity → Prop
 
 opaque «신청절차정함» : World → Entity → Prop
 def «신청절차정함».delegated : Delegated Unit :=
@@ -636,10 +636,6 @@ opaque «청구» : World → Entity → Prop
 opaque «난임치료» : World → Entity → Prop
 
 opaque «휴가청구» : World → Entity → Entity → Prop
-
-opaque «연간6일이내» : World → Entity → Prop
-
-opaque «최초4일유급» : World → Entity → Prop
 
 opaque «불리처우» : World → Entity → Entity → Entity → Prop
 
@@ -711,8 +707,6 @@ opaque «추가육아휴직사유» : World → Entity → Prop
 
 opaque «추가육아휴직기간» : World → Entity → Entity → Prop
 
-opaque «부모육아휴직각3개월이상» : World → Entity → Entity → Prop
-
 opaque «한부모가족부모» : World → Entity → Prop
 
 opaque «장애아동부모» : World → Entity → Prop
@@ -783,8 +777,6 @@ opaque «연장근로요구» : World → Entity → Entity → Prop
 
 opaque «명시적청구» : World → Entity → Entity → Prop
 
-opaque «주12시간이내연장» : World → Entity → Entity → Prop
-
 opaque «평균임금산정제외» : World → Entity → Entity → Prop
 
 opaque «평균임금산정» : World → Entity → Entity → Prop
@@ -808,8 +800,6 @@ opaque «임신여성근로자» : World → Entity → Prop
 opaque «모성보호» : World → Entity → Entity → Prop
 
 opaque «위험임신배우자돌봄» : World → Entity → Entity → Prop
-
-opaque «제19조6항육아휴직» : World → Entity → Entity → Prop
 
 opaque «고용노동부령위임» : World → Prop
 def «고용노동부령위임».delegated : Delegated Unit :=
@@ -892,8 +882,6 @@ opaque «근로시간비례적용» : World → Entity → Prop
 opaque «근로조건서면정함» : World → Entity → Entity → Entity → Prop
 
 opaque «단축후근로시간» : World → Entity → Entity → Prop
-
-opaque «주12시간이내연장근로» : World → Entity → Entity → Prop
 
 opaque «평균임금산정기간제외» : World → Entity → Entity → Prop
 
@@ -1002,8 +990,6 @@ opaque «중재결정» : World → Entity → Entity → Prop
 opaque «조정안제시» : World → Entity → Entity → Prop
 
 opaque «시정신청» : World → Entity → Prop
-
-opaque «신청기한14일» : World → Entity → Entity → Prop
 
 opaque «조정조서작성» : World → Entity → Entity → Prop
 
@@ -1175,8 +1161,6 @@ opaque «서류보존» : World → Entity → Entity → Prop
 
 opaque «사업관련사항» : World → Entity → Entity → Prop
 
-opaque «보존기간3년» : World → Entity → Prop
-
 opaque «전자보존» : World → Entity → Prop
 
 opaque «전자문서화» : World → Entity → Entity → Prop
@@ -1186,8 +1170,6 @@ def «대통령령서류».delegated : Delegated Unit :=
   { src := "L000130.A33", instrument := "대통령령", what := "이 법에 따라 보존해야 하는 서류의 범위" }
 
 opaque «파견근로사업장» : World → Entity → Prop
-
-opaque «제13조제1항적용» : World → Entity → Prop
 
 opaque «사용사업주» : World → Entity → Prop
 
@@ -1280,8 +1262,6 @@ opaque «휴가미유급» : World → Entity → Prop
 opaque «난임치료휴가미부여» : World → Entity → Prop
 
 opaque «유산사산휴가미부여» : World → Entity → Prop
-
-opaque «최초3일미유급» : World → Entity → Prop
 
 opaque «육아기단축허용미통보» : World → Entity → Prop
 
@@ -2297,7 +2277,7 @@ def A18_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 근로자 (x 는 근로자다: 사업주에게 고용된 사람 또는 취업할 의사를 가진 사람), 휴가고지 (e 는 근로자가 배우자의 임신·출산을 이유로 배우자 출산전후휴가를 고지하는 사건)
     cond := fun w (x, y, e, z) => ((«근로자» w y) ∧ («임신출산» w z) ∧ («휴가고지» w e) ∧ Sym.«행위자» w e y ∧ Sym.«대상» w e z)
     --| 행위: 배우자출산전후휴가 (e 는 근로자 y 에게 부여되는 배우자 출산전후휴가), 휴가일수20일 (x 는 20일의 휴가 기간)
-    act := fun w (x, y, e, z) => (∃ f : Entity, ((«배우자출산전후휴가» w f y) ∧ («휴가일수20일» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y)) }
+    act := fun w (x, y, e, z) => (∃ f : Entity, ((«배우자출산전후휴가» w f y) ∧ («휴가일수□» (.period { days := 20 }) w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y)) }
 
 --| 남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 · L000130.A18_2.P1 · 규범 N2 (constitutive)
 def A18_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -2353,7 +2333,7 @@ def A18_2.N6 : NormB (Entity × Entity) :=
     --| 조건: 배우자출산전후휴가 (e 는 근로자 y 에게 부여되는 배우자 출산전후휴가)
     cond := fun w (y, f) => («배우자출산전후휴가» w f y)
     --| 행위: 분할사용3회 (배우자 출산전후휴가 e 를 3회 한정하여 나누어 사용할 수 있음)
-    act := fun w (y, f) => («분할사용3회» w f y) }
+    act := fun w (y, f) => («분할사용□» (.count 3 "회") w f y) }
 
 --| 남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 · L000130.A18_2.P5 · 규범 N7 (prohibition)
 def A18_2.N7 : NormB (Entity × Entity × Entity × Entity × Entity) :=
@@ -2376,7 +2356,7 @@ def A18_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 근로자 (x 는 근로자다: 사업주에게 고용된 사람 또는 취업할 의사를 가진 사람), 난임치료 (x 는 인공수정 또는 체외수정 등 난임치료), 휴가청구 (사건 e: 근로자 x 가 휴가 대상 i 를 청구한 사건)
     cond := fun w (x, i, e) => (∃ y : Entity, ((«근로자» w y) ∧ («난임치료» w y) ∧ («휴가청구» w e y)))
     --| 행위: 연간6일이내 (x 는 연간 6일 이내의 휴가)
-    act := fun w (x, i, e) => (∃ h : Entity, ((«연간6일이내» w h) ∧ («부여» w x h))) }
+    act := fun w (x, i, e) => (∃ h : Entity, ((«연간□» (.bound .le (.period { days := 6 })) w h) ∧ («부여» w x h))) }
 
 --| 남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 · L000130.A18_3.P1 · 규범 N2 (constitutive)
 --| 다만 단서는 N1 의 시기변경 규정으로 처리
@@ -2388,7 +2368,7 @@ def A18_3.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, h) => («휴가» w h)
     --| 행위: 최초4일유급 (x 휴가 중 최초 4일은 유급)
-    act := fun w (x, h) => («최초4일유급» w h)
+    act := fun w (x, h) => («최초□유급» (.period { days := 4 }) w h)
     --| 면제: -
     exempt := fun w (x, h) => False }
 
@@ -2496,7 +2476,7 @@ def A19.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w c => True
     --| 행위: 육아휴직기간상한 (육아휴직 기간 c 가 1년 이내 (기간 상한))
-    act := fun w c => (∀ c : Entity, (∃ auto8 : Entity, ((«1년» w auto8) ∧ («육아휴직기간상한» w c auto8))))
+    act := fun w c => (∀ c : Entity, (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 1 })) ∧ («육아휴직기간상한» w c auto8))))
     --| 면제: 추가육아휴직사유 (x 는 다음 각 호 중 하나에 해당하는 근로자 (추가 6개월 사용 대상)), 추가육아휴직기간 (x 가 6개월 이내에서 추가로 육아휴직을 사용할 수 있는 상태)
     exempt := fun w c => (∃ r : Entity, ((«추가육아휴직사유» w r) ∧ («추가육아휴직기간» w c r))) }
 
@@ -2590,7 +2570,7 @@ def A19.N10 : NormB (Entity) :=
     --| 조건: 주단위육아휴직 (육아휴직을 1년에 1회 한정 주 단위로 사용할 수 있는 상태)
     cond := fun w c => («주단위육아휴직/1» w c)
     --| 행위: 육아휴직기간상한 (육아휴직 기간 c 가 1년 이내 (기간 상한))
-    act := fun w c => (∃ auto9 : Entity, ((«2주» w auto9) ∧ («육아휴직기간상한» w c auto9))) }
+    act := fun w c => (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { weeks := 2 })) ∧ («육아휴직기간상한» w c auto9))) }
 
 --| 남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 · L000130.A19.P8 · 규범 N11 (obligation)
 def A19.N11 : NormB (Entity × Entity × Entity) :=
@@ -2717,7 +2697,7 @@ def A19_3.N3 : NormB (Entity × Entity) :=
     --| 행위: 연장근로요구 (사업주 x 가 근로자 y 에게 단축 근로시간 외 연장근로를 요구함)
     act := fun w (x, y) => ¬ («연장근로요구» w x y)
     --| 면제: 명시적청구 (근로자 y 가 연장근로를 명시적으로 청구함), 주12시간이내연장 (사업주 x 가 근로자 y 에게 주 12시간 이내 연장근로를 시킴)
-    exempt := fun w (x, y) => ((«명시적청구» w y x) ∧ («주12시간이내연장» w x y)) }
+    exempt := fun w (x, y) => ((«명시적청구» w y x) ∧ («주□연장» (.bound .le (.period { hours := 12 })) w x y)) }
 
 --| 남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 · L000130.A19_3.P4 · 규범 N4 (declaration)
 --| 근로기준법 제2조제6호 외부 정의 참조
@@ -2777,7 +2757,7 @@ def A19_4.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 육아기근로시간단축사용 (x 가 육아기 근로시간 단축을 사용한다), 분할1회기간 (기간 c 는 근로시간 단축을 나누어 사용하는 1회의 기간이다)
     cond := fun w (x, e, c) => ((«육아기근로시간단축사용» w x e) ∧ («분할1회기간» w c e))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 단축불가기간제 (x 는 근로계약기간 만료로 1개월 이상 근로시간 단축을 사용할 수 없는 기간제근로자이다), 남은계약기간 (기간 c 는 x 의 남은 근로계약기간이다)
-    act := fun w (x, e, c) => (((«기간» w c) ∧ («1개월이상» w c)) ∨ ((«단축불가기간제» w x) ∧ («남은계약기간» w c x))) }
+    act := fun w (x, e, c) => (((«기간» w c) ∧ (Quantity.denotes w c (.bound .ge (.period { months := 1 })))) ∨ ((«단축불가기간제» w x) ∧ («남은계약기간» w c x))) }
 
 --| 남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 · L000130.A19_5.P1 · 규범 N1 (obligation)
 --| 노력의무(의무 강도 불확정); 조치 나열은 1~4호 열거
@@ -3024,7 +3004,7 @@ def A22_4.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 연장근로요구 (사업주 x 가 근로자 y 에게 단축 근로시간 외 연장근로를 요구함)
     act := fun w (x, y, e) => ¬ («연장근로요구/3» w e x y)
     --| 면제: 명시적청구 (근로자 y 가 연장근로를 명시적으로 청구함), 주12시간이내연장근로 (사건 e 는 주 12시간 이내 연장근로를 시킴 (예외))
-    exempt := fun w (x, y, e) => ((«명시적청구/1» w y) ∧ («주12시간이내연장근로» w e x)) }
+    exempt := fun w (x, y, e) => ((«명시적청구/1» w y) ∧ («주□연장근로» (.bound .le (.period { hours := 12 })) w e x)) }
 
 --| 남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 · L000130.A22_4.P4 · 규범 N4 (declaration)
 --| 근로기준법 제2조제6호 평균임금 개념 차용
@@ -3288,9 +3268,9 @@ def A28.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중재신청자 (조정·중재 신청을 하는 당사자 x)
     subject := fun w (x, i, a) => («중재신청자» w x)
     --| 조건: 시정신청 (제26조에 따른 시정신청 x), 신청기한14일 (신청 e 가 시정신청일 a 로부터 14일 이내임)
-    cond := fun w (x, i, a) => ((«시정신청» w i) ∧ («신청기한14일» w a i))
+    cond := fun w (x, i, a) => ((«시정신청» w i) ∧ («신청기한□» (.period { days := 14 }) w a i))
     --| 행위: 신청 (x 는 법원에 대한 신청), 신청기한14일 (신청 e 가 시정신청일 a 로부터 14일 이내임)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («신청기한14일» w e a)))
+    act := fun w (x, i, a) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («신청기한□» (.period { days := 14 }) w e a)))
     --| 면제: 정당사유기간불가 (노동위원회 x 가 기간 내 신청 불가를 정당한 사유로 인정함)
     exempt := fun w (x, i, a) => (∃ e : Entity, (Sym.evaluative2 "정당한 사유" "L000130.A28.P2" w x e)) }
 
@@ -3455,7 +3435,7 @@ def A29_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 송달 (x 는 송달)
     cond := fun w (x, d, e) => ((«송달» w e) ∧ Sym.«대상» w e d ∧ («송달받은날» w x e))
     --| 행위: 재심신청 (x 가 사건 e 로 재심을 신청한다)
-    act := fun w (x, d, e) => (∃ f : Entity, ((«재심신청» w f x) ∧ Sym.«내용» w f d ∧ (∃ auto11 : Entity, ((«10일» w auto11) ∧ («기한내» w f e auto11))))) }
+    act := fun w (x, d, e) => (∃ f : Entity, ((«재심신청» w f x) ∧ Sym.«내용» w f d ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { days := 10 })) ∧ («기한내» w f e auto11))))) }
 
 --| 남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 · L000130.A29_3.P2 · 규범 N2 (permission)
 --| 기한 15일 이내
@@ -3467,7 +3447,7 @@ def A29_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 송달 (x 는 송달)
     cond := fun w (x, r, e) => ((«송달» w e) ∧ Sym.«대상» w e r ∧ («송달받은날» w x e))
     --| 행위: 행정소송제기 (x 가 사건 e 로 행정소송을 제기한다)
-    act := fun w (x, r, e) => (∃ f : Entity, ((«행정소송제기» w f x) ∧ Sym.«내용» w f r ∧ (∃ auto12 : Entity, ((«15일» w auto12) ∧ («기한내» w f e auto12))))) }
+    act := fun w (x, r, e) => (∃ f : Entity, ((«행정소송제기» w f x) ∧ Sym.«내용» w f r ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { days := 15 })) ∧ («기한내» w f e auto12))))) }
 
 --| 남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 · L000130.A29_3.P3 · 규범 N3 (constitutive)
 --| 재심결정이 있는 경우 재심결정도 확정 대상; 조건 식은 기간 경과 자체로 확정 효과 발생
@@ -3609,7 +3589,7 @@ def A29_6.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용 (조문 u 의 규정이 이 조문의 사항에 필요한 읽기 변경 후 적용됨)
-    act := fun w x => (∃ auto14 : Entity, ((«제29조의5제2항부터제5항» w auto14) ∧ («준용/2» w x auto14))) }
+    act := fun w x => (∃ auto14 : Entity, ((«□부터□» (.ref "L000130.A29_5.P2") (.ref "L000130.A29_5.P5") w auto14) ∧ («준용/2» w x auto14))) }
 
 --| 남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 · L000130.A29_7 · 규범 N1 (prohibition)
 --| 행위 i 는 제26조·제27조·제29조의3에 따른 행위 또는 제29조의4제2항 신고이다
@@ -3695,7 +3675,7 @@ def A33.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사업관련사항 (i 는 이 법의 규정에 따른 사항, x 는 그와 관련된 사업주), 대통령령서류, 서류 (x 는 이 법에 따라 보존해야 하는 서류)
     cond := fun w (x, i, c, e) => ((«사업관련사항» w i x) ∧ («대통령령서류» w c) ∧ («서류» w c))
     --| 행위: 서류보존 (사건 e 에서 사업주 x 가 서류 c 를 3년간 보존한다), 보존기간3년 (e 는 3년간의 보존 기간을 갖는 보존 사건)
-    act := fun w (x, i, c, e) => (∃ e : Entity, ((«서류보존» w e x) ∧ Sym.«대상» w e c ∧ («보존기간3년» w e))) }
+    act := fun w (x, i, c, e) => (∃ e : Entity, ((«서류보존» w e x) ∧ Sym.«대상» w e c ∧ («보존기간□» (.period { years := 3 }) w e))) }
 
 --| 남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 · L000130.A33 · 규범 N2 (permission)
 --| 대통령령으로 정하는 서류가 전자문서로 작성ㆍ보존될 수 있음

@@ -1,0 +1,76 @@
+{
+ "counts": {
+  "index": 2,
+  "ordinal": 1,
+  "typed": 2,
+  "typed_span": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수15",
+   "owner": "A3.N2",
+   "src": "L001234.A3.P3",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "90일이내",
+   "owner": "A9.N1",
+   "src": "L001234.A9",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "120일이내",
+   "owner": "A9.N1",
+   "src": "L001234.A9",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 120,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5ㆍ18관련사업",
+   "owner": "A21.N1",
+   "src": "L001234.A21",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "자격2",
+   "owner": "A23.N2",
+   "src": "L001234.A23.P2",
+   "status": "index"
+  }
+ ]
+}

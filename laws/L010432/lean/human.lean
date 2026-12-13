@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010432
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «검사받음» : World → Entity → Prop
@@ -39,7 +38,6 @@ opaque «자료응답/1» : World → Entity → Prop
 opaque «자산회계사항» : World → Entity → Prop
 opaque «작성» : World → Entity → Prop
 opaque «재적이사과반수출석/1» : World → Entity → Prop
-opaque «제2항정관변경인가/1» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «제출받음» : World → Entity → Entity → Prop
 opaque «조직사항» : World → Entity → Prop
@@ -52,6 +50,10 @@ opaque «해임명령/4» : World → Entity → Entity → Entity → Entity �
 opaque «협의/1» : World → Entity → Prop
 opaque «회계연도개시전» : World → Entity → Prop
 opaque «회계연도종료» : World → Entity → Prop
+
+opaque «□1·2호정지» : Quantity.Value → World → Entity → Prop
+opaque «□정관변경인가» : Quantity.Value → World → Entity → Prop
+opaque «□정지» : Quantity.Value → World → Entity → Prop
 
 opaque «겨레말큰사전남북공동편찬사업회설립» : World → Entity → Prop
 
@@ -92,8 +94,6 @@ opaque «통일부장관» : World → Entity → Prop
 opaque «문화체육관광부장관» : World → Entity → Prop
 
 opaque «편찬사업회» : World → Entity → Prop
-
-opaque «제2항정관변경인가» : World → Entity → Entity → Prop
 
 opaque «사항» : World → Entity → Prop
 
@@ -321,10 +321,6 @@ opaque «징계절차종료» : World → Entity → Prop
 
 opaque «지장사유소멸» : World → Entity → Prop
 
-opaque «제1항1·2호정지» : World → Entity → Prop
-
-opaque «제1항3호정지» : World → Entity → Prop
-
 opaque «해임명령» : World → Entity → Entity → Entity → Prop
 
 opaque «직무정지» : World → Entity → Entity → Prop
@@ -520,7 +516,7 @@ def A5.N14 : NormB (Entity × Entity × Entity) :=
     --| 주체: 통일부장관 (x 는 통일부장관)
     subject := fun w (y, e, a) => («통일부장관» w y)
     --| 조건: 제2항정관변경인가 (사건 e 는 제2항에 따른 정관변경 인가 사건)
-    cond := fun w (y, e, a) => ((«제2항정관변경인가/1» w e) ∧ Sym.«행위자» w e y)
+    cond := fun w (y, e, a) => ((«□정관변경인가» (.ref "L010432.A5.P2") w e) ∧ Sym.«행위자» w e y)
     --| 행위: 협의 (사건 e 는 통일부장관 x 가 문화체육관광부장관과 협의하는 사건), 문화체육관광부장관 (x 는 문화체육관광부장관), 미리 (사건 a 가 사건 e 보다 앞선다는 불확정 시간 관계)
     act := fun w (y, e, a) => (∃ f : Entity, ((«협의/1» w f) ∧ Sym.«행위자» w f y ∧ (∃ auto2 : Entity, ((«문화체육관광부장관» w auto2) ∧ Sym.«상대방» w f auto2)) ∧ (Sym.evaluative2 "미리" "L010432.A5.P3" w a e))) }
 
@@ -626,7 +622,7 @@ def A8.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기 기간이 y 이다 (3년, 2년 등))
-    act := fun w x => (∃ auto3 : Entity, ((«3년» w auto3) ∧ («임기» w x auto3))) }
+    act := fun w x => (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 3 })) ∧ («임기» w x auto3))) }
 
 --| 겨레말큰사전남북공동편찬사업회법 · L010432.A8.P1 · 규범 N2 (permission)
 def A8.N2 : NormB (Entity) :=
@@ -1148,7 +1144,7 @@ def A22.N2 : NormB (Entity × Entity) :=
     --| 주체: 통일부장관 (x 는 통일부장관)
     subject := fun w (x, y) => («통일부장관» w x)
     --| 조건: 직무정지 (e 는 임원 y 의 직무를 정지시키는 사건), 징계절차종료 (임원 y 에 대한 징계절차가 종료됨), 제1항1·2호정지 (직무정지가 제1항제1호 또는 제2호에 따른 것임), 지장사유소멸 (업무지장 우려 사유가 없어짐), 제1항3호정지 (직무정지가 제1항제3호에 따른 것임)
-    cond := fun w (x, y) => (∃ s : Entity, ((«직무정지» w x y) ∧ (((«징계절차종료» w y) ∧ («제1항1·2호정지» w s)) ∨ ((«지장사유소멸» w y) ∧ («제1항3호정지» w s)))))
+    cond := fun w (x, y) => (∃ s : Entity, ((«직무정지» w x y) ∧ (((«징계절차종료» w y) ∧ («□1·2호정지» (.ref "L010432.A22.P1") w s)) ∨ ((«지장사유소멸» w y) ∧ («□정지» (.ref "L010432.A22.P1.I3") w s)))))
     --| 행위: -
     act := fun w (x, y) => («직무정지해제» w x y) }
 

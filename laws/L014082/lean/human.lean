@@ -15,7 +15,6 @@ opaque «관리» : World → Entity → Entity → Prop
 opaque «관리운영사업영리» : World → Entity → Prop
 opaque «구조금지급신청/1» : World → Entity → Prop
 opaque «기피/1» : World → Entity → Prop
-opaque «기한30일» : World → Entity → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Prop
 opaque «노력» : World → Entity → Entity → Prop
 opaque «대리고문자문» : World → Entity → Prop
@@ -52,7 +51,6 @@ opaque «재산상이익취득/1» : World → Entity → Prop
 opaque «재직» : World → Entity → Prop
 opaque «재직법인단체업무» : World → Entity → Prop
 opaque «정보공개금지» : World → Entity → Prop
-opaque «제1항제1호부터» : World → Entity → Prop
 opaque «제3자이용/1» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «제출됨» : World → Entity → Entity → Prop
@@ -71,6 +69,9 @@ opaque «확인증명서류발급» : World → Entity → Prop
 opaque «확정» : World → Entity → Prop
 opaque «환수» : World → Entity → Prop
 opaque «회피/1» : World → Entity → Prop
+
+opaque «□부터» : Quantity.Value → World → Entity → Prop
+opaque «□신고» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «이해충돌방지목적» : World → Entity → Prop
 
@@ -238,8 +239,6 @@ opaque «대표자법인단체» : World → Entity → Entity → Prop
 
 opaque «수의계약지시유도묵인» : World → Entity → Entity → Prop
 
-opaque «생산자1명» : World → Entity → Prop
-
 opaque «불가피사유» : World → Entity → Prop
 def «불가피사유».delegated : Delegated Unit :=
   { src := "L014082.A12.P1", instrument := "대통령령", what := "수의계약 불가피한 사유의 내용 (단서)" }
@@ -391,8 +390,6 @@ opaque «직접수입회복비용절감» : World → Entity → Prop
 opaque «피해비용» : World → Entity → Entity → Prop
 
 opaque «친족동거인» : World → Entity → Entity → Prop
-
-opaque «제18조신고» : World → Entity → Entity → Prop
 
 opaque «구조금지급» : World → Entity → Prop
 
@@ -704,9 +701,9 @@ def A5.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공직자 (x 는 공직자)
     subject := fun w (x, y, a, e) => («공직자» w x)
     --| 조건: 직무관련직무 (j 는 제1항 각 호에 해당하는 직무 (인가·감사·수사 등)), 사적이해관계자임 (y 는 직무관련자 x 에 대해 사적이해관계자임을 공직자가 알게 된 상태(사건 a)), 14일이내 (사건 a 에서 e 까지 14일 이내)
-    cond := fun w (x, y, a, e) => (∃ j : Entity, ((«직무관련직무» w j x) ∧ («사적이해관계자임» w y a) ∧ (Sym.evaluative2 "14일 이내" "" w a e)))
+    cond := fun w (x, y, a, e) => (∃ j : Entity, ((«직무관련직무» w j x) ∧ («사적이해관계자임» w y a) ∧ (Quantity.span .le ({ days := 14 }) w a e)))
     --| 행위: 신고 (사건 e 는 x 가 상대 y 에게 한 신고 (내용 c)), 14일이내 (사건 a 에서 e 까지 14일 이내), 신청 (x 는 법원에 대한 신청), 회피 (x 는 사건 y 의 회피)
-    act := fun w (x, y, a, e) => (∃ e2 : Entity, ((«신고/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ (Sym.evaluative2 "14일 이내" "" w a e2) ∧ (∃ e3 : Entity, ((«신청» w e3) ∧ Sym.«행위자» w e3 x ∧ (∃ auto1 : Entity, ((«회피/1» w auto1) ∧ Sym.«대상» w e3 auto1)))))) }
+    act := fun w (x, y, a, e) => (∃ e2 : Entity, ((«신고/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ (Quantity.span .le ({ days := 14 }) w a e2) ∧ (∃ e3 : Entity, ((«신청» w e3) ∧ Sym.«행위자» w e3 x ∧ (∃ auto1 : Entity, ((«회피/1» w auto1) ∧ Sym.«대상» w e3 auto1)))))) }
 
 --| 공직자의 이해충돌 방지법 · L014082.A5.P2 · 규범 N3 (power)
 --| 제2항 주체는 직무관련자 또는 직접 이해관계자; 판단 주체 불명확은 open texture
@@ -764,9 +761,9 @@ def A6.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 부동산보유사실인지 (사건 a 에서 x 가 부동산 y 를 보유한 사실을 알게 된 사건)
     cond := fun w (x, a, e) => («부동산보유사실인지» w a x)
     --| 행위: 신고 (사건 e 는 x 가 상대 y 에게 한 신고 (내용 c)), 14일이내 (사건 a 에서 e 까지 14일 이내)
-    act := fun w (x, a, e) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (Sym.evaluative2 "14일 이내" "" w a e)))
+    act := fun w (x, a, e) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 14 }) w a e)))
     --| 대체 이행: 등기완료 (x 가 부동산 y 의 매수 후 등기를 완료한 사건), 14일이내 (사건 a 에서 e 까지 14일 이내)
-    alt := fun w (x, a, e) => (∃ e2 : Entity, ((«등기완료» w e2 x) ∧ (Sym.evaluative2 "14일 이내" "" w e2 e))) }
+    alt := fun w (x, a, e) => (∃ e2 : Entity, ((«등기완료» w e2 x) ∧ (Quantity.span .le ({ days := 14 }) w e2 e))) }
 
 --| 공직자의 이해충돌 방지법 · L014082.A8.P1 · 규범 N1 (obligation)
 --| 임기 개시 날 기준 30일
@@ -778,7 +775,7 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 임용 (x 를 y 직위에 임용), 고위공직자활동 (x 가 민간 부문에서 한 업무활동 사건 e)
     cond := fun w (x, e, y, d) => ((«임용» w x y) ∧ («고위공직자활동» w e x) ∧ Sym.«행위자» w e x ∧ («기한내» w e y))
     --| 행위: 업무활동내역 (c 는 사건 e 의 업무활동 내역), 소속기관장 (y 는 공직자 x 가 소속된 공공기관의 장)
-    act := fun w (x, e, y, d) => (∃ c s : Entity, ((«업무활동내역» w c e) ∧ («제출» w s) ∧ Sym.«행위자» w s x ∧ (Sym.«상대방» w s x ∧ («소속기관장/1» w x)) ∧ Sym.«내용» w s c ∧ («기한30일» w d s))) }
+    act := fun w (x, e, y, d) => (∃ c s : Entity, ((«업무활동내역» w c e) ∧ («제출» w s) ∧ Sym.«행위자» w s x ∧ (Sym.«상대방» w s x ∧ («소속기관장/1» w x)) ∧ Sym.«내용» w s c ∧ (Quantity.span .le ({ days := 30 }) w d s))) }
 
 --| 공직자의 이해충돌 방지법 · L014082.A8.P2.I1 · 규범 N2 (obligation)
 --| 제2항 각 호 목록 항목 1
@@ -898,7 +895,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L014082.A12.P2"
     kind := .prohibition
     --| 주체: 공직자 (x 는 공직자)
-    subject := fun w (x, y, e) => (∃ b : Entity, ((«제1항제1호부터» w b) ∧ («공직자» w x) ∧ («해당» w x b)))
+    subject := fun w (x, y, e) => (∃ b : Entity, ((«□부터» (.ref "L014082.A12.P1.I1") w b) ∧ («공직자» w x) ∧ («해당» w x b)))
     --| 조건: 수의계약자 (y 는 제1항 각 호에 해당하여 x 와 수의계약을 체결할 수 없는 자)
     cond := fun w (x, y, e) => («수의계약자» w y x)
     --| 행위: 수의계약지시유도묵인 (사건 e 에서 x 가 y 로 하여금 수의계약을 체결하도록 지시·유도 또는 묵인하는 행위)
@@ -1057,7 +1054,7 @@ def A20.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국민권익위원회 (x 는 국민권익위원회 (법령 본문 주체))
     subject := fun w (x, y, k) => («국민권익위원회» w x)
     --| 조건: 신고 (사건 e 는 x 가 상대 y 에게 한 신고 (내용 c)), 제18조신고 (사건 e 는 x 가 기관 y 에 이 법 위반행위를 신고하는 행위), 재산상이익가져옴 (신고로 공공기관에 재산상 이익을 가져오거나 손실을 방지한 사건), 공익증진 (신고로 공익을 증진시킨 사건)
-    cond := fun w (x, y, k) => ((«신고/1» w k) ∧ («제18조신고» w k x) ∧ ((«재산상이익가져옴» w k) ∨ («공익증진» w k)))
+    cond := fun w (x, y, k) => ((«신고/1» w k) ∧ («□신고» (.ref "L014082.A18") w k x) ∧ ((«재산상이익가져옴» w k) ∨ («공익증진» w k)))
     --| 행위: 포상금지급 (사건 e 는 국민권익위원회가 신고자 y 에게 포상금을 지급하는 행위)
     act := fun w (x, y, k) => (∃ e : Entity, ((«포상금지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 
@@ -1380,7 +1377,8 @@ def A27.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A27.N1 w (x, c)))
     capOk := fun w x m => (True → m ≤ 70000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 공직자의 이해충돌 방지법 · L014082.A27.P2.I1 · 형벌 (필수, 법원)
 def A27.P2.I1 : SanctionB :=
@@ -1390,7 +1388,8 @@ def A27.P2.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A27.N2 w (x, c)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 공직자의 이해충돌 방지법 · L014082.A27.P2.I2 · 형벌 (필수, 법원)
 def A27.P2.I2 : SanctionB :=
@@ -1400,7 +1399,8 @@ def A27.P2.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A27.N3 w (x, c)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 공직자의 이해충돌 방지법 · L014082.A27.P3.I1 · 형벌 (필수, 법원)
 def A27.P3.I1 : SanctionB :=
@@ -1410,7 +1410,8 @@ def A27.P3.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A27.N4 w (x, c)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공직자의 이해충돌 방지법 · L014082.A27.P3.I2 · 형벌 (필수, 법원)
 def A27.P3.I2 : SanctionB :=
@@ -1420,7 +1421,8 @@ def A27.P3.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A27.N5 w (x, y)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공직자의 이해충돌 방지법 · L014082.A27.P3.I3 · 형벌 (필수, 법원)
 def A27.P3.I3 : SanctionB :=
@@ -1430,7 +1432,8 @@ def A27.P3.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ d : Entity, (Sym.NormB.violatedBy A27.N6 w (x, d)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공직자의 이해충돌 방지법 · L014082.A27.P3.I4 · 형벌 (필수, 법원)
 def A27.P3.I4 : SanctionB :=
@@ -1440,7 +1443,8 @@ def A27.P3.I4 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A27.N7 w (x, c)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공직자의 이해충돌 방지법 · L014082.A27.P4.I1 · 형벌 (필수, 법원)
 def A27.P4.I1 : SanctionB :=
@@ -1450,7 +1454,8 @@ def A27.P4.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A27.N8 w (x, y)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 공직자의 이해충돌 방지법 · L014082.A27.P4.I2 · 형벌 (필수, 법원)
 def A27.P4.I2 : SanctionB :=
@@ -1460,7 +1465,8 @@ def A27.P4.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A27.N9 w (x, y)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 공직자의 이해충돌 방지법 · L014082 · 간주 «신고·회피 의무 이행»
 def A5.P4 : Deeming :=

@@ -127,6 +127,12 @@ opaque «형식승인받은자» : World → Entity → Prop
 opaque «회계재산검사/1» : World → Entity → Prop
 opaque «효력정지/1» : World → Entity → Prop
 
+opaque «□거래계약서» : Quantity.Value → World → Entity → Prop
+opaque «길이□어선» : Quantity.Value → World → Entity → Prop
+opaque «보존기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «유효기간□» : Quantity.Value → World → Entity → Prop
+opaque «총톤수□어선» : Quantity.Value → World → Entity → Prop
+
 opaque «어선규정» : World → Entity → Entity → Prop
 
 opaque «안전확보» : World → Entity → Entity → Prop
@@ -150,8 +156,6 @@ def «해양수산부령설비».delegated : Delegated Unit :=
   { src := "L001483.A3.I12", instrument := "해양수산부령", what := "그 밖에 필요한 설비의 범위" }
 
 opaque «사람» : World → Entity → Prop
-
-opaque «길이24미터이상어선» : World → Entity → Prop
 
 opaque «만재흘수선표시대상» : World → Entity → Prop
 
@@ -503,8 +507,6 @@ opaque «성능영향변경» : World → Entity → Entity → Prop
 
 opaque «생략» : World → Entity → Entity → Prop
 
-opaque «제24조의3지정시험기관» : World → Entity → Prop
-
 opaque «지정시험기관선박안전법» : World → Entity → Prop
 
 opaque «해양수산부령위임형식승인» : World → Prop
@@ -601,8 +603,6 @@ opaque «중대취소사유» : World → Entity → Prop
 
 opaque «하역설비» : World → Entity → Prop
 
-opaque «총톤수300톤이상어선» : World → Entity → Prop
-
 opaque «하역설비갖춤» : World → Entity → Entity → Prop
 
 opaque «제한하중등확인» : World → Entity → Entity → Prop
@@ -656,8 +656,6 @@ opaque «장소» : World → Entity → Prop
 opaque «어선검사증서» : World → Entity → Prop
 
 opaque «유효기간» : World → Entity → Entity → Prop
-
-opaque «유효기간5년» : World → Entity → Prop
 
 opaque «연장가능» : World → Entity → Entity → Entity → Prop
 
@@ -807,13 +805,9 @@ opaque «보존» : World → Entity → Entity → Prop
 
 opaque «사본» : World → Entity → Prop
 
-opaque «제1항거래계약서» : World → Entity → Prop
-
 opaque «작성방법» : World → Entity → Prop
 def «작성방법».delegated : Delegated Unit :=
   { src := "L001483.A31_8.P1", instrument := "대통령령", what := "거래계약서 작성 방법" }
-
-opaque «보존기간3년» : World → Entity → Entity → Prop
 
 opaque «문서» : World → Entity → Prop
 
@@ -1155,7 +1149,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 주체: 어선소유자 (x 는 어선의 소유자 또는 해양수산부령으로 정하는 선박의 소유자)
     subject := fun w (x, i) => («어선소유자» w x)
     --| 조건: 길이24미터이상어선 (x 는 길이 24미터 이상의 어선), 소유자 (x 는 물건 y 의 소유자)
-    cond := fun w (x, i) => ((«길이24미터이상어선» w i) ∧ («소유자» w x i))
+    cond := fun w (x, i) => ((«길이□어선» (.bound .ge (.amount (mkRat 24 1) "m")) w i) ∧ («소유자» w x i))
     --| 행위: 표시 (사건 e 는 개체 x 에 만재흘수선을 표시하는 행위), 고시기준 (해양수산부장관이 정하여 고시하는 기준에 따라)
     act := fun w (x, i) => (∃ e : Entity, ((«표시» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "해양수산부장관이 정하여 고시하는 기준에 따라" "L001483.A3" w i)))
     --| 면제: 생략허용어선
@@ -1919,7 +1913,7 @@ def A26_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 소유자 (x 는 물건 y 의 소유자)
     subject := fun w (x, i, h, e) => («소유자» w x i)
     --| 조건: 어선 (x 는 어선 (어선법 제2조 정의)), 총톤수300톤이상어선 (x 는 총톤수 300톤 이상의 어선), 하역설비 (x 는 1톤 이상의 어획물 또는 화물 등의 하역에 사용하는 하역설비), 하역설비갖춤 (어선 x 가 하역설비 y 를 갖춘 상태)
-    cond := fun w (x, i, h, e) => ((«어선» w i) ∧ («총톤수300톤이상어선» w i) ∧ («하역설비» w h) ∧ («하역설비갖춤» w i h))
+    cond := fun w (x, i, h, e) => ((«어선» w i) ∧ («총톤수□어선» (.bound .ge (.amount (mkRat 300 1) "t")) w i) ∧ («하역설비» w h) ∧ («하역설비갖춤» w i h))
     --| 행위: 제한하중등확인 (사건 e 에서 하역설비 y 의 제한하중등에 대해 해양수산부장관의 확인을 받음)
     act := fun w (x, i, h, e) => (∃ e : Entity, ((«제한하중등확인» w e h) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e h)) }
 
@@ -1979,7 +1973,7 @@ def A28.N1 : NormB (Entity) :=
     --| 조건: 어선검사증서 (x 는 어선검사증서)
     cond := fun w c => («어선검사증서» w c)
     --| 행위: 유효기간5년 (x 의 유효기간은 5년이다)
-    act := fun w c => («유효기간5년» w c) }
+    act := fun w c => («유효기간□» (.period { years := 5 }) w c) }
 
 --| 어선법 · L001483.A28.P3 · 규범 N3 (permission)
 --| 연장 기간 5개월 이내, 방법은 위임(연장방법)
@@ -2231,9 +2225,9 @@ def A31_8.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 어선중개업자
     subject := fun w (x, c, e) => («어선중개업자» w x)
     --| 조건: 제1항거래계약서 (x 는 제31조의8제1항에 따라 작성된 거래계약서), 사본 (x 는 거래계약서 사본), 작성 (사건 e 에서 x 가 y 를 작성)
-    cond := fun w (x, c, e) => (∃ e0 : Entity, (∃ c0 : Entity, ((«제1항거래계약서» w c) ∧ («사본» w c) ∧ («작성» w e0 c0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 c)))
+    cond := fun w (x, c, e) => (∃ e0 : Entity, (∃ c0 : Entity, ((«□거래계약서» (.ref "L001483.A31_8.P1") w c) ∧ («사본» w c) ∧ («작성» w e0 c0) ∧ Sym.«행위자» w e0 x ∧ Sym.«대상» w e0 c)))
     --| 행위: 보존 (사건 e 에서 x 가 y 를 보존), 보존기간3년 (사건 e 에서 사본을 3년간 보존한다는 기간 조건)
-    act := fun w (x, c, e) => (∃ e : Entity, ((«보존/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («보존기간3년» w e c))) }
+    act := fun w (x, c, e) => (∃ e : Entity, ((«보존/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («보존기간□» (.period { years := 3 }) w e c))) }
 
 --| 어선법 · L001483.A31_9.P1 · 규범 N1 (obligation)
 --| 고의나 과실은 재산상손해발생의 수단 조건으로 처리
@@ -2779,7 +2773,8 @@ def A46.I1 : SanctionB :=
     --| 부과 요건: 처분이행안함 (x 는 제10조에 따른 처분이나 명령을 이행하지 아니한 자)
     trigger := fun w x => («처분이행안함» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 어선법 · L001483.A46.I2 · 벌금 (필수, 법원)
 def A46.I2 : SanctionB :=
@@ -2789,7 +2784,8 @@ def A46.I2 : SanctionB :=
     --| 부과 요건: 건조검사미수검건조 (x 는 제22조제1항의 건조검사를 받지 아니하고 어선을 건조한 자)
     trigger := fun w x => («건조검사미수검건조» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 어선법 · L001483.A47 · 벌금 (필수, 법원)
 def A47 : SanctionB :=
@@ -2799,7 +2795,8 @@ def A47 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A42.N1 w (x, y)))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 1000000)))] }
 
 --| 어선법 · L001483.A48.P1 · 과태료 (필수, 법원)
 def A48.P1 : SanctionB :=

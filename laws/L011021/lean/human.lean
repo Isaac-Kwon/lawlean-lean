@@ -32,6 +32,8 @@ opaque «추진실적평가/3» : World → Entity → Entity → Entity → Pro
 opaque «평가결과반영/3» : World → Entity → Entity → Entity → Prop
 opaque «협조» : World → Entity → Prop
 
+opaque «공공기관운영법제4조해당» : World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
@@ -211,8 +213,6 @@ opaque «해제가능» : World → Entity → Entity → Prop
 opaque «법령» : World → Entity → Prop
 
 opaque «계약» : World → Entity → Prop
-
-opaque «공공기관운영법제4조해당» : World → Entity → Prop
 
 opaque «대통령령공공기관» : World → Entity → Prop
 def «대통령령공공기관».delegated : Delegated Unit :=

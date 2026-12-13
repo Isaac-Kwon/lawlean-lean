@@ -5,6 +5,18 @@
    "term": "<<L001700>>"
   },
   {
+   "ident": "QGyeyak",
+   "term": "<<□계약>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
    "ident": "Gagyeokhapgyeaek",
    "term": "<<가격합계액>>"
   },
@@ -29,8 +41,8 @@
    "term": "<<거래금액기간이상>>"
   },
   {
-   "ident": "Georaegigan2gaewolinae",
-   "term": "<<거래기간2개월이내>>"
+   "ident": "GeoraegiganQ",
+   "term": "<<거래기간□>>"
   },
   {
    "ident": "Georaegirok",
@@ -909,8 +921,8 @@
    "term": "<<벌금>>"
   },
   {
-   "ident": "Beolgeum200manwoniha",
-   "term": "<<벌금200만원이하>>"
+   "ident": "BeolgeumQ",
+   "term": "<<벌금□>>"
   },
   {
    "ident": "Beolgeumhyeong",
@@ -987,6 +999,10 @@
   {
    "ident": "Bojon3",
    "term": "<<보존/3>>"
+  },
+  {
+   "ident": "BojongiganQ",
+   "term": "<<보존기간□>>"
   },
   {
    "ident": "Bojondaesang",
@@ -1115,10 +1131,6 @@
   {
    "ident": "Sanjeonggijungosi",
    "term": "<<산정기준고시>>"
-  },
-  {
-   "ident": "Sanjeongdanwi1nyeon",
-   "term": "<<산정단위1년>>"
   },
   {
    "ident": "Recipient",
@@ -1965,18 +1977,6 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je16jo",
-   "term": "<<제16조>>"
-  },
-  {
-   "ident": "Je17jo",
-   "term": "<<제17조>>"
-  },
-  {
-   "ident": "Je18jo",
-   "term": "<<제18조>>"
-  },
-  {
    "ident": "Je1hochwiso",
    "term": "<<제1호취소>>"
   },
@@ -1985,40 +1985,8 @@
    "term": "<<제2_3호취소>>"
   },
   {
-   "ident": "Je30jo",
-   "term": "<<제30조>>"
-  },
-  {
-   "ident": "Je37jo",
-   "term": "<<제37조>>"
-  },
-  {
-   "ident": "Je43joje8hang",
-   "term": "<<제43조제8항>>"
-  },
-  {
    "ident": "Je50joui23hangjungdan",
    "term": "<<제50조의2_3항중단>>"
-  },
-  {
-   "ident": "Je66jojeokyong",
-   "term": "<<제66조적용>>"
-  },
-  {
-   "ident": "Je7jo",
-   "term": "<<제7조>>"
-  },
-  {
-   "ident": "Je7joje1hanggyeyak",
-   "term": "<<제7조제1항계약>>"
-  },
-  {
-   "ident": "Je8jo",
-   "term": "<<제8조>>"
-  },
-  {
-   "ident": "Je9jo",
-   "term": "<<제9조>>"
   },
   {
    "ident": "Jegong",
@@ -2093,20 +2061,16 @@
    "term": "<<준용/1>>"
   },
   {
+   "ident": "JunyongQ",
+   "term": "<<준용□>>"
+  },
+  {
    "ident": "Junyongdaesang",
    "term": "<<준용대상>>"
   },
   {
    "ident": "Junyongdaesanggyujeong",
    "term": "<<준용대상규정>>"
-  },
-  {
-   "ident": "Junyongje7jo",
-   "term": "<<준용제7조>>"
-  },
-  {
-   "ident": "Junyongje7jo3hang",
-   "term": "<<준용제7조3항>>"
   },
   {
    "ident": "Junggae",
@@ -2225,8 +2189,8 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok2nyeoniha",
-   "term": "<<징역2년이하>>"
+   "ident": "JingyeokQ",
+   "term": "<<징역□>>"
   },
   {
    "ident": "Chadeungjigeup",

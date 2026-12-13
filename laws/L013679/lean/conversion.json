@@ -1,8 +1,20 @@
 {
  "entries": [
   {
-   "ident": "T1nyeoninae",
-   "term": "<<1년이내>>"
+   "ident": "QGakhohaengwi",
+   "term": "<<□각호행위>>"
+  },
+  {
+   "ident": "QDeungrokja",
+   "term": "<<□등록자>>"
+  },
+  {
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QHaedangja",
+   "term": "<<□해당자>>"
   },
   {
    "ident": "Gaip",
@@ -373,8 +385,8 @@
    "term": "<<그밖의출자자>>"
   },
   {
-   "ident": "Geumyungbeopryeongwibanbeolgeumjongryo5nyeoninae",
-   "term": "<<금융법령위반벌금종료5년이내>>"
+   "ident": "GeumyungbeopryeongwibanbeolgeumjongryoQ",
+   "term": "<<금융법령위반벌금종료□>>"
   },
   {
    "ident": "Geumyungbeopryeongwibanjiphaengyuyejung",
@@ -597,28 +609,8 @@
    "term": "<<등록대상>>"
   },
   {
-   "ident": "Deungrokdoem12jo",
-   "term": "<<등록됨12조>>"
-  },
-  {
-   "ident": "Deungrokdoem24jo",
-   "term": "<<등록됨24조>>"
-  },
-  {
-   "ident": "Deungrokdoem37jo",
-   "term": "<<등록됨37조>>"
-  },
-  {
-   "ident": "Deungrokdoem50jo",
-   "term": "<<등록됨50조>>"
-  },
-  {
-   "ident": "Deungrokdoem63joui2",
-   "term": "<<등록됨63조의2>>"
-  },
-  {
-   "ident": "Deungrokdoem9jo",
-   "term": "<<등록됨9조>>"
+   "ident": "DeungrokdoemQ",
+   "term": "<<등록됨□>>"
   },
   {
    "ident": "Deungrokmalso",
@@ -709,12 +701,16 @@
    "term": "<<등록취소책무>>"
   },
   {
-   "ident": "Deungrokchwisohu5nyeoninae",
-   "term": "<<등록취소후5년이내>>"
+   "ident": "DeungrokchwisohuQ",
+   "term": "<<등록취소후□>>"
   },
   {
    "ident": "Deungrokhu",
    "term": "<<등록후>>"
+  },
+  {
+   "ident": "DeungrokhuQ",
+   "term": "<<등록후□>>"
   },
   {
    "ident": "Ttareunda",
@@ -729,8 +725,8 @@
    "term": "<<말소신청/1>>"
   },
   {
-   "ident": "Myeonjikhaeim5nyeoninae",
-   "term": "<<면직해임5년이내>>"
+   "ident": "MyeonjikhaeimQ",
+   "term": "<<면직해임□>>"
   },
   {
    "ident": "Myeongryeong",
@@ -1077,6 +1073,10 @@
    "term": "<<사업연도종료>>"
   },
   {
+   "ident": "SaeopyeondojongryohuQ",
+   "term": "<<사업연도종료후□>>"
+  },
+  {
    "ident": "Saeopyeongyeok",
    "term": "<<사업영역>>"
   },
@@ -1389,8 +1389,8 @@
    "term": "<<실태조사>>"
   },
   {
-   "ident": "Silhyeongjongryohu5nyeoninae",
-   "term": "<<실형종료후5년이내>>"
+   "ident": "SilhyeongjongryohuQ",
+   "term": "<<실형종료후□>>"
   },
   {
    "ident": "Yangbeoldaesang",
@@ -1877,12 +1877,8 @@
    "term": "<<장소>>"
   },
   {
-   "ident": "Jae12jodeungrok",
-   "term": "<<재12조등록>>"
-  },
-  {
-   "ident": "Jae12jodeungrok1",
-   "term": "<<재12조등록/1>>"
+   "ident": "JaeQDeungrok",
+   "term": "<<재□등록>>"
   },
   {
    "ident": "Jaemusonik",
@@ -2013,44 +2009,8 @@
    "term": "<<정하여고시>>"
   },
   {
-   "ident": "Je12jodeungrokja",
-   "term": "<<제12조등록자>>"
-  },
-  {
-   "ident": "Je1hanggakhohaengwi",
-   "term": "<<제1항각호행위>>"
-  },
-  {
-   "ident": "Je1ho",
-   "term": "<<제1호>>"
-  },
-  {
-   "ident": "Je1hosayu",
-   "term": "<<제1호사유>>"
-  },
-  {
-   "ident": "Je1hohaedang",
-   "term": "<<제1호해당>>"
-  },
-  {
-   "ident": "Je2ho",
-   "term": "<<제2호>>"
-  },
-  {
-   "ident": "Je30johaedangja",
-   "term": "<<제30조해당자>>"
-  },
-  {
    "ident": "Je3jaiik",
    "term": "<<제3자이익>>"
-  },
-  {
-   "ident": "Je50joje4hang",
-   "term": "<<제50조제4항>>"
-  },
-  {
-   "ident": "Je60joje1hanggakhohaengwi",
-   "term": "<<제60조제1항각호행위>>"
   },
   {
    "ident": "Jegong",

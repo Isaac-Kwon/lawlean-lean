@@ -7,14 +7,12 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010001
 open Lawlean Lawlean.Sym
 
-opaque T1ju : World → Entity → Prop
 opaque Gigan : World → Entity → Prop
 opaque Gili : World → Entity → Entity → Prop
 opaque Naljja : World → Entity → Prop
 opaque Danche : World → Entity → Prop
 opaque Daepyo : World → Entity → Prop
 opaque Duda : World → Entity → Prop
-opaque Maenyeon12wol5il : World → Entity → Prop
 opaque Sijak : World → Entity → Entity → Prop
 opaque Simui : World → Entity → Prop
 opaque Jawonbongsahwaldongui : World → Entity → Prop
@@ -24,6 +22,8 @@ opaque Chegyejeokgwanrinoryeok1 : World → Entity → Prop
 opaque Posang1 : World → Entity → Prop
 opaque Haengjeongjeokjiwon1 : World → Entity → Prop
 opaque Hyeonjeohangongro : World → Entity → Prop
+
+opaque MaenyeonQ : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
 
@@ -265,10 +265,10 @@ def Gibongyehoek : World → Entity → Prop :=
   fun w x => ((Gukgagibongyehoek w x) ∧ (Jawonbongsahwaldongjinheung w x))
 
 def Jawonbongsajanal : World → Entity → Prop :=
-  fun w x => ((Naljja w x) ∧ (Maenyeon12wol5il w x))
+  fun w x => ((Naljja w x) ∧ (MaenyeonQ (.dayOfYear 12 5) w x))
 
 def Jawonbongsajugan : World → Entity → Prop :=
-  fun w x => ((Gigan w x) ∧ (∃ auto1 : Entity, ((Jawonbongsajanal w auto1) ∧ (Sijak w x auto1))) ∧ (∃ auto2 : Entity, ((T1ju w auto2) ∧ (Gili w x auto2))))
+  fun w x => ((Gigan w x) ∧ (∃ auto1 : Entity, ((Jawonbongsajanal w auto1) ∧ (Sijak w x auto1))) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { weeks := 1 })) ∧ (Gili w x auto2))))
 
 def A2.N1 : NormB (Entity × Entity) :=
   { src := "L010001.A2.I1"

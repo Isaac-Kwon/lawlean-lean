@@ -7,11 +7,13 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010361
 open Lawlean Lawlean.Sym
 
-opaque Gukyujaesanbeopje17jojeokyong : World → Entity → Prop
 opaque Iip1 : World → Entity → Prop
 opaque Ilsichaipgeumuiwonrigeum : World → Entity → Entity → Prop
 opaque Juche : World → Entity → Entity → Prop
 opaque Haengjeongjuche : World → Entity → Prop
+
+opaque QJeokyong : Quantity.Value → World → Entity → Prop
+opaque MaenyeonQ : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeokseoneon : World → Entity → Prop
 
@@ -66,8 +68,6 @@ opaque Sayujaesan : World → Entity → Prop
 opaque Gongyujaesan : World → Entity → Prop
 
 opaque Maesubosangsahang : World → Entity → Prop
-
-opaque Maenyeon5wol31il : World → Entity → Prop
 
 opaque Sayong : World → Entity → Entity → Prop
 
@@ -124,7 +124,7 @@ def A7_2.N1 : NormB (Entity × Entity × Entity) :=
     subject := fun w (x, i, e) => (Haengjeongjuche w x)
     cond := fun w (x, i, e) => ((Gukbangbusogwangukyujaesan w i) ∧ (Ilbanhoegyesok w i) ∧ (OT.evaluative "국방ㆍ군사시설이전사업을 추진하기 위하여" "L010361.A7_2" w x) ∧ (Gwanrijeonhwan w e i))
     act := fun w (x, i, e) => (Musanggwanrijeonhwan w e i)
-    exempt := fun w (x, i, e) => ¬ (Gukyujaesanbeopje17jojeokyong w e) }
+    exempt := fun w (x, i, e) => ¬ (QJeokyong (.ref "L001598.A17") w e) }
 
 def A8.N1 : NormB (Entity) :=
   { src := "L010361.A8"
@@ -137,7 +137,7 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L010361.A9"
     kind := .obligation
     subject := fun w (x, i, e) => (Gukbangbujanggwan w x)
-    cond := fun w (x, i, e) => (((Gunsasiseolijeonsaeop w i) ∨ (Maesubosangsahang w i)) ∧ (Maenyeon5wol31il w e))
+    cond := fun w (x, i, e) => (((Gunsasiseolijeonsaeop w i) ∨ (Maesubosangsahang w i)) ∧ (MaenyeonQ (.dayOfYear 5 31) w e))
     act := fun w (x, i, e) => (∃ e0 c : Entity, ((Bogo w e0) ∧ Sym.Actor w e0 x ∧ (∃ auto1 : Entity, ((Gukhoe w auto1) ∧ Sym.Recipient w e0 auto1)) ∧ Sym.Object w e0 i ∧ Sym.Content w e0 c)) }
 
 end Lawlean.Sym.L010361

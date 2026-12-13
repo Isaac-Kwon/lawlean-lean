@@ -1,0 +1,90 @@
+{
+ "counts": {
+  "typed": 5,
+  "typed_generic": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "제2항기간내",
+   "owner": "A5_3.N10",
+   "src": "L001852.A5_3.P5",
+   "status": "typed",
+   "stem": "□기간내",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001852.A5_3.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "제2항기간내",
+   "owner": "A5_3.N10",
+   "src": "L001852.A5_3.P5",
+   "status": "typed",
+   "stem": "□기간내",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001852.A5_3.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항각호행위",
+   "owner": "A6.N2",
+   "src": "L001852.A6.P2",
+   "status": "typed",
+   "stem": "□각호행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001852.A6.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제7조사항",
+   "owner": "A7.N1",
+   "src": "L001852.A7",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001852.A7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항토지",
+   "owner": "A8.N2",
+   "src": "L001852.A8.P2",
+   "status": "typed",
+   "stem": "□토지",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001852.A8.P1"
+    }
+   ]
+  }
+ ]
+}

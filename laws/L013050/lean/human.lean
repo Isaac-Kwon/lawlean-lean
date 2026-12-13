@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013050
 open Lawlean Lawlean.Sym
 
-opaque «5년마다» : World → Entity → Prop
 opaque «갈음» : World → Entity → Prop
 opaque «거짓부정인증/1» : World → Entity → Prop
 opaque «검사대행/1» : World → Entity → Prop
@@ -28,8 +27,6 @@ opaque «구매요청/1» : World → Entity → Prop
 opaque «구매확인사항/1» : World → Entity → Prop
 opaque «국회제출/1» : World → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기간1년» : World → Entity → Prop
-opaque «기간5년» : World → Entity → Prop
 opaque «기록/1» : World → Entity → Prop
 opaque «기본계획및시행계획수립» : World → Entity → Prop
 opaque «납부기한/1» : World → Entity → Prop
@@ -99,7 +96,6 @@ opaque «지원» : World → Entity → Prop
 opaque «지원요청/1» : World → Entity → Prop
 opaque «지원요청재지정/1» : World → Entity → Prop
 opaque «지정/1» : World → Entity → Prop
-opaque «지정취소후2년경과전» : World → Entity → Prop
 opaque «철회» : World → Entity → Prop
 opaque «청문하기/1» : World → Entity → Prop
 opaque «취득기록항목/1» : World → Entity → Prop
@@ -116,6 +112,12 @@ opaque «협의확정/1» : World → Entity → Prop
 opaque «확인후» : World → Entity → Entity → Prop
 opaque «효과적수행» : World → Entity → Prop
 opaque «효율적운용» : World → Entity → Prop
+
+opaque «□검사» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□의무» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «지정취소후□경과전» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -544,8 +546,6 @@ opaque «소방기관장» : World → Entity → Prop
 opaque «검수» : World → Entity → Entity → Prop
 
 opaque «확인항목» : World → Entity → Entity → Prop
-
-opaque «제1항검사» : World → Entity → Entity → Prop
 
 opaque «전문검사반» : World → Entity → Prop
 
@@ -1055,8 +1055,6 @@ opaque «부과징수» : World → Entity → Entity → Prop
 
 opaque «소방청장또는시도지사» : World → Entity → Prop
 
-opaque «제11조제2항의무» : World → Entity → Prop
-
 --| 소방장비관리법 · L013050.A2.I1 · 정의 «소방장비정의»
 def «소방장비정의» : World → Entity → Prop :=
   fun w x => («장비» w x)
@@ -1119,7 +1117,7 @@ def A4.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, p, c, k) => ((«소방업무» w k) ∧ («종합계획» w k) ∧ («효과적수행» w k))
     --| 행위: 수립 (사건 e 로 개체 c 를 수립·시행한다), 소방장비관리기본계획 (x 는 소방장비관리 기본계획 (기본계획))
-    act := fun w (x, p, c, k) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e p ∧ («소방장비관리기본계획» w p) ∧ («기간5년» w e))) }
+    act := fun w (x, p, c, k) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e p ∧ («소방장비관리기본계획» w p) ∧ («기간□» (.period { years := 5 }) w e))) }
 
 --| 소방장비관리법 · L013050.A4.P2.I1 · 규범 N2 (obligation)
 def A4.N2 : NormB (Entity × Entity × Entity) :=
@@ -1197,7 +1195,7 @@ def A4.N8 : NormB (Entity × Entity) :=
     --| 조건: 소방장비관리기본계획 (x 는 소방장비관리 기본계획 (기본계획))
     cond := fun w (x, q) => (∃ p : Entity, («소방장비관리기본계획» w p))
     --| 행위: 수립 (사건 e 로 개체 c 를 수립·시행한다), 소방장비관리시행계획 (x 는 소방장비관리 시행계획 (시행계획))
-    act := fun w (x, q) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e q ∧ («소방장비관리시행계획» w q) ∧ («기간1년» w e))) }
+    act := fun w (x, q) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e q ∧ («소방장비관리시행계획» w q) ∧ («기간□» (.period { years := 1 }) w e))) }
 
 --| 소방장비관리법 · L013050.A4.P4 · 규범 N9 (obligation)
 --| 상호 연계될 수 있도록 하여야 함
@@ -1244,7 +1242,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: 시도 (x 는 특별시ㆍ광역시ㆍ특별자치시ㆍ도ㆍ특별자치도 (시ㆍ도))
     cond := fun w (x, k) => ((«시도» w k) ∧ («소속» w x k))
     --| 행위: 수립 (사건 e 로 개체 c 를 수립·시행한다), 시도관리계획 (c 는 시ㆍ도 소방장비관리계획 (시ㆍ도 관리계획)), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, k) => (∃ e c : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («시도관리계획» w c) ∧ (∃ auto2 : Entity, ((«5년마다» w auto2) ∧ («기간/2» w e auto2))))) }
+    act := fun w (x, k) => (∃ e c : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («시도관리계획» w c) ∧ (∃ auto2 : Entity, ((«□마다» (.period { years := 5 }) w auto2) ∧ («기간/2» w e auto2))))) }
 
 --| 소방장비관리법 · L013050.A5.P2.I1 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity × Entity) :=
@@ -1591,7 +1589,7 @@ def A14.N2 : NormB (Entity × Entity) :=
     --| 행위: 신청서제출 (e 는 소방청장에게 인증기관 지정을 신청하는 행위), 소방청장 (x 는 소방청장), 지정 (사건 e 로 소방장비 x 를 첨단소방장비로 지정한다)
     act := fun w (x, e) => (∃ e : Entity, ((«신청서제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«소방청장» w auto10) ∧ Sym.«상대방» w e auto10)) ∧ (∃ auto11 : Entity, ((«지정/1» w auto11) ∧ Sym.«대상» w e auto11))))
     --| 면제: 지정신청불가 (x 는 제6항에 따라 지정이 취소된 후 2년이 지나지 아니하여 신청할 수 없음)
-    exempt := fun w (x, e) => ((«지정취소후2년경과전» w x) ∧ («지정신청불가» w x)) }
+    exempt := fun w (x, e) => ((«지정취소후□경과전» (.period { years := 2 }) w x) ∧ («지정신청불가» w x)) }
 
 --| 소방장비관리법 · L013050.A14.P3 · 규범 N3 (permission)
 --| 예산 범위 내에서 지원
@@ -1847,7 +1845,7 @@ def A21.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 소방기관장 (x 는 소방기관의 장)
     subject := fun w (x, i, k, b) => («소방기관장» w x)
     --| 조건: 소방장비 (x 는 소방장비), 제1항검사 (e 는 제21조제1항에 따른 검사 및 검수 행위 (사건 k))
-    cond := fun w (x, i, k, b) => ((«소방장비» w i) ∧ («제1항검사» w k i) ∧ Sym.«행위자» w k x)
+    cond := fun w (x, i, k, b) => ((«소방장비» w i) ∧ («□검사» (.ref "L013050.A21.P1") w k i) ∧ Sym.«행위자» w k x)
     --| 행위: 편성 (e 는 전문검사반 b 를 편성하는 행위), 전문검사반 (x 는 소방공무원 및 관계 전문가로 구성된 전문검사반), 행정안전부령에따른
     act := fun w (x, i, k, b) => (∃ e : Entity, ((«편성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («전문검사반» w b) ∧ («행정안전부령에따른» w e)))
     --| 대체 이행: -
@@ -2742,7 +2740,7 @@ def A55.N1 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, c) => («사람» w x)
     --| 조건: 위반 (x 가 y 의무를 위반함), 제11조제2항의무 (x 는 제11조제2항 의무 (도장·표지 금지)), 도장및표지 (c 는 소방장비의 도장 또는 표지 행위이다 (제1항 및 유사 행위 포함))
-    cond := fun w (x, c) => ((∃ auto22 : Entity, ((«제11조제2항의무» w auto22) ∧ («위반» w x auto22))) ∧ («도장및표지/2» w x c))
+    cond := fun w (x, c) => ((∃ auto22 : Entity, ((«□의무» (.ref "L013050.A11.P2") w auto22) ∧ («위반» w x auto22))) ∧ («도장및표지/2» w x c))
     --| 행위: 과태료부과 (x 가 y 에 과태료를 부과함)
     act := fun w (x, c) => («과태료부과» w x c) }
 

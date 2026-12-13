@@ -1,0 +1,51 @@
+{
+ "counts": {
+  "ref_unresolved": 2,
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제27조업무",
+   "owner": "A36_6.N1",
+   "src": "L000865.A36_6.P1",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000865.A27"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제27조제4호경우",
+   "owner": "A36_6.N1",
+   "ref": {
+    "art": 27,
+    "item": 4
+   },
+   "src": "L000865.A36_6.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제27조제4호경우",
+   "owner": "A36_6.N1",
+   "ref": {
+    "art": 27,
+    "item": 4
+   },
+   "src": "L000865.A36_6.P1",
+   "status": "ref_unresolved"
+  }
+ ]
+}

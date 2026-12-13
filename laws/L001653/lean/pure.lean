@@ -7,12 +7,7 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001653
 open Lawlean Lawlean.Sym
 
-opaque T20il : World → Entity → Prop
-opaque T30il : World → Entity → Prop
-opaque T3bae : World → Entity → Prop
 opaque T5geupgongmuwonsingyuimyong : World → Entity → Prop
-opaque T60il : World → Entity → Prop
-opaque T7il : World → Entity → Prop
 opaque Gansaimmyeong2 : World → Entity → Entity → Prop
 opaque Gammyeonuigyeolyocheong3 : World → Entity → Entity → Entity → Prop
 opaque Gammyeonjochi3 : World → Entity → Entity → Entity → Prop
@@ -45,7 +40,6 @@ opaque Gigwannaejikwi : World → Entity → Entity → Prop
 opaque Gigwanjang : World → Entity → Prop
 opaque Gijun : World → Entity → Prop
 opaque Gihan3 : World → Entity → Entity → Entity → Prop
-opaque Nameungigan2gaewoliha : World → Entity → Prop
 opaque Napbugigannaeminap3 : World → Entity → Entity → Entity → Prop
 opaque Noryeok : World → Entity → Prop
 opaque Nugudeunji : World → Entity → Prop
@@ -180,19 +174,10 @@ opaque Jeonbo1 : World → Entity → Prop
 opaque Jeonip : World → Entity → Entity → Prop
 opaque Jeonjik1 : World → Entity → Prop
 opaque Jeopsu1 : World → Entity → Prop
-opaque Jeopsuilbuteo5ilinae : World → Entity → Prop
 opaque Jeonggyuimyong1 : World → Entity → Prop
 opaque Jeongnyeontoejik1 : World → Entity → Prop
 opaque Je1insawiwonhoewiwon : World → Entity → Prop
-opaque Je1hangettareum : World → Entity → Entity → Prop
-opaque Je25joui2 : World → Entity → Prop
-opaque Je25joui3 : World → Entity → Prop
 opaque Je2insawiwonhoewiwon : World → Entity → Prop
-opaque Je2hangguseong : World → Entity → Prop
-opaque Je31jo : World → Entity → Prop
-opaque Je57jo : World → Entity → Prop
-opaque Je58jo : World → Entity → Prop
-opaque Je61jo : World → Entity → Prop
 opaque Jegi1 : World → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Josa : World → Entity → Prop
@@ -259,6 +244,13 @@ opaque Hwansu1 : World → Entity → Prop
 opaque Hwansugeum1 : World → Entity → Prop
 opaque Hoeuichamseok : World → Entity → Prop
 opaque Hyujikjongryo : World → Entity → Prop
+
+opaque QGuseong : Quantity.Value → World → Entity → Prop
+opaque QSayu : Quantity.Value → World → Entity → Prop
+opaque QEttareum : Quantity.Value → World → Entity → Entity → Prop
+opaque NameungiganQ : Quantity.Value → World → Entity → Prop
+opaque JeopsuilbuteoQ : Quantity.Value → World → Entity → Prop
+opaque JunyongQ : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
 
@@ -555,8 +547,6 @@ opaque Seolchi : World → Entity → Entity → Prop
 opaque Sido : World → Entity → Prop
 
 opaque Uihoeuijangsosok : World → Entity → Entity → Prop
-
-opaque Je1hanggwangye : World → Entity → Prop
 
 opaque Wiwonjangdugi : World → Entity → Prop
 
@@ -1394,8 +1384,6 @@ opaque Pagyeonbateungigwanbosujigeup : World → Entity → Entity → Prop
 
 opaque Silbibosangganeung : World → Entity → Entity → Prop
 
-opaque JunyongJe46jo : World → Entity → Prop
-
 opaque Seonseo : World → Entity → Prop
 
 opaque Chwiim : World → Entity → Entity → Prop
@@ -1898,8 +1886,6 @@ opaque Jaejinggyeuigyeolyogu : World → Entity → Entity → Entity → Prop
 
 opaque Gambonggyeonchaek : World → Entity → Prop
 
-opaque Je3hosayu : World → Entity → Prop
-
 opaque Jinggyeuigyeolyogumyeonje : World → Entity → Prop
 
 opaque Hwakjeongil : World → Entity → Entity → Prop
@@ -2016,15 +2002,11 @@ opaque Jongryotongbo : World → Entity → Entity → Prop
 
 opaque Janyeogiganmiman : World → Entity → Entity → Prop
 
-opaque T1gaewolgyeonggwa : World → Entity → Entity → Prop
-
 opaque Jinggyecheobunmuhyochwisogyeoljeong : World → Entity → Entity → Prop
 
 opaque Jeolchaheumyangjeonggwada : World → Entity → Prop
 
 opaque Hwakjeong : World → Entity → Entity → Prop
-
-opaque T3gaewolinae : World → Entity → Entity → Prop
 
 opaque Sayubalsaenggigangijun : World → Entity → Prop
 def Sayubalsaenggigangijun.delegated : Delegated Unit :=
@@ -2226,7 +2208,7 @@ def Josamitsusagigwandeung : World → Entity → Prop :=
   fun w x => ((Gamsawon w x) ∨ (Gongsocheong w x) ∨ (Susagigwan w x))
 
 def Sihyomanryoganju : World → Entity → Entity → Prop :=
-  fun w s a => (∃ e : Entity, ((Jongryotongbo1 w e) ∧ Sym.Object w e s ∧ (T1gaewolgyeonggwa w e a)))
+  fun w s a => (∃ e : Entity, ((Jongryotongbo1 w e) ∧ Sym.Object w e s ∧ (Quantity.span .ge ({ months := 1 }) w e a)))
 
 def A1.N1 : NormB (Entity × Entity) :=
   { src := "L001653.A1"
@@ -2254,21 +2236,21 @@ def A3.N2 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w x => (Jeongmujikgongmuwon w x)
     cond := fun w x => True
-    act := fun w x => (¬ (∃ auto2 : Entity, ((Je31jo w auto2) ∧ (Jeokyong w x auto2))) ∧ ¬ (∃ auto3 : Entity, ((Je61jo w auto3) ∧ (Jeokyong w x auto3)))) }
+    act := fun w x => (¬ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ref "L001653.A31")) ∧ (Jeokyong w x auto2))) ∧ ¬ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L001653.A61")) ∧ (Jeokyong w x auto3)))) }
 
 def A3.N3 : NormB (Entity) :=
   { src := "L001653.A3.P2"
     kind := .constitutive
     subject := fun w x => (Daetongryeongryeongteuksugyeongryeokjik w x)
     cond := fun w x => True
-    act := fun w x => (¬ (∃ auto4 : Entity, ((Je57jo w auto4) ∧ (Jeokyong w x auto4))) ∧ ¬ (∃ auto5 : Entity, ((Je58jo w auto5) ∧ (Jeokyong w x auto5)))) }
+    act := fun w x => (¬ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.ref "L001653.A57")) ∧ (Jeokyong w x auto4))) ∧ ¬ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L001653.A58")) ∧ (Jeokyong w x auto5)))) }
 
 def A3.N4 : NormB (Entity) :=
   { src := "L001653.A3.P3"
     kind := .declaration
     subject := fun w x => (Gongmuwon w x)
     cond := fun w x => True
-    act := fun w x => (((Je25joui2daesang w x) → (∃ auto6 : Entity, ((Je25joui2 w auto6) ∧ (Jeokyong w x auto6)))) ∧ ((Je25joui3daesang w x) → (∃ auto7 : Entity, ((Je25joui3 w auto7) ∧ (Jeokyong w x auto7))))) }
+    act := fun w x => (((Je25joui2daesang w x) → (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.ref "L001653.A25_2")) ∧ (Jeokyong w x auto6)))) ∧ ((Je25joui3daesang w x) → (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ref "L001653.A25_3")) ∧ (Jeokyong w x auto7))))) }
 
 def A3.N5 : NormB (Entity × Entity) :=
   { src := "L001653.A3.P4"
@@ -2332,7 +2314,7 @@ def A7.N3 : NormB (Entity) :=
   { src := "L001653.A7.P3"
     kind := .obligation
     subject := fun w y => (Insawiwonhoe w y)
-    cond := fun w y => (∃ z : Entity, ((Wiwonguseong w y z) ∧ (Je2hangguseong w y)))
+    cond := fun w y => (∃ z : Entity, ((Wiwonguseong w y z) ∧ (QGuseong (.ref "L001653.A7.P2") w y)))
     act := fun w y => (Wichokwiwonbiyulchungjok w y) }
 
 def A7.N4 : NormB (Entity × Entity) :=
@@ -3091,7 +3073,7 @@ def A37.N1 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y) => (Imyonggwonja w x)
     cond := fun w (x, y) => ((Singyuimyonghubojamyeongbudeungjae w y) ∧ (Myeongbujakseongja w x y))
-    act := fun w (x, y) => (∃ e : Entity, ((Immyeong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ (∃ auto20 : Entity, ((T3bae w auto20) ∧ (Suryang w e auto20))))) }
+    act := fun w (x, y) => (∃ e : Entity, ((Immyeong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.times (mkRat 3 1))) ∧ (Suryang w e auto20))))) }
 
 def A37.N2 : NormB (Entity × Entity) :=
   { src := "L001653.A37.P2"
@@ -3112,7 +3094,7 @@ def A37.N4 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e) => (Chucheonyocheongsuryeongja w x)
     cond := fun w (x, e) => (Chucheonyocheongbateum w x)
-    act := fun w (x, e) => (∃ a : Entity, (∃ e : Entity, ((Imyonghubojachucheon1 w e) ∧ Sym.Actor w e x ∧ (∃ auto23 : Entity, ((T3bae w auto23) ∧ (Suryang w e auto23))) ∧ (Sym.evaluative2 "지체 없이" "L001653.A65_3.P2" w a e)))) }
+    act := fun w (x, e) => (∃ a : Entity, (∃ e : Entity, ((Imyonghubojachucheon1 w e) ∧ Sym.Actor w e x ∧ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.times (mkRat 3 1))) ∧ (Suryang w e auto23))) ∧ (Sym.evaluative2 "지체 없이" "L001653.A65_3.P2" w a e)))) }
 
 def A37.N5 : NormB (Entity × Entity) :=
   { src := "L001653.A37.P5"
@@ -3126,7 +3108,7 @@ def A37.N6 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e) => (Imyonggwonja w x)
     cond := fun w (x, e) => (∃ y : Entity, (Imyonghubojachucheonbateum w x y))
-    act := fun w (x, e) => (∃ y : Entity, (∃ e : Entity, ((Chucheongyeolgwatongji1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ (∃ auto24 : Entity, ((T7il w auto24) ∧ (Gihan w e auto24)))))) }
+    act := fun w (x, e) => (∃ y : Entity, (∃ e : Entity, ((Chucheongyeolgwatongji1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.period { days := 7 })) ∧ (Gihan w e auto24)))))) }
 
 def A37.N7 : NormB (Entity) :=
   { src := "L001653.A37.P6"
@@ -3213,9 +3195,9 @@ def A41.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L001653.A41.P2"
     kind := .permission
     subject := fun w (x, y, p) => (Imyonggwonja w x)
-    cond := fun w (x, y, p) => ((Pagyeon w p x) ∧ (Pagyeongigan w p) ∧ ¬ (Nameungigan2gaewoliha w p))
+    cond := fun w (x, y, p) => ((Pagyeon w p x) ∧ (Pagyeongigan w p) ∧ ¬ (NameungiganQ (.bound .le (.period { months := 2 })) w p))
     act := fun w (x, y, p) => (∃ e : Entity, (((Gyeolwonbochung1 w e) ∨ (Seungjinimyong1 w e)) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ (Jeongwonttaro w y x) ∧ (Daetongryeongryeongwiim w e)))
-    exempt := fun w (x, y, p) => (Nameungigan2gaewoliha w p) }
+    exempt := fun w (x, y, p) => (NameungiganQ (.bound .le (.period { months := 2 })) w p) }
 
 def A41.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L001653.A41.P4"
@@ -3376,7 +3358,7 @@ def A46_3.N1 : NormB (Entity × Entity) :=
     kind := .permission
     subject := fun w (x, y) => (Gigwan w x)
     cond := fun w (x, y) => (Jibangjachidancheoepagyeon w y)
-    act := fun w (x, y) => (∃ e : Entity, ((Silbibosangganeung w x y) ∧ (JunyongJe46jo w e))) }
+    act := fun w (x, y) => (∃ e : Entity, ((Silbibosangganeung w x y) ∧ (JunyongQ (.ref "L001653.A46") w e))) }
 
 def A47.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001653.A47"
@@ -3551,7 +3533,7 @@ def A65.N2 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, s, a) => ((Gongmuwon w x) ∧ (Hyujikjung w x))
     cond := fun w (x, s, a) => (Hyujiksayusomyeol w s x)
-    act := fun w (x, s, a) => (∃ e : Entity, ((Singo w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e a ∧ (Sym.evaluative2 "30일 이내" "L001653.A65.P2" w s e) ∧ (Imyonggwonja w a))) }
+    act := fun w (x, s, a) => (∃ e : Entity, ((Singo w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e a ∧ (Quantity.span .le ({ days := 30 }) w s e) ∧ (Imyonggwonja w a))) }
 
 def A65.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L001653.A65.P2"
@@ -3564,7 +3546,7 @@ def A65.N4 : NormB (Entity × Entity) :=
   { src := "L001653.A65.P3"
     kind := .constitutive
     subject := fun w (x, e) => (Gongmuwon w x)
-    cond := fun w (x, e) => ((Hyujikjongryo w x) ∧ (Bokgwisingo w e x) ∧ Sym.Actor w e x ∧ (OT.evaluative "30일 이내" "L001653.A65.P2" w e))
+    cond := fun w (x, e) => ((Hyujikjongryo w x) ∧ (Bokgwisingo w e x) ∧ Sym.Actor w e x ∧ (Quantity.denotes w e (.bound .le (.period { days := 30 }))))
     act := fun w (x, e) => (Bokjik2 w x e) }
 
 def A65_2.N3 : NormB (Entity) :=
@@ -3717,7 +3699,7 @@ def A67.N6 : NormB (Entity × Entity × Entity) :=
   { src := "L001653.A67.P5"
     kind := .permission
     subject := fun w (x, c, d) => (Simsawiwonhoe w x)
-    cond := fun w (x, c, d) => ((Simsacheonggu1 w c) ∧ (Jeopsu w x c) ∧ (Pamyeonhaeimmyeonjik w d) ∧ (Jeopsuilbuteo5ilinae w c))
+    cond := fun w (x, c, d) => ((Simsacheonggu1 w c) ∧ (Jeopsu w x c) ∧ (Pamyeonhaeimmyeonjik w d) ∧ (JeopsuilbuteoQ (.bound .le (.period { days := 5 })) w c))
     act := fun w (x, c, d) => (∃ e : Entity, ((Imsigyeoljeong w e d) ∧ Sym.Actor w e x ∧ Sym.Content w e d)) }
 
 def A67.N7 : NormB (Entity × Entity × Entity) :=
@@ -3725,7 +3707,7 @@ def A67.N7 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, d, r) => (Simsawiwonhoe w x)
     cond := fun w (x, d, r) => (∃ a : Entity, ((Imsigyeoljeong1 w d) ∧ (Imsigyeoljeongsijeom w d a)))
-    act := fun w (x, d, r) => (∃ a : Entity, (∃ e : Entity, ((Choejonggyeoljeong w e d) ∧ Sym.Actor w e x ∧ (Sym.evaluative2 "지체 없이" "L001653.A65_3.P2" w a e) ∧ (∃ auto32 : Entity, ((T20il w auto32) ∧ (Gihan3 w a e auto32)))))) }
+    act := fun w (x, d, r) => (∃ a : Entity, (∃ e : Entity, ((Choejonggyeoljeong w e d) ∧ Sym.Actor w e x ∧ (Sym.evaluative2 "지체 없이" "L001653.A65_3.P2" w a e) ∧ (∃ auto32 : Entity, ((Quantity.denotes w auto32 (.period { days := 20 })) ∧ (Gihan3 w a e auto32)))))) }
 
 def A67.N8 : NormB (Entity × Entity) :=
   { src := "L001653.A67.P6"
@@ -3739,8 +3721,8 @@ def A67.N9 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, c) => (Simsawiwonhoe w x)
     cond := fun w (x, c) => ((Simsacheonggu1 w c) ∧ (Jeopsu w x c) ∧ ¬ (Imsigyeoljeong1 w c))
-    act := fun w (x, c) => (∃ e d : Entity, ((Gyeoljeong3 w e c d) ∧ Sym.Actor w e x ∧ (∃ auto33 : Entity, ((Jeopsu1 w auto33) ∧ (∃ auto34 : Entity, ((T60il w auto34) ∧ (Gihan3 w auto33 e auto34)))))))
-    exempt := fun w (x, c) => (∃ e : Entity, (∃ auto35 : Entity, ((T30il w auto35) ∧ (Yeonjang3 w e x auto35)))) }
+    act := fun w (x, c) => (∃ e d : Entity, ((Gyeoljeong3 w e c d) ∧ Sym.Actor w e x ∧ (∃ auto33 : Entity, ((Jeopsu1 w auto33) ∧ (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.period { days := 60 })) ∧ (Gihan3 w auto33 e auto34)))))))
+    exempt := fun w (x, c) => (∃ e : Entity, (∃ auto35 : Entity, ((Quantity.denotes w auto35 (.period { days := 30 })) ∧ (Yeonjang3 w e x auto35)))) }
 
 def A67.N10 : NormB (Entity × Entity) :=
   { src := "L001653.A67.P8"
@@ -3920,7 +3902,7 @@ def A69_3.N1 : NormB (Entity × Entity × Entity × Entity) :=
     subject := fun w (x, i, k, c) => (Cheobungwonja w x)
     cond := fun w (x, i, k, c) => ((Jinggyecheobundeungmuhyochwiso w k i c) ∧ ((Simsawiwonhoegyeoljeong w c) ∨ (Beopwonpangyeol1 w c)) ∧ (∃ n : Entity, ((Sayuhaedang w k n n) ∧ (Sayu w n))))
     act := fun w (x, i, k, c) => (∃ e : Entity, (Jaejinggyeuigyeolyogu w e x i))
-    exempt := fun w (x, i, k, c) => ((Je3hosayu w k) ∧ (Gambonggyeonchaek w i) ∧ (Jinggyeuigyeolyogumyeonje w k)) }
+    exempt := fun w (x, i, k, c) => ((QSayu (.ref "L001653.A69_3.P1.I3") w k) ∧ (Gambonggyeonchaek w i) ∧ (Jinggyeuigyeolyogumyeonje w k)) }
 
 def A69_3.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
   { src := "L001653.A69_3.P2"
@@ -4039,7 +4021,7 @@ def A73_2.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L001653.A73_2.P3"
     kind := .permission
     subject := fun w (x, s, e) => (Jinggyegwonja w x)
-    cond := fun w (x, s, e) => (∃ a c : Entity, ((Jinggyecheobunmuhyochwisogyeoljeong w e s) ∧ (Hwakjeong w c a) ∧ (Jeolchaheumyangjeonggwada w s) ∧ (T3gaewolinae w a e)))
+    cond := fun w (x, s, e) => (∃ a c : Entity, ((Jinggyecheobunmuhyochwisogyeoljeong w e s) ∧ (Hwakjeong w c a) ∧ (Jeolchaheumyangjeonggwada w s) ∧ (Quantity.span .le ({ months := 3 }) w a e)))
     act := fun w (x, s, e) => (Jinggyeuigyeoldeungyogu w e x) }
 
 def A73_3.N1 : NormB (Entity × Entity) :=
@@ -4235,7 +4217,7 @@ def A80.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L001653.A80.P2"
     kind := .obligation
     subject := fun w (x, y, e) => (Gukgagongmuwonimyong w x y)
-    cond := fun w (x, y, e) => ((Imyongdoem w y) ∧ (Je1hangettareum w x y))
+    cond := fun w (x, y, e) => ((Imyongdoem w y) ∧ (QEttareum (.ref "L001653.A80.P1") w x y))
     act := fun w (x, y, e) => (∃ e : Entity, ((Gyeongryeokgyeongjaengchaeyongsiheom w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y))
     exempt := fun w (x, y, e) => ((Singyuimyongseungjinsiheomhapgyeok w y) ∧ (T5geupisanggongmuwon w y)) }
 
@@ -4286,7 +4268,8 @@ def A83 : SanctionB :=
     subject := fun w x => (∀ x : Entity, ((Wibandaesanggeumji w x) → True))
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A42.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 1000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 def A7.P10 : Deeming :=
   { src := "L001653.A7"

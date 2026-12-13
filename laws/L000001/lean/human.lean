@@ -7,13 +7,14 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000001
 open Lawlean Lawlean.Sym
 
-opaque «90일이내/2» : World → Entity → Entity → Prop
 opaque «등록공관갖춤/1» : World → Entity → Prop
 opaque «등록대상자» : World → Entity → Prop
 opaque «신고» : World → Entity → Prop
 opaque «요청» : World → Entity → Prop
 opaque «이법» : World → Entity → Prop
 opaque «지체없이» : World → Entity → Entity → Prop
+
+opaque «□체류» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «외국에거주또는체류» : World → Entity → Entity → Prop
 
@@ -93,8 +94,6 @@ opaque «기간» : World → Entity → Prop
 
 opaque «등록자» : World → Entity → Prop
 
-opaque «90일초과체류» : World → Entity → Entity → Prop
-
 opaque «귀국» : World → Entity → Entity → Prop
 
 opaque «국내거주의사» : World → Entity → Prop
@@ -104,8 +103,6 @@ opaque «귀국일» : World → Entity → Entity → Prop
 opaque «재외동포청장» : World → Entity → Prop
 
 opaque «신고사실» : World → Entity → Entity → Prop
-
-opaque «90일이내» : World → Entity → Entity → Entity → Prop
 
 opaque «재외국민등록부파일» : World → Entity → Prop
 
@@ -173,7 +170,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 외국일정지역거주 (x 가 외국의 일정한 지역에 주소나 거소를 정하였다(d 는 그 정한 날)), 주소정한날 (사건 d 는 x 가 외국 일정 지역에 주소나 거소를 정한 날이다)
     cond := fun w (x, d, e) => ((«외국일정지역거주» w x d) ∧ («주소정한날» w x d))
     --| 행위: 등록공관 (x 는 재외공관으로서 등록 사무를 담당하는 공관), 등록 (e 는 재외국민 등록 행위), 90일이내 (사건 a 가 시점 t 로부터 90일 이내에 일어남)
-    act := fun w (x, d, e) => (∃ b : Entity, ((«등록공관» w b) ∧ (∃ e : Entity, ((«등록» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («90일이내/2» w e d))))) }
+    act := fun w (x, d, e) => (∃ b : Entity, ((«등록공관» w b) ∧ (∃ e : Entity, ((«등록» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ (Quantity.span .le ({ days := 90 }) w e d))))) }
 
 --| 재외국민등록법 · L000001.A5 · 규범 N1 (prohibition)
 def A5.N1 : NormB (Entity × Entity) :=
@@ -242,9 +239,9 @@ def A9_2.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 등록자 (x 는 재외국민등록을 한 사람)
     subject := fun w (x, i, e, c, t) => («등록자» w x)
     --| 조건: 90일초과체류 (x 가 기간 e 동안 90일을 초과하여 계속하여 국내에 거주 또는 체류함), 국내거주의사 (x 가 국내에 거주 또는 체류할 의사를 가짐), 귀국 (x 가 의사를 가지고 국내로 귀국함), 귀국일 (c 는 개체 x 의 귀국일 시점)
-    cond := fun w (x, i, e, c, t) => ((«90일초과체류» w x i) ∧ («국내거주의사» w x) ∧ («귀국» w i x) ∧ («귀국일» w t x))
+    cond := fun w (x, i, e, c, t) => ((«□체류» (.bound .gt (.period { days := 90 })) w x i) ∧ («국내거주의사» w x) ∧ («귀국» w i x) ∧ («귀국일» w t x))
     --| 행위: 신고사실 (c 는 귀국 신고의 대상 사실 내용), 90일이내 (사건 a 가 시점 t 로부터 90일 이내에 일어남)
-    act := fun w (x, i, e, c, t) => (∃ y : Entity, (∃ e c : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («신고사실» w c x) ∧ («90일이내/2» w e t)))) }
+    act := fun w (x, i, e, c, t) => (∃ y : Entity, (∃ e c : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («신고사실» w c x) ∧ (Quantity.span .le ({ days := 90 }) w e t)))) }
 
 --| 재외국민등록법 · L000001.A12.P1 · 규범 N1 (permission)
 --| 관계 기관의 장 상대방은 관계기관장(상대방) 으로 해석 가능

@@ -27,8 +27,6 @@ opaque Ibeop : World → Entity → Prop
 opaque Ihaengmyeongryeong1 : World → Entity → Prop
 opaque Ja : World → Entity → Prop
 opaque Janjaemul1 : World → Entity → Prop
-opaque Je1hangettareum : World → Entity → Prop
-opaque Je2hangttarajechulbateum : World → Entity → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Jechulbateum : World → Entity → Entity → Prop
 opaque Josa1 : World → Entity → Prop
@@ -46,6 +44,9 @@ opaque Heogachwisosayu : World → Entity → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Honhap1 : World → Entity → Prop
 opaque Hyoyuliyong1 : World → Entity → Prop
+
+opaque QTtarajechulbateum : Quantity.Value → World → Entity → Entity → Prop
+opaque QEttareum : Quantity.Value → World → Entity → Prop
 
 opaque Chokjin : World → Entity → Entity → Prop
 
@@ -307,8 +308,6 @@ opaque Cheorieopjaheogachwisosayu : World → Entity → Entity → Prop
 
 opaque Jungdaechwisosayu : World → Entity → Entity → Prop
 
-opaque Je1hobuteoje3ho : World → Entity → Prop
-
 opaque Heogachwisocheobun : World → Entity → Prop
 
 opaque Sebucheobungijun : World → Entity → Prop
@@ -557,21 +556,21 @@ def A6.N3 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L014121.A6.P1.I3"
     kind := .obligation
     subject := fun w (x, e, c, y) => ((Teukbyeoljachisijangdojisa w x) ∨ (Sidojisa w x))
-    cond := fun w (x, e, c, y) => ((Josagyeolgwa w c) ∧ (Je1hangettareum w c))
+    cond := fun w (x, e, c, y) => ((Josagyeolgwa w c) ∧ (QEttareum (.ref "L014121.A6.P1") w c))
     act := fun w (x, e, c, y) => (∃ e : Entity, ((Jonghap1 w e) ∧ Sym.Actor w e x ∧ Sym.Content w e c ∧ (∃ z : Entity, ((Haeyangsusanbujanggwan w z) ∧ Sym.Recipient w e z)))) }
 
 def A6.N4 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L014121.A6.P2"
     kind := .obligation
     subject := fun w (x, e, c, z) => ((Teukbyeoljachisijangdojisa w x) ∨ (Sidojisa w x))
-    cond := fun w (x, e, c, z) => ((Josagyeolgwa w c) ∧ (Je1hangettareum w c) ∧ (Jechulbateum w x c))
+    cond := fun w (x, e, c, z) => ((Josagyeolgwa w c) ∧ (QEttareum (.ref "L014121.A6.P1") w c) ∧ (Jechulbateum w x c))
     act := fun w (x, e, c, z) => (∃ e : Entity, ((Jechul1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e z ∧ (Haeyangsusanbujanggwan w z) ∧ Sym.Content w e c)) }
 
 def A6.N5 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L014121.A6.P3"
     kind := .obligation
     subject := fun w (z, e, c, w') => (Haeyangsusanbujanggwan w z)
-    cond := fun w (z, e, c, w') => ((Tonggyejosagyeolgwa w c) ∧ (Je2hangttarajechulbateum w z c))
+    cond := fun w (z, e, c, w') => ((Tonggyejosagyeolgwa w c) ∧ (QTtarajechulbateum (.ref "L014121.A6.P2") w z c))
     act := fun w (z, e, c, w') => (∃ e : Entity, ((Tongbo1 w e) ∧ Sym.Actor w e z ∧ Sym.Content w e c ∧ Sym.Recipient w e w' ∧ (Gihueneojihwangyeongbujanggwan w w'))) }
 
 def A7.N1 : NormB (Entity × Entity) :=

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011558
 open Lawlean Lawlean.Sym
 
-opaque T5nyeon : World → Entity → Prop
 opaque Ttareum : World → Entity → Prop
 opaque Byeongyeonghagojahalttae : World → Entity → Prop
 opaque Bungwawiwonhoe1 : World → Entity → Prop
@@ -21,6 +20,8 @@ opaque Jeongchaeksimuiwiwonhoe : World → Entity → Prop
 opaque Josagyeolgwa1 : World → Entity → Prop
 opaque Poham1 : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
+
+opaque QGyoyuk : Quantity.Value → World → Entity → Prop
 
 opaque Sagi : World → Entity → Entity → Prop
 
@@ -268,8 +269,6 @@ opaque Haeyanggyeongchalcheongjang : World → Entity → Prop
 
 opaque Yesanbeomwi : World → Entity → Prop
 
-opaque Je2hanggyoyuk : World → Entity → Prop
-
 opaque Chwieopjiwonbangsik : World → Entity → Prop
 def Chwieopjiwonbangsik.delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "퇴직경찰공무원 취업지원의 방식과 절차" }
@@ -437,7 +436,7 @@ def A6.N1 : NormB (Entity) :=
     kind := .declaration
     subject := fun w x => (Gyeongchalcheongjang w x)
     cond := fun w x => True
-    act := fun w x => (∃ e : Entity, ((∃ auto1 : Entity, ((T5nyeon w auto1) ∧ (Hyeonhwangjosasilsi w e x auto1))) ∧ Sym.Actor w e x ∧ Sym.Object w e x)) }
+    act := fun w x => (∃ e : Entity, ((∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 5 })) ∧ (Hyeonhwangjosasilsi w e x auto1))) ∧ Sym.Actor w e x ∧ Sym.Object w e x)) }
 
 def A6.N2 : NormB (Entity × Entity) :=
   { src := "L011558.A6.P1"
@@ -627,7 +626,7 @@ def A11.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L011558.A11.P4"
     kind := .permission
     subject := fun w (x, e, c) => (Gukga w x)
-    cond := fun w (x, e, c) => (Je2hanggyoyuk w c)
+    cond := fun w (x, e, c) => (QGyoyuk (.ref "L011558.A11.P2") w c)
     act := fun w (x, e, c) => ((Gyoyukbijiwon w e c) ∧ Sym.Actor w e x ∧ Sym.Content w e c ∧ (Yesanbeomwi w e)) }
 
 def A12.N1 : NormB (Entity × Entity × Entity) :=

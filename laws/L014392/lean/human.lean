@@ -942,7 +942,8 @@ def A16.P1 : SanctionB :=
     --| 부과 요건: 위반 (x 가 규범 조문 y 를 위반한다), 불이익조치 (x 가 y 에게 해고나 그 밖의 불이익조치를 한다)
     trigger := fun w x => (∃ y : Entity, ((«위반» w x y) ∧ («불이익조치» w x y)))
     capOk := fun w x m => (True → m ≤ 3000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 스토킹방지 및 피해자보호 등에 관한 법률 · L014392.A16.P2.I1 · 형벌 (필수, 법원)
 def A16.P2.I1 : SanctionB :=
@@ -952,7 +953,8 @@ def A16.P2.I1 : SanctionB :=
     --| 부과 요건: 현장조사거부 (x 가 사법경찰관리 y 의 현장조사를 거부하는 등 업무 수행을 방해한다), 정당한사유 (정당한 사유)
     trigger := fun w x => (∃ y : Entity, ((«현장조사거부» w x y) ∧ ¬ (OT.evaluative "정당한 사유" "L014392.A16.P2.I1" w x)))
     capOk := fun w x m => (True → m ≤ 1000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 스토킹방지 및 피해자보호 등에 관한 법률 · L014392.A16.P2.I2 · 형벌 (필수, 법원)
 def A16.P2.I2 : SanctionB :=
@@ -962,6 +964,7 @@ def A16.P2.I2 : SanctionB :=
     --| 부과 요건: 비밀누설 (x 가 직무상 알게 된 비밀을 누설한다 (y 는 비밀))
     trigger := fun w x => (∃ y : Entity, («비밀누설» w x y))
     capOk := fun w x m => (True → m ≤ 1000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L014392

@@ -1,14 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T30ilinaeseonim",
-   "term": "<<30일이내선임>>"
-  },
-  {
-   "ident": "T3nyeoninae",
-   "term": "<<3년이내>>"
-  },
-  {
    "ident": "DelegatedGeomsagigwan",
    "term": "<<delegated_검사기관>>"
   },
@@ -19,6 +11,18 @@
   {
    "ident": "DelegatedHyeonjangcheukjeong",
    "term": "<<delegated_현장측정>>"
+  },
+  {
+   "ident": "QBogosiljeok",
+   "term": "<<□보고실적>>"
+  },
+  {
+   "ident": "QSeonim",
+   "term": "<<□선임>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
   },
   {
    "ident": "Gadong",
@@ -297,8 +301,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan2nyeoniha",
-   "term": "<<기간2년이하>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigannae",
@@ -595,10 +599,6 @@
   {
    "ident": "Maryeon1",
    "term": "<<마련/1>>"
-  },
-  {
-   "ident": "Maenyeon1hoeisang",
-   "term": "<<매년1회이상>>"
   },
   {
    "ident": "Myeongryeong",
@@ -1549,26 +1549,6 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je14jojeokyong",
-   "term": "<<제14조적용>>"
-  },
-  {
-   "ident": "Je15jojeokyong",
-   "term": "<<제15조적용>>"
-  },
-  {
-   "ident": "Je1hangbogosiljeok",
-   "term": "<<제1항보고실적>>"
-  },
-  {
-   "ident": "Je41joje1hojeokyong",
-   "term": "<<제41조제1호적용>>"
-  },
-  {
-   "ident": "Je47joje6hangje1hojeokyong",
-   "term": "<<제47조제6항제1호적용>>"
-  },
-  {
    "ident": "Jeoe",
    "term": "<<제외>>"
   },
@@ -2177,8 +2157,8 @@
    "term": "<<허가조건이행사항>>"
   },
   {
-   "ident": "Heogahu5nyeongyeonggwa",
-   "term": "<<허가후5년경과>>"
+   "ident": "HeogahuQGyeonggwa",
+   "term": "<<허가후□경과>>"
   },
   {
    "ident": "Heowibujeongisuhwakinjeungbalgeup",

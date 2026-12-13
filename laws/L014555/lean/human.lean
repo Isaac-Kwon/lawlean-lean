@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014555
 open Lawlean Lawlean.Sym
 
-opaque «1개월» : World → Entity → Prop
-opaque «3분의2이상» : World → Entity → Prop
 opaque «개시» : World → Entity → Prop
 opaque «관리삭제» : World → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Entity → Prop
@@ -34,7 +32,6 @@ opaque «심의의결사항» : World → Entity → Prop
 opaque «약정불이행/1» : World → Entity → Prop
 opaque «약정상중단사유/1» : World → Entity → Prop
 opaque «약정이행곤란/1» : World → Entity → Prop
-opaque «연1회이상/1» : World → Entity → Prop
 opaque «외부전문기관실사결과» : World → Entity → Prop
 opaque «외부전문기관실사협조거부/1» : World → Entity → Prop
 opaque «요청/1» : World → Entity → Prop
@@ -69,6 +66,9 @@ opaque «해당기업» : World → Entity → Prop
 opaque «협의회의결평가시기변경» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□기한» : Quantity.Value → World → Entity → Entity → Prop
+opaque «약정체결경과□» : Quantity.Value → World → Entity → Prop
 
 opaque «신속추진» : World → Entity → Prop
 
@@ -365,8 +365,6 @@ opaque «설명요청» : World → Entity → Entity → Entity → Prop
 opaque «평가위원회구성» : World → Entity → Entity → Prop
 
 opaque «공동관리절차종료» : World → Entity → Prop
-
-opaque «약정체결경과3년» : World → Entity → Prop
 
 opaque «평가실시» : World → Entity → Entity → Prop
 
@@ -1107,7 +1105,7 @@ def A14.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 기업개선계획 (x 는 기업개선계획), 기업개선계획의결 (a 는 협의회가 기업개선계획을 의결한 사건), 공동관리기업 (공동관리절차가 개시된 기업)
     cond := fun w (x, y, k, a) => ((«기업개선계획» w k) ∧ («기업개선계획의결» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k ∧ («공동관리기업» w y))
     --| 행위: 약정체결 (e 는 약정을 체결하는 사건), 제1항기한 (의결한 날부터 1개월 이내)
-    act := fun w (x, y, k, a) => (∃ e : Entity, ((«약정체결» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ (Sym.timely "의결한 날부터 1개월 이내" "L014555.A14.P1" w a e))) }
+    act := fun w (x, y, k, a) => (∃ e : Entity, ((«약정체결» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ («□기한» (.ref "L014555.A14.P1") w a e))) }
 
 --| 기업구조조정 촉진법 · L014555.A14.P2.I1 · 규범 N2 (permission)
 def A14.N2 : NormB (Entity × Entity × Entity) :=
@@ -1275,7 +1273,7 @@ def A15.N3 : NormB (Entity × Entity) :=
     --| 조건: 공동관리기업 (공동관리절차가 개시된 기업), 진행상황 (x 는 기업개선계획의 진행상황)
     cond := fun w (x, k) => ((«공동관리기업» w k) ∧ («진행상황» w k))
     --| 행위: 공개 (사건 e 에서 x 가 y 를 공개한다), 연1회이상 (연 1회 이상), 대통령령위임
-    act := fun w (x, k) => (∃ e : Entity, ((«공개» w e k) ∧ Sym.«행위자» w e x ∧ («연1회이상/1» w e) ∧ («대통령령위임» w e)))
+    act := fun w (x, k) => (∃ e : Entity, ((«공개» w e k) ∧ Sym.«행위자» w e x ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))) ∧ («대통령령위임» w e)))
     --| 면제: 공개제외정보 (영업비밀 등 원활한 기업개선의 추진에 어려움이 발생할 가능성이 있는 것으로 판단되는 정보)
     exempt := fun w (x, k) => (∃ e : Entity, (∃ c : Entity, ((OT.evaluative "영업비밀 등 원활한 기업개선의 추진에 어려움이 발생할 가능성이 있는 것으로 판단되는 정보" "L014555.A15.P2.I1" w c) ∧ Sym.«내용» w e c))) }
 
@@ -1334,7 +1332,7 @@ def A16.N1 : NormB (Entity × Entity) :=
     --| 주체: 주채권은행 (x 는 기업 y 의 주된 채권은행(없으면 신용공여액이 가장 많은 은행))
     subject := fun w (x, i) => («주채권은행/1» w x)
     --| 조건: 공동관리기업 (공동관리절차가 개시된 기업), 약정체결경과3년 (x 기업과 약정 체결한 날부터 3년이 경과함), 공동관리절차종료 (x 공동관리절차가 종료됨)
-    cond := fun w (x, i) => ((«공동관리기업» w i) ∧ («약정체결경과3년» w i) ∧ ¬ («공동관리절차종료» w i))
+    cond := fun w (x, i) => ((«공동관리기업» w i) ∧ («약정체결경과□» (.period { years := 3 }) w i) ∧ ¬ («공동관리절차종료» w i))
     --| 행위: 평가위원회구성 (x 가 경영평가위원회 y 를 구성함), 대통령령방법
     act := fun w (x, i) => (∃ e : Entity, ((«평가위원회구성» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («대통령령방법» w e))) }
 
@@ -1346,7 +1344,7 @@ def A16.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 주채권은행 (x 는 기업 y 의 주된 채권은행(없으면 신용공여액이 가장 많은 은행))
     subject := fun w (x, i, e) => («주채권은행/1» w x)
     --| 조건: 공동관리기업 (공동관리절차가 개시된 기업), 약정체결경과3년 (x 기업과 약정 체결한 날부터 3년이 경과함), 공동관리절차종료 (x 공동관리절차가 종료됨)
-    cond := fun w (x, i, e) => ((«공동관리기업» w i) ∧ («약정체결경과3년» w i) ∧ ¬ («공동관리절차종료» w i))
+    cond := fun w (x, i, e) => ((«공동관리기업» w i) ∧ («약정체결경과□» (.period { years := 3 }) w i) ∧ ¬ («공동관리절차종료» w i))
     --| 행위: 평가실시 (e 는 x 가 공동관리절차 효율성·기업개선 가능성·지속 필요성을 평가하는 사건), 효율성 (공동관리절차의 효율성), 기업개선가능성 (기업개선의 가능성이 있다고 판단하는 경우), 지속필요성 (공동관리절차의 지속 필요성)
     act := fun w (x, i, e) => (∃ e : Entity, ((«평가실시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "공동관리절차의 효율성" "" w i) ∧ (Sym.evaluative2 "기업개선의 가능성이 있다고 판단하는 경우" "L014555.A8.P1" w i x) ∧ (OT.evaluative "공동관리절차의 지속 필요성" "" w i)))
     --| 면제: 중소기업 (x 는 중소기업)
@@ -1910,7 +1908,7 @@ def A30.N14 : NormB (Entity × Entity) :=
     --| 주체: 고충처리위원회 (x 는 부실징후기업의 고충을 처리하기 위하여 둔 부실징후기업고충처리위원회)
     subject := fun w (c, d) => («고충처리위원회» w c)
     --| 조건: 재적위원 (x 는 고충처리위원회 y 의 재적위원), 찬성 (금융채권자 y 가 의결 e 에 찬성)
-    cond := fun w (c, d) => (∃ n : Entity, ((«재적위원» w n c) ∧ («찬성» w n d) ∧ (∃ auto10 : Entity, ((«3분의2이상» w auto10) ∧ («찬성수» w n auto10)))))
+    cond := fun w (c, d) => (∃ n : Entity, ((«재적위원» w n c) ∧ («찬성» w n d) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.bound .ge (.ratio (mkRat 2 3)))) ∧ («찬성수» w n auto10)))))
     --| 행위: 의결 (e 는 협의회 y 의 의결 사건)
     act := fun w (c, d) => («의결» w c d) }
 
@@ -1981,7 +1979,7 @@ def A32.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 조정결정 (x 는 조정위원회의 조정결정), 불복자 (x 는 조정결정에 불복하는 자)
     cond := fun w (x, k, e) => ((«조정결정» w k) ∧ («불복자» w x) ∧ Sym.«대상» w x k)
     --| 행위: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부)), 변경결정청구 (사건 e 로 x 가 법원에 변경결정을 청구함)
-    act := fun w (x, k, e) => (∃ b : Entity, ((«법원» w b) ∧ («변경결정청구» w e x) ∧ Sym.«상대방» w e b ∧ (∃ auto11 : Entity, ((«1개월» w auto11) ∧ («기한내» w e k auto11))))) }
+    act := fun w (x, k, e) => (∃ b : Entity, ((«법원» w b) ∧ («변경결정청구» w e x) ∧ Sym.«상대방» w e b ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { months := 1 })) ∧ («기한내» w e k auto11))))) }
 
 --| 기업구조조정 촉진법 · L014555.A33.P1 · 규범 N1 (constitutive)
 --| r 은 항목 I1~I7 에 열거된 규정 전체

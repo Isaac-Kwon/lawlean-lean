@@ -1,0 +1,239 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ordinal": 1,
+  "typed": 10,
+  "typed_denotes": 1,
+  "typed_generic": 9,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 100000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A32",
+   "model_won": [
+    100000000
+   ],
+   "rule_won": [
+    100000000
+   ],
+   "src": "L000667.A32",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호내용",
+   "owner": "A12.N1",
+   "src": "L000667.A12",
+   "status": "typed",
+   "stem": "□내용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000667.A12.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2호내용",
+   "owner": "A12.N1",
+   "src": "L000667.A12",
+   "status": "typed",
+   "stem": "□내용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000667.A12.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3호내용",
+   "owner": "A12.N1",
+   "src": "L000667.A12",
+   "status": "typed",
+   "stem": "□내용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000667.A12.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제4호내용",
+   "owner": "A12.N1",
+   "src": "L000667.A12",
+   "status": "typed",
+   "stem": "□내용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000667.A12.I4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호내용",
+   "owner": "A12.N1",
+   "src": "L000667.A12",
+   "status": "typed",
+   "stem": "□내용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000667.A12.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제7조_14조규정",
+   "owner": "A15.N1",
+   "reason": "digits not understood: '14'",
+   "src": "L000667.A15",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조_제14조위반",
+   "owner": "A18.N1",
+   "src": "L000667.A18.P1",
+   "status": "typed",
+   "stem": "□_□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000667.A6"
+    },
+    {
+     "t": "ref",
+     "uid": "L000667.A14"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조_제14조위반",
+   "owner": "A18.N2",
+   "src": "L000667.A18.P2",
+   "status": "typed",
+   "stem": "□_□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000667.A6"
+    },
+    {
+     "t": "ref",
+     "uid": "L000667.A14"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제8항위반",
+   "owner": "A19_3.N10",
+   "src": "L000667.A19_3.P9",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000667.A19_3.P8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A24.N7",
+   "src": "L000667.A24.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "상법제3편분야계약",
+   "owner": "A30.N1",
+   "src": "L000667.A30.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조부터제14조",
+   "owner": "A31.N1",
+   "src": "L000667.A31",
+   "status": "typed",
+   "stem": "□부터□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000667.A6"
+    },
+    {
+     "t": "ref",
+     "uid": "L000667.A14"
+    }
+   ]
+  }
+ ]
+}

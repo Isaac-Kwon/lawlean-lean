@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001465
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «감사자» : World → Entity → Prop
 opaque «결산» : World → Entity → Prop
@@ -68,6 +66,10 @@ opaque «협조요청/1» : World → Entity → Prop
 opaque «회계처리자본금/2» : World → Entity → Entity → Prop
 opaque «회수/1» : World → Entity → Prop
 opaque «회수금» : World → Entity → Prop
+
+opaque «원금소멸시효□» : Quantity.Value → World → Entity → Prop
+opaque «이자소멸시효□» : Quantity.Value → World → Entity → Prop
+opaque «해임후□미경과» : Quantity.Value → World → Entity → Prop
 
 opaque «무역보험제도» : World → Entity → Prop
 
@@ -313,10 +315,6 @@ opaque «원리금상환» : World → Entity → Prop
 
 opaque «소멸시효기산» : World → Entity → Entity → Prop
 
-opaque «원금소멸시효5년» : World → Entity → Prop
-
-opaque «이자소멸시효2년» : World → Entity → Prop
-
 opaque «발행필요사항» : World → Entity → Prop
 def «발행필요사항».delegated : Delegated Unit :=
   { src := "L001465.A34_2.P5", instrument := "대통령령", what := "제1항부터 제4항까지에서 규정한 사항 외에 채권의 발행에 필요한 사항" }
@@ -421,8 +419,6 @@ opaque «대한민국국민아님» : World → Entity → Prop
 
 opaque «국가공무원법결격» : World → Entity → Prop
 
-opaque «해임후3년미경과» : World → Entity → Prop
-
 opaque «본인» : World → Entity → Entity → Prop
 
 opaque «정관» : World → Entity → Entity → Prop
@@ -440,8 +436,6 @@ opaque «법령정관위반» : World → Entity → Entity → Prop
 opaque «공사손실» : World → Entity → Entity → Prop
 
 opaque «심신장애직무불가» : World → Entity → Prop
-
-opaque «제47조해당» : World → Entity → Prop
 
 opaque «공공기관해임» : World → Entity → Prop
 
@@ -669,15 +663,11 @@ opaque «비밀» : World → Entity → Prop
 
 opaque «직무상알게됨» : World → Entity → Entity → Prop
 
-opaque «징역2년» : World → Entity → Prop
-
 opaque «과태료» : World → Entity → Prop
 
 opaque «과태료부과» : World → Entity → Entity → Prop
 
 opaque «공사임직원위반» : World → Entity → Prop
-
-opaque «제41조위반자» : World → Entity → Prop
 
 opaque «장관부과징수» : World → Entity → Entity → Prop
 
@@ -703,7 +693,7 @@ def «제4호방법» : World → Entity → Prop :=
 
 --| 무역보험법 · L001465.A47 · 정의 «임원결격»
 def «임원결격» : World → Entity → Prop :=
-  fun w x => ((«대한민국국민아님» w x) ∨ («국가공무원법결격» w x) ∨ («해임후3년미경과» w x))
+  fun w x => ((«대한민국국민아님» w x) ∨ («국가공무원법결격» w x) ∨ («해임후□미경과» (.period { years := 3 }) w x))
 
 --| 무역보험법 · L001465.A2.I2.S3 · 정의 «공사»
 def «공사» : World → Entity → Prop :=
@@ -1080,7 +1070,7 @@ def A34_2.N4 : NormB (Entity) :=
     --| 조건: 무역보험기금채권 (x 는 무역보험기금채권(이 조의 채권))
     cond := fun w y => («무역보험기금채권» w y)
     --| 행위: 소멸시효기산 (채권 x 의 소멸시효 기산점이 상환일 y 이다), 원금소멸시효5년 (x 채권 원금의 소멸시효는 5년), 이자소멸시효2년 (x 채권 이자의 소멸시효는 2년)
-    act := fun w y => ((∃ auto4 : Entity, ((«상환일» w auto4) ∧ («소멸시효기산» w y auto4))) ∧ («원금소멸시효5년» w y) ∧ («이자소멸시효2년» w y)) }
+    act := fun w y => ((∃ auto4 : Entity, ((«상환일» w auto4) ∧ («소멸시효기산» w y auto4))) ∧ («원금소멸시효□» (.period { years := 5 }) w y) ∧ («이자소멸시효□» (.period { years := 2 }) w y)) }
 
 --| 무역보험법 · L001465.A35.P1 · 규범 N1 (constitutive)
 def A35.N1 : NormB (Entity × Entity) :=
@@ -1235,7 +1225,7 @@ def A45.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 기간 y 이다)
-    act := fun w x => (∃ auto8 : Entity, ((«3년» w auto8) ∧ («임기» w x auto8))) }
+    act := fun w x => (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.period { years := 3 })) ∧ («임기» w x auto8))) }
 
 --| 무역보험법 · L001465.A45.P1 · 규범 N2 (constitutive)
 --| 이사·감사의 임기 2년
@@ -1247,7 +1237,7 @@ def A45.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 기간 y 이다)
-    act := fun w x => (∃ auto9 : Entity, ((«2년» w auto9) ∧ («임기» w x auto9))) }
+    act := fun w x => (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 2 })) ∧ («임기» w x auto9))) }
 
 --| 무역보험법 · L001465.A45.P2 · 규범 N3 (permission)
 --| 1년 단위 연임 가능
@@ -1731,7 +1721,7 @@ def A57.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c, e) => («처분대상자» w x)
     --| 조건: 처분 (사건 e 는 공사가 이 법에 따라 한 처분 c), 이의 (x 가 처분 c 에 대해 이의가 있음), 처분인지 (x 가 처분 c 가 있었던 것을 안 날 a), 1개월이내 (1개월 이내), 3개월이내 (3개월 이내)
-    cond := fun w (x, c, e) => ((«처분» w e c) ∧ («이의» w x c) ∧ («처분인지» w x c) ∧ (∃ auto14 : Entity, ((«처분인지/1» w auto14) ∧ (Sym.timely "1개월 이내" "L001465.A57.P1" w auto14 e))) ∧ (∃ auto15 : Entity, ((«처분/1» w auto15) ∧ (Sym.timely "3개월 이내" "L001465.A57.P1" w auto15 e))))
+    cond := fun w (x, c, e) => ((«처분» w e c) ∧ («이의» w x c) ∧ («처분인지» w x c) ∧ (∃ auto14 : Entity, ((«처분인지/1» w auto14) ∧ (Quantity.span .le ({ months := 1 }) w auto14 e))) ∧ (∃ auto15 : Entity, ((«처분/1» w auto15) ∧ (Quantity.span .le ({ months := 3 }) w auto15 e))))
     --| 행위: 신청접수 (공사 x 가 신청 i 를 받음 e)
     act := fun w (x, c, e) => (∃ e2 : Entity, ((«신청접수» w e2 x) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c)) }
 
@@ -1742,7 +1732,7 @@ def A57.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공사 (한국무역보험공사)
     subject := fun w (x, i, e) => («공사» w x)
     --| 조건: 신청 (x 는 법원에 대한 신청), 신청접수 (공사 x 가 신청 i 를 받음 e), 1개월이내 (1개월 이내)
-    cond := fun w (x, i, e) => (∃ e2 : Entity, ((«신청» w i) ∧ («신청접수» w e i) ∧ Sym.«행위자» w e x ∧ (Sym.timely "1개월 이내" "L001465.A57.P1" w e e2)))
+    cond := fun w (x, i, e) => (∃ e2 : Entity, ((«신청» w i) ∧ («신청접수» w e i) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ months := 1 }) w e e2)))
     --| 행위: 심의결과 (사건 e 로 신청 i 에 대한 심의 결과 c), 신청인 (y 는 신청 i 의 신청인)
     act := fun w (x, i, e) => (∃ y : Entity, (∃ c e3 : Entity, ((«심의결과» w c i) ∧ Sym.«행위자» w e3 x ∧ Sym.«상대방» w e3 y ∧ Sym.«내용» w e3 c ∧ («신청인» w y i)))) }
 

@@ -13,6 +13,9 @@ opaque «이법» : World → Entity → Prop
 opaque «적용» : World → Entity → Prop
 opaque «지원/1» : World → Entity → Prop
 
+opaque «□적용대상» : Quantity.Value → World → Entity → Prop
+opaque «협정□피해자신분» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «행위» : World → Entity → Prop
 
 opaque «조약» : World → Entity → Prop
@@ -38,8 +41,6 @@ opaque «증원군대구성원» : World → Entity → Entity → Prop
 opaque «주둔군대» : World → Entity → Prop
 
 opaque «손해배상청구사항» : World → Entity → Entity → Prop
-
-opaque «협정제23조사항» : World → Entity → Prop
 
 opaque «협정» : World → Entity → Prop
 
@@ -68,10 +69,6 @@ opaque «하자관리시설» : World → Entity → Entity → Prop
 opaque «가족» : World → Entity → Entity → Prop
 
 opaque «피해자» : World → Entity → Entity → Prop
-
-opaque «제2조적용대상» : World → Entity → Prop
-
-opaque «협정제1조피해자신분» : World → Entity → Entity → Prop
 
 opaque «합중국군무원» : World → Entity → Prop
 
@@ -127,9 +124,9 @@ def A3.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => True
     --| 조건: 피해자 (x 는 범죄·불법행위 y 의 피해자), 제2조적용대상 (x 는 제2조의 적용을 받는 사건의 개체(사건 기준이 아닌 개체 기준으로 적용 여부 판정))
-    cond := fun w (x, y) => ((«피해자» w y x) ∧ («제2조적용대상» w x))
+    cond := fun w (x, y) => ((«피해자» w y x) ∧ («□적용대상» (.ref "L001241.A2") w x))
     --| 행위: 협정제1조피해자신분 (y 는 x 가 협정 제1조에 따른 합중국 군대의 구성원·군무원 또는 그 가족인 신분을 가짐)
-    act := fun w (x, y) => (∀ z : Entity, ((«협정제1조피해자신분» w z y) → ¬ («적용» w x))) }
+    act := fun w (x, y) => (∀ z : Entity, ((«협정□피해자신분» (.ref "L001241.A1") w z y) → ¬ («적용» w x))) }
 
 --| 대한민국과 아메리카합중국 간의 상호방위조약 제4조에 의한 시설과 구역 및 대한민국에서의 합중국 군대의 지위에 관한 협정의 시행에 관한 민사특별법 · L001241.A4 · 규범 N1 (declaration)
 --| '한다' 는 실질 규범이 아니라 권한·절차를 선언하는 서술로 보고 declaration 으로 처리; 사정은 심의를 거쳐야 함 (cond 로 표현)

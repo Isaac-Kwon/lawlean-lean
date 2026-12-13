@@ -36,6 +36,8 @@ opaque «타인» : World → Entity → Prop
 opaque «해당» : World → Entity → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
 
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+
 opaque «목적규정» : World → Entity → Prop
 
 opaque «건강관리권» : World → Entity → Prop
@@ -195,8 +197,6 @@ opaque «시행가능» : World → Entity → Entity → Prop
 opaque «통계자료수집» : World → Entity → Entity → Prop
 
 opaque «통계법준용» : World → Entity → Prop
-
-opaque «개인정보58조따름» : World → Entity → Prop
 
 opaque «자료제출요구가능» : World → Entity → Entity → Prop
 
@@ -492,8 +492,6 @@ opaque «제공또는누설» : World → Entity → Entity → Prop
 
 opaque «목적외사용» : World → Entity → Entity → Prop
 
-opaque «개인정보보호법제18조2항경우» : World → Entity → Prop
-
 opaque «법인» : World → Entity → Prop
 
 opaque «위임» : World → Entity → Prop
@@ -517,8 +515,6 @@ def «대통령령정함».delegated : Delegated Unit :=
 opaque «징역» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
-
-opaque «제25조위반» : World → Entity → Prop
 
 opaque «직무상취득» : World → Entity → Entity → Prop
 
@@ -1303,7 +1299,7 @@ def A25.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다)), 장애인건강보건관리직무 (e 는 사람 x 가 장애인 건강보건관리 직무를 수행하는 것)
     subject := fun w (x, i, e) => ((«사람» w x) ∧ (∃ e : Entity, («장애인건강보건관리직무» w e x)))
     --| 조건: 개인정보알게됨 (x 가 직무상 개인정보 i 를 알게 됨), 개인정보보호법제18조2항경우 (개인정보 보호법 제18조제2항에 따른 경우)
-    cond := fun w (x, i, e) => ((«개인정보» w i) ∧ («개인정보알게됨» w x i) ∧ ¬ («개인정보보호법제18조2항경우» w i))
+    cond := fun w (x, i, e) => ((«개인정보» w i) ∧ («개인정보알게됨» w x i) ∧ ¬ («□경우» (.ref "L011357.A18.P2") w i))
     --| 행위: 제공또는누설 (사건 e 가 개인정보 i 를 타인에게 제공 또는 누설하는 행위), 목적외사용 (사건 e 가 개인정보 i 를 목적 외의 용도로 사용하는 행위)
     act := fun w (x, i, e) => ¬ (∃ e : Entity, (((«제공또는누설» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«타인» w auto6) ∧ Sym.«상대방» w e auto6))) ∨ ¬ (∃ e : Entity, ((«목적외사용» w e i) ∧ Sym.«행위자» w e x)))) }
 
@@ -1351,7 +1347,8 @@ def A27.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A25.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 장애인 건강권 및 의료접근성 보장에 관한 법률 · L012441.A28 · 과태료 (필수, 보건복지부장관)
 def A28.P1 : SanctionB :=

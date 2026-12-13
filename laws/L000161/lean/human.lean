@@ -1669,7 +1669,7 @@ def A9_5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지하역사 (x 는 지하역사)
     cond := fun w (x, i, a) => («지하역사» w i)
     --| 행위: 공기질개선대책 (c 는 지하역사 x 의 공기질 개선대책), 5년주기 (사건 a 로부터 5년 이내 사건 e)
-    act := fun w (x, i, a) => (∃ c e : Entity, ((«공기질개선대책» w c i) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Sym.timely "5년마다" "L000161.A9_5.P1" w a e))) }
+    act := fun w (x, i, a) => (∃ c e : Entity, ((«공기질개선대책» w c i) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ years := 5 }) w a e))) }
 
 --| 실내공기질 관리법 · L000161.A9_5.P2 · 규범 N2 (permission)
 --| 소유자등 y 는 지하역사 i 의 소유자등; 필요성판단은 ot 기호
@@ -2545,7 +2545,8 @@ def A14.P1.I1 : SanctionB :=
     --| 부과 요건: 개선명령불이행 (x 가 제10조에 따른 개선명령을 이행하지 아니함)
     trigger := fun w x => («개선명령불이행» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 실내공기질 관리법 · L000161.A14.P1.I2 · 형벌 (필수, 법원)
 def A14.P1.I2 : SanctionB :=
@@ -2555,7 +2556,8 @@ def A14.P1.I2 : SanctionB :=
     --| 부과 요건: 표지미부착건축자재사용 (x 가 제11조제1항을 위반하여 표지를 붙이지 아니한 건축자재를 사용함)
     trigger := fun w x => («표지미부착건축자재사용» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 실내공기질 관리법 · L000161.A14.P1.I3 · 형벌 (필수, 법원)
 def A14.P1.I3 : SanctionB :=
@@ -2565,7 +2567,8 @@ def A14.P1.I3 : SanctionB :=
     --| 부과 요건: 확인취소회수명령위반 (x 가 제11조제3항 확인취소 및 같은 조 제4항 회수 등 조치명령을 위반함)
     trigger := fun w x => («확인취소회수명령위반» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 실내공기질 관리법 · L000161.A14.P1.I4 · 형벌 (필수, 법원)
 def A14.P1.I4 : SanctionB :=
@@ -2575,7 +2578,8 @@ def A14.P1.I4 : SanctionB :=
     --| 부과 요건: 부정수단시험기관지정 (x 가 거짓이나 그 밖의 부정한 방법으로 시험기관으로 지정을 받음)
     trigger := fun w x => («부정수단시험기관지정» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 실내공기질 관리법 · L000161.A14.P1.I5 · 형벌 (필수, 법원)
 def A14.P1.I5 : SanctionB :=
@@ -2585,7 +2589,8 @@ def A14.P1.I5 : SanctionB :=
     --| 부과 요건: 시험성적서허위발급 (x 가 시험기관 종사자로서 고의 또는 중대한 과실로 시험성적서를 사실과 다르게 발급함)
     trigger := fun w x => («시험성적서허위발급» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 실내공기질 관리법 · L000161.A14.P1.I6 · 형벌 (필수, 법원)
 def A14.P1.I6 : SanctionB :=
@@ -2595,7 +2600,8 @@ def A14.P1.I6 : SanctionB :=
     --| 부과 요건: 업무정지중확인업무수행 (x 가 제11조의4에 따른 업무정지 기간 중 확인업무를 함)
     trigger := fun w x => («업무정지중확인업무수행» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 실내공기질 관리법 · L000161.A13_4 · 간주 «공무원»
 def A13_4.P1 : Deeming :=

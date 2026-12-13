@@ -1,0 +1,78 @@
+{
+ "counts": {
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "시작전1개월",
+   "owner": "A22.N1",
+   "src": "L002005.A22.P1",
+   "status": "typed",
+   "stem": "시작전□",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사업연도시작1개월전",
+   "owner": "A30.N1",
+   "src": "L002005.A30.P1",
+   "status": "typed",
+   "stem": "사업연도시작□전",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제15조4항해당",
+   "owner": "A35_3.N4",
+   "src": "L002005.A35_3.P4",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002005.A15.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제17조제6호또는제30조제1항",
+   "owner": "A40.N1",
+   "src": "L002005.A40.P1",
+   "status": "typed",
+   "stem": "□또는□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002005.A17.I6"
+    },
+    {
+     "t": "ref",
+     "uid": "L002005.A30.P1"
+    }
+   ]
+  }
+ ]
+}

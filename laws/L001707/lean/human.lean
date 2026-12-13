@@ -7,14 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001707
 open Lawlean Lawlean.Sym
 
-opaque «10일이내» : World → Entity → Prop
-opaque «10일초과금지» : World → Entity → Prop
-opaque «17세가됨» : World → Entity → Prop
-opaque «1개월이내» : World → Entity → Prop
-opaque «30일범위» : World → Entity → Prop
-opaque «3개월이내» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «3일이내» : World → Entity → Prop
 opaque «간인서명날인/3» : World → Entity → Entity → Entity → Prop
 opaque «간편방법» : World → Entity → Prop
 opaque «강제력행사/1» : World → Entity → Prop
@@ -51,14 +43,10 @@ opaque «권한없는처리/1» : World → Entity → Prop
 opaque «근거» : World → Entity → Entity → Prop
 opaque «근무처변경/1» : World → Entity → Prop
 opaque «기각결정/1» : World → Entity → Prop
-opaque «기간15일이내» : World → Entity → Entity → Prop
-opaque «기간90일이내/1» : World → Entity → Prop
 opaque «기관법인단체» : World → Entity → Prop
 opaque «기록» : World → Entity → Entity → Entity → Prop
 opaque «기피결정/1» : World → Entity → Prop
 opaque «기피신청/1» : World → Entity → Prop
-opaque «기한12시간이내» : World → Entity → Prop
-opaque «기한90일이내» : World → Entity → Prop
 opaque «기한내/1» : World → Entity → Prop
 opaque «긴급상륙허가/1» : World → Entity → Prop
 opaque «긴급출국금지요청/3» : World → Entity → Entity → Entity → Prop
@@ -272,9 +260,6 @@ opaque «정지시킴/1» : World → Entity → Prop
 opaque «정지요청/1» : World → Entity → Prop
 opaque «정하는관계기관» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제2항절차» : World → Entity → Prop
-opaque «제5항통지» : World → Entity → Prop
-opaque «제61조사유해당/1» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제기» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -363,6 +348,34 @@ opaque «회수/1» : World → Entity → Prop
 opaque «회의» : World → Entity → Prop
 opaque «회피/1» : World → Entity → Prop
 
+opaque «□가됨» : Quantity.Value → World → Entity → Prop
+opaque «□검색» : Quantity.Value → World → Entity → Prop
+opaque «□금지» : Quantity.Value → World → Entity → Prop
+opaque «□범위» : Quantity.Value → World → Entity → Prop
+opaque «□보호기간상한초과» : Quantity.Value → World → Entity → Prop
+opaque «□사건» : Quantity.Value → World → Entity → Prop
+opaque «□사유해당» : Quantity.Value → World → Entity → Prop
+opaque «□외국인» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□위반죄» : Quantity.Value → World → Entity → Prop
+opaque «□절차» : Quantity.Value → World → Entity → Prop
+opaque «□통지» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «결정기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «변경신고기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «보호□경과» : Quantity.Value → World → Entity → Prop
+opaque «사항□» : Quantity.Value → World → Entity → Prop
+opaque «사형무기장기□죄» : Quantity.Value → World → Entity → Prop
+opaque «신고기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «신분변경일로부터□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «영주증유효□» : Quantity.Value → World → Entity → Prop
+opaque «최근위반합산□» : Quantity.Value → World → Entity → Prop
+opaque «출국후경과□» : Quantity.Value → World → Entity → Prop
+opaque «출석일□전» : Quantity.Value → World → Entity → Prop
+
 opaque «목적규정» : World → Entity → Entity → Prop
 
 opaque «출입국관리» : World → Entity → Prop
@@ -430,8 +443,6 @@ opaque «체포영장» : World → Entity → Prop
 opaque «구속영장» : World → Entity → Prop
 
 opaque «출국금지기간» : World → Entity → Prop
-
-opaque «6개월이내» : World → Entity → Prop
 
 opaque «형사재판계속» : World → Entity → Prop
 
@@ -512,8 +523,6 @@ opaque «증거» : World → Entity → Prop
 opaque «범죄사실» : World → Entity → Entity → Prop
 
 opaque «긴급출국금지요청» : World → Entity → Entity → Prop
-
-opaque «사형무기장기3년이상죄» : World → Entity → Prop
 
 opaque «출국금지요청대상» : World → Entity → Prop
 
@@ -719,8 +728,6 @@ opaque «마약류중독자» : World → Entity → Prop
 
 opaque «강제퇴거명령수령출국» : World → Entity → Prop
 
-opaque «출국후경과5년이내» : World → Entity → Prop
-
 opaque «본국국민입국거부» : World → Entity → Entity → Prop
 
 opaque «입국거부사유동일» : World → Entity → Entity → Prop
@@ -756,8 +763,6 @@ opaque «체류기간정함» : World → Entity → Entity → Prop
 opaque «선박등출입» : World → Entity → Entity → Prop
 
 opaque «선박등» : World → Entity → Prop
-
-opaque «제7조제2항해당» : World → Entity → Prop
 
 opaque «사전여행허가서유효» : World → Entity → Prop
 
@@ -833,8 +838,6 @@ opaque «관광상륙허가신청» : World → Entity → Entity → Prop
 
 opaque «관광상륙기간» : World → Entity → Entity → Prop
 
-opaque «제11조제1항해당» : World → Entity → Prop
-
 opaque «관광상륙서류확인» : World → Entity → Entity → Prop
 
 opaque «관광상륙허가서» : World → Entity → Prop
@@ -874,8 +877,6 @@ opaque «재난상륙신청» : World → Entity → Entity → Prop
 opaque «출입국관서장» : World → Entity → Prop
 
 opaque «준용_제14조3항5항» : World → Entity → Entity → Prop
-
-opaque «준용_제15조3항» : World → Entity → Entity → Prop
 
 opaque «난민임시상륙신청» : World → Entity → Entity → Prop
 
@@ -1133,8 +1134,6 @@ opaque «직무수행관련» : World → Entity → Entity → Prop
 
 opaque «여권등제시» : World → Entity → Entity → Prop
 
-opaque «17세미만외국인» : World → Entity → Prop
-
 opaque «출국심사받다» : World → Entity → Entity → Prop
 
 opaque «출국심사» : World → Entity → Prop
@@ -1158,12 +1157,6 @@ opaque «제공또는제출받다» : World → Entity → Entity → Prop
 opaque «활용» : World → Entity → Entity → Prop
 
 opaque «출국심사활용가능» : World → Entity → Entity → Prop
-
-opaque «준용_제5조» : World → Entity → Prop
-
-opaque «준용_제12조제6항» : World → Entity → Prop
-
-opaque «준용_제3조제2항» : World → Entity → Prop
 
 opaque «출국정지» : World → Entity → Entity → Prop
 
@@ -1213,8 +1206,6 @@ opaque «법무부령외국인» : World → Entity → Prop
 def «법무부령외국인».delegated : Delegated Unit :=
   { src := "L001707.A31", instrument := "법무부령", what := "대한민국정부가 초청한 사람 등 등록면제 대상 외국인의 범위" }
 
-opaque «기간90일이내» : World → Entity → Entity → Prop
-
 opaque «외국인등록증발급» : World → Entity → Entity → Entity → Prop
 
 opaque «발급신청» : World → Entity → Entity → Entity → Prop
@@ -1226,8 +1217,6 @@ opaque «재발급» : World → Entity → Entity → Prop
 opaque «모바일외국인등록증발급» : World → Entity → Entity → Entity → Prop
 
 opaque «정보시스템구축운영» : World → Entity → Entity → Prop
-
-opaque «영주증유효10년» : World → Entity → Prop
 
 opaque «모바일등록증사항» : World → Entity → Prop
 def «모바일등록증사항».delegated : Delegated Unit :=
@@ -1474,8 +1463,6 @@ opaque «강제퇴거시킴» : World → Entity → Entity → Prop
 opaque «내란외환죄» : World → Entity → Prop
 
 opaque «석방된중형자» : World → Entity → Prop
-
-opaque «제12조의3위반» : World → Entity → Prop
 
 opaque «체류연장신청가능» : World → Entity → Entity → Prop
 
@@ -1803,8 +1790,6 @@ opaque «교통편미확보» : World → Entity → Prop
 
 opaque «보호시설보호» : World → Entity → Entity → Prop
 
-opaque «보호2개월경과» : World → Entity → Prop
-
 opaque «송환협조안함» : World → Entity → Prop
 
 opaque «보호기간연장» : World → Entity → Entity → Prop
@@ -1825,8 +1810,6 @@ opaque «대통령령범죄» : World → Entity → Prop
 def «대통령령범죄».delegated : Delegated Unit :=
   { src := "L001707.A63", instrument := "대통령령", what := "공공질서나 국민의 안전을 해치는 범죄 중 살인·상해·강간·추행·강도 등" }
 
-opaque «제63조보호기간상한초과» : World → Entity → Prop
-
 opaque «보호기간연장승인미획득» : World → Entity → Prop
 
 opaque «명백송환불능» : World → Entity → Prop
@@ -1842,8 +1825,6 @@ opaque «도주» : World → Entity → Prop
 opaque «강제퇴거사유발견» : World → Entity → Prop
 
 opaque «해제조건위반» : World → Entity → Prop
-
-opaque «준용_제53조55조56조의2등» : World → Entity → Entity → Prop
 
 opaque «재보호기간포함» : World → Entity → Entity → Prop
 
@@ -2023,8 +2004,6 @@ opaque «제척사유3호» : World → Entity → Entity → Prop
 
 opaque «위원구성» : World → Entity → Prop
 
-opaque «제66조의14분과위원회» : World → Entity → Prop
-
 opaque «대표» : World → Entity → Entity → Prop
 
 opaque «총괄» : World → Entity → Entity → Prop
@@ -2040,8 +2019,6 @@ opaque «연장자선순위» : World → Entity → Entity → Prop
 opaque «존속» : World → Entity → Prop
 
 opaque «심의의결» : World → Entity → Entity → Prop
-
-opaque «사항66조의5» : World → Entity → Prop
 
 opaque «진술청취요청» : World → Entity → Entity → Prop
 
@@ -2124,10 +2101,6 @@ opaque «대한민국체류외국인» : World → Entity → Prop
 opaque «출국권고» : World → Entity → Entity → Prop
 
 opaque «출국권고서» : World → Entity → Prop
-
-opaque «제17조위반» : World → Entity → Entity → Prop
-
-opaque «제20조위반» : World → Entity → Entity → Prop
 
 opaque «법명령위반» : World → Entity → Entity → Prop
 
@@ -2224,8 +2197,6 @@ opaque «승선중» : World → Entity → Prop
 opaque «출입자» : World → Entity → Prop
 
 opaque «신원확인» : World → Entity → Prop
-
-opaque «제1항검색» : World → Entity → Prop
 
 opaque «검색주체» : World → Entity → Entity → Prop
 
@@ -2411,11 +2382,7 @@ opaque «송환의무이행» : World → Entity → Entity → Prop
 
 opaque «귀책사유» : World → Entity → Entity → Prop
 
-opaque «제73조위반» : World → Entity → Entity → Prop
-
 opaque «선박등운수주체» : World → Entity → Prop
-
-opaque «준용_제56조의4제2항_제5항» : World → Entity → Entity → Prop
 
 opaque «난민인정자» : World → Entity → Prop
 
@@ -2451,8 +2418,6 @@ opaque «명한다» : World → Entity → Entity → Prop
 
 opaque «난민여행증명서발급대상» : World → Entity → Entity → Prop
 
-opaque «기간14일이내» : World → Entity → Entity → Prop
-
 opaque «반납기한» : World → Entity → Entity → Prop
 
 opaque «반납하였을때» : World → Entity → Entity → Prop
@@ -2462,8 +2427,6 @@ opaque «효력상실» : World → Entity → Entity → Prop
 opaque «반납기한경과» : World → Entity → Entity → Prop
 
 opaque «이의신청» : World → Entity → Entity → Prop
-
-opaque «제61조사유해당» : World → Entity → Entity → Prop
 
 opaque «난민여행증명서사무» : World → Entity → Prop
 
@@ -2855,8 +2818,6 @@ opaque «부정취득» : World → Entity → Entity → Prop
 
 opaque «중범죄확정» : World → Entity → Entity → Prop
 
-opaque «최근위반합산3년이상» : World → Entity → Prop
-
 opaque «투자조건위반» : World → Entity → Entity → Prop
 
 opaque «국익위반행위» : World → Entity → Entity → Prop
@@ -3041,19 +3002,9 @@ opaque «출입서류물품제공알선» : World → Entity → Entity → Prop
 
 opaque «은닉도피교통수단제공알선» : World → Entity → Entity → Prop
 
-opaque «징역7년이하» : World → Entity → Prop
-
-opaque «벌금7천만이하» : World → Entity → Prop
-
 opaque «입국심사미실시입국» : World → Entity → Prop
 
 opaque «직무상비밀누설» : World → Entity → Entity → Prop
-
-opaque «제93조의2제2항위반죄» : World → Entity → Prop
-
-opaque «징역5년이하» : World → Entity → Prop
-
-opaque «벌금5천만이하» : World → Entity → Prop
 
 opaque «처하다» : World → Entity → Entity → Prop
 
@@ -3107,11 +3058,7 @@ opaque «등록의무위반» : World → Entity → Entity → Prop
 
 opaque «보호도주호송도주» : World → Entity → Entity → Prop
 
-opaque «예외93조의2해당» : World → Entity → Prop
-
 opaque «보호조건위반» : World → Entity → Entity → Prop
-
-opaque «처벌1년이하징역벌금천만이하» : World → Entity → Prop
 
 opaque «삭제조항» : World → Entity → Prop
 
@@ -3128,8 +3075,6 @@ opaque «고의» : World → Entity → Entity → Prop
 opaque «여권등휴대제시의무위반» : World → Entity → Prop
 
 opaque «체류지변경신고의무위반» : World → Entity → Prop
-
-opaque «벌금100만이하» : World → Entity → Prop
 
 opaque «위반행위» : World → Entity → Prop
 
@@ -3158,8 +3103,6 @@ opaque «고발없음» : World → Entity → Prop
 opaque «출입국사건» : World → Entity → Prop
 
 opaque «입건» : World → Entity → Entity → Prop
-
-opaque «제1항사건» : World → Entity → Prop
 
 opaque «범죄» : World → Entity → Prop
 
@@ -3285,7 +3228,7 @@ def «법정대리인등» : World → Entity → Entity → Prop :=
 
 --| 출입국관리법 · L001707.A67.P1.I1 · 정의 «제67조1항1호사유»
 def «제67조1항1호사유» : World → Entity → Prop :=
-  fun w x => (∃ i : Entity, (((«제17조위반» w x i) ∨ («제20조위반» w x i)) ∧ (OT.evaluative "그 위반 정도가 가벼운 경우" "L001707.A67.P1.I1" w i)))
+  fun w x => (∃ i : Entity, (((«□위반» (.ref "L001707.A17") w x i) ∨ («□위반» (.ref "L001707.A20") w x i)) ∧ (OT.evaluative "그 위반 정도가 가벼운 경우" "L001707.A67.P1.I1" w i)))
 
 --| 출입국관리법 · L001707.A67.P1.I2 · 정의 «제67조1항2호사유»
 def «제67조1항2호사유» : World → Entity → Prop :=
@@ -3393,7 +3336,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 국민 (x 는 대한민국 국민), 형사재판계속 (x 는 형사재판에 계속 중인 사람), 형집행미종료 (x 는 징역형 또는 금고형의 집행이 끝나지 아니한 사람), 벌금추징미납 (x 는 대통령령 금액 이상의 벌금이나 추징금을 내지 아니한 사람), 세금미납 (x 는 대통령령 금액 이상의 국세·관세·지방세를 정당한 사유 없이 납부기한까지 내지 아니한 사람), 양육비채무자심의의결 (x 는 양육비 채무자로서 양육비이행심의위원회의 심의·의결을 거친 사람), 체불사업주공개 (x 는 근로기준법 제43조의2에 따라 명단이 공개된 체불사업주), 출국부적당사유 (x 는 제1호~제6호에 준하여 대한민국 이익·공공안전·경제질서를 해칠 우려가 있어 출국이 적당하지 아니하다고 법무부령으로 정한 사람), 출국금지기간 (c 는 출국금지기간)
     cond := fun w (x, y, c) => ((«국민» w y) ∧ ((«형사재판계속» w y) ∨ («형집행미종료» w y) ∨ («벌금추징미납» w y) ∨ («세금미납» w y) ∨ («양육비채무자심의의결» w y) ∨ («체불사업주공개» w y) ∨ («출국부적당사유» w y)) ∧ («출국금지기간» w c))
     --| 행위: 출국금지 (사건 e 가 대상 x 에 대한 출국금지 처분), 6개월이내 (기간 c 가 6개월 이내이다)
-    act := fun w (x, y, c) => (∃ e : Entity, ((«출국금지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ («6개월이내» w c))) }
+    act := fun w (x, y, c) => (∃ e : Entity, ((«출국금지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ (Quantity.denotes w c (.bound .le (.period { months := 6 }))))) }
 
 --| 출입국관리법 · L001707.A4.P2 · 규범 N2 (permission)
 --| 단서는 기간을 정하는 규칙이므로 exempt 가 아니라 기간의 상한 변경으로 읽는다. 예외 해석 불확실
@@ -3405,9 +3348,9 @@ def A4.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 국민 (x 는 대한민국 국민), 범죄수사출국부적당 (x 는 범죄 수사를 위하여 출국이 적당하지 아니하다고 인정되는 사람), 출국금지기간 (c 는 출국금지기간)
     cond := fun w (x, y, c) => ((«국민» w y) ∧ («범죄수사출국부적당» w y) ∧ («출국금지기간» w c))
     --| 행위: 출국금지 (사건 e 가 대상 x 에 대한 출국금지 처분)
-    act := fun w (x, y, c) => (∃ e : Entity, ((«출국금지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ («1개월이내» w c)))
+    act := fun w (x, y, c) => (∃ e : Entity, ((«출국금지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e c ∧ (Quantity.denotes w c (.bound .le (.period { months := 1 })))))
     --| 면제: 소재불명수사중지 (x 는 소재를 알 수 없어 기소중지 또는 수사중지(피의자중지)된 사람 또는 도주 등 특별한 사유로 수사진행이 어려운 사람), 체포구속영장발부중지 (x 는 기소중지 또는 수사중지(피의자중지)된 경우로서 체포영장 또는 구속영장이 발부된 사람), 영장유효기간 (기간 c 가 영장 유효기간 이내이다)
-    exempt := fun w (x, y, c) => (((«소재불명수사중지» w y) ∧ («3개월이내» w c)) ∨ ((«체포구속영장발부중지» w y) ∧ («영장유효기간» w c))) }
+    exempt := fun w (x, y, c) => (((«소재불명수사중지» w y) ∧ (Quantity.denotes w c (.bound .le (.period { months := 3 })))) ∨ ((«체포구속영장발부중지» w y) ∧ («영장유효기간» w c))) }
 
 --| 출입국관리법 · L001707.A4.P3 · 규범 N3 (permission)
 def A4.N3 : NormB (Entity × Entity × Entity) :=
@@ -3512,7 +3455,7 @@ def A4_5.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이의신청접수 (x 가 사건 a 에서 이의신청을 받음), 이의신청 (e 는 x 가 제60조제1항에 따른 이의신청을 한 사건이다)
     cond := fun w (x, e, i) => (∃ a : Entity, ((«이의신청접수» w a x) ∧ («이의신청/1» w e) ∧ Sym.«대상» w e i))
     --| 행위: 이의타당성결정 (사건 e 에서 x 가 이의신청의 타당성 여부를 결정함), 결정기한15일이내 (그 날부터 15일 이내)
-    act := fun w (x, e, i) => (∃ a : Entity, (∃ d : Entity, ((«이의타당성결정» w d x) ∧ Sym.«대상» w d i ∧ (Sym.timely "그 날부터 15일 이내" "L001707.A4_5.P2" w a d))))
+    act := fun w (x, e, i) => (∃ a : Entity, (∃ d : Entity, ((«이의타당성결정» w d x) ∧ Sym.«대상» w d i ∧ («결정기한□» (.bound .le (.period { days := 15 })) w a d))))
     --| 면제: 부득이한사유 (부득이한 사유)
     exempt := fun w (x, e, i) => (OT.evaluative "부득이한 사유" "L001707.A4_5.P2" w x) }
 
@@ -3547,7 +3490,7 @@ def A4_6.N1 : NormB (Entity × Entity) :=
     --| 주체: 검사수사기관 (x 는 검사 또는 수사기관)
     subject := fun w (x, i) => («검사수사기관» w x)
     --| 조건: 피의자 (x 는 사건 y 의 피의자), 사형무기장기3년이상죄 (c 는 사형·무기 또는 장기 3년 이상의 징역이나 금고에 해당하는 죄)
-    cond := fun w (x, i) => ((«피의자» w i x) ∧ («사형무기장기3년이상죄» w i))
+    cond := fun w (x, i) => ((«피의자» w i x) ∧ («사형무기장기□죄» (.bound .ge (.period { years := 3 })) w i))
     --| 행위: 범죄혐의상당이유 (범죄를 범하였다고 의심할 만한 상당한 이유가 있다)
     act := fun w (x, i) => (OT.evaluative "범죄를 범하였다고 의심할 만한 상당한 이유가 있다" "L001707.A4_6.P1" w x) }
 
@@ -3938,7 +3881,7 @@ def A11.N1 : NormB (Entity × Entity) :=
     --| 주체: 법무부장관 (x 는 법무부장관)
     subject := fun w (x, i) => («법무부장관» w x)
     --| 조건: 외국인 (x 는 외국인), 감염병환자 (x 는 감염병환자), 마약류중독자 (x 는 마약류중독자), 공중위생위해염려 (x 가 공중위생상 위해를 끼칠 염려가 있다), 위법총포도검화약류소지입국 (x 가 위법하게 총포·도검·화약류를 가지고 입국하려 한다), 대한민국이익공공안전해침행동염려 (x 가 대한민국의 이익이나 공공의 안전을 해치는 행동을 할 상당한 염려가 있다), 경제사회질서해침행동염려 (x 가 경제질서·사회질서·선량한 풍속을 해치는 행동을 할 상당한 염려가 있다), 구호필요자 (x 가 구호가 필요한 사람), 강제퇴거명령수령출국 (x 는 강제퇴거명령을 받고 출국한 사람), 출국후경과5년이내 (x 는 출국 후 5년이 지나지 아니하였다), 일제학살학대관여 (x 가 일제 강점기에 해당 정부와 연계해 사람을 학살·학대하는 일에 관여했다), 준규정입국부적당 (x 가 제1호~제7호에 준하며 법무부장관이 입국 부적당하다고 인정한 사람)
-    cond := fun w (x, i) => ((«외국인» w i) ∧ ((«감염병환자» w i) ∨ («마약류중독자» w i) ∨ (OT.evaluative "공중위생상 위해를 끼칠 염려가 있다고 인정되는 사람" "L001707.A11.P1.I1" w i) ∨ (OT.evaluative "총포ㆍ도검ㆍ화약류 등을 위법하게 가지고 입국하려는 사람" "L001707.A11.P1.I2" w i) ∨ (OT.evaluative "대한민국의 이익이나 공공의 안전을 해치는 행동을 할 염려가 있다고 인정할 만한 상당한 이유가 있는 사람" "L001707.A11.P1.I3" w i) ∨ (OT.evaluative "경제질서 또는 사회질서를 해치거나 선량한 풍속을 해치는 행동을 할 염려가 있다고 인정할 만한 상당한 이유가 있는 사람" "L001707.A11.P1.I4" w i) ∨ (OT.evaluative "사리 분별력이 없고 국내에서 체류활동을 보조할 사람이 없는 정신장애인, 국내체류비용을 부담할 능력이 없는 사람, 그 밖에 구호(救護)가 필요한 사람" "L001707.A11.P1.I5" w i) ∨ ((«강제퇴거명령수령출국» w i) ∧ («출국후경과5년이내» w i)) ∨ (OT.evaluative "1910년 8월 29일부터 1945년 8월 15일까지 사이에 정부의 지시를 받거나 그 정부와 연계하여 인종·민족·종교·국적·정치적 견해 등을 이유로 사람을 학살·학대하는 일에 관여한 사람" "L001707.A11.P1.I7" w i) ∨ (OT.evaluative "제1호부터 제7호까지의 규정에 준하는 사람으로서 법무부장관이 그 입국이 적당하지 아니하다고 인정하는 사람" "L001707.A11.P1.I8" w i)))
+    cond := fun w (x, i) => ((«외국인» w i) ∧ ((«감염병환자» w i) ∨ («마약류중독자» w i) ∨ (OT.evaluative "공중위생상 위해를 끼칠 염려가 있다고 인정되는 사람" "L001707.A11.P1.I1" w i) ∨ (OT.evaluative "총포ㆍ도검ㆍ화약류 등을 위법하게 가지고 입국하려는 사람" "L001707.A11.P1.I2" w i) ∨ (OT.evaluative "대한민국의 이익이나 공공의 안전을 해치는 행동을 할 염려가 있다고 인정할 만한 상당한 이유가 있는 사람" "L001707.A11.P1.I3" w i) ∨ (OT.evaluative "경제질서 또는 사회질서를 해치거나 선량한 풍속을 해치는 행동을 할 염려가 있다고 인정할 만한 상당한 이유가 있는 사람" "L001707.A11.P1.I4" w i) ∨ (OT.evaluative "사리 분별력이 없고 국내에서 체류활동을 보조할 사람이 없는 정신장애인, 국내체류비용을 부담할 능력이 없는 사람, 그 밖에 구호(救護)가 필요한 사람" "L001707.A11.P1.I5" w i) ∨ ((«강제퇴거명령수령출국» w i) ∧ («출국후경과□» (.bound .le (.period { years := 5 })) w i)) ∨ (OT.evaluative "1910년 8월 29일부터 1945년 8월 15일까지 사이에 정부의 지시를 받거나 그 정부와 연계하여 인종·민족·종교·국적·정치적 견해 등을 이유로 사람을 학살·학대하는 일에 관여한 사람" "L001707.A11.P1.I7" w i) ∨ (OT.evaluative "제1호부터 제7호까지의 규정에 준하는 사람으로서 법무부장관이 그 입국이 적당하지 아니하다고 인정하는 사람" "L001707.A11.P1.I8" w i)))
     --| 행위: 입국금지 (e 는 외국인의 입국을 금지하는 사건)
     act := fun w (x, i) => (∃ e : Entity, ((«입국금지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -3997,7 +3940,7 @@ def A12.N5 : NormB (Entity × Entity) :=
     --| 주체: 출입국관리공무원 (x 는 출입국관리공무원)
     subject := fun w (x, y) => («출입국관리공무원» w x)
     --| 조건: 제7조제2항해당 (x 는 제7조제2항제2호 또는 제3호에 해당하는 사람)
-    cond := fun w (x, y) => («제7조제2항해당» w y)
+    cond := fun w (x, y) => («□해당» (.ref "L001707.A7.P2") w y)
     --| 행위: 체류자격부여 (x 가 사람 y 에게 체류자격을 부여한다)
     act := fun w (x, y) => («체류자격부여» w x y) }
 
@@ -4008,7 +3951,7 @@ def A12.N6 : NormB (Entity × Entity) :=
     --| 주체: 출입국관리공무원 (x 는 출입국관리공무원)
     subject := fun w (x, y) => («출입국관리공무원» w x)
     --| 조건: 제7조제2항해당 (x 는 제7조제2항제2호 또는 제3호에 해당하는 사람)
-    cond := fun w (x, y) => («제7조제2항해당» w y)
+    cond := fun w (x, y) => («□해당» (.ref "L001707.A7.P2") w y)
     --| 행위: 체류기간정함 (x 가 사람 y 의 체류기간을 정한다)
     act := fun w (x, y) => («체류기간정함» w x y) }
 
@@ -4159,11 +4102,11 @@ def A14_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 출입국관리공무원 (x 는 출입국관리공무원)
     subject := fun w (x, y, e) => («출입국관리공무원» w x)
     --| 조건: 외국인승객 (x 는 여객운송선박에 승선한 외국인 승객), 여객운송선박 (x 는 대한민국과 외국 해상을 국제적으로 순회하여 운항하는 여객운송선박 중 법무부령으로 정하는 선박), 관광상륙허가신청 (e 는 선박의 장 또는 운수업자가 외국인승객의 관광상륙허가를 신청하는 사건), 제11조제1항해당 (x 는 제11조제1항 각 호의 어느 하나에 해당하는 외국인)
-    cond := fun w (x, y, e) => (∃ b : Entity, ((«외국인승객» w y) ∧ («여객운송선박» w b) ∧ («승선» w y b) ∧ («관광상륙허가신청» w e y) ∧ ¬ («제11조제1항해당» w y)))
+    cond := fun w (x, y, e) => (∃ b : Entity, ((«외국인승객» w y) ∧ («여객운송선박» w b) ∧ («승선» w y b) ∧ («관광상륙허가신청» w e y) ∧ ¬ («□해당» (.ref "L001707.A11.P1") w y)))
     --| 행위: 관광상륙허가 (c 는 관광상륙허가 사건 e 의 대상), 관광상륙기간 (기간 p 는 관광상륙허가 사건 e 의 허가기간으로 3일 범위 이내)
-    act := fun w (x, y, e) => (∃ c : Entity, ((«관광상륙허가/1» w c) ∧ Sym.«대상» w e c ∧ (∃ auto11 : Entity, ((«3일이내» w auto11) ∧ («관광상륙기간» w c auto11)))))
+    act := fun w (x, y, e) => (∃ c : Entity, ((«관광상륙허가/1» w c) ∧ Sym.«대상» w e c ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.bound .le (.period { days := 3 }))) ∧ («관광상륙기간» w c auto11)))))
     --| 면제: 제11조제1항해당 (x 는 제11조제1항 각 호의 어느 하나에 해당하는 외국인)
-    exempt := fun w (x, y, e) => («제11조제1항해당» w y) }
+    exempt := fun w (x, y, e) => («□해당» (.ref "L001707.A11.P1") w y) }
 
 --| 출입국관리법 · L001707.A14_2.P2.I1 · 규범 N2 (obligation)
 def A14_2.N2 : NormB (Entity × Entity × Entity) :=
@@ -4208,7 +4151,7 @@ def A15.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 외국인 (x 는 외국인), 선박등 (x 는 선박등), 선박등탑승 (사람 y 가 선박등 b 에 타고 있음), 긴급상륙필요 (x 는 질병이나 그 밖의 사고로 긴급히 상륙할 필요가 있다고 인정되는 외국인 상황), 신청 (x 는 법원에 대한 신청)
     cond := fun w (x, y, b, a) => ((«외국인» w y) ∧ («선박등» w b) ∧ («선박등탑승» w y b) ∧ (OT.evaluative "질병이나 그 밖의 사고로 긴급히 상륙할 필요가 있다고 인정되면" "L001707.A15.P1" w y) ∧ («신청» w a) ∧ Sym.«행위자» w a y ∧ Sym.«대상» w a x)
     --| 행위: 긴급상륙허가 (사건 e 로 y 에게 긴급상륙을 허가함), 긴급상륙허가기간 (긴급상륙허가 e 의 기간이 30일 범위 안에 있음)
-    act := fun w (x, y, b, a) => (∃ e : Entity, ((«긴급상륙허가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto15 : Entity, ((«30일범위» w auto15) ∧ («긴급상륙허가기간» w e auto15))))) }
+    act := fun w (x, y, b, a) => (∃ e : Entity, ((«긴급상륙허가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto15 : Entity, ((«□범위» (.period { days := 30 }) w auto15) ∧ («긴급상륙허가기간» w e auto15))))) }
 
 --| 출입국관리법 · L001707.A15.P3 · 규범 N3 (obligation)
 def A15.N3 : NormB (Entity × Entity × Entity) :=
@@ -4310,7 +4253,7 @@ def A19.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 외국인 (x 는 외국인), 고용 (x 는 고용계약), 소재불명 (x 는 고용된 외국인 y 의 소재를 알 수 없게 된 상태), 계약내용변경 (e 는 x 가 고용계약의 중요한 내용을 변경하는 사건)
     cond := fun w (x, y, e, a) => (((«외국인» w y) ∧ («취업활동가능» w y) ∧ («고용/2» w x y) ∧ (∃ b : Entity, ((«해고사건» w b) ∧ Sym.«행위자» w b x ∧ Sym.«대상» w b y))) ∨ («퇴직또는사망» w y) ∨ («소재불명» w x y) ∨ («계약내용변경» w x y))
     --| 행위: 신고 (사건 e 는 법무부장관에게 하는 신고이다 (대상 c 는 근무처 변경·추가)), 신고기한15일 (사건 a 로부터 신고 e 까지 15일 이내)
-    act := fun w (x, y, e, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Sym.timely "15일 이내" "L001707.A19_4.P2" w a e))) }
+    act := fun w (x, y, e, a) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («신고기한□» (.period { days := 15 }) w a e))) }
 
 --| 출입국관리법 · L001707.A19.P4 · 규범 N4 (obligation)
 --| w 는 직업안정기관장, 제3항 조건 암묵 결속
@@ -4370,7 +4313,7 @@ def A19_4.N3 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) 
     --| 조건: 외국인유학생 (x 는 체류자격상 유학 또는 연수활동을 할 수 있는 체류자격을 가진 외국인으로, 재학 중이거나 연수 중인 학교가 있는 자), 재학연수 (외국인 x 가 학교 s 에서 재학 중이거나 연수 중이다), 등록휴학불이행 (외국인유학생 y 가 학기 등록기한까지 등록하지 않거나 휴학한 사건 u), 유학종료 (외국인유학생 y 의 유학·연수가 제적·연수중단·행방불명 등으로 끝난 사건 u), 신고대상사유 (사유 u 가 외국인유학생 y 에 관한 제2항 각 호의 사유(등록·휴학 불이행 등, 제적·행방불명 등 종료)에 해당한다)
     cond := fun w (x, s, y, u, a, e) => ((«외국인유학생» w y) ∧ («재학연수» w y s) ∧ ((«등록휴학불이행» w u y) ∨ («유학종료» w u y)) ∧ («신고대상사유» w u y) ∧ («사유발생» w a u) ∧ Sym.«행위자» w a x)
     --| 행위: 신고 (사건 e 는 법무부장관에게 하는 신고이다 (대상 c 는 근무처 변경·추가)), 신고기한15일 (사건 a 로부터 신고 e 까지 15일 이내), 대통령령으로정하는바, 지방관서장 (x 는 지방출입국ㆍ외국인관서의 장)
-    act := fun w (x, s, y, u, a, e) => (∃ w' : Entity, (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e w' ∧ Sym.«내용» w e u ∧ (Sym.timely "15일 이내" "L001707.A19_4.P2" w a e) ∧ («대통령령으로정하는바» w e) ∧ («지방관서장» w w'))))
+    act := fun w (x, s, y, u, a, e) => (∃ w' : Entity, (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e w' ∧ Sym.«내용» w e u ∧ («신고기한□» (.period { days := 15 }) w a e) ∧ («대통령령으로정하는바» w e) ∧ («지방관서장» w w'))))
     --| 면제: -
     exempt := fun w (x, s, y, u, a, e) => False }
 
@@ -4570,7 +4513,7 @@ def A23.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c, e) => True
     --| 행위: 체류자격받다 (x 가 체류자격 c 를 받는 행위), 출생 (x 는 대한민국에서 출생한 외국인), 기한90일 (사건 a 로부터 체류자격 받기까지 90일 이내), 체류중사유발생 (a 는 x 가 대한민국에서 체류 중 국적 상실·이탈 등 사유가 발생한 사건), 기한60일 (사건 a 로부터 체류자격 받기까지 60일 이내)
-    act := fun w (x, c, e) => (∃ e : Entity, ((«체류자격받다» w e x) ∧ («체류자격받다» w e c) ∧ ((«출생» w x) → (Sym.timely "출생한 날부터 90일 이내" "L001707.A23.P1.I1" w e x)) ∧ (¬ («출생» w x) → (∃ a : Entity, ((«체류중사유발생» w a x) ∧ (Sym.timely "그 사유가 발생한 날부터 60일 이내" "L001707.A23.P1.I2" w e a)))))) }
+    act := fun w (x, c, e) => (∃ e : Entity, ((«체류자격받다» w e x) ∧ («체류자격받다» w e c) ∧ ((«출생» w x) → (Quantity.span .le ({ days := 90 }) w e x)) ∧ (¬ («출생» w x) → (∃ a : Entity, ((«체류중사유발생» w a x) ∧ (Quantity.span .le ({ days := 60 }) w e a)))))) }
 
 --| 출입국관리법 · L001707.A24.P1 · 규범 N1 (obligation)
 --| 대통령령위임 절차에 따름; 규칙판정=delegation 이었으나 의무 본체는 추출
@@ -4594,7 +4537,7 @@ def A24.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신분변경 (x 가 제31조제1항 각 호 사유로 신분이 변경되었고 a 시점에 그 사실이 발생함)
     cond := fun w (x, i, e) => ((«신분변경» w x i) ∧ («체류자격변경» w x))
     --| 행위: 법무부장관 (x 는 법무부장관), 변경허가사건 (e 는 신분이 변경된 외국인 x 가 체류자격 변경을 신청하는 사건), 신분변경일로부터30일이내 (사건 e 가 신분변경 a 로부터 30일 이내에 일어남)
-    act := fun w (x, i, e) => (∃ g : Entity, ((«법무부장관» w g) ∧ («변경허가사건» w e x) ∧ (Sym.timely "신분이 변경된 날부터 30일 이내에" "L001707.A24.P2" w e i))) }
+    act := fun w (x, i, e) => (∃ g : Entity, ((«법무부장관» w g) ∧ («변경허가사건» w e x) ∧ («신분변경일로부터□» (.bound .le (.period { days := 30 })) w e i))) }
 
 --| 출입국관리법 · L001707.A25.P1 · 규범 N1 (obligation)
 --| 대통령령으로 정하는 바에 따라: 대통령령바에따름(e) 로 위임 참조
@@ -4682,7 +4625,7 @@ def A27.N1 : NormB (Entity × Entity) :=
     --| 행위: 여권등 (여권등의 약칭 정의), 여권등소지 (x 가 여권등 y 를 항상 지니고 있다)
     act := fun w (x, i) => (∃ v : Entity, ((«여권등» w v) ∧ («여권등소지» w x v)))
     --| 면제: 17세미만외국인 (x 는 17세 미만인 외국인이다)
-    exempt := fun w (x, i) => («17세미만외국인» w x) }
+    exempt := fun w (x, i) => («□외국인» (.bound .lt (.age 17)) w x) }
 
 --| 출입국관리법 · L001707.A27.P2 · 규범 N2 (obligation)
 --| 주체는 제1항 본문의 외국인, 요구 사건 e 의 상대방으로 결속
@@ -4752,9 +4695,9 @@ def A31.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 외국인 (x 는 외국인)
     subject := fun w (x, i, k) => («외국인» w x)
     --| 조건: 외국인 (x 는 외국인), 체류 (x 가 대한민국에 체류하는 외국인이다 (체류자격 보유)), 초과 (사건 a 로부터의 기간이 y 를 초과함), 기간90일이내 (사건 a 로부터 e 까지 90일 이내), 등록면제사유해당 (x 는 제31조제1항 각 호의 어느 하나에 해당하는 외국인), 입국사건 (사건 a 는 외국인 x 의 입국 사건)
-    cond := fun w (x, i, k) => ((«외국인» w x) ∧ («체류» w x i) ∧ (∃ auto20 : Entity, ((«기간90일이내/1» w auto20) ∧ («초과» w i auto20))) ∧ ¬ («등록면제사유해당» w x) ∧ («입국사건» w i x))
+    cond := fun w (x, i, k) => ((«외국인» w x) ∧ («체류» w x i) ∧ (∃ auto20 : Entity, ((«기간□» (.bound .le (.period { days := 90 })) w auto20) ∧ («초과» w i auto20))) ∧ ¬ («등록면제사유해당» w x) ∧ («입국사건» w i x))
     --| 행위: 외국인등록 (사건 e 는 이 법에 따른 외국인등록 또는 체류지 변경신고), 체류지관할장 (관서장 x 가 외국인 y 의 체류지를 관할한다), 기간90일이내 (사건 a 로부터 e 까지 90일 이내), 대통령령방법
-    act := fun w (x, i, k) => (∃ e : Entity, ((«외국인등록/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («체류지관할장» w k x) ∧ («기간90일이내» w i e) ∧ («대통령령방법» w e)))
+    act := fun w (x, i, k) => (∃ e : Entity, ((«외국인등록/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («체류지관할장» w k x) ∧ (Quantity.span .le ({ days := 90 }) w i e) ∧ («대통령령방법» w e)))
     --| 면제: 등록면제사유해당 (x 는 제31조제1항 각 호의 어느 하나에 해당하는 외국인)
     exempt := fun w (x, i, k) => («등록면제사유해당» w x) }
 
@@ -4778,7 +4721,7 @@ def A31.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 외국인 (x 는 외국인)
     subject := fun w (x, i, e) => («외국인» w x)
     --| 조건: 체류자격받음 (사건 e 로 외국인 x 가 체류자격을 받음 (제23조)), 초과 (사건 a 로부터의 기간이 y 를 초과함), 기간90일이내 (사건 a 로부터 e 까지 90일 이내)
-    cond := fun w (x, i, e) => ((«체류자격받음» w e x) ∧ (∃ auto21 : Entity, ((«기간90일이내/1» w auto21) ∧ («초과» w i auto21))))
+    cond := fun w (x, i, e) => ((«체류자격받음» w e x) ∧ (∃ auto21 : Entity, ((«기간□» (.bound .le (.period { days := 90 })) w auto21) ∧ («초과» w i auto21))))
     --| 행위: 외국인등록 (사건 e 는 이 법에 따른 외국인등록 또는 체류지 변경신고)
     act := fun w (x, i, e) => (∃ e2 : Entity, ((«외국인등록/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 e)) }
 
@@ -4790,7 +4733,7 @@ def A31.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 외국인 (x 는 외국인)
     subject := fun w (x, i, e) => («외국인» w x)
     --| 조건: 체류자격변경허가받음 (사건 e 로 외국인 x 가 체류자격 변경허가를 받음 (제24조)), 초과 (사건 a 로부터의 기간이 y 를 초과함), 기간90일이내 (사건 a 로부터 e 까지 90일 이내)
-    cond := fun w (x, i, e) => ((«체류자격변경허가받음» w e x) ∧ (∃ auto22 : Entity, ((«기간90일이내/1» w auto22) ∧ («초과» w i auto22))))
+    cond := fun w (x, i, e) => ((«체류자격변경허가받음» w e x) ∧ (∃ auto22 : Entity, ((«기간□» (.bound .le (.period { days := 90 })) w auto22) ∧ («초과» w i auto22))))
     --| 행위: 외국인등록 (사건 e 는 이 법에 따른 외국인등록 또는 체류지 변경신고)
     act := fun w (x, i, e) => (∃ e2 : Entity, ((«외국인등록/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 e)) }
 
@@ -4818,18 +4761,18 @@ def A33.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 외국인등록증발급 (장 x 가 외국인 y 에게 외국인등록증 z 를 발급하는 사건 e)
     act := fun w (x, y, z, e) => (∃ e : Entity, («외국인등록증발급/4» w e x y z))
     --| 면제: 17세미만외국인 (x 는 17세 미만인 외국인이다)
-    exempt := fun w (x, y, z, e) => («17세미만외국인» w y) }
+    exempt := fun w (x, y, z, e) => («□외국인» (.bound .lt (.age 17)) w y) }
 
 --| 출입국관리법 · L001707.A33.P2 · 규범 N2 (obligation)
 def A33.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L001707.A33.P2"
     kind := .obligation
     --| 주체: 외국인 (x 는 외국인), 17세미만외국인 (x 는 17세 미만인 외국인이다)
-    subject := fun w (x, y, e) => ((«외국인» w x) ∧ («17세미만외국인» w x) ∧ («17세가됨» w x))
+    subject := fun w (x, y, e) => ((«외국인» w x) ∧ («□외국인» (.bound .lt (.age 17)) w x) ∧ («□가됨» (.age 17) w x))
     --| 조건: -
     cond := fun w (x, y, e) => True
     --| 행위: 발급신청 (외국인 x 가 장 y 에게 외국인등록증 발급을 신청하는 사건 e), 체류지관할장 (관서장 x 가 외국인 y 의 체류지를 관할한다)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«발급신청/4» w e x y e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («체류지관할장» w y x) ∧ («기한90일이내» w e))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«발급신청/4» w e x y e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («체류지관할장» w y x) ∧ («기한□» (.bound .le (.period { days := 90 })) w e))) }
 
 --| 출입국관리법 · L001707.A33.P3 · 규범 N3 (constitutive)
 def A33.N3 : NormB (Entity) :=
@@ -4840,7 +4783,7 @@ def A33.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 영주증유효10년 (영주증 x 의 유효기간은 10년이다)
-    act := fun w x => («영주증유효10년» w x) }
+    act := fun w x => («영주증유효□» (.period { years := 10 }) w x) }
 
 --| 출입국관리법 · L001707.A33.P4 · 규범 N4 (obligation)
 def A33.N4 : NormB (Entity × Entity × Entity) :=
@@ -4959,7 +4902,7 @@ def A35.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 등록사항 (c 는 외국인등록사항 항목), 등록사항변경 (사건 e 로 외국인 x 의 등록사항 y 가 변경됨)
     cond := fun w (x, e, i) => ((«등록사항/1» w i) ∧ («등록사항변경» w x i))
     --| 행위: 변경신고 (e 는 외국인 x 가 등록사항 변경을 신고하는 사건), 변경신고기한15일 (15일 이내)
-    act := fun w (x, e, i) => (∃ z : Entity, (∃ e : Entity, ((«변경신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e i ∧ (Sym.timely "15일 이내" "L001707.A35" w x e)))) }
+    act := fun w (x, e, i) => (∃ z : Entity, (∃ e : Entity, ((«변경신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«대상» w e i ∧ («변경신고기한□» (.period { days := 15 }) w x e)))) }
 
 --| 출입국관리법 · L001707.A36.P1 · 규범 N1 (obligation)
 --| 15일 기한; 대통령령위임 적용
@@ -5121,7 +5064,7 @@ def A37.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 일시보관 (사건 e 에서 장 x 가 외국인등록증 y 를 일시 보관한다), 재입국기한내 (외국인 x 가 허가된 기간 내 다시 입국한 사건 e)
     cond := fun w (y, i, e0, x) => (∃ e1 : Entity, ((«일시보관/3» w e0 x i) ∧ («재입국기한내» w e1 y) ∧ Sym.«행위자» w e1 y))
     --| 행위: 돌려받음기한 (사건 e 에서 외국인 x 가 장 y 로부터 외국인등록증 z 를 돌려받는다 (15일 이내))
-    act := fun w (y, i, e0, x) => (∃ e1 : Entity, (∃ e : Entity, ((«돌려받음기한/4» w e y x i) ∧ («기간15일이내» w e1 e)))) }
+    act := fun w (y, i, e0, x) => (∃ e1 : Entity, (∃ e : Entity, ((«돌려받음기한/4» w e y x i) ∧ (Quantity.span .le ({ days := 15 }) w e1 e)))) }
 
 --| 출입국관리법 · L001707.A37_2.P1 · 규범 N1 (permission)
 def A37_2.N1 : NormB (Entity × Entity × Entity) :=
@@ -5348,7 +5291,7 @@ def A46.N2 : NormB (Entity) :=
     --| 행위: 강제퇴거사유 (x 는 제46조제1항 각 호의 어느 하나에 해당하는 외국인)
     act := fun w y => ¬ («강제퇴거사유» w y)
     --| 면제: 내란외환죄 (x 는 형법 제2편 제1장 내란의 죄 또는 제2장 외환의 죄를 범한 사람), 석방된중형자 (x 는 5년 이상 징역·금고를 선고받고 석방된 사람 중 법무부령으로 정하는 사람), 제12조의3위반 (x 는 제12조의3제1항 또는 제2항을 위반하거나 교사·방조한 사람)
-    exempt := fun w y => ((«내란외환죄» w y) ∨ («석방된중형자» w y) ∨ («제12조의3위반» w y)) }
+    exempt := fun w y => ((«내란외환죄» w y) ∨ («석방된중형자» w y) ∨ («□위반/1.1» (.ref "L001707.A12_3") w y)) }
 
 --| 출입국관리법 · L001707.A46_2 · 규범 N1 (permission)
 --| 일시해제의 조건 선택은 술어 조건부과로 표현 가능하나 vocab 최소화를 위해 선언적 나열로 둠
@@ -5512,9 +5455,9 @@ def A52.N1 : NormB (Entity × Entity) :=
     --| 조건: 보호된외국인 (x 는 제51조에 따라 보호된 외국인), 심사결정대상 (x 는 강제퇴거 대상자 여부 심사·결정의 대상)
     cond := fun w (x, i) => ((«보호된외국인» w x) ∧ («심사결정대상» w x))
     --| 행위: 보호기간 (x 는 강제퇴거 대상자 여부 심사·결정을 위한 보호기간), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i) => ((«보호기간» w i) ∧ (∃ auto30 : Entity, ((«10일이내» w auto30) ∧ («기한» w i auto30))))
+    act := fun w (x, i) => ((«보호기간» w i) ∧ (∃ auto30 : Entity, ((Quantity.denotes w auto30 (.bound .le (.period { days := 10 }))) ∧ («기한» w i auto30))))
     --| 면제: 연장사유 (부득이한 사유가 있음), 연장허가 (c 는 지방출입국ㆍ외국인관서의 장이 사건 e 로 한 연장 허가), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    exempt := fun w (x, i) => (∃ c e : Entity, ((OT.evaluative "부득이한 사유" "L001707.A52.P1" w i) ∧ («연장허가» w e c) ∧ (∃ auto31 : Entity, ((«10일초과금지» w auto31) ∧ («기한» w c auto31))))) }
+    exempt := fun w (x, i) => (∃ c e : Entity, ((OT.evaluative "부득이한 사유" "L001707.A52.P1" w i) ∧ («연장허가» w e c) ∧ (∃ auto31 : Entity, ((«□금지» (.bound .gt (.period { days := 10 })) w auto31) ∧ («기한» w c auto31))))) }
 
 --| 출입국관리법 · L001707.A52.P2 · 규범 N2 (constitutive)
 --| 외국인보호실·외국인보호소·법무부장관 지정 장소 중에서 선택
@@ -5895,7 +5838,7 @@ def A60.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 용의자 (i 는 용의자)
     subject := fun w (x, y, z, e, a) => («용의자» w x)
     --| 조건: 강제퇴거명령 (x 는 강제퇴거명령), 7일이내 (사건 a 로부터 e 까지 7일 이내)
-    cond := fun w (x, y, z, e, a) => ((«강제퇴거명령» w y) ∧ (Sym.timely "7일 이내" "L001707.A60" w a e))
+    cond := fun w (x, y, z, e, a) => ((«강제퇴거명령» w y) ∧ (Quantity.span .le ({ days := 7 }) w a e))
     --| 행위: 제출 (사건 e 로 x 가 자료 y 를 제출한다), 이의신청서 (x 는 이의신청서), 법무부장관 (x 는 법무부장관)
     act := fun w (x, y, z, e, a) => (∃ e z : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e z ∧ («이의신청서» w z) ∧ (∃ auto35 : Entity, ((«법무부장관» w auto35) ∧ Sym.«상대방» w e auto35)))) }
 
@@ -6039,7 +5982,7 @@ def A63.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, e) => («지방출입국외국인관서의장» w x)
     --| 조건: 보호2개월경과 (x 에 대한 보호가 2개월이 지났다), 송환협조안함 (x 가 송환에 협조하지 아니한다), 송환불능 (x 를 제1항 국가로 송환할 수 없음)
-    cond := fun w (x, y, e) => ((«보호2개월경과» w y) ∧ («송환협조안함» w y) ∧ (OT.evaluative "제1항에 따른 국가로 송환할 수 없는 경우" "L001707.A64.P2" w y))
+    cond := fun w (x, y, e) => ((«보호□경과» (.period { months := 2 }) w y) ∧ («송환협조안함» w y) ∧ (OT.evaluative "제1항에 따른 국가로 송환할 수 없는 경우" "L001707.A64.P2" w y))
     --| 행위: 보호기간연장 (사건 e 에서 사람 y 의 보호기간을 연장함), 연장승인 (외국인보호위원회가 사건 e 에서 보호기간 연장을 승인함)
     act := fun w (x, y, e) => (∃ e : Entity, ((«보호기간연장» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («연장승인» w e y))) }
 
@@ -6100,7 +6043,7 @@ def A63_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 지방출입국외국인관서장 (x 는 지방출입국ㆍ외국인관서의 장)
     subject := fun w (x, i) => («지방출입국외국인관서장» w x)
     --| 조건: 제63조보호기간상한초과 (x 의 보호기간이 제63조제1항·제2항 보호기간의 상한을 넘었다)
-    cond := fun w (x, i) => («제63조보호기간상한초과» w i)
+    cond := fun w (x, i) => («□보호기간상한초과» (.ref "L001707.A63") w i)
     --| 행위: 해제 (x 는 계약의 해제)
     act := fun w (x, i) => («해제» w i) }
 
@@ -6642,7 +6585,7 @@ def A66_12.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 외국인보호위원회 (x 는 외국인보호위원회)
     subject := fun w (x, e, c) => («외국인보호위원회» w x)
     --| 조건: 사항66조의5 (c 는 제66조의5 각 호의 사항)
-    cond := fun w (x, e, c) => («사항66조의5» w c)
+    cond := fun w (x, e, c) => («사항□» (.ref "L001707.A66_5") w c)
     --| 행위: 심의의결 (사건 e 에서 외국인보호위원회 x 가 사항 c 를 심의·의결함)
     act := fun w (x, e, c) => (∃ e : Entity, ((«심의의결» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -6714,7 +6657,7 @@ def A66_12.N7 : NormB (Entity) :=
   { src := "L001707.A66_12.P6"
     kind := .permission
     --| 주체: -
-    subject := fun w e => («제5항통지» w e)
+    subject := fun w e => («□통지» (.ref "L001707.A66_12.P5") w e)
     --| 조건: -
     cond := fun w e => True
     --| 행위: 통지방법 (통지 e 가 방법 c 로 이루어진다)
@@ -7020,7 +6963,7 @@ def A69.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 출입국항외출입항 (사건 e 로 선박등 x 가 출입국항이 아닌 장소에 출ㆍ입항한다), 사유 (x 는 출입국항이 아닌 장소에 출ㆍ입항하여야 할 사유), 지방출입국장 (x 는 지방출입국ㆍ외국인관서의 장)
     cond := fun w (x, e, g) => ((«출입국항외출입항» w e x) ∧ («사유» w x) ∧ («지방출입국장» w g))
     --| 행위: 검색받다 (사건 e 로 x 가 검색을 받는다), 제1항검색 (사건 e 가 제1항에 따른 검색이다)
-    act := fun w (x, e, g) => (∃ e2 : Entity, ((«검색받다» w e2 x) ∧ Sym.«상대방» w e2 g ∧ («제1항검색» w e2))) }
+    act := fun w (x, e, g) => (∃ e2 : Entity, ((«검색받다» w e2 x) ∧ Sym.«상대방» w e2 g ∧ («□검색» (.ref "L001707.A69.P1") w e2))) }
 
 --| 출입국관리법 · L001707.A69.P3.I2 · 규범 N5 (obligation)
 --| 단서 예외 규정
@@ -7487,7 +7430,7 @@ def A76_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 선박등운수주체 (x 는 선박등의 장 또는 운수업자)
     subject := fun w (x, y, k) => («선박등운수주체» w x)
     --| 조건: 송환대상외국인 (x 는 제76조제1항 각 호에 해당하는 송환대상외국인), 제73조위반 (x 가 제73조제1호·제2호·제4호를 위반한다), 송환의무이행 (x 가 송환의무를 이행한다), 정당한이유 (정당한 이유), 귀책사유 (x 의 귀책사유로 사건 k 가 발생한다)
-    cond := fun w (x, y, k) => ((«송환대상외국인» w y) ∧ ((«제73조위반» w x y) ∨ (¬ («송환의무이행» w x y) ∧ ¬ (OT.evaluative "정당한 이유" "L001707.A81.P4" w x)) ∨ («귀책사유» w x k)))
+    cond := fun w (x, y, k) => ((«송환대상외국인» w y) ∧ ((«□위반» (.ref "L001707.A73") w x y) ∨ (¬ («송환의무이행» w x y) ∧ ¬ (OT.evaluative "정당한 이유" "L001707.A81.P4" w x)) ∨ («귀책사유» w x k)))
     --| 행위: 관리비용부담 (x 가 개체 y 의 관리비용을 부담한다)
     act := fun w (x, y, k) => («관리비용부담» w x y) }
 
@@ -7537,7 +7480,7 @@ def A76_5.N2 : NormB (Entity) :=
     --| 조건: 난민여행증명서 (x 는 난민여행증명서)
     cond := fun w c => («난민여행증명서» w c)
     --| 행위: 유효기간 (증명서 c 의 유효기간이 기간 t)
-    act := fun w c => (∃ auto65 : Entity, ((«3년» w auto65) ∧ («유효기간» w c auto65))) }
+    act := fun w c => (∃ auto65 : Entity, ((Quantity.denotes w auto65 (.period { years := 3 })) ∧ («유효기간» w c auto65))) }
 
 --| 출입국관리법 · L001707.A76_5.P3 · 규범 N3 (permission)
 def A76_5.N3 : NormB (Entity × Entity × Entity) :=
@@ -7618,7 +7561,7 @@ def A76_6.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 난민여행증명서발급대상 (외국인 x 가 제76조의5제1항에 따라 난민여행증명서를 발급받았다 (y 는 그 발급 사건)), 외국인 (x 는 외국인), 안전해칠우려 (x 가 대한민국의 안전을 해치는 행위를 할 우려가 있다고 인정됨)
     cond := fun w (x, y, c, e) => (∃ z : Entity, (∃ y : Entity, ((«난민여행증명서발급대상» w y z) ∧ («외국인» w z) ∧ (OT.evaluative "대한민국의 안전을 해치는 행위를 할 우려가 있다고 인정되면" "L001707.A76_6.P2" w z))))
     --| 행위: 명한다 (사건 e 로 x 가 y 에게 반납을 명한다), 기간14일이내 (사건 e 가 정한 기간이 14일 이내 (c 는 기간)), 반납 (사건 e 로 x 가 문서 y 를 반납한다)
-    act := fun w (x, y, c, e) => (∃ z : Entity, (∃ e : Entity, ((«명한다» w e z) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ («기간14일이내» w e c) ∧ (∃ auto67 : Entity, ((«반납/1» w auto67) ∧ Sym.«대상» w e auto67))))) }
+    act := fun w (x, y, c, e) => (∃ z : Entity, (∃ e : Entity, ((«명한다» w e z) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ (Quantity.span .le ({ days := 14 }) w e c) ∧ (∃ auto67 : Entity, ((«반납/1» w auto67) ∧ Sym.«대상» w e auto67))))) }
 
 --| 출입국관리법 · L001707.A76_6.P3 · 규범 N3 (constitutive)
 --| 반납 시점 또는 기한 경과 시점에 효력 상실
@@ -7640,7 +7583,7 @@ def A76_7.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법무부장관 (x 는 법무부장관)
     subject := fun w (x, y, a, e) => («법무부장관» w x)
     --| 조건: 난민인정자 (x 는 「난민법」에 따른 난민인정자), 이의신청 (e 는 x 가 제60조제1항에 따른 이의신청을 한 사건이다), 제61조사유해당 (x 가 제61조제1항에 규정된 사유에 해당한다), 이의신청이유없음 (x 의 이의신청이 이유 없다고 인정되는 경우)
-    cond := fun w (x, y, a, e) => ((«난민인정자» w y) ∧ («이의신청» w a y) ∧ ¬ («제61조사유해당/1» w y) ∧ («이의신청이유없음/2» w a y))
+    cond := fun w (x, y, a, e) => ((«난민인정자» w y) ∧ («이의신청» w a y) ∧ ¬ («□사유해당» (.ref "L001707.A61") w y) ∧ («이의신청이유없음/2» w a y))
     --| 행위: 체류허가 (사건 e 로 개체 y 의 대한민국 체류가 허가됨)
     act := fun w (x, y, a, e) => (∃ e : Entity, ((«체류허가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -7992,7 +7935,7 @@ def A81_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 숙박업자 (x 는 숙박업자)
     subject := fun w (y, c, k) => («숙박업자» w y)
     --| 조건: 숙박외국인 (x 는 단기체류 외국인(숙박외국인)), 자료 (x 는 법무부령으로 정하는 자료(여권 등)), 제공받음 (사건 e 에서 행정기관등의 장 x 가 기본인적정보를 제공받음)
-    cond := fun w (y, c, k) => (∃ x : Entity, ((«숙박외국인» w x) ∧ («자료» w c) ∧ («제공받음» w y c) ∧ («기한12시간이내» w k)))
+    cond := fun w (y, c, k) => (∃ x : Entity, ((«숙박외국인» w x) ∧ («자료» w c) ∧ («제공받음» w y c) ∧ («기한□» (.bound .le (.period { hours := 12 })) w k)))
     --| 행위: 정보통신망제출 (사건 e 에서 x 가 자료 y 를 정보통신망 z 로 제출함), 법무부장관 (x 는 법무부장관), 정보통신망 (x 는 법무부령으로 정한 정보통신망)
     act := fun w (y, c, k) => (∃ z : Entity, (∃ e : Entity, ((«정보통신망제출» w e c z) ∧ Sym.«행위자» w e y ∧ (∃ auto70 : Entity, ((«법무부장관» w auto70) ∧ Sym.«상대방» w e auto70)) ∧ («정보통신망» w z))))
     --| 면제: 부득이제출불가 (통신 장애 등 부득이한 사유)
@@ -8278,9 +8221,9 @@ def A89.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법무부장관 (x 는 법무부장관)
     subject := fun w (x, y, e) => («법무부장관» w x)
     --| 조건: 취소변경허가 (c 는 제8조·제9조·제12조제3항·제13조·제14조·제14조의2·제20조·제21조·제23조~제25조에 따른 허가 등)
-    cond := fun w (x, y, e) => (∃ c : Entity, ((«취소변경허가» w c x) ∧ («제2항절차» w c)))
+    cond := fun w (x, y, e) => (∃ c : Entity, ((«취소변경허가» w c x) ∧ («□절차» (.ref "L001707.A89.P2") w c)))
     --| 행위: 통지사유일시장소 (사유·출석일시·장소를 상대에게 통지함), 출석일7일전 (출석일 7일 전까지)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«통지사유일시장소» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (OT.evaluative "출석일 7일 전까지" "L001707.A89.P3" w e))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«통지사유일시장소» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («출석일□전» (.period { days := 7 }) w e))) }
 
 --| 출입국관리법 · L001707.A89_2.P1 · 규범 N1 (permission)
 --| 제1호 해당 시 취소 의무이므로 1호 범위는 obligation, 나머지는 may. 단일 규범으로 옮기되 조건 분기는 note 에 기록
@@ -8290,7 +8233,7 @@ def A89_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 법무부장관 (x 는 법무부장관)
     subject := fun w (x, y) => («법무부장관» w x)
     --| 조건: 영주자격보유 (x 는 영주자격을 가진 외국인), 부정취득 (사람 x 가 거짓이나 부정한 방법으로 영주자격 e 를 취득함), 중범죄확정 (x 가 법무부령 법률 죄를 범하여 2년 이상 징역·금고가 확정됨 (사건 e)), 최근위반합산3년이상 (x 가 최근 5년 내 법률 위반으로 확정된 형기 합산 3년 이상), 투자조건위반 (x 가 투자 등 조건을 위반함 (대통령령 대상자)), 국익위반행위 (x 가 국가안보·외교·국민경제 등에서 대한민국 국익에 반하는 행위 e 를 함)
-    cond := fun w (x, y) => (∃ e : Entity, ((«영주자격보유» w y) ∧ ((«부정취득» w y e) ∨ (∃ c : Entity, («중범죄확정» w c y)) ∨ («최근위반합산3년이상» w y) ∨ («투자조건위반» w y e) ∨ («국익위반행위» w y e))))
+    cond := fun w (x, y) => (∃ e : Entity, ((«영주자격보유» w y) ∧ ((«부정취득» w y e) ∨ (∃ c : Entity, («중범죄확정» w c y)) ∨ («최근위반합산□» (.bound .ge (.period { years := 3 })) w y) ∨ («투자조건위반» w y e) ∨ («국익위반행위» w y e))))
     --| 행위: 영주자격취소사건 (사건 e 에서 법무부장관 x 가 외국인 y 의 영주자격을 취소함)
     act := fun w (x, y) => (∃ e : Entity, («영주자격취소사건/3» w e x y))
     --| 면제: -
@@ -8625,7 +8568,7 @@ def A101.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 수사기관 (x 는 수사기관 (검사·사법경찰관리)), 출입국관리공무원 (x 는 출입국관리공무원)
     subject := fun w (x, k, a, g) => ((«수사기관» w x) ∧ ¬ («출입국관리공무원» w x))
     --| 조건: 제1항사건 (x 는 제1항에 해당하는 사건), 입건 (기관 x 가 사건 y 를 입건(立件)하였다)
-    cond := fun w (x, k, a, g) => ((«제1항사건» w k) ∧ («입건/1» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k)
+    cond := fun w (x, k, a, g) => ((«□사건» (.ref "L001707.A101.P1") w k) ∧ («입건/1» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k)
     --| 행위: 지체없이 (사건 a 로부터 사건 e 까지 지체 없이 이루어짐), 관할 (x (법원) 는 사건 y 를 관할한다)
     act := fun w (x, k, a, g) => (∃ e : Entity, ((«인계» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e g ∧ Sym.«대상» w e k ∧ (Sym.timely "지체 없이" "L001707.A36.P3" w a e) ∧ («관할» w g k))) }
 
@@ -8719,7 +8662,7 @@ def A105.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 출입국사범, 통고서 (x 는 통고서), 송달받음 (x 가 통고서 y 를 송달받음)
     cond := fun w (x, y, n, a) => ((«출입국사범» w x) ∧ («통고서» w n) ∧ («송달받음» w x n) ∧ («송달시점» w a))
     --| 행위: 범칙금납부 (x 가 범칙금 y 를 낸다), 15일이내 (사건 a 로부터 e 까지 15일 이내)
-    act := fun w (x, y, n, a) => (∃ e : Entity, ((«범칙금납부» w x y) ∧ (Sym.timely "15일 이내" "L001707.A105.P1" w a e))) }
+    act := fun w (x, y, n, a) => (∃ e : Entity, ((«범칙금납부» w x y) ∧ (Quantity.span .le ({ days := 15 }) w a e))) }
 
 --| 출입국관리법 · L001707.A105.P2 · 규범 N2 (obligation)
 --| 제1항 기간 내 미납이 조건
@@ -8783,7 +8726,7 @@ def A93_2.P2 : SanctionB :=
 def A93_3 : SanctionB :=
   { src := "L001707.A93_3", sort := "형벌", imposer := "법원", mandatory := false
     --| 주체: 입국심사미실시입국 (x 가 제12조제1항 또는 제2항을 위반하여 입국심사를 받지 아니하고 입국함), 직무상비밀누설 (x 가 직무상 알게 된 비밀 i 를 다른 사람에게 누설하거나 직무상 목적 외 용도로 이용함 (제91조의2제3항 위반)), 제93조의2제2항위반죄 (x 가 제93조의2제2항 각 호의 죄를 범함 (영리목적 아닌 경우)), 영리목적 (x 는 영리를 목적으로 한 사람)
-    subject := fun w x => (∀ x : Entity, ((∃ i : Entity, ((«입국심사미실시입국» w x) ∧ («입국심사미실시입국» w x))) ∨ (∃ k i : Entity, ((«직무상비밀누설» w x i) ∧ («직무상비밀» w i))) ∨ ((«제93조의2제2항위반죄» w x) ∧ ¬ («영리목적» w x))))
+    subject := fun w x => (∀ x : Entity, ((∃ i : Entity, ((«입국심사미실시입국» w x) ∧ («입국심사미실시입국» w x))) ∨ (∃ k i : Entity, ((«직무상비밀누설» w x i) ∧ («직무상비밀» w i))) ∨ ((«□위반죄» (.ref "L001707.A93_2.P2") w x) ∧ ¬ («영리목적» w x))))
     --| 부과 요건: -
     trigger := fun w x => True
     capOk := fun w x m => True

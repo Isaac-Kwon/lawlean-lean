@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011423
 open Lawlean Lawlean.Sym
 
-opaque «10억원이상» : World → Entity → Prop
-opaque «2인이상» : World → Entity → Prop
-opaque «5년단위/1» : World → Entity → Prop
 opaque «개발하려는자» : World → Entity → Prop
 opaque «검사요청/1» : World → Entity → Prop
 opaque «결과통지/1» : World → Entity → Prop
@@ -63,8 +60,6 @@ opaque «자본시장법249_13» : World → Entity → Prop
 opaque «자산» : World → Entity → Prop
 opaque «자산운용업무위탁/1» : World → Entity → Prop
 opaque «정당한사유없음» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제1항제1호자금» : World → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조사검사자» : World → Entity → Entity → Prop
 opaque «조사의뢰» : World → Entity → Entity → Prop
@@ -79,6 +74,9 @@ opaque «해외농업자원개발투자회사자산만운용» : World → Entit
 opaque «해외산림자원개발활성화» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
+
+opaque «□단위» : Quantity.Value → World → Entity → Prop
+opaque «□자금» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «정하다» : World → Entity → Prop
 
@@ -217,8 +215,6 @@ def «수립등사항».delegated : Delegated Unit :=
 opaque «수립방식» : World → Entity → Prop
 def «수립방식».delegated : Delegated Unit :=
   { src := "L011423.A5.P1", instrument := "대통령령", what := "계획 수립의 방식" }
-
-opaque «5년단위» : World → Entity → Entity → Prop
 
 opaque «목표전략추진» : World → Entity → Prop
 
@@ -1037,7 +1033,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 수립 (사건 e 로 개체 c 를 수립), 해외농업자원개발종합계획 (c 는 해외농업자원개발에 관한 종합계획), 5년단위 (사건 e 가 5년 주기로 이루어짐), 수립방식
-    act := fun w (x, c) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («해외농업자원개발종합계획» w c) ∧ («5년단위» w e c) ∧ («수립방식» w c))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («해외농업자원개발종합계획» w c) ∧ (Quantity.span .le ({ years := 5 }) w e c) ∧ («수립방식» w c))) }
 
 --| 해외농업ㆍ산림자원 개발협력법 · L011423.A5.P1 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity × Entity) :=
@@ -1290,7 +1286,7 @@ def A5_3.N1 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, p) => («농림축산식품부장관» w x)
     --| 조건: 5년단위 (사건 e 가 5년 주기로 이루어짐)
-    cond := fun w (x, p) => («5년단위/1» w p)
+    cond := fun w (x, p) => («□단위» (.period { years := 5 }) w p)
     --| 행위: 수립 (사건 e 로 개체 c 를 수립), 관련 (x 가 y 에 관한 것), 국제농업협력사업 (x 는 국가·지방자치단체·공공기관이 외국의 농업·농촌지역 개발을 위하여 추진하는 대통령령으로 정하는 사업)
     act := fun w (x, p) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (∃ auto7 : Entity, ((«국제농업협력사업» w auto7) ∧ («관련» w p auto7))))) }
 
@@ -1480,7 +1476,7 @@ def A5_4.N9 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산림청장 (x 는 산림청장)
     subject := fun w (x, e, c) => («산림청장» w x)
     --| 조건: 국제산림협력사업종합계획 (x 는 국제산림협력사업에 관한 5년 단위 종합계획), 수립근거 (계획 c 가 제1항에 따라 수립됨)
-    cond := fun w (x, e, c) => ((«국제산림협력사업종합계획» w c) ∧ (∃ auto8 : Entity, ((«제1항» w auto8) ∧ («수립근거» w c auto8))))
+    cond := fun w (x, e, c) => ((«국제산림협력사업종합계획» w c) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.ref "L011423.A5_4.P1")) ∧ («수립근거» w c auto8))))
     --| 행위: 공고 (사건 e 로 계획 c 를 공고)
     act := fun w (x, e, c) => (∃ e2 : Entity, ((«공고» w e2 c) ∧ Sym.«행위자» w e2 x)) }
 
@@ -1564,7 +1560,7 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, k, e) => («공동신고인» w x)
     --| 조건: 해외농업자원개발 (x 는 해외농업자원개발 (L011423.A2.I4)), 공동신고 (x 가 사건 e 에서 공동으로 신고한 것)
-    cond := fun w (x, i, k, e) => ((«해외농업자원개발» w i) ∧ («공동신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («2인이상» w x))
+    cond := fun w (x, i, k, e) => ((«해외농업자원개발» w i) ∧ («공동신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w x (.bound .ge (.count 2 "인"))))
     --| 행위: 농림축산식품부장관 (x 는 농림축산식품부장관), 산림청장 (x 는 산림청장)
     act := fun w (x, i, k, e) => (∃ e2 y : Entity, ((«신고» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 k ∧ ((«농림축산식품부장관» w y) ∨ («산림청장» w y)))) }
 
@@ -1841,7 +1837,7 @@ def A17.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 자본금요건충족 (x 의 자본금이 10억원 이상이다)
-    act := fun w x => ((«자본금요건충족» w x) ∧ («10억원이상» w x)) }
+    act := fun w x => ((«자본금요건충족» w x) ∧ (Quantity.denotes w x (.bound .ge (.money 1000000000)))) }
 
 --| 해외농업ㆍ산림자원 개발협력법 · L011423.A17.P3 · 규범 N2 (permission)
 --| 자본시장법 제42조제4항 배제, 대통령령 방법으로 위탁계약 체결
@@ -2106,7 +2102,7 @@ def A25.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, i, e) => («정부» w x)
     --| 조건: 실패상환불능 (사업 i 의 실패로 융자금 상환이 불가능함 (대상 자금을 융자받은 사업자 x))
-    cond := fun w (x, i, e) => (∃ y : Entity, ((«사업자» w y) ∧ («제1항제1호자금» w i y) ∧ («실패상환불능» w i y)))
+    cond := fun w (x, i, e) => (∃ y : Entity, ((«사업자» w y) ∧ («□자금» (.ref "L011423.A25.P1.I1") w i y) ∧ («실패상환불능» w i y)))
     --| 행위: 원리금면제 (사건 e: 정부가 원리금을 면제함 (대상 x))
     act := fun w (x, i, e) => (∃ e : Entity, ((«원리금면제/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 

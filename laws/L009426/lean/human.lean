@@ -521,7 +521,7 @@ def A16.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 명세 (위원회의 활동 경과 및 예산사용 명세), 활동종료 (위원회의 활동이 끝났다는 사건)
     cond := fun w (x, c, a, e) => ((«명세» w c) ∧ («활동종료» w a) ∧ Sym.«행위자» w a x)
     --| 행위: 백서 (백서(白書) 문서), 백서정리 (사건 e 로 개체 c(활동 경과·예산사용 명세)를 백서로 정리한다), 30일이내 (활동종료 사건 a 로부터 공개 사건 e 까지 30일 이내), 백서공개 (사건 e 로 백서 c 를 공개한다)
-    act := fun w (x, c, a, e) => (∃ b : Entity, ((«백서» w b) ∧ («백서정리» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e b ∧ (Sym.timely "30일 이내" "L009426.A16" w a e) ∧ («백서공개» w e b))) }
+    act := fun w (x, c, a, e) => (∃ b : Entity, ((«백서» w b) ∧ («백서정리» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ Sym.«내용» w e b ∧ (Quantity.span .le ({ days := 30 }) w a e) ∧ («백서공개» w e b))) }
 
 --| 대통령직 인수에 관한 법률 · L009426.A15 · 간주 «공무원»
 def A15.P1 : Deeming :=

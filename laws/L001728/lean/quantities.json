@@ -1,0 +1,161 @@
+{
+ "counts": {
+  "ref_unresolved": 2,
+  "typed": 6,
+  "typed_generic": 5,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "매년1일4월1일7월1일10월1일",
+   "owner": "A4.N1",
+   "src": "L001728.A4.P1",
+   "status": "typed",
+   "stem": "매년□□□□",
+   "values": [
+    {
+     "days": 1,
+     "t": "period"
+    },
+    {
+     "day": 1,
+     "month": 4,
+     "t": "day"
+    },
+    {
+     "day": 1,
+     "month": 7,
+     "t": "day"
+    },
+    {
+     "day": 1,
+     "month": 10,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "매월1일",
+   "owner": "A4.N2",
+   "reason": "digits not understood: '1'",
+   "src": "L001728.A4.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "민법32조설립법인",
+   "owner": "A11.N1",
+   "ref": {
+    "art": 32,
+    "law_unresolved": true
+   },
+   "src": "L001728.A11",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "상법452조적용",
+   "owner": "A26.N1",
+   "ref": {
+    "art": 452,
+    "law_unresolved": true
+   },
+   "src": "L001728.A26",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3년이내",
+   "owner": "A30.N3",
+   "src": "L001728.A30.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제37조제1항적용",
+   "owner": "A30.N5",
+   "src": "L001728.A30.P4",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001728.A37.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제37조제1항적용",
+   "owner": "A30.N5",
+   "src": "L001728.A30.P4",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001728.A37.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제25조적용",
+   "owner": "A32.N1",
+   "src": "L001728.A32",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001728.A25"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제27조적용",
+   "owner": "A32.N1",
+   "src": "L001728.A32",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001728.A27"
+    }
+   ]
+  }
+ ]
+}

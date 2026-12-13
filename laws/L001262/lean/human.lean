@@ -7,13 +7,7 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001262
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
 opaque «1동의건물» : World → Entity → Prop
-opaque «2개월» : World → Entity → Prop
-opaque «2년이내» : World → Entity → Prop
-opaque «4분의3이상구성원» : World → Entity → Prop
-opaque «4분의3이상의결권» : World → Entity → Prop
-opaque «6개월» : World → Entity → Prop
 opaque «개최» : World → Entity → Prop
 opaque «건물관리사항» : World → Entity → Prop
 opaque «건물명도» : World → Entity → Prop
@@ -38,7 +32,6 @@ opaque «관리인없음» : World → Entity → Prop
 opaque «구분소유권과대지사용권» : World → Entity → Prop
 opaque «구분소유자/2» : World → Entity → Entity → Prop
 opaque «구분소유자들사이사항» : World → Entity → Prop
-opaque «구분소유자의5분의4이상결의/1» : World → Entity → Prop
 opaque «귀속» : World → Entity → Entity → Prop
 opaque «규약임기/1» : World → Entity → Prop
 opaque «규약정함/2» : World → Entity → Entity → Prop
@@ -93,11 +86,6 @@ opaque «적용» : World → Entity → Entity → Prop
 opaque «적용받음» : World → Entity → Prop
 opaque «점유자/1» : World → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
-opaque «제11조부터제18조» : World → Entity → Prop
-opaque «제1항신청/1» : World → Entity → Prop
-opaque «제3조제3항» : World → Entity → Prop
-opaque «제4항매도자» : World → Entity → Entity → Prop
-opaque «제5조제1항행위» : World → Entity → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
 opaque «조정/1» : World → Entity → Prop
 opaque «조정위원회위원» : World → Entity → Prop
@@ -128,6 +116,33 @@ opaque «형평유지/1» : World → Entity → Prop
 opaque «회답» : World → Entity → Prop
 opaque «회피/1» : World → Entity → Prop
 opaque «효력» : World → Entity → Entity → Prop
+
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□구성원» : Quantity.Value → World → Entity → Prop
+opaque «□기간» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□단서경우» : Quantity.Value → World → Entity → Prop
+opaque «□매도자» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□본문경우» : Quantity.Value → World → Entity → Prop
+opaque «□부터□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□비율» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□신고» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□신청» : Quantity.Value → World → Entity → Prop
+opaque «□용도» : Quantity.Value → World → Entity → Prop
+opaque «□의결권» : Quantity.Value → World → Entity → Prop
+opaque «□의경우» : Quantity.Value → World → Entity → Prop
+opaque «□청구후지체» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당구분소유자» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «구분소유자□» : Quantity.Value → World → Entity → Prop
+opaque «구분소유자□결의» : Quantity.Value → World → Entity → Prop
+opaque «구분소유자□연서» : Quantity.Value → World → Entity → Entity → Prop
+opaque «구분소유자의□결의» : Quantity.Value → World → Entity → Prop
+opaque «연간□» : Quantity.Value → World → Entity → Prop
+opaque «의결권□결의» : Quantity.Value → World → Entity → Prop
+opaque «재판확정일□경과» : Quantity.Value → World → Entity → Prop
+opaque «회계연도후□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «민법267조적용» : World → Entity → Entity → Prop
 
 opaque «독립건물사용가능» : World → Entity → Prop
 
@@ -293,10 +308,6 @@ opaque «공유속함» : World → Entity → Entity → Prop
 
 opaque «공유규정적용» : World → Entity → Entity → Prop
 
-opaque «제12조» : World → Entity → Prop
-
-opaque «제17조» : World → Entity → Prop
-
 opaque «사용» : World → Entity → Entity → Prop
 
 opaque «용도에따른» : World → Entity → Entity → Prop
@@ -314,8 +325,6 @@ opaque «면적포함» : World → Entity → Entity → Prop
 opaque «면적있음» : World → Entity → Prop
 
 opaque «공용하는» : World → Entity → Entity → Prop
-
-opaque «제1항의경우» : World → Entity → Prop
 
 opaque «지분처분» : World → Entity → Entity → Prop
 
@@ -363,17 +372,9 @@ opaque «사기» : World → Entity → Entity → Prop
 
 opaque «결의집회» : World → Entity → Prop
 
-opaque «구분소유자5분의4이상결의» : World → Entity → Prop
-
-opaque «의결권5분의4이상결의» : World → Entity → Prop
-
 opaque «결정사항» : World → Entity → Entity → Prop
 
 opaque «휴양콘도미니엄운영» : World → Entity → Prop
-
-opaque «구분소유자3분의2이상결의» : World → Entity → Prop
-
-opaque «의결권3분의2이상결의» : World → Entity → Prop
 
 opaque «정할사항» : World → Entity → Entity → Prop
 
@@ -393,10 +394,6 @@ opaque «대지사용권변경사항» : World → Entity → Prop
 
 opaque «규약정한사항» : World → Entity → Prop
 
-opaque «제48조준용» : World → Entity → Prop
-
-opaque «제49조준용» : World → Entity → Prop
-
 opaque «통상결의» : World → Entity → Entity → Prop
 
 opaque «공용부분관리사항» : World → Entity → Prop
@@ -406,10 +403,6 @@ opaque «통지달리정함» : World → Entity → Prop
 opaque «특별영향사항» : World → Entity → Prop
 
 opaque «동의받음» : World → Entity → Entity → Prop
-
-opaque «제15조제1항본문경우» : World → Entity → Prop
-
-opaque «제15조의2경우» : World → Entity → Prop
 
 opaque «준용규정» : World → Entity → Entity → Prop
 
@@ -477,14 +470,6 @@ opaque «구분소유자둘이상전유부분» : World → Entity → Prop
 
 opaque «전유부분처분대지사용권» : World → Entity → Entity → Prop
 
-opaque «제12조비율» : World → Entity → Entity → Prop
-
-opaque «제1항단서경우» : World → Entity → Prop
-
-opaque «제20조2항본문경우» : World → Entity → Prop
-
-opaque «민법267조적용» : World → Entity → Entity → Prop
-
 opaque «의무» : World → Entity → Prop
 
 opaque «이행» : World → Entity → Entity → Prop
@@ -496,8 +481,6 @@ opaque «건물관리필요» : World → Entity → Entity → Prop
 opaque «대표» : World → Entity → Entity → Prop
 
 opaque «구분소유자수» : World → Entity → Entity → Prop
-
-opaque «10인이상» : World → Entity → Prop
 
 opaque «관리인선임» : World → Entity → Entity → Prop
 
@@ -601,13 +584,9 @@ opaque «회계감사» : World → Entity → Entity → Prop
 
 opaque «감사인» : World → Entity → Prop
 
-opaque «연간1회이상» : World → Entity → Prop
-
 opaque «집회결의회계감사불요» : World → Entity → Entity → Prop
 
 opaque «직접행사통지» : World → Entity → Entity → Prop
-
-opaque «구분소유자5분의1연서» : World → Entity → Entity → Prop
 
 opaque «전유부분수50이상150미만» : World → Entity → Prop
 
@@ -650,8 +629,6 @@ opaque «관리위원회설치» : World → Entity → Entity → Prop
 opaque «감독» : World → Entity → Entity → Prop
 
 opaque «사무집행» : World → Entity → Entity → Prop
-
-opaque «제25조행위» : World → Entity → Entity → Prop
 
 opaque «결의거침» : World → Entity → Entity → Entity → Prop
 
@@ -785,8 +762,6 @@ opaque «정기관리단집회» : World → Entity → Prop
 opaque «회계연도종료» : World → Entity → Prop
 
 opaque «관리단집회소집» : World → Entity → Entity → Prop
-
-opaque «구분소유자5분의1이상» : World → Entity → Prop
 
 opaque «정수» : World → Entity → Prop
 
@@ -936,11 +911,7 @@ opaque «청구결의» : World → Entity → Entity → Prop
 
 opaque «재판확정경매신청가능» : World → Entity → Entity → Prop
 
-opaque «재판확정일6개월경과» : World → Entity → Prop
-
 opaque «경락인자격» : World → Entity → Entity → Prop
-
-opaque «제1항해당구분소유자» : World → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
 
@@ -953,8 +924,6 @@ opaque «건물멸실» : World → Entity → Prop
 opaque «재건축결의» : World → Entity → Entity → Prop
 
 opaque «구분소유자승낙» : World → Entity → Entity → Prop
-
-opaque «구분소유자의5분의4이상결의» : World → Entity → Entity → Prop
 
 opaque «휴양콘도재건축» : World → Entity → Prop
 
@@ -1252,8 +1221,6 @@ opaque «대위신청» : World → Entity → Entity → Prop
 
 opaque «건물소유자» : World → Entity → Entity → Prop
 
-opaque «제1항신청» : World → Entity → Entity → Prop
-
 opaque «건축물대장등록사항변경» : World → Entity → Prop
 
 opaque «변경등록신청» : World → Entity → Entity → Prop
@@ -1261,8 +1228,6 @@ opaque «변경등록신청» : World → Entity → Entity → Prop
 opaque «1동건물표시사항» : World → Entity → Prop
 
 opaque «전유부분소유자» : World → Entity → Entity → Prop
-
-opaque «제1항기간» : World → Entity → Entity → Prop
 
 opaque «신청서» : World → Entity → Prop
 
@@ -1276,8 +1241,6 @@ opaque «건물도면첨부» : World → Entity → Entity → Prop
 
 --| 집합건물의 소유 및 관리에 관한 법률 · L001262.A1_2.P1 · 정의 «구분점포»
 opaque «구분점포» : World → Entity → Prop
-
-opaque «제1조의2제1항제1호용도» : World → Entity → Prop
 
 opaque «용도변경» : World → Entity → Entity → Prop
 
@@ -1324,8 +1287,6 @@ opaque «일반건축물대장등록» : World → Entity → Entity → Prop
 opaque «등록거부사유통지» : World → Entity → Entity → Entity → Prop
 
 opaque «신고인» : World → Entity → Entity → Prop
-
-opaque «제56조신고» : World → Entity → Entity → Prop
 
 opaque «징역» : World → Entity → Prop
 
@@ -1670,9 +1631,9 @@ def A10.N2 : NormB (Entity) :=
     --| 조건: 공용부분 (x 는 전유부분 외의 건물부분, 전유부분에 속하지 않는 부속물, 또는 규약·공정증서로 공용부분이 된 부속 건물)
     cond := fun w x => («공용부분» w x)
     --| 행위: 공유규정적용 (공유 y 에 제11조부터 제18조까지의 규정이 적용된다)
-    act := fun w x => (∃ auto1 : Entity, ((«제11조부터제18조» w auto1) ∧ («공유규정적용» w x auto1)))
+    act := fun w x => (∃ auto1 : Entity, ((«□부터□» (.ref "L001262.A11") (.ref "L001262.A18") w auto1) ∧ («공유규정적용» w x auto1)))
     --| 면제: 제12조 (x 는 제12조 (공유자의 지분권)), 제17조 (x 는 제17조 (공용부분의 부담·수익)), 규약정함 (x 는 규약으로 달리 정한 사항), 규약 (x 는 구분소유자들의 관리·사용에 관한 규약)
-    exempt := fun w x => (∃ b : Entity, (((«제12조» w b) ∨ («제17조» w b)) ∧ (∃ auto2 : Entity, ((«규약» w auto2) ∧ («규약정함/2» w auto2 b))))) }
+    exempt := fun w x => (∃ b : Entity, (((Quantity.denotes w b (.ref "L001262.A12")) ∨ (Quantity.denotes w b (.ref "L001262.A17"))) ∧ (∃ auto2 : Entity, ((«규약» w auto2) ∧ («규약정함/2» w auto2 b))))) }
 
 --| 집합건물의 소유 및 관리에 관한 법률 · L001262.A11 · 규범 N1 (permission)
 --| 각 공유자가 공용부분을 그 용도에 따라 사용할 수 있다는 허용. '공유자(x,y)' 는 물건 y 의 공유자 x; 조건에서 y 를 공용부분으로 한정함
@@ -1706,7 +1667,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 면적있음 (u 는 면적이 있는 것)
     subject := fun w (u, y, a) => ((«일부공용부분» w u) ∧ («면적있음» w u))
     --| 조건: 제1항의경우 (u 가 제1항의 경우에 해당함)
-    cond := fun w (u, y, a) => («제1항의경우» w u)
+    cond := fun w (u, y, a) => («□의경우» (.ref "L001262.A12.P1") w u)
     --| 행위: 공용하는 (y 는 공용부분 u 를 공용하는 구분소유자), 일부공용면적배분 (공용부분 u 의 면적 a 가 구분소유자 y 에게 전유부분 면적 비율에 따라 배분됨), 면적포함 (배분된 면적 a 가 구분소유자 y 의 전유부분 면적에 포함됨)
     act := fun w (u, y, a) => (∀ y : Entity, ((«공용하는» w y u) → ((«일부공용면적배분» w u y a) ∧ («면적포함» w a y)))) }
 
@@ -1804,9 +1765,9 @@ def A15_2.N1 : NormB (Entity × Entity) :=
     --| 조건: 결의집회 (x 는 관리단집회에서 이뤄진 결의), 정할사항 (c 는 결의에서 정해야 하는 사항 (각 호 항목))
     cond := fun w (e, c) => ((«결의집회» w e) ∧ («정할사항» w e c))
     --| 행위: 구분소유자5분의4이상결의 (x 결의가 구분소유자 5분의 4 이상의 결의임), 의결권5분의4이상결의 (x 결의가 의결권 5분의 4 이상의 결의임), 결정사항 (c 는 결의로 결정되는 권리변동 공용부분 변경 사항)
-    act := fun w (e, c) => (((«구분소유자5분의4이상결의» w e) ∧ («의결권5분의4이상결의» w e)) → («결정사항» w e c))
+    act := fun w (e, c) => (((«구분소유자□결의» (.bound .ge (.ratio (mkRat 4 5))) w e) ∧ («의결권□결의» (.bound .ge (.ratio (mkRat 4 5))) w e)) → («결정사항» w e c))
     --| 면제: 휴양콘도미니엄운영 (x 는 관광진흥법 제3조제1항제2호나목 휴양 콘도미니엄업 운영을 위한 휴양 콘도미니엄의 권리변동 공용부분 변경), 구분소유자3분의2이상결의 (x 결의가 구분소유자 3분의 2 이상의 결의임), 의결권3분의2이상결의 (x 결의가 의결권 3분의 2 이상의 결의임)
-    exempt := fun w (e, c) => ((«휴양콘도미니엄운영» w e) ∧ ((«구분소유자3분의2이상결의» w e) ∧ («의결권3분의2이상결의» w e))) }
+    exempt := fun w (e, c) => ((«휴양콘도미니엄운영» w e) ∧ ((«구분소유자□결의» (.bound .ge (.ratio (mkRat 2 3))) w e) ∧ («의결권□결의» (.bound .ge (.ratio (mkRat 2 3))) w e))) }
 
 --| 집합건물의 소유 및 관리에 관한 법률 · L001262.A15_2.P2 · 규범 N2 (obligation)
 def A15_2.N2 : NormB (Entity × Entity) :=
@@ -1925,7 +1886,7 @@ def A16.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k) => True
     --| 조건: 공용부분관리사항 (x 는 공용부분의 관리에 관한 사항), 제15조제1항본문경우 (제15조제1항 본문에 해당하는 경우), 제15조의2경우 (제15조의2에 해당하는 경우)
-    cond := fun w (x, k) => ((«공용부분관리사항» w x) ∧ ¬ («제15조제1항본문경우» w x) ∧ ¬ («제15조의2경우» w x))
+    cond := fun w (x, k) => ((«공용부분관리사항» w x) ∧ ¬ («□본문경우» (.ref "L001262.A15.P1") w x) ∧ ¬ («□경우» (.ref "L001262.A15_2") w x))
     --| 행위: 통상결의 (사건 k 가 공용부분 관리 사항 x 를 제38조제1항에 따른 통상의 집회결의로 결정함)
     act := fun w (x, k) => (∃ e : Entity, («통상결의» w e x)) }
 
@@ -1960,7 +1921,7 @@ def A16.N4 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => True
     --| 조건: 제15조제1항본문경우 (제15조제1항 본문에 해당하는 경우)
-    cond := fun w (x, y) => («제15조제1항본문경우» w x)
+    cond := fun w (x, y) => («□본문경우» (.ref "L001262.A15.P1") w x)
     --| 행위: 준용규정 (규정 y 를 x 의 상황에 맞게 준용함)
     act := fun w (x, y) => (∃ r : Entity, («준용규정» w r y)) }
 
@@ -2091,7 +2052,7 @@ def A20.N4 : NormB (Entity × Entity) :=
     --| 주체: 구분소유자 (x 는 구분소유권을 가지는 자)
     subject := fun w (x, y) => («구분소유자» w x)
     --| 조건: 규약달리정함 (x 는 규약으로 분리처분금지를 달리 정한 경우)
-    cond := fun w (x, y) => ((«규약달리정함» w x) ∧ («제3조제3항» w y))
+    cond := fun w (x, y) => ((«규약달리정함» w x) ∧ (Quantity.denotes w y (.ref "L001262.A3.P3")))
     --| 행위: 준용 (x 규정을 y 상황에 필요한 읽기 변경을 두고 준용)
     act := fun w (x, y) => («준용» w y x) }
 
@@ -2105,7 +2066,7 @@ def A21.N1 : NormB (Entity × Entity) :=
     --| 조건: 구분소유자둘이상전유부분 (x 가 둘 이상의 전유부분을 소유함)
     cond := fun w (x, e) => («구분소유자둘이상전유부분» w x)
     --| 행위: 전유부분처분대지사용권 (x 는 전유부분 y 의 처분에 따르는 대지사용권), 제12조비율 (c 는 제12조에 규정된 지분 비율에 따른 것)
-    act := fun w (x, e) => (∃ c : Entity, ((«전유부분처분대지사용권» w x c) ∧ («제12조비율» w c x)))
+    act := fun w (x, e) => (∃ c : Entity, ((«전유부분처분대지사용권» w x c) ∧ («□비율» (.ref "L001262.A12") w c x)))
     --| 면제: 규약달리정함 (x 는 규약으로 분리처분금지를 달리 정한 경우)
     exempt := fun w (x, e) => («규약달리정함» w x) }
 
@@ -2117,7 +2078,7 @@ def A21.N2 : NormB (Entity) :=
     --| 주체: 구분소유자 (x 는 구분소유권을 가지는 자)
     subject := fun w x => («구분소유자» w x)
     --| 조건: 제1항단서경우 (x 가 제1항 단서의 경우에 해당함)
-    cond := fun w x => («제1항단서경우» w x)
+    cond := fun w x => («□단서경우» (.ref "L001262.A21.P1") w x)
     --| 행위: -
     act := fun w x => True }
 
@@ -2129,7 +2090,7 @@ def A22.N1 : NormB (Entity × Entity) :=
     --| 주체: 대지사용권 (x 는 구분소유자가 전유부분을 소유하기 위하여 건물의 대지에 대해 가지는 권리)
     subject := fun w (x, i) => («대지사용권» w x)
     --| 조건: 제20조2항본문경우 (x 가 제20조제2항 본문에 해당하는 경우 (전유부분과 분리한 대지사용권 처분 관련))
-    cond := fun w (x, i) => («제20조2항본문경우» w i)
+    cond := fun w (x, i) => («□본문경우» (.ref "L001262.A20.P2") w i)
     --| 행위: 민법267조적용 (사건 e 에서 민법 제267조(제278조 준용 포함)가 적용됨)
     act := fun w (x, i) => ¬ (∃ e : Entity, («민법267조적용» w e i)) }
 
@@ -2153,7 +2114,7 @@ def A24.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 관리단
     subject := fun w (x, i, k, m) => («관리단» w x)
     --| 조건: 구분소유자수 (건물 i 의 구분소유자 수가 k 이다), 10인이상 (x 는 10인 이상이다)
-    cond := fun w (x, i, k, m) => ((«구분소유자수» w x k) ∧ («10인이상» w k))
+    cond := fun w (x, i, k, m) => ((«구분소유자수» w x k) ∧ (Quantity.denotes w k (.bound .ge (.count 10 "인"))))
     --| 행위: 관리인 (x 는 관리단의 관리인), 관리인선임 (관리인 m 이 관리단 x 에 대하여 선임된다), 대표 (관리인 m 이 관리단 x 를 대표한다), 사무집행 (관리인 x 가 사무 집행 y 를 한다 (이 법 또는 규약으로 정한 것))
     act := fun w (x, i, k, m) => ((«관리인» w m) ∧ («관리인선임» w m x) ∧ («대표» w m x) ∧ («사무집행» w m x)) }
 
@@ -2354,7 +2315,7 @@ def A26_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k, e) => True
     --| 행위: 회계감사 (c 는 건물 k 에 대한 회계감사), 연간1회이상 (사건 e 가 연 1회 이상 반복되는 것)
-    act := fun w (x, k, e) => (∃ e c : Entity, ((«회계감사» w c k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c ∧ («연간1회이상» w e)))
+    act := fun w (x, k, e) => (∃ e c : Entity, ((«회계감사» w c k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c ∧ («연간□» (.bound .ge (.count 1 "회")) w e)))
     --| 면제: 집회결의회계감사불요 (집회 l 에서 구분소유자 3분의2 이상 및 의결권 3분의2 이상이 회계감사를 받지 않기로 결의한 연도 y)
     exempt := fun w (x, k, e) => (∃ l : Entity, ((«집회결의회계감사불요» w l k) ∧ Sym.«행위자» w e x)) }
 
@@ -2378,7 +2339,7 @@ def A26_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리관계 (x 는 건물 y 의 관리인), 전유부분50이상150미만 (x 는 전유부분이 50 이상 150 미만인 건물)
     subject := fun w (x, k, e) => ((«관리관계» w x k) ∧ («전유부분50이상150미만» w k))
     --| 조건: 구분소유자5분의1연서 (구분소유자 5분의 1 이상이 회계감사를 연서하여 요구)
-    cond := fun w (x, k, e) => (∃ y : Entity, («구분소유자5분의1연서» w y k))
+    cond := fun w (x, k, e) => (∃ y : Entity, («구분소유자□연서» (.ratio (mkRat 1 5)) w y k))
     --| 행위: 회계감사 (c 는 건물 k 에 대한 회계감사)
     act := fun w (x, k, e) => (∃ e c : Entity, ((«회계감사» w c k) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c)) }
 
@@ -2389,7 +2350,7 @@ def A26_2.N4 : NormB (Entity × Entity) :=
     --| 주체: 전유부분점유 (점유자 p 가 구분소유자 u 의 승낙으로 전유부분을 점유한다), 승낙 (x 는 청약에 대한 승낙)
     subject := fun w (p, y) => ((«전유부분점유» w p y) ∧ («승낙/2» w y p))
     --| 조건: 구분소유자5분의1연서 (구분소유자 5분의 1 이상이 회계감사를 연서하여 요구)
-    cond := fun w (p, y) => (∃ k : Entity, («구분소유자5분의1연서» w y k))
+    cond := fun w (p, y) => (∃ k : Entity, («구분소유자□연서» (.ratio (mkRat 1 5)) w y k))
     --| 행위: 연서대리 (점유자 x 가 구분소유자 y 를 대신하여 연서)
     act := fun w (p, y) => (∃ e : Entity, ((«연서대리» w e p) ∧ Sym.«행위자» w e p ∧ Sym.«대상» w e y)) }
 
@@ -2460,7 +2421,7 @@ def A26_3.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 관리인 (x 는 관리단의 관리인)
     subject := fun w (x, y, v, a) => («관리인» w x)
     --| 조건: 관리단, 관리위원회설치됨 (x 인 관리단에 제1항에 따라 관리위원회가 설치됨), 관리인 (x 는 관리단의 관리인), 제25조행위 (관리인 x 가 행위 y 를 한다 (제25조제1항 각 호의 행위))
-    cond := fun w (x, y, v, a) => ((«관리단» w y) ∧ («관리위원회설치됨» w y) ∧ («관리인» w x) ∧ («제25조행위» w x a))
+    cond := fun w (x, y, v, a) => ((«관리단» w y) ∧ («관리위원회설치됨» w y) ∧ («관리인» w x) ∧ («□행위» (.ref "L001262.A25") w x a))
     --| 행위: 결의거침 (관리인 x 가 행위 y 를 하기 전에 관리위원회 z 의 결의를 거침), 관리위원회 (x 는 관리위원회), 관리위원회설치 (관리단 x 가 관리위원회 y 를 둔 상태)
     act := fun w (x, y, v, a) => (∃ e z : Entity, ((«결의거침» w x a z) ∧ («관리위원회» w z) ∧ («관리위원회설치» w y z)))
     --| 면제: 규약정함 (x 는 규약으로 달리 정한 사항)
@@ -2730,7 +2691,7 @@ def A32.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 관리단, 관리인 (x 는 관리단의 관리인), 회계연도종료 (y 는 회계연도 종료 시점)
     cond := fun w (x, e, y) => (∃ z : Entity, ((«관리단» w z) ∧ («관리인» w x) ∧ («회계연도종료» w y)))
     --| 행위: 정기관리단집회 (e 는 정기 관리단집회), 소집 (x 가 집회·위원회 y 를 소집함), 회계연도후3개월이내 (사건 a 가 y 이후 3개월 이내에 일어남)
-    act := fun w (x, e, y) => (∃ e : Entity, ((«정기관리단집회» w e) ∧ («소집/1» w e) ∧ Sym.«행위자» w e x ∧ (Sym.timely "회계연도 종료 후 3개월 이내" "L001262.A32" w y e))) }
+    act := fun w (x, e, y) => (∃ e : Entity, ((«정기관리단집회» w e) ∧ («소집/1» w e) ∧ Sym.«행위자» w e x ∧ («회계연도후□» (.bound .le (.period { months := 3 })) w y e))) }
 
 --| 집합건물의 소유 및 관리에 관한 법률 · L001262.A33.P1 · 규범 N1 (power)
 def A33.N1 : NormB (Entity × Entity) :=
@@ -2750,7 +2711,7 @@ def A33.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리인 (x 는 관리단의 관리인)
     subject := fun w (x, y, e) => («관리인» w x)
     --| 조건: 구분소유자 (x 는 구분소유권을 가지는 자), 구분소유자5분의1이상 (x 는 구분소유자 전체의 5분의 1 이상 (집합)), 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 회의목적구체화 (e 의 청구가 회의 목적 사항을 구체적으로 밝힌 것)
-    cond := fun w (x, y, e) => ((«구분소유자» w y) ∧ («구분소유자5분의1이상» w y) ∧ («청구/2» w e y) ∧ (Sym.evaluative2 "회의의 목적 사항을 구체적으로 밝혀" "L001262.A33.P2" w e y))
+    cond := fun w (x, y, e) => ((«구분소유자» w y) ∧ («구분소유자□» (.bound .ge (.ratio (mkRat 1 5))) w y) ∧ («청구/2» w e y) ∧ (Sym.evaluative2 "회의의 목적 사항을 구체적으로 밝혀" "L001262.A33.P2" w e y))
     --| 행위: 관리단집회 (x 는 관리단집회), 관리단집회소집 (e 는 관리단집회 소집 행위, x 는 소집하는 자)
     act := fun w (x, y, e) => (∃ b : Entity, ((«관리단집회» w b) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («관리단집회소집» w e x))) }
 
@@ -2772,7 +2733,7 @@ def A33.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 구분소유자 (x 는 구분소유권을 가지는 자)
     subject := fun w (y, e, s) => («구분소유자» w y)
     --| 조건: 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 제2항청구후지체 (청구 후 1주일 내에), 소집통지절차 (e 는 청구일부터 2주일 이내 날을 관리단집회일로 하는 소집통지 절차)
-    cond := fun w (y, e, s) => ((«청구/2» w e y) ∧ (Sym.timely "청구 후 1주일 내에" "L001262.A33.P3" w e s) ∧ ¬ (∃ t : Entity, («소집통지절차» w t e)))
+    cond := fun w (y, e, s) => ((«청구/2» w e y) ∧ («□청구후지체» (.ref "L001262.A33.P2") w e s) ∧ ¬ (∃ t : Entity, («소집통지절차» w t e)))
     --| 행위: 법원허가 (e 는 법원의 허가, x 는 허가받는 자), 관리단집회 (x 는 관리단집회), 관리단집회소집 (e 는 관리단집회 소집 행위, x 는 소집하는 자)
     act := fun w (y, e, s) => ((«법원허가» w s y) ∧ (∃ b : Entity, ((«관리단집회» w b) ∧ («관리단집회소집» w s y) ∧ Sym.«대상» w s b))) }
 
@@ -2781,7 +2742,7 @@ def A33.N5 : NormB (Entity × Entity) :=
   { src := "L001262.A33.P4"
     kind := .permission
     --| 주체: 구분소유자5분의1이상 (x 는 구분소유자 전체의 5분의 1 이상 (집합))
-    subject := fun w (y, b) => («구분소유자5분의1이상» w y)
+    subject := fun w (y, b) => («구분소유자□» (.bound .ge (.ratio (mkRat 1 5))) w y)
     --| 조건: 관리인부재 (관리인이 없는 상태)
     cond := fun w (y, b) => («관리인부재» w y)
     --| 행위: 관리단집회소집 (e 는 관리단집회 소집 행위, x 는 소집하는 자)
@@ -3026,7 +2987,7 @@ def A42_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 구분소유자 (x 는 구분소유권을 가지는 자)
     subject := fun w (x, k) => («구분소유자» w x)
     --| 조건: 집회결의 (x 는 관리단집회의 결의에 따라 수행되는 사항 (y 는 결의)), 소집절차위반 (k 의 소집 절차 또는 결의 방법이 법령 또는 규약에 위반됨), 현저불공정 (현저하게 불공정한 경우), 결의내용위배 (k 의 결의 내용이 법령 또는 규약에 위배됨), 결의사실인지 (x 가 사건 k 의 결의 사실을 안 날), 6개월이내 (사실을 안 날부터 6개월 이내에), 1년이내 (결의한 날부터 1년 이내에)
-    cond := fun w (x, k) => (∃ a e : Entity, ((«집회결의/1» w k) ∧ ((«소집절차위반» w k) ∨ (OT.evaluative "현저하게 불공정한 경우" "L001262.A42_2.I1" w k) ∨ («결의내용위배» w k)) ∧ («결의사실인지/3» w a x k) ∧ (Sym.timely "사실을 안 날부터 6개월 이내에" "L001262.A42_2" w a e) ∧ (Sym.timely "결의한 날부터 1년 이내에" "L001262.A42_2" w k e)))
+    cond := fun w (x, k) => (∃ a e : Entity, ((«집회결의/1» w k) ∧ ((«소집절차위반» w k) ∨ (OT.evaluative "현저하게 불공정한 경우" "L001262.A42_2.I1" w k) ∨ («결의내용위배» w k)) ∧ («결의사실인지/3» w a x k) ∧ (Quantity.span .le ({ months := 6 }) w a e) ∧ (Quantity.span .le ({ years := 1 }) w k e)))
     --| 행위: 결의취소소제기 (x 가 사건 k 에 대해 결의취소의 소를 제기함)
     act := fun w (x, k) => (∃ e : Entity, («결의취소소제기/3» w e x k)) }
 
@@ -3038,7 +2999,7 @@ def A43.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리인 (x 는 관리단의 관리인)
     subject := fun w (x, i, k) => ((«관리인» w x) ∨ («지정구분소유자» w x))
     --| 조건: 구분소유자 (x 는 구분소유권을 가지는 자), 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐))
-    cond := fun w (x, i, k) => ((«구분소유자» w i) ∧ («행위» w k) ∧ («제5조제1항행위» w k i))
+    cond := fun w (x, i, k) => ((«구분소유자» w i) ∧ («행위» w k) ∧ («□행위» (.ref "L001262.A5.P1") w k i))
     --| 행위: 정지청구 (x 가 y 에 대해 정지 등 조치를 청구한다), 공동이익위함 (구분소유자 공동의 이익을 위함)
     act := fun w (x, i, k) => ((«정지청구» w x k) ∧ (OT.evaluative "구분소유자 공동의 이익을 위하여" "L001262.A43.P1" w x))
     --| 대체 이행: 정지 (x 가 행위 y 를 정지한다), 제거 (사건 e 는 개체 y 를 없애는 행위), 예방조치 (x 가 행위 y 의 예방에 필요한 조치를 한다)
@@ -3123,7 +3084,7 @@ def A45.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리인또는지정구분소유자 (x 는 관리인 또는 관리단집회 결의로 지정된 구분소유자)
     subject := fun w (x, y, k) => («관리인또는지정구분소유자» w x)
     --| 조건: 청구결의 (사건 e 는 구분소유자 4분의3 이상 및 의결권 4분의3 이상의 관리단집회 결의로 제1항 청구를 결의함), 제1항해당구분소유자 (x 는 제1항의 해당 구분소유자)
-    cond := fun w (x, y, k) => ((«청구결의» w k x) ∧ («제1항해당구분소유자» w y))
+    cond := fun w (x, y, k) => ((«청구결의» w k x) ∧ («□해당구분소유자» (.ref "L001262.A45.P1") w y))
     --| 행위: 변명기회부여 (사건 e 에서 x 가 구분소유자 y 에게 결의 전 변명할 기회를 줌), 결의전 (사건 a 가 결의 e 보다 앞섬)
     act := fun w (x, y, k) => (∃ e : Entity, ((«변명기회부여» w e x y) ∧ («결의전» w e k))) }
 
@@ -3139,14 +3100,14 @@ def A45.N4 : NormB (Entity × Entity) :=
     --| 행위: 신청 (x 는 법원에 대한 신청)
     act := fun w (x, r) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«경매» w auto9) ∧ Sym.«대상» w e auto9))))
     --| 면제: 재판확정일6개월경과 (재판 확정일부터 6개월이 지난 상태)
-    exempt := fun w (x, r) => («재판확정일6개월경과» w r) }
+    exempt := fun w (x, r) => («재판확정일□경과» (.period { months := 6 }) w r) }
 
 --| 집합건물의 소유 및 관리에 관한 법률 · L001262.A45.P5 · 규범 N5 (prohibition)
 def A45.N5 : NormB (Entity × Entity) :=
   { src := "L001262.A45.P5"
     kind := .prohibition
     --| 주체: 제1항해당구분소유자 (x 는 제1항의 해당 구분소유자)
-    subject := fun w (y, e) => («제1항해당구분소유자» w y)
+    subject := fun w (y, e) => («□해당구분소유자» (.ref "L001262.A45.P1") w y)
     --| 조건: 신청 (x 는 법원에 대한 신청)
     cond := fun w (y, e) => (∃ e : Entity, ((«신청» w e) ∧ (∃ auto10 : Entity, ((«경매» w auto10) ∧ Sym.«대상» w e auto10))))
     --| 행위: 경락인자격 (x 가 y 경매에서 경락인이 될 자격이 있음)
@@ -3176,7 +3137,7 @@ def A47.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w k => True
     --| 행위: 구분소유자의5분의4이상결의 (결의 k 가 구분소유자 5분의 4 이상 및 의결권 5분의 4 이상의 결의임), 휴양콘도재건축 (x 는 관광진흥법상 휴양 콘도미니엄의 재건축 결의)
-    act := fun w k => ((«구분소유자의5분의4이상결의/1» w k) ∨ («휴양콘도재건축» w k)) }
+    act := fun w k => ((«구분소유자의□결의» (.bound .ge (.ratio (mkRat 4 5))) w k) ∨ («휴양콘도재건축» w k)) }
 
 --| 집합건물의 소유 및 관리에 관한 법률 · L001262.A47.P3.I1 · 규범 N3 (obligation)
 def A47.N3 : NormB (Entity × Entity × Entity) :=
@@ -3277,7 +3238,7 @@ def A48.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 불참회답자 (x 는 재건축 불참 뜻을 회답한 구분소유자 (결의 k))
     cond := fun w (x, k, y, a) => ((«기간만료» w a) ∧ («불참회답자» w y k))
     --| 행위: 매도청구 (청구 사건 e 가 구분소유권과 대지사용권을 시가로 매도할 것을 요구함)
-    act := fun w (x, k, y, a) => (∃ e : Entity, ((«매도청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto11 : Entity, ((«구분소유권과대지사용권» w auto11) ∧ Sym.«대상» w e auto11)) ∧ (∃ auto12 : Entity, ((«2개월» w auto12) ∧ («기한내» w e a auto12))))) }
+    act := fun w (x, k, y, a) => (∃ e : Entity, ((«매도청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto11 : Entity, ((«구분소유권과대지사용권» w auto11) ∧ Sym.«대상» w e auto11)) ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { months := 2 })) ∧ («기한내» w e a auto12))))) }
 
 --| 집합건물의 소유 및 관리에 관한 법률 · L001262.A48.P5 · 규범 N6 (power)
 def A48.N6 : NormB (Entity × Entity × Entity) :=
@@ -3288,22 +3249,22 @@ def A48.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 청구 (x 는 청구 (청구취지·청구원인으로 특정)), 불참회답자 (x 는 재건축 불참 뜻을 회답한 구분소유자 (결의 k)), 명도 (x 가 건물을 명도함), 생활곤란우려 (생활에 현저한 어려움을 겪을 우려), 재건축수행영향없음 (재건축의 수행에 큰 영향이 없을 때)
     cond := fun w (x, i, y) => (∃ k : Entity, ((«청구» w y) ∧ («불참회답자» w y k) ∧ («명도» w y i) ∧ (Sym.evaluative2 "생활에 현저한 어려움을 겪을 우려" "L001262.A48.P5" w y i) ∧ (OT.evaluative "재건축의 수행에 큰 영향이 없을 때" "L001262.A48.P5" w k)))
     --| 행위: 명도유예 (법원 사건 e 가 건물 명도에 적당한 기간을 허락함)
-    act := fun w (x, i, y) => (∃ e : Entity, ((«명도유예/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto13 : Entity, ((«건물명도» w auto13) ∧ Sym.«대상» w e auto13)) ∧ (∃ auto14 : Entity, ((«1년» w auto14) ∧ («기간불초과» w e auto14))))) }
+    act := fun w (x, i, y) => (∃ e : Entity, ((«명도유예/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto13 : Entity, ((«건물명도» w auto13) ∧ Sym.«대상» w e auto13)) ∧ (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { years := 1 })) ∧ («기간불초과» w e auto14))))) }
 
 --| 집합건물의 소유 및 관리에 관한 법률 · L001262.A48.P6 · 규범 N7 (permission)
 def A48.N7 : NormB (Entity × Entity × Entity) :=
   { src := "L001262.A48.P6"
     kind := .permission
     --| 주체: -
-    subject := fun w (x, i, a) => ((«매도자» w x i) ∧ («제4항매도자» w x i))
+    subject := fun w (x, i, a) => ((«매도자» w x i) ∧ («□매도자» (.ref "L001262.A48.P4") w x i))
     --| 조건: 재건축결의 (관리단집회 x 가 건물 i 의 철거·재건축을 결의함), 철거착수 (건물 i 의 철거공사가 결의일 기준 2년 이내에 착수됨)
-    cond := fun w (x, i, a) => (∃ k : Entity, ((«재건축결의/1» w k) ∧ ¬ (∃ auto15 : Entity, ((«2년이내» w auto15) ∧ («철거착수» w i auto15))) ∧ («기간만료» w a)))
+    cond := fun w (x, i, a) => (∃ k : Entity, ((«재건축결의/1» w k) ∧ ¬ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.bound .le (.period { years := 2 }))) ∧ («철거착수» w i auto15))) ∧ («기간만료» w a)))
     --| 행위: 재매도청구 (청구 사건 e 가 대금 상당액 제공 후 권리 매도를 요구함), 권리 (x 는 권리 (법이 인정하는 이익을 누릴 힘)), 대금 (x 는 매수인이 지급한 대금 상당액 (권리 i))
-    act := fun w (x, i, a) => (∃ e c : Entity, ((«재매도청구/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«권리» w auto16) ∧ Sym.«대상» w e auto16)) ∧ Sym.«내용» w e c ∧ (∃ auto17 : Entity, ((«매수인지급액» w auto17) ∧ («대금» w c auto17))) ∧ (∃ auto18 : Entity, ((«6개월» w auto18) ∧ («기한내» w e a auto18)))))
+    act := fun w (x, i, a) => (∃ e c : Entity, ((«재매도청구/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto16 : Entity, ((«권리» w auto16) ∧ Sym.«대상» w e auto16)) ∧ Sym.«내용» w e c ∧ (∃ auto17 : Entity, ((«매수인지급액» w auto17) ∧ («대금» w c auto17))) ∧ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.period { months := 6 })) ∧ («기한내» w e a auto18)))))
     --| 면제: 타당한이유 (타당한 이유)
     exempt := fun w (x, i, a) => (OT.evaluative "타당한 이유" "L001262.A48.P6" w i)
     --| 대체 이행: 타당한이유 (타당한 이유), 철거착수 (건물 i 의 철거공사가 결의일 기준 2년 이내에 착수됨)
-    alt := fun w (x, i, a) => (∃ e : Entity, ((OT.evaluative "타당한 이유" "L001262.A48.P6" w i) ∧ ¬ (∃ auto19 : Entity, ((«2년이내» w auto19) ∧ («철거착수» w i auto19))))) }
+    alt := fun w (x, i, a) => (∃ e : Entity, ((OT.evaluative "타당한 이유" "L001262.A48.P6" w i) ∧ ¬ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.bound .le (.period { years := 2 }))) ∧ («철거착수» w i auto19))))) }
 
 --| 집합건물의 소유 및 관리에 관한 법률 · L001262.A51.P1 · 규범 N1 (declaration)
 --| 제1항 구성 취지의 선언
@@ -3376,7 +3337,7 @@ def A51.N6 : NormB (Entity × Entity) :=
     --| 조건: 사업목적 (x 단지관리단이 y 관리단의 사업의 전부 또는 일부를 그 사업 목적으로 함), 구성원 (y 는 단지관리단 x 의 구성원)
     cond := fun w (g, k) => ((«사업목적» w g k) ∧ («구성원» w k g))
     --| 행위: 관리단집회결의 (사건 e 는 관리단집회에서 구분소유자 3분의 2 이상 및 의결권 3분의 2 이상의 결의)
-    act := fun w (g, k) => (∃ e : Entity, ((«관리단집회결의» w e k) ∧ («4분의3이상구성원» w e) ∧ («4분의3이상의결권» w e))) }
+    act := fun w (g, k) => (∃ e : Entity, ((«관리단집회결의» w e k) ∧ («□구성원» (.bound .ge (.ratio (mkRat 3 4))) w e) ∧ («□의결권» (.bound .ge (.ratio (mkRat 3 4))) w e))) }
 
 --| 집합건물의 소유 및 관리에 관한 법률 · L001262.A52 · 규범 N2 (constitutive)
 --| 주체 ‘전유부분이 없는 건물’의 수를 전유부분의 수로 본다는 환산 규정; 조건 ‘이 경우’는 제51조 단지관리단 경우로 한정
@@ -3739,7 +3700,7 @@ def A56.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, s) => («신청자» w x)
     --| 조건: 제1항신청 (사건 e 는 제1항의 등록신청)
-    cond := fun w (x, e, s) => ((«제1항신청/1» w e) ∧ Sym.«행위자» w e x)
+    cond := fun w (x, e, s) => ((«□신청» (.ref "L001262.A56.P1") w e) ∧ Sym.«행위자» w e x)
     --| 행위: 신청서첨부 (사건 e 로 개체 y 를 신청서 x 에 첨부함), 신청서기재 (신청서 x 에 사항 c 를 적음)
     act := fun w (x, e, s) => (∃ c : Entity, (∃ f : Entity, ((«신청서첨부/2» w e f) ∧ («신청서기재» w e f) ∧ («사항» w f c)))) }
 
@@ -3750,7 +3711,7 @@ def A56.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, g) => («신청자» w x)
     --| 조건: 제1항신청 (사건 e 는 제1항의 등록신청), 공정증서규약정한사항 (신청서 사항 c 가 규약 또는 공정증서로 정해짐)
-    cond := fun w (x, e, g) => ((«제1항신청/1» w e) ∧ Sym.«행위자» w e x ∧ («공정증서규약정한사항/1» w g))
+    cond := fun w (x, e, g) => ((«□신청» (.ref "L001262.A56.P1") w e) ∧ Sym.«행위자» w e x ∧ («공정증서규약정한사항/1» w g))
     --| 행위: 신청서첨부 (사건 e 로 개체 y 를 신청서 x 에 첨부함)
     act := fun w (x, e, g) => (∃ f : Entity, ((«신청서첨부/2» w e f) ∧ Sym.«대상» w f g)) }
 
@@ -3761,7 +3722,7 @@ def A56.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 건물소유자 (x 는 건물 y 의 소유자)
     subject := fun w (x, y, e) => («건물소유자/1» w x)
     --| 조건: 건물소유자 (x 는 건물 y 의 소유자), 제1항신청 (사건 e 는 제1항의 등록신청)
-    cond := fun w (x, y, e) => (∃ d : Entity, ((«건물소유자» w y d) ∧ («건물소유자» w x d) ∧ («제1항신청/1» w e)))
+    cond := fun w (x, y, e) => (∃ d : Entity, ((«건물소유자» w y d) ∧ («건물소유자» w x d) ∧ («□신청» (.ref "L001262.A56.P1") w e)))
     --| 행위: 대위신청 (x 가 y 를 대위하여 등록신청을 함)
     act := fun w (x, y, e) => (∃ e : Entity, ((«대위신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))
     --| 대체 이행: -
@@ -3788,7 +3749,7 @@ def A57.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 1동건물표시사항 (x 는 1동의 건물을 표시할 사항과 공용부분의 표시에 관한 사항)
     cond := fun w (x, i, a, e) => («1동건물표시사항» w i)
     --| 행위: 변경등록신청 (사건 e 는 개체 y 에 대한 변경등록 신청), 제1항기간 (사건 a 가 제1항의 기간 안에 있음)
-    act := fun w (x, i, a, e) => (∃ e : Entity, ((«변경등록신청» w e i) ∧ Sym.«행위자» w e x ∧ («제1항기간» w a e))) }
+    act := fun w (x, i, a, e) => (∃ e : Entity, ((«변경등록신청» w e i) ∧ Sym.«행위자» w e x ∧ («□기간» (.ref "L001262.A57.P1") w a e))) }
 
 --| 집합건물의 소유 및 관리에 관한 법률 · L001262.A57.P3 · 규범 N3 (obligation)
 def A57.N3 : NormB (Entity × Entity × Entity) :=
@@ -3810,7 +3771,7 @@ def A57.N4 : NormB (Entity × Entity) :=
     --| 주체: 구분점포 (x 는 구분점포)
     subject := fun w (x, y) => («구분점포» w x)
     --| 조건: 제1조의2제1항제1호용도 (x 는 제1조의2제1항제1호의 용도)
-    cond := fun w (x, y) => («제1조의2제1항제1호용도» w y)
+    cond := fun w (x, y) => («□용도» (.ref "L001262.A1_2.P1.I1") w y)
     --| 행위: 용도변경 (구분점포 x 의 용도를 y 로 변경함)
     act := fun w (x, y) => ¬ («용도변경» w x y) }
 
@@ -3892,7 +3853,7 @@ def A60.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소관청 (s 는 특별자치시장·특별자치도지사·시장·군수·자치구의 구청장)
     subject := fun w (x, i, e) => («소관청» w x)
     --| 조건: 제56조신고 (사건 e 는 제56조에 따른 건축물대장 등록신청), 부당신고 (x 는 제56조의 신고 내용이 부당한 신고)
-    cond := fun w (x, i, e) => ((«제56조신고» w e i) ∧ («부당신고» w i))
+    cond := fun w (x, i, e) => ((«□신고» (.ref "L001262.A56") w e i) ∧ («부당신고» w i))
     --| 행위: 정정명령 (사건 e 는 소관청이 신고 내용 정정을 명하는 처분)
     act := fun w (x, i, e) => («정정명령» w e x) }
 
@@ -3904,7 +3865,7 @@ def A60.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소관청 (s 는 특별자치시장·특별자치도지사·시장·군수·자치구의 구청장)
     subject := fun w (x, i, e) => («소관청» w x)
     --| 조건: 제56조신고 (사건 e 는 제56조에 따른 건축물대장 등록신청), 구분건물상황적합 (x 는 제1조 또는 제1조의2의 규정에 맞는 건물의 상황)
-    cond := fun w (x, i, e) => ((«제56조신고» w e i) ∧ ¬ («구분건물상황적합» w i))
+    cond := fun w (x, i, e) => ((«□신고» (.ref "L001262.A56") w e i) ∧ ¬ («구분건물상황적합» w i))
     --| 행위: 등록거부 (사건 e 는 소관청이 건물 등록을 거부하는 처분)
     act := fun w (x, i, e) => («등록거부» w e x) }
 

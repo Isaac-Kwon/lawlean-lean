@@ -71,6 +71,8 @@ opaque Hwakjeong1 : World → Entity → Prop
 opaque Hwakjeongdoengwanrigyehoek : World → Entity → Prop
 opaque Hwaldong : World → Entity → Prop
 
+opaque QButeodamokkkaji : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Jeonguidoengibansiseol : World → Entity → Prop
@@ -483,8 +485,6 @@ opaque Sayongjeolcha : World → Entity → Prop
 def Sayongjeolcha.delegated : Delegated Unit :=
   { src := "", instrument := "국토교통부령", what := "성능개선 충당금의 사용절차 등" }
 
-opaque Je2joje6hogamokbuteodamokkkaji : World → Entity → Prop
-
 opaque Teukbyeolhoegye : World → Entity → Prop
 
 opaque Jaewonjodal : World → Entity → Entity → Prop
@@ -554,7 +554,7 @@ def Yeongugaebalsaeop : World → Entity → Prop :=
   fun w x => ((Saeop w x) ∧ (∃ auto1 : Entity, ((Yujigwanriseongneunggaeseonyeongu w auto1) ∧ (Mokjeok w x auto1))))
 
 def Gonggonggwanrijuche : World → Entity → Prop :=
-  fun w x => ((Gwanrijuche w x) ∧ (Je2joje6hogamokbuteodamokkkaji w x))
+  fun w x => ((Gwanrijuche w x) ∧ (QButeodamokkkaji (.ref "L013232.A2.I6.S1") w x))
 
 def A1.N1 : NormB (Unit) :=
   { src := "L013232.A1"
@@ -1287,7 +1287,8 @@ def A29 : SanctionB :=
     subject := fun w x => (∃ b : Entity, ((Saram w b) ∧ (Dongil w b x)))
     trigger := fun w x => (∃ c k : Entity, ((Eopmusuhaeng w x k) ∧ (Algedoem w x k c) ∧ (Bimilnuseoldoyong w x c)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A9.P1 : Deeming :=
   { src := "L013232.A9.P1"

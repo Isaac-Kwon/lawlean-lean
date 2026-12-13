@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010235
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
 opaque «가입» : World → Entity → Entity → Prop
 opaque «공개/1» : World → Entity → Prop
 opaque «관련» : World → Entity → Entity → Prop
@@ -73,6 +72,12 @@ opaque «화재배상책임보험가입/1» : World → Entity → Prop
 opaque «화재위험» : World → Entity → Prop
 opaque «확인» : World → Entity → Prop
 
+opaque «□설치» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□정의» : Quantity.Value → World → Entity → Prop
+opaque «너비□» : Quantity.Value → World → Entity → Prop
+opaque «등록취소후□경과» : Quantity.Value → World → Entity → Prop
+opaque «형확정후□경과» : Quantity.Value → World → Entity → Prop
+
 opaque «목적달성» : World → Entity → Prop
 
 opaque «영업소» : World → Entity → Entity → Prop
@@ -106,8 +111,6 @@ def «대통령령으로정한기준해당».delegated : Delegated Unit :=
 opaque «구획실만들기» : World → Entity → Prop
 
 opaque «정의된용어» : World → Entity → Prop
-
-opaque «제1항정의» : World → Entity → Prop
 
 opaque «타법령정의따름» : World → Entity → Prop
 
@@ -309,8 +312,6 @@ opaque «비상구» : World → Entity → Prop
 
 opaque «추락방지장치» : World → Entity → Prop
 
-opaque «제9조제1항설치» : World → Entity → Entity → Prop
-
 opaque «행정안전부령기준» : World → Entity → Prop
 def «행정안전부령기준».delegated : Delegated Unit :=
   { src := "L010235.A9_2", instrument := "행정안전부령", what := "추락방지장치 갖춤의 기준" }
@@ -330,8 +331,6 @@ opaque «천장또는벽» : World → Entity → Prop
 opaque «대통령령정함» : World → Entity → Prop
 def «대통령령정함».delegated : Delegated Unit :=
   { src := "L010235.A2.P1.I3", instrument := "대통령령", what := "실내장식물의 범위" }
-
-opaque «너비10cm이하» : World → Entity → Prop
 
 opaque «합판또는목재» : World → Entity → Prop
 
@@ -562,10 +561,6 @@ def «중요사항변경».delegated : Delegated Unit :=
 opaque «정신적제약» : World → Entity → Prop
 def «정신적제약».delegated : Delegated Unit :=
   { src := "L010235.A16.P2.I3", instrument := "대통령령", what := "심신상실자, 알코올 중독자 등 정신적 제약이 있는 자의 범위" }
-
-opaque «등록취소후2년경과» : World → Entity → Prop
-
-opaque «형확정후2년경과» : World → Entity → Prop
 
 opaque «관련법위반실형» : World → Entity → Prop
 
@@ -903,7 +898,7 @@ def A2.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 정의된용어 (x 는 이 법에서 사용하는 용어로서 제1항에서 뜻이 정해진 것), 뜻은 (x 용어의 뜻은 y 에 의해 정해짐), 제1항정의 (x 는 제1항에서 뜻이 정해진 용어), 타법령정의따름 (x 는 제1항 외의 용어로서 위 다른 법령에서 정하는 뜻을 따르는 것)
-    act := fun w x => (∀ x : Entity, ((«정의된용어» w x) → ((∃ auto1 : Entity, ((«제1항정의» w auto1) ∧ («뜻은» w x auto1))) ∨ (∃ auto2 : Entity, ((«타법령정의따름» w auto2) ∧ («뜻은» w x auto2)))))) }
+    act := fun w x => (∀ x : Entity, ((«정의된용어» w x) → ((∃ auto1 : Entity, ((«□정의» (.ref "L010235.A2.P1") w auto1) ∧ («뜻은» w x auto1))) ∨ (∃ auto2 : Entity, ((«타법령정의따름» w auto2) ∧ («뜻은» w x auto2)))))) }
 
 --| 다중이용업소의 안전관리에 관한 특별법 · L010235.A3.P1 · 규범 N1 (obligation)
 --| 국민의 생명·신체·재산 보호 목적 구절은 조건으로 두지 않음
@@ -1431,7 +1426,7 @@ def A9_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 다중이용업주 (x 는 다중이용업주), 다중이용업을하려는자 (x 는 다중이용업을 하려는 자(하고 있는 자 포함))
     subject := fun w (x, y) => ((«다중이용업주» w x) ∨ («다중이용업을하려는자» w x))
     --| 조건: 안전시설등 (x 는 안전시설등(소방시설, 비상구, 영업장 내부 피난통로, 그 밖의 대통령령으로 정하는 안전시설)), 제9조제1항설치 (x 가 안전시설등 y 를 제9조제1항에 따라 설치ㆍ유지하고 있음), 비상구 (x 는 행정안전부령으로 정하는 비상구), 추락방지장치 (x 는 추락위험을 알리는 표지 등 추락 등의 방지를 위한 장치)
-    cond := fun w (x, y) => ((«안전시설등» w y) ∧ («제9조제1항설치» w x y) ∧ («비상구» w y) ∧ («추락방지장치» w y))
+    cond := fun w (x, y) => ((«안전시설등» w y) ∧ («□설치» (.ref "L010235.A9.P1") w x y) ∧ («비상구» w y) ∧ («추락방지장치» w y))
     --| 행위: 갖춤 (x 가 장치 y 를 갖추고 있음), 행정안전부령기준
     act := fun w (x, y) => ((«갖춤» w x y) ∧ («행정안전부령기준» w y)) }
 
@@ -1447,7 +1442,7 @@ def A10.N1 : NormB (Entity × Entity) :=
     --| 행위: 불연재료 (x 는 불연재료 또는 준불연재료로 된 것)
     act := fun w (x, i) => («불연재료» w i)
     --| 면제: 너비10cm이하 (x 는 반자돌림대 등 너비가 10센티미터 이하인 것)
-    exempt := fun w (x, i) => («너비10cm이하» w i) }
+    exempt := fun w (x, i) => («너비□» (.bound .le (.amount (mkRat 10 1) "cm")) w i) }
 
 --| 다중이용업소의 안전관리에 관한 특별법 · L010235.A10.P2 · 규범 N2 (permission)
 --| 제1항에도 불구하고 — N1 의 특칙
@@ -1558,7 +1553,7 @@ def A13.N2 : NormB (Entity × Entity) :=
     --| 조건: 다중이용업소 (x 는 다중이용업의 영업소), 안전점검 (x 가 사건 e 로 안전시설등 y 를 정기적으로 점검함)
     cond := fun w (x, i) => (∃ e : Entity, ((«다중이용업소» w i) ∧ («안전점검» w e i) ∧ Sym.«행위자» w e x))
     --| 행위: 점검결과서 (x 는 안전점검의 결과를 기록한 점검결과서), 작성 (x 가 사건 e 로 문서 y 를 작성함), 보관 (x 가 기간 y 동안 문서 z 를 보관함)
-    act := fun w (x, i) => (∃ d : Entity, ((«점검결과서» w d) ∧ («작성» w d x) ∧ (∃ auto10 : Entity, ((«1년» w auto10) ∧ («보관» w x auto10 d))))) }
+    act := fun w (x, i) => (∃ d : Entity, ((«점검결과서» w d) ∧ («작성» w d x) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 1 })) ∧ («보관» w x auto10 d))))) }
 
 --| 다중이용업소의 안전관리에 관한 특별법 · L010235.A13.P1 · 규범 N3 (obligation)
 --| 이 경우 = 건축물 시설과 연계 작동되는 경우
@@ -1779,7 +1774,7 @@ def A16.N3 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 피성년후견인 (x 는 성년후견개시의 심판을 받은 사람), 정신적제약, 등록취소후2년경과 (x 의 등록 취소 후 2년이 지남), 등록취소 (x 는 등록취소 처분), 형확정후2년경과 (x 가 징역 이상 실형이 확정되고 집행 종료 또는 집행 면제 확정 후 2년이 지남), 임원결격 (x 는 제16조제2항 각 호 사유가 있는 자)
-    cond := fun w x => ((«피성년후견인» w x) ∨ («정신적제약» w x) ∨ ((«등록취소후2년경과» w x) ∧ ¬ («등록취소» w x)) ∨ («형확정후2년경과» w x) ∨ («임원결격» w x))
+    cond := fun w x => ((«피성년후견인» w x) ∨ («정신적제약» w x) ∨ ((«등록취소후□경과» (.period { years := 2 }) w x) ∧ ¬ («등록취소» w x)) ∨ («형확정후□경과» (.period { years := 2 }) w x) ∨ («임원결격» w x))
     --| 행위: 등록 (사건 e 로 개체 y 를 평가대행자로 등록)
     act := fun w x => (∃ e : Entity, ((«등록» w e x) ∧ Sym.«행위자» w e x)) }
 

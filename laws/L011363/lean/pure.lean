@@ -25,6 +25,8 @@ opaque Jeokyong : World → Entity → Entity → Prop
 opaque Josagongpyogyeolgwa : World → Entity → Prop
 opaque Hoewonidoeryeoneunsaram : World → Entity → Prop
 
+opaque QJunyong : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Sinbunbojangganghwa : World → Entity → Prop
 
 opaque Sahoebokjijeungjin : World → Entity → Prop
@@ -160,8 +162,6 @@ opaque Yebanggyoyukchungsil : World → Entity → Entity → Prop
 opaque Bogeonbokjiburyeong : World → Entity → Prop
 def Bogeonbokjiburyeong.delegated : Delegated Unit :=
   { src := "L011363.A3_4.P4", instrument := "보건복지부령", what := "사회복지사 등에 대한 인권침해행위 예방 및 교육 등에 필요한 사항" }
-
-opaque Geunrogijunbeopje76joui3junyong : World → Entity → Entity → Prop
 
 opaque Hyugasayong : World → Entity → Entity → Prop
 
@@ -532,7 +532,7 @@ def A3_4.N6 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, k, e) => (Sahoebokjibeopindeunguijang w x)
     cond := fun w (x, k, e) => (∃ s : Entity, ((Singo w s) ∧ Sym.Recipient w s x ∧ Sym.Object w s k))
-    act := fun w (x, k, e) => ((Geunrogijunbeopje76joui3junyong w e x) ∧ (OT.evaluative "필요한 조치" "L011363.A3_5" w e)) }
+    act := fun w (x, k, e) => ((QJunyong (.ref "L001872.A76_3") w e x) ∧ (OT.evaluative "필요한 조치" "L011363.A3_5" w e)) }
 
 def A3_5.N1 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :=
   { src := "L011363.A3_5"

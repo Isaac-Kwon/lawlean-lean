@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009876
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Entity → Prop
 opaque «대표/1» : World → Entity → Prop
 opaque «마련/1» : World → Entity → Prop
@@ -46,6 +45,8 @@ opaque «직원» : World → Entity → Prop
 opaque «출연/1» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□지원시책» : Quantity.Value → World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -150,8 +151,6 @@ opaque «조세금융지원시책» : World → Entity → Prop
 opaque «협동연구» : World → Entity → Prop
 
 opaque «방사선등관련기업» : World → Entity → Prop
-
-opaque «제1항지원시책» : World → Entity → Prop
 
 opaque «우선추진» : World → Entity → Entity → Entity → Prop
 
@@ -638,7 +637,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, y, s) => («정부» w x)
     --| 조건: 방사선등관련기업 (x 는 방사선등과 관련이 있는 기술집약형 중소기업 또는 신기술 이용 창업 기업), 제1항지원시책 (x 는 제7조 제1항에 따른 지원시책)
-    cond := fun w (x, y, s) => ((«방사선등관련기업» w y) ∧ («제1항지원시책» w s))
+    cond := fun w (x, y, s) => ((«방사선등관련기업» w y) ∧ («□지원시책» (.ref "L009876.A7.P1") w s))
     --| 행위: 우선추진 (x 가 y 에 대해 시책 z 를 우선적으로 추진하는 것)
     act := fun w (x, y, s) => («우선추진» w x y s) }
 
@@ -771,7 +770,7 @@ def A11.N6 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (y, a) => ((«지정취소» w a y) ∧ («사유부정지정» w a y))
     --| 행위: -
-    act := fun w (y, a) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«대상» w e y ∧ (∃ auto3 : Entity, ((«2년» w auto3) ∧ («기한내» w e a auto3))))) }
+    act := fun w (y, a) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«대상» w e y ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 2 })) ∧ («기한내» w e a auto3))))) }
 
 --| 방사선 및 방사성동위원소 이용진흥법 · L009876.A12 · 규범 N1 (permission)
 --| 본 조는 정부에게 산업단지 조성 또는 지원을 할 수 있는 권한을 부여함. '산업계ㆍ학계ㆍ연구계가 서로 유기적으로 연계하여' 및 '방사선등의 연구ㆍ개발을 촉진하고' 등은 목적·수단 구절이므로 별도 규범으로 쓰지 않음.

@@ -1,0 +1,134 @@
+{
+ "counts": {
+  "index": 1,
+  "ref_unresolved": 1,
+  "typed": 6,
+  "typed_denotes": 1,
+  "typed_generic": 4,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A9.N6",
+   "src": "L011358.A9.P4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제6조기관",
+   "owner": "A10_2.N2",
+   "src": "L011358.A10_2.P2",
+   "status": "typed",
+   "stem": "□기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011358.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제6조기관",
+   "owner": "A10_2.N3",
+   "src": "L011358.A10_2.P2",
+   "status": "typed",
+   "stem": "□기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011358.A6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제10조2항해당",
+   "owner": "A18.N1",
+   "src": "L011358.A18.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011358.A10.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2조제6호아목자목",
+   "owner": "A20.N3",
+   "src": "L011358.A20.P2",
+   "status": "typed",
+   "stem": "□자목",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011358.A2.I6.S8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "형법127조",
+   "owner": "A25_2.N3",
+   "ref": {
+    "art": 127,
+    "law_unresolved": true
+   },
+   "src": "L011358.A25_2.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ext",
+   "name": "군형법80조",
+   "owner": "A25_2.N3",
+   "src": "L011358.A25_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001624.A80"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "90일이내",
+   "owner": "A26.N4",
+   "src": "L011358.A26.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

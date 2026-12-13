@@ -1,0 +1,169 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 8,
+  "typed_denotes": 1,
+  "typed_generic": 7
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "총계약기간6년이하",
+   "owner": "A10.N1",
+   "src": "L013994.A10.P1",
+   "status": "typed",
+   "stem": "총계약기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 6
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "총계약기간6년초과",
+   "owner": "A10.N2",
+   "src": "L013994.A10.P2",
+   "status": "typed",
+   "stem": "총계약기간□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 6
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "요구수령후15일이내",
+   "owner": "A10.N3",
+   "src": "L013994.A10.P3",
+   "status": "typed",
+   "stem": "요구수령후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 15,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "유예기간60일이상",
+   "owner": "A11.N1",
+   "src": "L013994.A11.P1",
+   "status": "typed",
+   "stem": "유예기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 60,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "횟수2회이상",
+   "owner": "A11.N1",
+   "src": "L013994.A11.P1",
+   "status": "typed",
+   "stem": "횟수□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A14.N2",
+   "src": "L013994.A14.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "5년마다",
+   "owner": "A20.N1",
+   "src": "L013994.A20.P1",
+   "status": "typed",
+   "stem": "□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제8조위탁계약",
+   "owner": "A32.N3",
+   "src": "L013994.A32.P2",
+   "status": "typed",
+   "stem": "□위탁계약",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013994.A8"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "위반행위49",
+   "owner": "A50.N1",
+   "src": "L013994.A50",
+   "status": "index"
+  }
+ ]
+}

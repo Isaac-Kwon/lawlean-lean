@@ -89,8 +89,6 @@ opaque «잠재위험정도» : World → Entity → Entity → Prop
 opaque «장비» : World → Entity → Prop
 opaque «재난및안전관리기본법15조» : World → Entity → Prop
 opaque «정보/1» : World → Entity → Prop
-opaque «제1항에규정된용어» : World → Entity → Prop
-opaque «제1항에따른지역본부» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출받음» : World → Entity → Entity → Prop
 opaque «조치요구명령/1» : World → Entity → Prop
@@ -117,6 +115,9 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «확정» : World → Entity → Prop
+
+opaque «□에규정된용어» : Quantity.Value → World → Entity → Prop
+opaque «□에따른지역본부» : Quantity.Value → World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Entity → Prop
 
@@ -1257,11 +1258,11 @@ def A2.N15 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, p) => True
     --| 조건: -
-    cond := fun w (x, p) => (∃ p : Entity, ((«제1항에규정된용어» w p) ∧ («용어» w p)))
+    cond := fun w (x, p) => (∃ p : Entity, ((«□에규정된용어» (.ref "L009494.A2.P1") w p) ∧ («용어» w p)))
     --| 행위: 따름 (사건 e 에서 x 가 다른 법의 정하는 바에 따른다)
     act := fun w (x, p) => (∃ e : Entity, ((«따름/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p))
     --| 면제: -
-    exempt := fun w (x, p) => («제1항에규정된용어» w p) }
+    exempt := fun w (x, p) => («□에규정된용어» (.ref "L009494.A2.P1") w p) }
 
 --| 원자력시설 등의 방호 및 방사능 방재 대책법 · L009494.A3.P1 · 규범 N1 (obligation)
 --| 시책의 최소 내용 범위는 N2–N7 에서 규율
@@ -2499,7 +2500,7 @@ def A27.N2 : NormB (Entity × Entity) :=
   { src := "L009494.A27.P2"
     kind := .constitutive
     --| 주체: -
-    subject := fun w (x, y) => («제1항에따른지역본부» w y)
+    subject := fun w (x, y) => («□에따른지역본부» (.ref "L009494.A27.P1") w y)
     --| 조건: 지역본부 (y 는 x 가 설치한 시ㆍ도 또는 시ㆍ군ㆍ구 방사능방재대책본부이다)
     cond := fun w (x, y) => («지역본부» w x y)
     --| 행위: 지역본부장 (x 는 지역본부 y 의 본부장이다)
@@ -3314,7 +3315,8 @@ def A47.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A47.N1 w (x, i, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 1 })))] }
 
 --| 원자력시설 등의 방호 및 방사능 방재 대책법 · L009494.A47.P3 · 형벌 (필수, 법원)
 def A47.P3 : SanctionB :=
@@ -3324,7 +3326,8 @@ def A47.P3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A47.N3 w (x, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 원자력시설 등의 방호 및 방사능 방재 대책법 · L009494.A47.P4.I1 · 형벌 (필수, 법원)
 def A47.P4.I1 : SanctionB :=
@@ -3334,7 +3337,8 @@ def A47.P4.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A47.N5 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 2 })))] }
 
 --| 원자력시설 등의 방호 및 방사능 방재 대책법 · L009494.A47.P4.I2 · 형벌 (필수, 법원)
 def A47.P4.I2 : SanctionB :=
@@ -3344,7 +3348,8 @@ def A47.P4.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A47.N6 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 })))] }
 
 --| 원자력시설 등의 방호 및 방사능 방재 대책법 · L009494.A47.P5 · 형벌 (필수, 법원)
 def A47.P5 : SanctionB :=
@@ -3354,7 +3359,8 @@ def A47.P5 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A47.N7 w (x, y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 원자력시설 등의 방호 및 방사능 방재 대책법 · L009494.A47.P6.I1 · 형벌 (필수, 법원)
 def A47.P6.I1 : SanctionB :=
@@ -3364,7 +3370,8 @@ def A47.P6.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A47.N9 w (x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 10 })))] }
 
 --| 원자력시설 등의 방호 및 방사능 방재 대책법 · L009494.A47.P6.I2 · 형벌 (필수, 법원)
 def A47.P6.I2 : SanctionB :=
@@ -3374,7 +3381,8 @@ def A47.P6.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A47.N10 w (x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 7 })))] }
 
 --| 원자력시설 등의 방호 및 방사능 방재 대책법 · L009494.A47.P6.I3 · 형벌 (필수, 법원)
 def A47.P6.I3 : SanctionB :=
@@ -3384,7 +3392,8 @@ def A47.P6.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A47.N11 w (x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 2 })))] }
 
 --| 원자력시설 등의 방호 및 방사능 방재 대책법 · L009494.A47.P7 · 형벌 (필수, 법원)
 def A47.P7 : SanctionB :=
@@ -3394,7 +3403,8 @@ def A47.P7 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A47.N12 w (x, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 원자력시설 등의 방호 및 방사능 방재 대책법 · L009494.A47.P8 · 형벌 (필수, 법원)
 def A47.P8.«상해» : SanctionB :=
@@ -3404,7 +3414,8 @@ def A47.P8.«상해» : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A47.N13 w (x, y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 원자력시설 등의 방호 및 방사능 방재 대책법 · L009494.A47.P8 · 형벌 (필수, 법원)
 def A47.P8.«사망» : SanctionB :=
@@ -3414,7 +3425,8 @@ def A47.P8.«사망» : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A47.N14 w (x, y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .ge (.period { years := 5 })))] }
 
 --| 원자력시설 등의 방호 및 방사능 방재 대책법 · L009494.A47.P10 · 형벌 (필수, 법원)
 def A47.P10 : SanctionB :=
@@ -3424,7 +3436,8 @@ def A47.P10 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ k : Entity, (Sym.NormB.violatedBy A47.N16 w (x, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 원자력시설 등의 방호 및 방사능 방재 대책법 · L009494.A48.I1 · 징역 (필수, 법원)
 def A48.I1 : SanctionB :=
@@ -3434,7 +3447,8 @@ def A48.I1 : SanctionB :=
     --| 부과 요건: 핵물질수출입 (사건 e 는 행위자 x 가 핵물질 i 를 수출하거나 수입한 것)
     trigger := fun w x => (∃ e i : Entity, ((«핵물질수출입/3» w e x i) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 원자력시설 등의 방호 및 방사능 방재 대책법 · L009494.A48.I2 · 징역 (필수, 법원)
 def A48.I2 : SanctionB :=
@@ -3444,7 +3458,8 @@ def A48.I2 : SanctionB :=
     --| 부과 요건: 비밀누설 (사건 e 는 행위자 x 가 비밀 i 를 누설하거나 목적 외 용도로 이용한 것), 방호비밀 (i 는 물리적방호에 관한 비밀)
     trigger := fun w x => (∃ e i : Entity, ((«비밀누설» w e x) ∧ Sym.«행위자» w e x ∧ («방호비밀» w i)))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 원자력시설 등의 방호 및 방사능 방재 대책법 · L009494.A49 · 형벌 (필수, 법원)
 def A49 : SanctionB :=
@@ -3464,7 +3479,8 @@ def A50.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (Sym.NormB.violatedBy A4.N1 w (x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 원자력시설 등의 방호 및 방사능 방재 대책법 · L009494.A50.I2 · 징역 (필수, 법원)
 def A50.I2 : SanctionB :=
@@ -3474,7 +3490,8 @@ def A50.I2 : SanctionB :=
     --| 부과 요건: 응급조치수행 (x 가 제21조제1항제4호의 응급조치를 수행함), 방사선방호조치 (x 가 방사선방호조치를 함)
     trigger := fun w x => (¬ («응급조치수행» w x) ∨ ¬ («방사선방호조치» w x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 원자력시설 등의 방호 및 방사능 방재 대책법 · L009494 · 간주 «재난 및 안전관리기본법 제19조에 따른 신고 또는 통보를 마친 것»
 def A22.P3 : Deeming :=

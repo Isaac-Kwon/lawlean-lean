@@ -1,0 +1,492 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 26,
+  "typed_denotes": 2,
+  "typed_generic": 23,
+  "typed_span": 1,
+  "unparsed": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "면적30만이상",
+   "owner": "def:지원대상",
+   "reason": "digits not understood: '30'",
+   "src": "L001839.A29.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기초조사기간5년",
+   "owner": "A4.N1",
+   "src": "L001839.A4.P1",
+   "status": "typed",
+   "stem": "기초조사기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기초조사기간5년",
+   "owner": "A4.N2",
+   "src": "L001839.A4.P2",
+   "status": "typed",
+   "stem": "기초조사기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년경과",
+   "owner": "A4.N3",
+   "src": "L001839.A4.P2",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제28조비용부담",
+   "owner": "A7_7.N3",
+   "src": "L001839.A7_7.P3",
+   "status": "typed",
+   "stem": "□비용부담",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001839.A28"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제28조비용부담",
+   "owner": "A7_7.N3",
+   "src": "L001839.A7_7.P3",
+   "status": "typed",
+   "stem": "□비용부담",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001839.A28"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항제2호부터제8호까지해당",
+   "owner": "A16.N3",
+   "src": "L001839.A16.P3",
+   "status": "typed",
+   "stem": "□부터□까지해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001839.A16.P1.I2"
+    },
+    {
+     "t": "ref",
+     "uid": "L001839.A16.P1.I8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "60일",
+   "owner": "A34.N1",
+   "src": "L001839.A34.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 60,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "15일",
+   "owner": "A34.N2",
+   "src": "L001839.A34.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 15,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "20일이내",
+   "owner": "A38.N2",
+   "src": "L001839.A38.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 20,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "2018년이전건설",
+   "owner": "A38.N7",
+   "reason": "digits not understood: '2018'",
+   "src": "L001839.A38.P6",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "2018년이전건설",
+   "owner": "A38.N7",
+   "reason": "digits not understood: '2018'",
+   "src": "L001839.A38.P6",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "timely",
+   "name": "완료신고후5년",
+   "owner": "A38.N12",
+   "src": "L001839.A38.P9",
+   "status": "typed",
+   "stem": "완료신고후□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제16조제1항해당자",
+   "owner": "A39.N5",
+   "src": "L001839.A39.P4",
+   "status": "typed",
+   "stem": "□해당자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001839.A16.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수20",
+   "owner": "A39_2.N2",
+   "src": "L001839.A39_2.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "면적비율100분의30",
+   "owner": "A39_12.N2",
+   "src": "L001839.A39_12.P1",
+   "status": "typed",
+   "stem": "면적비율□",
+   "values": [
+    {
+     "den": 100,
+     "num": 30,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제39조의2해당",
+   "owner": "A39_17.N6",
+   "src": "L001839.A39_17.P5",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001839.A39_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "백분율40이상",
+   "owner": "A39_17.N6",
+   "reason": "digits not understood: '40'",
+   "src": "L001839.A39_17.P5",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "주택법제54조적용",
+   "owner": "A46_2.N4",
+   "src": "L001839.A46_2.P3",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001809.A54"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제16조제1항제1호기관",
+   "owner": "A46_6.N1",
+   "src": "L001839.A46_6.P1",
+   "status": "typed",
+   "stem": "□기관",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001839.A16.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제46조의6국가지자체토지",
+   "owner": "A46_7.N1",
+   "src": "L001839.A46_7.P1",
+   "status": "typed",
+   "stem": "□국가지자체토지",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001839.A46_6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간상한50년이내",
+   "owner": "A46_7.N1",
+   "src": "L001839.A46_7.P1",
+   "status": "typed",
+   "stem": "기간상한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 50
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제46조의6국가지자체토지",
+   "owner": "A46_7.N2",
+   "src": "L001839.A46_7.P2",
+   "status": "typed",
+   "stem": "□국가지자체토지",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001839.A46_6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제46조의6국가지자체토지",
+   "owner": "A46_7.N3",
+   "src": "L001839.A46_7.P2",
+   "status": "typed",
+   "stem": "□국가지자체토지",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001839.A46_6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제46조의6국가지자체토지",
+   "owner": "A46_7.N4",
+   "src": "L001839.A46_7.P3",
+   "status": "typed",
+   "stem": "□국가지자체토지",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001839.A46_6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "하한1퍼센트매입가",
+   "owner": "A46_7.N4",
+   "src": "L001839.A46_7.P3",
+   "status": "typed",
+   "stem": "하한□매입가",
+   "values": [
+    {
+     "den": 100,
+     "num": 1,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간5년이상",
+   "owner": "A46_7.N5",
+   "src": "L001839.A46_7.P4",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제48조판단",
+   "owner": "A47.N1",
+   "src": "L001839.A47.P1",
+   "status": "typed",
+   "stem": "□판단",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001839.A48"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제48조판단",
+   "owner": "A47.N2",
+   "src": "L001839.A47.P1",
+   "status": "typed",
+   "stem": "□판단",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001839.A48"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "7일전까지",
+   "owner": "A47.N3",
+   "src": "L001839.A47.P2",
+   "status": "typed",
+   "stem": "□전까지",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "위반38조9항",
+   "owner": "A53.N1",
+   "src": "L001839.A53.P1",
+   "status": "typed",
+   "stem": "위반□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001839.A38.P9"
+    }
+   ]
+  }
+ ]
+}

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000948
 open Lawlean Lawlean.Sym
 
-opaque Godeunggyoyukbeop33jo2hanghakryeok : World → Entity → Prop
 opaque Duda1 : World → Entity → Prop
 opaque Buseol1 : World → Entity → Prop
 opaque Sagwanhakgyogyogwa : World → Entity → Prop
@@ -16,6 +15,9 @@ opaque Seolchi1 : World → Entity → Prop
 opaque Immyeong1 : World → Entity → Prop
 opaque Iphakjagyeokyogeon1 : World → Entity → Prop
 opaque Chungjok : World → Entity → Entity → Prop
+
+opaque QHakryeok : Quantity.Value → World → Entity → Prop
+opaque SueopyeonhanQ : Quantity.Value → World → Entity → Prop
 
 opaque Saram : World → Entity → Prop
 
@@ -30,10 +32,6 @@ opaque Gyoyuk : World → Entity → Entity → Prop
 opaque Daehakwon : World → Entity → Prop
 
 opaque Buseol : World → Entity → Entity → Prop
-
-opaque Sueopyeonhan4nyeon : World → Entity → Prop
-
-opaque Sueopyeonhan2nyeon : World → Entity → Prop
 
 opaque Gigwan : World → Entity → Prop
 
@@ -184,14 +182,14 @@ def A2.N1 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w x => (Sagwanhakgyo w x)
     cond := fun w x => True
-    act := fun w x => (Sueopyeonhan4nyeon w x) }
+    act := fun w x => (SueopyeonhanQ (.period { years := 4 }) w x) }
 
 def A2.N2 : NormB (Entity) :=
   { src := "L000948.A2.P2"
     kind := .constitutive
     subject := fun w x => (Daehakwon w x)
     cond := fun w x => True
-    act := fun w x => (Sueopyeonhan2nyeon w x) }
+    act := fun w x => (SueopyeonhanQ (.period { years := 2 }) w x) }
 
 def A3.N1 : NormB (Entity × Entity) :=
   { src := "L000948.A3.P1"
@@ -204,7 +202,7 @@ def A3.N2 : NormB (Entity) :=
   { src := "L000948.A3.P2"
     kind := .constitutive
     subject := fun w x => True
-    cond := fun w x => ((∃ auto1 : Entity, ((Godeunggyoyukbeop33jo2hanghakryeok w auto1) ∧ (Hakryeok w x auto1))) ∧ (Saram w x))
+    cond := fun w x => ((∃ auto1 : Entity, ((QHakryeok (.ref "L000899.A33.P2") w auto1) ∧ (Hakryeok w x auto1))) ∧ (Saram w x))
     act := fun w x => ((Daehakwoniphakjagyeok w x) ↔ ((Hyeonyeokjanggyo w x) ∨ (Jijeonggigwanjikwon w x))) }
 
 def A4.N1 : NormB (Entity) :=

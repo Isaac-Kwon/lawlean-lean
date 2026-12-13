@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001561
 open Lawlean Lawlean.Sym
 
-opaque «100만원초과» : World → Entity → Prop
-opaque «1년» : World → Entity → Prop
-opaque «1억원» : World → Entity → Prop
-opaque «2천만원» : World → Entity → Prop
 opaque «max» : World → Entity → Entity → Prop
 opaque «가산증여재산/1» : World → Entity → Prop
 opaque «개별공시지가» : World → Entity → Prop
@@ -46,7 +42,6 @@ opaque «납세지관할지방국세청장» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «담보제공/3» : World → Entity → Entity → Entity → Prop
 opaque «당사자» : World → Entity → Entity → Prop
-opaque «대출기간1년» : World → Entity → Prop
 opaque «대출자» : World → Entity → Prop
 opaque «대통령령방법» : World → Entity → Prop
 opaque «대통령령배율곱계산» : World → Entity → Entity → Prop
@@ -130,7 +125,6 @@ opaque «전시보존» : World → Entity → Entity → Prop
 opaque «전자적정보저장매체» : World → Entity → Prop
 opaque «전환사채등발행» : World → Entity → Entity → Prop
 opaque «정보통신망» : World → Entity → Prop
-opaque «제1항사유해당/1» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공누설/1» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
@@ -176,6 +170,22 @@ opaque «허가간주» : World → Entity → Prop
 opaque «허가취소변경사유» : World → Entity → Prop
 opaque «허가통지/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
+
+opaque «□□친족공제대상» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□사유해당» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «납부세액□» : Quantity.Value → World → Entity → Prop
+opaque «납부한도□» : Quantity.Value → World → Entity → Prop
+opaque «대출기간□» : Quantity.Value → World → Entity → Prop
+opaque «상속세과세가액□» : Quantity.Value → World → Entity → Prop
+opaque «소급□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «최소공제금액□» : Quantity.Value → World → Entity → Prop
+opaque «출생입양□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «혼인전후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «회차세액□» : Quantity.Value → World → Entity → Prop
+
+opaque «국세기본법제81조의13해당» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -489,11 +499,7 @@ opaque «분할사실신고» : World → Entity → Entity → Entity → Prop
 
 opaque «부득이사유신고» : World → Entity → Entity → Prop
 
-opaque «최소공제금액5억» : World → Entity → Prop
-
 opaque «실제상속금액미달» : World → Entity → Prop
-
-opaque «제1항경우» : World → Entity → Prop
 
 opaque «공제액합계» : World → Entity → Entity → Prop
 
@@ -530,8 +536,6 @@ opaque «동거주택상속공제» : World → Entity → Prop
 opaque «주택가액» : World → Entity → Prop
 
 opaque «주택» : World → Entity → Prop
-
-opaque «1세대» : World → Entity → Prop
 
 opaque «1세대1주택» : World → Entity → Entity → Prop
 def «1세대1주택».delegated : Delegated Unit :=
@@ -632,8 +636,6 @@ opaque «납부상속세액» : World → Entity → Entity → Prop
 opaque «받은상속재산» : World → Entity → Entity → Prop
 
 opaque «만료증여세부과불가» : World → Entity → Prop
-
-opaque «상속세과세가액5억이하» : World → Entity → Prop
 
 opaque «대통령령에따른계산» : World → Entity → Entity → Prop
 def «대통령령에따른계산».delegated : Delegated Unit :=
@@ -756,8 +758,6 @@ opaque «증여받은재산보험료납부» : World → Entity → Entity → E
 opaque «증여재산보험료납부액» : World → Entity → Entity → Prop
 
 opaque «상속재산간주» : World → Entity → Entity → Prop
-
-opaque «제1항적용» : World → Entity → Prop
 
 opaque «사채» : World → Entity → Entity → Prop
 
@@ -984,8 +984,6 @@ opaque «적용» : World → Entity → Prop
 opaque «이익계산» : World → Entity → Entity → Prop
 
 opaque «차액» : World → Entity → Entity → Prop
-
-opaque «소급1년» : World → Entity → Entity → Prop
 
 opaque «동일거래» : World → Entity → Entity → Prop
 
@@ -1229,8 +1227,6 @@ opaque «전용계좌사용» : World → Entity → Entity → Prop
 
 opaque «직접공익사업수입지출» : World → Entity → Entity → Prop
 
-opaque «제1항사유해당» : World → Entity → Entity → Prop
-
 opaque «명세서작성보관» : World → Entity → Entity → Prop
 
 opaque «증명서류구비» : World → Entity → Entity → Prop
@@ -1360,8 +1356,6 @@ opaque «배우자공제대상» : World → Entity → Entity → Prop
 opaque «직계존속공제대상» : World → Entity → Entity → Prop
 
 opaque «직계비속공제대상» : World → Entity → Entity → Prop
-
-opaque «4촌3촌친족공제대상» : World → Entity → Entity → Prop
 
 opaque «공제받은금액합계» : World → Entity → Entity → Entity → Prop
 
@@ -1747,8 +1741,6 @@ opaque «분할납부가능» : World → Entity → Entity → Prop
 
 opaque «연부연납허가» : World → Entity → Entity → Prop
 
-opaque «납부한도1천만원초과» : World → Entity → Prop
-
 opaque «납부기한경과» : World → Entity → Entity → Prop
 
 opaque «분할납부» : World → Entity → Entity → Prop
@@ -1767,8 +1759,6 @@ opaque «명령» : World → Entity → Prop
 
 opaque «연부연납신청» : World → Entity → Entity → Prop
 
-opaque «납부세액2천만원초과» : World → Entity → Prop
-
 opaque «담보제공» : World → Entity → Entity → Prop
 
 opaque «납세담보» : World → Entity → Prop
@@ -1776,8 +1766,6 @@ opaque «납세담보» : World → Entity → Prop
 opaque «신청일연부연납간주» : World → Entity → Prop
 
 opaque «연부연납기간» : World → Entity → Entity → Prop
-
-opaque «회차세액1천만원초과» : World → Entity → Prop
 
 opaque «연부연납대상금액산정» : World → Entity → Entity → Prop
 def «연부연납대상금액산정».delegated : Delegated Unit :=
@@ -1868,8 +1856,6 @@ def «미술품».delegated : Delegated Unit :=
   { src := "L001561.A73_2.P1", instrument := "대통령령", what := "상속재산에 포함되는 미술품의 범위" }
 
 opaque «상속재산포함» : World → Entity → Entity → Prop
-
-opaque «상속세납부세액2천만원초과» : World → Entity → Prop
 
 opaque «금융재산초과» : World → Entity → Prop
 
@@ -2015,8 +2001,6 @@ opaque «세무서장등결정» : World → Entity → Prop
 
 opaque «금융재산과세자료» : World → Entity → Entity → Prop
 
-opaque «제85조1항적용자» : World → Entity → Prop
-
 opaque «조회요구받음» : World → Entity → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
@@ -2056,8 +2040,6 @@ opaque «사용» : World → Entity → Entity → Prop
 opaque «제공누설» : World → Entity → Entity → Prop
 
 opaque «재산과세자료요구» : World → Entity → Entity → Prop
-
-opaque «국세기본법제81조의13해당» : World → Entity → Prop
 
 opaque «구체적목적명시» : World → Entity → Entity → Prop
 
@@ -2541,9 +2523,9 @@ def A19.N5 : NormB (Entity × Entity) :=
     --| 주체: 배우자 (x 는 y 의 배우자)
     subject := fun w (x, a) => («배우자/1» w x)
     --| 조건: 제1항경우 (사건 a 가 제1항의 경우 (거주자 사망 배우자 상속공제 적용 맥락)), 실제상속금액미달 (배우자 x 가 실제 상속받은 금액이 없거나 5억원 미만임)
-    cond := fun w (x, a) => ((«제1항경우» w a) ∧ («실제상속금액미달» w x))
+    cond := fun w (x, a) => ((«□경우» (.ref "L001561.A19.P1") w a) ∧ («실제상속금액미달» w x))
     --| 행위: 최소공제금액5억 (배우자 x 에 대해 5억원을 공제 (실제 상속금액이 없거나 5억원 미만인 경우))
-    act := fun w (x, a) => («최소공제금액5억» w x) }
+    act := fun w (x, a) => («최소공제금액□» (.money 500000000) w x) }
 
 --| 상속세 및 증여세법 · L001561.A21.P1 · 규범 N1 (permission)
 --| 신고가 없으면 일괄공제액 대신 5억원 고정 공제가 적용됨 (exempt 의 의미는 면제가 아니라 금액 제한)
@@ -2659,7 +2641,7 @@ def A24.N1 : NormB (Entity × Entity) :=
     --| 행위: 한도금액 (x 는 공제 적용의 한도로서 계산되는 금액)
     act := fun w (x, c) => (∀ r : Entity, ((«공제가능한한도» w r) → («한도금액» w x)))
     --| 면제: 5억초과 (상속세 과세가액이 5억원을 초과한다), 제3호적용 (다만, 제3호는 상속세 과세가액이 5억원을 초과하는 경우에만 적용한다), 가산증여재산 (재산 c 는 제13조에 따라 과세가액에 가산된 증여재산이다)
-    exempt := fun w (x, c) => ((«5억초과» w x) ∧ (OT.evaluative "다만, 제3호는 상속세 과세가액이 5억원을 초과하는 경우에만 적용한다" "" w x) ∧ (∃ d : Entity, («가산증여재산» w d c))) }
+    exempt := fun w (x, c) => ((«5억초과» w x) ∧ («□적용» (.ref "L001561.A24.I3") w x) ∧ (∃ d : Entity, («가산증여재산» w d c))) }
 
 --| 상속세 및 증여세법 · L001561.A25.P1 · 규범 N1 (constitutive)
 --| 각 호의 금액 뺌 구조를 공제항목 원자로 분해, 구체 산식은 과세가액에서 공제액 합계를 뺀 값
@@ -2723,7 +2705,7 @@ def A28.N1 : NormB (Entity × Entity) :=
     --| 행위: 상속세산출세액 (x 는 상속세산출세액), 공제 (c 는 d 에서 공제된다)
     act := fun w (x, c) => (∃ s : Entity, ((«상속세산출세액» w s) ∧ («공제» w c s)))
     --| 면제: 만료증여세부과불가 (x 는 「국세기본법」 제26조의2제4항 또는 제5항에 따른 기간의 만료로 증여세가 부과되지 아니하는 증여재산), 상속세과세가액5억이하 (x 는 상속세 과세가액이 5억원 이하인 상속)
-    exempt := fun w (x, c) => ((«만료증여세부과불가» w x) ∨ («상속세과세가액5억이하» w x)) }
+    exempt := fun w (x, c) => ((«만료증여세부과불가» w x) ∨ («상속세과세가액□» (.bound .le (.money 500000000)) w x)) }
 
 --| 상속세 및 증여세법 · L001561.A28.P2 · 규범 N2 (constitutive)
 --| 한도 산정 비율 규정
@@ -2857,7 +2839,7 @@ def A33.N2 : NormB (Entity × Entity) :=
     --| 조건: 수익자특정 (수익자 x 가 특정되거나 존재하게 됨)
     cond := fun w (x, e) => ((«수익자특정» w x) ∨ ¬ («수익자특정» w x))
     --| 행위: 신탁새로운신탁 (사건 e 는 수익자가 특정되거나 존재하게 된 때의 새로운 신탁), 제1항적용 (제34조 제1항 규정의 적용)
-    act := fun w (x, e) => (∃ b : Entity, ((«신탁새로운신탁» w e b) ∧ («제1항적용» w b))) }
+    act := fun w (x, e) => (∃ b : Entity, ((«신탁새로운신탁» w e b) ∧ («□적용» (.ref "L001561.A33.P1") w b))) }
 
 --| 상속세 및 증여세법 · L001561.A34.P1 · 규범 N1 (constitutive)
 --| 다음 각 호 구분에 따른 금액 산정 (호 단위 세분화는 정의 vocab 으로 처리)
@@ -2877,7 +2859,7 @@ def A34.N2 : NormB (Entity) :=
   { src := "L001561.A34.P2"
     kind := .constitutive
     --| 주체: 제1항적용 (제34조 제1항 규정의 적용)
-    subject := fun w c => («제1항적용» w c)
+    subject := fun w c => («□적용» (.ref "L001561.A34.P1") w c)
     --| 조건: 상속재산간주 (보험금 c 를 제8조에 따라 상속재산으로 보는 경우 (피상속인 사망 보험금))
     cond := fun w c => («상속재산간주/1» w c)
     --| 행위: -
@@ -3040,7 +3022,7 @@ def A41_4.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 금전 (x 는 금전), 대출받음 (x 가 금전 i 를 대출받음), 대출기간미정 (금전 i 의 대출기간이 정해지지 아니함)
     cond := fun w (x, i, g) => ((«금전» w i) ∧ («대출받음» w x i) ∧ («대출기간미정» w i))
     --| 행위: 대출기간 (기간 g 은 금전 i 의 대출기간), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i, g) => ((«대출기간» w g i) ∧ («기간» w g) ∧ («대출기간1년» w g)) }
+    act := fun w (x, i, g) => ((«대출기간» w g i) ∧ («기간» w g) ∧ («대출기간□» (.period { years := 1 }) w g)) }
 
 --| 상속세 및 증여세법 · L001561.A41_4.P3 · 규범 N3 (declaration)
 --| 특수관계인이 아닌 자 간 거래는 관행상 정당한 사유가 없는 경우에 한정해 제1항 적용
@@ -3092,7 +3074,7 @@ def A42.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사용기간미정 (재산 사용기간 또는 용역 제공기간이 정해지지 아니함)
     cond := fun w (x, e, g) => («사용기간미정» w e)
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e, g) => (∃ g : Entity, ((«기간» w g) ∧ Sym.«대상» w g e ∧ (∃ auto6 : Entity, ((«1년» w auto6) ∧ («기한» w g auto6))))) }
+    act := fun w (x, e, g) => (∃ g : Entity, ((«기간» w g) ∧ Sym.«대상» w g e ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 1 })) ∧ («기한» w g auto6))))) }
 
 --| 상속세 및 증여세법 · L001561.A42.P3 · 규범 N4 (declaration)
 --| 특수관계인 아닌 거래에 한정 적용하는 적용범위 선언
@@ -3144,7 +3126,7 @@ def A42_3.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 자력불가 (자력(自力)으로 해당 행위를 할 수 없다고 인정되는)
     subject := fun w (x, y, e, m) => (OT.evaluative "자력(自力)으로 해당 행위를 할 수 없다고 인정되는" "L001561.A42_3.P1" w x)
     --| 조건: 재산취득 (x 가 재산 y 를 취득하다), 5년이내 (그 재산을 취득한 날부터 5년 이내에), 특수관계증여 (특수관계인 y 가 x 에게 재산을 증여함), 내부정보유상취득 (x 가 특수관계인으로부터 내부 정보를 제공받아 그 정보와 관련된 재산을 유상 취득함), 차입자금취득 (x 가 특수관계인의 증여·차입 자금 또는 담보 차입 자금으로 재산을 취득함)
-    cond := fun w (x, y, e, m) => ((«재산취득» w x y) ∧ (Sym.timely "그 재산을 취득한 날부터 5년 이내에" "L001561.A42_3.P1" w y e) ∧ ((«특수관계증여» w y e) ∨ («내부정보유상취득» w x e) ∨ («차입자금취득» w x e)))
+    cond := fun w (x, y, e, m) => ((«재산취득» w x y) ∧ (Quantity.span .le ({ years := 5 }) w y e) ∧ ((«특수관계증여» w y e) ∨ («내부정보유상취득» w x e) ∨ («차입자금취득» w x e)))
     --| 행위: 재산가치증가사유 (사건 e 가 재산 y 의 가치를 증가시키는 사유 (개발사업 시행, 형질변경, 공유물 분할, 인가·허가 등)), 이익획득 (사람 x 가 변동 e 로 이익 i 를 얻음), 대통령령사유, 기준금액미만, 증여재산가액 (금액 m 은 사람 x 의 증여재산가액)
     act := fun w (x, y, e, m) => (∃ e m : Entity, ((«재산가치증가사유» w e y) ∧ («이익획득» w x m) ∧ («대통령령사유» w e) ∧ ¬ («기준금액미만» w m) ∧ («증여재산가액» w x m)))
     --| 면제: 기준금액미만
@@ -3171,7 +3153,7 @@ def A42_3.N4 : NormB (Entity × Entity) :=
     --| 조건: 부정증여감소 (거짓이나 그 밖의 부정한 방법으로 증여세를 감소시킨 것으로 인정되는 경우)
     cond := fun w (x, y) => (OT.evaluative "거짓이나 그 밖의 부정한 방법으로 증여세를 감소시킨 것으로 인정되는 경우" "L001561.A42_3.P3" w x)
     --| 행위: 증여재산가액 (금액 m 은 사람 x 의 증여재산가액), 제1항적용 (제34조 제1항 규정의 적용)
-    act := fun w (x, y) => (∀ z : Entity, ((«증여재산가액» w x z) → («제1항적용» w z))) }
+    act := fun w (x, y) => (∀ z : Entity, ((«증여재산가액» w x z) → («□적용» (.ref "L001561.A42_3.P1") w z))) }
 
 --| 상속세 및 증여세법 · L001561.A43.P1 · 규범 N1 (declaration)
 --| 둘 이상 동시 적용 시 이익이 가장 많게 계산되는 것 하나만 적용
@@ -3193,7 +3175,7 @@ def A43.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, a) => True
     --| 조건: 증여 (x 는 증여계약), 소급1년 (사건 e 가 증여일 a 로부터 소급하여 1년 이내에 있는 동일한 거래 등), 동일거래 (사건 e 와 사건 f 가 동일한 거래 등이다)
-    cond := fun w (x, i, a) => (∃ e : Entity, ((«증여» w e) ∧ («소급1년» w e a) ∧ («동일거래» w e i)))
+    cond := fun w (x, i, a) => (∃ e : Entity, ((«증여» w e) ∧ («소급□» (.period { years := 1 }) w e a) ∧ («동일거래» w e i)))
     --| 행위: 이익계산 (c 는 증여일로부터 소급하여 1년 이내 동일 거래로 얻은 이익을 해당 이익별로 합산한 이익), 차액 (c 는 시가와 대가의 차액으로서 이익을 얻은 거래 e 에 따른 이익)
     act := fun w (x, i, a) => (∀ c : Entity, ((«이익계산» w c i) → («차액» w c i))) }
 
@@ -3453,7 +3435,7 @@ def A50_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공익법인등 (x 는 공익법인등 (정의어))
     subject := fun w (x, e, c, k) => («공익법인등» w x)
     --| 조건: 직접공익사업수입지출 (사건 e 는 공익법인등 x 의 직접 공익목적사업과 관련된 수입·지출임)
-    cond := fun w (x, e, c, k) => ((«직접공익사업수입지출» w e x) ∧ ((«금융회사등결제» w e) ∨ («기부금출연금회비수령» w e) ∨ («인건비임차료지급» w e) ∨ ((«직접공익목적사업비지출» w e) ∧ («100만원초과» w e)) ∨ («운용소득고유목적회계전입» w e)))
+    cond := fun w (x, e, c, k) => ((«직접공익사업수입지출» w e x) ∧ ((«금융회사등결제» w e) ∨ («기부금출연금회비수령» w e) ∨ («인건비임차료지급» w e) ∨ ((«직접공익목적사업비지출» w e) ∧ (Quantity.denotes w e (.bound .gt (.money 1000000)))) ∨ («운용소득고유목적회계전입» w e)))
     --| 행위: 직접공익목적사업용전용계좌, 전용계좌사용 (x 가 사건 e 에서 전용계좌 c 를 사용함)
     act := fun w (x, e, c, k) => (∃ c : Entity, ((«직접공익목적사업용전용계좌» w c) ∧ («전용계좌사용» w x c)))
     --| 면제: 사업특성제외
@@ -3467,7 +3449,7 @@ def A50_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공익법인등 (x 는 공익법인등 (정의어))
     subject := fun w (x, e, c) => («공익법인등» w x)
     --| 조건: 직접공익사업수입지출 (사건 e 는 공익법인등 x 의 직접 공익목적사업과 관련된 수입·지출임), 제1항사유해당 (사건 e 가 제1항 각 호 중 하나에 해당함)
-    cond := fun w (x, e, c) => ((«직접공익사업수입지출» w e x) ∧ ¬ («제1항사유해당/1» w e))
+    cond := fun w (x, e, c) => ((«직접공익사업수입지출» w e x) ∧ ¬ («□사유해당» (.ref "L001561.A50_2.P1") w e))
     --| 행위: 명세서작성보관 (x 가 명세서 c 를 별도로 작성·보관함)
     act := fun w (x, e, c) => («명세서작성보관» w x c)
     --| 면제: 증명서류구비 (x 가 사건 e 에 대해 증명서류를 갖춤), 명세서면제수입지출
@@ -3604,7 +3586,7 @@ def A53.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 거주자 (x 는 거주자 (국내에 주소를 두거나 183일 이상 거소를 둔 사람))
     subject := fun w (x, e, z) => («거주자» w x)
     --| 조건: 증여 (x 는 증여계약), 수증자 (y 는 증여재산 x 의 수증자), 증여자 (x 는 증여 y 의 증여자), 배우자공제대상 (x 가 y 의 배우자로서 증여자가 됨), 직계존속공제대상 (x 가 수증자 y 의 직계존속(혼인 중 배우자 포함)), 직계비속공제대상 (x 가 수증자 y 의 직계비속(혼인 중 배우자의 직계비속 포함)), 4촌3촌친족공제대상 (x 가 y 의 4촌 이내 혈족 또는 3촌 이내 인척)
-    cond := fun w (x, e, z) => ((«증여» w e) ∧ («수증자» w e x) ∧ («증여자» w e z) ∧ ((«배우자공제대상» w z x) ∨ («직계존속공제대상» w z x) ∨ («직계비속공제대상» w z x) ∨ («4촌3촌친족공제대상» w z x)))
+    cond := fun w (x, e, z) => ((«증여» w e) ∧ («수증자» w e x) ∧ («증여자» w e z) ∧ ((«배우자공제대상» w z x) ∨ («직계존속공제대상» w z x) ∨ («직계비속공제대상» w z x) ∨ («□□친족공제대상» (.count 4 "촌") (.count 3 "촌") w z x)))
     --| 행위: 증여재산공제 (사건 e 에서 재산 c 를 증여세 과세가액에서 금액 n 만큼 공제한다)
     act := fun w (x, e, z) => (∃ c : Entity, («증여재산공제/2» w c e)) }
 
@@ -3629,7 +3611,7 @@ def A53.N3 : NormB (Entity × Entity) :=
     --| 조건: 직계존속공제대상 (x 가 수증자 y 의 직계존속(혼인 중 배우자 포함)), 미성년자 (x 는 미성년자)
     cond := fun w (x, z) => ((«직계존속공제대상» w z x) ∧ («미성년자» w x))
     --| 행위: -
-    act := fun w (x, z) => (∃ auto7 : Entity, ((«2천만원» w auto7) ∧ («증여재산공제금액» w auto7)))
+    act := fun w (x, z) => (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.money 20000000)) ∧ («증여재산공제금액» w auto7)))
     --| 면제: 미성년자 (x 는 미성년자)
     exempt := fun w (x, z) => ¬ («미성년자» w x) }
 
@@ -3641,9 +3623,9 @@ def A53_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 거주자 (x 는 거주자 (국내에 주소를 두거나 183일 이상 거소를 둔 사람))
     subject := fun w (x, e, c) => («거주자» w x)
     --| 조건: 직계존속증여 (사건 e 는 개체 y 로부터 개체 x 에게 이루어진 증여), 혼인일 (x 는 혼인일(혼인관계증명서상 신고일)), 혼인전후2년이내 (사건 e 가 혼인일 c 전후 2년 이내에 이루어짐)
-    cond := fun w (x, e, c) => ((«직계존속증여» w e x) ∧ («혼인일» w c) ∧ (Sym.evaluative2 "혼인일 전후 2년 이내" "L001561.A53_2.P1" w e c))
+    cond := fun w (x, e, c) => ((«직계존속증여» w e x) ∧ («혼인일» w c) ∧ («혼인전후□» (.bound .le (.period { years := 2 })) w e c))
     --| 행위: 증여재산공제 (사건 e 에서 재산 c 를 증여세 과세가액에서 금액 n 만큼 공제한다)
-    act := fun w (x, e, c) => (∃ auto8 : Entity, ((«1억원» w auto8) ∧ («증여재산공제» w e c auto8))) }
+    act := fun w (x, e, c) => (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.money 100000000)) ∧ («증여재산공제» w e c auto8))) }
 
 --| 상속세 및 증여세법 · L001561.A53_2.P1 · 규범 N2 (constitutive)
 --| 합계 1억원 초과분은 공제하지 아니함
@@ -3665,9 +3647,9 @@ def A53_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 거주자 (x 는 거주자 (국내에 주소를 두거나 183일 이상 거소를 둔 사람))
     subject := fun w (x, e, c) => («거주자» w x)
     --| 조건: 직계존속증여 (사건 e 는 개체 y 로부터 개체 x 에게 이루어진 증여), 출생일 (x 는 출생신고서상 출생일), 출생입양2년이내 (사건 e 가 출생일 또는 입양일 c 부터 2년 이내에 이루어짐)
-    cond := fun w (x, e, c) => ((«직계존속증여» w e x) ∧ («출생일» w c) ∧ (Sym.evaluative2 "출생일 또는 입양일부터 2년 이내" "L001561.A53_2.P2" w e c))
+    cond := fun w (x, e, c) => ((«직계존속증여» w e x) ∧ («출생일» w c) ∧ («출생입양□» (.bound .le (.period { years := 2 })) w e c))
     --| 행위: 증여재산공제 (사건 e 에서 재산 c 를 증여세 과세가액에서 금액 n 만큼 공제한다)
-    act := fun w (x, e, c) => (∃ auto9 : Entity, ((«1억원» w auto9) ∧ («증여재산공제» w e c auto9))) }
+    act := fun w (x, e, c) => (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.money 100000000)) ∧ («증여재산공제» w e c auto9))) }
 
 --| 상속세 및 증여세법 · L001561.A53_2.P2 · 규범 N4 (constitutive)
 def A53_2.N4 : NormB (Entity × Entity) :=
@@ -4074,7 +4056,7 @@ def A70.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 신고자 (x 는 제67조나 제68조에 따라 상속세 또는 증여세를 신고하는 자)
     subject := fun w (x, c, e) => («신고자» w x)
     --| 조건: 납부한도1천만원초과 (c 는 납부할 금액이 1천만원을 초과하는 경우의 금액), 납부금액 (c 는 사건 e 에 따라 납부하는 금액)
-    cond := fun w (x, c, e) => ((«납부한도1천만원초과» w c) ∧ («납부금액» w c x))
+    cond := fun w (x, c, e) => ((«납부한도□» (.bound .gt (.money 10000000)) w c) ∧ («납부금액» w c x))
     --| 행위: 분할납부 (사건 e 는 금액 c 에 대한 분할납부), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
     act := fun w (x, c, e) => (∃ e : Entity, ((«분할납부» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기한» w e c)))
     --| 면제: 연부연납허가 (x 는 사건 y 에 대해 제71조에 따라 연부연납을 허가받은 상태)
@@ -4088,7 +4070,7 @@ def A71.N1 : NormB (Entity × Entity) :=
     --| 주체: 납세지관할세무서장 (x 는 납세지 관할 세무서장)
     subject := fun w (x, i) => («납세지관할세무서장» w x)
     --| 조건: 납부세액2천만원초과 (x 의 상속세·증여세 납부세액이 2천만원을 초과함)
-    cond := fun w (x, i) => ((«상속세납부세액또는증여세납부세액» w i) ∧ («납부세액2천만원초과» w i))
+    cond := fun w (x, i) => ((«상속세납부세액또는증여세납부세액» w i) ∧ («납부세액□» (.bound .gt (.money 20000000)) w i))
     --| 행위: 연부연납허가 (x 는 사건 y 에 대해 제71조에 따라 연부연납을 허가받은 상태)
     act := fun w (x, i) => (∃ e : Entity, ((«연부연납허가/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -4114,7 +4096,7 @@ def A71.N4 : NormB (Entity × Entity) :=
     --| 행위: 연부연납기간 (기간 g 은 연부연납을 허가할 때 신청에 따라 정하는 기간 (상속·증여 구분 범위 내)), 상속재산연부기간 (재산 x 에 적용되는 상속세 연부연납 최대 기간 g)
     act := fun w (x, g) => ((«연부연납기간» w x g) ∧ («상속재산연부기간» w x g))
     --| 면제: 회차세액1천만원초과 (각 회분 분할납부 세액이 1천만원을 초과함)
-    exempt := fun w (x, g) => ¬ («회차세액1천만원초과» w x) }
+    exempt := fun w (x, g) => ¬ («회차세액□» (.bound .gt (.money 10000000)) w x) }
 
 --| 상속세 및 증여세법 · L001561.A71.P4 · 규범 N6 (declaration)
 --| 취소사유 4개 호(연부세액미납·담보보전명령불응·전액징수불능·사업폐업종사중단·사립유치원재산 직접사용중단)는 vocab 의 원시·위임 술어로 기록

@@ -35,6 +35,10 @@ opaque «특별자치도지사» : World → Entity → Prop
 opaque «해임/1» : World → Entity → Prop
 opaque «확인/4» : World → Entity → Entity → Entity → Entity → Prop
 
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+
+opaque «제1항제1호죄» : World → Entity → Prop
+
 opaque «안전관리사항» : World → Entity → Prop
 
 opaque «위해방지목적» : World → Entity → Prop
@@ -262,8 +266,6 @@ opaque «업무상과실중과실» : World → Entity → Prop
 opaque «승낙없이조작» : World → Entity → Prop
 
 opaque «타인살상» : World → Entity → Prop
-
-opaque «제1항제1호죄» : World → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
 
@@ -691,7 +693,7 @@ def A13.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («자» w x)
     --| 조건: 업무상과실중과실 (x 가 업무상 과실 또는 중대한 과실을 저지름), 제1항제1호죄 (제1항제1호의 죄)
-    cond := fun w x => ((«업무상과실중과실» w x) ∧ («제1항제1호죄» w x))
+    cond := fun w x => ((«업무상과실중과실» w x) ∧ («□죄» (.ref "L000289.A13.P1.I1") w x))
     --| 행위: -
     act := fun w x => True }
 
@@ -715,7 +717,7 @@ def A13.N4 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («자» w x)
     --| 조건: 타인살상 (x 가 타인을 죽게 하거나 다치게 함)
-    cond := fun w x => (∃ b : Entity, ((«제1항» w b) ∧ («위반» w x b) ∧ («타인살상» w x)))
+    cond := fun w x => (∃ b : Entity, ((Quantity.denotes w b (.ref "L000289.A13.P1")) ∧ («위반» w x b) ∧ («타인살상» w x)))
     --| 행위: -
     act := fun w x => True }
 
@@ -727,7 +729,7 @@ def A13.N5 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («자» w x)
     --| 조건: 타인살상 (x 가 타인을 죽게 하거나 다치게 함)
-    cond := fun w x => ((«제2항죄» w x) ∧ («타인살상» w x))
+    cond := fun w x => ((«□죄» (.ref "L000289.A13.P2") w x) ∧ («타인살상» w x))
     --| 행위: -
     act := fun w x => True }
 
@@ -739,7 +741,7 @@ def A13.N6 : NormB (Entity) :=
     --| 주체: 미수범 (x 는 실행에 착수하여 결과가 발생하지 아니한 범죄)
     subject := fun w x => («미수범» w x)
     --| 조건: 미수범 (x 는 실행에 착수하여 결과가 발생하지 아니한 범죄)
-    cond := fun w x => (∃ b : Entity, (((«제1항» w b) ∨ («제3항» w b)) ∧ («미수범/2» w x b)))
+    cond := fun w x => (∃ b : Entity, (((Quantity.denotes w b (.ref "L000289.A13.P1")) ∨ (Quantity.denotes w b (.ref "L000289.A13.P3"))) ∧ («미수범/2» w x b)))
     --| 행위: -
     act := fun w x => («처벌» w x) }
 
@@ -853,7 +855,8 @@ def A14.I1 : SanctionB :=
     --| 부과 요건: 인가받지아니하고설치 (x 가 공사계획 인가를 받지 아니하고 송유관 k 를 설치함)
     trigger := fun w x => (∃ k : Entity, («인가받지아니하고설치» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 송유관 안전관리법 · L000289.A14.I2 · 형벌 (필수, 법원)
 def A14.I2 : SanctionB :=
@@ -863,7 +866,8 @@ def A14.I2 : SanctionB :=
     --| 부과 요건: 사용위반 (x 가 송유관 k 를 제5조제5항(검사 합격 전 사용금지)을 위반하여 사용함)
     trigger := fun w x => (∃ k : Entity, («사용위반» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 송유관 안전관리법 · L000289.A14.I3 · 형벌 (필수, 법원)
 def A14.I3 : SanctionB :=
@@ -873,7 +877,8 @@ def A14.I3 : SanctionB :=
     --| 부과 요건: 규정인가미필운영 (x 가 안전관리규정 인가를 받지 아니하고 송유관 k 를 운영함)
     trigger := fun w x => (∃ k : Entity, («규정인가미필운영» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 송유관 안전관리법 · L000289.A14.I4 · 형벌 (필수, 법원)
 def A14.I4 : SanctionB :=
@@ -883,7 +888,8 @@ def A14.I4 : SanctionB :=
     --| 부과 요건: 준수의무위반 (x 가 안전관리규정 준수의무(제6조제2항)를 위반함 (y 는 규정 또는 위반 대상))
     trigger := fun w x => (∃ y : Entity, («준수의무위반» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 송유관 안전관리법 · L000289.A14.I5 · 형벌 (필수, 법원)
 def A14.I5 : SanctionB :=
@@ -893,7 +899,8 @@ def A14.I5 : SanctionB :=
     --| 부과 요건: 선임미이행 (x 가 제7조제1항·제2항에 따라 안전관리자를 선임하여야 함에도 선임하지 아니함 (y 는 해당 안전관리 대상))
     trigger := fun w x => (∃ y : Entity, («선임미이행» w x y))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 송유관 안전관리법 · L000289.A15.I1 · 형벌 (필수, 법원)
 def A15.I1 : SanctionB :=
@@ -903,7 +910,8 @@ def A15.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A15.N1 w (x, e)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 송유관 안전관리법 · L000289.A15.I2 · 형벌 (필수, 법원)
 def A15.I2 : SanctionB :=
@@ -913,7 +921,8 @@ def A15.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A15.N2 w (x, e)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 송유관 안전관리법 · L000289 · 간주 «허가등을 받은 것»
 def A4.P1 : Deeming :=

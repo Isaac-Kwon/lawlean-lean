@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010512
 open Lawlean Lawlean.Sym
 
-opaque «6개월이내» : World → Entity → Prop
 opaque «감면» : World → Entity → Prop
 opaque «경비지급/1» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
@@ -87,6 +86,10 @@ opaque «해양심층수처리수제조업자» : World → Entity → Prop
 opaque «해역» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□주기» : Quantity.Value → World → Entity → Prop
+opaque «갱신유효기간□» : Quantity.Value → World → Entity → Prop
+opaque «면허유효기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -315,10 +318,6 @@ opaque «면허재취득» : World → Entity → Entity → Prop
 opaque «해양심층수개발업자» : World → Entity → Prop
 
 opaque «유효기간만료후계속» : World → Entity → Entity → Prop
-
-opaque «면허유효기간10년» : World → Entity → Prop
-
-opaque «갱신유효기간5년» : World → Entity → Prop
 
 opaque «대통령령에따라» : World → Entity → Entity → Prop
 def «대통령령에따라».delegated : Delegated Unit :=
@@ -1011,7 +1010,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 조건: 기본계획 (k 는 해양심층수의 보전·관리 및 개발·이용의 합리화를 위한 기본계획)
     cond := fun w (x, k) => («기본계획» w k)
     --| 행위: 수립 (사건 e 는 실시계획 k 의 수립), 5년주기 (5년마다)
-    act := fun w (x, k) => (∃ a : Entity, ((«수립» w a k) ∧ Sym.«행위자» w a x ∧ (OT.evaluative "5년마다" "L010512.A4.P1" w a))) }
+    act := fun w (x, k) => (∃ a : Entity, ((«수립» w a k) ∧ Sym.«행위자» w a x ∧ («□주기» (.period { years := 5 }) w a))) }
 
 --| 해양심층수의 개발 및 관리에 관한 법률 · L010512.A4.P1 · 규범 N2 (obligation)
 def A4.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1420,7 +1419,7 @@ def A14.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 면허유효기간10년 (x 면허의 유효기간은 10년이다)
-    act := fun w x => («면허유효기간10년» w x) }
+    act := fun w x => («면허유효기간□» (.period { years := 10 }) w x) }
 
 --| 해양심층수의 개발 및 관리에 관한 법률 · L010512.A14.P2 · 규범 N2 (obligation)
 --| 유효기간 경과 후 계속 행위에 한정된 재취득 의무
@@ -1444,7 +1443,7 @@ def A14.N3 : NormB (Entity × Entity) :=
     --| 조건: 면허재취득 (사건 e 에서 x 가 면허를 다시 받는다)
     cond := fun w (x, e) => («면허재취득» w e x)
     --| 행위: 갱신유효기간5년 (x 는 매회 갱신되는 유효기간 5년이다)
-    act := fun w (x, e) => («갱신유효기간5년» w x) }
+    act := fun w (x, e) => («갱신유효기간□» (.period { years := 5 }) w x) }
 
 --| 해양심층수의 개발 및 관리에 관한 법률 · L010512.A15 · 규범 N1 (obligation)
 --| 대상 '등' 은 나열 밖의 시설을 포함하는지 원문에서 불명확
@@ -1600,7 +1599,7 @@ def A23.N1 : NormB (Entity × Entity) :=
     --| 조건: 해양심층수개발업자 (x 는 해양심층수개발업을 행하고자 하는 자), 사유해당 (사건 k 가 업자 x 의 제32조제1항 각 호 사유에 해당함)
     cond := fun w (x, i) => ((«해양심층수개발업자» w i) ∧ (∃ j : Entity, («사유해당» w i j)))
     --| 행위: 면허취소 (y 면허가 x 에 의해 취소됨 (제23조)), 면허정지명령 (사건 e 로 면허 x 에 대해 정지를 명함), 정지기간 (기간 t 는 면허 x 의 정지기간으로 6개월 이내임)
-    act := fun w (x, i) => ((∃ e : Entity, («면허취소» w e i)) ∨ (∃ e t : Entity, ((«면허정지명령» w e i) ∧ («정지기간» w t i) ∧ («6개월이내» w t))))
+    act := fun w (x, i) => ((∃ e : Entity, («면허취소» w e i)) ∨ (∃ e t : Entity, ((«면허정지명령» w e i) ∧ («정지기간» w t i) ∧ (Quantity.denotes w t (.bound .le (.period { months := 6 }))))))
     --| 면제: 필수취소사유 (x 는 제1호 또는 제2호에 해당하는 사유(취소 의무)), 결격예외 (제1호 각 목(임원교체·영업양도)에 해당하여 제1호 적용이 배제됨)
     exempt := fun w (x, i) => (∃ j : Entity, ¬ ((«필수취소사유» w j) ∨ («결격예외» w j))) }
 

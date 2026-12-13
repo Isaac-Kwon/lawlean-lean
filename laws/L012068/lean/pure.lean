@@ -70,6 +70,9 @@ opaque Hyeopui1 : World → Entity → Prop
 opaque Hyeopui2 : World → Entity → Entity → Prop
 opaque Hyoryeokyuji1 : World → Entity → Prop
 
+opaque GeonseolhuQGyeonggwa : Quantity.Value → World → Entity → Prop
+opaque DeungrokhuQGyeonggwa : Quantity.Value → World → Entity → Prop
+
 opaque Bojeonhwalyong : World → Entity → Entity → Prop
 
 opaque Joseong : World → Entity → Entity → Prop
@@ -281,10 +284,6 @@ opaque Heoga : World → Entity → Entity → Prop
 opaque Josegammyeon : World → Entity → Entity → Prop
 
 opaque Bojogeumyungjageumjiwon : World → Entity → Entity → Prop
-
-opaque Je12joje1hang : World → Entity → Prop
-
-opaque Je14jo : World → Entity → Prop
 
 opaque Gwanhal : World → Entity → Entity → Prop
 
@@ -897,7 +896,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L012068.A16"
     kind := .permission
     subject := fun w (x, i, e) => (Sidojisa w x)
-    cond := fun w (x, i, e) => ((Usugeonchukjasan w i) ∧ (((OT.evaluative "우수건축자산으로 등록한 후 20년이 지난" "L012068.A16.I1" w i) ∧ (OT.evaluative "건설ㆍ제작ㆍ형성된 후 50년이 지난" "L012068.A16.I1" w i)) ∨ (OT.evaluative "문화유산으로서 보호할 가치가 있는" "L012068.A16.I2" w i) ∨ (∃ y : Entity, (((Soyuja w y i) ∨ (Gukgayusancheongjang w y)) ∧ (Soyujayocheong w y)))))
+    cond := fun w (x, i, e) => ((Usugeonchukjasan w i) ∧ (((DeungrokhuQGyeonggwa (.period { years := 20 }) w i) ∧ (GeonseolhuQGyeonggwa (.period { years := 50 }) w i)) ∨ (OT.evaluative "문화유산으로서 보호할 가치가 있는" "L012068.A16.I2" w i) ∨ (∃ y : Entity, (((Soyuja w y i) ∨ (Gukgayusancheongjang w y)) ∧ (Soyujayocheong w y)))))
     act := fun w (x, i, e) => ((Sincheong w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ ((Gukgadeungrokmunhwayusandeungrok w e i) ∨ (Sidodeungrokmunhwayusandeungrok w e i))) }
 
 def A17.N1 : NormB (Entity × Entity) :=
@@ -1271,21 +1270,24 @@ def A41.I2 : SanctionB :=
     subject := fun w x => (∀ x : Entity, ((Gukgahanoksenteoimjikwon w x) → (∃ e c : Entity, ((Nuseol1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (Jikmubimil w c x)))))
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A39.N1 w (x, c, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 def A42.P1.I1 : SanctionB :=
   { src := "L012068.A42.P1.I1", sort := "과태료", imposer := "국토교통부장관 또는 시ㆍ도지사", mandatory := true
     subject := fun w x => (∃ y : Entity, ((Gwanrija w x y) ∨ (Soyuja w x y)))
     trigger := fun w x => (∃ y : Entity, (Deungrokpyosiwiban w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A42.P1.I2 : SanctionB :=
   { src := "L012068.A42.P1.I2", sort := "과태료", imposer := "국토교통부장관 또는 시ㆍ도지사", mandatory := true
     subject := fun w x => True
     trigger := fun w x => (∃ y : Entity, (Singowiban w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A11.P3 : Deeming :=
   { src := "L012068.A11.P3"

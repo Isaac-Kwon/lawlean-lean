@@ -66,9 +66,6 @@ opaque «임원» : World → Entity → Entity → Prop
 opaque «임원교체기간부여» : World → Entity → Prop
 opaque «자연인» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제28조» : World → Entity → Prop
-opaque «제2항조사» : World → Entity → Prop
-opaque «제30조» : World → Entity → Prop
 opaque «제공» : World → Entity → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제출» : World → Entity → Entity → Prop
@@ -98,6 +95,9 @@ opaque «행정처분» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «훈련알선/1» : World → Entity → Prop
+
+opaque «□조사» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
 
@@ -384,8 +384,6 @@ opaque «청소년» : World → Entity → Prop
 opaque «청소년유해업소» : World → Entity → Prop
 
 opaque «가족» : World → Entity → Entity → Prop
-
-opaque «제38조해당» : World → Entity → Prop
 
 opaque «유료직업소개사업의종사자» : World → Entity → Entity → Prop
 
@@ -804,10 +802,6 @@ opaque «유료직업소개사업수행» : World → Entity → Entity → Prop
 opaque «성명대여» : World → Entity → Entity → Prop
 
 opaque «구직자소개금지위반» : World → Entity → Entity → Prop
-
-opaque «징역5년이하» : World → Entity → Prop
-
-opaque «벌금5천만원이하» : World → Entity → Prop
 
 opaque «기간» : World → Entity → Prop
 
@@ -1574,7 +1568,7 @@ def A22.N1 : NormB (Entity × Entity) :=
     --| 주체: 유료직업소개사업자 (제19조제1항에 따라 등록하고 유료직업소개사업을 하는 자)
     subject := fun w (x, y) => («유료직업소개사업자» w x)
     --| 조건: 고용 (x 는 고용계약), 제38조해당 (x 는 제38조 제1호·제2호·제4호·제6호에 해당하는 사람)
-    cond := fun w (x, y) => (∃ e : Entity, ((«고용» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («제38조해당» w y)))
+    cond := fun w (x, y) => (∃ e : Entity, ((«고용» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («□해당» (.ref "L001765.A38") w y)))
     --| 행위: -
     act := fun w (x, y) => False }
 
@@ -1768,7 +1762,7 @@ def A31.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 모집질서확립필요 (건전한 모집질서를 확립하기 위하여 필요하다고 인정하는)
     cond := fun w (x, k, e, c) => (OT.evaluative "건전한 모집질서를 확립하기 위하여 필요하다고 인정하는" "L001765.A31.P1" w x)
     --| 행위: 권고 (x 가 사건 e 로 모집방법 등의 개선을 권고할 수 있는 행위 (e 의 대상은 개선 대상)), 개선대상 (사건 k 의 대상 c 는 제28조 또는 제30조에 따른 근로자 모집방법 등)
-    act := fun w (x, k, e, c) => (∃ e c : Entity, (((«권고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto8 : Entity, ((«제28조» w auto8) ∧ («개선대상» w c auto8)))) ∨ (∃ auto9 : Entity, ((«제30조» w auto9) ∧ («개선대상» w c auto9))))) }
+    act := fun w (x, k, e, c) => (∃ e c : Entity, (((«권고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.ref "L001765.A28")) ∧ («개선대상» w c auto8)))) ∨ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.ref "L001765.A30")) ∧ («개선대상» w c auto9))))) }
 
 --| 직업안정법 · L001765.A31.P2 · 규범 N2 (obligation)
 def A31.N2 : NormB (Entity × Entity × Entity) :=
@@ -2182,7 +2176,7 @@ def A41.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관), 특별자치도지사시장군수구청장 (x 는 특별자치도지사·시장·군수·구청장)
     subject := fun w (x, y, c) => ((«고용노동부장관» w x) ∨ («특별자치도지사시장군수구청장» w x))
     --| 조건: 조사계획 (c 는 조사 일시·이유·내용 등의 조사계획)
-    cond := fun w (x, y, c) => (∃ e : Entity, ((«조사» w e) ∧ («제2항조사» w e) ∧ («조사계획» w c)))
+    cond := fun w (x, y, c) => (∃ e : Entity, ((«조사» w e) ∧ («□조사» (.ref "L001765.A41.P2") w e) ∧ («조사계획» w c)))
     --| 행위: 조사계획통지 (사건 e 로 x 가 조사계획 c 를 대상자 y 에게 알림)
     act := fun w (x, y, c) => (∃ e : Entity, («조사계획통지/4» w e x c y))
     --| 면제: 긴급조사필요 (긴급히 조사하여야 하거나), 증거인멸우려 (증거인멸 등으로 조사목적을 달성할 수 없다고 인정하는 경우)
@@ -2393,7 +2387,8 @@ def A48.I1 : SanctionB :=
     --| 부과 요건: 무신고사업 (사업 i 가 제18·19·23·33조에 따른 신고·등록·허가 없이 영위되거나 제36조제1항 정지·취소명령 후에도 계속되는 상태), 무료직업소개사업하다 (x 가 사업 i 를 무료직업소개사업으로 수행한다), 직업정보제공사업하다 (x 가 사업 i 를 직업정보제공사업으로 수행한다)
     trigger := fun w x => (∃ i : Entity, ((«무신고사업/1» w i) ∧ ((«무료직업소개사업하다» w x i) ∨ («직업정보제공사업하다» w x i))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 직업안정법 · L001765.A48.I2 · 징역 (필수, 법원)
 def A48.I2 : SanctionB :=
@@ -2403,7 +2398,8 @@ def A48.I2 : SanctionB :=
     --| 부과 요건: 신고 (사건 e 에서 x 가 고용노동부장관에게 신고함), 신고부정 (사건 e 가 거짓이나 그 밖의 부정한 방법으로 한 신고이다)
     trigger := fun w x => (∃ e : Entity, ((«신고» w x e) ∧ («신고부정/1» w e)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 직업안정법 · L001765.A48.I3 · 징역 (필수, 법원)
 def A48.I3 : SanctionB :=
@@ -2413,7 +2409,8 @@ def A48.I3 : SanctionB :=
     --| 부과 요건: 정지기간사업 (x 가 제36조에 따른 정지기간 중 사업 i 를 한다)
     trigger := fun w x => (∃ i : Entity, («정지기간사업» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 직업안정법 · L001765.A48.I4 · 징역 (필수, 법원)
 def A48.I4 : SanctionB :=
@@ -2423,7 +2420,8 @@ def A48.I4 : SanctionB :=
     --| 부과 요건: 비밀누설 (x 가 사건 e 로 비밀 c 를 누설한다)
     trigger := fun w x => (∃ e c : Entity, ((«비밀누설» w x e) ∧ Sym.«내용» w e c))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 직업안정법 · L001765 · 과태료 (필수, 고용노동부장관 또는 특별자치도지사·시장·군수·구청장)
 def A50.P1.I1 : SanctionB :=

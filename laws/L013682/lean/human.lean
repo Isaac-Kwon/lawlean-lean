@@ -63,6 +63,12 @@ opaque «필요한경우» : World → Entity → Prop
 opaque «필요함» : World → Entity → Entity → Prop
 opaque «행정처분» : World → Entity → Entity → Prop
 
+opaque «□실태조사» : Quantity.Value → World → Entity → Prop
+opaque «□지원» : Quantity.Value → World → Entity → Prop
+opaque «영업정지기간□» : Quantity.Value → World → Entity → Prop
+opaque «취소후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «폐업후□» : Quantity.Value → World → Entity → Prop
+
 opaque «석재산업진흥» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -98,8 +104,6 @@ opaque «요청» : World → Entity → Prop
 opaque «자료요청대상» : World → Entity → Prop
 
 opaque «협조» : World → Entity → Prop
-
-opaque «제1항실태조사» : World → Entity → Prop
 
 opaque «실태조사내용절차» : World → Entity → Prop
 def «실태조사내용절차».delegated : Delegated Unit :=
@@ -212,8 +216,6 @@ opaque «검사» : World → Entity → Prop
 
 opaque «영업정지명령» : World → Entity → Entity → Entity → Prop
 
-opaque «영업정지기간6월이내» : World → Entity → Prop
-
 opaque «결격사유해당» : World → Entity → Prop
 
 opaque «등록부정취득» : World → Entity → Prop
@@ -258,11 +260,7 @@ opaque «등록취소처분» : World → Entity → Entity → Prop
 
 opaque «영업정지처분» : World → Entity → Entity → Prop
 
-opaque «폐업후2년초과» : World → Entity → Prop
-
 opaque «영업정지위반» : World → Entity → Prop
-
-opaque «폐업후1년초과» : World → Entity → Prop
 
 opaque «전시시설설치운영» : World → Entity → Prop
 
@@ -321,8 +319,6 @@ def «선정서발급방법정함».delegated : Delegated Unit :=
 opaque «연장방법정함» : World → Entity → Prop
 def «연장방법정함».delegated : Delegated Unit :=
   { src := "L013682.A14.P5", instrument := "대통령령", what := "선정 유효기간 연장의 바에 따른 방법" }
-
-opaque «제13조지원» : World → Entity → Prop
 
 opaque «선정의신청» : World → Entity → Prop
 
@@ -592,7 +588,7 @@ def A6.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 산림청장 (x 는 산림청장)
     subject := fun w (x, e, y, z) => («산림청장» w x)
     --| 조건: 제1항실태조사 (x 는 제1항에 따른 실태조사)
-    cond := fun w (x, e, y, z) => ((«제1항실태조사» w e) ∧ («필요함» w x e))
+    cond := fun w (x, e, y, z) => ((«□실태조사» (.ref "L013682.A6.P1") w e) ∧ («필요함» w x e))
     --| 행위: 요청 (사건 e 는 자료 및 정보의 제공 또는 의견의 진술을 요청하는 행위), 자료요청대상 (x 는 관계 중앙행정기관의 장, 지방자치단체의 장, 공공기관의 장, 관련 연구기관 및 단체, 석재사업자 중 하나)
     act := fun w (x, e, y, z) => (∃ e2 : Entity, ((«요청» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 z ∧ («자료요청대상» w z) ∧ Sym.«내용» w e2 y)) }
 
@@ -771,7 +767,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 석재채취업자등 (x 는 석재채취업자 또는 석재채취업등의 등록을 한 자), 등록부정취득 (x 가 거짓이나 부정한 방법으로 제9조제1항 본문 또는 제2항에 따른 등록을 한 것), 결격사유해당 (x 는 제10조 각 호의 등록 결격사유에 해당하게 된 자), 신고미이행 (x 가 제9조제4항에 따른 신고를 하지 아니함), 등록증대여위반 (x 가 제9조제5항을 위반함(상호 사용 허락 또는 등록증 대여)), 등록요건미달 (x 가 석재채취업등의 등록요건에 미치지 못하게 됨), 일시적요건미달예외 (소상공인·소기업이 일시적으로 등록요건에 미달하는 경우(제외 사유)), 보고검사거부 (x 가 정당한 사유 없이 제22조제1항 보고를 하지 아니하거나 검사를 거부·방해 또는 기피함), 영업정지기간영업 (x 가 영업정지기간에 영업을 함)
     cond := fun w (x, y, e) => ((«석재채취업자등» w y) ∧ ((«등록부정취득» w y) ∨ («결격사유해당» w y) ∨ («신고미이행» w y) ∨ («등록증대여위반» w y) ∨ ((«등록요건미달» w y) ∧ ¬ (OT.evaluative "일시적으로 등록요건에 미치지 못하는 등 대통령령으로 정하는 경우" "L013682.A11.P1.I5" w y)) ∨ («보고검사거부» w y) ∨ («영업정지기간영업» w y)))
     --| 행위: 등록취소 (k 는 석재채취업등의 등록취소), 영업정지명령 (사건 e 에서 x 가 y 에게 기간 z 의 영업정지를 명한다), 영업정지기간6월이내 (x 는 6개월 이내의 영업정지 기간)
-    act := fun w (x, y, e) => (∃ e : Entity, (((«등록취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ (∃ e z : Entity, ((«영업정지명령» w e y z) ∧ («영업정지기간6월이내» w z) ∧ Sym.«행위자» w e x))))
+    act := fun w (x, y, e) => (∃ e : Entity, (((«등록취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ (∃ e z : Entity, ((«영업정지명령» w e y z) ∧ («영업정지기간□» (.bound .le (.period { months := 6 })) w z) ∧ Sym.«행위자» w e x))))
     --| 면제: 등록부정취득 (x 가 거짓이나 부정한 방법으로 제9조제1항 본문 또는 제2항에 따른 등록을 한 것), 결격사유해당 (x 는 제10조 각 호의 등록 결격사유에 해당하게 된 자), 신고미이행 (x 가 제9조제4항에 따른 신고를 하지 아니함), 등록증대여위반 (x 가 제9조제5항을 위반함(상호 사용 허락 또는 등록증 대여)), 등록요건미달 (x 가 석재채취업등의 등록요건에 미치지 못하게 됨), 보고검사거부 (x 가 정당한 사유 없이 제22조제1항 보고를 하지 아니하거나 검사를 거부·방해 또는 기피함), 영업정지기간영업 (x 가 영업정지기간에 영업을 함)
     exempt := fun w (x, y, e) => ¬ ((«등록부정취득» w y) ∨ («결격사유해당» w y) ∨ («신고미이행» w y) ∨ («등록증대여위반» w y) ∨ («등록요건미달» w y) ∨ («보고검사거부» w y) ∨ («영업정지기간영업» w y)) }
 
@@ -835,7 +831,7 @@ def A11_2.N4 : NormB (Entity × Entity) :=
     --| 행위: 등록취소처분 (e 는 사건 x 에 대한 제11조에 따른 등록취소 처분), 영업정지처분 (e 는 사건 x 에 대한 제11조에 따른 영업정지 처분)
     act := fun w (x, p) => (∃ y : Entity, (∃ e : Entity, (((«등록취소처분» w e y) ∨ («영업정지처분» w e y)) ∧ Sym.«행위자» w e x)))
     --| 면제: 폐업후2년초과 (x 는 폐업신고를 한 날부터 재등록을 한 날까지의 기간이 2년을 초과함), 영업정지위반 (x 는 폐업신고 전 위반행위에 대한 행정처분이 영업정지에 해당함), 폐업후1년초과 (x 는 폐업신고를 한 날부터 재등록을 한 날까지의 기간이 1년을 초과함)
-    exempt := fun w (x, p) => (∃ y : Entity, ((«폐업후2년초과» w y) ∨ ((«영업정지위반» w y) ∧ («폐업후1년초과» w y)))) }
+    exempt := fun w (x, p) => (∃ y : Entity, ((«폐업후□» (.bound .gt (.period { years := 2 })) w y) ∨ ((«영업정지위반» w y) ∧ («폐업후□» (.bound .gt (.period { years := 1 })) w y)))) }
 
 --| 석재산업 진흥에 관한 법률 · L013682.A12.P1 · 규범 N1 (power)
 def A12.N1 : NormB (Entity × Entity × Entity) :=
@@ -976,7 +972,7 @@ def A14.N9 : NormB (Entity × Entity × Entity) :=
     --| 조건: 우수사업자 (x 는 우수사업자)
     cond := fun w (x, y, e) => («우수사업자» w y)
     --| 행위: 우선지원 (사건 e 에서 x 가 우수사업자 y 에게 우선적으로 제13조 지원), 제13조지원 (x 는 제13조에 따른 석재산업 지원)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«우선지원» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («제13조지원» w y))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«우선지원» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («□지원» (.ref "L013682.A13") w y))) }
 
 --| 석재산업 진흥에 관한 법률 · L013682.A15.P1 · 규범 N1 (permission)
 --| 제1호 해당 시 취소의무는 별도 규범으로 두지 않고 act 의 허용 표현으로 처리. 원문상 제1호는 필수 취소.
@@ -1002,7 +998,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 선정취소 (사건 k 의 선정을 취소한 것), 선정 (x 에 대한 우수사업자 선정 k)
     cond := fun w (x, k, e) => ((«선정취소» w e k) ∧ («선정/1» w k) ∧ Sym.«행위자» w k x)
     --| 행위: 선정신청 (x 가 선정 k 를 신청하는 것), 취소후3년 (사건 a 로부터 3년 이내 (시간 기간))
-    act := fun w (x, k, e) => (∃ b : Entity, ((«선정신청/1» w b) ∧ Sym.«행위자» w b x ∧ Sym.«대상» w b k ∧ (Sym.evaluative2 "취소된 날부터 3년이 지나지 아니하면" "L013682.A15.P2" w e b))) }
+    act := fun w (x, k, e) => (∃ b : Entity, ((«선정신청/1» w b) ∧ Sym.«행위자» w b x ∧ Sym.«대상» w b k ∧ («취소후□» (.period { years := 3 }) w e b))) }
 
 --| 석재산업 진흥에 관한 법률 · L013682.A16.P1 · 규범 N1 (power)
 --| 대통령령 위임 기준 포함
@@ -1084,7 +1080,7 @@ def A16.N7 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, i) => («사람» w x)
     --| 조건: 선정인정취소됨 (x 의 선정ㆍ인정이 취소되었다), 취소후3년 (사건 a 로부터 3년 이내 (시간 기간))
-    cond := fun w (x, i) => ((«선정인정취소됨» w i) ∧ (Sym.evaluative2 "취소된 날부터 3년이 지나지 아니하면" "L013682.A15.P2" w i x))
+    cond := fun w (x, i) => ((«선정인정취소됨» w i) ∧ («취소후□» (.period { years := 3 }) w i x))
     --| 행위: 신청 (x 는 법원에 대한 신청)
     act := fun w (x, i) => (∃ e : Entity, («신청/3» w e x i)) }
 
@@ -1294,7 +1290,8 @@ def A26.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A9.N5 w (x, y)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 석재산업 진흥에 관한 법률 · L013682.A26.I2 · 벌금 (필수, 법원)
 def A26.I2.«벌금» : SanctionB :=
@@ -1304,7 +1301,8 @@ def A26.I2.«벌금» : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A9.N5 w (x, y)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 석재산업 진흥에 관한 법률 · L013682.A26.I3 · 징역 (필수, 법원)
 def A26.I3 : SanctionB :=
@@ -1314,7 +1312,8 @@ def A26.I3 : SanctionB :=
     --| 부과 요건: 우수사업자선정 (x 가 산림청장으로부터 우수사업자로 선정된다)
     trigger := fun w x => (∃ y : Entity, («우수사업자선정» w x y))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 석재산업 진흥에 관한 법률 · L013682.A26.I3 · 벌금 (필수, 법원)
 def A26.I3.«벌금» : SanctionB :=
@@ -1324,7 +1323,8 @@ def A26.I3.«벌금» : SanctionB :=
     --| 부과 요건: 우수사업자선정 (x 가 산림청장으로부터 우수사업자로 선정된다)
     trigger := fun w x => (∃ y : Entity, («우수사업자선정» w x y))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 석재산업 진흥에 관한 법률 · L013682.A26.I4 · 징역 (필수, 법원)
 def A26.I4 : SanctionB :=
@@ -1334,7 +1334,8 @@ def A26.I4 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A14.N4 w (x, y)))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 석재산업 진흥에 관한 법률 · L013682.A26.I4 · 벌금 (필수, 법원)
 def A26.I4.«벌금» : SanctionB :=
@@ -1344,7 +1345,8 @@ def A26.I4.«벌금» : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A14.N4 w (x, y)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 석재산업 진흥에 관한 법률 · L013682.A27 · 벌금 (필수, 법원)
 def A27.P1 : SanctionB :=

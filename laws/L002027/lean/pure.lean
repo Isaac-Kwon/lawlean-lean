@@ -80,6 +80,8 @@ opaque Teukbyeolsayu1 : World → Entity → Prop
 opaque Pasan : World → Entity → Prop
 opaque Pilyohangyeongu : World → Entity → Prop
 
+opaque QJeokyonggonran : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeok : World → Entity → Prop
 
 opaque Beopryul : World → Entity → Prop
@@ -844,7 +846,7 @@ def A6.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L002027.A6.P3"
     kind := .power
     subject := fun w (x, e, c) => (Beopmubujanggwan w x)
-    cond := fun w (x, e, c) => (∃ u z : Entity, (∃ c : Entity, ((Jeongjimyeongryeong w c z) ∧ Sym.Actor w c x ∧ (OT.evaluative "제2항을 적용하기 어려운 사정" "L002027.A6.P3" w u) ∧ ¬ (∃ e : Entity, (Cheori1 w e)))))
+    cond := fun w (x, e, c) => (∃ u z : Entity, (∃ c : Entity, ((Jeongjimyeongryeong w c z) ∧ Sym.Actor w c x ∧ (QJeokyonggonran (.ref "L002027.A6.P2") w u) ∧ ¬ (∃ e : Entity, (Cheori1 w e)))))
     act := fun w (x, e, c) => (∃ u : Entity, (∃ e : Entity, ((Jiphaengyuye w e c) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ Sym.Content w e c ∧ (OT.evaluative "그 사정이 해결되어 없어질 때" "L002027.A6.P3" w u)))) }
 
 def A7.N1 : NormB (Entity × Entity) :=

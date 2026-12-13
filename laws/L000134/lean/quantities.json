@@ -1,0 +1,196 @@
+{
+ "counts": {
+  "ordinal": 7,
+  "typed": 8,
+  "typed_denotes": 1,
+  "typed_generic": 7
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "5급이상재직",
+   "owner": "A3_3.N1",
+   "src": "L000134.A3_3.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "6급이상재직",
+   "owner": "A3_3.N1",
+   "src": "L000134.A3_3.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1차시험",
+   "owner": "A3_3.N2",
+   "src": "L000134.A3_3.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1차시험합격",
+   "owner": "A3_3.N4",
+   "src": "L000134.A3_3.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1차시험합격",
+   "owner": "A3_3.N4",
+   "src": "L000134.A3_3.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1차시험",
+   "owner": "A3_3.N4",
+   "src": "L000134.A3_3.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "정지기간5년",
+   "owner": "A3_5.N2",
+   "src": "L000134.A3_5",
+   "status": "typed",
+   "stem": "정지기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록취소후3년미경과",
+   "owner": "A5.N2",
+   "src": "L000134.A5.P2",
+   "status": "typed",
+   "stem": "등록취소후□미경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "등록취소후3년미경과2",
+   "owner": "A5.N2",
+   "src": "L000134.A5.P2",
+   "status": "typed",
+   "stem": "등록취소후□미경과2",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자위함",
+   "owner": "A7_9.N1",
+   "src": "L000134.A7_9.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2조직무열람목적",
+   "owner": "A12_3.N2",
+   "src": "L000134.A12_3",
+   "status": "typed",
+   "stem": "□직무열람목적",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000134.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "보존기간3년",
+   "owner": "A17.N2",
+   "src": "L000134.A17.P1",
+   "status": "typed",
+   "stem": "보존기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A20.N4",
+   "src": "L000134.A20.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2조직무",
+   "owner": "A27.N1",
+   "src": "L000134.A27.P1",
+   "status": "typed",
+   "stem": "□직무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000134.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2조직무",
+   "owner": "A27.N2",
+   "src": "L000134.A27.P2",
+   "status": "typed",
+   "stem": "□직무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000134.A2"
+    }
+   ]
+  }
+ ]
+}

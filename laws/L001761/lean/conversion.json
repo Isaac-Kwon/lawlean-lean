@@ -1,24 +1,20 @@
 {
  "entries": [
   {
-   "ident": "T15semiman",
-   "term": "<<15세미만>>"
+   "ident": "QGyeongu",
+   "term": "<<□경우>>"
   },
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
+   "ident": "QSaeop",
+   "term": "<<□사업>>"
   },
   {
-   "ident": "T50il",
-   "term": "<<50일>>"
+   "ident": "QIhugoyong",
+   "term": "<<□이후고용>>"
   },
   {
-   "ident": "T65seihugoyong",
-   "term": "<<65세이후고용>>"
-  },
-  {
-   "ident": "T65sejeonpiboheomjagyeokyuji",
-   "term": "<<65세전피보험자격유지>>"
+   "ident": "QJeonpiboheomjagyeokyuji",
+   "term": "<<□전피보험자격유지>>"
   },
   {
    "ident": "Gajangnajungsangsilijikjehan",
@@ -97,16 +93,12 @@
    "term": "<<계산개시/2>>"
   },
   {
-   "ident": "Gyesokgeunro3gaewolisang",
-   "term": "<<계속근로3개월이상>>"
+   "ident": "GyesokgeunroQ",
+   "term": "<<계속근로□>>"
   },
   {
    "ident": "Gyeyak",
    "term": "<<계약>>"
-  },
-  {
-   "ident": "Gyeyakgigan1gaewolmiman",
-   "term": "<<계약기간1개월미만>>"
   },
   {
    "ident": "Goryeo",
@@ -781,12 +773,8 @@
    "term": "<<기준기간>>"
   },
   {
-   "ident": "Gijungiganijikjeon18gaewol",
-   "term": "<<기준기간이직전18개월>>"
-  },
-  {
-   "ident": "Gijungiganijikjeon24gaewol",
-   "term": "<<기준기간이직전24개월>>"
+   "ident": "GijungiganijikjeonQ",
+   "term": "<<기준기간이직전□>>"
   },
   {
    "ident": "Gijungiganjongsa",
@@ -1277,6 +1265,10 @@
    "term": "<<변호사또는공인노무사>>"
   },
   {
+   "ident": "ByeolpyoQSu",
+   "term": "<<별표□수>>"
+  },
+  {
    "ident": "Bogo",
    "term": "<<보고>>"
   },
@@ -1655,6 +1647,10 @@
   {
    "ident": "Sayujongryo",
    "term": "<<사유종료>>"
+  },
+  {
+   "ident": "SayujongryohuQ",
+   "term": "<<사유종료후□>>"
   },
   {
    "ident": "Sayujeungmyeong",
@@ -2301,8 +2297,8 @@
    "term": "<<연령피보험기간일수>>"
   },
   {
-   "ident": "Yeonsokgeunronaeyeokeopeum14il",
-   "term": "<<연속근로내역없음14일>>"
+   "ident": "YeonsokgeunronaeyeokeopeumQ",
+   "term": "<<연속근로내역없음□>>"
   },
   {
    "ident": "Yeonjang",
@@ -2673,8 +2669,8 @@
    "term": "<<일부>>"
   },
   {
-   "ident": "Ilyonggeunro90ilisang",
-   "term": "<<일용근로90일이상>>"
+   "ident": "IlyonggeunroQ",
+   "term": "<<일용근로□>>"
   },
   {
    "ident": "Ilyonggeunroja",
@@ -2953,10 +2949,6 @@
    "term": "<<정치관여>>"
   },
   {
-   "ident": "Je1hangsaeop",
-   "term": "<<제1항사업>>"
-  },
-  {
    "ident": "Je3jangmanjeokyong",
    "term": "<<제3장만적용>>"
   },
@@ -2967,10 +2959,6 @@
   {
    "ident": "Je45joje1hangbuteoje3hangkkajimitje5hanggyeongu",
    "term": "<<제45조제1항부터제3항까지및제5항경우>>"
-  },
-  {
-   "ident": "Je45joje4hanggyeongu",
-   "term": "<<제45조제4항경우>>"
   },
   {
    "ident": "Je4jang5jangjeokyong",
@@ -3075,14 +3063,6 @@
   {
    "ident": "Junyong",
    "term": "<<준용>>"
-  },
-  {
-   "ident": "JunyongJe62joYukahyujikgeupyeo",
-   "term": "<<준용_제62조_육아휴직급여>>"
-  },
-  {
-   "ident": "JunyongJe62joje71joje73joYukagigeunrosigandanchukgeupyeo",
-   "term": "<<준용_제62조제71조제73조_육아기근로시간단축급여>>"
   },
   {
    "ident": "Junyonggukminpyeongsaengjikeopneungryeokgaebalbeop",
@@ -3545,8 +3525,8 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jjaleungeunro90ilisang",
-   "term": "<<짧은근로90일이상>>"
+   "ident": "JjaleungeunroQ",
+   "term": "<<짧은근로□>>"
   },
   {
    "ident": "Jjaleungeunroja",
@@ -3941,16 +3921,16 @@
    "term": "<<피보험단위기간산정기초보수>>"
   },
   {
-   "ident": "Piboheomdanwigigantongsan12gaewolisang",
-   "term": "<<피보험단위기간통산12개월이상>>"
+   "ident": "PiboheomdanwigigantongsanQ",
+   "term": "<<피보험단위기간통산□>>"
   },
   {
    "ident": "Piboheomdanwigiganpoham",
    "term": "<<피보험단위기간포함>>"
   },
   {
-   "ident": "Piboheomdanwigiganhap180ilisang",
-   "term": "<<피보험단위기간합180일이상>>"
+   "ident": "PiboheomdanwigiganhapQ",
+   "term": "<<피보험단위기간합□>>"
   },
   {
    "ident": "Piboheomdanwigiganhapsan",
@@ -3961,8 +3941,8 @@
    "term": "<<피보험단위기간합산/1>>"
   },
   {
-   "ident": "Piboheomdanwigiganhapsan180il",
-   "term": "<<피보험단위기간합산180일>>"
+   "ident": "PiboheomdanwigiganhapsanQ",
+   "term": "<<피보험단위기간합산□>>"
   },
   {
    "ident": "Piboheomja",
@@ -3985,8 +3965,8 @@
    "term": "<<피보험자격상실>>"
   },
   {
-   "ident": "Piboheomjagyeokyuji3gaewolisang",
-   "term": "<<피보험자격유지3개월이상>>"
+   "ident": "PiboheomjagyeokyujiQ",
+   "term": "<<피보험자격유지□>>"
   },
   {
    "ident": "Piboheomjagyeokchwideuk",

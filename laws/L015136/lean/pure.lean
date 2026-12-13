@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L015136
 open Lawlean Lawlean.Sym
 
-opaque T40myeonginae : World → Entity → Prop
 opaque Gatchugi1 : World → Entity → Prop
 opaque Gaekgwanjeok : World → Entity → Prop
 opaque Gongdong : World → Entity → Prop
@@ -25,7 +24,6 @@ opaque Beopryeongchujin1 : World → Entity → Prop
 opaque Byeongyeong1 : World → Entity → Prop
 opaque Bogoseojakseonguigyeol1 : World → Entity → Prop
 opaque Bojang1 : World → Entity → Prop
-opaque Buwiwonjang2myeong : World → Entity → Prop
 opaque Biyongjiwon4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Sagojosa1 : World → Entity → Prop
 opaque Saeop1 : World → Entity → Prop
@@ -40,7 +38,6 @@ opaque Anjeonsagowoninjegong : World → Entity → Entity → Prop
 opaque Anjeonyeonghyanggyehoek1 : World → Entity → Prop
 opaque Yogubateunja : World → Entity → Prop
 opaque Yocheongettareum1 : World → Entity → Prop
-opaque Wiwonjang1myeong : World → Entity → Prop
 opaque Wichokwiwon : World → Entity → Prop
 opaque Wichokimmyeong1 : World → Entity → Prop
 opaque Witak1 : World → Entity → Prop
@@ -48,7 +45,6 @@ opaque Witak4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Wiheom : World → Entity → Prop
 opaque Uigyeonbanyeong4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Ibeopgwonri : World → Entity → Prop
-opaque Imgi2nyeon : World → Entity → Prop
 opaque Jaryoyocheong1 : World → Entity → Prop
 opaque Jakseong1 : World → Entity → Prop
 opaque Jeonmunjeok : World → Entity → Prop
@@ -74,6 +70,11 @@ opaque Hyeopryeok1 : World → Entity → Prop
 opaque Hwakjeong1 : World → Entity → Prop
 opaque Hoebokjochi1 : World → Entity → Prop
 opaque Hweson1 : World → Entity → Prop
+
+opaque BuwiwonjangQ : Quantity.Value → World → Entity → Prop
+opaque WiwonjangQ : Quantity.Value → World → Entity → Prop
+opaque ImgiQ : Quantity.Value → World → Entity → Prop
+opaque JaejikgiganQ : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeokchwiji : World → Entity → Prop
 
@@ -483,8 +484,6 @@ opaque Guseong : World → Entity → Entity → Prop
 
 opaque Jaehaejaenangwanrijongsa : World → Entity → Entity → Prop
 
-opaque Jaejikgigan10nyeonisang : World → Entity → Prop
-
 opaque Sichaek : World → Entity → Prop
 
 opaque Chumosaeophangmok : World → Entity → Prop
@@ -768,7 +767,7 @@ def A9.N10 : NormB (Entity × Entity) :=
     kind := .declaration
     subject := fun w (x, y) => (Saengmyeonganjeonwiwonhoe w x)
     cond := fun w (x, y) => True
-    act := fun w (x, y) => ((Wiwonguseong w y x) ∧ (Wiwonjang1myeong w y) ∧ (Buwiwonjang2myeong w y) ∧ (T40myeonginae w y)) }
+    act := fun w (x, y) => ((Wiwonguseong w y x) ∧ (WiwonjangQ (.count 1 "명") w y) ∧ (BuwiwonjangQ (.count 2 "명") w y) ∧ (Quantity.denotes w y (.bound .le (.count 40 "명")))) }
 
 def A9.N11 : NormB (Entity × Entity) :=
   { src := "L015136.A9.P4"
@@ -781,7 +780,7 @@ def A9.N12 : NormB (Entity × Entity) :=
   { src := "L015136.A9.P5"
     kind := .permission
     subject := fun w (x, e) => (Wichokwiwon w x)
-    cond := fun w (x, e) => (Imgi2nyeon w x)
+    cond := fun w (x, e) => (ImgiQ (.period { years := 2 }) w x)
     act := fun w (x, e) => ((Imgiyeonim w e x) ∧ (Hancharyehanjeong w e)) }
 
 def A9.N13 : NormB (Entity) :=
@@ -1181,7 +1180,7 @@ def A19.N2 : NormB (Entity × Entity) :=
   { src := "L015136.A19.P2"
     kind := .declaration
     subject := fun w (x, y) => (Josawiwonhoe w x)
-    cond := fun w (x, y) => ((Wiwon w y) ∧ ((Gowigongmuwon w y) ∨ (Pansageomsagunbeopmugwanbyeonhosajaejik w y)) ∧ (Jaejikgigan10nyeonisang w y))
+    cond := fun w (x, y) => ((Wiwon w y) ∧ ((Gowigongmuwon w y) ∨ (Pansageomsagunbeopmugwanbyeonhosajaejik w y)) ∧ (JaejikgiganQ (.bound .ge (.period { years := 10 })) w y))
     act := fun w (x, y) => (∃ e : Entity, ((Immyeong w e x) ∧ Sym.Actor w e x ∧ Sym.Object w e y)) }
 
 def A19.N3 : NormB (Entity × Entity) :=

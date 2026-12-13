@@ -611,13 +611,9 @@ opaque «연구원» : World → Entity → Prop
 
 opaque «휴직기간» : World → Entity → Entity → Prop
 
-opaque «3년이내» : World → Entity → Prop
-
 opaque «잔여기간초과가능» : World → Entity → Entity → Prop
 
 opaque «정원» : World → Entity → Entity → Prop
-
-opaque «6개월이상휴직» : World → Entity → Prop
 
 opaque «겸직» : World → Entity → Entity → Prop
 
@@ -1887,7 +1883,7 @@ def A31.N2 : NormB (Entity × Entity) :=
     --| 조건: 휴직 (사건 e 는 개체 x 가 자신에 대하여 휴직을 하는 사건)
     cond := fun w (x, y) => (∃ e : Entity, («휴직» w e x))
     --| 행위: 휴직기간 (기간 y 가 개체 x 의 휴직기간이다), 3년이내 (기간 y 가 3년 이내이다)
-    act := fun w (x, y) => (∃ y : Entity, ((«휴직기간» w y x) ∧ («3년이내» w y))) }
+    act := fun w (x, y) => (∃ y : Entity, ((«휴직기간» w y x) ∧ (Quantity.denotes w y (.bound .le (.period { years := 3 }))))) }
 
 --| 미래자동차 부품산업의 전환촉진 및 생태계 육성에 관한 특별법 · L014577.A31.P2 · 규범 N3 (permission)
 --| 「교육공무원법」 제45조제2항 배제

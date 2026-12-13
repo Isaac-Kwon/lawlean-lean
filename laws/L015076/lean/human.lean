@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L015076
 open Lawlean Lawlean.Sym
 
-opaque «10년» : World → Entity → Prop
-opaque «1명이상» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
 opaque «공고사항» : World → Entity → Prop
@@ -108,6 +104,9 @@ opaque «협력강화/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협의개시» : World → Entity → Prop
 opaque «회계연도마다» : World → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «협력강화» : World → Entity → Entity → Prop
 
@@ -339,11 +338,7 @@ opaque «위원» : World → Entity → Entity → Prop
 
 opaque «대한민국국민» : World → Entity → Prop
 
-opaque «국가공무원법33조사유» : World → Entity → Prop
-
 opaque «해임» : World → Entity → Entity → Prop
-
-opaque «제9조해당» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
 
@@ -710,8 +705,6 @@ opaque «재무건전성유지노력» : World → Entity → Prop
 opaque «위탁» : World → Entity → Entity → Prop
 
 opaque «위탁기관» : World → Entity → Prop
-
-opaque «제1항위탁» : World → Entity → Prop
 
 opaque «위탁절차방식» : World → Entity → Prop
 def «위탁절차방식».delegated : Delegated Unit :=
@@ -1648,7 +1641,7 @@ def A8.N4 : NormB (Entity × Entity) :=
     --| 조건: 위원 (x 는 기구 b 의 위원), 전략적투자경력자
     cond := fun w (x, y) => ((«위원» w y x) ∧ («전략적투자경력자» w y))
     --| 행위: 임기 (x 의 임기가 y 로 정해짐)
-    act := fun w (x, y) => (∃ auto6 : Entity, ((«2년» w auto6) ∧ («임기» w y auto6))) }
+    act := fun w (x, y) => (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 2 })) ∧ («임기» w y auto6))) }
 
 --| 대한민국과 미합중국 간 전략적투자의 운영 및 관리를 위한 특별법 · L015076.A8.P3 · 규범 N5 (permission)
 --| 1년 단위
@@ -1658,7 +1651,7 @@ def A8.N5 : NormB (Entity) :=
     --| 주체: 위원 (x 는 기구 b 의 위원)
     subject := fun w y => («위원/1» w y)
     --| 조건: 임기 (x 의 임기가 y 로 정해짐)
-    cond := fun w y => (∃ auto7 : Entity, ((«2년» w auto7) ∧ («임기» w y auto7)))
+    cond := fun w y => (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.period { years := 2 })) ∧ («임기» w y auto7)))
     --| 행위: 연임가능 (임원 x 는 1년 단위로 연임할 수 있음)
     act := fun w y => («연임가능» w y) }
 
@@ -1720,11 +1713,11 @@ def A10.N1 : NormB (Entity × Entity) :=
     --| 주체: 위원 (x 는 기구 b 의 위원)
     subject := fun w (x, e) => («위원/1» w x)
     --| 조건: 제9조해당 (x 가 제9조 각 호의 어느 하나에 해당하게 된 경우), 직무불능 (x 가 신체상·정신상 질병 또는 부상 등으로 직무수행이 매우 곤란하거나 불가능하게 된 상태)
-    cond := fun w (x, e) => ¬ ((«제9조해당» w x) ∨ (OT.evaluative "직무수행이 매우 곤란하게 되거나 불가능하게 된 경우" "" w x))
+    cond := fun w (x, e) => ¬ ((«□해당» (.ref "L015076.A9") w x) ∨ (OT.evaluative "직무수행이 매우 곤란하게 되거나 불가능하게 된 경우" "" w x))
     --| 행위: 해임 (x 가 y 를 임기 중 그 의사에 반하여 해임하지 아니함의 술어)
     act := fun w (x, e) => ¬ (∃ e : Entity, ((«해임/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x))
     --| 면제: 제9조해당 (x 가 제9조 각 호의 어느 하나에 해당하게 된 경우), 직무불능 (x 가 신체상·정신상 질병 또는 부상 등으로 직무수행이 매우 곤란하거나 불가능하게 된 상태)
-    exempt := fun w (x, e) => ((«제9조해당» w x) ∨ (OT.evaluative "직무수행이 매우 곤란하게 되거나 불가능하게 된 경우" "" w x)) }
+    exempt := fun w (x, e) => ((«□해당» (.ref "L015076.A9") w x) ∨ (OT.evaluative "직무수행이 매우 곤란하게 되거나 불가능하게 된 경우" "" w x)) }
 
 --| 대한민국과 미합중국 간 전략적투자의 운영 및 관리를 위한 특별법 · L015076.A11.P1 · 규범 N1 (constitutive)
 --| 산업통상부에 사업관리단을 둔다는 설치 선언
@@ -2192,7 +2185,7 @@ def A24.N2 : NormB (Entity × Entity) :=
     --| 조건: 정관정함 (x 는 정관으로 정하는 사항)
     cond := fun w (x, y) => («정관정함/2» w y x)
     --| 행위: 전략산업종사 (x 가 금융·투자 분야 또는 전략적 산업 분야에 y 이상 종사함)
-    act := fun w (x, y) => (∃ auto14 : Entity, ((«10년» w auto14) ∧ («전략산업종사» w x auto14)))
+    act := fun w (x, y) => (∃ auto14 : Entity, ((Quantity.denotes w auto14 (.period { years := 10 })) ∧ («전략산업종사» w x auto14)))
     --| 면제: -
     exempt := fun w (x, y) => False }
 
@@ -2205,7 +2198,7 @@ def A24.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 y 로 정해짐)
-    act := fun w x => (∃ auto15 : Entity, ((«3년» w auto15) ∧ («임기» w x auto15))) }
+    act := fun w x => (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { years := 3 })) ∧ («임기» w x auto15))) }
 
 --| 대한민국과 미합중국 간 전략적투자의 운영 및 관리를 위한 특별법 · L015076.A24.P3 · 규범 N4 (constitutive)
 def A24.N4 : NormB (Entity) :=
@@ -2216,7 +2209,7 @@ def A24.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 y 로 정해짐)
-    act := fun w x => (∃ auto16 : Entity, ((«2년» w auto16) ∧ («임기» w x auto16))) }
+    act := fun w x => (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.period { years := 2 })) ∧ («임기» w x auto16))) }
 
 --| 대한민국과 미합중국 간 전략적투자의 운영 및 관리를 위한 특별법 · L015076.A24.P4 · 규범 N5 (permission)
 --| 1년 단위
@@ -2473,7 +2466,7 @@ def A31.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, k) => True
     --| 행위: 준법감시인 (x 는 준법감시인)
-    act := fun w (x, k) => (∃ p : Entity, ((«준법감시인» w p) ∧ Sym.«대상» w k p ∧ (∃ auto17 : Entity, ((«1명이상» w auto17) ∧ («인원» w k auto17))) ∧ Sym.«행위자» w k x)) }
+    act := fun w (x, k) => (∃ p : Entity, ((«준법감시인» w p) ∧ Sym.«대상» w k p ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.bound .ge (.count 1 "명"))) ∧ («인원» w k auto17))) ∧ Sym.«행위자» w k x)) }
 
 --| 대한민국과 미합중국 간 전략적투자의 운영 및 관리를 위한 특별법 · L015076.A31.P3 · 규범 N3 (declaration)
 def A31.N3 : NormB (Entity × Entity) :=
@@ -3139,9 +3132,9 @@ def A50.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, r, a, e) => («정부» w x)
     --| 조건: 보고서 (x 는 보고서 (다음 각 호에 대한 보고서)), 작성 (사건 e 에서 행위자가 대상 c 를 작성함), 회계연도종료후3개월이내 (사건 a 로부터 사건 e 까지 3개월 이내)
-    cond := fun w (x, r, a, e) => (∃ j : Entity, ((«보고서» w r) ∧ («작성/3» w e x r) ∧ (Sym.timely "매 회계연도가 끝난 후 3개월 이내에" "L015076.A50.P1" w a e)))
+    cond := fun w (x, r, a, e) => (∃ j : Entity, ((«보고서» w r) ∧ («작성/3» w e x r) ∧ («회계연도종료후□» (.bound .le (.period { months := 3 })) w a e)))
     --| 행위: 제출 (사건 e 에서 행위자가 회의록 c 를 국회 소관 상임위원회에 제출함), 상임위원회 (x 는 국회 소관 상임위원회), 회계연도종료후3개월이내 (사건 a 로부터 사건 e 까지 3개월 이내)
-    act := fun w (x, r, a, e) => (∃ e2 c : Entity, ((«제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 c ∧ Sym.«내용» w e2 r ∧ («상임위원회» w c) ∧ (Sym.timely "매 회계연도가 끝난 후 3개월 이내에" "L015076.A50.P1" w a e2))) }
+    act := fun w (x, r, a, e) => (∃ e2 c : Entity, ((«제출/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 c ∧ Sym.«내용» w e2 r ∧ («상임위원회» w c) ∧ («회계연도종료후□» (.bound .le (.period { months := 3 })) w a e2))) }
 
 --| 대한민국과 미합중국 간 전략적투자의 운영 및 관리를 위한 특별법 · L015076.A50.P2 · 규범 N2 (obligation)
 --| 중대사유발생(k) 의 k 는 기금 운용 구조의 중대한 변경 또는 대규모 손실 발생 사건
@@ -3210,7 +3203,8 @@ def A54.P1 : SanctionB :=
     --| 부과 요건: 비밀누설 (사건 e 는 주체 x 가 비밀을 외부에 공개하거나 누설하는 행위), 비밀 (x 는 직무상 알게 된 비밀)
     trigger := fun w x => (∃ e : Entity, ((«비밀누설» w e x) ∧ («비밀» w e)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 대한민국과 미합중국 간 전략적투자의 운영 및 관리를 위한 특별법 · L015076.A54.P2 · 형벌 (필수, 법원)
 def A54.P2 : SanctionB :=
@@ -3220,7 +3214,8 @@ def A54.P2 : SanctionB :=
     --| 부과 요건: 부정취득행위 (사건 e 는 자료·정보를 부정한 방법으로 취득·사용·공개하거나 부정한 이익·손해 목적으로 유출·사용하는 행위 (제45조제2항 각 호))
     trigger := fun w x => (∃ e : Entity, («부정취득행위» w e x))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 대한민국과 미합중국 간 전략적투자의 운영 및 관리를 위한 특별법 · L015076.A55.P1.I1 · 과태료 (필수, 재정경제부장관)
 def A55.P1.I1 : SanctionB :=
@@ -3230,7 +3225,8 @@ def A55.P1.I1 : SanctionB :=
     --| 부과 요건: 유사명칭사용 (x 는 한미전략투자공사 또는 이와 유사한 명칭을 사용한 자)
     trigger := fun w x => («유사명칭사용» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 대한민국과 미합중국 간 전략적투자의 운영 및 관리를 위한 특별법 · L015076.A55.P1.I2 · 과태료 (필수, 재정경제부장관)
 def A55.P1.I2 : SanctionB :=
@@ -3240,7 +3236,8 @@ def A55.P1.I2 : SanctionB :=
     --| 부과 요건: 영리업무종사 (x 는 직무 외에 영리를 목적으로 하는 업무에 종사한 사람)
     trigger := fun w x => («영리업무종사» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 대한민국과 미합중국 간 전략적투자의 운영 및 관리를 위한 특별법 · L015076.A2.I7 · 간주 «대한민국 국민»
 def A2.I7.«단서» : Deeming :=

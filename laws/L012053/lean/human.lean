@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012053
 open Lawlean Lawlean.Sym
 
-opaque «30일이내» : World → Entity → Prop
 opaque «강화/1» : World → Entity → Prop
 opaque «개선권고/1» : World → Entity → Prop
 opaque «경비지원/1» : World → Entity → Prop
@@ -52,9 +51,6 @@ opaque «인원상한» : World → Entity → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «자료제출요구/1» : World → Entity → Prop
 opaque «자료협조요청/1» : World → Entity → Prop
-opaque «제1항업무» : World → Entity → Prop
-opaque «제3항절차» : World → Entity → Prop
-opaque «제3항조정필요» : World → Entity → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «제출요구» : World → Entity → Prop
 opaque «조사결과/1» : World → Entity → Prop
@@ -84,6 +80,11 @@ opaque «협력체계구축/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «활용가능공개/1» : World → Entity → Prop
 opaque «효율적업무수행» : World → Entity → Prop
+
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□절차» : Quantity.Value → World → Entity → Prop
+opaque «□조정필요» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□지원필요» : Quantity.Value → World → Entity → Prop
 
 opaque «국가» : World → Entity → Prop
 
@@ -298,8 +299,6 @@ opaque «임치물» : World → Entity → Prop
 opaque «사업수행경비지원» : World → Entity → Entity → Prop
 
 opaque «협력체계구축» : World → Entity → Entity → Prop
-
-opaque «제2항지원필요» : World → Entity → Prop
 
 opaque «기술거래기관» : World → Entity → Prop
 
@@ -631,12 +630,6 @@ opaque «지방자치단체장» : World → Entity → Prop
 opaque «중소기업기술보호관련기관단체» : World → Entity → Prop
 
 opaque «비밀유지의무위반» : World → Entity → Prop
-
-opaque «제32조비밀유지의무» : World → Entity → Prop
-
-opaque «징역3년이하» : World → Entity → Prop
-
-opaque «벌금3천만원이하» : World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
 
@@ -1009,7 +1002,7 @@ def A8_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 조사결과 (c 는 사건 e 에 대한 제8조의2 조사 결과), 상당한근거 (c 가 침해행위가 있다고 판단할 상당한 근거), 중소기업기술침해행위 (x 는 중소기업기술 침해행위), 피해발생 (x 에 대한 피해가 이미 발생하였다), 회복곤란피해우려 (방치 시 회복하기 어려운 피해 발생 우려)
     cond := fun w (x, i, c) => ((«조사결과/1» w c) ∧ (OT.evaluative "상당한 근거" "L012053.A8_3.P1" w c) ∧ («중소기업기술침해행위» w i) ∧ ((«피해발생» w i) ∨ (OT.evaluative "회복하기 어려운 피해가 발생할 우려" "L012053.A8_3.P1" w i)))
     --| 행위: 시정권고 (e 는 사건 i 에 대한 시정 권고), 행위중지 (c 는 침해행위의 중지를 포함), 권고기간 (기간 d 는 권고가 정하는 30일 이내의 기간)
-    act := fun w (x, i, c) => (∃ e : Entity, ((«시정권고» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto8 : Entity, ((«행위중지» w auto8) ∧ Sym.«내용» w e auto8)) ∧ (∃ auto9 : Entity, ((«30일이내» w auto9) ∧ («권고기간» w e auto9))))) }
+    act := fun w (x, i, c) => (∃ e : Entity, ((«시정권고» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ auto8 : Entity, ((«행위중지» w auto8) ∧ Sym.«내용» w e auto8)) ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.bound .le (.period { days := 30 }))) ∧ («권고기간» w e auto9))))) }
 
 --| 중소기업기술 보호 지원에 관한 법률 · L012053.A8_3.P2 · 규범 N2 (permission)
 --| 권고를 하지 아니할 수 있다는 재량적 부작위 허용; 조정중재절차 종료 시까지
@@ -1089,7 +1082,7 @@ def A9.N5 : NormB (Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, e) => («중소벤처기업부장관» w x)
     --| 조건: 제2항지원필요 (제2항에 따른 지원사업을 추진하기 위하여 필요한 경우)
-    cond := fun w (x, e) => («제2항지원필요» w e)
+    cond := fun w (x, e) => («□지원필요» (.ref "L012053.A9.P2") w e)
     --| 행위: 협력체계구축 (사건 e 가 기술거래기관 또는 기술평가기관과 유기적 협력체계를 구축한다), 기술거래기관 (기술이전 및 사업화 촉진에 관한 법률 제10조의 기술거래기관), 기술평가기관 (기술이전 및 사업화 촉진에 관한 법률 제35조의 기술평가기관)
     act := fun w (x, e) => (∃ f : Entity, ((«협력체계구축/1» w f) ∧ Sym.«행위자» w f x ∧ ((«기술거래기관» w f) ∨ («기술평가기관» w f)))) }
 
@@ -1382,7 +1375,7 @@ def A19.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중소벤처기업부장관 (x 는 중소벤처기업부장관)
     subject := fun w (x, j, y) => («중소벤처기업부장관» w x)
     --| 조건: 업무 (x 는 이 법에 따른 업무), 관련기관단체 (x 는 관련 기관 또는 단체)
-    cond := fun w (x, j, y) => ((«업무» w j) ∧ («제1항업무» w j) ∧ («관련기관단체» w y))
+    cond := fun w (x, j, y) => ((«업무» w j) ∧ («□업무» (.ref "L012053.A19.P1") w j) ∧ («관련기관단체» w y))
     --| 행위: 업무위탁 (x 가 사건 e 에서 업무 j 를 기관·단체 y 에 위탁한다)
     act := fun w (x, j, y) => (∃ e : Entity, ((«업무위탁/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e j ∧ Sym.«상대방» w e y)) }
 
@@ -1547,7 +1540,7 @@ def A25.N5 : NormB (Entity × Entity) :=
     --| 주체: 조정부 (x 는 위원회에 두는 5명 이내 위원으로 구성된 조정부)
     subject := fun w (i, j) => («조정부» w j)
     --| 조건: 분쟁조정 (c 는 중소기업기술 보호 관련 분쟁의 조정)
-    cond := fun w (i, j) => ((«분쟁조정» w i) ∧ («제3항절차» w i))
+    cond := fun w (i, j) => ((«분쟁조정» w i) ∧ («□절차» (.ref "L012053.A25.P3") w i))
     --| 행위: 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐))
     act := fun w (i, j) => ((«조정» w i) ∧ («행위/2» w j i)) }
 
@@ -1558,7 +1551,7 @@ def A25.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 조정부 (x 는 위원회에 두는 5명 이내 위원으로 구성된 조정부)
     subject := fun w (j, x, i, c) => («조정부» w j)
     --| 조건: 사건당사자 (x 는 사건 k 의 당사자)
-    cond := fun w (j, x, i, c) => ((«제3항조정필요» w j i) ∧ («사건당사자» w x i))
+    cond := fun w (j, x, i, c) => ((«□조정필요» (.ref "L012053.A25.P3") w j i) ∧ («사건당사자» w x i))
     --| 행위: 관련자료 (c 는 조정에 필요한 사건 당사자의 관련 자료)
     act := fun w (j, x, i, c) => (∃ e c : Entity, ((«제출요구» w e) ∧ Sym.«행위자» w e j ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c ∧ («관련자료» w c))) }
 

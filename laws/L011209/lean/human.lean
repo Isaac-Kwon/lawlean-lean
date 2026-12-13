@@ -7,13 +7,10 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011209
 open Lawlean Lawlean.Sym
 
-opaque «10일이내» : World → Entity → Prop
-opaque «5일이내» : World → Entity → Prop
 opaque «개발사업시행자» : World → Entity → Prop
 opaque «개선명령/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «건축신고/3» : World → Entity → Entity → Entity → Prop
 opaque «건축허가신청/3» : World → Entity → Entity → Entity → Prop
-opaque «경과5년» : World → Entity → Prop
 opaque «계획수립/1» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
 opaque «공급/1» : World → Entity → Prop
@@ -84,6 +81,9 @@ opaque «하폐수처리» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «협조요청/4» : World → Entity → Entity → Entity → Entity → Prop
+
+opaque «경과□» : Quantity.Value → World → Entity → Prop
+opaque «사업계획□사항포함» : Quantity.Value → World → Entity → Prop
 
 opaque «재이용촉진» : World → Entity → Prop
 
@@ -394,8 +394,6 @@ opaque «재이용사업인가» : World → Entity → Prop
 opaque «의제대상허가» : World → Entity → Prop
 
 opaque «의제대상협의신고» : World → Entity → Prop
-
-opaque «사업계획제1항사항포함» : World → Entity → Prop
 
 opaque «관계행정기관협의» : World → Entity → Entity → Prop
 
@@ -965,7 +963,7 @@ def A5.N12 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, e, y) => («기후에너지환경부장관» w x)
     --| 조건: 기본계획 (x 는 물 재이용 기본계획)
-    cond := fun w (x, e, y) => ((«기본계획» w y) ∧ («경과5년» w y) ∧ («필요» w y))
+    cond := fun w (x, e, y) => ((«기본계획» w y) ∧ («경과□» (.period { years := 5 }) w y) ∧ («필요» w y))
     --| 행위: 변경 (사건 e 는 개체 y 를 변경하는 행위)
     act := fun w (x, e, y) => (∃ e2 : Entity, ((«변경» w e2 y) ∧ Sym.«행위자» w e2 x)) }
 
@@ -1118,7 +1116,7 @@ def A8.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고 (사건 e 에서 x 가 기관 y 에게 빗물이용시설 처리용량 등 사항 c 를 신고함)
     cond := fun w (x, e, y) => ((«신고/1» w e) ∧ Sym.«상대방» w e y)
     --| 행위: 수리통지 (사건 e 에서 기관 x 가 신고인 y 에게 신고수리 여부 c 를 통지함)
-    act := fun w (x, e, y) => (∃ f c : Entity, ((«수리통지/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f c ∧ (∃ auto7 : Entity, ((«5일이내» w auto7) ∧ («시간차» w e f auto7))))) }
+    act := fun w (x, e, y) => (∃ f c : Entity, ((«수리통지/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f c ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.bound .le (.period { days := 5 }))) ∧ («시간차» w e f auto7))))) }
 
 --| 물의 재이용 촉진 및 지원에 관한 법률 · L011209.A8.P6 · 규범 N7 (obligation)
 def A8.N7 : NormB (Entity × Entity × Entity) :=
@@ -1225,7 +1223,7 @@ def A9.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고 (사건 e 에서 x 가 기관 y 에게 빗물이용시설 처리용량 등 사항 c 를 신고함), 처리기간 (민원 처리 관련 법령에 따른 처리기간)
     cond := fun w (x, a, y) => ((«신고/2» w a y) ∧ («처리기간» w a))
     --| 행위: 통지 (사건 e 에서 x 가 y 에게 내용 c 를 통지함)
-    act := fun w (x, a, y) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («신고수리여부» w c) ∧ (∃ auto8 : Entity, ((«10일이내» w auto8) ∧ («시간» w e auto8))))) }
+    act := fun w (x, a, y) => (∃ e c : Entity, ((«통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («신고수리여부» w c) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.bound .le (.period { days := 10 }))) ∧ («시간» w e auto8))))) }
 
 --| 물의 재이용 촉진 및 지원에 관한 법률 · L011209.A9.P7 · 규범 N9 (obligation)
 def A9.N9 : NormB (Entity × Entity) :=
@@ -1478,7 +1476,7 @@ def A12.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 관계행정기관협의 (사건 e 는 장관이 관계 행정기관의 장과 하는 협의이다 (대상 개체는 상대방 역할)), 미리 (사건 a 가 사건 e 보다 앞선다)
     act := fun w (x, i, a, e) => (∃ e : Entity, ((«관계행정기관협의/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "미리" "L011209.A12.P2" w a e)))
     --| 면제: 사업계획제1항사항포함 (사업계획에 제1항 각 호의 사항이 포함되어 있다)
-    exempt := fun w (x, i, a, e) => ¬ («사업계획제1항사항포함» w i) }
+    exempt := fun w (x, i, a, e) => ¬ («사업계획□사항포함» (.ref "L011209.A12.P1") w i) }
 
 --| 물의 재이용 촉진 및 지원에 관한 법률 · L011209.A12.P2 · 규범 N3 (obligation)
 def A12.N3 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1489,7 +1487,7 @@ def A12.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 관계행정기관협의 (사건 e 는 장관이 관계 행정기관의 장과 하는 협의이다 (대상 개체는 상대방 역할)), 협의요청날 (사건 a 는 협의 요청을 받은 날이다 (e 와 결속))
     cond := fun w (y, e, a, d) => ((«관계행정기관협의/1» w e) ∧ («협의요청날» w a e))
     --| 행위: 협의의견제출 (e 는 관계 행정기관의 장이 협의 요청에 대해 내는 의견 제출이다), 30일이내 (사건 e 가 사건 a 로부터 30일 이내에 일어난다)
-    act := fun w (y, e, a, d) => (∃ c : Entity, ((«협의의견제출» w c) ∧ Sym.«행위자» w c y ∧ Sym.«대상» w c e ∧ (Sym.timely "협의를 요청받은 날부터 30일 이내" "L011209.A12.P2" w c a))) }
+    act := fun w (y, e, a, d) => (∃ c : Entity, ((«협의의견제출» w c) ∧ Sym.«행위자» w c y ∧ Sym.«대상» w c e ∧ (Quantity.span .le ({ days := 30 }) w c a))) }
 
 --| 물의 재이용 촉진 및 지원에 관한 법률 · L011209.A12.P3 · 규범 N4 (declaration)
 def A12.N4 : NormB (Entity) :=

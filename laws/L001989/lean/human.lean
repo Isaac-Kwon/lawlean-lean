@@ -44,7 +44,6 @@ opaque «자연공원법적용» : World → Entity → Prop
 opaque «중지명령/1» : World → Entity → Prop
 opaque «지방자치단체장» : World → Entity → Prop
 opaque «지정/1» : World → Entity → Prop
-opaque «지정제8조» : World → Entity → Prop
 opaque «징수권한위임/1» : World → Entity → Prop
 opaque «토대» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
@@ -55,6 +54,10 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «협의절차/1» : World → Entity → Prop
 opaque «훼손자» : World → Entity → Prop
+
+opaque «□조사» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «지정□» : Quantity.Value → World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
 
@@ -510,8 +513,6 @@ opaque «조사하게함» : World → Entity → Entity → Entity → Prop
 
 opaque «소속공무원» : World → Entity → Prop
 
-opaque «제1항조사» : World → Entity → Prop
-
 opaque «증표보여줌» : World → Entity → Entity → Entity → Prop
 
 opaque «권한증표» : World → Entity → Prop
@@ -557,8 +558,6 @@ opaque «위반행위» : World → Entity → Prop
 opaque «승인없는행위» : World → Entity → Prop
 
 opaque «명령위반» : World → Entity → Prop
-
-opaque «제23조해당» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
 
@@ -1297,7 +1296,7 @@ def A18_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관), 시장군수구청장 (x 는 시장·군수·구청장), 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, y) => ((«기후에너지환경부장관» w x) ∨ («시장군수구청장» w x) ∨ («시도지사» w x))
     --| 조건: 습지보호지역등
-    cond := fun w (x, y) => ((«습지보호지역등» w y) ∧ («지정제8조» w y))
+    cond := fun w (x, y) => ((«습지보호지역등» w y) ∧ («지정□» (.ref "L001989.A8") w y))
     --| 행위: 이용료징수 (x 가 사람 y 로부터 이용료를 징수할 수 있다)
     act := fun w (x, y) => (∃ e : Entity, ((«이용료징수/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))
     --| 면제: 포함 (기본계획 x 에 사항 y 가 포함된다)
@@ -1488,7 +1487,7 @@ def A22.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L001989.A22.P2"
     kind := .obligation
     --| 주체: 소속공무원 (x 는 행위자 기관의 소속 공무원), 제1항조사 (x 는 제1항에 따라 조사를 하는 공무원)
-    subject := fun w (x, y, c) => ((«소속공무원» w x) ∧ («제1항조사» w x))
+    subject := fun w (x, y, c) => ((«소속공무원» w x) ∧ («□조사» (.ref "L001989.A22.P1") w x))
     --| 조건: 권한증표 (x 는 공무원의 권한을 표시하는 증표)
     cond := fun w (x, y, c) => («권한증표» w c)
     --| 행위: 증표보여줌 (x 가 y 에게 권한 증표 c 를 보여준다)
@@ -1550,7 +1549,7 @@ def A24.P1 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 부과 요건: 위반행위 (x 는 제13조제1항·제2항을 위반한 행위), 승인없는행위 (x 는 제13조제3항 승인 없이 간척사업·공유수면매립사업·위해행위를 한 행위), 명령위반 (x 는 제14조제1항 중지·원상회복·조치명령을 위반한 행위), 제23조해당 (x 는 제23조(무면허 매립)에 해당하는 행위)
-    trigger := fun w x => (((«위반행위» w x) ∨ («승인없는행위» w x) ∨ («명령위반» w x)) ∧ ¬ («제23조해당» w x))
+    trigger := fun w x => (((«위반행위» w x) ∨ («승인없는행위» w x) ∨ («명령위반» w x)) ∧ ¬ («□해당» (.ref "L001989.A23") w x))
     capOk := fun w x m => (True → m ≤ 20000000)
     violates := [] }
 

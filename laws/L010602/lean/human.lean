@@ -129,10 +129,6 @@ opaque «전문가의견청취/1» : World → Entity → Prop
 opaque «전속» : World → Entity → Prop
 opaque «정보공개/1» : World → Entity → Prop
 opaque «정보요청/4» : World → Entity → Entity → Entity → Entity → Prop
-opaque «제1항·제2항수출검역» : World → Entity → Prop
-opaque «제2항» : World → Entity → Prop
-opaque «제6항» : World → Entity → Prop
-opaque «제7항» : World → Entity → Prop
 opaque «조치/1» : World → Entity → Prop
 opaque «주제» : World → Entity → Entity → Prop
 opaque «지님» : World → Entity → Entity → Prop
@@ -169,6 +165,14 @@ opaque «현지실사/1» : World → Entity → Prop
 opaque «협의» : World → Entity → Entity → Prop
 opaque «협조필요/3» : World → Entity → Entity → Entity → Prop
 opaque «화주» : World → Entity → Prop
+
+opaque «□·□수출검역» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□검사자» : Quantity.Value → World → Entity → Prop
+opaque «□요건» : Quantity.Value → World → Entity → Prop
+opaque «□휴업» : Quantity.Value → World → Entity → Prop
+opaque «동일위반□» : Quantity.Value → World → Entity → Prop
+opaque «사유소멸후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «수입검역□검역» : Quantity.Value → World → Entity → Prop
 
 opaque «예방한다» : World → Entity → Entity → Prop
 
@@ -427,8 +431,6 @@ opaque «방역면제» : World → Entity → Entity → Prop
 opaque «휴대방법필요사항» : World → Entity → Prop
 
 opaque «수산생물거래기록작성보존» : World → Entity → Entity → Prop
-
-opaque «제1항요건» : World → Entity → Prop
 
 opaque «검사등증명서휴대요구» : World → Entity → Entity → Prop
 
@@ -862,8 +864,6 @@ opaque «수입검역결과우려없음» : World → Entity → Prop
 
 opaque «수입검역증명서» : World → Entity → Prop
 
-opaque «수입검역제27조2항검역» : World → Entity → Prop
-
 opaque «수산생물전염병확산우려» : World → Entity → Entity → Prop
 
 opaque «해양수산부령정하는바» : World → Entity → Prop
@@ -957,8 +957,6 @@ opaque «검역물처리» : World → Entity → Entity → Prop
 opaque «검역실시» : World → Entity → Prop
 
 opaque «발견» : World → Entity → Entity → Prop
-
-opaque «준용_제25조6항» : World → Entity → Entity → Prop
 
 opaque «재검역신청» : World → Entity → Entity → Prop
 
@@ -1214,8 +1212,6 @@ opaque «신고» : World → Entity → Entity → Prop
 
 opaque «관할특별자치시장등» : World → Entity → Prop
 
-opaque «30일이내휴업» : World → Entity → Prop
-
 opaque «수산질병진료사무» : World → Entity → Prop
 
 opaque «동물병원개설» : World → Entity → Entity → Prop
@@ -1406,8 +1402,6 @@ opaque «수입위험분석» : World → Entity → Prop
 
 opaque «해제시도» : World → Entity → Entity → Prop
 
-opaque «준용_제34조» : World → Entity → Entity → Prop
-
 opaque «지도명령» : World → Entity → Entity → Prop
 
 opaque «지도명령방법절차» : World → Entity → Prop
@@ -1447,8 +1441,6 @@ opaque «방역조치» : World → Entity → Prop
 opaque «방역조치요구» : World → Entity → Prop
 
 opaque «수산생물방역사» : World → Entity → Prop
-
-opaque «제45조의2검사자» : World → Entity → Prop
 
 opaque «신분증표» : World → Entity → Entity → Prop
 
@@ -1584,8 +1576,6 @@ opaque «수사» : World → Entity → Prop
 
 opaque «죄54_7» : World → Entity → Prop
 
-opaque «동일위반1년이내» : World → Entity → Prop
-
 opaque «제59조납입대상» : World → Entity → Prop
 def «제59조납입대상».delegated : Delegated Unit :=
   { src := "L010602.A59", instrument := "법률", what := "범칙금납부통고서에 따른 범칙금 액수" }
@@ -1684,7 +1674,7 @@ def «범칙행위» : World → Entity → Prop :=
 
 --| 수산생물질병 관리법 · L010602.A58.P2 · 정의 «범칙자»
 def «범칙자» : World → Entity → Prop :=
-  fun w x => ((«사람» w x) ∧ (∃ e : Entity, ((«범칙행위» w e) ∧ Sym.«행위자» w e x ∧ ¬ («동일위반1년이내» w x) ∧ ¬ (OT.evaluative "제59조에 따른 통고처분을 함이 상당하지 아니하다고 인정되는" "L010602.A58.P2.I2" w x))))
+  fun w x => ((«사람» w x) ∧ (∃ e : Entity, ((«범칙행위» w e) ∧ Sym.«행위자» w e x ∧ ¬ («동일위반□» (.bound .le (.period { years := 1 })) w x) ∧ ¬ (OT.evaluative "제59조에 따른 통고처분을 함이 상당하지 아니하다고 인정되는" "L010602.A58.P2.I2" w x))))
 
 --| 수산생물질병 관리법 · L010602.A58.P3 · 정의 «범칙금»
 def «범칙금» : World → Entity → Prop :=
@@ -2121,7 +2111,7 @@ def A14.N2 : NormB (Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, e) => («해양수산부장관» w x)
     --| 조건: 제1항요건 (x 가 제1항에 따라 기록을 작성·보존하게 하는 때)
-    cond := fun w (x, e) => («제1항요건» w x)
+    cond := fun w (x, e) => («□요건» (.ref "L010602.A14.P1") w x)
     --| 행위: 대상지역정함 (x 가 대상지역·종류·서식·보존기간을 정함), 고시 (x 가 e 로 고시함)
     act := fun w (x, e) => (∃ e : Entity, ((«대상지역정함» w e x) ∧ («고시» w e x))) }
 
@@ -2708,7 +2698,7 @@ def A28.N2 : NormB (Entity × Entity) :=
     --| 주체: 파견검역요청자 (x 는 파견검역을 요청한 자)
     subject := fun w (e, x) => («파견검역요청자» w x)
     --| 조건: 제1항요건 (x 가 제1항에 따라 기록을 작성·보존하게 하는 때)
-    cond := fun w (e, x) => («제1항요건» w e)
+    cond := fun w (e, x) => («□요건» (.ref "L010602.A28.P1") w e)
     --| 행위: 경비부담 (사건 e 는 개체 x 가 파견검역 경비를 부담하는 행위)
     act := fun w (e, x) => («경비부담» w e x) }
 
@@ -2738,7 +2728,7 @@ def A30.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 해양수산부령정하는바
     act := fun w (x, k, e, y) => (∃ e : Entity, ((«교부» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («해양수산부령정하는바» w e)))
     --| 면제: 수입검역제27조2항검역 (x 는 제27조제2항에 따라 검역한 경우의 수입검역), 신청 (x 는 법원에 대한 신청)
-    exempt := fun w (x, k, e, y) => ((«수입검역제27조2항검역» w k) ∧ ¬ («신청» w k)) }
+    exempt := fun w (x, k, e, y) => ((«수입검역□검역» (.ref "L010602.A27.P2") w k) ∧ ¬ («신청» w k)) }
 
 --| 수산생물질병 관리법 · L010602.A31.P1 · 규범 N1 (obligation)
 --| 대상 절차는 해양수산부령 위임
@@ -2771,7 +2761,7 @@ def A31.N3 : NormB (Entity) :=
   { src := "L010602.A31.P3"
     kind := .permission
     --| 주체: -
-    subject := fun w x => («제1항·제2항수출검역» w x)
+    subject := fun w x => («□·□수출검역» (.ref "L010602.A31.P1") (.ref "L010602.A31.P2") w x)
     --| 조건: 수출검역 (x 는 수출검역 (제31조))
     cond := fun w x => («수출검역» w x)
     --| 행위: 수입자 (x 는 지정검역물을 수입하려는 자)
@@ -2891,7 +2881,7 @@ def A33.N5 : NormB (Entity × Entity) :=
     --| 주체: 수산생물검역기관 (x 는 수산생물검역기관 (대통령령으로 정하는 국가기관))
     subject := fun w (x, y) => («수산생물검역기관» w x)
     --| 조건: 수산생물검역기관 (x 는 수산생물검역기관 (대통령령으로 정하는 국가기관)), 지정 (사건 e 로 주체가 대상 y 를 병성감정실시기관으로 지정한다), 보관관리인 (x 는 지정검역물의 보관관리인), 거짓부정지정 (x 는 거짓이나 그 밖의 부정한 방법으로 보관관리인 지정을 받은 자), 위반 (주체 x 가 규정 y 를 위반함)
-    cond := fun w (x, y) => ((«수산생물검역기관» w x) ∧ («지정/1» w y) ∧ («보관관리인» w y) ∧ (∃ e : Entity, ((«거짓부정지정» w y) ∨ (∃ auto17 : Entity, ((«제2항» w auto17) ∧ («위반» w y auto17))) ∨ (∃ auto18 : Entity, ((«제7항» w auto18) ∧ («위반» w y auto18))))))
+    cond := fun w (x, y) => ((«수산생물검역기관» w x) ∧ («지정/1» w y) ∧ («보관관리인» w y) ∧ (∃ e : Entity, ((«거짓부정지정» w y) ∨ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.ref "L010602.A33.P2")) ∧ («위반» w y auto17))) ∨ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.ref "L010602.A33.P7")) ∧ («위반» w y auto18))))))
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, y) => (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 면제: -
@@ -2905,7 +2895,7 @@ def A33.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 수산생물검역기관 (x 는 수산생물검역기관 (대통령령으로 정하는 국가기관))
     subject := fun w (x, y, k) => («수산생물검역기관» w x)
     --| 조건: 수산생물검역기관 (x 는 수산생물검역기관 (대통령령으로 정하는 국가기관)), 지정 (사건 e 로 주체가 대상 y 를 병성감정실시기관으로 지정한다), 운송차량 (x 는 운송차량), 등록취소 (시설 i 의 등록 취소 처분), 소유자 (x 는 물건 y 의 소유자), 말소 (x 는 자동차등록이 말소된 운송차량), 위반 (주체 x 가 규정 y 를 위반함), 설비기준미충족 (x 는 지정검역물 운송차량 설비기준을 갖추지 아니함)
-    cond := fun w (x, y, k) => ((«수산생물검역기관» w x) ∧ («지정/1» w y) ∧ («운송차량» w y) ∧ (((«등록취소/2» w k y) ∧ («소유자/1» w y)) ∨ («말소» w y) ∨ (∃ auto19 : Entity, ((«제6항» w auto19) ∧ («위반» w y auto19))) ∨ («설비기준미충족» w y)))
+    cond := fun w (x, y, k) => ((«수산생물검역기관» w x) ∧ («지정/1» w y) ∧ («운송차량» w y) ∧ (((«등록취소/2» w k y) ∧ («소유자/1» w y)) ∨ («말소» w y) ∨ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.ref "L010602.A33.P6")) ∧ («위반» w y auto19))) ∨ («설비기준미충족» w y)))
     --| 행위: 취소 (x 는 취소의 의사표시)
     act := fun w (x, y, k) => (∃ e : Entity, ((«취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 면제: -
@@ -3371,7 +3361,7 @@ def A37_14.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 관할특별자치시장등 (x 는 관할 특별자치시장·특별자치도지사·시장·군수·구청장이다), 신고 (사건 e 에서 x 가 관할 기관에 신고한다), 기간이내 (사건 e 가 사건 a 로부터 7일 이내에 일어난다)
     act := fun w (x, y, e, a) => (∃ n : Entity, ((«관할특별자치시장등» w n) ∧ (∃ f : Entity, ((«신고/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f n ∧ Sym.«대상» w f y ∧ (Sym.evaluative2 "7일 이내" "L010602.A37_14" w f e)))))
     --| 면제: 휴업 (사건 e 에서 x 가 대상 업 y 를 휴업한다), 30일이내휴업 (x 의 휴업 기간이 30일 이내이다)
-    exempt := fun w (x, y, e, a) => ((«휴업» w e y) ∧ («30일이내휴업» w y)) }
+    exempt := fun w (x, y, e, a) => ((«휴업» w e y) ∧ («□휴업» (.bound .le (.period { days := 30 })) w y)) }
 
 --| 수산생물질병 관리법 · L010602.A37_15.P1.I1 · 규범 N1 (power)
 --| 제1항 각 호를 N1–N5 로 분리; 수산질병관리원 개설 또는 근무 조건은 대표로 수산질병관리원개설 사용
@@ -3852,7 +3842,7 @@ def A47.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L010602.A47"
     kind := .obligation
     --| 주체: 수산생물방역관 (x 는 수산생물방역관), 수산생물검역관 (x 는 수산생물검역관), 수산생물방역사 (x 는 이 법에 따라 직무를 수행하는 수산생물방역사), 제45조의2검사자 (x 는 제45조의2제2항에 따라 검사를 하는 공무원)
-    subject := fun w (x, c, e, y) => ((«수산생물방역관» w x) ∨ («수산생물검역관» w x) ∨ («수산생물방역사» w x) ∨ («제45조의2검사자» w x))
+    subject := fun w (x, c, e, y) => ((«수산생물방역관» w x) ∨ («수산생물검역관» w x) ∨ («수산생물방역사» w x) ∨ («□검사자» (.ref "L010602.A45_2") w x))
     --| 조건: 신분증표 (c 는 개체 x 의 신분을 표시하는 증표)
     cond := fun w (x, c, e, y) => ((«신분증표» w c x) ∧ («지님» w x c))
     --| 행위: 관계인 (x 는 관계인)
@@ -4040,7 +4030,7 @@ def A60.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 범칙금납부 (x 는 범칙금을 납부한 사람), 납부장소 (사건 e 가 장소 y 에서 이루어짐 (y 는 한국은행 본점·지점, 한국은행이 지정한 국고대리점·국고수납대리점, 우체국 중 하나)), 납부기한내 (사건 e 가 통고서 수령 사건 a 로부터 10일 이내에 일어남)
     act := fun w (x, t, e, c) => (∃ a y : Entity, (∃ e : Entity, ((«범칙금납부/3» w e x c) ∧ («납부장소» w e y) ∧ (Sym.timely "범칙금납부통고서를 받은 날부터 10일 이내" "L010602.A60.P1" w e a))))
     --| 면제: 부득이사유 (사유 x 는 부득이한 사유), 사유소멸후5일내 (사건 e 가 사유 소멸 사건 a 로부터 5일 이내에 일어남)
-    exempt := fun w (x, t, e, c) => (∃ a i : Entity, ((Sym.evaluative2 "부득이한 사유" "L010602.A37_10.P1" w x i) ∧ (∃ e : Entity, (Sym.timely "그 사유가 없어지게 된 날부터 5일 이내" "L010602.A60.P1" w e a)))) }
+    exempt := fun w (x, t, e, c) => (∃ a i : Entity, ((Sym.evaluative2 "부득이한 사유" "L010602.A37_10.P1" w x i) ∧ (∃ e : Entity, («사유소멸후□» (.bound .le (.period { days := 5 })) w e a)))) }
 
 --| 수산생물질병 관리법 · L010602.A60.P2 · 규범 N2 (permission)
 --| 제1항 통고서에 대한 불복 대상 t 가 제1항의 통고서
@@ -4088,7 +4078,8 @@ def A53.I1 : SanctionB :=
     --| 부과 요건: 살처분명령위반 (x 는 제16조제1항에 따른 살처분명령에 따르지 아니함)
     trigger := fun w x => («살처분명령위반» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 수산생물질병 관리법 · L010602.A53.I2 · 형벌 (필수, 법원)
 def A53.I2 : SanctionB :=
@@ -4098,7 +4089,8 @@ def A53.I2 : SanctionB :=
     --| 부과 요건: 허가없이수입 (x 는 제24조제1항을 위반하여 물건을 수입함)
     trigger := fun w x => («허가없이수입» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 수산생물질병 관리법 · L010602.A53.I3 · 형벌 (필수, 법원)
 def A53.I3 : SanctionB :=
@@ -4108,7 +4100,8 @@ def A53.I3 : SanctionB :=
     --| 부과 요건: 반송소각명령위반 (x 는 제25조제1항에 따른 반송 또는 소각ㆍ매몰등 명령에 따르지 아니함)
     trigger := fun w x => («반송소각명령위반» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 수산생물질병 관리법 · L010602.A53.I4 · 형벌 (필수, 법원)
 def A53.I4 : SanctionB :=
@@ -4118,7 +4111,8 @@ def A53.I4 : SanctionB :=
     --| 부과 요건: 검역관지시없이이동 (x 는 제25조제5항을 위반하여 수산생물검역관 지시 없이 지정검역물을 다른 장소로 이동시킴)
     trigger := fun w x => («검역관지시없이이동» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 수산생물질병 관리법 · L010602.A53.I5 · 형벌 (필수, 법원)
 def A53.I5 : SanctionB :=
@@ -4128,7 +4122,8 @@ def A53.I5 : SanctionB :=
     --| 부과 요건: 검역증명서미첨부수입 (x 는 제26조제1항 본문을 위반하여 검역증명서 없이 지정검역물을 수입함)
     trigger := fun w x => («검역증명서미첨부수입» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 수산생물질병 관리법 · L010602.A53.I6 · 형벌 (필수, 법원)
 def A53.I6 : SanctionB :=
@@ -4138,7 +4133,8 @@ def A53.I6 : SanctionB :=
     --| 부과 요건: 검역부정취득 (x 는 검역을 받지 아니하거나 거짓 또는 부정한 방법으로 검역을 받음 (제27조ㆍ제28조ㆍ제31조 위반))
     trigger := fun w x => («검역부정취득» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 수산생물질병 관리법 · L010602.A53.I7 · 형벌 (필수, 법원)
 def A53.I7 : SanctionB :=
@@ -4148,7 +4144,8 @@ def A53.I7 : SanctionB :=
     --| 부과 요건: 수입장소위반수입 (x 는 제29조제1항 본문을 위반하여 수입장소를 통하지 아니하고 수입함)
     trigger := fun w x => («수입장소위반수입» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 수산생물질병 관리법 · L010602.A53.I8 · 형벌 (필수, 법원)
 def A53.I8 : SanctionB :=
@@ -4158,7 +4155,8 @@ def A53.I8 : SanctionB :=
     --| 부과 요건: 반송소각명령위반2 (x 는 제34조제1항에 따른 반송 또는 소각ㆍ매몰등 명령에 따르지 아니함)
     trigger := fun w x => («반송소각명령위반2» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 수산생물질병 관리법 · L010602.A53.I9 · 형벌 (필수, 법원)
 def A53.I9 : SanctionB :=
@@ -4168,7 +4166,8 @@ def A53.I9 : SanctionB :=
     --| 부과 요건: 금지의약물사용 (x 는 제40조제1항을 위반하여 동물용의약품ㆍ허가물질ㆍ제한물질ㆍ금지물질 또는 유해화학물질을 사용함)
     trigger := fun w x => («금지의약물사용» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 수산생물질병 관리법 · L010602.A53.I10 · 형벌 (필수, 법원)
 def A53.I10 : SanctionB :=
@@ -4178,7 +4177,8 @@ def A53.I10 : SanctionB :=
     --| 부과 요건: 사용제한명령위반 (x 는 제40조제2항에 따른 수산생물용의약품 사용제한 또는 사용금지 명령에 따르지 아니함)
     trigger := fun w x => («사용제한명령위반» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 수산생물질병 관리법 · L010602.A54 · 형벌 (필수, 법원)
 def A54 : SanctionB :=

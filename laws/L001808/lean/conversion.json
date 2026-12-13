@@ -5,24 +5,44 @@
    "term": "<<10억원>>"
   },
   {
-   "ident": "T15ilinae",
-   "term": "<<15일이내>>"
-  },
-  {
    "ident": "T2gaeeopjongisangjeonmungongsadeungrok",
    "term": "<<2개업종이상전문공사등록>>"
   },
   {
-   "ident": "T30ilinae",
-   "term": "<<30일이내>>"
+   "ident": "QGeonseolgongsa",
+   "term": "<<□건설공사>>"
   },
   {
-   "ident": "T38joui2wiban",
-   "term": "<<38조의2위반>>"
+   "ident": "QBalju",
+   "term": "<<□발주>>"
   },
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QSimsa",
+   "term": "<<□심사>>"
+  },
+  {
+   "ident": "QEttaradeungrokharyeoneunja",
+   "term": "<<□에따라등록하려는자>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QWiban12",
+   "term": "<<□위반/1.2>>"
+  },
+  {
+   "ident": "QWibangyeyak",
+   "term": "<<□위반계약>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gaseolgijajaedaeyeoeopja",
@@ -809,10 +829,6 @@
    "term": "<<과징금부과처분받음>>"
   },
   {
-   "ident": "Gwajinggeumsanghan1eok",
-   "term": "<<과징금상한1억>>"
-  },
-  {
    "ident": "Gwajinggeumcheobun",
    "term": "<<과징금처분>>"
   },
@@ -965,8 +981,8 @@
    "term": "<<국가기술자격증>>"
   },
   {
-   "ident": "Gukgattoneunjibangjachidanchegajabongeumui100bunui50isangchuljahanbeopinttoneunyeongrimokjeokaninbeopin",
-   "term": "<<국가또는지방자치단체가자본금의100분의50이상출자한법인또는영리목적아닌법인>>"
+   "ident": "GukgattoneunjibangjachidanchegajabongeumuiQChuljahanbeopinttoneunyeongrimokjeokaninbeopin",
+   "term": "<<국가또는지방자치단체가자본금의□출자한법인또는영리목적아닌법인>>"
   },
   {
    "ident": "Gukmin",
@@ -1081,8 +1097,8 @@
    "term": "<<기간경과>>"
   },
   {
-   "ident": "Giganmanryohu2nyeonmihaengsa",
-   "term": "<<기간만료후2년미행사>>"
+   "ident": "GiganmanryohuQMihaengsa",
+   "term": "<<기간만료후□미행사>>"
   },
   {
    "ident": "Giganyeonjang",
@@ -1159,10 +1175,6 @@
   {
    "ident": "Gihan",
    "term": "<<기한>>"
-  },
-  {
-   "ident": "Gihan15ilinae",
-   "term": "<<기한15일이내>>"
   },
   {
    "ident": "Gihannaeminap",
@@ -1409,12 +1421,12 @@
    "term": "<<도급금액>>"
   },
   {
-   "ident": "Dogeupgeumaek100eokmiman",
-   "term": "<<도급금액100억미만>>"
+   "ident": "DogeupgeumaekQ",
+   "term": "<<도급금액□>>"
   },
   {
-   "ident": "Dogeupgeumaek30peosenteugwajinggeum",
-   "term": "<<도급금액30퍼센트과징금>>"
+   "ident": "DogeupgeumaekQGwajinggeum",
+   "term": "<<도급금액□과징금>>"
   },
   {
    "ident": "Dogeupgeumaeksanchulmyeongseseo",
@@ -2881,10 +2893,6 @@
    "term": "<<실형선고종료면제>>"
   },
   {
-   "ident": "Silhyeongjiphaengjeoe5nyeon",
-   "term": "<<실형집행제외5년>>"
-  },
-  {
    "ident": "Simsa",
    "term": "<<심사>>"
   },
@@ -2963,10 +2971,6 @@
   {
    "ident": "Apryubangbeopminjip",
    "term": "<<압류방법민집>>"
-  },
-  {
-   "ident": "Yaksabeopje30jo",
-   "term": "<<약사법제30조>>"
   },
   {
    "ident": "Yakjeongiteum",
@@ -3109,10 +3113,6 @@
    "term": "<<영업정지기간>>"
   },
   {
-   "ident": "Yeongeopjeongjigigan6gaewolinae",
-   "term": "<<영업정지기간6개월이내>>"
-  },
-  {
    "ident": "Yeongeopjeongjigiganjung",
    "term": "<<영업정지기간중>>"
   },
@@ -3131,10 +3131,6 @@
   {
    "ident": "Yeongeopjeongjimyeongryeonggigan",
    "term": "<<영업정지명령기간>>"
-  },
-  {
-   "ident": "Yeongeopjeongjibujeongdangcheobunjeoe5nyeon",
-   "term": "<<영업정지부정당처분제외5년>>"
   },
   {
    "ident": "Yeongeopjeongjiwiban",
@@ -3217,8 +3213,8 @@
    "term": "<<요청에따름/1>>"
   },
   {
-   "ident": "Yocheongil10iljeon",
-   "term": "<<요청일10일전>>"
+   "ident": "YocheongilQJeon",
+   "term": "<<요청일□전>>"
   },
   {
    "ident": "Yocheongjeolcha",
@@ -3379,10 +3375,6 @@
   {
    "ident": "Uigyeol1",
    "term": "<<의결/1>>"
-  },
-  {
-   "ident": "Uiryobeopje21jo",
-   "term": "<<의료법제21조>>"
   },
   {
    "ident": "Uimu",
@@ -3877,76 +3869,8 @@
    "term": "<<정산합의지연>>"
   },
   {
-   "ident": "Je1hangettaradeungrokharyeoneunja",
-   "term": "<<제1항에따라등록하려는자>>"
-  },
-  {
-   "ident": "Je1hangwiban",
-   "term": "<<제1항위반>>"
-  },
-  {
    "ident": "Je1hosayu",
    "term": "<<제1호사유>>"
-  },
-  {
-   "ident": "Je22joje5hanghaedang",
-   "term": "<<제22조제5항해당>>"
-  },
-  {
-   "ident": "Je29jo3hangwibangyeyak",
-   "term": "<<제29조3항위반계약>>"
-  },
-  {
-   "ident": "Je29johaedang",
-   "term": "<<제29조해당>>"
-  },
-  {
-   "ident": "Je2hangsimsa",
-   "term": "<<제2항심사>>"
-  },
-  {
-   "ident": "Je2hangwiban",
-   "term": "<<제2항위반>>"
-  },
-  {
-   "ident": "Je2hangje1hobalju",
-   "term": "<<제2항제1호발주>>"
-  },
-  {
-   "ident": "Je34joje1hang",
-   "term": "<<제34조제1항>>"
-  },
-  {
-   "ident": "Je34joje8hang",
-   "term": "<<제34조제8항>>"
-  },
-  {
-   "ident": "Je34joje9hang",
-   "term": "<<제34조제9항>>"
-  },
-  {
-   "ident": "Je34johaedang",
-   "term": "<<제34조해당>>"
-  },
-  {
-   "ident": "Je35jo",
-   "term": "<<제35조>>"
-  },
-  {
-   "ident": "Je38johaedang",
-   "term": "<<제38조해당>>"
-  },
-  {
-   "ident": "Je82jo1hangsayu",
-   "term": "<<제82조1항사유>>"
-  },
-  {
-   "ident": "Je82jo2hangsayu",
-   "term": "<<제82조2항사유>>"
-  },
-  {
-   "ident": "Je9hangje2hogeonseolgongsa",
-   "term": "<<제9항제2호건설공사>>"
   },
   {
    "ident": "Jegong",
@@ -4001,8 +3925,8 @@
    "term": "<<제출계획시행>>"
   },
   {
-   "ident": "Jechulgihan3gaewolinae",
-   "term": "<<제출기한3개월이내>>"
+   "ident": "JechulgihanQ",
+   "term": "<<제출기한□>>"
   },
   {
    "ident": "Jechulyogu",
@@ -4013,8 +3937,8 @@
    "term": "<<제출자료>>"
   },
   {
-   "ident": "Jehangigan5nyeongyeonggwa",
-   "term": "<<제한기간5년경과>>"
+   "ident": "JehangiganQGyeonggwa",
+   "term": "<<제한기간□경과>>"
   },
   {
    "ident": "Jehangiganjeongham",
@@ -4337,8 +4261,8 @@
    "term": "<<지분취득사유>>"
   },
   {
-   "ident": "Jibunchwideukil5nyeongyeonggwa",
-   "term": "<<지분취득일5년경과>>"
+   "ident": "JibunchwideukilQGyeonggwa",
+   "term": "<<지분취득일□경과>>"
   },
   {
    "ident": "Jiwonsichaek",
@@ -4361,8 +4285,8 @@
    "term": "<<지정기관>>"
   },
   {
-   "ident": "Jiche2hoeisang",
-   "term": "<<지체2회이상>>"
+   "ident": "JicheQ",
+   "term": "<<지체□>>"
   },
   {
    "ident": "Jikmusangalgedoem",
@@ -4703,10 +4627,6 @@
   {
    "ident": "Tainsonhae",
    "term": "<<타인손해>>"
-  },
-  {
-   "ident": "Taltoehu2nyeongyeonggwa",
-   "term": "<<탈퇴후2년경과>>"
   },
   {
    "ident": "Temapakeusiseolmul",

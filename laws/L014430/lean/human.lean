@@ -81,6 +81,8 @@ opaque «허가취소/1» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «협의» : World → Entity → Prop
 
+opaque «□배제» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «형» : World → Entity → Prop
 
 opaque «대구경북통합신공항건설» : World → Entity → Prop
@@ -453,8 +455,6 @@ opaque «입주외국인투자기업» : World → Entity → Prop
 
 opaque «자금지원» : World → Entity → Entity → Prop
 
-opaque «외국인투자촉진법14조의2준용» : World → Entity → Prop
-
 opaque «토지매입» : World → Entity → Entity → Prop
 
 opaque «건물축조» : World → Entity → Entity → Prop
@@ -523,15 +523,11 @@ opaque «예비» : World → Entity → Prop
 
 opaque «예비타당성조사면제» : World → Entity → Entity → Prop
 
-opaque «국가재정법제38조» : World → Entity → Prop
-
 opaque «지방채발행가능» : World → Entity → Entity → Prop
 
 opaque «사업대상» : World → Entity → Entity → Prop
 
 opaque «한도초과발행허용» : World → Entity → Entity → Prop
-
-opaque «지방재정법제11조배제» : World → Entity → Entity → Prop
 
 opaque «외국인» : World → Entity → Prop
 
@@ -1606,7 +1602,7 @@ def A29.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k) => («기획예산처장관» w x)
     --| 조건: 통합신공항건설사업 (x 는 통합신공항 건설을 위한 사업), 신속원활추진필요 (x 는 통합신공항 건설사업의 신속하고 원활한 추진을 위하여 필요하다고 인정되는 경우), 국가재정법제38조 (x 는 국가재정법 제38조제1항 규율 대상 사업)
-    cond := fun w (x, k) => ((«통합신공항건설사업» w k) ∧ (OT.evaluative "필요하다고 인정되는 경우" "L014430.A29" w k) ∧ («국가재정법제38조» w k))
+    cond := fun w (x, k) => ((«통합신공항건설사업» w k) ∧ (OT.evaluative "필요하다고 인정되는 경우" "L014430.A29" w k) ∧ (Quantity.denotes w k (.ref "L010301.A38")))
     --| 행위: 예비타당성조사면제 (c 는 사건 k 에 대하여 예비타당성조사를 면제하는 결정)
     act := fun w (x, k) => (∃ e c : Entity, ((«예비타당성조사면제/1» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c)) }
 
@@ -1632,7 +1628,7 @@ def A29_2.N2 : NormB (Entity × Entity) :=
     --| 조건: 지방채발행가능 (사건 e 로 지방자치단체 x 가 지방채를 발행할 수 있다)
     cond := fun w (x, e) => («지방채발행가능» w e x)
     --| 행위: 한도초과발행허용 (사건 e 로 지방자치단체 x 가 지방채 발행 한도액의 범위를 초과하여 발행할 수 있다), 지방재정법제11조배제 (사건 e 에 대해 「지방재정법」 제11조가 적용되지 않는다)
-    act := fun w (x, e) => ((«한도초과발행허용» w e x) ∧ Sym.«행위자» w e x ∧ («지방재정법제11조배제» w e x))
+    act := fun w (x, e) => ((«한도초과발행허용» w e x) ∧ Sym.«행위자» w e x ∧ («□배제» (.ref "L001652.A11") w e x))
     --| 면제: -
     exempt := fun w (x, e) => False }
 
@@ -1813,7 +1809,8 @@ def A38.I1 : SanctionB :=
     --| 부과 요건: 시설사용위반 (x 가 공항시설법 제20조제7항을 위반하여 시설 i 를 사용한다)
     trigger := fun w x => (∃ i : Entity, («시설사용위반» w x i))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000)))] }
 
 --| 대구경북통합신공항 건설을 위한 특별법 · L014430.A38.I2 · 벌금 (필수, 법원)
 def A38.I2 : SanctionB :=
@@ -1823,7 +1820,8 @@ def A38.I2 : SanctionB :=
     --| 부과 요건: 공항시설법준용위반 (x 가 준용된 공항시설법 제56조제1항 또는 제2항을 위반한다)
     trigger := fun w x => (∃ i : Entity, («공항시설법준용위반» w x i))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000)))] }
 
 --| 대구경북통합신공항 건설을 위한 특별법 · L014430.A38.I3 · 벌금 (필수, 법원)
 def A38.I3 : SanctionB :=
@@ -1833,7 +1831,8 @@ def A38.I3 : SanctionB :=
     --| 부과 요건: 무허가설치 (x 가 제8조제2항의 허가를 받지 아니하고 시설 i 를 설치한다)
     trigger := fun w x => (∃ i : Entity, («무허가설치» w x i))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000)))] }
 
 --| 대구경북통합신공항 건설을 위한 특별법 · L014430.A38.I4 · 벌금 (필수, 법원)
 def A38.I4 : SanctionB :=
@@ -1843,7 +1842,8 @@ def A38.I4 : SanctionB :=
     --| 부과 요건: 허가취소시설 (i 는 제34조에 따라 허가가 취소된 시설이다), 취소시설사용 (x 가 허가가 취소된 시설 i 를 사용한다)
     trigger := fun w x => (∃ i : Entity, ((«허가취소시설» w i) ∧ («취소시설사용» w x i)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000)))] }
 
 --| 대구경북통합신공항 건설을 위한 특별법 · L014430.A39 · 형벌 (필수, 법원)
 def A39.P1 : SanctionB :=
@@ -1853,7 +1853,8 @@ def A39.P1 : SanctionB :=
     --| 부과 요건: 보고거부 (x 는 제32조제1항에 따른 보고 또는 검사를 거부 또는 방해하거나 보고를 거짓으로 한 자), 기피자 (x 는 기피한 자)
     trigger := fun w x => ((«보고거부» w x) ∨ («기피자» w x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 대구경북통합신공항 건설을 위한 특별법 · L014430.A40 · 형벌 (필수, 법원)
 def A40 : SanctionB :=
@@ -1863,7 +1864,8 @@ def A40 : SanctionB :=
     --| 부과 요건: 명령불이행 (x 는 제5조제3항이 준용하는 공항시설법 제56조제7항의 제지·퇴거명령에 따르지 아니한 자)
     trigger := fun w x => (∀ x : Entity, ((«명령불이행» w x) → True))
     capOk := fun w x m => (True → m ≤ 200000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 200000)))] }
 
 --| 대구경북통합신공항 건설을 위한 특별법 · L014430 · 간주 «환경영향평가에 따른 실시계획»
 def A9.P3 : Deeming :=

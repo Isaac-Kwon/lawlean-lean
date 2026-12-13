@@ -1,40 +1,32 @@
 {
  "entries": [
   {
-   "ident": "T15il",
-   "term": "<<15일>>"
-  },
-  {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
-  },
-  {
-   "ident": "T1hoeyonggigujaesayong",
-   "term": "<<1회용기구재사용>>"
-  },
-  {
    "ident": "T30il",
    "term": "<<30일>>"
-  },
-  {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T7il",
-   "term": "<<7일>>"
   },
   {
    "ident": "T90il",
    "term": "<<90일>>"
   },
   {
-   "ident": "T90ilinae",
-   "term": "<<90일이내>>"
-  },
-  {
    "ident": "DelegatedSeontaekbangsik",
    "term": "<<delegated_선택방식>>"
+  },
+  {
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QWiwon",
+   "term": "<<□위원>>"
+  },
+  {
+   "ident": "QJungjaesincheong",
+   "term": "<<□중재신청>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gaip",
@@ -147,10 +139,6 @@
   {
    "ident": "Gamjeongwiwon",
    "term": "<<감정위원>>"
-  },
-  {
-   "ident": "Gamjeongwiwon1myeong",
-   "term": "<<감정위원1명>>"
   },
   {
    "ident": "Gamjeongwiwonsaeroun",
@@ -395,10 +383,6 @@
   {
    "ident": "Gukga",
    "term": "<<국가>>"
-  },
-  {
-   "ident": "Gukgagongmuwonbeop33josayu",
-   "term": "<<국가공무원법33조사유>>"
   },
   {
    "ident": "Gukgagongmuwonbeopgyeolgyeok",
@@ -1693,22 +1677,6 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je1hangjungjaesincheong",
-   "term": "<<제1항중재신청>>"
-  },
-  {
-   "ident": "Je21josayu",
-   "term": "<<제21조사유>>"
-  },
-  {
-   "ident": "Je27joje2hangje1hohaedang",
-   "term": "<<제27조제2항제1호해당>>"
-  },
-  {
-   "ident": "Je3hangje4howiwon",
-   "term": "<<제3항제4호위원>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -2369,8 +2337,8 @@
    "term": "<<환자/1>>"
   },
   {
-   "ident": "Hoetsujehan1hoe",
-   "term": "<<횟수제한1회>>"
+   "ident": "HoetsujehanQ",
+   "term": "<<횟수제한□>>"
   },
   {
    "ident": "Huyujanghaejindangigan",

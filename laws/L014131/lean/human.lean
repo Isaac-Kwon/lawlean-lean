@@ -38,6 +38,8 @@ opaque «출입점검/1» : World → Entity → Prop
 opaque «항만하역» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 
+opaque «□벌금형확정» : Quantity.Value → World → Entity → Prop
+
 opaque «항만안전사고예방목적» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
@@ -339,8 +341,6 @@ opaque «중대재해위반» : World → Entity → Entity → Prop
 opaque «항만안전사고발생» : World → Entity → Entity → Prop
 
 opaque «벌금형이상확정» : World → Entity → Entity → Prop
-
-opaque «제15조벌금형확정» : World → Entity → Prop
 
 opaque «긴급사유» : World → Entity → Prop
 def «긴급사유».delegated : Delegated Unit :=
@@ -1135,7 +1135,7 @@ def A12.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리청 (「항만운송사업법」 제2조제7항의 행정관청)
     subject := fun w (x, y, k) => («관리청» w x)
     --| 조건: 항만운송참여자 (x 는 항만운송사업 및 항만운송관련사업을 영위하는 자), 중대재해위반 (사업자 x 가 중대재해처벌법 제4조 또는 제5조를 위반함(사건 k)), 항만안전사고발생 (사업자 x 의 사건 k 가 항만안전사고임), 벌금형이상확정 (사업자 x 가 사건 k 로 벌금형 이상의 형을 선고받고 그 형이 확정됨), 제15조벌금형확정 (x 가 제15조에 따른 벌금형 이상의 형이 확정됨)
-    cond := fun w (x, y, k) => (((«항만운송참여자» w y) ∧ (∃ k : Entity, ((«중대재해위반» w y k) ∧ («항만안전사고발생» w y k)))) ∨ (∃ k : Entity, («벌금형이상확정» w y k)) ∨ («제15조벌금형확정» w y))
+    cond := fun w (x, y, k) => (((«항만운송참여자» w y) ∧ (∃ k : Entity, ((«중대재해위반» w y k) ∧ («항만안전사고발생» w y k)))) ∨ (∃ k : Entity, («벌금형이상확정» w y k)) ∨ («□벌금형확정» (.ref "L014131.A15") w y))
     --| 행위: 등록취소 (관리청 x 가 사업자 y 의 등록을 취소함), 사업정지명령 (관리청 x 가 사업자 y 에게 기간 e 동안 사업의 전부 또는 일부 정지를 명함)
     act := fun w (x, y, k) => ((«등록취소» w x y) ∨ (∃ e : Entity, («사업정지명령» w x y e)))
     --| 면제: 긴급사유
@@ -1213,6 +1213,7 @@ def A17.P1.I2 : SanctionB :=
     --| 부과 요건: 출입검사거부 (x 는 사업장 출입·검사를 거부·방해·기피한 자)
     trigger := fun w x => (∃ b y : Entity, («출입검사거부» w b y))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 end Lawlean.Sym.L014131

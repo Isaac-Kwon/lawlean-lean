@@ -1,0 +1,110 @@
+{
+ "counts": {
+  "typed": 6,
+  "typed_generic": 6
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "10년경과",
+   "owner": "A15.N2",
+   "src": "L000918.A15.P2",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항에따른반환",
+   "owner": "A16.N2",
+   "src": "L000918.A16.P2",
+   "status": "typed",
+   "stem": "□에따른반환",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000918.A16.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제14조단서경우",
+   "owner": "A19.N3",
+   "src": "L000918.A19.P3",
+   "status": "typed",
+   "stem": "□단서경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000918.A14"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "공고기간10일이상",
+   "owner": "A22.N1",
+   "src": "L000918.A22.P1",
+   "status": "typed",
+   "stem": "공고기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "10년범위",
+   "owner": "A22_2.N2",
+   "src": "L000918.A22_2.P2",
+   "status": "typed",
+   "stem": "□범위",
+   "values": [
+    {
+     "t": "period",
+     "years": 10
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "재심청구후60일경과",
+   "owner": "A24_2.N1",
+   "src": "L000918.A24_2",
+   "status": "typed",
+   "stem": "재심청구후□경과",
+   "values": [
+    {
+     "days": 60,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

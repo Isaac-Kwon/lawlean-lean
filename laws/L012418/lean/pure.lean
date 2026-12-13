@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012418
 open Lawlean Lawlean.Sym
 
-opaque T5nyeon : World → Entity → Prop
 opaque Girimbojon1 : World → Entity → Prop
 opaque Gihoebuyeo1 : World → Entity → Prop
 opaque Noryeok : World → Entity → Entity → Prop
@@ -26,6 +25,8 @@ opaque Jugi : World → Entity → Entity → Prop
 opaque Jiwon1 : World → Entity → Prop
 opaque Jichimjegong1 : World → Entity → Prop
 opaque Chujin3 : World → Entity → Entity → Entity → Prop
+
+opaque JijeongQ : Quantity.Value → World → Entity → Prop
 
 opaque Yeu : World → Entity → Entity → Prop
 
@@ -60,8 +61,6 @@ opaque Suhaeng : World → Entity → Entity → Prop
 opaque Daetongryeongryeongjijeong : World → Entity → Prop
 def Daetongryeongryeongjijeong.delegated : Delegated Unit :=
   { src := "L012418.A2.I3", instrument := "대통령령", what := "연구기관 등에 해당하는 기관의 범위" }
-
-opaque Jijeongje7jo : World → Entity → Prop
 
 opaque Munhwajoseong : World → Entity → Prop
 
@@ -265,7 +264,7 @@ def Yeongugigwandeung : World → Entity → Prop :=
   fun w x => ((Gigwan w x) ∧ (∃ f : Entity, ((Gwahakgisulbunya w f) ∧ (Suhaeng w x f) ∧ (Daetongryeongryeongjijeong w x))))
 
 def Gwahakgisulyugongja : World → Entity → Prop :=
-  fun w x => ((Gwahakgisulin w x) ∧ (Jijeongje7jo w x))
+  fun w x => ((Gwahakgisulin w x) ∧ (JijeongQ (.ref "L012418.A7") w x))
 
 def A3.N1 : NormB (Entity × Entity) :=
   { src := "L012418.A3.P1"
@@ -307,7 +306,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e, c) => (Gwahakgisuljeongbotongsinbujanggwan w x)
     cond := fun w (x, e, c) => True
-    act := fun w (x, e, c) => (∃ e c : Entity, ((Surip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (Jiwongyehoek w c c) ∧ (∃ auto1 : Entity, ((T5nyeon w auto1) ∧ (Jugi w e auto1))))) }
+    act := fun w (x, e, c) => (∃ e c : Entity, ((Surip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (Jiwongyehoek w c c) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 5 })) ∧ (Jugi w e auto1))))) }
 
 def A5.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L012418.A5.P2.I1"

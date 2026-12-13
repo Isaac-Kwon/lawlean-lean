@@ -14,7 +14,6 @@ opaque Gyesokjongsajangryeogeumjigeup1 : World → Entity → Prop
 opaque Guchukunyeong1 : World → Entity → Prop
 opaque Daeu3 : World → Entity → Entity → Entity → Prop
 opaque Daehoe : World → Entity → Prop
-opaque Maenyeon9wol9il : World → Entity → Prop
 opaque Banhwandaesanggeumaek : World → Entity → Entity → Prop
 opaque Balgul1 : World → Entity → Prop
 opaque Bujeongjiwonsuryeong1 : World → Entity → Prop
@@ -56,6 +55,8 @@ opaque Hyeopjo1 : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
 opaque Hwalyong3 : World → Entity → Entity → Entity → Prop
 opaque Hunjangpyochangsuyeo1 : World → Entity → Prop
+
+opaque MaenyeonQ : Quantity.Value → World → Entity → Prop
 
 opaque Jangryeo : World → Entity → Entity → Prop
 
@@ -808,7 +809,7 @@ def A18_2.N1 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w x => True
     cond := fun w x => True
-    act := fun w x => (∀ d : Entity, ((Sukryeongisulinuinal w d) ↔ (Maenyeon9wol9il w d))) }
+    act := fun w x => (∀ d : Entity, ((Sukryeongisulinuinal w d) ↔ (MaenyeonQ (.dayOfYear 9 9) w d))) }
 
 def A18_2.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L000133.A18_2.P2"

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014473
 open Lawlean Lawlean.Sym
 
-opaque «6개월» : World → Entity → Prop
 opaque «관계기관» : World → Entity → Prop
 opaque «관리/1» : World → Entity → Prop
 opaque «기존친자관계종료효과없음» : World → Entity → Prop
@@ -44,9 +43,6 @@ opaque «입양효력발생/2» : World → Entity → Entity → Prop
 opaque «자료제공요청/1» : World → Entity → Prop
 opaque «작성» : World → Entity → Prop
 opaque «절차중단/1» : World → Entity → Prop
-opaque «제3호사유» : World → Entity → Prop
-opaque «제7조1항1호아동입양» : World → Entity → Prop
-opaque «제7조제1항제2호아동» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «존중/1» : World → Entity → Prop
 opaque «중단사실알림/1» : World → Entity → Prop
@@ -61,6 +57,10 @@ opaque «통지/1» : World → Entity → Prop
 opaque «필요하다고인정» : World → Entity → Entity → Prop
 opaque «협력» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□아동» : Quantity.Value → World → Entity → Prop
+opaque «□아동입양» : Quantity.Value → World → Entity → Prop
 
 opaque «이행» : World → Entity → Entity → Prop
 
@@ -187,8 +187,6 @@ opaque «국내입양자격» : World → Entity → Prop
 opaque «입양자격확인» : World → Entity → Entity → Prop
 
 opaque «위원회심의» : World → Entity → Entity → Prop
-
-opaque «제7조1항2호아동» : World → Entity → Prop
 
 opaque «심의의결» : World → Entity → Entity → Prop
 
@@ -457,8 +455,6 @@ opaque «외국으로입양된아동» : World → Entity → Prop
 opaque «입양취소» : World → Entity → Entity → Prop
 
 opaque «대한민국입양아동» : World → Entity → Prop
-
-opaque «출신국입양허가전협약제17조위탁» : World → Entity → Entity → Prop
 
 opaque «입양절차미진행» : World → Entity → Prop
 
@@ -867,7 +863,7 @@ def A9.N1 : NormB (Entity) :=
     --| 행위: 양부모자격 (x 는 본국법에 따른 양부모가 될 자격을 갖춘 사람)
     act := fun w x => («양부모자격» w x)
     --| 면제: -
-    exempt := fun w x => («제7조1항1호아동입양» w x) }
+    exempt := fun w x => («□아동입양» (.ref "L014473.A7.P1.I1") w x) }
 
 --| 국제입양에 관한 법률 · L014473.A9.P2 · 규범 N2 (obligation)
 --| 단서는 위원회 심의 생략 가능 (permission)
@@ -881,7 +877,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 입양자격확인 (사건 e 는 x 가 제1항 자격 등을 갖추었는지 확인한 것), 위원회심의 (사건 e 는 위원회의 심의·의결을 거친 것)
     act := fun w (x, y, e) => (∃ e : Entity, ((«입양자격확인» w e y) ∧ («위원회심의/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 면제: 제7조1항2호아동 (i 는 제7조제1항제2호에 따른 아동)
-    exempt := fun w (x, y, e) => («제7조1항2호아동» w y) }
+    exempt := fun w (x, y, e) => («□아동» (.ref "L014473.A7.P1.I2") w y) }
 
 --| 국제입양에 관한 법률 · L014473.A10.P1 · 규범 N1 (obligation)
 --| 제7조제1항제2호 아동 입양 시 결연 생략 가능, 위원회 심의의결은 조건으로 처리
@@ -895,7 +891,7 @@ def A10.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 결연 (x 가 아동 y 에게 양부모가 되려는 사람을 연결하여 지정하는 행위)
     act := fun w (x, y, e, a) => (∃ e c : Entity, ((«결연» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c))
     --| 면제: 제7조1항2호아동 (i 는 제7조제1항제2호에 따른 아동), 결연생략 (사건 e 에서 결연을 생략한다)
-    exempt := fun w (x, y, e, a) => (∃ i : Entity, ((«제7조1항2호아동» w i) ∧ («결연생략» w e i))) }
+    exempt := fun w (x, y, e, a) => (∃ i : Entity, ((«□아동» (.ref "L014473.A7.P1.I2") w i) ∧ («결연생략» w e i))) }
 
 --| 국제입양에 관한 법률 · L014473.A10.P2 · 규범 N2 (obligation)
 --| 제1항에 따른 결연을 함에 있어서 종합 고려, 주체는 장관으로 가정
@@ -921,7 +917,7 @@ def A11.N1 : NormB (Entity × Entity) :=
     --| 행위: 중앙당국송부 (사건 e 는 정보 x 를 입양국 중앙당국에 송부하는 행위)
     act := fun w (x, i) => (∃ e : Entity, ((«중앙당국송부» w e i) ∧ Sym.«행위자» w e x))
     --| 면제: 아동 (x 는 아동복지법 제3조제1호에 따른 아동 (18세 미만인 사람)), 중앙당국송부 (사건 e 는 정보 x 를 입양국 중앙당국에 송부하는 행위)
-    exempt := fun w (x, i) => ((«아동» w i) ∧ («제7조제1항제2호아동» w i) ∧ ¬ (∃ e : Entity, ((«중앙당국송부» w e i) ∧ Sym.«행위자» w e x))) }
+    exempt := fun w (x, i) => ((«아동» w i) ∧ («□아동» (.ref "L014473.A7.P1.I2") w i) ∧ ¬ (∃ e : Entity, ((«중앙당국송부» w e i) ∧ Sym.«행위자» w e x))) }
 
 --| 국제입양에 관한 법률 · L014473.A11.P2 · 규범 N2 (obligation)
 --| 중앙당국 경유 확인 방식
@@ -1050,7 +1046,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 입양청구 (사건 e 는 입양허가 청구이고 k 에 대한 것이다)
     cond := fun w (d, k, e) => ((«입양청구» w e k) ∧ Sym.«행위자» w e d)
     --| 행위: 입양허가결정 (사건 e 는 입양허가 여부 결정이다), 시한이내 (사건 e2 는 사건 e 로부터 6개월 이내이다)
-    act := fun w (d, k, e) => (∃ e2 : Entity, ((«입양허가결정» w e2 k) ∧ Sym.«행위자» w e2 d ∧ (∃ auto3 : Entity, ((«6개월» w auto3) ∧ («시한이내» w e2 e auto3)))))
+    act := fun w (d, k, e) => (∃ e2 : Entity, ((«입양허가결정» w e2 k) ∧ Sym.«행위자» w e2 d ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { months := 6 })) ∧ («시한이내» w e2 e auto3)))))
     --| 면제: 특별한사정 (특별한 사정)
     exempt := fun w (d, k, e) => (∃ b : Entity, (OT.evaluative "특별한 사정" "L014473.A12.P2" w b)) }
 
@@ -1231,7 +1227,7 @@ def A21.N4 : NormB (Entity × Entity) :=
     --| 주체: 기관 (x 는 국가·지방자치단체 등의 기관)
     subject := fun w (x, k) => («기관» w x)
     --| 조건: 사정발생 (사정 k 가 발생한다 (호 단위 사정의 존재))
-    cond := fun w (x, k) => ((«사정발생/1» w k) ∧ («제3호사유» w k))
+    cond := fun w (x, k) => ((«사정발생/1» w k) ∧ («□사유» (.ref "L014473.A21.P2.I3") w k))
     --| 행위: 협조요청 (사건 e 로 관계 기관에 협조를 요청한다)
     act := fun w (x, k) => (∃ y : Entity, (∃ e : Entity, ((«협조요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))) }
 
@@ -1706,7 +1702,8 @@ def A34.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e : Entity, (Sym.NormB.violatedBy A34.N5 w (x, e)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 국제입양에 관한 법률 · L014473.A33 · 간주 «공무원»
 def A33.P1 : Deeming :=

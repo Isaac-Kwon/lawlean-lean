@@ -50,6 +50,8 @@ opaque «직원/2» : World → Entity → Entity → Prop
 opaque «포함» : World → Entity → Entity → Prop
 opaque «필요하다고인정» : World → Entity → Prop
 
+opaque «□정보» : Quantity.Value → World → Entity → Prop
+
 opaque «군인공제회설립» : World → Entity → Prop
 
 opaque «공제제도확립» : World → Entity → Prop
@@ -364,8 +366,6 @@ opaque «민감고유포함» : World → Entity → Prop
 
 opaque «보호조치» : World → Entity → Entity → Prop
 
-opaque «제1항정보» : World → Entity → Prop
-
 opaque «유가족» : World → Entity → Entity → Prop
 
 opaque «정부» : World → Entity → Prop
@@ -427,8 +427,6 @@ opaque «급여수급권» : World → Entity → Prop
 opaque «사유발생» : World → Entity → Entity → Prop
 
 opaque «행사없음» : World → Entity → Entity → Prop
-
-opaque «5년경과» : World → Entity → Entity → Prop
 
 opaque «사단법인» : World → Entity → Prop
 
@@ -1309,7 +1307,7 @@ def A14_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 공제회 (이 법에 따른 군인공제회)
     subject := fun w (x, i) => («공제회» w x)
     --| 조건: 제1항정보 (정보 c 는 제1항에 따른 정보(민감정보·고유식별정보)), 자료처리 (x 가 자료 y 를 처리함 (민감정보·고유식별정보 포함))
-    cond := fun w (x, i) => (∃ c : Entity, ((«제1항정보» w c) ∧ («자료처리» w x c) ∧ («정보» w i) ∧ («포함» w c i)))
+    cond := fun w (x, i) => (∃ c : Entity, ((«□정보» (.ref "L000938.A14_2.P1") w c) ∧ («자료처리» w x c) ∧ («정보» w i) ∧ («포함» w c i)))
     --| 행위: 보호조치 (x 가 정보 y 를 개인정보 보호법에 따라 보호하는 조치)
     act := fun w (x, i) => («보호조치» w x i) }
 
@@ -1487,7 +1485,7 @@ def A18.N1 : NormB (Entity × Entity) :=
     --| 주체: 회원 (x 는 공제회의 회원)
     subject := fun w (x, a) => («회원» w x)
     --| 조건: 급여수급권 (x 는 회원의 급여를 받을 권리), 반환청구권 (사람 y 가 부담금 x 의 반환을 청구할 권리), 사유발생 (사건 a 의 사유가 발생한 날(기산점)), 행사없음 (권리 x 를 기간 a 동안 행사하지 아니함), 5년경과 (사건 a 로부터 5년이 지남 (기간 시효))
-    cond := fun w (x, a) => (((«급여수급권» w x) ∨ («반환청구권/1» w x)) ∧ («사유발생» w a x) ∧ («행사없음» w x a) ∧ («5년경과» w a x))
+    cond := fun w (x, a) => (((«급여수급권» w x) ∨ («반환청구권/1» w x)) ∧ («사유발생» w a x) ∧ («행사없음» w x a) ∧ (Quantity.span .ge ({ years := 5 }) w a x))
     --| 행위: 소멸 (x 권리가 시효로 인하여 소멸한다)
     act := fun w (x, a) => («소멸» w x) }
 

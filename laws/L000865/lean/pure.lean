@@ -96,6 +96,10 @@ opaque Haengjeonggwonhanwiimwitakgyujeongjeokyong : World → Entity → Prop
 opaque Hoegyecheori1 : World → Entity → Prop
 opaque Hoeui : World → Entity → Prop
 
+opaque QEopmu : Quantity.Value → World → Entity → Prop
+
+opaque Je27joje4hogyeongu : World → Entity → Prop
+
 opaque Saneopgyoyukjinheung : World → Entity → Prop
 
 opaque Saneopinryeokyangseong : World → Entity → Prop
@@ -614,8 +618,6 @@ opaque Daehakseolripgyeongyeongja : World → Entity → Prop
 
 opaque Sariphakgyo : World → Entity → Prop
 
-opaque Sariphakgyobeop29jo6hangjeokyong : World → Entity → Prop
-
 opaque Ihaeng : World → Entity → Entity → Prop
 
 opaque Gyeyak : World → Entity → Prop
@@ -816,11 +818,7 @@ opaque Myeongchingsayong : World → Entity → Entity → Prop
 
 opaque Baedangsuik : World → Entity → Prop
 
-opaque Je27joeopmu : World → Entity → Prop
-
 opaque Yeonguhwaldongeopmu : World → Entity → Prop
-
-opaque Je27joje4hogyeongu : World → Entity → Prop
 
 opaque Daetongryeongryeongeopmu : World → Entity → Prop
 def Daetongryeongryeongeopmu.delegated : Delegated Unit :=
@@ -2015,7 +2013,7 @@ def A36_6.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L000865.A36_6.P1"
     kind := .obligation
     subject := fun w (x, i, e, k) => ((Sanhakhyeopryeokdandeung w x) ∧ (Baedangsuik w i))
-    cond := fun w (x, i, e, k) => ((Gisuljijuhoesarobuteobateum w x i) ∧ (((Je27joeopmu w k) ∧ ¬ (Je27joje4hogyeongu w k)) ∨ ((Je27joje4hogyeongu w k) ∧ (Yeonguhwaldongeopmu w k) ∧ (Daetongryeongryeongeopmu w k))))
+    cond := fun w (x, i, e, k) => ((Gisuljijuhoesarobuteobateum w x i) ∧ (((QEopmu (.ref "L000865.A27") w k) ∧ ¬ (Je27joje4hogyeongu w k)) ∨ ((Je27joje4hogyeongu w k) ∧ (Yeonguhwaldongeopmu w k) ∧ (Daetongryeongryeongeopmu w k))))
     act := fun w (x, i, e, k) => (∃ c : Entity, (Sayong4 w e x i c)) }
 
 def A36_6.N2 : NormB (Entity × Entity × Entity) :=

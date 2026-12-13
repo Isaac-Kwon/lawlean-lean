@@ -23,7 +23,6 @@ opaque «대리인/1» : World → Entity → Prop
 opaque «대한민국» : World → Entity → Prop
 opaque «등록증교부/1» : World → Entity → Prop
 opaque «등록한자/2» : World → Entity → Entity → Prop
-opaque «매년1회이상» : World → Entity → Prop
 opaque «미성년» : World → Entity → Prop
 opaque «배포/1» : World → Entity → Prop
 opaque «변경하고자하다» : World → Entity → Entity → Prop
@@ -47,7 +46,6 @@ opaque «이용자설명/1» : World → Entity → Prop
 opaque «인터넷게시/1» : World → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
-opaque «제1항각호해당» : World → Entity → Prop
 opaque «제공또는누설/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «준수/3» : World → Entity → Entity → Entity → Prop
 opaque «중개사무소안보기쉬운곳/1» : World → Entity → Prop
@@ -59,6 +57,9 @@ opaque «행정처분» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «협조응답/1» : World → Entity → Prop
+
+opaque «□□해당» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□각호해당» : Quantity.Value → World → Entity → Prop
 
 opaque «건전한지도관리» : World → Entity → Prop
 
@@ -173,8 +174,6 @@ opaque «신고등록효력» : World → Entity → Prop
 opaque «효력상실» : World → Entity → Entity → Prop
 
 opaque «영업정지사유» : World → Entity → Entity → Prop
-
-opaque «휴업기간종료후1년경과» : World → Entity → Entity → Prop
 
 opaque «재개신고없음» : World → Entity → Prop
 
@@ -418,8 +417,6 @@ opaque «서면계약» : World → Entity → Entity → Prop
 
 opaque «준수사항» : World → Entity → Entity → Prop
 
-opaque «제6조제7조해당» : World → Entity → Prop
-
 opaque «기관» : World → Entity → Prop
 
 opaque «지방자치단체» : World → Entity → Prop
@@ -507,8 +504,6 @@ opaque «속행가능» : World → Entity → Entity → Prop
 opaque «처분명령» : World → Entity → Prop
 
 opaque «위반사실인지못함» : World → Entity → Entity → Prop
-
-opaque «제18조제1항처분» : World → Entity → Prop
 
 opaque «폐업신고» : World → Entity → Prop
 
@@ -814,7 +809,7 @@ def A4_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 등록된국제결혼중개업 (x 는 제4조에 따라 등록된 국제결혼중개업), 등록사항업무사항 (x 는 제24조의3 자본금 요건 등 등록사항과 제10조의2 신상정보 제공 등 업무에 관한 사항)
     cond := fun w (x, e, i) => ((«등록된국제결혼중개업» w i) ∧ («등록사항업무사항» w i))
     --| 행위: 지도점검 (e 는 사건 x 에 대해 특별자치시장등이 실시하는 지도점검)
-    act := fun w (x, e, i) => (∃ e : Entity, ((«지도점검» w e i) ∧ Sym.«행위자» w e x ∧ («매년1회이상» w e))) }
+    act := fun w (x, e, i) => (∃ e : Entity, ((«지도점검» w e i) ∧ Sym.«행위자» w e x ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 결혼중개업의 관리에 관한 법률 · L010586.A5.P1 · 규범 N1 (obligation)
 --| 폐업 신고 포함 여부와 방법은 성평등가족부령 위임
@@ -1255,7 +1250,7 @@ def A14_2.N6 : NormB (Entity × Entity) :=
     --| 주체: 국제결혼중개업자 (x 는 대한민국 국적자와 외국인을 대상으로 결혼중개업을 하는 결혼중개업자)
     subject := fun w (x, y) => («국제결혼중개업자» w x)
     --| 조건: 업무제휴 (x 가 y 와 결혼중개 관련하여 맺는 업무제휴), 제6조제7조해당 (x 는 제6조 또는 제7조에 해당하는 자)
-    cond := fun w (x, y) => ((«업무제휴» w x y) ∧ («제6조제7조해당» w y))
+    cond := fun w (x, y) => ((«업무제휴» w x y) ∧ («□□해당» (.ref "L010586.A6") (.ref "L010586.A7") w y))
     --| 행위: -
     act := fun w (x, y) => False }
 
@@ -1341,7 +1336,7 @@ def A21.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k) => («행정청» w x)
     --| 조건: -
-    cond := fun w (x, k) => (∃ z : Entity, ((«자» w z) ∧ («제1항각호해당» w z) ∧ («진행중처분절차» w k z)))
+    cond := fun w (x, k) => (∃ z : Entity, ((«자» w z) ∧ («□각호해당» (.ref "L010586.A21.P1") w z) ∧ («진행중처분절차» w k z)))
     --| 행위: 속행가능 (행정청이 x 에 대해 진행 중인 처분 절차 y 를 속행할 수 있음)
     act := fun w (x, k) => (∃ z : Entity, ((«자» w z) ∧ («속행가능» w x k) ∧ Sym.«대상» w k z)) }
 
@@ -1353,7 +1348,7 @@ def A21.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («자» w x)
     --| 조건: 처분명령 (x 는 종전 결혼중개업자에 대한 처분명령 또는 위반사실), 위반사실인지못함 (x 가 종전 결혼중개업자의 처분명령 또는 위반사실을 알지 못하였음을 증명함)
-    cond := fun w (x, y) => ((«제1항각호해당» w x) ∧ ((«처분명령» w y) ∨ («위반사실» w y)) ∧ («위반사실인지못함» w x y))
+    cond := fun w (x, y) => ((«□각호해당» (.ref "L010586.A21.P1") w x) ∧ ((«처분명령» w y) ∨ («위반사실» w y)) ∧ («위반사실인지못함» w x y))
     --| 행위: -
     act := fun w (x, y) => True
     --| 면제: 위반사실인지못함 (x 가 종전 결혼중개업자의 처분명령 또는 위반사실을 알지 못하였음을 증명함)

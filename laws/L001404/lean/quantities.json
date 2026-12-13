@@ -1,0 +1,58 @@
+{
+ "counts": {
+  "index": 1,
+  "ordinal": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수량2",
+   "owner": "A3.N1",
+   "src": "L001404.A3.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5급이상공무원",
+   "owner": "A3.N2",
+   "src": "L001404.A3.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5급이상공무원",
+   "owner": "A3.N3",
+   "src": "L001404.A3.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "일반직2급",
+   "owner": "A8.N3",
+   "src": "L001404.A8.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "일반직2급",
+   "owner": "A8.N4",
+   "src": "L001404.A8.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "일반직3급5급",
+   "owner": "A8.N4",
+   "src": "L001404.A8.P4",
+   "status": "ordinal"
+  }
+ ]
+}

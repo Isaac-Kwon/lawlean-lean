@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011894
 open Lawlean Lawlean.Sym
 
-opaque «15일이내» : World → Entity → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «감사수행/1» : World → Entity → Prop
 opaque «대표/1» : World → Entity → Prop
@@ -36,7 +35,6 @@ opaque «이사회/1» : World → Entity → Prop
 opaque «재산» : World → Entity → Prop
 opaque «재정충당/1» : World → Entity → Prop
 opaque «재향교정동우회총회» : World → Entity → Prop
-opaque «제15조제2항적용» : World → Entity → Prop
 opaque «지방교정청» : World → Entity → Prop
 opaque «지휘감독/1» : World → Entity → Prop
 opaque «직무» : World → Entity → Prop
@@ -48,6 +46,8 @@ opaque «출석/1» : World → Entity → Prop
 opaque «필요하다고인정» : World → Entity → Prop
 opaque «회원» : World → Entity → Prop
 opaque «회장지정» : World → Entity → Prop
+
+opaque «□적용» : Quantity.Value → World → Entity → Prop
 
 opaque «재향교정동우회» : World → Entity → Prop
 
@@ -583,7 +583,7 @@ def A8.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 대의원 (x 는 총회의 대의원이다), 소집요청 (사건 e 는 대의원 d 가 회의 m 의 소집을 요청함)
     cond := fun w (x, d, m, a) => ((«대의원» w d) ∧ («소집요청/3» w a d m))
     --| 행위: 소집 (사건 e 는 회의 m 을 소집함)
-    act := fun w (x, d, m, a) => (∃ e : Entity, ((«소집» w e m) ∧ Sym.«행위자» w e x ∧ («15일이내» w a e))) }
+    act := fun w (x, d, m, a) => (∃ e : Entity, ((«소집» w e m) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 15 }) w a e))) }
 
 --| 대한민국재향교정동우회법 · L011894.A9 · 규범 N1 (power)
 --| 단서 조문: 정관 변경은 출석 대의원 3분의 2 이상 찬성을 요하는 별도 요건; 본 규범은 일반 의결 요건을 정하고, 정관변경안에는 단서가 우선 적용된다
@@ -862,7 +862,7 @@ def A16.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 법무부장관 (x 는 법무부장관)
     subject := fun w (x, y, k, e) => (∃ b : Entity, ((«법무부장관» w b) ∧ Sym.«행위자» w b x))
     --| 조건: 보조금지급 (국가 또는 지방자치단체 x 가 교정동우회 y 에 보조금 i 를 지급하는 것)
-    cond := fun w (x, y, k, e) => (∃ z : Entity, (∃ e0 : Entity, ((«보조금지급/1» w e0) ∧ Sym.«행위자» w e0 z ∧ Sym.«대상» w e0 y ∧ («제15조제2항적용» w e0))))
+    cond := fun w (x, y, k, e) => (∃ z : Entity, (∃ e0 : Entity, ((«보조금지급/1» w e0) ∧ Sym.«행위자» w e0 z ∧ Sym.«대상» w e0 y ∧ («□적용» (.ref "L011894.A15.P2") w e0))))
     --| 행위: 명령 (e 는 서류 제출을 명하는 사건), 보조금사용서류 (c 는 보조금의 사용에 관한 서류)
     act := fun w (x, y, k, e) => (∃ e1 c : Entity, ((«명령» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«상대방» w e1 y ∧ Sym.«내용» w e1 c ∧ («보조금사용서류» w c)))
     --| 대체 이행: 필요조치 (e 는 x 가 취하는 그 밖에 필요한 조치)

@@ -7,12 +7,10 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011495
 open Lawlean Lawlean.Sym
 
-opaque «5년마다» : World → Entity → Prop
 opaque «고품질쌀가공품안정공급확대» : World → Entity → Prop
 opaque «공급노력/1» : World → Entity → Prop
 opaque «공표/1» : World → Entity → Prop
 opaque «교육훈련기관지정/3» : World → Entity → Entity → Entity → Prop
-opaque «기한7일전» : World → Entity → Entity → Prop
 opaque «변경» : World → Entity → Entity → Prop
 opaque «보고자료명령/1» : World → Entity → Prop
 opaque «신소재개발/1» : World → Entity → Prop
@@ -33,6 +31,9 @@ opaque «집적활성화노력/1» : World → Entity → Prop
 opaque «포장저장기초기술개발/1» : World → Entity → Prop
 opaque «품질제조기술기기개발/1» : World → Entity → Prop
 opaque «품질향상/1» : World → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «기한□전» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «쌀수요개발» : World → Entity → Prop
 
@@ -496,7 +497,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, e, c) => («농림축산식품부장관» w x)
     --| 조건: -
-    cond := fun w (x, e, c) => («5년마다» w e)
+    cond := fun w (x, e, c) => («□마다» (.period { years := 5 }) w e)
     --| 행위: 수립시행 (사건 e 로 주체 x 가 계획 c 를 수립·시행한다), 기본계획 (x 는 쌀가공산업 육성 및 쌀 이용 촉진에 관한 기본계획)
     act := fun w (x, e, c) => (∃ e c : Entity, ((«수립시행» w e x) ∧ Sym.«대상» w e c ∧ («기본계획» w c))) }
 
@@ -1055,7 +1056,7 @@ def A25.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 조사 (x 가 y 를 조사하게 하는 행위(사건)), 조사대상자 (x 는 조사 대상자)
     cond := fun w (x, y, a, e) => ((«조사/1» w a) ∧ Sym.«행위자» w a x ∧ («조사대상자» w y))
     --| 행위: 조사계획통지 (사건 e 가 조사계획을 조사 대상자 y 에게 알리는 행위), 조사일 (사건 a 의 조사일 (조사 시행 날짜))
-    act := fun w (x, y, a, e) => (∃ e c : Entity, ((«조사계획통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («조사일/1» w c) ∧ («기한7일전» w e a)))
+    act := fun w (x, y, a, e) => (∃ e c : Entity, ((«조사계획통지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («조사일/1» w c) ∧ («기한□전» (.period { days := 7 }) w e a)))
     --| 면제: 긴급조사필요 (긴급히 조사하여야 하거나), 사전통지면증거인멸등 (사전통지를 하면 증거인멸 등으로 조사목적을 달성할 수 없는 상태)
     exempt := fun w (x, y, a, e) => ((OT.evaluative "긴급히 조사하여야 하거나" "L011495.A25.P2" w a) ∨ («사전통지면증거인멸등» w a)) }
 

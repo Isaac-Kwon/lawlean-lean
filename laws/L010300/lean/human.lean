@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010300
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
 opaque «건물등소유자점유자임차인» : World → Entity → Entity → Prop
@@ -50,7 +49,6 @@ opaque «사용» : World → Entity → Prop
 opaque «사용/2» : World → Entity → Entity → Prop
 opaque «사용승인예정» : World → Entity → Entity → Prop
 opaque «사용자/1» : World → Entity → Prop
-opaque «사용자5분의4동의/1» : World → Entity → Prop
 opaque «사용하려는» : World → Entity → Entity → Prop
 opaque «사유» : World → Entity → Prop
 opaque «사전» : World → Entity → Prop
@@ -76,9 +74,6 @@ opaque «장» : World → Entity → Prop
 opaque «장소/2» : World → Entity → Entity → Prop
 opaque «적절조치/1» : World → Entity → Prop
 opaque «정당한사유» : World → Entity → Prop
-opaque «제1항신청» : World → Entity → Entity → Prop
-opaque «제2항단서해당» : World → Entity → Prop
-opaque «제7조제2항» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «조례제정/1» : World → Entity → Prop
 opaque «주기» : World → Entity → Entity → Prop
@@ -105,6 +100,17 @@ opaque «표기위치안내/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
 opaque «확인» : World → Entity → Entity → Prop
 opaque «확인받음/1» : World → Entity → Prop
+
+opaque «□단서해당» : Quantity.Value → World → Entity → Prop
+opaque «□도로» : Quantity.Value → World → Entity → Prop
+opaque «□신청» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사용자□동의» : Quantity.Value → World → Entity → Prop
+
+opaque «제1호도로» : World → Entity → Prop
+
+opaque «제2호도로» : World → Entity → Prop
+
+opaque «제5호나목건물등» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -246,12 +252,6 @@ opaque «도로명미부여» : World → Entity → Prop
 
 opaque «구분해당» : World → Entity → Entity → Prop
 
-opaque «제1호도로» : World → Entity → Prop
-
-opaque «제2호도로» : World → Entity → Prop
-
-opaque «제3호도로» : World → Entity → Prop
-
 opaque «신청받음» : World → Entity → Entity → Prop
 
 opaque «요청받음» : World → Entity → Entity → Prop
@@ -289,8 +289,6 @@ opaque «심의» : World → Entity → Entity → Prop
 opaque «과반수서면동의» : World → Entity → Entity → Prop
 
 opaque «경미사항» : World → Entity → Prop
-
-opaque «사용자5분의4동의» : World → Entity → Entity → Prop
 
 opaque «건물명칭유사» : World → Entity → Prop
 def «건물명칭유사».delegated : Delegated Unit :=
@@ -361,8 +359,6 @@ opaque «사용승인» : World → Entity → Prop
 opaque «건물번호부여신청» : World → Entity → Entity → Prop
 
 opaque «점유자임차인제외» : World → Entity → Prop
-
-opaque «제5호나목건물등» : World → Entity → Prop
 
 opaque «직권부여» : World → Entity → Entity → Prop
 
@@ -818,7 +814,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 주소정보 (x 는 기초번호·도로명주소·국가기초구역·국가지점번호·사물주소에 관한 정보)
     cond := fun w (x, e, g) => («주소정보» w g)
     --| 행위: 기본계획 (x 는 주소정보 활용 기본계획), 수립 (x 는 수립 행위)
-    act := fun w (x, e, g) => (∃ p : Entity, ((«기본계획» w p) ∧ («수립» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (∃ auto3 : Entity, ((«5년» w auto3) ∧ («주기» w e auto3))))) }
+    act := fun w (x, e, g) => (∃ p : Entity, ((«기본계획» w p) ∧ («수립» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 5 })) ∧ («주기» w e auto3))))) }
 
 --| 도로명주소법 · L010300.A5.P2.I1 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity) :=
@@ -963,7 +959,7 @@ def A6.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 도로구역결정 (사건 e 로 x 가 도로구역을 결정·변경·폐지함), 도로관리청 (x 는 도로법 제2조제5호에 따른 도로관리청)
     cond := fun w (x, d, k, e0) => (∃ e0 : Entity, ((«도로구역결정» w e0 x) ∧ Sym.«대상» w e0 k ∧ («도로법상도로구역» w k) ∧ («도로관리청» w x)))
     --| 행위: 통보사실 (x 가 y 의 사실을 통보한다)
-    act := fun w (x, d, k, e0) => (∃ e : Entity, ((«통보사실/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e d ∧ Sym.«대상» w e e0 ∧ (∃ auto4 : Entity, ((«제7조제2항» w auto4) ∧ («관할구분» w d auto4))))) }
+    act := fun w (x, d, k, e0) => (∃ e : Entity, ((«통보사실/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e d ∧ Sym.«대상» w e e0 ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.ref "L010300.A7.P2")) ∧ («관할구분» w d auto4))))) }
 
 --| 도로명주소법 · L010300.A7.P1 · 규범 N1 (permission)
 --| 제1항 각 호는 조건 나열, 'or' 로 연결된 4개 경우 중 하나. 'x' 가 시도지사 등 누구인지는 구분 조건(제2항)으로 결정
@@ -973,7 +969,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 행정안전부장관 (x 는 행정안전부장관), 시도지사 (x 는 특별시장ㆍ광역시장 또는 도지사), 시군구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, k, y) => ((«행정안전부장관» w x) ∨ («시도지사» w x) ∨ («시군구청장» w x))
     --| 조건: 도로 (x 는 도로 (도로법 도로 또는 대통령령 통로)), 제1호도로 (x 는 둘 이상의 시도에 걸쳐 있는 도로), 기초조사결과필요 (기초조사 결과 도로명 부여가 필요하다고 판단하는 경우), 통보받음 (사건 e 로 x 가 도로명 등 부여에 대한 통보를 받았다), 신청받음 (x 가 신청을 받는다), 요청받음 (x 가 요청을 받는다)
-    cond := fun w (x, k, y) => (∃ d : Entity, (((«도로» w d) ∧ ((«제1호도로» w d) ∧ (OT.evaluative "기초조사 결과 도로명 부여가 필요하다고 판단하는 경우" "L010300.A7.P1.I1" w d))) ∨ («통보받음» w x d) ∨ («신청받음» w x d) ∨ («요청받음» w x d)))
+    cond := fun w (x, k, y) => (∃ d : Entity, (((«도로» w d) ∧ ((«□도로» (.ref "L010300.A7.P1.I1") w d) ∧ (OT.evaluative "기초조사 결과 도로명 부여가 필요하다고 판단하는 경우" "L010300.A7.P1.I1" w d))) ∨ («통보받음» w x d) ∨ («신청받음» w x d) ∨ («요청받음» w x d)))
     --| 행위: 도로구간설정 (x 가 도로구간 y 를 설정한다 (행정안전부장관·시도지사·시장군수구청장)), 도로명기초번호부여 (x 가 도로구간 y 에 도로명과 기초번호를 부여한다)
     act := fun w (x, k, y) => (∃ e : Entity, ((«도로구간설정» w x k) ∧ («도로명기초번호부여» w x k))) }
 
@@ -1135,7 +1131,7 @@ def A8.N5 : NormB (Entity × Entity) :=
     --| 면제: 경미사항 (대통령령으로 정하는 경미한 사항)
     exempt := fun w (x, k) => («경미사항» w k)
     --| 대체 이행: 사용자5분의4동의 (도로명주소사용자 x 의 5분의 4 이상이 y 에 서면으로 동의함), 건물명칭유사
-    alt := fun w (x, k) => ((«사용자5분의4동의/1» w k) ∧ ¬ («건물명칭유사» w k)) }
+    alt := fun w (x, k) => ((«사용자□동의» (.ratio (mkRat 4 5)) w k) ∧ ¬ («건물명칭유사» w k)) }
 
 --| 도로명주소법 · L010300.A8.P5 · 규범 N6 (declaration)
 def A8.N6 : NormB (Entity × Entity) :=
@@ -1355,7 +1351,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 건물등소유자또는점유자 (x 는 건물등의 소유자 또는 점유자)
     subject := fun w (x, i, e) => («건물등소유자또는점유자» w x)
     --| 조건: 건물등 (x 는 건축법 건축물 또는 30일 이상 거주·활동에 이용되는 인공·자연 구조물), 소유자 (x 는 물건 y 의 소유자)
-    cond := fun w (x, i, e) => ((«건물등» w i) ∧ («소유자» w x i) ∧ («다수소유자» w i) ∧ («제1항신청» w x i))
+    cond := fun w (x, i, e) => ((«건물등» w i) ∧ («소유자» w x i) ∧ («다수소유자» w i) ∧ («□신청» (.ref "L010300.A12.P1") w x i))
     --| 행위: 과반수서면동의 (도로명주소사용자 x 중 과반수가 y 에 서면으로 동의함)
     act := fun w (x, i, e) => (∃ e : Entity, ((«과반수서면동의» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -1641,7 +1637,7 @@ def A19.N3 : NormB (Entity × Entity) :=
     --| 주체: 공공기관 (x 는 공공기관(전자정부법 정의))
     subject := fun w (x, e) => («공공기관» w x)
     --| 조건: -
-    cond := fun w (x, e) => (∃ c : Entity, ((«제2항단서해당» w c) ∧ Sym.«행위자» w c x))
+    cond := fun w (x, e) => (∃ c : Entity, ((«□단서해당» (.ref "L010300.A19.P2") w c) ∧ Sym.«행위자» w c x))
     --| 행위: 사실통지 (사건 e 가 제2항 단서 해당 사실을 통지하는 행위), 시장군수구청장 (x 는 특별자치시장·특별자치도지사 또는 시장·군수·구청장)
     act := fun w (x, e) => (∃ e : Entity, ((«사실통지/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto21 : Entity, ((«시장군수구청장» w auto21) ∧ Sym.«상대방» w e auto21)))) }
 
@@ -2201,7 +2197,8 @@ def A34.N1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A30.N1 w (x, i, e, i)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 도로명주소법 · L010300 · 간주 «동의받은것»
 def A19.P5 : Deeming :=

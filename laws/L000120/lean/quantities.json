@@ -1,0 +1,86 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 3,
+  "typed_generic": 2,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1항3호to5호업무",
+   "owner": "A5.N6",
+   "reason": "digits not understood: '5'",
+   "src": "L000120.A5.P5",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수20",
+   "owner": "A9_4.N12",
+   "src": "L000120.A9_4.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "회계연도종료후2개월이내",
+   "owner": "A9_5.N3",
+   "src": "L000120.A9_5.P2",
+   "status": "typed",
+   "stem": "회계연도종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 2,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "14일이내",
+   "owner": "A10_4.N1",
+   "src": "L000120.A10_4.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "시효기간5년",
+   "owner": "A21.N1",
+   "src": "L000120.A21.P1",
+   "status": "typed",
+   "stem": "시효기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  }
+ ]
+}

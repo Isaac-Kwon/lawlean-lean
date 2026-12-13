@@ -20,7 +20,6 @@ opaque «기본이념» : World → Entity → Prop
 opaque «기탁/1» : World → Entity → Prop
 opaque «기탁등록/1» : World → Entity → Prop
 opaque «기탁등록보존기관의» : World → Entity → Prop
-opaque «기한15일이내» : World → Entity → Prop
 opaque «등급/1» : World → Entity → Prop
 opaque «등록/1» : World → Entity → Prop
 opaque «등재/1» : World → Entity → Prop
@@ -71,6 +70,8 @@ opaque «허가받음/1» : World → Entity → Prop
 opaque «허가취소/1» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «기한□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -310,8 +311,6 @@ opaque «획득중지처분» : World → Entity → Entity → Prop
 
 opaque «중지처분받음» : World → Entity → Entity → Prop
 
-opaque «제2항중지기간» : World → Entity → Entity → Prop
-
 opaque «획득» : World → Entity → Entity → Prop
 
 opaque «군작전등중지요청» : World → Entity → Entity → Prop
@@ -323,8 +322,6 @@ opaque «의무미이행» : World → Entity → Entity → Prop
 opaque «명령제한조건위반» : World → Entity → Entity → Prop
 
 opaque «처분사유해당» : World → Entity → Entity → Prop
-
-opaque «위반행위제13조제3항» : World → Entity → Prop
 
 opaque «이름임» : World → Entity → Prop
 
@@ -1672,7 +1669,7 @@ def A19.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 취소된지정 (x 는 제1항에 따라 지정이 취소된 기탁등록보존기관), 운영자 (x 가 기탁등록보존기관 y 를 운영한다)
     cond := fun w (x, y, z) => ((«취소된지정» w y) ∧ («운영자» w x y))
     --| 행위: 반납 (사건 e 에서 행위자가 지정증서 c 를 상대방에게 반납함), 해양수산부장관 (x 는 해양수산부장관)
-    act := fun w (x, y, z) => (∃ e : Entity, ((«반납» w e z) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«해양수산부장관» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ Sym.«대상» w e z ∧ («기한15일이내» w e))) }
+    act := fun w (x, y, z) => (∃ e : Entity, ((«반납» w e z) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«해양수산부장관» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ Sym.«대상» w e z ∧ («기한□» (.bound .le (.period { days := 15 })) w e))) }
 
 --| 해양수산생명자원의 확보ㆍ관리 및 이용 등에 관한 법률 · L011632.A19.P2 · 규범 N3 (permission)
 def A19.N3 : NormB (Entity × Entity × Entity) :=
@@ -2083,7 +2080,8 @@ def A42.P1 : SanctionB :=
     --| 부과 요건: 직무비밀 (c 는 x 가 직무상 알게 된 비밀), 비밀누설 (사건 e 는 비밀 c 를 누설하는 행위)
     trigger := fun w x => (∃ e : Entity, (∃ c : Entity, ((«직무비밀» w c x) ∧ («비밀누설» w e c) ∧ Sym.«행위자» w e x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 해양수산생명자원의 확보ㆍ관리 및 이용 등에 관한 법률 · L011632.A43 · 벌금 (필수, 법원)
 def A43 : SanctionB :=

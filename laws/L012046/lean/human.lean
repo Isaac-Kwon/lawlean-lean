@@ -65,8 +65,6 @@ opaque «인력배치/1» : World → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «적정일상생활유지» : World → Entity → Prop
 opaque «적합성심사결과» : World → Entity → Prop
-opaque «제4항» : World → Entity → Prop
-opaque «제5항» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공지원» : World → Entity → Entity → Prop
 opaque «제시/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -97,6 +95,8 @@ opaque «형제자매» : World → Entity → Prop
 opaque «형제자매운영지원/3» : World → Entity → Entity → Entity → Prop
 opaque «홍보/1» : World → Entity → Prop
 opaque «확보/1» : World → Entity → Prop
+
+opaque «격리기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «의사존중» : World → Entity → Entity → Prop
 
@@ -280,8 +280,6 @@ opaque «동석» : World → Entity → Entity → Prop
 
 opaque «사실관계확인면담조사» : World → Entity → Entity → Prop
 
-opaque «형사소송법245조의13» : World → Entity → Prop
-
 opaque «동일절차준수» : World → Entity → Entity → Prop
 
 opaque «공소청» : World → Entity → Prop
@@ -385,8 +383,6 @@ opaque «안전보호» : World → Entity → Entity → Prop
 opaque «격리보호» : World → Entity → Entity → Prop
 
 opaque «격리기간» : World → Entity → Entity → Prop
-
-opaque «격리기간7일이하» : World → Entity → Prop
 
 opaque «사전승인» : World → Entity → Entity → Prop
 
@@ -521,8 +517,6 @@ def «점검절차정함».delegated : Delegated Unit :=
 opaque «발달장애인» : World → Entity → Prop
 
 opaque «지방자치단체장» : World → Entity → Prop
-
-opaque «제2조2호나목해당» : World → Entity → Prop
 
 opaque «후견» : World → Entity → Entity → Prop
 
@@ -1677,7 +1671,7 @@ def A17.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 격리보호 (x 가 발달장애인 i 를 격리하여 보호함), 격리기간 (격리 i 의 기간 c)
     cond := fun w (x, i, c) => ((«격리보호» w x i) ∧ («격리기간» w i c))
     --| 행위: 격리기간7일이하 (격리기간 c 가 7일을 넘지 아니함)
-    act := fun w (x, i, c) => («격리기간7일이하» w c)
+    act := fun w (x, i, c) => («격리기간□» (.bound .le (.period { days := 7 })) w c)
     --| 면제: 사유있음 (대통령령으로 정하는 사유가 있는 경우), 사전승인 (사건 e 로 시ㆍ도지사 또는 시장ㆍ군수ㆍ구청장 y 의 사전 승인 (격리 연장)), 격리연장 (격리기간을 7일 이내에서 연장함 (사건 e, 격리 i))
     exempt := fun w (x, i, c) => (∃ b : Entity, ((OT.evaluative "대통령령으로 정하는 사유가 있는 경우" "L012046.A17.P2" w b) ∧ (∃ e : Entity, ((«사전승인» w e b) ∧ (∃ f : Entity, («격리연장» w f i)))))) }
 
@@ -1791,7 +1785,7 @@ def A19.N8 : NormB (Entity × Entity) :=
     --| 조건: 변경수정 (x 계획이 변경ㆍ수정됨)
     cond := fun w (x, j) => («변경수정» w j)
     --| 행위: 절차준수 (사건 e 에서 x 가 절차 y 를 따름)
-    act := fun w (x, j) => (∃ e : Entity, ((«절차준수» w e x) ∧ (∃ auto10 : Entity, ((«제4항» w auto10) ∧ Sym.«내용» w e auto10)) ∧ (∃ auto11 : Entity, ((«제5항» w auto11) ∧ Sym.«내용» w e auto11)))) }
+    act := fun w (x, j) => (∃ e : Entity, ((«절차준수» w e x) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.ref "L012046.A19.P4")) ∧ Sym.«내용» w e auto10)) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.ref "L012046.A19.P5")) ∧ Sym.«내용» w e auto11)))) }
 
 --| 발달장애인 권리보장 및 지원에 관한 법률 · L012046.A20.P1 · 규범 N1 (obligation)
 --| 그 가족에 대한 연계는 가족(y,i) 로 확장 가능; 연계 상대방은 원문상 명시되지 않아 대상으로 기록
@@ -3028,7 +3022,8 @@ def A42.I1 : SanctionB :=
     --| 부과 요건: 거짓부정방법수급 (x 가 거짓이나 부정한 방법으로 서비스·지원 c 를 받음), 서비스지원수급 (c 는 제23조부터 제32조까지에 규정된 서비스 또는 지원)
     trigger := fun w x => (∃ c : Entity, ((«거짓부정방법수급» w x c) ∧ («서비스지원수급» w c)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 발달장애인 권리보장 및 지원에 관한 법률 · L012046.A42.I1 · 징역 (필수, 법원)
 def A42.«I1-b» : SanctionB :=
@@ -3038,7 +3033,8 @@ def A42.«I1-b» : SanctionB :=
     --| 부과 요건: 수급하게함 (x 가 y 로 하여금 서비스·지원 c 를 받게 함), 서비스지원수급 (c 는 제23조부터 제32조까지에 규정된 서비스 또는 지원)
     trigger := fun w x => (∃ y c : Entity, ((«수급하게함» w x y c) ∧ («서비스지원수급» w c)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 발달장애인 권리보장 및 지원에 관한 법률 · L012046.A42.I2 · 징역 (필수, 법원)
 def A42.I2 : SanctionB :=
@@ -3048,6 +3044,7 @@ def A42.I2 : SanctionB :=
     --| 부과 요건: 신고인정보누설 (x 가 신고인의 인적사항 또는 신고인임을 알 수 있는 사실 c 를 다른 사람에게 알리거나 공개·보도함), 신고인정보 (c 는 신고인의 인적 사항 또는 신고인임을 미루어 알 수 있는 사실)
     trigger := fun w x => (∃ c : Entity, ((«신고인정보누설» w x c) ∧ («신고인정보/1» w c)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L012046

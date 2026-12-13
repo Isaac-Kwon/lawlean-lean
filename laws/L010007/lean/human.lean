@@ -16,6 +16,8 @@ opaque «재심사청구/1» : World → Entity → Prop
 opaque «재임용탈락/2» : World → Entity → Entity → Prop
 opaque «재재심사» : World → Entity → Prop
 
+opaque «재심사□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «기간임용제» : World → Entity → Prop
 
 opaque «재심사기회» : World → Entity → Entity → Prop
@@ -398,7 +400,7 @@ def A8.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재임용재심사청구 (x 는 재임용 재심사 청구), 접수 (사건 a 에서 청구 k 를 접수함)
     cond := fun w (x, k, a) => ((«재임용재심사청구» w k) ∧ («접수» w a k))
     --| 행위: 결정 (x 는 결정), 재임용탈락타당성여부 (c 는 사건 k 의 재임용 탈락 타당성 여부), 재심사180일 (접수한 날부터 180일 이내에)
-    act := fun w (x, k, a) => (∃ e c : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ («재임용탈락타당성여부» w c k) ∧ (Sym.timely "접수한 날부터 180일 이내에" "L010007.A8.P1" w a e)))
+    act := fun w (x, k, a) => (∃ e c : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ («재임용탈락타당성여부» w c k) ∧ («재심사□» (.period { days := 180 }) w a e)))
     --| 면제: 연장 (a 는 기간 d 를 의결로 연장), 서류멸실등부득이사유 (부득이한 사유), 판단자료부재 (재임용 탈락의 타당성 판단에 필요한 자료가 없는 경우)
     exempt := fun w (x, k, a) => (∃ e d : Entity, ((«연장/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (Sym.evaluative2 "부득이한 사유" "L010007.A8.P1" w x k) ∧ (Sym.evaluative2 "재임용 탈락의 타당성 판단에 필요한 자료가 없는 경우" "L010007.A8.P1" w x k))) }
 

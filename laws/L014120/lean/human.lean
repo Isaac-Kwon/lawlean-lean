@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014120
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «고려/1» : World → Entity → Prop
 opaque «공고/1» : World → Entity → Prop
 opaque «기간연장/1» : World → Entity → Prop
@@ -41,6 +40,9 @@ opaque «희생자결정/1» : World → Entity → Prop
 opaque «희생자로서» : World → Entity → Prop
 opaque «희생자사유» : World → Entity → Prop
 opaque «희생자유족결정또는지원금소송» : World → Entity → Entity → Prop
+
+opaque «신고신청후□경과미결정» : Quantity.Value → World → Entity → Entity → Prop
+opaque «제기기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «진상규명» : World → Entity → Prop
 
@@ -420,8 +422,6 @@ opaque «결정거침» : World → Entity → Prop
 
 opaque «신고또는신청» : World → Entity → Entity → Prop
 
-opaque «신고신청후90일경과미결정» : World → Entity → Entity → Prop
-
 opaque «환수» : World → Entity → Prop
 
 opaque «의료지원금» : World → Entity → Prop
@@ -657,7 +657,7 @@ def A3.N18 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (위촉된 위원의 임기)
-    act := fun w x => (∃ auto2 : Entity, ((«2년» w auto2) ∧ («임기» w x auto2))) }
+    act := fun w x => (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 2 })) ∧ («임기» w x auto2))) }
 
 --| 여수ㆍ순천 10ㆍ19사건 진상규명 및 희생자 명예회복에 관한 특별법 · L014120.A3.P6 · 규범 N19 (permission)
 def A3.N19 : NormB (Entity) :=
@@ -1255,7 +1255,7 @@ def A18.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 결정거침 (x 는 위원회의 결정을 거친 사건(소송))
     act := fun w (x, i, k) => ((«결정거침» w k) → («제기가능» w k))
     --| 면제: 신고신청후90일경과미결정 (사건 a 에 대해 신고 또는 신청한 날부터 90일이 지나도 위원회가 결정하지 아니함)
-    exempt := fun w (x, i, k) => («신고신청후90일경과미결정» w k i) }
+    exempt := fun w (x, i, k) => («신고신청후□경과미결정» (.period { days := 90 }) w k i) }
 
 --| 여수ㆍ순천 10ㆍ19사건 진상규명 및 희생자 명예회복에 관한 특별법 · L014120.A18.P2 · 규범 N2 (obligation)
 --| 송달일 e 로부터 60일 이내 제기; 제기기한60일은 시간 불확정 개념이 아니라 기간 명시이나 편의상 ot 로 둠
@@ -1267,7 +1267,7 @@ def A18.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 결정거침 (x 는 위원회의 결정을 거친 사건(소송)), 결정서정본송달 (x 가 e 로 제16조에 따른 결정서정본을 송달받음)
     cond := fun w (x, k, e) => ((«결정거침» w k) ∧ Sym.«행위자» w k x ∧ («결정서정본송달» w e x))
     --| 행위: 제기기한60일 (사건 a 를 송달일로부터 60일 이내에 제기)
-    act := fun w (x, k, e) => (Sym.evaluative2 "송달받은 날부터 60일 이내에 제기" "L014120.A18.P2" w k e) }
+    act := fun w (x, k, e) => («제기기한□» (.period { days := 60 }) w k e) }
 
 --| 여수ㆍ순천 10ㆍ19사건 진상규명 및 희생자 명예회복에 관한 특별법 · L014120.A19.P1 · 규범 N1 (permission)
 --| 제1호(부정수급)인 경우에는 전부를 환수하여야 한다는 점은 obligation 으로 별도 기재가 필요하나 슬롯 단위 한 규범으로 표시함; 단서의 전부 환수 의무는 원문 대로 적용 범위에 포함하지 않음
@@ -1315,7 +1315,8 @@ def A20.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A11.N1 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 여수ㆍ순천 10ㆍ19사건 진상규명 및 희생자 명예회복에 관한 특별법 · L014120 · 간주 «제1항의 유죄의 확정판결을 선고받은 사람»
 def A12_2.P2 : Deeming :=

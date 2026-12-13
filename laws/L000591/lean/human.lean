@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000591
 open Lawlean Lawlean.Sym
 
-opaque «3개월이상» : World → Entity → Prop
-opaque «5년이내» : World → Entity → Prop
 opaque «가입/1» : World → Entity → Prop
 opaque «거부» : World → Entity → Entity → Prop
 opaque «결손금보전» : World → Entity → Prop
@@ -40,7 +38,6 @@ opaque «등록취소/2» : World → Entity → Entity → Prop
 opaque «등록취소사건/1» : World → Entity → Prop
 opaque «등록취소업정지/1» : World → Entity → Prop
 opaque «따름» : World → Entity → Prop
-opaque «매년1월말제출/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «명칭» : World → Entity → Prop
 opaque «목적» : World → Entity → Prop
 opaque «물품» : World → Entity → Prop
@@ -92,8 +89,6 @@ opaque «정보제공/1» : World → Entity → Prop
 opaque «정지명령사건/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제1호부터제3호해당» : World → Entity → Prop
-opaque «제2조제5호부터» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조회요청/1» : World → Entity → Prop
 opaque «존립시기또는해산사유정함» : World → Entity → Prop
@@ -117,6 +112,12 @@ opaque «포탈/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «필요정보» : World → Entity → Prop
 opaque «하역» : World → Entity → Prop
 opaque «효율적교육» : World → Entity → Prop
+
+opaque «□및□죄자» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□부터» : Quantity.Value → World → Entity → Prop
+opaque «□부터□해당» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «등록취소후□경과» : Quantity.Value → World → Entity → Prop
+opaque «매년□제출» : Quantity.Value → World → Entity → Entity → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -368,8 +369,6 @@ opaque «처리업무» : World → Entity → Entity → Prop
 
 opaque «작성보관» : World → Entity → Entity → Prop
 
-opaque «매년1월말제출» : World → Entity → Entity → Entity → Prop
-
 opaque «구분작성» : World → Entity → Entity → Prop
 
 opaque «필수기재» : World → Entity → Entity → Prop
@@ -546,8 +545,6 @@ opaque «등록취소» : World → Entity → Prop
 
 opaque «업무정지» : World → Entity → Prop
 
-opaque «등록취소후3년경과» : World → Entity → Prop
-
 opaque «등록취소사유발생시이사» : World → Entity → Entity → Prop
 
 opaque «임의탈퇴» : World → Entity → Entity → Prop
@@ -615,8 +612,6 @@ opaque «분사무소» : World → Entity → Prop
 opaque «사무소설치» : World → Entity → Entity → Prop
 
 opaque «소속» : World → Entity → Entity → Prop
-
-opaque «5명이상» : World → Entity → Prop
 
 opaque «소속관세사» : World → Entity → Entity → Prop
 
@@ -928,8 +923,6 @@ opaque «몰수» : World → Entity → Prop
 opaque «추징» : World → Entity → Prop
 
 opaque «몰수대상금품» : World → Entity → Prop
-
-opaque «제29조제3항제3호및제4호죄자» : World → Entity → Prop
 
 opaque «사정알고제3자» : World → Entity → Entity → Prop
 
@@ -1261,7 +1254,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 행위: 설치 (사건 e 는 행위자 x 가 사무소 y 를 설치하는 행위)
     act := fun w (x, s) => (∃ e : Entity, ((«설치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s))
     --| 면제: -
-    exempt := fun w (x, s) => (∃ b : Entity, ((«제2조제5호부터» w b) ∧ («업무만» w x b))) }
+    exempt := fun w (x, s) => (∃ b : Entity, ((«□부터» (.ref "L000591.A2.I5") w b) ∧ («업무만» w x b))) }
 
 --| 관세사법 · L000591.A9.P2 · 규범 N2 (obligation)
 --| 지체 없이
@@ -1512,7 +1505,7 @@ def A13_4.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 처리업무 (e 는 관세사 x 가 전년도에 처리한 업무 (업무실적 내역의 근거)), 작성보관 (e 는 x 가 내역서 i 를 작성하고 보관하는 행위)
     cond := fun w (x, i, y) => (∃ e : Entity, ((«처리업무» w x e) ∧ («작성보관» w x i)))
     --| 행위: 매년1월말제출 (e 는 x 가 내역서 i 를 연도 y 의 1월 말까지 제출하는 행위), 한국관세사회 (x 는 한국관세사회)
-    act := fun w (x, i, y) => (∃ e : Entity, ((«매년1월말제출/4» w e x i y) ∧ Sym.«행위자» w e x ∧ (∃ auto11 : Entity, ((«한국관세사회» w auto11) ∧ Sym.«상대방» w e auto11)))) }
+    act := fun w (x, i, y) => (∃ e : Entity, ((«매년□제출» (.dayOfYear 1 0) w e x i y) ∧ Sym.«행위자» w e x ∧ (∃ auto11 : Entity, ((«한국관세사회» w auto11) ∧ Sym.«상대방» w e auto11)))) }
 
 --| 관세사법 · L000591.A13_4.P1 · 규범 N3 (obligation)
 --| 업무 성격별 구분 작성 및 수임액 등 필수기재; 대통령령 사항 포함
@@ -1835,7 +1828,7 @@ def A17_3.N3 : NormB (Entity × Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w (x, y) => («사람» w x)
     --| 조건: 관세법인 (x 는 관세법인), 관세법인사원 (x 는 관세법인 y 의 사원), 등록취소사유발생시이사 (x 는 법인 y 의 등록취소 또는 업무정지 사유 발생 당시 이사), 등록취소후3년경과 (x 는 등록취소 후 3년이 지난 사람), 업무정지 (x 는 업무정지 중인 관세법인)
-    cond := fun w (x, y) => (((«관세법인» w y) ∧ ¬ («관세법인사원» w x y)) ∨ ((«등록취소사유발생시이사» w x y) ∧ («등록취소후3년경과» w x)) ∨ ((«업무정지» w y) ∧ («등록취소사유발생시이사» w x y)))
+    cond := fun w (x, y) => (((«관세법인» w y) ∧ ¬ («관세법인사원» w x y)) ∨ ((«등록취소사유발생시이사» w x y) ∧ («등록취소후□경과» (.period { years := 3 }) w x)) ∨ ((«업무정지» w y) ∧ («등록취소사유발생시이사» w x y)))
     --| 행위: 관세법인이사 (x 는 관세법인 y 의 이사)
     act := fun w (x, y) => («관세법인이사» w x y) }
 
@@ -1939,7 +1932,7 @@ def A17_8.N1 : NormB (Entity × Entity) :=
   { src := "L000591.A17_8.P1"
     kind := .permission
     --| 주체: 관세법인 (x 는 관세법인), 관세사수 (관세법인 x 가 둔 관세사 수가 m 명이다 (이사 포함)), 5명이상 (관세사 수 m 이 5명 이상이다)
-    subject := fun w (x, m) => ((«관세법인» w x) ∧ («관세사수» w x m) ∧ («5명이상» w m))
+    subject := fun w (x, m) => ((«관세법인» w x) ∧ («관세사수» w x m) ∧ (Quantity.denotes w m (.bound .ge (.count 5 "명"))))
     --| 조건: -
     cond := fun w (x, m) => True
     --| 행위: 분사무소두기 (사건 e 에서 x 가 분사무소 y 를 둔다)
@@ -2192,7 +2185,7 @@ def A20.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관세청장 (x 는 관세청장)
     subject := fun w (x, i, j) => («관세청장» w x)
     --| 조건: 통관취급법인등, 위반사유 (x 는 제20조 각 호의 등록취소·정지 사유), 해당 (개체 i 가 사유 j 에 해당함)
-    cond := fun w (x, i, j) => ((«통관취급법인등» w i) ∧ («위반사유» w j) ∧ («해당» w i j) ∧ ¬ («제1호부터제3호해당» w j))
+    cond := fun w (x, i, j) => ((«통관취급법인등» w i) ∧ («위반사유» w j) ∧ («해당» w i j) ∧ ¬ («□부터□해당» (.ref "L000591.A20.I1") (.ref "L000591.A20.I3") w j))
     --| 행위: 등록취소사건 (e 는 관세청장 x 가 통관취급법인등 c 의 등록을 취소하는 행위)
     act := fun w (x, i, j) => (∃ e : Entity, ((«등록취소사건/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 대체 이행: 정지명령사건 (e 는 관세청장 x 가 통관취급법인등 y 에 대해 기간 c 동안 통관업 정지를 명하는 행위), 통관업정지 (c 는 통관업의 전부 또는 일부 정지)
@@ -2427,7 +2420,7 @@ def A24_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 통보받음 (x 가 사건 e 로 통보를 받음)
     cond := fun w (x, k, e) => («통보받음» w x k)
     --| 행위: 공개 (e 는 내용을 인터넷 홈페이지에 3개월 이상 게재하는 행위), 통보사항 (c 는 사건 k 에 관한 통보 내용), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, k, e) => (∃ e c : Entity, ((«공개» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («통보사항» w c k) ∧ (∃ auto39 : Entity, ((«3개월이상» w auto39) ∧ («기간/2» w e auto39))))) }
+    act := fun w (x, k, e) => (∃ e c : Entity, ((«공개» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («통보사항» w c k) ∧ (∃ auto39 : Entity, ((Quantity.denotes w auto39 (.bound .ge (.period { months := 3 }))) ∧ («기간/2» w e auto39))))) }
 
 --| 관세사법 · L000591.A25.P1 · 규범 N1 (prohibition)
 --| 명칭 c 는 관세사, 관세법인, 통관취급법인, 한국관세사회 또는 이와 유사한 명칭
@@ -2514,7 +2507,7 @@ def A27.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 관세사 (x 는 관세사), 징계의결 (사건 e 에서 관세사자격심의ㆍ징계위원회가 징계 여부를 의결함), 등록취소 (x 는 등록이 취소된 관세법인), 징계사유 (관세사 y 가 사유 c 를 가짐 (이 법·관세법·명령 위반 또는 회칙 위반))
     cond := fun w (x, i, e) => (∃ c : Entity, ((«관세사» w i) ∧ («징계의결/1» w e) ∧ («등록취소» w i) ∧ («징계사유» w i c)))
     --| 행위: 등록거부 (사건 e 는 관세청장 x 가 관세법인 y 의 등록을 거부하는 행위), 등록거부기간 (사건 e 의 등록거부 기간이 5년 이내로 정해짐)
-    act := fun w (x, i, e) => (∃ e2 : Entity, ((«등록거부» w e2 i) ∧ Sym.«행위자» w e2 x ∧ (∃ auto40 : Entity, ((«5년이내» w auto40) ∧ («등록거부기간» w e2 auto40))))) }
+    act := fun w (x, i, e) => (∃ e2 : Entity, ((«등록거부» w e2 i) ∧ Sym.«행위자» w e2 x ∧ (∃ auto40 : Entity, ((Quantity.denotes w auto40 (.bound .le (.period { years := 5 }))) ∧ («등록거부기간» w e2 auto40))))) }
 
 --| 관세사법 · L000591.A27.P6 · 규범 N5 (prohibition)
 --| 사유 발생일부터 3년 경과 시 불가
@@ -2558,7 +2551,7 @@ def A30_2.N1 : NormB (Entity × Entity) :=
   { src := "L000591.A30_2"
     kind := .obligation
     --| 주체: 제29조제3항제3호및제4호죄자 (x 는 제29조제3항제3호 및 제4호의 죄를 지은 자), 사정알고제3자 (x 는 사정 y 를 아는 제3자)
-    subject := fun w (x, i) => ((«제29조제3항제3호및제4호죄자» w x) ∨ («사정알고제3자» w x i))
+    subject := fun w (x, i) => ((«□및□죄자» (.ref "L000591.A29.P3.I3") (.ref "L000591.A29.P3.I4") w x) ∨ («사정알고제3자» w x i))
     --| 조건: 몰수대상금품 (x 는 제29조제3항제3호·제4호의 죄로 받은 금품이나 그 밖의 이익)
     cond := fun w (x, i) => («몰수대상금품» w i)
     --| 행위: 몰수 (x 는 몰수 (부가형))

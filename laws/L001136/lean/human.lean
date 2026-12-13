@@ -10,6 +10,8 @@ open Lawlean Lawlean.Sym
 opaque «금융임직원직무사항/1» : World → Entity → Prop
 opaque «재산죄행위자» : World → Entity → Prop
 
+opaque «이득액□» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «범죄» : World → Entity → Prop
@@ -51,10 +53,6 @@ opaque «재산죄행위» : World → Entity → Prop
 opaque «이득» : World → Entity → Entity → Prop
 
 opaque «이득액» : World → Entity → Entity → Nat
-
-opaque «이득액5억이상» : World → Entity → Prop
-
-opaque «이득액50억이상» : World → Entity → Prop
 
 opaque «가중처벌» : World → Entity → Entity → Prop
 
@@ -140,7 +138,7 @@ def A3.N1 : NormB (Entity × Entity) :=
     --| 조건: 재산죄행위 (x 는 제1항 열거 범죄(사기·컴퓨터등사용사기·공갈·특수공갈·상습범·횡령배임·업무상횡령배임)를 범한 행위)
     cond := fun w (x, k) => ((«재산죄행위» w k) ∧ Sym.«행위자» w k x)
     --| 행위: 이득액5억이상 (x 의 이득액이 5억원 이상), 이득액50억이상 (x 의 이득액이 50억원 이상), 가중처벌 (x 가 범한 죄 k 가 가중 처벌 대상이 됨)
-    act := fun w (x, k) => ((«이득액5억이상» w x) → (((«이득액50억이상» w x) → («가중처벌» w x k)) ∧ (¬ («이득액50억이상» w x) → («가중처벌» w x k)))) }
+    act := fun w (x, k) => ((«이득액□» (.bound .ge (.money 500000000)) w x) → (((«이득액□» (.bound .ge (.money 5000000000)) w x) → («가중처벌» w x k)) ∧ (¬ («이득액□» (.bound .ge (.money 5000000000)) w x) → («가중처벌» w x k)))) }
 
 --| 특정경제범죄 가중처벌 등에 관한 법률 · L001136.A3.P2 · 규범 N2 (permission)
 --| 병과 상한은 이득액 이하, 이득액은 이득액(c) 관계로 결속
@@ -209,7 +207,8 @@ def A7.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e y : Entity, (Sym.NormB.violatedBy A7.N1 w (x, e, c, y)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 특정경제범죄 가중처벌 등에 관한 법률 · L001136.A8 · 형벌 (필수, 법원)
 def A8.P1 : SanctionB :=
@@ -219,6 +218,7 @@ def A8.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A8.N1 w (x, e, c)))
     capOk := fun w x m => (True → m ≤ 70000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 end Lawlean.Sym.L001136

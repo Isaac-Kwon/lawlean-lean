@@ -43,6 +43,9 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의사항/1» : World → Entity → Prop
 opaque «효력/1» : World → Entity → Prop
 
+opaque «□설립법인» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+
 opaque «국가» : World → Entity → Prop
 
 opaque «설립» : World → Entity → Prop
@@ -106,10 +109,6 @@ opaque «이사» : World → Entity → Entity → Prop
 opaque «감사» : World → Entity → Entity → Prop
 
 opaque «이사장» : World → Entity → Prop
-
-opaque «임기3년» : World → Entity → Prop
-
-opaque «임기2년» : World → Entity → Prop
 
 opaque «임원» : World → Entity → Prop
 
@@ -357,8 +356,6 @@ opaque «승인» : World → Entity → Entity → Prop
 
 opaque «기후에너지환경부장관» : World → Entity → Prop
 
-opaque «제1항설립법인» : World → Entity → Prop
-
 opaque «사업관련» : World → Entity → Entity → Prop
 
 opaque «수수료» : World → Entity → Entity → Prop
@@ -440,10 +437,6 @@ opaque «준용대상» : World → Entity → Entity → Prop
 opaque «징역» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
-
-opaque «징역2년이하» : World → Entity → Prop
-
-opaque «벌금2천만원이하» : World → Entity → Prop
 
 opaque «유사명칭사용» : World → Entity → Prop
 
@@ -660,7 +653,7 @@ def A8.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기3년 (x 의 임기는 3년으로 한다)
-    act := fun w x => («임기3년» w x) }
+    act := fun w x => («임기□» (.period { years := 3 }) w x) }
 
 --| 한국환경공단법 · L010912.A8.P1 · 규범 N2 (constitutive)
 --| 이사·감사 임기 2년
@@ -672,7 +665,7 @@ def A8.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기2년 (x 의 임기는 2년으로 한다)
-    act := fun w x => («임기2년» w x) }
+    act := fun w x => («임기□» (.period { years := 2 }) w x) }
 
 --| 한국환경공단법 · L010912.A8.P2 · 규범 N3 (permission)
 --| 「공공기관의 운영에 관한 법률」에 따라 1년 단위 연임 허용
@@ -1043,7 +1036,7 @@ def A24.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 공단 (x 는 한국환경공단)
     subject := fun w (x, y, z, e, a) => («공단» w x)
     --| 조건: 공단사업 (x 는 공단의 사업), 제1항설립법인 (x 는 제1항에 따라 설립된 법인), 승인 (기관 x 가 행위 e 에 대해 승인한 사건), 기후에너지환경부장관 (x 는 기후에너지환경부장관)
-    cond := fun w (x, y, z, e, a) => ((«공단사업» w y) ∧ («제1항설립법인» w z) ∧ (∃ a : Entity, ((«승인/1» w a) ∧ (∃ auto11 : Entity, ((«기후에너지환경부장관» w auto11) ∧ Sym.«행위자» w a auto11)) ∧ Sym.«대상» w a x)))
+    cond := fun w (x, y, z, e, a) => ((«공단사업» w y) ∧ («□설립법인» (.ref "L010912.A24.P1") w z) ∧ (∃ a : Entity, ((«승인/1» w a) ∧ (∃ auto11 : Entity, ((«기후에너지환경부장관» w auto11) ∧ Sym.«행위자» w a auto11)) ∧ Sym.«대상» w a x)))
     --| 행위: 위탁 (행위자 x 가 사업 y 를 법인 z 에 위탁하는 행위 e)
     act := fun w (x, y, z, e, a) => (∃ e : Entity, ((«위탁/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«상대방» w e z)) }
 
@@ -1194,7 +1187,8 @@ def A34.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ b : Entity, (Sym.NormB.violatedBy A6.N1 w (x, b)))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 한국환경공단법 · L010912.A11 · 간주 «공무원»
 def A11 : Deeming :=

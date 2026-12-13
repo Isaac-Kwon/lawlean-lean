@@ -1,28 +1,28 @@
 {
  "entries": [
   {
-   "ident": "T10nyeonmimanjaejiktoejik",
-   "term": "<<10년미만재직퇴직>>"
-  },
-  {
-   "ident": "T19sedodal",
-   "term": "<<19세도달>>"
-  },
-  {
-   "ident": "T19seisanggukmin",
-   "term": "<<19세이상국민>>"
-  },
-  {
-   "ident": "T3gaewoljeon",
-   "term": "<<3개월전>>"
-  },
-  {
-   "ident": "T5nyeonisang",
-   "term": "<<5년이상>>"
-  },
-  {
    "ident": "N1jeokyong",
    "term": "<<N1적용>>"
+  },
+  {
+   "ident": "QGukmin",
+   "term": "<<□국민>>"
+  },
+  {
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QJaejiktoejik",
+   "term": "<<□재직퇴직>>"
+  },
+  {
+   "ident": "QJeon",
+   "term": "<<□전>>"
+  },
+  {
+   "ident": "QToejikyeongeum",
+   "term": "<<□퇴직연금>>"
   },
   {
    "ident": "Gamdok",
@@ -273,8 +273,8 @@
    "term": "<<근무/1>>"
   },
   {
-   "ident": "Geunsok20nyeonmiman",
-   "term": "<<근속20년미만>>"
+   "ident": "GeunsokQ",
+   "term": "<<근속□>>"
   },
   {
    "ident": "Geumgo",
@@ -1273,8 +1273,8 @@
    "term": "<<연금급여>>"
   },
   {
-   "ident": "Yeongeumgigangyeonggwa3nyeon",
-   "term": "<<연금기간경과3년>>"
+   "ident": "YeongeumgigangyeonggwaQ",
+   "term": "<<연금기간경과□>>"
   },
   {
    "ident": "Yeongeumbatda",
@@ -1315,10 +1315,6 @@
   {
    "ident": "Yeongeumteukryehanbeonebatgi2",
    "term": "<<연금특례한번에받기/2>>"
-  },
-  {
-   "ident": "Yeonryeong65se",
-   "term": "<<연령65세>>"
   },
   {
    "ident": "Yeonryeongdodal",
@@ -1717,8 +1713,8 @@
    "term": "<<재직/2>>"
   },
   {
-   "ident": "Jaejik10nyeonisang",
-   "term": "<<재직10년이상>>"
+   "ident": "JaejikQ",
+   "term": "<<재직□>>"
   },
   {
    "ident": "Jaejikgigan",
@@ -1729,8 +1725,8 @@
    "term": "<<재직기간/1>>"
   },
   {
-   "ident": "Jaejikgigansanghan36nyeon",
-   "term": "<<재직기간상한36년>>"
+   "ident": "JaejikgigansanghanQ",
+   "term": "<<재직기간상한□>>"
   },
   {
    "ident": "Jaejikgiganisokhaneundal",
@@ -1817,6 +1813,10 @@
    "term": "<<적음>>"
   },
   {
+   "ident": "JeonnyeondojongryohuQ",
+   "term": "<<전년도종료후□>>"
+  },
+  {
    "ident": "Jeonnyeondopyeonggyunyeongeumwolaek",
    "term": "<<전년도평균연금월액>>"
   },
@@ -1883,14 +1883,6 @@
   {
    "ident": "Jeonghada",
    "term": "<<정하다>>"
-  },
-  {
-   "ident": "Je25joui14sayu",
-   "term": "<<제25조의14사유>>"
-  },
-  {
-   "ident": "Je25joui2toejikyeongeum",
-   "term": "<<제25조의2퇴직연금>>"
   },
   {
    "ident": "Je3ja",
@@ -2121,8 +2113,8 @@
    "term": "<<지정취소후>>"
   },
   {
-   "ident": "Jijeongchwisohu3gaewolgyeonggwa",
-   "term": "<<지정취소후3개월경과>>"
+   "ident": "JijeongchwisohuQGyeonggwa",
+   "term": "<<지정취소후□경과>>"
   },
   {
    "ident": "Jijeonghaeji",
@@ -2135,10 +2127,6 @@
   {
    "ident": "Jikgyebisok",
    "term": "<<직계비속>>"
-  },
-  {
-   "ident": "Jikgyebisok2myeongisang",
-   "term": "<<직계비속2명이상>>"
   },
   {
    "ident": "Jikgyebisokeopeum",

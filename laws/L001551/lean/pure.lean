@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001551
 open Lawlean Lawlean.Sym
 
-opaque T150eokwon : World → Entity → Prop
 opaque Gamdoksangpilyo : World → Entity → Entity → Prop
 opaque Gamsa1 : World → Entity → Prop
 opaque Geumaek : World → Entity → Entity → Prop
@@ -311,7 +310,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     kind := .constitutive
     subject := fun w (k, c) => (Gongsa w k)
     cond := fun w (k, c) => True
-    act := fun w (k, c) => ((Jabongeumaek w k c) ∧ (∃ auto1 : Entity, ((T150eokwon w auto1) ∧ (Geumaek w c auto1)))) }
+    act := fun w (k, c) => ((Jabongeumaek w k c) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.money 15000000000)) ∧ (Geumaek w c auto1)))) }
 
 def A4.N2 : NormB (Entity × Entity) :=
   { src := "L001551.A4"
@@ -445,7 +444,8 @@ def A21.N1 : SanctionB :=
     subject := fun w x => (∀ x : Entity, ((Gongsaimjikwon w x) → True))
     trigger := fun w x => (∃ i : Entity, ((Jikmusangalgedoenbimil w i) ∧ (Nuseol w x i) ∧ (Wiban w x i)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A22 : SanctionB :=
   { src := "L001551.A22", sort := "형벌", imposer := "법원", mandatory := true

@@ -1,0 +1,88 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 4,
+  "typed_denotes": 1,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제8조와다름",
+   "owner": "A3.N1",
+   "src": "L010071.A3",
+   "status": "typed",
+   "stem": "□와다름",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010071.A8"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "요청일부터30일이내",
+   "owner": "A11.N3",
+   "src": "L010071.A11.P2",
+   "status": "typed",
+   "stem": "요청일부터□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수20",
+   "owner": "A16.N1",
+   "src": "L010071.A16.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A16.N5",
+   "src": "L010071.A16.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제15조제2항제2호사항",
+   "owner": "A19.N4",
+   "src": "L010071.A19.P2",
+   "status": "typed",
+   "stem": "□사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010071.A15.P2.I2"
+    }
+   ]
+  }
+ ]
+}

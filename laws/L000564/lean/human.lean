@@ -79,8 +79,6 @@ opaque «지급통지일» : World → Entity → Entity → Prop
 
 opaque «환산원금» : World → Entity → Entity → Prop
 
-opaque «1년» : World → Entity → Prop
-
 --| 독립공채상환에 관한 특별조치법 · L000564 · 정의 «독립공채»
 def «독립공채» : World → Entity → Prop :=
   fun w x => ((«공채» w x) ∧ (∃ auto1 : Entity, ((«임시정부» w auto1) ∧ («발행명의» w x auto1))))
@@ -156,7 +154,7 @@ def A4.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 복리계산 (i 는 독립공채 x 에 대한 제1항의 이자의 복리계산)
     cond := fun w (i, x, t) => («복리계산» w i x)
     --| 행위: 단위 (i 의 계산 단위는 t 년이다), 1년 (x 는 1년이라는 기간 단위)
-    act := fun w (i, x, t) => ((«단위» w i t) ∧ («1년» w t)) }
+    act := fun w (i, x, t) => ((«단위» w i t) ∧ (Quantity.denotes w t (.period { years := 1 }))) }
 
 --| 독립공채상환에 관한 특별조치법 · L000564.A4.P2 · 규범 N3 (constitutive)
 --| 발행일부터 상환금 지급통지일까지

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012789
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «개발보급/1» : World → Entity → Prop
 opaque «개발에드는» : World → Entity → Entity → Prop
 opaque «개발필요» : World → Entity → Entity → Prop
@@ -73,10 +72,6 @@ opaque «재결신청/1» : World → Entity → Prop
 opaque «재평가/1» : World → Entity → Prop
 opaque «정보제공필요» : World → Entity → Prop
 opaque «정책수립/2» : World → Entity → Entity → Prop
-opaque «제1항제1호행위하려는자» : World → Entity → Prop
-opaque «제1항제2호또는제3호행위하려는자» : World → Entity → Prop
-opaque «제39조» : World → Entity → Prop
-opaque «제40조» : World → Entity → Prop
 opaque «제출요청/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
 opaque «준공» : World → Entity → Entity → Prop
@@ -96,6 +91,9 @@ opaque «협의/1» : World → Entity → Prop
 opaque «홍수피해» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 opaque «효율관리목적» : World → Entity → Prop
+
+opaque «□또는□행위하려는자» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□행위하려는자» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -2167,7 +2165,7 @@ def A29.N8 : NormB (Entity) :=
     --| 조건: 위촉위원 (y 는 위원회 x 의 위촉위원)
     cond := fun w y => («위촉위원/1» w y)
     --| 행위: 임기 (y 는 위원 x 의 임기)
-    act := fun w y => (∃ auto21 : Entity, ((«2년» w auto21) ∧ («임기» w y auto21))) }
+    act := fun w y => (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.period { years := 2 })) ∧ («임기» w y auto21))) }
 
 --| 수자원의 조사ㆍ계획 및 관리에 관한 법률 · L012789.A29.P5 · 규범 N9 (permission)
 --| 한 차례만 연임 가능
@@ -2299,7 +2297,7 @@ def A33.N4 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L012789.A33.P2"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, y, z, a) => (∃ c : Entity, ((«제1항제1호행위하려는자» w c) ∧ Sym.«행위자» w c x))
+    subject := fun w (x, y, z, a) => (∃ c : Entity, ((«□행위하려는자» (.ref "L012789.A33.P1.I1") w c) ∧ Sym.«행위자» w c x))
     --| 조건: 타인토지출입 (사건 e 로 x 가 타인 토지 y 에 출입함)
     cond := fun w (x, y, z, a) => (∃ b : Entity, ((«타인토지출입» w a y) ∧ Sym.«행위자» w a x))
     --| 행위: 출입통지 (사건 e 로 x 가 토지 y 의 소유자·점유자·관리자 z 에게 일시와 장소를 통지함), 출입기한 (출입할 날의 3일 전까지)
@@ -2310,7 +2308,7 @@ def A33.N5 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L012789.A33.P2"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, y, z, a) => (∃ c : Entity, ((«제1항제1호행위하려는자» w c) ∧ Sym.«행위자» w c x))
+    subject := fun w (x, y, z, a) => (∃ c : Entity, ((«□행위하려는자» (.ref "L012789.A33.P1.I1") w c) ∧ Sym.«행위자» w c x))
     --| 조건: 타인토지출입 (사건 e 로 x 가 타인 토지 y 에 출입함)
     cond := fun w (x, y, z, a) => (∃ b : Entity, ((«타인토지출입» w a y) ∧ Sym.«행위자» w a x))
     --| 행위: 출입증표제시 (사건 e 로 x 가 권한을 나타내는 증표를 관계인 y 에게 보여줌)
@@ -2321,7 +2319,7 @@ def A33.N6 : NormB (Entity × Entity × Entity) :=
   { src := "L012789.A33.P3"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, y, e0) => (∃ c : Entity, ((«제1항제2호또는제3호행위하려는자» w c) ∧ Sym.«행위자» w c x))
+    subject := fun w (x, y, e0) => (∃ c : Entity, ((«□또는□행위하려는자» (.ref "L012789.A33.P1.I2") (.ref "L012789.A33.P1.I3") w c) ∧ Sym.«행위자» w c x))
     --| 조건: 토지일시사용 (사건 e 로 x 가 특별한 용도로 이용되지 아니하는 타인 토지 y 를 재료 적치장·통로·임시도로로 일시 사용함), 장애물변경제거 (사건 k 는 제16조제4항 단서에 따른 장애물의 변경 또는 제거)
     cond := fun w (x, y, e0) => (∃ b : Entity, (((«토지일시사용» w e0 y) ∨ («장애물변경제거» w e0 y)) ∧ Sym.«행위자» w e0 x))
     --| 행위: 승낙받음 (사건 e 로 x 가 y 의 승낙을 받음)
@@ -2480,7 +2478,7 @@ def A41.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법인대표자 (x 는 법인의 대표자), 사용인 (x 는 y (법인 또는 개인) 의 사용인 또는 종업원)
     subject := fun w (x, y, e) => ((«법인대표자» w x) ∨ («사용인» w x y))
     --| 조건: 업무관련 (사건 e 는 y 의 업무에 관하여 이루어진 행위), 위반행위 (사건 e 는 제39조 또는 제40조의 위반행위 (대상 y 는 위반된 의무 조문))
-    cond := fun w (x, y, e) => ((«업무관련» w e y) ∧ ((∃ auto23 : Entity, ((«제39조» w auto23) ∧ («위반행위» w e auto23))) ∨ (∃ auto24 : Entity, ((«제40조» w auto24) ∧ («위반행위» w e auto24)))))
+    cond := fun w (x, y, e) => ((«업무관련» w e y) ∧ ((∃ auto23 : Entity, ((Quantity.denotes w auto23 (.ref "L012789.A39")) ∧ («위반행위» w e auto23))) ∨ (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.ref "L012789.A40")) ∧ («위반행위» w e auto24)))))
     --| 행위: 행위자벌 (x 는 위반행위 e 의 행위자로서 벌을 받음), 벌금형부과 (x 에게 각 해당 조문의 벌금형을 과함)
     act := fun w (x, y, e) => ((«행위자벌» w x e) ∧ («벌금형부과» w y))
     --| 면제: 주의감독해태 (y 가 위반행위 e 를 방지하기 위하여 업무에 관해 주의와 감독을 게을리함)
@@ -2494,7 +2492,8 @@ def A39.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e g : Entity, (Sym.NormB.violatedBy A12.N2 w (x, g, e)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수자원의 조사ㆍ계획 및 관리에 관한 법률 · L012789.A40.I1 · 형벌 (필수, 법원)
 def A40.I1 : SanctionB :=
@@ -2504,7 +2503,8 @@ def A40.I1 : SanctionB :=
     --| 부과 요건: 점용행위 (x 는 제33조제1항제2호 또는 제3호의 행위이다), 허가없이행위 (x 가 관할 허가 없이 행위 e 를 했다)
     trigger := fun w x => (∃ e : Entity, ((«점용행위» w e) ∧ («허가없이행위» w x e)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 수자원의 조사ㆍ계획 및 관리에 관한 법률 · L012789.A40.I2 · 형벌 (필수, 법원)
 def A40.I2 : SanctionB :=
@@ -2514,7 +2514,8 @@ def A40.I2 : SanctionB :=
     --| 부과 요건: 허가 (x 는 제33조제3항 단서에 따른 허가이다), 부정허가취득 (x 가 거짓·부정한 방법으로 허가 y 를 받았다)
     trigger := fun w x => (∃ y : Entity, ((«허가» w y) ∧ («부정허가취득» w x y)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 수자원의 조사ㆍ계획 및 관리에 관한 법률 · L012789 · 간주 «인허가등과 고시·공고가 있은 것»
 def A14.P1 : Deeming :=

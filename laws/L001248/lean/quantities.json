@@ -1,0 +1,381 @@
+{
+ "counts": {
+  "ref_unresolved": 3,
+  "typed": 20,
+  "typed_denotes": 8,
+  "typed_generic": 11,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항적용",
+   "owner": "A6.N4",
+   "src": "L001248.A6.P3",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001248.A6.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "3개월경과",
+   "owner": "A6_2.N2",
+   "src": "L001248.A6_2.P2",
+   "status": "typed",
+   "stem": "□경과",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호대상",
+   "owner": "A8_2.N4",
+   "src": "L001248.A8_2.P4",
+   "status": "typed",
+   "stem": "□대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001248.A8_2.P4.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2호대상",
+   "owner": "A8_2.N4",
+   "src": "L001248.A8_2.P4",
+   "status": "typed",
+   "stem": "□대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001248.A8_2.P4.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제5호대상",
+   "owner": "A8_2.N4",
+   "src": "L001248.A8_2.P4",
+   "status": "typed",
+   "stem": "□대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001248.A8_2.P4.I5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6호대상",
+   "owner": "A8_2.N4",
+   "src": "L001248.A8_2.P4",
+   "status": "typed",
+   "stem": "□대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001248.A8_2.P4.I6"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3항해당",
+   "owner": "A16.N3",
+   "src": "L001248.A16.P3",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001248.A16.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "호별위원1명이상",
+   "owner": "A16.N4",
+   "src": "L001248.A16.P3",
+   "status": "typed",
+   "stem": "호별위원□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2호위원5분의2이상",
+   "owner": "A16.N5",
+   "src": "L001248.A16.P3",
+   "status": "typed",
+   "stem": "□위원□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001248.A16.P3.I2"
+    },
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 5,
+      "num": 2,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "위원장또는제2호위원포함",
+   "owner": "A16.N6",
+   "ref": {
+    "item": 2
+   },
+   "src": "L001248.A16.P4",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A16.N9",
+   "src": "L001248.A16.P7",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "위원장또는제2호위원포함",
+   "owner": "A16.N11",
+   "ref": {
+    "item": 2
+   },
+   "src": "L001248.A16.P8",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제16조제3항제2호사람",
+   "owner": "A17.N2",
+   "src": "L001248.A17.P2",
+   "status": "typed",
+   "stem": "□사람",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001248.A16.P3.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제16조제3항제2호사람",
+   "owner": "A17.N3",
+   "src": "L001248.A17.P2",
+   "status": "typed",
+   "stem": "□사람",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001248.A16.P3.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제14조제2항해당",
+   "owner": "A21.N1",
+   "src": "L001248.A21.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001248.A14.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "제1호",
+   "owner": "A21.N3",
+   "src": "L001248.A21.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001248.A21.P3.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "제2호",
+   "owner": "A21.N3",
+   "src": "L001248.A21.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001248.A21.P3.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "제3호",
+   "owner": "A21.N3",
+   "src": "L001248.A21.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001248.A21.P3.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "제4호",
+   "owner": "A21.N3",
+   "src": "L001248.A21.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001248.A21.P3.I4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "제5호",
+   "owner": "A21.N3",
+   "src": "L001248.A21.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001248.A21.P3.I5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "제6호",
+   "owner": "A21.N3",
+   "src": "L001248.A21.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001248.A21.P3.I6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "60일",
+   "owner": "A23.N1",
+   "src": "L001248.A23.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 60,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제44조제2항적용",
+   "owner": "A27.N1",
+   "ref": {
+    "art": 44,
+    "para": 2
+   },
+   "src": "L001248.A27",
+   "status": "ref_unresolved"
+  }
+ ]
+}

@@ -181,8 +181,6 @@ opaque Sahoejeokeungsichaekyeonguchujin : World → Entity → Prop
 
 opaque Gitaoegukinjeongchaekyeonguchujin : World → Entity → Prop
 
-opaque Je1hangeopmu : World → Entity → Prop
-
 opaque Pilyosahang : World → Entity → Prop
 def Pilyosahang.delegated : Delegated Unit :=
   { src := "L010445.A9.P2", instrument := "대통령령", what := "제1항 각 호의 업무를 효율적으로 수행하기 위하여 필요한 사항" }

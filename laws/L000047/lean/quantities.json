@@ -1,0 +1,719 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "index": 4,
+  "ordinal": 16,
+  "ref_unresolved": 2,
+  "typed": 27,
+  "typed_denotes": 9,
+  "typed_generic": 17,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A89",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L000047.A89",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제9조의2제2항제1호자격",
+   "owner": "def:중앙수석조사관자격",
+   "src": "L000047.A16_2.P1",
+   "status": "typed",
+   "stem": "□자격",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000047.A9_2.P2.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제9조의2제2항제2호자격",
+   "owner": "def:중앙수석조사관자격",
+   "src": "L000047.A16_2.P1",
+   "status": "typed",
+   "stem": "□자격",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000047.A9_2.P2.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "합산경력4년이상",
+   "owner": "def:중앙수석조사관자격",
+   "src": "L000047.A16_2.P1",
+   "status": "typed",
+   "stem": "합산경력□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 4
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제9조의2제3항제1호자격",
+   "owner": "def:지방심판원조사관자격",
+   "src": "L000047.A16_2.P2",
+   "status": "typed",
+   "stem": "□자격",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000047.A9_2.P3.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제9조의2제3항제4호자격",
+   "owner": "def:지방심판원조사관자격",
+   "src": "L000047.A16_2.P2",
+   "status": "typed",
+   "stem": "□자격",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000047.A9_2.P3.I4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2명이상",
+   "owner": "A4.N2",
+   "src": "L000047.A4.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항해당자",
+   "owner": "A5.N3",
+   "src": "L000047.A5.P3",
+   "status": "typed",
+   "stem": "□해당자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000047.A5.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제5조제2항해당",
+   "owner": "A6.N1",
+   "src": "L000047.A6.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000047.A5.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제5조제2항해당",
+   "owner": "A6.N2",
+   "src": "L000047.A6.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000047.A5.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1개월이상",
+   "owner": "A6.N3",
+   "src": "L000047.A6.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년이하",
+   "owner": "A6.N3",
+   "src": "L000047.A6.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제5조제2항해당",
+   "owner": "A6.N4",
+   "src": "L000047.A6.P3",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000047.A5.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "2종",
+   "owner": "A8.N1",
+   "src": "L000047.A8.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A9_2.N4",
+   "src": "L000047.A9_2.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A9_2.N4",
+   "src": "L000047.A9_2.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A13.N2",
+   "src": "L000047.A13.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A13.N3",
+   "src": "L000047.A13.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제1심심판",
+   "owner": "A21.N1",
+   "src": "L000047.A21",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제2심심판",
+   "owner": "A21.N2",
+   "src": "L000047.A21",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수3",
+   "owner": "A22.N1",
+   "src": "L000047.A22.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수1",
+   "owner": "A22.N1",
+   "src": "L000047.A22.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "5이상",
+   "owner": "A22.N2",
+   "reason": "digits not understood: '5'",
+   "src": "L000047.A22.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제14조2항사건",
+   "owner": "A22.N3",
+   "src": "L000047.A22.P3",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000047.A14.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2명이상",
+   "owner": "A27.N4",
+   "src": "L000047.A27.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 2,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조의2제3항제1호해당",
+   "owner": "A28.N1",
+   "src": "L000047.A28.P1",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000047.A9_2.P3.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제29조위반",
+   "owner": "A29_2.N1",
+   "src": "L000047.A29_2",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000047.A29"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1호처분수령",
+   "owner": "A37.N2",
+   "ref": {
+    "item": 1
+   },
+   "src": "L000047.A37.P2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "72시간이내",
+   "owner": "A37.N2",
+   "src": "L000047.A37.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "hours": 72,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제2호처분",
+   "owner": "A37.N3",
+   "ref": {
+    "item": 2
+   },
+   "src": "L000047.A37.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1회이상",
+   "owner": "A43.N2",
+   "src": "L000047.A43.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "t": "count",
+      "unit": "회"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1회심판기일",
+   "owner": "A43.N4",
+   "src": "L000047.A43.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "직전심판기일이후10일이내",
+   "owner": "A43_2.N2",
+   "src": "L000047.A43_2.P2",
+   "status": "typed",
+   "stem": "직전심판기일이후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제2심청구",
+   "owner": "A58.N1",
+   "src": "L000047.A58.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제2심청구",
+   "owner": "A58.N2",
+   "src": "L000047.A58.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제2심청구자",
+   "owner": "A58.N3",
+   "src": "L000047.A58.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제2심청구",
+   "owner": "A58.N3",
+   "src": "L000047.A58.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제2심청구자",
+   "owner": "A59.N1",
+   "src": "L000047.A59.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제2심청구",
+   "owner": "A59.N1",
+   "src": "L000047.A59.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 3,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항적용",
+   "owner": "A59.N3",
+   "src": "L000047.A59.P3",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000047.A59.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제2심청구",
+   "owner": "A60.N1",
+   "src": "L000047.A60",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제2심청구",
+   "owner": "A61.N1",
+   "src": "L000047.A61",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제2심심판청구",
+   "owner": "A62.N1",
+   "src": "L000047.A62",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제62조경우",
+   "owner": "A65.N1",
+   "src": "L000047.A65",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000047.A62"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제64조경우",
+   "owner": "A65.N1",
+   "src": "L000047.A65",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000047.A64"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제2심청구",
+   "owner": "A65_2.N1",
+   "src": "L000047.A65_2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제1심재결징계",
+   "owner": "A65_2.N1",
+   "src": "L000047.A65_2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제2심재결",
+   "owner": "A67.N2",
+   "src": "L000047.A67.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "3일이내",
+   "owner": "A68.N3",
+   "src": "L000047.A68.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제기기한30일",
+   "owner": "A74.N2",
+   "src": "L000047.A74.P2",
+   "status": "typed",
+   "stem": "제기기한□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ot",
+   "name": "5년이상",
+   "owner": "A81_2.N1",
+   "src": "L000047.A81_2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  }
+ ]
+}

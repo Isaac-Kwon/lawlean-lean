@@ -72,6 +72,9 @@ opaque «통보/1» : World → Entity → Prop
 opaque «포함» : World → Entity → Entity → Prop
 opaque «협의» : World → Entity → Prop
 
+opaque «□요건충족» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적규정» : World → Entity → Prop
 
 opaque «농업» : World → Entity → Prop
@@ -247,8 +250,6 @@ def «농업외소득미만».delegated : Delegated Unit :=
 opaque «축산시설소득미만» : World → Entity → Entity → Prop
 def «축산시설소득미만».delegated : Delegated Unit :=
   { src := "L011531.A10.P1.I4", instrument := "대통령령", what := "축산업·시설재배업 소득금액 기준 미만 여부" }
-
-opaque «제1항요건충족» : World → Entity → Entity → Prop
 
 opaque «선택신청가능» : World → Entity → Entity → Prop
 
@@ -827,8 +828,6 @@ opaque «직무정보» : World → Entity → Entity → Prop
 
 opaque «정보제공누설» : World → Entity → Entity → Entity → Prop
 
-opaque «제37조2항위반» : World → Entity → Entity → Prop
-
 opaque «대리인» : World → Entity → Entity → Prop
 
 opaque «대리» : World → Entity → Prop
@@ -963,7 +962,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, p, a) => («농림축산식품부장관» w x)
     --| 조건: 기본계획 (x 는 공익직접지불제도에 관한 기본계획), 5년주기 (5년마다)
-    cond := fun w (x, p, a) => ((«농업공익기능증진» w p) ∧ («농업인등소득안정» w p) ∧ («기본계획» w p) ∧ (Sym.timely "5년마다" "L011531.A4.P1" w a p))
+    cond := fun w (x, p, a) => ((«농업공익기능증진» w p) ∧ («농업인등소득안정» w p) ∧ («기본계획» w p) ∧ (Quantity.span .le ({ years := 5 }) w a p))
     --| 행위: 수립 (사건 e 로 개체 i 를 수립한다)
     act := fun w (x, p, a) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (∃ h : Entity, ((«협의» w h) ∧ Sym.«행위자» w h x ∧ («국회심의» w e))))) }
 
@@ -1119,7 +1118,7 @@ def A10.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관)
     subject := fun w (x, f, k) => («농림축산식품부장관» w x)
     --| 조건: 농가 (x 는 농가), 제1항요건충족 (농가 f 가 제1항 각 호 요건 전부를 충족함)
-    cond := fun w (x, f, k) => ((«농가» w f) ∧ ¬ («제1항요건충족» w f k))
+    cond := fun w (x, f, k) => ((«농가» w f) ∧ ¬ («□요건충족» (.ref "L011531.A10.P1") w f k))
     --| 행위: 지급 (e 는 선택직접지불금을 개체에게 지급하는 행위), 면적직접지불금 (c 는 소농직접지불금 외 농업인등에게 지급되는 직접지불금)
     act := fun w (x, f, k) => (∃ e c : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («면적직접지불금» w c k))) }
 
@@ -2176,7 +2175,7 @@ def A43.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, y, e) => (∃ z : Entity, («자» w x))
     --| 조건: 직무정보 (정보 i 는 주체 x 가 제37조제2항에 따라 직무상 알게 된 정보), 제37조2항위반 (x 가 제37조제2항을 위반한 사건 e)
-    cond := fun w (x, i, y, e) => ((«직무정보» w i x) ∧ («제37조2항위반» w e x) ∧ Sym.«대상» w e i)
+    cond := fun w (x, i, y, e) => ((«직무정보» w i x) ∧ («□위반» (.ref "L011531.A37.P2") w e x) ∧ Sym.«대상» w e i)
     --| 행위: 정보제공누설 (x 가 정보 i 를 사람 y 에게 제공 또는 누설한 사건 e), 목적외사용 (정보 i 를 해당 목적 외 용도로 사용함)
     act := fun w (x, i, y, e) => ¬ ((«정보제공누설/4» w e x i y) ∨ («목적외사용/3» w e x i)) }
 

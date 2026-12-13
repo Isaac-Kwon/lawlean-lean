@@ -1914,7 +1914,8 @@ def A28.P1 : SanctionB :=
     --| 부과 요건: 비밀 (i 는 직무상 알게 된 비밀), 누설 (사건 e 가 정보 i 를 누설하는 행위), 도용 (사건 e 가 정보 i 를 도용하는 행위)
     trigger := fun w x => (∃ i e : Entity, ((«비밀» w i) ∧ ((«누설» w e i) ∨ («도용» w e i))))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 광주과학기술원법 · L000772 · 과태료 (필수, 과학기술정보통신부장관)
 def A29.P1 : SanctionB :=

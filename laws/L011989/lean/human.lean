@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011989
 open Lawlean Lawlean.Sym
 
-opaque «3개월이내» : World → Entity → Prop
 opaque «갖춤» : World → Entity → Entity → Prop
 opaque «개선» : World → Entity → Prop
 opaque «개선요구/1» : World → Entity → Prop
@@ -922,7 +921,7 @@ def A11_2.N7 : NormB (Entity × Entity) :=
     --| 조건: 검정대행기관, 검정기준위반 (x 가 검정 기준 및 검정수수료 기준을 위반하여 대행함), 개선불이행 (x 가 개선 요구에 따르지 아니함), 지정기준미달 (x 가 지정 기준에 미달함)
     cond := fun w (x, y) => ((«검정대행기관» w y) ∧ ((«검정기준위반» w y) ∨ («개선불이행» w y) ∨ («지정기준미달» w y)))
     --| 행위: 시정명령 (x 가 y 에게 시정을 명함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y) => (∃ e : Entity, ((«시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto11 : Entity, ((«3개월이내» w auto11) ∧ («기간» w auto11))))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.bound .le (.period { months := 3 }))) ∧ («기간» w auto11))))) }
 
 --| 지진ㆍ지진해일ㆍ화산의 관측 및 경보에 관한 법률 · L011989.A11_3.P1 · 규범 N1 (power)
 --| 제1호 해당 시 취소 의무(N1 의 단서), 정지 기간 6개월 이내 제한
@@ -1386,7 +1385,7 @@ def A26.N3 : NormB (Entity × Entity) :=
     --| 조건: 협의성립 (협의 e 가 성립함)
     cond := fun w (y, a) => (¬ («협의성립» w a) ∨ («협의불능» w a))
     --| 행위: 재결신청 (x 가 관할 토지수용위원회에 재결을 신청함), 관할토지수용위원회 (x 는 관할 토지수용위원회), 1개월이내 (1개월 이내)
-    act := fun w (y, a) => (∃ b : Entity, (∃ e : Entity, ((«재결신청» w e y) ∧ («관할토지수용위원회» w b) ∧ (Sym.timely "1개월 이내" "L011989.A26.P3" w a e) ∧ Sym.«상대방» w e b))) }
+    act := fun w (y, a) => (∃ b : Entity, (∃ e : Entity, ((«재결신청» w e y) ∧ («관할토지수용위원회» w b) ∧ (Quantity.span .le ({ months := 1 }) w a e) ∧ Sym.«상대방» w e b))) }
 
 --| 지진ㆍ지진해일ㆍ화산의 관측 및 경보에 관한 법률 · L011989.A27.P1 · 규범 N1 (permission)
 def A27.N1 : NormB (Entity × Entity) :=
@@ -1447,7 +1446,8 @@ def A28.P1 : SanctionB :=
     --| 부과 요건: 관측결과발표 (x 는 지진ㆍ지진해일ㆍ화산에 대한 관측 결과 및 특보를 발표하는 행위의 사건)
     trigger := fun w x => (∀ x i : Entity, ((«관측결과발표/2» w x i) → (Sym.NormB.violatedBy A16.N1 w (x, i))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 지진ㆍ지진해일ㆍ화산의 관측 및 경보에 관한 법률 · L011989.A28.P2 · 형벌 (필수, 법원)
 def A28.P2 : SanctionB :=
@@ -1457,7 +1457,8 @@ def A28.P2 : SanctionB :=
     --| 부과 요건: 관측시설파괴 (x 가 관측시설 i 를 파괴하거나 성능을 떨어뜨린다)
     trigger := fun w x => (∀ x i : Entity, ((«관측시설파괴» w x i) → (Sym.NormB.violatedBy A9.N1 w (x, i))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 지진ㆍ지진해일ㆍ화산의 관측 및 경보에 관한 법률 · L011989 · 간주 «기상청장의 검정을 받은 것»
 def A11.P1.deem : Deeming :=

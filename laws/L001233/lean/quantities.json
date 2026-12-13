@@ -1,0 +1,364 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "index": 1,
+  "ref_unresolved": 14,
+  "typed": 8,
+  "typed_generic": 7,
+  "typed_span": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000
+      }
+     }
+    ]
+   ],
+   "id": "A59.P3",
+   "model_won": [
+    50000
+   ],
+   "rule_won": [
+    50000
+   ],
+   "src": "L001233.A59.P3",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "상법제366조제1항",
+   "owner": "def:신상법청구",
+   "ref": {
+    "art": 366,
+    "law_unresolved": true,
+    "para": 1
+   },
+   "src": "L001233.A22",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "상법제31조2항적용",
+   "owner": "A6.N1",
+   "ref": {
+    "art": 31,
+    "law_unresolved": true,
+    "para": 2
+   },
+   "src": "L001233.A6",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "시행일2년내",
+   "owner": "A16.N2",
+   "src": "L001233.A16.P2",
+   "status": "typed",
+   "stem": "시행일□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제336조제2항",
+   "owner": "A18.N2",
+   "ref": {
+    "art": 336,
+    "para": 2
+   },
+   "src": "L001233.A18",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제354조적용",
+   "owner": "A19.N1",
+   "ref": {
+    "art": 354
+   },
+   "src": "L001233.A19",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "구상법229조2항적용",
+   "owner": "A20.N1",
+   "ref": {
+    "art": 229,
+    "law_unresolved": true,
+    "para": 2
+   },
+   "src": "L001233.A20",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "상법359조적용",
+   "owner": "A20.N2",
+   "ref": {
+    "art": 359,
+    "law_unresolved": true
+   },
+   "src": "L001233.A20",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "구상법235조2항적용",
+   "owner": "A21.N1",
+   "ref": {
+    "art": 235,
+    "law_unresolved": true,
+    "para": 2
+   },
+   "src": "L001233.A21",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "구상법제272조청구",
+   "owner": "A30.N1",
+   "ref": {
+    "art": 272,
+    "law_unresolved": true
+   },
+   "src": "L001233.A30",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "구상법제272조적용",
+   "owner": "A30.N1",
+   "ref": {
+    "art": 272,
+    "law_unresolved": true
+   },
+   "src": "L001233.A30",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "kind": "undeclared",
+   "name": "제410조",
+   "owner": "A31.N1",
+   "ref": {
+    "art": 410
+   },
+   "src": "L001233.A31.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "상법시행1년경과후최초정기총회",
+   "owner": "A31.N3",
+   "src": "L001233.A31.P2",
+   "status": "typed",
+   "stem": "상법시행□경과후최초정기총회",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "구상법276조1항단서",
+   "owner": "A32.N1",
+   "ref": {
+    "art": 276,
+    "law_unresolved": true,
+    "para": 1
+   },
+   "src": "L001233.A32",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "구상법276조2항",
+   "owner": "A32.N1",
+   "ref": {
+    "art": 276,
+    "law_unresolved": true,
+    "para": 2
+   },
+   "src": "L001233.A32",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "구상법276조3항",
+   "owner": "A32.N1",
+   "ref": {
+    "art": 276,
+    "law_unresolved": true,
+    "para": 3
+   },
+   "src": "L001233.A32",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "구상법277",
+   "owner": "A33.N1",
+   "src": "L001233.A33",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "상법459조적용",
+   "owner": "A39.N1",
+   "ref": {
+    "art": 459,
+    "law_unresolved": true
+   },
+   "src": "L001233.A39",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "경과기간2년",
+   "owner": "A47.N1",
+   "src": "L001233.A47",
+   "status": "typed",
+   "stem": "경과기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "시행2년경과",
+   "owner": "A55.N2",
+   "src": "L001233.A55.P2",
+   "status": "typed",
+   "stem": "시행□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "상법시행2년경과",
+   "owner": "A56.N4",
+   "src": "L001233.A56.P3",
+   "status": "typed",
+   "stem": "상법시행□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "2년내",
+   "owner": "A57.N1",
+   "src": "L001233.A57",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "시행후6월내",
+   "owner": "A59.N2",
+   "src": "L001233.A59.P1",
+   "status": "typed",
+   "stem": "시행후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "시행후6월내",
+   "owner": "A59.N3",
+   "src": "L001233.A59.P2",
+   "status": "typed",
+   "stem": "시행후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  }
+ ]
+}

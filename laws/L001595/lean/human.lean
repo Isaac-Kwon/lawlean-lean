@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001595
 open Lawlean Lawlean.Sym
 
-opaque «2월20일» : World → Entity → Prop
-opaque «3월10일» : World → Entity → Prop
 opaque «각» : World → Entity → Prop
 opaque «각중앙관서의장» : World → Entity → Prop
 opaque «감사방법/3» : World → Entity → Entity → Entity → Prop
@@ -59,21 +57,6 @@ opaque «적용배제/1» : World → Entity → Prop
 opaque «전환» : World → Entity → Entity → Prop
 opaque «정비기준적용» : World → Entity → Entity → Prop
 opaque «정수책정/3» : World → Entity → Entity → Entity → Prop
-opaque «제10조» : World → Entity → Prop
-opaque «제12조» : World → Entity → Prop
-opaque «제13조» : World → Entity → Prop
-opaque «제24조» : World → Entity → Prop
-opaque «제26조» : World → Entity → Prop
-opaque «제27조» : World → Entity → Prop
-opaque «제30조» : World → Entity → Prop
-opaque «제31조» : World → Entity → Prop
-opaque «제42조» : World → Entity → Prop
-opaque «제45조» : World → Entity → Prop
-opaque «제48조» : World → Entity → Prop
-opaque «제49조» : World → Entity → Prop
-opaque «제7조» : World → Entity → Prop
-opaque «제8조» : World → Entity → Prop
-opaque «제9조» : World → Entity → Prop
 opaque «제출/2» : World → Entity → Entity → Prop
 opaque «조회중/3» : World → Entity → Entity → Entity → Prop
 opaque «준용» : World → Entity → Entity → Prop
@@ -1223,7 +1206,7 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 물품관리운용보고서 (x 는 물품관리운용보고서), 소관물품 (물품 i 는 중앙관서의 장 x 의 소관 물품)
     cond := fun w (x, r, e) => ((«물품관리운용보고서» w r) ∧ («소관물품» w r x))
     --| 행위: 제출 (e 는 계획·계획서를 상대에게 내놓는 사건), 조달청장 (x 는 조달청장)
-    act := fun w (x, r, e) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«조달청장» w auto8) ∧ Sym.«상대방» w e auto8)) ∧ Sym.«대상» w e r ∧ (∃ auto9 : Entity, ((«2월20일» w auto9) ∧ («기한» w e auto9))))) }
+    act := fun w (x, r, e) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto8 : Entity, ((«조달청장» w auto8) ∧ Sym.«상대방» w e auto8)) ∧ Sym.«대상» w e r ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.dayOfYear 2 20)) ∧ («기한» w e auto9))))) }
 
 --| 물품관리법 · L001595.A21.P3 · 규범 N3 (obligation)
 def A21.N3 : NormB (Entity × Entity × Entity) :=
@@ -1234,7 +1217,7 @@ def A21.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 물품관리운용보고서 (x 는 물품관리운용보고서), 제출 (e 는 계획·계획서를 상대에게 내놓는 사건)
     cond := fun w (x, r, e) => (∃ e0 : Entity, (∃ r : Entity, ((«물품관리운용보고서» w r) ∧ («제출/2» w e0 r))))
     --| 행위: 통합 (사건 e 에서 보고서들을 통합 (조달청장이 수행))
-    act := fun w (x, r, e) => (∃ e : Entity, ((«통합/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ (∃ auto10 : Entity, ((«3월10일» w auto10) ∧ («기한» w e auto10))))) }
+    act := fun w (x, r, e) => (∃ e : Entity, ((«통합/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.dayOfYear 3 10)) ∧ («기한» w e auto10))))) }
 
 --| 물품관리법 · L001595.A21.P4 · 규범 N4 (obligation)
 def A21.N4 : NormB (Entity × Entity) :=
@@ -1245,7 +1228,7 @@ def A21.N4 : NormB (Entity × Entity) :=
     --| 조건: 물품관리운용보고서 (x 는 물품관리운용보고서)
     cond := fun w (x, r) => («물품관리운용보고서» w r)
     --| 행위: 제출 (e 는 계획·계획서를 상대에게 내놓는 사건), 재정경제부장관 (x 는 재정경제부장관)
-    act := fun w (x, r) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto11 : Entity, ((«재정경제부장관» w auto11) ∧ Sym.«상대방» w e auto11)) ∧ Sym.«대상» w e r ∧ (∃ auto12 : Entity, ((«3월10일» w auto12) ∧ («기한» w e auto12))))) }
+    act := fun w (x, r) => (∃ e : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto11 : Entity, ((«재정경제부장관» w auto11) ∧ Sym.«상대방» w e auto11)) ∧ Sym.«대상» w e r ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.dayOfYear 3 10)) ∧ («기한» w e auto12))))) }
 
 --| 물품관리법 · L001595.A22.P1 · 규범 N1 (permission)
 --| 단서 승인 요건은 exempt 가 아니라 act 에 대한 선행 조건으로 봄
@@ -1754,7 +1737,7 @@ def A47.N1 : NormB (Entity) :=
     --| 조건: 물품외동산 (x 는 이 법에 따른 물품이 아닌 동산), 기탁동산 (x 는 국가가 국가 외의 자로부터 기탁받은 동산(통상우편물 제외)), 증거물동산 (x 는 법령에 따라 수사 등을 위하여 증거물로 보관된 동산), 압수압류동산 (x 는 법령에 따라 통고처분·체납처분 등을 위하여 압수하거나 압류한 동산), 중앙관서장지정동산
     cond := fun w x => ((«물품외동산» w x) ∧ ((«기탁동산» w x) ∨ («증거물동산» w x) ∨ («압수압류동산» w x) ∨ («중앙관서장지정동산» w x)))
     --| 행위: -
-    act := fun w x => ((∃ auto15 : Entity, ((«제7조» w auto15) ∧ («준용» w x auto15))) ∧ (∃ auto16 : Entity, ((«제8조» w auto16) ∧ («준용» w x auto16))) ∧ (∃ auto17 : Entity, ((«제9조» w auto17) ∧ («준용» w x auto17))) ∧ (∃ auto18 : Entity, ((«제10조» w auto18) ∧ («준용» w x auto18))) ∧ (∃ auto19 : Entity, ((«제12조» w auto19) ∧ («준용» w x auto19))) ∧ (∃ auto20 : Entity, ((«제13조» w auto20) ∧ («준용» w x auto20))) ∧ (∃ auto21 : Entity, ((«제24조» w auto21) ∧ («준용» w x auto21))) ∧ (∃ auto22 : Entity, ((«제26조» w auto22) ∧ («준용» w x auto22))) ∧ (∃ auto23 : Entity, ((«제27조» w auto23) ∧ («준용» w x auto23))) ∧ (∃ auto24 : Entity, ((«제30조» w auto24) ∧ («준용» w x auto24))) ∧ (∃ auto25 : Entity, ((«제31조» w auto25) ∧ («준용» w x auto25))) ∧ (∃ auto26 : Entity, ((«제42조» w auto26) ∧ («준용» w x auto26))) ∧ (∃ auto27 : Entity, ((«제45조» w auto27) ∧ («준용» w x auto27))) ∧ (∃ auto28 : Entity, ((«제48조» w auto28) ∧ («준용» w x auto28))) ∧ (∃ auto29 : Entity, ((«제49조» w auto29) ∧ («준용» w x auto29)))) }
+    act := fun w x => ((∃ auto15 : Entity, ((Quantity.denotes w auto15 (.ref "L001595.A7")) ∧ («준용» w x auto15))) ∧ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.ref "L001595.A8")) ∧ («준용» w x auto16))) ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.ref "L001595.A9")) ∧ («준용» w x auto17))) ∧ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.ref "L001595.A10")) ∧ («준용» w x auto18))) ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.ref "L001595.A12")) ∧ («준용» w x auto19))) ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.ref "L001595.A13")) ∧ («준용» w x auto20))) ∧ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.ref "L001595.A24")) ∧ («준용» w x auto21))) ∧ (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.ref "L001595.A26")) ∧ («준용» w x auto22))) ∧ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.ref "L001595.A27")) ∧ («준용» w x auto23))) ∧ (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.ref "L001595.A30")) ∧ («준용» w x auto24))) ∧ (∃ auto25 : Entity, ((Quantity.denotes w auto25 (.ref "L001595.A31")) ∧ («준용» w x auto25))) ∧ (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.ref "L001595.A42")) ∧ («준용» w x auto26))) ∧ (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.ref "L001595.A45")) ∧ («준용» w x auto27))) ∧ (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.ref "L001595.A48")) ∧ («준용» w x auto28))) ∧ (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.ref "L001595.A49")) ∧ («준용» w x auto29)))) }
 
 --| 물품관리법 · L001595.A48 · 규범 N1 (obligation)
 --| 대통령령으로 정하는 바에 따라 정기적으로 — 위임 및 수단 조건은 vocab 'delegated' 로 처리

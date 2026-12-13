@@ -1,0 +1,42 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항사업수행",
+   "owner": "A18_2.N4",
+   "src": "L000123.A18_2.P4",
+   "status": "typed",
+   "stem": "□사업수행",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000123.A18_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "근로기준법24조4항신고",
+   "owner": "A33.N1",
+   "src": "L000123.A33.P1",
+   "status": "typed",
+   "stem": "□신고",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001872.A24.P4"
+    }
+   ]
+  }
+ ]
+}

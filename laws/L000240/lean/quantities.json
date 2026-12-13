@@ -1,0 +1,327 @@
+{
+ "counts": {
+  "ceilings_no_model_cap": 5,
+  "index": 1,
+  "ordinal": 1,
+  "typed": 8,
+  "typed_generic": 8
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A50.N1",
+   "model_won": [],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L000240.A50.I1",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A50.N2",
+   "model_won": [],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L000240.A50.I2",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A50.N3",
+   "model_won": [],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L000240.A50.I3",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A50.N4",
+   "model_won": [],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L000240.A50.I4",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A50.N5",
+   "model_won": [],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L000240.A50.I5",
+   "status": "no_model_cap"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제22조의3업무",
+   "owner": "def:위탁업무종사자",
+   "src": "L000240.A47_3",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000240.A22_3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제4장적용",
+   "owner": "A3.N1",
+   "src": "L000240.A3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항골재수급계획총괄",
+   "owner": "A6.N2",
+   "src": "L000240.A6.P2",
+   "status": "typed",
+   "stem": "□골재수급계획총괄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000240.A6.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간1년",
+   "owner": "A17_2.N3",
+   "src": "L000240.A17_2.P3",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간초과2년",
+   "owner": "A17_2.N4",
+   "src": "L000240.A17_2.P4",
+   "status": "typed",
+   "stem": "기간초과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간초과1년",
+   "owner": "A17_2.N4",
+   "src": "L000240.A17_2.P4",
+   "status": "typed",
+   "stem": "기간초과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "허가채취량비율미만20",
+   "owner": "A20.N2",
+   "src": "L000240.A20.P2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항제2항경우외",
+   "owner": "A20.N3",
+   "src": "L000240.A20.P3",
+   "status": "typed",
+   "stem": "□□경우외",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000240.A20.P1"
+    },
+    {
+     "t": "ref",
+     "uid": "L000240.A20.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항평가신청",
+   "owner": "A22_3.N2",
+   "src": "L000240.A22_3.P2",
+   "status": "typed",
+   "stem": "□평가신청",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000240.A22_3.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항조치",
+   "owner": "A33_2.N5",
+   "src": "L000240.A33_2.P2",
+   "status": "typed",
+   "stem": "□조치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000240.A33_2.P1"
+    }
+   ]
+  }
+ ]
+}

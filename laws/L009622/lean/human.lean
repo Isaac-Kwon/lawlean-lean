@@ -30,6 +30,9 @@ opaque «지원/1» : World → Entity → Prop
 opaque «피해자/1» : World → Entity → Prop
 opaque «환산금액» : World → Entity → Entity → Prop
 
+opaque «송달후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «지급신청후□경과» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «이법» : World → Entity → Prop
@@ -186,11 +189,7 @@ opaque «보상금등지급소송» : World → Entity → Prop
 
 opaque «위원회결정거침» : World → Entity → Entity → Prop
 
-opaque «지급신청후5월경과» : World → Entity → Entity → Prop
-
 opaque «제기» : World → Entity → Entity → Prop
-
-opaque «송달후60일이내» : World → Entity → Entity → Prop
 
 opaque «환수» : World → Entity → Entity → Entity → Prop
 
@@ -374,7 +373,7 @@ def A9.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 지급신청 (x 는 보상금등의 지급신청), 보상금등 (c 는 제4조 및 제5조에 따른 보상금 및 의료지원금의 합계액 (수급자 x))
     cond := fun w (x, k, a, e) => ((«지급신청» w k) ∧ («보상금등/1» w k) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k ∧ («신청접수» w a))
     --| 행위: 지급결정 (사건 e 에서 개체 x 가 지급여부 및 금액을 결정함), 지급여부및금액 (x 는 보상금등의 지급 여부 및 금액), 5월이내 (사건 a 로부터 사건 e 까지 5개월 이내)
-    act := fun w (x, k, a, e) => (∃ c : Entity, ((«지급결정» w e x) ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ («지급여부및금액» w c) ∧ (Sym.timely "5월 이내에" "L009622.A9" w a e))) }
+    act := fun w (x, k, a, e) => (∃ c : Entity, ((«지급결정» w e x) ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ («지급여부및금액» w c) ∧ (Quantity.span .le ({ months := 5 }) w a e))) }
 
 --| 삼청교육피해자의 명예회복 및 보상에 관한 법률 · L009622.A10.P1 · 규범 N1 (obligation)
 --| 지급하지 아니하기로 결정한 경우 포함
@@ -448,7 +447,7 @@ def A15.N1 : NormB (Entity × Entity) :=
     --| 행위: 제기 (e 는 주체 x 가 소를 법원에 제기하는 사건), 위원회결정거침 (소송 x 가 위원회의 결정 y 를 거쳤다)
     act := fun w (x, y) => (∃ e : Entity, ((«제기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ ¬ («위원회결정거침» w x y)))
     --| 면제: 지급신청후5월경과 (사건 a 로부터 5월이 경과했다(지급신청이 있은 날부터))
-    exempt := fun w (x, y) => (∃ a : Entity, («지급신청후5월경과» w a x)) }
+    exempt := fun w (x, y) => (∃ a : Entity, («지급신청후□경과» (.period { months := 5 }) w a x)) }
 
 --| 삼청교육피해자의 명예회복 및 보상에 관한 법률 · L009622.A15.P2 · 규범 N2 (obligation)
 --| 제1항의 소 제기 주체 x
@@ -460,7 +459,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 결정서정본 (x 는 결정서정본), 송달받음 (x 가 보상결정서정본 y 를 송달받음), 송달 (x 는 송달)
     cond := fun w (x, y, a) => ((«결정서정본» w y) ∧ («송달받음» w x y) ∧ («송달» w a) ∧ Sym.«대상» w a y)
     --| 행위: 제기 (e 는 주체 x 가 소를 법원에 제기하는 사건), 송달후60일이내 (사건 e 가 송달일 a 부터 60일 이내에 있다)
-    act := fun w (x, y, a) => (∃ e : Entity, ((«제기/1» w e) ∧ Sym.«행위자» w e x ∧ («송달후60일이내» w e a))) }
+    act := fun w (x, y, a) => (∃ e : Entity, ((«제기/1» w e) ∧ Sym.«행위자» w e x ∧ («송달후□» (.bound .le (.period { days := 60 })) w e a))) }
 
 --| 삼청교육피해자의 명예회복 및 보상에 관한 법률 · L009622.A16.P1 · 규범 N1 (obligation)
 --| 조건의 지급받은 자 y 와 개체 결속은 암묵적

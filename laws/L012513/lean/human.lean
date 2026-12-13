@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012513
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «감사출석/1» : World → Entity → Prop
 opaque «개인채무자채무조정지원/1» : World → Entity → Prop
@@ -102,8 +101,6 @@ opaque «정관실비지급» : World → Entity → Prop
 opaque «정관업무방법서» : World → Entity → Prop
 opaque «정관위반/3» : World → Entity → Entity → Entity → Prop
 opaque «정함» : World → Entity → Entity → Entity → Prop
-opaque «제9조제2항» : World → Entity → Prop
-opaque «제9조제2항제5호» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제청» : World → Entity → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -146,6 +143,12 @@ opaque «회의소집/1» : World → Entity → Prop
 opaque «휴면계정관리운용/1» : World → Entity → Prop
 opaque «휴면예금갈음지급/1» : World → Entity → Prop
 opaque «휴면예금등원권리자/2» : World → Entity → Entity → Prop
+
+opaque «□규정» : Quantity.Value → World → Entity → Prop
+opaque «□의방법» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «사업연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «회계연도개시전□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -539,8 +542,6 @@ opaque «감독반환사항» : World → Entity → Prop
 def «감독반환사항».delegated : Delegated Unit :=
   { src := "L012513.A28.P3", instrument := "대통령령", what := "지원금의 감독 및 반환 등에 필요한 사항" }
 
-opaque «제27조제2항규정» : World → Entity → Prop
-
 opaque «기관» : World → Entity → Prop
 
 opaque «서민금융정책수립» : World → Entity → Prop
@@ -597,11 +598,7 @@ opaque «변경» : World → Entity → Entity → Prop
 
 opaque «예산서» : World → Entity → Prop
 
-opaque «회계연도개시전1개월» : World → Entity → Entity → Prop
-
 opaque «결산서» : World → Entity → Prop
-
-opaque «사업연도종료후3개월이내» : World → Entity → Entity → Prop
 
 opaque «동일처리» : World → Entity → Entity → Prop
 
@@ -707,8 +704,6 @@ opaque «휴면경비배정» : World → Entity → Entity → Prop
 
 opaque «심의» : World → Entity → Entity → Prop
 
-opaque «제2항의방법» : World → Entity → Prop
-
 opaque «휴면예금등관리계정» : World → Entity → Prop
 
 opaque «휴면예금등» : World → Entity → Prop
@@ -806,10 +801,6 @@ opaque «채권조달자금» : World → Entity → Prop
 opaque «대통령령자금» : World → Entity → Prop
 def «대통령령자금».delegated : Delegated Unit :=
   { src := "L012513.A47.P1.I8", instrument := "대통령령", what := "보완계정 조성을 위한 자금의 범위" }
-
-opaque «제1호해당» : World → Entity → Prop
-
-opaque «제2호해당» : World → Entity → Prop
 
 opaque «대출금» : World → Entity → Entity → Prop
 
@@ -1754,7 +1745,7 @@ def A9.N2 : NormB (Entity × Entity) :=
     --| 조건: 위원 (위원회의 위원)
     cond := fun w (x, y) => («위원/2» w x y)
     --| 행위: 위원자격 (x 는 제9조제2항 각 호 중 y 에 해당하는 사람)
-    act := fun w (x, y) => (∃ auto1 : Entity, ((«제9조제2항» w auto1) ∧ («위원자격» w y auto1))) }
+    act := fun w (x, y) => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.ref "L012513.A9.P2")) ∧ («위원자격» w y auto1))) }
 
 --| 서민의 금융생활 지원에 관한 법률 · L012513.A9.P3 · 규범 N3 (constitutive)
 def A9.N3 : NormB (Entity) :=
@@ -1763,7 +1754,7 @@ def A9.N3 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: 위원자격 (x 는 제9조제2항 각 호 중 y 에 해당하는 사람)
-    cond := fun w x => (∃ auto2 : Entity, ((«제9조제2항제5호» w auto2) ∧ («위원자격» w x auto2)))
+    cond := fun w x => (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.ref "L012513.A9.P2.I5")) ∧ («위원자격» w x auto2)))
     --| 행위: 임기 (x 의 임기는 y 년이다)
     act := fun w x => (∃ auto3 : Entity, ((«수2» w auto3) ∧ («임기» w x auto3))) }
 
@@ -2275,7 +2266,7 @@ def A20.N10 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기는 y 년이다)
-    act := fun w x => (∃ auto23 : Entity, ((«3년» w auto23) ∧ («임기» w x auto23))) }
+    act := fun w x => (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.period { years := 3 })) ∧ («임기» w x auto23))) }
 
 --| 서민의 금융생활 지원에 관한 법률 · L012513.A20.P5 · 규범 N11 (permission)
 --| 병렬 2/2; 한 차례 한정
@@ -2688,7 +2679,7 @@ def A28.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, k) => («진흥원원장» w x)
     --| 조건: 사업수행기관 (x 는 서민 금융생활 지원사업을 수행하는 자로서 대통령령으로 정하는 자격을 갖춘 자), 위반 (x 가 사건 a 에서 법·명령·정관을 위반함), 제27조제2항규정 (사업수행기관은 지원금을 서민 금융생활 지원사업 외 용도에 사용하거나 거짓 신청으로 지급받아서는 아니 된다는 규정), 지원금 (x 는 사업수행기관이 제26조제1항 금전으로 지급받은 지원금), 지급받다 (x 가 금액 y 를 지급받다)
-    cond := fun w (x, i, k) => ((«사업수행기관» w i) ∧ (∃ auto25 : Entity, ((«제27조제2항규정» w auto25) ∧ («위반» w i auto25))) ∧ («지원금» w k) ∧ («지급받다» w i k))
+    cond := fun w (x, i, k) => ((«사업수행기관» w i) ∧ (∃ auto25 : Entity, ((«□규정» (.ref "L012513.A27.P2") w auto25) ∧ («위반» w i auto25))) ∧ («지원금» w k) ∧ («지급받다» w i k))
     --| 행위: 지급결정취소 (사건 e 로 지원금 지급결정 c 의 전부 또는 일부를 취소함)
     act := fun w (x, i, k) => (∃ e c : Entity, ((«지급결정취소» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -2838,7 +2829,7 @@ def A30.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 예산서 (x 는 예산서), 회계연도 (x 는 정부의 회계연도)
     cond := fun w (x, s, y) => ((«예산서» w s) ∧ («승인받기위한» w s x) ∧ («회계연도» w y))
     --| 행위: 제출 (사건 e 에서 대상 c 를 금융위원회에 제출), 금융위원회 (x 는 금융위원회), 회계연도개시전1개월 (시점 t 는 회계연도 y 가 개시되기 1개월 전이다)
-    act := fun w (x, s, y) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto30 : Entity, ((«금융위원회» w auto30) ∧ Sym.«상대방» w e auto30)) ∧ Sym.«내용» w e s ∧ («회계연도개시전1개월» w e y))) }
+    act := fun w (x, s, y) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto30 : Entity, ((«금융위원회» w auto30) ∧ Sym.«상대방» w e auto30)) ∧ Sym.«내용» w e s ∧ («회계연도개시전□» (.period { months := 1 }) w e y))) }
 
 --| 서민의 금융생활 지원에 관한 법률 · L012513.A30.P4 · 규범 N5 (obligation)
 def A30.N5 : NormB (Entity × Entity × Entity) :=
@@ -2847,7 +2838,7 @@ def A30.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 진흥원 (x 는 서민금융진흥원 (약칭 진흥원))
     subject := fun w (x, s, y) => («진흥원» w x)
     --| 조건: 결산서 (x 는 결산서), 사업연도종료후3개월이내 (시점 t 는 사업연도 y 가 끝난 후 3개월 이내이다)
-    cond := fun w (x, s, y) => ((«결산서» w s) ∧ («작성» w s x) ∧ («사업연도종료후3개월이내» w s y))
+    cond := fun w (x, s, y) => ((«결산서» w s) ∧ («작성» w s x) ∧ («사업연도종료후□» (.bound .le (.period { months := 3 })) w s y))
     --| 행위: 제출 (사건 e 에서 대상 c 를 금융위원회에 제출), 금융위원회 (x 는 금융위원회), 의결 (사건 e 는 위원회의 의결), 운영위원회 (x 는 운영위원회이다)
     act := fun w (x, s, y) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto31 : Entity, ((«금융위원회» w auto31) ∧ Sym.«상대방» w e auto31)) ∧ Sym.«내용» w e s ∧ (∃ g : Entity, ((«의결/2» w g s) ∧ (∃ auto32 : Entity, ((«운영위원회» w auto32) ∧ Sym.«행위자» w g auto32)))))) }
 
@@ -2994,7 +2985,7 @@ def A38.N3 : NormB (Entity × Entity) :=
     --| 행위: 휴면계정간거래 (x 는 휴면계정 y 와 다른 계정 z 사이의 거래의 방법을 정한다), 휴면경비배정 (x 는 휴면계정에 대한 진흥원 운영 경비 y 의 배정방법을 정한다)
     act := fun w (x, y) => ((«휴면계정간거래» w y x x) ∨ («휴면경비배정» w y x))
     --| 면제: 제2항의방법 (x 는 제2항에 따라 정해지는 계정간 거래 및 경비배정 방법이다)
-    exempt := fun w (x, y) => («제2항의방법» w x) }
+    exempt := fun w (x, y) => («□의방법» (.ref "L012513.A38.P2") w x) }
 
 --| 서민의 금융생활 지원에 관한 법률 · L012513.A39 · 규범 N1 (declaration)
 --| 목적절(효율적이고 공정하게 관리ㆍ운용하기 위하여)은 선언적 목적으로 cond 에 넣지 않음
@@ -3123,7 +3114,7 @@ def A47.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L012513.A47.P2"
     kind := .obligation
     --| 주체: 금융회사 (x 는 금융회사 (이 법 제2조제1호의 나열된 자)), 제1호해당 (x 는 제2항 제1호(은행)에 해당하는 자이다), 제2호해당 (x 는 제2항 제2호(보험회사)에 해당하는 자이다)
-    subject := fun w (x, y, i, m) => ((«금융회사» w x) ∧ ((«제1호해당» w x) ∨ («제2호해당» w x)))
+    subject := fun w (x, y, i, m) => ((«금융회사» w x) ∧ ((«□해당» (.ref "L012513.A47.P2.I1") w x) ∨ («□해당» (.ref "L012513.A47.P2.I2") w x)))
     --| 조건: 대출금 (c 는 금융회사 x 의 대출금이다), 비율 (c 는 대통령령으로 정하는 출연 비율이다)
     cond := fun w (x, y, i, m) => ((«대출금» w i x) ∧ («비율» w m x))
     --| 행위: 출연 (금융회사등 x 가 휴면예금등 i 를 휴면계정에 출연한다), 진흥원 (x 는 서민금융진흥원 (약칭 진흥원))

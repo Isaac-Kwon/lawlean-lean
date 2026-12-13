@@ -14,10 +14,11 @@ opaque «사용자/1» : World → Entity → Prop
 opaque «승인» : World → Entity → Entity → Entity → Prop
 opaque «시책수립/1» : World → Entity → Prop
 opaque «위탁보조/3» : World → Entity → Entity → Entity → Prop
-opaque «제2항각호사업» : World → Entity → Prop
 opaque «협조» : World → Entity → Entity → Prop
 opaque «회계재산보고/3» : World → Entity → Entity → Entity → Prop
 opaque «회계재산사항» : World → Entity → Prop
+
+opaque «□각호사업» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -275,7 +276,7 @@ def A6.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, i, y) => («국가» w x)
     --| 조건: 사업 (x 는 재단이 수행할 수 있는 사업(제2항 각 호)), 재단 (x 는 이 법에 따른 재단)
-    cond := fun w (x, i, y) => ((«사업» w i) ∧ («재단» w y) ∧ («제2항각호사업» w i))
+    cond := fun w (x, i, y) => ((«사업» w i) ∧ («재단» w y) ∧ («□각호사업» (.ref "L011203.A6.P2") w i))
     --| 행위: 위탁사업 (사업 y 가 재단 x 에 위탁된 것), 보조대상비용 (비용 y 가 재단 사업 운영에 필요한 것)
     act := fun w (x, i, y) => ((«위탁사업» w y i) ∨ (∃ b : Entity, («보조대상비용» w y b)))
     --| 면제: -

@@ -185,8 +185,6 @@ opaque Gyeolgyeoksayuhaedang : World → Entity → Entity → Prop
 
 opaque Gyocheimmyeong : World → Entity → Entity → Prop
 
-opaque Gihan3gaewolinae : World → Entity → Entity → Prop
-
 opaque Gigan : World → Entity → Prop
 
 opaque Jeonjamuyeokgibansiseol : World → Entity → Prop
@@ -461,8 +459,6 @@ opaque Jeonjamuyeokgibansaeopjaeopmujongsaja : World → Entity → Prop
 
 opaque Hyeongbeopjeokyongdaesang : World → Entity → Prop
 
-opaque Cheobeol5nyeonjingyeok : World → Entity → Prop
-
 opaque Cheobeol5cheonmanbeolgeum : World → Entity → Prop
 
 opaque Mujijeongeopmusuhaeng : World → Entity → Prop
@@ -652,7 +648,7 @@ def A7.N3 : NormB (Entity × Entity) :=
     subject := fun w (x, t) => (∃ b : Entity, (Jeonjamuyeokgibansaeopja w b))
     cond := fun w (x, t) => ((Gyeolgyeoksayuhaedang w x x) ∧ (Jijeongbatda w x x))
     act := fun w (x, t) => (Hyoryeoksangsil w x t)
-    exempt := fun w (x, t) => (∃ y : Entity, ((Imwon w x y) ∧ (Gyeolgyeoksayuhaedang w x y) ∧ (Gyocheimmyeong w x y) ∧ (Gihan3gaewolinae w x y))) }
+    exempt := fun w (x, t) => (∃ y : Entity, ((Imwon w x y) ∧ (Gyeolgyeoksayuhaedang w x y) ∧ (Gyocheimmyeong w x y) ∧ (Quantity.span .le ({ months := 3 }) w x y))) }
 
 def A8.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000346.A8.P1"

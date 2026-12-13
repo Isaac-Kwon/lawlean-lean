@@ -1,0 +1,83 @@
+{
+ "counts": {
+  "index": 5,
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "징역실형면제후2년미경과",
+   "owner": "def:결격자",
+   "src": "L011019.A21_5",
+   "status": "typed",
+   "stem": "징역실형면제후□미경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3항해제",
+   "owner": "A14.N4",
+   "src": "L011019.A14.P4",
+   "status": "typed",
+   "stem": "□해제",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011019.A14.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A21_6.N6",
+   "src": "L011019.A21_6.P6",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A21_6.N6",
+   "src": "L011019.A21_6.P6",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "A21_6.N6",
+   "src": "L011019.A21_6.P6",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수6",
+   "owner": "A21_6.N6",
+   "src": "L011019.A21_6.P6",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "ot",
+   "name": "필요한경우49",
+   "owner": "A49.N1",
+   "src": "L011019.A49.P1",
+   "status": "index"
+  }
+ ]
+}

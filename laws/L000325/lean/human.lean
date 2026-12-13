@@ -205,8 +205,6 @@ opaque «수수료납부방법» : World → Entity → Prop
 def «수수료납부방법».delegated : Delegated Unit :=
   { src := "L000325.A20", instrument := "부령", what := "과학기술정보통신부령이 정하는 바에 의한 수수료 납부 방법" }
 
-opaque «제10조검사받음» : World → Entity → Prop
-
 opaque «과태료» : World → Entity → Prop
 
 opaque «과태료부과» : World → Entity → Entity → Prop

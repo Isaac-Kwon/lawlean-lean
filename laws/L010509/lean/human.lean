@@ -8,7 +8,6 @@ namespace Lawlean.Sym.L010509
 open Lawlean Lawlean.Sym
 
 opaque «10월» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «관계중앙행정기관» : World → Entity → Prop
 opaque «발표» : World → Entity → Prop
 opaque «보조/1» : World → Entity → Prop
@@ -225,7 +224,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 조건: 협의 (e 는 사건 x 와 관계 기관의 장 y 가 협의하는 행위)
     cond := fun w (x, e) => (∃ y : Entity, ((«관계중앙행정기관» w y) ∧ («협의» w e x) ∧ Sym.«상대방» w e y))
     --| 행위: 효행기본계획 (x 는 효행장려기본계획(기본계획)), 수립 (e 는 주체 x 가 대상 y 를 세우는 행위)
-    act := fun w (x, e) => (∃ p : Entity, ((«효행기본계획» w p) ∧ («수립» w p x) ∧ (∃ auto3 : Entity, ((«5년» w auto3) ∧ («주기» w p auto3))))) }
+    act := fun w (x, e) => (∃ p : Entity, ((«효행기본계획» w p) ∧ («수립» w p x) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 5 })) ∧ («주기» w p auto3))))) }
 
 --| 효행 장려 및 지원에 관한 법률 · L010509.A4.P2 · 규범 N2 (obligation)
 def A4.N2 : NormB (Entity × Entity) :=

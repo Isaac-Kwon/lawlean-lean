@@ -7,10 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001747
 open Lawlean Lawlean.Sym
 
-opaque «1년미만경과» : World → Entity → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «6개월이내» : World → Entity → Prop
-opaque «7일전» : World → Entity → Prop
 opaque «가림/3» : World → Entity → Entity → Entity → Prop
 opaque «각인표시/1» : World → Entity → Prop
 opaque «갈음신고/1» : World → Entity → Prop
@@ -72,7 +68,6 @@ opaque «군수» : World → Entity → Prop
 opaque «권한» : World → Entity → Entity → Prop
 opaque «권한/1» : World → Entity → Prop
 opaque «그밖필요사항» : World → Entity → Prop
-opaque «기간6개월이내» : World → Entity → Prop
 opaque «기간연장/1» : World → Entity → Prop
 opaque «기계» : World → Entity → Prop
 opaque «기계기구값» : World → Entity → Prop
@@ -377,9 +372,6 @@ opaque «정보통신서비스제공자» : World → Entity → Prop
 opaque «정하다» : World → Entity → Entity → Prop
 opaque «제193조» : World → Entity → Prop
 opaque «제1요건» : World → Entity → Prop
-opaque «제1항각호해당사항» : World → Entity → Prop
-opaque «제1항해당판단» : World → Entity → Entity → Prop
-opaque «제3항에따른조례를정하는경우» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공받으려» : World → Entity → Entity → Prop
 opaque «제기/1» : World → Entity → Prop
@@ -512,6 +504,29 @@ opaque «환불/1» : World → Entity → Prop
 opaque «회수» : World → Entity → Entity → Entity → Prop
 opaque «효율적» : World → Entity → Prop
 opaque «흠보정명령/1» : World → Entity → Prop
+
+opaque «□각호해당사항» : Quantity.Value → World → Entity → Prop
+opaque «□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□신고» : Quantity.Value → World → Entity → Prop
+opaque «□에따른조례를정하는경우» : Quantity.Value → World → Entity → Prop
+opaque «□요건» : Quantity.Value → World → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□해당판단» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «명령불이행□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «이전등록신청일이후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «인도후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임원교체□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «정기검사후□» : Quantity.Value → World → Entity → Prop
+opaque «지정취소처분후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «지정취소후□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «지정해제일부터□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «출석위원□찬성» : Quantity.Value → World → Entity → Prop
+opaque «탈퇴후□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «자동차관리법목적» : World → Entity → Prop
 
@@ -925,8 +940,6 @@ opaque «사업정지명령» : World → Entity → Entity → Prop
 
 opaque «발급대행자» : World → Entity → Prop
 
-opaque «제1호제10호해당» : World → Entity → Prop
-
 opaque «사업경영» : World → Entity → Entity → Prop
 
 opaque «정지기간중» : World → Entity → Entity → Prop
@@ -1162,8 +1175,6 @@ def «국토교통부령방법».delegated : Delegated Unit :=
 opaque «대체부품튜닝부품제작사» : World → Entity → Prop
 
 opaque «중지사유» : World → Entity → Entity → Prop
-
-opaque «제1호사유» : World → Entity → Prop
 
 opaque «중지이행» : World → Entity → Entity → Prop
 
@@ -2047,8 +2058,6 @@ opaque «기준갖춤» : World → Entity → Entity → Prop
 
 opaque «중요사항변경» : World → Entity → Prop
 
-opaque «지정취소처분후5년» : World → Entity → Entity → Prop
-
 opaque «정기검사신청받음» : World → Entity → Entity → Prop
 
 opaque «명의대행정기검사» : World → Entity → Entity → Prop
@@ -2180,8 +2189,6 @@ def «서면계약판매».delegated : Delegated Unit :=
   { src := "L001747.A47_2.P1.I1", instrument := "국토교통부령", what := "하자발생 시 신차로의 교환 또는 환불 보장 등 국토교통부령으로 정하는 사항이 포함된 서면계약에 따라 판매된 자동차의 범위" }
 
 opaque «안전우려하자» : World → Entity → Prop
-
-opaque «인도후1년이내» : World → Entity → Entity → Prop
 
 opaque «중대한하자재발» : World → Entity → Entity → Prop
 
@@ -2383,8 +2390,6 @@ opaque «당초심의의결변경» : World → Entity → Entity → Prop
 
 opaque «재적위원과반출석» : World → Entity → Prop
 
-opaque «출석위원3분의2찬성» : World → Entity → Prop
-
 opaque «당초의결확정» : World → Entity → Entity → Prop
 
 opaque «재심의절차대통령령» : World → Entity → Prop
@@ -2432,8 +2437,6 @@ opaque «소유권이전신고» : World → Entity → Entity → Entity → Pr
 opaque «갈음신고» : World → Entity → Entity → Entity → Prop
 
 opaque «제작정보전송» : World → Entity → Entity → Entity → Prop
-
-opaque «제1항신고» : World → Entity → Prop
 
 opaque «이륜자동차번호판» : World → Entity → Prop
 
@@ -2513,8 +2516,6 @@ def «지정절차검사범위».delegated : Delegated Unit :=
 
 opaque «지정취소처분» : World → Entity → Entity → Prop
 
-opaque «지정취소후5년경과» : World → Entity → Entity → Prop
-
 opaque «정기검사신청» : World → Entity → Entity → Prop
 
 opaque «검사기준적합» : World → Entity → Prop
@@ -2572,8 +2573,6 @@ opaque «이륜지정정비사업자지정취소» : World → Entity → Entity
 opaque «공동부령사유» : World → Entity → Prop
 
 opaque «취소사실통지» : World → Entity → Entity → Prop
-
-opaque «정기검사후6개월이내» : World → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
 
@@ -2661,10 +2660,6 @@ opaque «피성년후견인또는피한정후견인» : World → Entity → Pro
 
 opaque «파산복권미필자» : World → Entity → Prop
 
-opaque «등록취소후1년미경과» : World → Entity → Entity → Prop
-
-opaque «법위반실형집행종료후2년미경과» : World → Entity → Prop
-
 opaque «법위반집행유예기간중» : World → Entity → Prop
 
 opaque «임원결격» : World → Entity → Entity → Prop
@@ -2692,8 +2687,6 @@ opaque «영업목적» : World → Entity → Entity → Prop
 opaque «폐차대상수집매집» : World → Entity → Entity → Prop
 
 opaque «해체재활용업자알선» : World → Entity → Entity → Prop
-
-opaque «제1호행위» : World → Entity → Prop
 
 opaque «표시광고» : World → Entity → Prop
 
@@ -2759,21 +2752,11 @@ opaque «침수사실불일치» : World → Entity → Prop
 
 opaque «주행거리사고불일치» : World → Entity → Prop
 
-opaque «제1호요건» : World → Entity → Prop
-
-opaque «제2호요건» : World → Entity → Prop
-
-opaque «제3호요건» : World → Entity → Prop
-
 opaque «해제권» : World → Entity → Entity → Prop
 
 opaque «반환의무» : World → Entity → Entity → Entity → Prop
 
 opaque «매매금액반환» : World → Entity → Entity → Entity → Prop
-
-opaque «30일이내» : World → Entity → Entity → Prop
-
-opaque «90일이내» : World → Entity → Entity → Prop
 
 opaque «반환» : World → Entity → Entity → Prop
 
@@ -3169,8 +3152,6 @@ opaque «토지소유자» : World → Entity → Entity → Prop
 
 opaque «매립면허자» : World → Entity → Entity → Prop
 
-opaque «국공유지제외토지면적3분의2이상» : World → Entity → Entity → Prop
-
 opaque «출자법인요건» : World → Entity → Prop
 def «출자법인요건».delegated : Delegated Unit :=
   { src := "L001747.A68_11.I6", instrument := "대통령령", what := "제1호부터 제5호까지에 해당하는 자가 출자하여 설립한 법인의 요건" }
@@ -3245,8 +3226,6 @@ opaque «공제업무벌금실형» : World → Entity → Entity → Prop
 
 opaque «공제업무집행유예» : World → Entity → Prop
 
-opaque «징계해임후3년미경과» : World → Entity → Entity → Prop
-
 opaque «금융관계법령» : World → Entity → Prop
 def «금융관계법령».delegated : Delegated Unit :=
   { src := "L001747.A68_16.P1.I3", instrument := "대통령령", what := "이 법 또는 보험업법 등 금융 관계 법령의 범위" }
@@ -3272,8 +3251,6 @@ def «대통령령보증».delegated : Delegated Unit :=
 opaque «공제사업» : World → Entity → Prop
 
 opaque «보험업법적용» : World → Entity → Prop
-
-opaque «제1항사업» : World → Entity → Prop
 
 opaque «보증규정» : World → Entity → Prop
 
@@ -3330,8 +3307,6 @@ opaque «담보권실행필요» : World → Entity → Entity → Prop
 opaque «출자액회수양수요구» : World → Entity → Entity → Prop
 
 opaque «출자전입단좌» : World → Entity → Prop
-
-opaque «탈퇴후2년경과» : World → Entity → Prop
 
 opaque «지분처분» : World → Entity → Entity → Entity → Prop
 
@@ -3589,8 +3564,6 @@ opaque «조합등» : World → Entity → Prop
 
 opaque «연합회» : World → Entity → Prop
 
-opaque «준용_제72조제4항» : World → Entity → Prop
-
 opaque «운행중자동차» : World → Entity → Prop
 
 opaque «자동차운전자» : World → Entity → Prop
@@ -3771,12 +3744,6 @@ opaque «사법경찰관» : World → Entity → Prop
 
 opaque «사법경찰관리» : World → Entity → Prop
 
-opaque «제79조제13호해당» : World → Entity → Prop
-
-opaque «제80조제1호해당» : World → Entity → Prop
-
-opaque «제81조제8호해당» : World → Entity → Prop
-
 opaque «범칙행위구체범위» : World → Entity → Prop
 def «범칙행위구체범위».delegated : Delegated Unit :=
   { src := "L001747.A85.P1", instrument := "대통령령", what := "범칙행위의 구체적인 범위" }
@@ -3895,7 +3862,7 @@ def «자동차이력관리정보» : World → Entity → Prop :=
 
 --| 자동차관리법 · L001747.A85.P1 · 정의 «범칙행위»
 def «범칙행위» : World → Entity → Prop :=
-  fun w x => ((«제79조제13호해당» w x) ∨ («제80조제1호해당» w x) ∨ («제81조제8호해당» w x))
+  fun w x => ((«□해당» (.ref "L001747.A79.I13") w x) ∨ («□해당» (.ref "L001747.A80.I1") w x) ∨ («□해당» (.ref "L001747.A81.I8") w x))
 
 --| 자동차관리법 · L001747.A1 · 규범 N1 (declaration)
 --| 목적 선언 조문으로 규범 효력 없음; 자동차의 효율적 관리와 성능·안전 확보를 수단으로 한다
@@ -4911,7 +4878,7 @@ def A26.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, c, a) => («시장군수구청장» w x)
     --| 조건: -
-    cond := fun w (x, c, a) => («제1항해당판단» w x c)
+    cond := fun w (x, c, a) => («□해당판단» (.ref "L001747.A26.P1") w x c)
     --| 행위: 점유자 (x 는 물건 y 의 점유자), 명령 (x 는 명령 (재판장·수명법관 등의 재판))
     act := fun w (x, c, a) => (∃ e : Entity, ((«옮김» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ y : Entity, ((«점유자» w y c) ∧ Sym.«상대방» w e y ∧ («명령» w e) ∧ (∃ auto22 : Entity, ((«본인조치» w auto22) ∧ Sym.«내용» w e auto22)))))) }
 
@@ -5247,7 +5214,7 @@ def A30_3.N1 : NormB (Entity × Entity) :=
     --| 행위: 제작중지명령 (사건 e 는 제작ㆍ조립ㆍ수입ㆍ판매 중지 명령)
     act := fun w (x, c) => (∃ e : Entity, ((«제작중지명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c ∧ Sym.«내용» w e c))
     --| 면제: 제1호사유 (c 는 거짓·부정한 방법으로 자기인증 또는 인증을 받은 경우 (제1호))
-    exempt := fun w (x, c) => («제1호사유» w c) }
+    exempt := fun w (x, c) => («□사유» (.ref "L001747.A30_3.P1.I1") w c) }
 
 --| 자동차관리법 · L001747.A30_3.P2 · 규범 N2 (power)
 def A30_3.N2 : NormB (Entity × Entity) :=
@@ -6034,7 +6001,7 @@ def A34_4.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 튜닝부품인증기관 (x 는 튜닝부품인증기관), 부정인증 (사건 a 는 거짓이나 부정한 방법으로 안전성인증을 받은 행위), 부정지정 (x 가 거짓이나 부정한 방법으로 지정을 받음), 튜닝부품인증부적합 (x 가 기준 y 에 부적합하게 튜닝부품을 인증함), 지정기준충족 (x 는 튜닝부품인증기관 지정기준을 충족함), 보고의무 (x 가 보고를 하지 아니하거나 거짓으로 보고함 (제72조제1항)), 검사거부 (x 가 검사를 거부·방해·기피하거나 질문에 응하지 아니하거나 거짓 답변함 (제72조제2항)), 기타준수위반 (x 가 튜닝부품인증 관련 국토교통부령 사항을 준수하지 아니함)
     cond := fun w (x, y, c) => ((«튜닝부품인증기관» w y) ∧ ((«부정인증/1» w y) ∨ («부정지정» w y) ∨ («튜닝부품인증부적합/1» w y) ∨ («지정기준충족» w y) ∨ («보고의무/1» w y) ∨ («검사거부/1» w y) ∨ («기타준수위반» w y)))
     --| 행위: 지정취소 (사건 e 에서 장관 x 가 기관 y 의 지정을 취소), 업무정지 (기관 y 의 업무정지 처분 (기간 내)), 처분기간 (처분 c 의 기간이 6개월 이내)
-    act := fun w (x, y, c) => ((«지정취소» w x y) ∨ (∃ c : Entity, ((«업무정지» w x y) ∧ («처분기간» w c y) ∧ («6개월이내» w c))))
+    act := fun w (x, y, c) => ((«지정취소» w x y) ∨ (∃ c : Entity, ((«업무정지» w x y) ∧ («처분기간» w c y) ∧ (Quantity.denotes w c (.bound .le (.period { months := 6 }))))))
     --| 면제: -
     exempt := fun w (x, y, c) => False }
 
@@ -6379,7 +6346,7 @@ def A35_4.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지정해제 (x 는 운행구역 지정을 해제하는 행위)
     cond := fun w (x, i, e) => ((«지정해제» w x i) ∧ («지정해제하려는» w x i))
     --| 행위: 고시 (e 는 개체 c 를 고시하는 사건), 지정해제 (x 는 운행구역 지정을 해제하는 행위), 지정해제일부터90일전 (지정해제일부터 90일 전에)
-    act := fun w (x, i, e) => (∃ e c : Entity, ((«고시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («지정해제» w x c) ∧ (Sym.timely "지정해제일부터 90일 전에" "L001747.A35_4.P4" w e c))) }
+    act := fun w (x, i, e) => (∃ e c : Entity, ((«고시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («지정해제» w x c) ∧ («지정해제일부터□전» (.period { days := 90 }) w e c))) }
 
 --| 자동차관리법 · L001747.A35_5.P1 · 규범 N1 (obligation)
 def A35_5.N1 : NormB (Entity) :=
@@ -6790,7 +6757,7 @@ def A35_14.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 부정한금품수수 (x 가 업무와 관련하여 부정한 금품을 수수하거나 그 밖의 부정한 행위를 함), 시설장비기준미충족 (x 가 제3항 시설·장비 등의 기준을 충족하지 못하게 됨), 업무계속부적합 (x 가 자산상태 불량 등으로 업무를 계속하는 것이 적합하지 아니함 [불확정]), 성능평가준수사항위반 (x 가 성능평가와 관련한 국토교통부령 사항을 준수하지 아니함)
     cond := fun w (x, y, k) => ((«성능평가대행자» w y) ∧ ((«부정한금품수수» w y) ∨ («시설장비기준미충족» w y) ∨ («업무계속부적합» w y) ∨ («성능평가준수사항위반» w y)))
     --| 행위: 성능평가대행자지정취소 (x 는 성능평가대행자 지정을 취소한 처분), 업무정지명령 (사건 e 에서 장관 x 가 기관 y 에 업무정지를 명함)
-    act := fun w (x, y, k) => ((«성능평가대행자지정취소» w y) ∨ (∃ e : Entity, ((«업무정지명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ («기간6개월이내» w k)))) }
+    act := fun w (x, y, k) => ((«성능평가대행자지정취소» w y) ∨ (∃ e : Entity, ((«업무정지명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ («기간□» (.bound .le (.period { months := 6 })) w k)))) }
 
 --| 자동차관리법 · L001747.A35_15.P1 · 규범 N1 (obligation)
 --| 제1호는 판매 자동차제작자등, 제2호는 구동축전지 교체 운행 소유자를 가리키는 세부 주체 구분이 원문에 있으나 N1 은 통합 표현함
@@ -6991,7 +6958,7 @@ def A37.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, y, k) => («시장군수구청장» w x)
     --| 조건: 자동차소유자 (x 는 자동차 y 의 소유자), 정기점검미필 (x 는 정기점검을 받지 않은 사업용 화물·특수자동차), 정기검사종합검사미필 (x 는 정기검사 또는 자동차종합검사를 받지 않은 자동차), 명령불이행1년 (자동차 소유자 x 가 명령 y 를 이행하지 아니한 지 1년 이상 경과한 상태)
-    cond := fun w (x, y, k) => ((«자동차소유자/1» w y) ∧ ((«정기점검미필» w y) ∨ («정기검사종합검사미필» w y)) ∧ (Sym.evaluative2 "1년 이상 경과한 경우" "L001747.A37.P3" w y k))
+    cond := fun w (x, y, k) => ((«자동차소유자/1» w y) ∧ ((«정기점검미필» w y) ∨ («정기검사종합검사미필» w y)) ∧ («명령불이행□» (.period { years := 1 }) w y k))
     --| 행위: 운행정지명령 (x 가 자동차 y 의 운행정지를 명하는 사건)
     act := fun w (x, y, k) => (∃ f : Entity, ((«운행정지명령» w f y) ∧ Sym.«행위자» w f x)) }
 
@@ -7215,7 +7182,7 @@ def A45.N6 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («지정정비사업자» w x)
     --| 조건: 지정취소처분후5년 (x 는 지정취소 처분 후 5년이 지나지 아니함 (사건 e 기준))
-    cond := fun w x => (∃ e : Entity, («지정취소처분후5년» w x e))
+    cond := fun w x => (∃ e : Entity, («지정취소처분후□» (.period { years := 5 }) w x e))
     --| 행위: -
     act := fun w x => False }
 
@@ -7420,7 +7387,7 @@ def A47_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 소유자 (x 는 물건 y 의 소유자)
     subject := fun w (x, z, y, k) => («소유자/1» w x)
     --| 조건: 자기인증판매 (자동차제작자등 z 가 국내에서 자동차자기인증을 하여 자동차 y 를 판매한다), 요건충족 (자동차 y 가 제47조의2제1항 각 호의 요건을 모두 충족한다), 인도후1년이내 (자동차 y 가 인도 후 1년 이내이다(주행거리 2만 킬로미터 초과 시 기간 경과로 봄))
-    cond := fun w (x, z, y, k) => ((«자기인증판매» w z y) ∧ («요건충족» w y) ∧ («인도후1년이내» w y k))
+    cond := fun w (x, z, y, k) => ((«자기인증판매» w z y) ∧ («요건충족» w y) ∧ («인도후□» (.bound .le (.period { years := 1 })) w y k))
     --| 행위: 요구 (사건 e 로 x 가 상대 z 에게 대상 y 의 신차로의 교환 또는 환불을 요구한다)
     act := fun w (x, z, y, k) => (∃ e : Entity, ((«요구» w e x z) ∧ Sym.«대상» w e y))
     --| 면제: 사업용자동차다량소유 (x 는 운수사업자로서 사업용 자동차를 2대 이상 소유한다)
@@ -7644,7 +7611,7 @@ def A47_8.N3 : NormB (Entity) :=
     --| 주체: 위원 (x 는 위원)
     subject := fun w x => («위원» w x)
     --| 조건: 임기 (x 는 위원 y 의 임기이다)
-    cond := fun w x => ((∃ auto44 : Entity, ((«2년» w auto44) ∧ («임기» w x auto44))) ∧ («연임가능» w x))
+    cond := fun w x => ((∃ auto44 : Entity, ((Quantity.denotes w auto44 (.period { years := 2 })) ∧ («임기» w x auto44))) ∧ («연임가능» w x))
     --| 행위: 연임 (x 가 위원 y 로 연임된다)
     act := fun w x => («연임» w x x) }
 
@@ -7872,7 +7839,7 @@ def A47_11.N2 : NormB (Entity × Entity) :=
     --| 조건: 재심의실시가능 (위원회 x 가 사건 c 에 대해 재심의를 실시할 수 있음), 당초심의의결변경 (위원회 x 가 당초 심의·의결 결과 c 를 변경함)
     cond := fun w (x, c) => ((«재심의실시가능» w x c) ∧ («당초심의의결변경» w x c))
     --| 행위: 재적위원과반출석 (x 는 재적위원 과반수의 출석이 있는 의결), 출석위원3분의2찬성 (x 는 출석위원 3분의 2 이상의 찬성이 있는 의결)
-    act := fun w (x, c) => (∃ b : Entity, ((«재적위원과반출석» w b) ∧ (∃ d : Entity, («출석위원3분의2찬성» w d)))) }
+    act := fun w (x, c) => (∃ b : Entity, ((«재적위원과반출석» w b) ∧ (∃ d : Entity, («출석위원□찬성» (.ratio (mkRat 2 3)) w d)))) }
 
 --| 자동차관리법 · L001747.A47_11.P2 · 규범 N3 (constitutive)
 def A47_11.N3 : NormB (Entity × Entity) :=
@@ -7881,7 +7848,7 @@ def A47_11.N3 : NormB (Entity × Entity) :=
     --| 주체: 자동차안전하자심의위원회 (x 는 자동차안전ㆍ하자심의위원회)
     subject := fun w (x, c) => («자동차안전하자심의위원회» w x)
     --| 조건: 재심의실시가능 (위원회 x 가 사건 c 에 대해 재심의를 실시할 수 있음), 출석위원3분의2찬성 (x 는 출석위원 3분의 2 이상의 찬성이 있는 의결)
-    cond := fun w (x, c) => ((«재심의실시가능» w x c) ∧ ¬ (∃ d : Entity, («출석위원3분의2찬성» w d)))
+    cond := fun w (x, c) => ((«재심의실시가능» w x c) ∧ ¬ (∃ d : Entity, («출석위원□찬성» (.ratio (mkRat 2 3)) w d)))
     --| 행위: 당초의결확정 (사건 e 로 당초 심의·의결 c 가 최종 심의 결정으로 확정됨)
     act := fun w (x, c) => (∃ e : Entity, («당초의결확정» w e c)) }
 
@@ -7961,9 +7928,9 @@ def A48.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L001747.A48.P4"
     kind := .obligation
     --| 주체: 제1항신고 (x 는 제1항에 따른 신고)
-    subject := fun w (x, i, y) => ((«제1항신고» w i) ∧ («소유권이전» w x i))
+    subject := fun w (x, i, y) => ((«□신고» (.ref "L001747.A48.P1") w i) ∧ («소유권이전» w x i))
     --| 조건: 제1항신고 (x 는 제1항에 따른 신고)
-    cond := fun w (x, i, y) => ((«제1항신고» w i) ∧ («소유권이전» w x i))
+    cond := fun w (x, i, y) => ((«□신고» (.ref "L001747.A48.P1") w i) ∧ («소유권이전» w x i))
     --| 행위: 소유권이전신고 (y 가 x 에게서 이륜자동차 i 의 소유권을 이전받고 신고함), 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     act := fun w (x, i, y) => (∃ k : Entity, (∃ e : Entity, ((«소유권이전신고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«상대방» w e k ∧ («시장군수구청장» w k))))
     --| 면제: -
@@ -8157,7 +8124,7 @@ def A51_3.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지정 (x 가 y 를 자동차검사대행자로 지정한다)
     subject := fun w (x, e, k) => («지정/1» w x)
     --| 조건: 지정취소처분 (사건 e 로 x 가 제51조의4제1항에 따른 지정취소 처분을 받음), 지정취소후5년경과 (사건 e 의 지정 취소일로부터 5년이 지나지 않음)
-    cond := fun w (x, e, k) => (∃ e : Entity, ((«지정취소처분» w e x) ∧ («지정취소후5년경과» w e k)))
+    cond := fun w (x, e, k) => (∃ e : Entity, ((«지정취소처분» w e x) ∧ («지정취소후□경과» (.period { years := 5 }) w e k)))
     --| 행위: 지정 (x 가 y 를 자동차검사대행자로 지정한다)
     act := fun w (x, e, k) => ¬ («지정/1» w x) }
 
@@ -8230,7 +8197,7 @@ def A51_4.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, i) => (∃ e0 : Entity, (∃ b : Entity, (((«시ㆍ도지사» w b) ∨ («시장·군수·구청장» w b)) ∧ Sym.«행위자» w e0 b)))
     --| 조건: 이륜지정정비사업자지정취소 (사건 e 로 y 의 이륜자동차지정정비사업자 지정이 취소됨), 공동부령사유 (e 는 공동부령으로 정하는 제1항 각 호 사유에 해당함), 정기검사후6개월이내 (이륜자동차 i 가 정기검사를 받은 지 6개월이 지나지 아니함)
-    cond := fun w (x, y, i) => (∃ e : Entity, ((«이륜지정정비사업자지정취소» w e y) ∧ («공동부령사유» w e) ∧ («정기검사후6개월이내» w i)))
+    cond := fun w (x, y, i) => (∃ e : Entity, ((«이륜지정정비사업자지정취소» w e y) ∧ («공동부령사유» w e) ∧ («정기검사후□» (.bound .le (.period { months := 6 })) w i)))
     --| 행위: 소유자 (x 는 물건 y 의 소유자), 취소사실통지 (사건 e 로 x 가 지정취소 사실을 정기검사 후 6개월 미경과 이륜자동차 소유자에게 알림)
     act := fun w (x, y, i) => (∀ z : Entity, ((«소유자» w z i) → (∃ f : Entity, ((«취소사실통지/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f z ∧ Sym.«내용» w f y)))) }
 
@@ -8256,7 +8223,7 @@ def A51_5.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 해임처분 (x 는 기술인력 i 에게 내려진 해임처분 사건 k)
     cond := fun w (x, i, k, a) => ((«해임처분» w i k) ∧ Sym.«행위자» w k x)
     --| 행위: 선임 (사건 e: 행위자가 개체를 정비책임자로 선임함), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i, k, a) => ¬ (∃ e : Entity, ((«선임/1» w e) ∧ Sym.«대상» w e x ∧ («기간» w a) ∧ («1년미만경과» w a k))) }
+    act := fun w (x, i, k, a) => ¬ (∃ e : Entity, ((«선임/1» w e) ∧ Sym.«대상» w e x ∧ («기간» w a) ∧ («□경과» (.bound .lt (.period { years := 1 })) w a k))) }
 
 --| 자동차관리법 · L001747.A51_5.P4 · 규범 N4 (obligation)
 --| 전산정보처리조직은 제69조에 따른 것
@@ -8339,7 +8306,7 @@ def A53.N6 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c) => («조례제정자» w x)
     --| 조건: -
-    cond := fun w (x, c) => («제3항에따른조례를정하는경우» w x)
+    cond := fun w (x, c) => («□에따른조례를정하는경우» (.ref "L001747.A53.P3") w x)
     --| 행위: 고려가능 (x 가 특성 c 를 고려할 수 있음), 지역특성 (교통, 환경오염, 주변여건 등 지역적 특성)
     act := fun w (x, c) => ((«고려가능» w x c) ∧ (OT.evaluative "지역적 특성" "L001747.A53.P4" w c)) }
 
@@ -8393,9 +8360,9 @@ def A54.N3 : NormB (Entity × Entity) :=
     --| 행위: 등록취소 (사건 e 는 등록 r 의 취소 처분)
     act := fun w (x, r) => (∃ e : Entity, ((«등록취소/1» w e) ∧ Sym.«대상» w e r))
     --| 면제: 임원결격 (y 는 법인 x 의 임원으로서 결격자에 해당하는 사람), 임원교체3개월이내 (3개월 이내에 그 임원을 바꾸어 임명한 경우)
-    exempt := fun w (x, r) => (∃ y : Entity, ((«임원결격» w r y) ∧ (Sym.evaluative2 "3개월 이내에 그 임원을 바꾸어 임명한 경우" "L001747.A54.P2" w r y)))
+    exempt := fun w (x, r) => (∃ y : Entity, ((«임원결격» w r y) ∧ («임원교체□» (.bound .le (.period { months := 3 })) w r y)))
     --| 대체 이행: 임원교체3개월이내 (3개월 이내에 그 임원을 바꾸어 임명한 경우), 임원결격 (y 는 법인 x 의 임원으로서 결격자에 해당하는 사람)
-    alt := fun w (x, r) => (∃ e y : Entity, ((Sym.evaluative2 "3개월 이내에 그 임원을 바꾸어 임명한 경우" "L001747.A54.P2" w r y) ∧ (∃ z : Entity, ((«임원결격» w r z) ∧ Sym.«대상» w e z ∧ ¬ (Sym.evaluative2 "3개월 이내에 그 임원을 바꾸어 임명한 경우" "L001747.A54.P2" w r z))))) }
+    alt := fun w (x, r) => (∃ e y : Entity, ((«임원교체□» (.bound .le (.period { months := 3 })) w r y) ∧ (∃ z : Entity, ((«임원결격» w r z) ∧ Sym.«대상» w e z ∧ ¬ («임원교체□» (.bound .le (.period { months := 3 })) w r z))))) }
 
 --| 자동차관리법 · L001747.A56.P1.I1 · 규범 N1 (power)
 --| 대통령령에 따른 절차 조건은 cond 에 포함하지 않음
@@ -8485,7 +8452,7 @@ def A57_2.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 영업목적 (사건 e 가 영업을 목적으로 하는 행위), 폐차대상수집매집 (사건 e 가 폐차 대상 자동차를 수집 또는 매집하는 행위), 해체재활용업자알선 (사건 e 가 자동차를 자동차해체재활용업자에게 알선하는 행위), 제1호행위 (사건 e 가 제1호에 해당하는 행위), 표시광고 (사건 e 가 표시ㆍ광고 행위)
-    act := fun w (x, e) => (∃ c : Entity, (((«영업목적» w e x) ∧ («폐차대상수집매집» w e c)) ∨ ((«영업목적» w e x) ∧ («해체재활용업자알선» w e c)) ∨ ((«제1호행위» w e) ∧ («표시광고» w e)))) }
+    act := fun w (x, e) => (∃ c : Entity, (((«영업목적» w e x) ∧ («폐차대상수집매집» w e c)) ∨ ((«영업목적» w e x) ∧ («해체재활용업자알선» w e c)) ∨ ((«□행위» (.ref "L001747.A57_2.P1.I1") w e) ∧ («표시광고» w e)))) }
 
 --| 자동차관리법 · L001747.A57_2.P2 · 규범 N2 (prohibition)
 --| 영업목적 조건은 act 에 포함된 것으로 간주
@@ -8578,7 +8545,7 @@ def A58_6.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 자동차매수인 (x 는 자동차 y 의 매수인), 매매계약 (c 는 자동차매매업자 x 와 자동차 매수인 간 체결된 매매 계약)
     subject := fun w (x, y, c, e, a) => ((«자동차매수인» w x y) ∧ («매매계약» w c x))
     --| 조건: 제2호요건 (자동차 x 가 제2호에 해당), 자동차인도 (사건 e 는 자동차 c 의 인도), 30일이내 (사건 e 로부터 30일 이내 (a→e))
-    cond := fun w (x, y, c, e, a) => (((«제1요건» w y) ∨ («제2호요건» w y)) → ((«자동차인도» w a y) ∧ («30일이내» w e a)))
+    cond := fun w (x, y, c, e, a) => (((«제1요건» w y) ∨ («□요건» (.ref "L001747.A58_6.P1.I2") w y)) → ((«자동차인도» w a y) ∧ (Quantity.span .le ({ days := 30 }) w e a)))
     --| 행위: 해제 (x 는 계약의 해제)
     act := fun w (x, y, c, e, a) => (∃ e : Entity, ((«해제» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c)) }
 
@@ -8919,7 +8886,7 @@ def A65.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 양수인 (x 는 자동차 c 를 양수한 자), 미리받음 (x 가 y 로부터 금액 m 을 미리 받음), 차액존재 (미리받은 금액과 실제비용 사이에 차액이 있음), 이전등록신청 (사건 e 는 x 가 자동차 y 의 소유권 이전등록을 신청하는 행위)
     cond := fun w (x, y, c, a, e) => (∃ m : Entity, ((«양수인» w y c) ∧ («미리받음» w x y m) ∧ («차액존재/3» w x y c) ∧ («이전등록신청/3» w a x c)))
     --| 행위: 차액 (차액 d 는 미리받은 금액과 실제비용 간의 차이), 이전등록신청일이후30일이내 (이전등록 신청일부터 30일 이내에)
-    act := fun w (x, y, c, a, e) => (∃ e : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Sym.«내용» w e c ∧ («차액» w x y c)) ∧ (Sym.timely "이전등록 신청일부터 30일 이내에" "L001747.A65.P3" w a e))) }
+    act := fun w (x, y, c, a, e) => (∃ e : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Sym.«내용» w e c ∧ («차액» w x y c)) ∧ («이전등록신청일이후□» (.bound .le (.period { days := 30 })) w a e))) }
 
 --| 자동차관리법 · L001747.A65.P3 · 규범 N4 (obligation)
 def A65.N4 : NormB (Entity × Entity × Entity × Entity) :=
@@ -8986,7 +8953,7 @@ def A66.N1 : NormB (Entity × Entity) :=
     --| 주체: 시장군수구청장 (x 는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, y) => («시장군수구청장» w x)
     --| 조건: 자동차관리사업자 (제53조에 따라 자동차관리사업 등록을 한 자), 제1호사유 (c 는 거짓·부정한 방법으로 자기인증 또는 인증을 받은 경우 (제1호))
-    cond := fun w (x, y) => ((«자동차관리사업자» w y) ∧ («사유» w y) ∧ ¬ («제1호사유» w y))
+    cond := fun w (x, y) => ((«자동차관리사업자» w y) ∧ («사유» w y) ∧ ¬ («□사유» (.ref "L001747.A66.P1.I1") w y))
     --| 행위: 취소가능 (x 의 등록을 취소할 수 있음), 기간 (x 는 기간 (시점에서 시점까지)), 정지명령가능 (x 에게 기간 y 동안 사업 정지를 명할 수 있음)
     act := fun w (x, y) => ((«취소가능» w y) ∨ (∃ d : Entity, ((«기간» w d) ∧ («정지명령가능» w y d))))
     --| 면제: -
@@ -9555,7 +9522,7 @@ def A68_13.N4 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, c) => («중앙행정기관장» w x)
     --| 조건: -
-    cond := fun w (x, c) => ((«제1항각호해당사항» w c) ∧ («관계법령관장» w x c))
+    cond := fun w (x, c) => ((«□각호해당사항» (.ref "L001747.A68_13.P1") w c) ∧ («관계법령관장» w x c))
     --| 행위: 처리기준통보 (사건 e 로 x 가 처리기준 y 를 국토교통부장관에게 통보함), 국토교통부장관 (국토교통부장관)
     act := fun w (x, c) => (∃ e : Entity, ((«처리기준통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto63 : Entity, ((«국토교통부장관» w auto63) ∧ Sym.«상대방» w e auto63)) ∧ Sym.«대상» w e c)) }
 
@@ -9685,7 +9652,7 @@ def A68_17.N2 : NormB (Entity × Entity) :=
     --| 주체: 공제조합
     subject := fun w (x, s) => («공제조합» w x)
     --| 조건: 제1항사업 (x 는 제1항제2호 또는 제3호의 공제 사업)
-    cond := fun w (x, s) => («제1항사업» w s)
+    cond := fun w (x, s) => («□사업» (.ref "L001747.A68_17.P1") w s)
     --| 행위: 보험업법적용 (x 는 보험업법 적용을 받는 사업 (제193조 제외))
     act := fun w (x, s) => ¬ («보험업법적용» w s)
     --| 면제: -
@@ -9746,7 +9713,7 @@ def A68_20.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공제조합
     subject := fun w (x, i, a) => («공제조합» w x)
     --| 조건: 조합원 (x 는 조합 y 의 조합원), 지분 (x 는 y 에 대한 지분), 출자금감소요구 (x 가 출자금을 감소하려는 경우), 담보권실행필요 (사건 k 로 담보권 실행이 필요함 (조합원 x 에 대한 담보권)), 출자액회수양수요구 (x 가 자기 출자액 회수를 위해 공제조합 y 에 지분 양수를 요구함), 출자전입단좌 (x 는 준비금 출자전입 시 단좌가 발생한 경우), 탈퇴후2년경과 (x 는 탈퇴 후 2년이 지난 조합원)
-    cond := fun w (x, i, a) => (∃ b : Entity, ((∃ b : Entity, ((«조합원/1» w b) ∧ («지분» w i x))) ∧ ((«출자금감소요구» w b) ∨ («담보권실행필요» w a b) ∨ («출자액회수양수요구» w a b) ∨ («출자전입단좌» w b) ∨ («탈퇴후2년경과» w b))))
+    cond := fun w (x, i, a) => (∃ b : Entity, ((∃ b : Entity, ((«조합원/1» w b) ∧ («지분» w i x))) ∧ ((«출자금감소요구» w b) ∨ («담보권실행필요» w a b) ∨ («출자액회수양수요구» w a b) ∨ («출자전입단좌» w b) ∨ («탈퇴후□경과» (.period { years := 2 }) w b))))
     --| 행위: 취득 (x 가 이륜자동차 i 를 취득함)
     act := fun w (x, i, a) => («취득» w x i)
     --| 면제: -
@@ -10213,7 +10180,7 @@ def A72.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 출입검사질문 (x 가 y 의 시설·장비·자동차·사업장에 출입하여 c 를 검사하거나 관계인에게 질문하게 함)
     cond := fun w (x, y, e) => (∃ c : Entity, («출입검사질문» w x y c))
     --| 행위: 검사계획통지 (사건 e 로 x 가 y 에게 검사 일시·목적·내용을 기재한 검사 계획을 알림), 기한내 (사건 f 가 인도 사건 e 로부터 1년 이내)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«검사계획통지» w e x y) ∧ (∃ auto72 : Entity, ((«7일전» w auto72) ∧ (Sym.evaluative2 "1년 이내" "L001747.A47_3" w e auto72)))))
+    act := fun w (x, y, e) => (∃ e : Entity, ((«검사계획통지» w e x y) ∧ (∃ auto72 : Entity, ((«□전» (.period { days := 7 }) w auto72) ∧ (Sym.evaluative2 "1년 이내" "L001747.A47_3" w e auto72)))))
     --| 면제: 사전통지예외 (x 는 긴급하거나 사전 공개 시 검사 목적을 달성할 수 없다고 인정되는 검사), 사후결과보고서작성 (사건 e 로 x 가 사후결과보고서 c 를 작성함)
     exempt := fun w (x, y, e) => (∃ c e2 : Entity, ((«사전통지예외» w c) ∧ («사후결과보고서작성» w e2 x)))
     --| 대체 이행: 사전통지예외 (x 는 긴급하거나 사전 공개 시 검사 목적을 달성할 수 없다고 인정되는 검사)

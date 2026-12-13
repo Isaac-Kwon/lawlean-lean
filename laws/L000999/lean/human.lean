@@ -21,6 +21,8 @@ opaque «지급/1» : World → Entity → Prop
 opaque «지원육성목적» : World → Entity → Entity → Prop
 opaque «출연/1» : World → Entity → Prop
 
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «바르게살기운동» : World → Entity → Prop
 
 opaque «선도» : World → Entity → Entity → Prop
@@ -211,6 +213,6 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 보조사업 (x 가 시행한 보조사업), 시행 (x 가 보조사업 i 를 시행함), 실적증명자료 (c 는 사업 i 의 실적과 증명자료)
     cond := fun w (x, i, c, e) => ((«보조사업» w i) ∧ («시행» w x i) ∧ («실적증명자료» w c i))
     --| 행위: 제출 (사건 e 에서 문서 c 를 제출), 행정안전부장관 (x 는 행정안전부장관), 지방자치단체장 (x 는 지방자치단체의 장), 회계연도종료후3개월이내 (사건 a 가 회계연도 종료 후 3개월 이내에 이루어짐)
-    act := fun w (x, i, c, e) => (∃ y : Entity, (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ ((«행정안전부장관» w y) ∨ («지방자치단체장» w y)) ∧ Sym.«상대방» w e y ∧ (Sym.evaluative2 "해당 회계연도 종료 후 3개월 이내에" "L000999.A8" w e i)))) }
+    act := fun w (x, i, c, e) => (∃ y : Entity, (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ ((«행정안전부장관» w y) ∨ («지방자치단체장» w y)) ∧ Sym.«상대방» w e y ∧ («회계연도종료후□» (.bound .le (.period { months := 3 })) w e i)))) }
 
 end Lawlean.Sym.L000999

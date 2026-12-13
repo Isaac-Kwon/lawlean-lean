@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항각호사업",
+   "owner": "A6.N2",
+   "src": "L011203.A6.P3",
+   "status": "typed",
+   "stem": "□각호사업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011203.A6.P2"
+    }
+   ]
+  }
+ ]
+}

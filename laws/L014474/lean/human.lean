@@ -35,14 +35,16 @@ opaque «위탁수탁» : World → Entity → Entity → Prop
 opaque «자» : World → Entity → Prop
 opaque «자료제출요구» : World → Entity → Prop
 opaque «자료제출필요» : World → Entity → Prop
-opaque «제1항부터» : World → Entity → Prop
-opaque «제3항제2호에따라조사» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «조사자» : World → Entity → Entity → Prop
 opaque «취하다» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «한국은행» : World → Entity → Prop
 opaque «해임권고또는면직요구» : World → Entity → Prop
+
+opaque «□부터» : Quantity.Value → World → Entity → Prop
+opaque «□에따라조사» : Quantity.Value → World → Entity → Prop
+opaque «□위반사항» : Quantity.Value → World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -267,8 +269,6 @@ opaque «조사사항» : World → Entity → Prop
 opaque «위반혐의자» : World → Entity → Prop
 
 opaque «위반사항» : World → Entity → Prop
-
-opaque «제10조위반사항» : World → Entity → Prop
 
 opaque «영치하다» : World → Entity → Entity → Prop
 
@@ -705,7 +705,7 @@ def A10.N9 : NormB (Entity × Entity) :=
   { src := "L014474.A10.P6"
     kind := .declaration
     --| 주체: -
-    subject := fun w (x, e) => (∃ b : Entity, ((«제1항부터» w b) ∧ («위반한자» w b x)))
+    subject := fun w (x, e) => (∃ b : Entity, ((«□부터» (.ref "L014474.A10.P1") w b) ∧ («위반한자» w b x)))
     --| 조건: 위반손해 (사건 e 는 위반행위로 이용자가 입은 손해)
     cond := fun w (x, e) => («위반손해» w e e)
     --| 행위: -
@@ -860,7 +860,7 @@ def A14.N5 : NormB (Entity × Entity) :=
     --| 주체: 금융위원회
     subject := fun w (x, y) => («금융위원회» w x)
     --| 조건: 제10조위반사항 (x 는 제10조를 위반한 사항)
-    cond := fun w (x, y) => («제10조위반사항» w y)
+    cond := fun w (x, y) => («□위반사항» (.ref "L014474.A10") w y)
     --| 행위: 영치하다 (x 가 y 를 영치하는 행위)
     act := fun w (x, y) => (∃ e : Entity, ((«영치하다» w e y) ∧ Sym.«행위자» w e x)) }
 
@@ -871,7 +871,7 @@ def A14.N6 : NormB (Entity × Entity) :=
     --| 주체: 금융위원회
     subject := fun w (x, y) => («금융위원회» w x)
     --| 조건: 제10조위반사항 (x 는 제10조를 위반한 사항)
-    cond := fun w (x, y) => («제10조위반사항» w y)
+    cond := fun w (x, y) => («□위반사항» (.ref "L014474.A10") w y)
     --| 행위: 출입하다 (x 가 y 의 사무소 또는 사업장에 출입하는 행위)
     act := fun w (x, y) => (∃ e : Entity, ((«출입하다» w e y) ∧ Sym.«행위자» w e x)) }
 
@@ -880,7 +880,7 @@ def A14.N8 : NormB (Entity × Entity × Entity) :=
   { src := "L014474.A14.P5"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, y, z) => (∃ b : Entity, ((«제3항제2호에따라조사» w b) ∧ («조사자» w x b)))
+    subject := fun w (x, y, z) => (∃ b : Entity, ((«□에따라조사» (.ref "L014474.A14.P3.I2") w b) ∧ («조사자» w x b)))
     --| 조건: 증표 (x 는 조사 권한을 표시하는 증표)
     cond := fun w (x, y, z) => ((«증표» w y) ∧ («권한표시» w y x))
     --| 행위: 보이다 (x 가 y 를 상대방에게 내보이는 행위)

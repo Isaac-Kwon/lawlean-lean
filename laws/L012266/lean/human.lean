@@ -82,6 +82,8 @@ opaque «클라우드컴퓨팅서비스이용자» : World → Entity → Prop
 opaque «필요» : World → Entity → Entity → Prop
 opaque «협력요청/1» : World → Entity → Prop
 
+opaque «□요건» : Quantity.Value → World → Entity → Prop
+
 opaque «촉진» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -213,8 +215,6 @@ opaque «제출» : World → Entity → Entity → Prop
 opaque «공개» : World → Entity → Entity → Prop
 
 opaque «접수» : World → Entity → Entity → Prop
-
-opaque «연1회이상» : World → Entity → Prop
 
 opaque «구체사항» : World → Entity → Prop
 def «구체사항».delegated : Delegated Unit :=
@@ -436,8 +436,6 @@ opaque «부정취득» : World → Entity → Entity → Prop
 
 opaque «인증기준부적합» : World → Entity → Entity → Prop
 
-opaque «제1호사유» : World → Entity → Entity → Prop
-
 opaque «청문실시» : World → Entity → Entity → Prop
 
 opaque «청문» : World → Entity → Prop
@@ -483,8 +481,6 @@ opaque «협의» : World → Entity → Entity → Prop
 opaque «거래질서» : World → Entity → Prop
 
 opaque «공정한이용자보호» : World → Entity → Prop
-
-opaque «제1항요건» : World → Entity → Prop
 
 opaque «사전의견청취» : World → Entity → Entity → Prop
 
@@ -1038,7 +1034,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 수요정보 (x 는 클라우드컴퓨팅 사업의 수요정보)
     cond := fun w (x, i, e) => («수요정보» w i)
     --| 행위: 제출 (사건 e 는 수요정보를 제출하는 행위 (대상 e 로 제출된 정보)), 과학기술정보통신부장관 (x 는 과학기술정보통신부장관), 연1회이상 (사건 e 가 연 1회 이상 주기로 이루어짐)
-    act := fun w (x, i, e) => (∃ e c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c ∧ Sym.«대상» w e i ∧ («과학기술정보통신부장관» w c) ∧ («연1회이상» w e))) }
+    act := fun w (x, i, e) => (∃ e c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c ∧ Sym.«대상» w e i ∧ («과학기술정보통신부장관» w c) ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 클라우드컴퓨팅 발전 및 이용자 보호에 관한 법률 · L012266.A13.P2 · 규범 N2 (obligation)
 def A13.N2 : NormB (Entity × Entity × Entity) :=
@@ -1049,7 +1045,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 수요정보 (x 는 클라우드컴퓨팅 사업의 수요정보), 접수 (사건 e 는 수요정보를 접수하는 행위)
     cond := fun w (x, i, e) => ((«수요정보» w i) ∧ (∃ a : Entity, ((«접수/1» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i)))
     --| 행위: 공개 (사건 e 는 수요정보를 공개하는 행위), 클라우드컴퓨팅서비스제공자 (x 는 클라우드컴퓨팅서비스 제공자), 연1회이상 (사건 e 가 연 1회 이상 주기로 이루어짐)
-    act := fun w (x, i, e) => (∃ e c : Entity, ((«공개/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∀ y : Entity, ((«클라우드컴퓨팅서비스제공자» w y) → (Sym.«상대방» w e y ∧ («연1회이상» w e)))))) }
+    act := fun w (x, i, e) => (∃ e c : Entity, ((«공개/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∀ y : Entity, ((«클라우드컴퓨팅서비스제공자» w y) → (Sym.«상대방» w e y ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 })))))))) }
 
 --| 클라우드컴퓨팅 발전 및 이용자 보호에 관한 법률 · L012266.A14.P1 · 규범 N1 (permission)
 --| 수립과 추진을 포함하는 허용 규범; 추진 사건은 N1 에 병합
@@ -1580,7 +1576,7 @@ def A24.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
     subject := fun w (x, e, y) => («과학기술정보통신부장관» w x)
     --| 조건: 제1항요건 (x 가 제1항에 따라 표준계약서를 제정ㆍ개정하려는 경우)
-    cond := fun w (x, e, y) => («제1항요건» w x)
+    cond := fun w (x, e, y) => («□요건» (.ref "L012266.A24.P1") w x)
     --| 행위: 사전의견청취 (사건 e 에서 x 가 기관 y 의 의견을 미리 들어야 한다), 방송미디어통신위원회 (x 는 방송미디어통신위원회)
     act := fun w (x, e, y) => (∃ e y : Entity, ((«사전의견청취» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («방송미디어통신위원회» w y))) }
 
@@ -1751,7 +1747,8 @@ def A35 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e i : Entity, (Sym.NormB.violatedBy A32.N1 w (x, c, e, i)))
     capOk := fun w x m => ((∃ auto21 : Entity, ((«수3» w auto21) ∧ («징역» w auto21))) → m ≤ 3) ∧ ((∃ auto22 : Entity, ((«수3000» w auto22) ∧ («벌금» w auto22))) → m ≤ 3000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 클라우드컴퓨팅 발전 및 이용자 보호에 관한 법률 · L012266 · 간주 «클라우드컴퓨팅서비스 포함»
 def A21.P1 : Deeming :=

@@ -1,0 +1,167 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "typed": 8,
+  "typed_denotes": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A34.P1",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L011524.A34.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항제6호이사",
+   "owner": "A10.N2",
+   "src": "L011524.A10.P2",
+   "status": "typed",
+   "stem": "□이사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011524.A10.P1.I6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항제7호이사",
+   "owner": "A10.N2",
+   "src": "L011524.A10.P2",
+   "status": "typed",
+   "stem": "□이사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011524.A10.P1.I7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항제8호이사",
+   "owner": "A10.N2",
+   "src": "L011524.A10.P2",
+   "status": "typed",
+   "stem": "□이사",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011524.A10.P1.I8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A10.N3",
+   "src": "L011524.A10.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3년",
+   "owner": "A13.N8",
+   "src": "L011524.A13.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A17.N13",
+   "src": "L011524.A17.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3월1일",
+   "owner": "A18.N3",
+   "src": "L011524.A18.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "day": 1,
+     "month": 3,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "다음연도2월말일",
+   "owner": "A18.N3",
+   "src": "L011524.A18.P2",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "day": 0,
+     "month": 2,
+     "t": "day"
+    }
+   ]
+  }
+ ]
+}

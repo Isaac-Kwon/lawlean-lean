@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014410
 open Lawlean Lawlean.Sym
 
-opaque «5년마다» : World → Entity → Prop
 opaque «검토/1» : World → Entity → Prop
 opaque «계획시행» : World → Entity → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
@@ -22,7 +21,6 @@ opaque «기술자기능자동행수리/1» : World → Entity → Prop
 opaque «긴급» : World → Entity → Prop
 opaque «남북교류협력/1» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
-opaque «매년1월31일까지» : World → Entity → Prop
 opaque «멸실훼손/1» : World → Entity → Prop
 opaque «명령이행/1» : World → Entity → Prop
 opaque «반영/1» : World → Entity → Prop
@@ -120,6 +118,10 @@ opaque «협조요청/3» : World → Entity → Entity → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 opaque «활용목적» : World → Entity → Entity → Prop
 opaque «훼손» : World → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Prop
 
 opaque «보존관리» : World → Entity → Entity → Prop
 
@@ -606,8 +608,6 @@ def «정비계획내용절차».delegated : Delegated Unit :=
 
 opaque «천연기념물또는명승» : World → Entity → Prop
 
-opaque «제17조행위» : World → Entity → Entity → Prop
-
 opaque «수리업자수리» : World → Entity → Entity → Prop
 
 opaque «기술자기능자동행수리» : World → Entity → Entity → Prop
@@ -963,8 +963,6 @@ opaque «징역» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «지시불응» : World → Entity → Entity → Prop
-
-opaque «제9조지시» : World → Entity → Entity → Prop
 
 opaque «준용허위» : World → Prop
 
@@ -1660,7 +1658,7 @@ def A28.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 천연기념물등 (x 는 천연기념물 또는 명승 (보호물·보호구역 포함))
     cond := fun w (x, i, e) => («천연기념물등» w i)
     --| 행위: 조사 (사건 e 로 개체 y 를 조사함)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«조사» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«5년마다» w auto10) ∧ («주기» w e auto10))))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«조사» w e i) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«□마다» (.period { years := 5 }) w auto10) ∧ («주기» w e auto10))))) }
 
 --| 자연유산의 보존 및 활용에 관한 법률 · L014410.A28.P2 · 규범 N2 (permission)
 --| 위임 대상 공무원 설정
@@ -1807,7 +1805,7 @@ def A31.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 질병관리계획 (x 는 천연기념물의 연도별 질병관리계획), 수립시행 (사건 e 로 행위자가 계획 c 를 수립·시행함)
     cond := fun w (x, c, e) => (∃ e0 : Entity, ((«질병관리계획» w c) ∧ («수립시행/3» w e0 x c)))
     --| 행위: 제출 (사건 e 로 x 가 y 를 제출한다), 국가유산청장 (x 는 국가유산청장)
-    act := fun w (x, c, e) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto20 : Entity, ((«국가유산청장» w auto20) ∧ Sym.«상대방» w e auto20)) ∧ Sym.«대상» w e c ∧ («매년1월31일까지» w e))) }
+    act := fun w (x, c, e) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto20 : Entity, ((«국가유산청장» w auto20) ∧ Sym.«상대방» w e auto20)) ∧ Sym.«대상» w e c ∧ («매년□» (.bound .le (.dayOfYear 1 31)) w e))) }
 
 --| 자연유산의 보존 및 활용에 관한 법률 · L014410.A31.P4.I1 · 규범 N4 (obligation)
 --| [목록 항목 I1] 주체는 P4 본문의 소유자등 및 제34조제3항 위탁 전문기관
@@ -2030,7 +2028,7 @@ def A39.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소유자등 (x 는 소유자등), 천연기념물또는명승 (x 는 천연기념물 또는 명승)
     subject := fun w (x, h, t) => ((«소유자등» w x) ∧ («천연기념물또는명승» w t))
     --| 조건: 제17조행위 (행위 e 는 제17조제1항제1호 각 목의 행위(천연기념물·명승의 보존에 영향을 미칠 우려가 있는 수리·정비·복구 등)에 해당한다)
-    cond := fun w (x, h, t) => ((«제17조행위» w h x) ∧ Sym.«행위자» w h x ∧ Sym.«대상» w h t)
+    cond := fun w (x, h, t) => ((«□행위» (.ref "L014410.A17") w h x) ∧ Sym.«행위자» w h x ∧ Sym.«대상» w h t)
     --| 행위: 수리업자수리 (행위 e 는 국가유산수리업자에게 수리하도록 하는 것이다)
     act := fun w (x, h, t) => (∃ e : Entity, ((«수리업자수리/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e t))
     --| 면제: 경미보존무영향, 전문분야외행위
@@ -2789,7 +2787,8 @@ def A68.I1 : SanctionB :=
     --| 부과 요건: 지시불응 (x 가 사건 e 에서 제9조 지시에 불응하였다)
     trigger := fun w x => (∃ e : Entity, («지시불응» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 자연유산의 보존 및 활용에 관한 법률 · L014410.A68.I2 · 형벌 (필수, 법원)
 def A68.I2 : SanctionB :=
@@ -2799,7 +2798,8 @@ def A68.I2 : SanctionB :=
     --| 부과 요건: 허가 (사건 a 는 허가(또는 변경허가))
     trigger := fun w x => (∃ a : Entity, («허가/2» w a x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 자연유산의 보존 및 활용에 관한 법률 · L014410.A68.I3 · 형벌 (필수, 법원)
 def A68.I3 : SanctionB :=
@@ -2809,7 +2809,8 @@ def A68.I3 : SanctionB :=
     --| 부과 요건: 공개 (x 가 천연기념물 또는 명승 m 을 공개하였다), 공개제한위반 (x 가 제23조제2항에 따른 공개 제한을 위반하였다)
     trigger := fun w x => (∃ e : Entity, ((«공개» w e x) ∧ («공개제한위반» w e x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 자연유산의 보존 및 활용에 관한 법률 · L014410.A68.I4 · 형벌 (필수, 법원)
 def A68.I4 : SanctionB :=
@@ -2819,7 +2820,8 @@ def A68.I4 : SanctionB :=
     --| 부과 요건: 관리행위방해 (x 가 관리단체의 관리행위 g 를 방해하였다)
     trigger := fun w x => (∃ e : Entity, («관리행위방해» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 자연유산의 보존 및 활용에 관한 법률 · L014410.A68.I5 · 형벌 (필수, 법원)
 def A68.I5 : SanctionB :=
@@ -2829,7 +2831,8 @@ def A68.I5 : SanctionB :=
     --| 부과 요건: 협조거부방해 (x 가 공무원의 조사 협조 요구를 거부하거나 필요한 행위를 방해하였다)
     trigger := fun w x => (∃ e : Entity, («협조거부방해» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 자연유산의 보존 및 활용에 관한 법률 · L014410.A68.I6 · 형벌 (필수, 법원)
 def A68.I6 : SanctionB :=
@@ -2839,7 +2842,8 @@ def A68.I6 : SanctionB :=
     --| 부과 요건: 소유자 (x 는 물건 y 의 소유자)
     trigger := fun w x => (∃ m : Entity, («소유자» w x m))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 자연유산의 보존 및 활용에 관한 법률 · L014410.A68.I7 · 형벌 (필수, 법원)
 def A68.I7 : SanctionB :=
@@ -2849,7 +2853,8 @@ def A68.I7 : SanctionB :=
     --| 부과 요건: 관리보존책임 (x 가 천연기념물ㆍ명승 m 의 관리ㆍ보존에 책임이 있다), 중대과실멸실훼손 (x 가 중대한 과실로 자연유산 m 을 멸실 또는 훼손하게 하였다)
     trigger := fun w x => (∃ m : Entity, ((«관리보존책임» w x m) ∧ («중대과실멸실훼손» w x m)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 자연유산의 보존 및 활용에 관한 법률 · L014410.A68.I8 · 형벌 (필수, 법원)
 def A68.I8 : SanctionB :=
@@ -2859,7 +2864,8 @@ def A68.I8 : SanctionB :=
     --| 부과 요건: 거짓신고보고 (x 가 거짓의 신고 또는 보고 e 를 하였다)
     trigger := fun w x => (∃ e : Entity, («거짓신고보고» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 자연유산의 보존 및 활용에 관한 법률 · L014410.A68.I9 · 형벌 (필수, 법원)
 def A68.I9 : SanctionB :=
@@ -2869,7 +2875,8 @@ def A68.I9 : SanctionB :=
     --| 부과 요건: 경계식별불능 (x 가 경계 표시를 고의로 손괴ㆍ이동ㆍ제거하여 구역 경계를 식별할 수 없게 하였다)
     trigger := fun w x => (∃ m : Entity, («경계식별불능» w x m))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 자연유산의 보존 및 활용에 관한 법률 · L014410 · 간주 «허가 취소된 것»
 def A19.P3 : Deeming :=

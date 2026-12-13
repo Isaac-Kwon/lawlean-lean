@@ -16,9 +16,11 @@ opaque «마련» : World → Entity → Prop
 opaque «요구/1» : World → Entity → Prop
 opaque «자료수집협조요청/1» : World → Entity → Prop
 opaque «점검/1» : World → Entity → Prop
-opaque «제1항위반» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
+
+opaque «□과세자료» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
 
 opaque «다른법률특별규정» : World → Entity → Prop
 
@@ -125,8 +127,6 @@ opaque «보유» : World → Entity → Entity → Prop
 opaque «세무관서의장» : World → Entity → Prop
 
 opaque «과세자료제출기관의장» : World → Entity → Prop
-
-opaque «제5조과세자료» : World → Entity → Prop
 
 opaque «국세청장» : World → Entity → Prop
 
@@ -348,7 +348,7 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 세무관서의장 (x 는 세무관서의 장)
     subject := fun w (x, i, y, e) => («세무관서의장» w x)
     --| 조건: 자료 (x 는 자료), 제5조과세자료 (제5조에 따른 과세자료(제5조의 과세자료 범위에 속하는 자료)), 과세가치인정 (과세자료로 활용할 가치가 있다고 인정되는 자료인지 여부), 보유 (x 가 자료 i 를 보유하고 있다), 과세자료제출기관의장 (x 는 과세자료제출기관의 장)
-    cond := fun w (x, i, y, e) => ((«자료» w i) ∧ ¬ («제5조과세자료» w i) ∧ (OT.evaluative "과세자료로 활용할 가치가 있다고 인정되는" "L001966.A8" w i) ∧ («보유» w y i) ∧ («과세자료제출기관의장» w y))
+    cond := fun w (x, i, y, e) => ((«자료» w i) ∧ ¬ («□과세자료» (.ref "L001966.A5") w i) ∧ (OT.evaluative "과세자료로 활용할 가치가 있다고 인정되는" "L001966.A8" w i) ∧ («보유» w y i) ∧ («과세자료제출기관의장» w y))
     --| 행위: 자료수집협조요청 (사건 e 로 세무관서의 장 x 가 과세자료제출기관 y 에게 자료 수집 협조를 요청한다)
     act := fun w (x, i, y, e) => (∃ e : Entity, ((«자료수집협조요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e i)) }
 
@@ -421,7 +421,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 세무공무원 (x 는 세무관서의 소속 공무원)
     subject := fun w (x, i, e) => («세무공무원» w x)
     --| 조건: 제공요구 (사건 e 로 제1항 위반 과세자료의 제공을 요구함)
-    cond := fun w (x, i, e) => ((«제공요구» w e i) ∧ («제1항위반» w i))
+    cond := fun w (x, i, e) => ((«제공요구» w e i) ∧ («□위반» (.ref "L001966.A11.P1") w i))
     --| 행위: 거부 (사건 e 로 제공 요구를 거부함)
     act := fun w (x, i, e) => («거부» w e i) }
 

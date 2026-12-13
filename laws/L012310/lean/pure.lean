@@ -106,6 +106,8 @@ opaque Heogadaesangsayong3 : World → Entity → Entity → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
 opaque Hwalseonghwapilyo : World → Entity → Prop
 
+opaque JeopsuhuQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Jeongbobohosaneopjinheungmokjeok : World → Entity → Prop
 
 opaque Gigwan : World → Entity → Prop
@@ -549,8 +551,6 @@ opaque Jeongbobohopihae : World → Entity → Prop
 opaque Jojeonganjakseong : World → Entity → Entity → Prop
 
 opaque Jojeongsincheongjeopsu : World → Entity → Entity → Prop
-
-opaque Jeopsuhu60ilinae : World → Entity → Entity → Prop
 
 opaque Gihanyeonjangsayumyeongsi : World → Entity → Entity → Prop
 
@@ -1241,7 +1241,7 @@ def A26.N2 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, k, a) => (Jojeongwiwonhoe w x)
     cond := fun w (x, k, a) => ((Sincheonginsuri w x k) ∧ (Jojeongsincheongjeopsu w a k) ∧ Sym.Actor w a x)
-    act := fun w (x, k, a) => (∃ e c : Entity, ((Jojeonganjakseong w e c) ∧ Sym.Actor w e x ∧ Sym.Object w e k ∧ (Jeopsuhu60ilinae w e a)))
+    act := fun w (x, k, a) => (∃ e c : Entity, ((Jojeonganjakseong w e c) ∧ Sym.Actor w e x ∧ Sym.Object w e k ∧ (JeopsuhuQ (.bound .le (.period { days := 60 })) w e a)))
     exempt := fun w (x, k, a) => ¬ (∃ e : Entity, ((Gihanyeonjangsayumyeongsi w e a) ∧ (OT.evaluative "부득이한 사정" "L012310.A26.P2" w e))) }
 
 def A28.N1 : NormB (Entity × Entity × Entity × Entity) :=
@@ -1278,7 +1278,7 @@ def A29.N2 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y, c, a) => (Dangsaja1 w x)
     cond := fun w (x, y, c, a) => ((Jesibateum4 w a x y c) ∧ (∃ d : Entity, ((Nal w d) ∧ (Gigan2 w a d))))
-    act := fun w (x, y, c, a) => (∃ e : Entity, ((Surakyeobutongbo1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Object w e c ∧ (Sym.evaluative2 "15일 이내" "L012310.A29.P2" w e a))) }
+    act := fun w (x, y, c, a) => (∃ e : Entity, ((Surakyeobutongbo1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Object w e c ∧ (Quantity.span .le ({ days := 15 }) w e a))) }
 
 def A29.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L012310.A29.P3"

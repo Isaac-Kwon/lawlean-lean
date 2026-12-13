@@ -122,6 +122,8 @@ opaque Pilyohangyeongu : World → Entity → Prop
 opaque Hakeopsisuwiban3 : World → Entity → Entity → Entity → Prop
 opaque Haengwijadeung : World → Entity → Prop
 
+opaque QGyeongu : Quantity.Value → World → Entity → Prop
+
 opaque Chabyeolgeumji : World → Entity → Entity → Prop
 
 opaque Haengwi : World → Entity → Prop
@@ -855,8 +857,6 @@ opaque Uigyeonjinsulgihoe : World → Entity → Entity → Prop
 opaque Chabyeolhaengwija : World → Entity → Prop
 
 opaque Jinsul : World → Entity → Entity → Prop
-
-opaque Je1hanggyeongu : World → Entity → Prop
 
 opaque Pihaejajinjeonginihaegwangyein : World → Entity → Prop
 
@@ -1949,7 +1949,7 @@ def A43_2.N2 : NormB (Entity × Entity) :=
   { src := "L010420.A43_2.P2"
     kind := .permission
     subject := fun w (x, e) => (Pihaejajinjeonginihaegwangyein w x)
-    cond := fun w (x, e) => (Je1hanggyeongu w e)
+    cond := fun w (x, e) => (QGyeongu (.ref "L010420.A43_2.P1") w e)
     act := fun w (x, e) => (∃ e2 y : Entity, ((Jinsul1 w e2) ∧ Sym.Actor w e2 x ∧ Sym.Recipient w e2 y ∧ Sym.Object w e2 y))
     alt := fun w (x, e) => (∃ y : Entity, (∃ e3 c : Entity, ((Jaryojechul w e3) ∧ Sym.Actor w e3 x ∧ Sym.Recipient w e3 y ∧ Sym.Content w e3 c))) }
 

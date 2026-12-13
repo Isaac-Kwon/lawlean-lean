@@ -1,0 +1,67 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 3,
+  "typed_generic": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "원금5년",
+   "owner": "A10.N3",
+   "src": "L010999.A10.P3",
+   "status": "typed",
+   "stem": "원금□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "이자3년",
+   "owner": "A10.N3",
+   "src": "L010999.A10.P3",
+   "status": "typed",
+   "stem": "이자□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "A26_3.N2",
+   "src": "L010999.A26_3.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제28조제2항죄",
+   "owner": "A30.N1",
+   "src": "L010999.A30",
+   "status": "typed",
+   "stem": "□죄",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010999.A28.P2"
+    }
+   ]
+  }
+ ]
+}

@@ -12,6 +12,9 @@ opaque Ibeop : World → Entity → Prop
 opaque Jeonip5 : World → Entity → Entity → Entity → Entity → Entity → Prop
 opaque Jechul : World → Entity → Prop
 
+opaque QBaeje : Quantity.Value → World → Entity → Prop
+opaque MaenyeonQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Miraeinjaeyangseongyeokryangganghwa : World → Entity → Prop
 
 opaque Teukbyeolhoegyeseolchi : World → Entity → Prop
@@ -99,8 +102,6 @@ opaque Sechulyesan : World → Entity → Prop
 opaque Jichulhajianiham : World → Entity → Entity → Prop
 
 opaque Iwolsayong : World → Entity → Entity → Prop
-
-opaque Gukgajaejeongbeop48jobaeje : World → Entity → Prop
 
 opaque Gyeolsansangingyeogeum : World → Entity → Prop
 
@@ -212,7 +213,7 @@ def A8.N1 : NormB (Entity × Entity) :=
   { src := "L014385.A8"
     kind := .permission
     subject := fun w (x, e) => (Gukga w x)
-    cond := fun w (x, e) => ((Sechulyesan w x) ∧ (Jichulhajianiham w x e) ∧ (Gukgajaejeongbeop48jobaeje w x))
+    cond := fun w (x, e) => ((Sechulyesan w x) ∧ (Jichulhajianiham w x e) ∧ (QBaeje (.ref "L010301.A48") w x))
     act := fun w (x, e) => (∃ e2 : Entity, (Iwolsayong w e2 x)) }
 
 def A9.N1 : NormB (Entity × Entity × Entity) :=
@@ -234,7 +235,7 @@ def A11.N2 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, b, e, a) => (Gyoyukbujanggwan w x)
     cond := fun w (x, b, e, a) => (∃ c : Entity, ((Teukbyeolhoegyeunyeongseonggwa w c) ∧ (Jeomgeompyeongga w e c) ∧ Sym.Actor w e x))
-    act := fun w (x, b, e, a) => (∃ r : Entity, ((Bogoseo w r) ∧ (∃ p : Entity, ((Gukhoesangimwiwonhoe w p) ∧ (Jechul w a) ∧ Sym.Actor w a x ∧ Sym.Recipient w a p ∧ Sym.Content w a r ∧ (Sym.evaluative2 "매년 5월 31일까지" "" w a e))))) }
+    act := fun w (x, b, e, a) => (∃ r : Entity, ((Bogoseo w r) ∧ (∃ p : Entity, ((Gukhoesangimwiwonhoe w p) ∧ (Jechul w a) ∧ Sym.Actor w a x ∧ Sym.Recipient w a p ∧ Sym.Content w a r ∧ (MaenyeonQ (.bound .le (.dayOfYear 5 31)) w a e))))) }
 
 def A11.N3 : NormB (Entity × Entity) :=
   { src := "L014385.A11.P2.I1"

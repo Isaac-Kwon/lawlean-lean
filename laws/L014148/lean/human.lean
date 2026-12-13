@@ -28,6 +28,8 @@ opaque «청문/1» : World → Entity → Prop
 opaque «통지» : World → Entity → Prop
 opaque «필요함» : World → Entity → Prop
 
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+
 opaque «보장» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -101,8 +103,6 @@ opaque «교육부장관» : World → Entity → Prop
 opaque «해당지역여건» : World → Entity → Entity → Prop
 
 opaque «매년» : World → Entity → Prop
-
-opaque «5년마다» : World → Entity → Prop
 
 opaque «제출» : World → Entity → Entity → Prop
 
@@ -389,7 +389,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, c) => True
     --| 행위: 수립 (e 는 계획 c 를 세움), 종합계획 (c 는 기초학력 보장 종합계획), 협의 (a 는 사건 e 로 개체 x 와 협의함), 심의 (e 는 위원회 x 의 심의를 거친 행위), 5년마다 (사건 e 가 5년마다 반복되는 주기임)
-    act := fun w (x, e, c) => (∃ e c : Entity, ((«수립» w e c) ∧ Sym.«행위자» w e x ∧ («종합계획» w c) ∧ («협의» w e x) ∧ («심의» w e x) ∧ («5년마다» w e))) }
+    act := fun w (x, e, c) => (∃ e c : Entity, ((«수립» w e c) ∧ Sym.«행위자» w e x ∧ («종합계획» w c) ∧ («협의» w e x) ∧ («심의» w e x) ∧ («□마다» (.period { years := 5 }) w e))) }
 
 --| 기초학력 보장법 · L014148.A5.P2 · 규범 N3 (obligation)
 --| 시·도 기초학력 보장 시행계획; 종합계획 내용·지역 여건을 고려함을 cond 에 반영

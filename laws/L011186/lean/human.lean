@@ -7,11 +7,9 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011186
 open Lawlean Lawlean.Sym
 
-opaque «5년단위/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «거절» : World → Entity → Entity → Prop
 opaque «검사예고/1» : World → Entity → Prop
-opaque «검토시점4년/1» : World → Entity → Prop
 opaque «결과통지/1» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
 opaque «고시/3» : World → Entity → Entity → Entity → Prop
@@ -26,7 +24,6 @@ opaque «금지행위위반» : World → Entity → Entity → Prop
 opaque «기간연장/3» : World → Entity → Entity → Entity → Prop
 opaque «기간적정» : World → Entity → Prop
 opaque «대통령령에의한해당» : World → Entity → Prop
-opaque «대통령령으로정하는공용또는공공용으로사용하기위하여1천제곱미터이하로공유수면을매립하는것» : World → Entity → Prop
 opaque «동의/3» : World → Entity → Entity → Entity → Prop
 opaque «동의받다/1» : World → Entity → Prop
 opaque «등기관» : World → Entity → Prop
@@ -116,10 +113,6 @@ opaque «적합» : World → Entity → Prop
 opaque «전문기관의뢰/1» : World → Entity → Prop
 opaque «점용사용자» : World → Entity → Prop
 opaque «점용사용허가/2» : World → Entity → Entity → Prop
-opaque «제1호» : World → Entity → Prop
-opaque «제39조3항협의사항/1» : World → Entity → Prop
-opaque «제46조제1항제3호해당» : World → Entity → Prop
-opaque «제46조제1항제4호해당» : World → Entity → Prop
 opaque «제거명령하려» : World → Entity → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
@@ -150,6 +143,16 @@ opaque «협의불능» : World → Entity → Entity → Prop
 opaque «협의성립/1» : World → Entity → Prop
 opaque «협의승인» : World → Entity → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
+
+opaque «□각호해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□단위» : Quantity.Value → World → Entity → Prop
+opaque «□매립절차준용» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «□협의사항» : Quantity.Value → World → Entity → Prop
+opaque «검토시점□» : Quantity.Value → World → Entity → Prop
+opaque «대통령령으로정하는공용또는공공용으로사용하기위하여□로공유수면을매립하는것» : Quantity.Value → World → Entity → Prop
+opaque «변경승인일□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -529,8 +532,6 @@ opaque «경제성비교» : World → Entity → Entity → Prop
 
 opaque «작성» : World → Entity → Entity → Prop
 
-opaque «5년단위» : World → Entity → Entity → Prop
-
 opaque «해제» : World → Entity → Prop
 
 opaque «매립면허받다» : World → Entity → Entity → Prop
@@ -671,8 +672,6 @@ def «손실보상방법».delegated : Delegated Unit :=
 
 opaque «매립면허취득자손실» : World → Entity → Entity → Prop
 
-opaque «제31조각호해당» : World → Entity → Entity → Prop
-
 opaque «대통령» : World → Entity → Prop
 
 opaque «대통령령» : World → Entity → Prop
@@ -757,8 +756,6 @@ def «대통령령으로정하는공용또는공공용사용».delegated : Deleg
 
 opaque «매립기본계획무관» : World → Entity → Prop
 
-opaque «제35조매립절차준용» : World → Entity → Prop
-
 opaque «정부» : World → Entity → Prop
 
 opaque «정부사업» : World → Entity → Prop
@@ -833,8 +830,6 @@ opaque «관계행정기관장» : World → Entity → Prop
 
 opaque «소속공무원» : World → Entity → Entity → Prop
 
-opaque «제39조3항협의사항» : World → Entity → Entity → Prop
-
 opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
   { src := "L011186.A39_2.P1", instrument := "대통령령", what := "일괄협의회 개최 방법 및 절차" }
@@ -888,8 +883,6 @@ opaque «매각» : World → Entity → Entity → Entity → Prop
 opaque «대체설치» : World → Entity → Entity → Prop
 
 opaque «국가또는지방자치단체소유공공시설» : World → Entity → Prop
-
-opaque «제1호경우» : World → Entity → Prop
 
 opaque «국유수면수류» : World → Entity → Prop
 
@@ -1037,12 +1030,6 @@ opaque «청구거절» : World → Entity → Entity → Prop
 
 opaque «재평가매수청구» : World → Entity → Entity → Prop
 
-opaque «변경승인일1년이내» : World → Entity → Entity → Prop
-
-opaque «준용_제46조제4항» : World → Entity → Entity → Prop
-
-opaque «준용_제49조제6항» : World → Entity → Entity → Prop
-
 opaque «소유권변경등기신청» : World → Entity → Entity → Prop
 
 opaque «매립지소유권취득자» : World → Entity → Prop
@@ -1082,8 +1069,6 @@ opaque «인공구조물» : World → Entity → Prop
 opaque «제거개축수선원상회복조치» : World → Entity → Entity → Prop
 
 opaque «사유해당» : World → Entity → Entity → Prop
-
-opaque «제1호사유» : World → Entity → Prop
 
 opaque «매립면허취소의무» : World → Entity → Prop
 
@@ -1379,7 +1364,7 @@ def «공유수면매립관련권리자» : World → Entity → Prop :=
 
 --| 공유수면 관리 및 매립에 관한 법률 · L011186.A36.P1 · 정의 «소규모매립»
 def «소규모매립» : World → Entity → Prop :=
-  fun w x => («대통령령으로정하는공용또는공공용으로사용하기위하여1천제곱미터이하로공유수면을매립하는것» w x)
+  fun w x => («대통령령으로정하는공용또는공공용으로사용하기위하여□로공유수면을매립하는것» (.bound .le (.amount (mkRat 1000 1) "㎡")) w x)
 
 --| 공유수면 관리 및 매립에 관한 법률 · L011186 · 정의 «매립실시계획»
 def «매립실시계획» : World → Entity → Prop :=
@@ -1688,7 +1673,7 @@ def A19.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 조치명령 (e 는 x 가 y 에 대해 정지ㆍ개축ㆍ이전 등 조치 c 를 명하는 처분 사건), 취소처분 (e 는 허가 또는 협의 y 를 취소하는 처분 사건)
     act := fun w (x, y, i) => (∃ e : Entity, ((«조치명령» w e x y) ∨ (∃ e : Entity, («취소처분/3» w e x y))))
     --| 면제: -
-    exempt := fun w (x, y, i) => ¬ (∃ i : Entity, ((«위반사유» w i y) ∧ («제1호» w i))) }
+    exempt := fun w (x, y, i) => ¬ (∃ i : Entity, ((«위반사유» w i y) ∧ (Quantity.denotes w i (.ref "L011186.A19.P1.I1")))) }
 
 --| 공유수면 관리 및 매립에 관한 법률 · L011186.A19.P2 · 규범 N2 (obligation)
 --| [병렬 1/2] 고시 의무
@@ -1902,7 +1887,7 @@ def A24.N7 : NormB (Entity × Entity × Entity) :=
     --| 조건: 매립기본계획 (x 는 매립기본계획)
     cond := fun w (x, y, e) => («매립기본계획» w y)
     --| 행위: 5년단위 (작성 e 가 5년 단위로 이루어짐)
-    act := fun w (x, y, e) => («5년단위/1» w e) }
+    act := fun w (x, y, e) => («□단위» (.period { years := 5 }) w e) }
 
 --| 공유수면 관리 및 매립에 관한 법률 · L011186.A25.P1 · 규범 N1 (obligation)
 def A25.N1 : NormB (Entity × Entity × Entity) :=
@@ -2201,11 +2186,11 @@ def A32.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 매립면허취득자 (x 는 매립면허를 받은 자)
     subject := fun w (x, f, s) => («매립면허취득자» w x)
     --| 조건: 고시 (사건 e 로 사실 c 를 고시한다), 제31조각호해당 (x 가 고시 f 이후 제31조 각 호 중 하나에 해당하게 되었다)
-    cond := fun w (x, f, s) => ((«고시/1» w f) ∧ («제31조각호해당» w x f))
+    cond := fun w (x, f, s) => ((«고시/1» w f) ∧ («□각호해당» (.ref "L011186.A31") w x f))
     --| 행위: -
     act := fun w (x, f, s) => False
     --| 면제: 고시 (사건 e 로 사실 c 를 고시한다), 제31조각호해당 (x 가 고시 f 이후 제31조 각 호 중 하나에 해당하게 되었다)
-    exempt := fun w (x, f, s) => (∃ g : Entity, ((«고시/1» w g) ∧ («제31조각호해당» w x g))) }
+    exempt := fun w (x, f, s) => (∃ g : Entity, ((«고시/1» w g) ∧ («□각호해당» (.ref "L011186.A31") w x g))) }
 
 --| 공유수면 관리 및 매립에 관한 법률 · L011186.A33 · 규범 N1 (obligation)
 --| 고시 방법은 대통령령(L011293)에 위임; 참조 해소: 대통령령으로 정하는 바에 따라
@@ -2298,7 +2283,7 @@ def A35.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, e) => («승인자» w x)
     --| 조건: 준공검사완료 (x 의 매립공사에 대한 준공검사 e 가 끝났다), 매립지 (x 는 공유수면 매립으로 생긴 토지)
-    cond := fun w (x, i, e) => (((«준공검사완료» w e x) ∧ («매립지» w i) ∧ («제46조제1항제3호해당» w i)) ∨ («제46조제1항제4호해당» w i))
+    cond := fun w (x, i, e) => (((«준공검사완료» w e x) ∧ («매립지» w i) ∧ («□해당» (.ref "L011186.A46.P1.I3") w i)) ∨ («□해당» (.ref "L011186.A46.P1.I4") w i))
     --| 행위: 소유권취득 (x 가 매립지 y 의 소유권을 취득한다)
     act := fun w (x, i, e) => ((«소유권취득» w e x) ∧ Sym.«대상» w e i) }
 
@@ -2312,7 +2297,7 @@ def A36.N1 : NormB (Entity × Entity) :=
     --| 조건: 대통령령으로정하는공용또는공공용사용 (x 를 y 의 용도로 사용), 소규모매립 (x 는 소규모매립)
     cond := fun w (x, i) => ((«대통령령으로정하는공용또는공공용사용» w x i) ∧ («소규모매립» w i))
     --| 행위: 매립 (x 는 공유수면의 매립 행위), 제35조매립절차준용 (x 는 제35조(제28조제4항·제5항 제외)에 따라 매립)
-    act := fun w (x, i) => ((«매립» w i) ∧ («제35조매립절차준용» w i))
+    act := fun w (x, i) => ((«매립» w i) ∧ («□매립절차준용» (.ref "L011186.A35") w i))
     --| 면제: -
     exempt := fun w (x, i) => False }
 
@@ -2471,7 +2456,7 @@ def A39_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 관계행정기관장 (x 는 관계 행정기관의 장), 협의요청받음 (x 는 제39조제3항에 따라 매립면허관청으로부터 협의요청을 받은 관계 행정기관의 장)
     subject := fun w (x, e, y, k) => ((«관계행정기관장» w x) ∧ («협의요청받음» w x k))
     --| 조건: 협의요청 (e 는 매립면허관청이 관계 행정기관의 장에게 협의를 요청하는 사건, c 는 그 협의 대상 사항), 제39조3항협의사항 (c 는 제39조제3항의 협의 대상이 되는 사항)
-    cond := fun w (x, e, y, k) => (∃ c : Entity, ((«협의요청» w k c) ∧ («제39조3항협의사항/1» w c)))
+    cond := fun w (x, e, y, k) => (∃ c : Entity, ((«협의요청» w k c) ∧ («□협의사항» (.ref "L011186.A39.P3") w c)))
     --| 행위: 일괄협의회참석 (e 는 소속 공무원을 일괄협의회에 참석하게 하는 사건, y 는 그 공무원), 소속공무원 (y 는 x 기관의 소속 공무원)
     act := fun w (x, e, y, k) => (∃ e : Entity, ((«일괄협의회참석» w e y) ∧ Sym.«행위자» w e x ∧ («소속공무원» w x y) ∧ Sym.«대상» w e y)) }
 
@@ -2845,7 +2830,7 @@ def A50.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, d) => («매수청구자» w x)
     --| 조건: 재평가매립지 (사건 e 로 매립지 i 가 변경할 매립목적을 기준으로 재평가됨), 재평가매립지소유권취득 (x 가 재평가매립지 y 의 소유권을 취득한다), 국가 (x 는 국가 (대한민국)), 변경승인일1년이내 (사건 a 로부터 e 까지 1년 이내)
-    cond := fun w (x, d) => (∃ a e : Entity, ((«재평가매립지/1» w d) ∧ (∃ auto23 : Entity, ((«국가» w auto23) ∧ («재평가매립지소유권취득» w auto23 d))) ∧ («변경승인일1년이내» w a e)))
+    cond := fun w (x, d) => (∃ a e : Entity, ((«재평가매립지/1» w d) ∧ (∃ auto23 : Entity, ((«국가» w auto23) ∧ («재평가매립지소유권취득» w auto23 d))) ∧ («변경승인일□» (.bound .le (.period { years := 1 })) w a e)))
     --| 행위: 재평가매수청구 (x 가 재평가매립지 y 의 매수를 청구함)
     act := fun w (x, d) => («재평가매수청구» w x d) }
 
@@ -2882,7 +2867,7 @@ def A52.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 매립면허관청 (x 는 매립면허를 한 관청)
     subject := fun w (x, i, s) => («매립면허관청» w x)
     --| 조건: 사유해당 (사유 c 가 제1항 각 호 중 하나에 해당함), 제1호사유 (x 는 제1호 사유 (거짓·부정 방법으로 매립면허 취득))
-    cond := fun w (x, i, s) => (∃ c : Entity, ((«사유해당» w c i) ∧ («제1호사유» w c)))
+    cond := fun w (x, i, s) => (∃ c : Entity, ((«사유해당» w c i) ∧ («□사유» (.ref "L011186.A52.P1.I1") w c)))
     --| 행위: 취소처분사건 (e 는 개체 x 에 대한 매립면허 또는 승인 y 의 취소 사건)
     act := fun w (x, i, s) => (∃ e : Entity, ((«취소처분사건» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 대체 이행: -
@@ -3032,7 +3017,7 @@ def A54.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 면제신청 (x 가 y 에 대해 원상회복 의무 면제를 신청한다), 면제신청접수 (사건 a 가 면제신청 접수 사건이다)
     cond := fun w (x, y, a, e) => (∃ k : Entity, ((«면제신청» w y k) ∧ («면제신청접수» w a) ∧ Sym.«행위자» w a x))
     --| 행위: 알림 (면제 여부를 알리는 사건), 20일이내 (사건 a 로부터 e 까지 20일 이내)
-    act := fun w (x, y, a, e) => (∃ k : Entity, (∃ e : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ (Sym.timely "20일 이내" "L011186.A54.P5" w a e)))) }
+    act := fun w (x, y, a, e) => (∃ k : Entity, (∃ e : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e k ∧ (Quantity.span .le ({ days := 20 }) w a e)))) }
 
 --| 공유수면 관리 및 매립에 관한 법률 · L011186.A54.P6 · 규범 N6 (power)
 def A54.N6 : NormB (Entity × Entity) :=
@@ -3342,7 +3327,7 @@ def A61.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공유수면점용사용허가 (x 는 공유수면 점용ㆍ사용허가 또는 협의ㆍ승인 (점용ㆍ사용허가 정의어)), 피해발생예상 (권리 c 에 대해 피해가 발생 또는 예상됨 (사건 e))
     cond := fun w (x, e, c) => ((«공유수면점용사용허가» w x) ∧ («피해발생예상» w e c))
     --| 행위: 타당성검토 (e 는 조항 c 의 타당성 검토 사건), 검토시점4년 (이 법 시행일부터 매 4년이 되는 시점까지)
-    act := fun w (x, e, c) => (∃ e2 : Entity, ((«타당성검토» w e2 c) ∧ Sym.«행위자» w e2 x ∧ («검토시점4년/1» w e2))) }
+    act := fun w (x, e, c) => (∃ e2 : Entity, ((«타당성검토» w e2 c) ∧ Sym.«행위자» w e2 x ∧ («검토시점□» (.period { years := 4 }) w e2))) }
 
 --| 공유수면 관리 및 매립에 관한 법률 · L011186.A61.P2 · 규범 N2 (obligation)
 def A61.N2 : NormB (Entity × Entity × Entity) :=
@@ -3365,7 +3350,7 @@ def A61.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 피해발생예상 (권리 c 에 대해 피해가 발생 또는 예상됨 (사건 e))
     cond := fun w (x, e, c) => («피해발생예상» w e c)
     --| 행위: 타당성검토 (e 는 조항 c 의 타당성 검토 사건), 검토시점4년 (이 법 시행일부터 매 4년이 되는 시점까지)
-    act := fun w (x, e, c) => (∃ e2 : Entity, ((«타당성검토» w e2 c) ∧ Sym.«행위자» w e2 x ∧ («검토시점4년/1» w e2))) }
+    act := fun w (x, e, c) => (∃ e2 : Entity, ((«타당성검토» w e2 c) ∧ Sym.«행위자» w e2 x ∧ («검토시점□» (.period { years := 4 }) w e2))) }
 
 --| 공유수면 관리 및 매립에 관한 법률 · L011186.A65 · 규범 N1 (declaration)
 def A65.N1 : NormB (Entity × Entity × Entity) :=
@@ -3398,7 +3383,8 @@ def A63.I1 : SanctionB :=
     --| 부과 요건: 매립공사착수 (x 가 매립공사 e 를 착수함), 매립실시계획승인 (x 는 매립면허취득자에 대한 매립실시계획 승인)
     trigger := fun w x => (∃ e : Entity, ((«매립공사착수/1» w e) ∧ Sym.«행위자» w e x ∧ ¬ (∃ s : Entity, ((«매립실시계획승인» w s) ∧ Sym.«행위자» w s x))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 공유수면 관리 및 매립에 관한 법률 · L011186.A63.I2 · 징역 (필수, 법원)
 def A63.I2 : SanctionB :=
@@ -3408,7 +3394,8 @@ def A63.I2 : SanctionB :=
     --| 부과 요건: 인공구조물설치 (x 가 매립지 i 에 건축물·시설물 등 인공구조물을 설치함), 준공검사전사용허가 (e 는 x 가 받은 준공검사 전 사용허가)
     trigger := fun w x => (∃ e i : Entity, ((«인공구조물설치» w e i) ∧ Sym.«행위자» w e x ∧ ¬ (∃ p : Entity, ((«준공검사전사용허가/1» w p) ∧ Sym.«행위자» w p x))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 공유수면 관리 및 매립에 관한 법률 · L011186.A63.I3 · 징역 (필수, 법원)
 def A63.I3 : SanctionB :=
@@ -3418,7 +3405,8 @@ def A63.I3 : SanctionB :=
     --| 부과 요건: 매립지사용 (x 가 매립지 i 를 사용함), 준공검사받음 (x 가 매립지 i 에 대해 준공검사를 받음)
     trigger := fun w x => (∃ i : Entity, ((«매립지사용» w x i) ∧ ¬ (∃ c : Entity, («준공검사받음» w c i))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 공유수면 관리 및 매립에 관한 법률 · L011186.A63.I4 · 징역 (필수, 법원)
 def A63.I4 : SanctionB :=
@@ -3428,7 +3416,8 @@ def A63.I4 : SanctionB :=
     --| 부과 요건: 매립목적변경 (x 가 매립목적을 변경함), 매립목적변경승인 (x 가 매립목적 변경승인을 받음)
     trigger := fun w x => (∃ e i : Entity, ((«매립목적변경» w e i) ∧ Sym.«행위자» w e x ∧ ¬ (∃ s : Entity, ((«매립목적변경승인/1» w s) ∧ Sym.«행위자» w s x))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 공유수면 관리 및 매립에 관한 법률 · L011186.A63.I5 · 징역 (필수, 법원)
 def A63.I5 : SanctionB :=
@@ -3438,7 +3427,8 @@ def A63.I5 : SanctionB :=
     --| 부과 요건: 원상회복명령이행 (x 가 원상회복 명령 e 를 따름)
     trigger := fun w x => (∃ m : Entity, ((«원상회복명령이행» w m x) ∧ ¬ (∃ f : Entity, («원상회복명령이행» w f x))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 공유수면 관리 및 매립에 관한 법률 · L011186.A64.I1 · 형벌 (필수, 법원)
 def A64.I1 : SanctionB :=
@@ -3448,7 +3438,8 @@ def A64.I1 : SanctionB :=
     --| 부과 요건: 명령따름 (x 가 명령 i 를 따른다)
     trigger := fun w x => (∃ i : Entity, ¬ («명령따름» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공유수면 관리 및 매립에 관한 법률 · L011186.A64.I1_2 · 형벌 (필수, 법원)
 def A64.I1_2 : SanctionB :=
@@ -3458,7 +3449,8 @@ def A64.I1_2 : SanctionB :=
     --| 부과 요건: 변경허가 (점용ㆍ사용 기간의 변경허가 사건)
     trigger := fun w x => (∃ i : Entity, ¬ («변경허가/2» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공유수면 관리 및 매립에 관한 법률 · L011186.A64.I2 · 형벌 (필수, 법원)
 def A64.I2 : SanctionB :=
@@ -3468,7 +3460,8 @@ def A64.I2 : SanctionB :=
     --| 부과 요건: 타인점용하게함 (x 가 공유수면 i 를 타인 y 에게 점용·사용하게 했다)
     trigger := fun w x => (∃ i : Entity, (∃ y : Entity, («타인점용하게함» w x i y)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공유수면 관리 및 매립에 관한 법률 · L011186.A64.I3 · 형벌 (필수, 법원)
 def A64.I3 : SanctionB :=
@@ -3478,7 +3471,8 @@ def A64.I3 : SanctionB :=
     --| 부과 요건: 명령따름 (x 가 명령 i 를 따른다)
     trigger := fun w x => (∃ i : Entity, ¬ («명령따름» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공유수면 관리 및 매립에 관한 법률 · L011186.A64.I4 · 형벌 (필수, 법원)
 def A64.I4 : SanctionB :=
@@ -3488,7 +3482,8 @@ def A64.I4 : SanctionB :=
     --| 부과 요건: 명령따름 (x 가 명령 i 를 따른다)
     trigger := fun w x => (∃ i : Entity, ¬ («명령따름» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 공유수면 관리 및 매립에 관한 법률 · L011186 · 간주 «해제된 것»
 def A25.P2 : Deeming :=

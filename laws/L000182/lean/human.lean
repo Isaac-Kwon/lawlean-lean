@@ -69,6 +69,9 @@ opaque «피해자가정폭력/1» : World → Entity → Prop
 opaque «피해자등/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 
+opaque «□통지» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+
 opaque «예방» : World → Entity → Entity → Prop
 
 opaque «보호지원» : World → Entity → Entity → Prop
@@ -78,8 +81,6 @@ opaque «권리» : World → Entity → Prop
 opaque «존엄안전보장권리» : World → Entity → Prop
 
 opaque «범죄» : World → Entity → Prop
-
-opaque «18세미만» : World → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
 
@@ -355,8 +356,6 @@ opaque «인가보호시설장» : World → Entity → Prop
 
 opaque «시설입소» : World → Entity → Entity → Prop
 
-opaque «제1항제3호해당» : World → Entity → Prop
-
 opaque «지체없이기한» : World → Entity → Entity → Prop
 
 opaque «본인» : World → Entity → Entity → Prop
@@ -486,8 +485,6 @@ opaque «채널별송출» : World → Entity → Entity → Prop
 opaque «독자제작» : World → Entity → Entity → Prop
 
 opaque «협조요청» : World → Entity → Entity → Prop
-
-opaque «제1항홍보영상» : World → Entity → Prop
 
 opaque «배포» : World → Entity → Prop
 
@@ -769,7 +766,7 @@ def A2.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 아동 (x 는 18세 미만인 자), 18세미만 (x 는 18세 미만이다)
-    act := fun w x => (∀ x : Entity, ((«아동» w x) ↔ («18세미만» w x))) }
+    act := fun w x => (∀ x : Entity, ((«아동» w x) ↔ (Quantity.ageIs .lt 18 w x))) }
 
 --| 가정폭력방지 및 피해자보호 등에 관한 법률 · L000182.A4.P1.I1 · 규범 N1 (obligation)
 --| 주체 국가·지방자치단체 공동 의무
@@ -1241,7 +1238,7 @@ def A5.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고 (사건 e: 신고인 x 가 시장·군수·구청장 y 에게 신고), 신고접수일 (신고 a 가 접수된 시점 (기산점))
     cond := fun w (x, a, e) => (∃ a : Entity, ((«신고/1» w a) ∧ Sym.«상대방» w a x ∧ («신고접수일» w a a)))
     --| 행위: 신고수리통지 (사건 e: 시장·군수·구청장이 신고인에게 신고수리 여부 또는 처리기간 연장을 통지), 10일이내통지 (사건 a(신고)에서 e(통지)까지 10일 이내)
-    act := fun w (x, a, e) => (∃ e : Entity, ((«신고수리통지/1» w e) ∧ Sym.«행위자» w e x ∧ (Sym.timely "신고를 받은 날부터 10일 이내(변경신고 5일 이내)" "L000182.A5.P3" w a e))) }
+    act := fun w (x, a, e) => (∃ e : Entity, ((«신고수리통지/1» w e) ∧ Sym.«행위자» w e x ∧ («□통지» (.bound .le (.period { days := 10 })) w a e))) }
 
 --| 가정폭력방지 및 피해자보호 등에 관한 법률 · L000182.A5.P4 · 규범 N5 (permission)
 --| ‘외국인, 장애인 등’의 ‘장애인’은 장애인복지법 정의 차용 후보(ext)
@@ -1347,7 +1344,7 @@ def A7_3.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 인가보호시설장 (x 는 제7조제2항에 따라 인가받은 보호시설의 장)
     subject := fun w (x, y, e) => («인가보호시설장» w x)
     --| 조건: 제1항제3호해당 (x 는 제1항제3호에 해당하는 자이다), 시설입소 (사건 e 에서 시설장 x 가 개체 y 를 입소시킨다)
-    cond := fun w (x, y, e) => ((«제1항제3호해당» w y) ∧ («시설입소/3» w e x y))
+    cond := fun w (x, y, e) => ((«□해당» (.ref "L000182.A7_3.P1.I3") w y) ∧ («시설입소/3» w e x y))
     --| 행위: 입소승인 (사건 e 에서 시장·군수·구청장 x 가 입소자 y 에 대한 승인을 한다), 지체없이기한 (사건 e 가 지체 없이 이루어짐 (시간 불확정, 사건 a 에서 e 까지))
     act := fun w (x, y, e) => (∃ z : Entity, (∃ e2 : Entity, ((«입소승인» w e2 z y) ∧ («지체없이기한/1» w e2)))) }
 

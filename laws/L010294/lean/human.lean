@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010294
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «50년» : World → Entity → Prop
 opaque «개발관리방법» : World → Entity → Entity → Prop
 opaque «개발사업시행/1» : World → Entity → Prop
 opaque «갱신기간» : World → Entity → Prop
@@ -108,6 +106,9 @@ opaque «협의» : World → Entity → Prop
 opaque «협조/2» : World → Entity → Entity → Prop
 opaque «회계» : World → Entity → Prop
 opaque «후보자격» : World → Entity → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -351,8 +352,6 @@ opaque «전남광주장» : World → Entity → Prop
 
 opaque «민간단체사업자» : World → Entity → Prop
 
-opaque «기간3년이내» : World → Entity → Prop
-
 opaque «대통령» : World → Entity → Prop
 
 opaque «대통령령» : World → Entity → Prop
@@ -386,8 +385,6 @@ opaque «해제심의» : World → Entity → Entity → Prop
 opaque «기준요구» : World → Entity → Entity → Entity → Prop
 
 opaque «이행기간» : World → Entity → Entity → Prop
-
-opaque «기간6개월이내» : World → Entity → Prop
 
 opaque «기간연장» : World → Entity → Entity → Entity → Prop
 
@@ -937,10 +934,6 @@ opaque «징역» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «허가등받음» : World → Entity → Entity → Prop
-
-opaque «제50조1항1호위반» : World → Entity → Entity → Prop
-
-opaque «제50조1항3호위반» : World → Entity → Entity → Prop
 
 opaque «기초조사거부방해» : World → Entity → Entity → Prop
 
@@ -1657,7 +1650,7 @@ def A15.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 부정수급 (y 가 거짓이나 부정한 방법으로 자금 c 를 받았다), 사업미개시 (y 가 사업 c 를 대통령령 시기에 시작하지 못하였거나 중도 포기), 목적외사용 (y 가 자금 c 를 다른 용도로 사용했다), 중복지원 (y 가 이 법 자금을 받은 사업 c 에 다른 법령 지원을 중복으로 받았다), 준용회수사유
     cond := fun w (x, y, c, k) => ((«부정수급» w y c) ∨ («사업미개시» w y c) ∨ («목적외사용» w y c) ∨ («중복지원» w y c) ∨ («준용회수사유» w y c))
     --| 행위: 자금제한 (사건 e 에서 주체 x 가 상대 y 의 자금 c 지원·융자를 기간 k 동안 제한한다), 기간3년이내 (k 의 기간이 3년 이내의 범위)
-    act := fun w (x, y, c, k) => (∃ e : Entity, ((«자금제한/5» w e x y c k) ∧ («기간3년이내» w k))) }
+    act := fun w (x, y, c, k) => (∃ e : Entity, ((«자금제한/5» w e x y c k) ∧ («기간□» (.bound .le (.period { years := 3 })) w k))) }
 
 --| 아시아문화중심도시 조성에 관한 특별법 · L010294.A16.P1 · 규범 N1 (permission)
 --| 지정 가능 지역은 제1호 투자자 희망 지역 또는 제2호 투자유치촉진지역조건 충족 지역 중 하나; 전남광주통합특별시장 협의 필요
@@ -1738,7 +1731,7 @@ def A17.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 투자진흥지구 (x 는 투자진흥지구이다 (제16조제1항에 따라 지정된 지역)), 해제됨 (x 는 투자진흥지구의 지정이 해제된 상태이다)
     cond := fun w (x, i, k, e, b) => (∃ j : Entity, ((«투자진흥지구» w j) ∧ («해제됨» w j) ∧ («해제원인» w x j i)))
     --| 행위: 기준요구 (사건 e 에서 x 가 y 에게 기간 k 안에 기준 c 를 갖출 것을 요구한다), 이행기간 (기간 k 는 투자자 y 에 대해 정해진 기준 이행기간이다), 기간6개월이내 (k 의 기간이 6개월 이내의 범위이다)
-    act := fun w (x, i, k, e, b) => (∃ e k : Entity, ((«기준요구» w e x b) ∧ («이행기간» w k b) ∧ («기간6개월이내» w k)))
+    act := fun w (x, i, k, e, b) => (∃ e k : Entity, ((«기준요구» w e x b) ∧ («이행기간» w k b) ∧ («기간□» (.bound .le (.period { months := 6 })) w k)))
     --| 면제: 정당한사유 (정당한 사유), 기간연장 (사건 e 에서 x 가 이행기간 k 를 연장한다 (한 차례, 당초 이행기간 초과 불가))
     exempt := fun w (x, i, k, e, b) => (∃ b : Entity, ((OT.evaluative "정당한 사유" "L010294.A6.P2" w b) ∧ («기간연장» w e x k))) }
 
@@ -1776,7 +1769,7 @@ def A19.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 국유공유재산 (x 는 국가 또는 지방자치단체가 소유하는 토지·공장 그 밖의 국·공유재산(토지등)), 임대 (사건 e 는 토지등을 사용·수익 또는 대부하게 하는 임대 행위)
     cond := fun w (x, i, e) => ((«국유공유재산» w i) ∧ («임대» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지)), 임대기간 (기간 c 가 임대 e 의 임대기간)
-    act := fun w (x, i, e) => (∃ c : Entity, ((«기간» w c) ∧ («임대기간» w c e) ∧ (∃ auto5 : Entity, ((«50년» w auto5) ∧ («기한이내» w c auto5))))) }
+    act := fun w (x, i, e) => (∃ c : Entity, ((«기간» w c) ∧ («임대기간» w c e) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 50 })) ∧ («기한이내» w c auto5))))) }
 
 --| 아시아문화중심도시 조성에 관한 특별법 · L010294.A19.P2 · 규범 N3 (power)
 --| 갱신 가능
@@ -1800,7 +1793,7 @@ def A19.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 갱신 (사건 e 는 임대기간을 갱신하는 행위)
     cond := fun w (x, e, c) => ((«갱신» w e) ∧ Sym.«대상» w e c)
     --| 행위: -
-    act := fun w (x, e, c) => (∀ g : Entity, (((«갱신기간» w g) ∧ («갱신기간of» w g e)) → (∃ auto6 : Entity, ((«50년» w auto6) ∧ («기한이내» w g auto6))))) }
+    act := fun w (x, e, c) => (∀ g : Entity, (((«갱신기간» w g) ∧ («갱신기간of» w g e)) → (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 50 })) ∧ («기한이내» w g auto6))))) }
 
 --| 아시아문화중심도시 조성에 관한 특별법 · L010294.A19.P3 · 규범 N5 (power)
 --| 국유재산법·공유재산법 특례
@@ -2259,7 +2252,7 @@ def A36.N2 : NormB (Entity × Entity) :=
     --| 주체: 사업시행자지정 (x 가 사업 y 의 시행자로 지정됨)
     subject := fun w (x, y) => («사업시행자지정» w x y)
     --| 조건: 시행승인 (사건 e 에서 개체 b 에 대한 조성사업 시행승인), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    cond := fun w (x, y) => (¬ («시행승인» w x y) ∧ (∃ auto13 : Entity, ((«2년» w auto13) ∧ («기한» w auto13 y))))
+    cond := fun w (x, y) => (¬ («시행승인» w x y) ∧ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { years := 2 })) ∧ («기한» w auto13 y))))
     --| 행위: 사업시행자효력 (x 는 사업시행자로서의 효력을 가짐)
     act := fun w (x, y) => ¬ («사업시행자효력» w x)
     --| 면제: 시행승인 (사건 e 에서 개체 b 에 대한 조성사업 시행승인)
@@ -2682,9 +2675,10 @@ def A52.P1 : SanctionB :=
     --| 주체: -
     subject := fun w x => (∃ b : Entity, Sym.«행위자» w b x)
     --| 부과 요건: 제50조1항1호위반 (x 가 제50조제1항제1호 규정을 위반하는 행위 i), 허가등받음 (x 가 사건 e 에 관하여 허가 등을 받음)
-    trigger := fun w x => (∃ i : Entity, ((«제50조1항1호위반» w x i) ∧ ¬ («허가등받음» w x i)))
+    trigger := fun w x => (∃ i : Entity, ((«□위반» (.ref "L010294.A50.P1.I1") w x i) ∧ ¬ («허가등받음» w x i)))
     capOk := fun w x m => (True → m ≤ 2)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 아시아문화중심도시 조성에 관한 특별법 · L010294.A52.P1 · 벌금 (필수, 법원)
 def A52.P1_2 : SanctionB :=
@@ -2692,9 +2686,10 @@ def A52.P1_2 : SanctionB :=
     --| 주체: -
     subject := fun w x => (∃ b : Entity, Sym.«행위자» w b x)
     --| 부과 요건: 제50조1항1호위반 (x 가 제50조제1항제1호 규정을 위반하는 행위 i), 허가등받음 (x 가 사건 e 에 관하여 허가 등을 받음)
-    trigger := fun w x => (∃ i : Entity, ((«제50조1항1호위반» w x i) ∧ ¬ («허가등받음» w x i)))
+    trigger := fun w x => (∃ i : Entity, ((«□위반» (.ref "L010294.A50.P1.I1") w x i) ∧ ¬ («허가등받음» w x i)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 아시아문화중심도시 조성에 관한 특별법 · L010294.A52.P2 · 징역 (필수, 법원)
 def A52.P2 : SanctionB :=
@@ -2702,9 +2697,10 @@ def A52.P2 : SanctionB :=
     --| 주체: -
     subject := fun w x => (∃ b : Entity, Sym.«행위자» w b x)
     --| 부과 요건: 제50조1항3호위반 (x 가 제50조제1항제3호 규정을 위반하는 행위 i)
-    trigger := fun w x => (∃ i : Entity, («제50조1항3호위반» w x i))
+    trigger := fun w x => (∃ i : Entity, («□위반» (.ref "L010294.A50.P1.I3") w x i))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 아시아문화중심도시 조성에 관한 특별법 · L010294.A52.P2 · 벌금 (필수, 법원)
 def A52.P2_2 : SanctionB :=
@@ -2712,9 +2708,10 @@ def A52.P2_2 : SanctionB :=
     --| 주체: -
     subject := fun w x => (∃ b : Entity, Sym.«행위자» w b x)
     --| 부과 요건: 제50조1항3호위반 (x 가 제50조제1항제3호 규정을 위반하는 행위 i)
-    trigger := fun w x => (∃ i : Entity, («제50조1항3호위반» w x i))
+    trigger := fun w x => (∃ i : Entity, («□위반» (.ref "L010294.A50.P1.I3") w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 아시아문화중심도시 조성에 관한 특별법 · L010294.A54.P1.I2 · 과태료 (필수, 부과권자)
 def A54.P1.I2 : SanctionB :=
@@ -2724,7 +2721,8 @@ def A54.P1.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A37.N4 w (x, i, k, a)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 아시아문화중심도시 조성에 관한 특별법 · L010294.A54.P1.I3 · 과태료 (필수, 부과권자)
 def A54.P1.I3 : SanctionB :=
@@ -2734,7 +2732,8 @@ def A54.P1.I3 : SanctionB :=
     --| 부과 요건: 허위보고 (x 가 제51조제4항에 따른 보고를 하지 않거나 허위로 함)
     trigger := fun w x => (∃ i : Entity, («허위보고» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 아시아문화중심도시 조성에 관한 특별법 · L010294 · 간주 «외국인투자»
 def A25.P4 : Deeming :=

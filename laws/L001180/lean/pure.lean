@@ -7,6 +7,8 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001180
 open Lawlean Lawlean.Sym
 
+opaque ChongtonsuQ : Quantity.Value → World → Entity → Prop
+
 opaque Seonbak : World → Entity → Prop
 
 opaque Jeokyongdaesang : World → Entity → Prop
@@ -16,10 +18,6 @@ opaque Giseon : World → Entity → Prop
 opaque Beomseon : World → Entity → Prop
 
 opaque Buseon : World → Entity → Prop
-
-opaque Chongtonsu20tonisang : World → Entity → Prop
-
-opaque Chongtonsu100tonisang : World → Entity → Prop
 
 opaque Seonbakgyeryuyongbuseon : World → Entity → Prop
 
@@ -68,7 +66,7 @@ def A2.N1 : NormB (Entity) :=
   { src := "L001180.A2"
     kind := .declaration
     subject := fun w x => True
-    cond := fun w x => (((Giseon w x) ∧ (Chongtonsu20tonisang w x)) ∨ ((Beomseon w x) ∧ (Chongtonsu20tonisang w x)) ∨ ((Buseon w x) ∧ (Chongtonsu100tonisang w x)))
+    cond := fun w x => (((Giseon w x) ∧ (ChongtonsuQ (.bound .ge (.amount (mkRat 20 1) "t")) w x)) ∨ ((Beomseon w x) ∧ (ChongtonsuQ (.bound .ge (.amount (mkRat 20 1) "t")) w x)) ∨ ((Buseon w x) ∧ (ChongtonsuQ (.bound .ge (.amount (mkRat 100 1) "t")) w x)))
     act := fun w x => (Jeokyongdaesang w x)
     exempt := fun w x => ((Buseon w x) ∧ (Seonbakgyeryuyongbuseon w x)) }
 

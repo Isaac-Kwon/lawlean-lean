@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014426
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «공표/1» : World → Entity → Prop
 opaque «관계기관장» : World → Entity → Prop
 opaque «관계지방자치단체장» : World → Entity → Prop
@@ -28,8 +27,6 @@ opaque «수행/1» : World → Entity → Prop
 opaque «시범사업지원/3» : World → Entity → Entity → Entity → Prop
 opaque «시범사업참여자/1» : World → Entity → Prop
 opaque «시범사업추진/3» : World → Entity → Entity → Entity → Prop
-opaque «시점_만료2개월전» : World → Entity → Entity → Prop
-opaque «시점_만료후30일이내» : World → Entity → Entity → Prop
 opaque «시행/1» : World → Entity → Prop
 opaque «실증특례/2» : World → Entity → Entity → Prop
 opaque «실증특례부여취소자» : World → Entity → Prop
@@ -60,6 +57,9 @@ opaque «평가» : World → Entity → Prop
 opaque «한차례» : World → Entity → Prop
 opaque «현황조사/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
+
+opaque «시점_만료□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «시점_만료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «예산확보» : World → Entity → Entity → Prop
 
@@ -1260,7 +1260,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, e) => («연장요청» w x i)
     --| 행위: 신청 (x 는 법원에 대한 신청), 국토교통부장관 (x 는 국토교통부장관)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ (Sym.«상대방» w e x ∧ («국토교통부장관» w x)) ∧ Sym.«대상» w e i ∧ («시점_만료2개월전» w e i))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ (Sym.«상대방» w e x ∧ («국토교통부장관» w x)) ∧ Sym.«대상» w e i ∧ («시점_만료□전» (.period { months := 2 }) w e i))) }
 
 --| 모빌리티 혁신 및 활성화 지원에 관한 법률 · L014426.A14.P3 · 규범 N3 (permission)
 def A14.N3 : NormB (Entity × Entity × Entity) :=
@@ -1271,7 +1271,7 @@ def A14.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, e) => True
     --| 행위: 정비요청 (사건 e 로 법령 정비를 요청), 국토교통부장관 (x 는 국토교통부장관), 사업결과 (c 는 실증특례 i 의 적용 및 사업 결과)
-    act := fun w (x, i, e) => (∃ c : Entity, (∃ e : Entity, ((«정비요청/1» w e) ∧ Sym.«행위자» w e x ∧ (Sym.«상대방» w e x ∧ («국토교통부장관» w x)) ∧ Sym.«대상» w e i ∧ (Sym.«내용» w e i ∧ («사업결과» w c i)) ∧ («시점_만료2개월전» w e i)))) }
+    act := fun w (x, i, e) => (∃ c : Entity, (∃ e : Entity, ((«정비요청/1» w e) ∧ Sym.«행위자» w e x ∧ (Sym.«상대방» w e x ∧ («국토교통부장관» w x)) ∧ Sym.«대상» w e i ∧ (Sym.«내용» w e i ∧ («사업결과» w c i)) ∧ («시점_만료□전» (.period { months := 2 }) w e i)))) }
 
 --| 모빌리티 혁신 및 활성화 지원에 관한 법률 · L014426.A14.P4 · 규범 N4 (declaration)
 def A14.N4 : NormB (Entity × Entity × Entity) :=
@@ -1315,7 +1315,7 @@ def A14.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, e) => («유효기간만료» w i)
     --| 행위: 제출 (사건 e 로 자료를 기관에 제출), 국토교통부장관 (x 는 국토교통부장관), 사업결과 (c 는 실증특례 i 의 적용 및 사업 결과)
-    act := fun w (x, i, e) => (∃ y : Entity, (∃ e c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (Sym.«상대방» w e y ∧ («국토교통부장관» w y)) ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («사업결과» w c i) ∧ («시점_만료후30일이내» w e i))))
+    act := fun w (x, i, e) => (∃ y : Entity, (∃ e c : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (Sym.«상대방» w e y ∧ («국토교통부장관» w y)) ∧ Sym.«대상» w e i ∧ Sym.«내용» w e c ∧ («사업결과» w c i) ∧ («시점_만료후□» (.bound .le (.period { days := 30 })) w e i))))
     --| 면제: 정비요청자 (x 가 실증특례 i 에 대해 법령 정비를 요청한 자)
     exempt := fun w (x, i, e) => («정비요청자» w x i) }
 
@@ -1473,7 +1473,7 @@ def A19.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (위원 x 의 임기는 기간 y)
-    act := fun w x => (∃ auto5 : Entity, ((«2년» w auto5) ∧ («임기» w x auto5))) }
+    act := fun w x => (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 2 })) ∧ («임기» w x auto5))) }
 
 --| 모빌리티 혁신 및 활성화 지원에 관한 법률 · L014426.A19.P3 · 규범 N5 (permission)
 def A19.N5 : NormB (Entity) :=
@@ -1482,7 +1482,7 @@ def A19.N5 : NormB (Entity) :=
     --| 주체: 위촉위원 (x 는 위원장이 위촉하는 모빌리티 분야 학식·경험자)
     subject := fun w x => («위촉위원» w x)
     --| 조건: 임기 (위원 x 의 임기는 기간 y)
-    cond := fun w x => (∃ auto6 : Entity, ((«2년» w auto6) ∧ («임기» w x auto6)))
+    cond := fun w x => (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 2 })) ∧ («임기» w x auto6)))
     --| 행위: 연임 (사건 e 로 위원 x 가 연임된다)
     act := fun w x => (∃ auto7 : Entity, ((«한차례» w auto7) ∧ («연임» w x auto7))) }
 
@@ -1661,7 +1661,8 @@ def A27.P1 : SanctionB :=
     --| 부과 요건: 부정방법 (x 가 거짓 또는 부정한 방법을 쓴 상태), 실증특례부여 (x 가 실증특례 i 를 부여받은 자), 실증특례 (x 는 실증특례)
     trigger := fun w x => (∃ e : Entity, ((«부정방법» w x) ∧ («실증특례부여» w e x) ∧ (∃ d : Entity, ((«실증특례» w d) ∧ Sym.«대상» w e d))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 모빌리티 혁신 및 활성화 지원에 관한 법률 · L014426 · 간주 «공무원»
 def A26 : Deeming :=

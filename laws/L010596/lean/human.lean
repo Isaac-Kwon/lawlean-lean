@@ -7,15 +7,8 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010596
 open Lawlean Lawlean.Sym
 
-opaque «10일범위» : World → Entity → Prop
-opaque «10일이내» : World → Entity → Prop
-opaque «1년» : World → Entity → Prop
-opaque «1회한정» : World → Entity → Prop
 opaque «3해리지점» : World → Entity → Prop
 opaque «3호행위» : World → Entity → Prop
-opaque «50분의1» : World → Entity → Prop
-opaque «7분의1» : World → Entity → Prop
-opaque «90일» : World → Entity → Prop
 opaque «고려» : World → Entity → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
 opaque «공시지가» : World → Entity → Prop
@@ -55,9 +48,6 @@ opaque «재협의요청/3» : World → Entity → Entity → Entity → Prop
 opaque «재협의요청받음» : World → Entity → Entity → Prop
 opaque «재협의요청에따름» : World → Entity → Entity → Prop
 opaque «재협의제한» : World → Entity → Entity → Prop
-opaque «제2항구역» : World → Entity → Prop
-opaque «제4항» : World → Entity → Prop
-opaque «제5항» : World → Entity → Prop
 opaque «준용/3» : World → Entity → Entity → Entity → Prop
 opaque «지정/1» : World → Entity → Prop
 opaque «지정/3» : World → Entity → Entity → Entity → Prop
@@ -77,6 +67,10 @@ opaque «협의» : World → Entity → Entity → Prop
 opaque «협의결과이의» : World → Entity → Entity → Prop
 opaque «협의매수/1» : World → Entity → Prop
 opaque «협의요청접수» : World → Entity → Entity → Prop
+
+opaque «□구역» : Quantity.Value → World → Entity → Prop
+opaque «□범위» : Quantity.Value → World → Entity → Prop
+opaque «□한정» : Quantity.Value → World → Entity → Prop
 
 opaque «군사기지보호» : World → Entity → Prop
 
@@ -442,8 +436,6 @@ opaque «기본계획수립» : World → Entity → Entity → Prop
 opaque «중요사항변경» : World → Entity → Entity → Prop
 
 opaque «필요사항» : World → Entity → Prop
-
-opaque «5년마다» : World → Entity → Entity → Prop
 
 opaque «보호구역등지정효용감소» : World → Entity → Entity → Prop
 
@@ -837,7 +829,7 @@ def A10.N2 : NormB (Entity × Entity) :=
     --| 주체: 관할부대장등 (x 는 관할부대장등 (허가·승인 권한자))
     subject := fun w (x, b) => («관할부대장등» w x)
     --| 조건: 비행안전구역 (x 는 군용항공기 이착륙의 안전비행을 위해 국방부장관이 지정한 구역), 전술항공작전기지 (x 는 전술항공작전기지)
-    cond := fun w (x, b) => ((«비행안전구역» w b) ∧ («전술항공작전기지» w b) ∧ («제2항구역» w b))
+    cond := fun w (x, b) => ((«비행안전구역» w b) ∧ («전술항공작전기지» w b) ∧ («□구역» (.ref "L010596.A10.P2") w b))
     --| 행위: -
     act := fun w (x, b) => (∃ e : Entity, ((«재배» w e b) ∧ («설치» w e b))) }
 
@@ -850,7 +842,7 @@ def A10.N4 : NormB (Entity) :=
     --| 조건: 구역간경계 (구역 x 와 구역 y 의 경계부분)
     cond := fun w b => («구역간경계» w b b)
     --| 행위: 경사면상한 (경계 x 에서 방향 y 로 경사 z 를 초과하지 않는 범위)
-    act := fun w b => (∃ auto3 : Entity, ((«상방향» w auto3) ∧ (∃ auto4 : Entity, ((«50분의1» w auto4) ∧ («경사면상한» w b auto3 auto4))))) }
+    act := fun w b => (∃ auto3 : Entity, ((«상방향» w auto3) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.ratio (mkRat 1 50))) ∧ («경사면상한» w b auto3 auto4))))) }
 
 --| 군사기지 및 군사시설 보호법 · L010596.A10.P3.I2 · 규범 N5 (constitutive)
 def A10.N5 : NormB (Entity) :=
@@ -861,7 +853,7 @@ def A10.N5 : NormB (Entity) :=
     --| 조건: 구역간경계 (구역 x 와 구역 y 의 경계부분)
     cond := fun w b => («구역간경계» w b b)
     --| 행위: 경사면상한 (경계 x 에서 방향 y 로 경사 z 를 초과하지 않는 범위)
-    act := fun w b => (∃ auto5 : Entity, ((«상방향» w auto5) ∧ (∃ auto6 : Entity, ((«7분의1» w auto6) ∧ («경사면상한» w b auto5 auto6))))) }
+    act := fun w b => (∃ auto5 : Entity, ((«상방향» w auto5) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.ratio (mkRat 1 7))) ∧ («경사면상한» w b auto5 auto6))))) }
 
 --| 군사기지 및 군사시설 보호법 · L010596.A10.P3.I3 · 규범 N6 (constitutive)
 def A10.N6 : NormB (Entity) :=
@@ -872,7 +864,7 @@ def A10.N6 : NormB (Entity) :=
     --| 조건: 구역간경계 (구역 x 와 구역 y 의 경계부분)
     cond := fun w b => («구역간경계» w b b)
     --| 행위: 경사면상한 (경계 x 에서 방향 y 로 경사 z 를 초과하지 않는 범위)
-    act := fun w b => (∃ auto7 : Entity, ((«긴변상방향» w auto7) ∧ (∃ auto8 : Entity, ((«7분의1» w auto8) ∧ («경사면상한» w b auto7 auto8))))) }
+    act := fun w b => (∃ auto7 : Entity, ((«긴변상방향» w auto7) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.ratio (mkRat 1 7))) ∧ («경사면상한» w b auto7 auto8))))) }
 
 --| 군사기지 및 군사시설 보호법 · L010596.A10.P4 · 규범 N7 (permission)
 def A10.N7 : NormB (Entity × Entity) :=
@@ -987,7 +979,7 @@ def A13.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 허가등의사전상담요청 (허가등 신청인 x 가 관할부대장등에게 사건 e 의 사전상담을 요청함)
     cond := fun w (x, y, e) => ((«허가등의사전상담요청» w e y) ∧ Sym.«행위자» w e x)
     --| 행위: 사전상담결과통지 (관할부대장등 x 가 요청일로부터 10일 이내 요청인 y 에게 결과 c 를 알림), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, y, e) => (∃ c : Entity, ((«사전상담결과통지» w e x y) ∧ (∃ auto9 : Entity, ((«10일이내» w auto9) ∧ («기한» w e auto9))))) }
+    act := fun w (x, y, e) => (∃ c : Entity, ((«사전상담결과통지» w e x y) ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.bound .le (.period { days := 10 }))) ∧ («기한» w e auto9))))) }
 
 --| 군사기지 및 군사시설 보호법 · L010596.A13.P4 · 규범 N6 (obligation)
 --| 제15조 소관 심의위원회 심의 거침, 30일(사전상담 시 20일)
@@ -1021,7 +1013,7 @@ def A13.N8 : NormB (Entity × Entity) :=
     --| 조건: 통보기한 (사건 e 는 협의요청에 대한 의견 통보 기한 내에 있다 (30일, 사전상담 시 20일))
     cond := fun w (x, e) => ((«통보기한» w e) ∧ («연장결정» w x e))
     --| 행위: 통보기한연장 (국방부장관 또는 관할부대장등이 통보기한을 1회 10일 범위 내 연장함), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e) => ((«통보기한연장» w e x) ∧ («1회한정» w e) ∧ (∃ auto10 : Entity, ((«10일범위» w auto10) ∧ («기한» w e auto10)))) }
+    act := fun w (x, e) => ((«통보기한연장» w e x) ∧ («□한정» (.count 1 "회") w e) ∧ (∃ auto10 : Entity, ((«□범위» (.period { days := 10 }) w auto10) ∧ («기한» w e auto10)))) }
 
 --| 군사기지 및 군사시설 보호법 · L010596.A13.P5 · 규범 N9 (obligation)
 def A13.N9 : NormB (Entity × Entity) :=
@@ -1101,7 +1093,7 @@ def A13.N15 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => («재협의요청받음» w x e)
     --| 행위: 준용 (사건 e 에서 제4항·제5항 절차가 재협의에 준용됨)
-    act := fun w (x, e) => (∃ auto12 : Entity, ((«제4항» w auto12) ∧ (∃ auto13 : Entity, ((«제5항» w auto13) ∧ («준용/3» w e auto12 auto13)))))
+    act := fun w (x, e) => (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.ref "L010596.A13.P4")) ∧ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.ref "L010596.A13.P5")) ∧ («준용/3» w e auto12 auto13)))))
     --| 면제: 재협의심의 (국방부장관이 제10조제5항 사항을 재협의할 때 합참 심의위원회 심의를 거침), 국방부장관 (x 는 국방부장관)
     exempt := fun w (x, e) => (∃ auto14 : Entity, ((«국방부장관» w auto14) ∧ («재협의심의» w e auto14))) }
 
@@ -1175,7 +1167,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보호구역등 (x 는 보호구역등)
     cond := fun w (x, p, e) => («보호구역등» w p)
     --| 행위: 수립 (x 가 y 를 수립한다), 5년마다 (사건 a 가 주기 기한 내에 이루어짐 (a: 수립/추진, b: 기준 시점))
-    act := fun w (x, p, e) => (∃ e : Entity, ((«수립» w x p) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («5년마다» w e p))) }
+    act := fun w (x, p, e) => (∃ e : Entity, ((«수립» w x p) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ (Quantity.span .le ({ years := 5 }) w e p))) }
 
 --| 군사기지 및 군사시설 보호법 · L010596.A16.P2 · 규범 N2 (declaration)
 def A16.N2 : NormB (Entity × Entity × Entity) :=
@@ -1197,7 +1189,7 @@ def A16.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기본계획 (x 는 보호구역등 관리기본계획), 수립 (x 가 y 를 수립한다), 국방부장관 (x 는 국방부장관)
     cond := fun w (x, p, e) => (∃ q : Entity, ((«기본계획» w q) ∧ (∃ auto16 : Entity, ((«국방부장관» w auto16) ∧ («수립» w auto16 q)))))
     --| 행위: 수립 (x 가 y 를 수립한다), 관리계획 (y 는 관할부대 x 의 보호구역등 관리계획), 5년마다 (사건 a 가 주기 기한 내에 이루어짐 (a: 수립/추진, b: 기준 시점))
-    act := fun w (x, p, e) => (∃ e : Entity, ((«수립» w x p) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («관리계획» w x p) ∧ («5년마다» w e p))) }
+    act := fun w (x, p, e) => (∃ e : Entity, ((«수립» w x p) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («관리계획» w x p) ∧ (Quantity.span .le ({ years := 5 }) w e p))) }
 
 --| 군사기지 및 군사시설 보호법 · L010596.A16.P3 · 규범 N5 (obligation)
 def A16.N5 : NormB (Entity × Entity × Entity) :=
@@ -1318,7 +1310,7 @@ def A20.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사유발생 (x 는 청구의 원인이 되는 사유가 발생한 사건)
     cond := fun w (x, l, e, a) => ((«사유발생» w a) ∧ («손실발생» w l))
     --| 행위: 보상청구 (x 는 손실보상 청구), 국방부장관 (x 는 국방부장관)
-    act := fun w (x, l, e, a) => (∃ e : Entity, ((«보상청구» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto18 : Entity, ((«국방부장관» w auto18) ∧ Sym.«상대방» w e auto18)) ∧ (∃ auto19 : Entity, ((«1년» w auto19) ∧ («기한내» w a e auto19))))) }
+    act := fun w (x, l, e, a) => (∃ e : Entity, ((«보상청구» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto18 : Entity, ((«국방부장관» w auto18) ∧ Sym.«상대방» w e auto18)) ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.period { years := 1 })) ∧ («기한내» w a e auto19))))) }
 
 --| 군사기지 및 군사시설 보호법 · L010596.A20.P3 · 규범 N3 (obligation)
 --| 결정과 통지 두 의무를 한 규범에 결합; 90일 기한은 결정 시점 상한
@@ -1330,7 +1322,7 @@ def A20.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보상청구받음 (사건 e 에서 x 가 보상청구를 받음 (y: 청구))
     cond := fun w (x, e, i) => («보상청구받음» w x e)
     --| 행위: 결정 (x 는 결정), 보상금지급여부 (x 는 손실보상금 지급 여부)
-    act := fun w (x, e, i) => (∃ e2 c : Entity, ((«결정» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c ∧ («보상금지급여부» w c) ∧ (∃ auto20 : Entity, ((«90일» w auto20) ∧ («기한내» w e e2 auto20))) ∧ (∃ e3 : Entity, ((«통지» w e3) ∧ Sym.«행위자» w e3 x ∧ (∃ auto21 : Entity, ((«청구인» w auto21) ∧ Sym.«상대방» w e3 auto21)) ∧ Sym.«내용» w e3 c)))) }
+    act := fun w (x, e, i) => (∃ e2 c : Entity, ((«결정» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c ∧ («보상금지급여부» w c) ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.period { days := 90 })) ∧ («기한내» w e e2 auto20))) ∧ (∃ e3 : Entity, ((«통지» w e3) ∧ Sym.«행위자» w e3 x ∧ (∃ auto21 : Entity, ((«청구인» w auto21) ∧ Sym.«상대방» w e3 auto21)) ∧ Sym.«내용» w e3 c)))) }
 
 --| 군사기지 및 군사시설 보호법 · L010596.A21.P1 · 규범 N1 (permission)
 --| 방법은 대통령령위임

@@ -111,16 +111,8 @@ opaque «재판중» : World → Entity → Entity → Prop
 opaque «재판하다/2» : World → Entity → Entity → Prop
 opaque «재판한후» : World → Entity → Prop
 opaque «적용대상» : World → Entity → Entity → Prop
-opaque «제15조적용/1» : World → Entity → Prop
 opaque «제1심수소법원관할대상» : World → Entity → Prop
-opaque «제1항에따른» : World → Entity → Prop
-opaque «제1항에따른등기» : World → Entity → Prop
-opaque «제1항재판/2» : World → Entity → Entity → Prop
-opaque «제2항재판» : World → Entity → Prop
-opaque «제44조의2» : World → Entity → Prop
 opaque «제694조» : World → Entity → Prop
-opaque «제75조제1항» : World → Entity → Prop
-opaque «제78조» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «준용대상/1» : World → Entity → Prop
 opaque «즉시» : World → Entity → Prop
@@ -159,6 +151,14 @@ opaque «행사» : World → Entity → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «허가됨» : World → Entity → Prop
 opaque «허가신청/1» : World → Entity → Prop
+
+opaque «□에따른» : Quantity.Value → World → Entity → Prop
+opaque «□에따른등기» : Quantity.Value → World → Entity → Prop
+opaque «□재판» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□재판/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□준용» : Quantity.Value → World → Entity → Prop
 
 opaque «적용» : World → Entity → Entity → Prop
 
@@ -516,8 +516,6 @@ opaque «신수탁자» : World → Entity → Prop
 
 opaque «신수탁자선임재판» : World → Entity → Prop
 
-opaque «신탁법제21조제3항» : World → Entity → Prop
-
 opaque «신수탁자보수재판» : World → Entity → Prop
 
 opaque «절차준용» : World → Entity → Entity → Prop
@@ -556,8 +554,6 @@ opaque «수익자집회소집허가신청» : World → Entity → Entity → P
 
 opaque «수익자집회소집게을리» : World → Entity → Entity → Prop
 
-opaque «제81조준용» : World → Entity → Prop
-
 opaque «사채» : World → Entity → Entity → Prop
 
 opaque «신탁사채발행» : World → Entity → Prop
@@ -581,8 +577,6 @@ opaque «청구서기재» : World → Entity → Entity → Prop
 opaque «검사목적기재» : World → Entity → Entity → Prop
 
 opaque «재판불복신청가능» : World → Entity → Prop
-
-opaque «제1항재판» : World → Entity → Prop
 
 opaque «검사결과» : World → Entity → Entity → Prop
 
@@ -639,8 +633,6 @@ opaque «보통재판적» : World → Entity → Entity → Prop
 opaque «보통재판적이있는곳» : World → Entity → Entity → Prop
 
 opaque «대위신청» : World → Entity → Prop
-
-opaque «제9조기재사항» : World → Entity → Prop
 
 opaque «채무자제3채무자주소» : World → Entity → Entity → Prop
 
@@ -721,8 +713,6 @@ opaque «감정인심문» : World → Entity → Entity → Prop
 opaque «물건소재지» : World → Entity → Entity → Prop
 
 opaque «선임결정» : World → Entity → Entity → Prop
-
-opaque «제15조적용» : World → Entity → Entity → Prop
 
 opaque «주된사무소소재지» : World → Entity → Entity → Prop
 
@@ -843,8 +833,6 @@ opaque «특별규정» : World → Entity → Prop
 opaque «적용가능» : World → Entity → Prop
 
 opaque «법인등기대상» : World → Entity → Prop
-
-opaque «제16조17조지배인규정» : World → Entity → Prop
 
 opaque «회사지배인등기규정» : World → Entity → Prop
 
@@ -1215,8 +1203,6 @@ opaque «위탁받은자» : World → Entity → Prop
 opaque «사채모집위탁자» : World → Entity → Entity → Prop
 
 opaque «연장허가신청» : World → Entity → Prop
-
-opaque «제110조준용» : World → Entity → Prop
 
 opaque «이장절차» : World → Entity → Prop
 
@@ -1952,7 +1938,7 @@ def A29.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (e, x, y) => ((«강제집행» w e) ∧ Sym.«행위자» w e x)
     --| 조건: -
-    cond := fun w (e, x, y) => ((«강제집행» w e) ∧ («제1항에따른» w e))
+    cond := fun w (e, x, y) => ((«강제집행» w e) ∧ («□에따른» (.ref "L001699.A29.P1") w e))
     --| 행위: 민사집행법준용 (강제집행 e 에 「민사집행법」의 규정을 준용한다), 재판서송달 (재판 y 의 재판서를 송달한다 (집행 전에는 하지 아니함))
     act := fun w (e, x, y) => ((«민사집행법준용» w e y) ∧ ¬ (∃ s : Entity, ((«재판서송달» w s y) ∧ («집행전» w s e))))
     --| 면제: -
@@ -2406,7 +2392,7 @@ def A44_6.N1 : NormB (Entity) :=
     --| 조건: 신수탁자보수재판 (x 는 신탁법 제21조제4항에 따른 신수탁자의 보수를 정하는 재판)
     cond := fun w x => («신수탁자보수재판» w x)
     --| 행위: 절차준용 (x 재판의 절차에 관하여 제44조의2 를 준용)
-    act := fun w x => (∃ auto3 : Entity, ((«제44조의2» w auto3) ∧ («절차준용» w x auto3))) }
+    act := fun w x => (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L001699.A44_2")) ∧ («절차준용» w x auto3))) }
 
 --| 비송사건절차법 · L001699.A44_7.P1 · 규범 N1 (permission)
 --| 신탁재산관리인이 선임된 경우 수탁자 대신 신청권자이며, 원문 괄호의 '이 조에서 같다' 로 수탁자 지위를 대체한다
@@ -2588,7 +2574,7 @@ def A44_9.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (r, x) => True
     --| 조건: 신탁관리인선임재판 (x 는 신탁법상 신탁관리인 선임의 재판), 재판하다 (x 는 법원이 재판을 하는 주체 상황), 재판 (x 는 재판 (판결·결정·명령)), 제1항재판 (r 는 제1항에 따른 재판(검사인 보수 지급 재판))
-    cond := fun w (r, x) => (∃ p : Entity, ((«신탁관리인선임재판» w p) ∧ («재판하다/2» w x p) ∧ («재판» w r) ∧ («제1항재판/2» w r p)))
+    cond := fun w (r, x) => (∃ p : Entity, ((«신탁관리인선임재판» w p) ∧ («재판하다/2» w x p) ∧ («재판» w r) ∧ («□재판» (.ref "L001699.A44_9.P1") w r p)))
     --| 행위: 불복신청가능 (사건 e 가 재판 x 에 대한 불복신청이다 (불복신청 행위))
     act := fun w (r, x) => ¬ («불복신청가능/1» w r) }
 
@@ -2946,7 +2932,7 @@ def A44_18.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, r, y) => («법원» w x)
     --| 조건: 제1항재판 (r 는 제1항에 따른 재판(검사인 보수 지급 재판)), 수탁자 (x 는 수탁자)
-    cond := fun w (x, r, y) => ((«제1항재판» w r) ∧ («수탁자» w y))
+    cond := fun w (x, r, y) => ((«□재판/1.1» (.ref "L001699.A44_18.P1") w r) ∧ («수탁자» w y))
     --| 행위: 재판고지 (x 는 고지된 재판)
     act := fun w (x, r, y) => (∃ e : Entity, ((«재판고지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e r)) }
 
@@ -2957,7 +2943,7 @@ def A44_18.N4 : NormB (Entity × Entity) :=
     --| 주체: 수탁자 (x 는 수탁자)
     subject := fun w (x, r) => («수탁자» w x)
     --| 조건: 제1항재판 (r 는 제1항에 따른 재판(검사인 보수 지급 재판))
-    cond := fun w (x, r) => («제1항재판» w r)
+    cond := fun w (x, r) => («□재판/1.1» (.ref "L001699.A44_18.P1") w r)
     --| 행위: 즉시항고 (x 는 즉시항고)
     act := fun w (x, r) => («즉시항고/2» w x r) }
 
@@ -3395,7 +3381,7 @@ def A58.N1 : NormB (Entity) :=
     --| 조건: 장절차 (x 는 이 장(재판상의 대위에 관한 사건)의 규정에 따른 절차)
     cond := fun w k => («장절차» w k)
     --| 행위: 제15조적용 (c 는 절차 k 에 관하여 제15조(검사의 의견 진술 및 심문 참여)가 적용되는 관계), 검사 (x 는 검사)
-    act := fun w k => ¬ (∃ auto8 : Entity, ((«검사» w auto8) ∧ («제15조적용» w k auto8))) }
+    act := fun w k => ¬ (∃ auto8 : Entity, ((«검사» w auto8) ∧ («□적용» (.ref "L001699.A15") w k auto8))) }
 
 --| 비송사건절차법 · L001699.A59 · 규범 N1 (prohibition)
 --| 이 장의 규정에 따라 지정·선임·허가한 재판에 대한 불복신청 금지; 주체 y 는 불복신청하는 자
@@ -3512,7 +3498,7 @@ def A64.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 임시이사 (x 는 임시이사)
     subject := fun w (x, i, d) => («임시이사» w x)
     --| 조건: 임시이사 (x 는 임시이사), 변경등기신청 (x 가 사건 e 로 변경등기를 신청한다)
-    cond := fun w (x, i, d) => ((«임시이사» w x) ∧ (∃ e : Entity, ((«변경등기신청» w e x) ∧ («제1항에따른등기» w e))))
+    cond := fun w (x, i, d) => ((«임시이사» w x) ∧ (∃ e : Entity, ((«변경등기신청» w e x) ∧ («□에따른등기» (.ref "L001699.A64.P1") w e))))
     --| 행위: 신청서 (x 는 검사인 선임신청서), 자격증명서면 (x 는 y 의 자격을 증명하는 서면)
     act := fun w (x, i, d) => (∃ d : Entity, ((«신청서» w d) ∧ («자격증명서면» w d x))) }
 
@@ -4087,7 +4073,7 @@ def A86.N4 : NormB (Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, r) => («당사자/1» w x)
     --| 조건: 재판 (x 는 재판 (판결·결정·명령))
-    cond := fun w (x, r) => ((«재판» w r) ∧ («제2항재판» w r))
+    cond := fun w (x, r) => ((«재판» w r) ∧ («□재판/1.1» (.ref "L001699.A86.P2") w r))
     --| 행위: 즉시항고 (x 는 즉시항고)
     act := fun w (x, r) => (∃ e : Entity, ((«즉시항고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e r)) }
 
@@ -4433,7 +4419,7 @@ def A102.N2 : NormB (Entity) :=
     --| 조건: 청구 (x 는 청구 (청구취지·청구원인으로 특정))
     cond := fun w c => (∃ x : Entity, ((«예고» w x) ∧ («청구» w c)))
     --| 행위: 재판관련준용 (제1항 청구에 대한 재판 c 에 제75조제1항·제78조를 준용함)
-    act := fun w c => ((∃ auto21 : Entity, ((«제75조제1항» w auto21) ∧ («재판관련준용» w c auto21))) ∧ (∃ auto22 : Entity, ((«제78조» w auto22) ∧ («재판관련준용» w c auto22)))) }
+    act := fun w c => ((∃ auto21 : Entity, ((Quantity.denotes w auto21 (.ref "L001699.A75.P1")) ∧ («재판관련준용» w c auto21))) ∧ (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.ref "L001699.A78")) ∧ («재판관련준용» w c auto22)))) }
 
 --| 비송사건절차법 · L001699.A104 · 규범 N1 (obligation)
 --| '공동으로'는 두 행위자 모두 같은 사건 e 의 행위자로 묶어 표현; 이사·감사가 속한 회사 u 는 암묵적 결속
@@ -4552,7 +4538,7 @@ def A115.N1 : NormB (Entity) :=
     --| 조건: 연장허가신청 (x 는 상법 제439조제3항 등에 따른 기간 연장 허가신청)
     cond := fun w x => («연장허가신청» w x)
     --| 행위: 제110조준용 (x 에 대해 제110조를 준용하여 적용하는 것)
-    act := fun w x => («제110조준용» w x) }
+    act := fun w x => («□준용» (.ref "L001699.A110") w x) }
 
 --| 비송사건절차법 · L001699.A116 · 규범 N1 (constitutive)
 --| 법률 적용 배제 규정; 이 장의 절차에 관하여는 제15조가 적용되지 않는다는 효력 규정
@@ -4564,7 +4550,7 @@ def A116.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제15조적용 (c 는 절차 k 에 관하여 제15조(검사의 의견 진술 및 심문 참여)가 적용되는 관계)
-    act := fun w x => ¬ («제15조적용/1» w x) }
+    act := fun w x => ¬ («□적용/1.1» (.ref "L001699.A15") w x) }
 
 --| 비송사건절차법 · L001699.A117.P1 · 규범 N1 (declaration)
 --| 본점 소재지의 지방법원 — 지방법원 여부는 원문 한정; 관할 주체 법원(x) 은 본점 소재지 지방법원 판단 생략

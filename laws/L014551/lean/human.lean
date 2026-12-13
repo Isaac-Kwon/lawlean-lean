@@ -1754,7 +1754,7 @@ def A18.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 신청받음 (사건 a 에서 개체 e 가 신청을 받음), 이해관계인 (x 는 이해관계인)
     cond := fun w (x, e, y, c, a) => ((«신청받음» w a x) ∧ («이해관계인» w y))
     --| 행위: 의견청취 (사건 e 에서 이해관계인 y 의 의견 c 를 들음), 20일이내 (신청을 받은 날로부터 20일 이내에)
-    act := fun w (x, e, y, c, a) => (∃ e c : Entity, ((«의견청취» w e y c) ∧ Sym.«행위자» w e x ∧ (Sym.evaluative2 "신청을 받은 날로부터 20일 이내에" "L014551.A18.P2" w a e) ∧ (∃ auto18 : Entity, ((«전자문서» w auto18) ∧ («수단» w e auto18))))) }
+    act := fun w (x, e, y, c, a) => (∃ e c : Entity, ((«의견청취» w e y c) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 20 }) w a e) ∧ (∃ auto18 : Entity, ((«전자문서» w auto18) ∧ («수단» w e auto18))))) }
 
 --| 경제안보를 위한 공급망 안정화 지원 기본법 · L014551.A19.P1 · 규범 N1 (obligation)
 def A19.N1 : NormB (Entity × Entity × Entity) :=
@@ -2902,7 +2902,8 @@ def A49.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A30.N1 w (x, i, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 경제안보를 위한 공급망 안정화 지원 기본법 · L014551.A50 · 형벌 (필수, 법원)
 def A50 : SanctionB :=
@@ -2912,7 +2913,8 @@ def A50 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A33.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 경제안보를 위한 공급망 안정화 지원 기본법 · L014551.A39.P2.I2 · 간주 «특수채증권»
 def A39.P2.I2 : Deeming :=

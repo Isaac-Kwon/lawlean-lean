@@ -71,6 +71,10 @@ opaque Haeim : World → Entity → Entity → Prop
 opaque Hyujik : World → Entity → Entity → Prop
 opaque Hyujikja : World → Entity → Entity → Prop
 
+opaque QSayu : Quantity.Value → World → Entity → Prop
+opaque QWiban : Quantity.Value → World → Entity → Entity → Prop
+opaque QJoe : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeokgyujeong : World → Entity → Prop
 
 opaque Geunmugigwanbyeongyeong : World → Entity → Entity → Prop
@@ -204,10 +208,6 @@ opaque Gyeonghapbeom : World → Entity → Prop
 opaque Bunriseongo : World → Entity → Entity → Prop
 
 opaque Beolgeumhyeongseongo : World → Entity → Entity → Prop
-
-opaque Je8jo2hang7hojoe : World → Entity → Prop
-
-opaque Je8jo2hang8hojoe : World → Entity → Prop
 
 opaque Eungsiyogeon : World → Entity → Prop
 
@@ -573,10 +573,6 @@ opaque Jikgwon : World → Entity → Prop
 
 opaque Gukgagongmuwonbeopje70jo1hang3ho5hosayu : World → Entity → Prop
 
-opaque Gukgagongmuwonbeopje70jo1hang4hosayu : World → Entity → Prop
-
-opaque Gukgagongmuwonbeopje70jo1hang5hosayu : World → Entity → Prop
-
 opaque Daetongryeongryeongsayujikmusuhaeng : World → Entity → Prop
 def Daetongryeongryeongsayujikmusuhaeng.delegated : Delegated Unit :=
   { src := "L001643.A28.P1.I2", instrument := "대통령령", what := "직무 수행능력·성실성 결여에 해당하는 사유" }
@@ -763,24 +759,6 @@ opaque Jeonsisabyeonbisang : World → Entity → Prop
 
 opaque Jipdansalsangwigeup : World → Entity → Prop
 
-opaque Je24jo2hangwiban : World → Entity → Entity → Prop
-
-opaque Je25jowiban : World → Entity → Entity → Prop
-
-opaque Gukgagongmuwonbeop58jo1hangwiban : World → Entity → Entity → Prop
-
-opaque Je24jo1hangwiban : World → Entity → Entity → Prop
-
-opaque Gukgagongmuwonbeop57jowiban : World → Entity → Entity → Prop
-
-opaque Je23jowiban : World → Entity → Entity → Prop
-
-opaque Gongsosihyo10nyeonteukrye : World → Entity → Prop
-
-opaque Gukgagongmuwonbeop44jo45jowiban : World → Entity → Entity → Prop
-
-opaque Gukgagongmuwonbeop66jowiban : World → Entity → Entity → Prop
-
 opaque Jingyeokgeumgo : World → Entity → Prop
 
 opaque Jagyeokjeongjihyeong : World → Entity → Prop
@@ -887,7 +865,7 @@ def A9.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001643.A9"
     kind := .obligation
     subject := fun w (x, e, y, z) => (Beopwon w x)
-    cond := fun w (x, e, y, z) => ((Gyeonghapbeom w y) ∧ ((Je8jo2hang7hojoe w z) ∨ (Je8jo2hang8hojoe w z)) ∧ (Beolgeumhyeongseongo w e y) ∧ Sym.Actor w e x ∧ Sym.Object w e y)
+    cond := fun w (x, e, y, z) => ((Gyeonghapbeom w y) ∧ ((QJoe (.ref "L001643.A8.P2.I7") w z) ∨ (QJoe (.ref "L001643.A8.P2.I8") w z)) ∧ (Beolgeumhyeongseongo w e y) ∧ Sym.Actor w e x ∧ Sym.Object w e y)
     act := fun w (x, e, y, z) => (Bunriseongo w e y) }
 
 def A10.N1 : NormB (Entity × Entity) :=
@@ -1174,7 +1152,7 @@ def A28.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L001643.A28.P2"
     kind := .obligation
     subject := fun w (x, y, e0) => (Imyonggwonja1 w x)
-    cond := fun w (x, y, e0) => ((Gyeongchalgongmuwon w y) ∧ ((OT.evaluative "직무 수행능력이나 성실성이 현저하게 결여된" "L001643.A28.P1.I2" w y) ∨ (OT.evaluative "직무를 수행하는 데에 위험을 일으킬 우려가 있을 정도의 성격적 또는 도덕적 결함" "L001643.A28.P1.I3" w y) ∨ (Gukgagongmuwonbeopje70jo1hang5hosayu w y)))
+    cond := fun w (x, y, e0) => ((Gyeongchalgongmuwon w y) ∧ ((OT.evaluative "직무 수행능력이나 성실성이 현저하게 결여된" "L001643.A28.P1.I2" w y) ∨ (OT.evaluative "직무를 수행하는 데에 위험을 일으킬 우려가 있을 정도의 성격적 또는 도덕적 결함" "L001643.A28.P1.I3" w y) ∨ (QSayu (.ref "L001719.A70.P1.I5") w y)))
     act := fun w (x, y, e0) => (∃ e : Entity, ((Jinggyewiwonhoedongui1 w e) ∧ Sym.Actor w e x ∧ (∃ auto2 : Entity, ((Jinggyewiwonhoe w auto2) ∧ Sym.Recipient w e auto2)) ∧ Sym.Object w e y)) }
 
 def A28.N3 : NormB (Entity × Entity) :=
@@ -1330,17 +1308,19 @@ def A36.N3 : NormB (Entity) :=
 
 def A37.P1.S1 : SanctionB :=
   { src := "L001643.A37.P1", sort := "형벌", imposer := "법원", mandatory := true
-    subject := fun w x => (∃ e : Entity, (∀ x : Entity, (((Gyeongchalgongmuwon w x) ∧ (Jeonsisabyeonbisang w x) ∧ (Je24jo2hangwiban w x e)) → True)))
+    subject := fun w x => (∃ e : Entity, (∀ x : Entity, (((Gyeongchalgongmuwon w x) ∧ (Jeonsisabyeonbisang w x) ∧ (QWiban (.ref "L001643.A24.P2") w x e)) → True)))
     trigger := fun w x => True
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 3 }))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 def A37.P2.S1 : SanctionB :=
   { src := "L001643.A37.P2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => True
     trigger := fun w x => True
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 7 })))] }
 
 def A15_2 : Deeming :=
   { src := "L001643"

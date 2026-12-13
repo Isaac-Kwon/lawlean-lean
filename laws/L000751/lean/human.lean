@@ -88,7 +88,6 @@ opaque «신청인» : World → Entity → Prop
 opaque «실제비용범위» : World → Entity → Prop
 opaque «심의» : World → Entity → Entity → Prop
 opaque «업무관련» : World → Entity → Entity → Prop
-opaque «연2회이상/1» : World → Entity → Prop
 opaque «연구개발활성화/1» : World → Entity → Prop
 opaque «연구결과평가/1» : World → Entity → Prop
 opaque «연구활동지원대상자선정» : World → Entity → Prop
@@ -165,6 +164,10 @@ opaque «확인/1» : World → Entity → Prop
 opaque «확인결과/1» : World → Entity → Prop
 opaque «환수» : World → Entity → Prop
 opaque «환수/2» : World → Entity → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+
+opaque «민법제80조처리» : World → Entity → Prop
 
 opaque «진흥필요사항» : World → Entity → Prop
 def «진흥필요사항».delegated : Delegated Unit :=
@@ -680,8 +683,6 @@ opaque «제출» : World → Entity → Prop
 opaque «공개» : World → Entity → Prop
 
 opaque «과기정통부장관» : World → Entity → Prop
-
-opaque «연2회이상» : World → Entity → Entity → Prop
 
 opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
@@ -1229,8 +1230,6 @@ opaque «이익금배당» : World → Entity → Entity → Prop
 
 opaque «준용규정» : World → Entity → Entity → Prop
 
-opaque «민법제80조처리» : World → Entity → Prop
-
 opaque «총회결의처리» : World → Entity → Prop
 
 opaque «정관» : World → Entity → Entity → Prop
@@ -1344,8 +1343,6 @@ opaque «업무중알게됨» : World → Entity → Entity → Prop
 opaque «누설» : World → Entity → Entity → Entity → Prop
 
 opaque «위반자» : World → Entity → Prop
-
-opaque «제76조위반» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
 
@@ -2522,7 +2519,7 @@ def A41.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c, e) => True
     --| 행위: 과기정통부장관 (x 는 과학기술정보통신부장관), 제출 (e 는 제출 사건), 추진계획 (c 는 소프트웨어사업의 추진계획), 연2회이상 (사건 e 가 연 2회 이상 이루어짐)
-    act := fun w (x, c, e) => (∃ b : Entity, ((«과기정통부장관» w b) ∧ (∃ e c : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«내용» w e c ∧ («추진계획» w c) ∧ («연2회이상/1» w e))))) }
+    act := fun w (x, c, e) => (∃ b : Entity, ((«과기정통부장관» w b) ∧ (∃ e c : Entity, ((«제출» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«내용» w e c ∧ («추진계획» w c) ∧ (Quantity.denotes w e (.bound .ge (.freq 2 { years := 1 }))))))) }
 
 --| 소프트웨어 진흥법 · L000751.A41.P2 · 규범 N2 (obligation)
 --| 제1항에 따라 제출된 정보가 전제 조건; 주체 과기정통부장관 결속은 암묵적
@@ -2534,7 +2531,7 @@ def A41.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제출 (e 는 제출 사건)
     cond := fun w (x, e, c) => (∃ e0 c0 : Entity, ((«제출» w e0) ∧ Sym.«내용» w e0 c0))
     --| 행위: 소프트웨어사업자 (x 는 소프트웨어사업을 하는 자), 공개 (e 는 공개 사건), 연2회이상 (사건 e 가 연 2회 이상 이루어짐)
-    act := fun w (x, e, c) => (∀ y : Entity, ((«소프트웨어사업자» w y) → (∃ e c : Entity, ((«공개» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («연2회이상/1» w e))))) }
+    act := fun w (x, e, c) => (∀ y : Entity, ((«소프트웨어사업자» w y) → (∃ e c : Entity, ((«공개» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Quantity.denotes w e (.bound .ge (.freq 2 { years := 1 }))))))) }
 
 --| 소프트웨어 진흥법 · L000751.A42.P1 · 규범 N1 (obligation)
 --| 시행 의무는 같은 문장의 후속 술어로 별도 처리
@@ -3911,7 +3908,7 @@ def A77 : SanctionB :=
     --| 주체: 위반자 (x 는 제76조를 위반한 자)
     subject := fun w x => («위반자» w x)
     --| 부과 요건: 제76조위반 (x 가 제76조(비밀 누설 금지)를 위반함)
-    trigger := fun w x => («제76조위반» w x)
+    trigger := fun w x => («□위반» (.ref "L000751.A76") w x)
     capOk := fun w x m => (True → m ≤ 30000000)
     violates := [] }
 

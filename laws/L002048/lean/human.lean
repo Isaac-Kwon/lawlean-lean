@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L002048
 open Lawlean Lawlean.Sym
 
-opaque «3월마다1회이상» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «감사제출/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «결산서류받음/3» : World → Entity → Entity → Entity → Prop
@@ -84,9 +83,6 @@ opaque «장소» : World → Entity → Entity → Prop
 opaque «재무건전성미충족» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «정관정함» : World → Entity → Entity → Prop
-opaque «제11조» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제8조제1항» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출받음» : World → Entity → Entity → Prop
 opaque «주주총회/1» : World → Entity → Prop
@@ -110,11 +106,26 @@ opaque «평가/1» : World → Entity → Prop
 opaque «해산/2» : World → Entity → Entity → Prop
 opaque «해산사유/1» : World → Entity → Prop
 opaque «해산사유연월일/1» : World → Entity → Prop
-opaque «해산일부터2주이내» : World → Entity → Prop
 opaque «해임» : World → Entity → Prop
 opaque «허위등록/1» : World → Entity → Prop
 opaque «회계보고/1» : World → Entity → Prop
 opaque «효력상실/1» : World → Entity → Prop
+
+opaque «□거래» : Quantity.Value → World → Entity → Prop
+opaque «□마다□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «보고기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «신고기간□» : Quantity.Value → World → Entity → Prop
+opaque «해산일부터□» : Quantity.Value → World → Entity → Prop
+opaque «회일□전» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «자본시장법제344조» : World → Entity → Prop
+
+opaque «독점규제법제18조1항1호» : World → Entity → Prop
+
+opaque «독점규제법제18조1항2호» : World → Entity → Prop
+
+opaque «독점규제법제18조2항» : World → Entity → Prop
 
 opaque «정상화» : World → Entity → Entity → Prop
 
@@ -330,8 +341,6 @@ opaque «평가» : World → Entity → Entity → Prop
 
 opaque «평가결과» : World → Entity → Entity → Prop
 
-opaque «매년1회이상» : World → Entity → Prop
-
 opaque «출석» : World → Entity → Entity → Prop
 
 opaque «서면결의» : World → Entity → Entity → Prop
@@ -448,12 +457,6 @@ opaque «출자» : World → Entity → Entity → Prop
 
 opaque «출자한도제한적용» : World → Entity → Entity → Prop
 
-opaque «은행법제37조제1항» : World → Entity → Prop
-
-opaque «보험업법제106조» : World → Entity → Prop
-
-opaque «자본시장법제344조» : World → Entity → Prop
-
 opaque «기타법률지정» : World → Entity → Entity → Prop
 def «기타법률지정».delegated : Delegated Unit :=
   { src := "L002048.A22.P1.I4", instrument := "대통령령", what := "적용을 면제할 기타 법률의 지정" }
@@ -467,12 +470,6 @@ opaque «자회사간주» : World → Entity → Entity → Prop
 opaque «채권보유» : World → Entity → Entity → Prop
 
 opaque «적용배제» : World → Entity → Entity → Prop
-
-opaque «독점규제법제18조1항1호» : World → Entity → Prop
-
-opaque «독점규제법제18조1항2호» : World → Entity → Prop
-
-opaque «독점규제법제18조2항» : World → Entity → Prop
 
 opaque «결산기» : World → Entity → Prop
 
@@ -549,20 +546,6 @@ opaque «해산일» : World → Entity → Entity → Prop
 opaque «청구» : World → Entity → Prop
 
 opaque «해산사유28» : World → Entity → Prop
-
-opaque «제28조제3호사유» : World → Entity → Prop
-
-opaque «제28조제4호사유» : World → Entity → Prop
-
-opaque «제28조제1호사유» : World → Entity → Prop
-
-opaque «제28조제2호사유» : World → Entity → Prop
-
-opaque «제28조제5호사유» : World → Entity → Prop
-
-opaque «제28조제6호사유» : World → Entity → Prop
-
-opaque «제28조제7호사유» : World → Entity → Prop
 
 opaque «기업구조조정투자회사해산» : World → Entity → Entity → Prop
 
@@ -641,8 +624,6 @@ opaque «공고» : World → Entity → Entity → Prop
 opaque «최고» : World → Entity → Entity → Prop
 
 opaque «신고기간» : World → Entity → Entity → Prop
-
-opaque «신고기간1월이상» : World → Entity → Prop
 
 opaque «최고내용» : World → Entity → Entity → Prop
 
@@ -830,8 +811,6 @@ opaque «보관업무수행중인지» : World → Entity → Entity → Prop
 
 opaque «고유재산거래» : World → Entity → Entity → Entity → Prop
 
-opaque «제19조거래» : World → Entity → Prop
-
 opaque «제3자보관자산» : World → Entity → Entity → Prop
 
 opaque «예탁결제원» : World → Entity → Prop
@@ -938,7 +917,7 @@ def «허용업무» : World → Entity → Entity → Prop :=
 
 --| 기업구조조정투자회사법 · L002048.A22.P1 · 정의 «적용예외법률»
 def «적용예외법률» : World → Entity → Prop :=
-  fun w l => ((«법률» w l) ∧ ((«은행법제37조제1항» w l) ∨ («보험업법제106조» w l) ∨ («자본시장법제344조» w l) ∨ (∃ r : Entity, ((«대통령령» w r) ∧ («기타법률지정» w r l)))))
+  fun w l => ((«법률» w l) ∧ ((Quantity.denotes w l (.ref "L001549.A37.P1")) ∨ (Quantity.denotes w l (.ref "L001532.A106")) ∨ («자본시장법제344조» w l) ∨ (∃ r : Entity, ((«대통령령» w r) ∧ («기타법률지정» w r l)))))
 
 --| 기업구조조정투자회사법 · L002048.A1 · 규범 N1 (constitutive)
 --| 목적 조항. 법적 효력보다 입법목적 선언으로 해석
@@ -996,9 +975,9 @@ def A8.N1 : NormB (Entity × Entity) :=
     --| 주체: 기업구조조정투자회사 (x 는 기업구조조정투자회사)
     subject := fun w (x, c) => («기업구조조정투자회사» w x)
     --| 조건: 업무영위 (x 가 업무 y 를 영위한다)
-    cond := fun w (x, c) => (∃ auto1 : Entity, ((«제11조» w auto1) ∧ («업무영위» w x auto1)))
+    cond := fun w (x, c) => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.ref "L002048.A11")) ∧ («업무영위» w x auto1)))
     --| 행위: 등록 (x 가 등록 사건 e 로 등록부에 기재 (행위 사건의 대상은 대상(e,·))), 금융감독위원회 (x 는 금융감독위원회), 사항 (x 는 등록·제출의 대상이 되는 사항), 등록대상 (c 는 제8조 제1항 각호의 등록 사항 중 하나)
-    act := fun w (x, c) => (∃ e : Entity, ((«등록/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«금융감독위원회» w auto2) ∧ Sym.«대상» w e auto2)) ∧ Sym.«내용» w e c ∧ («사항» w c) ∧ (∃ auto3 : Entity, ((«제8조제1항» w auto3) ∧ («등록대상» w c auto3))))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«등록/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«금융감독위원회» w auto2) ∧ Sym.«대상» w e auto2)) ∧ Sym.«내용» w e c ∧ («사항» w c) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.ref "L002048.A8.P1")) ∧ («등록대상» w c auto3))))) }
 
 --| 기업구조조정투자회사법 · L002048.A8.P2 · 규범 N2 (obligation)
 def A8.N2 : NormB (Entity × Entity × Entity) :=
@@ -1007,7 +986,7 @@ def A8.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기업구조조정투자회사 (x 는 기업구조조정투자회사)
     subject := fun w (x, d, c) => («기업구조조정투자회사» w x)
     --| 조건: 등록신청 (x 는 등록신청)
-    cond := fun w (x, d, c) => (∃ auto4 : Entity, ((«제1항» w auto4) ∧ («등록신청/2» w x auto4)))
+    cond := fun w (x, d, c) => (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.ref "L002048.A8.P1")) ∧ («등록신청/2» w x auto4)))
     --| 행위: 첨부 (x 가 서류 c 를 등록신청서에 첨부함), 서류 (x 는 제8조 제2항 각호에 열거된 서류 중 하나), 제출 (x 가 등록신청서와 서류를 금융감독위원회에 제출함), 금융감독위원회 (x 는 금융감독위원회)
     act := fun w (x, d, c) => (∃ e : Entity, ((«첨부/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto5 : Entity, ((«등록신청서» w auto5) ∧ Sym.«대상» w e auto5)) ∧ Sym.«내용» w e d ∧ («서류» w d) ∧ (∃ f : Entity, ((«제출/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto6 : Entity, ((«금융감독위원회» w auto6) ∧ Sym.«대상» w f auto6)) ∧ Sym.«내용» w f d)))) }
 
@@ -1140,7 +1119,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 기업구조조정투자회사 (x 는 기업구조조정투자회사), 이사 (x 는 법인 y 의 이사)
     cond := fun w (x, c, e) => (∃ b : Entity, ((«기업구조조정투자회사» w b) ∧ («이사» w x b)))
     --| 행위: 이사회 (x 는 회사 y 의 이사회), 집행상황보고 (e 는 업무 집행상황 c 를 이사회에 보고하는 사건), 주기보고 (사건 e 가 3월마다 1회 이상의 주기로 이루어짐)
-    act := fun w (x, c, e) => (∃ b : Entity, ((«이사회/1» w b) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«내용» w e c ∧ («집행상황보고» w e c) ∧ (∃ auto8 : Entity, ((«3월마다1회이상» w auto8) ∧ («주기보고» w e auto8))))) }
+    act := fun w (x, c, e) => (∃ b : Entity, ((«이사회/1» w b) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«내용» w e c ∧ («집행상황보고» w e c) ∧ (∃ auto8 : Entity, ((«□마다□» (.period { months := 3 }) (.bound .ge (.count 1 "회")) w auto8) ∧ («주기보고» w e auto8))))) }
 
 --| 기업구조조정투자회사법 · L002048.A14 · 규범 N1 (obligation)
 --| 기한 3일전은 timely 기호로 처리하고, 상대방은 각 이사 및 감사 전원(∀)으로 읽음. 이사 y 와 감사 y 는 민법 정의 차용 후보 적용.
@@ -1188,7 +1167,7 @@ def A15.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 평가 (사건 e 로 이사회 x 가 보고받은 자산운영내역 c 를 평가함), 평가결과 (c 는 평가 e 의 결과)
     cond := fun w (x, e, c, r) => (∃ e1 : Entity, ((«평가» w e1 c) ∧ Sym.«행위자» w e1 x ∧ («평가결과» w r c)))
     --| 행위: 주주총회보고 (사건 e 가 주주총회에 사실 c 를 보고하는 행위), 평가결과 (c 는 평가 e 의 결과), 매년1회이상 (e 가 매년 1회 이상의 주기로 이루어짐)
-    act := fun w (x, e, c, r) => (∃ e2 c2 : Entity, ((«주주총회보고/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c2 ∧ («평가결과» w c2 c) ∧ («매년1회이상» w e2))) }
+    act := fun w (x, e, c, r) => (∃ e2 c2 : Entity, ((«주주총회보고/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c2 ∧ («평가결과» w c2 c) ∧ (Quantity.denotes w e2 (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 기업구조조정투자회사법 · L002048.A16.P1 · 규범 N1 (permission)
 --| 출석 없이 서면결의 가능
@@ -1402,7 +1381,7 @@ def A24.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 결산서류 (x 는 결산서류), 주주총회회일 (x 는 주주총회의 회일), 감사 (x 는 법인·회사 y 의 감사)
     cond := fun w (x, d, g, a, y) => ((«결산서류» w d) ∧ («주주총회회일» w g) ∧ («감사/1» w y))
     --| 행위: 감사제출 (사건 e 로 x 가 y(감사)에게 서류 z 를 제출함), 회일3주전 (사건 a 가 주주총회 회일 3주 전에 이루어짐)
-    act := fun w (x, d, g, a, y) => (∃ e : Entity, ((«감사제출/4» w e x y d) ∧ (Sym.timely "주주총회의 회일 3주전" "L002048.A24.P2" w a g) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e d)) }
+    act := fun w (x, d, g, a, y) => (∃ e : Entity, ((«감사제출/4» w e x y d) ∧ («회일□전» (.period { weeks := 3 }) w a g) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e d)) }
 
 --| 기업구조조정투자회사법 · L002048.A24.P3 · 규범 N3 (declaration)
 def A24.N3 : NormB (Entity) :=
@@ -1516,7 +1495,7 @@ def A29.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 기업구조조정투자회사 (x 는 기업구조조정투자회사), 해산 (x 는 법인·회사의 해산), 해산일 (a 는 회사 x 의 해산일 사건), 해산보고대상사실 (c 는 해산일 기준 보고할 사실)
     cond := fun w (x, c, a, e) => (∃ y : Entity, ((«기업구조조정투자회사» w y) ∧ («해산» w y) ∧ («해산일» w a y) ∧ («대리» w x y) ∧ («해산보고대상사실» w c y)))
     --| 행위: 금융감독위원회 (x 는 금융감독위원회), 보고기한30일이내 (사건 a 로부터 30일 이내에 보고 사건 e)
-    act := fun w (x, c, a, e) => (∃ e : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto13 : Entity, ((«금융감독위원회» w auto13) ∧ Sym.«상대방» w e auto13)) ∧ Sym.«내용» w e c ∧ (Sym.timely "해산일부터 30일이내" "L002048.A29" w a e))) }
+    act := fun w (x, c, a, e) => (∃ e : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto13 : Entity, ((«금융감독위원회» w auto13) ∧ Sym.«상대방» w e auto13)) ∧ Sym.«내용» w e c ∧ («보고기한□» (.bound .le (.period { days := 30 })) w a e))) }
 
 --| 기업구조조정투자회사법 · L002048.A30.P1 · 규범 N1 (constitutive)
 --| 청산인을 둔다는 규정. 청산인 두기의 주체·법적 효과는 기업구조조정투자회사 해산 시 청산인 설치 의무
@@ -1526,7 +1505,7 @@ def A30.N1 : NormB (Entity × Entity) :=
     --| 주체: 기업구조조정투자회사 (x 는 기업구조조정투자회사)
     subject := fun w (x, k) => («기업구조조정투자회사» w x)
     --| 조건: 해산사유 (x 가 사유 c 로 해산한 것 (제28조제6호·제7호)), 해산 (x 는 법인·회사의 해산), 제28조제3호사유 (x 는 합병에 의한 해산 사유), 제28조제4호사유 (x 는 파산에 의한 해산 사유)
-    cond := fun w (x, k) => ((«해산사유/1» w k) ∧ («해산/2» w x k) ∧ ¬ ((«제28조제3호사유» w k) ∨ («제28조제4호사유» w k)))
+    cond := fun w (x, k) => ((«해산사유/1» w k) ∧ («해산/2» w x k) ∧ ¬ ((«□사유» (.ref "L002048.A28.I3") w k) ∨ («□사유» (.ref "L002048.A28.I4") w k)))
     --| 행위: 청산인 (x 는 y 의 청산인)
     act := fun w (x, k) => (∃ c : Entity, ((«청산인/1» w c) ∧ («청산인두기» w c x))) }
 
@@ -1538,7 +1517,7 @@ def A30.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기업구조조정투자회사 (x 는 기업구조조정투자회사)
     subject := fun w (x, k, y) => («기업구조조정투자회사» w x)
     --| 조건: 해산사유 (x 가 사유 c 로 해산한 것 (제28조제6호·제7호)), 해산 (x 는 법인·회사의 해산), 제28조제1호사유 (x 는 정관에서 정한 존립기간 만료 등 해산 사유), 제28조제2호사유 (x 는 주주총회의 해산결의에 의한 해산 사유), 이사 (x 는 법인 y 의 이사)
-    cond := fun w (x, k, y) => ((«해산사유/1» w k) ∧ («해산/2» w x k) ∧ ((«제28조제1호사유» w k) ∨ («제28조제2호사유» w k)) ∧ («이사» w y x))
+    cond := fun w (x, k, y) => ((«해산사유/1» w k) ∧ («해산/2» w x k) ∧ ((«□사유» (.ref "L002048.A28.I1") w k) ∨ («□사유» (.ref "L002048.A28.I2") w k)) ∧ («이사» w y x))
     --| 행위: 청산인 (x 는 y 의 청산인)
     act := fun w (x, k, y) => («청산인/1» w y)
     --| 면제: -
@@ -1552,7 +1531,7 @@ def A30.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융감독위원회 (x 는 금융감독위원회)
     subject := fun w (x, k, a) => («금융감독위원회» w a)
     --| 조건: 해산사유 (x 가 사유 c 로 해산한 것 (제28조제6호·제7호)), 해산 (x 는 법인·회사의 해산), 제28조제5호사유 (x 는 법원의 명령 또는 판결에 의한 해산 사유), 청산 (x 는 청산 절차), 이해관계인청구 (x 가 사건 y 에 관해 청구한 이해관계인의 청구)
-    cond := fun w (x, k, a) => (∃ c : Entity, ((«해산사유/1» w k) ∧ («해산/2» w x k) ∧ ((«제28조제5호사유» w k) ∨ («청산» w x)) ∧ («이해관계인청구» w c x)))
+    cond := fun w (x, k, a) => (∃ c : Entity, ((«해산사유/1» w k) ∧ («해산/2» w x k) ∧ ((«□사유» (.ref "L002048.A28.I5") w k) ∨ («청산» w x)) ∧ («이해관계인청구» w c x)))
     --| 행위: 청산인선임 (x 가 y 를 청산인으로 선임하는 행위 (선임 사건))
     act := fun w (x, k, a) => (∃ c : Entity, ((«청산인선임» w a c) ∧ Sym.«대상» w c x)) }
 
@@ -1564,7 +1543,7 @@ def A30.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융감독위원회 (x 는 금융감독위원회)
     subject := fun w (x, k, a) => («금융감독위원회» w a)
     --| 조건: 해산사유 (x 가 사유 c 로 해산한 것 (제28조제6호·제7호)), 해산 (x 는 법인·회사의 해산), 제28조제6호사유 (x 는 제9조제3항에 의한 등록 거부에 따른 해산 사유), 제28조제7호사유 (x 는 제53조제4항 또는 제54조에 의한 등록 취소에 따른 해산 사유)
-    cond := fun w (x, k, a) => ((«해산사유/1» w k) ∧ («해산/2» w x k) ∧ ((«제28조제6호사유» w k) ∨ («제28조제7호사유» w k)))
+    cond := fun w (x, k, a) => ((«해산사유/1» w k) ∧ («해산/2» w x k) ∧ ((«□사유» (.ref "L002048.A28.I6") w k) ∨ («□사유» (.ref "L002048.A28.I7") w k)))
     --| 행위: 청산인선임 (x 가 y 를 청산인으로 선임하는 행위 (선임 사건)), 직권 (x 는 법원의 직권 (당사자의 신청 없이))
     act := fun w (x, k, a) => (∃ c : Entity, ((«청산인선임» w a c) ∧ Sym.«대상» w c x ∧ («직권» w a))) }
 
@@ -1642,7 +1621,7 @@ def A33.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 감사 (x 는 법인·회사 y 의 감사), 재산목록재무상태표 (x 는 재산목록과 재무상태표 문서), 재산목록수령일 (사건 a 가 재산목록·재무상태표를 받은 날)
     cond := fun w (x, s, f, a, e) => ((«감사/1» w x) ∧ («재산목록재무상태표» w f) ∧ («재산목록수령일» w a x) ∧ («제출받음» w f x))
     --| 행위: 감사보고서제출 (사건 e 가 감사보고서 제출 행위), 청산인 (x 는 y 의 청산인), 2주이내 (2주 이내)
-    act := fun w (x, s, f, a, e) => (∃ y : Entity, (∃ e c : Entity, ((«감사보고서제출» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («청산인/1» w y) ∧ (Sym.timely "2주 이내" "L002048.A33.P2" w a e)))) }
+    act := fun w (x, s, f, a, e) => (∃ y : Entity, (∃ e c : Entity, ((«감사보고서제출» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («청산인/1» w y) ∧ (Quantity.span .le ({ weeks := 2 }) w a e)))) }
 
 --| 기업구조조정투자회사법 · L002048.A34.P1 · 규범 N1 (obligation)
 --| 승인을 얻는 목적을 주주총회 제출의 목적으로 옮김
@@ -1736,7 +1715,7 @@ def A36.N2 : NormB (Entity) :=
     --| 조건: 신고기간 (기간 p 는 채권 신고기간으로 정해진 것)
     cond := fun w p => («신고기간/1» w p)
     --| 행위: 신고기간1월이상 (기간 p 는 1월 이상이다)
-    act := fun w p => («신고기간1월이상» w p) }
+    act := fun w p => («신고기간□» (.bound .ge (.period { months := 1 })) w p) }
 
 --| 기업구조조정투자회사법 · L002048.A37.P1 · 규범 N1 (obligation)
 --| 주주총회 승인 획득은 별도 규범으로 두지 않음
@@ -1806,7 +1785,7 @@ def A39.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 해산 (x 는 법인·회사의 해산), 기업구조조정투자회사 (x 는 기업구조조정투자회사)
     cond := fun w (x, k, e) => ((«해산» w k) ∧ («기업구조조정투자회사» w k))
     --| 행위: 등기사항 (c 는 등기 e 에 기재되는 사항), 청산인등기 (x 는 청산인의 등기 사항을 등기하는 사건)
-    act := fun w (x, k, e) => (∃ c : Entity, ((«등기사항» w c e) ∧ («청산인등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ («해산일부터2주이내» w e))) }
+    act := fun w (x, k, e) => (∃ c : Entity, ((«등기사항» w c e) ∧ («청산인등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e c ∧ («해산일부터□» (.bound .le (.period { weeks := 2 })) w e))) }
 
 --| 기업구조조정투자회사법 · L002048.A39.P2 · 규범 N2 (obligation)
 --| 제1항 등기 신청 시에 한정; 청산인 주체는 원문상 명시되지 않아 x 는 등기 신청인으로 해석 (불확정)
@@ -2165,7 +2144,7 @@ def A51.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 미공개정보 (p 는 자산 c 의 관리ㆍ운용 및 처분과정에서 알게 된 미공개정보), 보관업무수행중인지 (정보 i 는 x 가 보관업무 수행 과정에서 알게 된 것), 위탁자산 (자산 c 가 기업구조조정투자회사로부터 관리·운용 및 처분을 위탁받은 자산임), 기업구조조정투자회사 (x 는 기업구조조정투자회사)
     cond := fun w (x, i, e) => (∃ y : Entity, ((«미공개정보/1» w i) ∧ («보관업무수행중인지» w i x) ∧ («위탁자산» w i y) ∧ («기업구조조정투자회사» w y)))
     --| 행위: 고유재산거래 (거래 e 는 x 의 고유재산으로 자산 i 를 대상으로 한 거래), 제19조거래 (거래 e 는 제19조제1항 각호의 1에 해당하는 거래)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«고유재산거래» w e x i) ∧ («제19조거래» w e) ∧ Sym.«행위자» w e x)) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«고유재산거래» w e x i) ∧ («□거래» (.ref "L002048.A19") w e) ∧ Sym.«행위자» w e x)) }
 
 --| 기업구조조정투자회사법 · L002048.A51.P3 · 규범 N3 (obligation)
 def A51.N3 : NormB (Entity × Entity × Entity) :=

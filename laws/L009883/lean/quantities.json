@@ -1,0 +1,572 @@
+{
+ "counts": {
+  "ceilings_agree": 3,
+  "index": 1,
+  "typed": 25,
+  "typed_denotes": 5,
+  "typed_generic": 20,
+  "unparsed": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A46.I1_2",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L009883.A46.I1_2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A46.I2",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L009883.A46.I2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 5000000
+      }
+     }
+    ]
+   ],
+   "id": "A46.I3",
+   "model_won": [
+    5000000
+   ],
+   "rule_won": [
+    5000000
+   ],
+   "src": "L009883.A46.I3",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "계속근로1년미만",
+   "owner": "A4.N1",
+   "src": "L009883.A4.P1",
+   "status": "typed",
+   "stem": "계속근로□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "계속근로1년미만",
+   "owner": "A4.N1",
+   "src": "L009883.A4.P1",
+   "status": "typed",
+   "stem": "계속근로□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "성립후1년이내",
+   "owner": "A5.N1",
+   "src": "L009883.A5",
+   "status": "typed",
+   "stem": "성립후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "설정비율합1이상",
+   "owner": "A6.N2",
+   "reason": "digits not understood: '1'",
+   "src": "L009883.A6.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "3년기간",
+   "owner": "A10.N1",
+   "src": "L009883.A10",
+   "status": "typed",
+   "stem": "□기간",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "최종3년",
+   "owner": "A12.N2",
+   "src": "L009883.A12.P2",
+   "status": "typed",
+   "stem": "최종□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "계속근로1년당30일분",
+   "owner": "A12.N3",
+   "src": "L009883.A12.P3",
+   "status": "typed",
+   "stem": "계속근로□당□분",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    },
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "연간임금12분의1",
+   "owner": "A12.N4",
+   "src": "L009883.A12.P4",
+   "status": "typed",
+   "stem": "연간임금□",
+   "values": [
+    {
+     "den": 12,
+     "num": 1,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수30",
+   "owner": "A15.N1",
+   "src": "L009883.A15",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사업연도종료후6개월이내",
+   "owner": "A16.N2",
+   "src": "L009883.A16.P2",
+   "status": "typed",
+   "stem": "사업연도종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "100분의150초과",
+   "owner": "A16.N5",
+   "src": "L009883.A16.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "gt",
+     "t": "bound",
+     "v": {
+      "den": 100,
+      "num": 150,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "55세이후퇴직",
+   "owner": "A17.N4",
+   "src": "L009883.A17.P4",
+   "status": "typed",
+   "stem": "□이후퇴직",
+   "values": [
+    {
+     "t": "age",
+     "years": 55
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "연1회이상",
+   "owner": "A18.N1",
+   "src": "L009883.A18",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "상시300명이상근로자사용",
+   "owner": "A18_2.N1",
+   "src": "L009883.A18_2.P1",
+   "status": "typed",
+   "stem": "상시□근로자사용",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 300,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "부담금수준12분의1이상",
+   "owner": "A20.N1",
+   "src": "L009883.A20.P1",
+   "status": "typed",
+   "stem": "부담금수준□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 12,
+      "num": 1,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제23조의5제1항제3호부터제5호까지및제23조의15제1항",
+   "owner": "A23_6.N2",
+   "src": "L009883.A23_6.P2",
+   "status": "typed",
+   "stem": "□부터□까지및□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009883.A23_5.P1.I3"
+    },
+    {
+     "t": "ref",
+     "uid": "L009883.A23_5.P1.I5"
+    },
+    {
+     "t": "ref",
+     "uid": "L009883.A23_15.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제23조의5제1항제3호부터제6호까지",
+   "owner": "A23_6.N3",
+   "src": "L009883.A23_6.P3",
+   "status": "typed",
+   "stem": "□부터□까지",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009883.A23_5.P1.I3"
+    },
+    {
+     "t": "ref",
+     "uid": "L009883.A23_5.P1.I6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "14일이내",
+   "owner": "A23_7.N3",
+   "src": "L009883.A23_7.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 3,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제24조제3항준용",
+   "owner": "A23_8.N3",
+   "src": "L009883.A23_8.P2",
+   "status": "typed",
+   "stem": "□준용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009883.A24.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "준용대상제22조",
+   "owner": "A23_13.N2",
+   "src": "L009883.A23_13.I1",
+   "status": "typed",
+   "stem": "준용대상□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009883.A22"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "준용대상제24조제5항",
+   "owner": "A23_13.N3",
+   "src": "L009883.A23_13.I2",
+   "status": "typed",
+   "stem": "준용대상□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009883.A24.P5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "매년1회이상",
+   "owner": "A23_15.N1",
+   "src": "L009883.A23_15.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항설정자",
+   "owner": "A24.N3",
+   "src": "L009883.A24.P3",
+   "status": "typed",
+   "stem": "□설정자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009883.A24.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항요건",
+   "owner": "A31.N1",
+   "src": "L009883.A31.P1",
+   "status": "typed",
+   "stem": "□요건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009883.A31.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제31조7항위반",
+   "owner": "A46.I2",
+   "src": "L009883.A46.I2",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009883.A31.P7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제31조7항위반",
+   "owner": "A46.I2",
+   "src": "L009883.A46.I2",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009883.A31.P7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제24조제2항제2호",
+   "owner": "A23_8.P1",
+   "src": "L009883",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009883.A24.P2.I2"
+    }
+   ]
+  }
+ ]
+}

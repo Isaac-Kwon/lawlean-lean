@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001662
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «6개월» : World → Entity → Prop
 opaque «감호위탁자» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «결정전조사/1» : World → Entity → Prop
@@ -19,8 +17,6 @@ opaque «권고/1» : World → Entity → Prop
 opaque «기일변경통지» : World → Entity → Entity → Prop
 opaque «기일지정» : World → Entity → Entity → Prop
 opaque «기재» : World → Entity → Prop
-opaque «기한1년이내» : World → Entity → Prop
-opaque «기한3개월이내» : World → Entity → Prop
 opaque «명하다» : World → Entity → Prop
 opaque «명확히함/1» : World → Entity → Prop
 opaque «법관» : World → Entity → Prop
@@ -68,10 +64,6 @@ opaque «작성/1» : World → Entity → Prop
 opaque «재항고권자» : World → Entity → Prop
 opaque «적음/1» : World → Entity → Prop
 opaque «절차위반» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제2항조사» : World → Entity → Prop
-opaque «제32조처분» : World → Entity → Entity → Prop
-opaque «제4조제1항에해당/1» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조사/3» : World → Entity → Entity → Entity → Prop
@@ -99,6 +91,23 @@ opaque «항고법원» : World → Entity → Prop
 opaque «행위지» : World → Entity → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «활용» : World → Entity → Prop
+
+opaque «□결정» : Quantity.Value → World → Entity → Prop
+opaque «□도달» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□소년» : Quantity.Value → World → Entity → Prop
+opaque «□송치» : Quantity.Value → World → Entity → Prop
+opaque «□에해당» : Quantity.Value → World → Entity → Prop
+opaque «□이송사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□조사» : Quantity.Value → World → Entity → Prop
+opaque «□처분» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당소년» : Quantity.Value → World → Entity → Prop
+opaque «기한□» : Quantity.Value → World → Entity → Prop
+opaque «단기□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «본인처분당시□» : Quantity.Value → World → Entity → Prop
+opaque «본인행위당시□» : Quantity.Value → World → Entity → Prop
+opaque «유기형□» : Quantity.Value → World → Entity → Prop
+
+opaque «제1호경우» : World → Entity → Prop
 
 opaque «환경조정» : World → Entity → Entity → Prop
 
@@ -162,17 +171,9 @@ opaque «송치» : World → Entity → Entity → Prop
 
 opaque «관할지방법원검찰청검사» : World → Entity → Entity → Prop
 
-opaque «19세이상» : World → Entity → Prop
-
-opaque «제51조이송사유» : World → Entity → Entity → Prop
-
 opaque «결정하다» : World → Entity → Entity → Prop
 
 opaque «사유» : World → Entity → Prop
-
-opaque «제6조결정» : World → Entity → Prop
-
-opaque «제7조결정» : World → Entity → Prop
 
 opaque «전문지식활용» : World → Entity → Entity → Prop
 
@@ -540,8 +541,6 @@ opaque «사건본인외소유» : World → Entity → Prop
 
 opaque «선의취득소유» : World → Entity → Entity → Prop
 
-opaque «제4조해당소년» : World → Entity → Prop
-
 opaque «공무원» : World → Entity → Prop
 
 opaque «집행위임» : World → Entity → Entity → Entity → Prop
@@ -601,10 +600,6 @@ opaque «검사» : World → Entity → Prop
 opaque «보호처분계속중» : World → Entity → Prop
 
 opaque «본인연령19이상» : World → Entity → Prop
-
-opaque «본인행위당시10세미만» : World → Entity → Prop
-
-opaque «본인처분당시10세미만» : World → Entity → Prop
 
 opaque «검사경찰서장송치» : World → Entity → Prop
 
@@ -672,8 +667,6 @@ opaque «관할법원» : World → Entity → Entity → Prop
 
 opaque «기간길이» : World → Entity → Entity → Prop
 
-opaque «7일» : World → Entity → Prop
-
 opaque «상호» : World → Entity → Entity → Prop
 
 opaque «항고» : World → Entity → Prop
@@ -722,11 +715,7 @@ opaque «피의사건» : World → Entity → Prop
 
 opaque «수사결과보호처분사유» : World → Entity → Entity → Prop
 
-opaque «제1항송치» : World → Entity → Prop
-
 opaque «지방공소청검사» : World → Entity → Prop
-
-opaque «제2항송치» : World → Entity → Prop
 
 opaque «소장» : World → Entity → Entity → Prop
 
@@ -780,8 +769,6 @@ opaque «관할소년부» : World → Entity → Prop
 
 opaque «조사심리» : World → Entity → Entity → Prop
 
-opaque «본인19세이상» : World → Entity → Prop
-
 opaque «밝혀짐결과» : World → Entity → Entity → Prop
 
 opaque «송치법원» : World → Entity → Entity → Prop
@@ -791,8 +778,6 @@ opaque «공소» : World → Entity → Prop
 opaque «심리결정» : World → Entity → Prop
 
 opaque «보호처분받음» : World → Entity → Entity → Prop
-
-opaque «제1호경우» : World → Entity → Prop
 
 opaque «재공소제기» : World → Entity → Entity → Prop
 
@@ -826,19 +811,13 @@ opaque «사형» : World → Entity → Prop
 
 opaque «유기징역» : World → Entity → Prop
 
-opaque «18세미만» : World → Entity → Prop
-
 opaque «사형선고» : World → Entity → Prop
 
 opaque «무기형선고» : World → Entity → Prop
 
 opaque «유기징역선고» : World → Entity → Entity → Prop
 
-opaque «15년» : World → Entity → Prop
-
 opaque «구속» : World → Entity → Prop
-
-opaque «18세미만소년» : World → Entity → Prop
 
 opaque «유치선고» : World → Entity → Entity → Prop
 
@@ -854,8 +833,6 @@ opaque «분리장소집행» : World → Entity → Entity → Prop
 
 opaque «일반교도소집행» : World → Entity → Entity → Prop
 
-opaque «23세도달» : World → Entity → Entity → Prop
-
 opaque «구류» : World → Entity → Prop
 
 opaque «선고받은소년» : World → Entity → Entity → Prop
@@ -866,17 +843,9 @@ opaque «가석방허가가능» : World → Entity → Entity → Prop
 
 opaque «무기형» : World → Entity → Prop
 
-opaque «유기형15년» : World → Entity → Prop
-
 opaque «부정기형» : World → Entity → Prop
 
 opaque «단기기간» : World → Entity → Entity → Prop
-
-opaque «5년경과» : World → Entity → Entity → Prop
-
-opaque «3년경과» : World → Entity → Entity → Prop
-
-opaque «단기3분의1경과» : World → Entity → Entity → Prop
 
 opaque «징역» : World → Entity → Prop
 
@@ -893,12 +862,6 @@ opaque «기간경과» : World → Entity → Entity → Prop
 opaque «집행종료» : World → Entity → Entity → Prop
 
 opaque «형기경과» : World → Entity → Entity → Prop
-
-opaque «제59조형기» : World → Entity → Prop
-
-opaque «제60조장기» : World → Entity → Prop
-
-opaque «제4조제1항에해당» : World → Entity → Entity → Prop
 
 opaque «조치» : World → Entity → Prop
 
@@ -965,11 +928,11 @@ def «심리개시후» : World → Entity → Entity → Prop :=
 
 --| 소년법 · L001662.A43.P2 · 정의 «항고기간»
 def «항고기간» : World → Entity → Prop :=
-  fun w x => ((«기간» w x) ∧ (∃ auto1 : Entity, ((«7일» w auto1) ∧ («기간길이» w x auto1))))
+  fun w x => ((«기간» w x) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { days := 7 })) ∧ («기간길이» w x auto1))))
 
 --| 소년법 · L001662.A67_2 · 정의 «비행소년»
 def «비행소년» : World → Entity → Prop :=
-  fun w x => (∃ b : Entity, ((«제4조제1항에해당/1» w b) ∧ («자» w x b)))
+  fun w x => (∃ b : Entity, ((«□에해당» (.ref "L001662.A4.P1") w b) ∧ («자» w x b)))
 
 --| 소년법 · L001662.A1 · 규범 N1 (declaration)
 --| 목적 선언. 구체 조치는 하위 조문에서 정함
@@ -1075,11 +1038,11 @@ def A7.N2 : NormB (Entity × Entity) :=
     --| 주체: 소년부 (x 는 소년부)
     subject := fun w (x, k) => («소년부» w x)
     --| 조건: 19세이상 (x 는 사건 본인이 19세 이상인 자)
-    cond := fun w (x, k) => («19세이상» w k)
+    cond := fun w (x, k) => (Quantity.ageIs .ge 19 w k)
     --| 행위: 송치 (사건 e 를 검사에게 송치하는 행위 (결정으로써)), 관할지방법원검찰청검사 (y 는 사건 k 를 관할 지방법원에 대응하는 검찰청의 검사)
     act := fun w (x, k) => (∃ e2 y : Entity, ((«송치/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 k ∧ Sym.«상대방» w e2 y ∧ («관할지방법원검찰청검사» w y k)))
     --| 면제: 제51조이송사유 (사건 k 가 제51조에 따라 법원에 이송하여야 할 경우에 해당)
-    exempt := fun w (x, k) => («제51조이송사유» w k x) }
+    exempt := fun w (x, k) => («□이송사유» (.ref "L001662.A51") w k x) }
 
 --| 소년법 · L001662.A8 · 규범 N1 (obligation)
 --| 보호자 관계 결속을 사건 본인 k 기준으로 둠
@@ -1089,7 +1052,7 @@ def A8.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 소년부 (x 는 소년부)
     subject := fun w (x, e, k, y, a) => («소년부» w x)
     --| 조건: 결정하다 (x 가 결정 e 를 내린다), 제6조결정 (x 는 제6조에 따른 이송 결정), 제7조결정 (x 는 제7조에 따른 송치 결정), 사건본인 (x 는 사건 k 의 본인(소년))
-    cond := fun w (x, e, k, y, a) => ((«결정하다» w x e) ∧ ((«제6조결정» w e) ∨ («제7조결정» w e)) ∧ («사건본인» w y k) ∧ Sym.«대상» w e k)
+    cond := fun w (x, e, k, y, a) => ((«결정하다» w x e) ∧ ((«□결정» (.ref "L001662.A6") w e) ∨ («□결정» (.ref "L001662.A7") w e)) ∧ («사건본인» w y k) ∧ Sym.«대상» w e k)
     --| 행위: 사유 (x 는 결정의 사유), 지체없이 (사건 a 에서 사건 e 까지 지체가 없다), 보호자 (x 는 법률상 감호교육 의무가 있거나 현재 감호하는 자)
     act := fun w (x, e, k, y, a) => (∃ f c : Entity, ((«알림» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f c ∧ («사유» w c) ∧ (Sym.timely "지체 없이" "L001662.A37.P3" w a f) ∧ (∀ z : Entity, ((«보호자/2» w z k) → (∃ g : Entity, ((«알림» w g) ∧ Sym.«행위자» w g x ∧ Sym.«상대방» w g z ∧ Sym.«내용» w g c)))))) }
 
@@ -1709,7 +1672,7 @@ def A28.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소년부판사 (x 는 소년부 판사)
     subject := fun w (x, e, y) => («소년부판사» w x)
     --| 조건: 거절 (사건 e 로 개체 x 가 제1항의 요구를 거절함), 요구 (사건 e 로 개체 y 에게 원조·협력을 요구함)
-    cond := fun w (x, e, y) => ((«거절» w e x) ∧ («요구/1» w e) ∧ («제1항» w e))
+    cond := fun w (x, e, y) => ((«거절» w e x) ∧ («요구/1» w e) ∧ (Quantity.denotes w e (.ref "L001662.A28.P1")))
     --| 행위: 제시 (사건 e 로 개체 x 가 이유 y 를 제시함), 정당한이유 (불확정 개념: 정당한 이유)
     act := fun w (x, e, y) => (∃ f c : Entity, ((«제시/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«내용» w f c ∧ (OT.evaluative "정당한 이유" "L001662.A28" w c))) }
 
@@ -1852,7 +1815,7 @@ def A32_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소년부판사 (x 는 소년부 판사)
     subject := fun w (x, y, i) => («소년부판사» w x)
     --| 조건: 보호처분 (x 는 소년보호처분 (제32조제1항 각 호)), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, y, i) => ((«보호처분» w y) ∧ («기간» w i) ∧ («기한3개월이내» w i))
+    cond := fun w (x, y, i) => ((«보호처분» w y) ∧ («기간» w i) ∧ («기한□» (.bound .le (.period { months := 3 })) w i))
     --| 행위: 명령 (x 는 명령 (재판장·수명법관 등의 재판)), 대안교육수강 (소년 x 가 기간 i 동안 「보호소년 등의 처우에 관한 법률」에 따른 대안교육 또는 상담·교육을 받음)
     act := fun w (x, y, i) => (∃ e : Entity, ((«명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Sym.«내용» w e i ∧ («대안교육수강» w y i)))) }
 
@@ -1864,7 +1827,7 @@ def A32_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 소년부판사 (x 는 소년부 판사)
     subject := fun w (x, y, i, c) => («소년부판사» w x)
     --| 조건: 보호처분 (x 는 소년보호처분 (제32조제1항 각 호)), 기간 (x 는 기간 (시점에서 시점까지))
-    cond := fun w (x, y, i, c) => ((«보호처분» w y) ∧ («기간» w i) ∧ («기한1년이내» w i))
+    cond := fun w (x, y, i, c) => ((«보호처분» w y) ∧ («기간» w i) ∧ («기한□» (.bound .le (.period { years := 1 })) w i))
     --| 행위: 외출제한명령 (명령 c 가 보호관찰대상자 x 에게 특정 시간대 외출 제한을 준수 사항으로 부과)
     act := fun w (x, y, i, c) => (∃ e : Entity, ((«부과» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (Sym.«내용» w e y ∧ («외출제한명령» w c y)))) }
 
@@ -1942,7 +1905,7 @@ def A33.N6 : NormB (Entity) :=
     --| 조건: 단기소년원 (x 는 제32조제1항제9호에 따른 단기 소년원 송치 처분을 받은 소년)
     cond := fun w x => («단기소년원» w x)
     --| 행위: 보호기간 (소년 x 의 보호기간이 y 이다)
-    act := fun w x => (∃ auto11 : Entity, ((«6개월» w auto11) ∧ («보호기간» w x auto11))) }
+    act := fun w x => (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { months := 6 })) ∧ («보호기간» w x auto11))) }
 
 --| 소년법 · L001662.A33.P6 · 규범 N7 (prohibition)
 --| 2년 초과 금지
@@ -1954,7 +1917,7 @@ def A33.N7 : NormB (Entity) :=
     --| 조건: 장기소년원 (x 는 제32조제1항제10호에 따른 장기 소년원 송치 처분을 받은 소년)
     cond := fun w x => («장기소년원» w x)
     --| 행위: 보호기간 (소년 x 의 보호기간이 y 이다)
-    act := fun w x => (∃ auto12 : Entity, ((«2년» w auto12) ∧ («보호기간» w x auto12))) }
+    act := fun w x => (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { years := 2 })) ∧ («보호기간» w x auto12))) }
 
 --| 소년법 · L001662.A33.P7 · 규범 N8 (constitutive)
 --| 시설 이탈 시 진행 정지
@@ -1988,7 +1951,7 @@ def A34.N1 : NormB (Entity × Entity) :=
     --| 주체: 소년부판사 (x 는 소년부 판사)
     subject := fun w (x, i) => («소년부판사» w x)
     --| 조건: 제4조해당소년 (x 는 제4조제1항제1호·제2호에 해당하는 소년), 제공물 (i 는 범죄 또는 형벌 법령에 저촉되는 행위에 제공하거나 제공하려 한 물건), 산출물 (i 는 범죄 또는 형벌 법령에 저촉되는 행위로 인하여 생기거나 이로 인하여 취득한 물건), 대가물 (i 는 제1호와 제2호의 대가로 취득한 물건)
-    cond := fun w (x, i) => (∃ y : Entity, ((«제4조해당소년» w y) ∧ («제32조처분» w x y) ∧ ((«제공물» w i) ∨ («산출물» w i) ∨ («대가물» w i))))
+    cond := fun w (x, i) => (∃ y : Entity, ((«□해당소년» (.ref "L001662.A4") w y) ∧ («□처분» (.ref "L001662.A32") w x y) ∧ ((«제공물» w i) ∨ («산출물» w i) ∨ («대가물» w i))))
     --| 행위: 몰수가능 (소년부 판사 x 가 결정으로 물건 i 를 몰수할 수 있음)
     act := fun w (x, i) => (∃ e : Entity, ((«몰수가능» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -2123,7 +2086,7 @@ def A38.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소년부판사 (x 는 소년부 판사)
     subject := fun w (x, i, e) => («소년부판사» w x)
     --| 조건: 보호처분 (x 는 소년보호처분 (제32조제1항 각 호)), 보호처분계속중 (x 는 보호처분이 계속 중인 상태), 본인행위당시10세미만 (x 는 행위 당시 사건 본인이 10세 미만으로 밝혀진 상태), 본인처분당시10세미만 (x 는 처분 당시 사건 본인이 10세 미만으로 밝혀진 상태)
-    cond := fun w (x, i, e) => ((«보호처분» w i) ∧ («보호처분계속중» w i) ∧ ((«본인행위당시10세미만» w i) ∨ («본인처분당시10세미만» w i)))
+    cond := fun w (x, i, e) => ((«보호처분» w i) ∧ («보호처분계속중» w i) ∧ ((«본인행위당시□» (.bound .lt (.age 10)) w i) ∨ («본인처분당시□» (.bound .lt (.age 10)) w i)))
     --| 행위: 결정으로 (결정 e 로 대상 y 를 처리), 처분취소 (사건 e 로 보호처분 y 를 취소)
     act := fun w (x, i, e) => (∃ e : Entity, ((«결정으로» w e x) ∧ («처분취소» w e i))) }
 
@@ -2318,7 +2281,7 @@ def A49.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소년부 (x 는 소년부)
     subject := fun w (x, k, e) => («소년부» w x)
     --| 조건: 제1항송치 (k 는 제1항에 따라 송치된 사건), 금고이상처분필요 (사건 k 의 동기·죄질로 금고 이상 형사처분이 필요하다고 인정됨)
-    cond := fun w (x, k, e) => ((«제1항송치» w k) ∧ (OT.evaluative "그 동기와 죄질이 금고 이상의 형사처분을 할 필요가 있다고 인정할 때" "L001662.A49.P2" w k))
+    cond := fun w (x, k, e) => ((«□송치» (.ref "L001662.A49.P1") w k) ∧ (OT.evaluative "그 동기와 죄질이 금고 이상의 형사처분을 할 필요가 있다고 인정할 때" "L001662.A49.P2" w k))
     --| 행위: 송치 (사건 e 를 검사에게 송치하는 행위 (결정으로써)), 지방공소청검사 (x 는 해당 지방공소청 검사)
     act := fun w (x, k, e) => (∃ e y : Entity, ((«송치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («지방공소청검사» w y) ∧ Sym.«대상» w e k)) }
 
@@ -2329,7 +2292,7 @@ def A49.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소년부 (x 는 소년부)
     subject := fun w (x, k, e) => («소년부» w x)
     --| 조건: 제2항송치 (k 는 제2항에 따라 송치한 사건)
-    cond := fun w (x, k, e) => («제2항송치» w k)
+    cond := fun w (x, k, e) => («□송치» (.ref "L001662.A49.P2") w k)
     --| 행위: 송치 (사건 e 를 검사에게 송치하는 행위 (결정으로써))
     act := fun w (x, k, e) => (∃ e : Entity, ((«송치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -2374,7 +2337,7 @@ def A49_2.N4 : NormB (Entity × Entity) :=
     --| 주체: 보호관찰소장등 (x 는 보호관찰소장·소년분류심사원장·소년원장 (제49조의2 조사 요구 상대))
     subject := fun w (x, y) => («보호관찰소장등» w x)
     --| 조건: -
-    cond := fun w (x, y) => (∃ k : Entity, ((«제2항조사» w k) ∧ Sym.«행위자» w k x))
+    cond := fun w (x, y) => (∃ k : Entity, ((«□조사» (.ref "L001662.A49_2.P2") w k) ∧ Sym.«행위자» w k x))
     --| 행위: 취지설명 (사건 e 에서 x 가 y 에게 조사의 취지 c 를 미리 설명함)
     act := fun w (x, y) => (∃ e c : Entity, ((«취지설명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c)) }
 
@@ -2385,7 +2348,7 @@ def A49_2.N5 : NormB (Entity × Entity) :=
     --| 주체: 보호관찰소장등 (x 는 보호관찰소장·소년분류심사원장·소년원장 (제49조의2 조사 요구 상대))
     subject := fun w (x, y) => («보호관찰소장등» w x)
     --| 조건: -
-    cond := fun w (x, y) => (∃ k : Entity, ((«제2항조사» w k) ∧ Sym.«행위자» w k x))
+    cond := fun w (x, y) => (∃ k : Entity, ((«□조사» (.ref "L001662.A49_2.P2") w k) ∧ Sym.«행위자» w k x))
     --| 행위: 인권존중 (x 가 y 의 인권을 존중함)
     act := fun w (x, y) => («인권존중» w x y) }
 
@@ -2396,7 +2359,7 @@ def A49_2.N6 : NormB (Entity) :=
     --| 주체: 보호관찰소장등 (x 는 보호관찰소장·소년분류심사원장·소년원장 (제49조의2 조사 요구 상대))
     subject := fun w x => («보호관찰소장등» w x)
     --| 조건: -
-    cond := fun w x => (∃ k : Entity, ((«제2항조사» w k) ∧ Sym.«행위자» w k x))
+    cond := fun w x => (∃ k : Entity, ((«□조사» (.ref "L001662.A49_2.P2") w k) ∧ Sym.«행위자» w k x))
     --| 행위: 직무비밀엄수 (x 가 직무상 비밀을 엄수함)
     act := fun w x => («직무비밀엄수» w x) }
 
@@ -2578,9 +2541,9 @@ def A59.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소년 (x 는 19세 미만인 자)
     subject := fun w (x, e, d) => («소년» w x)
     --| 조건: 18세미만 (x 는 죄를 범할 당시 18세 미만인 소년이다), 사형선고 (x 에 대해 사형으로 처할 경우이다), 무기형선고 (x 에 대해 무기형으로 처할 경우이다)
-    cond := fun w (x, e, d) => ((«18세미만» w x) ∧ ((«사형선고» w x) ∨ («무기형선고» w x)))
+    cond := fun w (x, e, d) => ((Quantity.ageIs .lt 18 w x) ∧ ((«사형선고» w x) ∨ («무기형선고» w x)))
     --| 행위: 유기징역선고 (사건 e 로 x 에게 기간 y 의 유기징역을 선고한다), 15년 (x 는 15년 기간이다)
-    act := fun w (x, e, d) => (∃ e : Entity, ((«유기징역선고» w e x) ∧ («15년» w e))) }
+    act := fun w (x, e, d) => (∃ e : Entity, ((«유기징역선고» w e x) ∧ (Quantity.denotes w e (.period { years := 15 })))) }
 
 --| 소년법 · L001662.A62 · 규범 N1 (prohibition)
 --| 원문 금지 대상은 법원의 유치선고이며, 주체는 법원으로 해석될 수 있으나 원문은 소년에게 하지 못한다로 서술
@@ -2588,7 +2551,7 @@ def A62.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001662.A62"
     kind := .prohibition
     --| 주체: 18세미만소년 (x 는 18세 미만인 소년)
-    subject := fun w (x, k, c) => («18세미만소년» w x)
+    subject := fun w (x, k, c) => («□소년» (.bound .lt (.age 18)) w x)
     --| 조건: -
     cond := fun w (x, k, c) => True
     --| 행위: 유치선고 (c 는 사건 k 에서 선고된 노역장 유치 (형법 제70조))
@@ -2608,7 +2571,7 @@ def A63.N1 : NormB (Entity × Entity) :=
     --| 행위: 분리장소집행 (사건 e: 형 c 를 특별히 분리된 장소(교도소 안)에서 집행)
     act := fun w (x, c) => (∃ e : Entity, ((«분리장소집행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c))
     --| 면제: 23세도달 (개체 i 가 형 집행 중 23세가 됨 (a 는 집행 중 사건))
-    exempt := fun w (x, c) => (∃ i a : Entity, ((«23세도달» w i a) ∧ Sym.«대상» w a c))
+    exempt := fun w (x, c) => (∃ i a : Entity, ((«□도달» (.age 23) w i a) ∧ Sym.«대상» w a c))
     --| 대체 이행: 일반교도소집행 (사건 e: 형 c 를 일반 교도소에서 집행)
     alt := fun w (x, c) => (∃ e : Entity, ((«일반교도소집행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) }
 
@@ -2632,7 +2595,7 @@ def A65.N1 : NormB (Entity × Entity) :=
     --| 주체: 징역금고선고 (x 는 징역 또는 금고를 선고받은 소년)
     subject := fun w (x, e) => («징역금고선고» w x)
     --| 조건: 무기형 (x 는 무기형을 선고받은 경우), 5년경과 (x 에 대해 5년이 지남 (무기형 기준 기간)), 유기형15년 (x 는 15년 유기형을 선고받은 경우), 3년경과 (x 에 대해 3년이 지남 (15년 유기형 기준 기간)), 부정기형 (x 는 부정기형을 선고받은 경우), 단기3분의1경과 (x 에 대해 단기의 3분의 1이 지남 (부정기형 기준 기간))
-    cond := fun w (x, e) => (∃ c : Entity, (((«무기형» w c) ∧ Sym.«대상» w e x ∧ («5년경과» w x e)) ∨ ((«유기형15년» w x) ∧ («3년경과» w x e)) ∨ ((«부정기형» w x) ∧ («단기3분의1경과» w x e))))
+    cond := fun w (x, e) => (∃ c : Entity, (((«무기형» w c) ∧ Sym.«대상» w e x ∧ (Quantity.span .ge ({ years := 5 }) w x e)) ∨ ((«유기형□» (.period { years := 15 }) w x) ∧ (Quantity.span .ge ({ years := 3 }) w x e)) ∨ ((«부정기형» w x) ∧ («단기□경과» (.ratio (mkRat 1 3)) w x e))))
     --| 행위: 가석방허가가능 (x 에 대해 기간 y 가 지나면 가석방을 허가할 수 있다)
     act := fun w (x, e) => (∃ e : Entity, ((«가석방허가가능» w x e) ∧ Sym.«행위자» w e x)) }
 
@@ -2692,7 +2655,8 @@ def A69 : SanctionB :=
     --| 부과 요건: 거짓진술 (x 가 사건 e 에서 나이를 거짓으로 진술했다), 보호처분받음 (x 는 소년으로서 사건 k 에 대해 제32조 보호처분을 받은 자), 소년형사처분받음 (x 가 소년 형사처분을 받았다)
     trigger := fun w x => (∃ e : Entity, ((«거짓진술» w e x) ∧ Sym.«행위자» w e x ∧ ((«보호처분받음/1» w x) ∨ («소년형사처분받음» w x))))
     capOk := fun w x m => (True → m ≤ 1)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 소년법 · L001662 · 과태료 (필수, 법원)
 def A71 : SanctionB :=

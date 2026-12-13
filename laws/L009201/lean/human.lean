@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009201
 open Lawlean Lawlean.Sym
 
-opaque «2년이내» : World → Entity → Entity → Prop
-opaque «7일이내» : World → Entity → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
 opaque «공동체» : World → Entity → Prop
@@ -75,7 +73,6 @@ opaque «장» : World → Entity → Entity → Prop
 opaque «전» : World → Entity → Entity → Prop
 opaque «정보망구축운영/1» : World → Entity → Prop
 opaque «정원산업진흥/1» : World → Entity → Prop
-opaque «제4호의» : World → Entity → Prop
 opaque «조사수집/1» : World → Entity → Prop
 opaque «조성운영/1» : World → Entity → Prop
 opaque «조성하려는의도» : World → Entity → Prop
@@ -97,6 +94,11 @@ opaque «협의/1» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
 opaque «효과적수행» : World → Entity → Entity → Prop
 opaque «효율실행필요» : World → Entity → Entity → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□의» : Quantity.Value → World → Entity → Prop
+
+opaque «기부금품모집법5조2항» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -335,10 +337,6 @@ opaque «처리지연사유» : World → Entity → Prop
 opaque «추가기간필요» : World → Entity → Prop
 
 opaque «처리기한연장» : World → Entity → Entity → Prop
-
-opaque «20일이내» : World → Entity → Entity → Prop
-
-opaque «10일이내» : World → Entity → Entity → Prop
 
 opaque «수목원조성계획승인» : World → Entity → Prop
 
@@ -870,8 +868,6 @@ opaque «접수절차» : World → Entity → Prop
 def «접수절차».delegated : Delegated Unit :=
   { src := "L009201.A18_23.P2", instrument := "대통령령", what := "기부금품의 접수절차 등 필요한 사항" }
 
-opaque «기부금품모집법5조2항» : World → Entity → Prop
-
 opaque «예산안» : World → Entity → Prop
 
 opaque «사업계획서» : World → Entity → Prop
@@ -1001,8 +997,6 @@ opaque «징역» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «허가받지아니» : World → Entity → Prop
-
-opaque «제6조의2위반» : World → Entity → Entity → Prop
 
 opaque «각호행위» : World → Entity → Entity → Prop
 
@@ -1473,7 +1467,7 @@ def A7.N9 : NormB (Entity × Entity × Entity) :=
     --| 조건: 승인신청 (사건 e 는 승인 또는 변경승인 신청), 신청접수일 (사건 a 의 접수일이 신청 e 의 접수 시점)
     cond := fun w (x, e, a) => ((«승인신청» w e a) ∧ («신청접수일» w e a))
     --| 행위: 통보 (사건 e 는 사실/처리결과 c 를 통보함), 20일이내 (사건 a 가 기준 시점으로부터 20일 이내에 일어남)
-    act := fun w (x, e, a) => (∃ t : Entity, ((«통보» w t e) ∧ Sym.«행위자» w t x ∧ (∃ auto4 : Entity, ((«승인여부» w auto4) ∧ Sym.«내용» w t auto4)) ∧ («20일이내» w a t))) }
+    act := fun w (x, e, a) => (∃ t : Entity, ((«통보» w t e) ∧ Sym.«행위자» w t x ∧ (∃ auto4 : Entity, ((«승인여부» w auto4) ∧ Sym.«내용» w t auto4)) ∧ (Quantity.span .le ({ days := 20 }) w a t))) }
 
 --| 수목원ㆍ정원의 조성 및 진흥에 관한 법률 · L009201.A7.P9 · 규범 N10 (permission)
 def A7.N10 : NormB (Entity × Entity × Entity) :=
@@ -1484,7 +1478,7 @@ def A7.N10 : NormB (Entity × Entity × Entity) :=
     --| 조건: 처리지연사유 (x 는 승인 처리 지연사유), 추가기간필요 (x 에 대해 관계 행정기관 협의를 위해 추가 기간이 필요함)
     cond := fun w (x, e, t) => ((«처리지연사유» w e) ∧ («추가기간필요» w e))
     --| 행위: 처리기한연장 (사건 e 는 통보기간 c 를 연장함), 10일이내 (연장 기간이 10일 이내임)
-    act := fun w (x, e, t) => (∃ f : Entity, ((«처리기한연장» w f t) ∧ Sym.«행위자» w f x ∧ («10일이내» w f t))) }
+    act := fun w (x, e, t) => (∃ f : Entity, ((«처리기한연장» w f t) ∧ Sym.«행위자» w f x ∧ (Quantity.span .le ({ days := 10 }) w f t))) }
 
 --| 수목원ㆍ정원의 조성 및 진흥에 관한 법률 · L009201.A8_2.P1 · 규범 N1 (permission)
 --| '그 토지에 정착된 물건'은 조문상 토지 대상이므로 y 를 토지 등으로 묶음; 수용사용가능 술어 arity 2 로 단순화
@@ -1752,7 +1746,7 @@ def A17.N1 : NormB (Entity × Entity) :=
     --| 행위: 시정요구 (e 는 개체 c 에 대한 시정 요구 사건), 시정기간 (시정 기간)
     act := fun w (x, y) => (∃ e : Entity, ((«시정요구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto5 : Entity, ((OT.evaluative "6개월 이내의 기간" "L009201.A17.P1" w auto5) ∧ Sym.«내용» w e auto5))))
     --| 면제: 교류신고미이행 (x 가 제15조제1항 교류 사항 신고를 하지 아니한 상태), 산림청장 (x 는 산림청장)
-    exempt := fun w (x, y) => (∃ b : Entity, ((«제4호의» w b) ∧ («교류신고미이행» w y) ∧ (∃ s : Entity, ((«산림청장» w s) ∧ Sym.«행위자» w s s)))) }
+    exempt := fun w (x, y) => (∃ b : Entity, ((«□의» (.ref "L009201.A17.P1.I4") w b) ∧ («교류신고미이행» w y) ∧ (∃ s : Entity, ((«산림청장» w s) ∧ Sym.«행위자» w s s)))) }
 
 --| 수목원ㆍ정원의 조성 및 진흥에 관한 법률 · L009201.A17.P2 · 규범 N2 (obligation)
 --| '그 요구에 따라야 한다' 의 요구는 N1 의 시정요구 사건 e
@@ -1826,7 +1820,7 @@ def A18.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, o, i, a, d) => ((«등록취소» w a i) ∧ Sym.«행위자» w a x ∧ («수목원등록증» w d))
     --| 행위: 등록증반납 (등록증 d 를 운영자가 반납하는 사건)
-    act := fun w (x, o, i, a, d) => (∃ e : Entity, ((«등록증반납» w e d) ∧ Sym.«행위자» w e o ∧ Sym.«상대방» w e x ∧ («7일이내» w a e))) }
+    act := fun w (x, o, i, a, d) => (∃ e : Entity, ((«등록증반납» w e d) ∧ Sym.«행위자» w e o ∧ Sym.«상대방» w e x ∧ (Quantity.span .le ({ days := 7 }) w a e))) }
 
 --| 수목원ㆍ정원의 조성 및 진흥에 관한 법률 · L009201.A18.P4 · 규범 N4 (prohibition)
 --| '다시 등록할 수 없다' 는 금지. 주체는 원문상 명시 없음, 시도지사로 표기
@@ -1838,7 +1832,7 @@ def A18.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, a, e) => ((«등록취소» w a i) ∧ Sym.«행위자» w a x)
     --| 행위: 재등록금지 (취소된 등록사항을 취소일 기준 2년 이내에 다시 등록하는 사건 금지)
-    act := fun w (x, i, a, e) => ((«재등록금지» w e i) ∧ («2년이내» w a e)) }
+    act := fun w (x, i, a, e) => ((«재등록금지» w e i) ∧ (Quantity.span .le ({ years := 2 }) w a e)) }
 
 --| 수목원ㆍ정원의 조성 및 진흥에 관한 법률 · L009201.A18_3.P1 · 규범 N1 (obligation)
 --| 목적절(균형발전·삶의 질 향상)은 act 의 목적 조건으로 본 것이 아니라 open_texture 수준으로 남김
@@ -2764,9 +2758,10 @@ def A23_3.N1 : SanctionB :=
     --| 주체: -
     subject := fun w x => (∀ x : Entity, («자» w x))
     --| 부과 요건: 제6조의2위반 (x 가 제6조의2제6항을 위반하는 행위 i), 허가받지아니 (x 가 허가를 받지 아니함), 각호행위 (행위 i 가 제6조의2제6항 각 호의 행위에 해당함)
-    trigger := fun w x => (∃ i : Entity, ((«제6조의2위반» w x i) ∧ («허가받지아니» w x) ∧ («각호행위» w i x)))
+    trigger := fun w x => (∃ i : Entity, ((«□위반» (.ref "L009201.A6_2") w x i) ∧ («허가받지아니» w x) ∧ («각호행위» w i x)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 수목원ㆍ정원의 조성 및 진흥에 관한 법률 · L009201 · 간주 «인ㆍ허가등을 받거나 한 것»
 def A8.P1 : Deeming :=

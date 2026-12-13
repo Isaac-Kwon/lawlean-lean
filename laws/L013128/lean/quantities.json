@@ -1,0 +1,188 @@
+{
+ "counts": {
+  "ceilings_no_rule_amount": 1,
+  "index": 1,
+  "ordinal": 2,
+  "typed": 8,
+  "typed_generic": 8
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A20",
+   "model_won": [
+    0
+   ],
+   "rule_won": [],
+   "src": "L013128.A20",
+   "status": "no_rule_amount"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조제3항경우",
+   "owner": "A8.N2",
+   "src": "L013128.A8.P2",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013128.A9.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11조경우",
+   "owner": "A8.N2",
+   "src": "L013128.A8.P2",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013128.A11"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제9조제3항경우",
+   "owner": "A8.N2",
+   "src": "L013128.A8.P2",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013128.A9.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제11조경우",
+   "owner": "A8.N2",
+   "src": "L013128.A8.P2",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013128.A11"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2조사건",
+   "owner": "A9.N3",
+   "src": "L013128.A9.P2",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013128.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1심판결",
+   "owner": "A10.N2",
+   "src": "L013128.A10.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수7",
+   "owner": "A10.N3",
+   "src": "L013128.A10.P2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "보고기한10일",
+   "owner": "A11.N1",
+   "src": "L013128.A11",
+   "status": "typed",
+   "stem": "보고기한□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "보고기한10일",
+   "owner": "A17.N1",
+   "src": "L013128.A17",
+   "status": "typed",
+   "stem": "보고기한□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "인계기한10일",
+   "owner": "A17.N2",
+   "src": "L013128.A17",
+   "status": "typed",
+   "stem": "인계기한□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1심재판",
+   "owner": "A18.N1",
+   "src": "L013128.A18",
+   "status": "ordinal"
+  }
+ ]
+}

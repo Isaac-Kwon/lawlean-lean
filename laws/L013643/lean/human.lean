@@ -1596,7 +1596,8 @@ def A37.P1 : SanctionB :=
     --| 부과 요건: 직무수행대상 (x 는 진상조사위원회 또는 심의위원회의 위원·직원·감정인이 직무를 집행 중인 자), 폭행또는협박 (x 가 사건 k 로 위원·직원·감정인 y 를 폭행 또는 협박한다), 위계방해 (x 가 위계로써 사건 k 의 직무수행을 방해함)
     trigger := fun w x => (∃ k y : Entity, ((«직무수행대상» w y) ∧ ((«폭행또는협박» w k y) ∨ («위계방해» w k y y))))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 포항지진의 진상조사 및 피해구제 등을 위한 특별법 · L013643.A37.P2 · 형벌 (필수, 법원)
 def A37.P2 : SanctionB :=
@@ -1606,7 +1607,8 @@ def A37.P2 : SanctionB :=
     --| 부과 요건: 조사대상자참고인신원공개 (x 가 사건 k 로 조사대상자·참고인의 신원 또는 조사내용을 공개한다), 명예훼손 (사건 k 로 타인 y 의 명예가 훼손된다)
     trigger := fun w x => (∃ k y : Entity, ((«조사대상자참고인신원공개» w k y) ∧ («명예훼손» w k y)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 포항지진의 진상조사 및 피해구제 등을 위한 특별법 · L013643.A37.P3 · 형벌 (필수, 법원)
 def A37.P3 : SanctionB :=

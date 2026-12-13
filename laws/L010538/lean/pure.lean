@@ -23,6 +23,8 @@ opaque Junsu : World → Entity → Entity → Entity → Prop
 opaque Jikwijijeong1 : World → Entity → Prop
 opaque Chonggwalmyeongseseojakseong3 : World → Entity → Entity → Entity → Prop
 
+opaque QMyeongseseo : Quantity.Value → World → Entity → Prop
+
 opaque Gukgahoegye : World → Entity → Prop
 
 opaque Tumyeongcheori : World → Entity → Prop
@@ -92,10 +94,6 @@ opaque Hoegyeyeondo : World → Entity → Prop
 opaque Sijak : World → Entity → Entity → Prop
 
 opaque Jongryo : World → Entity → Entity → Prop
-
-opaque T1wol1il : World → Entity → Prop
-
-opaque T12wol31il : World → Entity → Prop
 
 opaque Beopryeong : World → Entity → Prop
 
@@ -295,8 +293,6 @@ opaque Yebibichonggwalmyeongseseo : World → Entity → Prop
 
 opaque Chonggwalmyeongseseojakseong : World → Entity → Entity → Prop
 
-opaque Je1hangmyeongseseo : World → Entity → Prop
-
 opaque Hoegyecheorijeokjeong : World → Entity → Prop
 
 opaque Gyeolsanbogoseosinroe : World → Entity → Prop
@@ -433,7 +429,7 @@ def A5.N1 : NormB (Entity) :=
     kind := .declaration
     subject := fun w x => (Hoegyeyeondo w x)
     cond := fun w x => True
-    act := fun w x => (∃ s e : Entity, ((Sijak w s x) ∧ (T1wol1il w s) ∧ (Jongryo w e x) ∧ (T12wol31il w e))) }
+    act := fun w x => (∃ s e : Entity, ((Sijak w s x) ∧ (Quantity.denotes w s (.dayOfYear 1 1)) ∧ (Jongryo w e x) ∧ (Quantity.denotes w e (.dayOfYear 12 31)))) }
 
 def A6.N1 : NormB (Entity × Entity) :=
   { src := "L010538.A6.P1"
@@ -791,7 +787,7 @@ def A16.N2 : NormB (Entity × Entity) :=
   { src := "L010538.A16.P2"
     kind := .obligation
     subject := fun w (x, y) => (Jaejeonggyeongjebujanggwan w x)
-    cond := fun w (x, y) => (Je1hangmyeongseseo w y)
+    cond := fun w (x, y) => (QMyeongseseo (.ref "L010538.A16.P1") w y)
     act := fun w (x, y) => (∃ e : Entity, ((Yebibisayongmyeongseseotonghap w e x) ∧ (∃ e2 : Entity, (Chonggwalmyeongseseojakseong3 w e2 x y)))) }
 
 def A24.N1 : NormB (Entity × Entity) :=

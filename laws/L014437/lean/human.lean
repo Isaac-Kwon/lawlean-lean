@@ -35,6 +35,8 @@ opaque «평가결과제출/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+
 opaque «재외동포정책기본사항» : World → Entity → Prop
 
 opaque «재외동포사회발전환경» : World → Entity → Prop
@@ -145,8 +147,6 @@ opaque «심의» : World → Entity → Entity → Prop
 
 opaque «재외동포정책위원회» : World → Entity → Prop
 
-opaque «주기5년» : World → Entity → Entity → Prop
-
 opaque «기본계획사항» : World → Entity → Entity → Prop
 
 opaque «필요한 사항» : World → Entity → Entity → Prop
@@ -218,8 +218,6 @@ def «관계중앙행정기관차관».delegated : Delegated Unit :=
 opaque «재외동포정책학식자» : World → Entity → Prop
 
 opaque «위촉» : World → Entity → Entity → Prop
-
-opaque «임기2년» : World → Entity → Prop
 
 opaque «실무위원회» : World → Entity → Entity → Prop
 
@@ -482,7 +480,7 @@ def A7.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 재외동포청장 (x 는 재외동포청장)
     subject := fun w (x, k, e) => («재외동포청장» w x)
     --| 조건: 중앙행정기관장 (x 는 관계 중앙행정기관의 장), 협의 (사건 e 는 개체 y 와 협의하는 행위), 주기5년 (사건 e 는 5년 주기로 일어남)
-    cond := fun w (x, k, e) => (∃ b : Entity, ((«중앙행정기관장» w b) ∧ («협의» w e b) ∧ («주기5년» w e k)))
+    cond := fun w (x, k, e) => (∃ b : Entity, ((«중앙행정기관장» w b) ∧ («협의» w e b) ∧ (Quantity.span .le ({ years := 5 }) w e k)))
     --| 행위: 기본계획 (c 는 사건 k 로 정해진 재외동포정책 기본계획 (정의: L014437.A7.P1)), 수립 (사건 e 는 개체 y 를 수립(작성)하는 행위)
     act := fun w (x, k, e) => (∃ c : Entity, ((«기본계획» w c k) ∧ («수립» w k c) ∧ Sym.«행위자» w k x)) }
 
@@ -731,7 +729,7 @@ def A10.N10 : NormB (Entity) :=
     --| 조건: 위원 (x 는 위원회 y 의 위원), 위원회 (x 는 재외동포정책위원회)
     cond := fun w y => (∃ auto1 : Entity, ((«위원회» w auto1) ∧ («위원» w y auto1)))
     --| 행위: 임기2년 (x 위원의 임기는 2년)
-    act := fun w y => («임기2년» w y) }
+    act := fun w y => («임기□» (.period { years := 2 }) w y) }
 
 --| 재외동포기본법 · L014437.A10.P5 · 규범 N11 (declaration)
 def A10.N11 : NormB (Entity × Entity) :=

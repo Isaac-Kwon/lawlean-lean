@@ -31,6 +31,8 @@ opaque «포상등/3» : World → Entity → Entity → Entity → Prop
 opaque «해임/1» : World → Entity → Prop
 opaque «행정주체» : World → Entity → Prop
 
+opaque «재적회원□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «설치» : World → Entity → Entity → Prop
@@ -290,8 +292,6 @@ opaque «안건상정사항» : World → Entity → Entity → Prop
 opaque «소집» : World → Entity → Entity → Prop
 
 opaque «요구» : World → Entity → Entity → Prop
-
-opaque «재적회원3분의1이상» : World → Entity → Prop
 
 opaque «회의운영필요사항» : World → Entity → Prop
 
@@ -754,7 +754,7 @@ def A20.N6 : NormB (Entity × Entity) :=
     --| 주체: 임시총회 (x 는 전국연합회의 임시총회)
     subject := fun w (x, e) => («임시총회» w x)
     --| 조건: 요구 (x 가 임시총회 소집을 요구한다 (회장 또는 재적회원 3분의 1 이상)), 재적회원3분의1이상 (x 는 전국연합회 재적회원 3분의 1 이상)
-    cond := fun w (x, e) => (∃ y : Entity, ((«요구» w e y) ∧ («재적회원3분의1이상» w y)))
+    cond := fun w (x, e) => (∃ y : Entity, ((«요구» w e y) ∧ («재적회원□» (.bound .ge (.ratio (mkRat 1 3))) w y)))
     --| 행위: 소집 (사건 e 로 임시총회 x 를 소집한다)
     act := fun w (x, e) => (∃ e2 : Entity, ((«소집/1» w e2) ∧ Sym.«행위자» w e2 x)) }
 

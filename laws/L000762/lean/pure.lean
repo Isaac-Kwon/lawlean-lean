@@ -37,7 +37,6 @@ opaque Yeondobyeol : World → Entity → Prop
 opaque Witak4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Jaejeongjiwon1 : World → Entity → Prop
 opaque Jeongchaekmaryeon1 : World → Entity → Prop
-opaque Josagaesiil7iljeon1 : World → Entity → Prop
 opaque Josajilmungwonhan1 : World → Entity → Prop
 opaque Jonghapgyehoek : World → Entity → Prop
 opaque Jigeup1 : World → Entity → Prop
@@ -54,6 +53,9 @@ opaque Heogachwiso1 : World → Entity → Prop
 opaque Hyeopyakyeonguhageham4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Hyeopyakchegyeol1 : World → Entity → Prop
 opaque Hyoyuljeokchujinwiham : World → Entity → Entity → Prop
+
+opaque QGigwan : Quantity.Value → World → Entity → Prop
+opaque JosagaesiilQJeon : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeokseoneon : World → Entity → Prop
 
@@ -225,8 +227,6 @@ opaque Yeonguinryeoksiseolgijun : World → Entity → Prop
 def Yeonguinryeoksiseolgijun.delegated : Delegated Unit :=
   { src := "L000762.A14.P1.I5", instrument := "대통령령", what := "연구 인력·시설 등 기준" }
 
-opaque Je6jogigwan : World → Entity → Prop
-
 opaque Gieopbuseolyeonguso : World → Entity → Prop
 
 opaque Yeongugaebaljeondambuseo : World → Entity → Prop
@@ -292,8 +292,6 @@ opaque Gwangyebeopryulyongdoheoga : World → Entity → Prop
 opaque Daetongryeongryeongjeongham : World → Entity → Prop
 def Daetongryeongryeongjeongham.delegated : Delegated Unit :=
   { src := "L000762.A16", instrument := "대통령령", what := "사업 실시의 방식, 위임위탁 대상 기관, 연구용 물품 사용신청·허가요청 절차, 사업 추진에 필요한 사항" }
-
-opaque Je14joje1hanggigwan : World → Entity → Prop
 
 opaque Jingsuganeung : World → Entity → Entity → Prop
 
@@ -587,7 +585,7 @@ def A16.N3 : NormB (Entity × Entity) :=
 def A16.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L000762.A16.P3"
     kind := .power
-    subject := fun w (x, y, c) => (∃ b : Entity, (Je14joje1hanggigwan w x))
+    subject := fun w (x, y, c) => (∃ b : Entity, (QGigwan (.ref "L000762.A14.P1") w x))
     cond := fun w (x, y, c) => ((Yeonguyongmulpumjangbi w c) ∧ (∃ e : Entity, ((Sayongsincheong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c)))
     act := fun w (x, y, c) => (∃ e : Entity, ((Heogayocheong1 w e) ∧ (∃ auto3 : Entity, ((Gwahakgisuljeongbotongsinbujanggwan w auto3) ∧ Sym.Actor w e auto3)) ∧ Sym.Recipient w e y ∧ Sym.Object w e c)) }
 
@@ -651,7 +649,7 @@ def A19.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L000762.A19.P3"
     kind := .obligation
     subject := fun w (x, i, y) => (Gongmuwon w x)
-    cond := fun w (x, i, y) => ((Bangmunjosasilsi w x i) ∧ (Josagaesiil7iljeon1 w x))
+    cond := fun w (x, i, y) => ((Bangmunjosasilsi w x i) ∧ (JosagaesiilQJeon (.period { days := 7 }) w x))
     act := fun w (x, i, y) => (∃ e c : Entity, ((Tongji1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e c ∧ (Josagyehoek w c) ∧ (Josadaesangja w y)))
     exempt := fun w (x, i, y) => (Sym.evaluative2 "증거 인멸 등으로 조사의 목적을 달성할 수 없다고 인정하는 경우" "L000762.A19.P3" w x i) }
 

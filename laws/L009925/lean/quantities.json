@@ -1,0 +1,258 @@
+{
+ "counts": {
+  "ceilings_no_model_cap": 3,
+  "index": 3,
+  "ordinal": 1,
+  "typed": 7,
+  "typed_denotes": 1,
+  "typed_generic": 5,
+  "typed_span": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A43.P1.I1",
+   "model_won": [],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L009925.A43.P1.I1",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A43.P1.I2",
+   "model_won": [],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L009925.A43.P1.I2",
+   "status": "no_model_cap"
+  },
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 10
+      }
+     }
+    ]
+   ],
+   "id": "A43.P2",
+   "model_won": [],
+   "rule_won": [],
+   "src": "L009925.A43.P2",
+   "status": "no_model_cap"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ot",
+   "name": "매년1회이상",
+   "owner": "A8.N5",
+   "src": "L009925.A8.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수30",
+   "owner": "A10.N7",
+   "src": "L009925.A10.P5",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수90",
+   "owner": "A10.N7",
+   "src": "L009925.A10.P5",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "7일이내",
+   "owner": "A16.N2",
+   "src": "L009925.A16.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 7,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호해당",
+   "owner": "A17.N4",
+   "src": "L009925.A17.P4",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009925.A17.P4.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호해당",
+   "owner": "A17.N4",
+   "src": "L009925.A17.P4",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009925.A17.P4.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제10조지정관리자",
+   "owner": "A20.N3",
+   "src": "L009925.A20.P3",
+   "status": "typed",
+   "stem": "□지정관리자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009925.A10"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제10조지정관리자",
+   "owner": "A20.N4",
+   "src": "L009925.A20.P4",
+   "status": "typed",
+   "stem": "□지정관리자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009925.A10"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항신고이유",
+   "owner": "A39.N2",
+   "src": "L009925.A39.P2",
+   "status": "typed",
+   "stem": "□신고이유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009925.A39.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자제공",
+   "owner": "A40.N1",
+   "src": "L009925.A40.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "위반행위2",
+   "owner": "A45.P2",
+   "src": "L009925.A45.P2",
+   "status": "index"
+  }
+ ]
+}

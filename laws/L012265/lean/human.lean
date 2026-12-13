@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012265
 open Lawlean Lawlean.Sym
 
-opaque «4년» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «결격사유확인» : World → Entity → Prop
 opaque «경비수당지원/1» : World → Entity → Prop
@@ -86,6 +85,10 @@ opaque «확보/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 opaque «효력발생/2» : World → Entity → Entity → Prop
 
+opaque «□□경우» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «보고기한□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «전통문화» : World → Entity → Prop
@@ -113,8 +116,6 @@ opaque «무형유산가치구현향상» : World → Entity → Prop
 opaque «무형유산보전진흥» : World → Entity → Prop
 
 opaque «유산» : World → Entity → Prop
-
-opaque «국가유산기본법제3조4호» : World → Entity → Prop
 
 opaque «시책» : World → Entity → Prop
 
@@ -238,8 +239,6 @@ opaque «공무원결격» : World → Entity → Prop
 opaque «인정취소» : World → Entity → Entity → Prop
 
 opaque «인정해제통지» : World → Entity → Entity → Prop
-
-opaque «통지후5년경과» : World → Entity → Entity → Prop
 
 opaque «고시» : World → Entity → Entity → Prop
 
@@ -455,8 +454,6 @@ opaque «시도인정해제사유» : World → Entity → Prop
 
 opaque «시도행정명령죄사유» : World → Entity → Prop
 
-opaque «보고기한15일» : World → Entity → Entity → Prop
-
 opaque «전문인력» : World → Entity → Prop
 
 opaque «배치» : World → Entity → Entity → Entity → Prop
@@ -498,8 +495,6 @@ opaque «전수교육시설마련» : World → Entity → Entity → Prop
 opaque «보조» : World → Entity → Entity → Prop
 
 opaque «경비» : World → Entity → Prop
-
-opaque «제1항제2항경우» : World → Entity → Prop
 
 opaque «교육지원» : World → Entity → Entity → Prop
 
@@ -560,8 +555,6 @@ opaque «거짓부정인증» : World → Entity → Entity → Prop
 opaque «기준위반제작» : World → Entity → Entity → Prop
 
 opaque «사용기준위반» : World → Entity → Entity → Prop
-
-opaque «제1호사유» : World → Entity → Entity → Prop
 
 opaque «취소절차» : World → Entity → Prop
 def «취소절차».delegated : Delegated Unit :=
@@ -1414,7 +1407,7 @@ def A33.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보고사유 (사건 a 는 사유 c 가 발생한 사건), 시도무형유산지정해제 (x 는 시ㆍ도무형유산의 지정 및 해제 사유), 시도긴급보호지정해제 (x 는 시ㆍ도긴급보호무형유산의 지정 및 해제 사유), 시도인정해제사유 (x 는 시ㆍ도무형유산의 보유자ㆍ보유단체ㆍ명예보유자ㆍ전승교육사의 인정 및 해제 사유), 시도행정명령죄사유 (x 는 시ㆍ도무형유산에 대한 행정명령 및 그 위반 등의 죄 사유)
     cond := fun w (x, c, a) => (∃ c : Entity, ((«보고사유» w a c) ∧ ((«시도무형유산지정해제» w c) ∨ («시도긴급보호지정해제» w c) ∨ («시도인정해제사유» w c) ∨ («시도행정명령죄사유» w c))))
     --| 행위: 국가유산청장 (x 는 국가유산청장), 보고기한15일 (사건 e 는 사유 발생일 a 로부터 15일 이내에 이루어짐)
-    act := fun w (x, c, a) => (∃ e b : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ («국가유산청장» w b) ∧ Sym.«내용» w e c ∧ («보고기한15일» w e a))) }
+    act := fun w (x, c, a) => (∃ e b : Entity, ((«보고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ («국가유산청장» w b) ∧ Sym.«내용» w e c ∧ («보고기한□» (.period { days := 15 }) w e a))) }
 
 --| 무형유산의 보전 및 진흥에 관한 법률 · L012265.A34 · 규범 N1 (obligation)
 --| 노력의무이므로 결과 달성 의무가 아니라 노력 의무로 읽음; 시·도지사는 정의어 약칭 L012265.A7.P1 기준
@@ -1510,7 +1503,7 @@ def A37.N3 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, e) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 무형유산 (x 는 무형유산), 경비 (x 는 무형유산 보전·진흥에 필요한 경비), 제1항제2항경우 (c 는 제1항 및 제2항의 경우 (그 외의 보조 대상 범위 구분))
-    cond := fun w (x, e) => (∃ y : Entity, ((«무형유산» w y) ∧ («경비» w y) ∧ ¬ («제1항제2항경우» w y)))
+    cond := fun w (x, e) => (∃ y : Entity, ((«무형유산» w y) ∧ («경비» w y) ∧ ¬ («□□경우» (.ref "L012265.A37.P1") (.ref "L012265.A37.P2") w y)))
     --| 행위: 보조 (사건 e 는 경비 보조 행위)
     act := fun w (x, e) => (∃ y : Entity, («보조» w e y)) }
 
@@ -1625,7 +1618,7 @@ def A41.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, p, t) => («인증의유효기간» w x)
     --| 조건: 인증 (x 는 인증 (무형유산 인증)), 유효기간 (x 인증의 유효기간 y), 재심사 (x 는 인증 유효기간 연장을 위한 재심사)
-    cond := fun w (x, p, t) => ((«인증» w p) ∧ Sym.«대상» w x p ∧ (∃ auto10 : Entity, ((«4년» w auto10) ∧ («유효기간» w x auto10))) ∧ («재심사» w t) ∧ («재심사통과» w t p))
+    cond := fun w (x, p, t) => ((«인증» w p) ∧ Sym.«대상» w x p ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 4 })) ∧ («유효기간» w x auto10))) ∧ («재심사» w t) ∧ («재심사통과» w t p))
     --| 행위: 국가유산청장 (x 는 국가유산청장)
     act := fun w (x, p, t) => (∃ e : Entity, ((«연장» w e) ∧ (∃ auto11 : Entity, ((«국가유산청장» w auto11) ∧ Sym.«행위자» w e auto11)) ∧ Sym.«대상» w e x)) }
 
@@ -1641,7 +1634,7 @@ def A42.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 인증취소 (사건 e 가 인증 k 의 취소 처분)
     act := fun w (x, k, c) => (∃ e : Entity, ((«인증취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k))
     --| 면제: 제1호사유 (인증 k 에 대해 제1호 사유(거짓부정인증)가 성립함)
-    exempt := fun w (x, k, c) => (¬ («제1호사유» w c k) ∨ True) }
+    exempt := fun w (x, k, c) => (¬ («□사유» (.ref "L012265.A42.P1.I1") w c k) ∨ True) }
 
 --| 무형유산의 보전 및 진흥에 관한 법률 · L012265.A43.P1 · 규범 N1 (permission)
 --| 허용 권한: 운영할 수 있다
@@ -2023,7 +2016,8 @@ def A56.P1 : SanctionB :=
     --| 부과 요건: 명령위반 (x 가 제24조 명령을 위반한 사건)
     trigger := fun w x => ((«명령위반» w x) ∧ ¬ («정당사유» w x))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 무형유산의 보전 및 진흥에 관한 법률 · L012265 · 형벌 (필수, 법원)
 def A57 : SanctionB :=

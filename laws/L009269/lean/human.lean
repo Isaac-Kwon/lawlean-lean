@@ -190,8 +190,6 @@ opaque «참여» : World → Entity → Entity → Prop
 
 opaque «정하다» : World → Entity → Entity → Prop
 
-opaque «100분의30이상» : World → Entity → Prop
-
 opaque «여성어업인육성정책» : World → Entity → Prop
 
 opaque «시행계획추진실적평가» : World → Entity → Entity → Prop
@@ -789,7 +787,7 @@ def A7.N5 : NormB (Entity × Entity) :=
     --| 조건: 심의회 (x 는 여성농업인육성정책심의회)
     cond := fun w (x, y) => («심의회» w x)
     --| 행위: 100분의30이상 (x 는 위원 정수의 100분의 30 이상임), 위원 (x 는 심의회 y 의 위원), 여성농업인 (x 는 여성농업인)
-    act := fun w (x, y) => ((«100분의30이상» w y) ∧ («위원» w y x) ∧ («여성농업인» w y)) }
+    act := fun w (x, y) => ((Quantity.denotes w y (.bound .ge (.ratio (mkRat 30 100)))) ∧ («위원» w y x) ∧ («여성농업인» w y)) }
 
 --| 여성농어업인 육성법 · L009269.A7_2.I1 · 규범 N1 (obligation)
 --| x 는 중앙심의회 또는 시도심의회 중 하나, 두 심의회 각각 거침

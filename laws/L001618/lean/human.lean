@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001618
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
-opaque «7일» : World → Entity → Prop
 opaque «계획준비시행» : World → Entity → Prop
 opaque «구청장» : World → Entity → Prop
 opaque «국무회의심의» : World → Entity → Prop
@@ -59,7 +57,6 @@ opaque «자원관리주관기관의» : World → Entity → Prop
 opaque «자원조사업무» : World → Entity → Entity → Prop
 opaque «자원조사주체» : World → Entity → Prop
 opaque «장» : World → Entity → Entity → Prop
-opaque «제9조의3적용» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조사방법준수/1» : World → Entity → Prop
 opaque «조사참여/1» : World → Entity → Prop
@@ -85,6 +82,8 @@ opaque «효율적수행필요» : World → Entity → Entity → Prop
 opaque «효율적실시필요» : World → Entity → Prop
 opaque «훈련실시/1» : World → Entity → Prop
 opaque «훈련참가/2» : World → Entity → Entity → Prop
+
+opaque «□적용» : Quantity.Value → World → Entity → Prop
 
 opaque «비상대비목적» : World → Entity → Entity → Prop
 
@@ -704,8 +703,6 @@ opaque «훈련통지서훼손» : World → Entity → Entity → Prop
 
 opaque «비상대비업무담당자두지않음» : World → Entity → Prop
 
-opaque «벌금1천만원» : World → Entity → Prop
-
 opaque «명령» : World → Entity → Prop
 
 opaque «준비조치명령위반» : World → Entity → Prop
@@ -946,7 +943,7 @@ def A7.N5 : NormB (Entity × Entity) :=
     --| 주체: 국무총리 (x 는 국무총리)
     subject := fun w (x, c) => («국무총리» w x)
     --| 조건: -
-    cond := fun w (x, c) => (∃ e : Entity, ((«기본계획변경» w e c) ∧ («제9조의3적용» w e)))
+    cond := fun w (x, c) => (∃ e : Entity, ((«기본계획변경» w e c) ∧ («□적용» (.ref "L001618.A9_3") w e)))
     --| 행위: 기본계획변경준용 (기본계획 변경 시에도 통보·통고 의무가 같다 (제9조의3 준용))
     act := fun w (x, c) => («기본계획변경준용» w c) }
 
@@ -1420,7 +1417,7 @@ def A16.N2 : NormB (Entity × Entity) :=
     --| 조건: 훈련기간 (x 훈련의 기간 y)
     cond := fun w (x, y) => («훈련기간» w x y)
     --| 행위: -
-    act := fun w (x, y) => ¬ (∃ auto10 : Entity, ((«7일» w auto10) ∧ («초과» w y auto10)))
+    act := fun w (x, y) => ¬ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { days := 7 })) ∧ («초과» w y auto10)))
     --| 면제: 시험제품생산훈련 (x 는 시험제품 생산훈련), 도상훈련 (x 는 문서에 의한 도상훈련)
     exempt := fun w (x, y) => ((«시험제품생산훈련» w x) ∨ («도상훈련» w x)) }
 
@@ -1526,7 +1523,7 @@ def A23.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 보상청구권 (x 는 제23조제1항에 따른 보상청구권), 손실일 (d 는 개체 y 가 손실을 입은 날)
     cond := fun w (y, c, d) => ((«보상청구권» w c) ∧ («손실일» w d y) ∧ («귀속» w c y))
     --| 행위: 행사 (사건 t 로 권리 c 를 행사한다), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (y, c, d) => (∃ t : Entity, ((«행사» w t c) ∧ (∃ auto11 : Entity, ((«5년» w auto11) ∧ («기간/2» w t auto11))))) }
+    act := fun w (y, c, d) => (∃ t : Entity, ((«행사» w t c) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { years := 5 })) ∧ («기간/2» w t auto11))))) }
 
 --| 비상대비에 관한 법률 · L001618.A24 · 규범 N1 (permission)
 --| 대통령령으로 정하는 바에 따라 — 방법은 대통령령위임(위임 슬롯)에서 정함; 물자소유자·업체장 결속은 y 로 표현
@@ -1671,7 +1668,8 @@ def A29 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A26.N1 w (x, i, k, a)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 비상대비에 관한 법률 · L001618.A31 · 형벌 (필수, 법원)
 def A31.N1 : SanctionB :=

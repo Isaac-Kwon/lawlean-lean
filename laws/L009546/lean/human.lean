@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009546
 open Lawlean Lawlean.Sym
 
-opaque «6개월이내» : World → Entity → Prop
 opaque «감독/1» : World → Entity → Prop
 opaque «검사하게함/1» : World → Entity → Prop
 opaque «검토/1» : World → Entity → Prop
@@ -54,8 +53,6 @@ opaque «장관» : World → Entity → Prop
 opaque «적기시정조치변경/1» : World → Entity → Prop
 opaque «적립액» : World → Entity → Prop
 opaque «적정성검토/1» : World → Entity → Prop
-opaque «제2조제3호각목» : World → Entity → Prop
-opaque «제2조제3호나목» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조치계획/1» : World → Entity → Prop
 opaque «조합원/1» : World → Entity → Prop
@@ -74,6 +71,9 @@ opaque «체결» : World → Entity → Entity → Prop
 opaque «파산신청/1» : World → Entity → Prop
 opaque «해임/1» : World → Entity → Prop
 opaque «해제사실/1» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□각목» : Quantity.Value → World → Entity → Prop
 
 opaque «부실예방» : World → Entity → Prop
 
@@ -422,8 +422,6 @@ opaque «알게됨» : World → Entity → Entity → Prop
 
 opaque «파산신청권한» : World → Entity → Entity → Prop
 
-opaque «수협법제85조배제» : World → Entity → Prop
-
 opaque «파산신청» : World → Entity → Entity → Prop
 
 opaque «해산됨» : World → Entity → Prop
@@ -695,8 +693,6 @@ opaque «합병신설또는존속조합» : World → Entity → Prop
 opaque «합병소멸조합» : World → Entity → Prop
 
 opaque «업무계속» : World → Entity → Entity → Prop
-
-opaque «합병등기일1년이내» : World → Entity → Prop
 
 opaque «제2종보험사고» : World → Entity → Prop
 
@@ -1050,11 +1046,11 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 주체: 관리기관 (x 는 기금을 관리하는 중앙회)
     subject := fun w (x, c) => («관리기관» w x)
     --| 조건: 조합 (x 는 조합 (조합계약 및 그 조합체))
-    cond := fun w (x, c) => ((«조합» w c) ∧ ((«제2조제3호각목» w c) ∨ («부실우려» w c)))
+    cond := fun w (x, c) => ((«조합» w c) ∧ ((«□각목» (.ref "L009546.A2.I3") w c) ∨ («부실우려» w c)))
     --| 행위: 요청 (사건 e 로 관리기관이 개체 y 를 요청한다), 의결거침 (x 에 관한 사항이 기금관리위원회 의결을 거친다)
     act := fun w (x, c) => (∃ e : Entity, ((«요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto2 : Entity, ((«장관» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ («의결거침» w c)))
     --| 면제: 의결거침 (x 에 관한 사항이 기금관리위원회 의결을 거친다)
-    exempt := fun w (x, c) => ((«제2조제3호나목» w c) → ¬ («의결거침» w c)) }
+    exempt := fun w (x, c) => ((Quantity.denotes w c (.ref "L009546.A2.I3.S2")) → ¬ («의결거침» w c)) }
 
 --| 수산업협동조합의 부실예방 및 구조개선에 관한 법률 · L009546.A4.P2 · 규범 N2 (declaration)
 --| 병렬 1/2; 지정 행위 자체는 규범 기능상 선언에 가까움
@@ -1162,7 +1158,7 @@ def A9_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 조합 (x 는 조합 (조합계약 및 그 조합체)), 약정이행 (조합 y 가 약정을 체결하여 이행 의무를 짐)
     cond := fun w (x, y, e) => ((«조합» w y) ∧ (∃ p : Entity, ((«약정이행» w p y) ∧ («체결» w x y))))
     --| 행위: 경영개선상황 (개체 c 는 조합 y 의 경영개선 상황), 점검 (사건 e 로 약정의 이행실적 및 경영개선 상황을 점검한다 (개체 x 의 관리 대상 조합)), 연2회이내 (연 2회의 범위에서)
-    act := fun w (x, y, e) => (∃ c : Entity, ((«경영개선상황» w c y) ∧ («점검» w e x) ∧ Sym.«대상» w e c ∧ Sym.«상대방» w e y ∧ (Sym.evaluative2 "연 2회의 범위에서" "L009546.A9_2.P1" w e e))) }
+    act := fun w (x, y, e) => (∃ c : Entity, ((«경영개선상황» w c y) ∧ («점검» w e x) ∧ Sym.«대상» w e c ∧ Sym.«상대방» w e y ∧ («□» (.bound .le (.freq 2 { years := 1 })) w e e))) }
 
 --| 수산업협동조합의 부실예방 및 구조개선에 관한 법률 · L009546.A9_2.P2 · 규범 N2 (power)
 --| 점검 결과 근거는 제1항 점검 사건과 결속
@@ -2077,7 +2073,7 @@ def A30.N6 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 예금자등 (조합 또는 중앙회에 대하여 예금등채권을 가진 자), 보증채무등금액 (x 는 예금자 y 가 조합에 대하여 가진 보증채무 등 대통령령으로 정하는 금액), 보험금지급공고일 (x 는 보험금지급공고일)
     cond := fun w (x, y, c, i) => ((«예금자등» w y) ∧ («보증채무등금액» w c y) ∧ («보험금지급공고일» w i))
     --| 행위: 지급보류 (사건 e 는 금액 c 에 대한 보험금 지급 보류), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, c, i) => (∃ e : Entity, ((«지급보류/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기간» w i) ∧ («6개월이내» w i))) }
+    act := fun w (x, y, c, i) => (∃ e : Entity, ((«지급보류/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («기간» w i) ∧ (Quantity.denotes w i (.bound .le (.period { months := 6 }))))) }
 
 --| 수산업협동조합의 부실예방 및 구조개선에 관한 법률 · L009546.A30.P7 · 규범 N7 (declaration)
 --| 5년 미행사 시 시효 소멸
@@ -2265,7 +2261,8 @@ def A36.N1 : SanctionB :=
     --| 부과 요건: 명령이행아님 (x 는 제4조의2제1항에 따른 명령을 이행하기 위한 절차·조치를 이행하지 아니한 임원·관리인·청산인)
     trigger := fun w x => («명령이행아님» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 수산업협동조합의 부실예방 및 구조개선에 관한 법률 · L009546.A37.I1 · 형벌 (필수, 법원)
 def A37.I1 : SanctionB :=
@@ -2275,7 +2272,8 @@ def A37.I1 : SanctionB :=
     --| 부과 요건: 조사거부 (x 는 제18조제7항에 따른 조사를 거부·방해하거나 기피한 자)
     trigger := fun w x => («조사거부» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 수산업협동조합의 부실예방 및 구조개선에 관한 법률 · L009546.A37.I2 · 형벌 (필수, 법원)
 def A37.I2 : SanctionB :=
@@ -2285,7 +2283,8 @@ def A37.I2 : SanctionB :=
     --| 부과 요건: 자료미제출 (x 는 제18조제8항 후단에 따른 자료를 제출하지 아니하거나 거짓 자료를 제출한 자)
     trigger := fun w x => («자료미제출» w x)
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 수산업협동조합의 부실예방 및 구조개선에 관한 법률 · L009546 · 과태료 (필수, 해양수산부장관)
 def A39.P1 : SanctionB :=

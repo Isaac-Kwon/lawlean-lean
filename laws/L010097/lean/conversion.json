@@ -9,16 +9,28 @@
    "term": "<<100분의60>>"
   },
   {
-   "ident": "T1nyeonchogwa",
-   "term": "<<1년초과>>"
-  },
-  {
-   "ident": "T3nyeongyeonggwasincheong",
-   "term": "<<3년경과신청>>"
-  },
-  {
    "ident": "DelegatedJaejeonggyeongjeburyeong",
    "term": "<<delegated_재정경제부령>>"
+  },
+  {
+   "ident": "QGyeonggwasincheong",
+   "term": "<<□경과신청>>"
+  },
+  {
+   "ident": "QSeoryu",
+   "term": "<<□서류>>"
+  },
+  {
+   "ident": "QJa",
+   "term": "<<□자>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QHyeopuigigu",
+   "term": "<<□협의기구>>"
   },
   {
    "ident": "Gasanse",
@@ -121,24 +133,12 @@
    "term": "<<관세법>>"
   },
   {
-   "ident": "Gwansebeop83jojunyong",
-   "term": "<<관세법83조준용>>"
-  },
-  {
-   "ident": "Gwansebeop84jojunyong",
-   "term": "<<관세법84조준용>>"
-  },
-  {
    "ident": "Gwansebeopjeokyongseyul",
    "term": "<<관세법적용세율>>"
   },
   {
    "ident": "Gwansebeopjeongui",
    "term": "<<관세법정의>>"
-  },
-  {
-   "ident": "Gwansebeopje112jojunyong",
-   "term": "<<관세법제112조준용>>"
   },
   {
    "ident": "Gwansebeopjunyong",
@@ -1449,30 +1449,6 @@
    "term": "<<정의됨>>"
   },
   {
-   "ident": "Je15joseoryu",
-   "term": "<<제15조서류>>"
-  },
-  {
-   "ident": "Je16joje1hangje3hoja",
-   "term": "<<제16조제1항제3호자>>"
-  },
-  {
-   "ident": "Je1hang",
-   "term": "<<제1항>>"
-  },
-  {
-   "ident": "Je1hangsahang",
-   "term": "<<제1항사항>>"
-  },
-  {
-   "ident": "Je2hangjeokyong",
-   "term": "<<제2항적용>>"
-  },
-  {
-   "ident": "Je33johyeopuigigu",
-   "term": "<<제33조협의기구>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -1629,8 +1605,8 @@
    "term": "<<준용>>"
   },
   {
-   "ident": "JunyongJe17joje6hangbuteoje9hang",
-   "term": "<<준용_제17조제6항부터제9항>>"
+   "ident": "JunyongQButeoQ",
+   "term": "<<준용_□부터□>>"
   },
   {
    "ident": "Junyonggwangye",
@@ -1909,8 +1885,8 @@
    "term": "<<필요한자료>>"
   },
   {
-   "ident": "Hapuibulseongrip30il",
-   "term": "<<합의불성립30일>>"
+   "ident": "HapuibulseongripQ",
+   "term": "<<합의불성립□>>"
   },
   {
    "ident": "Haeje",

@@ -27,6 +27,12 @@ opaque Tonggyegwanri1 : World → Entity → Prop
 opaque Tonggyejakseong1 : World → Entity → Prop
 opaque Tonggyejakseongeopmu1 : World → Entity → Prop
 
+opaque QJeokyong : Quantity.Value → World → Entity → Entity → Prop
+
+opaque Dokjeomgyujebeopje40jo1hang9ho : World → Entity → Prop
+
+opaque Dokjeomgyujebeopje40jo5hang : World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Seokyuhwahaksaneopgibanguchuk : World → Entity → Entity → Prop
@@ -133,10 +139,6 @@ opaque Gongjeongwialrim : World → Entity → Entity → Prop
 
 opaque Dokjeomgyujebeopinga : World → Entity → Entity → Prop
 
-opaque Dokjeomgyujebeopje40jo1hang9ho : World → Entity → Prop
-
-opaque Dokjeomgyujebeopje40jo5hang : World → Entity → Prop
-
 opaque Saeopjaepyeonjeolchajeongham : World → Entity → Prop
 def Saeopjaepyeonjeolchajeongham.delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "사업재편 정보교환의 범위와 방식 및 특례 적용에 필요한 세부 기준과 절차" }
@@ -154,8 +156,6 @@ opaque Saeopjaepyeongigan : World → Entity → Prop
 opaque Jipdaneneojigonggeupja : World → Entity → Prop
 
 opaque Jipdaneneojiyeolgonggeup : World → Entity → Entity → Prop
-
-opaque Jipdaneneojisaeopbeop9jo2hang4hojeokyong : World → Entity → Entity → Prop
 
 opaque Gigwan : World → Entity → Prop
 
@@ -421,7 +421,7 @@ def A10.N1 : NormB (Entity × Entity) :=
     kind := .constitutive
     subject := fun w (x, t) => (Jipdaneneojigonggeupja w x)
     cond := fun w (x, t) => ((Saeopjaepyeonseungingieop w x) ∧ (Saeopjaepyeongigan w t))
-    act := fun w (x, t) => ¬ (Jipdaneneojisaeopbeop9jo2hang4hojeokyong w x t) }
+    act := fun w (x, t) => ¬ (QJeokyong (.ref "L001866.A9.P2.I4") w x t) }
 
 def A11.N1 : NormB (Entity × Entity) :=
   { src := "L015005.A11.P1"

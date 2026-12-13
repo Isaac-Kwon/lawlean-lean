@@ -43,9 +43,6 @@ opaque «적용» : World → Entity → Prop
 opaque «적용/2» : World → Entity → Entity → Prop
 opaque «적용대상» : World → Entity → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제1항부터제3항» : World → Entity → Prop
-opaque «제32조» : World → Entity → Prop
-opaque «제7항단서결정» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제기/2» : World → Entity → Entity → Prop
 opaque «조서사항지정/1» : World → Entity → Prop
@@ -73,6 +70,13 @@ opaque «합의정함/3» : World → Entity → Entity → Entity → Prop
 opaque «협약준거» : World → Entity → Prop
 opaque «형평선판정/1» : World → Entity → Prop
 
+opaque «□□적용» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□단서결정» : Quantity.Value → World → Entity → Prop
+opaque «□부터□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□합의없음» : Quantity.Value → World → Entity → Prop
+opaque «□합의있음» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «분쟁해결» : World → Entity → Entity → Prop
@@ -88,10 +92,6 @@ opaque «해지» : World → Entity → Prop
 opaque «적용대상중재» : World → Entity → Prop
 
 opaque «중재지미정» : World → Entity → Prop
-
-opaque «제9조제10조적용» : World → Entity → Prop
-
-opaque «제37조제39조적용» : World → Entity → Prop
 
 opaque «중재절차인정» : World → Entity → Prop
 
@@ -217,8 +217,6 @@ opaque «합의없음중재선정» : World → Entity → Prop
 
 opaque «선정절차합의» : World → Entity → Entity → Prop
 
-opaque «제2항합의없음» : World → Entity → Prop
-
 opaque «단독중재» : World → Entity → Prop
 
 opaque «삼인중재» : World → Entity → Prop
@@ -228,8 +226,6 @@ opaque «선정요구받음» : World → Entity → Entity → Prop
 opaque «선정신청» : World → Entity → Entity → Prop
 
 opaque «기한내합의실패» : World → Entity → Entity → Prop
-
-opaque «제2항합의있음» : World → Entity → Prop
 
 opaque «선정절차위반» : World → Entity → Entity → Prop
 
@@ -647,8 +643,6 @@ opaque «종결» : World → Entity → Entity → Prop
 
 opaque «중재판정권한» : World → Entity → Prop
 
-opaque «제34조사유» : World → Entity → Prop
-
 opaque «당사자간합의없음» : World → Entity → Prop
 
 opaque «중재사건» : World → Entity → Prop
@@ -815,7 +809,7 @@ def A2.N1 : NormB (Entity) :=
     --| 행위: -
     act := fun w x => (∃ e : Entity, ((«적용» w e) ∧ Sym.«대상» w e x))
     --| 면제: 중재지미정 (x 는 중재지가 아직 정해지지 아니한 중재), 제9조제10조적용 (x 에 대하여 제9조와 제10조가 적용된다)
-    exempt := fun w x => ((«중재지미정» w x) ∧ («제9조제10조적용» w x)) }
+    exempt := fun w x => ((«중재지미정» w x) ∧ («□□적용» (.ref "L001205.A9") (.ref "L001205.A10") w x)) }
 
 --| 중재법 · L001205.A2.P2 · 규범 N2 (constitutive)
 --| 중재절차를 인정하지 아니하거나 다른 절차를 정한 법률·발효 중 조약에 대하여 이 법은 영향을 미치지 아니한다. 영향(x) 술어는 미선언
@@ -969,7 +963,7 @@ def A12.N4 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, y) => («법원» w x)
     --| 조건: 단독중재 (단독중재인에 의한 중재), 제2항합의없음 (제2항의 선정절차 합의가 없는 상태)
-    cond := fun w (x, y) => ((«단독중재» w y) ∧ («제2항합의없음» w y))
+    cond := fun w (x, y) => ((«단독중재» w y) ∧ («□합의없음» (.ref "L001205.A12.P2") w y))
     --| 행위: 선정 (x 가 중재인 y 를 선정함)
     act := fun w (x, y) => (∃ e : Entity, ((«선정» w e x) ∧ Sym.«대상» w e y)) }
 
@@ -980,7 +974,7 @@ def A12.N5 : NormB (Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, y) => («당사자/1» w x)
     --| 조건: 삼인중재 (3명의 중재인에 의한 중재), 제2항합의없음 (제2항의 선정절차 합의가 없는 상태)
-    cond := fun w (x, y) => ((«삼인중재» w y) ∧ («제2항합의없음» w y))
+    cond := fun w (x, y) => ((«삼인중재» w y) ∧ («□합의없음» (.ref "L001205.A12.P2") w y))
     --| 행위: 선정 (x 가 중재인 y 를 선정함)
     act := fun w (x, y) => (∃ e : Entity, ((«선정» w e x) ∧ Sym.«대상» w e y)) }
 
@@ -991,7 +985,7 @@ def A12.N6 : NormB (Entity × Entity) :=
     --| 주체: 중재인 (x 는 중재인)
     subject := fun w (x, y) => («중재인» w x)
     --| 조건: 삼인중재 (3명의 중재인에 의한 중재), 제2항합의없음 (제2항의 선정절차 합의가 없는 상태)
-    cond := fun w (x, y) => ((«삼인중재» w y) ∧ («제2항합의없음» w y))
+    cond := fun w (x, y) => ((«삼인중재» w y) ∧ («□합의없음» (.ref "L001205.A12.P2") w y))
     --| 행위: 선정 (x 가 중재인 y 를 선정함)
     act := fun w (x, y) => (∃ e : Entity, ((«선정» w e x) ∧ Sym.«대상» w e y)) }
 
@@ -1002,7 +996,7 @@ def A12.N7 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, y) => («법원» w x)
     --| 조건: 삼인중재 (3명의 중재인에 의한 중재), 제2항합의없음 (제2항의 선정절차 합의가 없는 상태), 선정요구받음 (x 가 상대방으로부터 y 의 선정을 요구받음), 기한내합의실패 (30일 이내 중재인 선정 합의 실패)
-    cond := fun w (x, y) => ((«삼인중재» w y) ∧ («제2항합의없음» w y) ∧ («선정요구받음» w y y) ∧ («기한내합의실패» w y y))
+    cond := fun w (x, y) => ((«삼인중재» w y) ∧ («□합의없음» (.ref "L001205.A12.P2") w y) ∧ («선정요구받음» w y y) ∧ («기한내합의실패» w y y))
     --| 행위: 선정 (x 가 중재인 y 를 선정함)
     act := fun w (x, y) => (∃ e : Entity, ((«선정» w e x) ∧ Sym.«대상» w e y)) }
 
@@ -1013,7 +1007,7 @@ def A12.N8 : NormB (Entity × Entity) :=
     --| 주체: 법원 (x 는 법원 (사법권을 행사하는 기관 또는 재판부))
     subject := fun w (x, y) => («법원» w x)
     --| 조건: 제2항합의있음 (제2항의 선정절차 합의가 있는 상태), 선정절차위반 (x 가 합의된 절차에 따라 y 를 선정하지 아니함), 선정불능 (x 가 합의된 절차에 따라 y 를 선정하지 못함), 위임선정불능 (선정을 위임받은 기관 또는 제3자가 중재인을 선정할 수 없음)
-    cond := fun w (x, y) => ((«제2항합의있음» w y) ∧ ((«선정절차위반» w y y) ∨ («선정불능» w y y) ∨ («위임선정불능» w y)))
+    cond := fun w (x, y) => ((«□합의있음» (.ref "L001205.A12.P2") w y) ∧ ((«선정절차위반» w y y) ∨ («선정불능» w y y) ∨ («위임선정불능» w y)))
     --| 행위: 선정 (x 가 중재인 y 를 선정함)
     act := fun w (x, y) => (∃ e : Entity, ((«선정» w e x) ∧ Sym.«대상» w e y)) }
 
@@ -1727,7 +1721,7 @@ def A26.N4 : NormB (Entity) :=
     --| 조건: 사건 (x 는 소송·수사 사건), 합의존재 (당사자 간 다른 합의가 있음 (사건 k)), 상당한이유인정 (중재판정부 x 가 사건 k 에 상당한 이유가 있다고 인정함)
     cond := fun w k => (∃ x : Entity, ((«사건» w k) ∧ ((«합의존재» w k) ∨ (Sym.evaluative2 "상당한 이유가 있다고 인정하는 경우" "L001205.A26.P4" w x k))))
     --| 행위: -
-    act := fun w k => ¬ (∃ r : Entity, ((∃ auto16 : Entity, ((«제1항부터제3항» w auto16) ∧ («적용/2» w r auto16))) ∧ Sym.«대상» w r k)) }
+    act := fun w k => ¬ (∃ r : Entity, ((∃ auto16 : Entity, ((«□부터□» (.ref "L001205.A26.P1") (.ref "L001205.A26.P3") w auto16) ∧ («적용/2» w r auto16))) ∧ Sym.«대상» w r k)) }
 
 --| 중재법 · L001205.A27.P1 · 규범 N1 (permission)
 --| 조건 e 는 당사자 간 다른 합의 없음을 뜻하는 사건으로 사용
@@ -1932,7 +1926,7 @@ def A31.N3 : NormB (Entity × Entity) :=
     --| 조건: 중재판정형식 (x 는 중재판정의 형식), 화해내용 (c 는 사건 a 의 화해 내용)
     cond := fun w (x, d) => (∃ a : Entity, ((«중재판정형식» w d) ∧ («화해내용» w d a)))
     --| 행위: 작성 (d 가 제32조에 따라 작성됨)
-    act := fun w (x, d) => (∃ auto18 : Entity, ((«제32조» w auto18) ∧ («작성» w d auto18))) }
+    act := fun w (x, d) => (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.ref "L001205.A32")) ∧ («작성» w d auto18))) }
 
 --| 중재법 · L001205.A31.P2 · 규범 N4 (obligation)
 --| N3 과 병렬 의무
@@ -1990,7 +1984,7 @@ def A33.N3 : NormB (Entity × Entity) :=
     --| 주체: 중재판정권한 (x 는 중재판정부의 권한)
     subject := fun w (x, e) => («중재판정권한» w x)
     --| 조건: 중재절차 (x 는 중재절차), 제34조사유 (x 는 제34조가 정한 경우)
-    cond := fun w (x, e) => ((«중재절차» w e) ∧ ¬ («제34조사유» w x))
+    cond := fun w (x, e) => ((«중재절차» w e) ∧ ¬ («□사유» (.ref "L001205.A34") w x))
     --| 행위: 종결 (x 의 권한이 중재절차 종료 사건 e 와 함께 끝남)
     act := fun w (x, e) => (∃ j : Entity, ((«종결» w j e) ∧ Sym.«행위자» w j x)) }
 
@@ -2179,7 +2173,7 @@ def A37.N8 : NormB (Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, d) => («당사자» w x d)
     --| 조건: 결정 (x 는 결정)
-    cond := fun w (x, d) => ((«결정» w d) ∧ («제7항단서결정» w d))
+    cond := fun w (x, d) => ((«결정» w d) ∧ («□단서결정» (.ref "L001205.A37.P7") w d))
     --| 행위: 불복 (x 가 결정 y 에 불복함)
     act := fun w (x, d) => (∃ e : Entity, ((«불복/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d)) }
 

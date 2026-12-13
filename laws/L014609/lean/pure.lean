@@ -53,6 +53,9 @@ opaque Pilyo : World → Entity → Entity → Prop
 opaque Pilyoeopmu1 : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 
+opaque QBeopryul : Quantity.Value → World → Entity → Prop
+opaque QWiim : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Cheoldojihahwa : World → Entity → Prop
 
 opaque Jubyeonjiyeokgaebal : World → Entity → Prop
@@ -257,8 +260,6 @@ opaque Sajeonhyeopui : World → Entity → Entity → Prop
 
 opaque Cheoldojihahwasaeopchujingyujeongjeokyong : World → Entity → Prop
 
-opaque Je2jo5hobeopryul : World → Entity → Prop
-
 opaque Ibeopgyujeong : World → Entity → Prop
 
 opaque Ttareuda : World → Entity → Entity → Prop
@@ -410,8 +411,6 @@ opaque Seungin : World → Entity → Entity → Prop
 opaque Sijanggunsugucheongjang : World → Entity → Prop
 
 opaque Wiimbateum : World → Entity → Entity → Prop
-
-opaque Je1hangwiim : World → Entity → Entity → Prop
 
 opaque Daetongryeongryeongwiim : World → Entity → Prop
 def Daetongryeongryeongwiim.delegated : Delegated Unit :=
@@ -761,7 +760,7 @@ def A11.N1 : NormB (Entity) :=
     kind := .declaration
     subject := fun w x => (Cheoldobujigaebalsaeop w x)
     cond := fun w x => ¬ (Ibeopgyujeong w x)
-    act := fun w x => (∃ b : Entity, ((Je2jo5hobeopryul w b) ∧ (Ttareuda w x b))) }
+    act := fun w x => (∃ b : Entity, ((QBeopryul (.ref "L014609.A2.I5") w b) ∧ (Ttareuda w x b))) }
 
 def A12.N1 : NormB (Entity × Entity × Entity × Entity × Entity × Entity × Entity) :=
   { src := "L014609.A12"
@@ -902,7 +901,7 @@ def A20.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L014609.A20.P2"
     kind := .permission
     subject := fun w (x, k, z, w') => (Sidojisa w x)
-    cond := fun w (x, k, z, w') => (∃ e : Entity, ((Gwonhanwiim1 w e) ∧ Sym.Recipient w e x ∧ Sym.Object w e k ∧ (Wiimbateum w x k) ∧ (Je1hangwiim w x k)))
+    cond := fun w (x, k, z, w') => (∃ e : Entity, ((Gwonhanwiim1 w e) ∧ Sym.Recipient w e x ∧ Sym.Object w e k ∧ (Wiimbateum w x k) ∧ (QWiim (.ref "L014609.A20.P1") w x k)))
     act := fun w (x, k, z, w') => (∃ e : Entity, ((Seungin1 w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e w' ∧ Sym.Object w e k ∧ (Guktogyotongbujanggwan w w') ∧ (∃ f : Entity, ((Jaewiim1 w f) ∧ Sym.Actor w f x ∧ Sym.Object w f k ∧ Sym.Recipient w f z ∧ (Sijanggunsugucheongjang w z))))) }
 
 def A21.N4 : NormB (Entity × Entity) :=

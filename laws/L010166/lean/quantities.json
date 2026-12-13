@@ -1,0 +1,279 @@
+{
+ "counts": {
+  "index": 1,
+  "ordinal": 1,
+  "ref_unresolved": 1,
+  "typed": 14,
+  "typed_denotes": 6,
+  "typed_generic": 8
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "2년마다",
+   "owner": "A4.N1",
+   "src": "L010166.A4.P1",
+   "status": "typed",
+   "stem": "□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A5.N8",
+   "src": "L010166.A5.P4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A7.N1",
+   "src": "L010166.A7.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항경우",
+   "owner": "A16.N2",
+   "src": "L010166.A16.P2",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010166.A16.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2주",
+   "owner": "A16.N3",
+   "src": "L010166.A16.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "weeks": 2
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "100분의20이상소유",
+   "owner": "A16.N4",
+   "src": "L010166.A16.P4",
+   "status": "typed",
+   "stem": "□소유",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 100,
+      "num": 20,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2주",
+   "owner": "A16.N4",
+   "src": "L010166.A16.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "weeks": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "7일전",
+   "owner": "A18.N3",
+   "src": "L010166.A18.P2",
+   "status": "typed",
+   "stem": "□전",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "합병승인총회7일전부터합병후1개월",
+   "owner": "A18.N4",
+   "src": "L010166.A18.P3",
+   "status": "typed",
+   "stem": "합병승인총회□전부터합병후□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    },
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2개월이내",
+   "owner": "A18.N7",
+   "src": "L010166.A18.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 2,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제12조제5항",
+   "owner": "A30.N1",
+   "src": "L010166.A30",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010166.A12.P5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제14조제4항",
+   "owner": "A30.N1",
+   "src": "L010166.A30",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010166.A14.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "제2호다목해당",
+   "owner": "A30_2.N1",
+   "ref": {
+    "item": 2,
+    "sub": "다"
+   },
+   "src": "L010166.A30_2",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제4장적용",
+   "owner": "A30_2.N1",
+   "src": "L010166.A30_2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항출입",
+   "owner": "A32.N2",
+   "src": "L010166.A32.P2",
+   "status": "typed",
+   "stem": "□출입",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010166.A32.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항출입",
+   "owner": "A32.N3",
+   "src": "L010166.A32.P3",
+   "status": "typed",
+   "stem": "□출입",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010166.A32.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항출입",
+   "owner": "A32.N4",
+   "src": "L010166.A32.P3",
+   "status": "typed",
+   "stem": "□출입",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010166.A32.P1"
+    }
+   ]
+  }
+ ]
+}

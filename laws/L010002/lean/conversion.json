@@ -1,12 +1,16 @@
 {
  "entries": [
   {
-   "ident": "T100bunui10isang",
-   "term": "<<100분의10이상>>"
+   "ident": "Q",
+   "term": "<<□>>"
   },
   {
-   "ident": "T10inisang",
-   "term": "<<10인이상>>"
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QJunyong",
+   "term": "<<□준용>>"
   },
   {
    "ident": "Gamdok",
@@ -805,8 +809,8 @@
    "term": "<<부정당업자>>"
   },
   {
-   "ident": "Bujeongdanghaengwijongryohu5nyeongyeonggwa",
-   "term": "<<부정당행위종료후5년경과>>"
+   "ident": "BujeongdanghaengwijongryohuQGyeonggwa",
+   "term": "<<부정당행위종료후□경과>>"
   },
   {
    "ident": "Bungwawiwonhoe",
@@ -1093,8 +1097,8 @@
    "term": "<<예정가격>>"
   },
   {
-   "ident": "Yejeonggagyeok100eokmimangongsa",
-   "term": "<<예정가격100억미만공사>>"
+   "ident": "YejeonggagyeokQGongsa",
+   "term": "<<예정가격□공사>>"
   },
   {
    "ident": "Yejeonggagyeokjakseongjeolchagijun",
@@ -1497,18 +1501,6 @@
    "term": "<<정하다/2>>"
   },
   {
-   "ident": "Je31joje1hangsayu",
-   "term": "<<제31조제1항사유>>"
-  },
-  {
-   "ident": "Je31joje5hangjunyong",
-   "term": "<<제31조제5항준용>>"
-  },
-  {
-   "ident": "Je31joje5hangjunyong1",
-   "term": "<<제31조제5항준용/1>>"
-  },
-  {
    "ident": "Je3jadangagyeyak",
    "term": "<<제3자단가계약>>"
   },
@@ -1793,8 +1785,8 @@
    "term": "<<최저입찰제한>>"
   },
   {
-   "ident": "Chujeonggagyeok5cheonmanwonmiman",
-   "term": "<<추정가격5천만원미만>>"
+   "ident": "ChujeonggagyeokQ",
+   "term": "<<추정가격□>>"
   },
   {
    "ident": "Chwiso",
@@ -1945,8 +1937,8 @@
    "term": "<<확정예산범위/1>>"
   },
   {
-   "ident": "Hwakjeonghu2nyeongyeonggwa",
-   "term": "<<확정후2년경과>>"
+   "ident": "HwakjeonghuQGyeonggwa",
+   "term": "<<확정후□경과>>"
   }
  ],
  "schema": "lawlean.conversion/v1"

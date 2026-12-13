@@ -40,6 +40,8 @@ opaque «지급제시» : World → Entity → Entity → Prop
 opaque «초과» : World → Entity → Entity → Entity → Prop
 opaque «필요» : World → Entity → Prop
 
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «약속어음» : World → Entity → Prop
@@ -126,8 +128,6 @@ opaque «전자문서송신» : World → Entity → Entity → Entity → Prop
 
 opaque «전자문서수신» : World → Entity → Entity → Entity → Prop
 
-opaque «3개월» : World → Entity → Prop
-
 opaque «법인» : World → Entity → Prop
 
 opaque «법률» : World → Entity → Prop
@@ -213,8 +213,6 @@ opaque «어음» : World → Entity → Prop
 opaque «어음채무자» : World → Entity → Entity → Prop
 
 opaque «환수» : World → Entity → Entity → Prop
-
-opaque «어음법39조적용» : World → Entity → Prop
 
 opaque «지급거절전자문서» : World → Entity → Prop
 
@@ -660,7 +658,7 @@ def A6.N8 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 전자어음 (x 는 전자문서로 작성되고 등록된 약속어음), 발행일 (날짜 d 는 전자어음 i 의 발행일), 만기 (날짜 d 는 전자어음 i 의 만기)
     cond := fun w (x, i, d, m) => ((«전자어음» w i) ∧ («발행일» w d i) ∧ («만기» w m i))
     --| 행위: 3개월 (기간 p 는 3개월)
-    act := fun w (x, i, d, m) => ¬ (∃ auto1 : Entity, ((«3개월» w auto1) ∧ («초과» w m d auto1))) }
+    act := fun w (x, i, d, m) => ¬ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { months := 3 })) ∧ («초과» w m d auto1))) }
 
 --| 전자어음의 발행 및 유통에 관한 법률 · L009644.A6.P6 · 규범 N9 (prohibition)
 def A6.N9 : NormB (Entity × Entity) :=
@@ -737,7 +735,7 @@ def A11.N1 : NormB (Entity) :=
   { src := "L009644.A11"
     kind := .constitutive
     --| 주체: 어음법39조적용 (x 규정이 어음법 제39조제1항부터 제3항까지에 해당함)
-    subject := fun w x => («어음법39조적용» w x)
+    subject := fun w x => («□적용» (.ref "L001230.A39") w x)
     --| 조건: 전자어음 (x 는 전자문서로 작성되고 등록된 약속어음)
     cond := fun w x => («전자어음» w x)
     --| 행위: -
@@ -928,7 +926,7 @@ def A18.N3 : NormB (Entity × Entity × Entity) :=
     --| 면제: 불리영향없음 (변경이 이용자의 권익이나 의무에 불리한 영향이 없다고 법무부장관이 정함), 변경 (사건 e 에서 약관을 변경함)
     exempt := fun w (x, c, k) => (∃ e : Entity, ((«불리영향없음» w c) ∧ («변경» w e c) ∧ Sym.«행위자» w e x))
     --| 대체 이행: 통보 (사건 e 에서 법무부장관에게 통보함), 법무부장관 (x 는 법무부장관), 10일이내 (변경 후 10일 이내)
-    alt := fun w (x, c, k) => (∃ e : Entity, ((«통보» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«법무부장관» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ (Sym.timely "변경 후 10일 이내" "L009644.A18.P2" w e c))) }
+    alt := fun w (x, c, k) => (∃ e : Entity, ((«통보» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«법무부장관» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ (Quantity.span .le ({ days := 10 }) w e c))) }
 
 --| 전자어음의 발행 및 유통에 관한 법률 · L009644.A19.P1 · 규범 N1 (declaration)
 --| 병렬 분절: 법 조문은 N1·N2 가 하나의 의무 문장을 이룸. 규칙판정 위임 적용

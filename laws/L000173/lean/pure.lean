@@ -568,8 +568,6 @@ def Jijeonggijunjeolcha.delegated : Delegated Unit :=
 
 opaque Yesanbeomwinae : World → Entity → Prop
 
-opaque Je1hohaedang : World → Entity → Prop
-
 opaque Nambukhwangyeonggyoryu : World → Entity → Prop
 
 opaque Hwangyeonggwahakgisuljinheungsichaek : World → Entity → Prop

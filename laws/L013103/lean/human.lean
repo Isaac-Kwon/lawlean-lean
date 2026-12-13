@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013103
 open Lawlean Lawlean.Sym
 
-opaque «10만원» : World → Entity → Prop
-opaque «1만원추가» : World → Entity → Prop
 opaque «검토/1» : World → Entity → Prop
 opaque «검토기간연장» : World → Entity → Prop
 opaque «결정내용/1» : World → Entity → Prop
@@ -34,7 +32,6 @@ opaque «일시지급/1» : World → Entity → Prop
 opaque «정기지급/1» : World → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
 opaque «정지/1» : World → Entity → Prop
-opaque «제16조제1항환수대상» : World → Entity → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공요청/1» : World → Entity → Prop
 opaque «조례다른방법지급/1» : World → Entity → Prop
@@ -52,6 +49,11 @@ opaque «특별자치시장» : World → Entity → Prop
 opaque «현금지급/1» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
 opaque «환수대상자» : World → Entity → Prop
+
+opaque «□경과» : Quantity.Value → World → Entity → Prop
+opaque «□제공» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□추가» : Quantity.Value → World → Entity → Prop
+opaque «□환수대상» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적선언» : World → Entity → Entity → Prop
 
@@ -78,10 +80,6 @@ opaque «지방자치단체» : World → Entity → Prop
 opaque «소» : World → Entity → Prop
 
 opaque «아동» : World → Entity → Prop
-
-opaque «13세미만» : World → Entity → Prop
-
-opaque «2세미만» : World → Entity → Prop
 
 opaque «지급결정» : World → Entity → Prop
 
@@ -303,8 +301,6 @@ opaque «국외체류(2)» : World → Entity → Entity → Prop
 
 opaque «체류기간길이» : World → Entity → Entity → Prop
 
-opaque «지속90일이상» : World → Entity → Prop
-
 opaque «행방불명실종» : World → Entity → Prop
 
 opaque «사망추정» : World → Entity → Prop
@@ -511,8 +507,6 @@ opaque «업무» : World → Entity → Prop
 
 opaque «해당법령사용료» : World → Entity → Prop
 
-opaque «제7조제공» : World → Entity → Entity → Prop
-
 opaque «지급받음» : World → Entity → Entity → Prop
 
 opaque «거짓방법» : World → Entity → Prop
@@ -583,9 +577,9 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 주체: 아동수당 (x 는 아동수당)
     subject := fun w (x, y) => («아동수당» w x)
     --| 조건: 아동 (x 는 아동 (아동복지법상 18세 미만인 사람, 외부 정의 후보)), 13세미만 (x 는 13세 미만인 사람)
-    cond := fun w (x, y) => ((«아동» w y) ∧ («13세미만» w y))
+    cond := fun w (x, y) => ((«아동» w y) ∧ (Quantity.ageIs .lt 13 w y))
     --| 행위: 아동수당지급 (e 는 개체 y 에게 아동수당을 지급하는 사건)
-    act := fun w (x, y) => (∃ e : Entity, ((«아동수당지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto1 : Entity, ((«10만원» w auto1) ∧ Sym.«내용» w e auto1)))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«아동수당지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.money 100000)) ∧ Sym.«내용» w e auto1)))) }
 
 --| 아동수당법 · L013103.A4.P5 · 규범 N2 (obligation)
 --| 제1항 예외 취지의 추가지급; 실제 금액은 위임 대상
@@ -595,7 +589,7 @@ def A4.N2 : NormB (Entity × Entity) :=
     --| 주체: 아동수당 (x 는 아동수당)
     subject := fun w (x, y) => («아동수당» w x)
     --| 조건: 2세미만 (x 는 2세 미만인 사람)
-    cond := fun w (x, y) => («2세미만» w y)
+    cond := fun w (x, y) => (Quantity.ageIs .lt 2 w y)
     --| 행위: 아동수당지급 (e 는 개체 y 에게 아동수당을 지급하는 사건), 대통령령추가지급금액
     act := fun w (x, y) => (∃ e m : Entity, ((«아동수당지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e m ∧ («대통령령추가지급금액» w m))) }
 
@@ -621,7 +615,7 @@ def A4.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 수급아동 (제9조에 따라 아동수당 지급이 결정되어 받을 예정이거나 받고 있는 아동), 인구감소지역 (x 는 인구감소지역), 지방자치단체거주 (x 는 지방자치단체 y 에 거주함), 지역사랑상품권지급 (x 는 지역사랑상품권으로 지급되는 아동수당)
     cond := fun w (x, y, z) => ((«수급아동» w y) ∧ («인구감소지역» w z) ∧ («지방자치단체거주» w y z) ∧ («지역사랑상품권지급» w x))
     --| 행위: 아동수당지급 (e 는 개체 y 에게 아동수당을 지급하는 사건)
-    act := fun w (x, y, z) => (∃ e : Entity, ((«아동수당지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto2 : Entity, ((«1만원추가» w auto2) ∧ Sym.«내용» w e auto2)))) }
+    act := fun w (x, y, z) => (∃ e : Entity, ((«아동수당지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto2 : Entity, ((«□추가» (.money 10000) w auto2) ∧ Sym.«내용» w e auto2)))) }
 
 --| 아동수당법 · L013103.A5.P1 · 규범 N1 (obligation)
 def A5.N1 : NormB (Entity × Entity × Entity) :=
@@ -630,7 +624,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관), 특별자치시장등 (x 는 특별자치시장ㆍ특별자치도지사ㆍ시장ㆍ군수ㆍ구청장)
     subject := fun w (x, y, i) => (∃ b : Entity, (((«보건복지부장관» w b) ∧ (x = b)) ∨ («특별자치시장등» w x)))
     --| 조건: 13세미만 (x 는 13세 미만인 사람), 보호자 (y 는 아동 i 의 보호자), 아동수당정보 (x 는 아동수당 지급의 대상ㆍ금액 등 아동수당 관련 정보)
-    cond := fun w (x, y, i) => (∃ z : Entity, ((«13세미만» w y) ∧ («보호자» w z y) ∧ («아동수당정보» w i)))
+    cond := fun w (x, y, i) => (∃ z : Entity, ((Quantity.ageIs .lt 13 w y) ∧ («보호자» w z y) ∧ («아동수당정보» w i)))
     --| 행위: 정보제공 (사건 e 로 개체 c 를 제공한다)
     act := fun w (x, y, i) => (∃ z : Entity, (∃ e : Entity, ((«정보제공/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«내용» w e i))) }
 
@@ -1031,7 +1025,7 @@ def A17.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 특별자치시장등 (x 는 특별자치시장ㆍ특별자치도지사ㆍ시장ㆍ군수ㆍ구청장)
     subject := fun w (x, k, a, c) => («특별자치시장등» w x)
     --| 조건: 환수금 (x 는 환수금)
-    cond := fun w (x, k, a, c) => ((«환수금» w k) ∧ («제16조제1항환수대상» w x k))
+    cond := fun w (x, k, a, c) => ((«환수금» w k) ∧ («□환수대상» (.ref "L013103.A16.P1") w x k))
     --| 행위: 납입고지 (사건 e 로 환수금을 문서로 납입 고지한다), 납부기한 (기한 c 는 환수금 k 의 납부기한이다), 문서 (x 는 문서 (전자문서 포함 여부는 법령별 정의에 따름))
     act := fun w (x, k, a, c) => (∃ e d : Entity, ((«납입고지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ Sym.«내용» w e d ∧ («납부기한» w c k) ∧ («문서» w d))) }
 
@@ -1109,7 +1103,7 @@ def A20.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 5년경과 (5년간 행사하지 아니하면), 시효소멸 (권리 y 는 시효의 완성으로 소멸했다)
-    act := fun w y => ((OT.evaluative "5년간 행사하지 아니하면" "L013103.A20" w y) → («시효소멸» w y)) }
+    act := fun w y => ((«□경과» (.period { years := 5 }) w y) → («시효소멸» w y)) }
 
 --| 아동수당법 · L013103.A21 · 규범 N1 (permission)
 --| 대통령령 위임 절차 및 사회보장정보시스템 연계는 규칙판정 delegation 으로 분리
@@ -1166,7 +1160,7 @@ def A23.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 권한위임받음 (x 는 권한을 위임 또는 위탁받은 자이다)
     subject := fun w (y, c, e) => («권한위임받음» w y)
     --| 조건: 제공자료 (c 는 제7조에 따라 제공되는 자료 또는 정보이다), 제7조제공 (사건 f 로 자료 c 가 제7조에 따라 제공된다)
-    cond := fun w (y, c, e) => ((«제공자료» w c) ∧ (∃ f : Entity, («제7조제공» w f c)))
+    cond := fun w (y, c, e) => ((«제공자료» w c) ∧ (∃ f : Entity, («□제공» (.ref "L013103.A7") w f c)))
     --| 행위: 해당법령사용료 (d 는 해당 법령에 따라 부과되는 사용료 또는 수수료), 사용료면제 (사건 e 로 제7조 자료·정보에 대한 해당 법령상 사용료·수수료가 면제된다)
     act := fun w (y, c, e) => (∀ d : Entity, ((«해당법령사용료» w d) → ((«사용료면제» w e d) ∧ Sym.«대상» w e c))) }
 
@@ -1189,7 +1183,8 @@ def A24.P2 : SanctionB :=
     --| 부과 요건: 거짓방법 (i 는 거짓이나 그 밖의 부정한 방법), 지급받음 (x 가 아동수당 i 를 지급받음)
     trigger := fun w x => (∃ i : Entity, ((«거짓방법» w i) ∧ («지급받음» w x i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 아동수당법 · L013103.A26.P1 · 과태료 (필수, 보건복지부장관 또는 특별자치시장ㆍ특별자치도지사ㆍ시장ㆍ군수ㆍ구청장)
 def A26.P1 : SanctionB :=
@@ -1199,7 +1194,8 @@ def A26.P1 : SanctionB :=
     --| 부과 요건: 서류제출거부 (보호자 x 가 제7조제1항 서류 또는 자료를 제출하지 아니하거나 거짓 제출하였다), 정당한사유 (정당한 사유)
     trigger := fun w x => (∃ i : Entity, ((«서류제출거부» w x i) ∧ ¬ (OT.evaluative "정당한 사유" "L013103.A26.P1" w x)))
     capOk := fun w x m => (True → m ≤ 200000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 200000)))] }
 
 --| 아동수당법 · L013103.A26.P2 · 과태료 (필수, 보건복지부장관 또는 특별자치시장ㆍ특별자치도지사ㆍ시장ㆍ군수ㆍ구청장)
 def A26.P2 : SanctionB :=
@@ -1209,7 +1205,8 @@ def A26.P2 : SanctionB :=
     --| 부과 요건: 신고불이행 (x 가 제15조에 따른 신고를 하지 아니함), 정당한사유 (정당한 사유)
     trigger := fun w x => (∃ i : Entity, ((«신고불이행» w x i) ∧ ¬ (OT.evaluative "정당한 사유" "L013103.A26.P1" w x)))
     capOk := fun w x m => (True → m ≤ 100000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 100000)))] }
 
 --| 아동수당법 · L013103.A15.P2 · 간주 «신고»
 def A15.P2 : Deeming :=

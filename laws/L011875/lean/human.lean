@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011875
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «공공기관등» : World → Entity → Prop
@@ -49,6 +46,9 @@ opaque «파견요청/1» : World → Entity → Prop
 opaque «포함» : World → Entity → Entity → Prop
 opaque «필요조치/1» : World → Entity → Prop
 opaque «회계» : World → Entity → Prop
+
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
 
 opaque «설립» : World → Entity → Prop
 
@@ -466,10 +466,6 @@ opaque «징역» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «비밀엄수의무위반» : World → Entity → Prop
-
-opaque «징역2년이하» : World → Entity → Prop
-
-opaque «벌금2천만원이하» : World → Entity → Prop
 
 opaque «기피» : World → Entity → Entity → Prop
 
@@ -928,7 +924,7 @@ def A8.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 y 로 정해짐)
-    act := fun w x => (∃ auto15 : Entity, ((«3년» w auto15) ∧ («임기» w x auto15))) }
+    act := fun w x => (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { years := 3 })) ∧ («임기» w x auto15))) }
 
 --| 국립생태원의 설립 및 운영에 관한 법률 · L011875.A8.P1 · 규범 N2 (permission)
 def A8.N2 : NormB (Entity) :=
@@ -939,7 +935,7 @@ def A8.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 연임가능 (x 는 y 단위로 연임할 수 있음)
-    act := fun w x => (∃ auto16 : Entity, ((«1년» w auto16) ∧ («연임가능» w x auto16))) }
+    act := fun w x => (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.period { years := 1 })) ∧ («연임가능» w x auto16))) }
 
 --| 국립생태원의 설립 및 운영에 관한 법률 · L011875.A8.P2 · 규범 N3 (constitutive)
 def A8.N3 : NormB (Entity) :=
@@ -950,7 +946,7 @@ def A8.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 y 로 정해짐)
-    act := fun w x => (∃ auto17 : Entity, ((«2년» w auto17) ∧ («임기» w x auto17))) }
+    act := fun w x => (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.period { years := 2 })) ∧ («임기» w x auto17))) }
 
 --| 국립생태원의 설립 및 운영에 관한 법률 · L011875.A8.P2 · 규범 N4 (permission)
 def A8.N4 : NormB (Entity) :=
@@ -961,7 +957,7 @@ def A8.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 연임가능 (x 는 y 단위로 연임할 수 있음)
-    act := fun w x => (∃ auto18 : Entity, ((«1년» w auto18) ∧ («연임가능» w x auto18))) }
+    act := fun w x => (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.period { years := 1 })) ∧ («연임가능» w x auto18))) }
 
 --| 국립생태원의 설립 및 운영에 관한 법률 · L011875.A8.P3 · 규범 N5 (constitutive)
 --| 새로 선임되는 임원에 한해 새 임기 시작
@@ -1261,7 +1257,7 @@ def A23.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 회계연도종료 (사건 a 는 회계연도 종료), 결산서 (x 는 수입ㆍ지출의 결산서), 이사회의결 (x 의 결산서가 이사회의 의결을 받음)
     cond := fun w (x, k, e) => ((«회계연도종료» w k x) ∧ («결산서» w e) ∧ («이사회의결» w e x))
     --| 행위: 사업실적보고 (x 는 매 회계연도의 사업 실적을 적은 보고서), 회계감사받음 (x 가 y 에 대해 공인회계사의 회계감사를 받음), 결산서 (x 는 수입ㆍ지출의 결산서), 이사회의결 (x 의 결산서가 이사회의 의결을 받음), 제출 (x 가 y(보고서)를 z 에게 제출한다), 기후에너지환경부장관 (x 는 기후에너지환경부장관이다), 2개월이내 (매 회계연도 종료 후 2개월 이내에)
-    act := fun w (x, k, e) => (∃ r : Entity, ((«사업실적보고» w r) ∧ («회계감사받음» w x r) ∧ (∃ s : Entity, ((«결산서» w s) ∧ («이사회의결» w s x) ∧ (∃ f c : Entity, ((«제출/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto21 : Entity, ((«기후에너지환경부장관» w auto21) ∧ Sym.«상대방» w f auto21)) ∧ Sym.«내용» w f s ∧ (Sym.timely "매 회계연도 종료 후 2개월 이내에" "L011875.A23" w k f))))))) }
+    act := fun w (x, k, e) => (∃ r : Entity, ((«사업실적보고» w r) ∧ («회계감사받음» w x r) ∧ (∃ s : Entity, ((«결산서» w s) ∧ («이사회의결» w s x) ∧ (∃ f c : Entity, ((«제출/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto21 : Entity, ((«기후에너지환경부장관» w auto21) ∧ Sym.«상대방» w f auto21)) ∧ Sym.«내용» w f s ∧ (Quantity.span .le ({ months := 2 }) w k f))))))) }
 
 --| 국립생태원의 설립 및 운영에 관한 법률 · L011875.A24 · 규범 N1 (declaration)
 --| [병렬 1/2] 원문 '부채 상환에 우선 충당하고'. 원문 문체는 의무지만 우선 충당의 선언적 원칙으로 옮김
@@ -1463,8 +1459,9 @@ def A33 : SanctionB :=
     subject := fun w x => (∀ x : Entity, ((«사람» w x) → («사람» w x)))
     --| 부과 요건: 비밀엄수의무위반 (x 가 제29조를 위반하여 직무상 알게 된 비밀을 누설하거나 도용함)
     trigger := fun w x => («비밀엄수의무위반» w x)
-    capOk := fun w x m => ((«징역2년이하» w x) → m ≤ 0) ∧ ((«벌금2천만원이하» w x) → m ≤ 20000000)
-    violates := [] }
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 2 })) w x) → m ≤ 0) ∧ ((«벌금□» (.bound .le (.money 20000000)) w x) → m ≤ 20000000)
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 국립생태원의 설립 및 운영에 관한 법률 · L011875.A34.P1.I1 · 과태료 (필수, 기후에너지환경부장관)
 def A34.P1.I1 : SanctionB :=
@@ -1474,7 +1471,8 @@ def A34.P1.I1 : SanctionB :=
     --| 부과 요건: 검사거부방해기피 (x 는 제26조제1항에 따른 검사를 거부·방해하거나 기피한 자), 자료제출위반 (x 는 자료제출을 하지 아니하거나 거짓으로 제출한 자)
     trigger := fun w x => ((«검사거부방해기피» w x) ∨ («자료제출위반» w x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 국립생태원의 설립 및 운영에 관한 법률 · L011875.A34.P1.I2 · 과태료 (필수, 기후에너지환경부장관)
 def A34.P1.I2 : SanctionB :=
@@ -1484,7 +1482,8 @@ def A34.P1.I2 : SanctionB :=
     --| 부과 요건: 명칭사용위반 (x 는 제30조를 위반하여 국립생태원 또는 이와 유사한 명칭을 사용한 자)
     trigger := fun w x => («명칭사용위반» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 국립생태원의 설립 및 운영에 관한 법률 · L011875.A32 · 간주 «공무원»
 def A32 : Deeming :=

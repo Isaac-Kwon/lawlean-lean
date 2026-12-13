@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013614
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
 opaque «가족/1» : World → Entity → Prop
 opaque «감독기관장또는교육시설장» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
@@ -86,7 +84,6 @@ opaque «점검/1» : World → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정관변경» : World → Entity → Prop
 opaque «정관에따름» : World → Entity → Prop
-opaque «제1항각호죄» : World → Entity → Prop
 opaque «제외대상/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출/3» : World → Entity → Entity → Entity → Prop
@@ -123,6 +120,14 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «확인점검/1» : World → Entity → Prop
+
+opaque «□각호죄» : Quantity.Value → World → Entity → Prop
+opaque «□관련» : Quantity.Value → World → Entity → Prop
+opaque «□또는□위반» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□통계» : Quantity.Value → World → Entity → Prop
+opaque «시작전□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적진술» : World → Entity → Prop
 
@@ -217,8 +222,6 @@ def «추천교육단체».delegated : Delegated Unit :=
 opaque «대학시설부교수이상» : World → Entity → Prop
 
 opaque «기본계획수립시행» : World → Entity → Prop
-
-opaque «제10조관련» : World → Entity → Prop
 
 opaque «종합관리지원관련» : World → Entity → Prop
 
@@ -400,8 +403,6 @@ opaque «안전점검» : World → Entity → Entity → Prop
 
 opaque «지침준수» : World → Entity → Prop
 
-opaque «연2회이상» : World → Entity → Prop
-
 opaque «보고서» : World → Entity → Prop
 
 opaque «보존기간» : World → Entity → Entity → Prop
@@ -514,8 +515,6 @@ opaque «교육시설이용자없음» : World → Entity → Prop
 
 opaque «건설공사» : World → Entity → Entity → Prop
 
-opaque «학교경계직선거리4m» : World → Entity → Entity → Prop
-
 opaque «안전영향범위» : World → Entity → Entity → Prop
 def «안전영향범위».delegated : Delegated Unit :=
   { src := "L013614.A19.P1.I3", instrument := "대통령령", what := "교육시설의 안전에 영향을 미치는 범위" }
@@ -540,14 +539,6 @@ opaque «위험초래» : World → Entity → Entity → Prop
 
 opaque «인허가권자» : World → Entity → Prop
 
-opaque «제10조제2항위반» : World → Entity → Prop
-
-opaque «제10조의2제3항위반» : World → Entity → Prop
-
-opaque «제13조제1항또는제14조제1항위반» : World → Entity → Prop
-
-opaque «제17조제3항위반» : World → Entity → Prop
-
 opaque «감독기관의장» : World → Entity → Prop
 
 opaque «시정» : World → Entity → Entity → Prop
@@ -569,8 +560,6 @@ opaque «교육시설단체» : World → Entity → Prop
 opaque «수행» : World → Entity → Entity → Prop
 
 opaque «통계법» : World → Prop
-
-opaque «제1항통계» : World → Entity → Prop
 
 opaque «교육시설통합정보망구축운영» : World → Entity → Entity → Prop
 
@@ -1030,7 +1019,7 @@ def «점검간주» : World → Entity → Entity → Prop :=
 
 --| 교육시설 등의 안전 및 유지관리 등에 관한 법률 · L013614.A21 · 정의 «시정명령대상»
 def «시정명령대상» : World → Entity → Prop :=
-  fun w x => ((«교육시설의장» w x) ∧ ((«제10조제2항위반» w x) ∨ («제10조의2제3항위반» w x) ∨ («제13조제1항또는제14조제1항위반» w x) ∨ («제17조제3항위반» w x)))
+  fun w x => ((«교육시설의장» w x) ∧ ((«□위반» (.ref "L013614.A10.P2") w x) ∨ («□위반» (.ref "L013614.A10_2.P3") w x) ∨ («□또는□위반» (.ref "L013614.A13.P1") (.ref "L013614.A14.P1") w x) ∨ («□위반» (.ref "L013614.A17.P3") w x)))
 
 --| 교육시설 등의 안전 및 유지관리 등에 관한 법률 · L013614 · 정의 «안전원아님»
 def «안전원아님» : World → Entity → Prop :=
@@ -1142,7 +1131,7 @@ def A7.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 심의사항 (c 는 위원회 x 가 심의하는 사항), 안전유지관리기준, 제10조관련 (c 는 제10조에 따른 기준에 관한 사항)
-    act := fun w (x, e) => (∃ c : Entity, ((«심의사항» w x c) ∧ («안전유지관리기준» w c) ∧ («제10조관련» w c))) }
+    act := fun w (x, e) => (∃ c : Entity, ((«심의사항» w x c) ∧ («안전유지관리기준» w c) ∧ («□관련» (.ref "L013614.A10") w c))) }
 
 --| 교육시설 등의 안전 및 유지관리 등에 관한 법률 · L013614.A7.P1.I3 · 규범 N3 (constitutive)
 --| 목록 3호; 위원장 판단은 open texture '필요하다고 인정'
@@ -1596,7 +1585,7 @@ def A13.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 교육시설 (x 는 학교 등의 시설 및 설비인 교육시설), 지침준수 (e 가 제12조 지침에 따른 실시), 안전점검가능 (x 가 교육시설 i 를 안전하게 유지관리하는 조건)
     cond := fun w (x, i, k) => ((«교육시설» w i) ∧ («지침준수» w k) ∧ (Sym.evaluative2 "안전하게 유지관리하기 위하여" "L013614.A13.P1" w x i))
     --| 행위: 안전점검 (e 는 대상 k 에 대해 경험과 기술을 갖춘 자가 위험요인을 조사하는 안전점검 행위), 연2회이상 (사건 e 가 연간 2회 이상 반복되는 빈도 조건)
-    act := fun w (x, i, k) => (∃ e : Entity, ((«안전점검/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («연2회이상» w e))) }
+    act := fun w (x, i, k) => (∃ e : Entity, ((«안전점검/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .ge (.freq 2 { years := 1 }))))) }
 
 --| 교육시설 등의 안전 및 유지관리 등에 관한 법률 · L013614.A13.P2 · 규범 N2 (declaration)
 def A13.N2 : NormB (Entity × Entity) :=
@@ -2020,7 +2009,7 @@ def A22.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관)
     subject := fun w (x, y, t) => («교육부장관» w x)
     --| 조건: 제1항통계 (x 는 제22조제1항에 따른 통계)
-    cond := fun w (x, y, t) => («제1항통계» w t)
+    cond := fun w (x, y, t) => («□통계» (.ref "L013614.A22.P1") w t)
     --| 행위: 요청 (사건 e 로 x 가 y 에게 자료·정보 제공을 요청한다), 공공기관장 (x 는 관계 공공기관의 장), 교육시설단체 (x 는 교육시설 관련 단체 등)
     act := fun w (x, y, t) => (∃ e : Entity, ((«요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e t ∧ ((«공공기관장» w y) ∨ («교육시설단체» w y)))) }
 
@@ -2031,7 +2020,7 @@ def A22.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 교육부장관 (x 는 교육부장관)
     subject := fun w (x, f, t) => («교육부장관» w x)
     --| 조건: 제1항통계 (x 는 제22조제1항에 따른 통계), 전문기관 (x 는 교육부장관이 업무를 맡기기 위해 지정한 교육시설 분야의 기관·단체)
-    cond := fun w (x, f, t) => ((«제1항통계» w t) ∧ («전문기관» w f))
+    cond := fun w (x, f, t) => ((«□통계» (.ref "L013614.A22.P1") w t) ∧ («전문기관» w f))
     --| 행위: 지정 (사건 e 로 교육부장관이 개체 y 를 전문기관으로 지정한다), 수행 (사건 e 로 기관 x 가 업무 y 를 수행한다)
     act := fun w (x, f, t) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f ∧ (∃ e2 : Entity, ((«수행/1» w e2) ∧ Sym.«행위자» w e2 f ∧ Sym.«대상» w e2 t))))
     --| 면제: -
@@ -2694,7 +2683,7 @@ def A40.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기는 y)
-    act := fun w x => (∃ auto22 : Entity, ((«3년» w auto22) ∧ («임기» w x auto22))) }
+    act := fun w x => (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.period { years := 3 })) ∧ («임기» w x auto22))) }
 
 --| 교육시설 등의 안전 및 유지관리 등에 관한 법률 · L013614.A40.P3 · 규범 N5 (constitutive)
 def A40.N5 : NormB (Entity) :=
@@ -2705,7 +2694,7 @@ def A40.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기는 y)
-    act := fun w x => (∃ auto23 : Entity, ((«2년» w auto23) ∧ («임기» w x auto23)))
+    act := fun w x => (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.period { years := 2 })) ∧ («임기» w x auto23)))
     --| 면제: 정관위임사항, 임기 (x 의 임기는 y)
     exempt := fun w x => ((«이사장아닌이사» w x) ∧ (∃ auto24 : Entity, ((«임기/1» w auto24) ∧ («정관위임사항» w x auto24)))) }
 
@@ -2809,7 +2798,7 @@ def A42.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 의결거침 (사건 e 의 산출물 c 가 이사회와 총회의 의결을 거친 것이다), 제출 (e 는 사건 x 가 y 에게 문서·결과를 제출한 것이다)
     cond := fun w (x, y, e, c) => (∃ c : Entity, ((«의결거침» w c x) ∧ («제출/3» w e x y)))
     --| 행위: 예산편성 (사건 e 에서 x 가 다음 회계연도의 총수입·총지출을 예산으로 편성한다), 제출 (e 는 사건 x 가 y 에게 문서·결과를 제출한 것이다), 의결거침 (사건 e 의 산출물 c 가 이사회와 총회의 의결을 거친 것이다), 시작전1개월 (다음 회계연도가 시작되기 1개월 전에)
-    act := fun w (x, y, e, c) => (∃ e c : Entity, ((«예산편성» w e x c) ∧ («제출/3» w e x y) ∧ («의결거침» w c x) ∧ (Sym.evaluative2 "다음 회계연도가 시작되기 1개월 전에" "L013614.A42.P2" w e y))) }
+    act := fun w (x, y, e, c) => (∃ e c : Entity, ((«예산편성» w e x c) ∧ («제출/3» w e x y) ∧ («의결거침» w c x) ∧ («시작전□» (.period { months := 1 }) w e y))) }
 
 --| 교육시설 등의 안전 및 유지관리 등에 관한 법률 · L013614.A42.P3 · 규범 N3 (obligation)
 --| 결산서 작성 후 이사회·총회 의결을 거쳐 교육부장관에게 제출
@@ -2821,7 +2810,7 @@ def A42.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, e, c) => True
     --| 행위: 결산서작성 (사건 e 에서 x 가 회계연도 종료 후 결산서를 작성한다), 종료후3개월이내 (매 회계연도가 끝난 후 3개월 이내에), 제출 (e 는 사건 x 가 y 에게 문서·결과를 제출한 것이다), 의결거침 (사건 e 의 산출물 c 가 이사회와 총회의 의결을 거친 것이다)
-    act := fun w (x, y, e, c) => (∃ e c : Entity, ((«결산서작성/3» w e x c) ∧ (Sym.evaluative2 "매 회계연도가 끝난 후 3개월 이내에" "L013614.A42.P3" w e c) ∧ («제출/3» w e x y) ∧ («의결거침» w c x))) }
+    act := fun w (x, y, e, c) => (∃ e c : Entity, ((«결산서작성/3» w e x c) ∧ («종료후□» (.bound .le (.period { months := 3 })) w e c) ∧ («제출/3» w e x y) ∧ («의결거침» w c x))) }
 
 --| 교육시설 등의 안전 및 유지관리 등에 관한 법률 · L013614.A44.P1 · 규범 N1 (obligation)
 def A44.N1 : NormB (Entity × Entity × Entity) :=
@@ -2952,7 +2941,8 @@ def A52.P1.I2 : SanctionB :=
     --| 부과 요건: 파손야기 (x 가 교육시설 i 에 중대한 파손을 야기함), 공중위험발생 (x 의 행위로 공중에게 위험이 발생한 상태)
     trigger := fun w x => (∃ k y : Entity, (∃ x : Entity, ((Sym.NormB.violatedBy A13.N1 w (x, y, k)) ∧ («파손야기» w x y) ∧ («공중위험발생» w x))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 교육시설 등의 안전 및 유지관리 등에 관한 법률 · L013614.A52.P2 · 형벌 (필수, 법원)
 def A52.P2 : SanctionB :=
@@ -2960,9 +2950,10 @@ def A52.P2 : SanctionB :=
     --| 주체: 사람피해 (사건 e 로 x 가 사람을 죽거나 다치게 함)
     subject := fun w x => (∃ e : Entity, (∃ x : Entity, («사람피해» w e x)))
     --| 부과 요건: 사람피해 (사건 e 로 x 가 사람을 죽거나 다치게 함)
-    trigger := fun w x => (∃ e : Entity, (∃ x : Entity, ((«사람피해» w e x) ∧ («제1항각호죄» w x))))
+    trigger := fun w x => (∃ e : Entity, (∃ x : Entity, ((«사람피해» w e x) ∧ («□각호죄» (.ref "L013614.A52.P1") w x))))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 교육시설 등의 안전 및 유지관리 등에 관한 법률 · L013614 · 간주 «안전점검 실시»
 def A13.P5 : Deeming :=

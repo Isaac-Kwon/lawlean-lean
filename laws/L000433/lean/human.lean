@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000433
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
 opaque «개설/1» : World → Entity → Prop
 opaque «개설구역편입/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «개설자/2» : World → Entity → Entity → Prop
@@ -42,10 +41,7 @@ opaque «국회소관상임위원회» : World → Entity → Prop
 opaque «권고/1» : World → Entity → Prop
 opaque «권장» : World → Entity → Prop
 opaque «기간내구비» : World → Entity → Entity → Prop
-opaque «기간범위3년5년» : World → Entity → Prop
-opaque «기간범위5년10년» : World → Entity → Prop
 opaque «기금대출업무» : World → Entity → Prop
-opaque «기한90일전» : World → Entity → Entity → Prop
 opaque «납부» : World → Entity → Prop
 opaque «납입» : World → Entity → Prop
 opaque «노력/1» : World → Entity → Prop
@@ -187,10 +183,6 @@ opaque «정비계획내용변경/1» : World → Entity → Prop
 opaque «정산소» : World → Entity → Prop
 opaque «정하여진기한내납부» : World → Entity → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제29조등록출입권한» : World → Entity → Prop
-opaque «제79조제2항보고명령권한» : World → Entity → Prop
-opaque «제82조제2항» : World → Entity → Prop
-opaque «제82조제5항» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출/3» : World → Entity → Entity → Entity → Prop
 opaque «조정위원회» : World → Entity → Prop
@@ -261,6 +253,15 @@ opaque «호선/2» : World → Entity → Entity → Prop
 opaque «환급» : World → Entity → Prop
 opaque «환급필요» : World → Entity → Prop
 opaque «회계연도/1» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□등록출입권한» : Quantity.Value → World → Entity → Prop
+opaque «□보고명령권한» : Quantity.Value → World → Entity → Prop
+opaque «□해당자» : Quantity.Value → World → Entity → Prop
+opaque «기간범위□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «기한□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «위원정원□» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -594,10 +595,6 @@ opaque «기준절차위임» : World → Entity → Prop
 def «기준절차위임».delegated : Delegated Unit :=
   { src := "L000433.A13_2.P4", instrument := "농림축산식품부령", what := "비축용농산물관리운용계획 수립·판매실적 보고·성과점검·의견수렴 등의 기준·절차와 그 밖에 필요한 사항" }
 
-opaque «1월말까지» : World → Entity → Entity → Prop
-
-opaque «3월말까지» : World → Entity → Entity → Prop
-
 opaque «처리» : World → Entity → Entity → Prop
 
 opaque «사업손실» : World → Entity → Prop
@@ -655,8 +652,6 @@ opaque «위원장판단사항» : World → Entity → Prop
 opaque «구성» : World → Entity → Entity → Prop
 
 opaque «농림축산식품부차관» : World → Entity → Prop
-
-opaque «위원정원15명이내» : World → Entity → Prop
 
 opaque «농산물생산자단체대표» : World → Entity → Prop
 
@@ -763,8 +758,6 @@ opaque «고위공무원단속공무원» : World → Entity → Prop
 opaque «생산자단체대표추천자» : World → Entity → Prop
 
 opaque «전문지식경험자» : World → Entity → Prop
-
-opaque «제2호해당자» : World → Entity → Prop
 
 opaque «구성운영사항» : World → Entity → Prop
 def «구성운영사항».delegated : Delegated Unit :=
@@ -941,8 +934,6 @@ opaque «허가거부제한사유» : World → Entity → Prop
 opaque «중도매업허가불가» : World → Entity → Prop
 
 opaque «금고이상실형» : World → Entity → Prop
-
-opaque «허가취소후2년미경과» : World → Entity → Prop
 
 opaque «주주임직원경합중도매업» : World → Entity → Prop
 
@@ -1314,8 +1305,6 @@ def «권고절차기준».delegated : Delegated Unit :=
 
 opaque «권고안날» : World → Entity → Entity → Prop
 
-opaque «90일이내» : World → Entity → Entity → Prop
-
 opaque «거래대금» : World → Entity → Prop
 
 opaque «지방도매시장개설자» : World → Entity → Prop
@@ -1331,8 +1320,6 @@ opaque «시설현대화사업» : World → Entity → Prop
 opaque «과밀부담금» : World → Entity → Prop
 
 opaque «부과대상» : World → Entity → Entity → Prop
-
-opaque «수도권정비계획법12조» : World → Entity → Entity → Prop
 
 opaque «위탁수수료징수» : World → Entity → Entity → Prop
 
@@ -1644,8 +1631,6 @@ opaque «작성» : World → Entity → Entity → Prop
 
 opaque «기획예산처장관» : World → Entity → Prop
 
-opaque «다음연도2월말» : World → Entity → Entity → Prop
-
 opaque «기본방침» : World → Entity → Prop
 
 opaque «사항포함» : World → Entity → Entity → Prop
@@ -1942,8 +1927,6 @@ opaque «시장관리자직원검사» : World → Entity → Entity → Entity 
 
 opaque «검사권한부여» : World → Entity → Entity → Entity → Prop
 
-opaque «제74조제3항» : World → Entity → Prop
-
 opaque «명령조치» : World → Entity → Entity → Prop
 
 opaque «업무처리개선» : World → Entity → Prop
@@ -2021,10 +2004,6 @@ opaque «지정없이시장도매인업무» : World → Entity → Entity → P
 opaque «승인없이공판장개설» : World → Entity → Entity → Prop
 
 opaque «업무정지후업계속» : World → Entity → Entity → Prop
-
-opaque «처벌2년징역» : World → Entity → Prop
-
-opaque «처벌2천만원벌금» : World → Entity → Prop
 
 opaque «상호» : World → Entity → Entity → Prop
 
@@ -2902,7 +2881,7 @@ def A13_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 농림축산식품부장관 (x 는 농림축산식품부장관)
     cond := fun w (x, p, y) => (∃ t : Entity, ((«농림축산식품부장관» w t) ∧ («농림축산식품부장관» w y)))
     --| 행위: 3월말까지 (e 가 매년 3월 말까지 행해짐 (기한)), 수립 (사건 e 에서 x 가 y 를 수립함), 비축용농산물관리운용계획 (p 는 계획, x 가 수립하는 해당 연도 비축용 농산물의 관리 및 운용 계획)
-    act := fun w (x, p, y) => (∃ e : Entity, ((«3월말까지» w e x) ∧ («수립» w x p) ∧ («비축용농산물관리운용계획» w p x) ∧ («보고» w e x y) ∧ Sym.«대상» w e p)) }
+    act := fun w (x, p, y) => (∃ e : Entity, ((«□» (.bound .le (.dayOfYear 3 0)) w e x) ∧ («수립» w x p) ∧ («비축용농산물관리운용계획» w p x) ∧ («보고» w e x y) ∧ Sym.«대상» w e p)) }
 
 --| 농수산물 유통 및 가격안정에 관한 법률 · L000433.A13_2.P2 · 규범 N2 (obligation)
 --| 비축용 농산물의 판매실적 보고; obj 는 농산물로 기록
@@ -2914,7 +2893,7 @@ def A13_2.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 비축용농산물 (i 는 해당 연도 비축용 농산물), 수탁사업자 (x 는 수탁사업자)
     cond := fun w (x, i, r, y) => ((«비축용농산물» w i) ∧ («공급받음» w x i) ∧ («수탁사업자» w y))
     --| 행위: 1월말까지 (e 가 다음 연도 1월 말까지 행해짐 (기한)), 판매실적 (r 는 해당 연도 비축용 농산물의 판매실적)
-    act := fun w (x, i, r, y) => (∃ e : Entity, ((«1월말까지» w e x) ∧ (∃ f : Entity, ((«판매실적» w f i) ∧ («보고» w e x y) ∧ Sym.«대상» w e f)))) }
+    act := fun w (x, i, r, y) => (∃ e : Entity, ((«□» (.bound .le (.dayOfYear 1 0)) w e x) ∧ (∃ f : Entity, ((«판매실적» w f i) ∧ («보고» w e x y) ∧ Sym.«대상» w e f)))) }
 
 --| 농수산물 유통 및 가격안정에 관한 법률 · L000433.A13_2.P3 · 규범 N3 (obligation)
 --| 제2항 판매실적을 토대로 한 성과점검 및 다음 연도 계획 반영
@@ -3081,7 +3060,7 @@ def A15_2.N7 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 구성 (x 가 위원 y 로 구성됨), 위원정원15명이내 (x 위원회의 위원 수(위원장 포함)는 15명 이내)
-    act := fun w (x, y) => ((«구성» w x y) ∧ («위원정원15명이내» w x)) }
+    act := fun w (x, y) => ((«구성» w x y) ∧ («위원정원□» (.bound .le (.count 15 "명")) w x)) }
 
 --| 농수산물 유통 및 가격안정에 관한 법률 · L000433.A15_2.P2 · 규범 N8 (constitutive)
 def A15_2.N8 : NormB (Entity × Entity) :=
@@ -3389,7 +3368,7 @@ def A16_5.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제2호해당자 (x 는 위원 임명 대상 중 제2호에 해당하는 사람)
-    act := fun w x => (∃ «5» «명'» «이상의'» y : Entity, («제2호해당자» w y)) }
+    act := fun w x => (∃ «5» «명'» «이상의'» y : Entity, («□해당자» (.ref "L000433.A16_5.P3.I2") w y)) }
 
 --| 농수산물 유통 및 가격안정에 관한 법률 · L000433.A17.P1 · 규범 N1 (declaration)
 def A17.N1 : NormB (Entity × Entity) :=
@@ -3637,7 +3616,7 @@ def A23.N2 : NormB (Entity × Entity) :=
     --| 조건: 지정 (개설자 x 가 중도매인 y 를 지정함), 도매시장법인 (x 는 제23조에 따라 지정받은 도매시장법인)
     cond := fun w (x, y) => ((«지정» w y x) ∧ («도매시장법인» w y))
     --| 행위: 설정 (x 가 유효기간 y 를 설정함), 유효기간 (x 는 지정 유효기간)
-    act := fun w (x, y) => (∃ e u : Entity, ((«설정» w e u) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e u ∧ («유효기간» w u) ∧ («연결» w u y) ∧ («기간범위5년10년» w u))) }
+    act := fun w (x, y) => (∃ e u : Entity, ((«설정» w e u) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e u ∧ («유효기간» w u) ∧ («연결» w u y) ∧ («기간범위□□» (.period { years := 5 }) (.period { years := 10 }) w u))) }
 
 --| 농수산물 유통 및 가격안정에 관한 법률 · L000433.A23.P2 · 규범 N3 (prohibition)
 --| 단서: 제23조의2에 따른 인수로 지위를 겸한 경우 예외
@@ -3697,7 +3676,7 @@ def A23.N7 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y) => ((«지정유효기간만료» w y x) ∧ («계속업무» w x))
     --| 행위: 재지정신청 (법인 x 가 개설자 y 에게 재지정을 신청함)
-    act := fun w (x, y) => (∃ e : Entity, ((«재지정신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («기한90일전» w e y))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«재지정신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («기한□전» (.period { days := 90 }) w e y))) }
 
 --| 농수산물 유통 및 가격안정에 관한 법률 · L000433.A23.P7 · 규범 N8 (permission)
 def A23.N8 : NormB (Entity × Entity × Entity) :=
@@ -3708,7 +3687,7 @@ def A23.N8 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재지정신청 (법인 x 가 개설자 y 에게 재지정을 신청함)
     cond := fun w (x, y, u) => («재지정신청» w y x)
     --| 행위: 재지정 (개설자 x 가 법인 y 를 재지정함), 설정 (x 가 유효기간 y 를 설정함)
-    act := fun w (x, y, u) => (∃ e : Entity, ((«재지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («설정» w e u) ∧ («기간범위3년5년» w u)))
+    act := fun w (x, y, u) => (∃ e : Entity, ((«재지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («설정» w e u) ∧ («기간범위□□» (.period { years := 3 }) (.period { years := 5 }) w u)))
     --| 면제: -
     exempt := fun w (x, y, u) => («중앙도매시장협의없음» w x) }
 
@@ -4469,7 +4448,7 @@ def A42.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 권고안날 (시점 d 는 권고가 있음을 안 날)
     cond := fun w (x, y, d, a) => («권고안날» w d a)
     --| 행위: 사유소명 (x 가 권고를 따르지 않은 사유를 y 에게 소명함), 90일이내 (사건 a 가 시점 d 로부터 90일 이내에 이루어짐)
-    act := fun w (x, y, d, a) => (∃ e : Entity, ((«사유소명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («90일이내» w a e))) }
+    act := fun w (x, y, d, a) => (∃ e : Entity, ((«사유소명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Quantity.span .le ({ days := 90 }) w a e))) }
 
 --| 농수산물 유통 및 가격안정에 관한 법률 · L000433.A42.P4 · 규범 N5 (power)
 --| 제77조제1항 평가 대상
@@ -5086,7 +5065,7 @@ def A60.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 이내 (기간 x 가 기준기간 y 이내)
-    act := fun w x => (∃ auto53 : Entity, ((«1년» w auto53) ∧ (Sym.evaluative2 "1년 이내" "L000433.A60.P3" w x auto53)))
+    act := fun w x => (∃ auto53 : Entity, ((Quantity.denotes w auto53 (.period { years := 1 })) ∧ (Sym.evaluative2 "1년 이내" "L000433.A60.P3" w x auto53)))
     --| 면제: 자금사용목적상부적당 (x 는 자금의 사용 목적상 1년 이내로 하는 것이 적당하지 아니하다고 인정되는 경우)
     exempt := fun w x => (OT.evaluative "시설자금의 융자 등 자금의 사용 목적상 1년 이내로 하는 것이 적당하지 아니하다고 인정되는 경우" "L000433.A60.P3" w x) }
 
@@ -5112,7 +5091,7 @@ def A61.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 기금 (농산물가격안정기금), 회계연도 (e 는 회계연도 c 에 속하는 시기이다)
     cond := fun w (x, f, c, e1, e2) => ((«기금» w f) ∧ («회계연도/1» w c))
     --| 행위: 작성 (사건 e 는 대상 문서 d 의 작성이다), 결산보고서 (x 는 기금의 결산보고서이다), 회계연도 (e 는 회계연도 c 에 속하는 시기이다), 제출 (x 가 사건 e 에서 자료를 제출함), 기획예산처장관 (x 는 기획예산처장관이다), 다음연도2월말 (시기 t 는 회계연도 c 의 다음 연도 2월 말일이다)
-    act := fun w (x, f, c, e1, e2) => (∃ e1 d : Entity, ((«작성» w e1 d) ∧ Sym.«행위자» w e1 x ∧ («결산보고서» w d) ∧ Sym.«대상» w e1 d ∧ Sym.«내용» w e1 f ∧ («회계연도/1» w c) ∧ (∃ e2 t : Entity, ((«제출» w e2 d) ∧ Sym.«행위자» w e2 x ∧ (∃ y : Entity, ((«기획예산처장관» w y) ∧ Sym.«상대방» w e2 y ∧ («다음연도2월말» w t c) ∧ («시기» w e2 t))))))) }
+    act := fun w (x, f, c, e1, e2) => (∃ e1 d : Entity, ((«작성» w e1 d) ∧ Sym.«행위자» w e1 x ∧ («결산보고서» w d) ∧ Sym.«대상» w e1 d ∧ Sym.«내용» w e1 f ∧ («회계연도/1» w c) ∧ (∃ e2 t : Entity, ((«제출» w e2 d) ∧ Sym.«행위자» w e2 x ∧ (∃ y : Entity, ((«기획예산처장관» w y) ∧ Sym.«상대방» w e2 y ∧ («다음연도□» (.dayOfYear 2 0) w t c) ∧ («시기» w e2 t))))))) }
 
 --| 농수산물 유통 및 가격안정에 관한 법률 · L000433.A62 · 규범 N1 (power)
 --| 권한(may) 조항; 고시는 기본방침 수립과 함께 가능
@@ -5906,7 +5885,7 @@ def A83.N1 : NormB (Entity × Entity) :=
     --| 주체: 도매시장법인등 (x 는 도매시장법인등)
     subject := fun w (x, y) => (∃ b : Entity, ((«행정청» w x) ∧ («도매시장법인등» w y)))
     --| 조건: 업무정지사유 (x 가 제82조 각 호 사유로 업무정지 대상이 됨), 업무정지이용자불편 (업무정지가 이용자 등에게 심한 불편을 줌), 공익침해우려 (업무정지가 공익을 해칠 우려가 있음)
-    cond := fun w (x, y) => (((∃ auto61 : Entity, ((«제82조제2항» w auto61) ∧ («업무정지사유» w y auto61))) ∨ (∃ auto62 : Entity, ((«제82조제5항» w auto62) ∧ («업무정지사유» w y auto62)))) ∧ ((OT.evaluative "심한 불편" "L000433.A83.P1" w y) ∨ (OT.evaluative "공익을 해칠 우려" "L000433.A83.P1" w y)))
+    cond := fun w (x, y) => (((∃ auto61 : Entity, ((Quantity.denotes w auto61 (.ref "L000433.A82.P2")) ∧ («업무정지사유» w y auto61))) ∨ (∃ auto62 : Entity, ((Quantity.denotes w auto62 (.ref "L000433.A82.P5")) ∧ («업무정지사유» w y auto62)))) ∧ ((OT.evaluative "심한 불편" "L000433.A83.P1" w y) ∨ (OT.evaluative "공익을 해칠 우려" "L000433.A83.P1" w y)))
     --| 행위: 과징금부과 (행정청 x 가 도매시장법인등 y 에게 과징금을 부과함)
     act := fun w (x, y) => (∃ e : Entity, ((«과징금부과/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -5996,7 +5975,7 @@ def A85.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 도매시장개설자 (x 는 도매시장 m 의 개설자)
     subject := fun w (x, e, y, z) => («도매시장개설자/1» w x)
     --| 조건: 도매시장개설자권한 (x 가 도매시장 개설자로서 가지는 권한 y 는 제85조제2항 각 호에 해당함)
-    cond := fun w (x, e, y, z) => (∃ k : Entity, (((«제29조등록출입권한» w k) ∨ («제79조제2항보고명령권한» w k)) ∧ («도매시장개설자권한» w y k)))
+    cond := fun w (x, e, y, z) => (∃ k : Entity, (((«□등록출입권한» (.ref "L000433.A29") w k) ∨ («□보고명령권한» (.ref "L000433.A79.P2") w k)) ∧ («도매시장개설자권한» w y k)))
     --| 행위: 위탁 (e 는 농수산물산지유통센터 운영을 생산자단체 또는 전문유통업체에 위탁하는 사건), 시장관리자 (x 는 시장관리자로 지정될 수 있는 자(관리공사, 공공출자법인, 한국농수산식품유통공사 중 하나))
     act := fun w (x, e, y, z) => (∃ e : Entity, ((«위탁/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«상대방» w e z ∧ («시장관리자» w z))) }
 

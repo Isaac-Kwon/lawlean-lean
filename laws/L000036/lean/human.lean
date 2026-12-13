@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000036
 open Lawlean Lawlean.Sym
 
-opaque «30일이내» : World → Entity → Prop
 opaque «감청/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «검열/1» : World → Entity → Prop
@@ -61,6 +60,10 @@ opaque «현장조사/1» : World → Entity → Prop
 opaque «현장조사참여» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□범죄» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
 
 opaque «통신비밀보호» : World → Entity → Prop
 
@@ -143,8 +146,6 @@ opaque «범인» : World → Entity → Entity → Prop
 opaque «범죄계획실행» : World → Entity → Prop
 
 opaque «통신제한조치허가» : World → Entity → Entity → Prop
-
-opaque «제5조1항범죄» : World → Entity → Prop
 
 opaque «특정우편전기통신» : World → Entity → Prop
 
@@ -275,8 +276,6 @@ opaque «대장기재» : World → Entity → Entity → Prop
 opaque «인가취소» : World → Entity → Prop
 
 opaque «부정인가판명» : World → Entity → Prop
-
-opaque «제4항위반» : World → Entity → Prop
 
 opaque «지방자치단체비품감청설비» : World → Entity → Prop
 
@@ -518,8 +517,6 @@ opaque «검열» : World → Entity → Entity → Prop
 
 opaque «비공개대화» : World → Entity → Prop
 
-opaque «제3조위반» : World → Entity → Prop
-
 opaque «알게됨» : World → Entity → Entity → Prop
 
 opaque «공개누설» : World → Entity → Entity → Prop
@@ -541,10 +538,6 @@ opaque «비밀준수위반3항» : World → Entity → Prop
 opaque «미수범» : World → Entity → Prop
 
 opaque «미수범처벌» : World → Entity → Prop
-
-opaque «제16조죄» : World → Entity → Prop
-
-opaque «제17조죄» : World → Entity → Prop
 
 --| 통신비밀보호법 · L000036.A2.I1 · 정의 «통신»
 def «통신» : World → Entity → Prop :=
@@ -760,7 +753,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 통신제한조치 (통신제한조치)
     subject := fun w (x, y, i) => («통신제한조치» w x)
     --| 조건: 제5조1항범죄 (x 는 제5조제1항 각호에 열거된 범죄), 범죄계획실행 (x 는 제5조제1항 각호 범죄를 계획 또는 실행하고 있거나 실행하였다고 의심할 충분한 이유가 있는 범죄), 다른방법저지곤란 (다른 방법으로는 그 범죄의 실행을 저지하거나 범인의 체포 또는 증거의 수집이 어려운 경우)
-    cond := fun w (x, y, i) => ((«제5조1항범죄» w y) ∧ («범죄계획실행» w y) ∧ (OT.evaluative "다른 방법으로는 그 범죄의 실행을 저지하거나 범인의 체포 또는 증거의 수집이 어려운 경우" "L000036.A5.P1" w y))
+    cond := fun w (x, y, i) => ((«□범죄» (.ref "L000036.A5.P1") w y) ∧ («범죄계획실행» w y) ∧ (OT.evaluative "다른 방법으로는 그 범죄의 실행을 저지하거나 범인의 체포 또는 증거의 수집이 어려운 경우" "L000036.A5.P1" w y))
     --| 행위: 통신제한조치허가 (x 는 통신제한조치를 허가하는 행위 e 의 대상 범죄 y)
     act := fun w (x, y, i) => («통신제한조치허가» w x y) }
 
@@ -772,7 +765,7 @@ def A5.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 통신제한조치 (통신제한조치)
     subject := fun w (x, i, y) => («통신제한조치» w x)
     --| 조건: 제5조1항범죄 (x 는 제5조제1항 각호에 열거된 범죄), 범죄계획실행 (x 는 제5조제1항 각호 범죄를 계획 또는 실행하고 있거나 실행하였다고 의심할 충분한 이유가 있는 범죄)
-    cond := fun w (x, i, y) => ((«제5조1항범죄» w y) ∧ («범죄계획실행» w y))
+    cond := fun w (x, i, y) => ((«□범죄» (.ref "L000036.A5.P1") w y) ∧ («범죄계획실행» w y))
     --| 행위: 특정우편전기통신 (x 는 제1항 요건 해당자가 발송·수취·송수신하는 특정한 우편물 또는 전기통신), 일정기간전기통신 (y 는 제1항 요건 해당자가 일정한 기간에 걸쳐 발송·수취·송수신하는 우편물 또는 전기통신)
     act := fun w (x, i, y) => (∃ e : Entity, ((«허가» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ ((«특정우편전기통신» w i) ∨ («일정기간전기통신/1» w i)))) }
 
@@ -990,7 +983,7 @@ def A10.N5 : NormB (Entity × Entity) :=
     --| 주체: 과기부장관 (x 는 과학기술정보통신부장관)
     subject := fun w (x, y) => («과기부장관» w x)
     --| 조건: 인가 (x 가 y 의 인가를 받는다), 부정인가판명 (x 가 거짓이나 부정한 방법으로 인가받았음이 판명된다), 제4항위반 (x 가 제10조제4항을 위반한다)
-    cond := fun w (x, y) => ((«인가» w y x) ∧ ((«부정인가판명» w y) ∨ («제4항위반» w y)))
+    cond := fun w (x, y) => ((«인가» w y x) ∧ ((«부정인가판명» w y) ∨ («□위반» (.ref "L000036.A10.P4") w y)))
     --| 행위: 인가취소 (x 의 인가를 취소한다)
     act := fun w (x, y) => («인가취소» w y) }
 
@@ -1223,7 +1216,7 @@ def A15_4.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w e => True
     --| 행위: 납부기한 (x 의 이행강제금 납부기한이 y 임), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w e => (∀ x : Entity, ((«납부기한» w x e) ↔ (∃ auto5 : Entity, ((«30일이내» w auto5) ∧ («기한» w x auto5)))))
+    act := fun w e => (∀ x : Entity, ((«납부기한» w x e) ↔ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.bound .le (.period { days := 30 }))) ∧ («기한» w x auto5)))))
     --| 면제: 특별사유 (x 에 특별한 사유가 있음)
     exempt := fun w e => (OT.evaluative "특별한 사유가 있는 경우" "L000036.A15_4.P2" w e) }
 
@@ -1292,7 +1285,7 @@ def A18.N1 : NormB (Entity) :=
     --| 주체: 미수범 (x 는 실행에 착수하여 결과가 발생하지 아니한 범죄)
     subject := fun w x => («미수범» w x)
     --| 조건: 제16조죄 (x 는 제16조에 규정된 죄를 범한 행위의 대상이다), 제17조죄 (x 는 제17조에 규정된 죄를 범한 행위의 대상이다)
-    cond := fun w x => ((«제16조죄» w x) ∨ («제17조죄» w x))
+    cond := fun w x => ((«□죄» (.ref "L000036.A16") w x) ∨ («□죄» (.ref "L000036.A17") w x))
     --| 행위: -
     act := fun w x => True }
 
@@ -1304,7 +1297,8 @@ def A17.P1.I1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A9.N4 w (x, c, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 통신비밀보호법 · L000036.A17.P1.I3 · 형벌 (필수, 법원)
 def A17.P1.I3 : SanctionB :=
@@ -1314,7 +1308,8 @@ def A17.P1.I3 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e p : Entity, (Sym.NormB.violatedBy A9.N7 w (x, e, p)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 통신비밀보호법 · L000036 · 형벌 (필수, 법원)
 def A16.P1.I1 : SanctionB :=
@@ -1322,7 +1317,7 @@ def A16.P1.I1 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제3조위반 (x 는 제3조 규정에 위반하는 행위이다), 비공개대화 (x 는 공개되지 아니한 타인간의 대화이다)
-    trigger := fun w x => (∃ i : Entity, ((«제3조위반» w x) ∧ («비공개대화» w i)))
+    trigger := fun w x => (∃ i : Entity, ((«□위반» (.ref "L000036.A3") w x) ∧ («비공개대화» w i)))
     capOk := fun w x m => True
     violates := [] }
 

@@ -1,0 +1,390 @@
+{
+ "counts": {
+  "ordinal": 1,
+  "typed": 20,
+  "typed_denotes": 2,
+  "typed_generic": 16,
+  "typed_span": 2,
+  "unparsed": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "4대특검임명",
+   "owner": "A4.N1",
+   "reason": "digits not understood: '4'",
+   "src": "L015242.A4",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조사건",
+   "owner": "A7.N1",
+   "src": "L015242.A7.P1",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015242.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5일이내",
+   "owner": "A8.N2",
+   "src": "L015242.A8.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 5,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조사건",
+   "owner": "A8.N4",
+   "src": "L015242.A8.P2",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015242.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조사건",
+   "owner": "A8.N5",
+   "src": "L015242.A8.P2",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015242.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "70명이내",
+   "owner": "A8.N6",
+   "src": "L015242.A8.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 70,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조사건",
+   "owner": "A8.N7",
+   "src": "L015242.A8.P4",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015242.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조사건",
+   "owner": "A10.N2",
+   "src": "L015242.A10.P2",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015242.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조사건",
+   "owner": "A10.N3",
+   "src": "L015242.A10.P2",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015242.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조사건",
+   "owner": "A10.N4",
+   "src": "L015242.A10.P3",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015242.A2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "timely",
+   "name": "제1심판결기한",
+   "owner": "A11.N2",
+   "src": "L015242.A11.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조사건",
+   "owner": "A11.N3",
+   "src": "L015242.A11.P2",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015242.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조사건",
+   "owner": "A11.N4",
+   "src": "L015242.A11.P3",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015242.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3항재판중계",
+   "owner": "A11.N6",
+   "src": "L015242.A11.P5",
+   "status": "typed",
+   "stem": "□재판중계",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015242.A11.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3항재판중계",
+   "owner": "A11.N7",
+   "src": "L015242.A11.P5",
+   "status": "typed",
+   "stem": "□재판중계",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015242.A11.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조사건",
+   "owner": "A13.N1",
+   "src": "L015242.A13",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015242.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3조제2항부터제5항",
+   "owner": "A15.N4",
+   "src": "L015242.A15.P2",
+   "status": "typed",
+   "stem": "□부터□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015242.A3.P2"
+    },
+    {
+     "t": "ref",
+     "uid": "L015242.A3.P5"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "기한10일이내",
+   "owner": "A18.N1",
+   "src": "L015242.A18",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "기한10일이내",
+   "owner": "A18.N2",
+   "src": "L015242.A18",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "4대특검법임명특검",
+   "owner": "A20.N1",
+   "reason": "digits not understood: '4'",
+   "src": "L015242.A20.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조사건",
+   "owner": "A20.N1",
+   "src": "L015242.A20.P1",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015242.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "4대특검법임명특검",
+   "owner": "A20.N2",
+   "reason": "digits not understood: '4'",
+   "src": "L015242.A20.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제2조사건",
+   "owner": "A20.N3",
+   "src": "L015242.A20.P3",
+   "status": "typed",
+   "stem": "□사건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015242.A2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2조사건관련",
+   "owner": "A26.N1",
+   "src": "L015242.A26",
+   "status": "typed",
+   "stem": "□사건관련",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L015242.A2"
+    }
+   ]
+  }
+ ]
+}

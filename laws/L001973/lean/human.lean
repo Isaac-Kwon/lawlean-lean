@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001973
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «3년미만» : World → Entity → Prop
 opaque «가산» : World → Entity → Entity → Prop
 opaque «개별가구» : World → Entity → Prop
 opaque «고려/1» : World → Entity → Prop
@@ -30,7 +28,6 @@ opaque «급여정보» : World → Entity → Prop
 opaque «급여종류» : World → Entity → Prop
 opaque «급여지급» : World → Entity → Prop
 opaque «기업» : World → Entity → Prop
-opaque «기한10일» : World → Entity → Entity → Prop
 opaque «누설/1» : World → Entity → Prop
 opaque «동의구함/1» : World → Entity → Prop
 opaque «동의없음» : World → Entity → Prop
@@ -105,8 +102,6 @@ opaque «장» : World → Entity → Entity → Prop
 opaque «적립/1» : World → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
-opaque «제43조제1항제4호» : World → Entity → Prop
-opaque «제4항제3호이사» : World → Entity → Entity → Prop
 opaque «제60조의5» : World → Entity → Prop
 opaque «제출하다/1» : World → Entity → Prop
 opaque «조문» : World → Entity → Entity → Prop
@@ -132,6 +127,9 @@ opaque «통보받음» : World → Entity → Entity → Prop
 opaque «해산급여에필요한수급품» : World → Entity → Prop
 opaque «협의체» : World → Entity → Prop
 opaque «혼인/2» : World → Entity → Entity → Prop
+
+opaque «□이사» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□지원» : Quantity.Value → World → Entity → Prop
 
 opaque «최저생활보장» : World → Entity → Prop
 
@@ -735,8 +733,6 @@ opaque «고용촉진채용기업» : World → Entity → Prop
 
 opaque «가구특성» : World → Entity → Prop
 
-opaque «제18조3항지원» : World → Entity → Prop
-
 opaque «대통령령정바에따라» : World → Entity → Prop
 def «대통령령정바에따라».delegated : Delegated Unit :=
   { src := "L001973.A18_6.P1", instrument := "대통령령", what := "고용촉진 채용기업에 대한 지원의 방식·조건" }
@@ -1062,8 +1058,6 @@ opaque «지급» : World → Entity → Entity → Prop
 opaque «근로능력있음» : World → Entity → Prop
 
 opaque «급여중지규정» : World → Entity → Prop
-
-opaque «제29조2항» : World → Entity → Prop
 
 opaque «일부» : World → Entity → Prop
 
@@ -1936,7 +1930,7 @@ def A15_4.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w p => True
     --| 행위: 연임가능 (x 는 임기 만료 후 단위 기간으로 연임 가능한 임원)
-    act := fun w p => (∃ auto9 : Entity, ((«1년» w auto9) ∧ («연임가능» w p auto9))) }
+    act := fun w p => (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 1 })) ∧ («연임가능» w p auto9))) }
 
 --| 국민기초생활 보장법 · L001973.A15_4.P4 · 규범 N5 (declaration)
 def A15_4.N5 : NormB (Entity × Entity) :=
@@ -1957,9 +1951,9 @@ def A15_4.N6 : NormB (Entity) :=
     --| 주체: -
     subject := fun w p => («임원» w p)
     --| 조건: 원장 (x 는 자활복지개발원 y 의 원장)
-    cond := fun w p => (∃ x : Entity, (¬ («원장» w p x) ∧ ¬ (∃ q : Entity, («제4항제3호이사» w p q))))
+    cond := fun w p => (∃ x : Entity, (¬ («원장» w p x) ∧ ¬ (∃ q : Entity, («□이사» (.ref "L001973.A15_4.P4.I3") w p q))))
     --| 행위: 연임가능 (x 는 임기 만료 후 단위 기간으로 연임 가능한 임원)
-    act := fun w p => (∃ auto10 : Entity, ((«1년» w auto10) ∧ («연임가능» w p auto10))) }
+    act := fun w p => (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.period { years := 1 })) ∧ («연임가능» w p auto10))) }
 
 --| 국민기초생활 보장법 · L001973.A15_4.P6 · 규범 N7 (declaration)
 def A15_4.N7 : NormB (Entity) :=
@@ -2250,7 +2244,7 @@ def A18_4.N2 : NormB (Entity × Entity) :=
     --| 주체: 보장기관 (급여를 실시하는 국가 또는 지방자치단체)
     subject := fun w (x, y) => («보장기관» w x)
     --| 조건: 실질적동일 (기업 x 가 기업 y 와 실질적 동일성이 인정됨), 취소기간경과 (x 의 인정 취소일로부터 3년이 지나지 아니함)
-    cond := fun w (x, y) => (∃ z : Entity, ((«기업» w y) ∧ («실질적동일» w y z) ∧ («인정취소대상» w z) ∧ (∃ auto17 : Entity, ((«3년미만» w auto17) ∧ («취소기간경과» w z auto17)))))
+    cond := fun w (x, y) => (∃ z : Entity, ((«기업» w y) ∧ («실질적동일» w y z) ∧ («인정취소대상» w z) ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.bound .lt (.period { years := 3 }))) ∧ («취소기간경과» w z auto17)))))
     --| 행위: 인정 (x 는 보장기관의 인정)
     act := fun w (x, y) => («인정» w y) }
 
@@ -2276,7 +2270,7 @@ def A18_6.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 고용촉진채용기업 (상시근로자 일정비율 이상을 수급자·차상위자로 채용하는 기업), 대통령령정바에따라
     cond := fun w (x, c, e) => ((«고용촉진채용기업» w c) ∧ («대통령령정바에따라» w c))
     --| 행위: 지원 (사건 e 로 지역자활센터 y 에 지원 c 를 함), 제18조3항지원 (제18조제3항 각 호에 해당하는 지원 유형)
-    act := fun w (x, c, e) => (∃ e : Entity, ((«지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto18 : Entity, ((«제18조3항지원» w auto18) ∧ Sym.«내용» w e auto18)))) }
+    act := fun w (x, c, e) => (∃ e : Entity, ((«지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto18 : Entity, ((«□지원» (.ref "L001973.A18.P3") w auto18) ∧ Sym.«내용» w e auto18)))) }
 
 --| 국민기초생활 보장법 · L001973.A18_6.P2 · 규범 N2 (permission)
 --| 가구별 특성 고려 전제; 관련 기관의 고용지원서비스 연계
@@ -3131,7 +3125,7 @@ def A38.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 이의신청 (e 는 이의신청(서면 또는 구두)이다)
     cond := fun w (x, a, c) => ((«이의신청» w a) ∧ («이의신청을받음» w x a))
     --| 행위: 시도지사 (x 는 시·도지사(특별자치시장·특별자치도지사·시·도교육감 포함)), 의견서 (c 는 의견서), 관계서류 (c 는 관계 서류)
-    act := fun w (x, a, c) => (∃ e c1 c2 : Entity, ((«발송» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto37 : Entity, ((«시도지사» w auto37) ∧ Sym.«상대방» w e auto37)) ∧ Sym.«내용» w e c1 ∧ Sym.«내용» w e c2 ∧ («의견서» w c1) ∧ («관계서류» w c2) ∧ («기한10일» w a e))) }
+    act := fun w (x, a, c) => (∃ e c1 c2 : Entity, ((«발송» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto37 : Entity, ((«시도지사» w auto37) ∧ Sym.«상대방» w e auto37)) ∧ Sym.«내용» w e c1 ∧ Sym.«내용» w e c2 ∧ («의견서» w c1) ∧ («관계서류» w c2) ∧ (Quantity.span .le ({ days := 10 }) w a e))) }
 
 --| 국민기초생활 보장법 · L001973.A39.P1 · 규범 N1 (obligation)
 --| 제38조제2항 접수 경로; 직접 접수 특례 괄호 조건은 이의신청접수에 흡수
@@ -3143,7 +3137,7 @@ def A39.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 이의신청서 (c 는 이의신청서), 시장군수구청장 (x 는 시장·군수·구청장), 이의신청접수 (x 가 시장ㆍ군수ㆍ구청장으로부터 이의신청서를 받았다 (제38조제2항))
     cond := fun w (x, i, k, a) => (∃ y : Entity, ((«이의신청서» w i) ∧ («시장군수구청장» w y) ∧ («이의신청접수» w x i) ∧ («인지» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a i))
     --| 행위: 심사 (x 가 사건 a 에 대해 필요한 심사를 한다), 30일이내 (30일 이내), 각하기각 (사건 e 로 이의신청을 각하 또는 기각한다), 처분변경취소 (사건 e 로 해당 처분을 변경 또는 취소한다), 급여명령 (사건 e 로 필요한 급여를 명한다)
-    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«심사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Sym.timely "30일 이내" "L001973.A39.P1" w a e) ∧ ((«각하기각» w c e) ∨ («처분변경취소» w c e) ∨ («급여명령» w c e)))) }
+    act := fun w (x, i, k, a) => (∃ e c : Entity, ((«심사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ days := 30 }) w a e) ∧ ((«각하기각» w c e) ∨ («처분변경취소» w c e) ∨ («급여명령» w c e)))) }
 
 --| 국민기초생활 보장법 · L001973.A39.P2 · 규범 N2 (obligation)
 --| 신청인과 해당 시장ㆍ군수ㆍ구청장 모두에게 각각 통지; 주체 지체 없이 표현은 기한으로 처리
@@ -3234,7 +3228,7 @@ def A43_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 학용품수급품부담 (c 는 수급자 y 에 대한 학용품비와 그 밖의 수급품 부담)
     cond := fun w (x, y, c) => («학용품수급품부담» w c y)
     --| 행위: 부담비율
-    act := fun w (x, y, c) => (∃ r : Entity, ((«부담비율» w c r) ∧ (∃ auto40 : Entity, ((«제43조제1항제4호» w auto40) ∧ («규정» w r auto40))))) }
+    act := fun w (x, y, c) => (∃ r : Entity, ((«부담비율» w c r) ∧ (∃ auto40 : Entity, ((Quantity.denotes w auto40 (.ref "L001973.A43.P1.I4")) ∧ («규정» w r auto40))))) }
 
 --| 국민기초생활 보장법 · L001973.A43_2.I3 · 규범 N5 (declaration)
 --| 소득인정액 미달 수급자 중 추가 기준 적용자 대상
@@ -3366,7 +3360,8 @@ def A49.I1 : SanctionB :=
     --| 부과 요건: 부정방법 (x 가 y 를 거짓이나 부정한 방법으로 받음)
     trigger := fun w x => (∃ i : Entity, («부정방법» w x i))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국민기초생활 보장법 · L001973.A49.I2 · 형벌 (필수, 법원)
 def A49.I2 : SanctionB :=
@@ -3376,7 +3371,8 @@ def A49.I2 : SanctionB :=
     --| 부과 요건: 지급받은급여 (급여 i 가 배우자등 x 에게 제27조의3제1항에 따라 지급됨), 목적외사용 (x 가 지급받은 급여 i 를 목적 외의 용도로 사용함)
     trigger := fun w x => (∃ i : Entity, ((«지급받은급여» w x i) ∧ («목적외사용» w x i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국민기초생활 보장법 · L001973.A49_2 · 형벌 (필수, 법원)
 def A49_2 : SanctionB :=
@@ -3386,7 +3382,8 @@ def A49_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A15_8.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 국민기초생활 보장법 · L001973.A50 · 벌금 (필수, 법원)
 def A50.N1 : SanctionB :=
@@ -3396,7 +3393,8 @@ def A50.N1 : SanctionB :=
     --| 부과 요건: 위반 (사건 e 는 규범 위반 행위이다), 위탁거부 (x 가 사건 e 로 수급자의 급여 위탁을 정당한 사유 없이 거부한다), 종교강제 (x 가 사건 e 로 수급자에게 종교상의 행위를 강제한다)
     trigger := fun w x => (∃ e : Entity, ((«위반» w e x) ∧ ((«위탁거부» w e x) ∨ («종교강제» w e x))))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 국민기초생활 보장법 · L001973 · 간주 «부양능력없음»
 def A8_2.P1 : Deeming :=

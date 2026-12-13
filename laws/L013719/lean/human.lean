@@ -32,6 +32,8 @@ opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «협조행위/1» : World → Entity → Prop
 
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «고독사로 인한 피해» : World → Entity → Prop
@@ -85,8 +87,6 @@ opaque «이법규정» : World → Entity → Prop
 opaque «기본계획수립» : World → Entity → Entity → Prop
 
 opaque «협의» : World → Entity → Entity → Prop
-
-opaque «주기5년» : World → Entity → Entity → Prop
 
 opaque «기본계획시행» : World → Entity → Entity → Prop
 
@@ -411,7 +411,7 @@ def A6.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보건복지부장관 (x 는 보건복지부장관)
     subject := fun w (x, e, a) => («보건복지부장관» w x)
     --| 조건: 관계중앙행정기관장 (x 는 관계 중앙행정기관의 장), 협의 (사건 e 에서 x 와 y 가 협의한다), 주기5년 (사건 a 가 5년마다 반복되는 주기이다)
-    cond := fun w (x, e, a) => (∃ y : Entity, ((«관계중앙행정기관장» w y) ∧ («협의/3» w a x y) ∧ («주기5년» w a e)))
+    cond := fun w (x, e, a) => (∃ y : Entity, ((«관계중앙행정기관장» w y) ∧ («협의/3» w a x y) ∧ (Quantity.span .le ({ years := 5 }) w a e)))
     --| 행위: 기본계획수립 (x 가 사건 e 로 기본계획 을 수립한다)
     act := fun w (x, e, a) => (∃ e : Entity, ((«기본계획수립» w e x) ∧ («기본계획수립» w e x))) }
 
@@ -511,7 +511,7 @@ def A10.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 고독사예방정책 (x 는 고독사 예방정책), 기초자료 (x 는 고독사 예방정책 수립ㆍ시행의 기초자료)
     cond := fun w (x, e, s) => ((«고독사예방정책» w s) ∧ (∃ d : Entity, ((«기초자료» w d) ∧ («필요» w d s))))
     --| 행위: 실태조사 (x 는 고독사 실태조사 (원인과 실태 파악을 위한 조사)), 5년마다 (사건 e 가 5년마다 반복되는 주기로 이루어진다)
-    act := fun w (x, e, s) => (∃ e : Entity, ((«실태조사» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (OT.evaluative "5년마다" "L013719.A10.P1" w e))) }
+    act := fun w (x, e, s) => (∃ e : Entity, ((«실태조사» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ («□마다» (.period { years := 5 }) w e))) }
 
 --| 고독사 예방 및 관리에 관한 법률 · L013719.A10.P1 · 규범 N2 (obligation)
 def A10.N2 : NormB (Entity × Entity × Entity) :=
@@ -804,7 +804,8 @@ def A21.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e i : Entity, (Sym.NormB.violatedBy A21.N1 w (x, i, e)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 고독사 예방 및 관리에 관한 법률 · L013719.A21.P2 · 형벌 (필수, 법원)
 def A21.P2 : SanctionB :=
@@ -814,6 +815,7 @@ def A21.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A21.N2 w (x, c, e)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 end Lawlean.Sym.L013719

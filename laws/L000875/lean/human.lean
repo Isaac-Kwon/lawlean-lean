@@ -28,6 +28,9 @@ opaque «충당» : World → Entity → Entity → Prop
 opaque «허가/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «회계관리/1» : World → Entity → Prop
 
+opaque «다음연도□» : Quantity.Value → World → Entity → Prop
+opaque «찬성정수□» : Quantity.Value → World → Entity → Prop
+
 opaque «설치» : World → Entity → Entity → Prop
 
 opaque «도모» : World → Entity → Entity → Prop
@@ -192,8 +195,6 @@ opaque «심신장애» : World → Entity → Prop
 
 opaque «의결» : World → Entity → Entity → Prop
 
-opaque «찬성정수3분의2» : World → Entity → Prop
-
 opaque «건의» : World → Entity → Entity → Prop
 
 opaque «직원» : World → Entity → Prop
@@ -291,8 +292,6 @@ opaque «세입세출결산서» : World → Entity → Prop
 opaque «작성» : World → Entity → Entity → Prop
 
 opaque «제출» : World → Entity → Entity → Prop
-
-opaque «다음연도2월말일까지» : World → Entity → Prop
 
 opaque «감독» : World → Entity → Entity → Prop
 
@@ -736,7 +735,7 @@ def A10.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: 이사회 (x 는 회사 y 의 이사회)
     subject := fun w (x, b, k) => («이사회/1» w b)
     --| 조건: 해임사유 (사유 k 는 원장 x 의 해임사유이다 (제6항 각 호)), 원장 (x 는 원장 (L000875.A10.P1)), 의결 (이사회 x 가 사항 y 를 의결한다), 찬성정수3분의2 (x 의 찬성 이사 수가 이사 정수의 3분의 2 이상이다)
-    cond := fun w (x, b, k) => ((«해임사유» w k x) ∧ («원장» w x) ∧ («의결» w b k) ∧ («찬성정수3분의2» w b))
+    cond := fun w (x, b, k) => ((«해임사유» w k x) ∧ («원장» w x) ∧ («의결» w b k) ∧ («찬성정수□» (.ratio (mkRat 2 3)) w b))
     --| 행위: 건의 (x 가 y 에 대해 해임을 건의한다)
     act := fun w (x, b, k) => (∃ e : Entity, ((«건의/1» w e) ∧ Sym.«행위자» w e b ∧ Sym.«대상» w e x)) }
 
@@ -909,7 +908,7 @@ def A18.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 사업연도 (x 는 사업연도), 세입세출결산서 (c 는 세입ㆍ세출결산서)
     cond := fun w (x, c, e, y) => ((«사업연도» w e) ∧ («세입세출결산서» w c))
     --| 행위: 작성 (사건 e 에서 x 가 결산서 c 를 작성한다), 제출 (사건 e 에서 x 가 결산서를 제출한다), 다음연도2월말일까지 (사건 e 가 다음 연도 2월 말일까지 이루어진다), 교육부장관 (x 는 교육부장관)
-    act := fun w (x, c, e, y) => (∃ e2 : Entity, ((«작성» w e2 c) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c ∧ («제출» w e2 c) ∧ («다음연도2월말일까지» w e2) ∧ («교육부장관» w y) ∧ Sym.«상대방» w e2 y)) }
+    act := fun w (x, c, e, y) => (∃ e2 : Entity, ((«작성» w e2 c) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c ∧ («제출» w e2 c) ∧ («다음연도□» (.bound .le (.dayOfYear 2 0)) w e2) ∧ («교육부장관» w y) ∧ Sym.«상대방» w e2 y)) }
 
 --| 서울대학교병원 설치법 · L000875.A19 · 규범 N1 (declaration)
 def A19.N1 : NormB (Entity × Entity) :=
@@ -966,7 +965,8 @@ def A21.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∀ x i k a : Entity, (Sym.NormB.violatedBy A5.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 서울대학교병원 설치법 · L000875 · 간주 «서울대학교의 교원으로 근무한 것»
 def A11_2.P3 : Deeming :=

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011316
 open Lawlean Lawlean.Sym
 
-opaque «3분의1» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «감사직» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
@@ -65,7 +64,6 @@ opaque «재정부담규정» : World → Entity → Prop
 opaque «전달» : World → Entity → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «제10조제2항» : World → Entity → Prop
-opaque «제13조제5항» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «채무부담행위» : World → Entity → Prop
 opaque «추천» : World → Entity → Entity → Prop
@@ -86,6 +84,12 @@ opaque «회계규정» : World → Entity → Prop
 opaque «회계연도/1» : World → Entity → Prop
 opaque «회부/1» : World → Entity → Prop
 opaque «후보자/1» : World → Entity → Prop
+
+opaque «□□적용» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «감사□» : Quantity.Value → World → Entity → Prop
+opaque «재적이사□» : Quantity.Value → World → Entity → Prop
+opaque «재적이사□찬성» : Quantity.Value → World → Entity → Prop
+opaque «학사위원임기□» : Quantity.Value → World → Entity → Prop
 
 opaque «국립대학법인서울대학교» : World → Entity → Prop
 
@@ -165,15 +169,11 @@ opaque «학교운영주요사항» : World → Entity → Prop
 
 opaque «변경» : World → Entity → Entity → Prop
 
-opaque «재적이사3분의2이상찬성» : World → Entity → Prop
-
 opaque «교육부장관인가» : World → Entity → Prop
 
 opaque «서울대학교» : World → Entity → Prop
 
 opaque «이사장포함이사수» : World → Entity → Prop
-
-opaque «감사2명» : World → Entity → Prop
 
 opaque «상근감사» : World → Entity → Prop
 
@@ -211,8 +211,6 @@ opaque «외부인사이사» : World → Entity → Prop
 
 opaque «취임승인» : World → Entity → Entity → Prop
 
-opaque «2년» : World → Entity → Prop
-
 opaque «정관구성사항» : World → Entity → Prop
 def «정관구성사항».delegated : Delegated Unit :=
   { src := "L011316.A9.P4", instrument := "정관", what := "이사의 구성에 필요한 사항" }
@@ -246,8 +244,6 @@ opaque «감사» : World → Entity → Entity → Prop
 opaque «소집» : World → Entity → Entity → Prop
 
 opaque «소집요구» : World → Entity → Entity → Prop
-
-opaque «재적이사3분의1이상» : World → Entity → Prop
 
 opaque «요구일» : World → Entity → Entity → Prop
 
@@ -409,8 +405,6 @@ opaque «특정성별» : World → Entity → Entity → Prop
 
 opaque «교원성별구성비율» : World → Entity → Prop
 
-opaque «4분의3초과» : World → Entity → Prop
-
 opaque «노력» : World → Entity → Entity → Prop
 
 opaque «학칙» : World → Entity → Prop
@@ -464,8 +458,6 @@ opaque «교수평가연구사항» : World → Entity → Prop
 opaque «학사관리사항» : World → Entity → Prop
 
 opaque «총장겸임» : World → Entity → Entity → Prop
-
-opaque «학사위원임기2년» : World → Entity → Prop
 
 opaque «심의결과전달» : World → Entity → Entity → Prop
 
@@ -753,17 +745,11 @@ opaque «양도받은재산» : World → Entity → Prop
 
 opaque «자본금산정관리보호» : World → Entity → Entity → Prop
 
-opaque «제20조21조적용» : World → Entity → Prop
-
 opaque «부설학교지원금» : World → Entity → Prop
-
-opaque «제30조준용» : World → Entity → Prop
 
 opaque «명칭» : World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
-
-opaque «형법제129조범위» : World → Entity → Prop
 
 opaque «재단법인» : World → Entity → Prop
 
@@ -1031,7 +1017,7 @@ def A4.N16 : NormB (Entity × Entity) :=
     --| 조건: 변경 (사건 e 에서 법인 x 가 정관을 변경한다), 정관 (x 는 법인 y 의 정관)
     cond := fun w (x, e) => ((«변경» w e x) ∧ («정관/1» w x))
     --| 행위: 이사회 (x 는 회사 y 의 이사회), 의결 (사건 e 는 이사회 a 의 의결), 재적이사3분의2이상찬성 (사건 e 의 의결이 재적이사 3분의 2 이상의 찬성이다)
-    act := fun w (x, e) => (∃ b : Entity, ((«이사회/1» w b) ∧ («의결» w e b) ∧ («재적이사3분의2이상찬성» w e))) }
+    act := fun w (x, e) => (∃ b : Entity, ((«이사회/1» w b) ∧ («의결» w e b) ∧ («재적이사□찬성» (.bound .ge (.ratio (mkRat 2 3))) w e))) }
 
 --| 국립대학법인 서울대학교 설립ㆍ운영에 관한 법률 · L011316.A4.P2 · 규범 N17 (obligation)
 --| 인가 획득 의무
@@ -1053,7 +1039,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국립대학법인 (x 는 국립대학법인 서울대학교)
     subject := fun w (x, i, j) => («국립대학법인» w x)
     --| 조건: 이사장포함이사수 (x 는 이사장을 포함한 7명 이상 15명 이하의 이사 집단이다), 감사2명 (x 는 2명의 감사 집단이다)
-    cond := fun w (x, i, j) => ((«이사장포함이사수» w i) ∧ («감사2명» w j))
+    cond := fun w (x, i, j) => ((«이사장포함이사수» w i) ∧ («감사□» (.count 2 "명") w j))
     --| 행위: 두다 (행위자 x 가 기관 y 에 직원 집단을 둔다 (설치·배치))
     act := fun w (x, i, j) => ((«두다» w x i) ∧ («두다» w x j)) }
 
@@ -1206,7 +1192,7 @@ def A9.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 2년 (x 는 2년이다), 임기 (x 의 임기가 y 년이다)
-    act := fun w x => (∃ b : Entity, ((«2년» w b) ∧ («임기» w x b))) }
+    act := fun w x => (∃ b : Entity, ((Quantity.denotes w b (.period { years := 2 })) ∧ («임기» w x b))) }
 
 --| 국립대학법인 서울대학교 설립ㆍ운영에 관한 법률 · L011316.A10.P4 · 규범 N4 (obligation)
 def A10.N4 : NormB (Entity × Entity) :=
@@ -1317,11 +1303,11 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 이사장 (x 는 이사장)
     subject := fun w (x, a, e) => («이사장» w x)
     --| 조건: 총장 (x 는 국립대학법인 서울대학교의 총장), 재적이사3분의1이상 (x 는 재적이사 3분의 1 이상 (또는 총장)), 소집요구 (x 가 이사회 소집을 요구한 사건 e), 요구일 (사건 a 의 날짜)
-    cond := fun w (x, a, e) => (∃ d : Entity, (∃ b : Entity, (((«총장» w b) ∨ («재적이사3분의1이상» w b)) ∧ («소집요구» w a b) ∧ («요구일» w a d))))
+    cond := fun w (x, a, e) => (∃ d : Entity, (∃ b : Entity, (((«총장» w b) ∨ («재적이사□» (.bound .ge (.ratio (mkRat 1 3))) w b)) ∧ («소집요구» w a b) ∧ («요구일» w a d))))
     --| 행위: 소집 (e 는 개체 y 를 소집하는 사건 (이사회 소집)), 이사회 (x 는 회사 y 의 이사회), 20일이내 (사건 a 가 사건 e 로부터 20일 이내에 일어남)
-    act := fun w (x, a, e) => (∃ e : Entity, ((∃ auto23 : Entity, ((«이사회/1» w auto23) ∧ («소집» w e auto23))) ∧ Sym.«행위자» w e x ∧ (Sym.timely "20일 이내에" "L011316.A26.P2" w a e)))
+    act := fun w (x, a, e) => (∃ e : Entity, ((∃ auto23 : Entity, ((«이사회/1» w auto23) ∧ («소집» w e auto23))) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 20 }) w a e)))
     --| 대체 이행: 감사 (x 는 법인·회사 y 의 감사), 소집요구 (x 가 이사회 소집을 요구한 사건 e)
-    alt := fun w (x, a, e) => (∃ c : Entity, ((«감사/1» w c) ∧ («소집요구» w a c) ∧ («제13조제5항» w a))) }
+    alt := fun w (x, a, e) => (∃ c : Entity, ((«감사/1» w c) ∧ («소집요구» w a c) ∧ (Quantity.denotes w a (.ref "L011316.A13.P5")))) }
 
 --| 국립대학법인 서울대학교 설립ㆍ운영에 관한 법률 · L011316.A12.I1 · 규범 N1 (power)
 def A12.N1 : NormB (Entity × Entity) :=
@@ -1654,7 +1640,7 @@ def A15_3.N2 : NormB (Entity × Entity) :=
     --| 조건: 특정성별 (c 는 교원 중 특정 성별 집단이다), 교원 (x 는 교원 (교수·부교수·조교수·강사 등))
     cond := fun w (x, c) => ((«특정성별/1» w c) ∧ («교원» w c))
     --| 행위: 노력 (사건 e 가 노력이다), 4분의3초과 (c 의 비율이 4분의 3을 초과한다)
-    act := fun w (x, c) => (∃ e : Entity, ((«노력/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ ¬ («4분의3초과» w c))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«노력/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ ¬ (Quantity.denotes w c (.bound .gt (.ratio (mkRat 3 4)))))) }
 
 --| 국립대학법인 서울대학교 설립ㆍ운영에 관한 법률 · L011316.A15_3.P2 · 규범 N3 (declaration)
 --| 학칙 위임 선언
@@ -1807,7 +1793,7 @@ def A16.N9 : NormB (Entity) :=
     --| 조건: 평의원 (x 는 평의원회의 평의원)
     cond := fun w x => («평의원» w x)
     --| 행위: 임기 (x 의 임기가 y 년이다), 2년 (x 는 2년이다)
-    act := fun w x => (∃ e : Entity, ((«임기» w e x) ∧ (∃ auto32 : Entity, ((«2년» w auto32) ∧ («기간» w e auto32))))) }
+    act := fun w x => (∃ e : Entity, ((«임기» w e x) ∧ (∃ auto32 : Entity, ((Quantity.denotes w auto32 (.period { years := 2 })) ∧ («기간» w e auto32))))) }
 
 --| 국립대학법인 서울대학교 설립ㆍ운영에 관한 법률 · L011316.A16.P5 · 규범 N10 (declaration)
 def A16.N10 : NormB (Entity × Entity) :=
@@ -1840,7 +1826,7 @@ def A17.N10 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 학사위원임기2년 (x 위원의 임기는 2년이다)
-    act := fun w x => («학사위원임기2년» w x) }
+    act := fun w x => («학사위원임기□» (.period { years := 2 }) w x) }
 
 --| 국립대학법인 서울대학교 설립ㆍ운영에 관한 법률 · L011316.A17.P5 · 규범 N12 (obligation)
 def A17.N12 : NormB (Entity × Entity) :=
@@ -1974,7 +1960,7 @@ def A18.N11 : NormB (Entity × Entity) :=
     --| 조건: 재경위원회 (x 는 재경위원회)
     cond := fun w (x, y) => («재경위원회» w x)
     --| 행위: 재경위원구성 (위원회 x 의 구성원은 사람 y), 외부인사 (x 는 외부인사), 재경위원 (x 는 재경위원회 y 의 위원)
-    act := fun w (x, y) => (∃ a b : Entity, ((«재경위원구성» w x a) ∧ («외부인사» w b) ∧ («재경위원» w b x) ∧ (∃ auto35 : Entity, ((«수25» w auto35) ∧ (∃ auto36 : Entity, ((«수35» w auto36) ∧ («인원범위» w x auto35 auto36))))) ∧ (∃ auto37 : Entity, ((«3분의1» w auto37) ∧ («외부비율» w x auto37))))) }
+    act := fun w (x, y) => (∃ a b : Entity, ((«재경위원구성» w x a) ∧ («외부인사» w b) ∧ («재경위원» w b x) ∧ (∃ auto35 : Entity, ((«수25» w auto35) ∧ (∃ auto36 : Entity, ((«수35» w auto36) ∧ («인원범위» w x auto35 auto36))))) ∧ (∃ auto37 : Entity, ((Quantity.denotes w auto37 (.ratio (mkRat 1 3))) ∧ («외부비율» w x auto37))))) }
 
 --| 국립대학법인 서울대학교 설립ㆍ운영에 관한 법률 · L011316.A18.P3 · 규범 N13 (declaration)
 def A18.N13 : NormB (Entity × Entity) :=
@@ -1996,7 +1982,7 @@ def A18.N14 : NormB (Entity) :=
     --| 조건: 재경위원 (x 는 재경위원회 y 의 위원)
     cond := fun w x => (∃ y : Entity, («재경위원» w x y))
     --| 행위: 임기 (x 의 임기가 y 년이다), 2년 (x 는 2년이다)
-    act := fun w x => (∃ auto38 : Entity, ((«2년» w auto38) ∧ («임기» w x auto38))) }
+    act := fun w x => (∃ auto38 : Entity, ((Quantity.denotes w auto38 (.period { years := 2 })) ∧ («임기» w x auto38))) }
 
 --| 국립대학법인 서울대학교 설립ㆍ운영에 관한 법률 · L011316.A18.P5 · 규범 N15 (declaration)
 def A18.N15 : NormB (Entity × Entity) :=
@@ -2199,7 +2185,7 @@ def A26.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 결산서 (x 는 재무제표를 포함한 결산서), 회계법인검사재무제표 (x 는 회계법인의 검사를 받은 재무제표), 교육부장관 (x 는 교육부장관), 이사회의결후 (사건 a 가 이사회 의결 이후에 있음)
     cond := fun w (x, e, y, c, a) => ((«결산서» w c) ∧ («회계법인검사재무제표» w c) ∧ («교육부장관» w y) ∧ (OT.evaluative "이사회의 의결이 있은 후" "L011316.A26.P2" w a))
     --| 행위: 제출 (사건 e 가 대상 개체의 제출이다), 20일이내 (사건 a 가 사건 e 로부터 20일 이내에 일어남)
-    act := fun w (x, e, y, c, a) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Sym.timely "20일 이내에" "L011316.A26.P2" w e a))) }
+    act := fun w (x, e, y, c, a) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ days := 20 }) w e a))) }
 
 --| 국립대학법인 서울대학교 설립ㆍ운영에 관한 법률 · L011316.A27 · 규범 N1 (declaration)
 --| 우선 충당은 선언적 원칙으로 분류
@@ -2497,7 +2483,7 @@ def A33_5.N1 : NormB (Entity) :=
     --| 조건: 양도받은재산 (x 는 제33조제3항에 따라 서울대학교가 양도받은 재산 및 물품)
     cond := fun w x => («양도받은재산» w x)
     --| 행위: 제20조21조적용 (제20조와 제21조가 x 에 적용됨)
-    act := fun w x => («제20조21조적용» w x) }
+    act := fun w x => («□□적용» (.ref "L011316.A20") (.ref "L011316.A21") w x) }
 
 --| 국립대학법인 서울대학교 설립ㆍ운영에 관한 법률 · L011316.A34 · 규범 N1 (prohibition)
 --| 주체는 법인이 아닌 자 포함이므로 subject 는 서울대학교아님(x) 만 쓰는 것이 정확하다
@@ -2533,7 +2519,8 @@ def A37.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ k y : Entity, (Sym.NormB.violatedBy A34.N1 w (x, y, k)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 국립대학법인 서울대학교 설립ㆍ운영에 관한 법률 · L011316 · 간주 «제1항에 따른 부설학교»
 def A33.P2 : Deeming :=

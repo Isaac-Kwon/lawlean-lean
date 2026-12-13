@@ -58,10 +58,6 @@ opaque Hangukeunhaengmaeip : World → Entity → Entity → Prop
 
 opaque Hangukeunhaengnapip : World → Entity → Entity → Prop
 
-opaque Je1hangchuljajunyong : World → Entity → Prop
-
-opaque Je3hangjunyong : World → Entity → Prop
-
 opaque Jeongbu : World → Entity → Prop
 
 opaque Daetongryeong : World → Entity → Prop

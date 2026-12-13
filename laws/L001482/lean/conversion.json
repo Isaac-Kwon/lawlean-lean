@@ -1,24 +1,36 @@
 {
  "entries": [
   {
-   "ident": "T2gaewol",
-   "term": "<<2개월>>"
-  },
-  {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
-  },
-  {
-   "ident": "T3nyeonmada",
-   "term": "<<3년마다>>"
-  },
-  {
-   "ident": "T7iljeon",
-   "term": "<<7일전>>"
-  },
-  {
    "ident": "N4gwanryeonmyeongryeong",
    "term": "<<N4관련명령>>"
+  },
+  {
+   "ident": "QGyujeongja",
+   "term": "<<□규정자>>"
+  },
+  {
+   "ident": "QMada",
+   "term": "<<□마다>>"
+  },
+  {
+   "ident": "QButeoQKkaji",
+   "term": "<<□부터□까지>>"
+  },
+  {
+   "ident": "QSahang",
+   "term": "<<□사항>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJeon",
+   "term": "<<□전>>"
+  },
+  {
+   "ident": "QCheonggu",
+   "term": "<<□청구>>"
   },
   {
    "ident": "Gaip",
@@ -157,12 +169,8 @@
    "term": "<<개설>>"
   },
   {
-   "ident": "Gaechoeil10iljeon",
-   "term": "<<개최일10일전>>"
-  },
-  {
-   "ident": "Gaechoeil10iljeon1",
-   "term": "<<개최일10일전/1>>"
+   "ident": "GaechoeilQJeon",
+   "term": "<<개최일□전>>"
   },
   {
    "ident": "Geobu",
@@ -473,10 +481,6 @@
    "term": "<<공제책임준비금>>"
   },
   {
-   "ident": "Gongjikseongeobeop272joui2",
-   "term": "<<공직선거법272조의2>>"
-  },
-  {
    "ident": "Gongjikseongeoseonchul",
    "term": "<<공직선거선출>>"
   },
@@ -511,6 +515,10 @@
   {
    "ident": "Gwanbogejae",
    "term": "<<관보게재>>"
+  },
+  {
+   "ident": "GwanbogejaehuQ",
+   "term": "<<관보게재후□>>"
   },
   {
    "ident": "Gwanjang",
@@ -677,6 +685,10 @@
    "term": "<<기한>>"
   },
   {
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
+  },
+  {
    "ident": "Gihannae3",
    "term": "<<기한내/3>>"
   },
@@ -685,8 +697,8 @@
    "term": "<<긴급사업비>>"
   },
   {
-   "ident": "Nameunimgi6gaewolmiman",
-   "term": "<<남은임기6개월미만>>"
+   "ident": "NameunimgiQ",
+   "term": "<<남은임기□>>"
   },
   {
    "ident": "Napipgiil",
@@ -1053,8 +1065,8 @@
    "term": "<<벌금형선고>>"
   },
   {
-   "ident": "Beolgeumhyeongseongo100manwonisang",
-   "term": "<<벌금형선고100만원이상>>"
+   "ident": "BeolgeumhyeongseongoQ",
+   "term": "<<벌금형선고□>>"
   },
   {
    "ident": "Beomjoe",
@@ -1561,10 +1573,6 @@
    "term": "<<선거관리위원회기능구성운영사항>>"
   },
   {
-   "ident": "Seongeogwanriwiwonhoebeop14joui2",
-   "term": "<<선거관리위원회법14조의2>>"
-  },
-  {
    "ident": "Seongeogwanriwiwonhoeunyeong",
    "term": "<<선거관리위원회운영>>"
   },
@@ -1617,8 +1625,8 @@
    "term": "<<설립등기>>"
   },
   {
-   "ident": "Seolripdeunggihu6gaewolgyeonggwa",
-   "term": "<<설립등기후6개월경과>>"
+   "ident": "SeolripdeunggihuQGyeonggwa",
+   "term": "<<설립등기후□경과>>"
   },
   {
    "ident": "Seolripmokjeok",
@@ -2401,8 +2409,8 @@
    "term": "<<이사/1>>"
   },
   {
-   "ident": "Isa2myeongisangseomyeong",
-   "term": "<<이사2명이상서명>>"
+   "ident": "IsaQSeomyeong",
+   "term": "<<이사□서명>>"
   },
   {
    "ident": "Isajang",
@@ -2589,16 +2597,8 @@
    "term": "<<임기/1>>"
   },
   {
-   "ident": "Imgi1nyeon",
-   "term": "<<임기1년>>"
-  },
-  {
-   "ident": "Imgi3nyeon",
-   "term": "<<임기3년>>"
-  },
-  {
-   "ident": "Imgi4nyeon",
-   "term": "<<임기4년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
    "ident": "Imgigyujeong",
@@ -3065,40 +3065,8 @@
    "term": "<<정회원자격>>"
   },
   {
-   "ident": "Je133joje3hang",
-   "term": "<<제133조제3항>>"
-  },
-  {
-   "ident": "Je14jobuteoje26jokkaji",
-   "term": "<<제14조부터제26조까지>>"
-  },
-  {
-   "ident": "Je1hangje3ho",
-   "term": "<<제1항제3호>>"
-  },
-  {
-   "ident": "Je2hangcheonggu",
-   "term": "<<제2항청구>>"
-  },
-  {
    "ident": "Je2hanghaengwi",
    "term": "<<제2항행위>>"
-  },
-  {
-   "ident": "Je30josahang",
-   "term": "<<제30조사항>>"
-  },
-  {
-   "ident": "Je35joui3",
-   "term": "<<제35조의3>>"
-  },
-  {
-   "ident": "Je3hangjeokyong",
-   "term": "<<제3항적용>>"
-  },
-  {
-   "ident": "Je99jogyujeongja",
-   "term": "<<제99조규정자>>"
   },
   {
    "ident": "Jemyeong",
@@ -3921,8 +3889,8 @@
    "term": "<<총회의사>>"
   },
   {
-   "ident": "Choeso30il",
-   "term": "<<최소30일>>"
+   "ident": "ChoesoQ",
+   "term": "<<최소□>>"
   },
   {
    "ident": "Choejeochuljageum",
@@ -4405,12 +4373,8 @@
    "term": "<<회의일>>"
   },
   {
-   "ident": "Hoeuiil7iljeon",
-   "term": "<<회의일7일전>>"
-  },
-  {
-   "ident": "Hoeuiil7iljeon2",
-   "term": "<<회의일7일전/2>>"
+   "ident": "HoeuiilQJeon",
+   "term": "<<회의일□전>>"
   },
   {
    "ident": "Hoejang",

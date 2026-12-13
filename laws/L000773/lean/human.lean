@@ -56,6 +56,8 @@ opaque «협의/1» : World → Entity → Prop
 opaque «회계» : World → Entity → Prop
 opaque «흡수합병/1» : World → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «양성» : World → Entity → Prop
 
 opaque «고급과학기술인재» : World → Entity → Prop
@@ -545,8 +547,6 @@ opaque «비밀» : World → Entity → Prop
 opaque «비밀누설» : World → Entity → Entity → Prop
 
 opaque «비밀도용» : World → Entity → Entity → Prop
-
-opaque «제23조위반» : World → Entity → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
 
@@ -1468,7 +1468,7 @@ def A15_4.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 교원임용 (e 는 총장이 교원을 임용하는 사건이다), 과학기술정보통신부장관 (x 는 과학기술정보통신부장관), 임용계획 (c 는 특정 성별 편중 방지를 위한 계열별 임용 목표비율이 제시된 3년 단위 임용계획이다)
     cond := fun w (x, e, c) => (∃ e0 z : Entity, ((«교원임용» w e0 x) ∧ («과학기술정보통신부장관» w z) ∧ («임용계획/1» w c)))
     --| 행위: 협의 (e 는 계획 수립에 관한 협의 사건이다), 임용계획수립 (e 는 임용계획을 수립하는 사건이다), 3년주기 (사건 a 로부터 e 까지 3년 주기 (시간 불확정 아님, 기한 조건))
-    act := fun w (x, e, c) => (∃ e0 e2 z : Entity, (∃ e1 : Entity, ((«협의/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«상대방» w e1 z ∧ Sym.«내용» w e1 c ∧ («임용계획수립/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ (Sym.timely "3년마다" "L000773.A15_4.P2" w e2 e0)))) }
+    act := fun w (x, e, c) => (∃ e0 e2 z : Entity, (∃ e1 : Entity, ((«협의/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«상대방» w e1 z ∧ Sym.«내용» w e1 c ∧ («임용계획수립/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 c ∧ (Quantity.span .le ({ years := 3 }) w e2 e0)))) }
 
 --| 한국과학기술원법 · L000773.A15_4.P2 · 규범 N3 (obligation)
 --| N3 주체는 원문상 총장이 아닌 생략된 주체이나 '이 경우' 에 따라 총장으로 해석
@@ -1692,9 +1692,10 @@ def A25.P1 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제23조위반 (x 가 제23조 의무를 위반한 행위 e), 비밀누설 (x 가 사건 e 에서 비밀을 누설), 비밀도용 (x 가 사건 e 에서 비밀을 도용)
-    trigger := fun w x => (∃ e : Entity, ((«제23조위반» w e x) ∧ (∃ d : Entity, ((«비밀누설» w e d) ∨ («비밀도용» w e d)))))
+    trigger := fun w x => (∃ e : Entity, ((«□위반» (.ref "L000773.A23") w e x) ∧ (∃ d : Entity, ((«비밀누설» w e d) ∨ («비밀도용» w e d)))))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 한국과학기술원법 · L000773 · 과태료 (필수, 과학기술정보통신부장관)
 def A27.P1 : SanctionB :=

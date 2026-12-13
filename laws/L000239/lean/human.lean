@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000239
 open Lawlean Lawlean.Sym
 
-opaque «10일» : World → Entity → Prop
-opaque «5일» : World → Entity → Prop
-opaque «7일이상» : World → Entity → Prop
 opaque «개선조건승인/1» : World → Entity → Prop
 opaque «건설기계검사분야» : World → Entity → Prop
 opaque «건설기계검사실시» : World → Entity → Prop
@@ -38,7 +35,6 @@ opaque «국토교통부공무원» : World → Entity → Prop
 opaque «국토교통부령» : World → Entity → Prop
 opaque «권한» : World → Entity → Prop
 opaque «근거» : World → Entity → Entity → Prop
-opaque «기간7일내» : World → Entity → Entity → Prop
 opaque «기한/3» : World → Entity → Entity → Entity → Prop
 opaque «기한내» : World → Entity → Entity → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
@@ -128,7 +124,6 @@ opaque «운영/3» : World → Entity → Entity → Entity → Prop
 opaque «운행하게하다/1» : World → Entity → Prop
 opaque «운행하다/1» : World → Entity → Prop
 opaque «위원/1» : World → Entity → Prop
-opaque «위원수30명이내» : World → Entity → Prop
 opaque «위원장/1» : World → Entity → Prop
 opaque «위원회» : World → Entity → Prop
 opaque «위촉/1» : World → Entity → Prop
@@ -194,6 +189,11 @@ opaque «형식신고사항» : World → Entity → Prop
 opaque «형식신고자» : World → Entity → Prop
 opaque «확인하다/1» : World → Entity → Prop
 opaque «효력정지처분/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «위원수□» : Quantity.Value → World → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+opaque «지정취소후□미경과» : Quantity.Value → World → Entity → Prop
 
 opaque «건설공사» : World → Entity → Prop
 
@@ -497,8 +497,6 @@ opaque «비기술인력검사» : World → Entity → Entity → Prop
 
 opaque «검사대행자지정취소» : World → Entity → Entity → Prop
 
-opaque «지정취소후2년미경과» : World → Entity → Prop
-
 opaque «공무원간주» : World → Entity → Prop
 
 opaque «검사총괄기관지정» : World → Entity → Entity → Prop
@@ -790,8 +788,6 @@ opaque «건설기계장치부품» : World → Entity → Prop
 
 opaque «부품제작자등» : World → Entity → Prop
 
-opaque «제1항해당» : World → Entity → Prop
-
 opaque «중지» : World → Entity → Entity → Prop
 
 opaque «조사법인» : World → Entity → Prop
@@ -807,8 +803,6 @@ def «대통령령에의한조사방법».delegated : Delegated Unit :=
 opaque «건설기계제작결함심사평가위원회» : World → Entity → Prop
 
 opaque «위원회심의» : World → Entity → Entity → Prop
-
-opaque «임기2년» : World → Entity → Prop
 
 opaque «연임» : World → Entity → Entity → Prop
 
@@ -907,8 +901,6 @@ opaque «시장군수구청장» : World → Entity → Prop
 opaque «국토교통부령정함» : World → Entity → Prop
 def «국토교통부령정함».delegated : Delegated Unit :=
   { src := "", instrument := "국토교통부령", what := "신고의 방법·절차 (L000239.A24.P1)" }
-
-opaque «제21조등록요건» : World → Entity → Prop
 
 opaque «채무» : World → Entity → Prop
 
@@ -1923,7 +1915,7 @@ def A8_2.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (y, a) => (∃ e : Entity, ((«변경신고» w e) ∧ Sym.«대상» w e a))
     --| 행위: 통지 (사건 e 는 건설기계 x 의 말소 뜻을 이해관계인에게 알리는 통지), 신고수리 (사건 e 로 신고 k 를 수리 여부 결정 통지)
-    act := fun w (y, a) => (∃ e2 c : Entity, ((«통지/1» w e2) ∧ Sym.«행위자» w e2 y ∧ Sym.«상대방» w e2 c ∧ (∃ auto7 : Entity, ((«신고수리/1» w auto7) ∧ Sym.«내용» w e2 auto7)) ∧ («기간7일내» w a e2))) }
+    act := fun w (y, a) => (∃ e2 c : Entity, ((«통지/1» w e2) ∧ Sym.«행위자» w e2 y ∧ Sym.«상대방» w e2 c ∧ (∃ auto7 : Entity, ((«신고수리/1» w auto7) ∧ Sym.«내용» w e2 auto7)) ∧ (Quantity.span .le ({ days := 7 }) w a e2))) }
 
 --| 건설기계관리법 · L000239.A8_2.P6 · 규범 N6 (permission)
 def A8_2.N6 : NormB (Entity × Entity) :=
@@ -2279,7 +2271,7 @@ def A14.N10 : NormB (Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y) => («국토교통부장관» w x)
     --| 조건: 지정취소후2년미경과 (지정이 취소된 날부터 2년이 지나지 아니한 자)
-    cond := fun w (x, y) => («지정취소후2년미경과» w y)
+    cond := fun w (x, y) => («지정취소후□미경과» (.period { years := 2 }) w y)
     --| 행위: -
     act := fun w (x, y) => («지정검사기관지정» w x y) }
 
@@ -2632,7 +2624,7 @@ def A18.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고 (e 는 x 가 시장ㆍ군수ㆍ구청장에게 하는 신고 사건 (개업·휴업·폐업·재개 포함)), 신고받음 (a 는 x 가 신고 n 을 받은 사건)
     cond := fun w (x, k, e) => ((«신고/1» w k) ∧ («신고받음/3» w e x k))
     --| 행위: 신고수리 (사건 e 로 신고 k 를 수리 여부 결정 통지), 지체없이 (지체 없이), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, k, e) => (∃ e2 : Entity, ((«신고수리/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 k ∧ (Sym.timely "지체 없이" "L000239.A20_2.P1" w e e2) ∧ (∃ auto13 : Entity, ((«10일» w auto13) ∧ («기한/3» w e e2 auto13))))) }
+    act := fun w (x, k, e) => (∃ e2 : Entity, ((«신고수리/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 k ∧ (Sym.timely "지체 없이" "L000239.A20_2.P1" w e e2) ∧ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { days := 10 })) ∧ («기한/3» w e e2 auto13))))) }
 
 --| 건설기계관리법 · L000239.A18.P7 · 규범 N8 (power)
 def A18.N8 : NormB (Entity × Entity) :=
@@ -2894,7 +2886,7 @@ def A20_5.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y, e) => («국토교통부장관» w x)
     --| 조건: 제작자등 (x 는 제18조제2항부터 제4항까지에 따라 건설기계 형식에 관한 승인을 받거나 신고를 한 자), 부품제작자등 (x 는 부품제작자등), 제1항해당 (x 가 제20조의5제1항 각 호의 어느 하나에 해당함)
-    cond := fun w (x, y, e) => (((«제작자등» w y) ∨ («부품제작자등» w y)) ∧ («제1항해당» w y))
+    cond := fun w (x, y, e) => (((«제작자등» w y) ∨ («부품제작자등» w y)) ∧ («□해당» (.ref "L000239.A20_5.P1") w y))
     --| 행위: 중지 (e 는 대상 y 의 제작·조립·수입·판매 중지 처분)
     act := fun w (x, y, e) => (∃ e : Entity, («중지» w e y)) }
 
@@ -2905,7 +2897,7 @@ def A20_5.N2 : NormB (Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y) => («국토교통부장관» w x)
     --| 조건: 제작자등 (x 는 제18조제2항부터 제4항까지에 따라 건설기계 형식에 관한 승인을 받거나 신고를 한 자), 부품제작자등 (x 는 부품제작자등), 제1항해당 (x 가 제20조의5제1항 각 호의 어느 하나에 해당함)
-    cond := fun w (x, y) => (((«제작자등» w y) ∨ («부품제작자등» w y)) ∧ («제1항해당» w y))
+    cond := fun w (x, y) => (((«제작자등» w y) ∨ («부품제작자등» w y)) ∧ («□해당» (.ref "L000239.A20_5.P1") w y))
     --| 행위: 조사법인 (x 는 제38조제2항에 따라 조사를 할 수 있는 법인 또는 단체), 조사 (e 는 법인 y 가 제작자등을 조사하는 행위)
     act := fun w (x, y) => (∃ z : Entity, ((«조사법인» w z) ∧ (∃ e : Entity, ((«조사» w e z) ∧ Sym.«대상» w e y)))) }
 
@@ -2967,7 +2959,7 @@ def A20_6.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 위원장 (x 는 평가위원회 k 의 위원장)
-    act := fun w (x, c) => (∃ e : Entity, (∃ p : Entity, ((«위원장/1» w p) ∧ Sym.«대상» w e p ∧ Sym.«행위자» w e x ∧ («위원수30명이내» w x)))) }
+    act := fun w (x, c) => (∃ e : Entity, (∃ p : Entity, ((«위원장/1» w p) ∧ Sym.«대상» w e p ∧ Sym.«행위자» w e x ∧ («위원수□» (.bound .le (.count 30 "명")) w x)))) }
 
 --| 건설기계관리법 · L000239.A20_6.P2 · 규범 N3 (declaration)
 --| 병렬 2/2; 위원자격 호별 세부는 ot 로 포괄
@@ -2990,7 +2982,7 @@ def A20_6.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 연임 (사건 e 에서 위원 x 가 임기 만료 후 연임됨), 임기2년 (x 의 임기는 2년)
-    act := fun w y => (∃ e : Entity, ((«연임/1» w e) ∧ Sym.«행위자» w e y ∧ («임기2년» w y))) }
+    act := fun w y => (∃ e : Entity, ((«연임/1» w e) ∧ Sym.«행위자» w e y ∧ («임기□» (.period { years := 2 }) w y))) }
 
 --| 건설기계관리법 · L000239.A20_6.P4 · 규범 N5 (declaration)
 def A20_6.N5 : NormB (Entity × Entity) :=
@@ -3177,7 +3169,7 @@ def A24.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 신고받음 (a 는 x 가 신고 n 을 받은 사건), 신고 (e 는 x 가 시장ㆍ군수ㆍ구청장에게 하는 신고 사건 (개업·휴업·폐업·재개 포함))
     cond := fun w (y, n, x, a) => ((«신고받음» w a n) ∧ Sym.«행위자» w a y ∧ («신고/1» w n))
     --| 행위: 신고수리여부통지 (e 는 신고 n 의 수리 여부를 신고인에게 알리는 사건)
-    act := fun w (y, n, x, a) => (∃ e c : Entity, ((«신고수리여부통지/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c ∧ Sym.«대상» w c n ∧ (∃ auto21 : Entity, ((«5일» w auto21) ∧ («기한내» w a e auto21))))) }
+    act := fun w (y, n, x, a) => (∃ e c : Entity, ((«신고수리여부통지/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e c ∧ Sym.«대상» w c n ∧ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.period { days := 5 })) ∧ («기한내» w a e auto21))))) }
 
 --| 건설기계관리법 · L000239.A24_2.P1 · 규범 N1 (declaration)
 def A24_2.N1 : NormB (Entity × Entity) :=
@@ -3802,7 +3794,7 @@ def A34_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 금지행위 (x 가 제33조제3항 금지행위 y 를 함), 소유자미상 (x 의 소유자 또는 점유자를 알 수 없음), 이경우 (제33조제3항 금지행위를 한 경우로서 소유자 또는 점유자를 알 수 없는 경우)
     cond := fun w (x, i, e) => (∃ y : Entity, ((«금지행위» w y i) ∧ («소유자미상» w i) ∧ («이경우» w e)))
     --| 행위: 공고하다 (x 가 사항 y 를 미리 공고함), 처분사항, 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, i, e) => (∃ e2 : Entity, ((«공고하다/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 i ∧ («처분사항» w e2 i) ∧ («기간» w e2) ∧ («7일이상» w e2))) }
+    act := fun w (x, i, e) => (∃ e2 : Entity, ((«공고하다/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«내용» w e2 i ∧ («처분사항» w e2 i) ∧ («기간» w e2) ∧ (Quantity.denotes w e2 (.bound .ge (.period { days := 7 }))))) }
 
 --| 건설기계관리법 · L000239.A34_2.P4 · 규범 N5 (obligation)
 --| 매각·폐기 비용은 소유자·점유자 부담, 수익으로 우선 충당

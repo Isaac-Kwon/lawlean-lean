@@ -88,6 +88,10 @@ opaque «호스피스시행/1» : World → Entity → Prop
 opaque «확인결과기록/1» : World → Entity → Prop
 opaque «환자가족/1» : World → Entity → Prop
 
+opaque «□기록» : Quantity.Value → World → Entity → Prop
+opaque «□정보» : Quantity.Value → World → Entity → Prop
+opaque «보존기간□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «선의» : World → Entity → Entity → Prop
 
 opaque «환자최선이익보장» : World → Entity → Prop
@@ -131,8 +135,6 @@ opaque «의사» : World → Entity → Prop
 opaque «직접진료» : World → Entity → Entity → Prop
 
 opaque «계획작성» : World → Entity → Entity → Entity → Prop
-
-opaque «19세이상» : World → Entity → Prop
 
 opaque «직접작성» : World → Entity → Entity → Prop
 
@@ -466,8 +468,6 @@ opaque «배우자» : World → Entity → Entity → Prop
 
 opaque «직계존속» : World → Entity → Entity → Prop
 
-opaque «제17조해당» : World → Entity → Prop
-
 opaque «중단불원사실확인» : World → Entity → Entity → Prop
 
 opaque «미성년환자» : World → Entity → Prop
@@ -477,10 +477,6 @@ def «행방불명등대통령령사유».delegated : Delegated Unit :=
   { src := "L012492.A18.P1.I2", instrument := "대통령령", what := "행방불명자 등 환자가족 제외 사유" }
 
 opaque «배우자관계» : World → Entity → Entity → Prop
-
-opaque «직계존비속1촌» : World → Entity → Entity → Prop
-
-opaque «직계존비속2촌» : World → Entity → Entity → Prop
 
 opaque «형제자매» : World → Entity → Entity → Prop
 
@@ -517,8 +513,6 @@ opaque «이행결과» : World → Entity → Prop
 opaque «중요기록» : World → Entity → Prop
 def «중요기록».delegated : Delegated Unit :=
   { src := "L012492.A20.I7", instrument := "대통령령", what := "연명의료중단등결정 및 그 이행에 관한 중요한 기록으로서 정하는 사항" }
-
-opaque «보존기간10년» : World → Entity → Entity → Prop
 
 opaque «대통령» : World → Entity → Prop
 
@@ -840,11 +834,7 @@ opaque «징역» : World → Entity → Prop
 
 opaque «허위기록» : World → Entity → Entity → Prop
 
-opaque «제20조기록» : World → Entity → Prop
-
 opaque «정보유출» : World → Entity → Entity → Prop
-
-opaque «제32조정보» : World → Entity → Prop
 
 opaque «유기징역» : World → Entity → Prop
 
@@ -1815,7 +1805,7 @@ def A20.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 연명의료중단등결정 (c 는 사람 y 의 연명의료중단등결정), 연명의료중단등결정이행 (y 는 결정 x 의 이행 행위), 연명의료계획서 (x 는 연명의료계획서), 판단결과 (x 는 y 에 대한 임종과정에 있는지 여부의 판단 결과), 확인결과 (x 는 y 에 대한 담당의사 및 전문의의 확인 결과), 환자가족진술자료 (x 는 환자가족의 진술에 대한 자료·문서), 의사표시자료 (x 는 연명의료중단등결정 의사표시에 대한 자료·문서), 이행결과 (x 는 연명의료중단등결정 이행의 과정 및 결과 기록), 중요기록
     cond := fun w (x, i, k) => ((«연명의료중단등결정/1» w k) ∧ («연명의료중단등결정이행» w k i) ∧ ((«연명의료계획서» w i) ∨ («판단결과» w i k) ∨ («확인결과» w i k) ∨ («환자가족진술자료» w i) ∨ («의사표시자료» w i) ∨ («이행결과» w i) ∨ («중요기록» w i)))
     --| 행위: 보존기간10년 (y 는 기록 x 의 보존 기간 10년 (이행 후))
-    act := fun w (x, i, k) => (∃ e : Entity, ((«보존» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («보존기간10년» w i k))) }
+    act := fun w (x, i, k) => (∃ e : Entity, ((«보존» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («보존기간□» (.period { years := 10 }) w i k))) }
 
 --| 호스피스ㆍ완화의료 및 임종과정에 있는 환자의 연명의료결정에 관한 법률 · L012492.A21.P1 · 규범 N1 (obligation)
 --| 조문 본문 '다음 각 호의 사업' 은 호스피스사업(c) 으로 묶음
@@ -2445,9 +2435,10 @@ def A39.I2 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제20조기록 (x 는 제20조 각 호에 따른 기록), 허위기록 (x 가 기록 i 를 허위로 기록한 행위의 주체 x (i 는 제20조 각 호의 기록))
-    trigger := fun w x => (∃ i : Entity, ((«제20조기록» w i) ∧ («허위기록» w x i)))
+    trigger := fun w x => (∃ i : Entity, ((«□기록» (.ref "L012492.A20") w i) ∧ («허위기록» w x i)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 호스피스ㆍ완화의료 및 임종과정에 있는 환자의 연명의료결정에 관한 법률 · L012492.A39.I3 · 징역 (필수, 법원)
 def A39.I3 : SanctionB :=
@@ -2455,9 +2446,10 @@ def A39.I3 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: 제32조정보 (x 는 제32조의 정보 (업무상 알게 된 정보)), 정보유출 (x 가 정보 i 를 유출한 행위 (i 는 연명의료중단등결정 및 호스피스 업무상 알게 된 정보))
-    trigger := fun w x => (∃ i : Entity, ((«제32조정보» w i) ∧ («정보유출» w x i)))
+    trigger := fun w x => (∃ i : Entity, ((«□정보» (.ref "L012492.A32") w i) ∧ («정보유출» w x i)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 호스피스ㆍ완화의료 및 임종과정에 있는 환자의 연명의료결정에 관한 법률 · L012492.A14.P5 · 간주 «윤리위원회 설치»
 def A14.P5 : Deeming :=

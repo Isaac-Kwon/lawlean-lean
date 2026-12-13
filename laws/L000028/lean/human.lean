@@ -133,6 +133,10 @@ opaque «활용/1» : World → Entity → Prop
 opaque «효과적수립지원» : World → Entity → Entity → Prop
 opaque «효율적추진/2» : World → Entity → Entity → Prop
 
+opaque «□단위» : Quantity.Value → World → Entity → Prop
+opaque «□보고서» : Quantity.Value → World → Entity → Prop
+opaque «□시책» : Quantity.Value → World → Entity → Prop
+
 opaque «지능정보화관련정책» : World → Entity → Prop
 
 opaque «지능정보사회구현» : World → Entity → Prop
@@ -334,8 +338,6 @@ opaque «그밖의필요사항» : World → Entity → Prop
 opaque «주요시책» : World → Entity → Prop
 
 opaque «매년» : World → Entity → Prop
-
-opaque «3년단위» : World → Entity → Prop
 
 opaque «종합계획실행» : World → Entity → Prop
 
@@ -746,8 +748,6 @@ opaque «지능정보서비스이용촉진» : World → Entity → Prop
 opaque «지능정보기술확산환경» : World → Entity → Prop
 
 opaque «콘텐츠보급방안» : World → Entity → Prop
-
-opaque «제1항시책» : World → Entity → Prop
 
 opaque «법령» : World → Entity → Prop
 
@@ -1223,8 +1223,6 @@ opaque «결과종합» : World → Entity → Entity → Prop
 
 opaque «보고서포함» : World → Entity → Entity → Prop
 
-opaque «제1항보고서» : World → Entity → Prop
-
 opaque «실태조사필요사항» : World → Entity → Prop
 def «실태조사필요사항».delegated : Delegated Unit :=
   { src := "L000028.A67.P3", instrument := "대통령령", what := "제2항에 따른 실태조사에 필요한 사항" }
@@ -1509,7 +1507,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => («종합계획» w i)
     --| 행위: 수립 (e 는 개체 c 를 수립하는 사건), 3년단위 (x 는 3년 단위)
-    act := fun w (x, i) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («3년단위» w i))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («□단위» (.period { years := 3 }) w i))) }
 
 --| 지능정보화 기본법 · L000028.A6.P2 · 규범 N2 (obligation)
 --| 병렬 1/2 — 수립 주체의 의견청취 의무
@@ -2552,7 +2550,7 @@ def A30.N2 : NormB (Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, s) => («정부» w x)
     --| 조건: 시책 (x 는 초연결지능정보통신기반 구축ㆍ운용 등에 관한 시책), 제1항시책 (x 는 제30조제1항에 따른 시책이다)
-    cond := fun w (x, s) => ((«시책» w s) ∧ («제1항시책» w s))
+    cond := fun w (x, s) => ((«시책» w s) ∧ («□시책» (.ref "L000028.A30.P1") w s))
     --| 행위: 포함 (사건 e 에서 행위자가 대상 i 에 사항을 포함하는 행위), 콘텐츠보급방안 (x 는 우수한 콘텐츠의 개발 및 보급을 촉진하기 위한 방안이다)
     act := fun w (x, s) => (∃ p : Entity, (∃ c : Entity, ((«포함/1» w c) ∧ Sym.«대상» w c s ∧ Sym.«내용» w c p ∧ («콘텐츠보급방안» w p)))) }
 
@@ -3764,7 +3762,7 @@ def A67.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 실태조사사항 (x 는 제2항 각 호의 실태조사 사항)
     cond := fun w (x, i, r, f) => («실태조사사항» w i)
     --| 행위: 실태조사 (사건 e 가 개체 x(과학기술정보통신부장관)가 사항 i 에 관해 실태조사를 하는 행위), 결과종합 (사건 e 가 개체 x 가 실태조사 결과 r 을 종합하는 행위), 보고서포함 (사건 e 가 개체 x 가 결과 r 을 제1항 보고서에 포함하는 행위), 제1항보고서 (x 는 제67조 제1항에 따른 보고서)
-    act := fun w (x, i, r, f) => (∃ e : Entity, ((«실태조사» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ g : Entity, ((«결과종합» w g r) ∧ Sym.«행위자» w g x ∧ («보고서포함» w f r) ∧ Sym.«행위자» w f x ∧ («제1항보고서» w f))))) }
+    act := fun w (x, i, r, f) => (∃ e : Entity, ((«실태조사» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ g : Entity, ((«결과종합» w g r) ∧ Sym.«행위자» w g x ∧ («보고서포함» w f r) ∧ Sym.«행위자» w f x ∧ («□보고서» (.ref "L000028.A67.P1") w f))))) }
 
 --| 지능정보화 기본법 · L000028.A68.P1.I1 · 규범 N1 (permission)
 --| 제6조 종합계획 수립·변경 지원을 위한 요청

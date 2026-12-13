@@ -1,0 +1,47 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 1,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "미만16세",
+   "owner": "def:아동",
+   "src": "L011723.A2.P1.I1",
+   "status": "typed",
+   "stem": "미□",
+   "values": [
+    {
+     "t": "age",
+     "years": 16
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "6주이내",
+   "owner": "A14.N1",
+   "src": "L011723.A14",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "weeks": 6
+     }
+    }
+   ]
+  }
+ ]
+}

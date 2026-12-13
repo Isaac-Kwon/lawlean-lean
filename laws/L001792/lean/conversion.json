@@ -1,6 +1,30 @@
 {
  "entries": [
   {
+   "ident": "QDanseo",
+   "term": "<<□단서>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QIyong",
+   "term": "<<□이용>>"
+  },
+  {
+   "ident": "QJoe",
+   "term": "<<□죄>>"
+  },
+  {
+   "ident": "QHaedangja",
+   "term": "<<□해당자>>"
+  },
+  {
+   "ident": "QHudan",
+   "term": "<<□후단>>"
+  },
+  {
    "ident": "Gamyeongcheori",
    "term": "<<가명처리>>"
   },
@@ -449,6 +473,10 @@
    "term": "<<결정>>"
   },
   {
+   "ident": "GyeoljeonggihanQ",
+   "term": "<<결정기한□>>"
+  },
+  {
    "ident": "Gyeongryeokyogeon",
    "term": "<<경력요건>>"
   },
@@ -895,10 +923,6 @@
   {
    "ident": "Gigan",
    "term": "<<기간>>"
-  },
-  {
-   "ident": "Gigan30ilisang",
-   "term": "<<기간30일이상>>"
   },
   {
    "ident": "Gigwan",
@@ -2473,10 +2497,6 @@
    "term": "<<역학조사직무>>"
   },
   {
-   "ident": "Yeon1hoeisang1",
-   "term": "<<연1회이상/1>>"
-  },
-  {
    "ident": "Yeongye",
    "term": "<<연계>>"
   },
@@ -3441,26 +3461,6 @@
    "term": "<<제11호>>"
   },
   {
-   "ident": "Je12joje1hangje2hohaedangja",
-   "term": "<<제12조제1항제2호해당자>>"
-  },
-  {
-   "ident": "Je12johaedangja",
-   "term": "<<제12조해당자>>"
-  },
-  {
-   "ident": "Je12ho",
-   "term": "<<제12호>>"
-  },
-  {
-   "ident": "Je12houi2",
-   "term": "<<제12호의2>>"
-  },
-  {
-   "ident": "Je18joui4je4hang",
-   "term": "<<제18조의4제4항>>"
-  },
-  {
    "ident": "Je1geupgamyeombyeong",
    "term": "<<제1급감염병>>"
   },
@@ -3473,20 +3473,8 @@
    "term": "<<제1급감염병의심자>>"
   },
   {
-   "ident": "Je1hangiyong",
-   "term": "<<제1항이용>>"
-  },
-  {
    "ident": "Je1ho",
    "term": "<<제1호>>"
-  },
-  {
-   "ident": "Je23joui4je1hang",
-   "term": "<<제23조의4제1항>>"
-  },
-  {
-   "ident": "Je23joui4je2hang",
-   "term": "<<제23조의4제2항>>"
   },
   {
    "ident": "Je2geupgamyeombyeong",
@@ -3501,14 +3489,6 @@
    "term": "<<제2호의2>>"
   },
   {
-   "ident": "Je2houi3",
-   "term": "<<제2호의3>>"
-  },
-  {
-   "ident": "Je2houi4",
-   "term": "<<제2호의4>>"
-  },
-  {
    "ident": "Je3geupgamyeombyeong",
    "term": "<<제3급감염병>>"
   },
@@ -3521,36 +3501,12 @@
    "term": "<<제4급감염병>>"
   },
   {
-   "ident": "Je51joje4hangdanseo",
-   "term": "<<제51조제4항단서>>"
-  },
-  {
    "ident": "Je5howiban",
    "term": "<<제5호위반>>"
   },
   {
-   "ident": "Je60joui2je3hangje2ho",
-   "term": "<<제60조의2제3항제2호>>"
-  },
-  {
-   "ident": "Je60joui2je3hangje3ho",
-   "term": "<<제60조의2제3항제3호>>"
-  },
-  {
    "ident": "Je6ho",
    "term": "<<제6호>>"
-  },
-  {
-   "ident": "Je76joui2je1hang",
-   "term": "<<제76조의2제1항>>"
-  },
-  {
-   "ident": "Je76joui2je2hanghudan",
-   "term": "<<제76조의2제2항후단>>"
-  },
-  {
-   "ident": "Je79jo1hojoe",
-   "term": "<<제79조1호죄>>"
   },
   {
    "ident": "Je79jo3joe",
@@ -3649,8 +3605,8 @@
    "term": "<<종사자교육의무>>"
   },
   {
-   "ident": "Jugi5nyeon",
-   "term": "<<주기5년>>"
+   "ident": "JugiQ",
+   "term": "<<주기□>>"
   },
   {
    "ident": "Judoensamuso",

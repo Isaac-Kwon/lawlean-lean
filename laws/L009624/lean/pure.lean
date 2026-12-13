@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009624
 open Lawlean Lawlean.Sym
 
-opaque T5nyeon : World → Entity → Prop
 opaque Gagong : World → Entity → Entity → Prop
 opaque Gukmingeongangboheomgongdan : World → Entity → Prop
 opaque Napbugihangyeonggwa : World → Entity → Prop
@@ -46,6 +45,8 @@ opaque Chadeungjiwon1 : World → Entity → Prop
 opaque Tongji1 : World → Entity → Prop
 opaque Hyeopjoyocheong1 : World → Entity → Prop
 opaque Hyeopjoyocheong3 : World → Entity → Entity → Entity → Prop
+
+opaque QYukseong : Quantity.Value → World → Entity → Prop
 
 opaque Nongeochonjuminbogeonbokjijeungjinsichaekganghwa : World → Entity → Prop
 
@@ -220,8 +221,6 @@ opaque Yungjageumrigigan : World → Entity → Entity → Prop
 opaque Chagwan : World → Entity → Entity → Prop
 
 opaque Sanghwanjogeonjojeong : World → Entity → Entity → Prop
-
-opaque Je1hangyukseong : World → Entity → Prop
 
 opaque Gukga : World → Entity → Prop
 
@@ -498,7 +497,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, i) => (Bogeonbokjibujanggwan w x)
     cond := fun w (x, i) => True
-    act := fun w (x, i) => (∃ e : Entity, ((Silsi w e i) ∧ Sym.Actor w e x ∧ (Siltaejosa w i) ∧ (∃ auto1 : Entity, ((T5nyeon w auto1) ∧ (Silsijugi w e auto1))))) }
+    act := fun w (x, i) => (∃ e : Entity, ((Silsi w e i) ∧ Sym.Actor w e x ∧ (Siltaejosa w i) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 5 })) ∧ (Silsijugi w e auto1))))) }
 
 def A6.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L009624.A6.P2"
@@ -665,7 +664,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L009624.A14.P2"
     kind := .permission
     subject := fun w (x, y, c) => (Gigwan w x)
-    cond := fun w (x, y, c) => (∃ e : Entity, ((Yungja1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ (Minganuiryogigwan w y) ∧ (Je1hangyukseong w x)))
+    cond := fun w (x, y, c) => (∃ e : Entity, ((Yungja1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ (Minganuiryogigwan w y) ∧ (QYukseong (.ref "L009624.A14.P1") w x)))
     act := fun w (x, y, c) => (∃ e : Entity, ((Yungjajogeonjeokyong1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e c ∧ (Yungjageumrigigan1 w c))) }
 
 def A14.N3 : NormB (Entity × Entity × Entity) :=

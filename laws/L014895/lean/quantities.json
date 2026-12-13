@@ -1,0 +1,111 @@
+{
+ "counts": {
+  "ceilings_no_rule_amount": 1,
+  "ordinal": 1,
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A20.N1",
+   "model_won": [
+    5
+   ],
+   "rule_won": [],
+   "src": "L014895.A20",
+   "status": "no_rule_amount"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "전직공무원1년이내",
+   "owner": "def:결격사유해당",
+   "src": "L014895.A4",
+   "status": "typed",
+   "stem": "전직공무원□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 1
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "국가공무원법33조해당",
+   "owner": "def:결격사유해당",
+   "src": "L014895.A4",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001719.A33"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2조대상",
+   "owner": "def:처리보고대상사건",
+   "src": "L014895.A11",
+   "status": "typed",
+   "stem": "□대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L014895.A2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간7일",
+   "owner": "A10.N3",
+   "src": "L014895.A10.P2",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제1심재판",
+   "owner": "A18.N2",
+   "src": "L014895.A18.P2",
+   "status": "ordinal"
+  }
+ ]
+}

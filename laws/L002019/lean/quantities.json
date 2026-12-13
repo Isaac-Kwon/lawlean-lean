@@ -1,0 +1,133 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "typed": 6,
+  "typed_denotes": 4,
+  "typed_generic": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 3000000
+      }
+     }
+    ]
+   ],
+   "id": "A25.P1",
+   "model_won": [
+    3000000
+   ],
+   "rule_won": [
+    3000000
+   ],
+   "src": "L002019.A25.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제8조",
+   "owner": "A11.N1",
+   "src": "L002019.A11",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002019.A8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제9조",
+   "owner": "A11.N1",
+   "src": "L002019.A11",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002019.A9"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제13조",
+   "owner": "A11.N1",
+   "src": "L002019.A11",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002019.A13"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제14조",
+   "owner": "A11.N1",
+   "src": "L002019.A11",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002019.A14"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2조제4호라목에",
+   "owner": "A17.N2",
+   "src": "L002019.A17.P2",
+   "status": "typed",
+   "stem": "□에",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002019.A2.I4.S4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3항명령",
+   "owner": "A17.N4",
+   "src": "L002019.A17.P4",
+   "status": "typed",
+   "stem": "□명령",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002019.A17.P3"
+    }
+   ]
+  }
+ ]
+}

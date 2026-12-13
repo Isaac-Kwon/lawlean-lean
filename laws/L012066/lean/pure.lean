@@ -31,6 +31,8 @@ opaque Jiwon : World → Entity → Entity → Prop
 opaque Jikmusuhaeng1 : World → Entity → Prop
 opaque Hwalyong : World → Entity → Entity → Prop
 
+opaque GihanQ : Quantity.Value → World → Entity → Prop
+
 opaque Hyeong : World → Entity → Prop
 
 opaque Juju : World → Entity → Entity → Prop
@@ -150,8 +152,6 @@ opaque Yeonim : World → Entity → Entity → Prop
 opaque Imgi : World → Entity → Entity → Prop
 
 opaque Gyeolwon : World → Entity → Prop
-
-opaque Gihan30ilinae : World → Entity → Prop
 
 opaque Jeonimjaimgi : World → Entity → Entity → Prop
 
@@ -379,7 +379,7 @@ def A10.N6 : NormB (Entity × Entity) :=
   { src := "L012066.A10.P5"
     kind := .declaration
     subject := fun w (x, y) => (Bangsongmidieotongsinwiwonhoewiwonjang w x)
-    cond := fun w (x, y) => ((Gyeolwon w y) ∧ (Gihan30ilinae w y))
+    cond := fun w (x, y) => ((Gyeolwon w y) ∧ (GihanQ (.bound .le (.period { days := 30 })) w y))
     act := fun w (x, y) => (Wichok w x y) }
 
 def A10.N7 : NormB (Entity × Entity) :=

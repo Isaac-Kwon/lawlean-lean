@@ -1,0 +1,36 @@
+{
+ "counts": {
+  "typed": 1,
+  "typed_generic": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "ot",
+   "name": "공공주택지구면적330만이상",
+   "owner": "A10.N3",
+   "reason": "digits not understood: '330'",
+   "src": "L010595.A10.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3항해당자녀",
+   "owner": "A11.N3",
+   "src": "L010595.A11.P3",
+   "status": "typed",
+   "stem": "□해당자녀",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010595.A11.P3"
+    }
+   ]
+  }
+ ]
+}

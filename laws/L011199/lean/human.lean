@@ -443,7 +443,8 @@ def A16.N1 : SanctionB :=
     --| 부과 요건: 부정지원 (사건 e 에서 거짓이나 그 밖의 부정한 방법으로 기금 i 를 지원받았다), 기금 (x 는 범죄피해자보호기금), 부정방법 (거짓이나 그 밖의 부정한 방법)
     trigger := fun w x => (∃ e i : Entity, ((«부정지원» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기금» w i) ∧ («부정방법» w e)))
     capOk := fun w x m => ((«징역» w x) → m ≤ 1826) ∧ ((«벌금» w x) → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 범죄피해자보호기금법 · L011199.A17 · 벌금 (필수, 법원)
 def A17.P1 : SanctionB :=

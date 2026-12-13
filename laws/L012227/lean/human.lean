@@ -64,6 +64,9 @@ opaque «필요/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «활성화» : World → Entity → Prop
 
+opaque «□마다수립» : Quantity.Value → World → Entity → Entity → Prop
+opaque «착공후□» : Quantity.Value → World → Entity → Prop
+
 opaque «활력증진» : World → Entity → Prop
 
 opaque «공공역할지원» : World → Entity → Prop
@@ -87,8 +90,6 @@ opaque «대통령령» : World → Entity → Prop
 opaque «형» : World → Entity → Prop
 
 opaque «산업단지» : World → Entity → Prop
-
-opaque «착공후20년이상» : World → Entity → Prop
 
 opaque «거점산업단지» : World → Entity → Prop
 
@@ -227,8 +228,6 @@ def «협의회설립절차구성운영».delegated : Delegated Unit :=
 opaque «전략계획수립» : World → Entity → Prop
 
 opaque «전략계획» : World → Entity → Prop
-
-opaque «5년마다수립» : World → Entity → Entity → Prop
 
 opaque «전략계획포함사항» : World → Entity → Entity → Prop
 
@@ -588,7 +587,7 @@ opaque «사회기반시설» : World → Entity → Prop
 
 --| 노후거점산업단지의 활력증진 및 경쟁력강화를 위한 특별법 · L012227.A2.I1 · 정의 «노후거점산업단지»
 def «노후거점산업단지» : World → Entity → Prop :=
-  fun w x => ((«산업단지» w x) ∧ («착공후20년이상» w x) ∧ («거점산업단지» w x))
+  fun w x => ((«산업단지» w x) ∧ («착공후□» (.bound .ge (.period { years := 20 })) w x) ∧ («거점산업단지» w x))
 
 --| 노후거점산업단지의 활력증진 및 경쟁력강화를 위한 특별법 · L012227.A2.I1_2 · 정의 «연계지역»
 def «연계지역» : World → Entity → Prop :=
@@ -858,7 +857,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 5년마다수립 (사건 e 는 전략계획을 5년 주기로 수립하는 것)
-    act := fun w (x, e) => (∃ p : Entity, ((«5년마다수립» w e p) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p)) }
+    act := fun w (x, e) => (∃ p : Entity, ((«□마다수립» (.period { years := 5 }) w e p) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p)) }
 
 --| 노후거점산업단지의 활력증진 및 경쟁력강화를 위한 특별법 · L012227.A9.P2.I1 · 규범 N2 (obligation)
 def A9.N2 : NormB (Entity × Entity × Entity) :=

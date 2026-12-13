@@ -45,7 +45,6 @@ opaque «이» : World → Entity → Prop
 opaque «이법» : World → Entity → Prop
 opaque «자료제출명령/1» : World → Entity → Prop
 opaque «자연환경계획» : World → Entity → Prop
-opaque «제3호해당» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출됨» : World → Entity → Entity → Prop
 opaque «준공인가의제대상» : World → Entity → Prop
@@ -60,6 +59,9 @@ opaque «측량» : World → Entity → Prop
 opaque «통보» : World → Entity → Prop
 opaque «필요비용의일부» : World → Entity → Prop
 opaque «협의/2» : World → Entity → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «합리적규제» : World → Entity → Prop
 
@@ -500,8 +502,6 @@ opaque «법인대표자» : World → Entity → Prop
 opaque «사용인» : World → Entity → Prop
 
 opaque «업무관련» : World → Entity → Entity → Prop
-
-opaque «제25조위반» : World → Entity → Prop
 
 --| 중부내륙연계발전지역 지원에 관한 특별법 · L014553.A2.I1 · 정의 «중부내륙연계발전지역»
 def «중부내륙연계발전지역» : World → Entity → Prop :=
@@ -1253,7 +1253,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사업승인권자 (x 는 사업승인권자(해당 지자체의 장)), 관할시도 (시·도 x 가 지역 z 를 관할)
     subject := fun w (x, i, e) => (∃ z : Entity, ((«사업승인권자» w x) ∧ («관할시도» w x z)))
     --| 조건: 사업 (x 는 사업이다), 시행승인 (사업 e 에 대한 시행승인)
-    cond := fun w (x, i, e) => ((«사업» w i) ∧ («시행승인» w e i) ∧ («제3호해당» w i))
+    cond := fun w (x, i, e) => ((«사업» w i) ∧ («시행승인» w e i) ∧ («□해당» (.ref "L014553.A14.P1.I3") w i))
     --| 행위: 시도지사 (x 는 시·도지사), 협의 (x 는 관계 중앙행정기관의 장과 거친 협의)
     act := fun w (x, i, e) => (∃ y : Entity, ((«시도지사» w y) ∧ («다른시도지사» w y) ∧ («협의/2» w e y))) }
 
@@ -1647,7 +1647,7 @@ def A26.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 대리인 (x 는 y (본인) 의 대리인)
     subject := fun w (e, x, y) => (Sym.«행위자» w e x ∧ («대리인» w x y))
     --| 조건: 행위 (x 는 사람의 행위 (사건 개체, Sym 의 행위자·상대방·대상 역할을 가짐)), 제25조위반 (행위 e 가 제25조의 위반행위임), 업무관련 (행위 e 가 법인 또는 개인의 업무에 관하여 이루어짐)
-    cond := fun w (e, x, y) => ((«행위» w e) ∧ («제25조위반» w e) ∧ («업무관련» w e y))
+    cond := fun w (e, x, y) => ((«행위» w e) ∧ («□위반» (.ref "L014553.A25") w e) ∧ («업무관련» w e y))
     --| 행위: -
     act := fun w (e, x, y) => («벌금형» w y)
     --| 면제: 상당주의감독 (개인 x 가 위반 방지를 위해 업무에 관해 상당한 주의와 감독을 다함)

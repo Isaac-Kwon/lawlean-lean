@@ -1,0 +1,117 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 6,
+  "typed_denotes": 1,
+  "typed_generic": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "100분의5",
+   "owner": "A14.N1",
+   "src": "L000266.A14.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "den": 100,
+     "num": 5,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따른",
+   "owner": "A14.N2",
+   "src": "L000266.A14.P2",
+   "status": "typed",
+   "stem": "□에따른",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000266.A14.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "부과일부터6개월",
+   "owner": "A15.N2",
+   "src": "L000266.A15.P2",
+   "status": "typed",
+   "stem": "부과일부터□",
+   "values": [
+    {
+     "months": 6,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "독촉장발부일부터10일",
+   "owner": "A15.N4",
+   "src": "L000266.A15.P3",
+   "status": "typed",
+   "stem": "독촉장발부일부터□",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "준용국세징수법21",
+   "owner": "A15.N5",
+   "src": "L000266.A15.P4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기2년",
+   "owner": "A22.N4",
+   "src": "L000266.A22.P4",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항결격해당",
+   "owner": "A22_2.N2",
+   "src": "L000266.A22_2.P2",
+   "status": "typed",
+   "stem": "□결격해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000266.A22_2.P1"
+    }
+   ]
+  }
+ ]
+}

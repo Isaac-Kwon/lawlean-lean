@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013180
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «250억원» : World → Entity → Prop
 opaque «공시/1» : World → Entity → Prop
 opaque «관련법령자필대상» : World → Entity → Prop
 opaque «관련법령제출대상» : World → Entity → Prop
@@ -112,14 +110,6 @@ opaque «신용공여» : World → Entity → Prop
 opaque «경쟁사업자사업활동» : World → Entity → Prop
 
 opaque «조기회수요구» : World → Entity → Entity → Prop
-
-opaque «제8조1항위반하게함» : World → Entity → Entity → Prop
-
-opaque «제8조2항위반하게함» : World → Entity → Entity → Prop
-
-opaque «제8조3항위반하게함» : World → Entity → Entity → Prop
-
-opaque «제9조1항위반하게함» : World → Entity → Entity → Prop
 
 opaque «지분증권취득» : World → Entity → Entity → Prop
 
@@ -323,7 +313,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 조건: 자본금 (x 는 회사 y 의 자본금)
     cond := fun w (x, c) => («자본금» w c x)
     --| 행위: 최저자본금특례 (x 는 은행법상 최저자본금 요건의 특례(250억원 이상) 대상인 자본금)
-    act := fun w (x, c) => ((«최저자본금특례» w c) ∧ (∃ auto4 : Entity, ((«250억원» w auto4) ∧ («이상» w c auto4)))) }
+    act := fun w (x, c) => ((«최저자본금특례» w c) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.money 25000000000)) ∧ («이상» w c auto4)))) }
 
 --| 인터넷전문은행 설립 및 운영에 관한 특례법 · L013180.A4.P2 · 규범 N2 (obligation)
 def A4.N2 : NormB (Entity × Entity × Entity) :=
@@ -360,7 +350,7 @@ def A9.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 취득 (x 가 y 를 취득함), 지분증권 (x 는 지분증권), 대통령령위임사유 (대통령령으로 정하는 경우)
     cond := fun w (x, y, a) => (∃ e : Entity, ((«취득» w e y) ∧ Sym.«행위자» w e x ∧ («지분증권» w y) ∧ («대통령령위임사유» w y) ∧ («취득일» w a e)))
     --| 행위: 처분 (x 가 증권 y 를 처분함), 처분기한 (사건 a 로부터 처분기한 기간), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, a) => (∃ e2 : Entity, ((«처분» w e2 y) ∧ Sym.«행위자» w e2 x ∧ («처분기한» w a e2) ∧ (∃ auto5 : Entity, ((«1년» w auto5) ∧ («기간» w auto5)))))
+    act := fun w (x, y, a) => (∃ e2 : Entity, ((«처분» w e2 y) ∧ Sym.«행위자» w e2 x ∧ («처분기한» w a e2) ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 1 })) ∧ («기간» w auto5)))))
     --| 대체 이행: 부득이사유 (대통령령으로 정하는 부득이한 사유), 금융위원회 (x 는 금융위원회), 기간연장 (금융위원회 x 가 처분기간을 y 로 정하여 연장함)
     alt := fun w (x, y, a) => ((«부득이사유» w y) ∧ (∃ z : Entity, ((«금융위원회» w z) ∧ («기간연장» w z y)))) }
 
@@ -570,7 +560,8 @@ def A23.P1.I1 : SanctionB :=
     --| 부과 요건: 자료제출요구 (x 는 제11조에 따른 자료 제출 요구), 자료제출 (x 가 자료 제출 요구 e 에 따라 자료를 제출함)
     trigger := fun w x => (∃ e : Entity, (∃ x : Entity, ((«자료제출요구» w x) ∧ ¬ («자료제출» w e x))))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 100000000)))] }
 
 --| 인터넷전문은행 설립 및 운영에 관한 특례법 · L013180.A23.P1.I2 · 과태료 (필수, 금융위원회)
 def A23.P1.I2 : SanctionB :=
@@ -580,7 +571,8 @@ def A23.P1.I2 : SanctionB :=
     --| 부과 요건: 검사거부방해기피 (x 가 제12조제1항 검사를 거부·방해·기피함 (사건 e))
     trigger := fun w x => (∃ e : Entity, (∃ x : Entity, («검사거부방해기피» w e x)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 100000000)))] }
 
 --| 인터넷전문은행 설립 및 운영에 관한 특례법 · L013180 · 간주 «은행»
 def A3.P2 : Deeming :=

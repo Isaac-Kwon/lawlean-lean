@@ -22,6 +22,8 @@ opaque «특정동산저당등록» : World → Entity → Prop
 opaque «행사절차개시/1» : World → Entity → Prop
 opaque «환가/1» : World → Entity → Prop
 
+opaque «□선박» : Quantity.Value → World → Entity → Prop
+
 opaque «등록대상동산» : World → Entity → Prop
 
 opaque «저당권관련사항» : World → Entity → Entity → Prop
@@ -47,8 +49,6 @@ opaque «건설기계» : World → Entity → Prop
 opaque «선박등기대상» : World → Entity → Prop
 
 opaque «선박법소형» : World → Entity → Prop
-
-opaque «선박법제26조선박» : World → Entity → Prop
 
 opaque «어선소형» : World → Entity → Prop
 
@@ -222,7 +222,7 @@ opaque «준용대상» : World → Entity → Prop
 
 --| 자동차 등 특정동산 저당법 · L010946.A3.I2 · 정의 «소형선박»
 def «소형선박» : World → Entity → Prop :=
-  fun w x => ((«선박» w x) ∧ ¬ («선박등기대상» w x) ∧ (((«선박법소형» w x) ∧ ¬ («선박법제26조선박» w x)) ∨ («어선소형» w x) ∨ («동력수상레저기구» w x)))
+  fun w x => ((«선박» w x) ∧ ¬ («선박등기대상» w x) ∧ (((«선박법소형» w x) ∧ ¬ («□선박» (.ref "L000068.A26") w x)) ∨ («어선소형» w x) ∨ («동력수상레저기구» w x)))
 
 --| 자동차 등 특정동산 저당법 · L010946.A2.I1 · 정의 «특정동산»
 def «특정동산» : World → Entity → Prop :=

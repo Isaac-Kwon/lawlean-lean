@@ -21,7 +21,6 @@ opaque «시정명령/4» : World → Entity → Entity → Entity → Entity �
 opaque «이법» : World → Entity → Prop
 opaque «인지» : World → Entity → Prop
 opaque «적용대상» : World → Entity → Entity → Prop
-opaque «제2항에따라출입조사를하는자» : World → Entity → Prop
 opaque «제출» : World → Entity → Entity → Prop
 opaque «제출대상» : World → Entity → Entity → Prop
 opaque «직무필요/3» : World → Entity → Entity → Entity → Prop
@@ -29,6 +28,10 @@ opaque «채용/2» : World → Entity → Entity → Prop
 opaque «채용광고에제시» : World → Entity → Entity → Prop
 opaque «채용여부고지/1» : World → Entity → Prop
 opaque «표준양식정하다/1» : World → Entity → Prop
+
+opaque «□에따라출입조사를하는자» : Quantity.Value → World → Entity → Prop
+opaque «□에따른조사» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «소» : World → Entity → Prop
 
@@ -188,10 +191,6 @@ opaque «고용노동부장관» : World → Entity → Prop
 
 opaque «구직자» : World → Entity → Prop
 
-opaque «제9조위반» : World → Entity → Entity → Prop
-
-opaque «제11조위반» : World → Entity → Entity → Prop
-
 opaque «보고» : World → Entity → Entity → Entity → Prop
 
 opaque «이행결과» : World → Entity → Entity → Prop
@@ -231,8 +230,6 @@ opaque «질문» : World → Entity → Entity → Prop
 opaque «서류장부물건» : World → Entity → Prop
 
 opaque «관계인» : World → Entity → Prop
-
-opaque «제2항에따른조사» : World → Entity → Prop
 
 opaque «조사계획» : World → Entity → Prop
 
@@ -514,7 +511,7 @@ def A12.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관)
     subject := fun w (x, y, k) => («고용노동부장관» w x)
     --| 조건: 구인자 (x 는 구직자를 채용하려는 자), 제9조위반 (x 가 제9조를 위반하였다), 제11조위반 (x 가 제11조제1항·제4항·제5항을 위반하였다)
-    cond := fun w (x, y, k) => ((«구인자» w y) ∧ ((«제9조위반» w y k) ∨ («제11조위반» w y k)))
+    cond := fun w (x, y, k) => ((«구인자» w y) ∧ ((«□위반» (.ref "L011990.A9") w y k) ∨ («□위반» (.ref "L011990.A11") w y k)))
     --| 행위: 시정명령 (x 가 y 에게 k 를 시정하도록 명령하였다)
     act := fun w (x, y, k) => (∃ e : Entity, («시정명령/4» w e x y k)) }
 
@@ -576,7 +573,7 @@ def A14.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 고용노동부장관 (x 는 고용노동부장관)
     subject := fun w (x, y, s) => («고용노동부장관» w x)
     --| 조건: 제2항에따른조사 (s 는 제2항에 따른 조사)
-    cond := fun w (x, y, s) => ((«제2항에따른조사» w s) ∧ Sym.«행위자» w s x ∧ Sym.«대상» w s y)
+    cond := fun w (x, y, s) => ((«□에따른조사» (.ref "L011990.A14.P2") w s) ∧ Sym.«행위자» w s x ∧ Sym.«대상» w s y)
     --| 행위: 사전고지 (사건 e: 조사계획을 조사대상자에게 미리 알림), 조사계획 (c 는 조사 일시·이유·내용 등의 조사계획)
     act := fun w (x, y, s) => (∃ e c : Entity, ((«사전고지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («조사계획» w c)))
     --| 면제: 긴급조사 (긴급히 조사하여야 하거나), 증거인멸등조사불가 (사전에 알리면 증거인멸 등으로 조사목적을 달성할 수 없다고 인정하는 경우)
@@ -587,7 +584,7 @@ def A14.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L011990.A14.P4"
     kind := .obligation
     --| 주체: 공무원 (x 는 공무원)
-    subject := fun w (x, y, v) => ((«공무원» w x) ∧ («제2항에따라출입조사를하는자» w x))
+    subject := fun w (x, y, v) => ((«공무원» w x) ∧ («□에따라출입조사를하는자» (.ref "L011990.A14.P2") w x))
     --| 조건: 관계인 (x 는 관계인), 증표 (x 는 공무원의 권한을 표시하는 증표), 권한표시 (v 는 x 의 권한을 표시하는 증표)
     cond := fun w (x, y, v) => ((«관계인» w y) ∧ («증표» w v) ∧ («권한표시» w v x))
     --| 행위: 증표제시 (사건 e: 공무원이 관계인에게 증표를 보여줌)

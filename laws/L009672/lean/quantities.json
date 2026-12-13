@@ -1,0 +1,41 @@
+{
+ "counts": {
+  "ordinal": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "봉기1차",
+   "owner": "def:동학농민혁명참여자",
+   "src": "L009672.A2.I1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "봉기1차",
+   "owner": "A2.N1",
+   "src": "L009672.A2.I1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "봉기2차",
+   "owner": "A2.N1",
+   "src": "L009672.A2.I1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "봉기2차",
+   "owner": "A2.N2",
+   "src": "L009672.A2.I1",
+   "status": "ordinal"
+  }
+ ]
+}

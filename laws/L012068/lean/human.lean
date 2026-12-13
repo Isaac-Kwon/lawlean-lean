@@ -70,6 +70,9 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의/2» : World → Entity → Entity → Prop
 opaque «효력유지/1» : World → Entity → Prop
 
+opaque «건설후□경과» : Quantity.Value → World → Entity → Prop
+opaque «등록후□경과» : Quantity.Value → World → Entity → Prop
+
 opaque «보전활용» : World → Entity → Entity → Prop
 
 opaque «조성» : World → Entity → Entity → Prop
@@ -281,10 +284,6 @@ opaque «허가» : World → Entity → Entity → Prop
 opaque «조세감면» : World → Entity → Entity → Prop
 
 opaque «보조금융자금지원» : World → Entity → Entity → Prop
-
-opaque «제12조제1항» : World → Entity → Prop
-
-opaque «제14조» : World → Entity → Prop
 
 opaque «관할» : World → Entity → Entity → Prop
 
@@ -1086,7 +1085,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사)
     subject := fun w (x, i, e) => («시도지사» w x)
     --| 조건: 우수건축자산 (x 는 우수건축자산), 등록후20년경과 (우수건축자산으로 등록한 후 20년이 지난), 건설후50년경과 (건설ㆍ제작ㆍ형성된 후 50년이 지난), 문화유산보호가치 (문화유산으로서 보호할 가치가 있는), 소유자 (x 는 물건 y 의 소유자), 국가유산청장 (x 는 국가유산청장), 소유자요청 (x 의 소유자 또는 국가유산청장이 요청한 사실)
-    cond := fun w (x, i, e) => ((«우수건축자산» w i) ∧ (((OT.evaluative "우수건축자산으로 등록한 후 20년이 지난" "L012068.A16.I1" w i) ∧ (OT.evaluative "건설ㆍ제작ㆍ형성된 후 50년이 지난" "L012068.A16.I1" w i)) ∨ (OT.evaluative "문화유산으로서 보호할 가치가 있는" "L012068.A16.I2" w i) ∨ (∃ y : Entity, (((«소유자» w y i) ∨ («국가유산청장» w y)) ∧ («소유자요청» w y)))))
+    cond := fun w (x, i, e) => ((«우수건축자산» w i) ∧ (((«등록후□경과» (.period { years := 20 }) w i) ∧ («건설후□경과» (.period { years := 50 }) w i)) ∨ (OT.evaluative "문화유산으로서 보호할 가치가 있는" "L012068.A16.I2" w i) ∨ (∃ y : Entity, (((«소유자» w y i) ∨ («국가유산청장» w y)) ∧ («소유자요청» w y)))))
     --| 행위: 신청 (x 는 법원에 대한 신청), 국가등록문화유산등록 (e 는 대상 c 를 국가등록문화유산으로 등록하는 신청 사건), 시도등록문화유산등록 (e 는 대상 c 를 시ㆍ도등록문화유산으로 등록하는 신청 사건)
     act := fun w (x, i, e) => ((«신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ ((«국가등록문화유산등록» w e i) ∨ («시도등록문화유산등록» w e i))) }
 
@@ -1708,7 +1707,8 @@ def A41.I2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c e : Entity, (Sym.NormB.violatedBy A39.N1 w (x, c, e)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 한옥 등 건축자산의 진흥에 관한 법률 · L012068.A42.P1.I1 · 과태료 (필수, 국토교통부장관 또는 시ㆍ도지사)
 def A42.P1.I1 : SanctionB :=
@@ -1718,7 +1718,8 @@ def A42.P1.I1 : SanctionB :=
     --| 부과 요건: 등록표시위반 (x 는 제10조제4항을 위반하여 등록을 받지 아니한 건축자산 y 에 등록 표시 또는 이와 유사한 표시를 한 건축물 y 의 소유자 또는 관리자)
     trigger := fun w x => (∃ y : Entity, («등록표시위반» w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 한옥 등 건축자산의 진흥에 관한 법률 · L012068.A42.P1.I2 · 과태료 (필수, 국토교통부장관 또는 시ㆍ도지사)
 def A42.P1.I2 : SanctionB :=
@@ -1728,7 +1729,8 @@ def A42.P1.I2 : SanctionB :=
     --| 부과 요건: 신고위반 (x 는 제13조제1항을 위반하여 신고를 하지 아니하거나 거짓으로 신고한 자 (사건 y 의 행위자))
     trigger := fun w x => (∃ y : Entity, («신고위반» w x y))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 한옥 등 건축자산의 진흥에 관한 법률 · L012068.A11.P3 · 간주 «우수건축자산으로 등록된 것»
 def A11.P3 : Deeming :=

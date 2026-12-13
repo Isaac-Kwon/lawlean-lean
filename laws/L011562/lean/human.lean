@@ -7,12 +7,10 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011562
 open Lawlean Lawlean.Sym
 
-opaque «5년마다/1» : World → Entity → Prop
 opaque «개인화기사용» : World → Entity → Entity → Prop
 opaque «경비수역내» : World → Entity → Prop
 opaque «경찰관직무집행법» : World → Entity → Prop
 opaque «공격/1» : World → Entity → Prop
-opaque «국유재산법제55조적용» : World → Entity → Prop
 opaque «도주방지/1» : World → Entity → Prop
 opaque «따르다» : World → Entity → Entity → Prop
 opaque «마련» : World → Entity → Prop
@@ -38,6 +36,10 @@ opaque «협의체설치/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «확립» : World → Entity → Prop
 opaque «확보» : World → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -146,8 +148,6 @@ opaque «해양경비기본계획» : World → Entity → Prop
 opaque «추진» : World → Entity → Entity → Prop
 
 opaque «포함» : World → Entity → Entity → Prop
-
-opaque «주기5년» : World → Entity → Prop
 
 opaque «해양치안수요분석사항» : World → Entity → Prop
 
@@ -447,8 +447,6 @@ opaque «형» : World → Entity → Prop
 
 opaque «위탁업무종사자» : World → Entity → Prop
 
-opaque «형법127조적용» : World → Entity → Prop
-
 opaque «기피» : World → Entity → Entity → Prop
 
 opaque «해상검문검색거부» : World → Entity → Prop
@@ -688,7 +686,7 @@ def A6.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, a) => True
     --| 행위: 수립 (사건 e 는 개체 x 가 계획 y 를 수립하는 것), 해양경비기본계획 (x 는 해양경비기본계획(기본계획)), 주기5년 (e 는 5년마다 주기로 이루어지는 행위)
-    act := fun w (x, a) => (∃ e c : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («해양경비기본계획» w c) ∧ («주기5년» w e))) }
+    act := fun w (x, a) => (∃ e c : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («해양경비기본계획» w c) ∧ («주기□» (.period { years := 5 }) w e))) }
 
 --| 해양경비법 · L011562.A6.P2.I1 · 규범 N2 (obligation)
 --| 목록 항목 1호: 기본계획에 포함되어야 하는 사항
@@ -876,7 +874,7 @@ def A9.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 무상양여 (사건 e 가 대가 없이 함정 c 를 양여하는 것이다)
     act := fun w (x, e, c, y) => ((«무상양여» w e c) ∧ Sym.«상대방» w e y)
     --| 면제: -
-    exempt := fun w (x, e, c, y) => ¬ («국유재산법제55조적용» w c) }
+    exempt := fun w (x, e, c, y) => ¬ («□적용» (.ref "L001598.A55") w c) }
 
 --| 해양경비법 · L011562.A10.P1 · 규범 N1 (permission)
 --| 본문은 설치·운영 허용; 운영 측면은 별도 슬롯과 같은 허용 관계로 읽음
@@ -963,7 +961,7 @@ def A16_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 대테러작전 (x 는 제7조제3호의 대테러작전), 테러예방대책 (x 는 테러방지법 제10조의 테러예방대책), 해양대테러계획 (x 는 해양 대테러 계획)
     cond := fun w (x, k, a) => ((«대테러작전» w k) ∧ («테러예방대책» w k) ∧ («해양대테러계획» w k))
     --| 행위: 수립 (사건 e 는 개체 x 가 계획 y 를 수립하는 것), 5년마다 (5년마다)
-    act := fun w (x, k, a) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («5년마다/1» w e))) }
+    act := fun w (x, k, a) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («□마다» (.period { years := 5 }) w e))) }
 
 --| 해양경비법 · L011562.A16_2.P2 · 규범 N2 (obligation)
 --| 활동계획의 수립·시행 두 술어 중 수립을 act 로 기술; 시행은 아래 보충 규범 N2 의 별도 의무로 해석 가능하나 슬롯 수 제약상 여기서는 수립·시행을 함께 act 에 포함하지 않음

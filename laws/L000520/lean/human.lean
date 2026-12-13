@@ -27,6 +27,12 @@ opaque «특수건물소유자/1» : World → Entity → Prop
 opaque «피해자/1» : World → Entity → Prop
 opaque «해임명령/1» : World → Entity → Prop
 
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+
+opaque «제1호업무» : World → Entity → Prop
+
+opaque «제3호업무» : World → Entity → Prop
+
 opaque «손실예방» : World → Entity → Prop
 
 opaque «재해복구» : World → Entity → Prop
@@ -156,10 +162,6 @@ opaque «국제기구건물» : World → Entity → Prop
 opaque «주둔군건물» : World → Entity → Prop
 
 opaque «군사외국인건물» : World → Entity → Prop
-
-opaque «제4조적용» : World → Entity → Prop
-
-opaque «제5조적용» : World → Entity → Prop
 
 opaque «의무» : World → Entity → Prop
 
@@ -405,10 +407,6 @@ opaque «감독상필요명령» : World → Entity → Entity → Prop
 
 opaque «협회업무가» : World → Entity → Entity → Prop
 
-opaque «제1호업무» : World → Entity → Prop
-
-opaque «제3호업무» : World → Entity → Prop
-
 opaque «물건» : World → Entity → Prop
 
 opaque «보고서제출명령» : World → Entity → Entity → Prop
@@ -574,7 +572,7 @@ def A6.N1 : NormB (Entity) :=
     --| 조건: 제외대상 (x 는 제4조·제5조 적용이 배제되는 건물)
     cond := fun w x => («제외대상» w x)
     --| 행위: 제4조적용 (x 에 제4조 손해배상책임 규정이 적용됨), 제5조적용 (x 에 제5조 보험가입 의무 규정이 적용됨)
-    act := fun w x => (¬ («제4조적용» w x) ∧ ¬ («제5조적용» w x)) }
+    act := fun w x => (¬ («□적용» (.ref "L000520.A4") w x) ∧ ¬ («□적용» (.ref "L000520.A5") w x)) }
 
 --| 화재로 인한 재해보상과 보험가입에 관한 법률 · L000520.A7.P1 · 규범 N1 (power)
 --| 상대방 y 는 관계 행정기관; 조건 i 는 제5조 의무자
@@ -973,6 +971,7 @@ def A24 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ k : Entity, (Sym.NormB.violatedBy A13.N1 w (x, k)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 end Lawlean.Sym.L000520

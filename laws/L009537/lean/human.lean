@@ -445,7 +445,7 @@ def A8.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 대의원 (x 는 총회의 대의원 y 이다(삼락회의 회장·부회장·사무총장·이사 포함)), 소집요청 (사건 e 에서 대의원 d 가 회의 소집을 요청함), 요청받음 (회장 x 가 사건 e 의 소집 요청을 받음)
     cond := fun w (x, d, e, a, f) => ((«대의원/1» w d) ∧ («소집요청» w e d) ∧ («요청받음» w x e) ∧ Sym.«행위자» w a x)
     --| 행위: 소집 (사건 e 에서 행위자 x 가 회의 y 를 소집함), 회의 (x 는 회의), 15일이내 (사건 a 로부터 사건 e 까지 15일 이내)
-    act := fun w (x, d, e, a, f) => (∃ g : Entity, ((«소집/1» w g) ∧ Sym.«행위자» w g x ∧ Sym.«대상» w g f ∧ («회의» w f) ∧ (Sym.timely "15일 이내에" "L009537.A8.P3" w e g))) }
+    act := fun w (x, d, e, a, f) => (∃ g : Entity, ((«소집/1» w g) ∧ Sym.«행위자» w g x ∧ Sym.«대상» w g f ∧ («회의» w f) ∧ (Quantity.span .le ({ days := 15 }) w e g))) }
 
 --| 퇴직교원 평생교육활동 지원법 · L009537.A9 · 규범 N1 (power)
 --| 재적대의원 과반수 출석과 출석대의원 과반수 찬성을 요건으로 하는 의결정족수 규정

@@ -28,6 +28,8 @@ opaque Jechul1 : World → Entity → Prop
 opaque Jigeup : World → Entity → Prop
 opaque Chulyeon1 : World → Entity → Prop
 
+opaque QSaeop : Quantity.Value → World → Entity → Prop
+
 opaque Gukripdaehakbyeongwon : World → Entity → Prop
 
 opaque Mokjeokdalseong : World → Entity → Entity → Prop
@@ -208,13 +210,9 @@ opaque Chongjang : World → Entity → Prop
 
 opaque Yocheong : World → Entity → Entity → Prop
 
-opaque Je8josaeop : World → Entity → Prop
-
 opaque Jikmubosusahang : World → Entity → Prop
 def Jikmubosusahang.delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "관련대학 교육공무원의 대학병원 겸직 직무 및 보수 등에 관한 사항" }
-
-opaque Gukgagongmuwonbeop64jo : World → Entity → Prop
 
 opaque Jeongbu : World → Entity → Prop
 
@@ -299,8 +297,6 @@ opaque Eopmu : World → Entity → Prop
 opaque Bogoyogu : World → Entity → Entity → Prop
 
 opaque Seoryujechulyogu : World → Entity → Entity → Prop
-
-opaque Je7jowiban : World → Entity → Prop
 
 opaque Gwataeryobugwa : World → Entity → Entity → Prop
 
@@ -471,7 +467,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L000874.A17.P1"
     kind := .permission
     subject := fun w (x, i, s) => (Gyoyukgongmuwon w x)
-    cond := fun w (x, i, s) => ((Gwanryeondaehak w x) ∧ (Saeopsuhaengpilyo w i s) ∧ (Je8josaeop w s))
+    cond := fun w (x, i, s) => ((Gwanryeondaehak w x) ∧ (Saeopsuhaengpilyo w i s) ∧ (QSaeop (.ref "L000874.A8") w s))
     act := fun w (x, i, s) => (Jikmugyeomjik w x i)
     exempt := fun w (x, i, s) => False }
 
@@ -558,6 +554,7 @@ def A25.P1 : SanctionB :=
     subject := fun w x => (∃ b : Entity, (Gigwan w b))
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A7.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L000874

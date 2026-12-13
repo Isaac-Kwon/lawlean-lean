@@ -1,0 +1,257 @@
+{
+ "counts": {
+  "index": 12,
+  "ordinal": 7,
+  "ref_unresolved": 1,
+  "typed": 5,
+  "typed_generic": 5
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A3.N3",
+   "src": "L001377.A3.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1급경호공무원",
+   "owner": "A3.N4",
+   "src": "L001377.A3.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5급이상",
+   "owner": "A7.N1",
+   "src": "L001377.A7.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5급상당이상",
+   "owner": "A7.N1",
+   "src": "L001377.A7.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항외",
+   "owner": "A7.N2",
+   "src": "L001377.A7.P2",
+   "status": "typed",
+   "stem": "□외",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001377.A7.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제33조제5호",
+   "owner": "A8.N3",
+   "ref": {
+    "art": 33,
+    "item": 5
+   },
+   "src": "L001377.A8.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "사유1",
+   "owner": "A10.N1",
+   "src": "L001377.A10.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "사유2",
+   "owner": "A10.N1",
+   "src": "L001377.A10.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "사유3",
+   "owner": "A10.N1",
+   "src": "L001377.A10.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "사유4",
+   "owner": "A10.N1",
+   "src": "L001377.A10.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "사유5",
+   "owner": "A10.N1",
+   "src": "L001377.A10.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "사유6",
+   "owner": "A10.N1",
+   "src": "L001377.A10.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "사유2",
+   "owner": "A10.N2",
+   "src": "L001377.A10.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "사유5",
+   "owner": "A10.N2",
+   "src": "L001377.A10.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "사유3",
+   "owner": "A10.N3",
+   "src": "L001377.A10.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "사유3",
+   "owner": "A10.N4",
+   "src": "L001377.A10.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "사유3",
+   "owner": "A10.N5",
+   "src": "L001377.A10.P4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "1급강등특례",
+   "owner": "A11.N4",
+   "src": "L001377.A11.P3.I1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5급이상직원",
+   "owner": "A12.N3",
+   "src": "L001377.A12.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "국가공무원법제17조적용",
+   "owner": "A14.N3",
+   "src": "L001377.A14.P3",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001719.A17"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "국가공무원법제18조적용",
+   "owner": "A14.N3",
+   "src": "L001377.A14.P3",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001719.A18"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "7급이상",
+   "owner": "A17.N2",
+   "src": "L001377.A17.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항요건충족",
+   "owner": "A17.N2",
+   "src": "L001377.A17.P2",
+   "status": "typed",
+   "stem": "□요건충족",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001377.A17.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "8급이하",
+   "owner": "A17.N3",
+   "src": "L001377.A17.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항요건충족",
+   "owner": "A17.N3",
+   "src": "L001377.A17.P2",
+   "status": "typed",
+   "stem": "□요건충족",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001377.A17.P1"
+    }
+   ]
+  }
+ ]
+}

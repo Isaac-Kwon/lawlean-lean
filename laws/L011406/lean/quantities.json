@@ -1,0 +1,82 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 3,
+  "typed_generic": 2,
+  "typed_span": 1,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수7",
+   "owner": "A3.N2",
+   "src": "L011406.A3.P2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "5개월이내",
+   "owner": "A7.N1",
+   "src": "L011406.A7",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 5,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "재심의기한3월",
+   "owner": "A9.N3",
+   "reason": "digits not understood: '3'",
+   "src": "L011406.A9.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "신청경과5개월",
+   "owner": "A13.N1",
+   "src": "L011406.A13.P1",
+   "status": "typed",
+   "stem": "신청경과□",
+   "values": [
+    {
+     "months": 5,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "제기기한60일",
+   "owner": "A13.N2",
+   "src": "L011406.A13.P2",
+   "status": "typed",
+   "stem": "제기기한□",
+   "values": [
+    {
+     "days": 60,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

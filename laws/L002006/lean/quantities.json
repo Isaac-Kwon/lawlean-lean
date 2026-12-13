@@ -1,0 +1,163 @@
+{
+ "counts": {
+  "ref_unresolved": 1,
+  "typed": 8,
+  "typed_denotes": 1,
+  "typed_generic": 7,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항조치",
+   "owner": "A3.N3",
+   "src": "L002006.A3.P3",
+   "status": "typed",
+   "stem": "□조치",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002006.A3.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기2년",
+   "owner": "A12.N9",
+   "src": "L002006.A12.P5",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제19조채용",
+   "owner": "A20.N2",
+   "src": "L002006.A20.P2",
+   "status": "typed",
+   "stem": "□채용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002006.A19"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항경우",
+   "owner": "A20.N2",
+   "src": "L002006.A20.P2",
+   "status": "typed",
+   "stem": "□경우",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002006.A20.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항적용",
+   "owner": "A20.N4",
+   "src": "L002006.A20.P3",
+   "status": "typed",
+   "stem": "□적용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002006.A20.P2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "undeclared",
+   "name": "기부금품모집법제5조제2항본문",
+   "owner": "A39_2.N1",
+   "ref": {
+    "art": 5,
+    "law_unresolved": true,
+    "para": 2
+   },
+   "src": "L002006.A39_2.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "임기2년",
+   "owner": "A40.N1",
+   "src": "L002006.A40",
+   "status": "typed",
+   "stem": "임기□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1항2항사항",
+   "owner": "A47.N3",
+   "reason": "digits not understood: '2'",
+   "src": "L002006.A47.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3항제2호위원",
+   "owner": "A50.N3",
+   "src": "L002006.A50.P2",
+   "status": "typed",
+   "stem": "□위원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L002006.A50.P3.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "2년",
+   "owner": "A50.N5",
+   "src": "L002006.A50.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  }
+ ]
+}

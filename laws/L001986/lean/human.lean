@@ -40,7 +40,6 @@ opaque «분리선고/1» : World → Entity → Prop
 opaque «사업보고서» : World → Entity → Entity → Prop
 opaque «사업연도말재산» : World → Entity → Prop
 opaque «사업연도종료» : World → Entity → Entity → Prop
-opaque «사업연도종료후2년불행사» : World → Entity → Prop
 opaque «사업정지명령/1» : World → Entity → Prop
 opaque «선박소유자/1» : World → Entity → Prop
 opaque «선출/1» : World → Entity → Prop
@@ -71,7 +70,6 @@ opaque «재무제표제출/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Entity → Prop
 opaque «적용/1» : World → Entity → Prop
 opaque «적용되는규정» : World → Entity → Prop
-opaque «제56조범죄미수» : World → Entity → Prop
 opaque «제명결의/1» : World → Entity → Prop
 opaque «제명사유통지/1» : World → Entity → Prop
 opaque «조치요구/1» : World → Entity → Prop
@@ -100,7 +98,6 @@ opaque «처분/1» : World → Entity → Prop
 opaque «청구권» : World → Entity → Prop
 opaque «청문실시/1» : World → Entity → Prop
 opaque «총회» : World → Entity → Prop
-opaque «총회개회전10일/1» : World → Entity → Prop
 opaque «총회발언의결권/1» : World → Entity → Prop
 opaque «총회의» : World → Entity → Entity → Prop
 opaque «출자금납입/1» : World → Entity → Prop
@@ -109,6 +106,18 @@ opaque «취득/1» : World → Entity → Prop
 opaque «탈퇴/1» : World → Entity → Prop
 opaque «행위효력/1» : World → Entity → Prop
 opaque «환급가능지분» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□같음» : Quantity.Value → World → Entity → Prop
+opaque «□범죄미수» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용상속인» : Quantity.Value → World → Entity → Prop
+opaque «사업기금□» : Quantity.Value → World → Entity → Prop
+opaque «사업연도종료후□불행사» : Quantity.Value → World → Entity → Prop
+opaque «총회개회전□» : Quantity.Value → World → Entity → Prop
+opaque «출자□금액» : Quantity.Value → World → Entity → Prop
+
+opaque «제6호의2죄» : World → Entity → Prop
 
 opaque «목적선언» : World → Entity → Prop
 
@@ -153,8 +162,6 @@ opaque «보험사업» : World → Entity → Prop
 opaque «사업기금조성» : World → Entity → Entity → Prop
 
 opaque «사업시작» : World → Entity → Prop
-
-opaque «사업기금10억이상» : World → Entity → Prop
 
 opaque «손해» : World → Entity → Prop
 
@@ -225,8 +232,6 @@ opaque «감사» : World → Entity → Entity → Prop
 opaque «설립인가후» : World → Entity → Prop
 
 opaque «등기사항» : World → Entity → Entity → Prop
-
-opaque «출자1좌금액» : World → Entity → Prop
 
 opaque «출자금총액» : World → Entity → Prop
 
@@ -364,8 +369,6 @@ opaque «공동상속인» : World → Entity → Prop
 
 opaque «선정상속인» : World → Entity → Entity → Prop
 
-opaque «제25조적용상속인» : World → Entity → Prop
-
 opaque «질권» : World → Entity → Prop
 
 opaque «조합원지분» : World → Entity → Prop
@@ -394,8 +397,6 @@ opaque «정관으로정하는사유» : World → Entity → Prop
 def «정관으로정하는사유».delegated : Delegated Unit :=
   { src := "L001986.A28", instrument := "정관", what := "탈퇴 사유에 해당하는 그 밖의 사유" }
 
-opaque «제2항제2호사유» : World → Entity → Entity → Prop
-
 opaque «제명가능» : World → Entity → Entity → Prop
 
 opaque «위반» : World → Entity → Entity → Prop
@@ -403,8 +404,6 @@ opaque «위반» : World → Entity → Entity → Prop
 opaque «제명사유통지» : World → Entity → Entity → Entity → Prop
 
 opaque «의견진술기회» : World → Entity → Entity → Entity → Prop
-
-opaque «총회개회전10일» : World → Entity → Entity → Prop
 
 opaque «제명결의» : World → Entity → Entity → Prop
 
@@ -502,10 +501,6 @@ opaque «해임» : World → Entity → Entity → Prop
 
 opaque «정관변경» : World → Entity → Entity → Prop
 
-opaque «제34조제2호사항» : World → Entity → Entity → Prop
-
-opaque «제34조제3호사항» : World → Entity → Entity → Prop
-
 opaque «법또는정관규정» : World → Entity → Prop
 
 opaque «대표이사» : World → Entity → Entity → Prop
@@ -600,10 +595,6 @@ opaque «행위효력» : World → Entity → Entity → Prop
 
 opaque «직상실전» : World → Entity → Entity → Prop
 
-opaque «5년경과» : World → Entity → Entity → Prop
-
-opaque «2년경과» : World → Entity → Entity → Prop
-
 opaque «대통령령금융법령» : World → Entity → Prop
 def «대통령령금융법령».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "위반 시 결격이 되는 금융 관계 법령의 범위" }
@@ -615,8 +606,6 @@ opaque «분리선고» : World → Entity → Entity → Prop
 opaque «벌금형선고» : World → Entity → Entity → Prop
 
 opaque «경합범죄» : World → Entity → Entity → Prop
-
-opaque «제6호의2죄» : World → Entity → Prop
 
 opaque «이사책임추궁소» : World → Entity → Entity → Prop
 
@@ -842,8 +831,6 @@ opaque «미수범» : World → Entity → Prop
 
 opaque «미수범처벌» : World → Entity → Prop
 
-opaque «제56조범죄» : World → Entity → Prop
-
 opaque «법원» : World → Entity → Prop
 
 opaque «검사» : World → Entity → Prop
@@ -891,8 +878,6 @@ opaque «총회발언의결권» : World → Entity → Entity → Prop
 opaque «소제기권리행사» : World → Entity → Entity → Prop
 
 opaque «이익제공의사표시» : World → Entity → Entity → Prop
-
-opaque «제1항같음» : World → Entity → Prop
 
 opaque «죄를지은자» : World → Entity → Prop
 
@@ -1019,7 +1004,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 주체: 조합 (x 는 조합 (조합계약 및 그 조합체))
     subject := fun w (x, c) => («조합» w x)
     --| 조건: 보험사업 (x 는 조합의 보험사업), 사업기금조성 (x 가 금액 c 의 사업기금을 조성함), 사업기금10억이상 (사업기금 금액이 10억원 이상임)
-    cond := fun w (x, c) => ((«보험사업» w x) ∧ («사업기금조성» w x c) ∧ («사업기금10억이상» w c))
+    cond := fun w (x, c) => ((«보험사업» w x) ∧ («사업기금조성» w x c) ∧ («사업기금□» (.bound .ge (.money 1000000000)) w c))
     --| 행위: 사업시작 (x 인 보험사업을 시작함)
     act := fun w (x, c) => («사업시작» w x) }
 
@@ -1206,7 +1191,7 @@ def A16.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 조합 (x 는 조합 (조합계약 및 그 조합체))
     subject := fun w (x, c, e) => («조합» w x)
     --| 조건: 출자1좌금액 (x 는 출자 1좌의 금액), 출자금총액 (x 는 출자금 총액)
-    cond := fun w (x, c, e) => ((«출자1좌금액» w c) ∨ («출자금총액» w c))
+    cond := fun w (x, c, e) => ((«출자□금액» (.count 1 "좌") w c) ∨ («출자금총액» w c))
     --| 행위: 설립등기 (x 는 회사의 설립등기)
     act := fun w (x, c, e) => (∃ e : Entity, ((«설립등기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c)) }
 
@@ -1484,7 +1469,7 @@ def A26.N2 : NormB (Entity) :=
     --| 주체: 공동상속인 (x 는 공동상속인)
     subject := fun w x => («공동상속인» w x)
     --| 조건: 제25조적용상속인 (x 는 제25조제1항·제2항에 따른 상속인)
-    cond := fun w x => («제25조적용상속인» w x)
+    cond := fun w x => («□적용상속인» (.ref "L001986.A25") w x)
     --| 행위: 선정상속인 (x 는 공동상속인 y 가 선정한 1명의 상속인)
     act := fun w x => (∀ y : Entity, ((«선정상속인» w y x) → («적용/1» w y))) }
 
@@ -1538,7 +1523,7 @@ def A28.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: -
     act := fun w (x, i, e) => («보험계약소멸» w x)
     --| 면제: 승계인 (x 는 y 에 대한 양도인의 권리·의무를 승계한 자), 제2항제2호사유 (사건 e 는 사망 또는 해산으로 인한 탈퇴 사유)
-    exempt := fun w (x, i, e) => (∃ y : Entity, ((«승계인» w y x) ∧ («제2항제2호사유» w e x))) }
+    exempt := fun w (x, i, e) => (∃ y : Entity, ((«승계인» w y x) ∧ («□사유» (.ref "L001986.A28.P2.I2") w e x))) }
 
 --| 선주상호보험조합법 · L001986.A29.P1 · 규범 N1 (permission)
 --| 총회 결의에 따른 제명. 위반 대상 u 는 이 법·명령·정관
@@ -1562,7 +1547,7 @@ def A29.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 준조합원 (x 는 조합의 준조합원), 제명가능 (x 가 조합원·준조합원 y 를 제명할 수 있는 권한)
     cond := fun w (x, y, e) => ((«준조합원» w y) ∧ («제명가능» w x y))
     --| 행위: 제명사유통지 (사건 e 로 조합 x 가 준조합원 y 에게 제명 사유를 알림), 총회개회전10일 (사건 e 가 총회 개회일 10일 전에 이루어짐), 의견진술기회 (조합 x 가 준조합원 y 에게 총회에서 의견을 진술할 기회를 줌 (사건 e))
-    act := fun w (x, y, e) => (∃ e1 e2 : Entity, ((«제명사유통지/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«상대방» w e1 y ∧ («총회개회전10일/1» w e1) ∧ («의견진술기회/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y)) }
+    act := fun w (x, y, e) => (∃ e1 e2 : Entity, ((«제명사유통지/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«상대방» w e1 y ∧ («총회개회전□» (.period { days := 10 }) w e1) ∧ («의견진술기회/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y)) }
 
 --| 선주상호보험조합법 · L001986.A29.P2 · 규범 N3 (prohibition)
 --| 제1항 후단 통지 누락 또는 의견 진술 기회 미부여시 결의가 대항하지 못함
@@ -1621,7 +1606,7 @@ def A30.N4 : NormB (Entity) :=
     --| 주체: -
     subject := fun w r => («청구권» w r)
     --| 조건: -
-    cond := fun w r => («사업연도종료후2년불행사» w r)
+    cond := fun w r => («사업연도종료후□불행사» (.period { years := 2 }) w r)
     --| 행위: 청구권소멸 (x 청구권이 2년간 불행사로 시효 소멸함)
     act := fun w r => («청구권소멸» w r) }
 
@@ -1905,7 +1890,7 @@ def A41.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001986.A41.P1"
     kind := .permission
     --| 주체: 조합원 (x 는 조합 y 의 조합원), 10분의1이상 (x 가 조합 y 의 조합원 중 10분의 1 이상이라는 수량 조건)
-    subject := fun w (x, y, e) => ((«조합원» w x y) ∧ (Sym.evaluative2 "10분의 1 이상" "L001986.A41.P1" w x y))
+    subject := fun w (x, y, e) => ((«조합원» w x y) ∧ («□» (.bound .ge (.ratio (mkRat 1 10))) w x y))
     --| 조건: 이사 (x 는 법인 y 의 이사), 조합 (x 는 조합 (조합계약 및 그 조합체))
     cond := fun w (x, y, e) => (∃ z : Entity, ((«이사» w z y) ∧ («조합» w y)))
     --| 행위: 이사책임추궁소 (e 는 이사 y 의 책임을 추궁하는 소의 제기), 서면 (e 는 서면으로 행해진 것)
@@ -2301,7 +2286,7 @@ def A57.N1 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => True
     --| 조건: -
-    cond := fun w x => («제56조범죄미수» w x)
+    cond := fun w x => («□범죄미수» (.ref "L001986.A56") w x)
     --| 행위: 미수범처벌 (x 는 제56조의 범죄의 미수범으로서 처벌받는 대상이다)
     act := fun w x => («미수범처벌» w x) }
 
@@ -2339,7 +2324,7 @@ def A60.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, b) => True
     --| 행위: 재산상이익약속 (x 가 재산상의 이익 b 를 약속함), 이익제공의사표시 (x 가 이익 b 를 약속 또는 제공하거나 제공 의사를 표시함), 제1항같음 (x 는 제1항의 행위를 한 자와 같이 처벌된다)
-    act := fun w (x, b) => (∀ b : Entity, (((«재산상이익약속» w x b) ∨ («이익제공의사표시» w x b)) → («제1항같음» w x))) }
+    act := fun w (x, b) => (∀ b : Entity, (((«재산상이익약속» w x b) ∨ («이익제공의사표시» w x b)) → («□같음» (.ref "L001986.A60.P1") w x))) }
 
 --| 선주상호보험조합법 · L001986.A61 · 규범 N1 (power)
 --| 주체는 법관(부과 주체)이 아닌 제56조~제60조 죄를 지은 자로 기재된 원문 구조를 그대로 옮김; 권한의 실제 행사자는 법원으로 해석될 여지 있음
@@ -2409,7 +2394,8 @@ def A56.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ e y : Entity, (Sym.NormB.violatedBy A56.N1 w (x, e, y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 선주상호보험조합법 · L001986.A58 · 형벌 (필수, 법원)
 def A58 : SanctionB :=
@@ -2429,7 +2415,8 @@ def A59.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ b e : Entity, (Sym.NormB.violatedBy A59.N2 w (x, e, b)))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 선주상호보험조합법 · L001986 · 형벌 (필수, 법원)
 def A60.P1 : SanctionB :=
@@ -2449,7 +2436,8 @@ def A65.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A8.N2 w (x, y)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 선주상호보험조합법 · L001986 · 간주 «가입신청을 취소한 것»
 def A21.P2 : Deeming :=

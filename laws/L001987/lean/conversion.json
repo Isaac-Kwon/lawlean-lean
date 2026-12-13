@@ -1,20 +1,28 @@
 {
  "entries": [
   {
-   "ident": "T100bunui10",
-   "term": "<<100분의10>>"
+   "ident": "Q",
+   "term": "<<□>>"
   },
   {
-   "ident": "T100bunui50isang",
-   "term": "<<100분의50이상>>"
+   "ident": "QMokjeok",
+   "term": "<<□목적>>"
   },
   {
-   "ident": "T1jwaisang",
-   "term": "<<1좌이상>>"
+   "ident": "QSaeop",
+   "term": "<<□사업>>"
   },
   {
-   "ident": "T5bunui1isang",
-   "term": "<<5분의1이상>>"
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QJoe",
+   "term": "<<□죄>>"
+  },
+  {
+   "ident": "QHaengwi",
+   "term": "<<□행위>>"
   },
   {
    "ident": "Gayesan",
@@ -99,6 +107,10 @@
   {
    "ident": "Gaeiniiksangban",
    "term": "<<개인이익상반>>"
+  },
+  {
+   "ident": "GaechoejeonQ",
+   "term": "<<개최전□>>"
   },
   {
    "ident": "Gaehoe",
@@ -421,8 +433,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigannae2ju",
-   "term": "<<기간내2주>>"
+   "ident": "GigannaeQ",
+   "term": "<<기간내□>>"
   },
   {
    "ident": "Gigwan",
@@ -581,8 +593,8 @@
    "term": "<<따름>>"
   },
   {
-   "ident": "Maehoegyeyeondogyeonggwahu3gaewolinae",
-   "term": "<<매회계연도경과후3개월이내>>"
+   "ident": "MaehoegyeyeondogyeonggwahuQ",
+   "term": "<<매회계연도경과후□>>"
   },
   {
    "ident": "Maehoegyeyeondoingyeogeum",
@@ -647,10 +659,6 @@
   {
    "ident": "Beolgeum",
    "term": "<<벌금>>"
-  },
-  {
-   "ident": "Beolgeum3cheonmanwoniha",
-   "term": "<<벌금3천만원이하>>"
   },
   {
    "ident": "Beolgeumhyeong",
@@ -1441,12 +1449,8 @@
    "term": "<<위반하다>>"
   },
   {
-   "ident": "Wibanhaengwije85jo",
-   "term": "<<위반행위제85조>>"
-  },
-  {
-   "ident": "Wibanhaengwije85jo1",
-   "term": "<<위반행위제85조/1>>"
+   "ident": "WibanhaengwiQ",
+   "term": "<<위반행위□>>"
   },
   {
    "ident": "Wiim",
@@ -1873,6 +1877,10 @@
    "term": "<<정기총회>>"
   },
   {
+   "ident": "JeonggichonghoeQJeon",
+   "term": "<<정기총회□전>>"
+  },
+  {
    "ident": "Jeongdang",
    "term": "<<정당>>"
   },
@@ -1891,50 +1899,6 @@
   {
    "ident": "Jeongham",
    "term": "<<정함>>"
-  },
-  {
-   "ident": "Je1jomokjeok",
-   "term": "<<제1조목적>>"
-  },
-  {
-   "ident": "Je1hanghaengwi",
-   "term": "<<제1항행위>>"
-  },
-  {
-   "ident": "Je1hanghaengwi1",
-   "term": "<<제1항행위/1>>"
-  },
-  {
-   "ident": "Je40jo1hang8hojoe",
-   "term": "<<제40조1항8호죄>>"
-  },
-  {
-   "ident": "Je46jo3hangwiban",
-   "term": "<<제46조3항위반>>"
-  },
-  {
-   "ident": "Je48jo1hangwiban",
-   "term": "<<제48조1항위반>>"
-  },
-  {
-   "ident": "Je49jo51jowiban",
-   "term": "<<제49조51조위반>>"
-  },
-  {
-   "ident": "Je4joje2hangwiban",
-   "term": "<<제4조제2항위반>>"
-  },
-  {
-   "ident": "Je55jo56jodanseowiban",
-   "term": "<<제55조56조단서위반>>"
-  },
-  {
-   "ident": "Je65josaeop",
-   "term": "<<제65조사업>>"
-  },
-  {
-   "ident": "Je65josaeop1",
-   "term": "<<제65조사업/1>>"
   },
   {
    "ident": "Jemyeongsayu",
@@ -2221,10 +2185,6 @@
    "term": "<<징역>>"
   },
   {
-   "ident": "Jingyeok10nyeoniha",
-   "term": "<<징역10년이하>>"
-  },
-  {
    "ident": "Chadeunguigyeolgwon",
    "term": "<<차등의결권>>"
   },
@@ -2409,16 +2369,16 @@
    "term": "<<출석의견진술>>"
   },
   {
-   "ident": "Chulseokjohapwon3bunui2chanseong",
-   "term": "<<출석조합원3분의2찬성>>"
+   "ident": "ChulseokjohapwonQChanseong",
+   "term": "<<출석조합원□찬성>>"
   },
   {
    "ident": "Chulseokjohapwonchanseong",
    "term": "<<출석조합원찬성>>"
   },
   {
-   "ident": "Chulseokchanseong3bunui2",
-   "term": "<<출석찬성3분의2>>"
+   "ident": "ChulseokchanseongQ",
+   "term": "<<출석찬성□>>"
   },
   {
    "ident": "Chulja",
@@ -2449,8 +2409,8 @@
    "term": "<<출자좌수>>"
   },
   {
-   "ident": "Chuljajwasu20peosenteuchogwa",
-   "term": "<<출자좌수20퍼센트초과>>"
+   "ident": "ChuljajwasuQ",
+   "term": "<<출자좌수□>>"
   },
   {
    "ident": "Chuljajwasubiyulbunbae",

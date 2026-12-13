@@ -84,9 +84,6 @@ opaque «장래» : World → Entity → Prop
 opaque «재판장/1» : World → Entity → Prop
 opaque «전문성공정성» : World → Entity → Prop
 opaque «절차구조신청/1» : World → Entity → Prop
-opaque «제1항담보의무» : World → Entity → Entity → Prop
-opaque «제2항담보의무» : World → Entity → Entity → Prop
-opaque «제4항경우» : World → Entity → Prop
 opaque «제기/1» : World → Entity → Prop
 opaque «제출명령/3» : World → Entity → Entity → Entity → Prop
 opaque «조사/3» : World → Entity → Entity → Entity → Prop
@@ -109,6 +106,19 @@ opaque «판결정본송달전» : World → Entity → Prop
 opaque «학식덕망» : World → Entity → Prop
 opaque «항소각하기각/1» : World → Entity → Prop
 opaque «허가» : World → Entity → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□결정» : Quantity.Value → World → Entity → Prop
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□담보의무» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□청구배척확정» : Quantity.Value → World → Entity → Prop
+opaque «감치□범위» : Quantity.Value → World → Entity → Prop
+opaque «감치기간□범위» : Quantity.Value → World → Entity → Prop
+opaque «과태료□» : Quantity.Value → World → Entity → Prop
+opaque «양자□» : Quantity.Value → World → Entity → Prop
+opaque «준용_□» : Quantity.Value → World → Entity → Prop
+
+opaque «민사조정36조의제» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -360,8 +370,6 @@ opaque «가류나류인용확정» : World → Entity → Prop
 
 opaque «제3자효력» : World → Entity → Prop
 
-opaque «제1항청구배척확정» : World → Entity → Prop
-
 opaque «다른제소권자» : World → Entity → Prop
 
 opaque «사실심변론종결전참가» : World → Entity → Entity → Prop
@@ -399,8 +407,6 @@ opaque «친족» : World → Entity → Entity → Prop
 opaque «혼인무효소» : World → Entity → Prop
 
 opaque «제기권자» : World → Entity → Entity → Prop
-
-opaque «4촌이내» : World → Entity → Entity → Prop
 
 opaque «제기» : World → Entity → Entity → Prop
 
@@ -481,12 +487,6 @@ opaque «인지이의의소» : World → Entity → Prop
 opaque «친생자관계존부확인의소» : World → Entity → Prop
 
 opaque «인지청구의소» : World → Entity → Prop
-
-opaque «준용_제23조» : World → Entity → Prop
-
-opaque «준용_제24조» : World → Entity → Prop
-
-opaque «준용_제25조제1항» : World → Entity → Prop
 
 opaque «혈족» : World → Entity → Entity → Prop
 
@@ -770,11 +770,7 @@ opaque «의식표명불능» : World → Entity → Prop
 
 opaque «양자될자» : World → Entity → Prop
 
-opaque «양자13세이상» : World → Entity → Prop
-
 opaque «법정대리인후견인» : World → Entity → Entity → Prop
-
-opaque «민법870조부모동의필요» : World → Entity → Prop
 
 opaque «양부모될자» : World → Entity → Prop
 
@@ -828,10 +824,6 @@ opaque «특별규정있음» : World → Entity → Prop
 
 opaque «민사조정법준용» : World → Entity → Entity → Prop
 
-opaque «민사조정법18조» : World → Entity → Prop
-
-opaque «민사조정법23조» : World → Entity → Prop
-
 opaque «가사조정사건» : World → Entity → Prop
 
 opaque «가사소송사건» : World → Entity → Prop
@@ -839,8 +831,6 @@ opaque «가사소송사건» : World → Entity → Prop
 opaque «상응» : World → Entity → Entity → Prop
 
 opaque «합의정함» : World → Entity → Entity → Prop
-
-opaque «제13조제3항규정» : World → Entity → Prop
 
 opaque «조정위원회처리» : World → Entity → Entity → Prop
 
@@ -930,8 +920,6 @@ opaque «확정조정갈음결정» : World → Entity → Prop
 
 opaque «조정의목적가사사건» : World → Entity → Prop
 
-opaque «민사조정36조의제» : World → Entity → Prop
-
 opaque «조정회부» : World → Entity → Prop
 
 opaque «가정법원회부» : World → Entity → Entity → Prop
@@ -988,8 +976,6 @@ opaque «일시금지급» : World → Entity → Entity → Prop
 
 opaque «담보제공기간» : World → Entity → Entity → Prop
 
-opaque «제64조2항명령» : World → Entity → Prop
-
 opaque «심문권고고지» : World → Entity → Prop
 
 opaque «민사준용» : World → Entity → Prop
@@ -1016,15 +1002,9 @@ opaque «제재받음» : World → Entity → Entity → Prop
 
 opaque «과태료부과» : World → Entity → Entity → Prop
 
-opaque «감치기간30일범위» : World → Entity → Prop
-
-opaque «제2항결정» : World → Entity → Prop
-
 opaque «제출명령» : World → Entity → Entity → Prop
 
 opaque «제출명령위반» : World → Entity → Entity → Prop
-
-opaque «과태료200만원이하» : World → Entity → Prop
 
 opaque «과태료부과결정» : World → Entity → Entity → Prop
 
@@ -1092,8 +1072,6 @@ opaque «즉시항고가능» : World → Entity → Prop
 
 opaque «즉시항고사건» : World → Entity → Prop
 
-opaque «감치30일범위» : World → Entity → Prop
-
 opaque «과태료재판» : World → Entity → Prop
 
 opaque «검사관여규정» : World → Entity → Prop
@@ -1114,7 +1092,7 @@ opaque «사용» : World → Entity → Entity → Prop
 
 --| 가사소송법 · L001206.A23 · 정의 «사촌이내»
 def «사촌이내» : World → Entity → Entity → Prop :=
-  fun w x y => ((«친족» w x y) ∧ («4촌이내» w x y))
+  fun w x y => ((«친족» w x y) ∧ («□» (.bound .le (.count 4 "촌")) w x y))
 
 --| 가사소송법 · L001206.A63_2.P1 · 정의 «양육비채권자»
 def «양육비채권자» : World → Entity → Entity → Prop :=
@@ -1482,7 +1460,7 @@ def A21.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 다른제소권자 (x 는 다른 제소권자)
     subject := fun w (x, f, k, s) => («다른제소권자» w x)
     --| 조건: 제1항청구배척확정 (x 는 제1항의 청구를 배척한 판결로서 확정된 것), 사건 (x 는 소송·수사 사건), 사실심변론종결전참가 (사건 k 에 대해 사실심 변론종결 전에 x 가 참가함), 정당사유 (정당한 사유)
-    cond := fun w (x, f, k, s) => ((«제1항청구배척확정» w f) ∧ («사건» w k) ∧ ¬ («사실심변론종결전참가» w x k) ∧ ¬ (OT.evaluative "정당한 사유" "L001206.A21.P2" w x))
+    cond := fun w (x, f, k, s) => ((«□청구배척확정» (.ref "L001206.A21.P1") w f) ∧ («사건» w k) ∧ ¬ («사실심변론종결전참가» w x k) ∧ ¬ (OT.evaluative "정당한 사유" "L001206.A21.P2" w x))
     --| 행위: 소 (x 는 소 (원고가 법원에 심판을 구하는 신청)), 제기 (사건 e: 행위자 x 가 소 s 를 법원에 제기)
     act := fun w (x, f, k, s) => (∃ e : Entity, ((«소» w s) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ («제기/1» w e))) }
 
@@ -1721,7 +1699,7 @@ def A28.N1 : NormB (Entity) :=
     --| 조건: 인지무효의소 (x 는 인지무효의 소)
     cond := fun w x => («인지무효의소» w x)
     --| 행위: 준용_제23조 (x 소송에 제23조를 준용), 준용_제24조 (x 소송에 제24조를 준용)
-    act := fun w x => ((«준용_제23조» w x) ∧ («준용_제24조» w x)) }
+    act := fun w x => ((«준용_□» (.ref "L001206.A23") w x) ∧ («준용_□» (.ref "L001206.A24") w x)) }
 
 --| 가사소송법 · L001206.A28 · 규범 N2 (declaration)
 --| 준용 규정이며 수범자 규범이 아님
@@ -1733,7 +1711,7 @@ def A28.N2 : NormB (Entity) :=
     --| 조건: 인지취소의소 (x 는 인지취소의 소), 인지이의의소 (x 는 인지에 대한 이의의 소), 친생자관계존부확인의소 (x 는 친생자관계 존부 확인의 소)
     cond := fun w x => ((«인지취소의소» w x) ∨ («인지이의의소» w x) ∨ («친생자관계존부확인의소» w x))
     --| 행위: 준용_제24조 (x 소송에 제24조를 준용)
-    act := fun w x => («준용_제24조» w x) }
+    act := fun w x => («준용_□» (.ref "L001206.A24") w x) }
 
 --| 가사소송법 · L001206.A28 · 규범 N3 (declaration)
 --| 준용 규정이며 수범자 규범이 아님
@@ -1745,7 +1723,7 @@ def A28.N3 : NormB (Entity) :=
     --| 조건: 인지청구의소 (x 는 인지청구의 소)
     cond := fun w x => («인지청구의소» w x)
     --| 행위: 준용_제25조제1항 (x 소송에 제25조제1항을 준용)
-    act := fun w x => («준용_제25조제1항» w x) }
+    act := fun w x => («준용_□» (.ref "L001206.A25.P1") w x) }
 
 --| 가사소송법 · L001206.A29.P1 · 규범 N1 (permission)
 --| 심증미획득 조건은 원문 '다른 증거조사에 의하여 심증을 얻지 못한 때' 를 단순화
@@ -1906,7 +1884,7 @@ def A36.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: 법원사무관등 (x 는 법원사무관·법원주사·법원주사보·법원서기)
     subject := fun w (x, e, i) => («법원사무관등» w x)
     --| 조건: 사항 (x 는 제3항 각 호에 적을 사항)
-    cond := fun w (x, e, i) => ((«제4항경우» w e) ∧ («사항» w i))
+    cond := fun w (x, e, i) => ((«□경우» (.ref "L001206.A36.P4") w e) ∧ («사항» w i))
     --| 행위: 조서 (x 는 기일 y 의 조서), 조서작성 (x 가 y 조서를 작성함), 기명날인 (x 가 y 에 기명날인함)
     act := fun w (x, e, i) => (∃ j : Entity, ((«조서/1» w j) ∧ («조서작성» w e j) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w j i ∧ («기명날인» w e j))) }
 
@@ -2304,7 +2282,7 @@ def A45_9.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 입양허가심판 (x 는 입양의 허가 심판)
     cond := fun w (x, i, k, a) => ((«입양허가심판» w k) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a k)
     --| 행위: 양자될자 (x 는 양자가 될 사람), 양자13세이상 (x 는 13세 이상인 양자가 될 사람), 의견청취 (e 는 조정위원 x 가 분쟁 해결을 위하여 사건 관계인의 의견을 듣는 사건)
-    act := fun w (x, i, k, a) => (∀ y : Entity, (((«양자될자» w y) ∧ («양자13세이상» w y)) → (∃ e : Entity, ((«의견청취/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))))
+    act := fun w (x, i, k, a) => (∀ y : Entity, (((«양자될자» w y) ∧ («양자□» (.bound .ge (.age 13)) w y)) → (∃ e : Entity, ((«의견청취/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y))))
     --| 면제: 양자될자 (x 는 양자가 될 사람), 의식표명불능 (x 가 의식불명 등 사유로 자신의 의사를 표명할 수 없음)
     exempt := fun w (x, i, k, a) => (∃ y : Entity, ((«양자될자» w y) ∧ («의식표명불능» w y))) }
 
@@ -2703,7 +2681,7 @@ def A63_3.N3 : NormB (Entity × Entity) :=
     --| 주체: 당사자 (x 는 계약·소송 등 y 의 당사자)
     subject := fun w (x, e) => («당사자/1» w x)
     --| 조건: 결정 (x 는 결정), 제2항결정 (x 는 제2항의 감치 결정)
-    cond := fun w (x, e) => ((«결정» w e) ∧ («제2항결정» w e))
+    cond := fun w (x, e) => ((«결정» w e) ∧ («□결정» (.ref "L001206.A63_3.P2") w e))
     --| 행위: 즉시항고 (x 는 즉시항고)
     act := fun w (x, e) => (∃ f : Entity, ((«즉시항고» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f e)) }
 
@@ -2714,7 +2692,7 @@ def A63_3.N4 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) 
     --| 주체: 가정법원 (x 는 가정법원)
     subject := fun w (x, y, z, i, a, e) => («가정법원» w x)
     --| 조건: 양육비채무자 (x 는 양육비 채무자), 담보제공기간 (담보 제공 기간 a 가 끝남), 신청 (x 는 법원에 대한 신청), 양육비채권자 (x 는 양육비 채권자)
-    cond := fun w (x, y, z, i, a, e) => ((«양육비채무자» w y i) ∧ ((«제1항담보의무» w y i) ∨ («제2항담보의무» w y i)) ∧ («담보제공기간» w a y) ∧ ¬ («담보제공/3» w y i a) ∧ («신청» w e) ∧ Sym.«행위자» w e z ∧ («양육비채권자» w z i))
+    cond := fun w (x, y, z, i, a, e) => ((«양육비채무자» w y i) ∧ ((«□담보의무» (.ref "L001206.A63_3.P1") w y i) ∨ («□담보의무» (.ref "L001206.A63_3.P2") w y i)) ∧ («담보제공기간» w a y) ∧ ¬ («담보제공/3» w y i a) ∧ («신청» w e) ∧ Sym.«행위자» w e z ∧ («양육비채권자» w z i))
     --| 행위: 명령 (x 는 명령 (재판장·수명법관 등의 재판)), 일시금지급 (사건 e 는 양육비 일시금 지급 명령)
     act := fun w (x, y, z, i, a, e) => (∃ e2 : Entity, ((«명령» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ (∃ auto12 : Entity, ((«일시금지급/1» w auto12) ∧ Sym.«내용» w e2 auto12)) ∧ Sym.«대상» w e2 i)) }
 
@@ -2788,14 +2766,14 @@ def A67.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 수검명령 (x 가 사람 k 에게 제29조 수검 명령을 내림), 제재받음 (사람 x 가 사건 e 로 제1항 과태료 제재를 받음), 정당한이유없음 (사람 x 가 의무 y 를 이행하지 아니함에 정당한 이유가 없음)
     cond := fun w (x, k, c) => (∃ e : Entity, ((«수검명령» w x k) ∧ («제재받음» w k e) ∧ (OT.evaluative "정당한 이유 없이" "L001206.A64.P1" w k)))
     --| 행위: 감치명령 (x 는 가정법원이 의무자에게 명하는 감치), 감치기간30일범위 (감치 기간이 30일의 범위 안에서 정해짐 (의무 이행 때까지))
-    act := fun w (x, k, c) => (∃ c : Entity, ((«감치명령/2» w c k) ∧ Sym.«행위자» w c x ∧ Sym.«대상» w c k ∧ («감치기간30일범위» w c))) }
+    act := fun w (x, k, c) => (∃ c : Entity, ((«감치명령/2» w c k) ∧ Sym.«행위자» w c x ∧ Sym.«대상» w c k ∧ («감치기간□범위» (.period { days := 30 }) w c))) }
 
 --| 가사소송법 · L001206.A67.P3 · 규범 N3 (permission)
 def A67.N3 : NormB (Entity) :=
   { src := "L001206.A67.P3"
     kind := .permission
     --| 주체: 제2항결정 (x 는 제2항의 감치 결정)
-    subject := fun w d => (∃ b : Entity, ((«제2항결정» w b) ∧ Sym.«대상» w b d))
+    subject := fun w d => (∃ b : Entity, ((«□결정» (.ref "L001206.A67.P2") w b) ∧ Sym.«대상» w b d))
     --| 조건: -
     cond := fun w d => True
     --| 행위: 즉시항고가능 (결정 x 에 대하여 즉시항고가 가능)
@@ -2811,7 +2789,7 @@ def A67_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제3자 (x 는 부부가 아닌 제3자), 제출명령 (법원 x 가 사람 y 에게 문서·물건 제출을 명하는 사건), 제출명령위반 (x 가 정당한 사유 없이 제출명령 e 에 따르지 아니함), 정당한사유없음제출 (x 가 제출명령 y 를 정당한 사유 없이 따르지 않음)
     cond := fun w (x, y, e) => ((«제3자» w y) ∧ («제출명령/3» w e x y) ∧ («제출명령위반» w y e) ∧ (Sym.evaluative2 "정당한 사유 없이" "L001206.A67_2" w y e))
     --| 행위: 과태료200만원이하 (x 는 과태료 부과 대상이며 상한이 200만원 이하인 과태료), 과태료부과결정 (법원 x 가 결정 e 로 y 에게 과태료를 부과하는 행위)
-    act := fun w (x, y, e) => (∃ e2 : Entity, (∃ d : Entity, ((«과태료200만원이하» w d) ∧ («과태료부과결정/3» w e2 x y) ∧ Sym.«대상» w e2 d))) }
+    act := fun w (x, y, e) => (∃ e2 : Entity, (∃ d : Entity, ((«과태료□» (.bound .le (.money 2000000)) w d) ∧ («과태료부과결정/3» w e2 x y) ∧ Sym.«대상» w e2 d))) }
 
 --| 가사소송법 · L001206.A67_2 · 규범 N2 (permission)
 --| 이 결정에 대한 즉시항고 허용
@@ -2835,7 +2813,7 @@ def A68.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 명령받음 (사람 y 가 명령 x 를 받음 (제63조의3제4항 또는 제64조의 명령))
     cond := fun w (x, y, m) => ((«명령받음» w y m) ∧ (∃ e : Entity, («불이행» w e y m)) ∧ («권리자신청» w x))
     --| 행위: 감치명령 (x 는 가정법원이 의무자에게 명하는 감치), 감치30일범위 (감치 x 는 30일의 범위 안에서 정해짐), 감치기간 (감치 x 의 기간이 30일 범위 내 의무이행 시까지)
-    act := fun w (x, y, m) => (∃ d : Entity, ((«감치명령» w d) ∧ Sym.«행위자» w d x ∧ Sym.«대상» w d y ∧ («감치30일범위» w d) ∧ («감치기간» w d m)))
+    act := fun w (x, y, m) => (∃ d : Entity, ((«감치명령» w d) ∧ Sym.«행위자» w d x ∧ Sym.«대상» w d y ∧ («감치□범위» (.period { days := 30 }) w d) ∧ («감치기간» w d m)))
     --| 면제: 정기금지급의무 (x 는 금전의 정기적 지급 의무), 정당한이유부재 (정당한 이유 없이), 유아인도의무 (x 는 유아의 인도 의무), 과태료제재 (사건 e 로 사람 y 가 제67조제1항 제재를 받음), 기한내불이행 (30일 이내에), 일시금지급명령 (명령 x 는 양육비 일시금 지급명령 (사람 y 에 대한)), 정당한사유부재 (정당한 사유 없이)
     exempt := fun w (x, y, m) => (¬ ((«정기금지급의무» w y) ∧ (Sym.evaluative2 "정당한 이유 없이" "L001206.A68.P1.I1" w y m)) ∧ ¬ ((«유아인도의무» w y) ∧ («과태료제재» w y m) ∧ (Sym.timely "30일 이내에" "L001206.A68.P1.I2" w y m)) ∧ ¬ ((«일시금지급명령» w m y) ∧ (Sym.evaluative2 "정당한 사유 없이" "L001206.A68.P1.I3" w y m))) }
 
@@ -2870,7 +2848,8 @@ def A67_3 : SanctionB :=
     --| 부과 요건: 재산목록제출 (사람 x 가 재산목록 y 를 제출함), 거짓재산목록 (x 는 사실과 다른 내용이 담긴 재산목록)
     trigger := fun w x => (∃ y : Entity, ((«재산목록제출» w x y) ∧ («거짓재산목록» w y)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 가사소송법 · L001206.A67_4 · 과태료 (필수, 법원)
 def A67_4 : SanctionB :=
@@ -2880,7 +2859,8 @@ def A67_4 : SanctionB :=
     --| 부과 요건: 조회받음 (기관 x 가 사건 e 에서 제48조의3제2항 준용 민사집행법 제74조 조회를 받음), 거짓자료제출 (x 가 사건 e 에서 거짓 자료를 제출함), 자료제출거부 (x 가 사건 e 에서 조회에 따른 자료 제출을 거부함), 정당한사유없음 (정당한 사유 없이)
     trigger := fun w x => (∃ e : Entity, ((«조회받음» w x e) ∧ ((«거짓자료제출» w x e) ∨ («자료제출거부» w x e)) ∧ ¬ (OT.evaluative "정당한 사유 없이" "L001206.A63_2.P1" w e)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 --| 가사소송법 · L001206.A72 · 형벌 (필수, 법원)
 def A72 : SanctionB :=
@@ -2890,7 +2870,8 @@ def A72 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ a i k : Entity, (Sym.NormB.violatedBy A10.N1 w (x, i, k, a)))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 1000000))), ("금고", (.bound .le (.period { years := 2 })))] }
 
 --| 가사소송법 · L001206 · 형벌 (필수, 법원)
 def A73 : SanctionB :=

@@ -763,7 +763,8 @@ def A16.P1.I1 : SanctionB :=
     --| 부과 요건: 거짓부정지정 (사건 e 로 x 가 거짓 또는 부정한 방법으로 제12조제1항의 지정을 받음)
     trigger := fun w x => (∃ e : Entity, («거짓부정지정» w e x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 고령친화산업 진흥법 · L010358.A16.P1.I2 · 과태료 (필수, 관계중앙행정기관의 장)
 def A16.P1.I2 : SanctionB :=
@@ -773,6 +774,7 @@ def A16.P1.I2 : SanctionB :=
     --| 부과 요건: 우수제품표시위반 (사건 e 로 x 가 제14조를 위반하여 우수제품 표시를 사용함)
     trigger := fun w x => (∃ e : Entity, («우수제품표시위반» w e x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L010358

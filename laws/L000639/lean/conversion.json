@@ -1,28 +1,40 @@
 {
  "entries": [
   {
-   "ident": "T100bunui10miman",
-   "term": "<<100분의10미만>>"
-  },
-  {
-   "ident": "T100bunui50miman",
-   "term": "<<100분의50미만>>"
-  },
-  {
-   "ident": "T30ilinae",
-   "term": "<<30일이내>>"
-  },
-  {
-   "ident": "T3nyeonisang",
-   "term": "<<3년이상>>"
-  },
-  {
    "ident": "T5geupisanggongmuwon",
    "term": "<<5급이상공무원>>"
   },
   {
    "ident": "T5geupisangilbanjik",
    "term": "<<5급이상일반직>>"
+  },
+  {
+   "ident": "Q",
+   "term": "<<□>>"
+  },
+  {
+   "ident": "QDeungrokgeobu",
+   "term": "<<□등록거부>>"
+  },
+  {
+   "ident": "QSayu",
+   "term": "<<□사유>>"
+  },
+  {
+   "ident": "QEopmu",
+   "term": "<<□업무>>"
+  },
+  {
+   "ident": "QEttareunsemujamunsamuso",
+   "term": "<<□에따른세무자문사무소>>"
+  },
+  {
+   "ident": "QJoe",
+   "term": "<<□죄>>"
+  },
+  {
+   "ident": "QJunyong",
+   "term": "<<□준용>>"
   },
   {
    "ident": "Gadam",
@@ -365,8 +377,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan3gaewolisang",
-   "term": "<<기간3개월이상>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Giganjijeongmyeongryeong",
@@ -2161,22 +2173,6 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je12jojunyong",
-   "term": "<<제12조준용>>"
-  },
-  {
-   "ident": "Je14jojunyong",
-   "term": "<<제14조준용>>"
-  },
-  {
-   "ident": "Je17jojunyong",
-   "term": "<<제17조준용>>"
-  },
-  {
-   "ident": "Je19joui7eopmu",
-   "term": "<<제19조의7업무>>"
-  },
-  {
    "ident": "Je1chasiheom",
    "term": "<<제1차시험>>"
   },
@@ -2185,36 +2181,8 @@
    "term": "<<제1차합격>>"
   },
   {
-   "ident": "Je1hangjinggye",
-   "term": "<<제1항징계>>"
-  },
-  {
-   "ident": "Je22joui2je3hojoe",
-   "term": "<<제22조의2제3호죄>>"
-  },
-  {
    "ident": "Je2chasiheom",
    "term": "<<제2차시험>>"
-  },
-  {
-   "ident": "Je2hangettareunsemujamunsamuso",
-   "term": "<<제2항에따른세무자문사무소>>"
-  },
-  {
-   "ident": "Je3hangdeungrokgeobu",
-   "term": "<<제3항등록거부>>"
-  },
-  {
-   "ident": "Je4josayu",
-   "term": "<<제4조사유>>"
-  },
-  {
-   "ident": "Je6jojunyong",
-   "term": "<<제6조준용>>"
-  },
-  {
-   "ident": "Je7joui2junyong",
-   "term": "<<제7조의2준용>>"
   },
   {
    "ident": "Jegongyaksok",
@@ -2489,8 +2457,8 @@
    "term": "<<처분일>>"
   },
   {
-   "ident": "Cheobunhu2nyeongyeonggwa",
-   "term": "<<처분후2년경과>>"
+   "ident": "CheobunhuQGyeonggwa",
+   "term": "<<처분후□경과>>"
   },
   {
    "ident": "Cheombu",

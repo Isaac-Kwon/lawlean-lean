@@ -16,6 +16,10 @@ opaque «업무검사/1» : World → Entity → Prop
 opaque «작성/3» : World → Entity → Entity → Entity → Prop
 opaque «제출/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
+
 opaque «재단법인한국지방행정연구원» : World → Entity → Prop
 
 opaque «연구조사실시» : World → Entity → Entity → Prop
@@ -135,12 +139,6 @@ opaque «임직원» : World → Entity → Entity → Prop
 opaque «징역» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
-
-opaque «제9조위반» : World → Entity → Prop
-
-opaque «징역2년이하» : World → Entity → Prop
-
-opaque «벌금200만원이하» : World → Entity → Prop
 
 --| 한국지방행정연구원 육성법 · L001107.A9 · 정의 «재직자»
 def «재직자» : World → Entity → Prop :=
@@ -320,10 +318,10 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
 def A10 : SanctionB :=
   { src := "L001107", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 제9조위반 (x 는 제9조(비밀 엄수 의무)를 위반한 사람)
-    subject := fun w x => («제9조위반» w x)
+    subject := fun w x => («□위반» (.ref "L001107.A9") w x)
     --| 부과 요건: 제9조위반 (x 는 제9조(비밀 엄수 의무)를 위반한 사람)
-    trigger := fun w x => («제9조위반» w x)
-    capOk := fun w x m => ((«징역2년이하» w x) → m ≤ 0) ∧ ((«벌금200만원이하» w x) → m ≤ 2000000)
+    trigger := fun w x => («□위반» (.ref "L001107.A9") w x)
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 2 })) w x) → m ≤ 0) ∧ ((«벌금□» (.bound .le (.money 2000000)) w x) → m ≤ 2000000)
     violates := [] }
 
 end Lawlean.Sym.L001107

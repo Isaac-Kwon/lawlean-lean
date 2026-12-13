@@ -1,0 +1,202 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "index": 2,
+  "typed": 8,
+  "typed_denotes": 1,
+  "typed_generic": 7
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 1
+      }
+     }
+    ]
+   ],
+   "id": "A41.N1",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L009280.A41",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제7조심의",
+   "owner": "A6.N2",
+   "src": "L009280.A6.P2",
+   "status": "typed",
+   "stem": "□심의",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009280.A7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항설립",
+   "owner": "A20.N2",
+   "src": "L009280.A20.P2",
+   "status": "typed",
+   "stem": "□설립",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009280.A20.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "회계연도종료후3개월이내",
+   "owner": "A20_2.N4",
+   "src": "L009280.A20_2.P4",
+   "status": "typed",
+   "stem": "회계연도종료후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "미운영1년",
+   "owner": "A21.N6",
+   "src": "L009280.A21.P4",
+   "status": "typed",
+   "stem": "미운영□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수10",
+   "owner": "A29_2.N1",
+   "src": "L009280.A29_2.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수50",
+   "owner": "A29_2.N1",
+   "src": "L009280.A29_2.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "5명이하",
+   "owner": "A29_4.N1",
+   "src": "L009280.A29_4.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 5,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항요건",
+   "owner": "A33_4.N2",
+   "src": "L009280.A33_4.P2",
+   "status": "typed",
+   "stem": "□요건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009280.A33_4.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제37조제1항본문위반",
+   "owner": "A38.N1",
+   "src": "L009280.A38.P1",
+   "status": "typed",
+   "stem": "□본문위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009280.A37.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제37조제1항본문위반",
+   "owner": "A38.N1",
+   "src": "L009280.A38.P1",
+   "status": "typed",
+   "stem": "□본문위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009280.A37.P1"
+    }
+   ]
+  }
+ ]
+}

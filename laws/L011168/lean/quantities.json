@@ -1,0 +1,288 @@
+{
+ "counts": {
+  "ceilings_agree": 2,
+  "index": 2,
+  "ordinal": 1,
+  "ref_unresolved": 1,
+  "typed": 9,
+  "typed_denotes": 1,
+  "typed_generic": 8
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A53.I1",
+   "model_won": [
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L011168.A53.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 20000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 2
+      }
+     }
+    ]
+   ],
+   "id": "A53.I2",
+   "model_won": [
+    20000000
+   ],
+   "rule_won": [
+    20000000
+   ],
+   "src": "L011168.A53.I2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사망일로부터3년경과",
+   "owner": "A11.N3",
+   "src": "L011168.A11.P3",
+   "status": "typed",
+   "stem": "사망일로부터□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제12조대상사망자",
+   "owner": "A13.N1",
+   "src": "L011168.A13.P1",
+   "status": "typed",
+   "stem": "□대상사망자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011168.A12"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "사망3년경과",
+   "owner": "A15.N3",
+   "src": "L011168.A15.P3",
+   "status": "typed",
+   "stem": "사망□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "지체없이14일내",
+   "owner": "A16.N3",
+   "src": "L011168.A16.P2",
+   "status": "typed",
+   "stem": "지체없이□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "사망후3년경과",
+   "owner": "A18.N4",
+   "src": "L011168.A18.P4",
+   "status": "typed",
+   "stem": "사망후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "상시근로자20명미만",
+   "owner": "A31.N2",
+   "src": "L011168.A31.P2",
+   "status": "typed",
+   "stem": "상시근로자□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "n": 20,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제1호해당",
+   "owner": "A32.N1",
+   "ref": {
+    "item": 1
+   },
+   "src": "L011168.A32.P1",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "석면량누계1만톤이상",
+   "owner": "A33.N1",
+   "src": "L011168.A33.P1",
+   "status": "typed",
+   "stem": "석면량누계□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 1,
+      "num": 10000,
+      "t": "amount",
+      "unit": "t"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일이내",
+   "owner": "A37.N1",
+   "src": "L011168.A37.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간30일이하",
+   "owner": "A37.N1",
+   "src": "L011168.A37.P1",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "전문제3자",
+   "owner": "A37.N4",
+   "src": "L011168.A37.P2.I3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A47_2.N5",
+   "src": "L011168.A47_2.P2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수3",
+   "owner": "A47_2.N6",
+   "src": "L011168.A47_2.P3",
+   "status": "index"
+  }
+ ]
+}

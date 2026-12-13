@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001861
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «결격사유자» : World → Entity → Prop
 opaque «고려» : World → Entity → Entity → Prop
 opaque «고용노동부장관» : World → Entity → Prop
@@ -39,7 +38,6 @@ opaque «저당권자/1» : World → Entity → Prop
 opaque «저당설정/1» : World → Entity → Prop
 opaque «전부양도/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제1항제1호사업» : World → Entity → Prop
 opaque «조치/1» : World → Entity → Prop
 opaque «지급» : World → Entity → Prop
 opaque «지급순서» : World → Entity → Prop
@@ -56,6 +54,9 @@ opaque «필요한경우» : World → Entity → Prop
 opaque «한도» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «효율수립추진목적» : World → Entity → Prop
+
+opaque «□미행사» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -868,7 +869,7 @@ def A19.N1 : NormB (Entity) :=
     --| 주체: 석탄가공업자 (x 는 석탄가공업을 영위하는 자)
     subject := fun w x => ((«석탄가공업자» w x) ∨ («결격사유자» w x))
     --| 조건: 피성년후견인 (x 는 성년후견개시의 심판을 받은 사람), 파산선고 (x 는 파산선고를 받은 자), 복권 (x 는 복권된 자), 이법위반 (x 가 이 법(석탄산업법)을 위반한 행위 i), 실형선고 (x 가 징역의 실형을 선고받음 (사건 a)), 집행종료 (징역 실형의 집행이 끝남 또는 면제됨 (사건 a)), 집행유예선고 (x 가 이 법 위반으로 징역형의 집행유예를 선고받음), 유예기간중 (x 가 집행유예의 유예기간 중에 있음), 등록취소 (사건 e 가 개체 x 의 석탄가공업 등록을 취소함 (제21조제1항)), 결격등록취소 (등록 취소가 제19조제1호·제2호 결격사유로 인한 것임), 대표자 (x 는 법인 y 의 대표자), 결격사유해당 (x 가 제19조 제1호~제5호 중 어느 하나에 해당함)
-    cond := fun w x => (∃ y : Entity, ((«피성년후견인» w x) ∨ ((«파산선고» w x) ∧ ¬ («복권» w x)) ∨ ((«이법위반» w y x) ∧ («실형선고» w y x) ∧ ¬ («집행종료» w y x) ∧ ¬ («집행유예선고» w y x)) ∨ ((«집행유예선고» w x y) ∧ («유예기간중» w x)) ∨ ((«등록취소» w x y) ∧ ¬ («결격등록취소» w x) ∧ (∃ auto2 : Entity, ((«2년» w auto2) ∧ («기간경과» w x auto2)))) ∨ (∃ z : Entity, ((«대표자» w z x) ∧ («결격사유해당» w z x)))))
+    cond := fun w x => (∃ y : Entity, ((«피성년후견인» w x) ∨ ((«파산선고» w x) ∧ ¬ («복권» w x)) ∨ ((«이법위반» w y x) ∧ («실형선고» w y x) ∧ ¬ («집행종료» w y x) ∧ ¬ («집행유예선고» w y x)) ∨ ((«집행유예선고» w x y) ∧ («유예기간중» w x)) ∨ ((«등록취소» w x y) ∧ ¬ («결격등록취소» w x) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 2 })) ∧ («기간경과» w x auto2)))) ∨ (∃ z : Entity, ((«대표자» w z x) ∧ («결격사유해당» w z x)))))
     --| 행위: 석탄가공업등록 (사건 e 가 개체 x 의 석탄가공업 등록에 관한 행위)
     act := fun w x => (∀ e : Entity, ((«석탄가공업등록/1» w e) → ¬ Sym.«행위자» w e x)) }
 
@@ -1216,7 +1217,7 @@ def A27.N2 : NormB (Entity × Entity) :=
     --| 행위: 지원가능 (사업비 일부 x 를 광업 y 에 지원할 수 있음 (제1항제1호 사업 한정))
     act := fun w (x, y) => («지원가능» w x y)
     --| 면제: -
-    exempt := fun w (x, y) => ¬ (∃ z : Entity, ((«제1항제1호사업» w z) ∧ Sym.«대상» w z y)) }
+    exempt := fun w (x, y) => ¬ (∃ z : Entity, ((«□사업» (.ref "L001861.A27.P1.I1") w z) ∧ Sym.«대상» w z y)) }
 
 --| 석탄산업법 · L001861.A27.P3 · 규범 N3 (permission)
 def A27.N3 : NormB (Entity × Entity × Entity) :=
@@ -1376,7 +1377,7 @@ def A39_3.N8 : NormB (Entity × Entity) :=
     --| 주체: 퇴직근로자 (y 는 광산 k 의 퇴직근로자)
     subject := fun w (y, c) => («퇴직근로자/1» w y)
     --| 조건: 청구권 (y 가 폐광대책비 지급을 청구할 권리), 5년미행사 (5년 동안 행사하지 아니하면)
-    cond := fun w (y, c) => ((«청구권» w y c) ∧ (Sym.evaluative2 "5년 동안 행사하지 아니하면" "L001861.A39_3.P5" w y c))
+    cond := fun w (y, c) => ((«청구권» w y c) ∧ («□미행사» (.period { years := 5 }) w y c))
     --| 행위: 시효완성 (x 는 시효 완성), 소멸 (x 는 소멸한다), 청구권 (y 가 폐광대책비 지급을 청구할 권리)
     act := fun w (y, c) => ((«시효완성» w c) ∧ ((«소멸» w c) ∧ («청구권» w y c))) }
 
@@ -1690,7 +1691,8 @@ def A44.I1 : SanctionB :=
     --| 부과 요건: 인접광구사용방해 (x 가 사건 e 로 인접광구의 사용을 방해한 행위)
     trigger := fun w x => (∃ e : Entity, («인접광구사용방해» w x e))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 석탄산업법 · L001861.A44.I2 · 형벌 (필수, 법원)
 def A44.I2 : SanctionB :=
@@ -1700,7 +1702,8 @@ def A44.I2 : SanctionB :=
     --| 부과 요건: 검사거부방해기피 (x 가 사건 e 로 제25조제3항 검사를 거부·방해 또는 기피한 행위)
     trigger := fun w x => (∃ e : Entity, («검사거부방해기피» w x e))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 석탄산업법 · L001861.A44.I3 · 형벌 (필수, 법원)
 def A44.I3 : SanctionB :=
@@ -1710,7 +1713,8 @@ def A44.I3 : SanctionB :=
     --| 부과 요건: 융자석탄양도담보 (x 가 사건 e 로 융자받은 자금으로 구입한 석탄을 양도하거나 담보로 제공한 행위)
     trigger := fun w x => (∃ e : Entity, («융자석탄양도담보» w x e))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 석탄산업법 · L001861 · 간주 «채굴권 존속»
 def A39_5 : Deeming :=

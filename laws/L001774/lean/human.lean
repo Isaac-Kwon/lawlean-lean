@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001774
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
-opaque «5년마다» : World → Entity → Prop
 opaque «거짓과장표시광고/1» : World → Entity → Prop
 opaque «검증결과사실상이» : World → Entity → Entity → Prop
 opaque «경고/1» : World → Entity → Prop
@@ -159,6 +156,20 @@ opaque «환경표지» : World → Entity → Prop
 opaque «환경표지등인증자» : World → Entity → Prop
 opaque «환경표지유사표시» : World → Entity → Prop
 opaque «환경표지인증/1» : World → Entity → Prop
+
+opaque «□마다» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□위반우려» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제1호사유» : World → Entity → Prop
+
+opaque «제2호사유» : World → Entity → Prop
+
+opaque «제3호사유» : World → Entity → Prop
+
+opaque «제4호사유» : World → Entity → Prop
+
+opaque «제5호사유» : World → Entity → Prop
 
 opaque «관리보전» : World → Entity → Entity → Prop
 
@@ -785,16 +796,6 @@ opaque «등록취소» : World → Entity → Entity → Prop
 
 opaque «사유해당» : World → Entity → Entity → Prop
 
-opaque «제1호사유» : World → Entity → Prop
-
-opaque «제2호사유» : World → Entity → Prop
-
-opaque «제3호사유» : World → Entity → Prop
-
-opaque «제4호사유» : World → Entity → Prop
-
-opaque «제5호사유» : World → Entity → Prop
-
 opaque «지도점검» : World → Entity → Entity → Prop
 
 opaque «자료제출요구» : World → Entity → Entity → Prop
@@ -902,8 +903,6 @@ opaque «표시광고사항» : World → Entity → Prop
 opaque «자료요청» : World → Entity → Entity → Prop
 
 opaque «실증필요» : World → Entity → Prop
-
-opaque «제16조의10위반우려» : World → Entity → Entity → Prop
 
 opaque «자료제출기한» : World → Entity → Entity → Prop
 
@@ -2090,7 +2089,7 @@ def A10.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 지정기간 (센터 x 의 지정기간 y)
-    act := fun w x => (∃ auto11 : Entity, ((«5년» w auto11) ∧ («지정기간» w x auto11))) }
+    act := fun w x => (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.period { years := 5 })) ∧ («지정기간» w x auto11))) }
 
 --| 환경기술 및 환경산업 지원법 · L001774.A10.P3 · 규범 N4 (power)
 --| 5년 단위 재지정, 종합평가 전제
@@ -2684,7 +2683,7 @@ def A16_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관이다)
     subject := fun w (x, y, a) => («기후에너지환경부장관» w x)
     --| 조건: 지정취소이후 (개체 y 가 취소일 a 이후 상태에 있음 (지정취소된 자 또는 실질적 동일성 인정되는 자)), 3년경과 (사건 a 로부터 3년이 지나지 아니한 상태 (기간 3년))
-    cond := fun w (x, y, a) => ((«지정취소이후» w y a) ∧ (Sym.timely "취소된 날부터 3년이 지나지 아니한 경우" "L001774.A16_3.P2" w a a))
+    cond := fun w (x, y, a) => ((«지정취소이후» w y a) ∧ (Quantity.span .ge ({ years := 3 }) w a a))
     --| 행위: 지정 (사건 e: 기관 x 가 센터 y 를 녹색환경지원센터로 지정)
     act := fun w (x, y, a) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -2708,7 +2707,7 @@ def A16_6.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사이다)
     subject := fun w (x, y, e) => («시도지사» w x)
     --| 조건: 등록된환경컨설팅회사 (x 는 등록된 환경컨설팅회사이다), 제1호사유 (x 는 거짓 또는 부정한 방법으로 등록한 사유이다), 제2호사유 (x 는 임원이 제16조의4제2항 결격사유에 해당하는 사유이다), 제3호사유 (x 는 제16조의4제1항 인력요건을 갖추지 못하게 된 사유이다), 제4호사유 (x 는 등록증을 빌려 준 사유이다), 제5호사유 (x 는 등록일부터 1년 이내 업무 미개시 또는 1년 이상 업무실적 없음의 사유이다), 사유해당 (개체 x 가 사유 i 에 해당한다)
-    cond := fun w (x, y, e) => ((«등록된환경컨설팅회사» w y) ∧ (∃ i : Entity, (((«제1호사유» w i) ∨ («제2호사유» w i) ∨ («제3호사유» w i) ∨ («제4호사유» w i) ∨ («제5호사유» w i)) ∧ («사유해당» w y i))))
+    cond := fun w (x, y, e) => ((«등록된환경컨설팅회사» w y) ∧ (∃ i : Entity, (((«□사유» (.ref "L001774.A16_6.P1.I1") w i) ∨ («□사유» (.ref "L001774.A16_6.P1.I2") w i) ∨ («□사유» (.ref "L001774.A16_6.P1.I3") w i) ∨ («□사유» (.ref "L001774.A16_6.P1.I4") w i) ∨ («□사유» (.ref "L001774.A16_6.P1.I5") w i)) ∧ («사유해당» w y i))))
     --| 행위: 등록취소 (사건 e 는 개체 x 의 등록을 취소하는 처분이다), 지원중단 (x 가 y 에 대한 지원(제10조제2항)을 중단함)
     act := fun w (x, y, e) => (∃ e : Entity, (((«등록취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ ((«지원중단/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)))
     --| 면제: -
@@ -2863,7 +2862,7 @@ def A16_11.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관이다)
     subject := fun w (x, y, c) => («기후에너지환경부장관» w x)
     --| 조건: 제조업자등 (x 는 제조업자, 제조판매업자 또는 판매자(제조업자등)), 표시광고사항 (x 는 제품의 환경성과 관련된 표시·광고 사항이다), 제16조의10위반우려 (표시·광고 y 가 제16조의10제1항을 위반할 우려가 있다), 실증필요 (x 는 제16조의10제1항 위반 우려로 실증이 필요하다고 인정된 표시·광고 내용이다)
-    cond := fun w (x, y, c) => (∃ z : Entity, ((«제조업자등» w y) ∧ («표시광고사항» w c) ∧ («제16조의10위반우려» w c y) ∧ («실증필요» w c)))
+    cond := fun w (x, y, c) => (∃ z : Entity, ((«제조업자등» w y) ∧ («표시광고사항» w c) ∧ («□위반우려» (.ref "L001774.A16_10") w c y) ∧ («실증필요» w c)))
     --| 행위: 자료요청 (사건 e 로 기관이 상대 y 에게 자료 c 의 제출을 요청하였다)
     act := fun w (x, y, c) => (∃ e : Entity, ((«자료요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c)) }
 
@@ -3199,9 +3198,9 @@ def A22_2.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 유효기간 (지정 e 의 유효기간은 기간 x 이다), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w x => ((«유효기간/1» w x) ∧ (∃ auto23 : Entity, ((«3년» w auto23) ∧ («기한» w x auto23))))
+    act := fun w x => ((«유효기간/1» w x) ∧ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.period { years := 3 })) ∧ («기한» w x auto23))))
     --| 면제: 유효기간 (지정 e 의 유효기간은 기간 x 이다)
-    exempt := fun w x => (∃ d : Entity, ((«인증종료기한지정» w x d) ∧ («유효기간/1» w x) ∧ (∃ auto24 : Entity, ((«3년» w auto24) ∧ («이내» w x auto24))))) }
+    exempt := fun w x => (∃ d : Entity, ((«인증종료기한지정» w x d) ∧ («유효기간/1» w x) ∧ (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.period { years := 3 })) ∧ («이내» w x auto24))))) }
 
 --| 환경기술 및 환경산업 지원법 · L001774.A22_2.P2 · 규범 N2 (permission)
 --| 인증 유효기간 종료 전 신청
@@ -3225,7 +3224,7 @@ def A22_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 유효기간 (지정 e 의 유효기간은 기간 x 이다)
     cond := fun w (x, i) => (∃ e : Entity, ((«연장신청» w e) ∧ Sym.«대상» w e i ∧ («유효기간/1» w i)))
     --| 행위: 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i) => (∃ e : Entity, ((«연장» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ ((«인증기준충족» w i) ∨ («작성지침부합» w i)) ∧ (∃ auto25 : Entity, ((«3년» w auto25) ∧ («기한» w i auto25))))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«연장» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ ((«인증기준충족» w i) ∨ («작성지침부합» w i)) ∧ (∃ auto25 : Entity, ((Quantity.denotes w auto25 (.period { years := 3 })) ∧ («기한» w i auto25))))) }
 
 --| 환경기술 및 환경산업 지원법 · L001774.A22_2.P3 · 규범 N4 (constitutive)
 def A22_2.N4 : NormB (Entity × Entity) :=
@@ -3236,7 +3235,7 @@ def A22_2.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => (∃ e : Entity, ((«연장» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 행위: 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i) => (∃ auto26 : Entity, ((«3년» w auto26) ∧ («기한» w i auto26))) }
+    act := fun w (x, i) => (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.period { years := 3 })) ∧ («기한» w i auto26))) }
 
 --| 환경기술 및 환경산업 지원법 · L001774.A23.P1 · 규범 N1 (power)
 --| 제1호는 취소 의무(N1 단서 참조). 제2호 대통령령 사유와 제6호 부적합사유는 delegation 으로 처리
@@ -3315,7 +3314,7 @@ def A24.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 이행실적 (x 는 환경표지등 제거에 관한 이행실적 기록), 인증취소처분 (x 는 제23조에 따라 환경표지 인증이 취소된 처분 대상자), 기후에너지환경부장관 (x 는 기후에너지환경부장관이다), 제거 (e 는 개체 y 의 환경표지등을 제거하는 사건), 기후에너지환경부령으로정함
     cond := fun w (x, i, e, a) => (∃ y : Entity, ((«이행실적» w i) ∧ («인증취소처분» w x) ∧ («기후에너지환경부장관» w y) ∧ («제거» w a x) ∧ («기후에너지환경부령으로정함» w a)))
     --| 행위: 제출 (사건 e 로 개체 y 를 제출하였다), 기한30일내 (30일 내에)
-    act := fun w (x, i, e, a) => (∃ y : Entity, (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e i ∧ (Sym.timely "30일 내에" "L001774.A24" w a e)))) }
+    act := fun w (x, i, e, a) => (∃ y : Entity, (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e i ∧ (Quantity.span .le ({ days := 30 }) w a e)))) }
 
 --| 환경기술 및 환경산업 지원법 · L001774.A24_2.P1 · 규범 N1 (permission)
 --| 상대방 결속은 체결 사건의 당사자로 표현
@@ -3413,7 +3412,7 @@ def A27.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, p, e) => True
     --| 행위: 환경기술인력육성계획 (x 는 환경기술인력 육성계획 (5년마다 수립)), 수립 (e 는 녹색분류체계 c 의 수립 행위)
-    act := fun w (x, p, e) => (∃ p e2 : Entity, ((«환경기술인력육성계획» w p) ∧ («수립/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 p ∧ (∃ auto28 : Entity, ((«5년마다» w auto28) ∧ («주기» w e2 auto28))))) }
+    act := fun w (x, p, e) => (∃ p e2 : Entity, ((«환경기술인력육성계획» w p) ∧ («수립/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 p ∧ (∃ auto28 : Entity, ((«□마다» (.period { years := 5 }) w auto28) ∧ («주기» w e2 auto28))))) }
 
 --| 환경기술 및 환경산업 지원법 · L001774.A27 · 규범 N2 (obligation)
 --| 병렬 2/2; 시책의 내용이 교육 강화와 확보·관리 둘을 포함함

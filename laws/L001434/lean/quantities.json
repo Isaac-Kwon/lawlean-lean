@@ -1,0 +1,116 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 6,
+  "typed_denotes": 5,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수25",
+   "owner": "A5.N1",
+   "src": "L001434.A5.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기간이내5년",
+   "owner": "A9.N5",
+   "src": "L001434.A9.P3",
+   "status": "typed",
+   "stem": "기간이내□",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "출입국관리법제69조",
+   "owner": "A21.N1",
+   "src": "L001434.A21",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001707.A69"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "출입국관리법제73조",
+   "owner": "A21.N1",
+   "src": "L001434.A21",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001707.A73"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "출입국관리법제73조의2",
+   "owner": "A21.N1",
+   "src": "L001434.A21",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001707.A73_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "출입국관리법제74조",
+   "owner": "A21.N1",
+   "src": "L001434.A21",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001707.A74"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "출입국관리법제76조",
+   "owner": "A21.N1",
+   "src": "L001434.A21",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001707.A76"
+    }
+   ]
+  }
+ ]
+}

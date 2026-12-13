@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L015044
 open Lawlean Lawlean.Sym
 
-opaque «15일이내» : World → Entity → Prop
 opaque «감면» : World → Entity → Prop
 opaque «공급원활/1» : World → Entity → Prop
 opaque «관계인» : World → Entity → Prop
@@ -99,6 +98,8 @@ opaque «확정/1» : World → Entity → Prop
 opaque «회계관계직원임명» : World → Entity → Prop
 opaque «회계관계직원임명가능/1» : World → Entity → Prop
 opaque «회신기간» : World → Entity → Prop
+
+opaque «□해당기업» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -433,8 +434,6 @@ opaque «신용보증기관» : World → Entity → Prop
 opaque «필요자금» : World → Entity → Prop
 
 opaque «사용료대부료감면» : World → Entity → Prop
-
-opaque «제8항해당기업» : World → Entity → Prop
 
 opaque «검증» : World → Entity → Prop
 
@@ -1656,7 +1655,7 @@ def A15.N14 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국))
     subject := fun w (x, y, e) => («국가» w x)
     --| 조건: 지방자치단체 (x 는 지방자치단체), 제8항해당기업 (x 는 제8항에 따라 자금 지원을 받는 지방자치단체)
-    cond := fun w (x, y, e) => (∃ y : Entity, ((«지방자치단체» w y) ∧ («제8항해당기업» w y)))
+    cond := fun w (x, y, e) => (∃ y : Entity, ((«지방자치단체» w y) ∧ («□해당기업» (.ref "L015044.A15.P8") w y)))
     --| 행위: 지원 (사건 e 에서 행위자가 개체 c 를 지원한다)
     act := fun w (x, y, e) => (∃ e : Entity, ((«지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 
@@ -2010,7 +2009,7 @@ def A27.N5 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (y, i) => (∃ e : Entity, ((«요청받음» w e y) ∧ Sym.«대상» w e i))
     --| 행위: 처리계획회신 (인허가권자 x 가 처리계획을 산업통상부장관에게 회신), 산업통상부장관 (x 는 산업통상부장관)
-    act := fun w (y, i) => (∃ e : Entity, ((∃ auto10 : Entity, ((«산업통상부장관» w auto10) ∧ («처리계획회신» w e y auto10))) ∧ (∃ auto11 : Entity, ((«15일이내» w auto11) ∧ («기한» w e auto11))))) }
+    act := fun w (y, i) => (∃ e : Entity, ((∃ auto10 : Entity, ((«산업통상부장관» w auto10) ∧ («처리계획회신» w e y auto10))) ∧ (∃ auto11 : Entity, ((Quantity.denotes w auto11 (.bound .le (.period { days := 15 }))) ∧ («기한» w e auto11))))) }
 
 --| 반도체산업 경쟁력 강화 및 지원에 관한 특별법 · L015044.A27.P3 · 규범 N6 (constitutive)
 def A27.N6 : NormB (Entity × Entity) :=
@@ -2034,7 +2033,7 @@ def A27.N7 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (y, i) => (∃ e : Entity, («처리계획제출» w e y))
     --| 행위: 처리결과통보 (인허가권자 x 가 처리결과를 사업시행자에게 통보), 사업시행자 (반도체클러스터 사업을 시행하는 자)
-    act := fun w (y, i) => (∃ e : Entity, ((∃ auto14 : Entity, ((«사업시행자» w auto14) ∧ («처리결과통보» w e y auto14))) ∧ Sym.«대상» w e i ∧ (∃ auto15 : Entity, ((«15일이내» w auto15) ∧ («기한» w e auto15)))))
+    act := fun w (y, i) => (∃ e : Entity, ((∃ auto14 : Entity, ((«사업시행자» w auto14) ∧ («처리결과통보» w e y auto14))) ∧ Sym.«대상» w e i ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.bound .le (.period { days := 15 }))) ∧ («기한» w e auto15)))))
     --| 면제: 불가피연장사유 (불가피한 연장 사유)
     exempt := fun w (y, i) => ((OT.evaluative "불가피한 연장 사유" "L015044.A27.P4" w i) ∧ («연장요청» w i)) }
 

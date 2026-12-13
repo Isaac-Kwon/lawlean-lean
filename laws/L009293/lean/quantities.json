@@ -1,0 +1,127 @@
+{
+ "counts": {
+  "typed": 7,
+  "typed_denotes": 1,
+  "typed_generic": 6
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항지표충분고려",
+   "owner": "A5_2.N3",
+   "src": "L009293.A5_2.P2",
+   "status": "typed",
+   "stem": "□지표충분고려",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009293.A5_2.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항에따라받음",
+   "owner": "A12.N3",
+   "src": "L009293.A12.P3",
+   "status": "typed",
+   "stem": "□에따라받음",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009293.A12.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일이내",
+   "owner": "A12.N3",
+   "src": "L009293.A12.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 30,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년주기",
+   "owner": "A19.N1",
+   "src": "L009293.A19",
+   "status": "typed",
+   "stem": "□주기",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항처분사업조정요청",
+   "owner": "A21.N2",
+   "src": "L009293.A21.P2",
+   "status": "typed",
+   "stem": "□처분사업조정요청",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009293.A21.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항처분사업조정요청",
+   "owner": "A21.N2",
+   "src": "L009293.A21.P2",
+   "status": "typed",
+   "stem": "□처분사업조정요청",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009293.A21.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항조정",
+   "owner": "A21.N3",
+   "src": "L009293.A21.P3",
+   "status": "typed",
+   "stem": "□조정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009293.A21.P1"
+    }
+   ]
+  }
+ ]
+}

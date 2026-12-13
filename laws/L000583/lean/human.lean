@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000583
 open Lawlean Lawlean.Sym
 
-opaque «6개월이내» : World → Entity → Entity → Prop
-opaque «6개월이내/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «공익사업행함/1» : World → Entity → Prop
 opaque «관련» : World → Entity → Entity → Prop
@@ -56,6 +54,8 @@ opaque «해당» : World → Entity → Entity → Prop
 opaque «허가/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 opaque «화재방지성능인증서/1» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -106,10 +106,6 @@ opaque «영업정지» : World → Entity → Entity → Prop
 opaque «결격사유해당» : World → Entity → Entity → Prop
 
 opaque «화재방지인증서미제출» : World → Entity → Entity → Prop
-
-opaque «제12조3항위반판매» : World → Entity → Entity → Prop
-
-opaque «제25조위반» : World → Entity → Entity → Prop
 
 opaque «법위반» : World → Entity → Entity → Prop
 
@@ -260,8 +256,6 @@ opaque «포장내용물변경판매» : World → Entity → Entity → Prop
 opaque «장기휴업미신고» : World → Entity → Entity → Prop
 
 opaque «법령명령위반» : World → Entity → Entity → Prop
-
-opaque «1년이내» : World → Entity → Prop
 
 opaque «정당» : World → Entity → Prop
 
@@ -858,7 +852,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 등록취소 (사건 e 는 개체 i 의 등록을 취소함)
     act := fun w (x, i, a) => ¬ (∃ e : Entity, («등록취소» w e i))
     --| 면제: 대표자교체 (법인 x 가 6개월 이내에 대표자를 바꾸어 임명했다)
-    exempt := fun w (x, i, a) => ((«대표자교체» w x i) ∧ («6개월이내» w x i)) }
+    exempt := fun w (x, i, a) => ((«대표자교체» w x i) ∧ (Quantity.span .le ({ months := 6 }) w x i)) }
 
 --| 담배사업법 · L000583.A15.P3 · 규범 N3 (permission)
 --| 재정경제부령에 따른 1년 이내 기간의 영업정지 명령 재량
@@ -868,9 +862,9 @@ def A15.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 시도지사 (x 는 시ㆍ도지사), 시장군수구청장 (x 는 시장·군수·구청장)
     subject := fun w (x, i, e) => ((«시도지사» w x) ∨ («시장군수구청장» w x))
     --| 조건: 수입판매업자 (x 는 수입판매업자), 도매업자 (x 는 담배 도매업자), 판매위반소비자 (x 가 제12조제2항을 위반하여 소비자에게 담배를 판매함), 판매위반금지담배 (x 가 제12조제3항을 위반하여 담배를 판매함), 판매가격미신고 (수입판매업자 x 가 제18조 판매가격 신고를 하지 아니함), 포장내용물변경판매 (x 가 제20조를 위반하여 포장 및 내용물을 바꾸어 판매함), 장기휴업미신고 (x 가 휴업신고 없이 계속 6개월 이상 휴업함), 제25조위반 (x 가 제25조 또는 제25조의2를 위반한다), 법령명령위반 (x 가 이 법 또는 이 법에 따른 명령을 위반함)
-    cond := fun w (x, i, e) => (((«수입판매업자» w i) ∨ («도매업자» w i)) ∧ ((«판매위반소비자» w i i) ∨ («판매위반금지담배» w i i) ∨ («판매가격미신고» w i i) ∨ («포장내용물변경판매» w i i) ∨ («장기휴업미신고» w i i) ∨ («제25조위반» w i i) ∨ («법령명령위반» w i i)))
+    cond := fun w (x, i, e) => (((«수입판매업자» w i) ∨ («도매업자» w i)) ∧ ((«판매위반소비자» w i i) ∨ («판매위반금지담배» w i i) ∨ («판매가격미신고» w i i) ∨ («포장내용물변경판매» w i i) ∨ («장기휴업미신고» w i i) ∨ («□위반» (.ref "L000583.A25") w i i) ∨ («법령명령위반» w i i)))
     --| 행위: 영업정지 (x 가 y 에게 영업정지를 명한다), 재정경제부령, 1년이내 (정지 기간이 1년 이내임)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«영업정지» w e i) ∧ («재정경제부령» w e) ∧ («1년이내» w e))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«영업정지» w e i) ∧ («재정경제부령» w e) ∧ (Quantity.denotes w e (.bound .le (.period { years := 1 }))))) }
 
 --| 담배사업법 · L000583.A17.P1 · 규범 N1 (obligation)
 --| 8개 호 중 하나에 해당하면 취소. 제1호·제2호 단서·제7호 단서는 exempt 로 처리
@@ -884,7 +878,7 @@ def A17.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 지정취소 (소매인 지정을 취소함)
     act := fun w (x, i, k, a) => (∃ e : Entity, ((«지정취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 결격 (결격사유 중 어느 하나에 해당하게 된 경우), 대표자교체 (법인 x 가 6개월 이내에 대표자를 바꾸어 임명했다)
-    exempt := fun w (x, i, k, a) => ((«법인대표자교체» w i) ∧ (OT.evaluative "결격사유 중 어느 하나에 해당하게 된 경우" "L000583.A17.P1.I2" w i) ∧ (∃ auto4 : Entity, ((«6개월이내/1» w auto4) ∧ («대표자교체» w i auto4)))) }
+    exempt := fun w (x, i, k, a) => ((«법인대표자교체» w i) ∧ (OT.evaluative "결격사유 중 어느 하나에 해당하게 된 경우" "L000583.A17.P1.I2" w i) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.bound .le (.period { months := 6 }))) ∧ («대표자교체» w i auto4)))) }
 
 --| 담배사업법 · L000583.A17.P2 · 규범 N2 (permission)
 --| 1년 이내 기간 내에서 영업정지 명령 가능, 제7호 특례는 alt
@@ -1224,7 +1218,8 @@ def A27_3.I1 : SanctionB :=
     --| 부과 요건: 소매인 (x 는 담배 소매인), 담배 (x 는 담배), 판매 (x 가 담배 i 를 판매하는 행위 (사건 e)), 우편판매및전자거래 (사건 e 가 우편판매 및 전자거래의 방법으로 담배를 개개인에게 판매하는 행위임), 소비자 (x 는 담배를 소비자로서 구입하는 자)
     trigger := fun w x => (∃ y : Entity, (∃ i e : Entity, ((«소매인» w x) ∧ («담배» w i) ∧ («판매/3» w e x i) ∧ («우편판매및전자거래» w e x) ∧ («소비자» w y) ∧ Sym.«상대방» w e y)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 담배사업법 · L000583.A27_3.I2 · 벌금 (필수, 법원)
 def A27_3.I2 : SanctionB :=
@@ -1234,7 +1229,8 @@ def A27_3.I2 : SanctionB :=
     --| 부과 요건: 광고물제거명령 (사건 c 는 광고물 제거 등 시정에 필요한 명령 또는 조치임), 이행하지아니함 (x 가 명령 또는 조치 c 를 이행하지 아니함)
     trigger := fun w x => (∃ c : Entity, ((«광고물제거명령/1» w c) ∧ («이행하지아니함» w x c)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 담배사업법 · L000583.A27_3.I3 · 벌금 (필수, 법원)
 def A27_3.I3 : SanctionB :=
@@ -1244,7 +1240,8 @@ def A27_3.I3 : SanctionB :=
     --| 부과 요건: 수입판매제한명령 (사건 c 는 담배의 수입 또는 판매 제한 등 시정에 필요한 명령 또는 조치임), 이행하지아니함 (x 가 명령 또는 조치 c 를 이행하지 아니함)
     trigger := fun w x => (∃ c : Entity, ((«수입판매제한명령/1» w c) ∧ («이행하지아니함» w x c)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 담배사업법 · L000583.A27_3.I4 · 벌금 (필수, 법원)
 def A27_3.I4 : SanctionB :=
@@ -1254,7 +1251,8 @@ def A27_3.I4 : SanctionB :=
     --| 부과 요건: 금품제공행위 (사건 e 는 담배판매 촉진을 위한 금품 제공 등 행위임)
     trigger := fun w x => (∃ e : Entity, ((«금품제공행위/1» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 담배사업법 · L000583.A32 · 벌금 (필수, 법원)
 def A32.P1 : SanctionB :=

@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L011152
 open Lawlean Lawlean.Sym
 
-opaque «20일이내/1» : World → Entity → Prop
-opaque «90일이내» : World → Entity → Entity → Prop
 opaque «가치규모고려» : World → Entity → Prop
 opaque «강요또는제의» : World → Entity → Prop
 opaque «건설공사» : World → Entity → Prop
@@ -65,8 +63,6 @@ opaque «이행여부/1» : World → Entity → Prop
 opaque «자료제출요구/1» : World → Entity → Prop
 opaque «자연인» : World → Entity → Prop
 opaque «점검/1» : World → Entity → Prop
-opaque «제11조제1항발굴» : World → Entity → Prop
-opaque «제13조제1항발굴» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제한/1» : World → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
@@ -83,6 +79,10 @@ opaque «체계적연구보관필요» : World → Entity → Prop
 opaque «출입/1» : World → Entity → Prop
 opaque «통지/1» : World → Entity → Prop
 opaque «평가/1» : World → Entity → Prop
+
+opaque «□발굴» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «□죄인지» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «보존» : World → Entity → Entity → Prop
 
@@ -625,8 +625,6 @@ opaque «고의» : World → Entity → Entity → Prop
 
 opaque «신고가능» : World → Entity → Entity → Prop
 
-opaque «제31조죄인지» : World → Entity → Entity → Prop
-
 opaque «신고받음» : World → Entity → Entity → Prop
 
 opaque «신고자비밀유지» : World → Entity → Entity → Prop
@@ -726,8 +724,6 @@ opaque «벌금» : World → Entity → Prop
 opaque «몰수» : World → Entity → Prop
 
 opaque «과실범행위» : World → Entity → Entity → Prop
-
-opaque «제31조3항죄» : World → Entity → Prop
 
 opaque «해당국가유산» : World → Entity → Entity → Prop
 
@@ -1357,7 +1353,7 @@ def A19.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제출된물건 (x 는 경찰서장 등에게 제출된 물건 (y 가 제출 주체)), 국가유산으로인정 (x 가 국가유산으로 인정됨), 반환사유 (x 를 소유자에게 반환하는 경우)
     cond := fun w (x, i, e) => ((«제출된물건» w i x) ∧ (OT.evaluative "국가유산으로 인정되는 경우" "L011152.A19.P1" w i) ∧ ¬ (Sym.evaluative2 "소유자에게 반환하는 경우" "L011152.A19.P1" w x i))
     --| 행위: 제출 (사건 e 는 c 를 내는 행위), 20일이내 (제출된 날부터 20일 이내에)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«청장» w auto9) ∧ Sym.«상대방» w e auto9)) ∧ Sym.«대상» w e i ∧ («20일이내/1» w e)))
+    act := fun w (x, i, e) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«청장» w auto9) ∧ Sym.«상대방» w e auto9)) ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .le (.period { days := 20 })))))
     --| 면제: 반환사유 (x 를 소유자에게 반환하는 경우)
     exempt := fun w (x, i, e) => (Sym.evaluative2 "소유자에게 반환하는 경우" "L011152.A19.P1" w x i) }
 
@@ -1392,7 +1388,7 @@ def A20.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가유산청장 (x 는 국가유산청장)
     subject := fun w (x, i, a) => («국가유산청장» w x)
     --| 조건: 국가유산 (x 는 국가유산), 공고완료 (국가유산청장 x 가 개체 i 에 대해 제22조 공고를 마침), 소유자주장 (x 가 국가유산 i 의 소유자임을 주장하는 자이다)
-    cond := fun w (x, i, a) => ((«국가유산» w i) ∧ («공고완료» w a i) ∧ (∃ y : Entity, ((«소유자주장» w y i) ∧ («90일이내» w y a))))
+    cond := fun w (x, i, a) => ((«국가유산» w i) ∧ («공고완료» w a i) ∧ (∃ y : Entity, ((«소유자주장» w y i) ∧ (Quantity.span .le ({ days := 90 }) w y a))))
     --| 행위: 반환 (c 는 x 가 돌려준 물건), 정당한소유자 (x 가 국가유산 i 의 정당한 소유자이다), 소유권판정절차
     act := fun w (x, i, a) => (∃ y : Entity, (∃ e : Entity, ((«반환/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ Sym.«상대방» w e y ∧ («정당한소유자» w y i) ∧ («소유권판정절차» w e i)))) }
 
@@ -1444,7 +1440,7 @@ def A21.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가유산 (x 는 국가유산)
     subject := fun w (x, i, k) => («국가유산» w i)
     --| 조건: 발굴 (e 는 매장유산 유존지역을 발굴하는 사건), 유존지역 (x 는 매장유산 유존지역)
-    cond := fun w (x, i, k) => (∃ a : Entity, (((«발굴/2» w a i) ∧ («유존지역» w k) ∧ («발견신고원인» w k) ∧ («제11조제1항발굴» w a)) ∨ («제13조제1항발굴» w a)))
+    cond := fun w (x, i, k) => (∃ a : Entity, (((«발굴/2» w a i) ∧ («유존지역» w k) ∧ («발견신고원인» w k) ∧ («□발굴» (.ref "L011152.A11.P1") w a)) ∨ («□발굴» (.ref "L011152.A13.P1") w a)))
     --| 행위: 발견보상대상
     act := fun w (x, i, k) => ¬ («발견보상대상» w i) }
 
@@ -1636,7 +1632,7 @@ def A26_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, e) => («누구든지» w x)
     --| 조건: 제31조죄인지 (x 가 죄 y 를 알게 되었거나 강요·제의를 받았다 (y 는 제31조 해당 죄))
-    cond := fun w (x, i, e) => ((«제31조죄인지» w x i) ∨ (∃ z : Entity, ((«강요또는제의» w z) ∧ Sym.«행위자» w z x)))
+    cond := fun w (x, i, e) => ((«□죄인지» (.ref "L011152.A31") w x i) ∨ (∃ z : Entity, ((«강요또는제의» w z) ∧ Sym.«행위자» w z x)))
     --| 행위: 신고가능 (x 가 사건 e 를 국가유산청장에게 신고할 수 있다), 국가유산청장 (x 는 국가유산청장)
     act := fun w (x, i, e) => (∃ e : Entity, ((«신고가능/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (∃ b : Entity, ((«국가유산청장» w b) ∧ Sym.«상대방» w e b)))) }
 
@@ -1768,7 +1764,7 @@ def A34.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, k) => («자연인» w x)
     --| 조건: 과실범행위 (x 가 행위 y 를 업무상 과실 또는 중대한 과실로 저질렀다), 제31조3항죄 (x 는 제31조제3항의 죄(위반 발굴·현상변경 국가유산 양도·취득·보관 등)에 해당하는 행위이다), 해당국가유산 (k 는 행위 y 와 관련된 해당 국가유산이다)
-    cond := fun w (x, y, k) => ((«과실범행위» w x y) ∧ («제31조3항죄» w y) ∧ («해당국가유산» w k y))
+    cond := fun w (x, y, k) => ((«과실범행위» w x y) ∧ («□죄» (.ref "L011152.A31.P3") w y) ∧ («해당국가유산» w k y))
     --| 행위: 금고 (x 는 금고), 벌금 (x 는 벌금), 몰수대상 (k 는 몰수의 대상이 되는 국가유산이다)
     act := fun w (x, y, k) => ((«금고» w x) ∨ ((«벌금» w x) ∧ («몰수대상» w k y))) }
 
@@ -1792,7 +1788,8 @@ def A35.P1 : SanctionB :=
     --| 부과 요건: 지표조사거부 (x 가 제6조에 따른 지표조사를 거부·방해·기피함), 정당한사유 (정당한 사유)
     trigger := fun w x => (∃ c : Entity, ((«지표조사거부» w c) ∧ Sym.«행위자» w c x ∧ ¬ (OT.evaluative "정당한 사유" "L011152.A12_3.P3" w c)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 매장유산 보호 및 조사에 관한 법률 · L011152.A35.P2 · 형벌 (필수, 법원)
 def A35.P2 : SanctionB :=
@@ -1802,7 +1799,8 @@ def A35.P2 : SanctionB :=
     --| 부과 요건: 발굴거부 (x 가 제13조에 따른 매장유산 발굴을 거부·방해·기피함)
     trigger := fun w x => (∃ c : Entity, ((«발굴거부» w c) ∧ Sym.«행위자» w c x))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 매장유산 보호 및 조사에 관한 법률 · L011152.A36 · 형벌 (필수, 법원)
 def A36 : SanctionB :=

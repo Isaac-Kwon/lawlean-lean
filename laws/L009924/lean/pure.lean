@@ -28,6 +28,8 @@ opaque Jingsudoensusuryo : World → Entity → Prop
 opaque Teukbyeoljiwongeum : World → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 
+opaque GongsageumaekQ : Quantity.Value → World → Entity → Prop
+
 opaque Jiwonchegye : World → Entity → Prop
 
 opaque Baljeonmokjeok : World → Entity → Prop
@@ -253,8 +255,6 @@ opaque Yeongeop : World → Entity → Entity → Prop
 opaque Yeongeopso : World → Entity → Entity → Prop
 
 opaque Yuchijiyeokgwanhalja : World → Entity → Prop
-
-opaque Gongsageumaek50eokmiman : World → Entity → Prop
 
 opaque Ipchalchamgajagyeokjehan : World → Entity → Entity → Prop
 
@@ -545,7 +545,7 @@ def A13.N1 : NormB (Entity × Entity) :=
   { src := "L009924.A13"
     kind := .permission
     subject := fun w (x, i) => (Yuchijiyeokgwanhalja w x)
-    cond := fun w (x, i) => ((Saeop1 w i) ∧ (Gongsageumaek50eokmiman w i))
+    cond := fun w (x, i) => ((Saeop1 w i) ∧ (GongsageumaekQ (.bound .lt (.money 5000000000)) w i))
     act := fun w (x, i) => (∃ e : Entity, ((Ipchalchamgajagyeokjehan w e i) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ (∃ auto2 : Entity, ((Judoenyeongeopsoyuchijiyeok w auto2) ∧ Sym.Content w e auto2))))
     exempt := fun w (x, i) => False }
 

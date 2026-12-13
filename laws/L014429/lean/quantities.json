@@ -1,0 +1,31 @@
+{
+ "counts": {
+  "ordinal": 1,
+  "ref_unresolved": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제1전투비행단",
+   "owner": "def:광주군공항",
+   "src": "L014429.A2.I1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "체육시설법제11조2항적용",
+   "owner": "A20.N1",
+   "ref": {
+    "art": 11,
+    "law_unresolved": true,
+    "para": 2
+   },
+   "src": "L014429.A20",
+   "status": "ref_unresolved"
+  }
+ ]
+}

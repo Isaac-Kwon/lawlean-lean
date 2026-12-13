@@ -40,6 +40,9 @@ opaque «폐쇄예고시점» : World → Entity → Prop
 opaque «학습권보호조치/1» : World → Entity → Prop
 opaque «효율적지원필요» : World → Entity → Prop
 
+opaque «□죄» : Quantity.Value → World → Entity → Prop
+opaque «폐쇄후□» : Quantity.Value → World → Entity → Prop
+
 opaque «권리» : World → Entity → Prop
 
 opaque «교육을받을권리» : World → Entity → Prop
@@ -334,10 +337,6 @@ opaque «교원임용» : World → Entity → Entity → Prop
 
 opaque «실형선고확정» : World → Entity → Entity → Prop
 
-opaque «확정후5년경과» : World → Entity → Entity → Prop
-
-opaque «집행유예종료후2년경과» : World → Entity → Entity → Prop
-
 opaque «선고유예중» : World → Entity → Prop
 
 opaque «성폭력범죄파면형확정» : World → Entity → Entity → Prop
@@ -351,8 +350,6 @@ opaque «형» : World → Entity → Prop
 opaque «벌금» : World → Entity → Prop
 
 opaque «경합범» : World → Entity → Prop
-
-opaque «제17조제2항제7호죄» : World → Entity → Prop
 
 opaque «벌금형» : World → Entity → Prop
 
@@ -537,7 +534,7 @@ def A8.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 대안교육기관 (x 는 초중등교육법 제4조에 따른 인가를 받지 아니하고 이 법 제5조에 따라 등록하여 대안교육을 실시하는 시설·법인 또는 단체), 설립운영자 (x 는 y 를 설립ㆍ운영하는 자), 신고완료 (x 는 제1항에 따라 폐쇄를 신고한 상태), 폐쇄신고 (사건 e 는 교육감에게 대안교육기관 폐쇄를 신고함)
     cond := fun w (x, k, e1, y, a) => ((«대안교육기관» w k) ∧ («설립운영자» w x k) ∧ («신고완료» w x) ∧ («폐쇄신고/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«대상» w e1 k)
     --| 행위: 폐쇄후6개월 (사건 a 는 폐쇄 사건 e 의 6개월 전까지의 시점), 보호자 (x 는 y 학생의 보호자 (아동복지법 정의 차용 후보)), 폐쇄예고 (사건 e 는 폐쇄 6개월 전까지 학생의 보호자에게 폐쇄 내용을 알림), 학습권보호조치 (사건 e 는 학생의 학습권을 보호하기 위한 조치 (유사 취지 대안교육기관 안내 등) 를 마련함)
-    act := fun w (x, k, e1, y, a) => (∃ a : Entity, ((OT.evaluative "폐쇄 6개월 전까지" "" w a) ∧ (∀ y : Entity, ((«보호자» w y k) → (∃ e : Entity, ((«폐쇄예고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ Sym.«내용» w e k ∧ («폐쇄예고시점» w a) ∧ (∃ f : Entity, ((«학습권보호조치/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f k)))))))) }
+    act := fun w (x, k, e1, y, a) => (∃ a : Entity, ((«폐쇄후□» (.period { months := 6 }) w a) ∧ (∀ y : Entity, ((«보호자» w y k) → (∃ e : Entity, ((«폐쇄예고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e k ∧ Sym.«내용» w e k ∧ («폐쇄예고시점» w a) ∧ (∃ f : Entity, ((«학습권보호조치/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f k)))))))) }
 
 --| 대안교육기관에 관한 법률 · L013984.A9.P1 · 규범 N1 (constitutive)
 --| 교육감이 위원회를 둠
@@ -992,7 +989,7 @@ def A18.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, c, p, q) => («법원» w x)
     --| 조건: 벌금형 (x 는 벌금형), 경합범관계 (x 와 y 는 형법 제38조의 경합범 관계에 있음), 제17조제2항제7호죄 (x 는 제17조제2항제7호에 규정된 죄), 벌금형선고 (사건 e 에서 벌금형 c 를 선고함)
-    cond := fun w (x, e, c, p, q) => ((«벌금형» w c) ∧ («경합범관계» w p q) ∧ («제17조제2항제7호죄» w p) ∧ («벌금형선고» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p)
+    cond := fun w (x, e, c, p, q) => ((«벌금형» w c) ∧ («경합범관계» w p q) ∧ («□죄» (.ref "L013984.A17.P2.I7") w p) ∧ («벌금형선고» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p)
     --| 행위: 분리선고 (사건 e 가 벌금형 c 를 분리하여 선고하는 행위임)
     act := fun w (x, e, c, p, q) => (∃ f : Entity, ((«분리선고» w f c) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f q)) }
 

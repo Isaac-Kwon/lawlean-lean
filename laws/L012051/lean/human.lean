@@ -90,8 +90,6 @@ opaque «포함» : World → Entity → Entity → Prop
 
 opaque «포함사항» : World → Entity → Prop
 
-opaque «주기4년» : World → Entity → Entity → Prop
-
 opaque «참여가능하게함» : World → Entity → Entity → Prop
 
 opaque «자료제출» : World → Entity → Prop
@@ -426,7 +424,7 @@ def A6.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, b) => True
     --| 행위: 기본계획 (x 는 문화다양성 보호 및 증진 기본계획), 수립 (사건 e 로 개체 x 를 수립), 주기4년 (사건 e 가 개체 x 에 대해 4년마다 반복됨)
-    act := fun w (x, e, b) => (∃ b : Entity, ((«기본계획» w b) ∧ («수립» w e b) ∧ Sym.«행위자» w e x ∧ («주기4년» w e b))) }
+    act := fun w (x, e, b) => (∃ b : Entity, ((«기본계획» w b) ∧ («수립» w e b) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ years := 4 }) w e b))) }
 
 --| 문화다양성의 보호와 증진에 관한 법률 · L012051.A6.P2.I1 · 규범 N2 (obligation)
 --| 목록 항목 1: 정책방향 및 추진목표

@@ -46,7 +46,8 @@ opaque Tongbobateum1 : World → Entity → Prop
 opaque Tongji1 : World → Entity → Prop
 opaque Pilyo : World → Entity → Entity → Prop
 opaque Haengjeongcheong : World → Entity → Prop
-opaque Hyeonggi50nyeonchogwa1 : World → Entity → Prop
+
+opaque HyeonggiQ : Quantity.Value → World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
 
@@ -240,8 +241,6 @@ opaque Junyong : World → Entity → Entity → Prop
 
 opaque Gusokgyujeong : World → Entity → Prop
 
-opaque Je3hangsahang : World → Entity → Prop
-
 opaque Beopwon : World → Entity → Prop
 
 opaque Seongojayuhyeong : World → Entity → Entity → Prop
@@ -267,8 +266,6 @@ opaque Yugijayuhyeong : World → Entity → Prop
 opaque Jongsinjayuhyeong : World → Entity → Prop
 
 opaque Hyeonggimugi : World → Entity → Entity → Prop
-
-opaque Hyeonggi50nyeonchogwa : World → Entity → Entity → Prop
 
 opaque Jiphaenggigansanip : World → Entity → Entity → Entity → Prop
 
@@ -739,7 +736,7 @@ def A16.N1 : NormB (Entity × Entity) :=
     subject := fun w (x, c) => (Guknaeisongsuhyeongja w x)
     cond := fun w (x, c) => (Oegukseongohyeonggi w c x)
     act := fun w (x, c) => (Jiphaenghyeonggi w c x)
-    exempt := fun w (x, c) => ((Yugijayuhyeong w x) ∧ (Hyeonggi50nyeonchogwa1 w c))
+    exempt := fun w (x, c) => ((Yugijayuhyeong w x) ∧ (HyeonggiQ (.bound .gt (.period { years := 50 })) w c))
     alt := fun w (x, c) => ((Jongsinjayuhyeong w x) ∧ (Hyeonggimugi w c x)) }
 
 def A16.N2 : NormB (Entity × Entity) :=

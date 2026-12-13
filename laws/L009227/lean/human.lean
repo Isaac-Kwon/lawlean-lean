@@ -48,7 +48,6 @@ opaque «이» : World → Entity → Prop
 opaque «적용» : World → Entity → Prop
 opaque «점검결과/1» : World → Entity → Prop
 opaque «정기적/1» : World → Entity → Prop
-opaque «제27조의사항» : World → Entity → Prop
 opaque «제3자» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조정» : World → Entity → Prop
@@ -61,6 +60,12 @@ opaque «현물출자/1» : World → Entity → Prop
 opaque «협의선임» : World → Entity → Entity → Prop
 opaque «협의회의결/1» : World → Entity → Prop
 opaque «회생절차폐지신청/1» : World → Entity → Prop
+
+opaque «□요건» : Quantity.Value → World → Entity → Prop
+opaque «□요건/1.2» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□의사항» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «매□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «회계투명성제고» : World → Entity → Prop
 
@@ -179,8 +184,6 @@ opaque «사실» : World → Entity → Prop
 opaque «금융감독원장» : World → Entity → Prop
 
 opaque «협의회소집» : World → Entity → Entity → Prop
-
-opaque «제12조제1항요건» : World → Entity → Prop
 
 opaque «요청» : World → Entity → Entity → Prop
 
@@ -303,8 +306,6 @@ opaque «채권은행» : World → Entity → Prop
 opaque «관리절차개시» : World → Entity → Entity → Prop
 
 opaque «경영정상화목적» : World → Entity → Entity → Prop
-
-opaque «제12조제1항제3호요건» : World → Entity → Entity → Prop
 
 opaque «관리절차개시요건충족» : World → Entity → Entity → Prop
 
@@ -475,8 +476,6 @@ opaque «자회사» : World → Entity → Entity → Prop
 opaque «구금융기관해산청산중» : World → Entity → Prop
 
 opaque «출자» : World → Entity → Entity → Prop
-
-opaque «은행법제38조제1호적용» : World → Entity → Prop
 
 opaque «약정체결자산» : World → Entity → Prop
 
@@ -741,7 +740,7 @@ def A14.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 주채권은행 (x 는 주채권은행)
     subject := fun w (x, i, k, a) => («주채권은행» w x)
     --| 조건: 협의회소집 (사건 e 로 협의회를 소집함 (제12조제1항 요건)), 제12조제1항요건 (사건 e 가 제12조제1항의 공동관리절차 개시 요건을 충족함)
-    cond := fun w (x, i, k, a) => ((«협의회소집» w a x) ∧ («제12조제1항요건» w a))
+    cond := fun w (x, i, k, a) => ((«협의회소집» w a x) ∧ («□요건» (.ref "L009227.A12.P1") w a))
     --| 행위: 통보 (사건 e 로 개체 c 를 통보함), 금융감독원장 (x 는 금융감독원장), 사실 (x 는 통보의 대상이 되는 사실 (협의회 소집 사실))
     act := fun w (x, i, k, a) => (∃ e c : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«금융감독원장» w auto4) ∧ Sym.«상대방» w e auto4)) ∧ Sym.«내용» w e c ∧ («사실» w c))) }
 
@@ -850,7 +849,7 @@ def A16.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 공동관리절차개시 (사건 e 로 기업 k 에 대하여 공동관리절차가 개시됨), 외부전문기관 (x 는 부실징후기업과 협의하여 선임한 회계법인 등 외부전문기관)
     cond := fun w (x, i, y) => ((«공동관리절차개시» w y i) ∧ («외부전문기관» w y))
     --| 행위: 외부평가의뢰 (사건 e 로 x 가 외부전문기관 y 에 평가를 의뢰함), 매2년1회 (사건 e 가 공동관리절차 개시일부터 매 2년마다 1회 이상 행해짐)
-    act := fun w (x, i, y) => (∃ e : Entity, ((«외부평가의뢰» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (Sym.evaluative2 "매 2년마다 1회 이상" "L009227.A16.P3" w e i))) }
+    act := fun w (x, i, y) => (∃ e : Entity, ((«외부평가의뢰» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («매□» (.freq 1 { years := 2 }) w e i))) }
 
 --| 기업구조조정촉진법 · L009227.A17.P1 · 규범 N1 (permission)
 --| 기존 신용공여조건 변경은 제외
@@ -966,7 +965,7 @@ def A23.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 주채권은행 (x 는 주채권은행)
     subject := fun w (x, k, e) => («주채권은행» w x)
     --| 조건: 부실징후기업 (x 는 부실징후기업), 제12조제1항제3호요건 (기업 k 가 제12조제1항제3호의 요건(주채권은행에 의한 은행관리)에 해당), 경영정상화목적 (e 는 기업 k 의 경영정상화를 위한 것)
-    cond := fun w (x, k, e) => ((«부실징후기업» w k) ∧ («제12조제1항제3호요건» w k x) ∧ («경영정상화목적» w e k))
+    cond := fun w (x, k, e) => ((«부실징후기업» w k) ∧ («□요건/1.2» (.ref "L009227.A12.P1.I3") w k x) ∧ («경영정상화목적» w e k))
     --| 행위: 관리절차개시 (e 는 주채권은행이 기업 k 에 대하여 관리절차를 개시하는 사건)
     act := fun w (x, k, e) => (∃ e : Entity, ((«관리절차개시» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -1083,7 +1082,7 @@ def A29.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 반대채권자 (x 는 협의회 의결에 반대한 채권금융기관)
     subject := fun w (x, c, e, a) => («반대채권자» w x)
     --| 조건: 의결 (사건 e 가 조정위원회의 의결), 공동관리절차개시의결 (c 는 제13조제1항에 따른 채권금융기관 공동관리절차 개시), 채권재조정신규신용공여 (c 는 제17조에 따른 채권재조정 또는 신규신용공여)
-    cond := fun w (x, c, e, a) => (∃ k : Entity, (((«의결» w k) ∧ («제27조의사항» w k) ∧ («공동관리절차개시의결» w k)) ∨ («채권재조정신규신용공여» w k)))
+    cond := fun w (x, c, e, a) => (∃ k : Entity, (((«의결» w k) ∧ («□의사항» (.ref "L009227.A27") w k) ∧ («공동관리절차개시의결» w k)) ∨ («채권재조정신규신용공여» w k)))
     --| 행위: 매수청구 (c 는 사건 e 로 채권을 매수하도록 협의회에 청구함), 협의회 (x 는 협의회), 일곱일이내 (사건 e 가 의결일 a 부터 7일 이내에 일어남)
     act := fun w (x, c, e, a) => (∃ e : Entity, ((«매수청구» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto18 : Entity, ((«협의회» w auto18) ∧ Sym.«상대방» w e auto18)) ∧ Sym.«대상» w e c ∧ («일곱일이내» w e a))) }
 
@@ -1350,7 +1349,7 @@ def A35.N2 : NormB (Entity × Entity) :=
     --| 조건: 출자 (x 가 기업구조조정투자회사 y 에 출자함)
     cond := fun w (x, y) => ((«기업구조조정투자회사» w y) ∧ («출자» w x y))
     --| 행위: 은행법제38조제1호적용 (x 에 대해 은행법 제38조제1호가 적용됨)
-    act := fun w (x, y) => ¬ («은행법제38조제1호적용» w x) }
+    act := fun w (x, y) => ¬ («□적용» (.ref "L001549.A38.I1") w x) }
 
 --| 기업구조조정촉진법 · L009227.A35.P3 · 규범 N3 (permission)
 --| 신용보증기금법 제23조제1항 및 신기술사업금융지원법 제28조제1항 특례

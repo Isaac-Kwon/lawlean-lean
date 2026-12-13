@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000812
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
 opaque «개최/1» : World → Entity → Prop
 opaque «개최/3» : World → Entity → Entity → Entity → Prop
 opaque «검사를» : World → Entity → Prop
@@ -54,7 +53,6 @@ opaque «전자마권발매운영실적/1» : World → Entity → Prop
 opaque «점검평가/1» : World → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제51조제1호행위» : World → Entity → Entity → Prop
 opaque «직무수행불능» : World → Entity → Prop
 opaque «집행계획확정» : World → Entity → Entity → Prop
 opaque «차입/1» : World → Entity → Prop
@@ -69,6 +67,13 @@ opaque «하는» : World → Entity → Entity → Prop
 opaque «행사» : World → Entity → Entity → Prop
 opaque «환매요구/3» : World → Entity → Entity → Entity → Prop
 opaque «회계사항» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□행위» : Quantity.Value → World → Entity → Entity → Prop
+opaque «무효일부터□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
+
+opaque «제1호사항» : World → Entity → Prop
 
 opaque «이» : World → Entity → Prop
 
@@ -390,8 +395,6 @@ opaque «무효마권보유» : World → Entity → Entity → Prop
 
 opaque «반환청구권» : World → Entity → Prop
 
-opaque «무효일부터1년경과» : World → Entity → Entity → Prop
-
 opaque «도착순위확정» : World → Entity → Prop
 
 opaque «사유확인» : World → Entity → Entity → Prop
@@ -617,8 +620,6 @@ opaque «규정하다» : World → Entity → Entity → Entity → Prop
 opaque «승인받다» : World → Entity → Entity → Entity → Prop
 
 opaque «법령과정관범위» : World → Entity → Entity → Prop
-
-opaque «제1호사항» : World → Entity → Prop
 
 opaque «변경» : World → Entity → Prop
 
@@ -874,8 +875,6 @@ opaque «임명» : World → Entity → Entity → Prop
 
 opaque «위촉» : World → Entity → Entity → Prop
 
-opaque «임기2년» : World → Entity → Prop
-
 opaque «연임가능» : World → Entity → Prop
 
 opaque «구성기준» : World → Entity → Prop
@@ -1017,18 +1016,6 @@ opaque «운영종사자위협» : World → Entity → Entity → Prop
 opaque «마주무등록출전» : World → Entity → Entity → Prop
 
 opaque «등록취소행위» : World → Entity → Prop
-
-opaque «제48조상대» : World → Entity → Prop
-
-opaque «제48조3항2호위반» : World → Entity → Prop
-
-opaque «제49조2항위반» : World → Entity → Prop
-
-opaque «제48조제3항제3호위반» : World → Entity → Prop
-
-opaque «제49조제1항위반» : World → Entity → Prop
-
-opaque «제1호경우» : World → Entity → Prop
 
 opaque «몰수» : World → Entity → Prop
 
@@ -1420,7 +1407,7 @@ def A6_9.N4 : NormB (Entity) :=
     --| 주체: 환매가능권리 (r 는 구매권 교환 또는 제3항 환매 권리)
     subject := fun w r => («환매가능권리» w r)
     --| 조건: -
-    cond := fun w r => ¬ (∃ auto4 : Entity, ((«1년» w auto4) ∧ («행사» w r auto4)))
+    cond := fun w r => ¬ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 1 })) ∧ («행사» w r auto4)))
     --| 행위: 시효소멸 (권리 r 이 1년 불행사로 시효소멸한다)
     act := fun w r => («시효소멸/1» w r) }
 
@@ -1544,7 +1531,7 @@ def A10.N6 : NormB (Entity × Entity) :=
     --| 주체: 반환청구권 (c 는 제5항의 구매금 반환 청구권이다)
     subject := fun w (c, a) => («반환청구권» w c)
     --| 조건: 무효일부터1년경과 (마권 무효일 a 부터 1년이 경과하였다)
-    cond := fun w (c, a) => («무효일부터1년경과» w a c)
+    cond := fun w (c, a) => («무효일부터□경과» (.period { years := 1 }) w a c)
     --| 행위: 시효소멸 (권리 r 이 1년 불행사로 시효소멸한다)
     act := fun w (c, a) => («시효소멸/1» w c) }
 
@@ -2518,7 +2505,7 @@ def A44_2.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기2년 (x 의 임기는 2년)
-    act := fun w x => («임기2년» w x) }
+    act := fun w x => («임기□» (.period { years := 2 }) w x) }
 
 --| 한국마사회법 · L000812.A44_2.P5 · 규범 N8 (permission)
 --| 한 차례만
@@ -2723,7 +2710,7 @@ def A51 : SanctionB :=
     --| 주체: -
     subject := fun w x => True
     --| 부과 요건: -
-    trigger := fun w x => (∃ c : Entity, («제51조제1호행위» w x c))
+    trigger := fun w x => (∃ c : Entity, («□행위» (.ref "L000812.A51.I1") w x c))
     capOk := fun w x m => (True → m ≤ 0)
     violates := [] }
 
@@ -2733,7 +2720,7 @@ def A53.I1 : SanctionB :=
     --| 주체: -
     subject := fun w x => (∃ b : Entity, ((«자» w b) ∧ Sym.«행위자» w b x))
     --| 부과 요건: 제48조제3항제3호위반 (x 가 제48조제3항제3호를 위반했다)
-    trigger := fun w x => («제48조제3항제3호위반» w x)
+    trigger := fun w x => («□위반» (.ref "L000812.A48.P3.I3") w x)
     capOk := fun w x m => (True → m ≤ 30000000)
     violates := [] }
 
@@ -2743,7 +2730,7 @@ def A53.I2 : SanctionB :=
     --| 주체: -
     subject := fun w x => (∃ b : Entity, ((«자» w b) ∧ Sym.«행위자» w b x))
     --| 부과 요건: 제49조제1항위반 (x 가 제49조제1항을 위반했다)
-    trigger := fun w x => («제49조제1항위반» w x)
+    trigger := fun w x => («□위반» (.ref "L000812.A49.P1") w x)
     capOk := fun w x m => (True → m ≤ 30000000)
     violates := [] }
 

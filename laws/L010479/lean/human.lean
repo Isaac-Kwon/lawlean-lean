@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010479
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «갈음» : World → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
 opaque «검사/2» : World → Entity → Entity → Prop
@@ -82,6 +81,12 @@ opaque «통할» : World → Entity → Entity → Prop
 opaque «필요사항» : World → Entity → Prop
 opaque «협력/1» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□각호사항포함» : Quantity.Value → World → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «요청일이후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «반환되는» : World → Entity → Prop
 
@@ -182,8 +187,6 @@ opaque «심의» : World → Entity → Entity → Prop
 opaque «위원» : World → Entity → Entity → Prop
 
 opaque «위원장» : World → Entity → Entity → Prop
-
-opaque «제4항제2호해당» : World → Entity → Prop
 
 opaque «임기» : World → Entity → Entity → Prop
 
@@ -381,13 +384,9 @@ opaque «의견제출» : World → Entity → Entity → Prop
 
 opaque «의견» : World → Entity → Prop
 
-opaque «제1항각호사항포함» : World → Entity → Prop
-
 opaque «관련서류첨부» : World → Entity → Entity → Prop
 
 opaque «수수료면제» : World → Entity → Entity → Prop
-
-opaque «요청일이후15일이내» : World → Entity → Entity → Prop
 
 opaque «미리관계협의» : World → Entity → Entity → Prop
 
@@ -711,8 +710,6 @@ opaque «부동산가격안정조치» : World → Entity → Entity → Prop
 
 opaque «조치요청» : World → Entity → Entity → Prop
 
-opaque «제1항조치» : World → Entity → Prop
-
 opaque «출입허용» : World → Entity → Entity → Prop
 
 opaque «일시사용허용» : World → Entity → Entity → Prop
@@ -939,21 +936,11 @@ opaque «점용허가받음» : World → Entity → Entity → Prop
 
 opaque «시설설치» : World → Entity → Entity → Prop
 
-opaque «징역1년이하» : World → Entity → Prop
-
-opaque «벌금1천만원이하» : World → Entity → Prop
-
 opaque «징역» : World → Entity → Prop
 
 opaque «벌금» : World → Entity → Prop
 
 opaque «훼손» : World → Entity → Entity → Prop
-
-opaque «제22조제1항제1호위반» : World → Entity → Entity → Prop
-
-opaque «징역6개월이하» : World → Entity → Prop
-
-opaque «벌금500만원이하» : World → Entity → Prop
 
 --| 용산공원 조성 특별법 · L010479.A3.I1.S2 · 정의 «주변산재부지»
 def «주변산재부지» : World → Entity → Prop :=
@@ -969,7 +956,7 @@ def «복합시설조성지구» : World → Entity → Prop :=
 
 --| 용산공원 조성 특별법 · L010479.A7.P5 · 정의 «민간위원»
 def «민간위원» : World → Entity → Entity → Prop :=
-  fun w x y => ((«위원» w x y) ∧ («제4항제2호해당» w y))
+  fun w x y => ((«위원» w x y) ∧ («□해당» (.ref "L010479.A7.P4.I2") w y))
 
 --| 용산공원 조성 특별법 · L010479.A37.P1.I3 · 정의 «자체수익금»
 def «자체수익금» : World → Entity → Prop :=
@@ -1214,7 +1201,7 @@ def A7.N11 : NormB (Entity × Entity) :=
     --| 조건: 민간위원
     cond := fun w (x, y) => («민간위원» w x y)
     --| 행위: 임기 (y 의 임기는 기간 c)
-    act := fun w (x, y) => (∃ auto1 : Entity, ((«2년» w auto1) ∧ («임기» w y auto1))) }
+    act := fun w (x, y) => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 2 })) ∧ («임기» w y auto1))) }
 
 --| 용산공원 조성 특별법 · L010479.A8.P1 · 규범 N1 (constitutive)
 --| 위원장 1명은 국무총리가 됨
@@ -1772,7 +1759,7 @@ def A17.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, k, y) => («국토교통부장관» w x)
     --| 조건: 제1항각호사항포함 (실시계획 k 에 제17조제1항 각 호의 사항이 포함되어 있음)
-    cond := fun w (x, k, y) => («제1항각호사항포함» w k)
+    cond := fun w (x, k, y) => («□각호사항포함» (.ref "L010479.A17.P1") w k)
     --| 행위: 관련서류첨부 (사건 e 로 해당 법률에서 정하는 관련 서류 c 를 첨부함), 미리관계협의 (사건 e 로 x 가 y 와 미리 협의함)
     act := fun w (x, k, y) => (∃ e c : Entity, ((«관련서류첨부» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («미리관계협의» w e y))) }
 
@@ -1786,7 +1773,7 @@ def A17.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 협의요청받음 (관계 행정기관의 장 y 가 실시계획 k 에 대한 협의를 요청받음)
     cond := fun w (y, k, e) => («협의요청받음» w y k)
     --| 행위: 의견제출 (사건 e 로 y 가 의견 c 를 제출함), 의견 (c 는 협의요청을 받은 관계 행정기관장이 제출하는 의견), 요청일이후15일이내 (사건 e 가 협의요청을 받은 날부터 15일 이내에 있음)
-    act := fun w (y, k, e) => (∃ c : Entity, ((«의견제출» w e c) ∧ Sym.«행위자» w e y ∧ Sym.«내용» w e c ∧ («의견» w c) ∧ («요청일이후15일이내» w e k))) }
+    act := fun w (y, k, e) => (∃ c : Entity, ((«의견제출» w e c) ∧ Sym.«행위자» w e y ∧ Sym.«내용» w e c ∧ («의견» w c) ∧ («요청일이후□» (.bound .le (.period { days := 15 })) w e k))) }
 
 --| 용산공원 조성 특별법 · L010479.A17.P3 · 규범 N5 (declaration)
 --| 관계 법률 또는 조례에 따른 면제
@@ -2373,7 +2360,7 @@ def A39.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 사업실적 (c 는 그 연도의 사업실적), 결산보고서제출 (사건 e 에서 x 가 세입세출결산보고서와 사업실적을 제출)
     cond := fun w (x, c, e) => ((«사업실적» w c) ∧ («결산보고서제출» w e c))
     --| 행위: 국토교통부장관 (x 는 국토교통부장관), 결산보고서제출 (사건 e 에서 x 가 세입세출결산보고서와 사업실적을 제출), 다음연도2월말 (사건 e 가 다음 연도 2월말까지 이루어졌는지)
-    act := fun w (x, c, e) => (∃ f y : Entity, ((«국토교통부장관» w y) ∧ Sym.«상대방» w f y ∧ («결산보고서제출» w f c) ∧ (Sym.evaluative2 "다음 연도 2월말까지" "L010479.A39.P3" w f x))) }
+    act := fun w (x, c, e) => (∃ f y : Entity, ((«국토교통부장관» w y) ∧ Sym.«상대방» w f y ∧ («결산보고서제출» w f c) ∧ («다음연도□» (.dayOfYear 2 0) w f x))) }
 
 --| 용산공원 조성 특별법 · L010479.A40.P1 · 규범 N1 (declaration)
 --| 병렬 1/2 — 지도ㆍ감독 주체 선언
@@ -2533,7 +2520,7 @@ def A47.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, e, c) => («국토교통부장관» w x)
     --| 조건: 필요한경우 (필요한 경우에는), 제1항조치 (c 는 제1항에 따른 부동산 가격안정 등의 조치이다)
-    cond := fun w (x, e, c) => (∃ b : Entity, ((OT.evaluative "필요한 경우에는" "L010479.A47.P2" w b) ∧ («제1항조치» w c)))
+    cond := fun w (x, e, c) => (∃ b : Entity, ((OT.evaluative "필요한 경우에는" "L010479.A47.P2" w b) ∧ («□조치» (.ref "L010479.A47.P1") w c)))
     --| 행위: 서울특별시장 (x 는 서울특별시장), 조치요청 (사건 e 는 장관이 관계 기관의 장에게 관련 법률에 따른 필요한 조치를 요청하는 것이다)
     act := fun w (x, e, c) => (∃ y : Entity, (((«서울특별시장» w y) ∨ («관계중앙행정기관장» w y)) ∧ («조치요청» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c)) }
 
@@ -2860,7 +2847,8 @@ def A58.N1 : SanctionB :=
     --| 부과 요건: 비밀누설도용 (x 가 업무처리 중 알게 된 비밀을 누설하거나 도용함)
     trigger := fun w x => (∀ x : Entity, ((«비밀누설도용» w x) → («비밀누설도용» w x)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 용산공원 조성 특별법 · L010479.A59 · 형벌 (필수, 법원)
 def A59.N1 : SanctionB :=
@@ -2870,7 +2858,8 @@ def A59.N1 : SanctionB :=
     --| 부과 요건: 조치명령위반 (x 는 제54조에 따른 사업의 중지 등의 처분이나 조치명령을 위반한 행위)
     trigger := fun w x => (∃ e : Entity, ((«조치명령위반» w e) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 용산공원 조성 특별법 · L010479 · 간주 «도시·군관리계획이 결정·고시된 것»
 def A14.P6 : Deeming :=

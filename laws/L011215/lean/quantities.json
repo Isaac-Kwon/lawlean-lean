@@ -1,0 +1,115 @@
+{
+ "counts": {
+  "ordinal": 5,
+  "typed": 4,
+  "typed_generic": 4
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3자",
+   "owner": "A8.N1",
+   "src": "L011215.A8",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3취득자",
+   "owner": "A18.N1",
+   "src": "L011215.A18",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3취득자",
+   "owner": "A18.N1",
+   "src": "L011215.A18",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "경과기간1개월",
+   "owner": "A23.N2",
+   "src": "L011215.A23.P1",
+   "status": "typed",
+   "stem": "경과기간□",
+   "values": [
+    {
+     "months": 1,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3채무자",
+   "owner": "A36.N2",
+   "src": "L011215.A36.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3채무자",
+   "owner": "A36.N3",
+   "src": "L011215.A36.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제47조기재사항",
+   "owner": "A43.N2",
+   "src": "L011215.A43.P2.I1",
+   "status": "typed",
+   "stem": "□기재사항",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011215.A47"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제53조이의신청",
+   "owner": "A54.N1",
+   "src": "L011215.A54",
+   "status": "typed",
+   "stem": "□이의신청",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011215.A53"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항결정",
+   "owner": "A56.N3",
+   "src": "L011215.A56.P2",
+   "status": "typed",
+   "stem": "□결정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011215.A56.P1"
+    }
+   ]
+  }
+ ]
+}

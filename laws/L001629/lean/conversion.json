@@ -1,68 +1,24 @@
 {
  "entries": [
   {
-   "ident": "T10nyeon",
-   "term": "<<10년>>"
-  },
-  {
-   "ident": "T11nyeonisang",
-   "term": "<<11년이상>>"
-  },
-  {
-   "ident": "T13nyeon",
-   "term": "<<13년>>"
-  },
-  {
-   "ident": "T15il",
-   "term": "<<15일>>"
-  },
-  {
-   "ident": "T20nyeonisang",
-   "term": "<<20년이상>>"
-  },
-  {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
-  },
-  {
-   "ident": "T30nyeonisanghyeonyeok",
-   "term": "<<30년이상현역>>"
-  },
-  {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T3nyeoninae",
-   "term": "<<3년이내>>"
-  },
-  {
-   "ident": "T3bunui1",
-   "term": "<<3분의1>>"
-  },
-  {
-   "ident": "T3bunui2",
-   "term": "<<3분의2>>"
-  },
-  {
    "ident": "T5geupgongchaehapgyeok",
    "term": "<<5급공채합격>>"
   },
   {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
+   "ident": "QDanseobojikhaeim",
+   "term": "<<□단서보직해임>>"
   },
   {
-   "ident": "T5nyeonisang",
-   "term": "<<5년이상>>"
+   "ident": "QJoe",
+   "term": "<<□죄>>"
   },
   {
-   "ident": "T6myeong",
-   "term": "<<6명>>"
+   "ident": "QHaeim",
+   "term": "<<□해임>>"
   },
   {
-   "ident": "T7nyeon",
-   "term": "<<7년>>"
+   "ident": "QHyeonyeok",
+   "term": "<<□현역>>"
   },
   {
    "ident": "Gasanbokmu",
@@ -479,10 +435,6 @@
   {
    "ident": "Gunbeopmugwan",
    "term": "<<군법무관>>"
-  },
-  {
-   "ident": "Gunbeopmugwan5nyeongeunmu",
-   "term": "<<군법무관5년근무>>"
   },
   {
    "ident": "Gunbeopmugwanjanggibokmuimyong",
@@ -951,10 +903,6 @@
   {
    "ident": "Beopgwan",
    "term": "<<법관>>"
-  },
-  {
-   "ident": "Beopgwangeomsabyeonhosa5nyeongeunmu",
-   "term": "<<법관검사변호사5년근무>>"
   },
   {
    "ident": "Beopgyujeongoebojiksahang",
@@ -1909,6 +1857,10 @@
    "term": "<<외국장교양성과정이수자>>"
   },
   {
+   "ident": "OegukpagyeonQ",
+   "term": "<<외국파견□>>"
+  },
+  {
    "ident": "Oebujeonmunga",
    "term": "<<외부전문가>>"
   },
@@ -2149,8 +2101,8 @@
    "term": "<<임기/1>>"
   },
   {
-   "ident": "Imgi2nyeon",
-   "term": "<<임기2년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
    "ident": "Imgimanryo",
@@ -2725,18 +2677,6 @@
    "term": "<<정책>>"
   },
   {
-   "ident": "Je10joje2hangje6hojoe",
-   "term": "<<제10조제2항제6호죄>>"
-  },
-  {
-   "ident": "Je1hangdanseobojikhaeim",
-   "term": "<<제1항단서보직해임>>"
-  },
-  {
-   "ident": "Je1hangje4hohaeim",
-   "term": "<<제1항제4호해임>>"
-  },
-  {
    "ident": "Je4haknyeonsaeng",
    "term": "<<제4학년생>>"
   },
@@ -2997,8 +2937,8 @@
    "term": "<<진급권자>>"
   },
   {
-   "ident": "Jingeupnakcheon2hoe",
-   "term": "<<진급낙천2회>>"
+   "ident": "JingeupnakcheonQ",
+   "term": "<<진급낙천□>>"
   },
   {
    "ident": "Jingeupnakcheonja",
@@ -3241,8 +3181,8 @@
    "term": "<<초임계급>>"
   },
   {
-   "ident": "Chonggyoyukgigan5nyeonisang",
-   "term": "<<총교육기간5년이상>>"
+   "ident": "ChonggyoyukgiganQ",
+   "term": "<<총교육기간□>>"
   },
   {
    "ident": "Choegoseoyeol",
@@ -3335,6 +3275,10 @@
   {
    "ident": "Tongbo1",
    "term": "<<통보/1>>"
+  },
+  {
+   "ident": "TongbogihanQ",
+   "term": "<<통보기한□>>"
   },
   {
    "ident": "Tongbobateum",

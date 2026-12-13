@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012260
 open Lawlean Lawlean.Sym
 
-opaque «11명이상15명이하» : World → Entity → Prop
 opaque «간서명/1» : World → Entity → Prop
 opaque «개정/1» : World → Entity → Prop
 opaque «공개/1» : World → Entity → Prop
@@ -34,7 +33,6 @@ opaque «재정위원회승인/1» : World → Entity → Prop
 opaque «재정위원회제출/1» : World → Entity → Prop
 opaque «재제출/1» : World → Entity → Prop
 opaque «전출대상» : World → Entity → Prop
-opaque «제5항제2호심의의결결과» : World → Entity → Prop
 opaque «제정/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «존중/3» : World → Entity → Entity → Entity → Prop
@@ -45,6 +43,9 @@ opaque «집행된경비» : World → Entity → Prop
 opaque «첨부/1» : World → Entity → Prop
 opaque «편성/1» : World → Entity → Prop
 opaque «호선/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□심의의결결과» : Quantity.Value → World → Entity → Prop
 
 opaque «형» : World → Entity → Prop
 
@@ -659,7 +660,7 @@ def A8.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 재정위원회위원수 (재정위원회 x 의 위원 수가 y 명이다 (11 이상 15 이하))
-    act := fun w x => (∃ auto4 : Entity, ((«11명이상15명이하» w auto4) ∧ («재정위원회위원수» w x auto4))) }
+    act := fun w x => (∃ auto4 : Entity, ((«□□» (.bound .ge (.count 11 "명")) (.bound .le (.count 15 "명")) w auto4) ∧ («재정위원회위원수» w x auto4))) }
 
 --| 국립대학의 회계 설치 및 재정 운영에 관한 법률 · L012260.A8.P2 · 규범 N3 (declaration)
 def A8.N3 : NormB (Entity × Entity × Entity) :=
@@ -812,7 +813,7 @@ def A8.N16 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국립대학의장 (x 는 국립대학의 장이다)
     subject := fun w (x, e, y) => («국립대학의장» w x)
     --| 조건: -
-    cond := fun w (x, e, y) => («제5항제2호심의의결결과» w y)
+    cond := fun w (x, e, y) => («□심의의결결과» (.ref "L012260.A8.P5.I2") w y)
     --| 행위: 따르다 (e 는 국립대학의 장 x 가 심의ㆍ의결 결과 y 에 따르는 사건)
     act := fun w (x, e, y) => (∃ e : Entity, («따르다/3» w e x y)) }
 

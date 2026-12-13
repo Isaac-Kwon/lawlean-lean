@@ -1,0 +1,179 @@
+{
+ "counts": {
+  "index": 2,
+  "ordinal": 3,
+  "typed": 6,
+  "typed_denotes": 3,
+  "typed_generic": 3,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "3년",
+   "owner": "A9.N2",
+   "src": "L001363.A9.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 3
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "1차",
+   "owner": "A9.N3",
+   "src": "L001363.A9.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "2년",
+   "owner": "A9.N4",
+   "src": "L001363.A9.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "2차",
+   "owner": "A9.N4",
+   "src": "L001363.A9.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "기한3일이내",
+   "owner": "A10.N4",
+   "src": "L001363.A10.P3",
+   "status": "typed",
+   "stem": "기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "수량3이하",
+   "owner": "A15.N1",
+   "reason": "digits not understood: '3'",
+   "src": "L001363.A15.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "7일이내",
+   "owner": "A20.N9",
+   "src": "L001363.A20.P6",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 7,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수60",
+   "owner": "A45.N1",
+   "src": "L001363.A45.P1",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수7",
+   "owner": "A45.N2",
+   "src": "L001363.A45.P2",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자심판청구",
+   "owner": "A48.N5",
+   "src": "L001363.A48.P4",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "민사집행법제33조제34조제44조제45조대상",
+   "owner": "A50_2.N8",
+   "src": "L001363.A50_2.P6",
+   "status": "typed",
+   "stem": "□□□□대상",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009290.A33"
+    },
+    {
+     "t": "ref",
+     "uid": "L009290.A34"
+    },
+    {
+     "t": "ref",
+     "uid": "L009290.A44"
+    },
+    {
+     "t": "ref",
+     "uid": "L009290.A45"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항본문",
+   "owner": "A54.N2",
+   "src": "L001363.A54.P2",
+   "status": "typed",
+   "stem": "□본문",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001363.A54.P1"
+    }
+   ]
+  }
+ ]
+}

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010584
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «관계기관협의/1» : World → Entity → Prop
 opaque «기본계획변경/1» : World → Entity → Prop
@@ -567,7 +566,7 @@ def A8.N8 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (위원 x 의 임기는 기간 y 이다)
-    act := fun w x => (∃ auto1 : Entity, ((«3년» w auto1) ∧ («임기» w x auto1))) }
+    act := fun w x => (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.period { years := 3 })) ∧ («임기» w x auto1))) }
 
 --| 학교도서관진흥법 · L010584.A9.P1 · 규범 N1 (obligation)
 def A9.N1 : NormB (Entity × Entity × Entity) :=

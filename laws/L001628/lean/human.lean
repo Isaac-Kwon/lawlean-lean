@@ -21,6 +21,8 @@ opaque «전투종사/2» : World → Entity → Entity → Prop
 opaque «지급/1» : World → Entity → Prop
 opaque «현금» : World → Entity → Prop
 
+opaque «자녀총휴직□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적규정» : World → Entity → Prop
 
 opaque «금전» : World → Entity → Prop
@@ -172,8 +174,6 @@ opaque «구류기간» : World → Entity → Entity → Prop
 opaque «산입» : World → Entity → Entity → Prop
 
 opaque «휴직기간자녀» : World → Entity → Entity → Entity → Prop
-
-opaque «자녀총휴직1년초과» : World → Entity → Entity → Prop
 
 opaque «셋째이후자녀» : World → Entity → Prop
 
@@ -525,7 +525,7 @@ def A11.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 산입 (기간 p 가 개인 i 의 복무기간에 산입됨)
     act := fun w (p, i, c) => («산입» w p i)
     --| 면제: 자녀총휴직1년초과 (개인 i 의 자녀 c 에 대한 총 휴직기간이 1년을 넘는다), 셋째이후자녀 (x 는 셋째 이후 자녀)
-    exempt := fun w (p, i, c) => (¬ («자녀총휴직1년초과» w i c) ∨ («셋째이후자녀» w c))
+    exempt := fun w (p, i, c) => (¬ («자녀총휴직□» (.bound .gt (.period { years := 1 })) w i c) ∨ («셋째이후자녀» w c))
     --| 대체 이행: -
     alt := fun w (p, i, c) => True }
 

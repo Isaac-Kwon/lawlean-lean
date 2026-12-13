@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001337
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «3분의1이상» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «겸직/1» : World → Entity → Prop
 opaque «겸직허가/1» : World → Entity → Prop
@@ -20,7 +17,6 @@ opaque «관장/1» : World → Entity → Prop
 opaque «기본재산취득처분» : World → Entity → Prop
 opaque «내규제정폐지» : World → Entity → Prop
 opaque «누설/1» : World → Entity → Prop
-opaque «다음연도2월말» : World → Entity → Prop
 opaque «동의/1» : World → Entity → Prop
 opaque «명령/1» : World → Entity → Prop
 opaque «무이자/1» : World → Entity → Prop
@@ -60,6 +56,9 @@ opaque «중요사항» : World → Entity → Prop
 opaque «직원/2» : World → Entity → Entity → Prop
 opaque «추천/1» : World → Entity → Prop
 opaque «회계연도종료» : World → Entity → Prop
+
+opaque «다음연도□» : Quantity.Value → World → Entity → Prop
+opaque «제출기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «이자» : World → Entity → Entity → Prop
 
@@ -230,8 +229,6 @@ opaque «예산변경» : World → Entity → Prop
 opaque «운영계획변경» : World → Entity → Prop
 
 opaque «확정예산» : World → Entity → Prop
-
-opaque «제출기한2개월» : World → Entity → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -788,7 +785,7 @@ def A8.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기 (x 의 임기가 기간 y 이다)
-    act := fun w x => (∃ auto12 : Entity, ((«3년» w auto12) ∧ («임기» w x auto12))) }
+    act := fun w x => (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { years := 3 })) ∧ («임기» w x auto12))) }
 
 --| 한국보훈복지의료공단법 · L001337.A8.P5 · 규범 N7 (permission)
 --| 단서: 제3항제1호·제2호 이사는 재임기간으로 임기 대체 (exempt)
@@ -800,7 +797,7 @@ def A8.N7 : NormB (Entity) :=
     --| 조건: 재임기간해당 (x 는 제3항제1호·제2호에 해당하는 이사)
     cond := fun w x => ¬ («재임기간해당» w x)
     --| 행위: 임기 (x 의 임기가 기간 y 이다), 연임가능 (x 는 1년 단위로 연임할 수 있다)
-    act := fun w x => ((∃ auto13 : Entity, ((«2년» w auto13) ∧ («임기» w x auto13))) ∧ («연임가능» w x))
+    act := fun w x => ((∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { years := 2 })) ∧ («임기» w x auto13))) ∧ («연임가능» w x))
     --| 면제: 재임기간해당 (x 는 제3항제1호·제2호에 해당하는 이사)
     exempt := fun w x => («재임기간해당» w x) }
 
@@ -836,7 +833,7 @@ def A9.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 운영계획 (x 는 예산에 따른 운영계획)
     cond := fun w (x, e, i) => («운영계획» w i)
     --| 행위: 제출 (사건 e 는 결산서를 상대에게 제출하는 행위), 국가보훈부장관 (x 는 국가보훈부장관), 제출기한2개월 (사건 a 가 확정 후 2개월 이내 사건 e 이다)
-    act := fun w (x, e, i) => (∃ e1 : Entity, ((∃ auto19 : Entity, ((«국가보훈부장관» w auto19) ∧ («제출/4» w e1 x i auto19))) ∧ («제출기한2개월» w i e1))) }
+    act := fun w (x, e, i) => (∃ e1 : Entity, ((∃ auto19 : Entity, ((«국가보훈부장관» w auto19) ∧ («제출/4» w e1 x i auto19))) ∧ («제출기한□» (.period { months := 2 }) w i e1))) }
 
 --| 한국보훈복지의료공단법 · L001337.A10.P1 · 규범 N1 (prohibition)
 --| 결격사유 = 국가공무원결격(x) ∨ 공공기관임원결격(x)
@@ -1018,7 +1015,7 @@ def A11.N13 : NormB (Entity) :=
     --| 조건: -
     cond := fun w e => True
     --| 행위: 소집 (사건 e 는 이사회의 회의 소집), 이사장 (x 는 공단의 이사장), 재적이사 (x 는 이사회의 재적이사)
-    act := fun w e => (((«소집» w e) ∧ (∃ d : Entity, ((«이사장» w d) ∧ («요구» w d e)))) ∨ (∃ s : Entity, ((«재적이사» w s) ∧ («요구» w s e) ∧ («3분의1이상» w s)))) }
+    act := fun w e => (((«소집» w e) ∧ (∃ d : Entity, ((«이사장» w d) ∧ («요구» w d e)))) ∨ (∃ s : Entity, ((«재적이사» w s) ∧ («요구» w s e) ∧ (Quantity.denotes w s (.bound .ge (.ratio (mkRat 1 3))))))) }
 
 --| 한국보훈복지의료공단법 · L001337.A11.P3 · 규범 N14 (power)
 def A11.N14 : NormB (Entity) :=
@@ -1262,7 +1259,7 @@ def A20.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공단 (x 는 한국보훈복지의료공단)
     subject := fun w (x, s, e, a) => («공단» w x)
     --| 조건: 결산서 (x 는 회계연도의 결산서)
-    cond := fun w (x, s, e, a) => ((«결산서» w s) ∧ («다음연도2월말» w s))
+    cond := fun w (x, s, e, a) => ((«결산서» w s) ∧ («다음연도□» (.dayOfYear 2 0) w s))
     --| 행위: 제출 (사건 e 는 결산서를 상대에게 제출하는 행위), 국가보훈부장관 (x 는 국가보훈부장관), 승인 (사건 e 는 국가보훈부장관의 승인이다)
     act := fun w (x, s, e, a) => (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto39 : Entity, ((«국가보훈부장관» w auto39) ∧ Sym.«상대방» w e auto39)) ∧ Sym.«대상» w e s ∧ (∃ a : Entity, ((«승인/1» w a) ∧ Sym.«대상» w a s ∧ (∃ auto40 : Entity, ((«국가보훈부장관» w auto40) ∧ Sym.«행위자» w a auto40)))))) }
 
@@ -1478,7 +1475,8 @@ def A28.P1 : SanctionB :=
     --| 부과 요건: 검사거부 (x 가 사건 k 에서 검사를 거부·방해·기피한다)
     trigger := fun w x => (∃ k : Entity, («검사거부» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 한국보훈복지의료공단법 · L001337.A28.P1 · 벌금 (필수, 법원)
 def A28.P1_2 : SanctionB :=
@@ -1488,7 +1486,8 @@ def A28.P1_2 : SanctionB :=
     --| 부과 요건: 검사거부 (x 가 사건 k 에서 검사를 거부·방해·기피한다)
     trigger := fun w x => (∃ k : Entity, («검사거부» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 한국보훈복지의료공단법 · L001337.A28.P2 · 징역 (필수, 법원)
 def A28.P2 : SanctionB :=
@@ -1498,7 +1497,8 @@ def A28.P2 : SanctionB :=
     --| 부과 요건: 위반자 (x 는 제24조의4를 위반한 사람)
     trigger := fun w x => («위반자» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한국보훈복지의료공단법 · L001337.A28.P2 · 벌금 (필수, 법원)
 def A28.P2_2 : SanctionB :=
@@ -1508,7 +1508,8 @@ def A28.P2_2 : SanctionB :=
     --| 부과 요건: 위반자 (x 는 제24조의4를 위반한 사람)
     trigger := fun w x => («위반자» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한국보훈복지의료공단법 · L001337.A6_4 · 간주 «국가 또는 지방자치단체»
 def A6_4.N2 : Deeming :=

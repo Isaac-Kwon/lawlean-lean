@@ -33,7 +33,6 @@ opaque Inga1 : World → Entity → Prop
 opaque Ingabatda : World → Entity → Prop
 opaque Jaryohyeopjoyocheong1 : World → Entity → Prop
 opaque Jeonmungigwanjijeong1 : World → Entity → Prop
-opaque Je1hohaedang : World → Entity → Prop
 opaque Jiwon1 : World → Entity → Prop
 opaque Jiwonnaeyong : World → Entity → Entity → Prop
 opaque Jijeong1 : World → Entity → Prop
@@ -45,6 +44,8 @@ opaque Pyojunhwadaesang : World → Entity → Prop
 opaque Pyojunhwachokjinmokjeok : World → Entity → Prop
 opaque Haeoesijangjinchulhwalseonghwa : World → Entity → Prop
 opaque Hyeopjoreul : World → Entity → Prop
+
+opaque QHaedang : Quantity.Value → World → Entity → Prop
 
 opaque Sahyeong : World → Entity → Prop
 
@@ -699,7 +700,7 @@ def A17.N3 : NormB (Entity × Entity × Entity × Entity) :=
     subject := fun w (x, y, i, e) => (Nongrimchuksansikpumbujanggwan w x)
     cond := fun w (x, y, i, e) => ((Usuoesiksaeopja w y) ∧ ((Bujeongjijeong w i y) ∨ (Jijeonggijunbujeokhap2 w i y) ∨ (Gwangyebeopryulwibanyeongeopjeongji w i y)))
     act := fun w (x, y, i, e) => (∃ e : Entity, ((Chwiso w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y))
-    exempt := fun w (x, y, i, e) => (∃ b : Entity, ((Chwisouimu w b) ∧ (Bujeongjijeong w i y) ∧ (Je1hohaedang w b))) }
+    exempt := fun w (x, y, i, e) => (∃ b : Entity, ((Chwisouimu w b) ∧ (Bujeongjijeong w i y) ∧ (QHaedang (.ref "L011352.A17.P3.I1") w b))) }
 
 def A17_2.N1 : NormB (Entity × Entity) :=
   { src := "L011352.A17_2"
@@ -734,7 +735,8 @@ def A20.P1 : SanctionB :=
     subject := fun w x => (∀ x : Entity, ((Oesiksaeopja w x) → True))
     trigger := fun w x => (∀ x i : Entity, (((Oesiksaeopja w x) ∧ (Usupyosi w x i) ∧ ¬ (Jijeongbatda w x i)) → True))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 def A19 : Deeming :=
   { src := "L011352.A19"

@@ -1,24 +1,8 @@
 {
  "entries": [
   {
-   "ident": "T10nyeon",
-   "term": "<<10년>>"
-  },
-  {
-   "ident": "T2gaewol",
-   "term": "<<2개월>>"
-  },
-  {
-   "ident": "T3il",
-   "term": "<<3일>>"
-  },
-  {
-   "ident": "T3ilinae",
-   "term": "<<3일이내>>"
-  },
-  {
-   "ident": "T7il",
-   "term": "<<7일>>"
+   "ident": "QUimuwiban",
+   "term": "<<□의무위반>>"
   },
   {
    "ident": "Gaseokbang",
@@ -89,8 +73,8 @@
    "term": "<<결정시점>>"
   },
   {
-   "ident": "Gyeoljeongil6gaewolinae",
-   "term": "<<결정일6개월이내>>"
+   "ident": "GyeoljeongilQ",
+   "term": "<<결정일□>>"
   },
   {
    "ident": "Gyeoljeongimsihaeje",
@@ -101,8 +85,8 @@
    "term": "<<결정통지>>"
   },
   {
-   "ident": "Gyeonggwa15nyeon",
-   "term": "<<경과15년>>"
+   "ident": "GyeonggwagiganQ",
+   "term": "<<경과기간□>>"
   },
   {
    "ident": "Godeungbeopwonhanggo",
@@ -505,20 +489,20 @@
    "term": "<<석방>>"
   },
   {
-   "ident": "Seokbang5iljeontongbo",
-   "term": "<<석방5일전통보>>"
+   "ident": "SeokbangQJeon",
+   "term": "<<석방□전>>"
   },
   {
-   "ident": "Seokbang5iljeontongbo1",
-   "term": "<<석방5일전통보/1>>"
+   "ident": "SeokbangQJeontongbo",
+   "term": "<<석방□전통보>>"
   },
   {
    "ident": "Seokbangyejeong",
    "term": "<<석방예정>>"
   },
   {
-   "ident": "Seokbangjeon2gaewolinae",
-   "term": "<<석방전2개월이내>>"
+   "ident": "SeokbangjeonQ",
+   "term": "<<석방전□>>"
   },
   {
    "ident": "Seongo",
@@ -949,28 +933,8 @@
    "term": "<<정지사유>>"
   },
   {
-   "ident": "Je15jouimu",
-   "term": "<<제15조의무>>"
-  },
-  {
-   "ident": "Je15jouimuwiban",
-   "term": "<<제15조의무위반>>"
-  },
-  {
    "ident": "Je1simjaepan",
    "term": "<<제1심재판>>"
-  },
-  {
-   "ident": "Je22jojunyong",
-   "term": "<<제22조준용>>"
-  },
-  {
-   "ident": "Je5jojunyong",
-   "term": "<<제5조준용>>"
-  },
-  {
-   "ident": "Je6jo2hangjunyong",
-   "term": "<<제6조2항준용>>"
   },
   {
    "ident": "Jechul",
@@ -1193,8 +1157,8 @@
    "term": "<<징역이상확정>>"
   },
   {
-   "ident": "Jingyeokjiphaengjongryo3gaewoljeon",
-   "term": "<<징역집행종료3개월전>>"
+   "ident": "JingyeokjiphaengjongryoQJeon",
+   "term": "<<징역집행종료□전>>"
   },
   {
    "ident": "Jingyeokhyeongbyeonggwachiryomyeongryeong",
@@ -1579,6 +1543,10 @@
   {
    "ident": "Hyeongjiphaengjongryo",
    "term": "<<형집행종료>>"
+  },
+  {
+   "ident": "HyeongjiphaengjongryottoneunmyeonjeseokbangjeonQ",
+   "term": "<<형집행종료또는면제석방전□>>"
   },
   {
    "ident": "Horeumonsuchigeomsa",

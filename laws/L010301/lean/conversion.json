@@ -5,32 +5,40 @@
    "term": "<<100분의30이상>>"
   },
   {
-   "ident": "T1wol31il",
-   "term": "<<1월31일>>"
-  },
-  {
-   "ident": "T2bunui1isang",
-   "term": "<<2분의1이상>>"
-  },
-  {
-   "ident": "T30iljeon",
-   "term": "<<30일전>>"
-  },
-  {
-   "ident": "T5nyeonbulhaengsa",
-   "term": "<<5년불행사>>"
-  },
-  {
-   "ident": "T5nyeonjugi",
-   "term": "<<5년주기>>"
-  },
-  {
    "ident": "DelegatedGyesokbiyeoegijun",
    "term": "<<delegated_계속비예외기준>>"
   },
   {
    "ident": "DelegatedDaegyumogijun",
    "term": "<<delegated_대규모기준>>"
+  },
+  {
+   "ident": "QGigeum",
+   "term": "<<□기금>>"
+  },
+  {
+   "ident": "QBulhaengsa",
+   "term": "<<□불행사>>"
+  },
+  {
+   "ident": "QSahang",
+   "term": "<<□사항>>"
+  },
+  {
+   "ident": "QJeokyong",
+   "term": "<<□적용>>"
+  },
+  {
+   "ident": "QJeon",
+   "term": "<<□전>>"
+  },
+  {
+   "ident": "QJugi",
+   "term": "<<□주기>>"
+  },
+  {
+   "ident": "QChaekimja",
+   "term": "<<□책임자>>"
   },
   {
    "ident": "Gakjunganggwanseouijang",
@@ -709,8 +717,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan3nyeon",
-   "term": "<<기간3년>>"
+   "ident": "GiganQ",
+   "term": "<<기간□>>"
   },
   {
    "ident": "Gigwan",
@@ -949,12 +957,12 @@
    "term": "<<다음연도>>"
   },
   {
-   "ident": "Daeumyeondo4wol10il",
-   "term": "<<다음연도4월10일>>"
+   "ident": "DaeumyeondoQ",
+   "term": "<<다음연도□>>"
   },
   {
-   "ident": "Daeumyeondo5wol31il",
-   "term": "<<다음연도5월31일>>"
+   "ident": "DaeumyeondoQ12",
+   "term": "<<다음연도□/1.2>>"
   },
   {
    "ident": "Daeumyeondoseipiip",
@@ -1117,16 +1125,8 @@
    "term": "<<마련>>"
   },
   {
-   "ident": "Maenyeon1wol31ilkkaji",
-   "term": "<<매년1월31일까지>>"
-  },
-  {
-   "ident": "Maenyeon3wol31ilkkaji",
-   "term": "<<매년3월31일까지>>"
-  },
-  {
-   "ident": "Maenyeon5wol31ilkkaji",
-   "term": "<<매년5월31일까지>>"
+   "ident": "MaenyeonQ",
+   "term": "<<매년□>>"
   },
   {
    "ident": "Myeonje",
@@ -2213,12 +2213,8 @@
    "term": "<<연장/1>>"
   },
   {
-   "ident": "Yeonhan10nyeoninae",
-   "term": "<<연한10년이내>>"
-  },
-  {
-   "ident": "Yeonhan5nyeoninae",
-   "term": "<<연한5년이내>>"
+   "ident": "YeonhanQ",
+   "term": "<<연한□>>"
   },
   {
    "ident": "Yeonghyang",
@@ -3337,36 +3333,12 @@
    "term": "<<정함/1>>"
   },
   {
-   "ident": "Je1hanggigeum",
-   "term": "<<제1항기금>>"
-  },
-  {
-   "ident": "Je1hangchaekimja",
-   "term": "<<제1항책임자>>"
-  },
-  {
    "ident": "Je1hoseoryu",
    "term": "<<제1호서류>>"
   },
   {
    "ident": "Je2hoseoryu",
    "term": "<<제2호서류>>"
-  },
-  {
-   "ident": "Je4ho",
-   "term": "<<제4호>>"
-  },
-  {
-   "ident": "Je53josahang",
-   "term": "<<제53조사항>>"
-  },
-  {
-   "ident": "Je5ho",
-   "term": "<<제5호>>"
-  },
-  {
-   "ident": "Je77jojeokyong",
-   "term": "<<제77조적용>>"
   },
   {
    "ident": "Jegongsageon",
@@ -4127,6 +4099,14 @@
   {
    "ident": "Hoegyeyeondogaesijeon1",
    "term": "<<회계연도개시전/1>>"
+  },
+  {
+   "ident": "HoegyeyeondogaesijeonQ",
+   "term": "<<회계연도개시전□>>"
+  },
+  {
+   "ident": "HoegyeyeondogaesijeonQ12",
+   "term": "<<회계연도개시전□/1.2>>"
   },
   {
    "ident": "Hoegyeyeondomada",

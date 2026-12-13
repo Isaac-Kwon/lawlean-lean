@@ -121,7 +121,6 @@ opaque «처분/1» : World → Entity → Prop
 opaque «처분인지/1» : World → Entity → Prop
 opaque «처장» : World → Entity → Prop
 opaque «청문/1» : World → Entity → Prop
-opaque «최대5년» : World → Entity → Entity → Prop
 opaque «추적조사체계/1» : World → Entity → Prop
 opaque «추진» : World → Entity → Entity → Prop
 opaque «출연또는보조/1» : World → Entity → Prop
@@ -149,6 +148,10 @@ opaque «협의성립» : World → Entity → Prop
 opaque «회의개최/1» : World → Entity → Prop
 opaque «회의록공개/1» : World → Entity → Prop
 opaque «회피/3» : World → Entity → Entity → Entity → Prop
+
+opaque «자격정지□» : Quantity.Value → World → Entity → Prop
+opaque «전체위원□» : Quantity.Value → World → Entity → Prop
+opaque «최대□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «첨단재생의료» : World → Entity → Prop
 
@@ -289,8 +292,6 @@ opaque «차관급공무원» : World → Entity → Prop
 opaque «전문가» : World → Entity → Prop
 
 opaque «윤리법조환자권익대표» : World → Entity → Prop
-
-opaque «전체위원3분의1초과» : World → Entity → Prop
 
 opaque «직접이해관계» : World → Entity → Entity → Prop
 
@@ -1484,11 +1485,7 @@ opaque «거짓과대광고» : World → Entity → Entity → Prop
 
 opaque «징역벌금병과» : World → Entity → Prop
 
-opaque «제4호죄선고확정» : World → Entity → Prop
-
 opaque «동일호죄재범» : World → Entity → Entity → Prop
-
-opaque «형2분의1가중» : World → Entity → Prop
 
 opaque «징역» : World → Entity → Prop
 
@@ -1499,8 +1496,6 @@ opaque «자격정지» : World → Entity → Prop
 opaque «병과» : World → Entity → Prop
 
 opaque «유기징역형처함» : World → Entity → Prop
-
-opaque «자격정지10년이하» : World → Entity → Prop
 
 opaque «벌금형» : World → Entity → Prop
 
@@ -1876,9 +1871,9 @@ def A7.N11 : NormB (Entity × Entity) :=
     --| 조건: 위원 (x 는 정책위원회 위원), 식품의약품안전처장 (x 는 식품의약품안전처장)
     cond := fun w (x, y) => ((«위원» w y) ∧ («식품의약품안전처장» w x))
     --| 행위: 위촉 (사건 e 에서 보건복지부장관 x 가 식품의약품안전처장과 협의하여 y 를 임명 또는 위촉한다), 전체위원3분의1초과 (x 는 제3항 제1호에 해당하는 위원으로서 전체위원 수의 3분의 1을 초과하는 자)
-    act := fun w (x, y) => (∃ e : Entity, ((«위촉» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («전체위원3분의1초과» w y)))
+    act := fun w (x, y) => (∃ e : Entity, ((«위촉» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («전체위원□» (.bound .gt (.ratio (mkRat 1 3))) w y)))
     --| 면제: 전체위원3분의1초과 (x 는 제3항 제1호에 해당하는 위원으로서 전체위원 수의 3분의 1을 초과하는 자)
-    exempt := fun w (x, y) => («전체위원3분의1초과» w y) }
+    exempt := fun w (x, y) => («전체위원□» (.bound .gt (.ratio (mkRat 1 3))) w y) }
 
 --| 첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률 · L013572.A7.P4 · 규범 N12 (constitutive)
 --| 직접이해관계 주체 선택 관계 note
@@ -2427,7 +2422,7 @@ def A12_2.N3 : NormB (Entity × Entity) :=
     --| 조건: 재생의료기관 (x 는 재생의료기관), 적합통보 (위원회가 x 에게 치료계획 적합 통보를 한 사건 a)
     cond := fun w (x, t) => ((«재생의료기관» w x) ∧ («적합통보» w t x))
     --| 행위: 치료제공 (사건 e 에서 x 가 개체 y 에 대하여 첨단재생의료 치료를 제공한다), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, t) => (∃ e : Entity, ((«치료제공/1» w e) ∧ Sym.«행위자» w e x ∧ («기간» w e) ∧ («최대5년» w e t))) }
+    act := fun w (x, t) => (∃ e : Entity, ((«치료제공/1» w e) ∧ Sym.«행위자» w e x ∧ («기간» w e) ∧ («최대□» (.period { years := 5 }) w e t))) }
 
 --| 첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률 · L013572.A12_2.P3 · 규범 N4 (obligation)
 def A12_2.N4 : NormB (Entity × Entity) :=
@@ -2672,7 +2667,7 @@ def A15.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 폐업휴업 (x 는 세포처리시설의 폐업·휴업 또는 휴업 업무의 재개)
     cond := fun w (x, i, e) => («폐업휴업» w x)
     --| 행위: 신고 (e 는 x 가 식품의약품안전처장에게 신고하는 사건), 7일이내 (7일 이내)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«신고» w e x) ∧ (Sym.timely "7일 이내" "L013572.A15.P5" w e x)))
+    act := fun w (x, i, e) => (∃ e : Entity, ((«신고» w e x) ∧ (Quantity.span .le ({ days := 7 }) w e x)))
     --| 면제: 휴업기간짧음 (i 의 휴업기간이 1개월 미만)
     exempt := fun w (x, i, e) => («휴업기간짧음» w i) }
 
@@ -3844,7 +3839,7 @@ def A36.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신청 (x 는 법원에 대한 신청), 신청접수일 (사건 a 가 신청 e 의 접수일 이다)
     cond := fun w (x, e, a) => (∃ b : Entity, ((«신청» w a) ∧ Sym.«행위자» w a b ∧ Sym.«상대방» w a x ∧ («신청접수일/1» w a)))
     --| 행위: 결정 (x 는 결정), 60일이내 (사건 a 로부터 사건 e 까지 60일 이내)
-    act := fun w (x, e, a) => (∃ e : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ (Sym.timely "60일 이내에" "L013572.A36.P3" w a e))) }
+    act := fun w (x, e, a) => (∃ e : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 60 }) w a e))) }
 
 --| 첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률 · L013572.A37.P1 · 규범 N1 (obligation)
 --| 각 호에서 정하는 바에 따라 처리하여야 한다는 세부는 N1 하위 호의 조건으로 분해됨
@@ -4275,7 +4270,7 @@ def A61.N1 : NormB (Entity) :=
     --| 조건: 유기징역형처함 (x 가 유기징역에 처해진다 (제57조제1항제1호부터 제4호까지, 제58조제1항제1호))
     cond := fun w x => («유기징역형처함» w x)
     --| 행위: 병과 (x 를 함께 과한다), 자격정지10년이하 (x 에 대한 10년 이하의 자격정지)
-    act := fun w x => ((«병과» w x) ∧ («자격정지10년이하» w x)) }
+    act := fun w x => ((«병과» w x) ∧ («자격정지□» (.bound .le (.period { years := 10 })) w x)) }
 
 --| 첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률 · L013572.A59.P1 · 형벌 (필수, 법원)
 def A59.P1 : SanctionB :=

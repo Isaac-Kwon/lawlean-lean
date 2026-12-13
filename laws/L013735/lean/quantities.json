@@ -1,0 +1,173 @@
+{
+ "counts": {
+  "index": 6,
+  "typed": 7,
+  "typed_denotes": 2,
+  "typed_generic": 4,
+  "typed_span": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3항위배",
+   "owner": "A5.N5",
+   "src": "L013735.A5.P5",
+   "status": "typed",
+   "stem": "□위배",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013735.A5.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제7조제3항",
+   "owner": "A8.N2",
+   "src": "L013735.A8.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013735.A7.P3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "인정후4년마다",
+   "owner": "A9.N2",
+   "src": "L013735.A9.P2",
+   "status": "typed",
+   "stem": "인정후□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 4
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "4년",
+   "owner": "A15.N3",
+   "src": "L013735.A15.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 4
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A15.N5",
+   "src": "L013735.A15.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A15.N5",
+   "src": "L013735.A15.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A15.N5",
+   "src": "L013735.A15.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수4",
+   "owner": "A15.N5",
+   "src": "L013735.A15.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "A15.N5",
+   "src": "L013735.A15.P3",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수6",
+   "owner": "A15.N5",
+   "src": "L013735.A15.P3",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "검사시한7일전",
+   "owner": "A21.N3",
+   "src": "L013735.A21.P3",
+   "status": "typed",
+   "stem": "검사시한□전",
+   "values": [
+    {
+     "days": 7,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제6조5항조치수행",
+   "owner": "A27.N1",
+   "src": "L013735.A27",
+   "status": "typed",
+   "stem": "□조치수행",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L013735.A6.P5"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "경과2년",
+   "owner": "A29.N1",
+   "src": "L013735.A29",
+   "status": "typed",
+   "stem": "경과□",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  }
+ ]
+}

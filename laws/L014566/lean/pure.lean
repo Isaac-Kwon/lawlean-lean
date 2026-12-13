@@ -867,6 +867,7 @@ def A26 : SanctionB :=
     subject := fun w x => (∀ x : Entity, ((OT.evaluative "정당한 사유" "L014566.A26" w x) → True))
     trigger := fun w x => (∀ x k : Entity, (((Yocheongbulihaeng w x k) ∧ (Sobangcheongjangdeungyocheong w k)) → True))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 end Lawlean.Sym.L014566

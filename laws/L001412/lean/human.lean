@@ -44,6 +44,8 @@ opaque «호선/1» : World → Entity → Prop
 opaque «활동» : World → Entity → Prop
 opaque «회피허가/1» : World → Entity → Prop
 
+opaque «□전» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적규정» : World → Entity → Entity → Prop
 
 opaque «법령» : World → Entity → Prop
@@ -486,7 +488,7 @@ def A2.N7 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국회 (x 는 국회)
     subject := fun w (e, g, d, a) => (∃ x : Entity, («국회» w x))
     --| 조건: 변경 (사건 e 는 감사계획서의 감사대상기관 또는 감사일정 등의 변경), 감사실시일 (일 d 는 감사 실시일), 7일전 (시각 a 는 감사실시일 d 의 7일 전까지)
-    cond := fun w (e, g, d, a) => ((«변경» w e g) ∧ («감사실시일/1» w d) ∧ (Sym.evaluative2 "감사실시일 7일 전까지" "L001412.A2.P5" w a d))
+    cond := fun w (e, g, d, a) => ((«변경» w e g) ∧ («감사실시일/1» w d) ∧ («□전» (.period { days := 7 }) w a d))
     --| 행위: 감사통지 (사건 e 는 감사계획서 또는 그 변경 내용을 감사대상기관에 알리는 통지)
     act := fun w (e, g, d, a) => (∃ x : Entity, (∃ f : Entity, ((«감사통지» w f g) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f g ∧ Sym.«내용» w f e))) }
 

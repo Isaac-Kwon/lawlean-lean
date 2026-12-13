@@ -48,6 +48,8 @@ opaque «추진/1» : World → Entity → Prop
 opaque «협력요청/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
 
+opaque «형법제129조부터132조적용» : World → Entity → Prop
+
 opaque «국가유산정책» : World → Entity → Prop
 
 opaque «인식» : World → Entity → Entity → Prop
@@ -494,19 +496,17 @@ opaque «공무원» : World → Entity → Prop
 
 opaque «국가유산위원» : World → Entity → Prop
 
-opaque «형법제129조부터132조적용» : World → Entity → Prop
-
---| 국가유산기본법 · L014443.A3.I4 · 정의 «무형유산»
-def «무형유산» : World → Entity → Prop :=
-  fun w x => («무형문화유산» w x)
+--| 국가유산기본법 · L014443.A3.I2 · 정의 «문화유산»
+def «문화유산» : World → Entity → Prop :=
+  fun w x => («유형문화유산» w x)
 
 --| 국가유산기본법 · L014443.A3.I3 · 정의 «자연유산»
 def «자연유산» : World → Entity → Prop :=
   fun w x => («자연물유산» w x)
 
---| 국가유산기본법 · L014443.A3.I2 · 정의 «문화유산»
-def «문화유산» : World → Entity → Prop :=
-  fun w x => («유형문화유산» w x)
+--| 국가유산기본법 · L014443.A3.I4 · 정의 «무형유산»
+def «무형유산» : World → Entity → Prop :=
+  fun w x => («무형문화유산» w x)
 
 --| 국가유산기본법 · L014443.A3.I1 · 정의 «국가유산»
 def «국가유산» : World → Entity → Prop :=

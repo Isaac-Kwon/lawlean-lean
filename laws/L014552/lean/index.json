@@ -31,5 +31,29 @@
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "별표따름": {
+   "decl": "16 16",
+   "uses": [
+    "A2.N1 act 30 39"
+   ]
+  },
+  "약정이행": {
+   "decl": "14 14",
+   "uses": [
+    "A2.N1 subject 28 35"
+   ]
+  },
+  "약정이행목적": {
+   "decl": "12 12",
+   "uses": [
+    "A1.N1 act 23 28"
+   ]
+  },
+  "이행": {
+   "decl": "10 10",
+   "uses": []
+  }
+ }
 }

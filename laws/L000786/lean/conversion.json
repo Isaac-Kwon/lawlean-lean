@@ -1,10 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
    "ident": "Gamsa",
    "term": "<<감사>>"
   },
@@ -77,8 +73,8 @@
    "term": "<<공직퇴직>>"
   },
   {
-   "ident": "Gongjiktoejikhu3nyeonmigyeonggwa",
-   "term": "<<공직퇴직후3년미경과>>"
+   "ident": "GongjiktoejikhuQMigyeonggwa",
+   "term": "<<공직퇴직후□미경과>>"
   },
   {
    "ident": "Guseongeopmuuiroe",
@@ -337,8 +333,8 @@
    "term": "<<시청자단체지원>>"
   },
   {
-   "ident": "Sinbunsangsilhu3nyeonmigyeonggwa",
-   "term": "<<신분상실후3년미경과>>"
+   "ident": "SinbunsangsilhuQMigyeonggwa",
+   "term": "<<신분상실후□미경과>>"
   },
   {
    "ident": "Sincheong",
@@ -453,8 +449,8 @@
    "term": "<<인수위원신분상실>>"
   },
   {
-   "ident": "Insuwiwonsinbunsangsilhu3nyeonmigyeonggwa",
-   "term": "<<인수위원신분상실후3년미경과>>"
+   "ident": "InsuwiwonsinbunsangsilhuQMigyeonggwa",
+   "term": "<<인수위원신분상실후□미경과>>"
   },
   {
    "ident": "Imgi",
@@ -497,8 +493,8 @@
    "term": "<<자문고문역할범위>>"
   },
   {
-   "ident": "Jamungomunyeokhalhu3nyeonmigyeonggwa",
-   "term": "<<자문고문역할후3년미경과>>"
+   "ident": "JamungomunyeokhalhuQMigyeonggwa",
+   "term": "<<자문고문역할후□미경과>>"
   },
   {
    "ident": "Jaedanbeopin",
@@ -659,6 +655,10 @@
   {
    "ident": "Hoegye",
    "term": "<<회계>>"
+  },
+  {
+   "ident": "HoegyeyeondojongryohuQ",
+   "term": "<<회계연도종료후□>>"
   }
  ],
  "schema": "lawlean.conversion/v1"

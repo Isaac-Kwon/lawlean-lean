@@ -113,8 +113,6 @@ opaque «시행계획» : World → Entity → Prop
 
 opaque «국토교통부장관» : World → Entity → Prop
 
-opaque «5년주기» : World → Entity → Entity → Prop
-
 opaque «동향» : World → Entity → Prop
 
 opaque «정책목표전략» : World → Entity → Prop
@@ -319,7 +317,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 국제항공탄소배출량 (x 는 국제항공 탄소 배출량 관리의 대상이 되는 이산화탄소 배출량), 목적 (법 x 의 목적이 사건 e 에 해당함), 관리 (c 는 사건 k 로 관리되는 탄소 배출량)
     cond := fun w (x, c, a) => ((«국제항공탄소배출량» w c) ∧ (∃ auto3 : Entity, ((«관리/1» w auto3) ∧ («목적» w a auto3))) ∧ Sym.«행위자» w a x)
     --| 행위: 기본계획 (x 는 기본계획(국제항공 탄소 배출량 관리에 관한 5년 단위 계획)), 5년주기 (사건 e 가 계획 c 의 5년마다의 수립 주기에 해당함)
-    act := fun w (x, c, a) => (∃ e p : Entity, ((«수립» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e p ∧ («기본계획» w p) ∧ («5년주기» w e p))) }
+    act := fun w (x, c, a) => (∃ e p : Entity, ((«수립» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e p ∧ («기본계획» w p) ∧ (Quantity.span .le ({ years := 5 }) w e p))) }
 
 --| 국제항공 탄소 배출량 관리에 관한 법률 · L014623.A5.P2.I1 · 규범 N2 (obligation)
 def A5.N2 : NormB (Entity × Entity × Entity) :=

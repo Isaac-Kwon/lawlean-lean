@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000579
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
 opaque «개인정보처리자» : World → Entity → Prop
 opaque «검사정지/1» : World → Entity → Prop
 opaque «검사필증부착/3» : World → Entity → Entity → Entity → Prop
@@ -39,7 +38,6 @@ opaque «시간경과» : World → Entity → Entity → Prop
 opaque «시장» : World → Entity → Prop
 opaque «시정명령/1» : World → Entity → Prop
 opaque «시행/3» : World → Entity → Entity → Entity → Prop
-opaque «식품위생법36조1항1호» : World → Entity → Prop
 opaque «신고/1» : World → Entity → Prop
 opaque «신고내용» : World → Entity → Prop
 opaque «신고인» : World → Entity → Prop
@@ -66,10 +64,6 @@ opaque «자료제공요청» : World → Entity → Prop
 opaque «자료제출보고/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «재검사/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제12조제1항단서» : World → Entity → Prop
-opaque «제1항에따른» : World → Entity → Prop
-opaque «제6항신고» : World → Entity → Prop
-opaque «제6항신고접수» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «조사권한행사자» : World → Entity → Prop
 opaque «중요사항변경» : World → Entity → Prop
@@ -90,6 +84,14 @@ opaque «필요» : World → Entity → Prop
 opaque «협의» : World → Entity → Entity → Prop
 opaque «홍삼신고» : World → Entity → Prop
 opaque «확대등» : World → Entity → Prop
+
+opaque «□근이상» : Quantity.Value → World → Entity → Prop
+opaque «□단서» : Quantity.Value → World → Entity → Prop
+opaque «□수입» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□신고» : Quantity.Value → World → Entity → Prop
+opaque «□신고접수» : Quantity.Value → World → Entity → Prop
+opaque «□에따른» : Quantity.Value → World → Entity → Prop
+opaque «□주기» : Quantity.Value → World → Entity → Prop
 
 opaque «목적달성» : World → Entity → Prop
 
@@ -138,8 +140,6 @@ opaque «시행» : World → Entity → Entity → Prop
 opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "종합계획 수립ㆍ시행의 방식" }
-
-opaque «5년주기» : World → Entity → Prop
 
 opaque «정책목표기본방향» : World → Entity → Prop
 
@@ -218,8 +218,6 @@ opaque «경작» : World → Entity → Entity → Prop
 opaque «신청» : World → Entity → Prop
 
 opaque «검사» : World → Entity → Prop
-
-opaque «5년근이상» : World → Entity → Prop
 
 opaque «수확의사» : World → Entity → Entity → Prop
 
@@ -479,8 +477,6 @@ opaque «판매» : World → Entity → Entity → Prop
 
 opaque «제재부적격» : World → Entity → Entity → Prop
 
-opaque «지정취소후2년이내» : World → Entity → Prop
-
 opaque «세부기준» : World → Entity → Prop
 def «세부기준».delegated : Delegated Unit :=
   { src := "", instrument := "농림축산식품부령", what := "자체검사업체에 대한 시정명령·검사정지·지정취소의 세부기준" }
@@ -556,8 +552,6 @@ opaque «양허세율수입» : World → Entity → Entity → Prop
 opaque «시장접근물량인삼류» : World → Entity → Prop
 
 opaque «추천» : World → Entity → Entity → Prop
-
-opaque «제2항수입» : World → Entity → Entity → Prop
 
 opaque «납부» : World → Entity → Entity → Prop
 
@@ -906,7 +900,7 @@ def A3.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, c) => True
     --| 행위: 수립 (사건 e 에서 x 가 종합계획 c 를 수립한다), 시행 (사건 e 에서 x 가 종합계획 c 를 시행한다), 종합계획 (c 는 농림축산식품부장관이 수립ㆍ시행하는 종합계획), 5년주기 (사건 e 가 5년마다 반복되는 기한), 대통령령위임
-    act := fun w (x, e, c) => (∃ e c : Entity, (((«수립/3» w e x c) ∨ («시행/3» w e x c)) ∧ («종합계획» w c) ∧ («5년주기» w e) ∧ («대통령령위임» w e))) }
+    act := fun w (x, e, c) => (∃ e c : Entity, (((«수립/3» w e x c) ∨ («시행/3» w e x c)) ∧ («종합계획» w c) ∧ («□주기» (.period { years := 5 }) w e) ∧ («대통령령위임» w e))) }
 
 --| 인삼산업법 · L000579.A3.P2.I1 · 규범 N2 (obligation)
 --| 목록 항목 1호
@@ -1072,7 +1066,7 @@ def A8.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 농촌진흥청장 (x 는 농촌진흥청장), 조합 (x 는 조합 (조합계약 및 그 조합체))
     subject := fun w (x, y, e, c) => ((«농촌진흥청장» w x) ∨ («특별자치시장» w x) ∨ («특별자치도지사» w x) ∨ («시장» w x) ∨ («군수» w x) ∨ («구청장» w x) ∨ («조합» w x))
     --| 조건: 인삼경작자 (x 는 인삼경작자), 경작방법 (x 는 인삼 경작방법)
-    cond := fun w (x, y, e, c) => ((«인삼경작자» w y) ∧ («경작방법» w c) ∧ («제1항에따른» w c))
+    cond := fun w (x, y, e, c) => ((«인삼경작자» w y) ∧ («경작방법» w c) ∧ («□에따른» (.ref "L000579.A8.P1") w c))
     --| 행위: 지도 (사건 e 에서 x 가 y 에게 경작방법에 따라 경작하도록 지도한다)
     act := fun w (x, y, e, c) => (∃ e2 : Entity, ((«지도/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 c)) }
 
@@ -1098,7 +1092,7 @@ def A9.N1 : NormB (Entity × Entity) :=
     --| 주체: 인삼경작자 (x 는 인삼경작자)
     subject := fun w (x, i) => («인삼경작자» w x)
     --| 조건: 수삼 (x 는 말리지 아니한 인삼), 수확의사 (x 가 수삼 i 를 수확하려 함), 5년근이상 (x 는 5년근 이상의 수삼)
-    cond := fun w (x, i) => ((«수삼» w i) ∧ («수확의사» w x i) ∧ («5년근이상» w i))
+    cond := fun w (x, i) => ((«수삼» w i) ∧ («수확의사» w x i) ∧ («□근이상» (.period { years := 5 }) w i))
     --| 행위: 연근확인신청 (사건 e 는 연근 확인 신청), 조합 (x 는 조합 (조합계약 및 그 조합체))
     act := fun w (x, i) => (∃ e c : Entity, ((«연근확인신청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e c ∧ («조합» w c) ∧ Sym.«대상» w e i)) }
 
@@ -1214,9 +1208,9 @@ def A12.N8 : NormB (Entity) :=
     --| 주체: 인삼류제조업자 (x 는 인삼류제조업자)
     subject := fun w x => («인삼류제조업자» w x)
     --| 조건: -
-    cond := fun w x => («제6항신고» w x)
+    cond := fun w x => («□신고» (.ref "L000579.A12.P6") w x)
     --| 행위: 시설기준적합 (x 시설이 기준 y 에 적합하다)
-    act := fun w x => (∃ auto7 : Entity, ((«식품위생법36조1항1호» w auto7) ∧ («시설기준적합» w x auto7))) }
+    act := fun w x => (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.ref "L001805.A36.P1.I1")) ∧ («시설기준적합» w x auto7))) }
 
 --| 인삼산업법 · L000579.A12.P8 · 규범 N9 (obligation)
 def A12.N9 : NormB (Entity × Entity) :=
@@ -1225,7 +1219,7 @@ def A12.N9 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («시장» w x)
     --| 조건: -
-    cond := fun w (x, e) => («제6항신고접수» w x)
+    cond := fun w (x, e) => («□신고접수» (.ref "L000579.A12.P6") w x)
     --| 행위: 통보 (사건 e 로 x 가 y 에게 내용을 통보한다), 지체없이 (지체 없이)
     act := fun w (x, e) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ (Sym.timely "지체 없이" "L000579.A12.P8" w e e))) }
 
@@ -1420,7 +1414,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 자체검사 (업체 x 가 인삼류 i 에 대해 자체검사를 함), 검사받다 (e 는 사건 x 가 검사기관 y 에게서 검사 c 를 받는 행위)
     act := fun w (x, i, k) => ((∃ e : Entity, ((«자체검사» w e x) ∧ Sym.«대상» w e i)) ∨ (∃ e c : Entity, ((«검사받다» w e x k) ∧ Sym.«내용» w e c ∧ Sym.«대상» w e i)))
     --| 면제: 자가제조 (x 가 y 를 자가제조한다 (인삼경작자가 수삼으로 제조)), 대통령령검사면제사유
-    exempt := fun w (x, i, k) => ((∃ b : Entity, ((«자가제조» w b i) ∧ («제12조제1항단서» w b))) ∨ («대통령령검사면제사유» w x)) }
+    exempt := fun w (x, i, k) => ((∃ b : Entity, ((«자가제조» w b i) ∧ («□단서» (.ref "L000579.A12.P1") w b))) ∨ («대통령령검사면제사유» w x)) }
 
 --| 인삼산업법 · L000579.A17.P2 · 규범 N2 (obligation)
 --| 보존 기간은 농림축산식품부령으로 정하는 품질보증기간
@@ -1510,7 +1504,7 @@ def A17_3.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지정취소 (기관 e 가 업체 x 의 자체검사업체 지정을 취소하는 처분)
     cond := fun w (y, x, e) => ((«지정취소/1» w e) ∧ Sym.«대상» w e y ∧ Sym.«행위자» w e x)
     --| 행위: -
-    act := fun w (y, x, e) => (∃ e2 z : Entity, ((«지정받다» w e2) ∧ Sym.«행위자» w e2 z ∧ Sym.«상대방» w e2 y ∧ ¬ (∃ auto13 : Entity, ((«2년» w auto13) ∧ («시간경과» w e auto13))))) }
+    act := fun w (y, x, e) => (∃ e2 z : Entity, ((«지정받다» w e2) ∧ Sym.«행위자» w e2 z ∧ Sym.«상대방» w e2 y ∧ ¬ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { years := 2 })) ∧ («시간경과» w e auto13))))) }
 
 --| 인삼산업법 · L000579.A17_5.P1 · 규범 N1 (obligation)
 def A17_5.N1 : NormB (Entity × Entity × Entity) :=
@@ -1637,7 +1631,7 @@ def A20.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, m, e) => («인삼류수입자» w x)
     --| 조건: 제2항수입 (x 가 i 를 제2항에 따라 수입한다)
-    cond := fun w (x, i, m, e) => («제2항수입» w x i)
+    cond := fun w (x, i, m, e) => («□수입» (.ref "L000579.A20.P2") w x i)
     --| 행위: 농산물가격안정기금 (c 는 농산물가격안정기금), 납부 (사건 e 는 금액 m 을 농산물가격안정기금에 납부하는 행위), 납부금액 (m 은 i 에 대해 수입가격과 판매가격의 차액 범위에서 정해진 금액)
     act := fun w (x, i, m, e) => (∃ c : Entity, ((«농산물가격안정기금» w c) ∧ («납부» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ («납부금액» w m i))) }
 

@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000143
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
-opaque «3일전» : World → Entity → Prop
 opaque «개시/1» : World → Entity → Prop
 opaque «견해요청/3» : World → Entity → Entity → Entity → Prop
 opaque «견해요청접수» : World → Entity → Entity → Prop
@@ -49,8 +47,6 @@ opaque «근로시간면제한도/1» : World → Entity → Prop
 opaque «금지처분» : World → Entity → Prop
 opaque «기각결정또는재심판정» : World → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기간10일이내» : World → Entity → Entity → Prop
-opaque «기간15일이내» : World → Entity → Entity → Prop
 opaque «기한내/3» : World → Entity → Entity → Entity → Prop
 opaque «기한연장» : World → Entity → Entity → Prop
 opaque «긴급조정결정/1» : World → Entity → Prop
@@ -147,7 +143,6 @@ opaque «전년도변경신고/1» : World → Entity → Prop
 opaque «접수/3» : World → Entity → Entity → Entity → Prop
 opaque «정상업무/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제76조제3항통고» : World → Entity → Prop
 opaque «제시자» : World → Entity → Entity → Prop
 opaque «조세부과/1» : World → Entity → Prop
 opaque «조정기관» : World → Entity → Prop
@@ -167,7 +162,6 @@ opaque «중앙노동위원회» : World → Entity → Prop
 opaque «중재위원회동의» : World → Entity → Prop
 opaque «지명/1» : World → Entity → Prop
 opaque «지명대상» : World → Entity → Entity → Prop
-opaque «지체없음7일» : World → Entity → Entity → Prop
 opaque «직접비밀무기명투표/1» : World → Entity → Prop
 opaque «차별사유/1» : World → Entity → Prop
 opaque «차별인정» : World → Entity → Entity → Prop
@@ -190,12 +184,26 @@ opaque «합리적이유» : World → Entity → Entity → Prop
 opaque «해당» : World → Entity → Entity → Prop
 opaque «해산사항» : World → Entity → Prop
 opaque «해지통고/4» : World → Entity → Entity → Entity → Entity → Prop
-opaque «행정소송법제20조적용배제» : World → Entity → Prop
 opaque «행정소송제기/1» : World → Entity → Prop
 opaque «호선/1» : World → Entity → Prop
 opaque «회계감사실시2/3» : World → Entity → Entity → Entity → Prop
 opaque «회계사항» : World → Entity → Prop
 opaque «회의사항» : World → Entity → Prop
+
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□각목해당» : Quantity.Value → World → Entity → Prop
+opaque «□위원회» : Quantity.Value → World → Entity → Prop
+opaque «□적용배제» : Quantity.Value → World → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «□통고» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «경과기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «공익대표위원□» : Quantity.Value → World → Entity → Prop
+opaque «매년□기한» : Quantity.Value → World → Entity → Entity → Prop
+opaque «이행기한□» : Quantity.Value → World → Entity → Prop
+opaque «지체없음□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «형법20조적용» : World → Entity → Entity → Prop
 
 opaque «근로3권» : World → Entity → Prop
 
@@ -240,8 +248,6 @@ opaque «노동조합활동» : World → Entity → Prop
 opaque «책임면제» : World → Entity → Entity → Prop
 
 opaque «사용자책임» : World → Entity → Prop
-
-opaque «형법20조적용» : World → Entity → Entity → Prop
 
 opaque «단체교섭쟁의기타행위» : World → Entity → Prop
 
@@ -351,15 +357,11 @@ opaque «반려» : World → Entity → Entity → Prop
 
 opaque «설립하고자하는노동조합» : World → Entity → Prop
 
-opaque «제2조제4호각목해당» : World → Entity → Prop
-
 opaque «기간내보완안함» : World → Entity → Entity → Prop
 
 opaque «신고증교부받음» : World → Entity → Entity → Prop
 
 opaque «설립» : World → Entity → Prop
-
-opaque «제3항해당» : World → Entity → Prop
 
 opaque «변경신고» : World → Entity → Entity → Prop
 
@@ -370,8 +372,6 @@ opaque «변경일» : World → Entity → Entity → Prop
 opaque «전년도변경신고» : World → Entity → Entity → Prop
 
 opaque «전년도변경» : World → Entity → Entity → Prop
-
-opaque «매년1월31일기한» : World → Entity → Entity → Prop
 
 opaque «주소» : World → Entity → Entity → Prop
 
@@ -394,8 +394,6 @@ opaque «재정장부서류» : World → Entity → Prop
 opaque «총회» : World → Entity → Prop
 
 opaque «개최» : World → Entity → Entity → Prop
-
-opaque «매년1회이상» : World → Entity → Entity → Prop
 
 opaque «의장» : World → Entity → Entity → Prop
 
@@ -465,10 +463,6 @@ opaque «소집해태» : World → Entity → Entity → Prop
 
 opaque «총회또는대의원회소집권자부재» : World → Entity → Entity → Prop
 
-opaque «제2항회의» : World → Entity → Prop
-
-opaque «3분의1이상» : World → Entity → Entity → Prop
-
 opaque «공고» : World → Entity → Entity → Prop
 
 opaque «소집» : World → Entity → Entity → Prop
@@ -492,8 +486,6 @@ opaque «시정명령발령» : World → Entity → Entity → Prop
 opaque «결의처분위반» : World → Entity → Prop
 
 opaque «이해관계인신청» : World → Entity → Prop
-
-opaque «이행기한30일» : World → Entity → Prop
 
 opaque «기간연장» : World → Entity → Entity → Prop
 
@@ -746,8 +738,6 @@ opaque «교섭계속» : World → Entity → Entity → Prop
 opaque «별도약정» : World → Entity → Entity → Prop
 
 opaque «해지통고» : World → Entity → Entity → Entity → Prop
-
-opaque «3년» : World → Entity → Prop
 
 opaque «3월» : World → Entity → Prop
 
@@ -1053,8 +1043,6 @@ opaque «조정위원회» : World → Entity → Prop
 
 opaque «공익대표조정위원» : World → Entity → Prop
 
-opaque «제55조4항위원회» : World → Entity → Prop
-
 opaque «쌍방신청» : World → Entity → Prop
 
 opaque «쌍방동의» : World → Entity → Prop
@@ -1261,8 +1249,6 @@ opaque «호선» : World → Entity → Entity → Prop
 
 opaque «특별조정위원구성» : World → Entity → Entity → Prop
 
-opaque «공익대표위원1인» : World → Entity → Prop
-
 opaque «국민» : World → Entity → Prop
 
 opaque «공익사업» : World → Entity → Prop
@@ -1318,8 +1304,6 @@ opaque «정당한단체행위참가» : World → Entity → Entity → Prop
 opaque «노위신고증언증거» : World → Entity → Entity → Prop
 
 opaque «고용조건가입요구» : World → Entity → Entity → Prop
-
-opaque «대표3분의2이상» : World → Entity → Entity → Prop
 
 opaque «단체교섭거부» : World → Entity → Entity → Prop
 
@@ -1814,9 +1798,9 @@ def A12.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 행정관청 (x 는 행정관청)
     subject := fun w (x, i, e0) => («행정관청» w x)
     --| 조건: 설립신고서 (x 는 제10조제1항의 설립신고서), 접수 (사건 e 에서 행위자가 서류 y 를 접수한다), 제3항해당 (제3항 각호의 어느 하나에 해당함)
-    cond := fun w (x, i, e0) => ((«설립신고서» w i) ∧ («접수/3» w e0 x i) ∧ ¬ («제3항해당» w i))
+    cond := fun w (x, i, e0) => ((«설립신고서» w i) ∧ («접수/3» w e0 x i) ∧ ¬ («□해당» (.ref "L000143.A12.P3") w i))
     --| 행위: 교부 (e 는 서면 c 를 개체 y 에게 교부하는 사건), 신고증 (x 는 신고증), 3일이내 (3일 이내)
-    act := fun w (x, i, e0) => (∃ e c : Entity, ((«교부/3» w e x c) ∧ («신고증» w c) ∧ (Sym.timely "3일 이내" "L000143.A12.P1" w e0 e)))
+    act := fun w (x, i, e0) => (∃ e c : Entity, ((«교부/3» w e x c) ∧ («신고증» w c) ∧ (Quantity.span .le ({ days := 3 }) w e0 e)))
     --| 면제: 보완요구 (사건 e 에서 행정관청이 사항 y 의 보완을 요구한다), 기재사항누락 (x 는 설립신고서 또는 규약의 기재사항 누락등)
     exempt := fun w (x, i, e0) => (∃ y : Entity, ((«보완요구» w y i) ∧ («기재사항누락» w i))) }
 
@@ -1830,7 +1814,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 설립신고서 (x 는 제10조제1항의 설립신고서), 규약 (c 는 노동조합 y 의 규약), 기재사항누락 (x 는 설립신고서 또는 규약의 기재사항 누락등)
     cond := fun w (x, i, k) => (((«설립신고서» w i) ∨ («규약/1» w i)) ∧ («기재사항누락» w i))
     --| 행위: 보완요구 (사건 e 에서 행정관청이 사항 y 의 보완을 요구한다), 20일이내 (20일 이내), 대통령령정함
-    act := fun w (x, i, k) => (∃ e : Entity, ((«보완요구/3» w e x i) ∧ (Sym.timely "20일 이내" "L000143.A12.P2" w e i) ∧ («대통령령정함» w e))) }
+    act := fun w (x, i, k) => (∃ e : Entity, ((«보완요구/3» w e x i) ∧ (Quantity.span .le ({ days := 20 }) w e i) ∧ («대통령령정함» w e))) }
 
 --| 노동조합 및 노동관계조정법 · L000143.A12.P2 · 규범 N3 (obligation)
 --| 보완된 설립신고서 또는 규약 접수 시
@@ -1842,7 +1826,7 @@ def A12.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 설립신고서 (x 는 제10조제1항의 설립신고서), 규약 (c 는 노동조합 y 의 규약), 보완 (x 는 보완이 이루어진 설립신고서 또는 규약), 접수 (사건 e 에서 행위자가 서류 y 를 접수한다)
     cond := fun w (x, i, e0) => (((«설립신고서» w i) ∨ («규약/1» w i)) ∧ («보완» w i) ∧ («접수/3» w e0 x i))
     --| 행위: 교부 (e 는 서면 c 를 개체 y 에게 교부하는 사건), 신고증 (x 는 신고증), 3일이내 (3일 이내)
-    act := fun w (x, i, e0) => (∃ e c : Entity, ((«교부/3» w e x c) ∧ («신고증» w c) ∧ (Sym.timely "3일 이내" "L000143.A12.P1" w e0 e))) }
+    act := fun w (x, i, e0) => (∃ e c : Entity, ((«교부/3» w e x c) ∧ («신고증» w c) ∧ (Quantity.span .le ({ days := 3 }) w e0 e))) }
 
 --| 노동조합 및 노동관계조정법 · L000143.A12.P3 · 규범 N4 (obligation)
 def A12.N4 : NormB (Entity × Entity) :=
@@ -1851,7 +1835,7 @@ def A12.N4 : NormB (Entity × Entity) :=
     --| 주체: 행정관청 (x 는 행정관청)
     subject := fun w (x, i) => («행정관청» w x)
     --| 조건: 설립하고자하는노동조합 (x 는 설립하고자 하는 노동조합), 제2조제4호각목해당 (x 가 제2조제4호 각목의 1에 해당함), 기간내보완안함 (x 가 제2항 요구에 따른 기간 내에 보완하지 아니함)
-    cond := fun w (x, i) => ((«설립하고자하는노동조합» w i) ∧ ((«제2조제4호각목해당» w i) ∨ (∃ e : Entity, («기간내보완안함» w i e))))
+    cond := fun w (x, i) => ((«설립하고자하는노동조합» w i) ∧ ((«□각목해당» (.ref "L000143.A2.I4") w i) ∨ (∃ e : Entity, («기간내보완안함» w i e))))
     --| 행위: 반려 (사건 e 에서 행위자가 설립신고서 c 를 반려한다), 설립신고서 (x 는 제10조제1항의 설립신고서)
     act := fun w (x, i) => (∃ e c : Entity, ((«반려/3» w e x c) ∧ («설립신고서» w c))) }
 
@@ -1877,7 +1861,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 전년도변경신고 (사항 i 는 제1항에 따라 전년도에 이미 변경신고되었다)
     cond := fun w (x, i, a) => (¬ («전년도변경신고/1» w i) ∧ («해당» w i x))
     --| 행위: 통보 (사건 e 는 x 가 사항을 상대방에게 통보하는 행위), 행정관청 (x 는 행정관청), 매년1월31일기한 (사건 a 는 매년 1월 31일까지 이루어진다)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«통보» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«행정관청» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ Sym.«내용» w e i ∧ («매년1월31일기한» w a e)))
+    act := fun w (x, i, a) => (∃ e : Entity, ((«통보» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto2 : Entity, ((«행정관청» w auto2) ∧ Sym.«상대방» w e auto2)) ∧ Sym.«내용» w e i ∧ («매년□기한» (.dayOfYear 1 31) w a e)))
     --| 면제: 전년도변경신고 (사항 i 는 제1항에 따라 전년도에 이미 변경신고되었다)
     exempt := fun w (x, i, a) => («전년도변경신고/1» w i) }
 
@@ -1891,7 +1875,7 @@ def A14.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 조합설립일 (d 는 노동조합 x 의 조합설립일)
     cond := fun w (x, s, e, d) => («조합설립일» w x d)
     --| 행위: 서류 (x 는 제14조 각 호의 서류 (조합원 명부·규약·임원 성명·주소록·회의록·재정 장부와 서류)), 작성 (x 가 서면 y 를 작성한다), 기간내 (사건 e 가 기준일 d 부터 30일 이내에 이루어짐), 비치 (사건 e 에서 행위자가 서류를 주된 사무소에 비치한다), 주된사무소 (y 는 노동조합 x 의 주된 사무소)
-    act := fun w (x, s, e, d) => (∀ s : Entity, ((«서류» w s) → (∃ e : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (∃ auto3 : Entity, ((«30일» w auto3) ∧ («기간내» w e d auto3))) ∧ (∃ e2 y : Entity, ((«비치/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 s ∧ («주된사무소» w x y) ∧ (∃ auto4 : Entity, ((«30일» w auto4) ∧ («기간내» w e2 d auto4))))))))) }
+    act := fun w (x, s, e, d) => (∀ s : Entity, ((«서류» w s) → (∃ e : Entity, ((«작성/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { days := 30 })) ∧ («기간내» w e d auto3))) ∧ (∃ e2 y : Entity, ((«비치/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 s ∧ («주된사무소» w x y) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { days := 30 })) ∧ («기간내» w e2 d auto4))))))))) }
 
 --| 노동조합 및 노동관계조정법 · L000143.A14.P2 · 규범 N2 (obligation)
 def A14.N2 : NormB (Entity × Entity × Entity) :=
@@ -1902,7 +1886,7 @@ def A14.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제1항제4호제5호서류, 서류 (x 는 제14조 각 호의 서류 (조합원 명부·규약·임원 성명·주소록·회의록·재정 장부와 서류)), 노동조합 (x 는 노동조합), 작성 (x 가 서면 y 를 작성한다)
     cond := fun w (x, s, e) => ((«제1항제4호제5호서류» w s) ∧ («서류» w s) ∧ («노동조합» w x) ∧ («작성» w e s) ∧ Sym.«행위자» w e x)
     --| 행위: 보존 (사건 e 에서 행위자가 서류를 3년간 보존한다), 기간 (x 는 기간 (시점에서 시점까지)), 3년 (x 는 3년 기간이다)
-    act := fun w (x, s, e) => (∃ e2 : Entity, ((«보존/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 s ∧ (∃ auto5 : Entity, ((«3년» w auto5) ∧ («기간/2» w e2 auto5))))) }
+    act := fun w (x, s, e) => (∃ e2 : Entity, ((«보존/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 s ∧ (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 3 })) ∧ («기간/2» w e2 auto5))))) }
 
 --| 노동조합 및 노동관계조정법 · L000143.A15.P1 · 규범 N1 (obligation)
 def A15.N1 : NormB (Entity × Entity × Entity) :=
@@ -1913,7 +1897,7 @@ def A15.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 총회 (x 는 총회), 개최 (사건 e 로 총회 y 를 개최한다)
     cond := fun w (x, t, e) => ((«총회» w t) ∧ («개최» w e t) ∧ Sym.«행위자» w e x)
     --| 행위: 개최 (사건 e 로 총회 y 를 개최한다), 매년1회이상 (사건 e 가 매년 1회 이상 주기로 이루어진다 (기간 표지))
-    act := fun w (x, t, e) => (∃ e : Entity, ((«개최» w e t) ∧ Sym.«행위자» w e x ∧ («매년1회이상» w e x))) }
+    act := fun w (x, t, e) => (∃ e : Entity, ((«개최» w e t) ∧ Sym.«행위자» w e x ∧ («□» (.bound .ge (.freq 1 { years := 1 })) w e x))) }
 
 --| 노동조합 및 노동관계조정법 · L000143.A15.P2 · 규범 N2 (constitutive)
 def A15.N2 : NormB (Entity × Entity × Entity) :=
@@ -2020,7 +2004,7 @@ def A17.N4 : NormB (Entity × Entity) :=
     --| 조건: 규약정함 (규약으로 정하되)
     cond := fun w (x, t) => (OT.evaluative "규약으로 정하되" "L000143.A17" w x)
     --| 행위: 임기 (대의원 x 의 임기는 y 이다), 3년 (x 는 3년 기간이다)
-    act := fun w (x, t) => (¬ («임기» w x t) ∧ (∃ auto6 : Entity, ((«3년» w auto6) ∧ («초과» w t auto6)))) }
+    act := fun w (x, t) => (¬ («임기» w x t) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.period { years := 3 })) ∧ («초과» w t auto6)))) }
 
 --| 노동조합 및 노동관계조정법 · L000143.A18.P1 · 규범 N1 (permission)
 def A18.N1 : NormB (Entity × Entity) :=
@@ -2064,7 +2048,7 @@ def A18.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 행정관청 (x 는 행정관청)
     subject := fun w (x, i, a) => («행정관청» w x)
     --| 조건: 총회또는대의원회소집권자부재 (노동조합 y 에 총회 또는 대의원회의 소집권자가 없는 상태), 3분의1이상 (집단 y 중 x 가 3분의 1 이상임 (연합단체는 구성단체 기준))
-    cond := fun w (x, i, a) => (∃ y : Entity, ((«총회또는대의원회소집권자부재» w i y) ∧ («3분의1이상» w a y)))
+    cond := fun w (x, i, a) => (∃ y : Entity, ((«총회또는대의원회소집권자부재» w i y) ∧ («□» (.bound .ge (.ratio (mkRat 1 3))) w a y)))
     --| 행위: 지명 (사건 e 는 행정관청이 회의의 소집권자를 지명한 것), 소집권자 (x 는 노동조합 y 의 회의 소집권자)
     act := fun w (x, i, a) => (∃ e c : Entity, ((«지명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («소집권자» w c i))) }
 
@@ -2127,7 +2111,7 @@ def A21.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, e) => («시정명령받음» w x i)
     --| 행위: 이행 (x 는 채무 y 의 이행 행위), 이행기한30일 (x 는 시정명령을 30일 이내에 이행하는 기간)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«이행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («이행기한30일» w e)))
+    act := fun w (x, i, e) => (∃ e : Entity, ((«이행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («이행기한□» (.period { days := 30 }) w e)))
     --| 면제: 정당한사유 (정당한 사유 (불확정))
     exempt := fun w (x, i, e) => (OT.evaluative "정당한 사유" "L000143.A21.P3" w x) }
 
@@ -2672,9 +2656,9 @@ def A32.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 정하다 (x 가 y(유효기간)를 노사 합의로 정할 수 있다), 3년 (x 는 3년 기간이다), 유효기간 (c 는 단체협약 x 의 유효기간이다)
-    act := fun w (x, c) => ((«정하다» w c x) ∧ (∃ y : Entity, ((«3년» w y) ∧ («유효기간» w x y))))
+    act := fun w (x, c) => ((«정하다» w c x) ∧ (∃ y : Entity, ((Quantity.denotes w y (.period { years := 3 })) ∧ («유효기간» w x y))))
     --| 면제: 3년 (x 는 3년 기간이다)
-    exempt := fun w (x, c) => ¬ (∃ y : Entity, («3년» w y)) }
+    exempt := fun w (x, c) => ¬ (∃ y : Entity, (Quantity.denotes w y (.period { years := 3 }))) }
 
 --| 노동조합 및 노동관계조정법 · L000143.A32.P2 · 규범 N2 (constitutive)
 --| 정한 기간이 3년을 초과하는 경우 포함, 제1항 기간 초과 여부는 3년 기준으로 표현
@@ -2684,9 +2668,9 @@ def A32.N2 : NormB (Entity × Entity) :=
     --| 주체: 단체협약 (x 는 단체협약)
     subject := fun w (x, y) => («단체협약» w x)
     --| 조건: 유효기간미정 (단체협약 x 에 유효기간을 정하지 아니하였다), 유효기간 (c 는 단체협약 x 의 유효기간이다), 3년 (x 는 3년 기간이다)
-    cond := fun w (x, y) => ((«유효기간미정» w x) ∨ (∃ z : Entity, ((«유효기간» w x z) ∧ («초과» w z y) ∧ («3년» w y))))
+    cond := fun w (x, y) => ((«유효기간미정» w x) ∨ (∃ z : Entity, ((«유효기간» w x z) ∧ («초과» w z y) ∧ (Quantity.denotes w y (.period { years := 3 })))))
     --| 행위: 3년 (x 는 3년 기간이다), 유효기간 (c 는 단체협약 x 의 유효기간이다)
-    act := fun w (x, y) => (∃ y : Entity, ((«3년» w y) ∧ («유효기간» w x y))) }
+    act := fun w (x, y) => (∃ y : Entity, ((Quantity.denotes w y (.period { years := 3 })) ∧ («유효기간» w x y))) }
 
 --| 노동조합 및 노동관계조정법 · L000143.A32.P3 · 규범 N3 (declaration)
 --| 단서: 별도약정으로 효력 존속을 정한 경우 그에 따르되, 일방은 해지 통고 가능(6월 전 통고). 해지는 통고 행위로 기술
@@ -3396,7 +3380,7 @@ def A55.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 지명권자 (x 는 y 조정위원을 지명하는 노동위원회 위원장)
     act := fun w (x, y, z) => ((«지명권자» w x y) ∧ (∃ auto20 : Entity, ((«사용자대표» w auto20) ∧ («지명대상» w y auto20))))
     --| 면제: 명단제출 (x 는 관계 당사자로서 추천 위원의 명단을 회의 3일 전까지 제출함), 추천권자 (x 는 사용자 또는 노동조합으로서 해당 조정위원 추천 권한을 가짐)
-    exempt := fun w (x, y, z) => (∃ a b : Entity, ((«명단제출» w a b) ∧ («추천권자» w b y) ∧ (∃ auto21 : Entity, ((«3일전» w auto21) ∧ («명단제출기한» w a auto21))) ∧ («명단제출없음» w a))) }
+    exempt := fun w (x, y, z) => (∃ a b : Entity, ((«명단제출» w a b) ∧ («추천권자» w b y) ∧ (∃ auto21 : Entity, ((«□전» (.period { days := 3 }) w auto21) ∧ («명단제출기한» w a auto21))) ∧ («명단제출없음» w a))) }
 
 --| 노동조합 및 노동관계조정법 · L000143.A55.P4 · 규범 N4 (permission)
 def A55.N4 : NormB (Entity × Entity) :=
@@ -3428,13 +3412,13 @@ def A56.N2 : NormB (Entity × Entity) :=
   { src := "L000143.A56.P2"
     kind := .constitutive
     --| 주체: 조정위원회 (x 는 노동쟁의 조정위원회이다), 위원장 (y 는 위원회의 위원장 x), 제55조4항위원회 (x 는 제55조제4항의 규정에 따라 구성된 조정위원회이다)
-    subject := fun w (x, y) => ((«조정위원회» w x) ∧ («위원장/1» w y) ∧ («제55조4항위원회» w x))
+    subject := fun w (x, y) => ((«조정위원회» w x) ∧ («위원장/1» w y) ∧ («□위원회» (.ref "L000143.A55.P4") w x))
     --| 조건: -
     cond := fun w (x, y) => True
     --| 행위: 조정위원 (x 는 노동위원회 위원 중 조정위원으로 지명된 자, y 는 그 노동위원회), 호선 (x 가 y 를 특별조정위원들 중에서 호선한다)
     act := fun w (x, y) => (∃ e : Entity, (∃ z : Entity, ((«조정위원/1» w z) ∧ («호선» w e z))))
     --| 면제: 제55조4항위원회 (x 는 제55조제4항의 규정에 따라 구성된 조정위원회이다)
-    exempt := fun w (x, y) => («제55조4항위원회» w x) }
+    exempt := fun w (x, y) => («□위원회» (.ref "L000143.A55.P4") w x) }
 
 --| 노동조합 및 노동관계조정법 · L000143.A57.P1 · 규범 N1 (power)
 --| 조정위원회에 갈음하여 단독조정인에게 조정을 행하게 할 수 있음 (허용 권한)
@@ -3554,7 +3538,7 @@ def A60.N6 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => («견해요청접수» w e x)
     --| 행위: 견해제시 (사건 e 에서 노동위원회가 해석·이행방법에 관한 명확한 견해를 제시함)
-    act := fun w (x, e) => (∃ e2 : Entity, ((«견해제시» w e2 x) ∧ («지체없음7일» w e e2))) }
+    act := fun w (x, e) => (∃ e2 : Entity, ((«견해제시» w e2 x) ∧ («지체없음□» (.period { days := 7 }) w e e2))) }
 
 --| 노동조합 및 노동관계조정법 · L000143.A60.P5 · 규범 N7 (prohibition)
 --| 원문 '제3항 및 제4항의 견해가 제시될 때까지' — 쟁의행위 금지 기간. 조건절에 ¬견해제시완료 가 아닌 '제시 전' 상태를 쓰는 것이 정확하나 cond 로 대체, 확인 필요
@@ -3778,7 +3762,7 @@ def A69.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 행정소송제기 (사건 e 로 e 의 행위자가 재심결정 또는 중재재정에 대해 행정소송을 제기함)
     act := fun w (x, i, a) => (∃ e : Entity, ((«행정소송제기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: -
-    exempt := fun w (x, i, a) => («행정소송법제20조적용배제» w x) }
+    exempt := fun w (x, i, a) => («□적용배제» (.ref "L001218.A20") w x) }
 
 --| 노동조합 및 노동관계조정법 · L000143.A69.P3 · 규범 N3 (constitutive)
 def A69.N3 : NormB (Entity) :=
@@ -3904,11 +3888,11 @@ def A73.N3 : NormB (Entity × Entity) :=
     --| 주체: 특별조정위원 (x 는 특별조정위원회 c 의 위원)
     subject := fun w (x, p) => («특별조정위원/1» w x)
     --| 조건: 특별조정위원구성 (위원회 y 가 당해 노동위원회 위원이 아닌 자만으로 구성되어 있다), 공익대표위원1인 (위원회 x 에 공익을 대표하는 특별조정위원이 1인뿐이다)
-    cond := fun w (x, p) => (∃ c : Entity, ((«특별조정위원구성» w c c) ∧ ¬ («공익대표위원1인» w c)))
+    cond := fun w (x, p) => (∃ c : Entity, ((«특별조정위원구성» w c c) ∧ ¬ («공익대표위원□» (.count 1 "인") w c)))
     --| 행위: 호선 (x 가 y 를 특별조정위원들 중에서 호선한다)
     act := fun w (x, p) => («호선» w x p)
     --| 면제: 공익대표위원1인 (위원회 x 에 공익을 대표하는 특별조정위원이 1인뿐이다), 위원장 (y 는 위원회의 위원장 x)
-    exempt := fun w (x, p) => (∃ c : Entity, ((«공익대표위원1인» w c) ∧ («위원장/1» w x))) }
+    exempt := fun w (x, p) => (∃ c : Entity, ((«공익대표위원□» (.count 1 "인") w c) ∧ («위원장/1» w x))) }
 
 --| 노동조합 및 노동관계조정법 · L000143.A76.P1 · 규범 N1 (permission)
 def A76.N1 : NormB (Entity × Entity) :=
@@ -3969,7 +3953,7 @@ def A77.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 쟁의행위재개 (사건 e 에서 x 가 쟁의행위를 재개함)
     act := fun w (x, c, a, e) => (∃ e : Entity, ((«쟁의행위재개/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c))
     --| 면제: 경과기간30일 (공표일부터 30일이 경과하지 아니하면)
-    exempt := fun w (x, c, a, e) => ¬ (Sym.evaluative2 "공표일부터 30일이 경과하지 아니하면" "L000143.A77" w a e) }
+    exempt := fun w (x, c, a, e) => ¬ («경과기간□» (.period { days := 30 }) w a e) }
 
 --| 노동조합 및 노동관계조정법 · L000143.A78 · 규범 N1 (obligation)
 --| 제76조제3항 통고는 고용노동부장관의 긴급조정 결정 통고를 가리킴 (규칙 기반 참조 채택)
@@ -3979,7 +3963,7 @@ def A78.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («중앙노동위원회» w x)
     --| 조건: 통고 (사건 e 는 행위자 x 가 상대방 y 에게 내용 c 를 통고하는 행위)
-    cond := fun w (x, e) => (∃ t : Entity, ((«통고/1» w t) ∧ Sym.«상대방» w t x ∧ («제76조제3항통고» w t)))
+    cond := fun w (x, e) => (∃ t : Entity, ((«통고/1» w t) ∧ Sym.«상대방» w t x ∧ («□통고» (.ref "L000143.A76.P3") w t)))
     --| 행위: 개시 (e 는 노동위원회 x 가 조정을 개시하는 행위), 지체없이 (사건 a 에서 사건 e 까지 지체없이)
     act := fun w (x, e) => (∃ a : Entity, ((«개시/1» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a e ∧ (Sym.timely "지체없이" "L000143.A42.P4" w e a))) }
 
@@ -4110,7 +4094,7 @@ def A85.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관계당사자 (x 는 사건 k 의 관계 당사자)
     subject := fun w (x, d, k) => («관계당사자/1» w x)
     --| 조건: -
-    cond := fun w (x, d, k) => ((«구제명령또는기각결정» w d) ∧ («불복» w x d) ∧ («송달받음» w x d) ∧ («기간10일이내» w x d))
+    cond := fun w (x, d, k) => ((«구제명령또는기각결정» w d) ∧ («불복» w x d) ∧ («송달받음» w x d) ∧ (Quantity.span .le ({ days := 10 }) w x d))
     --| 행위: 재심신청 (사건 e 로 e 의 행위자가 중재재정 i 에 대해 중앙노동위원회에 재심을 신청함)
     act := fun w (x, d, k) => (∃ e : Entity, ((«재심신청» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -4122,7 +4106,7 @@ def A85.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관계당사자 (x 는 사건 k 의 관계 당사자)
     subject := fun w (x, k, i) => («관계당사자/1» w x)
     --| 조건: 재심판정 (x 는 노동위원회의 재심판정)
-    cond := fun w (x, k, i) => ((«재심판정» w k) ∧ («송달받음» w x k) ∧ («기간15일이내» w x k))
+    cond := fun w (x, k, i) => ((«재심판정» w k) ∧ («송달받음» w x k) ∧ (Quantity.span .le ({ days := 15 }) w x k))
     --| 행위: 행정소송제기 (사건 e 로 e 의 행위자가 재심결정 또는 중재재정에 대해 행정소송을 제기함)
     act := fun w (x, k, i) => (∃ e : Entity, ((«행정소송제기» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -4205,7 +4189,8 @@ def A88 : SanctionB :=
     --| 부과 요건: 주요방위산업체종사자 (x 는 「방위사업법」에 의하여 지정된 주요방위산업체에 종사하는 근로자 중 전력·용수 및 주로 방산물자를 생산하는 업무에 종사하는 자), 쟁의행위 (x 는 쟁의행위), 위반 (x 가 규범 n 을 위반한다)
     trigger := fun w x => (∃ y : Entity, ((«주요방위산업체종사자» w y) ∧ («쟁의행위» w y) ∧ («위반» w x y)))
     capOk := fun w x m => ((«징역» w x) → m ≤ 0) ∧ ((«벌금» w x) → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 노동조합 및 노동관계조정법 · L000143.A91 · 형벌 (필수, 법원)
 def A91 : SanctionB :=
@@ -4215,7 +4200,8 @@ def A91 : SanctionB :=
     --| 부과 요건: 위반규정 (x 가 규정 n 을 위반하였다)
     trigger := fun w x => (∃ n : Entity, («위반규정» w x n))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 노동조합 및 노동관계조정법 · L000143.A95 · 과태료 (필수, 법원)
 def A95.N1 : SanctionB :=
@@ -4225,7 +4211,8 @@ def A95.N1 : SanctionB :=
     --| 부과 요건: 명령위반 (x 가 명령 i 를 위반하였다)
     trigger := fun w x => («명령위반/1» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 노동조합 및 노동관계조정법 · L000143.A2.I2 · 간주 «사용자»
 def A2.I2 : Deeming :=

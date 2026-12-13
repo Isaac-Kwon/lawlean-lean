@@ -54,13 +54,13 @@ opaque «협의/1» : World → Entity → Prop
 opaque «확정» : World → Entity → Prop
 opaque «활성화» : World → Entity → Prop
 
+opaque «지정□» : Quantity.Value → World → Entity → Prop
+
 opaque «목적» : World → Entity → Entity → Prop
 
 opaque «구역» : World → Entity → Prop
 
 opaque «조성» : World → Entity → Prop
-
-opaque «지정제8조» : World → Entity → Prop
 
 opaque «산업» : World → Entity → Prop
 
@@ -78,13 +78,9 @@ def «대통령령정함연관».delegated : Delegated Unit :=
 
 opaque «중점육성» : World → Entity → Prop
 
-opaque «지정제13조» : World → Entity → Prop
-
 opaque «기업» : World → Entity → Prop
 
 opaque «중점산업관련» : World → Entity → Prop
-
-opaque «지정제14조» : World → Entity → Prop
 
 opaque «에너지산업육성» : World → Entity → Prop
 
@@ -466,7 +462,7 @@ def «위임방식».delegated : Delegated Unit :=
 
 --| 에너지산업융복합단지의 지정 및 육성에 관한 특별법 · L013030.A2.I1 · 정의 «에너지산업융복합단지»
 def «에너지산업융복합단지» : World → Entity → Prop :=
-  fun w x => ((«구역» w x) ∧ («조성» w x) ∧ («지정제8조» w x))
+  fun w x => ((«구역» w x) ∧ («조성» w x) ∧ («지정□» (.ref "L013030.A8") w x))
 
 --| 에너지산업융복합단지의 지정 및 육성에 관한 특별법 · L013030.A2.I2 · 정의 «에너지산업»
 def «에너지산업» : World → Entity → Prop :=
@@ -478,11 +474,11 @@ def «에너지연관산업» : World → Entity → Prop :=
 
 --| 에너지산업융복합단지의 지정 및 육성에 관한 특별법 · L013030.A2.I4 · 정의 «에너지중점산업»
 def «에너지중점산업» : World → Entity → Prop :=
-  fun w x => ((«산업» w x) ∧ («중점육성» w x) ∧ («지정제13조» w x))
+  fun w x => ((«산업» w x) ∧ («중점육성» w x) ∧ («지정□» (.ref "L013030.A13") w x))
 
 --| 에너지산업융복합단지의 지정 및 육성에 관한 특별법 · L013030.A2.I5 · 정의 «에너지특화기업»
 def «에너지특화기업» : World → Entity → Prop :=
-  fun w x => ((«기업» w x) ∧ («중점산업관련» w x) ∧ («지정제14조» w x))
+  fun w x => ((«기업» w x) ∧ («중점산업관련» w x) ∧ («지정□» (.ref "L013030.A14") w x))
 
 --| 에너지산업융복합단지의 지정 및 육성에 관한 특별법 · L013030.A5.P1 · 정의 «기본계획»
 def «기본계획» : World → Entity → Prop :=

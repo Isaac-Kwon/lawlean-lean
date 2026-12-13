@@ -637,8 +637,6 @@ opaque Geojitbujeongheoga : World → Entity → Entity → Prop
 
 opaque Yogeonmichungjok : World → Entity → Entity → Prop
 
-opaque Sijeongmyeongryeong2hoewiban : World → Entity → Entity → Prop
-
 opaque Eopmujeongjicheobunbateum : World → Entity → Entity → Prop
 
 opaque Jeongjigiganyeongeop : World → Entity → Entity → Prop

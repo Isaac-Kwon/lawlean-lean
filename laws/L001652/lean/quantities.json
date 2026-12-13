@@ -1,0 +1,224 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 11,
+  "typed_denotes": 1,
+  "typed_generic": 10,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "존속기한5년이내",
+   "owner": "A9.N3",
+   "src": "L001652.A9.P3",
+   "status": "typed",
+   "stem": "존속기한□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 5
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "연1회이상",
+   "owner": "A27_2.N7",
+   "src": "L001652.A27_2.P5",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항통보",
+   "owner": "A27_4.N2",
+   "src": "L001652.A27_4.P2",
+   "status": "typed",
+   "stem": "□통보",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001652.A27_4.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "다음연도3월말까지",
+   "owner": "A27_4.N4",
+   "src": "L001652.A27_4.P3",
+   "status": "typed",
+   "stem": "다음연도□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "day": 0,
+      "month": 3,
+      "t": "day"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3항제출",
+   "owner": "A27_4.N5",
+   "src": "L001652.A27_4.P4",
+   "status": "typed",
+   "stem": "□제출",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001652.A27_4.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2호금액",
+   "owner": "A29_2.N3",
+   "src": "L001652.A29_2.P2",
+   "status": "typed",
+   "stem": "□금액",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001652.A29_2.P2.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "레저세20퍼센트",
+   "owner": "A29_2.N4",
+   "src": "L001652.A29_2.P3",
+   "status": "typed",
+   "stem": "레저세□",
+   "values": [
+    {
+     "den": 100,
+     "num": 20,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "총사업비500억이상",
+   "owner": "A37_2.N1",
+   "reason": "digits not understood: '500'",
+   "src": "L001652.A37_2.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A37_3.N6",
+   "src": "L001652.A37_3.P5",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항절차",
+   "owner": "A44.N4",
+   "src": "L001652.A44.P3",
+   "status": "typed",
+   "stem": "□절차",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001652.A44.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제48조성과금",
+   "owner": "A48_2.N4",
+   "src": "L001652.A48_2.P4",
+   "status": "typed",
+   "stem": "□성과금",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001652.A48"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "보고기한3개월",
+   "owner": "A55.N5",
+   "src": "L001652.A55.P5",
+   "status": "typed",
+   "stem": "보고기한□",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항규정",
+   "owner": "A83.N2",
+   "src": "L001652.A83.P2",
+   "status": "typed",
+   "stem": "□규정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001652.A83.P1"
+    }
+   ]
+  }
+ ]
+}

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001865
 open Lawlean Lawlean.Sym
 
-opaque «1년이내» : World → Entity → Entity → Prop
 opaque «가지다» : World → Entity → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «경계측량» : World → Entity → Prop
@@ -84,7 +83,6 @@ opaque «이해관계인» : World → Entity → Prop
 opaque «작성/1» : World → Entity → Prop
 opaque «장관결정» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제17조» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조광권설정/2» : World → Entity → Entity → Prop
 opaque «조광권자가되려는자» : World → Entity → Prop
@@ -111,7 +109,6 @@ opaque «채굴중단/1» : World → Entity → Prop
 opaque «처분» : World → Entity → Prop
 opaque «체납처분/1» : World → Entity → Prop
 opaque «최고/1» : World → Entity → Prop
-opaque «최고기간1개월/1» : World → Entity → Prop
 opaque «출원/1» : World → Entity → Prop
 opaque «출원구역중복/1» : World → Entity → Prop
 opaque «출입/1» : World → Entity → Prop
@@ -129,6 +126,17 @@ opaque «허가받은자» : World → Entity → Prop
 opaque «현장조사신청/1» : World → Entity → Prop
 opaque «확인지점미명시/1» : World → Entity → Prop
 opaque «효력발생/2» : World → Entity → Entity → Prop
+
+opaque «□_허용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□처분대상» : Quantity.Value → World → Entity → Prop
+opaque «□취소대상» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «소멸후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «연장기간□» : Quantity.Value → World → Entity → Prop
+opaque «채굴권존속기간□» : Quantity.Value → World → Entity → Prop
+opaque «최고기간□» : Quantity.Value → World → Entity → Prop
+opaque «탐사권존속기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -252,15 +260,9 @@ opaque «타인행사» : World → Entity → Entity → Prop
 
 opaque «탐사권존속기간» : World → Entity → Prop
 
-opaque «탐사권존속기간7년초과» : World → Entity → Prop
-
 opaque «채굴권존속기간» : World → Entity → Prop
 
-opaque «채굴권존속기간20년초과» : World → Entity → Prop
-
 opaque «채굴권존속기간종료» : World → Entity → Entity → Prop
-
-opaque «연장기간20년초과» : World → Entity → Prop
 
 opaque «연장시마다» : World → Entity → Prop
 
@@ -328,8 +330,6 @@ opaque «포기소멸» : World → Entity → Prop
 
 opaque «출원대상광물» : World → Entity → Entity → Prop
 
-opaque «소멸후1년이내» : World → Entity → Entity → Prop
-
 opaque «조합» : World → Entity → Prop
 
 opaque «공동출원» : World → Entity → Prop
@@ -379,8 +379,6 @@ opaque «사항입증불능» : World → Entity → Entity → Prop
 opaque «광업권설정출원» : World → Entity → Prop
 
 opaque «같은구역» : World → Entity → Entity → Prop
-
-opaque «제31조경우» : World → Entity → Prop
 
 opaque «출원» : World → Entity → Entity → Prop
 
@@ -529,8 +527,6 @@ opaque «손실산정고려» : World → Entity → Entity → Prop
 opaque «이익수혜» : World → Entity → Entity → Prop
 
 opaque «보상일부부담» : World → Entity → Entity → Entity → Prop
-
-opaque «행정소송법23조2항» : World → Entity → Prop
 
 opaque «산정기준위임» : World → Entity → Prop
 def «산정기준위임».delegated : Delegated Unit :=
@@ -846,8 +842,6 @@ opaque «대표자» : World → Entity → Entity → Prop
 
 opaque «법인결격» : World → Entity → Prop
 
-opaque «기간경과2년» : World → Entity → Entity → Prop
-
 opaque «존속기간» : World → Entity → Entity → Prop
 
 opaque «협의» : World → Entity → Entity → Prop
@@ -938,15 +932,11 @@ opaque «최고» : World → Entity → Entity → Prop
 
 opaque «최고기간» : World → Entity → Entity → Prop
 
-opaque «기간3개월이상» : World → Entity → Prop
-
 opaque «기간경과» : World → Entity → Prop
 
 opaque «소멸신청» : World → Entity → Entity → Prop
 
 opaque «도산경영능력없음» : World → Entity → Prop
-
-opaque «최고기간1개월» : World → Entity → Entity → Prop
 
 opaque «소멸시킴» : World → Entity → Entity → Entity → Prop
 
@@ -1053,10 +1043,6 @@ opaque «출입» : World → Entity → Entity → Prop
 opaque «토지점유자» : World → Entity → Entity → Prop
 
 opaque «발생손실» : World → Entity → Entity → Prop
-
-opaque «제67조_허용» : World → Entity → Entity → Prop
-
-opaque «제68조_허용» : World → Entity → Entity → Prop
 
 opaque «갱구개설» : World → Entity → Prop
 
@@ -1464,21 +1450,11 @@ opaque «탐사권취소» : World → Entity → Entity → Prop
 
 opaque «청문실시» : World → Entity → Prop
 
-opaque «제34조처분대상» : World → Entity → Prop
-
-opaque «제35조취소대상» : World → Entity → Prop
-
-opaque «제57조취소대상» : World → Entity → Prop
-
 opaque «석유탐사허가» : World → Entity → Entity → Prop
 
 opaque «석유광업권자아님» : World → Entity → Prop
 
 opaque «과실» : World → Entity → Entity → Prop
-
-opaque «징역3년이하» : World → Entity → Prop
-
-opaque «벌금3천만원이하» : World → Entity → Prop
 
 opaque «병과» : World → Entity → Prop
 
@@ -1491,8 +1467,6 @@ opaque «부정인가취득» : World → Entity → Entity → Prop
 opaque «허가미취득석유탐사» : World → Entity → Entity → Prop
 
 opaque «과실침굴» : World → Entity → Entity → Prop
-
-opaque «벌금1천만원이하» : World → Entity → Prop
 
 opaque «영리목적» : World → Entity → Prop
 
@@ -1803,7 +1777,7 @@ def A12.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 탐사권존속기간7년초과 (x 는 7년을 넘는 탐사권 존속기간)
-    act := fun w x => ¬ («탐사권존속기간7년초과» w x) }
+    act := fun w x => ¬ («탐사권존속기간□» (.bound .gt (.period { years := 7 })) w x) }
 
 --| 광업법 · L001865.A12.P2 · 규범 N2 (declaration)
 --| 존속기간 상한 선언
@@ -1815,7 +1789,7 @@ def A12.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 채굴권존속기간20년초과 (x 는 20년을 넘는 채굴권 존속기간)
-    act := fun w x => ¬ («채굴권존속기간20년초과» w x) }
+    act := fun w x => ¬ («채굴권존속기간□» (.bound .gt (.period { years := 20 })) w x) }
 
 --| 광업법 · L001865.A12.P3 · 규범 N3 (permission)
 --| 허가 기관은 산업통상부장관; 종료 전 신청
@@ -1841,7 +1815,7 @@ def A12.N4 : NormB (Entity × Entity) :=
     --| 조건: 연장 (e 는 조광권 존속기간의 연장), 연장허가 (사건 e 가 허가에 따른 연장)
     cond := fun w (x, e) => ((«연장/1» w e) ∧ («연장허가» w e x))
     --| 행위: 연장기간20년초과 (x 는 20년을 넘는 연장기간)
-    act := fun w (x, e) => ¬ («연장기간20년초과» w e) }
+    act := fun w (x, e) => ¬ («연장기간□» (.bound .gt (.period { years := 20 })) w e) }
 
 --| 광업법 · L001865.A13.P1 · 규범 N1 (constitutive)
 def A13.N1 : NormB (Entity) :=
@@ -1933,7 +1907,7 @@ def A16.N1 : NormB (Entity × Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 광업권자 (x 는 광업권을 가진 자 (제42조제2항 단서 해당))
     subject := fun w (x, g, c, m, m2, t) => («광업권자» w x)
     --| 조건: 광업권 (x 는 탐사권과 채굴권), 존속기간만료 (광업권 g 의 존속기간이 끝났다), 취소사유 (광업권 g 가 제35조에 따라 취소되었다), 포기소멸 (광업권 g 가 제37조제1항에 따라 소멸등록되었다), 소멸 (광업권 g 이 사유 r 로 소멸했다), 광구 (x 는 광구), 등록 (x 는 등록), 광상동일 (광물 m 과 m2 는 같은 광상에 묻혀 있다), 광물 (광물 (정의어)), 소멸후1년이내 (시점 t 가 광업권 소멸 후 1년 이내이다)
-    cond := fun w (x, g, c, m, m2, t) => ((«광업권» w g) ∧ («보유» w x g) ∧ ((«존속기간만료» w g) ∨ («취소사유» w g) ∨ («포기소멸» w g)) ∧ («소멸/1» w g) ∧ («광구» w c) ∧ («등록/2» w c m) ∧ ((m = m2) ∨ («광상동일» w m m2)) ∧ («광물» w m) ∧ («광물» w m2) ∧ («소멸후1년이내» w t g))
+    cond := fun w (x, g, c, m, m2, t) => ((«광업권» w g) ∧ («보유» w x g) ∧ ((«존속기간만료» w g) ∨ («취소사유» w g) ∨ («포기소멸» w g)) ∧ («소멸/1» w g) ∧ («광구» w c) ∧ («등록/2» w c m) ∧ ((m = m2) ∨ («광상동일» w m m2)) ∧ («광물» w m) ∧ («광물» w m2) ∧ («소멸후□» (.bound .le (.period { years := 1 })) w t g))
     --| 행위: 출원 (사건 e 는 개체 x 가 광업권설정을 출원하는 행위다), 출원대상광물 (출원 대상 광물이 광물 m 이다)
     act := fun w (x, g, c, m, m2, t) => ((«출원» w x c) ∧ («출원대상광물» w c m2)) }
 
@@ -2038,11 +2012,11 @@ def A20.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, g, h, e) => («개인» w x)
     --| 조건: 광업권 (x 는 탐사권과 채굴권), 같은구역 (두 광업권이 같은 구역에 있다), 이종광물경영지장없음 (지장이 없다고 인정되는 경우), 제31조경우
-    cond := fun w (x, g, h, e) => ((«광업권» w g) ∧ («광업권» w h) ∧ (g ≠ h) ∧ («같은구역» w g h) ∧ ¬ (Sym.evaluative2 "지장이 없다고 인정되는 경우" "L001865.A20" w g h) ∧ ¬ («제31조경우» w g))
+    cond := fun w (x, g, h, e) => ((«광업권» w g) ∧ («광업권» w h) ∧ (g ≠ h) ∧ («같은구역» w g h) ∧ ¬ (Sym.evaluative2 "지장이 없다고 인정되는 경우" "L001865.A20" w g h) ∧ ¬ («□경우» (.ref "L001865.A31") w g))
     --| 행위: 설정 (e 는 광구 c 를 설정하는 행위)
     act := fun w (x, g, h, e) => ((«설정» w e g) ∧ Sym.«행위자» w e x)
     --| 면제: 이종광물경영지장없음 (지장이 없다고 인정되는 경우), 제31조경우
-    exempt := fun w (x, g, h, e) => ((Sym.evaluative2 "지장이 없다고 인정되는 경우" "L001865.A20" w g h) ∨ («제31조경우» w g)) }
+    exempt := fun w (x, g, h, e) => ((Sym.evaluative2 "지장이 없다고 인정되는 경우" "L001865.A20" w g h) ∨ («□경우» (.ref "L001865.A31") w g)) }
 
 --| 광업법 · L001865.A21 · 규범 N1 (constitutive)
 --| 주체 x 는 허가 권한자로 암묵적 결속; 조건 출원구역중복 은 개체 g 를 정의어 광구로 묶는다
@@ -2192,7 +2166,7 @@ def A30.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용 (사건 e 로 규정 r 을 이 상황에 맞게 준용함)
-    act := fun w x => (∃ e : Entity, ((∃ auto5 : Entity, ((«제17조» w auto5) ∧ («준용» w e auto5))) ∧ Sym.«행위자» w e x)) }
+    act := fun w x => (∃ e : Entity, ((∃ auto5 : Entity, ((Quantity.denotes w auto5 (.ref "L001865.A17")) ∧ («준용» w e auto5))) ∧ Sym.«행위자» w e x)) }
 
 --| 광업법 · L001865.A30.P2 · 규범 N2 (prohibition)
 --| 조광권 또는 저당권의 목적설정도 동일한 동의 예외 아래 금지
@@ -2376,9 +2350,9 @@ def A34.N9 : NormB (Entity) :=
     --| 주체: -
     subject := fun w r => True
     --| 조건: 행정소송법23조2항 (행정소송법 제23조제2항 (집행정지) 규정 r)
-    cond := fun w r => («행정소송법23조2항» w r)
+    cond := fun w r => (Quantity.denotes w r (.ref "L001218.A23.P2"))
     --| 행위: 행정소송법23조2항 (행정소송법 제23조제2항 (집행정지) 규정 r)
-    act := fun w r => ¬ («행정소송법23조2항» w r) }
+    act := fun w r => ¬ (Quantity.denotes w r (.ref "L001218.A23.P2")) }
 
 --| 광업법 · L001865.A35.P1 · 규범 N1 (power)
 --| 제40조·제40조의2·제41조·제46조·광산안전법 제15조의2 위반 사유를 cond 에 포괄. 개별 사유는 P1.I1~I5 참조
@@ -2553,7 +2527,7 @@ def A40.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 탐사권설정등록 (사건 a 로 개체 x 에게 탐사권 설정 등록이 된 날), 탐사계획 (x 는 탐사계획)
     cond := fun w (x, i, a, e) => ((«탐사권설정등록» w a x) ∧ («탐사계획» w i))
     --| 행위: 신고 (사건 e 가 산업통상부장관에게 사실을 신고하는 행위), 산업통상부장관 (x 는 산업통상부장관), 신고방법 (신고 방법 (산업통상부령 위임))
-    act := fun w (x, i, a, e) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«산업통상부장관» w auto7) ∧ Sym.«상대방» w e auto7)) ∧ Sym.«대상» w e i ∧ («1년이내» w a e) ∧ («신고방법» w e))) }
+    act := fun w (x, i, a, e) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto7 : Entity, ((«산업통상부장관» w auto7) ∧ Sym.«상대방» w e auto7)) ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ years := 1 }) w a e) ∧ («신고방법» w e))) }
 
 --| 광업법 · L001865.A40.P1 · 규범 N2 (declaration)
 --| N1 과 같은 의무가 변경 신고에도 적용됨을 확인하는 선언
@@ -2732,7 +2706,7 @@ def A42_2.N2 : NormB (Entity × Entity) :=
     --| 주체: 채굴권자 (x 는 채굴권을 가진 자)
     subject := fun w (x, c) => («채굴권자» w x)
     --| 조건: 1년이상 (1년 이상의 기간)
-    cond := fun w (x, c) => (OT.evaluative "1년 이상의 기간" "L001865.A42_2.P2" w c)
+    cond := fun w (x, c) => (Quantity.denotes w c (.bound .ge (.period { years := 1 })))
     --| 행위: 채굴중단 (e 는 x 가 채굴을 중단하는 사건), 중단기간 (c 는 채굴 중단의 기간 (1년 이상으로 정한 기간)), 인가받은중단 (x 가 중단에 대해 산업통상부장관의 인가를 받음)
     act := fun w (x, c) => (∃ e : Entity, ((«채굴중단/1» w e) ∧ Sym.«행위자» w e x ∧ («중단기간» w e c) ∧ («인가받은중단» w e))) }
 
@@ -2972,7 +2946,7 @@ def A56.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 조광권자 (x 는 조광권자이다), 지체 (x 는 조광료 지급을 지체한 조광권자), 계약상의무불이행 (x 는 계약상의 의무를 이행하지 아니한 조광권자)
     cond := fun w (x, y, e) => ((«조광권자» w y) ∧ ((«지체» w y) ∨ («계약상의무불이행» w y)))
     --| 행위: 최고 (사건 e 에서 이행 y 를 최고(催告)함), 기간3개월이상 (x 는 3개월 이상의 기간)
-    act := fun w (x, y, e) => (∃ e c : Entity, ((«최고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («기간3개월이상» w c))) }
+    act := fun w (x, y, e) => (∃ e c : Entity, ((«최고/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («기간□» (.bound .ge (.period { months := 3 })) w c))) }
 
 --| 광업법 · L001865.A56.P1 · 규범 N2 (permission)
 --| 신청 방법은 대통령령
@@ -2995,7 +2969,7 @@ def A56.N3 : NormB (Entity) :=
     --| 조건: 도산경영능력없음 (x 는 기업도산 등으로 광업 경영능력이 거의 없는 조광권자), 계약상의무불이행 (x 는 계약상의 의무를 이행하지 아니한 조광권자)
     cond := fun w y => ((«도산경영능력없음» w y) ∧ («계약상의무불이행» w y))
     --| 행위: 최고기간1개월 (사건 e 의 최고기간이 1개월)
-    act := fun w y => (∃ e c : Entity, ((«최고기간1개월/1» w e) ∧ Sym.«내용» w e c)) }
+    act := fun w y => (∃ e c : Entity, ((«최고기간□» (.period { months := 1 }) w e) ∧ Sym.«내용» w e c)) }
 
 --| 광업법 · L001865.A56.P2 · 규범 N4 (power)
 --| 조광권 소멸 방법은 대통령령
@@ -3241,7 +3215,7 @@ def A69.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 출입 (사건 e 로 x 가 토지 y 에 들어가거나 토지를 사용함), 장해물제거 (사건 e 는 x 가 장해물 y 를 제거하는 행위)
     subject := fun w (x, i, k) => ((«출입» w x i) ∨ («장해물제거» w x i))
     --| 조건: 제67조_허용 (x 가 제67조에 따라 타인 토지 출입 또는 장해물 제거가 허용된 상태), 제68조_허용 (x 가 제68조에 따라 토지 출입 또는 사용이 허용된 상태), 발생손실 (k 는 행위 a 로 인해 발생한 손실)
-    cond := fun w (x, i, k) => (((«제67조_허용» w x i) ∨ («제68조_허용» w x i)) ∧ («발생손실» w k x))
+    cond := fun w (x, i, k) => (((«□_허용» (.ref "L001865.A67") w x i) ∨ («□_허용» (.ref "L001865.A68") w x i)) ∧ («발생손실» w k x))
     --| 행위: 보상 (국가 x 가 손실 k 에 대해 광업권자 y 에게 보상하는 사건 e)
     act := fun w (x, i, k) => (∃ e c : Entity, ((«보상/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e k ∧ Sym.«내용» w e c)) }
 
@@ -3900,7 +3874,7 @@ def A99.N1 : NormB (Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, k) => («산업통상부장관» w x)
     --| 조건: 제34조처분대상 (k 는 제34조에 따른 처분 대상 사건), 제35조취소대상 (k 는 제35조에 따른 취소 대상 사건), 제57조취소대상 (k 는 제57조에 따른 취소 대상 사건)
-    cond := fun w (x, k) => ((«제34조처분대상» w k) ∨ («제35조취소대상» w k) ∨ («제57조취소대상» w k))
+    cond := fun w (x, k) => ((«□처분대상» (.ref "L001865.A34") w k) ∨ («□취소대상» (.ref "L001865.A35") w k) ∨ («□취소대상» (.ref "L001865.A57") w k))
     --| 행위: 청문실시 (e 는 청문 실시 사건)
     act := fun w (x, k) => (∃ e : Entity, ((«청문실시» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -3946,7 +3920,8 @@ def A101.P2 : SanctionB :=
     --| 부과 요건: 과실침굴 (x 는 과실로 광구 또는 조광구 밖으로 침굴한 자)
     trigger := fun w x => (∃ k : Entity, («과실침굴» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 광업법 · L001865.A103 · 과태료 (필수, 법원)
 def A103.P1 : SanctionB :=

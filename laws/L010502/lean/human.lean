@@ -846,7 +846,8 @@ def A24.N1 : SanctionB :=
     --| 부과 요건: 비밀누설위반 (x 가 사건 k 에서 제20조(비밀유지의 의무)를 위반함)
     trigger := fun w x => (∃ k : Entity, («비밀누설위반» w x k))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 한국고전번역원법 · L010502.A25.P1 · 과태료 (필수, 교육부장관)
 def A25.P1 : SanctionB :=
@@ -856,7 +857,8 @@ def A25.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ b : Entity, (Sym.NormB.violatedBy A21.N1 w (x, b)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 한국고전번역원법 · L010502.A22 · 간주 «공무원»
 def A22 : Deeming :=

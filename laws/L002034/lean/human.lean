@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L002034
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «고등학교과정이하학교» : World → Entity → Prop
 opaque «교육» : World → Entity → Prop
 opaque «교육감» : World → Entity → Prop
@@ -43,6 +42,9 @@ opaque «청구인» : World → Entity → Prop
 opaque «학교» : World → Entity → Prop
 opaque «학칙준거» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «기간□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□심사» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «영재교육목적» : World → Entity → Prop
 
@@ -203,8 +205,6 @@ opaque «관련공익법인» : World → Entity → Prop
 opaque «영재교육원» : World → Entity → Prop
 
 opaque «설치운영» : World → Entity → Entity → Prop
-
-opaque «제1항영재교육원» : World → Entity → Prop
 
 opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
@@ -604,7 +604,7 @@ def A4_2.N4 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 재직기간임기 (임기 c 는 해당 직 재직 기간)
-    act := fun w (x, c) => (∃ auto3 : Entity, ((«3년» w auto3) ∧ («재직기간임기» w c auto3))) }
+    act := fun w (x, c) => (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 3 })) ∧ («재직기간임기» w c auto3))) }
 
 --| 영재교육 진흥법 · L002034.A4_2.P3 · 규범 N5 (permission)
 --| 제2항제1호 위원의 임기는 해당 직 재직 기간이므로 연임 규정 면제
@@ -763,7 +763,7 @@ def A4_4.N4 : NormB (Entity) :=
     --| 조건: 시도위원회 (x 는 시ㆍ도영재교육진흥위원회)
     cond := fun w m => (∃ c : Entity, («시도위원회» w c))
     --| 행위: 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w m => (∃ auto4 : Entity, ((«3년» w auto4) ∧ («기간» w auto4))) }
+    act := fun w m => (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 3 })) ∧ («기간» w auto4))) }
 
 --| 영재교육 진흥법 · L002034.A4_4.P3 · 규범 N5 (permission)
 def A4_4.N5 : NormB (Entity) :=
@@ -1057,7 +1057,7 @@ def A17.N1 : NormB (Entity × Entity) :=
     --| 주체: 신청자 (x 는 거주지 교육감에게 특례자 선정을 신청한 사람 또는 그 보호자)
     subject := fun w (x, c) => («신청자» w x)
     --| 조건: 재심청구대상 (c 는 제16조제2항에 따른 교육감의 조치), 이의있음 (x 는 교육감의 조치에 대하여 이의가 있음), 결정서송달 (사건 e 로 x 가 결정서를 송달받음), 기간30일 (결정서를 송달받은 날부터 30일 이내)
-    cond := fun w (x, c) => ((«재심청구대상/1» w c) ∧ («이의있음» w x) ∧ (∃ e : Entity, ((«결정서송달» w e x) ∧ (Sym.evaluative2 "결정서를 송달받은 날부터 30일 이내" "L002034.A17.P1" w e x))))
+    cond := fun w (x, c) => ((«재심청구대상/1» w c) ∧ («이의있음» w x) ∧ (∃ e : Entity, ((«결정서송달» w e x) ∧ («기간□» (.period { days := 30 }) w e x))))
     --| 행위: 재심청구 (사건 e 로 x 가 대상 c 에 대해 재심을 청구함)
     act := fun w (x, c) => (∃ f : Entity, ((«재심청구» w f x) ∧ Sym.«대상» w f c)) }
 
@@ -1069,7 +1069,7 @@ def A17.N2 : NormB (Entity × Entity) :=
     --| 주체: 시도위원회 (x 는 시ㆍ도영재교육진흥위원회)
     subject := fun w (x, e) => («시도위원회» w x)
     --| 조건: 재심청구접수 (사건 e 로 시ㆍ도위원회가 재심청구를 받음), 기간30일심사 (재심청구를 받은 날부터 30일 이내)
-    cond := fun w (x, e) => (∃ e : Entity, ((«재심청구접수» w e x) ∧ (Sym.evaluative2 "재심청구를 받은 날부터 30일 이내" "L002034.A17.P2" w e x)))
+    cond := fun w (x, e) => (∃ e : Entity, ((«재심청구접수» w e x) ∧ («기간□심사» (.period { days := 30 }) w e x)))
     --| 행위: 심사결정 (사건 f 로 시ㆍ도위원회가 재심청구 e 를 심사ㆍ결정함), 통보 (사건 g 로 결정 f 를 청구인에게 통보함)
     act := fun w (x, e) => (∃ f : Entity, ((«심사결정» w f x) ∧ Sym.«대상» w f e ∧ (∃ g : Entity, ((«통보» w g x) ∧ (∃ auto6 : Entity, ((«청구인» w auto6) ∧ Sym.«상대방» w g auto6)) ∧ Sym.«내용» w g f)))) }
 

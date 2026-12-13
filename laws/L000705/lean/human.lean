@@ -54,7 +54,6 @@ opaque «자료요구/1» : World → Entity → Prop
 opaque «자료제공요청/1» : World → Entity → Prop
 opaque «정보시스템연계요구» : World → Entity → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
 opaque «제시» : World → Entity → Entity → Prop
 opaque «제조등계약» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
@@ -84,6 +83,9 @@ opaque «협조/1» : World → Entity → Prop
 opaque «협조/3» : World → Entity → Entity → Entity → Prop
 opaque «환수/3» : World → Entity → Entity → Entity → Prop
 opaque «효력정지/1» : World → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «공정수행» : World → Entity → Prop
 
@@ -265,8 +267,6 @@ opaque «시장거래가격» : World → Entity → Entity → Prop
 
 opaque «계약상품» : World → Entity → Entity → Prop
 
-opaque «제2항위반» : World → Entity → Entity → Prop
-
 opaque «감액» : World → Entity → Prop
 
 opaque «필요사항» : World → Entity → Prop
@@ -310,8 +310,6 @@ opaque «이행» : World → Entity → Entity → Prop
 opaque «대지급» : World → Entity → Entity → Prop
 
 opaque «정상이행» : World → Entity → Prop
-
-opaque «제1항해당» : World → Entity → Prop
 
 opaque «미리지급» : World → Entity → Entity → Prop
 
@@ -1219,7 +1217,7 @@ def A13.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 조달청장 (x 는 조달청장)
     subject := fun w (x, k, d) => («조달청장» w x)
     --| 조건: 계약상대자 (x 는 조달청과 계약을 맺은 상대방), 제2항위반 (계약상대자 x 가 계약 k 에서 제2항을 위반함), 정당한이유 (정당한 이유없이), 차액 (x 는 당초 지급액과 재판매액의 차액)
-    cond := fun w (x, k, d) => (∃ y : Entity, ((«계약상대자» w y) ∧ («제2항위반» w y k) ∧ ¬ (OT.evaluative "정당한 이유없이" "L000705.A13.P3" w y) ∧ («차액/2» w d k)))
+    cond := fun w (x, k, d) => (∃ y : Entity, ((«계약상대자» w y) ∧ («□위반» (.ref "L000705.A13.P2") w y k) ∧ ¬ (OT.evaluative "정당한 이유없이" "L000705.A13.P3" w y) ∧ («차액/2» w d k)))
     --| 행위: 감액 (d 를 납품금액에서 감액하는 처분), 청구 (x 는 청구 (청구취지·청구원인으로 특정))
     act := fun w (x, k, d) => ((«감액» w d) ∨ («청구» w d)) }
 
@@ -1289,7 +1287,7 @@ def A15.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, k, e, f) => («수요기관의장» w x)
     --| 조건: 계약 (x 는 계약), 제1항해당 (x 대금이 제1항의 대지급 요건에 해당함)
-    cond := fun w (x, k, e, f) => ((«계약» w k) ∧ ¬ («제1항해당» w k) ∧ («대지급하지아니함» w k))
+    cond := fun w (x, k, e, f) => ((«계약» w k) ∧ ¬ («□해당» (.ref "L000705.A15.P1") w k) ∧ («대지급하지아니함» w k))
     --| 행위: 지급 (사건 e 로 x 가 y 에게 포상금을 지급한다), 계약상대자 (x 는 조달청과 계약을 맺은 상대방), 통지 (x 가 사건 e 에서 대금 지급 내용을 y 에게 알리는 행위), 조달청장 (x 는 조달청장), 지체없이기한 (행위 e 가 사건 a 직후에 이루어짐)
     act := fun w (x, k, e, f) => (∃ e f : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto3 : Entity, ((«계약상대자» w auto3) ∧ Sym.«상대방» w e auto3)) ∧ Sym.«대상» w e k ∧ (∃ g : Entity, ((«통지/1» w g) ∧ Sym.«행위자» w g x ∧ (∃ auto4 : Entity, ((«조달청장» w auto4) ∧ Sym.«상대방» w g auto4)) ∧ Sym.«내용» w g e ∧ (Sym.timely "즉시" "L000705.A15.P2" w g e))))) }
 
@@ -1548,7 +1546,7 @@ def A21_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 조달청장 (x 는 조달청장)
     subject := fun w (x, i, a) => («조달청장» w x)
     --| 조건: 수요기관 (x 는 조달물자·공사 계약 체결 또는 시설물 관리가 필요한 기관), 신고접수 (x 가 사건 y 에 관한 신고를 접수한다), 위반 (x 가 i 조 제3항을 위반함)
-    cond := fun w (x, i, a) => ((«수요기관» w i) ∧ («신고접수» w a i) ∧ (∃ auto6 : Entity, ((«제1항» w auto6) ∧ («위반» w i auto6))))
+    cond := fun w (x, i, a) => ((«수요기관» w i) ∧ («신고접수» w a i) ∧ (∃ auto6 : Entity, ((Quantity.denotes w auto6 (.ref "L000705.A21_2.P1")) ∧ («위반» w i auto6))))
     --| 행위: 시정요구권한 (x 가 y 에 대해 시정요구·제도개선 권고·재발방지 요청 등을 할 수 있음)
     act := fun w (x, i, a) => (∃ e : Entity, ((«조사» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («시정요구권한» w x i))) }
 

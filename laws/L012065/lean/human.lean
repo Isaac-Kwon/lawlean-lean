@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012065
 open Lawlean Lawlean.Sym
 
-opaque «22조위반» : World → Entity → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «개장기간정함/1» : World → Entity → Prop
 opaque «개장시간제한/1» : World → Entity → Prop
@@ -90,6 +89,10 @@ opaque «해수욕장협의/1» : World → Entity → Prop
 opaque «허가/3» : World → Entity → Entity → Entity → Prop
 opaque «환경관리사항/1» : World → Entity → Prop
 
+opaque «□위반» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□지정» : Quantity.Value → World → Entity → Prop
+opaque «□지정고시» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «해수욕장이용관리목적» : World → Entity → Prop
@@ -100,15 +103,11 @@ opaque «소» : World → Entity → Prop
 
 opaque «구역» : World → Entity → Prop
 
-opaque «제6조지정고시» : World → Entity → Prop
-
 opaque «시설» : World → Entity → Prop
 
 opaque «안에있다» : World → Entity → Entity → Prop
 
 opaque «사업» : World → Entity → Prop
-
-opaque «제17조지정» : World → Entity → Prop
 
 opaque «기관» : World → Entity → Prop
 
@@ -255,8 +254,6 @@ def «경미한변경».delegated : Delegated Unit :=
 opaque «절차» : World → Entity → Prop
 
 opaque «타당성검토» : World → Entity → Entity → Prop
-
-opaque «5년경과» : World → Entity → Entity → Prop
 
 opaque «국회» : World → Entity → Prop
 
@@ -600,8 +597,6 @@ opaque «협조요청» : World → Entity → Entity → Prop
 
 opaque «행정기관장» : World → Entity → Prop
 
-opaque «제1항제2항조치» : World → Entity → Entity → Prop
-
 opaque «유해생물» : World → Entity → Prop
 
 opaque «인명피해» : World → Entity → Entity → Prop
@@ -790,7 +785,7 @@ opaque «벌금형과함» : World → Entity → Entity → Prop
 
 --| 해수욕장의 이용 및 관리에 관한 법률 · L012065.A2.I1 · 정의 «해수욕장»
 def «해수욕장» : World → Entity → Prop :=
-  fun w x => ((«구역» w x) ∧ («제6조지정고시» w x))
+  fun w x => ((«구역» w x) ∧ («□지정고시» (.ref "L012065.A6") w x))
 
 --| 해수욕장의 이용 및 관리에 관한 법률 · L012065.A2.I2 · 정의 «해수욕장시설»
 def «해수욕장시설» : World → Entity → Prop :=
@@ -802,11 +797,11 @@ def «해수욕장시설사업» : World → Entity → Prop :=
 
 --| 해수욕장의 이용 및 관리에 관한 법률 · L012065.A2.I4 · 정의 «물놀이구역»
 def «물놀이구역» : World → Entity → Prop :=
-  fun w x => ((«구역» w x) ∧ («제17조지정» w x))
+  fun w x => ((«구역» w x) ∧ («□지정» (.ref "L012065.A17") w x))
 
 --| 해수욕장의 이용 및 관리에 관한 법률 · L012065.A2.I5 · 정의 «수상레저구역»
 def «수상레저구역» : World → Entity → Prop :=
-  fun w x => ((«구역» w x) ∧ («제17조지정» w x))
+  fun w x => ((«구역» w x) ∧ («□지정» (.ref "L012065.A17") w x))
 
 --| 해수욕장의 이용 및 관리에 관한 법률 · L012065.A2.I6 · 정의 «관리청»
 def «관리청» : World → Entity → Prop :=
@@ -850,7 +845,7 @@ def A2.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 해수욕장 (x 는 천연 또는 인공으로 조성되어 물놀이ㆍ일광욕ㆍ모래찜질ㆍ스포츠 등 레저활동이 이루어지는 수역 및 육역으로서 제6조에 따라 지정ㆍ고시된 구역), 구역 (x 는 구역), 제6조지정고시 (x 는 제6조에 따라 지정ㆍ고시된 것)
-    act := fun w x => ((«해수욕장» w x) ↔ ((«구역» w x) ∧ («제6조지정고시» w x))) }
+    act := fun w x => ((«해수욕장» w x) ↔ ((«구역» w x) ∧ («□지정고시» (.ref "L012065.A6") w x))) }
 
 --| 해수욕장의 이용 및 관리에 관한 법률 · L012065.A2.I2 · 규범 N2 (declaration)
 --| 정의 규정
@@ -886,7 +881,7 @@ def A2.N4 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 물놀이구역 (x 는 물놀이ㆍ일광욕ㆍ모래찜질 등의 활동이 이루어지고 부표ㆍ안전선 등으로 구분되는 구역으로서 제17조제1항에 따라 지정된 구역), 구역 (x 는 구역), 제17조지정 (x 는 제17조제1항에 따라 지정된 것)
-    act := fun w x => ((«물놀이구역» w x) ↔ ((«구역» w x) ∧ («제17조지정» w x))) }
+    act := fun w x => ((«물놀이구역» w x) ↔ ((«구역» w x) ∧ («□지정» (.ref "L012065.A17") w x))) }
 
 --| 해수욕장의 이용 및 관리에 관한 법률 · L012065.A2.I5 · 규범 N5 (declaration)
 --| 정의 규정
@@ -898,7 +893,7 @@ def A2.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 수상레저구역 (x 는 주로 수상레저활동이 이루어지는 구역으로서 제17조제1항에 따라 지정된 구역), 구역 (x 는 구역), 제17조지정 (x 는 제17조제1항에 따라 지정된 것)
-    act := fun w x => ((«수상레저구역» w x) ↔ ((«구역» w x) ∧ («제17조지정» w x))) }
+    act := fun w x => ((«수상레저구역» w x) ↔ ((«구역» w x) ∧ («□지정» (.ref "L012065.A17") w x))) }
 
 --| 해수욕장의 이용 및 관리에 관한 법률 · L012065.A2.I6 · 규범 N6 (declaration)
 --| 정의 규정
@@ -1195,7 +1190,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관)
     subject := fun w (x, p, e) => («해양수산부장관» w x)
     --| 조건: 기본계획 (해양수산부장관이 10년마다 수립·시행하는 해수욕장 기본계획), 5년경과 (사건 a 로부터 5년이 경과함)
-    cond := fun w (x, p, e) => ((«기본계획» w p) ∧ («5년경과» w e p))
+    cond := fun w (x, p, e) => ((«기본계획» w p) ∧ (Quantity.span .ge ({ years := 5 }) w e p))
     --| 행위: 타당성검토 (사건 e 에서 기본계획 타당성이 검토됨)
     act := fun w (x, p, e) => (∃ e2 : Entity, ((«타당성검토» w e2 p) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 p)) }
 
@@ -1566,7 +1561,7 @@ def A23.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 관리청 (x 는 해수욕장이 소재한 지역을 관할하는 특별자치도지사 또는 시장ㆍ군수ㆍ구청장)
     subject := fun w (x, y, e) => ((«관리청» w x) ∧ («위반자» w y))
     --| 조건: -
-    cond := fun w (x, y, e) => (∃ r : Entity, («22조위반» w y r))
+    cond := fun w (x, y, e) => (∃ r : Entity, («□위반» (.ref "L012065.A22") w y r))
     --| 행위: 원상회복명령 (사건 e 에서 관리청이 개체 y 에 원상회복을 명한다), 시설제거명령 (사건 e 에서 관리청이 개체 y 에 시설물 등의 제거를 명한다), 행위중지명령 (사건 e 에서 관리청이 개체 y 에 행위중지를 명한다)
     act := fun w (x, y, e) => (∃ e : Entity, (((«원상회복명령» w e y) ∨ («시설제거명령» w e y) ∨ («행위중지명령» w e y)) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 
@@ -2298,7 +2293,8 @@ def A44.I1 : SanctionB :=
     --| 부과 요건: 운영 (x 가 해수욕장 y 를 운영한다), 운영정지기간 (x 는 제27조제4항에 따라 명령된 운영 정지 기간이다)
     trigger := fun w x => (∃ e s : Entity, ((«운영/3» w e x s) ∧ («운영정지기간» w s)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 해수욕장의 이용 및 관리에 관한 법률 · L012065.A44.I2 · 형벌 (필수, 법원)
 def A44.I2 : SanctionB :=
@@ -2308,7 +2304,8 @@ def A44.I2 : SanctionB :=
     --| 부과 요건: 환경기준부적합모래 (x 는 제31조제1항의 환경기준에 적합하지 아니한 모래 등이다), 복구복원사용 (사건 e 에서 x 가 y 를 백사장 복구·복원에 사용한다)
     trigger := fun w x => (∃ e : Entity, (∃ m : Entity, ((«환경기준부적합모래» w m) ∧ («복구복원사용/3» w e x m))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 해수욕장의 이용 및 관리에 관한 법률 · L012065.A44.I3 · 형벌 (필수, 법원)
 def A44.I3 : SanctionB :=
@@ -2318,7 +2315,8 @@ def A44.I3 : SanctionB :=
     --| 부과 요건: 시설사업시행 (사건 e 에서 x 가 시설사업 y 를 한다), 시행자지정없음 (x 가 제36조제2항에 따른 시행자 지정을 받지 아니한 상태이다 (y 는 시설사업))
     trigger := fun w x => (∃ e : Entity, (∃ s : Entity, ((«시설사업시행/3» w e x s) ∧ («시행자지정없음» w x s))))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 해수욕장의 이용 및 관리에 관한 법률 · L012065.A45 · 형벌 (필수, 법원)
 def A45.N1 : SanctionB :=
@@ -2328,7 +2326,8 @@ def A45.N1 : SanctionB :=
     --| 부과 요건: 승인받지아니하고시설사업함 (x 가 관리청 승인 없이 시설사업을 함)
     trigger := fun w x => («승인받지아니하고시설사업함» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 해수욕장의 이용 및 관리에 관한 법률 · L012065.A38.P1 · 간주 «인ㆍ허가등을 받은 것»
 def A38.P1 : Deeming :=

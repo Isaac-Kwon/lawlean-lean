@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014613
 open Lawlean Lawlean.Sym
 
-opaque T5nyeon : World → Entity → Prop
 opaque Gaeseonmyeongryeong1 : World → Entity → Prop
 opaque Gaein : World → Entity → Prop
 opaque Gyeyakchegyeol1 : World → Entity → Prop
@@ -54,9 +53,6 @@ opaque Jawonanbowigidaeeunghwaldong : World → Entity → Prop
 opaque Jakseong1 : World → Entity → Prop
 opaque Jeokyong : World → Entity → Entity → Prop
 opaque Jeomgeombunseok1 : World → Entity → Prop
-opaque Je1hang : World → Entity → Prop
-opaque Je2hang : World → Entity → Prop
-opaque Je3hang : World → Entity → Prop
 opaque Jochi1 : World → Entity → Prop
 opaque Jochibiyongjiwon1 : World → Entity → Prop
 opaque Jugi : World → Entity → Entity → Prop
@@ -919,7 +915,7 @@ def A5.N1 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, e, y) => (Saneoptongsangbujanggwan w x)
     cond := fun w (x, e, y) => True
-    act := fun w (x, e, y) => (∃ z : Entity, (∃ e y : Entity, ((Surip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ (Jawonanbogibongyehoek w y) ∧ (Gwangyejunganghaengjeonggigwanjang w z) ∧ (Hyeopui w e z) ∧ (∃ auto4 : Entity, ((T5nyeon w auto4) ∧ (Jugi w e auto4)))))) }
+    act := fun w (x, e, y) => (∃ z : Entity, (∃ e y : Entity, ((Surip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e y ∧ (Jawonanbogibongyehoek w y) ∧ (Gwangyejunganghaengjeonggigwanjang w z) ∧ (Hyeopui w e z) ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 5 })) ∧ (Jugi w e auto4)))))) }
 
 def A5.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L014613.A5.P1"
@@ -1359,7 +1355,7 @@ def A16.N7 : NormB (Entity × Entity) :=
     kind := .constitutive
     subject := fun w (p, r) => True
     cond := fun w (p, r) => ((Dareunbeopryulgyujeong w r) ∧ (Bichukgyehoek w p))
-    act := fun w (p, r) => ¬ ((Je1hang w p) ∨ (Je2hang w p) ∨ (Je3hang w p)) }
+    act := fun w (p, r) => ¬ ((Quantity.denotes w p (.ref "L014613.A16.P1")) ∨ (Quantity.denotes w p (.ref "L014613.A16.P2")) ∨ (Quantity.denotes w p (.ref "L014613.A16.P3"))) }
 
 def A17.N1 : NormB (Entity × Entity) :=
   { src := "L014613.A17.P1"

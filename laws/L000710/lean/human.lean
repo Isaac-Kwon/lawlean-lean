@@ -28,6 +28,8 @@ opaque «자료제출요구/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «회계연도내상환/3» : World → Entity → Entity → Entity → Prop
 
+opaque «□위탁» : Quantity.Value → World → Entity → Prop
+
 opaque «통합관리» : World → Entity → Entity → Prop
 
 opaque «재정융자활용» : World → Entity → Entity → Prop
@@ -297,8 +299,6 @@ opaque «기금출납직원» : World → Entity → Prop
 opaque «직원» : World → Entity → Prop
 
 opaque «직무수행» : World → Entity → Entity → Prop
-
-opaque «제8조2항위탁» : World → Entity → Prop
 
 opaque «채무» : World → Entity → Prop
 
@@ -758,7 +758,7 @@ def A13.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 재정경제부장관 (x 는 재정경제부장관)
     subject := fun w (x, y, s) => («재정경제부장관» w x)
     --| 조건: 제8조2항위탁 (제8조제2항에 따른 위탁이 있었다), 위탁사무 (s 는 제8조제2항에 따라 한국은행 총재에게 위탁된 관리기금 운용·관리에 관한 사무), 부총재보 (x 는 한국은행 부총재보)
-    cond := fun w (x, y, s) => (∃ b : Entity, ((«제8조2항위탁» w b) ∧ («위탁사무» w s) ∧ («부총재보» w y)))
+    cond := fun w (x, y, s) => (∃ b : Entity, ((«□위탁» (.ref "L000710.A8.P2") w b) ∧ («위탁사무» w s) ∧ («부총재보» w y)))
     --| 행위: 임명 (x 가 y 를 관리기금 회계기관 직위에 임명하는 행위)
     act := fun w (x, y, s) => (∃ e : Entity, ((«임명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e s)) }
 
@@ -770,7 +770,7 @@ def A13.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 재정경제부장관 (x 는 재정경제부장관)
     subject := fun w (x, y, s) => («재정경제부장관» w x)
     --| 조건: 제8조2항위탁 (제8조제2항에 따른 위탁이 있었다), 위탁사무 (s 는 제8조제2항에 따라 한국은행 총재에게 위탁된 관리기금 운용·관리에 관한 사무), 직원 (x 는 한국은행 직원)
-    cond := fun w (x, y, s) => (∃ b : Entity, ((«제8조2항위탁» w b) ∧ («위탁사무» w s) ∧ («직원» w y)))
+    cond := fun w (x, y, s) => (∃ b : Entity, ((«□위탁» (.ref "L000710.A8.P2") w b) ∧ («위탁사무» w s) ∧ («직원» w y)))
     --| 행위: 임명 (x 가 y 를 관리기금 회계기관 직위에 임명하는 행위)
     act := fun w (x, y, s) => (∃ e : Entity, ((«임명/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e s)) }
 
@@ -782,7 +782,7 @@ def A13.N4 : NormB (Entity × Entity) :=
     --| 주체: 기금수입담당부총재보 (x 는 기금수입 담당 부총재보), 기금지출원인행위담당부총재보 (x 는 기금지출원인행위 담당 부총재보), 기금지출직원 (x 는 기금지출직원), 기금출납직원 (x 는 기금출납직원)
     subject := fun w (x, e) => ((«기금수입담당부총재보» w x) ∨ («기금지출원인행위담당부총재보» w x) ∨ («기금지출직원» w x) ∨ («기금출납직원» w x))
     --| 조건: 제8조2항위탁 (제8조제2항에 따른 위탁이 있었다)
-    cond := fun w (x, e) => (∃ b : Entity, («제8조2항위탁» w b))
+    cond := fun w (x, e) => (∃ b : Entity, («□위탁» (.ref "L000710.A8.P2") w b))
     --| 행위: 직무수행 (x 가 직무 e 를 수행한다)
     act := fun w (x, e) => (∃ e : Entity, («직무수행» w x e)) }
 

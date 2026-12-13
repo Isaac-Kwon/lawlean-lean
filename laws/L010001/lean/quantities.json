@@ -1,0 +1,44 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_denotes": 1,
+  "typed_generic": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "매년12월5일",
+   "owner": "def:자원봉사자날",
+   "src": "L010001.A13.P1",
+   "status": "typed",
+   "stem": "매년□",
+   "values": [
+    {
+     "day": 5,
+     "month": 12,
+     "t": "day"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1주",
+   "owner": "def:자원봉사주간",
+   "src": "L010001.A13.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "weeks": 1
+    }
+   ]
+  }
+ ]
+}

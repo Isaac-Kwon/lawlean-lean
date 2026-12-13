@@ -192,8 +192,6 @@ opaque Jeolchabangbeop : World → Entity → Prop
 def Jeolchabangbeop.delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "지역계획 수립의 절차와 방법" }
 
-opaque T5nyeonjugi : World → Entity → Prop
-
 opaque Poham : World → Entity → Entity → Prop
 
 opaque Gyotongbohaenggyehoek : World → Entity → Prop
@@ -1462,14 +1460,16 @@ def A29.P1 : SanctionB :=
     subject := fun w x => (∃ b : Entity, ((Boandeung w b) ∧ (Pason w x b)))
     trigger := fun w x => (∃ b i : Entity, (Sym.NormB.violatedBy A24.N1 w (x, i, b)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A29.P2 : SanctionB :=
   { src := "L011561.A29.P2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => True
     trigger := fun w x => (∃ e : Entity, ((Sijeongmyeongryeong w e) ∧ Sym.Object w e x ∧ ¬ (Sijeongmyeongryeongihaeng w x e)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 def A7_2.P1 : Deeming :=
   { src := "L011561"

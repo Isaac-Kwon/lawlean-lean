@@ -45,7 +45,6 @@ opaque Ja : World → Entity → Prop
 opaque Jaryojechulyocheong1 : World → Entity → Prop
 opaque Jeonggigamsa1 : World → Entity → Prop
 opaque Jeongchihwaldong1 : World → Entity → Prop
-opaque Je2hangje1hosahang : World → Entity → Prop
 opaque Jesi : World → Entity → Prop
 opaque Jechul1 : World → Entity → Prop
 opaque Jimyeong : World → Entity → Entity → Prop
@@ -58,6 +57,8 @@ opaque Haryeoda : World → Entity → Entity → Prop
 opaque Hoseon1 : World → Entity → Prop
 opaque Hoegyegamsa2 : World → Entity → Entity → Prop
 opaque Hoejang1 : World → Entity → Prop
+
+opaque QSahang : Quantity.Value → World → Entity → Prop
 
 opaque Seolripmokjeok : World → Entity → Prop
 
@@ -1138,7 +1139,7 @@ def A19.N10 : NormB (Entity × Entity) :=
   { src := "L001711.A19.P5"
     kind := .obligation
     subject := fun w (x, k) => (Simuiwiwonhoe w x)
-    cond := fun w (x, k) => ((Simuiuigyeol w k x) ∧ (Je2hangje1hosahang w k))
+    cond := fun w (x, k) => ((Simuiuigyeol w k x) ∧ (QSahang (.ref "L001711.A19.P2.I1") w k))
     act := fun w (x, k) => (∃ e c : Entity, ((Goryeo w e c) ∧ Sym.Actor w e x ∧ Sym.Content w e c ∧ (Suikseong w c) ∧ (Seongjangseong w c) ∧ (Anjeongseong w c) ∧ (Sijangyeonghyang w c))) }
 
 def A19.N11 : NormB (Entity × Entity × Entity) :=

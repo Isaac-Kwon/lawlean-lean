@@ -19,5 +19,23 @@
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "검사": {
+   "decl": "12 12",
+   "uses": []
+  },
+  "농산물검사법": {
+   "decl": "10 10",
+   "uses": [
+    "A0.N1 subject 19 22"
+   ]
+  },
+  "폐지": {
+   "decl": "14 14",
+   "uses": [
+    "A0.N1 act 21 26"
+   ]
+  }
+ }
 }

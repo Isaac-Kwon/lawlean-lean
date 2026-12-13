@@ -961,7 +961,8 @@ def A25.N1 : SanctionB :=
     --| 부과 요건: 비밀누설위반 (x 가 제22조의 비밀 누설 또는 직무 외 사용 금지를 위반한 상태)
     trigger := fun w x => (∃ e : Entity, («비밀누설위반» w e))
     capOk := fun w x m => ((«징역» w x) → m ≤ 2) ∧ ((«벌금» w x) → m ≤ 2000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 동북아역사재단 설립ㆍ운영에 관한 법률 · L010204.A26.P1 · 과태료 (필수, 교육부장관)
 def A26.P1 : SanctionB :=
@@ -971,7 +972,8 @@ def A26.P1 : SanctionB :=
     --| 부과 요건: 검사거부 (x 가 사건 e 에서 제21조제3항에 따른 검사를 거부ㆍ방해 또는 기피한다), 허위자료제출 (x 가 사건 e 에서 허위의 자료 c 를 제출한다)
     trigger := fun w x => (∃ e : Entity, ((«검사거부» w e x) ∨ («허위자료제출» w e x)))
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 동북아역사재단 설립ㆍ운영에 관한 법률 · L010204.A24 · 간주 «공무원»
 def A24 : Deeming :=

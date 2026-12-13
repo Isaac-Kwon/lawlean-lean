@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001760
 open Lawlean Lawlean.Sym
 
-opaque «5년경과» : World → Entity → Prop
 opaque «감사/1» : World → Entity → Prop
 opaque «감액» : World → Entity → Prop
 opaque «같은순위» : World → Entity → Entity → Prop
@@ -160,7 +159,6 @@ opaque «장해특별급여합의» : World → Entity → Entity → Prop
 opaque «재심사위원회거침/1» : World → Entity → Prop
 opaque «재심사청구결정불복자» : World → Entity → Prop
 opaque «재심사청구자» : World → Entity → Prop
-opaque «재요양시작후2년경과/1» : World → Entity → Prop
 opaque «재요양우려/1» : World → Entity → Prop
 opaque «재지정기간내» : World → Entity → Prop
 opaque «재판상행위» : World → Entity → Prop
@@ -170,11 +168,7 @@ opaque «적립/1» : World → Entity → Prop
 opaque «적용» : World → Entity → Prop
 opaque «정관변경» : World → Entity → Prop
 opaque «정부회계연도» : World → Entity → Prop
-opaque «제3호사유» : World → Entity → Prop
-opaque «제4호사유» : World → Entity → Prop
 opaque «제5의2호사업» : World → Entity → Prop
-opaque «제91조의4제2항후단» : World → Entity → Prop
-opaque «제91조의6에따른수령» : World → Entity → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «제기» : World → Entity → Prop
 opaque «제출/4» : World → Entity → Entity → Entity → Entity → Prop
@@ -219,7 +213,6 @@ opaque «청구함/3» : World → Entity → Entity → Entity → Prop
 opaque «청문실시/1» : World → Entity → Prop
 opaque «초과금액/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «초과액/3» : World → Entity → Entity → Entity → Prop
-opaque «최저임금70분의100/1» : World → Entity → Prop
 opaque «추천/1» : World → Entity → Prop
 opaque «출석/3» : World → Entity → Entity → Entity → Prop
 opaque «충당가능/3» : World → Entity → Entity → Entity → Prop
@@ -237,6 +230,34 @@ opaque «회피/1» : World → Entity → Prop
 opaque «후순위» : World → Entity → Prop
 opaque «휴업급여대체» : World → Entity → Prop
 opaque «휴업급여지급/2» : World → Entity → Entity → Prop
+
+opaque «□경과» : Quantity.Value → World → Entity → Prop
+opaque «□당지급액차감» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□도달» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□도달후» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□산정휴업급여» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□에따른수령» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□요건» : Quantity.Value → World → Entity → Prop
+opaque «□이후» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□이후/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□장해연금액» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□후단» : Quantity.Value → World → Entity → Prop
+opaque «□휴업지급액산정» : Quantity.Value → World → Entity → Entity → Prop
+opaque «부정수급횟수□» : Quantity.Value → World → Entity → Prop
+opaque «요양시작후□경과» : Quantity.Value → World → Entity → Entity → Prop
+opaque «이내□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «장해보상연금□액» : Quantity.Value → World → Entity → Entity → Prop
+opaque «재요양시작후□경과» : Quantity.Value → World → Entity → Prop
+opaque «제기기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «종결후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «준용□» : Quantity.Value → World → Entity → Prop
+opaque «최저임금□» : Quantity.Value → World → Entity → Prop
+opaque «최저임금□보다적음» : Quantity.Value → World → Entity → Prop
+opaque «행방불명□» : Quantity.Value → World → Entity → Prop
+opaque «훈련기간□» : Quantity.Value → World → Entity → Prop
+opaque «휴업급여□지급액» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «산재보험사업시행» : World → Entity → Prop
 
@@ -399,8 +420,6 @@ opaque «재직근로자» : World → Entity → Prop
 opaque «노사일방추천없음» : World → Entity → Prop
 
 opaque «동수» : World → Entity → Entity → Prop
-
-opaque «공공기관법제26조» : World → Prop
 
 opaque «감사» : World → Entity → Entity → Prop
 
@@ -831,8 +850,6 @@ opaque «기준절차위임» : World → Entity → Prop
 def «기준절차위임».delegated : Delegated Unit :=
   { src := "L001760.A43.P7", instrument := "고용노동부령", what := "지정절차, 지정취소·진료제한등 조치의 기준 및 절차" }
 
-opaque «12개월이내» : World → Entity → Prop
-
 opaque «기한» : World → Entity → Entity → Prop
 
 opaque «진료제한조치» : World → Entity → Prop
@@ -939,8 +956,6 @@ opaque «요양취업불능» : World → Entity → Entity → Prop
 
 opaque «업무상사유부상질병» : World → Entity → Prop
 
-opaque «3일이내» : World → Entity → Prop
-
 opaque «평균임금70퍼센트» : World → Entity → Entity → Nat
 
 opaque «최저보상기준금액» : World → Entity → Prop
@@ -948,8 +963,6 @@ opaque «최저보상기준금액» : World → Entity → Prop
 opaque «휴업급여지급액» : World → Entity → Entity → Prop
 
 opaque «휴업급여지급액산정» : World → Entity → Entity → Prop
-
-opaque «제52조산정휴업급여» : World → Entity → Entity → Prop
 
 opaque «최저기준미만» : World → Entity → Entity → Prop
 
@@ -967,8 +980,6 @@ opaque «최저임금액지급» : World → Entity → Entity → Prop
 
 opaque «휴업급여수령» : World → Entity → Prop
 
-opaque «61세도달» : World → Entity → Entity → Prop
-
 opaque «별표1산정액» : World → Entity → Entity → Prop
 
 opaque «취업중» : World → Entity → Entity → Prop
@@ -983,27 +994,19 @@ opaque «적용제외기간» : World → Entity → Entity → Prop
 def «적용제외기간».delegated : Delegated Unit :=
   { src := "L001760.A55", instrument := "대통령령", what := "별표 1 을 적용하지 아니하는 기간 (대통령령으로 정하는 기간)" }
 
-opaque «61세이후» : World → Entity → Entity → Prop
-
 opaque «재요양수급자» : World → Entity → Prop
 
 opaque «재요양당시임금기준평균임금70» : World → Entity → Entity → Prop
 
-opaque «휴업급여1일지급액» : World → Entity → Entity → Prop
-
 opaque «평균임금산정사유발생일» : World → Entity → Entity → Prop
 def «평균임금산정사유발생일».delegated : Delegated Unit :=
   { src := "L001760.A56.P1", instrument := "대통령령", what := "재요양 시 평균임금 산정사유 발생일" }
-
-opaque «1일휴업지급액산정» : World → Entity → Entity → Prop
 
 opaque «최저임금미달» : World → Entity → Entity → Prop
 
 opaque «재요양임금부존재» : World → Entity → Prop
 
 opaque «장해보상연금수급자» : World → Entity → Prop
-
-opaque «1일장해연금액» : World → Entity → Entity → Prop
 
 opaque «휴업급여액» : World → Entity → Entity → Prop
 
@@ -1014,8 +1017,6 @@ opaque «초과휴업액» : World → Entity → Entity → Prop
 opaque «지급하지아니함» : World → Entity → Entity → Prop
 
 opaque «재요양기간중휴업산정» : World → Entity → Entity → Prop
-
-opaque «제54조적용» : World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -1147,8 +1148,6 @@ opaque «유족» : World → Entity → Prop
 
 opaque «배우자유족» : World → Entity → Prop
 
-opaque «제1항요건» : World → Entity → Prop
-
 opaque «대통령령판단기준» : World → Prop
 def «대통령령판단기준».delegated : Delegated Unit :=
   { src := "L001760.A63.P1", instrument := "대통령령", what := "근로자와 생계를 같이 하고 있던 유족의 판단 기준" }
@@ -1171,8 +1170,6 @@ opaque «연금이전» : World → Entity → Entity → Entity → Prop
 
 opaque «순위» : World → Entity → Entity → Prop
 
-opaque «행방불명3개월이상» : World → Entity → Prop
-
 opaque «연금지급정지» : World → Entity → Entity → Prop
 
 opaque «지급정지방법» : World → Entity → Prop
@@ -1193,8 +1190,6 @@ opaque «유언지정» : World → Entity → Entity → Prop
 
 opaque «요양급여수급» : World → Entity → Prop
 
-opaque «요양시작후2년경과» : World → Entity → Entity → Prop
-
 opaque «상병보상연금» : World → Entity → Prop
 
 opaque «휴업급여» : World → Entity → Prop
@@ -1210,8 +1205,6 @@ opaque «취업불능» : World → Entity → Entity → Prop
 opaque «중증요양상태등급» : World → Entity → Entity → Prop
 
 opaque «평균임금산정기준» : World → Entity → Entity → Prop
-
-opaque «최저임금70분의100» : World → Entity → Entity → Prop
 
 opaque «상병보상연금산정» : World → Entity → Entity → Prop
 
@@ -1229,8 +1222,6 @@ opaque «상병보상연금일일지급액» : World → Entity → Entity → P
 
 opaque «상병보상연금수급자» : World → Entity → Prop
 
-opaque «61세이상» : World → Entity → Prop
-
 opaque «고령이후연금» : World → Entity → Entity → Prop
 
 opaque «지급기준산정금액» : World → Entity → Entity → Prop
@@ -1241,13 +1232,9 @@ opaque «재요양» : World → Entity → Prop
 
 opaque «중증요양상태등급지급» : World → Entity → Entity → Prop
 
-opaque «재요양시작후2년경과» : World → Entity → Entity → Prop
-
 opaque «중증요양상태충족» : World → Entity → Prop
 
 opaque «평균임금산정» : World → Entity → Entity → Prop
-
-opaque «최저임금70분의100보다적음» : World → Entity → Prop
 
 opaque «평균임금산정대상임금없음» : World → Entity → Prop
 
@@ -1255,15 +1242,9 @@ opaque «장해보상연금수급» : World → Entity → Prop
 
 opaque «장해등급일수차감» : World → Entity → Entity → Prop
 
-opaque «61세도달후» : World → Entity → Prop
-
-opaque «1일당지급액차감» : World → Entity → Entity → Prop
-
 opaque «장해보상연금단서수급» : World → Entity → Prop
 
 opaque «중증요양상태등급상승» : World → Entity → Prop
-
-opaque «제67조적용» : World → Entity → Prop
 
 opaque «연금지급시작» : World → Entity → Entity → Prop
 
@@ -1303,8 +1284,6 @@ opaque «직업훈련실시» : World → Entity → Entity → Prop
 
 opaque «직업훈련비용지급» : World → Entity → Entity → Prop
 
-opaque «훈련기간12개월이내» : World → Entity → Prop
-
 opaque «직업훈련비용금액» : World → Entity → Entity → Prop
 
 opaque «지급절차방법사항» : World → Entity → Prop
@@ -1324,8 +1303,6 @@ opaque «상당» : World → Entity → Entity → Prop
 opaque «휴업급여상병보상연금수급» : World → Entity → Prop
 
 opaque «장해보상진폐보상연금수급» : World → Entity → Prop
-
-opaque «1일당장해진폐연금액» : World → Entity → Entity → Prop
 
 opaque «평균임금적용기준» : World → Entity → Entity → Prop
 
@@ -1536,8 +1513,6 @@ opaque «지급제한결정» : World → Entity → Entity → Prop
 opaque «종류및제한범위» : World → Entity → Prop
 def «종류및제한범위».delegated : Delegated Unit :=
   { src := "L001760.A83.P3", instrument := "대통령령", what := "보험급여의 종류 및 제한 범위" }
-
-opaque «부정수급횟수2회이상» : World → Entity → Prop
 
 opaque «부정수급액합계1억이상» : World → Entity → Prop
 
@@ -1953,8 +1928,6 @@ opaque «장해보상연금노무제공자재요양» : World → Entity → Pro
 
 opaque «장해보상연금산정평균보수» : World → Entity → Entity → Prop
 
-opaque «장해보상연금1일액» : World → Entity → Entity → Prop
-
 opaque «휴업급여초과» : World → Entity → Entity → Prop
 
 opaque «부분휴업급여» : World → Entity → Entity → Prop
@@ -2187,11 +2160,7 @@ opaque «보험급여결정등» : World → Entity → Prop
 
 opaque «소속기관경유» : World → Entity → Entity → Entity → Prop
 
-opaque «이내90일» : World → Entity → Entity → Prop
-
 opaque «의견서송부» : World → Entity → Entity → Entity → Prop
-
-opaque «5일이내» : World → Entity → Entity → Prop
 
 opaque «행정심판제기» : World → Entity → Entity → Prop
 
@@ -2252,8 +2221,6 @@ opaque «처분관여» : World → Entity → Entity → Prop
 opaque «스스로회피사유» : World → Entity → Prop
 
 opaque «심리재결» : World → Entity → Prop
-
-opaque «준용105조» : World → Entity → Prop
 
 opaque «재결기속» : World → Entity → Prop
 
@@ -2331,8 +2298,6 @@ opaque «수급권관련사항» : World → Entity → Prop
 def «수급권관련사항».delegated : Delegated Unit :=
   { src := "L001760.A115.P2", instrument := "대통령령", what := "장해보상연금 수급권자등의 수급권 또는 수급자격과 관련된 사항으로서 대통령령으로 정하는 사항" }
 
-opaque «매년1회이상» : World → Entity → Prop
-
 opaque «대통령령자료» : World → Entity → Entity → Prop
 def «대통령령자료».delegated : Delegated Unit :=
   { src := "L001760.A116.P2", instrument := "대통령령", what := "증명 또는 자료의 제공 절차·방법 등 필요한 사항" }
@@ -2406,8 +2371,6 @@ opaque «보험업법사업방법» : World → Entity → Entity → Prop
 opaque «보험급여불이익금지» : World → Entity → Entity → Prop
 
 opaque «사회보장책임이행» : World → Entity → Entity → Prop
-
-opaque «제2조적용제외» : World → Entity → Prop
 
 opaque «공단권한행사» : World → Entity → Entity → Prop
 
@@ -3807,7 +3770,7 @@ def A43.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 산재보험의료기관 (x 는 제43조제1항에 따른 산재보험 의료기관), 사유해당 (기관 x 가 사유 i 에 해당 (k 는 사건)), 부적정청구 (기관 x 가 요양급여 산정 기준을 위반하여 진료비를 부당하게 청구), 공단외청구 (기관 x 가 공단이 아닌 자에게 진료비를 청구), 진료계획미제출 (기관 x 가 진료계획을 제출하지 아니함), 보고조사불응 (기관 x 가 제118조에 따른 보고·제출 요구·조사에 따르지 아니함), 지정조건위반 (기관 x 가 산재보험 의료기관 지정 조건을 위반)
     cond := fun w (x, i, k) => ((«산재보험의료기관» w i) ∧ (∃ a : Entity, ((«사유해당» w i a k) ∧ ((«부적정청구» w i k) ∨ («공단외청구» w i k) ∨ («진료계획미제출» w i k) ∨ («보고조사불응» w i k) ∨ («지정조건위반» w i k)))))
     --| 행위: 진료제한등조치 (공단 행위 e 가 기관 x 에 진료제한등의 조치(진료제한 또는 개선명령)를 함), 12개월이내 (기간 x 가 12개월의 범위 안에 있음)
-    act := fun w (x, i, k) => (∃ e : Entity, ((«진료제한등조치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («12개월이내» w e))) }
+    act := fun w (x, i, k) => (∃ e : Entity, ((«진료제한등조치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.denotes w e (.bound .le (.period { months := 12 }))))) }
 
 --| 산업재해보상보험법 · L001760.A43.P6 · 규범 N5 (obligation)
 --| 제3항 또는 제5항에 따른 지정취소 또는 진료제한 조치를 하려는 경우
@@ -4002,7 +3965,7 @@ def A52.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 휴업급여지급 (x 에게 제36조제1항제2호 휴업급여를 지급한다)
     act := fun w (x, e, g) => («휴업급여지급/2» w x e)
     --| 면제: 3일이내 (취업하지 못한 기간 e 가 3일 이내임)
-    exempt := fun w (x, e, g) => («3일이내» w e) }
+    exempt := fun w (x, e, g) => (Quantity.denotes w e (.bound .le (.period { days := 3 }))) }
 
 --| 산업재해보상보험법 · L001760.A54.P1 · 규범 N1 (constitutive)
 --| 단서(다만) 는 exempt 로 처리; 단서 발동 시 최저 보상기준 금액의 100분의 80 에 상당하는 금액으로 지급
@@ -4012,7 +3975,7 @@ def A54.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 근로자 (x 는 사업주에게 고용된 사람)
     subject := fun w (x, c, m, e) => («근로자» w x)
     --| 조건: 제52조산정휴업급여 (금액 c 는 제52조에 따라 산정한 1일당 휴업급여 지급액), 최저기준미만 (금액 c 가 금액 m 의 100분의 80보다 적다)
-    cond := fun w (x, c, m, e) => ((«제52조산정휴업급여» w c x) ∧ («최저기준미만» w c m))
+    cond := fun w (x, c, m, e) => ((«□산정휴업급여» (.ref "L001760.A52") w c x) ∧ («최저기준미만» w c m))
     --| 행위: 휴업급여지급액산정 (사건 e 로 개체 c 의 1일당 휴업급여 지급액이 정해짐), 평균임금90상당 (금액 c 는 근로자 x 의 평균임금의 100분의 90에 상당한다), 휴업급여지급액 (금액 g 은 사람 x 의 1일당 휴업급여 지급액)
     act := fun w (x, c, m, e) => (∃ e : Entity, ((«휴업급여지급액산정» w e x) ∧ («평균임금90상당» w e x) ∧ («휴업급여지급액» w x x)))
     --| 면제: 최저기준초과 (금액 c 가 최저 보상기준 금액의 100분의 80보다 많다)
@@ -4026,7 +3989,7 @@ def A54.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 근로자 (x 는 사업주에게 고용된 사람)
     subject := fun w (x, c, l, e) => («근로자» w x)
     --| 조건: 제52조산정휴업급여 (금액 c 는 제52조에 따라 산정한 1일당 휴업급여 지급액), 지급액하한 (금액 c 가 최저임금액 m 보다 적다)
-    cond := fun w (x, c, l, e) => ((«제52조산정휴업급여» w c x) ∧ («지급액하한» w c l))
+    cond := fun w (x, c, l, e) => ((«□산정휴업급여» (.ref "L001760.A52") w c x) ∧ («지급액하한» w c l))
     --| 행위: 최저임금액지급 (사건 e 로 최저임금액 m 을 근로자 x 의 1일당 휴업급여 지급액으로 함), 휴업급여지급액 (금액 g 은 사람 x 의 1일당 휴업급여 지급액)
     act := fun w (x, c, l, e) => (∃ e : Entity, ((«최저임금액지급» w e x) ∧ («휴업급여지급액» w x l))) }
 
@@ -4038,7 +4001,7 @@ def A55.N1 : NormB (Entity × Entity) :=
     --| 주체: 휴업급여수령 (x 는 휴업급여를 받는 근로자)
     subject := fun w (x, t) => («휴업급여수령» w x)
     --| 조건: 61세도달 (사건 a 로 근로자 x 가 61세가 된다), 61세이후 (시점 t 가 근로자 x 의 61세 이후), 업무상재해요양 (사람 x 가 업무상의 재해로 요양함 (사건 e)), 취업중 (x 는 시점 t 에 취업 중인 사람), 업무상질병최초요양 (x 가 61세 이후 그 업무상 질병으로 최초로 요양함), 업무상질병장해급여 (x 가 사건 e 에서 61세 전 업무상 질병(제37조①2호)으로 장해급여를 받음), 적용제외기간
-    cond := fun w (x, t) => (∃ a : Entity, ((«61세도달» w a x) ∧ («61세이후» w t x) ∧ ¬ (∃ e : Entity, ((«업무상재해요양» w e x) ∧ («취업중» w t x))) ∧ ¬ (∃ e : Entity, ((«업무상질병최초요양» w e x) ∧ («업무상질병장해급여» w e x a))) ∧ ¬ (∃ d : Entity, («적용제외기간» w d x))))
+    cond := fun w (x, t) => (∃ a : Entity, ((«□도달» (.age 61) w a x) ∧ («□이후» (.age 61) w t x) ∧ ¬ (∃ e : Entity, ((«업무상재해요양» w e x) ∧ («취업중» w t x))) ∧ ¬ (∃ e : Entity, ((«업무상질병최초요양» w e x) ∧ («업무상질병장해급여» w e x a))) ∧ ¬ (∃ d : Entity, («적용제외기간» w d x))))
     --| 행위: 지급 (e 는 사건 c 를 지급하는 것), 별표1산정액 (c 는 별표 1에 따라 산정한 금액)
     act := fun w (x, t) => (∃ e c : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («별표1산정액» w c x)))
     --| 면제: 업무상재해요양 (사람 x 가 업무상의 재해로 요양함 (사건 e)), 취업중 (x 는 시점 t 에 취업 중인 사람), 적용제외기간
@@ -4054,7 +4017,7 @@ def A56.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재요양수급자 (x 는 재요양을 받는 사람), 재요양당시임금기준평균임금70 (금액 g 은 재요양 당시 임금을 기준으로 산정한 평균임금의 100분의 70에 상당하는 금액)
     cond := fun w (x, m, g) => ((«재요양수급자» w x) ∧ («재요양당시임금기준평균임금70» w g x))
     --| 행위: 휴업급여1일지급액 (금액 m 은 x 의 1일당 휴업급여 지급액)
-    act := fun w (x, m, g) => ((«휴업급여1일지급액» w m x) ∧ («같음» w m g)) }
+    act := fun w (x, m, g) => ((«휴업급여□지급액» (.period { days := 1 }) w m x) ∧ («같음» w m g)) }
 
 --| 산업재해보상보험법 · L001760.A56.P2 · 규범 N3 (constitutive)
 def A56.N3 : NormB (Entity × Entity × Entity) :=
@@ -4063,9 +4026,9 @@ def A56.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 재요양수급자 (x 는 재요양을 받는 사람)
     subject := fun w (x, m, w') => («재요양수급자» w x)
     --| 조건: 1일휴업지급액산정 (x 에 대해 1일당 휴업급여 지급액 m 이 산정됨), 최저임금미달 (금액 m 이 최저임금액보다 적음), 재요양임금부존재 (재요양 당시 평균임금 산정 대상 임금이 없음)
-    cond := fun w (x, m, w') => ((«1일휴업지급액산정» w x m) ∧ ((«최저임금미달» w m x) ∨ («재요양임금부존재» w x)))
+    cond := fun w (x, m, w') => ((«□휴업지급액산정» (.period { days := 1 }) w x m) ∧ ((«최저임금미달» w m x) ∨ («재요양임금부존재» w x)))
     --| 행위: 최저임금액 (x 는 최저임금액), 휴업급여1일지급액 (금액 m 은 x 의 1일당 휴업급여 지급액)
-    act := fun w (x, m, w') => (∃ w' : Entity, ((«최저임금액» w w') ∧ («휴업급여1일지급액» w w' x))) }
+    act := fun w (x, m, w') => (∃ w' : Entity, ((«최저임금액» w w') ∧ («휴업급여□지급액» (.period { days := 1 }) w w' x))) }
 
 --| 산업재해보상보험법 · L001760.A56.P3 · 규범 N4 (constitutive)
 --| 초과 시 그 초과금액 중 휴업급여 해당분 지급 제외 (지급하지 아니함 은 제외 의무의 표현)
@@ -4075,7 +4038,7 @@ def A56.N4 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 장해보상연금수급자 (x 는 장해보상연금을 지급받는 사람), 재요양수급자 (x 는 재요양을 받는 사람)
     subject := fun w (x, p, m, g, o) => ((«장해보상연금수급자» w x) ∧ («재요양수급자» w x))
     --| 조건: 1일장해연금액 (금액 p 는 x 의 별표2 산정 장해보상연금액을 365로 나눈 1일당 장해보상연금액), 휴업급여액 (금액 m 은 x 의 1일당 휴업급여 지급액), 평균임금70기준액 (금액 g 은 장해보상연금 산정 평균임금의 100분의 70), 초과금액 (금액 c 가 금액 m 을 초과함), 초과휴업액 (초과 금액 중 휴업급여에 해당하는 금액 m)
-    cond := fun w (x, p, m, g, o) => ((«1일장해연금액» w p x) ∧ («휴업급여액» w m x) ∧ («평균임금70기준액» w g x) ∧ («초과금액/4» w o p m g) ∧ («초과휴업액» w o x))
+    cond := fun w (x, p, m, g, o) => ((«□장해연금액» (.period { days := 1 }) w p x) ∧ («휴업급여액» w m x) ∧ («평균임금70기준액» w g x) ∧ («초과금액/4» w o p m g) ∧ («초과휴업액» w o x))
     --| 행위: 지급하지아니함 (사건 e 에서 금액 m 을 지급하지 아니함)
     act := fun w (x, p, m, g, o) => ¬ («지급하지아니함» w o x) }
 
@@ -4088,7 +4051,7 @@ def A56.N5 : NormB (Entity × Entity) :=
     --| 조건: 재요양기간중휴업산정 (사건 e 는 재요양 기간 중 휴업급여 산정)
     cond := fun w (x, e) => («재요양기간중휴업산정» w e x)
     --| 행위: 제54조적용 (제54조 저소득 근로자 특칙 적용 대상 여부)
-    act := fun w (x, e) => ¬ («제54조적용» w x) }
+    act := fun w (x, e) => ¬ («□적용» (.ref "L001760.A54") w x) }
 
 --| 산업재해보상보험법 · L001760.A57.P1 · 규범 N1 (obligation)
 --| '그 근로자에게 지급' 의 지급 주체는 장해급여 자체로 표기
@@ -4275,7 +4238,7 @@ def A63.N1 : NormB (Entity) :=
     --| 조건: 근로자 (x 는 사업주에게 고용된 사람), 사망사건 (사건 e 는 사람 x 의 사망), 유족 (x 는 배우자ㆍ자녀ㆍ부모ㆍ손자녀ㆍ조부모 또는 형제자매), 생계동거 (x 와 y 가 생계를 같이 하고 있던 관계 (판단 기준은 대통령령에 위임))
     cond := fun w x => (∃ e y : Entity, ((«근로자» w y) ∧ («사망사건» w e y) ∧ («유족» w x) ∧ (Sym.evaluative2 "생계를 같이 하고 있던" "L001760.A63.P1" w x y)))
     --| 행위: 유족보상연금수급자격 (x 는 유족보상연금을 받을 수 있는 자격이 있는 사람(유족보상연금 수급자격자)), 배우자유족 (x 는 유족 중 배우자), 유족 (x 는 배우자ㆍ자녀ㆍ부모ㆍ손자녀ㆍ조부모 또는 형제자매), 제1항요건 (x 는 제1항 각 호 중 하나에 해당하는 유족 (부모·조부모 60세 이상, 자녀 25세 미만, 손자녀 25세 미만, 형제자매 19세 미만 또는 60세 이상, 장애인 요건))
-    act := fun w x => ((«유족보상연금수급자격» w x) ↔ (((«배우자유족» w x) ∧ True) ∨ ((«유족» w x) ∧ («제1항요건» w x)))) }
+    act := fun w x => ((«유족보상연금수급자격» w x) ↔ (((«배우자유족» w x) ∧ True) ∨ ((«유족» w x) ∧ («□요건» (.ref "L001760.A63.P1") w x)))) }
 
 --| 산업재해보상보험법 · L001760.A63.P3 · 규범 N4 (constitutive)
 --| 순위는 배우자·자녀·부모·손자녀·조부모·형제자매 순서를 수급권순위 술어로 축약
@@ -4321,7 +4284,7 @@ def A64.N3 : NormB (Entity × Entity) :=
     --| 주체: 연금수급권자 (x 는 유족보상연금을 받을 권리가 있는 유족보상연금 수급자격자)
     subject := fun w (x, e) => («연금수급권자» w x)
     --| 조건: 행방불명3개월이상 (x 가 3개월 이상 행방불명)
-    cond := fun w (x, e) => («행방불명3개월이상» w x)
+    cond := fun w (x, e) => («행방불명□» (.bound .ge (.period { months := 3 })) w x)
     --| 행위: 연금지급정지 (사건 e 로 x 에 대한 유족보상연금 지급이 정지됨), 지급정지방법
     act := fun w (x, e) => (∃ e : Entity, ((«연금지급정지» w e x) ∧ («지급정지방법» w e))) }
 
@@ -4332,7 +4295,7 @@ def A64.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 연금수급권자 (x 는 유족보상연금을 받을 권리가 있는 유족보상연금 수급자격자)
     subject := fun w (x, y, e) => («연금수급권자» w x)
     --| 조건: 행방불명3개월이상 (x 가 3개월 이상 행방불명), 연금지급정지 (사건 e 로 x 에 대한 유족보상연금 지급이 정지됨)
-    cond := fun w (x, y, e) => ((«행방불명3개월이상» w x) ∧ («연금지급정지» w e x))
+    cond := fun w (x, y, e) => ((«행방불명□» (.bound .ge (.period { months := 3 })) w x) ∧ («연금지급정지» w e x))
     --| 행위: 유족보상연금지급 (사건 e 로 개체 y 에게 유족보상연금을 지급함 (x 는 지급자))
     act := fun w (x, y, e) => (∃ e y : Entity, ((«유족보상연금지급» w e y x) ∧ ((«같은순위» w y x) ∨ ¬ (∃ z : Entity, ((«같은순위» w z x) ∧ («다음순위» w y x)))))) }
 
@@ -4416,7 +4379,7 @@ def A66.N1 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («행정청» w x)
     --| 조건: 요양급여수급 (x 는 요양급여를 받는 근로자), 요양시작후2년경과 (사건 a 가 요양 시작 후 2년 경과 이후 시점에 있다는 뜻, a 는 상태 e 의 시점), 치유미달 (x 의 부상 또는 질병이 치유되지 아니한 상태), 중증요양상태등급기준충족 (x 의 중증요양상태 정도가 대통령령 기준에 해당), 취업불능 (요양으로 인하여 x 가 취업하지 못함 (y 는 요양 원인))
-    cond := fun w (x, e) => ((«요양급여수급» w x) ∧ (∃ a : Entity, ((«요양시작후2년경과» w a x) ∧ (∀ y : Entity, ((«치유미달» w y) → ((«치유미달» w y) ∧ («중증요양상태등급기준충족» w x y) ∧ («취업불능» w x y)))))))
+    cond := fun w (x, e) => ((«요양급여수급» w x) ∧ (∃ a : Entity, ((«요양시작후□경과» (.period { years := 2 }) w a x) ∧ (∀ y : Entity, ((«치유미달» w y) → ((«치유미달» w y) ∧ («중증요양상태등급기준충족» w x y) ∧ («취업불능» w x y)))))))
     --| 행위: 지급 (e 는 사건 c 를 지급하는 것), 상병보상연금 (x 는 상병보상연금 (급여의 한 종류))
     act := fun w (x, e) => (∃ e c : Entity, ((«지급/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («상병보상연금» w c) ∧ («휴업급여대체» w c))) }
 
@@ -4440,7 +4403,7 @@ def A67.N1 : NormB (Entity × Entity) :=
     --| 조건: 상병보상연금산정 (사건 e 로 개체 x 의 상병보상연금을 산정), 평균임금미달 (x 의 평균임금 c 가 최저임금액의 70분의 100 에 금액 기준 미달)
     cond := fun w (x, c) => (∃ e : Entity, ((«상병보상연금산정» w e x) ∧ («평균임금미달» w c x)))
     --| 행위: 평균임금산정기준 (c 는 개체 x 의 평균임금으로 보는 금액), 최저임금70분의100 (c 는 최저임금액의 70분의 100 에 해당하는 금액)
-    act := fun w (x, c) => ((«평균임금산정기준» w c x) ∧ («최저임금70분의100/1» w c)) }
+    act := fun w (x, c) => ((«평균임금산정기준» w c x) ∧ («최저임금□» (.ratio (mkRat 100 70)) w c)) }
 
 --| 산업재해보상보험법 · L001760.A67.P2 · 규범 N2 (constitutive)
 --| 조건의 일일지급액 계산·비교는 시간 관계로 명시하지 않음
@@ -4460,7 +4423,7 @@ def A68.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001760.A68"
     kind := .obligation
     --| 주체: 상병보상연금수급자 (x 는 상병보상연금을 받는 근로자이다), 61세이상 (x 는 61세가 된 사람이다)
-    subject := fun w (x, i, k, a) => ((«상병보상연금수급자» w x) ∧ («61세이상» w x))
+    subject := fun w (x, i, k, a) => ((«상병보상연금수급자» w x) ∧ (Quantity.ageIs .ge 61 w x))
     --| 조건: 고령이후연금 (i 는 x 가 61세가 된 이후 받는 상병보상연금이다)
     cond := fun w (x, i, k, a) => («고령이후연금» w i x)
     --| 행위: 지급 (e 는 사건 c 를 지급하는 것), 지급기준산정금액
@@ -4474,7 +4437,7 @@ def A69.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 재요양 (x 는 재요양을 받는 근로자)
     subject := fun w (x, e, y) => («재요양» w x)
     --| 조건: 재요양시작후2년경과 (사건 a 가 재요양 시작 후 2년이 지난 시점), 중증요양상태충족 (x 가 제66조제1항 각 호의 요건 모두에 해당)
-    cond := fun w (x, e, y) => (∃ a : Entity, ((«재요양시작후2년경과/1» w a) ∧ («중증요양상태충족» w x)))
+    cond := fun w (x, e, y) => (∃ a : Entity, ((«재요양시작후□경과» (.period { years := 2 }) w a) ∧ («중증요양상태충족» w x)))
     --| 행위: 중증요양상태등급지급 (x 에게 중증요양상태등급 y 에 따른 상병보상연금을 지급), 상병보상연금 (x 는 상병보상연금 (급여의 한 종류))
     act := fun w (x, e, y) => (∃ e : Entity, ((«중증요양상태등급지급» w e x) ∧ («상병보상연금» w e))) }
 
@@ -4486,7 +4449,7 @@ def A69.N2 : NormB (Entity) :=
     --| 주체: 재요양 (x 는 재요양을 받는 근로자)
     subject := fun w x => («재요양» w x)
     --| 조건: 최저임금70분의100보다적음 (x 의 평균임금이 최저임금액의 70분의 100 보다 적음)
-    cond := fun w x => («최저임금70분의100보다적음» w x)
+    cond := fun w x => («최저임금□보다적음» (.ratio (mkRat 100 70)) w x)
     --| 행위: 평균임금산정 (사건 e 에서 개체 x 의 평균임금을 산정), 최저임금액 (x 는 최저임금액)
     act := fun w x => (∃ auto24 : Entity, ((«최저임금액» w auto24) ∧ («평균임금산정» w x auto24))) }
 
@@ -4509,9 +4472,9 @@ def A69.N4 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («상병보상연금수급» w x)
     --| 조건: 61세도달후 (x 가 61세가 된 이후)
-    cond := fun w x => («61세도달후» w x)
+    cond := fun w x => («□도달후» (.age 61) w x)
     --| 행위: 1일당지급액차감 (별표 5 의 1일당 상병보상연금 지급액에서 1일당 장해보상연금 지급액을 뺌), 장해보상연금 (x 는 장해보상연금)
-    act := fun w x => (∃ auto25 : Entity, ((«장해보상연금» w auto25) ∧ («1일당지급액차감» w x auto25))) }
+    act := fun w x => (∃ auto25 : Entity, ((«장해보상연금» w auto25) ∧ («□당지급액차감» (.period { days := 1 }) w x auto25))) }
 
 --| 산업재해보상보험법 · L001760.A69.P4 · 규범 N5 (prohibition)
 --| 단서: 등급 상승 시 재요양 시작 2년 경과로 보아 지급
@@ -4621,7 +4584,7 @@ def A73.N3 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, c) => True
     --| 행위: 훈련기간12개월이내 (직업훈련비용을 지급하는 훈련기간이 12개월 이내), 직업훈련비용금액 (금액 c 는 고용노동부장관이 고시한 범위 안에서 실제 드는 직업훈련비용)
-    act := fun w (x, c) => ((«훈련기간12개월이내» w c) ∧ («직업훈련비용금액» w x c)) }
+    act := fun w (x, c) => ((«훈련기간□» (.bound .le (.period { months := 12 })) w c) ∧ («직업훈련비용금액» w x c)) }
 
 --| 산업재해보상보험법 · L001760.A74.P1 · 규범 N1 (constitutive)
 --| 단서 제외는 exempt 로 처리; 지급 주체 공단은 암묵 결속
@@ -4808,7 +4771,7 @@ def A76.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 근로자 (x 는 사업주에게 고용된 사람)
     subject := fun w (x, b, c) => («근로자» w x)
     --| 조건: 지급사유해당예상 (x 가 보험급여 b 의 지급사유에 해당될 것으로 의학적으로 판단된다)
-    cond := fun w (x, b, c) => ((«지급사유해당예상» w x b) ∧ («제3호사유» w b) ∧ («제4호사유» w c))
+    cond := fun w (x, b, c) => ((«지급사유해당예상» w x b) ∧ («□사유» (.ref "L001760.A76.P2.I3") w b) ∧ («□사유» (.ref "L001760.A76.P2.I4") w c))
     --| 행위: 합산 (금액 c 가 일시지급 총액에 합산된다)
     act := fun w (x, b, c) => ¬ (∃ auto29 : Entity, ((«금액» w auto29) ∧ («합산» w c auto29))) }
 
@@ -4996,7 +4959,7 @@ def A84_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공단 (x 는 근로복지공단)
     subject := fun w (x, i, k) => («공단» w x)
     --| 조건: 부정수급자 (x 는 제84조제1항제1호 또는 제3항제1호에 해당하는 자), 부정수급횟수2회이상 (x 의 직전 3년 부정수급 횟수가 2회 이상), 부정수급액합계1억이상 (x 의 직전 3년 부정수급액 합계가 1억원 이상)
-    cond := fun w (x, i, k) => ((«부정수급자» w i) ∧ («부정수급횟수2회이상» w i) ∧ («부정수급액합계1억이상» w i))
+    cond := fun w (x, i, k) => ((«부정수급자» w i) ∧ («부정수급횟수□» (.bound .ge (.count 2 "회")) w i) ∧ («부정수급액합계1억이상» w i))
     --| 행위: 명단공개 (공단이 대상 y 의 명단을 공개하는 행위 (사건 e))
     act := fun w (x, i, k) => (∃ e : Entity, ((«명단공개/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -5223,7 +5186,7 @@ def A90_2.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 공단 (x 는 근로복지공단)
     subject := fun w (x, e, y, a, c) => («공단» w x)
     --| 조건: 재요양받음 (x 가 제40조에 따른 요양급여 또는 재요양을 받았다), 요양종결 (e 는 요양 i 가 종결된 시점 사건), 종결후2년이내 (사건 a 가 사건 e 로부터 2년 이내), 건강보험요양급여 (x 가 국민건강보험법 제41조에 따른 요양급여를 받았다), 종결요양대상업무상질병 (사건 건강보험요양급여의 증상이 종결된 요양의 대상 업무상 부상 또는 질병과 같다), 공단부담금액 (c 는 국민건강보험공단이 부담한 요양급여 비용 중 금액)
-    cond := fun w (x, e, y, a, c) => ((«재요양받음» w y) ∧ («요양종결» w e y) ∧ (Sym.evaluative2 "요양이 종결된 후 2년 이내에" "L001760.A90_2.P1" w a e) ∧ («건강보험요양급여» w a y) ∧ («종결요양대상업무상질병» w a y) ∧ («공단부담금액» w c))
+    cond := fun w (x, e, y, a, c) => ((«재요양받음» w y) ∧ («요양종결» w e y) ∧ («종결후□» (.bound .le (.period { years := 2 })) w a e) ∧ («건강보험요양급여» w a y) ∧ («종결요양대상업무상질병» w a y) ∧ («공단부담금액» w c))
     --| 행위: 정산지급가능 (공단 x 가 금액 c 의 지급을 할 수 있다)
     act := fun w (x, e, y, a, c) => («정산지급가능» w x c) }
 
@@ -5315,7 +5278,7 @@ def A91_4.N3 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => («진폐유족연금» w x)
     --| 조건: -
-    cond := fun w x => (∃ b : Entity, ((«경우» w b) ∧ («제91조의4제2항후단» w b)))
+    cond := fun w x => (∃ b : Entity, ((«경우» w b) ∧ («□후단» (.ref "L001760.A91_4.P2") w b)))
     --| 행위: 유족보상연금상한 (x 금액은 y(제62조제2항·별표3 산정 유족보상연금)를 초과할 수 없음), 유족보상연금 (b 는 유족보상연금)
     act := fun w x => ¬ (∃ auto33 : Entity, ((«유족보상연금» w auto33) ∧ («유족보상연금상한» w x auto33))) }
 
@@ -5391,7 +5354,7 @@ def A91_8.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공단 (x 는 근로복지공단)
     subject := fun w (x, k, i) => («공단» w x)
     --| 조건: 진단결과 (x 는 제91조의6에 따라 받은 진단결과)
-    cond := fun w (x, k, i) => ((«진단결과» w k) ∧ («제91조의6에따른수령» w x k))
+    cond := fun w (x, k, i) => ((«진단결과» w k) ∧ («□에따른수령» (.ref "L001760.A91_6") w x k))
     --| 행위: 판정 (e 는 공단 x 가 진단결과 k 에 근거해 근로자 y 의 진폐병형·합병증·심폐기능을 판정하는 사건), 심사 (e 는 진폐심사회의가 개체 k 를 심사하는 사건)
     act := fun w (x, k, i) => (∃ e y : Entity, ((«판정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e k ∧ («심사» w i k))) }
 
@@ -5522,7 +5485,7 @@ def A91_13.N1 : NormB (Entity × Entity) :=
     --| 조건: 장해등급판정 (사건 e 는 개체 i 에 대한 장해등급 판정이다)
     cond := fun w (x, e) => («장해등급판정» w e x)
     --| 행위: 18세이후 (사건 e 가 18세 이후에 이루어진다)
-    act := fun w (x, e) => (OT.evaluative "18세 이후에" "L001760.A91_13" w e) }
+    act := fun w (x, e) => («□이후/1.1» (.age 18) w e) }
 
 --| 산업재해보상보험법 · L001760.A91_17.P3 · 규범 N3 (declaration)
 def A91_17.N3 : NormB (Entity × Entity × Entity) :=
@@ -5589,7 +5552,7 @@ def A91_19.N3 : NormB (Entity × Entity) :=
     --| 주체: 노무제공자 (x 는 노무제공자)
     subject := fun w (x, c) => («노무제공자» w x)
     --| 조건: 장해보상연금노무제공자재요양 (x 는 장해보상연금을 지급받는 노무제공자로서 재요양하는 자), 장해보상연금1일액 (금액 p 는 x 의 1일당 장해보상연금액), 휴업급여초과 (금액 c 가 평균보수의 100분의 70 을 초과하는 금액 중 휴업급여에 해당하는 부분)
-    cond := fun w (x, c) => (∃ p : Entity, ((«장해보상연금노무제공자재요양» w x) ∧ («장해보상연금1일액» w x p) ∧ («휴업급여초과» w c x)))
+    cond := fun w (x, c) => (∃ p : Entity, ((«장해보상연금노무제공자재요양» w x) ∧ («장해보상연금□액» (.period { days := 1 }) w x p) ∧ («휴업급여초과» w c x)))
     --| 행위: 지급 (e 는 사건 c 를 지급하는 것)
     act := fun w (x, c) => ¬ («지급» w x c) }
 
@@ -6018,7 +5981,7 @@ def A103.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 심사청구 (x 는 제103조에 따른 심사 청구)
     cond := fun w (x, e, a) => (∃ e : Entity, ((«심사청구» w e) ∧ Sym.«행위자» w e x))
     --| 행위: 결정인지일 (사건 a 는 결정 e 가 있음을 안 날 (기산점)), 이내90일 (사건 e 가 사건 a 로부터 90일 이내에 있음)
-    act := fun w (x, e, a) => (∃ c : Entity, (∃ a : Entity, ((«결정인지일/2» w a c) ∧ («이내90일» w e a)))) }
+    act := fun w (x, e, a) => (∃ c : Entity, (∃ a : Entity, ((«결정인지일/2» w a c) ∧ («이내□» (.period { days := 90 }) w e a)))) }
 
 --| 산업재해보상보험법 · L001760.A103.P4 · 규범 N4 (obligation)
 def A103.N4 : NormB (Entity × Entity) :=
@@ -6029,7 +5992,7 @@ def A103.N4 : NormB (Entity × Entity) :=
     --| 조건: 소속기관경유 (사건 e 에서 청구 x 가 기관 y 를 거쳐 공단 z 에 제기됨), 공단 (x 는 근로복지공단)
     cond := fun w (g, e) => (∃ x : Entity, (∃ e : Entity, ((∃ auto36 : Entity, ((«공단» w auto36) ∧ («소속기관경유» w e x auto36))) ∧ («청구서수령» w g e))))
     --| 행위: 의견서송부 (사건 e 에서 기관 x 가 청구서를 받아 의견서를 첨부하여 공단 y 에 보냄), 공단 (x 는 근로복지공단), 5일이내 (사건 e 가 사건 a 로부터 5일 이내에 있음)
-    act := fun w (g, e) => (∃ f : Entity, ((∃ auto37 : Entity, ((«공단» w auto37) ∧ («의견서송부» w f g auto37))) ∧ («5일이내» w f e))) }
+    act := fun w (g, e) => (∃ f : Entity, ((∃ auto37 : Entity, ((«공단» w auto37) ∧ («의견서송부» w f g auto37))) ∧ (Quantity.span .le ({ days := 5 }) w f e))) }
 
 --| 산업재해보상보험법 · L001760.A103.P5 · 규범 N5 (prohibition)
 def A103.N5 : NormB (Entity) :=
@@ -6089,7 +6052,7 @@ def A106.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재심사청구 (x 는 재심사 청구 (심사 청구 결정에 불복하여 재심사위원회에 제기하는 청구)), 심사청구결정 (e 는 심사 청구에 대한 결정 (제105조제1항) 으로 개체 x 에 대해 내려진 것)
     cond := fun w (x, c, a) => ((«재심사청구» w c) ∧ Sym.«행위자» w c x ∧ («인지» w a) ∧ Sym.«행위자» w a x ∧ (∃ auto40 : Entity, ((«심사청구결정/1» w auto40) ∧ Sym.«대상» w a auto40)))
     --| 행위: 제기기한90일 (사건 e 는 기산점 a 부터 90일 이내에 제기된 것)
-    act := fun w (x, c, a) => (∃ e : Entity, ((«제기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Sym.evaluative2 "90일 이내" "L001760.A106.P3" w e a)))
+    act := fun w (x, c, a) => (∃ e : Entity, ((«제기» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («제기기한□» (.period { days := 90 }) w e a)))
     --| 면제: 심사청구생략 (사건 e 는 심사 청구를 거치지 아니하고 재심사 청구를 하는 것)
     exempt := fun w (x, c, a) => («심사청구생략/1» w c) }
 
@@ -6139,7 +6102,7 @@ def A109.N1 : NormB (Entity) :=
     --| 조건: 심리재결 (x 는 재심사 청구에 대한 심리·재결)
     cond := fun w x => («심리재결» w x)
     --| 행위: 준용105조 (x 에 제105조제1항 및 제3항부터 제5항까지를 준용)
-    act := fun w x => («준용105조» w x) }
+    act := fun w x => («준용□» (.ref "L001760.A105") w x) }
 
 --| 산업재해보상보험법 · L001760.A109.P2 · 규범 N2 (declaration)
 --| 기속(羈束) 효력 선언
@@ -6188,7 +6151,7 @@ def A112.N1 : NormB (Entity) :=
     --| 행위: -
     act := fun w x => True
     --| 면제: 진폐급여권리 (x 는 장해급여·유족급여·장례비·진폐보상연금·진폐유족연금 중 하나를 받을 권리 (5년 시효))
-    exempt := fun w x => ((«진폐급여권리» w x) ∧ («5년경과» w x)) }
+    exempt := fun w x => ((«진폐급여권리» w x) ∧ («□경과» (.period { years := 5 }) w x)) }
 
 --| 산업재해보상보험법 · L001760.A112.P2 · 규범 N2 (declaration)
 --| 이 법에 규정 없으면 민법 적용
@@ -6292,7 +6255,7 @@ def A115.N2 : NormB (Entity × Entity) :=
     --| 조건: 외국거주 (x 가 외국에서 거주한다), 수급권관련사항
     cond := fun w (x, s) => ((«외국거주» w x) ∧ («수급권관련사항» w s))
     --| 행위: 신고 (e 는 x 가 공단에 재해를 신고하는 사건), 공단 (x 는 근로복지공단), 매년1회이상 (신고가 매년 1회 이상 이루어진다)
-    act := fun w (x, s) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto45 : Entity, ((«공단» w auto45) ∧ Sym.«상대방» w e auto45)) ∧ Sym.«내용» w e s ∧ («매년1회이상» w e))) }
+    act := fun w (x, s) => (∃ e : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto45 : Entity, ((«공단» w auto45) ∧ Sym.«상대방» w e auto45)) ∧ Sym.«내용» w e s ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 산업재해보상보험법 · L001760.A116.P1 · 규범 N1 (obligation)
 --| 사업주 is borrowed from 장애인고용촉진 정의 candidate
@@ -6670,7 +6633,8 @@ def A127.P1 : SanctionB :=
     --| 부과 요건: 목적외이용 (사건 e 는 전산정보자료 c 를 목적 외의 용도로 이용하거나 활용하는 행위), 공동이용전산자료 (c 는 제31조의2제1항에 따라 공동이용하는 전산정보자료)
     trigger := fun w x => (∃ e c : Entity, ((«목적외이용» w e c) ∧ Sym.«행위자» w e x ∧ («공동이용전산자료» w c)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 산업재해보상보험법 · L001760.A127.P2 · 형벌 (필수, 법원)
 def A127.P2 : SanctionB :=
@@ -6680,7 +6644,8 @@ def A127.P2 : SanctionB :=
     --| 부과 요건: 부정진료약제비지급받음 (사건 e 에서 x 가 거짓이나 부정한 방법으로 진료비 또는 약제비 c 를 지급받음)
     trigger := fun w x => (∃ e c : Entity, ((«부정진료약제비지급받음» w e c) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 산업재해보상보험법 · L001760.A127.P3.I1 · 형벌 (필수, 법원)
 def A127.P3.I1 : SanctionB :=
@@ -6690,7 +6655,8 @@ def A127.P3.I1 : SanctionB :=
     --| 부과 요건: 부정보험급여수급 (사건 e 에서 x 가 거짓이나 부정한 방법으로 보험급여 c 를 받음)
     trigger := fun w x => (∃ e c : Entity, ((«부정보험급여수급» w e c) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 산업재해보상보험법 · L001760.A127.P3.I2 · 형벌 (필수, 법원)
 def A127.P3.I2 : SanctionB :=
@@ -6700,7 +6666,8 @@ def A127.P3.I2 : SanctionB :=
     --| 부과 요건: 부정수급교사방조 (사건 e 에서 x 가 다른 사람 y 가 거짓이나 부정한 방법으로 보험급여를 받도록 시키거나 도와줌)
     trigger := fun w x => (∃ e y : Entity, ((«부정수급교사방조» w e y) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 산업재해보상보험법 · L001760.A127.P3.I3 · 형벌 (필수, 법원)
 def A127.P3.I3 : SanctionB :=
@@ -6710,7 +6677,8 @@ def A127.P3.I3 : SanctionB :=
     --| 부과 요건: 불이익처우사업주 (x 는 제111조의2 불이익 처우 금지를 위반한 사업주)
     trigger := fun w x => (∃ e : Entity, ((«불이익처우사업주» w x) ∧ (∃ e2 : Entity, Sym.«행위자» w e2 x)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 산업재해보상보험법 · L001760.A127.P4.I1 · 형벌 (필수, 법원)
 def A127.P4.I1 : SanctionB :=
@@ -6720,7 +6688,8 @@ def A127.P4.I1 : SanctionB :=
     --| 부과 요건: 비밀누설 (사건 e 에서 x 가 제21조제3항을 위반하여 비밀 c 를 누설함)
     trigger := fun w x => (∃ e c : Entity, ((«비밀누설» w e c) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 산업재해보상보험법 · L001760.A127.P4.I2 · 형벌 (필수, 법원)
 def A127.P4.I2 : SanctionB :=
@@ -6730,7 +6699,8 @@ def A127.P4.I2 : SanctionB :=
     --| 부과 요건: 조사정보유용 (사건 e 에서 x 가 조사 과정에서 알게 된 정보 c 를 다른 사람에게 제공·누설하거나 목적 외로 사용함)
     trigger := fun w x => (∃ e c : Entity, ((«조사정보유용» w e c) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 산업재해보상보험법 · L001760.A24 · 간주 «공무원»
 def A24.P1 : Deeming :=

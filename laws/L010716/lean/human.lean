@@ -41,6 +41,8 @@ opaque «포상금지급/1» : World → Entity → Prop
 opaque «함께발굴» : World → Entity → Entity → Prop
 opaque «훼손/3» : World → Entity → Entity → Entity → Prop
 
+opaque «제52조적용배제» : World → Entity → Prop
+
 opaque «전사유해» : World → Entity → Prop
 
 opaque «안장» : World → Entity → Entity → Prop
@@ -248,8 +250,6 @@ def «생명윤리법정함».delegated : Delegated Unit :=
 opaque «유전자검사자료» : World → Entity → Prop
 
 opaque «자료보관유지» : World → Entity → Entity → Prop
-
-opaque «제52조적용배제» : World → Entity → Prop
 
 opaque «대통령령정함» : World → Entity → Prop
 def «대통령령정함».delegated : Delegated Unit :=

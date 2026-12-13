@@ -106,10 +106,6 @@ opaque «점검/1» : World → Entity → Prop
 opaque «점검자료/1» : World → Entity → Prop
 opaque «정당사유» : World → Entity → Entity → Entity → Prop
 opaque «정부간수출계약체결» : World → Entity → Prop
-opaque «제11조제6항적용» : World → Entity → Entity → Prop
-opaque «제16조제1항수입» : World → Entity → Entity → Prop
-opaque «제1항대상자» : World → Entity → Prop
-opaque «제1항조치» : World → Entity → Prop
 opaque «제공누설/1» : World → Entity → Prop
 opaque «제시/1» : World → Entity → Prop
 opaque «제출요구/1» : World → Entity → Prop
@@ -158,6 +154,12 @@ opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «협조요청받음» : World → Entity → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
+
+opaque «□대상자» : Quantity.Value → World → Entity → Prop
+opaque «□수입» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□승인» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Prop
 
 opaque «대외무역진흥» : World → Entity → Prop
 
@@ -381,8 +383,6 @@ def «간소화물품».delegated : Delegated Unit :=
 
 opaque «유효기간» : World → Entity → Entity → Prop
 
-opaque «1년» : World → Entity → Prop
-
 opaque «유효기간설정» : World → Entity → Entity → Prop
 def «유효기간설정».delegated : Delegated Unit :=
   { src := "L001467.A11.P3", instrument := "대통령령", what := "산업통상부장관이 승인의 유효기간을 달리 정하는 바" }
@@ -447,8 +447,6 @@ opaque «수입위탁» : World → Entity → Entity → Prop
 
 opaque «외화획득대응» : World → Entity → Entity → Prop
 
-opaque «제17조승인» : World → Entity → Prop
-
 opaque «범위품목수량» : World → Entity → Prop
 
 opaque «외화획득범위» : World → Entity → Prop
@@ -456,8 +454,6 @@ def «외화획득범위».delegated : Delegated Unit :=
   { src := "L001467.A16.P4", instrument := "대통령령", what := "외화획득의 범위, 이행기간, 확인방법, 그 밖에 필요한 사항" }
 
 opaque «당초목적외용도» : World → Entity → Entity → Prop
-
-opaque «제16조1항수입» : World → Entity → Entity → Prop
 
 opaque «원료기재» : World → Entity → Prop
 
@@ -1099,8 +1095,6 @@ opaque «시행일이후수입» : World → Entity → Entity → Prop
 
 opaque «적용기간» : World → Entity → Entity → Prop
 
-opaque «4년초과» : World → Entity → Prop
-
 opaque «공고» : World → Entity → Entity → Prop
 
 opaque «협조요청» : World → Entity → Entity → Prop
@@ -1293,8 +1287,6 @@ opaque «기업정보제공» : World → Entity → Entity → Prop
 
 opaque «중대과실» : World → Entity → Entity → Prop
 
-opaque «제53조의2제2호행위» : World → Entity → Entity → Prop
-
 opaque «벌금처분» : World → Entity → Entity → Prop
 
 opaque «대리인» : World → Entity → Entity → Prop
@@ -1419,7 +1411,7 @@ def A4.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, y, e) => («산업통상부장관» w x)
     --| 조건: 무역진흥필요 (무역의 진흥을 위하여 필요하다고 인정되면), 대통령령위임지원
-    cond := fun w (x, y, e) => ((OT.evaluative "무역의 진흥을 위하여 필요하다고 인정되면" "L001467.A4.P1" w x) ∧ («대통령령위임지원» w x) ∧ (∃ u : Entity, ((«제1항조치» w u) ∧ («근거» w u x))))
+    cond := fun w (x, y, e) => ((OT.evaluative "무역의 진흥을 위하여 필요하다고 인정되면" "L001467.A4.P1" w x) ∧ («대통령령위임지원» w x) ∧ (∃ u : Entity, ((«□조치» (.ref "L001467.A4.P1") w u) ∧ («근거» w u x))))
     --| 행위: 지원대상자 (x 는 제4조제2항 각 호 중 하나에 해당하는 자), 지원 (사건 e 가 개체 y 에게 필요한 지원을 하는 행위)
     act := fun w (x, y, e) => (∀ y : Entity, ((«지원대상자» w y) → (∃ e : Entity, ((«지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)))) }
 
@@ -1907,7 +1899,7 @@ def A11.N3 : NormB (Entity × Entity) :=
     --| 조건: 승인 (x 가 사건 k 의 대상인 수출입 제한 물품에 대해 제11조제2항 승인을 함)
     cond := fun w (k, y) => (∃ e : Entity, («승인» w e k))
     --| 행위: 유효기간 (승인 k 의 유효기간이 기간 y 이다), 1년 (x 는 1년인 기간)
-    act := fun w (k, y) => ((«유효기간» w k y) ∧ (∃ b : Entity, ((«1년» w b) ∧ (y = b))))
+    act := fun w (k, y) => ((«유효기간» w k y) ∧ (∃ b : Entity, ((Quantity.denotes w b (.period { years := 1 })) ∧ (y = b))))
     --| 면제: 수출승인간주 (x 는 제19조의2 또는 제32조에 따라 수출허가 또는 수출승인을 받은 것)
     exempt := fun w (k, y) => (∃ e : Entity, («수출승인간주» w k)) }
 
@@ -2093,7 +2085,7 @@ def A16.N1 : NormB (Entity × Entity) :=
     --| 조건: 외화획득물품 (x 는 외화획득을 위하여 사용되는 원료ㆍ기재(물품등))
     cond := fun w (x, i) => («외화획득물품» w i)
     --| 행위: -
-    act := fun w (x, i) => ¬ («제11조제6항적용» w x i)
+    act := fun w (x, i) => ¬ («□적용» (.ref "L001467.A11.P6") w x i)
     --| 면제: 국산촉진필요 (국산 원료ㆍ기재 사용 촉진의 필요가 있음)
     exempt := fun w (x, i) => (OT.evaluative "국산 원료ㆍ기재의 사용을 촉진하기 위하여 필요한 경우" "L001467.A16.P1" w i) }
 
@@ -2119,7 +2111,7 @@ def A16.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 외화획득대응 (사건 e 로 개체 i 의 수입에 대응하는 외화획득을 함)
     act := fun w (x, i, e) => (∃ f : Entity, ((«외화획득대응» w f i) ∧ Sym.«행위자» w f x))
     --| 면제: 제17조승인 (x 가 제17조에 따라 산업통상부장관의 승인을 받음)
-    exempt := fun w (x, i, e) => («제17조승인» w x) }
+    exempt := fun w (x, i, e) => («□승인» (.ref "L001467.A17") w x) }
 
 --| 대외무역법 · L001467.A17.P1 · 규범 N1 (obligation)
 --| 당초목적외용도 사용 전 승인; 사용 목적 전환 사실이 조건
@@ -2127,7 +2119,7 @@ def A17.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L001467.A17.P1"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, c, e) => («제16조제1항수입» w x c)
+    subject := fun w (x, c, e) => («□수입» (.ref "L001467.A16.P1") w x c)
     --| 조건: 원료기재 (c 는 원료·기재이다), 제조된물품등 (c 는 원료·기재 r 로 제조된 물품등이다), 부득이사유 (x 는 부득이한 사유에 해당한다)
     cond := fun w (x, c, e) => ((«원료기재» w c) ∨ ((«제조된물품등» w c c) ∧ (OT.evaluative "부득이한 사유" "L001467.A17.P1" w e)))
     --| 행위: 승인 (x 가 사건 k 의 대상인 수출입 제한 물품에 대해 제11조제2항 승인을 함), 산업통상부장관 (x 는 산업통상부장관)
@@ -2141,7 +2133,7 @@ def A17.N2 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001467.A17.P2"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, y, c, e) => («제16조제1항수입» w x c)
+    subject := fun w (x, y, c, e) => («□수입» (.ref "L001467.A16.P1") w x c)
     --| 조건: 당초목적동일용도 (c 를 당초 목적과 같은 용도로 사용하거나 수출하려는 자 y)
     cond := fun w (x, y, c, e) => («당초목적동일용도» w y c)
     --| 행위: 승인 (x 가 사건 k 의 대상인 수출입 제한 물품에 대해 제11조제2항 승인을 함), 산업통상부장관 (x 는 산업통상부장관)
@@ -3250,7 +3242,7 @@ def A39.N5 : NormB (Entity) :=
     --| 조건: -
     cond := fun w c => True
     --| 행위: 4년초과 (x 는 4년을 넘는 기간), 적용기간 (조치 c 의 적용 기간)
-    act := fun w c => ¬ ((«4년초과» w c) ∧ («적용기간/1» w c)) }
+    act := fun w c => ¬ ((Quantity.denotes w c (.bound .gt (.period { years := 4 }))) ∧ («적용기간/1» w c)) }
 
 --| 대외무역법 · L001467.A39.P6 · 규범 N6 (obligation)
 def A39.N6 : NormB (Entity × Entity) :=
@@ -3535,7 +3527,7 @@ def A48.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관), 관계행정기관장 (x 는 수출ㆍ수입요령을 제정하거나 개정하는 관계 행정기관의 장)
     subject := fun w (x, y, z, c) => ((«산업통상부장관» w x) ∨ («관계행정기관장» w x))
     --| 조건: 시행필요인정 (필요하다고 인정하면)
-    cond := fun w (x, y, z, c) => ((OT.evaluative "필요하다고 인정하면" "L001467.A48.P3" w x) ∧ («제1항대상자» w y))
+    cond := fun w (x, y, z, c) => ((OT.evaluative "필요하다고 인정하면" "L001467.A48.P3" w x) ∧ («□대상자» (.ref "L001467.A48.P1") w y))
     --| 행위: 검사 (x 는 검사), 검사대상장소 (장소 c 가 제1항 대상자의 사무소·영업소·공장·창고 등)
     act := fun w (x, y, z, c) => (∃ e : Entity, ((«검사» w e) ∧ Sym.«행위자» w e z ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e c ∧ («검사대상장소/1» w c))) }
 

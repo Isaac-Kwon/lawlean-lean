@@ -35,6 +35,8 @@ opaque «지방자치단체의장» : World → Entity → Prop
 opaque «출연/1» : World → Entity → Prop
 opaque «파견/1» : World → Entity → Prop
 
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
@@ -318,8 +320,6 @@ opaque «징역» : World → Entity → Prop
 
 opaque «누설도용» : World → Entity → Prop
 
-opaque «징역2년» : World → Prop
-
 --| 국립농업박물관법 · L014097.A23 · 정의 «형법129조적용»
 def «형법129조적용» : World → Entity → Prop :=
   fun w x => («수뢰대상» w x)
@@ -592,7 +592,7 @@ def A13.N4 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 회계감사 (x 가 y 의 회계감사를 받는다), 사업실적보고서 (x 는 매 회계연도의 사업 실적을 적은 보고서), 이사회의결 (x 는 이사회의 의결을 받은 결산서)
     cond := fun w (x, e, c, a) => ((∃ auto5 : Entity, ((«사업실적보고서» w auto5) ∧ («회계감사» w a auto5))) ∧ («이사회의결» w c))
     --| 행위: 보고 (x 가 y 를 z 에게 보고한다), 농림축산식품부장관 (승인 기관), 결산서 (x 는 수입ㆍ지출의 결산서), 회계연도종료후2개월이내 (사건 a 에서 e 까지 회계연도 종료 후 2개월 이내), 대통령령위임
-    act := fun w (x, e, c, a) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«농림축산식품부장관» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ (∃ auto7 : Entity, ((«결산서» w auto7) ∧ Sym.«내용» w e auto7)) ∧ (Sym.timely "매 회계연도 종료 후 2개월 이내에" "L014097.A13.P3" w a e) ∧ («대통령령위임» w e))) }
+    act := fun w (x, e, c, a) => (∃ e : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«농림축산식품부장관» w auto6) ∧ Sym.«상대방» w e auto6)) ∧ (∃ auto7 : Entity, ((«결산서» w auto7) ∧ Sym.«내용» w e auto7)) ∧ («회계연도종료후□» (.bound .le (.period { months := 2 })) w a e) ∧ («대통령령위임» w e))) }
 
 --| 국립농업박물관법 · L014097.A14.P1 · 규범 N1 (permission)
 --| 원활한 운영을 위하여 (목적)
@@ -784,7 +784,8 @@ def A24.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i : Entity, (Sym.NormB.violatedBy A20.N1 w (x, i)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 국립농업박물관법 · L014097.A23 · 간주 «공무원»
 def A23 : Deeming :=

@@ -31,7 +31,6 @@ opaque «기피신청/1» : World → Entity → Prop
 opaque «긴급재정관리단체의» : World → Entity → Prop
 opaque «누구든지» : World → Entity → Prop
 opaque «다음다음회계연도» : World → Entity → Prop
-opaque «다음연도3월말까지» : World → Entity → Prop
 opaque «당사자/1» : World → Entity → Prop
 opaque «두다» : World → Entity → Entity → Prop
 opaque «명세서승인/1» : World → Entity → Prop
@@ -108,9 +107,6 @@ opaque «전체위원비율초과» : World → Entity → Prop
 opaque «정보시스템개발운영/1» : World → Entity → Prop
 opaque «정보요청/1» : World → Entity → Prop
 opaque «정함/1» : World → Entity → Prop
-opaque «제1항통보» : World → Entity → Prop
-opaque «제2항절차» : World → Entity → Prop
-opaque «제3항제출» : World → Entity → Prop
 opaque «제정/3» : World → Entity → Entity → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «제출/2» : World → Entity → Entity → Prop
@@ -159,6 +155,17 @@ opaque «협조/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «확보대상» : World → Entity → Entity → Prop
 opaque «회계구분/3» : World → Entity → Entity → Entity → Prop
+
+opaque «□규정» : Quantity.Value → World → Entity → Prop
+opaque «□금액» : Quantity.Value → World → Entity → Prop
+opaque «□성과금» : Quantity.Value → World → Entity → Prop
+opaque «□절차» : Quantity.Value → World → Entity → Prop
+opaque «□제출» : Quantity.Value → World → Entity → Prop
+opaque «□통보» : Quantity.Value → World → Entity → Prop
+opaque «다음연도□» : Quantity.Value → World → Entity → Prop
+opaque «레저세□» : Quantity.Value → World → Entity → Prop
+opaque «보고기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «존속기한□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -410,8 +417,6 @@ opaque «통지사건» : World → Entity → Prop
 
 opaque «협의사건» : World → Entity → Prop
 
-opaque «제26조협의대상» : World → Entity → Prop
-
 opaque «사람» : World → Entity → Prop
 
 opaque «정부» : World → Entity → Prop
@@ -433,8 +438,6 @@ opaque «재정부담사항» : World → Entity → Prop
 opaque «재정위기관리사항» : World → Entity → Prop
 
 opaque «성별고려» : World → Entity → Prop
-
-opaque «연1회이상» : World → Entity → Prop
 
 opaque «추가개최사유» : World → Entity → Entity → Prop
 
@@ -578,8 +581,6 @@ opaque «자치구» : World → Entity → Prop
 
 opaque «관할자치구» : World → Entity → Entity → Prop
 
-opaque «제2호금액» : World → Entity → Prop
-
 opaque «균등» : World → Entity → Entity → Prop
 
 opaque «장외발매소승자투표권» : World → Entity → Prop
@@ -587,8 +588,6 @@ opaque «장외발매소승자투표권» : World → Entity → Prop
 opaque «레저세징수» : World → Entity → Entity → Prop
 
 opaque «장외발매소소재자치구» : World → Entity → Entity → Prop
-
-opaque «레저세20퍼센트» : World → Entity → Prop
 
 opaque «대통령령정함» : World → Entity → Prop
 def «대통령령정함».delegated : Delegated Unit :=
@@ -1107,8 +1106,6 @@ def «처리결과위임».delegated : Delegated Unit :=
 
 opaque «제출처리» : World → Entity → Entity → Prop
 
-opaque «제48조성과금» : World → Entity → Prop
-
 opaque «이월가능» : World → Entity → Entity → Prop
 
 opaque «명시이월비» : World → Entity → Prop
@@ -1222,8 +1219,6 @@ opaque «재정상불이익» : World → Entity → Entity → Prop
 opaque «협조요청» : World → Entity → Entity → Prop
 
 opaque «협조» : World → Entity → Entity → Prop
-
-opaque «제1항요청대상» : World → Entity → Prop
 
 opaque «특별교부세» : World → Entity → Prop
 
@@ -1397,8 +1392,6 @@ opaque «지방자치단체권리» : World → Entity → Prop
 
 opaque «소멸시효중단정지규정» : World → Entity → Prop
 
-opaque «제1항규정» : World → Entity → Prop
-
 opaque «납입고지» : World → Entity → Prop
 
 opaque «시효중단효력» : World → Entity → Prop
@@ -1454,8 +1447,6 @@ opaque «채무제외» : World → Entity → Entity → Entity → Prop
 opaque «관리방법대통령령» : World → Entity → Prop
 def «관리방법대통령령».delegated : Delegated Unit :=
   { src := "L001652.A87_2.P1", instrument := "대통령령", what := "부채 관리의 방법 등" }
-
-opaque «제87조준용» : World → Entity → Prop
 
 opaque «재정건전성관리계획수립» : World → Entity → Entity → Prop
 
@@ -1845,7 +1836,7 @@ def A9.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 특별회계 (x 는 지방자치단체의 특별회계), 의무적설치운용 (법률에 따라 지방자치단체 x 가 특별회계 c 를 의무적으로 설치·운용함)
     cond := fun w (x, c, k) => ((«특별회계» w c) ∧ ¬ («의무적설치운용» w x c))
     --| 행위: 존속기한명시 (e 는 지방자치단체 x 가 특별회계 c 의 존속기한 k 를 해당 조례에 명시하는 사건), 존속기한 (x 는 특별회계의 존속기한), 존속기한5년이내 (5년 이내의 범위)
-    act := fun w (x, c, k) => (∃ e : Entity, ((«존속기한명시» w e x c k) ∧ («존속기한» w k) ∧ (OT.evaluative "5년 이내의 범위" "L001652.A9.P3" w k)))
+    act := fun w (x, c, k) => (∃ e : Entity, ((«존속기한명시» w e x c k) ∧ («존속기한» w k) ∧ («존속기한□» (.bound .le (.period { years := 5 })) w k)))
     --| 면제: 의무적설치운용 (법률에 따라 지방자치단체 x 가 특별회계 c 를 의무적으로 설치·운용함)
     exempt := fun w (x, c, k) => («의무적설치운용» w x c) }
 
@@ -2161,7 +2152,7 @@ def A27_2.N7 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 연1회이상 (x 는 연 1회 이상 개최되는 회의)
-    act := fun w y => (∃ e : Entity, ((«개최» w e) ∧ Sym.«대상» w e y ∧ («연1회이상» w e))) }
+    act := fun w y => (∃ e : Entity, ((«개최» w e) ∧ Sym.«대상» w e y ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 --| 지방재정법 · L001652.A27_2.P5 · 규범 N8 (declaration)
 def A27_2.N8 : NormB (Entity × Entity) :=
@@ -2265,7 +2256,7 @@ def A27_4.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 행정안전부장관 (x 는 행정안전부장관)
     subject := fun w (x, r, e) => («행정안전부장관» w x)
     --| 조건: -
-    cond := fun w (x, r, e) => ((«통보된결과» w r) ∧ («제1항통보» w r))
+    cond := fun w (x, r, e) => ((«통보된결과» w r) ∧ («□통보» (.ref "L001652.A27_4.P1") w r))
     --| 행위: 공표 (사건 e 에서 대상 c 가 공표된다)
     act := fun w (x, r, e) => (∃ c : Entity, ((«공표» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e r)) }
 
@@ -2278,7 +2269,7 @@ def A27_4.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 점검결과 (x 는 보조사업 수행 상황 점검 결과), 지방자치단체수행사업 (x 는 지방자치단체에서 수행한 보조사업)
     cond := fun w (x, r, e) => ((«점검결과» w r) ∧ («지방자치단체수행사업» w r))
     --| 행위: 제출 (주체 x 가 대상 y 를 기한 e 안에 지방의회에 제출), 행정안전부장관 (x 는 행정안전부장관)
-    act := fun w (x, r, e) => (∃ c : Entity, ((«제출/2» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto12 : Entity, ((«행정안전부장관» w auto12) ∧ Sym.«상대방» w e auto12)) ∧ Sym.«내용» w e r ∧ («다음연도3월말까지» w e))) }
+    act := fun w (x, r, e) => (∃ c : Entity, ((«제출/2» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto12 : Entity, ((«행정안전부장관» w auto12) ∧ Sym.«상대방» w e auto12)) ∧ Sym.«내용» w e r ∧ («다음연도□» (.bound .le (.dayOfYear 3 0)) w e))) }
 
 --| 지방재정법 · L001652.A27_4.P4 · 규범 N5 (obligation)
 def A27_4.N5 : NormB (Entity × Entity × Entity) :=
@@ -2287,7 +2278,7 @@ def A27_4.N5 : NormB (Entity × Entity × Entity) :=
     --| 주체: 행정안전부장관 (x 는 행정안전부장관)
     subject := fun w (x, r, e) => («행정안전부장관» w x)
     --| 조건: -
-    cond := fun w (x, r, e) => («제3항제출» w r)
+    cond := fun w (x, r, e) => («□제출» (.ref "L001652.A27_4.P3") w r)
     --| 행위: 통합 (사건 e 에서 대상 c 를 통합한다), 공개 (사건 e 에서 대상 c 가 공개된다)
     act := fun w (x, r, e) => (∃ e2 : Entity, (∃ c : Entity, ((«통합» w e c) ∧ («공개» w e2 c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e r))) }
 
@@ -2513,7 +2504,7 @@ def A29_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, m) => («특별시장통합특별시장광역시장» w x)
     --| 조건: 제2호금액 (x 는 제2호에 따른 금액)
-    cond := fun w (x, e, m) => («제2호금액» w m)
+    cond := fun w (x, e, m) => («□금액» (.ref "L001652.A29_2.P2.I2") w m)
     --| 행위: 자치구 (x 는 자치구)
     act := fun w (x, e, m) => (∃ e : Entity, ((«균등배분» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e m ∧ (∀ z : Entity, ((«자치구» w z) → Sym.«상대방» w e z)))) }
 
@@ -2524,7 +2515,7 @@ def A29_2.N4 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e, t, z, d) => («특별시장통합특별시장광역시장» w x)
     --| 조건: 장외발매소승자투표권 (x 는 장외발매소에서 발매한 승자투표권등), 장외발매소소재자치구 (x 는 장외발매소 y 가 있는 자치구), 레저세징수 (사건 e 는 자치구에서 레저세를 징수한 행위), 레저세20퍼센트 (x 는 레저세의 100분의 20에 해당하는 금액)
-    cond := fun w (x, e, t, z, d) => ((«장외발매소승자투표권» w t) ∧ («장외발매소소재자치구» w z t) ∧ («레저세징수» w e z) ∧ («레저세20퍼센트» w d))
+    cond := fun w (x, e, t, z, d) => ((«장외발매소승자투표권» w t) ∧ («장외발매소소재자치구» w z t) ∧ («레저세징수» w e z) ∧ («레저세□» (.ratio (mkRat 20 100)) w d))
     --| 행위: 배분 (사건 e 에서 금액 c 를 상대 y 에게 배분한다)
     act := fun w (x, e, t, z, d) => (∃ e2 : Entity, ((«배분/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 d ∧ Sym.«상대방» w e2 z)) }
 
@@ -3105,7 +3096,7 @@ def A44.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지방자치단체의장 (x 는 지방자치단체의 장)
     subject := fun w (x, c, e) => («지방자치단체의장» w x)
     --| 조건: 계약체결 (x 는 지방자치단체에 채무부담 원인이 될 계약의 체결이나 그 밖의 행위)
-    cond := fun w (x, c, e) => ((«계약체결» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («제2항절차» w c))
+    cond := fun w (x, c, e) => ((«계약체결» w c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («□절차» (.ref "L001652.A44.P2") w c))
     --| 행위: 보고완료 (사건 e 로 계약 c 를 지방의회에 보고), 지방의회 (x 는 지방의회), 즉시 (사건 a 가 사건 e 보다 즉시 일어남)
     act := fun w (x, c, e) => (∃ e2 : Entity, ((«보고완료» w e2 c) ∧ Sym.«행위자» w e2 x ∧ (∃ auto22 : Entity, ((«지방의회» w auto22) ∧ Sym.«상대방» w e2 auto22)) ∧ (Sym.timely "즉시" "L001652.A27_2.P6" w e e2))) }
 
@@ -3567,7 +3558,7 @@ def A48_2.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 수입증대지출절약 (c 는 처리결과에 따라 수입이 증대되거나 지출이 절약된 상태), 시정요구 (사건 e 에서 행위자가 시정을 요구한다)
     cond := fun w (y, x, c) => (∃ e0 : Entity, ((«수입증대지출절약» w c) ∧ («시정요구/1» w e0) ∧ Sym.«상대방» w e0 x))
     --| 행위: 성과금지급 (e 는 성과금 c 를 지급하는 사건), 제48조성과금
-    act := fun w (y, x, c) => (∃ e m : Entity, ((«성과금지급/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e m ∧ («제48조성과금» w m))) }
+    act := fun w (y, x, c) => (∃ e m : Entity, ((«성과금지급/1» w e) ∧ Sym.«행위자» w e y ∧ Sym.«상대방» w e x ∧ Sym.«내용» w e m ∧ («□성과금» (.ref "L001652.A48") w m))) }
 
 --| 지방재정법 · L001652.A50.P1 · 규범 N1 (permission)
 --| 경비의 성질상 회계연도 내 지출 미완료 예상, 미리 지방의회 의결 필요
@@ -3686,7 +3677,7 @@ def A55.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 재정분석결과 (재정분석 결과 c 가 지방자치단체 x 에 대하여 나왔다), 재정진단결과 (재정진단 결과 c 가 지방자치단체 x 에 대하여 나왔다)
     cond := fun w (x, k, a, e) => ((«재정분석결과/1» w k) ∨ («재정진단결과/1» w k))
     --| 행위: 국회보고 (e 는 재정분석·재정진단 결과의 중요 사항을 국회 소관 상임위원회 및 국무회의에 보고하는 행위), 보고기한3개월 (사건 a(재정분석·진단 실시) 후 e(보고)까지 3개월 이내)
-    act := fun w (x, k, a, e) => (∃ e : Entity, ((«국회보고» w e k) ∧ Sym.«행위자» w e x ∧ (Sym.timely "3개월 이내에" "L001652.A55.P5" w a e))) }
+    act := fun w (x, k, a, e) => (∃ e : Entity, ((«국회보고» w e k) ∧ Sym.«행위자» w e x ∧ («보고기한□» (.period { months := 3 }) w a e))) }
 
 --| 지방재정법 · L001652.A55.P6 · 규범 N6 (power)
 --| 전문기관 지정은 대통령령 위임
@@ -4377,7 +4368,7 @@ def A83.N2 : NormB (Entity) :=
     --| 조건: 지방자치단체권리 (x 는 금전 지급을 목적으로 하는 지방자치단체의 권리)
     cond := fun w r => («지방자치단체권리» w r)
     --| 행위: 제1항규정 (x 는 본조 제1항이 정한 규율)
-    act := fun w r => («제1항규정» w r) }
+    act := fun w r => («□규정» (.ref "L001652.A83.P1") w r) }
 
 --| 지방재정법 · L001652.A84 · 규범 N1 (declaration)
 --| 법령이나 조례에 따라 지방자치단체가 하는 납입 고지로 한정; 다른 법령의 고지(행정절차법 고지)와 혼동하지 않도록 정의 연결 필요

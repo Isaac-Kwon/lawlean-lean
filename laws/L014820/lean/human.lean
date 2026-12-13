@@ -95,7 +95,6 @@ opaque «정부시책추진필요» : World → Entity → Prop
 opaque «정착» : World → Entity → Prop
 opaque «정책사업조정조율/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제2항사업» : World → Entity → Prop
 opaque «제도개선사항/1» : World → Entity → Prop
 opaque «제정개정/1» : World → Entity → Prop
 opaque «제정공표/1» : World → Entity → Prop
@@ -125,6 +124,9 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협회» : World → Entity → Prop
 opaque «협회설립/1» : World → Entity → Prop
 opaque «협회지정/1» : World → Entity → Prop
+
+opaque «□개발제품» : Quantity.Value → World → Entity → Prop
+opaque «□사업» : Quantity.Value → World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -463,8 +465,6 @@ opaque «연구개발과제우선반영» : World → Entity → Entity → Prop
 opaque «국가연구개발사업» : World → Entity → Prop
 
 opaque «임시허가실증규제특례지원» : World → Entity → Entity → Prop
-
-opaque «제2항개발제품» : World → Entity → Prop
 
 opaque «고용» : World → Entity → Prop
 
@@ -1604,7 +1604,7 @@ def A13.N3 : NormB (Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, c) => («정부» w x)
     --| 조건: 사업결과 (x 는 제2항 사업의 결과)
-    cond := fun w (x, c) => ((«사업결과» w c) ∧ («제2항사업» w c))
+    cond := fun w (x, c) => ((«사업결과» w c) ∧ («□사업» (.ref "L014820.A13.P2") w c))
     --| 행위: 공개 (x 가 사업 결과 c 를 누구든지 이용할 수 있도록 공개함), 국민 (x 는 대한민국 국민)
     act := fun w (x, c) => (∃ e : Entity, ((«공개/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∀ y : Entity, ((«국민» w y) → («이용가능» w y c))))) }
 
@@ -1890,7 +1890,7 @@ def A19.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, e, c) => ((«국가» w x) ∧ («정부» w x))
     --| 조건: 제2항개발제품 (c 는 제2항에 따라 개발된 인공지능 융합 제품 및 서비스)
-    cond := fun w (x, e, c) => («제2항개발제품» w c)
+    cond := fun w (x, e, c) => («□개발제품» (.ref "L014820.A19.P2") w c)
     --| 행위: 임시허가실증규제특례지원 (정부가 제2항 개발 제품 c 에 임시허가 및 실증을 위한 규제특례가 원활히 시행되도록 지원하는 것), 지원 (x 가 사업 y 를 예산 범위에서 지원한다)
     act := fun w (x, e, c) => (∃ f : Entity, ((«임시허가실증규제특례지원» w f c) ∧ («지원/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («원활시행» w e))) }
 

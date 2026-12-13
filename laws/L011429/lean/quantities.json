@@ -1,0 +1,42 @@
+{
+ "counts": {
+  "typed": 2,
+  "typed_generic": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제18조사업자단체장",
+   "owner": "A9.N3",
+   "src": "L011429.A9.P2",
+   "status": "typed",
+   "stem": "□사업자단체장",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L011429.A18"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "식품산업진흥법제22조요건",
+   "owner": "A21.N1",
+   "src": "L011429.A21",
+   "status": "typed",
+   "stem": "□요건",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010607.A22"
+    }
+   ]
+  }
+ ]
+}

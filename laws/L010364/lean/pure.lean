@@ -11,7 +11,6 @@ opaque Gamsa1 : World → Entity → Prop
 opaque Gyujeong : World → Entity → Prop
 opaque Gyujeongjejeonggaepye : World → Entity → Prop
 opaque Nuseol1 : World → Entity → Prop
-opaque Daeumyeondo2wolmalkkaji : World → Entity → Prop
 opaque Myeongching1 : World → Entity → Prop
 opaque Musangjijeongganeung : World → Entity → Prop
 opaque Saeopgyehoekyesangyeolsan : World → Entity → Prop
@@ -32,6 +31,9 @@ opaque Juyojaesanchwideukcheobun : World → Entity → Prop
 opaque Junyong : World → Entity → Entity → Prop
 opaque Chulseok1 : World → Entity → Prop
 opaque Chulyeon1 : World → Entity → Prop
+
+opaque QWiban : Quantity.Value → World → Entity → Entity → Prop
+opaque DaeumyeondoQ : Quantity.Value → World → Entity → Prop
 
 opaque Gukmin : World → Entity → Prop
 
@@ -294,8 +296,6 @@ opaque Jingyeok : World → Entity → Prop
 opaque Beolgeum : World → Entity → Prop
 
 opaque Bimilnuseol : World → Entity → Entity → Prop
-
-opaque Je18jowiban : World → Entity → Entity → Prop
 
 def A1.N1 : NormB (Entity) :=
   { src := "L010364.A1"
@@ -570,7 +570,7 @@ def A15.N3 : NormB (Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, d) => (Injaewon w x)
     cond := fun w (x, d) => ((Saeopyeondo w d) ∧ (Daetongryeongryeongwiim2 w x d))
-    act := fun w (x, d) => (∃ e : Entity, ((Hoegyegamsabateum w x e) ∧ (Jechul2 w e x) ∧ (Daeumyeondo2wolmalkkaji w e))) }
+    act := fun w (x, d) => (∃ e : Entity, ((Hoegyegamsabateum w x e) ∧ (Jechul2 w e x) ∧ (DaeumyeondoQ (.bound .le (.dayOfYear 2 0)) w e))) }
 
 def A17.N1 : NormB (Entity × Entity) :=
   { src := "L010364.A17.P1"
@@ -611,9 +611,10 @@ def A20.N1 : NormB (Entity) :=
 def A22.N1 : SanctionB :=
   { src := "L010364.A22", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (∀ x : Entity, (Saram w x))
-    trigger := fun w x => (∃ i k : Entity, ((Bimil w i) ∧ (Jikmusangalgedoem w x i) ∧ (Bimilnuseol w x k) ∧ (Je18jowiban w x k)))
+    trigger := fun w x => (∃ i k : Entity, ((Bimil w i) ∧ (Jikmusangalgedoem w x i) ∧ (Bimilnuseol w x k) ∧ (QWiban (.ref "L010364.A18") w x k)))
     capOk := fun w x m => (True → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A21 : Deeming :=
   { src := "L010364.A21"

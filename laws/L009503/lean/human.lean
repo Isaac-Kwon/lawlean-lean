@@ -29,7 +29,6 @@ opaque «동의/1» : World → Entity → Prop
 opaque «동의요구» : World → Entity → Entity → Prop
 opaque «따름/1» : World → Entity → Prop
 opaque «마련/3» : World → Entity → Entity → Entity → Prop
-opaque «매년12월31일까지/1» : World → Entity → Prop
 opaque «발급/1» : World → Entity → Prop
 opaque «방염대상물품사용자» : World → Entity → Prop
 opaque «방염성능검사받음/1» : World → Entity → Prop
@@ -114,6 +113,15 @@ opaque «확인/1» : World → Entity → Prop
 opaque «확인결과통지/1» : World → Entity → Prop
 opaque «확인요청/1» : World → Entity → Prop
 
+opaque «□정의» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «매년□» : Quantity.Value → World → Entity → Prop
+opaque «정비주기□» : Quantity.Value → World → Entity → Prop
+opaque «중지기간□» : Quantity.Value → World → Entity → Prop
+
+opaque «형법제129조적용» : World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «보호» : World → Entity → Prop
@@ -139,8 +147,6 @@ def «성능기준».delegated : Delegated Unit :=
 opaque «소방용제품» : World → Entity → Prop
 def «소방용제품».delegated : Delegated Unit :=
   { src := "L009503.A2.P1.I7", instrument := "대통령령", what := "소방용으로 사용되는 제품 또는 기기의 범위" }
-
-opaque «제1항정의» : World → Entity → Prop
 
 opaque «해당법령» : World → Entity → Prop
 
@@ -404,8 +410,6 @@ opaque «규모용도수용인원이용자특성» : World → Entity → Prop
 
 opaque «정비» : World → Entity → Entity → Prop
 
-opaque «정비주기3년1회» : World → Entity → Prop
-
 opaque «건축환경화재위험변화» : World → Entity → Prop
 
 opaque «연구» : World → Entity → Entity → Prop
@@ -586,15 +590,11 @@ opaque «응시자격정지» : World → Entity → Entity → Entity → Prop
 
 opaque «처분일» : World → Entity → Entity → Prop
 
-opaque «기간2년» : World → Entity → Prop
-
 opaque «금고이상실형» : World → Entity → Entity → Prop
 
 opaque «집행유예기간중» : World → Entity → Prop
 
 opaque «자격취소» : World → Entity → Entity → Prop
-
-opaque «제1호해당취소» : World → Entity → Prop
 
 opaque «수사» : World → Entity → Prop
 
@@ -760,8 +760,6 @@ opaque «시험시설미달» : World → Entity → Prop
 
 opaque «형식승인취소» : World → Entity → Entity → Prop
 
-opaque «중지기간6개월이내» : World → Entity → Prop
-
 opaque «취소일» : World → Entity → Entity → Prop
 
 opaque «형식승인받음» : World → Entity → Entity → Prop
@@ -831,8 +829,6 @@ opaque «재인증제한» : World → Entity → Entity → Prop
 opaque «제품검사중지» : World → Entity → Entity → Prop
 
 opaque «사유» : World → Entity → Entity → Prop
-
-opaque «기간6개월» : World → Entity → Prop
 
 opaque «권리» : World → Entity → Prop
 
@@ -922,8 +918,6 @@ opaque «요건미달» : World → Entity → Prop
 
 opaque «조건위반» : World → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «전산시스템구축» : World → Entity → Entity → Prop
 
 opaque «전산시스템운영» : World → Entity → Entity → Prop
@@ -997,8 +991,6 @@ opaque «연구경비지원» : World → Entity → Entity → Prop
 opaque «시설기준» : World → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
-
-opaque «형법제129조적용» : World → Entity → Prop
 
 opaque «출입» : World → Entity → Entity → Prop
 
@@ -1098,8 +1090,6 @@ opaque «상해에이름» : World → Entity → Entity → Prop
 
 opaque «사망에이름» : World → Entity → Entity → Prop
 
-opaque «제1항죄» : World → Entity → Entity → Prop
-
 opaque «처벌벌금» : World → Entity → Prop
 
 opaque «비밀누설자» : World → Entity → Prop
@@ -1174,7 +1164,7 @@ def A2.N8 : NormB (Entity) :=
     --| 주체: -
     subject := fun w x => (∃ b : Entity, ((«이» w b) ∧ («용어사용» w b x)))
     --| 조건: 제1항정의 (x 는 이 조 제1항에서 정의된 용어)
-    cond := fun w x => ¬ («제1항정의» w x)
+    cond := fun w x => ¬ («□정의» (.ref "L009503.A2.P1") w x)
     --| 행위: 해당법령 (x 는 「소방기본법」·「화재의 예방 및 안전관리에 관한 법률」·「소방시설공사업법」·「위험물안전관리법」·「건축법」 중 하나), 정의따름 (용어 x 의 뜻은 법령 z 의 정의에 따른다)
     act := fun w x => (∃ z : Entity, ((«해당법령» w z) ∧ («정의따름» w x z))) }
 
@@ -1520,7 +1510,7 @@ def A11.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 소방청장 (x 는 소방청장)
     cond := fun w (x, y, z) => («소방청장» w z)
     --| 행위: 통보 (사건 e 가 작동정보 c 를 관계인에게 통보하는 행위), 매년12월31일까지 (e 가 매년 12월 31일까지 이루어짐)
-    act := fun w (x, y, z) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«내용» w e y ∧ («매년12월31일까지/1» w e))) }
+    act := fun w (x, y, z) => (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e z ∧ Sym.«내용» w e y ∧ («매년□» (.bound .le (.dayOfYear 12 31)) w e))) }
 
 --| 소방시설 설치 및 관리에 관한 법률 · L009503.A12.P1 · 규범 N1 (obligation)
 --| 설치관리 대상은 대통령령으로 정하는 소방시설 (위임 slot 에 따름)
@@ -1631,7 +1621,7 @@ def A14.N2 : NormB (Entity × Entity) :=
     --| 조건: 건축환경화재위험변화 (x 는 건축 환경 및 화재위험특성 변화사항)
     cond := fun w (x, c) => («건축환경화재위험변화» w c)
     --| 행위: 정비 (사건 e 에서 x 가 소방시설 규정 c 를 정비한다), 정비주기3년1회 (사건 e 가 3년에 1회 이상으로 이루어짐), 효과적반영 (정비 e 가 변화사항 c 를 효과적으로 반영하는 정도)
-    act := fun w (x, c) => (∃ e : Entity, ((«정비» w e x) ∧ Sym.«대상» w e c ∧ («정비주기3년1회» w e) ∧ (Sym.evaluative2 "효과적으로 반영할 수 있도록" "L009503.A14.P2" w e c))) }
+    act := fun w (x, c) => (∃ e : Entity, ((«정비» w e x) ∧ Sym.«대상» w e c ∧ («정비주기□» (.freq 1 { years := 3 }) w e) ∧ (Sym.evaluative2 "효과적으로 반영할 수 있도록" "L009503.A14.P2" w e c))) }
 
 --| 소방시설 설치 및 관리에 관한 법률 · L009503.A14.P3 · 규범 N3 (obligation)
 def A14.N3 : NormB (Entity × Entity) :=
@@ -2026,7 +2016,7 @@ def A26.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 소방청장 (x 는 소방청장)
     subject := fun w (x, y, e, g) => («소방청장» w x)
     --| 조건: 응시자 (x 는 시험 응시자), 처분 (x 는 소방청장 또는 시ㆍ도지사가 하는 처분 (각 호의 처분)), 기간2년 (g 는 2년 기간)
-    cond := fun w (x, y, e, g) => ((«응시자» w y) ∧ («처분» w e) ∧ Sym.«행위자» w e x ∧ («기간2년» w g))
+    cond := fun w (x, y, e, g) => ((«응시자» w y) ∧ («처분» w e) ∧ Sym.«행위자» w e x ∧ («기간□» (.period { years := 2 }) w g))
     --| 행위: 응시자격정지 (사건 e 로 응시자 y 의 시험 응시자격을 기간 g 동안 정지함), 처분일 (사건 e 가 있은 날 d)
     act := fun w (x, y, e, g) => (∃ f : Entity, ((«응시자격정지» w f y g) ∧ Sym.«행위자» w f x ∧ («처분일» w f e))) }
 
@@ -2267,7 +2257,7 @@ def A39.N1 : NormB (Entity × Entity × Entity) :=
     --| 면제: -
     exempt := fun w (x, p, a) => False
     --| 대체 이행: 중지명령 (사건 e 로 개체 i 의 제품검사 중지를 명한다), 중지기간6개월이내 (제품검사 중지 기간이 6개월 이내)
-    alt := fun w (x, p, a) => (∃ e : Entity, ((«중지명령» w e p) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («중지기간6개월이내» w e))) }
+    alt := fun w (x, p, a) => (∃ e : Entity, ((«중지명령» w e p) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p ∧ («중지기간□» (.bound .le (.period { months := 6 })) w e))) }
 
 --| 소방시설 설치 및 관리에 관한 법률 · L009503.A39.P2 · 규범 N2 (prohibition)
 --| '취소된 날부터 2년 이내' 기간 조건은 취소일 d 와 시간 술어로 처리; 기간 내에만 금지
@@ -2380,7 +2370,7 @@ def A42.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 소방용품 (x 는 소방용품 (소방시설등을 구성하거나 소방용으로 사용되는 제품 또는 기기))
     subject := fun w (x, i, j) => ((«소방용품» w i) ∧ («취소된자» w x))
     --| 조건: 취소 (x 는 취소의 의사표시), 기간2년 (g 는 2년 기간)
-    cond := fun w (x, i, j) => ((«취소/2» w x i) ∧ («기간2년» w x))
+    cond := fun w (x, i, j) => ((«취소/2» w x i) ∧ («기간□» (.period { years := 2 }) w x))
     --| 행위: 동일품목 (i 와 j 는 동일한 품목), 재인증제한 (x 는 i 와 동일 품목에 성능인증을 받을 수 없다)
     act := fun w (x, i, j) => ((«동일품목» w i j) → («재인증제한» w x j)) }
 
@@ -2789,7 +2779,8 @@ def A56.P1 : SanctionB :=
     --| 부과 요건: 폐쇄차단 (사건 e 가 폐쇄(잠금 포함)·차단 행위)
     trigger := fun w x => (∃ i : Entity, («폐쇄차단/2» w x i))
     capOk := fun w x m => (True → m ≤ 5)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 소방시설 설치 및 관리에 관한 법률 · L009503.A56.P1 · 벌금 (필수, 법원)
 def A56.P1.fine : SanctionB :=
@@ -2799,47 +2790,52 @@ def A56.P1.fine : SanctionB :=
     --| 부과 요건: 폐쇄차단 (사건 e 가 폐쇄(잠금 포함)·차단 행위)
     trigger := fun w x => (∃ i : Entity, («폐쇄차단/2» w x i))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 소방시설 설치 및 관리에 관한 법률 · L009503.A56.P2 · 징역 (필수, 법원)
 def A56.P2.injury : SanctionB :=
   { src := "L009503.A56.P2", sort := "징역", imposer := "법원", mandatory := true
     --| 주체: 제1항죄 (x 가 제56조 제1항의 죄 k 를 범함)
-    subject := fun w x => (∃ k : Entity, («제1항죄» w x k))
+    subject := fun w x => (∃ k : Entity, («□죄» (.ref "L009503.A56.P1") w x k))
     --| 부과 요건: 상해에이름 (제1항의 죄 k 로 사람 p 를 상해에 이르게 함)
     trigger := fun w x => (∃ k : Entity, (∃ p : Entity, («상해에이름» w k p)))
     capOk := fun w x m => (True → m ≤ 7)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 7 }))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 소방시설 설치 및 관리에 관한 법률 · L009503.A56.P2 · 벌금 (필수, 법원)
 def A56.P2.injury.fine : SanctionB :=
   { src := "L009503.A56.P2", sort := "벌금", imposer := "법원", mandatory := true
     --| 주체: 제1항죄 (x 가 제56조 제1항의 죄 k 를 범함)
-    subject := fun w x => (∃ k : Entity, («제1항죄» w x k))
+    subject := fun w x => (∃ k : Entity, («□죄» (.ref "L009503.A56.P1") w x k))
     --| 부과 요건: 상해에이름 (제1항의 죄 k 로 사람 p 를 상해에 이르게 함)
     trigger := fun w x => (∃ k : Entity, (∃ p : Entity, («상해에이름» w k p)))
     capOk := fun w x m => (True → m ≤ 70000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 7 }))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 소방시설 설치 및 관리에 관한 법률 · L009503.A56.P2 · 징역 (필수, 법원)
 def A56.P2.death : SanctionB :=
   { src := "L009503.A56.P2", sort := "징역", imposer := "법원", mandatory := true
     --| 주체: 제1항죄 (x 가 제56조 제1항의 죄 k 를 범함)
-    subject := fun w x => (∃ k : Entity, («제1항죄» w x k))
+    subject := fun w x => (∃ k : Entity, («□죄» (.ref "L009503.A56.P1") w x k))
     --| 부과 요건: 사망에이름 (제1항의 죄 k 로 사람 p 를 사망에 이르게 함)
     trigger := fun w x => (∃ k : Entity, (∃ p : Entity, («사망에이름» w k p)))
     capOk := fun w x m => (True → m ≤ 10)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 7 }))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 소방시설 설치 및 관리에 관한 법률 · L009503.A56.P2 · 벌금 (필수, 법원)
 def A56.P2.death.fine : SanctionB :=
   { src := "L009503.A56.P2", sort := "벌금", imposer := "법원", mandatory := true
     --| 주체: 제1항죄 (x 가 제56조 제1항의 죄 k 를 범함)
-    subject := fun w x => (∃ k : Entity, («제1항죄» w x k))
+    subject := fun w x => (∃ k : Entity, («□죄» (.ref "L009503.A56.P1") w x k))
     --| 부과 요건: 사망에이름 (제1항의 죄 k 로 사람 p 를 사망에 이르게 함)
     trigger := fun w x => (∃ k : Entity, (∃ p : Entity, («사망에이름» w k p)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 7 }))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 소방시설 설치 및 관리에 관한 법률 · L009503.A59.I1 · 벌금 (필수, 법원)
 def A59.I1 : SanctionB :=
@@ -2849,7 +2845,8 @@ def A59.I1 : SanctionB :=
     --| 부과 요건: 비밀누설자 (x 는 업무 중 알게 된 비밀을 목적 외로 사용·제공·누설한 자)
     trigger := fun w x => («비밀누설자» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 소방시설 설치 및 관리에 관한 법률 · L009503.A59.I2 · 벌금 (필수, 법원)
 def A59.I2 : SanctionB :=
@@ -2859,7 +2856,8 @@ def A59.I2 : SanctionB :=
     --| 부과 요건: 방염합격위반 (x 는 합격하지 않은 물품에 합격표시를 하거나 합격표시를 위조·변조하여 사용한 자)
     trigger := fun w x => («방염합격위반» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 소방시설 설치 및 관리에 관한 법률 · L009503.A59.I3 · 벌금 (필수, 법원)
 def A59.I3 : SanctionB :=
@@ -2869,7 +2867,8 @@ def A59.I3 : SanctionB :=
     --| 부과 요건: 거짓시료제출자 (x 는 방염성능검사 때 거짓 시료를 제출한 자)
     trigger := fun w x => («거짓시료제출자» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 소방시설 설치 및 관리에 관한 법률 · L009503.A59.I4 · 벌금 (필수, 법원)
 def A59.I4 : SanctionB :=
@@ -2879,7 +2878,8 @@ def A59.I4 : SanctionB :=
     --| 부과 요건: 중대위반미조치 (x 는 중대위반사항에 대한 필요한 조치를 하지 않은 관계인 또는 중대위반사항을 알리지 않은 관리업자등)
     trigger := fun w x => («중대위반미조치» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 소방시설 설치 및 관리에 관한 법률 · L009503 · 간주 «임시소방시설을 설치하고 관리한 것»
 def A15.P2 : Deeming :=

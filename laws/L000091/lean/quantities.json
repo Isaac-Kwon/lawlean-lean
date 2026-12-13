@@ -1,0 +1,474 @@
+{
+ "counts": {
+  "ceilings_agree": 3,
+  "index": 6,
+  "ref_other_law": 1,
+  "ref_unresolved": 1,
+  "typed": 19,
+  "typed_denotes": 5,
+  "typed_generic": 14
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 3000000
+      }
+     }
+    ]
+   ],
+   "id": "A67.P1",
+   "model_won": [
+    3000000
+   ],
+   "rule_won": [
+    3000000
+   ],
+   "src": "L000091.A67.P1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 2000000
+      }
+     }
+    ]
+   ],
+   "id": "A67.P2.I1",
+   "model_won": [
+    2000000
+   ],
+   "rule_won": [
+    2000000
+   ],
+   "src": "L000091.A67.P2.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 2000000
+      }
+     }
+    ]
+   ],
+   "id": "A67.P2.I2",
+   "model_won": [
+    2000000
+   ],
+   "rule_won": [
+    2000000
+   ],
+   "src": "L000091.A67.P2.I2",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "5년단위",
+   "owner": "A4.N1",
+   "src": "L000091.A4.P1",
+   "status": "typed",
+   "stem": "□단위",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "30일",
+   "owner": "A13.N4",
+   "src": "L000091.A13.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 30,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1호해당",
+   "owner": "A21_6.N1",
+   "src": "L000091.A21_6",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000091.A21_6.I1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항관계서류수령",
+   "owner": "A23.N4",
+   "src": "L000091.A23.P3",
+   "status": "typed",
+   "stem": "□관계서류수령",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000091.A23.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ot",
+   "name": "열람기간14일이상",
+   "owner": "A23.N4",
+   "src": "L000091.A23.P3",
+   "status": "typed",
+   "stem": "열람기간□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "days": 14,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "A27.N4",
+   "src": "L000091.A27.P4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수6",
+   "owner": "A27.N4",
+   "src": "L000091.A27.P4",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수1",
+   "owner": "A27.N5",
+   "src": "L000091.A27.P5",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수2",
+   "owner": "A27.N5",
+   "src": "L000091.A27.P5",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수3",
+   "owner": "A27.N5",
+   "src": "L000091.A27.P5",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수4",
+   "owner": "A27.N5",
+   "src": "L000091.A27.P5",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항의인허가의제",
+   "owner": "A30.N4",
+   "src": "L000091.A30.P3",
+   "status": "typed",
+   "stem": "□의인허가의제",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000091.A30.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제27조제2항제6호시행자",
+   "owner": "A32.N1",
+   "src": "L000091.A32.P1",
+   "status": "typed",
+   "stem": "□시행자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000091.A27.P2.I6"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제27조제2항제5호시행자",
+   "owner": "A32.N1",
+   "src": "L000091.A32.P1",
+   "status": "typed",
+   "stem": "□시행자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000091.A27.P2.I5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제27조제2항제5호시행자",
+   "owner": "A32.N1",
+   "src": "L000091.A32.P1",
+   "status": "typed",
+   "stem": "□시행자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000091.A27.P2.I5"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "부동산거래신고11조",
+   "owner": "A33.N2",
+   "ref": {
+    "art": 11
+   },
+   "src": "L000091.A33.P2",
+   "status": "ref_other_law"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "국토계획76조",
+   "owner": "A33.N3",
+   "ref": {
+    "art": 76
+   },
+   "src": "L000091.A33.P3",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항에따라발급",
+   "owner": "A47.N2",
+   "src": "L000091.A47.P2",
+   "status": "typed",
+   "stem": "□에따라발급",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000091.A47.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제25조",
+   "owner": "A49.N1",
+   "src": "L000091.A49",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000091.A25"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제28조부터제37조까지",
+   "owner": "A49.N1",
+   "src": "L000091.A49",
+   "status": "typed",
+   "stem": "□부터□까지",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000091.A28"
+    },
+    {
+     "t": "ref",
+     "uid": "L000091.A37"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제39조",
+   "owner": "A49.N1",
+   "src": "L000091.A49",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000091.A39"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제45조부터제47조까지",
+   "owner": "A49.N1",
+   "src": "L000091.A49",
+   "status": "typed",
+   "stem": "□부터□까지",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000091.A45"
+    },
+    {
+     "t": "ref",
+     "uid": "L000091.A47"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제52조",
+   "owner": "A49.N1",
+   "src": "L000091.A49",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000091.A52"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제61조",
+   "owner": "A49.N1",
+   "src": "L000091.A49",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000091.A61"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제21조의2제4항각호해당물류창고업경영",
+   "owner": "A61.N3",
+   "src": "L000091.A61.P2",
+   "status": "typed",
+   "stem": "□각호해당물류창고업경영",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000091.A21_2.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제21조의2제4항각호해당물류창고업경영",
+   "owner": "A61.N4",
+   "src": "L000091.A61.P2",
+   "status": "typed",
+   "stem": "□각호해당물류창고업경영",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000091.A21_2.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항부터",
+   "owner": "A61.N9",
+   "src": "L000091.A61.P5",
+   "status": "typed",
+   "stem": "□부터",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000091.A61.P1"
+    }
+   ]
+  }
+ ]
+}

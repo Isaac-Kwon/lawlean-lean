@@ -14,7 +14,6 @@ opaque Gyeolui1 : World → Entity → Prop
 opaque Gongsi1 : World → Entity → Prop
 opaque Gwangyein : World → Entity → Prop
 opaque Gwonhanjeungpyo : World → Entity → Prop
-opaque Gihannae20il : World → Entity → Entity → Prop
 opaque Beop : World → Entity → Entity → Prop
 opaque Samujaesangeomsa1 : World → Entity → Prop
 opaque Suiksaeop1 : World → Entity → Prop
@@ -31,6 +30,8 @@ opaque Jeonggwan1 : World → Entity → Prop
 opaque Jechulyogu1 : World → Entity → Prop
 opaque Jeungpyojesi1 : World → Entity → Prop
 opaque Pilyoinjeong : World → Entity → Prop
+
+opaque GihannaeQ : Quantity.Value → World → Entity → Entity → Prop
 
 opaque Seolripjiwonyukseong : World → Entity → Prop
 
@@ -570,7 +571,7 @@ def A11.N2 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, i, r) => (Isajang w x)
     cond := fun w (x, i, r) => (∃ r : Entity, ((Sojipyogu w r x) ∧ ((Jaejeokisagwabansu w r) ∨ (Gamsa1 w r))))
-    act := fun w (x, i, r) => (∃ e : Entity, ((Isahoesojip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ (Gihannae20il w e r))) }
+    act := fun w (x, i, r) => (∃ e : Entity, ((Isahoesojip1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e i ∧ (GihannaeQ (.period { days := 20 }) w e r))) }
 
 def A11.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L002041.A11.P2"

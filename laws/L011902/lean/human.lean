@@ -8,9 +8,7 @@ namespace Lawlean.Sym.L011902
 open Lawlean Lawlean.Sym
 
 opaque «1호해당» : World → Entity → Prop
-opaque «2분의1이상» : World → Entity → Prop
 opaque «2이상» : World → Entity → Prop
-opaque «3개월» : World → Entity → Prop
 opaque «가상융합산업진흥사항» : World → Entity → Prop
 opaque «개선권고내용» : World → Entity → Entity → Prop
 opaque «결과제출/1» : World → Entity → Prop
@@ -109,8 +107,6 @@ opaque «정보통신네트워크» : World → Entity → Prop
 opaque «정보통신융합등기술서비스제공저해» : World → Entity → Entity → Prop
 opaque «정비요청/1» : World → Entity → Prop
 opaque «정책현안조정» : World → Entity → Prop
-opaque «제3조의2부합» : World → Entity → Prop
-opaque «제3항요청자» : World → Entity → Prop
 opaque «제작자» : World → Entity → Prop
 opaque «제정되어있음» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -142,6 +138,11 @@ opaque «협조» : World → Entity → Prop
 opaque «활성화/1» : World → Entity → Prop
 opaque «활용촉진/1» : World → Entity → Prop
 opaque «회의부치는사항» : World → Entity → Prop
+
+opaque «□대상» : Quantity.Value → World → Entity → Prop
+opaque «□부합» : Quantity.Value → World → Entity → Prop
+opaque «□요청자» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
 
 opaque «정보통신진흥» : World → Entity → Prop
 
@@ -805,8 +806,6 @@ opaque «사업미개시» : World → Entity → Entity → Prop
 
 opaque «시정명령» : World → Entity → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «시정명령횟수» : World → Entity → Entity → Prop
 
 opaque «기술서비스제공» : World → Entity → Entity → Prop
@@ -956,8 +955,6 @@ opaque «형법공무원의제» : World → Entity → Entity → Prop
 opaque «비밀» : World → Entity → Prop
 
 opaque «누설» : World → Entity → Entity → Prop
-
-opaque «제42조대상» : World → Entity → Prop
 
 opaque «업무과정에서알게됨» : World → Entity → Entity → Prop
 
@@ -1505,7 +1502,7 @@ def A7.N11 : NormB (Entity × Entity) :=
     --| 조건: 법령 (x 는 법령 (헌법·법률·명령·규칙·조례 …))
     cond := fun w (x, y) => ((«법령» w y) ∧ (∃ t : Entity, («정보통신융합등기술서비스제공저해» w y t)))
     --| 행위: 법제도개선요구 (사건 e 에서 전략위원회가 관계 중앙행정기관장 등 y 에게 법·제도 개선을 요구한다)
-    act := fun w (x, y) => (∃ e : Entity, ((«법제도개선요구/3» w e x y) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«제3조의2부합» w auto10) ∧ («개선권고내용» w e auto10))))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«법제도개선요구/3» w e x y) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«□부합» (.ref "L011902.A3_2") w auto10) ∧ («개선권고내용» w e auto10))))) }
 
 --| 정보통신 진흥 및 융합 활성화 등에 관한 특별법 · L011902.A7.P3.I7 · 규범 N12 (power)
 def A7.N12 : NormB (Entity) :=
@@ -1561,7 +1558,7 @@ def A7.N16 : NormB (Entity × Entity × Entity) :=
     --| 조건: 개선요구받음 (x 는 y(개선요구)를 받은 기관장 등이다), 법제도개선요구 (사건 e 에서 전략위원회가 관계 중앙행정기관장 등 y 에게 법·제도 개선을 요구한다)
     cond := fun w (x, y, e) => (∃ e0 : Entity, ((«개선요구받음» w x y) ∧ (∃ auto15 : Entity, ((«전략위원회» w auto15) ∧ («법제도개선요구/3» w e0 auto15 y)))))
     --| 행위: 이행계획수립 (사건 e 에서 x 가 요구받은 날부터 3개월 내에 y(이행계획)를 수립한다), 지체없이 (사건 a 가 사건 e 보다 지체 없이 일어난다), 기간 (x 는 기간 (시점에서 시점까지)), 이행계획보고 (사건 e 에서 x 가 y(이행계획)를 전략위원회에 보고한다), 정보통신전략위원회 (x 는 정보통신 전략위원회(전략위원회))
-    act := fun w (x, y, e) => (∃ e0 e2 : Entity, ((∃ auto16 : Entity, ((«이행계획» w auto16) ∧ («이행계획수립/3» w e x auto16))) ∧ Sym.«행위자» w e x ∧ (Sym.timely "지체 없이" "" w e0 e) ∧ (∃ auto17 : Entity, ((«3개월» w auto17) ∧ («기간/3» w e0 e auto17))) ∧ (∃ auto18 : Entity, ((«이행계획» w auto18) ∧ («이행계획보고/3» w e2 x auto18))) ∧ (∃ auto19 : Entity, ((«정보통신전략위원회» w auto19) ∧ Sym.«상대방» w e2 auto19)))) }
+    act := fun w (x, y, e) => (∃ e0 e2 : Entity, ((∃ auto16 : Entity, ((«이행계획» w auto16) ∧ («이행계획수립/3» w e x auto16))) ∧ Sym.«행위자» w e x ∧ (Sym.timely "지체 없이" "" w e0 e) ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.period { months := 3 })) ∧ («기간/3» w e0 e auto17))) ∧ (∃ auto18 : Entity, ((«이행계획» w auto18) ∧ («이행계획보고/3» w e2 x auto18))) ∧ (∃ auto19 : Entity, ((«정보통신전략위원회» w auto19) ∧ Sym.«상대방» w e2 auto19)))) }
 
 --| 정보통신 진흥 및 융합 활성화 등에 관한 특별법 · L011902.A7.P5 · 규범 N17 (constitutive)
 def A7.N17 : NormB (Entity) :=
@@ -1678,7 +1675,7 @@ def A10_2.N4 : NormB (Entity × Entity) :=
     --| 조건: 심의위원회 (x 는 신기술ㆍ서비스심의위원회(심의위원회)), 위원 (y 는 전략위원회 x 의 위원)
     cond := fun w (x, c) => (∃ y : Entity, ((«심의위원회» w c) ∧ («위원» w y c)))
     --| 행위: 민간위원 (x 는 민간위원), 위원 (y 는 전략위원회 x 의 위원)
-    act := fun w (x, c) => (∃ m : Entity, ((«민간위원» w m) ∧ («위원» w m c) ∧ (∃ auto20 : Entity, ((«2분의1이상» w auto20) ∧ («수량비율» w m c auto20))))) }
+    act := fun w (x, c) => (∃ m : Entity, ((«민간위원» w m) ∧ («위원» w m c) ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.bound .ge (.ratio (mkRat 1 2)))) ∧ («수량비율» w m c auto20))))) }
 
 --| 정보통신 진흥 및 융합 활성화 등에 관한 특별법 · L011902.A11.P1 · 규범 N1 (obligation)
 --| [병렬 1/2] 수립·추진 (추진 부분 포함)
@@ -2822,7 +2819,7 @@ def A38.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 시정명령 (사건 e 는 과학기술정보통신부장관이 x 에게 위반 사항 i 에 대하여 시정을 명하는 것이다), 임시허가취소 (x 는 제38조제1항에 따른 임시허가의 취소)
     act := fun w (x, y, i, e) => (∃ e : Entity, (((«시정명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ Sym.«내용» w e i) ∨ (∃ e : Entity, ((«임시허가취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))))
     --| 면제: 부정취득 (x 가 거짓이나 그 밖의 부정한 방법으로 임시허가를 받았다), 제1호해당 (x 에 대해 제1항 제1호(부정취득)가 성립한다)
-    exempt := fun w (x, y, i, e) => ((¬ («부정취득» w y) ∧ («제1호해당» w y)) → False) }
+    exempt := fun w (x, y, i, e) => ((¬ («부정취득» w y) ∧ («□해당» (.ref "L011902.A38.P1.I1") w y)) → False) }
 
 --| 정보통신 진흥 및 융합 활성화 등에 관한 특별법 · L011902.A38.P2 · 규범 N2 (declaration)
 def A38.N2 : NormB (Entity × Entity) :=
@@ -3010,7 +3007,7 @@ def A38_5.N11 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, e) => («규제특례지정자» w x)
     --| 조건: -
-    cond := fun w (x, e) => ¬ («제3항요청자» w x)
+    cond := fun w (x, e) => ¬ («□요청자» (.ref "L011902.A38_5.P3") w x)
     --| 행위: 결과제출 (사건 e 는 규제특례 적용 및 사업 결과를 제출하는 행위), 과학기술정보통신부장관 (x 는 과학기술정보통신부장관)
     act := fun w (x, e) => (∃ e : Entity, ((«결과제출/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto44 : Entity, ((«과학기술정보통신부장관» w auto44) ∧ Sym.«상대방» w e auto44)))) }
 
@@ -3106,7 +3103,7 @@ def A43.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L011902.A43"
     kind := .prohibition
     --| 주체: 제42조대상 (x 는 제42조 각 호의 기관·법인·단체의 임직원 또는 그 직에 있었던 사람)
-    subject := fun w (x, e, c) => («제42조대상» w x)
+    subject := fun w (x, e, c) => («□대상» (.ref "L011902.A42") w x)
     --| 조건: 비밀 (x 는 업무 수행 과정에서 알게 된 비밀), 업무과정에서알게됨 (개체 c 를 사람 x 가 업무 수행 과정에서 알게 됨)
     cond := fun w (x, e, c) => ((«비밀» w c) ∧ («업무과정에서알게됨» w x c))
     --| 행위: 누설 (사건 e 에서 행위자가 비밀 c 를 누설함)

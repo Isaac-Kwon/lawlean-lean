@@ -18,7 +18,6 @@ opaque «기간값» : World → Entity → Entity → Prop
 opaque «대행자/1» : World → Entity → Prop
 opaque «따름/1» : World → Entity → Prop
 opaque «배우자동행» : World → Entity → Entity → Prop
-opaque «사망경과60년» : World → Entity → Prop
 opaque «소유» : World → Entity → Entity → Prop
 opaque «송부» : World → Entity → Prop
 opaque «수60» : World → Entity → Prop
@@ -47,6 +46,10 @@ opaque «필요조치/2» : World → Entity → Entity → Prop
 opaque «합장/1» : World → Entity → Prop
 opaque «행방불명자» : World → Entity → Prop
 opaque «협의완료/1» : World → Entity → Prop
+
+opaque «사망경과□» : Quantity.Value → World → Entity → Prop
+
+opaque «제1호가목해당» : World → Entity → Prop
 
 opaque «희생공헌자» : World → Entity → Prop
 
@@ -185,8 +188,6 @@ opaque «이장» : World → Entity → Entity → Entity → Prop
 opaque «이장후재안장불가» : World → Entity → Prop
 
 opaque «시신안장» : World → Entity → Entity → Prop
-
-opaque «제1호가목해당» : World → Entity → Prop
 
 opaque «시신» : World → Entity → Prop
 
@@ -1223,7 +1224,7 @@ def A15.N2 : NormB (Entity × Entity) :=
     --| 주체: 국가보훈부장관 (x 는 국가보훈부장관)
     subject := fun w (x, i) => («국가보훈부장관» w x)
     --| 조건: 안장기간 (x 는 국립묘지의 안장(위패봉안 제외) 기간)
-    cond := fun w (x, i) => ((«안장기간» w i) ∧ («사망경과60년» w i))
+    cond := fun w (x, i) => ((«안장기간» w i) ∧ («사망경과□» (.period { years := 60 }) w i))
     --| 행위: 영구안장결정 (e 는 사건 x 가 60년 경과 후 심의위원회 심의를 거쳐 영구안장 또는 위패봉안 여부를 결정하는 것), 심의완료 (x 는 심의위원회의 심의를 거친 상태)
     act := fun w (x, i) => (∃ e : Entity, ((«영구안장결정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («심의완료» w e)))
     --| 면제: 이장요청 (사건 e 로 유족 x 가 이장을 요청함 (y 는 대상 개체))

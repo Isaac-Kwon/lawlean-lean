@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014477
 open Lawlean Lawlean.Sym
 
-opaque «6개월이내» : World → Entity → Prop
 opaque «공표/1» : World → Entity → Prop
 opaque «교육지원/1» : World → Entity → Prop
 opaque «국립국악원» : World → Entity → Prop
@@ -36,6 +35,8 @@ opaque «책무이행» : World → Entity → Prop
 opaque «필요» : World → Entity → Prop
 opaque «현장출입/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -189,8 +190,6 @@ opaque «지정취소» : World → Entity → Prop
 opaque «업무정지» : World → Entity → Prop
 
 opaque «지정사유» : World → Entity → Entity → Prop
-
-opaque «제1호사유» : World → Entity → Prop
 
 opaque «교육실시» : World → Entity → Entity → Prop
 
@@ -677,9 +676,9 @@ def A11.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 지정취소 (사건 e 가 양성기관 지정을 취소하는 처분)
     act := fun w (x, y, c, a) => (∃ e : Entity, ((«지정취소» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 면제: 제1호사유 (x 는 거짓이나 부정한 방법으로 지정을 받은 경우)
-    exempt := fun w (x, y, c, a) => ¬ («제1호사유» w y)
+    exempt := fun w (x, y, c, a) => ¬ («□사유» (.ref "L014477.A11.P3.I1") w y)
     --| 대체 이행: 업무정지 (사건 e 가 양성기관 업무의 전부 또는 일부를 정지하는 처분), 기간 (x 는 기간 (시점에서 시점까지))
-    alt := fun w (x, y, c, a) => (∃ e t : Entity, ((«업무정지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간» w t) ∧ (∃ auto1 : Entity, ((«6개월이내» w auto1) ∧ («기간길이» w t auto1))))) }
+    alt := fun w (x, y, c, a) => (∃ e t : Entity, ((«업무정지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간» w t) ∧ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.bound .le (.period { months := 6 }))) ∧ («기간길이» w t auto1))))) }
 
 --| 국악진흥법 · L014477.A12 · 규범 N1 (permission)
 --| 원문 '할 수 있다' 는 재량적 허용(permission). 지원 대상 i 는 국악문화산업으로 해석

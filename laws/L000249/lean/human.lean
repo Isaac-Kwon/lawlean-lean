@@ -95,6 +95,9 @@ opaque «해소대책수립/1» : World → Entity → Prop
 opaque «허가받다/2» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «□요건충족» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «신설개축유지관리사항» : World → Entity → Prop
@@ -156,8 +159,6 @@ opaque «지방의회» : World → Entity → Prop
 opaque «지방자치단체도로관리청» : World → Entity → Prop
 
 opaque «관리속도로» : World → Entity → Entity → Prop
-
-opaque «제4조요건충족» : World → Entity → Prop
 
 opaque «동의요청» : World → Entity → Entity → Prop
 
@@ -699,8 +700,6 @@ opaque «거짓부정지정» : World → Entity → Prop
 
 opaque «지정사항위반» : World → Entity → Prop
 
-opaque «제1호해당» : World → Entity → Prop
-
 opaque «법인» : World → Entity → Prop
 
 opaque «무상사용기간종료» : World → Entity → Prop
@@ -920,7 +919,7 @@ def A5.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, b, y, e) => («국토교통부장관» w x)
     --| 조건: 지방자치단체도로관리청 (x 는 지방자치단체인 도로관리청), 관리속도로 (도로 y 가 지방도로관리청 x 의 관리에 속한다), 밀접관계 (도로 y 가 국토의 개발·관광사업 진흥·지역주민 편의와 특히 밀접하다), 제4조요건충족 (도로 y 가 제4조의 요건에 해당한다)
-    cond := fun w (x, b, y, e) => ((«지방자치단체도로관리청» w b) ∧ («관리속도로» w b y) ∧ (OT.evaluative "특히 밀접한 관계가 있고" "L000249.A5.P1" w y) ∧ («제4조요건충족» w y))
+    cond := fun w (x, b, y, e) => ((«지방자치단체도로관리청» w b) ∧ («관리속도로» w b y) ∧ (OT.evaluative "특히 밀접한 관계가 있고" "L000249.A5.P1" w y) ∧ («□요건충족» (.ref "L000249.A4") w y))
     --| 행위: 신설개축 (x 가 도로 y 를 스스로의 부담으로 신설 또는 개축한다), 스스로부담 (사건 e 를 x 가 자기 부담으로 한다), 대통령령정함, 통행료수령 (x 가 도로 y 를 통행하는 자로부터 통행료를 받는다)
     act := fun w (x, b, y, e) => (∃ e : Entity, ((«신설개축» w e y) ∧ Sym.«행위자» w e x ∧ («스스로부담/1» w e) ∧ («대통령령정함» w e) ∧ («통행료수령» w e y))) }
 
@@ -2033,7 +2032,7 @@ def A23_7.N11 : NormB (Entity × Entity × Entity) :=
     --| 행위: 지정취소 (사건 e 는 국토교통부장관이 관리지원센터 y 의 지정을 취소하는 행위)
     act := fun w (x, y, e) => (∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 면제: 제1호해당 (x 는 제5항 제1호에 해당하는 관리지원센터)
-    exempt := fun w (x, y, e) => (∃ b : Entity, ((«제1호해당» w b) ∧ Sym.«대상» w b y)) }
+    exempt := fun w (x, y, e) => (∃ b : Entity, ((«□해당» (.ref "L000249.A23_7.P5.I1") w b) ∧ Sym.«대상» w b y)) }
 
 --| 유료도로법 · L000249.A23_7.P6 · 규범 N12 (power)
 --| 주체 선택적(국토교통부장관 또는 유료도로관리청)으로 처리; 사회기반시설업무는 외부 법령 정의 참조

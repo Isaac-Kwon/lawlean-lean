@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001275
 open Lawlean Lawlean.Sym
 
-opaque «3개월이내» : World → Entity → Entity → Prop
-opaque «6개월이내» : World → Entity → Prop
 opaque «가입/1» : World → Entity → Prop
 opaque «간인/1» : World → Entity → Prop
 opaque «감독권자» : World → Entity → Prop
@@ -23,11 +21,8 @@ opaque «공증사무/1» : World → Entity → Prop
 opaque «공증인이작성» : World → Entity → Entity → Prop
 opaque «관계인» : World → Entity → Prop
 opaque «구성원변호사/1» : World → Entity → Prop
-opaque «급박27조3항» : World → Entity → Prop
 opaque «기재» : World → Entity → Entity → Entity → Prop
 opaque «기재사실» : World → Entity → Entity → Prop
-opaque «기한15일이내» : World → Entity → Entity → Prop
-opaque «기한30일이내» : World → Entity → Entity → Prop
 opaque «날인/3» : World → Entity → Entity → Entity → Prop
 opaque «내주다» : World → Entity → Prop
 opaque «답하다» : World → Entity → Prop
@@ -123,12 +118,7 @@ opaque «접수/1» : World → Entity → Prop
 opaque «정관/1» : World → Entity → Prop
 opaque «정본발급청구/1» : World → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제1항의경우» : World → Entity → Prop
-opaque «제1항제2호정보제공» : World → Entity → Entity → Prop
-opaque «제21조» : World → Entity → Prop
 opaque «제6장» : World → Entity → Prop
-opaque «제72조» : World → Entity → Prop
-opaque «제73조» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «제출/2» : World → Entity → Entity → Prop
 opaque «준용/1» : World → Entity → Prop
@@ -137,8 +127,6 @@ opaque «준용대상/1» : World → Entity → Prop
 opaque «증명» : World → Entity → Prop
 opaque «증명/2» : World → Entity → Entity → Prop
 opaque «증명서» : World → Entity → Prop
-opaque «증명있음27조2항» : World → Entity → Entity → Prop
-opaque «증명있음31조2항» : World → Entity → Entity → Prop
 opaque «증서기재» : World → Entity → Prop
 opaque «증서등본청구자» : World → Entity → Prop
 opaque «증서사본» : World → Entity → Prop
@@ -174,6 +162,23 @@ opaque «필요인정» : World → Entity → Entity → Prop
 opaque «해임/1» : World → Entity → Prop
 opaque «허가취소/3» : World → Entity → Entity → Entity → Prop
 opaque «형사소송법적용/1» : World → Entity → Prop
+
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□내지□적용» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «□본문적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□의경우» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용배제» : Quantity.Value → World → Entity → Prop
+opaque «□정보제공» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□증명사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□증서» : Quantity.Value → World → Entity → Prop
+opaque «□촉탁» : Quantity.Value → World → Entity → Entity → Prop
+opaque «공증담당변호사□잔류» : Quantity.Value → World → Entity → Entity → Prop
+opaque «급박□» : Quantity.Value → World → Entity → Prop
+opaque «임명일후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «자본금□» : Quantity.Value → World → Entity → Prop
+opaque «증명있음□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «통산재직기간□» : Quantity.Value → World → Entity → Prop
 
 opaque «규율» : World → Entity → Entity → Prop
 
@@ -293,8 +298,6 @@ opaque «임명될수있음» : World → Entity → Prop
 
 opaque «법원직재직» : World → Entity → Entity → Prop
 
-opaque «통산재직기간10년이상» : World → Entity → Prop
-
 opaque «임명공증인» : World → Entity → Prop
 
 opaque «공증사무소시설» : World → Entity → Prop
@@ -360,8 +363,6 @@ opaque «신고완료» : World → Entity → Entity → Prop
 opaque «지정변경» : World → Entity → Prop
 
 opaque «보충완료» : World → Entity → Entity → Prop
-
-opaque «공증담당변호사1명잔류» : World → Entity → Entity → Prop
 
 opaque «결격사유» : World → Entity → Prop
 
@@ -631,8 +632,6 @@ opaque «증인확인방법» : World → Entity → Entity → Prop
 
 opaque «급박사유기재» : World → Entity → Entity → Prop
 
-opaque «제31조증명사유» : World → Entity → Entity → Prop
-
 opaque «통역참여정보» : World → Entity → Entity → Prop
 
 opaque «변제» : World → Entity → Entity → Prop
@@ -739,15 +738,11 @@ opaque «회수» : World → Entity → Entity → Prop
 
 opaque «취지기재» : World → Entity → Entity → Prop
 
-opaque «제1항증서» : World → Entity → Prop
-
 opaque «인지세대상공정증서» : World → Entity → Prop
 
 opaque «인지첨부» : World → Entity → Entity → Prop
 
 opaque «제27조1항2항준용» : World → Entity → Prop
-
-opaque «제30조준용» : World → Entity → Prop
 
 opaque «열람허용» : World → Entity → Entity → Prop
 
@@ -779,13 +774,7 @@ opaque «증서정본» : World → Entity → Prop
 
 opaque «준용대상27조1항2항» : World → Entity → Entity → Prop
 
-opaque «준용대상30조» : World → Entity → Entity → Prop
-
 opaque «준용대상31조1항2항» : World → Entity → Entity → Prop
-
-opaque «준용대상43조3항» : World → Entity → Entity → Prop
-
-opaque «준용대상31조2항» : World → Entity → Entity → Prop
 
 opaque «기재사항» : World → Entity → Entity → Prop
 
@@ -858,12 +847,6 @@ opaque «유언서작성시» : World → Entity → Prop
 opaque «거절증서작성» : World → Entity → Prop
 
 opaque «허가» : World → Entity → Entity → Prop
-
-opaque «제16조적용» : World → Entity → Entity → Prop
-
-opaque «제17조3항본문적용» : World → Entity → Entity → Prop
-
-opaque «제27조내지31조적용» : World → Entity → Entity → Prop
 
 opaque «채권» : World → Entity → Prop
 
@@ -1047,8 +1030,6 @@ opaque «사본작성» : World → Entity → Entity → Entity → Prop
 
 opaque «사본대신보존» : World → Entity → Entity → Entity → Prop
 
-opaque «제41조제2항준용» : World → Entity → Entity → Prop
-
 opaque «비영리법인» : World → Entity → Prop
 
 opaque «부합» : World → Entity → Prop
@@ -1058,8 +1039,6 @@ opaque «회사» : World → Entity → Prop
 opaque «자본금» : World → Entity → Entity → Prop
 
 opaque «발기설립» : World → Entity → Prop
-
-opaque «자본금10억미만» : World → Entity → Prop
 
 opaque «공법인» : World → Entity → Prop
 def «공법인».delegated : Delegated Unit :=
@@ -1082,8 +1061,6 @@ opaque «사실확인방법» : World → Entity → Entity → Prop
 opaque «의결장소참석검사» : World → Entity → Entity → Prop
 
 opaque «진술청취대조» : World → Entity → Entity → Prop
-
-opaque «제16조적용배제» : World → Entity → Prop
 
 opaque «인증준용규정» : World → Entity → Prop
 
@@ -1213,8 +1190,6 @@ opaque «사유통보» : World → Entity → Entity → Prop
 
 opaque «해임» : World → Entity → Entity → Prop
 
-opaque «제1항촉탁» : World → Entity → Entity → Prop
-
 opaque «관할» : World → Entity → Entity → Prop
 
 opaque «대리촉탁가능» : World → Entity → Prop
@@ -1234,8 +1209,6 @@ opaque «서명» : World → Entity → Entity → Prop
 opaque «서명기재사항» : World → Entity → Entity → Prop
 
 opaque «대리공증인» : World → Entity → Prop
-
-opaque «제21조적용» : World → Entity → Entity → Prop
 
 opaque «사망» : World → Entity → Prop
 
@@ -1502,8 +1475,6 @@ opaque «징계의결» : World → Entity → Entity → Prop
 opaque «과태료미납» : World → Entity → Prop
 
 opaque «집행명령» : World → Entity → Entity → Prop
-
-opaque «제19조제3항경우» : World → Entity → Prop
 
 opaque «우선충당» : World → Entity → Entity → Prop
 
@@ -1844,7 +1815,7 @@ def A12.N1 : NormB (Entity) :=
     --| 주체: 임명될수있음 (x 는 임명공증인에 임명될 수 있는 사람이다)
     subject := fun w x => («임명될수있음» w x)
     --| 조건: 법원직재직 (x 는 법원조직법 제42조제1항 각 호의 직에 재직했던 사람이다), 통산재직기간10년이상 (x 의 통산 재직 기간이 10년 이상이다)
-    cond := fun w x => (∃ e : Entity, ((«법원직재직/1» w x) ∧ («통산재직기간10년이상» w x)))
+    cond := fun w x => (∃ e : Entity, ((«법원직재직/1» w x) ∧ («통산재직기간□» (.bound .ge (.period { years := 10 })) w x)))
     --| 행위: 임명될수있음 (x 는 임명공증인에 임명될 수 있는 사람이다)
     act := fun w x => («임명될수있음» w x) }
 
@@ -2024,9 +1995,9 @@ def A15_3.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 인가공증인 (x 는 인가공증인)
     subject := fun w (x, a, e) => («인가공증인» w x)
     --| 조건: 공증담당변호사1명잔류 (사건 a 로 인가공증인 x 의 공증담당변호사가 1명만 남는다)
-    cond := fun w (x, a, e) => («공증담당변호사1명잔류» w a x)
+    cond := fun w (x, a, e) => («공증담당변호사□잔류» (.count 1 "명") w a x)
     --| 행위: 보충완료 (사건 e 로 인가공증인 x 가 공증담당변호사를 보충한다)
-    act := fun w (x, a, e) => (∃ e2 y : Entity, ((«보충완료» w e2 x) ∧ («시간» w e2 a) ∧ («3개월이내» w e2 a))) }
+    act := fun w (x, a, e) => (∃ e2 y : Entity, ((«보충완료» w e2 x) ∧ («시간» w e2 a) ∧ (Quantity.span .le ({ months := 3 }) w e2 a))) }
 
 --| 공증인법 · L001275.A15_4.P1 · 규범 N1 (obligation)
 --| 제12조 자격 충족 요구
@@ -2109,7 +2080,7 @@ def A15_10.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 임명공증인 (x 는 임명공증인)
     subject := fun w (x, e, c, a) => («임명공증인» w x)
     --| 조건: 임명공증인 (x 는 임명공증인), 임명일후3개월이내 (임명일부터 3개월 이내에)
-    cond := fun w (x, e, c, a) => ((«임명공증인» w x) ∧ (Sym.evaluative2 "임명일부터 3개월 이내에" "L001275" w a e))
+    cond := fun w (x, e, c, a) => ((«임명공증인» w x) ∧ («임명일후□» (.bound .le (.period { months := 3 })) w a e))
     --| 행위: 직무교육받다 (x 가 사건 e 로 직무교육을 받는다), 직무교육 (c 는 공증인 직무교육 (법무부장관이 정하는 바에 따름))
     act := fun w (x, e, c, a) => (∃ e c : Entity, ((«직무교육받다/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («직무교육» w c))) }
 
@@ -2186,7 +2157,7 @@ def A18.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 임명장또는인가증 (x 는 임명장 또는 인가증), 임명공증인 (x 는 임명공증인), 인가공증인 (x 는 인가공증인)
     cond := fun w (x, i, e) => ((«임명장또는인가증» w i) ∧ ((«임명공증인» w x) ∨ («인가공증인» w x)) ∧ («받음» w x i))
     --| 행위: 납부 (사건 e 로 x 가 신원보증금을 냄), 신원보증금 (x 는 공증인이 내야 하는 신원보증금), 지방공소청 (x 는 소속 지방공소청), 소속 (x 는 y 에 소속됨)
-    act := fun w (x, i, e) => (∃ f c : Entity, ((«납부» w f x) ∧ Sym.«대상» w f c ∧ («신원보증금» w c) ∧ («지방공소청» w e) ∧ («소속» w x e) ∧ («기한15일이내» w i f))) }
+    act := fun w (x, i, e) => (∃ f c : Entity, ((«납부» w f x) ∧ Sym.«대상» w f c ∧ («신원보증금» w c) ∧ («지방공소청» w e) ∧ («소속» w x e) ∧ (Quantity.span .le ({ days := 15 }) w i f))) }
 
 --| 공증인법 · L001275.A18.P3 · 규범 N3 (obligation)
 --| 제1항 납부액이 제2항 금액에 미달해 보충명령을 받은 경우; 기한30일이내 는 명령을 받은 날부터 기산
@@ -2198,7 +2169,7 @@ def A18.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신원보증금 (x 는 공증인이 내야 하는 신원보증금), 보충명령 (사건 e 로 개체 x 가 보충을 명령받음), 부족액 (x 는 신원보증금의 부족액), 법무부령금액
     cond := fun w (x, i, m) => (∃ c d : Entity, ((«신원보증금» w c) ∧ («보충명령» w m x) ∧ («부족액» w d) ∧ Sym.«대상» w m d ∧ («법무부령금액» w c)))
     --| 행위: 납부 (사건 e 로 x 가 신원보증금을 냄)
-    act := fun w (x, i, m) => (∃ d : Entity, (∃ f : Entity, ((«납부» w f x) ∧ Sym.«대상» w f d ∧ («기한30일이내» w m f)))) }
+    act := fun w (x, i, m) => (∃ d : Entity, (∃ f : Entity, ((«납부» w f x) ∧ Sym.«대상» w f d ∧ (Quantity.span .le ({ days := 30 }) w m f)))) }
 
 --| 공증인법 · L001275.A18.P4 · 규범 N4 (prohibition)
 --| 신원보증금을 낼 때까지 직무 수행 금지
@@ -2221,7 +2192,7 @@ def A19.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신원보증금 (x 는 공증인이 내야 하는 신원보증금), 환급 (e 는 개체 i 를 환급하는 사건), 환급대상자 (x 는 신원보증금에 대한 권리를 가진 자), 권리 (x 는 권리 (법이 인정하는 이익을 누릴 힘))
     cond := fun w (x, i, y) => ((«신원보증금» w i) ∧ («환급» w x i) ∧ («환급대상자» w y) ∧ («권리» w y))
     --| 행위: 공고 (e 는 사건 c 를 내용으로 하여 자 y 에게 한 공고), 기간 (x 는 기간 (시점에서 시점까지)), 환급신청기간 (기간 p 는 신청 가능 기간이다)
-    act := fun w (x, i, y) => (∃ e c : Entity, ((«공고» w e c y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («기간» w c) ∧ (∃ auto7 : Entity, ((«6개월이내» w auto7) ∧ («환급신청기간» w c auto7))))) }
+    act := fun w (x, i, y) => (∃ e c : Entity, ((«공고» w e c y) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («기간» w c) ∧ (∃ auto7 : Entity, ((Quantity.denotes w auto7 (.bound .le (.period { months := 6 }))) ∧ («환급신청기간» w c auto7))))) }
 
 --| 공증인법 · L001275.A19.P2 · 규범 N2 (constitutive)
 --| 제1항 기간 경과 전 환급 금지
@@ -2601,7 +2572,7 @@ def A35.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공증인 (x 는 공증인)
     subject := fun w (x, i, c) => («공증인» w x)
     --| 조건: 증서 (x 는 재산에 관한 권리의 창설·이전·변경을 증명하는 문서), 작성 (x 는 증서 y 를 작성한다), 증인확인방법 (c 는 증인 x 의 주소·직업·성명·나이 또는 확인 방법 기재 사항)
-    cond := fun w (x, i, c) => ((«증서» w i) ∧ («작성» w x i) ∧ («증명있음27조2항» w c i) ∧ («증인확인방법» w c i))
+    cond := fun w (x, i, c) => ((«증서» w i) ∧ («작성» w x i) ∧ («증명있음□» (.ref "L001275.A27.P2") w c i) ∧ («증인확인방법» w c i))
     --| 행위: -
     act := fun w (x, i, c) => («기재» w x i c) }
 
@@ -2613,7 +2584,7 @@ def A35.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공증인 (x 는 공증인)
     subject := fun w (x, i, c) => («공증인» w x)
     --| 조건: 증서 (x 는 재산에 관한 권리의 창설·이전·변경을 증명하는 문서), 작성 (x 는 증서 y 를 작성한다), 급박사유기재 (사건 e 의 급박한 사유 c 를 기재)
-    cond := fun w (x, i, c) => ((«증서» w i) ∧ («작성» w x i) ∧ («급박27조3항» w i) ∧ («급박사유기재» w c i))
+    cond := fun w (x, i, c) => ((«증서» w i) ∧ («작성» w x i) ∧ («급박□» (.ref "L001275.A27.P3") w i) ∧ («급박사유기재» w c i))
     --| 행위: -
     act := fun w (x, i, c) => («기재» w x i c) }
 
@@ -2625,7 +2596,7 @@ def A35.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공증인 (x 는 공증인)
     subject := fun w (x, i, c) => («공증인» w x)
     --| 조건: 증서 (x 는 재산에 관한 권리의 창설·이전·변경을 증명하는 문서), 작성 (x 는 증서 y 를 작성한다), 제31조증명사유 (c 는 제31조제2항 증명이 있었을 때의 그 사유)
-    cond := fun w (x, i, c) => ((«증서» w i) ∧ («작성» w x i) ∧ («증명있음31조2항» w c i) ∧ («제31조증명사유» w c i))
+    cond := fun w (x, i, c) => ((«증서» w i) ∧ («작성» w x i) ∧ («증명있음□» (.ref "L001275.A31.P2") w c i) ∧ («□증명사유» (.ref "L001275.A31") w c i))
     --| 행위: -
     act := fun w (x, i, c) => («기재» w x i c) }
 
@@ -2855,7 +2826,7 @@ def A41.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공증인 (x 는 공증인)
     subject := fun w (x, g, e) => («공증인» w x)
     --| 조건: 제1항증서 (x 는 제41조제1항의 증서)
-    cond := fun w (x, g, e) => («제1항증서» w g)
+    cond := fun w (x, g, e) => («□증서» (.ref "L001275.A41.P1") w g)
     --| 행위: 취지기재 (사건 e 로 y 의 취지와 인가 연월일을 기재), 인가 (x 가 인가를 받았다 (y 는 인가 사건)), 소속지방공소청장 (y 는 x 의 소속 지방공소청장), 서명날인 (사건 e 로 문서 i 에 서명날인함)
     act := fun w (x, g, e) => (∃ e : Entity, ((«취지기재» w e g) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e g ∧ (∃ f c : Entity, ((«인가» w f c) ∧ («소속지방공소청장» w c x) ∧ («서명날인» w e g))))) }
 
@@ -3228,7 +3199,7 @@ def A56.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 유언서작성 (x 가 유언서를 작성하는 행위자 (공증인)), 허가 (y 가 사건 e 에 관하여 법무부장관 또는 소속 지방공소청장으로서 허가를 한 사건)
     cond := fun w (x, e, y) => ((«유언서작성» w x) ∧ (∃ e : Entity, (Sym.«행위자» w e x ∧ («허가» w e y))))
     --| 행위: 제16조적용 (제16조(직무집행구역)가 사건 e 의 대상 규정으로 적용됨)
-    act := fun w (x, e, y) => ¬ («제16조적용» w e x)
+    act := fun w (x, e, y) => ¬ («□적용» (.ref "L001275.A16") w e x)
     --| 면제: 법무부장관 (x 는 법무부장관), 소속지방공소청장 (y 는 x 의 소속 지방공소청장), 허가 (y 가 사건 e 에 관하여 법무부장관 또는 소속 지방공소청장으로서 허가를 한 사건)
     exempt := fun w (x, e, y) => ¬ (∃ y : Entity, ((«법무부장관» w y) ∨ ((«소속지방공소청장/1» w y) ∧ («허가» w e y)))) }
 
@@ -3242,7 +3213,7 @@ def A56.N2 : NormB (Entity × Entity) :=
     --| 조건: 유언서작성시 (사건 e 가 공증인의 유언서 작성 상황임)
     cond := fun w (x, e) => ((«유언서작성시» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 제17조3항본문적용 (제17조제3항 본문(사무소 직무수행)이 사건 e 의 대상 규정으로 적용됨)
-    act := fun w (x, e) => ¬ («제17조3항본문적용» w e x) }
+    act := fun w (x, e) => ¬ («□본문적용» (.ref "L001275.A17.P3") w e x) }
 
 --| 공증인법 · L001275.A56.P2 · 규범 N3 (constitutive)
 --| 병렬 2/2: 거절증서 작성 시 제27조~제31조 배제
@@ -3254,7 +3225,7 @@ def A56.N3 : NormB (Entity × Entity) :=
     --| 조건: 거절증서작성 (사건 e 가 공증인의 거절증서 작성 상황임)
     cond := fun w (x, e) => ((«거절증서작성» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 제27조내지31조적용 (제27조부터 제31조까지(촉탁인 확인 등)의 규정이 사건 e 의 대상 규정으로 적용됨)
-    act := fun w (x, e) => ¬ («제27조내지31조적용» w e x) }
+    act := fun w (x, e) => ¬ («□내지□적용» (.ref "L001275.A27") (.ref "L001275.A31") w e x) }
 
 --| 공증인법 · L001275.A56_2.P1 · 규범 N1 (permission)
 def A56_2.N1 : NormB (Entity × Entity) :=
@@ -3598,7 +3569,7 @@ def A64.N2 : NormB (Entity × Entity) :=
     --| 주체: 공증인 (x 는 공증인)
     subject := fun w (x, d) => («공증인» w x)
     --| 조건: 부속서류 (x 는 증서 y 의 부속 서류)
-    cond := fun w (x, d) => (∃ c : Entity, ((«제1항의경우» w c) ∧ («부속서류/1» w d)))
+    cond := fun w (x, d) => (∃ c : Entity, ((«□의경우» (.ref "L001275.A64.P1") w c) ∧ («부속서류/1» w d)))
     --| 행위: 준용 (규정 r 을 사건 a 에 준용)
     act := fun w (x, d) => (∃ e : Entity, ((«준용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d)) }
 
@@ -3645,11 +3616,11 @@ def A66_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 공증인 (x 는 공증인)
     subject := fun w (x, i) => («공증인» w x)
     --| 조건: 인증대상 (x 는 공증인의 인증을 받아야 하는 의사록), 법인의사록 (x 는 법인 등기 신청서류에 첨부되는 법인 총회 등의 의사록), 자본금10억미만 (x 회사의 자본금 총액이 10억원 미만이다), 발기설립 (x 는 상법 제295조제1항에 따라 발기설립하는 회사이다), 공법인, 경미사항
-    cond := fun w (x, i) => ((«인증대상» w i) ∧ («법인의사록» w i) ∧ («법인등기» w i) ∧ ¬ ((∃ y : Entity, ((«자본금10억미만» w i) ∧ («발기설립» w i))) ∨ («공법인» w i) ∨ («경미사항» w i)))
+    cond := fun w (x, i) => ((«인증대상» w i) ∧ («법인의사록» w i) ∧ («법인등기» w i) ∧ ¬ ((∃ y : Entity, ((«자본금□» (.bound .lt (.money 1000000000)) w i) ∧ («발기설립» w i))) ∨ («공법인» w i) ∨ («경미사항» w i)))
     --| 행위: 인증 (사건 e 로 증서 x 를 인증한다)
     act := fun w (x, i) => («인증» w x i)
     --| 면제: 발기설립 (x 는 상법 제295조제1항에 따라 발기설립하는 회사이다), 자본금10억미만 (x 회사의 자본금 총액이 10억원 미만이다), 공법인, 경미사항
-    exempt := fun w (x, i) => ((∃ y : Entity, ((«발기설립» w i) ∧ («자본금10억미만» w i))) ∨ («공법인» w i) ∨ («경미사항» w i)) }
+    exempt := fun w (x, i) => ((∃ y : Entity, ((«발기설립» w i) ∧ («자본금□» (.bound .lt (.money 1000000000)) w i))) ∨ («공법인» w i) ∨ («경미사항» w i)) }
 
 --| 공증인법 · L001275.A66_2.P2 · 규범 N2 (declaration)
 def A66_2.N2 : NormB (Entity × Entity × Entity) :=
@@ -3695,7 +3666,7 @@ def A66_2.N5 : NormB (Entity × Entity) :=
     --| 행위: -
     act := fun w (x, e) => True
     --| 면제: 허가 (y 가 사건 e 에 관하여 법무부장관 또는 소속 지방공소청장으로서 허가를 한 사건), 제16조적용배제 (사건 e 에 제16조(직무집행구역)가 적용되지 않는다)
-    exempt := fun w (x, e) => (∃ y : Entity, ((«허가» w e y) ∧ («제16조적용배제» w e))) }
+    exempt := fun w (x, e) => (∃ y : Entity, ((«허가» w e y) ∧ («□적용배제» (.ref "L001275.A16") w e))) }
 
 --| 공증인법 · L001275.A66_3.P1 · 규범 N1 (permission)
 --| 지정과 고시를 함께 가능으로 규정. 시설 기준은 위임
@@ -3869,7 +3840,7 @@ def A66_9.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지정공증인
     subject := fun w (x, j, w') => («지정공증인» w x)
     --| 조건: 보관전자문서 (d 는 지정공증인이 제66조의8제2항에 따라 보관하는 전자문서등이다)
-    cond := fun w (x, j, w') => ((«보관전자문서» w j) ∧ («제1항제2호정보제공» w x j))
+    cond := fun w (x, j, w') => ((«보관전자문서» w j) ∧ («□정보제공» (.ref "L001275.A66_9.P1.I2") w x j))
     --| 행위: 교부 (사건 e 로 서면 w 를 교부한다), 내용증명서면 (서면 w 는 전자문서등 d 의 내용을 증명하는 서면이다)
     act := fun w (x, j, w') => (∃ e : Entity, ((«교부» w e w') ∧ («내용증명서면» w w' j) ∧ Sym.«행위자» w e x)) }
 
@@ -3951,7 +3922,7 @@ def A67.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 공증인 (x 는 공증인)
     subject := fun w (x, e, c, a) => («공증인» w x)
     --| 조건: 제1항촉탁 (사건 e 가 제1항에 따른 대리 촉탁임)
-    cond := fun w (x, e, c, a) => («제1항촉탁» w a x)
+    cond := fun w (x, e, c, a) => («□촉탁» (.ref "L001275.A67.P1") w a x)
     --| 행위: 신고 (사건 e 는 사유를 소속 지방공소청장에게 신고하는 행위), 소속지방공소청장 (y 는 x 의 소속 지방공소청장), 사유통보 (사건 e 가 사유 c 를 알리는 행위), 지체없이 (행위 a 가 사건 e 보다 지체 없이 일어남)
     act := fun w (x, e, c, a) => (∃ e c : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto18 : Entity, ((«소속지방공소청장/1» w auto18) ∧ Sym.«상대방» w e auto18)) ∧ Sym.«내용» w e c ∧ («사유통보» w c a) ∧ (Sym.evaluative2 "지체 없이" "L001275.A67.P2" w a e))) }
 
@@ -4013,7 +3984,7 @@ def A69.N3 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제21조적용 (제21조(공증인의 제척)를 대리공증인 x 에 관하여 적용한다)
-    act := fun w x => (∃ auto19 : Entity, ((«제21조» w auto19) ∧ («제21조적용» w auto19 x))) }
+    act := fun w x => (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.ref "L001275.A21")) ∧ («□적용» (.ref "L001275.A21") w auto19 x))) }
 
 --| 공증인법 · L001275.A70 · 규범 N1 (obligation)
 --| 봉인 행위자는 지정 공무원 z 이며 의무 주체 x 는 지방공소청장; 필요성 인정은 기준시점 a 로 표현
@@ -4133,7 +4104,7 @@ def A77.N1 : NormB (Entity × Entity) :=
     --| 조건: 검사등기소장직무수행 (x 가 사건 e 로 공증인 직무를 수행하는 검사 또는 등기소장이다)
     cond := fun w (x, e) => («검사등기소장직무수행» w x e)
     --| 행위: 준용 (규정 r 을 사건 a 에 준용)
-    act := fun w (x, e) => ((∃ auto20 : Entity, ((«제72조» w auto20) ∧ («준용» w auto20 e))) ∧ (∃ auto21 : Entity, ((«제73조» w auto21) ∧ («준용» w auto21 e)))) }
+    act := fun w (x, e) => ((∃ auto20 : Entity, ((Quantity.denotes w auto20 (.ref "L001275.A72")) ∧ («준용» w auto20 e))) ∧ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.ref "L001275.A73")) ∧ («준용» w auto21 e)))) }
 
 --| 공증인법 · L001275.A77_2.P1 · 규범 N1 (power)
 --| 목적 조항 병렬 1/3; 수행 주체는 협회로 해석
@@ -4657,7 +4628,7 @@ def A85_5.N3 : NormB (Entity × Entity) :=
     --| 주체: 신원보증금 (x 는 공증인이 내야 하는 신원보증금)
     subject := fun w (x, i) => («신원보증금» w x)
     --| 조건: 신원보증금 (x 는 공증인이 내야 하는 신원보증금), 제19조제3항경우 (x 는 제19조제3항이 정하는 경우에 해당하는 사건)
-    cond := fun w (x, i) => ((«신원보증금» w x) ∧ ¬ («제19조제3항경우» w x))
+    cond := fun w (x, i) => ((«신원보증금» w x) ∧ ¬ («□경우» (.ref "L001275.A19.P3") w x))
     --| 행위: 우선충당 (보증금 x 가 다른 공과금·채권에 우선하여 과태료에 충당됨)
     act := fun w (x, i) => («우선충당» w x i) }
 
@@ -4767,7 +4738,8 @@ def A87.N1 : SanctionB :=
     --| 부과 요건: 표시기재 (x 가 y 에 공증인이라는 표시 또는 기재를 함), 공증인 (x 는 공증인), 이익목적 (x 가 이익을 얻을 목적을 가짐), 공증사무취급표시 (x 가 이익을 얻을 목적으로 공증사무를 취급한다는 표시 또는 기재를 함)
     trigger := fun w x => (∃ y : Entity, ((«표시기재» w x y) ∧ ¬ («공증인» w x) ∧ («이익목적» w x) ∧ («공증사무취급표시» w x y)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 공증인법 · L001275.A88 · 벌금 (필수, 법원)
 def A88.N1 : SanctionB :=
@@ -4777,7 +4749,8 @@ def A88.N1 : SanctionB :=
     --| 부과 요건: 공증담당변호사위반 (x 가 제66조의2제2항을 위반한 임명공증인 또는 인가공증인의 공증담당변호사)
     trigger := fun w x => («공증담당변호사위반» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 공증인법 · L001275.A90.P1 · 과태료 (필수, 지방공소청장)
 def A90.P1 : SanctionB :=
@@ -4787,7 +4760,8 @@ def A90.P1 : SanctionB :=
     --| 부과 요건: 거짓내용인식선서 (x 가 사서증서 또는 전자문서 c 의 내용이 거짓임을 알면서 선서함)
     trigger := fun w x => (∃ c : Entity, («거짓내용인식선서» w x c))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 3000000)))] }
 
 --| 공증인법 · L001275.A90.P2 · 과태료 (필수, 지방공소청장)
 def A90.P2 : SanctionB :=

@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010726
 open Lawlean Lawlean.Sym
 
-opaque «5년» : World → Entity → Prop
 opaque «강구/1» : World → Entity → Prop
 opaque «개선요구/1» : World → Entity → Prop
 opaque «공시/1» : World → Entity → Prop
@@ -98,6 +97,8 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의회» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «활용/1» : World → Entity → Prop
+
+opaque «지정취소후□» : Quantity.Value → World → Entity → Prop
 
 opaque «목적규정» : World → Entity → Prop
 
@@ -222,8 +223,6 @@ def «성능검사기준방법절차».delegated : Delegated Unit :=
 opaque «공무원» : World → Entity → Prop
 
 opaque «성능검사기관지정» : World → Entity → Entity → Prop
-
-opaque «지정취소후1년» : World → Entity → Prop
 
 opaque «지정신청» : World → Entity → Entity → Prop
 
@@ -1213,7 +1212,7 @@ def A6_3.N1 : NormB (Entity × Entity) :=
     --| 조건: 성능검사 (성능검사 (정의어))
     cond := fun w (x, y) => («성능검사» w y)
     --| 행위: 성능검사기관지정 (e 는 행정안전부장관이 x 를 성능검사기관으로 지정하는 행위), 지정취소 (행위 e 로 x 가 y 의 인증기관 지정을 취소함), 지정취소후1년 (x 의 지정 취소 후 1년이 지나지 아니함)
-    act := fun w (x, y) => (∃ e : Entity, ((«성능검사기관지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ ¬ (∃ f : Entity, ((«지정취소/1» w f) ∧ Sym.«대상» w f y ∧ («지정취소후1년» w f))))) }
+    act := fun w (x, y) => (∃ e : Entity, ((«성능검사기관지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ ¬ (∃ f : Entity, ((«지정취소/1» w f) ∧ Sym.«대상» w f y ∧ («지정취소후□» (.period { years := 1 }) w f))))) }
 
 --| 지진ㆍ화산재해대책법 · L010726.A6_3.P2 · 규범 N2 (obligation)
 --| 구비 요건은 delegation 참조
@@ -1769,7 +1768,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 행정안전부장관 (x 는 행정안전부장관)
     subject := fun w (x, y, e) => («행정안전부장관» w x)
     --| 조건: 행정안전부장관 (x 는 행정안전부장관), 공표 (사건 e 는 개체 y 의 공표), 국가지진위험지도 (내진설계 등에 활용하기 위하여 전국적인 지진구역을 정한 지진위험지도)
-    cond := fun w (x, y, e) => ((«행정안전부장관» w x) ∧ («공표/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («국가지진위험지도» w y) ∧ (∃ auto12 : Entity, ((«5년» w auto12) ∧ («타당성검토기한» w e auto12))))
+    cond := fun w (x, y, e) => ((«행정안전부장관» w x) ∧ («공표/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («국가지진위험지도» w y) ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.period { years := 5 })) ∧ («타당성검토기한» w e auto12))))
     --| 행위: 변경 (사건 e 는 개체 y 의 변경), 필요성인정 (변경의 필요가 있는 경우)
     act := fun w (x, y, e) => (∃ f : Entity, ((«변경/1» w f) ∧ Sym.«행위자» w f x ∧ Sym.«대상» w f y ∧ (OT.evaluative "필요한 경우" "L010726.A12.P2" w f))) }
 
@@ -2692,7 +2691,8 @@ def A28 : SanctionB :=
     --| 부과 요건: 토지출입방해 (x 는 제24조에 따른 토지 출입·일시 사용·장애물 변경이나 제거를 거부하거나 방해한 자), 정당사유 (정당한 사유)
     trigger := fun w x => ((«토지출입방해» w x) ∧ ¬ (OT.evaluative "정당한 사유" "L010726.A28" w x))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 지진ㆍ화산재해대책법 · L010726 · 과태료 (필수, 행정기관)
 def A29.P1.I1 : SanctionB :=

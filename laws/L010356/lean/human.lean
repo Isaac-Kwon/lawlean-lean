@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010356
 open Lawlean Lawlean.Sym
 
-opaque «2년이내» : World → Entity → Prop
 opaque «개시/1» : World → Entity → Prop
 opaque «과정» : World → Entity → Entity → Prop
 opaque «과태료» : World → Entity → Prop
@@ -54,6 +53,8 @@ opaque «포함» : World → Entity → Prop
 opaque «합의» : World → Entity → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 
+opaque «상시□» : Quantity.Value → World → Entity → Prop
+
 opaque «조건» : World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
@@ -89,8 +90,6 @@ opaque «근로자사용» : World → Entity → Entity → Prop
 opaque «동거친족만사용» : World → Entity → Prop
 
 opaque «가사사용인» : World → Entity → Prop
-
-opaque «상시4인이하» : World → Entity → Prop
 
 opaque «일부규정» : World → Entity → Prop
 def «일부규정».delegated : Delegated Unit :=
@@ -176,8 +175,6 @@ opaque «통상근로자비교2» : World → Entity → Entity → Prop
 
 opaque «차별처우종료» : World → Entity → Entity → Prop
 
-opaque «6개월경과» : World → Entity → Entity → Prop
-
 opaque «시정신청내용명시» : World → Entity → Entity → Prop
 
 opaque «절차방법정함» : World → Entity → Prop
@@ -255,10 +252,6 @@ opaque «서명날인» : World → Entity → Entity → Prop
 opaque «재판상화해효력» : World → Entity → Prop
 
 opaque «충분한의견청취» : World → Entity → Entity → Prop
-
-opaque «14일이내» : World → Entity → Entity → Prop
-
-opaque «60일이내» : World → Entity → Entity → Prop
 
 opaque «개시» : World → Entity → Entity → Prop
 
@@ -434,8 +427,6 @@ opaque «취업촉진대상» : World → Entity → Prop
 
 opaque «국가지자체» : World → Entity → Prop
 
-opaque «제16조위반» : World → Entity → Prop
-
 opaque «불리처우» : World → Entity → Entity → Prop
 
 opaque «단시간근로자위반» : World → Entity → Entity → Prop
@@ -556,7 +547,7 @@ def A3.N2 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => («행정청» w x)
     --| 조건: 상시4인이하 (x 는 상시 4인 이하의 근로자를 사용하는 사업 또는 사업장이다)
-    cond := fun w (x, y) => («상시4인이하» w y)
+    cond := fun w (x, y) => («상시□» (.bound .le (.count 4 "인")) w y)
     --| 행위: 적용 (x 에 이 법이 적용된다 (대상은 사업장·사용자 등)), 일부규정
     act := fun w (x, y) => (∃ e : Entity, ((«적용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (∃ auto2 : Entity, ((«일부규정» w auto2) ∧ Sym.«내용» w e auto2)))) }
 
@@ -580,7 +571,7 @@ def A4.N1 : NormB (Entity × Entity) :=
     --| 주체: 사용자 (x 는 고용 y 의 사용자)
     subject := fun w (x, i) => («사용자/1» w x)
     --| 조건: 기간제근로자 (x 는 기간제근로자), 사업완료기간 (기간 i 는 사업 완료 또는 특정 업무 완성에 필요하여 정해진 기간)
-    cond := fun w (x, i) => ((«기간제근로자» w i) ∧ ¬ (∃ c : Entity, («사업완료기간» w c i)) ∧ («2년이내» w i))
+    cond := fun w (x, i) => ((«기간제근로자» w i) ∧ ¬ (∃ c : Entity, («사업완료기간» w c i)) ∧ (Quantity.denotes w i (.bound .le (.period { years := 2 }))))
     --| 행위: 사용 (사용자 x 가 근로자 i 를 사용한다)
     act := fun w (x, i) => («사용» w x i)
     --| 면제: 사용 (사용자 x 가 근로자 i 를 사용한다)
@@ -701,11 +692,11 @@ def A9.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기간제근로자 (x 는 기간제근로자), 단시간근로자 (x 는 단시간근로자)
     subject := fun w (x, a, e) => ((«기간제근로자» w x) ∨ («단시간근로자» w x))
     --| 조건: 차별적처우 (x 는 제8조를 위반한 차별적 처우 행위(사용자가 기간제근로자·단시간근로자에 대해 한 차별)), 차별처우종료 (사건 a 의 차별적 처우가 시점 t 에 종료됨), 6개월경과 (시점 t 부터 시점 e 까지 6개월 이상 경과)
-    cond := fun w (x, a, e) => ((«차별적처우/2» w x a) ∧ ¬ (∃ t : Entity, ((«차별처우종료» w a t) ∧ («6개월경과» w t e))))
+    cond := fun w (x, a, e) => ((«차별적처우/2» w x a) ∧ ¬ (∃ t : Entity, ((«차별처우종료» w a t) ∧ (Quantity.span .ge ({ months := 6 }) w t e))))
     --| 행위: 시정신청 (x 는 제9조에 따른 차별적 처우 시정신청), 노동위원회 (x 는 노동위원회)
     act := fun w (x, a, e) => (∃ e : Entity, ((«시정신청» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«노동위원회» w auto4) ∧ Sym.«상대방» w e auto4))))
     --| 면제: 6개월경과 (시점 t 부터 시점 e 까지 6개월 이상 경과)
-    exempt := fun w (x, a, e) => (∃ t : Entity, («6개월경과» w t e)) }
+    exempt := fun w (x, a, e) => (∃ t : Entity, (Quantity.span .ge ({ months := 6 }) w t e)) }
 
 --| 기간제 및 단시간근로자 보호 등에 관한 법률 · L010356.A9.P2 · 규범 N2 (obligation)
 def A9.N2 : NormB (Entity × Entity × Entity) :=
@@ -818,7 +809,7 @@ def A11.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, i) => («조정또는중재신청» w i)
     --| 행위: 신청 (x 는 법원에 대한 신청), 14일이내 (사건 a 로부터 e 까지 14일 이내)
-    act := fun w (x, e, i) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («14일이내» w i e)))
+    act := fun w (x, e, i) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ days := 14 }) w i e)))
     --| 면제: 승낙있음 (노동위원회의 승낙이 있는 경우)
     exempt := fun w (x, e, i) => (OT.evaluative "노동위원회의 승낙이 있는 경우" "L010356.A11.P2" w x) }
 
@@ -842,7 +833,7 @@ def A11.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, i) => ((«조정절차개시» w i) ∨ («중재신청접수» w i))
     --| 행위: 60일이내 (사건 a 로부터 e 까지 60일 이내)
-    act := fun w (x, e, i) => (∃ e : Entity, ((«제시» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («60일이내» w i e)))
+    act := fun w (x, e, i) => (∃ e : Entity, ((«제시» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (Quantity.span .le ({ days := 60 }) w i e)))
     --| 면제: 사유없음 (특별한 사유가 없으면)
     exempt := fun w (x, e, i) => (OT.evaluative "특별한 사유가 없으면" "L010356.A11.P4" w i) }
 
@@ -1254,7 +1245,8 @@ def A22.S1 : SanctionB :=
     --| 부과 요건: 단시간근로자 (x 는 단시간근로자), 초과근로 (사건 k 는 근로자 i 가 소정근로시간을 초과하여 근로하는 것)
     trigger := fun w x => (∃ i k : Entity, ((«단시간근로자» w i) ∧ («초과근로» w k i) ∧ (Sym.NormB.violatedBy A6.N1 w (x, i, k))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 기간제 및 단시간근로자 보호 등에 관한 법률 · L010356.A24.P1 · 과태료 (필수, 고용노동부장관)
 def A24.P1 : SanctionB :=
@@ -1264,7 +1256,8 @@ def A24.P1 : SanctionB :=
     --| 부과 요건: 시정명령확정 (x 는 제14조에 따라 확정된 시정명령), 이행불응 (사용자 x 가 확정된 시정명령 c 를 이행하지 아니함 (사건 i)), 정당한이유없음 (정당한 이유 없이)
     trigger := fun w x => (∃ c : Entity, ((«시정명령확정» w c) ∧ («이행불응» w x c) ∧ (Sym.evaluative2 "정당한 이유 없이" "L010356.A24.P1" w x c)))
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 100000000)))] }
 
 --| 기간제 및 단시간근로자 보호 등에 관한 법률 · L010356.A24.P2.I1 · 과태료 (필수, 고용노동부장관)
 def A24.P2.I1 : SanctionB :=
@@ -1274,7 +1267,8 @@ def A24.P2.I1 : SanctionB :=
     --| 부과 요건: 이행상황요구불응 (사용자 x 가 고용노동부장관의 이행상황 제출요구(제15조제1항)에 따르지 아니함 (사건 i)), 정당한이유없음 (정당한 이유 없이)
     trigger := fun w x => (∃ i : Entity, ((«이행상황요구불응» w x i) ∧ (Sym.evaluative2 "정당한 이유 없이" "L010356.A24.P1" w x i)))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 기간제 및 단시간근로자 보호 등에 관한 법률 · L010356.A24.P2.I2 · 과태료 (필수, 고용노동부장관)
 def A24.P2.I2 : SanctionB :=
@@ -1284,7 +1278,8 @@ def A24.P2.I2 : SanctionB :=
     --| 부과 요건: 근로조건서면미명시 (사용자 x 가 제17조를 위반하여 근로조건을 서면으로 명시하지 아니함 (사건 i))
     trigger := fun w x => (∃ i : Entity, («근로조건서면미명시» w x i))
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 기간제 및 단시간근로자 보호 등에 관한 법률 · L010356 · 간주 «기간의 정함이 없는 근로계약을 체결한 근로자»
 def A4.P2 : Deeming :=

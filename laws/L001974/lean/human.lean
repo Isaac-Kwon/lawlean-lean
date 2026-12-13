@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001974
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
 opaque «군» : World → Entity → Prop
 opaque «기관단체임직원» : World → Entity → Prop
 opaque «도모» : World → Entity → Prop
@@ -19,6 +18,10 @@ opaque «제청/3» : World → Entity → Entity → Entity → Prop
 opaque «징수금받다/1» : World → Entity → Prop
 opaque «하부조직» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□자격» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «임기□» : Quantity.Value → World → Entity → Prop
 
 opaque «안보정책관리학술» : World → Entity → Prop
 
@@ -92,8 +95,6 @@ opaque «특별과정자격» : World → Entity → Prop
 def «특별과정자격».delegated : Delegated Unit :=
   { src := "L001974.A5.I3", instrument := "국방부장관", what := "특별과정 입학 자격 요건" }
 
-opaque «고등교육법제33조자격» : World → Entity → Prop
-
 opaque «대통령령위임기관» : World → Entity → Prop
 def «대통령령위임기관».delegated : Delegated Unit :=
   { src := "L001974.A5", instrument := "대통령령", what := "군·정부기관 외 입학 선발 기관 또는 단체의 지정" }
@@ -130,8 +131,6 @@ opaque «학위등록» : World → Entity → Entity → Prop
 
 opaque «학위종류결정» : World → Entity → Entity → Prop
 
-opaque «고등교육법제35조적용» : World → Entity → Entity → Prop
-
 opaque «공무원» : World → Entity → Prop
 
 opaque «두다» : World → Entity → Entity → Prop
@@ -153,8 +152,6 @@ opaque «교수부장» : World → Entity → Prop
 opaque «직무연수부장» : World → Entity → Prop
 
 opaque «제청» : World → Entity → Entity → Prop
-
-opaque «임기2년» : World → Entity → Prop
 
 opaque «장성급임명예외» : World → Entity → Prop
 
@@ -267,7 +264,7 @@ def A4.N2 : NormB (Entity) :=
     --| 조건: 기본과정 (x 는 국방대학교의 기본과정(학위를 수여하지 아니함))
     cond := fun w y => («기본과정» w y)
     --| 행위: 수업연한 (y 는 과정 x 의 수업연한)
-    act := fun w y => (∃ auto2 : Entity, ((«1년» w auto2) ∧ («수업연한» w y auto2))) }
+    act := fun w y => (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.period { years := 1 })) ∧ («수업연한» w y auto2))) }
 
 --| 국방대학교 설치법 · L001974.A4.P2 · 규범 N4 (declaration)
 --| 국방부장관이 정하는 것: 내용을 위임받은 결정
@@ -291,7 +288,7 @@ def A5.N1 : NormB (Entity × Entity) :=
     --| 조건: 선발됨 (x 는 기관 또는 단체 y 에서 선발된 사람), 기관 (x 는 국가·지방자치단체 등의 기관), 대통령령위임기관
     cond := fun w (x, y) => (∃ y : Entity, ((«선발됨» w x y) ∧ ((«군» w y) ∨ («기관» w y) ∨ («대통령령위임기관» w y))))
     --| 행위: 입학가능 (x 는 국방대학교에 입학할 수 있는 사람), 기본과정 (x 는 국방대학교의 기본과정(학위를 수여하지 아니함)), 기본과정자격, 학위과정 (x 는 국방대학교의 학위과정(학위를 수여함)), 고등교육법제33조자격, 학위과정자격, 특별과정 (x 는 국방대학교의 특별과정), 특별과정자격
-    act := fun w (x, y) => ((«입학가능» w x) ∧ ((«기본과정» w x) → («기본과정자격» w x)) ∧ ((«학위과정» w x) → ((«고등교육법제33조자격» w x) ∧ («학위과정자격» w x))) ∧ ((«특별과정» w x) → («특별과정자격» w x))) }
+    act := fun w (x, y) => ((«입학가능» w x) ∧ ((«기본과정» w x) → («기본과정자격» w x)) ∧ ((«학위과정» w x) → ((«□자격» (.ref "L000899.A33") w x) ∧ («학위과정자격» w x))) ∧ ((«특별과정» w x) → («특별과정자격» w x))) }
 
 --| 국방대학교 설치법 · L001974.A6.P1 · 규범 N1 (constitutive)
 --| 기본과정 교과의 내용 자격 규정
@@ -339,7 +336,7 @@ def A7.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 학위과정이수 (x 가 학위과정 p 를 마침), 학위 (l 은 학위)
     cond := fun w (x, p, l, e) => (∃ p : Entity, ((«학위과정이수» w p p) ∧ («학위» w l)))
     --| 행위: 학위수여 (사건 e 로 x 가 학위 l 을 수여함), 고등교육법제35조적용 (사건 e 의 학위 수여가 고등교육법 제35조에 따른 것임 (외부 참조))
-    act := fun w (x, p, l, e) => (∃ e : Entity, ((«학위수여» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e l ∧ («고등교육법제35조적용» w e l))) }
+    act := fun w (x, p, l, e) => (∃ e : Entity, ((«학위수여» w e x) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e l ∧ («□적용» (.ref "L000899.A35") w e l))) }
 
 --| 국방대학교 설치법 · L001974.A8.P1 · 규범 N1 (declaration)
 def A8.N1 : NormB (Entity × Entity) :=
@@ -407,7 +404,7 @@ def A8.N6 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 임기2년 (x 의 임기는 2년이다)
-    act := fun w x => («임기2년» w x)
+    act := fun w x => («임기□» (.period { years := 2 }) w x)
     --| 면제: 장성급임명예외 (x 는 장성급 장교를 부총장·대학원장·교수부장으로 임명하는 경우이다)
     exempt := fun w x => («장성급임명예외» w x) }
 

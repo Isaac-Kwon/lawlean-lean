@@ -1,76 +1,36 @@
 {
  "entries": [
   {
-   "ident": "T12sigan",
-   "term": "<<12시간>>"
-  },
-  {
-   "ident": "T12siganbeomwi",
-   "term": "<<12시간범위>>"
-  },
-  {
-   "ident": "T15ilinae",
-   "term": "<<15일이내>>"
-  },
-  {
-   "ident": "T19seihusonyeongyodososuyong",
-   "term": "<<19세이후소년교도소수용>>"
-  },
-  {
-   "ident": "T23sejeon",
-   "term": "<<23세전>>"
-  },
-  {
-   "ident": "T24siganinae",
-   "term": "<<24시간이내>>"
-  },
-  {
-   "ident": "T2nyeongyeonggwa",
-   "term": "<<2년경과>>"
-  },
-  {
-   "ident": "T3gaewol",
-   "term": "<<3개월>>"
-  },
-  {
-   "ident": "T3il",
-   "term": "<<3일>>"
-  },
-  {
-   "ident": "T3ilchogwa",
-   "term": "<<3일초과>>"
-  },
-  {
-   "ident": "T40sigan",
-   "term": "<<40시간>>"
-  },
-  {
-   "ident": "T52sigan",
-   "term": "<<52시간>>"
-  },
-  {
-   "ident": "T5myeong",
-   "term": "<<5명>>"
-  },
-  {
-   "ident": "T6gaewolinae",
-   "term": "<<6개월이내>>"
-  },
-  {
-   "ident": "T7myeong",
-   "term": "<<7명>>"
-  },
-  {
-   "ident": "T7ilbeomwiyeonjang",
-   "term": "<<7일범위연장>>"
-  },
-  {
-   "ident": "T8sigan",
-   "term": "<<8시간>>"
-  },
-  {
    "ident": "T",
    "term": "<<T>>"
+  },
+  {
+   "ident": "QBeomwi",
+   "term": "<<□범위>>"
+  },
+  {
+   "ident": "QBeomwiyeonjang",
+   "term": "<<□범위연장>>"
+  },
+  {
+   "ident": "QYeoe",
+   "term": "<<□예외>>"
+  },
+  {
+   "ident": "QIhusonyeongyodososuyong",
+   "term": "<<□이후소년교도소수용>>"
+  },
+  {
+   "ident": "QJeon",
+   "term": "<<□전>>"
+  },
+  {
+   "ident": "QCheobun",
+   "term": "<<□처분>>"
+  },
+  {
+   "ident": "QHaengwi",
+   "term": "<<□행위>>"
   },
   {
    "ident": "Gaseokbang",
@@ -419,6 +379,10 @@
   {
    "ident": "Gonggo",
    "term": "<<공고>>"
+  },
+  {
+   "ident": "GonggohuQ",
+   "term": "<<공고후□>>"
   },
   {
    "ident": "Gongmuwon",
@@ -873,8 +837,8 @@
    "term": "<<규정사항>>"
   },
   {
-   "ident": "Geungeoje1hang",
-   "term": "<<근거제1항>>"
+   "ident": "GeungeoQ",
+   "term": "<<근거□>>"
   },
   {
    "ident": "Geunrouiyokgochwi",
@@ -941,8 +905,8 @@
    "term": "<<기간>>"
   },
   {
-   "ident": "Gigan1nyeongyeonggwa",
-   "term": "<<기간1년경과>>"
+   "ident": "GiganQGyeonggwa",
+   "term": "<<기간□경과>>"
   },
   {
    "ident": "Gigwan",
@@ -1009,8 +973,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan5nyeonmada",
-   "term": "<<기한5년마다>>"
+   "ident": "GihanQMada",
+   "term": "<<기한□마다>>"
   },
   {
    "ident": "Naigeonganggoryeo",
@@ -1243,10 +1207,6 @@
   {
    "ident": "Matgijianiham",
    "term": "<<맡기지아니함>>"
-  },
-  {
-   "ident": "Maenyeon1hoeisang",
-   "term": "<<매년1회이상>>"
   },
   {
    "ident": "Maejusiloeundong",
@@ -2017,8 +1977,8 @@
    "term": "<<생활용품>>"
   },
   {
-   "ident": "Saenghu18gaewolinae",
-   "term": "<<생후18개월이내>>"
+   "ident": "SaenghuQ",
+   "term": "<<생후□>>"
   },
   {
    "ident": "Seoryudodal",
@@ -2047,6 +2007,10 @@
   {
    "ident": "Seokbangilsijijeong1",
    "term": "<<석방일시지정/1>>"
+  },
+  {
+   "ident": "SeokbanghuQ",
+   "term": "<<석방후□>>"
   },
   {
    "ident": "Seonjeonggijun",
@@ -2965,10 +2929,6 @@
    "term": "<<의결/1>>"
   },
   {
-   "ident": "Uiryobeopje27joyeoe",
-   "term": "<<의료법제27조예외>>"
-  },
-  {
    "ident": "Uiryoseolbigijunwiim",
    "term": "<<의료설비기준위임>>"
   },
@@ -3549,20 +3509,8 @@
    "term": "<<정하다>>"
   },
   {
-   "ident": "Je108jo14hocheobun",
-   "term": "<<제108조14호처분>>"
-  },
-  {
-   "ident": "Je134johaengwi",
-   "term": "<<제134조행위>>"
-  },
-  {
    "ident": "Je1hangpansageomsaoesaram",
    "term": "<<제1항판사검사외사람>>"
-  },
-  {
-   "ident": "Je97josayu",
-   "term": "<<제97조사유>>"
   },
   {
    "ident": "Jeoesayu",
@@ -4577,8 +4525,8 @@
    "term": "<<형>>"
   },
   {
-   "ident": "Hyeonggi3bunui1gyeonggwa",
-   "term": "<<형기3분의1경과>>"
+   "ident": "HyeonggiQGyeonggwa",
+   "term": "<<형기□경과>>"
   },
   {
    "ident": "Hyeonggigyeonggwa",
@@ -4625,8 +4573,8 @@
    "term": "<<형사피의자또는피고인>>"
   },
   {
-   "ident": "Hyeongjiphaenggigan6gaewolisang",
-   "term": "<<형집행기간6개월이상>>"
+   "ident": "HyeongjiphaenggiganQ",
+   "term": "<<형집행기간□>>"
   },
   {
    "ident": "Hyeongjiphaenggigansanip",

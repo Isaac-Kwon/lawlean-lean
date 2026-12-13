@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001595
 open Lawlean Lawlean.Sym
 
-opaque T2wol20il : World → Entity → Prop
-opaque T3wol10il : World → Entity → Prop
 opaque Gak : World → Entity → Prop
 opaque Gakjunganggwanseouijang : World → Entity → Prop
 opaque Gamsabangbeop3 : World → Entity → Entity → Entity → Prop
@@ -59,21 +57,6 @@ opaque Jeokyongbaeje1 : World → Entity → Prop
 opaque Jeonhwan : World → Entity → Entity → Prop
 opaque Jeongbigijunjeokyong : World → Entity → Entity → Prop
 opaque Jeongsuchaekjeong3 : World → Entity → Entity → Entity → Prop
-opaque Je10jo : World → Entity → Prop
-opaque Je12jo : World → Entity → Prop
-opaque Je13jo : World → Entity → Prop
-opaque Je24jo : World → Entity → Prop
-opaque Je26jo : World → Entity → Prop
-opaque Je27jo : World → Entity → Prop
-opaque Je30jo : World → Entity → Prop
-opaque Je31jo : World → Entity → Prop
-opaque Je42jo : World → Entity → Prop
-opaque Je45jo : World → Entity → Prop
-opaque Je48jo : World → Entity → Prop
-opaque Je49jo : World → Entity → Prop
-opaque Je7jo : World → Entity → Prop
-opaque Je8jo : World → Entity → Prop
-opaque Je9jo : World → Entity → Prop
 opaque Jechul2 : World → Entity → Entity → Prop
 opaque Johoejung3 : World → Entity → Entity → Entity → Prop
 opaque Junyong : World → Entity → Entity → Prop
@@ -1013,21 +996,21 @@ def A21.N2 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, r, e) => (Junganggwanseouijang w x)
     cond := fun w (x, r, e) => ((Mulpumgwanriunyongbogoseo w r) ∧ (Sogwanmulpum w r x))
-    act := fun w (x, r, e) => (∃ e : Entity, ((Jechul w e) ∧ Sym.Actor w e x ∧ (∃ auto8 : Entity, ((Jodalcheongjang w auto8) ∧ Sym.Recipient w e auto8)) ∧ Sym.Object w e r ∧ (∃ auto9 : Entity, ((T2wol20il w auto9) ∧ (Gihan w e auto9))))) }
+    act := fun w (x, r, e) => (∃ e : Entity, ((Jechul w e) ∧ Sym.Actor w e x ∧ (∃ auto8 : Entity, ((Jodalcheongjang w auto8) ∧ Sym.Recipient w e auto8)) ∧ Sym.Object w e r ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.dayOfYear 2 20)) ∧ (Gihan w e auto9))))) }
 
 def A21.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L001595.A21.P3"
     kind := .obligation
     subject := fun w (x, r, e) => (Jodalcheongjang w x)
     cond := fun w (x, r, e) => (∃ e0 : Entity, (∃ r : Entity, ((Mulpumgwanriunyongbogoseo w r) ∧ (Jechul2 w e0 r))))
-    act := fun w (x, r, e) => (∃ e : Entity, ((Tonghap1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e r ∧ (∃ auto10 : Entity, ((T3wol10il w auto10) ∧ (Gihan w e auto10))))) }
+    act := fun w (x, r, e) => (∃ e : Entity, ((Tonghap1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e r ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.dayOfYear 3 10)) ∧ (Gihan w e auto10))))) }
 
 def A21.N4 : NormB (Entity × Entity) :=
   { src := "L001595.A21.P4"
     kind := .obligation
     subject := fun w (x, r) => (Jodalcheongjang w x)
     cond := fun w (x, r) => (Mulpumgwanriunyongbogoseo w r)
-    act := fun w (x, r) => (∃ e : Entity, ((Jechul w e) ∧ Sym.Actor w e x ∧ (∃ auto11 : Entity, ((Jaejeonggyeongjebujanggwan w auto11) ∧ Sym.Recipient w e auto11)) ∧ Sym.Object w e r ∧ (∃ auto12 : Entity, ((T3wol10il w auto12) ∧ (Gihan w e auto12))))) }
+    act := fun w (x, r) => (∃ e : Entity, ((Jechul w e) ∧ Sym.Actor w e x ∧ (∃ auto11 : Entity, ((Jaejeonggyeongjebujanggwan w auto11) ∧ Sym.Recipient w e auto11)) ∧ Sym.Object w e r ∧ (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.dayOfYear 3 10)) ∧ (Gihan w e auto12))))) }
 
 def A22.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L001595.A22.P1"
@@ -1326,7 +1309,7 @@ def A47.N1 : NormB (Entity) :=
     kind := .power
     subject := fun w x => (Junyongdaesang w x)
     cond := fun w x => ((Mulpumoedongsan w x) ∧ ((Gitakdongsan w x) ∨ (Jeunggeomuldongsan w x) ∨ (Apsuapryudongsan w x) ∨ (Junganggwanseojangjijeongdongsan w x)))
-    act := fun w x => ((∃ auto15 : Entity, ((Je7jo w auto15) ∧ (Junyong w x auto15))) ∧ (∃ auto16 : Entity, ((Je8jo w auto16) ∧ (Junyong w x auto16))) ∧ (∃ auto17 : Entity, ((Je9jo w auto17) ∧ (Junyong w x auto17))) ∧ (∃ auto18 : Entity, ((Je10jo w auto18) ∧ (Junyong w x auto18))) ∧ (∃ auto19 : Entity, ((Je12jo w auto19) ∧ (Junyong w x auto19))) ∧ (∃ auto20 : Entity, ((Je13jo w auto20) ∧ (Junyong w x auto20))) ∧ (∃ auto21 : Entity, ((Je24jo w auto21) ∧ (Junyong w x auto21))) ∧ (∃ auto22 : Entity, ((Je26jo w auto22) ∧ (Junyong w x auto22))) ∧ (∃ auto23 : Entity, ((Je27jo w auto23) ∧ (Junyong w x auto23))) ∧ (∃ auto24 : Entity, ((Je30jo w auto24) ∧ (Junyong w x auto24))) ∧ (∃ auto25 : Entity, ((Je31jo w auto25) ∧ (Junyong w x auto25))) ∧ (∃ auto26 : Entity, ((Je42jo w auto26) ∧ (Junyong w x auto26))) ∧ (∃ auto27 : Entity, ((Je45jo w auto27) ∧ (Junyong w x auto27))) ∧ (∃ auto28 : Entity, ((Je48jo w auto28) ∧ (Junyong w x auto28))) ∧ (∃ auto29 : Entity, ((Je49jo w auto29) ∧ (Junyong w x auto29)))) }
+    act := fun w x => ((∃ auto15 : Entity, ((Quantity.denotes w auto15 (.ref "L001595.A7")) ∧ (Junyong w x auto15))) ∧ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.ref "L001595.A8")) ∧ (Junyong w x auto16))) ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.ref "L001595.A9")) ∧ (Junyong w x auto17))) ∧ (∃ auto18 : Entity, ((Quantity.denotes w auto18 (.ref "L001595.A10")) ∧ (Junyong w x auto18))) ∧ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.ref "L001595.A12")) ∧ (Junyong w x auto19))) ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.ref "L001595.A13")) ∧ (Junyong w x auto20))) ∧ (∃ auto21 : Entity, ((Quantity.denotes w auto21 (.ref "L001595.A24")) ∧ (Junyong w x auto21))) ∧ (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.ref "L001595.A26")) ∧ (Junyong w x auto22))) ∧ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.ref "L001595.A27")) ∧ (Junyong w x auto23))) ∧ (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.ref "L001595.A30")) ∧ (Junyong w x auto24))) ∧ (∃ auto25 : Entity, ((Quantity.denotes w auto25 (.ref "L001595.A31")) ∧ (Junyong w x auto25))) ∧ (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.ref "L001595.A42")) ∧ (Junyong w x auto26))) ∧ (∃ auto27 : Entity, ((Quantity.denotes w auto27 (.ref "L001595.A45")) ∧ (Junyong w x auto27))) ∧ (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.ref "L001595.A48")) ∧ (Junyong w x auto28))) ∧ (∃ auto29 : Entity, ((Quantity.denotes w auto29 (.ref "L001595.A49")) ∧ (Junyong w x auto29)))) }
 
 def A48.N1 : NormB (Entity × Entity) :=
   { src := "L001595.A48"

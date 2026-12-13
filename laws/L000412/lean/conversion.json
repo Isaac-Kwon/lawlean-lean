@@ -1,36 +1,36 @@
 {
  "entries": [
   {
-   "ident": "T1nyeon",
-   "term": "<<1년>>"
+   "ident": "Q",
+   "term": "<<□>>"
   },
   {
-   "ident": "T2nyeon",
-   "term": "<<2년>>"
+   "ident": "QSayudongmul",
+   "term": "<<□사유동물>>"
   },
   {
-   "ident": "T300miteoinae",
-   "term": "<<300미터이내>>"
+   "ident": "QWiban",
+   "term": "<<□위반>>"
   },
   {
-   "ident": "T30iljeon",
-   "term": "<<30일전>>"
+   "ident": "QWibanja",
+   "term": "<<□위반자>>"
   },
   {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
+   "ident": "QJeon",
+   "term": "<<□전>>"
   },
   {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
+   "ident": "QJugi",
+   "term": "<<□주기>>"
   },
   {
-   "ident": "T5nyeonjugi",
-   "term": "<<5년주기>>"
+   "ident": "QJihwi",
+   "term": "<<□지휘>>"
   },
   {
-   "ident": "T6gaewol",
-   "term": "<<6개월>>"
+   "ident": "QCheonggu",
+   "term": "<<□청구>>"
   },
   {
    "ident": "Gaseokbang",
@@ -2157,16 +2157,8 @@
    "term": "<<상속>>"
   },
   {
-   "ident": "Sangsoksuryeonghu3gaewol",
-   "term": "<<상속수령후3개월>>"
-  },
-  {
    "ident": "Sangsokin",
    "term": "<<상속인>>"
-  },
-  {
-   "ident": "Sangsokinje74johaedang",
-   "term": "<<상속인제74조해당>>"
   },
   {
    "ident": "Sangyeong",
@@ -2559,6 +2551,14 @@
   {
    "ident": "Singo4",
    "term": "<<신고/4>>"
+  },
+  {
+   "ident": "SingogihanQ",
+   "term": "<<신고기한□>>"
+  },
+  {
+   "ident": "SingogihanQ11",
+   "term": "<<신고기한□/1.1>>"
   },
   {
    "ident": "Singodaesang",
@@ -3041,16 +3041,8 @@
    "term": "<<원칙준수>>"
   },
   {
-   "ident": "Wolryeong12gaewolmiman",
-   "term": "<<월령12개월미만>>"
-  },
-  {
-   "ident": "Wolryeong2gaewolmiman",
-   "term": "<<월령2개월미만>>"
-  },
-  {
-   "ident": "Wolryeong3gaewolisang",
-   "term": "<<월령3개월이상>>"
+   "ident": "WolryeongQ",
+   "term": "<<월령□>>"
   },
   {
    "ident": "Wiban",
@@ -3773,34 +3765,6 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je10jowiban",
-   "term": "<<제10조위반>>"
-  },
-  {
-   "ident": "Je1hangjihwi",
-   "term": "<<제1항지휘>>"
-  },
-  {
-   "ident": "Je1hangcheonggu",
-   "term": "<<제1항청구>>"
-  },
-  {
-   "ident": "Je1ho",
-   "term": "<<제1호>>"
-  },
-  {
-   "ident": "Je34jo1hangsayudongmul",
-   "term": "<<제34조1항사유동물>>"
-  },
-  {
-   "ident": "Je37jo4hangwiban",
-   "term": "<<제37조4항위반>>"
-  },
-  {
-   "ident": "Je37jo4hangwiban1",
-   "term": "<<제37조4항위반/1>>"
-  },
-  {
    "ident": "Jegong",
    "term": "<<제공>>"
   },
@@ -4271,6 +4235,10 @@
   {
    "ident": "Cheobunwibaninji",
    "term": "<<처분위반인지>>"
+  },
+  {
+   "ident": "CheobunilQ",
+   "term": "<<처분일□>>"
   },
   {
    "ident": "Cheobunjeolcha",
@@ -4815,6 +4783,10 @@
   {
    "ident": "Hyeongseongohwakjeong",
    "term": "<<형선고확정>>"
+  },
+  {
+   "ident": "HyeonghwakjeonghuQ",
+   "term": "<<형확정후□>>"
   },
   {
    "ident": "Hoseon",

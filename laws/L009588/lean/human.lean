@@ -94,8 +94,6 @@ opaque «지정주체» : World → Entity → Entity → Prop
 
 opaque «산림청장» : World → Entity → Prop
 
-opaque «제6조참조» : World → Entity → Prop
-
 opaque «법률» : World → Entity → Prop
 
 opaque «우선적용» : World → Entity → Entity → Prop
@@ -943,7 +941,8 @@ def A17.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => («위반» w x)
     capOk := fun w x m => (True → m ≤ 70000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 70000000))), ("징역", (.bound .le (.period { years := 7 })))] }
 
 --| 백두대간 보호에 관한 법률 · L009588.A17.P2 · 형벌 (필수, 법원)
 def A17.P2 : SanctionB :=
@@ -953,7 +952,8 @@ def A17.P2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => («위반» w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 백두대간 보호에 관한 법률 · L009588 · 간주 «사업인정 및 사업인정의 고시가 있는 것»
 def A13.P2 : Deeming :=

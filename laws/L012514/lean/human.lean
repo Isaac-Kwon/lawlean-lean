@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012514
 open Lawlean Lawlean.Sym
 
-opaque «2주전» : World → Entity → Entity → Prop
 opaque «개별적» : World → Entity → Prop
 opaque «개설/1» : World → Entity → Prop
 opaque «검사보고서송부/1» : World → Entity → Prop
@@ -136,16 +135,7 @@ opaque «전환» : World → Entity → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
 opaque «정보제공요청/1» : World → Entity → Prop
 opaque «정보통신망운영» : World → Entity → Prop
-opaque «제1항에따라전자등록업허가를받으려는자» : World → Entity → Prop
-opaque «제20조1항3호» : World → Entity → Prop
-opaque «제37조» : World → Entity → Prop
-opaque «제39조» : World → Entity → Prop
-opaque «제40조» : World → Entity → Prop
-opaque «제41조1항» : World → Entity → Prop
-opaque «제42조» : World → Entity → Prop
 opaque «제43조3항4항» : World → Entity → Prop
-opaque «제48조» : World → Entity → Prop
-opaque «제63조» : World → Entity → Prop
 opaque «제외» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «조건변경요청/1» : World → Entity → Prop
@@ -191,6 +181,18 @@ opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «확보» : World → Entity → Prop
 opaque «흠결보완기간» : World → Entity → Prop
 
+opaque «□관리대상» : Quantity.Value → World → Entity → Prop
+opaque «□대상» : Quantity.Value → World → Entity → Prop
+opaque «□사항» : Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□에따라전자등록업허가를받으려는자» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□통지수령» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+
+opaque «제7호요건» : World → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «사채» : World → Entity → Entity → Prop
@@ -214,8 +216,6 @@ opaque «본법정함» : World → Entity → Prop
 opaque «전자등록업허가» : World → Entity → Entity → Prop
 
 opaque «영업행위» : World → Entity → Entity → Prop
-
-opaque «제14조업무» : World → Entity → Prop
 
 opaque «허가업무단위구성» : World → Entity → Entity → Prop
 
@@ -294,8 +294,6 @@ opaque «허가요건» : World → Entity → Prop
 opaque «전자등록업허가업무단위추가» : World → Entity → Entity → Prop
 
 opaque «변경허가» : World → Entity → Entity → Prop
-
-opaque «제7조적용» : World → Entity → Prop
 
 opaque «전자등록업허가업무단위» : World → Entity → Prop
 
@@ -437,8 +435,6 @@ opaque «주식회사» : World → Entity → Prop
 
 opaque «발행인계좌관리기관등록» : World → Entity → Prop
 
-opaque «제19조해당» : World → Entity → Prop
-
 opaque «등록요건충족» : World → Entity → Entity → Prop
 
 opaque «상법주식회사» : World → Entity → Prop
@@ -488,8 +484,6 @@ def «등록절차사항».delegated : Delegated Unit :=
 opaque «등록» : World → Entity → Entity → Prop
 
 opaque «등록이후영업» : World → Entity → Entity → Prop
-
-opaque «제7호요건» : World → Entity → Prop
 
 opaque «완화요건» : World → Entity → Entity → Prop
 def «완화요건».delegated : Delegated Unit :=
@@ -635,8 +629,6 @@ opaque «계좌관리기관등자기계좌개설» : World → Entity → Entity
 
 opaque «자기계좌부작성» : World → Entity → Entity → Prop
 
-opaque «제22조제2항사항» : World → Entity → Prop
-
 opaque «분산원장등고객계좌부» : World → Entity → Prop
 
 opaque «전자등록기재» : World → Entity → Entity → Prop
@@ -652,8 +644,6 @@ def «관리기준».delegated : Delegated Unit :=
 opaque «관리» : World → Entity → Entity → Prop
 
 opaque «신용정보보호특칙적용» : World → Entity → Prop
-
-opaque «제1항관리대상» : World → Entity → Prop
 
 opaque «관공서촉탁» : World → Entity → Entity → Prop
 
@@ -748,8 +738,6 @@ def «계좌간대체허용사유».delegated : Delegated Unit :=
 opaque «신청방법절차» : World → Prop
 def «신청방법절차».delegated : Delegated Unit :=
   { src := "L012514.A30.P3", instrument := "대통령령", what := "제1항·제2항 계좌간 대체 전자등록의 신청 및 방법과 절차" }
-
-opaque «제29조해당» : World → Entity → Prop
 
 opaque «전자등록계좌부» : World → Entity → Prop
 
@@ -1010,8 +998,6 @@ opaque «따름» : World → Entity → Entity → Prop
 opaque «사실» : World → Entity → Prop
 
 opaque «업무수행불능사유» : World → Entity → Entity → Prop
-
-opaque «제2항통지수령» : World → Entity → Entity → Prop
 
 opaque «파산» : World → Entity → Prop
 
@@ -1285,8 +1271,6 @@ opaque «증서표시권리» : World → Entity → Entity → Prop
 
 opaque «보관조건충족» : World → Entity → Entity → Prop
 
-opaque «제36조1항대상» : World → Entity → Prop
-
 opaque «법원» : World → Entity → Prop
 
 opaque «대법원» : World → Entity → Prop
@@ -1427,7 +1411,7 @@ def A4.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, e) => True
     --| 조건: 제14조업무 (전자등록기관이 정관에 따라 수행하는 업무), 전자등록업허가 (y 는 x 에게 허가된 전자등록업(변경허가 포함)이다)
-    cond := fun w (x, y, e) => ((«제14조업무» w y) ∧ ¬ (∃ h : Entity, («전자등록업허가» w h x)))
+    cond := fun w (x, y, e) => ((«□업무» (.ref "L012514.A14") w y) ∧ ¬ (∃ h : Entity, («전자등록업허가» w h x)))
     --| 행위: 영업행위 (x 가 y 를 영업으로 수행하는 행위)
     act := fun w (x, y, e) => (∃ e : Entity, ((«영업행위» w e x) ∧ Sym.«대상» w e y)) }
 
@@ -1449,7 +1433,7 @@ def A5.N2 : NormB (Entity × Entity) :=
   { src := "L012514.A5.P2"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, i) => («제1항에따라전자등록업허가를받으려는자» w x)
+    subject := fun w (x, i) => («□에따라전자등록업허가를받으려는자» (.ref "L012514.A5.P1") w x)
     --| 조건: -
     cond := fun w (x, i) => («허가받으려» w x)
     --| 행위: 허가요건충족 (x 가 허가요건 y 를 갖춘다), 상법주식회사 (x 는 「상법」에 따른 주식회사), 자기자본충분 (x 가 갖춘 자기자본 금액 y 가 대통령령 기준을 충족), 사업계획타당건전 (x 의 사업계획이 타당하고 건전하다), 권리자보호가능 (x 에서 권리자 보호가 가능하다), 인력설비충분 (x 가 전자등록업 수행에 충분한 인력·설비를 갖춘다), 정관업무규정적합 (x 의 정관 및 전자등록업무규정이 법령에 적합하고 업무 수행에 충분하다), 임원지배구조적합 (x 의 임원이 금융회사 지배구조법 제5조제1항·제2항에 적합), 대주주건전 (x 의 대주주가 출자능력·재무상태·사회적 신용을 갖춤), 사회적신용 (x 가 대통령령으로 정하는 사회적 신용을 갖춤), 이해상충방지체계구축 (x 가 이해상충방지체계를 구축하고 있다)
@@ -1622,7 +1606,7 @@ def A9.N2 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 제7조적용 (이 경우 제7조(예비허가)가 적용됨)
-    act := fun w x => («제7조적용» w x) }
+    act := fun w x => («□적용» (.ref "L012514.A7") w x) }
 
 --| 주식ㆍ사채 등의 전자등록에 관한 법률 · L012514.A10 · 규범 N1 (prohibition)
 --| 금지 행위의 대상 명칭은 증권등록·등록결제 또는 유사명칭
@@ -1978,7 +1962,7 @@ def A19_2.N1 : NormB (Entity) :=
     --| 행위: 등록 (x 가 y 로 등록된 상태), 금융위원회 (x 는 금융위원회)
     act := fun w x => (∃ e b : Entity, ((«등록/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ («금융위원회» w b)))
     --| 면제: 제19조해당 (x 는 제19조제1호부터 제6호까지 및 제7호·제8호에 해당하는 자)
-    exempt := fun w x => («제19조해당» w x) }
+    exempt := fun w x => («□해당» (.ref "L012514.A19") w x) }
 
 --| 주식ㆍ사채 등의 전자등록에 관한 법률 · L012514.A19_2.P2 · 규범 N2 (obligation)
 --| 각 호의 요건을 모두 갖출 것
@@ -2323,7 +2307,7 @@ def A23.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 계좌관리기관등자기계좌개설 (사건 e 로 x 가 전자등록기관에 계좌관리기관등 자기계좌를 개설함)
     cond := fun w (y, e, c) => (∃ x : Entity, ((«계좌관리기관등» w x) ∧ («계좌관리기관등자기계좌개설» w e x)))
     --| 행위: 자기계좌부작성 (사건 e 로 전자등록기관 x 가 계좌관리기관등 자기계좌부를 작성함), 등록사항, 제22조제2항사항 (c 는 제22조제2항제2호부터 제6호까지의 규정에 따른 사항)
-    act := fun w (y, e, c) => (∃ c : Entity, ((«자기계좌부작성» w e y) ∧ («등록사항» w c e) ∧ («제22조제2항사항» w c))) }
+    act := fun w (y, e, c) => (∃ c : Entity, ((«자기계좌부작성» w e y) ∧ («등록사항» w c e) ∧ («□사항» (.ref "L012514.A22.P2") w c))) }
 
 --| 주식ㆍ사채 등의 전자등록에 관한 법률 · L012514.A23.P2.I3 · 규범 N4 (obligation)
 def A23.N4 : NormB (Entity × Entity × Entity) :=
@@ -2356,7 +2340,7 @@ def A23_3.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w i => True
     --| 조건: 제1항관리대상 (개체 i 가 제23조의3 제1항에 따라 관리되는 개인신용정보)
-    cond := fun w i => («제1항관리대상» w i)
+    cond := fun w i => («□관리대상» (.ref "L012514.A23_3.P1") w i)
     --| 행위: 신용정보보호특칙적용 (개체 i 에 제20조의2 가 적용됨 (부정형으로 사용))
     act := fun w i => ¬ («신용정보보호특칙적용» w i) }
 
@@ -2588,7 +2572,7 @@ def A30.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, c, e) => («계좌간대체하려는자» w x)
     --| 조건: 전자등록주식등, 양도 (e 는 주식등 y 의 양도 (계좌간 대체를 포함하는 원인 행위)), 제29조해당 (x 가 제29조제2항제1호~제3호 중 하나에 해당하는 경우 (참조 조문 의존)), 포괄승계 (x 가 전자등록주식등 y 를 상속·합병 등 원인으로 포괄승계함), 자기계좌이전 (e 는 x 가 자기 전자등록계좌로 주식등 c 를 이전함), 계좌간대체필요 (계좌간 대체가 필요하다고 인정되는 경우)
-    cond := fun w (x, y, c, e) => ((«전자등록주식등» w c) ∧ ((«양도» w e c) ∨ («제29조해당» w x)) ∧ ((«포괄승계» w x c) → («자기계좌이전» w e x c)) ∧ (OT.evaluative "계좌간 대체가 필요하다고 인정되는 경우" "L012514.A30.P1.I3" w x))
+    cond := fun w (x, y, c, e) => ((«전자등록주식등» w c) ∧ ((«양도» w e c) ∨ («□해당» (.ref "L012514.A29") w x)) ∧ ((«포괄승계» w x c) → («자기계좌이전» w e x c)) ∧ (OT.evaluative "계좌간 대체가 필요하다고 인정되는 경우" "L012514.A30.P1.I3" w x))
     --| 행위: 전자등록신청 (e 는 x 가 기관 y 에 대해 주식등 c 의 계좌간 대체 전자등록을 신청함), 전자등록기관, 계좌관리기관, 전자등록주식등
     act := fun w (x, y, c, e) => (∃ e2 b : Entity, ((«전자등록신청» w e2 x b) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 c ∧ ((«전자등록기관» w b) ∨ («계좌관리기관» w b)) ∧ («전자등록주식등» w c))) }
 
@@ -3255,7 +3239,7 @@ def A46.N4 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 전자등록기관
     subject := fun w (x, y, e, k, c) => («전자등록기관» w x)
     --| 조건: 초과분발생 (x 에 제42조 초과분이 발생했다), 제2항통지수령 (x 가 계좌관리기관의 제2항 통지를 받음 (사건 e)), 업무수행불능사유 (사건 k 에서 영업정지·인가허가취소·파산·해산 등 전자등록업무를 정상적으로 수행할 수 없는 사유가 발생함), 대통령령사유 (대통령령으로 정하는 경우)
-    cond := fun w (x, y, e, k, c) => ((«초과분발생/2» w k x) ∨ («제2항통지수령» w x k) ∨ ((«업무수행불능사유» w k x) ∧ («대통령령사유» w k)))
+    cond := fun w (x, y, e, k, c) => ((«초과분발생/2» w k x) ∨ («□통지수령» (.ref "L012514.A46.P2") w x k) ∨ ((«업무수행불능사유» w k x) ∧ («대통령령사유» w k)))
     --| 행위: 보고 (사건 e 로 금융위원회에 알림), 금융위원회 (x 는 금융위원회), 사실 (c 는 통지·보고의 대상이 되는 사실), 지체없이 (지체 없이)
     act := fun w (x, y, e, k, c) => (∃ e c : Entity, ((∃ auto49 : Entity, ((«금융위원회» w auto49) ∧ («보고/3» w e x auto49))) ∧ Sym.«내용» w e c ∧ («사실» w c) ∧ (Sym.timely "지체 없이" "L012514.A30.P2" w k e))) }
 
@@ -3825,7 +3809,7 @@ def A65.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 주식 (x 는 회사 y 의 주식), 전자등록 (사건 e 는 사항 c 의 전자등록), 병합 (x 는 주식의 병합)
     cond := fun w (x, i, d, e, y) => ((«주식» w i x) ∧ («전자등록/1» w i) ∧ («병합» w i))
     --| 행위: 공고 (사건 e 로 사항 c 를 관보 및 인터넷 홈페이지에 공고한 것), 병합기준일, 질권자 (y 는 개체 i 의 질권자), 통지 (사건 e: 발행인이 변경 내용을 전자등록기관에 알림)
-    act := fun w (x, i, d, e, y) => (∃ e1 c : Entity, ((«공고/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«내용» w e1 c ∧ («병합기준일» w i d) ∧ («2주전» w e1 d) ∧ (∀ y : Entity, (((«주주명부기재주주» w y i) ∨ («질권자» w y i)) → (∃ e2 : Entity, ((«통지/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ («개별적» w e2))))))) }
+    act := fun w (x, i, d, e, y) => (∃ e1 c : Entity, ((«공고/1» w e1) ∧ Sym.«행위자» w e1 x ∧ Sym.«내용» w e1 c ∧ («병합기준일» w i d) ∧ («□전» (.period { weeks := 2 }) w e1 d) ∧ (∀ y : Entity, (((«주주명부기재주주» w y i) ∨ («질권자» w y i)) → (∃ e2 : Entity, ((«통지/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ («개별적» w e2))))))) }
 
 --| 주식ㆍ사채 등의 전자등록에 관한 법률 · L012514.A65.P2 · 규범 N2 (declaration)
 --| 단서 조건 '상법 제232조 절차가 종료되지 아니한 경우' 는 절차종료 술어로 표현, 상법 제441조 본문 배제는 overrides
@@ -3849,7 +3833,7 @@ def A67.N1 : NormB (Entity × Entity) :=
     --| 조건: 계좌관리업무 (x 가 사건 e 로 이 법에 따른 계좌관리기관의 업무를 하는 것)
     cond := fun w (x, e) => («계좌관리업무» w e x)
     --| 행위: -
-    act := fun w (x, e) => (¬ (∃ auto56 : Entity, ((«제20조1항3호» w auto56) ∧ («적용» w auto56 x))) ∧ ¬ (∃ auto57 : Entity, ((«제37조» w auto57) ∧ («적용» w auto57 x))) ∧ ¬ (∃ auto58 : Entity, ((«제39조» w auto58) ∧ («적용» w auto58 x))) ∧ ¬ (∃ auto59 : Entity, ((«제40조» w auto59) ∧ («적용» w auto59 x))) ∧ ¬ (∃ auto60 : Entity, ((«제41조1항» w auto60) ∧ («적용» w auto60 x))) ∧ ¬ (∃ auto61 : Entity, ((«제42조» w auto61) ∧ («적용» w auto61 x))) ∧ ¬ (∃ auto62 : Entity, ((«제43조3항4항» w auto62) ∧ («적용» w auto62 x))) ∧ ¬ (∃ auto63 : Entity, ((«제48조» w auto63) ∧ («적용» w auto63 x))) ∧ ¬ (∃ auto64 : Entity, ((«제63조» w auto64) ∧ («적용» w auto64 x))))
+    act := fun w (x, e) => (¬ (∃ auto56 : Entity, ((Quantity.denotes w auto56 (.ref "L012514.A20.P1.I3")) ∧ («적용» w auto56 x))) ∧ ¬ (∃ auto57 : Entity, ((Quantity.denotes w auto57 (.ref "L012514.A37")) ∧ («적용» w auto57 x))) ∧ ¬ (∃ auto58 : Entity, ((Quantity.denotes w auto58 (.ref "L012514.A39")) ∧ («적용» w auto58 x))) ∧ ¬ (∃ auto59 : Entity, ((Quantity.denotes w auto59 (.ref "L012514.A40")) ∧ («적용» w auto59 x))) ∧ ¬ (∃ auto60 : Entity, ((Quantity.denotes w auto60 (.ref "L012514.A41.P1")) ∧ («적용» w auto60 x))) ∧ ¬ (∃ auto61 : Entity, ((Quantity.denotes w auto61 (.ref "L012514.A42")) ∧ («적용» w auto61 x))) ∧ ¬ (∃ auto62 : Entity, ((«제43조3항4항» w auto62) ∧ («적용» w auto62 x))) ∧ ¬ (∃ auto63 : Entity, ((Quantity.denotes w auto63 (.ref "L012514.A48")) ∧ («적용» w auto63 x))) ∧ ¬ (∃ auto64 : Entity, ((Quantity.denotes w auto64 (.ref "L012514.A63")) ∧ («적용» w auto64 x))))
     --| 면제: 적용요청 (x 가 y 의 적용을 요청하는 것)
     exempt := fun w (x, e) => (∃ y : Entity, («적용요청» w x y)) }
 
@@ -3861,7 +3845,7 @@ def A67.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 외국법인등 (x 는 외국법인등)
     subject := fun w (x, c, r) => («외국법인등» w x)
     --| 조건: 제36조1항대상 (제36조제1항의 적용 대상 (증권·증서 발행 금지 대상)), 전자등록주식등
-    cond := fun w (x, c, r) => ((«제36조1항대상» w r) ∧ («전자등록주식등» w r))
+    cond := fun w (x, c, r) => ((«□대상» (.ref "L012514.A36.P1") w r) ∧ («전자등록주식등» w r))
     --| 행위: 증서발행 (사건 e 로 x 가 y(전자등록주식등)에 대해 증서 c 를 발행하는 것), 증서 (x 는 증권 또는 증서), 증서표시권리 (권리 r 이 증서 c 에 표시될 수 있거나 표시되어야 하는 것)
     act := fun w (x, c, r) => (∃ e : Entity, ((«증서발행» w e x c) ∧ («증서» w c) ∧ («증서표시권리» w r c))) }
 

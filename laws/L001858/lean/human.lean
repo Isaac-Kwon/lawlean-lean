@@ -63,6 +63,9 @@ opaque «포함» : World → Entity → Entity → Prop
 opaque «행사» : World → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
 
+opaque «□각호해당» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «조합» : World → Entity → Prop
@@ -249,8 +252,6 @@ opaque «보험업법적용» : World → Entity → Entity → Prop
 
 opaque «조합사업» : World → Entity → Prop
 
-opaque «제9조제1항제8호사업» : World → Entity → Prop
-
 opaque «보험업법» : World → Prop
 
 opaque «기관» : World → Entity → Prop
@@ -288,8 +289,6 @@ opaque «조합채무담보제공» : World → Entity → Entity → Prop
 opaque «정산금청구권» : World → Entity → Prop
 
 opaque «청구가능일» : World → Entity → Entity → Prop
-
-opaque «행사부재5년» : World → Entity → Entity → Prop
 
 opaque «성년» : World → Entity → Prop
 
@@ -414,8 +413,6 @@ opaque «실형집행종결» : World → Entity → Entity → Prop
 opaque «집행유예중» : World → Entity → Prop
 
 opaque «자격상실정지» : World → Entity → Prop
-
-opaque «제1항각호해당» : World → Entity → Prop
 
 opaque «행위» : World → Entity → Prop
 
@@ -656,8 +653,6 @@ opaque «보증기간만료» : World → Entity → Entity → Prop
 opaque «권리불행사» : World → Entity → Entity → Prop
 
 opaque «시효소멸» : World → Entity → Prop
-
-opaque «기간2년» : World → Entity → Entity → Prop
 
 opaque «보증금» : World → Entity → Prop
 
@@ -1335,7 +1330,7 @@ def A22.N2 : NormB (Entity) :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 조건: 임원 (x 는 조합의 임원 (이사장·상근이사·비상근이사·감사)), 제1항각호해당 (x 는 제1항 각 호 중 하나에 해당하게 된 사람)
-    cond := fun w x => ((«임원» w x) ∧ («제1항각호해당» w x))
+    cond := fun w x => ((«임원» w x) ∧ («□각호해당» (.ref "L001858.A22.P1") w x))
     --| 행위: 자격상실 (x 가 조합원 자격을 상실함)
     act := fun w x => («자격상실» w x) }
 
@@ -1699,7 +1694,7 @@ def A46.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 보증채권자 (x 는 조합의 보증을 받는 상대방 (보증채권자))
     subject := fun w (x, r, d) => («보증채권자» w x)
     --| 조건: 보증금권리 (권리 c 는 보증채권자 x 가 조합에 대하여 가지는 보증금에 관한 권리), 보증기간만료 (날 c 는 보증기간이 끝난 날 (권리 x 와 관련된 시점)), 기간2년 (c 는 날 x 로부터 시작하는 2년 기간), 권리불행사 (권리 x 를 기간 c 동안 행사하지 아니함)
-    cond := fun w (x, r, d) => ((«보증금권리» w r x) ∧ («보증기간만료» w d r) ∧ («기간2년» w d r) ∧ («권리불행사» w r d))
+    cond := fun w (x, r, d) => ((«보증금권리» w r x) ∧ («보증기간만료» w d r) ∧ («기간□» (.period { years := 2 }) w d r) ∧ («권리불행사» w r d))
     --| 행위: 시효소멸 (x 가 시효로 소멸함)
     act := fun w (x, r, d) => («시효소멸» w r) }
 
@@ -1828,7 +1823,8 @@ def A51.N1_2 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ c : Entity, (Sym.NormB.violatedBy A51.N1 w (x, c)))
     capOk := fun w x m => (True → m ≤ 15000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 전기공사공제조합법 · L001858.A53 · 과태료 (필수, 행정기관)
 def A53 : SanctionB :=
@@ -1848,7 +1844,8 @@ def A54.I1 : SanctionB :=
     --| 부과 요건: 명칭사용위반 (x 는 제15조를 위반하여 전기공사공제조합 또는 이와 유사한 명칭을 사용한 자)
     trigger := fun w x => («명칭사용위반» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 전기공사공제조합법 · L001858.A54.I2 · 과태료 (필수, 기관)
 def A54.I2 : SanctionB :=
@@ -1858,6 +1855,7 @@ def A54.I2 : SanctionB :=
     --| 부과 요건: 출입조사거부 (x 는 제48조제1항에 따른 공사장 출입이나 시공 상황 조사를 거부·방해 또는 기피한 자)
     trigger := fun w x => («출입조사거부» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 end Lawlean.Sym.L001858

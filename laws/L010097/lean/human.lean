@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010097
 open Lawlean Lawlean.Sym
 
-opaque «1년초과» : World → Entity → Prop
 opaque «가산세징수/1» : World → Entity → Prop
 opaque «경정청구/1» : World → Entity → Prop
 opaque «경정청구세액» : World → Entity → Prop
@@ -73,8 +72,6 @@ opaque «적용받지못함/1» : World → Entity → Prop
 opaque «적용신청/3» : World → Entity → Entity → Entity → Prop
 opaque «적용요건충족/1» : World → Entity → Prop
 opaque «점진완화/1» : World → Entity → Prop
-opaque «제1항» : World → Entity → Prop
-opaque «제2항적용» : World → Entity → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공누설사용/1» : World → Entity → Prop
 opaque «제공요청/1» : World → Entity → Prop
@@ -107,6 +104,14 @@ opaque «협정적용» : World → Entity → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 opaque «확인요청/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «확인필요/2» : World → Entity → Entity → Prop
+
+opaque «□경과신청» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□서류» : Quantity.Value → World → Entity → Prop
+opaque «□자» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□협의기구» : Quantity.Value → World → Entity → Prop
+opaque «준용_□부터□» : Quantity.Value → Quantity.Value → World → Entity → Entity → Prop
+opaque «합의불성립□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -147,10 +152,6 @@ opaque «상충» : World → Entity → Entity → Prop
 opaque «협정관세율» : World → Entity → Prop
 
 opaque «협정관세대상» : World → Entity → Prop
-
-opaque «관세법83조준용» : World → Entity → Entity → Prop
-
-opaque «관세법84조준용» : World → Entity → Entity → Prop
 
 opaque «협정관세준용» : World → Entity → Entity → Prop
 
@@ -386,8 +387,6 @@ opaque «서류제출요구» : World → Entity → Entity → Prop
 
 opaque «제출요구대상» : World → Entity → Prop
 
-opaque «제15조서류» : World → Entity → Prop
-
 opaque «제출기간» : World → Entity → Entity → Prop
 def «제출기간».delegated : Delegated Unit :=
   { src := "L010097.A16.P2", instrument := "재정경제부령", what := "20일 이상의 제출 기간" }
@@ -456,13 +455,9 @@ opaque «수출자또는생산자» : World → Entity → Prop
 
 opaque «원산지증빙서류발급기관» : World → Entity → Prop
 
-opaque «제16조제1항제3호자» : World → Entity → Prop
-
 opaque «협정범위» : World → Entity → Prop
 def «협정범위».delegated : Delegated Unit :=
   { src := "L010097.A18.P1", instrument := "대통령령", what := "협정에서 정하는 범위 및 조사 방식" }
-
-opaque «준용_제17조제6항부터제9항» : World → Entity → Entity → Prop
 
 opaque «체약상대국수입물품» : World → Entity → Prop
 
@@ -481,8 +476,6 @@ opaque «통지» : World → Entity → Entity → Prop
 opaque «동의받음» : World → Entity → Entity → Prop
 
 opaque «조력받을권리» : World → Entity → Prop
-
-opaque «관세법제112조준용» : World → Entity → Entity → Prop
 
 opaque «해제» : World → Entity → Prop
 
@@ -604,8 +597,6 @@ opaque «관세양허의무» : World → Entity → Prop
 
 opaque «협의불성립» : World → Entity → Prop
 
-opaque «합의불성립30일» : World → Entity → Entity → Prop
-
 opaque «대항조치» : World → Entity → Entity → Prop
 
 opaque «대항조치범위» : World → Entity → Entity → Prop
@@ -635,8 +626,6 @@ opaque «체약상대국으로부터수입» : World → Entity → Prop
 opaque «상계관세요청» : World → Entity → Entity → Prop
 
 opaque «체약상대국정부» : World → Entity → Prop
-
-opaque «제1항사항» : World → Entity → Prop
 
 opaque «대통령령위임» : World → Entity → Prop
 def «대통령령위임».delegated : Delegated Unit :=
@@ -788,15 +777,11 @@ opaque «국내외확정판결» : World → Entity → Entity → Prop
 
 opaque «관세회피목적» : World → Entity → Entity → Prop
 
-opaque «3년경과신청» : World → Entity → Entity → Prop
-
 opaque «체약상대국관세당국요청» : World → Entity → Entity → Prop
 
 opaque «산업통상부장관협의» : World → Entity → Entity → Prop
 
 opaque «협의기구개최요청» : World → Entity → Entity → Prop
-
-opaque «제33조협의기구» : World → Entity → Prop
 
 opaque «상호협의그밖의사항대통령령» : World → Entity → Prop
 def «상호협의그밖의사항대통령령».delegated : Delegated Unit :=
@@ -1151,7 +1136,7 @@ def A2.N7 : NormB (Entity) :=
   { src := "L010097.A2.P2"
     kind := .declaration
     --| 주체: -
-    subject := fun w x => (∃ b : Entity, ((«제1항» w b) ∧ («규정» w b x)))
+    subject := fun w x => (∃ b : Entity, ((Quantity.denotes w b (.ref "L010097.A2.P1")) ∧ («규정» w b x)))
     --| 조건: 특별정함 (법 y 가 용어 x 에 관해 특별히 정함)
     cond := fun w x => ¬ (∃ b : Entity, («특별정함» w b x))
     --| 행위: 용어의뜻 (x 의 뜻은 y 이다), 관세법정의 (관세법 제2조에서 정한 용어의 뜻)
@@ -1256,7 +1241,7 @@ def A7.N3 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i) => True
     --| 조건: 협정직접운송규정 (협정이 직접 운송 요건을 다르게 규정함)
-    cond := fun w (x, i) => ((«제2항적용» w x i) ∧ («협정직접운송규정» w i))
+    cond := fun w (x, i) => ((«□적용» (.ref "L010097.A7.P2") w x i) ∧ («협정직접운송규정» w i))
     --| 행위: 협정 (x 는 우리나라와 체약상대국이 체결한 자유무역협정)
     act := fun w (x, i) => (∃ auto3 : Entity, ((«협정» w auto3) ∧ («따름» w auto3 i))) }
 
@@ -1638,7 +1623,7 @@ def A16.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => («서류제출요구받음» w x)
     --| 행위: 제출 (사건 e 로 개체 x 가 서류 y 를 제출), 제15조서류 (x 는 제15조에 따른 원산지증빙서류 등 보관 서류)
-    act := fun w (x, e) => (∃ e : Entity, ((«제출» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«제15조서류» w auto10) ∧ Sym.«내용» w e auto10))))
+    act := fun w (x, e) => (∃ e : Entity, ((«제출» w e x) ∧ Sym.«행위자» w e x ∧ (∃ auto10 : Entity, ((«□서류» (.ref "L010097.A15") w auto10) ∧ Sym.«내용» w e auto10))))
     --| 면제: -
     exempt := fun w (x, e) => False }
 
@@ -1786,7 +1771,7 @@ def A18.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 체약상대국관세당국 (x 는 체약상대국의 관세당국), 확인요청 (사건 e 에서 x 가 y 에게 c 의 확인을 요청), 수출물품 (수출등의 용도에 제공되는 물품), 원산지증빙서류 (x 는 원산지증빙서류)
     cond := fun w (x, i, y, e) => (∃ c z : Entity, ((«체약상대국관세당국» w z) ∧ («확인요청» w e z c) ∧ («수출물품» w i) ∧ («원산지증빙서류/2» w c i)))
     --| 행위: 현지조사 (e 는 사건 k 에 대한 현지조사), 조사대상 (y 는 사건 e 의 조사 대상자(수출자·생산자·발급기관·제16조제1항제3호의 자)), 수출자또는생산자 (x 는 수출자 또는 생산자), 원산지증빙서류발급기관 (x 는 원산지증빙서류 발급기관), 제16조제1항제3호자 (x 는 제16조제1항제3호의 자), 협정범위
-    act := fun w (x, i, y, e) => (∃ e : Entity, ((«현지조사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («조사대상» w y e) ∧ ((«수출자또는생산자» w y) ∨ («원산지증빙서류발급기관» w y) ∨ («제16조제1항제3호자» w y)) ∧ («협정범위» w e))) }
+    act := fun w (x, i, y, e) => (∃ e : Entity, ((«현지조사/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («조사대상» w y e) ∧ ((«수출자또는생산자» w y) ∨ («원산지증빙서류발급기관» w y) ∨ («□자» (.ref "L010097.A16.P1.I3") w y)) ∧ («협정범위» w e))) }
 
 --| 자유무역협정의 이행을 위한 관세법의 특례에 관한 법률 · L010097.A18.P2 · 규범 N2 (permission)
 --| 준용 항목에 따른 읽기 변경 필요 (제17조제6항 통지 등)
@@ -1798,7 +1783,7 @@ def A18.N2 : NormB (Entity × Entity) :=
     --| 조건: 현지조사 (e 는 사건 k 에 대한 현지조사)
     cond := fun w (x, e) => (∃ e0 : Entity, ((«현지조사/1» w e0) ∧ Sym.«행위자» w e0 x))
     --| 행위: 준용_제17조제6항부터제9항 (사건 e 에 제17조제6항~제9항을 적용하되 필요한 읽기 변경)
-    act := fun w (x, e) => (∃ e0 : Entity, («준용_제17조제6항부터제9항» w e e0)) }
+    act := fun w (x, e) => (∃ e0 : Entity, («준용_□부터□» (.ref "L010097.A17.P6") (.ref "L010097.A17.P9") w e e0)) }
 
 --| 자유무역협정의 이행을 위한 관세법의 특례에 관한 법률 · L010097.A19.P1 · 규범 N1 (permission)
 --| 관세청장·세관장 중 어느 쪽인지 선택적(any_of)이라 subject 를 선택식으로 둠; y 는 체약상대국 관세당국
@@ -1927,7 +1912,7 @@ def A22.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: 재정경제부장관 (x 는 재정경제부장관)
     subject := fun w (x, k, c) => («재정경제부장관» w x)
     --| 조건: 긴급관세조치적용기간 (c 는 긴급관세조치가 1년을 초과하여 적용되는 기간)
-    cond := fun w (x, k, c) => ((«긴급관세조치적용기간» w c k) ∧ («1년초과» w c))
+    cond := fun w (x, k, c) => ((«긴급관세조치적용기간» w c k) ∧ (Quantity.denotes w c (.bound .gt (.period { years := 1 }))))
     --| 행위: 점진완화 (c 는 일정 간격을 두고 긴급관세조치를 점진적으로 완화하는 조치)
     act := fun w (x, k, c) => (∃ e : Entity, ((«점진완화/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k))
     --| 면제: 체약상대국외국가
@@ -2012,7 +1997,7 @@ def A26.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, y, a) => («정부» w x)
     --| 조건: 체약상대국조치 (체약상대국의 조치), 협의불성립 (협정에서 다르게 정하지 않는 한 협의가 이루어지지 아니함), 합의불성립30일 (협의 개시일부터 30일 이내에 합의가 이루어지지 아니함)
-    cond := fun w (x, y, a) => (∃ e : Entity, (((«체약상대국조치» w e y) ∧ («협의불성립» w a)) ∨ («합의불성립30일» w a y)))
+    cond := fun w (x, y, a) => (∃ e : Entity, (((«체약상대국조치» w e y) ∧ («협의불성립» w a)) ∨ («합의불성립□» (.period { days := 30 }) w a y)))
     --| 행위: 대항조치 (x 가 체약상대국 조치에 상응하는 수준의 대항조치를 하는 행위)
     act := fun w (x, y, a) => (∃ e : Entity, ((«대항조치» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -2284,7 +2269,7 @@ def A34.N2 : NormB (Entity × Entity × Entity) :=
     --| 행위: 체약상대국관세당국요청 (사건 e 로 재정경제부장관이 체약상대국 관세당국에 관세상호협의를 요청)
     act := fun w (x, a, e) => (∃ e : Entity, ((«체약상대국관세당국요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a))
     --| 면제: 제외사유 (x 는 요청 제외 사유 (각 호 중 하나)), 국내외확정판결 (사건 a 와 관련한 국내 또는 국외 법원의 확정판결 j), 관세회피목적 (신청 a 가 관세회피를 목적으로 함), 3년경과신청 (처분일부터 3년이 지난 후 신청 a)
-    exempt := fun w (x, a, e) => (∃ j : Entity, ((«제외사유» w j) ∧ (∃ f : Entity, ((«국내외확정판결» w f a) ∨ («관세회피목적» w a j) ∨ («3년경과신청» w a j))))) }
+    exempt := fun w (x, a, e) => (∃ j : Entity, ((«제외사유» w j) ∧ (∃ f : Entity, ((«국내외확정판결» w f a) ∨ («관세회피목적» w a j) ∨ («□경과신청» (.period { years := 3 }) w a j))))) }
 
 --| 자유무역협정의 이행을 위한 관세법의 특례에 관한 법률 · L010097.A34.P2 · 규범 N3 (obligation)
 --| N2 요청에 앞서 미리 협의 (이 경우에 해당)
@@ -2308,7 +2293,7 @@ def A34.N4 : NormB (Entity × Entity) :=
     --| 조건: 신속협의필요 (신속한 관세상호협의를 위하여 필요하다고 판단하는 경우)
     cond := fun w (x, e) => (OT.evaluative "신속한 관세상호협의를 위하여 필요하다고 판단하는 경우" "L010097.A34.P3" w x)
     --| 행위: 협의기구개최요청 (사건 e 로 재정경제부장관이 협의기구 개최를 요청), 제33조협의기구 (x 는 제33조제1항 전단의 협의기구)
-    act := fun w (x, e) => (∃ b : Entity, (∃ e : Entity, ((«협의기구개최요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («제33조협의기구» w b)))) }
+    act := fun w (x, e) => (∃ b : Entity, (∃ e : Entity, ((«협의기구개최요청/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ («□협의기구» (.ref "L010097.A33") w b)))) }
 
 --| 자유무역협정의 이행을 위한 관세법의 특례에 관한 법률 · L010097.A34.P3 · 규범 N5 (obligation)
 --| N4 의 개최 요청 시 미리 협의

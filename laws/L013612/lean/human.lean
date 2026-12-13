@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013612
 open Lawlean Lawlean.Sym
 
-opaque «30일» : World → Entity → Prop
-opaque «30일범위» : World → Entity → Prop
-opaque «30일이내» : World → Entity → Prop
 opaque «가입/1» : World → Entity → Prop
 opaque «감독/1» : World → Entity → Prop
 opaque «강제집행» : World → Entity → Prop
@@ -107,8 +104,6 @@ opaque «접수/1» : World → Entity → Prop
 opaque «정보관리점검/1» : World → Entity → Prop
 opaque «정보용도외사용/3» : World → Entity → Entity → Entity → Prop
 opaque «정보제공/1» : World → Entity → Prop
-opaque «제22조제1항» : World → Entity → Prop
-opaque «제32조제3항조치» : World → Entity → Prop
 opaque «제공받음» : World → Entity → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «제한명령/3» : World → Entity → Entity → Entity → Prop
@@ -141,6 +136,15 @@ opaque «포함정보» : World → Entity → Entity → Prop
 opaque «행정심판» : World → Entity → Prop
 opaque «행정심판청구/3» : World → Entity → Entity → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□범위» : Quantity.Value → World → Entity → Prop
+opaque «□외권한» : Quantity.Value → World → Entity → Prop
+opaque «□점검» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□조치» : Quantity.Value → World → Entity → Prop
+
+opaque «신용정보법제4조» : World → Entity → Prop
+
+opaque «대부업법제3조» : World → Entity → Prop
 
 opaque «육성» : World → Entity → Entity → Prop
 
@@ -179,10 +183,6 @@ opaque «금융투자상품» : World → Entity → Prop
 opaque «은행법» : World → Entity → Prop
 
 opaque «한국은행법» : World → Entity → Prop
-
-opaque «신용정보법제4조» : World → Entity → Prop
-
-opaque «대부업법제3조» : World → Entity → Prop
 
 opaque «등록» : World → Entity → Entity → Prop
 
@@ -1113,8 +1113,6 @@ opaque «자료제출요구» : World → Entity → Entity → Prop
 opaque «대주주» : World → Entity → Entity → Prop
 
 opaque «위탁가능권한» : World → Entity → Prop
-
-opaque «제1항외권한» : World → Entity → Prop
 
 opaque «금융감독원장위탁» : World → Entity → Entity → Prop
 
@@ -2514,7 +2512,7 @@ def A23.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 투자자 (x 는 투자자), 연계투자계약 (x 는 연계투자계약)
     cond := fun w (x, i, y) => ((«투자자» w y) ∧ («연계투자계약» w i) ∧ («계약체결» w x y i))
     --| 행위: 교부 (사건 e 에서 x 가 y 에게 계약서류를 교부), 계약서류 (x 는 연계투자설명서·연계투자약관 등 계약서류)
-    act := fun w (x, i, y) => (∃ e c : Entity, ((«교부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («계약서류» w c) ∧ (∃ auto10 : Entity, ((«제22조제1항» w auto10) ∧ («포함정보» w c auto10))))) }
+    act := fun w (x, i, y) => (∃ e c : Entity, ((«교부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («계약서류» w c) ∧ (∃ auto10 : Entity, ((Quantity.denotes w auto10 (.ref "L013612.A22.P1")) ∧ («포함정보» w c auto10))))) }
 
 --| 온라인투자연계금융업 및 이용자 보호에 관한 법률 · L013612.A23.P2 · 규범 N2 (permission)
 def A23.N2 : NormB (Entity × Entity × Entity) :=
@@ -2933,7 +2931,7 @@ def A30.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 온라인투자연계금융업자 (등록을 한 자)
     subject := fun w (x, k, c, a, e) => («온라인투자연계금융업자» w x)
     --| 조건: 실태 (온라인 정보관리 실태), 연1회점검 (x 가 실태 k 를 점검하는 방식), 점검 (x 가 실태 k 를 점검한다)
-    cond := fun w (x, k, c, a, e) => ((«실태» w k) ∧ (Sym.evaluative2 "금융위원회가 정하는 바에 따라 연 1회 이상" "" w a k) ∧ («점검/3» w a x k))
+    cond := fun w (x, k, c, a, e) => ((«실태» w k) ∧ («□점검» (.freq 1 { years := 1 }) w a k) ∧ («점검/3» w a x k))
     --| 행위: 결과 (점검 결과), 보고기한 (점검 a 에서 보고 e 까지 3개월 이내), 게시 (사건 e 는 연계대출 정보의 온라인플랫폼 게시)
     act := fun w (x, k, c, a, e) => (∃ e c : Entity, ((«결과» w c) ∧ (Sym.timely "3개월 이내" "L013612.A30.P2" w a e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («게시» w e c))) }
 
@@ -3033,7 +3031,7 @@ def A33.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 온라인투자연계금융업자 (등록을 한 자)
     subject := fun w (x, y, c) => («온라인투자연계금융업자» w x)
     --| 조건: -
-    cond := fun w (x, y, c) => ((«조치» w c) ∧ («제32조제3항조치» w c))
+    cond := fun w (x, y, c) => ((«조치» w c) ∧ («□조치» (.ref "L013612.A32.P3") w c))
     --| 행위: 위탁필요사항 (사건 e 에서 x 가 사항 c 를 기관 y 에 위탁함)
     act := fun w (x, y, c) => (∃ e : Entity, ((«위탁필요사항/3» w e x c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 
@@ -3479,7 +3477,7 @@ def A48.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 금융위원회 (b 는 금융위원회)
     subject := fun w (x, j, e) => («금융위원회» w x)
     --| 조건: 이용자 (투자자와 차입자), 이용자보호필요 (이용자를 보호하기 위하여 필요하다고 인정하면), 제1항외권한 (x 는 제1항에 따른 권한 외의 권한)
-    cond := fun w (x, j, e) => ((«이용자» w j) ∧ (Sym.evaluative2 "이용자를 보호하기 위하여 필요하다고 인정하면" "L013612.A48.P2" w x j) ∧ («제1항외권한» w j))
+    cond := fun w (x, j, e) => ((«이용자» w j) ∧ (Sym.evaluative2 "이용자를 보호하기 위하여 필요하다고 인정하면" "L013612.A48.P2" w x j) ∧ («□외권한» (.ref "L013612.A48.P1") w j))
     --| 행위: 협회 (x 는 온라인투자연계금융협회), 협회장위탁 (사건 e 는 금융위원회가 권한의 일부를 협회의 장에게 위탁하는 행위), 위탁방법위임
     act := fun w (x, j, e) => (∃ b : Entity, ((«협회» w b) ∧ («협회장위탁» w e x) ∧ Sym.«상대방» w e b ∧ Sym.«대상» w e j ∧ («위탁방법위임» w e))) }
 
@@ -3533,7 +3531,7 @@ def A51.N1 : NormB (Entity × Entity) :=
     --| 주체: 과징금부과처분 (x 는 제50조에 따른 과징금 부과처분)
     subject := fun w (x, k) => ((«과징금부과처분» w k) ∧ («처분상대» w x k))
     --| 조건: 처분고지 (사건 e 에서 처분 k 가 개인 x 에게 고지됨)
-    cond := fun w (x, k) => (∃ a : Entity, ((«처분고지/3» w a x k) ∧ (∃ auto24 : Entity, ((«30일» w auto24) ∧ («기한내» w a auto24)))))
+    cond := fun w (x, k) => (∃ a : Entity, ((«처분고지/3» w a x k) ∧ (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.period { days := 30 })) ∧ («기한내» w a auto24)))))
     --| 행위: 이의신청 (사건 e 는 처분 k 에 대한 이의신청), 금융위원회 (b 는 금융위원회), 이의신청사유 (x 는 이의신청의 사유)
     act := fun w (x, k) => (∃ e : Entity, ((«이의신청» w e k) ∧ Sym.«행위자» w e x ∧ (∃ auto25 : Entity, ((«금융위원회» w auto25) ∧ Sym.«대상» w e auto25)) ∧ (∃ auto26 : Entity, ((«사유» w auto26) ∧ Sym.«내용» w e auto26)) ∧ (∃ auto27 : Entity, ((«사유» w auto27) ∧ («이의신청사유» w auto27))))) }
 
@@ -3547,9 +3545,9 @@ def A51.N2 : NormB (Entity × Entity) :=
     --| 조건: 이의신청 (사건 e 는 처분 k 에 대한 이의신청)
     cond := fun w (a, e) => («이의신청/1» w a)
     --| 행위: 이의결정 (사건 e 는 이의신청 a 에 대한 결정), 결정기한 (사건 a 의 결정 기한 (30일 이내))
-    act := fun w (a, e) => (∃ g : Entity, (∃ d : Entity, ((«이의결정» w d a) ∧ Sym.«행위자» w d g ∧ (∃ auto28 : Entity, ((«30일이내» w auto28) ∧ («결정기한» w d auto28))))))
+    act := fun w (a, e) => (∃ g : Entity, (∃ d : Entity, ((«이의결정» w d a) ∧ Sym.«행위자» w d g ∧ (∃ auto28 : Entity, ((Quantity.denotes w auto28 (.bound .le (.period { days := 30 }))) ∧ («결정기한» w d auto28))))))
     --| 면제: 부득이사정 (결정을 기간 내에 할 수 없는 부득이한 사정), 기간연장 (사건 e 에서 결정 기간이 30일 범위에서 연장됨)
-    exempt := fun w (a, e) => (∃ g : Entity, ((OT.evaluative "부득이한 사정" "L013612.A51.P2" w a) ∧ (∃ d : Entity, ((∃ auto29 : Entity, ((«30일범위» w auto29) ∧ («기간연장» w d auto29))) ∧ Sym.«행위자» w d g)))) }
+    exempt := fun w (a, e) => (∃ g : Entity, ((OT.evaluative "부득이한 사정" "L013612.A51.P2" w a) ∧ (∃ d : Entity, ((∃ auto29 : Entity, ((«□범위» (.period { days := 30 }) w auto29) ∧ («기간연장» w d auto29))) ∧ Sym.«행위자» w d g)))) }
 
 --| 온라인투자연계금융업 및 이용자 보호에 관한 법률 · L013612.A51.P3 · 규범 N3 (permission)
 def A51.N3 : NormB (Entity × Entity) :=

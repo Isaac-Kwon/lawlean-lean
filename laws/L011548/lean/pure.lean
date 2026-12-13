@@ -43,6 +43,8 @@ opaque Haeje2 : World → Entity → Entity → Prop
 opaque Hyeopui1 : World → Entity → Prop
 opaque Hwaksan : World → Entity → Prop
 
+opaque QSaeop : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Jinheungmokjeok : World → Entity → Prop
@@ -344,8 +346,6 @@ opaque Iseupocheujinheungseolrip : World → Entity → Prop
 opaque Haeoehongbosaeop : World → Entity → Prop
 
 opaque Saeopchujin : World → Entity → Entity → Prop
-
-opaque Je1hangsaeop : World → Entity → Prop
 
 opaque Hyoyuljeokjiwon : World → Entity → Prop
 
@@ -773,14 +773,14 @@ def A14.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L011548.A14.P3"
     kind := .permission
     subject := fun w (m, i, j) => (Munhwacheyukgwangwangbujanggwan w m)
-    cond := fun w (m, i, j) => ((Je1hangsaeop w i) ∧ (Hyoyuljeokjiwon w i) ∧ (Gwanryeongigwandanche w j))
+    cond := fun w (m, i, j) => ((QSaeop (.ref "L011548.A14.P1") w i) ∧ (Hyoyuljeokjiwon w i) ∧ (Gwanryeongigwandanche w j))
     act := fun w (m, i, j) => (∃ e : Entity, ((Witakganeung w e j) ∧ Sym.Actor w e m ∧ Sym.Object w e i)) }
 
 def A14.N4 : NormB (Entity × Entity × Entity) :=
   { src := "L011548.A14.P3"
     kind := .permission
     subject := fun w (m, i, j) => (Munhwacheyukgwangwangbujanggwan w m)
-    cond := fun w (m, i, j) => ((Je1hangsaeop w i) ∧ (Hyoyuljeokjiwon w i) ∧ (Gwanryeongigwandanche w j))
+    cond := fun w (m, i, j) => ((QSaeop (.ref "L011548.A14.P1") w i) ∧ (Hyoyuljeokjiwon w i) ∧ (Gwanryeongigwandanche w j))
     act := fun w (m, i, j) => (∃ e : Entity, ((Daehaengganeung w e j) ∧ Sym.Actor w e m ∧ Sym.Object w e i)) }
 
 def A15.N1 : NormB (Entity) :=

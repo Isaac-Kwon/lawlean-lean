@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009318
 open Lawlean Lawlean.Sym
 
-opaque «5천만원» : World → Entity → Prop
 opaque «거래자» : World → Entity → Prop
 opaque «계속» : World → Entity → Prop
 opaque «계약체결» : World → Entity → Prop
@@ -91,7 +90,6 @@ opaque «전자상거래등건전거래질서» : World → Entity → Prop
 opaque «전자상거래를하는사업자» : World → Entity → Prop
 opaque «정보검색/1» : World → Entity → Prop
 opaque «정보공개/1» : World → Entity → Prop
-opaque «제21조의2제1항각호위반행위» : World → Entity → Prop
 opaque «제공» : World → Entity → Prop
 opaque «조정의뢰/1» : World → Entity → Prop
 opaque «지방법원» : World → Entity → Prop
@@ -115,6 +113,15 @@ opaque «해지방법제한/1» : World → Entity → Prop
 opaque «해지절차복잡설계/1» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «현저차이선택항목/1» : World → Entity → Prop
+
+opaque «□각호위반행위» : Quantity.Value → World → Entity → Prop
+opaque «□시정권고» : Quantity.Value → World → Entity → Prop
+
+opaque «민소294조요청» : World → Entity → Entity → Prop
+
+opaque «정보통신망법64조의2보호» : World → Entity → Entity → Prop
+
+opaque «제15조적용배제» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -409,8 +416,6 @@ opaque «신원정보확인» : World → Entity → Entity → Prop
 
 opaque «분쟁협조요청» : World → Entity → Entity → Prop
 
-opaque «민소294조요청» : World → Entity → Entity → Prop
-
 opaque «신원정보제공동의» : World → Entity → Entity → Prop
 
 opaque «거래내역» : World → Entity → Prop
@@ -577,8 +582,6 @@ opaque «신원정보확보곤란» : World → Entity → Entity → Prop
 
 opaque «신원정보요청» : World → Entity → Entity → Entity → Prop
 
-opaque «정보통신망법64조의2보호» : World → Entity → Entity → Prop
-
 opaque «공정거래질서» : World → Entity → Prop
 
 opaque «소비자권익보호사업» : World → Entity → Entity → Prop
@@ -644,8 +647,6 @@ opaque «운용자료» : World → Entity → Prop
 opaque «평가인증기준방법» : World → Entity → Prop
 
 opaque «시정권고결과보고» : World → Entity → Entity → Prop
-
-opaque «제31조시정권고» : World → Entity → Prop
 
 opaque «시정요구» : World → Entity → Entity → Entity → Prop
 
@@ -776,8 +777,6 @@ opaque «이의제기» : World → Entity → Entity → Prop
 opaque «사실통보» : World → Entity → Entity → Prop
 
 opaque «비송재판» : World → Entity → Entity → Prop
-
-opaque «제15조적용배제» : World → Entity → Prop
 
 opaque «피해구제신청» : World → Entity → Entity → Prop
 
@@ -1633,7 +1632,7 @@ def A21_3.N1 : NormB (Entity × Entity) :=
     --| 주체: 사업자 (x 는 물품을 제조·수입·판매하거나 용역을 제공하는 자), 사업자단체 (x 는 사업자단체 (독점규제 및 공정거래에 관한 법률 L001591.A2.I2 의 정의를 빌린 것으로 보임))
     subject := fun w (x, g) => ((«사업자» w x) ∨ («사업자단체» w x))
     --| 조건: 예방대상위반 (c 는 규약 x 가 예방하려는 제21조의2제1항 각 호 위반 행위이다)
-    cond := fun w (x, g) => (∃ r : Entity, ((«위반예방목적» w g) ∧ («제21조의2제1항각호위반행위» w r) ∧ («예방대상위반» w g r)))
+    cond := fun w (x, g) => (∃ r : Entity, ((«위반예방목적» w g) ∧ («□각호위반행위» (.ref "L009318.A21_2.P1") w r) ∧ («예방대상위반» w g r)))
     --| 행위: 자율규약 (x 는 제21조의2제1항 각 호 위반 행위를 예방하기 위해 자율적으로 정한 규약이다)
     act := fun w (x, g) => (∃ c : Entity, ((«자율규약» w c) ∧ Sym.«행위자» w g x ∧ Sym.«내용» w g c)) }
 
@@ -1866,9 +1865,9 @@ def A30.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L009318.A30.P1"
     kind := .obligation
     --| 주체: 제31조시정권고 (x 가 제31조에 따라 시정권고를 함)
-    subject := fun w (x, e, c) => («제31조시정권고» w x)
+    subject := fun w (x, e, c) => («□시정권고» (.ref "L009318.A31") w x)
     --| 조건: 제31조시정권고 (x 가 제31조에 따라 시정권고를 함)
-    cond := fun w (x, e, c) => («제31조시정권고» w x)
+    cond := fun w (x, e, c) => («□시정권고» (.ref "L009318.A31") w x)
     --| 행위: 시정권고결과보고 (c 는 시ㆍ도지사 x 가 공정거래위원회에 한 시정권고 결과 보고), 공정거래위원회 (x 는 공정거래위원회)
     act := fun w (x, e, c) => (∃ e c : Entity, ((«시정권고결과보고» w e c) ∧ Sym.«행위자» w e x ∧ (∃ auto6 : Entity, ((«공정거래위원회» w auto6) ∧ Sym.«상대방» w e auto6)))) }
 
@@ -2228,7 +2227,7 @@ def A34.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, k) => ((«관련매출액없음» w k) ∨ («매출액산정불가» w k))
     --| 행위: -
-    act := fun w (x, y, k) => (∃ c : Entity, ((«과징금부과» w x y) ∧ (∃ auto8 : Entity, ((«5천만원» w auto8) ∧ («과징금상한» w c auto8))))) }
+    act := fun w (x, y, k) => (∃ c : Entity, ((«과징금부과» w x y) ∧ (∃ auto8 : Entity, ((Quantity.denotes w auto8 (.money 50000000)) ∧ («과징금상한» w c auto8))))) }
 
 --| 전자상거래 등에서의 소비자보호에 관한 법률 · L009318.A34.P2 · 규범 N3 (power)
 def A34.N3 : NormB (Entity) :=
@@ -2461,7 +2460,8 @@ def A40.I1 : SanctionB :=
     --| 부과 요건: 조사거부 (x 는 제26조제1항 조사를 폭언·폭행·현장진입 저지 등으로 거부·방해·기피한 자)
     trigger := fun w x => («조사거부» w x)
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 전자상거래 등에서의 소비자보호에 관한 법률 · L009318.A40.I2 · 형벌 (필수, 법원)
 def A40.I2 : SanctionB :=
@@ -2471,7 +2471,8 @@ def A40.I2 : SanctionB :=
     --| 부과 요건: 시정명령불이행 (x 는 제32조제1항 시정조치명령에 따르지 아니한 자)
     trigger := fun w x => («시정명령불이행» w x)
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 전자상거래 등에서의 소비자보호에 관한 법률 · L009318.A40.I3 · 형벌 (필수, 법원)
 def A40.I3 : SanctionB :=
@@ -2481,7 +2482,8 @@ def A40.I3 : SanctionB :=
     --| 부과 요건: 영업정지위반 (x 는 제32조제4항 영업정지 명령을 위반하여 영업을 계속한 자)
     trigger := fun w x => («영업정지위반» w x)
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 전자상거래 등에서의 소비자보호에 관한 법률 · L009318.A42.I1 · 벌금 (필수, 법원)
 def A42.I1 : SanctionB :=
@@ -2491,7 +2493,8 @@ def A42.I1 : SanctionB :=
     --| 부과 요건: 신고안함 (x 는 제12조제1항에 따른 신고를 하지 아니하거나 거짓으로 신고한 자)
     trigger := fun w x => («신고안함» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000)))] }
 
 --| 전자상거래 등에서의 소비자보호에 관한 법률 · L009318.A42.I2 · 벌금 (필수, 법원)
 def A42.I2 : SanctionB :=
@@ -2501,7 +2504,8 @@ def A42.I2 : SanctionB :=
     --| 부과 요건: 표지사용제작 (x 는 제24조제8항 및 제9항을 위반하여 소비자피해보상보험계약등 또는 결제대금예치 사실을 나타내는 표지를 사용하거나 이와 유사한 표지를 제작하거나 사용한 자)
     trigger := fun w x => («표지사용제작» w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000)))] }
 
 --| 전자상거래 등에서의 소비자보호에 관한 법률 · L009318.A43.I1 · 벌금 (필수, 법원)
 def A43.I1 : SanctionB :=
@@ -2511,7 +2515,8 @@ def A43.I1 : SanctionB :=
     --| 부과 요건: 사업자신원정보 (i 는 제13조제1항에 따른 사업자 신원 관련 정보이다), 신원정보허위제공 (x 가 사업자 신원정보에 관하여 거짓 정보 i 를 제공한다)
     trigger := fun w x => (∃ i : Entity, ((«사업자신원정보» w i) ∧ («신원정보허위제공» w x i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 전자상거래 등에서의 소비자보호에 관한 법률 · L009318.A43.I2 · 벌금 (필수, 법원)
 def A43.I2 : SanctionB :=
@@ -2521,7 +2526,8 @@ def A43.I2 : SanctionB :=
     --| 부과 요건: 거래조건정보 (i 는 제13조제2항에 따른 거래조건 관련 정보이다), 거래조건허위제공 (x 가 거래조건에 관하여 거짓 정보 i 를 제공한다)
     trigger := fun w x => (∃ i : Entity, ((«거래조건정보» w i) ∧ («거래조건허위제공» w x i)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 전자상거래 등에서의 소비자보호에 관한 법률 · L009318.A31.P3 · 간주 «시정조치명령»
 def A31.P3 : Deeming :=

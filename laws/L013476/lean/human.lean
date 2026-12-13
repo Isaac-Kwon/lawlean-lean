@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L013476
 open Lawlean Lawlean.Sym
 
-opaque «3년» : World → Entity → Prop
 opaque «개발됨» : World → Entity → Prop
 opaque «경비지원/1» : World → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
@@ -82,6 +81,9 @@ opaque «해당/1» : World → Entity → Prop
 opaque «혁신의료기기군» : World → Entity → Prop
 opaque «혁신형기업으로인증받고자함» : World → Entity → Prop
 opaque «협의/1» : World → Entity → Prop
+
+opaque «□요건충족» : Quantity.Value → World → Entity → Prop
+opaque «□조사» : Quantity.Value → World → Entity → Prop
 
 opaque «육성지원» : World → Entity → Prop
 
@@ -668,8 +670,6 @@ opaque «품질안전성확보» : World → Entity → Prop
 
 opaque «제출요구» : World → Entity → Entity → Prop
 
-opaque «제1항조사» : World → Entity → Prop
-
 opaque «안전사용조치명령» : World → Entity → Entity → Prop
 
 opaque «제조허가등» : World → Entity → Prop
@@ -783,8 +783,6 @@ opaque «협의» : World → Entity → Entity → Prop
 opaque «발령» : World → Entity → Entity → Prop
 
 opaque «농림축산식품부령» : World → Entity → Prop
-
-opaque «제1항요건충족» : World → Entity → Prop
 
 opaque «보건복지부장관식품의약품안전처장동등» : World → Entity → Prop
 
@@ -1526,7 +1524,7 @@ def A20.N2 : NormB (Entity × Entity) :=
     --| 조건: 혁신의료기기군지정 (x 는 혁신의료기기군을 지정하는 행위의 대상이 되는 군)
     cond := fun w (g, e) => («혁신의료기기군지정» w g)
     --| 행위: 유효기간 (c 는 군 지정 e 의 유효기간이 지정일부터 3년인 것)
-    act := fun w (g, e) => ((«유효기간» w e g) ∧ (∃ auto23 : Entity, ((«3년» w auto23) ∧ («기한» w e auto23)))) }
+    act := fun w (g, e) => ((«유효기간» w e g) ∧ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.period { years := 3 })) ∧ («기한» w e auto23)))) }
 
 --| 의료기기산업 육성 및 혁신의료기기 지원법 · L013476.A20.P2 · 규범 N3 (power)
 --| 3년마다 재평가 후 지정 연장
@@ -2035,7 +2033,7 @@ def A36.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 식품의약품안전처장 (x 는 식품의약품안전처장)
     subject := fun w (x, y, e1) => («식품의약품안전처장» w x)
     --| 조건: 조사 (사건 e 는 개체 i 에 대한 조사), 제1항조사 (사건 e 는 제1항에 따른 조사), 필요한경우 (필요한 경우), 의료기기취급자 (x 는 의료기기취급자)
-    cond := fun w (x, y, e1) => (∃ e1 : Entity, ((«조사» w e1 y) ∧ («제1항조사» w e1) ∧ (OT.evaluative "필요한 경우" "L013476.A9.P2" w e1) ∧ («의료기기취급자» w y)))
+    cond := fun w (x, y, e1) => (∃ e1 : Entity, ((«조사» w e1 y) ∧ («□조사» (.ref "L013476.A36.P1") w e1) ∧ (OT.evaluative "필요한 경우" "L013476.A9.P2" w e1) ∧ («의료기기취급자» w y)))
     --| 행위: 제출요구 (사건 e 는 자료 제출 또는 의견 진술 등의 요구)
     act := fun w (x, y, e1) => (∃ e : Entity, ((«제출요구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 
@@ -2216,7 +2214,7 @@ def A43.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관이다)
     subject := fun w (x, a, e) => («농림축산식품부장관» w x)
     --| 조건: 농림축산식품부장관 (x 는 농림축산식품부장관이다), 제1항요건충족 (제1항에 따른 경우에 해당한다), 발령 (사건 e 에서 주체가 부령을 발한다), 농림축산식품부령 (x 는 농림축산식품부령이다)
-    cond := fun w (x, a, e) => ((«농림축산식품부장관» w x) ∧ («제1항요건충족» w a) ∧ («발령» w e x) ∧ («농림축산식품부령» w a))
+    cond := fun w (x, a, e) => ((«농림축산식품부장관» w x) ∧ («□요건충족» (.ref "L013476.A43.P1") w a) ∧ («발령» w e x) ∧ («농림축산식품부령» w a))
     --| 행위: 보건복지부장관식품의약품안전처장동등 (x 는 보건복지부장관 또는 식품의약품안전처장이다), 협의 (사건 e 에서 주체가 상대방과 협의한다)
     act := fun w (x, a, e) => (∃ b : Entity, ((«보건복지부장관식품의약품안전처장동등» w b) ∧ («협의» w e b))) }
 

@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L014887
 open Lawlean Lawlean.Sym
 
-opaque «2년» : World → Entity → Prop
-opaque «6개월이상» : World → Entity → Prop
 opaque «개시» : World → Entity → Entity → Entity → Prop
 opaque «고시» : World → Entity → Prop
 opaque «공무원아님» : World → Entity → Prop
@@ -821,7 +819,7 @@ def A13.N7 : NormB (Entity × Entity × Entity) :=
     --| 행위: 해촉 (사건 e 로 행위자가 위원 y 를 해촉함)
     act := fun w (x, e, f) => (∃ d : Entity, ((«해촉/1» w d) ∧ Sym.«행위자» w d x ∧ Sym.«대상» w d e))
     --| 면제: 임기 (위원 x 의 임기 기간 y), 질병직무불능 (위원 x 가 질병 등으로 기간 y 이상 직무를 수행할 수 없음), 비위사실 (x 는 직무와 관련된 비위사실)
-    exempt := fun w (x, e, f) => ((∃ auto5 : Entity, ((«2년» w auto5) ∧ («임기» w e auto5))) ∧ ¬ ((∃ auto6 : Entity, ((«6개월이상» w auto6) ∧ («질병직무불능» w e auto6))) ∨ («비위사실» w f))) }
+    exempt := fun w (x, e, f) => ((∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 2 })) ∧ («임기» w e auto5))) ∧ ¬ ((∃ auto6 : Entity, ((Quantity.denotes w auto6 (.bound .ge (.period { months := 6 }))) ∧ («질병직무불능» w e auto6))) ∨ («비위사실» w f))) }
 
 --| 부동산개발사업 관리 등에 관한 법률 · L014887.A13.P7 · 규범 N8 (constitutive)
 --| 사임 등으로 새로 위촉된 위원

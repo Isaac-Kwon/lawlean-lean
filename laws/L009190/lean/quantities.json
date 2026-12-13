@@ -1,0 +1,147 @@
+{
+ "counts": {
+  "typed": 8,
+  "typed_denotes": 2,
+  "typed_generic": 6
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제12조선정",
+   "owner": "def:핵심전략기술",
+   "src": "L009190.A2.I3",
+   "status": "typed",
+   "stem": "□선정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009190.A12"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제13조선정기업",
+   "owner": "def:특화선도기업",
+   "src": "L009190.A2.I4",
+   "status": "typed",
+   "stem": "□선정기업",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009190.A13"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제14조확인",
+   "owner": "def:전문기업",
+   "src": "L009190.A2.I5",
+   "status": "typed",
+   "stem": "□확인",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009190.A14"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제18조등록",
+   "owner": "def:전문투자조합",
+   "src": "L009190.A2.I6",
+   "status": "typed",
+   "stem": "□등록",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009190.A18"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제12조의2선정품목",
+   "owner": "def:공급망안정품목",
+   "src": "L009190.A2.I11",
+   "status": "typed",
+   "stem": "□선정품목",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009190.A12_2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항지원",
+   "owner": "A20.N2",
+   "src": "L009190.A20.P2",
+   "status": "typed",
+   "stem": "□지원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009190.A20.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "3년이내",
+   "owner": "A57.N2",
+   "src": "L009190.A57.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "prim",
+   "name": "3년이내",
+   "owner": "A57.N3",
+   "src": "L009190.A57.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 3
+     }
+    }
+   ]
+  }
+ ]
+}

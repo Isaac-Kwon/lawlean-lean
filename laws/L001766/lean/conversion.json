@@ -1,36 +1,48 @@
 {
  "entries": [
   {
-   "ident": "T2nyeoninae",
-   "term": "<<2년이내>>"
-  },
-  {
-   "ident": "T30ilinae",
-   "term": "<<30일이내>>"
-  },
-  {
-   "ident": "T3nyeoninae",
-   "term": "<<3년이내>>"
-  },
-  {
-   "ident": "T5nyeon",
-   "term": "<<5년>>"
-  },
-  {
-   "ident": "T60gaewol",
-   "term": "<<60개월>>"
-  },
-  {
-   "ident": "T6gaewolinae",
-   "term": "<<6개월이내>>"
-  },
-  {
    "ident": "DelegatedYuhaeinjanochul",
    "term": "<<delegated_유해인자노출>>"
   },
   {
    "ident": "DelegatedJejodeunggeumjimuljilbeomwi",
    "term": "<<delegated_제조등금지물질범위>>"
+  },
+  {
+   "ident": "QGakhosahang",
+   "term": "<<□각호사항>>"
+  },
+  {
+   "ident": "QMyeongryeongwiban",
+   "term": "<<□명령위반>>"
+  },
+  {
+   "ident": "QSahang",
+   "term": "<<□사항>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QWibanpyosi",
+   "term": "<<□위반표시>>"
+  },
+  {
+   "ident": "QJaryo",
+   "term": "<<□자료>>"
+  },
+  {
+   "ident": "QJakeop",
+   "term": "<<□작업>>"
+  },
+  {
+   "ident": "QJoe",
+   "term": "<<□죄>>"
+  },
+  {
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Gamaengbonbu",
@@ -209,12 +221,12 @@
    "term": "<<건강진단>>"
   },
   {
-   "ident": "GeongangjindanDaesang",
-   "term": "<<건강진단_대상>>"
+   "ident": "GeongangjindanQQHaedang",
+   "term": "<<건강진단_□_□_해당>>"
   },
   {
-   "ident": "GeongangjindanJe1hangJe3hangHaedang",
-   "term": "<<건강진단_제1항_제3항_해당>>"
+   "ident": "GeongangjindanDaesang",
+   "term": "<<건강진단_대상>>"
   },
   {
    "ident": "Geongangjindanganju",
@@ -2051,10 +2063,6 @@
   {
    "ident": "Beolgeum",
    "term": "<<벌금>>"
-  },
-  {
-   "ident": "Beolgeum1cheonmanwoniha",
-   "term": "<<벌금1천만원이하>>"
   },
   {
    "ident": "Beolgeumhyeong",
@@ -5517,8 +5525,8 @@
    "term": "<<정상기능발휘/1>>"
   },
   {
-   "ident": "Jeongjigigan5nyeon",
-   "term": "<<정지기간5년>>"
+   "ident": "JeongjigiganQ",
+   "term": "<<정지기간□>>"
   },
   {
    "ident": "Jeongjigiganjungeopmusuhaeng",
@@ -5543,110 +5551,6 @@
   {
    "ident": "Jeonghwakjeongmildohwakbomokjeok",
    "term": "<<정확정밀도확보목적>>"
-  },
-  {
-   "ident": "Je108jo2hangwiban",
-   "term": "<<제108조2항위반>>"
-  },
-  {
-   "ident": "Je108jo4hangmyeongryeongwiban",
-   "term": "<<제108조4항명령위반>>"
-  },
-  {
-   "ident": "Je109jo2hangwiban",
-   "term": "<<제109조2항위반>>"
-  },
-  {
-   "ident": "Je109jo3hangmyeongryeongwiban",
-   "term": "<<제109조3항명령위반>>"
-  },
-  {
-   "ident": "Je124jo3hangwiban",
-   "term": "<<제124조3항위반>>"
-  },
-  {
-   "ident": "Je125jo6hangwiban",
-   "term": "<<제125조6항위반>>"
-  },
-  {
-   "ident": "Je132jo4hangwiban",
-   "term": "<<제132조4항위반>>"
-  },
-  {
-   "ident": "Je138jo1hangwiban",
-   "term": "<<제138조1항위반>>"
-  },
-  {
-   "ident": "Je138jo2hangwiban",
-   "term": "<<제138조2항위반>>"
-  },
-  {
-   "ident": "Je155jojunyong",
-   "term": "<<제155조준용>>"
-  },
-  {
-   "ident": "Je167jo1hangjoe",
-   "term": "<<제167조1항죄>>"
-  },
-  {
-   "ident": "Je1hanggakhosahang",
-   "term": "<<제1항각호사항>>"
-  },
-  {
-   "ident": "Je21jojunyong",
-   "term": "<<제21조준용>>"
-  },
-  {
-   "ident": "Je24joje2hangsahang",
-   "term": "<<제24조제2항사항>>"
-  },
-  {
-   "ident": "Je2hangwibanpyosi",
-   "term": "<<제2항위반표시>>"
-  },
-  {
-   "ident": "Je3hangjaryo",
-   "term": "<<제3항자료>>"
-  },
-  {
-   "ident": "Je4hangwiban",
-   "term": "<<제4항위반>>"
-  },
-  {
-   "ident": "Je56josaneopjaehae",
-   "term": "<<제56조산업재해>>"
-  },
-  {
-   "ident": "Je65jo1hangjakeop",
-   "term": "<<제65조1항작업>>"
-  },
-  {
-   "ident": "Je69jo1hangwiban",
-   "term": "<<제69조1항위반>>"
-  },
-  {
-   "ident": "Je69jo2hangwiban",
-   "term": "<<제69조2항위반>>"
-  },
-  {
-   "ident": "Je89jo1hangwiban",
-   "term": "<<제89조1항위반>>"
-  },
-  {
-   "ident": "Je90jo2hangwiban",
-   "term": "<<제90조2항위반>>"
-  },
-  {
-   "ident": "Je90jo3hangwiban",
-   "term": "<<제90조3항위반>>"
-  },
-  {
-   "ident": "Je90jo4hangmyeongryeongwiban",
-   "term": "<<제90조4항명령위반>>"
-  },
-  {
-   "ident": "Je98jo1hanghaedang",
-   "term": "<<제98조1항해당>>"
   },
   {
    "ident": "Jegeomyeongryeong",
@@ -6549,8 +6453,8 @@
    "term": "<<취소>>"
   },
   {
-   "ident": "Chwisonalbuteo1nyeoninae",
-   "term": "<<취소날부터1년이내>>"
+   "ident": "ChwisonalbuteoQ",
+   "term": "<<취소날부터□>>"
   },
   {
    "ident": "Chwisosasilgonggo",
@@ -6617,8 +6521,8 @@
    "term": "<<통지/1>>"
   },
   {
-   "ident": "Tongjigigan14il",
-   "term": "<<통지기간14일>>"
+   "ident": "TongjigiganQ",
+   "term": "<<통지기간□>>"
   },
   {
    "ident": "Tongjigigansanipjeoe",

@@ -7,13 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010449
 open Lawlean Lawlean.Sym
 
-opaque «14일이내» : World → Entity → Prop
-opaque «1인이상4인이하» : World → Entity → Prop
-opaque «1인이상6인이하» : World → Entity → Prop
-opaque «1인이상7인이하» : World → Entity → Prop
-opaque «4인초과» : World → Entity → Prop
-opaque «6인초과» : World → Entity → Prop
-opaque «7인초과» : World → Entity → Prop
 opaque «가장가까운곳» : World → Entity → Entity → Prop
 opaque «가족지원제공/3» : World → Entity → Entity → Entity → Prop
 opaque «간호사또는간호조무사» : World → Entity → Prop
@@ -136,6 +129,12 @@ opaque «행정심판제기/1» : World → Entity → Prop
 opaque «협의» : World → Entity → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 
+opaque «□□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «적응어려움□» : Quantity.Value → World → Entity → Prop
+opaque «학급당□» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «교육기본법18조» : World → Entity → Prop
+
 opaque «형» : World → Entity → Prop
 
 opaque «장애인» : World → Entity → Prop
@@ -145,8 +144,6 @@ opaque «특별교육요구자» : World → Entity → Prop
 opaque «교육환경» : World → Entity → Prop
 
 opaque «제공» : World → Entity → Entity → Entity → Prop
-
-opaque «교육기본법18조» : World → Entity → Prop
 
 opaque «생애주기특성교육» : World → Entity → Entity → Prop
 
@@ -554,8 +551,6 @@ opaque «재취학» : World → Entity → Entity → Prop
 
 opaque «재취학희망» : World → Entity → Prop
 
-opaque «제3조제1항의무교육» : World → Entity → Prop
-
 opaque «교육과정정함» : World → Entity → Entity → Prop
 
 opaque «장애유형정도고려» : World → Entity → Entity → Prop
@@ -751,8 +746,6 @@ opaque «방과후과정운영유치원교육기관» : World → Entity → Pro
 opaque «특수교육대상자배치» : World → Entity → Entity → Prop
 
 opaque «방과후인력» : World → Entity → Prop
-
-opaque «학급당1인이상» : World → Entity → Entity → Prop
 
 opaque «방과후운영인력배치» : World → Entity → Entity → Prop
 
@@ -1777,7 +1770,7 @@ def A16.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 회부 (x 는 진단ㆍ평가가 회부된 사건)
     cond := fun w (x, k, a) => ((«회부» w k) ∧ Sym.«대상» w a k ∧ Sym.«행위자» w a x)
     --| 행위: 진단평가 (e 는 개체 y 에 대한 진단ㆍ평가 사건), 30일이내 (사건 a 부터 e 까지 30일 이내)
-    act := fun w (x, k, a) => (∃ e : Entity, ((«진단평가» w e k) ∧ Sym.«행위자» w e x ∧ (Sym.timely "30일 이내에" "L010449.A16.P1" w a e))) }
+    act := fun w (x, k, a) => (∃ e : Entity, ((«진단평가» w e k) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ days := 30 }) w a e))) }
 
 --| 장애인 등에 대한 특수교육법 · L010449.A16.P2 · 규범 N2 (obligation)
 def A16.N2 : NormB (Entity × Entity × Entity) :=
@@ -1800,7 +1793,7 @@ def A16.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 최종의견 (c 는 개체 k 에 대한 최종의견), 인지 (x 가 사건·현장을 보거나 그 사실을 알게 된 사건 a)
     cond := fun w (x, i, c, a) => ((«최종의견» w c i) ∧ («인지/1» w a) ∧ Sym.«행위자» w a x ∧ Sym.«대상» w a c)
     --| 행위: 결정 (x 는 결정), 2주일이내 (사건 a 부터 e 까지 2주일 이내), 보호자 (x 는 친권자·후견인 그 밖에 특수교육대상자를 사실상 보호하는 사람), 서면 (e 는 서면으로 하는 사건)
-    act := fun w (x, i, c, a) => (∃ e : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Sym.timely "2주일 이내에" "L010449.A16.P3" w a e) ∧ (∀ y : Entity, ((«보호자» w y) → (∃ e2 : Entity, ((«서면» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 c)))))) }
+    act := fun w (x, i, c, a) => (∃ e : Entity, ((«결정» w e) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ (Quantity.span .le ({ weeks := 2 }) w a e) ∧ (∀ y : Entity, ((«보호자» w y) → (∃ e2 : Entity, ((«서면» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 y ∧ Sym.«내용» w e2 c)))))) }
 
 --| 장애인 등에 대한 특수교육법 · L010449.A16.P3 · 규범 N4 (obligation)
 --| 포함되어야 할 내용의 범주만 나열
@@ -2129,7 +2122,7 @@ def A22.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 특수교육대상자 (x 는 제15조에 따라 특수교육이 필요한 사람으로 선정된 사람), 전학상급학교진학 (x 는 특수교육대상자가 다른 학교로 전학하거나 상급학교로 진학하는 경우)
     cond := fun w (x, y, i, c, e) => ((«특수교육대상자» w i) ∧ («전학상급학교진학» w i))
     --| 행위: 개별화교육계획송부 (c 는 전출학교가 전입학교에 개별화교육계획을 송부하는 행위), 전입학교 (x 는 전입학교), 개별화교육계획 (x 는 개별화교육계획 문서)
-    act := fun w (x, y, i, c, e) => (∃ e : Entity, ((«개별화교육계획송부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («전입학교» w y) ∧ Sym.«내용» w e c ∧ («개별화교육계획» w c) ∧ («14일이내» w e))) }
+    act := fun w (x, y, i, c, e) => (∃ e : Entity, ((«개별화교육계획송부/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («전입학교» w y) ∧ Sym.«내용» w e c ∧ («개별화교육계획» w c) ∧ (Quantity.denotes w e (.bound .le (.period { days := 14 }))))) }
 
 --| 장애인 등에 대한 특수교육법 · L010449.A22.P4 · 규범 N4 (declaration)
 --| 제1항부터 제3항까지 규정에 따른 업무 수행 목적으로 지원·조정
@@ -2295,7 +2288,7 @@ def A26.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 방과후과정운영유치원교육기관 (x 는 「유아교육법」 제2조제6호에 따른 방과후 과정을 운영하는 유치원 과정의 교육기관), 특수교육대상자배치 (e 는 개체 x 에 특수교육대상자가 배치되는 상태 또는 그 사건 (x=교육기관))
     cond := fun w (x, i, e) => ((«방과후과정운영유치원교육기관» w i) ∧ («특수교육대상자배치» w i e))
     --| 행위: 방과후인력 (x 는 특수교육대상자에 대한 방과후 과정 운영을 담당할 인력), 방과후운영인력배치 (e 는 방과후 과정 운영 담당 인력을 추가로 배치하는 사건, c 는 그 인력), 학급당1인이상 (e 는 인력 c 를 학급당 1인 이상 추가 배치하는 사건)
-    act := fun w (x, i, e) => (∃ c : Entity, ((«방과후인력» w c) ∧ («방과후운영인력배치» w e c) ∧ («학급당1인이상» w e c) ∧ Sym.«행위자» w e x)) }
+    act := fun w (x, i, e) => (∃ c : Entity, ((«방과후인력» w c) ∧ («방과후운영인력배치» w e c) ∧ («학급당□» (.bound .ge (.count 1 "인")) w e c) ∧ Sym.«행위자» w e x)) }
 
 --| 장애인 등에 대한 특수교육법 · L010449.A27.P1.I1 · 규범 N1 (obligation)
 --| 유치원 과정: 1인 이상 4인 이하 시 1학급 설치
@@ -2305,7 +2298,7 @@ def A27.N1 : NormB (Entity × Entity) :=
     --| 주체: 각급학교장 (x 는 각급학교의 장)
     subject := fun w (x, k) => («각급학교장» w x)
     --| 조건: 특수교육대상자 (x 는 제15조에 따라 특수교육이 필요한 사람으로 선정된 사람)
-    cond := fun w (x, k) => ((«특수교육대상자» w k) ∧ («유치원과정» w k) ∧ («1인이상4인이하» w k))
+    cond := fun w (x, k) => ((«특수교육대상자» w k) ∧ («유치원과정» w k) ∧ («□□» (.bound .ge (.count 1 "인")) (.bound .le (.count 4 "인")) w k))
     --| 행위: 설치 (행위자 x 가 대상 y 를 설치한다)
     act := fun w (x, k) => (∃ e : Entity, ((«설치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -2317,7 +2310,7 @@ def A27.N2 : NormB (Entity × Entity) :=
     --| 주체: 각급학교장 (x 는 각급학교의 장)
     subject := fun w (x, k) => («각급학교장» w x)
     --| 조건: 특수교육대상자 (x 는 제15조에 따라 특수교육이 필요한 사람으로 선정된 사람)
-    cond := fun w (x, k) => ((«특수교육대상자» w k) ∧ («유치원과정» w k) ∧ («4인초과» w k))
+    cond := fun w (x, k) => ((«특수교육대상자» w k) ∧ («유치원과정» w k) ∧ (Quantity.denotes w k (.bound .gt (.count 4 "인"))))
     --| 행위: 설치 (행위자 x 가 대상 y 를 설치한다)
     act := fun w (x, k) => (∃ e : Entity, ((«설치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -2329,7 +2322,7 @@ def A27.N3 : NormB (Entity × Entity) :=
     --| 주체: 각급학교장 (x 는 각급학교의 장)
     subject := fun w (x, k) => («각급학교장» w x)
     --| 조건: 특수교육대상자 (x 는 제15조에 따라 특수교육이 필요한 사람으로 선정된 사람)
-    cond := fun w (x, k) => ((«특수교육대상자» w k) ∧ («초중학교과정» w k) ∧ («1인이상6인이하» w k))
+    cond := fun w (x, k) => ((«특수교육대상자» w k) ∧ («초중학교과정» w k) ∧ («□□» (.bound .ge (.count 1 "인")) (.bound .le (.count 6 "인")) w k))
     --| 행위: 설치 (행위자 x 가 대상 y 를 설치한다)
     act := fun w (x, k) => (∃ e : Entity, ((«설치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -2341,7 +2334,7 @@ def A27.N4 : NormB (Entity × Entity) :=
     --| 주체: 각급학교장 (x 는 각급학교의 장)
     subject := fun w (x, k) => («각급학교장» w x)
     --| 조건: 특수교육대상자 (x 는 제15조에 따라 특수교육이 필요한 사람으로 선정된 사람)
-    cond := fun w (x, k) => ((«특수교육대상자» w k) ∧ («초중학교과정» w k) ∧ («6인초과» w k))
+    cond := fun w (x, k) => ((«특수교육대상자» w k) ∧ («초중학교과정» w k) ∧ (Quantity.denotes w k (.bound .gt (.count 6 "인"))))
     --| 행위: 설치 (행위자 x 가 대상 y 를 설치한다)
     act := fun w (x, k) => (∃ e : Entity, ((«설치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -2353,7 +2346,7 @@ def A27.N5 : NormB (Entity × Entity) :=
     --| 주체: 각급학교장 (x 는 각급학교의 장)
     subject := fun w (x, k) => («각급학교장» w x)
     --| 조건: 특수교육대상자 (x 는 제15조에 따라 특수교육이 필요한 사람으로 선정된 사람)
-    cond := fun w (x, k) => ((«특수교육대상자» w k) ∧ («고등학교과정» w k) ∧ («1인이상7인이하» w k))
+    cond := fun w (x, k) => ((«특수교육대상자» w k) ∧ («고등학교과정» w k) ∧ («□□» (.bound .ge (.count 1 "인")) (.bound .le (.count 7 "인")) w k))
     --| 행위: 설치 (행위자 x 가 대상 y 를 설치한다)
     act := fun w (x, k) => (∃ e : Entity, ((«설치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -2365,7 +2358,7 @@ def A27.N6 : NormB (Entity × Entity) :=
     --| 주체: 각급학교장 (x 는 각급학교의 장)
     subject := fun w (x, k) => («각급학교장» w x)
     --| 조건: 특수교육대상자 (x 는 제15조에 따라 특수교육이 필요한 사람으로 선정된 사람)
-    cond := fun w (x, k) => ((«특수교육대상자» w k) ∧ («고등학교과정» w k) ∧ («7인초과» w k))
+    cond := fun w (x, k) => ((«특수교육대상자» w k) ∧ («고등학교과정» w k) ∧ (Quantity.denotes w k (.bound .gt (.count 7 "인"))))
     --| 행위: 설치 (행위자 x 가 대상 y 를 설치한다)
     act := fun w (x, k) => (∃ e : Entity, ((«설치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k)) }
 
@@ -2952,7 +2945,7 @@ def A36.N2 : NormB (Entity × Entity) :=
     --| 주체: 각급학교장 (x 는 각급학교의 장)
     subject := fun w (x, e) => («각급학교장» w x)
     --| 조건: 배치받음 (x 는 제17조제1항에 따라 특수교육대상자를 배치받은 각급학교의 장), 특별한사유, 적응어려움3개월 (3개월 이상 학교생활에의 적응에 상당한 어려움)
-    cond := fun w (x, e) => ((«배치받음» w x) ∧ ((«특별한사유» w x) ∨ (OT.evaluative "3개월 이상 학교생활에의 적응에 상당한 어려움" "L010449.A36.P2" w x)))
+    cond := fun w (x, e) => ((«배치받음» w x) ∧ ((«특별한사유» w x) ∨ («적응어려움□» (.period { months := 3 }) w x)))
     --| 행위: 심사청구 (x 는 특별지원위원회에 대한 심사청구 행위)
     act := fun w (x, e) => (∃ e : Entity, ((«심사청구» w e) ∧ Sym.«행위자» w e x)) }
 
@@ -2965,7 +2958,7 @@ def A36.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 심사청구 (x 는 특별지원위원회에 대한 심사청구 행위)
     cond := fun w (x, e, c) => (∃ e0 : Entity, ((«심사청구» w e0) ∧ Sym.«대상» w e0 c ∧ Sym.«상대방» w e0 x))
     --| 행위: 통보 (e 는 사람 x 에 대해 보호자에게 통보한 사건), 심사결정 (x 는 심사청구 사건에 대한 심사ㆍ결정), 30일이내 (사건 a 부터 e 까지 30일 이내)
-    act := fun w (x, e, c) => (∃ a : Entity, (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto19 : Entity, ((«심사결정» w auto19) ∧ Sym.«대상» w e auto19)) ∧ (Sym.timely "30일 이내에" "L010449.A16.P1" w a e)))) }
+    act := fun w (x, e, c) => (∃ a : Entity, (∃ e : Entity, ((«통보/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto19 : Entity, ((«심사결정» w auto19) ∧ Sym.«대상» w e auto19)) ∧ (Quantity.span .le ({ days := 30 }) w a e)))) }
 
 --| 장애인 등에 대한 특수교육법 · L010449.A36.P4 · 규범 N4 (obligation)
 def A36.N4 : NormB (Entity × Entity × Entity) :=
@@ -2998,7 +2991,7 @@ def A36.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 심사결정 (x 는 심사청구 사건에 대한 심사ㆍ결정), 이의 (x 가 조치 y 에 대해 이의가 있다), 통보받음 (x 가 결정 d 의 통보를 받았다)
     cond := fun w (x, e, d) => ((«심사결정» w d) ∧ («이의» w x d) ∧ («통보받음» w x d))
     --| 행위: 행정심판제기 (사건 e 로 대상 d 에 대해 행정심판을 제기한다), 90일이내 (통보를 받은 날부터 90일 이내)
-    act := fun w (x, e, d) => (∃ a : Entity, (∃ e : Entity, ((«행정심판제기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (Sym.timely "통보를 받은 날부터 90일 이내" "L010449.A36.P6" w a e)))) }
+    act := fun w (x, e, d) => (∃ a : Entity, (∃ e : Entity, ((«행정심판제기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e d ∧ (Quantity.span .le ({ days := 90 }) w a e)))) }
 
 --| 장애인 등에 대한 특수교육법 · L010449.A37.P1 · 규범 N1 (permission)
 --| 대통령령 위임 조건 하에서 교육감에게 위임할 수 있다
@@ -3066,7 +3059,8 @@ def A38_2.I2 : SanctionB :=
     --| 부과 요건: 특수교육차별 (x 는 제4조제2항제1호부터 제3호까지를 위반하여 차별한 자)
     trigger := fun w x => («특수교육차별» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 장애인 등에 대한 특수교육법 · L010449.A38_2.I4 · 벌금 (필수, 법원)
 def A38_2.I4 : SanctionB :=
@@ -3076,7 +3070,8 @@ def A38_2.I4 : SanctionB :=
     --| 부과 요건: 보증서약요구 (x 는 사건 e 로 비장애학생에게 요구하지 않는 보증인 또는 서약서 제출을 y 에게 요구)
     trigger := fun w x => (∃ e y : Entity, ((«보증서약요구» w e y) ∧ Sym.«행위자» w e x))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 장애인 등에 대한 특수교육법 · L010449.A38_2.I5 · 벌금 (필수, 법원)
 def A38_2.I5 : SanctionB :=
@@ -3086,7 +3081,8 @@ def A38_2.I5 : SanctionB :=
     --| 부과 요건: 생활지도차별 (x 는 학생 생활지도에 있어서 장애인차별금지법 제4조의 차별을 한 자)
     trigger := fun w x => («생활지도차별» w x)
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 3000000)))] }
 
 --| 장애인 등에 대한 특수교육법 · L010449.A19.P2 · 간주 «제1항에서 정하는 유치원 의무교육을 받고 있는 것»
 def A19.P2 : Deeming :=

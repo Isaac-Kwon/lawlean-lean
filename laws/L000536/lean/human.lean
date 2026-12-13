@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000536
 open Lawlean Lawlean.Sym
 
-opaque «10억원» : World → Entity → Prop
-opaque «20억원» : World → Entity → Prop
 opaque «감사인지정/1» : World → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «갱신/1» : World → Entity → Prop
@@ -125,11 +123,6 @@ opaque «접수사실확인/1» : World → Entity → Prop
 opaque «정지됨» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Entity → Prop
 opaque «정함/2» : World → Entity → Entity → Prop
-opaque «제1항단서계약» : World → Entity → Prop
-opaque «제41조업무종합영위» : World → Entity → Prop
-opaque «제53조» : World → Entity → Prop
-opaque «제53조의2» : World → Entity → Prop
-opaque «제58조의3적용» : World → Entity → Prop
 opaque «제한» : World → Entity → Prop
 opaque «조정요구/1» : World → Entity → Prop
 opaque «조치/1» : World → Entity → Prop
@@ -170,6 +163,18 @@ opaque «허가신청/1» : World → Entity → Prop
 opaque «협회회장» : World → Entity → Prop
 opaque «회의출석진술/1» : World → Entity → Prop
 opaque «효력» : World → Entity → Prop
+
+opaque «□단서계약» : Quantity.Value → World → Entity → Prop
+opaque «□또는□» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□업무종합영위» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «결정기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «기부□전» : Quantity.Value → World → Entity → Entity → Prop
+opaque «말소취소후□경과» : Quantity.Value → World → Entity → Prop
+opaque «분기말일후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «제출□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -218,8 +223,6 @@ opaque «신용카드업등록» : World → Entity → Entity → Prop
 opaque «자기자본액» : World → Entity → Entity → Prop
 
 opaque «말소또는취소» : World → Entity → Prop
-
-opaque «말소취소후3년경과» : World → Entity → Prop
 
 opaque «출자자» : World → Entity → Entity → Prop
 
@@ -322,8 +325,6 @@ opaque «적용범위» : World → Entity → Entity → Prop
 opaque «부대업무» : World → Entity → Prop
 
 opaque «대행» : World → Entity → Entity → Prop
-
-opaque «제1항업무» : World → Entity → Prop
 
 opaque «발급신청» : World → Entity → Prop
 
@@ -432,8 +433,6 @@ opaque «등록당시결격» : World → Entity → Prop
 opaque «개인정보누설위반» : World → Entity → Entity → Prop
 
 opaque «조사거부» : World → Entity → Entity → Prop
-
-opaque «기간6개월이내» : World → Entity → Prop
 
 opaque «이유문서» : World → Entity → Entity → Prop
 
@@ -732,8 +731,6 @@ opaque «자산유동화양도» : World → Entity → Entity → Prop
 opaque «명의» : World → Entity → Entity → Prop
 
 opaque «신용카드등거래» : World → Entity → Entity → Prop
-
-opaque «제19조또는제20조제1항» : World → Entity → Prop
 
 opaque «해지사유» : World → Entity → Prop
 def «해지사유».delegated : Delegated Unit :=
@@ -1888,7 +1885,7 @@ def «시설대여» : World → Entity → Prop :=
 
 --| 여신전문금융업법 · L000536.A2.I14 · 정의 «신기술사업금융업»
 def «신기술사업금융업» : World → Entity → Prop :=
-  fun w x => («제41조업무종합영위» w x)
+  fun w x => («□업무종합영위» (.ref "L000536.A41") w x)
 
 --| 여신전문금융업법 · L000536.A2.I2_2 · 정의 «신용카드업자»
 def «신용카드업자» : World → Entity → Prop :=
@@ -1964,7 +1961,7 @@ def A5.N2 : NormB (Entity) :=
     --| 조건: 신용카드업등록 (x 가 신용카드업의 등록을 할 수 있다)
     cond := fun w x => («신용카드업등록» w x x)
     --| 행위: 자본금액 (x 의 자본금이 y 금액 이상이다), 자기자본액 (x 의 자기자본이 y 금액 이상이다)
-    act := fun w x => ((∃ auto1 : Entity, ((«20억원» w auto1) ∧ («자본금액» w x auto1))) ∧ (∃ auto2 : Entity, ((«20억원» w auto2) ∧ («자기자본액» w x auto2)))) }
+    act := fun w x => ((∃ auto1 : Entity, ((Quantity.denotes w auto1 (.money 2000000000)) ∧ («자본금액» w x auto1))) ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.money 2000000000)) ∧ («자기자본액» w x auto2)))) }
 
 --| 여신전문금융업법 · L000536.A6.P1 · 규범 N1 (prohibition)
 --| 제1항 주문은 허가와 등록을 모두 금지. act 에 허가를 대표로 두고 등록은 alt 에 기재. 출자자 관계는 말소또는취소 조건에 흡수.
@@ -1972,7 +1969,7 @@ def A6.N1 : NormB (Entity × Entity) :=
   { src := "L000536.A6.P1"
     kind := .prohibition
     --| 주체: 말소또는취소 (x 의 등록·허가가 말소 또는 취소되었다), 말소취소후3년경과 (x 의 등록·허가 말소 또는 취소일부터 3년이 지나지 아니함), 회생절차중 (x 는 채무자 회생 및 파산에 관한 법률에 따른 회생절차 중인 회사), 채무불이행 (x 가 약정한 날까지 채무 y 를 변제하지 아니함), 금융관계법령위반벌금이상처벌 (x 가 최근 3년 내 금융관계법령을 위반하여 벌금형 이상의 처벌을 받은 사실이 있음), 재무건전성기준미달 (x 가 재무건전성기준에 미치지 못함 (허가의 경우)), 출자법인 (x 는 제1호부터 제5호 해당자가 출자자인 법인이다), 이해충돌방지체계미비 (x 가 이해관계 충돌 방지 체계를 갖추지 아니함)
-    subject := fun w (x, e) => ((«말소또는취소» w x) ∨ («말소취소후3년경과» w x) ∨ («회생절차중» w x) ∨ («채무불이행/1» w x) ∨ («금융관계법령위반벌금이상처벌» w x) ∨ («재무건전성기준미달» w x) ∨ («출자법인» w x) ∨ («이해충돌방지체계미비» w x))
+    subject := fun w (x, e) => ((«말소또는취소» w x) ∨ («말소취소후□경과» (.period { years := 3 }) w x) ∨ («회생절차중» w x) ∨ («채무불이행/1» w x) ∨ («금융관계법령위반벌금이상처벌» w x) ∨ («재무건전성기준미달» w x) ∨ («출자법인» w x) ∨ («이해충돌방지체계미비» w x))
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 허가받다 (x 가 대상 허가(y)를 받았다. 제3조제1항 본문에 따라)
@@ -2015,7 +2012,7 @@ def A7.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 허가신청서제출 (e 는 사건 c 의 허가신청서를 금융위원회에 제출받는 사건)
     cond := fun w (x, k, a, e) => («허가신청서제출» w a k)
     --| 행위: 허가여부결정 (e 는 허가 여부를 결정하는 사건 (대상 k)), 결정기한3개월 (사건 a 로부터 사건 e 까지 3개월 안)
-    act := fun w (x, k, a, e) => (∃ e : Entity, ((«허가여부결정» w e k) ∧ Sym.«행위자» w e x ∧ (Sym.timely "3개월 안에" "L000536.A7.P1" w a e))) }
+    act := fun w (x, k, a, e) => (∃ e : Entity, ((«허가여부결정» w e k) ∧ Sym.«행위자» w e x ∧ («결정기한□» (.period { months := 3 }) w a e))) }
 
 --| 여신전문금융업법 · L000536.A7.P2 · 규범 N2 (obligation)
 --| 지체 없이 등록하는 행위 포함; 제5조·제6조 요건 충족 판정은 ot 로 처리
@@ -2154,7 +2151,7 @@ def A13.N2 : NormB (Entity × Entity) :=
     --| 주체: 신용카드업자 (x 는 신용카드업자)
     subject := fun w (x, b) => («신용카드업자» w x)
     --| 조건: 제1항업무 (x 는 제13조 제1항에 따른 업무)
-    cond := fun w (x, b) => ((«제1항업무» w b) ∧ Sym.«행위자» w b x)
+    cond := fun w (x, b) => ((«□업무» (.ref "L000536.A13.P1") w b) ∧ Sym.«행위자» w b x)
     --| 행위: 대행 (사건 e 의 행위자가 업무 b 를 제3자에게 대행하게 함)
     act := fun w (x, b) => (∃ e p : Entity, ((«대행/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e b ∧ Sym.«상대방» w e p)) }
 
@@ -2252,7 +2249,7 @@ def A14_4.N1 : NormB (Entity × Entity) :=
     --| 조건: 모집인 (x 는 신용카드업자를 위하여 신용카드 발급계약의 체결을 중개하는 자(모집인)), 정지처분사유 (x 는 이 법에 따른 명령이나 처분을 위반한 경우 등 제1항 각 호의 사유)
     cond := fun w (x, y) => ((«모집인» w y) ∧ ((«정지처분사유» w y) ∨ («등록취소사유» w y)))
     --| 행위: 정지명령 (x 는 업무·업무 정지를 명하는 처분), 기간6개월이내 (c 는 6개월 안의 기간)
-    act := fun w (x, y) => (∃ e c : Entity, ((«정지명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («기간6개월이내» w c)))
+    act := fun w (x, y) => (∃ e c : Entity, ((«정지명령» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («기간□» (.bound .le (.period { months := 6 })) w c)))
     --| 대체 이행: 등록취소처분 (사건 e 로 금융위원회 x 가 모집인 y 의 등록을 취소함)
     alt := fun w (x, y) => (∃ e : Entity, ((«등록취소처분/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y)) }
 
@@ -2616,7 +2613,7 @@ def A17.N2 : NormB (Entity) :=
     --| 주체: -
     subject := fun w c => True
     --| 조건: 계약 (x 는 계약)
-    cond := fun w c => ((«계약» w c) ∧ («제1항단서계약» w c))
+    cond := fun w c => ((«계약» w c) ∧ («□단서계약» (.ref "L000536.A17.P1") w c))
     --| 행위: 계약효력 (c 는 효력이 있는 계약), 서면또는전자문서계약 (c 는 서면 또는 전자문서로 체결된 계약)
     act := fun w c => ((«계약효력» w c) ↔ («서면또는전자문서계약» w c)) }
 
@@ -2824,7 +2821,7 @@ def A21.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 신용카드업자 (x 는 신용카드업자)
     subject := fun w (x, y, a) => («신용카드업자» w x)
     --| 조건: 신용카드가맹점 (x 는 신용카드가맹점), 위반 (e 는 x 가 제18조의3제1항·제3항·제4항을 위반한 사건), 제19조또는제20조제1항 (p 는 제19조 또는 제20조제1항 (참조 조문)), 해지사유
-    cond := fun w (x, y, a) => ((«신용카드가맹점» w y) ∧ (∃ p : Entity, ((«위반» w y p) ∧ («제19조또는제20조제1항» w p))) ∧ («해지사유» w a))
+    cond := fun w (x, y, a) => ((«신용카드가맹점» w y) ∧ (∃ p : Entity, ((«위반» w y p) ∧ («□또는□» (.ref "L000536.A19") (.ref "L000536.A20.P1") w p))) ∧ («해지사유» w a))
     --| 행위: 해지 (x 는 계속적 계약의 해지)
     act := fun w (x, y, a) => (∃ e : Entity, ((«해지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y))
     --| 면제: 특별사유 (특별한 사유)
@@ -3011,9 +3008,9 @@ def A27_2.N2 : NormB (Entity) :=
     --| 조건: 등록신청 (x 는 신용카드등부가통신업 등록의 신청), 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조))
     cond := fun w x => ((«등록신청» w x) ∧ («법인» w x))
     --| 행위: 자본금충분 (x 가 등록 요건 자본금 기준(20억 또는 10억원 이상)을 충족하는 법인)
-    act := fun w x => (∃ auto16 : Entity, ((«20억원» w auto16) ∧ («자본금충분» w x auto16)))
+    act := fun w x => (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.money 2000000000)) ∧ («자본금충분» w x auto16)))
     --| 면제: 소규모가맹점대상, 자본금충분 (x 가 등록 요건 자본금 기준(20억 또는 10억원 이상)을 충족하는 법인)
-    exempt := fun w x => (∃ y : Entity, ((«소규모가맹점대상» w x y) ∧ (∃ auto17 : Entity, ((«10억원» w auto17) ∧ («자본금충분» w x auto17))))) }
+    exempt := fun w x => (∃ y : Entity, ((«소규모가맹점대상» w x y) ∧ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.money 1000000000)) ∧ («자본금충분» w x auto17))))) }
 
 --| 여신전문금융업법 · L000536.A27_2.P3 · 규범 N3 (prohibition)
 def A27_2.N3 : NormB (Entity) :=
@@ -3833,7 +3830,7 @@ def A50.N11 : NormB (Entity × Entity × Entity) :=
     --| 조건: 세부계획서제출 (사건 e 로 x 가 세부계획서 y 를 금융위원회에 제출함)
     cond := fun w (d, e, a) => («세부계획서제출» w e d)
     --| 행위: 승인여부결정 (사건 e 로 금융위원회가 승인 여부를 결정함), 제출1개월내 (사건 a 로부터 사건 e 까지 1개월 내)
-    act := fun w (d, e, a) => (∃ g : Entity, (∃ e2 : Entity, ((«승인여부결정» w e2 d) ∧ Sym.«행위자» w e2 g ∧ (Sym.timely "제출받은 날부터 1개월 내" "L000536.A50.P7" w a e2)))) }
+    act := fun w (d, e, a) => (∃ g : Entity, (∃ e2 : Entity, ((«승인여부결정» w e2 d) ∧ Sym.«행위자» w e2 g ∧ («제출□» (.bound .le (.period { months := 1 })) w a e2)))) }
 
 --| 여신전문금융업법 · L000536.A50_2.P1.I1 · 규범 N1 (prohibition)
 --| 목록 1호: 신용공여한도 제한을 피하기 위하여 의결권 있는 주식을 서로 교차 보유하거나 신용공여를 하는 행위
@@ -4003,7 +4000,7 @@ def A50_10.N4 : NormB (Entity × Entity) :=
     --| 조건: 심의 (사건 e 로 협회가 광고안 k 를 심의함)
     cond := fun w (x, e) => ((«심의/1» w e) ∧ Sym.«행위자» w e x)
     --| 행위: 분기보고 (사건 e 로 협회가 분기별 심의 결과를 금융위원회에 보고), 금융위원회 (x 는 금융위원회), 분기말일후1개월이내 (해당 분기의 말일부터 1개월 이내에)
-    act := fun w (x, e) => (∃ e4 c : Entity, ((«분기보고/1» w e4) ∧ Sym.«행위자» w e4 x ∧ (∃ auto31 : Entity, ((«금융위원회» w auto31) ∧ Sym.«상대방» w e4 auto31)) ∧ Sym.«내용» w e4 c ∧ (Sym.timely "해당 분기의 말일부터 1개월 이내에" "L000536.A50_10.P3" w e e4))) }
+    act := fun w (x, e) => (∃ e4 c : Entity, ((«분기보고/1» w e4) ∧ Sym.«행위자» w e4 x ∧ (∃ auto31 : Entity, ((«금융위원회» w auto31) ∧ Sym.«상대방» w e4 auto31)) ∧ Sym.«내용» w e4 c ∧ («분기말일후□» (.bound .le (.period { months := 1 })) w e e4))) }
 
 --| 여신전문금융업법 · L000536.A50_12.P1.I1 · 규범 N1 (obligation)
 --| 「조건: 직원이 요청하는 경우」 포함
@@ -4597,7 +4594,7 @@ def A58_4.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 금융위원회 (x 는 금융위원회)
     subject := fun w (x, i, e, y) => («금융위원회» w x)
     --| 조건: 과징금 (과징금 납부의무의 대상 금액), 환급 (x 가 사건 k 에서 과징금을 돌려주는 행위), 환급청구 (과징금 납부의무자가 과오납금 환급을 청구한 사건)
-    cond := fun w (x, i, e, y) => ((«과징금» w i) ∧ (∃ r : Entity, ((«환급» w r x) ∧ Sym.«대상» w r i ∧ («환급청구» w r x) ∧ («제58조의3적용» w r))))
+    cond := fun w (x, i, e, y) => ((«과징금» w i) ∧ (∃ r : Entity, ((«환급» w r x) ∧ Sym.«대상» w r i ∧ («환급청구» w r x) ∧ («□적용» (.ref "L000536.A58_3") w r))))
     --| 행위: 환급가산금 (환급가산금 g 가 과징금 i 에 대해 발생함), 과징금납부 (x 가 과징금 i 를 납부한 사건), 납부일 (사건 a 의 날짜가 날 d 임), 환급일 (사건 e 의 날짜가 날 d 임), 환급가산금이율, 환급받을자 (y 가 환급가산금을 받을 자 (과징금 i 에 대한))
     act := fun w (x, i, e, y) => (∃ c : Entity, (∃ g : Entity, ((«환급가산금» w g i) ∧ (∃ a b : Entity, ((«과징금납부» w a i) ∧ («납부일» w a b) ∧ («환급일» w e c) ∧ («환급가산금이율» w b c) ∧ («환급받을자» w y i) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e g))))) }
 
@@ -4850,7 +4847,7 @@ def A66.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용대상 (x 에 관하여 y 조문을 준용하는 관계)
-    act := fun w x => ((∃ auto38 : Entity, ((«제53조» w auto38) ∧ («준용대상» w x auto38))) ∧ (∃ auto39 : Entity, ((«제53조의2» w auto39) ∧ («준용대상» w x auto39)))) }
+    act := fun w x => ((∃ auto38 : Entity, ((Quantity.denotes w auto38 (.ref "L000536.A53")) ∧ («준용대상» w x auto38))) ∧ (∃ auto39 : Entity, ((Quantity.denotes w auto39 (.ref "L000536.A53_2")) ∧ («준용대상» w x auto39)))) }
 
 --| 여신전문금융업법 · L000536.A67.P1 · 규범 N1 (power)
 --| 재단의 설립 목적은 사회공헌사업 관리운용
@@ -4907,7 +4904,7 @@ def A68.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 기부결정 (사건 e: 행위자 x 가 대상 c 를 기부하기로 결정함), 대통령령금액이상, 원권리자 (y 는 잔액 c 의 원권리자)
     cond := fun w (x, c, y, e) => ((«기부결정/3» w e x c) ∧ («대통령령금액이상» w c) ∧ («원권리자» w y c))
     --| 행위: 기부통지 (사건 e: 행위자 x 가 상대방 y 에게 대상 c 의 기부에 관한 통지를 함), 기부1개월전 (기부하기 1개월 전에), 기부동의 (사건 e: 상대방 y 가 행위자 x 에게 대상 c 의 기부에 동의함)
-    act := fun w (x, c, y, e) => (∃ a : Entity, ((«기부통지» w a x c) ∧ Sym.«행위자» w a x ∧ Sym.«상대방» w a y ∧ (Sym.evaluative2 "기부하기 1개월 전에" "L000536.A68.P3" w a e) ∧ (∃ d : Entity, ((«기부동의» w d y c) ∧ Sym.«행위자» w d y ∧ Sym.«상대방» w d x)))) }
+    act := fun w (x, c, y, e) => (∃ a : Entity, ((«기부통지» w a x c) ∧ Sym.«행위자» w a x ∧ Sym.«상대방» w a y ∧ («기부□전» (.period { months := 1 }) w a e) ∧ (∃ d : Entity, ((«기부동의» w d y c) ∧ Sym.«행위자» w d y ∧ Sym.«상대방» w d x)))) }
 
 --| 여신전문금융업법 · L000536.A68_2 · 규범 N1 (declaration)
 def A68_2.N1 : NormB (Entity) :=

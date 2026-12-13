@@ -12,6 +12,9 @@ opaque «법» : World → Entity → Prop
 opaque «보고» : World → Entity → Prop
 opaque «사업정지/1» : World → Entity → Prop
 
+opaque «□과태료» : Quantity.Value → World → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+
 opaque «소» : World → Entity → Prop
 
 opaque «스카우트활동지원» : World → Entity → Entity → Prop
@@ -107,10 +110,6 @@ opaque «과태료부과» : World → Entity → Entity → Prop
 opaque «과태료징수» : World → Entity → Entity → Prop
 
 opaque «과태료» : World → Entity → Prop
-
-opaque «제10조위반» : World → Entity → Prop
-
-opaque «제1항과태료» : World → Entity → Prop
 
 --| 스카우트활동 육성에 관한 법률 · L000848.A2 · 정의 «스카우트활동»
 def «스카우트활동» : World → Entity → Prop :=
@@ -256,7 +255,7 @@ def A11.N2 : NormB (Entity × Entity) :=
     --| 주체: 성평등가족부장관 (x 는 성평등가족부장관이다)
     subject := fun w (x, f) => («성평등가족부장관» w x)
     --| 조건: 제1항과태료 (x 는 제11조제1항에 따른 과태료)
-    cond := fun w (x, f) => («제1항과태료» w f)
+    cond := fun w (x, f) => («□과태료» (.ref "L000848.A11.P1") w f)
     --| 행위: 과태료징수 (e 는 사건 x 의 과태료를 징수하는 행위)
     act := fun w (x, f) => (∃ e : Entity, ((«과태료징수» w e f) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f)) }
 
@@ -264,10 +263,11 @@ def A11.N2 : NormB (Entity × Entity) :=
 def A11.P1 : SanctionB :=
   { src := "L000848.A11.P1", sort := "과태료", imposer := "성평등가족부장관", mandatory := true
     --| 주체: 제10조위반 (x 는 제10조를 위반한 자)
-    subject := fun w x => (∀ x : Entity, («제10조위반» w x))
+    subject := fun w x => (∀ x : Entity, («□위반» (.ref "L000848.A10") w x))
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A10.N1 w (x, i, k)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 end Lawlean.Sym.L000848

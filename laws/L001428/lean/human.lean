@@ -46,6 +46,11 @@ opaque «출석의견요구/1» : World → Entity → Prop
 opaque «통지/2» : World → Entity → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
 
+opaque «□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «처리기한□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «청원권행사절차규정» : World → Entity → Prop
 
 opaque «청원편리행사» : World → Entity → Entity → Prop
@@ -189,10 +194,6 @@ def «필요사항».delegated : Delegated Unit :=
   { src := "L001428.A10.P3", instrument := "대통령령", what := "온라인청원시스템의 구축·운영 등에 필요한 사항" }
 
 opaque «청원사항담당» : World → Entity → Entity → Prop
-
-opaque «제5조제3호해당» : World → Entity → Prop
-
-opaque «제5조제4호해당» : World → Entity → Prop
 
 opaque «공개표시» : World → Entity → Entity → Prop
 
@@ -423,8 +424,6 @@ opaque «차별대우» : World → Entity → Entity → Prop
 opaque «불이익강요» : World → Entity → Entity → Prop
 
 opaque «청원을하였음» : World → Entity → Prop
-
-opaque «제25조위반» : World → Entity → Prop
 
 --| 청원법 · L001428.A4 · 정의 «청원기관»
 def «청원기관» : World → Entity → Prop :=
@@ -663,7 +662,7 @@ def A11.N2 : NormB (Entity × Entity) :=
     --| 주체: 청원인 (y 는 청원 x 의 청원인(공동청원이면 대표자))
     subject := fun w (x, s) => («청원인/1» w x)
     --| 조건: 청원사항 (x 는 그 밖에 청원에 관한 사항), 제5조제3호해당 (청원사항이 법률·명령·조례·규칙 등의 제정·개정 또는 폐지에 해당), 제5조제4호해당 (청원사항이 공공의 제도 또는 시설의 운영에 해당)
-    cond := fun w (x, s) => ((«청원사항» w s) ∧ ((«제5조제3호해당» w s) ∨ («제5조제4호해당» w s)))
+    cond := fun w (x, s) => ((«청원사항» w s) ∧ ((«□해당» (.ref "L001428.A5.I3") w s) ∨ («□해당» (.ref "L001428.A5.I4") w s)))
     --| 행위: 공개청원 (정의어)
     act := fun w (x, s) => (∃ e : Entity, ((«공개청원» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s)) }
 
@@ -726,7 +725,7 @@ def A13.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 공개청원 (정의어), 접수 (e 는 청원기관의 장이 청원서를 접수하는 사건), 접수일 (a 는 공개청원 c 의 접수일이다)
     cond := fun w (x, c, a, e, p) => ((«공개청원» w c) ∧ («접수/3» w a x c) ∧ («접수일» w a c))
     --| 행위: 공개결정 (e 는 개체 x 가 공개청원 c 의 공개 여부를 결정하는 사건이다), 심의 (e 는 청원심의회가 공개청원 c 를 심의하는 사건이다), 청원심의회 (c 는 기관 x 가 설치·운영하는 청원심의회), 15일이내 (접수일부터 15일 이내에), 통지 (e 는 알림 행위), 청원인 (y 는 청원 x 의 청원인(공동청원이면 대표자))
-    act := fun w (x, c, a, e, p) => (∃ e : Entity, ((«공개결정/3» w e x c) ∧ (∃ d : Entity, ((«심의/3» w d p c) ∧ («청원심의회/1» w p) ∧ (Sym.evaluative2 "접수일부터 15일 이내에" "L001428.A13.P1" w a e) ∧ (∃ f y : Entity, ((«통지/2» w f c) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («청원인/1» w y))))))) }
+    act := fun w (x, c, a, e, p) => (∃ e : Entity, ((«공개결정/3» w e x c) ∧ (∃ d : Entity, ((«심의/3» w d p c) ∧ («청원심의회/1» w p) ∧ (Quantity.span .le ({ days := 15 }) w a e) ∧ (∃ f y : Entity, ((«통지/2» w f c) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ («청원인/1» w y))))))) }
 
 --| 청원법 · L001428.A13.P2 · 규범 N2 (obligation)
 def A13.N2 : NormB (Entity × Entity × Entity × Entity) :=
@@ -737,7 +736,7 @@ def A13.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 공개청원 (정의어), 공개결정일 (d 는 공개청원 c 의 공개결정일이다)
     cond := fun w (x, c, d, e) => ((«공개청원» w c) ∧ («공개결정일» w d c))
     --| 행위: 의견청취 (e 는 청원사항에 관해 국민의 의견을 듣는 사건이다), 30일간 (공개결정일부터 30일간), 국민의견 (x 는 국민의 의견이다)
-    act := fun w (x, c, d, e) => (∃ e : Entity, ((«의견청취» w e x) ∧ Sym.«대상» w e c ∧ (Sym.evaluative2 "공개결정일부터 30일간" "L001428.A13.P2" w d e) ∧ («국민의견» w e))) }
+    act := fun w (x, c, d, e) => (∃ e : Entity, ((«의견청취» w e x) ∧ Sym.«대상» w e c ∧ («□» (.period { days := 30 }) w d e) ∧ («국민의견» w e))) }
 
 --| 청원법 · L001428.A14.P1 · 규범 N1 (obligation)
 --| 공동청원의 경우 대표자를 청원인으로 봄(암묵적 결속)
@@ -985,7 +984,7 @@ def A21.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 청원 (x 는 청원), 청원접수 (a 는 청원 x 의 접수)
     cond := fun w (x, c, a, e) => ((«청원» w c) ∧ («청원접수» w a c) ∧ Sym.«행위자» w a x)
     --| 행위: 청원인 (y 는 청원 x 의 청원인(공동청원이면 대표자)), 통지 (e 는 알림 행위), 처리결과 (x 는 청원의 처리결과), 처리기한90일 (사건 a 의 처리기간은 접수일로부터 90일 이내), 특별한사유 (x 는 처리기간 준수를 면하는 특별한 사유)
-    act := fun w (x, c, a, e) => (∀ y : Entity, ((«청원인» w y c) → (∃ e : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto2 : Entity, ((«처리결과» w auto2) ∧ Sym.«내용» w e auto2)) ∧ (Sym.evaluative2 "90일 이내" "L001428.A21.P2" w a e) ∧ ¬ (OT.evaluative "특별한 사유가 없으면" "L001428.A21.P2" w a))))) }
+    act := fun w (x, c, a, e) => (∀ y : Entity, ((«청원인» w y c) → (∃ e : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto2 : Entity, ((«처리결과» w auto2) ∧ Sym.«내용» w e auto2)) ∧ («처리기한□» (.period { days := 90 }) w a e) ∧ ¬ (OT.evaluative "특별한 사유가 없으면" "L001428.A21.P2" w a))))) }
 
 --| 청원법 · L001428.A21.P2 · 규범 N3 (obligation)
 def A21.N3 : NormB (Entity × Entity) :=
@@ -1130,11 +1129,12 @@ def A26.N1 : NormB (Entity × Entity × Entity) :=
 def A27.P1 : SanctionB :=
   { src := "L001428.A27", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 제25조위반 (x 는 청원법 제25조를 위반한 자)
-    subject := fun w x => (∃ y : Entity, («제25조위반» w y))
+    subject := fun w x => (∃ y : Entity, («□위반» (.ref "L001428.A25") w y))
     --| 부과 요건: 제25조위반 (x 는 청원법 제25조를 위반한 자)
-    trigger := fun w x => («제25조위반» w x)
+    trigger := fun w x => («□위반» (.ref "L001428.A25") w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 청원법 · L001428.A9.P2 · 간주 «서명»
 def A9.P2 : Deeming :=

@@ -1,0 +1,472 @@
+{
+ "counts": {
+  "ceilings_agree": 4,
+  "index": 1,
+  "ordinal": 3,
+  "typed": 17,
+  "typed_denotes": 6,
+  "typed_generic": 10,
+  "typed_span": 1
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A56.I1",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L001504.A56.I1",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A56.I2",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L001504.A56.I2",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A56.I3",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L001504.A56.I3",
+   "status": "agree"
+  },
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 30000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 3
+      }
+     }
+    ]
+   ],
+   "id": "A56.I4",
+   "model_won": [
+    30000000
+   ],
+   "rule_won": [
+    30000000
+   ],
+   "src": "L001504.A56.I4",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제1종가축전염병발생빈도높음",
+   "owner": "A3_4.N1",
+   "src": "L001504.A3_4.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ot",
+   "name": "연1회이상",
+   "owner": "A5_4.N2",
+   "src": "L001504.A5_4.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 1,
+      "per": {
+       "t": "period",
+       "years": 1
+      },
+      "t": "freq"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "ext",
+   "name": "제7조제3항업무",
+   "owner": "A8.N2",
+   "src": "L001504.A8.P2",
+   "status": "typed",
+   "stem": "□업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001504.A7.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항신고",
+   "owner": "A14.N3",
+   "src": "L001504.A14.P3",
+   "status": "typed",
+   "stem": "□신고",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001504.A14.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항신고",
+   "owner": "A14.N3",
+   "src": "L001504.A14.P3",
+   "status": "typed",
+   "stem": "□신고",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001504.A14.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제7항해당신고",
+   "owner": "A14.N8",
+   "src": "L001504.A14.P8",
+   "status": "typed",
+   "stem": "□해당신고",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001504.A14.P7"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제17조제1항각호해당자",
+   "owner": "A17_2.N1",
+   "src": "L001504.A17_2.P1",
+   "status": "typed",
+   "stem": "□각호해당자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001504.A17.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제17조제1항각호해당자",
+   "owner": "A17_2.N2",
+   "src": "L001504.A17_2.P1",
+   "status": "typed",
+   "stem": "□각호해당자",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001504.A17.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "보존기간1년",
+   "owner": "A17_2.N2",
+   "src": "L001504.A17_2.P1",
+   "status": "typed",
+   "stem": "보존기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "제3종가축전염병",
+   "owner": "A28_2.N1",
+   "src": "L001504.A28_2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제19조제1항제1호",
+   "owner": "A28_2.N1",
+   "src": "L001504.A28_2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001504.A19.P1.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제19조제2항",
+   "owner": "A28_2.N1",
+   "src": "L001504.A28_2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001504.A19.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제19조제3항",
+   "owner": "A28_2.N1",
+   "src": "L001504.A28_2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001504.A19.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제19조제4항",
+   "owner": "A28_2.N1",
+   "src": "L001504.A28_2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001504.A19.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제19조제8항",
+   "owner": "A28_2.N1",
+   "src": "L001504.A28_2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001504.A19.P8"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제31조제1호지정검역물업무",
+   "owner": "A30_2.N2",
+   "src": "L001504.A30_2.P2",
+   "status": "typed",
+   "stem": "□지정검역물업무",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001504.A31.I1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3항검역완료",
+   "owner": "A39.N2",
+   "src": "L001504.A39.P1",
+   "status": "typed",
+   "stem": "□검역완료",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001504.A39.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제3항검역완료",
+   "owner": "A39.N2",
+   "src": "L001504.A39.P1",
+   "status": "typed",
+   "stem": "□검역완료",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001504.A39.P3"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "undeclared",
+   "name": "90일이내",
+   "owner": "A49_2.N3",
+   "src": "L001504.A49_2.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "위반자신고고발자2",
+   "owner": "A51_3.N1",
+   "src": "L001504.A51_3.P1",
+   "status": "index"
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제1종가축전염병발생",
+   "owner": "A52_3.N1",
+   "src": "L001504.A52_3.P1",
+   "status": "ordinal"
+  }
+ ]
+}

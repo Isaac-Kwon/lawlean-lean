@@ -7,11 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001773
 open Lawlean Lawlean.Sym
 
-opaque «10일이내» : World → Entity → Prop
-opaque «1년이내» : World → Entity → Prop
-opaque «2개월» : World → Entity → Prop
-opaque «2년이내» : World → Entity → Entity → Prop
-opaque «3개월이내» : World → Entity → Entity → Prop
 opaque «가동개시신고/1» : World → Entity → Prop
 opaque «감면» : World → Entity → Prop
 opaque «감면배출시설» : World → Entity → Prop
@@ -60,7 +55,6 @@ opaque «군수» : World → Entity → Prop
 opaque «굴뚝자동측정기기협회» : World → Entity → Prop
 opaque «권고/1» : World → Entity → Prop
 opaque «금지행위» : World → Entity → Prop
-opaque «기간6개월이내» : World → Entity → Prop
 opaque «기간내» : World → Entity → Prop
 opaque «기록보존/1» : World → Entity → Prop
 opaque «기본부과금/2» : World → Entity → Entity → Prop
@@ -182,7 +176,6 @@ opaque «인증취소/2» : World → Entity → Entity → Prop
 opaque «일부» : World → Entity → Prop
 opaque «임명/1» : World → Entity → Prop
 opaque «자» : World → Entity → Prop
-opaque «자동차관리법제43조의2» : World → Entity → Prop
 opaque «자동차소유자/1» : World → Entity → Prop
 opaque «자동차운행자» : World → Entity → Prop
 opaque «자료» : World → Entity → Prop
@@ -203,7 +196,6 @@ opaque «정비점검확인검사/3» : World → Entity → Entity → Entity �
 opaque «정상측정방해/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «정지/2» : World → Entity → Entity → Prop
 opaque «제19호또는제20호요건» : World → Entity → Entity → Prop
-opaque «제4항검사» : World → Entity → Entity → Prop
 opaque «제작차» : World → Entity → Prop
 opaque «제조중지명령/1» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
@@ -216,7 +208,6 @@ opaque «조치대상» : World → Entity → Entity → Prop
 opaque «조치명령/1» : World → Entity → Prop
 opaque «조치명령/2» : World → Entity → Entity → Prop
 opaque «종사자/2» : World → Entity → Entity → Prop
-opaque «주기10년» : World → Entity → Prop
 opaque «주기적공개/1» : World → Entity → Prop
 opaque «주체» : World → Entity → Entity → Prop
 opaque «준수사항감독/1» : World → Entity → Prop
@@ -266,6 +257,15 @@ opaque «회수명령/1» : World → Entity → Prop
 opaque «회원가입» : World → Entity → Prop
 opaque «회원자격/2» : World → Entity → Entity → Prop
 opaque «휘발성유기화합물배출/1» : World → Entity → Prop
+
+opaque «□검사» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□신고후조업» : Quantity.Value → World → Entity → Prop
+opaque «□적용배제» : Quantity.Value → World → Entity → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «등록취소후□미경과» : Quantity.Value → World → Entity → Prop
+opaque «주기□» : Quantity.Value → World → Entity → Prop
+opaque «징수금액□» : Quantity.Value → World → Entity → Prop
+opaque «징역실형위반후확정□미경과» : Quantity.Value → World → Entity → Prop
 
 opaque «환경위해예방» : World → Entity → Prop
 
@@ -631,12 +631,6 @@ def «특례시설».delegated : Delegated Unit :=
 
 opaque «신고한배출시설» : World → Entity → Prop
 
-opaque «제33조적용배제» : World → Entity → Entity → Prop
-
-opaque «제35조적용배제» : World → Entity → Entity → Prop
-
-opaque «제34조적용배제» : World → Entity → Entity → Prop
-
 opaque «구류» : World → Entity → Prop
 
 opaque «가동» : World → Entity → Entity → Prop
@@ -743,10 +737,6 @@ opaque «파산자» : World → Entity → Prop
 
 opaque «복권» : World → Entity → Prop
 
-opaque «징역실형위반후확정2년미경과» : World → Entity → Prop
-
-opaque «등록취소후2년미경과» : World → Entity → Prop
-
 opaque «임원» : World → Entity → Entity → Prop
 
 opaque «측정기기측정결과유지» : World → Entity → Entity → Prop
@@ -796,8 +786,6 @@ opaque «미개시또는실적없음» : World → Entity → Prop
 opaque «행정처분세부기준» : World → Prop
 def «행정처분세부기준».delegated : Delegated Unit :=
   { src := "", instrument := "기후에너지환경부령", what := "제1항에 따른 행정처분의 세부기준" }
-
-opaque «제30조신고후조업» : World → Entity → Prop
 
 opaque «오염정도» : World → Entity → Prop
 
@@ -860,8 +848,6 @@ opaque «징수비용교부» : World → Entity → Entity → Entity → Prop
 opaque «체납처분» : World → Entity → Entity → Prop
 
 opaque «징수할금액» : World → Entity → Prop
-
-opaque «징수금액3천원미만» : World → Entity → Prop
 
 opaque «감면상한처리비용» : World → Entity → Entity → Prop
 
@@ -1080,8 +1066,6 @@ opaque «시정도시장» : World → Entity → Prop
 
 opaque «기간준용» : World → Entity → Entity → Prop
 
-opaque «제44조준용» : World → Entity → Prop
-
 opaque «검사기관» : World → Entity → Prop
 
 opaque «휘발성유기화합물배출시설» : World → Entity → Prop
@@ -1211,10 +1195,6 @@ opaque «판매출고정지대상» : World → Entity → Prop
 opaque «교체명령이행» : World → Entity → Entity → Prop
 
 opaque «시정불가원인» : World → Entity → Prop
-
-opaque «제2항검사» : World → Entity → Entity → Prop
-
-opaque «제1항검사» : World → Entity → Entity → Prop
 
 opaque «인증» : World → Entity → Entity → Prop
 
@@ -2755,7 +2735,7 @@ def «종합계획» : World → Entity → Prop :=
 
 --| 대기환경보전법 · L001773.A32_2.P2 · 정의 «등록불가»
 def «등록불가» : World → Entity → Prop :=
-  fun w x => ((«피성년후견인» w x) ∨ («피한정후견인» w x) ∨ ((«파산자» w x) ∧ ¬ («복권» w x)) ∨ («징역실형위반후확정2년미경과» w x) ∨ («등록취소후2년미경과» w x) ∨ ((«법인» w x) ∧ (∃ y : Entity, ((«임원» w y x) ∧ («등록불가자» w y)))))
+  fun w x => ((«피성년후견인» w x) ∨ («피한정후견인» w x) ∨ ((«파산자» w x) ∧ ¬ («복권» w x)) ∨ («징역실형위반후확정□미경과» (.period { years := 2 }) w x) ∨ («등록취소후□미경과» (.period { years := 2 }) w x) ∨ ((«법인» w x) ∧ (∃ y : Entity, ((«임원» w y x) ∧ («등록불가자» w y)))))
 
 --| 대기환경보전법 · L001773.A48_2.P1 · 정의 «인증시험»
 def «인증시험» : World → Entity → Prop :=
@@ -3142,7 +3122,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e, k) => True
     --| 행위: 종합계획 (x 는 대기환경개선 종합계획(이하 종합계획))
-    act := fun w (x, e, k) => (∃ k : Entity, ((«종합계획» w k) ∧ («수립» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («대기오염물질저감» w k) ∧ («온실가스저감» w k) ∧ («대기환경개선» w k) ∧ («주기10년» w k))) }
+    act := fun w (x, e, k) => (∃ k : Entity, ((«종합계획» w k) ∧ («수립» w e k) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e k ∧ («대기오염물질저감» w k) ∧ («온실가스저감» w k) ∧ («대기환경개선» w k) ∧ («주기□» (.period { years := 10 }) w k))) }
 
 --| 대기환경보전법 · L001773.A11.P2.I1 · 규범 N2 (obligation)
 --| 목록 항목 포함 의무
@@ -3513,7 +3493,7 @@ def A30.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신고한배출시설 (제1항에 따라 가동개시 신고된 배출시설 또는 방지시설), 특례시설
     cond := fun w (x, c, a) => ((«신고한배출시설» w c) ∧ («특례시설» w c) ∧ Sym.«행위자» w a x)
     --| 행위: 제33조적용배제 (사건 a 의 기간에 제33조가 적용되지 않는다), 제34조적용배제 (사건 a 의 기간에 제34조가 적용되지 않는다), 제35조적용배제 (사건 a 의 기간에 제35조가 적용되지 않는다)
-    act := fun w (x, c, a) => (∀ y : Entity, ((«제33조적용배제» w a y) ∧ («제34조적용배제» w a y) ∧ («제35조적용배제» w a y))) }
+    act := fun w (x, c, a) => (∀ y : Entity, ((«□적용배제» (.ref "L001773.A33") w a y) ∧ («□적용배제» (.ref "L001773.A34") w a y) ∧ («□적용배제» (.ref "L001773.A35") w a y))) }
 
 --| 대기환경보전법 · L001773.A31.P1.I1 · 규범 N1 (prohibition)
 def A31.N1 : NormB (Entity × Entity × Entity) :=
@@ -3838,7 +3818,7 @@ def A33.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관), 시도지사 (x 는 특별시장ㆍ광역시장ㆍ특별자치시장ㆍ도지사 또는 특별자치도지사)
     subject := fun w (x, y, i, c, k) => ((«기후에너지환경부장관» w x) ∨ («시도지사» w x))
     --| 조건: 제30조신고후조업 (x 는 제30조에 따른 신고를 한 후 조업 중인 배출시설), 배출시설 (배출시설 (정의어)), 배출허용기준초과인정 (c 의 정도가 기준 r 을 초과한다고 행정청 x 가 인정함)
-    cond := fun w (x, y, i, c, k) => (∃ e : Entity, ((«제30조신고후조업» w i) ∧ («배출시설» w i) ∧ (Sym.evaluative2 "배출허용기준을 초과한다고 인정하면" "L001773.A33" w x i)))
+    cond := fun w (x, y, i, c, k) => (∃ e : Entity, ((«□신고후조업» (.ref "L001773.A30") w i) ∧ («배출시설» w i) ∧ (Sym.evaluative2 "배출허용기준을 초과한다고 인정하면" "L001773.A33" w x i)))
     --| 행위: 개선명령 (사건 e 로 x 가 y 에게 시설의 설치·조치의 이행 또는 개선을 명함), 개선조치 (c 는 오염물질 정도를 배출허용기준 이하로 내리도록 하는 필요한 조치), 사업자 (사업자 (정의어)), 공동방지시설대표자 (x 는 공동 방지시설의 대표자)
     act := fun w (x, y, i, c, k) => (∃ e : Entity, ((«개선명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («개선조치» w c k) ∧ ((«사업자» w y) ∨ («공동방지시설대표자» w y)))) }
 
@@ -4032,7 +4012,7 @@ def A35_2.N3 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, i) => («기후에너지환경부장관» w x)
     --| 조건: 징수할금액 (x 는 제35조에 따라 징수할 배출부과금 금액), 징수금액3천원미만 (x 의 징수할 금액이 3천원 미만이다)
-    cond := fun w (x, i) => ((«징수할금액» w i) ∧ («징수금액3천원미만» w i))
+    cond := fun w (x, i) => ((«징수할금액» w i) ∧ («징수금액□» (.bound .lt (.money 3000)) w i))
     --| 행위: 징수 (지방자치단체장이 부과금을 징수하는 행위 (사건 e, 대상 부과금))
     act := fun w (x, i) => ¬ («징수» w x i) }
 
@@ -4381,7 +4361,7 @@ def A43.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 비산먼지발생사업 (x 는 비산먼지를 발생시키는 사업을 하는 자), 명령이행안함 (x 가 명령 y 를 이행하지 아니함)
     cond := fun w (x, y, a) => ((«비산먼지발생사업» w y) ∧ ((«신고미이행» w y) ∨ («기준부적합» w y) ∨ («명령이행안함/1» w y)))
     --| 행위: 사업중지명령 (사건 e 로 x 가 y 에게 기간 c 동안 사업 중지 또는 시설 사용 중지·제한을 명함)
-    act := fun w (x, y, a) => (∃ e c : Entity, ((«사업중지명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («기간6개월이내» w c))) }
+    act := fun w (x, y, a) => (∃ e c : Entity, ((«사업중지명령/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («기간□» (.bound .le (.period { months := 6 })) w c))) }
 
 --| 대기환경보전법 · L001773.A43.P6 · 규범 N7 (power)
 def A43.N7 : NormB (Entity × Entity × Entity) :=
@@ -4451,7 +4431,7 @@ def A45.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 지정고시 (사건 e 는 지역 k 를 특별대책지역 등으로 지정·고시하는 행위), 지정고시일 (시점 d 는 사건 e 의 고시일)
     cond := fun w (x, i, d, e, r) => (∃ z : Entity, ((«지정고시» w z r) ∧ («지정고시일» w d z) ∧ («시점» w d)))
     --| 행위: 신고 (배출시설 설치 신고), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, d, e, r) => (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기한» w e d) ∧ («3개월이내» w e d))) }
+    act := fun w (x, i, d, e, r) => (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기한» w e d) ∧ (Quantity.span .le ({ months := 3 }) w e d))) }
 
 --| 대기환경보전법 · L001773.A45.P1 · 규범 N2 (obligation)
 def A45.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
@@ -4462,7 +4442,7 @@ def A45.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 지정고시 (사건 e 는 지역 k 를 특별대책지역 등으로 지정·고시하는 행위), 지정고시일 (시점 d 는 사건 e 의 고시일)
     cond := fun w (x, i, d, e, r) => (∃ z : Entity, ((«지정고시» w z r) ∧ («지정고시일» w d z) ∧ («시점» w d)))
     --| 행위: 조치 (x 가 자동차 y 에 대해 배출가스저감 조치를 함), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, d, e, r) => (∃ e : Entity, ((«조치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기한» w e d) ∧ («2년이내» w e d))) }
+    act := fun w (x, i, d, e, r) => (∃ e : Entity, ((«조치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기한» w e d) ∧ (Quantity.span .le ({ years := 2 }) w e d))) }
 
 --| 대기환경보전법 · L001773.A45.P2 · 규범 N3 (obligation)
 def A45.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
@@ -4473,7 +4453,7 @@ def A45.N3 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 추가고시 (사건 e 는 물질 c 를 휘발성유기화합물로 추가 고시하는 행위), 지정고시일 (시점 d 는 사건 e 의 고시일)
     cond := fun w (x, i, d, e, m) => (∃ z : Entity, ((«추가고시» w z m) ∧ («시점» w d) ∧ («지정고시일» w d z)))
     --| 행위: 신고 (배출시설 설치 신고), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, d, e, m) => (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기한» w e d) ∧ («3개월이내» w e d))) }
+    act := fun w (x, i, d, e, m) => (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기한» w e d) ∧ (Quantity.span .le ({ months := 3 }) w e d))) }
 
 --| 대기환경보전법 · L001773.A45.P2 · 규범 N4 (obligation)
 def A45.N4 : NormB (Entity × Entity × Entity × Entity × Entity) :=
@@ -4484,7 +4464,7 @@ def A45.N4 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 추가고시 (사건 e 는 물질 c 를 휘발성유기화합물로 추가 고시하는 행위), 지정고시일 (시점 d 는 사건 e 의 고시일)
     cond := fun w (x, i, d, e, m) => (∃ z : Entity, ((«추가고시» w z m) ∧ («시점» w d) ∧ («지정고시일» w d z)))
     --| 행위: 조치 (x 가 자동차 y 에 대해 배출가스저감 조치를 함), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, i, d, e, m) => (∃ e : Entity, ((«조치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기한» w e d) ∧ («2년이내» w e d))) }
+    act := fun w (x, i, d, e, m) => (∃ e : Entity, ((«조치/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기한» w e d) ∧ (Quantity.span .le ({ years := 2 }) w e d))) }
 
 --| 대기환경보전법 · L001773.A45.P3 · 규범 N5 (obligation)
 def A45.N5 : NormB (Entity × Entity × Entity × Entity) :=
@@ -4507,7 +4487,7 @@ def A45.N6 : NormB (Entity × Entity × Entity) :=
     --| 조건: 조치 (x 가 자동차 y 에 대해 배출가스저감 조치를 함), 특수기술필요 (x 의 조치에 특수한 기술이 필요함), 연장사유
     cond := fun w (x, e, d) => (∃ e0 : Entity, ((«조치/1» w e0) ∧ («특수기술필요» w e0) ∧ («연장사유» w e0)))
     --| 행위: 조치기간연장 (사건 e 는 조치기간을 연장하는 승인 행위), 연장기간 (c 는 조치기간 연장 기간(1년 범위))
-    act := fun w (x, e, d) => (∃ e : Entity, ((«조치기간연장/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto20 : Entity, ((«1년이내» w auto20) ∧ («연장기간» w e auto20))))) }
+    act := fun w (x, e, d) => (∃ e : Entity, ((«조치기간연장/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.bound .le (.period { years := 1 }))) ∧ («연장기간» w e auto20))))) }
 
 --| 대기환경보전법 · L001773.A45_3.P1 · 규범 N1 (obligation)
 --| 검사기관 g 는 부령 위임 정의에 의존
@@ -4769,7 +4749,7 @@ def A50.N1 : NormB (Entity × Entity) :=
     --| 조건: 자동차 (x 는 자동차 (대기환경보전법 제2조제13호)), 인증 (x 가 y 에 대해 인증을 받음), 자동차제작자 (x 는 자동차제작자)
     cond := fun w (x, y) => (∃ z : Entity, ((«자동차» w y) ∧ («인증» w z y) ∧ («자동차제작자» w z)))
     --| 행위: 제1항검사 (x 가 y 를 제1항에 따라 검사함)
-    act := fun w (x, y) => (∃ e : Entity, ((«제1항검사» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
+    act := fun w (x, y) => (∃ e : Entity, ((«□검사» (.ref "L001773.A50.P1") w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
 --| 대기환경보전법 · L001773.A50.P2 · 규범 N2 (permission)
 def A50.N2 : NormB (Entity × Entity) :=
@@ -4789,7 +4769,7 @@ def A50.N3 : NormB (Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, y) => («기후에너지환경부장관» w x)
     --| 조건: 자동차제작자 (x 는 자동차제작자), 제2항검사 (x 가 제2항에 따라 y 를 검사함), 인력장비 (x 는 기후에너지환경부령으로 정하는 인력과 장비)
-    cond := fun w (x, y) => (∃ z : Entity, ((«자동차제작자» w y) ∧ («제2항검사» w y z) ∧ («인력장비» w z)))
+    cond := fun w (x, y) => (∃ z : Entity, ((«자동차제작자» w y) ∧ («□검사» (.ref "L001773.A50.P2") w y z) ∧ («인력장비» w z)))
     --| 행위: 확인 (x 확인 사건), 인력장비적정관리 (x 는 제2항 검사용 인력과 장비를 적정하게 관리하는 자동차제작자), 기간 (x 는 기간 (시점에서 시점까지))
     act := fun w (x, y) => (∃ d : Entity, (∃ e : Entity, ((«확인» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («인력장비적정관리» w y) ∧ («기간» w d)))) }
 
@@ -4802,7 +4782,7 @@ def A50.N4 : NormB (Entity × Entity) :=
     --| 조건: 설비이용필요 (x 는 특히 필요한 경우에 해당하는 검사 상황), 자동차제작자 (x 는 자동차제작자), 설비 (x 는 자동차제작자의 설비)
     cond := fun w (x, y) => (∃ z : Entity, ((«설비이용필요» w y) ∧ («자동차제작자» w z) ∧ («설비» w z)))
     --| 행위: 제1항검사 (x 가 y 를 제1항에 따라 검사함), 설비 (x 는 자동차제작자의 설비), 지정장소 (x 는 따로 지정하는 장소)
-    act := fun w (x, y) => (∃ w' : Entity, (∃ e : Entity, ((«제1항검사» w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ ((«설비» w w') ∨ («지정장소» w w'))))) }
+    act := fun w (x, y) => (∃ w' : Entity, (∃ e : Entity, ((«□검사» (.ref "L001773.A50.P1") w e y) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ ((«설비» w w') ∨ («지정장소» w w'))))) }
 
 --| 대기환경보전법 · L001773.A50.P5 · 규범 N5 (constitutive)
 def A50.N5 : NormB (Entity × Entity) :=
@@ -4811,7 +4791,7 @@ def A50.N5 : NormB (Entity × Entity) :=
     --| 주체: 자동차제작자 (x 는 자동차제작자)
     subject := fun w (x, y) => («자동차제작자» w x)
     --| 조건: 제1항검사 (x 가 y 를 제1항에 따라 검사함)
-    cond := fun w (x, y) => (∃ z : Entity, ((«제1항검사» w y z) ∨ («제4항검사» w y z)))
+    cond := fun w (x, y) => (∃ z : Entity, ((«□검사» (.ref "L001773.A50.P1") w y z) ∨ («□검사» (.ref "L001773.A50.P4") w y z)))
     --| 행위: 검사비용부담 (y 가 x 검사에 드는 비용을 부담함)
     act := fun w (x, y) => («검사비용부담» w x y) }
 
@@ -4834,7 +4814,7 @@ def A50.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, y, z) => («기후에너지환경부장관» w x)
     --| 조건: 자동차제작자 (x 는 자동차제작자), 판정 (x 불합격 판정 사건), 제1항검사 (x 가 y 를 제1항에 따라 검사함)
-    cond := fun w (x, y, z) => ((«자동차제작자» w y) ∧ («판정» w z) ∧ («불합격» w z) ∧ («제1항검사» w z y))
+    cond := fun w (x, y, z) => ((«자동차제작자» w y) ∧ («판정» w z) ∧ («불합격» w z) ∧ («□검사» (.ref "L001773.A50.P1") w z y))
     --| 행위: 판매정지 (x 판매정지 사건), 출고정지 (x 출고정지 사건), 판매출고정지대상 (x 는 불합격 자동차와 동일 조건으로 생산된 것으로 인정되는 같은 종류 자동차)
     act := fun w (x, y, z) => (∃ e : Entity, (((«판매정지» w e) ∨ («출고정지» w e)) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ (∃ auto29 : Entity, ((«판매출고정지대상» w auto29) ∧ Sym.«대상» w e auto29)))) }
 
@@ -4846,7 +4826,7 @@ def A50.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: 기후에너지환경부장관 (x 는 기후에너지환경부장관)
     subject := fun w (x, y, z) => («기후에너지환경부장관» w x)
     --| 조건: 자동차제작자 (x 는 자동차제작자), 판정 (x 불합격 판정 사건), 제1항검사 (x 가 y 를 제1항에 따라 검사함), 판매 (사건 e 는 제품을 판매하는 행위)
-    cond := fun w (x, y, z) => (∃ w' : Entity, ((«자동차제작자» w y) ∧ («판정» w z) ∧ («불합격» w z) ∧ («제1항검사» w z y) ∧ («판매/1» w w')))
+    cond := fun w (x, y, z) => (∃ w' : Entity, ((«자동차제작자» w y) ∧ («판정» w z) ∧ («불합격» w z) ∧ («□검사» (.ref "L001773.A50.P1") w z y) ∧ («판매/1» w w')))
     --| 행위: 부품교체 (x 배출가스 관련 부품 교체 사건)
     act := fun w (x, y, z) => (∃ w' : Entity, (∃ e : Entity, ((«부품교체» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e w'))) }
 
@@ -4923,7 +4903,7 @@ def A50_3.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 상환명령수령 (자동차제작자 x 가 상환명령 e 를 받았음), 상환명령 (명령 e 는 자동차제작자 y 에게 초과분 c 의 상환을 명한 것)
     cond := fun w (x, e, d) => (∃ e : Entity, ((«상환명령수령» w x e) ∧ («상환명령/1» w e)))
     --| 행위: 상환계획서 (문서 d 는 자동차제작자 x 가 작성한 초과분 상환 계획서), 작성 (사건 e 는 계획서 작성 행위), 제출 (x 가 내용 y 를 장관 z 에게 제출한다), 기후에너지환경부장관 (x 는 기후에너지환경부장관)
-    act := fun w (x, e, d) => (∃ d : Entity, ((«상환계획서» w d x) ∧ («작성» w d) ∧ (∃ f : Entity, ((«제출/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto31 : Entity, ((«기후에너지환경부장관» w auto31) ∧ Sym.«상대방» w f auto31)) ∧ Sym.«대상» w f d ∧ (∃ auto32 : Entity, ((«2개월» w auto32) ∧ («기한내» w f e auto32))))))) }
+    act := fun w (x, e, d) => (∃ d : Entity, ((«상환계획서» w d x) ∧ («작성» w d) ∧ (∃ f : Entity, ((«제출/1» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto31 : Entity, ((«기후에너지환경부장관» w auto31) ∧ Sym.«상대방» w f auto31)) ∧ Sym.«대상» w f d ∧ (∃ auto32 : Entity, ((Quantity.denotes w auto32 (.period { months := 2 })) ∧ («기한내» w f e auto32))))))) }
 
 --| 대기환경보전법 · L001773.A51.P1 · 규범 N1 (obligation)
 --| 검사 주체는 장관, 수범자는 제작자 (원문은 제작자가 검사를 받아야 함)
@@ -6396,7 +6376,7 @@ def A63.N3 : NormB (Unit) :=
     --| 조건: -
     cond := fun w () => True
     --| 행위: -
-    act := fun w () => (∃ auto54 : Entity, ((«자동차관리법제43조의2» w auto54) ∧ («정밀검사에관한법적근거» w auto54))) }
+    act := fun w () => (∃ auto54 : Entity, ((Quantity.denotes w auto54 (.ref "L001747.A43_2")) ∧ («정밀검사에관한법적근거» w auto54))) }
 
 --| 대기환경보전법 · L001773.A63.P4 · 규범 N4 (declaration)
 def A63.N4 : NormB (Entity × Entity × Entity) :=
@@ -6599,7 +6579,7 @@ def A70_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 개선명령받음 (x 가 개선명령 e 를 받았다), 자동차소유자 (x 는 개체 i 의 소유자), 기간내확인검사미실시 (x 가 자동차 y 에 대해 기간 내 확인검사를 받지 않았다)
     cond := fun w (x, y, c) => (∃ e : Entity, ((«개선명령받음» w e y) ∧ («자동차소유자/1» w y) ∧ («기간내확인검사미실시» w y c)))
     --| 행위: 운행정지 (x 가 자동차 y 의 운행을 정지시킨다), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w (x, y, c) => (∃ e : Entity, ((«운행정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto58 : Entity, ((«10일이내» w auto58) ∧ («기간» w auto58))))) }
+    act := fun w (x, y, c) => (∃ e : Entity, ((«운행정지/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto58 : Entity, ((Quantity.denotes w auto58 (.bound .le (.period { days := 10 }))) ∧ («기간» w auto58))))) }
 
 --| 대기환경보전법 · L001773.A74_2.P1 · 규범 N1 (permission)
 --| 대행하게 하는 것은 power 성격의 permission
@@ -7463,7 +7443,8 @@ def A90_2 : SanctionB :=
     --| 부과 요건: 황함유기준초과연료공급판매 (x 가 황함유기준을 초과하는 연료를 공급하거나 판매함)
     trigger := fun w x => (∀ x : Entity, ((«황함유기준초과연료공급판매» w x) → True))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 대기환경보전법 · L001773.A91_2.I1 · 벌금 (필수, 법원)
 def A91_2.I1 : SanctionB :=
@@ -7473,7 +7454,8 @@ def A91_2.I1 : SanctionB :=
     --| 부과 요건: 표지거짓제작부착 (x 가 제58조제12항의 표지를 거짓으로 제작하거나 붙인다)
     trigger := fun w x => («표지거짓제작부착» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 대기환경보전법 · L001773.A91_2.I2 · 벌금 (필수, 법원)
 def A91_2.I2 : SanctionB :=
@@ -7483,7 +7465,8 @@ def A91_2.I2 : SanctionB :=
     --| 부과 요건: 보급계획승인미필 (x 가 제58조의2제4항에 따른 저공해자동차 보급계획서의 승인을 받지 아니한다)
     trigger := fun w x => («보급계획승인미필» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000)))] }
 
 --| 대기환경보전법 · L001773.A93 · 벌금 (필수, 법원)
 def A93.N1 : SanctionB :=
@@ -7493,7 +7476,8 @@ def A93.N1 : SanctionB :=
     --| 부과 요건: 환경기술인업무방해 (x 가 사건 e 로 환경기술인 k 의 업무(제40조제4항)를 방해한다), 환경기술인요청거부 (x 가 사건 e 로 환경기술인 k 의 요청을 거부한다), 정당한사유 (정당한 사유)
     trigger := fun w x => (∃ e k : Entity, ((«환경기술인업무방해» w x k) ∨ ((«환경기술인요청거부» w x k) ∧ ¬ (Sym.evaluative2 "정당한 사유" "L001773.A52.P3" w x k))))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 대기환경보전법 · L001773 · 간주 «허가 또는 신고»
 def A24.P1 : Deeming :=

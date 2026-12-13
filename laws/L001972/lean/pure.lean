@@ -24,6 +24,8 @@ opaque Jimyeongwiwon1 : World → Entity → Prop
 opaque Jikmudaehaeng : World → Entity → Entity → Prop
 opaque Chulseok : World → Entity → Prop
 
+opaque GiganQ : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Mokjeok : World → Entity → Prop
@@ -94,8 +96,6 @@ def Saramdaetongryeongryeongjimyeong.delegated : Delegated Unit :=
 
 opaque Wichokwiwonimgi : World → Entity → Entity → Prop
 
-opaque Gigan1nyeon : World → Entity → Prop
-
 opaque Wichokwiwonjagyeokyogeon : World → Entity → Prop
 def Wichokwiwonjagyeokyogeon.delegated : Delegated Unit :=
   { src := "L001972.A4", instrument := "대통령령", what := "위촉위원 선정 방법과 절차" }
@@ -153,7 +153,7 @@ opaque Eopmujosayeongu : World → Entity → Entity → Prop
 opaque Gyeongbijigeup : World → Entity → Entity → Prop
 
 def Wichokwiwonimgi1nyeon : World → Entity → Prop :=
-  fun w x => (∃ y : Entity, ((Wichokwiwonimgi w x y) ∧ (Gigan1nyeon w y)))
+  fun w x => (∃ y : Entity, ((Wichokwiwonimgi w x y) ∧ (GiganQ (.period { years := 1 }) w y)))
 
 def Bunyabyeolhoeui : World → Entity → Prop :=
   fun w x => ((Hoeui w x) ∧ (∃ m : Entity, (Guseong2 w m x)))

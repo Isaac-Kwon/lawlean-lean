@@ -1,22 +1,6 @@
 {
  "entries": [
   {
-   "ident": "T100tonisang",
-   "term": "<<100톤이상>>"
-  },
-  {
-   "ident": "T18gaewol",
-   "term": "<<18개월>>"
-  },
-  {
-   "ident": "T300tonisang",
-   "term": "<<300톤이상>>"
-  },
-  {
-   "ident": "T3gaewol",
-   "term": "<<3개월>>"
-  },
-  {
    "ident": "T3geup4geupgongmuwonttoneungowigongmuwondanilbanjik",
    "term": "<<3급4급공무원또는고위공무원단일반직>>"
   },
@@ -29,8 +13,8 @@
    "term": "<<5년이내>>"
   },
   {
-   "ident": "T7ilinae",
-   "term": "<<7일이내>>"
+   "ident": "QHaedang",
+   "term": "<<□해당>>"
   },
   {
    "ident": "Ganghwagijunpoham",
@@ -1781,12 +1765,8 @@
    "term": "<<점검>>"
   },
   {
-   "ident": "Jeomgeom7iljeon",
-   "term": "<<점검7일전>>"
-  },
-  {
-   "ident": "Jeomgeom7iljeon1",
-   "term": "<<점검7일전/1>>"
+   "ident": "JeomgeomQJeon",
+   "term": "<<점검□전>>"
   },
   {
    "ident": "Jeomgeomgeobu",
@@ -1863,10 +1843,6 @@
   {
    "ident": "Jeonghaejinboanjochi",
    "term": "<<정해진보안조치>>"
-  },
-  {
-   "ident": "Je1hohaedang",
-   "term": "<<제1호해당>>"
   },
   {
    "ident": "Jochibulihaeng",
@@ -2049,6 +2025,10 @@
    "term": "<<지정취소의무사유>>"
   },
   {
+   "ident": "JijeonghuQ",
+   "term": "<<지정후□>>"
+  },
+  {
    "ident": "Jikjeopyeonghyang",
    "term": "<<직접영향>>"
   },
@@ -2111,10 +2091,6 @@
   {
    "ident": "Chongtonsu",
    "term": "<<총톤수>>"
-  },
-  {
-   "ident": "Chongtonsu500tonisang",
-   "term": "<<총톤수500톤이상>>"
   },
   {
    "ident": "Chwalyeong",
@@ -2503,10 +2479,6 @@
   {
    "ident": "Actor",
    "term": "<<행위자>>"
-  },
-  {
-   "ident": "Haengjeongsosongbeop18johaedang",
-   "term": "<<행정소송법18조해당>>"
   },
   {
    "ident": "Haengjeongsosongjegi",

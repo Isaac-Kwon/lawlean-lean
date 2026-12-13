@@ -7,8 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001780
 open Lawlean Lawlean.Sym
 
-opaque «180일» : World → Entity → Prop
-opaque «1년» : World → Entity → Prop
 opaque «거부/1» : World → Entity → Prop
 opaque «건강검진/3» : World → Entity → Entity → Entity → Prop
 opaque «경과» : World → Entity → Entity → Prop
@@ -75,6 +73,10 @@ opaque «한도» : World → Entity → Entity → Prop
 opaque «합병/2» : World → Entity → Entity → Prop
 opaque «확인결과통지/1» : World → Entity → Prop
 opaque «확인요청/1» : World → Entity → Prop
+
+opaque «□미행사» : Quantity.Value → World → Entity → Prop
+opaque «건당□» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Entity → Prop
 
@@ -711,8 +713,6 @@ opaque «급여비용받을권리» : World → Entity → Prop
 
 opaque «대지급금상환받을권리» : World → Entity → Prop
 
-opaque «3년미행사» : World → Entity → Prop
-
 opaque «시효중단사유» : World → Entity → Entity → Prop
 
 opaque «급여비용청구» : World → Entity → Prop
@@ -826,8 +826,6 @@ opaque «의료급여비용계산» : World → Entity → Prop
 opaque «끝수» : World → Entity → Prop
 
 opaque «징수지급반환대상금액» : World → Entity → Entity → Prop
-
-opaque «건당2천원미만» : World → Entity → Prop
 
 opaque «시도시군구장» : World → Entity → Prop
 
@@ -1206,7 +1204,7 @@ def A11_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 급여비용청구서류 (i 는 제11조에 따른 급여비용의 청구에 관한 서류), 의료급여종료 (사건 e 로 의료급여가 끝남, 대상 k)
     cond := fun w (x, i, k) => (∃ e : Entity, ((«급여비용청구서류» w i) ∧ («의료급여종료» w e k) ∧ Sym.«대상» w e i))
     --| 행위: 서류보존 (x 가 서류 i 를 보존하는 것), 기간5년 (5년간)
-    act := fun w (x, i, k) => (∃ e c : Entity, ((«서류보존» w x i) ∧ (Sym.evaluative2 "5년간" "L001780.A11_2.P1" w e i))) }
+    act := fun w (x, i, k) => (∃ e c : Entity, ((«서류보존» w x i) ∧ («기간□» (.period { years := 5 }) w e i))) }
 
 --| 의료급여법 · L001780.A11_2.P2 · 규범 N2 (obligation)
 --| 제1항에도 불구하고 적용; 약국 등 범위는 보건복지부령
@@ -1218,7 +1216,7 @@ def A11_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 처방전 (i 는 처방전), 급여비용청구일 (사건 e 로 급여비용을 청구한 것, 대상 i)
     cond := fun w (x, i, k) => (∃ e : Entity, ((«처방전» w i) ∧ («급여비용청구일» w e i)))
     --| 행위: 서류보존 (x 가 서류 i 를 보존하는 것), 기간3년 (3년간)
-    act := fun w (x, i, k) => (∃ e : Entity, ((«서류보존» w x i) ∧ (Sym.evaluative2 "3년간" "L001780.A11_2.P2" w e i))) }
+    act := fun w (x, i, k) => (∃ e : Entity, ((«서류보존» w x i) ∧ («기간□» (.period { years := 3 }) w e i))) }
 
 --| 의료급여법 · L001780.A11_3.P1 · 규범 N1 (permission)
 --| 대상·상대 정의어 간략화
@@ -1743,7 +1741,7 @@ def A28.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제3차의료급여기관 (x 는 제3차 의료급여기관), 지정취소처분 (x 는 제3차 의료급여기관 지정의 취소처분)
     cond := fun w (x, i, a) => ((«제3차의료급여기관» w i) ∧ (∃ e : Entity, ((«지정취소처분» w e) ∧ Sym.«대상» w e i ∧ («처분일» w e a))))
     --| 행위: 지정 (x 를 y 로 지정함)
-    act := fun w (x, i, a) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ (∃ auto9 : Entity, ((«1년» w auto9) ∧ («기간내» w e a auto9))))) }
+    act := fun w (x, i, a) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ (∃ auto9 : Entity, ((Quantity.denotes w auto9 (.period { years := 1 })) ∧ («기간내» w e a auto9))))) }
 
 --| 의료급여법 · L001780.A28.P4 · 규범 N4 (prohibition)
 def A28.N4 : NormB (Entity × Entity) :=
@@ -1943,7 +1941,7 @@ def A30.N4 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, i, e) => («이의신청하는자» w x)
     --| 조건: 처분있은날 (a 는 처분이 있은 날)
-    cond := fun w (x, i, e) => (∃ a : Entity, ((«처분있은날» w a i) ∧ (∃ auto13 : Entity, ((«180일» w auto13) ∧ («경과» w a auto13)))))
+    cond := fun w (x, i, e) => (∃ a : Entity, ((«처분있은날» w a i) ∧ (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.period { days := 180 })) ∧ («경과» w a auto13)))))
     --| 행위: 제기 (e 는 x 가 이의신청을 제기하는 사건)
     act := fun w (x, i, e) => ¬ (∃ e : Entity, ((«제기/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 정당한사유 (정당한 사유), 소명 (x 가 사유 y 를 소명함)
@@ -2003,7 +2001,7 @@ def A31.N1 : NormB (Entity) :=
     --| 주체: 권리 (x 는 권리 (법이 인정하는 이익을 누릴 힘))
     subject := fun w r => («권리» w r)
     --| 조건: 3년미행사 (x 는 3년간 행사되지 아니한 권리)
-    cond := fun w r => («3년미행사» w r)
+    cond := fun w r => («□미행사» (.period { years := 3 }) w r)
     --| 행위: 소멸시효 (x 는 소멸시효)
     act := fun w r => («소멸시효» w r) }
 
@@ -2211,7 +2209,7 @@ def A34.N2 : NormB (Entity × Entity) :=
     --| 주체: 시도시군구장 (x 는 특별시장·광역시장·도지사 및 시장·군수·구청장)
     subject := fun w (x, k) => («시도시군구장» w x)
     --| 조건: 징수지급반환대상금액 (i 는 징수·지급 또는 반환하여야 할 금액 k), 건당2천원미만 (금액 k 가 건당 2천원 미만임)
-    cond := fun w (x, k) => ((«징수지급반환대상금액» w x k) ∧ («건당2천원미만» w k))
+    cond := fun w (x, k) => ((«징수지급반환대상금액» w x k) ∧ («건당□» (.bound .lt (.money 2000)) w k))
     --| 행위: -
     act := fun w (x, k) => ¬ («징수지급반환» w x k) }
 
@@ -2261,7 +2259,8 @@ def A35.P1 : SanctionB :=
     --| 부과 요건: 개인정보위반 (x 는 제3조의3제3항 준용 국민기초생활 보장법 제23조의2제7항을 위반한 사람)
     trigger := fun w x => («개인정보위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 의료급여법 · L001780.A35.P3.I1 · 형벌 (필수, 법원)
 def A35.P3.I1 : SanctionB :=
@@ -2271,7 +2270,8 @@ def A35.P3.I1 : SanctionB :=
     --| 부과 요건: 정보자료위반 (x 는 준용 국민기초생활 보장법 제22조제6항을 위반하여 정보 또는 자료를 사용하거나 제공한 사람)
     trigger := fun w x => («정보자료위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 의료급여법 · L001780.A35.P3.I3 · 형벌 (필수, 법원)
 def A35.P3.I3 : SanctionB :=
@@ -2281,7 +2281,8 @@ def A35.P3.I3 : SanctionB :=
     --| 부과 요건: 대행청구부정 (x 는 대행청구단체의 종사자로서 거짓이나 부정한 방법으로 급여비용을 청구한 사람)
     trigger := fun w x => («대행청구부정» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 의료급여법 · L001780.A35.P4.I1 · 형벌 (필수, 법원)
 def A35.P4.I1 : SanctionB :=
@@ -2291,7 +2292,8 @@ def A35.P4.I1 : SanctionB :=
     --| 부과 요건: 의료급여거부 (x 는 제9조제3항을 위반하여 정당한 이유 없이 의료급여를 거부한 사람)
     trigger := fun w x => («의료급여거부» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 의료급여법 · L001780.A35.P4.I2 · 형벌 (필수, 법원)
 def A35.P4.I2 : SanctionB :=
@@ -2301,7 +2303,8 @@ def A35.P4.I2 : SanctionB :=
     --| 부과 요건: 비대행자심사대행 (x 는 대행청구단체가 아닌 자로 하여금 급여비용 심사청구를 대행하게 한 사람)
     trigger := fun w x => («비대행자심사대행» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 의료급여법 · L001780.A35.P4.I3 · 형벌 (필수, 법원)
 def A35.P4.I3 : SanctionB :=
@@ -2311,7 +2314,8 @@ def A35.P4.I3 : SanctionB :=
     --| 부과 요건: 부정수급 (x 는 속임수 등 부정한 방법으로 의료급여를 받은 자 또는 제3자로 하여금 받게 한 자)
     trigger := fun w x => («부정수급» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 의료급여법 · L001780.A35.P4.I4 · 형벌 (필수, 법원)
 def A35.P4.I4 : SanctionB :=
@@ -2321,7 +2325,8 @@ def A35.P4.I4 : SanctionB :=
     --| 부과 요건: 업무정지중급여 (x 는 제28조제4항을 위반하여 업무정지기간 중 의료급여를 한 의료급여기관의 개설자)
     trigger := fun w x => («업무정지중급여» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 의료급여법 · L001780.A35.P5 · 형벌 (필수, 법원)
 def A35.P5 : SanctionB :=
@@ -2331,7 +2336,8 @@ def A35.P5 : SanctionB :=
     --| 부과 요건: 보고서류위반 (x 는 정당한 이유 없이 제32조제2항 보고·서류제출을 하지 않거나 거짓 보고·자료제출, 검사 거부·방해·기피한 사람)
     trigger := fun w x => («보고서류위반» w x)
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 의료급여법 · L001780.A37.P1 · 과태료 (필수, 보건복지부장관)
 def A37.P1 : SanctionB :=
@@ -2341,7 +2347,8 @@ def A37.P1 : SanctionB :=
     --| 부과 요건: 위반행정처분사실미고지 (x 는 제28조제7항을 위반하여 행정처분 사실 또는 절차 진행 사실을 양수인·합병법인에 알리지 아니한 자)
     trigger := fun w x => («위반행정처분사실미고지» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 의료급여법 · L001780.A37.P2.I1 · 과태료 (필수, 보건복지부장관)
 def A37.P2.I1 : SanctionB :=
@@ -2351,7 +2358,8 @@ def A37.P2.I1 : SanctionB :=
     --| 부과 요건: 서류보존의무위반 (x 는 제11조의2에 따른 서류보존의무를 위반한 자)
     trigger := fun w x => («서류보존의무위반» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 의료급여법 · L001780.A37.P2.I2 · 과태료 (필수, 보건복지부장관)
 def A37.P2.I2 : SanctionB :=
@@ -2361,7 +2369,8 @@ def A37.P2.I2 : SanctionB :=
     --| 부과 요건: 서류제출진술조사방해 (x 는 정당한 사유 없이 서류제출을 하지 않거나 거짓 서류를 내거나 질문에 진술을 거부하거나 거짓 진술하거나 검사 등 조사를 거부·방해·기피한 자)
     trigger := fun w x => («서류제출진술조사방해» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 의료급여법 · L001780 · 간주 «수급권자»
 def A3_2 : Deeming :=

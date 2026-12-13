@@ -167,9 +167,6 @@ opaque «접속연결구간/2» : World → Entity → Entity → Prop
 opaque «접속연결구간결정/1» : World → Entity → Prop
 opaque «정보요청/1» : World → Entity → Prop
 opaque «정보제공요청받은자» : World → Entity → Prop
-opaque «제1항노선지정» : World → Entity → Prop
-opaque «제1항제3호» : World → Entity → Prop
-opaque «제33조제4항» : World → Entity → Prop
 opaque «제거/1» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
@@ -223,6 +220,12 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의성립되지않음» : World → Entity → Prop
 opaque «협의요청받음» : World → Entity → Entity → Prop
 opaque «형질변경/1» : World → Entity → Prop
+
+opaque «□노선지정» : Quantity.Value → World → Entity → Prop
+opaque «□적용배제» : Quantity.Value → World → Entity → Prop
+opaque «□처분» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «행정기본법36조적용» : World → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -839,8 +842,6 @@ opaque «매수청구인» : World → Entity → Prop
 
 opaque «매수예상가격» : World → Entity → Prop
 
-opaque «2개월이내» : World → Entity → Entity → Prop
-
 opaque «접도구역지정목적» : World → Entity → Prop
 
 opaque «토지정착물» : World → Entity → Prop
@@ -1444,8 +1445,6 @@ opaque «징수» : World → Entity → Entity → Prop
 
 opaque «체납처분예» : World → Entity → Prop
 
-opaque «국세징수법21조준용» : World → Entity → Prop
-
 opaque «이자» : World → Entity → Entity → Prop
 
 opaque «과오납점용료» : World → Entity → Prop
@@ -1473,8 +1472,6 @@ opaque «기간연장» : World → Entity → Entity → Prop
 opaque «각하기각결정» : World → Entity → Entity → Prop
 
 opaque «구제안내» : World → Entity → Entity → Prop
-
-opaque «행정기본법36조적용» : World → Entity → Prop
 
 opaque «과실» : World → Entity → Entity → Prop
 
@@ -1527,8 +1524,6 @@ opaque «원상회복부적당» : World → Entity → Prop
 opaque «원상회복명령» : World → Entity → Entity → Entity → Prop
 
 opaque «무허가점용» : World → Entity → Entity → Prop
-
-opaque «준용62조2항» : World → Entity → Entity → Prop
 
 opaque «대집행» : World → Entity → Entity → Prop
 
@@ -1858,10 +1853,6 @@ opaque «위해제거필요» : World → Entity → Prop
 
 opaque «공익사업특별필요» : World → Entity → Prop
 
-opaque «제96조처분» : World → Entity → Entity → Prop
-
-opaque «준용제99조» : World → Prop
-
 opaque «법령» : World → Entity → Prop
 
 opaque «명령» : World → Entity → Prop
@@ -2123,8 +2114,6 @@ opaque «화주지시신고» : World → Entity → Entity → Prop
 opaque «과태료법정» : World → Entity → Prop
 def «과태료법정».delegated : Delegated Unit :=
   { src := "L001821.A117", instrument := "대통령령", what := "과태료 부과 기준" }
-
-opaque «제1호적용배제» : World → Entity → Prop
 
 opaque «도로관리청으로봄» : World → Entity → Prop
 
@@ -2726,7 +2715,7 @@ def A12.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, i, e) => («국토교통부장관» w x)
     --| 조건: 관할구역통과 (도로 x 가 지자체 관할구역 y 를 통과한다)
-    cond := fun w (x, i, e) => ((«제1항노선지정» w x) ∧ («관할구역통과» w i x) ∧ («기존일반국도» w i) ∧ («대체필요» w x i))
+    cond := fun w (x, i, e) => ((«□노선지정» (.ref "L001821.A12.P1") w x) ∧ («관할구역통과» w i x) ∧ («기존일반국도» w i) ∧ («대체필요» w x i))
     --| 행위: 지정고시 (사건 e 로 대상 x 를 지정하고 고시한다)
     act := fun w (x, i, e) => (∃ e : Entity, ((«지정고시/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i)) }
 
@@ -3482,7 +3471,7 @@ def A34.N3 : NormB (Entity × Entity) :=
     --| 조건: 도로관리청시행 (도로관리청 x 가 부대공사 y 를 시행하는 경우이다)
     cond := fun w (x, y) => («도로관리청시행» w x y)
     --| 행위: 준용 (규정 x 를 상황 y 에 준용함)
-    act := fun w (x, y) => (∃ auto12 : Entity, ((«제33조제4항» w auto12) ∧ («준용/3» w x auto12 y))) }
+    act := fun w (x, y) => (∃ auto12 : Entity, ((Quantity.denotes w auto12 (.ref "L001821.A33.P4")) ∧ («준용/3» w x auto12 y))) }
 
 --| 도로법 · L001821.A35.P1 · 규범 N1 (permission)
 --| 원문은 '그 시행자에게 시행하게 하거나 부담으로 직접 시행'의 선택지; 본 식은 직접 시행 선택지만 담음
@@ -3697,7 +3686,7 @@ def A42.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 매수청구접수 (사건 e 에서 매수청구를 받았다)
     cond := fun w (x, e, k) => ((«매수청구접수» w e k) ∧ Sym.«행위자» w e x)
     --| 행위: 알림 (e 는 알리는 사건), 2개월이내 (사건 a 로부터 사건 e 가 2개월 이내이다)
-    act := fun w (x, e, k) => (∃ y : Entity, (∃ f c : Entity, ((«알림» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f c ∧ («2개월이내» w e f)))) }
+    act := fun w (x, e, k) => (∃ y : Entity, (∃ f c : Entity, ((«알림» w f) ∧ Sym.«행위자» w f x ∧ Sym.«상대방» w f y ∧ Sym.«내용» w f c ∧ (Quantity.span .le ({ months := 2 }) w e f)))) }
 
 --| 도로법 · L001821.A42.P2 · 규범 N2 (obligation)
 --| 기간 내 매수는 N2 act 에 포함 필요 시 별도 norm
@@ -5979,7 +5968,7 @@ def A97.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 처분대상자 (x 는 이 법에 따른 허가나 승인을 받은 자), 처분사유 (c 는 사건 i 에서 제97조 제1항 각 호 중 하나에 해당하는 사유), 도로상황변경 (사유 c 는 도로 상황의 변경으로 인하여 필요한 경우), 도로공사필요 (사유 c 는 도로공사나 그 밖의 도로에 관한 공사를 위하여 필요한 경우), 위해제거필요 (사유 c 는 도로의 구조나 교통의 안전에 대한 위해를 제거하거나 줄이기 위하여 필요한 경우), 공익사업특별필요 (사유 c 는 공익사업 등 공공의 이익이 될 사업을 위하여 특히 필요한 경우)
     cond := fun w (x, i, c) => ((«처분대상자» w i) ∧ («처분사유» w c i) ∧ ((«도로상황변경» w c) ∨ («도로공사필요» w c) ∨ («위해제거필요» w c) ∨ («공익사업특별필요» w c)))
     --| 행위: 처분 (x 는 이 법에 따른 처분 또는 제한), 제96조처분 (c 는 제96조에 따른 처분 또는 조치)
-    act := fun w (x, i, c) => (∃ e d : Entity, ((«처분» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«내용» w e d ∧ («제96조처분» w d i)))
+    act := fun w (x, i, c) => (∃ e d : Entity, ((«처분» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e i ∧ Sym.«내용» w e d ∧ («□처분» (.ref "L001821.A96") w d i)))
     --| 대체 이행: -
     alt := fun w (x, i, c) => False }
 
@@ -6003,7 +5992,7 @@ def A98.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 도로관리청 (x 는 도로에 관한 계획·건설·관리의 주체인 기관)
     subject := fun w (x, e, y) => («도로관리청» w x)
     --| 조건: 사유손실 (사건 e 의 손실이 제1항제3호 사유로 인한 것), 사업비용부담 (x 가 사업 y 에 관한 비용을 부담함)
-    cond := fun w (x, e, y) => ((«감독관청명령» w e) ∧ (∃ auto34 : Entity, ((«제1항제3호» w auto34) ∧ («사유손실» w e auto34))) ∧ («사업비용부담» w y e))
+    cond := fun w (x, e, y) => ((«감독관청명령» w e) ∧ (∃ auto34 : Entity, ((Quantity.denotes w auto34 (.ref "L001821.A98.P1.I3")) ∧ («사유손실» w e auto34))) ∧ («사업비용부담» w y e))
     --| 행위: 손실보상부담 (도로관리청 x 가 사건 e 의 손실의 전부 또는 일부를 자 y 에게 보상하도록 함)
     act := fun w (x, e, y) => (∃ s : Entity, («손실보상부담» w x s y)) }
 
@@ -6304,7 +6293,7 @@ def A117.N17 : NormB (Entity) :=
     --| 조건: 운행제한위반운전자 (x 는 제77조제1항 운행 제한을 위반한 차량의 운전자), 임차인위반신고 (차량 운전자 x 가 임차인 y 의 위반 사실을 신고함), 화주지시신고 (차량 운전자 x 가 화주 등 y 의 지시·요구 위반 사실을 신고함)
     cond := fun w x => (∃ y : Entity, ((«운행제한위반운전자» w x) ∧ ((«임차인위반신고» w x y) ∨ («화주지시신고» w x y))))
     --| 행위: 제1호적용배제 (x 에 대해 제1항제1호를 적용하지 아니함)
-    act := fun w x => («제1호적용배제» w x) }
+    act := fun w x => («□적용배제» (.ref "L001821.A117.P5.I1") w x) }
 
 --| 도로법 · L001821 · 간주 «고속국도 또는 일반국도»
 def A13.P3 : Deeming :=

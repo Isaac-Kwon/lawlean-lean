@@ -1220,7 +1220,8 @@ def A30.I1 : SanctionB :=
     --| 부과 요건: 등록되지않은동력수상레저기구운항 (x 는 등록되지 아니한 동력수상레저기구를 운항한다)
     trigger := fun w x => («등록되지않은동력수상레저기구운항» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 --| 수상레저기구의 등록 및 검사에 관한 법률 · L014294.A30.I2 · 형벌 (필수, 법원)
 def A30.I2 : SanctionB :=
@@ -1230,7 +1231,8 @@ def A30.I2 : SanctionB :=
     --| 부과 요건: 시험운항허가없이운항 (x 는 시험운항허가를 받지 아니하고 동력수상레저기구를 운항한다)
     trigger := fun w x => («시험운항허가없이운항» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 --| 수상레저기구의 등록 및 검사에 관한 법률 · L014294.A30.I3 · 형벌 (필수, 법원)
 def A30.I3 : SanctionB :=
@@ -1240,7 +1242,8 @@ def A30.I3 : SanctionB :=
     --| 부과 요건: 안전검사미수검또는불합격운항 (x 는 안전검사를 받지 아니하거나 검사에 합격하지 못한 동력수상레저기구를 운항한다)
     trigger := fun w x => («안전검사미수검또는불합격운항» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 5000000))), ("징역", (.bound .le (.period { months := 6 })))] }
 
 --| 수상레저기구의 등록 및 검사에 관한 법률 · L014294 · 과태료 (필수, 해양경찰청장 또는 시장ㆍ군수ㆍ구청장)
 def A32.P1.I1 : SanctionB :=

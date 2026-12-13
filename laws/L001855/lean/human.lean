@@ -43,6 +43,11 @@ opaque «행정기본법적용» : World → Entity → Prop
 opaque «협의/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «협의성립/1» : World → Entity → Prop
 
+opaque «□계획변경» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□승인» : Quantity.Value → World → Entity → Entity → Prop
+opaque «변경후□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «사업연도전□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국민» : World → Entity → Prop
 
 opaque «설립» : World → Entity → Entity → Prop
@@ -189,8 +194,6 @@ opaque «수립» : World → Entity → Entity → Entity → Prop
 
 opaque «매년» : World → Entity → Prop
 
-opaque «제4항계획변경» : World → Entity → Entity → Prop
-
 opaque «자본금» : World → Entity → Entity → Prop
 
 opaque «준비금» : World → Entity → Entity → Prop
@@ -262,8 +265,6 @@ opaque «변경하려는의도» : World → Entity → Entity → Prop
 opaque «승인하려는의도» : World → Entity → Entity → Prop
 
 opaque «승인또는변경승인» : World → Entity → Entity → Prop
-
-opaque «제1항승인» : World → Entity → Entity → Prop
 
 opaque «대통령령예외사항» : World → Entity → Prop
 def «대통령령예외사항».delegated : Delegated Unit :=
@@ -642,7 +643,7 @@ def A12.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 수립 (사건 e 로 x 가 c 를 수립), 연구개발계획 (c 는 연구개발 사업에 관한 계획)
     cond := fun w (x, e1, c) => (∃ k : Entity, ((«수립/1» w e1) ∧ Sym.«행위자» w e1 x ∧ («연구개발계획» w c k)))
     --| 행위: 제출 (사건 e 로 x 가 c 를 y 에게 제출), 산업통상부장관 (x 는 산업통상부장관), 사업연도전2개월 (사건 e 가 사업연도 k 시작 2개월 전까지 이루어짐)
-    act := fun w (x, e1, c) => (∃ a y : Entity, (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («산업통상부장관» w y) ∧ Sym.«내용» w e c ∧ (Sym.timely "매 사업연도가 시작되기 2개월 전까지" "L001855.A12.P4" w a e)))) }
+    act := fun w (x, e1, c) => (∃ a y : Entity, (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («산업통상부장관» w y) ∧ Sym.«내용» w e c ∧ («사업연도전□» (.period { months := 2 }) w a e)))) }
 
 --| 한국가스공사법 · L001855.A12.P5 · 규범 N6 (obligation)
 --| 변경한 날부터 1개월 이내 제출
@@ -652,9 +653,9 @@ def A12.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 공사 (x 는 이 법에 따른 한국가스공사)
     subject := fun w (x, a, c) => («공사» w x)
     --| 조건: 제4항계획변경 (사건 a 가 제4항에 따라 수립된 계획을 변경한 것)
-    cond := fun w (x, a, c) => ((«제4항계획변경» w a c) ∧ Sym.«행위자» w a x)
+    cond := fun w (x, a, c) => ((«□계획변경» (.ref "L001855.A12.P4") w a c) ∧ Sym.«행위자» w a x)
     --| 행위: 제출 (사건 e 로 x 가 c 를 y 에게 제출), 산업통상부장관 (x 는 산업통상부장관), 변경후1개월이내 (사건 e 가 변경 a 이후 1개월 이내에 이루어짐)
-    act := fun w (x, a, c) => (∃ y : Entity, (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («산업통상부장관» w y) ∧ Sym.«내용» w e c ∧ (Sym.timely "변경한 날부터 1개월 이내에" "L001855.A12.P5" w a e)))) }
+    act := fun w (x, a, c) => (∃ y : Entity, (∃ e : Entity, ((«제출/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ («산업통상부장관» w y) ∧ Sym.«내용» w e c ∧ («변경후□» (.bound .le (.period { months := 1 })) w a e)))) }
 
 --| 한국가스공사법 · L001855.A13 · 규범 N1 (power)
 --| 각 호의 순서대로 처리하는 것을 규정; 호 내용은 개별 슬롯 분해 힌트에 따라 별도 표현
@@ -759,7 +760,7 @@ def A16_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 산업통상부장관 (x 는 산업통상부장관)
     subject := fun w (x, c, a) => («산업통상부장관» w x)
     --| 조건: 실시계획 (c 는 사업구역·사업시행기간 등이 포함된 가스사업 실시계획), 승인하려는의도 (x 가 c 를 승인하려고 함), 제1항승인 (a 는 제1항에 따른 실시계획 승인 행위)
-    cond := fun w (x, c, a) => ((«실시계획» w c) ∧ («승인하려는의도» w x c) ∧ («제1항승인» w a c))
+    cond := fun w (x, c, a) => ((«실시계획» w c) ∧ («승인하려는의도» w x c) ∧ («□승인» (.ref "L001855.A16_2.P1") w a c))
     --| 행위: 협의 (e 는 x 가 y 와 사항 c 에 관해 협의하는 행위), 관계행정기관 (x 는 관계 행정기관의 장), 미리 (미리)
     act := fun w (x, c, a) => (∃ e d : Entity, ((«협의» w e x d) ∧ («관계행정기관» w d) ∧ Sym.«대상» w e c ∧ (Sym.evaluative2 "미리" "L001855.A16_2.P2" w a e))) }
 
@@ -939,7 +940,8 @@ def A19 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A10.N1 w (x, i, k)))
     capOk := fun w x m => ((«징역» w x) → m ≤ 0) ∧ ((«벌금» w x) → m ≤ 20000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 한국가스공사법 · L001855.A20.P1 · 과태료 (필수, 산업통상부장관)
 def A20.P1 : SanctionB :=
@@ -949,7 +951,8 @@ def A20.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ y : Entity, (Sym.NormB.violatedBy A7.N1 w (x, y)))
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 2000000)))] }
 
 --| 한국가스공사법 · L001855 · 간주 «도시가스사업 허가 보유자»
 def A18.P1 : Deeming :=

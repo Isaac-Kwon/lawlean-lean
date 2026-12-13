@@ -65,7 +65,6 @@ opaque «자격7» : World → Entity → Prop
 opaque «자료수집분석전파대상» : World → Entity → Prop
 opaque «자료협조요청/1» : World → Entity → Prop
 opaque «정함» : World → Entity → Prop
-opaque «제1항에따른» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조속히/1» : World → Entity → Prop
@@ -79,6 +78,12 @@ opaque «출입통제/1» : World → Entity → Prop
 opaque «통보/1» : World → Entity → Prop
 opaque «항공철도종사자등» : World → Entity → Prop
 opaque «협조/1» : World → Entity → Prop
+
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□에따른» : Quantity.Value → World → Entity → Prop
+opaque «권고받은날□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «회계연도종료후□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «설치목적» : World → Entity → Prop
 
@@ -172,20 +177,6 @@ def «직급결정».delegated : Delegated Unit :=
 
 opaque «변호사» : World → Entity → Prop
 
-opaque «변호사자격후10년» : World → Entity → Prop
-
-opaque «부교수이상5년» : World → Entity → Prop
-
-opaque «4급이상공무원2년» : World → Entity → Prop
-
-opaque «전문기관박사10년» : World → Entity → Prop
-
-opaque «운송사업체퇴직3년» : World → Entity → Prop
-
-opaque «철도업무10년퇴직3년» : World → Entity → Prop
-
-opaque «항공업무10년종사» : World → Entity → Prop
-
 opaque «기간» : World → Entity → Prop
 
 opaque «법인» : World → Entity → Prop
@@ -277,8 +268,6 @@ opaque «권한» : World → Entity → Prop
 opaque «해임» : World → Entity → Entity → Prop
 
 opaque «의사» : World → Entity → Entity → Prop
-
-opaque «제8조사유» : World → Entity → Prop
 
 opaque «대표» : World → Entity → Entity → Prop
 
@@ -531,8 +520,6 @@ opaque «구성품검사» : World → Entity → Entity → Prop
 opaque «사고조사위원회» : World → Entity → Prop
 
 opaque «의뢰» : World → Entity → Entity → Prop
-
-opaque «제1항업무» : World → Entity → Prop
 
 opaque «관련» : World → Entity → Entity → Prop
 
@@ -1092,11 +1079,11 @@ def A9.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 위원 (x 는 항공ㆍ철도사고조사위원회의 위원)
     subject := fun w (x, y, e, c) => («위원» w y)
     --| 조건: 제8조사유 (위원 결격 사유(제8조제1항 각 호) 중 하나에 해당하는 경우), 심신장애직무불능 (심신장애로 인하여 직무를 수행할 수 없다고 인정되는 경우), 의무위반부적당 (이 법에 의한 직무상의 의무를 위반하여 위원으로서의 직무수행이 부적당하게 된 경우)
-    cond := fun w (x, y, e, c) => ¬ ((«제8조사유» w y) ∨ (OT.evaluative "심신장애로 인하여 직무를 수행할 수 없다고 인정되는 경우" "L010062.A9.P2.I2" w y) ∨ (OT.evaluative "이 법에 의한 직무상의 의무를 위반하여 위원으로서의 직무수행이 부적당하게 된 경우" "L010062.A9.P2.I3" w y))
+    cond := fun w (x, y, e, c) => ¬ ((«□사유» (.ref "L010062.A8") w y) ∨ (OT.evaluative "심신장애로 인하여 직무를 수행할 수 없다고 인정되는 경우" "L010062.A9.P2.I2" w y) ∨ (OT.evaluative "이 법에 의한 직무상의 의무를 위반하여 위원으로서의 직무수행이 부적당하게 된 경우" "L010062.A9.P2.I3" w y))
     --| 행위: 해임 (사건 e 로 x 가 위원 y 를 해임한다), 해촉 (e 는 위원 x 가 해촉되는 사건)
     act := fun w (x, y, e, c) => (∀ x : Entity, (¬ (∃ e : Entity, ((«해임» w e x) ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e y)) ∧ ¬ (∃ e : Entity, ((«해촉» w e x) ∧ Sym.«상대방» w e y ∧ Sym.«대상» w e y))))
     --| 면제: 제8조사유 (위원 결격 사유(제8조제1항 각 호) 중 하나에 해당하는 경우), 심신장애직무불능 (심신장애로 인하여 직무를 수행할 수 없다고 인정되는 경우), 의무위반부적당 (이 법에 의한 직무상의 의무를 위반하여 위원으로서의 직무수행이 부적당하게 된 경우)
-    exempt := fun w (x, y, e, c) => ((«제8조사유» w y) ∨ (OT.evaluative "심신장애로 인하여 직무를 수행할 수 없다고 인정되는 경우" "L010062.A9.P2.I2" w y) ∨ (OT.evaluative "이 법에 의한 직무상의 의무를 위반하여 위원으로서의 직무수행이 부적당하게 된 경우" "L010062.A9.P2.I3" w y)) }
+    exempt := fun w (x, y, e, c) => ((«□사유» (.ref "L010062.A8") w y) ∨ (OT.evaluative "심신장애로 인하여 직무를 수행할 수 없다고 인정되는 경우" "L010062.A9.P2.I2" w y) ∨ (OT.evaluative "이 법에 의한 직무상의 의무를 위반하여 위원으로서의 직무수행이 부적당하게 된 경우" "L010062.A9.P2.I3" w y)) }
 
 --| 항공ㆍ철도 사고조사에 관한 법률 · L010062.A10.P1 · 규범 N1 (declaration)
 --| 위원회 업무의 통할(같은 항)은 별도 규범 아님, 목적 선언으로 취급
@@ -1465,7 +1452,7 @@ def A19.N9 : NormB (Entity × Entity) :=
   { src := "L010062.A19.P4"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, i) => (∃ b : Entity, ((«제1항에따른» w b) ∧ («조치를하는자» w x b)))
+    subject := fun w (x, i) => (∃ b : Entity, ((«□에따른» (.ref "L010062.A19.P1") w b) ∧ («조치를하는자» w x b)))
     --| 조건: 조치수행 (x 가 사건 e 에서 제1항 조치를 수행함)
     cond := fun w (x, i) => («조치수행» w x i)
     --| 행위: 권한증표소지 (조치를 하는 자 x 가 권한을 표시하는 증표 y 를 소지함)
@@ -1477,7 +1464,7 @@ def A19.N10 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L010062.A19.P4"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, i, e, y) => (∃ b : Entity, ((«제1항에따른» w b) ∧ («조치를하는자» w x b)))
+    subject := fun w (x, i, e, y) => (∃ b : Entity, ((«□에따른» (.ref "L010062.A19.P1") w b) ∧ («조치를하는자» w x b)))
     --| 조건: 관계인요구 (관계인 y 가 증표 제시를 요구함), 조치수행 (x 가 사건 e 에서 제1항 조치를 수행함)
     cond := fun w (x, i, e, y) => ((«관계인요구» w y) ∧ («조치수행» w x i))
     --| 행위: 증표제시 (x 가 사건 e 에서 관계인에게 증표를 제시함)
@@ -1560,7 +1547,7 @@ def A23.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 사고조사위원회 (x 는 항공·철도사고조사위원회(위원회))
     subject := fun w (x, u, a) => («사고조사위원회» w x)
     --| 조건: 필요인정 (사고조사를 위하여 필요하다고 인정되는 상황 x 와 사건 e), 제1항업무 (x 는 제23조제1항의 검시·검사·분석·시험 등 업무이다)
-    cond := fun w (x, u, a) => ((OT.evaluative "필요하다고 인정되는 때" "L010062" w a) ∧ Sym.«행위자» w a x ∧ («제1항업무» w u))
+    cond := fun w (x, u, a) => ((OT.evaluative "필요하다고 인정되는 때" "L010062" w a) ∧ Sym.«행위자» w a x ∧ («□업무» (.ref "L010062.A23.P1") w u))
     --| 행위: 의뢰 (사건 e 는 업무 y 를 관계 전문가·전문기관에 의뢰하는 행위이다), 관계전문가기관 (x 는 관계 전문가 또는 전문기관)
     act := fun w (x, u, a) => (∃ e y : Entity, ((«의뢰/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e u ∧ Sym.«상대방» w e y ∧ (OT.evaluative "관계 전문가·전문기관 등" "" w y))) }
 
@@ -1647,7 +1634,7 @@ def A26.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: 안전권고 (x 는 항공ㆍ철도사고등의 재발방지를 위한 관계기관장에 대한 안전권고 또는 건의)
     cond := fun w (x, d, e0) => ((«안전권고» w d) ∧ Sym.«대상» w d e0 ∧ («권고수령» w x d))
     --| 행위: 이행계획 (c 는 권고 또는 건의 d 에 대한 이행계획), 위원회 (x 는 항공ㆍ철도사고조사위원회 (위원회)), 권고받은날90일내 (권고를 받은 날부터 90일 이내에)
-    act := fun w (x, d, e0) => (∃ e c : Entity, ((«이행계획/1» w c) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«위원회» w auto14) ∧ Sym.«상대방» w e auto14)) ∧ Sym.«내용» w e c ∧ (Sym.timely "권고를 받은 날부터 90일 이내에" "L010062.A26.P2" w e d))) }
+    act := fun w (x, d, e0) => (∃ e c : Entity, ((«이행계획/1» w c) ∧ Sym.«행위자» w e x ∧ (∃ auto14 : Entity, ((«위원회» w auto14) ∧ Sym.«상대방» w e auto14)) ∧ Sym.«내용» w e c ∧ («권고받은날□» (.bound .le (.period { days := 90 })) w e d))) }
 
 --| 항공ㆍ철도 사고조사에 관한 법률 · L010062.A26.P3 · 규범 N4 (obligation)
 --| 병렬 1/2; 특별한 사유가 있으면 성실 이행 의무 면제
@@ -1758,7 +1745,7 @@ def A29_2.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 위원회 (x 는 항공ㆍ철도사고조사위원회 (위원회))
     subject := fun w (x, r, e, a) => («위원회» w x)
     --| 조건: 보고서 (x 는 위원회 업무수행에 관한 보고서), 회계연도종료후3개월이내 (매 회계연도 종료일 이후 3개월 이내에)
-    cond := fun w (x, r, e, a) => ((«보고서» w r) ∧ (Sym.timely "매 회계연도 종료일 이후 3개월 이내에" "L010062.A29_2.P1" w a e))
+    cond := fun w (x, r, e, a) => ((«보고서» w r) ∧ («회계연도종료후□» (.bound .le (.period { months := 3 })) w a e))
     --| 행위: 국회 (x 는 국회)
     act := fun w (x, r, e, a) => (∃ b : Entity, (∃ e2 c : Entity, ((«제출» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«상대방» w e2 b ∧ Sym.«대상» w e2 r ∧ Sym.«내용» w e2 c ∧ («국회» w b)))) }
 
@@ -1892,7 +1879,8 @@ def A36 : SanctionB :=
     --| 부과 요건: 직무상알게됨 (x 가 직무 중 개체 c 를 알게 되었다), 비밀누설 (사건 e 에서 x 가 비밀 c 를 누설한다)
     trigger := fun w x => (∃ e : Entity, (∃ c i : Entity, ((«직무상알게됨» w x i) ∧ («비밀누설/3» w e x i))))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 항공ㆍ철도 사고조사에 관한 법률 · L010062 · 간주 «위원회의결»
 def A13.P2 : Deeming :=

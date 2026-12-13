@@ -29,6 +29,8 @@ opaque Cheongguin : World → Entity → Prop
 opaque Choego1 : World → Entity → Prop
 opaque Heoyong : World → Entity → Entity → Prop
 
+opaque YuhyogigangyeonggwahuQ : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Chwigeup : World → Entity → Entity → Prop
@@ -236,8 +238,6 @@ opaque Goui : World → Entity → Entity → Prop
 opaque Gwonrisomyeol : World → Entity → Prop
 
 opaque Jigeupdeungcheongguganeungja : World → Entity → Prop
-
-opaque Yuhyogigangyeonggwahu3nyeonnae : World → Entity → Entity → Prop
 
 opaque Gukgogwisok : World → Entity → Prop
 
@@ -484,7 +484,7 @@ def A16.N1 : NormB (Entity × Entity) :=
   { src := "L000027.A16.P1"
     kind := .declaration
     subject := fun w (x, a) => (Jigeupdeungcheongguganeungja w x)
-    cond := fun w (x, a) => ((Yuhyogigangyeonggwahu3nyeonnae w a x) ∧ ¬ (Jigeupdeungcheonggu w a x))
+    cond := fun w (x, a) => ((YuhyogigangyeonggwahuQ (.bound .le (.period { years := 3 })) w a x) ∧ ¬ (Jigeupdeungcheonggu w a x))
     act := fun w (x, a) => (Gwonrisomyeol w x) }
 
 def A16.N2 : NormB (Entity) :=

@@ -1,0 +1,247 @@
+{
+ "counts": {
+  "typed": 13,
+  "typed_denotes": 8,
+  "typed_generic": 3,
+  "typed_span": 2,
+  "unparsed": 2
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "3호행위",
+   "owner": "A10.N1",
+   "reason": "digits not understood: '3'",
+   "src": "L010596.A10.P1",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항구역",
+   "owner": "A10.N2",
+   "src": "L010596.A10.P2",
+   "status": "typed",
+   "stem": "□구역",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010596.A10.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "50분의1",
+   "owner": "A10.N4",
+   "src": "L010596.A10.P3.I1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "den": 50,
+     "num": 1,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "7분의1",
+   "owner": "A10.N5",
+   "src": "L010596.A10.P3.I2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "den": 7,
+     "num": 1,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "7분의1",
+   "owner": "A10.N6",
+   "src": "L010596.A10.P3.I3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "den": 7,
+     "num": 1,
+     "t": "ratio"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "3해리지점",
+   "owner": "A12.N3",
+   "reason": "digits not understood: '3'",
+   "src": "L010596.A12.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일이내",
+   "owner": "A13.N5",
+   "src": "L010596.A13.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "1회한정",
+   "owner": "A13.N8",
+   "src": "L010596.A13.P5",
+   "status": "typed",
+   "stem": "□한정",
+   "values": [
+    {
+     "n": 1,
+     "t": "count",
+     "unit": "회"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "10일범위",
+   "owner": "A13.N8",
+   "src": "L010596.A13.P5",
+   "status": "typed",
+   "stem": "□범위",
+   "values": [
+    {
+     "days": 10,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제4항",
+   "owner": "A13.N15",
+   "src": "L010596.A13.P9",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010596.A13.P4"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "제5항",
+   "owner": "A13.N15",
+   "src": "L010596.A13.P9",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010596.A13.P5"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "5년마다",
+   "owner": "A16.N1",
+   "src": "L010596.A16.P1",
+   "status": "typed",
+   "stem": "□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "prim",
+   "name": "5년마다",
+   "owner": "A16.N4",
+   "src": "L010596.A16.P3",
+   "status": "typed",
+   "stem": "□마다",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "1년",
+   "owner": "A20.N2",
+   "src": "L010596.A20.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "90일",
+   "owner": "A20.N3",
+   "src": "L010596.A20.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 90,
+     "t": "period"
+    }
+   ]
+  }
+ ]
+}

@@ -32,6 +32,9 @@ opaque «협의/1» : World → Entity → Prop
 opaque «홍보/1» : World → Entity → Prop
 opaque «확정/1» : World → Entity → Prop
 
+opaque «□□정책» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□연구» : Quantity.Value → World → Entity → Prop
+
 opaque «사용자» : World → Entity → Entity → Prop
 
 opaque «언어임» : World → Entity → Prop
@@ -67,8 +70,6 @@ opaque «정책수립시행» : World → Entity → Entity → Prop
 opaque «한국수어환경정책» : World → Entity → Prop
 
 opaque «농정체성정책» : World → Entity → Prop
-
-opaque «제1항제2항정책» : World → Entity → Prop
 
 --| 한국수화언어법 · L012491.A2.P3 · 정의 «농인등»
 opaque «농인등» : World → Entity → Prop
@@ -160,8 +161,6 @@ opaque «지정» : World → Entity → Entity → Prop
 opaque «위탁» : World → Entity → Entity → Prop
 
 opaque «연구위탁대상» : World → Entity → Prop
-
-opaque «제1항연구» : World → Entity → Prop
 
 opaque «전문기관» : World → Entity → Prop
 
@@ -423,7 +422,7 @@ def A4.N3 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, e) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 정책수립시행 (x 가 사건 e 로 정책을 수립·시행한다), 제1항제2항정책 (y 는 제1항 및 제2항에 따른 정책)
-    cond := fun w (x, e) => (∃ c : Entity, ((«정책수립시행» w e c) ∧ Sym.«행위자» w e x ∧ («제1항제2항정책» w c)))
+    cond := fun w (x, e) => (∃ c : Entity, ((«정책수립시행» w e c) ∧ Sym.«행위자» w e x ∧ («□□정책» (.ref "L012491.A4.P1") (.ref "L012491.A4.P2") w c)))
     --| 행위: 의견수렴 (x 가 사건 e 로 대상 y 의 의견을 수렴한다), 농인등 (농인등의 약칭 (농인 및 이에 준하는 사람))
     act := fun w (x, e) => (∃ e2 y : Entity, ((«의견수렴» w e2 y) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ («농인등» w y))) }
 
@@ -435,7 +434,7 @@ def A4.N4 : NormB (Entity × Entity) :=
     --| 주체: 국가 (x 는 국가 (대한민국)), 지방자치단체 (x 는 지방자치단체)
     subject := fun w (x, e) => ((«국가» w x) ∨ («지방자치단체» w x))
     --| 조건: 정책수립시행 (x 가 사건 e 로 정책을 수립·시행한다), 제1항제2항정책 (y 는 제1항 및 제2항에 따른 정책)
-    cond := fun w (x, e) => (∃ c : Entity, ((«정책수립시행» w e c) ∧ Sym.«행위자» w e x ∧ («제1항제2항정책» w c)))
+    cond := fun w (x, e) => (∃ c : Entity, ((«정책수립시행» w e c) ∧ Sym.«행위자» w e x ∧ («□□정책» (.ref "L012491.A4.P1") (.ref "L012491.A4.P2") w c)))
     --| 행위: 참여보장 (x 가 사건 e 로 대상 y 의 참여를 보장한다), 농인등 (농인등의 약칭 (농인 및 이에 준하는 사람))
     act := fun w (x, e) => (∃ e2 y : Entity, ((«참여보장» w e2 y) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y ∧ («농인등» w y))) }
 
@@ -797,7 +796,7 @@ def A10.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 문화체육관광부장관 (x 는 문화체육관광부장관)
     subject := fun w (x, e, y, r) => («문화체육관광부장관» w x)
     --| 조건: 제1항연구 (r 은 제1항에 따른 연구)
-    cond := fun w (x, e, y, r) => («제1항연구» w r)
+    cond := fun w (x, e, y, r) => («□연구» (.ref "L012491.A10.P1") w r)
     --| 행위: 지정 (e 는 x 가 y 를 연구 수행을 위한 전문기관으로 지정하는 사건), 전문기관 (x 는 전문기관)
     act := fun w (x, e, y, r) => (∃ e : Entity, ((«지정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («전문기관» w y) ∧ Sym.«내용» w e r))
     --| 대체 이행: 위탁 (e 는 x 가 y 에게 연구를 위탁하는 사건), 연구위탁대상 (x 는 연구소·대학 또는 그 밖에 필요하다고 인정하는 관계 전문기관)

@@ -24,6 +24,8 @@ opaque Jidogamdokgyeolgwa : World → Entity → Prop
 opaque Chulyeon1 : World → Entity → Prop
 opaque Chulja1 : World → Entity → Prop
 
+opaque QSaeopbunya : Quantity.Value → World → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque Hangukhaeyanggyotonganjeongongdan : World → Entity → Prop
@@ -185,8 +187,6 @@ opaque Saeopsuhaeng : World → Entity → Entity → Prop
 opaque Chulja : World → Entity → Entity → Prop
 
 opaque Chulyeon : World → Entity → Entity → Prop
-
-opaque Je9josaeopbunya : World → Entity → Prop
 
 opaque Chuljachulyeonsahang : World → Entity → Prop
 def Chuljachulyeonsahang.delegated : Delegated Unit :=
@@ -365,7 +365,7 @@ def A11.N1 : NormB (Entity × Entity × Entity) :=
   { src := "L013233.A11.P1"
     kind := .permission
     subject := fun w (x, d, y) => (Gongdan w x)
-    cond := fun w (x, d, y) => ((Saeopsuhaeng w x y) ∧ (Sym.evaluative2 "필요한 경우" "L013233.A15" w x y) ∧ (Je9josaeopbunya w d) ∧ (Isahoeuigyeol1 w x))
+    cond := fun w (x, d, y) => ((Saeopsuhaeng w x y) ∧ (Sym.evaluative2 "필요한 경우" "L013233.A15" w x y) ∧ (QSaeopbunya (.ref "L013233.A9") w d) ∧ (Isahoeuigyeol1 w x))
     act := fun w (x, d, y) => (∃ e : Entity, ((Chulja1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e d))
     alt := fun w (x, d, y) => (∃ e : Entity, ((Chulyeon1 w e) ∧ Sym.Actor w e x ∧ Sym.Object w e d)) }
 

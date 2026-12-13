@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L010607
 open Lawlean Lawlean.Sym
 
-opaque «3일전» : World → Entity → Prop
 opaque «개발» : World → Entity → Entity → Prop
 opaque «개인» : World → Entity → Prop
 opaque «경비» : World → Entity → Prop
@@ -77,10 +76,6 @@ opaque «전수받는사람» : World → Entity → Prop
 opaque «전수자» : World → Entity → Prop
 opaque «점검» : World → Entity → Entity → Prop
 opaque «정기심사/1» : World → Entity → Prop
-opaque «제1항사업필요» : World → Entity → Prop
-opaque «제25조제1호의2» : World → Entity → Prop
-opaque «제25조제1호의3» : World → Entity → Prop
-opaque «제25조제1호의6» : World → Entity → Prop
 opaque «제시» : World → Entity → Prop
 opaque «제출» : World → Entity → Prop
 opaque «조사등을하는자» : World → Entity → Prop
@@ -110,6 +105,11 @@ opaque «확보» : World → Entity → Entity → Prop
 opaque «회수/1» : World → Entity → Prop
 opaque «회수대상자금» : World → Entity → Prop
 opaque «효율관리» : World → Entity → Entity → Prop
+
+opaque «□사업필요» : Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «지정취소후□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «식품산업진흥목적» : World → Entity → Prop
 
@@ -675,8 +675,6 @@ opaque «우수식품등인증» : World → Entity → Entity → Prop
 
 opaque «인력시설구비» : World → Entity → Prop
 
-opaque «지정취소후2년경과» : World → Entity → Prop
-
 opaque «재지정» : World → Entity → Entity → Prop
 
 opaque «유효기간만료» : World → Entity → Prop
@@ -692,8 +690,6 @@ opaque «예산범위» : World → Entity → Prop
 opaque «세부사항규정» : World → Entity → Prop
 def «세부사항규정».delegated : Delegated Unit :=
   { src := "L010607.A24.P5", instrument := "농림축산식품부령", what := "우수식품등인증기관의 지정 및 재지정에 필요한 기준·절차 등" }
-
-opaque «지정유효5년» : World → Entity → Prop
 
 opaque «과실» : World → Entity → Entity → Prop
 
@@ -844,8 +840,6 @@ opaque «판매정지» : World → Entity → Entity → Prop
 opaque «명령» : World → Entity → Prop
 
 opaque «우수식품등인증취소가능» : World → Entity → Prop
-
-opaque «제1호사유» : World → Entity → Prop
 
 opaque «정기심사미수검» : World → Entity → Entity → Prop
 
@@ -2088,7 +2082,7 @@ def A14_2.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관이다)
     subject := fun w (x, i, y) => («농림축산식품부장관» w x)
     --| 조건: 위반 (x 가 조항 y 를 위반하였다)
-    cond := fun w (x, i, y) => ((∃ auto15 : Entity, ((«제25조제1호의2» w auto15) ∧ («위반» w y auto15))) ∨ (∃ auto16 : Entity, ((«제25조제1호의3» w auto16) ∧ («위반» w y auto16))) ∨ (∃ auto17 : Entity, ((«제25조제1호의6» w auto17) ∧ («위반» w y auto17))))
+    cond := fun w (x, i, y) => ((∃ auto15 : Entity, ((Quantity.denotes w auto15 (.ref "L010607.A25.I1_2")) ∧ («위반» w y auto15))) ∨ (∃ auto16 : Entity, ((Quantity.denotes w auto16 (.ref "L010607.A25.I1_3")) ∧ («위반» w y auto16))) ∨ (∃ auto17 : Entity, ((Quantity.denotes w auto17 (.ref "L010607.A25.I1_6")) ∧ («위반» w y auto17))))
     --| 행위: 표시중단제거 (x 가 상대 y 에게 대한민국식품명인 표시의 중단 또는 제거를 명한다)
     act := fun w (x, i, y) => («표시중단제거» w x y) }
 
@@ -2099,7 +2093,7 @@ def A14_2.N7 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관이다)
     subject := fun w (x, i, y) => («농림축산식품부장관» w x)
     --| 조건: 위반 (x 가 조항 y 를 위반하였다)
-    cond := fun w (x, i, y) => ((∃ auto18 : Entity, ((«제25조제1호의2» w auto18) ∧ («위반» w y auto18))) ∨ (∃ auto19 : Entity, ((«제25조제1호의3» w auto19) ∧ («위반» w y auto19))) ∨ (∃ auto20 : Entity, ((«제25조제1호의6» w auto20) ∧ («위반» w y auto20))))
+    cond := fun w (x, i, y) => ((∃ auto18 : Entity, ((Quantity.denotes w auto18 (.ref "L010607.A25.I1_2")) ∧ («위반» w y auto18))) ∨ (∃ auto19 : Entity, ((Quantity.denotes w auto19 (.ref "L010607.A25.I1_3")) ∧ («위반» w y auto19))) ∨ (∃ auto20 : Entity, ((Quantity.denotes w auto20 (.ref "L010607.A25.I1_6")) ∧ («위반» w y auto20))))
     --| 행위: 광고중단 (x 가 상대 y 에게 광고행위의 중단을 명한다)
     act := fun w (x, i, y) => («광고중단» w x y) }
 
@@ -2110,7 +2104,7 @@ def A14_2.N8 : NormB (Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관이다)
     subject := fun w (x, i, y) => («농림축산식품부장관» w x)
     --| 조건: 위반 (x 가 조항 y 를 위반하였다)
-    cond := fun w (x, i, y) => ((∃ auto21 : Entity, ((«제25조제1호의2» w auto21) ∧ («위반» w y auto21))) ∨ (∃ auto22 : Entity, ((«제25조제1호의3» w auto22) ∧ («위반» w y auto22))) ∨ (∃ auto23 : Entity, ((«제25조제1호의6» w auto23) ∧ («위반» w y auto23))))
+    cond := fun w (x, i, y) => ((∃ auto21 : Entity, ((Quantity.denotes w auto21 (.ref "L010607.A25.I1_2")) ∧ («위반» w y auto21))) ∨ (∃ auto22 : Entity, ((Quantity.denotes w auto22 (.ref "L010607.A25.I1_3")) ∧ («위반» w y auto22))) ∨ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.ref "L010607.A25.I1_6")) ∧ («위반» w y auto23))))
     --| 행위: 관련식품수거 (x 가 상대 y 에게 관련 식품의 수거를 명한다)
     act := fun w (x, i, y) => («관련식품수거» w x y) }
 
@@ -2215,7 +2209,7 @@ def A15.N5 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관이다)
     subject := fun w (x, y, c, e) => («농림축산식품부장관» w x)
     --| 조건: 식품사업자 (x 는 식품산업을 영위하는 자), 컨설팅실시기관 (x 는 컨설팅실시기관)
-    cond := fun w (x, y, c, e) => (((«식품사업자» w y) ∨ («컨설팅실시기관» w y)) ∧ («경비» w c) ∧ («제1항사업필요» w c))
+    cond := fun w (x, y, c, e) => (((«식품사업자» w y) ∨ («컨설팅실시기관» w y)) ∧ («경비» w c) ∧ («□사업필요» (.ref "L010607.A15.P1") w c))
     --| 행위: 경비지원 (e 는 예산 범위에서 인증·정기심사 업무 수행 경비를 지원하는 행위)
     act := fun w (x, y, c, e) => (∃ e : Entity, ((«경비지원/3» w e y c) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c)) }
 
@@ -2485,7 +2479,7 @@ def A24.N2 : NormB (Entity × Entity) :=
     --| 행위: 신청 (x 는 법원에 대한 신청), 농림축산식품부장관 (x 는 농림축산식품부장관이다), 지정 (e 는 주체 x 가 개체 y 를 지정하는 행위), 농림축산식품부령 (x 는 농림축산식품부령)
     act := fun w (x, e1) => (∃ e : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto26 : Entity, ((«농림축산식품부장관» w auto26) ∧ Sym.«상대방» w e auto26)) ∧ (∃ auto27 : Entity, ((«지정/1» w auto27) ∧ Sym.«대상» w e auto27)) ∧ («농림축산식품부령» w e)))
     --| 면제: 지정취소후2년경과 (x 는 제24조의2제1항에 따라 지정이 취소된 후 2년이 지나지 아니한 자)
-    exempt := fun w (x, e1) => («지정취소후2년경과» w x) }
+    exempt := fun w (x, e1) => («지정취소후□경과» (.period { years := 2 }) w x) }
 
 --| 식품산업진흥법 · L010607.A24.P3 · 규범 N4 (obligation)
 --| 계속 인증업무를 하려는 자에 한함
@@ -2620,7 +2614,7 @@ def A26.N7 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y, i, a) => («조사등을하는자» w x)
     --| 조건: 조사등 (x 는 제1항 또는 제2항에 따른 조사ㆍ열람ㆍ수거 또는 점검 행위), 소유자점유자관리인 (x 는 해당 식품의 소유자ㆍ점유자ㆍ관리인)
-    cond := fun w (x, y, i, a) => ((«조사등» w a) ∧ Sym.«대상» w a y ∧ («소유자점유자관리인» w y) ∧ (∃ auto30 : Entity, ((«3일전» w auto30) ∧ («기한» w a auto30))))
+    cond := fun w (x, y, i, a) => ((«조사등» w a) ∧ Sym.«대상» w a y ∧ («소유자점유자관리인» w y) ∧ (∃ auto30 : Entity, ((«□전» (.period { days := 3 }) w auto30) ∧ («기한» w a auto30))))
     --| 행위: 통지사항 (c 는 조사등의 일시, 목적 및 내용 등 통지 사항)
     act := fun w (x, y, i, a) => (∃ e c : Entity, ((«통지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («통지사항» w c a)))
     --| 면제: 긴급 (긴급을 요하는 경우), 목적달성불가 (조사등 계획 누설로 목적 달성 불가 인정)
@@ -2680,7 +2674,7 @@ def A29.N1 : NormB (Entity × Entity) :=
     --| 주체: 농림축산식품부장관 (x 는 농림축산식품부장관이다), 우수식품등인증기관 (x 는 농림축산식품부장관이 분야별로 지정한 우수식품등인증기관)
     subject := fun w (x, i) => ((«농림축산식품부장관» w x) ∨ («우수식품등인증기관» w x))
     --| 조건: 제1호사유 (x 가 거짓이나 그 밖의 부정한 방법으로 인증을 받은 상태), 정기심사미수검 (x 가 i 에 대해 정당한 사유 없이 정기심사를 받지 아니한 상태), 인증기준현저불부합 (정기심사 또는 제26조 조사 결과 i 가 인증기준에 현저하게 맞지 아니함), 명령불이행 (x 가 제28조 명령에 정당한 사유 없이 따르지 아니함), 생산판매곤란 (업종전환·폐업으로 i 를 생산 또는 판매하기 어렵다고 판단됨)
-    cond := fun w (x, i) => ((«우수식품등인증받음» w i) ∧ Sym.«대상» w i x ∧ ((«제1호사유» w i) ∨ («정기심사미수검» w x i) ∨ («인증기준현저불부합» w x i) ∨ («명령불이행» w x i) ∨ («생산판매곤란» w x i)))
+    cond := fun w (x, i) => ((«우수식품등인증받음» w i) ∧ Sym.«대상» w i x ∧ ((«□사유» (.ref "L010607.A29.I1") w i) ∨ («정기심사미수검» w x i) ∨ («인증기준현저불부합» w x i) ∨ («명령불이행» w x i) ∨ («생산판매곤란» w x i)))
     --| 행위: 인증취소 (행위자 x 가 인증 i 를 취소하는 처분)
     act := fun w (x, i) => («인증취소» w x i)
     --| 면제: -

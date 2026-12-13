@@ -11,6 +11,8 @@ opaque «보상금지급/1» : World → Entity → Prop
 opaque «시점» : World → Entity → Entity → Prop
 opaque «특별채용/1» : World → Entity → Prop
 
+opaque «공고일이후□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «국가» : World → Entity → Prop
 
 opaque «공무원» : World → Entity → Prop
@@ -237,7 +239,7 @@ def A3.N1 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 공고 (a 는 공고 사건), 퇴직당시소속기관 (b 는 x 의 퇴직 당시 소속기관)
     cond := fun w (x, a, e, b, c) => ((«공고» w a) ∧ («퇴직당시소속기관» w x b))
     --| 행위: 신청 (x 는 법원에 대한 신청), 보상금지급 (c 는 보상금 지급을 구하는 신청 내용), 공고일이후2월이내 (e 가 공고 a 로부터 2월 이내에 일어남), 신청방법
-    act := fun w (x, a, e, b, c) => (∃ e c : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«내용» w e c ∧ («보상금지급/1» w c) ∧ (Sym.evaluative2 "공고일로부터 2월이내" "L001348.A3" w e a) ∧ («신청방법» w e))) }
+    act := fun w (x, a, e, b, c) => (∃ e c : Entity, ((«신청» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e b ∧ Sym.«내용» w e c ∧ («보상금지급/1» w c) ∧ («공고일이후□» (.bound .le (.period { months := 2 })) w e a) ∧ («신청방법» w e))) }
 
 --| 1980년해직공무원의보상등에관한특별조치법 · L001348.A4 · 규범 N1 (declaration)
 --| 6급 이하 요건 및 근무희망 여부는 조건으로 포함

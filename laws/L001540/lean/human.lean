@@ -148,9 +148,6 @@ opaque «정정/2» : World → Entity → Entity → Prop
 opaque «정정청구/1» : World → Entity → Prop
 opaque «정지중단» : World → Entity → Prop
 opaque «정하는» : World → Entity → Prop
-opaque «제32조적용» : World → Entity → Prop
-opaque «제32조제6항해당» : World → Entity → Entity → Prop
-opaque «제34조의2제2항제1호» : World → Entity → Prop
 opaque «제3자제공/1» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공/3» : World → Entity → Entity → Entity → Prop
@@ -191,6 +188,14 @@ opaque «허가취소/1» : World → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «혜택정보/1» : World → Entity → Prop
 opaque «확인/1» : World → Entity → Prop
+
+opaque «□경우» : Quantity.Value → World → Entity → Prop
+opaque «□손해배상» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Entity → Prop
+opaque «배상액상한□» : Quantity.Value → World → Entity → Prop
+opaque «최장□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -1084,8 +1089,6 @@ opaque «직접제공목적이용» : World → Entity → Entity → Prop
 
 opaque «상품권유목적» : World → Entity → Prop
 
-opaque «제32조제6항경우» : World → Entity → Prop
-
 opaque «준하는경우» : World → Entity → Prop
 
 opaque «수집조사» : World → Entity → Entity → Prop
@@ -1504,8 +1507,6 @@ opaque «소재알아냄» : World → Entity → Entity → Prop
 
 opaque «법률허용» : World → Entity → Prop
 
-opaque «정보통신망이용촉진법제50조준용» : World → Entity → Prop
-
 opaque «추가정보» : World → Entity → Prop
 
 opaque «분리방법» : World → Entity → Prop
@@ -1614,8 +1615,6 @@ opaque «선임관리과실없음증명» : World → Entity → Prop
 
 opaque «연대배상» : World → Entity → Entity → Prop
 
-opaque «배상액상한5배» : World → Entity → Prop
-
 opaque «위임직채권추심인» : World → Entity → Prop
 
 opaque «신용정보제공받은자» : World → Entity → Prop
@@ -1637,8 +1636,6 @@ opaque «위반» : World → Entity → Entity → Prop
 opaque «손해액» : World → Entity → Entity → Prop
 
 opaque «법정손해배상청구» : World → Entity → Entity → Prop
-
-opaque «제43조손해배상» : World → Entity → Entity → Prop
 
 opaque «입증» : World → Entity → Entity → Prop
 
@@ -1848,8 +1845,6 @@ opaque «위탁사건» : World → Entity → Entity → Prop
 
 opaque «처하다» : World → Entity → Entity → Prop
 
-opaque «제42조위반» : World → Entity → Prop
-
 opaque «허가없이업영위» : World → Entity → Prop
 
 opaque «부정허가인가» : World → Entity → Prop
@@ -1865,8 +1860,6 @@ opaque «무허가집중기관업무» : World → Entity → Prop
 opaque «채권추심업무위탁위반» : World → Entity → Prop
 
 opaque «개인신용정보부정제공이용» : World → Entity → Prop
-
-opaque «제33조위반» : World → Entity → Prop
 
 opaque «영리부정가명처리» : World → Entity → Prop
 
@@ -2572,7 +2565,7 @@ def A18.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 신용정보 (x 는 금융거래 등 상거래에서 거래 상대방의 신용을 판단할 때 필요한 정보), 신용정보주체 (x 는 처리된 신용정보로 알아볼 수 있는 자로서 그 신용정보의 주체), 불이익신용정보 (c 는 주체 y 에게 불이익을 줄 수 있는 신용정보), 사유해소 (개체 c 의 불이익 사유가 해소된 시점 a)
     cond := fun w (x, c, y, a, e) => ((«신용정보» w c) ∧ («신용정보주체» w y) ∧ («불이익신용정보» w c y) ∧ («사유해소» w c a))
     --| 행위: 삭제 (사건 e 에서 신용정보를 등록ㆍ관리 대상에서 삭제함), 최장5년이내 (최장 5년 이내에)
-    act := fun w (x, c, y, a, e) => (∃ e : Entity, ((«삭제/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (Sym.timely "최장 5년 이내에" "L001540.A18.P2" w a e)))
+    act := fun w (x, c, y, a, e) => (∃ e : Entity, ((«삭제/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ («최장□» (.bound .le (.period { years := 5 })) w a e)))
     --| 면제: 예외사유 (사건 e 가 제25조의2제1호의3 업무 수행 등 삭제 예외에 해당), 신용질서저해없음
     exempt := fun w (x, c, y, a, e) => ((«예외사유» w e c) ∨ («신용질서저해없음» w c)) }
 
@@ -2703,7 +2696,7 @@ def A20_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 개인신용정보 (x 는 기업·법인 정보를 제외한 살아 있는 개인에 관한 신용정보), 상거래관계종료 (x 와 주체 y 사이의 상거래관계(고용관계 제외)가 종료된 상태), 신용정보주체 (x 는 처리된 신용정보로 알아볼 수 있는 자로서 그 신용정보의 주체), 법정의무이행불가피 (법정 의무 이행을 위해 보존이 불가피한 상태), 급박이익필요 (개인의 급박한 이익을 위해 필요하다고 인정되는 상태), 가명정보 (가명처리한 개인신용정보), 가명보존기간, 보존 (x 가 개인신용정보 y 를 삭제하지 않고 보존하는 상태)
     cond := fun w (x, i, t) => ((«개인신용정보» w i) ∧ («상거래관계종료» w t x) ∧ («신용정보주체/2» w x i) ∧ ¬ ((OT.evaluative "이 법 또는 다른 법률에 따른 의무를 이행하기 위하여 불가피한 경우" "L001540.A20_2.P2.I1" w i) ∨ (OT.evaluative "개인의 급박한 생명ㆍ신체ㆍ재산의 이익을 위하여 필요하다고 인정되는 경우" "L001540.A20_2.P2.I2" w i) ∨ (∃ p : Entity, ((«가명정보» w p) ∧ («가명보존기간» w p) ∧ («보존» w x i)))))
     --| 행위: 삭제 (사건 e 에서 신용정보를 등록ㆍ관리 대상에서 삭제함), 최장5년이내 (최장 5년 이내에)
-    act := fun w (x, i, t) => (∃ e : Entity, ((«삭제» w e i) ∧ Sym.«행위자» w e x ∧ (Sym.timely "최장 5년 이내에" "L001540.A18.P2" w t e)))
+    act := fun w (x, i, t) => (∃ e : Entity, ((«삭제» w e i) ∧ Sym.«행위자» w e x ∧ («최장□» (.bound .le (.period { years := 5 })) w t e)))
     --| 면제: 법정의무이행불가피 (법정 의무 이행을 위해 보존이 불가피한 상태), 급박이익필요 (개인의 급박한 이익을 위해 필요하다고 인정되는 상태), 예외사유 (사건 e 가 제25조의2제1호의3 업무 수행 등 삭제 예외에 해당)
     exempt := fun w (x, i, t) => ((OT.evaluative "이 법 또는 다른 법률에 따른 의무를 이행하기 위하여 불가피한 경우" "L001540.A20_2.P2.I1" w i) ∨ (OT.evaluative "개인의 급박한 생명ㆍ신체ㆍ재산의 이익을 위하여 필요하다고 인정되는 경우" "L001540.A20_2.P2.I2" w i) ∨ («예외사유/1» w i)) }
 
@@ -3097,9 +3090,9 @@ def A23.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 제공받음 (x 가 공공기관으로부터 정보 i 를 제공받았다), 개인신용정보 (x 는 기업·법인 정보를 제외한 살아 있는 개인에 관한 신용정보), 제공 (사건 e 는 개체 c 의 제공)
     cond := fun w (x, i, e) => ((«제공받음» w x i) ∧ («개인신용정보» w i) ∧ («제공» w e i) ∧ Sym.«행위자» w e x)
     --| 행위: 확인 (사건 e 는 동의 여부를 확인하는 행위), 동의받음 (x 가 개인 y 로부터 신용정보 제공ㆍ이용에 대한 동의를 받았다)
-    act := fun w (x, i, e) => ((«확인» w e x) ∧ («동의받음» w x i) ∧ ¬ («제32조제6항해당» w x i))
+    act := fun w (x, i, e) => ((«확인» w e x) ∧ («동의받음» w x i) ∧ ¬ («□해당» (.ref "L001540.A32.P6") w x i))
     --| 면제: -
-    exempt := fun w (x, i, e) => («제32조제6항해당» w x i) }
+    exempt := fun w (x, i, e) => («□해당» (.ref "L001540.A32.P6") w x i) }
 
 --| 신용정보의 이용 및 보호에 관한 법률 · L001540.A23.P5 · 규범 N5 (prohibition)
 def A23.N5 : NormB (Entity × Entity × Entity) :=
@@ -3802,7 +3795,7 @@ def A33.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 개인신용정보 (x 는 기업·법인 정보를 제외한 살아 있는 개인에 관한 신용정보)
     cond := fun w (x, i, e) => («개인신용정보» w i)
     --| 행위: 이용 (사건 e 는 개체 c 의 이용), 신용판단목적 (사건 e 가 신청된 상거래관계의 설정·유지 여부 판단 목적임), 목적외동의 (사건 e: 신용정보주체 y 가 제1호 목적 외 이용에 동의함), 직접제공목적이용 (정보 i 는 개인이 직접 제공하거나 그 개인과의 상거래에서 생긴 정보이고, 사건 e 는 그 제공 목적 이용임), 제32조제6항경우 (x 는 제32조제6항 각 호의 경우에 해당함), 준하는경우 (x 는 제1호부터 제4호에 준하는 경우)
-    act := fun w (x, i, e) => (∃ e : Entity, ((«이용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ ((∃ a : Entity, («신용판단목적» w e a)) ∨ (∃ b : Entity, («목적외동의» w e b)) ∨ (∃ c : Entity, («직접제공목적이용» w e c)) ∨ («제32조제6항경우» w x) ∨ («준하는경우» w x)))) }
+    act := fun w (x, i, e) => (∃ e : Entity, ((«이용/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ ((∃ a : Entity, («신용판단목적» w e a)) ∨ (∃ b : Entity, («목적외동의» w e b)) ∨ (∃ c : Entity, («직접제공목적이용» w e c)) ∨ («□경우» (.ref "L001540.A32.P6") w x) ∨ («준하는경우» w x)))) }
 
 --| 신용정보의 이용 및 보호에 관한 법률 · L001540.A33.P2 · 규범 N2 (obligation)
 --| 제3자 제공 시 제32조제1항 동의 요건 포함; 실제 조문은 수집·조사 및 제3자 제공 모두에 동의 요구
@@ -3851,7 +3844,7 @@ def A33_2.N3 : NormB (Entity × Entity × Entity) :=
     --| 행위: 전송 (e 는 개인신용정보 i 를 전송하는 사건), 지체없이 (지체 없이)
     act := fun w (x, i, e) => (∃ e : Entity, ((«전송/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ (OT.evaluative "지체 없이" "L001540.A33_2.P3" w e)))
     --| 면제: -
-    exempt := fun w (x, i, e) => (∃ d : Entity, ((«제32조적용» w d) ∧ Sym.«행위자» w d x)) }
+    exempt := fun w (x, i, e) => (∃ d : Entity, ((«□적용» (.ref "L001540.A32") w d) ∧ Sym.«행위자» w d x)) }
 
 --| 신용정보의 이용 및 보호에 관한 법률 · L001540.A33_2.P4 · 규범 N4 (permission)
 --| 제1항에 따라 전송을 요구하는 경우에 한함
@@ -4049,7 +4042,7 @@ def A34_3.N5 : NormB (Entity × Entity × Entity) :=
     --| 조건: 알림 (e 는 신용정보주체에게 정보활용동의등급을 알리는 사건)
     cond := fun w (x, i, c) => (∃ e : Entity, ((«알림» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 행위: 고려사항 (c 는 등급 부여 시 고려하는 사항)
-    act := fun w (x, i, c) => (∃ auto13 : Entity, ((«제34조의2제2항제1호» w auto13) ∧ («고려사항» w c auto13))) }
+    act := fun w (x, i, c) => (∃ auto13 : Entity, ((Quantity.denotes w auto13 (.ref "L001540.A34_2.P2.I1")) ∧ («고려사항» w c auto13))) }
 
 --| 신용정보의 이용 및 보호에 관한 법률 · L001540.A34_3.P2.I4 · 규범 N6 (obligation)
 def A34_3.N6 : NormB (Entity × Entity × Entity) :=
@@ -4921,7 +4914,7 @@ def A43.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 중대과실위반 (x 가 고의 또는 중대한 과실로 이 법을 위반함 (사건 k)), 개인신용정보사고 (개인신용정보 i 가 누설·분실·도난·누출·변조·훼손됨 (사건 k)), 피해입힘 (사건 k 가 신용정보주체 y 에게 피해를 입힘)
     cond := fun w (x, y, k) => (∃ i : Entity, ((«중대과실위반» w x k) ∧ («개인신용정보사고» w i k) ∧ («피해입힘» w k y)))
     --| 행위: 배상액상한5배 (배상액이 손해의 5배를 넘지 아니함), 신용정보주체 (x 는 처리된 신용정보로 알아볼 수 있는 자로서 그 신용정보의 주체)
-    act := fun w (x, y, k) => ((«배상액상한5배» w k) ∧ (∃ m : Entity, ((«신용정보주체» w y) ∧ («배상» w x y))))
+    act := fun w (x, y, k) => ((«배상액상한□» (.times (mkRat 5 1)) w k) ∧ (∃ m : Entity, ((«신용정보주체» w y) ∧ («배상» w x y))))
     --| 면제: 중대과실없음증명 (x 가 고의 또는 중대한 과실이 없음을 증명함)
     exempt := fun w (x, y, k) => («중대과실없음증명» w x) }
 
@@ -4983,7 +4976,7 @@ def A43_2.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 신용정보회사등 (x 는 신용정보회사등), 위반 (x 가 법 y 의 규정을 위반하였다)
     cond := fun w (x, y, c) => ((«신용정보회사등» w y) ∧ (∃ auto22 : Entity, ((«이법» w auto22) ∧ («위반» w y auto22))))
     --| 행위: 법정손해배상청구 (e 는 x 가 y 에게 제43조 손해배상 대신 법정손해배상을 청구하는 사건), 제43조손해배상 (c 는 제43조에 따른 손해배상 (대체 대상)), 손해액 (c 는 청구인 x 가 청구하는 손해액 (300만원 이하의 상당한 금액))
-    act := fun w (x, y, c) => (∃ e : Entity, ((«법정손해배상청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («제43조손해배상» w c y) ∧ («손해액» w c x))) }
+    act := fun w (x, y, c) => (∃ e : Entity, ((«법정손해배상청구/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («□손해배상» (.ref "L001540.A43") w c y) ∧ («손해액» w c x))) }
 
 --| 신용정보의 이용 및 보호에 관한 법률 · L001540.A43_2.P1 · 규범 N2 (prohibition)
 --| 고의 또는 과실 없음 입증 없이는 면책 불가 — 입증책임 전환
@@ -5410,11 +5403,12 @@ def A52.N71 : NormB (Entity × Entity) :=
 def A50.P1 : SanctionB :=
   { src := "L001540.A50.P1", sort := "형벌", imposer := "법원", mandatory := true
     --| 주체: 제42조위반 (x 는 제42조제1항 또는 제3항을 위반한 자)
-    subject := fun w x => (∃ b : Entity, («제42조위반» w x))
+    subject := fun w x => (∃ b : Entity, («□위반» (.ref "L001540.A42") w x))
     --| 부과 요건: 제42조위반 (x 는 제42조제1항 또는 제3항을 위반한 자)
-    trigger := fun w x => («제42조위반» w x)
+    trigger := fun w x => («□위반» (.ref "L001540.A42") w x)
     capOk := fun w x m => (True → m ≤ 100000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 신용정보의 이용 및 보호에 관한 법률 · L001540.A50.P2.I1 · 형벌 (필수, 법원)
 def A50.P2.I1 : SanctionB :=
@@ -5424,7 +5418,8 @@ def A50.P2.I1 : SanctionB :=
     --| 부과 요건: 허가없이업영위 (x 는 허가 없이 신용정보업·본인신용정보관리업·채권추심업을 한 자)
     trigger := fun w x => («허가없이업영위» w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 신용정보의 이용 및 보호에 관한 법률 · L001540.A50.P2.I2 · 형벌 (필수, 법원)
 def A50.P2.I2 : SanctionB :=
@@ -5434,7 +5429,8 @@ def A50.P2.I2 : SanctionB :=
     --| 부과 요건: 부정허가인가 (x 는 거짓이나 부정한 방법으로 허가 또는 인가를 받은 자)
     trigger := fun w x => («부정허가인가» w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 신용정보의 이용 및 보호에 관한 법률 · L001540.A50.P2.I4_2 · 형벌 (필수, 법원)
 def A50.P2.I4_2 : SanctionB :=
@@ -5444,7 +5440,8 @@ def A50.P2.I4_2 : SanctionB :=
     --| 부과 요건: 정보집합물결합위반 (x 는 제17조의2제1항을 위반하여 정보집합물을 결합한 자)
     trigger := fun w x => («정보집합물결합위반» w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 신용정보의 이용 및 보호에 관한 법률 · L001540.A50.P2.I5 · 형벌 (필수, 법원)
 def A50.P2.I5 : SanctionB :=
@@ -5454,7 +5451,8 @@ def A50.P2.I5 : SanctionB :=
     --| 부과 요건: 전산정보무권한이용 (x 는 권한 없이 전산정보를 변경·삭제하거나 신용정보를 검색·복제·이용한 자)
     trigger := fun w x => («전산정보무권한이용» w x)
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 신용정보의 이용 및 보호에 관한 법률 · L001540 · 간주 «신용정보관리ㆍ보호인»
 def A20.P8 : Deeming :=

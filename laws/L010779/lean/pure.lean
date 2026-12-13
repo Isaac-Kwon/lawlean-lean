@@ -29,7 +29,6 @@ opaque Geumjihagojaham : World → Entity → Entity → Prop
 opaque Gigwansanghohyeopryeok3 : World → Entity → Entity → Entity → Prop
 opaque Girokbogwandaesang : World → Entity → Prop
 opaque Gibongyehoeksurip1 : World → Entity → Prop
-opaque Gihan120il : World → Entity → Prop
 opaque Gihannae : World → Entity → Entity → Prop
 opaque Nal : World → Entity → Entity → Prop
 opaque Noryeok1 : World → Entity → Prop
@@ -98,6 +97,13 @@ opaque Hyeopryeok1 : World → Entity → Prop
 opaque Hyeopjo1 : World → Entity → Prop
 opaque Hoesu1 : World → Entity → Prop
 opaque Hoeuisojip1 : World → Entity → Prop
+
+opaque QSahang : Quantity.Value → World → Entity → Prop
+opaque GihanQ : Quantity.Value → World → Entity → Prop
+
+opaque Gaeinjeongbo9jo1hang6hobulgu : World → Entity → Prop
+
+opaque Gaeinjeongbo9jo1hang5hobulgu : World → Entity → Prop
 
 opaque Gwonri : World → Entity → Prop
 
@@ -202,8 +208,6 @@ opaque Inryeokjaewonhwakbonoryeok : World → Entity → Entity → Prop
 opaque Daetongryeongryeongwiimsahang : World → Entity → Prop
 def Daetongryeongryeongwiimsahang.delegated : Delegated Unit :=
   { src := "L010779.A6.P6", instrument := "대통령령", what := "기본계획 및 시행계획의 수립·시행에 관하여 필요한 사항" }
-
-opaque Je6josahang : World → Entity → Prop
 
 opaque Beopryeong : World → Entity → Prop
 
@@ -579,10 +583,6 @@ opaque Sikpumanjeonbeopryeongwibanpanmyeong : World → Entity → Entity → Pr
 
 opaque Panmyeongdoensikpumdeungjeongbo : World → Entity → Entity → Prop
 
-opaque Gaeinjeongbo9jo1hang6hobulgu : World → Entity → Prop
-
-opaque Gaeinjeongbo9jo1hang5hobulgu : World → Entity → Prop
-
 opaque Jeongbogonggaeyocheongsobija : World → Entity → Entity → Prop
 
 opaque Yocheongyogeonwiim : World → Entity → Prop
@@ -888,49 +888,49 @@ def A6.N3 : NormB (Entity × Entity) :=
   { src := "L010779.A6.P3.I1"
     kind := .obligation
     subject := fun w (x, k) => (Gibongyehoek w x)
-    cond := fun w (x, k) => ((Sahang w k) ∧ (Je6josahang w k))
+    cond := fun w (x, k) => ((Sahang w k) ∧ (QSahang (.ref "L010779.A6") w k))
     act := fun w (x, k) => (Gibongyehoekpohamsahang w x k) }
 
 def A6.N4 : NormB (Entity × Entity) :=
   { src := "L010779.A6.P3.I2"
     kind := .obligation
     subject := fun w (x, k) => (Gibongyehoek w x)
-    cond := fun w (x, k) => ((Sahang w k) ∧ (Je6josahang w k))
+    cond := fun w (x, k) => ((Sahang w k) ∧ (QSahang (.ref "L010779.A6") w k))
     act := fun w (x, k) => (Gibongyehoekpohamsahang w x k) }
 
 def A6.N5 : NormB (Entity × Entity) :=
   { src := "L010779.A6.P3.I3"
     kind := .obligation
     subject := fun w (x, k) => (Gibongyehoek w x)
-    cond := fun w (x, k) => ((Sahang w k) ∧ (Je6josahang w k))
+    cond := fun w (x, k) => ((Sahang w k) ∧ (QSahang (.ref "L010779.A6") w k))
     act := fun w (x, k) => (Gibongyehoekpohamsahang w x k) }
 
 def A6.N6 : NormB (Entity × Entity) :=
   { src := "L010779.A6.P3.I4"
     kind := .obligation
     subject := fun w (x, k) => (Gibongyehoek w x)
-    cond := fun w (x, k) => ((Sahang w k) ∧ (Je6josahang w k))
+    cond := fun w (x, k) => ((Sahang w k) ∧ (QSahang (.ref "L010779.A6") w k))
     act := fun w (x, k) => (Gibongyehoekpohamsahang w x k) }
 
 def A6.N7 : NormB (Entity × Entity) :=
   { src := "L010779.A6.P3.I5"
     kind := .obligation
     subject := fun w (x, k) => (Gibongyehoek w x)
-    cond := fun w (x, k) => ((Sahang w k) ∧ (Je6josahang w k))
+    cond := fun w (x, k) => ((Sahang w k) ∧ (QSahang (.ref "L010779.A6") w k))
     act := fun w (x, k) => (Gibongyehoekpohamsahang w x k) }
 
 def A6.N8 : NormB (Entity × Entity) :=
   { src := "L010779.A6.P3.I6"
     kind := .obligation
     subject := fun w (x, k) => (Gibongyehoek w x)
-    cond := fun w (x, k) => ((Sahang w k) ∧ (Je6josahang w k))
+    cond := fun w (x, k) => ((Sahang w k) ∧ (QSahang (.ref "L010779.A6") w k))
     act := fun w (x, k) => (Gibongyehoekpohamsahang w x k) }
 
 def A6.N9 : NormB (Entity × Entity) :=
   { src := "L010779.A6.P3.I7"
     kind := .obligation
     subject := fun w (x, k) => (Gibongyehoek w x)
-    cond := fun w (x, k) => ((Sahang w k) ∧ (Je6josahang w k))
+    cond := fun w (x, k) => ((Sahang w k) ∧ (QSahang (.ref "L010779.A6") w k))
     act := fun w (x, k) => (Gibongyehoekpohamsahang w x k) }
 
 def A6.N10 : NormB (Entity × Entity) :=
@@ -1490,7 +1490,7 @@ def A28.N3 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, y, e) => (Gwangyehaengjeonggigwanjang w x)
     cond := fun w (x, y, e) => ((Eungdapuimu w e x) ∧ (Siheombunseokyocheong w e y))
-    act := fun w (x, y, e) => (∃ f : Entity, ((Gyeolgwatongbo w f x y) ∧ (Gihan120il w f))) }
+    act := fun w (x, y, e) => (∃ f : Entity, ((Gyeolgwatongbo w f x y) ∧ (GihanQ (.period { days := 120 }) w f))) }
 
 def A28.N4 : NormB (Entity × Entity) :=
   { src := "L010779.A28.P3"

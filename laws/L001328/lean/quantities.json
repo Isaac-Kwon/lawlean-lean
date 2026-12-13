@@ -1,0 +1,197 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "index": 1,
+  "typed": 8,
+  "typed_generic": 7,
+  "typed_span": 1,
+  "unparsed": 2
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "과태료",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 10000000
+      }
+     }
+    ]
+   ],
+   "id": "A44.P1",
+   "model_won": [
+    10000000
+   ],
+   "rule_won": [
+    10000000
+   ],
+   "src": "L001328.A44.P1",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "2년내",
+   "owner": "A4_2.N2",
+   "src": "L001328.A4_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 2
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "입양후1945",
+   "owner": "A5.N6",
+   "src": "L001328.A5.P5",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제5조제1항순위",
+   "owner": "A12.N3",
+   "src": "L001328.A12.P3",
+   "status": "typed",
+   "stem": "□순위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001328.A5.P1"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3항유족",
+   "owner": "A12.N4",
+   "src": "L001328.A12.P4",
+   "status": "typed",
+   "stem": "□유족",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001328.A12.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3항유족",
+   "owner": "A12.N4",
+   "src": "L001328.A12.P4",
+   "status": "typed",
+   "stem": "□유족",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001328.A12.P3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제3호미정",
+   "owner": "A12.N9",
+   "src": "L001328.A12.P4.I4",
+   "status": "typed",
+   "stem": "□미정",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001328.A12.P4.I3"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "남성65이상",
+   "owner": "A19.N1",
+   "reason": "digits not understood: '65'",
+   "src": "L001328.A19",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "여성60이상",
+   "owner": "A19.N1",
+   "reason": "digits not understood: '60'",
+   "src": "L001328.A19",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제1항해당",
+   "owner": "A22.N2",
+   "src": "L001328.A22.P2",
+   "status": "typed",
+   "stem": "□해당",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001328.A22.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제35조환수",
+   "owner": "A36.N1",
+   "src": "L001328.A36",
+   "status": "typed",
+   "stem": "□환수",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001328.A35"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제40조위반",
+   "owner": "A43.P3",
+   "src": "L001328",
+   "status": "typed",
+   "stem": "□위반",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001328.A40"
+    }
+   ]
+  }
+ ]
+}

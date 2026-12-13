@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001742
 open Lawlean Lawlean.Sym
 
-opaque «30일이내» : World → Entity → Prop
-opaque «60일이내» : World → Entity → Prop
-opaque «7일전» : World → Entity → Prop
 opaque «감항성인명안전관련» : World → Entity → Prop
 opaque «갖춤/1» : World → Entity → Prop
 opaque «갖춤/2» : World → Entity → Entity → Prop
@@ -32,7 +29,6 @@ opaque «결과보고/1» : World → Entity → Prop
 opaque «고려사항» : World → Entity → Entity → Prop
 opaque «고시/1» : World → Entity → Prop
 opaque «공개» : World → Entity → Prop
-opaque «공고기간30일/1» : World → Entity → Prop
 opaque «공표/1» : World → Entity → Prop
 opaque «교부/1» : World → Entity → Prop
 opaque «구상» : World → Entity → Prop
@@ -113,9 +109,6 @@ opaque «정기검사통과» : World → Entity → Prop
 opaque «정보주체» : World → Entity → Entity → Prop
 opaque «정하다/1» : World → Entity → Prop
 opaque «정해진검사시기/1» : World → Entity → Prop
-opaque «제1호사유» : World → Entity → Entity → Prop
-opaque «제1호제3호사유» : World → Entity → Prop
-opaque «제2항조사» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «조사결과» : World → Entity → Prop
 opaque «조사실시» : World → Entity → Prop
@@ -152,7 +145,6 @@ opaque «컨테이너형식승인을받은자» : World → Entity → Prop
 opaque «타인» : World → Entity → Prop
 opaque «통보» : World → Entity → Prop
 opaque «통지받음» : World → Entity → Entity → Prop
-opaque «퇴직후2년경과/1» : World → Entity → Prop
 opaque «특별점검/1» : World → Entity → Prop
 opaque «특별점검결과» : World → Entity → Prop
 opaque «판매중지명령/1» : World → Entity → Prop
@@ -182,6 +174,18 @@ opaque «형식승인증서발급/3» : World → Entity → Entity → Entity �
 opaque «형식승인취소/2» : World → Entity → Entity → Prop
 opaque «확인» : World → Entity → Prop
 opaque «확인표시/1» : World → Entity → Prop
+
+opaque «□□사유» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□사유» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□전» : Quantity.Value → World → Entity → Prop
+opaque «□조사» : Quantity.Value → World → Entity → Prop
+opaque «□항해» : Quantity.Value → World → Entity → Prop
+opaque «공고기간□» : Quantity.Value → World → Entity → Prop
+opaque «기간□» : Quantity.Value → World → Entity → Prop
+opaque «벌금□» : Quantity.Value → World → Entity → Prop
+opaque «선박길이□» : Quantity.Value → World → Entity → Prop
+opaque «징역□» : Quantity.Value → World → Entity → Prop
+opaque «퇴직후□경과» : Quantity.Value → World → Entity → Prop
 
 opaque «국민» : World → Entity → Prop
 
@@ -643,8 +647,6 @@ opaque «지정사업장» : World → Entity → Prop
 
 opaque «지정받음» : World → Entity → Entity → Prop
 
-opaque «기간6개월이내» : World → Entity → Prop
-
 opaque «부정방법지정» : World → Entity → Entity → Prop
 
 opaque «선박시설기준적합» : World → Entity → Entity → Prop
@@ -851,8 +853,6 @@ opaque «만재흘수선초과» : World → Entity → Entity → Prop
 
 opaque «여객운송» : World → Entity → Entity → Prop
 
-opaque «선박길이12미터이상» : World → Entity → Prop
-
 opaque «국제항해취항» : World → Entity → Prop
 
 opaque «잠수선» : World → Entity → Prop
@@ -912,8 +912,6 @@ def «해양수산부령기준».delegated : Delegated Unit :=
   { src := "L001742.A29.P2", instrument := "해양수산부령", what := "무선설비의 기준" }
 
 opaque «선박소유자자격» : World → Entity → Entity → Prop
-
-opaque «1회항해» : World → Entity → Prop
 
 opaque «선박위치발신장치» : World → Entity → Prop
 
@@ -1531,10 +1529,6 @@ opaque «업무관련감독해태» : World → Entity → Entity → Prop
 
 opaque «벌금형과함» : World → Entity → Entity → Prop
 
-opaque «징역1년이하» : World → Entity → Prop
-
-opaque «벌금1천만원이하» : World → Entity → Prop
-
 opaque «위법행위» : World → Entity → Entity → Prop
 
 opaque «위반행위방지» : World → Entity → Entity → Prop
@@ -2072,7 +2066,7 @@ def A14.N5 : NormB (Entity × Entity) :=
     --| 행위: 지정취소 (사건 e 로 개체 x 의 지정이 취소됨), 측정업무정지 (사건 e 는 측정 업무를 정지함)
     act := fun w (x, y) => ((∃ e : Entity, ((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) ∨ (∃ e : Entity, ((«측정업무정지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)))
     --| 면제: -
-    exempt := fun w (x, y) => (∃ d : Entity, ((«위반사유» w d y) ∧ («제1호제3호사유» w d))) }
+    exempt := fun w (x, y) => (∃ d : Entity, ((«위반사유» w d y) ∧ («□□사유» (.ref "L001742.A14.P5.I1") (.ref "L001742.A14.P5.I3") w d))) }
 
 --| 선박안전법 · L001742.A14.P6 · 규범 N6 (obligation)
 def A14.N6 : NormB (Entity × Entity) :=
@@ -2508,7 +2502,7 @@ def A21.N1 : NormB (Entity × Entity × Entity) :=
     --| 조건: 지정사업장 (x 는 해양수산부장관이 지정한 지정사업장), 지정받음 (x 가 사업장 y 의 지정을 받은 상태), 부정방법지정 (x 가 거짓·부정한 방법으로 지정사업장의 지정을 받음 (사업장 y)), 선박시설기준적합 (물건 x 가 제26조 선박시설기준에 적합함), 유효기간경과 (x 의 유효기간이 지남), 정당한사유없음 (정당한 사유 없이), 제조정비중단 (x 가 물건 y 를 1년 이상 계속 제조·정비하지 아니함), 지정기준미달 (x 가 제18조제3항의 지정기준에 미달하게 됨), 부정방법확인 (x 가 제20조제3항 단서의 확인을 부정한 방법으로 받음), 자료제출거부 (x 가 제75조 보고·자료제출명령을 거부함)
     cond := fun w (x, y, e) => ((«지정사업장» w y) ∧ («지정받음» w y x) ∧ ((«부정방법지정» w x y) ∨ («선박시설기준적합» w y x) ∨ («유효기간경과» w y) ∨ ((OT.evaluative "정당한 사유 없이" "L001742.A21.P1.I4" w x) ∧ («제조정비중단» w x y)) ∨ («지정기준미달/1» w y) ∨ («부정방법확인» w x) ∨ («자료제출거부» w x)))
     --| 행위: 지정취소 (사건 e 로 개체 x 의 지정이 취소됨), 효력정지 (x 는 효력이 정지된 선박검사증서등), 기간6개월이내 (x 는 6개월 이내의 기간)
-    act := fun w (x, y, e) => (∃ e : Entity, (((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ ((«효력정지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간6개월이내» w e))))
+    act := fun w (x, y, e) => (∃ e : Entity, (((«지정취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y) ∨ ((«효력정지» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ («기간□» (.bound .le (.period { months := 6 })) w e))))
     --| 면제: -
     exempt := fun w (x, y, e) => True }
 
@@ -2711,7 +2705,7 @@ def A23_3.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 해양수산부장관 (x 는 해양수산부장관이다)
     subject := fun w (x, i, t) => («해양수산부장관» w x)
     --| 조건: 컨테이너형식승인자 (x 는 y 에 대해 컨테이너형식승인을 받은 자)
-    cond := fun w (x, i, t) => (∃ y : Entity, ((«컨테이너형식승인자» w i y) ∧ (∃ j : Entity, («제1호사유» w j i))))
+    cond := fun w (x, i, t) => (∃ y : Entity, ((«컨테이너형식승인자» w i y) ∧ (∃ j : Entity, («□사유» (.ref "L001742.A23_3.P1.I1") w j i))))
     --| 행위: 취소처분 (장관 x 가 처분 i 를 취소함), 효력정지처분 (장관 x 가 처분 i 의 효력을 기간 t 동안 정지함)
     act := fun w (x, i, t) => ((«취소처분» w x i) ∨ («효력정지처분» w x i t))
     --| 면제: -
@@ -2954,7 +2948,7 @@ def A27.N1 : NormB (Entity × Entity) :=
     --| 주체: 선박소유자 (x 는 선박 y 의 소유자)
     subject := fun w (x, c) => («선박소유자» w x c)
     --| 조건: 국제항해취항 (선박 x 가 국제항해에 취항한다), 선박길이12미터이상 (선박 x 의 선박길이가 12미터 이상이다), 여객선 (선박 x 는 여객선이다), 산적위험물운송선 (선박 x 는 제41조의 위험물을 산적하여 운송하는 선박이다), 잠수선 (선박 x 는 잠수선이다), 표시생략대상
-    cond := fun w (x, c) => (((«국제항해취항» w c) ∨ ((«선박길이12미터이상» w c) ∨ (¬ («선박길이12미터이상» w c) ∧ ((«여객선» w c) ∨ («산적위험물운송선» w c))))) ∧ ¬ ((«잠수선» w c) ∨ («표시생략대상» w c)))
+    cond := fun w (x, c) => (((«국제항해취항» w c) ∨ ((«선박길이□» (.bound .ge (.amount (mkRat 12 1) "m")) w c) ∨ (¬ («선박길이□» (.bound .ge (.amount (mkRat 12 1) "m")) w c) ∧ ((«여객선» w c) ∨ («산적위험물운송선» w c))))) ∧ ¬ ((«잠수선» w c) ∨ («표시생략대상» w c)))
     --| 행위: 만재흘수선표시 (x 가 선박 c 에 만재흘수선을 표시한다)
     act := fun w (x, c) => («만재흘수선표시» w x c) }
 
@@ -3085,11 +3079,11 @@ def A29.N5 : NormB (Entity × Entity) :=
     --| 주체: -
     subject := fun w (x, y) => True
     --| 조건: 선박 (x 는 선박 (상법상: 상행위나 그 밖의 영리를 목적으로 항해에 사용하는 선박)), 1회항해 (x 는 1회의 항해), 임시항해검사증서 (선박 y 에 대해 검사기록을 기재하여 교부되는 증서 x), 항해사용 (x 가 정기검사 전에 선박 y 를 항해에 사용하고자 하는 상태), 시운전 (x 가 선박 y 의 시운전을 하고자 하는 상태 (국내 조선소 건조 외국선박 포함))
-    cond := fun w (x, y) => ((«선박» w y) ∧ (∃ b : Entity, ((«1회항해» w b) ∧ ¬ ((«임시항해검사증서/1» w y) ∧ («항해사용» w x y)) ∧ ¬ («시운전/1» w y))))
+    cond := fun w (x, y) => ((«선박» w y) ∧ (∃ b : Entity, ((«□항해» (.count 1 "회") w b) ∧ ¬ ((«임시항해검사증서/1» w y) ∧ («항해사용» w x y)) ∧ ¬ («시운전/1» w y))))
     --| 행위: 무선설비갖춤 (x 가 무선설비 y 를 갖추고 있다), 항해사용 (x 가 정기검사 전에 선박 y 를 항해에 사용하고자 하는 상태)
     act := fun w (x, y) => (¬ («무선설비갖춤» w x y) ∧ («항해사용» w x y))
     --| 면제: 임시항해검사증서 (선박 y 에 대해 검사기록을 기재하여 교부되는 증서 x), 항해사용 (x 가 정기검사 전에 선박 y 를 항해에 사용하고자 하는 상태), 1회항해 (x 는 1회의 항해), 시운전 (x 가 선박 y 의 시운전을 하고자 하는 상태 (국내 조선소 건조 외국선박 포함))
-    exempt := fun w (x, y) => (((«임시항해검사증서/1» w y) ∧ («항해사용» w x y) ∧ («1회항해» w y)) ∨ («시운전/1» w y)) }
+    exempt := fun w (x, y) => (((«임시항해검사증서/1» w y) ∧ («항해사용» w x y) ∧ («□항해» (.count 1 "회") w y)) ∨ («시운전/1» w y)) }
 
 --| 선박안전법 · L001742.A30.P1 · 규범 N1 (obligation)
 --| 갖추고 작동하는 기준은 위치발신기준 고시에 따름
@@ -3678,7 +3672,7 @@ def A71.N2 : NormB (Entity × Entity) :=
     --| 조건: 특별검사대상 (선박 y 가 특별검사의 대상 선박임)
     cond := fun w (x, e) => (∃ y z : Entity, («특별검사대상» w z y))
     --| 행위: 사항통지준비 (사건 e 로 대상 선박 범위·선박소유자 준비사항 등을 공고함), 공고기간30일 (30일전에)
-    act := fun w (x, e) => (∃ e c : Entity, ((«사항통지준비» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («공고기간30일/1» w e))) }
+    act := fun w (x, e) => (∃ e c : Entity, ((«사항통지준비» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«내용» w e c ∧ («공고기간□» (.period { days := 30 }) w e))) }
 
 --| 선박안전법 · L001742.A71.P2 · 규범 N3 (obligation)
 def A71.N3 : NormB (Entity × Entity × Entity) :=
@@ -3725,9 +3719,9 @@ def A72.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 재검사대상 (x 는 재검사·재검정·재확인의 대상이 되는 신청)
     cond := fun w (e, x, c) => ((«재검사대상» w e) ∧ («신청접수» w x e))
     --| 행위: 신청인 (x 는 재검사 등을 신청한 자), 통보시한 (사건 e 의 통보 기한 (60일))
-    act := fun w (e, x, c) => (∃ f : Entity, ((«통보» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto22 : Entity, ((«신청인» w auto22) ∧ Sym.«상대방» w f auto22)) ∧ Sym.«내용» w f c ∧ (∃ auto23 : Entity, ((«60일이내» w auto23) ∧ («통보시한» w f auto23)))))
+    act := fun w (e, x, c) => (∃ f : Entity, ((«통보» w f) ∧ Sym.«행위자» w f x ∧ (∃ auto22 : Entity, ((«신청인» w auto22) ∧ Sym.«상대방» w f auto22)) ∧ Sym.«내용» w f c ∧ (∃ auto23 : Entity, ((Quantity.denotes w auto23 (.bound .le (.period { days := 60 }))) ∧ («통보시한» w f auto23)))))
     --| 면제: 부득이한사정 (x 는 부득이한 사정), 통보시한연장 (x 는 부득이한 사정으로 연장된 통보시한 (30일 이내))
-    exempt := fun w (e, x, c) => (∃ f : Entity, (∃ b : Entity, ((OT.evaluative "부득이한 사정이 있는 때" "L001742.A72.P2" w b) ∧ («통보시한연장» w f) ∧ (∃ auto24 : Entity, ((«30일이내» w auto24) ∧ («기한» w f auto24)))))) }
+    exempt := fun w (e, x, c) => (∃ f : Entity, (∃ b : Entity, ((OT.evaluative "부득이한 사정이 있는 때" "L001742.A72.P2" w b) ∧ («통보시한연장» w f) ∧ (∃ auto24 : Entity, ((Quantity.denotes w auto24 (.bound .le (.period { days := 30 }))) ∧ («기한» w f auto24)))))) }
 
 --| 선박안전법 · L001742.A72.P3 · 규범 N3 (prohibition)
 --| 제1항·제2항 재검절차를 거치지 않은 행정소송 제기 금지
@@ -3824,7 +3818,7 @@ def A75.N3 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, y, p) => (∃ s : Entity, ((«조사실시» w s) ∧ («주체» w s x)))
     --| 행위: 조사계획통보 (x 가 y 에게 조사계획 z 를 통보함)
-    act := fun w (x, y, p) => (∃ e : Entity, ((«조사계획통보» w e x y) ∧ (∃ auto27 : Entity, ((«7일전» w auto27) ∧ («기한» w e auto27)))))
+    act := fun w (x, y, p) => (∃ e : Entity, ((«조사계획통보» w e x y) ∧ (∃ auto27 : Entity, ((«□전» (.period { days := 7 }) w auto27) ∧ («기한» w e auto27)))))
     --| 면제: 긴급 (긴급을 요하는), 목적달성곤란 (목적달성이 어렵다고 인정되는)
     exempt := fun w (x, y, p) => (∃ a : Entity, ((OT.evaluative "긴급을 요하는" "L001742.A75.P3" w a) ∨ ((OT.evaluative "목적달성이 어렵다고 인정되는" "L001742.A75.P2" w a) ∧ («증거인멸등» w a)))) }
 
@@ -3836,7 +3830,7 @@ def A75.N4 : NormB (Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (g, k) => («공무원» w g)
     --| 조건: -
-    cond := fun w (g, k) => (∃ s : Entity, ((«제2항조사» w s) ∧ («주체» w s g)))
+    cond := fun w (g, k) => (∃ s : Entity, ((«□조사» (.ref "L001742.A75.P2") w s) ∧ («주체» w s g)))
     --| 행위: 증표표시 (공무원 x 가 권한을 표시하는 증표를 지님), 증표제시 (공무원 x 가 관계인 y 에게 증표를 내보임)
     act := fun w (g, k) => ((«증표표시» w g k) ∧ (∃ e : Entity, («증표제시/3» w e g k))) }
 
@@ -3848,7 +3842,7 @@ def A75.N5 : NormB (Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (g, k) => («공무원» w g)
     --| 조건: -
-    cond := fun w (g, k) => (∃ s : Entity, ((«제2항조사» w s) ∧ («주체» w s g)))
+    cond := fun w (g, k) => (∃ s : Entity, ((«□조사» (.ref "L001742.A75.P2") w s) ∧ («주체» w s g)))
     --| 행위: 출입문서교부 (공무원 x 가 관계인 y 에게 출입 사항 문서를 줌), 문서 (x 는 문서 (전자문서 포함 여부는 법령별 정의에 따름))
     act := fun w (g, k) => (∃ d : Entity, ((«출입문서교부» w g k) ∧ («문서» w d) ∧ (∃ auto28 : Entity, ((«성명출입시간목적» w auto28) ∧ («표시» w d auto28))))) }
 
@@ -3963,7 +3957,7 @@ def A76_2.N1 : NormB (Entity × Entity) :=
     --| 주체: 공무원 (x 는 공무원)
     subject := fun w (x, r) => («공무원» w x)
     --| 조건: 경력보유 (x 가 선박검사관 근무 경력을 보유), 근무 (x 가 y 에서 근무한 사실), 선박검사관 (x 는 선박검사관), 퇴직 (x 가 기관 y 에서 퇴직한 사건), 퇴직후2년경과 (퇴직 사건 a 이후 2년이 지나지 않은 시점 e)
-    cond := fun w (x, r) => ((«경력보유» w x) ∧ («근무» w r x) ∧ («선박검사관» w x) ∧ (∃ p : Entity, ((«퇴직» w p x) ∧ («퇴직후2년경과/1» w p))))
+    cond := fun w (x, r) => ((«경력보유» w x) ∧ («근무» w r x) ∧ («선박검사관» w x) ∧ (∃ p : Entity, ((«퇴직» w p x) ∧ («퇴직후□경과» (.period { years := 2 }) w p))))
     --| 행위: 선박검사원 (x 는 선박검사원 (공단 또는 선급법인이 대행업무를 직접 수행하는 자로서 둘 수 있는 자))
     act := fun w (x, r) => («선박검사원» w x)
     --| 면제: -
@@ -4206,7 +4200,7 @@ def A84.P1 : SanctionB :=
     subject := fun w x => ((«선박소유자/1» w x) ∨ («선장/1» w x) ∨ («선박직원» w x) ∨ («컨테이너소유자/1» w x))
     --| 부과 요건: 항해구역외사용 (사건 e 는 선박 k 를 항해구역을 넘어 항해에 사용한 것), 승선인원초과탑승 (사건 e 는 선박 k 에 최대승선인원을 초과하여 승선자를 탑승시킨 채 항해에 사용한 것), 만재흘수선위치위반 (사건 e 는 선박 k 를 지정된 만재흘수선 위치를 위반하여 항해에 사용한 것), 검사증서무효사용 (사건 e 는 선박검사증서등이 없거나 효력이 정지된 선박 k 를 항해에 사용한 것), 검사증서조건위반 (사건 e 는 선박검사증서등의 항해 조건을 위반하여 선박 k 를 항해에 사용한 것), 승인판없는컨테이너운송 (사건 e 는 컨테이너안전승인판이 없는 컨테이너 k 를 선박에 실어 화물운송에 사용한 것), 컨테이너점검미실시 (사건 e 는 컨테이너 k 의 안전점검을 실시하지 아니한 것), 점검없는컨테이너사용 (사건 e 는 안전점검을 실시하지 아니한 컨테이너 k 를 선박에 실어 사용한 것), 만재흘수선표시훼손 (사건 e 는 만재흘수선 표시를 은폐·변경·말소한 것), 무선설비미비항해 (사건 e 는 무선설비를 갖추지 아니하고 선박 k 를 항해에 사용한 것), 결함신고미이행 (사건 e 는 선박 k 의 결함신고를 하지 아니한 것)
     trigger := fun w x => (∃ e k : Entity, (((«항해구역외사용» w e k) ∨ («승선인원초과탑승» w e k) ∨ («만재흘수선위치위반» w e k) ∨ («검사증서무효사용» w e k) ∨ («검사증서조건위반» w e k) ∨ («승인판없는컨테이너운송» w e k) ∨ («컨테이너점검미실시» w e k) ∨ («점검없는컨테이너사용» w e k) ∨ («만재흘수선표시훼손» w e k) ∨ («무선설비미비항해» w e k) ∨ («결함신고미이행» w e k)) ∧ Sym.«행위자» w e x))
-    capOk := fun w x m => ((«징역1년이하» w x) → m ≤ 10000000)
+    capOk := fun w x m => ((«징역□» (.bound .le (.period { years := 1 })) w x) → m ≤ 10000000)
     violates := [] }
 
 --| 선박안전법 · L001742.A84.P2 · 과태료 (필수, 법원)
@@ -4216,7 +4210,7 @@ def A84.P2 : SanctionB :=
     subject := fun w x => («선박소유자/1» w x)
     --| 부과 요건: 선장 (x 는 선박 y 의 선장), 벌금형과함 (사건 e 는 위반행위자에게 벌금형을 과한 것), 업무관련감독해태 (x 는 선박 업무에 관하여 위반행위 방지를 위한 상당한 주의와 감독을 게을리한 것)
     trigger := fun w x => (∃ e : Entity, (∃ y : Entity, ((«선장» w y x) ∧ («벌금형과함» w e y) ∧ ¬ («업무관련감독해태» w x e))))
-    capOk := fun w x m => ((«벌금1천만원이하» w x) → m ≤ 10000000)
+    capOk := fun w x m => ((«벌금□» (.bound .le (.money 10000000)) w x) → m ≤ 10000000)
     violates := [] }
 
 --| 선박안전법 · L001742.A84.P3 · 과태료 (필수, 법원)
@@ -4226,7 +4220,7 @@ def A84.P3 : SanctionB :=
     subject := fun w x => («선장/1» w x)
     --| 부과 요건: 선박승무원 (x 는 선장 외의 선박승무원), 벌금형과함 (사건 e 는 위반행위자에게 벌금형을 과한 것), 업무관련감독해태 (x 는 선박 업무에 관하여 위반행위 방지를 위한 상당한 주의와 감독을 게을리한 것)
     trigger := fun w x => (∃ e : Entity, (∃ y : Entity, ((«선박승무원» w y) ∧ («벌금형과함» w e x) ∧ ¬ («업무관련감독해태» w x e))))
-    capOk := fun w x m => ((«벌금1천만원이하» w x) → m ≤ 10000000)
+    capOk := fun w x m => ((«벌금□» (.bound .le (.money 10000000)) w x) → m ≤ 10000000)
     violates := [] }
 
 --| 선박안전법 · L001742.A86_2 · 벌금 (필수, 법원)

@@ -37,6 +37,12 @@ opaque Jikmudaehaeng1 : World → Entity → Prop
 opaque Pilyo : World → Entity → Prop
 opaque Hyeopryeoksaeop3 : World → Entity → Entity → Entity → Prop
 
+opaque QHaedang : Quantity.Value → World → Entity → Prop
+opaque DaeumhaeQ : Quantity.Value → World → Entity → Entity → Prop
+opaque BeolgeumQ : Quantity.Value → World → Entity → Prop
+opaque JunyongbaejeQ : Quantity.Value → World → Entity → Prop
+opaque JingyeokQ : Quantity.Value → World → Entity → Prop
+
 opaque Gukbangjeonjikgyoyukwon : World → Entity → Prop
 
 opaque Seolrip : World → Entity → Prop
@@ -125,8 +131,6 @@ opaque Gukmin : World → Entity → Prop
 
 opaque Daehanmingukgukminanim : World → Entity → Prop
 
-opaque Gukgagongmuwonbeop33johaedang : World → Entity → Prop
-
 opaque Jeonggwangyeolgyeok : World → Entity → Prop
 
 opaque Haedang : World → Entity → Entity → Prop
@@ -186,8 +190,6 @@ opaque Jikwon : World → Entity → Prop
 opaque JunyongGukgagongmuwonbeop7jang : World → Entity → Prop
 
 opaque Gongmuwonanimimwon : World → Entity → Prop
-
-opaque JunyongbaejeGukgagongmuwonbeop64jo : World → Entity → Prop
 
 opaque Jeongbu : World → Entity → Prop
 
@@ -367,10 +369,6 @@ opaque Jingyeok : World → Entity → Prop
 
 opaque Beolgeum : World → Entity → Prop
 
-opaque Jingyeok2nyeoniha : World → Entity → Prop
-
-opaque Beolgeum2cheonmanwoniha : World → Entity → Prop
-
 opaque Cheobeol : World → Entity → Entity → Prop
 
 opaque Gipi : World → Entity → Entity → Prop
@@ -394,7 +392,7 @@ def Gwataeryowiim.delegated : Delegated Unit :=
   { src := "L012072.A29.P3", instrument := "대통령령", what := "과태료의 부과·징수 방법" }
 
 def Gyeolgyeoksayu : World → Entity → Prop :=
-  fun w x => ((Daehanmingukgukminanim w x) ∨ (Gukgagongmuwonbeop33johaedang w x) ∨ (Jeonggwangyeolgyeok w x))
+  fun w x => ((Daehanmingukgukminanim w x) ∨ (QHaedang (.ref "L001719.A33") w x) ∨ (Jeonggwangyeolgyeok w x))
 
 def A1.N1 : NormB (Entity) :=
   { src := "L012072.A1"
@@ -639,7 +637,7 @@ def A12.N2 : NormB (Entity) :=
     kind := .constitutive
     subject := fun w x => (Gongmuwonanimimwon w x)
     cond := fun w x => True
-    act := fun w x => (JunyongbaejeGukgagongmuwonbeop64jo w x) }
+    act := fun w x => (JunyongbaejeQ (.ref "L001719.A64") w x) }
 
 def A13.N1 : NormB (Entity × Entity) :=
   { src := "L012072.A13.P1"
@@ -695,7 +693,7 @@ def A18.N1 : NormB (Entity × Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, k, e, a) => (Gyoyukwon w x)
     cond := fun w (x, k, e, a) => ((Saeopyeondo w k) ∧ (Gyeolsanseo w k))
-    act := fun w (x, k, e, a) => (∃ y : Entity, (∃ e : Entity, ((Bogo w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e k ∧ (Sym.evaluative2 "다음 해 2월 말일까지" "L012072.A18" w a k)))) }
+    act := fun w (x, k, e, a) => (∃ y : Entity, (∃ e : Entity, ((Bogo w e) ∧ Sym.Actor w e x ∧ Sym.Recipient w e y ∧ Sym.Content w e k ∧ (DaeumhaeQ (.dayOfYear 2 0) w a k)))) }
 
 def A19.N1 : NormB (Entity × Entity × Entity × Entity) :=
   { src := "L012072.A19"
@@ -791,17 +789,19 @@ def A26.N1 : NormB (Entity × Entity) :=
 
 def A28.N1 : SanctionB :=
   { src := "L012072.A28", sort := "형벌", imposer := "법원", mandatory := true
-    subject := fun w x => (∃ c : Entity, ((Jingyeok2nyeoniha w c) ∨ (Beolgeum2cheonmanwoniha w c)))
+    subject := fun w x => (∃ c : Entity, ((JingyeokQ (.bound .le (.period { years := 2 })) w c) ∨ (BeolgeumQ (.bound .le (.money 20000000)) w c)))
     trigger := fun w x => (∃ i k : Entity, (Sym.NormB.violatedBy A25.N1 w (x, i, k)))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 def A29.P1 : SanctionB :=
   { src := "L012072.A29.P1", sort := "과태료", imposer := "국방부장관", mandatory := true
     subject := fun w x => (Gyoyukwonimjikwon w x)
     trigger := fun w x => (∃ e : Entity, (Geomsageobubanghaegipi w e x))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 10000000)))] }
 
 def A27 : Deeming :=
   { src := "L012072.A27"

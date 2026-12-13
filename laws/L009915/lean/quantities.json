@@ -1,0 +1,300 @@
+{
+ "counts": {
+  "ceilings_agree": 1,
+  "ordinal": 1,
+  "ref_unresolved": 2,
+  "typed": 13,
+  "typed_denotes": 6,
+  "typed_generic": 7
+ },
+ "sanctions": [
+  {
+   "ceilings": [
+    [
+     "벌금",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "money",
+       "won": 50000000
+      }
+     }
+    ],
+    [
+     "징역",
+     {
+      "cmp": "le",
+      "t": "bound",
+      "v": {
+       "t": "period",
+       "years": 5
+      }
+     }
+    ]
+   ],
+   "id": "A69.P1",
+   "model_won": [
+    50000000
+   ],
+   "rule_won": [
+    50000000
+   ],
+   "src": "L009915.A69",
+   "status": "agree"
+  }
+ ],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "14일",
+   "owner": "A11.N5",
+   "src": "L009915.A11.P5.I1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 14,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "14일",
+   "owner": "A11.N6",
+   "src": "L009915.A11.P5.I2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 14,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "14일",
+   "owner": "A11.N7",
+   "src": "L009915.A11.P5.I3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 14,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "ext",
+   "name": "국토계획법8·9조적용",
+   "owner": "A11.N9",
+   "src": "L009915.A11.P7",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제2항절차준용",
+   "owner": "A15_2.N3",
+   "src": "L009915.A15_2.P3",
+   "status": "typed",
+   "stem": "□절차준용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009915.A15_2.P2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "국토계획법9조",
+   "owner": "A21.N11",
+   "ref": {
+    "art": 9,
+    "law_unresolved": true
+   },
+   "src": "L009915.A21.P8",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "국토계획법59조",
+   "owner": "A21.N11",
+   "ref": {
+    "art": 59,
+    "law_unresolved": true
+   },
+   "src": "L009915.A21.P8",
+   "status": "ref_unresolved"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "20일",
+   "owner": "A22.N5",
+   "src": "L009915.A22.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 20,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "위원장2명포함30명이내",
+   "owner": "A31.N1",
+   "src": "L009915.A31.P1",
+   "status": "typed",
+   "stem": "위원장□포함□",
+   "values": [
+    {
+     "n": 2,
+     "t": "count",
+     "unit": "명"
+    },
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 30,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항제2호위원",
+   "owner": "A31.N3",
+   "src": "L009915.A31.P3",
+   "status": "typed",
+   "stem": "□위원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009915.A31.P2.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항제2호위원",
+   "owner": "A31.N5",
+   "src": "L009915.A31.P5",
+   "status": "typed",
+   "stem": "□위원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009915.A31.P2.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제2항제2호위원",
+   "owner": "A31.N6",
+   "src": "L009915.A31.P5",
+   "status": "typed",
+   "stem": "□위원",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009915.A31.P2.I2"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제55조행위",
+   "owner": "A56.N1",
+   "src": "L009915.A56.P1",
+   "status": "typed",
+   "stem": "□행위",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009915.A55"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "60일",
+   "owner": "A57.N4",
+   "src": "L009915.A57.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "days": 60,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "건설기술진흥법54조적용배제",
+   "owner": "A63_5.N1",
+   "src": "L009915.A63_5",
+   "status": "typed",
+   "stem": "□적용배제",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001807.A54"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "ext",
+   "name": "사립학교법제3조",
+   "owner": "A63_6.N1",
+   "src": "L009915.A63_6.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L000888.A3"
+    }
+   ]
+  }
+ ]
+}

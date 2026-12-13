@@ -1,0 +1,166 @@
+{
+ "counts": {
+  "ordinal": 1,
+  "typed": 8,
+  "typed_denotes": 1,
+  "typed_generic": 7
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "추정가격5천만원미만",
+   "owner": "A9_2.N1",
+   "src": "L010002.A9_2.P1",
+   "status": "typed",
+   "stem": "추정가격□",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 50000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "예정가격100억미만공사",
+   "owner": "A13.N4",
+   "src": "L010002.A13.P4",
+   "status": "typed",
+   "stem": "예정가격□공사",
+   "values": [
+    {
+     "cmp": "lt",
+     "t": "bound",
+     "v": {
+      "t": "money",
+      "won": 10000000000
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "제3자단가계약",
+   "owner": "A26.N1",
+   "src": "L010002.A26.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10인이상",
+   "owner": "A29.N2",
+   "src": "L010002.A29.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 10,
+      "t": "count",
+      "unit": "인"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "100분의10이상",
+   "owner": "A30.N4",
+   "src": "L010002.A30.P4",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "den": 100,
+      "num": 10,
+      "t": "ratio"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "부정당행위종료후5년경과",
+   "owner": "A31.N7",
+   "src": "L010002.A31.P6",
+   "status": "typed",
+   "stem": "부정당행위종료후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 5
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제31조제1항사유",
+   "owner": "A31_2.N1",
+   "src": "L010002.A31_2.P1",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010002.A31.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "prim",
+   "name": "확정후2년경과",
+   "owner": "A31_5.N1",
+   "src": "L010002.A31_5.P1",
+   "status": "typed",
+   "stem": "확정후□경과",
+   "values": [
+    {
+     "t": "period",
+     "years": 2
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제31조제5항준용",
+   "owner": "A31_5.N2",
+   "src": "L010002.A31_5.P2",
+   "status": "typed",
+   "stem": "□준용",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L010002.A31.P5"
+    }
+   ]
+  }
+ ]
+}

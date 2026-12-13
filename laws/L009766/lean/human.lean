@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L009766
 open Lawlean Lawlean.Sym
 
-opaque «10년» : World → Entity → Prop
-opaque «1개월이내» : World → Entity → Prop
-opaque «2분의1» : World → Entity → Prop
 opaque «개량» : World → Entity → Entity → Prop
 opaque «개조승인받으려함» : World → Entity → Entity → Prop
 opaque «개조승인하려함» : World → Entity → Entity → Prop
@@ -158,7 +155,6 @@ opaque «정비경력증대여/1» : World → Entity → Prop
 opaque «정비조직을인증하려는경우» : World → Entity → Entity → Prop
 opaque «정지사유» : World → Entity → Entity → Prop
 opaque «정하다» : World → Entity → Prop
-opaque «제1항각호해당» : World → Entity → Prop
 opaque «제작자승인검사/1» : World → Entity → Prop
 opaque «제작자승인면제/1» : World → Entity → Prop
 opaque «제작자승인받다/1» : World → Entity → Prop
@@ -224,6 +220,16 @@ opaque «효력정지/1» : World → Entity → Prop
 opaque «효력정지/3» : World → Entity → Entity → Entity → Prop
 opaque «효력정지됨» : World → Entity → Prop
 opaque «흡연/1» : World → Entity → Prop
+
+opaque «□각호해당» : Quantity.Value → World → Entity → Prop
+opaque «□위반파손» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□직무장비사용» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□철도사고등» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+
+opaque «취소사유제1호» : World → Entity → Prop
 
 opaque «철도안전확보필요사항규정» : World → Entity → Prop
 
@@ -405,8 +411,6 @@ opaque «부정한방법» : World → Entity → Entity → Prop
 
 opaque «변경승인미필» : World → Entity → Entity → Prop
 
-opaque «제7조3항위반» : World → Entity → Entity → Prop
-
 opaque «지속유지위반» : World → Entity → Entity → Prop
 
 opaque «중대지장» : World → Entity → Entity → Prop
@@ -420,8 +424,6 @@ opaque «승인취소» : World → Entity → Entity → Prop
 opaque «업무제한정지» : World → Entity → Entity → Prop
 
 opaque «처분기간» : World → Entity → Entity → Prop
-
-opaque «제1호해당» : World → Entity → Prop
 
 opaque «기한» : World → Entity → Entity → Prop
 
@@ -943,8 +945,6 @@ opaque «중대위반제외» : World → Entity → Prop
 
 opaque «동일형식재승인금지» : World → Entity → Entity → Prop
 
-opaque «취소사유제1호» : World → Entity → Prop
-
 opaque «제작자승인» : World → Entity → Entity → Prop
 
 opaque «형식승인철도차량» : World → Entity → Prop
@@ -1000,8 +1000,6 @@ opaque «시정조치불이행» : World → Entity → Prop
 opaque «명령불이행» : World → Entity → Prop
 
 opaque «정지기간제작» : World → Entity → Prop
-
-opaque «제5호해당» : World → Entity → Prop
 
 opaque «기준절차» : World → Entity → Prop
 def «기준절차».delegated : Delegated Unit :=
@@ -1262,8 +1260,6 @@ def «국토교통부령철도사고».delegated : Delegated Unit :=
   { src := "", instrument := "국토교통부령", what := "철도사고 및 중대한 운행장애의 세부 기준" }
 
 opaque «과징금부과» : World → Entity → Prop
-
-opaque «제9조의2적용» : World → Entity → Prop
 
 opaque «인증정비조직» : World → Entity → Prop
 
@@ -1769,8 +1765,6 @@ opaque «경비봉» : World → Entity → Prop
 
 opaque «사전안전교육검사» : World → Entity → Entity → Prop
 
-opaque «제1항직무장비사용» : World → Entity → Entity → Prop
-
 opaque «집행» : World → Entity → Prop
 
 opaque «철도이용자» : World → Entity → Prop
@@ -1794,12 +1788,6 @@ opaque «열차밖» : World → Entity → Entity → Prop
 opaque «위해물품휴대» : World → Entity → Entity → Prop
 
 opaque «운송금지위험물위탁» : World → Entity → Entity → Prop
-
-opaque «제45조명령불응» : World → Entity → Entity → Prop
-
-opaque «제47조금지행위» : World → Entity → Entity → Prop
-
-opaque «제48조금지행위» : World → Entity → Entity → Prop
 
 opaque «보안검색불응» : World → Entity → Prop
 
@@ -1844,8 +1832,6 @@ opaque «발생» : World → Entity → Prop
 opaque «보고방법» : World → Entity → Prop
 def «보고방법».delegated : Delegated Unit :=
   { src := "", instrument := "국토교통부령", what := "보고 방법 및 절차" }
-
-opaque «제1항철도사고등» : World → Entity → Prop
 
 opaque «사고조사» : World → Entity → Entity → Prop
 
@@ -2061,8 +2047,6 @@ opaque «형법공무원적용» : World → Entity → Prop
 
 opaque «범죄» : World → Entity → Prop
 
-opaque «제1항죄» : World → Entity → Entity → Prop
-
 opaque «소훼» : World → Entity → Entity → Prop
 
 opaque «탑승운행중철도차량» : World → Entity → Prop
@@ -2070,8 +2054,6 @@ opaque «탑승운행중철도차량» : World → Entity → Prop
 opaque «탈선충돌파괴» : World → Entity → Entity → Prop
 
 opaque «철도차량운행위험» : World → Entity → Entity → Prop
-
-opaque «제48조1항1호위반파손» : World → Entity → Entity → Prop
 
 opaque «과실범죄» : World → Entity → Entity → Prop
 
@@ -2789,7 +2771,7 @@ def A19.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 유효기간 (x 는 운전면허의 유효기간), 기간 (x 는 기간 (시점에서 시점까지))
-    act := fun w x => ((«유효기간» w x) ∧ (∃ auto3 : Entity, ((«10년» w auto3) ∧ («기간/2» w x auto3)))) }
+    act := fun w x => ((«유효기간» w x) ∧ (∃ auto3 : Entity, ((Quantity.denotes w auto3 (.period { years := 10 })) ∧ («기간/2» w x auto3)))) }
 
 --| 철도안전법 · L009766.A19.P2 · 규범 N2 (obligation)
 --| 국토교통부령 방법 위임
@@ -3510,7 +3492,7 @@ def A26_5.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i, e) => ((«제작자승인지위승계» w x i) ∧ («승계일» w e))
     --| 행위: 신고 (x 가 국토교통부장관에게 사건 e 로 신고함), 국토교통부장관 (x 는 국토교통부장관), 국토교통부령정함
-    act := fun w (x, i, e) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«국토교통부장관» w auto9) ∧ Sym.«상대방» w e auto9)) ∧ Sym.«내용» w e c ∧ («국토교통부령정함» w c e) ∧ («1개월이내» w e))) }
+    act := fun w (x, i, e) => (∃ e c : Entity, ((«신고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto9 : Entity, ((«국토교통부장관» w auto9) ∧ Sym.«상대방» w e auto9)) ∧ Sym.«내용» w e c ∧ («국토교통부령정함» w c e) ∧ (Quantity.denotes w e (.bound .le (.period { months := 1 }))))) }
 
 --| 철도안전법 · L009766.A26_6.P1 · 규범 N1 (obligation)
 --| 판매 전 의무; 판매예정 조건은 시간 제약 암묵적
@@ -3548,7 +3530,7 @@ def A26_7.N1 : NormB (Entity × Entity × Entity) :=
     --| 행위: 승인취소 (x 가 y 의 승인을 취소한 처분), 업무제한정지 (x 가 y 에게 업무의 제한 또는 정지를 명한 처분)
     act := fun w (x, i, e) => (∃ e : Entity, ((«승인취소/1» w e) ∨ («업무제한정지/1» w e)))
     --| 면제: 제1호해당 (x 에 관한 사건이 제1호(거짓 등 부정한 방법)에 해당), 제5호해당 (제5호에 해당함)
-    exempt := fun w (x, i, e) => ((«제1호해당» w i) ∨ («제5호해당» w i)) }
+    exempt := fun w (x, i, e) => ((«□해당» (.ref "L009766.A26_7.P1.I1") w i) ∨ («□해당» (.ref "L009766.A26_7.P1.I5") w i)) }
 
 --| 철도안전법 · L009766.A26_8 · 규범 N1 (constitutive)
 --| mutatis: 안전관리체계를 철도차량 품질관리체계로 읽음
@@ -4173,7 +4155,7 @@ def A38_11.N1 : NormB (Entity) :=
     --| 조건: 과징금부과 (x 에 대한 과징금의 부과·징수)
     cond := fun w x => («과징금부과» w x)
     --| 행위: 제9조의2적용 (제9조의2를 준용한 적용 (mutatis))
-    act := fun w x => («제9조의2적용» w x) }
+    act := fun w x => («□적용» (.ref "L009766.A9_2") w x) }
 
 --| 철도안전법 · L009766.A38_12.P1 · 규범 N1 (obligation)
 --| 일정기간마다 반복 진단; 기간·주행거리 기준은 국토교통부령(위임)
@@ -5091,7 +5073,7 @@ def A48_5.N3 : NormB (Entity × Entity × Entity) :=
     --| 주체: 철도특별사법경찰관리 (x 는 철도특별사법경찰관리)
     subject := fun w (x, e, y) => («철도특별사법경찰관리» w x)
     --| 조건: 제1항직무장비사용 (e 는 제1항에 따른 직무수행 중 직무장비 사용), 직무장비 (x 는 직무장비 (철도안전법 제48조의5제2항)), 사용 (x 가 장비 i 를 사용하는 행위), 가스분사기 (x 는 가스분사기), 가스발사총 (x 는 가스발사총), 전자충격기 (x 는 전자충격기), 위해성 (x 가 사람의 생명이나 신체에 위해를 끼칠 수 있음)
-    cond := fun w (x, e, y) => ((«제1항직무장비사용» w e x) ∧ («직무장비» w y) ∧ («사용/3» w e x y) ∧ ((«가스분사기» w y) ∨ («가스발사총» w y) ∨ («전자충격기» w y)) ∧ (OT.evaluative "사람의 생명이나 신체에 위해를 끼칠 수 있는" "L009766.A48_5.P3" w y))
+    cond := fun w (x, e, y) => ((«□직무장비사용» (.ref "L009766.A48_5.P1") w e x) ∧ («직무장비» w y) ∧ («사용/3» w e x y) ∧ ((«가스분사기» w y) ∨ («가스발사총» w y) ∨ («전자충격기» w y)) ∧ (OT.evaluative "사람의 생명이나 신체에 위해를 끼칠 수 있는" "L009766.A48_5.P3" w y))
     --| 행위: 사전안전교육검사 (x 가 사용 전 필요한 안전교육과 안전검사를 받음)
     act := fun w (x, e, y) => («사전안전교육검사» w x y) }
 
@@ -5189,7 +5171,7 @@ def A61.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 철도운영자등 (x 는 철도운영자등)
     subject := fun w (x, k, e, c) => («철도운영자등» w x)
     --| 조건: 철도사고등 (k 는 철도사고등), 제1항철도사고등 (k 는 제1항에 따른 철도사고등), 발생 (k 가 발생하였다)
-    cond := fun w (x, k, e, c) => ((«철도사고등» w k) ∧ ¬ («제1항철도사고등» w k) ∧ («발생» w k))
+    cond := fun w (x, k, e, c) => ((«철도사고등» w k) ∧ ¬ («□철도사고등» (.ref "L009766.A61.P1") w k) ∧ («발생» w k))
     --| 행위: 사고조사 (사건 e 는 사고 k 의 내용을 조사함), 보고 (x 가 이력 y 를 기관 z 에 보고한다), 국토교통부장관 (x 는 국토교통부장관), 조사결과 (c 는 사고 k 의 조사 결과)
     act := fun w (x, k, e, c) => (∃ s : Entity, ((«사고조사» w s k) ∧ Sym.«행위자» w s x ∧ (∃ e c : Entity, ((«보고/1» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto20 : Entity, ((«국토교통부장관» w auto20) ∧ Sym.«상대방» w e auto20)) ∧ Sym.«내용» w e c ∧ («조사결과» w c k))))) }
 
@@ -5409,7 +5391,7 @@ def A73.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 국토교통부장관 (x 는 국토교통부장관)
     subject := fun w (x, y, e) => («국토교통부장관» w x)
     --| 조건: -
-    cond := fun w (x, y, e) => ((«철도관계기관등» w y) ∧ («제1항각호해당» w x))
+    cond := fun w (x, y, e) => ((«철도관계기관등» w y) ∧ («□각호해당» (.ref "L009766.A73.P1") w x))
     --| 행위: 출입검사 (x 가 사건 e 로 철도관계기관등의 사무소·사업장에 출입하여 질문하거나 서류를 검사하는 행위)
     act := fun w (x, y, e) => (∃ e2 : Entity, ((«출입검사» w e2 y) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 y)) }
 
@@ -5586,7 +5568,7 @@ def A80.N4 : NormB (Entity × Entity) :=
     --| 조건: 열차운행지장 (x 의 행위가 열차운행에 지장을 주었다)
     cond := fun w (x, e) => («열차운행지장» w x)
     --| 행위: 가중 (x 의 형을 y 만큼 가중한다)
-    act := fun w (x, e) => (∃ auto26 : Entity, ((«2분의1» w auto26) ∧ («가중» w x auto26))) }
+    act := fun w (x, e) => (∃ auto26 : Entity, ((Quantity.denotes w auto26 (.ratio (mkRat 1 2))) ∧ («가중» w x auto26))) }
 
 --| 철도안전법 · L009766.A81 · 규범 N1 (declaration)
 --| 행위자 z 를 벌하는 것과 별도로 법인 또는 개인 x 에게도 벌금형을 과함. 위반행위 조문 범위는 참조 목록 기준
@@ -6160,7 +6142,7 @@ def A78.P1 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 부과 요건: 제1항죄 (사건 k 는 사람이 탑승하여 운행 중인 철도차량에 불을 놓아 소훼하거나 탈선·충돌·파괴하는 제78조제1항의 죄에 해당하는 행위이다)
-    trigger := fun w x => (∃ k : Entity, («제1항죄» w x k))
+    trigger := fun w x => (∃ k : Entity, («□죄» (.ref "L009766.A78.P1") w x k))
     capOk := fun w x m => True
     violates := [] }
 
@@ -6170,9 +6152,10 @@ def A78.P2 : SanctionB :=
     --| 주체: 사람 (x 는 사람 (자연인). 생존한 동안 권리와 의무의 주체 (민법 제3조; 헌법 이하 모든 층이 쓰므로 공통층에 둔다))
     subject := fun w x => («사람» w x)
     --| 부과 요건: 제48조1항1호위반파손 (x 가 제48조제1항제1호를 위반하여 철도시설 또는 철도차량을 파손한 사건 k)
-    trigger := fun w x => (∃ k : Entity, («제48조1항1호위반파손» w x k))
+    trigger := fun w x => (∃ k : Entity, («□위반파손» (.ref "L009766.A48.P1.I1") w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 100000000))), ("징역", (.bound .le (.period { years := 10 })))] }
 
 --| 철도안전법 · L009766.A78.P3 · 형벌 (필수, 법원)
 def A78.P3 : SanctionB :=
@@ -6182,7 +6165,8 @@ def A78.P3 : SanctionB :=
     --| 부과 요건: 과실범죄 (x 가 과실로 범죄 k 를 저지른다)
     trigger := fun w x => (∃ k : Entity, («과실범죄» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 철도안전법 · L009766.A78.P4 · 과태료 (필수, 법원)
 def A78.P4 : SanctionB :=
@@ -6192,7 +6176,8 @@ def A78.P4 : SanctionB :=
     --| 부과 요건: 과실범죄 (x 가 과실로 범죄 k 를 저지른다)
     trigger := fun w x => (∃ k : Entity, («과실범죄» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000)))] }
 
 --| 철도안전법 · L009766.A78.P5 · 형벌 (필수, 법원)
 def A78.P5 : SanctionB :=
@@ -6202,7 +6187,8 @@ def A78.P5 : SanctionB :=
     --| 부과 요건: 업무과실범죄 (x 가 업무상 과실 또는 중대한 과실로 범죄 k 를 저지른다)
     trigger := fun w x => (∃ k : Entity, («업무과실범죄» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 철도안전법 · L009766.A78.P6 · 형벌 (필수, 법원)
 def A78.P6 : SanctionB :=
@@ -6212,7 +6198,8 @@ def A78.P6 : SanctionB :=
     --| 부과 요건: 업무과실범죄 (x 가 업무상 과실 또는 중대한 과실로 범죄 k 를 저지른다)
     trigger := fun w x => (∃ k : Entity, («업무과실범죄» w x k))
     capOk := fun w x m => True
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 20000000))), ("징역", (.bound .le (.period { years := 2 })))] }
 
 --| 철도안전법 · L009766 · 형벌 (필수, 법원)
 def A79.P1 : SanctionB :=
@@ -6232,7 +6219,8 @@ def A80.P3 : SanctionB :=
     --| 부과 요건: 사상자이르게함 (x 가 사건 e 로 사람 y 를 사망에 이르게 하였다)
     trigger := fun w x => (∃ e : Entity, («사상자이르게함» w x e))
     capOk := fun w x m => (True → m ≤ 0)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .ge (.period { years := 7 })))] }
 
 --| 철도안전법 · L009766.A80.P5 · 형벌 (필수, 법원)
 def A80.P5 : SanctionB :=
@@ -6242,7 +6230,8 @@ def A80.P5 : SanctionB :=
     --| 부과 요건: 사상이르게함 (x 가 사건 e 로 사람을 사상에 이르게 하였다)
     trigger := fun w x => (∃ e : Entity, («사상이르게함» w x e))
     capOk := fun w x m => (True → m ≤ 5000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("징역", (.bound .le (.period { years := 5 })))] }
 
 --| 철도안전법 · L009766.A82.P1 · 과태료 (필수, 국토교통부장관)
 def A82.P1 : SanctionB :=

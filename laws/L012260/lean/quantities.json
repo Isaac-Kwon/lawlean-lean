@@ -1,0 +1,75 @@
+{
+ "counts": {
+  "index": 1,
+  "typed": 2,
+  "typed_generic": 2,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "11명이상15명이하",
+   "owner": "A8.N2",
+   "src": "L012260.A8.P2",
+   "status": "typed",
+   "stem": "□□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "n": 11,
+      "t": "count",
+      "unit": "명"
+     }
+    },
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "n": 15,
+      "t": "count",
+      "unit": "명"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "제5항제2호심의의결결과",
+   "owner": "A8.N16",
+   "src": "L012260.A8.P6",
+   "status": "typed",
+   "stem": "□심의의결결과",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L012260.A8.P5.I2"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "2매이상",
+   "owner": "A9.N4",
+   "reason": "digits not understood: '2'",
+   "src": "L012260.A9.P3",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "수5",
+   "owner": "A16.N2",
+   "src": "L012260.A16.P2",
+   "status": "index"
+  }
+ ]
+}

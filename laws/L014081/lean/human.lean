@@ -33,13 +33,16 @@ opaque «위원» : World → Entity → Entity → Prop
 opaque «위원장» : World → Entity → Entity → Prop
 opaque «인력수급원활» : World → Entity → Prop
 opaque «임명위촉» : World → Entity → Entity → Prop
-opaque «재적위원3분의1이상요구/1» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «지명» : World → Entity → Entity → Prop
 opaque «지속수행» : World → Entity → Prop
 opaque «처우개선/1» : World → Entity → Prop
 opaque «통합대응필요» : World → Entity → Prop
 opaque «평가실시/1» : World → Entity → Prop
+
+opaque «□요청받음» : Quantity.Value → World → Entity → Entity → Prop
+opaque «재적위원□요구» : Quantity.Value → World → Entity → Entity → Prop
+opaque «재적위원□요구/1.1» : Quantity.Value → World → Entity → Prop
 
 --| 필수업무 지정 및 종사자 보호ㆍ지원에 관한 법률 · L014081 · 정의 «재난»
 opaque «재난» : World → Entity → Prop
@@ -131,8 +134,6 @@ opaque «시장군수구청장» : World → Entity → Prop
 opaque «소집» : World → Entity → Entity → Prop
 
 opaque «대규모재난발생» : World → Entity → Entity → Prop
-
-opaque «재적위원3분의1이상요구» : World → Entity → Entity → Prop
 
 opaque «구성운영사항» : World → Entity → Prop
 def «구성운영사항».delegated : Delegated Unit :=
@@ -257,8 +258,6 @@ opaque «제공» : World → Entity → Entity → Prop
 opaque «자료정보» : World → Entity → Prop
 
 opaque «관계기관장» : World → Entity → Prop
-
-opaque «제1항요청받음» : World → Entity → Entity → Prop
 
 --| 필수업무 지정 및 종사자 보호ㆍ지원에 관한 법률 · L014081.A10.P1 · 정의 «시도위원회위원장»
 def «시도위원회위원장» : World → Entity → Prop :=
@@ -467,7 +466,7 @@ def A8.N6 : NormB (Entity × Entity × Entity) :=
     --| 주체: -
     subject := fun w (m, x, a) => («위원장» w m x)
     --| 조건: 소집사유 (x 는 위원회 회의 소집 사유에 해당하는 사건이다), 대규모재난발생 (i 지역에 재난 및 안전관리 기본법 제14조에 따른 대규모재난이 발생함), 재적위원3분의1이상요구 (x 지역위원회의 재적위원 3분의 1 이상이 소집을 요구함), 위원장필요인정 (위원장이 필요하다고 인정하는 경우 (불확정 개념))
-    cond := fun w (m, x, a) => ((«소집사유» w a) ∧ ((«대규모재난발생/1» w a) ∨ («재적위원3분의1이상요구» w a x) ∨ (OT.evaluative "필요하다고 인정하는 경우" "L014081.A10.P2.I3" w a)))
+    cond := fun w (m, x, a) => ((«소집사유» w a) ∧ ((«대규모재난발생/1» w a) ∨ («재적위원□요구» (.bound .ge (.ratio (mkRat 1 3))) w a x) ∨ (OT.evaluative "필요하다고 인정하는 경우" "L014081.A10.P2.I3" w a)))
     --| 행위: 소집 (e 는 사건 e 에서 위원장이 지역위원회를 소집함 (행위자 e, 대상 x))
     act := fun w (m, x, a) => (∃ e : Entity, ((«소집/1» w e) ∧ Sym.«행위자» w e m ∧ Sym.«대상» w e x)) }
 
@@ -537,7 +536,7 @@ def A10.N3 : NormB (Entity × Entity) :=
     --| 주체: 지역위원회 (x 는 지역위원회)
     subject := fun w (x, i) => («지역위원회» w x)
     --| 조건: 대규모재난발생 (i 지역에 재난 및 안전관리 기본법 제14조에 따른 대규모재난이 발생함), 재적위원3분의1이상요구 (x 지역위원회의 재적위원 3분의 1 이상이 소집을 요구함), 위원장필요인정 (위원장이 필요하다고 인정하는 경우 (불확정 개념))
-    cond := fun w (x, i) => ((«대규모재난발생» w i x) ∨ («재적위원3분의1이상요구/1» w x) ∨ (OT.evaluative "필요하다고 인정하는 경우" "L014081.A10.P2.I3" w x))
+    cond := fun w (x, i) => ((«대규모재난발생» w i x) ∨ («재적위원□요구/1.1» (.bound .ge (.ratio (mkRat 1 3))) w x) ∨ (OT.evaluative "필요하다고 인정하는 경우" "L014081.A10.P2.I3" w x))
     --| 행위: 소집 (e 는 사건 e 에서 위원장이 지역위원회를 소집함 (행위자 e, 대상 x))
     act := fun w (x, i) => (∃ e : Entity, ((«소집/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e x)) }
 
@@ -742,7 +741,7 @@ def A15.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L014081.A15.P2"
     kind := .obligation
     --| 주체: 제1항요청받음 (개체 x 가 제1항에 따라 사건 a 로 자료·정보 제공을 요청받음)
-    subject := fun w (x, e, a) => («제1항요청받음» w x a)
+    subject := fun w (x, e, a) => («□요청받음» (.ref "L014081.A15.P1") w x a)
     --| 조건: 정당한사유 (x 에게 정당한 사유가 있음)
     cond := fun w (x, e, a) => ¬ (OT.evaluative "정당한 사유" "L014081.A15.P2" w x)
     --| 행위: 제공 (사건 e 는 개체 y 가 자료·정보를 제공하는 행위)

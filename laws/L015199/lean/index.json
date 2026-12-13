@@ -7,16 +7,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 141,
+    "end": 143,
     "file": "laws/L015199/lean/human.lean",
-    "start": 131
+    "start": 133
    },
    "name": "Lawlean.Sym.L015199.A1.N1",
    "norm_id": "A1.N1",
    "pure": {
-    "end": 134,
+    "end": 136,
     "file": "laws/L015199/lean/pure.lean",
-    "start": 129
+    "start": 131
    }
   },
   {
@@ -27,16 +27,16 @@
     "constant_arg": 1
    },
    "human": {
-    "end": 153,
+    "end": 155,
     "file": "laws/L015199/lean/human.lean",
-    "start": 143
+    "start": 145
    },
    "name": "Lawlean.Sym.L015199.A3.N1",
    "norm_id": "A3.N1",
    "pure": {
-    "end": 141,
+    "end": 143,
     "file": "laws/L015199/lean/pure.lean",
-    "start": 136
+    "start": 138
    }
   },
   {
@@ -47,16 +47,16 @@
     "shadow": 1
    },
    "human": {
-    "end": 165,
+    "end": 167,
     "file": "laws/L015199/lean/human.lean",
-    "start": 155
+    "start": 157
    },
    "name": "Lawlean.Sym.L015199.A4.N1",
    "norm_id": "A4.N1",
    "pure": {
-    "end": 148,
+    "end": 150,
     "file": "laws/L015199/lean/pure.lean",
-    "start": 143
+    "start": 145
    }
   },
   {
@@ -66,16 +66,16 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 177,
+    "end": 179,
     "file": "laws/L015199/lean/human.lean",
-    "start": 167
+    "start": 169
    },
    "name": "Lawlean.Sym.L015199.A5.N1",
    "norm_id": "A5.N1",
    "pure": {
-    "end": 155,
+    "end": 157,
     "file": "laws/L015199/lean/pure.lean",
-    "start": 150
+    "start": 152
    }
   },
   {
@@ -84,46 +84,390 @@
     "auto_declared": 1
    },
    "human": {
-    "end": 191,
+    "end": 193,
     "file": "laws/L015199/lean/human.lean",
-    "start": 179
+    "start": 181
    },
    "name": "Lawlean.Sym.L015199.A6.N1",
    "norm_id": "A6.N1",
    "pure": {
-    "end": 163,
+    "end": 165,
     "file": "laws/L015199/lean/pure.lean",
-    "start": 157
+    "start": 159
    }
   },
   {
    "article": "L015199.A2",
    "human": {
-    "end": 129,
+    "end": 131,
     "file": "laws/L015199/lean/human.lean",
-    "start": 127
+    "start": 129
    },
    "name": "Lawlean.Sym.L015199.긴급조치피해자",
    "pure": {
-    "end": 127,
+    "end": 129,
     "file": "laws/L015199/lean/pure.lean",
-    "start": 126
+    "start": 128
    }
   },
   {
    "article": "L015199.A2",
    "human": {
-    "end": 125,
+    "end": 127,
     "file": "laws/L015199/lean/human.lean",
-    "start": 123
+    "start": 125
    },
    "name": "Lawlean.Sym.L015199.유신헌법",
    "pure": {
-    "end": 124,
+    "end": 126,
     "file": "laws/L015199/lean/pure.lean",
-    "start": 123
+    "start": 125
    }
   }
  ],
- "schema": "lawlean.lean_index/v1"
+ "schema": "lawlean.lean_index/v1",
+ "symbols": {
+  "가족": {
+   "decl": "81 81",
+   "uses": [
+    "A3.N1 subject 141 151"
+   ]
+  },
+  "검사": {
+   "decl": "107 107",
+   "uses": []
+  },
+  "과거사청산": {
+   "decl": "45 45",
+   "uses": [
+    "A1.N1 act 136 143"
+   ]
+  },
+  "관계없음": {
+   "uses": [
+    "A4.N1 act 150 167"
+   ]
+  },
+  "구속": {
+   "decl": "53 53",
+   "uses": []
+  },
+  "국가": {
+   "decl": "79 79",
+   "uses": []
+  },
+  "국가배상청구": {
+   "decl": "113 113",
+   "uses": []
+  },
+  "국가배상청구/1": {
+   "decl": "10 10",
+   "uses": [
+    "A4.N1 act 150 167",
+    "A5.N1 cond 156 177"
+   ]
+  },
+  "국가배상청구권": {
+   "decl": "41 41",
+   "uses": []
+  },
+  "국가배상청구소송": {
+   "decl": "99 99",
+   "uses": [
+    "A3.N1 cond 142 153"
+   ]
+  },
+  "기각확정판결": {
+   "decl": "101 101",
+   "uses": [
+    "A3.N1 cond 142 153"
+   ]
+  },
+  "기본권회복": {
+   "decl": "43 43",
+   "uses": [
+    "A1.N1 act 136 143"
+   ]
+  },
+  "긴급조치": {
+   "decl": "97 97",
+   "uses": [
+    "긴급조치피해자 - 129 131"
+   ]
+  },
+  "긴급조치발령": {
+   "decl": "29 29",
+   "uses": []
+  },
+  "긴급조치위반": {
+   "decl": "69 69",
+   "uses": []
+  },
+  "긴급조치적용": {
+   "decl": "31 31",
+   "uses": []
+  },
+  "긴급조치집행": {
+   "decl": "33 33",
+   "uses": []
+  },
+  "긴급조치피해자": {
+   "decl": "128 130",
+   "uses": [
+    "A3.N1 subject 141 151",
+    "A4.N1 subject 148 163"
+   ]
+  },
+  "긴급조치피해자가족": {
+   "decl": "111 111",
+   "uses": [
+    "A4.N1 subject 148 163"
+   ]
+  },
+  "내용": {
+   "uses": [
+    "A3.N1 act 143 155"
+   ]
+  },
+  "대상": {
+   "uses": [
+    "A3.N1 act 143 155",
+    "A5.N1 cond 156 177"
+   ]
+  },
+  "대한민국헌법": {
+   "decl": "63 63",
+   "uses": [
+    "유신헌법 - 126 127"
+   ]
+  },
+  "면소판결": {
+   "decl": "61 61",
+   "uses": []
+  },
+  "무죄판결": {
+   "decl": "109 109",
+   "uses": []
+  },
+  "무효": {
+   "decl": "25 25",
+   "uses": []
+  },
+  "민사재심": {
+   "decl": "103 103",
+   "uses": []
+  },
+  "민사재심특례": {
+   "decl": "37 37",
+   "uses": [
+    "A1.N1 act 136 143"
+   ]
+  },
+  "법": {
+   "decl": "11 11",
+   "uses": [
+    "A1.N1 subject 134 139"
+   ]
+  },
+  "법치국가구현": {
+   "decl": "47 47",
+   "uses": [
+    "A1.N1 act 136 143"
+   ]
+  },
+  "사람": {
+   "decl": "49 49",
+   "uses": []
+  },
+  "선고유예": {
+   "decl": "59 59",
+   "uses": []
+  },
+  "선고유예면소판결": {
+   "decl": "73 73",
+   "uses": []
+  },
+  "소": {
+   "decl": "87 87",
+   "uses": []
+  },
+  "소송": {
+   "decl": "85 85",
+   "uses": []
+  },
+  "수색": {
+   "decl": "57 57",
+   "uses": []
+  },
+  "시행일": {
+   "decl": "119 119",
+   "uses": []
+  },
+  "시행후3년이내": {
+   "decl": "19 19",
+   "uses": [
+    "A5.N1 act 157 179"
+   ]
+  },
+  "시행후□": {
+   "decl": "19 19",
+   "uses": [
+    "A5.N1 act 157 179"
+   ]
+  },
+  "압수": {
+   "decl": "55 55",
+   "uses": []
+  },
+  "위법확인": {
+   "decl": "35 35",
+   "uses": [
+    "A1.N1 act 136 143"
+   ]
+  },
+  "유신헌법": {
+   "decl": "125 126",
+   "uses": []
+  },
+  "유죄확정판결": {
+   "decl": "71 71",
+   "uses": []
+  },
+  "이": {
+   "decl": "12 12",
+   "uses": [
+    "A1.N1 subject 134 139"
+   ]
+  },
+  "재심": {
+   "decl": "95 95",
+   "uses": [
+    "A6.N1 cond 163 189"
+   ]
+  },
+  "재심의소": {
+   "decl": "13 13",
+   "uses": [
+    "A3.N1 act 143 155"
+   ]
+  },
+  "재심의소제기": {
+   "decl": "117 117",
+   "uses": [
+    "A5.N1 cond 156 177"
+   ]
+  },
+  "재심청구인": {
+   "decl": "14 14",
+   "uses": [
+    "A5.N1 subject 155 175"
+   ]
+  },
+  "적용": {
+   "decl": "15 15",
+   "uses": [
+    "A6.N1 act 164 191"
+   ]
+  },
+  "전부개정1972": {
+   "decl": "65 65",
+   "uses": [
+    "유신헌법 - 126 127"
+   ]
+  },
+  "전부개정1980이전": {
+   "decl": "67 67",
+   "uses": [
+    "유신헌법 - 126 127"
+   ]
+  },
+  "제기": {
+   "decl": "16 16",
+   "uses": [
+    "A3.N1 act 143 155"
+   ]
+  },
+  "준용대상": {
+   "decl": "121 121",
+   "uses": [
+    "A6.N1 act 164 191"
+   ]
+  },
+  "집행": {
+   "decl": "27 27",
+   "uses": []
+  },
+  "청구": {
+   "decl": "89 89",
+   "uses": []
+  },
+  "청산": {
+   "decl": "23 23",
+   "uses": []
+  },
+  "체포": {
+   "decl": "51 51",
+   "uses": []
+  },
+  "특별법규정": {
+   "decl": "123 123",
+   "uses": [
+    "A6.N1 act 164 191",
+    "A6.N1 exempt 165 193"
+   ]
+  },
+  "특별재심사유시점/1": {
+   "decl": "17 17",
+   "uses": [
+    "A3.N1 cond 142 153"
+   ]
+  },
+  "판결": {
+   "decl": "91 91",
+   "uses": []
+  },
+  "피해자": {
+   "decl": "83 83",
+   "uses": [
+    "긴급조치피해자 - 129 131"
+   ]
+  },
+  "행위": {
+   "decl": "21 21",
+   "uses": []
+  },
+  "행위자": {
+   "uses": [
+    "A3.N1 act 143 155",
+    "A4.N1 act 150 167",
+    "A5.N1 cond 156 177"
+   ]
+  },
+  "형": {
+   "decl": "105 105",
+   "uses": []
+  },
+  "형사불이익": {
+   "decl": "75 75",
+   "uses": []
+  },
+  "형사재심무죄미수": {
+   "decl": "39 39",
+   "uses": []
+  },
+  "형사재심무죄판결유무": {
+   "decl": "115 115",
+   "uses": [
+    "A4.N1 act 150 167"
+   ]
+  },
+  "형제자매": {
+   "decl": "77 77",
+   "uses": []
+  },
+  "확정판결": {
+   "decl": "93 93",
+   "uses": []
+  }
+ }
 }

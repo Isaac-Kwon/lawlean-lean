@@ -1,0 +1,255 @@
+{
+ "counts": {
+  "index": 1,
+  "ordinal": 6,
+  "typed": 10,
+  "typed_age": 2,
+  "typed_denotes": 2,
+  "typed_generic": 3,
+  "typed_span": 3
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "4년",
+   "owner": "A6.N1",
+   "src": "L001372.A6.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "period",
+     "years": 4
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "undeclared",
+   "name": "65세",
+   "owner": "A6.N2",
+   "src": "L001372.A6.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "age",
+     "years": 65
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "age",
+   "kind": "undeclared",
+   "name": "70세",
+   "owner": "A6.N2",
+   "src": "L001372.A6.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "t": "age",
+     "years": 70
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "심의사항8",
+   "owner": "A13_2.N1",
+   "src": "L001372.A13_2",
+   "status": "index"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "4급이상공무원",
+   "owner": "A18.N1",
+   "src": "L001372.A18.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5급공무원",
+   "owner": "A18.N2",
+   "src": "L001372.A18.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "6급이하공무원",
+   "owner": "A18.N3",
+   "src": "L001372.A18.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "kind": "prim",
+   "name": "5급이상직원",
+   "owner": "A18_2.N2",
+   "src": "L001372.A18_2.P2",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "10일이내",
+   "owner": "A32_2.N2",
+   "src": "L001372.A32_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 10,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "도달후3개월이내",
+   "owner": "A36.N1",
+   "src": "L001372.A36.P1",
+   "status": "typed",
+   "stem": "도달후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "timely",
+   "name": "도달후1개월이내",
+   "owner": "A36.N2",
+   "src": "L001372.A36.P2",
+   "status": "typed",
+   "stem": "도달후□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 1,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "timely",
+   "name": "2개월이내",
+   "owner": "A38.N4",
+   "src": "L001372.A38.P3",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 2,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "90일이내",
+   "owner": "A44.N1",
+   "src": "L001372.A44.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 90,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "span",
+   "kind": "ot",
+   "name": "180일이내",
+   "owner": "A44.N1",
+   "src": "L001372.A44.P1",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 180,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제1항기간",
+   "owner": "A44.N2",
+   "src": "L001372.A44.P2",
+   "status": "typed",
+   "stem": "□기간",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L001372.A44.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "timely",
+   "name": "제3개월이내",
+   "owner": "A46.N5",
+   "src": "L001372.A46.P3",
+   "status": "ordinal"
+  },
+  {
+   "arity": 2,
+   "kind": "timely",
+   "name": "제7일이내",
+   "owner": "A46.N6",
+   "src": "L001372.A46.P4",
+   "status": "ordinal"
+  }
+ ]
+}

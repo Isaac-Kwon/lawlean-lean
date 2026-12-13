@@ -59,7 +59,6 @@ opaque «재외공관장» : World → Entity → Prop
 opaque «재판부» : World → Entity → Prop
 opaque «재판장/1» : World → Entity → Prop
 opaque «적용요청/1» : World → Entity → Prop
-opaque «제1항에따른변호사» : World → Entity → Prop
 opaque «제출/1» : World → Entity → Prop
 opaque «증표제시/1» : World → Entity → Prop
 opaque «지역권익보호기관설치/3» : World → Entity → Entity → Entity → Prop
@@ -90,6 +89,10 @@ opaque «확인서발급/1» : World → Entity → Prop
 opaque «확인서발급사항» : World → Entity → Prop
 opaque «활용권고받음/1» : World → Entity → Prop
 opaque «활용실적제출/1» : World → Entity → Prop
+
+opaque «□업무» : Quantity.Value → World → Entity → Prop
+opaque «□에따른변호사» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
 
 opaque «예방» : World → Entity → Prop
 
@@ -232,8 +235,6 @@ opaque «부위원장» : World → Entity → Entity → Prop
 opaque «위촉위원» : World → Entity → Prop
 
 opaque «임기» : World → Entity → Entity → Prop
-
-opaque «3년» : World → Entity → Prop
 
 opaque «연임» : World → Entity → Prop
 
@@ -765,8 +766,6 @@ opaque «업무수행» : World → Entity → Entity → Prop
 
 opaque «지원시설의장» : World → Entity → Prop
 
-opaque «제34조업무» : World → Entity → Prop
-
 opaque «취소» : World → Entity → Prop
 
 opaque «이행» : World → Entity → Entity → Prop
@@ -846,10 +845,6 @@ opaque «기간» : World → Entity → Prop
 opaque «해제» : World → Entity → Prop
 
 opaque «강제퇴거명령서집행» : World → Entity → Prop
-
-opaque «출입국관리법25조의2적용» : World → Entity → Prop
-
-opaque «출입국관리법46조의2적용» : World → Entity → Prop
 
 opaque «공소청» : World → Entity → Prop
 
@@ -1378,7 +1373,7 @@ def A9.N8 : NormB (Entity) :=
     --| 조건: -
     cond := fun w y => True
     --| 행위: 임기 (x 의 임기는 기간 y 이다), 3년 (x 는 3년이라는 기간)
-    act := fun w y => (∃ d : Entity, ((«임기» w y d) ∧ («3년» w d))) }
+    act := fun w y => (∃ d : Entity, ((«임기» w y d) ∧ (Quantity.denotes w d (.period { years := 3 })))) }
 
 --| 인신매매등방지 및 피해자보호 등에 관한 법률 · L014071.A9.P3 · 규범 N9 (permission)
 --| 한 차례만 허용 — 연임 횟수 상한은 act 에 포함하지 않음
@@ -1388,7 +1383,7 @@ def A9.N9 : NormB (Entity) :=
     --| 주체: 위촉위원 (x 는 전문가로서 위원장이 위촉한 위원)
     subject := fun w y => («위촉위원» w y)
     --| 조건: 임기 (x 의 임기는 기간 y 이다), 3년 (x 는 3년이라는 기간)
-    cond := fun w y => (∃ d : Entity, ((«임기» w y d) ∧ («3년» w d)))
+    cond := fun w y => (∃ d : Entity, ((«임기» w y d) ∧ (Quantity.denotes w d (.period { years := 3 }))))
     --| 행위: 연임 (x 는 연임한 위원)
     act := fun w y => («연임» w y)
     --| 면제: 연임 (x 는 연임한 위원)
@@ -1635,7 +1630,7 @@ def A16.N2 : NormB (Entity) :=
   { src := "L014071.A16.P2"
     kind := .declaration
     --| 주체: -
-    subject := fun w x => («제1항에따른변호사» w x)
+    subject := fun w x => («□에따른변호사» (.ref "L014071.A16.P1") w x)
     --| 조건: -
     cond := fun w x => True
     --| 행위: 준용특례 (x 에 대해 성폭력범죄특례법 제27조제2항부터 제6항까지를 준용함(치환 적용))
@@ -2317,7 +2312,7 @@ def A35.N1 : NormB (Entity × Entity × Entity) :=
     --| 주체: 지원시설의장 (x 는 지원시설의 장)
     subject := fun w (x, y, e) => («지원시설의장» w x)
     --| 조건: 피해자등 (인신매매등 피해자 및 그 가족 등 법이 정한 자), 의사반대 (x 가 피해자등 y 의 밝힌 의사에 반하는 상황), 제34조업무 (e 는 지원시설의 업무 (제34조))
-    cond := fun w (x, y, e) => ((«피해자등» w y) ∧ («의사반대» w x y) ∧ («제34조업무» w e) ∧ («수행» w e x))
+    cond := fun w (x, y, e) => ((«피해자등» w y) ∧ («의사반대» w x y) ∧ («□업무» (.ref "L014071.A34") w e) ∧ («수행» w e x))
     --| 행위: 업무수행 (x 가 제34조 업무 e 를 수행하는 사건)
     act := fun w (x, y, e) => ¬ («업무수행» w x e) }
 
@@ -2430,7 +2425,7 @@ def A43.N1 : NormB (Entity) :=
     --| 조건: -
     cond := fun w x => True
     --| 행위: 강제퇴거명령서집행 (x 에 대한 강제퇴거명령서 집행), 출입국관리법25조의2적용 (출입국관리법 제25조의2 특칙을 적용받는 관계), 출입국관리법46조의2적용 (출입국관리법 제46조의2 특칙을 적용받는 관계)
-    act := fun w x => ((«강제퇴거명령서집행» w x) ∧ («출입국관리법25조의2적용» w x) ∧ («출입국관리법46조의2적용» w x)) }
+    act := fun w x => ((«강제퇴거명령서집행» w x) ∧ («□적용» (.ref "L001707.A25_2") w x) ∧ («□적용» (.ref "L001707.A46_2") w x)) }
 
 --| 인신매매등방지 및 피해자보호 등에 관한 법률 · L014071.A44.P1 · 규범 N1 (obligation)
 --| 조건의 '면담 또는 조사' 는 사실확인 술어에 포함

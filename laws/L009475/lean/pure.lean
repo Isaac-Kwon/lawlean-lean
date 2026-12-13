@@ -17,6 +17,9 @@ opaque Jajangjakdongjiroe : World → Entity → Prop
 opaque Jangchigyeolhap4 : World → Entity → Entity → Entity → Entity → Prop
 opaque Tamjijakeop : World → Entity → Entity → Prop
 
+opaque QYogeonmibi : Quantity.Value → World → Entity → Prop
+opaque Je4QWiban : Quantity.Value → World → Entity → Prop
+
 opaque Mokjeokgyujeong : World → Entity → Prop
 
 opaque Haengwi : World → Entity → Prop
@@ -105,8 +108,6 @@ opaque Gyeonggyepyoji : World → Entity → Prop
 
 opaque Jiroeseolchi : World → Entity → Entity → Prop
 
-opaque Je3jo3hoyogeonmibi : World → Entity → Prop
-
 opaque Gamsijeopgeunchadanjochi : World → Entity → Entity → Prop
 
 opaque Danseomyeonjeyogeon : World → Entity → Entity → Prop
@@ -158,8 +159,6 @@ opaque Yugijingyeok : World → Entity → Prop
 opaque Beolgeum : World → Entity → Prop
 
 opaque Geumjimugisayong : World → Entity → Prop
-
-opaque Je4je5jowiban : World → Entity → Prop
 
 opaque Salhae : World → Entity → Entity → Prop
 
@@ -228,7 +227,7 @@ def A7.N2 : NormB (Entity × Entity × Entity) :=
   { src := "L009475.A7.P2"
     kind := .obligation
     subject := fun w (x, w', z) => ((Gunbudaejang w x) ∧ (Gwanhal w x z))
-    cond := fun w (x, w', z) => ((Jiroeseolchi w z w') ∧ (Daeinjiroe w w') ∧ ¬ (Wongyeoktubaljiroe w w') ∧ (Je3jo3hoyogeonmibi w w'))
+    cond := fun w (x, w', z) => ((Jiroeseolchi w z w') ∧ (Daeinjiroe w w') ∧ ¬ (Wongyeoktubaljiroe w w') ∧ (QYogeonmibi (.ref "L009475.A3.I3") w w'))
     act := fun w (x, w', z) => (∃ e : Entity, ((Gamsijeopgeunchadanjochi w e z) ∧ Sym.Actor w e x ∧ Sym.Object w e z))
     exempt := fun w (x, w', z) => (Danseomyeonjeyogeon w w' z) }
 
@@ -291,21 +290,21 @@ def A9.N3 : NormB (Entity × Entity) :=
 def A10.N2 : NormB (Entity × Entity) :=
   { src := "L009475.A10.P1.I1"
     kind := .obligation
-    subject := fun w (x, p) => ((Saram w x) ∧ ((Geumjimugisayong w x) ∨ (Je4je5jowiban w x)))
+    subject := fun w (x, p) => ((Saram w x) ∧ ((Geumjimugisayong w x) ∨ (Je4QWiban (.ref "L009475.A5") w x)))
     cond := fun w (x, p) => ((Saram w p) ∧ (Salhae w x p))
     act := fun w (x, p) => ((Sahyeong w x) ∨ (Hyeong w x)) }
 
 def A10.N3 : NormB (Entity × Entity) :=
   { src := "L009475.A10.P1.I2"
     kind := .obligation
-    subject := fun w (x, p) => ((Saram w x) ∧ ((Geumjimugisayong w x) ∨ (Je4je5jowiban w x)))
+    subject := fun w (x, p) => ((Saram w x) ∧ ((Geumjimugisayong w x) ∨ (Je4QWiban (.ref "L009475.A5") w x)))
     cond := fun w (x, p) => ((Saram w p) ∧ (Sanghaesamang w x p))
     act := fun w (x, p) => (Yugijingyeok w x) }
 
 def A10.N4 : NormB (Entity × Entity) :=
   { src := "L009475.A10.P1.I3"
     kind := .obligation
-    subject := fun w (x, p) => ((Saram w x) ∧ ((Geumjimugisayong w x) ∨ (Je4je5jowiban w x)))
+    subject := fun w (x, p) => ((Saram w x) ∧ ((Geumjimugisayong w x) ∨ (Je4QWiban (.ref "L009475.A5") w x)))
     cond := fun w (x, p) => ((Saram w p) ∧ (Sanghae w x p))
     act := fun w (x, p) => (Jingyeok w x) }
 

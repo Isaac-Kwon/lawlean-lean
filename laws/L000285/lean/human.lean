@@ -55,7 +55,6 @@ opaque «임원결격» : World → Entity → Prop
 opaque «전기공사관리» : World → Entity → Prop
 opaque «전기공사업자» : World → Entity → Prop
 opaque «정함» : World → Entity → Entity → Prop
-opaque «제2조제9호» : World → Entity → Prop
 opaque «제한경우» : World → Entity → Prop
 opaque «지정취소/2» : World → Entity → Entity → Prop
 opaque «징수» : World → Entity → Entity → Prop
@@ -64,6 +63,9 @@ opaque «표시/1» : World → Entity → Prop
 opaque «표지게시/1» : World → Entity → Prop
 opaque «표지판설치/1» : World → Entity → Prop
 opaque «협조» : World → Entity → Prop
+
+opaque «□죄» : Quantity.Value → World → Entity → Entity → Prop
+opaque «등록후□미경과» : Quantity.Value → World → Entity → Prop
 
 opaque «전기공사업» : World → Entity → Prop
 
@@ -128,8 +130,6 @@ def «기후에너지환경부령».delegated : Delegated Unit :=
 opaque «기술능력자본금충족» : World → Entity → Entity → Prop
 def «기술능력자본금충족».delegated : Delegated Unit :=
   { src := "L000285.A4.P2", instrument := "대통령령", what := "기술능력 및 자본금 등" }
-
-opaque «등록후5년미경과» : World → Entity → Prop
 
 opaque «신고기간경과» : World → Entity → Entity → Prop
 def «신고기간경과».delegated : Delegated Unit :=
@@ -778,8 +778,6 @@ opaque «금고» : World → Entity → Prop
 
 opaque «업무상과실범» : World → Entity → Prop
 
-opaque «제40조죄» : World → Entity → Entity → Prop
-
 opaque «상해에이름» : World → Entity → Entity → Prop
 
 opaque «하도급받음» : World → Entity → Entity → Prop
@@ -877,7 +875,7 @@ def A4.N3 : NormB (Entity × Entity × Entity) :=
   { src := "L000285.A4.P3"
     kind := .obligation
     --| 주체: 공사업 (x 는 공사업), 등록후5년미경과 (x 는 등록한 날부터 5년이 지나지 아니한 자)
-    subject := fun w (x, i, e) => ((«공사업» w x) ∧ («등록후5년미경과» w x))
+    subject := fun w (x, i, e) => ((«공사업» w x) ∧ («등록후□미경과» (.period { years := 5 }) w x))
     --| 조건: 등록 (x 가 사건 e 로 공사업을 시ㆍ도지사에게 등록한다)
     cond := fun w (x, i, e) => ((«등록/1» w i) ∧ Sym.«행위자» w i x)
     --| 행위: 신고 (e 는 신고 행위), 시도지사 (x 는 시ㆍ도지사 (특별시장ㆍ광역시장ㆍ특별자치시장ㆍ도지사 또는 특별자치도지사)), 등록기준 (제2항에 따른 기술능력 및 자본금 등 (등록기준)), 신고기간경과 (대통령령으로 정하는 기간이 지남)
@@ -1190,7 +1188,7 @@ def A17_2.N2 : NormB (Entity × Entity) :=
     --| 행위: 인정 (사건 e 는 장관이 x 를 전기공사기술자로 인정함)
     act := fun w (x, i) => (∃ e : Entity, ((«인정/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i))
     --| 면제: 자격요건 (x 는 y 를 충족하는 신청인 (제2조제9호 각 목))
-    exempt := fun w (x, i) => ¬ (∃ auto1 : Entity, ((«제2조제9호» w auto1) ∧ («자격요건» w i auto1))) }
+    exempt := fun w (x, i) => ¬ (∃ auto1 : Entity, ((Quantity.denotes w auto1 (.ref "L000285.A2.I9")) ∧ («자격요건» w i auto1))) }
 
 --| 전기공사업법 · L000285.A17_2.P3 · 규범 N3 (obligation)
 --| 인정 사건 e 를 조건에서 결속하지만 조건의 e 는 act 의 e 와 다른 변수로 두어야 함 (N3 은 조건 인정(e,i) 의 e 를 act 와 공유하지 않음)
@@ -1855,9 +1853,10 @@ def A41.P1 : SanctionB :=
     --| 주체: 업무상과실범 (x 는 업무상 과실로 제40조제1항의 죄를 범한 자)
     subject := fun w x => («업무상과실범» w x)
     --| 부과 요건: 제40조죄 (x 가 행위 i 로 제40조제1항의 죄를 범함), 과실 (x 는 행위 y 에서 주의의무를 게을리하였다 (과실). 형법 제14조와 같은 기호)
-    trigger := fun w x => (∃ i : Entity, ((«제40조죄» w x i) ∧ («과실» w x i)))
+    trigger := fun w x => (∃ i : Entity, ((«□죄» (.ref "L000285.A40") w x i) ∧ («과실» w x i)))
     capOk := fun w x m => (True → m ≤ 3000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("금고", (.bound .le (.period { years := 3 })))] }
 
 --| 전기공사업법 · L000285.A41.P2 · 형벌 (필수, 법원)
 def A41.P2.«상해» : SanctionB :=
@@ -1865,9 +1864,10 @@ def A41.P2.«상해» : SanctionB :=
     --| 주체: 업무상과실범 (x 는 업무상 과실로 제40조제1항의 죄를 범한 자)
     subject := fun w x => («업무상과실범» w x)
     --| 부과 요건: 제40조죄 (x 가 행위 i 로 제40조제1항의 죄를 범함), 과실 (x 는 행위 y 에서 주의의무를 게을리하였다 (과실). 형법 제14조와 같은 기호), 상해에이름 (사건 k 가 사람을 상해에 이르게 함)
-    trigger := fun w x => (∃ i k : Entity, ((«제40조죄» w x i) ∧ («과실» w x i) ∧ («상해에이름» w k i)))
+    trigger := fun w x => (∃ i k : Entity, ((«□죄» (.ref "L000285.A40") w x i) ∧ («과실» w x i) ∧ («상해에이름» w k i)))
     capOk := fun w x m => (True → m ≤ 50000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("벌금", (.bound .le (.money 70000000))), ("금고", (.bound .le (.period { years := 5 }))), ("금고", (.bound .le (.period { years := 7 })))] }
 
 --| 전기공사업법 · L000285.A41.P2 · 형벌 (필수, 법원)
 def A41.P2.«사망» : SanctionB :=
@@ -1875,9 +1875,10 @@ def A41.P2.«사망» : SanctionB :=
     --| 주체: 업무상과실범 (x 는 업무상 과실로 제40조제1항의 죄를 범한 자)
     subject := fun w x => («업무상과실범» w x)
     --| 부과 요건: 제40조죄 (x 가 행위 i 로 제40조제1항의 죄를 범함), 과실 (x 는 행위 y 에서 주의의무를 게을리하였다 (과실). 형법 제14조와 같은 기호), 사망 (x 는 사망 (사건)), 상해에이름 (사건 k 가 사람을 상해에 이르게 함)
-    trigger := fun w x => (∃ i k : Entity, ((«제40조죄» w x i) ∧ («과실» w x i) ∧ («사망'» w k) ∧ («상해에이름» w k i)))
+    trigger := fun w x => (∃ i k : Entity, ((«□죄» (.ref "L000285.A40") w x i) ∧ («과실» w x i) ∧ («사망'» w k) ∧ («상해에이름» w k i)))
     capOk := fun w x m => (True → m ≤ 70000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 50000000))), ("벌금", (.bound .le (.money 70000000))), ("금고", (.bound .le (.period { years := 5 }))), ("금고", (.bound .le (.period { years := 7 })))] }
 
 --| 전기공사업법 · L000285.A42.I4 · 형벌 (필수, 법원)
 def A42.I4 : SanctionB :=
@@ -1887,7 +1888,8 @@ def A42.I4 : SanctionB :=
     --| 부과 요건: 하도급받음 (x 가 도급받은 전기공사를 y 로 하도급 줌)
     trigger := fun w x => (∃ e : Entity, ((«하도급받음» w x e) ∧ ¬ (∃ c : Entity, («대통령령사유» w c))))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 전기공사업법 · L000285.A42.I5 · 형벌 (필수, 법원)
 def A42.I5 : SanctionB :=
@@ -1897,7 +1899,8 @@ def A42.I5 : SanctionB :=
     --| 부과 요건: 경력수첩대여 (x 가 y 에게 경력수첩을 빌려 준다), 경력수첩차용사용 (x 가 타인 y 의 경력수첩을 빌려 사용한다)
     trigger := fun w x => (∃ e : Entity, ((«경력수첩대여» w x e) ∨ («경력수첩차용사용» w x e)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 전기공사업법 · L000285.A42.I6 · 형벌 (필수, 법원)
 def A42.I6 : SanctionB :=
@@ -1907,7 +1910,8 @@ def A42.I6 : SanctionB :=
     --| 부과 요건: 영업정지기간중영업 (x 가 사건 e 의 영업정지처분 기간 중 영업을 한다)
     trigger := fun w x => (∃ e : Entity, («영업정지기간중영업» w x e))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 전기공사업법 · L000285.A42.I7 · 형벌 (필수, 법원)
 def A42.I7 : SanctionB :=
@@ -1917,7 +1921,8 @@ def A42.I7 : SanctionB :=
     --| 부과 요건: 신고거짓 (x 가 사건 e 의 제31조제4항 신고를 거짓으로 한다)
     trigger := fun w x => (∃ e : Entity, («신고거짓» w x e))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 전기공사업법 · L000285 · 간주 «공무원»
 def A33.P1 : Deeming :=

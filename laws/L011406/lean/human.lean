@@ -28,6 +28,9 @@ opaque «행정안전부장관» : World → Entity → Prop
 opaque «행정청» : World → Entity → Prop
 opaque «환수/1» : World → Entity → Prop
 
+opaque «신청경과□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «제기기한□» : Quantity.Value → World → Entity → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «사망» : World → Entity → Prop
@@ -402,7 +405,7 @@ def A7.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 지급신청 (사건 e 는 개체 x 가 개체 c 에 대하여 하는 보상금등 지급의 서면 신청이다), 보상금등, 신청접수 (사건 a 가 지급신청 x 를 받은 사건)
     cond := fun w (x, s, e, a) => ((«지급신청/1» w s) ∧ («보상금등» w s) ∧ («신청접수» w a s) ∧ Sym.«행위자» w a x)
     --| 행위: 지급결정 (사건 e 가 지급신청 x 에 대한 지급 여부와 금액의 결정), 5개월이내 (사건 a 로부터 사건 e 까지 5개월 이내)
-    act := fun w (x, s, e, a) => (∃ e : Entity, ((«지급결정» w e s) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (Sym.timely "5개월 이내에" "L011406.A7" w a e)))
+    act := fun w (x, s, e, a) => (∃ e : Entity, ((«지급결정» w e s) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e s ∧ (Quantity.span .le ({ months := 5 }) w a e)))
     --| 면제: 상당한이유 (상당한 이유), 기간내결정불가 (이 기간 이내에 결정할 수 없는)
     exempt := fun w (x, s, e, a) => (∃ r : Entity, ((OT.evaluative "상당한 이유" "L011406.A7" w r) ∧ (OT.evaluative "이 기간 이내에 결정할 수 없는" "L011406.A7" w r) ∧ Sym.«행위자» w r x)) }
 
@@ -504,7 +507,7 @@ def A13.N1 : NormB (Entity × Entity) :=
     --| 행위: -
     act := fun w (x, s) => («제기» w x)
     --| 면제: 지급신청 (사건 e 는 개체 x 가 개체 c 에 대하여 하는 보상금등 지급의 서면 신청이다), 신청경과5개월 (지급신청이 있는 날부터 5개월이 경과된 때)
-    exempt := fun w (x, s) => (∃ g : Entity, ((«지급신청» w s g) ∧ (Sym.evaluative2 "지급신청이 있는 날부터 5개월이 경과된 때" "L011406.A13.P1" w s g))) }
+    exempt := fun w (x, s) => (∃ g : Entity, ((«지급신청» w s g) ∧ («신청경과□» (.period { months := 5 }) w s g))) }
 
 --| 재일교포 북송저지 특수임무수행자 보상에 관한 법률 · L011406.A13.P2 · 규범 N2 (obligation)
 --| '제1항에 따른 소의 제기' 는 N1 의 소송 제기를 가리킴; 제기주체 술어는 기호로 선언되지 않았으므로 vocab 에 추가 필요
@@ -516,7 +519,7 @@ def A13.N2 : NormB (Entity × Entity) :=
     --| 조건: 결정서정본 (x 는 결정서 정본), 송달받음 (개체 x 가 결정서 정본 y 를 송달받은 날)
     cond := fun w (x, d) => (∃ d : Entity, ((«결정서정본» w d) ∧ («송달받음» w x d)))
     --| 행위: 제기기한60일 (송달받은 날부터 60일 이내에)
-    act := fun w (x, d) => (Sym.timely "송달받은 날부터 60일 이내에" "L011406.A13.P2" w x d) }
+    act := fun w (x, d) => («제기기한□» (.period { days := 60 }) w x d) }
 
 --| 재일교포 북송저지 특수임무수행자 보상에 관한 법률 · L011406.A14.P1 · 규범 N1 (obligation)
 --| 제1항 각 호의 조건 '다음 각 호의 어느 하나'는 부정지급 ∨ 잘못지급으로 묶음; 수범자 국가는 행위자 x

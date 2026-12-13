@@ -170,8 +170,6 @@ opaque «정보주체열람신청/3» : World → Entity → Entity → Entity �
 opaque «정보통신망점검» : World → Entity → Entity → Prop
 opaque «정보화역량향상» : World → Entity → Prop
 opaque «정비/1» : World → Entity → Prop
-opaque «제1항보안대책/1» : World → Entity → Prop
-opaque «제78조제1항해당» : World → Entity → Prop
 opaque «제고» : World → Entity → Prop
 opaque «제공/1» : World → Entity → Prop
 opaque «제공가능/2» : World → Entity → Entity → Prop
@@ -199,7 +197,6 @@ opaque «최소화» : World → Entity → Entity → Prop
 opaque «추진/1» : World → Entity → Prop
 opaque «출력» : World → Entity → Prop
 opaque «출연/1» : World → Entity → Prop
-opaque «통보기한10일» : World → Entity → Entity → Prop
 opaque «통보하지않음» : World → Entity → Entity → Prop
 opaque «통합/1» : World → Entity → Prop
 opaque «통합연계/1» : World → Entity → Prop
@@ -227,6 +224,14 @@ opaque «협의/3» : World → Entity → Entity → Entity → Prop
 opaque «협조/2» : World → Entity → Entity → Prop
 opaque «협조요청/1» : World → Entity → Prop
 opaque «효율적추진» : World → Entity → Entity → Prop
+
+opaque «□보안대책» : Quantity.Value → World → Entity → Entity → Prop
+opaque «□보안대책/1.1» : Quantity.Value → World → Entity → Prop
+opaque «□적용» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «권고기한□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «등록취소후□경과» : Quantity.Value → World → Entity → Prop
+opaque «통보기한□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «행정생산성향상» : World → Entity → Prop
 
@@ -572,8 +577,6 @@ opaque «개선방안수립» : World → Entity → Entity → Prop
 
 opaque «개선방안제출» : World → Entity → Entity → Prop
 
-opaque «권고기한30일» : World → Entity → Entity → Prop
-
 opaque «적정성검토» : World → Entity → Entity → Prop
 
 opaque «의견제시» : World → Entity → Entity → Prop
@@ -589,8 +592,6 @@ opaque «보안대책» : World → Entity → Prop
 opaque «보안대책관련» : World → Entity → Entity → Prop
 
 opaque «중앙행정기관장» : World → Entity → Prop
-
-opaque «제1항보안대책» : World → Entity → Entity → Prop
 
 opaque «수립» : World → Entity → Entity → Prop
 
@@ -1356,8 +1357,6 @@ opaque «국회법원헌법재판소선관위» : World → Entity → Prop
 
 opaque «행정사무처리기관» : World → Entity → Prop
 
-opaque «제3항적용» : World → Entity → Prop
-
 opaque «장애관리계획» : World → Entity → Prop
 
 opaque «수립지침» : World → Entity → Prop
@@ -1553,8 +1552,6 @@ opaque «등록취소» : World → Entity → Entity → Prop
 opaque «결격사유» : World → Entity → Entity → Prop
 
 opaque «등록취소원인행위» : World → Entity → Entity → Prop
-
-opaque «등록취소후2년경과» : World → Entity → Prop
 
 opaque «결격확인사항» : World → Entity → Prop
 def «결격확인사항».delegated : Delegated Unit :=
@@ -2734,7 +2731,7 @@ def A23.N2 : NormB (Entity × Entity × Entity) :=
     --| 조건: 권고받음 (x 가 사건 e 로 개선 방안 권고를 받는다)
     cond := fun w (x, a, d) => (∃ c : Entity, ((«권고받음» w a c) ∧ Sym.«행위자» w a x))
     --| 행위: 개선방안수립 (x 가 사건 e 에서 개선 방안 c 를 수립한다), 권고기한30일 (사건 a 에서 사건 e 까지 30일 이내), 개선방안제출 (x 가 사건 e 에서 개선 방안 c 를 제출한다), 중앙사무관장기관장 (x 는 중앙사무관장기관의 장)
-    act := fun w (x, a, d) => (∃ e2 : Entity, ((«개선방안수립» w e2 d) ∧ Sym.«행위자» w e2 x ∧ («권고기한30일» w a e2) ∧ (∃ e3 : Entity, ((«개선방안제출» w e3 d) ∧ Sym.«행위자» w e3 x ∧ (∃ auto6 : Entity, ((«중앙사무관장기관장» w auto6) ∧ Sym.«상대방» w e3 auto6)) ∧ («권고기한30일» w a e3))))) }
+    act := fun w (x, a, d) => (∃ e2 : Entity, ((«개선방안수립» w e2 d) ∧ Sym.«행위자» w e2 x ∧ («권고기한□» (.period { days := 30 }) w a e2) ∧ (∃ e3 : Entity, ((«개선방안제출» w e3 d) ∧ Sym.«행위자» w e3 x ∧ (∃ auto6 : Entity, ((«중앙사무관장기관장» w auto6) ∧ Sym.«상대방» w e3 auto6)) ∧ («권고기한□» (.period { days := 30 }) w a e3))))) }
 
 --| 전자정부법 · L009199.A23.P3 · 규범 N3 (permission)
 --| 적정성검토 후 의견제시는 may
@@ -2780,7 +2777,7 @@ def A24.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 중앙행정기관장 (x 는 중앙행정기관과 그 소속 기관 및 지방자치단체의 장)
     subject := fun w (x, p, h) => («중앙행정기관장» w x)
     --| 조건: 보안대책 (x 는 보안대책), 제1항보안대책 (x 가 y 를 제1항의 보안대책으로 두는 관계)
-    cond := fun w (x, p, h) => (∃ b : Entity, ((«보안대책» w b) ∧ («제1항보안대책» w b b)))
+    cond := fun w (x, p, h) => (∃ b : Entity, ((«보안대책» w b) ∧ («□보안대책» (.ref "L009199.A24.P1") w b b)))
     --| 행위: 수립 (x 가 y 를 수립한 상태), 보안대책 (x 는 보안대책), 시행 (x 가 y 를 시행한 상태)
     act := fun w (x, p, h) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e h ∧ («보안대책» w h) ∧ (∃ e2 : Entity, ((«시행/1» w e2) ∧ Sym.«행위자» w e2 x ∧ Sym.«대상» w e2 h)))) }
 
@@ -3615,7 +3612,7 @@ def A43.N2 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 정보주체열람신청 (사건 e 에서 x 가 정보 i 의 열람을 신청함)
     cond := fun w (x, y, i, e0, e) => (∃ e0 : Entity, ((«정보주체열람신청/3» w e0 y i) ∧ Sym.«대상» w e0 x))
     --| 행위: 통보 (e 는 장애사실의 통보 사건), 열람항목 (c 는 열람 대상 사항(이용기관·목적·종류·시기·법적근거) 중 하나)
-    act := fun w (x, y, i, e0, e) => (∃ c : Entity, (∃ e : Entity, ((«통보» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («열람항목» w c) ∧ («통보기한10일» w e0 e))))
+    act := fun w (x, y, i, e0, e) => (∃ c : Entity, (∃ e : Entity, ((«통보» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («열람항목» w c) ∧ («통보기한□» (.period { days := 10 }) w e0 e))))
     --| 면제: 정당한사유 (x 에 정당한 사유가 있음)
     exempt := fun w (x, y, i, e0, e) => (OT.evaluative "정당한 사유" "L009199.A37.P2" w e0) }
 
@@ -3639,7 +3636,7 @@ def A43.N4 : NormB (Entity × Entity × Entity × Entity × Entity) :=
     --| 조건: 수사목적공동이용 (기관 x 가 범죄수사 목적으로 정보 i 를 공동이용함), 수사종결결정 (사건 k 에 대해 공소제기·입건 안함·불송치·불기소 처분이 있음 (수사중지·기소중지 제외))
     cond := fun w (x, y, k, i, e) => ((«수사목적공동이용» w x i) ∧ («수사종결결정» w k i))
     --| 행위: 통보 (e 는 장애사실의 통보 사건), 열람항목 (c 는 열람 대상 사항(이용기관·목적·종류·시기·법적근거) 중 하나), 통보기한30일 (사건 a 에서 사건 e 까지 30일 이내)
-    act := fun w (x, y, k, i, e) => (∃ c : Entity, (∃ e : Entity, ((«통보» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («열람항목» w c) ∧ (Sym.timely "30일 이내" "L009199.A43.P3" w k e)))) }
+    act := fun w (x, y, k, i, e) => (∃ c : Entity, (∃ e : Entity, ((«통보» w e) ∧ Sym.«행위자» w e x ∧ Sym.«상대방» w e y ∧ Sym.«내용» w e c ∧ («열람항목» w c) ∧ («통보기한□» (.period { days := 30 }) w k e)))) }
 
 --| 전자정부법 · L009199.A43.P4 · 규범 N5 (permission)
 def A43.N5 : NormB (Entity × Entity × Entity × Entity) :=
@@ -4472,7 +4469,7 @@ def A56.N2 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 보안대책수립 (x 가 사건 e 로 보안대책을 수립한다), 제1항보안대책 (x 가 y 를 제1항의 보안대책으로 두는 관계)
-    act := fun w (x, e) => (∃ c : Entity, ((«보안대책수립» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto28 : Entity, ((«제1항보안대책/1» w auto28) ∧ («근거» w e auto28))))) }
+    act := fun w (x, e) => (∃ c : Entity, ((«보안대책수립» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e c ∧ (∃ auto28 : Entity, ((«□보안대책/1.1» (.ref "L009199.A56.P1") w auto28) ∧ («근거» w e auto28))))) }
 
 --| 전자정부법 · L009199.A56.P3 · 규범 N3 (obligation)
 def A56.N3 : NormB (Entity × Entity × Entity) :=
@@ -4503,7 +4500,7 @@ def A56.N5 : NormB (Entity × Entity) :=
     --| 주체: 행정사무처리기관 (x 는 국회ㆍ법원ㆍ헌법재판소ㆍ중앙선거관리위원회의 행정사무를 처리하는 기관)
     subject := fun w (x, e) => («행정사무처리기관» w x)
     --| 조건: 제3항적용 (제3항이 적용되는 상황 x)
-    cond := fun w (x, e) => («제3항적용» w x)
+    cond := fun w (x, e) => («□적용» (.ref "L009199.A56.P3") w x)
     --| 행위: -
     act := fun w (x, e) => True
     --| 면제: 필요인정 (기관의 장 x 가 사건 c 를 필요하다고 인정한다)
@@ -4918,7 +4915,7 @@ def A61.N1 : NormB (Entity × Entity) :=
     --| 주체: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조))
     subject := fun w (x, y) => («법인» w x)
     --| 조건: 임원 (x 는 법인 y 의 임원), 피성년후견인 (x 는 성년후견개시의 심판을 받은 사람), 피한정후견인 (x 는 한정후견개시의 심판을 받은 사람), 등록취소 (x 의 등록이 취소된 감리법인 y), 등록취소원인행위 (x 가 등록취소의 원인이 된 행위를 함 (대표자 포함)), 등록취소후2년경과 (x 에 대해 등록이 취소된 날부터 2년이 지남)
-    cond := fun w (x, y) => (∃ z : Entity, ((«임원» w z x) ∧ ((«피성년후견인» w z) ∨ («피한정후견인» w z) ∨ (∃ w' : Entity, ((«등록취소/1» w w') ∧ («임원» w z w') ∧ («등록취소원인행위» w z w') ∧ («등록취소후2년경과» w z))))))
+    cond := fun w (x, y) => (∃ z : Entity, ((«임원» w z x) ∧ ((«피성년후견인» w z) ∨ («피한정후견인» w z) ∨ (∃ w' : Entity, ((«등록취소/1» w w') ∧ («임원» w z w') ∧ («등록취소원인행위» w z w') ∧ («등록취소후□경과» (.period { years := 2 }) w z))))))
     --| 행위: 감리법인등록 (x 가 y 를 감리법인으로 등록하는 행위 (행정안전부장관에게 등록))
     act := fun w (x, y) => (∃ e : Entity, ((«감리법인등록/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y)) }
 
@@ -5746,7 +5743,7 @@ def A78.N3 : NormB (Entity × Entity) :=
     --| 주체: 행정안전부장관 (x 는 행정안전부장관)
     subject := fun w (x, f) => («행정안전부장관» w x)
     --| 조건: -
-    cond := fun w (x, f) => ((«과태료» w f) ∧ («제78조제1항해당» w f))
+    cond := fun w (x, f) => ((«과태료» w f) ∧ («□해당» (.ref "L009199.A78.P1") w f))
     --| 행위: -
     act := fun w (x, f) => (∃ e : Entity, ((«부과징수» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e f)) }
 

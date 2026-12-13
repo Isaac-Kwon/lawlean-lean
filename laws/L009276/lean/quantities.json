@@ -1,0 +1,179 @@
+{
+ "counts": {
+  "ordinal": 2,
+  "ref_unresolved": 1,
+  "typed": 7,
+  "typed_denotes": 2,
+  "typed_generic": 5,
+  "unparsed": 1
+ },
+ "sanctions": [],
+ "schema": "lawlean.quantities/v1",
+ "uses": [
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "기간1년",
+   "owner": "def:임대차존속1년",
+   "src": "L009276.A10.P4",
+   "status": "typed",
+   "stem": "기간□",
+   "values": [
+    {
+     "t": "period",
+     "years": 1
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "undeclared",
+   "name": "7일내소제기",
+   "owner": "A5.N6",
+   "src": "L009276.A5.P6",
+   "status": "typed",
+   "stem": "□소제기",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "days": 7,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "prim",
+   "name": "연체3기",
+   "owner": "A10.N1",
+   "src": "L009276.A10.P1",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "전체임대차기간10년이내",
+   "owner": "A10.N2",
+   "src": "L009276.A10.P2",
+   "status": "typed",
+   "stem": "전체임대차기간□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "t": "period",
+      "years": 10
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "generic",
+   "kind": "prim",
+   "name": "제10조제1항사유",
+   "owner": "A10_4.N1",
+   "src": "L009276.A10_4.P1",
+   "status": "typed",
+   "stem": "□사유",
+   "values": [
+    {
+     "t": "ref",
+     "uid": "L009276.A10.P1"
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "kind": "ot",
+   "name": "3기차임액",
+   "owner": "A10_8.N1",
+   "src": "L009276.A10_8",
+   "status": "ordinal"
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "6개월이내",
+   "owner": "A10_9.N1",
+   "src": "L009276.A10_9",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "cmp": "le",
+     "t": "bound",
+     "v": {
+      "months": 6,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 2,
+   "how": "generic",
+   "kind": "ot",
+   "name": "총3개월이상",
+   "owner": "A11_2.N1",
+   "src": "L009276.A11_2.P1",
+   "status": "typed",
+   "stem": "총□",
+   "values": [
+    {
+     "cmp": "ge",
+     "t": "bound",
+     "v": {
+      "months": 3,
+      "t": "period"
+     }
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "how": "denotes",
+   "kind": "undeclared",
+   "name": "3개월",
+   "owner": "A11_2.N2",
+   "src": "L009276.A11_2.P2",
+   "status": "typed",
+   "stem": "□",
+   "values": [
+    {
+     "months": 3,
+     "t": "period"
+    }
+   ]
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "10이상15이하",
+   "owner": "A14_2.N3",
+   "reason": "digits not understood: '10이상15'",
+   "src": "L009276.A14_2.P2",
+   "status": "unparsed"
+  },
+  {
+   "arity": 1,
+   "kind": "undeclared",
+   "name": "제1항제4호",
+   "owner": "L009276.A10_4.P2",
+   "ref": {
+    "item": 4,
+    "para": 1
+   },
+   "src": "L009276",
+   "status": "ref_unresolved"
+  }
+ ]
+}

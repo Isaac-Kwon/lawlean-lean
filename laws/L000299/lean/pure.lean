@@ -139,6 +139,9 @@ opaque Honhapuimugwanrijeongbo : World → Entity → Prop
 opaque Honhapuimuihaengsiljeok : World → Entity → Prop
 opaque Hwansu1 : World → Entity → Prop
 
+opaque QGigwan : Quantity.Value → World → Entity → Prop
+opaque JeonnyeondaebijeunggaQSanjeong : Quantity.Value → World → Entity → Entity → Prop
+
 opaque Gukmin : World → Entity → Prop
 
 opaque So : World → Entity → Prop
@@ -591,8 +594,6 @@ opaque Gonggochongyongryanggyeoljeong : World → Entity → Entity → Prop
 
 opaque Gonggochongyongryanggoryeosahang : World → Entity → Entity → Prop
 
-opaque Jeonnyeondaebijeungga5nyeonsanjeong : World → Entity → Entity → Prop
-
 opaque Gyeyakgyeolgwasuyogyeongjaengryulgoryeo : World → Entity → Entity → Prop
 
 opaque Jawonanbo : World → Entity → Prop
@@ -999,8 +1000,6 @@ opaque Jaesaengeneojiseolbiseolchija : World → Entity → Prop
 
 opaque Jaesaengeneojiseolbisayongja : World → Entity → Prop
 
-opaque Je11joje1hanggigwan : World → Entity → Prop
-
 opaque Tonggyejakseongeopmuwitak : World → Entity → Entity → Prop
 
 opaque Jeonmungigwan : World → Entity → Prop
@@ -1309,7 +1308,7 @@ def Juchajangseolchiunyeongja : World → Entity → Prop :=
   fun w x => (∃ s : Entity, ((Juchajang w s) ∧ (Seolchiunyeong w x s) ∧ (Daetongryeongryeonggyumoisang w s)))
 
 def Jeongbojegongja : World → Entity → Prop :=
-  fun w x => ((Jaesaengeneojiseolbisaengsanja w x) ∨ (Jaesaengeneojiseolbiseolchija w x) ∨ (Jaesaengeneojiseolbisayongja w x) ∨ (Je11joje1hanggigwan w x))
+  fun w x => ((Jaesaengeneojiseolbisaengsanja w x) ∨ (Jaesaengeneojiseolbiseolchija w x) ∨ (Jaesaengeneojiseolbisayongja w x) ∨ (QGigwan (.ref "L000299.A11.P1") w x))
 
 def Jaesaengeneojibaljeonsaeop : World → Entity → Prop :=
   fun w x => ((Jaesaengeneojibaljeon w x) ∧ (Baljeonsaeop w x))
@@ -1813,7 +1812,7 @@ def A12_14.N2 : NormB (Entity × Entity × Entity) :=
     kind := .permission
     subject := fun w (x, e, k) => (Gihueneojihwangyeongbujanggwan w x)
     cond := fun w (x, e, k) => ((Gonggochongyongryanggoryeosahang w k x) ∧ (Gyeyaksijangjedo w e))
-    act := fun w (x, e, k) => (∃ c : Entity, ((Gonggochongyongryanggyeoljeong w e x) ∧ Sym.Content w e c ∧ (Jeonnyeondaebijeungga5nyeonsanjeong w e x) ∧ (Gyeyakgyeolgwasuyogyeongjaengryulgoryeo w e x))) }
+    act := fun w (x, e, k) => (∃ c : Entity, ((Gonggochongyongryanggyeoljeong w e x) ∧ Sym.Content w e c ∧ (JeonnyeondaebijeunggaQSanjeong (.period { years := 5 }) w e x) ∧ (Gyeyakgyeolgwasuyogyeongjaengryulgoryeo w e x))) }
 
 def A12_14.N8 : NormB (Entity × Entity × Entity) :=
   { src := "L000299.A12_14.P3"
@@ -2466,7 +2465,7 @@ def A30_4.N4 : NormB (Entity × Entity × Entity) :=
     kind := .obligation
     subject := fun w (x, s, k) => (Sigongja2 w x s)
     cond := fun w (x, s, k) => (Gosiseolbi w s)
-    act := fun w (x, s, k) => (∃ e : Entity, ((Sahugwanrisilsi3 w e x s) ∧ Sym.Actor w e x ∧ Sym.Object w e s ∧ (OT.evaluative "연 1회 이상" "L000299.A30_4.P3" w e))) }
+    act := fun w (x, s, k) => (∃ e : Entity, ((Sahugwanrisilsi3 w e x s) ∧ Sym.Actor w e x ∧ Sym.Object w e s ∧ (Quantity.denotes w e (.bound .ge (.freq 1 { years := 1 }))))) }
 
 def A30_4.N5 : NormB (Entity × Entity × Entity) :=
   { src := "L000299.A30_4.P4"
@@ -2544,14 +2543,16 @@ def A34.N1 : SanctionB :=
     subject := fun w x => (Baljeonchaaekbujeongjiwon w x)
     trigger := fun w x => (Baljeonchaaekjigeupinji w x)
     capOk := fun w x m => (True → m * 1 ≤ 3 * Jiwongeumaek w x)
-    violates := [] }
+    violates := []
+    ceilings := [("징역", (.bound .le (.period { years := 3 }))), ("형벌", (.bound .le (.times (mkRat 3 1))))] }
 
 def A34.N2 : SanctionB :=
   { src := "L000299.A34.P2", sort := "형벌", imposer := "법원", mandatory := true
     subject := fun w x => (Gonggeupinjeungseobujeongbalgeup w x)
     trigger := fun w x => (Gonggeupinjeungseobalgeupinji w x)
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 def A35.P1 : SanctionB :=
   { src := "L000299.A35.P1", sort := "과태료", imposer := "기후에너지환경부장관", mandatory := true

@@ -1,60 +1,40 @@
 {
  "entries": [
   {
-   "ident": "T10ilinae",
-   "term": "<<10일이내>>"
-  },
-  {
-   "ident": "T15il",
-   "term": "<<15일>>"
-  },
-  {
-   "ident": "T15ilinae",
-   "term": "<<15일이내>>"
-  },
-  {
-   "ident": "T1gaewolisang3gaewoliha",
-   "term": "<<1개월이상3개월이하>>"
-  },
-  {
-   "ident": "T2gaewol",
-   "term": "<<2개월>>"
-  },
-  {
-   "ident": "T30il",
-   "term": "<<30일>>"
-  },
-  {
-   "ident": "T3gaewol",
-   "term": "<<3개월>>"
-  },
-  {
-   "ident": "T3gaewolinae",
-   "term": "<<3개월이내>>"
-  },
-  {
-   "ident": "T3nyeon",
-   "term": "<<3년>>"
-  },
-  {
-   "ident": "T3bunui1",
-   "term": "<<3분의1>>"
-  },
-  {
-   "ident": "T3bunui2isang",
-   "term": "<<3분의2이상>>"
-  },
-  {
-   "ident": "T4gaewol",
-   "term": "<<4개월>>"
-  },
-  {
-   "ident": "T6gaewol",
-   "term": "<<6개월>>"
-  },
-  {
    "ident": "N7bogopilyo",
    "term": "<<N7보고필요>>"
+  },
+  {
+   "ident": "QQ",
+   "term": "<<□□>>"
+  },
+  {
+   "ident": "QGigan",
+   "term": "<<□기간>>"
+  },
+  {
+   "ident": "QMyeongryeongwiban",
+   "term": "<<□명령위반>>"
+  },
+  {
+   "ident": "QEttaraimyongdoengyowon",
+   "term": "<<□에따라임용된교원>>"
+  },
+  {
+   "ident": "QWiban",
+   "term": "<<□위반>>"
+  },
+  {
+   "ident": "QWiban12",
+   "term": "<<□위반/1.2>>"
+  },
+  {
+   "ident": "QInga",
+   "term": "<<□인가>>"
+  },
+  {
+   "ident": "QJiwon",
+   "term": "<<□지원>>"
   },
   {
    "ident": "Gajokganho",
@@ -313,12 +293,8 @@
    "term": "<<고용>>"
   },
   {
-   "ident": "Gowigongmuwongyeongryeok15nyeonisang",
-   "term": "<<고위공무원경력15년이상>>"
-  },
-  {
-   "ident": "Gowigyoyukhaengjeonggongmuwontoejikhu2nyeon",
-   "term": "<<고위교육행정공무원퇴직후2년>>"
+   "ident": "GowigongmuwongyeongryeokQ",
+   "term": "<<고위공무원경력□>>"
   },
   {
    "ident": "Goui",
@@ -545,16 +521,16 @@
    "term": "<<교육감승인>>"
   },
   {
-   "ident": "Gyoyukgyeongryeok15nyeonisang",
-   "term": "<<교육경력15년이상>>"
+   "ident": "GyoyukgyeongryeokQ",
+   "term": "<<교육경력□>>"
   },
   {
    "ident": "Gyoyukgyeongheom",
    "term": "<<교육경험>>"
   },
   {
-   "ident": "Gyoyukgyeongheom3nyeonisang",
-   "term": "<<교육경험3년이상>>"
+   "ident": "GyoyukgyeongheomQ",
+   "term": "<<교육경험□>>"
   },
   {
    "ident": "Gyoyukgongmuwon",
@@ -689,8 +665,8 @@
    "term": "<<근무태도불성실>>"
   },
   {
-   "ident": "Geunsok20nyeonisang",
-   "term": "<<근속20년이상>>"
+   "ident": "GeunsokQ",
+   "term": "<<근속□>>"
   },
   {
    "ident": "Geunsokpoham",
@@ -725,12 +701,8 @@
    "term": "<<기간내/3>>"
   },
   {
-   "ident": "Gigandaegi3gaewolinae",
-   "term": "<<기간대기3개월이내>>"
-  },
-  {
-   "ident": "Gigandaegi3gaewolinae1",
-   "term": "<<기간대기3개월이내/1>>"
+   "ident": "GigandaegiQ",
+   "term": "<<기간대기□>>"
   },
   {
    "ident": "Giganyeonjang",
@@ -805,12 +777,8 @@
    "term": "<<기한>>"
   },
   {
-   "ident": "Gihan14ilinae",
-   "term": "<<기한14일이내>>"
-  },
-  {
-   "ident": "Gihan30ilinae",
-   "term": "<<기한30일이내>>"
+   "ident": "GihanQ",
+   "term": "<<기한□>>"
   },
   {
    "ident": "Gihannae",
@@ -1183,10 +1151,6 @@
   {
    "ident": "Beopgwangeomsabyeonhosagyeongryeok",
    "term": "<<법관검사변호사경력>>"
-  },
-  {
-   "ident": "Beopgwangeomsabyeonhosagyeongryeok5nyeon",
-   "term": "<<법관검사변호사경력5년>>"
   },
   {
    "ident": "Beopryeong",
@@ -1993,8 +1957,8 @@
    "term": "<<시정변경명령>>"
   },
   {
-   "ident": "Sijeongyogu15ilgyeonggwa",
-   "term": "<<시정요구15일경과>>"
+   "ident": "SijeongyoguQGyeonggwa",
+   "term": "<<시정요구□경과>>"
   },
   {
    "ident": "Sijeongyogugiganjungjikmujiphaeng",
@@ -2205,8 +2169,8 @@
    "term": "<<외부위원비소속>>"
   },
   {
-   "ident": "Oebuwiwonchoeso2myeong",
-   "term": "<<외부위원최소2명>>"
+   "ident": "OebuwiwonchoesoQ",
+   "term": "<<외부위원최소□>>"
   },
   {
    "ident": "Oebujeonmunga",
@@ -2441,16 +2405,16 @@
    "term": "<<이사정수/2>>"
   },
   {
-   "ident": "Isajeongsu3bunui2dongui",
-   "term": "<<이사정수3분의2동의>>"
+   "ident": "IsajeongsuQ",
+   "term": "<<이사정수□>>"
   },
   {
-   "ident": "Isajeongsu3bunui2chanseong",
-   "term": "<<이사정수3분의2찬성>>"
+   "ident": "IsajeongsuQDongui",
+   "term": "<<이사정수□동의>>"
   },
   {
-   "ident": "Isajeongsu4bunui1chogwa",
-   "term": "<<이사정수4분의1초과>>"
+   "ident": "IsajeongsuQChanseong",
+   "term": "<<이사정수□찬성>>"
   },
   {
    "ident": "Isajeongsudongui",
@@ -2469,8 +2433,8 @@
    "term": "<<이사직구성>>"
   },
   {
-   "ident": "Isachanseong3bunui2",
-   "term": "<<이사찬성3분의2>>"
+   "ident": "IsachanseongQ",
+   "term": "<<이사찬성□>>"
   },
   {
    "ident": "Isahoe",
@@ -2509,8 +2473,8 @@
    "term": "<<이월금최소화노력>>"
   },
   {
-   "ident": "Iuigigan2gaewolisang",
-   "term": "<<이의기간2개월이상>>"
+   "ident": "IuigiganQ",
+   "term": "<<이의기간□>>"
   },
   {
    "ident": "Iuiiteum",
@@ -2589,12 +2553,12 @@
    "term": "<<임기/1>>"
   },
   {
-   "ident": "Imgi3nyeon",
-   "term": "<<임기3년>>"
+   "ident": "ImgiQ",
+   "term": "<<임기□>>"
   },
   {
-   "ident": "Imgisanghan4nyeon",
-   "term": "<<임기상한4년>>"
+   "ident": "ImgisanghanQ",
+   "term": "<<임기상한□>>"
   },
   {
    "ident": "Imgijung",
@@ -2719,10 +2683,6 @@
   {
    "ident": "Imwonchwiimseunginchwiso",
    "term": "<<임원취임승인취소>>"
-  },
-  {
-   "ident": "Imwonchwiimseunginchwisohu10nyeon",
-   "term": "<<임원취임승인취소후10년>>"
   },
   {
    "ident": "Imuijeokripgeum",
@@ -2969,8 +2929,8 @@
    "term": "<<재직>>"
   },
   {
-   "ident": "Jaejik15nyeonisang",
-   "term": "<<재직15년이상>>"
+   "ident": "JaejikQ",
+   "term": "<<재직□>>"
   },
   {
    "ident": "Jaejikgyowonjikwonjaehaksaeng",
@@ -3161,36 +3121,8 @@
    "term": "<<정함>>"
   },
   {
-   "ident": "Je1hanggigan",
-   "term": "<<제1항기간>>"
-  },
-  {
-   "ident": "Je20joui2je1hanghaengwi",
-   "term": "<<제20조의2제1항행위>>"
-  },
-  {
-   "ident": "Je28jowiban",
-   "term": "<<제28조위반>>"
-  },
-  {
-   "ident": "Je29joje6hangwiban",
-   "term": "<<제29조제6항위반>>"
-  },
-  {
-   "ident": "Je33jogyeolgyeok",
-   "term": "<<제33조결격>>"
-  },
-  {
    "ident": "Je33joje5hohaedang",
    "term": "<<제33조제5호해당>>"
-  },
-  {
-   "ident": "Je35joje5hangjiwon",
-   "term": "<<제35조제5항지원>>"
-  },
-  {
-   "ident": "Je36joje2hanginga",
-   "term": "<<제36조제2항인가>>"
   },
   {
    "ident": "Je3ja",
@@ -3199,18 +3131,6 @@
   {
    "ident": "Je3jadaehang",
    "term": "<<제3자대항>>"
-  },
-  {
-   "ident": "Je3hangettaraimyongdoengyowon",
-   "term": "<<제3항에따라임용된교원>>"
-  },
-  {
-   "ident": "Je43joje1hangjiwon",
-   "term": "<<제43조제1항지원>>"
-  },
-  {
-   "ident": "Je48jomyeongryeongwiban",
-   "term": "<<제48조명령위반>>"
   },
   {
    "ident": "Jejaebulihaeng",
@@ -3709,8 +3629,8 @@
    "term": "<<찬성>>"
   },
   {
-   "ident": "Chanseongbiyul3bunui2",
-   "term": "<<찬성비율3분의2>>"
+   "ident": "ChanseongbiyulQ",
+   "term": "<<찬성비율□>>"
   },
   {
    "ident": "Chamseok",
@@ -3921,10 +3841,6 @@
    "term": "<<취소조사진행>>"
   },
   {
-   "ident": "Chwiimseunginchwisohu10nyeon",
-   "term": "<<취임승인취소후10년>>"
-  },
-  {
    "ident": "Chwiimchwisoimwon",
    "term": "<<취임취소임원>>"
   },
@@ -4035,10 +3951,6 @@
   {
    "ident": "Pamyeonhaeimgeumgoisang",
    "term": "<<파면해임금고이상>>"
-  },
-  {
-   "ident": "Pamyeonhu10nyeon",
-   "term": "<<파면후10년>>"
   },
   {
    "ident": "Pasansincheong",
@@ -4173,8 +4085,8 @@
    "term": "<<학교운영위원회위촉외부위원>>"
   },
   {
-   "ident": "Hakgyounyeongwiwonhoewichokoebuwiwon1myeong",
-   "term": "<<학교운영위원회위촉외부위원1명>>"
+   "ident": "HakgyounyeongwiwonhoewichokoebuwiwonQ",
+   "term": "<<학교운영위원회위촉외부위원□>>"
   },
   {
    "ident": "Hakgyounyeongwiwonhoehakbumowiwon",
@@ -4361,14 +4273,6 @@
    "term": "<<해임요구해임>>"
   },
   {
-   "ident": "Haeimyoguhaeimhu6nyeon",
-   "term": "<<해임요구해임후6년>>"
-  },
-  {
-   "ident": "Haeimhu6nyeon",
-   "term": "<<해임후6년>>"
-  },
-  {
    "ident": "Haeje",
    "term": "<<해제>>"
   },
@@ -4461,8 +4365,8 @@
    "term": "<<회계규칙>>"
   },
   {
-   "ident": "Hoegyeeopmugyeongryeok15nyeonisang",
-   "term": "<<회계업무경력15년이상>>"
+   "ident": "HoegyeeopmugyeongryeokQ",
+   "term": "<<회계업무경력□>>"
   },
   {
    "ident": "Hoegyeyeondottareum",

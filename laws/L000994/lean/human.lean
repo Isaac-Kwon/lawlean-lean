@@ -7,9 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L000994
 open Lawlean Lawlean.Sym
 
-opaque «1년» : World → Entity → Prop
-opaque «3년» : World → Entity → Prop
-opaque «5년» : World → Entity → Prop
 opaque «개발가치하락» : World → Entity → Prop
 opaque «개발계획변경승인» : World → Entity → Entity → Prop
 opaque «개발계획승인/1» : World → Entity → Prop
@@ -27,7 +24,6 @@ opaque «관할시장군수» : World → Entity → Prop
 opaque «굴착자» : World → Entity → Prop
 opaque «급수허가/1» : World → Entity → Prop
 opaque «기간/2» : World → Entity → Entity → Prop
-opaque «기간6개월이내» : World → Entity → Entity → Prop
 opaque «기간내/1» : World → Entity → Prop
 opaque «기한내» : World → Entity → Prop
 opaque «농림축산식품부장관승인» : World → Entity → Prop
@@ -108,6 +104,10 @@ opaque «협의/1» : World → Entity → Prop
 opaque «협의불가» : World → Entity → Prop
 opaque «협의불성립» : World → Entity → Prop
 opaque «협의요청접수» : World → Entity → Entity → Prop
+
+opaque «□위반» : Quantity.Value → World → Entity → Prop
+opaque «수평거리□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «허가받음□» : Quantity.Value → World → Entity → Entity → Prop
 
 opaque «목적» : World → Entity → Prop
 
@@ -235,8 +235,6 @@ opaque «지하수보전구역지정해제» : World → Entity → Prop
 
 opaque «지하수보전구역» : World → Entity → Prop
 
-opaque «개발계획예정지경계1km» : World → Entity → Entity → Prop
-
 opaque «제출» : World → Entity → Entity → Prop
 
 opaque «관련서류» : World → Entity → Prop
@@ -359,8 +357,6 @@ opaque «온천전문조사» : World → Entity → Entity → Prop
 opaque «조사결과보고서» : World → Entity → Entity → Prop
 
 opaque «기존온천공» : World → Entity → Prop
-
-opaque «수평거리1천미터이내» : World → Entity → Entity → Prop
 
 opaque «개발제한구역등보호지역» : World → Entity → Prop
 
@@ -704,17 +700,11 @@ opaque «온천굴착신고미이행» : World → Entity → Prop
 
 opaque «이용허가미취득» : World → Entity → Prop
 
-opaque «제9조제3항위반» : World → Entity → Prop
-
-opaque «제16조제4항위반» : World → Entity → Prop
-
 opaque «온천발견신고거짓» : World → Entity → Prop
 
 opaque «징역» : World → Entity → Prop
 
 opaque «동력장치설치» : World → Entity → Entity → Prop
-
-opaque «허가받음제14조» : World → Entity → Entity → Prop
 
 opaque «온천수사용» : World → Entity → Entity → Prop
 
@@ -735,8 +725,6 @@ opaque «명령불이행» : World → Entity → Entity → Prop
 opaque «시장군수명령» : World → Entity → Entity → Prop
 
 opaque «수질성분검사의무위반» : World → Entity → Entity → Prop
-
-opaque «제15조제2항위반» : World → Entity → Prop
 
 opaque «대리인» : World → Entity → Entity → Prop
 
@@ -832,7 +820,7 @@ def A6.N1 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 온천발견신고수리 (x 가 온천발견신고 k 를 수리하였다)
     cond := fun w (x, i, k, a) => ((«온천발견신고수리» w x k) ∧ («수리일» w a k))
     --| 행위: 지정절차이행 (사건 e 는 x 가 온천공보호구역 지정에 필요한 절차를 이행하는 행위이고 대상은 i)
-    act := fun w (x, i, k, a) => (∃ e : Entity, ((«지정절차이행» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기한내» w e) ∧ («기간6개월이내» w a e))) }
+    act := fun w (x, i, k, a) => (∃ e : Entity, ((«지정절차이행» w e i) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («기한내» w e) ∧ (Quantity.span .le ({ months := 6 }) w a e))) }
 
 --| 온천법 · L000994.A6.P2 · 규범 N2 (permission)
 --| 특별자치시장 미지정 또는 시장ㆍ군수 미신청 조건을 p 로 묶음; 상대 s 는 시ㆍ도지사
@@ -1243,7 +1231,7 @@ def A12.N7 : NormB (Entity × Entity) :=
     --| 행위: 허가받음 (x 가 사건 y 에 관하여 허가를 받는다), 허가 (x 는 허가 (행정행위)이다)
     act := fun w (x, e) => (∃ z : Entity, (∃ e2 : Entity, ((«허가받음» w z e2) ∧ («허가» w e2))))
     --| 면제: 법령제한위반 (굴착이 이 법 또는 다른 법령에 따른 제한에 위반된다), 공공사업지장 (굴착이 도시·군계획사업 등 공공사업에 지장을 줄 우려가 있다), 개발제한구역등보호지역 (토지 x 는 개발제한구역·농업진흥지역·보전산지·생태경관보전지역 중 하나에 위치한다), 수평거리1천미터이내 (토지 x 와 y 의 수평거리가 1천미터 이내이다), 굴착허가자격 (x 는 굴착하려는 토지 전부를 소유하거나 소유권자의 동의를 받은 자이다), 온천부존가능 (토지 x 에 온천이 부존되어 있을 가능성이 있다)
-    exempt := fun w (x, e) => (∃ z : Entity, ((«법령제한위반» w e) ∨ («공공사업지장» w e) ∨ («개발제한구역등보호지역» w e) ∨ (∃ t : Entity, («수평거리1천미터이내» w t e)) ∨ ¬ («굴착허가자격» w z) ∨ ¬ («온천부존가능» w e))) }
+    exempt := fun w (x, e) => (∃ z : Entity, ((«법령제한위반» w e) ∨ («공공사업지장» w e) ∨ («개발제한구역등보호지역» w e) ∨ (∃ t : Entity, («수평거리□» (.bound .le (.amount (mkRat 1000 1) "m")) w t e)) ∨ ¬ («굴착허가자격» w z) ∨ ¬ («온천부존가능» w e))) }
 
 --| 온천법 · L000994.A12.P5 · 규범 N8 (obligation)
 def A12.N8 : NormB (Entity × Entity × Entity) :=
@@ -1266,7 +1254,7 @@ def A12.N10 : NormB (Entity × Entity) :=
     --| 조건: 허가받음 (x 가 사건 y 에 관하여 허가를 받는다)
     cond := fun w (x, y) => (∃ z : Entity, («허가받음» w z x))
     --| 행위: 유효기간 (허가 x 의 유효기간은 y 이다)
-    act := fun w (x, y) => (∃ auto4 : Entity, ((«1년» w auto4) ∧ («유효기간» w x auto4)))
+    act := fun w (x, y) => (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.period { years := 1 })) ∧ («유효기간» w x auto4)))
     --| 대체 이행: -
     alt := fun w (x, y) => False }
 
@@ -1430,7 +1418,7 @@ def A16.N6 : NormB (Entity) :=
     --| 조건: 허가 (x 는 허가 (행정행위)이다)
     cond := fun w i => («허가» w i)
     --| 행위: 유효기간 (허가 x 의 유효기간은 y 이다)
-    act := fun w i => (∃ auto5 : Entity, ((«5년» w auto5) ∧ («유효기간» w i auto5))) }
+    act := fun w i => (∃ auto5 : Entity, ((Quantity.denotes w auto5 (.period { years := 5 })) ∧ («유효기간» w i auto5))) }
 
 --| 온천법 · L000994.A16.P5 · 규범 N7 (permission)
 def A16.N7 : NormB (Entity × Entity) :=
@@ -1605,7 +1593,7 @@ def A21.N6 : NormB (Entity × Entity) :=
     --| 행위: 수리취소 (시장·군수 x 가 온천발견신고 수리 y 를 취소함)
     act := fun w (y, e) => (∃ f : Entity, ((«수리취소/1» w f) ∧ Sym.«행위자» w f y ∧ (∃ auto13 : Entity, ((«수리» w auto13) ∧ Sym.«대상» w f auto13))))
     --| 면제: 취소유예 (시장·군수 x 가 취소 y 를 유예함 (3년 범위, 한 차례)), 신청 (x 는 법원에 대한 신청), 온천우선이용권자 (x 는 온천 i 의 온천우선이용권자 (정의어)), 기간 (x 는 기간 (시점에서 시점까지))
-    exempt := fun w (y, e) => (∃ f : Entity, (∃ g : Entity, ((«취소유예/1» w g) ∧ Sym.«행위자» w g y ∧ Sym.«대상» w g f ∧ (∃ auto14 : Entity, ((«온천우선이용권자/1» w auto14) ∧ («신청» w auto14))) ∧ (∃ auto15 : Entity, ((«3년» w auto15) ∧ («기간» w auto15)))))) }
+    exempt := fun w (y, e) => (∃ f : Entity, (∃ g : Entity, ((«취소유예/1» w g) ∧ Sym.«행위자» w g y ∧ Sym.«대상» w g f ∧ (∃ auto14 : Entity, ((«온천우선이용권자/1» w auto14) ∧ («신청» w auto14))) ∧ (∃ auto15 : Entity, ((Quantity.denotes w auto15 (.period { years := 3 })) ∧ («기간» w auto15)))))) }
 
 --| 온천법 · L000994.A22.P1 · 규범 N1 (prohibition)
 --| 조건의 세 호는 선택적(OR) 관계; 수리 금지 주체는 시장·군수
@@ -1898,7 +1886,7 @@ def A32 : SanctionB :=
     --| 주체: 토지 (x 는 토지)
     subject := fun w x => (∃ t : Entity, («토지» w t))
     --| 부과 요건: 굴착허가미취득 (x 가 제12조제1항에 따른 굴착허가를 받지 아니하고 토지를 굴착함), 온천굴착신고미이행 (x 가 제12조제5항에 따른 온천굴착신고를 하지 아니함), 이용허가미취득 (x 가 제16조제1항에 따른 온천이용허가를 받지 아니하고 온천을 이용함), 제9조제3항위반 (x 가 제9조제3항을 위반함), 제16조제4항위반 (x 가 제16조제4항을 위반함), 온천발견신고거짓 (x 가 제21조제1항에 따른 온천발견신고를 거짓으로 함)
-    trigger := fun w x => ((«굴착허가미취득» w x) ∨ («온천굴착신고미이행» w x) ∨ («이용허가미취득» w x) ∨ («제9조제3항위반» w x) ∨ («제16조제4항위반» w x) ∨ («온천발견신고거짓» w x))
+    trigger := fun w x => ((«굴착허가미취득» w x) ∨ («온천굴착신고미이행» w x) ∨ («이용허가미취득» w x) ∨ («□위반» (.ref "L000994.A9.P3") w x) ∨ («□위반» (.ref "L000994.A16.P4") w x) ∨ («온천발견신고거짓» w x))
     capOk := fun w x m => ((∃ b : Entity, («징역» w b)) → m ≤ 2) ∧ ((∃ b : Entity, («벌금» w b)) → m ≤ 20000000)
     violates := [] }
 
@@ -1908,7 +1896,7 @@ def A33.I1 : SanctionB :=
     --| 주체: -
     subject := fun w x => (∀ x : Entity, («자» w x))
     --| 부과 요건: 동력장치설치 (x 가 사건 i 로 동력장치를 설치함), 허가받음제14조 (x 가 사건 i 에 관하여 제14조제1항에 따른 허가를 받음)
-    trigger := fun w x => (∃ i : Entity, ((«동력장치설치» w x i) ∧ ¬ («허가받음제14조» w x i)))
+    trigger := fun w x => (∃ i : Entity, ((«동력장치설치» w x i) ∧ ¬ («허가받음□» (.ref "L000994.A14") w x i)))
     capOk := fun w x m => (True → m ≤ 1)
     violates := [] }
 
@@ -1936,11 +1924,12 @@ def A33.I3 : SanctionB :=
 def A35.N1 : SanctionB :=
   { src := "L000994.A35", sort := "벌금", imposer := "법원", mandatory := true
     --| 주체: 제15조제2항위반 (x 는 온천법 제15조제2항을 위반한 자이다)
-    subject := fun w x => (∃ x : Entity, («제15조제2항위반» w x))
+    subject := fun w x => (∃ x : Entity, («□위반» (.ref "L000994.A15.P2") w x))
     --| 부과 요건: 제15조제2항위반 (x 는 온천법 제15조제2항을 위반한 자이다)
-    trigger := fun w x => («제15조제2항위반» w x)
+    trigger := fun w x => («□위반» (.ref "L000994.A15.P2") w x)
     capOk := fun w x m => (True → m ≤ 2000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 2000000)))] }
 
 --| 온천법 · L000994.A10_2.P1 · 간주 «인ㆍ허가등을 받은 것»
 def A10_2.P1.dep : Deeming :=

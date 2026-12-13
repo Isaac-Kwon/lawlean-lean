@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L001744
 open Lawlean Lawlean.Sym
 
-opaque «1개월이내» : World → Entity → Prop
 opaque «감면/4» : World → Entity → Entity → Entity → Entity → Prop
 opaque «개선명령/1» : World → Entity → Prop
 opaque «개설/1» : World → Entity → Prop
@@ -194,10 +193,6 @@ opaque «정보시스템연계/1» : World → Entity → Prop
 opaque «정보요청/1» : World → Entity → Prop
 opaque «정정보제공» : World → Entity → Prop
 opaque «정지명령/1» : World → Entity → Prop
-opaque «제1항에따라안전성검사를받아야하는테마파크업자» : World → Entity → Prop
-opaque «제1호부터제7호업무» : World → Entity → Prop
-opaque «제2항에따른안전관리자» : World → Entity → Prop
-opaque «제2항에따른테마파크업자» : World → Entity → Prop
 opaque «제거조치/3» : World → Entity → Entity → Entity → Prop
 opaque «조사/1» : World → Entity → Prop
 opaque «조사분석의뢰/1» : World → Entity → Prop
@@ -232,7 +227,6 @@ opaque «테마파크업자및허가변경허가신청자» : World → Entity �
 opaque «통합운영/1» : World → Entity → Prop
 opaque «특례시장» : World → Entity → Prop
 opaque «특별자치시장·특별자치도지사·시장·군수·구청장» : World → Entity → Prop
-opaque «평가3년마다/1» : World → Entity → Prop
 opaque «평가결과» : World → Entity → Prop
 opaque «평가결과우수» : World → Entity → Prop
 opaque «평가실시/1» : World → Entity → Prop
@@ -250,6 +244,16 @@ opaque «협의가능» : World → Entity → Entity → Prop
 opaque «협의요청을받은관계행정기관의장» : World → Entity → Prop
 opaque «회원모집/1» : World → Entity → Prop
 opaque «휴업폐업» : World → Entity → Prop
+
+opaque «□경과» : Quantity.Value → World → Entity → Prop
+opaque «□부터□업무» : Quantity.Value → Quantity.Value → World → Entity → Prop
+opaque «□에따라안전성검사를받아야하는테마파크업자» : Quantity.Value → World → Entity → Prop
+opaque «□에따른안전관리자» : Quantity.Value → World → Entity → Prop
+opaque «□에따른테마파크업자» : Quantity.Value → World → Entity → Prop
+opaque «□해당» : Quantity.Value → World → Entity → Prop
+opaque «임원교체□» : Quantity.Value → World → Entity → Entity → Prop
+opaque «재적위원□출석찬성» : Quantity.Value → World → Entity → Prop
+opaque «평가□마다» : Quantity.Value → World → Entity → Prop
 
 opaque «관광여건조성» : World → Entity → Entity → Prop
 
@@ -539,8 +543,6 @@ opaque «특별자치장등» : World → Entity → Prop
 
 opaque «외국인관광도시민박업자한옥체험업자» : World → Entity → Prop
 
-opaque «제1항해당» : World → Entity → Prop
-
 opaque «관광숙박업경영» : World → Entity → Prop
 
 opaque «사업계획» : World → Entity → Prop
@@ -568,8 +570,6 @@ opaque «등록심의» : World → Entity → Entity → Prop
 opaque «의결» : World → Entity → Entity → Prop
 
 opaque «경미한변경» : World → Entity → Prop
-
-opaque «재적위원3분의2출석찬성» : World → Entity → Prop
 
 opaque «의제대상» : World → Entity → Entity → Prop
 
@@ -801,13 +801,9 @@ opaque «소» : World → Entity → Prop
 
 opaque «집행» : World → Entity → Prop
 
-opaque «19세미만» : World → Entity → Prop
-
 opaque «범죄단체관여» : World → Entity → Prop
 
 opaque «조세외환범죄» : World → Entity → Prop
-
-opaque «실형집행종료또는면제후2년미경과» : World → Entity → Prop
 
 opaque «집행유예기간중» : World → Entity → Prop
 
@@ -822,8 +818,6 @@ opaque «허가받음» : World → Entity → Entity → Prop
 opaque «허가취소» : World → Entity → Entity → Prop
 
 opaque «사유해당» : World → Entity → Entity → Prop
-
-opaque «임원교체3개월이내» : World → Entity → Entity → Prop
 
 opaque «임원» : World → Entity → Entity → Prop
 
@@ -2110,8 +2104,6 @@ opaque «지정요건부적합» : World → Entity → Entity → Prop
 
 opaque «추진실적미흡» : World → Entity → Prop
 
-opaque «평가3년마다» : World → Entity → Entity → Prop
-
 opaque «요구» : World → Entity → Entity → Entity → Prop
 
 opaque «대통령령바에따름» : World → Entity → Prop
@@ -2316,7 +2308,7 @@ def «소유자등» : World → Entity → Prop :=
 
 --| 관광진흥법 · L001744.A22.P1.I1 · 정의 «결격자»
 def «결격자» : World → Entity → Prop :=
-  fun w x => (∃ p : Entity, ((«카지노업허가» w p) ∧ («신청인» w p x) ∧ («19세미만» w x)))
+  fun w x => (∃ p : Entity, ((«카지노업허가» w p) ∧ («신청인» w p x) ∧ (Quantity.ageIs .lt 19 w x)))
 
 --| 관광진흥법 · L001744.A22.P2 · 정의 «카지노사업자»
 def «카지노사업자» : World → Entity → Prop :=
@@ -2492,7 +2484,7 @@ def A8.N5 : NormB (Entity × Entity) :=
     --| 조건: 승계 (사건 e 로 x 가 개체 y 에 관한 권리·의무 c 를 승계한다)
     cond := fun w (x, e) => (∃ y : Entity, («승계/2» w x y))
     --| 행위: 신고 (x 는 신고 행위), 기한 (x 는 법률행위 y 의 기한 (장래 확실한 사실))
-    act := fun w (x, e) => (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((«1개월이내» w auto4) ∧ («기한» w e auto4))))) }
+    act := fun w (x, e) => (∃ e : Entity, ((«신고» w e) ∧ Sym.«행위자» w e x ∧ (∃ auto4 : Entity, ((Quantity.denotes w auto4 (.bound .le (.period { months := 1 }))) ∧ («기한» w e auto4))))) }
 
 --| 관광진흥법 · L001744.A8.P5 · 규범 N6 (obligation)
 def A8.N6 : NormB (Entity × Entity) :=
@@ -2846,7 +2838,7 @@ def A14_2.N1 : NormB (Entity) :=
   { src := "L001744.A14_2.P1"
     kind := .prohibition
     --| 주체: 위반자 (x 는 위 세 법률을 위반한 사람), 형선고 (x 가 형 c 를 선고받음), 금고이상형 (x 는 금고 이상의 형), 집행종료확정 (x 에 대한 형의 집행이 끝났거나 집행을 받지 아니하기로 확정됨 (사건 e)), 2년경과 (사건 e 이후 2년이 지나지 아니함), 집행유예중 (x 는 금고 이상 형의 집행유예 기간 중에 있는 사람)
-    subject := fun w x => ((«위반자» w x) ∧ (∃ y : Entity, ((((«형선고» w x y) ∧ («금고이상형» w y)) ∧ (∃ e : Entity, ((«집행종료확정» w x e) ∧ (OT.evaluative "확정 후 2년이 지나지 아니한" "L001744.A14_2.P1.I1" w e)))) ∨ (∃ z : Entity, ((«형선고» w x z) ∧ («금고이상형» w z) ∧ («집행유예중» w x))))))
+    subject := fun w x => ((«위반자» w x) ∧ (∃ y : Entity, ((((«형선고» w x y) ∧ («금고이상형» w y)) ∧ (∃ e : Entity, ((«집행종료확정» w x e) ∧ («□경과» (.period { years := 2 }) w e)))) ∨ (∃ z : Entity, ((«형선고» w x z) ∧ («금고이상형» w z) ∧ («집행유예중» w x))))))
     --| 조건: -
     cond := fun w x => True
     --| 행위: 외국인관광도시민박한옥업무 (x 가 외국인관광 도시민박업 또는 한옥체험업을 운영하거나 그 업무에 종사함)
@@ -2860,9 +2852,9 @@ def A14_2.N2 : NormB (Entity × Entity × Entity) :=
     --| 주체: 특별자치장등 (x 는 특별자치시장·특별자치도지사·시장·군수·구청장), 외국인관광도시민박업자한옥체험업자 (x 는 외국인관광 도시민박업자 또는 한옥체험업자)
     subject := fun w (x, a, e) => ((«특별자치장등» w x) ∧ («외국인관광도시민박업자한옥체험업자» w a))
     --| 조건: 제1항해당 (x 가 제14조의2제1항에 해당함)
-    cond := fun w (x, a, e) => («제1항해당» w a)
+    cond := fun w (x, a, e) => («□해당» (.ref "L001744.A14_2.P1") w a)
     --| 행위: 등록취소 (사건 e 는 등록등 또는 사업계획 승인의 취소), 영업소폐쇄 (사건 e 로 x 가 y 영업소를 폐쇄함), 3개월이내 (사건 a 가 사건 e 로부터 3개월 이내에 일어남)
-    act := fun w (x, a, e) => (∃ e : Entity, (((«등록취소» w e a) ∨ («영업소폐쇄» w e a)) ∧ Sym.«행위자» w e x ∧ (Sym.evaluative2 "3개월 이내에" "L001744.A14_2.P2" w a e))) }
+    act := fun w (x, a, e) => (∃ e : Entity, (((«등록취소» w e a) ∨ («영업소폐쇄» w e a)) ∧ Sym.«행위자» w e x ∧ (Quantity.span .le ({ months := 3 }) w a e))) }
 
 --| 관광진흥법 · L001744.A15.P1 · 규범 N1 (obligation)
 --| 등록 전에 승인을 받아야 함
@@ -2980,7 +2972,7 @@ def A17.N9 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, i) => True
     --| 행위: 의결 (위원회 x 가 안건 c 를 의결함), 재적위원3분의2출석찬성 (x 는 재적위원 3분의 2 이상의 출석과 출석위원 3분의 2 이상의 찬성을 얻은 의결)
-    act := fun w (x, i) => (∃ e : Entity, ((«의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («재적위원3분의2출석찬성» w e))) }
+    act := fun w (x, i) => (∃ e : Entity, ((«의결/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («재적위원□출석찬성» (.ratio (mkRat 2 3)) w e))) }
 
 --| 관광진흥법 · L001744.A18_2.I1 · 규범 N1 (obligation)
 def A18_2.N1 : NormB (Entity) :=
@@ -3297,7 +3289,7 @@ def A22.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 행위: 허가취소 (사건 e 로 허가 p 를 취소함)
     act := fun w (x, p, i, e) => (∃ e : Entity, ((«허가취소/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e p))
     --| 면제: 법인 (x 는 법인 (법률의 규정에 의하여 성립, 민법 제31조)), 임원결격법인 (x 는 임원 중 제1호부터 제6호 해당자가 있는 법인), 임원 (y 는 법인 x 의 임원), 임원교체3개월이내 (법인 x 가 해당 임원을 3개월 이내 바꾸어 임명함)
-    exempt := fun w (x, p, i, e) => (∃ c : Entity, ((«법인» w c) ∧ («임원결격법인» w c) ∧ (∃ b : Entity, ((«임원» w b c) ∧ («임원교체3개월이내» w c b))))) }
+    exempt := fun w (x, p, i, e) => (∃ c : Entity, ((«법인» w c) ∧ («임원결격법인» w c) ∧ (∃ b : Entity, ((«임원» w b c) ∧ («임원교체□» (.bound .le (.period { months := 3 })) w c b))))) }
 
 --| 관광진흥법 · L001744.A23.P1 · 규범 N1 (obligation)
 --| 문화체육관광부령 위임 내용은 delegated 기호로 표시
@@ -3500,7 +3492,7 @@ def A28.N1 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, e) => True
     --| 행위: 카지노기구 (x 는 카지노업에 이용되는 기구), 법령위반 (c 는 법령에 위반되는 상태 또는 행위 a), 설치 (사건 e 는 개체 y 를 설치함), 사용 (사건 e 는 개체 y 를 사용함), 변조 (사건 e 는 개체 y 를 변조함), 전용영업장 (x 는 허가받은 전용영업장), 허가받음 (y 가 허가 p 를 받음), 영업 (x 는 상인 y 의 영업), 내국인 (x 는 내국인(해외이주자 제외)), 입장 (사건 e 는 개체 y 를 입장시킴), 광고선전 (사건 e 는 내용 c 의 광고 또는 선전), 사행심유발우려 (지나친 사행심을 유발하는 등 선량한 풍속을 해칠 우려가 있는), 영업종류해당 (영업 a 는 제26조제1항의 영업 종류에 해당함), 매출누락 (사건 e 는 총매출액을 누락시킴), 납부금감소 (사건 e 는 관광진흥개발기금 납부금액을 감소시킴), 19세미만 (x 는 19세 미만인 자), 휴업 (사건 e 는 개체 y 의 휴업), 정당한사유 (정당한 사유)
-    act := fun w (x, e) => ((∃ c : Entity, ((«카지노기구» w c) ∧ («법령위반» w c c) ∧ ((«설치» w e c) ∨ («사용» w e c)) ∧ Sym.«행위자» w e x)) ∨ (∃ c : Entity, ((«카지노기구» w c) ∧ («변조» w e c) ∧ Sym.«행위자» w e x)) ∨ (∃ v : Entity, ((«전용영업장» w v) ∧ ¬ («허가받음» w x v) ∧ («영업» w e v) ∧ Sym.«행위자» w e x)) ∨ (∃ y : Entity, ((«내국인» w y) ∧ («입장» w e y) ∧ Sym.«행위자» w e x)) ∨ (∃ c : Entity, ((«광고선전» w e c) ∧ (OT.evaluative "지나친 사행심을 유발하는 등 선량한 풍속을 해칠 우려가 있는" "" w c) ∧ Sym.«행위자» w e x)) ∨ (∃ a : Entity, ((«영업종류해당» w a a) ∧ Sym.«행위자» w e x ∧ ¬ («영업종류해당» w e e))) ∨ (∃ c : Entity, ((«매출누락» w e c) ∧ («납부금감소» w e c) ∧ Sym.«행위자» w e x)) ∨ (∃ y : Entity, ((«19세미만» w y) ∧ («입장» w e y) ∧ Sym.«행위자» w e x)) ∨ (∃ v : Entity, ((«휴업» w e v) ∧ ¬ (OT.evaluative "정당한 사유" "L001744.A35.P1.I8" w e) ∧ Sym.«행위자» w e x))) }
+    act := fun w (x, e) => ((∃ c : Entity, ((«카지노기구» w c) ∧ («법령위반» w c c) ∧ ((«설치» w e c) ∨ («사용» w e c)) ∧ Sym.«행위자» w e x)) ∨ (∃ c : Entity, ((«카지노기구» w c) ∧ («변조» w e c) ∧ Sym.«행위자» w e x)) ∨ (∃ v : Entity, ((«전용영업장» w v) ∧ ¬ («허가받음» w x v) ∧ («영업» w e v) ∧ Sym.«행위자» w e x)) ∨ (∃ y : Entity, ((«내국인» w y) ∧ («입장» w e y) ∧ Sym.«행위자» w e x)) ∨ (∃ c : Entity, ((«광고선전» w e c) ∧ (OT.evaluative "지나친 사행심을 유발하는 등 선량한 풍속을 해칠 우려가 있는" "" w c) ∧ Sym.«행위자» w e x)) ∨ (∃ a : Entity, ((«영업종류해당» w a a) ∧ Sym.«행위자» w e x ∧ ¬ («영업종류해당» w e e))) ∨ (∃ c : Entity, ((«매출누락» w e c) ∧ («납부금감소» w e c) ∧ Sym.«행위자» w e x)) ∨ (∃ y : Entity, ((Quantity.ageIs .lt 19 w y) ∧ («입장» w e y) ∧ Sym.«행위자» w e x)) ∨ (∃ v : Entity, ((«휴업» w e v) ∧ ¬ (OT.evaluative "정당한 사유" "L001744.A35.P1.I8" w e) ∧ Sym.«행위자» w e x))) }
 
 --| 관광진흥법 · L001744.A28.P2 · 규범 N2 (obligation)
 --| 준칙 내용은 문화체육관광부령에 위임
@@ -3656,7 +3648,7 @@ def A33.N4 : NormB (Entity × Entity) :=
   { src := "L001744.A33.P2"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, y) => («제1항에따라안전성검사를받아야하는테마파크업자» w x)
+    subject := fun w (x, y) => («□에따라안전성검사를받아야하는테마파크업자» (.ref "L001744.A33.P1") w x)
     --| 조건: 테마파크시설 (x 는 테마파크시설)
     cond := fun w (x, y) => («테마파크시설» w y)
     --| 행위: 안전관리자배치 (x 가 사업장 y 에 안전관리자를 항상 배치한다)
@@ -3667,7 +3659,7 @@ def A33.N5 : NormB (Entity × Entity) :=
   { src := "L001744.A33.P3"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, y) => («제2항에따른안전관리자» w x)
+    subject := fun w (x, y) => («□에따른안전관리자» (.ref "L001744.A33.P2") w x)
     --| 조건: 테마파크시설 (x 는 테마파크시설), 안전관리자 (x 는 테마파크시설 안전관리를 위해 배치된 안전관리자)
     cond := fun w (x, y) => ((«테마파크시설» w y) ∧ («안전관리자» w x))
     --| 행위: 안전교육받다 (x 인 안전관리자가 안전교육 y 를 정기적으로 받는다), 정기적 (정기적으로)
@@ -3678,7 +3670,7 @@ def A33.N6 : NormB (Entity × Entity) :=
   { src := "L001744.A33.P4"
     kind := .obligation
     --| 주체: -
-    subject := fun w (x, y) => («제2항에따른테마파크업자» w x)
+    subject := fun w (x, y) => («□에따른테마파크업자» (.ref "L001744.A33.P2") w x)
     --| 조건: 안전관리자 (x 는 테마파크시설 안전관리를 위해 배치된 안전관리자)
     cond := fun w (x, y) => («안전관리자» w y)
     --| 행위: 안전교육받도록하다 (x 가 안전관리자 y 로 하여금 안전교육을 받도록 한다)
@@ -4311,7 +4303,7 @@ def A43.N8 : NormB (Entity × Entity) :=
     --| 조건: -
     cond := fun w (x, u) => True
     --| 행위: 업무수행 (x 가 업무 y 를 수행한다 (협회의 업무)), 수익사업 (x 는 제1호부터 제3호까지의 업무에 따르는 수익사업)
-    act := fun w (x, u) => ((«업무수행» w x u) ∧ («수익사업» w u) ∧ (∃ w' : Entity, ((«업무수행» w x w') ∧ («제1호부터제7호업무» w w') ∧ («수익사업에따름» w u w')))) }
+    act := fun w (x, u) => ((«업무수행» w x u) ∧ («수익사업» w u) ∧ (∃ w' : Entity, ((«업무수행» w x w') ∧ («□부터□업무» (.ref "L001744.A43.P1.I1") (.ref "L001744.A43.P1.I7") w w') ∧ («수익사업에따름» w u w')))) }
 
 --| 관광진흥법 · L001744.A43.P2 · 규범 N9 (obligation)
 --| 제1항제5호 공제사업을 주체로 함
@@ -5900,7 +5892,7 @@ def A73.N4 : NormB (Entity × Entity × Entity) :=
     --| 조건: 관광특구 (x 는 외국인 관광객 유치 촉진을 위해 관광 관련 법령 적용이 배제·완화되고 관광 여건을 집중 조성할 필요가 있는 지역으로 이 법에 따라 지정된 곳)
     cond := fun w (x, y, e) => («관광특구» w y)
     --| 행위: 평가3년마다 (e 는 관광특구에 대한 평가 실시 (3년 주기)), 활성화 (관광특구의 활성화)
-    act := fun w (x, y, e) => (∃ e : Entity, ((«평가3년마다/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (OT.evaluative "관광특구의 활성화" "L001744.A73.P3" w y))) }
+    act := fun w (x, y, e) => (∃ e : Entity, ((«평가□마다» (.period { years := 3 }) w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e y ∧ (OT.evaluative "관광특구의 활성화" "L001744.A73.P3" w y))) }
 
 --| 관광진흥법 · L001744.A73.P4 · 규범 N5 (permission)
 def A73.N5 : NormB (Entity × Entity × Entity) :=
@@ -6406,7 +6398,8 @@ def A86.P1.I1 : SanctionB :=
     --| 부과 요건: 통보하지않음 (x 가 제33조의2제1항에 따른 통보를 하지 아니함)
     trigger := fun w x => («통보하지않음» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 관광진흥법 · L001744.A86.P1.I2 · 과태료 (필수, 관할 등록기관등의 장)
 def A86.P1.I2 : SanctionB :=
@@ -6416,7 +6409,8 @@ def A86.P1.I2 : SanctionB :=
     --| 부과 요건: 통역위반 (x 가 제38조제6항을 위반하여 관광통역안내를 함)
     trigger := fun w x => («통역위반» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 관광진흥법 · L001744.A86.P2.I2 · 과태료 (필수, 관할 등록기관등의 장)
 def A86.P2.I2 : SanctionB :=
@@ -6426,7 +6420,8 @@ def A86.P2.I2 : SanctionB :=
     --| 부과 요건: 표지위반 (x 가 제10조제3항을 위반함)
     trigger := fun w x => («표지위반» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 관광진흥법 · L001744.A86.P2.I3 · 과태료 (필수, 관할 등록기관등의 장)
 def A86.P2.I3 : SanctionB :=
@@ -6436,7 +6431,8 @@ def A86.P2.I3 : SanctionB :=
     --| 부과 요건: 안전위생교육미이수 (x 가 제20조의3에 따른 안전 및 위생 교육을 받지 아니함)
     trigger := fun w x => («안전위생교육미이수» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 관광진흥법 · L001744.A86.P2.I4 · 과태료 (필수, 관할 등록기관등의 장)
 def A86.P2.I4 : SanctionB :=
@@ -6446,7 +6442,8 @@ def A86.P2.I4 : SanctionB :=
     --| 부과 요건: 영업준칙위반 (x 가 제28조제2항 전단을 위반하여 영업준칙을 지키지 아니함)
     trigger := fun w x => («영업준칙위반» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 관광진흥법 · L001744.A86.P2.I4_2 · 과태료 (필수, 관할 등록기관등의 장)
 def A86.P2.I4_2 : SanctionB :=
@@ -6456,7 +6453,8 @@ def A86.P2.I4_2 : SanctionB :=
     --| 부과 요건: 안전교육미이수 (x 가 제33조제3항을 위반하여 안전교육을 받지 아니함)
     trigger := fun w x => («안전교육미이수» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 관광진흥법 · L001744.A86.P2.I4_3 · 과태료 (필수, 관할 등록기관등의 장)
 def A86.P2.I4_3 : SanctionB :=
@@ -6466,7 +6464,8 @@ def A86.P2.I4_3 : SanctionB :=
     --| 부과 요건: 안전교육미실시 (x 가 제33조제4항을 위반하여 안전관리자에게 안전교육을 받도록 하지 아니함)
     trigger := fun w x => («안전교육미실시» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 관광진흥법 · L001744.A86.P2.I4_5 · 과태료 (필수, 관할 등록기관등의 장)
 def A86.P2.I4_5 : SanctionB :=
@@ -6476,7 +6475,8 @@ def A86.P2.I4_5 : SanctionB :=
     --| 부과 요건: 자격증미패용 (x 가 제38조제7항을 위반하여 자격증을 달지 아니함)
     trigger := fun w x => («자격증미패용» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 관광진흥법 · L001744.A86.P2.I6 · 과태료 (필수, 관할 등록기관등의 장)
 def A86.P2.I6 : SanctionB :=
@@ -6486,7 +6486,8 @@ def A86.P2.I6 : SanctionB :=
     --| 부과 요건: 품질인증표지위반 (x 가 제48조의10제3항을 위반하여 인증표지 등을 하거나 품질인증을 받은 것으로 홍보함)
     trigger := fun w x => («품질인증표지위반» w x)
     capOk := fun w x m => (True → m ≤ 1000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 1000000)))] }
 
 --| 관광진흥법 · L001744 · 간주 «신고ㆍ인허가 완료»
 def A18.P1 : Deeming :=

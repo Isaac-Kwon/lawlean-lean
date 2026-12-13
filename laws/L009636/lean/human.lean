@@ -45,6 +45,10 @@ opaque «취업을원함» : World → Entity → Prop
 opaque «협조하다/1» : World → Entity → Prop
 opaque «훈련실시/3» : World → Entity → Entity → Entity → Prop
 
+opaque «전역□전» : Quantity.Value → World → Entity → Entity → Prop
+
+opaque «제1호각목자» : World → Entity → Prop
+
 opaque «목적» : World → Entity → Prop
 
 opaque «촉진» : World → Entity → Entity → Prop
@@ -287,8 +291,6 @@ opaque «기업등구성원» : World → Entity → Prop
 
 opaque «대학등구성원» : World → Entity → Prop
 
-opaque «제1호각목자» : World → Entity → Prop
-
 opaque «계획» : World → Entity → Prop
 
 opaque «계획시행» : World → Entity → Entity → Prop
@@ -332,8 +334,6 @@ opaque «노력» : World → Entity → Entity → Prop
 opaque «군복무중청년» : World → Entity → Prop
 
 opaque «제대후취업복직인프라» : World → Entity → Entity → Prop
-
-opaque «전역3개월전» : World → Entity → Entity → Prop
 
 opaque «병영내취업교육» : World → Entity → Prop
 
@@ -1014,7 +1014,7 @@ def A17.N2 : NormB (Entity × Entity × Entity × Entity) :=
     --| 주체: 정부 (x 는 정부 (대통령을 수반으로 하는 행정부))
     subject := fun w (x, i, a, e) => («정부» w x)
     --| 조건: 군복무중청년 (x 는 군 복무 중인 청년), 전역3개월전 (사건 a 가 사건 e 보다 전역 3개월 이상 전에 있음 (기한 조건))
-    cond := fun w (x, i, a, e) => ((«군복무중청년» w i) ∧ («전역3개월전» w a e) ∧ Sym.«행위자» w a x)
+    cond := fun w (x, i, a, e) => ((«군복무중청년» w i) ∧ («전역□전» (.period { months := 3 }) w a e) ∧ Sym.«행위자» w a x)
     --| 행위: 취업기회부여조치 (e 는 사건으로 취업기회 부여 또는 원활한 사회복귀를 위하여 필요한 조치 c 를 함), 병영내취업교육 (c 는 병영 내 취업교육 등 원활한 사회복귀 또는 취업기회 부여를 위한 조치)
     act := fun w (x, i, a, e) => (∃ e c : Entity, ((«취업기회부여조치» w e c) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e i ∧ («병영내취업교육» w c))) }
 
@@ -1074,7 +1074,8 @@ def A19.P1.I1 : SanctionB :=
     --| 부과 요건: 위반자 (x 는 제18조제1항에 따른 보고를 하지 아니하거나 거짓으로 보고한 자)
     trigger := fun w x => («위반자» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 --| 청년고용촉진 특별법 · L009636.A19.P1.I2 · 과태료 (필수, 고용노동부장관)
 def A19.P1.I2 : SanctionB :=
@@ -1084,6 +1085,7 @@ def A19.P1.I2 : SanctionB :=
     --| 부과 요건: 방해자 (x 는 제18조제2항에 따른 출입 또는 조사를 거부ㆍ방해 또는 기피한 자)
     trigger := fun w x => («방해자» w x)
     capOk := fun w x m => (True → m ≤ 5000000)
-    violates := [] }
+    violates := []
+    ceilings := [("과태료", (.bound .le (.money 5000000)))] }
 
 end Lawlean.Sym.L009636

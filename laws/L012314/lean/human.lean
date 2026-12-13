@@ -7,7 +7,6 @@ set_option linter.unusedVariables false
 namespace Lawlean.Sym.L012314
 open Lawlean Lawlean.Sym
 
-opaque «2월말» : World → Entity → Prop
 opaque «개량자금지원/1» : World → Entity → Prop
 opaque «개의/1» : World → Entity → Prop
 opaque «개정/1» : World → Entity → Prop
@@ -675,7 +674,7 @@ def A5.N3 : NormB (Entity × Entity × Entity × Entity) :=
     --| 조건: 십년단위계획 (x 는 주거종합계획 중 10년 단위의 계획), 연도별계획 (x 는 주거종합계획 중 연도별 계획), 토대 (x 는 y 를 토대로 함)
     cond := fun w (x, k, b, a) => ((«십년단위계획» w b) ∧ («연도별계획» w a) ∧ («토대» w a b))
     --| 행위: 수립 (e 는 대상 x 를 수립하는 행위자 주체)
-    act := fun w (x, k, b, a) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (∃ auto2 : Entity, ((«2월말» w auto2) ∧ («기한» w e auto2))))) }
+    act := fun w (x, k, b, a) => (∃ e : Entity, ((«수립/1» w e) ∧ Sym.«행위자» w e x ∧ Sym.«대상» w e a ∧ (∃ auto2 : Entity, ((Quantity.denotes w auto2 (.dayOfYear 2 0)) ∧ («기한» w e auto2))))) }
 
 --| 주거기본법 · L012314.A5.P3 · 규범 N4 (obligation)
 def A5.N4 : NormB (Entity × Entity) :=

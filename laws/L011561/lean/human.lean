@@ -192,8 +192,6 @@ opaque «절차방법» : World → Entity → Prop
 def «절차방법».delegated : Delegated Unit :=
   { src := "", instrument := "대통령령", what := "지역계획 수립의 절차와 방법" }
 
-opaque «5년주기» : World → Entity → Prop
-
 opaque «포함» : World → Entity → Entity → Prop
 
 opaque «교통보행계획» : World → Entity → Prop
@@ -1947,7 +1945,8 @@ def A29.P1 : SanctionB :=
     --| 부과 요건: -
     trigger := fun w x => (∃ b i : Entity, (Sym.NormB.violatedBy A24.N1 w (x, i, b)))
     capOk := fun w x m => (True → m ≤ 30000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 30000000))), ("징역", (.bound .le (.period { years := 3 })))] }
 
 --| 보행안전 및 편의증진에 관한 법률 · L011561.A29.P2 · 형벌 (필수, 법원)
 def A29.P2 : SanctionB :=
@@ -1957,7 +1956,8 @@ def A29.P2 : SanctionB :=
     --| 부과 요건: 시정명령 (e 는 제25조제2항에 따른 시정명령), 시정명령이행 (x 가 시정명령 e 를 이행한다)
     trigger := fun w x => (∃ e : Entity, ((«시정명령» w e) ∧ Sym.«대상» w e x ∧ ¬ («시정명령이행» w x e)))
     capOk := fun w x m => (True → m ≤ 10000000)
-    violates := [] }
+    violates := []
+    ceilings := [("벌금", (.bound .le (.money 10000000))), ("징역", (.bound .le (.period { years := 1 })))] }
 
 --| 보행안전 및 편의증진에 관한 법률 · L011561 · 간주 «지역계획이 수립된 것»
 def A7_2.P1 : Deeming :=
